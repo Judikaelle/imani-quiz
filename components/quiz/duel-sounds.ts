@@ -1,0 +1,116 @@
+"use client";
+
+import { useCallback, useEffect, useRef } from "react";
+
+/**
+ * Banque de sons du duel, construite depuis les WAV de bibliothèque par
+ * scripts/build-duel-fx.sh.
+ *
+ * Les noms désignent un événement du duel et non un bruit : changer
+ * l'échantillon joué sur « commit » ne doit pas toucher au composant qui le
+ * déclenche.
+ */
+export const DUEL_SOUNDS = [
+  // Quatre timbres pour les quatre propositions : parcourir les réponses joue
+  // une gamme au lieu de répéter le même clic.
+  "pick",
+  "pick2",
+  "pick3",
+  "pick4",
+  "commit", // la certitude est déclarée, ce qui verrouille la réponse
+  "next", // la question tourne
+  "tick", // le chrono entre dans son dernier quart
+  "right", // la réponse était bonne
+  "wrong", // elle ne l'était pas
+  "coin", // les points tombent sur le tableau
+  "rollup", // les scores se posent en fin de question
+  "stinger", // un carton-titre claque
+  "waiting", // réponse verrouillée, l'autre réfléchit encore
+  "count3", // le décompte de départ
+  "count2",
+  "count1",
+  "boing", // une carte de certitude atterrit
+  "fail", // quelqu'un s'est avancé et s'est planté
+  "sparkle", // une série se poursuit
+  "cheer", // la tête change
+  "option", // survol d'un niveau de certitude
+  "tear", // un carton qu'on décolle
+  "win", // victoire
+] as const;
+
+export type DuelSound = (typeof DUEL_SOUNDS)[number];
+
+/** Même courbe perceptuelle que les curseurs — voir toAmplitude dans duel-play.tsx. */
+const toAmplitude = (position: number) => position ** (5 / 3);
+
+/**
+ * Joue les effets ponctuels, via l'API Web Audio.
+ *
+ * Le premier essai passait par des éléments <audio> clonés à chaque lecture.
+ * Cloner un élément média est un terrain glissant — le clone hérite des
+ * attributs mais pas de l'état de chargement, et selon le navigateur la
+ * lecture ne démarre jamais. Ici chaque son est décodé une fois en mémoire,
+ * puis joué par une source jetable : démarrage immédiat, superpositions
+ * gratuites, et plus rien qui dépende du DOM. C'est ce qu'il faut de toute
+ * façon pour un jeu — les points tombent pendant qu'un carton atterrit.
+ *
+ * Le contexte est créé suspendu (les navigateurs l'exigent tant qu'aucun geste
+ * n'a eu lieu) et réveillé à la première lecture. Le duel n'étant que des
+ * clics, cela arrive dès la première réponse.
+ */
+export function useDuelSounds(enabled: boolean, level: number) {
+  const ctxRef = useRef<AudioContext | null>(null);
+  const buffers = useRef<Map<DuelSound, AudioBuffer>>(new Map());
+  const settings = useRef({ enabled, level });
+
+  useEffect(() => {
+    settings.current = { enabled, level };
+  }, [enabled, level]);
+
+  useEffect(() => {
+    // Safari n'expose toujours l'API que sous son préfixe.
+    const Ctor: typeof AudioContext | undefined =
+      window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!Ctor) return;
+
+    const ctx = new Ctor();
+    ctxRef.current = ctx;
+    const bank = buffers.current;
+    let cancelled = false;
+
+    for (const name of DUEL_SOUNDS) {
+      fetch(`/audio/duel-fx/${name}.webm`)
+        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+        .then((raw) => ctx.decodeAudioData(raw))
+        .then((buffer) => {
+          if (!cancelled) bank.set(name, buffer);
+        })
+        .catch(() => {
+          /* un son manquant ne doit pas empêcher de jouer */
+        });
+    }
+
+    return () => {
+      cancelled = true;
+      bank.clear();
+      ctxRef.current = null;
+      void ctx.close();
+    };
+  }, []);
+
+  return useCallback((name: DuelSound, gain = 1) => {
+    const { enabled: on, level: lvl } = settings.current;
+    const ctx = ctxRef.current;
+    const buffer = buffers.current.get(name);
+    if (!on || !ctx || !buffer) return;
+
+    if (ctx.state === "suspended") void ctx.resume();
+
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    const volume = ctx.createGain();
+    volume.gain.value = Math.min(1, toAmplitude(lvl) * gain);
+    source.connect(volume).connect(ctx.destination);
+    source.start();
+  }, []);
+}

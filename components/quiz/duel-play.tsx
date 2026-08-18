@@ -1,0 +1,664 @@
+"use client";
+
+import Link from "next/link";
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { submitSession } from "@/app/actions";
+import {
+  abandonDuelAction,
+  advanceDuelRevealAction,
+  setDuelConfidenceAction,
+  setDuelReadyAction,
+  skipDuelRevealBeatsAction,
+  startDuelRevealAction,
+  submitDuelAnswerAction,
+} from "@/app/duel/actions";
+import { DuelMenu } from "@/components/quiz/duel-menu";
+import { DuelResults } from "@/components/quiz/duel-results";
+import { DuelReveal } from "@/components/quiz/duel-reveal";
+import { type DuelSound, useDuelSounds } from "@/components/quiz/duel-sounds";
+import { playerName } from "@/lib/duel/display";
+import type { DuelState } from "@/lib/duel/queries";
+import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
+import { answerMatches } from "@/lib/quiz/match";
+
+/** Fisher-Yates, same as lib/quiz/queries.ts's shuffled — duplicated here since that one isn't meant for client bundles (pulls in the db layer via its neighbors). */
+function shuffle<T>(items: T[]): T[] {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+/**
+ * Slider position → audio amplitude.
+ *
+ * `<audio>.volume` is a linear amplitude, but loudness is perceived roughly
+ * logarithmically: at the middle of a linear slider the music already sounds
+ * nearly as loud as at the top, and everything usable is crammed into the
+ * bottom fifth. Perceived loudness halves about every 10 dB — an amplitude
+ * ratio of ~0.32 — so raising the position to the power 5/3 puts "half as
+ * loud" at the middle of the slider, which is where it reads as being.
+ */
+const VOLUME_CURVE = 5 / 3;
+const toAmplitude = (position: number) => position ** VOLUME_CURVE;
+
+/** Une note par proposition, dans l'ordre où elles s'affichent : parcourir les réponses joue une gamme. */
+const PICK_TONES: DuelSound[] = ["pick", "pick2", "pick3", "pick4"];
+
+export function DuelPlay({ duelId, username }: { duelId: string; username: string }) {
+  const [state, setState] = useState<DuelState | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+  const [myAnswers, setMyAnswers] = useState<{ questionId: string; correct: boolean }[]>([]);
+  const [revealWatched, setRevealWatched] = useState(false);
+  const answeringRef = useRef(false);
+  const statsSubmittedRef = useRef(false);
+
+  // The reveal is shared, so polling has to outlive the duel itself — it's
+  // how one player's "question suivante" reaches the other's screen. It stops
+  // once there is nothing left that either side can change.
+  const revealDone = state?.status === "finished" && (revealWatched || state.revealIndex >= state.totalQuestions);
+  const idle = state?.status === "abandoned" || revealDone;
+  // The countdown, on the other hand, is only meaningful while a question is
+  // open; left running it re-renders this component four times a second
+  // behind the reveal for nothing.
+  const playing = state?.status === "playing";
+  // Le menu a sa propre musique ; les deux ne doivent jamais se chevaucher.
+  const inMenu = state?.status === "waiting";
+
+  const poll = useCallback(async () => {
+    const res = await fetch(`/api/duel/${duelId}`);
+    if (res.ok) setState(await res.json());
+  }, [duelId]);
+
+  useEffect(() => {
+    // Initial fetch inlined (not a bare `poll()` call) so the effect body
+    // itself never synchronously touches setState — same shape as
+    // components/graph/note-panel.tsx's mount-fetch.
+    fetch(`/api/duel/${duelId}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => data && setState(data));
+  }, [duelId]);
+
+  useEffect(() => {
+    if (idle) return;
+    const id = setInterval(poll, 1000);
+    return () => clearInterval(id);
+  }, [poll, idle]);
+
+  // Local tick for a smooth countdown between polls — the timer's source of
+  // truth stays questionStartedAtMs from the server either way.
+  useEffect(() => {
+    if (!playing) return;
+    const id = setInterval(() => setNow(Date.now()), 250);
+    return () => clearInterval(id);
+  }, [playing]);
+
+  const finishReveal = useCallback(() => setRevealWatched(true), []);
+  const advanceReveal = useCallback(
+    (from: number) => {
+      advanceDuelRevealAction(duelId, from).then(poll);
+    },
+    [duelId, poll],
+  );
+  const skipRevealBeats = useCallback(
+    (totalMs: number) => {
+      skipDuelRevealBeatsAction(duelId, totalMs).then(poll);
+    },
+    [duelId, poll],
+  );
+  const startReveal = useCallback(() => {
+    startDuelRevealAction(duelId).then(poll);
+  }, [duelId, poll]);
+
+  // Volume and sound effects are declared here, ahead of the callbacks that
+  // fire them — a `const` referenced before its declaration is in its
+  // temporal dead zone, and useCallback captures it as the component renders.
+  //
+  // The slider position (not the amplitude — see toAmplitude) is remembered
+  // across duels as a preference. Guarded for SSR, where these initialisers
+  // also run. Stored under its own key: the old one held a raw amplitude,
+  // which under the current curve would read as a much louder position than
+  // it was set to.
+  const [level, setLevel] = useState(() => {
+    if (typeof window === "undefined") return 1;
+    const stored = Number(localStorage.getItem("duel-music-volume-full"));
+    return stored > 0 && stored <= 1 ? stored : 1;
+  });
+  const [fxOn, setFxOn] = useState(() => {
+    if (typeof window === "undefined") return true;
+    return localStorage.getItem("duel-fx") !== "off";
+  });
+  // Réglage propre aux bruitages, et plus haut par défaut que la musique :
+  // ce sont des sons brefs qui ponctuent une action, pas un fond continu.
+  const [fxLevel, setFxLevel] = useState(() => {
+    if (typeof window === "undefined") return 0.75;
+    const stored = Number(localStorage.getItem("duel-fx-level"));
+    return stored > 0 && stored <= 1 ? stored : 0.75;
+  });
+  const playFx = useDuelSounds(fxOn, fxLevel);
+  const toggleFx = () => {
+    setFxOn((v) => {
+      localStorage.setItem("duel-fx", v ? "off" : "on");
+      return !v;
+    });
+  };
+  const changeFxLevel = (v: number) => {
+    setFxLevel(v);
+    localStorage.setItem("duel-fx-level", String(v));
+  };
+
+  // Un son par chiffre du décompte, sur le changement de chiffre. La voix est
+  // le seul repère commun aux deux joueurs avant que la question n'arrive.
+  const countdownLeft =
+    playing && state?.questionStartedAtMs && state.currentIndex === 0
+      ? Math.ceil((state.questionStartedAtMs - now) / 1000)
+      : 0;
+  const spokenRef = useRef(0);
+  useEffect(() => {
+    if (countdownLeft <= 0 || countdownLeft > 3 || spokenRef.current === countdownLeft) return;
+    spokenRef.current = countdownLeft;
+    playFx(`count${countdownLeft}` as DuelSound);
+  }, [countdownLeft, playFx]);
+
+  const shuffledChoices = useMemo(() => {
+    if (!state?.question?.choices) return null;
+    return shuffle(state.question.choices);
+  }, [state?.question?.id]); // eslint-disable-line react-hooks/exhaustive-deps -- reshuffle only when the question itself changes, not on every poll
+
+  useEffect(() => {
+    if (state?.status === "finished" && !statsSubmittedRef.current) {
+      statsSubmittedRef.current = true;
+      submitSession(state.theme ?? "culture-generale", myAnswers);
+    }
+  }, [state?.status, state?.theme, myAnswers]);
+
+  const question = state?.question;
+  const myAnswered = state?.myAnswered ?? false;
+  const questionStartedAtMs = state?.questionStartedAtMs ?? null;
+  const [freeText, setFreeText] = useState("");
+
+  // Keyed by question id rather than reset by an effect: a poll can deliver
+  // the next question in the same tick as my own answer, and a
+  // reset-on-change effect would leave the previous value showing for a frame.
+  // `atMs` records when the pick was committed, so the header can show how
+  // long it actually took rather than only what is left.
+  const [pick, setPick] = useState<{ questionId: string; label: string; atMs: number } | null>(null);
+  const mine = pick && pick.questionId === question?.id ? pick : null;
+  const myPick = mine?.label ?? null;
+
+  // A pick can be changed for as long as the clock runs; it's the certainty
+  // rating that commits it. The clock keeps running throughout, so changing
+  // your mind costs speed rather than being free — the timestamp sent with
+  // each change is the one that counts.
+  const recordAnswer = useCallback(
+    (correct: boolean, label: string, tone: DuelSound = "pick") => {
+      if (!question || answeringRef.current) return;
+      answeringRef.current = true;
+      const answeredAtMs = questionStartedAtMs ? Date.now() - questionStartedAtMs : 0;
+      playFx(tone);
+      setPick({ questionId: question.id, label, atMs: answeredAtMs });
+      setMyAnswers((prev) => [
+        ...prev.filter((a) => a.questionId !== question.id),
+        { questionId: question.id, correct },
+      ]);
+      submitDuelAnswerAction(duelId, question.id, correct, label, answeredAtMs).then(() => {
+        answeringRef.current = false;
+        poll();
+      });
+    },
+    [duelId, poll, question, questionStartedAtMs, playFx],
+  );
+
+  const rateAnswer = useCallback(
+    (value: Confidence) => {
+      if (!question) return;
+      playFx("commit");
+      // La rêverie ne se déclenche que si l'attente commence réellement :
+      // quand l'autre a déjà terminé, la question tourne aussitôt.
+      if (!state?.opponentStaked) window.setTimeout(() => playFx("waiting", 0.55), 700);
+      setDuelConfidenceAction(duelId, question.id, value).then(poll);
+    },
+    [duelId, poll, question, playFx, state?.opponentStaked],
+  );
+
+  const handleAnswer = useCallback(
+    (choice: string, index: number) =>
+      recordAnswer(choice === question?.answer, choice, PICK_TONES[index % PICK_TONES.length]),
+    [recordAnswer, question],
+  );
+  const handleFreeAnswer = useCallback(() => {
+    if (!question || !freeText.trim()) return;
+    recordAnswer(answerMatches(freeText, question.answer, question.acceptedAnswers), freeText.trim());
+  }, [recordAnswer, question, freeText]);
+
+  // Background music — off by default, only shown at all once a track
+  // actually exists in public/audio/duel/ (see app/api/duel/tracks). Random
+  // order, reshuffled each time the playlist loops back to the start.
+  const [tracks, setTracks] = useState<string[]>([]);
+  // Le thème du menu : une seule piste, en boucle, distincte du fond des
+  // questions. Déposer un fichier dans public/audio/duel-menu/ suffit.
+  const [menuTrack, setMenuTrack] = useState<string | null>(null);
+  const menuAudioRef = useRef<HTMLAudioElement>(null);
+  // Le duel s'ouvre en musique : c'est un jeu, pas un formulaire. Le bouton
+  // sert à la couper, plus à la lancer.
+  const [musicOn, setMusicOn] = useState(true);
+  // Les navigateurs refusent le son tant qu'aucun geste n'a eu lieu sur la
+  // page. Ce drapeau bascule au premier clic et relance les deux lecteurs,
+  // qui savent déjà lequel des deux doit sonner.
+  const [unlocked, setUnlocked] = useState(false);
+  const [playOrder, setPlayOrder] = useState<string[]>([]);
+  const [trackIndex, setTrackIndex] = useState(0);
+  // Slider position (not amplitude — see toAmplitude), remembered across
+  // duels as a preference. Guarded for SSR, where this initializer also runs.
+  // Stored under its own key: the old one held a raw amplitude, which under
+  // the new curve would read as a much louder position than it was set to.
+  const audioRef = useRef<HTMLAudioElement>(null);
+  // Read by the playback effect, which must not re-run every time the slider
+  // moves — restarting a track on each drag step would be worse than the
+  // volume being briefly wrong.
+  const levelRef = useRef(level);
+
+  const changeLevel = (v: number) => {
+    setLevel(v);
+    levelRef.current = v;
+    localStorage.setItem("duel-music-volume-full", String(v));
+  };
+
+  // `volume` isn't a recognized JSX prop for <audio> in React's DOM typings
+  // (despite React supporting it at runtime) — set imperatively instead.
+  // Also re-applied once `tracks` arrives, since the element only mounts then.
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.volume = toAmplitude(level);
+  }, [level, tracks]);
+
+  useEffect(() => {
+    fetch("/api/duel/tracks")
+      .then((res) => (res.ok ? res.json() : { tracks: [] }))
+      .then((data: { tracks?: string[]; menu?: string[] }) => {
+        setTracks(data.tracks ?? []);
+        // Un thème de menu tiré au hasard : deux parties d'affilée n'ouvrent
+        // pas sur la même musique.
+        const menu = data.menu ?? [];
+        setMenuTrack(menu.length ? menu[Math.floor(Math.random() * menu.length)] : null);
+      });
+  }, []);
+
+  // La liste de lecture se constitue à l'arrivée des pistes — la musique étant
+  // allumée d'emblée, il n'y a plus de clic pour la déclencher. Dérivée du
+  // rendu plutôt que posée par un effet : un setState synchrone dans un effet
+  // provoquerait un second rendu pour rien.
+  const order = playOrder.length ? playOrder : tracks;
+
+  // Premier geste sur la page : les navigateurs y autorisent enfin le son.
+  useEffect(() => {
+    if (unlocked) return;
+    const unlock = () => setUnlocked(true);
+    window.addEventListener("pointerdown", unlock, { once: true });
+    window.addEventListener("keydown", unlock, { once: true });
+    return () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+  }, [unlocked]);
+
+  const toggleMusic = useCallback(() => {
+    setMusicOn((prev) => {
+      const next = !prev;
+      if (next && tracks.length > 0) {
+        setPlayOrder(shuffle(tracks));
+        setTrackIndex(0);
+      }
+      return next;
+    });
+  }, [tracks]);
+
+  useEffect(() => {
+    const el = audioRef.current;
+    if (!el) return;
+    // Re-applied here, and again on loadeddata below, rather than trusting the
+    // effect that watches `level`: a track starts playing on a source that was
+    // just swapped in, and the first moments would otherwise come out at
+    // whatever volume the element happened to carry — full, in practice.
+    el.volume = toAmplitude(levelRef.current);
+    if (musicOn && !inMenu) el.play().catch(() => {});
+    else el.pause();
+  }, [musicOn, trackIndex, inMenu, unlocked]);
+
+  // Le thème du menu s'arrête dès que la partie commence — sans quoi les deux
+  // musiques se chevaucheraient, l'élément du menu survivant à son écran.
+  useEffect(() => {
+    const el = menuAudioRef.current;
+    if (!el) return;
+    el.volume = toAmplitude(levelRef.current);
+    if (inMenu && musicOn) el.play().catch(() => {});
+    else el.pause();
+  }, [inMenu, musicOn, unlocked]);
+
+  const handleTrackEnded = useCallback(() => {
+    if (trackIndex + 1 >= order.length) {
+      setPlayOrder(shuffle(tracks));
+      setTrackIndex(0);
+    } else {
+      setTrackIndex((i) => i + 1);
+    }
+  }, [trackIndex, order.length, tracks]);
+
+  if (!state) return <div className="mx-auto max-w-lg px-6 py-10 text-sm text-muted-foreground">Chargement…</div>;
+
+  const isHost = username === state.hostUsername;
+  const opponentUsername = isHost ? state.guestUsername : state.hostUsername;
+
+  let body: ReactNode;
+
+  if (state.status === "waiting") {
+    const myReady = isHost ? state.hostReady : state.guestReady;
+    const theirReady = isHost ? state.guestReady : state.hostReady;
+    body = (
+      <DuelMenu
+        code={state.code}
+        me={playerName(username)}
+        them={opponentUsername ? playerName(opponentUsername) : null}
+        myReady={myReady}
+        theirReady={theirReady}
+        totalQuestions={state.totalQuestions}
+        mode={state.mode}
+        timerSeconds={state.timerSeconds}
+        onReady={() => {
+          playFx("commit");
+          setDuelReadyAction(duelId).then(poll);
+        }}
+      />
+    );
+  } else if (state.status === "abandoned") {
+    body = (
+      <div className="mx-auto max-w-md px-6 py-10 text-center">
+        <p className="mb-4 text-sm text-muted-foreground">Ce duel a été abandonné.</p>
+        <Link href="/" className="text-sm underline">
+          Nouveau duel
+        </Link>
+      </div>
+    );
+  } else if (state.status === "finished") {
+    // The reveal first, then the figures.
+    body =
+      revealWatched || state.revealIndex >= state.totalQuestions ? (
+        <DuelResults state={state} isHost={isHost} myUsername={username} opponentUsername={opponentUsername} playFx={playFx} />
+      ) : (
+        <DuelReveal
+          state={state}
+          isHost={isHost}
+          myUsername={username}
+          opponentUsername={opponentUsername}
+          onStart={startReveal}
+          onAdvance={advanceReveal}
+          onSkipBeats={skipRevealBeats}
+          onDone={finishReveal}
+          playFx={playFx}
+        />
+      );
+  } else {
+    const elapsedMs = state.questionStartedAtMs ? now - state.questionStartedAtMs : 0;
+    // Le départ est daté en avance côté serveur : tant que le temps écoulé est
+    // négatif, on est dans le décompte, et le chrono de la question n'a pas
+    // encore commencé.
+    const countdown = elapsedMs < 0 ? Math.ceil(-elapsedMs / 1000) : 0;
+    const limitMs = state.timerSeconds * 1000;
+    const timeUp = elapsedMs >= limitMs;
+    // The clock never stops: picking an answer doesn't buy any time, so
+    // hesitating between two options is paid for in speed bonus.
+    const running = Math.min(1, Math.max(0, 1 - elapsedMs / limitMs));
+    // Picking stays open until the rating commits it, or the clock closes it.
+    const locked = state.myStaked || timeUp || countdown > 0;
+    const owesRating = myAnswered && !state.myStaked;
+
+    body = (
+      <div className="mx-auto max-w-2xl px-6 py-10">
+        {/* Le décompte, par-dessus tout : la partie ne commence plus sur un
+            changement d'écran mais sur un départ annoncé. */}
+        {countdown > 0 && (
+          <div className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center">
+            <span
+              key={countdown}
+              className="duel-boing candy-word text-[10rem] leading-none"
+              style={{ ["--candy-tone" as string]: "var(--candy-gold)" }}
+            >
+              {countdown}
+            </span>
+          </div>
+        )}
+        <div className="mb-4 flex items-center justify-between gap-4 text-sm text-muted-foreground">
+          <span>
+            Question {state.currentIndex + 1}/{state.totalQuestions}
+          </span>
+          {/* No running score, and no right/wrong — everything is held back for
+              the reveal at the end. All that's shown is whether the opponent
+              has committed to an answer yet. */}
+          <span className="flex items-center gap-1.5 text-xs">
+            <span
+              className={`inline-block size-2 rounded-full transition ${
+                state.opponentStaked
+                  ? "bg-emerald-500"
+                  : state.opponentAnswered
+                    ? "duel-pulse bg-sky-500"
+                    : "duel-pulse bg-muted-foreground/50"
+              }`}
+            />
+            {playerName(opponentUsername)}{" "}
+            {state.opponentStaked ? "a terminé" : state.opponentAnswered ? "s'évalue…" : "réfléchit…"}
+          </span>
+          <button type="button" onClick={() => abandonDuelAction(duelId)} className="text-xs underline">
+            Quitter
+          </button>
+        </div>
+        {/* No figure: a countdown in seconds turns the question into a maths
+            problem you also have to read. The bar alone says how much is
+            left, and turns red when it stops being comfortable. */}
+        <div
+          className="mb-4 h-4 w-full overflow-hidden rounded-full border-[3px] border-foreground/15"
+          style={{ background: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
+        >
+          <div
+            className={`h-full rounded-full transition-all duration-200 ease-linear ${running < 0.25 ? "duel-pulse" : ""}`}
+            style={{
+              width: `${running * 100}%`,
+              background: running < 0.25 ? "var(--candy-lose)" : "var(--candy-p1)",
+            }}
+          />
+        </div>
+        {question && (
+          <div key={question.id} className="duel-rise">
+            {/* La question dans sa propre carte, comme au reveal : c'est le
+                sujet de l'écran, et un simple paragraphe la laissait flotter
+                au-dessus des propositions sans rien affirmer. */}
+            <div className="duel-drop candy-card mb-4 px-5 py-4">
+              {question.image && (
+                // eslint-disable-next-line @next/next/no-img-element -- remote illustration (Wikimedia), not an optimizable local asset
+                <img
+                  src={question.image}
+                  alt=""
+                  className="mb-3 max-h-48 w-auto rounded-xl border-[3px] border-foreground/15 object-contain"
+                />
+              )}
+              <p className="text-xl font-extrabold leading-snug sm:text-2xl">{question.question}</p>
+            </div>
+
+            {state.mode === "libre" ? (
+              <div className="mb-4 flex gap-2">
+                <input
+                  value={freeText}
+                  disabled={locked}
+                  onChange={(e) => setFreeText(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && handleFreeAnswer()}
+                  placeholder="Ta réponse…"
+                  className="flex-1 rounded-full border-[3px] border-foreground/15 bg-card px-5 py-3 text-base font-semibold outline-none transition focus:border-foreground/35 disabled:opacity-50"
+                  style={myPick ? { borderColor: "var(--candy-p1)" } : undefined}
+                />
+                <button
+                  type="button"
+                  disabled={locked || !freeText.trim()}
+                  onClick={handleFreeAnswer}
+                  className="candy-btn px-5 py-3 text-base text-white disabled:opacity-50"
+                  style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
+                >
+                  Valider
+                </button>
+              </div>
+            ) : (
+              <div className="mb-4 space-y-2">
+                {shuffledChoices?.map((choice, i) => (
+                  <button
+                    key={choice}
+                    type="button"
+                    disabled={locked}
+                    onClick={() => handleAnswer(choice, i)}
+                    className={`duel-drop candy-btn block w-full px-5 py-3.5 text-left text-base disabled:cursor-default ${
+                      choice === myPick
+                        ? "text-white"
+                        : locked
+                          ? "bg-card/40 opacity-50"
+                          : "bg-card"
+                    }`}
+                    style={{
+                      animationDelay: `${i * 70}ms`,
+                      ...(choice === myPick ? { background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" } : {}),
+                    }}
+                  >
+                    {choice}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* The rating comes after the answer and outside the clock. Made
+                to race the timer it measures how fast a button can be
+                clicked; given its own moment it measures what it's for —
+                what you claimed before you knew. */}
+            {owesRating && (
+              <div className="duel-drop candy-panel mb-4 p-4">
+                <p className="mb-1 text-sm font-medium">
+                  {timeUp ? "Chrono terminé." : "Tu peux encore changer d'avis."}
+                </p>
+                <p className="mb-3 text-xs text-muted-foreground">
+                  Hors chrono : à quel point en es-tu sûr·e ? C&apos;est ce choix qui valide ta réponse et fait avancer
+                  le duel.
+                </p>
+                {/* Big targets: this is the one click that commits the answer
+                    and moves the duel on, and it's made under the pressure of
+                    the other player waiting. */}
+                <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+                  {CONFIDENCE_OPTIONS.map((opt, i) => (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => rateAnswer(opt.value)}
+                      // Le survol accuse réception du geste avant le vrai
+                      // clic : cinq grandes tuiles qu'on parcourt du regard
+                      // méritent de répondre au passage.
+                      onPointerEnter={() => playFx("option", 0.5)}
+                      style={{ animationDelay: `${i * 80}ms` }}
+                      className="duel-boing candy-btn flex flex-col items-center gap-1.5 bg-card px-1.5 py-4"
+                    >
+                      <span className="text-3xl leading-none">{opt.emoji}</span>
+                      <span className="text-center text-[0.7rem] font-extrabold leading-tight sm:text-xs">{opt.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <p className="mt-3 text-xs text-muted-foreground">
+              {timeUp && !myAnswered
+                ? "Temps écoulé — pas de réponse pour toi."
+                : state.myStaked
+                  ? `En attente de ${playerName(opponentUsername)}…`
+                  : " "}
+            </p>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    // `relative z-10` : le décor du duel est fixe avec un z-index de 0, et
+    // sans contexte d'empilement explicite ici il passerait devant.
+    <div className="relative z-10">
+      {/* Mounted above the phases rather than inside the playing screen: an
+          <audio> element that unmounts stops playing, and the music used to
+          cut out the moment the last question was answered — precisely when
+          the reveal starts and the sound is doing the most work. */}
+      {/* Deux réglages séparés, et non un seul comme auparavant : baisser une
+          musique de fond trop présente emportait aussi les bruitages, qui
+          eux portent le jeu. Les bruitages existent même sans piste dans
+          public/audio/duel, leur réglage ne dépend donc pas d'elles. */}
+      <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-end gap-x-4 gap-y-2 px-6 pt-6 text-muted-foreground">
+        <span className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleFx}
+            title={fxOn ? "Couper les bruitages" : "Activer les bruitages"}
+            className="text-base transition hover:opacity-70"
+          >
+            {fxOn ? "🔊" : "🔇"}
+          </button>
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.02}
+            value={fxLevel}
+            disabled={!fxOn}
+            onChange={(e) => changeFxLevel(Number(e.target.value))}
+            title={`Bruitages : ${Math.round(fxLevel * 100)} %`}
+            className="h-1 w-20 accent-foreground disabled:opacity-40"
+          />
+        </span>
+
+        {menuTrack && (
+          <audio
+            ref={menuAudioRef}
+            src={menuTrack}
+            loop
+            onLoadedData={(e) => {
+              e.currentTarget.volume = toAmplitude(levelRef.current);
+            }}
+          />
+        )}
+
+        {(tracks.length > 0 || menuTrack) && (
+          <span className="flex items-center gap-2">
+            <audio
+              ref={audioRef}
+              src={order[trackIndex]}
+              onLoadedData={(e) => {
+                e.currentTarget.volume = toAmplitude(levelRef.current);
+              }}
+              onEnded={handleTrackEnded}
+            />
+            <button
+              type="button"
+              onClick={toggleMusic}
+              title={musicOn ? "Mettre la musique en pause" : "Lancer la musique"}
+              className="text-sm transition hover:opacity-70"
+            >
+              {musicOn ? "⏸ 🎵" : "▶ 🎵"}
+            </button>
+            <input
+              type="range"
+              min={0}
+              max={1}
+              step={0.02}
+              value={level}
+              onChange={(e) => changeLevel(Number(e.target.value))}
+              title={`Musique : ${Math.round(level * 100)} %`}
+              className="h-1 w-20 accent-foreground"
+            />
+          </span>
+        )}
+      </div>
+      {body}
+    </div>
+  );
+}

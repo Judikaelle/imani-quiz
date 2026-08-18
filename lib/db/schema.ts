@@ -1,0 +1,455 @@
+import { sql } from "drizzle-orm";
+import {
+  index,
+  integer,
+  real,
+  sqliteTable,
+  text,
+  uniqueIndex,
+} from "drizzle-orm/sqlite-core";
+
+export const document = sqliteTable("document", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  title: text("title").notNull().default(""),
+  slug: text("slug").notNull().unique(),
+  // ProseMirror JSON document — the editing authority.
+  contentJson: text("content_json", { mode: "json" }).notNull(),
+  // Denormalized plain text, kept in sync on save, feeds document_fts.
+  contentText: text("content_text").notNull().default(""),
+  // Wikipedia-style summary box (portrait + label/value rows) shown beside
+  // the article — optional, populated mainly for personne/ouvrage fiches.
+  infobox: text("infobox", { mode: "json" }).$type<{
+    image?: string;
+    fields: { label: string; value: string }[];
+  } | null>(),
+  // Denormalized "label value" pairs from `infobox.fields`, kept in sync on
+  // save, feeds document_fts — lets search match "Nolan" against a film
+  // whose infobox has Réalisateur: Christopher Nolan even though that name
+  // never appears in the body prose.
+  infoboxText: text("infobox_text").notNull().default(""),
+  // "Essentiel" reading mode — a handful of 2-3 line points (one per
+  // theme/section), authored by hand alongside the full content (no
+  // runtime AI in this app, same reasoning as quiz_question.mnemonic).
+  // Optional: older fiches simply have none yet, and the "Essentiel/Complet"
+  // toggle only appears when this is non-empty.
+  essentials: text("essentials", { mode: "json" }).$type<{ label: string; text: string }[] | null>(),
+  status: text("status", { enum: ["active", "archived", "trashed"] })
+    .notNull()
+    .default("active"),
+  createdAt: integer("created_at", { mode: "timestamp" })
+    .notNull()
+    .default(sql`(unixepoch())`),
+  updatedAt: integer("updated_at", { mode: "timestamp" })
+    .notNull()
+    .default(sql`(unixepoch())`),
+});
+
+export const entityType = sqliteTable("entity_type", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  slug: text("slug").notNull().unique(), // 'concept', 'mot-anglais', 'projet'
+  name: text("name").notNull(),
+  color: text("color"),
+});
+
+export const documentType = sqliteTable(
+  "document_type",
+  {
+    documentId: text("document_id")
+      .notNull()
+      .references(() => document.id, { onDelete: "cascade" }),
+    typeId: text("type_id")
+      .notNull()
+      .references(() => entityType.id, { onDelete: "cascade" }),
+  },
+  (t) => [
+    uniqueIndex("document_type_pk").on(t.documentId, t.typeId),
+    // The composite PK index above only serves lookups by documentId (or
+    // documentId+typeId) — typeId alone, the far more common direction
+    // ("every document with type X", used by nearly every tag/theme filter
+    // in the app), fell back to a full scan of `document` for each request.
+    // Measured directly against production: this took a "select documents
+    // with type X" query from 344-880ms down to ~20ms.
+    index("document_type_type_id").on(t.typeId),
+  ],
+);
+
+export const block = sqliteTable(
+  "block",
+  {
+    id: text("id").primaryKey(), // stable id generated in the editor
+    documentId: text("document_id")
+      .notNull()
+      .references(() => document.id, { onDelete: "cascade" }),
+    position: integer("position").notNull(),
+    text: text("text").notNull().default(""),
+    checksum: text("checksum").notNull(),
+  },
+  (t) => [index("block_doc_position").on(t.documentId, t.position)],
+);
+
+export const link = sqliteTable(
+  "link",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    sourceDocId: text("source_doc_id")
+      .notNull()
+      .references(() => document.id, { onDelete: "cascade" }),
+    sourceBlockId: text("source_block_id").references(() => block.id, {
+      onDelete: "set null",
+    }),
+    targetDocId: text("target_doc_id")
+      .notNull()
+      .references(() => document.id, { onDelete: "cascade" }),
+    kind: text("kind", {
+      enum: [
+        "reference",
+        "defines",
+        "example_of",
+        "contradicts",
+        "supports",
+        "prerequisite_of",
+        "traduction",
+      ],
+    })
+      .notNull()
+      .default("reference"),
+    origin: text("origin", { enum: ["human", "ai"] })
+      .notNull()
+      .default("human"),
+    createdAt: integer("created_at", { mode: "timestamp" })
+      .notNull()
+      .default(sql`(unixepoch())`),
+  },
+  (t) => [
+    index("link_target").on(t.targetDocId),
+    index("link_source").on(t.sourceDocId),
+  ],
+);
+
+export const card = sqliteTable("card", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  documentId: text("document_id")
+    .notNull()
+    .references(() => document.id, { onDelete: "cascade" }),
+  blockId: text("block_id").references(() => block.id, {
+    onDelete: "set null",
+  }),
+  // Set only for a card born from promoteQuestionToCard (lib/quiz/queries.ts)
+  // — distinguishes a chronically-missed quiz question's card from an
+  // ordinary Apprentissage word/rule card, which otherwise share this same
+  // table and have no other reliable way to tell them apart.
+  sourceQuestionId: text("source_question_id").references(() => quizQuestion.id, {
+    onDelete: "set null",
+  }),
+  front: text("front").notNull(),
+  back: text("back").notNull(),
+  state: text("state", {
+    enum: ["new", "learning", "review", "relearning"],
+  })
+    .notNull()
+    .default("new"),
+  due: integer("due", { mode: "timestamp" }),
+  stability: real("stability"),
+  difficulty: real("difficulty"),
+  reps: integer("reps").notNull().default(0),
+  lapses: integer("lapses").notNull().default(0),
+  // ts-fsrs's Card.learning_steps/scheduled_days — needed to resume
+  // scheduling correctly for cards mid-(re)learning, not just cosmetic.
+  learningSteps: integer("learning_steps").notNull().default(0),
+  scheduledDays: real("scheduled_days").notNull().default(0),
+  lastReview: integer("last_review", { mode: "timestamp" }),
+});
+
+export const reviewLog = sqliteTable("review_log", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  cardId: text("card_id")
+    .notNull()
+    .references(() => card.id, { onDelete: "cascade" }),
+  rating: integer("rating").notNull(),
+  state: text("state").notNull(),
+  stability: real("stability"),
+  difficulty: real("difficulty"),
+  reviewedAt: integer("reviewed_at", { mode: "timestamp" })
+    .notNull()
+    .default(sql`(unixepoch())`),
+});
+
+export const quizQuestion = sqliteTable(
+  "quiz_question",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    documentId: text("document_id")
+      .notNull()
+      .references(() => document.id, { onDelete: "cascade" }),
+    mode: text("mode", { enum: ["qcm", "libre"] }).notNull(),
+    question: text("question").notNull(),
+    // Optional illustration shown above the question (a country flag, a
+    // painting...) — a local /uploads/ path, same convention as infobox.image.
+    image: text("image"),
+    // qcm: 4 options (including the correct one, order fixed at creation); libre: null.
+    choices: text("choices", { mode: "json" }).$type<string[] | null>(),
+    answer: text("answer").notNull(),
+    // qcm only — maps each WRONG choice's exact text to a short note on why
+    // it's wrong specifically (not just "the answer is X"). Optional and
+    // sparse: only authored for newer questions, nullable so older ones
+    // degrade gracefully to the plain `explanation` on a wrong answer.
+    choiceNotes: text("choice_notes", { mode: "json" }).$type<Record<string, string> | null>(),
+    // libre only — alternate valid forms of the answer ("3" for "trois"),
+    // authored deliberately rather than guessed via numeral/word conversion.
+    acceptedAnswers: text("accepted_answers", { mode: "json" }).$type<string[] | null>(),
+    // Shown after every reveal, right or wrong — a sentence or two of
+    // context, not just pass/fail.
+    explanation: text("explanation"),
+    // Optional memory aid (wordplay, image, acronym...) — authored ahead of
+    // time like everything else here, never generated at request time (no
+    // AI embedded in the running app). Surfaced especially when replaying
+    // mistakes, where the goal is retention, not just re-testing.
+    mnemonic: text("mnemonic"),
+    // Whether the claim in question+answer has been re-checked against its
+    // cited source (not just that the source link resolves — that only
+    // proves the URL is alive, not that the fact is accurate). "flagged"
+    // means the check found a discrepancy — see factCheckNote.
+    factCheck: text("fact_check", { enum: ["unverified", "verified", "flagged"] })
+      .notNull()
+      .default("unverified"),
+    // Only meaningful when factCheck = "flagged" — what the source actually
+    // says, for human review on the Vérification page.
+    factCheckNote: text("fact_check_note"),
+    // A question missed often enough (see CHRONIC_MISS_THRESHOLD in
+    // lib/quiz/queries.ts) can be turned into its own FSRS card for
+    // individualized spaced repetition, on top of staying in the normal
+    // quiz rotation — this just guards against re-offering that promotion
+    // once it's been done.
+    promotedToCard: integer("promoted_to_card", { mode: "boolean" }).notNull().default(false),
+    createdAt: integer("created_at", { mode: "timestamp" })
+      .notNull()
+      .default(sql`(unixepoch())`),
+  },
+  (t) => [
+    index("quiz_question_document").on(t.documentId),
+    // listFlaggedQuestions() filters on this directly — was a full scan of
+    // all ~2800 questions (~400-950ms), same class of issue as
+    // document_type_type_id above.
+    index("quiz_question_fact_check").on(t.factCheck),
+  ],
+);
+
+// A completed round (10 questions) — `theme` is the entity_type slug filter
+// used, or null for "Tout". Written once at the end of the round so an
+// abandoned mid-session never shows up as a phantom low score.
+export const quizSession = sqliteTable("quiz_session", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  theme: text("theme"),
+  score: integer("score").notNull(),
+  total: integer("total").notNull(),
+  completedAt: integer("completed_at", { mode: "timestamp" })
+    .notNull()
+    .default(sql`(unixepoch())`),
+});
+
+export const quizAttempt = sqliteTable(
+  "quiz_attempt",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    sessionId: text("session_id")
+      .notNull()
+      .references(() => quizSession.id, { onDelete: "cascade" }),
+    questionId: text("question_id")
+      .notNull()
+      .references(() => quizQuestion.id, { onDelete: "cascade" }),
+    correct: integer("correct", { mode: "boolean" }).notNull(),
+    // Certainty-Based Marking (optional — many answers predate this field,
+    // and a player can still skip picking one on any given question): lets
+    // mastery stats eventually distinguish a confidently-correct answer from
+    // a lucky guess, and a confidently-wrong one (worth flagging harder than
+    // a hesitant miss) from ordinary uncertainty.
+    confidence: text("confidence", { enum: ["low", "unsure", "medium", "high", "certain"] }),
+    answeredAt: integer("answered_at", { mode: "timestamp" })
+      .notNull()
+      .default(sql`(unixepoch())`),
+  },
+  (t) => [index("quiz_attempt_question").on(t.questionId), index("quiz_attempt_session").on(t.sessionId)],
+);
+
+// Live state for a 1v1 quiz duel — deliberately separate from
+// quizSession/quizAttempt, which stay untouched: each player's own personal
+// history is written normally (via the existing submitSession) once the
+// duel ends, using their own DB. These two tables only ever live in one
+// arbiter database (Pierre's, hardcoded in lib/duel/queries.ts) regardless
+// of which of the two accounts is host or guest — there is no shared
+// database between the two users, so a duel needs a single source of truth
+// for its live-synced state, and the shared question data (culture-générale
+// only, see matchesTheme in lib/quiz/queries.ts) already lives there too.
+export const duelSession = sqliteTable("duel_session", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  code: text("code").notNull().unique(),
+  hostUsername: text("host_username").notNull(),
+  guestUsername: text("guest_username"),
+  // Fixed at creation, same for both players — never the per-user weighted
+  // selection getSessionQuestions does, which would make the duel unfair.
+  questionIds: text("question_ids", { mode: "json" }).notNull().$type<string[]>(),
+  // Chosen by the host at creation — see lib/duel/queries.ts's createDuel.
+  mode: text("mode", { enum: ["qcm", "libre"] }).notNull().default("qcm"),
+  timerSeconds: integer("timer_seconds").notNull().default(15),
+  // null = every cg-* subject mixed ("culture-generale" aggregate, see
+  // matchesTheme in lib/quiz/queries.ts) — same convention as quizSession.theme.
+  theme: text("theme"),
+  status: text("status", { enum: ["waiting", "playing", "finished", "abandoned"] })
+    .notNull()
+    .default("waiting"),
+  currentIndex: integer("current_index").notNull().default(0),
+  // Server-authoritative clock for the current question's countdown — both
+  // clients compute remaining time from this via polling instead of running
+  // their own independent timers, which would drift apart.
+  questionStartedAt: integer("question_started_at", { mode: "timestamp" }),
+  hostReady: integer("host_ready", { mode: "boolean" }).notNull().default(false),
+  guestReady: integer("guest_ready", { mode: "boolean" }).notNull().default(false),
+  // Which question the end-of-duel reveal is currently showing. Shared, not
+  // per-client: the reveal is watched together, and either player advances it
+  // for both — same reason questionStartedAt is server-side during play.
+  revealIndex: integer("reveal_index").notNull().default(0),
+  // When that question's reveal started. The beats inside a question used to
+  // be timed from each client's own arrival on it, which put the two screens
+  // up to a poll apart for the whole sequence; timed from here they play
+  // together.
+  revealStartedAt: integer("reveal_started_at", { mode: "timestamp" }),
+  createdAt: integer("created_at", { mode: "timestamp" })
+    .notNull()
+    .default(sql`(unixepoch())`),
+});
+
+export const duelAnswer = sqliteTable(
+  "duel_answer",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    duelSessionId: text("duel_session_id")
+      .notNull()
+      .references(() => duelSession.id, { onDelete: "cascade" }),
+    username: text("username").notNull(),
+    questionId: text("question_id").notNull(),
+    correct: integer("correct", { mode: "boolean" }).notNull(),
+    // What was actually picked (the choice's own text, or the typed answer in
+    // libre mode). `correct` alone can say a player was wrong but not what
+    // they said, which is the interesting half during the end-of-duel reveal.
+    // Nullable: answers recorded before this column existed have none.
+    choice: text("choice"),
+    // Same Certainty-Based Marking as quizAttempt.confidence, optional for
+    // the same reason (answers before this field existed, and a player can
+    // skip it under time pressure) — feeds getDuelCalibration.
+    confidence: text("confidence", { enum: ["low", "unsure", "medium", "high", "certain"] }),
+    // Client-measured response time, in ms since questionStartedAt — purely
+    // for the "who was faster" line on the results screen, not used for
+    // scoring.
+    answeredAtMs: integer("answered_at_ms").notNull(),
+    createdAt: integer("created_at", { mode: "timestamp" })
+      .notNull()
+      .default(sql`(unixepoch())`),
+  },
+  (t) => [
+    index("duel_answer_session").on(t.duelSessionId),
+    uniqueIndex("duel_answer_unique").on(t.duelSessionId, t.username, t.questionId),
+  ],
+);
+
+// "Steelman" prompt (Home page) — surfaces a fiche you're presumably
+// confident about and asks for the strongest counter-argument, purely as a
+// writing exercise (nothing here changes the fiche's own content). History
+// kept rather than one-per-document, since revisiting the same fiche later
+// with a different counter-argument is exactly the kind of thing worth
+// being able to compare.
+export const steelmanEntry = sqliteTable("steelman_entry", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  documentId: text("document_id")
+    .notNull()
+    .references(() => document.id, { onDelete: "cascade" }),
+  counterArgument: text("counter_argument").notNull(),
+  createdAt: integer("created_at", { mode: "timestamp" })
+    .notNull()
+    .default(sql`(unixepoch())`),
+});
+
+// Tracking state for a film/série/livre/jeu vidéo — one row per document,
+// separate from `infobox` (descriptive facts: réalisateur, genre...)
+// because status/rating/completedAt need to be filterable and sortable
+// (the wishlist view is just `status = 'a-voir'`), which a free-form
+// label/value list can't support.
+export const oeuvre = sqliteTable("oeuvre", {
+  documentId: text("document_id")
+    .primaryKey()
+    .references(() => document.id, { onDelete: "cascade" }),
+  medium: text("medium", { enum: ["film", "serie", "livre", "jeu-video"] }).notNull(),
+  status: text("status", { enum: ["a-voir", "en-cours", "termine", "arrete"] }).notNull(),
+  rating: integer("rating"), // 0-10, null = pas noté
+  completedAt: integer("completed_at", { mode: "timestamp" }),
+});
+
+// A named, persisted filter combo on top of `listOeuvres` (medium/status/
+// rating/sort) — the "vue sauvegardée" idea (Anytype Sets, Vikunja saved
+// filters): revisit "jeux vidéo terminés notés ≥8" without re-picking
+// filters every time. Null fields mean "tous" for that dimension.
+export const oeuvreCollection = sqliteTable("oeuvre_collection", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  name: text("name").notNull(),
+  medium: text("medium", { enum: ["film", "serie", "livre", "jeu-video"] }),
+  status: text("status", { enum: ["a-voir", "en-cours", "termine", "arrete"] }),
+  ratingMin: integer("rating_min"),
+  sort: text("sort", { enum: ["completed", "added", "rating", "title"] })
+    .notNull()
+    .default("completed"),
+  createdAt: integer("created_at", { mode: "timestamp" })
+    .notNull()
+    .default(sql`(unixepoch())`),
+});
+
+// Human-readable log of shipped features/fixes, written by whoever (me, in a
+// Claude Code session) makes a user-visible change — so "what did that last
+// change actually do" has an answer inside the app itself, not just buried
+// in chat history. Plain insert-only log, ordered by id (insertion order).
+export const changelogEntry = sqliteTable("changelog_entry", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  createdAt: integer("created_at", { mode: "timestamp" })
+    .notNull()
+    .default(sql`(unixepoch())`),
+});
+
+// Snapshot of a document's content right before it gets overwritten —
+// written by updateDocument, throttled (see SNAPSHOT_THROTTLE_MS) so a
+// single editing session or script run collapses into one entry instead of
+// one per 500ms autosave tick. Read-only after insertion, insert-only log
+// like changelogEntry.
+export const documentVersion = sqliteTable(
+  "document_version",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    documentId: text("document_id")
+      .notNull()
+      .references(() => document.id, { onDelete: "cascade" }),
+    title: text("title").notNull(),
+    contentJson: text("content_json", { mode: "json" }).notNull(),
+    contentText: text("content_text").notNull().default(""),
+    createdAt: integer("created_at", { mode: "timestamp" })
+      .notNull()
+      .default(sql`(unixepoch())`),
+  },
+  (t) => [index("document_version_document").on(t.documentId, t.createdAt)],
+);
