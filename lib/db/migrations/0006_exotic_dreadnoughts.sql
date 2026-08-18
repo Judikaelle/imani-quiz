@@ -1,0 +1,1 @@
+ALTER TABLE `document` ADD `infobox` text;

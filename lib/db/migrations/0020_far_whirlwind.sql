@@ -1,0 +1,1 @@
+CREATE INDEX `document_type_type_id` ON `document_type` (`type_id`);

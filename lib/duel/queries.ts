@@ -294,7 +294,8 @@ function scorePlayer(
   return summary;
 }
 
-function scoreDuel(
+/** Exported for lib/duel/match.ts, which scores each finished round the same way a finished solo duel is scored. */
+export function scoreDuel(
   questionIds: string[],
   hostUsername: string,
   guestUsername: string | null,
@@ -321,7 +322,8 @@ function randomCode(length = 5): string {
   return code;
 }
 
-async function uniqueCode(db: DrizzleDb): Promise<string> {
+/** Exported for lib/duel/match.ts, which creates duel_session rows (match rounds) the same way createDuel does. */
+export async function uniqueCode(db: DrizzleDb): Promise<string> {
   for (let attempt = 0; attempt < 10; attempt++) {
     const code = randomCode();
     const existing = await db.select({ id: duelSession.id }).from(duelSession).where(eq(duelSession.code, code)).get();
@@ -350,7 +352,8 @@ const DUEL_NO_REPEAT_SESSIONS = 5;
  * subject still yields a full round instead of falling straight back to an
  * unconstrained draw.
  */
-async function pickDuelQuestions(count: number, mode: "qcm" | "libre", theme: string | null): Promise<string[]> {
+/** Exported for lib/duel/match.ts, which draws each match round's questions the same way createDuel does. */
+export async function pickDuelQuestions(count: number, mode: "qcm" | "libre", theme: string | null): Promise<string[]> {
   const db = getDuelDb();
   const all = await collectQuestionsWithTypes(db);
   const pool = all.filter((q) => q.mode === mode && matchesTheme(q.types, theme ?? "culture-generale"));
@@ -377,8 +380,8 @@ async function pickDuelQuestions(count: number, mode: "qcm" | "libre", theme: st
     .map((q) => q.id);
 }
 
-/** Raw (unshuffled — choices keep their authored order) question rows by id, for the duel's live state. */
-async function getQuestionsByIds(db: DrizzleDb, ids: string[]): Promise<Map<string, SessionQuestion>> {
+/** Raw (unshuffled — choices keep their authored order) question rows by id, for the duel's live state. Exported for lib/duel/match.ts. */
+export async function getQuestionsByIds(db: DrizzleDb, ids: string[]): Promise<Map<string, SessionQuestion>> {
   if (ids.length === 0) return new Map();
   const rows = await db
     .select({

@@ -292,13 +292,21 @@ export const quizAttempt = sqliteTable(
 // database between the two users, so a duel needs a single source of truth
 // for its live-synced state, and the shared question data (culture-générale
 // only, see matchesTheme in lib/quiz/queries.ts) already lives there too.
-export const duelSession = sqliteTable("duel_session", {
+export const duelSession = sqliteTable(
+  "duel_session",
+  {
   id: text("id")
     .primaryKey()
     .$defaultFn(() => crypto.randomUUID()),
   code: text("code").notNull().unique(),
   hostUsername: text("host_username").notNull(),
   guestUsername: text("guest_username"),
+  // Set when this session is one round of a Best of X match rather than a
+  // standalone "partie rapide" — both null for every duel created before
+  // this column existed, and for every duel the legacy code in
+  // knowledge-base still creates. See lib/duel/match.ts.
+  matchId: text("match_id").references(() => duelMatch.id, { onDelete: "cascade" }),
+  matchRound: integer("match_round"),
   // Fixed at creation, same for both players — never the per-user weighted
   // selection getSessionQuestions does, which would make the duel unfair.
   questionIds: text("question_ids", { mode: "json" }).notNull().$type<string[]>(),
@@ -330,7 +338,14 @@ export const duelSession = sqliteTable("duel_session", {
   createdAt: integer("created_at", { mode: "timestamp" })
     .notNull()
     .default(sql`(unixepoch())`),
-});
+  },
+  // NULLs never collide under a unique index (SQLite, like standard SQL,
+  // treats each NULL as distinct) — so this only constrains actual match
+  // rounds, never the matchId=null "partie rapide" sessions, and is what
+  // makes creating "the next round" from a concurrent poll race-safe (see
+  // getDuelMatchState in lib/duel/match.ts).
+  (t) => [uniqueIndex("duel_session_match_round").on(t.matchId, t.matchRound)],
+);
 
 export const duelAnswer = sqliteTable(
   "duel_answer",
@@ -364,6 +379,31 @@ export const duelAnswer = sqliteTable(
     uniqueIndex("duel_answer_unique").on(t.duelSessionId, t.username, t.questionId),
   ],
 );
+
+// Best of 3/5/7 — a match is a sequence of ordinary duel_session rounds
+// (see the matchId/matchRound columns above) rather than a game engine of
+// its own; this table only holds what's above a single round: the format,
+// one theme per round, and who's playing. See lib/duel/match.ts.
+export const duelMatch = sqliteTable("duel_match", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  code: text("code").notNull().unique(),
+  hostUsername: text("host_username").notNull(),
+  guestUsername: text("guest_username"),
+  format: text("format", { enum: ["bo3", "bo5", "bo7"] }).notNull(),
+  // One slug per round, length fixed by format (3/5/7) — null entries mean
+  // that round is culture générale mixte, same convention as duel_session.theme.
+  themes: text("themes", { mode: "json" }).notNull().$type<(string | null)[]>(),
+  mode: text("mode", { enum: ["qcm", "libre"] }).notNull().default("qcm"),
+  timerSeconds: integer("timer_seconds").notNull().default(15),
+  status: text("status", { enum: ["waiting", "playing", "finished", "abandoned"] })
+    .notNull()
+    .default("waiting"),
+  createdAt: integer("created_at", { mode: "timestamp" })
+    .notNull()
+    .default(sql`(unixepoch())`),
+});
 
 // "Steelman" prompt (Home page) — surfaces a fiche you're presumably
 // confident about and asks for the strongest counter-argument, purely as a
