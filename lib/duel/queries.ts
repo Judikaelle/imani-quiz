@@ -1,6 +1,8 @@
-import { and, desc, eq, inArray, isNull, ne, or } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull, like, ne, notLike, or } from "drizzle-orm";
 import { getDb, type DrizzleDb } from "@/lib/db/client";
 import { document, duelAnswer, duelSession, quizQuestion } from "@/lib/db/schema";
+import { DEMO_QUESTIONS, pickDemoQuestionIds } from "@/lib/duel/demo-questions";
+import { DEMO_USERNAME_PREFIX, isDemoUsername } from "@/lib/auth/demo";
 import { type Confidence, CONFIDENCE_MULTIPLIER, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
 import { collectQuestionsWithTypes, matchesTheme, shuffled, type SessionQuestion } from "@/lib/quiz/queries";
 
@@ -380,30 +382,51 @@ export async function pickDuelQuestions(count: number, mode: "qcm" | "libre", th
     .map((q) => q.id);
 }
 
-/** Raw (unshuffled — choices keep their authored order) question rows by id, for the duel's live state. Exported for lib/duel/match.ts. */
+/**
+ * Raw (unshuffled — choices keep their authored order) question rows by id,
+ * for the duel's live state. Exported for lib/duel/match.ts.
+ *
+ * Single point of resolution for both pools: ids from the demo set
+ * (lib/duel/demo-questions.ts) are answered locally, everything else goes
+ * through the usual quiz_question/document join. Every caller downstream —
+ * getDuelState, listDuelHistory, scoreMatchRounds — inherits demo support
+ * for free from this one function.
+ */
 export async function getQuestionsByIds(db: DrizzleDb, ids: string[]): Promise<Map<string, SessionQuestion>> {
   if (ids.length === 0) return new Map();
-  const rows = await db
-    .select({
-      id: quizQuestion.id,
-      mode: quizQuestion.mode,
-      question: quizQuestion.question,
-      choices: quizQuestion.choices,
-      answer: quizQuestion.answer,
-      acceptedAnswers: quizQuestion.acceptedAnswers,
-      explanation: quizQuestion.explanation,
-      image: quizQuestion.image,
-      mnemonic: quizQuestion.mnemonic,
-      choiceNotes: quizQuestion.choiceNotes,
-      documentId: document.id,
-      documentTitle: document.title,
-      documentSlug: document.slug,
-    })
-    .from(quizQuestion)
-    .innerJoin(document, eq(document.id, quizQuestion.documentId))
-    .where(inArray(quizQuestion.id, ids))
-    .all();
-  return new Map(rows.map((r) => [r.id, r]));
+  const demoIds = new Set(ids.filter((id) => id.startsWith("demo-")));
+  const realIds = ids.filter((id) => !demoIds.has(id));
+
+  const result = new Map<string, SessionQuestion>();
+  for (const question of DEMO_QUESTIONS) {
+    if (demoIds.has(question.id)) result.set(question.id, question);
+  }
+
+  if (realIds.length > 0) {
+    const rows = await db
+      .select({
+        id: quizQuestion.id,
+        mode: quizQuestion.mode,
+        question: quizQuestion.question,
+        choices: quizQuestion.choices,
+        answer: quizQuestion.answer,
+        acceptedAnswers: quizQuestion.acceptedAnswers,
+        explanation: quizQuestion.explanation,
+        image: quizQuestion.image,
+        mnemonic: quizQuestion.mnemonic,
+        choiceNotes: quizQuestion.choiceNotes,
+        documentId: document.id,
+        documentTitle: document.title,
+        documentSlug: document.slug,
+      })
+      .from(quizQuestion)
+      .innerJoin(document, eq(document.id, quizQuestion.documentId))
+      .where(inArray(quizQuestion.id, realIds))
+      .all();
+    for (const row of rows) result.set(row.id, row);
+  }
+
+  return result;
 }
 
 export interface CreateDuelOptions {
@@ -416,9 +439,14 @@ export interface CreateDuelOptions {
 }
 
 export async function createDuel(hostUsername: string, options: CreateDuelOptions = {}) {
-  const { count = 10, mode = "qcm", timerSeconds = DUEL_TIMER_SECONDS, theme = null, againstBot = false } = options;
+  const isDemo = isDemoUsername(hostUsername);
+  const { count = 10, timerSeconds = DUEL_TIMER_SECONDS, theme = null, againstBot = false } = options;
+  // Demo accounts never touch quiz_question/document — see lib/duel/demo-questions.ts.
+  // Their small pool isn't themed either, so a "Texte libre"/theme pick is
+  // silently dropped back to qcm/unthemed rather than surfaced as an error.
+  const mode = isDemo ? "qcm" : (options.mode ?? "qcm");
   const db = getDuelDb();
-  const questionIds = await pickDuelQuestions(count, mode, theme);
+  const questionIds = isDemo ? pickDemoQuestionIds(count) : await pickDuelQuestions(count, mode, theme);
   if (questionIds.length === 0) throw new Error("Aucune question disponible pour ce thème/mode.");
   const code = await uniqueCode(db);
   const session = await db
@@ -429,7 +457,7 @@ export async function createDuel(hostUsername: string, options: CreateDuelOption
       questionIds,
       mode,
       timerSeconds,
-      theme,
+      theme: isDemo ? null : theme,
       // Le bot est là et prêt d'emblée : il n'y a personne à attendre, un
       // seul clic sur « Je suis prêt » lance la partie.
       ...(againstBot ? { guestUsername: DUEL_BOT_USERNAME, guestReady: true } : {}),
@@ -465,15 +493,23 @@ export async function joinDuel(code: string, guestUsername: string): Promise<Joi
  * that is either free and hosted by someone else, or one this player had
  * already joined — so clicking it never lands you in your own duel as your
  * own opponent. Worth scoping or removing if the app ever has more players.
+ *
+ * Scoped to the joiner's own pool (demo vs. real accounts) — without this, a
+ * demo tester using "join without a code" could land inside a real
+ * pierre/tony duel, and vice versa. Explicit-code joins (joinDuel) don't
+ * need this: a code is only ever shared within the pool it came from.
  */
 export async function joinLatestDuel(guestUsername: string): Promise<JoinDuelResult> {
   const db = getDuelDb();
+  const demo = isDemoUsername(guestUsername);
+  const pattern = `${DEMO_USERNAME_PREFIX}%`;
   const session = await db
     .select()
     .from(duelSession)
     .where(
       and(
         eq(duelSession.status, "waiting"),
+        demo ? like(duelSession.hostUsername, pattern) : notLike(duelSession.hostUsername, pattern),
         or(
           and(isNull(duelSession.guestUsername), ne(duelSession.hostUsername, guestUsername)),
           eq(duelSession.guestUsername, guestUsername),

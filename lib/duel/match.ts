@@ -1,6 +1,8 @@
 import { and, desc, eq, inArray, or } from "drizzle-orm";
 import { getDb, type DrizzleDb } from "@/lib/db/client";
 import { duelAnswer, duelMatch, duelSession } from "@/lib/db/schema";
+import { isDemoUsername } from "@/lib/auth/demo";
+import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
 import {
   DUEL_BOT_USERNAME,
   DUEL_TIMER_SECONDS,
@@ -50,7 +52,11 @@ type MatchRow = typeof duelMatch.$inferSelect;
  * againstBot branch, since the bot never clicks "ready" itself.
  */
 async function createRoundSession(db: DrizzleDb, match: MatchRow, round: number, theme: string | null) {
-  const questionIds = await pickDuelQuestions(DUEL_MATCH_ROUND_QUESTIONS, match.mode, theme);
+  const isDemo = isDemoUsername(match.hostUsername);
+  // Demo accounts never touch quiz_question/document — see lib/duel/demo-questions.ts.
+  const questionIds = isDemo
+    ? pickDemoQuestionIds(DUEL_MATCH_ROUND_QUESTIONS)
+    : await pickDuelQuestions(DUEL_MATCH_ROUND_QUESTIONS, match.mode, theme);
   if (questionIds.length === 0) throw new Error(`Aucune question disponible pour le thème de la manche ${round}.`);
   const code = await uniqueCode(db);
   return db
@@ -63,7 +69,7 @@ async function createRoundSession(db: DrizzleDb, match: MatchRow, round: number,
       questionIds,
       mode: match.mode,
       timerSeconds: match.timerSeconds,
-      theme,
+      theme: isDemo ? null : theme,
       matchId: match.id,
       matchRound: round,
     })
@@ -86,17 +92,27 @@ export interface CreateDuelMatchOptions {
 }
 
 export async function createDuelMatch(hostUsername: string, options: CreateDuelMatchOptions) {
-  const { format, themes, mode = "qcm", timerSeconds = DUEL_TIMER_SECONDS, againstBot = false } = options;
+  const isDemo = isDemoUsername(hostUsername);
+  const { format, themes, timerSeconds = DUEL_TIMER_SECONDS, againstBot = false } = options;
   if (themes.length !== MATCH_MAX_ROUNDS[format]) {
     throw new Error("Nombre de thèmes incohérent avec le format choisi.");
   }
+  const mode = isDemo ? "qcm" : (options.mode ?? "qcm");
   const db = getDb();
   const code = await uniqueMatchCode(db);
   const guestUsername = againstBot ? DUEL_BOT_USERNAME : null;
 
   const match = await db
     .insert(duelMatch)
-    .values({ code, hostUsername, guestUsername, format, themes, mode, timerSeconds })
+    .values({
+      code,
+      hostUsername,
+      guestUsername,
+      format,
+      themes: isDemo ? themes.map(() => null) : themes,
+      mode,
+      timerSeconds,
+    })
     .returning()
     .get();
 

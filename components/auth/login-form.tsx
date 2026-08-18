@@ -2,18 +2,25 @@
 
 import { useState, useTransition } from "react";
 import { login } from "@/app/login/actions";
+import { DEMO_LOGIN_USERNAME } from "@/lib/auth/demo";
+
+const inputClass =
+  "rounded-2xl border-[3px] border-foreground/15 bg-card px-4 py-3 text-base font-semibold outline-none transition focus:border-foreground/35";
 
 export function LoginForm({ next }: { next: string }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [displayName, setDisplayName] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
+  const isDemo = username.trim().toLowerCase() === DEMO_LOGIN_USERNAME;
+
   const submit = () => {
-    if (!username.trim() || !password) return;
+    if (!username.trim() || !password || (isDemo && !displayName.trim())) return;
     setError(null);
     startTransition(async () => {
-      const result = await login(username.trim(), password, next);
+      const result = await login(username.trim(), password, next, isDemo ? displayName.trim() : undefined);
       if (result?.error) setError(result.error);
     });
   };
@@ -32,7 +39,7 @@ export function LoginForm({ next }: { next: string }) {
         onChange={(e) => setUsername(e.target.value)}
         placeholder="Identifiant"
         autoComplete="username"
-        className="rounded-md border border-border bg-transparent px-3 py-2 text-sm outline-none focus:border-neutral-400 dark:focus:border-neutral-600"
+        className={inputClass}
       />
       <input
         type="password"
@@ -40,13 +47,23 @@ export function LoginForm({ next }: { next: string }) {
         onChange={(e) => setPassword(e.target.value)}
         placeholder="Mot de passe"
         autoComplete="current-password"
-        className="rounded-md border border-border bg-transparent px-3 py-2 text-sm outline-none focus:border-neutral-400 dark:focus:border-neutral-600"
+        className={inputClass}
       />
+      {isDemo && (
+        <input
+          value={displayName}
+          onChange={(e) => setDisplayName(e.target.value)}
+          placeholder="Ton prénom (affiché aux autres joueurs)"
+          maxLength={24}
+          className={`${inputClass} duel-drop`}
+        />
+      )}
       {error && <p className="text-sm text-red-500">{error}</p>}
       <button
         type="submit"
-        disabled={pending || !username.trim() || !password}
-        className="rounded-md bg-foreground px-3 py-2 text-sm font-medium text-background hover:opacity-90 disabled:opacity-50"
+        disabled={pending || !username.trim() || !password || (isDemo && !displayName.trim())}
+        className="candy-btn px-4 py-3 text-base text-white disabled:opacity-50"
+        style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
       >
         {pending ? "Connexion…" : "Se connecter"}
       </button>
