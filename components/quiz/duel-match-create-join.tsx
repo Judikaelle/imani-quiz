@@ -3,11 +3,12 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { createDuelMatchAction, joinDuelMatchAction } from "@/app/duel/match/actions";
+import { Stepper } from "@/components/quiz/stepper";
 import { MATCH_ROUND_COUNTS, MATCH_ROUND_QUESTION_COUNTS, roundsToWin } from "@/lib/duel/match-format";
 
 const TIMER_OPTIONS = [10, 15, 20, 30];
 
-const selectClass =
+const inputClass =
   "rounded-xl border-[3px] border-foreground/15 bg-card px-3 py-2 text-sm font-semibold outline-none transition focus:border-foreground/35";
 
 // Split into two panels — see the equivalent comment in duel-create-join.tsx.
@@ -43,40 +44,24 @@ export function DuelMatchCreatePanel() {
       <div className="mb-3 grid grid-cols-2 gap-3 text-sm">
         <label className="flex flex-col gap-1">
           <span className="text-xs text-muted-foreground">Manches</span>
-          <select value={maxRounds} onChange={(e) => setMaxRounds(Number(e.target.value))} className={selectClass}>
-            {MATCH_ROUND_COUNTS.map((n) => (
-              <option key={n} value={n}>
-                BO{n}
-              </option>
-            ))}
-          </select>
+          <Stepper value={maxRounds} options={MATCH_ROUND_COUNTS} label={(n) => `BO${n}`} onChange={setMaxRounds} />
         </label>
         <label className="flex flex-col gap-1">
           <span className="text-xs text-muted-foreground">Questions par manche</span>
-          <select value={roundQuestions} onChange={(e) => setRoundQuestions(Number(e.target.value))} className={selectClass}>
-            {MATCH_ROUND_QUESTION_COUNTS.map((n) => (
-              <option key={n} value={n}>
-                {n}
-              </option>
-            ))}
-          </select>
+          <Stepper value={roundQuestions} options={MATCH_ROUND_QUESTION_COUNTS} onChange={setRoundQuestions} />
         </label>
         <label className="flex flex-col gap-1">
           <span className="text-xs text-muted-foreground">Mode</span>
-          <select value={mode} onChange={(e) => setMode(e.target.value as "qcm" | "libre")} className={selectClass}>
-            <option value="qcm">QCM</option>
-            <option value="libre">Texte libre</option>
-          </select>
+          <Stepper
+            value={mode}
+            options={["qcm", "libre"]}
+            label={(v) => (v === "qcm" ? "QCM" : "Texte libre")}
+            onChange={setMode}
+          />
         </label>
         <label className="flex flex-col gap-1">
           <span className="text-xs text-muted-foreground">Temps par question</span>
-          <select value={timerSeconds} onChange={(e) => setTimerSeconds(Number(e.target.value))} className={selectClass}>
-            {TIMER_OPTIONS.map((s) => (
-              <option key={s} value={s}>
-                {s}s
-              </option>
-            ))}
-          </select>
+          <Stepper value={timerSeconds} options={TIMER_OPTIONS} label={(v) => `${v}s`} onChange={setTimerSeconds} />
         </label>
       </div>
 
@@ -140,7 +125,7 @@ export function DuelMatchJoinPanel() {
           onChange={(e) => setCode(e.target.value.toUpperCase())}
           placeholder="Code du Playoff"
           maxLength={5}
-          className={`${selectClass} flex-1 tracking-[0.2em]`}
+          className={`${inputClass} flex-1 tracking-[0.2em]`}
         />
         <button
           type="button"
