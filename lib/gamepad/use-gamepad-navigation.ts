@@ -99,14 +99,24 @@ function readDirection(gp: Gamepad): Direction | null {
 
 /**
  * Mounted once, globally (see components/gamepad/gamepad-navigator.tsx) —
- * polls the Gamepad API on a rAF loop only while a pad is actually
- * connected, translates D-pad/stick into spatial focus movement, A into a
- * click on whatever's focused, and B into "back". No per-screen wiring:
- * every screen in the app is built from real buttons/links/inputs already,
- * so this works uniformly everywhere without touching the screens themselves.
+ * polls the Gamepad API on a rAF loop for the component's whole lifetime,
+ * translates D-pad/stick into spatial focus movement, A into a click on
+ * whatever's focused, and B into "back". No per-screen wiring: every screen
+ * in the app is built from real buttons/links/inputs already, so this works
+ * uniformly everywhere without touching the screens themselves.
+ *
+ * Deliberately doesn't gate the loop behind "gamepadconnected" — Chrome
+ * only fires that event on an actual button press, not on physical
+ * connection, and won't refire it just because a fresh page/navigation
+ * started while the pad was already connected. Gating the loop behind it
+ * meant a press that happened to land outside the (short) window where a
+ * listener was attached — e.g. around the post-login navigation — left
+ * navigation dead until something else happened to trigger a re-check.
+ * Reading navigator.getGamepads() every frame is cheap enough (a
+ * synchronous property read) that there's no real cost to just always
+ * polling instead of trying to be clever about when a pad might be there.
  */
 export function useGamepadNavigation() {
-  const activeRef = useRef(false);
   const lastDirectionRef = useRef<Direction | null>(null);
   const nextRepeatAtRef = useRef(0);
   const prevAPressedRef = useRef(false);
@@ -164,37 +174,14 @@ export function useGamepadNavigation() {
     }
 
     function loop() {
-      if (!activeRef.current) return;
       const gp = navigator.getGamepads().find((g): g is Gamepad => g !== null);
       if (gp) tick(gp);
       rafRef.current = requestAnimationFrame(loop);
     }
 
-    function start() {
-      if (activeRef.current) return;
-      activeRef.current = true;
-      loop();
-    }
-
-    function stop() {
-      // Only actually stop once every pad is gone — a second controller
-      // disconnecting shouldn't kill navigation for the one still plugged in.
-      if (navigator.getGamepads().some((g) => g !== null)) return;
-      activeRef.current = false;
-      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-    }
-
-    window.addEventListener("gamepadconnected", start);
-    window.addEventListener("gamepaddisconnected", stop);
-
-    // A pad already connected before this mounted (hot reload, or plugged
-    // in before the page loaded) never fires "gamepadconnected" — check directly.
-    if (navigator.getGamepads().some((g) => g !== null)) start();
+    rafRef.current = requestAnimationFrame(loop);
 
     return () => {
-      window.removeEventListener("gamepadconnected", start);
-      window.removeEventListener("gamepaddisconnected", stop);
-      activeRef.current = false;
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     };
   }, []);
