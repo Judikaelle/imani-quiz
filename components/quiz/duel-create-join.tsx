@@ -3,12 +3,13 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { createDuelAction, joinDuelAction, joinLatestDuelAction } from "@/app/duel/actions";
+import { Stepper } from "@/components/quiz/stepper";
 import type { ThemeWithCount } from "@/lib/quiz/queries";
 
 const QUESTION_COUNTS = [5, 10, 15, 20];
 const TIMER_OPTIONS = [10, 15, 20, 30];
 
-const selectClass =
+const inputClass =
   "rounded-xl border-[3px] border-foreground/15 bg-card px-3 py-2 text-sm font-semibold outline-none transition focus:border-foreground/35";
 
 // Split into two panels (rather than kept as one component showing both
@@ -43,41 +44,29 @@ export function DuelCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
       <div className="mb-3 grid grid-cols-2 gap-3 text-sm">
         <label className="flex flex-col gap-1">
           <span className="text-xs text-muted-foreground">Questions</span>
-          <select value={count} onChange={(e) => setCount(Number(e.target.value))} className={selectClass}>
-            {QUESTION_COUNTS.map((n) => (
-              <option key={n} value={n}>
-                {n}
-              </option>
-            ))}
-          </select>
+          <Stepper value={count} options={QUESTION_COUNTS} onChange={setCount} />
         </label>
         <label className="flex flex-col gap-1">
           <span className="text-xs text-muted-foreground">Mode</span>
-          <select value={mode} onChange={(e) => setMode(e.target.value as "qcm" | "libre")} className={selectClass}>
-            <option value="qcm">QCM</option>
-            <option value="libre">Texte libre</option>
-          </select>
+          <Stepper
+            value={mode}
+            options={["qcm", "libre"]}
+            label={(v) => (v === "qcm" ? "QCM" : "Texte libre")}
+            onChange={setMode}
+          />
         </label>
         <label className="flex flex-col gap-1">
           <span className="text-xs text-muted-foreground">Temps par question</span>
-          <select value={timerSeconds} onChange={(e) => setTimerSeconds(Number(e.target.value))} className={selectClass}>
-            {TIMER_OPTIONS.map((s) => (
-              <option key={s} value={s}>
-                {s}s
-              </option>
-            ))}
-          </select>
+          <Stepper value={timerSeconds} options={TIMER_OPTIONS} label={(v) => `${v}s`} onChange={setTimerSeconds} />
         </label>
         <label className="flex flex-col gap-1">
           <span className="text-xs text-muted-foreground">Thème</span>
-          <select value={theme} onChange={(e) => setTheme(e.target.value)} className={selectClass}>
-            <option value="">Toutes les matières</option>
-            {themes.map((t) => (
-              <option key={t.slug} value={t.slug}>
-                {t.name}
-              </option>
-            ))}
-          </select>
+          <Stepper
+            value={theme}
+            options={["", ...themes.map((t) => t.slug)]}
+            label={(v) => (v === "" ? "Toutes les matières" : (themes.find((t) => t.slug === v)?.name ?? v))}
+            onChange={setTheme}
+          />
         </label>
       </div>
       <p className="mb-3 text-xs text-muted-foreground">Tu reçois un code à partager une fois créé.</p>
@@ -142,7 +131,7 @@ export function DuelJoinPanel() {
           onChange={(e) => setCode(e.target.value.toUpperCase())}
           placeholder="Code (facultatif)"
           maxLength={5}
-          className={`${selectClass} flex-1 tracking-[0.2em]`}
+          className={`${inputClass} flex-1 tracking-[0.2em]`}
         />
         <button
           type="button"

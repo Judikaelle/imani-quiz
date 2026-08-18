@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { submitSession } from "@/app/actions";
+import { registerAdjustable } from "@/lib/gamepad/adjustable-registry";
 import {
   abandonDuelAction,
   advanceDuelRevealAction,
@@ -43,6 +44,8 @@ function shuffle<T>(items: T[]): T[] {
  */
 const VOLUME_CURVE = 5 / 3;
 const toAmplitude = (position: number) => position ** VOLUME_CURVE;
+/** Step a gamepad's left/right nudges a focused volume slider by. */
+const VOLUME_STEP = 0.1;
 
 /** Une note par proposition, dans l'ordre où elles s'affichent : parcourir les réponses joue une gamme. */
 const PICK_TONES: DuelSound[] = ["pick", "pick2", "pick3", "pick4"];
@@ -160,6 +163,11 @@ export function DuelPlay({
     setFxLevel(v);
     localStorage.setItem("duel-fx-level", String(v));
   };
+  const fxAdjustId = useId();
+  useEffect(
+    () => registerAdjustable(fxAdjustId, (delta) => changeFxLevel(Math.min(1, Math.max(0, fxLevel + delta * VOLUME_STEP)))),
+    [fxAdjustId, fxLevel],
+  );
 
   // Un son par chiffre du décompte, sur le changement de chiffre. La voix est
   // le seul repère commun aux deux joueurs avant que la question n'arrive.
@@ -277,6 +285,11 @@ export function DuelPlay({
     levelRef.current = v;
     localStorage.setItem("duel-music-volume-full", String(v));
   };
+  const musicAdjustId = useId();
+  useEffect(
+    () => registerAdjustable(musicAdjustId, (delta) => changeLevel(Math.min(1, Math.max(0, level + delta * VOLUME_STEP)))),
+    [musicAdjustId, level],
+  );
 
   // `volume` isn't a recognized JSX prop for <audio> in React's DOM typings
   // (despite React supporting it at runtime) — set imperatively instead.
@@ -635,6 +648,7 @@ export function DuelPlay({
             disabled={!fxOn}
             onChange={(e) => changeFxLevel(Number(e.target.value))}
             title={`Bruitages : ${Math.round(fxLevel * 100)} %`}
+            data-adjust-id={fxAdjustId}
             className="h-1 w-20 accent-foreground disabled:opacity-40"
           />
         </span>
@@ -676,6 +690,7 @@ export function DuelPlay({
               value={level}
               onChange={(e) => changeLevel(Number(e.target.value))}
               title={`Musique : ${Math.round(level * 100)} %`}
+              data-adjust-id={musicAdjustId}
               className="h-1 w-20 accent-foreground"
             />
           </span>

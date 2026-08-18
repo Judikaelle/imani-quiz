@@ -45,6 +45,18 @@ button:not(:disabled),
   cursor: pointer;
 }
 
+/* No :focus-visible styling existed anywhere before this — navigation was
+   riding entirely on each browser's own default outline (present but easy
+   to lose against the dark background, and visually foreign to the rest of
+   the "bonbon" language). This is the one ring gamepad, keyboard, and Tab
+   navigation all share — :focus-visible already fires the same way for a
+   gamepad-driven .focus() call as it does for Tab, no extra wiring needed. */
+:focus-visible {
+  outline: 4px solid var(--candy-gold);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
 /* ---------------------------------------------------------------------------
    Duel — langage visuel "bonbon"
    ---------------------------------------------------------------------------

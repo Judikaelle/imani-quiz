@@ -1,6 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { registerAdjustable } from "@/lib/gamepad/adjustable-registry";
+
+/** Step a gamepad's left/right nudges the volume by — see the data-adjust-id wiring below. */
+const VOLUME_STEP = 0.1;
 
 /**
  * Menu ambience for the three pre-game screens (main menu, Duel config,
@@ -26,6 +30,7 @@ const VOLUME_CURVE = 5 / 3;
 const toAmplitude = (position: number) => position ** VOLUME_CURVE;
 
 export function MenuMusic() {
+  const adjustId = useId();
   const [menuTrack, setMenuTrack] = useState<string | null>(null);
   const [musicOn, setMusicOn] = useState(true);
   // Same key as duel-play.tsx's music slider — a volume choice made here
@@ -88,6 +93,11 @@ export function MenuMusic() {
     localStorage.setItem("duel-music-volume-full", String(v));
   };
 
+  useEffect(
+    () => registerAdjustable(adjustId, (delta) => changeLevel(Math.min(1, Math.max(0, level + delta * VOLUME_STEP)))),
+    [adjustId, level],
+  );
+
   if (!menuTrack) return null;
 
   return (
@@ -116,6 +126,7 @@ export function MenuMusic() {
         value={level}
         onChange={(e) => changeLevel(Number(e.target.value))}
         title={`Musique : ${Math.round(level * 100)} %`}
+        data-adjust-id={adjustId}
         className="h-1 w-20 accent-foreground"
       />
     </div>
