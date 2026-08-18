@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { DuelCreateJoin } from "@/components/quiz/duel-create-join";
+import { DuelCreatePanel, DuelJoinPanel } from "@/components/quiz/duel-create-join";
 import { DuelStage } from "@/components/quiz/duel-stage";
+import { HistoryTrend } from "@/components/quiz/history-trend";
+import { ScreenTabs } from "@/components/quiz/screen-tabs";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { getSessionUsername } from "@/lib/auth/session";
 import { listDuelHistory } from "@/lib/duel/queries";
@@ -22,46 +24,61 @@ export default async function DuelConfigPage() {
   // offers a theme the opponent can't actually be quizzed on.
   const duelThemes = allThemes.filter((t) => t.slug.startsWith("cg-"));
 
-  const wins = history.filter((h) => h.myScore > h.opponentScore).length;
-  const losses = history.filter((h) => h.myScore < h.opponentScore).length;
-  const draws = history.length - wins - losses;
+  const results: ("win" | "loss" | "draw")[] = history.map((h) =>
+    h.myScore > h.opponentScore ? "win" : h.myScore < h.opponentScore ? "loss" : "draw",
+  );
+  const wins = results.filter((r) => r === "win").length;
+  const losses = results.filter((r) => r === "loss").length;
+  const draws = results.length - wins - losses;
 
   return (
     <>
       <DuelStage />
-      <div className="relative z-10 mx-auto max-w-md px-6 py-10">
+      <div className="relative z-10 mx-auto flex h-dvh max-w-md flex-col px-6 py-6">
         <Link href="/" className="mb-4 inline-block text-xs text-muted-foreground hover:text-foreground">
           ← Menu
         </Link>
         <h1 className="candy-title mb-2 text-5xl sm:text-6xl" style={{ color: "var(--candy-p1)" }}>
           Duel
         </h1>
-        <p className="mb-8 text-sm text-muted-foreground">Réponds aux mêmes questions qu&apos;un adversaire, en direct.</p>
+        <p className="mb-6 text-sm text-muted-foreground">Réponds aux mêmes questions qu&apos;un adversaire, en direct.</p>
 
-        <DuelCreateJoin themes={duelThemes} />
-
-        {history.length > 0 && (
-          <div className="candy-panel p-5">
-            <div className="mb-3 flex items-center justify-between">
-              <h2 className="font-black">Historique</h2>
-              <Link href="/duel/stats" className="text-xs text-muted-foreground hover:text-foreground">
-                {wins}V · {losses}D{draws > 0 ? ` · ${draws}N` : ""} →
-              </Link>
-            </div>
-            <ul className="divide-y divide-border">
-              {history.map((h) => (
-                <li key={h.id} className="py-2">
-                  <Link href={`/duel/${h.id}`} className="flex items-center justify-between text-sm hover:opacity-70">
-                    <span>{h.opponent ?? "Adversaire inconnu"}</span>
-                    <span className="text-muted-foreground">
-                      {h.myScore}–{h.opponentScore} · {new Date(h.createdAt).toLocaleDateString("fr-FR")}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+        <ScreenTabs
+          tabs={[
+            { id: "create", label: "Créer", content: <DuelCreatePanel themes={duelThemes} /> },
+            { id: "join", label: "Rejoindre", content: <DuelJoinPanel /> },
+            {
+              id: "history",
+              label: "Historique",
+              content:
+                history.length === 0 ? (
+                  <p className="text-sm text-muted-foreground">Aucun duel terminé pour l&apos;instant.</p>
+                ) : (
+                  <div className="candy-panel p-5">
+                    <div className="mb-3 flex items-center justify-between">
+                      <h2 className="font-black">Historique</h2>
+                      <Link href="/duel/stats" className="text-xs text-muted-foreground hover:text-foreground">
+                        {wins}V · {losses}D{draws > 0 ? ` · ${draws}N` : ""} →
+                      </Link>
+                    </div>
+                    <HistoryTrend results={[...results].reverse()} className="mb-4" />
+                    <ul className="divide-y divide-border">
+                      {history.map((h) => (
+                        <li key={h.id} className="py-2">
+                          <Link href={`/duel/${h.id}`} className="flex items-center justify-between text-sm hover:opacity-70">
+                            <span>{h.opponent ?? "Adversaire inconnu"}</span>
+                            <span className="text-muted-foreground">
+                              {h.myScore}–{h.opponentScore} · {new Date(h.createdAt).toLocaleDateString("fr-FR")}
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ),
+            },
+          ]}
+        />
       </div>
     </>
   );

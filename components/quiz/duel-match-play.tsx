@@ -5,7 +5,7 @@ import { abandonDuelMatchAction } from "@/app/duel/match/actions";
 import { DuelPlay } from "@/components/quiz/duel-play";
 import { DuelMatchSummary } from "@/components/quiz/duel-match-summary";
 import { useDuelSounds } from "@/components/quiz/duel-sounds";
-import { MATCH_FORMAT_LABEL } from "@/lib/duel/match-format";
+import { playoffLabel } from "@/lib/duel/match-format";
 import type { DuelMatchState } from "@/lib/duel/match";
 
 /** Round-tracker bar shown above the active round's DuelPlay — one pip per round, coloured by who won it once it's decided. */
@@ -27,7 +27,7 @@ function MatchTracker({
 
   return (
     <div className="relative z-10 mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-3 px-6 pt-6 text-xs">
-      <span className="candy-panel px-3 py-1 font-black uppercase tracking-wide">{MATCH_FORMAT_LABEL[state.format]}</span>
+      <span className="candy-panel px-3 py-1 font-black uppercase tracking-wide">{playoffLabel(state.maxRounds)}</span>
       <div className="flex items-center gap-1.5">
         {state.rounds.map((r) => {
           const mineWon = r.winner === (isHost ? "host" : "guest");

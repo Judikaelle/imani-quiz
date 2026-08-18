@@ -60,6 +60,15 @@ export function MenuMusic() {
     else el.pause();
   }, [musicOn, menuTrack]);
 
+  // The play/pause effect above only re-applies .volume when musicOn or the
+  // track itself changes — without this, dragging the slider updated the
+  // level state (and the ref) but never touched the already-playing
+  // element, so it looked interactive but didn't actually change anything
+  // you could hear.
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.volume = toAmplitude(level);
+  }, [level]);
+
   useEffect(() => {
     const retry = () => {
       const el = audioRef.current;

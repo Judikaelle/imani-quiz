@@ -34,7 +34,7 @@ export default async function MainMenuPage() {
             style={{ background: "var(--candy-magic)", borderColor: "var(--candy-p1-deep)", animationDelay: "220ms" }}
           >
             <span className="text-5xl">🏆</span>
-            <span className="text-2xl font-black">Best of X</span>
+            <span className="text-2xl font-black">Playoff</span>
           </Link>
         </div>
 
