@@ -1,0 +1,887 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tricky Quiz n'a qu'un seul thème visuel — "bonbon nuit", celui que Hyphe
+   (dont ce jeu est extrait) imposait déjà de force pendant toute la durée
+   d'un duel. Pas de sélecteur de thème ici : ces valeurs sont l'unique
+   apparence de l'app, posées directement sur :root plutôt que derrière un
+   attribut data-theme.
+
+   Le violet profond sert de fond, l'encre rose pâle de texte — c'est ce sol
+   sombre dont les couleurs bonbon ont besoin pour ressortir (sur un fond
+   clair elles se fondent). */
+:root {
+  --background: #1a0e2e;
+  --foreground: #ffeaf6;
+  --muted-foreground: #b795d8;
+  --border: #3d2560;
+  --card: #291645;
+  --accent: #241340;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Tailwind's Preflight resets buttons to the browser default (cursor:
+   default, not pointer) — every clickable button/toggle otherwise looks
+   non-interactive until hovered and clicked once. */
+button:not(:disabled),
+[role="button"] {
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------------------
+   Duel — langage visuel "bonbon"
+   ---------------------------------------------------------------------------
+   L'esprit Fall Guys / Tricky Towers tient à trois choses, et pas au choix des
+   teintes : des formes très arrondies, des bordures épaisses, et une ombre
+   pleine posée dessous plutôt qu'un dégradé flou. Un bouton devient alors un
+   objet qu'on enfonce — d'où le déplacement de l'ombre au clic.
+
+   Les couleurs des joueurs sont fixes et ne suivent pas le thème : elles
+   servent à distinguer deux personnes, elles doivent donc rester les mêmes
+   d'un thème à l'autre. */
+:root {
+  --candy-p1: #1fb8de;
+  --candy-p1-deep: #1189aa;
+  --candy-p2: #ff5fa8;
+  --candy-p2-deep: #d13a80;
+  --candy-win: #2ecc7e;
+  --candy-win-deep: #1f9b50;
+  --candy-lose: #ff5a63;
+  --candy-gold: #ffc63d;
+  --candy-magic: #a46bff;
+  --candy-shadow: color-mix(in srgb, var(--foreground) 22%, transparent);
+  /* L'encre des contours de lettre. Assez sombre pour tenir sur un fond
+     clair comme sur un fond foncé — les remplissages, eux, sont vifs. */
+  --candy-ink: #2b0f52;
+}
+
+.dark {
+  --candy-ink: #0d0418;
+}
+
+.candy-card {
+  border: 3px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+  border-radius: 1.5rem;
+  box-shadow: 0 6px 0 var(--candy-shadow);
+  background: var(--card);
+}
+
+.candy-panel {
+  border: 3px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, var(--card) 55%, var(--background));
+}
+
+/* Chunky button: solid slab, thick rim, and a shadow it sinks into. */
+.candy-btn {
+  border: 3px solid color-mix(in srgb, var(--foreground) 18%, transparent);
+  border-radius: 999px;
+  box-shadow: 0 5px 0 var(--candy-shadow);
+  font-weight: 800;
+  transition:
+    transform 0.08s ease-out,
+    box-shadow 0.08s ease-out,
+    background-color 0.15s ease-out;
+}
+
+.candy-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--candy-shadow);
+}
+
+.candy-btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--candy-shadow);
+}
+
+.candy-btn:disabled {
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+/* Titles with a rim, the way arcade lettering is drawn. */
+.candy-title {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  -webkit-text-stroke: 3px var(--candy-ink);
+  paint-order: stroke fill;
+}
+
+/* ---------------------------------------------------------------------------
+   Carton-titre — trois couches, et c'est ce qui le sépare d'un gros texte :
+   une explosion de rayons en rotation très lente derrière, un mot extrudé par
+   une pile d'ombres PLEINES décalées vers le bas (un flou ne ferait que salir
+   la lettre), et un bandeau de travers qui porte la phrase.
+   --------------------------------------------------------------------------- */
+.candy-stinger {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.candy-rays {
+  position: absolute;
+  inset: -60%;
+  z-index: -1;
+  background: repeating-conic-gradient(
+    from 0deg,
+    color-mix(in srgb, var(--candy-tone, var(--candy-gold)) 32%, transparent) 0deg 7deg,
+    transparent 7deg 14deg
+  );
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 18%, transparent 62%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 18%, transparent 62%);
+  animation: candy-spin 26s linear infinite;
+}
+
+@keyframes candy-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.candy-word {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.92;
+  color: var(--candy-tone, var(--candy-gold));
+  -webkit-text-stroke: 4px var(--candy-ink);
+  paint-order: stroke fill;
+  transform: rotate(-2.5deg);
+  text-shadow:
+    0 2px 0 var(--candy-ink),
+    0 4px 0 var(--candy-ink),
+    0 6px 0 var(--candy-ink),
+    0 8px 0 var(--candy-ink),
+    0 11px 0 var(--candy-shadow);
+}
+
+.candy-ribbon {
+  transform: rotate(-1.5deg);
+  background: var(--candy-ink);
+  color: #fff;
+  border-radius: 0.5rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Le décor du duel — taches qui dérivent, joker, friandises.
+   ---------------------------------------------------------------------------
+   Tout est décoratif et hors du flux : rien ici ne doit décaler la mise en
+   page, capter un clic, ni rester en mouvement quand on demande le calme. */
+.candy-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.candy-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  opacity: 0.4;
+  animation: candy-drift 19s ease-in-out infinite;
+}
+
+@keyframes candy-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(2rem, -1.5rem) scale(1.09);
+  }
+  66% {
+    transform: translate(-1.5rem, 1.8rem) scale(0.93);
+  }
+}
+
+/* Le joker en grand sur le côté : l'emblème de la maison. */
+.candy-mark {
+  position: absolute;
+  line-height: 1;
+  user-select: none;
+  opacity: 0.13;
+  animation: candy-sway 14s ease-in-out infinite;
+}
+
+@keyframes candy-sway {
+  0%,
+  100% {
+    transform: rotate(-16deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-11deg) translateY(-1.2rem);
+  }
+}
+
+/* Bonbons, dés, ballons : ils montent lentement et repassent en boucle. */
+.candy-sprinkle {
+  position: absolute;
+  opacity: 0.22;
+  animation: candy-float 26s linear infinite;
+}
+
+@keyframes candy-float {
+  from {
+    transform: translateY(12vh) rotate(0deg);
+  }
+  to {
+    transform: translateY(-115vh) rotate(200deg);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Déchirer le carton comme un autocollant
+   ---------------------------------------------------------------------------
+   Le carton est rendu deux fois, superposé ; chaque copie est découpée par un
+   clip-path en dents de scie, l'un le complément de l'autre. Tant qu'elles
+   coïncident, on ne voit qu'une carte. Au clic, les deux moitiés partent
+   chacune de son côté en tournant — et la déchirure apparaît, parce qu'elle
+   était là depuis le début. */
+.candy-tear {
+  position: relative;
+  cursor: pointer;
+}
+
+.candy-tear__half {
+  position: absolute;
+  inset: 0;
+}
+
+.candy-tear__half--left {
+  clip-path: polygon(
+    0 0,
+    52% 0,
+    47% 9%,
+    53% 19%,
+    46% 31%,
+    52% 43%,
+    45% 55%,
+    51% 67%,
+    46% 79%,
+    52% 90%,
+    48% 100%,
+    0 100%
+  );
+}
+
+.candy-tear__half--right {
+  clip-path: polygon(
+    52% 0,
+    100% 0,
+    100% 100%,
+    48% 100%,
+    52% 90%,
+    46% 79%,
+    51% 67%,
+    45% 55%,
+    52% 43%,
+    46% 31%,
+    53% 19%,
+    47% 9%
+  );
+}
+
+.is-torn .candy-tear__half--left {
+  animation: candy-tear-left 0.6s cubic-bezier(0.36, 0, 0.66, -0.56) forwards;
+}
+
+.is-torn .candy-tear__half--right {
+  animation: candy-tear-right 0.6s cubic-bezier(0.36, 0, 0.66, -0.56) forwards;
+}
+
+@keyframes candy-tear-left {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  15% {
+    transform: translate(-0.5rem, -0.3rem) rotate(-3deg);
+  }
+  100% {
+    transform: translate(-9rem, 7rem) rotate(-26deg);
+    opacity: 0;
+  }
+}
+
+@keyframes candy-tear-right {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  15% {
+    transform: translate(0.5rem, -0.3rem) rotate(3deg);
+  }
+  100% {
+    transform: translate(9rem, 7.5rem) rotate(24deg);
+    opacity: 0;
+  }
+}
+
+/* Le joker : emblème des retournements. Il n'apparaît que là où une annonce
+   se retourne contre son auteur. */
+.candy-joker {
+  filter: drop-shadow(0 5px 0 var(--candy-shadow));
+  animation: candy-jiggle 5s ease-in-out infinite;
+}
+
+@keyframes candy-jiggle {
+  0%,
+  100% {
+    transform: rotate(14deg) translateY(0);
+  }
+  50% {
+    transform: rotate(9deg) translateY(-0.4rem);
+  }
+}
+
+/* Duel de quiz (components/quiz/duel-play.tsx). Plain CSS keyframes rather
+   than an animation library — the whole feature needs half a dozen one-shot
+   entrances and two loops, which doesn't justify shipping one.
+
+   Everything here is decorative: prefers-reduced-motion at the bottom of the
+   block turns the lot into instant state changes, so nothing depends on an
+   animation having played to be readable. */
+@keyframes duel-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes duel-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes duel-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-0.25rem);
+  }
+  75% {
+    transform: translateX(0.25rem);
+  }
+}
+
+@keyframes duel-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* Bars on the results screen grow from nothing to the width set inline. */
+@keyframes duel-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* The question card taking the stage: rises, comes into focus, settles. The
+   blur is what separates it from a plain fade — it reads as something being
+   brought forward rather than switched on. */
+@keyframes duel-curtain {
+  0% {
+    opacity: 0;
+    transform: translateY(2.25rem) scale(0.94);
+    filter: blur(10px);
+  }
+  55% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+/* The two certainty cards, entering from their own side and overshooting
+   slightly, so the second one reads as an answer to the first. */
+@keyframes duel-from-left {
+  0% {
+    opacity: 0;
+    transform: translateX(-3rem) rotate(-4deg) scale(0.9);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(0.35rem) rotate(0.6deg) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes duel-from-right {
+  0% {
+    opacity: 0;
+    transform: translateX(3rem) rotate(4deg) scale(0.9);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(-0.35rem) rotate(-0.6deg) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Dropped in from far too large, the way a title card lands. */
+@keyframes duel-slam {
+  0% {
+    opacity: 0;
+    transform: scale(2.6);
+    letter-spacing: 0.5em;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    letter-spacing: normal;
+  }
+}
+
+/* A rule drawn under a heading rather than appearing whole. */
+@keyframes duel-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.duel-curtain {
+  animation: duel-curtain 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.duel-from-left {
+  animation: duel-from-left 0.95s cubic-bezier(0.22, 1.15, 0.36, 1) both;
+}
+
+.duel-from-right {
+  animation: duel-from-right 0.95s cubic-bezier(0.22, 1.15, 0.36, 1) both;
+}
+
+.duel-slam {
+  animation: duel-slam 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.duel-draw {
+  transform-origin: left;
+  animation: duel-draw 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Reveal — a speech bubble landing, with the overshoot that makes it read as
+   dropped into place rather than faded in. */
+@keyframes duel-bubble {
+  0% {
+    opacity: 0;
+    transform: translateY(1.25rem) scale(0.9);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-0.15rem) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The certainty badges, which arrive before anything else is known. */
+@keyframes duel-stake {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) rotate(-4deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Sweep of light across the correct answer as it lands. */
+@keyframes duel-sweep {
+  from {
+    background-position: -150% 0;
+  }
+  to {
+    background-position: 250% 0;
+  }
+}
+
+/* A short ring pushed outward from the winning answer. */
+@keyframes duel-halo {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--duel-halo, #10b981) 55%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 1.1rem transparent;
+  }
+}
+
+/* Light travelling along a filled track, so a lane reads as live rather than
+   as a static measurement. */
+@keyframes duel-track-shine {
+  from {
+    background-position: -60% 0;
+  }
+  to {
+    background-position: 160% 0;
+  }
+}
+
+/* The lane marker, breathing so it reads as alive without pointing anywhere —
+   the running-figure emoji faces left in most fonts, which had both players
+   sprinting backwards down their own track. */
+@keyframes duel-marker {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--duel-lane, var(--foreground)) 55%, transparent);
+  }
+  60% {
+    box-shadow: 0 0 0 0.4rem transparent;
+  }
+}
+
+/* Title card: arrives far too large and out of focus, snaps to size, holds,
+   then leaves. One shot, over the top of everything, like the announcement
+   in a fighting game. */
+@keyframes duel-stinger {
+  0% {
+    opacity: 0;
+    transform: scale(1.9);
+    filter: blur(16px);
+    letter-spacing: 0.35em;
+  }
+  16% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+    letter-spacing: normal;
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.07);
+    filter: blur(4px);
+  }
+}
+
+/* The flash the title card lands on. */
+@keyframes duel-flash {
+  0% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.duel-stinger {
+  animation: duel-stinger 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.duel-flash {
+  animation: duel-flash 0.7s ease-out both;
+}
+
+/* Points floating off the score as they're banked. */
+@keyframes duel-gain {
+  0% {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.7);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(0) scale(1.15);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-0.5rem) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-1.75rem) scale(0.95);
+  }
+}
+
+.duel-gain {
+  animation: duel-gain 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Squash-and-stretch on arrival: the deformation is what makes a thing read
+   as having weight rather than as a graphic being faded in. */
+@keyframes duel-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-2.5rem) scale(0.8, 1.2);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(0) scale(1.15, 0.85);
+  }
+  75% {
+    transform: translateY(-0.3rem) scale(0.96, 1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Multi-bounce settle — beyond what a single cubic-bezier can express. */
+@keyframes duel-boing {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  40% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+  60% {
+    transform: scale(0.92);
+  }
+  78% {
+    transform: scale(1.07);
+  }
+  90% {
+    transform: scale(0.98);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Idle wobble for anything waiting to be pressed. */
+@keyframes duel-wobble {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+/* Slow drift, for the blobs in the background. */
+@keyframes duel-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(1.5rem, -1rem) scale(1.06);
+  }
+  66% {
+    transform: translate(-1rem, 1.25rem) scale(0.96);
+  }
+}
+
+.duel-drop {
+  animation: duel-drop 0.7s cubic-bezier(0.34, 1.3, 0.5, 1) both;
+}
+
+.duel-boing {
+  animation: duel-boing 0.75s cubic-bezier(0.36, 1, 0.4, 1) both;
+}
+
+.duel-wobble {
+  animation: duel-wobble 2.4s ease-in-out infinite;
+}
+
+.duel-drift {
+  animation: duel-drift 18s ease-in-out infinite;
+}
+
+/* A caret blinking at the end of the text being typed out. */
+@keyframes duel-caret {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Breathing glow on whoever is ahead. */
+@keyframes duel-crown {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-0.15rem) rotate(-8deg);
+  }
+}
+
+.duel-track-fill {
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--duel-lane, var(--foreground)) 65%, transparent) 0%,
+    var(--duel-lane, var(--foreground)) 45%,
+    color-mix(in srgb, white 55%, var(--duel-lane, var(--foreground))) 55%,
+    var(--duel-lane, var(--foreground)) 65%,
+    color-mix(in srgb, var(--duel-lane, var(--foreground)) 65%, transparent) 100%
+  );
+  background-size: 220% 100%;
+  animation: duel-track-shine 2.6s linear infinite;
+}
+
+.duel-marker {
+  animation: duel-marker 1.8s ease-out infinite;
+}
+
+.duel-caret {
+  animation: duel-caret 0.9s step-end infinite;
+}
+
+.duel-crown {
+  animation: duel-crown 1.6s ease-in-out infinite;
+}
+
+.duel-bubble {
+  animation: duel-bubble 0.5s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+
+.duel-stake {
+  animation: duel-stake 0.55s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+}
+
+.duel-halo {
+  animation: duel-halo 0.85s ease-out;
+}
+
+/* Overlaid on the correct answer, so the sweep doesn't tint the text. */
+.duel-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 35%,
+    color-mix(in srgb, var(--foreground) 22%, transparent) 50%,
+    transparent 65%
+  );
+  background-size: 250% 100%;
+  animation: duel-sweep 1.1s ease-out;
+}
+
+.duel-rise {
+  animation: duel-rise 0.35s ease-out both;
+}
+
+.duel-pop {
+  animation: duel-pop 0.4s ease-out;
+}
+
+.duel-shake {
+  animation: duel-shake 0.3s ease-in-out;
+}
+
+.duel-pulse {
+  animation: duel-pulse 1.4s ease-in-out infinite;
+}
+
+.duel-bar {
+  transform-origin: left;
+  animation: duel-bar 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .duel-rise,
+  .duel-pop,
+  .duel-shake,
+  .duel-pulse,
+  .duel-bar,
+  .duel-bubble,
+  .duel-stake,
+  .duel-halo,
+  .duel-sweep::after,
+  .duel-curtain,
+  .duel-from-left,
+  .duel-from-right,
+  .duel-slam,
+  .duel-draw,
+  .duel-track-fill,
+  .duel-marker,
+  .duel-caret,
+  .duel-crown,
+  .candy-rays,
+  .candy-joker,
+  .is-torn .candy-tear__half--left,
+  .is-torn .candy-tear__half--right,
+  .candy-blob,
+  .candy-mark,
+  .candy-sprinkle,
+  .duel-stinger,
+  .duel-gain,
+  .duel-drop,
+  .duel-boing,
+  .duel-wobble,
+  .duel-drift,
+  .duel-flash {
+    animation: none;
+  }
+
+  .candy-btn:hover:not(:disabled),
+  .candy-btn:active:not(:disabled) {
+    transform: none;
+  }
+}

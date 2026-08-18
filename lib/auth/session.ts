@@ -1,0 +1,111 @@
+import { randomBytes, scryptSync, timingSafeEqual, createHmac } from "node:crypto";
+import { cookies } from "next/headers";
+
+/**
+ * Fixed roster of accounts (2 people, no signup flow) — configured entirely
+ * via the AUTH_USERS env var so credentials and per-user database routing
+ * live outside the codebase, settable from Vercel without a deploy. See
+ * scripts/hash-password.ts for generating a passwordHash without ever
+ * typing the plaintext password anywhere it could be logged or committed.
+ */
+export interface AuthUser {
+  username: string;
+  passwordHash: string;
+  dbUrl: string;
+  dbToken: string;
+}
+
+let cachedUsers: AuthUser[] | null = null;
+
+export function getAuthUsers(): AuthUser[] {
+  if (cachedUsers) return cachedUsers;
+  const raw = process.env.AUTH_USERS;
+  if (!raw) throw new Error("AUTH_USERS env var is not set");
+  cachedUsers = JSON.parse(raw) as AuthUser[];
+  return cachedUsers;
+}
+
+export function findUser(username: string): AuthUser | undefined {
+  return getAuthUsers().find((u) => u.username === username);
+}
+
+// scrypt is Node's built-in choice for this — no bcrypt/argon2 dependency
+// needed. Stored as "saltHex:hashHex" so verification doesn't need a
+// separate place to keep the salt.
+const SCRYPT_KEYLEN = 64;
+
+export function hashPassword(password: string): string {
+  const salt = randomBytes(16);
+  const hash = scryptSync(password, salt, SCRYPT_KEYLEN);
+  return `${salt.toString("hex")}:${hash.toString("hex")}`;
+}
+
+export function verifyPassword(password: string, stored: string): boolean {
+  const [saltHex, hashHex] = stored.split(":");
+  if (!saltHex || !hashHex) return false;
+  const salt = Buffer.from(saltHex, "hex");
+  const expected = Buffer.from(hashHex, "hex");
+  const actual = scryptSync(password, salt, SCRYPT_KEYLEN);
+  // Lengths always match here (fixed SCRYPT_KEYLEN) — timingSafeEqual
+  // throws on mismatched lengths rather than just returning false.
+  return expected.length === actual.length && timingSafeEqual(expected, actual);
+}
+
+export const SESSION_COOKIE_NAME = "session";
+const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 90; // 90 days — 2 known people, not worth re-logging-in often
+
+interface SessionPayload {
+  username: string;
+  exp: number;
+}
+
+function sign(payload: string): string {
+  const secret = process.env.AUTH_SECRET;
+  if (!secret) throw new Error("AUTH_SECRET env var is not set");
+  return createHmac("sha256", secret).update(payload).digest("hex");
+}
+
+export function createSessionToken(username: string): string {
+  const payload: SessionPayload = { username, exp: Date.now() + SESSION_TTL_MS };
+  const encoded = Buffer.from(JSON.stringify(payload)).toString("base64url");
+  return `${encoded}.${sign(encoded)}`;
+}
+
+export function verifySessionToken(token: string | undefined): SessionPayload | null {
+  if (!token) return null;
+  const [encoded, signature] = token.split(".");
+  if (!encoded || !signature) return null;
+
+  const expectedSig = sign(encoded);
+  const a = Buffer.from(signature);
+  const b = Buffer.from(expectedSig);
+  if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
+
+  try {
+    const payload = JSON.parse(Buffer.from(encoded, "base64url").toString()) as SessionPayload;
+    if (typeof payload.username !== "string" || payload.exp < Date.now()) return null;
+    return payload;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The verified username for the current request, or null outside a request
+ * (script context) or with no/invalid session cookie. Exists so callers can
+ * resolve identity *before* entering a scope that can't call `cookies()`
+ * itself — e.g. `unstable_cache`-wrapped functions (see getDbForUser in
+ * lib/db/client.ts). Same read `getDb()` already does, just exposed on its
+ * own so it doesn't have to be duplicated (this used to be inlined both in
+ * getDb() and in app/(app)/layout.tsx).
+ */
+export async function getSessionUsername(): Promise<string | null> {
+  let token: string | undefined;
+  try {
+    const jar = await cookies();
+    token = jar.get(SESSION_COOKIE_NAME)?.value;
+  } catch {
+    return null;
+  }
+  return verifySessionToken(token)?.username ?? null;
+}

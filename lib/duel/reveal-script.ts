@@ -1,0 +1,294 @@
+import type { DuelSound } from "@/components/quiz/duel-sounds";
+import { type Confidence, CONFIDENCE_RANK } from "@/lib/quiz/confidence";
+
+/**
+ * What is on screen at a given moment of a question's reveal.
+ *
+ * Everything is monotonic — a beat only ever adds — so the visible set is the
+ * union of every step up to the current one. That keeps a step's declaration
+ * to the one or two things it introduces.
+ */
+export interface RevealShown {
+  question: boolean;
+  /** The certainty each player declared, revealed one side at a time or together. */
+  stakeA: boolean;
+  stakeB: boolean;
+  /** What each actually answered. */
+  bubbleA: boolean;
+  bubbleB: boolean;
+  /** The correct answer, and with it the red/green verdict on the bubbles. */
+  answer: boolean;
+  /** Points, their breakdown, and the scoreboard moving. */
+  points: boolean;
+  /** The "when did you answer" timeline — only where the clock is the story. */
+  timeline: boolean;
+  /** The score curve surfacing mid-reveal, not just at the end. */
+  chart: boolean;
+}
+
+export interface RevealStep {
+  ms: number;
+  add: Partial<RevealShown>;
+  /** Fired once, on entering this step. */
+  sound?: { name: DuelSound; gain?: number };
+}
+
+export type RevealMood = "normal" | "muted" | "duel" | "fall" | "luck" | "swing";
+
+export interface RevealScript {
+  id: string;
+  /** Shown to the players — it names what kind of question this turned out to be. */
+  label: string;
+  mood: RevealMood;
+  steps: RevealStep[];
+  /** Index into `steps` after which the title card fires, or null for no card. */
+  stingerAfter: number | null;
+  totalMs: number;
+}
+
+/** `side` A is always the viewer; B is the opponent. */
+export interface RevealFacts {
+  stakeA: Confidence | null;
+  stakeB: Confidence | null;
+  correctA: boolean | null;
+  correctB: boolean | null;
+  msA: number | null;
+  msB: number | null;
+  /** Did the standings change hands on this question? */
+  leadChanged: boolean;
+  /** Last question of the duel. */
+  last: boolean;
+}
+
+const rank = (c: Confidence | null) => (c ? CONFIDENCE_RANK[c] : -1);
+
+function build(id: string, label: string, mood: RevealMood, steps: RevealStep[], stingerAfter: number | null): RevealScript {
+  return { id, label, mood, steps, stingerAfter, totalMs: steps.reduce((n, s) => n + s.ms, 0) };
+}
+
+/**
+ * La dernière question se termine toujours par la courbe.
+ *
+ * Appliqué après coup plutôt que dans chaque scénario : les branches
+ * s'arrêtent dès qu'elles reconnaissent leur cas, si bien qu'une dernière
+ * question par ailleurs banale — un désert, un pari perdu — passait à côté du
+ * graphe. C'est pourtant le seul moment où il raconte quelque chose : la
+ * partie entière en une image.
+ */
+function withFinalChart(script: RevealScript, last: boolean): RevealScript {
+  if (!last || script.steps.some((s) => s.add.chart)) return script;
+  const steps: RevealStep[] = [...script.steps, { ms: 4200, add: { chart: true }, sound: { name: "rollup" } }];
+  return { ...script, steps, totalMs: steps.reduce((n, s) => n + s.ms, 0) };
+}
+
+/**
+ * Chooses how this question gets told.
+ *
+ * The seven beats used to run in the same order at the same pace whatever had
+ * happened, so a question both players missed took as long as one that turned
+ * the duel around. Each script below redistributes order, duration and
+ * emphasis; the mood is a hint the component uses for colour and motion.
+ *
+ * Derived only from facts both clients already have, so both compute the same
+ * script without anything extra crossing the wire.
+ */
+export function revealScript(f: RevealFacts): RevealScript {
+  const bothRight = f.correctA === true && f.correctB === true;
+  const neitherRight = f.correctA === false && f.correctB === false;
+  const gap = f.msA !== null && f.msB !== null ? Math.abs(f.msA - f.msB) : null;
+  const rA = rank(f.stakeA);
+  const rB = rank(f.stakeB);
+
+  const question: RevealStep = { ms: 6200, add: { question: true }, sound: { name: "next" } };
+  // Une série qui se poursuit sonne autrement qu'un point isolé.
+  const onARun = (f.correctA === true || f.correctB === true) && (rA >= 2 || rB >= 2);
+  const pointsSound: DuelSound = onARun ? "sparkle" : "coin";
+
+  // --- Le désert : personne n'a trouvé. Quatre temps au lieu de sept.
+  // C'est le script qui protège le rythme de tous les autres : un échec
+  // partagé n'a pas de récit, il n'a pas à durer.
+  if (neitherRight) {
+    // Deux joueurs qui s'avançaient et se trompent tous les deux, ce n'est
+    // pas le même désert qu'un double haussement d'épaules.
+    const bothBold = rA >= 3 && rB >= 3;
+    return withFinalChart(build(
+      bothBold ? "double-faute" : "desert",
+      bothBold ? "Double faute" : "Le désert",
+      bothBold ? "fall" : "muted",
+      [
+        { ms: 4200, add: { question: true }, sound: { name: "next" } },
+        { ms: 1600, add: { stakeA: true, stakeB: true, bubbleA: true, bubbleB: true } },
+        { ms: 2200, add: { answer: true }, sound: { name: bothBold ? "fail" : "wrong", gain: 0.8 } },
+        { ms: 1400, add: { points: true } },
+      ],
+      2,
+    ), f.last);
+  }
+
+  // --- Le pari perdu : l'un s'est avancé et s'est trompé. Le temps se
+  // suspend sur lui — sa carte reste seule à l'écran, puis s'effondre.
+  const boldWrong = (rA >= 3 && f.correctA === false && f.correctB) || (rB >= 3 && f.correctB === false && f.correctA);
+  if (boldWrong) {
+    const boldIsA = rA >= 3 && f.correctA === false;
+    return withFinalChart(build(
+      "pari-perdu",
+      "Le pari perdu",
+      "fall",
+      [
+        question,
+        { ms: 3000, add: boldIsA ? { stakeA: true } : { stakeB: true }, sound: { name: "boing" } },
+        { ms: 1800, add: boldIsA ? { bubbleA: true } : { bubbleB: true } },
+        { ms: 2400, add: { answer: true }, sound: { name: "fail" } },
+        { ms: 2000, add: boldIsA ? { stakeB: true, bubbleB: true } : { stakeA: true, bubbleA: true }, sound: { name: "right", gain: 0.8 } },
+        { ms: 1900, add: { points: true }, sound: { name: pointsSound } },
+      ],
+      3,
+    ), f.last);
+  }
+
+  // --- Les extrêmes : l'un annonce au hasard, l'autre les yeux fermés. La
+  // paire la plus parlante de l'échelle, quel que soit le résultat — on
+  // dévoile donc les deux annonces avant tout, l'une après l'autre.
+  if (Math.abs(rA - rB) >= 3 && rA >= 0 && rB >= 0) {
+    return withFinalChart(build(
+      "extremes",
+      "Tout les oppose",
+      "swing",
+      [
+        question,
+        { ms: 2400, add: rA > rB ? { stakeA: true } : { stakeB: true }, sound: { name: "boing" } },
+        { ms: 2400, add: rA > rB ? { stakeB: true } : { stakeA: true }, sound: { name: "boing" } },
+        { ms: 1800, add: { bubbleA: true, bubbleB: true } },
+        { ms: 2200, add: { answer: true }, sound: { name: bothRight || f.correctA || f.correctB ? "right" : "wrong" } },
+        { ms: 1800, add: { points: true }, sound: { name: pointsSound } },
+      ],
+      4,
+    ), f.last);
+  }
+
+  // --- Aucun ne cède : les deux se sont avancés et les deux ont tenu. Le
+  // chrono est alors la seule chose qui reste à départager.
+  if (bothRight && rA >= 3 && rB >= 3) {
+    return withFinalChart(build(
+      "aucun-ne-cede",
+      "Aucun ne cède",
+      "duel",
+      [
+        question,
+        { ms: 2200, add: { stakeA: true, stakeB: true }, sound: { name: "boing" } },
+        { ms: 1800, add: { bubbleA: true, bubbleB: true } },
+        { ms: 2200, add: { answer: true }, sound: { name: "right" } },
+        { ms: 2800, add: { timeline: true }, sound: { name: "tick" } },
+        { ms: 1800, add: { points: true }, sound: { name: pointsSound } },
+      ],
+      3,
+    ), f.last);
+  }
+
+  // --- La chatte : les deux au hasard, les deux justes. Les dés roulent.
+  if (bothRight && rA <= 1 && rB <= 1) {
+    return withFinalChart(build(
+      "la-chatte",
+      "La chatte",
+      "luck",
+      [
+        question,
+        { ms: 2600, add: { stakeA: true, stakeB: true }, sound: { name: "boing" } },
+        { ms: 1800, add: { bubbleA: true, bubbleB: true } },
+        { ms: 2400, add: { answer: true }, sound: { name: "right" } },
+        { ms: 2000, add: { points: true }, sound: { name: pointsSound } },
+      ],
+      3,
+    ), f.last);
+  }
+
+  // --- Le duel serré : les deux ont bon à moins d'une seconde. Tout arrive
+  // en miroir, rien ne les départage jusqu'à la frise des temps.
+  if (bothRight && gap !== null && gap < 1000) {
+    return withFinalChart(build(
+      "photo-finish",
+      "Le duel serré",
+      "duel",
+      [
+        question,
+        { ms: 2200, add: { stakeA: true, stakeB: true }, sound: { name: "boing" } },
+        { ms: 1900, add: { bubbleA: true, bubbleB: true } },
+        { ms: 2200, add: { answer: true }, sound: { name: "right" } },
+        { ms: 3000, add: { timeline: true }, sound: { name: "tick" } },
+        { ms: 1900, add: { points: true }, sound: { name: pointsSound } },
+      ],
+      3,
+    ), f.last);
+  }
+
+  // --- Le dépassement : la tête change. Seul script qui *ajoute* un temps —
+  // le graphe, normalement réservé à la fin, surgit pour dessiner le
+  // croisement, puis se replie.
+  if (f.leadChanged || f.last) {
+    return withFinalChart(build(
+      f.last ? "verdict" : "depassement",
+      f.last ? "La dernière" : "Le dépassement",
+      "swing",
+      [
+        question,
+        { ms: 2000, add: { stakeA: true }, sound: { name: "boing" } },
+        { ms: 2200, add: { stakeB: true }, sound: { name: "boing" } },
+        { ms: 1600, add: { bubbleA: true } },
+        { ms: 2000, add: { bubbleB: true } },
+        { ms: 2000, add: { answer: true }, sound: { name: bothRight || f.correctA ? "right" : "wrong" } },
+        { ms: 1800, add: { points: true }, sound: { name: pointsSound } },
+        { ms: 3200, add: { chart: true }, sound: { name: "cheer" } },
+      ],
+      6,
+    ), f.last);
+  }
+
+  // --- Le déroulé ordinaire.
+  return withFinalChart(build(
+    "standard",
+    "",
+    "normal",
+    [
+      question,
+      { ms: 2000, add: { stakeA: true }, sound: { name: "boing" } },
+      { ms: 2200, add: { stakeB: true }, sound: { name: "boing" } },
+      { ms: 1600, add: { bubbleA: true } },
+      { ms: 2000, add: { bubbleB: true } },
+      { ms: 2000, add: { answer: true }, sound: { name: f.correctA || f.correctB ? "right" : "wrong" } },
+      { ms: 1800, add: { points: true }, sound: { name: pointsSound } },
+    ],
+    5,
+  ), f.last);
+}
+
+/** Cumulative start time of each step, plus one past the end. */
+export function stepBoundaries(script: RevealScript): number[] {
+  const out = [0];
+  for (const s of script.steps) out.push(out[out.length - 1] + s.ms);
+  return out;
+}
+
+/** Which step is running at `elapsedMs`, clamped to the last one. */
+export function stepAt(script: RevealScript, elapsedMs: number): number {
+  const at = stepBoundaries(script);
+  let i = 0;
+  while (i < script.steps.length - 1 && elapsedMs >= at[i + 1]) i++;
+  return i;
+}
+
+/** Everything introduced up to and including `index`. */
+export function shownAt(script: RevealScript, index: number): RevealShown {
+  const shown: RevealShown = {
+    question: false,
+    stakeA: false,
+    stakeB: false,
+    bubbleA: false,
+    bubbleB: false,
+    answer: false,
+    points: false,
+    timeline: false,
+    chart: false,
+  };
+  for (let i = 0; i <= index && i < script.steps.length; i++) Object.assign(shown, script.steps[i].add);
+  return shown;
+}

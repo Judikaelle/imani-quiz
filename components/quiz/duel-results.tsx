@@ -1,0 +1,192 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect } from "react";
+import type { DuelSound } from "@/components/quiz/duel-sounds";
+import { useCountUp } from "@/components/quiz/use-count-up";
+import { playerName } from "@/lib/duel/display";
+import type { DuelState, DuelSummaryPayload } from "@/lib/duel/queries";
+
+const formatSeconds = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
+
+/** One figure, the viewer's on the left and the opponent's on the right. */
+function StatRow({ label, mine, theirs, delayMs }: { label: string; mine: string; theirs: string; delayMs: number }) {
+  return (
+    <div
+      className="duel-rise grid grid-cols-[1fr_auto_1fr] items-center gap-3 border-b border-border py-2 text-sm last:border-0"
+      style={{ animationDelay: `${delayMs}ms` }}
+    >
+      <span className="text-right font-medium">{mine}</span>
+      <span className="text-center text-xs text-muted-foreground">{label}</span>
+      <span className="font-medium">{theirs}</span>
+    </div>
+  );
+}
+
+export function DuelResults({
+  state,
+  isHost,
+  myUsername,
+  opponentUsername,
+  playFx,
+}: {
+  state: DuelState;
+  isHost: boolean;
+  myUsername: string;
+  opponentUsername: string | null;
+  playFx: (name: DuelSound, gain?: number) => void;
+}) {
+  const me = playerName(myUsername);
+  const them = playerName(opponentUsername);
+
+  const empty: DuelSummaryPayload = { points: 0, correct: 0, answered: 0, bestCombo: 0, averageMs: null, fastest: 0 };
+  const myTotal = (isHost ? state.summary?.host : state.summary?.guest) ?? empty;
+  const theirTotal = (isHost ? state.summary?.guest : state.summary?.host) ?? empty;
+
+  const myPoints = useCountUp(myTotal.points);
+  const theirPoints = useCountUp(theirTotal.points);
+  const won = myTotal.points > theirTotal.points;
+  const lost = myTotal.points < theirTotal.points;
+
+  // L'écran final avait les confettis mais aucun son : le seul moment du duel
+  // qui conclut quelque chose s'ouvrait en silence.
+  useEffect(() => {
+    playFx(won ? "win" : lost ? "fail" : "rollup", won ? 1 : 0.7);
+  }, [won, lost, playFx]);
+
+  // Confetti only on a win, and only from a dynamic import: canvas-confetti
+  // draws to its own canvas and has no business being in the bundle of a
+  // screen you reach after losing.
+  useEffect(() => {
+    if (!won) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let cancelled = false;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    import("canvas-confetti").then(({ default: confetti }) => {
+      if (cancelled) return;
+      const colors = ["#2ab8e0", "#ff7ab8", "#ffc63d", "#35c86f", "#a46bff"];
+      const burst = (x: number, delay: number) => {
+        timers.push(
+          setTimeout(() => {
+            confetti({ particleCount: 90, spread: 70, origin: { x, y: 0.35 }, colors, scalar: 1.1 });
+          }, delay),
+        );
+      };
+      burst(0.5, 0);
+      burst(0.2, 260);
+      burst(0.8, 460);
+    });
+    return () => {
+      cancelled = true;
+      for (const t of timers) clearTimeout(t);
+    };
+  }, [won]);
+
+  const outcome =
+    myTotal.points > theirTotal.points ? "Victoire" : myTotal.points < theirTotal.points ? "Défaite" : "Égalité";
+  const top = Math.max(myTotal.points, theirTotal.points, 1);
+
+  return (
+    <div className="mx-auto max-w-2xl px-6 py-10">
+      <h1 className="duel-boing candy-title mb-1 text-center text-5xl sm:text-6xl" style={{ color: won ? "var(--candy-win)" : "var(--candy-p2)" }}>
+        {outcome}
+      </h1>
+      <p className="duel-rise mb-8 text-center text-xs text-muted-foreground" style={{ animationDelay: "120ms" }}>
+        {state.totalQuestions} questions · points selon la rapidité, la certitude et les séries
+      </p>
+
+      <div className="mb-8 flex items-end justify-center gap-8 text-center">
+        <div>
+          <p
+            className="candy-title text-5xl tabular-nums"
+            style={{ color: myTotal.points >= theirTotal.points ? "var(--candy-p1)" : "var(--muted-foreground)" }}
+          >
+            {myPoints}
+          </p>
+          <p className="text-xs text-muted-foreground">{me}</p>
+        </div>
+        <p className="pb-2 text-xl text-muted-foreground">—</p>
+        <div>
+          <p
+            className="candy-title text-5xl tabular-nums"
+            style={{ color: theirTotal.points >= myTotal.points ? "var(--candy-p2)" : "var(--muted-foreground)" }}
+          >
+            {theirPoints}
+          </p>
+          <p className="text-xs text-muted-foreground">{them}</p>
+        </div>
+      </div>
+
+      <div className="mb-8 space-y-2">
+        {[
+          { who: me, points: myTotal.points, color: "var(--candy-p1)" },
+          { who: them, points: theirTotal.points, color: "var(--candy-p2)" },
+        ].map((row, i) => (
+          <div key={row.who} className="flex items-center gap-3">
+            <span className="w-24 shrink-0 truncate text-xs text-muted-foreground">{row.who}</span>
+            <div className="h-3 flex-1 overflow-hidden rounded-full border-[3px] border-foreground/15 bg-accent">
+              <div
+                className="duel-bar h-full rounded-full"
+                style={{ width: `${(row.points / top) * 100}%`, background: row.color, animationDelay: `${300 + i * 150}ms` }}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="mb-8">
+        <StatRow
+          label="bonnes réponses"
+          mine={`${myTotal.correct}/${state.totalQuestions}`}
+          theirs={`${theirTotal.correct}/${state.totalQuestions}`}
+          delayMs={500}
+        />
+        <StatRow
+          label="meilleure série"
+          mine={`×${myTotal.bestCombo}`}
+          theirs={`×${theirTotal.bestCombo}`}
+          delayMs={620}
+        />
+        <StatRow
+          label="temps moyen"
+          mine={myTotal.averageMs === null ? "—" : formatSeconds(myTotal.averageMs)}
+          theirs={theirTotal.averageMs === null ? "—" : formatSeconds(theirTotal.averageMs)}
+          delayMs={740}
+        />
+        <StatRow label="plus rapide sur" mine={`${myTotal.fastest}`} theirs={`${theirTotal.fastest}`} delayMs={860} />
+      </div>
+
+      <ul className="divide-y divide-border">
+        {state.results?.map((r, i) => {
+          const myCorrect = isHost ? r.hostCorrect : r.guestCorrect;
+          const opponentCorrect = isHost ? r.guestCorrect : r.hostCorrect;
+          const myQuestionPoints = isHost ? r.hostPoints : r.guestPoints;
+          const theirQuestionPoints = isHost ? r.guestPoints : r.hostPoints;
+          return (
+            <li key={r.question.id} className="duel-rise py-3" style={{ animationDelay: `${900 + i * 45}ms` }}>
+              <p className="mb-1 text-sm font-medium">
+                {i + 1}. {r.question.question}
+              </p>
+              <p className="mb-1 text-xs text-muted-foreground">Réponse : {r.question.answer}</p>
+              <p className="text-xs">
+                <span className={myCorrect ? "text-emerald-600 dark:text-emerald-400" : "text-red-600 dark:text-red-400"}>
+                  {me} : {myCorrect === null ? "pas répondu" : myCorrect ? `✓ +${myQuestionPoints}` : "✗"}
+                </span>
+                {" · "}
+                <span
+                  className={opponentCorrect ? "text-emerald-600 dark:text-emerald-400" : "text-red-600 dark:text-red-400"}
+                >
+                  {them} :{" "}
+                  {opponentCorrect === null ? "pas répondu" : opponentCorrect ? `✓ +${theirQuestionPoints}` : "✗"}
+                </span>
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+      <Link href="/" className="candy-btn mt-8 inline-block bg-card px-6 py-3 text-base">
+        Nouveau duel
+      </Link>
+    </div>
+  );
+}
