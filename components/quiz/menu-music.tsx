@@ -8,10 +8,13 @@ import { useEffect, useRef, useState } from "react";
  * for its waiting room, extracted so it can loop on a screen that isn't
  * tied to an active duel session at all.
  *
- * Deliberately doesn't share state across screens: each mount fetches the
- * track list fresh and picks a new random one. No persistent player exists
- * anywhere else in the app either, so this matches the grain of the rest of
- * the codebase rather than introducing a new pattern for just this case.
+ * Mounted once, in app/(menu)/layout.tsx, which is what makes this persist
+ * across navigation between those three screens instead of restarting: a
+ * layout doesn't unmount when moving between routes that share it, so the
+ * same <audio> element (and its playback position) survives. It only
+ * actually stops once a duel/match room is entered — those routes sit
+ * outside the (menu) route group, so this component genuinely unmounts
+ * there and duel-play.tsx's own gameplay music takes over.
  */
 
 /**
@@ -25,7 +28,6 @@ const toAmplitude = (position: number) => position ** VOLUME_CURVE;
 export function MenuMusic() {
   const [menuTrack, setMenuTrack] = useState<string | null>(null);
   const [musicOn, setMusicOn] = useState(true);
-  const [unlocked, setUnlocked] = useState(false);
   // Same key as duel-play.tsx's music slider — a volume choice made here
   // carries into actual gameplay, and vice versa.
   const [level, setLevel] = useState(() => {
@@ -45,24 +47,31 @@ export function MenuMusic() {
       });
   }, []);
 
-  useEffect(() => {
-    if (unlocked) return;
-    const unlock = () => setUnlocked(true);
-    window.addEventListener("pointerdown", unlock, { once: true });
-    window.addEventListener("keydown", unlock, { once: true });
-    return () => {
-      window.removeEventListener("pointerdown", unlock);
-      window.removeEventListener("keydown", unlock);
-    };
-  }, [unlocked]);
-
+  // Tried the moment the track is ready, not gated behind a click on this
+  // screen — the gesture that submitted the login form is usually still
+  // fresh enough for the browser to honor it here, since arriving at "/"
+  // is a client-side transition from that same submit, not a fresh page
+  // load. The listener below is only a fallback for when it isn't.
   useEffect(() => {
     const el = audioRef.current;
     if (!el) return;
     el.volume = toAmplitude(levelRef.current);
     if (musicOn) el.play().catch(() => {});
     else el.pause();
-  }, [musicOn, unlocked]);
+  }, [musicOn, menuTrack]);
+
+  useEffect(() => {
+    const retry = () => {
+      const el = audioRef.current;
+      if (el && musicOn) el.play().catch(() => {});
+    };
+    window.addEventListener("pointerdown", retry, { once: true });
+    window.addEventListener("keydown", retry, { once: true });
+    return () => {
+      window.removeEventListener("pointerdown", retry);
+      window.removeEventListener("keydown", retry);
+    };
+  }, [musicOn]);
 
   const changeLevel = (v: number) => {
     setLevel(v);
