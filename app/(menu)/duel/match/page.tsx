@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { DuelMatchCreateJoin } from "@/components/quiz/duel-match-create-join";
 import { DuelStage } from "@/components/quiz/duel-stage";
-import { MenuMusic } from "@/components/quiz/menu-music";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { getSessionUsername } from "@/lib/auth/session";
 import { listDuelMatchHistory } from "@/lib/duel/match";
@@ -22,7 +21,6 @@ export default async function DuelMatchConfigPage() {
   return (
     <>
       <DuelStage />
-      <MenuMusic />
       <div className="relative z-10 mx-auto max-w-md px-6 py-10">
         <Link href="/" className="mb-4 inline-block text-xs text-muted-foreground hover:text-foreground">
           ← Menu

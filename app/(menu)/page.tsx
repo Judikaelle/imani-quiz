@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { DuelStage } from "@/components/quiz/duel-stage";
-import { MenuMusic } from "@/components/quiz/menu-music";
 import { getSessionUsername } from "@/lib/auth/session";
 
 export default async function MainMenuPage() {
@@ -10,7 +9,6 @@ export default async function MainMenuPage() {
   return (
     <>
       <DuelStage />
-      <MenuMusic />
       <div className="relative z-10 mx-auto flex min-h-[calc(100dvh-5rem)] max-w-md flex-col items-center justify-center gap-10 px-6 py-10 text-center">
         <div className="duel-drop">
           <p className="mb-2 text-[0.7rem] font-black uppercase tracking-[0.3em] text-muted-foreground">
