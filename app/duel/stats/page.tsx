@@ -22,7 +22,7 @@ export default async function DuelStatsPage() {
     <>
       <DuelStage />
       <div className="mx-auto max-w-md px-6 py-10">
-        <Link href="/" className="mb-4 inline-block text-xs text-muted-foreground hover:text-foreground">
+        <Link href="/duel" className="mb-4 inline-block text-xs text-muted-foreground hover:text-foreground">
           ← Duel
         </Link>
         <h1 className="mb-2 text-2xl font-semibold tracking-tight">Stats de duel</h1>

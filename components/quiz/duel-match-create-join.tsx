@@ -8,6 +8,9 @@ import type { ThemeWithCount } from "@/lib/quiz/queries";
 
 const TIMER_OPTIONS = [10, 15, 20, 30];
 
+const selectClass =
+  "rounded-xl border-[3px] border-foreground/15 bg-card px-3 py-2 text-sm font-semibold outline-none transition focus:border-foreground/35";
+
 /** Fisher-Yates, duplicated rather than imported — same reason as duel-play.tsx's own copy: lib/quiz/queries.ts pulls in the db layer, which has no business in a client bundle. */
 function shuffle<T>(items: T[]): T[] {
   const arr = [...items];
@@ -84,8 +87,8 @@ export function DuelMatchCreateJoin({ themes }: { themes: ThemeWithCount[] }) {
 
   return (
     <>
-      <div className="mb-6 rounded-lg border border-border p-4">
-        <h2 className="mb-3 font-semibold">Créer un Best of X</h2>
+      <div className="candy-panel mb-6 p-5">
+        <h2 className="mb-3 font-black">Créer un Best of X</h2>
 
         <div className="mb-3 flex gap-2">
           {MATCH_FORMATS.map((f) => (
@@ -93,11 +96,8 @@ export function DuelMatchCreateJoin({ themes }: { themes: ThemeWithCount[] }) {
               key={f}
               type="button"
               onClick={() => changeFormat(f)}
-              className={`flex-1 rounded-md border px-3 py-1.5 text-sm font-medium ${
-                format === f
-                  ? "border-foreground bg-foreground text-background"
-                  : "border-border hover:border-neutral-300 dark:hover:border-neutral-600"
-              }`}
+              className={`candy-btn flex-1 px-3 py-2 text-sm ${format === f ? "text-white" : "bg-card"}`}
+              style={format === f ? { background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" } : undefined}
             >
               {MATCH_FORMAT_LABEL[f]}
             </button>
@@ -107,22 +107,14 @@ export function DuelMatchCreateJoin({ themes }: { themes: ThemeWithCount[] }) {
         <div className="mb-3 grid grid-cols-2 gap-3 text-sm">
           <label className="flex flex-col gap-1">
             <span className="text-xs text-muted-foreground">Mode</span>
-            <select
-              value={mode}
-              onChange={(e) => setMode(e.target.value as "qcm" | "libre")}
-              className="rounded-md border border-border bg-transparent px-2 py-1.5"
-            >
+            <select value={mode} onChange={(e) => setMode(e.target.value as "qcm" | "libre")} className={selectClass}>
               <option value="qcm">QCM</option>
               <option value="libre">Texte libre</option>
             </select>
           </label>
           <label className="flex flex-col gap-1">
             <span className="text-xs text-muted-foreground">Temps par question</span>
-            <select
-              value={timerSeconds}
-              onChange={(e) => setTimerSeconds(Number(e.target.value))}
-              className="rounded-md border border-border bg-transparent px-2 py-1.5"
-            >
+            <select value={timerSeconds} onChange={(e) => setTimerSeconds(Number(e.target.value))} className={selectClass}>
               {TIMER_OPTIONS.map((s) => (
                 <option key={s} value={s}>
                   {s}s
@@ -146,7 +138,7 @@ export function DuelMatchCreateJoin({ themes }: { themes: ThemeWithCount[] }) {
                 <select
                   value={t}
                   onChange={(e) => setRoundThemes((prev) => prev.map((v, j) => (j === i ? e.target.value : v)))}
-                  className="flex-1 rounded-md border border-border bg-transparent px-2 py-1.5"
+                  className={`${selectClass} flex-1`}
                 >
                   <option value="">Culture générale (mixte)</option>
                   {themes.map((th) => (
@@ -170,7 +162,8 @@ export function DuelMatchCreateJoin({ themes }: { themes: ThemeWithCount[] }) {
             type="button"
             disabled={pending}
             onClick={() => create(false)}
-            className="rounded-md bg-foreground px-3 py-1.5 text-sm font-medium text-background hover:opacity-90 disabled:opacity-50"
+            className="candy-btn px-4 py-2.5 text-sm text-white disabled:opacity-50"
+            style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
           >
             Créer le match
           </button>
@@ -178,29 +171,29 @@ export function DuelMatchCreateJoin({ themes }: { themes: ThemeWithCount[] }) {
             type="button"
             disabled={pending}
             onClick={() => create(true)}
-            className="rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:border-neutral-300 disabled:opacity-50 dark:hover:border-neutral-600"
+            className="candy-btn bg-card px-4 py-2.5 text-sm disabled:opacity-50"
           >
             🤖 Contre le bot
           </button>
         </div>
-        {error && <p className="mt-2 text-xs text-red-600 dark:text-red-400">{error}</p>}
+        {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
       </div>
 
-      <div className="mb-6 rounded-lg border border-border p-4">
-        <h2 className="mb-2 font-semibold">Rejoindre un Best of X</h2>
+      <div className="candy-panel mb-6 p-5">
+        <h2 className="mb-2 font-black">Rejoindre un Best of X</h2>
         <div className="flex gap-2">
           <input
             value={code}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
             placeholder="Code du match"
             maxLength={5}
-            className="flex-1 rounded-md border border-border px-3 py-1.5 text-sm outline-none"
+            className={`${selectClass} flex-1 tracking-[0.2em]`}
           />
           <button
             type="button"
             disabled={pending}
             onClick={join}
-            className="rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:border-neutral-300 disabled:opacity-50 dark:hover:border-neutral-600"
+            className="candy-btn bg-card px-4 py-2.5 text-sm disabled:opacity-50"
           >
             Rejoindre
           </button>
