@@ -5,10 +5,10 @@ import { useEffect } from "react";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
 import { useCountUp } from "@/components/quiz/use-count-up";
 import { playerName } from "@/lib/duel/display";
-import { MATCH_FORMAT_LABEL } from "@/lib/duel/match-format";
+import { playoffLabel } from "@/lib/duel/match-format";
 import type { DuelMatchState } from "@/lib/duel/match";
 
-/** Final screen of a Best of X match — the per-round breakdown a DuelResults screen already gave for each round, at match granularity. */
+/** Final screen of a Playoff — the per-round breakdown a DuelResults screen already gave for each round, at match granularity. */
 export function DuelMatchSummary({
   state,
   isHost,
@@ -70,7 +70,7 @@ export function DuelMatchSummary({
   return (
     <div className="relative z-10 mx-auto max-w-2xl px-6 py-10">
       <p className="duel-rise mb-2 text-center text-xs font-black uppercase tracking-widest text-muted-foreground">
-        {MATCH_FORMAT_LABEL[state.format]}
+        {playoffLabel(state.maxRounds)}
       </p>
       <h1
         className="duel-boing candy-title mb-1 text-center text-5xl sm:text-6xl"

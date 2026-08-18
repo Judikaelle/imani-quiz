@@ -1,20 +1,19 @@
 // Pure constants, deliberately with no import of lib/db or lib/duel/match.ts:
-// this file is imported from client components (the Best of X creation form,
+// this file is imported from client components (the Playoff creation form,
 // the match tracker header), and anything that pulls in the DB layer breaks
 // the client bundle — same reason duel-play.tsx duplicates `shuffle` rather
 // than importing it from lib/quiz/queries.ts.
 
-export type DuelMatchFormat = "bo3" | "bo5" | "bo7";
+/** Odd only — an even round count could end in a tie with no way to decide it. */
+export const MATCH_ROUND_COUNTS = [3, 5, 7, 9, 11, 13, 15, 17, 19, 21];
 
-export const MATCH_FORMATS: DuelMatchFormat[] = ["bo3", "bo5", "bo7"];
-
-export const MATCH_MAX_ROUNDS: Record<DuelMatchFormat, number> = { bo3: 3, bo5: 5, bo7: 7 };
+export const MATCH_ROUND_QUESTION_COUNTS = [3, 5, 7, 10, 15, 20];
 
 /** First to this many round wins takes the match — the rest never gets played. */
-export const MATCH_ROUNDS_TO_WIN: Record<DuelMatchFormat, number> = { bo3: 2, bo5: 3, bo7: 4 };
+export function roundsToWin(maxRounds: number): number {
+  return Math.ceil((maxRounds + 1) / 2);
+}
 
-export const MATCH_FORMAT_LABEL: Record<DuelMatchFormat, string> = {
-  bo3: "Best of 3",
-  bo5: "Best of 5",
-  bo7: "Best of 7",
-};
+export function playoffLabel(maxRounds: number): string {
+  return `Playoff BO${maxRounds}`;
+}

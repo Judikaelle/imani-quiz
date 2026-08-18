@@ -391,9 +391,19 @@ export const duelMatch = sqliteTable("duel_match", {
   code: text("code").notNull().unique(),
   hostUsername: text("host_username").notNull(),
   guestUsername: text("guest_username"),
-  format: text("format", { enum: ["bo3", "bo5", "bo7"] }).notNull(),
-  // One slug per round, length fixed by format (3/5/7) — null entries mean
-  // that round is culture générale mixte, same convention as duel_session.theme.
+  // Legacy: the original "bo3"/"bo5"/"bo7" preset, before round count and
+  // round length became independently configurable (maxRounds/roundQuestions
+  // below). Kept nullable purely so old rows keep their value — no longer
+  // read by application code.
+  format: text("format"),
+  maxRounds: integer("max_rounds").notNull().default(3),
+  roundQuestions: integer("round_questions").notNull().default(5),
+  // One slug per round, length fixed to maxRounds — null entries mean that
+  // round is culture générale mixte, same convention as duel_session.theme.
+  // Assigned server-side at random and deliberately never sent to the
+  // client for a round that hasn't started yet — see getDuelMatchState in
+  // lib/duel/match.ts — so this column existing doesn't mean a future
+  // round's theme is visible anywhere the players can see it.
   themes: text("themes", { mode: "json" }).notNull().$type<(string | null)[]>(),
   mode: text("mode", { enum: ["qcm", "libre"] }).notNull().default("qcm"),
   timerSeconds: integer("timer_seconds").notNull().default(15),

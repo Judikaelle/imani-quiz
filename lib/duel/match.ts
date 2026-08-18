@@ -12,7 +12,8 @@ import {
   scoreDuel,
   uniqueCode,
 } from "@/lib/duel/queries";
-import { type DuelMatchFormat, MATCH_MAX_ROUNDS, MATCH_ROUNDS_TO_WIN } from "@/lib/duel/match-format";
+import { roundsToWin } from "@/lib/duel/match-format";
+import { listQuizThemes, shuffled } from "@/lib/quiz/queries";
 
 // A Best of X match is not a game engine of its own — it's a sequence of
 // ordinary duel_session rounds (see the matchId/matchRound columns), linked
@@ -40,9 +41,6 @@ async function uniqueMatchCode(db: DrizzleDb): Promise<string> {
   throw new Error("Impossible de générer un code de match unique");
 }
 
-/** Manches plus courtes que la partie rapide (5 à 20 questions) : un Bo7 complet reste jouable en une soirée. */
-export const DUEL_MATCH_ROUND_QUESTIONS = 5;
-
 type MatchRow = typeof duelMatch.$inferSelect;
 
 /**
@@ -55,8 +53,8 @@ async function createRoundSession(db: DrizzleDb, match: MatchRow, round: number,
   const isDemo = isDemoUsername(match.hostUsername);
   // Demo accounts never touch quiz_question/document — see lib/duel/demo-questions.ts.
   const questionIds = isDemo
-    ? pickDemoQuestionIds(DUEL_MATCH_ROUND_QUESTIONS)
-    : await pickDuelQuestions(DUEL_MATCH_ROUND_QUESTIONS, match.mode, theme);
+    ? pickDemoQuestionIds(match.roundQuestions)
+    : await pickDuelQuestions(match.roundQuestions, match.mode, theme);
   if (questionIds.length === 0) throw new Error(`Aucune question disponible pour le thème de la manche ${round}.`);
   const code = await uniqueCode(db);
   return db
@@ -81,10 +79,26 @@ async function createRoundSession(db: DrizzleDb, match: MatchRow, round: number,
     .get();
 }
 
+/**
+ * One random theme per round, never surfaced to whoever is creating the
+ * match — the whole point is that nobody knows what's coming. Recycles the
+ * shuffled pool if there are more rounds than available themes rather than
+ * repeating the same one back-to-back where avoidable.
+ */
+async function pickRandomThemes(maxRounds: number): Promise<(string | null)[]> {
+  const allThemes = await listQuizThemes();
+  const slugs = allThemes.filter((t) => t.slug.startsWith("cg-")).map((t) => t.slug);
+  if (slugs.length === 0) return Array.from({ length: maxRounds }, () => null);
+  const themes: string[] = [];
+  while (themes.length < maxRounds) themes.push(...shuffled(slugs));
+  return themes.slice(0, maxRounds);
+}
+
 export interface CreateDuelMatchOptions {
-  format: DuelMatchFormat;
-  /** One theme slug (or null for culture générale mixte) per round — length must equal MATCH_MAX_ROUNDS[format]. */
-  themes: (string | null)[];
+  /** Odd — see MATCH_ROUND_COUNTS in lib/duel/match-format.ts. */
+  maxRounds: number;
+  /** Questions per round — see MATCH_ROUND_QUESTION_COUNTS. */
+  roundQuestions: number;
   mode?: "qcm" | "libre";
   timerSeconds?: number;
   /** Match d'entraînement : l'adversaire est le bot sur toutes les manches. */
@@ -93,11 +107,9 @@ export interface CreateDuelMatchOptions {
 
 export async function createDuelMatch(hostUsername: string, options: CreateDuelMatchOptions) {
   const isDemo = isDemoUsername(hostUsername);
-  const { format, themes, timerSeconds = DUEL_TIMER_SECONDS, againstBot = false } = options;
-  if (themes.length !== MATCH_MAX_ROUNDS[format]) {
-    throw new Error("Nombre de thèmes incohérent avec le format choisi.");
-  }
+  const { maxRounds, roundQuestions, timerSeconds = DUEL_TIMER_SECONDS, againstBot = false } = options;
   const mode = isDemo ? "qcm" : (options.mode ?? "qcm");
+  const themes = isDemo ? Array.from({ length: maxRounds }, () => null) : await pickRandomThemes(maxRounds);
   const db = getDb();
   const code = await uniqueMatchCode(db);
   const guestUsername = againstBot ? DUEL_BOT_USERNAME : null;
@@ -108,8 +120,9 @@ export async function createDuelMatch(hostUsername: string, options: CreateDuelM
       code,
       hostUsername,
       guestUsername,
-      format,
-      themes: isDemo ? themes.map(() => null) : themes,
+      maxRounds,
+      roundQuestions,
+      themes,
       mode,
       timerSeconds,
     })
@@ -166,7 +179,7 @@ async function scoreMatchRounds(
   match: MatchRow,
   sessions: (typeof duelSession.$inferSelect)[],
 ): Promise<{ rounds: DuelMatchRoundInfo[]; hostWins: number; guestWins: number; playedRounds: number }> {
-  const maxRounds = MATCH_MAX_ROUNDS[match.format];
+  const maxRounds = match.maxRounds;
   const finished = sessions.filter((s) => s.status === "finished");
   const byId = await getQuestionsByIds(db, [...new Set(finished.flatMap((s) => s.questionIds))]);
   const allAnswers = finished.length
@@ -190,9 +203,16 @@ async function scoreMatchRounds(
   for (let round = 1; round <= maxRounds; round++) {
     const session = sessions.find((s) => s.matchRound === round);
     if (!session) {
+      // theme is deliberately withheld here, not read from match.themes —
+      // that array holds every round's pre-assignment from the moment the
+      // match is created, and a round that hasn't started yet must not leak
+      // its theme through this API response before a player can even see
+      // it in the UI. See getDuelMatchState's referee below, which is the
+      // only place a round's real theme enters the response, and only once
+      // that round has actually been created.
       rounds.push({
         round,
-        theme: match.themes[round - 1] ?? null,
+        theme: null,
         sessionId: null,
         status: null,
         hostPoints: null,
@@ -236,7 +256,6 @@ async function scoreMatchRounds(
 export interface DuelMatchState {
   id: string;
   code: string;
-  format: DuelMatchFormat;
   hostUsername: string;
   guestUsername: string | null;
   status: "waiting" | "playing" | "finished" | "abandoned";
@@ -263,8 +282,8 @@ export async function getDuelMatchState(matchId: string): Promise<DuelMatchState
   const match = await db.select().from(duelMatch).where(eq(duelMatch.id, matchId)).get();
   if (!match) return null;
 
-  const maxRounds = MATCH_MAX_ROUNDS[match.format];
-  const roundsToWin = MATCH_ROUNDS_TO_WIN[match.format];
+  const maxRounds = match.maxRounds;
+  const roundsToWinCount = roundsToWin(maxRounds);
 
   const sessions = await db.select().from(duelSession).where(eq(duelSession.matchId, matchId)).all();
   const { rounds, hostWins, guestWins, playedRounds } = await scoreMatchRounds(db, match, sessions);
@@ -273,10 +292,10 @@ export async function getDuelMatchState(matchId: string): Promise<DuelMatchState
   let status = match.status;
 
   if (status !== "abandoned") {
-    if (hostWins >= roundsToWin) {
+    if (hostWins >= roundsToWinCount) {
       matchWinner = "host";
       status = "finished";
-    } else if (guestWins >= roundsToWin) {
+    } else if (guestWins >= roundsToWinCount) {
       matchWinner = "guest";
       status = "finished";
     } else if (playedRounds >= maxRounds) {
@@ -314,13 +333,12 @@ export async function getDuelMatchState(matchId: string): Promise<DuelMatchState
   return {
     id: match.id,
     code: match.code,
-    format: match.format,
     hostUsername: match.hostUsername,
     guestUsername: match.guestUsername,
     status,
     mode: match.mode,
     timerSeconds: match.timerSeconds,
-    roundsToWin,
+    roundsToWin: roundsToWinCount,
     maxRounds,
     hostWins,
     guestWins,
@@ -355,7 +373,7 @@ export async function abandonDuelMatch(matchId: string) {
 export interface DuelMatchHistoryRow {
   id: string;
   opponent: string | null;
-  format: DuelMatchFormat;
+  maxRounds: number;
   myWins: number;
   opponentWins: number;
   result: "win" | "loss" | "draw";
@@ -388,7 +406,7 @@ export async function listDuelMatchHistory(username: string): Promise<DuelMatchH
     rows.push({
       id: match.id,
       opponent: isHost ? match.guestUsername : match.hostUsername,
-      format: match.format,
+      maxRounds: match.maxRounds,
       myWins,
       opponentWins,
       result: myWins > opponentWins ? "win" : myWins < opponentWins ? "loss" : "draw",
