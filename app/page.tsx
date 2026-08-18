@@ -2,6 +2,7 @@ import Link from "next/link";
 import { DuelCreateJoin } from "@/components/quiz/duel-create-join";
 import { DuelMatchCreateJoin } from "@/components/quiz/duel-match-create-join";
 import { DuelStage } from "@/components/quiz/duel-stage";
+import { isDemoUsername } from "@/lib/auth/demo";
 import { getSessionUsername } from "@/lib/auth/session";
 import { listDuelHistory } from "@/lib/duel/queries";
 import { listDuelMatchHistory } from "@/lib/duel/match";
@@ -12,8 +13,14 @@ export default async function DuelHomePage() {
   const username = await getSessionUsername();
   if (!username) return null; // proxy.ts already guarantees a session for every route
 
+  // Demo sessions never read quiz_question/document — even the theme list,
+  // which is real Hyphe content, however innocuous. They get one unthemed
+  // pool instead (see lib/duel/demo-questions.ts), so an empty theme list
+  // here is exactly right: both create-join forms already degrade to a
+  // single "Toutes les matières" option with no theme select needed.
+  const isDemo = isDemoUsername(username);
   const [allThemes, history, matchHistory] = await Promise.all([
-    listQuizThemes(),
+    isDemo ? Promise.resolve([]) : listQuizThemes(),
     listDuelHistory(username),
     listDuelMatchHistory(username),
   ]);

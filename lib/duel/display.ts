@@ -1,3 +1,5 @@
+import { demoDisplayName, isDemoUsername } from "@/lib/auth/demo";
+
 /**
  * Account names are stored lowercase ("pierre", "tony"); the duel shows them
  * as names, so they're capitalised on the way out.
@@ -9,5 +11,6 @@
 export function playerName(username: string | null | undefined): string {
   if (!username) return "Adversaire";
   if (username === "bot") return "🤖 Bot";
+  if (isDemoUsername(username)) return demoDisplayName(username) ?? "Invité";
   return username.charAt(0).toUpperCase() + username.slice(1);
 }
