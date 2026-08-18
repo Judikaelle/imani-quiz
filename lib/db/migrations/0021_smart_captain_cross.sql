@@ -1,0 +1,1 @@
+CREATE INDEX `quiz_question_fact_check` ON `quiz_question` (`fact_check`);

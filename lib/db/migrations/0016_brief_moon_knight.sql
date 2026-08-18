@@ -1,0 +1,1 @@
+ALTER TABLE `quiz_question` ADD `choice_notes` text;

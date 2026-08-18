@@ -1,0 +1,1 @@
+ALTER TABLE `quiz_question` ADD `promoted_to_card` integer DEFAULT false NOT NULL;

@@ -1,0 +1,383 @@
+import { and, desc, eq, inArray, or } from "drizzle-orm";
+import { getDb, type DrizzleDb } from "@/lib/db/client";
+import { duelAnswer, duelMatch, duelSession } from "@/lib/db/schema";
+import {
+  DUEL_BOT_USERNAME,
+  DUEL_TIMER_SECONDS,
+  getQuestionsByIds,
+  pickDuelQuestions,
+  questionTimerSeconds,
+  scoreDuel,
+  uniqueCode,
+} from "@/lib/duel/queries";
+import { type DuelMatchFormat, MATCH_MAX_ROUNDS, MATCH_ROUNDS_TO_WIN } from "@/lib/duel/match-format";
+
+// A Best of X match is not a game engine of its own — it's a sequence of
+// ordinary duel_session rounds (see the matchId/matchRound columns), linked
+// by a duel_match row that only holds what sits above a single round: the
+// format, one theme per round, and who's playing. Every round is played
+// through the exact same createDuel/setDuelReady/getDuelState/etc. pipeline
+// a "partie rapide" uses — this file only decides when to create the next
+// round and when the match itself is over.
+
+const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no 0/O/1/I/L — read aloud without ambiguity
+
+function randomCode(length = 5): string {
+  let code = "";
+  for (let i = 0; i < length; i++) code += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)];
+  return code;
+}
+
+/** Same scheme as queries.ts's uniqueCode, scoped to duel_match's own code column instead of duel_session's. */
+async function uniqueMatchCode(db: DrizzleDb): Promise<string> {
+  for (let attempt = 0; attempt < 10; attempt++) {
+    const code = randomCode();
+    const existing = await db.select({ id: duelMatch.id }).from(duelMatch).where(eq(duelMatch.code, code)).get();
+    if (!existing) return code;
+  }
+  throw new Error("Impossible de générer un code de match unique");
+}
+
+/** Manches plus courtes que la partie rapide (5 à 20 questions) : un Bo7 complet reste jouable en une soirée. */
+export const DUEL_MATCH_ROUND_QUESTIONS = 5;
+
+type MatchRow = typeof duelMatch.$inferSelect;
+
+/**
+ * Creates one round's duel_session — used both for round 1 (createDuelMatch)
+ * and for every following round (getDuelMatchState's referee). guestReady is
+ * set up front when the opponent is the bot, exactly like createDuel's
+ * againstBot branch, since the bot never clicks "ready" itself.
+ */
+async function createRoundSession(db: DrizzleDb, match: MatchRow, round: number, theme: string | null) {
+  const questionIds = await pickDuelQuestions(DUEL_MATCH_ROUND_QUESTIONS, match.mode, theme);
+  if (questionIds.length === 0) throw new Error(`Aucune question disponible pour le thème de la manche ${round}.`);
+  const code = await uniqueCode(db);
+  return db
+    .insert(duelSession)
+    .values({
+      code,
+      hostUsername: match.hostUsername,
+      guestUsername: match.guestUsername,
+      guestReady: match.guestUsername === DUEL_BOT_USERNAME,
+      questionIds,
+      mode: match.mode,
+      timerSeconds: match.timerSeconds,
+      theme,
+      matchId: match.id,
+      matchRound: round,
+    })
+    // Two concurrent polls can both decide "round N+1 is missing, create it"
+    // — the unique index on (matchId, matchRound) makes this a no-op for
+    // whichever commits second, same idiom as setDuelReady's status guard.
+    .onConflictDoNothing({ target: [duelSession.matchId, duelSession.matchRound] })
+    .returning()
+    .get();
+}
+
+export interface CreateDuelMatchOptions {
+  format: DuelMatchFormat;
+  /** One theme slug (or null for culture générale mixte) per round — length must equal MATCH_MAX_ROUNDS[format]. */
+  themes: (string | null)[];
+  mode?: "qcm" | "libre";
+  timerSeconds?: number;
+  /** Match d'entraînement : l'adversaire est le bot sur toutes les manches. */
+  againstBot?: boolean;
+}
+
+export async function createDuelMatch(hostUsername: string, options: CreateDuelMatchOptions) {
+  const { format, themes, mode = "qcm", timerSeconds = DUEL_TIMER_SECONDS, againstBot = false } = options;
+  if (themes.length !== MATCH_MAX_ROUNDS[format]) {
+    throw new Error("Nombre de thèmes incohérent avec le format choisi.");
+  }
+  const db = getDb();
+  const code = await uniqueMatchCode(db);
+  const guestUsername = againstBot ? DUEL_BOT_USERNAME : null;
+
+  const match = await db
+    .insert(duelMatch)
+    .values({ code, hostUsername, guestUsername, format, themes, mode, timerSeconds })
+    .returning()
+    .get();
+
+  await createRoundSession(db, match, 1, themes[0] ?? null);
+
+  return { id: match.id, code: match.code };
+}
+
+export type JoinDuelMatchResult = { id: string } | { error: "not_found" | "full" };
+
+export async function joinDuelMatch(code: string, guestUsername: string): Promise<JoinDuelMatchResult> {
+  const db = getDb();
+  const match = await db
+    .select()
+    .from(duelMatch)
+    .where(eq(duelMatch.code, code.trim().toUpperCase()))
+    .get();
+  if (!match) return { error: "not_found" };
+  if (match.guestUsername && match.guestUsername !== guestUsername) return { error: "full" };
+  if (!match.guestUsername) {
+    await db.update(duelMatch).set({ guestUsername }).where(eq(duelMatch.id, match.id)).run();
+    // Round 1 was created without an opponent — backfill it now that one exists.
+    await db
+      .update(duelSession)
+      .set({ guestUsername })
+      .where(and(eq(duelSession.matchId, match.id), eq(duelSession.matchRound, 1)))
+      .run();
+  }
+  return { id: match.id };
+}
+
+export interface DuelMatchRoundInfo {
+  round: number;
+  theme: string | null;
+  sessionId: string | null;
+  status: "waiting" | "playing" | "finished" | "abandoned" | null;
+  hostPoints: number | null;
+  guestPoints: number | null;
+  winner: "host" | "guest" | "draw" | null;
+}
+
+/**
+ * Pure — no writes, no round creation. Walks every round slot the format
+ * allows, scoring the ones that have a finished duel_session and leaving the
+ * rest empty. Shared between the live match state (which adds the referee
+ * logic on top) and the history list (which only ever reads finished/
+ * abandoned matches and has no reason to run that logic at all).
+ */
+async function scoreMatchRounds(
+  db: DrizzleDb,
+  match: MatchRow,
+  sessions: (typeof duelSession.$inferSelect)[],
+): Promise<{ rounds: DuelMatchRoundInfo[]; hostWins: number; guestWins: number; playedRounds: number }> {
+  const maxRounds = MATCH_MAX_ROUNDS[match.format];
+  const finished = sessions.filter((s) => s.status === "finished");
+  const byId = await getQuestionsByIds(db, [...new Set(finished.flatMap((s) => s.questionIds))]);
+  const allAnswers = finished.length
+    ? await db
+        .select()
+        .from(duelAnswer)
+        .where(
+          inArray(
+            duelAnswer.duelSessionId,
+            finished.map((s) => s.id),
+          ),
+        )
+        .all()
+    : [];
+
+  const rounds: DuelMatchRoundInfo[] = [];
+  let hostWins = 0;
+  let guestWins = 0;
+  let playedRounds = 0;
+
+  for (let round = 1; round <= maxRounds; round++) {
+    const session = sessions.find((s) => s.matchRound === round);
+    if (!session) {
+      rounds.push({
+        round,
+        theme: match.themes[round - 1] ?? null,
+        sessionId: null,
+        status: null,
+        hostPoints: null,
+        guestPoints: null,
+        winner: null,
+      });
+      continue;
+    }
+
+    let hostPoints: number | null = null;
+    let guestPoints: number | null = null;
+    let winner: DuelMatchRoundInfo["winner"] = null;
+
+    if (session.status === "finished") {
+      playedRounds++;
+      const limitFor = (qid: string) => questionTimerSeconds(byId.get(qid) ?? null, session.timerSeconds) * 1000;
+      const scored = scoreDuel(
+        session.questionIds,
+        session.hostUsername,
+        session.guestUsername,
+        allAnswers.filter((a) => a.duelSessionId === session.id),
+        limitFor,
+      );
+      hostPoints = scored.host.points;
+      guestPoints = scored.guest.points;
+      winner = hostPoints > guestPoints ? "host" : hostPoints < guestPoints ? "guest" : "draw";
+      if (winner === "host") hostWins++;
+      else if (winner === "guest") guestWins++;
+    } else if (session.status === "abandoned") {
+      // Counts toward the round budget so a match can't hang forever, but
+      // credits no one — same as a drawn round.
+      playedRounds++;
+    }
+
+    rounds.push({ round, theme: session.theme, sessionId: session.id, status: session.status, hostPoints, guestPoints, winner });
+  }
+
+  return { rounds, hostWins, guestWins, playedRounds };
+}
+
+export interface DuelMatchState {
+  id: string;
+  code: string;
+  format: DuelMatchFormat;
+  hostUsername: string;
+  guestUsername: string | null;
+  status: "waiting" | "playing" | "finished" | "abandoned";
+  mode: "qcm" | "libre";
+  timerSeconds: number;
+  roundsToWin: number;
+  maxRounds: number;
+  hostWins: number;
+  guestWins: number;
+  matchWinner: "host" | "guest" | "draw" | null;
+  rounds: DuelMatchRoundInfo[];
+  /** 1-based round currently being played or about to be — clamped to maxRounds once the match is decided. */
+  activeRound: number;
+}
+
+/**
+ * The single endpoint the match room polls (every 1s) — like getDuelState,
+ * it both reports state AND referees round advancement: once the current
+ * round is finished and neither side has clinched the match yet, it creates
+ * the next round (with its own theme) before responding.
+ */
+export async function getDuelMatchState(matchId: string): Promise<DuelMatchState | null> {
+  const db = getDb();
+  const match = await db.select().from(duelMatch).where(eq(duelMatch.id, matchId)).get();
+  if (!match) return null;
+
+  const maxRounds = MATCH_MAX_ROUNDS[match.format];
+  const roundsToWin = MATCH_ROUNDS_TO_WIN[match.format];
+
+  const sessions = await db.select().from(duelSession).where(eq(duelSession.matchId, matchId)).all();
+  const { rounds, hostWins, guestWins, playedRounds } = await scoreMatchRounds(db, match, sessions);
+
+  let matchWinner: DuelMatchState["matchWinner"] = null;
+  let status = match.status;
+
+  if (status !== "abandoned") {
+    if (hostWins >= roundsToWin) {
+      matchWinner = "host";
+      status = "finished";
+    } else if (guestWins >= roundsToWin) {
+      matchWinner = "guest";
+      status = "finished";
+    } else if (playedRounds >= maxRounds) {
+      matchWinner = "draw";
+      status = "finished";
+    } else if (match.guestUsername) {
+      const nextRound = playedRounds + 1;
+      const nextInfo = rounds[nextRound - 1];
+      if (nextInfo && !nextInfo.sessionId) {
+        const created = await createRoundSession(db, match, nextRound, match.themes[nextRound - 1] ?? null);
+        if (created) {
+          rounds[nextRound - 1] = {
+            round: nextRound,
+            theme: created.theme,
+            sessionId: created.id,
+            status: created.status,
+            hostPoints: null,
+            guestPoints: null,
+            winner: null,
+          };
+        }
+      }
+      status = "playing";
+    }
+  }
+
+  if (status !== match.status) {
+    await db
+      .update(duelMatch)
+      .set({ status })
+      .where(and(eq(duelMatch.id, matchId), eq(duelMatch.status, match.status)))
+      .run();
+  }
+
+  return {
+    id: match.id,
+    code: match.code,
+    format: match.format,
+    hostUsername: match.hostUsername,
+    guestUsername: match.guestUsername,
+    status,
+    mode: match.mode,
+    timerSeconds: match.timerSeconds,
+    roundsToWin,
+    maxRounds,
+    hostWins,
+    guestWins,
+    matchWinner,
+    rounds,
+    activeRound: Math.min(playedRounds + 1, maxRounds),
+  };
+}
+
+export async function abandonDuelMatch(matchId: string) {
+  const db = getDb();
+  await db.update(duelMatch).set({ status: "abandoned" as const }).where(eq(duelMatch.id, matchId)).run();
+  const active = await db
+    .select({ id: duelSession.id })
+    .from(duelSession)
+    .where(and(eq(duelSession.matchId, matchId), or(eq(duelSession.status, "waiting"), eq(duelSession.status, "playing"))))
+    .all();
+  if (active.length) {
+    await db
+      .update(duelSession)
+      .set({ status: "abandoned" as const })
+      .where(
+        inArray(
+          duelSession.id,
+          active.map((s) => s.id),
+        ),
+      )
+      .run();
+  }
+}
+
+export interface DuelMatchHistoryRow {
+  id: string;
+  opponent: string | null;
+  format: DuelMatchFormat;
+  myWins: number;
+  opponentWins: number;
+  result: "win" | "loss" | "draw";
+  createdAt: Date;
+}
+
+/** Past finished/abandoned matches this user played, most recent first — each row links to /duel/match/[id]. */
+export async function listDuelMatchHistory(username: string): Promise<DuelMatchHistoryRow[]> {
+  const db = getDb();
+  const matches = await db
+    .select()
+    .from(duelMatch)
+    .where(
+      and(
+        or(eq(duelMatch.status, "finished"), eq(duelMatch.status, "abandoned")),
+        or(eq(duelMatch.hostUsername, username), eq(duelMatch.guestUsername, username)),
+      ),
+    )
+    .orderBy(desc(duelMatch.createdAt))
+    .all();
+  if (matches.length === 0) return [];
+
+  const rows: DuelMatchHistoryRow[] = [];
+  for (const match of matches) {
+    const sessions = await db.select().from(duelSession).where(eq(duelSession.matchId, match.id)).all();
+    const { hostWins, guestWins } = await scoreMatchRounds(db, match, sessions);
+    const isHost = match.hostUsername === username;
+    const myWins = isHost ? hostWins : guestWins;
+    const opponentWins = isHost ? guestWins : hostWins;
+    rows.push({
+      id: match.id,
+      opponent: isHost ? match.guestUsername : match.hostUsername,
+      format: match.format,
+      myWins,
+      opponentWins,
+      result: myWins > opponentWins ? "win" : myWins < opponentWins ? "loss" : "draw",
+      createdAt: match.createdAt,
+    });
+  }
+  return rows;
+}

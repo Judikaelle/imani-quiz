@@ -47,7 +47,19 @@ const toAmplitude = (position: number) => position ** VOLUME_CURVE;
 /** Une note par proposition, dans l'ordre où elles s'affichent : parcourir les réponses joue une gamme. */
 const PICK_TONES: DuelSound[] = ["pick", "pick2", "pick3", "pick4"];
 
-export function DuelPlay({ duelId, username }: { duelId: string; username: string }) {
+export function DuelPlay({
+  duelId,
+  username,
+  resultsFooter,
+  abandonAction,
+}: {
+  duelId: string;
+  username: string;
+  /** Replaces the results screen's default "Nouveau duel" link — the Best of X match room uses this to lead into the next round. */
+  resultsFooter?: ReactNode;
+  /** Replaces the default abandonDuelAction — the match room abandons the whole match, not just this round. */
+  abandonAction?: (duelId: string) => void | Promise<void>;
+}) {
   const [state, setState] = useState<DuelState | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const [myAnswers, setMyAnswers] = useState<{ questionId: string; correct: boolean }[]>([]);
@@ -384,7 +396,14 @@ export function DuelPlay({ duelId, username }: { duelId: string; username: strin
     // The reveal first, then the figures.
     body =
       revealWatched || state.revealIndex >= state.totalQuestions ? (
-        <DuelResults state={state} isHost={isHost} myUsername={username} opponentUsername={opponentUsername} playFx={playFx} />
+        <DuelResults
+          state={state}
+          isHost={isHost}
+          myUsername={username}
+          opponentUsername={opponentUsername}
+          playFx={playFx}
+          footer={resultsFooter}
+        />
       ) : (
         <DuelReveal
           state={state}
@@ -448,7 +467,11 @@ export function DuelPlay({ duelId, username }: { duelId: string; username: strin
             {playerName(opponentUsername)}{" "}
             {state.opponentStaked ? "a terminé" : state.opponentAnswered ? "s'évalue…" : "réfléchit…"}
           </span>
-          <button type="button" onClick={() => abandonDuelAction(duelId)} className="text-xs underline">
+          <button
+            type="button"
+            onClick={() => (abandonAction ?? abandonDuelAction)(duelId)}
+            className="text-xs underline"
+          >
             Quitter
           </button>
         </div>

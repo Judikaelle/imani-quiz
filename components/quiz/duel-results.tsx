@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
+import { type ReactNode, useEffect } from "react";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
 import { useCountUp } from "@/components/quiz/use-count-up";
 import { playerName } from "@/lib/duel/display";
@@ -29,12 +29,15 @@ export function DuelResults({
   myUsername,
   opponentUsername,
   playFx,
+  footer,
 }: {
   state: DuelState;
   isHost: boolean;
   myUsername: string;
   opponentUsername: string | null;
   playFx: (name: DuelSound, gain?: number) => void;
+  /** Replaces the default "Nouveau duel" link — used by the Best of X match room to lead into the next round instead. */
+  footer?: ReactNode;
 }) {
   const me = playerName(myUsername);
   const them = playerName(opponentUsername);
@@ -184,9 +187,11 @@ export function DuelResults({
           );
         })}
       </ul>
-      <Link href="/" className="candy-btn mt-8 inline-block bg-card px-6 py-3 text-base">
-        Nouveau duel
-      </Link>
+      {footer ?? (
+        <Link href="/" className="candy-btn mt-8 inline-block bg-card px-6 py-3 text-base">
+          Nouveau duel
+        </Link>
+      )}
     </div>
   );
 }

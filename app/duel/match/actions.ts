@@ -1,0 +1,31 @@
+"use server";
+
+import { getSessionUsername } from "@/lib/auth/session";
+import {
+  abandonDuelMatch,
+  createDuelMatch,
+  type CreateDuelMatchOptions,
+  joinDuelMatch,
+  type JoinDuelMatchResult,
+} from "@/lib/duel/match";
+
+async function requireUsername(): Promise<string> {
+  const username = await getSessionUsername();
+  if (!username) throw new Error("Non connecté");
+  return username;
+}
+
+export async function createDuelMatchAction(options: CreateDuelMatchOptions) {
+  const username = await requireUsername();
+  return createDuelMatch(username, options);
+}
+
+export async function joinDuelMatchAction(code: string): Promise<JoinDuelMatchResult> {
+  const username = await requireUsername();
+  return joinDuelMatch(code, username);
+}
+
+export async function abandonDuelMatchAction(matchId: string) {
+  await requireUsername();
+  await abandonDuelMatch(matchId);
+}

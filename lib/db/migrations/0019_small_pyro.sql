@@ -1,0 +1,1 @@
+ALTER TABLE `card` ADD `source_question_id` text REFERENCES quiz_question(id);
