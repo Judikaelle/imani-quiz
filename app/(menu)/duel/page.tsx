@@ -5,7 +5,7 @@ import { HistoryTrend } from "@/components/quiz/history-trend";
 import { ScreenTabs } from "@/components/quiz/screen-tabs";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { getSessionUsername } from "@/lib/auth/session";
-import { listDuelHistory } from "@/lib/duel/queries";
+import { listDuelHistory } from "@/lib/duel/history";
 import { NAV_BACK, NAV_FORWARD, navTransition } from "@/lib/nav/transition";
 import { listQuizThemes } from "@/lib/quiz/queries";
 

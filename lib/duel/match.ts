@@ -2,17 +2,12 @@ import { and, desc, eq, inArray, or } from "drizzle-orm";
 import { getDb, type DrizzleDb } from "@/lib/db/client";
 import { duelAnswer, duelMatch, duelSession } from "@/lib/db/schema";
 import { isDemoUsername } from "@/lib/auth/demo";
+import { DUEL_BOT_USERNAME } from "@/lib/duel/bot";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
-import {
-  DUEL_BOT_USERNAME,
-  DUEL_TIMER_SECONDS,
-  getQuestionsByIds,
-  pickDuelQuestions,
-  questionTimerSeconds,
-  scoreDuel,
-  uniqueCode,
-} from "@/lib/duel/queries";
 import { roundsToWin } from "@/lib/duel/match-format";
+import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
+import { DUEL_TIMER_SECONDS, uniqueCode } from "@/lib/duel/queries";
+import { questionTimerSeconds, scoreDuel } from "@/lib/duel/scoring";
 import { listQuizThemes, shuffled } from "@/lib/quiz/queries";
 
 // A Best of X match is not a game engine of its own — it's a sequence of

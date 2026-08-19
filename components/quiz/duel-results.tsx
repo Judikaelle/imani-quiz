@@ -6,7 +6,8 @@ import type { DuelSound } from "@/components/quiz/duel-sounds";
 import { useCountUp } from "@/components/quiz/use-count-up";
 import { playerName } from "@/lib/duel/display";
 import { NAV_BACK } from "@/lib/nav/transition";
-import type { DuelState, DuelSummaryPayload } from "@/lib/duel/queries";
+import type { DuelState } from "@/lib/duel/queries";
+import type { DuelSummaryPayload } from "@/lib/duel/scoring";
 
 const formatSeconds = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
 

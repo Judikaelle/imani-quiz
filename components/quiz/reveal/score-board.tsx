@@ -1,0 +1,54 @@
+"use client";
+
+import { useTween } from "@/components/quiz/use-count-up";
+
+/** The two totals, big and in each player's colour, ticking up as points land. */
+export function ScoreBoard({
+  mine,
+  theirs,
+  me,
+  them,
+  gainedMine,
+  gainedTheirs,
+  showGains,
+}: {
+  mine: number;
+  theirs: number;
+  me: string;
+  them: string;
+  gainedMine: number;
+  gainedTheirs: number;
+  showGains: boolean;
+}) {
+  const myScore = useTween(mine);
+  const theirScore = useTween(theirs);
+
+  const side = (label: string, value: number, gained: number, color: string, align: "left" | "right") => (
+    <div className={`flex-1 ${align === "right" ? "text-right" : ""}`}>
+      <p className="text-[0.7rem] font-black uppercase tracking-[0.2em]" style={{ color }}>
+        {label}
+      </p>
+      <p className="relative inline-block">
+        <span className="candy-title text-5xl tabular-nums sm:text-6xl" style={{ color }}>
+          {value}
+        </span>
+        {showGains && gained > 0 && (
+          <span
+            className={`duel-gain absolute -top-1 ${align === "right" ? "-left-11" : "-right-11"} text-xl font-black`}
+            style={{ color: "var(--candy-win)" }}
+          >
+            +{gained}
+          </span>
+        )}
+      </p>
+    </div>
+  );
+
+  return (
+    <div className="flex items-end gap-3">
+      {side(me, myScore, gainedMine, "var(--candy-p1)", "left")}
+      <span className="pb-3 text-xl font-black text-muted-foreground">·</span>
+      {side(them, theirScore, gainedTheirs, "var(--candy-p2)", "right")}
+    </div>
+  );
+}
