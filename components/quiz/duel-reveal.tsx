@@ -607,7 +607,7 @@ export function DuelReveal({
 
   return (
     <div
-      className="mx-auto flex min-h-[calc(100dvh-5rem)] max-w-2xl flex-col px-6 py-4 transition-colors duration-700"
+      className="mx-auto flex h-[calc(100dvh-5rem)] max-w-2xl flex-col px-6 py-4 transition-colors duration-700"
       style={{ background: mood.wash }}
     >
       {stingerOpen && headline && (
@@ -666,110 +666,119 @@ export function DuelReveal({
         </div>
       </div>
 
-      {/* La question prend la scène en premier, seule. */}
-      <div key={row.question.id} className="duel-curtain candy-card mb-3 px-5 py-4">
-        {row.question.image && typed >= text.length && (
-          // eslint-disable-next-line @next/next/no-img-element -- illustration distante (Wikimedia), pas un asset local optimisable
-          <img src={row.question.image} alt="" className="duel-rise mb-3 max-h-24 w-auto rounded-xl border-[3px] border-foreground/15 object-contain" />
-        )}
-        <p className="text-xl font-extrabold leading-snug sm:text-2xl">
-          {text.slice(0, typed)}
-          {typed < text.length && <span className="duel-caret font-normal text-muted-foreground">▌</span>}
-        </p>
-        {shown.answer && (
-          <p
-            className="duel-sweep duel-halo relative mt-3 rounded-2xl border-[3px] px-4 py-3 text-lg font-black"
-            style={{
-              ["--duel-halo" as string]: "var(--candy-win)",
-              borderColor: "var(--candy-win)",
-              background: "color-mix(in srgb, var(--candy-win) 15%, transparent)",
-              color: "var(--candy-win-deep)",
-            }}
-          >
-            {row.question.answer}
+      {/* Zone défilable propre au reveal — le score et les contrôles au-dessus
+          restent fixes, et si l'accumulation des blocs déborde (mises,
+          bulles, chronologie, tableau, graphe), seule cette zone défile au
+          lieu de la page entière. Même motif que ScreenTabs pour les
+          onglets Créer/Rejoindre/Historique. */}
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        {/* La question prend la scène en premier, seule. */}
+        <div key={row.question.id} className="duel-curtain candy-card mb-3 px-5 py-4">
+          {row.question.image && typed >= text.length && (
+            // eslint-disable-next-line @next/next/no-img-element -- illustration distante (Wikimedia), pas un asset local optimisable
+            <img src={row.question.image} alt="" className="duel-rise mb-3 max-h-24 w-auto rounded-xl border-[3px] border-foreground/15 object-contain" />
+          )}
+          <p className="text-xl font-extrabold leading-snug sm:text-2xl">
+            {text.slice(0, typed)}
+            {typed < text.length && <span className="duel-caret font-normal text-muted-foreground">▌</span>}
           </p>
-        )}
-      </div>
-
-      {(shown.stakeA || shown.stakeB) && (
-        <div className="mb-3">
-          <p className="duel-rise mb-1.5 text-center text-[0.65rem] font-black uppercase tracking-[0.25em] text-muted-foreground">
-            Ce que vous annonciez
-          </p>
-          <div className="flex items-stretch justify-center gap-3">
-            {shown.stakeA ? (
-              <StakeCard who={me} stake={myStake} side="left" outcome={shown.answer ? myCorrect : null} spotlit={spotlitMine} />
-            ) : (
-              <div className="flex flex-1 items-center justify-center rounded-2xl border-[3px] border-dashed border-border px-3 py-4">
-                <span className="duel-pulse text-3xl text-muted-foreground">?</span>
-              </div>
-            )}
-            <span className="duel-slam self-center text-sm font-black text-muted-foreground">VS</span>
-            {shown.stakeB ? (
-              <StakeCard who={them} stake={theirStake} side="right" outcome={shown.answer ? theirCorrect : null} spotlit={spotlitTheirs} />
-            ) : (
-              <div className="flex flex-1 items-center justify-center rounded-2xl border-[3px] border-dashed border-border px-3 py-4">
-                <span className="duel-pulse text-3xl text-muted-foreground">?</span>
-              </div>
-            )}
-          </div>
+          {shown.answer && (
+            <p
+              className="duel-sweep duel-halo relative mt-3 rounded-2xl border-[3px] px-4 py-3 text-lg font-black"
+              style={{
+                ["--duel-halo" as string]: "var(--candy-win)",
+                borderColor: "var(--candy-win)",
+                background: "color-mix(in srgb, var(--candy-win) 15%, transparent)",
+                color: "var(--candy-win-deep)",
+              }}
+            >
+              {row.question.answer}
+            </p>
+          )}
         </div>
-      )}
 
-      <div className="flex-1 space-y-2">
-        {shown.bubbleA && (
-          <Bubble
-            who={me}
-            choice={isHost ? row.hostChoice : row.guestChoice}
-            correct={myCorrect}
-            breakdown={myBreakdown}
-            scoring={shown.points}
-            settled={shown.answer}
-            side="left"
-          />
+        {(shown.stakeA || shown.stakeB) && (
+          <div className="mb-3">
+            <p className="duel-rise mb-1.5 text-center text-[0.65rem] font-black uppercase tracking-[0.25em] text-muted-foreground">
+              Ce que vous annonciez
+            </p>
+            <div className="flex items-stretch justify-center gap-3">
+              {shown.stakeA ? (
+                <StakeCard who={me} stake={myStake} side="left" outcome={shown.answer ? myCorrect : null} spotlit={spotlitMine} />
+              ) : (
+                <div className="flex flex-1 items-center justify-center rounded-2xl border-[3px] border-dashed border-border px-3 py-4">
+                  <span className="duel-pulse text-3xl text-muted-foreground">?</span>
+                </div>
+              )}
+              <span className="duel-slam self-center text-sm font-black text-muted-foreground">VS</span>
+              {shown.stakeB ? (
+                <StakeCard who={them} stake={theirStake} side="right" outcome={shown.answer ? theirCorrect : null} spotlit={spotlitTheirs} />
+              ) : (
+                <div className="flex flex-1 items-center justify-center rounded-2xl border-[3px] border-dashed border-border px-3 py-4">
+                  <span className="duel-pulse text-3xl text-muted-foreground">?</span>
+                </div>
+              )}
+            </div>
+          </div>
         )}
-        {shown.bubbleB && (
-          <Bubble
-            who={them}
-            choice={isHost ? row.guestChoice : row.hostChoice}
-            correct={theirCorrect}
-            breakdown={theirBreakdown}
-            scoring={shown.points}
-            settled={shown.answer}
-            side="right"
-          />
-        )}
-        {shown.timeline && myMs !== null && theirMs !== null && (
-          <TimeDuel
-            myMs={myMs}
-            theirMs={theirMs}
-            limitMs={myBreakdown?.limitMs ?? theirBreakdown?.limitMs ?? Math.max(myMs, theirMs)}
-            me={me}
-            them={them}
-          />
-        )}
-        {shown.points && (
-          <PointsBreakdown
-            mine={myBreakdown}
-            theirs={theirBreakdown}
-            myCorrect={myCorrect}
-            theirCorrect={theirCorrect}
-            me={me}
-            them={them}
-          />
-        )}
-        {/* Présent d'un bout à l'autre du reveal, et non au seul dernier
-            temps : la courbe se prolonge sous les yeux au moment où les points
-            tombent, ce qui est plus parlant que de la découvrir d'un coup à la
-            fin. `through` la fait s'arrêter à la question en cours. */}
-        <DuelChart
-          mine={minePoints}
-          theirs={theirPoints}
-          me={me}
-          them={them}
-          upTo={shown.points ? index + 1 : index}
-          className={`candy-panel px-3 py-3 transition-all duration-700 ${shown.chart ? "duel-drop" : ""}`}
-        />
+
+        <div className="space-y-2">
+          {shown.bubbleA && (
+            <Bubble
+              who={me}
+              choice={isHost ? row.hostChoice : row.guestChoice}
+              correct={myCorrect}
+              breakdown={myBreakdown}
+              scoring={shown.points}
+              settled={shown.answer}
+              side="left"
+            />
+          )}
+          {shown.bubbleB && (
+            <Bubble
+              who={them}
+              choice={isHost ? row.guestChoice : row.hostChoice}
+              correct={theirCorrect}
+              breakdown={theirBreakdown}
+              scoring={shown.points}
+              settled={shown.answer}
+              side="right"
+            />
+          )}
+          {shown.timeline && myMs !== null && theirMs !== null && (
+            <TimeDuel
+              myMs={myMs}
+              theirMs={theirMs}
+              limitMs={myBreakdown?.limitMs ?? theirBreakdown?.limitMs ?? Math.max(myMs, theirMs)}
+              me={me}
+              them={them}
+            />
+          )}
+          {shown.points && (
+            <PointsBreakdown
+              mine={myBreakdown}
+              theirs={theirBreakdown}
+              myCorrect={myCorrect}
+              theirCorrect={theirCorrect}
+              me={me}
+              them={them}
+            />
+          )}
+          {/* Dernier temps de chaque question, jamais avant : le graphe reste
+              invisible tant que son beat n'est pas atteint, pour que rien ne
+              trahisse la tendance de la partie avant que le script ne le
+              décide. */}
+          {shown.chart && (
+            <DuelChart
+              mine={minePoints}
+              theirs={theirPoints}
+              me={me}
+              them={them}
+              upTo={index + 1}
+              className="duel-drop candy-panel px-3 py-3"
+            />
+          )}
+        </div>
       </div>
 
       <div className="mt-3 text-right">
@@ -837,6 +846,15 @@ function titleFor(
     case "la-chatte": {
       const line = pickFor(seed, LUCK_LINES);
       return { ...line, tone: "var(--candy-win)", joker: true };
+    }
+    case "meme-mise": {
+      const opt = CONFIDENCE_OPTIONS[myRank];
+      return {
+        title: "Même mise",
+        subtitle: opt ? `${opt.emoji} ${opt.label}, pour les deux.` : "Les deux annoncent pareil.",
+        tone: "var(--candy-p1)",
+        joker: false,
+      };
     }
     case "photo-finish":
       return {

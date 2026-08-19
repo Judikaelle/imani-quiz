@@ -67,16 +67,17 @@ function build(id: string, label: string, mood: RevealMood, steps: RevealStep[],
 }
 
 /**
- * La dernière question se termine toujours par la courbe.
+ * Chaque question se termine par la courbe, jamais avant.
  *
  * Appliqué après coup plutôt que dans chaque scénario : les branches
- * s'arrêtent dès qu'elles reconnaissent leur cas, si bien qu'une dernière
- * question par ailleurs banale — un désert, un pari perdu — passait à côté du
- * graphe. C'est pourtant le seul moment où il raconte quelque chose : la
- * partie entière en une image.
+ * s'arrêtent dès qu'elles reconnaissent leur cas, et n'ont pas à se soucier
+ * chacune de poser ce dernier temps. Le graphe reste cependant caché tant que
+ * ce temps n'est pas atteint (voir shown.chart côté composant) — le suspense
+ * du reveal tient à ce qu'aucun graphe ne soit visible avant son tour, question
+ * après question, pas seulement à la toute fin du duel.
  */
-function withFinalChart(script: RevealScript, last: boolean): RevealScript {
-  if (!last || script.steps.some((s) => s.add.chart)) return script;
+function withChartStep(script: RevealScript): RevealScript {
+  if (script.steps.some((s) => s.add.chart)) return script;
   const steps: RevealStep[] = [...script.steps, { ms: 4200, add: { chart: true }, sound: { name: "rollup" } }];
   return { ...script, steps, totalMs: steps.reduce((n, s) => n + s.ms, 0) };
 }
@@ -111,7 +112,7 @@ export function revealScript(f: RevealFacts): RevealScript {
     // Deux joueurs qui s'avançaient et se trompent tous les deux, ce n'est
     // pas le même désert qu'un double haussement d'épaules.
     const bothBold = rA >= 3 && rB >= 3;
-    return withFinalChart(build(
+    return withChartStep(build(
       bothBold ? "double-faute" : "desert",
       bothBold ? "Double faute" : "Le désert",
       bothBold ? "fall" : "muted",
@@ -122,7 +123,7 @@ export function revealScript(f: RevealFacts): RevealScript {
         { ms: 1400, add: { points: true } },
       ],
       2,
-    ), f.last);
+    ));
   }
 
   // --- Le pari perdu : l'un s'est avancé et s'est trompé. Le temps se
@@ -130,7 +131,7 @@ export function revealScript(f: RevealFacts): RevealScript {
   const boldWrong = (rA >= 3 && f.correctA === false && f.correctB) || (rB >= 3 && f.correctB === false && f.correctA);
   if (boldWrong) {
     const boldIsA = rA >= 3 && f.correctA === false;
-    return withFinalChart(build(
+    return withChartStep(build(
       "pari-perdu",
       "Le pari perdu",
       "fall",
@@ -143,14 +144,14 @@ export function revealScript(f: RevealFacts): RevealScript {
         { ms: 1900, add: { points: true }, sound: { name: pointsSound } },
       ],
       3,
-    ), f.last);
+    ));
   }
 
   // --- Les extrêmes : l'un annonce au hasard, l'autre les yeux fermés. La
   // paire la plus parlante de l'échelle, quel que soit le résultat — on
   // dévoile donc les deux annonces avant tout, l'une après l'autre.
   if (Math.abs(rA - rB) >= 3 && rA >= 0 && rB >= 0) {
-    return withFinalChart(build(
+    return withChartStep(build(
       "extremes",
       "Tout les oppose",
       "swing",
@@ -163,13 +164,13 @@ export function revealScript(f: RevealFacts): RevealScript {
         { ms: 1800, add: { points: true }, sound: { name: pointsSound } },
       ],
       4,
-    ), f.last);
+    ));
   }
 
   // --- Aucun ne cède : les deux se sont avancés et les deux ont tenu. Le
   // chrono est alors la seule chose qui reste à départager.
   if (bothRight && rA >= 3 && rB >= 3) {
-    return withFinalChart(build(
+    return withChartStep(build(
       "aucun-ne-cede",
       "Aucun ne cède",
       "duel",
@@ -182,12 +183,12 @@ export function revealScript(f: RevealFacts): RevealScript {
         { ms: 1800, add: { points: true }, sound: { name: pointsSound } },
       ],
       3,
-    ), f.last);
+    ));
   }
 
   // --- La chatte : les deux au hasard, les deux justes. Les dés roulent.
   if (bothRight && rA <= 1 && rB <= 1) {
-    return withFinalChart(build(
+    return withChartStep(build(
       "la-chatte",
       "La chatte",
       "luck",
@@ -199,13 +200,13 @@ export function revealScript(f: RevealFacts): RevealScript {
         { ms: 2000, add: { points: true }, sound: { name: pointsSound } },
       ],
       3,
-    ), f.last);
+    ));
   }
 
   // --- Le duel serré : les deux ont bon à moins d'une seconde. Tout arrive
   // en miroir, rien ne les départage jusqu'à la frise des temps.
   if (bothRight && gap !== null && gap < 1000) {
-    return withFinalChart(build(
+    return withChartStep(build(
       "photo-finish",
       "Le duel serré",
       "duel",
@@ -218,14 +219,38 @@ export function revealScript(f: RevealFacts): RevealScript {
         { ms: 1900, add: { points: true }, sound: { name: pointsSound } },
       ],
       3,
-    ), f.last);
+    ));
+  }
+
+  // --- Même mise : les deux ont annoncé exactement le même niveau de
+  // certitude. Vérifié après les six scénarios ci-dessus — plusieurs
+  // d'entre eux (aucun-ne-cède, la chatte) sont eux-mêmes souvent des mises
+  // égales et ont un récit plus riche à raconter que la simple coïncidence.
+  // Les deux mises tombent dans le même temps, pas l'une après l'autre comme
+  // le déroulé ordinaire : c'est ce qui rend visible d'un coup qu'elles sont
+  // identiques plutôt que de le laisser se remarquer en passant.
+  const confidenceTie = rA === rB && rA >= 0;
+  if (confidenceTie) {
+    return withChartStep(build(
+      "meme-mise",
+      "Même mise",
+      "duel",
+      [
+        question,
+        { ms: 2600, add: { stakeA: true, stakeB: true }, sound: { name: "boing" } },
+        { ms: 1800, add: { bubbleA: true, bubbleB: true } },
+        { ms: 2200, add: { answer: true }, sound: { name: bothRight || f.correctA || f.correctB ? "right" : "wrong" } },
+        { ms: 1800, add: { points: true }, sound: { name: pointsSound } },
+      ],
+      1,
+    ));
   }
 
   // --- Le dépassement : la tête change. Seul script qui *ajoute* un temps —
   // le graphe, normalement réservé à la fin, surgit pour dessiner le
   // croisement, puis se replie.
   if (f.leadChanged || f.last) {
-    return withFinalChart(build(
+    return withChartStep(build(
       f.last ? "verdict" : "depassement",
       f.last ? "La dernière" : "Le dépassement",
       "swing",
@@ -240,11 +265,11 @@ export function revealScript(f: RevealFacts): RevealScript {
         { ms: 3200, add: { chart: true }, sound: { name: "cheer" } },
       ],
       6,
-    ), f.last);
+    ));
   }
 
   // --- Le déroulé ordinaire.
-  return withFinalChart(build(
+  return withChartStep(build(
     "standard",
     "",
     "normal",
@@ -258,7 +283,7 @@ export function revealScript(f: RevealFacts): RevealScript {
       { ms: 1800, add: { points: true }, sound: { name: pointsSound } },
     ],
     5,
-  ), f.last);
+  ));
 }
 
 /** Cumulative start time of each step, plus one past the end. */
