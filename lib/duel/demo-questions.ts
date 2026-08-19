@@ -1,5 +1,8 @@
 import type { SessionQuestion } from "@/lib/quiz/queries";
 
+/** Préfixe des identifiants du pool local — voir isDemoQuestionId. */
+const DEMO_QUESTION_PREFIX = "demo-";
+
 // Pool de questions pour les comptes de démo (voir lib/auth/demo.ts) —
 // culture générale, écrites à la main, entièrement indépendantes de la
 // base Turso partagée avec Hyphe. Une trentaine de questions couvre
@@ -71,6 +74,16 @@ function shuffle<T>(items: T[]): T[] {
     [arr[i], arr[j]] = [arr[j], arr[i]];
   }
   return arr;
+}
+
+/**
+ * Les questions de démonstration n'existent que dans ce fichier : aucune
+ * ligne quiz_question ne leur correspond. Tout ce qui écrit vers les tables
+ * de Hyphe doit donc les écarter — quiz_attempt.question_id porte une clé
+ * étrangère vers quiz_question, que le client libsql fait respecter.
+ */
+export function isDemoQuestionId(id: string): boolean {
+  return id.startsWith(DEMO_QUESTION_PREFIX);
 }
 
 export function pickDemoQuestionIds(count: number): string[] {

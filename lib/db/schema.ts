@@ -366,9 +366,12 @@ export const duelAnswer = sqliteTable(
     // the same reason (answers before this field existed, and a player can
     // skip it under time pressure) — feeds getDuelCalibration.
     confidence: text("confidence", { enum: ["low", "unsure", "medium", "high", "certain"] }),
-    // Client-measured response time, in ms since questionStartedAt — purely
-    // for the "who was faster" line on the results screen, not used for
-    // scoring.
+    // Response time in ms since questionStartedAt, measured server-side in
+    // submitDuelAnswer — it feeds the speed bonus (lib/duel/scoring.ts), so
+    // it can't be taken from the caller. Resolution is bounded by
+    // questionStartedAt being stored to the second, which shifts both
+    // players by the same amount on a given question rather than favouring
+    // either.
     answeredAtMs: integer("answered_at_ms").notNull(),
     createdAt: integer("created_at", { mode: "timestamp" })
       .notNull()

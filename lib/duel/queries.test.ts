@@ -1,0 +1,207 @@
+import { after, before, describe, it } from "node:test";
+import assert from "node:assert/strict";
+import { and, eq } from "drizzle-orm";
+import type { DrizzleDb } from "@/lib/db/client";
+import { duelAnswer, duelSession } from "@/lib/db/schema";
+import { seedThemes, useTestDb } from "@/lib/test-support/db";
+import {
+  abandonDuel,
+  advanceDuelReveal,
+  createDuel,
+  joinDuel,
+  setDuelConfidence,
+  setDuelReady,
+  skipDuelRevealBeats,
+  startDuelReveal,
+  submitDuelAnswer,
+} from "./queries";
+
+const HOST = "pierre";
+const GUEST = "tony";
+/** Connecté, mais dans aucun de ces duels — les gardes de participation se mesurent contre lui. */
+const INTRUS = "mallory";
+
+let db: DrizzleDb;
+let cleanup: () => void;
+
+before(async () => {
+  ({ db, cleanup } = await useTestDb());
+  await seedThemes(db, [
+    { slug: "cg-qcm", name: "QCM", questions: 20 },
+    { slug: "cg-libre", name: "Libre", questions: 20, mode: "libre", answer: "Marseille" },
+  ]);
+});
+
+after(() => cleanup());
+
+/** Un duel à deux joueurs, déjà lancé : les deux ont cliqué « prêt », la première question est ouverte. */
+async function playingDuel(options: { mode?: "qcm" | "libre"; timerSeconds?: number } = {}) {
+  const mode = options.mode ?? "qcm";
+  const { id, code } = await createDuel(HOST, {
+    count: 3,
+    mode,
+    theme: mode === "qcm" ? "cg-qcm" : "cg-libre",
+    timerSeconds: options.timerSeconds ?? 30,
+  });
+  await joinDuel(code, GUEST);
+  await setDuelReady(id, HOST);
+  await setDuelReady(id, GUEST);
+  const session = (await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!;
+  return { id, session, questionId: session.questionIds[session.currentIndex] };
+}
+
+const answerOf = (duelId: string, username: string) =>
+  db
+    .select()
+    .from(duelAnswer)
+    .where(and(eq(duelAnswer.duelSessionId, duelId), eq(duelAnswer.username, username)))
+    .get();
+
+const statusOf = async (duelId: string) =>
+  (await db.select().from(duelSession).where(eq(duelSession.id, duelId)).get())!.status;
+
+/** Recule le départ de la question pour simuler du temps écoulé sans attendre. */
+const backdate = (duelId: string, ms: number) =>
+  db
+    .update(duelSession)
+    .set({ questionStartedAt: new Date(Date.now() - ms) })
+    .where(eq(duelSession.id, duelId))
+    .run();
+
+describe("submitDuelAnswer — la notation est faite par le serveur", () => {
+  it("marque fausse une mauvaise proposition, quoi qu'en dise l'appelant", async () => {
+    const { id, questionId } = await playingDuel();
+    await submitDuelAnswer(id, HOST, questionId, "B");
+    assert.equal((await answerOf(id, HOST))?.correct, false);
+  });
+
+  it("reconnaît la bonne proposition", async () => {
+    const { id, questionId } = await playingDuel();
+    await submitDuelAnswer(id, HOST, questionId, "A");
+    assert.equal((await answerOf(id, HOST))?.correct, true);
+  });
+
+  it("en texte libre, tolère une faute de frappe", async () => {
+    const { id, questionId } = await playingDuel({ mode: "libre" });
+    await submitDuelAnswer(id, HOST, questionId, "Marseile");
+    assert.equal((await answerOf(id, HOST))?.correct, true);
+  });
+
+  it("en texte libre, refuse une autre réponse", async () => {
+    const { id, questionId } = await playingDuel({ mode: "libre" });
+    await submitDuelAnswer(id, HOST, questionId, "Toulouse");
+    assert.equal((await answerOf(id, HOST))?.correct, false);
+  });
+
+  it("date la réponse sur l'horloge du serveur, pas sur celle du client", async () => {
+    const { id, questionId } = await playingDuel({ timerSeconds: 30 });
+    await backdate(id, 5_000);
+    await submitDuelAnswer(id, HOST, questionId, "A");
+    const ms = (await answerOf(id, HOST))!.answeredAtMs;
+    assert.ok(ms >= 4_900 && ms <= 6_000, `attendu ~5000 ms, obtenu ${ms}`);
+  });
+
+  it("n'enregistre jamais un temps supérieur au chrono de la question", async () => {
+    const { id, session, questionId } = await playingDuel({ timerSeconds: 30 });
+    const limitMs = session.timerSeconds * 1000;
+    // 2 s de marge : questionStartedAt est stocké à la seconde (voir
+    // lib/db/schema.ts), donc reculer d'un poil sous l'échéance peut la
+    // franchir une fois relu.
+    await backdate(id, limitMs - 2_000);
+    await submitDuelAnswer(id, HOST, questionId, "A");
+    const ms = (await answerOf(id, HOST))!.answeredAtMs;
+    assert.ok(ms <= limitMs, `attendu ≤ ${limitMs} ms, obtenu ${ms}`);
+  });
+
+  it("compte zéro pour une réponse donnée pendant le décompte de départ", async () => {
+    // setDuelReady date le départ dans le futur : le temps écoulé est négatif
+    // jusqu'au « 1 », et une réponse anticipée vaut zéro, pas un négatif.
+    const { id, questionId } = await playingDuel();
+    await submitDuelAnswer(id, HOST, questionId, "A");
+    assert.equal((await answerOf(id, HOST))?.answeredAtMs, 0);
+  });
+
+  it("refuse une réponse arrivée après le chrono", async () => {
+    const { id, questionId } = await playingDuel({ timerSeconds: 10 });
+    await backdate(id, 120_000);
+    await submitDuelAnswer(id, HOST, questionId, "A");
+    assert.equal(await answerOf(id, HOST), undefined);
+  });
+
+  it("ignore une réponse portant sur une autre question que celle en cours", async () => {
+    const { id, session } = await playingDuel();
+    await submitDuelAnswer(id, HOST, session.questionIds[2], "A");
+    assert.equal(await answerOf(id, HOST), undefined);
+  });
+
+  it("laisse changer d'avis tant que la certitude n'est pas posée", async () => {
+    const { id, questionId } = await playingDuel();
+    await submitDuelAnswer(id, HOST, questionId, "B");
+    await submitDuelAnswer(id, HOST, questionId, "A");
+    assert.equal((await answerOf(id, HOST))?.correct, true);
+  });
+
+  it("verrouille la réponse une fois la certitude déclarée", async () => {
+    const { id, questionId } = await playingDuel();
+    await submitDuelAnswer(id, HOST, questionId, "B");
+    await setDuelConfidence(id, HOST, questionId, "high");
+    await submitDuelAnswer(id, HOST, questionId, "A");
+    assert.equal((await answerOf(id, HOST))?.correct, false);
+  });
+});
+
+describe("gardes de participation — un duel n'est pas ouvert à tous les connectés", () => {
+  it("un tiers ne peut pas déposer de réponse", async () => {
+    const { id, questionId } = await playingDuel();
+    await submitDuelAnswer(id, INTRUS, questionId, "A");
+    assert.equal(await answerOf(id, INTRUS), undefined);
+  });
+
+  it("un tiers ne peut pas noter la certitude d'autrui", async () => {
+    const { id, questionId } = await playingDuel();
+    await submitDuelAnswer(id, HOST, questionId, "A");
+    await setDuelConfidence(id, INTRUS, questionId, "certain");
+    assert.equal((await answerOf(id, HOST))?.confidence, null);
+  });
+
+  it("un tiers ne peut pas abandonner le duel des autres", async () => {
+    const { id } = await playingDuel();
+    await abandonDuel(id, INTRUS);
+    assert.equal(await statusOf(id), "playing");
+  });
+
+  it("un joueur du duel peut l'abandonner", async () => {
+    const { id } = await playingDuel();
+    await abandonDuel(id, HOST);
+    assert.equal(await statusOf(id), "abandoned");
+  });
+
+  it("un tiers ne peut pas déclarer l'invité prêt", async () => {
+    const { id, code } = await createDuel(HOST, { count: 3, theme: "cg-qcm" });
+    await joinDuel(code, GUEST);
+    await setDuelReady(id, INTRUS);
+    const session = (await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!;
+    assert.equal(session.guestReady, false);
+    assert.equal(session.status, "waiting");
+  });
+
+  it("un tiers ne peut ni lancer, ni avancer, ni accélérer le reveal", async () => {
+    const { id } = await playingDuel();
+    await db.update(duelSession).set({ status: "finished" }).where(eq(duelSession.id, id)).run();
+
+    await startDuelReveal(id, INTRUS);
+    assert.equal((await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!.revealStartedAt, null);
+
+    await startDuelReveal(id, HOST);
+    await advanceDuelReveal(id, INTRUS, 0);
+    assert.equal((await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!.revealIndex, 0);
+
+    await advanceDuelReveal(id, GUEST, 0);
+    assert.equal((await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!.revealIndex, 1);
+
+    const before = (await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!.revealStartedAt;
+    await skipDuelRevealBeats(id, INTRUS, 10_000);
+    const after = (await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!.revealStartedAt;
+    assert.deepEqual(after, before);
+  });
+});

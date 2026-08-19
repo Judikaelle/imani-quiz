@@ -37,6 +37,6 @@ describe("MATCH_ROUND_QUESTION_COUNTS", () => {
 
 describe("playoffLabel", () => {
   it("compose le label à partir du format", () => {
-    assert.equal(playoffLabel(5), "Playoff BO5");
+    assert.equal(playoffLabel(5), "Playoffs BO5");
   });
 });
