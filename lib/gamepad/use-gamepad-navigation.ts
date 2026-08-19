@@ -6,13 +6,21 @@ import { getAdjustable } from "./adjustable-registry";
 const DEADZONE = 0.5;
 const REPEAT_DELAY_MS = 350; // pause before a held direction starts repeating
 const REPEAT_RATE_MS = 120; // repeat interval once it does
+/** How long navigator.getGamepads() can go quiet before we call it a disconnect — long enough to shrug off one missed frame, short enough to still read as "just unplugged it". */
+const DISCONNECT_DEBOUNCE_MS = 800;
 
 type Direction = "up" | "down" | "left" | "right";
 
 // Real semantic elements only — every interactive control in the app is
 // already one of these (see the gamepad-nav inventory), so this needs no
-// per-screen configuration.
-const FOCUSABLE_SELECTOR = 'button:not(:disabled), a[href], input:not([type="hidden"]):not(:disabled), [tabindex="0"]';
+// per-screen configuration. tabindex="-1" is explicitly excluded: a few
+// controls (Stepper's own ◀/▶ buttons) stay real, clickable <button>s for
+// mouse/touch but opt out of spatial navigation because a wrapping element
+// is already the intended single target — without the exclusion here,
+// setting tabIndex={-1} on those buttons would do nothing, since
+// querySelectorAll matches on tag/attribute, not on tab-order eligibility.
+const FOCUSABLE_SELECTOR =
+  'button:not(:disabled):not([tabindex="-1"]), a[href]:not([tabindex="-1"]), input:not([type="hidden"]):not(:disabled):not([tabindex="-1"]), [tabindex="0"]';
 
 function isVisible(el: HTMLElement): boolean {
   return el.offsetParent !== null;
@@ -115,13 +123,34 @@ function readDirection(gp: Gamepad): Direction | null {
  * Reading navigator.getGamepads() every frame is cheap enough (a
  * synchronous property read) that there's no real cost to just always
  * polling instead of trying to be clever about when a pad might be there.
+ *
+ * "Gamepad mode" (`onStatusChange`) is driven by the same signal, for the
+ * same reason: a pad merely being plugged in proves nothing about whether
+ * anyone's using it, but an actual button press does. Once active, focus is
+ * kept from ever going stale — every navigation (a page transition, a
+ * conditional block mounting a different subtree) can leave
+ * document.activeElement on <body> with nothing highlighted, which used to
+ * read as "the controller stopped working" until the next direction press
+ * happened to fall back to the first focusable element. Now that fallback
+ * runs proactively, every frame, the moment focus is lost — not just
+ * reactively on the next press.
  */
-export function useGamepadNavigation() {
+export function useGamepadNavigation(onStatusChange?: (active: boolean) => void) {
   const lastDirectionRef = useRef<Direction | null>(null);
   const nextRepeatAtRef = useRef(0);
   const prevAPressedRef = useRef(false);
   const prevBPressedRef = useRef(false);
   const rafRef = useRef<number | null>(null);
+  const activeRef = useRef(false);
+  const lastSeenAtRef = useRef(0);
+  // Read every frame from inside the loop without making the polling effect
+  // depend on (and restart over) whatever function identity the caller
+  // passes this render.
+  const onStatusChangeRef = useRef(onStatusChange);
+
+  useEffect(() => {
+    onStatusChangeRef.current = onStatusChange;
+  }, [onStatusChange]);
 
   useEffect(() => {
     function moveFocus(direction: Direction) {
@@ -145,7 +174,27 @@ export function useGamepadNavigation() {
 
     function tick(gp: Gamepad) {
       const now = performance.now();
+      lastSeenAtRef.current = now;
+
       const direction = readDirection(gp);
+      const aPressed = !!gp.buttons[0]?.pressed;
+      const bPressed = !!gp.buttons[1]?.pressed;
+
+      if (!activeRef.current && (direction || aPressed || bPressed)) {
+        activeRef.current = true;
+        onStatusChangeRef.current?.(true);
+      }
+
+      // A page just loaded, or a conditional block just swapped its
+      // subtree out from under the focused element — either way, nothing
+      // is highlighted. Reclaim it immediately rather than waiting for the
+      // next direction press to fall back to the first candidate.
+      if (activeRef.current) {
+        const current = document.activeElement;
+        if (!current || current === document.body) {
+          findNextFocusTarget(null, "down")?.focus();
+        }
+      }
 
       if (direction) {
         const isNewDirection = direction !== lastDirectionRef.current;
@@ -160,13 +209,11 @@ export function useGamepadNavigation() {
       }
 
       // Edge-triggered: a press fires once, not every frame it's held.
-      const aPressed = !!gp.buttons[0]?.pressed;
       if (aPressed && !prevAPressedRef.current) {
         (document.activeElement as HTMLElement | null)?.click();
       }
       prevAPressedRef.current = aPressed;
 
-      const bPressed = !!gp.buttons[1]?.pressed;
       if (bPressed && !prevBPressedRef.current) {
         history.back();
       }
@@ -175,7 +222,12 @@ export function useGamepadNavigation() {
 
     function loop() {
       const gp = navigator.getGamepads().find((g): g is Gamepad => g !== null);
-      if (gp) tick(gp);
+      if (gp) {
+        tick(gp);
+      } else if (activeRef.current && performance.now() - lastSeenAtRef.current > DISCONNECT_DEBOUNCE_MS) {
+        activeRef.current = false;
+        onStatusChangeRef.current?.(false);
+      }
       rafRef.current = requestAnimationFrame(loop);
     }
 

@@ -44,8 +44,13 @@ export function Stepper<T extends string | number>({
       aria-valuetext={label ? label(value) : String(value)}
       className="flex items-center gap-1 rounded-xl border-[3px] border-foreground/15 bg-card px-1 py-1 text-sm font-semibold"
     >
+      {/* tabIndex={-1}: still real, clickable buttons for mouse/touch, but
+          excluded from the gamepad's spatial navigation (see
+          FOCUSABLE_SELECTOR in use-gamepad-navigation.ts) — the wrapping
+          div above is the one target a controller should ever land on. */}
       <button
         type="button"
+        tabIndex={-1}
         onClick={() => move(-1)}
         aria-label="Valeur précédente"
         className="candy-btn shrink-0 px-2.5 py-1.5 text-white"
@@ -56,6 +61,7 @@ export function Stepper<T extends string | number>({
       <span className="flex-1 text-center tabular-nums">{label ? label(value) : value}</span>
       <button
         type="button"
+        tabIndex={-1}
         onClick={() => move(1)}
         aria-label="Valeur suivante"
         className="candy-btn shrink-0 px-2.5 py-1.5 text-white"

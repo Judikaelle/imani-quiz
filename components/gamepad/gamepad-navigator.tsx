@@ -1,9 +1,95 @@
 "use client";
 
+import { useCallback, useRef, useState } from "react";
 import { useGamepadNavigation } from "@/lib/gamepad/use-gamepad-navigation";
 
-/** Mounted once in the root layout — see use-gamepad-navigation.ts for what it actually does. Renders nothing. */
+type Toast = "none" | "connected" | "disconnected";
+/** How long the connect/disconnect toast stays up before it retires itself. */
+const TOAST_MS = 2500;
+
+/**
+ * Mounted once in the root layout. Renders nothing by itself beyond the
+ * gamepad-mode UI: a corner toast on the connect/disconnect edge (mirroring
+ * the "controller connected" notification every console shows, since
+ * nothing else here tells a player their input even registered), and a
+ * persistent A/B legend for as long as gamepad mode stays active — the
+ * two buttons never mean anything else app-wide (A confirms, B goes back),
+ * so a static pair of badges is enough; no per-screen legend to keep in sync.
+ */
 export function GamepadNavigator() {
-  useGamepadNavigation();
-  return null;
+  const [active, setActive] = useState(false);
+  const [toast, setToast] = useState<Toast>("none");
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const showToast = useCallback((kind: Exclude<Toast, "none">) => {
+    if (toastTimerRef.current !== null) clearTimeout(toastTimerRef.current);
+    setToast(kind);
+    toastTimerRef.current = setTimeout(() => {
+      setToast("none");
+      toastTimerRef.current = null;
+    }, TOAST_MS);
+  }, []);
+
+  const handleStatusChange = useCallback(
+    (nowActive: boolean) => {
+      setActive(nowActive);
+      showToast(nowActive ? "connected" : "disconnected");
+    },
+    [showToast],
+  );
+
+  useGamepadNavigation(handleStatusChange);
+
+  return (
+    <>
+      {toast !== "none" && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="duel-drop candy-panel pointer-events-none fixed top-4 right-4 z-50 flex items-center gap-2 px-4 py-2.5 text-sm font-bold"
+          style={
+            toast === "connected"
+              ? { borderColor: "var(--candy-win)", color: "var(--candy-win)" }
+              : { color: "var(--muted-foreground)" }
+          }
+        >
+          <span aria-hidden="true" className="text-lg">
+            🎮
+          </span>
+          {toast === "connected" ? "Manette détectée — mode manette actif" : "Manette déconnectée"}
+        </div>
+      )}
+
+      {active && (
+        <div className="pointer-events-none fixed right-4 bottom-4 z-40 flex items-center gap-2">
+          <span
+            className="flex items-center gap-1.5 rounded-full border-[3px] px-3 py-1.5 text-xs font-bold text-white"
+            style={{ background: "color-mix(in srgb, var(--card) 80%, transparent)", borderColor: "var(--border)" }}
+          >
+            <span
+              className="flex size-5 items-center justify-center rounded-full border-2 border-black/20 text-[0.65rem] font-black"
+              style={{ background: "var(--candy-win)" }}
+              aria-hidden="true"
+            >
+              A
+            </span>
+            Valider
+          </span>
+          <span
+            className="flex items-center gap-1.5 rounded-full border-[3px] px-3 py-1.5 text-xs font-bold text-white"
+            style={{ background: "color-mix(in srgb, var(--card) 80%, transparent)", borderColor: "var(--border)" }}
+          >
+            <span
+              className="flex size-5 items-center justify-center rounded-full border-2 border-black/20 text-[0.65rem] font-black"
+              style={{ background: "var(--candy-lose)" }}
+              aria-hidden="true"
+            >
+              B
+            </span>
+            Retour
+          </span>
+        </div>
+      )}
+    </>
+  );
 }
