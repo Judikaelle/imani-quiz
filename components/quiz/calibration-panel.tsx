@@ -1,10 +1,5 @@
-import type { DuelCalibrationBucket as CalibrationBucket } from "@/lib/duel/queries";
-import { CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
-
-const LABELS = Object.fromEntries(CONFIDENCE_OPTIONS.map((o) => [o.value, o])) as Record<
-  CalibrationBucket["confidence"],
-  (typeof CONFIDENCE_OPTIONS)[number]
->;
+import type { DuelCalibrationBucket as CalibrationBucket } from "@/lib/duel/history";
+import { CONFIDENCE_BY_VALUE as LABELS } from "@/lib/quiz/confidence";
 
 // Below this gap, "sûr de moi" barely beats "pas sûr" — confidence isn't
 // tracking accuracy, which is the whole point of measuring this at all.

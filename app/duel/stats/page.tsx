@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CalibrationPanel } from "@/components/quiz/calibration-panel";
 import { DuelStage } from "@/components/quiz/duel-stage";
 import { getSessionUsername } from "@/lib/auth/session";
-import { getDuelCalibration, getDuelStats } from "@/lib/duel/queries";
+import { getDuelCalibration, getDuelStats } from "@/lib/duel/history";
 import { NAV_BACK, navTransition } from "@/lib/nav/transition";
 import { listQuizThemes } from "@/lib/quiz/queries";
 import { themeIcon } from "@/lib/quiz/theme-icons";
