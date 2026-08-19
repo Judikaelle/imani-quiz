@@ -1,6 +1,8 @@
+import { ViewTransition } from "react";
 import { DuelMatchPlay } from "@/components/quiz/duel-match-play";
 import { DuelStage } from "@/components/quiz/duel-stage";
 import { getSessionUsername } from "@/lib/auth/session";
+import { navTransition } from "@/lib/nav/transition";
 import { listQuizThemes } from "@/lib/quiz/queries";
 
 export default async function DuelMatchRoomPage({ params }: { params: Promise<{ id: string }> }) {
@@ -16,7 +18,9 @@ export default async function DuelMatchRoomPage({ params }: { params: Promise<{ 
   return (
     <>
       <DuelStage />
-      <DuelMatchPlay matchId={id} username={username} themeNames={themeNames} />
+      <ViewTransition {...navTransition}>
+        <DuelMatchPlay matchId={id} username={username} themeNames={themeNames} />
+      </ViewTransition>
     </>
   );
 }

@@ -1,11 +1,12 @@
+import { ViewTransition } from "react";
 import Link from "next/link";
 import { DuelMatchCreatePanel, DuelMatchJoinPanel } from "@/components/quiz/duel-match-create-join";
-import { DuelStage } from "@/components/quiz/duel-stage";
 import { HistoryTrend } from "@/components/quiz/history-trend";
 import { ScreenTabs } from "@/components/quiz/screen-tabs";
 import { getSessionUsername } from "@/lib/auth/session";
 import { listDuelMatchHistory } from "@/lib/duel/match";
 import { playoffLabel } from "@/lib/duel/match-format";
+import { NAV_BACK, NAV_FORWARD, navTransition } from "@/lib/nav/transition";
 
 export default async function DuelMatchConfigPage() {
   const username = await getSessionUsername();
@@ -17,10 +18,9 @@ export default async function DuelMatchConfigPage() {
   );
 
   return (
-    <>
-      <DuelStage />
+    <ViewTransition {...navTransition}>
       <div className="relative z-10 mx-auto flex h-dvh max-w-md flex-col px-6 py-6">
-        <Link href="/" className="mb-4 inline-block text-xs text-muted-foreground hover:text-foreground">
+        <Link href="/" transitionTypes={[NAV_BACK]} className="mb-4 inline-block text-xs text-muted-foreground hover:text-foreground">
           ← Menu
         </Link>
         <h1 className="candy-title mb-2 text-5xl sm:text-6xl" style={{ color: "var(--candy-magic)" }}>
@@ -46,7 +46,7 @@ export default async function DuelMatchConfigPage() {
                     <ul className="divide-y divide-border">
                       {matchHistory.map((m) => (
                         <li key={m.id} className="py-2">
-                          <Link href={`/duel/match/${m.id}`} className="flex items-center justify-between text-sm hover:opacity-70">
+                          <Link href={`/duel/match/${m.id}`} transitionTypes={[NAV_FORWARD]} className="flex items-center justify-between text-sm hover:opacity-70">
                             <span>
                               {m.opponent ?? "Adversaire inconnu"}{" "}
                               <span className="text-xs text-muted-foreground">{playoffLabel(m.maxRounds)}</span>
@@ -64,6 +64,6 @@ export default async function DuelMatchConfigPage() {
           ]}
         />
       </div>
-    </>
+    </ViewTransition>
   );
 }

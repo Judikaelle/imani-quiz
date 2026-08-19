@@ -1,11 +1,12 @@
+import { ViewTransition } from "react";
 import Link from "next/link";
 import { DuelCreatePanel, DuelJoinPanel } from "@/components/quiz/duel-create-join";
-import { DuelStage } from "@/components/quiz/duel-stage";
 import { HistoryTrend } from "@/components/quiz/history-trend";
 import { ScreenTabs } from "@/components/quiz/screen-tabs";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { getSessionUsername } from "@/lib/auth/session";
 import { listDuelHistory } from "@/lib/duel/queries";
+import { NAV_BACK, NAV_FORWARD, navTransition } from "@/lib/nav/transition";
 import { listQuizThemes } from "@/lib/quiz/queries";
 
 export default async function DuelConfigPage() {
@@ -32,10 +33,9 @@ export default async function DuelConfigPage() {
   const draws = results.length - wins - losses;
 
   return (
-    <>
-      <DuelStage />
+    <ViewTransition {...navTransition}>
       <div className="relative z-10 mx-auto flex h-dvh max-w-md flex-col px-6 py-6">
-        <Link href="/" className="mb-4 inline-block text-xs text-muted-foreground hover:text-foreground">
+        <Link href="/" transitionTypes={[NAV_BACK]} className="mb-4 inline-block text-xs text-muted-foreground hover:text-foreground">
           ← Menu
         </Link>
         <h1 className="candy-title mb-2 text-5xl sm:text-6xl" style={{ color: "var(--candy-p1)" }}>
@@ -57,7 +57,7 @@ export default async function DuelConfigPage() {
                   <div className="candy-panel p-5">
                     <div className="mb-3 flex items-center justify-between">
                       <h2 className="font-black">Historique</h2>
-                      <Link href="/duel/stats" className="text-xs text-muted-foreground hover:text-foreground">
+                      <Link href="/duel/stats" transitionTypes={[NAV_FORWARD]} className="text-xs text-muted-foreground hover:text-foreground">
                         {wins}V · {losses}D{draws > 0 ? ` · ${draws}N` : ""} →
                       </Link>
                     </div>
@@ -65,7 +65,7 @@ export default async function DuelConfigPage() {
                     <ul className="divide-y divide-border">
                       {history.map((h) => (
                         <li key={h.id} className="py-2">
-                          <Link href={`/duel/${h.id}`} className="flex items-center justify-between text-sm hover:opacity-70">
+                          <Link href={`/duel/${h.id}`} transitionTypes={[NAV_FORWARD]} className="flex items-center justify-between text-sm hover:opacity-70">
                             <span>{h.opponent ?? "Adversaire inconnu"}</span>
                             <span className="text-muted-foreground">
                               {h.myScore}–{h.opponentScore} · {new Date(h.createdAt).toLocaleDateString("fr-FR")}
@@ -80,6 +80,6 @@ export default async function DuelConfigPage() {
           ]}
         />
       </div>
-    </>
+    </ViewTransition>
   );
 }

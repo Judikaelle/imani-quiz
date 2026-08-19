@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { createDuelMatchAction, joinDuelMatchAction } from "@/app/duel/match/actions";
 import { Stepper } from "@/components/quiz/stepper";
 import { MATCH_ROUND_COUNTS, MATCH_ROUND_QUESTION_COUNTS, roundsToWin } from "@/lib/duel/match-format";
+import { NAV_FORWARD } from "@/lib/nav/transition";
 
 const TIMER_OPTIONS = [10, 15, 20, 30];
 
@@ -30,7 +31,7 @@ export function DuelMatchCreatePanel() {
     startTransition(async () => {
       try {
         const { id } = await createDuelMatchAction({ maxRounds, roundQuestions, mode, timerSeconds, againstBot });
-        router.push(`/duel/match/${id}`);
+        router.push(`/duel/match/${id}`, { transitionTypes: [NAV_FORWARD] });
       } catch {
         setError("Aucune question disponible — essaie un autre réglage.");
       }
@@ -112,7 +113,7 @@ export function DuelMatchJoinPanel() {
         setError(result.error === "full" ? "Ce Playoff a déjà deux joueurs." : "Code introuvable.");
         return;
       }
-      router.push(`/duel/match/${result.id}`);
+      router.push(`/duel/match/${result.id}`, { transitionTypes: [NAV_FORWARD] });
     });
   };
 
