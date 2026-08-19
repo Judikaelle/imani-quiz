@@ -317,3 +317,39 @@ export function shownAt(script: RevealScript, index: number): RevealShown {
   for (let i = 0; i <= index && i < script.steps.length; i++) Object.assign(shown, script.steps[i].add);
   return shown;
 }
+
+/**
+ * The five on-screen "chapters" a reveal moves through — question,
+ * confiance, réponse, tableau, graphe. Every script above orders its steps
+ * along this same sequence of subjects even though the fields inside each
+ * step differ (pari-perdu reveals stakeB alone, then bubbleB alone, before
+ * stakeA+bubbleA together) — this is what lets a single UI collapse any
+ * script's steps into the same five stages without knowing which script is
+ * running.
+ */
+export type RevealGroup = 0 | 1 | 2 | 3 | 4;
+
+const GROUP_OF: Record<keyof RevealShown, RevealGroup> = {
+  question: 0,
+  stakeA: 1,
+  stakeB: 1,
+  bubbleA: 2,
+  bubbleB: 2,
+  answer: 2,
+  timeline: 2,
+  points: 3,
+  chart: 4,
+};
+
+/**
+ * The furthest chapter reached so far. `shown` is monotonic (a field once
+ * true never turns back off), so this is simply the highest group among the
+ * fields currently true — no need to know which step or script produced it.
+ */
+export function activeGroup(shown: RevealShown): RevealGroup {
+  let g: RevealGroup = 0;
+  for (const key of Object.keys(GROUP_OF) as (keyof RevealShown)[]) {
+    if (shown[key] && GROUP_OF[key] > g) g = GROUP_OF[key];
+  }
+  return g;
+}

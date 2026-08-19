@@ -6,7 +6,16 @@ import type { DuelSound } from "@/components/quiz/duel-sounds";
 import { useCountUp, useTween } from "@/components/quiz/use-count-up";
 import { playerName } from "@/lib/duel/display";
 import type { DuelPointsBreakdown, DuelResultRow, DuelState } from "@/lib/duel/queries";
-import { type RevealMood, revealScript, shownAt, stepAt, stepBoundaries } from "@/lib/duel/reveal-script";
+import {
+  activeGroup,
+  type RevealGroup,
+  type RevealMood,
+  type RevealShown,
+  revealScript,
+  shownAt,
+  stepAt,
+  stepBoundaries,
+} from "@/lib/duel/reveal-script";
 import { type Confidence, CONFIDENCE_OPTIONS, CONFIDENCE_RANK } from "@/lib/quiz/confidence";
 
 /**
@@ -139,7 +148,18 @@ function StakeCard({
   );
 }
 
-/** One player's answer, as a chat message rather than a table cell. */
+/**
+ * One player's answer, as a chat message rather than a table cell.
+ *
+ * `stakeEmoji` exists because the "réponse" chapter of the projecteur
+ * layout no longer sits next to the stake-card chapter — most scripts
+ * fully reveal both confidences before any bubble, so it's redundant
+ * there, but pari-perdu specifically reveals the second player's
+ * confidence in the very same step as their bubble (their card never
+ * gets its own dedicated moment once the spotlight has moved on to
+ * bubbles) — passed only once that side's stake is actually shown, so
+ * nothing here can leak a confidence the reveal script hasn't reached yet.
+ */
 function Bubble({
   who,
   choice,
@@ -148,6 +168,7 @@ function Bubble({
   scoring,
   settled,
   side,
+  stakeEmoji,
 }: {
   who: string;
   choice: string | null;
@@ -156,6 +177,7 @@ function Bubble({
   scoring: boolean;
   settled: boolean;
   side: "left" | "right";
+  stakeEmoji?: string | null;
 }) {
   const scored = scoring && correct && breakdown;
   const total = useCountUp(scored ? breakdown.points : 0, 800, 250);
@@ -164,7 +186,10 @@ function Bubble({
 
   return (
     <div className={`duel-bubble flex flex-col ${side === "right" ? "items-end" : "items-start"}`}>
-      <span className="mb-0.5 px-2 text-[0.65rem] text-muted-foreground">{who}</span>
+      <span className="mb-0.5 px-2 text-[0.65rem] text-muted-foreground">
+        {stakeEmoji && <span className="mr-1">{stakeEmoji}</span>}
+        {who}
+      </span>
       <div
         className={`max-w-[80%] rounded-3xl border-[3px] border-foreground/15 px-4 py-2.5 text-base font-semibold transition-colors duration-700 ${tone} ${
           side === "right" ? "rounded-br-md" : "rounded-bl-md"
@@ -445,6 +470,70 @@ function ScoreBoard({
   );
 }
 
+const chipClass = "inline-flex items-center gap-1 rounded-full border-[3px] border-border bg-card px-2.5 py-1 text-[0.65rem] font-bold whitespace-nowrap";
+
+/**
+ * What's already been revealed, filed away as one line of compact badges —
+ * the trade a "projecteur" layout makes for staying a fixed height no
+ * matter how far into the question the reveal has gone: past chapters don't
+ * keep their full-size card around, they shrink to a one-line receipt.
+ * Never shows the chapter currently in the spotlight, only the ones behind it.
+ *
+ * Gated on the actual `shown` fields for each chapter, not just on `group`
+ * being past it: a script like pari-perdu can advance `group` to "réponse"
+ * (bubbleA alone pushes it there) well before the opponent's confidence
+ * (stakeB) is itself revealed — checking group alone would leak that
+ * confidence into the rail before the script ever shows it on screen.
+ */
+function RecapRail({
+  group,
+  shown,
+  myStake,
+  theirStake,
+  myCorrect,
+  theirCorrect,
+  gainedMine,
+  gainedTheirs,
+}: {
+  group: RevealGroup;
+  shown: RevealShown;
+  myStake: Confidence | null;
+  theirStake: Confidence | null;
+  myCorrect: boolean | null;
+  theirCorrect: boolean | null;
+  gainedMine: number;
+  gainedTheirs: number;
+}) {
+  if (group === 0) return null;
+
+  const confidenceDone = group > 1 && shown.stakeA && shown.stakeB;
+  const reponseDone = group > 2 && shown.bubbleA && shown.bubbleB && shown.answer;
+  const pointsDone = group > 3 && shown.points;
+
+  return (
+    <div className="duel-rise mt-2 flex items-center gap-1.5 overflow-hidden">
+      <span className={chipClass}>✓ Question</span>
+      {confidenceDone && (
+        <span className={chipClass}>
+          {myStake ? STAKE[myStake].emoji : "—"} · {theirStake ? STAKE[theirStake].emoji : "—"}
+        </span>
+      )}
+      {reponseDone && (
+        <span className={chipClass}>
+          <span style={{ color: myCorrect ? "var(--candy-win)" : "var(--candy-lose)" }}>{myCorrect ? "✓" : "✗"}</span>
+          <span className="text-muted-foreground">·</span>
+          <span style={{ color: theirCorrect ? "var(--candy-win)" : "var(--candy-lose)" }}>{theirCorrect ? "✓" : "✗"}</span>
+        </span>
+      )}
+      {pointsDone && (
+        <span className={chipClass}>
+          📊 +{gainedMine} / +{gainedTheirs}
+        </span>
+      )}
+    </div>
+  );
+}
+
 /** Holds the reveal back until someone asks for it. */
 function RevealGate({ total, onStart, onDone }: { total: number; onStart: () => void; onDone: () => void }) {
   return (
@@ -605,9 +694,11 @@ export function DuelReveal({
   const spotlitMine = script.id === "pari-perdu" && shown.stakeA && !shown.stakeB;
   const spotlitTheirs = script.id === "pari-perdu" && shown.stakeB && !shown.stakeA;
 
+  const group = activeGroup(shown);
+
   return (
     <div
-      className="mx-auto flex h-[calc(100dvh-5rem)] max-w-2xl flex-col px-6 py-4 transition-colors duration-700"
+      className="mx-auto flex h-[calc(100dvh-5rem)] max-w-2xl flex-col overflow-hidden px-6 py-4 transition-colors duration-700"
       style={{ background: mood.wash }}
     >
       {stingerOpen && headline && (
@@ -632,7 +723,7 @@ export function DuelReveal({
         showGains={shown.points}
       />
 
-      <div className="my-3 flex items-center justify-between gap-3">
+      <div className="mt-3 flex items-center justify-between gap-3">
         {!done ? (
           <button type="button" onClick={() => onSkipBeats(script.totalMs)} className="candy-btn bg-card px-4 py-2 text-sm">
             Tout afficher
@@ -666,95 +757,117 @@ export function DuelReveal({
         </div>
       </div>
 
-      {/* Zone défilable propre au reveal — le score et les contrôles au-dessus
-          restent fixes, et si l'accumulation des blocs déborde (mises,
-          bulles, chronologie, tableau, graphe), seule cette zone défile au
-          lieu de la page entière. Même motif que ScreenTabs pour les
-          onglets Créer/Rejoindre/Historique. */}
-      <div className="min-h-0 flex-1 overflow-y-auto">
-        {/* La question prend la scène en premier, seule. */}
-        <div key={row.question.id} className="duel-curtain candy-card mb-3 px-5 py-4">
-          {row.question.image && typed >= text.length && (
-            // eslint-disable-next-line @next/next/no-img-element -- illustration distante (Wikimedia), pas un asset local optimisable
-            <img src={row.question.image} alt="" className="duel-rise mb-3 max-h-24 w-auto rounded-xl border-[3px] border-foreground/15 object-contain" />
-          )}
-          <p className="text-xl font-extrabold leading-snug sm:text-2xl">
-            {text.slice(0, typed)}
-            {typed < text.length && <span className="duel-caret font-normal text-muted-foreground">▌</span>}
-          </p>
-          {shown.answer && (
-            <p
-              className="duel-sweep duel-halo relative mt-3 rounded-2xl border-[3px] px-4 py-3 text-lg font-black"
-              style={{
-                ["--duel-halo" as string]: "var(--candy-win)",
-                borderColor: "var(--candy-win)",
-                background: "color-mix(in srgb, var(--candy-win) 15%, transparent)",
-                color: "var(--candy-win-deep)",
-              }}
-            >
-              {row.question.answer}
-            </p>
-          )}
-        </div>
+      <RecapRail
+        group={group}
+        shown={shown}
+        myStake={myStake}
+        theirStake={theirStake}
+        myCorrect={myCorrect}
+        theirCorrect={theirCorrect}
+        gainedMine={pointsOf(row, true)}
+        gainedTheirs={pointsOf(row, false)}
+      />
 
-        {(shown.stakeA || shown.stakeB) && (
-          <div className="mb-3">
-            <p className="duel-rise mb-1.5 text-center text-[0.65rem] font-black uppercase tracking-[0.25em] text-muted-foreground">
+      {/* Le projecteur : un seul chapitre à la fois, en grand. Ce qui a déjà
+          été révélé vit dans le fil de rappel ci-dessus plutôt que de rester
+          empilé ici — la hauteur ne dépend donc jamais du nombre d'étapes
+          déjà passées, seulement de celle en cours, et l'écran ne déborde
+          jamais. */}
+      <div className="mt-3 flex min-h-0 flex-1 items-center justify-center">
+        {group === 0 && (
+          <div key={row.question.id} className="duel-curtain candy-card w-full px-6 py-8">
+            {row.question.image && typed >= text.length && (
+              // eslint-disable-next-line @next/next/no-img-element -- illustration distante (Wikimedia), pas un asset local optimisable
+              <img src={row.question.image} alt="" className="duel-rise mx-auto mb-4 max-h-32 w-auto rounded-xl border-[3px] border-foreground/15 object-contain" />
+            )}
+            <p className="line-clamp-6 text-center text-2xl font-extrabold leading-snug sm:text-3xl">
+              {text.slice(0, typed)}
+              {typed < text.length && <span className="duel-caret font-normal text-muted-foreground">▌</span>}
+            </p>
+          </div>
+        )}
+
+        {group === 1 && (
+          <div className="w-full">
+            <p className="duel-rise mb-3 text-center text-[0.65rem] font-black uppercase tracking-[0.25em] text-muted-foreground">
               Ce que vous annonciez
             </p>
             <div className="flex items-stretch justify-center gap-3">
               {shown.stakeA ? (
                 <StakeCard who={me} stake={myStake} side="left" outcome={shown.answer ? myCorrect : null} spotlit={spotlitMine} />
               ) : (
-                <div className="flex flex-1 items-center justify-center rounded-2xl border-[3px] border-dashed border-border px-3 py-4">
-                  <span className="duel-pulse text-3xl text-muted-foreground">?</span>
+                <div className="flex flex-1 items-center justify-center rounded-2xl border-[3px] border-dashed border-border px-3 py-8">
+                  <span className="duel-pulse text-4xl text-muted-foreground">?</span>
                 </div>
               )}
               <span className="duel-slam self-center text-sm font-black text-muted-foreground">VS</span>
               {shown.stakeB ? (
                 <StakeCard who={them} stake={theirStake} side="right" outcome={shown.answer ? theirCorrect : null} spotlit={spotlitTheirs} />
               ) : (
-                <div className="flex flex-1 items-center justify-center rounded-2xl border-[3px] border-dashed border-border px-3 py-4">
-                  <span className="duel-pulse text-3xl text-muted-foreground">?</span>
+                <div className="flex flex-1 items-center justify-center rounded-2xl border-[3px] border-dashed border-border px-3 py-8">
+                  <span className="duel-pulse text-4xl text-muted-foreground">?</span>
                 </div>
               )}
             </div>
           </div>
         )}
 
-        <div className="space-y-2">
-          {shown.bubbleA && (
-            <Bubble
-              who={me}
-              choice={isHost ? row.hostChoice : row.guestChoice}
-              correct={myCorrect}
-              breakdown={myBreakdown}
-              scoring={shown.points}
-              settled={shown.answer}
-              side="left"
-            />
-          )}
-          {shown.bubbleB && (
-            <Bubble
-              who={them}
-              choice={isHost ? row.guestChoice : row.hostChoice}
-              correct={theirCorrect}
-              breakdown={theirBreakdown}
-              scoring={shown.points}
-              settled={shown.answer}
-              side="right"
-            />
-          )}
-          {shown.timeline && myMs !== null && theirMs !== null && (
-            <TimeDuel
-              myMs={myMs}
-              theirMs={theirMs}
-              limitMs={myBreakdown?.limitMs ?? theirBreakdown?.limitMs ?? Math.max(myMs, theirMs)}
-              me={me}
-              them={them}
-            />
-          )}
-          {shown.points && (
+        {group === 2 && (
+          <div className="w-full max-w-md space-y-2.5">
+            <div className="candy-card px-4 py-3">
+              <p className="line-clamp-2 text-sm font-bold text-muted-foreground">{row.question.question}</p>
+              {shown.answer && (
+                <p
+                  className="duel-sweep duel-halo relative mt-2.5 rounded-2xl border-[3px] px-4 py-2.5 text-base font-black"
+                  style={{
+                    ["--duel-halo" as string]: "var(--candy-win)",
+                    borderColor: "var(--candy-win)",
+                    background: "color-mix(in srgb, var(--candy-win) 15%, transparent)",
+                    color: "var(--candy-win-deep)",
+                  }}
+                >
+                  {row.question.answer}
+                </p>
+              )}
+            </div>
+            {shown.bubbleA && (
+              <Bubble
+                who={me}
+                choice={isHost ? row.hostChoice : row.guestChoice}
+                correct={myCorrect}
+                breakdown={myBreakdown}
+                scoring={shown.points}
+                settled={shown.answer}
+                side="left"
+                stakeEmoji={shown.stakeA && myStake ? STAKE[myStake].emoji : null}
+              />
+            )}
+            {shown.bubbleB && (
+              <Bubble
+                who={them}
+                choice={isHost ? row.guestChoice : row.hostChoice}
+                correct={theirCorrect}
+                breakdown={theirBreakdown}
+                scoring={shown.points}
+                settled={shown.answer}
+                side="right"
+                stakeEmoji={shown.stakeB && theirStake ? STAKE[theirStake].emoji : null}
+              />
+            )}
+            {shown.timeline && myMs !== null && theirMs !== null && (
+              <TimeDuel
+                myMs={myMs}
+                theirMs={theirMs}
+                limitMs={myBreakdown?.limitMs ?? theirBreakdown?.limitMs ?? Math.max(myMs, theirMs)}
+                me={me}
+                them={them}
+              />
+            )}
+          </div>
+        )}
+
+        {group === 3 && (
+          <div className="w-full max-w-md">
             <PointsBreakdown
               mine={myBreakdown}
               theirs={theirBreakdown}
@@ -763,25 +876,22 @@ export function DuelReveal({
               me={me}
               them={them}
             />
-          )}
-          {/* Dernier temps de chaque question, jamais avant : le graphe reste
-              invisible tant que son beat n'est pas atteint, pour que rien ne
-              trahisse la tendance de la partie avant que le script ne le
-              décide. */}
-          {shown.chart && (
-            <DuelChart
-              mine={minePoints}
-              theirs={theirPoints}
-              me={me}
-              them={them}
-              upTo={index + 1}
-              className="duel-drop candy-panel px-3 py-3"
-            />
-          )}
-        </div>
+          </div>
+        )}
+
+        {group === 4 && (
+          <DuelChart
+            mine={minePoints}
+            theirs={theirPoints}
+            me={me}
+            them={them}
+            upTo={index + 1}
+            className="duel-drop candy-panel w-full px-4 py-4"
+          />
+        )}
       </div>
 
-      <div className="mt-3 text-right">
+      <div className="mt-2 text-right">
         <button type="button" onClick={onDone} className="text-xs text-muted-foreground underline hover:text-foreground">
           Passer au récapitulatif
         </button>
