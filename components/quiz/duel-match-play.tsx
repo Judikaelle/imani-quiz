@@ -4,24 +4,44 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { abandonDuelMatchAction } from "@/app/duel/match/actions";
 import { DuelPlay } from "@/components/quiz/duel-play";
 import { DuelMatchSummary } from "@/components/quiz/duel-match-summary";
-import { useDuelSounds } from "@/components/quiz/duel-sounds";
+import { type DuelSound, useDuelSounds } from "@/components/quiz/duel-sounds";
+import { Stinger } from "@/components/quiz/reveal/stinger";
 import { playoffLabel } from "@/lib/duel/match-format";
-import type { DuelMatchState } from "@/lib/duel/match";
+import type { DuelMatchRoundInfo, DuelMatchState } from "@/lib/duel/match";
 
-/** Round-tracker bar shown above the active round's DuelPlay — one pip per round, coloured by who won it once it's decided. */
+/**
+ * Round-tracker bar shown above the active round's DuelPlay — one pip per
+ * round, coloured by who won it, and the running score.
+ *
+ * Neither is allowed to run ahead of the reveal. state.hostWins/guestWins
+ * count every finished round the moment the server scores it, so the bar
+ * used to flip to the new tally while the player was still watching the
+ * reveal that was supposed to deliver it — the match spoiling its own
+ * rounds. The score is recomputed here from the rounds the player can
+ * legitimately know about instead.
+ */
 function MatchTracker({
   state,
   isHost,
   round,
   themeNames,
+  revealedRounds,
 }: {
   state: DuelMatchState;
   isHost: boolean;
   round: number;
   themeNames: Map<string, string>;
+  /** Rounds whose reveal this player has actually watched, by round number. */
+  revealedRounds: Set<number>;
 }) {
-  const myWins = isHost ? state.hostWins : state.guestWins;
-  const theirWins = isHost ? state.guestWins : state.hostWins;
+  const me = isHost ? "host" : "guest";
+  // A round already left behind is one whose result the player necessarily
+  // saw on their way here — only the round on screen can still be a spoiler,
+  // which also makes this survive a page reload with no stored state.
+  const known = (r: DuelMatchRoundInfo) =>
+    r.winner !== null && (r.round < round || revealedRounds.has(r.round));
+  const myWins = state.rounds.filter((r) => known(r) && r.winner === me).length;
+  const theirWins = state.rounds.filter((r) => known(r) && r.winner !== "draw" && r.winner !== me).length;
   const current = state.rounds.find((r) => r.round === round);
   const themeLabel = current?.theme ? (themeNames.get(current.theme) ?? current.theme) : "Culture générale";
 
@@ -30,8 +50,9 @@ function MatchTracker({
       <span className="candy-panel px-3 py-1 font-black uppercase tracking-wide">{playoffLabel(state.maxRounds)}</span>
       <div className="flex items-center gap-1.5">
         {state.rounds.map((r) => {
-          const mineWon = r.winner === (isHost ? "host" : "guest");
-          const theirsWon = r.winner !== null && r.winner !== "draw" && !mineWon;
+          const decided = known(r);
+          const mineWon = decided && r.winner === me;
+          const theirsWon = decided && r.winner !== "draw" && r.winner !== me;
           const isCurrent = r.round === round;
           return (
             <span
@@ -62,6 +83,41 @@ function MatchTracker({
   );
 }
 
+/**
+ * Carton de transition entre deux manches.
+ *
+ * Passer du tableau des scores au lobby de la manche suivante était une
+ * coupure sèche : le même écran de duel réapparaissait sans rien dire de ce
+ * qui venait de changer. C'est aussi le moment prévu pour révéler le thème
+ * — il n'existait jusqu'ici aucun endroit où le montrer, quel que soit le
+ * mode de tirage choisi à la création.
+ */
+function RoundIntro({
+  round,
+  themeLabel,
+  playFx,
+  onDone,
+}: {
+  round: number;
+  themeLabel: string;
+  playFx: (name: DuelSound, gain?: number) => void;
+  onDone: () => void;
+}) {
+  return (
+    <div className="relative z-10 grid min-h-[60vh] place-items-center px-6">
+      <Stinger
+        title={`Manche ${round}`}
+        subtitle={themeLabel}
+        tone="var(--candy-magic)"
+        joker={false}
+        playFx={playFx}
+        onTear={onDone}
+        autoTearMs={2600}
+      />
+    </div>
+  );
+}
+
 export function DuelMatchPlay({
   matchId,
   username,
@@ -76,6 +132,16 @@ export function DuelMatchPlay({
   const [state, setState] = useState<DuelMatchState | null>(null);
   const [viewRound, setViewRound] = useState<number | null>(null);
   const [showSummary, setShowSummary] = useState(false);
+  // Grows only — DuelPlay re-signals on every render while its reveal is
+  // done, so returning `prev` unchanged is what stops the update loop.
+  const [revealedRounds, setRevealedRounds] = useState<Set<number>>(() => new Set());
+  const markRevealed = useCallback(
+    (round: number) => setRevealedRounds((prev) => (prev.has(round) ? prev : new Set(prev).add(round))),
+    [],
+  );
+  // Non nul le temps du carton de transition, juste après avoir demandé la
+  // manche suivante.
+  const [introRound, setIntroRound] = useState<number | null>(null);
   const playFx = useDuelSounds(true, 0.75);
 
   const poll = useCallback(async () => {
@@ -125,7 +191,13 @@ export function DuelMatchPlay({
   if (!round?.sessionId) {
     return (
       <>
-        <MatchTracker state={state} isHost={isHost} round={viewRound ?? state.activeRound} themeNames={themeNames} />
+        <MatchTracker
+          state={state}
+          isHost={isHost}
+          round={viewRound ?? state.activeRound}
+          themeNames={themeNames}
+          revealedRounds={revealedRounds}
+        />
         <div className="relative z-10 mx-auto max-w-lg px-6 py-10 text-center text-sm text-muted-foreground">
           Préparation de la manche…
         </div>
@@ -147,7 +219,10 @@ export function DuelMatchPlay({
     ) : nextRoundInfo?.sessionId ? (
       <button
         type="button"
-        onClick={() => setViewRound(round.round + 1)}
+        onClick={() => {
+          setViewRound(round.round + 1);
+          setIntroRound(round.round + 1);
+        }}
         className="candy-btn mt-8 px-6 py-3 text-base text-white"
         style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" }}
       >
@@ -157,16 +232,34 @@ export function DuelMatchPlay({
       <p className="mt-8 text-sm text-muted-foreground">Préparation de la manche suivante…</p>
     );
 
+  const roundThemeLabel = round.theme ? (themeNames.get(round.theme) ?? round.theme) : "Culture générale";
+
   return (
     <>
-      <MatchTracker state={state} isHost={isHost} round={round.round} themeNames={themeNames} />
-      <DuelPlay
-        key={round.sessionId}
-        duelId={round.sessionId}
-        username={username}
-        resultsFooter={footer}
-        abandonAction={() => abandonDuelMatchAction(matchId)}
+      <MatchTracker
+        state={state}
+        isHost={isHost}
+        round={round.round}
+        themeNames={themeNames}
+        revealedRounds={revealedRounds}
       />
+      {introRound === round.round ? (
+        <RoundIntro
+          round={round.round}
+          themeLabel={roundThemeLabel}
+          playFx={playFx}
+          onDone={() => setIntroRound(null)}
+        />
+      ) : (
+        <DuelPlay
+          key={round.sessionId}
+          duelId={round.sessionId}
+          username={username}
+          resultsFooter={footer}
+          abandonAction={() => abandonDuelMatchAction(matchId)}
+          onRevealDone={() => markRevealed(round.round)}
+        />
+      )}
     </>
   );
 }

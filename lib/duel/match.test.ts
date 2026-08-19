@@ -1,0 +1,212 @@
+import { after, before, describe, it } from "node:test";
+import assert from "node:assert/strict";
+import { and, eq } from "drizzle-orm";
+import type { DrizzleDb } from "@/lib/db/client";
+import { duelAnswer, duelMatch, duelSession } from "@/lib/db/schema";
+import { seedThemes, useTestDb } from "@/lib/test-support/db";
+import { RANDOM_THEME } from "./match-format";
+import { abandonDuelMatch, createDuelMatch, getDuelMatchState, joinDuelMatch } from "./match";
+
+const HOST = "pierre";
+const GUEST = "tony";
+const INTRUS = "mallory";
+
+let db: DrizzleDb;
+let cleanup: () => void;
+
+before(async () => {
+  ({ db, cleanup } = await useTestDb());
+  await seedThemes(db, [
+    { slug: "cg-histoire", name: "Histoire", questions: 20 },
+    { slug: "cg-geographie", name: "Géographie", questions: 20 },
+    { slug: "cg-sciences", name: "Sciences", questions: 20 },
+  ]);
+});
+
+after(() => cleanup());
+
+/** Un match à deux joueurs, la manche 1 créée et l'invité en place. */
+async function startedMatch(maxRounds = 3, options: Partial<Parameters<typeof createDuelMatch>[1]> = {}) {
+  const { id, code } = await createDuelMatch(HOST, { maxRounds, roundQuestions: 3, ...options });
+  await joinDuelMatch(code, GUEST);
+  return id;
+}
+
+/**
+ * Termine une manche sur le résultat voulu, sans la jouer.
+ *
+ * Le gagnant répond juste à tout, le perdant ne répond pas : scoreDuel donne
+ * alors des points à l'un et zéro à l'autre. Une égalité, c'est personne qui
+ * répond — zéro partout.
+ */
+async function finishRound(matchId: string, round: number, winner: "host" | "guest" | "draw") {
+  const session = (await db
+    .select()
+    .from(duelSession)
+    .where(and(eq(duelSession.matchId, matchId), eq(duelSession.matchRound, round)))
+    .get())!;
+  assert.ok(session, `la manche ${round} devrait exister`);
+  if (winner !== "draw") {
+    const username = winner === "host" ? HOST : GUEST;
+    for (const questionId of session.questionIds) {
+      await db
+        .insert(duelAnswer)
+        .values({ duelSessionId: session.id, username, questionId, correct: true, choice: "A", answeredAtMs: 500 })
+        .run();
+    }
+  }
+  await db.update(duelSession).set({ status: "finished" }).where(eq(duelSession.id, session.id)).run();
+}
+
+describe("l'arbitre du match", () => {
+  it("crée la manche suivante une fois la précédente terminée", async () => {
+    const id = await startedMatch();
+    await finishRound(id, 1, "host");
+    const state = (await getDuelMatchState(id))!;
+    assert.equal(state.status, "playing");
+    assert.equal(state.hostWins, 1);
+    assert.equal(state.rounds[1].sessionId !== null, true, "la manche 2 devrait avoir été créée");
+  });
+
+  it("arrête de créer des manches dès qu'un joueur a gagné le match", async () => {
+    const id = await startedMatch();
+    await finishRound(id, 1, "guest");
+    await getDuelMatchState(id);
+    await finishRound(id, 2, "guest");
+    const state = (await getDuelMatchState(id))!;
+
+    assert.equal(state.matchWinner, "guest");
+    assert.equal(state.status, "finished");
+    assert.equal(state.roundsToWin, 2);
+    assert.equal(state.rounds[2].sessionId, null, "la manche 3 ne doit jamais être créée");
+  });
+
+  it("ne renvoie jamais vers une manche qui n'existe pas", async () => {
+    // La régression : à 0–2 en BO3 le match est fini, la manche 3 n'existe
+    // pas, et activeRound pointait quand même dessus — la salle restait
+    // bloquée sur « Préparation de la manche… », résultat inatteignable.
+    const id = await startedMatch();
+    await finishRound(id, 1, "guest");
+    await getDuelMatchState(id);
+    await finishRound(id, 2, "guest");
+    const state = (await getDuelMatchState(id))!;
+
+    assert.equal(state.activeRound, 2);
+    assert.notEqual(state.rounds[state.activeRound - 1].sessionId, null);
+  });
+
+  it("désigne la manche en cours tant que le match n'est pas joué", async () => {
+    const id = await startedMatch(5);
+    assert.equal((await getDuelMatchState(id))!.activeRound, 1);
+    await finishRound(id, 1, "host");
+    assert.equal((await getDuelMatchState(id))!.activeRound, 2);
+  });
+
+  it("va au bout des manches et conclut à l'égalité si personne ne prend l'avantage", async () => {
+    const id = await startedMatch();
+    for (const round of [1, 2, 3]) {
+      await getDuelMatchState(id);
+      await finishRound(id, round, "draw");
+    }
+    const state = (await getDuelMatchState(id))!;
+    assert.equal(state.matchWinner, "draw");
+    assert.equal(state.status, "finished");
+    assert.equal(state.hostWins, 0);
+    assert.equal(state.guestWins, 0);
+  });
+
+  it("compte une manche abandonnée dans le budget sans créditer personne", async () => {
+    const id = await startedMatch();
+    const session = (await db
+      .select()
+      .from(duelSession)
+      .where(and(eq(duelSession.matchId, id), eq(duelSession.matchRound, 1)))
+      .get())!;
+    await db.update(duelSession).set({ status: "abandoned" }).where(eq(duelSession.id, session.id)).run();
+
+    const state = (await getDuelMatchState(id))!;
+    assert.equal(state.hostWins, 0);
+    assert.equal(state.guestWins, 0);
+    assert.equal(state.rounds[1].sessionId !== null, true, "le match continue sur la manche suivante");
+  });
+
+  it("ne divulgue pas le thème d'une manche qui n'a pas commencé", async () => {
+    const id = await startedMatch();
+    const state = (await getDuelMatchState(id))!;
+    assert.equal(typeof state.rounds[0].theme, "string", "la manche en cours annonce son thème");
+    assert.equal(state.rounds[1].theme, null);
+    assert.equal(state.rounds[2].theme, null);
+    // …alors que le programme complet est bien décidé en base depuis la création.
+    const match = (await db.select().from(duelMatch).where(eq(duelMatch.id, id)).get())!;
+    assert.equal(match.themes.filter(Boolean).length, 3);
+  });
+
+  it("réclame une victoire de plus qu'un BO3 pour un BO5", async () => {
+    const id = await startedMatch(5);
+    assert.equal((await getDuelMatchState(id))!.roundsToWin, 3);
+  });
+});
+
+describe("le tirage des thèmes", () => {
+  const themesOf = async (id: string) =>
+    (await db.select().from(duelMatch).where(eq(duelMatch.id, id)).get())!.themes;
+
+  it("tire un thème différent par manche par défaut", async () => {
+    const themes = await themesOf(await startedMatch(3));
+    assert.equal(themes.length, 3);
+    assert.equal(new Set(themes).size, 3, `attendu 3 thèmes distincts, obtenu ${JSON.stringify(themes)}`);
+  });
+
+  it("applique un seul thème tiré au sort à toutes les manches", async () => {
+    const themes = await themesOf(await startedMatch(3, { themeMode: "random-single" }));
+    assert.equal(new Set(themes).size, 1);
+    assert.equal(typeof themes[0], "string");
+  });
+
+  it("respecte les thèmes choisis et tire ceux laissés au hasard", async () => {
+    const id = await startedMatch(3, {
+      themeMode: "manual",
+      themes: ["cg-geographie", RANDOM_THEME, "cg-histoire"],
+    });
+    const themes = await themesOf(id);
+    assert.equal(themes[0], "cg-geographie");
+    assert.equal(themes[2], "cg-histoire");
+    assert.ok(themes[1], "la manche laissée au hasard doit quand même recevoir un thème");
+  });
+
+  it("tire un thème pour toute manche laissée vide en mode manuel", async () => {
+    const themes = await themesOf(await startedMatch(3, { themeMode: "manual", themes: ["cg-sciences"] }));
+    assert.equal(themes[0], "cg-sciences");
+    assert.ok(themes[1] && themes[2], "les manches non renseignées sont tirées au sort");
+  });
+
+  it("tire les questions d'une manche dans le thème de cette manche", async () => {
+    const id = await startedMatch(3, { themeMode: "manual", themes: ["cg-sciences", RANDOM_THEME, RANDOM_THEME] });
+    const session = (await db
+      .select()
+      .from(duelSession)
+      .where(and(eq(duelSession.matchId, id), eq(duelSession.matchRound, 1)))
+      .get())!;
+    assert.equal(session.theme, "cg-sciences");
+    assert.ok(
+      session.questionIds.every((q) => q.startsWith("cg-sciences-")),
+      `questions hors thème : ${JSON.stringify(session.questionIds)}`,
+    );
+  });
+});
+
+describe("abandonDuelMatch", () => {
+  it("ignore l'abandon demandé par un tiers", async () => {
+    const id = await startedMatch();
+    await abandonDuelMatch(id, INTRUS);
+    assert.equal((await db.select().from(duelMatch).where(eq(duelMatch.id, id)).get())!.status, "waiting");
+  });
+
+  it("abandonne le match et les manches encore ouvertes", async () => {
+    const id = await startedMatch();
+    await abandonDuelMatch(id, GUEST);
+    assert.equal((await db.select().from(duelMatch).where(eq(duelMatch.id, id)).get())!.status, "abandoned");
+    const sessions = await db.select().from(duelSession).where(eq(duelSession.matchId, id)).all();
+    assert.ok(sessions.every((s) => s.status === "abandoned"));
+  });
+});

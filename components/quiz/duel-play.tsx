@@ -56,6 +56,7 @@ export function DuelPlay({
   username,
   resultsFooter,
   abandonAction,
+  onRevealDone,
 }: {
   duelId: string;
   username: string;
@@ -63,6 +64,8 @@ export function DuelPlay({
   resultsFooter?: ReactNode;
   /** Replaces the default abandonDuelAction — the match room abandons the whole match, not just this round. */
   abandonAction?: (duelId: string) => void | Promise<void>;
+  /** Fired once this duel's reveal has been played out — the match room waits for it before showing the running score. */
+  onRevealDone?: () => void;
 }) {
   const [state, setState] = useState<DuelState | null>(null);
   const [now, setNow] = useState(() => Date.now());
@@ -76,6 +79,12 @@ export function DuelPlay({
   // once there is nothing left that either side can change.
   const revealDone = state?.status === "finished" && (revealWatched || state.revealIndex >= state.totalQuestions);
   const idle = state?.status === "abandoned" || revealDone;
+  // Re-fires on every render while revealDone holds; the match room's handler
+  // is idempotent (it adds to a Set), which is cheaper than memoising a
+  // one-shot ref here.
+  useEffect(() => {
+    if (revealDone) onRevealDone?.();
+  }, [revealDone, onRevealDone]);
   // The countdown, on the other hand, is only meaningful while a question is
   // open; left running it re-renders this component four times a second
   // behind the reveal for nothing.
@@ -191,7 +200,10 @@ export function DuelPlay({
   useEffect(() => {
     if (state?.status === "finished" && !statsSubmittedRef.current) {
       statsSubmittedRef.current = true;
-      submitSession(state.theme ?? "culture-generale", myAnswers);
+      // Les statistiques sont un à-côté : la partie est finie et le reveal
+      // se joue sur les tables duel_*. Une base indisponible ne doit pas
+      // remonter en rejet non capturé au milieu de l'écran de fin.
+      submitSession(state.theme ?? "culture-generale", myAnswers).catch(() => {});
     }
   }, [state?.status, state?.theme, myAnswers]);
 
@@ -224,6 +236,11 @@ export function DuelPlay({
     (correct: boolean, label: string, tone: DuelSound = "pick") => {
       if (!question || answeringRef.current) return;
       answeringRef.current = true;
+      // `correct` et `answeredAtMs` ne servent plus qu'à l'affichage immédiat,
+      // le temps que le sondage revienne : c'est submitDuelAnswer qui corrige
+      // et qui chronomètre, sur l'horloge du serveur. Ne rien rebrancher
+      // d'autre dessus — ils étaient autrefois envoyés, et suffisaient à
+      // s'attribuer une bonne réponse instantanée à chaque question.
       const answeredAtMs = questionStartedAtMs ? Date.now() - questionStartedAtMs : 0;
       playFx(tone);
       setPick({ questionId: question.id, label, atMs: answeredAtMs });
@@ -231,7 +248,7 @@ export function DuelPlay({
         ...prev.filter((a) => a.questionId !== question.id),
         { questionId: question.id, correct },
       ]);
-      submitDuelAnswerAction(duelId, question.id, correct, label, answeredAtMs).then(() => {
+      submitDuelAnswerAction(duelId, question.id, label).then(() => {
         answeringRef.current = false;
         poll();
       });

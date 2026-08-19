@@ -3,16 +3,23 @@ import Link from "next/link";
 import { DuelMatchCreatePanel, DuelMatchJoinPanel } from "@/components/quiz/duel-match-create-join";
 import { HistoryTrend } from "@/components/quiz/history-trend";
 import { ScreenTabs } from "@/components/quiz/screen-tabs";
+import { isDemoUsername } from "@/lib/auth/demo";
 import { getSessionUsername } from "@/lib/auth/session";
 import { listDuelMatchHistory } from "@/lib/duel/match";
 import { playoffLabel } from "@/lib/duel/match-format";
 import { NAV_BACK, NAV_FORWARD, navTransition } from "@/lib/nav/transition";
+import { listQuizThemes } from "@/lib/quiz/queries";
 
 export default async function DuelMatchConfigPage() {
   const username = await getSessionUsername();
   if (!username) return null; // proxy.ts already guarantees a session for every route
 
-  const matchHistory = await listDuelMatchHistory(username);
+  // Même garde que app/(menu)/duel/page.tsx : un compte de démo ne touche
+  // jamais quiz_question, donc pas de liste de thèmes à aller chercher.
+  const [matchHistory, themes] = await Promise.all([
+    listDuelMatchHistory(username),
+    isDemoUsername(username) ? Promise.resolve([]) : listQuizThemes(),
+  ]);
   const results: ("win" | "loss" | "draw")[] = matchHistory.map((m) =>
     m.myWins > m.opponentWins ? "win" : m.myWins < m.opponentWins ? "loss" : "draw",
   );
@@ -24,21 +31,21 @@ export default async function DuelMatchConfigPage() {
           ← Menu
         </Link>
         <h1 className="candy-title mb-2 text-5xl sm:text-6xl" style={{ color: "var(--candy-magic)" }}>
-          Playoff
+          Playoffs
         </h1>
-        <p className="mb-6 text-sm text-muted-foreground">Plusieurs manches, un thème mystère à chaque fois.</p>
+        <p className="mb-6 text-sm text-muted-foreground">Plusieurs manches, un thème par manche — tiré au sort ou choisi par tes soins.</p>
 
         <ScreenTabs
           accent="var(--candy-magic)"
           tabs={[
-            { id: "create", label: "Créer", content: <DuelMatchCreatePanel /> },
+            { id: "create", label: "Créer", content: <DuelMatchCreatePanel themes={themes} /> },
             { id: "join", label: "Rejoindre", content: <DuelMatchJoinPanel /> },
             {
               id: "history",
               label: "Historique",
               content:
                 matchHistory.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">Aucun Playoff terminé pour l&apos;instant.</p>
+                  <p className="text-sm text-muted-foreground">Pas encore de Playoffs terminés.</p>
                 ) : (
                   <div className="candy-panel p-5">
                     <h2 className="mb-3 font-black">Historique</h2>
