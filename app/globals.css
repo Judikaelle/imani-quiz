@@ -58,6 +58,72 @@ button:not(:disabled),
 }
 
 /* ---------------------------------------------------------------------------
+   Page transitions — React's <ViewTransition>, wired per-page (see each
+   page.tsx and lib/duel/transition-types.ts), not this file's concern beyond
+   the animation recipe itself. Recipe is the one from Next's own view-
+   transitions guide (node_modules/next/dist/docs/01-app/02-guides/
+   view-transitions.md): asymmetric timing — old content leaves fast so it
+   doesn't linger, new content arrives a beat later so there's no mid-air
+   crossover.
+   --------------------------------------------------------------------------- */
+::view-transition {
+  /* Without this the transition overlay eats clicks for its whole duration. */
+  pointer-events: none;
+}
+
+::view-transition-old(.nav-forward) {
+  --slide-offset: -60px;
+  animation:
+    150ms ease-in both duel-vt-fade reverse,
+    400ms ease-in-out both duel-vt-slide reverse;
+}
+::view-transition-new(.nav-forward) {
+  --slide-offset: 60px;
+  animation:
+    210ms ease-out 150ms both duel-vt-fade,
+    400ms ease-in-out both duel-vt-slide;
+}
+
+::view-transition-old(.nav-back) {
+  --slide-offset: 60px;
+  animation:
+    150ms ease-in both duel-vt-fade reverse,
+    400ms ease-in-out both duel-vt-slide reverse;
+}
+::view-transition-new(.nav-back) {
+  --slide-offset: -60px;
+  animation:
+    210ms ease-out 150ms both duel-vt-fade,
+    400ms ease-in-out both duel-vt-slide;
+}
+
+@keyframes duel-vt-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes duel-vt-slide {
+  from {
+    translate: var(--slide-offset);
+  }
+  to {
+    translate: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
    Duel — langage visuel "bonbon"
    ---------------------------------------------------------------------------
    L'esprit Fall Guys / Tricky Towers tient à trois choses, et pas au choix des

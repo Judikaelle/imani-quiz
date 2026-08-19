@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useState, useTransition, ViewTransition } from "react";
 
 /**
  * Créer / Rejoindre / Historique as one visible panel at a time, instead of
@@ -13,6 +13,7 @@ import { type ReactNode, useState } from "react";
  */
 export function ScreenTabs({ tabs, accent = "var(--candy-p1)" }: { tabs: { id: string; label: string; content: ReactNode }[]; accent?: string }) {
   const [active, setActive] = useState(tabs[0]?.id);
+  const [, startTransition] = useTransition();
   const activeTab = tabs.find((t) => t.id === active) ?? tabs[0];
 
   return (
@@ -24,7 +25,7 @@ export function ScreenTabs({ tabs, accent = "var(--candy-p1)" }: { tabs: { id: s
             type="button"
             role="tab"
             aria-selected={t.id === activeTab?.id}
-            onClick={() => setActive(t.id)}
+            onClick={() => startTransition(() => setActive(t.id))}
             className={`candy-btn flex-1 px-3 py-2 text-sm ${t.id === activeTab?.id ? "text-white" : "bg-card"}`}
             style={t.id === activeTab?.id ? { background: accent, borderColor: "var(--candy-p1-deep)" } : undefined}
           >
@@ -32,7 +33,11 @@ export function ScreenTabs({ tabs, accent = "var(--candy-p1)" }: { tabs: { id: s
           </button>
         ))}
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto">{activeTab?.content}</div>
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <ViewTransition key={activeTab?.id} name="tab-panel" share="auto" enter="auto">
+          {activeTab?.content}
+        </ViewTransition>
+      </div>
     </div>
   );
 }

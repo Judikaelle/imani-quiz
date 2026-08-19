@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { createDuelAction, joinDuelAction, joinLatestDuelAction } from "@/app/duel/actions";
 import { Stepper } from "@/components/quiz/stepper";
+import { NAV_FORWARD } from "@/lib/nav/transition";
 import type { ThemeWithCount } from "@/lib/quiz/queries";
 
 const QUESTION_COUNTS = [5, 10, 15, 20];
@@ -31,7 +32,7 @@ export function DuelCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
     startTransition(async () => {
       try {
         const { id } = await createDuelAction({ count, mode, timerSeconds, theme: theme || null, againstBot });
-        router.push(`/duel/${id}`);
+        router.push(`/duel/${id}`, { transitionTypes: [NAV_FORWARD] });
       } catch {
         setError("Aucune question disponible pour ce thème/mode — essaie un autre réglage.");
       }
@@ -118,7 +119,7 @@ export function DuelJoinPanel() {
         );
         return;
       }
-      router.push(`/duel/${result.id}`);
+      router.push(`/duel/${result.id}`, { transitionTypes: [NAV_FORWARD] });
     });
   };
 

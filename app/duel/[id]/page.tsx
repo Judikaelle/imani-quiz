@@ -1,6 +1,8 @@
+import { ViewTransition } from "react";
 import { DuelPlay } from "@/components/quiz/duel-play";
 import { DuelStage } from "@/components/quiz/duel-stage";
 import { getSessionUsername } from "@/lib/auth/session";
+import { navTransition } from "@/lib/nav/transition";
 
 export default async function DuelRoomPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -11,7 +13,9 @@ export default async function DuelRoomPage({ params }: { params: Promise<{ id: s
   return (
     <>
       <DuelStage />
-      <DuelPlay duelId={id} username={username} />
+      <ViewTransition {...navTransition}>
+        <DuelPlay duelId={id} username={username} />
+      </ViewTransition>
     </>
   );
 }

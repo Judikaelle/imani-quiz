@@ -5,6 +5,7 @@ import { type ReactNode, useEffect } from "react";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
 import { useCountUp } from "@/components/quiz/use-count-up";
 import { playerName } from "@/lib/duel/display";
+import { NAV_BACK } from "@/lib/nav/transition";
 import type { DuelState, DuelSummaryPayload } from "@/lib/duel/queries";
 
 const formatSeconds = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
@@ -188,7 +189,7 @@ export function DuelResults({
         })}
       </ul>
       {footer ?? (
-        <Link href="/" className="candy-btn mt-8 inline-block bg-card px-6 py-3 text-base">
+        <Link href="/" transitionTypes={[NAV_BACK]} className="candy-btn mt-8 inline-block bg-card px-6 py-3 text-base">
           Nouveau duel
         </Link>
       )}

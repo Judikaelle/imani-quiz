@@ -6,6 +6,7 @@ import type { DuelSound } from "@/components/quiz/duel-sounds";
 import { useCountUp } from "@/components/quiz/use-count-up";
 import { playerName } from "@/lib/duel/display";
 import { playoffLabel } from "@/lib/duel/match-format";
+import { NAV_BACK } from "@/lib/nav/transition";
 import type { DuelMatchState } from "@/lib/duel/match";
 
 /** Final screen of a Playoff — the per-round breakdown a DuelResults screen already gave for each round, at match granularity. */
@@ -135,7 +136,7 @@ export function DuelMatchSummary({
           })}
       </ul>
 
-      <Link href="/" className="candy-btn mt-2 inline-block bg-card px-6 py-3 text-base">
+      <Link href="/" transitionTypes={[NAV_BACK]} className="candy-btn mt-2 inline-block bg-card px-6 py-3 text-base">
         Nouveau match
       </Link>
     </div>

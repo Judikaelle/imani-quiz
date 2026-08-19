@@ -18,6 +18,7 @@ import { DuelResults } from "@/components/quiz/duel-results";
 import { DuelReveal } from "@/components/quiz/duel-reveal";
 import { type DuelSound, useDuelSounds } from "@/components/quiz/duel-sounds";
 import { playerName } from "@/lib/duel/display";
+import { NAV_BACK } from "@/lib/nav/transition";
 import type { DuelState } from "@/lib/duel/queries";
 import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
 import { answerMatches } from "@/lib/quiz/match";
@@ -400,7 +401,7 @@ export function DuelPlay({
     body = (
       <div className="mx-auto max-w-md px-6 py-10 text-center">
         <p className="mb-4 text-sm text-muted-foreground">Ce duel a été abandonné.</p>
-        <Link href="/" className="text-sm underline">
+        <Link href="/" transitionTypes={[NAV_BACK]} className="text-sm underline">
           Nouveau duel
         </Link>
       </div>
