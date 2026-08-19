@@ -4,8 +4,17 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { createDuelMatchAction, joinDuelMatchAction } from "@/app/duel/match/actions";
 import { Stepper } from "@/components/quiz/stepper";
-import { MATCH_ROUND_COUNTS, MATCH_ROUND_QUESTION_COUNTS, roundsToWin } from "@/lib/duel/match-format";
+import {
+  MATCH_ROUND_COUNTS,
+  MATCH_ROUND_QUESTION_COUNTS,
+  MATCH_THEME_MODE_LABELS,
+  MATCH_THEME_MODES,
+  type MatchThemeMode,
+  RANDOM_THEME,
+  roundsToWin,
+} from "@/lib/duel/match-format";
 import { NAV_FORWARD } from "@/lib/nav/transition";
+import type { ThemeWithCount } from "@/lib/quiz/queries";
 
 const TIMER_OPTIONS = [10, 15, 20, 30];
 
@@ -13,24 +22,44 @@ const inputClass =
   "rounded-xl border-[3px] border-foreground/15 bg-card px-3 py-2 text-sm font-semibold outline-none transition focus:border-foreground/35";
 
 // Split into two panels — see the equivalent comment in duel-create-join.tsx.
-// No theme selection here at all: themes are drawn at random server-side and
-// deliberately never shown to whoever is creating the Playoff (or anyone
-// else) before a round actually starts — see lib/duel/match.ts.
+// Themes are chosen here but resolved server-side (lib/duel/match.ts) and,
+// whichever mode is picked, never shown to either player before the round
+// they belong to actually starts.
 
-export function DuelMatchCreatePanel() {
+export function DuelMatchCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
   const router = useRouter();
   const [maxRounds, setMaxRounds] = useState(3);
   const [roundQuestions, setRoundQuestions] = useState(5);
   const [mode, setMode] = useState<"qcm" | "libre">("qcm");
   const [timerSeconds, setTimerSeconds] = useState(15);
+  const [themeMode, setThemeMode] = useState<MatchThemeMode>("random-per-round");
+  // Indexé par manche, jamais retaillé quand maxRounds change : les entrées
+  // au-delà sont ignorées, et repasser à un format plus long retrouve ce qui
+  // avait déjà été choisi.
+  const [roundThemes, setRoundThemes] = useState<Record<number, string>>({});
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
+
+  // Un compte de démo joue sur le pool local, qui n'a pas de thèmes : le
+  // serveur les force à null, donc autant ne pas proposer le réglage.
+  const themesAvailable = themes.length > 0;
+  const themeOptions = [RANDOM_THEME, ...themes.map((t) => t.slug)];
+  const themeLabel = (slug: string) =>
+    slug === RANDOM_THEME ? "🎲 Aléatoire" : (themes.find((t) => t.slug === slug)?.name ?? slug);
 
   const create = (againstBot = false) => {
     setError(null);
     startTransition(async () => {
       try {
-        const { id } = await createDuelMatchAction({ maxRounds, roundQuestions, mode, timerSeconds, againstBot });
+        const { id } = await createDuelMatchAction({
+          maxRounds,
+          roundQuestions,
+          mode,
+          timerSeconds,
+          againstBot,
+          themeMode,
+          themes: Array.from({ length: maxRounds }, (_, i) => roundThemes[i] ?? RANDOM_THEME),
+        });
         router.push(`/duel/match/${id}`, { transitionTypes: [NAV_FORWARD] });
       } catch {
         setError("Aucune question disponible — essaie un autre réglage.");
@@ -40,7 +69,7 @@ export function DuelMatchCreatePanel() {
 
   return (
     <div className="candy-panel p-5">
-      <h2 className="mb-3 font-black">Créer un Playoff</h2>
+      <h2 className="mb-3 font-black">Créer des Playoffs</h2>
 
       <div className="mb-3 grid grid-cols-2 gap-3 text-sm">
         <label className="flex flex-col gap-1">
@@ -66,9 +95,45 @@ export function DuelMatchCreatePanel() {
         </label>
       </div>
 
+      {themesAvailable && (
+        <div className="mb-3 text-sm">
+          <label className="flex flex-col gap-1">
+            <span className="text-xs text-muted-foreground">Thèmes</span>
+            <Stepper
+              value={themeMode}
+              options={[...MATCH_THEME_MODES]}
+              label={(v) => MATCH_THEME_MODE_LABELS[v]}
+              onChange={setThemeMode}
+            />
+          </label>
+
+          {themeMode === "manual" && (
+            <div className="mt-2 max-h-56 space-y-1.5 overflow-y-auto pr-1">
+              {Array.from({ length: maxRounds }, (_, i) => (
+                <label key={i} className="flex items-center gap-2">
+                  <span className="w-20 shrink-0 text-xs text-muted-foreground">Manche {i + 1}</span>
+                  <span className="min-w-0 flex-1">
+                    <Stepper
+                      value={roundThemes[i] ?? RANDOM_THEME}
+                      options={themeOptions}
+                      label={themeLabel}
+                      onChange={(v) => setRoundThemes((prev) => ({ ...prev, [i]: v }))}
+                    />
+                  </span>
+                </label>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
       <p className="mb-3 text-xs text-muted-foreground">
-        Premier à {roundsToWin(maxRounds)} manches gagnées. Thème de chaque manche tiré au hasard, révélé seulement
-        au début de celle-ci — même toi, tu ne le sais pas à l&apos;avance.
+        Premier à {roundsToWin(maxRounds)} manches gagnées.{" "}
+        {themeMode === "manual"
+          ? "Chaque manche garde son thème secret jusqu'à ce qu'elle commence — ton adversaire ne verra pas le programme."
+          : themeMode === "random-single"
+            ? "Un seul thème tiré au hasard pour tout le match, révélé au début de la première manche."
+            : "Thème de chaque manche tiré au hasard, révélé seulement au début de celle-ci — même toi, tu ne le sais pas à l'avance."}
       </p>
 
       <div className="flex flex-wrap items-center gap-2">
@@ -79,7 +144,7 @@ export function DuelMatchCreatePanel() {
           className="candy-btn px-4 py-2.5 text-sm text-white disabled:opacity-50"
           style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
         >
-          Créer le Playoff
+          Créer les Playoffs
         </button>
         <button
           type="button"
@@ -103,14 +168,14 @@ export function DuelMatchJoinPanel() {
 
   const join = () => {
     if (!code.trim()) {
-      setError("Entre le code du Playoff.");
+      setError("Entre le code des Playoffs.");
       return;
     }
     setError(null);
     startTransition(async () => {
       const result = await joinDuelMatchAction(code);
       if ("error" in result) {
-        setError(result.error === "full" ? "Ce Playoff a déjà deux joueurs." : "Code introuvable.");
+        setError(result.error === "full" ? "Ces Playoffs ont déjà deux joueurs." : "Code introuvable.");
         return;
       }
       router.push(`/duel/match/${result.id}`, { transitionTypes: [NAV_FORWARD] });
@@ -119,12 +184,12 @@ export function DuelMatchJoinPanel() {
 
   return (
     <div className="candy-panel p-5">
-      <h2 className="mb-2 font-black">Rejoindre un Playoff</h2>
+      <h2 className="mb-2 font-black">Rejoindre des Playoffs</h2>
       <div className="flex gap-2">
         <input
           value={code}
           onChange={(e) => setCode(e.target.value.toUpperCase())}
-          placeholder="Code du Playoff"
+          placeholder="Code des Playoffs"
           maxLength={5}
           className={`${inputClass} flex-1 tracking-[0.2em]`}
         />

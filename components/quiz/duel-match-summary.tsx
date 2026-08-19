@@ -9,7 +9,7 @@ import { playoffLabel } from "@/lib/duel/match-format";
 import { NAV_BACK } from "@/lib/nav/transition";
 import type { DuelMatchState } from "@/lib/duel/match";
 
-/** Final screen of a Playoff — the per-round breakdown a DuelResults screen already gave for each round, at match granularity. */
+/** Final screen of a Playoffs match — the per-round breakdown a DuelResults screen already gave for each round, at match granularity. */
 export function DuelMatchSummary({
   state,
   isHost,

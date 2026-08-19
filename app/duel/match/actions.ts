@@ -26,6 +26,6 @@ export async function joinDuelMatchAction(code: string): Promise<JoinDuelMatchRe
 }
 
 export async function abandonDuelMatchAction(matchId: string) {
-  await requireUsername();
-  await abandonDuelMatch(matchId);
+  const username = await requireUsername();
+  await abandonDuelMatch(matchId, username);
 }
