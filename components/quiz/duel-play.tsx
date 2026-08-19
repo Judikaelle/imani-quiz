@@ -209,6 +209,13 @@ export function DuelPlay({
   const mine = pick && pick.questionId === question?.id ? pick : null;
   const myPick = mine?.label ?? null;
 
+  // Same reasoning as `pick` above: the server only ever confirms *that*
+  // I've staked (state.myStaked, a bare boolean — see DuelState in
+  // lib/duel/queries.ts) never *what*, so the value itself has to be
+  // remembered locally to keep showing it once committed.
+  const [stake, setStake] = useState<{ questionId: string; value: Confidence } | null>(null);
+  const myStake = stake && stake.questionId === question?.id ? stake.value : null;
+
   // A pick can be changed for as long as the clock runs; it's the certainty
   // rating that commits it. The clock keeps running throughout, so changing
   // your mind costs speed rather than being free — the timestamp sent with
@@ -236,6 +243,7 @@ export function DuelPlay({
     (value: Confidence) => {
       if (!question) return;
       playFx("commit");
+      setStake({ questionId: question.id, value });
       // La rêverie ne se déclenche que si l'attente commence réellement :
       // quand l'autre a déjà terminé, la question tourne aussitôt.
       if (!state?.opponentStaked) window.setTimeout(() => playFx("waiting", 0.55), 700);
@@ -444,7 +452,6 @@ export function DuelPlay({
     const running = Math.min(1, Math.max(0, 1 - elapsedMs / limitMs));
     // Picking stays open until the rating commits it, or the clock closes it.
     const locked = state.myStaked || timeUp || countdown > 0;
-    const owesRating = myAnswered && !state.myStaked;
 
     body = (
       <div className="mx-auto max-w-2xl px-6 py-10">
@@ -571,36 +578,54 @@ export function DuelPlay({
             {/* The rating comes after the answer and outside the clock. Made
                 to race the timer it measures how fast a button can be
                 clicked; given its own moment it measures what it's for —
-                what you claimed before you knew. */}
-            {owesRating && (
+                what you claimed before you knew.
+                Stays on screen once staked instead of disappearing — same
+                treatment as the question and the chosen answer above: it
+                doesn't vanish until the next question replaces it, it just
+                locks in on whichever tile was picked. */}
+            {myAnswered && (
               <div className="duel-drop candy-panel mb-4 p-4">
                 <p className="mb-1 text-sm font-medium">
-                  {timeUp ? "Chrono terminé." : "Tu peux encore changer d'avis."}
+                  {state.myStaked
+                    ? "Certitude enregistrée."
+                    : timeUp
+                      ? "Chrono terminé."
+                      : "Tu peux encore changer d'avis."}
                 </p>
                 <p className="mb-3 text-xs text-muted-foreground">
-                  Hors chrono : à quel point en es-tu sûr·e ? C&apos;est ce choix qui valide ta réponse et fait avancer
-                  le duel.
+                  {state.myStaked
+                    ? `En attente de ${playerName(opponentUsername)}…`
+                    : "Hors chrono : à quel point en es-tu sûr·e ? C’est ce choix qui valide ta réponse et fait avancer le duel."}
                 </p>
                 {/* Big targets: this is the one click that commits the answer
                     and moves the duel on, and it's made under the pressure of
                     the other player waiting. */}
                 <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
-                  {CONFIDENCE_OPTIONS.map((opt, i) => (
-                    <button
-                      key={opt.value}
-                      type="button"
-                      onClick={() => rateAnswer(opt.value)}
-                      // Le survol accuse réception du geste avant le vrai
-                      // clic : cinq grandes tuiles qu'on parcourt du regard
-                      // méritent de répondre au passage.
-                      onPointerEnter={() => playFx("option", 0.5)}
-                      style={{ animationDelay: `${i * 80}ms` }}
-                      className="duel-boing candy-btn flex flex-col items-center gap-1.5 bg-card px-1.5 py-4"
-                    >
-                      <span className="text-3xl leading-none">{opt.emoji}</span>
-                      <span className="text-center text-[0.7rem] font-extrabold leading-tight sm:text-xs">{opt.label}</span>
-                    </button>
-                  ))}
+                  {CONFIDENCE_OPTIONS.map((opt, i) => {
+                    const chosen = myStake === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        disabled={state.myStaked}
+                        onClick={() => rateAnswer(opt.value)}
+                        // Le survol accuse réception du geste avant le vrai
+                        // clic : cinq grandes tuiles qu'on parcourt du regard
+                        // méritent de répondre au passage.
+                        onPointerEnter={() => !state.myStaked && playFx("option", 0.5)}
+                        style={{
+                          animationDelay: `${i * 80}ms`,
+                          ...(chosen ? { background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" } : {}),
+                        }}
+                        className={`duel-boing candy-btn flex flex-col items-center gap-1.5 px-1.5 py-4 disabled:cursor-default ${
+                          chosen ? "text-white" : state.myStaked ? "bg-card/40 opacity-50" : "bg-card"
+                        }`}
+                      >
+                        <span className="text-3xl leading-none">{opt.emoji}</span>
+                        <span className="text-center text-[0.7rem] font-extrabold leading-tight sm:text-xs">{opt.label}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             )}
