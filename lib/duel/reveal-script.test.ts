@@ -1,0 +1,180 @@
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+import { activeGroup, revealScript, shownAt, stepAt, stepBoundaries, type RevealFacts } from "./reveal-script";
+
+// Every case below is checked by hand against revealScript()'s branch
+// order in this file's comments — not just re-asserting whatever the
+// function currently returns. Getting this wrong here would mean the
+// reveal tells the wrong story for a whole class of questions.
+describe("revealScript — choix du scénario", () => {
+  it("désert : personne n'a trouvé, mise modérée des deux côtés", () => {
+    const s = revealScript({ stakeA: "low", stakeB: "unsure", correctA: false, correctB: false, msA: 4000, msB: 4200, leadChanged: false, last: false });
+    assert.equal(s.id, "desert");
+  });
+
+  it("double-faute : personne n'a trouvé, mais les deux s'avançaient fort", () => {
+    const s = revealScript({ stakeA: "high", stakeB: "certain", correctA: false, correctB: false, msA: 4000, msB: 4200, leadChanged: false, last: false });
+    assert.equal(s.id, "double-faute");
+  });
+
+  it("pari-perdu : un joueur s'avance fort et se trompe, l'autre a bon", () => {
+    const s = revealScript({ stakeA: "certain", stakeB: "low", correctA: false, correctB: true, msA: 4000, msB: 4200, leadChanged: false, last: false });
+    assert.equal(s.id, "pari-perdu");
+  });
+
+  it("extremes : écart de confiance d'au moins 3 crans entre les deux joueurs", () => {
+    const s = revealScript({ stakeA: "certain", stakeB: "low", correctA: true, correctB: false, msA: 4000, msB: 4200, leadChanged: false, last: false });
+    assert.equal(s.id, "extremes");
+  });
+
+  it("aucun-ne-cede : les deux se sont avancés (≥ high) et les deux ont bon", () => {
+    const s = revealScript({ stakeA: "certain", stakeB: "high", correctA: true, correctB: true, msA: 4000, msB: 4200, leadChanged: false, last: false });
+    assert.equal(s.id, "aucun-ne-cede");
+  });
+
+  it("la-chatte : les deux ont deviné au hasard (≤ unsure) et les deux ont bon", () => {
+    const s = revealScript({ stakeA: "low", stakeB: "unsure", correctA: true, correctB: true, msA: 4000, msB: 4200, leadChanged: false, last: false });
+    assert.equal(s.id, "la-chatte");
+  });
+
+  it("photo-finish : les deux ont bon, à moins d'une seconde d'écart", () => {
+    const s = revealScript({ stakeA: "medium", stakeB: "high", correctA: true, correctB: true, msA: 4000, msB: 4300, leadChanged: false, last: false });
+    assert.equal(s.id, "photo-finish");
+  });
+
+  it("meme-mise : même niveau de confiance déclaré, rien de plus spécifique en jeu", () => {
+    const s = revealScript({ stakeA: "unsure", stakeB: "unsure", correctA: false, correctB: true, msA: 4000, msB: 4500, leadChanged: false, last: false });
+    assert.equal(s.id, "meme-mise");
+  });
+
+  it("depassement : la tête du duel change de main sur cette question", () => {
+    const s = revealScript({ stakeA: "medium", stakeB: "unsure", correctA: true, correctB: false, msA: 4000, msB: 6000, leadChanged: true, last: false });
+    assert.equal(s.id, "depassement");
+  });
+
+  it("verdict : dernière question du duel", () => {
+    const s = revealScript({ stakeA: "medium", stakeB: "unsure", correctA: true, correctB: false, msA: 4000, msB: 6000, leadChanged: false, last: true });
+    assert.equal(s.id, "verdict");
+  });
+
+  it("standard : rien de remarquable, déroulé par défaut", () => {
+    const s = revealScript({ stakeA: "medium", stakeB: "high", correctA: false, correctB: true, msA: 4000, msB: 6000, leadChanged: false, last: false });
+    assert.equal(s.id, "standard");
+  });
+
+  // Plusieurs scénarios peuvent légitimement se superposer (ex. deux mises
+  // identiques ET toutes deux ≥ high ET toutes deux justes) — celui vérifié
+  // en premier dans revealScript() doit gagner, sans quoi le récit le plus
+  // spécifique se ferait systématiquement écraser par le générique.
+  describe("priorité entre scénarios qui se superposent", () => {
+    it("aucun-ne-cede l'emporte sur une simple mise identique", () => {
+      const s = revealScript({ stakeA: "certain", stakeB: "certain", correctA: true, correctB: true, msA: 4000, msB: 4200, leadChanged: false, last: false });
+      assert.equal(s.id, "aucun-ne-cede");
+    });
+
+    it("la-chatte l'emporte sur une simple mise identique", () => {
+      const s = revealScript({ stakeA: "low", stakeB: "low", correctA: true, correctB: true, msA: 4000, msB: 4200, leadChanged: false, last: false });
+      assert.equal(s.id, "la-chatte");
+    });
+
+    it("meme-mise l'emporte sur un changement de tête", () => {
+      const s = revealScript({ stakeA: "medium", stakeB: "medium", correctA: true, correctB: false, msA: 4000, msB: 6000, leadChanged: true, last: false });
+      assert.equal(s.id, "meme-mise");
+    });
+  });
+});
+
+const SCENARIOS: [string, RevealFacts][] = [
+  ["desert", { stakeA: "low", stakeB: "unsure", correctA: false, correctB: false, msA: 4000, msB: 4200, leadChanged: false, last: false }],
+  ["double-faute", { stakeA: "high", stakeB: "certain", correctA: false, correctB: false, msA: 4000, msB: 4200, leadChanged: false, last: false }],
+  ["pari-perdu", { stakeA: "certain", stakeB: "low", correctA: false, correctB: true, msA: 4000, msB: 4200, leadChanged: false, last: false }],
+  ["extremes", { stakeA: "certain", stakeB: "low", correctA: true, correctB: false, msA: 4000, msB: 4200, leadChanged: false, last: false }],
+  ["aucun-ne-cede", { stakeA: "certain", stakeB: "high", correctA: true, correctB: true, msA: 4000, msB: 4200, leadChanged: false, last: false }],
+  ["la-chatte", { stakeA: "low", stakeB: "unsure", correctA: true, correctB: true, msA: 4000, msB: 4200, leadChanged: false, last: false }],
+  ["photo-finish", { stakeA: "medium", stakeB: "high", correctA: true, correctB: true, msA: 4000, msB: 4300, leadChanged: false, last: false }],
+  ["meme-mise", { stakeA: "unsure", stakeB: "unsure", correctA: false, correctB: true, msA: 4000, msB: 4500, leadChanged: false, last: false }],
+  ["depassement", { stakeA: "medium", stakeB: "unsure", correctA: true, correctB: false, msA: 4000, msB: 6000, leadChanged: true, last: false }],
+  ["verdict", { stakeA: "medium", stakeB: "unsure", correctA: true, correctB: false, msA: 4000, msB: 6000, leadChanged: false, last: true }],
+  ["standard", { stakeA: "medium", stakeB: "high", correctA: false, correctB: true, msA: 4000, msB: 6000, leadChanged: false, last: false }],
+];
+
+// These three invariants are what the "projecteur + rappel" reveal layout
+// (components/quiz/duel-reveal.tsx) relies on to never show a blank
+// projector or a graph before its time — if any script broke one of them,
+// the UI would silently misbehave rather than throw.
+describe("revealScript — invariants valables pour tous les scénarios", () => {
+  for (const [label, facts] of SCENARIOS) {
+    it(`${label} : le graphe apparaît une seule fois, en tout dernier temps`, () => {
+      const script = revealScript(facts);
+      const chartSteps = script.steps.filter((s) => s.add.chart);
+      assert.equal(chartSteps.length, 1, "le graphe ne doit jamais apparaître deux fois");
+      assert.equal(script.steps.at(-1)?.add.chart, true, "le graphe doit être le tout dernier temps du script");
+    });
+
+    it(`${label} : les chapitres (question/confiance/réponse/tableau/graphe) ne reculent jamais et atteignent le graphe`, () => {
+      const script = revealScript(facts);
+      let prev = 0;
+      for (let i = 0; i < script.steps.length; i++) {
+        const group = activeGroup(shownAt(script, i));
+        assert.ok(group >= prev, `le chapitre a reculé de ${prev} à ${group} au temps ${i}`);
+        prev = group;
+      }
+      assert.equal(prev, 4, "le dernier temps doit toujours atteindre le chapitre du graphe (4)");
+    });
+
+    it(`${label} : shownAt() est monotone — rien ne redevient caché d'un temps à l'autre`, () => {
+      const script = revealScript(facts);
+      const keys = Object.keys(shownAt(script, 0)) as (keyof ReturnType<typeof shownAt>)[];
+      let prevShown = shownAt(script, 0);
+      for (let i = 1; i < script.steps.length; i++) {
+        const shown = shownAt(script, i);
+        for (const key of keys) assert.ok(!prevShown[key] || shown[key], `${key} est redevenu caché au temps ${i}`);
+        prevShown = shown;
+      }
+    });
+  }
+});
+
+// Régression : pari-perdu révèle la confiance du second joueur (stakeB)
+// dans le même temps que sa bulle de réponse, une fois le chapitre
+// "confiance" déjà quitté — c'est ce décalage qui a fait fuiter la
+// confiance de l'adversaire dans le fil de rappel de duel-reveal.tsx avant
+// que le correctif ne vérifie shown.stakeB en plus du chapitre actif (voir
+// RecapRail). Ce test fige l'asymétrie elle-même, pas le correctif côté UI.
+describe("revealScript — asymétrie de pari-perdu", () => {
+  it("stakeB n'est révélé qu'après bubbleA, jamais avant ni en même temps", () => {
+    const script = revealScript({ stakeA: "certain", stakeB: "low", correctA: false, correctB: true, msA: 4000, msB: 4200, leadChanged: false, last: false });
+    assert.equal(script.id, "pari-perdu");
+
+    const bubbleAStep = script.steps.findIndex((s) => s.add.bubbleA);
+    const stakeBStep = script.steps.findIndex((s) => s.add.stakeB);
+    assert.ok(bubbleAStep >= 0 && stakeBStep >= 0, "les deux temps doivent exister");
+    assert.ok(stakeBStep > bubbleAStep, "stakeB doit être révélé après bubbleA, pas avant ni au même temps");
+    assert.equal(shownAt(script, bubbleAStep).stakeB, false, "stakeB ne doit pas encore être vrai quand bubbleA apparaît");
+  });
+});
+
+describe("stepAt / stepBoundaries", () => {
+  const script = revealScript({ stakeA: "medium", stakeB: "high", correctA: true, correctB: false, msA: 4000, msB: 4200, leadChanged: false, last: false });
+
+  it("reste sur le premier temps avant que le chrono ne démarre", () => {
+    assert.equal(stepAt(script, 0), 0);
+  });
+
+  it("avance au bon temps exactement à la frontière, pas juste avant", () => {
+    const bounds = stepBoundaries(script);
+    assert.equal(stepAt(script, bounds[1] - 1), 0);
+    assert.equal(stepAt(script, bounds[1]), 1);
+  });
+
+  it("se bloque sur le dernier temps au-delà de la durée totale", () => {
+    assert.equal(stepAt(script, script.totalMs + 10_000), script.steps.length - 1);
+  });
+
+  it("stepBoundaries a un point de plus que de temps, cumulés dans l'ordre et se terminant à totalMs", () => {
+    const bounds = stepBoundaries(script);
+    assert.equal(bounds.length, script.steps.length + 1);
+    assert.equal(bounds[0], 0);
+    assert.equal(bounds.at(-1), script.totalMs);
+  });
+});
