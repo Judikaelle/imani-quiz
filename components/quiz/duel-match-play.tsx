@@ -130,6 +130,8 @@ export function DuelMatchPlay({
 }) {
   const themeNames = useMemo(() => new Map(Object.entries(themeNamesRecord)), [themeNamesRecord]);
   const [state, setState] = useState<DuelMatchState | null>(null);
+  // La manche que CE joueur regarde. Fixée une fois à l'arrivée puis avancée
+  // uniquement sur « Manche suivante ».
   const [viewRound, setViewRound] = useState<number | null>(null);
   const [showSummary, setShowSummary] = useState(false);
   // Grows only — DuelPlay re-signals on every render while its reveal is
@@ -144,10 +146,30 @@ export function DuelMatchPlay({
   const [introRound, setIntroRound] = useState<number | null>(null);
   const playFx = useDuelSounds(true, 0.75);
 
+  /**
+   * Enregistre un état reçu du serveur, et fixe au passage la manche
+   * regardée si ce n'est pas déjà fait.
+   *
+   * C'est tout le correctif du reveal manquant : l'écran suivait activeRound,
+   * qui avance dès que l'arbitre crée la manche suivante — c'est-à-dire à
+   * l'instant précis où la précédente se termine. Les deux joueurs étaient
+   * donc téléportés sur la manche suivante sans que le reveal de celle qu'ils
+   * venaient de finir soit joué, et le bouton « Manche suivante », qui porte
+   * le carton de transition, devenait inatteignable pour tout le monde.
+   *
+   * La manche affichée appartient maintenant au joueur : posée à l'arrivée,
+   * avancée seulement quand il le demande. L'arbitre, lui, continue de
+   * préparer la suite en fond.
+   */
+  const applyState = useCallback((data: DuelMatchState) => {
+    setState(data);
+    setViewRound((prev) => prev ?? data.activeRound);
+  }, []);
+
   const poll = useCallback(async () => {
     const res = await fetch(`/api/duel/match/${matchId}`);
-    if (res.ok) setState(await res.json());
-  }, [matchId]);
+    if (res.ok) applyState(await res.json());
+  }, [matchId, applyState]);
 
   useEffect(() => {
     // Inlined (not a bare `poll()` call) so the effect body itself never
@@ -155,8 +177,8 @@ export function DuelMatchPlay({
     // mount-fetch.
     fetch(`/api/duel/match/${matchId}`)
       .then((res) => (res.ok ? res.json() : null))
-      .then((data) => data && setState(data));
-  }, [matchId]);
+      .then((data) => data && applyState(data));
+  }, [matchId, applyState]);
 
   // Keeps running independently of the active round's own DuelPlay poll
   // (which stops once that round is idle) — this is what lets the referee
@@ -167,6 +189,7 @@ export function DuelMatchPlay({
     const id = setInterval(poll, 1000);
     return () => clearInterval(id);
   }, [poll, state?.status]);
+
 
   if (!state) return <div className="mx-auto max-w-lg px-6 py-10 text-sm text-muted-foreground">Chargement…</div>;
 
