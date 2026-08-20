@@ -15,6 +15,7 @@ import {
   toPayload,
 } from "@/lib/duel/scoring";
 import type { Confidence } from "@/lib/quiz/confidence";
+import { answerMatches } from "@/lib/quiz/match";
 import type { SessionQuestion } from "@/lib/quiz/queries";
 
 export const DUEL_TIMER_SECONDS = 15;
@@ -153,9 +154,27 @@ export async function joinLatestDuel(guestUsername: string): Promise<JoinDuelRes
   return { id: session.id };
 }
 
+/**
+ * The duel row, but only for someone actually playing in it.
+ *
+ * Every mutation below is reachable as a server action — a plain POST
+ * carrying a duel id, and that id is on screen for anyone in the room. Being
+ * signed in was the only check, so any account could abandon a duel it was
+ * not in, run another pair's reveal on, or file answers alongside them.
+ * Returns the row so callers don't have to fetch it a second time.
+ */
+async function duelForParticipant(db: DrizzleDb, duelId: string, username: string) {
+  const session = await db.select().from(duelSession).where(eq(duelSession.id, duelId)).get();
+  if (!session) return null;
+  if (session.hostUsername !== username && session.guestUsername !== username) return null;
+  return session;
+}
+
 export async function setDuelReady(duelId: string, username: string) {
   const db = getDuelDb();
-  const session = await db.select().from(duelSession).where(eq(duelSession.id, duelId)).get();
+  // The guard is also what keeps the flag honest: `isHost` being false used
+  // to mean "guest" by default, so a stranger's call marked the guest ready.
+  const session = await duelForParticipant(db, duelId, username);
   if (!session || session.status !== "waiting") return;
   const isHost = session.hostUsername === username;
 
@@ -192,23 +211,41 @@ export async function setDuelReady(duelId: string, username: string) {
  * Both conditions are enforced here and not only in the UI: `setWhere` keeps
  * a rated answer immutable, and the deadline is re-derived from the server's
  * own clock, so a late or replayed call changes nothing.
+ *
+ * The caller says only *what* was answered. Whether it was right, and how
+ * long it took, are decided here — see below.
  */
-export async function submitDuelAnswer(
-  duelId: string,
-  username: string,
-  questionId: string,
-  correct: boolean,
-  choice: string,
-  answeredAtMs: number,
-) {
+export async function submitDuelAnswer(duelId: string, username: string, questionId: string, choice: string) {
   const db = getDuelDb();
-  const session = await db.select().from(duelSession).where(eq(duelSession.id, duelId)).get();
+  const session = await duelForParticipant(db, duelId, username);
   if (!session || session.status !== "playing" || !session.questionStartedAt) return;
   if (session.questionIds[session.currentIndex] !== questionId) return;
 
-  const byId = await getQuestionsByIds(db, [questionId]);
-  const limitMs = questionTimerSeconds(byId.get(questionId) ?? null, session.timerSeconds) * 1000;
-  if (Date.now() - session.questionStartedAt.getTime() > limitMs) return;
+  const question = (await getQuestionsByIds(db, [questionId])).get(questionId) ?? null;
+  if (!question) return;
+  const limitMs = questionTimerSeconds(question, session.timerSeconds) * 1000;
+  // Negative during the pre-question countdown, when questionStartedAt is
+  // deliberately in the future — floored below rather than rejected, since a
+  // pick made on the "3, 2, 1" is just a very fast one.
+  const elapsedMs = Date.now() - session.questionStartedAt.getTime();
+  if (elapsedMs > limitMs) return;
+
+  // Graded here rather than trusted from the caller. `correct` and the
+  // elapsed time used to be computed in the browser and sent along, which
+  // made the whole scoring engine downstream of two values a player
+  // controls: a hand-made call claiming a right answer at 0 ms scored the
+  // full speed bonus on every question. The question was already being
+  // loaded to derive the deadline, so grading with it costs nothing extra.
+  // Same comparisons the UI makes (components/quiz/duel-play.tsx), so the
+  // verdict shown on screen is still the one recorded.
+  const correct =
+    question.mode === "qcm"
+      ? choice === question.answer
+      : answerMatches(choice, question.answer, question.acceptedAnswers);
+  // The clock is the server's too. Costs each player their own network
+  // latency against the speed bonus — a few tens of ms on a timer of fifteen
+  // seconds and up, which is the cheap half of this trade.
+  const answeredAtMs = Math.min(Math.max(0, elapsedMs), limitMs);
 
   await db
     .insert(duelAnswer)
@@ -228,11 +265,30 @@ export async function submitDuelAnswer(
  * The guard makes it idempotent — a second press, or the other player
  * pressing at the same moment, doesn't restart the first question's beats.
  */
-export async function startDuelReveal(duelId: string) {
+/**
+ * Le moment présent, arrondi à la seconde supérieure.
+ *
+ * Drizzle stocke ces colonnes en secondes (`mode: "timestamp"`) : la fraction
+ * est perdue à l'écriture, et perdue vers le bas — un `new Date()` écrit tel
+ * quel se relit jusqu'à 999 ms dans le passé. Le départ d'une question s'en
+ * trouvait antidaté d'autant, et sa fenêtre se refermait d'autant plus tôt :
+ * les questions après la première duraient jusqu'à une seconde de moins que
+ * le chrono réglé, soit près de 7 % sur un chrono de 15 s.
+ *
+ * Écrire une seconde déjà entière rend la troncature sans effet : la valeur
+ * relue est exactement celle écrite. L'encodage de la colonne ne change pas,
+ * donc rien à migrer et rien à coordonner avec Hyphe, qui lit la même table.
+ */
+function nextWholeSecond(atMs: number = Date.now()): Date {
+  return new Date(Math.ceil(atMs / 1000) * 1000);
+}
+
+export async function startDuelReveal(duelId: string, username: string) {
   const db = getDuelDb();
+  if (!(await duelForParticipant(db, duelId, username))) return;
   await db
     .update(duelSession)
-    .set({ revealStartedAt: new Date() })
+    .set({ revealStartedAt: nextWholeSecond() })
     .where(and(eq(duelSession.id, duelId), isNull(duelSession.revealStartedAt)))
     .run();
 }
@@ -244,11 +300,12 @@ export async function startDuelReveal(duelId: string) {
  * watched together rather than each racing ahead alone. The index guard means
  * two simultaneous presses advance one step, not two.
  */
-export async function advanceDuelReveal(duelId: string, from: number) {
+export async function advanceDuelReveal(duelId: string, username: string, from: number) {
   const db = getDuelDb();
+  if (!(await duelForParticipant(db, duelId, username))) return;
   await db
     .update(duelSession)
-    .set({ revealIndex: from + 1, revealStartedAt: new Date() })
+    .set({ revealIndex: from + 1, revealStartedAt: nextWholeSecond() })
     .where(and(eq(duelSession.id, duelId), eq(duelSession.revealIndex, from)))
     .run();
 }
@@ -260,8 +317,9 @@ export async function advanceDuelReveal(duelId: string, from: number) {
  * beats are all derived from that one timestamp, so moving it is the only
  * thing needed, and skipping stays as synchronised as playing.
  */
-export async function skipDuelRevealBeats(duelId: string, totalBeatMs: number) {
+export async function skipDuelRevealBeats(duelId: string, username: string, totalBeatMs: number) {
   const db = getDuelDb();
+  if (!(await duelForParticipant(db, duelId, username))) return;
   await db
     .update(duelSession)
     .set({ revealStartedAt: new Date(Date.now() - totalBeatMs) })
@@ -285,6 +343,7 @@ export async function setDuelConfidence(
   confidence: Confidence,
 ) {
   const db = getDuelDb();
+  if (!(await duelForParticipant(db, duelId, username))) return;
   await db
     .update(duelAnswer)
     .set({ confidence })
@@ -299,8 +358,9 @@ export async function setDuelConfidence(
     .run();
 }
 
-export async function abandonDuel(duelId: string) {
+export async function abandonDuel(duelId: string, username: string) {
   const db = getDuelDb();
+  if (!(await duelForParticipant(db, duelId, username))) return;
   await db.update(duelSession).set({ status: "abandoned" as const }).where(eq(duelSession.id, duelId)).run();
 }
 
@@ -457,7 +517,11 @@ export async function getDuelState(duelId: string, viewerUsername: string): Prom
         // be started rather than beginning the instant the last answer lands.
         // A duel that ends on a question you agonised over shouldn't cut
         // straight to the verdict.
-        .set(isLast ? { status: "finished" as const } : { currentIndex: nextIndex, questionStartedAt: new Date() })
+        .set(
+          isLast
+            ? { status: "finished" as const }
+            : { currentIndex: nextIndex, questionStartedAt: nextWholeSecond() },
+        )
         .where(and(eq(duelSession.id, duelId), eq(duelSession.currentIndex, session.currentIndex)))
         .run();
       session = (await db.select().from(duelSession).where(eq(duelSession.id, duelId)).get()) ?? session;
