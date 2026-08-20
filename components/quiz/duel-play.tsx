@@ -54,11 +54,14 @@ const PICK_TONES: DuelSound[] = ["pick", "pick2", "pick3", "pick4"];
 export function DuelPlay({
   duelId,
   username,
+  resultsBadge,
   resultsFooter,
   abandonAction,
 }: {
   duelId: string;
   username: string;
+  /** Shown right under the "Victoire"/"Défaite" title on the results screen — the Best of X match room uses this to make the round's outcome and the match score unmistakable, right where the player is already looking. */
+  resultsBadge?: ReactNode;
   /** Replaces the results screen's default "Nouveau duel" link — the Best of X match room uses this to lead into the next round. */
   resultsFooter?: ReactNode;
   /** Replaces the default abandonDuelAction — the match room abandons the whole match, not just this round. */
@@ -424,6 +427,7 @@ export function DuelPlay({
           myUsername={username}
           opponentUsername={opponentUsername}
           playFx={playFx}
+          badge={resultsBadge}
           footer={resultsFooter}
         />
       ) : (

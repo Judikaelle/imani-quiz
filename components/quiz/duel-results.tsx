@@ -31,6 +31,7 @@ export function DuelResults({
   myUsername,
   opponentUsername,
   playFx,
+  badge,
   footer,
 }: {
   state: DuelState;
@@ -38,6 +39,8 @@ export function DuelResults({
   myUsername: string;
   opponentUsername: string | null;
   playFx: (name: DuelSound, gain?: number) => void;
+  /** Shown right under the outcome title — the Best of X match room uses this to spell out the round's outcome and the match score, so it's the first thing seen rather than something to infer from the points below. */
+  badge?: ReactNode;
   /** Replaces the default "Nouveau duel" link — used by the Best of X match room to lead into the next round instead. */
   footer?: ReactNode;
 }) {
@@ -99,6 +102,8 @@ export function DuelResults({
       <p className="duel-rise mb-8 text-center text-xs text-muted-foreground" style={{ animationDelay: "120ms" }}>
         {state.totalQuestions} questions · points selon la rapidité, la certitude et les séries
       </p>
+
+      {badge && <div className="duel-drop mb-8 flex justify-center">{badge}</div>}
 
       <div className="mb-8 flex items-end justify-center gap-8 text-center">
         <div>
