@@ -461,7 +461,12 @@ export function DuelPlay({
     // Le départ est daté en avance côté serveur : tant que le temps écoulé est
     // négatif, on est dans le décompte, et le chrono de la question n'a pas
     // encore commencé.
-    const countdown = elapsedMs < 0 ? Math.ceil(-elapsedMs / 1000) : 0;
+    // Réservé à la première question, comme l'est déjà le décompte sonore
+    // (countdownLeft plus haut). Depuis que le départ est arrondi à la
+    // seconde supérieure, le temps écoulé est brièvement négatif entre deux
+    // questions aussi — sans cette garde, un « 1 » clignoterait à chaque
+    // passage et verrouillerait les réponses le temps de s'afficher.
+    const countdown = elapsedMs < 0 && state.currentIndex === 0 ? Math.ceil(-elapsedMs / 1000) : 0;
     const limitMs = state.timerSeconds * 1000;
     const timeUp = elapsedMs >= limitMs;
     // The clock never stops: picking an answer doesn't buy any time, so

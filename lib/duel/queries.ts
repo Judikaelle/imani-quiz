@@ -265,12 +265,30 @@ export async function submitDuelAnswer(duelId: string, username: string, questio
  * The guard makes it idempotent — a second press, or the other player
  * pressing at the same moment, doesn't restart the first question's beats.
  */
+/**
+ * Le moment présent, arrondi à la seconde supérieure.
+ *
+ * Drizzle stocke ces colonnes en secondes (`mode: "timestamp"`) : la fraction
+ * est perdue à l'écriture, et perdue vers le bas — un `new Date()` écrit tel
+ * quel se relit jusqu'à 999 ms dans le passé. Le départ d'une question s'en
+ * trouvait antidaté d'autant, et sa fenêtre se refermait d'autant plus tôt :
+ * les questions après la première duraient jusqu'à une seconde de moins que
+ * le chrono réglé, soit près de 7 % sur un chrono de 15 s.
+ *
+ * Écrire une seconde déjà entière rend la troncature sans effet : la valeur
+ * relue est exactement celle écrite. L'encodage de la colonne ne change pas,
+ * donc rien à migrer et rien à coordonner avec Hyphe, qui lit la même table.
+ */
+function nextWholeSecond(atMs: number = Date.now()): Date {
+  return new Date(Math.ceil(atMs / 1000) * 1000);
+}
+
 export async function startDuelReveal(duelId: string, username: string) {
   const db = getDuelDb();
   if (!(await duelForParticipant(db, duelId, username))) return;
   await db
     .update(duelSession)
-    .set({ revealStartedAt: new Date() })
+    .set({ revealStartedAt: nextWholeSecond() })
     .where(and(eq(duelSession.id, duelId), isNull(duelSession.revealStartedAt)))
     .run();
 }
@@ -287,7 +305,7 @@ export async function advanceDuelReveal(duelId: string, username: string, from: 
   if (!(await duelForParticipant(db, duelId, username))) return;
   await db
     .update(duelSession)
-    .set({ revealIndex: from + 1, revealStartedAt: new Date() })
+    .set({ revealIndex: from + 1, revealStartedAt: nextWholeSecond() })
     .where(and(eq(duelSession.id, duelId), eq(duelSession.revealIndex, from)))
     .run();
 }
@@ -499,7 +517,11 @@ export async function getDuelState(duelId: string, viewerUsername: string): Prom
         // be started rather than beginning the instant the last answer lands.
         // A duel that ends on a question you agonised over shouldn't cut
         // straight to the verdict.
-        .set(isLast ? { status: "finished" as const } : { currentIndex: nextIndex, questionStartedAt: new Date() })
+        .set(
+          isLast
+            ? { status: "finished" as const }
+            : { currentIndex: nextIndex, questionStartedAt: nextWholeSecond() },
+        )
         .where(and(eq(duelSession.id, duelId), eq(duelSession.currentIndex, session.currentIndex)))
         .run();
       session = (await db.select().from(duelSession).where(eq(duelSession.id, duelId)).get()) ?? session;

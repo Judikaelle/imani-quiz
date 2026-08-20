@@ -8,6 +8,7 @@ import {
   abandonDuel,
   advanceDuelReveal,
   createDuel,
+  getDuelState,
   joinDuel,
   setDuelConfidence,
   setDuelReady,
@@ -147,6 +148,45 @@ describe("submitDuelAnswer — la notation est faite par le serveur", () => {
     await setDuelConfidence(id, HOST, questionId, "high");
     await submitDuelAnswer(id, HOST, questionId, "A");
     assert.equal((await answerOf(id, HOST))?.correct, false);
+  });
+});
+
+describe("le départ d'une question survit au stockage", () => {
+  it("perd la fraction de seconde, vers le bas — ce qui justifie l'arrondi", async () => {
+    // Drizzle stocke ces colonnes en secondes (`mode: "timestamp"`). Ce test
+    // documente la contrainte dont dépend nextWholeSecond : si un jour la
+    // colonne passait en millisecondes, il tomberait et l'arrondi pourrait
+    // être retiré.
+    const { id } = await playingDuel();
+    const avecFraction = Math.floor(Date.now() / 1000) * 1000 + 750;
+    await db
+      .update(duelSession)
+      .set({ questionStartedAt: new Date(avecFraction) })
+      .where(eq(duelSession.id, id))
+      .run();
+    const relu = (await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!.questionStartedAt!;
+    assert.equal(relu.getTime(), avecFraction - 750);
+  });
+
+  it("ne fait jamais partir une question dans le passé", async () => {
+    // Le vrai coût de la troncature : un départ antidaté referme la fenêtre
+    // d'autant plus tôt, et la question durait jusqu'à une seconde de moins
+    // que le chrono réglé.
+    const { id, session } = await playingDuel({ timerSeconds: 30 });
+    const premiere = session.questionIds[0];
+    for (const joueur of [HOST, GUEST]) {
+      await submitDuelAnswer(id, joueur, premiere, "A");
+      await setDuelConfidence(id, joueur, premiere, "high");
+    }
+
+    const avant = Date.now();
+    await getDuelState(id, HOST); // l'arbitre fait tourner la question
+    const suivante = (await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!;
+
+    assert.equal(suivante.currentIndex, 1, "la question aurait dû tourner");
+    const depart = suivante.questionStartedAt!.getTime();
+    assert.equal(depart % 1000, 0, "une seconde entière, seule forme qui survive au stockage");
+    assert.ok(depart >= avant, `départ antidaté de ${avant - depart} ms`);
   });
 });
 
