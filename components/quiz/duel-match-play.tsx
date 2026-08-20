@@ -6,8 +6,8 @@ import { DuelPlay } from "@/components/quiz/duel-play";
 import { DuelMatchSummary } from "@/components/quiz/duel-match-summary";
 import { type DuelSound, useDuelSounds } from "@/components/quiz/duel-sounds";
 import { Stinger } from "@/components/quiz/reveal/stinger";
-import { playoffLabel } from "@/lib/duel/match-format";
-import type { DuelMatchRoundInfo, DuelMatchState } from "@/lib/duel/match";
+import { knownRounds, playoffLabel, scoreOf } from "@/lib/duel/match-format";
+import type { DuelMatchState } from "@/lib/duel/match";
 
 /**
  * Round-tracker bar shown above the active round's DuelPlay — one pip per
@@ -35,13 +35,8 @@ function MatchTracker({
   revealedRounds: Set<number>;
 }) {
   const me = isHost ? "host" : "guest";
-  // A round already left behind is one whose result the player necessarily
-  // saw on their way here — only the round on screen can still be a spoiler,
-  // which also makes this survive a page reload with no stored state.
-  const known = (r: DuelMatchRoundInfo) =>
-    r.winner !== null && (r.round < round || revealedRounds.has(r.round));
-  const myWins = state.rounds.filter((r) => known(r) && r.winner === me).length;
-  const theirWins = state.rounds.filter((r) => known(r) && r.winner !== "draw" && r.winner !== me).length;
+  const decided = knownRounds(state.rounds, round, revealedRounds);
+  const { mine: myWins, theirs: theirWins } = scoreOf(decided, me);
   const current = state.rounds.find((r) => r.round === round);
   const themeLabel = current?.theme ? (themeNames.get(current.theme) ?? current.theme) : "Culture générale";
 
@@ -50,9 +45,9 @@ function MatchTracker({
       <span className="candy-panel px-3 py-1 font-black uppercase tracking-wide">{playoffLabel(state.maxRounds)}</span>
       <div className="flex items-center gap-1.5">
         {state.rounds.map((r) => {
-          const decided = known(r);
-          const mineWon = decided && r.winner === me;
-          const theirsWon = decided && r.winner !== "draw" && r.winner !== me;
+          const isDecided = decided.includes(r);
+          const mineWon = isDecided && r.winner === me;
+          const theirsWon = isDecided && r.winner !== "draw" && r.winner !== me;
           const isCurrent = r.round === round;
           return (
             <span
@@ -93,12 +88,19 @@ function MatchTracker({
  * both players are done, independent of anyone watching its reveal — is
  * already true by the time this screen is reachable.
  *
- * No spoiler risk from using state.hostWins/guestWins directly here, unlike
- * MatchTracker below: this only ever renders on the results screen of the
- * round a player is currently viewing, which by definition they've already
- * either watched the reveal of or chosen to skip — nothing later can have
- * finished yet, since a round can't reach "finished" without this same
- * player having played it.
+ * The score comes from knownRounds, like MatchTracker's. It used to read
+ * state.hostWins/guestWins directly, which was correct — but only as a
+ * consequence of something three files away: a new round is created
+ * "waiting" and needs both players to press ready, so it cannot finish while
+ * one of them is still on the previous round's results.
+ *
+ * That holds today and nothing here would notice if it stopped. Drop the
+ * between-rounds lobby — which is exactly what handing the loser a choice of
+ * theme invites — and a round runs itself to the end on timeouts alone
+ * (turnDone in lib/duel/queries.ts closes an unanswered turn at the buzzer),
+ * in about the time a five-question reveal takes to play. The badge would
+ * then announce a score built from a round its reader never played, while
+ * the tracker a few centimetres above showed the right one.
  */
 function RoundBadge({ outcome, myWins, theirWins }: { outcome: "win" | "loss" | "draw"; myWins: number; theirWins: number }) {
   const tone = outcome === "win" ? "var(--candy-win)" : outcome === "loss" ? "var(--candy-lose)" : "var(--candy-gold)";
@@ -259,10 +261,14 @@ export function DuelMatchPlay({
     );
   }
 
+  const me = isHost ? "host" : "guest";
   const roundOutcome =
-    round.winner === null ? null : round.winner === "draw" ? "draw" : round.winner === (isHost ? "host" : "guest") ? "win" : "loss";
+    round.winner === null ? null : round.winner === "draw" ? "draw" : round.winner === me ? "win" : "loss";
+  // Même règle que le bandeau : le badge n'apparaît qu'après le reveal de la
+  // manche affichée, donc celle-ci compte, mais rien au-delà.
+  const badgeScore = scoreOf(knownRounds(state.rounds, round.round, new Set(revealedRounds).add(round.round)), me);
   const badge = roundOutcome && (
-    <RoundBadge outcome={roundOutcome} myWins={isHost ? state.hostWins : state.guestWins} theirWins={isHost ? state.guestWins : state.hostWins} />
+    <RoundBadge outcome={roundOutcome} myWins={badgeScore.mine} theirWins={badgeScore.theirs} />
   );
 
   const nextRoundInfo = state.rounds.find((r) => r.round === round.round + 1);
