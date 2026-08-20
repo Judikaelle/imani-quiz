@@ -21,8 +21,12 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+# base sqlite locale (voir drizzle.config.ts)
+/data
+
 # env files
 .env*
+!.env.example
 
 # vercel
 .vercel

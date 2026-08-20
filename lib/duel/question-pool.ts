@@ -1,7 +1,7 @@
 import { desc, eq, inArray } from "drizzle-orm";
 import type { DrizzleDb } from "@/lib/db/client";
 import { document, duelSession, quizQuestion } from "@/lib/db/schema";
-import { DEMO_QUESTIONS } from "@/lib/duel/demo-questions";
+import { DEMO_QUESTIONS, isDemoQuestionId } from "@/lib/duel/demo-questions";
 import { getDuelDb } from "@/lib/duel/db";
 import { collectQuestionsWithTypes, matchesTheme, shuffled, type SessionQuestion } from "@/lib/quiz/queries";
 
@@ -65,7 +65,7 @@ export async function pickDuelQuestions(count: number, mode: "qcm" | "libre", th
  */
 export async function getQuestionsByIds(db: DrizzleDb, ids: string[]): Promise<Map<string, SessionQuestion>> {
   if (ids.length === 0) return new Map();
-  const demoIds = new Set(ids.filter((id) => id.startsWith("demo-")));
+  const demoIds = new Set(ids.filter(isDemoQuestionId));
   const realIds = ids.filter((id) => !demoIds.has(id));
 
   const result = new Map<string, SessionQuestion>();
