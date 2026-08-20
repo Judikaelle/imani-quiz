@@ -43,30 +43,26 @@ export async function joinLatestDuelAction(): Promise<JoinDuelResult> {
   return joinLatestDuel(username);
 }
 
-export async function submitDuelAnswerAction(
-  duelId: string,
-  questionId: string,
-  correct: boolean,
-  choice: string,
-  answeredAtMs: number,
-) {
+// Only the choice crosses the wire: submitDuelAnswer grades it and times it
+// against the server's own clock.
+export async function submitDuelAnswerAction(duelId: string, questionId: string, choice: string) {
   const username = await requireUsername();
-  await submitDuelAnswer(duelId, username, questionId, correct, choice, answeredAtMs);
+  await submitDuelAnswer(duelId, username, questionId, choice);
 }
 
 export async function startDuelRevealAction(duelId: string) {
-  await requireUsername();
-  await startDuelReveal(duelId);
+  const username = await requireUsername();
+  await startDuelReveal(duelId, username);
 }
 
 export async function advanceDuelRevealAction(duelId: string, from: number) {
-  await requireUsername();
-  await advanceDuelReveal(duelId, from);
+  const username = await requireUsername();
+  await advanceDuelReveal(duelId, username, from);
 }
 
 export async function skipDuelRevealBeatsAction(duelId: string, totalBeatMs: number) {
-  await requireUsername();
-  await skipDuelRevealBeats(duelId, totalBeatMs);
+  const username = await requireUsername();
+  await skipDuelRevealBeats(duelId, username, totalBeatMs);
 }
 
 export async function setDuelConfidenceAction(duelId: string, questionId: string, confidence: Confidence) {
@@ -75,6 +71,6 @@ export async function setDuelConfidenceAction(duelId: string, questionId: string
 }
 
 export async function abandonDuelAction(duelId: string) {
-  await requireUsername();
-  await abandonDuel(duelId);
+  const username = await requireUsername();
+  await abandonDuel(duelId, username);
 }

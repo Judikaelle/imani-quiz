@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
 
 /**
@@ -15,6 +15,7 @@ export function Stinger({
   joker,
   playFx,
   onTear,
+  autoTearMs,
 }: {
   title: string;
   subtitle: string;
@@ -22,6 +23,8 @@ export function Stinger({
   joker: boolean;
   playFx: (name: DuelSound, gain?: number) => void;
   onTear: () => void;
+  /** Décolle la carte tout seul après ce délai. Le reveal l'omet — là, c'est le joueur qui donne le rythme. */
+  autoTearMs?: number;
 }) {
   const [torn, setTorn] = useState(false);
 
@@ -34,12 +37,20 @@ export function Stinger({
   // Le retrait attend la fin de la déchirure : l'enlever du DOM au clic
   // ferait disparaître l'animation avant qu'on la voie. Le son, lui, part
   // aussitôt — c'est le geste qu'il accompagne, pas sa conséquence.
-  const tear = () => {
+  const tear = useCallback(() => {
     if (torn) return;
     setTorn(true);
     playFx("tear");
     window.setTimeout(onTear, 600);
-  };
+  }, [torn, playFx, onTear]);
+
+  // Un carton qui sert de transition ne doit pas attendre un clic : il se
+  // décolle seul, et cliquer avant ne fait que l'accélérer.
+  useEffect(() => {
+    if (!autoTearMs) return;
+    const id = window.setTimeout(tear, autoTearMs);
+    return () => window.clearTimeout(id);
+  }, [autoTearMs, tear]);
 
   const card = (
     <div

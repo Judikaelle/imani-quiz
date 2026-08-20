@@ -4,7 +4,7 @@ import { duelAnswer, duelMatch, duelSession } from "@/lib/db/schema";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { DUEL_BOT_USERNAME } from "@/lib/duel/bot";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
-import { roundsToWin } from "@/lib/duel/match-format";
+import { type MatchThemeMode, RANDOM_THEME, roundsToWin } from "@/lib/duel/match-format";
 import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
 import { DUEL_TIMER_SECONDS, uniqueCode } from "@/lib/duel/queries";
 import { questionTimerSeconds, scoreDuel } from "@/lib/duel/scoring";
@@ -74,19 +74,54 @@ async function createRoundSession(db: DrizzleDb, match: MatchRow, round: number,
     .get();
 }
 
-/**
- * One random theme per round, never surfaced to whoever is creating the
- * match — the whole point is that nobody knows what's coming. Recycles the
- * shuffled pool if there are more rounds than available themes rather than
- * repeating the same one back-to-back where avoidable.
- */
-async function pickRandomThemes(maxRounds: number): Promise<(string | null)[]> {
+/** The pool a "random" theme is drawn from — general-knowledge subjects only. */
+async function randomThemeSlugs(): Promise<string[]> {
   const allThemes = await listQuizThemes();
-  const slugs = allThemes.filter((t) => t.slug.startsWith("cg-")).map((t) => t.slug);
+  return allThemes.filter((t) => t.slug.startsWith("cg-")).map((t) => t.slug);
+}
+
+/**
+ * One random theme per round. Recycles the shuffled pool if there are more
+ * rounds than available themes rather than repeating the same one
+ * back-to-back where avoidable.
+ */
+function spreadRandomly(slugs: string[], maxRounds: number): (string | null)[] {
   if (slugs.length === 0) return Array.from({ length: maxRounds }, () => null);
   const themes: string[] = [];
   while (themes.length < maxRounds) themes.push(...shuffled(slugs));
   return themes.slice(0, maxRounds);
+}
+
+/**
+ * Turns the creator's intent into one concrete theme per round, once, at
+ * creation time.
+ *
+ * Everything downstream reads match.themes and never learns which mode
+ * produced it — and because scoreMatchRounds withholds the theme of any
+ * round that hasn't started, a hand-picked programme stays as hidden from
+ * the opponent as a drawn one.
+ */
+async function resolveThemes(
+  maxRounds: number,
+  themeMode: MatchThemeMode,
+  chosen: string[] | undefined,
+): Promise<(string | null)[]> {
+  const slugs = await randomThemeSlugs();
+  const drawOne = () => (slugs.length ? slugs[Math.floor(Math.random() * slugs.length)] : null);
+
+  if (themeMode === "random-single") {
+    const single = drawOne();
+    return Array.from({ length: maxRounds }, () => single);
+  }
+  if (themeMode === "manual") {
+    // A round left on "Aléatoire" is drawn independently, so a programme can
+    // mix decided and mystery rounds.
+    return Array.from({ length: maxRounds }, (_, i) => {
+      const pick = chosen?.[i];
+      return !pick || pick === RANDOM_THEME ? drawOne() : pick;
+    });
+  }
+  return spreadRandomly(slugs, maxRounds);
 }
 
 export interface CreateDuelMatchOptions {
@@ -98,13 +133,26 @@ export interface CreateDuelMatchOptions {
   timerSeconds?: number;
   /** Match d'entraînement : l'adversaire est le bot sur toutes les manches. */
   againstBot?: boolean;
+  /** Comment les thèmes sont décidés — défaut : un tirage différent par manche. */
+  themeMode?: MatchThemeMode;
+  /** Mode manuel seulement : un slug par manche, ou RANDOM_THEME pour laisser le hasard décider de celle-là. */
+  themes?: string[];
 }
 
 export async function createDuelMatch(hostUsername: string, options: CreateDuelMatchOptions) {
   const isDemo = isDemoUsername(hostUsername);
-  const { maxRounds, roundQuestions, timerSeconds = DUEL_TIMER_SECONDS, againstBot = false } = options;
+  const {
+    maxRounds,
+    roundQuestions,
+    timerSeconds = DUEL_TIMER_SECONDS,
+    againstBot = false,
+    themeMode = "random-per-round",
+  } = options;
   const mode = isDemo ? "qcm" : (options.mode ?? "qcm");
-  const themes = isDemo ? Array.from({ length: maxRounds }, () => null) : await pickRandomThemes(maxRounds);
+  // Les comptes de démo jouent sur le pool local, qui n'a pas de thèmes.
+  const themes = isDemo
+    ? Array.from({ length: maxRounds }, () => null)
+    : await resolveThemes(maxRounds, themeMode, options.themes);
   const db = getDb();
   const code = await uniqueMatchCode(db);
   const guestUsername = againstBot ? DUEL_BOT_USERNAME : null;
@@ -262,7 +310,7 @@ export interface DuelMatchState {
   guestWins: number;
   matchWinner: "host" | "guest" | "draw" | null;
   rounds: DuelMatchRoundInfo[];
-  /** 1-based round currently being played or about to be — clamped to maxRounds once the match is decided. */
+  /** 1-based round to display: the one being played, or — once the match is over — the last one that exists. */
   activeRound: number;
 }
 
@@ -325,6 +373,14 @@ export async function getDuelMatchState(matchId: string): Promise<DuelMatchState
       .run();
   }
 
+  // The last round that actually has a duel_session, which is the only one
+  // the room can render. Using playedRounds + 1 here left a decided match
+  // pointing at a round that was never created — the referee above stops
+  // creating rounds the moment someone clinches — and the room sat on
+  // "Préparation de la manche…" for ever, with the result unreachable. An
+  // abandoned match hit the same wall.
+  const createdRounds = rounds.filter((r) => r.sessionId !== null).length;
+
   return {
     id: match.id,
     code: match.code,
@@ -339,12 +395,18 @@ export async function getDuelMatchState(matchId: string): Promise<DuelMatchState
     guestWins,
     matchWinner,
     rounds,
-    activeRound: Math.min(playedRounds + 1, maxRounds),
+    activeRound: Math.max(1, createdRounds),
   };
 }
 
-export async function abandonDuelMatch(matchId: string) {
+export async function abandonDuelMatch(matchId: string, username: string) {
   const db = getDb();
+  // Same reasoning as duelForParticipant in lib/duel/queries.ts: a match id
+  // is not a secret, so being signed in can't be what authorises ending
+  // someone else's Best of X.
+  const match = await db.select().from(duelMatch).where(eq(duelMatch.id, matchId)).get();
+  if (!match) return;
+  if (match.hostUsername !== username && match.guestUsername !== username) return;
   await db.update(duelMatch).set({ status: "abandoned" as const }).where(eq(duelMatch.id, matchId)).run();
   const active = await db
     .select({ id: duelSession.id })
