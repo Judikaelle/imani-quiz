@@ -95,6 +95,20 @@ describe("l'arbitre du match", () => {
     assert.notEqual(state.rounds[state.activeRound - 1].sessionId, null);
   });
 
+  it("laisse la manche terminée entièrement consultable pendant que la suivante se prépare", async () => {
+    // Le contrat dont dépend la salle : elle reste sur la manche qu'on vient
+    // de finir pour en jouer le reveal, pendant que l'arbitre prépare la
+    // suivante en fond. Les deux manches doivent donc coexister dans l'état.
+    const id = await startedMatch();
+    await finishRound(id, 1, "host");
+    const state = (await getDuelMatchState(id))!;
+
+    assert.equal(state.rounds[0].status, "finished");
+    assert.notEqual(state.rounds[0].sessionId, null);
+    assert.equal(state.rounds[0].winner, "host");
+    assert.notEqual(state.rounds[1].sessionId, null, "la manche suivante est prête sans effacer la précédente");
+  });
+
   it("désigne la manche en cours tant que le match n'est pas joué", async () => {
     const id = await startedMatch(5);
     assert.equal((await getDuelMatchState(id))!.activeRound, 1);
