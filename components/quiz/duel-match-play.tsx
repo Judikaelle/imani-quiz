@@ -62,6 +62,30 @@ function MatchTracker({
   );
 }
 
+/**
+ * Spells out the round's outcome and the match score right where a player
+ * is already looking after a round — the running score already lives in
+ * MatchTracker above, but that bar is easy to miss while the results
+ * screen's own "Victoire"/"Défaite" title (about this round's points, not
+ * the match) is drawing the eye instead. Only rendered once the round is
+ * actually decided server-side, which — since a round finishes the moment
+ * both players are done, independent of anyone watching its reveal — is
+ * already true by the time this screen is reachable.
+ */
+function RoundBadge({ outcome, myWins, theirWins }: { outcome: "win" | "loss" | "draw"; myWins: number; theirWins: number }) {
+  const tone = outcome === "win" ? "var(--candy-win)" : outcome === "loss" ? "var(--candy-lose)" : "var(--candy-gold)";
+  const label = outcome === "win" ? "🏆 Manche gagnée" : outcome === "loss" ? "😔 Manche perdue" : "🤝 Manche nulle";
+  return (
+    <span
+      className="candy-panel inline-flex items-center gap-2 px-4 py-2 text-sm font-black"
+      style={{ borderColor: tone, color: tone }}
+    >
+      {label}
+      <span className="text-muted-foreground">· Score du match {myWins}–{theirWins}</span>
+    </span>
+  );
+}
+
 export function DuelMatchPlay({
   matchId,
   username,
@@ -133,6 +157,12 @@ export function DuelMatchPlay({
     );
   }
 
+  const roundOutcome =
+    round.winner === null ? null : round.winner === "draw" ? "draw" : round.winner === (isHost ? "host" : "guest") ? "win" : "loss";
+  const badge = roundOutcome && (
+    <RoundBadge outcome={roundOutcome} myWins={isHost ? state.hostWins : state.guestWins} theirWins={isHost ? state.guestWins : state.hostWins} />
+  );
+
   const nextRoundInfo = state.rounds.find((r) => r.round === round.round + 1);
   const footer =
     state.matchWinner !== null && !nextRoundInfo?.sessionId ? (
@@ -164,6 +194,7 @@ export function DuelMatchPlay({
         key={round.sessionId}
         duelId={round.sessionId}
         username={username}
+        resultsBadge={badge}
         resultsFooter={footer}
         abandonAction={() => abandonDuelMatchAction(matchId)}
       />
