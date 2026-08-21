@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Modak } from "next/font/google";
 import { GamepadNavigator } from "@/components/gamepad/gamepad-navigator";
+import { FullscreenButton } from "@/components/ui/fullscreen-button";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="fr" className={`dark ${geistSans.variable} ${geistMono.variable} ${modak.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <GamepadNavigator />
+        <FullscreenButton />
         {children}
       </body>
     </html>

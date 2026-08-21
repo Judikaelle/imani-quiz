@@ -2,7 +2,6 @@ import { ViewTransition } from "react";
 import Link from "next/link";
 import { DuelMatchCreatePanel, DuelMatchJoinPanel } from "@/components/quiz/duel-match-create-join";
 import { HistoryTrend } from "@/components/quiz/history-trend";
-import { ScreenTabs } from "@/components/quiz/screen-tabs";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { getSessionUsername } from "@/lib/auth/session";
 import { listDuelMatchHistory } from "@/lib/duel/match";
@@ -26,50 +25,52 @@ export default async function DuelMatchConfigPage() {
 
   return (
     <ViewTransition {...navTransition}>
-      <div className="relative z-10 mx-auto flex h-dvh max-w-md flex-col px-6 py-6">
-        <Link href="/" transitionTypes={[NAV_BACK]} className="mb-4 inline-block text-xs text-muted-foreground hover:text-foreground">
-          ← Menu
-        </Link>
-        <h1 className="candy-title mb-2 text-5xl sm:text-6xl" style={{ color: "var(--candy-magic)" }}>
-          Playoffs
-        </h1>
-        <p className="mb-6 text-sm text-muted-foreground">Plusieurs manches, un thème par manche — tiré au sort ou choisi par tes soins.</p>
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-10 py-10">
+        <div className="mb-8 flex flex-wrap items-baseline gap-x-6 gap-y-2">
+          <Link href="/" transitionTypes={[NAV_BACK]} className="text-xs text-muted-foreground hover:text-foreground">
+            ← Menu
+          </Link>
+          <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-magic)" }}>
+            Playoffs
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Plusieurs manches, un thème par manche — tiré au sort ou choisi par tes soins.
+          </p>
+        </div>
 
-        <ScreenTabs
-          accent="var(--candy-magic)"
-          tabs={[
-            { id: "create", label: "Créer", content: <DuelMatchCreatePanel themes={themes} /> },
-            { id: "join", label: "Rejoindre", content: <DuelMatchJoinPanel /> },
-            {
-              id: "history",
-              label: "Historique",
-              content:
-                matchHistory.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">Pas encore de Playoffs terminés.</p>
-                ) : (
-                  <div className="candy-panel p-5">
-                    <h2 className="mb-3 font-black">Historique</h2>
-                    <HistoryTrend results={[...results].reverse()} className="mb-4" />
-                    <ul className="divide-y divide-border">
-                      {matchHistory.map((m) => (
-                        <li key={m.id} className="py-2">
-                          <Link href={`/duel/match/${m.id}`} transitionTypes={[NAV_FORWARD]} className="flex items-center justify-between text-sm hover:opacity-70">
-                            <span>
-                              {m.opponent ?? "Adversaire inconnu"}{" "}
-                              <span className="text-xs text-muted-foreground">{playoffLabel(m.maxRounds)}</span>
-                            </span>
-                            <span className="text-muted-foreground">
-                              {m.myWins}–{m.opponentWins} · {new Date(m.createdAt).toLocaleDateString("fr-FR")}
-                            </span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ),
-            },
-          ]}
-        />
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
+          <DuelMatchCreatePanel themes={themes} />
+
+          <div className="flex flex-col gap-6">
+            <DuelMatchJoinPanel />
+
+            <div className="candy-panel p-5">
+              <h2 className="mb-3 font-black">Historique</h2>
+              {matchHistory.length === 0 ? (
+                <p className="text-sm text-muted-foreground">Pas encore de Playoffs terminés.</p>
+              ) : (
+                <>
+                  <HistoryTrend results={[...results].reverse()} className="mb-4" />
+                  <ul className="divide-y divide-border">
+                    {matchHistory.map((m) => (
+                      <li key={m.id} className="py-2">
+                        <Link href={`/duel/match/${m.id}`} transitionTypes={[NAV_FORWARD]} className="flex items-center justify-between text-sm hover:opacity-70">
+                          <span>
+                            {m.opponent ?? "Adversaire inconnu"}{" "}
+                            <span className="text-xs text-muted-foreground">{playoffLabel(m.maxRounds)}</span>
+                          </span>
+                          <span className="text-muted-foreground">
+                            {m.myWins}–{m.opponentWins} · {new Date(m.createdAt).toLocaleDateString("fr-FR")}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
       </div>
     </ViewTransition>
   );
