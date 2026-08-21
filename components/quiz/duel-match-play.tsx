@@ -321,6 +321,7 @@ export function DuelMatchPlay({
           key={round.sessionId}
           duelId={round.sessionId}
           username={username}
+          lobbyCode={state.code}
           resultsBadge={badge}
           resultsFooter={footer}
           abandonAction={() => abandonDuelMatchAction(matchId)}

@@ -161,6 +161,33 @@ describe("l'arbitre du match", () => {
   });
 });
 
+describe("rejoindre un Playoffs", () => {
+  it("s'ouvre avec le code du match, et installe l'invité sur la manche 1", async () => {
+    // Le code à partager est celui de duel_match. La salle affichait celui de
+    // la manche, que cette recherche ne trouve pas.
+    const { id, code } = await createDuelMatch(HOST, { maxRounds: 3, roundQuestions: 3 });
+    assert.deepEqual(await joinDuelMatch(code, GUEST), { id });
+
+    const match = (await db.select().from(duelMatch).where(eq(duelMatch.id, id)).get())!;
+    assert.equal(match.guestUsername, GUEST);
+    const manche = (await db
+      .select()
+      .from(duelSession)
+      .where(and(eq(duelSession.matchId, id), eq(duelSession.matchRound, 1)))
+      .get())!;
+    assert.equal(manche.guestUsername, GUEST, "la manche déjà créée doit recevoir l'invité");
+  });
+
+  it("tolère un code saisi en minuscules ou entouré d'espaces", async () => {
+    const { id, code } = await createDuelMatch(HOST, { maxRounds: 3, roundQuestions: 3 });
+    assert.deepEqual(await joinDuelMatch("  " + code.toLowerCase() + " ", GUEST), { id });
+  });
+
+  it("refuse un code inconnu", async () => {
+    assert.deepEqual(await joinDuelMatch("ZZZZZ", GUEST), { error: "not_found" });
+  });
+});
+
 describe("le tirage des thèmes", () => {
   const themesOf = async (id: string) =>
     (await db.select().from(duelMatch).where(eq(duelMatch.id, id)).get())!.themes;
@@ -222,5 +249,23 @@ describe("abandonDuelMatch", () => {
     assert.equal((await db.select().from(duelMatch).where(eq(duelMatch.id, id)).get())!.status, "abandoned");
     const sessions = await db.select().from(duelSession).where(eq(duelSession.matchId, id)).all();
     assert.ok(sessions.every((s) => s.status === "abandoned"));
+  });
+});
+
+describe("le tirage aléatoire respecte le mode du match", () => {
+  it("ne tire jamais un thème dépourvu de questions dans ce mode", async () => {
+    // cg-solo-libre ne porte que du texte libre : un match en QCM ne doit
+    // jamais le tirer, sans quoi la manche n'a plus rien à piocher — et pour
+    // une manche créée par l'arbitre, l'exception gèlerait la salle.
+    await seedThemes(db, [{ slug: "cg-solo-libre", name: "Libre pur", questions: 12, mode: "libre" }]);
+    for (let essai = 0; essai < 12; essai++) {
+      const { id } = await createDuelMatch(HOST, { maxRounds: 5, roundQuestions: 3, mode: "qcm" });
+      const match = (await db.select().from(duelMatch).where(eq(duelMatch.id, id)).get())!;
+      assert.equal(
+        match.themes.includes("cg-solo-libre"),
+        false,
+        `thème sans question QCM tiré : ${JSON.stringify(match.themes)}`,
+      );
+    }
   });
 });

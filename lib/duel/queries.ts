@@ -100,10 +100,15 @@ export type JoinDuelResult = { id: string } | { error: "not_found" | "full" };
 
 export async function joinDuel(code: string, guestUsername: string): Promise<JoinDuelResult> {
   const db = getDuelDb();
+  // matchId IS NULL : une manche de Playoffs porte elle aussi un code de
+  // session, et sans ce filtre le taper ici sortait le joueur de son match
+  // pour l'amener sur /duel/[id], la manche détachée du reste. Il n'existe
+  // pas de *duel* portant ce code — d'où not_found plutôt qu'une erreur
+  // dédiée. Le code à partager pour un Playoffs est celui du match.
   const session = await db
     .select()
     .from(duelSession)
-    .where(eq(duelSession.code, code.trim().toUpperCase()))
+    .where(and(eq(duelSession.code, code.trim().toUpperCase()), isNull(duelSession.matchId)))
     .get();
   if (!session) return { error: "not_found" };
   if (session.guestUsername && session.guestUsername !== guestUsername) return { error: "full" };
@@ -138,6 +143,10 @@ export async function joinLatestDuel(guestUsername: string): Promise<JoinDuelRes
     .where(
       and(
         eq(duelSession.status, "waiting"),
+        // Même raison que dans joinDuel : la manche 1 d'un Playoffs attend
+        // elle aussi un invité, et serait sinon le « dernier duel en
+        // attente » que ce raccourci propose.
+        isNull(duelSession.matchId),
         demo ? like(duelSession.hostUsername, pattern) : notLike(duelSession.hostUsername, pattern),
         or(
           and(isNull(duelSession.guestUsername), ne(duelSession.hostUsername, guestUsername)),

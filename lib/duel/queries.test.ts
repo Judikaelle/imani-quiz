@@ -4,12 +4,14 @@ import { and, eq } from "drizzle-orm";
 import type { DrizzleDb } from "@/lib/db/client";
 import { duelAnswer, duelSession } from "@/lib/db/schema";
 import { seedThemes, useTestDb } from "@/lib/test-support/db";
+import { createDuelMatch } from "./match";
 import {
   abandonDuel,
   advanceDuelReveal,
   createDuel,
   getDuelState,
   joinDuel,
+  joinLatestDuel,
   setDuelConfidence,
   setDuelReady,
   skipDuelRevealBeats,
@@ -243,5 +245,40 @@ describe("gardes de participation — un duel n'est pas ouvert à tous les conne
     await skipDuelRevealBeats(id, INTRUS, 10_000);
     const after = (await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!.revealStartedAt;
     assert.deepEqual(after, before);
+  });
+});
+
+describe("un code de Playoffs et un code de duel ne sont pas interchangeables", () => {
+  /** La manche 1 d'un Playoffs tout neuf, encore sans invité. */
+  async function premiereManche() {
+    // Thème imposé : un tirage aléatoire pouvait tomber sur cg-libre, qui n'a
+    // aucune question en QCM, et faire échouer la création.
+    const { id } = await createDuelMatch(HOST, {
+      maxRounds: 3,
+      roundQuestions: 3,
+      themeMode: "manual",
+      themes: ["cg-qcm", "cg-qcm", "cg-qcm"],
+    });
+    return (await db
+      .select()
+      .from(duelSession)
+      .where(and(eq(duelSession.matchId, id), eq(duelSession.matchRound, 1)))
+      .get())!;
+  }
+
+  it("refuse d'ouvrir un duel avec le code d'une manche de Playoffs", async () => {
+    // Une manche de Playoffs est une duel_session comme une autre et porte
+    // donc son propre code. Le taper ici sortait le joueur de son match pour
+    // l'amener sur la manche, détachée du reste.
+    const manche = await premiereManche();
+    assert.deepEqual(await joinDuel(manche.code, GUEST), { error: "not_found" });
+  });
+
+  it("ne propose pas une manche de Playoffs comme « dernier duel en attente »", async () => {
+    const manche = await premiereManche();
+    const rejoint = await joinLatestDuel(GUEST);
+    if (!("error" in rejoint)) {
+      assert.notEqual(rejoint.id, manche.id, "le raccourci sans code a happé une manche de Playoffs");
+    }
   });
 });
