@@ -24,6 +24,9 @@ yarn-error.log*
 # base sqlite locale (voir drizzle.config.ts)
 /data
 
+# captures d'écran de vérification
+/shots
+
 # env files
 .env*
 !.env.example

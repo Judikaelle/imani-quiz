@@ -1,7 +1,25 @@
 import { ViewTransition } from "react";
 import Link from "next/link";
 import { getSessionUsername } from "@/lib/auth/session";
+import { playerName } from "@/lib/duel/display";
 import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
+
+/**
+ * Le menu principal, en grammaire de jeu PC : une liste verticale à gauche,
+ * une illustration à droite.
+ *
+ * La version précédente était une colonne centrée en max-w-md — correcte sur
+ * téléphone, mais sur un écran large elle laissait deux tiers de vide de part
+ * et d'autre de deux tuiles. Le 16:9 sert ici à ce qu'il sert dans un menu de
+ * jeu : donner du poids au titre et rendre les entrées lisibles d'un coup
+ * d'œil, sans rien mettre sous la ligne de flottaison.
+ */
+const ENTRIES = [
+  { href: "/duel", icon: "⚔️", label: "Duel", aside: "une manche", background: "var(--candy-p1)", border: "var(--candy-p1-deep)" },
+  { href: "/duel/match", icon: "🏆", label: "Playoffs", aside: "BO3 · BO5 · BO7", background: "var(--candy-magic)", border: "var(--candy-p1-deep)" },
+  { href: "/options", icon: "⚙️", label: "Options", aside: "plein écran · son · manette", background: "var(--card)", border: "var(--border)" },
+  { href: "/duel/stats", icon: "📊", label: "Statistiques", aside: "duels joués", background: "var(--card)", border: "var(--border)" },
+];
 
 export default async function MainMenuPage() {
   const username = await getSessionUsername();
@@ -9,44 +27,63 @@ export default async function MainMenuPage() {
 
   return (
     <ViewTransition {...navTransition}>
-      <div className="relative z-10 mx-auto flex min-h-[calc(100dvh-5rem)] max-w-md flex-col items-center justify-center gap-10 px-6 py-10 text-center">
-        <div className="duel-drop">
-          <p className="mb-2 text-[0.7rem] font-black uppercase tracking-[0.3em] text-muted-foreground">
-            Bienvenue
-          </p>
-          <h1 className="candy-title duel-boing text-6xl sm:text-7xl" style={{ color: "var(--candy-gold)" }}>
-            Tricky Quiz
-          </h1>
+      <div className="relative z-10 mx-auto grid min-h-[calc(100dvh-5rem)] w-full max-w-6xl items-center gap-12 px-10 py-10 lg:grid-cols-[minmax(0,26rem)_1fr]">
+        <div className="flex flex-col gap-10">
+          <div className="duel-drop">
+            <p className="mb-2 text-[0.7rem] font-black uppercase tracking-[0.3em] text-muted-foreground">
+              Bienvenue, {playerName(username)}
+            </p>
+            <h1 className="candy-title duel-boing text-6xl leading-[0.9] sm:text-7xl" style={{ color: "var(--candy-gold)" }}>
+              Tricky Quiz
+            </h1>
+          </div>
+
+          <nav className="flex flex-col gap-3.5">
+            {ENTRIES.map((entry, i) => (
+              <Link
+                key={entry.href}
+                href={entry.href}
+                transitionTypes={[NAV_FORWARD]}
+                className="duel-boing candy-btn flex items-center gap-4 px-7 py-5 text-xl"
+                style={{
+                  background: entry.background,
+                  borderColor: entry.border,
+                  color: i < 2 ? "#fff" : "var(--foreground)",
+                  animationDelay: `${120 + i * 90}ms`,
+                }}
+              >
+                <span className="text-2xl leading-none">{entry.icon}</span>
+                <span className="font-black">{entry.label}</span>
+                <span className="ml-auto text-[0.7rem] font-bold opacity-70">{entry.aside}</span>
+              </Link>
+            ))}
+          </nav>
         </div>
 
-        <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2">
-          <Link
-            href="/duel"
-            transitionTypes={[NAV_FORWARD]}
-            className="duel-boing candy-btn flex flex-col items-center gap-2 px-6 py-10 text-white"
-            style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)", animationDelay: "120ms" }}
-          >
-            <span className="text-5xl">⚔️</span>
-            <span className="text-2xl font-black">Duel</span>
-          </Link>
-          <Link
-            href="/duel/match"
-            transitionTypes={[NAV_FORWARD]}
-            className="duel-boing candy-btn flex flex-col items-center gap-2 px-6 py-10 text-white"
-            style={{ background: "var(--candy-magic)", borderColor: "var(--candy-p1-deep)", animationDelay: "220ms" }}
-          >
-            <span className="text-5xl">🏆</span>
-            <span className="text-2xl font-black">Playoffs</span>
-          </Link>
+        {/* Un paquet de cartes plutôt qu'une illustration : le jeu n'en a pas,
+            et trois rectangles décalés dans la palette existante tiennent la
+            moitié droite sans rien inventer de neuf. */}
+        <div className="hidden items-center justify-center lg:flex" aria-hidden="true">
+          <div className="relative h-[26rem] w-[19rem] rotate-6">
+            <div className="candy-card absolute inset-0 -rotate-[9deg]" style={{ background: "color-mix(in srgb, var(--candy-magic) 12%, var(--card))" }} />
+            <div className="candy-card absolute inset-0 -rotate-[4deg]" style={{ background: "color-mix(in srgb, var(--candy-magic) 20%, var(--card))" }} />
+            <div
+              className="candy-card absolute inset-0 flex flex-col items-center justify-center gap-5"
+              style={{ background: "color-mix(in srgb, var(--candy-magic) 28%, var(--card))" }}
+            >
+              <span className="candy-joker text-[7rem] leading-none">🃏</span>
+              <span className="candy-title text-4xl" style={{ color: "var(--candy-p2)" }}>
+                Duel
+              </span>
+            </div>
+          </div>
         </div>
 
-        <Link
-          href="/duel/stats"
-          transitionTypes={[NAV_FORWARD]}
-          className="text-xs text-muted-foreground underline hover:text-foreground"
-        >
-          📊 Statistiques
-        </Link>
+        <p className="col-span-full flex flex-wrap justify-center gap-x-6 gap-y-2 text-[0.7rem] font-bold text-muted-foreground lg:justify-start">
+          <span>🎮 Manette prise en charge</span>
+          <span>Entrée — valider</span>
+          <span>Échap — retour</span>
+        </p>
       </div>
     </ViewTransition>
   );
