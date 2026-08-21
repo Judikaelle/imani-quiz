@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { abandonDuelMatchAction } from "@/app/duel/match/actions";
 import { DuelPlay } from "@/components/quiz/duel-play";
 import { DuelMatchSummary } from "@/components/quiz/duel-match-summary";
@@ -137,7 +137,7 @@ function RoundIntro({
   onDone: () => void;
 }) {
   return (
-    <div className="relative z-10 grid min-h-[60vh] place-items-center px-6">
+    <div className="relative z-10 grid min-h-[60vh] place-items-center px-6 pb-16">
       <Stinger
         title={`Manche ${round}`}
         subtitle={themeLabel}
@@ -147,6 +147,9 @@ function RoundIntro({
         onTear={onDone}
         autoTearMs={2600}
       />
+      <p className="absolute bottom-6 text-xs font-bold text-muted-foreground">
+        Clique la carte pour enchaîner — sinon elle part toute seule.
+      </p>
     </div>
   );
 }
@@ -177,6 +180,8 @@ export function DuelMatchPlay({
   // Non nul le temps du carton de transition, juste après avoir demandé la
   // manche suivante.
   const [introRound, setIntroRound] = useState<number | null>(null);
+  /** N'autorise le carton d'ouverture qu'au tout premier état reçu. */
+  const openedRef = useRef(false);
   const playFx = useDuelSounds(true, 0.75);
 
   /**
@@ -197,6 +202,16 @@ export function DuelMatchPlay({
   const applyState = useCallback((data: DuelMatchState) => {
     setState(data);
     setViewRound((prev) => prev ?? data.activeRound);
+
+    // La manche 1 n'avait pas de carton : il n'était posé qu'en cliquant
+    // « Manche suivante », si bien que son thème n'était annoncé nulle part —
+    // seulement rappelé en petit dans le bandeau, alors que les manches
+    // suivantes l'annoncent en grand. On ouvre donc sur le même carton, à
+    // condition que la manche n'ait pas encore commencé : arriver en cours de
+    // partie, ou recharger, ne doit pas rejouer une annonce déjà passée.
+    if (openedRef.current) return;
+    openedRef.current = true;
+    if (data.rounds[data.activeRound - 1]?.status === "waiting") setIntroRound(data.activeRound);
   }, []);
 
   const poll = useCallback(async () => {

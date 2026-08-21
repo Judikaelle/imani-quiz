@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
 
 /**
@@ -46,11 +46,23 @@ export function Stinger({
 
   // Un carton qui sert de transition ne doit pas attendre un clic : il se
   // décolle seul, et cliquer avant ne fait que l'accélérer.
+  //
+  // Le minuteur est armé une fois pour toutes, et appelle `tear` à travers
+  // une référence. Le faire dépendre de `tear` semblait plus honnête et ne
+  // marchait pas : `onTear` arrive de la salle de match sous forme de flèche
+  // recréée à chaque rendu, or celle-ci sonde le serveur chaque seconde. Le
+  // minuteur était donc désarmé et réarmé toutes les secondes sans jamais
+  // atteindre son terme, et la carte restait à l'écran — le joueur se
+  // croyait bloqué au début de la manche suivante.
+  const tearRef = useRef(tear);
+  useEffect(() => {
+    tearRef.current = tear;
+  }, [tear]);
   useEffect(() => {
     if (!autoTearMs) return;
-    const id = window.setTimeout(tear, autoTearMs);
+    const id = window.setTimeout(() => tearRef.current(), autoTearMs);
     return () => window.clearTimeout(id);
-  }, [autoTearMs, tear]);
+  }, [autoTearMs]);
 
   const card = (
     <div
