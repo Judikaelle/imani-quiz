@@ -48,9 +48,11 @@ export interface SeededTheme {
  * été tiré.
  */
 export async function seedThemes(db: DrizzleDb, themes: SeededTheme[]): Promise<void> {
-  for (const [i, theme] of themes.entries()) {
-    const typeId = `type-${i}`;
-    const docId = `doc-${i}`;
+  for (const theme of themes) {
+    // Identifiants dérivés du slug, pas de l'index : un fichier de test qui
+    // sème en deux fois entrerait sinon en collision de clé primaire.
+    const typeId = `type-${theme.slug}`;
+    const docId = `doc-${theme.slug}`;
     await db.insert(entityType).values({ id: typeId, slug: theme.slug, name: theme.name }).run();
     await db
       .insert(document)

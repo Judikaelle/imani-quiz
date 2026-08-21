@@ -6,9 +6,10 @@ import { DUEL_BOT_USERNAME } from "@/lib/duel/bot";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
 import { type MatchThemeMode, RANDOM_THEME, roundsToWin } from "@/lib/duel/match-format";
 import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
+import { collectQuestionsWithTypes } from "@/lib/quiz/queries";
 import { DUEL_TIMER_SECONDS, uniqueCode } from "@/lib/duel/queries";
 import { questionTimerSeconds, scoreDuel } from "@/lib/duel/scoring";
-import { listQuizThemes, shuffled } from "@/lib/quiz/queries";
+import { shuffled } from "@/lib/quiz/queries";
 
 // A Best of X match is not a game engine of its own — it's a sequence of
 // ordinary duel_session rounds (see the matchId/matchRound columns), linked
@@ -74,10 +75,28 @@ async function createRoundSession(db: DrizzleDb, match: MatchRow, round: number,
     .get();
 }
 
-/** The pool a "random" theme is drawn from — general-knowledge subjects only. */
-async function randomThemeSlugs(): Promise<string[]> {
-  const allThemes = await listQuizThemes();
-  return allThemes.filter((t) => t.slug.startsWith("cg-")).map((t) => t.slug);
+/**
+ * Les thèmes parmi lesquels un tirage « aléatoire » pioche : culture générale
+ * seulement, et seulement ceux qui portent au moins une question dans le mode
+ * du match.
+ *
+ * Ce second filtre n'est pas une précaution de confort. Le tirage se faisait
+ * sur listQuizThemes(), qui compte les questions tous modes confondus : un
+ * thème riche en texte libre mais vide en QCM pouvait sortir, et
+ * createRoundSession n'avait alors plus rien à tirer. Pour la manche 1 c'est
+ * une erreur à la création, que le formulaire sait montrer ; pour les
+ * suivantes, la manche est créée par l'arbitre à l'intérieur de
+ * getDuelMatchState, donc l'exception serait remontée dans la route que la
+ * salle interroge chaque seconde — le match aurait gelé sans rien dire.
+ */
+async function randomThemeSlugs(mode: "qcm" | "libre"): Promise<string[]> {
+  const questions = await collectQuestionsWithTypes(getDb());
+  const slugs = new Set<string>();
+  for (const question of questions) {
+    if (question.mode !== mode) continue;
+    for (const type of question.types) if (type.startsWith("cg-")) slugs.add(type);
+  }
+  return [...slugs];
 }
 
 /**
@@ -105,8 +124,9 @@ async function resolveThemes(
   maxRounds: number,
   themeMode: MatchThemeMode,
   chosen: string[] | undefined,
+  mode: "qcm" | "libre",
 ): Promise<(string | null)[]> {
-  const slugs = await randomThemeSlugs();
+  const slugs = await randomThemeSlugs(mode);
   const drawOne = () => (slugs.length ? slugs[Math.floor(Math.random() * slugs.length)] : null);
 
   if (themeMode === "random-single") {
@@ -152,7 +172,7 @@ export async function createDuelMatch(hostUsername: string, options: CreateDuelM
   // Les comptes de démo jouent sur le pool local, qui n'a pas de thèmes.
   const themes = isDemo
     ? Array.from({ length: maxRounds }, () => null)
-    : await resolveThemes(maxRounds, themeMode, options.themes);
+    : await resolveThemes(maxRounds, themeMode, options.themes, mode);
   const db = getDb();
   const code = await uniqueMatchCode(db);
   const guestUsername = againstBot ? DUEL_BOT_USERNAME : null;
