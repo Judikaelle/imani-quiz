@@ -2,7 +2,6 @@ import { ViewTransition } from "react";
 import Link from "next/link";
 import { DuelCreatePanel, DuelJoinPanel } from "@/components/quiz/duel-create-join";
 import { HistoryTrend } from "@/components/quiz/history-trend";
-import { ScreenTabs } from "@/components/quiz/screen-tabs";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { getSessionUsername } from "@/lib/auth/session";
 import { listDuelHistory } from "@/lib/duel/history";
@@ -34,51 +33,57 @@ export default async function DuelConfigPage() {
 
   return (
     <ViewTransition {...navTransition}>
-      <div className="relative z-10 mx-auto flex h-dvh max-w-md flex-col px-6 py-6">
-        <Link href="/" transitionTypes={[NAV_BACK]} className="mb-4 inline-block text-xs text-muted-foreground hover:text-foreground">
-          ← Menu
-        </Link>
-        <h1 className="candy-title mb-2 text-5xl sm:text-6xl" style={{ color: "var(--candy-p1)" }}>
-          Duel
-        </h1>
-        <p className="mb-6 text-sm text-muted-foreground">Réponds aux mêmes questions qu&apos;un adversaire, en direct.</p>
+      {/* Les onglets Créer/Rejoindre/Historique ont disparu : sur un écran
+          large les trois tiennent côte à côte, et les faire alterner n'était
+          qu'une contrainte de la colonne étroite qu'on vient de quitter. */}
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-10 py-10">
+        <div className="mb-8 flex flex-wrap items-baseline gap-x-6 gap-y-2">
+          <Link href="/" transitionTypes={[NAV_BACK]} className="text-xs text-muted-foreground hover:text-foreground">
+            ← Menu
+          </Link>
+          <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-p1)" }}>
+            Duel
+          </h1>
+          <p className="text-sm text-muted-foreground">Réponds aux mêmes questions qu&apos;un adversaire, en direct.</p>
+        </div>
 
-        <ScreenTabs
-          tabs={[
-            { id: "create", label: "Créer", content: <DuelCreatePanel themes={duelThemes} /> },
-            { id: "join", label: "Rejoindre", content: <DuelJoinPanel /> },
-            {
-              id: "history",
-              label: "Historique",
-              content:
-                history.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">Aucun duel terminé pour l&apos;instant.</p>
-                ) : (
-                  <div className="candy-panel p-5">
-                    <div className="mb-3 flex items-center justify-between">
-                      <h2 className="font-black">Historique</h2>
-                      <Link href="/duel/stats" transitionTypes={[NAV_FORWARD]} className="text-xs text-muted-foreground hover:text-foreground">
-                        {wins}V · {losses}D{draws > 0 ? ` · ${draws}N` : ""} →
-                      </Link>
-                    </div>
-                    <HistoryTrend results={[...results].reverse()} className="mb-4" />
-                    <ul className="divide-y divide-border">
-                      {history.map((h) => (
-                        <li key={h.id} className="py-2">
-                          <Link href={`/duel/${h.id}`} transitionTypes={[NAV_FORWARD]} className="flex items-center justify-between text-sm hover:opacity-70">
-                            <span>{h.opponent ?? "Adversaire inconnu"}</span>
-                            <span className="text-muted-foreground">
-                              {h.myScore}–{h.opponentScore} · {new Date(h.createdAt).toLocaleDateString("fr-FR")}
-                            </span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ),
-            },
-          ]}
-        />
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
+          <DuelCreatePanel themes={duelThemes} />
+
+          <div className="flex flex-col gap-6">
+            <DuelJoinPanel />
+
+            <div className="candy-panel p-5">
+              <div className="mb-3 flex items-center justify-between">
+                <h2 className="font-black">Historique</h2>
+                {history.length > 0 && (
+                  <Link href="/duel/stats" transitionTypes={[NAV_FORWARD]} className="text-xs text-muted-foreground hover:text-foreground">
+                    {wins}V · {losses}D{draws > 0 ? ` · ${draws}N` : ""} →
+                  </Link>
+                )}
+              </div>
+              {history.length === 0 ? (
+                <p className="text-sm text-muted-foreground">Aucun duel terminé pour l&apos;instant.</p>
+              ) : (
+                <>
+                  <HistoryTrend results={[...results].reverse()} className="mb-4" />
+                  <ul className="divide-y divide-border">
+                    {history.map((h) => (
+                      <li key={h.id} className="py-2">
+                        <Link href={`/duel/${h.id}`} transitionTypes={[NAV_FORWARD]} className="flex items-center justify-between text-sm hover:opacity-70">
+                          <span>{h.opponent ?? "Adversaire inconnu"}</span>
+                          <span className="text-muted-foreground">
+                            {h.myScore}–{h.opponentScore} · {new Date(h.createdAt).toLocaleDateString("fr-FR")}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
       </div>
     </ViewTransition>
   );
