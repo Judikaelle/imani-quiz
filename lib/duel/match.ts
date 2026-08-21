@@ -396,7 +396,15 @@ export async function getDuelMatchState(matchId: string): Promise<DuelMatchState
       matchWinner = "guest";
       status = "finished";
     } else if (playedRounds >= maxRounds) {
-      matchWinner = "draw";
+      // Toutes les manches jouées sans que personne n'atteigne le seuil : le
+      // match revient à qui en a gagné le plus, et n'est nul que si les deux
+      // en ont autant. C'était un « nul » inconditionnel, ce qui ne se voyait
+      // pas tant qu'aucune manche n'était nulle — un format impair désigne
+      // alors toujours un vainqueur avant la fin. Une seule manche à égalité
+      // de points suffit à épuiser les manches sans atteindre le seuil, et un
+      // BO3 gagné 1–0 s'affichait « Match nul », en contradiction avec
+      // l'historique, qui compte déjà les manches gagnées.
+      matchWinner = hostWins > guestWins ? "host" : hostWins < guestWins ? "guest" : "draw";
       status = "finished";
     } else if (match.guestUsername) {
       const nextRound = playedRounds + 1;
