@@ -29,7 +29,7 @@ export function ScoreBoard({
         {label}
       </p>
       <p className="relative inline-block">
-        <span className="candy-title text-5xl tabular-nums sm:text-6xl" style={{ color }}>
+        <span className="text-5xl font-black tabular-nums sm:text-6xl" style={{ color }}>
           {value}
         </span>
         {showGains && gained > 0 && (
