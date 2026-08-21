@@ -145,7 +145,7 @@ function RoundIntro({
         joker={false}
         playFx={playFx}
         onTear={onDone}
-        autoTearMs={2600}
+        autoTearMs={1800}
       />
       <p className="absolute bottom-6 text-xs font-bold text-muted-foreground">
         Clique la carte pour enchaîner — sinon elle part toute seule.
@@ -180,8 +180,8 @@ export function DuelMatchPlay({
   // Non nul le temps du carton de transition, juste après avoir demandé la
   // manche suivante.
   const [introRound, setIntroRound] = useState<number | null>(null);
-  /** N'autorise le carton d'ouverture qu'au tout premier état reçu. */
-  const openedRef = useRef(false);
+  /** Dernier statut vu par manche — sert à repérer la bascule attente → en cours. */
+  const statusRef = useRef<Map<number, string>>(new Map());
   const playFx = useDuelSounds(true, 0.75);
 
   /**
@@ -203,15 +203,20 @@ export function DuelMatchPlay({
     setState(data);
     setViewRound((prev) => prev ?? data.activeRound);
 
-    // La manche 1 n'avait pas de carton : il n'était posé qu'en cliquant
-    // « Manche suivante », si bien que son thème n'était annoncé nulle part —
-    // seulement rappelé en petit dans le bandeau, alors que les manches
-    // suivantes l'annoncent en grand. On ouvre donc sur le même carton, à
-    // condition que la manche n'ait pas encore commencé : arriver en cours de
-    // partie, ou recharger, ne doit pas rejouer une annonce déjà passée.
-    if (openedRef.current) return;
-    openedRef.current = true;
-    if (data.rounds[data.activeRound - 1]?.status === "waiting") setIntroRound(data.activeRound);
+    // Le carton annonce le démarrage d'une manche, pas sa création. Il se
+    // déclenche donc sur la bascule attente → en cours, c'est-à-dire quand
+    // les deux joueurs se sont déclarés prêts — et non à l'ouverture du
+    // salon, où l'adversaire n'est même pas encore arrivé.
+    //
+    // Exiger d'avoir VU l'attente juste avant est ce qui distingue un vrai
+    // démarrage d'une arrivée en cours de partie ou d'un rechargement, où le
+    // premier état reçu est déjà « en cours ».
+    for (const round of data.rounds) {
+      if (!round.status) continue;
+      const before = statusRef.current.get(round.round);
+      statusRef.current.set(round.round, round.status);
+      if (before === "waiting" && round.status === "playing") setIntroRound(round.round);
+    }
   }, []);
 
   const poll = useCallback(async () => {
@@ -300,10 +305,7 @@ export function DuelMatchPlay({
     ) : nextRoundInfo?.sessionId ? (
       <button
         type="button"
-        onClick={() => {
-          setViewRound(round.round + 1);
-          setIntroRound(round.round + 1);
-        }}
+        onClick={() => setViewRound(round.round + 1)}
         className="candy-btn mt-8 px-6 py-3 text-base text-white"
         style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" }}
       >

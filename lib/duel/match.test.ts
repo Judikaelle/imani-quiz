@@ -5,7 +5,13 @@ import type { DrizzleDb } from "@/lib/db/client";
 import { duelAnswer, duelMatch, duelSession } from "@/lib/db/schema";
 import { seedThemes, useTestDb } from "@/lib/test-support/db";
 import { RANDOM_THEME } from "./match-format";
-import { abandonDuelMatch, createDuelMatch, getDuelMatchState, joinDuelMatch } from "./match";
+import {
+  abandonDuelMatch,
+  createDuelMatch,
+  getDuelMatchState,
+  joinDuelMatch,
+  joinLatestDuelMatch,
+} from "./match";
 
 const HOST = "pierre";
 const GUEST = "tony";
@@ -185,6 +191,38 @@ describe("rejoindre un Playoffs", () => {
 
   it("refuse un code inconnu", async () => {
     assert.deepEqual(await joinDuelMatch("ZZZZZ", GUEST), { error: "not_found" });
+  });
+
+  it("se rejoint aussi sans code, sur les derniers en attente", async () => {
+    await createDuelMatch(HOST, { maxRounds: 3, roundQuestions: 3 });
+    const rejoint = await joinLatestDuelMatch(GUEST);
+    assert.ok(!("error" in rejoint), "des Playoffs en attente devraient avoir été trouvés");
+
+    const match = (await db.select().from(duelMatch).where(eq(duelMatch.id, rejoint.id)).get())!;
+    assert.equal(match.guestUsername, GUEST);
+    assert.notEqual(match.hostUsername, GUEST, "on ne rejoint pas ses propres Playoffs");
+    const manche = (await db
+      .select()
+      .from(duelSession)
+      .where(and(eq(duelSession.matchId, rejoint.id), eq(duelSession.matchRound, 1)))
+      .get())!;
+    assert.equal(manche.guestUsername, GUEST, "la manche 1 reçoit l'invité comme avec un code");
+  });
+
+  it("ne propose jamais à l'hôte ses propres Playoffs", async () => {
+    await createDuelMatch(HOST, { maxRounds: 3, roundQuestions: 3 });
+    const rejoint = await joinLatestDuelMatch(HOST);
+    if (!("error" in rejoint)) {
+      const match = (await db.select().from(duelMatch).where(eq(duelMatch.id, rejoint.id)).get())!;
+      assert.notEqual(match.hostUsername, HOST);
+    }
+  });
+
+  it("garde les comptes de démo entre eux, et renvoie not_found faute de candidat", async () => {
+    // Les comptes de démo jouent sur le pool local : leur proposer les
+    // Playoffs d'un compte réel les enverrait sur des questions qu'ils
+    // n'auront jamais. Aucun hôte de démo ici, donc rien à rejoindre.
+    assert.deepEqual(await joinLatestDuelMatch("demo:Zoé|f00d01"), { error: "not_found" });
   });
 });
 

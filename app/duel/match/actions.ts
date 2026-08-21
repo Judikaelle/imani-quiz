@@ -7,6 +7,7 @@ import {
   type CreateDuelMatchOptions,
   joinDuelMatch,
   type JoinDuelMatchResult,
+  joinLatestDuelMatch,
 } from "@/lib/duel/match";
 
 async function requireUsername(): Promise<string> {
@@ -23,6 +24,11 @@ export async function createDuelMatchAction(options: CreateDuelMatchOptions) {
 export async function joinDuelMatchAction(code: string): Promise<JoinDuelMatchResult> {
   const username = await requireUsername();
   return joinDuelMatch(code, username);
+}
+
+export async function joinLatestDuelMatchAction(): Promise<JoinDuelMatchResult> {
+  const username = await requireUsername();
+  return joinLatestDuelMatch(username);
 }
 
 export async function abandonDuelMatchAction(matchId: string) {
