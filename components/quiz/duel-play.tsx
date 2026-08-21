@@ -490,7 +490,7 @@ export function DuelPlay({
     const locked = state.myStaked || timeUp || countdown > 0;
 
     body = (
-      <div className="mx-auto max-w-2xl px-6 py-10">
+      <div className="mx-auto w-full max-w-5xl px-10 pb-12 pt-[5vh]">
         {/* Le décompte, par-dessus tout : la partie ne commence plus sur un
             changement d'écran mais sur un départ annoncé. */}
         {countdown > 0 && (
@@ -552,7 +552,7 @@ export function DuelPlay({
             {/* La question dans sa propre carte, comme au reveal : c'est le
                 sujet de l'écran, et un simple paragraphe la laissait flotter
                 au-dessus des propositions sans rien affirmer. */}
-            <div className="duel-drop candy-card mb-4 px-5 py-4">
+            <div className="duel-drop candy-card mb-5 px-8 py-7">
               {question.image && (
                 // eslint-disable-next-line @next/next/no-img-element -- remote illustration (Wikimedia), not an optimizable local asset
                 <img
@@ -561,7 +561,7 @@ export function DuelPlay({
                   className="mb-3 max-h-48 w-auto rounded-xl border-[3px] border-foreground/15 object-contain"
                 />
               )}
-              <p className="text-xl font-extrabold leading-snug sm:text-2xl">{question.question}</p>
+              <p className="text-2xl font-extrabold leading-snug sm:text-3xl">{question.question}</p>
             </div>
 
             {state.mode === "libre" ? (
@@ -586,14 +586,14 @@ export function DuelPlay({
                 </button>
               </div>
             ) : (
-              <div className="mb-4 space-y-2">
+              <div className="mb-5 grid gap-3 sm:grid-cols-2">
                 {shuffledChoices?.map((choice, i) => (
                   <button
                     key={choice}
                     type="button"
                     disabled={locked}
                     onClick={() => handleAnswer(choice, i)}
-                    className={`duel-drop candy-btn block w-full px-5 py-3.5 text-left text-base disabled:cursor-default ${
+                    className={`duel-drop candy-btn block w-full px-6 py-5 text-left text-lg disabled:cursor-default ${
                       choice === myPick
                         ? "text-white"
                         : locked
@@ -691,7 +691,7 @@ export function DuelPlay({
           musique de fond trop présente emportait aussi les bruitages, qui
           eux portent le jeu. Les bruitages existent même sans piste dans
           public/audio/duel, leur réglage ne dépend donc pas d'elles. */}
-      <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-end gap-x-4 gap-y-2 px-6 pt-6 text-muted-foreground">
+      <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-end gap-x-4 gap-y-2 px-10 pt-6 text-muted-foreground">
         <span className="flex items-center gap-2">
           <button
             type="button"
