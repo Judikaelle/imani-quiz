@@ -135,6 +135,37 @@ describe("l'arbitre du match", () => {
     assert.equal(state.guestWins, 0);
   });
 
+  it("attribue le match à qui a gagné le plus de manches quand le seuil n'est jamais atteint", async () => {
+    // Un format impair désigne normalement un vainqueur avant la fin — sauf
+    // si des manches sont nulles. Une seule suffit à épuiser le budget sans
+    // que personne n'atteigne le seuil, et le match était alors déclaré nul
+    // quel que soit le décompte : un BO3 gagné 1–0 s'affichait « Match nul ».
+    const id = await startedMatch();
+    await finishRound(id, 1, "draw");
+    await getDuelMatchState(id);
+    await finishRound(id, 2, "host");
+    await getDuelMatchState(id);
+    await finishRound(id, 3, "draw");
+
+    const state = (await getDuelMatchState(id))!;
+    assert.equal(state.status, "finished");
+    assert.equal(state.hostWins, 1);
+    assert.equal(state.guestWins, 0);
+    assert.equal(state.matchWinner, "host", "1–0 aux manches n'est pas un match nul");
+  });
+
+  it("reste nul quand les deux ont autant de manches", async () => {
+    const id = await startedMatch();
+    await finishRound(id, 1, "host");
+    await getDuelMatchState(id);
+    await finishRound(id, 2, "guest");
+    await getDuelMatchState(id);
+    await finishRound(id, 3, "draw");
+
+    const state = (await getDuelMatchState(id))!;
+    assert.equal(state.matchWinner, "draw");
+  });
+
   it("compte une manche abandonnée dans le budget sans créditer personne", async () => {
     const id = await startedMatch();
     const session = (await db

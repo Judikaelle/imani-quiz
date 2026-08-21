@@ -108,7 +108,7 @@ export function DuelResults({
       <div className="mb-8 flex items-end justify-center gap-8 text-center">
         <div>
           <p
-            className="candy-title text-5xl tabular-nums"
+            className="text-5xl font-black tabular-nums"
             style={{ color: myTotal.points >= theirTotal.points ? "var(--candy-p1)" : "var(--muted-foreground)" }}
           >
             {myPoints}
@@ -118,7 +118,7 @@ export function DuelResults({
         <p className="pb-2 text-xl text-muted-foreground">—</p>
         <div>
           <p
-            className="candy-title text-5xl tabular-nums"
+            className="text-5xl font-black tabular-nums"
             style={{ color: theirTotal.points >= myTotal.points ? "var(--candy-p2)" : "var(--muted-foreground)" }}
           >
             {theirPoints}

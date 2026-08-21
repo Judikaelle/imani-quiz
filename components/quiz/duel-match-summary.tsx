@@ -86,7 +86,7 @@ export function DuelMatchSummary({
       <div className="mb-8 flex items-end justify-center gap-8 text-center">
         <div>
           <p
-            className="candy-title text-5xl tabular-nums"
+            className="text-5xl font-black tabular-nums"
             style={{ color: myWins >= theirWins ? "var(--candy-p1)" : "var(--muted-foreground)" }}
           >
             {myWinsCount}
@@ -96,7 +96,7 @@ export function DuelMatchSummary({
         <p className="pb-2 text-xl text-muted-foreground">—</p>
         <div>
           <p
-            className="candy-title text-5xl tabular-nums"
+            className="text-5xl font-black tabular-nums"
             style={{ color: theirWins >= myWins ? "var(--candy-p2)" : "var(--muted-foreground)" }}
           >
             {theirWinsCount}
@@ -142,7 +142,7 @@ export function DuelMatchSummary({
                   <p className="text-sm text-muted-foreground">Manche abandonnée</p>
                 ) : (
                   <p className="flex items-baseline gap-2">
-                    <span className="candy-title text-3xl tabular-nums" style={{ color: mineWon ? "var(--candy-p1)" : "var(--muted-foreground)" }}>
+                    <span className="text-3xl font-black tabular-nums" style={{ color: mineWon ? "var(--candy-p1)" : "var(--muted-foreground)" }}>
                       {myPoints ?? "—"}
                     </span>
                     <span className="text-lg font-black text-muted-foreground">
