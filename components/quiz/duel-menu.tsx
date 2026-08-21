@@ -137,15 +137,15 @@ function Slot({
 }) {
   return (
     <div
-      className={`${side === "left" ? "duel-from-left" : "duel-from-right"} flex flex-1 flex-col items-center gap-2 rounded-3xl border-[3px] px-4 py-6 text-center transition-colors duration-500`}
+      className={`${side === "left" ? "duel-from-left" : "duel-from-right"} flex flex-col items-center gap-3 rounded-3xl border-[3px] px-6 py-10 text-center transition-colors duration-500`}
       style={{
         borderColor: name ? color : "var(--border)",
         background: name ? `color-mix(in srgb, ${color} 14%, var(--card))` : "color-mix(in srgb, var(--card) 45%, transparent)",
         boxShadow: "0 6px 0 var(--candy-shadow)",
       }}
     >
-      <span className="text-5xl leading-none">{name ? (ready ? "😎" : "🙂") : "❓"}</span>
-      <span className="text-lg font-black leading-tight" style={{ color: name ? color : "var(--muted-foreground)" }}>
+      <span className="text-7xl leading-none">{name ? (ready ? "😎" : "🙂") : "❓"}</span>
+      <span className="text-2xl font-black leading-tight" style={{ color: name ? color : "var(--muted-foreground)" }}>
         {name ?? "En attente"}
       </span>
       <span
@@ -185,47 +185,54 @@ export function DuelMenu({
   onReady: () => void;
 }) {
   return (
-    <div className="mx-auto flex min-h-[calc(100dvh-9rem)] max-w-2xl flex-col items-center justify-center gap-6 px-6 py-8 text-center">
-      <div className="duel-drop">
-        <p className="text-[0.7rem] font-black uppercase tracking-[0.3em] text-muted-foreground">Duel</p>
-        <h1 className="candy-title text-6xl sm:text-7xl" style={{ color: "var(--candy-gold)" }}>
-          Duel Quiz
+    <div className="relative z-10 mx-auto flex min-h-[calc(100dvh-9rem)] w-full max-w-6xl flex-col justify-center gap-10 px-10 py-8">
+      <div className="duel-drop flex flex-wrap items-baseline gap-x-6 gap-y-2">
+        <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-gold)" }}>
+          Salon
         </h1>
+        {/* Les règles de la manche, en une ligne — c'est ce qu'on veut vérifier
+            juste avant de s'engager. */}
+        <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+          <span className="rounded-full border-2 border-border px-3 py-1">{totalQuestions} questions</span>
+          <span className="rounded-full border-2 border-border px-3 py-1">{mode === "qcm" ? "QCM" : "Texte libre"}</span>
+          <span className="rounded-full border-2 border-border px-3 py-1">{timerSeconds} s de base</span>
+        </div>
       </div>
 
-      {!them && <CodeCard code={code} />}
-
-      <div className="flex w-full items-stretch justify-center gap-3">
+      {/* Les deux joueurs se font face, le code et le VS entre eux : la
+          largeur sert à donner à chacun sa place plutôt qu'à empiler. */}
+      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)_minmax(0,1fr)]">
         <Slot name={me} ready={myReady} color="var(--candy-p1)" side="left" />
-        <span className="duel-slam self-center text-lg font-black text-muted-foreground">VS</span>
+
+        <div className="flex flex-col items-center gap-6 text-center">
+          {!them && <CodeCard code={code} />}
+          <span className="duel-slam candy-title text-4xl" style={{ color: "var(--candy-p2)" }}>
+            VS
+          </span>
+        </div>
+
         <Slot name={them} ready={theirReady} color="var(--candy-p2)" side="right" />
       </div>
 
-      {/* Les règles de la manche, en une ligne — c'est ce qu'on veut vérifier
-          juste avant de s'engager. */}
-      <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-bold">
-        <span className="rounded-full border-2 border-border px-3 py-1">{totalQuestions} questions</span>
-        <span className="rounded-full border-2 border-border px-3 py-1">{mode === "qcm" ? "QCM" : "Texte libre"}</span>
-        <span className="rounded-full border-2 border-border px-3 py-1">{timerSeconds} s de base</span>
+      <div className="flex flex-col items-center gap-4 text-center">
+        <button
+          type="button"
+          disabled={!them || myReady}
+          onClick={onReady}
+          className="duel-boing candy-btn px-12 py-5 text-2xl text-white disabled:opacity-50"
+          style={{
+            background: myReady ? "var(--candy-p1)" : "var(--candy-win)",
+            borderColor: myReady ? "var(--candy-p1-deep)" : "var(--candy-win-deep)",
+            animationDelay: "260ms",
+          }}
+        >
+          {!them ? "En attente d'un adversaire…" : myReady ? "Prêt — on attend l'autre…" : "Je suis prêt·e"}
+        </button>
+
+        <p className="max-w-md text-xs text-muted-foreground">
+          Questions muettes&nbsp;: ni bonne réponse, ni score. Tout se dévoile à la fin.
+        </p>
       </div>
-
-      <button
-        type="button"
-        disabled={!them || myReady}
-        onClick={onReady}
-        className="duel-boing candy-btn px-10 py-4 text-xl text-white disabled:opacity-50"
-        style={{
-          background: myReady ? "var(--candy-p1)" : "var(--candy-win)",
-          borderColor: myReady ? "var(--candy-p1-deep)" : "var(--candy-win-deep)",
-          animationDelay: "260ms",
-        }}
-      >
-        {!them ? "En attente d'un adversaire…" : myReady ? "Prêt — on attend l'autre…" : "Je suis prêt·e"}
-      </button>
-
-      <p className="max-w-sm text-xs text-muted-foreground">
-        Dix questions muettes&nbsp;: ni bonne réponse, ni score. Tout se dévoile à la fin.
-      </p>
     </div>
   );
 }

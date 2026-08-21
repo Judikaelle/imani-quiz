@@ -168,7 +168,7 @@ export function DuelReveal({
 
   return (
     <div
-      className="mx-auto flex h-[calc(100dvh-5rem)] max-w-2xl flex-col overflow-hidden px-6 py-4 transition-colors duration-700"
+      className="mx-auto flex h-[calc(100dvh-5rem)] w-full max-w-5xl flex-col overflow-hidden px-10 py-4 transition-colors duration-700"
       style={{ background: mood.wash }}
     >
       {stingerOpen && headlineCard && (
@@ -283,7 +283,7 @@ export function DuelReveal({
         )}
 
         {group === 2 && (
-          <div className="w-full max-w-md space-y-2.5">
+          <div className="w-full max-w-2xl space-y-2.5">
             <div className="candy-card px-4 py-3">
               <p className="line-clamp-2 text-sm font-bold text-muted-foreground">{row.question.question}</p>
               {shown.answer && (
@@ -337,7 +337,7 @@ export function DuelReveal({
         )}
 
         {group === 3 && (
-          <div className="w-full max-w-md">
+          <div className="w-full max-w-2xl">
             <PointsBreakdown
               mine={myBreakdown}
               theirs={theirBreakdown}

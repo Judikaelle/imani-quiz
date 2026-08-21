@@ -95,7 +95,7 @@ export function DuelResults({
   const top = Math.max(myTotal.points, theirTotal.points, 1);
 
   return (
-    <div className="mx-auto max-w-2xl px-6 py-10">
+    <div className="mx-auto w-full max-w-5xl px-10 py-10">
       <h1 className="duel-boing candy-title mb-1 text-center text-5xl sm:text-6xl" style={{ color: won ? "var(--candy-win)" : "var(--candy-p2)" }}>
         {outcome}
       </h1>

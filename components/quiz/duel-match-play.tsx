@@ -41,7 +41,7 @@ function MatchTracker({
   const themeLabel = current?.theme ? (themeNames.get(current.theme) ?? current.theme) : "Culture générale";
 
   return (
-    <div className="relative z-10 mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-3 px-6 pt-6 text-xs">
+    <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-wrap items-center justify-center gap-3 px-10 pt-6 text-xs">
       <span className="candy-panel px-3 py-1 font-black uppercase tracking-wide">{playoffLabel(state.maxRounds)}</span>
       <div className="flex items-center gap-1.5">
         {state.rounds.map((r) => {
