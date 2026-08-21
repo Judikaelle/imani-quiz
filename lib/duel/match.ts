@@ -1,7 +1,7 @@
-import { and, desc, eq, inArray, or } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull, like, ne, notLike, or } from "drizzle-orm";
 import { getDb, type DrizzleDb } from "@/lib/db/client";
 import { duelAnswer, duelMatch, duelSession } from "@/lib/db/schema";
-import { isDemoUsername } from "@/lib/auth/demo";
+import { DEMO_USERNAME_PREFIX, isDemoUsername } from "@/lib/auth/demo";
 import { DUEL_BOT_USERNAME } from "@/lib/duel/bot";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
 import { type MatchThemeMode, RANDOM_THEME, roundsToWin } from "@/lib/duel/match-format";
@@ -208,15 +208,49 @@ export async function joinDuelMatch(code: string, guestUsername: string): Promis
     .get();
   if (!match) return { error: "not_found" };
   if (match.guestUsername && match.guestUsername !== guestUsername) return { error: "full" };
-  if (!match.guestUsername) {
-    await db.update(duelMatch).set({ guestUsername }).where(eq(duelMatch.id, match.id)).run();
-    // Round 1 was created without an opponent — backfill it now that one exists.
-    await db
-      .update(duelSession)
-      .set({ guestUsername })
-      .where(and(eq(duelSession.matchId, match.id), eq(duelSession.matchRound, 1)))
-      .run();
-  }
+  if (!match.guestUsername) await attachGuest(db, match.id, guestUsername);
+  return { id: match.id };
+}
+
+/** La manche 1 a été créée sans adversaire — on la complète maintenant qu'il y en a un. */
+async function attachGuest(db: DrizzleDb, matchId: string, guestUsername: string): Promise<void> {
+  await db.update(duelMatch).set({ guestUsername }).where(eq(duelMatch.id, matchId)).run();
+  await db
+    .update(duelSession)
+    .set({ guestUsername })
+    .where(and(eq(duelSession.matchId, matchId), eq(duelSession.matchRound, 1)))
+    .run();
+}
+
+/**
+ * Rejoint les Playoffs en attente les plus récents, sans code.
+ *
+ * Même raccourci que joinLatestDuel côté duel, et mêmes garde-fous : on ne
+ * rejoint pas ses propres Playoffs, et les comptes de démo ne voient que ceux
+ * des autres comptes de démo — leurs questions ne sortent pas du même pool.
+ * Pratique tant qu'on est deux à jouer, à retirer si l'app s'ouvre.
+ */
+export async function joinLatestDuelMatch(guestUsername: string): Promise<JoinDuelMatchResult> {
+  const db = getDb();
+  const demo = isDemoUsername(guestUsername);
+  const pattern = `${DEMO_USERNAME_PREFIX}%`;
+  const match = await db
+    .select()
+    .from(duelMatch)
+    .where(
+      and(
+        eq(duelMatch.status, "waiting"),
+        demo ? like(duelMatch.hostUsername, pattern) : notLike(duelMatch.hostUsername, pattern),
+        or(
+          and(isNull(duelMatch.guestUsername), ne(duelMatch.hostUsername, guestUsername)),
+          eq(duelMatch.guestUsername, guestUsername),
+        ),
+      ),
+    )
+    .orderBy(desc(duelMatch.createdAt))
+    .get();
+  if (!match) return { error: "not_found" };
+  if (!match.guestUsername) await attachGuest(db, match.id, guestUsername);
   return { id: match.id };
 }
 

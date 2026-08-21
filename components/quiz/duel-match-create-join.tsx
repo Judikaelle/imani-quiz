@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { createDuelMatchAction, joinDuelMatchAction } from "@/app/duel/match/actions";
+import { createDuelMatchAction, joinDuelMatchAction, joinLatestDuelMatchAction } from "@/app/duel/match/actions";
 import { Stepper } from "@/components/quiz/stepper";
 import {
   MATCH_ROUND_COUNTS,
@@ -166,16 +166,20 @@ export function DuelMatchJoinPanel() {
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
+  // Sans code, on rejoint les derniers Playoffs en attente — même raccourci
+  // que côté duel, et pratique tant qu'on n'est que deux à jouer.
   const join = () => {
-    if (!code.trim()) {
-      setError("Entre le code des Playoffs.");
-      return;
-    }
     setError(null);
     startTransition(async () => {
-      const result = await joinDuelMatchAction(code);
+      const result = code.trim() ? await joinDuelMatchAction(code) : await joinLatestDuelMatchAction();
       if ("error" in result) {
-        setError(result.error === "full" ? "Ces Playoffs ont déjà deux joueurs." : "Code introuvable.");
+        setError(
+          result.error === "full"
+            ? "Ces Playoffs ont déjà deux joueurs."
+            : code.trim()
+              ? "Code introuvable."
+              : "Aucuns Playoffs en attente — crées-en.",
+        );
         return;
       }
       router.push(`/duel/match/${result.id}`, { transitionTypes: [NAV_FORWARD] });
@@ -185,11 +189,12 @@ export function DuelMatchJoinPanel() {
   return (
     <div className="candy-panel p-5">
       <h2 className="mb-2 font-black">Rejoindre des Playoffs</h2>
+      <p className="mb-3 text-xs text-muted-foreground">Sans code, tu rejoins les derniers Playoffs en attente.</p>
       <div className="flex gap-2">
         <input
           value={code}
           onChange={(e) => setCode(e.target.value.toUpperCase())}
-          placeholder="Code des Playoffs"
+          placeholder="Code (facultatif)"
           maxLength={5}
           className={`${inputClass} flex-1 tracking-[0.2em]`}
         />
