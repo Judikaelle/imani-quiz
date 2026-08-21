@@ -58,6 +58,7 @@ export function DuelPlay({
   resultsFooter,
   abandonAction,
   onRevealDone,
+  lobbyCode,
 }: {
   duelId: string;
   username: string;
@@ -69,6 +70,15 @@ export function DuelPlay({
   abandonAction?: (duelId: string) => void | Promise<void>;
   /** Fired once this duel's reveal has been played out — the match room waits for it before showing the running score. */
   onRevealDone?: () => void;
+  /**
+   * Le code à partager, quand ce n'est pas celui de ce duel-ci.
+   *
+   * Une manche de Playoffs est une duel_session comme une autre et porte donc
+   * son propre code — mais ce n'est pas celui qui fait entrer quelqu'un dans
+   * le match. Le salon affichait ce code de manche, que « Rejoindre des
+   * Playoffs » ne trouvait évidemment pas : il cherche dans duel_match.
+   */
+  lobbyCode?: string;
 }) {
   const [state, setState] = useState<DuelState | null>(null);
   const [now, setNow] = useState(() => Date.now());
@@ -411,7 +421,7 @@ export function DuelPlay({
     const theirReady = isHost ? state.guestReady : state.hostReady;
     body = (
       <DuelMenu
-        code={state.code}
+        code={lobbyCode ?? state.code}
         me={playerName(username)}
         them={opponentUsername ? playerName(opponentUsername) : null}
         myReady={myReady}
