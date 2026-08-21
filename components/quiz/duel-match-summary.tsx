@@ -69,7 +69,7 @@ export function DuelMatchSummary({
   const outcome = won ? "Victoire du match !" : lost ? "Défaite" : "Match nul";
 
   return (
-    <div className="relative z-10 mx-auto max-w-2xl px-6 py-10">
+    <div className="relative z-10 mx-auto w-full max-w-5xl px-10 py-10">
       <p className="duel-rise mb-2 text-center text-xs font-black uppercase tracking-widest text-muted-foreground">
         {playoffLabel(state.maxRounds)}
       </p>
@@ -105,7 +105,10 @@ export function DuelMatchSummary({
         </div>
       </div>
 
-      <ul className="mb-8 divide-y divide-border">
+      {/* Une carte par manche plutôt qu'une ligne de liste : la largeur
+          permet de les aligner, et la grille se replie d'elle-même sur les
+          formats longs, où un BO21 ferait vingt-et-une lignes. */}
+      <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {state.rounds
           .filter((r) => r.sessionId)
           .map((r) => {
@@ -113,28 +116,44 @@ export function DuelMatchSummary({
             const theirsWon = r.winner !== null && r.winner !== "draw" && !mineWon;
             const myPoints = isHost ? r.hostPoints : r.guestPoints;
             const theirPoints = isHost ? r.guestPoints : r.hostPoints;
+            const tone = mineWon ? "var(--candy-p1)" : theirsWon ? "var(--candy-p2)" : "var(--border)";
             return (
-              <li key={r.round} className="duel-rise flex items-center justify-between gap-3 py-3 text-sm" style={{ animationDelay: `${r.round * 80}ms` }}>
-                <span className="flex items-center gap-2">
+              <div
+                key={r.round}
+                className="duel-rise candy-card p-5"
+                style={{ animationDelay: `${r.round * 80}ms`, borderColor: tone }}
+              >
+                <div className="mb-3 flex items-center gap-2.5">
                   <span
-                    className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[0.65rem] font-black"
+                    className="flex size-7 shrink-0 items-center justify-center rounded-full border-2 text-xs font-black"
                     style={{
-                      borderColor: mineWon ? "var(--candy-p1)" : theirsWon ? "var(--candy-p2)" : "var(--border)",
-                      background: mineWon ? "var(--candy-p1)" : theirsWon ? "var(--candy-p2)" : "transparent",
+                      borderColor: tone,
+                      background: mineWon || theirsWon ? tone : "transparent",
                       color: mineWon || theirsWon ? "#fff" : "var(--muted-foreground)",
                     }}
                   >
                     {r.round}
                   </span>
-                  <span>{r.theme ? (themeNames.get(r.theme) ?? r.theme) : "Culture générale"}</span>
-                </span>
-                <span className="text-muted-foreground">
-                  {r.status === "abandoned" ? "abandonnée" : `${myPoints ?? "—"} – ${theirPoints ?? "—"}`}
-                </span>
-              </li>
+                  <span className="text-sm font-black">
+                    {r.theme ? (themeNames.get(r.theme) ?? r.theme) : "Culture générale"}
+                  </span>
+                </div>
+                {r.status === "abandoned" ? (
+                  <p className="text-sm text-muted-foreground">Manche abandonnée</p>
+                ) : (
+                  <p className="flex items-baseline gap-2">
+                    <span className="candy-title text-3xl tabular-nums" style={{ color: mineWon ? "var(--candy-p1)" : "var(--muted-foreground)" }}>
+                      {myPoints ?? "—"}
+                    </span>
+                    <span className="text-lg font-black text-muted-foreground">
+                      – {theirPoints ?? "—"}
+                    </span>
+                  </p>
+                )}
+              </div>
             );
           })}
-      </ul>
+      </div>
 
       <Link href="/" transitionTypes={[NAV_BACK]} className="candy-btn mt-2 inline-block bg-card px-6 py-3 text-base">
         Nouveau match

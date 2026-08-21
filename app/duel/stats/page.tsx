@@ -8,6 +8,13 @@ import { NAV_BACK, navTransition } from "@/lib/nav/transition";
 import { listQuizThemes } from "@/lib/quiz/queries";
 import { themeIcon } from "@/lib/quiz/theme-icons";
 
+/** Les trois issues, dans la couleur qu'elles ont partout ailleurs dans le jeu. */
+const OUTCOMES = [
+  { key: "wins", label: "Victoires", tone: "var(--candy-win)" },
+  { key: "losses", label: "Défaites", tone: "var(--candy-lose)" },
+  { key: "draws", label: "Nuls", tone: "var(--candy-gold)" },
+] as const;
+
 export default async function DuelStatsPage() {
   const username = await getSessionUsername();
   if (!username) return null; // proxy.ts already guarantees a session for every route
@@ -24,61 +31,84 @@ export default async function DuelStatsPage() {
     <>
       <DuelStage />
       <ViewTransition {...navTransition}>
-        <div className="mx-auto max-w-md px-6 py-10">
-          <Link href="/duel" transitionTypes={[NAV_BACK]} className="mb-4 inline-block text-xs text-muted-foreground hover:text-foreground">
-            ← Duel
-          </Link>
-          <h1 className="mb-2 text-2xl font-semibold tracking-tight">Stats de duel</h1>
-          <p className="mb-6 text-sm text-muted-foreground">Ton bilan face à ton adversaire, tous duels terminés confondus.</p>
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-10 py-10">
+          <div className="mb-8 flex flex-wrap items-baseline gap-x-6 gap-y-2">
+            <Link href="/" transitionTypes={[NAV_BACK]} className="text-xs text-muted-foreground hover:text-foreground">
+              ← Menu
+            </Link>
+            <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-gold)" }}>
+              Stats de duel
+            </h1>
+            <p className="text-sm text-muted-foreground">Tous duels terminés confondus.</p>
+          </div>
 
           {total === 0 ? (
             <p className="text-sm text-muted-foreground">Aucun duel terminé pour l&apos;instant.</p>
           ) : (
             <>
-              <div className="mb-6 grid grid-cols-3 gap-3 text-center">
-                <div className="rounded-lg border border-border p-3">
-                  <div className="text-2xl font-bold">{stats.wins}</div>
-                  <div className="text-xs text-muted-foreground">Victoires</div>
-                </div>
-                <div className="rounded-lg border border-border p-3">
-                  <div className="text-2xl font-bold">{stats.losses}</div>
-                  <div className="text-xs text-muted-foreground">Défaites</div>
-                </div>
-                <div className="rounded-lg border border-border p-3">
-                  <div className="text-2xl font-bold">{stats.draws}</div>
-                  <div className="text-xs text-muted-foreground">Nuls</div>
-                </div>
-              </div>
-
-              <div className="mb-8 space-y-1 text-sm">
-                {stats.currentStreak && (
-                  <p>
-                    Série en cours :{" "}
-                    <span className="font-semibold">
-                      {stats.currentStreak.length} {stats.currentStreak.result === "wins" ? "victoire" : "défaite"}
-                      {stats.currentStreak.length > 1 ? "s" : ""} d&apos;affilée
-                    </span>
-                  </p>
-                )}
-                <p className="text-muted-foreground">Meilleure série de victoires : {stats.longestWinStreak}</p>
-              </div>
-
-              <CalibrationPanel buckets={calibration} />
-
-              <h2 className="mb-2 text-xs font-medium tracking-wide text-muted-foreground uppercase">Par thème</h2>
-              <ul className="divide-y divide-border">
-                {stats.byTheme.map((t) => (
-                  <li key={t.theme} className="flex items-center justify-between py-2 text-sm">
-                    <span className="flex items-center gap-1.5">
-                      <span aria-hidden="true">{t.theme === "culture-generale" ? "🎲" : themeIcon(t.theme)}</span>
-                      {t.theme === "culture-generale" ? "Toutes matières" : (themeNames.get(t.theme) ?? t.theme)}
-                    </span>
-                    <span className="text-muted-foreground">
-                      {t.wins}V · {t.losses}D{t.draws > 0 ? ` · ${t.draws}N` : ""}
-                    </span>
-                  </li>
+              <div className="mb-6 grid gap-6 sm:grid-cols-3">
+                {OUTCOMES.map((outcome) => (
+                  <div key={outcome.key} className="candy-card p-7 text-center" style={{ borderColor: outcome.tone }}>
+                    <p className="mb-2 text-[0.7rem] font-black uppercase tracking-[0.3em] text-muted-foreground">
+                      {outcome.label}
+                    </p>
+                    <p className="candy-title text-6xl" style={{ color: outcome.tone }}>
+                      {stats[outcome.key]}
+                    </p>
+                  </div>
                 ))}
-              </ul>
+              </div>
+
+              <div className="mb-6 flex flex-wrap gap-3 text-xs font-bold">
+                {stats.currentStreak && (
+                  <span className="candy-panel px-4 py-2">
+                    🔥 Série en cours : {stats.currentStreak.length}{" "}
+                    {stats.currentStreak.result === "wins" ? "victoire" : "défaite"}
+                    {stats.currentStreak.length > 1 ? "s" : ""} d&apos;affilée
+                  </span>
+                )}
+                <span className="candy-panel px-4 py-2 text-muted-foreground">
+                  Meilleure série de victoires : {stats.longestWinStreak}
+                </span>
+              </div>
+
+              <div className="grid items-start gap-6 lg:grid-cols-2">
+                <div className="candy-card p-7">
+                  <h2 className="mb-5 text-lg font-black">Par thème</h2>
+                  <ul className="flex flex-col gap-4">
+                    {stats.byTheme.map((t) => {
+                      const played = t.wins + t.losses + t.draws;
+                      // Part de victoires sur ce thème : la barre dit d'un coup
+                      // d'œil ce que la ligne de chiffres demandait de calculer.
+                      const share = played > 0 ? Math.round((t.wins / played) * 100) : 0;
+                      return (
+                        <li key={t.theme}>
+                          <div className="mb-1.5 flex items-center justify-between text-sm">
+                            <span className="flex items-center gap-2 font-bold">
+                              <span aria-hidden="true">{t.theme === "culture-generale" ? "🎲" : themeIcon(t.theme)}</span>
+                              {t.theme === "culture-generale" ? "Toutes matières" : (themeNames.get(t.theme) ?? t.theme)}
+                            </span>
+                            <span className="text-xs text-muted-foreground">
+                              {t.wins}V · {t.losses}D{t.draws > 0 ? ` · ${t.draws}N` : ""}
+                            </span>
+                          </div>
+                          <div className="h-3 overflow-hidden rounded-full bg-accent">
+                            <div
+                              className="h-full rounded-full"
+                              style={{
+                                width: `${share}%`,
+                                background: share >= 60 ? "var(--candy-win)" : share >= 40 ? "var(--candy-gold)" : "var(--candy-lose)",
+                              }}
+                            />
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+
+                <CalibrationPanel buckets={calibration} />
+              </div>
             </>
           )}
         </div>
