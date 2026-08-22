@@ -15,6 +15,7 @@ import {
   submitDuelAnswerAction,
 } from "@/app/duel/actions";
 import { DuelMenu } from "@/components/quiz/duel-menu";
+import { LoadingScreen } from "@/components/ui/loading-screen";
 import { DuelResults } from "@/components/quiz/duel-results";
 import { DuelReveal } from "@/components/quiz/duel-reveal";
 import { type DuelSound, useDuelSounds } from "@/components/quiz/duel-sounds";
@@ -428,8 +429,7 @@ export function DuelPlay({
     }
   }, [trackIndex, order.length, tracks]);
 
-  if (!state)
-    return <div className="relative z-10 mx-auto max-w-lg px-6 py-10 text-sm text-muted-foreground">Chargement…</div>;
+  if (!state) return <LoadingScreen />;
 
   const isHost = username === state.hostUsername;
   const opponentUsername = isHost ? state.guestUsername : state.hostUsername;
