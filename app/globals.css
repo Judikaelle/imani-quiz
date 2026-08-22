@@ -988,3 +988,67 @@ button:not(:disabled),
     transform: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   L'écran de chargement.
+
+   Le fond reste — DuelStage vit dans le gabarit et n'est pas remplacé. Seul le
+   mot arrive, lettre après lettre, puis respire sur place tant qu'on attend.
+
+   Le voile n'apparaît qu'au bout d'un quart de seconde : un chargement rapide
+   ne doit pas produire un éclair de « Chargement » aussitôt disparu, ce qui se
+   remarque bien plus qu'une attente franche.
+   --------------------------------------------------------------------------- */
+.duel-load {
+  animation: duel-load-appear 0.35s ease-out 0.25s backwards;
+}
+
+@keyframes duel-load-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Deux temps sur la même lettre : la chute, puis l'ondulation qui prend le
+   relais une fois posée. Le décalage par lettre fait courir la vague. */
+.duel-load-letter {
+  display: inline-block;
+  animation:
+    duel-load-drop 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) backwards,
+    duel-load-wave 1.7s ease-in-out infinite;
+}
+
+@keyframes duel-load-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-70%) rotate(-10deg) scale(0.8);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(8%) rotate(3deg) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes duel-load-wave {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .duel-load,
+  .duel-load-letter {
+    animation: none;
+  }
+}

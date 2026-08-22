@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { abandonDuelMatchAction } from "@/app/duel/match/actions";
 import { DuelPlay } from "@/components/quiz/duel-play";
 import { DuelMatchSummary } from "@/components/quiz/duel-match-summary";
+import { LoadingScreen } from "@/components/ui/loading-screen";
 import { type DuelSound, useDuelSounds } from "@/components/quiz/duel-sounds";
 import { Stinger } from "@/components/quiz/reveal/stinger";
 import { knownRounds, playoffLabel, scoreOf } from "@/lib/duel/match-format";
@@ -244,7 +245,7 @@ export function DuelMatchPlay({
   }, [poll, state?.status]);
 
 
-  if (!state) return <div className="mx-auto max-w-lg px-6 py-10 text-sm text-muted-foreground">Chargement…</div>;
+  if (!state) return <LoadingScreen />;
 
   const isHost = username === state.hostUsername;
   const opponentUsername = isHost ? state.guestUsername : state.hostUsername;
