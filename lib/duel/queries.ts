@@ -231,7 +231,7 @@ export async function submitDuelAnswer(duelId: string, username: string, questio
   if (!session || session.status !== "playing" || !session.questionStartedAt) return;
   if (session.questionIds[session.currentIndex] !== questionId) return;
 
-  const question = (await getQuestionsByIds(db, [questionId])).get(questionId) ?? null;
+  const question = (await getQuestionsByIds([questionId])).get(questionId) ?? null;
   if (!question) return;
   const limitMs = questionTimerSeconds(question, session.timerSeconds) * 1000;
   // Negative during the pre-question countdown, when questionStartedAt is
@@ -521,7 +521,7 @@ export async function getDuelState(duelId: string, viewerUsername: string): Prom
   // its own length decides how long it stays open.
   let question: SessionQuestion | null =
     session.status === "playing"
-      ? ((await getQuestionsByIds(db, [session.questionIds[session.currentIndex]])).get(
+      ? ((await getQuestionsByIds([session.questionIds[session.currentIndex]])).get(
           session.questionIds[session.currentIndex],
         ) ?? null)
       : null;
@@ -564,7 +564,7 @@ export async function getDuelState(duelId: string, viewerUsername: string): Prom
       session = (await db.select().from(duelSession).where(eq(duelSession.id, duelId)).get()) ?? session;
       question =
         session.status === "playing"
-          ? ((await getQuestionsByIds(db, [session.questionIds[session.currentIndex]])).get(
+          ? ((await getQuestionsByIds([session.questionIds[session.currentIndex]])).get(
               session.questionIds[session.currentIndex],
             ) ?? null)
           : null;
@@ -593,7 +593,7 @@ export async function getDuelState(duelId: string, viewerUsername: string): Prom
     // Scores are only ever computed here: they aren't exposed while the duel
     // is running, and working them out needs every question's own clock,
     // which means loading every question — pointless on each 1s poll.
-    const byId = await getQuestionsByIds(db, session.questionIds);
+    const byId = await getQuestionsByIds(session.questionIds);
     const limitFor = (qid: string) => questionTimerSeconds(byId.get(qid) ?? null, session!.timerSeconds) * 1000;
     scored = scoreDuel(session.questionIds, session.hostUsername, session.guestUsername, allAnswers, limitFor);
 
