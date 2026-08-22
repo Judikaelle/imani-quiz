@@ -11,12 +11,16 @@
  * montage et qu'on écrit à la volée, et localStorage est déjà la source de
  * vérité entre deux visites.
  */
+import { AVATAR_KEY } from "@/lib/duel/avatars";
+
 export const SETTINGS_KEYS = {
   musicVolume: "duel-music-volume-full",
   fxEnabled: "duel-fx",
   fxVolume: "duel-fx-level",
   /** Masque le code du salon à l'écran, sans désactiver le bouton copier. */
   hideCode: "duel-hide-code",
+  /** Figure proposée d'emblée dans le salon. La clé vient d'avatars.ts : deux littéraux identiques finissent toujours par diverger. */
+  avatar: AVATAR_KEY,
 } as const;
 
 /** Les bruitages sont plus forts que la musique par défaut : des ponctuations brèves, pas un fond continu. */
@@ -58,6 +62,15 @@ export const writeFxVolume = (v: number) => write(SETTINGS_KEYS.fxVolume, String
 /** Seul "off" désactive : une clé absente vaut « activé », comme avant l'existence de ce réglage. */
 export const readFxEnabled = () => stored(SETTINGS_KEYS.fxEnabled) !== "off";
 export const writeFxEnabled = (on: boolean) => write(SETTINGS_KEYS.fxEnabled, on ? "on" : "off");
+
+/**
+ * La figure proposée d'emblée dans le salon.
+ *
+ * Le choix reste par partie (voir lib/duel/avatars.ts) : ceci n'est que la
+ * proposition, pour ne pas avoir à rechoisir à chaque duel.
+ */
+export const readAvatar = () => stored(SETTINGS_KEYS.avatar);
+export const writeAvatar = (id: string) => write(SETTINGS_KEYS.avatar, id);
 
 export const readHideCode = () => stored(SETTINGS_KEYS.hideCode) === "1";
 export const writeHideCode = (hidden: boolean) => write(SETTINGS_KEYS.hideCode, hidden ? "1" : "0");

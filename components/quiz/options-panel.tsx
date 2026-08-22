@@ -3,13 +3,16 @@
 import { useEffect, useId, useState } from "react";
 import { logout } from "@/app/login/actions";
 import { registerAdjustable } from "@/lib/gamepad/adjustable-registry";
+import { AVATARS, avatarEmoji } from "@/lib/duel/avatars";
 import { toggleFullscreen, useIsFullscreen } from "@/lib/fullscreen";
 import {
+  readAvatar,
   readFxEnabled,
   readFxVolume,
   readHideCode,
   readMusicVolume,
   writeFxEnabled,
+  writeAvatar,
   writeFxVolume,
   writeHideCode,
   writeMusicVolume,
@@ -117,11 +120,13 @@ export function OptionsPanel({ playerName, isDemo }: { playerName: string; isDem
   const [fxEnabled, setFxEnabled] = useState(readFxEnabled);
   const [fxVolume, setFxVolume] = useState(readFxVolume);
   const [hideCode, setHideCode] = useState(readHideCode);
+  const [avatar, setAvatar] = useState(readAvatar);
 
   const changeMusic = (v: number) => { setMusicVolume(v); writeMusicVolume(v); };
   const changeFxVolume = (v: number) => { setFxVolume(v); writeFxVolume(v); };
   const toggleFx = () => setFxEnabled((prev) => { writeFxEnabled(!prev); return !prev; });
   const toggleHideCode = () => setHideCode((prev) => { writeHideCode(!prev); return !prev; });
+  const pickAvatar = (id: string) => { setAvatar(id); writeAvatar(id); };
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
@@ -197,7 +202,7 @@ export function OptionsPanel({ playerName, isDemo }: { playerName: string; isDem
           <p className="mb-5 text-lg font-black">Compte</p>
           <div className="mb-6 flex items-center gap-4">
             <span className="flex size-14 items-center justify-center rounded-full text-2xl" style={{ background: "var(--candy-p1)" }}>
-              🦊
+              {avatarEmoji(avatar)}
             </span>
             <span>
               <span className="block text-lg font-black">{playerName}</span>
@@ -206,6 +211,30 @@ export function OptionsPanel({ playerName, isDemo }: { playerName: string; isDem
               </span>
             </span>
           </div>
+          {/* La figure vit par partie, choisie dans le salon : ceci n'est que
+              celle qu'on y proposera d'emblée. L'écran affichait jusqu'ici un
+              renard écrit en dur, qui se faisait passer pour un vrai choix. */}
+          <p className="mb-2 text-xs text-muted-foreground">Figure proposée dans le salon</p>
+          <div className="mb-6 flex flex-wrap gap-1.5">
+            {AVATARS.map((a) => (
+              <button
+                key={a.id}
+                type="button"
+                onClick={() => pickAvatar(a.id)}
+                aria-pressed={avatar === a.id}
+                aria-label={a.label}
+                title={a.label}
+                className="flex size-10 items-center justify-center rounded-xl border-[3px] text-xl transition-transform hover:-translate-y-0.5"
+                style={{
+                  borderColor: avatar === a.id ? "var(--candy-gold)" : "var(--border)",
+                  background: avatar === a.id ? "var(--card)" : "transparent",
+                }}
+              >
+                {a.emoji}
+              </button>
+            ))}
+          </div>
+
           <button
             type="button"
             onClick={() => logout()}
