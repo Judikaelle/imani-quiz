@@ -140,6 +140,16 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
   const nextRepeatAtRef = useRef(0);
   const prevAPressedRef = useRef(false);
   const prevBPressedRef = useRef(false);
+  /**
+   * Le contrôle en cours de réglage, ou null.
+   *
+   * Sans ce mode, gauche/droite réglaient le contrôle focalisé dès qu'il
+   * était réglable, et il devenait impossible de naviguer horizontalement :
+   * sur un écran de configuration à deux colonnes de réglages, celui de
+   * gauche restait inatteignable. On entre donc explicitement en réglage
+   * avec A, et on en sort avec A ou B.
+   */
+  const engagedRef = useRef<HTMLElement | null>(null);
   const rafRef = useRef<number | null>(null);
   const activeRef = useRef(false);
   const lastSeenAtRef = useRef(0);
@@ -153,6 +163,19 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
   }, [onStatusChange]);
 
   useEffect(() => {
+    /** L'attribut est ce que la feuille de style met en évidence — voir app/globals.css. */
+    function disengage() {
+      const el = engagedRef.current;
+      if (el) delete el.dataset.adjusting;
+      engagedRef.current = null;
+    }
+
+    function engage(el: HTMLElement) {
+      disengage();
+      engagedRef.current = el;
+      el.dataset.adjusting = "true";
+    }
+
     function moveFocus(direction: Direction) {
       const active = document.activeElement;
       // document.activeElement defaults to <body> when nothing is
@@ -160,13 +183,19 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
       // rather than as a real navigation origin.
       const current = active && active !== document.body ? (active as HTMLElement) : null;
 
-      const adjustId = current?.dataset.adjustId;
-      if (adjustId && (direction === "left" || direction === "right")) {
-        const adjust = getAdjustable(adjustId);
-        if (adjust) {
-          adjust(direction === "left" ? -1 : 1);
-          return;
+      const engaged = engagedRef.current;
+      if (engaged && engaged === current) {
+        if (direction === "left" || direction === "right") {
+          const adjust = getAdjustable(engaged.dataset.adjustId ?? "");
+          if (adjust) {
+            adjust(direction === "left" ? -1 : 1);
+            return;
+          }
         }
+        // Haut/bas quitte le réglage et repart naviguer dans la foulée :
+        // demander un appui sur B d'abord ferait deux gestes là où
+        // l'intention est déjà sans ambiguïté.
+        disengage();
       }
 
       findNextFocusTarget(current, direction)?.focus();
@@ -208,14 +237,24 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
         nextRepeatAtRef.current = 0;
       }
 
+      // Le focus a pu partir ailleurs à la souris ou au clavier : le réglage
+      // ne survit pas à un contrôle qu'on ne regarde plus.
+      if (engagedRef.current && engagedRef.current !== document.activeElement) disengage();
+
       // Edge-triggered: a press fires once, not every frame it's held.
       if (aPressed && !prevAPressedRef.current) {
-        (document.activeElement as HTMLElement | null)?.click();
+        const current = document.activeElement as HTMLElement | null;
+        if (engagedRef.current) disengage();
+        else if (current?.dataset.adjustId) engage(current);
+        else current?.click();
       }
       prevAPressedRef.current = aPressed;
 
       if (bPressed && !prevBPressedRef.current) {
-        history.back();
+        // B sort d'abord du réglage : revenir en arrière depuis un curseur
+        // qu'on est en train de bouger n'est jamais ce qu'on voulait.
+        if (engagedRef.current) disengage();
+        else history.back();
       }
       prevBPressedRef.current = bPressed;
     }
@@ -235,6 +274,7 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
 
     return () => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      disengage();
     };
   }, []);
 }

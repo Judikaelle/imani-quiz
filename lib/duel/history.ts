@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, or } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull, or } from "drizzle-orm";
 import { duelAnswer, duelSession } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
@@ -21,7 +21,18 @@ export async function listDuelHistory(username: string): Promise<DuelHistoryRow[
   const sessions = await db
     .select()
     .from(duelSession)
-    .where(and(eq(duelSession.status, "finished"), or(eq(duelSession.hostUsername, username), eq(duelSession.guestUsername, username))))
+    .where(
+      and(
+        eq(duelSession.status, "finished"),
+        // Une manche de Playoffs est une duel_session comme une autre, et se
+        // retrouvait listée ici comme un duel à part entière : un BO3 ajoutait
+        // trois lignes à l'historique des duels, faussait le bilan V/D/N, et
+        // chaque ligne menait vers /duel/[id] — la manche détachée de son
+        // match. Les matchs ont leur propre historique (listDuelMatchHistory).
+        isNull(duelSession.matchId),
+        or(eq(duelSession.hostUsername, username), eq(duelSession.guestUsername, username)),
+      ),
+    )
     .orderBy(desc(duelSession.createdAt))
     .all();
   if (sessions.length === 0) return [];

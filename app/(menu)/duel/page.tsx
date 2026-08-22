@@ -53,9 +53,12 @@ export default async function DuelConfigPage() {
           <div className="flex flex-col gap-6">
             <DuelJoinPanel />
 
+            {/* Cinq lignes, pas davantage : la liste complète poussait l'écran
+                de configuration à défiler indéfiniment, alors qu'on vient ici
+                pour lancer une partie. Tout est sur l'écran de statistiques. */}
             <div className="candy-panel p-5">
               <div className="mb-3 flex items-center justify-between">
-                <h2 className="font-black">Historique</h2>
+                <h2 className="font-black">Derniers duels</h2>
                 {history.length > 0 && (
                   <Link href="/duel/stats" transitionTypes={[NAV_FORWARD]} className="text-xs text-muted-foreground hover:text-foreground">
                     {wins}V · {losses}D{draws > 0 ? ` · ${draws}N` : ""} →
@@ -68,7 +71,7 @@ export default async function DuelConfigPage() {
                 <>
                   <HistoryTrend results={[...results].reverse()} className="mb-4" />
                   <ul className="divide-y divide-border">
-                    {history.map((h) => (
+                    {history.slice(0, 5).map((h) => (
                       <li key={h.id} className="py-2">
                         <Link href={`/duel/${h.id}`} transitionTypes={[NAV_FORWARD]} className="flex items-center justify-between text-sm hover:opacity-70">
                           <span>{h.opponent ?? "Adversaire inconnu"}</span>
@@ -79,6 +82,13 @@ export default async function DuelConfigPage() {
                       </li>
                     ))}
                   </ul>
+                  <Link
+                    href="/duel/stats"
+                    transitionTypes={[NAV_FORWARD]}
+                    className="mt-3 inline-block text-xs text-muted-foreground hover:text-foreground"
+                  >
+                    Tout l&apos;historique et les statistiques →
+                  </Link>
                 </>
               )}
             </div>
