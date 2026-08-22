@@ -409,7 +409,8 @@ export function DuelPlay({
     }
   }, [trackIndex, order.length, tracks]);
 
-  if (!state) return <div className="mx-auto max-w-lg px-6 py-10 text-sm text-muted-foreground">Chargement…</div>;
+  if (!state)
+    return <div className="relative z-10 mx-auto max-w-lg px-6 py-10 text-sm text-muted-foreground">Chargement…</div>;
 
   const isHost = username === state.hostUsername;
   const opponentUsername = isHost ? state.guestUsername : state.hostUsername;
@@ -437,7 +438,7 @@ export function DuelPlay({
     );
   } else if (state.status === "abandoned") {
     body = (
-      <div className="mx-auto max-w-md px-6 py-10 text-center">
+      <div className="relative z-10 mx-auto max-w-md px-6 py-10 text-center">
         <p className="mb-4 text-sm text-muted-foreground">Ce duel a été abandonné.</p>
         <Link href="/" transitionTypes={[NAV_BACK]} className="text-sm underline">
           Nouveau duel
@@ -490,7 +491,7 @@ export function DuelPlay({
     const locked = state.myStaked || timeUp || countdown > 0;
 
     body = (
-      <div className="mx-auto w-full max-w-5xl px-10 pb-12 pt-[5vh]">
+      <div className="relative z-10 mx-auto w-full max-w-5xl px-10 pb-12 pt-[5vh]">
         {/* Le décompte, par-dessus tout : la partie ne commence plus sur un
             changement d'écran mais sur un départ annoncé. */}
         {countdown > 0 && (

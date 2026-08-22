@@ -1,6 +1,7 @@
 import { and, desc, eq, inArray, isNull, or } from "drizzle-orm";
 import { duelAnswer, duelSession } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
+import { playerName } from "@/lib/duel/display";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { questionTimerSeconds, scoreDuel } from "@/lib/duel/scoring";
 import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
@@ -64,7 +65,11 @@ export async function listDuelHistory(username: string): Promise<DuelHistoryRow[
     );
     return {
       id: s.id,
-      opponent: isHost ? s.guestUsername : s.hostUsername,
+      // Le nom lisible, pas l'identité technique : un compte de démo
+      // s'appelle « demo:Tony|bbb222 » en base, et c'est tel quel que
+      // l'historique l'affichait. playerName fait déjà ce ménage partout
+      // ailleurs (lib/duel/display.ts).
+      opponent: playerName(isHost ? s.guestUsername : s.hostUsername),
       myScore: isHost ? scored.host.points : scored.guest.points,
       opponentScore: isHost ? scored.guest.points : scored.host.points,
       totalQuestions: s.questionIds.length,

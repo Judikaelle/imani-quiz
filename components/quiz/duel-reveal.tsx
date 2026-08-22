@@ -168,7 +168,7 @@ export function DuelReveal({
 
   return (
     <div
-      className="mx-auto flex h-[calc(100dvh-5rem)] w-full max-w-5xl flex-col overflow-hidden px-10 py-4 transition-colors duration-700"
+      className="relative z-10 mx-auto flex h-[calc(100dvh-5rem)] w-full max-w-5xl flex-col overflow-hidden px-10 py-4 transition-colors duration-700"
       style={{ background: mood.wash }}
     >
       {stingerOpen && headlineCard && (
