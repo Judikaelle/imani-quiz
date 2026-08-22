@@ -3,8 +3,8 @@ import Link from "next/link";
 import { CalibrationPanel } from "@/components/quiz/calibration-panel";
 import { DuelStage } from "@/components/quiz/duel-stage";
 import { getSessionUsername } from "@/lib/auth/session";
-import { getDuelCalibration, getDuelStats } from "@/lib/duel/history";
-import { NAV_BACK, navTransition } from "@/lib/nav/transition";
+import { getDuelCalibration, getDuelStats, listDuelHistory } from "@/lib/duel/history";
+import { NAV_BACK, NAV_FORWARD, navTransition } from "@/lib/nav/transition";
 import { listQuizThemes } from "@/lib/quiz/queries";
 import { themeIcon } from "@/lib/quiz/theme-icons";
 
@@ -19,10 +19,11 @@ export default async function DuelStatsPage() {
   const username = await getSessionUsername();
   if (!username) return null; // proxy.ts already guarantees a session for every route
 
-  const [stats, themes, calibration] = await Promise.all([
+  const [stats, themes, calibration, history] = await Promise.all([
     getDuelStats(username),
     listQuizThemes(),
     getDuelCalibration(username),
+    listDuelHistory(username),
   ]);
   const themeNames = new Map(themes.map((t) => [t.slug, t.name]));
   const total = stats.wins + stats.losses + stats.draws;
@@ -108,6 +109,46 @@ export default async function DuelStatsPage() {
                 </div>
 
                 <CalibrationPanel buckets={calibration} />
+              </div>
+
+              {/* La liste complète vit ici, et pas sur l'écran de
+                  configuration, où elle repoussait le formulaire hors de vue
+                  à mesure que les parties s'accumulaient. */}
+              <div className="candy-card mt-6 p-7">
+                <h2 className="mb-5 text-lg font-black">Tous les duels</h2>
+                <ul className="divide-y divide-border">
+                  {history.map((h) => {
+                    const issue =
+                      h.myScore > h.opponentScore ? "win" : h.myScore < h.opponentScore ? "loss" : "draw";
+                    return (
+                      <li key={h.id}>
+                        <Link
+                          href={`/duel/${h.id}`}
+                          transitionTypes={[NAV_FORWARD]}
+                          className="flex items-center justify-between gap-4 py-2.5 text-sm hover:opacity-70"
+                        >
+                          <span className="flex items-center gap-2.5">
+                            <span
+                              className="size-2.5 shrink-0 rounded-full"
+                              style={{
+                                background:
+                                  issue === "win"
+                                    ? "var(--candy-win)"
+                                    : issue === "loss"
+                                      ? "var(--candy-lose)"
+                                      : "var(--candy-gold)",
+                              }}
+                            />
+                            {h.opponent ?? "Adversaire inconnu"}
+                          </span>
+                          <span className="tabular-nums text-muted-foreground">
+                            {h.myScore}–{h.opponentScore} · {new Date(h.createdAt).toLocaleDateString("fr-FR")}
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
             </>
           )}

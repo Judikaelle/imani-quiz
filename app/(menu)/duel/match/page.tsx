@@ -45,14 +45,14 @@ export default async function DuelMatchConfigPage() {
             <DuelMatchJoinPanel />
 
             <div className="candy-panel p-5">
-              <h2 className="mb-3 font-black">Historique</h2>
+              <h2 className="mb-3 font-black">Derniers Playoffs</h2>
               {matchHistory.length === 0 ? (
                 <p className="text-sm text-muted-foreground">Pas encore de Playoffs terminés.</p>
               ) : (
                 <>
                   <HistoryTrend results={[...results].reverse()} className="mb-4" />
                   <ul className="divide-y divide-border">
-                    {matchHistory.map((m) => (
+                    {matchHistory.slice(0, 5).map((m) => (
                       <li key={m.id} className="py-2">
                         <Link href={`/duel/match/${m.id}`} transitionTypes={[NAV_FORWARD]} className="flex items-center justify-between text-sm hover:opacity-70">
                           <span>

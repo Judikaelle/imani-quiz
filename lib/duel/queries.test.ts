@@ -4,6 +4,7 @@ import { and, eq } from "drizzle-orm";
 import type { DrizzleDb } from "@/lib/db/client";
 import { duelAnswer, duelSession } from "@/lib/db/schema";
 import { seedThemes, useTestDb } from "@/lib/test-support/db";
+import { listDuelHistory } from "./history";
 import { createDuelMatch } from "./match";
 import {
   abandonDuel,
@@ -280,5 +281,39 @@ describe("un code de Playoffs et un code de duel ne sont pas interchangeables", 
     if (!("error" in rejoint)) {
       assert.notEqual(rejoint.id, manche.id, "le raccourci sans code a happé une manche de Playoffs");
     }
+  });
+});
+
+describe("l'historique des duels ne compte que des duels", () => {
+  it("laisse les manches de Playoffs à l'historique des matchs", async () => {
+    // Une manche est une duel_session terminée comme une autre : un BO3
+    // ajoutait trois lignes à l'historique des duels, faussait le bilan
+    // V/D/N, et chaque ligne menait vers la manche détachée de son match.
+    const duel = await createDuel(HOST, { count: 3, theme: "cg-qcm" });
+    await db.update(duelSession).set({ status: "finished" }).where(eq(duelSession.id, duel.id)).run();
+
+    const { id: matchId } = await createDuelMatch(HOST, {
+      maxRounds: 3,
+      roundQuestions: 3,
+      themeMode: "manual",
+      themes: ["cg-qcm", "cg-qcm", "cg-qcm"],
+    });
+    const manche = (await db
+      .select()
+      .from(duelSession)
+      .where(and(eq(duelSession.matchId, matchId), eq(duelSession.matchRound, 1)))
+      .get())!;
+    await db.update(duelSession).set({ status: "finished" }).where(eq(duelSession.id, manche.id)).run();
+
+    const historique = await listDuelHistory(HOST);
+    assert.ok(
+      historique.some((h) => h.id === duel.id),
+      "le duel autonome doit y figurer",
+    );
+    assert.equal(
+      historique.some((h) => h.id === manche.id),
+      false,
+      "la manche de Playoffs ne doit pas y figurer",
+    );
   });
 });
