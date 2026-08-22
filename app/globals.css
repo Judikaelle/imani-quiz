@@ -52,6 +52,18 @@ button:not(:disabled),
    so the cursor reads as something alive to follow around the screen,
    the way a selection reticle does in a console UI, not as an
    accessibility afterthought. */
+/* Un contrôle qu'on est en train de régler à la manette : l'anneau de focus
+   ne suffit plus à le dire, puisque la croix directionnelle ne fait alors
+   plus la même chose. Anneau rose, plus épais, et un halo qui respire — on
+   doit voir d'un coup d'œil qu'on est entré quelque part et qu'il faudra en
+   sortir. Voir engagedRef dans lib/gamepad/use-gamepad-navigation.ts. */
+[data-adjusting="true"] {
+  outline: 5px solid var(--candy-p2) !important;
+  outline-offset: 4px;
+  border-radius: 0.75rem;
+  animation: candy-focus-pulse 1.1s ease-in-out infinite;
+}
+
 :focus-visible {
   outline: 4px solid var(--candy-gold);
   outline-offset: 3px;
