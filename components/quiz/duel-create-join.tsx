@@ -21,7 +21,20 @@ const inputClass =
 export function DuelCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
   const router = useRouter();
   const [count, setCount] = useState(10);
-  const [mode, setMode] = useState<"qcm" | "libre">("qcm");
+  /**
+   * Le mode reste « qcm », et le sélecteur a disparu.
+   *
+   * Les 127 questions en texte libre existent, mais aucune n'est rattachée à
+   * un thème de culture générale — les vingt qu'offre le duel n'en portent pas
+   * une seule. Choisir « Texte libre » échouait donc systématiquement sur
+   * « Aucune question disponible », avec ou sans thème : l'interface promettait
+   * un mode que le contenu ne pouvait pas honorer.
+   *
+   * Le moteur sait toujours le jouer, et les duels déjà enregistrés gardent
+   * leur mode. Il suffira de rendre ces trois lignes le jour où des questions
+   * libres seront rattachées à des thèmes cg-.
+   */
+  const mode = "qcm" as const;
   const [timerSeconds, setTimerSeconds] = useState(15);
   const [theme, setTheme] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
@@ -46,15 +59,6 @@ export function DuelCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
         <label className="flex flex-col gap-1">
           <span className="text-xs text-muted-foreground">Questions</span>
           <Stepper value={count} options={QUESTION_COUNTS} onChange={setCount} />
-        </label>
-        <label className="flex flex-col gap-1">
-          <span className="text-xs text-muted-foreground">Mode</span>
-          <Stepper
-            value={mode}
-            options={["qcm", "libre"]}
-            label={(v) => (v === "qcm" ? "QCM" : "Texte libre")}
-            onChange={setMode}
-          />
         </label>
         <label className="flex flex-col gap-1">
           <span className="text-xs text-muted-foreground">Temps par question</span>
