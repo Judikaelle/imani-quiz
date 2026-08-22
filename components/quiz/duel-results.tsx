@@ -4,6 +4,7 @@ import Link from "next/link";
 import { type ReactNode, useEffect } from "react";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
 import { useCountUp } from "@/components/quiz/use-count-up";
+import { avatarEmoji, avatarLabel } from "@/lib/duel/avatars";
 import { playerName } from "@/lib/duel/display";
 import { NAV_BACK } from "@/lib/nav/transition";
 import type { DuelState } from "@/lib/duel/queries";
@@ -108,25 +109,41 @@ export function DuelResults({
 
       {badge && <div className="duel-drop mb-8 flex justify-center">{badge}</div>}
 
-      <div className="mb-8 flex items-end justify-center gap-8 text-center">
-        <div>
-          <p
-            className="text-5xl font-black tabular-nums"
-            style={{ color: myTotal.points >= theirTotal.points ? "var(--candy-p1)" : "var(--muted-foreground)" }}
+      {/* Les figures encadrent le score, comme au résumé de match et au
+          projecteur : le joueur se reconnaît partout au même signe. */}
+      <div className="mb-8 flex items-center justify-center gap-6 text-center">
+        <div className="flex flex-col items-center gap-2">
+          <span
+            className="flex size-16 items-center justify-center rounded-full border-4 text-3xl"
+            style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" }}
+            title={avatarLabel(isHost ? state.hostAvatar : state.guestAvatar)}
           >
-            {myPoints}
-          </p>
-          <p className="text-xs text-muted-foreground">{me}</p>
+            {avatarEmoji(isHost ? state.hostAvatar : state.guestAvatar)}
+          </span>
+          <span className="text-xs text-muted-foreground">{me}</span>
         </div>
-        <p className="pb-2 text-xl text-muted-foreground">—</p>
-        <div>
-          <p
-            className="text-5xl font-black tabular-nums"
-            style={{ color: theirTotal.points >= myTotal.points ? "var(--candy-p2)" : "var(--muted-foreground)" }}
+        <p
+          className="text-5xl font-black tabular-nums"
+          style={{ color: myTotal.points >= theirTotal.points ? "var(--candy-p1)" : "var(--muted-foreground)" }}
+        >
+          {myPoints}
+        </p>
+        <p className="text-xl font-black text-muted-foreground">–</p>
+        <p
+          className="text-5xl font-black tabular-nums"
+          style={{ color: theirTotal.points >= myTotal.points ? "var(--candy-p2)" : "var(--muted-foreground)" }}
+        >
+          {theirPoints}
+        </p>
+        <div className="flex flex-col items-center gap-2">
+          <span
+            className="flex size-16 items-center justify-center rounded-full border-4 text-3xl"
+            style={{ background: "var(--candy-p2)", borderColor: "var(--candy-p2-deep)" }}
+            title={avatarLabel(isHost ? state.guestAvatar : state.hostAvatar)}
           >
-            {theirPoints}
-          </p>
-          <p className="text-xs text-muted-foreground">{them}</p>
+            {avatarEmoji(isHost ? state.guestAvatar : state.hostAvatar)}
+          </span>
+          <span className="text-xs text-muted-foreground">{them}</span>
         </div>
       </div>
 

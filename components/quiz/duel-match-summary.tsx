@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
 import { useCountUp } from "@/components/quiz/use-count-up";
 import { playerName } from "@/lib/duel/display";
+import { avatarEmoji, avatarLabel } from "@/lib/duel/avatars";
 import { playoffLabel } from "@/lib/duel/match-format";
 import { NAV_BACK } from "@/lib/nav/transition";
 import type { DuelMatchState } from "@/lib/duel/match";
@@ -30,6 +31,8 @@ export function DuelMatchSummary({
 
   const myWins = isHost ? state.hostWins : state.guestWins;
   const theirWins = isHost ? state.guestWins : state.hostWins;
+  const myAvatar = isHost ? state.hostAvatar : state.guestAvatar;
+  const theirAvatar = isHost ? state.guestAvatar : state.hostAvatar;
   const won = state.matchWinner === (isHost ? "host" : "guest");
   const lost = state.matchWinner !== null && state.matchWinner !== "draw" && !won;
 
@@ -71,7 +74,7 @@ export function DuelMatchSummary({
   return (
     <div className="relative z-10 mx-auto w-full max-w-5xl px-10 py-10">
       <p className="duel-rise mb-2 text-center text-xs font-black uppercase tracking-widest text-muted-foreground">
-        {playoffLabel(state.maxRounds)}
+        {playoffLabel(state.maxRounds)} · {me} contre {them}
       </p>
       <h1
         className="duel-boing candy-title mb-1 text-center text-5xl sm:text-6xl"
@@ -83,25 +86,41 @@ export function DuelMatchSummary({
         {state.rounds.filter((r) => r.status === "finished" || r.status === "abandoned").length} manches jouées
       </p>
 
-      <div className="mb-8 flex items-end justify-center gap-8 text-center">
-        <div>
-          <p
-            className="text-5xl font-black tabular-nums"
-            style={{ color: myWins >= theirWins ? "var(--candy-p1)" : "var(--muted-foreground)" }}
+      {/* Les figures encadrent le score : c'est ce qui rend la ligne lisible
+          d'un coup d'œil, plutôt que deux nombres et deux prénoms en petit. */}
+      <div className="mb-8 flex items-center justify-center gap-6 text-center">
+        <div className="flex flex-col items-center gap-2">
+          <span
+            className="flex size-20 items-center justify-center rounded-full border-4 text-4xl"
+            style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" }}
+            title={avatarLabel(myAvatar)}
           >
-            {myWinsCount}
-          </p>
-          <p className="text-xs text-muted-foreground">{me}</p>
+            {avatarEmoji(myAvatar)}
+          </span>
+          <span className="text-sm font-black">{me}</span>
         </div>
-        <p className="pb-2 text-xl text-muted-foreground">—</p>
-        <div>
-          <p
-            className="text-5xl font-black tabular-nums"
-            style={{ color: theirWins >= myWins ? "var(--candy-p2)" : "var(--muted-foreground)" }}
+        <p
+          className="text-6xl font-black tabular-nums"
+          style={{ color: myWins >= theirWins ? "var(--candy-p1)" : "var(--muted-foreground)" }}
+        >
+          {myWinsCount}
+        </p>
+        <p className="text-2xl font-black text-muted-foreground">–</p>
+        <p
+          className="text-6xl font-black tabular-nums"
+          style={{ color: theirWins >= myWins ? "var(--candy-p2)" : "var(--muted-foreground)" }}
+        >
+          {theirWinsCount}
+        </p>
+        <div className="flex flex-col items-center gap-2" style={{ opacity: theirWins >= myWins ? 1 : 0.6 }}>
+          <span
+            className="flex size-20 items-center justify-center rounded-full border-4 text-4xl"
+            style={{ background: "var(--candy-p2)", borderColor: "var(--candy-p2-deep)" }}
+            title={avatarLabel(theirAvatar)}
           >
-            {theirWinsCount}
-          </p>
-          <p className="text-xs text-muted-foreground">{them}</p>
+            {avatarEmoji(theirAvatar)}
+          </span>
+          <span className="text-sm font-black">{them}</span>
         </div>
       </div>
 
@@ -116,6 +135,8 @@ export function DuelMatchSummary({
             const theirsWon = r.winner !== null && r.winner !== "draw" && !mineWon;
             const myPoints = isHost ? r.hostPoints : r.guestPoints;
             const theirPoints = isHost ? r.guestPoints : r.hostPoints;
+            const myCorrect = isHost ? r.hostCorrect : r.guestCorrect;
+            const myBestCombo = isHost ? r.hostBestCombo : r.guestBestCombo;
             const tone = mineWon ? "var(--candy-p1)" : theirsWon ? "var(--candy-p2)" : "var(--border)";
             return (
               <div
@@ -134,30 +155,57 @@ export function DuelMatchSummary({
                   >
                     {r.round}
                   </span>
-                  <span className="text-sm font-black">
+                  <span className="truncate text-sm font-black">
                     {r.theme ? (themeNames.get(r.theme) ?? r.theme) : "Culture générale"}
                   </span>
+                  {/* Qui a pris la manche, nommé plutôt que déduit de la
+                      couleur du liseré. */}
+                  {r.winner && (
+                    <span className="ml-auto shrink-0 text-[0.7rem] font-black" style={{ color: tone }}>
+                      {r.winner === "draw" ? "Nul" : mineWon ? me : them}
+                    </span>
+                  )}
                 </div>
                 {r.status === "abandoned" ? (
                   <p className="text-sm text-muted-foreground">Manche abandonnée</p>
                 ) : (
-                  <p className="flex items-baseline gap-2">
-                    <span className="text-3xl font-black tabular-nums" style={{ color: mineWon ? "var(--candy-p1)" : "var(--muted-foreground)" }}>
-                      {myPoints ?? "—"}
-                    </span>
-                    <span className="text-lg font-black text-muted-foreground">
-                      – {theirPoints ?? "—"}
-                    </span>
-                  </p>
+                  <>
+                    <p className="flex items-baseline gap-2">
+                      <span className="text-3xl font-black tabular-nums" style={{ color: mineWon ? "var(--candy-p1)" : "var(--muted-foreground)" }}>
+                        {myPoints ?? "—"}
+                      </span>
+                      <span className="text-lg font-black text-muted-foreground">
+                        – {theirPoints ?? "—"}
+                      </span>
+                    </p>
+                    {/* Sans cette ligne la carte se réduisait à deux nombres,
+                        et ne disait rien de la manche. */}
+                    {myCorrect !== null && r.questionCount !== null && (
+                      <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                        {myCorrect} bonne{myCorrect > 1 ? "s" : ""} réponse{myCorrect > 1 ? "s" : ""} sur {r.questionCount}
+                        {myBestCombo && myBestCombo > 1 ? ` · meilleure série ×${myBestCombo}` : ""}
+                      </p>
+                    )}
+                  </>
                 )}
               </div>
             );
           })}
       </div>
 
-      <Link href="/" transitionTypes={[NAV_BACK]} className="candy-btn mt-2 inline-block bg-card px-6 py-3 text-base">
-        Nouveau match
-      </Link>
+      <div className="flex flex-wrap justify-center gap-3">
+        <Link
+          href="/duel/match"
+          transitionTypes={[NAV_BACK]}
+          className="candy-btn px-6 py-3 text-base text-white"
+          style={{ background: "var(--candy-magic)", borderColor: "var(--candy-p1-deep)" }}
+        >
+          Rejouer des Playoffs
+        </Link>
+        <Link href="/" transitionTypes={[NAV_BACK]} className="candy-btn bg-card px-6 py-3 text-base">
+          Retour au menu
+        </Link>
+      </div>
     </div>
   );
 }
