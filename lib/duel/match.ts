@@ -1,5 +1,5 @@
 import { and, desc, eq, inArray, isNull, like, ne, notLike, or } from "drizzle-orm";
-import { getDb, type DrizzleDb } from "@/lib/db/client";
+import { getDb, getDuelDb, type DrizzleDb } from "@/lib/db/client";
 import { duelAnswer, duelMatch, duelSession } from "@/lib/db/schema";
 import { DEMO_USERNAME_PREFIX, isDemoUsername } from "@/lib/auth/demo";
 import { BOT_AVATAR } from "@/lib/duel/avatars";
@@ -178,7 +178,7 @@ export async function createDuelMatch(hostUsername: string, options: CreateDuelM
   const themes = isDemo
     ? Array.from({ length: maxRounds }, () => null)
     : await resolveThemes(maxRounds, themeMode, options.themes, mode);
-  const db = getDb();
+  const db = getDuelDb();
   const code = await uniqueMatchCode(db);
   const guestUsername = againstBot ? DUEL_BOT_USERNAME : null;
 
@@ -205,7 +205,7 @@ export async function createDuelMatch(hostUsername: string, options: CreateDuelM
 export type JoinDuelMatchResult = { id: string } | { error: "not_found" | "full" };
 
 export async function joinDuelMatch(code: string, guestUsername: string): Promise<JoinDuelMatchResult> {
-  const db = getDb();
+  const db = getDuelDb();
   const match = await db
     .select()
     .from(duelMatch)
@@ -236,7 +236,7 @@ async function attachGuest(db: DrizzleDb, matchId: string, guestUsername: string
  * Pratique tant qu'on est deux à jouer, à retirer si l'app s'ouvre.
  */
 export async function joinLatestDuelMatch(guestUsername: string): Promise<JoinDuelMatchResult> {
-  const db = getDb();
+  const db = getDuelDb();
   const demo = isDemoUsername(guestUsername);
   const pattern = `${DEMO_USERNAME_PREFIX}%`;
   const match = await db
@@ -295,7 +295,7 @@ async function scoreMatchRounds(
 ): Promise<{ rounds: DuelMatchRoundInfo[]; hostWins: number; guestWins: number; playedRounds: number }> {
   const maxRounds = match.maxRounds;
   const finished = sessions.filter((s) => s.status === "finished");
-  const byId = await getQuestionsByIds(db, [...new Set(finished.flatMap((s) => s.questionIds))]);
+  const byId = await getQuestionsByIds([...new Set(finished.flatMap((s) => s.questionIds))]);
   const allAnswers = finished.length
     ? await db
         .select()
@@ -421,7 +421,7 @@ export interface DuelMatchState {
  * the next round (with its own theme) before responding.
  */
 export async function getDuelMatchState(matchId: string): Promise<DuelMatchState | null> {
-  const db = getDb();
+  const db = getDuelDb();
   const match = await db.select().from(duelMatch).where(eq(duelMatch.id, matchId)).get();
   if (!match) return null;
 
@@ -517,7 +517,7 @@ export async function getDuelMatchState(matchId: string): Promise<DuelMatchState
 }
 
 export async function abandonDuelMatch(matchId: string, username: string) {
-  const db = getDb();
+  const db = getDuelDb();
   // Same reasoning as duelForParticipant in lib/duel/queries.ts: a match id
   // is not a secret, so being signed in can't be what authorises ending
   // someone else's Best of X.
@@ -556,7 +556,7 @@ export interface DuelMatchHistoryRow {
 
 /** Past finished/abandoned matches this user played, most recent first — each row links to /duel/match/[id]. */
 export async function listDuelMatchHistory(username: string): Promise<DuelMatchHistoryRow[]> {
-  const db = getDb();
+  const db = getDuelDb();
   const matches = await db
     .select()
     .from(duelMatch)

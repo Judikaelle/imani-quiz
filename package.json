@@ -8,8 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "test": "tsx --test \"lib/**/*.test.ts\" \"app/**/*.test.ts\"",
-    "db:generate": "drizzle-kit generate",
-    "db:migrate": "tsx lib/db/migrate.ts"
+    "db:generate": "drizzle-kit generate --config drizzle.duel.config.ts",
+    "db:migrate": "tsx lib/db/migrate-duel.ts",
+    "db:migrate:content": "tsx lib/db/migrate.ts"
   },
   "dependencies": {
     "@libsql/client": "^0.17.4",
