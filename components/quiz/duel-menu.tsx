@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { AVATAR_KEY, AVATARS, avatarEmoji, avatarLabel } from "@/lib/duel/avatars";
 import { readHideCode, writeHideCode } from "@/lib/settings";
 
 /** 20px, tracé, currentColor — lisibles à cette taille là où un emoji ne le serait pas. */
@@ -129,11 +130,13 @@ function Slot({
   ready,
   color,
   side,
+  avatar,
 }: {
   name: string | null;
   ready: boolean;
   color: string;
   side: "left" | "right";
+  avatar: string | null;
 }) {
   return (
     <div
@@ -144,7 +147,9 @@ function Slot({
         boxShadow: "0 6px 0 var(--candy-shadow)",
       }}
     >
-      <span className="text-7xl leading-none">{name ? (ready ? "😎" : "🙂") : "❓"}</span>
+      <span className="text-7xl leading-none" title={name ? avatarLabel(avatar) : undefined}>
+        {name ? avatarEmoji(avatar) : "❓"}
+      </span>
       <span className="text-2xl font-black leading-tight" style={{ color: name ? color : "var(--muted-foreground)" }}>
         {name ?? "En attente"}
       </span>
@@ -163,6 +168,44 @@ function Slot({
   );
 }
 
+/**
+ * Le choix de la figure, dans le salon.
+ *
+ * Par partie et non par compte — il n'existe pas de table d'utilisateurs ici,
+ * et c'est de toute façon dans le salon qu'on veut choisir. Le dernier choix
+ * est retenu sur l'appareil et proposé d'emblée, pour que ce soit un geste
+ * facultatif plutôt qu'une case à remplir avant chaque duel.
+ */
+function AvatarPicker({ chosen, onPick }: { chosen: string | null; onPick: (id: string) => void }) {
+  return (
+    <div className="flex flex-col items-center gap-2">
+      <p className="text-[0.65rem] font-black uppercase tracking-[0.25em] text-muted-foreground">Ta figure</p>
+      <div className="flex flex-wrap items-center justify-center gap-1.5">
+        {AVATARS.map((a) => {
+          const active = chosen === a.id;
+          return (
+            <button
+              key={a.id}
+              type="button"
+              onClick={() => onPick(a.id)}
+              aria-pressed={active}
+              aria-label={a.label}
+              title={a.label}
+              className="flex size-11 items-center justify-center rounded-xl border-[3px] text-2xl transition-transform hover:-translate-y-0.5"
+              style={{
+                borderColor: active ? "var(--candy-gold)" : "var(--border)",
+                background: active ? "var(--card)" : "transparent",
+              }}
+            >
+              {a.emoji}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export function DuelMenu({
   code,
   me,
@@ -173,6 +216,9 @@ export function DuelMenu({
   mode,
   timerSeconds,
   onReady,
+  myAvatar,
+  theirAvatar,
+  onPickAvatar,
 }: {
   code: string;
   me: string;
@@ -183,7 +229,17 @@ export function DuelMenu({
   mode: "qcm" | "libre";
   timerSeconds: number;
   onReady: () => void;
+  myAvatar: string | null;
+  theirAvatar: string | null;
+  onPickAvatar: (id: string) => void;
 }) {
+  // Le choix retenu sur l'appareil sert de proposition : on n'impose pas de
+  // choisir, on rappelle simplement le dernier.
+  useEffect(() => {
+    if (myAvatar) return;
+    const remembered = typeof window === "undefined" ? null : window.localStorage.getItem(AVATAR_KEY);
+    if (remembered) onPickAvatar(remembered);
+  }, [myAvatar, onPickAvatar]);
   return (
     <div className="relative z-10 mx-auto flex min-h-[calc(100dvh-9rem)] w-full max-w-6xl flex-col justify-center gap-10 px-10 py-8">
       <div className="duel-drop flex flex-wrap items-baseline gap-x-6 gap-y-2">
@@ -202,7 +258,7 @@ export function DuelMenu({
       {/* Les deux joueurs se font face, le code et le VS entre eux : la
           largeur sert à donner à chacun sa place plutôt qu'à empiler. */}
       <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)_minmax(0,1fr)]">
-        <Slot name={me} ready={myReady} color="var(--candy-p1)" side="left" />
+        <Slot name={me} ready={myReady} color="var(--candy-p1)" side="left" avatar={myAvatar} />
 
         <div className="flex flex-col items-center gap-6 text-center">
           {!them && <CodeCard code={code} />}
@@ -211,10 +267,12 @@ export function DuelMenu({
           </span>
         </div>
 
-        <Slot name={them} ready={theirReady} color="var(--candy-p2)" side="right" />
+        <Slot name={them} ready={theirReady} color="var(--candy-p2)" side="right" avatar={theirAvatar} />
       </div>
 
-      <div className="flex flex-col items-center gap-4 text-center">
+      <div className="flex flex-col items-center gap-5 text-center">
+        {!myReady && <AvatarPicker chosen={myAvatar} onPick={onPickAvatar} />}
+
         <button
           type="button"
           disabled={!them || myReady}

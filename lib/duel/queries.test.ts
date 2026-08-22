@@ -13,6 +13,7 @@ import {
   getDuelState,
   joinDuel,
   joinLatestDuel,
+  setDuelAvatar,
   setDuelConfidence,
   setDuelReady,
   skipDuelRevealBeats,
@@ -328,5 +329,74 @@ describe("l'historique des duels ne compte que des duels", () => {
 
     const ligne = (await listDuelHistory(hote)).find((h) => h.id === id)!;
     assert.equal(ligne.opponent, "Tony");
+  });
+});
+
+describe("setDuelAvatar — la figure choisie dans le salon", () => {
+  /** Un duel en attente, hôte et invité en place. */
+  async function salon() {
+    const { id, code } = await createDuel(HOST, { count: 3, theme: "cg-qcm" });
+    await joinDuel(code, GUEST);
+    return id;
+  }
+  const relire = async (id: string) => (await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!;
+
+  it("écrit la figure de l'hôte sans toucher à celle de l'invité", async () => {
+    const id = await salon();
+    await setDuelAvatar(id, HOST, "renard");
+    const s = await relire(id);
+    assert.equal(s.hostAvatar, "renard");
+    assert.equal(s.guestAvatar, null);
+  });
+
+  it("écrit la figure de l'invité de son côté", async () => {
+    const id = await salon();
+    await setDuelAvatar(id, GUEST, "panda");
+    const s = await relire(id);
+    assert.equal(s.guestAvatar, "panda");
+    assert.equal(s.hostAvatar, null);
+  });
+
+  it("refuse un identifiant hors de la liste", async () => {
+    // La valeur vient d'un appel que n'importe qui peut fabriquer, et rien
+    // d'autre que ces dix figures n'a de rendu prévu à l'écran.
+    const id = await salon();
+    await setDuelAvatar(id, HOST, "dragon-a-trois-tetes");
+    assert.equal((await relire(id)).hostAvatar, null);
+  });
+
+  it("refuse un joueur étranger au duel", async () => {
+    const id = await salon();
+    await setDuelAvatar(id, INTRUS, "lion");
+    const s = await relire(id);
+    assert.equal(s.hostAvatar, null);
+    assert.equal(s.guestAvatar, null);
+  });
+
+  it("n'accepte plus de changement une fois la partie lancée", async () => {
+    // Changer d'apparence en cours de route brouillerait la lecture du
+    // projecteur, qui identifie les joueurs par leur couleur et leur figure.
+    const id = await salon();
+    await setDuelAvatar(id, HOST, "renard");
+    await setDuelReady(id, HOST);
+    await setDuelReady(id, GUEST);
+    await setDuelAvatar(id, HOST, "koala");
+    assert.equal((await relire(id)).hostAvatar, "renard");
+  });
+
+  it("donne au bot sa figure dès la création", async () => {
+    // Il ne passe jamais par le salon : sans ça, il s'affichait avec le
+    // masque de repli, ce qui ressemble à un défaut plutôt qu'à un choix.
+    const { id } = await createDuel(HOST, { count: 3, theme: "cg-qcm", againstBot: true });
+    assert.equal((await relire(id)).guestAvatar, "manchot");
+  });
+
+  it("expose les deux figures dans l'état lu par la salle", async () => {
+    const id = await salon();
+    await setDuelAvatar(id, HOST, "hibou");
+    await setDuelAvatar(id, GUEST, "poulpe");
+    const state = (await getDuelState(id, HOST))!;
+    assert.equal(state.hostAvatar, "hibou");
+    assert.equal(state.guestAvatar, "poulpe");
   });
 });

@@ -246,6 +246,7 @@ export function DuelReveal({
         <div className="grid shrink-0 items-stretch gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)_minmax(0,1fr)]">
           <PlayerColumn
             who={me}
+            avatar={isHost ? state.hostAvatar : state.guestAvatar}
             tone="var(--candy-p1)"
             side="left"
             stake={myStake}
@@ -278,6 +279,7 @@ export function DuelReveal({
 
           <PlayerColumn
             who={them}
+            avatar={isHost ? state.guestAvatar : state.hostAvatar}
             tone="var(--candy-p2)"
             side="right"
             stake={theirStake}
