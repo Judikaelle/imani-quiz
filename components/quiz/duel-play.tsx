@@ -7,6 +7,7 @@ import { registerAdjustable } from "@/lib/gamepad/adjustable-registry";
 import {
   abandonDuelAction,
   advanceDuelRevealAction,
+  setDuelAvatarAction,
   setDuelConfidenceAction,
   setDuelReadyAction,
   skipDuelRevealBeatsAction,
@@ -17,6 +18,7 @@ import { DuelMenu } from "@/components/quiz/duel-menu";
 import { DuelResults } from "@/components/quiz/duel-results";
 import { DuelReveal } from "@/components/quiz/duel-reveal";
 import { type DuelSound, useDuelSounds } from "@/components/quiz/duel-sounds";
+import { AVATAR_KEY } from "@/lib/duel/avatars";
 import { playerName } from "@/lib/duel/display";
 import { NAV_BACK } from "@/lib/nav/transition";
 import type { DuelState } from "@/lib/duel/queries";
@@ -132,6 +134,20 @@ export function DuelPlay({
     const id = setInterval(() => setNow(Date.now()), 250);
     return () => clearInterval(id);
   }, [playing]);
+
+  // Le choix part au serveur — l'adversaire doit voir la figure — et reste sur
+  // l'appareil pour être reproposé au duel suivant.
+  const pickAvatar = useCallback(
+    (id: string) => {
+      try {
+        window.localStorage.setItem(AVATAR_KEY, id);
+      } catch {
+        /* stockage refusé : le choix vaut quand même pour cette partie */
+      }
+      setDuelAvatarAction(duelId, id).then(poll);
+    },
+    [duelId, poll],
+  );
 
   const finishReveal = useCallback(() => setRevealWatched(true), []);
   const advanceReveal = useCallback(
@@ -422,6 +438,9 @@ export function DuelPlay({
     const theirReady = isHost ? state.guestReady : state.hostReady;
     body = (
       <DuelMenu
+        myAvatar={isHost ? state.hostAvatar : state.guestAvatar}
+        theirAvatar={isHost ? state.guestAvatar : state.hostAvatar}
+        onPickAvatar={pickAvatar}
         code={lobbyCode ?? state.code}
         me={playerName(username)}
         them={opponentUsername ? playerName(opponentUsername) : null}

@@ -2,6 +2,7 @@ import { and, desc, eq, isNull, like, ne, notLike, or } from "drizzle-orm";
 import type { DrizzleDb } from "@/lib/db/client";
 import { duelAnswer, duelSession } from "@/lib/db/schema";
 import { DEMO_USERNAME_PREFIX, isDemoUsername } from "@/lib/auth/demo";
+import { BOT_AVATAR, isAvatarId } from "@/lib/duel/avatars";
 import { getDuelDb } from "@/lib/duel/db";
 import { DUEL_BOT_USERNAME, playBotTurn } from "@/lib/duel/bot";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
@@ -89,7 +90,7 @@ export async function createDuel(hostUsername: string, options: CreateDuelOption
       theme: isDemo ? null : theme,
       // Le bot est là et prêt d'emblée : il n'y a personne à attendre, un
       // seul clic sur « Je suis prêt » lance la partie.
-      ...(againstBot ? { guestUsername: DUEL_BOT_USERNAME, guestReady: true } : {}),
+      ...(againstBot ? { guestUsername: DUEL_BOT_USERNAME, guestReady: true, guestAvatar: BOT_AVATAR } : {}),
     })
     .returning()
     .get();
@@ -367,6 +368,30 @@ export async function setDuelConfidence(
     .run();
 }
 
+/**
+ * Choisit sa figure pour ce duel.
+ *
+ * Modifiable tant que la partie n'a pas commencé : le salon est fait pour ça,
+ * et une fois les questions lancées, changer d'apparence en cours de route
+ * brouillerait la lecture du projecteur, qui identifie les deux joueurs par
+ * leur couleur et leur figure.
+ *
+ * L'identifiant est validé contre la liste : la valeur vient d'un appel que
+ * n'importe qui peut fabriquer, et rien d'autre que ces dix figures n'a de
+ * rendu prévu à l'écran.
+ */
+export async function setDuelAvatar(duelId: string, username: string, avatarId: string) {
+  if (!isAvatarId(avatarId)) return;
+  const db = getDuelDb();
+  const session = await duelForParticipant(db, duelId, username);
+  if (!session || session.status !== "waiting") return;
+  await db
+    .update(duelSession)
+    .set(session.hostUsername === username ? { hostAvatar: avatarId } : { guestAvatar: avatarId })
+    .where(eq(duelSession.id, duelId))
+    .run();
+}
+
 export async function abandonDuel(duelId: string, username: string) {
   const db = getDuelDb();
   if (!(await duelForParticipant(db, duelId, username))) return;
@@ -396,6 +421,9 @@ export interface DuelState {
   code: string;
   hostUsername: string;
   guestUsername: string | null;
+  /** Identifiants de lib/duel/avatars.ts, null tant que le joueur n'a pas choisi (ou pour un duel antérieur aux figures). */
+  hostAvatar: string | null;
+  guestAvatar: string | null;
   status: "waiting" | "playing" | "finished" | "abandoned";
   mode: "qcm" | "libre";
   theme: string | null;
@@ -596,6 +624,8 @@ export async function getDuelState(duelId: string, viewerUsername: string): Prom
     code: session.code,
     hostUsername: session.hostUsername,
     guestUsername: session.guestUsername,
+    hostAvatar: session.hostAvatar,
+    guestAvatar: session.guestAvatar,
     status: session.status,
     mode: session.mode,
     theme: session.theme,

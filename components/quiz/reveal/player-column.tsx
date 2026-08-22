@@ -1,5 +1,6 @@
 "use client";
 
+import { avatarEmoji, avatarLabel } from "@/lib/duel/avatars";
 import type { DuelPointsBreakdown } from "@/lib/duel/scoring";
 import { CONFIDENCE_BY_VALUE, type Confidence } from "@/lib/quiz/confidence";
 
@@ -15,6 +16,7 @@ import { CONFIDENCE_BY_VALUE, type Confidence } from "@/lib/quiz/confidence";
  */
 export function PlayerColumn({
   who,
+  avatar,
   tone,
   side,
   stake,
@@ -27,6 +29,7 @@ export function PlayerColumn({
   showPoints,
 }: {
   who: string;
+  avatar: string | null;
   tone: string;
   side: "left" | "right";
   stake: Confidence | null;
@@ -47,11 +50,12 @@ export function PlayerColumn({
     >
       <div className="flex items-center gap-3">
         <span
-          className="flex size-10 shrink-0 items-center justify-center rounded-full text-lg font-black text-white"
+          className="flex size-10 shrink-0 items-center justify-center rounded-full text-xl"
           style={{ background: tone }}
+          title={avatarLabel(avatar)}
           aria-hidden="true"
         >
-          {who.slice(0, 1).toUpperCase()}
+          {avatarEmoji(avatar)}
         </span>
         <span className="truncate text-lg font-black">{who}</span>
         {/* La place de la pastille est tenue dès le départ : la voir
