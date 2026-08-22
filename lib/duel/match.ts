@@ -3,6 +3,7 @@ import { getDb, type DrizzleDb } from "@/lib/db/client";
 import { duelAnswer, duelMatch, duelSession } from "@/lib/db/schema";
 import { DEMO_USERNAME_PREFIX, isDemoUsername } from "@/lib/auth/demo";
 import { DUEL_BOT_USERNAME } from "@/lib/duel/bot";
+import { playerName } from "@/lib/duel/display";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
 import { type MatchThemeMode, RANDOM_THEME, roundsToWin } from "@/lib/duel/match-format";
 import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
@@ -524,7 +525,8 @@ export async function listDuelMatchHistory(username: string): Promise<DuelMatchH
     const opponentWins = isHost ? guestWins : hostWins;
     rows.push({
       id: match.id,
-      opponent: isHost ? match.guestUsername : match.hostUsername,
+      // Nom lisible, pas identité technique — même raison que dans lib/duel/history.ts.
+      opponent: playerName(isHost ? match.guestUsername : match.hostUsername),
       maxRounds: match.maxRounds,
       myWins,
       opponentWins,

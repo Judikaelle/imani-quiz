@@ -316,4 +316,17 @@ describe("l'historique des duels ne compte que des duels", () => {
       "la manche de Playoffs ne doit pas y figurer",
     );
   });
+
+  it("nomme l'adversaire, plutôt que d'afficher son identité technique", async () => {
+    // Un compte de démo s'appelle « demo:Tony|bbb222 » en base, et c'est tel
+    // quel que l'historique l'affichait.
+    const hote = "demo:Lea|aaa111";
+    const invite = "demo:Tony|bbb222";
+    const { id, code } = await createDuel(hote, { count: 3 });
+    await joinDuel(code, invite);
+    await db.update(duelSession).set({ status: "finished" }).where(eq(duelSession.id, id)).run();
+
+    const ligne = (await listDuelHistory(hote)).find((h) => h.id === id)!;
+    assert.equal(ligne.opponent, "Tony");
+  });
 });

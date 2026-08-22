@@ -53,7 +53,7 @@ export default async function DuelStatsPage() {
                     <p className="mb-2 text-[0.7rem] font-black uppercase tracking-[0.3em] text-muted-foreground">
                       {outcome.label}
                     </p>
-                    <p className="candy-title text-6xl" style={{ color: outcome.tone }}>
+                    <p className="text-6xl font-black tabular-nums" style={{ color: outcome.tone }}>
                       {stats[outcome.key]}
                     </p>
                   </div>
