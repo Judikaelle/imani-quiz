@@ -400,3 +400,40 @@ describe("setDuelAvatar — la figure choisie dans le salon", () => {
     assert.equal(state.guestAvatar, "poulpe");
   });
 });
+
+describe("la solution ne quitte pas le serveur pendant la partie", () => {
+  it("retire réponse, formulations acceptées et explication de l'état", async () => {
+    // L'état envoyait la question entière : ouvrir les outils de
+    // développement suffisait à lire la bonne réponse avant de répondre. Un
+    // client empaqueté pour Steam étant entièrement inspectable, le problème
+    // est structurel et pas théorique.
+    const { id, code } = await createDuel(HOST, { count: 3, theme: "cg-qcm" });
+    await joinDuel(code, GUEST);
+    await setDuelReady(id, HOST);
+    await setDuelReady(id, GUEST);
+
+    const state = (await getDuelState(id, HOST))!;
+    const question = state.question as unknown as Record<string, unknown>;
+    assert.ok(question, "une question devrait être en cours");
+    assert.ok(question.question, "l'énoncé doit bien être là");
+    assert.deepEqual(question.choices, ["A", "B", "C", "D"], "les propositions aussi");
+
+    for (const champ of ["answer", "acceptedAnswers", "explanation"]) {
+      assert.equal(champ in question, false, `« ${champ} » n'a rien à faire dans l'état en cours de partie`);
+    }
+    // Et rien d'autre ne doit non plus contenir la réponse en clair.
+    assert.equal(JSON.stringify(state).includes('"answer"'), false, "la réponse figure ailleurs dans l'état");
+  });
+
+  it("rend la solution une fois le duel terminé", async () => {
+    // Au reveal, l'information ne décide plus de rien : elle doit revenir,
+    // sans quoi l'écran de résultats n'a plus rien à montrer.
+    const { id, code } = await createDuel(HOST, { count: 3, theme: "cg-qcm" });
+    await joinDuel(code, GUEST);
+    await db.update(duelSession).set({ status: "finished" }).where(eq(duelSession.id, id)).run();
+
+    const state = (await getDuelState(id, HOST))!;
+    assert.ok(state.results && state.results.length > 0, "les résultats devraient être là");
+    assert.equal(state.results[0].question.answer, "A", "la bonne réponse revient avec les résultats");
+  });
+});
