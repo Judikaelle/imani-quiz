@@ -267,6 +267,18 @@ export interface DuelMatchRoundInfo {
   hostPoints: number | null;
   guestPoints: number | null;
   winner: "host" | "guest" | "draw" | null;
+  /**
+   * De quoi raconter la manche, et pas seulement l'annoncer.
+   *
+   * Le résumé n'avait que les points : ses cartes se réduisaient à deux
+   * nombres et paraissaient vides. scoreDuel calcule déjà tout ceci pour
+   * chaque manche — le porter jusqu'ici ne coûte rien de plus.
+   */
+  hostCorrect: number | null;
+  guestCorrect: number | null;
+  hostBestCombo: number | null;
+  guestBestCombo: number | null;
+  questionCount: number | null;
 }
 
 /**
@@ -320,12 +332,21 @@ async function scoreMatchRounds(
         hostPoints: null,
         guestPoints: null,
         winner: null,
+        hostCorrect: null,
+        guestCorrect: null,
+        hostBestCombo: null,
+        guestBestCombo: null,
+        questionCount: null,
       });
       continue;
     }
 
     let hostPoints: number | null = null;
     let guestPoints: number | null = null;
+    let hostCorrect: number | null = null;
+    let guestCorrect: number | null = null;
+    let hostBestCombo: number | null = null;
+    let guestBestCombo: number | null = null;
     let winner: DuelMatchRoundInfo["winner"] = null;
 
     if (session.status === "finished") {
@@ -340,6 +361,10 @@ async function scoreMatchRounds(
       );
       hostPoints = scored.host.points;
       guestPoints = scored.guest.points;
+      hostCorrect = scored.host.correct;
+      guestCorrect = scored.guest.correct;
+      hostBestCombo = scored.host.bestCombo;
+      guestBestCombo = scored.guest.bestCombo;
       winner = hostPoints > guestPoints ? "host" : hostPoints < guestPoints ? "guest" : "draw";
       if (winner === "host") hostWins++;
       else if (winner === "guest") guestWins++;
@@ -349,7 +374,20 @@ async function scoreMatchRounds(
       playedRounds++;
     }
 
-    rounds.push({ round, theme: session.theme, sessionId: session.id, status: session.status, hostPoints, guestPoints, winner });
+    rounds.push({
+      round,
+      theme: session.theme,
+      sessionId: session.id,
+      status: session.status,
+      hostPoints,
+      guestPoints,
+      winner,
+      hostCorrect,
+      guestCorrect,
+      hostBestCombo,
+      guestBestCombo,
+      questionCount: session.questionIds.length,
+    });
   }
 
   return { rounds, hostWins, guestWins, playedRounds };
@@ -368,6 +406,9 @@ export interface DuelMatchState {
   hostWins: number;
   guestWins: number;
   matchWinner: "host" | "guest" | "draw" | null;
+  /** Les figures choisies au salon de la première manche — elles valent pour tout le match. */
+  hostAvatar: string | null;
+  guestAvatar: string | null;
   rounds: DuelMatchRoundInfo[];
   /** 1-based round to display: the one being played, or — once the match is over — the last one that exists. */
   activeRound: number;
@@ -425,6 +466,11 @@ export async function getDuelMatchState(matchId: string): Promise<DuelMatchState
             hostPoints: null,
             guestPoints: null,
             winner: null,
+            hostCorrect: null,
+            guestCorrect: null,
+            hostBestCombo: null,
+            guestBestCombo: null,
+            questionCount: created.questionIds.length,
           };
         }
       }
@@ -461,6 +507,10 @@ export async function getDuelMatchState(matchId: string): Promise<DuelMatchState
     hostWins,
     guestWins,
     matchWinner,
+    // Choisies au salon de la manche 1, et valables pour tout le match : un
+    // joueur ne rechoisit pas sa figure entre deux manches.
+    hostAvatar: sessions.find((s) => s.matchRound === 1)?.hostAvatar ?? null,
+    guestAvatar: sessions.find((s) => s.matchRound === 1)?.guestAvatar ?? null,
     rounds,
     activeRound: Math.max(1, createdRounds),
   };

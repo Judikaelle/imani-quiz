@@ -181,6 +181,43 @@ describe("l'arbitre du match", () => {
     assert.equal(state.rounds[1].sessionId !== null, true, "le match continue sur la manche suivante");
   });
 
+  it("porte le détail de chaque manche jouée, et rien pour celles qui ne le sont pas", async () => {
+    // Le résumé n'avait que les points : ses cartes se réduisaient à deux
+    // nombres et ne disaient rien de la manche.
+    const id = await startedMatch();
+    await finishRound(id, 1, "host");
+    const state = (await getDuelMatchState(id))!;
+
+    const jouee = state.rounds[0];
+    assert.equal(jouee.questionCount, 3);
+    assert.equal(jouee.hostCorrect, 3, "l'hôte a répondu juste aux trois questions");
+    assert.equal(jouee.guestCorrect, 0);
+    assert.equal(jouee.hostBestCombo, 3, "trois bonnes réponses d'affilée");
+
+    const aVenir = state.rounds[2];
+    assert.equal(aVenir.sessionId, null);
+    assert.equal(aVenir.hostCorrect, null);
+    assert.equal(aVenir.questionCount, null, "une manche non créée n'annonce même pas sa longueur");
+  });
+
+  it("porte les figures du salon jusqu'au résumé du match", async () => {
+    const id = await startedMatch();
+    const manche1 = (await db
+      .select()
+      .from(duelSession)
+      .where(and(eq(duelSession.matchId, id), eq(duelSession.matchRound, 1)))
+      .get())!;
+    await db
+      .update(duelSession)
+      .set({ hostAvatar: "renard", guestAvatar: "poulpe" })
+      .where(eq(duelSession.id, manche1.id))
+      .run();
+
+    const state = (await getDuelMatchState(id))!;
+    assert.equal(state.hostAvatar, "renard");
+    assert.equal(state.guestAvatar, "poulpe");
+  });
+
   it("ne divulgue pas le thème d'une manche qui n'a pas commencé", async () => {
     const id = await startedMatch();
     const state = (await getDuelMatchState(id))!;
