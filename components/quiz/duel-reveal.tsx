@@ -3,20 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import { DuelChart } from "@/components/quiz/duel-chart";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
-import { Bubble } from "@/components/quiz/reveal/bubble";
 import { MOOD, titleFor } from "@/components/quiz/reveal/headline";
-import { PointsBreakdown } from "@/components/quiz/reveal/points-breakdown";
-import { RecapRail } from "@/components/quiz/reveal/recap-rail";
+import { PlayerColumn } from "@/components/quiz/reveal/player-column";
 import { RevealGate } from "@/components/quiz/reveal/reveal-gate";
 import { ScoreBoard } from "@/components/quiz/reveal/score-board";
-import { StakeCard } from "@/components/quiz/reveal/stake-card";
 import { Stinger } from "@/components/quiz/reveal/stinger";
 import { TimeDuel } from "@/components/quiz/reveal/time-duel";
 import { useSharedClock } from "@/components/quiz/reveal/use-shared-clock";
 import { playerName } from "@/lib/duel/display";
 import type { DuelResultRow, DuelState } from "@/lib/duel/queries";
-import { activeGroup, revealScript, shownAt, stepAt, stepBoundaries } from "@/lib/duel/reveal-script";
-import { CONFIDENCE_BY_VALUE, CONFIDENCE_RANK } from "@/lib/quiz/confidence";
+import { revealScript, shownAt, stepAt, stepBoundaries } from "@/lib/duel/reveal-script";
+import { CONFIDENCE_RANK } from "@/lib/quiz/confidence";
 
 /**
  * End-of-duel reveal, run once the duel is over and nothing has been shown
@@ -160,12 +157,6 @@ export function DuelReveal({
     elapsedMs < bounds[script.stingerAfter + 1] + STINGER_MS &&
     tornCard !== headlineCard?.title;
 
-  // In the pari-perdu script one card stands alone; it grows while it does.
-  const spotlitMine = script.id === "pari-perdu" && shown.stakeA && !shown.stakeB;
-  const spotlitTheirs = script.id === "pari-perdu" && shown.stakeB && !shown.stakeA;
-
-  const group = activeGroup(shown);
-
   return (
     <div
       className="relative z-10 mx-auto flex h-[calc(100dvh-5rem)] w-full max-w-5xl flex-col overflow-hidden px-10 py-4 transition-colors duration-700"
@@ -227,136 +218,99 @@ export function DuelReveal({
         </div>
       </div>
 
-      <RecapRail
-        group={group}
-        shown={shown}
-        myStake={myStake}
-        theirStake={theirStake}
-        myCorrect={myCorrect}
-        theirCorrect={theirCorrect}
-        gainedMine={pointsOf(row, true)}
-        gainedTheirs={pointsOf(row, false)}
-      />
+      {/* La scène, fixe. Chaque temps ajoute une information et n'en retire
+          aucune : la question reste posée, les deux colonnes se remplissent
+          côte à côte, la bonne réponse s'installe entre elles.
 
-      {/* Le projecteur : un seul chapitre à la fois, en grand. Ce qui a déjà
-          été révélé vit dans le fil de rappel ci-dessus plutôt que de rester
-          empilé ici — la hauteur ne dépend donc jamais du nombre d'étapes
-          déjà passées, seulement de celle en cours, et l'écran ne déborde
-          jamais. */}
-      <div className="mt-3 flex min-h-0 flex-1 items-center justify-center">
-        {group === 0 && (
-          <div key={row.question.id} className="duel-curtain candy-card w-full px-6 py-8">
-            {row.question.image && typed >= text.length && (
-              // eslint-disable-next-line @next/next/no-img-element -- illustration distante (Wikimedia), pas un asset local optimisable
-              <img src={row.question.image} alt="" className="duel-rise mx-auto mb-4 max-h-32 w-auto rounded-xl border-[3px] border-foreground/15 object-contain" />
-            )}
-            <p className="line-clamp-6 text-center text-2xl font-extrabold leading-snug sm:text-3xl">
-              {text.slice(0, typed)}
-              {typed < text.length && <span className="duel-caret font-normal text-muted-foreground">▌</span>}
-            </p>
-          </div>
-        )}
+          C'est l'inverse de la version précédente, où un seul chapitre
+          occupait le centre puis cédait la place au suivant en se réduisant à
+          une pastille de rappel. On voyait bien l'information en grand, mais
+          elle filait se ranger, et comparer les deux joueurs demandait de
+          relire ailleurs ce qu'on venait de voir. */}
+      <div className="mt-3 flex min-h-0 flex-1 flex-col gap-3">
+        <div key={row.question.id} className="duel-curtain candy-card shrink-0 px-6 py-4">
+          {row.question.image && typed >= text.length && (
+            // eslint-disable-next-line @next/next/no-img-element -- illustration distante (Wikimedia), pas un asset local optimisable
+            <img src={row.question.image} alt="" className="duel-rise mx-auto mb-3 max-h-28 w-auto rounded-xl border-[3px] border-foreground/15 object-contain" />
+          )}
+          <p className="line-clamp-3 text-center text-xl font-extrabold leading-snug sm:text-2xl">
+            {text.slice(0, typed)}
+            {typed < text.length && <span className="duel-caret font-normal text-muted-foreground">▌</span>}
+          </p>
+        </div>
 
-        {group === 1 && (
-          <div className="w-full">
-            <p className="duel-rise mb-3 text-center text-[0.65rem] font-black uppercase tracking-[0.25em] text-muted-foreground">
-              Ce que vous annonciez
-            </p>
-            <div className="flex items-stretch justify-center gap-3">
-              {shown.stakeA ? (
-                <StakeCard who={me} stake={myStake} side="left" outcome={shown.answer ? myCorrect : null} spotlit={spotlitMine} />
-              ) : (
-                <div className="flex flex-1 items-center justify-center rounded-2xl border-[3px] border-dashed border-border px-3 py-8">
-                  <span className="duel-pulse text-4xl text-muted-foreground">?</span>
-                </div>
-              )}
-              <span className="duel-slam self-center text-sm font-black text-muted-foreground">VS</span>
-              {shown.stakeB ? (
-                <StakeCard who={them} stake={theirStake} side="right" outcome={shown.answer ? theirCorrect : null} spotlit={spotlitTheirs} />
-              ) : (
-                <div className="flex flex-1 items-center justify-center rounded-2xl border-[3px] border-dashed border-border px-3 py-8">
-                  <span className="duel-pulse text-4xl text-muted-foreground">?</span>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
+        {/* shrink-0 : les colonnes prennent la hauteur de leur contenu, et
+            non une part égale de la scène. Étirées, elles laissaient un
+            grand vide entre la réponse et la ligne de points, et volaient
+            à la courbe la place dont elle a besoin au dernier temps. */}
+        <div className="grid shrink-0 items-stretch gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)_minmax(0,1fr)]">
+          <PlayerColumn
+            who={me}
+            tone="var(--candy-p1)"
+            side="left"
+            stake={myStake}
+            choice={isHost ? row.hostChoice : row.guestChoice}
+            correct={shown.answer ? myCorrect : null}
+            answeredMs={myMs}
+            breakdown={myBreakdown}
+            showStake={shown.stakeA}
+            showChoice={shown.bubbleA}
+            showPoints={shown.points}
+          />
 
-        {group === 2 && (
-          <div className="w-full max-w-2xl space-y-2.5">
-            <div className="candy-card px-4 py-3">
-              <p className="line-clamp-2 text-sm font-bold text-muted-foreground">{row.question.question}</p>
-              {shown.answer && (
-                <p
-                  className="duel-sweep duel-halo relative mt-2.5 rounded-2xl border-[3px] px-4 py-2.5 text-base font-black"
-                  style={{
-                    ["--duel-halo" as string]: "var(--candy-win)",
-                    borderColor: "var(--candy-win)",
-                    background: "color-mix(in srgb, var(--candy-win) 15%, transparent)",
-                    color: "var(--candy-win-deep)",
-                  }}
-                >
+          <div className="candy-card flex flex-col items-center justify-center gap-3 px-5 py-4 text-center">
+            <p className="text-[0.65rem] font-black uppercase tracking-[0.25em] text-muted-foreground">La bonne réponse</p>
+            {shown.answer ? (
+              <>
+                <p className="duel-sweep candy-title text-3xl" style={{ color: "var(--candy-win)" }}>
                   {row.question.answer}
                 </p>
-              )}
-            </div>
-            {shown.bubbleA && (
-              <Bubble
-                who={me}
-                choice={isHost ? row.hostChoice : row.guestChoice}
-                correct={myCorrect}
-                breakdown={myBreakdown}
-                scoring={shown.points}
-                settled={shown.answer}
-                side="left"
-                stakeEmoji={shown.stakeA && myStake ? CONFIDENCE_BY_VALUE[myStake].emoji : null}
-              />
-            )}
-            {shown.bubbleB && (
-              <Bubble
-                who={them}
-                choice={isHost ? row.guestChoice : row.hostChoice}
-                correct={theirCorrect}
-                breakdown={theirBreakdown}
-                scoring={shown.points}
-                settled={shown.answer}
-                side="right"
-                stakeEmoji={shown.stakeB && theirStake ? CONFIDENCE_BY_VALUE[theirStake].emoji : null}
-              />
-            )}
-            {shown.timeline && myMs !== null && theirMs !== null && (
-              <TimeDuel
-                myMs={myMs}
-                theirMs={theirMs}
-                limitMs={myBreakdown?.limitMs ?? theirBreakdown?.limitMs ?? Math.max(myMs, theirMs)}
-                me={me}
-                them={them}
-              />
+                {row.question.explanation && (
+                  <p className="duel-rise line-clamp-4 text-xs leading-relaxed text-muted-foreground">
+                    {row.question.explanation}
+                  </p>
+                )}
+              </>
+            ) : (
+              <span className="duel-pulse text-4xl text-muted-foreground" aria-hidden="true">?</span>
             )}
           </div>
+
+          <PlayerColumn
+            who={them}
+            tone="var(--candy-p2)"
+            side="right"
+            stake={theirStake}
+            choice={isHost ? row.guestChoice : row.hostChoice}
+            correct={shown.answer ? theirCorrect : null}
+            answeredMs={theirMs}
+            breakdown={theirBreakdown}
+            showStake={shown.stakeB}
+            showChoice={shown.bubbleB}
+            showPoints={shown.points}
+          />
+        </div>
+
+        {shown.timeline && myMs !== null && theirMs !== null && (
+          <TimeDuel
+            myMs={myMs}
+            theirMs={theirMs}
+            limitMs={myBreakdown?.limitMs ?? theirBreakdown?.limitMs ?? Math.max(myMs, theirMs)}
+            me={me}
+            them={them}
+          />
         )}
 
-        {group === 3 && (
-          <div className="w-full max-w-2xl">
-            <PointsBreakdown
-              mine={myBreakdown}
-              theirs={theirBreakdown}
-              myCorrect={myCorrect}
-              theirCorrect={theirCorrect}
-              me={me}
-              them={them}
-            />
-          </div>
-        )}
-
-        {group === 4 && (
+        {/* Le graphique en bandeau, et non plus en chapitre plein écran : il
+            occupait la moitié de l'écran pour deux points sur dix questions. */}
+        {shown.chart && (
           <DuelChart
             mine={minePoints}
             theirs={theirPoints}
             me={me}
             them={them}
             upTo={index + 1}
-            className="duel-drop candy-panel w-full px-4 py-4"
+            className="duel-drop candy-panel min-h-0 flex-1 px-4 py-3"
           />
         )}
       </div>
