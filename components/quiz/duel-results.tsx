@@ -94,8 +94,11 @@ export function DuelResults({
     myTotal.points > theirTotal.points ? "Victoire" : myTotal.points < theirTotal.points ? "Défaite" : "Égalité";
   const top = Math.max(myTotal.points, theirTotal.points, 1);
 
+  // relative z-10 : DuelStage est en position: fixed avec z-index 0, donc il
+  // se peint AU-DESSUS d'un contenu non positionné. Sans cette couche, les
+  // blobs du décor recouvraient les statistiques de fin de duel.
   return (
-    <div className="mx-auto w-full max-w-5xl px-10 py-10">
+    <div className="relative z-10 mx-auto w-full max-w-5xl px-10 py-10">
       <h1 className="duel-boing candy-title mb-1 text-center text-5xl sm:text-6xl" style={{ color: won ? "var(--candy-win)" : "var(--candy-p2)" }}>
         {outcome}
       </h1>
@@ -144,7 +147,11 @@ export function DuelResults({
         ))}
       </div>
 
-      <div className="mb-8">
+      {/* Sur un panneau, et non à même le fond : ces lignes n'ont aucune
+          surface à elles, et le décor du DuelStage se lisait au travers —
+          seul écran où c'était le cas, tout le reste étant posé sur une
+          carte ou un panneau. */}
+      <div className="candy-panel mb-8 px-6 py-3">
         <StatRow
           label="bonnes réponses"
           mine={`${myTotal.correct}/${state.totalQuestions}`}
