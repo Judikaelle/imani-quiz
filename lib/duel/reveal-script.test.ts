@@ -104,22 +104,43 @@ const SCENARIOS: [string, RevealFacts][] = [
 // the UI would silently misbehave rather than throw.
 describe("revealScript — invariants valables pour tous les scénarios", () => {
   for (const [label, facts] of SCENARIOS) {
-    it(`${label} : le graphe apparaît une seule fois, en tout dernier temps`, () => {
+    it(`${label} : la courbe, si elle paraît, ferme le script et n'y paraît qu'une fois`, () => {
       const script = revealScript(facts);
       const chartSteps = script.steps.filter((s) => s.add.chart);
-      assert.equal(chartSteps.length, 1, "le graphe ne doit jamais apparaître deux fois");
-      assert.equal(script.steps.at(-1)?.add.chart, true, "le graphe doit être le tout dernier temps du script");
+      assert.ok(chartSteps.length <= 1, "le graphe ne doit jamais apparaître deux fois");
+      if (chartSteps.length === 1) {
+        assert.equal(script.steps.at(-1)?.add.chart, true, "le graphe doit être le tout dernier temps");
+      }
     });
 
-    it(`${label} : les chapitres (question/confiance/réponse/tableau/graphe) ne reculent jamais et atteignent le graphe`, () => {
+    it(`${label} : hors dépassement, la courbe est réservée à la dernière question`, () => {
+      // La courbe est un résumé : elle closait chaque question, ce qui lui
+      // donnait la moitié de l'écran pour deux points sur dix. Seul le
+      // dépassement la garde en cours de duel — c'est son sujet même, la tête
+      // qui change de main, et rien d'autre ne le raconte.
+      const script = revealScript({ ...facts, last: false });
+      assert.equal(
+        script.steps.some((s) => s.add.chart),
+        script.id === "depassement",
+        `${script.id} : la courbe ne devrait paraître en cours de duel que pour un dépassement`,
+      );
+    });
+
+    it(`${label} : les chapitres ne reculent jamais`, () => {
       const script = revealScript(facts);
+      const avecCourbe = script.steps.some((s) => s.add.chart);
       let prev = 0;
       for (let i = 0; i < script.steps.length; i++) {
         const group = activeGroup(shownAt(script, i));
         assert.ok(group >= prev, `le chapitre a reculé de ${prev} à ${group} au temps ${i}`);
         prev = group;
       }
-      assert.equal(prev, 4, "le dernier temps doit toujours atteindre le chapitre du graphe (4)");
+      assert.equal(prev, avecCourbe ? 4 : 3, "le dernier temps atteint la courbe si elle est là, le tableau sinon");
+    });
+
+    it(`${label} : jouée en dernier, la question gagne la courbe`, () => {
+      const finale = revealScript({ ...facts, last: true });
+      assert.equal(finale.steps.some((s) => s.add.chart), true, "la dernière question se termine toujours sur la courbe");
     });
 
     it(`${label} : shownAt() est monotone — rien ne redevient caché d'un temps à l'autre`, () => {
