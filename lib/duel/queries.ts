@@ -417,6 +417,43 @@ export interface DuelResultRow {
   guestChoice: string | null;
 }
 
+/**
+ * La question telle que le navigateur a le droit de la voir pendant qu'on y
+ * répond : tout sauf ce qui la résout.
+ *
+ * L'état envoyait la question entière, `answer` comprise. Ouvrir les outils de
+ * développement suffisait donc à lire la bonne réponse avant de répondre. La
+ * notation était déjà côté serveur, mais l'information, elle, circulait — et
+ * un client empaqueté pour Steam est entièrement inspectable, ce qui rend le
+ * problème structurel plutôt que théorique.
+ *
+ * La réponse, les formulations acceptées et l'explication n'arrivent qu'au
+ * reveal, par DuelResultRow, une fois qu'elles ne décident plus rien.
+ */
+export type PlayableQuestion = Omit<SessionQuestion, "answer" | "acceptedAnswers" | "explanation">;
+
+/**
+ * Ne garde que ce qui se joue.
+ *
+ * Recopié champ par champ plutôt que déstructuré : ajouter demain une colonne
+ * qui résout la question — un indice, une réponse alternative — la ferait
+ * passer toute seule par une déstructuration, et sans bruit.
+ */
+function withoutSolution(q: SessionQuestion): PlayableQuestion {
+  return {
+    id: q.id,
+    mode: q.mode,
+    question: q.question,
+    choices: q.choices,
+    image: q.image,
+    mnemonic: q.mnemonic,
+    choiceNotes: q.choiceNotes,
+    documentId: q.documentId,
+    documentTitle: q.documentTitle,
+    documentSlug: q.documentSlug,
+  };
+}
+
 export interface DuelState {
   code: string;
   hostUsername: string;
@@ -431,7 +468,7 @@ export interface DuelState {
   guestReady: boolean;
   currentIndex: number;
   totalQuestions: number;
-  question: SessionQuestion | null;
+  question: PlayableQuestion | null;
   questionStartedAtMs: number | null;
   /** This question's own clock, stretched for its length — see questionTimerSeconds. */
   timerSeconds: number;
@@ -633,7 +670,8 @@ export async function getDuelState(duelId: string, viewerUsername: string): Prom
     guestReady: session.guestReady,
     currentIndex: session.currentIndex,
     totalQuestions: session.questionIds.length,
-    question,
+    // Amputée de sa solution : voir PlayableQuestion.
+    question: question ? withoutSolution(question) : null,
     questionStartedAtMs: session.questionStartedAt?.getTime() ?? null,
     timerSeconds: Math.round(limitMs / 1000),
     myAnswered,
