@@ -392,6 +392,16 @@ export async function setDuelAvatar(duelId: string, username: string, avatarId: 
     .run();
 }
 
+/**
+ * Arbitre puis lit — ce que faisait l'ancienne fonction unique, et ce que la
+ * route de sondage veut toujours. Conservée pour que les appelants n'aient
+ * pas à connaître la séparation.
+ */
+export async function getDuelState(duelId: string, viewerUsername: string): Promise<DuelState | null> {
+  await refereeDuel(duelId);
+  return readDuelState(duelId, viewerUsername);
+}
+
 export async function abandonDuel(duelId: string, username: string) {
   const db = getDuelDb();
   if (!(await duelForParticipant(db, duelId, username))) return;
@@ -549,10 +559,28 @@ function questionComplete(
  * safe if both players' polls happen to race — whichever commits first wins,
  * the other's update matches zero rows and just re-reads the fresh state.
  */
-export async function getDuelState(duelId: string, viewerUsername: string): Promise<DuelState | null> {
+/**
+ * Fait avancer la partie : le bot joue s'il doit jouer, et la question tourne
+ * si elle est réglée. C'est la seule fonction qui écrit pour faire progresser
+ * un duel.
+ *
+ * Elle vivait à l'intérieur de getDuelState, si bien que LIRE l'état faisait
+ * avancer le jeu. À deux joueurs cela passe — deux sondages se disputent
+ * l'arbitrage chaque seconde, et la garde sur currentIndex fait que seul le
+ * premier commit. Mais l'arbitrage se trouvait multiplié par le nombre de
+ * lecteurs, ce qui interdit toute montée en charge, et rendait la lecture
+ * impossible à raisonner : on ne pouvait pas observer une partie sans la
+ * pousser.
+ *
+ * La séparer ne change rien au comportement aujourd'hui — la route appelle
+ * l'un puis l'autre. Elle ouvre en revanche la porte : un arbitre appelé par
+ * un ordonnanceur, par un flux poussé, ou par les écritures des joueurs, sans
+ * rien réécrire de la lecture.
+ */
+export async function refereeDuel(duelId: string): Promise<void> {
   const db = getDuelDb();
   let session = await db.select().from(duelSession).where(eq(duelSession.id, duelId)).get();
-  if (!session) return null;
+  if (!session) return;
 
   // The question currently on screen, loaded before the referee runs because
   // its own length decides how long it stays open.
@@ -608,6 +636,27 @@ export async function getDuelState(duelId: string, viewerUsername: string): Prom
       limitMs = questionTimerSeconds(question, session.timerSeconds) * 1000;
     }
   }
+}
+
+/**
+ * Lit l'état d'un duel pour un joueur. N'écrit rien, jamais.
+ *
+ * Un test le vérifie plutôt que de s'en remettre à la relecture : appelée
+ * cent fois sur une question réglée, elle ne doit pas faire tourner le duel
+ * d'un cran.
+ */
+export async function readDuelState(duelId: string, viewerUsername: string): Promise<DuelState | null> {
+  const db = getDuelDb();
+  const session = await db.select().from(duelSession).where(eq(duelSession.id, duelId)).get();
+  if (!session) return null;
+
+  const question: SessionQuestion | null =
+    session.status === "playing"
+      ? ((await getQuestionsByIds([session.questionIds[session.currentIndex]])).get(
+          session.questionIds[session.currentIndex],
+        ) ?? null)
+      : null;
+  const limitMs = questionTimerSeconds(question, session.timerSeconds) * 1000;
 
   const allAnswers = await db.select().from(duelAnswer).where(eq(duelAnswer.duelSessionId, duelId)).all();
 

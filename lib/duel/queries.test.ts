@@ -11,6 +11,8 @@ import {
   advanceDuelReveal,
   createDuel,
   getDuelState,
+  readDuelState,
+  refereeDuel,
   joinDuel,
   joinLatestDuel,
   setDuelAvatar,
@@ -435,5 +437,56 @@ describe("la solution ne quitte pas le serveur pendant la partie", () => {
     const state = (await getDuelState(id, HOST))!;
     assert.ok(state.results && state.results.length > 0, "les résultats devraient être là");
     assert.equal(state.results[0].question.answer, "A", "la bonne réponse revient avec les résultats");
+  });
+});
+
+describe("l'arbitre est sorti de la lecture", () => {
+  /** Un duel dont la question en cours est réglée : les deux ont répondu et misé. */
+  async function questionReglee() {
+    const { id, code } = await createDuel(HOST, { count: 3, theme: "cg-qcm" });
+    await joinDuel(code, GUEST);
+    await setDuelReady(id, HOST);
+    await setDuelReady(id, GUEST);
+    const s = (await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!;
+    const premiere = s.questionIds[0];
+    for (const joueur of [HOST, GUEST]) {
+      await submitDuelAnswer(id, joueur, premiere, "A");
+      await setDuelConfidence(id, joueur, premiere, "high");
+    }
+    return id;
+  }
+  const indice = async (id: string) =>
+    (await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!.currentIndex;
+
+  it("lire cent fois ne fait pas tourner la question", async () => {
+    // C'est toute la raison du découpage : LIRE l'état faisait avancer le
+    // jeu, donc l'arbitrage se trouvait multiplié par le nombre de lecteurs.
+    // À deux joueurs cela passait ; à cinquante, cinquante arbitres se
+    // marchent dessus chaque seconde.
+    const id = await questionReglee();
+    assert.equal(await indice(id), 0);
+
+    for (let i = 0; i < 100; i++) await readDuelState(id, HOST);
+    assert.equal(await indice(id), 0, "la lecture a fait avancer le duel");
+  });
+
+  it("l'arbitre, lui, la fait tourner", async () => {
+    const id = await questionReglee();
+    await refereeDuel(id);
+    assert.equal(await indice(id), 1, "l'arbitre devrait avoir fait tourner la question");
+  });
+
+  it("arbitrer deux fois ne saute pas une question", async () => {
+    // La garde sur currentIndex reste ce qui rend deux arbitres concurrents
+    // inoffensifs : le second ne touche rien.
+    const id = await questionReglee();
+    await Promise.all([refereeDuel(id), refereeDuel(id)]);
+    assert.equal(await indice(id), 1, "deux arbitres simultanés ont sauté une question");
+  });
+
+  it("getDuelState compose toujours les deux", async () => {
+    const id = await questionReglee();
+    const state = (await getDuelState(id, HOST))!;
+    assert.equal(state.currentIndex, 1, "la fonction historique doit arbitrer puis lire");
   });
 });
