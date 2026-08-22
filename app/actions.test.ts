@@ -10,8 +10,8 @@ let db: DrizzleDb;
 let cleanup: () => void;
 
 before(async () => {
-  ({ db, cleanup } = await useTestDb());
-  await seedThemes(db, [{ slug: "cg-histoire", name: "Histoire", questions: 3 }]);
+  ({ contentDb: db, cleanup } = await useTestDb());
+  await seedThemes([{ slug: "cg-histoire", name: "Histoire", questions: 3 }]);
 });
 
 after(() => cleanup());

@@ -31,7 +31,7 @@ let cleanup: () => void;
 
 before(async () => {
   ({ db, cleanup } = await useTestDb());
-  await seedThemes(db, [
+  await seedThemes([
     { slug: "cg-qcm", name: "QCM", questions: 20 },
     { slug: "cg-libre", name: "Libre", questions: 20, mode: "libre", answer: "Marseille" },
   ]);

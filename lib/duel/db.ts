@@ -1,9 +1,5 @@
-import { getDb, type DrizzleDb } from "@/lib/db/client";
-
-// Duels only ever live in one arbiter database, regardless of who's host or
-// guest — Tricky Quiz has a single Turso connection (see lib/db/client.ts),
-// pointed at the same database Hyphe's own getDuelDb() already hardcoded to
-// Pierre's account before this feature was extracted here.
-export function getDuelDb(): DrizzleDb {
-  return getDb();
-}
+// Réexport historique : le moteur de duel appelait getDuelDb() depuis ici bien
+// avant qu'il existe deux bases. La fonction vit désormais dans lib/db/client.ts,
+// à côté de getDb(), puisque c'est le choix de connexion qui les distingue.
+export { getDuelDb } from "@/lib/db/client";
+export type { DrizzleDb } from "@/lib/db/client";

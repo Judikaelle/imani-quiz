@@ -82,8 +82,10 @@ accès si elle manque. Voir [`.env.example`](.env.example) pour le détail.
 
 | Variable | Rôle |
 |---|---|
-| `TURSO_DATABASE_URL` | Base unique, arbitre de tous les duels. `file:./...` en local. |
-| `TURSO_AUTH_TOKEN` | Jeton Turso. Vide pour un fichier local. |
+| `TURSO_DATABASE_URL` | Base de **contenu** (questions, documents) — lue seulement. |
+| `TURSO_AUTH_TOKEN` | Jeton Turso du contenu. Vide pour un fichier local. |
+| `TURSO_DUEL_DATABASE_URL` | Base de **jeu** (duel_*), écrite et migrée par Tricky Quiz. Vide = repli sur la base de contenu. |
+| `TURSO_DUEL_AUTH_TOKEN` | Jeton Turso du jeu. À défaut, celui du contenu est réutilisé. |
 | `AUTH_SECRET` | Clé HMAC signant le cookie de session. La changer déconnecte tout le monde. |
 | `AUTH_USERS` | Roster fixe en JSON — il n'y a pas d'inscription. |
 
@@ -95,8 +97,9 @@ npm run build        # build de production
 npm start            # sert le build
 npm run lint         # eslint
 npm test             # suite node:test (lib/ et app/)
-npm run db:generate  # génère une migration depuis lib/db/schema.ts
-npm run db:migrate   # applique les migrations en attente
+npm run db:generate       # génère une migration de la base de jeu
+npm run db:migrate        # applique les migrations de la base de jeu
+npm run db:migrate:content # bootstrap d'une base de contenu locale seulement
 ```
 
 ## Architecture
@@ -152,15 +155,37 @@ Le schéma est piloté par Drizzle depuis [`lib/db/schema.ts`](lib/db/schema.ts)
 modifier le schéma, `npm run db:generate`, committer la migration produite,
 `npm run db:migrate`.
 
-### Couplage à Hyphe
+### Deux bases, séparées par le droit d'écriture
 
-`lib/db/schema.ts` est une copie mot pour mot de celui de Hyphe, tenue à jour
-à la main, et la base de production est **la même que celle de Hyphe**. Les
-tables `duel_*` sont propres à ce dépôt ; `quiz_question` et `document`
-appartiennent à Hyphe et fournissent le pool de questions réel. La plupart des
-33 migrations ne concernent pas ce projet.
+Le partage ne suit pas l'emplacement des données mais **qui a le droit
+d'écrire** :
 
-C'est la dette structurelle principale du dépôt.
+| Base | Tables | Régime |
+|---|---|---|
+| Jeu | `duel_session`, `duel_answer`, `duel_match` | écrite et migrée par Tricky Quiz seul |
+| Contenu | `quiz_question`, `document`, `document_type`, `entity_type` | appartient à Hyphe — lue seulement, jamais migrée d'ici |
+
+Ce découpage est possible parce qu'**aucune jointure ne traverse les deux
+domaines** (les trois du code partent toutes de `quiz_question`) et qu'aucune
+clé étrangère n'en sort : `duel_session → duel_match`, `duel_answer →
+duel_session`, rien d'autre. Deux connexions suffisent donc, sans réécrire une
+requête — voir `getDb()` et `getDuelDb()` dans
+[`lib/db/client.ts`](lib/db/client.ts).
+
+Il règle au passage un piège : les deux dépôts écrivaient dans la même table
+`__drizzle_migrations`, et Drizzle n'applique que les migrations postérieures
+à la dernière connue. Une migration de Hyphe pouvait donc faire **sauter en
+silence** une migration de Tricky Quiz. Chacun a désormais la sienne.
+
+Les questions restent partagées, avec une source de vérité unique : Hyphe, là
+où elles sont rédigées. Le couplage qui subsiste est celui de la forme de
+`quiz_question`, atténué par le fait que Tricky Quiz n'en sélectionne que les
+colonnes dont il a besoin.
+
+`lib/db/schema.ts` décrit encore les deux domaines ;
+[`lib/db/duel-schema.ts`](lib/db/duel-schema.ts) en isole ce que Tricky Quiz
+possède, et c'est lui seul que drizzle-kit lit pour produire les migrations de
+la base de jeu.
 
 ## Déploiement (Vercel)
 

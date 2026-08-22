@@ -1,5 +1,5 @@
 import { desc, eq, inArray } from "drizzle-orm";
-import type { DrizzleDb } from "@/lib/db/client";
+import { getDb } from "@/lib/db/client";
 import { document, duelSession, quizQuestion } from "@/lib/db/schema";
 import { DEMO_QUESTIONS, isDemoQuestionId } from "@/lib/duel/demo-questions";
 import { getDuelDb } from "@/lib/duel/db";
@@ -27,8 +27,10 @@ const DUEL_NO_REPEAT_SESSIONS = 5;
  */
 /** Exported for lib/duel/match.ts, which draws each match round's questions the same way createDuel does. */
 export async function pickDuelQuestions(count: number, mode: "qcm" | "libre", theme: string | null): Promise<string[]> {
+  // Deux bases : le pool de questions appartient au contenu, la fenêtre de
+  // non-répétition regarde les duels récents.
   const db = getDuelDb();
-  const all = await collectQuestionsWithTypes(db);
+  const all = await collectQuestionsWithTypes(getDb());
   const pool = all.filter((q) => q.mode === mode && matchesTheme(q.types, theme ?? "culture-generale"));
 
   const recent = await db
@@ -63,7 +65,7 @@ export async function pickDuelQuestions(count: number, mode: "qcm" | "libre", th
  * getDuelState, listDuelHistory, scoreMatchRounds — inherits demo support
  * for free from this one function.
  */
-export async function getQuestionsByIds(db: DrizzleDb, ids: string[]): Promise<Map<string, SessionQuestion>> {
+export async function getQuestionsByIds(ids: string[]): Promise<Map<string, SessionQuestion>> {
   if (ids.length === 0) return new Map();
   const demoIds = new Set(ids.filter(isDemoQuestionId));
   const realIds = ids.filter((id) => !demoIds.has(id));
@@ -74,7 +76,9 @@ export async function getQuestionsByIds(db: DrizzleDb, ids: string[]): Promise<M
   }
 
   if (realIds.length > 0) {
-    const rows = await db
+    // getDb() et non la base reçue de l'appelant : ces lignes sont du
+    // contenu, et six appelants sur six passaient celle des duels.
+    const rows = await getDb()
       .select({
         id: quizQuestion.id,
         mode: quizQuestion.mode,

@@ -2,11 +2,12 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { migrate } from "drizzle-orm/libsql/migrator";
-import { getDb, type DrizzleDb } from "@/lib/db/client";
+import { getDb, getDuelDb, type DrizzleDb } from "@/lib/db/client";
 import { document, documentType, entityType, quizQuestion } from "@/lib/db/schema";
 
 /**
- * Une base SQLite jetable pour un fichier de test.
+ * Deux bases SQLite jetables pour un fichier de test — une par domaine, comme
+ * en production.
  *
  * Le moteur de duel est presque entièrement fait d'arbitrage — qui a le droit
  * d'écrire, quand une manche est réglée, quand le match est fini — et rien de
@@ -15,16 +16,26 @@ import { document, documentType, entityType, quizQuestion } from "@/lib/db/schem
  * fichier temporaire : c'est le même client libsql qu'en production, avec les
  * mêmes contraintes (les clés étrangères sont actives, voir app/actions.ts).
  *
- * À appeler dans un `before()`, avant tout appel à getDb() : ce dernier lit
- * la variable d'environnement une fois puis mémorise la connexion. Chaque
- * fichier de test tourne dans son propre processus, donc chacun a la sienne.
+ * Deux fichiers distincts, et non un seul partagé : c'est la seule façon de
+ * vérifier qu'aucune lecture de contenu ne part vers la base de jeu, ni
+ * l'inverse. Avec une base unique, une requête mal aiguillée passerait les
+ * tests et ne casserait qu'en production.
+ *
+ * À appeler dans un `before()`, avant tout appel à getDb()/getDuelDb() : ces
+ * fonctions mémorisent leurs connexions. Chaque fichier de test tourne dans
+ * son propre processus, donc chacun a les siennes.
  */
-export async function useTestDb(): Promise<{ db: DrizzleDb; cleanup: () => void }> {
+export async function useTestDb(): Promise<{ db: DrizzleDb; contentDb: DrizzleDb; cleanup: () => void }> {
   const dir = mkdtempSync(join(tmpdir(), "tricky-quiz-test-"));
-  process.env.TURSO_DATABASE_URL = `file:${join(dir, "test.db")}`;
-  const db = getDb();
-  await migrate(db, { migrationsFolder: "./lib/db/migrations" });
-  return { db, cleanup: () => rmSync(dir, { recursive: true, force: true }) };
+  process.env.TURSO_DATABASE_URL = `file:${join(dir, "content.db")}`;
+  process.env.TURSO_DUEL_DATABASE_URL = `file:${join(dir, "duel.db")}`;
+
+  const contentDb = getDb();
+  await migrate(contentDb, { migrationsFolder: "./lib/db/migrations" });
+  const db = getDuelDb();
+  await migrate(db, { migrationsFolder: "./lib/db/duel-migrations" });
+
+  return { db, contentDb, cleanup: () => rmSync(dir, { recursive: true, force: true }) };
 }
 
 export interface SeededTheme {
@@ -47,7 +58,8 @@ export interface SeededTheme {
  * défaut), ce qui rend l'arbitrage vérifiable sans avoir à relire ce qui a
  * été tiré.
  */
-export async function seedThemes(db: DrizzleDb, themes: SeededTheme[]): Promise<void> {
+export async function seedThemes(themes: SeededTheme[]): Promise<void> {
+  const db = getDb();
   for (const theme of themes) {
     // Identifiants dérivés du slug, pas de l'index : un fichier de test qui
     // sème en deux fois entrerait sinon en collision de clé primaire.

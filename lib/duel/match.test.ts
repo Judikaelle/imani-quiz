@@ -22,7 +22,7 @@ let cleanup: () => void;
 
 before(async () => {
   ({ db, cleanup } = await useTestDb());
-  await seedThemes(db, [
+  await seedThemes([
     { slug: "cg-histoire", name: "Histoire", questions: 20 },
     { slug: "cg-geographie", name: "Géographie", questions: 20 },
     { slug: "cg-sciences", name: "Sciences", questions: 20 },
@@ -363,7 +363,7 @@ describe("le tirage aléatoire respecte le mode du match", () => {
     // cg-solo-libre ne porte que du texte libre : un match en QCM ne doit
     // jamais le tirer, sans quoi la manche n'a plus rien à piocher — et pour
     // une manche créée par l'arbitre, l'exception gèlerait la salle.
-    await seedThemes(db, [{ slug: "cg-solo-libre", name: "Libre pur", questions: 12, mode: "libre" }]);
+    await seedThemes([{ slug: "cg-solo-libre", name: "Libre pur", questions: 12, mode: "libre" }]);
     for (let essai = 0; essai < 12; essai++) {
       const { id } = await createDuelMatch(HOST, { maxRounds: 5, roundQuestions: 3, mode: "qcm" });
       const match = (await db.select().from(duelMatch).where(eq(duelMatch.id, id)).get())!;

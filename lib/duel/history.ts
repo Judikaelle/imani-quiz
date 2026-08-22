@@ -52,7 +52,7 @@ export async function listDuelHistory(username: string): Promise<DuelHistoryRow[
   // Points depend on each question's own clock, which depends on its text —
   // fetched once for every question across every past duel rather than per
   // session.
-  const byId = await getQuestionsByIds(db, [...new Set(sessions.flatMap((s) => s.questionIds))]);
+  const byId = await getQuestionsByIds([...new Set(sessions.flatMap((s) => s.questionIds))]);
 
   return sessions.map((s) => {
     const isHost = s.hostUsername === username;
