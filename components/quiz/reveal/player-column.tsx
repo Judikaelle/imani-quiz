@@ -58,19 +58,28 @@ export function PlayerColumn({
           {avatarEmoji(avatar)}
         </span>
         <span className="truncate text-lg font-black">{who}</span>
-        {/* La place de la pastille est tenue dès le départ : la voir
-            apparaître ne doit pas décaler le nom. */}
-        <span className="ml-auto min-h-6 text-right text-[0.7rem] font-black">
-          {showStake && stake && (
-            <span className="duel-pop inline-flex items-center gap-1 rounded-full px-2 py-1" style={{ background: "var(--accent)", color: "var(--candy-gold)" }}>
-              <span aria-hidden="true">{CONFIDENCE_BY_VALUE[stake].emoji}</span>
-              {CONFIDENCE_BY_VALUE[stake].label}
-            </span>
-          )}
-        </span>
       </div>
 
-      <p className="duel-rise min-h-8 text-xl font-black leading-snug" style={{ color: verdict ?? "var(--foreground)" }}>
+      {/* La certitude, à la taille de la question.
+          Elle tenait dans une pastille de onze pixels au coin du panneau,
+          alors que c'est elle que le duel met en jeu : ce qu'on a osé
+          annoncer avant de savoir. Elle occupe donc une ligne à elle, au même
+          corps que l'énoncé, et sa place est tenue dès le départ pour que son
+          arrivée ne décale pas la réponse en dessous. */}
+      <div className="flex min-h-14 items-center gap-3">
+        {showStake && stake && (
+          <>
+            <span className="duel-pop text-4xl leading-none" aria-hidden="true">
+              {CONFIDENCE_BY_VALUE[stake].emoji}
+            </span>
+            <span className="duel-rise text-xl font-black leading-tight sm:text-2xl" style={{ color: "var(--candy-gold)" }}>
+              {CONFIDENCE_BY_VALUE[stake].label}
+            </span>
+          </>
+        )}
+      </div>
+
+      <p className="duel-rise min-h-8 text-lg font-black leading-snug" style={{ color: verdict ?? "var(--foreground)" }}>
         {showChoice ? (choice ? `« ${choice} »` : "Pas de réponse") : ""}
       </p>
 
