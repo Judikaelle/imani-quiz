@@ -23,7 +23,6 @@ import { playerName } from "@/lib/duel/display";
 import { NAV_BACK } from "@/lib/nav/transition";
 import type { DuelState } from "@/lib/duel/queries";
 import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
-import { answerMatches } from "@/lib/quiz/match";
 
 /** Fisher-Yates, same as lib/quiz/queries.ts's shuffled — duplicated here since that one isn't meant for client bundles (pulls in the db layer via its neighbors). */
 function shuffle<T>(items: T[]): T[] {
@@ -84,7 +83,6 @@ export function DuelPlay({
 }) {
   const [state, setState] = useState<DuelState | null>(null);
   const [now, setNow] = useState(() => Date.now());
-  const [myAnswers, setMyAnswers] = useState<{ questionId: string; correct: boolean }[]>([]);
   const [revealWatched, setRevealWatched] = useState(false);
   const answeringRef = useRef(false);
   const statsSubmittedRef = useRef(false);
@@ -229,12 +227,23 @@ export function DuelPlay({
   useEffect(() => {
     if (state?.status === "finished" && !statsSubmittedRef.current) {
       statsSubmittedRef.current = true;
+      // Composées ici, et non au fil des réponses : le navigateur ne sait
+      // plus si une réponse était bonne — il ne reçoit plus la solution
+      // pendant la partie. Le serveur, lui, l'a corrigée, et la renvoie avec
+      // les résultats, où l'information ne décide plus de rien. La certitude
+      // part au passage, ce que l'ancienne version ne faisait pas.
+      const jeSuisHote = state.hostUsername === username;
+      const miennes = (state.results ?? []).map((r) => ({
+        questionId: r.question.id,
+        correct: (jeSuisHote ? r.hostCorrect : r.guestCorrect) ?? false,
+        confidence: (jeSuisHote ? r.hostConfidence : r.guestConfidence) ?? undefined,
+      }));
       // Les statistiques sont un à-côté : la partie est finie et le reveal
       // se joue sur les tables duel_*. Une base indisponible ne doit pas
       // remonter en rejet non capturé au milieu de l'écran de fin.
-      submitSession(state.theme ?? "culture-generale", myAnswers).catch(() => {});
+      submitSession(state.theme ?? "culture-generale", miennes).catch(() => {});
     }
-  }, [state?.status, state?.theme, myAnswers]);
+  }, [state?.status, state?.theme, state?.results, state?.hostUsername, username]);
 
   const question = state?.question;
   const myAnswered = state?.myAnswered ?? false;
@@ -262,21 +271,16 @@ export function DuelPlay({
   // your mind costs speed rather than being free — the timestamp sent with
   // each change is the one that counts.
   const recordAnswer = useCallback(
-    (correct: boolean, label: string, tone: DuelSound = "pick") => {
+    (label: string, tone: DuelSound = "pick") => {
       if (!question || answeringRef.current) return;
       answeringRef.current = true;
-      // `correct` et `answeredAtMs` ne servent plus qu'à l'affichage immédiat,
-      // le temps que le sondage revienne : c'est submitDuelAnswer qui corrige
-      // et qui chronomètre, sur l'horloge du serveur. Ne rien rebrancher
-      // d'autre dessus — ils étaient autrefois envoyés, et suffisaient à
-      // s'attribuer une bonne réponse instantanée à chaque question.
+      // `answeredAtMs` ne sert plus qu'à afficher le temps mis, le temps que
+      // le sondage revienne : c'est submitDuelAnswer qui chronomètre, sur
+      // l'horloge du serveur. Le navigateur ne sait pas non plus si la
+      // réponse est bonne — et n'a aucune raison de le savoir avant le reveal.
       const answeredAtMs = questionStartedAtMs ? Date.now() - questionStartedAtMs : 0;
       playFx(tone);
       setPick({ questionId: question.id, label, atMs: answeredAtMs });
-      setMyAnswers((prev) => [
-        ...prev.filter((a) => a.questionId !== question.id),
-        { questionId: question.id, correct },
-      ]);
       submitDuelAnswerAction(duelId, question.id, label).then(() => {
         answeringRef.current = false;
         poll();
@@ -299,13 +303,12 @@ export function DuelPlay({
   );
 
   const handleAnswer = useCallback(
-    (choice: string, index: number) =>
-      recordAnswer(choice === question?.answer, choice, PICK_TONES[index % PICK_TONES.length]),
-    [recordAnswer, question],
+    (choice: string, index: number) => recordAnswer(choice, PICK_TONES[index % PICK_TONES.length]),
+    [recordAnswer],
   );
   const handleFreeAnswer = useCallback(() => {
     if (!question || !freeText.trim()) return;
-    recordAnswer(answerMatches(freeText, question.answer, question.acceptedAnswers), freeText.trim());
+    recordAnswer(freeText.trim());
   }, [recordAnswer, question, freeText]);
 
   // Background music — off by default, only shown at all once a track

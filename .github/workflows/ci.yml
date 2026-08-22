@@ -1,0 +1,40 @@
+name: CI
+
+# Sur les poussées vers main et sur chaque proposition de fusion. Jusqu'ici
+# rien ne lançait la suite automatiquement : deux cents tests que personne
+# n'exécute finissent par pourrir, et on ne s'en aperçoit qu'en pleine partie.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Les postinstall d'esbuild sont approuvés dans package.json
+      # (« allowScripts ») : sans eux, tsx — dont dépendent les tests — ne
+      # démarrerait pas.
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      # Les tests montent leurs propres bases SQLite temporaires : aucun
+      # service ni identifiant Turso n'est nécessaire ici.
+      - name: Tests
+        run: npm test
+
+      # Le build est aussi ce qui typecheck le projet : `tsc --noEmit` seul
+      # échoue sur les types que Next génère dans .next/types.
+      # Le build ne touche aucune base : les onze routes sont rendues à la
+      # demande, aucune n'est pré-générée.
+      - name: Build
+        run: npm run build
