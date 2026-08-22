@@ -30,7 +30,20 @@ export function DuelMatchCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
   const router = useRouter();
   const [maxRounds, setMaxRounds] = useState(3);
   const [roundQuestions, setRoundQuestions] = useState(5);
-  const [mode, setMode] = useState<"qcm" | "libre">("qcm");
+  /**
+   * Le mode reste « qcm », et le sélecteur a disparu.
+   *
+   * Les 127 questions en texte libre existent, mais aucune n'est rattachée à
+   * un thème de culture générale — les vingt qu'offre le duel n'en portent pas
+   * une seule. Choisir « Texte libre » échouait donc systématiquement sur
+   * « Aucune question disponible », avec ou sans thème : l'interface promettait
+   * un mode que le contenu ne pouvait pas honorer.
+   *
+   * Le moteur sait toujours le jouer, et les duels déjà enregistrés gardent
+   * leur mode. Il suffira de rendre ces trois lignes le jour où des questions
+   * libres seront rattachées à des thèmes cg-.
+   */
+  const mode = "qcm" as const;
   const [timerSeconds, setTimerSeconds] = useState(15);
   const [themeMode, setThemeMode] = useState<MatchThemeMode>("random-per-round");
   // Indexé par manche, jamais retaillé quand maxRounds change : les entrées
@@ -79,15 +92,6 @@ export function DuelMatchCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
         <label className="flex flex-col gap-1">
           <span className="text-xs text-muted-foreground">Questions par manche</span>
           <Stepper value={roundQuestions} options={MATCH_ROUND_QUESTION_COUNTS} onChange={setRoundQuestions} />
-        </label>
-        <label className="flex flex-col gap-1">
-          <span className="text-xs text-muted-foreground">Mode</span>
-          <Stepper
-            value={mode}
-            options={["qcm", "libre"]}
-            label={(v) => (v === "qcm" ? "QCM" : "Texte libre")}
-            onChange={setMode}
-          />
         </label>
         <label className="flex flex-col gap-1">
           <span className="text-xs text-muted-foreground">Temps par question</span>
