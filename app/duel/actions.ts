@@ -9,6 +9,7 @@ import {
   type CreateDuelOptions,
   joinDuel,
   joinLatestDuel,
+  setDuelAvatar,
   setDuelConfidence,
   setDuelReady,
   skipDuelRevealBeats,
@@ -31,6 +32,11 @@ export async function createDuelAction(options?: CreateDuelOptions) {
 export async function joinDuelAction(code: string): Promise<JoinDuelResult> {
   const username = await requireUsername();
   return joinDuel(code, username);
+}
+
+export async function setDuelAvatarAction(duelId: string, avatarId: string) {
+  const username = await requireUsername();
+  await setDuelAvatar(duelId, username, avatarId);
 }
 
 export async function setDuelReadyAction(duelId: string) {

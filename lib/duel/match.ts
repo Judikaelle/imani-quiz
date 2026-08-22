@@ -2,6 +2,7 @@ import { and, desc, eq, inArray, isNull, like, ne, notLike, or } from "drizzle-o
 import { getDb, type DrizzleDb } from "@/lib/db/client";
 import { duelAnswer, duelMatch, duelSession } from "@/lib/db/schema";
 import { DEMO_USERNAME_PREFIX, isDemoUsername } from "@/lib/auth/demo";
+import { BOT_AVATAR } from "@/lib/duel/avatars";
 import { DUEL_BOT_USERNAME } from "@/lib/duel/bot";
 import { playerName } from "@/lib/duel/display";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
@@ -61,6 +62,9 @@ async function createRoundSession(db: DrizzleDb, match: MatchRow, round: number,
       hostUsername: match.hostUsername,
       guestUsername: match.guestUsername,
       guestReady: match.guestUsername === DUEL_BOT_USERNAME,
+      // Le bot ne passe jamais par le salon : sa figure est posée ici, sinon
+      // chaque manche l'afficherait avec le masque de repli.
+      guestAvatar: match.guestUsername === DUEL_BOT_USERNAME ? BOT_AVATAR : null,
       questionIds,
       mode: match.mode,
       timerSeconds: match.timerSeconds,

@@ -326,6 +326,13 @@ export const duelSession = sqliteTable(
   questionStartedAt: integer("question_started_at", { mode: "timestamp" }),
   hostReady: integer("host_ready", { mode: "boolean" }).notNull().default(false),
   guestReady: integer("guest_ready", { mode: "boolean" }).notNull().default(false),
+  // La figure choisie dans le salon (voir lib/duel/avatars.ts), par partie et
+  // non par compte : il n'existe pas de table d'utilisateurs ici, et c'est de
+  // toute façon dans le salon qu'on veut la choisir. Nullable, donc sans
+  // effet sur les duels déjà joués ni sur le code hérité de knowledge-base,
+  // qui écrit dans cette même table sans connaître ces colonnes.
+  hostAvatar: text("host_avatar"),
+  guestAvatar: text("guest_avatar"),
   // Which question the end-of-duel reveal is currently showing. Shared, not
   // per-client: the reveal is watched together, and either player advances it
   // for both — same reason questionStartedAt is server-side during play.
