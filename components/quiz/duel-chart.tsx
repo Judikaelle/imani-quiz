@@ -71,9 +71,13 @@ export function DuelChart({
     if (before !== 0 && after !== 0 && before !== after) crossing = i;
   }
 
+  // Colonne flex : le SVG suivait sa seule largeur (viewBox + w-full), donc
+  // sa hauteur tombait du ratio et débordait du cadre qu'on lui donnait.
+  // En flex-1/min-h-0 il se cale sur la hauteur disponible et se contente de
+  // se centrer dedans.
   return (
-    <div className={className}>
-      <div className="mb-1 flex justify-center gap-4 text-xs font-bold">
+    <div className={`flex flex-col ${className}`}>
+      <div className="mb-1 flex shrink-0 justify-center gap-4 text-xs font-bold">
         <span className="flex items-center gap-1.5">
           <i className="size-3 rounded-full" style={{ background: "var(--candy-p1)" }} />
           {me}
@@ -85,7 +89,7 @@ export function DuelChart({
       </div>
       <svg
         viewBox={`0 0 ${W} ${H}`}
-        className="w-full overflow-visible"
+        className="min-h-0 w-full flex-1 overflow-visible"
         role="img"
         aria-label={`Score cumulé : ${me} ${cumMine[limit]}, ${them} ${cumTheirs[limit]} après ${limit} question${limit > 1 ? "s" : ""}.`}
       >

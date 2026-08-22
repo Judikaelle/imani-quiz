@@ -67,17 +67,20 @@ function build(id: string, label: string, mood: RevealMood, steps: RevealStep[],
 }
 
 /**
- * Chaque question se termine par la courbe, jamais avant.
+ * La courbe termine la DERNIÈRE question, et elle seule.
+ *
+ * Elle closait chaque question, ce qui lui donnait la moitié de l'écran pour
+ * deux points sur dix questions, et forçait la scène à lui réserver une place
+ * dont elle n'avait presque jamais l'usage. C'est un résumé : il n'a de sens
+ * qu'une fois toutes les questions passées, et il a alors la place de
+ * s'afficher pour de bon.
  *
  * Appliqué après coup plutôt que dans chaque scénario : les branches
  * s'arrêtent dès qu'elles reconnaissent leur cas, et n'ont pas à se soucier
- * chacune de poser ce dernier temps. Le graphe reste cependant caché tant que
- * ce temps n'est pas atteint (voir shown.chart côté composant) — le suspense
- * du reveal tient à ce qu'aucun graphe ne soit visible avant son tour, question
- * après question, pas seulement à la toute fin du duel.
+ * chacune de poser ce dernier temps.
  */
-function withChartStep(script: RevealScript): RevealScript {
-  if (script.steps.some((s) => s.add.chart)) return script;
+function withChartStep(script: RevealScript, last: boolean): RevealScript {
+  if (!last || script.steps.some((s) => s.add.chart)) return script;
   const steps: RevealStep[] = [...script.steps, { ms: 4200, add: { chart: true }, sound: { name: "rollup" } }];
   return { ...script, steps, totalMs: steps.reduce((n, s) => n + s.ms, 0) };
 }
@@ -105,6 +108,9 @@ export function revealScript(f: RevealFacts): RevealScript {
   const onARun = (f.correctA === true || f.correctB === true) && (rA >= 2 || rB >= 2);
   const pointsSound: DuelSound = onARun ? "sparkle" : "coin";
 
+  /** Chaque branche se termine par là ; seule la dernière question y gagne la courbe. */
+  const finish = (script: RevealScript) => withChartStep(script, f.last);
+
   // --- Le désert : personne n'a trouvé. Quatre temps au lieu de sept.
   // C'est le script qui protège le rythme de tous les autres : un échec
   // partagé n'a pas de récit, il n'a pas à durer.
@@ -112,7 +118,7 @@ export function revealScript(f: RevealFacts): RevealScript {
     // Deux joueurs qui s'avançaient et se trompent tous les deux, ce n'est
     // pas le même désert qu'un double haussement d'épaules.
     const bothBold = rA >= 3 && rB >= 3;
-    return withChartStep(build(
+    return finish(build(
       bothBold ? "double-faute" : "desert",
       bothBold ? "Double faute" : "Le désert",
       bothBold ? "fall" : "muted",
@@ -131,7 +137,7 @@ export function revealScript(f: RevealFacts): RevealScript {
   const boldWrong = (rA >= 3 && f.correctA === false && f.correctB) || (rB >= 3 && f.correctB === false && f.correctA);
   if (boldWrong) {
     const boldIsA = rA >= 3 && f.correctA === false;
-    return withChartStep(build(
+    return finish(build(
       "pari-perdu",
       "Le pari perdu",
       "fall",
@@ -151,7 +157,7 @@ export function revealScript(f: RevealFacts): RevealScript {
   // paire la plus parlante de l'échelle, quel que soit le résultat — on
   // dévoile donc les deux annonces avant tout, l'une après l'autre.
   if (Math.abs(rA - rB) >= 3 && rA >= 0 && rB >= 0) {
-    return withChartStep(build(
+    return finish(build(
       "extremes",
       "Tout les oppose",
       "swing",
@@ -170,7 +176,7 @@ export function revealScript(f: RevealFacts): RevealScript {
   // --- Aucun ne cède : les deux se sont avancés et les deux ont tenu. Le
   // chrono est alors la seule chose qui reste à départager.
   if (bothRight && rA >= 3 && rB >= 3) {
-    return withChartStep(build(
+    return finish(build(
       "aucun-ne-cede",
       "Aucun ne cède",
       "duel",
@@ -188,7 +194,7 @@ export function revealScript(f: RevealFacts): RevealScript {
 
   // --- La chatte : les deux au hasard, les deux justes. Les dés roulent.
   if (bothRight && rA <= 1 && rB <= 1) {
-    return withChartStep(build(
+    return finish(build(
       "la-chatte",
       "La chatte",
       "luck",
@@ -206,7 +212,7 @@ export function revealScript(f: RevealFacts): RevealScript {
   // --- Le duel serré : les deux ont bon à moins d'une seconde. Tout arrive
   // en miroir, rien ne les départage jusqu'à la frise des temps.
   if (bothRight && gap !== null && gap < 1000) {
-    return withChartStep(build(
+    return finish(build(
       "photo-finish",
       "Le duel serré",
       "duel",
@@ -231,7 +237,7 @@ export function revealScript(f: RevealFacts): RevealScript {
   // identiques plutôt que de le laisser se remarquer en passant.
   const confidenceTie = rA === rB && rA >= 0;
   if (confidenceTie) {
-    return withChartStep(build(
+    return finish(build(
       "meme-mise",
       "Même mise",
       "duel",
@@ -250,7 +256,7 @@ export function revealScript(f: RevealFacts): RevealScript {
   // le graphe, normalement réservé à la fin, surgit pour dessiner le
   // croisement, puis se replie.
   if (f.leadChanged || f.last) {
-    return withChartStep(build(
+    return finish(build(
       f.last ? "verdict" : "depassement",
       f.last ? "La dernière" : "Le dépassement",
       "swing",
@@ -269,7 +275,7 @@ export function revealScript(f: RevealFacts): RevealScript {
   }
 
   // --- Le déroulé ordinaire.
-  return withChartStep(build(
+  return finish(build(
     "standard",
     "",
     "normal",
