@@ -1,0 +1,60 @@
+import { ViewTransition } from "react";
+import Link from "next/link";
+import { CHANGELOG, KIND_LABEL, KIND_TONE } from "@/lib/changelog";
+import { NAV_BACK, navTransition } from "@/lib/nav/transition";
+
+/**
+ * Ce qui a changé dans le jeu, lisible depuis le menu.
+ *
+ * Le journal vient du code (lib/changelog.ts) et part donc avec le
+ * déploiement : ce qu'on lit ici correspond toujours à ce qu'on a sous les
+ * doigts, ce qu'un journal en base ne garantirait pas.
+ */
+const dateLongue = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+
+export default function NouveautesPage() {
+  return (
+    <ViewTransition {...navTransition}>
+      <div className="relative z-10 mx-auto w-full max-w-4xl px-10 py-10">
+        <div className="mb-8 flex flex-wrap items-baseline gap-x-6 gap-y-2">
+          <Link href="/" transitionTypes={[NAV_BACK]} className="text-xs text-muted-foreground hover:text-foreground">
+            ← Menu
+          </Link>
+          <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-gold)" }}>
+            Nouveautés
+          </h1>
+        </div>
+
+        <div className="flex flex-col gap-6">
+          {CHANGELOG.map((release) => (
+            <section key={release.date} className="candy-card p-7">
+              <div className="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <h2 className="text-xl font-black">{release.title}</h2>
+                <time dateTime={release.date} className="text-xs text-muted-foreground">
+                  {dateLongue(release.date)}
+                </time>
+              </div>
+
+              <ul className="flex flex-col gap-3.5">
+                {release.entries.map((entry) => (
+                  <li key={entry.text} className="flex gap-3.5">
+                    {/* Largeur fixe : les étiquettes alignées laissent lire la
+                        colonne de texte comme un paragraphe, pas comme un tableau. */}
+                    <span
+                      className="mt-0.5 w-20 shrink-0 text-right text-[0.65rem] font-black uppercase tracking-wider"
+                      style={{ color: KIND_TONE[entry.kind] }}
+                    >
+                      {KIND_LABEL[entry.kind]}
+                    </span>
+                    <span className="text-sm leading-relaxed text-muted-foreground">{entry.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </div>
+    </ViewTransition>
+  );
+}

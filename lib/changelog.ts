@@ -1,0 +1,76 @@
+/**
+ * Le journal des nouveautés, tel qu'il s'affiche dans le jeu.
+ *
+ * Il vit dans le code, et non en base : ce qui est écrit ici part avec le
+ * déploiement, donc ce qu'un joueur lit correspond toujours à ce qu'il a sous
+ * les doigts. Un journal en base annoncerait des nouveautés pas encore
+ * livrées, ou tairait celles qui le sont.
+ *
+ * Il ne raconte que ce qui se voit en jouant. Les refontes internes — moteur,
+ * bases de données, tests — n'y figurent pas : elles comptent beaucoup pour le
+ * projet et rien pour la partie en cours.
+ */
+export type ChangeKind = "ajout" | "correctif" | "changement";
+
+export interface ChangeEntry {
+  kind: ChangeKind;
+  text: string;
+}
+
+export interface Release {
+  /** ISO, pour trier et formater ; l'affichage se charge de la mise en français. */
+  date: string;
+  title: string;
+  entries: ChangeEntry[];
+}
+
+export const KIND_LABEL: Record<ChangeKind, string> = {
+  ajout: "Nouveau",
+  correctif: "Corrigé",
+  changement: "Modifié",
+};
+
+export const KIND_TONE: Record<ChangeKind, string> = {
+  ajout: "var(--candy-win)",
+  correctif: "var(--candy-p1)",
+  changement: "var(--candy-gold)",
+};
+
+/** La plus récente en tête. */
+export const CHANGELOG: Release[] = [
+  {
+    date: "2026-08-22",
+    title: "Les figures, et un projecteur qui ne cache plus rien",
+    entries: [
+      { kind: "ajout", text: "Chaque joueur choisit sa figure dans le salon, parmi dix. Elle le suit ensuite partout : au duel, au projecteur, sur le résumé du match." },
+      { kind: "changement", text: "Le projecteur ne fait plus défiler les informations une par une pour les ranger ensuite. Question, mises et réponses restent à l'écran côte à côte, du début à la fin." },
+      { kind: "changement", text: "La certitude s'affiche en grand, à la taille de la question. C'est ce que le duel met en jeu : ce qu'on a osé annoncer avant de savoir." },
+      { kind: "changement", text: "La courbe des scores est réservée à la dernière question, où elle résume le duel, au lieu de clore chacune d'elles." },
+      { kind: "ajout", text: "L'écran de chargement prend la typographie du jeu, sur le décor plutôt qu'à sa place. Il ne s'affiche pas du tout quand l'attente est brève." },
+      { kind: "changement", text: "Le résumé du match dit qui a remporté chaque manche, avec le nombre de bonnes réponses et la meilleure série." },
+      { kind: "correctif", text: "Les scores redeviennent lisibles : les chiffres étaient dessinés dans la police des titres, où un zéro ressemble à tout sauf à un zéro." },
+      { kind: "correctif", text: "Le décor ne recouvre plus le contenu sur les écrans de fin de duel et de projecteur." },
+      { kind: "correctif", text: "L'historique nomme les adversaires au lieu d'afficher leur identifiant technique." },
+      { kind: "changement", text: "Réglages à la manette : A pour entrer dans un curseur, ◀ ▶ pour changer, B pour en sortir. Avant, les flèches réglaient sans qu'on l'ait demandé, ce qui rendait la navigation horizontale impossible." },
+      { kind: "changement", text: "Les écrans de configuration n'affichent plus que les cinq dernières parties. L'historique complet vit dans les statistiques." },
+      { kind: "correctif", text: "L'historique des duels ne compte plus les manches de Playoffs comme des duels à part entière." },
+      { kind: "changement", text: "Le mode « Texte libre » est retiré : aucune question de culture générale n'y était rattachée, et le choisir échouait à tous les coups." },
+      { kind: "correctif", text: "La bonne réponse ne transite plus par le navigateur pendant la partie. Elle n'arrive qu'au projecteur, quand elle ne décide plus de rien." },
+    ],
+  },
+  {
+    date: "2026-08-21",
+    title: "Le jeu passe en grand écran",
+    entries: [
+      { kind: "changement", text: "Tous les écrans sont repensés pour un écran d'ordinateur : menu en liste verticale, configurations en deux colonnes, salon en vis-à-vis, propositions en 2×2." },
+      { kind: "ajout", text: "Un écran Options : plein écran, volumes de la musique et des bruitages, rappel des commandes manette, et le compte." },
+      { kind: "ajout", text: "Un bouton plein écran en haut à droite, présent sur tous les écrans." },
+      { kind: "ajout", text: "Le code du salon se copie d'un clic, et se masque pour qui diffuse sa partie — le bouton copier continue de fonctionner." },
+      { kind: "correctif", text: "Playoffs : le code affiché est enfin celui qui fait entrer. On peut aussi rejoindre sans code, comme pour un duel." },
+      { kind: "ajout", text: "Playoffs : le thème de chaque manche est annoncé sur un carton, au démarrage de la manche." },
+      { kind: "correctif", text: "Playoffs : un match gagné n'est plus déclaré nul quand personne n'atteint le nombre de manches requis." },
+      { kind: "correctif", text: "Playoffs : la partie ne reste plus bloquée après la dernière manche, et le résultat du match redevient atteignable." },
+      { kind: "ajout", text: "Playoffs : le thème de chaque manche peut être tiré au sort, unique pour tout le match, ou choisi manche par manche." },
+    ],
+  },
+];
