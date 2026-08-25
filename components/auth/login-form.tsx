@@ -53,7 +53,7 @@ export function LoginForm({ next }: { next: string }) {
         <input
           value={displayName}
           onChange={(e) => setDisplayName(e.target.value)}
-          placeholder="Ton prénom (affiché aux autres joueurs)"
+          placeholder="Ton prénom (affiché à ton adversaire)"
           maxLength={24}
           className={`${inputClass} duel-drop`}
         />

@@ -2,10 +2,12 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { abandonDuelAction } from "@/app/duel/actions";
+import { abandonDuelMatchAction } from "@/app/duel/match/actions";
 import { IconBack, IconCompress, IconExpand, IconHome, IconVolume } from "@/components/ui/icons";
 import { readMaster, useMasterVolume, writeMaster } from "@/lib/audio";
 import { registerAdjustable } from "@/lib/gamepad/adjustable-registry";
-import { isInGame, parentOf } from "@/lib/nav/routes";
+import { abandonTargetOf, isInGame, parentOf } from "@/lib/nav/routes";
 import { NAV_BACK } from "@/lib/nav/transition";
 import { toggleFullscreen, useIsFullscreen } from "@/lib/fullscreen";
 
@@ -40,6 +42,19 @@ export function SystemBar() {
     if (master > 0) avantCoupure.current = master;
   }, [master]);
 
+  /**
+   * L'abandon effectif, déduit de l'adresse.
+   *
+   * La confirmation annonce que la partie sera abandonnée et l'adversaire
+   * averti : il faut donc que ce soit vrai. Partir sans le dire au serveur
+   * laissait l'autre attendre devant un salon que plus personne ne regardait.
+   */
+  const abandonner = useCallback(async (): Promise<void> => {
+    const cible = abandonTargetOf(pathname);
+    if (!cible) return;
+    await (cible.kind === "match" ? abandonDuelMatchAction(cible.id) : abandonDuelAction(cible.id));
+  }, [pathname]);
+
   // Quitter une salle, c'est abandonner la partie. Ailleurs, demander
   // confirmation serait une friction gratuite.
   const aller = useCallback(
@@ -68,7 +83,7 @@ export function SystemBar() {
   return (
     <>
       {parent && (
-        <div className="fixed left-4 top-4 z-50 flex gap-2">
+        <nav aria-label="Navigation du jeu" className="fixed left-4 top-4 z-50 flex gap-2">
           <button type="button" onClick={() => aller(parent.href)} className={BOUTON} title={`Retour — ${parent.label}`} aria-label={`Retour vers ${parent.label}`}>
             <IconBack />
           </button>
@@ -77,10 +92,10 @@ export function SystemBar() {
               <IconHome />
             </button>
           )}
-        </div>
+        </nav>
       )}
 
-      <div className="fixed right-4 top-4 z-50 flex items-center gap-2">
+      <div role="group" aria-label="Réglages" className="fixed right-4 top-4 z-50 flex items-center gap-2">
         <div className="flex items-center gap-2 rounded-xl border-[3px] border-border bg-card px-3 py-1.5">
           <button
             type="button"
@@ -120,22 +135,30 @@ export function SystemBar() {
       </div>
 
       {aConfirmer && (
-        <div className="fixed inset-0 z-[60] grid place-items-center bg-black/70 px-6">
+        <div role="alertdialog" aria-modal="true" aria-labelledby="titre-abandon" className="fixed inset-0 z-[60] grid place-items-center bg-black/70 px-6">
           <div className="candy-card max-w-md p-8 text-center">
-            <p className="candy-title mb-2 text-3xl">Quitter la partie ?</p>
+            <p id="titre-abandon" className="candy-title mb-2 text-3xl">Quitter la partie ?</p>
             <p className="mb-7 text-sm text-muted-foreground">
               Elle sera abandonnée, et ton adversaire en sera averti.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <button
                 type="button"
-                onClick={() => { const h = aConfirmer; setAConfirmer(null); router.push(h, { transitionTypes: [NAV_BACK] }); }}
+                onClick={async () => {
+                  const h = aConfirmer;
+                  setAConfirmer(null);
+                  // L'abandon d'abord, la navigation ensuite : partir avant
+                  // que le serveur l'ait enregistré rend l'écran suivant plus
+                  // rapide et l'information fausse.
+                  await abandonner();
+                  router.push(h, { transitionTypes: [NAV_BACK] });
+                }}
                 className="candy-btn px-6 py-3 text-base text-white"
                 style={{ background: "var(--candy-lose)", borderColor: "var(--candy-p2-deep)" }}
               >
                 Quitter
               </button>
-              <button type="button" onClick={() => setAConfirmer(null)} className="candy-btn bg-card px-6 py-3 text-base">
+              <button type="button" autoFocus onClick={() => setAConfirmer(null)} className="candy-btn bg-card px-6 py-3 text-base">
                 Continuer à jouer
               </button>
             </div>

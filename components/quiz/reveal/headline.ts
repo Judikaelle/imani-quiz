@@ -18,7 +18,7 @@ export const MOOD: Record<RevealMood, { tone: string; wash: string }> = {
  */
 const LUCK_LINES = [
   { title: "Cul béni", subtitle: "Deux fois au hasard, deux fois juste." },
-  { title: "Sacrés veinards", subtitle: "Personne ne savait. Tout le monde a bon." },
+  { title: "Sacrée veine", subtitle: "Personne ne savait. Tout le monde a bon." },
   { title: "Cul bordé de nouilles", subtitle: "Le hasard vous doit une fière chandelle." },
 ];
 
@@ -60,12 +60,12 @@ export function titleFor(
 
   switch (id) {
     case "desert":
-      return { title: "Personne", subtitle: "Ni l'un ni l'autre. On passe.", tone: "var(--muted-foreground)", joker: false };
+      return { title: "Personne", subtitle: "Ni d'un côté, ni de l'autre. On passe.", tone: "var(--muted-foreground)", joker: false };
     case "double-faute":
-      return { title: "Double faute", subtitle: "Sûrs de vous. Tous les deux à côté.", tone: "var(--candy-lose)", joker: true };
+      return { title: "Double faute", subtitle: "Belle assurance de part et d'autre. Et deux fois à côté.", tone: "var(--candy-lose)", joker: true };
     case "aucun-ne-cede":
       return {
-        title: "Aucun ne cède",
+        title: "Personne ne cède",
         subtitle: gap !== null ? `${formatSeconds(gap)} pour départager.` : "Le chrono tranche.",
         tone: "var(--candy-p1)",
         joker: false,
@@ -73,8 +73,8 @@ export function titleFor(
     case "extremes": {
       if (mineOk === theirsOk) {
         return mineOk
-          ? { title: "Même résultat", subtitle: "L'un savait. L'autre a deviné.", tone: "var(--candy-p1)", joker: false }
-          : { title: "Personne", subtitle: "Ni celui qui doutait, ni celui qui savait.", tone: "var(--muted-foreground)", joker: false };
+          ? { title: "Même résultat", subtitle: "Un savoir d'un côté, une intuition de l'autre.", tone: "var(--candy-p1)", joker: false }
+          : { title: "Personne", subtitle: "Ni le doute, ni la certitude.", tone: "var(--muted-foreground)", joker: false };
       }
       // Celui qui doutait a-t-il eu raison ? C'est le retournement le plus net
       // du jeu, et le seul autre à mériter le joker.

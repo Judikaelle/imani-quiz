@@ -25,7 +25,7 @@ const ACCUEIL: Destination = { href: "/", label: "Menu" };
  * n'avait pas commencé.
  */
 const ECRANS_MENU = new Set(["/duel/match", "/duel/stats"]);
-const estSalleDuel = (pathname: string) => /^\/duel\/[^/]+$/.test(pathname) && !ECRANS_MENU.has(pathname);
+export const estSalleDuel = (pathname: string) => /^\/duel\/[^/]+$/.test(pathname) && !ECRANS_MENU.has(pathname);
 const estSalleMatch = (pathname: string) => /^\/duel\/match\/[^/]+$/.test(pathname);
 
 /**
@@ -49,4 +49,48 @@ export function parentOf(pathname: string): Destination | null {
  */
 export function isInGame(pathname: string): boolean {
   return estSalleMatch(pathname) || estSalleDuel(pathname);
+}
+
+/**
+ * Le nom d'un écran, tel qu'il est annoncé au changement de page.
+ *
+ * Une navigation côté client ne recharge pas le document : sans annonce, un
+ * lecteur d'écran reste muet et le focus demeure sur le lien qu'on vient de
+ * quitter. Ces libellés sont ceux du menu, pour que ce qui est entendu
+ * corresponde à ce qui a été choisi.
+ */
+const TITRES: Record<string, string> = {
+  "/": "Menu principal",
+  "/duel": "Duel",
+  "/duel/match": "Playoffs",
+  "/duel/stats": "Statistiques",
+  "/options": "Options",
+  "/nouveautes": "Nouveautés",
+  "/login": "Connexion",
+};
+
+export function titleOf(pathname: string): string {
+  const connu = TITRES[pathname];
+  if (connu) return connu;
+  if (estSalleMatch(pathname)) return "Salon des Playoffs";
+  if (estSalleDuel(pathname)) return "Salon du duel";
+  return "Tricky Quiz";
+}
+
+/**
+ * La partie à abandonner en quittant cet écran, s'il y en a une.
+ *
+ * La barre système est globale et ne connaît ni le duel ni le match qu'elle
+ * a sous les yeux : elle les lit dans l'adresse. Déduire ici plutôt que dans
+ * le composant permet de vérifier qu'un écran du menu — /duel/match, qui a
+ * la forme d'une salle sans en être une — n'abandonne rien du tout.
+ */
+export type AbandonTarget = { kind: "duel" | "match"; id: string };
+
+export function abandonTargetOf(pathname: string): AbandonTarget | null {
+  const match = /^\/duel\/match\/([^/]+)$/.exec(pathname);
+  if (match) return { kind: "match", id: match[1] };
+  const duel = /^\/duel\/([^/]+)$/.exec(pathname);
+  if (duel && estSalleDuel(pathname)) return { kind: "duel", id: duel[1] };
+  return null;
 }
