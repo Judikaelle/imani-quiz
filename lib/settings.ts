@@ -47,14 +47,38 @@ function write(key: string, value: string): void {
   }
 }
 
-/** Un volume est une position de curseur entre 0 et 1 — hors de cet intervalle, la valeur est ignorée. */
+/**
+ * Un volume est une position de curseur entre 0 et 1 — hors de cet
+ * intervalle, la valeur est ignorée.
+ *
+ * Zéro est une position valable : le rejeter revenait à remettre le son à
+ * fond au rechargement chez qui l'avait coupé, ce qui est exactement le
+ * contraire de ce qu'on avait demandé. D'où le test d'absence séparé —
+ * `Number(null)` vaut 0, une clé jamais écrite ne doit pas passer pour un
+ * silence choisi.
+ */
 function readVolume(key: string, fallback: number): number {
-  const value = Number(stored(key));
-  return value > 0 && value <= 1 ? value : fallback;
+  const raw = stored(key);
+  if (raw === null || raw.trim() === "") return fallback;
+  const value = Number(raw);
+  return Number.isFinite(value) && value >= 0 && value <= 1 ? value : fallback;
 }
 
+/**
+ * Émis à chaque écriture du volume de musique, pour que le lecteur déjà en
+ * train de jouer s'aligne tout de suite.
+ *
+ * L'écran Options vit dans la même mise en page que la musique de menu : sans
+ * cet avertissement, bouger le curseur ne s'entendait qu'au duel suivant.
+ * `storage` n'aurait pas suffi — il ne prévient que les autres onglets.
+ */
+export const MUSIC_VOLUME_EVENT = "duel:music-volume";
+
 export const readMusicVolume = () => readVolume(SETTINGS_KEYS.musicVolume, SETTINGS_DEFAULTS.musicVolume);
-export const writeMusicVolume = (v: number) => write(SETTINGS_KEYS.musicVolume, String(v));
+export const writeMusicVolume = (v: number) => {
+  write(SETTINGS_KEYS.musicVolume, String(v));
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(MUSIC_VOLUME_EVENT));
+};
 
 export const readFxVolume = () => readVolume(SETTINGS_KEYS.fxVolume, SETTINGS_DEFAULTS.fxVolume);
 export const writeFxVolume = (v: number) => write(SETTINGS_KEYS.fxVolume, String(v));
