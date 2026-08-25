@@ -40,8 +40,10 @@ export const DUEL_SOUNDS = [
 
 export type DuelSound = (typeof DUEL_SOUNDS)[number];
 
-/** Même courbe perceptuelle que les curseurs — voir toAmplitude dans duel-play.tsx. */
-const toAmplitude = (position: number) => position ** (5 / 3);
+// La courbe perceptuelle et le volume principal viennent de lib/audio.ts :
+// trois lecteurs qui la redéfinissaient chacun de leur côté finissaient par
+// diverger, et rien ne les commandait ensemble.
+import { amplitudeFor } from "@/lib/audio";
 
 /**
  * Joue les effets ponctuels, via l'API Web Audio.
@@ -109,7 +111,7 @@ export function useDuelSounds(enabled: boolean, level: number) {
     const source = ctx.createBufferSource();
     source.buffer = buffer;
     const volume = ctx.createGain();
-    volume.gain.value = Math.min(1, toAmplitude(lvl) * gain);
+    volume.gain.value = Math.min(1, amplitudeFor(lvl) * gain);
     source.connect(volume).connect(ctx.destination);
     source.start();
   }, []);

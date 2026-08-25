@@ -1,7 +1,6 @@
 import { ViewTransition } from "react";
-import Link from "next/link";
 import { CHANGELOG, KIND_LABEL, KIND_TONE } from "@/lib/changelog";
-import { NAV_BACK, navTransition } from "@/lib/nav/transition";
+import { navTransition } from "@/lib/nav/transition";
 
 /**
  * Ce qui a changé dans le jeu, lisible depuis le menu.
@@ -18,9 +17,6 @@ export default function NouveautesPage() {
     <ViewTransition {...navTransition}>
       <div className="relative z-10 mx-auto w-full max-w-4xl px-10 py-10">
         <div className="mb-8 flex flex-wrap items-baseline gap-x-6 gap-y-2">
-          <Link href="/" transitionTypes={[NAV_BACK]} className="text-xs text-muted-foreground hover:text-foreground">
-            ← Menu
-          </Link>
           <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-gold)" }}>
             Nouveautés
           </h1>

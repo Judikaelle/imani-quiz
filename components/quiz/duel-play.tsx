@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { type ReactNode, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { submitSession } from "@/app/actions";
-import { registerAdjustable } from "@/lib/gamepad/adjustable-registry";
+import { amplitudeFor, useMasterVolume, useMusicVolume } from "@/lib/audio";
+import { readFxEnabled, readFxVolume } from "@/lib/settings";
 import {
   abandonDuelAction,
   advanceDuelRevealAction,
@@ -45,10 +46,6 @@ function shuffle<T>(items: T[]): T[] {
  * ratio of ~0.32 — so raising the position to the power 5/3 puts "half as
  * loud" at the middle of the slider, which is where it reads as being.
  */
-const VOLUME_CURVE = 5 / 3;
-const toAmplitude = (position: number) => position ** VOLUME_CURVE;
-/** Step a gamepad's left/right nudges a focused volume slider by. */
-const VOLUME_STEP = 0.1;
 
 /** Une note par proposition, dans l'ordre où elles s'affichent : parcourir les réponses joue une gamme. */
 const PICK_TONES: DuelSound[] = ["pick", "pick2", "pick3", "pick4"];
@@ -174,38 +171,16 @@ export function DuelPlay({
   // also run. Stored under its own key: the old one held a raw amplitude,
   // which under the current curve would read as a much louder position than
   // it was set to.
-  const [level, setLevel] = useState(() => {
-    if (typeof window === "undefined") return 1;
-    const stored = Number(localStorage.getItem("duel-music-volume-full"));
-    return stored > 0 && stored <= 1 ? stored : 1;
-  });
-  const [fxOn, setFxOn] = useState(() => {
-    if (typeof window === "undefined") return true;
-    return localStorage.getItem("duel-fx") !== "off";
-  });
-  // Réglage propre aux bruitages, et plus haut par défaut que la musique :
-  // ce sont des sons brefs qui ponctuent une action, pas un fond continu.
-  const [fxLevel, setFxLevel] = useState(() => {
-    if (typeof window === "undefined") return 0.75;
-    const stored = Number(localStorage.getItem("duel-fx-level"));
-    return stored > 0 && stored <= 1 ? stored : 0.75;
-  });
+  // Les dosages viennent des Options ; le volume principal, de la barre
+  // système. La salle de duel ne porte plus ses propres curseurs : ils
+  // occupaient le haut de l'écran de jeu et faisaient double emploi.
+  const level = useMusicVolume();
+  const master = useMasterVolume();
+  // Les bruitages sont lus au montage : l'écran Options n'est pas atteignable
+  // sans quitter cette page, leur valeur ne peut donc pas changer sous nous.
+  const [fxOn] = useState(readFxEnabled);
+  const [fxLevel] = useState(readFxVolume);
   const playFx = useDuelSounds(fxOn, fxLevel);
-  const toggleFx = () => {
-    setFxOn((v) => {
-      localStorage.setItem("duel-fx", v ? "off" : "on");
-      return !v;
-    });
-  };
-  const changeFxLevel = (v: number) => {
-    setFxLevel(v);
-    localStorage.setItem("duel-fx-level", String(v));
-  };
-  const fxAdjustId = useId();
-  useEffect(
-    () => registerAdjustable(fxAdjustId, (delta) => changeFxLevel(Math.min(1, Math.max(0, fxLevel + delta * VOLUME_STEP)))),
-    [fxAdjustId, fxLevel],
-  );
 
   // Un son par chiffre du décompte, sur le changement de chiffre. La voix est
   // le seul repère commun aux deux joueurs avant que la question n'arrive.
@@ -320,9 +295,6 @@ export function DuelPlay({
   // questions. Déposer un fichier dans public/audio/duel-menu/ suffit.
   const [menuTrack, setMenuTrack] = useState<string | null>(null);
   const menuAudioRef = useRef<HTMLAudioElement>(null);
-  // Le duel s'ouvre en musique : c'est un jeu, pas un formulaire. Le bouton
-  // sert à la couper, plus à la lancer.
-  const [musicOn, setMusicOn] = useState(true);
   // Les navigateurs refusent le son tant qu'aucun geste n'a eu lieu sur la
   // page. Ce drapeau bascule au premier clic et relance les deux lecteurs,
   // qui savent déjà lequel des deux doit sonner.
@@ -337,25 +309,20 @@ export function DuelPlay({
   // Read by the playback effect, which must not re-run every time the slider
   // moves — restarting a track on each drag step would be worse than the
   // volume being briefly wrong.
+  // Lu par l'effet de lecture, qui ne doit pas se rejouer à chaque cran du
+  // curseur : redémarrer une piste à chaque pas serait pire qu'un volume
+  // brièvement faux.
   const levelRef = useRef(level);
-
-  const changeLevel = (v: number) => {
-    setLevel(v);
-    levelRef.current = v;
-    localStorage.setItem("duel-music-volume-full", String(v));
-  };
-  const musicAdjustId = useId();
-  useEffect(
-    () => registerAdjustable(musicAdjustId, (delta) => changeLevel(Math.min(1, Math.max(0, level + delta * VOLUME_STEP)))),
-    [musicAdjustId, level],
-  );
+  useEffect(() => {
+    levelRef.current = level;
+  }, [level]);
 
   // `volume` isn't a recognized JSX prop for <audio> in React's DOM typings
   // (despite React supporting it at runtime) — set imperatively instead.
   // Also re-applied once `tracks` arrives, since the element only mounts then.
   useEffect(() => {
-    if (audioRef.current) audioRef.current.volume = toAmplitude(level);
-  }, [level, tracks]);
+    if (audioRef.current) audioRef.current.volume = amplitudeFor(level);
+  }, [level, master, tracks]);
 
   useEffect(() => {
     fetch("/api/duel/tracks")
@@ -387,16 +354,9 @@ export function DuelPlay({
     };
   }, [unlocked]);
 
-  const toggleMusic = useCallback(() => {
-    setMusicOn((prev) => {
-      const next = !prev;
-      if (next && tracks.length > 0) {
-        setPlayOrder(shuffle(tracks));
-        setTrackIndex(0);
-      }
-      return next;
-    });
-  }, [tracks]);
+  // Le duel s'ouvre en musique : c'est un jeu, pas un formulaire. On la coupe
+  // en descendant le volume — principal ou musique — jusqu'au silence.
+  const musicOn = amplitudeFor(level) > 0;
 
   useEffect(() => {
     const el = audioRef.current;
@@ -405,20 +365,20 @@ export function DuelPlay({
     // effect that watches `level`: a track starts playing on a source that was
     // just swapped in, and the first moments would otherwise come out at
     // whatever volume the element happened to carry — full, in practice.
-    el.volume = toAmplitude(levelRef.current);
+    el.volume = amplitudeFor(levelRef.current);
     if (musicOn && !inMenu) el.play().catch(() => {});
     else el.pause();
-  }, [musicOn, trackIndex, inMenu, unlocked]);
+  }, [musicOn, trackIndex, inMenu, unlocked, level, master]);
 
   // Le thème du menu s'arrête dès que la partie commence — sans quoi les deux
   // musiques se chevaucheraient, l'élément du menu survivant à son écran.
   useEffect(() => {
     const el = menuAudioRef.current;
     if (!el) return;
-    el.volume = toAmplitude(levelRef.current);
+    el.volume = amplitudeFor(levelRef.current);
     if (inMenu && musicOn) el.play().catch(() => {});
     else el.pause();
-  }, [inMenu, musicOn, unlocked]);
+  }, [inMenu, musicOn, unlocked, level, master]);
 
   const handleTrackEnded = useCallback(() => {
     if (trackIndex + 1 >= order.length) {
@@ -710,77 +670,28 @@ export function DuelPlay({
           <audio> element that unmounts stops playing, and the music used to
           cut out the moment the last question was answered — precisely when
           the reveal starts and the sound is doing the most work. */}
-      {/* Deux réglages séparés, et non un seul comme auparavant : baisser une
-          musique de fond trop présente emportait aussi les bruitages, qui
-          eux portent le jeu. Les bruitages existent même sans piste dans
-          public/audio/duel, leur réglage ne dépend donc pas d'elles. */}
-      <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-end gap-x-4 gap-y-2 px-10 pt-6 text-muted-foreground">
-        <span className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleFx}
-            title={fxOn ? "Couper les bruitages" : "Activer les bruitages"}
-            className="text-base transition hover:opacity-70"
-          >
-            {fxOn ? "🔊" : "🔇"}
-          </button>
-          <input
-            type="range"
-            min={0}
-            max={1}
-            step={0.02}
-            value={fxLevel}
-            disabled={!fxOn}
-            onChange={(e) => changeFxLevel(Number(e.target.value))}
-            title={`Bruitages : ${Math.round(fxLevel * 100)} %`}
-            data-adjust-id={fxAdjustId}
-            className="h-1 w-20 accent-foreground disabled:opacity-40"
-          />
-        </span>
-
-        {menuTrack && (
-          <audio
-            ref={menuAudioRef}
-            src={menuTrack}
-            loop
-            onLoadedData={(e) => {
-              e.currentTarget.volume = toAmplitude(levelRef.current);
-            }}
-          />
-        )}
-
-        {(tracks.length > 0 || menuTrack) && (
-          <span className="flex items-center gap-2">
-            <audio
-              ref={audioRef}
-              src={order[trackIndex]}
-              onLoadedData={(e) => {
-                e.currentTarget.volume = toAmplitude(levelRef.current);
-              }}
-              onEnded={handleTrackEnded}
-            />
-            <button
-              type="button"
-              onClick={toggleMusic}
-              title={musicOn ? "Mettre la musique en pause" : "Lancer la musique"}
-              className="text-sm transition hover:opacity-70"
-            >
-              {musicOn ? "⏸ 🎵" : "▶ 🎵"}
-            </button>
-            <input
-              type="range"
-              min={0}
-              max={1}
-              step={0.02}
-              value={level}
-              onChange={(e) => changeLevel(Number(e.target.value))}
-              title={`Musique : ${Math.round(level * 100)} %`}
-              data-adjust-id={musicAdjustId}
-              className="h-1 w-20 accent-foreground"
-            />
-          </span>
-        )}
-      </div>
+      {/* Les lecteurs, sans interface : les réglages sont dans les Options et
+          dans la barre système, jamais posés au milieu de la partie. */}
+      {menuTrack && (
+        <audio
+          ref={menuAudioRef}
+          src={menuTrack}
+          loop
+          onLoadedData={(e) => {
+            e.currentTarget.volume = amplitudeFor(levelRef.current);
+          }}
+        />
+      )}
+      {(tracks.length > 0 || menuTrack) && (
+        <audio
+          ref={audioRef}
+          src={order[trackIndex]}
+          onLoadedData={(e) => {
+            e.currentTarget.volume = amplitudeFor(levelRef.current);
+          }}
+          onEnded={handleTrackEnded}
+        />
+      )}
       {body}
     </div>
   );

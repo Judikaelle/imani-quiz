@@ -140,6 +140,7 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
   const nextRepeatAtRef = useRef(0);
   const prevAPressedRef = useRef(false);
   const prevBPressedRef = useRef(false);
+  const prevStartPressedRef = useRef(false);
   /**
    * Le contrôle en cours de réglage, ou null.
    *
@@ -208,8 +209,10 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
       const direction = readDirection(gp);
       const aPressed = !!gp.buttons[0]?.pressed;
       const bPressed = !!gp.buttons[1]?.pressed;
+      // Mapping standard : 9 est Start (Options sur PlayStation, Menu sur Xbox).
+      const startPressed = !!gp.buttons[9]?.pressed;
 
-      if (!activeRef.current && (direction || aPressed || bPressed)) {
+      if (!activeRef.current && (direction || aPressed || bPressed || startPressed)) {
         activeRef.current = true;
         onStatusChangeRef.current?.(true);
       }
@@ -253,10 +256,25 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
       if (bPressed && !prevBPressedRef.current) {
         // B sort d'abord du réglage : revenir en arrière depuis un curseur
         // qu'on est en train de bouger n'est jamais ce qu'on voulait.
+        //
+        // Sinon c'est le retour — annoncé par un événement plutôt qu'exécuté
+        // ici. history.back() suivait l'historique du navigateur, qui n'est
+        // pas celui du jeu : après une redirection de connexion ou une arrivée
+        // par lien direct, il sortait de l'app. La barre système sait, elle,
+        // de quel écran on vient (voir lib/nav/routes.ts), et à la manette le
+        // retour doit rester une pression, jamais une cible à atteindre.
         if (engagedRef.current) disengage();
-        else history.back();
+        else window.dispatchEvent(new Event("duel:back"));
       }
       prevBPressedRef.current = bPressed;
+
+      // Start ouvre le menu de pause, comme dans n'importe quel jeu : options,
+      // son et sortie sans avoir à retrouver le bouton propre à l'écran.
+      if (startPressed && !prevStartPressedRef.current) {
+        if (engagedRef.current) disengage();
+        window.dispatchEvent(new Event("duel:pause"));
+      }
+      prevStartPressedRef.current = startPressed;
     }
 
     function loop() {

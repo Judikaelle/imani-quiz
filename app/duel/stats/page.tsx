@@ -4,7 +4,7 @@ import { CalibrationPanel } from "@/components/quiz/calibration-panel";
 import { DuelStage } from "@/components/quiz/duel-stage";
 import { getSessionUsername } from "@/lib/auth/session";
 import { getDuelCalibration, getDuelStats, listDuelHistory } from "@/lib/duel/history";
-import { NAV_BACK, NAV_FORWARD, navTransition } from "@/lib/nav/transition";
+import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
 import { listQuizThemes } from "@/lib/quiz/queries";
 import { themeIcon } from "@/lib/quiz/theme-icons";
 
@@ -34,9 +34,6 @@ export default async function DuelStatsPage() {
       <ViewTransition {...navTransition}>
         <div className="relative z-10 mx-auto w-full max-w-6xl px-10 py-10">
           <div className="mb-8 flex flex-wrap items-baseline gap-x-6 gap-y-2">
-            <Link href="/" transitionTypes={[NAV_BACK]} className="text-xs text-muted-foreground hover:text-foreground">
-              ← Menu
-            </Link>
             <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-gold)" }}>
               Stats de duel
             </h1>
