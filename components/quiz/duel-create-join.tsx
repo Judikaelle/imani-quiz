@@ -116,7 +116,7 @@ export function DuelJoinPanel() {
       if ("error" in result) {
         setError(
           result.error === "full"
-            ? "Ce duel a déjà deux joueurs."
+            ? "Ce duel est déjà complet."
             : code.trim()
               ? "Code introuvable."
               : "Aucun duel en attente — crées-en un.",

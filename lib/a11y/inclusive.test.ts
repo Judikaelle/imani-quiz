@@ -1,0 +1,68 @@
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import test from "node:test";
+
+/**
+ * L'interface s'adresse à qui joue sans lui supposer un genre.
+ *
+ * Le point médian a été écarté : « prêt·e » se lit à voix haute « prêt point
+ * médian e » par un lecteur d'écran, et rend le texte moins accessible en
+ * voulant le rendre plus accueillant. La reformulation épicène — « en place »,
+ * « J'y crois » — ne coûte rien à personne.
+ *
+ * Ce test relit les sources parce qu'une convention d'écriture ne tient pas
+ * toute seule : c'est en ajoutant un écran qu'on réintroduit un « Es-tu sûr ? ».
+ */
+const RACINE = join(import.meta.dirname, "..", "..");
+const DOSSIERS = ["app", "components", "lib"];
+
+/** Le point médian sous toutes ses formes, et la parenthèse qui en tient lieu. */
+const MEDIAN = /·\p{Ll}|\p{Ll}+\(e\)/u;
+
+/** Des tournures genrées retirées, qu'on ne veut pas voir revenir. */
+const TOURNURES = [/\bprêts?\b/i, /\bsûre?s? de\b/i, /non connecté/i, /deux joueurs/i, /\bveinards?\b/i];
+
+function fichiers(dir: string): string[] {
+  return readdirSync(dir).flatMap((nom) => {
+    const chemin = join(dir, nom);
+    if (statSync(chemin).isDirectory()) return fichiers(chemin);
+    if (!/\.tsx?$/.test(nom) || nom.includes(".test.")) return [];
+    return [chemin];
+  });
+}
+
+/**
+ * Les commentaires sont du texte pour l'équipe, pas pour les joueurs : ils
+ * peuvent nommer une tournure pour expliquer pourquoi elle a été retirée.
+ */
+function sansCommentaires(source: string): string {
+  return source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*(\/\/|\*).*$/gm, "");
+}
+
+test("aucun point médian dans l'interface", () => {
+  const fautifs: string[] = [];
+  for (const dossier of DOSSIERS) {
+    for (const f of fichiers(join(RACINE, dossier))) {
+      for (const [i, ligne] of sansCommentaires(readFileSync(f, "utf8")).split("\n").entries()) {
+        if (MEDIAN.test(ligne)) fautifs.push(`${f.replace(RACINE + "/", "")}:${i + 1} ${ligne.trim()}`);
+      }
+    }
+  }
+  assert.deepEqual(fautifs, []);
+});
+
+test("aucune tournure genrée retirée n'est revenue", () => {
+  const fautifs: string[] = [];
+  for (const dossier of DOSSIERS) {
+    for (const f of fichiers(join(RACINE, dossier))) {
+      // Le journal des nouveautés raconte le passé du jeu : il a le droit de
+      // citer ce qui a changé.
+      if (f.endsWith("changelog.ts")) continue;
+      for (const [i, ligne] of sansCommentaires(readFileSync(f, "utf8")).split("\n").entries()) {
+        if (TOURNURES.some((t) => t.test(ligne))) fautifs.push(`${f.replace(RACINE + "/", "")}:${i + 1} ${ligne.trim()}`);
+      }
+    }
+  }
+  assert.deepEqual(fautifs, []);
+});

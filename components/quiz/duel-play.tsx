@@ -20,6 +20,7 @@ import { LoadingScreen } from "@/components/ui/loading-screen";
 import { DuelResults } from "@/components/quiz/duel-results";
 import { DuelReveal } from "@/components/quiz/duel-reveal";
 import { type DuelSound, useDuelSounds } from "@/components/quiz/duel-sounds";
+import { TimeAnnouncer } from "@/components/quiz/time-announcer";
 import { AVATAR_KEY } from "@/lib/duel/avatars";
 import { playerName } from "@/lib/duel/display";
 import { NAV_BACK } from "@/lib/nav/transition";
@@ -471,6 +472,10 @@ export function DuelPlay({
     const running = Math.min(1, Math.max(0, 1 - elapsedMs / limitMs));
     // Picking stays open until the rating commits it, or the clock closes it.
     const locked = state.myStaked || timeUp || countdown > 0;
+    // La barre dit le temps qui reste à qui la voit ; ceci le dit aux autres.
+    // Une fois la réponse engagée, plus rien à annoncer : le chrono ne décide
+    // plus de rien pour ce joueur.
+    const secondesRestantes = Math.max(0, Math.ceil((limitMs - elapsedMs) / 1000));
 
     body = (
       <div className="relative z-10 mx-auto w-full max-w-5xl px-10 pb-12 pt-[5vh]">
@@ -487,6 +492,7 @@ export function DuelPlay({
             </span>
           </div>
         )}
+        {!state.myStaked && countdown === 0 && <TimeAnnouncer secondsLeft={secondesRestantes} />}
         <div className="mb-4 flex items-center justify-between gap-4 text-sm text-muted-foreground">
           <span>
             Question {state.currentIndex + 1}/{state.totalQuestions}
@@ -519,6 +525,12 @@ export function DuelPlay({
             problem you also have to read. The bar alone says how much is
             left, and turns red when it stops being comfortable. */}
         <div
+          role="progressbar"
+          aria-label="Temps restant"
+          aria-valuemin={0}
+          aria-valuemax={state.timerSeconds}
+          aria-valuenow={secondesRestantes}
+          aria-valuetext={`${secondesRestantes} seconde${secondesRestantes > 1 ? "s" : ""}`}
           className="mb-4 h-4 w-full overflow-hidden rounded-full border-[3px] border-foreground/15"
           style={{ background: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
         >
@@ -614,7 +626,7 @@ export function DuelPlay({
                 <p className="mb-3 text-xs text-muted-foreground">
                   {state.myStaked
                     ? `En attente de ${playerName(opponentUsername)}…`
-                    : "Hors chrono : à quel point en es-tu sûr·e ? C’est ce choix qui valide ta réponse et fait avancer le duel."}
+                    : "Hors chrono : quelle confiance donnes-tu à ta réponse ? C’est ce choix qui la valide et fait avancer le duel."}
                 </p>
                 {/* Big targets: this is the one click that commits the answer
                     and moves the duel on, and it's made under the pressure of
