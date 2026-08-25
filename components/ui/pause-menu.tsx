@@ -58,9 +58,9 @@ export function PauseMenu() {
   const lien = "candy-btn w-full px-6 py-4 text-lg";
 
   return (
-    <div className="fixed inset-0 z-[60] grid place-items-center bg-black/70 px-6">
+    <div role="dialog" aria-modal="true" aria-labelledby="titre-pause" className="fixed inset-0 z-[60] grid place-items-center bg-black/70 px-6">
       <div className="candy-card w-full max-w-sm p-8">
-        <p className="candy-title mb-1 text-center text-4xl" style={{ color: "var(--candy-gold)" }}>
+        <p id="titre-pause" className="candy-title mb-1 text-center text-4xl" style={{ color: "var(--candy-gold)" }}>
           {enPartie ? "Pause" : "Menu"}
         </p>
         <p className="mb-7 text-center text-xs text-muted-foreground">
@@ -70,6 +70,9 @@ export function PauseMenu() {
         <div className="flex flex-col gap-3">
           <button
             type="button"
+            // Le focus entre dans la fenêtre, sur ce qui la referme : sans
+            // cela il resterait derrière, sur un écran devenu inatteignable.
+            autoFocus
             onClick={() => setOuvert(false)}
             className={lien}
             style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)", color: "#fff" }}

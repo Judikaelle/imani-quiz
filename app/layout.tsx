@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Modak } from "next/font/google";
 import { GamepadNavigator } from "@/components/gamepad/gamepad-navigator";
 import { PauseMenu } from "@/components/ui/pause-menu";
+import { CONTENU_ID, RouteAnnouncer } from "@/components/ui/route-announcer";
 import { SystemBar } from "@/components/ui/system-bar";
 import "./globals.css";
 
@@ -37,7 +38,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <GamepadNavigator />
         <SystemBar />
         <PauseMenu />
-        {children}
+        <RouteAnnouncer />
+        {/* Le repère principal, et la cible du focus au changement d'écran.
+            tabIndex={-1} le rend focalisable par programme sans l'insérer
+            dans l'ordre de tabulation. */}
+        <main id={CONTENU_ID} tabIndex={-1} className="flex min-h-full flex-1 flex-col outline-none">
+          {children}
+        </main>
       </body>
     </html>
   );

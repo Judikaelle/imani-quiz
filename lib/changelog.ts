@@ -40,8 +40,12 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 export const CHANGELOG: Release[] = [
   {
     date: "2026-08-25",
-    title: "Une barre système aux quatre coins, et un seul volume",
+    title: "Aux quatre coins de l'écran, et à voix haute",
     entries: [
+      { kind: "changement", text: "Le jeu ne suppose plus le genre de qui joue. Le salon annonce « Je suis en place », la mise haute devient « J'y crois » : des tournures qui vont à tout le monde. Sans point médian — un lecteur d'écran l'énonce, et le texte devient moins lisible en voulant être plus accueillant." },
+      { kind: "ajout", text: "Le temps restant s'annonce : dix secondes, cinq secondes, temps écoulé. La barre qui se vide ne disait rien à qui ne la voit pas." },
+      { kind: "ajout", text: "Chaque changement d'écran est nommé à voix haute, et le clavier repart du contenu de la nouvelle page au lieu de rester accroché au lien précédent." },
+      { kind: "correctif", text: "Quitter une partie depuis la barre du haut l'abandonne vraiment. La confirmation l'annonçait, mais l'adversaire restait devant un salon que plus personne ne regardait." },
       { kind: "ajout", text: "Un retour et un accès au menu, toujours au même endroit en haut à gauche. Le retour va vers l'écran d'où l'on vient — la salle d'un duel remonte à la création d'un duel, pas à l'historique du navigateur." },
       { kind: "ajout", text: "Start à la manette, Échap au clavier : un menu de pause avec le son, les options, les nouveautés et la sortie. Le chrono, lui, continue de tourner : l'arbitrage reste au serveur." },
       { kind: "ajout", text: "Un volume général en haut à droite, qui commande la musique et les bruitages d'un seul geste. Le clic sur l'icône coupe le son et le rétablit au niveau qu'on avait choisi." },

@@ -179,7 +179,7 @@ export function DuelMatchJoinPanel() {
       if ("error" in result) {
         setError(
           result.error === "full"
-            ? "Ces Playoffs ont déjà deux joueurs."
+            ? "Ces Playoffs sont déjà complets."
             : code.trim()
               ? "Code introuvable."
               : "Aucuns Playoffs en attente — crées-en.",

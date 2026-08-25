@@ -162,7 +162,7 @@ function Slot({
           color: ready ? "var(--candy-win)" : "var(--muted-foreground)",
         }}
       >
-        {name ? (ready ? "Prêt" : "Pas prêt") : "Libre"}
+        {name ? (ready ? "En place" : "Pas encore") : "Libre"}
       </span>
     </div>
   );
@@ -284,7 +284,7 @@ export function DuelMenu({
             animationDelay: "260ms",
           }}
         >
-          {!them ? "En attente d'un adversaire…" : myReady ? "Prêt — on attend l'autre…" : "Je suis prêt·e"}
+          {!them ? "En attente d'un adversaire…" : myReady ? "En place — on attend l'autre…" : "Je suis en place"}
         </button>
 
         <p className="max-w-md text-xs text-muted-foreground">

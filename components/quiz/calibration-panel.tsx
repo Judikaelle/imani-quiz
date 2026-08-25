@@ -1,7 +1,7 @@
 import type { DuelCalibrationBucket as CalibrationBucket } from "@/lib/duel/history";
 import { CONFIDENCE_BY_VALUE as LABELS } from "@/lib/quiz/confidence";
 
-// Below this gap, "sûr de moi" barely beats "pas sûr" — confidence isn't
+// Below this gap, "J'y crois" barely beats "Pas trop" — confidence isn't
 // tracking accuracy, which is the whole point of measuring this at all.
 const MISCALIBRATION_GAP = 0.15;
 
@@ -17,7 +17,7 @@ export function CalibrationPanel({ buckets }: { buckets: CalibrationBucket[] }) 
   return (
     <div className="mb-8 rounded-lg border border-border p-4">
       <h2 className="mb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">Calibration</h2>
-      <p className="mb-3 text-xs text-muted-foreground">Quand tu dis être sûr de toi, tu as raison combien de fois en vrai ?</p>
+      <p className="mb-3 text-xs text-muted-foreground">Quand tu annonces « J&apos;y crois », tu as raison combien de fois en vrai ?</p>
       <ul className="space-y-2">
         {buckets.map((b) => {
           const { emoji, label } = LABELS[b.confidence];
@@ -38,8 +38,8 @@ export function CalibrationPanel({ buckets }: { buckets: CalibrationBucket[] }) 
       </ul>
       {miscalibrated && (
         <p className="mt-3 text-xs text-amber-600 dark:text-amber-400">
-          ⚠ Ta confiance ne prédit pas bien ta réussite en ce moment — être « sûr de toi » n&apos;améliore presque pas tes chances par
-          rapport à « pas sûr ».
+          ⚠ Ta confiance ne prédit pas bien ta réussite en ce moment — annoncer « J&apos;y crois » n&apos;améliore presque pas tes
+          chances par rapport à « Pas trop ».
         </p>
       )}
     </div>

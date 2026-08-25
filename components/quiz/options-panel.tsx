@@ -189,6 +189,7 @@ export function OptionsPanel({ playerName, isDemo }: { playerName: string; isDem
               ["A", "Valider, ou entrer dans un réglage"],
               ["◀ ▶ en réglage", "Changer la valeur"],
               ["B", "Retour, ou sortir du réglage"],
+              ["Start", "Menu de pause"],
             ].map(([key, action]) => (
               <div key={key} className="flex justify-between border-b border-border py-2.5 last:border-0">
                 <dt className="text-muted-foreground">{key}</dt>

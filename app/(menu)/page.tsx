@@ -46,7 +46,7 @@ export default async function MainMenuPage() {
             </h1>
           </div>
 
-          <nav className="flex flex-col gap-3.5">
+          <nav aria-label="Menu principal" className="flex flex-col gap-3.5">
             {ENTRIES.map((entry, i) => (
               <Link
                 key={entry.href}

@@ -12,7 +12,7 @@ import {
 
 async function requireUsername(): Promise<string> {
   const username = await getSessionUsername();
-  if (!username) throw new Error("Non connecté");
+  if (!username) throw new Error("Connexion requise");
   return username;
 }
 

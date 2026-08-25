@@ -14,7 +14,7 @@ export const CONFIDENCE_OPTIONS: { value: Confidence; emoji: string; label: stri
   { value: "low", emoji: "🎲", label: "Au hasard" },
   { value: "unsure", emoji: "🤷", label: "Pas trop" },
   { value: "medium", emoji: "🤔", label: "Moyen" },
-  { value: "high", emoji: "😎", label: "Sûr de moi" },
+  { value: "high", emoji: "😎", label: "J'y crois" },
   { value: "certain", emoji: "🎯", label: "Les yeux fermés" },
 ];
 
