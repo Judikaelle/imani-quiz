@@ -5,7 +5,7 @@ import { HistoryTrend } from "@/components/quiz/history-trend";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { getSessionUsername } from "@/lib/auth/session";
 import { listDuelHistory } from "@/lib/duel/history";
-import { NAV_BACK, NAV_FORWARD, navTransition } from "@/lib/nav/transition";
+import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
 import { listQuizThemes } from "@/lib/quiz/queries";
 
 export default async function DuelConfigPage() {
@@ -38,9 +38,6 @@ export default async function DuelConfigPage() {
           qu'une contrainte de la colonne étroite qu'on vient de quitter. */}
       <div className="relative z-10 mx-auto w-full max-w-6xl px-10 py-10">
         <div className="mb-8 flex flex-wrap items-baseline gap-x-6 gap-y-2">
-          <Link href="/" transitionTypes={[NAV_BACK]} className="text-xs text-muted-foreground hover:text-foreground">
-            ← Menu
-          </Link>
           <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-p1)" }}>
             Duel
           </h1>

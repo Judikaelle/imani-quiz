@@ -1,0 +1,147 @@
+"use client";
+
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { IconBack, IconCompress, IconExpand, IconHome, IconVolume } from "@/components/ui/icons";
+import { readMaster, useMasterVolume, writeMaster } from "@/lib/audio";
+import { registerAdjustable } from "@/lib/gamepad/adjustable-registry";
+import { isInGame, parentOf } from "@/lib/nav/routes";
+import { NAV_BACK } from "@/lib/nav/transition";
+import { toggleFullscreen, useIsFullscreen } from "@/lib/fullscreen";
+
+/**
+ * La barre système, aux quatre coins de l'écran.
+ *
+ * Les coins portent ce qui appartient à l'application — revenir, rentrer,
+ * régler le son, passer en plein écran — et le centre reste au jeu. Toujours
+ * aux mêmes endroits, quel que soit l'écran : c'est ce qui permet d'y aller
+ * sans regarder.
+ *
+ * Le retour remplace les liens « ← Menu » que chaque page posait à sa façon,
+ * avec un libellé et une position qui changeaient d'un écran à l'autre.
+ */
+const BOUTON =
+  "flex size-10 items-center justify-center rounded-xl border-[3px] border-border bg-card text-muted-foreground transition-colors hover:border-foreground/35 hover:text-foreground";
+
+const VOLUME_STEP = 0.1;
+
+export function SystemBar() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const parent = parentOf(pathname);
+  const master = useMasterVolume();
+  const fullscreen = useIsFullscreen();
+  const [aConfirmer, setAConfirmer] = useState<string | null>(null);
+  const adjustId = useId();
+  // Le niveau d'avant la coupure, pour que rétablir le son rende celui qu'on
+  // avait choisi et non une valeur arbitraire.
+  const avantCoupure = useRef(master > 0 ? master : 0.7);
+  useEffect(() => {
+    if (master > 0) avantCoupure.current = master;
+  }, [master]);
+
+  // Quitter une salle, c'est abandonner la partie. Ailleurs, demander
+  // confirmation serait une friction gratuite.
+  const aller = useCallback(
+    (href: string) => {
+      if (isInGame(pathname)) setAConfirmer(href);
+      else router.push(href, { transitionTypes: [NAV_BACK] });
+    },
+    [pathname, router],
+  );
+
+  // La manette n'a pas à naviguer jusqu'au bouton : B est le retour, où qu'on
+  // soit. Le navigateur émet l'événement, la barre sait où aller.
+  useEffect(() => {
+    const retour = () => {
+      if (parent) aller(parent.href);
+    };
+    window.addEventListener("duel:back", retour);
+    return () => window.removeEventListener("duel:back", retour);
+  }, [parent, aller]);
+
+  useEffect(
+    () => registerAdjustable(adjustId, (delta) => writeMaster(readMaster() + delta * VOLUME_STEP)),
+    [adjustId],
+  );
+
+  return (
+    <>
+      {parent && (
+        <div className="fixed left-4 top-4 z-50 flex gap-2">
+          <button type="button" onClick={() => aller(parent.href)} className={BOUTON} title={`Retour — ${parent.label}`} aria-label={`Retour vers ${parent.label}`}>
+            <IconBack />
+          </button>
+          {parent.href !== "/" && (
+            <button type="button" onClick={() => aller("/")} className={BOUTON} title="Menu principal" aria-label="Aller au menu principal">
+              <IconHome />
+            </button>
+          )}
+        </div>
+      )}
+
+      <div className="fixed right-4 top-4 z-50 flex items-center gap-2">
+        <div className="flex items-center gap-2 rounded-xl border-[3px] border-border bg-card px-3 py-1.5">
+          <button
+            type="button"
+            onClick={() => writeMaster(master > 0 ? 0 : avantCoupure.current)}
+            className="text-muted-foreground transition-colors hover:text-foreground"
+            title={master > 0 ? "Couper le son" : "Rétablir le son"}
+            aria-label={master > 0 ? "Couper le son" : "Rétablir le son"}
+          >
+            <IconVolume level={master} />
+          </button>
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.05}
+            value={master}
+            onChange={(e) => writeMaster(Number(e.target.value))}
+            data-adjust-id={adjustId}
+            aria-label="Volume général"
+            title={`Volume général : ${Math.round(master * 100)} %`}
+            className="h-1.5 w-20 cursor-pointer"
+            style={{ accentColor: "var(--candy-gold)" }}
+          />
+        </div>
+
+        <button
+          type="button"
+          onClick={toggleFullscreen}
+          aria-pressed={fullscreen}
+          className={BOUTON}
+          title={fullscreen ? "Quitter le plein écran" : "Passer en plein écran"}
+          aria-label={fullscreen ? "Quitter le plein écran" : "Passer en plein écran"}
+          style={fullscreen ? { borderColor: "var(--candy-gold)", color: "var(--candy-gold)" } : undefined}
+        >
+          {fullscreen ? <IconCompress /> : <IconExpand />}
+        </button>
+      </div>
+
+      {aConfirmer && (
+        <div className="fixed inset-0 z-[60] grid place-items-center bg-black/70 px-6">
+          <div className="candy-card max-w-md p-8 text-center">
+            <p className="candy-title mb-2 text-3xl">Quitter la partie ?</p>
+            <p className="mb-7 text-sm text-muted-foreground">
+              Elle sera abandonnée, et ton adversaire en sera averti.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => { const h = aConfirmer; setAConfirmer(null); router.push(h, { transitionTypes: [NAV_BACK] }); }}
+                className="candy-btn px-6 py-3 text-base text-white"
+                style={{ background: "var(--candy-lose)", borderColor: "var(--candy-p2-deep)" }}
+              >
+                Quitter
+              </button>
+              <button type="button" onClick={() => setAConfirmer(null)} className="candy-btn bg-card px-6 py-3 text-base">
+                Continuer à jouer
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

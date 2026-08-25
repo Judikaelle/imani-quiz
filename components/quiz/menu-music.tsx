@@ -1,10 +1,7 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
-import { registerAdjustable } from "@/lib/gamepad/adjustable-registry";
-
-/** Step a gamepad's left/right nudges the volume by — see the data-adjust-id wiring below. */
-const VOLUME_STEP = 0.1;
+import { useEffect, useRef, useState } from "react";
+import { amplitudeFor, useMasterVolume, useMusicVolume } from "@/lib/audio";
 
 /**
  * Menu ambience for the three pre-game screens (main menu, Duel config,
@@ -19,28 +16,15 @@ const VOLUME_STEP = 0.1;
  * actually stops once a duel/match room is entered — those routes sit
  * outside the (menu) route group, so this component genuinely unmounts
  * there and duel-play.tsx's own gameplay music takes over.
+ *
+ * Sans interface : le curseur qu'il portait en haut de l'écran doublait
+ * désormais le volume principal de la barre système et celui des Options.
+ * Un lecteur, deux endroits pour le régler, aucun bouton au milieu du jeu.
  */
-
-/**
- * Slider position → audio amplitude — same curve as duel-play.tsx, kept in
- * sync deliberately (duplicated rather than shared, since these two files
- * have no other reason to import from each other).
- */
-const VOLUME_CURVE = 5 / 3;
-const toAmplitude = (position: number) => position ** VOLUME_CURVE;
-
 export function MenuMusic() {
-  const adjustId = useId();
   const [menuTrack, setMenuTrack] = useState<string | null>(null);
-  const [musicOn, setMusicOn] = useState(true);
-  // Same key as duel-play.tsx's music slider — a volume choice made here
-  // carries into actual gameplay, and vice versa.
-  const [level, setLevel] = useState(() => {
-    if (typeof window === "undefined") return 1;
-    const stored = Number(localStorage.getItem("duel-music-volume-full"));
-    return stored > 0 && stored <= 1 ? stored : 1;
-  });
-  const levelRef = useRef(level);
+  const level = useMusicVolume();
+  const master = useMasterVolume();
   const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
@@ -57,27 +41,20 @@ export function MenuMusic() {
   // fresh enough for the browser to honor it here, since arriving at "/"
   // is a client-side transition from that same submit, not a fresh page
   // load. The listener below is only a fallback for when it isn't.
+  //
+  // `master` est dans les dépendances pour que le réglage s'entende sur la
+  // piste déjà lancée : sans ça, le curseur bougeait sans rien changer.
   useEffect(() => {
     const el = audioRef.current;
     if (!el) return;
-    el.volume = toAmplitude(levelRef.current);
-    if (musicOn) el.play().catch(() => {});
-    else el.pause();
-  }, [musicOn, menuTrack]);
-
-  // The play/pause effect above only re-applies .volume when musicOn or the
-  // track itself changes — without this, dragging the slider updated the
-  // level state (and the ref) but never touched the already-playing
-  // element, so it looked interactive but didn't actually change anything
-  // you could hear.
-  useEffect(() => {
-    if (audioRef.current) audioRef.current.volume = toAmplitude(level);
-  }, [level]);
+    el.volume = amplitudeFor(level);
+    if (el.volume > 0) el.play().catch(() => {});
+  }, [menuTrack, level, master]);
 
   useEffect(() => {
     const retry = () => {
       const el = audioRef.current;
-      if (el && musicOn) el.play().catch(() => {});
+      if (el && el.volume > 0) el.play().catch(() => {});
     };
     window.addEventListener("pointerdown", retry, { once: true });
     window.addEventListener("keydown", retry, { once: true });
@@ -85,50 +62,18 @@ export function MenuMusic() {
       window.removeEventListener("pointerdown", retry);
       window.removeEventListener("keydown", retry);
     };
-  }, [musicOn]);
-
-  const changeLevel = (v: number) => {
-    setLevel(v);
-    levelRef.current = v;
-    localStorage.setItem("duel-music-volume-full", String(v));
-  };
-
-  useEffect(
-    () => registerAdjustable(adjustId, (delta) => changeLevel(Math.min(1, Math.max(0, level + delta * VOLUME_STEP)))),
-    [adjustId, level],
-  );
+  }, [menuTrack]);
 
   if (!menuTrack) return null;
 
   return (
-    <div className="relative z-10 mx-auto flex max-w-2xl items-center justify-end gap-2 px-6 pt-6 text-muted-foreground">
-      <audio
-        ref={audioRef}
-        src={menuTrack}
-        loop
-        onLoadedData={(e) => {
-          e.currentTarget.volume = toAmplitude(levelRef.current);
-        }}
-      />
-      <button
-        type="button"
-        onClick={() => setMusicOn((v) => !v)}
-        title={musicOn ? "Mettre la musique en pause" : "Lancer la musique"}
-        className="text-sm transition hover:opacity-70"
-      >
-        {musicOn ? "⏸ 🎵" : "▶ 🎵"}
-      </button>
-      <input
-        type="range"
-        min={0}
-        max={1}
-        step={0.02}
-        value={level}
-        onChange={(e) => changeLevel(Number(e.target.value))}
-        title={`Musique : ${Math.round(level * 100)} %`}
-        data-adjust-id={adjustId}
-        className="h-1 w-20 accent-foreground"
-      />
-    </div>
+    <audio
+      ref={audioRef}
+      src={menuTrack}
+      loop
+      onLoadedData={(e) => {
+        e.currentTarget.volume = amplitudeFor(level);
+      }}
+    />
   );
 }

@@ -1,0 +1,50 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { MUSIC_VOLUME_EVENT, readFxVolume, readMusicVolume, SETTINGS_DEFAULTS, writeMusicVolume } from "./settings";
+
+const store = new Map<string, string>();
+const ecoutes: string[] = [];
+(globalThis as { window?: unknown }).window = {
+  localStorage: {
+    getItem: (k: string) => store.get(k) ?? null,
+    setItem: (k: string, v: string) => void store.set(k, v),
+  },
+  dispatchEvent: (e: { type: string }) => {
+    ecoutes.push(e.type);
+    return true;
+  },
+};
+(globalThis as { Event?: unknown }).Event ??= class {
+  type: string;
+  constructor(type: string) {
+    this.type = type;
+  }
+};
+
+test("un volume jamais réglé prend sa valeur par défaut", () => {
+  store.clear();
+  assert.equal(readMusicVolume(), SETTINGS_DEFAULTS.musicVolume);
+  assert.equal(readFxVolume(), SETTINGS_DEFAULTS.fxVolume);
+});
+
+test("zéro est une position de curseur comme une autre", () => {
+  // La lecture rejetait zéro : le son remontait à fond au rechargement chez
+  // qui l'avait coupé, exactement l'inverse de ce qui avait été demandé.
+  writeMusicVolume(0);
+  assert.equal(readMusicVolume(), 0);
+});
+
+test("une valeur illisible ou hors bornes retombe sur la valeur par défaut", () => {
+  for (const brut of ["", "   ", "beaucoup", "1.5", "-0.2"]) {
+    store.set("duel-music-volume-full", brut);
+    assert.equal(readMusicVolume(), SETTINGS_DEFAULTS.musicVolume, brut);
+  }
+});
+
+test("régler la musique prévient le lecteur en cours", () => {
+  // Sans cet avertissement, bouger le curseur depuis les Options ne s'entendait
+  // qu'au duel suivant : la musique de menu joue dans la même mise en page.
+  ecoutes.length = 0;
+  writeMusicVolume(0.4);
+  assert.deepEqual(ecoutes, [MUSIC_VOLUME_EVENT]);
+});

@@ -39,6 +39,18 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    date: "2026-08-25",
+    title: "Une barre système aux quatre coins, et un seul volume",
+    entries: [
+      { kind: "ajout", text: "Un retour et un accès au menu, toujours au même endroit en haut à gauche. Le retour va vers l'écran d'où l'on vient — la salle d'un duel remonte à la création d'un duel, pas à l'historique du navigateur." },
+      { kind: "ajout", text: "Start à la manette, Échap au clavier : un menu de pause avec le son, les options, les nouveautés et la sortie. Le chrono, lui, continue de tourner : l'arbitrage reste au serveur." },
+      { kind: "ajout", text: "Un volume général en haut à droite, qui commande la musique et les bruitages d'un seul geste. Le clic sur l'icône coupe le son et le rétablit au niveau qu'on avait choisi." },
+      { kind: "changement", text: "Les curseurs de son quittent le haut de l'écran de jeu, où ils traînaient au milieu de la partie. Leur dosage reste dans les Options ; le volume général est dans la barre." },
+      { kind: "ajout", text: "Quitter une partie en cours demande confirmation. Un retour malencontreux ne l'abandonne plus." },
+      { kind: "correctif", text: "Un volume mis à zéro reste à zéro. Il remontait à fond au rechargement, chez qui avait justement coupé le son." },
+    ],
+  },
+  {
     date: "2026-08-22",
     title: "Les figures, et un projecteur qui ne cache plus rien",
     entries: [
