@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { abandonTargetOf, isInGame, parentOf, titleOf } from "./routes";
+import { abandonTargetOf, demandeConfirmation, isInGame, parentOf, titleOf } from "./routes";
 
 test("parentOf : le menu et la connexion n'ont pas de parent", () => {
   assert.equal(parentOf("/"), null);
@@ -53,4 +53,18 @@ test("abandonTargetOf : seule une salle abandonne quelque chose", () => {
   assert.equal(abandonTargetOf("/duel/erreurs"), null);
   assert.equal(abandonTargetOf("/"), null);
   assert.equal(abandonTargetOf("/options"), null);
+});
+
+test("demandeConfirmation : une partie terminée ne s'abandonne pas", () => {
+  // Le tableau des résultats vit à la même adresse que la question qui vient
+  // d'être posée : sans l'état, on demandait de confirmer l'abandon d'un duel
+  // déjà fini.
+  assert.equal(demandeConfirmation("/duel/AB12CD", true), true);
+  assert.equal(demandeConfirmation("/duel/AB12CD", false), false);
+  assert.equal(demandeConfirmation("/duel/match/AB12CD", true), true);
+  assert.equal(demandeConfirmation("/duel/match/AB12CD", false), false);
+  // Hors d'une salle, l'état n'y change rien : il n'y a jamais rien à quitter.
+  for (const chemin of ["/", "/duel", "/duel/match", "/duel/stats", "/duel/erreurs", "/options"]) {
+    assert.equal(demandeConfirmation(chemin, true), false, chemin);
+  }
 });
