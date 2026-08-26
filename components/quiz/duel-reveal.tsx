@@ -198,13 +198,19 @@ export function DuelReveal({
 
       <div className="mt-3 flex items-center justify-between gap-3">
         {!done ? (
-          <button type="button" onClick={() => onSkipBeats(script.totalMs)} className="candy-btn bg-card px-4 py-2 text-sm">
+          <button
+            type="button"
+            onClick={() => onSkipBeats(script.totalMs)}
+            data-gamepad-default=""
+            className="candy-btn bg-card px-4 py-2 text-sm"
+          >
             Tout afficher
           </button>
         ) : (
           <button
             type="button"
             onClick={() => onAdvance(state.revealIndex)}
+            data-gamepad-default=""
             className="duel-pop candy-btn px-5 py-2 text-sm text-white"
             style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
           >

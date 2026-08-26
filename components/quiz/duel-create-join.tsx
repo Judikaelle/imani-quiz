@@ -80,6 +80,8 @@ export function DuelCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
           type="button"
           disabled={pending}
           onClick={() => create(false)}
+          // Le geste qu'on vient faire ici, plutôt que le premier réglage.
+          data-gamepad-default=""
           className="candy-btn px-4 py-2.5 text-sm text-white disabled:opacity-50"
           style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
         >
