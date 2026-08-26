@@ -158,10 +158,18 @@ export function DuelReveal({
     tornCard !== headlineCard?.title;
 
   return (
-    <div
-      className="relative z-10 mx-auto flex h-[calc(100dvh-5rem)] w-full max-w-5xl flex-col overflow-hidden px-10 py-4 transition-colors duration-700"
-      style={{ background: mood.wash }}
-    >
+    <>
+      {/* La teinte d'ambiance, sur toute la scène.
+          Elle était posée sur la colonne de contenu : sur un écran large, elle
+          dessinait un rectangle plus clair au milieu, aux bords nets, au lieu
+          de colorer le duel. Une couche plein cadre, au-dessus du décor
+          (z-index 0) et sous le contenu (z-index 10), fait ce qui était voulu. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-[1] transition-colors duration-700"
+        style={{ background: mood.wash }}
+      />
+      <div className="relative z-10 mx-auto flex h-dvh w-full max-w-5xl flex-col overflow-hidden px-10 py-4">
       {stingerOpen && headlineCard && (
         <Stinger
           key={headlineCard.title}
@@ -317,11 +325,12 @@ export function DuelReveal({
         )}
       </div>
 
-      <div className="mt-2 text-right">
-        <button type="button" onClick={onDone} className="text-xs text-muted-foreground underline hover:text-foreground">
-          Passer au récapitulatif
-        </button>
+        <div className="mt-2 text-right">
+          <button type="button" onClick={onDone} className="text-xs text-muted-foreground underline hover:text-foreground">
+            Passer au récapitulatif
+          </button>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
