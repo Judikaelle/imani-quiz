@@ -55,3 +55,34 @@ test("aucun écran ne réserve la place d'une barre disparue", () => {
   }
   assert.deepEqual(fautifs, []);
 });
+
+/**
+ * Un seul contexte d'empilement pour tout le duel.
+ *
+ * Le décor est en `position: fixed` avec un z-index de 0 : il se peint
+ * au-dessus d'un contenu non positionné. L'enveloppe de duel-play pose donc
+ * `relative z-10` une fois, pour toutes les phases. Chaque phase le reposait
+ * aussi, par prudence — et un contexte d'empilement imbriqué de la taille de
+ * l'écran fait composer sa boîte à part : sous Firefox, un voile gris
+ * d'environ 11 % se posait sur elle seule, avec une arête nette à la limite
+ * de la colonne. C'est la bande claire que le projecteur montrait au milieu.
+ */
+const PHASES = [
+  "components/quiz/duel-reveal.tsx",
+  "components/quiz/duel-menu.tsx",
+  "components/quiz/duel-results.tsx",
+];
+
+function sansCommentaires(source: string): string {
+  return source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*(\/\/|\*).*$/gm, "");
+}
+
+test("les phases du duel ne reposent pas de contexte d'empilement", () => {
+  for (const f of PHASES) {
+    const source = sansCommentaires(readFileSync(join(RACINE, f), "utf8"));
+    assert.doesNotMatch(source, /\bz-10\b/, `${f} : l'enveloppe de duel-play s'en charge déjà`);
+  }
+  // Et l'enveloppe, elle, doit rester le seul endroit qui le pose.
+  const play = sansCommentaires(readFileSync(join(RACINE, "components/quiz/duel-play.tsx"), "utf8"));
+  assert.equal(play.match(/\bz-10\b/g)?.length, 1, "duel-play ne doit poser qu'un seul z-10");
+});
