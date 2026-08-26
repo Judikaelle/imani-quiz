@@ -42,6 +42,7 @@ export const CHANGELOG: Release[] = [
     date: "2026-08-26",
     title: "La couleur du projecteur déborde enfin de sa colonne",
     entries: [
+      { kind: "correctif", text: "Le rectangle clair au milieu de l'écran du projecteur a disparu pour de bon. Il ne venait pas de la couleur d'ambiance mais de la colonne elle-même, que Firefox composait à part et recouvrait d'un voile gris." },
       { kind: "correctif", text: "Au projecteur, la teinte que prend l'écran selon le moment du duel — le pari perdu, le coup de chance — couvre toute la scène. Elle était peinte sur la colonne de texte : sur un écran large, elle dessinait un rectangle plus clair au milieu, aux bords nets, au lieu de colorer la partie." },
       { kind: "correctif", text: "Le menu, le salon et le projecteur réservaient en haut la hauteur de la barre de réglages audio, retirée depuis. La bande morte qu'elle laissait en bas de page a disparu." },
     ],

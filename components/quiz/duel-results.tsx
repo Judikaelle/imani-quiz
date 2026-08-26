@@ -95,11 +95,12 @@ export function DuelResults({
     myTotal.points > theirTotal.points ? "Victoire" : myTotal.points < theirTotal.points ? "Défaite" : "Égalité";
   const top = Math.max(myTotal.points, theirTotal.points, 1);
 
-  // relative z-10 : DuelStage est en position: fixed avec z-index 0, donc il
-  // se peint AU-DESSUS d'un contenu non positionné. Sans cette couche, les
-  // blobs du décor recouvraient les statistiques de fin de duel.
+  // Le décor est en position: fixed avec un z-index de 0 : il se peint
+  // au-dessus d'un contenu non positionné. C'est l'enveloppe de duel-play qui
+  // s'en charge, une fois pour toutes — le refaire ici créerait un second
+  // contexte d'empilement, dont Firefox compose la boîte à part.
   return (
-    <div className="relative z-10 mx-auto w-full max-w-5xl px-10 py-10">
+    <div className="mx-auto w-full max-w-5xl px-10 py-10">
       <h1 className="duel-boing candy-title mb-1 text-center text-5xl sm:text-6xl" style={{ color: won ? "var(--candy-win)" : "var(--candy-p2)" }}>
         {outcome}
       </h1>
