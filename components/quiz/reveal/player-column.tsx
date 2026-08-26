@@ -79,9 +79,25 @@ export function PlayerColumn({
         )}
       </div>
 
-      <p className="duel-rise min-h-8 text-lg font-black leading-snug" style={{ color: verdict ?? "var(--foreground)" }}>
-        {showChoice ? (choice ? `« ${choice} »` : "Pas de réponse") : ""}
-      </p>
+      {/* La réponse, en capsule pleine dès qu'il y a un verdict : vert ou
+          rouge sur toute la surface, plutôt qu'un texte teinté qu'il fallait
+          chercher. La hauteur est réservée dans les deux cas, sinon son
+          arrivée décalerait tout ce qui suit. */}
+      <div className="flex min-h-12 items-center">
+        {showChoice && verdict ? (
+          <p
+            key={`${choice ?? "sans"}-${correct}`}
+            className="duel-verdict w-full px-4 py-2 text-center text-lg font-black leading-snug text-white"
+            style={{ ["--duel-verdict" as string]: verdict }}
+          >
+            <span>{choice ? `« ${choice} »` : "Pas de réponse"}</span>
+          </p>
+        ) : (
+          <p className="duel-rise w-full text-lg font-black leading-snug">
+            {showChoice ? (choice ? `« ${choice} »` : "Pas de réponse") : ""}
+          </p>
+        )}
+      </div>
 
       <div className="mt-auto flex items-baseline justify-between text-xs text-muted-foreground">
         <span>{showChoice && answeredMs !== null ? `Répondu en ${(answeredMs / 1000).toFixed(1)} s` : ""}</span>
