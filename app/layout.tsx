@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Modak } from "next/font/google";
 import { GamepadNavigator } from "@/components/gamepad/gamepad-navigator";
 import { PauseMenu } from "@/components/ui/pause-menu";
-import { CONTENU_ID, RouteAnnouncer } from "@/components/ui/route-announcer";
+import { RouteAnnouncer } from "@/components/ui/route-announcer";
+import { CONTENU_ID } from "@/lib/nav/routes";
 import { SystemBar } from "@/components/ui/system-bar";
 import "./globals.css";
 

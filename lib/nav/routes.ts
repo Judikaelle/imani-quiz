@@ -13,6 +13,16 @@ export interface Destination {
   label: string;
 }
 
+/**
+ * Le repère qui porte le contenu de l'écran.
+ *
+ * Posé par app/layout.tsx, visé par le changement d'écran pour y déplacer le
+ * focus, et par la manette pour savoir où poser son curseur en arrivant : la
+ * barre système est rendue avant lui, et sans cette distinction le curseur se
+ * posait sur le bouton retour plutôt que sur le premier élément de la page.
+ */
+export const CONTENU_ID = "contenu";
+
 const ACCUEIL: Destination = { href: "/", label: "Menu" };
 
 /**
