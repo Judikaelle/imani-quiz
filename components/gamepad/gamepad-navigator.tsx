@@ -33,6 +33,11 @@ export function GamepadNavigator() {
   const handleStatusChange = useCallback(
     (nowActive: boolean) => {
       setActive(nowActive);
+      // L'anneau de focus dépend de cet attribut : voir globals.css. Posé sur
+      // la racine plutôt que passé en contexte, parce qu'il commande une règle
+      // de style et rien d'autre.
+      if (nowActive) document.documentElement.dataset.gamepad = "on";
+      else delete document.documentElement.dataset.gamepad;
       showToast(nowActive ? "connected" : "disconnected");
     },
     [showToast],

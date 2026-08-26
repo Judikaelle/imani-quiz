@@ -32,6 +32,21 @@ function getFocusableElements(): HTMLElement[] {
 }
 
 /**
+ * Où la manette se pose en arrivant sur un écran.
+ *
+ * Sans indication, elle prenait le premier élément dans l'ordre du document —
+ * c'est-à-dire un bouton de la barre système, rendue avant le contenu. On
+ * arrivait donc sur le menu principal avec le curseur posé sur le volume, et
+ * il fallait redescendre pour atteindre le jeu. Un écran peut désigner sa
+ * cible d'entrée par `data-gamepad-default`.
+ */
+function entreeParDefaut(): HTMLElement | null {
+  const declaree = document.querySelector<HTMLElement>("[data-gamepad-default]");
+  if (declaree && isVisible(declaree)) return declaree;
+  return getFocusableElements()[0] ?? null;
+}
+
+/**
  * TV/console-style spatial navigation: from the focused element's rect,
  * picks the closest candidate in the pressed direction. Candidates are
  * filtered to the correct half-plane first (nothing behind you counts),
@@ -230,8 +245,12 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
       // next direction press to fall back to the first candidate.
       if (activeRef.current) {
         const current = document.activeElement;
-        if (!current || current === document.body) {
-          findNextFocusTarget(null, "down")?.focus();
+        // Le repère <main> compte comme « rien de focalisé » : c'est là que le
+        // changement d'écran pose le focus pour les lecteurs d'écran (voir
+        // components/ui/route-announcer.tsx), et s'en contenter laisserait la
+        // manette sans curseur visible à chaque arrivée.
+        if (!current || current === document.body || (current as HTMLElement).tagName === "MAIN") {
+          entreeParDefaut()?.focus();
         }
       }
 

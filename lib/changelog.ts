@@ -42,6 +42,8 @@ export const CHANGELOG: Release[] = [
     date: "2026-08-26",
     title: "Le journal des erreurs, et des Playoffs à la mesure du corpus",
     entries: [
+      { kind: "correctif", text: "À la manette, l'élément sélectionné porte toujours son anneau doré. Le navigateur refusait de l'afficher dès qu'on avait cliqué une fois à la souris : la navigation marchait, mais sans qu'on voie où l'on était." },
+      { kind: "changement", text: "À la manette, le menu principal s'ouvre sur Duel. Le curseur se posait jusque-là sur le premier bouton de la page — celui du volume — et il fallait redescendre pour atteindre le jeu." },
       { kind: "ajout", text: "Un bouton « Chercher la manette » dans les Options, qui interroge le navigateur depuis un vrai clic. Certains réservent l'accès aux périphériques aux actions déclenchées par la personne, et la boucle du jeu n'en est pas une." },
       { kind: "correctif", text: "La manette n'a plus à être débranchée puis rebranchée pour être vue. Firefox ne met en route sa lecture des manettes que si la page écoute l'événement de connexion — le jeu se contentait de l'interroger en boucle, et n'obtenait rien." },
       { kind: "correctif", text: "Les manettes que le navigateur ne reconnaît pas fonctionnent enfin. Beaucoup arrivent sous Linux avec un modèle inconnu : les numéros de boutons ne veulent alors plus rien dire, et la croix directionnelle se retrouve sur un axe. Le jeu lit maintenant les trois dispositions courantes." },
