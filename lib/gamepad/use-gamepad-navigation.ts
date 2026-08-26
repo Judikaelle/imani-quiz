@@ -111,6 +111,13 @@ function findNextFocusTarget(current: HTMLElement | null, direction: Direction):
  * synchronous property read) that there's no real cost to just always
  * polling instead of trying to be clever about when a pad might be there.
  *
+ * Les écouteurs « gamepadconnected » sont malgré tout posés, et c'est
+ * volontaire : sous Firefox, c'est leur présence qui met en route le service
+ * de manettes du document. Sans eux, `getGamepads()` a beau être appelé
+ * soixante fois par seconde, il rend un tableau vide — et il fallait
+ * débrancher puis rebrancher pour que la manette apparaisse. Ils ne
+ * commandent rien ; ils existent, et cela suffit à réveiller le service.
+ *
  * "Gamepad mode" (`onStatusChange`) is driven by the same signal, for the
  * same reason: a pad merely being plugged in proves nothing about whether
  * anyone's using it, but an actual button press does. Once active, focus is
@@ -295,8 +302,23 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
 
     rafRef.current = requestAnimationFrame(loop);
 
+    // Ces écouteurs ne gardent rien : ils réveillent. Voir le commentaire du
+    // hook — sous Firefox, un document qui n'écoute pas ces événements ne voit
+    // jamais de manette, quel que soit le nombre d'appels à getGamepads().
+    function branchee() {
+      lastSeenAtRef.current = performance.now();
+      choisieRef.current = null;
+    }
+    function debranchee() {
+      choisieRef.current = null;
+    }
+    window.addEventListener("gamepadconnected", branchee);
+    window.addEventListener("gamepaddisconnected", debranchee);
+
     return () => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      window.removeEventListener("gamepadconnected", branchee);
+      window.removeEventListener("gamepaddisconnected", debranchee);
       disengage();
     };
   }, []);
