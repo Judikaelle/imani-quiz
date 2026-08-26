@@ -24,11 +24,28 @@ interface Vue {
 
 export function GamepadDiagnostic() {
   const [vues, setVues] = useState<Vue[] | null>(null);
+  /** Le focus du document conditionne tout : sans lui, aucun appui n'est transmis à la page. */
+  const [focus, setFocus] = useState(true);
+  /**
+   * Combien de fois le navigateur a annoncé une connexion.
+   *
+   * Zéro alors qu'une manette est branchée est l'indice décisif : c'est que
+   * le service de manettes du navigateur ne s'est jamais mis en route pour
+   * cette page.
+   */
+  const [connexions, setConnexions] = useState(0);
+
+  useEffect(() => {
+    const compter = () => setConnexions((n) => n + 1);
+    window.addEventListener("gamepadconnected", compter);
+    return () => window.removeEventListener("gamepadconnected", compter);
+  }, []);
 
   useEffect(() => {
     let raf = 0;
     const boucle = () => {
       const pads = navigator.getGamepads?.() ?? [];
+      setFocus(document.hasFocus());
       setVues(
         pads
           .filter((g): g is Gamepad => g !== null)
@@ -54,6 +71,10 @@ export function GamepadDiagnostic() {
   return (
     <div className="mt-5 border-t border-border pt-4">
       <p className="mb-1 text-xs font-black uppercase tracking-widest text-muted-foreground">Diagnostic</p>
+      <p className="mb-3 font-mono text-[0.7rem] text-muted-foreground">
+        fenêtre au premier plan : <span className="font-bold">{focus ? "oui" : "non"}</span> · connexions annoncées :{" "}
+        <span className="font-bold">{connexions}</span>
+      </p>
       {vues === null || vues.length === 0 ? (
         <p className="text-xs leading-relaxed text-muted-foreground">
           Aucune manette vue par le navigateur. Clique dans la fenêtre, puis appuie sur un bouton : c&apos;est ce

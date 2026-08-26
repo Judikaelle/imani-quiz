@@ -42,9 +42,10 @@ export const CHANGELOG: Release[] = [
     date: "2026-08-26",
     title: "Le journal des erreurs, et des Playoffs à la mesure du corpus",
     entries: [
+      { kind: "correctif", text: "La manette n'a plus à être débranchée puis rebranchée pour être vue. Firefox ne met en route sa lecture des manettes que si la page écoute l'événement de connexion — le jeu se contentait de l'interroger en boucle, et n'obtenait rien." },
       { kind: "correctif", text: "Les manettes que le navigateur ne reconnaît pas fonctionnent enfin. Beaucoup arrivent sous Linux avec un modèle inconnu : les numéros de boutons ne veulent alors plus rien dire, et la croix directionnelle se retrouve sur un axe. Le jeu lit maintenant les trois dispositions courantes." },
       { kind: "correctif", text: "Le mode manette s'allume au premier geste, quel qu'il soit. Il attendait A, B, Start ou une direction : appuyer sur X ou pousser une gâchette ne produisait rien, et la manette paraissait morte alors qu'elle était bien lue." },
-      { kind: "ajout", text: "Les Options montrent en direct ce que le navigateur voit de la manette : modèle, nombre de boutons et d'axes, boutons enfoncés, direction lue. De quoi distinguer une manette invisible d'une manette mal comprise." },
+      { kind: "ajout", text: "Les Options montrent en direct ce que le navigateur voit de la manette : modèle, nombre de boutons et d'axes, boutons enfoncés, direction lue, et si la fenêtre est au premier plan. De quoi distinguer une manette invisible d'une manette mal comprise." },
       { kind: "correctif", text: "Le bandeau « Manette détectée » ne passe plus par-dessus le réglage de volume." },
       { kind: "changement", text: "Pendant une partie, le bouton du menu reste accessible — seul le retour disparaît. Il faut toujours une sortie visible ; celle-ci demande confirmation." },
       { kind: "correctif", text: "La manette n'a plus besoin d'être débranchée pour être reconnue. Sous Linux, une même manette se présente souvent deux fois au navigateur — le vrai périphérique et un doublon muet — et le jeu écoutait la première entrée venue. Il écoute désormais celle qui répond." },
