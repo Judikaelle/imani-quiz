@@ -421,7 +421,7 @@ export function DuelPlay({
     );
   } else if (state.status === "abandoned") {
     body = (
-      <div className="relative z-10 mx-auto max-w-md px-6 py-10 text-center">
+      <div className="mx-auto max-w-md px-6 py-10 text-center">
         <p className="mb-4 text-sm text-muted-foreground">Ce duel a été abandonné.</p>
         <Link href="/" transitionTypes={[NAV_BACK]} className="text-sm underline">
           Nouveau duel
@@ -478,7 +478,7 @@ export function DuelPlay({
     const secondesRestantes = Math.max(0, Math.ceil((limitMs - elapsedMs) / 1000));
 
     body = (
-      <div className="relative z-10 mx-auto w-full max-w-5xl px-10 pb-12 pt-[5vh]">
+      <div className="mx-auto w-full max-w-5xl px-10 pb-12 pt-[5vh]">
         {/* Le décompte, par-dessus tout : la partie ne commence plus sur un
             changement d'écran mais sur un départ annoncé. */}
         {countdown > 0 && (
@@ -677,6 +677,11 @@ export function DuelPlay({
   return (
     // `relative z-10` : le décor du duel est fixe avec un z-index de 0, et
     // sans contexte d'empilement explicite ici il passerait devant.
+    //
+    // Un seul, ici, pour tous les écrans du duel. Les phases n'en reposent
+    // pas : un contexte d'empilement imbriqué fait composer sa boîte à part,
+    // et Firefox y pose un voile gris d'environ 11 % — d'où la bande claire
+    // aux bords nets que le projecteur montrait au milieu de l'écran.
     <div className="relative z-10">
       {/* Mounted above the phases rather than inside the playing screen: an
           <audio> element that unmounts stops playing, and the music used to

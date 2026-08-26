@@ -169,7 +169,11 @@ export function DuelReveal({
         className="pointer-events-none fixed inset-0 z-[1] transition-colors duration-700"
         style={{ background: mood.wash }}
       />
-      <div className="relative z-10 mx-auto flex h-dvh w-full max-w-5xl flex-col overflow-hidden px-10 py-4">
+      {/* Pas de `relative z-10` ici : l'enveloppe de duel-play en pose déjà un,
+          et un second contexte d'empilement plein écran fait composer sa boîte
+          à part — sous Firefox, un voile gris d'environ 11 % apparaît sur elle
+          seule, avec une arête nette à la limite de la colonne. */}
+      <div className="mx-auto flex h-dvh w-full max-w-5xl flex-col overflow-hidden px-10 py-4">
       {stingerOpen && headlineCard && (
         <Stinger
           key={headlineCard.title}
