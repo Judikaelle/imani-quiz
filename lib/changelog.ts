@@ -40,8 +40,11 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 export const CHANGELOG: Release[] = [
   {
     date: "2026-08-26",
-    title: "La couleur du projecteur déborde enfin de sa colonne",
+    title: "Le journal des erreurs, et des Playoffs à la mesure du corpus",
     entries: [
+      { kind: "ajout", text: "« Mes erreurs » : toutes les questions ratées, avec ce qui manquait au moment de répondre — la bonne réponse, pourquoi la proposition choisie était fausse, et surtout l'astuce pour la retenir. Trois filtres : toutes, à revoir, répétées. Une question rattrapée depuis reste au journal, en retrait." },
+      { kind: "changement", text: "Les Playoffs s'arrêtent au BO7. Les formats plus longs promettaient ce qu'un thème ne peut pas tenir : un BO21 de vingt questions en demande 420, et les mêmes questions revenaient dans le même match." },
+      { kind: "correctif", text: "Le moyen mnémotechnique et les notes par proposition ne sont plus envoyés au navigateur pendant la partie. Une astuce pour retenir une réponse la nomme, et une note qui dit pourquoi une proposition est fausse désigne les autres." },
       { kind: "correctif", text: "Le rectangle clair au milieu de l'écran du projecteur a disparu pour de bon. Il ne venait pas de la couleur d'ambiance mais de la colonne elle-même, que Firefox composait à part et recouvrait d'un voile gris." },
       { kind: "correctif", text: "Au projecteur, la teinte que prend l'écran selon le moment du duel — le pari perdu, le coup de chance — couvre toute la scène. Elle était peinte sur la colonne de texte : sur un écran large, elle dessinait un rectangle plus clair au milieu, aux bords nets, au lieu de colorer la partie." },
       { kind: "correctif", text: "Le menu, le salon et le projecteur réservaient en haut la hauteur de la barre de réglages audio, retirée depuis. La bande morte qu'elle laissait en bas de page a disparu." },

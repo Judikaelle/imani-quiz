@@ -440,7 +440,10 @@ export interface DuelResultRow {
  * La réponse, les formulations acceptées et l'explication n'arrivent qu'au
  * reveal, par DuelResultRow, une fois qu'elles ne décident plus rien.
  */
-export type PlayableQuestion = Omit<SessionQuestion, "answer" | "acceptedAnswers" | "explanation">;
+export type PlayableQuestion = Omit<
+  SessionQuestion,
+  "answer" | "acceptedAnswers" | "explanation" | "mnemonic" | "choiceNotes"
+>;
 
 /**
  * Ne garde que ce qui se joue.
@@ -448,6 +451,11 @@ export type PlayableQuestion = Omit<SessionQuestion, "answer" | "acceptedAnswers
  * Recopié champ par champ plutôt que déstructuré : ajouter demain une colonne
  * qui résout la question — un indice, une réponse alternative — la ferait
  * passer toute seule par une déstructuration, et sans bruit.
+ *
+ * Le moyen mnémotechnique et les notes par proposition partaient malgré tout :
+ * une astuce pour retenir « Le lac Tchad » le nomme, et une note qui explique
+ * pourquoi une proposition est fausse désigne les autres. Ils n'arrivent
+ * qu'au projecteur, avec la réponse.
  */
 function withoutSolution(q: SessionQuestion): PlayableQuestion {
   return {
@@ -456,8 +464,6 @@ function withoutSolution(q: SessionQuestion): PlayableQuestion {
     question: q.question,
     choices: q.choices,
     image: q.image,
-    mnemonic: q.mnemonic,
-    choiceNotes: q.choiceNotes,
     documentId: q.documentId,
     documentTitle: q.documentTitle,
     documentSlug: q.documentSlug,

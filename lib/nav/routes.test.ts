@@ -9,7 +9,7 @@ test("parentOf : le menu et la connexion n'ont pas de parent", () => {
 });
 
 test("parentOf : les écrans du menu remontent au menu", () => {
-  for (const chemin of ["/duel", "/duel/match", "/duel/stats", "/options", "/nouveautes"]) {
+  for (const chemin of ["/duel", "/duel/match", "/duel/stats", "/duel/erreurs", "/options", "/nouveautes"]) {
     assert.deepEqual(parentOf(chemin), { href: "/", label: "Menu" }, chemin);
   }
 });
@@ -27,6 +27,7 @@ test("isInGame : seules les salles comptent comme une partie en cours", () => {
   assert.equal(isInGame("/duel"), false);
   assert.equal(isInGame("/duel/match"), false);
   assert.equal(isInGame("/duel/stats"), false);
+  assert.equal(isInGame("/duel/erreurs"), false);
   assert.equal(isInGame("/"), false);
 });
 
@@ -34,6 +35,7 @@ test("titleOf : chaque écran a un nom à annoncer", () => {
   assert.equal(titleOf("/"), "Menu principal");
   assert.equal(titleOf("/options"), "Options");
   assert.equal(titleOf("/duel/stats"), "Statistiques");
+  assert.equal(titleOf("/duel/erreurs"), "Mes erreurs");
   // Une salle n'est pas dans la table : elle est reconnue à sa forme.
   assert.equal(titleOf("/duel/AB12CD"), "Salon du duel");
   assert.equal(titleOf("/duel/match/AB12CD"), "Salon des Playoffs");
@@ -48,6 +50,7 @@ test("abandonTargetOf : seule une salle abandonne quelque chose", () => {
   // enverrait au serveur un identifiant qui n'existe pas.
   assert.equal(abandonTargetOf("/duel/match"), null);
   assert.equal(abandonTargetOf("/duel/stats"), null);
+  assert.equal(abandonTargetOf("/duel/erreurs"), null);
   assert.equal(abandonTargetOf("/"), null);
   assert.equal(abandonTargetOf("/options"), null);
 });
