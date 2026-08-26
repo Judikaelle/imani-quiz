@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { logout } from "@/app/login/actions";
+import { GamepadDiagnostic } from "@/components/quiz/gamepad-diagnostic";
 import { registerAdjustable } from "@/lib/gamepad/adjustable-registry";
 import { AVATARS, avatarEmoji } from "@/lib/duel/avatars";
 import { toggleFullscreen, useIsFullscreen } from "@/lib/fullscreen";
@@ -205,6 +206,7 @@ export function OptionsPanel({ playerName, isDemo }: { playerName: string; isDem
             Manette non détectée ? Clique une fois dans la fenêtre, puis appuie sur un bouton : les navigateurs
             n&apos;en révèlent l&apos;existence qu&apos;à ce moment-là. Inutile de la débrancher.
           </p>
+          <GamepadDiagnostic />
         </div>
 
         <div className="candy-card flex flex-1 flex-col p-6">
