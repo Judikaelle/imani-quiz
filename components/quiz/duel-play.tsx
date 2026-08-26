@@ -601,6 +601,11 @@ export function DuelPlay({
                     type="button"
                     disabled={locked}
                     onClick={() => handleAnswer(choice, i)}
+                    // La première proposition, tant qu'on n'a pas répondu.
+                    // Ensuite la cible passe à la certitude, sans quoi le
+                    // curseur resterait sur une réponse déjà donnée alors que
+                    // c'est la certitude qui fait avancer le duel.
+                    data-gamepad-default={i === 0 && !myAnswered ? "" : undefined}
                     className={`duel-drop candy-btn block w-full px-6 py-5 text-left text-lg disabled:cursor-default ${
                       choice === myPick
                         ? "text-white"
@@ -651,6 +656,9 @@ export function DuelPlay({
                       <button
                         key={opt.value}
                         type="button"
+                        // Une fois la réponse donnée, c'est ici que tout se
+                        // joue : la certitude engage la question et la clôt.
+                        data-gamepad-default={i === 0 ? "" : undefined}
                         disabled={state.myStaked}
                         onClick={() => rateAnswer(opt.value)}
                         // Le survol accuse réception du geste avant le vrai

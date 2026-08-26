@@ -56,14 +56,16 @@ export function choisirManette(pads: ManetteLue[], dernier: number | null): numb
  * qu'on était venu faire. Ces boutons restent atteignables à la croix
  * directionnelle ; ils ne sont simplement plus le point d'entrée.
  *
+ * Rien n'est renvoyé tant que le contenu n'offre pas de cible. C'est
+ * volontaire : un écran qui vient d'être demandé n'a pas encore rendu ses
+ * boutons, et se rabattre alors sur la barre système y plantait le curseur
+ * pour de bon — au point d'atterrir sur « Quitter » pendant une question. En
+ * ne choisissant rien, on laisse la reprise réessayer à l'image suivante.
+ *
  * @param declaree      la cible que l'écran désigne, s'il en désigne une
  * @param dansLeContenu les éléments focalisables du repère principal, dans l'ordre
- * @param partout       tous les éléments focalisables, en dernier recours
  */
-export function choisirEntree<T>(declaree: T | null, dansLeContenu: T[], partout: T[]): T | null {
+export function choisirEntree<T>(declaree: T | null, dansLeContenu: T[]): T | null {
   if (declaree) return declaree;
-  if (dansLeContenu.length > 0) return dansLeContenu[0];
-  // Un écran sans contenu focalisable — une attente, un message : mieux vaut
-  // la barre système que rien du tout.
-  return partout[0] ?? null;
+  return dansLeContenu[0] ?? null;
 }
