@@ -18,11 +18,22 @@ test("l'anneau de focus ne dépend pas de l'heuristique du navigateur", () => {
   // quand le dernier geste était un clic — c'est-à-dire à chaque déplacement
   // à la manette après avoir cliqué une fois.
   const css = lire("app", "globals.css");
-  const regle = css.slice(css.indexOf('[data-gamepad="on"] :focus {'));
-  assert.notEqual(regle, "", 'la règle [data-gamepad="on"] :focus est introuvable');
-  assert.match(regle.slice(0, 200), /outline: 4px solid var\(--candy-gold\)/);
-  // Et coupée sous mouvement réduit, comme son homologue conditionnelle.
-  assert.match(css, /\[data-gamepad="on"\] :focus,/, "l'anneau doit figurer parmi les animations coupées");
+  const i = css.indexOf('[data-gamepad="on"] :focus {');
+  assert.notEqual(i, -1, 'la règle [data-gamepad="on"] :focus est introuvable');
+  const regle = css.slice(i, css.indexOf("}", i));
+  assert.match(regle, /outline: 4px solid var\(--candy-gold\)/);
+
+  // Les deux pièges de cette règle, tous deux rencontrés :
+  assert.doesNotMatch(
+    regle,
+    /border-radius/,
+    "un border-radius s'appliquerait à l'élément et écraserait le sien : anneau carré autour d'une gélule",
+  );
+  assert.doesNotMatch(
+    regle,
+    /animation/,
+    "une animation remplacerait celle de l'élément, qui repartirait de zéro en perdant le focus",
+  );
 });
 
 test("l'attribut est posé et retiré avec le mode manette", () => {
