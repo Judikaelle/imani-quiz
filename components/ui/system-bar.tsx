@@ -87,14 +87,16 @@ export function SystemBar() {
 
   return (
     <>
-      {/* Pendant une partie, le coin est vide : on ne quitte pas un duel d'un
-          clic distrait. La sortie existe toujours, mais elle se demande — au
-          menu de pause, ou par le bouton « Quitter » de l'écran de jeu. */}
-      {parent && !enPartie && (
+      {/* Pendant une partie, le retour disparaît — on ne recule pas d'un clic
+          distrait au milieu d'un duel — mais le menu reste : il faut toujours
+          une sortie visible, et celle-ci demande confirmation. */}
+      {parent && (
         <nav aria-label="Navigation du jeu" className="fixed left-4 top-4 z-50 flex gap-2">
-          <button type="button" onClick={() => aller(parent.href)} className={BOUTON} title={`Retour — ${parent.label}`} aria-label={`Retour vers ${parent.label}`}>
-            <IconBack />
-          </button>
+          {!enPartie && (
+            <button type="button" onClick={() => aller(parent.href)} className={BOUTON} title={`Retour — ${parent.label}`} aria-label={`Retour vers ${parent.label}`}>
+              <IconBack />
+            </button>
+          )}
           {parent.href !== "/" && (
             <button type="button" onClick={() => aller("/")} className={BOUTON} title="Menu principal" aria-label="Aller au menu principal">
               <IconHome />
