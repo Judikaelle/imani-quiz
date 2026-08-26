@@ -46,3 +46,24 @@ export function choisirManette(pads: ManetteLue[], dernier: number | null): numb
   // mauvais, un doublon exotique s'annonçant rarement comme tel.
   return (pads.find((p) => p.mapping === "standard") ?? pads[0]).index;
 }
+
+/**
+ * Où poser le curseur en arrivant sur un écran.
+ *
+ * Le premier élément du document n'est pas le premier de la page : la barre
+ * système — retour, menu, volume, plein écran — est rendue avant le contenu.
+ * Le curseur s'y posait donc, et il fallait redescendre pour atteindre ce
+ * qu'on était venu faire. Ces boutons restent atteignables à la croix
+ * directionnelle ; ils ne sont simplement plus le point d'entrée.
+ *
+ * @param declaree      la cible que l'écran désigne, s'il en désigne une
+ * @param dansLeContenu les éléments focalisables du repère principal, dans l'ordre
+ * @param partout       tous les éléments focalisables, en dernier recours
+ */
+export function choisirEntree<T>(declaree: T | null, dansLeContenu: T[], partout: T[]): T | null {
+  if (declaree) return declaree;
+  if (dansLeContenu.length > 0) return dansLeContenu[0];
+  // Un écran sans contenu focalisable — une attente, un message : mieux vaut
+  // la barre système que rien du tout.
+  return partout[0] ?? null;
+}
