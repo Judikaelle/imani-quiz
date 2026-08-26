@@ -71,6 +71,20 @@ button:not(:disabled),
   animation: candy-focus-pulse 1.3s ease-in-out infinite;
 }
 
+/* Le même anneau, mais sans condition, dès que la manette a la main.
+   `:focus-visible` est une heuristique du navigateur : après un clic de
+   souris, il refuse de le poser sur un focus déplacé par programme — ce
+   qu'est justement chaque déplacement à la manette. On perdait donc le
+   curseur exactement là où il est le plus nécessaire : sur un écran qu'on ne
+   pilote plus au pointeur. L'attribut est posé par le navigateur de manette
+   (voir components/gamepad/gamepad-navigator.tsx). */
+[data-gamepad="on"] :focus {
+  outline: 4px solid var(--candy-gold);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+  animation: candy-focus-pulse 1.3s ease-in-out infinite;
+}
+
 @keyframes candy-focus-pulse {
   0%,
   100% {
@@ -1036,6 +1050,7 @@ button:not(:disabled),
 
 @media (prefers-reduced-motion: reduce) {
   :focus-visible,
+  [data-gamepad="on"] :focus,
   .duel-rise,
   .duel-pop,
   .duel-shake,
