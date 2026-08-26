@@ -10,7 +10,7 @@ import { navTransition } from "@/lib/nav/transition";
  * façade de lanceur plutôt qu'un champ de saisie flottant au milieu du vide,
  * ce que donnait la colonne max-w-sm centrée sur un écran large.
  */
-const PITCH = ["Certitude à 5 niveaux", "Séries et bonus de vitesse", "Playoffs BO3 à BO21"];
+const PITCH = ["Certitude à 5 niveaux", "Séries et bonus de vitesse", "Playoffs BO3, BO5, BO7"];
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const { next } = await searchParams;

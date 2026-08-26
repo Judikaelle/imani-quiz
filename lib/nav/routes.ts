@@ -24,7 +24,7 @@ const ACCUEIL: Destination = { href: "/", label: "Menu" };
  * l'écran des Playoffs demandait de confirmer l'abandon d'une partie qui
  * n'avait pas commencé.
  */
-const ECRANS_MENU = new Set(["/duel/match", "/duel/stats"]);
+const ECRANS_MENU = new Set(["/duel/match", "/duel/stats", "/duel/erreurs"]);
 export const estSalleDuel = (pathname: string) => /^\/duel\/[^/]+$/.test(pathname) && !ECRANS_MENU.has(pathname);
 const estSalleMatch = (pathname: string) => /^\/duel\/match\/[^/]+$/.test(pathname);
 
@@ -64,6 +64,7 @@ const TITRES: Record<string, string> = {
   "/duel": "Duel",
   "/duel/match": "Playoffs",
   "/duel/stats": "Statistiques",
+  "/duel/erreurs": "Mes erreurs",
   "/options": "Options",
   "/nouveautes": "Nouveautés",
   "/login": "Connexion",

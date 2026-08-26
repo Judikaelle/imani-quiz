@@ -23,8 +23,14 @@ describe("roundsToWin", () => {
     assert.equal(roundsToWin(1), 1);
   });
 
-  it("reste calculable sur le plus grand format proposé", () => {
-    assert.equal(roundsToWin(Math.max(...MATCH_ROUND_COUNTS)), 11);
+  it("demande la majorité stricte, sur chaque format proposé", () => {
+    // Écrit comme une propriété et non comme une valeur : le jour où les
+    // formats changent, c'est la règle qui doit tenir, pas un chiffre.
+    for (const n of MATCH_ROUND_COUNTS) {
+      const gagnantes = roundsToWin(n);
+      assert.ok(2 * gagnantes > n, `BO${n} : ${gagnantes} manches ne font pas une majorité`);
+      assert.ok(2 * (gagnantes - 1) <= n, `BO${n} : ${gagnantes} manches en demandent une de trop`);
+    }
   });
 });
 
@@ -121,5 +127,17 @@ describe("scoreOf", () => {
   it("ne crédite personne d'une manche nulle", () => {
     const h = scoreOf(rounds, "host");
     assert.equal(h.mine + h.theirs, 3, "les 4 manches jouées dont une nulle donnent 3 victoires");
+  });
+});
+
+describe("la longueur d'un match tient dans un thème", () => {
+  it("le plus long match ne dépasse pas ce qu'un thème peut fournir", () => {
+    // Un thème de culture générale porte de l'ordre d'une centaine de
+    // questions (voir le commentaire de pickDuelQuestions). Un format qui en
+    // demande davantage se répète forcément à l'intérieur du même match —
+    // c'est ce qui a fait retirer les formats au-delà du BO7.
+    const PLAFOND = 150;
+    const plusLong = Math.max(...MATCH_ROUND_COUNTS) * Math.max(...MATCH_ROUND_QUESTION_COUNTS);
+    assert.ok(plusLong <= PLAFOND, `un match peut demander ${plusLong} questions, au-delà de ${PLAFOND}`);
   });
 });

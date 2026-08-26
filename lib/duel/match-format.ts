@@ -5,7 +5,15 @@
 // than importing it from lib/quiz/queries.ts.
 
 /** Odd only — an even round count could end in a tie with no way to decide it. */
-export const MATCH_ROUND_COUNTS = [3, 5, 7, 9, 11, 13, 15, 17, 19, 21];
+/**
+ * Trois formats, et pas dix.
+ *
+ * Les formats longs promettaient ce que le corpus ne peut pas tenir : un BO21
+ * de 20 questions en demande 420, quand un thème en compte une centaine. On
+ * revoyait donc les mêmes questions dans le même match. Trois manches, cinq ou
+ * sept — de quoi jouer une soirée sans épuiser un thème.
+ */
+export const MATCH_ROUND_COUNTS = [3, 5, 7];
 
 export const MATCH_ROUND_QUESTION_COUNTS = [3, 5, 7, 10, 15, 20];
 
