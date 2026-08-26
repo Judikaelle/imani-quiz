@@ -315,10 +315,28 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
     window.addEventListener("gamepadconnected", branchee);
     window.addEventListener("gamepaddisconnected", debranchee);
 
+    /**
+     * Une lecture depuis un vrai geste de la personne qui joue.
+     *
+     * La boucle interroge l'API soixante fois par seconde, mais toujours
+     * depuis une image d'animation — une pile d'appels sans activation
+     * utilisateur. Certains navigateurs réservent l'accès aux périphériques
+     * aux appels qui en descendent. Le résultat est ignoré : c'est l'appel
+     * lui-même, et son contexte, qui comptent.
+     */
+    function auPremierGeste() {
+      navigator.getGamepads?.();
+      branchee();
+    }
+    window.addEventListener("pointerdown", auPremierGeste);
+    window.addEventListener("keydown", auPremierGeste);
+
     return () => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
       window.removeEventListener("gamepadconnected", branchee);
       window.removeEventListener("gamepaddisconnected", debranchee);
+      window.removeEventListener("pointerdown", auPremierGeste);
+      window.removeEventListener("keydown", auPremierGeste);
       disengage();
     };
   }, []);
