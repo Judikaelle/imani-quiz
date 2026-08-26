@@ -946,6 +946,92 @@ button:not(:disabled),
   animation: duel-bar 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+
+/* ---------------------------------------------------------------------------
+   La capsule de verdict — la réponse d'un joueur, au projecteur.
+
+   Elle était un simple texte coloré : la couleur disait juste ou faux, mais
+   il fallait la chercher. Ici la capsule se remplit entièrement, vert ou
+   rouge, et l'annonce se voit du fond de la pièce.
+
+   Le remplissage part des deux bords et se rejoint au milieu : deux pseudo-
+   éléments ancrés à gauche et à droite qui poussent l'un vers l'autre. Un
+   seul balayage aurait un sens de lecture, donc un gagnant et un perdant
+   dans le geste ; deux moitiés qui se referment n'en ont pas.
+
+   Toutes les animations partent d'un état décalé et reviennent à l'état
+   naturel — remplie, droite, encre blanche. C'est ce qui fait qu'un
+   `animation: none` sous prefers-reduced-motion laisse une capsule
+   correctement remplie plutôt qu'une coquille vide.
+   --------------------------------------------------------------------------- */
+.duel-verdict {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 3px solid var(--duel-verdict);
+  animation: duel-verdict-pop 640ms cubic-bezier(0.2, 1.35, 0.35, 1);
+}
+
+.duel-verdict::before,
+.duel-verdict::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 0;
+  /* Un demi-point de recouvrement : deux moitiés exactes laissent parfois
+     une couture d'un pixel au milieu, selon l'arrondi du navigateur. */
+  width: 50.5%;
+  background: var(--duel-verdict);
+  animation: duel-verdict-fill 540ms cubic-bezier(0.35, 0, 0.15, 1);
+}
+
+.duel-verdict::before {
+  left: 0;
+}
+
+.duel-verdict::after {
+  right: 0;
+}
+
+/* Le texte repasse au-dessus du remplissage, et vire au blanc quand la
+   couleur le rejoint — d'où le retard, calé sur la fin du balayage. */
+.duel-verdict > span {
+  position: relative;
+  z-index: 1;
+  animation: duel-verdict-ink 240ms ease 360ms backwards;
+}
+
+@keyframes duel-verdict-fill {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes duel-verdict-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) rotate(-3.5deg);
+  }
+  38% {
+    opacity: 1;
+    transform: scale(1.08) rotate(1.8deg);
+  }
+  66% {
+    transform: scale(0.975) rotate(-0.7deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes duel-verdict-ink {
+  from {
+    color: var(--duel-verdict);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :focus-visible,
   .duel-rise,
@@ -979,7 +1065,11 @@ button:not(:disabled),
   .duel-boing,
   .duel-wobble,
   .duel-drift,
-  .duel-flash {
+  .duel-flash,
+  .duel-verdict,
+  .duel-verdict::before,
+  .duel-verdict::after,
+  .duel-verdict > span {
     animation: none;
   }
 
