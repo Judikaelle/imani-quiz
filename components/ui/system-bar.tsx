@@ -7,7 +7,8 @@ import { abandonDuelMatchAction } from "@/app/duel/match/actions";
 import { IconBack, IconCompress, IconExpand, IconHome, IconVolume } from "@/components/ui/icons";
 import { readMaster, useMasterVolume, writeMaster } from "@/lib/audio";
 import { registerAdjustable } from "@/lib/gamepad/adjustable-registry";
-import { abandonTargetOf, isInGame, parentOf } from "@/lib/nav/routes";
+import { usePartieEnCours } from "@/lib/nav/partie";
+import { abandonTargetOf, demandeConfirmation, parentOf } from "@/lib/nav/routes";
 import { NAV_BACK } from "@/lib/nav/transition";
 import { toggleFullscreen, useIsFullscreen } from "@/lib/fullscreen";
 
@@ -31,6 +32,10 @@ export function SystemBar() {
   const pathname = usePathname();
   const router = useRouter();
   const parent = parentOf(pathname);
+  // L'adresse dit qu'on est sur l'écran d'une partie ; seul l'état dit qu'elle
+  // tourne encore. Le tableau des résultats vit à la même adresse que la
+  // question précédente.
+  const enPartie = demandeConfirmation(pathname, usePartieEnCours());
   const master = useMasterVolume();
   const fullscreen = useIsFullscreen();
   const [aConfirmer, setAConfirmer] = useState<string | null>(null);
@@ -59,10 +64,10 @@ export function SystemBar() {
   // confirmation serait une friction gratuite.
   const aller = useCallback(
     (href: string) => {
-      if (isInGame(pathname)) setAConfirmer(href);
+      if (enPartie) setAConfirmer(href);
       else router.push(href, { transitionTypes: [NAV_BACK] });
     },
-    [pathname, router],
+    [enPartie, router],
   );
 
   // La manette n'a pas à naviguer jusqu'au bouton : B est le retour, où qu'on
@@ -82,7 +87,10 @@ export function SystemBar() {
 
   return (
     <>
-      {parent && (
+      {/* Pendant une partie, le coin est vide : on ne quitte pas un duel d'un
+          clic distrait. La sortie existe toujours, mais elle se demande — au
+          menu de pause, ou par le bouton « Quitter » de l'écran de jeu. */}
+      {parent && !enPartie && (
         <nav aria-label="Navigation du jeu" className="fixed left-4 top-4 z-50 flex gap-2">
           <button type="button" onClick={() => aller(parent.href)} className={BOUTON} title={`Retour — ${parent.label}`} aria-label={`Retour vers ${parent.label}`}>
             <IconBack />

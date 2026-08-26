@@ -5,7 +5,8 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { IconVolume } from "@/components/ui/icons";
 import { useMasterVolume, writeMaster } from "@/lib/audio";
-import { isInGame } from "@/lib/nav/routes";
+import { usePartieEnCours } from "@/lib/nav/partie";
+import { demandeConfirmation } from "@/lib/nav/routes";
 import { NAV_BACK, NAV_FORWARD } from "@/lib/nav/transition";
 
 /**
@@ -24,7 +25,7 @@ export function PauseMenu() {
   const pathname = usePathname();
   const router = useRouter();
   const master = useMasterVolume();
-  const enPartie = isInGame(pathname);
+  const enPartie = demandeConfirmation(pathname, usePartieEnCours());
 
   useEffect(() => {
     const bascule = () => setOuvert((v) => !v);

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { abandonDuelMatchAction } from "@/app/duel/match/actions";
+import { setPartieEnCours, statutEnJeu } from "@/lib/nav/partie";
 import { DuelPlay } from "@/components/quiz/duel-play";
 import { DuelMatchSummary } from "@/components/quiz/duel-match-summary";
 import { LoadingScreen } from "@/components/ui/loading-screen";
@@ -243,6 +244,13 @@ export function DuelMatchPlay({
     const id = setInterval(poll, 1000);
     return () => clearInterval(id);
   }, [poll, state?.status]);
+
+  // Le match possède la réponse pour toutes ses manches : l'une peut être
+  // terminée alors qu'il en reste à jouer.
+  useEffect(() => {
+    setPartieEnCours(statutEnJeu(state?.status));
+    return () => setPartieEnCours(false);
+  }, [state?.status]);
 
 
   if (!state) return <LoadingScreen />;

@@ -42,6 +42,8 @@ export const CHANGELOG: Release[] = [
     date: "2026-08-26",
     title: "Le journal des erreurs, et des Playoffs à la mesure du corpus",
     entries: [
+      { kind: "correctif", text: "Le tableau des résultats ne demande plus de confirmer l'abandon d'une partie déjà terminée. La barre s'en tenait à l'adresse, qui est la même pendant et après le duel." },
+      { kind: "changement", text: "Pendant une partie, le retour et l'accès au menu disparaissent du coin : on ne quitte pas un duel d'un clic distrait. La sortie reste ouverte par le menu de pause et par le bouton « Quitter » de l'écran de jeu, tous deux avec confirmation." },
       { kind: "changement", text: "Au projecteur, la réponse de chaque joueur se pose dans une capsule vide, bordée de gris — le temps où l'on ne sait pas encore. Quand la bonne réponse tombe, la couleur se remplit depuis les deux bords et se referme au milieu : vert si c'est juste, rouge sinon. Le verdict se voit du fond de la pièce." },
       { kind: "ajout", text: "Les 237 questions déjà vérifiées ont reçu leur moyen mnémotechnique : une étymologie, un motif de chiffres, un élément de drapeau, une élimination. C'est ce que « Mes erreurs » met en avant, au-dessus de l'explication." },
       { kind: "ajout", text: "« Mes erreurs » : toutes les questions ratées, avec ce qui manquait au moment de répondre — la bonne réponse, pourquoi la proposition choisie était fausse, et surtout l'astuce pour la retenir. Trois filtres : toutes, à revoir, répétées. Une question rattrapée depuis reste au journal, en retrait." },
