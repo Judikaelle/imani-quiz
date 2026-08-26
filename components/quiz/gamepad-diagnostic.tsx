@@ -108,8 +108,13 @@ export function GamepadDiagnostic() {
       {vues === null || vues.length === 0 ? (
         <p className="text-xs leading-relaxed text-muted-foreground">
           Aucune manette vue par le navigateur. Clique dans la fenêtre, puis appuie sur un bouton : c&apos;est ce
-          geste qui la révèle. Si rien n&apos;apparaît, le blocage est dans le navigateur, pas dans le jeu — la
-          protection contre le pistage vide cette API sur certains d&apos;entre eux.
+          geste qui la révèle. Si rien n&apos;apparaît, le blocage est dans le navigateur et non dans le jeu.
+          <br />
+          <span className="mt-2 block">
+            Sous Linux, avec un navigateur dérivé de Firefox installé en Flatpak : il lui faut l&apos;accès à udev,
+            sans quoi il ne trouve aucune manette tant qu&apos;on ne la rebranche pas. En terminal :{" "}
+            <code className="break-all">flatpak override --user --filesystem=/run/udev:ro NOM.DU.PAQUET</code>
+          </span>
         </p>
       ) : (
         <ul className="flex flex-col gap-3 font-mono text-[0.7rem] leading-relaxed">
