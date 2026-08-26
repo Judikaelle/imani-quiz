@@ -241,7 +241,7 @@ export function DuelMenu({
     if (remembered) onPickAvatar(remembered);
   }, [myAvatar, onPickAvatar]);
   return (
-    <div className="relative z-10 mx-auto flex min-h-[calc(100dvh-9rem)] w-full max-w-6xl flex-col justify-center gap-10 px-10 py-8">
+    <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-6xl flex-col justify-center gap-10 px-10 py-8">
       <div className="duel-drop flex flex-wrap items-baseline gap-x-6 gap-y-2">
         <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-gold)" }}>
           Salon
