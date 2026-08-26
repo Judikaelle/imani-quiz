@@ -34,7 +34,14 @@ let cleanup: () => void;
 before(async () => {
   ({ db, cleanup } = await useTestDb());
   await seedThemes([
-    { slug: "cg-qcm", name: "QCM", questions: 20 },
+    {
+      slug: "cg-qcm",
+      name: "QCM",
+      questions: 20,
+      explanation: "Parce que c'est ainsi.",
+      mnemonic: "A comme Attention.",
+      choiceNotes: { B: "B est le piège classique." },
+    },
     { slug: "cg-libre", name: "Libre", questions: 20, mode: "libre", answer: "Marseille" },
   ]);
 });
@@ -420,7 +427,11 @@ describe("la solution ne quitte pas le serveur pendant la partie", () => {
     assert.ok(question.question, "l'énoncé doit bien être là");
     assert.deepEqual(question.choices, ["A", "B", "C", "D"], "les propositions aussi");
 
-    for (const champ of ["answer", "acceptedAnswers", "explanation"]) {
+    // Le moyen mnémotechnique et les notes par proposition résolvent la
+    // question aussi sûrement que la réponse : une astuce pour retenir « Le
+    // lac Tchad » le nomme, et une note qui dit pourquoi une proposition est
+    // fausse désigne les autres.
+    for (const champ of ["answer", "acceptedAnswers", "explanation", "mnemonic", "choiceNotes"]) {
       assert.equal(champ in question, false, `« ${champ} » n'a rien à faire dans l'état en cours de partie`);
     }
     // Et rien d'autre ne doit non plus contenir la réponse en clair.

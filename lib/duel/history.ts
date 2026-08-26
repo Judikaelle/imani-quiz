@@ -181,3 +181,113 @@ export async function getDuelCalibration(username: string): Promise<DuelCalibrat
     };
   });
 }
+
+/**
+ * Une question ratée, et de quoi ne plus la rater.
+ *
+ * Rejouer ses erreurs vaut mieux que relire ses réussites, à condition d'avoir
+ * sous les yeux ce qui manquait au moment de répondre : la bonne réponse,
+ * l'explication, et surtout le moyen mnémotechnique — c'est lui qui fait
+ * qu'une réponse tient, plutôt que de se re-tromper au duel suivant.
+ */
+export interface DuelMistake {
+  questionId: string;
+  question: string;
+  answer: string;
+  explanation: string | null;
+  /** L'astuce de rétention, écrite à la main sur la fiche (voir quiz_question.mnemonic). */
+  mnemonic: string | null;
+  /** Ce qui a été répondu la dernière fois qu'on s'est trompé. */
+  choice: string | null;
+  /** Pourquoi cette proposition-là était fausse, quand la fiche le dit. */
+  choiceNote: string | null;
+  /** Nombre de fois où cette question a été ratée. */
+  times: number;
+  lastMissedAt: Date;
+  /**
+   * La dernière rencontre avec cette question a-t-elle été juste ?
+   *
+   * Une erreur corrigée reste au journal — c'est ce qui permet de voir qu'on
+   * a appris — mais elle n'a plus à réclamer la même attention.
+   */
+  recovered: boolean;
+  documentTitle: string;
+  documentSlug: string;
+}
+
+/** Toutes les questions ratées par ce joueur, la plus récemment ratée en tête. */
+export async function listDuelMistakes(username: string): Promise<DuelMistake[]> {
+  const db = getDuelDb();
+  // Toutes les réponses, pas seulement les fausses : c'est la dernière
+  // rencontre qui dit si l'erreur a été corrigée depuis.
+  //
+  // Trié sur la clé auto-incrémentée et non sur createdAt : Drizzle stocke
+  // les horodatages à la seconde, et deux réponses de la même seconde ne
+  // s'ordonnent donc pas entre elles. La clé, elle, ne ment pas.
+  const rows = await db
+    .select({
+      id: duelAnswer.id,
+      questionId: duelAnswer.questionId,
+      correct: duelAnswer.correct,
+      choice: duelAnswer.choice,
+      createdAt: duelAnswer.createdAt,
+    })
+    .from(duelAnswer)
+    .where(eq(duelAnswer.username, username))
+    .orderBy(desc(duelAnswer.id))
+    .all();
+
+  interface Suivi {
+    times: number;
+    lastMissedAt: Date;
+    choice: string | null;
+    /** L'issue de la rencontre la plus récente — la première ligne vue, l'ordre étant décroissant. */
+    recovered: boolean;
+    /** La dernière erreur a-t-elle déjà été relevée ? */
+    erreurVue: boolean;
+  }
+  const parQuestion = new Map<string, Suivi>();
+  for (const row of rows) {
+    let suivi = parQuestion.get(row.questionId);
+    if (!suivi) {
+      suivi = { times: 0, lastMissedAt: row.createdAt, choice: null, recovered: row.correct, erreurVue: false };
+      parQuestion.set(row.questionId, suivi);
+    }
+    if (row.correct) continue;
+    suivi.times += 1;
+    if (!suivi.erreurVue) {
+      suivi.lastMissedAt = row.createdAt;
+      suivi.choice = row.choice;
+      suivi.erreurVue = true;
+    }
+  }
+
+  const ratees = [...parQuestion.entries()].filter(([, s]) => s.times > 0);
+  if (ratees.length === 0) return [];
+
+  const questions = await getQuestionsByIds(ratees.map(([id]) => id));
+  return ratees
+    .flatMap(([id, suivi]) => {
+      const q = questions.get(id);
+      // Une question retirée du corpus depuis : on ne peut plus rien en dire,
+      // et une ligne vide n'apprendrait rien.
+      if (!q) return [];
+      return [
+        {
+          questionId: id,
+          question: q.question,
+          answer: q.answer,
+          explanation: q.explanation,
+          mnemonic: q.mnemonic,
+          choice: suivi.choice,
+          choiceNote: suivi.choice ? (q.choiceNotes?.[suivi.choice] ?? null) : null,
+          times: suivi.times,
+          lastMissedAt: suivi.lastMissedAt,
+          recovered: suivi.recovered,
+          documentTitle: q.documentTitle,
+          documentSlug: q.documentSlug,
+        } satisfies DuelMistake,
+      ];
+    })
+    .sort((a, b) => b.lastMissedAt.getTime() - a.lastMissedAt.getTime());
+}

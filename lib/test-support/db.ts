@@ -47,6 +47,10 @@ export interface SeededTheme {
   mode?: "qcm" | "libre";
   /** Bonne réponse commune à toutes les questions du thème. */
   answer?: string;
+  /** Ce qui n'arrive qu'au projecteur : explication, astuce de rétention, notes par proposition. */
+  explanation?: string;
+  mnemonic?: string;
+  choiceNotes?: Record<string, string>;
 }
 
 /**
@@ -83,6 +87,9 @@ export async function seedThemes(themes: SeededTheme[]): Promise<void> {
           question: `${theme.name} — question ${q} ?`,
           choices: mode === "qcm" ? [answer, "B", "C", "D"] : null,
           answer,
+          explanation: theme.explanation ?? null,
+          mnemonic: theme.mnemonic ?? null,
+          choiceNotes: theme.choiceNotes ?? null,
         })
         .run();
     }

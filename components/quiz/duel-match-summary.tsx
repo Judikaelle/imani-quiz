@@ -126,7 +126,7 @@ export function DuelMatchSummary({
 
       {/* Une carte par manche plutôt qu'une ligne de liste : la largeur
           permet de les aligner, et la grille se replie d'elle-même sur les
-          formats longs, où un BO21 ferait vingt-et-une lignes. */}
+          formats les plus longs, où sept manches font sept lignes. */}
       <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {state.rounds
           .filter((r) => r.sessionId)
