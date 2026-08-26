@@ -948,67 +948,75 @@ button:not(:disabled),
 
 
 /* ---------------------------------------------------------------------------
-   La capsule de verdict — la réponse d'un joueur, au projecteur.
+   La capsule de réponse — au projecteur, ce qu'un joueur a répondu.
 
-   Elle était un simple texte coloré : la couleur disait juste ou faux, mais
-   il fallait la chercher. Ici la capsule se remplit entièrement, vert ou
-   rouge, et l'annonce se voit du fond de la pièce.
+   Elle se pose d'abord vide, à la seconde où la réponse s'affiche, et reste
+   ainsi le temps qu'on la lise : c'est le moment où l'on ne sait pas encore.
+   La couleur n'arrive qu'au temps suivant, celui de la bonne réponse — et
+   c'est elle qui tranche, pas l'apparition de la capsule.
 
-   Le remplissage part des deux bords et se rejoint au milieu : deux pseudo-
-   éléments ancrés à gauche et à droite qui poussent l'un vers l'autre. Un
-   seul balayage aurait un sens de lecture, donc un gagnant et un perdant
-   dans le geste ; deux moitiés qui se referment n'en ont pas.
+   Le remplissage part des deux bords et se referme au milieu : un balayage
+   unique aurait un sens de lecture, donc un gagnant et un perdant dans le
+   geste ; deux moitiés qui se rejoignent n'en ont pas.
 
-   Toutes les animations partent d'un état décalé et reviennent à l'état
-   naturel — remplie, droite, encre blanche. C'est ce qui fait qu'un
-   `animation: none` sous prefers-reduced-motion laisse une capsule
-   correctement remplie plutôt qu'une coquille vide.
+   Une transition, et non une animation : elle se déclenche au changement de
+   classe, exactement quand le verdict tombe, et l'état d'arrivée reste écrit
+   en clair dans la règle. Sous prefers-reduced-motion, couper la transition
+   laisse donc une capsule correctement remplie, jamais une coquille vide.
    --------------------------------------------------------------------------- */
-.duel-verdict {
+.duel-capsule {
   position: relative;
   overflow: hidden;
   border-radius: 999px;
-  border: 3px solid var(--duel-verdict);
-  animation: duel-verdict-pop 640ms cubic-bezier(0.2, 1.35, 0.35, 1);
+  border: 3px solid var(--border);
+  transition: border-color 420ms ease;
+  animation: duel-capsule-land 620ms cubic-bezier(0.2, 1.35, 0.35, 1);
 }
 
-.duel-verdict::before,
-.duel-verdict::after {
+.duel-capsule::before,
+.duel-capsule::after {
   content: "";
   position: absolute;
   top: 0;
   bottom: 0;
   z-index: 0;
-  /* Un demi-point de recouvrement : deux moitiés exactes laissent parfois
-     une couture d'un pixel au milieu, selon l'arrondi du navigateur. */
-  width: 50.5%;
-  background: var(--duel-verdict);
-  animation: duel-verdict-fill 540ms cubic-bezier(0.35, 0, 0.15, 1);
+  width: 0;
+  background: var(--duel-verdict, transparent);
+  transition: width 560ms cubic-bezier(0.35, 0, 0.15, 1);
 }
 
-.duel-verdict::before {
+.duel-capsule::before {
   left: 0;
 }
 
-.duel-verdict::after {
+.duel-capsule::after {
   right: 0;
 }
 
 /* Le texte repasse au-dessus du remplissage, et vire au blanc quand la
    couleur le rejoint — d'où le retard, calé sur la fin du balayage. */
-.duel-verdict > span {
+.duel-capsule > span {
   position: relative;
   z-index: 1;
-  animation: duel-verdict-ink 240ms ease 360ms backwards;
+  transition: color 240ms ease 340ms;
 }
 
-@keyframes duel-verdict-fill {
-  from {
-    width: 0;
-  }
+.duel-capsule--verdict {
+  border-color: var(--duel-verdict);
 }
 
-@keyframes duel-verdict-pop {
+/* Un demi-point de recouvrement : deux moitiés exactes laissent parfois une
+   couture d'un pixel au milieu, selon l'arrondi du navigateur. */
+.duel-capsule--verdict::before,
+.duel-capsule--verdict::after {
+  width: 50.5%;
+}
+
+.duel-capsule--verdict > span {
+  color: #fff;
+}
+
+@keyframes duel-capsule-land {
   0% {
     opacity: 0;
     transform: scale(0.88) rotate(-3.5deg);
@@ -1023,12 +1031,6 @@ button:not(:disabled),
   100% {
     opacity: 1;
     transform: none;
-  }
-}
-
-@keyframes duel-verdict-ink {
-  from {
-    color: var(--duel-verdict);
   }
 }
 
@@ -1066,11 +1068,17 @@ button:not(:disabled),
   .duel-wobble,
   .duel-drift,
   .duel-flash,
-  .duel-verdict,
-  .duel-verdict::before,
-  .duel-verdict::after,
-  .duel-verdict > span {
+  .duel-capsule {
     animation: none;
+  }
+
+  /* La capsule tient son état par des transitions : les couper laisse l'état
+     d'arrivée, c'est-à-dire une capsule remplie dès que le verdict est là. */
+  .duel-capsule,
+  .duel-capsule::before,
+  .duel-capsule::after,
+  .duel-capsule > span {
+    transition: none;
   }
 
   .candy-btn:hover:not(:disabled),
