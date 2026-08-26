@@ -4,6 +4,7 @@ import Link from "next/link";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { submitSession } from "@/app/actions";
 import { amplitudeFor, useMasterVolume, useMusicVolume } from "@/lib/audio";
+import { setPartieEnCours, statutEnJeu } from "@/lib/nav/partie";
 import { readFxEnabled, readFxVolume } from "@/lib/settings";
 import {
   abandonDuelAction,
@@ -91,6 +92,17 @@ export function DuelPlay({
   // once there is nothing left that either side can change.
   const revealDone = state?.status === "finished" && (revealWatched || state.revealIndex >= state.totalQuestions);
   const idle = state?.status === "abandoned" || revealDone;
+
+  // Ce que la barre système ne peut pas deviner de l'adresse : la partie
+  // tourne-t-elle encore ? Déclaré ici seulement quand ce duel se joue seul —
+  // dans un match, c'est DuelMatchPlay qui possède la réponse, une manche
+  // pouvant être finie alors que le match continue.
+  const autonome = abandonAction === undefined;
+  useEffect(() => {
+    if (!autonome) return;
+    setPartieEnCours(statutEnJeu(state?.status));
+    return () => setPartieEnCours(false);
+  }, [autonome, state?.status]);
   // Re-fires on every render while revealDone holds; the match room's handler
   // is idempotent (it adds to a Set), which is cheaper than memoising a
   // one-shot ref here.
@@ -391,6 +403,7 @@ export function DuelPlay({
   }, [trackIndex, order.length, tracks]);
 
   if (!state) return <LoadingScreen />;
+
 
   const isHost = username === state.hostUsername;
   const opponentUsername = isHost ? state.guestUsername : state.hostUsername;

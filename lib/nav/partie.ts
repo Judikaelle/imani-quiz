@@ -1,0 +1,49 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+
+/**
+ * Y a-t-il une partie en cours, là, maintenant ?
+ *
+ * L'adresse ne suffit pas à le dire : /duel/<id> désigne aussi bien une
+ * question en train de tourner que le tableau des résultats d'un duel fini.
+ * La barre système s'en tenait à la forme de l'URL, et demandait donc de
+ * confirmer l'abandon d'une partie déjà terminée.
+ *
+ * Un petit magasin plutôt qu'un contexte : l'écran de jeu et la barre système
+ * n'ont pas d'ancêtre commun autre que la racine, et c'est le même motif que
+ * le volume principal dans lib/audio.ts.
+ */
+const EVENT = "duel:partie-en-cours";
+
+let enCours = false;
+
+/**
+ * Déclaré par l'écran qui possède la partie — DuelPlay pour un duel seul,
+ * DuelMatchPlay pour un match. Un duel joué à l'intérieur d'un match ne le
+ * déclare pas : sa manche peut être finie alors que le match continue.
+ */
+export function setPartieEnCours(valeur: boolean): void {
+  if (valeur === enCours) return;
+  enCours = valeur;
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(EVENT));
+}
+
+export function lirePartieEnCours(): boolean {
+  return enCours;
+}
+
+function subscribe(onChange: () => void): () => void {
+  window.addEventListener(EVENT, onChange);
+  return () => window.removeEventListener(EVENT, onChange);
+}
+
+/** Faux au rendu serveur : une partie ne commence jamais avant l'hydratation. */
+export function usePartieEnCours(): boolean {
+  return useSyncExternalStore(subscribe, lirePartieEnCours, () => false);
+}
+
+/** Les statuts où quitter coûte quelque chose. */
+export function statutEnJeu(statut: string | null | undefined): boolean {
+  return statut === "waiting" || statut === "playing";
+}

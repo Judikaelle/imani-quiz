@@ -95,3 +95,15 @@ export function abandonTargetOf(pathname: string): AbandonTarget | null {
   if (duel && estSalleDuel(pathname)) return { kind: "duel", id: duel[1] };
   return null;
 }
+
+/**
+ * Quitter cet écran demande-t-il de confirmer ?
+ *
+ * L'adresse dit qu'on est sur l'écran d'une partie ; seul l'état dit qu'elle
+ * tourne encore. Le tableau des résultats vit à la même adresse que la
+ * question qui vient d'être posée, et on ne l'abandonne pas — il n'y a plus
+ * rien à abandonner.
+ */
+export function demandeConfirmation(pathname: string, partieEnCours: boolean): boolean {
+  return isInGame(pathname) && partieEnCours;
+}
