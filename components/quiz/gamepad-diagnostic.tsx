@@ -34,6 +34,7 @@ export function GamepadDiagnostic() {
    * cette page.
    */
   const [connexions, setConnexions] = useState(0);
+  const [cherche, setCherche] = useState<string | null>(null);
 
   useEffect(() => {
     const compter = () => setConnexions((n) => n + 1);
@@ -75,6 +76,23 @@ export function GamepadDiagnostic() {
         fenêtre au premier plan : <span className="font-bold">{focus ? "oui" : "non"}</span> · connexions annoncées :{" "}
         <span className="font-bold">{connexions}</span>
       </p>
+      {/* Une lecture déclenchée par un clic, donc depuis un contexte que le
+          navigateur considère comme activé par la personne — ce que la boucle
+          d'animation n'est jamais. Sur les navigateurs qui réservent l'accès
+          aux périphériques à ces contextes, c'est ce bouton qui révèle la
+          manette. */}
+      <button
+        type="button"
+        onClick={() => {
+          const pads = navigator.getGamepads?.() ?? [];
+          setCherche(`${pads.filter(Boolean).length} manette(s) au moment du clic`);
+        }}
+        className="candy-btn mb-3 bg-card px-4 py-2 text-xs"
+      >
+        Chercher la manette
+      </button>
+      {cherche && <p className="mb-3 font-mono text-[0.7rem] text-muted-foreground">{cherche}</p>}
+
       {vues === null || vues.length === 0 ? (
         <p className="text-xs leading-relaxed text-muted-foreground">
           Aucune manette vue par le navigateur. Clique dans la fenêtre, puis appuie sur un bouton : c&apos;est ce
