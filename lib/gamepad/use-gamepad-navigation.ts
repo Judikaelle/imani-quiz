@@ -3,14 +3,14 @@
 import { useEffect, useRef } from "react";
 import { getAdjustable } from "./adjustable-registry";
 import { choisirManette } from "./choisir";
+import { aUneActivite, lireDirection } from "./lecture";
 
-const DEADZONE = 0.5;
 const REPEAT_DELAY_MS = 350; // pause before a held direction starts repeating
 const REPEAT_RATE_MS = 120; // repeat interval once it does
 /** How long navigator.getGamepads() can go quiet before we call it a disconnect — long enough to shrug off one missed frame, short enough to still read as "just unplugged it". */
 const DISCONNECT_DEBOUNCE_MS = 800;
 
-type Direction = "up" | "down" | "left" | "right";
+import type { Direction } from "./lecture";
 
 // Real semantic elements only — every interactive control in the app is
 // already one of these (see the gamepad-nav inventory), so this needs no
@@ -91,20 +91,6 @@ function findNextFocusTarget(current: HTMLElement | null, direction: Direction):
   return best;
 }
 
-function readDirection(gp: Gamepad): Direction | null {
-  // Standard mapping: D-pad is buttons 12(up)/13(down)/14(left)/15(right).
-  if (gp.buttons[12]?.pressed) return "up";
-  if (gp.buttons[13]?.pressed) return "down";
-  if (gp.buttons[14]?.pressed) return "left";
-  if (gp.buttons[15]?.pressed) return "right";
-  // Left stick as a fallback, same deadzone-gated reading every console UI uses.
-  const [x, y] = gp.axes;
-  if (y !== undefined && y < -DEADZONE) return "up";
-  if (y !== undefined && y > DEADZONE) return "down";
-  if (x !== undefined && x < -DEADZONE) return "left";
-  if (x !== undefined && x > DEADZONE) return "right";
-  return null;
-}
 
 /**
  * Mounted once, globally (see components/gamepad/gamepad-navigator.tsx) —
@@ -216,13 +202,17 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
       const now = performance.now();
       lastSeenAtRef.current = now;
 
-      const direction = readDirection(gp);
+      const direction = lireDirection(gp);
       const aPressed = !!gp.buttons[0]?.pressed;
       const bPressed = !!gp.buttons[1]?.pressed;
       // Mapping standard : 9 est Start (Options sur PlayStation, Menu sur Xbox).
       const startPressed = !!gp.buttons[9]?.pressed;
 
-      if (!activeRef.current && (direction || aPressed || bPressed || startPressed)) {
+      // N'importe quel geste allume le mode manette, et pas seulement les
+      // touches dont le jeu se sert : appuyer sur X ou pousser une gâchette
+      // ne produisait rien, et la manette paraissait morte alors qu'elle
+      // était bien lue.
+      if (!activeRef.current && aUneActivite(gp)) {
         activeRef.current = true;
         onStatusChangeRef.current?.(true);
       }
