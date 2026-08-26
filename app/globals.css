@@ -45,13 +45,6 @@ button:not(:disabled),
   cursor: pointer;
 }
 
-/* This is the one ring gamepad, keyboard, and Tab navigation all share —
-   :focus-visible already fires the same way for a gamepad-driven .focus()
-   call as it does for Tab, no extra wiring needed. A breathing glow rather
-   than a static outline — same idiom as .duel-marker's lane indicator —
-   so the cursor reads as something alive to follow around the screen,
-   the way a selection reticle does in a console UI, not as an
-   accessibility afterthought. */
 /* Un contrôle qu'on est en train de régler à la manette : l'anneau de focus
    ne suffit plus à le dire, puisque la croix directionnelle ne fait alors
    plus la même chose. Anneau rose, plus épais, et un halo qui respire — on
@@ -60,40 +53,37 @@ button:not(:disabled),
 [data-adjusting="true"] {
   outline: 5px solid var(--candy-p2) !important;
   outline-offset: 4px;
-  border-radius: 0.75rem;
+  /* La pulsation reste ici : un curseur n'a pas d'animation d'entrée à
+     écraser, contrairement aux boutons des menus. */
   animation: candy-focus-pulse 1.1s ease-in-out infinite;
-}
-
-:focus-visible {
-  outline: 4px solid var(--candy-gold);
-  outline-offset: 3px;
-  border-radius: 0.5rem;
-  animation: candy-focus-pulse 1.3s ease-in-out infinite;
-}
-
-/* Le même anneau, mais sans condition, dès que la manette a la main.
-   `:focus-visible` est une heuristique du navigateur : après un clic de
-   souris, il refuse de le poser sur un focus déplacé par programme — ce
-   qu'est justement chaque déplacement à la manette. On perdait donc le
-   curseur exactement là où il est le plus nécessaire : sur un écran qu'on ne
-   pilote plus au pointeur. L'attribut est posé par le navigateur de manette
-   (voir components/gamepad/gamepad-navigator.tsx). */
-[data-gamepad="on"] :focus {
-  outline: 4px solid var(--candy-gold);
-  outline-offset: 3px;
-  border-radius: 0.5rem;
-  animation: candy-focus-pulse 1.3s ease-in-out infinite;
 }
 
 @keyframes candy-focus-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--candy-gold) 55%, transparent);
+    outline-offset: 4px;
   }
   50% {
-    box-shadow: 0 0 0 0.5rem transparent;
+    outline-offset: 8px;
   }
 }
+
+/* Un contour, et rien d'autre.
+   Pas de `border-radius` ici : la propriété s'appliquerait à l'élément et
+   écraserait le sien, donnant un anneau carré autour d'une gélule. Un contour
+   épouse tout seul l'arrondi de ce qu'il entoure.
+   Pas d'`animation` non plus, si tentante qu'ait été la pulsation : la
+   propriété est unique, et la poser ici remplaçait l'animation d'entrée de
+   l'élément. En perdant le focus, celle-ci repartait de son premier temps —
+   le bouton qu'on venait de quitter disparaissait puis revenait en rebondissant.
+   Un anneau de quatre pixels dorés sur ce fond n'a pas besoin de respirer pour
+   se voir. */
+:focus-visible,
+[data-gamepad="on"] :focus {
+  outline: 4px solid var(--candy-gold);
+  outline-offset: 3px;
+}
+
 
 /* ---------------------------------------------------------------------------
    Page transitions — React's <ViewTransition>, wired per-page (see each
@@ -1049,8 +1039,6 @@ button:not(:disabled),
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :focus-visible,
-  [data-gamepad="on"] :focus,
   .duel-rise,
   .duel-pop,
   .duel-shake,
