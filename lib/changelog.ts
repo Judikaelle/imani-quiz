@@ -39,6 +39,14 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    date: "2026-08-26",
+    title: "La couleur du projecteur déborde enfin de sa colonne",
+    entries: [
+      { kind: "correctif", text: "Au projecteur, la teinte que prend l'écran selon le moment du duel — le pari perdu, le coup de chance — couvre toute la scène. Elle était peinte sur la colonne de texte : sur un écran large, elle dessinait un rectangle plus clair au milieu, aux bords nets, au lieu de colorer la partie." },
+      { kind: "correctif", text: "Le menu, le salon et le projecteur réservaient en haut la hauteur de la barre de réglages audio, retirée depuis. La bande morte qu'elle laissait en bas de page a disparu." },
+    ],
+  },
+  {
     date: "2026-08-25",
     title: "Aux quatre coins de l'écran, et à voix haute",
     entries: [

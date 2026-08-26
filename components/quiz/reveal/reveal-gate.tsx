@@ -3,7 +3,7 @@
 /** Holds the reveal back until someone asks for it. */
 export function RevealGate({ total, onStart, onDone }: { total: number; onStart: () => void; onDone: () => void }) {
   return (
-    <div className="mx-auto flex min-h-[calc(100dvh-8rem)] max-w-md flex-col items-center justify-center px-6 text-center">
+    <div className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center px-6 text-center">
       <p className="duel-rise text-xs font-black uppercase tracking-[0.3em] text-muted-foreground">Duel terminé</p>
       <h1 className="duel-slam candy-title my-3 text-6xl" style={{ color: "var(--candy-gold)" }}>
         {total} questions
