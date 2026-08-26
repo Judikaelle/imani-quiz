@@ -52,6 +52,9 @@ export default async function MainMenuPage() {
               <Link
                 key={entry.href}
                 href={entry.href}
+                // La manette se pose sur Duel en arrivant, pas sur le premier
+                // bouton du document — qui est celui du volume.
+                data-gamepad-default={i === 0 ? "" : undefined}
                 transitionTypes={[NAV_FORWARD]}
                 className="duel-boing candy-btn flex items-center gap-4 px-7 py-5 text-xl"
                 style={{
