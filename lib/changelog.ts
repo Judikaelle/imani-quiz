@@ -42,6 +42,8 @@ export const CHANGELOG: Release[] = [
     date: "2026-08-26",
     title: "Le journal des erreurs, et des Playoffs à la mesure du corpus",
     entries: [
+      { kind: "correctif", text: "La manette n'a plus besoin d'être débranchée pour être reconnue. Sous Linux, une même manette se présente souvent deux fois au navigateur — le vrai périphérique et un doublon muet — et le jeu écoutait la première entrée venue. Il écoute désormais celle qui répond." },
+      { kind: "ajout", text: "Les Options rappellent que les navigateurs ne révèlent une manette qu'après un premier appui, fenêtre au premier plan. C'est la seconde raison pour laquelle elle semblait parfois absente." },
       { kind: "correctif", text: "Le tableau des résultats ne demande plus de confirmer l'abandon d'une partie déjà terminée. La barre s'en tenait à l'adresse, qui est la même pendant et après le duel." },
       { kind: "changement", text: "Pendant une partie, le retour et l'accès au menu disparaissent du coin : on ne quitte pas un duel d'un clic distrait. La sortie reste ouverte par le menu de pause et par le bouton « Quitter » de l'écran de jeu, tous deux avec confirmation." },
       { kind: "changement", text: "Au projecteur, la réponse de chaque joueur se pose dans une capsule vide, bordée de gris — le temps où l'on ne sait pas encore. Quand la bonne réponse tombe, la couleur se remplit depuis les deux bords et se referme au milieu : vert si c'est juste, rouge sinon. Le verdict se voit du fond de la pièce." },
