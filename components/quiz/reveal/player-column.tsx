@@ -79,22 +79,17 @@ export function PlayerColumn({
         )}
       </div>
 
-      {/* La réponse, en capsule pleine dès qu'il y a un verdict : vert ou
-          rouge sur toute la surface, plutôt qu'un texte teinté qu'il fallait
-          chercher. La hauteur est réservée dans les deux cas, sinon son
-          arrivée décalerait tout ce qui suit. */}
+      {/* La capsule se pose dès que la réponse s'affiche, vide et bordée de
+          gris : c'est le temps où l'on ne sait pas encore. Elle ne se remplit
+          qu'au temps suivant, celui de la bonne réponse. La hauteur est
+          réservée avant même son arrivée, sinon tout se décalerait. */}
       <div className="flex min-h-12 items-center">
-        {showChoice && verdict ? (
+        {showChoice && (
           <p
-            key={`${choice ?? "sans"}-${correct}`}
-            className="duel-verdict w-full px-4 py-2 text-center text-lg font-black leading-snug text-white"
-            style={{ ["--duel-verdict" as string]: verdict }}
+            className={`duel-capsule w-full px-4 py-2 text-center text-lg font-black leading-snug${verdict ? " duel-capsule--verdict" : ""}`}
+            style={verdict ? ({ ["--duel-verdict" as string]: verdict } as React.CSSProperties) : undefined}
           >
             <span>{choice ? `« ${choice} »` : "Pas de réponse"}</span>
-          </p>
-        ) : (
-          <p className="duel-rise w-full text-lg font-black leading-snug">
-            {showChoice ? (choice ? `« ${choice} »` : "Pas de réponse") : ""}
           </p>
         )}
       </div>

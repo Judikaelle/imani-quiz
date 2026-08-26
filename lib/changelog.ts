@@ -42,7 +42,7 @@ export const CHANGELOG: Release[] = [
     date: "2026-08-26",
     title: "Le journal des erreurs, et des Playoffs à la mesure du corpus",
     entries: [
-      { kind: "changement", text: "Au projecteur, la réponse de chaque joueur devient une capsule pleine : vert si c'est juste, rouge sinon. Elle arrive en rebondissant, puis la couleur se remplit depuis les deux bords et se referme au milieu. Le verdict se voit du fond de la pièce." },
+      { kind: "changement", text: "Au projecteur, la réponse de chaque joueur se pose dans une capsule vide, bordée de gris — le temps où l'on ne sait pas encore. Quand la bonne réponse tombe, la couleur se remplit depuis les deux bords et se referme au milieu : vert si c'est juste, rouge sinon. Le verdict se voit du fond de la pièce." },
       { kind: "ajout", text: "Les 237 questions déjà vérifiées ont reçu leur moyen mnémotechnique : une étymologie, un motif de chiffres, un élément de drapeau, une élimination. C'est ce que « Mes erreurs » met en avant, au-dessus de l'explication." },
       { kind: "ajout", text: "« Mes erreurs » : toutes les questions ratées, avec ce qui manquait au moment de répondre — la bonne réponse, pourquoi la proposition choisie était fausse, et surtout l'astuce pour la retenir. Trois filtres : toutes, à revoir, répétées. Une question rattrapée depuis reste au journal, en retrait." },
       { kind: "changement", text: "Les Playoffs s'arrêtent au BO7. Les formats plus longs promettaient ce qu'un thème ne peut pas tenir : un BO21 de vingt questions en demande 420, et les mêmes questions revenaient dans le même match." },
