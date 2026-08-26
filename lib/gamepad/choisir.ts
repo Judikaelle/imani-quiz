@@ -1,0 +1,48 @@
+/**
+ * Laquelle des manettes branchées écouter.
+ *
+ * `navigator.getGamepads()` rend un tableau à trous, et sous Linux une seule
+ * manette physique s'y présente souvent deux fois : le périphérique réel, et
+ * un doublon muet — pilote concurrent, couche Steam Input, ou emplacement
+ * laissé par une manette débranchée. Prendre la première entrée non nulle
+ * revenait à jouer à pile ou face, et quand le doublon tombait en premier la
+ * manette semblait morte. Débrancher puis rebrancher rebattait les index :
+ * c'est ce qui donnait l'illusion d'une réparation.
+ *
+ * On choisit donc par les faits : la dernière manette à avoir appuyé sur un
+ * bouton. Un doublon muet n'appuie jamais, et sort de lui-même. Les axes ne
+ * comptent pas dans ce choix — un stick qui dérive, sur un périphérique
+ * fantôme, désignerait le mauvais.
+ */
+export interface ManetteLue {
+  index: number;
+  mapping: string;
+  buttons: readonly { pressed: boolean }[];
+}
+
+/** Un bouton enfoncé, quel qu'il soit — c'est ce qui prouve qu'on tient cette manette-là. */
+export function aUnBoutonEnfonce(pad: ManetteLue): boolean {
+  return pad.buttons.some((b) => b?.pressed);
+}
+
+/**
+ * @param pads    les manettes branchées, trous déjà retirés
+ * @param dernier l'index de la dernière manette ayant appuyé, ou null
+ * @returns l'index à écouter, ou null s'il n'y a rien à écouter
+ */
+export function choisirManette(pads: ManetteLue[], dernier: number | null): number | null {
+  if (pads.length === 0) return null;
+  // Une seule branchée : aucun doute à lever, et attendre un appui priverait
+  // de la navigation au stick tant qu'aucun bouton n'a été touché.
+  if (pads.length === 1) return pads[0].index;
+
+  const actives = pads.filter(aUnBoutonEnfonce);
+  if (actives.length > 0) return actives[0].index;
+
+  // Personne n'appuie à cet instant : on garde celle qui appuyait avant.
+  if (dernier !== null && pads.some((p) => p.index === dernier)) return dernier;
+
+  // Rien ne s'est encore manifesté : le mapping standard est le pari le moins
+  // mauvais, un doublon exotique s'annonçant rarement comme tel.
+  return (pads.find((p) => p.mapping === "standard") ?? pads[0]).index;
+}
