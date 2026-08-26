@@ -42,12 +42,20 @@ function getFocusableElements(): HTMLElement[] {
  * cible d'entrée par `data-gamepad-default`.
  */
 function entreeParDefaut(): HTMLElement | null {
-  const declaree = document.querySelector<HTMLElement>("[data-gamepad-default]");
+  // Plusieurs cibles peuvent coexister sur un écran dont les phases se
+  // succèdent — les propositions puis la certitude, par exemple. On retient la
+  // première qui accepte vraiment le focus : un bouton désactivé, comme « Je
+  // suis en place » tant que personne n'a rejoint, l'absorberait sans rien
+  // montrer.
+  const declaree =
+    Array.from(document.querySelectorAll<HTMLElement>("[data-gamepad-default]")).find(
+      (el) => el.matches(FOCUSABLE_SELECTOR) && isVisible(el),
+    ) ?? null;
   const contenu = document.getElementById(CONTENU_ID);
   const dansLeContenu = contenu
     ? Array.from(contenu.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(isVisible)
     : [];
-  return choisirEntree(declaree && isVisible(declaree) ? declaree : null, dansLeContenu, getFocusableElements());
+  return choisirEntree(declaree, dansLeContenu);
 }
 
 /**
@@ -164,6 +172,14 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
    */
   const choisieRef = useRef<number | null>(null);
   /**
+   * L'élément que la reprise a focalisé d'elle-même.
+   *
+   * Il n'a pas la même valeur qu'un choix de la personne : tant qu'elle n'a
+   * pas bougé le curseur, une meilleure cible peut encore le lui prendre.
+   * Toute direction pressée l'efface.
+   */
+  const entreeAutoRef = useRef<HTMLElement | null>(null);
+  /**
    * Le contrôle en cours de réglage, ou null.
    *
    * Sans ce mode, gauche/droite réglaient le contrôle focalisé dès qu'il
@@ -221,6 +237,8 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
         disengage();
       }
 
+      // La personne prend la main : le curseur n'est plus « posé par défaut ».
+      entreeAutoRef.current = null;
       findNextFocusTarget(current, direction)?.focus();
     }
 
@@ -249,12 +267,28 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
       // next direction press to fall back to the first candidate.
       if (activeRef.current) {
         const current = document.activeElement;
+        // La cible d'entrée peut arriver après coup : pendant le décompte, les
+        // propositions sont désactivées, et le curseur se serait posé sur le
+        // premier lien venu. Tant que la personne n'a pas bougé elle-même, on
+        // laisse la vraie cible reprendre la main quand elle devient
+        // atteignable.
+        if (current === entreeAutoRef.current) {
+          const mieux = entreeParDefaut();
+          if (mieux && mieux !== current) {
+            entreeAutoRef.current = mieux;
+            mieux.focus();
+          }
+        }
         // Le repère <main> compte comme « rien de focalisé » : c'est là que le
         // changement d'écran pose le focus pour les lecteurs d'écran (voir
         // components/ui/route-announcer.tsx), et s'en contenter laisserait la
         // manette sans curseur visible à chaque arrivée.
         if (!current || current === document.body || (current as HTMLElement).tagName === "MAIN") {
-          entreeParDefaut()?.focus();
+          const entree = entreeParDefaut();
+          if (entree) {
+            entreeAutoRef.current = entree;
+            entree.focus();
+          }
         }
       }
 

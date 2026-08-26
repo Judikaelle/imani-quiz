@@ -51,18 +51,18 @@ test("aUnBoutonEnfonce ne regarde que les boutons", () => {
 test("choisirEntree : la barre système n'est pas le point d'entrée", () => {
   // Elle est rendue avant le contenu : le premier élément du document est son
   // bouton retour, jamais celui qu'on est venu chercher.
-  const barre = "retour";
   const contenu = ["duel", "playoffs"];
-  assert.equal(choisirEntree(null, contenu, [barre, ...contenu]), "duel");
+  assert.equal(choisirEntree(null, contenu), "duel");
 });
 
 test("choisirEntree : une cible déclarée l'emporte sur l'ordre du document", () => {
-  assert.equal(choisirEntree("playoffs", ["duel", "playoffs"], ["retour", "duel", "playoffs"]), "playoffs");
+  assert.equal(choisirEntree("playoffs", ["duel", "playoffs"]), "playoffs");
 });
 
-test("choisirEntree : sans contenu focalisable, la barre vaut mieux que rien", () => {
-  // Un écran d'attente ou un message : le curseur doit se poser quelque part,
-  // sinon la manette paraît morte.
-  assert.equal(choisirEntree(null, [], ["retour"]), "retour");
-  assert.equal(choisirEntree(null, [], []), null);
+test("choisirEntree : sans cible dans le contenu, on ne choisit rien", () => {
+  // Un écran qui vient d'être demandé n'a pas encore rendu ses boutons. Se
+  // rabattre sur la barre système y plantait le curseur pour de bon — il a
+  // atterri sur « Quitter » pendant une question, et le premier A a abandonné
+  // le duel. Ne rien choisir laisse la reprise réessayer à l'image suivante.
+  assert.equal(choisirEntree(null, []), null);
 });

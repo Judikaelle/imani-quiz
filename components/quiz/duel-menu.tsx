@@ -277,6 +277,10 @@ export function DuelMenu({
           type="button"
           disabled={!them || myReady}
           onClick={onReady}
+          // Tant que personne n'a rejoint, ce bouton est désactivé : le curseur
+          // se rabat alors sur le choix de figure, qui est le seul geste
+          // disponible.
+          data-gamepad-default=""
           className="duel-boing candy-btn px-12 py-5 text-2xl text-white disabled:opacity-50"
           style={{
             background: myReady ? "var(--candy-p1)" : "var(--candy-win)",
