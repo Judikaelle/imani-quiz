@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { getAdjustable } from "./adjustable-registry";
+import { choisirManette } from "./choisir";
 
 const DEADZONE = 0.5;
 const REPEAT_DELAY_MS = 350; // pause before a held direction starts repeating
@@ -142,6 +143,15 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
   const prevBPressedRef = useRef(false);
   const prevStartPressedRef = useRef(false);
   /**
+   * L'index de la manette qu'on écoute.
+   *
+   * Il ne se déduit pas de la position dans le tableau : sous Linux, une même
+   * manette s'y présente souvent deux fois, et le doublon muet tombait parfois
+   * en premier — la manette semblait alors morte jusqu'à ce qu'on la
+   * rebranche. Voir lib/gamepad/choisir.ts.
+   */
+  const choisieRef = useRef<number | null>(null);
+  /**
    * Le contrôle en cours de réglage, ou null.
    *
    * Sans ce mode, gauche/droite réglaient le contrôle focalisé dès qu'il
@@ -278,7 +288,12 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
     }
 
     function loop() {
-      const gp = navigator.getGamepads().find((g): g is Gamepad => g !== null);
+      // Le tableau est à trous, et une manette débranchée y laisse parfois une
+      // entrée marquée non connectée : les deux se retirent ici.
+      const pads = navigator.getGamepads().filter((g): g is Gamepad => g !== null && g.connected);
+      const index = choisirManette(pads, choisieRef.current);
+      const gp = index === null ? undefined : pads.find((g) => g.index === index);
+      choisieRef.current = index;
       if (gp) {
         tick(gp);
       } else if (activeRef.current && performance.now() - lastSeenAtRef.current > DISCONNECT_DEBOUNCE_MS) {

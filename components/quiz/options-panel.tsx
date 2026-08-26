@@ -197,6 +197,14 @@ export function OptionsPanel({ playerName, isDemo }: { playerName: string; isDem
               </div>
             ))}
           </dl>
+          {/* Les navigateurs ne révèlent une manette qu'après un appui, et
+              seulement si la page a le focus : branchée avant l'ouverture du
+              jeu, elle reste invisible tant qu'on n'a rien pressé. Le dire ici
+              évite le réflexe de débrancher pour « réveiller » la manette. */}
+          <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+            Manette non détectée ? Clique une fois dans la fenêtre, puis appuie sur un bouton : les navigateurs
+            n&apos;en révèlent l&apos;existence qu&apos;à ce moment-là. Inutile de la débrancher.
+          </p>
         </div>
 
         <div className="candy-card flex flex-1 flex-col p-6">
