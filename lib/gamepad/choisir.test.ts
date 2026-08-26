@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { aUnBoutonEnfonce, choisirManette, type ManetteLue } from "./choisir";
+import { aUnBoutonEnfonce, choisirEntree, choisirManette, type ManetteLue } from "./choisir";
 
 const pad = (index: number, opts: { presse?: number; mapping?: string } = {}): ManetteLue => ({
   index,
@@ -46,4 +46,23 @@ test("sans aucun appui connu, le mapping standard l'emporte", () => {
 test("aUnBoutonEnfonce ne regarde que les boutons", () => {
   assert.equal(aUnBoutonEnfonce(pad(0)), false);
   assert.equal(aUnBoutonEnfonce(pad(0, { presse: 9 })), true);
+});
+
+test("choisirEntree : la barre système n'est pas le point d'entrée", () => {
+  // Elle est rendue avant le contenu : le premier élément du document est son
+  // bouton retour, jamais celui qu'on est venu chercher.
+  const barre = "retour";
+  const contenu = ["duel", "playoffs"];
+  assert.equal(choisirEntree(null, contenu, [barre, ...contenu]), "duel");
+});
+
+test("choisirEntree : une cible déclarée l'emporte sur l'ordre du document", () => {
+  assert.equal(choisirEntree("playoffs", ["duel", "playoffs"], ["retour", "duel", "playoffs"]), "playoffs");
+});
+
+test("choisirEntree : sans contenu focalisable, la barre vaut mieux que rien", () => {
+  // Un écran d'attente ou un message : le curseur doit se poser quelque part,
+  // sinon la manette paraît morte.
+  assert.equal(choisirEntree(null, [], ["retour"]), "retour");
+  assert.equal(choisirEntree(null, [], []), null);
 });

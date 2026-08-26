@@ -2,10 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { titleOf } from "@/lib/nav/routes";
-
-/** L'élément qui reçoit le focus à l'arrivée — posé par app/layout.tsx. */
-export const CONTENU_ID = "contenu";
+import { CONTENU_ID, titleOf } from "@/lib/nav/routes";
 
 /**
  * Le changement d'écran, dit et rendu au clavier.

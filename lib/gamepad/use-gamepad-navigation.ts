@@ -2,8 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import { getAdjustable } from "./adjustable-registry";
-import { choisirManette } from "./choisir";
+import { choisirEntree, choisirManette } from "./choisir";
 import { aUneActivite, lireDirection } from "./lecture";
+import { CONTENU_ID } from "@/lib/nav/routes";
 
 const REPEAT_DELAY_MS = 350; // pause before a held direction starts repeating
 const REPEAT_RATE_MS = 120; // repeat interval once it does
@@ -42,8 +43,11 @@ function getFocusableElements(): HTMLElement[] {
  */
 function entreeParDefaut(): HTMLElement | null {
   const declaree = document.querySelector<HTMLElement>("[data-gamepad-default]");
-  if (declaree && isVisible(declaree)) return declaree;
-  return getFocusableElements()[0] ?? null;
+  const contenu = document.getElementById(CONTENU_ID);
+  const dansLeContenu = contenu
+    ? Array.from(contenu.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(isVisible)
+    : [];
+  return choisirEntree(declaree && isVisible(declaree) ? declaree : null, dansLeContenu, getFocusableElements());
 }
 
 /**
