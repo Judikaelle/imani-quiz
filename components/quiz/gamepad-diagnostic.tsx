@@ -35,6 +35,14 @@ export function GamepadDiagnostic() {
    */
   const [connexions, setConnexions] = useState(0);
   const [cherche, setCherche] = useState<string | null>(null);
+  /**
+   * L'API existe-t-elle seulement ?
+   *
+   * Un navigateur peut la retirer entièrement, ou la garder en la vidant. Les
+   * deux se voient pareil depuis le jeu — zéro manette — mais ne se corrigent
+   * pas au même endroit, d'où cette ligne.
+   */
+  const [api, setApi] = useState<string>("…");
 
   useEffect(() => {
     const compter = () => setConnexions((n) => n + 1);
@@ -46,6 +54,9 @@ export function GamepadDiagnostic() {
     let raf = 0;
     const boucle = () => {
       const pads = navigator.getGamepads?.() ?? [];
+      // Relevé dans la boucle plutôt que dans un effet à part : c'est un
+      // rendu déclenché par une image d'animation, pas un état dérivé.
+      setApi(typeof navigator.getGamepads === "function" ? "présente" : "absente");
       setFocus(document.hasFocus());
       setVues(
         pads
@@ -73,7 +84,8 @@ export function GamepadDiagnostic() {
     <div className="mt-5 border-t border-border pt-4">
       <p className="mb-1 text-xs font-black uppercase tracking-widest text-muted-foreground">Diagnostic</p>
       <p className="mb-3 font-mono text-[0.7rem] text-muted-foreground">
-        fenêtre au premier plan : <span className="font-bold">{focus ? "oui" : "non"}</span> · connexions annoncées :{" "}
+        API manette : <span className="font-bold">{api}</span> · fenêtre au premier plan :{" "}
+        <span className="font-bold">{focus ? "oui" : "non"}</span> · connexions annoncées :{" "}
         <span className="font-bold">{connexions}</span>
       </p>
       {/* Une lecture déclenchée par un clic, donc depuis un contexte que le
@@ -96,8 +108,8 @@ export function GamepadDiagnostic() {
       {vues === null || vues.length === 0 ? (
         <p className="text-xs leading-relaxed text-muted-foreground">
           Aucune manette vue par le navigateur. Clique dans la fenêtre, puis appuie sur un bouton : c&apos;est ce
-          geste qui la révèle. Si rien n&apos;apparaît, c&apos;est le navigateur qui n&apos;y a pas accès, et non le
-          jeu.
+          geste qui la révèle. Si rien n&apos;apparaît, le blocage est dans le navigateur, pas dans le jeu — la
+          protection contre le pistage vide cette API sur certains d&apos;entre eux.
         </p>
       ) : (
         <ul className="flex flex-col gap-3 font-mono text-[0.7rem] leading-relaxed">
