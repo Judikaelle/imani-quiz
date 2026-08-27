@@ -1,5 +1,5 @@
 import { ViewTransition } from "react";
-import { CHANGELOG, KIND_LABEL, KIND_TONE } from "@/lib/changelog";
+import { CHANGELOG, KIND_LABEL, KIND_TONE, VERSION } from "@/lib/changelog";
 import { navTransition } from "@/lib/nav/transition";
 
 /**
@@ -20,12 +20,24 @@ export default function NouveautesPage() {
           <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-gold)" }}>
             Nouveautés
           </h1>
+          {/* La v1 est le repère : elle sera atteinte quand tous les modes de
+              jeu prévus seront jouables. Le dire évite de lire « v0.30 » comme
+              un jeu inachevé plutôt que comme un jeu en route. */}
+          <p className="text-sm text-muted-foreground">
+            Version {VERSION} — la v1 sera là quand tous les modes de jeu le seront.
+          </p>
         </div>
 
         <div className="flex flex-col gap-6">
           {CHANGELOG.map((release) => (
             <section key={release.date} className="candy-card p-7">
               <div className="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span
+                  className="rounded-full border-[3px] px-3 py-0.5 text-xs font-black tabular-nums"
+                  style={{ borderColor: "var(--candy-gold)", color: "var(--candy-gold)" }}
+                >
+                  v{release.version}
+                </span>
                 <h2 className="text-xl font-black">{release.title}</h2>
                 <time dateTime={release.date} className="text-xs text-muted-foreground">
                   {dateLongue(release.date)}

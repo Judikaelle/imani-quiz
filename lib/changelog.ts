@@ -18,6 +18,17 @@ export interface ChangeEntry {
 }
 
 export interface Release {
+  /**
+   * Où l'on en est de la route vers la v1.
+   *
+   * Ce n'est pas un versionnage sémantique : rien ici n'est une interface que
+   * d'autres consomment. Le chiffre dit une distance — la v1 est atteinte
+   * quand tous les modes de jeu prévus sont jouables. Le second nombre avance
+   * d'un à trois crans par livraison, selon ce qu'elle apporte au jeu et non
+   * selon le nombre de lignes changées : un correctif d'affichage ne rapproche
+   * de rien.
+   */
+  version: string;
   /** ISO, pour trier et formater ; l'affichage se charge de la mise en français. */
   date: string;
   title: string;
@@ -39,9 +50,11 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.30",
     date: "2026-08-26",
     title: "Le journal des erreurs, et des Playoffs à la mesure du corpus",
     entries: [
+      { kind: "ajout", text: "Chaque livraison porte un numéro de version, ici et dans le menu. Il dit une distance plutôt qu'un état : la v1 sera atteinte quand tous les modes de jeu prévus seront jouables." },
       { kind: "correctif", text: "À la manette, l'élément sélectionné porte toujours son anneau doré, épousant sa forme. Le navigateur refusait de l'afficher dès qu'on avait cliqué une fois à la souris : la navigation marchait, mais sans qu'on voie où l'on était." },
       { kind: "changement", text: "À la manette, le curseur se pose sur le geste qu'on est venu faire : Duel au menu, « Créer un duel » à la création, « Je suis en place » au salon, la première proposition pendant une question, puis la certitude une fois la réponse donnée. Jamais sur les boutons de la barre du haut, qui restent atteignables à la croix mais ne sont plus le point de départ." },
       { kind: "ajout", text: "Un bouton « Chercher la manette » dans les Options, qui interroge le navigateur depuis un vrai clic. Certains réservent l'accès aux périphériques aux actions déclenchées par la personne, et la boucle du jeu n'en est pas une." },
@@ -65,6 +78,7 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: "0.27",
     date: "2026-08-25",
     title: "Aux quatre coins de l'écran, et à voix haute",
     entries: [
@@ -81,6 +95,7 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: "0.24",
     date: "2026-08-22",
     title: "Les figures, et un projecteur qui ne cache plus rien",
     entries: [
@@ -101,6 +116,7 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: "0.21",
     date: "2026-08-21",
     title: "Le jeu passe en grand écran",
     entries: [
@@ -116,3 +132,6 @@ export const CHANGELOG: Release[] = [
     ],
   },
 ];
+
+/** La version qui tourne, c'est-à-dire celle de la dernière livraison. */
+export const VERSION = CHANGELOG[0].version;
