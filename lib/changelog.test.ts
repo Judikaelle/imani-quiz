@@ -1,6 +1,8 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { CHANGELOG, KIND_LABEL, KIND_TONE } from "./changelog";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { CHANGELOG, KIND_LABEL, KIND_TONE, VERSION } from "./changelog";
 
 describe("le journal des nouveautés", () => {
   it("n'est pas vide", () => {
@@ -41,5 +43,41 @@ describe("le journal des nouveautés", () => {
   it("n'énumère pas deux fois le même changement", () => {
     const tous = CHANGELOG.flatMap((r) => r.entries.map((e) => e.text));
     assert.equal(new Set(tous).size, tous.length, "un changement figure en double");
+  });
+});
+
+describe("les versions", () => {
+  it("chaque livraison en porte une, au format 0.xx", () => {
+    for (const r of CHANGELOG) {
+      assert.match(r.version, /^\d+\.\d{1,2}$/, `${r.date} : version « ${r.version} » mal formée`);
+    }
+  });
+
+  it("elles décroissent en descendant le journal", () => {
+    // Le journal se lit de la plus récente à la plus ancienne : une version
+    // qui remonterait signalerait une livraison insérée au mauvais endroit.
+    const rang = (v: string) => {
+      const [maj, min] = v.split(".");
+      return Number(maj) * 1000 + Number(min);
+    };
+    for (let i = 1; i < CHANGELOG.length; i++) {
+      assert.ok(
+        rang(CHANGELOG[i - 1].version) > rang(CHANGELOG[i].version),
+        `${CHANGELOG[i - 1].version} devrait être postérieure à ${CHANGELOG[i].version}`,
+      );
+    }
+  });
+
+  it("la v1 n'est pas encore annoncée", () => {
+    // Elle est le repère : tous les modes de jeu jouables. L'atteindre par
+    // accident, au fil des correctifs, viderait le repère de son sens.
+    const [majeure] = VERSION.split(".");
+    assert.equal(majeure, "0", "la v1 se décide, elle ne s'atteint pas par incréments");
+  });
+
+  it("la version du paquet suit celle du journal", () => {
+    // Deux chiffres qui se contredisent valent moins qu'un seul.
+    const paquet = JSON.parse(readFileSync(join(import.meta.dirname, "..", "package.json"), "utf8"));
+    assert.equal(paquet.version, `${VERSION}.0`, "package.json et le journal annoncent des versions différentes");
   });
 });

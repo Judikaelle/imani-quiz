@@ -2,7 +2,7 @@ import { ViewTransition } from "react";
 import Link from "next/link";
 import { getSessionUsername } from "@/lib/auth/session";
 import { playerName } from "@/lib/duel/display";
-import { CHANGELOG } from "@/lib/changelog";
+import { VERSION } from "@/lib/changelog";
 import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
 
 /**
@@ -15,11 +15,6 @@ import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
  * jeu : donner du poids au titre et rendre les entrées lisibles d'un coup
  * d'œil, sans rien mettre sous la ligne de flottaison.
  */
-/** La date de la dernière livraison, affichée en regard de l'entrée. */
-const DERNIERE_MAJ = new Date(`${CHANGELOG[0].date}T12:00:00Z`).toLocaleDateString("fr-FR", {
-  day: "numeric",
-  month: "long",
-});
 
 const ENTRIES = [
   { href: "/duel", icon: "⚔️", label: "Duel", aside: "une manche", background: "var(--candy-p1)", border: "var(--candy-p1-deep)" },
@@ -27,7 +22,7 @@ const ENTRIES = [
   { href: "/options", icon: "⚙️", label: "Options", aside: "plein écran · son · manette", background: "var(--card)", border: "var(--border)" },
   { href: "/duel/stats", icon: "📊", label: "Statistiques", aside: "duels joués", background: "var(--card)", border: "var(--border)" },
   { href: "/duel/erreurs", icon: "💡", label: "Mes erreurs", aside: "revoir et retenir", background: "var(--card)", border: "var(--border)" },
-  { href: "/nouveautes", icon: "✨", label: "Nouveautés", aside: DERNIERE_MAJ, background: "var(--card)", border: "var(--border)" },
+  { href: "/nouveautes", icon: "✨", label: "Nouveautés", aside: `v${VERSION}`, background: "var(--card)", border: "var(--border)" },
 ];
 
 export default async function MainMenuPage() {
