@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { abandonTargetOf, demandeConfirmation, isInGame, parentOf, titleOf } from "./routes";
+import { abandonTargetOf, boutonsDeNavigation, demandeConfirmation, isInGame, parentOf, titleOf } from "./routes";
 
 test("parentOf : le menu et la connexion n'ont pas de parent", () => {
   assert.equal(parentOf("/"), null);
@@ -67,4 +67,27 @@ test("demandeConfirmation : une partie terminée ne s'abandonne pas", () => {
   for (const chemin of ["/", "/duel", "/duel/match", "/duel/stats", "/duel/erreurs", "/options"]) {
     assert.equal(demandeConfirmation(chemin, true), false, chemin);
   }
+});
+
+test("boutonsDeNavigation : le menu reste pendant une partie, le retour non", () => {
+  // On ne recule pas d'un clic distrait au milieu d'un duel, mais il faut
+  // toujours une sortie visible — celle-ci demande confirmation.
+  const enJeu = boutonsDeNavigation("/duel/AB12CD", true);
+  assert.equal(enJeu?.retour, null, "le retour disparaît pendant une partie");
+  assert.equal(enJeu?.menu, true, "le menu, lui, doit rester atteignable");
+
+  // La partie terminée, tout revient : le tableau des résultats a la même
+  // adresse que la question précédente.
+  const apres = boutonsDeNavigation("/duel/AB12CD", false);
+  assert.deepEqual(apres?.retour, { href: "/duel", label: "Duel" });
+  assert.equal(apres?.menu, true);
+});
+
+test("boutonsDeNavigation : rien à montrer là où il n'y a nulle part où aller", () => {
+  assert.equal(boutonsDeNavigation("/", false), null, "on est déjà au menu");
+  assert.equal(boutonsDeNavigation("/login", false), null);
+  // Depuis un écran du menu, le retour suffit : le bouton menu ferait doublon.
+  const options = boutonsDeNavigation("/options", false);
+  assert.deepEqual(options?.retour, { href: "/", label: "Menu" });
+  assert.equal(options?.menu, false);
 });

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { getAdjustable } from "./adjustable-registry";
-import { choisirEntree, choisirManette } from "./choisir";
+import { choisirEntree, choisirManette, doitReprendreEntree } from "./choisir";
 import { aUneActivite, lireDirection } from "./lecture";
 import { CONTENU_ID } from "@/lib/nav/routes";
 
@@ -272,12 +272,10 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
         // premier lien venu. Tant que la personne n'a pas bougé elle-même, on
         // laisse la vraie cible reprendre la main quand elle devient
         // atteignable.
-        if (current === entreeAutoRef.current) {
-          const mieux = entreeParDefaut();
-          if (mieux && mieux !== current) {
-            entreeAutoRef.current = mieux;
-            mieux.focus();
-          }
+        const mieux = current === entreeAutoRef.current ? entreeParDefaut() : null;
+        if (doitReprendreEntree(current as HTMLElement | null, entreeAutoRef.current, mieux)) {
+          entreeAutoRef.current = mieux;
+          mieux?.focus();
         }
         // Le repère <main> compte comme « rien de focalisé » : c'est là que le
         // changement d'écran pose le focus pour les lecteurs d'écran (voir

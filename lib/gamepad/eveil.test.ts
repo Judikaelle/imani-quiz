@@ -39,3 +39,14 @@ test("ils ne conditionnent pas la lecture", () => {
   const boucle = SOURCE.slice(SOURCE.indexOf("function loop()"));
   assert.doesNotMatch(boucle.slice(0, 600), /gamepadconnected/, "la boucle doit lire sans attendre d'événement");
 });
+
+test("la lecture est aussi refaite depuis un geste de la personne", () => {
+  // La boucle interroge l'API depuis une image d'animation, jamais depuis une
+  // pile d'appels activée par un geste. Certains navigateurs réservent l'accès
+  // aux périphériques à ces contextes : ces écouteurs sont la seule occasion
+  // d'y appeler getGamepads(), et ont eux aussi l'air inutiles.
+  assert.match(SOURCE, /addEventListener\("pointerdown"/);
+  assert.match(SOURCE, /addEventListener\("keydown"/);
+  assert.match(SOURCE, /removeEventListener\("pointerdown"/);
+  assert.match(SOURCE, /removeEventListener\("keydown"/);
+});
