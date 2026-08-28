@@ -10,7 +10,10 @@
     "test": "tsx --test \"lib/**/*.test.ts\" \"app/**/*.test.ts\"",
     "db:generate": "drizzle-kit generate --config drizzle.duel.config.ts",
     "db:migrate": "tsx lib/db/migrate-duel.ts",
-    "db:migrate:content": "tsx lib/db/migrate.ts"
+    "db:migrate:content": "tsx lib/db/migrate.ts",
+    "e2e:migrer": "tsx lib/db/migrate.ts && tsx lib/db/migrate-duel.ts",
+    "e2e:serveur": "next start --port ${PORT:-3210}",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@libsql/client": "^0.17.4",
@@ -21,6 +24,7 @@
     "react-dom": "19.2.8"
   },
   "devDependencies": {
+    "@playwright/test": "^1.62.1",
     "@tailwindcss/postcss": "^4",
     "@types/canvas-confetti": "^1.9.0",
     "@types/node": "^20",

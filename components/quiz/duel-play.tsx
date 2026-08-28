@@ -601,6 +601,11 @@ export function DuelPlay({
                     type="button"
                     disabled={locked}
                     onClick={() => handleAnswer(choice, i)}
+                    // Points d'accroche des parcours de bout en bout : le
+                    // libellé d'une proposition change à chaque question, et
+                    // s'accrocher aux classes ferait casser les tests à la
+                    // moindre retouche de style.
+                    data-testid="proposition"
                     // La première proposition, tant qu'on n'a pas répondu.
                     // Ensuite la cible passe à la certitude, sans quoi le
                     // curseur resterait sur une réponse déjà donnée alors que
@@ -656,6 +661,7 @@ export function DuelPlay({
                       <button
                         key={opt.value}
                         type="button"
+                        data-testid="certitude"
                         // Une fois la réponse donnée, c'est ici que tout se
                         // joue : la certitude engage la question et la clôt.
                         data-gamepad-default={i === 0 ? "" : undefined}
