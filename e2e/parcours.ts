@@ -1,0 +1,92 @@
+import { expect, type Page } from "@playwright/test";
+import { E2E_MOT_DE_PASSE } from "./env";
+
+/**
+ * Les gestes qu'un parcours refait à chaque fois.
+ *
+ * Écrits en termes de ce qu'on voit — un rôle, un libellé — ou de points
+ * d'accroche explicites. Jamais en sélecteurs de classes : un test qui connaît
+ * les classes casse à la moindre retouche de style, ce qui apprend à ne plus
+ * toucher au style.
+ */
+export async function seConnecter(page: Page, prenom = "Testeuse"): Promise<void> {
+  await page.addInitScript(() => {
+    try {
+      localStorage.setItem("duel-master-volume", "0");
+      localStorage.setItem("duel-music-volume-full", "0");
+      localStorage.setItem("duel-fx", "off");
+    } catch {
+      /* stockage refusé : les parcours s'en passent */
+    }
+  });
+  await page.goto("/login");
+  await page.getByPlaceholder("Identifiant").fill("demo");
+  await page.getByPlaceholder("Mot de passe").fill(E2E_MOT_DE_PASSE);
+  // Ce champ n'apparaît que pour le compte de démonstration.
+  await page.getByPlaceholder(/Ton prénom/).fill(prenom);
+  await page.getByRole("button", { name: "Se connecter" }).click();
+  // On attend le menu, pas le titre : « Tricky Quiz » s'affiche aussi sur
+  // l'écran de connexion, si bien qu'une attente sur lui passait avant même
+  // que le cookie ne soit posé — tous les parcours se jouaient alors sur la
+  // page de connexion, et leurs assertions négatives y passaient au vert.
+  await page.waitForURL("/", { timeout: 30_000 });
+  await expect(page.getByRole("link", { name: /Duel/ }).first()).toBeVisible({ timeout: 30_000 });
+}
+
+/** Lance un duel contre le bot, en cinq questions pour que le parcours reste court. */
+export async function duelContreLeBot(page: Page): Promise<void> {
+  await page.goto("/duel");
+  // Le pas précédent depuis 10 donne 5, le plus petit format proposé.
+  await page.getByLabel("Valeur précédente").first().click();
+  await page.getByRole("button", { name: "Contre le bot" }).click();
+  await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+}
+
+/** Le bouton qui ouvre le projecteur : la fin d'un duel, et donc la fin d'une boucle. */
+export const porteDuProjecteur = (page: Page) => page.getByRole("button", { name: "Lancer le reveal" });
+
+/**
+ * Répond à la question en cours : une proposition, puis la certitude qui
+ * l'engage — et attend que la question ait tourné avant de rendre la main.
+ *
+ * Cette dernière attente n'est pas un confort. Sans elle, le tour suivant
+ * retombait sur la question déjà engagée : ses propositions se rouvraient un
+ * instant, on en cliquait une, et la certitude restait désactivée pour de bon
+ * puisque la mise était faite. L'échec se lisait alors sur un bouton qui
+ * n'avait rien fait de mal.
+ */
+export async function repondre(page: Page): Promise<void> {
+  const compteur = page.getByText(/Question \d+\/\d+/);
+  const avant = await compteur.textContent().catch(() => null);
+
+  const proposition = page.getByTestId("proposition").first();
+  await expect(proposition).toBeEnabled({ timeout: 30_000 });
+  await proposition.click();
+
+  const certitude = page.getByTestId("certitude").first();
+  await expect(certitude).toBeEnabled({ timeout: 20_000 });
+  await certitude.click();
+
+  const porte = porteDuProjecteur(page);
+  await expect
+    .poll(
+      async () => (await porte.isVisible()) || (await compteur.textContent().catch(() => null)) !== avant,
+      { timeout: 45_000, message: "la question n'a pas tourné après la mise" },
+    )
+    .toBe(true);
+}
+
+/** Joue toutes les questions jusqu'à ce que le projecteur soit proposé. */
+export async function jouerJusquAuProjecteur(page: Page, questions = 5): Promise<void> {
+  const porte = porteDuProjecteur(page);
+  const proposition = page.getByTestId("proposition").first();
+  // Une marge sur le nombre de tours : une question close par le chrono ne
+  // demande pas de réponse, et le parcours ne doit pas s'arrêter pour ça.
+  for (let i = 0; i < questions + 3; i++) {
+    // Le premier des deux : une question à répondre, ou la fin du duel.
+    await expect(proposition.or(porte).first()).toBeVisible({ timeout: 45_000 });
+    if (await porte.isVisible()) return;
+    await repondre(page);
+  }
+  await expect(porte).toBeVisible({ timeout: 45_000 });
+}
