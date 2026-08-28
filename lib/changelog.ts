@@ -54,6 +54,7 @@ export const CHANGELOG: Release[] = [
     date: "2026-08-26",
     title: "Le journal des erreurs, et des Playoffs à la mesure du corpus",
     entries: [
+      { kind: "ajout", text: "Neuf parcours joués automatiquement à chaque changement du code : un duel complet contre le bot, le chrono qui referme une question, la navigation à la manette, la barre du haut écran par écran. Ils vérifient qu'on peut encore jouer — ce qu'aucune autre vérification ne dit." },
       { kind: "ajout", text: "Chaque livraison porte un numéro de version, ici et dans le menu. Il dit une distance plutôt qu'un état : la v1 sera atteinte quand tous les modes de jeu prévus seront jouables." },
       { kind: "correctif", text: "À la manette, l'élément sélectionné porte toujours son anneau doré, épousant sa forme. Le navigateur refusait de l'afficher dès qu'on avait cliqué une fois à la souris : la navigation marchait, mais sans qu'on voie où l'on était." },
       { kind: "changement", text: "À la manette, le curseur se pose sur le geste qu'on est venu faire : Duel au menu, « Créer un duel » à la création, « Je suis en place » au salon, la première proposition pendant une question, puis la certitude une fois la réponse donnée. Jamais sur les boutons de la barre du haut, qui restent atteignables à la croix mais ne sont plus le point de départ." },

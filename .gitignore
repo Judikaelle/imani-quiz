@@ -37,3 +37,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Sorties des parcours de bout en bout
+/test-results
+/playwright-report

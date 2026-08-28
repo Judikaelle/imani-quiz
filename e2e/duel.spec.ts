@@ -1,0 +1,60 @@
+import { expect, test } from "@playwright/test";
+import { duelContreLeBot, jouerJusquAuProjecteur, repondre, seConnecter } from "./parcours";
+
+/**
+ * Le parcours qui compte : peut-on encore jouer un duel du début à la fin ?
+ *
+ * Aucun test de fonction ne le dira. Une manche qui ne s'enchaîne plus, un
+ * bouton devenu invisible, un projecteur qui n'arrive pas laissent toute la
+ * suite au vert — c'est arrivé, et ça ne s'est vu qu'en jouant.
+ */
+test("un duel contre le bot se joue jusqu'au tableau des résultats", async ({ page }) => {
+  await seConnecter(page, "Pierre");
+  await duelContreLeBot(page);
+
+  // Le salon. Pas de code à partager ici : contre le bot il n'y a personne à
+  // qui l'envoyer, et le jeu ne l'affiche donc pas — c'est l'adversaire qu'on
+  // vérifie, et le format retenu.
+  await expect(page.getByText("Bot")).toBeVisible();
+  await expect(page.getByText("5 questions")).toBeVisible();
+  await page.getByRole("button", { name: "Je suis en place" }).click();
+
+  // Première question : l'énoncé arrive, et le chrono avec.
+  await expect(page.getByRole("progressbar", { name: "Temps restant" })).toBeVisible({ timeout: 40_000 });
+  await expect(page.getByText(/Question 1\/5/)).toBeVisible();
+
+  await jouerJusquAuProjecteur(page);
+  await page.getByRole("button", { name: "Lancer le reveal" }).click();
+
+  // Le projecteur montre les deux réponses côte à côte, puis rend la main.
+  await expect(page.getByText("La bonne réponse")).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("button", { name: "Passer au récapitulatif" }).click();
+
+  // Le tableau des résultats : un verdict, et le détail question par question.
+  await expect(page.getByRole("heading", { name: /Victoire|Défaite|Égalité/ })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/bonnes réponses/)).toBeVisible();
+});
+
+test("le journal des erreurs se rend, vide ou rempli", async ({ page }) => {
+  // Volontairement indépendant du duel précédent : un parcours qui dépend de
+  // ce qu'un autre a laissé derrière lui échoue pour la mauvaise raison dès
+  // qu'on le joue seul.
+  await seConnecter(page, "Pierre");
+  await page.goto("/duel/erreurs");
+  await expect(page.getByRole("heading", { name: "Mes erreurs" })).toBeVisible();
+  const filtres = page.getByRole("button", { name: /^Toutes/ });
+  const vide = page.getByText(/Aucune erreur pour l'instant/);
+  await expect(filtres.or(vide).first()).toBeVisible();
+});
+
+test("le chrono ferme la question quand personne ne répond", async ({ page }) => {
+  await seConnecter(page, "Pierre");
+  await duelContreLeBot(page);
+  await page.getByRole("button", { name: "Je suis en place" }).click();
+
+  // On répond à la première, puis on laisse filer la suivante : le duel doit
+  // avancer tout seul, l'arbitrage étant côté serveur.
+  await repondre(page);
+  await expect(page.getByText(/Question 2\/5/)).toBeVisible({ timeout: 40_000 });
+  await expect(page.getByText(/Question 3\/5/)).toBeVisible({ timeout: 60_000 });
+});
