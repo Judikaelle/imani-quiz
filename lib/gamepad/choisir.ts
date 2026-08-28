@@ -69,3 +69,18 @@ export function choisirEntree<T>(declaree: T | null, dansLeContenu: T[]): T | nu
   if (declaree) return declaree;
   return dansLeContenu[0] ?? null;
 }
+
+/**
+ * Une meilleure cible vient d'apparaître : faut-il y déplacer le curseur ?
+ *
+ * Oui, mais seulement si le curseur est encore là où on l'avait posé
+ * nous-mêmes. Pendant le décompte d'une question, les propositions sont
+ * désactivées et le curseur se pose ailleurs ; quand elles s'activent, il doit
+ * les rejoindre. Mais dès que la personne a bougé, sa position lui appartient
+ * — la lui prendre sous les doigts serait pire que le défaut qu'on corrige.
+ */
+export function doitReprendreEntree<T>(actif: T | null, poseParDefaut: T | null, mieux: T | null): boolean {
+  if (actif === null || poseParDefaut === null) return false;
+  if (actif !== poseParDefaut) return false;
+  return mieux !== null && mieux !== actif;
+}

@@ -117,3 +117,28 @@ export function abandonTargetOf(pathname: string): AbandonTarget | null {
 export function demandeConfirmation(pathname: string, partieEnCours: boolean): boolean {
   return isInGame(pathname) && partieEnCours;
 }
+
+export interface BoutonsNav {
+  /** Vers où revient le bouton retour, ou null s'il ne doit pas s'afficher. */
+  retour: Destination | null;
+  /** Le bouton menu principal, qui n'a pas lieu d'être quand on y est déjà. */
+  menu: boolean;
+}
+
+/**
+ * Ce que la barre système montre en haut à gauche.
+ *
+ * Pendant une partie, le retour disparaît — on ne recule pas d'un clic distrait
+ * au milieu d'un duel — mais le menu reste : il faut toujours une sortie
+ * visible, et celle-ci demande confirmation. Rendre null quand il n'y a rien à
+ * montrer évite une barre vide sur l'accueil et la connexion.
+ */
+export function boutonsDeNavigation(pathname: string, partieEnCours: boolean): BoutonsNav | null {
+  const parent = parentOf(pathname);
+  if (!parent) return null;
+  const boutons: BoutonsNav = {
+    retour: demandeConfirmation(pathname, partieEnCours) ? null : parent,
+    menu: parent.href !== "/",
+  };
+  return boutons.retour || boutons.menu ? boutons : null;
+}

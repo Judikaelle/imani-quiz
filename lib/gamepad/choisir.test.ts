@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { aUnBoutonEnfonce, choisirEntree, choisirManette, type ManetteLue } from "./choisir";
+import { aUnBoutonEnfonce, choisirEntree, choisirManette, doitReprendreEntree, type ManetteLue } from "./choisir";
 
 const pad = (index: number, opts: { presse?: number; mapping?: string } = {}): ManetteLue => ({
   index,
@@ -65,4 +65,19 @@ test("choisirEntree : sans cible dans le contenu, on ne choisit rien", () => {
   // atterri sur « Quitter » pendant une question, et le premier A a abandonné
   // le duel. Ne rien choisir laisse la reprise réessayer à l'image suivante.
   assert.equal(choisirEntree(null, []), null);
+});
+
+test("doitReprendreEntree : on ne prend la main que sur un curseur qu'on a posé", () => {
+  // Pendant le décompte, les propositions sont désactivées et le curseur se
+  // pose ailleurs ; quand elles s'activent, il doit les rejoindre.
+  assert.equal(doitReprendreEntree("quitter", "quitter", "proposition"), true);
+
+  // Mais dès que la personne a bougé, sa position lui appartient : la lui
+  // prendre sous les doigts serait pire que le défaut qu'on corrige.
+  assert.equal(doitReprendreEntree("un-choix-a-elle", "quitter", "proposition"), false);
+
+  // Rien de mieux à proposer, ou déjà au bon endroit : on ne touche à rien.
+  assert.equal(doitReprendreEntree("proposition", "proposition", "proposition"), false);
+  assert.equal(doitReprendreEntree("quitter", "quitter", null), false);
+  assert.equal(doitReprendreEntree(null, null, "proposition"), false);
 });
