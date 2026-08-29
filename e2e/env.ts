@@ -16,6 +16,16 @@ export const E2E_ENV = {
   AUTH_SECRET: "secret-de-parcours-sans-valeur",
   AUTH_USERS: JSON.stringify([
     {
+      // Un compte ordinaire, qui voit les thèmes de la base : le compte de
+      // démonstration n'en voit jamais, et l'écran de choix par manche lui
+      // reste invisible.
+      username: "pierre",
+      passwordHash:
+        "7d5a087bd495406f1e32ebfae29fecf5:9404290952505c83fc669475144c220ba658f4fcb01fd1ded7e6944bd79827380f3e4537bdf9774e0737cd20a40eaf1398ddb6ec9838a603329bf220ab365cb8",
+      dbUrl: "",
+      dbToken: "",
+    },
+    {
       username: "demo",
       passwordHash:
         "7d5a087bd495406f1e32ebfae29fecf5:9404290952505c83fc669475144c220ba658f4fcb01fd1ded7e6944bd79827380f3e4537bdf9774e0737cd20a40eaf1398ddb6ec9838a603329bf220ab365cb8",

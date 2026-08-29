@@ -1,5 +1,5 @@
 import { ViewTransition } from "react";
-import { CHANGELOG, KIND_LABEL, KIND_TONE, VERSION } from "@/lib/changelog";
+import { CHANGELOG, groupByKind, KIND_LABEL, KIND_TONE, VERSION } from "@/lib/changelog";
 import { navTransition } from "@/lib/nav/transition";
 
 /**
@@ -44,21 +44,31 @@ export default function NouveautesPage() {
                 </time>
               </div>
 
-              <ul className="flex flex-col gap-3.5">
-                {release.entries.map((entry) => (
-                  <li key={entry.text} className="flex gap-3.5">
+              {/* Groupé par nature : le neuf, puis le modifié, puis le
+                  corrigé. Une livraison de vingt lignes se parcourt autrement
+                  quand les trois ne s'entremêlent plus. L'étiquette ne se
+                  répète alors qu'en tête de groupe. */}
+              <div className="flex flex-col gap-5">
+                {groupByKind(release.entries).map((groupe) => (
+                  <div key={groupe.kind} className="flex gap-3.5">
                     {/* Largeur fixe : les étiquettes alignées laissent lire la
                         colonne de texte comme un paragraphe, pas comme un tableau. */}
                     <span
                       className="mt-0.5 w-20 shrink-0 text-right text-[0.65rem] font-black uppercase tracking-wider"
-                      style={{ color: KIND_TONE[entry.kind] }}
+                      style={{ color: KIND_TONE[groupe.kind] }}
                     >
-                      {KIND_LABEL[entry.kind]}
+                      {KIND_LABEL[groupe.kind]}
                     </span>
-                    <span className="text-sm leading-relaxed text-muted-foreground">{entry.text}</span>
-                  </li>
+                    <ul className="flex min-w-0 flex-col gap-3">
+                      {groupe.entries.map((entry) => (
+                        <li key={entry.text} className="text-sm leading-relaxed text-muted-foreground">
+                          {entry.text}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </section>
           ))}
         </div>

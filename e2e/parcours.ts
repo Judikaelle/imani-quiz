@@ -9,7 +9,7 @@ import { E2E_MOT_DE_PASSE } from "./env";
  * les classes casse à la moindre retouche de style, ce qui apprend à ne plus
  * toucher au style.
  */
-export async function seConnecter(page: Page, prenom = "Testeuse"): Promise<void> {
+export async function seConnecter(page: Page, prenom = "Testeuse", identifiant = "demo"): Promise<void> {
   await page.addInitScript(() => {
     try {
       localStorage.setItem("duel-master-volume", "0");
@@ -20,10 +20,12 @@ export async function seConnecter(page: Page, prenom = "Testeuse"): Promise<void
     }
   });
   await page.goto("/login");
-  await page.getByPlaceholder("Identifiant").fill("demo");
+  await page.getByPlaceholder("Identifiant").fill(identifiant);
   await page.getByPlaceholder("Mot de passe").fill(E2E_MOT_DE_PASSE);
   // Ce champ n'apparaît que pour le compte de démonstration.
-  await page.getByPlaceholder(/Ton prénom/).fill(prenom);
+  // Ce champ n'existe que pour le compte de démonstration : ailleurs, le
+  // prénom vient du compte.
+  if (identifiant.startsWith("demo")) await page.getByPlaceholder(/Ton prénom/).fill(prenom);
   await page.getByRole("button", { name: "Se connecter" }).click();
   // On attend le menu, pas le titre : « Tricky Quiz » s'affiche aussi sur
   // l'écran de connexion, si bien qu'une attente sur lui passait avant même

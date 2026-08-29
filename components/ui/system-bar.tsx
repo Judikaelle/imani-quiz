@@ -95,11 +95,17 @@ export function SystemBar() {
 
   return (
     <>
-      {/* Pendant une partie, le retour disparaît — on ne recule pas d'un clic
-          distrait au milieu d'un duel — mais le menu reste : il faut toujours
-          une sortie visible, et celle-ci demande confirmation. */}
+      {/* Le menu d'abord, le retour à sa droite : le premier est le point de
+          repère, le second n'existe qu'au deuxième cran. Pendant une partie le
+          retour disparaît — on ne recule pas d'un clic distrait — mais le menu
+          reste, et demande confirmation. */}
       {boutons && (
         <nav aria-label="Navigation du jeu" className="fixed left-4 top-4 z-50 flex gap-2">
+          {boutons.menu && (
+            <button type="button" onClick={() => aller("/")} className={BOUTON} title="Menu principal" aria-label="Aller au menu principal">
+              <IconHome />
+            </button>
+          )}
           {retour && (
             <button
               type="button"
@@ -109,11 +115,6 @@ export function SystemBar() {
               aria-label={`Retour vers ${retour.label}`}
             >
               <IconBack />
-            </button>
-          )}
-          {boutons.menu && (
-            <button type="button" onClick={() => aller("/")} className={BOUTON} title="Menu principal" aria-label="Aller au menu principal">
-              <IconHome />
             </button>
           )}
         </nav>
