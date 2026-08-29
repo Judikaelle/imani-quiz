@@ -136,9 +136,13 @@ export interface BoutonsNav {
 export function boutonsDeNavigation(pathname: string, partieEnCours: boolean): BoutonsNav | null {
   const parent = parentOf(pathname);
   if (!parent) return null;
-  const boutons: BoutonsNav = {
-    retour: demandeConfirmation(pathname, partieEnCours) ? null : parent,
-    menu: parent.href !== "/",
+  return {
+    // Le menu partout, sauf là où l'on y est déjà : c'est le point de repère,
+    // et le chercher d'un écran à l'autre n'a pas de sens.
+    menu: true,
+    // Le retour ne s'ajoute qu'au deuxième cran — là où revenir ne veut pas
+    // dire rentrer. Sur un écran de menu, les deux boutons feraient doublon.
+    // Il disparaît pendant une partie : on ne recule pas d'un clic distrait.
+    retour: parent.href === "/" || demandeConfirmation(pathname, partieEnCours) ? null : parent,
   };
-  return boutons.retour || boutons.menu ? boutons : null;
 }

@@ -83,11 +83,19 @@ test("boutonsDeNavigation : le menu reste pendant une partie, le retour non", ()
   assert.equal(apres?.menu, true);
 });
 
-test("boutonsDeNavigation : rien à montrer là où il n'y a nulle part où aller", () => {
+test("boutonsDeNavigation : le menu partout, le retour au deuxième cran", () => {
+  // Depuis un écran de menu, revenir et rentrer sont le même geste : deux
+  // boutons y feraient doublon. Le retour n'apparaît qu'un cran plus loin.
+  const options = boutonsDeNavigation("/options", false);
+  assert.equal(options?.menu, true, "le menu est le point de repère, il est partout");
+  assert.equal(options?.retour, null, "revenir depuis un écran de menu, c'est rentrer");
+
+  const salle = boutonsDeNavigation("/duel/match/AB12CD", false);
+  assert.equal(salle?.menu, true);
+  assert.deepEqual(salle?.retour, { href: "/duel/match", label: "Playoffs" });
+});
+
+test("boutonsDeNavigation : rien là où il n'y a nulle part où aller", () => {
   assert.equal(boutonsDeNavigation("/", false), null, "on est déjà au menu");
   assert.equal(boutonsDeNavigation("/login", false), null);
-  // Depuis un écran du menu, le retour suffit : le bouton menu ferait doublon.
-  const options = boutonsDeNavigation("/options", false);
-  assert.deepEqual(options?.retour, { href: "/", label: "Menu" });
-  assert.equal(options?.menu, false);
 });

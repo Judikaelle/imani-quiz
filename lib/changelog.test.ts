@@ -2,7 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { CHANGELOG, KIND_LABEL, KIND_TONE, VERSION } from "./changelog";
+import { CHANGELOG, groupByKind, KIND_LABEL, KIND_TONE, VERSION } from "./changelog";
 
 describe("le journal des nouveautés", () => {
   it("n'est pas vide", () => {
@@ -79,5 +79,36 @@ describe("les versions", () => {
     // Deux chiffres qui se contredisent valent moins qu'un seul.
     const paquet = JSON.parse(readFileSync(join(import.meta.dirname, "..", "package.json"), "utf8"));
     assert.equal(paquet.version, `${VERSION}.0`, "package.json et le journal annoncent des versions différentes");
+  });
+});
+
+describe("le regroupement par nature", () => {
+  it("range le neuf, puis le modifié, puis le corrigé", () => {
+    const groupes = groupByKind([
+      { kind: "correctif", text: "c1" },
+      { kind: "ajout", text: "a1" },
+      { kind: "changement", text: "m1" },
+      { kind: "correctif", text: "c2" },
+    ]);
+    assert.deepEqual(
+      groupes.map((g) => g.kind),
+      ["ajout", "changement", "correctif"],
+    );
+    // L'ordre d'écriture est conservé à l'intérieur d'un groupe : c'est celui
+    // du travail, et il raconte quelque chose.
+    assert.deepEqual(groupes[2].entries.map((e) => e.text), ["c1", "c2"]);
+  });
+
+  it("ne fabrique pas de groupe vide", () => {
+    const groupes = groupByKind([{ kind: "ajout", text: "a" }]);
+    assert.equal(groupes.length, 1);
+    assert.equal(groupes[0].kind, "ajout");
+  });
+
+  it("chaque livraison se regroupe sans perdre une entrée", () => {
+    for (const r of CHANGELOG) {
+      const total = groupByKind(r.entries).reduce((n, g) => n + g.entries.length, 0);
+      assert.equal(total, r.entries.length, `${r.version} : ${r.entries.length - total} entrée(s) perdue(s)`);
+    }
   });
 });

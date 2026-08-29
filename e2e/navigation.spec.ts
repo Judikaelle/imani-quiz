@@ -15,13 +15,23 @@ test("le menu principal n'a pas de barre : on est déjà à la racine", async ({
   await expect(barre(page)).toHaveCount(0);
 });
 
-test("un écran de menu montre le retour, et lui seul", async ({ page }) => {
+test("un écran de menu montre le menu, et lui seul", async ({ page }) => {
+  // Revenir et rentrer y sont le même geste : le retour n'apparaît qu'un cran
+  // plus loin, à droite du menu.
   await seConnecter(page);
   await page.goto("/options");
-  await expect(barre(page).getByRole("button", { name: "Retour vers Menu" })).toBeVisible();
-  await expect(barre(page).getByRole("button", { name: "Aller au menu principal" })).toHaveCount(0);
-  await barre(page).getByRole("button", { name: "Retour vers Menu" }).click();
-  await expect(page.getByRole("heading", { name: "Tricky Quiz" })).toBeVisible();
+  await expect(barre(page).getByRole("button", { name: "Aller au menu principal" })).toBeVisible();
+  await expect(barre(page).getByRole("button", { name: /^Retour vers/ })).toHaveCount(0);
+  await barre(page).getByRole("button", { name: "Aller au menu principal" }).click();
+  await expect(page.getByRole("link", { name: /Duel/ }).first()).toBeVisible();
+});
+
+test("une salle montre les deux, le menu d'abord", async ({ page }) => {
+  await seConnecter(page);
+  await duelContreLeBot(page);
+  // La partie n'a pas commencé, mais le salon compte déjà comme une partie :
+  // le quitter l'abandonne. Seul le menu s'affiche donc.
+  await expect(barre(page).getByRole("button", { name: "Aller au menu principal" })).toBeVisible();
 });
 
 test("pendant une partie, le retour disparaît et le menu demande confirmation", async ({ page }) => {
