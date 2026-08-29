@@ -110,6 +110,14 @@ export function DuelMatchCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
               onChange={setThemeMode}
             />
           </label>
+          {/* Le troisième choix ne se devinait pas : un sélecteur qui affiche
+              « Aléatoire par manche » n'annonce pas qu'il en cache un autre
+              deux crans plus loin. On le dit, tant qu'on n'y est pas. */}
+          {themeMode !== "manual" && (
+            <p className="mt-1 text-xs text-muted-foreground">
+              ▶ jusqu&apos;à « {MATCH_THEME_MODE_LABELS.manual} » pour fixer le thème de chaque manche.
+            </p>
+          )}
 
           {themeMode === "manual" && (
             <div className="mt-2 max-h-56 space-y-1.5 overflow-y-auto pr-1">

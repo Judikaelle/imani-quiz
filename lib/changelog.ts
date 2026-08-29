@@ -41,6 +41,24 @@ export const KIND_LABEL: Record<ChangeKind, string> = {
   changement: "Modifié",
 };
 
+/**
+ * L'ordre de lecture d'une livraison : ce qui est neuf, puis ce qui a changé,
+ * puis ce qui est réparé.
+ *
+ * Les entrées sont écrites au fil du travail, donc dans le désordre. Les
+ * regrouper à l'affichage plutôt qu'à l'écriture évite de demander à qui
+ * rédige de trouver la bonne place — et une livraison de vingt lignes se
+ * parcourt autrement quand les trois natures ne s'entremêlent pas.
+ */
+export const KIND_ORDER: ChangeKind[] = ["ajout", "changement", "correctif"];
+
+/** Les entrées d'une livraison, groupées par nature, dans l'ordre de lecture. */
+export function groupByKind(entries: ChangeEntry[]): { kind: ChangeKind; entries: ChangeEntry[] }[] {
+  return KIND_ORDER.map((kind) => ({ kind, entries: entries.filter((e) => e.kind === kind) })).filter(
+    (groupe) => groupe.entries.length > 0,
+  );
+}
+
 export const KIND_TONE: Record<ChangeKind, string> = {
   ajout: "var(--candy-win)",
   correctif: "var(--candy-p1)",
@@ -54,6 +72,9 @@ export const CHANGELOG: Release[] = [
     date: "2026-08-26",
     title: "Le journal des erreurs, et des Playoffs à la mesure du corpus",
     entries: [
+      { kind: "changement", text: "Cette page range les nouveautés par nature : ce qui est neuf, puis ce qui a changé, puis ce qui est réparé. Une livraison de vingt lignes se parcourt autrement quand les trois ne s'entremêlent plus." },
+      { kind: "changement", text: "Le bouton du menu est présent sur tous les écrans, et le retour vient à sa droite quand il y a un cran de plus à remonter — dans une salle de duel, par exemple. Sur un écran de menu, revenir et rentrer étaient le même geste : un seul bouton suffit." },
+      { kind: "correctif", text: "Le choix du thème manche par manche se voit enfin. Il existait, mais rien ne l'annonçait : le sélecteur affiche « Aléatoire par manche » et il fallait deviner qu'un troisième choix se cachait deux crans plus loin." },
       { kind: "ajout", text: "Neuf parcours joués automatiquement à chaque changement du code : un duel complet contre le bot, le chrono qui referme une question, la navigation à la manette, la barre du haut écran par écran. Ils vérifient qu'on peut encore jouer — ce qu'aucune autre vérification ne dit." },
       { kind: "ajout", text: "Chaque livraison porte un numéro de version, ici et dans le menu. Il dit une distance plutôt qu'un état : la v1 sera atteinte quand tous les modes de jeu prévus seront jouables." },
       { kind: "correctif", text: "À la manette, l'élément sélectionné porte toujours son anneau doré, épousant sa forme. Le navigateur refusait de l'afficher dès qu'on avait cliqué une fois à la souris : la navigation marchait, mais sans qu'on voie où l'on était." },

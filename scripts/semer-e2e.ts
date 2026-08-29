@@ -1,0 +1,51 @@
+/**
+ * Sème de quoi jouer un parcours sur un compte ordinaire.
+ *
+ * Le compte de démonstration tire ses questions du code et ne voit jamais de
+ * thème : l'écran de choix par manche lui est donc invisible, et le parcours
+ * qui le vérifie ne pouvait que s'ignorer lui-même. Ce semis donne trois
+ * thèmes de culture générale à la base de contenu jetable, pour qu'un second
+ * compte y accède réellement.
+ *
+ * Idempotent : relancé, il ne duplique rien.
+ */
+import { getDb } from "@/lib/db/client";
+import { document, documentType, entityType, quizQuestion } from "@/lib/db/schema";
+
+const THEMES = [
+  { slug: "cg-histoire", nom: "Histoire" },
+  { slug: "cg-geographie", nom: "Géographie" },
+  { slug: "cg-sciences", nom: "Sciences" },
+];
+
+async function main() {
+  const db = getDb();
+  for (const theme of THEMES) {
+    const typeId = `type-${theme.slug}`;
+    const docId = `doc-${theme.slug}`;
+    await db.insert(entityType).values({ id: typeId, slug: theme.slug, name: theme.nom }).onConflictDoNothing().run();
+    await db
+      .insert(document)
+      .values({ id: docId, title: theme.nom, slug: docId, contentJson: {} })
+      .onConflictDoNothing()
+      .run();
+    await db.insert(documentType).values({ documentId: docId, typeId }).onConflictDoNothing().run();
+    for (let i = 0; i < 8; i++) {
+      await db
+        .insert(quizQuestion)
+        .values({
+          id: `${theme.slug}-q${i}`,
+          documentId: docId,
+          mode: "qcm",
+          question: `${theme.nom} — question ${i + 1} ?`,
+          choices: ["A", "B", "C", "D"],
+          answer: "A",
+        })
+        .onConflictDoNothing()
+        .run();
+    }
+  }
+  console.log(`Semé : ${THEMES.length} thèmes de ${8} questions.`);
+}
+
+main();
