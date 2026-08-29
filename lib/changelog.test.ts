@@ -112,3 +112,28 @@ describe("le regroupement par nature", () => {
     }
   });
 });
+
+describe("les dates", () => {
+  it("aucune livraison n'est datée du futur", () => {
+    // Une entrée écrite aujourd'hui va dans une livraison d'aujourd'hui : la
+    // ranger dans la dernière en date antidate le travail, et le journal cesse
+    // de dire quand les choses ont changé.
+    //
+    // Un jour de marge, et il est nécessaire : les dates sont écrites dans le
+    // fuseau de qui rédige, l'intégration continue tourne en UTC. Une
+    // livraison datée d'un soir à UTC+4 est déjà « demain » pour elle.
+    const demain = new Date(Date.now() + 24 * 3600 * 1000).toISOString().slice(0, 10);
+    for (const r of CHANGELOG) {
+      assert.ok(r.date <= demain, `${r.version} est datée du ${r.date}, trop loin dans le futur`);
+    }
+  });
+
+  it("une version plus haute est toujours plus récente", () => {
+    for (let i = 1; i < CHANGELOG.length; i++) {
+      assert.ok(
+        CHANGELOG[i - 1].date > CHANGELOG[i].date,
+        `${CHANGELOG[i - 1].version} (${CHANGELOG[i - 1].date}) devrait suivre ${CHANGELOG[i].version} (${CHANGELOG[i].date})`,
+      );
+    }
+  });
+});

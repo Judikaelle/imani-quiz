@@ -134,15 +134,19 @@ export interface BoutonsNav {
  * montrer évite une barre vide sur l'accueil et la connexion.
  */
 export function boutonsDeNavigation(pathname: string, partieEnCours: boolean): BoutonsNav | null {
+  // La connexion garde ses coins vides : on n'y est pas encore chez soi, et
+  // le menu y renverrait vers un écran qu'on n'a pas le droit de voir.
+  if (pathname.startsWith("/login")) return null;
   const parent = parentOf(pathname);
-  if (!parent) return null;
   return {
-    // Le menu partout, sauf là où l'on y est déjà : c'est le point de repère,
-    // et le chercher d'un écran à l'autre n'a pas de sens.
+    // Le menu sur tous les écrans, y compris le menu lui-même. Un coin qui se
+    // vide d'un écran à l'autre se cherche à chaque fois ; un repère qui ne
+    // bouge jamais s'atteint sans regarder — c'est ce qu'on attend d'un HUD.
     menu: true,
     // Le retour ne s'ajoute qu'au deuxième cran — là où revenir ne veut pas
     // dire rentrer. Sur un écran de menu, les deux boutons feraient doublon.
     // Il disparaît pendant une partie : on ne recule pas d'un clic distrait.
-    retour: parent.href === "/" || demandeConfirmation(pathname, partieEnCours) ? null : parent,
+    // `parent` est nul sur l'accueil : il n'y a rien derrière.
+    retour: !parent || parent.href === "/" || demandeConfirmation(pathname, partieEnCours) ? null : parent,
   };
 }
