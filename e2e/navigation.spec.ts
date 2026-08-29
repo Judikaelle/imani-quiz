@@ -10,9 +10,10 @@ import { duelContreLeBot, seConnecter } from "./parcours";
  */
 const barre = (page: import("@playwright/test").Page) => page.getByRole("navigation", { name: "Navigation du jeu" });
 
-test("le menu principal n'a pas de barre : on est déjà à la racine", async ({ page }) => {
+test("le menu principal porte le repère, sans retour", async ({ page }) => {
   await seConnecter(page);
-  await expect(barre(page)).toHaveCount(0);
+  await expect(barre(page).getByRole("button", { name: "Aller au menu principal" })).toBeVisible();
+  await expect(barre(page).getByRole("button", { name: /^Retour vers/ })).toHaveCount(0);
 });
 
 test("un écran de menu montre le menu, et lui seul", async ({ page }) => {

@@ -29,7 +29,14 @@ export interface Release {
    * de rien.
    */
   version: string;
-  /** ISO, pour trier et formater ; l'affichage se charge de la mise en français. */
+  /**
+   * ISO, pour trier et formater ; l'affichage se charge de la mise en français.
+   *
+   * C'est **la date du jour où l'entrée est écrite**, pas celle de la
+   * livraison qu'on complète par habitude : ajouter à la dernière en date
+   * antidate le travail, et le journal cesse de dire quand les choses ont
+   * changé. Si le jour n'a pas encore sa livraison, en ouvrir une.
+   */
   date: string;
   title: string;
   entries: ChangeEntry[];
@@ -68,15 +75,37 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
-    version: "0.30",
-    date: "2026-08-26",
-    title: "Le journal des erreurs, et des Playoffs à la mesure du corpus",
+    version: "0.34",
+    date: "2026-08-30",
+    title: "Le repère ne bouge plus, et le journal se range",
     entries: [
       { kind: "changement", text: "Cette page range les nouveautés par nature : ce qui est neuf, puis ce qui a changé, puis ce qui est réparé. Une livraison de vingt lignes se parcourt autrement quand les trois ne s'entremêlent plus." },
       { kind: "changement", text: "Le bouton du menu est présent sur tous les écrans, et le retour vient à sa droite quand il y a un cran de plus à remonter — dans une salle de duel, par exemple. Sur un écran de menu, revenir et rentrer étaient le même geste : un seul bouton suffit." },
       { kind: "correctif", text: "Le choix du thème manche par manche se voit enfin. Il existait, mais rien ne l'annonçait : le sélecteur affiche « Aléatoire par manche » et il fallait deviner qu'un troisième choix se cachait deux crans plus loin." },
+      { kind: "changement", text: "Le bouton du menu est là aussi sur le menu principal. Un coin qui se vide d'un écran à l'autre se cherche à chaque fois ; un repère qui ne bouge jamais s'atteint sans regarder." },
+    ],
+  },
+  {
+    version: "0.32",
+    date: "2026-08-28",
+    title: "Onze parcours joués à chaque changement",
+    entries: [
       { kind: "ajout", text: "Neuf parcours joués automatiquement à chaque changement du code : un duel complet contre le bot, le chrono qui referme une question, la navigation à la manette, la barre du haut écran par écran. Ils vérifient qu'on peut encore jouer — ce qu'aucune autre vérification ne dit." },
+    ],
+  },
+  {
+    version: "0.31",
+    date: "2026-08-27",
+    title: "Les livraisons prennent un numéro",
+    entries: [
       { kind: "ajout", text: "Chaque livraison porte un numéro de version, ici et dans le menu. Il dit une distance plutôt qu'un état : la v1 sera atteinte quand tous les modes de jeu prévus seront jouables." },
+    ],
+  },
+  {
+    version: "0.30",
+    date: "2026-08-26",
+    title: "Le journal des erreurs, et des Playoffs à la mesure du corpus",
+    entries: [
       { kind: "correctif", text: "À la manette, l'élément sélectionné porte toujours son anneau doré, épousant sa forme. Le navigateur refusait de l'afficher dès qu'on avait cliqué une fois à la souris : la navigation marchait, mais sans qu'on voie où l'on était." },
       { kind: "changement", text: "À la manette, le curseur se pose sur le geste qu'on est venu faire : Duel au menu, « Créer un duel » à la création, « Je suis en place » au salon, la première proposition pendant une question, puis la certitude une fois la réponse donnée. Jamais sur les boutons de la barre du haut, qui restent atteignables à la croix mais ne sont plus le point de départ." },
       { kind: "ajout", text: "Un bouton « Chercher la manette » dans les Options, qui interroge le navigateur depuis un vrai clic. Certains réservent l'accès aux périphériques aux actions déclenchées par la personne, et la boucle du jeu n'en est pas une." },

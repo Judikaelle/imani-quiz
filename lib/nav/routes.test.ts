@@ -95,7 +95,14 @@ test("boutonsDeNavigation : le menu partout, le retour au deuxième cran", () =>
   assert.deepEqual(salle?.retour, { href: "/duel/match", label: "Playoffs" });
 });
 
-test("boutonsDeNavigation : rien là où il n'y a nulle part où aller", () => {
-  assert.equal(boutonsDeNavigation("/", false), null, "on est déjà au menu");
+test("boutonsDeNavigation : le menu s'affiche jusque sur le menu", () => {
+  // Un coin qui se vide d'un écran à l'autre se cherche à chaque fois. Le
+  // repère ne bouge pas, même là où il ne mène nulle part.
+  const accueil = boutonsDeNavigation("/", false);
+  assert.equal(accueil?.menu, true);
+  assert.equal(accueil?.retour, null, "il n'y a rien derrière l'accueil");
+
+  // La connexion fait exception : on n'y est pas encore chez soi.
   assert.equal(boutonsDeNavigation("/login", false), null);
+  assert.equal(boutonsDeNavigation("/login?next=%2Fduel", false), null);
 });
