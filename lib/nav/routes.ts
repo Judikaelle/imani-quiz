@@ -77,6 +77,7 @@ const TITRES: Record<string, string> = {
   "/duel/erreurs": "Mes erreurs",
   "/options": "Options",
   "/nouveautes": "Nouveautés",
+  "/debug": "Debug",
   "/login": "Connexion",
 };
 

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getSessionUsername } from "@/lib/auth/session";
 import { playerName } from "@/lib/duel/display";
 import { VERSION } from "@/lib/changelog";
+import { peutDebugger } from "@/lib/debug/acces";
 import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
 
 /**
@@ -25,6 +26,16 @@ const ENTRIES = [
   { href: "/nouveautes", icon: "✨", label: "Nouveautés", aside: `v${VERSION}`, background: "var(--card)", border: "var(--border)" },
 ];
 
+/** Réservée aux comptes nommés — voir lib/debug/acces.ts, qui porte la garde. */
+const DEBUG = {
+  href: "/debug",
+  icon: "🔧",
+  label: "Debug",
+  aside: "corpus · projecteur · animations",
+  background: "var(--card)",
+  border: "var(--border)",
+};
+
 export default async function MainMenuPage() {
   const username = await getSessionUsername();
   if (!username) return null; // proxy.ts already guarantees a session for every route
@@ -43,7 +54,7 @@ export default async function MainMenuPage() {
           </div>
 
           <nav aria-label="Menu principal" className="flex flex-col gap-3.5">
-            {ENTRIES.map((entry, i) => (
+            {[...ENTRIES, ...(peutDebugger(username) ? [DEBUG] : [])].map((entry, i) => (
               <Link
                 key={entry.href}
                 href={entry.href}
