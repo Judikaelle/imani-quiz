@@ -1,16 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { GamepadDiagnostic } from "@/components/quiz/gamepad-diagnostic";
 import { useDuelSounds } from "@/components/quiz/duel-sounds";
 import { titleFor } from "@/components/quiz/reveal/headline";
 import { PlayerColumn } from "@/components/quiz/reveal/player-column";
 import { Stinger } from "@/components/quiz/reveal/stinger";
-import { VERSION } from "@/lib/changelog";
-import type { CorpusStats, JeuStats } from "@/lib/debug/stats";
 import { CONFIDENCE_OPTIONS, type Confidence } from "@/lib/quiz/confidence";
-import { NAV_FORWARD } from "@/lib/nav/transition";
 
 /**
  * Le tableau de bord de mise au point.
@@ -51,28 +46,7 @@ const ANIMATIONS = [
   "duel-curtain",
 ] as const;
 
-function Chiffre({ valeur, quoi, ton }: { valeur: number | string; quoi: string; ton?: string }) {
-  return (
-    <div className="candy-panel px-4 py-3">
-      <p className="text-2xl font-black tabular-nums" style={{ color: ton ?? "var(--foreground)" }}>
-        {valeur}
-      </p>
-      <p className="text-xs text-muted-foreground">{quoi}</p>
-    </div>
-  );
-}
-
-export function DebugPanel({
-  username,
-  corpus,
-  jeu,
-  duels,
-}: {
-  username: string;
-  corpus: CorpusStats;
-  jeu: JeuStats;
-  duels: { id: string; opponent: string | null; createdAt: Date }[];
-}) {
+export function DebugPanel() {
   const [carton, setCarton] = useState<string>("pari-perdu");
   const [gauche, setGauche] = useState<{ juste: boolean; mise: Confidence }>({ juste: true, mise: "certain" });
   const [droite, setDroite] = useState<{ juste: boolean; mise: Confidence }>({ juste: false, mise: "high" });
@@ -104,35 +78,6 @@ export function DebugPanel({
 
   return (
     <div className="flex flex-col gap-8">
-      <section>
-        <h2 className="mb-3 text-xl font-black">Corpus</h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          <Chiffre valeur={corpus.questions} quoi="questions" />
-          <Chiffre valeur={corpus.verifiees} quoi="vérifiées" ton="var(--candy-win)" />
-          <Chiffre valeur={corpus.signalees} quoi="signalées" ton="var(--candy-lose)" />
-          <Chiffre valeur={corpus.avecAstuce} quoi="avec astuce" ton="var(--candy-gold)" />
-          <Chiffre valeur={corpus.avecExplication} quoi="avec explication" />
-          <Chiffre
-            valeur={corpus.verifieesSansAstuce}
-            quoi="vérifiées sans astuce"
-            ton={corpus.verifieesSansAstuce > 0 ? "var(--candy-lose)" : "var(--candy-win)"}
-          />
-        </div>
-      </section>
-
-      <section>
-        <h2 className="mb-3 text-xl font-black">Parties</h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <Chiffre valeur={jeu.duels} quoi="duels créés" />
-          <Chiffre valeur={jeu.duelsTermines} quoi="terminés" />
-          <Chiffre valeur={jeu.reponses} quoi="réponses" />
-          <Chiffre
-            valeur={jeu.reponses ? `${Math.round((jeu.bonnesReponses / jeu.reponses) * 100)} %` : "—"}
-            quoi="de réussite"
-          />
-        </div>
-      </section>
-
       <section>
         <div className="mb-3 flex flex-wrap items-baseline gap-4">
           <h2 className="text-xl font-black">Projecteur</h2>
@@ -291,40 +236,6 @@ export function DebugPanel({
         </div>
       </section>
 
-      <section>
-        <h2 className="mb-3 text-xl font-black">Derniers duels</h2>
-        {duels.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Aucun duel joué depuis ce compte.</p>
-        ) : (
-          <ul className="flex flex-col gap-1.5">
-            {duels.map((d) => (
-              <li key={d.id}>
-                <Link
-                  href={`/duel/${d.id}`}
-                  transitionTypes={[NAV_FORWARD]}
-                  className="flex items-baseline justify-between rounded-lg px-3 py-2 text-sm hover:bg-card"
-                >
-                  <span>contre {d.opponent ?? "?"}</span>
-                  <span className="font-mono text-xs text-muted-foreground">
-                    {d.createdAt.toLocaleString("fr-FR")} · {d.id.slice(0, 8)}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section>
-        <h2 className="mb-3 text-xl font-black">Manette</h2>
-        <div className="candy-card p-5">
-          <GamepadDiagnostic />
-        </div>
-      </section>
-
-      <p className="text-xs text-muted-foreground">
-        Version {VERSION} · compte {username}
-      </p>
     </div>
   );
 }

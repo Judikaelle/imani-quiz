@@ -1,13 +1,20 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { DebugPanel } from "@/components/debug/debug-panel";
+import { QuestionsTable } from "@/components/debug/questions-table";
+import { ScoreSimulator } from "@/components/debug/score-simulator";
+import { GamepadDiagnostic } from "@/components/quiz/gamepad-diagnostic";
 import { DuelStage } from "@/components/quiz/duel-stage";
 import { getSessionUsername } from "@/lib/auth/session";
+import { VERSION } from "@/lib/changelog";
 import { peutDebugger } from "@/lib/debug/acces";
+import { chercherQuestions, STATUTS, type Statut } from "@/lib/debug/questions";
 import { getCorpusStats, getJeuStats } from "@/lib/debug/stats";
 import { playerName } from "@/lib/duel/display";
 import { listDuelHistory } from "@/lib/duel/history";
-import { navTransition } from "@/lib/nav/transition";
+import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
+import { listQuizThemes } from "@/lib/quiz/queries";
 
 /**
  * Le mode debug, réservé aux comptes nommés.
@@ -16,34 +23,196 @@ import { navTransition } from "@/lib/nav/transition";
  * démonstration n'a pas à apprendre que cet écran existe. La garde est ici,
  * côté serveur, et non seulement sur le lien du menu — masquer une entrée ne
  * ferme pas une adresse.
+ *
+ * Les onglets vivent dans l'adresse et non dans un état de composant. Une vue
+ * se partage alors d'un lien, se retrouve dans l'historique, et survit à un
+ * rechargement — ce qu'on attend d'un outil de mise au point, où l'on revient
+ * dix fois sur le même écran.
  */
-export default async function DebugPage() {
+const ONGLETS = [
+  { id: "corpus", label: "Corpus" },
+  { id: "questions", label: "Questions" },
+  { id: "projecteur", label: "Projecteur" },
+  { id: "bareme", label: "Barème" },
+  { id: "systeme", label: "Système" },
+] as const;
+
+type Onglet = (typeof ONGLETS)[number]["id"];
+
+function Chiffre({ valeur, quoi, ton }: { valeur: number | string; quoi: string; ton?: string }) {
+  return (
+    <div className="candy-panel px-4 py-3">
+      <p className="text-2xl font-black tabular-nums" style={{ color: ton ?? "var(--foreground)" }}>
+        {valeur}
+      </p>
+      <p className="text-xs text-muted-foreground">{quoi}</p>
+    </div>
+  );
+}
+
+export default async function DebugPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ onglet?: string; statut?: string; theme?: string; q?: string; page?: string }>;
+}) {
   const username = await getSessionUsername();
   if (!peutDebugger(username)) notFound();
 
-  const [corpus, jeu, historique] = await Promise.all([getCorpusStats(), getJeuStats(), listDuelHistory(username!)]);
+  const params = await searchParams;
+  const onglet = (ONGLETS.find((o) => o.id === params.onglet)?.id ?? "corpus") as Onglet;
+  const statut = (STATUTS.includes(params.statut as Statut) ? params.statut : "toutes") as Statut;
+  const theme = params.theme || null;
+  const texte = params.q?.trim() || null;
+  const page = Math.max(1, Number(params.page) || 1);
+
+  // Chaque onglet ne paie que ses propres requêtes : la fouille du corpus est
+  // la plus lourde, et rien ne justifie de la lancer pour regarder une animation.
+  const [corpus, jeu, themes] = await Promise.all([getCorpusStats(), getJeuStats(), listQuizThemes()]);
+  const trouvees = onglet === "questions" ? await chercherQuestions(statut, theme, texte, page) : null;
+  const duels = onglet === "systeme" ? (await listDuelHistory(username!)).slice(0, 8) : [];
+
+  const lienOnglet = (id: Onglet) => `/debug${id === "corpus" ? "" : `?onglet=${id}`}`;
 
   return (
     <>
       <DuelStage />
       <ViewTransition {...navTransition}>
         <div className="relative z-10 mx-auto w-full max-w-6xl px-10 py-10">
-          <div className="mb-8 flex flex-wrap items-baseline gap-x-6 gap-y-2">
+          <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-2">
             <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-magic)" }}>
               Debug
             </h1>
             <p className="text-sm text-muted-foreground">
-              Les vrais composants du jeu, montés à la demande. Rien n&apos;est simulé : ce qui s&apos;affiche ici
-              s&apos;affiche en partie.
+              Les vrais composants et les vrais calculs du jeu, à la demande. Rien n&apos;est simulé.
             </p>
           </div>
 
-          <DebugPanel
-            username={playerName(username!)}
-            corpus={corpus}
-            jeu={jeu}
-            duels={historique.slice(0, 8).map((d) => ({ id: d.id, opponent: d.opponent, createdAt: d.createdAt }))}
-          />
+          <nav aria-label="Sections du debug" className="mb-7 flex flex-wrap gap-2">
+            {ONGLETS.map((o) => (
+              <Link
+                key={o.id}
+                href={lienOnglet(o.id)}
+                aria-current={onglet === o.id ? "page" : undefined}
+                className="candy-btn px-5 py-2 text-sm"
+                style={
+                  onglet === o.id
+                    ? { background: "var(--candy-magic)", borderColor: "var(--candy-p1-deep)", color: "#fff" }
+                    : { background: "var(--card)", borderColor: "var(--border)" }
+                }
+              >
+                {o.label}
+              </Link>
+            ))}
+          </nav>
+
+          {onglet === "corpus" && (
+            <div className="flex flex-col gap-8">
+              <section>
+                <h2 className="mb-3 text-xl font-black">Corpus</h2>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+                  <Chiffre valeur={corpus.questions} quoi="questions" />
+                  <Chiffre valeur={corpus.verifiees} quoi="vérifiées" ton="var(--candy-win)" />
+                  <Chiffre valeur={corpus.signalees} quoi="signalées" ton="var(--candy-lose)" />
+                  <Chiffre valeur={corpus.avecAstuce} quoi="avec astuce" ton="var(--candy-gold)" />
+                  <Chiffre valeur={corpus.avecExplication} quoi="avec explication" />
+                  <Chiffre
+                    valeur={corpus.verifieesSansAstuce}
+                    quoi="vérifiées sans astuce"
+                    ton={corpus.verifieesSansAstuce > 0 ? "var(--candy-lose)" : "var(--candy-win)"}
+                  />
+                </div>
+              </section>
+
+              <section>
+                <h2 className="mb-3 text-xl font-black">Parties</h2>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  <Chiffre valeur={jeu.duels} quoi="duels créés" />
+                  <Chiffre valeur={jeu.duelsTermines} quoi="terminés" />
+                  <Chiffre valeur={jeu.reponses} quoi="réponses" />
+                  <Chiffre
+                    valeur={jeu.reponses ? `${Math.round((jeu.bonnesReponses / jeu.reponses) * 100)} %` : "—"}
+                    quoi="de réussite"
+                  />
+                </div>
+              </section>
+
+              <section>
+                <h2 className="mb-3 text-xl font-black">Thèmes</h2>
+                {themes.length === 0 ? (
+                  <p className="text-sm text-muted-foreground">Aucun thème dans cette base.</p>
+                ) : (
+                  <ul className="flex flex-wrap gap-2">
+                    {themes.map((t) => (
+                      <li key={t.slug}>
+                        <Link
+                          href={`/debug?onglet=questions&theme=${encodeURIComponent(t.slug)}`}
+                          className="candy-panel flex items-baseline gap-2 px-3 py-1.5 text-xs hover:opacity-80"
+                        >
+                          <span className="font-bold">{t.name}</span>
+                          <span className="tabular-nums text-muted-foreground">{t.count}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            </div>
+          )}
+
+          {onglet === "questions" && trouvees && (
+            <QuestionsTable
+              questions={trouvees.questions}
+              total={trouvees.total}
+              statut={statut}
+              theme={theme}
+              texte={texte}
+              page={page}
+              themes={themes}
+            />
+          )}
+
+          {onglet === "projecteur" && <DebugPanel />}
+
+          {onglet === "bareme" && <ScoreSimulator />}
+
+          {onglet === "systeme" && (
+            <div className="flex flex-col gap-8">
+              <section>
+                <h2 className="mb-3 text-xl font-black">Derniers duels</h2>
+                {duels.length === 0 ? (
+                  <p className="text-sm text-muted-foreground">Aucun duel joué depuis ce compte.</p>
+                ) : (
+                  <ul className="flex flex-col gap-1.5">
+                    {duels.map((d) => (
+                      <li key={d.id}>
+                        <Link
+                          href={`/duel/${d.id}`}
+                          transitionTypes={[NAV_FORWARD]}
+                          className="flex items-baseline justify-between rounded-lg px-3 py-2 text-sm hover:bg-card"
+                        >
+                          <span>contre {d.opponent ?? "?"}</span>
+                          <span className="font-mono text-xs text-muted-foreground">
+                            {d.createdAt.toLocaleString("fr-FR")} · {d.id.slice(0, 8)}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+
+              <section>
+                <h2 className="mb-3 text-xl font-black">Manette</h2>
+                <div className="candy-card p-5">
+                  <GamepadDiagnostic />
+                </div>
+              </section>
+
+              <p className="text-xs text-muted-foreground">
+                Version {VERSION} · compte {playerName(username!)}
+              </p>
+            </div>
+          )}
         </div>
       </ViewTransition>
     </>

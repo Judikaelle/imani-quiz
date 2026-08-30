@@ -72,12 +72,24 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
   await seConnecter(page, "Pierre", "pierre");
   await page.locator('a[href="/debug"]').click();
   await expect(page.getByRole("heading", { level: 1, name: "Debug" })).toBeVisible();
-  // Les trois sections qui font l'outil : les chiffres, le projecteur, les animations.
+  // L'onglet d'accueil : les chiffres du corpus et des parties.
   await expect(page.getByRole("heading", { name: "Corpus" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "la-chatte" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Animations" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Parties" })).toBeVisible();
 
-  // Un carton se rejoue à la demande, et le nom affiché suit le choix.
+  // Les onglets vivent dans l'adresse : une vue se partage d'un lien.
+  await page.getByRole("navigation", { name: "Sections du debug" }).getByRole("link", { name: "Questions" }).click();
+  await expect(page).toHaveURL(/onglet=questions/);
+  await expect(page.getByPlaceholder(/Chercher dans l'énoncé/)).toBeVisible();
+  await page.getByRole("link", { name: "Vérifiées sans astuce" }).click();
+  await expect(page).toHaveURL(/statut=sans-astuce/);
+
+  await page.getByRole("navigation", { name: "Sections du debug" }).getByRole("link", { name: "Projecteur" }).click();
+  await expect(page.getByRole("button", { name: "la-chatte" })).toBeVisible();
   await page.getByRole("button", { name: "double-faute" }).click();
   await expect(page.getByText(/carton « /)).toBeVisible();
+
+  await page.getByRole("navigation", { name: "Sections du debug" }).getByRole("link", { name: "Barème" }).click();
+  // Le barème calcule avec la vraie fonction du jeu : une réponse instantanée
+  // en série vaut forcément plus que zéro.
+  await expect(page.getByText("points pour cette réponse")).toBeVisible();
 });
