@@ -156,7 +156,17 @@ export function DebugPanel() {
           </span>
         </div>
 
-        <div className="relative min-h-[22rem] overflow-hidden rounded-2xl border-[3px] border-border p-4">
+        {/* `transform` fait de ce cadre le bloc conteneur de ses descendants
+            en position fixe : le carton du projecteur, qui se pose à 18 % du
+            haut de la fenêtre en partie, se pose ici à 18 % du haut du cadre.
+            Sans cela il flottait par-dessus la page — et dès qu'on faisait
+            défiler, il venait couvrir les commandes et avalait les clics.
+            C'est le mécanisme qui avait causé la bande claire sous Firefox,
+            employé cette fois à dessein. */}
+        <div
+          className="relative min-h-[26rem] overflow-hidden rounded-2xl border-[3px] border-border p-4"
+          style={{ transform: "translate(0)" }}
+        >
           {carte && (
             <Stinger
               key={`${carton}-${prise}`}

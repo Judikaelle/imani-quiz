@@ -74,3 +74,32 @@ export const RANDOM_THEME = "?random";
 export function playoffLabel(maxRounds: number): string {
   return `Playoffs BO${maxRounds}`;
 }
+
+export type IssueDuMatch = "host" | "guest" | "draw" | null;
+
+/**
+ * Qui remporte le match, d'après les manches gagnées.
+ *
+ * Extrait de la lecture d'état, où il était enfoui : c'est le calcul qui avait
+ * déclaré « Match nul » un BO3 gagné une manche à zéro. Le cas se produit dès
+ * qu'une manche finit à égalité de points — les manches s'épuisent alors sans
+ * que personne n'atteigne le seuil, et l'issue revient à qui en a gagné le
+ * plus. Un « nul » inconditionnel passait inaperçu tant qu'aucune manche
+ * n'était nulle, un format impair désignant sinon toujours un vainqueur.
+ *
+ * @returns null tant que le match peut continuer.
+ */
+export function deciderIssueDuMatch(
+  hostWins: number,
+  guestWins: number,
+  manchesJouees: number,
+  maxRounds: number,
+): IssueDuMatch {
+  const seuil = roundsToWin(maxRounds);
+  if (hostWins >= seuil) return "host";
+  if (guestWins >= seuil) return "guest";
+  if (manchesJouees >= maxRounds) {
+    return hostWins > guestWins ? "host" : hostWins < guestWins ? "guest" : "draw";
+  }
+  return null;
+}
