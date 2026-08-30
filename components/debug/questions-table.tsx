@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { jouerCetteQuestion } from "@/app/debug/actions";
 import {
   nombreDePages,
   PAR_PAGE,
@@ -167,6 +168,16 @@ export function QuestionsTable({
                 <p className="font-mono text-[0.7rem] text-muted-foreground">
                   {q.documentTitle} · {q.themes ?? "sans thème"} · {q.mode} · {q.id}
                 </p>
+
+                {/* Le seul chemin qui montre une question rendue en jeu : sa
+                    longueur dans la carte, ses propositions dans la grille,
+                    son explication au projecteur. Attendre qu'elle tombe au
+                    tirage est hors de question sur trois mille. */}
+                <form action={jouerCetteQuestion.bind(null, q.id)}>
+                  <button type="submit" className="candy-btn px-4 py-2 text-xs" style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)", color: "#fff" }}>
+                    Jouer cette question
+                  </button>
+                </form>
               </div>
             </details>
           </li>

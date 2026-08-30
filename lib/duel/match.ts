@@ -6,7 +6,7 @@ import { BOT_AVATAR } from "@/lib/duel/avatars";
 import { DUEL_BOT_USERNAME } from "@/lib/duel/bot";
 import { playerName } from "@/lib/duel/display";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
-import { type MatchThemeMode, RANDOM_THEME, roundsToWin } from "@/lib/duel/match-format";
+import { deciderIssueDuMatch, type MatchThemeMode, RANDOM_THEME, roundsToWin } from "@/lib/duel/match-format";
 import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
 import { collectQuestionsWithTypes } from "@/lib/quiz/queries";
 import { DUEL_TIMER_SECONDS, uniqueCode } from "@/lib/duel/queries";
@@ -435,22 +435,11 @@ export async function getDuelMatchState(matchId: string): Promise<DuelMatchState
   let status = match.status;
 
   if (status !== "abandoned") {
-    if (hostWins >= roundsToWinCount) {
-      matchWinner = "host";
-      status = "finished";
-    } else if (guestWins >= roundsToWinCount) {
-      matchWinner = "guest";
-      status = "finished";
-    } else if (playedRounds >= maxRounds) {
-      // Toutes les manches jouées sans que personne n'atteigne le seuil : le
-      // match revient à qui en a gagné le plus, et n'est nul que si les deux
-      // en ont autant. C'était un « nul » inconditionnel, ce qui ne se voyait
-      // pas tant qu'aucune manche n'était nulle — un format impair désigne
-      // alors toujours un vainqueur avant la fin. Une seule manche à égalité
-      // de points suffit à épuiser les manches sans atteindre le seuil, et un
-      // BO3 gagné 1–0 s'affichait « Match nul », en contradiction avec
-      // l'historique, qui compte déjà les manches gagnées.
-      matchWinner = hostWins > guestWins ? "host" : hostWins < guestWins ? "guest" : "draw";
+    // La décision vit dans match-format.ts, avec ses tests : c'est elle qui
+    // avait déclaré nul un BO3 gagné une manche à zéro.
+    const issue = deciderIssueDuMatch(hostWins, guestWins, playedRounds, maxRounds);
+    if (issue) {
+      matchWinner = issue;
       status = "finished";
     } else if (match.guestUsername) {
       const nextRound = playedRounds + 1;

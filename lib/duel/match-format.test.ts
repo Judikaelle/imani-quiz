@@ -1,13 +1,14 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
+  deciderIssueDuMatch,
   knownRounds,
   MATCH_ROUND_COUNTS,
   MATCH_ROUND_QUESTION_COUNTS,
   playoffLabel,
-  type RoundOutcome,
   roundsToWin,
   scoreOf,
+  type RoundOutcome,
 } from "./match-format";
 
 describe("roundsToWin", () => {
@@ -139,5 +140,31 @@ describe("la longueur d'un match tient dans un thème", () => {
     const PLAFOND = 150;
     const plusLong = Math.max(...MATCH_ROUND_COUNTS) * Math.max(...MATCH_ROUND_QUESTION_COUNTS);
     assert.ok(plusLong <= PLAFOND, `un match peut demander ${plusLong} questions, au-delà de ${PLAFOND}`);
+  });
+});
+
+describe("deciderIssueDuMatch", () => {
+  it("désigne qui atteint le seuil", () => {
+    // BO3 : deux manches gagnées suffisent, sans attendre la troisième.
+    assert.equal(deciderIssueDuMatch(2, 0, 2, 3), "host");
+    assert.equal(deciderIssueDuMatch(0, 2, 2, 3), "guest");
+  });
+
+  it("laisse le match ouvert tant que rien n'est joué", () => {
+    assert.equal(deciderIssueDuMatch(1, 0, 1, 3), null);
+    assert.equal(deciderIssueDuMatch(1, 1, 2, 3), null);
+  });
+
+  it("un BO3 gagné une manche à zéro n'est pas nul", () => {
+    // Le bug historique : une manche à égalité de points épuise les manches
+    // sans que personne n'atteigne le seuil, et l'issue revenait à « nul »
+    // sans regarder qui avait gagné le plus de manches.
+    assert.equal(deciderIssueDuMatch(1, 0, 3, 3), "host");
+    assert.equal(deciderIssueDuMatch(0, 1, 3, 3), "guest");
+  });
+
+  it("n'est nul que si les deux en ont autant", () => {
+    assert.equal(deciderIssueDuMatch(0, 0, 3, 3), "draw");
+    assert.equal(deciderIssueDuMatch(1, 1, 3, 3), "draw");
   });
 });
