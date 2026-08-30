@@ -89,6 +89,9 @@ export const CHANGELOG: Release[] = [
     title: "Un mode debug, et des versions qui tiennent la distance",
     entries: [
       { kind: "ajout", text: "Un mode debug, réservé aux comptes nommés : l'état du corpus en chiffres, les cartons du projecteur rejouables un à un selon qui a juste et ce qu'il avait annoncé, les animations relançables, le diagnostic manette et un accès direct aux derniers duels. Rien n'y est simulé — ce sont les composants du jeu, montés à la demande." },
+      { kind: "ajout", text: "Le mode debug se fouille : une recherche dans le corpus par thème, par état de vérification, ou par texte de l'énoncé et de la réponse. Chaque question s'ouvre sur tout ce qu'elle porte — la bonne réponse, les notes par proposition, l'explication et l'astuce, ou son absence." },
+      { kind: "ajout", text: "Un barème manipulable dans le mode debug : on règle le temps de réponse, le chrono, la série et la certitude, et l'on voit ce que la réponse rapporte, décomposé. C'est la vraie fonction du jeu qui calcule." },
+      { kind: "changement", text: "Le mode debug se range en onglets — corpus, questions, projecteur, barème, système — et chaque onglet vit dans l'adresse : une vue se partage d'un lien et survit à un rechargement." },
       { kind: "changement", text: "Les versions prennent un troisième nombre. Le dernier avance pour une journée de corrections ou de confort, le deuxième pour un écran ou une mécanique, et le premier passera à 1 quand tous les modes de jeu seront jouables. De quoi avancer sans s'approcher de la v1 par accumulation." },
     ],
   },
