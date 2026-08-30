@@ -23,10 +23,19 @@ export interface Release {
    *
    * Ce n'est pas un versionnage sémantique : rien ici n'est une interface que
    * d'autres consomment. Le chiffre dit une distance — la v1 est atteinte
-   * quand tous les modes de jeu prévus sont jouables. Le second nombre avance
-   * d'un à trois crans par livraison, selon ce qu'elle apporte au jeu et non
-   * selon le nombre de lignes changées : un correctif d'affichage ne rapproche
-   * de rien.
+   * quand tous les modes de jeu prévus sont jouables.
+   *
+   * Trois nombres, et c'est le troisième qui fait le gros du travail :
+   *
+   * - **le dernier** avance pour une journée de corrections, de confort ou
+   *   d'outillage — rien de neuf à jouer ;
+   * - **le deuxième** pour un écran, une mécanique, un changement dans la
+   *   façon de jouer ;
+   * - **le premier** passera à 1 le jour où tous les modes seront jouables.
+   *
+   * Il tient au volume de jeu gagné, jamais au volume de code : une journée
+   * entière de correctifs ne vaut qu'un cran du dernier nombre. C'est ce qui
+   * évite d'arriver à la v1 par accumulation, alors qu'elle se décide.
    */
   version: string;
   /**
@@ -75,10 +84,11 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
-    version: "0.34",
+    version: "0.31.0",
     date: "2026-08-30",
     title: "Le repère ne bouge plus, et le journal se range",
     entries: [
+      { kind: "changement", text: "Les versions prennent un troisième nombre. Le dernier avance pour une journée de corrections ou de confort, le deuxième pour un écran ou une mécanique, et le premier passera à 1 quand tous les modes de jeu seront jouables. De quoi avancer sans s'approcher de la v1 par accumulation." },
       { kind: "changement", text: "Cette page range les nouveautés par nature : ce qui est neuf, puis ce qui a changé, puis ce qui est réparé. Une livraison de vingt lignes se parcourt autrement quand les trois ne s'entremêlent plus." },
       { kind: "changement", text: "Le bouton du menu est présent sur tous les écrans, et le retour vient à sa droite quand il y a un cran de plus à remonter — dans une salle de duel, par exemple. Sur un écran de menu, revenir et rentrer étaient le même geste : un seul bouton suffit." },
       { kind: "correctif", text: "Le choix du thème manche par manche se voit enfin. Il existait, mais rien ne l'annonçait : le sélecteur affiche « Aléatoire par manche » et il fallait deviner qu'un troisième choix se cachait deux crans plus loin." },
@@ -86,7 +96,7 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
-    version: "0.32",
+    version: "0.30.2",
     date: "2026-08-28",
     title: "Onze parcours joués à chaque changement",
     entries: [
@@ -94,7 +104,7 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
-    version: "0.31",
+    version: "0.30.1",
     date: "2026-08-27",
     title: "Les livraisons prennent un numéro",
     entries: [
@@ -102,7 +112,7 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
-    version: "0.30",
+    version: "0.30.0",
     date: "2026-08-26",
     title: "Le journal des erreurs, et des Playoffs à la mesure du corpus",
     entries: [
@@ -129,7 +139,7 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
-    version: "0.27",
+    version: "0.27.0",
     date: "2026-08-25",
     title: "Aux quatre coins de l'écran, et à voix haute",
     entries: [
@@ -146,7 +156,7 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
-    version: "0.24",
+    version: "0.24.0",
     date: "2026-08-22",
     title: "Les figures, et un projecteur qui ne cache plus rien",
     entries: [
@@ -167,7 +177,7 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
-    version: "0.21",
+    version: "0.21.0",
     date: "2026-08-21",
     title: "Le jeu passe en grand écran",
     entries: [
