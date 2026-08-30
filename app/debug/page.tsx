@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { DebugPanel } from "@/components/debug/debug-panel";
+import { MatchSimulator } from "@/components/debug/match-simulator";
 import { QuestionsTable } from "@/components/debug/questions-table";
 import { ScoreSimulator } from "@/components/debug/score-simulator";
 import { GamepadDiagnostic } from "@/components/quiz/gamepad-diagnostic";
@@ -33,6 +34,7 @@ const ONGLETS = [
   { id: "corpus", label: "Corpus" },
   { id: "questions", label: "Questions" },
   { id: "projecteur", label: "Projecteur" },
+  { id: "playoffs", label: "Playoffs" },
   { id: "bareme", label: "Barème" },
   { id: "systeme", label: "Système" },
 ] as const;
@@ -172,6 +174,8 @@ export default async function DebugPage({
           )}
 
           {onglet === "projecteur" && <DebugPanel />}
+
+          {onglet === "playoffs" && <MatchSimulator />}
 
           {onglet === "bareme" && <ScoreSimulator />}
 

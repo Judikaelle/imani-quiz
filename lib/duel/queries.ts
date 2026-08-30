@@ -97,6 +97,43 @@ export async function createDuel(hostUsername: string, options: CreateDuelOption
   return { id: session.id, code: session.code };
 }
 
+/**
+ * Un duel sur des questions choisies, contre le bot.
+ *
+ * Réservé au mode debug : c'est le seul chemin qui permette de voir une
+ * question précise rendue en jeu — sa longueur dans la carte, ses propositions
+ * dans la grille, son explication au projecteur. Le tirage ordinaire ne le
+ * permet pas, et attendre qu'elle tombe est hors de question sur trois mille.
+ *
+ * Le bot est en place d'emblée, comme pour un duel ordinaire contre lui : il
+ * n'y a personne à attendre.
+ */
+export async function createDuelSurQuestions(
+  hostUsername: string,
+  questionIds: string[],
+  timerSeconds = DUEL_TIMER_SECONDS,
+): Promise<{ id: string }> {
+  if (questionIds.length === 0) throw new Error("Aucune question à jouer.");
+  const db = getDuelDb();
+  const code = await uniqueCode(db);
+  const session = await db
+    .insert(duelSession)
+    .values({
+      code,
+      hostUsername,
+      questionIds,
+      mode: "qcm",
+      timerSeconds,
+      theme: null,
+      guestUsername: DUEL_BOT_USERNAME,
+      guestReady: true,
+      guestAvatar: BOT_AVATAR,
+    })
+    .returning()
+    .get();
+  return { id: session.id };
+}
+
 export type JoinDuelResult = { id: string } | { error: "not_found" | "full" };
 
 export async function joinDuel(code: string, guestUsername: string): Promise<JoinDuelResult> {

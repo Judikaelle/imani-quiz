@@ -10,11 +10,12 @@ import {
   abandonDuel,
   advanceDuelReveal,
   createDuel,
+  createDuelSurQuestions,
   getDuelState,
-  readDuelState,
-  refereeDuel,
   joinDuel,
   joinLatestDuel,
+  readDuelState,
+  refereeDuel,
   setDuelAvatar,
   setDuelConfidence,
   setDuelReady,
@@ -499,5 +500,23 @@ describe("l'arbitre est sorti de la lecture", () => {
     const id = await questionReglee();
     const state = (await getDuelState(id, HOST))!;
     assert.equal(state.currentIndex, 1, "la fonction historique doit arbitrer puis lire");
+  });
+});
+
+describe("jouer une question précise", () => {
+  it("monte un duel sur les questions demandées, bot en place", async () => {
+    // Le mode debug s'en sert pour voir une question rendue en jeu : c'est le
+    // seul chemin possible, le tirage ordinaire ne se commande pas.
+    const { id } = await createDuelSurQuestions(HOST, ["cg-qcm-q3", "cg-qcm-q7"]);
+    const [session] = await db.select().from(duelSession).where(eq(duelSession.id, id)).all();
+    assert.deepEqual(session.questionIds, ["cg-qcm-q3", "cg-qcm-q7"], "l'ordre demandé est respecté");
+    assert.equal(session.guestReady, true, "le bot n'a personne à attendre");
+    assert.equal(session.theme, null);
+  });
+
+  it("refuse une liste vide", async () => {
+    // Un duel sans question s'ouvrirait sur un écran mort, et l'erreur se
+    // lirait bien plus loin.
+    await assert.rejects(() => createDuelSurQuestions(HOST, []), /Aucune question/);
   });
 });

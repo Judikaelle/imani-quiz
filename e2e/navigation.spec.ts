@@ -88,6 +88,20 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
   await page.getByRole("button", { name: "double-faute" }).click();
   await expect(page.getByText(/carton « /)).toBeVisible();
 
+  // Une question se joue depuis sa fiche : le seul chemin pour la voir rendue
+  // en jeu sans attendre qu'elle tombe au tirage.
+  await page.getByRole("navigation", { name: "Sections du debug" }).getByRole("link", { name: "Questions" }).click();
+  const fiche = page.locator("details").first();
+  await fiche.click();
+  await fiche.getByRole("button", { name: "Jouer cette question" }).click();
+  await expect(page).toHaveURL(/\/duel\/[0-9a-f-]{36}$/);
+  await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+
+  await page.goto("/debug?onglet=playoffs");
+  // Le vrai résumé de match, dont on décide l'issue manche par manche.
+  await expect(page.getByRole("button", { name: /^Manche 1/ })).toBeVisible();
+  await expect(page.getByText(/verdict : /)).toBeVisible();
+
   await page.getByRole("navigation", { name: "Sections du debug" }).getByRole("link", { name: "Barème" }).click();
   // Le barème calcule avec la vraie fonction du jeu : une réponse instantanée
   // en série vaut forcément plus que zéro.
