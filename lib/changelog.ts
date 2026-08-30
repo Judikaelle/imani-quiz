@@ -84,10 +84,11 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
-    version: "0.31.0",
+    version: "0.24.0",
     date: "2026-08-30",
-    title: "Le repère ne bouge plus, et le journal se range",
+    title: "Un mode debug, le repère fixe et le journal rangé",
     entries: [
+      { kind: "ajout", text: "Un mode debug, réservé aux comptes nommés : l'état du corpus en chiffres, les cartons du projecteur rejouables un à un selon qui a juste et ce qu'il avait annoncé, les animations relançables, le diagnostic manette et un accès direct aux derniers duels. Rien n'y est simulé — ce sont les composants du jeu, montés à la demande." },
       { kind: "changement", text: "Les versions prennent un troisième nombre. Le dernier avance pour une journée de corrections ou de confort, le deuxième pour un écran ou une mécanique, et le premier passera à 1 quand tous les modes de jeu seront jouables. De quoi avancer sans s'approcher de la v1 par accumulation." },
       { kind: "changement", text: "Cette page range les nouveautés par nature : ce qui est neuf, puis ce qui a changé, puis ce qui est réparé. Une livraison de vingt lignes se parcourt autrement quand les trois ne s'entremêlent plus." },
       { kind: "changement", text: "Le bouton du menu est présent sur tous les écrans, et le retour vient à sa droite quand il y a un cran de plus à remonter — dans une salle de duel, par exemple. Sur un écran de menu, revenir et rentrer étaient le même geste : un seul bouton suffit." },
@@ -96,7 +97,7 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
-    version: "0.30.2",
+    version: "0.23.3",
     date: "2026-08-28",
     title: "Onze parcours joués à chaque changement",
     entries: [
@@ -104,7 +105,7 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
-    version: "0.30.1",
+    version: "0.23.2",
     date: "2026-08-27",
     title: "Les livraisons prennent un numéro",
     entries: [
@@ -112,7 +113,7 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
-    version: "0.30.0",
+    version: "0.23.1",
     date: "2026-08-26",
     title: "Le journal des erreurs, et des Playoffs à la mesure du corpus",
     entries: [
@@ -139,7 +140,7 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
-    version: "0.27.0",
+    version: "0.23.0",
     date: "2026-08-25",
     title: "Aux quatre coins de l'écran, et à voix haute",
     entries: [
@@ -156,7 +157,7 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
-    version: "0.24.0",
+    version: "0.22.0",
     date: "2026-08-22",
     title: "Les figures, et un projecteur qui ne cache plus rien",
     entries: [

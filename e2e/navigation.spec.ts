@@ -58,3 +58,26 @@ test("le menu de pause s'ouvre à Échap et se referme", async ({ page }) => {
   await pause.getByRole("button", { name: "Reprendre" }).click();
   await expect(pause).toHaveCount(0);
 });
+
+test("le mode debug est fermé au compte de démonstration", async ({ page }) => {
+  // La garde est côté serveur : masquer l'entrée du menu ne ferme pas une
+  // adresse, et c'est l'adresse qu'on essaie ici.
+  await seConnecter(page);
+  await expect(page.locator('a[href="/debug"]')).toHaveCount(0);
+  await page.goto("/debug");
+  await expect(page.getByRole("heading", { name: "Debug" })).toHaveCount(0);
+});
+
+test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
+  await seConnecter(page, "Pierre", "pierre");
+  await page.locator('a[href="/debug"]').click();
+  await expect(page.getByRole("heading", { level: 1, name: "Debug" })).toBeVisible();
+  // Les trois sections qui font l'outil : les chiffres, le projecteur, les animations.
+  await expect(page.getByRole("heading", { name: "Corpus" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "la-chatte" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Animations" })).toBeVisible();
+
+  // Un carton se rejoue à la demande, et le nom affiché suit le choix.
+  await page.getByRole("button", { name: "double-faute" }).click();
+  await expect(page.getByText(/carton « /)).toBeVisible();
+});

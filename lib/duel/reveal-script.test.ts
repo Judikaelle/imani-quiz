@@ -1,5 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { activeGroup, revealScript, shownAt, stepAt, stepBoundaries, type RevealFacts } from "./reveal-script";
 
 // Every case below is checked by hand against revealScript()'s branch
@@ -197,5 +199,43 @@ describe("stepAt / stepBoundaries", () => {
     assert.equal(bounds.length, script.steps.length + 1);
     assert.equal(bounds[0], 0);
     assert.equal(bounds.at(-1), script.totalMs);
+  });
+});
+
+describe("les cartons proposés par le mode debug", () => {
+  /**
+   * Le tableau de bord liste les cartons du projecteur pour les rejouer un à
+   * un. Cette liste vit dans le composant, loin de titleFor : si un identifiant
+   * y était mal orthographié, ou si un carton disparaissait du projecteur, le
+   * bouton n'afficherait rien et rien ne le dirait.
+   */
+  const CARTONS = [
+    "desert",
+    "double-faute",
+    "aucun-ne-cede",
+    "extremes",
+    "pari-perdu",
+    "la-chatte",
+    "meme-mise",
+    "photo-finish",
+    "depassement",
+    "verdict",
+  ];
+
+  it("existent tous dans le projecteur", () => {
+    const source = readFileSync(join(import.meta.dirname, "..", "..", "components", "quiz", "reveal", "headline.ts"), "utf8");
+    for (const id of CARTONS) {
+      assert.ok(source.includes(`case "${id}"`), `« ${id} » n'est plus un carton du projecteur`);
+    }
+  });
+
+  it("sont tous listés par le tableau de bord", () => {
+    const panneau = readFileSync(
+      join(import.meta.dirname, "..", "..", "components", "debug", "debug-panel.tsx"),
+      "utf8",
+    );
+    for (const id of CARTONS) {
+      assert.ok(panneau.includes(`id: "${id}"`), `« ${id} » manque au tableau de bord`);
+    }
   });
 });
