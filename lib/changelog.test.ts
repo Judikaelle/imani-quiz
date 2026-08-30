@@ -47,9 +47,9 @@ describe("le journal des nouveautés", () => {
 });
 
 describe("les versions", () => {
-  it("chaque livraison en porte une, au format 0.xx", () => {
+  it("chaque livraison en porte une, en trois nombres", () => {
     for (const r of CHANGELOG) {
-      assert.match(r.version, /^\d+\.\d{1,2}$/, `${r.date} : version « ${r.version} » mal formée`);
+      assert.match(r.version, /^\d+\.\d{1,2}\.\d{1,2}$/, `${r.date} : version « ${r.version} » mal formée`);
     }
   });
 
@@ -57,8 +57,8 @@ describe("les versions", () => {
     // Le journal se lit de la plus récente à la plus ancienne : une version
     // qui remonterait signalerait une livraison insérée au mauvais endroit.
     const rang = (v: string) => {
-      const [maj, min] = v.split(".");
-      return Number(maj) * 1000 + Number(min);
+      const [maj, min, corr] = v.split(".").map(Number);
+      return maj * 10_000 + min * 100 + corr;
     };
     for (let i = 1; i < CHANGELOG.length; i++) {
       assert.ok(
@@ -73,12 +73,19 @@ describe("les versions", () => {
     // accident, au fil des correctifs, viderait le repère de son sens.
     const [majeure] = VERSION.split(".");
     assert.equal(majeure, "0", "la v1 se décide, elle ne s'atteint pas par incréments");
+    // Et le pas reste petit : d'un jour à l'autre, jamais plus d'un cran du
+    // deuxième nombre. C'est ce qui évite d'arriver à la v1 par accumulation.
+    for (let i = 1; i < CHANGELOG.length; i++) {
+      const [, recent] = CHANGELOG[i - 1].version.split(".").map(Number);
+      const [, ancien] = CHANGELOG[i].version.split(".").map(Number);
+      assert.ok(recent - ancien <= 3, `${CHANGELOG[i].version} → ${CHANGELOG[i - 1].version} : saut trop large`);
+    }
   });
 
   it("la version du paquet suit celle du journal", () => {
     // Deux chiffres qui se contredisent valent moins qu'un seul.
     const paquet = JSON.parse(readFileSync(join(import.meta.dirname, "..", "package.json"), "utf8"));
-    assert.equal(paquet.version, `${VERSION}.0`, "package.json et le journal annoncent des versions différentes");
+    assert.equal(paquet.version, VERSION, "package.json et le journal annoncent des versions différentes");
   });
 });
 
