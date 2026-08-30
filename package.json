@@ -13,7 +13,8 @@
     "db:migrate:content": "tsx lib/db/migrate.ts",
     "e2e:migrer": "tsx lib/db/migrate.ts && tsx lib/db/migrate-duel.ts && tsx scripts/semer-e2e.ts",
     "e2e:serveur": "next start --port ${PORT:-3210}",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "journal": "tsx scripts/journal-du-jour.ts"
   },
   "dependencies": {
     "@libsql/client": "^0.17.4",
