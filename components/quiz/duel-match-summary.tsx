@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
 import { useCountUp } from "@/components/quiz/use-count-up";
 import { playerName } from "@/lib/duel/display";
+import { libelleDesMatieres } from "@/lib/quiz/matieres";
 import { avatarEmoji, avatarLabel } from "@/lib/duel/avatars";
 import { playoffLabel } from "@/lib/duel/match-format";
 import { NAV_BACK } from "@/lib/nav/transition";
@@ -156,7 +157,7 @@ export function DuelMatchSummary({
                     {r.round}
                   </span>
                   <span className="truncate text-sm font-black">
-                    {r.theme ? (themeNames.get(r.theme) ?? r.theme) : "Culture générale"}
+                    {r.theme ? libelleDesMatieres(r.theme, (s) => themeNames.get(s)) : "Culture générale"}
                   </span>
                   {/* Qui a pris la manche, nommé plutôt que déduit de la
                       couleur du liseré. */}

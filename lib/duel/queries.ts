@@ -416,20 +416,63 @@ export async function startDuelReveal(duelId: string, username: string) {
     .run();
 }
 
+export type RevealVote = "suite" | "recap";
+
 /**
- * Moves the shared end-of-duel reveal on by one question.
+ * Ce qu'un joueur demande pour la suite du projecteur.
  *
- * Either player can press it and both screens follow, so the reveal is
- * watched together rather than each racing ahead alone. The index guard means
- * two simultaneous presses advance one step, not two.
+ * Le projecteur avançait à la première pression venue, et les deux écrans
+ * suivaient : celui qui lisait encore son décompte se faisait couper la
+ * parole. Chacun se prononce donc, et rien ne bouge avant que les deux
+ * l'aient fait.
+ *
+ * Le vote se résout ici même, sans attendre le prochain sondage : contre le
+ * bot, la partie n'attend personne, et la fenêtre d'attente n'apparaît pas.
  */
-export async function advanceDuelReveal(duelId: string, username: string, from: number) {
+export async function voteDuelReveal(duelId: string, username: string, vote: RevealVote) {
   const db = getDuelDb();
-  if (!(await duelForParticipant(db, duelId, username))) return;
+  const session = await duelForParticipant(db, duelId, username);
+  if (!session || session.status !== "finished") return;
+  const mien = session.hostUsername === username ? "hostRevealVote" : "guestRevealVote";
   await db
     .update(duelSession)
-    .set({ revealIndex: from + 1, revealStartedAt: nextWholeSecond() })
-    .where(and(eq(duelSession.id, duelId), eq(duelSession.revealIndex, from)))
+    .set({ [mien]: vote })
+    .where(and(eq(duelSession.id, duelId), eq(duelSession.revealIndex, session.revealIndex)))
+    .run();
+  const relu = await db.select().from(duelSession).where(eq(duelSession.id, duelId)).get();
+  if (relu) await resoudreVoteReveal(db, relu);
+}
+
+/**
+ * Fait avancer le projecteur quand les deux joueurs se sont prononcés.
+ *
+ * Deux « récapitulatif » y vont ; sinon on avance d'une carte, parce que la
+ * suite convient aussi bien à qui voulait la fin — il la verra une carte plus
+ * tard — alors que l'inverse escamoterait ce que l'autre voulait voir.
+ *
+ * Le bot n'a pas d'avis : il suit celui d'en face. La garde sur revealIndex
+ * fait que deux appels simultanés n'avancent que d'un cran.
+ */
+async function resoudreVoteReveal(
+  db: DrizzleDb,
+  session: typeof duelSession.$inferSelect,
+): Promise<void> {
+  if (session.status !== "finished") return;
+  const hote = session.hostRevealVote;
+  const invite = session.guestUsername === DUEL_BOT_USERNAME ? (hote ?? null) : session.guestRevealVote;
+  if (!hote || !invite) return;
+
+  const fin = session.questionIds.length;
+  const cible = hote === "recap" && invite === "recap" ? fin : Math.min(session.revealIndex + 1, fin);
+  await db
+    .update(duelSession)
+    .set({
+      revealIndex: cible,
+      revealStartedAt: nextWholeSecond(),
+      hostRevealVote: null,
+      guestRevealVote: null,
+    })
+    .where(and(eq(duelSession.id, session.id), eq(duelSession.revealIndex, session.revealIndex)))
     .run();
 }
 
@@ -451,10 +494,17 @@ export async function skipDuelRevealBeats(duelId: string, username: string, tota
 }
 
 /**
- * Rates an answer already committed. Kept apart from submitDuelAnswer because
- * the rating comes afterwards and off the clock: the answer's timestamp — and
- * so its speed bonus — must be fixed at the moment the answer was given, not
- * delayed by however long the player takes to judge themselves.
+ * Note une réponse déjà donnée — et c'est ce geste qui referme le tour.
+ *
+ * Séparé de submitDuelAnswer parce que les deux moments ne mesurent pas la
+ * même chose : answeredAtMs date la proposition, et c'est elle que le point de
+ * vitesse départage ; stakedAtMs date l'engagement, et c'est lui que le chrono
+ * regarde.
+ *
+ * La notation était hors chrono, avec quarante-cinq secondes de grâce. Elle ne
+ * l'est plus : le temps court jusqu'à l'engagement, et ce qui dépasse le temps
+ * imparti se paie (voir saigneePour dans lib/duel/scoring.ts). Hésiter sur son
+ * annonce est un choix comme un autre, il a maintenant un prix.
  *
  * The `confidence IS NULL` guard makes it write-once: a player can't revise
  * their claim after the fact.
@@ -466,10 +516,16 @@ export async function setDuelConfidence(
   confidence: Confidence,
 ) {
   const db = getDuelDb();
-  if (!(await duelForParticipant(db, duelId, username))) return;
+  const session = await duelForParticipant(db, duelId, username);
+  if (!session) return;
+  // Daté sur l'horloge du serveur, comme la réponse elle-même : le retard se
+  // paie en points, il ne peut donc pas venir de l'appelant.
+  const stakedAtMs = session.questionStartedAt
+    ? Math.max(0, Date.now() - session.questionStartedAt.getTime())
+    : null;
   await db
     .update(duelAnswer)
-    .set({ confidence })
+    .set({ confidence, stakedAtMs })
     .where(
       and(
         eq(duelAnswer.duelSessionId, duelId),
@@ -608,6 +664,9 @@ export interface DuelState {
   opponentStaked: boolean;
   /** Question the shared reveal is showing, once the duel is finished. */
   revealIndex: number;
+  /** Ce que chacun a demandé pour la suite du projecteur — null tant qu'il ne s'est pas prononcé. */
+  myRevealVote: RevealVote | null;
+  opponentRevealVote: RevealVote | null;
   /**
    * How long that question's reveal has been running, measured on the server.
    *
@@ -730,6 +789,22 @@ export async function refereeDuel(duelId: string): Promise<void> {
     // Both players must be done — answered and rated, or out of time without
     // answering. One player finishing never moves the duel on by itself.
     if (questionComplete(session, currentAnswers, elapsedMs, limitMs)) {
+      // Une réponse que le chrono ferme sans qu'on l'ait notée est engagée de
+      // force, à l'instant où la grâce expire. Sans ce trait, ne jamais noter
+      // sa certitude serait gratuit : on éviterait la saignée en renonçant à
+      // un bonus qui peut valoir zéro. Le silence coûte donc le temps qu'il
+      // aura duré.
+      await db
+        .update(duelAnswer)
+        .set({ stakedAtMs: limitMs + DUEL_STAKE_GRACE_SECONDS * 1000 })
+        .where(
+          and(
+            eq(duelAnswer.duelSessionId, duelId),
+            eq(duelAnswer.questionId, currentQuestionId),
+            isNull(duelAnswer.stakedAtMs),
+          ),
+        )
+        .run();
       const nextIndex = session.currentIndex + 1;
       const isLast = nextIndex >= session.questionIds.length;
       await db
@@ -781,6 +856,7 @@ export async function readDuelState(duelId: string, viewerUsername: string): Pro
   const limitMs = questionTimerSeconds(question, session.timerSeconds) * 1000;
 
   const allAnswers = await db.select().from(duelAnswer).where(eq(duelAnswer.duelSessionId, duelId)).all();
+  const isHost = session.hostUsername === viewerUsername;
 
   let myAnswered = false;
   let myStaked = false;
@@ -851,6 +927,13 @@ export async function readDuelState(duelId: string, viewerUsername: string): Pro
     opponentStaked,
     revealIndex: session.revealIndex,
     revealElapsedMs: session.revealStartedAt ? Date.now() - session.revealStartedAt.getTime() : null,
+    myRevealVote: (isHost ? session.hostRevealVote : session.guestRevealVote) ?? null,
+    // Le bot suit toujours : l'annoncer en attente ferait apparaître une
+    // fenêtre pour une décision qui est déjà prise.
+    opponentRevealVote:
+      session.guestUsername === DUEL_BOT_USERNAME
+        ? ((isHost ? session.hostRevealVote : session.guestRevealVote) ?? null)
+        : ((isHost ? session.guestRevealVote : session.hostRevealVote) ?? null),
     scores: scored ? { host: scored.host.points, guest: scored.guest.points } : null,
     summary: scored ? { host: toPayload(scored.host), guest: toPayload(scored.guest) } : null,
     results,

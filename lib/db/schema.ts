@@ -342,6 +342,17 @@ export const duelSession = sqliteTable(
   // up to a poll apart for the whole sequence; timed from here they play
   // together.
   revealStartedAt: integer("reveal_started_at", { mode: "timestamp" }),
+  // Ce que chaque joueur demande pour la suite du projecteur : passer à la
+  // question suivante, ou filer au récapitulatif. Rien ne bouge tant que les
+  // deux ne se sont pas prononcés — un projecteur qu'un seul fait avancer
+  // coupe la parole à l'autre au moment où il lisait son décompte.
+  //
+  // Remises à null à chaque avancée, pour qu'un vote ne vaille jamais que
+  // pour la carte affichée. Nullables, donc sans effet sur les duels déjà
+  // joués ni sur le code hérité de knowledge-base, qui écrit dans cette même
+  // table sans connaître ces colonnes.
+  hostRevealVote: text("host_reveal_vote", { enum: ["suite", "recap"] }),
+  guestRevealVote: text("guest_reveal_vote", { enum: ["suite", "recap"] }),
   createdAt: integer("created_at", { mode: "timestamp" })
     .notNull()
     .default(sql`(unixepoch())`),
@@ -380,6 +391,16 @@ export const duelAnswer = sqliteTable(
     // players by the same amount on a given question rather than favouring
     // either.
     answeredAtMs: integer("answered_at_ms").notNull(),
+    // Quand le tour a été *engagé* : la certitude, qui est ce qui verrouille
+    // la réponse. Le chrono court jusque-là, et le retard passé le temps
+    // imparti se paie en points (voir saigneePour dans lib/duel/scoring.ts).
+    //
+    // Séparé de answeredAtMs, qui reste le moment de la proposition : c'est
+    // elle que le point de vitesse départage, pas le temps qu'on a mis à
+    // s'évaluer ensuite. Nullable — les réponses d'avant cette colonne n'en
+    // ont pas, et une réponse jamais notée non plus tant que le chrono ne
+    // l'a pas fermée.
+    stakedAtMs: integer("staked_at_ms"),
     createdAt: integer("created_at", { mode: "timestamp" })
       .notNull()
       .default(sql`(unixepoch())`),

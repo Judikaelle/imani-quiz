@@ -78,6 +78,22 @@ export async function repondre(page: Page): Promise<void> {
     .toBe(true);
 }
 
+/**
+ * Répond sans attendre que la question tourne.
+ *
+ * Il faut ça pour jouer à deux : la question ne tourne que quand les deux
+ * joueurs ont engagé leur réponse, donc attendre après le premier bloquerait
+ * avant même que le second ait joué.
+ */
+export async function repondreSansAttendre(page: Page): Promise<void> {
+  const proposition = page.getByTestId("proposition").first();
+  await expect(proposition).toBeEnabled({ timeout: 40_000 });
+  await proposition.click();
+  const certitude = page.getByTestId("certitude").first();
+  await expect(certitude).toBeEnabled({ timeout: 20_000 });
+  await certitude.click();
+}
+
 /** Joue toutes les questions jusqu'à ce que le projecteur soit proposé. */
 export async function jouerJusquAuProjecteur(page: Page, questions = 5): Promise<void> {
   const porte = porteDuProjecteur(page);

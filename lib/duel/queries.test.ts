@@ -5,12 +5,13 @@ import type { DrizzleDb } from "@/lib/db/client";
 import { duelAnswer, duelSession } from "@/lib/db/schema";
 import { seedThemes, useTestDb } from "@/lib/test-support/db";
 import { listDuelHistory } from "./history";
+import { DUEL_BOT_USERNAME } from "./bot";
 import { createDuelMatch } from "./match";
 import { DUEL_LECTURE_MS } from "./lecture";
 import {
   DUEL_COUNTDOWN_SECONDS,
+  DUEL_STAKE_GRACE_SECONDS,
   abandonDuel,
-  advanceDuelReveal,
   createDuel,
   createDuelSurQuestions,
   getDuelState,
@@ -23,6 +24,7 @@ import {
   setDuelReady,
   skipDuelRevealBeats,
   startDuelReveal,
+  voteDuelReveal,
   submitDuelAnswer,
 } from "./queries";
 
@@ -266,16 +268,114 @@ describe("gardes de participation — un duel n'est pas ouvert à tous les conne
     assert.equal((await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!.revealStartedAt, null);
 
     await startDuelReveal(id, HOST);
-    await advanceDuelReveal(id, INTRUS, 0);
+    await voteDuelReveal(id, INTRUS, "suite");
     assert.equal((await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!.revealIndex, 0);
 
-    await advanceDuelReveal(id, GUEST, 0);
+    // Un seul des deux joueurs ne suffit pas non plus : le projecteur se
+    // regarde à deux, et attend l'autre.
+    await voteDuelReveal(id, HOST, "suite");
+    assert.equal((await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!.revealIndex, 0);
+
+    await voteDuelReveal(id, GUEST, "suite");
     assert.equal((await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!.revealIndex, 1);
 
     const before = (await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!.revealStartedAt;
     await skipDuelRevealBeats(id, INTRUS, 10_000);
     const after = (await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!.revealStartedAt;
     assert.deepEqual(after, before);
+  });
+});
+
+describe("le chrono court jusqu'à la certitude", () => {
+  it("date l'engagement sur l'horloge du serveur", async () => {
+    const { id, questionId } = await playingDuel({ timerSeconds: 30 });
+    await submitDuelAnswer(id, HOST, questionId, "A");
+    await backdate(id, 8_000);
+    await setDuelConfidence(id, HOST, questionId, "high");
+    const ms = (await answerOf(id, HOST))!.stakedAtMs!;
+    assert.ok(ms >= 7_900 && ms <= 9_000, `attendu ~8000 ms, obtenu ${ms}`);
+  });
+
+  it("laisse l'engagement dépasser le chrono — c'est ce qui se paie", async () => {
+    const { id, questionId } = await playingDuel({ timerSeconds: 15 });
+    await submitDuelAnswer(id, HOST, questionId, "A");
+    await backdate(id, 21_000);
+    await setDuelConfidence(id, HOST, questionId, "medium");
+    const ms = (await answerOf(id, HOST))!.stakedAtMs!;
+    assert.ok(ms > 15_000, `l'engagement aurait dû être daté au-delà du chrono, obtenu ${ms}`);
+  });
+
+  it("engage de force une réponse jamais notée, quand la grâce expire", async () => {
+    // Sans ce trait, ne pas noter sa certitude serait gratuit : on éviterait
+    // la saignée en renonçant à un bonus qui peut valoir zéro.
+    const { id, session, questionId } = await playingDuel({ timerSeconds: 15 });
+    await submitDuelAnswer(id, HOST, questionId, "A");
+    await submitDuelAnswer(id, GUEST, questionId, "A");
+    await backdate(id, 15_000 + DUEL_STAKE_GRACE_SECONDS * 1000 + 2_000);
+    await getDuelState(id, HOST); // l'arbitre ferme la question
+
+    const engage = (await answerOf(id, HOST))!.stakedAtMs;
+    assert.equal(engage, 15_000 + DUEL_STAKE_GRACE_SECONDS * 1000);
+    assert.notEqual(
+      (await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!.currentIndex,
+      session.currentIndex,
+      "la question aurait dû tourner",
+    );
+  });
+});
+
+describe("le projecteur avance quand les deux joueurs le demandent", () => {
+  /** Un duel terminé, projecteur lancé, prêt à être avancé. */
+  async function projecteurLance(contreLeBot = false) {
+    const { id } = await playingDuel();
+    if (contreLeBot) {
+      await db.update(duelSession).set({ guestUsername: DUEL_BOT_USERNAME }).where(eq(duelSession.id, id)).run();
+    }
+    await db.update(duelSession).set({ status: "finished" }).where(eq(duelSession.id, id)).run();
+    await startDuelReveal(id, HOST);
+    return id;
+  }
+  const relire = async (id: string) =>
+    (await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!;
+
+  it("oublie les votes une fois la carte passée, pour ne pas enchaîner sur un vote périmé", async () => {
+    const id = await projecteurLance();
+    await voteDuelReveal(id, HOST, "suite");
+    await voteDuelReveal(id, GUEST, "suite");
+    const apres = await relire(id);
+    assert.equal(apres.revealIndex, 1);
+    assert.equal(apres.hostRevealVote, null);
+    assert.equal(apres.guestRevealVote, null);
+  });
+
+  it("file au récapitulatif quand les deux le demandent", async () => {
+    const id = await projecteurLance();
+    const total = (await relire(id)).questionIds.length;
+    await voteDuelReveal(id, HOST, "recap");
+    await voteDuelReveal(id, GUEST, "recap");
+    assert.equal((await relire(id)).revealIndex, total, "le projecteur aurait dû sauter à la fin");
+  });
+
+  it("n'avance que d'une carte quand les deux ne demandent pas la même chose", async () => {
+    // Une carte de plus convient aussi à qui voulait la fin : il l'aura une
+    // carte plus tard. L'inverse escamoterait ce que l'autre voulait voir.
+    const id = await projecteurLance();
+    await voteDuelReveal(id, HOST, "recap");
+    await voteDuelReveal(id, GUEST, "suite");
+    assert.equal((await relire(id)).revealIndex, 1);
+  });
+
+  it("n'attend pas le bot, qui n'a pas d'avis", async () => {
+    const id = await projecteurLance(true);
+    await voteDuelReveal(id, HOST, "suite");
+    assert.equal((await relire(id)).revealIndex, 1, "contre le bot, rien ne doit attendre");
+  });
+
+  it("ne dépasse jamais la dernière carte", async () => {
+    const id = await projecteurLance(true);
+    const total = (await relire(id)).questionIds.length;
+    for (let i = 0; i < total + 3; i++) await voteDuelReveal(id, HOST, "suite");
+    assert.equal((await relire(id)).revealIndex, total);
   });
 });
 

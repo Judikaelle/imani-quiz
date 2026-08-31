@@ -787,27 +787,24 @@ button:not(:disabled),
   }
 }
 
-/* Multi-bounce settle — beyond what a single cubic-bezier can express. */
+/* L'arrivée d'un titre ou d'un bouton.
+   Elle rebondissait quatre fois entre 0,3 et 1,22 : sur un menu entier, une
+   dizaine d'éléments sautaient ensemble et il fallait attendre que ça se
+   calme pour lire. Un seul dépassement, discret, et le mouvement part de
+   quelques pixels plus bas — assez pour qu'une chose ait l'air d'arriver,
+   pas assez pour qu'on la regarde arriver. */
 @keyframes duel-boing {
   0% {
-    transform: scale(0.3);
+    transform: scale(0.94) translateY(0.4rem);
     opacity: 0;
   }
-  40% {
-    transform: scale(1.22);
+  60% {
+    transform: scale(1.015) translateY(0);
     opacity: 1;
   }
-  60% {
-    transform: scale(0.92);
-  }
-  78% {
-    transform: scale(1.07);
-  }
-  90% {
-    transform: scale(0.98);
-  }
   100% {
-    transform: scale(1);
+    transform: scale(1) translateY(0);
+    opacity: 1;
   }
 }
 
@@ -841,7 +838,7 @@ button:not(:disabled),
 }
 
 .duel-boing {
-  animation: duel-boing 0.75s cubic-bezier(0.36, 1, 0.4, 1) both;
+  animation: duel-boing 0.42s cubic-bezier(0.22, 0.9, 0.3, 1) both;
 }
 
 .duel-wobble {
@@ -1021,6 +1018,78 @@ button:not(:disabled),
   transition: color 240ms ease 340ms;
 }
 
+/* ── La peinture du verdict ──────────────────────────────────────────────
+   Au projecteur, c'est la carte entière du joueur qui vire au vert ou au
+   rouge, et plus seulement sa réponse : la couleur se voit du coin de l'œil,
+   ce qu'une capsule de deux centimètres ne permettait pas.
+
+   Ça se joue en deux temps, comme de la peinture qu'on jette. D'abord
+   quelques taches qui éclaboussent la carte à des instants légèrement
+   décalés, puis la vague qui monte du bas et recouvre tout. Un simple fondu
+   de couleur de fond aurait fait le même travail d'information sans le
+   plaisir, et le plaisir était la demande. */
+.duel-wash {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+/* La vague : un disque qui grandit depuis le bas de la carte. `circle()`
+   s'interpole proprement, là où un dégradé animé fait une arête franche. */
+.duel-wash::after {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  background: var(--duel-verdict, transparent);
+  /* L'état au repos est celui d'arrivée — carte peinte. L'animation part de
+     l'état d'avant : sans elle (mouvement réduit), la couleur est simplement
+     là, ce qui est bien ce qu'on veut dire. */
+  clip-path: circle(150% at 50% 96%);
+  animation: duel-wash-fill 820ms cubic-bezier(0.3, 0.9, 0.25, 1) 300ms both;
+}
+/* Les taches, posées par le composant : chacune sa position, sa taille et son
+   retard. Elles restent sous la vague, qui finit par les avaler. */
+.duel-wash i {
+  position: absolute;
+  display: block;
+  background: var(--duel-verdict, transparent);
+  /* Trois rayons différents : un rond parfait fait bille, pas éclaboussure. */
+  border-radius: 62% 38% 47% 53% / 55% 42% 58% 45%;
+  animation: duel-splat 520ms cubic-bezier(0.2, 1.5, 0.35, 1) both;
+}
+@keyframes duel-splat {
+  0% {
+    transform: scale(0) rotate(-18deg);
+  }
+  72% {
+    transform: scale(1.18) rotate(4deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+@keyframes duel-wash-fill {
+  from {
+    clip-path: circle(0% at 50% 96%);
+  }
+}
+/* Une fois peinte, la carte n'a plus les contrastes du fond sombre : on
+   redéfinit les jetons de couleur dans sa portée plutôt que de reprendre
+   chaque libellé un à un. */
+.duel-washed {
+  --foreground: #fff;
+  --muted-foreground: rgba(255, 255, 255, 0.78);
+  --candy-gold: #fff;
+  color: #fff;
+}
+.duel-washed .duel-capsule {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #fff;
+}
+
 .duel-capsule--verdict {
   border-color: var(--duel-verdict);
 }
@@ -1085,6 +1154,8 @@ button:not(:disabled),
   .duel-gain,
   .duel-drop,
   .duel-boing,
+  .duel-wash i,
+  .duel-wash::after,
   .duel-wobble,
   .duel-drift,
   .duel-flash,

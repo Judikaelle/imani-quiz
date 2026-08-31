@@ -2,6 +2,7 @@ import { desc, eq, sql } from "drizzle-orm";
 import { cache } from "react";
 import { getDb, type DrizzleDb } from "@/lib/db/client";
 import { document, documentType, entityType, quizQuestion } from "@/lib/db/schema";
+import { slugsDeMatieres } from "@/lib/quiz/matieres";
 
 // Reduced from Hyphe's own lib/quiz/queries.ts to just what the Duel feature
 // needs — see the plan's extraction notes. Kept in sync by hand since the
@@ -88,9 +89,15 @@ export const collectQuestionsWithTypes = cache(async (db: DrizzleDb): Promise<Qu
 export function matchesTheme(types: Set<string> | string[], theme: string | undefined): boolean {
   if (!theme) return true;
   const list = Array.isArray(types) ? types : [...types];
-  if (theme === "culture-generale") return list.some((t) => t.startsWith("cg-"));
-  if (theme === "base-de-connaissance") return list.some((t) => !t.startsWith("cg-"));
-  return list.includes(theme);
+  // Plusieurs matières sont possibles depuis qu'on les choisit à la case : la
+  // question convient si elle relève de l'une d'elles. Une valeur à un seul
+  // thème passe par le même chemin sans rien changer.
+  const voulus = slugsDeMatieres(theme);
+  return voulus.some((voulu) => {
+    if (voulu === "culture-generale") return list.some((t) => t.startsWith("cg-"));
+    if (voulu === "base-de-connaissance") return list.some((t) => !t.startsWith("cg-"));
+    return list.includes(voulu);
+  });
 }
 
 export function shuffled<T>(items: T[]): T[] {

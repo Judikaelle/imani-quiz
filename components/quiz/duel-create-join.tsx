@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { createDuelAction, joinDuelAction, joinLatestDuelAction } from "@/app/duel/actions";
+import { MatieresPicker } from "@/components/quiz/matieres-picker";
 import { Stepper } from "@/components/quiz/stepper";
 import { NAV_FORWARD } from "@/lib/nav/transition";
 import type { ThemeWithCount } from "@/lib/quiz/queries";
@@ -36,7 +37,9 @@ export function DuelCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
    */
   const mode = "qcm" as const;
   const [timerSeconds, setTimerSeconds] = useState(15);
-  const [theme, setTheme] = useState<string>("");
+  // Plusieurs matières possibles : la valeur est la colonne telle quelle,
+  // slugs séparés par des virgules, ou null pour tout le corpus.
+  const [theme, setTheme] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
@@ -44,7 +47,7 @@ export function DuelCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
     setError(null);
     startTransition(async () => {
       try {
-        const { id } = await createDuelAction({ count, mode, timerSeconds, theme: theme || null, againstBot });
+        const { id } = await createDuelAction({ count, mode, timerSeconds, theme, againstBot });
         router.push(`/duel/${id}`, { transitionTypes: [NAV_FORWARD] });
       } catch {
         setError("Aucune question disponible pour ce thème/mode — essaie un autre réglage.");
@@ -64,15 +67,12 @@ export function DuelCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
           <span className="text-xs text-muted-foreground">Temps par question</span>
           <Stepper value={timerSeconds} options={TIMER_OPTIONS} label={(v) => `${v}s`} onChange={setTimerSeconds} />
         </label>
-        <label className="flex flex-col gap-1">
-          <span className="text-xs text-muted-foreground">Thème</span>
-          <Stepper
-            value={theme}
-            options={["", ...themes.map((t) => t.slug)]}
-            label={(v) => (v === "" ? "Toutes les matières" : (themes.find((t) => t.slug === v)?.name ?? v))}
-            onChange={setTheme}
-          />
-        </label>
+        {/* Un <div> et non un <label> : voir la prop `etiquette` du
+            sélecteur — un libellé autour d'un bouton lui vole son nom. */}
+        <div className="flex flex-col gap-1">
+          <span className="text-xs text-muted-foreground">Matières</span>
+          <MatieresPicker themes={themes} value={theme} onChange={setTheme} etiquette="Matières" />
+        </div>
       </div>
       <p className="mb-3 text-xs text-muted-foreground">Tu reçois un code à partager une fois créé.</p>
       <div className="flex flex-wrap items-center gap-2">

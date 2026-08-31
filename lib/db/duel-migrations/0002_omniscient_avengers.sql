@@ -1,0 +1,1 @@
+ALTER TABLE `duel_answer` ADD `staked_at_ms` integer;

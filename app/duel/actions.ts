@@ -4,7 +4,7 @@ import { getSessionUsername } from "@/lib/auth/session";
 import type { Confidence } from "@/lib/quiz/confidence";
 import {
   abandonDuel,
-  advanceDuelReveal,
+  type RevealVote,
   createDuel,
   type CreateDuelOptions,
   joinDuel,
@@ -15,6 +15,7 @@ import {
   skipDuelRevealBeats,
   startDuelReveal,
   submitDuelAnswer,
+  voteDuelReveal,
   type JoinDuelResult,
 } from "@/lib/duel/queries";
 
@@ -61,9 +62,9 @@ export async function startDuelRevealAction(duelId: string) {
   await startDuelReveal(duelId, username);
 }
 
-export async function advanceDuelRevealAction(duelId: string, from: number) {
+export async function voteDuelRevealAction(duelId: string, vote: RevealVote) {
   const username = await requireUsername();
-  await advanceDuelReveal(duelId, username, from);
+  await voteDuelReveal(duelId, username, vote);
 }
 
 export async function skipDuelRevealBeatsAction(duelId: string, totalBeatMs: number) {
