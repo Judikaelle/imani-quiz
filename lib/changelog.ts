@@ -84,6 +84,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.25.0",
+    date: "2026-08-31",
+    title: "Un nouveau barème, en points entiers",
+    entries: [
+      { kind: "changement", text: "Les points se comptent désormais de tête. Toute question vaut 5, une bonne réponse en ajoute 5, et l'annonce ajuste : de −2 à +2 quand elle se vérifie, de +2 à −5 quand elle se dément. L'ancien barème empilait des multiplicateurs et personne ne pouvait dire d'où venaient ses points." },
+      { kind: "changement", text: "Se tromper les yeux fermés efface la base entière : c'est le seul cas où une question ne rapporte rien. Se tromper en l'ayant annoncé rapporte au contraire davantage que de se taire — l'aveu vaut mieux que le silence." },
+      { kind: "changement", text: "La vitesse ne récompense plus de courir : elle départage. Un seul point, au plus rapide, et seulement si les deux ont juste. On était jusqu'ici payé pour se précipiter contre quelqu'un qui se trompait, ce qui punissait de réfléchir." },
+      { kind: "changement", text: "La série donne +1 à la deuxième bonne réponse d'affilée, puis +2, +3, +4 — et s'arrête là. Une seule erreur la brise désormais, sans deuxième chance." },
+      { kind: "ajout", text: "Le chrono ne ferme plus la question : il commence à manger le score. Passé le temps imparti, un point toutes les trois secondes, puis deux, puis trois — la question reste jouable, mais chaque hésitation coûte plus cher que la précédente. Elle se ferme quand il ne reste plus rien à perdre." },
+      { kind: "changement", text: "Une question laissée sans réponse vaut toujours sa base de 5, mais vide le score accumulé et brise la série." },
+    ],
+  },
+  {
     version: "0.24.0",
     date: "2026-08-30",
     title: "Un mode debug, et des versions qui tiennent la distance",

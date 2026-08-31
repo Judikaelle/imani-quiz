@@ -1,4 +1,4 @@
-import { type Confidence, CONFIDENCE_MULTIPLIER } from "@/lib/quiz/confidence";
+import type { Confidence } from "@/lib/quiz/confidence";
 import type { SessionQuestion } from "@/lib/quiz/queries";
 
 /**
@@ -35,73 +35,147 @@ export function questionTimerSeconds(question: SessionQuestion | null, baseSecon
   return Math.min(baseSeconds + extra, Math.round(baseSeconds * MAX_TIMER_FACTOR));
 }
 
-/** A correct answer is worth this much before speed and combo are applied. */
-export const DUEL_POINTS_BASE = 10;
-/** Added on top, in proportion to the time left on the clock. */
-export const DUEL_POINTS_SPEED_MAX = 10;
-/** Each extra answer in a run adds this much multiplier… */
-export const DUEL_COMBO_STEP = 0.25;
-/** …up to this ceiling, so a single long run can't decide the whole duel. */
-export const DUEL_COMBO_MAX = 2;
-
 /**
- * Misses in a row before the run is gone for good.
+ * Le barème.
  *
- * One wrong answer knocks the run down a step rather than wiping it: a single
- * slip in a good streak is a slip, not a collapse, and resetting to zero made
- * the second half of a duel feel unrecoverable. Two in a row is a different
- * story, and ends it.
+ * Des entiers, et rien d'autre : un joueur doit pouvoir suivre son propre
+ * score de tête. L'ancien barème empilait des multiplicateurs — une base de
+ * dix, une prime de vitesse jusqu'à dix, le tout multiplié par la série puis
+ * par la certitude — et personne ne pouvait dire d'où venaient ses points.
  */
-export const DUEL_COMBO_MISSES_TO_BREAK = 2;
+export const DUEL_POINTS_BASE = 5;
+/** Ce qu'ajoute une bonne réponse, par-dessus la base que toute question rapporte. */
+export const DUEL_POINTS_CORRECT = 5;
+/** Au plus rapide des deux, et seulement si les deux ont juste. */
+export const DUEL_SPEED_BONUS = 1;
+/** La série plafonne : une longue course ne doit pas décider seule d'un duel. */
+export const DUEL_COMBO_MAX_BONUS = 4;
 
 /**
- * Points for one correct answer: a fixed base, a speed bonus proportional to
- * the time left, the whole multiplied by the current run.
+ * Ce que l'annonce vaut, selon qu'elle se vérifie ou non.
  *
- * `combo` is the length of the run *including* this answer, so the first
- * correct answer is a plain 1× — the bonus rewards keeping a run alive, not
- * merely being right once.
+ * La punition croît plus vite que la récompense — c'est ce qui donne à chaque
+ * cran une plage de certitude où il est le meilleur choix. Avec une échelle
+ * symétrique, les cinq crans se croisaient tous à cinquante pour cent et la
+ * stratégie optimale se réduisait à deux : tout ou rien.
+ *
+ * Se tromper les yeux fermés efface la base entière. C'est le seul cas où une
+ * question ne rapporte rien du tout.
+ */
+export const CONFIDENCE_BONUS_CORRECT: Record<Confidence, number> = {
+  low: -2,
+  unsure: -1,
+  medium: 0,
+  high: 1,
+  certain: 2,
+};
+
+export const CONFIDENCE_BONUS_WRONG: Record<Confidence, number> = {
+  low: 2,
+  unsure: 1,
+  medium: 0,
+  high: -2,
+  certain: -5,
+};
+
+/** Un tic de saignée toutes les trois secondes, une fois le chrono passé. */
+export const SAIGNEE_INTERVAL_MS = 3_000;
+/** Le montant du tic monte d'un point tous les trois tics. */
+export const SAIGNEE_TICS_PAR_PALIER = 3;
+
+/**
+ * Ce que coûte le temps qui coule après le chrono.
+ *
+ * Le chrono ne ferme plus la question : il commence à manger le score. Les
+ * premières secondes restent presque gratuites — on peut réfléchir six
+ * secondes de plus pour trois points — puis la chute s'accélère et devient
+ * intenable. Trois secondes de retard valent 1 point, neuf en valent 3,
+ * dix-huit en valent 9, vingt-sept en valent 18.
+ *
+ * La question se ferme quand le joueur n'a plus rien à perdre.
+ */
+export function saigneePour(retardMs: number): number {
+  const tics = Math.max(0, Math.floor(retardMs / SAIGNEE_INTERVAL_MS));
+  let total = 0;
+  for (let i = 1; i <= tics; i++) total += Math.ceil(i / SAIGNEE_TICS_PAR_PALIER);
+  return total;
+}
+
+/** Le bonus d'une série, appliqué à la réponse qui la complète. */
+export function comboBonus(combo: number): number {
+  return Math.min(Math.max(0, combo - 1), DUEL_COMBO_MAX_BONUS);
+}
+
+/**
+ * Le détail d'une question, terme à terme.
+ *
+ * Chaque champ existe pour être montré : le projecteur doit pouvoir dire d'où
+ * vient chaque point, et pourquoi une annonce a coûté quatre points plutôt
+ * que d'afficher un total qu'on ne peut que croire.
  */
 export interface DuelPointsBreakdown {
-  /** Flat value of a correct answer. */
+  /** Ce que toute question rapporte, réponse juste ou non. */
   base: number;
-  /** Added for the time left on the clock. */
-  speed: number;
-  /** Share of the clock still unspent, 0–1 — what `speed` is proportional to. */
-  speedFraction: number;
-  /** Time taken, for display alongside the fraction it produced. */
-  answeredAtMs: number;
-  /** That question's own clock, which the fraction is measured against. */
-  limitMs: number;
-  /** Length of the run this answer belongs to, itself included. */
-  combo: number;
-  comboMultiplier: number;
+  correct: boolean;
+  /** Ce qu'ajoute une bonne réponse. */
+  correctBonus: number;
   confidence: Confidence | null;
-  confidenceMultiplier: number;
+  /** Ce que l'annonce a valu — négatif quand elle ne s'est pas vérifiée. */
+  confidenceBonus: number;
+  /** Le point du plus rapide, quand les deux ont juste. */
+  speedBonus: number;
+  /** Longueur de la série que cette réponse complète, elle comprise. */
+  combo: number;
+  comboBonus: number;
+  answeredAtMs: number | null;
+  limitMs: number;
+  /** Retard sur le chrono, en millisecondes — zéro si la réponse est arrivée à temps. */
+  retardMs: number;
+  /** Points mangés par le temps, prélevés sur le score courant et non sur la question. */
+  saignee: number;
+  /** Total de la question, hors saignée. Jamais négatif : le pire cas efface la base. */
   points: number;
 }
 
-export function questionPoints(
-  answeredAtMs: number,
-  limitMs: number,
-  combo: number,
-  confidence: Confidence | null,
-): DuelPointsBreakdown {
-  const speedFraction = limitMs > 0 ? Math.min(1, Math.max(0, 1 - answeredAtMs / limitMs)) : 0;
-  const speed = Math.round(DUEL_POINTS_SPEED_MAX * speedFraction);
-  const comboMultiplier = Math.min(1 + DUEL_COMBO_STEP * (combo - 1), DUEL_COMBO_MAX);
-  const confidenceMultiplier = confidence ? CONFIDENCE_MULTIPLIER[confidence] : 1;
+export interface QuestionPointsInput {
+  correct: boolean;
+  confidence: Confidence | null;
+  /** Longueur de la série, cette réponse comprise. Zéro si la question n'a pas été répondue. */
+  combo: number;
+  /** Vrai quand les deux ont juste et que celui-ci a répondu le premier. */
+  speedBonus: boolean;
+  answeredAtMs: number | null;
+  limitMs: number;
+}
+
+export function questionPoints({
+  correct,
+  confidence,
+  combo,
+  speedBonus,
+  answeredAtMs,
+  limitMs,
+}: QuestionPointsInput): DuelPointsBreakdown {
+  const bareme = correct ? CONFIDENCE_BONUS_CORRECT : CONFIDENCE_BONUS_WRONG;
+  const confidenceBonus = confidence ? bareme[confidence] : 0;
+  const correctBonus = correct ? DUEL_POINTS_CORRECT : 0;
+  const vitesse = speedBonus ? DUEL_SPEED_BONUS : 0;
+  const serie = correct ? comboBonus(combo) : 0;
+  const retardMs = answeredAtMs === null ? 0 : Math.max(0, answeredAtMs - limitMs);
   return {
     base: DUEL_POINTS_BASE,
-    speed,
-    speedFraction,
+    correct,
+    correctBonus,
+    confidence,
+    confidenceBonus,
+    speedBonus: vitesse,
+    combo,
+    comboBonus: serie,
     answeredAtMs,
     limitMs,
-    combo,
-    comboMultiplier,
-    confidence,
-    confidenceMultiplier,
-    points: Math.round((DUEL_POINTS_BASE + speed) * comboMultiplier * confidenceMultiplier),
+    retardMs,
+    saignee: saigneePour(retardMs),
+    points: DUEL_POINTS_BASE + correctBonus + confidenceBonus + vitesse + serie,
   };
 }
 
@@ -131,42 +205,67 @@ function emptySummary(): DuelPlayerSummary {
 }
 
 /**
- * Walks the questions in their fixed order — a run only means anything in
- * sequence, so this can't be done with a filter over the answer rows.
+ * Parcourt les questions dans leur ordre, qui est le seul où une série ait un
+ * sens — et où la saignée puisse être plafonnée par ce qui reste à perdre.
+ *
+ * Le score se tient au fil de l'eau : la saignée d'une question est prélevée
+ * sur ce qu'on avait avant elle, jamais au-delà. C'est ce qui fait qu'un total
+ * ne descend pas sous zéro, et que la question se ferme quand il l'atteint.
  */
 function scorePlayer(
   questionIds: string[],
   answers: ScorableAnswer[],
   limitMsFor: (questionId: string) => number,
+  gagneLaVitesse: (questionId: string) => boolean,
 ): DuelPlayerSummary {
   const byQuestion = new Map(answers.map((a) => [a.questionId, a]));
   const summary = emptySummary();
   const times: number[] = [];
   let run = 0;
-  let misses = 0;
 
   for (const qid of questionIds) {
     const answer = byQuestion.get(qid);
-    // A miss — wrong, or never answered — knocks the run down a step; two in
-    // a row end it. See DUEL_COMBO_MISSES_TO_BREAK.
-    if (!answer || !answer.correct) {
-      misses++;
-      run = misses >= DUEL_COMBO_MISSES_TO_BREAK ? 0 : Math.max(0, run - 1);
-      if (answer) {
-        summary.answered++;
-        times.push(answer.answeredAtMs);
-      }
+    const limitMs = limitMsFor(qid);
+
+    // Une question laissée sans réponse brise la série et vide le score : la
+    // saignée court jusqu'à ce qu'il n'y ait plus rien, et c'est ce qui ferme
+    // la question. La base reste due — elle l'est pour toute question.
+    if (!answer) {
+      run = 0;
+      const breakdown = questionPoints({
+        correct: false,
+        confidence: null,
+        combo: 0,
+        speedBonus: false,
+        answeredAtMs: null,
+        limitMs,
+      });
+      const saignee = summary.points;
+      summary.perQuestion.set(qid, { ...breakdown, saignee, points: DUEL_POINTS_BASE });
+      summary.points = DUEL_POINTS_BASE;
       continue;
     }
-    misses = 0;
+
     summary.answered++;
     times.push(answer.answeredAtMs);
-    run++;
-    summary.correct++;
-    summary.bestCombo = Math.max(summary.bestCombo, run);
-    const breakdown = questionPoints(answer.answeredAtMs, limitMsFor(qid), run, answer.confidence);
-    summary.perQuestion.set(qid, breakdown);
-    summary.points += breakdown.points;
+    run = answer.correct ? run + 1 : 0;
+    if (answer.correct) {
+      summary.correct++;
+      summary.bestCombo = Math.max(summary.bestCombo, run);
+    }
+
+    const brut = questionPoints({
+      correct: answer.correct,
+      confidence: answer.confidence,
+      combo: run,
+      speedBonus: answer.correct && gagneLaVitesse(qid),
+      answeredAtMs: answer.answeredAtMs,
+      limitMs,
+    });
+    // La saignée ne prend que ce qui existe : on ne descend pas sous zéro.
+    const saignee = Math.min(brut.saignee, summary.points);
+    summary.perQuestion.set(qid, { ...brut, saignee });
+    summary.points = summary.points - saignee + brut.points;
   }
 
   if (times.length) summary.averageMs = Math.round(times.reduce((a, b) => a + b, 0) / times.length);
@@ -181,14 +280,42 @@ export function scoreDuel(
   answers: ScorableAnswer[],
   limitMsFor: (questionId: string) => number,
 ): { host: DuelPlayerSummary; guest: DuelPlayerSummary } {
-  const host = scorePlayer(questionIds, answers.filter((a) => a.username === hostUsername), limitMsFor);
+  const trouver = (username: string, qid: string) =>
+    answers.find((a) => a.username === username && a.questionId === qid);
+
+  /**
+   * Le point de vitesse ne récompense plus de courir : il départage.
+   *
+   * Il ne tombe que si les deux ont juste — sinon on était payé pour se
+   * précipiter contre quelqu'un qui se trompait, ce qui punissait de
+   * réfléchir. À égalité de temps, personne ne l'a.
+   */
+  const vainqueurVitesse = new Map<string, string>();
+  for (const qid of questionIds) {
+    const h = trouver(hostUsername, qid);
+    const g = guestUsername ? trouver(guestUsername, qid) : undefined;
+    if (!h?.correct || !g?.correct || h.answeredAtMs === g.answeredAtMs) continue;
+    vainqueurVitesse.set(qid, h.answeredAtMs < g.answeredAtMs ? hostUsername : guestUsername!);
+  }
+
+  const host = scorePlayer(
+    questionIds,
+    answers.filter((a) => a.username === hostUsername),
+    limitMsFor,
+    (qid) => vainqueurVitesse.get(qid) === hostUsername,
+  );
   const guest = guestUsername
-    ? scorePlayer(questionIds, answers.filter((a) => a.username === guestUsername), limitMsFor)
+    ? scorePlayer(
+        questionIds,
+        answers.filter((a) => a.username === guestUsername),
+        limitMsFor,
+        (qid) => vainqueurVitesse.get(qid) === guestUsername,
+      )
     : emptySummary();
 
   for (const qid of questionIds) {
-    const h = answers.find((a) => a.username === hostUsername && a.questionId === qid);
-    const g = guestUsername ? answers.find((a) => a.username === guestUsername && a.questionId === qid) : undefined;
+    const h = trouver(hostUsername, qid);
+    const g = guestUsername ? trouver(guestUsername, qid) : undefined;
     if (h && (!g || h.answeredAtMs < g.answeredAtMs)) host.fastest++;
     else if (g && (!h || g.answeredAtMs < h.answeredAtMs)) guest.fastest++;
   }
