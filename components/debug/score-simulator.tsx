@@ -7,15 +7,14 @@ import { CONFIDENCE_OPTIONS, type Confidence } from "@/lib/quiz/confidence";
 /**
  * Le barème, manipulable.
  *
- * Ce qu'une bonne réponse rapporte tient à trois choses qui se composent —
- * la vitesse, la série, la certitude annoncée — et leur produit ne se devine
- * pas de tête. Régler la sensation d'un quiz demande de voir ce que vaut une
- * réponse rapide mais prudente contre une réponse lente et assumée.
+ * Ce qu'une réponse rapporte tient à cinq termes qui s'additionnent, et à un
+ * sixième qui retranche — la saignée du temps. Régler la sensation d'un quiz
+ * demande de voir ce que vaut une réponse rapide mais prudente contre une
+ * réponse lente et assumée, et ce que coûte une hésitation de dix secondes.
  *
  * C'est la vraie fonction du jeu qui calcule, pas une copie : un barème
  * recopié ici dériverait du sien sans qu'on le voie.
  */
-/** Un curseur nommé, valeur en regard : hors du composant, sinon il se remonte à chaque frappe. */
 function Reglage({
   quoi,
   valeur,
@@ -57,14 +56,59 @@ export function ScoreSimulator() {
   const [limite, setLimite] = useState(15);
   const [serie, setSerie] = useState(1);
   const [mise, setMise] = useState<Confidence>("medium");
+  const [juste, setJuste] = useState(true);
+  const [vitesse, setVitesse] = useState(false);
 
-  const detail = questionPoints(secondes * 1000, limite * 1000, serie, mise);
+  const detail = questionPoints({
+    correct: juste,
+    confidence: mise,
+    combo: juste ? serie : 0,
+    speedBonus: juste && vitesse,
+    answeredAtMs: secondes * 1000,
+    limitMs: limite * 1000,
+  });
+
+  const bascule = (actif: boolean, ton: string) => ({
+    background: actif ? ton : "var(--card)",
+    borderColor: actif ? ton : "var(--border)",
+    color: actif ? "#fff" : "var(--muted-foreground)",
+  });
+
+  const termes: [string, string][] = [
+    ["base", `+${detail.base}`],
+    [juste ? "bonne réponse" : "mauvaise réponse", `+${detail.correctBonus}`],
+    ["certitude", `${detail.confidenceBonus >= 0 ? "+" : ""}${detail.confidenceBonus}`],
+    ["vitesse", `+${detail.speedBonus}`],
+    ["série", `+${detail.comboBonus}`],
+  ];
+
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
       <div className="candy-panel flex flex-col gap-4 px-5 py-4">
-        <Reglage quoi="Répondu au bout de" valeur={secondes} unite="s" min={0} max={limite} poser={setSecondes} />
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setJuste((v) => !v)}
+            className="candy-btn px-4 py-2 text-sm"
+            style={bascule(true, juste ? "var(--candy-win)" : "var(--candy-lose)")}
+          >
+            {juste ? "bonne réponse" : "mauvaise réponse"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setVitesse((v) => !v)}
+            disabled={!juste}
+            className="candy-btn px-4 py-2 text-sm disabled:opacity-40"
+            style={bascule(vitesse && juste, "var(--candy-p1)")}
+            title="Ne tombe que si les deux ont juste"
+          >
+            le plus rapide
+          </button>
+        </div>
+
+        <Reglage quoi="Répondu au bout de" valeur={secondes} unite="s" min={0} max={limite + 30} poser={setSecondes} />
         <Reglage quoi="Chrono de la question" valeur={limite} unite="s" min={5} max={40} poser={setLimite} />
-        <Reglage quoi="Série en cours" valeur={serie} unite="bonnes" min={1} max={12} poser={setSerie} />
+        <Reglage quoi="Série en cours" valeur={serie} unite="bonnes" min={1} max={8} poser={setSerie} />
         <label className="flex flex-col gap-1">
           <span className="text-xs text-muted-foreground">Certitude annoncée</span>
           <select
@@ -86,17 +130,23 @@ export function ScoreSimulator() {
           {detail.points}
         </p>
         <p className="mb-2 text-xs text-muted-foreground">points pour cette réponse</p>
-        {[
-          ["base", `${detail.base}`],
-          ["vitesse", `+${detail.speed} · ${Math.round(detail.speedFraction * 100)} % du chrono restant`],
-          ["série", `×${detail.comboMultiplier.toFixed(2)} · ${detail.combo} d'affilée`],
-          ["certitude", `×${detail.confidenceMultiplier.toFixed(2)}`],
-        ].map(([quoi, valeur]) => (
-          <p key={quoi} className="flex items-baseline justify-between border-b border-border py-1.5 last:border-0">
+        {termes.map(([quoi, valeur]) => (
+          <p key={quoi} className="flex items-baseline justify-between border-b border-border py-1.5">
             <span className="text-muted-foreground">{quoi}</span>
             <span className="font-bold tabular-nums">{valeur}</span>
           </p>
         ))}
+        {detail.saignee > 0 && (
+          <p className="flex items-baseline justify-between py-1.5" style={{ color: "var(--candy-lose)" }}>
+            <span>saignée · {(detail.retardMs / 1000).toFixed(0)} s de retard</span>
+            <span className="font-bold tabular-nums">−{detail.saignee}</span>
+          </p>
+        )}
+        {detail.saignee > 0 && (
+          <p className="text-xs text-muted-foreground">
+            Prélevée sur le score courant, pas sur la question : net {detail.points - detail.saignee}.
+          </p>
+        )}
       </div>
     </div>
   );
