@@ -59,17 +59,26 @@ export function roundsToWin(maxRounds: number): number {
  * scoreMatchRounds) : même celui qui les a choisis ne les annonce pas à
  * l'adversaire à l'avance.
  */
-export const MATCH_THEME_MODES = ["random-per-round", "random-single", "manual"] as const;
+/**
+ * Deux façons de fixer les thèmes, et non trois.
+ *
+ * « Un seul thème, aléatoire » a été retiré : il tirait un thème imposé pour
+ * tout le match, ce que personne ne choisissait — qui veut un thème unique le
+ * choisit, et qui accepte le hasard le préfère renouvelé à chaque manche.
+ */
+export const MATCH_THEME_MODES = ["random-per-round", "manual"] as const;
 export type MatchThemeMode = (typeof MATCH_THEME_MODES)[number];
 
 export const MATCH_THEME_MODE_LABELS: Record<MatchThemeMode, string> = {
   "random-per-round": "Aléatoire par manche",
-  "random-single": "Un seul thème, aléatoire",
   manual: "Je choisis",
 };
 
 /** Valeur d'une manche laissée au hasard en mode manuel — jamais un slug réel, qui ne contient pas de « ? ». */
 export const RANDOM_THEME = "?random";
+
+/** Une manche ouverte à tout le corpus — même valeur sentinelle, même raison : un slug ne contient pas de « ? ». */
+export const ALL_THEMES = "?toutes";
 
 export function playoffLabel(maxRounds: number): string {
   return `Playoffs BO${maxRounds}`;

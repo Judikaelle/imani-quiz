@@ -6,7 +6,7 @@ import { BOT_AVATAR } from "@/lib/duel/avatars";
 import { DUEL_BOT_USERNAME } from "@/lib/duel/bot";
 import { playerName } from "@/lib/duel/display";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
-import { deciderIssueDuMatch, type MatchThemeMode, RANDOM_THEME, roundsToWin } from "@/lib/duel/match-format";
+import { ALL_THEMES, deciderIssueDuMatch, type MatchThemeMode, RANDOM_THEME, roundsToWin } from "@/lib/duel/match-format";
 import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
 import { collectQuestionsWithTypes } from "@/lib/quiz/queries";
 import { DUEL_TIMER_SECONDS, uniqueCode } from "@/lib/duel/queries";
@@ -134,15 +134,14 @@ async function resolveThemes(
   const slugs = await randomThemeSlugs(mode);
   const drawOne = () => (slugs.length ? slugs[Math.floor(Math.random() * slugs.length)] : null);
 
-  if (themeMode === "random-single") {
-    const single = drawOne();
-    return Array.from({ length: maxRounds }, () => single);
-  }
   if (themeMode === "manual") {
-    // A round left on "Aléatoire" is drawn independently, so a programme can
-    // mix decided and mystery rounds.
+    // Une manche laissée sur « Aléatoire » est tirée pour elle seule : un
+    // programme peut donc mêler manches décidées et manches mystère. Et une
+    // manche sur « Toutes les matières » n'a pas de thème du tout — elle
+    // pioche dans tout ce qui existe.
     return Array.from({ length: maxRounds }, (_, i) => {
       const pick = chosen?.[i];
+      if (pick === ALL_THEMES) return null;
       return !pick || pick === RANDOM_THEME ? drawOne() : pick;
     });
   }

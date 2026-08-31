@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { createDuelMatchAction, joinDuelMatchAction, joinLatestDuelMatchAction } from "@/app/duel/match/actions";
 import { Stepper } from "@/components/quiz/stepper";
 import {
+  ALL_THEMES,
   MATCH_ROUND_COUNTS,
   MATCH_ROUND_QUESTION_COUNTS,
   MATCH_THEME_MODE_LABELS,
@@ -56,9 +57,13 @@ export function DuelMatchCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
   // Un compte de démo joue sur le pool local, qui n'a pas de thèmes : le
   // serveur les force à null, donc autant ne pas proposer le réglage.
   const themesAvailable = themes.length > 0;
-  const themeOptions = [RANDOM_THEME, ...themes.map((t) => t.slug)];
+  const themeOptions = [RANDOM_THEME, ALL_THEMES, ...themes.map((t) => t.slug)];
   const themeLabel = (slug: string) =>
-    slug === RANDOM_THEME ? "🎲 Aléatoire" : (themes.find((t) => t.slug === slug)?.name ?? slug);
+    slug === RANDOM_THEME
+      ? "🎲 Aléatoire"
+      : slug === ALL_THEMES
+        ? "Toutes les matières"
+        : (themes.find((t) => t.slug === slug)?.name ?? slug);
 
   const create = (againstBot = false) => {
     setError(null);
@@ -143,9 +148,7 @@ export function DuelMatchCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
         Premier à {roundsToWin(maxRounds)} manches gagnées.{" "}
         {themeMode === "manual"
           ? "Chaque manche garde son thème secret jusqu'à ce qu'elle commence — ton adversaire ne verra pas le programme."
-          : themeMode === "random-single"
-            ? "Un seul thème tiré au hasard pour tout le match, révélé au début de la première manche."
-            : "Thème de chaque manche tiré au hasard, révélé seulement au début de celle-ci — même toi, tu ne le sais pas à l'avance."}
+          : "Thème de chaque manche tiré au hasard, révélé seulement au début de celle-ci — même toi, tu ne le sais pas à l'avance."}
       </p>
 
       <div className="flex flex-wrap items-center gap-2">

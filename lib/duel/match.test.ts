@@ -4,7 +4,7 @@ import { and, eq } from "drizzle-orm";
 import type { DrizzleDb } from "@/lib/db/client";
 import { duelAnswer, duelMatch, duelSession } from "@/lib/db/schema";
 import { seedThemes, useTestDb } from "@/lib/test-support/db";
-import { RANDOM_THEME } from "./match-format";
+import { ALL_THEMES, RANDOM_THEME } from "./match-format";
 import {
   abandonDuelMatch,
   createDuelMatch,
@@ -304,10 +304,15 @@ describe("le tirage des thèmes", () => {
     assert.equal(new Set(themes).size, 3, `attendu 3 thèmes distincts, obtenu ${JSON.stringify(themes)}`);
   });
 
-  it("applique un seul thème tiré au sort à toutes les manches", async () => {
-    const themes = await themesOf(await startedMatch(3, { themeMode: "random-single" }));
-    assert.equal(new Set(themes).size, 1);
-    assert.equal(typeof themes[0], "string");
+  it("laisse une manche sans thème quand on la veut ouverte à tout", async () => {
+    // « Toutes les matières » n'est pas un thème : c'est l'absence de filtre,
+    // et la manche pioche alors dans tout le corpus.
+    const themes = await themesOf(
+      await startedMatch(3, { themeMode: "manual", themes: [ALL_THEMES, "cg-qcm", RANDOM_THEME] }),
+    );
+    assert.equal(themes[0], null);
+    assert.equal(themes[1], "cg-qcm");
+    assert.equal(typeof themes[2], "string", "la troisième est tirée au sort");
   });
 
   it("respecte les thèmes choisis et tire ceux laissés au hasard", async () => {
