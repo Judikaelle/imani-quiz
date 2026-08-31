@@ -889,6 +889,218 @@ button:not(:disabled),
   animation: duel-marker 1.8s ease-out infinite;
 }
 
+/* ── La course des temps de réponse ──────────────────────────────────────
+   Deux couloirs, deux coureurs qui partent ensemble : chacun avance sur l'axe
+   du temps et s'arrête à l'instant où son joueur a répondu. Celui qui
+   s'arrête le premier a été le plus rapide — c'est la lecture honnête d'une
+   frise, jouée plutôt que posée.
+
+   Les allures ci-dessous existent pour le suspense. À vitesse égale, le
+   meneur ne changerait jamais et il n'y aurait rien à regarder : l'un part en
+   trombe et s'essouffle, l'autre traîne et revient, et on ne sait qu'à
+   l'arrivée. Le tirage de l'allure est déterministe (voir allureDe dans
+   components/quiz/reveal/time-duel.tsx), sinon les deux écrans ne verraient
+   pas la même course.
+
+   `--arrivee` porte la position finale en pourcentage du couloir ; les
+   images-clés en prennent des fractions. Le remplissage est en flux (`left`
+   sans effet sur lui) et le coureur en absolu : les deux peuvent donc suivre
+   les mêmes images-clés, l'un par sa largeur, l'autre par sa position. */
+
+@keyframes duel-allure-elan {
+  0% {
+    width: 0;
+    left: 0;
+  }
+  18% {
+    width: calc(var(--arrivee) * 0.05);
+    left: calc(var(--arrivee) * 0.05);
+  }
+  38% {
+    width: calc(var(--arrivee) * 0.16);
+    left: calc(var(--arrivee) * 0.16);
+  }
+  58% {
+    width: calc(var(--arrivee) * 0.38);
+    left: calc(var(--arrivee) * 0.38);
+  }
+  76% {
+    width: calc(var(--arrivee) * 0.66);
+    left: calc(var(--arrivee) * 0.66);
+  }
+  90% {
+    width: calc(var(--arrivee) * 0.86);
+    left: calc(var(--arrivee) * 0.86);
+  }
+  100% {
+    width: calc(var(--arrivee) * 1.00);
+    left: calc(var(--arrivee) * 1.00);
+  }
+}
+
+@keyframes duel-allure-sprint {
+  0% {
+    width: 0;
+    left: 0;
+  }
+  14% {
+    width: calc(var(--arrivee) * 0.34);
+    left: calc(var(--arrivee) * 0.34);
+  }
+  28% {
+    width: calc(var(--arrivee) * 0.52);
+    left: calc(var(--arrivee) * 0.52);
+  }
+  48% {
+    width: calc(var(--arrivee) * 0.63);
+    left: calc(var(--arrivee) * 0.63);
+  }
+  70% {
+    width: calc(var(--arrivee) * 0.76);
+    left: calc(var(--arrivee) * 0.76);
+  }
+  88% {
+    width: calc(var(--arrivee) * 0.90);
+    left: calc(var(--arrivee) * 0.90);
+  }
+  100% {
+    width: calc(var(--arrivee) * 1.00);
+    left: calc(var(--arrivee) * 1.00);
+  }
+}
+
+@keyframes duel-allure-acoups {
+  0% {
+    width: 0;
+    left: 0;
+  }
+  11% {
+    width: calc(var(--arrivee) * 0.17);
+    left: calc(var(--arrivee) * 0.17);
+  }
+  21% {
+    width: calc(var(--arrivee) * 0.19);
+    left: calc(var(--arrivee) * 0.19);
+  }
+  38% {
+    width: calc(var(--arrivee) * 0.44);
+    left: calc(var(--arrivee) * 0.44);
+  }
+  50% {
+    width: calc(var(--arrivee) * 0.46);
+    left: calc(var(--arrivee) * 0.46);
+  }
+  68% {
+    width: calc(var(--arrivee) * 0.71);
+    left: calc(var(--arrivee) * 0.71);
+  }
+  82% {
+    width: calc(var(--arrivee) * 0.74);
+    left: calc(var(--arrivee) * 0.74);
+  }
+  100% {
+    width: calc(var(--arrivee) * 1.00);
+    left: calc(var(--arrivee) * 1.00);
+  }
+}
+
+@keyframes duel-allure-sursaut {
+  0% {
+    width: 0;
+    left: 0;
+  }
+  28% {
+    width: calc(var(--arrivee) * 0.29);
+    left: calc(var(--arrivee) * 0.29);
+  }
+  44% {
+    width: calc(var(--arrivee) * 0.30);
+    left: calc(var(--arrivee) * 0.30);
+  }
+  58% {
+    width: calc(var(--arrivee) * 0.60);
+    left: calc(var(--arrivee) * 0.60);
+  }
+  78% {
+    width: calc(var(--arrivee) * 0.76);
+    left: calc(var(--arrivee) * 0.76);
+  }
+  100% {
+    width: calc(var(--arrivee) * 1.00);
+    left: calc(var(--arrivee) * 1.00);
+  }
+}
+
+@keyframes duel-allure-traine {
+  0% {
+    width: 0;
+    left: 0;
+  }
+  40% {
+    width: calc(var(--arrivee) * 0.11);
+    left: calc(var(--arrivee) * 0.11);
+  }
+  66% {
+    width: calc(var(--arrivee) * 0.27);
+    left: calc(var(--arrivee) * 0.27);
+  }
+  84% {
+    width: calc(var(--arrivee) * 0.56);
+    left: calc(var(--arrivee) * 0.56);
+  }
+  94% {
+    width: calc(var(--arrivee) * 0.82);
+    left: calc(var(--arrivee) * 0.82);
+  }
+  100% {
+    width: calc(var(--arrivee) * 1.00);
+    left: calc(var(--arrivee) * 1.00);
+  }
+}
+
+.duel-couloir {
+  position: relative;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 3px solid color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+.duel-remplissage {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--duel-lane, var(--foreground));
+  width: var(--arrivee, 0%);
+  animation-fill-mode: both;
+  animation-timing-function: linear;
+}
+.duel-coureur {
+  position: absolute;
+  top: 50%;
+  left: var(--arrivee, 0%);
+  width: 0;
+  animation-fill-mode: both;
+  animation-timing-function: linear;
+}
+
+.duel-allure-elan {
+  animation-name: duel-allure-elan;
+}
+
+.duel-allure-sprint {
+  animation-name: duel-allure-sprint;
+}
+
+.duel-allure-acoups {
+  animation-name: duel-allure-acoups;
+}
+
+.duel-allure-sursaut {
+  animation-name: duel-allure-sursaut;
+}
+
+.duel-allure-traine {
+  animation-name: duel-allure-traine;
+}
+
 /* La course des marqueurs sur la frise des temps : ils partent de zéro et
    glissent jusqu'à leur arrivée, portée par --arrivee. L'élément porte déjà
    ce `left` en propre, si bien que sans animation il est simplement posé au
@@ -1141,6 +1353,8 @@ button:not(:disabled),
   .duel-track-fill,
   .duel-marker,
   .duel-course,
+  .duel-remplissage,
+  .duel-coureur,
   .duel-caret,
   .duel-crown,
   .candy-rays,

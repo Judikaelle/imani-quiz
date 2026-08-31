@@ -239,3 +239,48 @@ describe("les cartons proposés par le mode debug", () => {
     }
   });
 });
+
+describe("« Dernière question ! » — le carton d'annonce", () => {
+  /** Les mêmes faits, la dernière question mise à part. */
+  const faits = (last: boolean): RevealFacts => ({
+    stakeA: "certain",
+    stakeB: "low",
+    correctA: false,
+    correctB: true,
+    msA: 4000,
+    msB: 6200,
+    leadChanged: false,
+    last,
+  });
+
+  it("ouvre la dernière question sur un temps muet, et le signale", () => {
+    const s = revealScript(faits(true));
+    assert.equal(s.lastCall, true);
+    assert.deepEqual(s.steps[0].add, {}, "le premier temps n'ajoute rien : le carton a la scène");
+    assert.ok(s.steps[0].ms >= 1500, "trop court pour qu'on lise le carton");
+  });
+
+  it("ne l'annonce pas sur les autres questions", () => {
+    assert.ok(!revealScript(faits(false)).lastCall);
+  });
+
+  it("décale le carton du scénario, qui tombe sur le même temps qu'avant", () => {
+    // Le piège du temps ajouté en tête : stingerAfter désigne un rang, et
+    // l'oublier ferait tomber le carton une case trop tôt.
+    const avant = revealScript(faits(false));
+    const apres = revealScript(faits(true));
+    assert.notEqual(avant.stingerAfter, null, "ce scénario a bien un carton");
+    assert.equal(apres.stingerAfter, avant.stingerAfter! + 1);
+    assert.deepEqual(apres.steps[apres.stingerAfter!].add, avant.steps[avant.stingerAfter!].add);
+  });
+
+  it("compte le temps muet dans la durée totale", () => {
+    // « Tout afficher » recule l'horloge de totalMs : l'oublier ferait sauter
+    // le carton d'annonce d'un écran et laisserait le dernier temps à moitié.
+    const apres = revealScript(faits(true));
+    assert.equal(
+      apres.totalMs,
+      apres.steps.reduce((n, s) => n + s.ms, 0),
+    );
+  });
+});

@@ -1,18 +1,31 @@
 "use client";
 
 import { formatSeconds } from "@/components/quiz/reveal/format";
+import { allureDe } from "@/lib/duel/allure";
 
 /**
- * La frise des temps — une seule, partagée : plus à gauche veut dire plus tôt,
- * et les deux joueurs se comparent d'un regard.
+ * La course des temps de réponse.
  *
- * Le projecteur s'arrête maintenant dessus quand les deux ont juste (voir
- * withTimelineStep dans lib/duel/reveal-script.ts), parce que c'est le seul
- * cas où le chrono décide de quelque chose : le point de vitesse. Il tombait
- * jusqu'ici dans le décompte des points sans qu'on ait vu d'où il venait. Les
- * marqueurs partent donc de zéro et courent jusqu'à leur temps — le trajet dit
- * qui menait, et de combien, ce qu'un point posé ne dit pas.
+ * C'était une frise : deux points posés sur un axe, et l'affaire était pliée
+ * avant qu'on ait regardé. C'est maintenant une course en deux couloirs. Les
+ * deux coureurs partent ensemble et avancent sur l'axe du temps ; chacun
+ * s'arrête à l'instant où son joueur a répondu, si bien que le premier arrêté
+ * est le plus rapide. Rien n'est truqué : la position d'arrivée reste le vrai
+ * temps de réponse, seule la façon d'y aller est mise en scène.
+ *
+ * Et elle l'est franchement — voir lib/duel/allure.ts. À vitesse égale le meneur ne
+ * changerait jamais, et une course dont on connaît l'issue au premier
+ * cinquième n'est pas une course.
+ *
+ * Le projecteur s'arrête ici quand les deux ont juste, parce que c'est le seul
+ * cas où le chrono décide de quelque chose : le point de vitesse.
  */
+
+/** Combien de temps dure la course, pour le plus lent des deux. */
+const COURSE_MS = 4200;
+/** Le plus rapide met moins longtemps — mais jamais si peu qu'on rate son départ. */
+const COURSE_MIN_MS = 1100;
+
 export function TimeDuel({
   myMs,
   theirMs,
@@ -20,6 +33,7 @@ export function TimeDuel({
   me,
   them,
   vainqueur,
+  graine = "",
 }: {
   myMs: number;
   theirMs: number;
@@ -28,60 +42,82 @@ export function TimeDuel({
   them: string;
   /** Qui empoche le point de vitesse ; personne à égalité de temps. */
   vainqueur?: string | null;
+  /** De quoi tirer les allures — l'identifiant de la question suffit. */
+  graine?: string;
 }) {
   const span = Math.max(limitMs, myMs, theirMs, 1);
   const gap = Math.abs(myMs - theirMs);
   const premier = myMs <= theirMs ? me : them;
-  const marks = [
-    { who: me, ms: myMs, color: "var(--candy-p1)" },
-    { who: them, ms: theirMs, color: "var(--candy-p2)" },
+  const lent = Math.max(myMs, theirMs, 1);
+
+  const couloirs = [
+    { who: me, ms: myMs, color: "var(--candy-p1)", graine: `${graine}|a` },
+    { who: them, ms: theirMs, color: "var(--candy-p2)", graine: `${graine}|b` },
   ];
 
   return (
-    <div className="duel-drop candy-card px-5 py-2.5">
-      <p className="mb-2 text-center text-[0.7rem] font-black uppercase tracking-[0.2em] text-muted-foreground">
-        À quel moment vous avez répondu
+    <div className="duel-drop candy-card px-7 py-2.5">
+      <p className="mb-1 text-center text-[0.7rem] font-black uppercase tracking-[0.2em] text-muted-foreground">
+        Qui a répondu le premier
       </p>
-      <div className="mb-1 flex justify-between text-[0.65rem] tabular-nums text-muted-foreground">
-        <span>0 s</span>
-        <span>{formatSeconds(span)} — fin du chrono</span>
+
+      <div className="flex flex-col gap-2">
+        {couloirs.map((c) => {
+          // Le plus lent occupe toute la course ; l'autre s'arrête d'autant
+          // plus tôt qu'il a répondu vite. C'est là qu'est le suspense : on
+          // regarde qui va s'immobiliser en premier.
+          const duree = Math.max(COURSE_MIN_MS, Math.round((COURSE_MS * c.ms) / lent));
+          const arrivee = `${(c.ms / span) * 100}%`;
+          const style = {
+            ["--arrivee" as string]: arrivee,
+            ["--duel-lane" as string]: c.color,
+            animationDuration: `${duree}ms`,
+          } as React.CSSProperties;
+          return (
+            // pt-5 : la place du nom, qui voyage au-dessus du point.
+            <div key={c.who} className="pt-5">
+              <div className="duel-couloir h-3.5">
+                <div className={`duel-remplissage duel-allure-${allureDe(c.graine)}`} style={style} />
+                <div className={`duel-coureur duel-allure-${allureDe(c.graine)}`} style={style}>
+                  {/* Au-dessus du point et non sous la barre : à deux couloirs,
+                      une légende en pied ne dit plus lequel est lequel. */}
+                  <span className="absolute bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs font-black">
+                    {c.who}
+                  </span>
+                  <span
+                    className="absolute -top-2 -left-2 block size-4 rounded-full ring-[3px] ring-background"
+                    style={{ background: c.color }}
+                  />
+                  {/* Le temps n'apparaît qu'à l'arrivée : l'afficher au départ
+                      dirait où le point va s'arrêter, et il n'y aurait plus
+                      rien à attendre. */}
+                  <span
+                    className="duel-pop absolute -top-2 left-3.5 whitespace-nowrap text-xs font-black tabular-nums"
+                    style={{ color: c.color, animationDelay: `${duree}ms` }}
+                  >
+                    {formatSeconds(c.ms)}
+                  </span>
+                </div>
+              </div>
+            </div>
+          );
+        })}
       </div>
-      {/* Une piste plus haute qu'une frise de service : c'est ici que le
-          projecteur s'arrête, pas une note de bas de page. */}
-      <div className="relative h-4 rounded-full border-[3px] border-foreground/10 bg-accent">
-        {marks.map((m, i) => (
-          <span
-            key={m.who}
-            className="duel-course absolute top-1/2 size-6 -translate-y-1/2 rounded-full ring-[3px] ring-background"
-            style={{
-              // L'arrivée est portée par une variable : les images-clés
-              // interpolent `left` de zéro jusqu'à elle, et sans animation
-              // l'élément reste posé au bon endroit.
-              ["--arrivee" as string]: `calc(${(m.ms / span) * 100}% - 0.75rem)`,
-              left: `calc(${(m.ms / span) * 100}% - 0.75rem)`,
-              background: m.color,
-              animationDelay: `${i * 220}ms`,
-            }}
-          />
-        ))}
-      </div>
-      <div className="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-sm">
-        {marks.map((m) => (
-          <span key={m.who} className="flex items-center gap-1.5">
-            <span className="size-3 rounded-full" style={{ background: m.color }} />
-            <span className="font-medium">{m.who}</span>
-            <span className="font-black tabular-nums">{formatSeconds(m.ms)}</span>
-          </span>
-        ))}
-      </div>
-      <p className="duel-pop mt-1.5 text-center text-base font-black" style={{ animationDelay: "900ms" }}>
+
+      <p
+        className="duel-pop mt-1.5 text-center text-base font-black"
+        style={{ animationDelay: `${COURSE_MS + 200}ms` }}
+      >
         {gap === 0 ? (
           <span className="text-muted-foreground">Le même temps au dixième — personne ne prend le point.</span>
         ) : (
           <>
             ⚡ {formatSeconds(gap)} d&apos;avance pour {premier}
             {vainqueur === premier && (
-              <span className="ml-2 rounded-full px-2 py-0.5 text-sm" style={{ background: "var(--candy-gold)", color: "var(--candy-ink)" }}>
+              <span
+                className="ml-2 rounded-full px-2 py-0.5 text-sm"
+                style={{ background: "var(--candy-gold)", color: "var(--candy-ink)" }}
+              >
                 +1
               </span>
             )}
