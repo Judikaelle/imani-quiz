@@ -145,6 +145,15 @@ export interface QuestionPointsInput {
   /** Vrai quand les deux ont juste et que celui-ci a répondu le premier. */
   speedBonus: boolean;
   answeredAtMs: number | null;
+  /**
+   * Quand le tour a été engagé — la certitude posée, ou le chrono qui ferme.
+   *
+   * C'est lui que la saignée regarde, et non le moment de la proposition : le
+   * chrono court jusqu'à l'engagement. Absent (réponses d'avant la colonne),
+   * on retombe sur le temps de réponse, ce qui rend la saignée nulle — comme
+   * elle l'était alors.
+   */
+  stakedAtMs?: number | null;
   limitMs: number;
 }
 
@@ -154,6 +163,7 @@ export function questionPoints({
   combo,
   speedBonus,
   answeredAtMs,
+  stakedAtMs,
   limitMs,
 }: QuestionPointsInput): DuelPointsBreakdown {
   const bareme = correct ? CONFIDENCE_BONUS_CORRECT : CONFIDENCE_BONUS_WRONG;
@@ -161,7 +171,8 @@ export function questionPoints({
   const correctBonus = correct ? DUEL_POINTS_CORRECT : 0;
   const vitesse = speedBonus ? DUEL_SPEED_BONUS : 0;
   const serie = correct ? comboBonus(combo) : 0;
-  const retardMs = answeredAtMs === null ? 0 : Math.max(0, answeredAtMs - limitMs);
+  const engageMs = stakedAtMs ?? answeredAtMs;
+  const retardMs = engageMs === null ? 0 : Math.max(0, engageMs - limitMs);
   return {
     base: DUEL_POINTS_BASE,
     correct,
@@ -197,6 +208,7 @@ interface ScorableAnswer {
   questionId: string;
   correct: boolean;
   answeredAtMs: number;
+  stakedAtMs?: number | null;
   confidence: Confidence | null;
 }
 
@@ -260,6 +272,7 @@ function scorePlayer(
       combo: run,
       speedBonus: answer.correct && gagneLaVitesse(qid),
       answeredAtMs: answer.answeredAtMs,
+      stakedAtMs: answer.stakedAtMs,
       limitMs,
     });
     // La saignée ne prend que ce qui existe : on ne descend pas sous zéro.

@@ -49,6 +49,50 @@ test("l'énoncé s'installe avant que les propositions arrivent", async ({ page 
   await expect(page.getByTestId("proposition").first()).toBeVisible({ timeout: 30_000 });
 });
 
+test("les matières se cochent dans une liste, plusieurs à la fois", async ({ page }) => {
+  await seConnecter(page, "Pierre", "pierre");
+  await page.goto("/duel");
+
+  // Fermé, le sélecteur annonce ce qu'on joue : tout, par défaut.
+  const bouton = page.getByRole("button", { name: "Toutes les matières" }).first();
+  await expect(bouton).toBeVisible();
+  await bouton.click();
+
+  // Deux matières cochées, et le bouton les nomme toutes les deux : c'est
+  // l'écart avec le pas-à-pas d'avant, qui n'en laissait choisir qu'une.
+  const cases = page.getByRole("checkbox");
+  await cases.nth(0).check();
+  await cases.nth(1).check();
+  await expect(page.getByRole("button", { name: / et / }).first()).toBeVisible();
+
+  // Un clic à côté referme — sans quoi le menu resterait par-dessus l'écran.
+  await page.getByRole("heading", { name: "Créer un duel" }).click();
+  await expect(cases.first()).toBeHidden();
+});
+
+test("l'espace fait avancer le projecteur, sans viser de bouton", async ({ page }) => {
+  await seConnecter(page, "Pierre");
+  await duelContreLeBot(page);
+  await page.getByRole("button", { name: "Je suis en place" }).click();
+  await jouerJusquAuProjecteur(page);
+  await page.getByRole("button", { name: "Lancer le reveal" }).click();
+
+  const toutAfficher = page.getByRole("button", { name: "Tout afficher" });
+  await expect(toutAfficher).toBeVisible({ timeout: 30_000 });
+
+  // Un premier espace déroule la carte jusqu'au bout…
+  await page.keyboard.press("Space");
+  await expect(page.getByRole("button", { name: /Question suivante|Voir le résultat/ })).toBeVisible({
+    timeout: 20_000,
+  });
+
+  // …un second passe à la suivante, où les temps se rejouent.
+  await page.keyboard.press("Space");
+  await expect(toutAfficher.or(page.getByRole("heading", { name: /Victoire|Défaite|Égalité/ })).first()).toBeVisible({
+    timeout: 20_000,
+  });
+});
+
 test("le journal des erreurs se rend, vide ou rempli", async ({ page }) => {
   // Volontairement indépendant du duel précédent : un parcours qui dépend de
   // ce qu'un autre a laissé derrière lui échoue pour la mauvaise raison dès

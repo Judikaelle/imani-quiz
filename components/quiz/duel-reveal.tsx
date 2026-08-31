@@ -12,7 +12,7 @@ import { TimeDuel } from "@/components/quiz/reveal/time-duel";
 import { useSharedClock } from "@/components/quiz/reveal/use-shared-clock";
 import { playerName } from "@/lib/duel/display";
 import { caracteresTapes } from "@/lib/duel/lecture";
-import type { DuelResultRow, DuelState } from "@/lib/duel/queries";
+import type { DuelResultRow, DuelState, RevealVote } from "@/lib/duel/queries";
 import { revealScript, shownAt, stepAt, stepBoundaries } from "@/lib/duel/reveal-script";
 import { CONFIDENCE_RANK } from "@/lib/quiz/confidence";
 
@@ -43,7 +43,7 @@ export function DuelReveal({
   myUsername,
   opponentUsername,
   onStart,
-  onAdvance,
+  onVote,
   onSkipBeats,
   onDone,
   playFx,
@@ -53,7 +53,7 @@ export function DuelReveal({
   myUsername: string;
   opponentUsername: string | null;
   onStart: () => void;
-  onAdvance: (from: number) => void;
+  onVote: (vote: RevealVote) => void;
   onSkipBeats: (totalMs: number) => void;
   onDone: () => void;
   playFx: (name: DuelSound, gain?: number) => void;
@@ -210,12 +210,13 @@ export function DuelReveal({
         ) : (
           <button
             type="button"
-            onClick={() => onAdvance(state.revealIndex)}
+            onClick={() => onVote("suite")}
+            disabled={state.myRevealVote === "suite"}
             data-gamepad-default=""
-            className="duel-pop candy-btn px-5 py-2 text-sm text-white"
+            className="duel-pop candy-btn px-5 py-2 text-sm text-white disabled:opacity-60"
             style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
           >
-            {last ? "Voir le résultat" : "Question suivante ›"}
+            {state.myRevealVote === "suite" ? "En attente…" : last ? "Voir le résultat" : "Question suivante ›"}
           </button>
         )}
         <div className="flex items-center gap-1.5">
@@ -343,12 +344,138 @@ export function DuelReveal({
         )}
       </div>
 
-        <div className="mt-2 text-right">
-          <button type="button" onClick={onDone} className="text-xs text-muted-foreground underline hover:text-foreground">
-            Passer au récapitulatif
+        {/* En bas à droite, et en bouton plutôt qu'en lien souligné : c'est
+            une sortie qu'on cherche du regard quand on l'a décidé, pas une
+            note de bas de page. */}
+        <div className="mt-2 flex justify-end">
+          <button
+            type="button"
+            onClick={() => onVote("recap")}
+            disabled={state.myRevealVote === "recap"}
+            className="candy-btn bg-card px-4 py-2 text-xs disabled:opacity-60"
+          >
+            {state.myRevealVote === "recap" ? "En attente…" : "Passer au récapitulatif ›"}
           </button>
         </div>
       </div>
+
+      {/* L'espace et la croix de la manette font avancer le projecteur sans
+          viser un bouton : c'est une séquence qu'on regarde, pas un formulaire
+          qu'on remplit. Le geste est le même que le bouton principal. */}
+      <RaccourciValider
+        onValider={() => {
+          if (!done) onSkipBeats(script.totalMs);
+          else if (state.myRevealVote !== "suite") onVote("suite");
+        }}
+      />
+
+      <AttenteDuel
+        moi={state.myRevealVote}
+        eux={state.opponentRevealVote}
+        them={them}
+        last={last}
+        onVote={onVote}
+      />
     </>
+  );
+}
+
+/**
+ * L'espace, l'entrée et la croix de la manette, reliés au geste principal.
+ *
+ * Un composant à part parce que les raccourcis se déclarent dans un effet, et
+ * que le geste dépend de valeurs calculées après les retours anticipés du
+ * projecteur : les crochets ne peuvent pas descendre là où le geste est connu,
+ * mais un enfant peut y monter.
+ */
+function RaccourciValider({ onValider }: { onValider: () => void }) {
+  const dernier = useRef(onValider);
+  // Rafraîchi dans un effet et non pendant le rendu : le geste change à chaque
+  // temps du projecteur, et l'écouteur, lui, n'est posé qu'une fois.
+  useEffect(() => {
+    dernier.current = onValider;
+  });
+
+  useEffect(() => {
+    const auClavier = (e: KeyboardEvent) => {
+      if (e.key !== " " && e.key !== "Enter") return;
+      // Un bouton déjà sous le curseur reçoit son propre clic du navigateur :
+      // s'en mêler ferait jouer le geste deux fois.
+      const cible = e.target as HTMLElement | null;
+      if (cible?.closest("button, a, input, select, textarea")) return;
+      e.preventDefault();
+      dernier.current();
+    };
+    const aLaManette = () => dernier.current();
+    window.addEventListener("keydown", auClavier);
+    window.addEventListener("duel:valider", aLaManette);
+    return () => {
+      window.removeEventListener("keydown", auClavier);
+      window.removeEventListener("duel:valider", aLaManette);
+    };
+  }, []);
+
+  return null;
+}
+
+/**
+ * La fenêtre d'attente entre les deux joueurs.
+ *
+ * Le projecteur avançait à la première pression venue : celui qui lisait
+ * encore son décompte se faisait couper. Chacun se prononce donc, et cette
+ * fenêtre dit où en est l'autre — et propose le même geste à qui ne s'est pas
+ * encore prononcé, pour qu'attendre ne soit jamais la seule option offerte.
+ *
+ * Elle ne s'affiche que si quelqu'un a voté : sans vote, rien ne recouvre le
+ * projecteur.
+ */
+function AttenteDuel({
+  moi,
+  eux,
+  them,
+  last,
+  onVote,
+}: {
+  moi: RevealVote | null;
+  eux: RevealVote | null;
+  them: string;
+  last: boolean;
+  onVote: (vote: RevealVote) => void;
+}) {
+  if (!moi && !eux) return null;
+  const nom = (v: RevealVote) => (v === "recap" ? "le récapitulatif" : last ? "le résultat" : "la question suivante");
+
+  return (
+    <div className="pointer-events-none fixed inset-x-0 bottom-6 z-40 flex justify-center px-4">
+      <div className="duel-drop candy-card pointer-events-auto flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3 text-sm shadow-lg">
+        {moi && (
+          <span className="flex items-center gap-2">
+            <span className="duel-pulse inline-block size-2 rounded-full bg-emerald-500" />
+            Tu demandes {nom(moi)}.
+          </span>
+        )}
+        {eux ? (
+          <span className="font-black" style={{ color: "var(--candy-gold)" }}>
+            {them} demande {nom(eux)}.
+          </span>
+        ) : (
+          <span className="text-muted-foreground">En attente de {them}…</span>
+        )}
+        {/* Ce que l'autre a demandé, proposé tel quel : accepter sa demande
+            doit être un geste, pas une recherche du bon bouton derrière la
+            fenêtre. */}
+        {!moi && eux && (
+          <button
+            type="button"
+            onClick={() => onVote(eux)}
+            data-gamepad-default=""
+            className="candy-btn px-4 py-1.5 text-xs text-white"
+            style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
+          >
+            D&apos;accord, {nom(eux)}
+          </button>
+        )}
+      </div>
+    </div>
   );
 }

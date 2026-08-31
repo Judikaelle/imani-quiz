@@ -8,7 +8,7 @@ import { setPartieEnCours, statutEnJeu } from "@/lib/nav/partie";
 import { readFxEnabled, readFxVolume } from "@/lib/settings";
 import {
   abandonDuelAction,
-  advanceDuelRevealAction,
+  voteDuelRevealAction,
   setDuelAvatarAction,
   setDuelConfidenceAction,
   setDuelReadyAction,
@@ -25,8 +25,10 @@ import { TimeAnnouncer } from "@/components/quiz/time-announcer";
 import { AVATAR_KEY } from "@/lib/duel/avatars";
 import { playerName } from "@/lib/duel/display";
 import { caracteresTapes, chiffreDuDecompte, depuisDebutDeLecture, phaseDeQuestion } from "@/lib/duel/lecture";
+import { saigneePour } from "@/lib/duel/scoring";
+import { slugsDeMatieres } from "@/lib/quiz/matieres";
 import { NAV_BACK } from "@/lib/nav/transition";
-import type { DuelState } from "@/lib/duel/queries";
+import type { DuelState, RevealVote } from "@/lib/duel/queries";
 import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
 
 /** Fisher-Yates, same as lib/quiz/queries.ts's shuffled — duplicated here since that one isn't meant for client bundles (pulls in the db layer via its neighbors). */
@@ -160,9 +162,9 @@ export function DuelPlay({
   );
 
   const finishReveal = useCallback(() => setRevealWatched(true), []);
-  const advanceReveal = useCallback(
-    (from: number) => {
-      advanceDuelRevealAction(duelId, from).then(poll);
+  const voteReveal = useCallback(
+    (vote: RevealVote) => {
+      voteDuelRevealAction(duelId, vote).then(poll);
     },
     [duelId, poll],
   );
@@ -231,7 +233,10 @@ export function DuelPlay({
       // Les statistiques sont un à-côté : la partie est finie et le reveal
       // se joue sur les tables duel_*. Une base indisponible ne doit pas
       // remonter en rejet non capturé au milieu de l'écran de fin.
-      submitSession(state.theme ?? "culture-generale", miennes).catch(() => {});
+      // Les statistiques se rangent par thème, et une liste de matières n'en
+      // est pas un : une partie multi-matières compte pour la culture générale.
+      const matieres = slugsDeMatieres(state.theme);
+      submitSession(matieres.length === 1 ? matieres[0] : "culture-generale", miennes).catch(() => {});
     }
   }, [state?.status, state?.theme, state?.results, state?.hostUsername, username]);
 
@@ -462,7 +467,7 @@ export function DuelPlay({
           myUsername={username}
           opponentUsername={opponentUsername}
           onStart={startReveal}
-          onAdvance={advanceReveal}
+          onVote={voteReveal}
           onSkipBeats={skipRevealBeats}
           onDone={finishReveal}
           playFx={playFx}
@@ -495,6 +500,8 @@ export function DuelPlay({
     // Une fois la réponse engagée, plus rien à annoncer : le chrono ne décide
     // plus de rien pour ce joueur.
     const secondesRestantes = Math.max(0, Math.ceil((limitMs - Math.max(0, elapsedMs)) / 1000));
+    // Ce que le retard a déjà coûté, tant que la certitude n'est pas posée.
+    const saigneeEnCours = state.myStaked ? 0 : saigneePour(Math.max(0, elapsedMs - limitMs));
 
     body = (
       <div className="mx-auto w-full max-w-5xl px-10 pb-12 pt-[5vh]">
@@ -546,6 +553,7 @@ export function DuelPlay({
         <div
           role="progressbar"
           aria-label="Temps restant"
+          data-fige={state.myStaked ? "" : undefined}
           aria-valuemin={0}
           aria-valuemax={state.timerSeconds}
           aria-valuenow={secondesRestantes}
@@ -554,10 +562,18 @@ export function DuelPlay({
           style={{ background: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
         >
           <div
-            className={`h-full rounded-full transition-all duration-200 ease-linear ${running < 0.25 ? "duel-pulse" : ""}`}
+            className={`h-full rounded-full transition-all duration-200 ease-linear ${running < 0.25 && !state.myStaked ? "duel-pulse" : ""}`}
             style={{
-              width: `${running * 100}%`,
-              background: running < 0.25 ? "var(--candy-lose)" : "var(--candy-p1)",
+              // Une fois la certitude posée, la barre se fige pleine et verte :
+              // le chrono ne court plus pour ce joueur, et une barre qui
+              // continue de descendre lui ferait croire le contraire.
+              width: `${(state.myStaked ? 1 : running) * 100}%`,
+              background: state.myStaked
+                ? "var(--candy-win)"
+                : running < 0.25
+                  ? "var(--candy-lose)"
+                  : "var(--candy-p1)",
+              opacity: state.myStaked ? 0.45 : 1,
             }}
           />
         </div>
@@ -667,16 +683,22 @@ export function DuelPlay({
             {(myPick !== null || myAnswered) && (
               <div className="duel-drop candy-panel mb-4 p-4">
                 <p className="mb-1 text-sm font-medium">
-                  {state.myStaked
-                    ? "Certitude enregistrée."
-                    : timeUp
-                      ? "Chrono terminé."
-                      : "Tu peux encore changer d'avis."}
+                  {state.myStaked ? "Certitude enregistrée." : timeUp ? "Le temps imparti est passé." : "Tu peux encore changer d'avis."}
                 </p>
-                <p className="mb-3 text-xs text-muted-foreground">
+                {/* Le chrono ne s'arrête pas à la réponse : il court jusqu'à
+                    l'engagement, et ce qui dépasse se paie. Le dire ici, et
+                    chiffrer la perte pendant qu'elle court — une saignée
+                    silencieuse ne se découvrirait qu'au projecteur, trop tard
+                    pour en faire quoi que ce soit. */}
+                <p
+                  className={`mb-3 text-xs ${!state.myStaked && timeUp ? "font-black" : "text-muted-foreground"}`}
+                  style={!state.myStaked && timeUp ? { color: "var(--candy-lose)" } : undefined}
+                >
                   {state.myStaked
                     ? `En attente de ${playerName(opponentUsername)}…`
-                    : "Hors chrono : quelle confiance donnes-tu à ta réponse ? C’est ce choix qui la valide et fait avancer le duel."}
+                    : timeUp
+                      ? `Chaque seconde coûte maintenant : −${saigneeEnCours} pt${saigneeEnCours > 1 ? "s" : ""} pour l'instant.`
+                      : "Quelle confiance donnes-tu à ta réponse ? C’est ce choix qui la valide, et le chrono court jusque-là."}
                 </p>
                 {/* Big targets: this is the one click that commits the answer
                     and moves the duel on, and it's made under the pressure of
