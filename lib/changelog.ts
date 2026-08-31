@@ -88,6 +88,10 @@ export const CHANGELOG: Release[] = [
     date: "2026-08-31",
     title: "Un nouveau barème, en points entiers",
     entries: [
+      { kind: "correctif", text: "Le projecteur ne vend plus la mèche. Le nom du temps fort — « Le désert », « Pari perdu » — s'affichait dès la première seconde : on savait ce qui allait arriver avant même de voir les réponses. Il n'apparaît qu'une fois la bonne réponse donnée." },
+      { kind: "changement", text: "La certitude s'affiche dès qu'on a cliqué sur une proposition, sans attendre que le serveur confirme. Il y avait jusqu'à une seconde de vide, pile au moment où le jeu demande d'aller vite." },
+      { kind: "changement", text: "Les Playoffs n'ont plus que deux façons de fixer les thèmes : au hasard par manche, ou choisis. « Un seul thème pour tout le match » a disparu — qui veut un thème unique le choisit, et qui accepte le hasard le préfère renouvelé." },
+      { kind: "ajout", text: "En mode « Je choisis », une manche peut être ouverte à « Toutes les matières » — sans thème, elle pioche dans tout le corpus." },
       { kind: "changement", text: "Les points se comptent désormais de tête. Toute question vaut 5, une bonne réponse en ajoute 5, et l'annonce ajuste : de −2 à +2 quand elle se vérifie, de +2 à −5 quand elle se dément. L'ancien barème empilait des multiplicateurs et personne ne pouvait dire d'où venaient ses points." },
       { kind: "changement", text: "Se tromper les yeux fermés efface la base entière : c'est le seul cas où une question ne rapporte rien. Se tromper en l'ayant annoncé rapporte au contraire davantage que de se taire — l'aveu vaut mieux que le silence." },
       { kind: "changement", text: "La vitesse ne récompense plus de courir : elle départage. Un seul point, au plus rapide, et seulement si les deux ont juste. On était jusqu'ici payé pour se précipiter contre quelqu'un qui se trompait, ce qui punissait de réfléchir." },

@@ -637,7 +637,12 @@ export function DuelPlay({
                 treatment as the question and the chosen answer above: it
                 doesn't vanish until the next question replaces it, it just
                 locks in on whichever tile was picked. */}
-            {myAnswered && (
+            {/* `myPick` et non `myAnswered` : le premier est local, le second
+                revient du serveur au relevé suivant. Attendre la confirmation
+                laissait jusqu'à une seconde de vide entre le clic sur une
+                proposition et l'apparition de la certitude — un temps mort
+                pile au moment où le jeu demande d'agir vite. */}
+            {(myPick !== null || myAnswered) && (
               <div className="duel-drop candy-panel mb-4 p-4">
                 <p className="mb-1 text-sm font-medium">
                   {state.myStaked

@@ -218,8 +218,12 @@ export function DuelReveal({
           </button>
         )}
         <div className="flex items-center gap-1.5">
-          {script.label && (
-            <span className="mr-1 text-[0.65rem] font-black uppercase tracking-widest" style={{ color: mood.tone }}>
+          {/* Le nom du temps fort n'apparaît qu'une fois la bonne réponse
+              donnée. Affiché d'emblée, il vendait la mèche : lire « Le désert »
+              avant même de voir les réponses, c'est savoir que personne n'a
+              trouvé — et le projecteur n'a plus rien à révéler. */}
+          {script.label && shown.answer && (
+            <span className="duel-rise mr-1 text-[0.65rem] font-black uppercase tracking-widest" style={{ color: mood.tone }}>
               {script.label}
             </span>
           )}
