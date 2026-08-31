@@ -84,6 +84,17 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.25.1",
+    date: "2026-09-01",
+    title: "Une course pour départager, et la dernière question annoncée",
+    entries: [
+      { kind: "changement", text: "Quand les deux ont juste, le projecteur ne pose plus deux points sur une frise : il fait courir deux couloirs. Chacun avance sur l'axe du temps et s'arrête à l'instant où son joueur a répondu — le premier arrêté est le plus rapide. Le nom voyage au-dessus du point, le temps s'affiche à l'arrivée, et le couloir se colore jusque-là." },
+      { kind: "changement", text: "Les deux coureurs n'ont pas la même allure : l'un part en trombe et s'essouffle, l'autre traîne et revient. À vitesse égale le meneur ne changeait jamais, et on connaissait l'issue au premier cinquième. L'allure est tirée de la question, donc identique sur les deux écrans." },
+      { kind: "ajout", text: "Un carton « Dernière question ! » s'affiche avant de dérouler la dernière, sur un temps où rien d'autre ne bouge." },
+      { kind: "correctif", text: "Deux appuis rapprochés sur l'espace ne font plus sauter une carte du projecteur. La seconde demande partait avant que la première ne soit revenue du serveur, et les deux s'ajoutaient." },
+    ],
+  },
+  {
     version: "0.25.0",
     date: "2026-08-31",
     title: "Un nouveau barème, et un projecteur qui se regarde à deux",

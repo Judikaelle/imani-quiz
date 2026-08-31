@@ -43,6 +43,8 @@ export interface RevealScript {
   steps: RevealStep[];
   /** Index into `steps` after which the title card fires, or null for no card. */
   stingerAfter: number | null;
+  /** La dernière question du duel s'annonce, sur son premier temps. */
+  lastCall?: boolean;
   totalMs: number;
 }
 
@@ -102,8 +104,35 @@ function withTimelineStep(script: RevealScript, bothRight: boolean): RevealScrip
   const avant = script.steps.findIndex((s) => s.add.points);
   if (avant === -1) return script;
   const steps = [...script.steps];
-  steps.splice(avant, 0, { ms: 2600, add: { timeline: true }, sound: { name: "tick" } });
+  // Long, parce que c'est une course : les deux coureurs partent ensemble et
+  // chacun s'arrête à son temps de réponse. Deux secondes et demie ne
+  // laissaient voir qu'un résultat ; il faut le temps de croire à l'autre.
+  steps.splice(avant, 0, { ms: 5400, add: { timeline: true }, sound: { name: "tick" } });
   return { ...script, steps, totalMs: steps.reduce((n, s) => n + s.ms, 0) };
+}
+
+/**
+ * « Dernière question ! », annoncé avant la dernière.
+ *
+ * Un temps muet en tête du scénario, le temps que le carton passe : sans lui
+ * il se poserait par-dessus l'énoncé en train de s'écrire, et on lirait deux
+ * choses à la fois. Le carton n'ajoute rien à l'écran — c'est un silence, et
+ * c'est ce qui lui donne son poids.
+ *
+ * `stingerAfter` désigne un rang dans les temps : le décaler d'un cran est le
+ * prix d'un temps ajouté en tête, et l'oublier ferait tomber le carton du
+ * scénario une case trop tôt.
+ */
+function withLastCallStep(script: RevealScript, last: boolean): RevealScript {
+  if (!last) return script;
+  const steps: RevealStep[] = [{ ms: 2400, add: {} }, ...script.steps];
+  return {
+    ...script,
+    steps,
+    lastCall: true,
+    stingerAfter: script.stingerAfter === null ? null : script.stingerAfter + 1,
+    totalMs: steps.reduce((n, s) => n + s.ms, 0),
+  };
 }
 
 /**
@@ -130,7 +159,10 @@ export function revealScript(f: RevealFacts): RevealScript {
   const pointsSound: DuelSound = onARun ? "sparkle" : "coin";
 
   /** Chaque branche se termine par là ; seule la dernière question y gagne la courbe. */
-  const finish = (script: RevealScript) => withChartStep(withTimelineStep(script, bothRight), f.last);
+  // L'ordre compte : le carton d'annonce s'ajoute en tête, donc en dernier —
+  // les deux autres se placent par rapport à des rangs qu'il décale.
+  const finish = (script: RevealScript) =>
+    withLastCallStep(withChartStep(withTimelineStep(script, bothRight), f.last), f.last);
 
   // --- Le désert : personne n'a trouvé. Quatre temps au lieu de sept.
   // C'est le script qui protège le rythme de tous les autres : un échec
