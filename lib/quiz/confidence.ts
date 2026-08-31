@@ -32,18 +32,3 @@ export const CONFIDENCE_RANK = Object.fromEntries(CONFIDENCE_OPTIONS.map((o, i) 
   Confidence,
   number
 >;
-
-/**
- * What claiming a level is worth on a correct answer, as a multiplier.
- *
- * Backing yourself has to pay, or the claim costs nothing and everyone
- * shrugs. Wrong answers stay at zero whatever was claimed: this rewards
- * committing, it doesn't punish admitting you don't know.
- */
-export const CONFIDENCE_MULTIPLIER: Record<Confidence, number> = {
-  low: 0.7,
-  unsure: 0.85,
-  medium: 1,
-  high: 1.2,
-  certain: 1.45,
-};
