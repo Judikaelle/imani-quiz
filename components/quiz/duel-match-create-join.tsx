@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { createDuelMatchAction, joinDuelMatchAction, joinLatestDuelMatchAction } from "@/app/duel/match/actions";
+import { MatieresPicker } from "@/components/quiz/matieres-picker";
 import { Stepper } from "@/components/quiz/stepper";
 import {
   ALL_THEMES,
@@ -57,13 +58,6 @@ export function DuelMatchCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
   // Un compte de démo joue sur le pool local, qui n'a pas de thèmes : le
   // serveur les force à null, donc autant ne pas proposer le réglage.
   const themesAvailable = themes.length > 0;
-  const themeOptions = [RANDOM_THEME, ALL_THEMES, ...themes.map((t) => t.slug)];
-  const themeLabel = (slug: string) =>
-    slug === RANDOM_THEME
-      ? "🎲 Aléatoire"
-      : slug === ALL_THEMES
-        ? "Toutes les matières"
-        : (themes.find((t) => t.slug === slug)?.name ?? slug);
 
   const create = (againstBot = false) => {
     setError(null);
@@ -127,17 +121,25 @@ export function DuelMatchCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
           {themeMode === "manual" && (
             <div className="mt-2 max-h-56 space-y-1.5 overflow-y-auto pr-1">
               {Array.from({ length: maxRounds }, (_, i) => (
-                <label key={i} className="flex items-center gap-2">
+                <div key={i} className="flex items-center gap-2">
                   <span className="w-20 shrink-0 text-xs text-muted-foreground">Manche {i + 1}</span>
                   <span className="min-w-0 flex-1">
-                    <Stepper
-                      value={roundThemes[i] ?? RANDOM_THEME}
-                      options={themeOptions}
-                      label={themeLabel}
-                      onChange={(v) => setRoundThemes((prev) => ({ ...prev, [i]: v }))}
+                    {/* Le même sélecteur qu'à la création d'un duel : une
+                        manche peut porter plusieurs matières, et « aléatoire »
+                        reste une ligne du menu plutôt qu'un cran de plus dans
+                        un pas-à-pas. ALL_THEMES et « rien de coché » disent la
+                        même chose ici, on les traduit l'un en l'autre. */}
+                    <MatieresPicker
+                      themes={themes}
+                      sentinelles={[{ value: RANDOM_THEME, label: "🎲 Aléatoire" }]}
+                      value={
+                        (roundThemes[i] ?? RANDOM_THEME) === ALL_THEMES ? null : (roundThemes[i] ?? RANDOM_THEME)
+                      }
+                      onChange={(v) => setRoundThemes((prev) => ({ ...prev, [i]: v ?? ALL_THEMES }))}
+                      etiquette={`Manche ${i + 1}`}
                     />
                   </span>
-                </label>
+                </div>
               ))}
             </div>
           )}

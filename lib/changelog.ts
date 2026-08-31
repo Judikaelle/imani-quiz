@@ -86,7 +86,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.25.0",
     date: "2026-08-31",
-    title: "Un nouveau barème, en points entiers",
+    title: "Un nouveau barème, et un projecteur qui se regarde à deux",
     entries: [
       { kind: "correctif", text: "Le projecteur ne vend plus la mèche. Le nom du temps fort — « Le désert », « Pari perdu » — s'affichait dès la première seconde : on savait ce qui allait arriver avant même de voir les réponses. Il n'apparaît qu'une fois la bonne réponse donnée." },
       { kind: "changement", text: "La certitude s'affiche dès qu'on a cliqué sur une proposition, sans attendre que le serveur confirme. Il y avait jusqu'à une seconde de vide, pile au moment où le jeu demande d'aller vite." },
@@ -102,6 +102,14 @@ export const CHANGELOG: Release[] = [
       { kind: "ajout", text: "Le projecteur détaille les points terme à terme : la base, la bonne réponse, ce que l'annonce ajoute ou retire, le point de vitesse, la série, le temps perdu. Un « +11 » sans son détail se croit sans se vérifier." },
       { kind: "ajout", text: "Quand les deux ont juste, le projecteur s'arrête sur la frise des temps : les deux marqueurs courent jusqu'à leur réponse, et l'écart désigne qui prend le point de vitesse. C'est le seul cas où le chrono décide de quelque chose, et il se jouait jusqu'ici hors champ." },
       { kind: "ajout", text: "Le mode debug fabrique une partie entière — réglée à la main ou tirée au sort — et ouvre son projecteur. Regarder un enchaînement complet demandait de jouer cinq questions à chaque essai." },
+      { kind: "changement", text: "Le chrono ne s'arrête plus à la réponse : il court jusqu'à ce que tu engages ta certitude. Passé le temps imparti, l'hésitation se paie — l'écran chiffre ce qu'elle coûte pendant qu'elle court. La barre gèle une fois l'annonce posée." },
+      { kind: "changement", text: "Le projecteur ne bouge plus tant que les deux joueurs ne l'ont pas demandé, pour la question suivante comme pour le récapitulatif. Une seule pression le faisait avancer, et coupait la parole à celui qui lisait encore son décompte. On voit ce que l'autre a demandé, et on le lui accorde d'un bouton." },
+      { kind: "ajout", text: "La barre espace et la croix de la manette font avancer le projecteur, sans avoir à viser un bouton." },
+      { kind: "changement", text: "Le bouton « Passer au récapitulatif » descend en bas à droite, en vrai bouton : c'était un lien souligné qu'on ne trouvait qu'en le cherchant." },
+      { kind: "changement", text: "Les matières se choisissent dans une liste à cocher, et on peut en prendre plusieurs. Le pas-à-pas d'avant demandait une trentaine de clics pour atteindre la dernière, et n'en laissait jouer qu'une. Le nombre de questions de chaque matière est affiché en face." },
+      { kind: "changement", text: "Au projecteur, c'est la carte entière du joueur qui vire au vert ou au rouge, éclaboussée puis recouverte de peinture. La couleur se voit du coin de l'œil, ce qu'une capsule de deux centimètres ne permettait pas." },
+      { kind: "ajout", text: "Un macaron collé de travers annonce la série en cours à côté du joueur. Elle se lisait dans une ligne du décompte, noyée entre cinq autres, alors que c'est elle qu'on suit d'une question à l'autre." },
+      { kind: "changement", text: "Les titres et les boutons arrivent plus doucement. Ils rebondissaient quatre fois : sur un menu entier, il fallait attendre que ça se calme pour lire." },
     ],
   },
   {

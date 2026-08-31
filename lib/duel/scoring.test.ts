@@ -99,6 +99,25 @@ describe("la saignée du temps", () => {
     }
   });
 
+  it("compte depuis l'engagement, pas depuis la réponse", () => {
+    // Le chrono court jusqu'à la certitude : répondre vite puis hésiter
+    // quinze secondes sur son annonce se paie, sans quoi ne rien engager
+    // serait le moyen le plus sûr de ne rien perdre.
+    const tardif = q({ answeredAtMs: 2_000, stakedAtMs: 24_000, limitMs: 15_000 });
+    assert.equal(tardif.retardMs, 9_000);
+    assert.equal(tardif.saignee, 3);
+
+    // Et l'engagement dans les temps ne coûte rien, si tardive que soit la
+    // réponse elle-même.
+    assert.equal(q({ answeredAtMs: 14_000, stakedAtMs: 14_500, limitMs: 15_000 }).saignee, 0);
+  });
+
+  it("retombe sur le temps de réponse quand rien n'a été engagé", () => {
+    // Les réponses d'avant la colonne stakedAtMs : la saignée valait zéro
+    // pour elles, elle doit continuer de valoir zéro.
+    assert.equal(q({ answeredAtMs: 24_000, stakedAtMs: null, limitMs: 15_000 }).saignee, 3);
+  });
+
   it("se mesure au retard sur le chrono, pas au temps total", () => {
     assert.equal(q({ answeredAtMs: 24_000, limitMs: 15_000 }).saignee, 3, "neuf secondes de retard");
     assert.equal(q({ answeredAtMs: 24_000, limitMs: 15_000 }).retardMs, 9_000);

@@ -311,7 +311,11 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
         const current = document.activeElement as HTMLElement | null;
         if (engagedRef.current) disengage();
         else if (current?.dataset.adjustId) engage(current);
-        else current?.click();
+        else if (current && current !== document.body) current.click();
+        // Rien sous le curseur : la croix vaut alors validation de l'écran,
+        // annoncée comme le retour l'est sur B. Le projecteur s'en sert pour
+        // enchaîner ses temps sans qu'on ait à viser un bouton.
+        else window.dispatchEvent(new Event("duel:valider"));
       }
       prevAPressedRef.current = aPressed;
 

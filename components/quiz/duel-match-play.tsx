@@ -9,6 +9,7 @@ import { LoadingScreen } from "@/components/ui/loading-screen";
 import { type DuelSound, useDuelSounds } from "@/components/quiz/duel-sounds";
 import { Stinger } from "@/components/quiz/reveal/stinger";
 import { knownRounds, playoffLabel, scoreOf } from "@/lib/duel/match-format";
+import { libelleDesMatieres } from "@/lib/quiz/matieres";
 import type { DuelMatchState } from "@/lib/duel/match";
 
 /**
@@ -40,7 +41,7 @@ function MatchTracker({
   const decided = knownRounds(state.rounds, round, revealedRounds);
   const { mine: myWins, theirs: theirWins } = scoreOf(decided, me);
   const current = state.rounds.find((r) => r.round === round);
-  const themeLabel = current?.theme ? (themeNames.get(current.theme) ?? current.theme) : "Culture générale";
+  const themeLabel = current?.theme ? libelleDesMatieres(current.theme, (s) => themeNames.get(s)) : "Culture générale";
 
   return (
     <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-wrap items-center justify-center gap-3 px-10 pt-6 text-xs">
@@ -324,7 +325,7 @@ export function DuelMatchPlay({
       <p className="mt-8 text-sm text-muted-foreground">Préparation de la manche suivante…</p>
     );
 
-  const roundThemeLabel = round.theme ? (themeNames.get(round.theme) ?? round.theme) : "Culture générale";
+  const roundThemeLabel = round.theme ? libelleDesMatieres(round.theme, (s) => themeNames.get(s)) : "Culture générale";
 
   return (
     <>
