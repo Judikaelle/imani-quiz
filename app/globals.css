@@ -892,6 +892,22 @@ button:not(:disabled),
   animation: duel-marker 1.8s ease-out infinite;
 }
 
+/* La course des marqueurs sur la frise des temps : ils partent de zéro et
+   glissent jusqu'à leur arrivée, portée par --arrivee. L'élément porte déjà
+   ce `left` en propre, si bien que sans animation il est simplement posé au
+   bon endroit. */
+@keyframes duel-course {
+  from {
+    left: -0.75rem;
+  }
+  to {
+    left: var(--arrivee, 0);
+  }
+}
+.duel-course {
+  animation: duel-course 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 .duel-caret {
   animation: duel-caret 0.9s step-end infinite;
 }
@@ -1055,6 +1071,7 @@ button:not(:disabled),
   .duel-draw,
   .duel-track-fill,
   .duel-marker,
+  .duel-course,
   .duel-caret,
   .duel-crown,
   .candy-rays,

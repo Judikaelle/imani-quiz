@@ -24,6 +24,7 @@ import { type DuelSound, useDuelSounds } from "@/components/quiz/duel-sounds";
 import { TimeAnnouncer } from "@/components/quiz/time-announcer";
 import { AVATAR_KEY } from "@/lib/duel/avatars";
 import { playerName } from "@/lib/duel/display";
+import { caracteresTapes, chiffreDuDecompte, depuisDebutDeLecture, phaseDeQuestion } from "@/lib/duel/lecture";
 import { NAV_BACK } from "@/lib/nav/transition";
 import type { DuelState } from "@/lib/duel/queries";
 import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
@@ -199,7 +200,7 @@ export function DuelPlay({
   // le seul repère commun aux deux joueurs avant que la question n'arrive.
   const countdownLeft =
     playing && state?.questionStartedAtMs && state.currentIndex === 0
-      ? Math.ceil((state.questionStartedAtMs - now) / 1000)
+      ? chiffreDuDecompte(now - state.questionStartedAtMs, true)
       : 0;
   const spokenRef = useRef(0);
   useEffect(() => {
@@ -477,18 +478,23 @@ export function DuelPlay({
     // seconde supérieure, le temps écoulé est brièvement négatif entre deux
     // questions aussi — sans cette garde, un « 1 » clignoterait à chaque
     // passage et verrouillerait les réponses le temps de s'afficher.
-    const countdown = elapsedMs < 0 && state.currentIndex === 0 ? Math.ceil(-elapsedMs / 1000) : 0;
+    const phase = phaseDeQuestion(elapsedMs, state.currentIndex === 0);
+    const countdown = chiffreDuDecompte(elapsedMs, state.currentIndex === 0);
+    // L'énoncé s'écrit pendant la lecture, comme au projecteur, et reste
+    // entier ensuite : le chrono n'a pas à courir sur une phrase incomplète.
+    const enonce = state.question?.question ?? "";
+    const tapes = phase === "reponse" ? enonce.length : caracteresTapes(enonce, depuisDebutDeLecture(elapsedMs));
     const limitMs = state.timerSeconds * 1000;
     const timeUp = elapsedMs >= limitMs;
     // The clock never stops: picking an answer doesn't buy any time, so
     // hesitating between two options is paid for in speed bonus.
     const running = Math.min(1, Math.max(0, 1 - elapsedMs / limitMs));
     // Picking stays open until the rating commits it, or the clock closes it.
-    const locked = state.myStaked || timeUp || countdown > 0;
+    const locked = state.myStaked || timeUp || phase !== "reponse";
     // La barre dit le temps qui reste à qui la voit ; ceci le dit aux autres.
     // Une fois la réponse engagée, plus rien à annoncer : le chrono ne décide
     // plus de rien pour ce joueur.
-    const secondesRestantes = Math.max(0, Math.ceil((limitMs - elapsedMs) / 1000));
+    const secondesRestantes = Math.max(0, Math.ceil((limitMs - Math.max(0, elapsedMs)) / 1000));
 
     body = (
       <div className="mx-auto w-full max-w-5xl px-10 pb-12 pt-[5vh]">
@@ -505,7 +511,7 @@ export function DuelPlay({
             </span>
           </div>
         )}
-        {!state.myStaked && countdown === 0 && <TimeAnnouncer secondsLeft={secondesRestantes} />}
+        {!state.myStaked && phase === "reponse" && <TimeAnnouncer secondsLeft={secondesRestantes} />}
         <div className="mb-4 flex items-center justify-between gap-4 text-sm text-muted-foreground">
           <span>
             Question {state.currentIndex + 1}/{state.totalQuestions}
@@ -555,7 +561,7 @@ export function DuelPlay({
             }}
           />
         </div>
-        {question && (
+        {question && phase !== "decompte" && (
           <div key={question.id} className="duel-rise">
             {/* La question dans sa propre carte, comme au reveal : c'est le
                 sujet de l'écran, et un simple paragraphe la laissait flotter
@@ -569,10 +575,26 @@ export function DuelPlay({
                   className="mb-3 max-h-48 w-auto rounded-xl border-[3px] border-foreground/15 object-contain"
                 />
               )}
-              <p className="text-2xl font-extrabold leading-snug sm:text-3xl">{question.question}</p>
+              {/* Écrit lettre à lettre, comme au projecteur : l'énoncé arrive
+                  avant les propositions, et on a le temps de le lire avant que
+                  le chrono ne parte. */}
+              <p className="text-2xl font-extrabold leading-snug sm:text-3xl">
+                {question.question.slice(0, tapes)}
+                {tapes < question.question.length && (
+                  <span className="duel-caret font-normal text-muted-foreground">▌</span>
+                )}
+              </p>
             </div>
 
-            {state.mode === "libre" ? (
+            {/* Les propositions n'arrivent qu'avec le chrono. Réservées à la
+                phase de réponse et non simplement grisées : les voir pendant
+                la lecture, c'est déjà commencer à choisir, et l'énoncé
+                n'aurait plus l'écran pour lui. */}
+            {phase !== "reponse" ? (
+              <p className="py-6 text-center text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
+                {tapes < enonce.length ? "Lecture de la question…" : "Les réponses arrivent…"}
+              </p>
+            ) : state.mode === "libre" ? (
               <div className="mb-4 flex gap-2">
                 <input
                   value={freeText}

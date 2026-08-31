@@ -35,6 +35,20 @@ test("un duel contre le bot se joue jusqu'au tableau des résultats", async ({ p
   await expect(page.getByText(/bonnes réponses/)).toBeVisible();
 });
 
+test("l'énoncé s'installe avant que les propositions arrivent", async ({ page }) => {
+  await seConnecter(page, "Pierre");
+  await duelContreLeBot(page);
+  await page.getByRole("button", { name: "Je suis en place" }).click();
+
+  // Le temps de lecture : la question est à l'écran, les propositions non.
+  // Les deux s'excluent dans le rendu — voir components/quiz/duel-play.tsx —
+  // donc voir ce libellé prouve à lui seul qu'on n'avait rien à cliquer.
+  await expect(page.getByText(/Lecture de la question|Les réponses arrivent/)).toBeVisible({ timeout: 40_000 });
+
+  // Puis le chrono part, et avec lui les propositions.
+  await expect(page.getByTestId("proposition").first()).toBeVisible({ timeout: 30_000 });
+});
+
 test("le journal des erreurs se rend, vide ou rempli", async ({ page }) => {
   // Volontairement indépendant du duel précédent : un parcours qui dépend de
   // ce qu'un autre a laissé derrière lui échoue pour la mauvaise raison dès

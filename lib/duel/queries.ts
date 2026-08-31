@@ -5,6 +5,7 @@ import { DEMO_USERNAME_PREFIX, isDemoUsername } from "@/lib/auth/demo";
 import { BOT_AVATAR, isAvatarId } from "@/lib/duel/avatars";
 import { getDuelDb } from "@/lib/duel/db";
 import { DUEL_BOT_USERNAME, playBotTurn } from "@/lib/duel/bot";
+import { DUEL_LECTURE_MS } from "@/lib/duel/lecture";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
 import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
 import {
@@ -134,6 +135,76 @@ export async function createDuelSurQuestions(
   return { id: session.id };
 }
 
+/**
+ * Fabrique un duel déjà joué, réponses comprises, et le rend terminé.
+ *
+ * Réservé au mode debug (voir app/debug/actions.ts) : c'est le seul moyen de
+ * regarder un reveal complet — l'enchaînement des cartons, les points qui
+ * s'additionnent, l'écran de fin — sans jouer cinq questions à chaque essai.
+ *
+ * Rien n'est simulé en aval : la partie s'écrit dans les mêmes tables qu'une
+ * vraie, se relit par le même code, et se score par le même barème. Un reveal
+ * ouvert d'ici est donc exactement celui que les joueurs verront.
+ */
+export async function creerDuelTermine(
+  hostUsername: string,
+  reglages: { questionId: string; moi: DebugReponse; lui: DebugReponse }[],
+  timerSeconds = DUEL_TIMER_SECONDS,
+): Promise<{ id: string }> {
+  if (reglages.length === 0) throw new Error("Aucune question à jouer.");
+  const db = getDuelDb();
+  const code = await uniqueCode(db);
+  const questions = await getQuestionsByIds(reglages.map((r) => r.questionId));
+  const session = await db
+    .insert(duelSession)
+    .values({
+      code,
+      hostUsername,
+      questionIds: reglages.map((r) => r.questionId),
+      mode: "qcm",
+      timerSeconds,
+      theme: null,
+      guestUsername: DUEL_BOT_USERNAME,
+      guestReady: true,
+      guestAvatar: BOT_AVATAR,
+      hostReady: true,
+      status: "finished" as const,
+      currentIndex: reglages.length - 1,
+      questionStartedAt: new Date(),
+    })
+    .returning()
+    .get();
+
+  for (const { questionId, moi, lui } of reglages) {
+    const question = questions.get(questionId);
+    for (const [username, r] of [
+      [hostUsername, moi],
+      [DUEL_BOT_USERNAME, lui],
+    ] as const) {
+      // Sans réponse : aucune ligne du tout, comme quand le chrono se ferme
+      // sur un joueur qui n'a rien cliqué. Une ligne « fausse » à la place
+      // ferait mentir la saignée du barème.
+      if (r.ms === null) continue;
+      const faux = (question?.choices ?? []).find((c) => c !== question?.answer) ?? "";
+      await db
+        .insert(duelAnswer)
+        .values({
+          duelSessionId: session.id,
+          username,
+          questionId,
+          correct: r.juste,
+          choice: r.juste ? (question?.answer ?? "") : faux,
+          confidence: r.confiance,
+          answeredAtMs: Math.min(r.ms, timerSeconds * 1000),
+        })
+        .run();
+    }
+  }
+  return { id: session.id };
+}
+
+export type DebugReponse = { juste: boolean; confiance: Confidence; ms: number | null };
+
 export type JoinDuelResult = { id: string } | { error: "not_found" | "full" };
 
 export async function joinDuel(code: string, guestUsername: string): Promise<JoinDuelResult> {
@@ -241,7 +312,12 @@ export async function setDuelReady(duelId: string, username: string) {
     // reach here at once, only the first commits the transition.
     await db
       .update(duelSession)
-      .set({ status: "playing" as const, questionStartedAt: new Date(Date.now() + DUEL_COUNTDOWN_SECONDS * 1000) })
+      .set({
+        status: "playing" as const,
+        // Le décompte, puis le temps de lecture de l'énoncé : le chrono de la
+        // première question ne part qu'au bout des deux.
+        questionStartedAt: new Date(Date.now() + DUEL_COUNTDOWN_SECONDS * 1000 + DUEL_LECTURE_MS),
+      })
       .where(and(eq(duelSession.id, duelId), eq(duelSession.status, "waiting")))
       .run();
   }
@@ -665,7 +741,10 @@ export async function refereeDuel(duelId: string): Promise<void> {
         .set(
           isLast
             ? { status: "finished" as const }
-            : { currentIndex: nextIndex, questionStartedAt: nextWholeSecond() },
+            : // Pas de décompte entre deux questions, mais le même temps de
+              // lecture : l'énoncé s'écrit, puis les propositions arrivent avec
+              // le chrono.
+              { currentIndex: nextIndex, questionStartedAt: nextWholeSecond(Date.now() + DUEL_LECTURE_MS) },
         )
         .where(and(eq(duelSession.id, duelId), eq(duelSession.currentIndex, session.currentIndex)))
         .run();
