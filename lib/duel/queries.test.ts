@@ -6,7 +6,9 @@ import { duelAnswer, duelSession } from "@/lib/db/schema";
 import { seedThemes, useTestDb } from "@/lib/test-support/db";
 import { listDuelHistory } from "./history";
 import { createDuelMatch } from "./match";
+import { DUEL_LECTURE_MS } from "./lecture";
 import {
+  DUEL_COUNTDOWN_SECONDS,
   abandonDuel,
   advanceDuelReveal,
   createDuel,
@@ -201,6 +203,23 @@ describe("le départ d'une question survit au stockage", () => {
     const depart = suivante.questionStartedAt!.getTime();
     assert.equal(depart % 1000, 0, "une seconde entière, seule forme qui survive au stockage");
     assert.ok(depart >= avant, `départ antidaté de ${avant - depart} ms`);
+    // Le temps de lecture : l'énoncé s'écrit avant que les propositions et le
+    // chrono n'arrivent. Sans cette avance, le chrono partirait sur une
+    // question qu'on n'a pas encore lue — c'était le cas avant le 31 août.
+    assert.ok(
+      depart >= avant + DUEL_LECTURE_MS,
+      `pas de temps de lecture : ${depart - avant} ms d'avance au lieu de ${DUEL_LECTURE_MS}`,
+    );
+  });
+
+  it("laisse le décompte ET le temps de lecture avant la première question", async () => {
+    const avant = Date.now();
+    const { session } = await playingDuel();
+    const depart = session.questionStartedAt!.getTime();
+    // Une seconde de marge : la colonne est stockée à la seconde (voir
+    // lib/db/schema.ts), et l'arrondi rabote toujours du même côté.
+    const attendue = DUEL_COUNTDOWN_SECONDS * 1000 + DUEL_LECTURE_MS - 1000;
+    assert.ok(depart >= avant + attendue, `avance de ${depart - avant} ms, attendue au moins ${attendue}`);
   });
 });
 

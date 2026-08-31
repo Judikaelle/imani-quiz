@@ -11,6 +11,7 @@ import { Stinger } from "@/components/quiz/reveal/stinger";
 import { TimeDuel } from "@/components/quiz/reveal/time-duel";
 import { useSharedClock } from "@/components/quiz/reveal/use-shared-clock";
 import { playerName } from "@/lib/duel/display";
+import { caracteresTapes } from "@/lib/duel/lecture";
 import type { DuelResultRow, DuelState } from "@/lib/duel/queries";
 import { revealScript, shownAt, stepAt, stepBoundaries } from "@/lib/duel/reveal-script";
 import { CONFIDENCE_RANK } from "@/lib/quiz/confidence";
@@ -34,7 +35,6 @@ import { CONFIDENCE_RANK } from "@/lib/quiz/confidence";
  */
 const TYPING_START_MS = 600;
 const TYPING_WINDOW_MS = 6000;
-const TYPING_MAX_MS_PER_CHAR = 110;
 const STINGER_MS = 5000;
 
 export function DuelReveal({
@@ -133,8 +133,9 @@ export function DuelReveal({
 
   // Typed out from the shared clock, so both screens are on the same character.
   const text = row.question.question;
-  const perChar = Math.min(TYPING_MAX_MS_PER_CHAR, TYPING_WINDOW_MS / Math.max(1, text.length));
-  const typed = Math.max(0, Math.min(text.length, Math.floor((elapsedMs - TYPING_START_MS) / perChar)));
+  // Même frappe que pendant la partie (lib/duel/lecture.ts), sur une fenêtre
+  // plus large : le projecteur a le temps, la question en jeu ne l'a pas.
+  const typed = caracteresTapes(text, elapsedMs, TYPING_WINDOW_MS, TYPING_START_MS);
 
   const headlineCard = titleFor(
     script.id,
@@ -322,6 +323,9 @@ export function DuelReveal({
             limitMs={myBreakdown?.limitMs ?? theirBreakdown?.limitMs ?? Math.max(myMs, theirMs)}
             me={me}
             them={them}
+            // Le point de vitesse est repris du décompte plutôt que recalculé :
+            // la frise ne peut pas désigner quelqu'un que le barème n'a pas payé.
+            vainqueur={myBreakdown?.speedBonus ? me : theirBreakdown?.speedBonus ? them : null}
           />
         )}
 
