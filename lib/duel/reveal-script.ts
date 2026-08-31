@@ -86,6 +86,27 @@ function withChartStep(script: RevealScript, last: boolean): RevealScript {
 }
 
 /**
+ * La frise des temps, dès que les deux ont juste.
+ *
+ * C'est le seul cas où le chrono décide quelque chose : le point de vitesse
+ * ne tombe que là. Deux scénarios la posaient déjà — aucun ne cède, le duel
+ * serré — mais les autres laissaient ce point apparaître dans le décompte
+ * sans qu'on ait vu d'où il venait. Elle est donc ajoutée ici plutôt que dans
+ * chaque branche : les branches s'arrêtent dès qu'elles reconnaissent leur
+ * cas, et n'ont pas à se souvenir d'une règle qui vaut pour toutes.
+ *
+ * Elle se glisse juste avant le décompte des points, qu'elle explique.
+ */
+function withTimelineStep(script: RevealScript, bothRight: boolean): RevealScript {
+  if (!bothRight || script.steps.some((s) => s.add.timeline)) return script;
+  const avant = script.steps.findIndex((s) => s.add.points);
+  if (avant === -1) return script;
+  const steps = [...script.steps];
+  steps.splice(avant, 0, { ms: 2600, add: { timeline: true }, sound: { name: "tick" } });
+  return { ...script, steps, totalMs: steps.reduce((n, s) => n + s.ms, 0) };
+}
+
+/**
  * Chooses how this question gets told.
  *
  * The seven beats used to run in the same order at the same pace whatever had
@@ -109,7 +130,7 @@ export function revealScript(f: RevealFacts): RevealScript {
   const pointsSound: DuelSound = onARun ? "sparkle" : "coin";
 
   /** Chaque branche se termine par là ; seule la dernière question y gagne la courbe. */
-  const finish = (script: RevealScript) => withChartStep(script, f.last);
+  const finish = (script: RevealScript) => withChartStep(withTimelineStep(script, bothRight), f.last);
 
   // --- Le désert : personne n'a trouvé. Quatre temps au lieu de sept.
   // C'est le script qui protège le rythme de tous les autres : un échec

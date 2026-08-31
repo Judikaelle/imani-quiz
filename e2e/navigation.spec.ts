@@ -107,3 +107,20 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
   // en série vaut forcément plus que zéro.
   await expect(page.getByText("points pour cette réponse")).toBeVisible();
 });
+
+test("le debug fabrique une partie et ouvre son vrai reveal", async ({ page }) => {
+  // La promesse du panneau est qu'on tombe sur le *vrai* écran, pas sur une
+  // maquette. Ce parcours la vérifie en suivant la redirection : une partie
+  // écrite dans les mêmes tables qu'une vraie doit s'ouvrir sur /duel/…, et
+  // son projecteur doit se lancer comme celui d'une partie jouée.
+  await seConnecter(page, "Pierre", "pierre");
+  await page.goto("/debug?onglet=projecteur");
+  await expect(page.getByRole("heading", { name: "Une partie entière" })).toBeVisible();
+
+  await page.getByRole("button", { name: "🎲 Randomiser" }).click();
+  await page.getByRole("button", { name: "Ouvrir le reveal" }).click();
+
+  await page.waitForURL(/\/duel\/[0-9a-f-]+$/, { timeout: 60_000 });
+  await page.getByRole("button", { name: "Lancer le reveal" }).click();
+  await expect(page.getByText("La bonne réponse")).toBeVisible({ timeout: 40_000 });
+});

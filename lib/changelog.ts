@@ -98,6 +98,10 @@ export const CHANGELOG: Release[] = [
       { kind: "changement", text: "La série donne +1 à la deuxième bonne réponse d'affilée, puis +2, +3, +4 — et s'arrête là. Une seule erreur la brise désormais, sans deuxième chance." },
       { kind: "ajout", text: "Le chrono ne ferme plus la question : il commence à manger le score. Passé le temps imparti, un point toutes les trois secondes, puis deux, puis trois — la question reste jouable, mais chaque hésitation coûte plus cher que la précédente. Elle se ferme quand il ne reste plus rien à perdre." },
       { kind: "changement", text: "Une question laissée sans réponse vaut toujours sa base de 5, mais vide le score accumulé et brise la série." },
+      { kind: "changement", text: "L'énoncé s'écrit d'abord, seul à l'écran, comme au projecteur. Les propositions n'arrivent qu'ensuite — et le chrono ne part qu'avec elles. Lire la question coûtait jusqu'ici du temps de réponse, si bien que le plus rapide était souvent celui qui lisait en diagonale plutôt que celui qui savait." },
+      { kind: "ajout", text: "Le projecteur détaille les points terme à terme : la base, la bonne réponse, ce que l'annonce ajoute ou retire, le point de vitesse, la série, le temps perdu. Un « +11 » sans son détail se croit sans se vérifier." },
+      { kind: "ajout", text: "Quand les deux ont juste, le projecteur s'arrête sur la frise des temps : les deux marqueurs courent jusqu'à leur réponse, et l'écart désigne qui prend le point de vitesse. C'est le seul cas où le chrono décide de quelque chose, et il se jouait jusqu'ici hors champ." },
+      { kind: "ajout", text: "Le mode debug fabrique une partie entière — réglée à la main ou tirée au sort — et ouvre son projecteur. Regarder un enchaînement complet demandait de jouer cinq questions à chaque essai." },
     ],
   },
   {

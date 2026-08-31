@@ -1,5 +1,6 @@
 "use client";
 
+import { PointsBreakdown } from "@/components/quiz/reveal/points-breakdown";
 import { avatarEmoji, avatarLabel } from "@/lib/duel/avatars";
 import type { DuelPointsBreakdown } from "@/lib/duel/scoring";
 import { CONFIDENCE_BY_VALUE, type Confidence } from "@/lib/quiz/confidence";
@@ -94,11 +95,18 @@ export function PlayerColumn({
         )}
       </div>
 
-      <div className="mt-auto flex items-baseline justify-between text-xs text-muted-foreground">
-        <span>{showChoice && answeredMs !== null ? `Répondu en ${(answeredMs / 1000).toFixed(1)} s` : ""}</span>
-        <span className="text-base font-black tabular-nums" style={{ color: showPoints && breakdown ? tone : "var(--muted-foreground)" }}>
-          {showPoints ? `+${breakdown?.points ?? 0}` : ""}
-        </span>
+      {/* Le détail plutôt qu'un total : le barème additionne cinq termes et
+          en retranche un sixième, et « +11 » sans le détail se croit sans se
+          vérifier. La place est réservée d'avance pour que son arrivée ne
+          décale pas les colonnes. */}
+      <div className="mt-auto min-h-20">
+        {showPoints && breakdown ? (
+          <PointsBreakdown detail={breakdown} tone={tone} />
+        ) : (
+          <p className="text-xs text-muted-foreground">
+            {showChoice && answeredMs !== null ? `Répondu en ${(answeredMs / 1000).toFixed(1)} s` : ""}
+          </p>
+        )}
       </div>
     </div>
   );
