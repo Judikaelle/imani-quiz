@@ -93,6 +93,39 @@ test("l'espace fait avancer le projecteur, sans viser de bouton", async ({ page 
   });
 });
 
+test("la dernière question s'annonce avant de se dérouler", async ({ page }) => {
+  // Par le mode debug plutôt qu'en jouant : la partie fabriquée fait trois
+  // questions, et c'est le moyen le plus court d'arriver à la dernière — ce
+  // qui est tout l'objet de ce parcours.
+  await seConnecter(page, "Pierre", "pierre");
+  await page.goto("/debug?onglet=projecteur");
+  await page.getByRole("button", { name: "Ouvrir le reveal" }).click();
+  await page.waitForURL(/\/duel\/[0-9a-f-]+$/, { timeout: 60_000 });
+  await page.getByRole("button", { name: "Lancer le reveal" }).click();
+  await expect(page.getByRole("button", { name: "Tout afficher" })).toBeVisible({ timeout: 30_000 });
+
+  // Le carton ne se montre pas avant l'heure.
+  await expect(page.getByText("Dernière question !")).toHaveCount(0);
+
+  // Deux cartes à passer : espace déroule, espace enchaîne. Les deux appuis
+  // se suivent sans temps mort — c'est le geste d'un joueur pressé, et il
+  // faisait sauter une carte entière quand le second vote partait avant que
+  // le premier soit revenu du serveur.
+  const suivante = page.getByRole("button", { name: /Question suivante|Voir le résultat/ });
+  for (let i = 0; i < 2; i++) {
+    await expect(page.getByRole("button", { name: "Tout afficher" })).toBeVisible({ timeout: 20_000 });
+    await page.keyboard.press("Space");
+    await expect(suivante).toBeVisible({ timeout: 20_000 });
+    await page.keyboard.press("Space");
+    await page.keyboard.press("Space");
+    await expect(suivante).toHaveCount(0, { timeout: 20_000 });
+  }
+
+  // .first() : le carton est rendu trois fois — une pour la place qu'il
+  // occupe, deux moitiés découpées qui se séparent quand on le décolle.
+  await expect(page.getByText("Dernière question !").first()).toBeVisible({ timeout: 20_000 });
+});
+
 test("le journal des erreurs se rend, vide ou rempli", async ({ page }) => {
   // Volontairement indépendant du duel précédent : un parcours qui dépend de
   // ce qu'un autre a laissé derrière lui échoue pour la mauvaise raison dès

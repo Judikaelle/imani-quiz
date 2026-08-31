@@ -33,6 +33,9 @@ import { CONFIDENCE_RANK } from "@/lib/quiz/confidence";
  * this file is only the orchestration: which chapter is in the spotlight,
  * the question's typing effect, and wiring the shared clock to the script.
  */
+/** Le carton qui annonce la dernière question. Son titre sert aussi de clé de décollement. */
+const DERNIERE_QUESTION = "Dernière question !";
+
 const TYPING_START_MS = 600;
 const TYPING_WINDOW_MS = 6000;
 const STINGER_MS = 5000;
@@ -67,6 +70,24 @@ export function DuelReveal({
   // court : on retient son titre plutôt qu'un simple booléen, sinon le second
   // carton d'une même question naîtrait déjà décollé.
   const [tornCard, setTornCard] = useState<string | null>(null);
+
+  /**
+   * Ce qu'on vient de demander, avant que le serveur ne le confirme.
+   *
+   * Le vote met un aller-retour à revenir dans l'état, et pendant ce temps
+   * l'écran croyait n'avoir rien demandé : deux appuis rapprochés sur l'espace
+   * envoyaient deux fois « la suite », et la seconde demande, arrivée après la
+   * résolution de la première, faisait sauter une carte entière. On retient
+   * donc la demande sur place, attachée au rang de la carte pour qu'elle
+   * s'oublie d'elle-même à la suivante.
+   */
+  const [demande, setDemande] = useState<{ index: number; vote: RevealVote } | null>(null);
+  const monVote = state.myRevealVote ?? (demande?.index === state.revealIndex ? demande.vote : null);
+  const demander = (vote: RevealVote) => {
+    if (monVote) return;
+    setDemande({ index: state.revealIndex, vote });
+    onVote(vote);
+  };
 
   useEffect(() => {
     if (results.length === 0 || state.revealIndex >= results.length) onDone();
@@ -151,7 +172,12 @@ export function DuelReveal({
     theirStake ? CONFIDENCE_RANK[theirStake] : -1,
     row.question.id,
   );
+  // Le carton d'annonce occupe le temps muet que le scénario lui réserve en
+  // tête (withLastCallStep). On le décolle comme les autres, et il ne revient
+  // pas : `tornCard` retient son titre.
+  const lastCallOpen = !!script.lastCall && elapsedMs < bounds[1] && tornCard !== DERNIERE_QUESTION;
   const stingerOpen =
+    !lastCallOpen &&
     script.stingerAfter !== null &&
     headlineCard !== null &&
     elapsedMs >= bounds[script.stingerAfter + 1] &&
@@ -175,6 +201,18 @@ export function DuelReveal({
           à part — sous Firefox, un voile gris d'environ 11 % apparaît sur elle
           seule, avec une arête nette à la limite de la colonne. */}
       <div className="mx-auto flex h-dvh w-full max-w-5xl flex-col overflow-hidden px-10 py-4">
+      {lastCallOpen && (
+        <Stinger
+          key={DERNIERE_QUESTION}
+          title={DERNIERE_QUESTION}
+          subtitle="Tout se joue ici."
+          tone="var(--candy-gold)"
+          joker={false}
+          playFx={playFx}
+          onTear={() => setTornCard(DERNIERE_QUESTION)}
+        />
+      )}
+
       {stingerOpen && headlineCard && (
         <Stinger
           key={headlineCard.title}
@@ -210,13 +248,13 @@ export function DuelReveal({
         ) : (
           <button
             type="button"
-            onClick={() => onVote("suite")}
-            disabled={state.myRevealVote === "suite"}
+            onClick={() => demander("suite")}
+            disabled={monVote !== null}
             data-gamepad-default=""
             className="duel-pop candy-btn px-5 py-2 text-sm text-white disabled:opacity-60"
             style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
           >
-            {state.myRevealVote === "suite" ? "En attente…" : last ? "Voir le résultat" : "Question suivante ›"}
+            {monVote === "suite" ? "En attente…" : last ? "Voir le résultat" : "Question suivante ›"}
           </button>
         )}
         <div className="flex items-center gap-1.5">
@@ -327,6 +365,7 @@ export function DuelReveal({
             // Le point de vitesse est repris du décompte plutôt que recalculé :
             // la frise ne peut pas désigner quelqu'un que le barème n'a pas payé.
             vainqueur={myBreakdown?.speedBonus ? me : theirBreakdown?.speedBonus ? them : null}
+            graine={row.question.id}
           />
         )}
 
@@ -350,11 +389,11 @@ export function DuelReveal({
         <div className="mt-2 flex justify-end">
           <button
             type="button"
-            onClick={() => onVote("recap")}
-            disabled={state.myRevealVote === "recap"}
+            onClick={() => demander("recap")}
+            disabled={monVote !== null}
             className="candy-btn bg-card px-4 py-2 text-xs disabled:opacity-60"
           >
-            {state.myRevealVote === "recap" ? "En attente…" : "Passer au récapitulatif ›"}
+            {monVote === "recap" ? "En attente…" : "Passer au récapitulatif ›"}
           </button>
         </div>
       </div>
@@ -365,12 +404,12 @@ export function DuelReveal({
       <RaccourciValider
         onValider={() => {
           if (!done) onSkipBeats(script.totalMs);
-          else if (state.myRevealVote !== "suite") onVote("suite");
+          else demander("suite");
         }}
       />
 
       <AttenteDuel
-        moi={state.myRevealVote}
+        moi={monVote}
         eux={state.opponentRevealVote}
         them={them}
         last={last}
