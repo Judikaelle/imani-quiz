@@ -131,6 +131,29 @@ test("la dernière question s'annonce avant de se dérouler", async ({ page }) =
   await expect(page.getByText("Dernière question !").first()).toBeVisible({ timeout: 20_000 });
 });
 
+test("au projecteur, l'explication tient dans sa carte et laisse sa source dehors", async ({ page }) => {
+  await seConnecter(page, "Pierre", "pierre");
+  await page.goto("/debug?onglet=projecteur");
+  await page.getByRole("button", { name: "Ouvrir le reveal" }).click();
+  await page.waitForURL(/\/duel\/[0-9a-f-]+$/, { timeout: 60_000 });
+  await page.getByRole("button", { name: "Lancer le reveal" }).click();
+
+  // Un temps pour la question, un pour les réponses et le verdict.
+  await expect(page.locator("[data-reveal]")).toBeVisible({ timeout: 30_000 });
+  await page.keyboard.press("Space");
+
+  const carte = page.locator(".candy-card").filter({ hasText: "LA BONNE RÉPONSE" }).first();
+  await expect(carte.getByText(/Une explication de contrôle/)).toBeVisible({ timeout: 20_000 });
+
+  // La source et son adresse restent sur l'écran « Mes erreurs », pas ici.
+  await expect(carte.getByText(/Source|wikipedia\.org/)).toHaveCount(0);
+
+  // Et rien ne sort du cadre : une adresse n'a aucune coupure où revenir à la
+  // ligne, elle poussait la colonne hors de sa largeur.
+  const debordement = await carte.evaluate((el) => el.scrollWidth - el.clientWidth);
+  expect(debordement).toBe(0);
+});
+
 test("le journal des erreurs se rend, vide ou rempli", async ({ page }) => {
   // Volontairement indépendant du duel précédent : un parcours qui dépend de
   // ce qu'un autre a laissé derrière lui échoue pour la mauvaise raison dès
