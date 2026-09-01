@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { logout } from "@/app/login/actions";
+import { ChoixDuRythme } from "@/components/quiz/choix-du-rythme";
 import { GamepadDiagnostic } from "@/components/quiz/gamepad-diagnostic";
 import { registerAdjustable } from "@/lib/gamepad/adjustable-registry";
 import { AVATARS, avatarEmoji } from "@/lib/duel/avatars";
@@ -11,9 +12,6 @@ import {
   readFxEnabled,
   readFxVolume,
   readHideCode,
-  readTempo,
-  TEMPOS,
-  writeTempo,
   readMusicVolume,
   writeFxEnabled,
   writeAvatar,
@@ -124,7 +122,6 @@ export function OptionsPanel({ playerName, isDemo }: { playerName: string; isDem
   const [fxEnabled, setFxEnabled] = useState(readFxEnabled);
   const [fxVolume, setFxVolume] = useState(readFxVolume);
   const [hideCode, setHideCode] = useState(readHideCode);
-  const [tempo, setTempo] = useState(readTempo);
   const [avatar, setAvatar] = useState(readAvatar);
 
   const changeMusic = (v: number) => { setMusicVolume(v); writeMusicVolume(v); };
@@ -154,37 +151,7 @@ export function OptionsPanel({ playerName, isDemo }: { playerName: string; isDem
           hint="Pour diffuser sa partie : le code reste copiable, mais n'est plus lisible à l'écran."
         />
 
-        {/* Le rythme du projecteur. Réglage d'appareil, comme le son : les deux
-            écrans partagent le départ de chaque carte, pas la vitesse à
-            laquelle ils la déroulent. */}
-        <div className="candy-card p-6">
-          <p className="text-lg font-black">Rythme du reveal</p>
-          <p className="mb-4 mt-1 text-xs text-muted-foreground">
-            À quelle vitesse le projecteur déroule ses temps. La dixième question n&apos;a plus besoin du même
-            suspense que la première.
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {TEMPOS.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => {
-                  setTempo(t.id);
-                  writeTempo(t.id);
-                }}
-                aria-pressed={tempo === t.id}
-                className="candy-btn px-5 py-2.5 text-sm"
-                style={
-                  tempo === t.id
-                    ? { background: "var(--candy-gold)", borderColor: "var(--candy-p1-deep)", color: "var(--candy-ink)" }
-                    : { background: "var(--card)", borderColor: "var(--border)" }
-                }
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
-        </div>
+        <ChoixDuRythme />
 
         <div className="candy-card p-6">
           <p className="mb-5 text-lg font-black">Son</p>

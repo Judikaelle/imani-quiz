@@ -14,6 +14,7 @@ import { Stinger } from "@/components/quiz/reveal/stinger";
 import { TimeDuel } from "@/components/quiz/reveal/time-duel";
 import { useSharedClock } from "@/components/quiz/reveal/use-shared-clock";
 import { playerName } from "@/lib/duel/display";
+import { explicationCourte } from "@/lib/quiz/explication";
 import { facteurDeTempo, readTempo } from "@/lib/settings";
 import { serieALaQuestion } from "@/lib/duel/serie";
 import { caracteresTapes } from "@/lib/duel/lecture";
@@ -371,16 +372,24 @@ export function DuelReveal({
             showTime={shown.points}
           />
 
-          <div className="candy-card flex flex-col items-center justify-center gap-3 px-5 py-4 text-center">
+          <div className="candy-card flex min-w-0 flex-col items-center justify-center gap-3 overflow-hidden px-5 py-4 text-center">
             <p className="text-[0.65rem] font-black uppercase tracking-[0.25em] text-muted-foreground">La bonne réponse</p>
             {shown.answer ? (
               <>
-                <p className="duel-sweep candy-title text-3xl" style={{ color: "var(--candy-win)" }}>
+                <p className="duel-sweep candy-title max-w-full break-words text-3xl" style={{ color: "var(--candy-win)" }}>
                   {row.question.answer}
                 </p>
-                {row.question.explanation && (
-                  <p className="duel-rise line-clamp-4 text-xs leading-relaxed text-muted-foreground">
-                    {row.question.explanation}
+                {/* La description seule, sans sa source : le projecteur n'est
+                    pas l'écran où l'on vérifie — c'est « Mes erreurs » qui
+                    garde le texte entier et son lien.
+
+                    `max-w-full` en plus : dans une colonne flex centrée, un
+                    enfant prend sa largeur de contenu, et une adresse sans
+                    coupure la poussait hors du cadre. C'est cette contrainte
+                    qui contient, `break-words` seul n'y suffisait pas. */}
+                {explicationCourte(row.question.explanation) && (
+                  <p className="duel-rise line-clamp-4 max-w-full break-words text-xs leading-relaxed text-muted-foreground">
+                    {explicationCourte(row.question.explanation)}
                   </p>
                 )}
               </>
