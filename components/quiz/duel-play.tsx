@@ -4,7 +4,9 @@ import Link from "next/link";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { submitSession } from "@/app/actions";
 import { amplitudeFor, useMasterVolume, useMusicVolume } from "@/lib/audio";
+import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
 import { setPartieEnCours, statutEnJeu } from "@/lib/nav/partie";
+import { useSondage } from "@/lib/reseau/sondage";
 import { readFxEnabled, readFxVolume } from "@/lib/settings";
 import {
   abandonDuelAction,
@@ -128,25 +130,20 @@ export function DuelPlay({
   // Le menu a sa propre musique ; les deux ne doivent jamais se chevaucher.
   const inMenu = state?.status === "waiting";
 
+  // Une relance à la demande, après une action : le sondage a son propre
+  // rythme, mais on n'attend pas la seconde suivante pour voir son geste
+  // pris en compte.
   const poll = useCallback(async () => {
-    const res = await fetch(`/api/duel/${duelId}`);
-    if (res.ok) setState(await res.json());
+    try {
+      const res = await fetch(`/api/duel/${duelId}`);
+      if (res.ok) setState(await res.json());
+    } catch {
+      // Le sondage régulier s'occupe de la coupure et le dit à l'écran ;
+      // ici, il n'y a rien à faire de plus que de ne pas casser.
+    }
   }, [duelId]);
 
-  useEffect(() => {
-    // Initial fetch inlined (not a bare `poll()` call) so the effect body
-    // itself never synchronously touches setState — same shape as
-    // components/graph/note-panel.tsx's mount-fetch.
-    fetch(`/api/duel/${duelId}`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => data && setState(data));
-  }, [duelId]);
-
-  useEffect(() => {
-    if (idle) return;
-    const id = setInterval(poll, 1000);
-    return () => clearInterval(id);
-  }, [poll, idle]);
+  const { horsLigne } = useSondage<DuelState>(`/api/duel/${duelId}`, setState, !idle);
 
   // Local tick for a smooth countdown between polls — the timer's source of
   // truth stays questionStartedAtMs from the server either way.
@@ -810,6 +807,7 @@ export function DuelPlay({
           onEnded={handleTrackEnded}
         />
       )}
+      <BandeauHorsLigne visible={horsLigne} />
       {body}
     </div>
   );
