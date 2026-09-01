@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { abandonDuelMatchAction } from "@/app/duel/match/actions";
+import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
 import { setPartieEnCours, statutEnJeu } from "@/lib/nav/partie";
+import { useSondage } from "@/lib/reseau/sondage";
 import { DuelPlay } from "@/components/quiz/duel-play";
 import { DuelMatchSummary } from "@/components/quiz/duel-match-summary";
 import { LoadingScreen } from "@/components/ui/loading-screen";
@@ -222,29 +224,15 @@ export function DuelMatchPlay({
     }
   }, []);
 
-  const poll = useCallback(async () => {
-    const res = await fetch(`/api/duel/match/${matchId}`);
-    if (res.ok) applyState(await res.json());
-  }, [matchId, applyState]);
-
-  useEffect(() => {
-    // Inlined (not a bare `poll()` call) so the effect body itself never
-    // synchronously touches setState — same shape as duel-play.tsx's own
-    // mount-fetch.
-    fetch(`/api/duel/match/${matchId}`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => data && applyState(data));
-  }, [matchId, applyState]);
-
-  // Keeps running independently of the active round's own DuelPlay poll
-  // (which stops once that round is idle) — this is what lets the referee
-  // in getDuelMatchState create the next round while a player is still
-  // reviewing the current one's reveal.
-  useEffect(() => {
-    if (state?.status === "finished" || state?.status === "abandoned") return;
-    const id = setInterval(poll, 1000);
-    return () => clearInterval(id);
-  }, [poll, state?.status]);
+  // Tourne indépendamment du sondage de la manche en cours (qui s'arrête dès
+  // qu'elle est réglée) : c'est lui qui laisse l'arbitre créer la manche
+  // suivante pendant qu'un joueur regarde encore le projecteur de la
+  // précédente.
+  const { horsLigne } = useSondage<DuelMatchState>(
+    `/api/duel/match/${matchId}`,
+    applyState,
+    state?.status !== "finished" && state?.status !== "abandoned",
+  );
 
   // Le match possède la réponse pour toutes ses manches : l'une peut être
   // terminée alors qu'il en reste à jouer.
@@ -329,6 +317,10 @@ export function DuelMatchPlay({
 
   return (
     <>
+      {/* Le match sonde pour son compte : c'est lui qui prévient quand la
+          connexion lâche entre deux manches, là où la salle de duel s'est
+          arrêtée de sonder. */}
+      <BandeauHorsLigne visible={horsLigne} />
       <MatchTracker
         state={state}
         isHost={isHost}
