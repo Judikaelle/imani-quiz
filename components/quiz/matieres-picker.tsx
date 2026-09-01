@@ -47,6 +47,7 @@ export function MatieresPicker({
 }) {
   const [ouvert, setOuvert] = useState(false);
   const boite = useRef<HTMLDivElement>(null);
+  const declencheur = useRef<HTMLButtonElement>(null);
   const id = useId();
   const sentinelle = sentinelles.find((s) => s.value === value) ?? null;
   const choisies = sentinelle ? [] : slugsDeMatieres(value);
@@ -61,13 +62,23 @@ export function MatieresPicker({
       if (!boite.current?.contains(e.target as Node)) setOuvert(false);
     };
     const echap = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOuvert(false);
+      if (e.key !== "Escape") return;
+      // À la capture, et on arrête là : le menu de pause écoute Échap sur la
+      // fenêtre, et sans cela une seule pression refermait ce menu *et*
+      // ouvrait la pause par-dessus. Échap referme ce qui est au-dessus, un
+      // seul cran à la fois.
+      e.stopPropagation();
+      setOuvert(false);
+      // Le focus revient sur le bouton qui a ouvert le menu : le laisser où il
+      // était renvoyait le curseur au début du document, et il fallait
+      // retraverser l'écran pour revenir ici.
+      declencheur.current?.focus();
     };
     document.addEventListener("pointerdown", dehors);
-    document.addEventListener("keydown", echap);
+    document.addEventListener("keydown", echap, true);
     return () => {
       document.removeEventListener("pointerdown", dehors);
-      document.removeEventListener("keydown", echap);
+      document.removeEventListener("keydown", echap, true);
     };
   }, [ouvert]);
 
@@ -81,6 +92,7 @@ export function MatieresPicker({
   return (
     <div ref={boite} className="relative">
       <button
+        ref={declencheur}
         type="button"
         disabled={disabled}
         onClick={() => setOuvert((o) => !o)}
