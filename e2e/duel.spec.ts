@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, test } from "@playwright/test";
 import { deroulerLaCarte, duelContreLeBot, jouerJusquAuProjecteur, repondre, seConnecter } from "./parcours";
 
 /**
@@ -152,6 +152,54 @@ test("au projecteur, l'explication tient dans sa carte et laisse sa source dehor
   // ligne, elle poussait la colonne hors de sa largeur.
   const debordement = await carte.evaluate((el) => el.scrollWidth - el.clientWidth);
   expect(debordement).toBe(0);
+});
+
+test("une question interminable ne pousse rien hors de l'écran", async ({ page }) => {
+  // Le corpus en contient : des énoncés de deux lignes et des réponses de deux
+  // cents caractères. Écrits au corps des réponses d'un mot, ils remplissaient
+  // leur carte et poussaient le reste de l'écran sous la ligne de flottaison —
+  // le décompte, notamment, qu'on ne voyait plus.
+  //
+  // C'est cela qu'on mesure, et non un débordement de défilement : la scène du
+  // projecteur est en `overflow: hidden`, elle ne déborde jamais, elle escamote.
+  await seConnecter(page, "Pierre", "pierre");
+  await page.goto("/debug?onglet=questions");
+  // La recherche vit dans l'adresse : la remplir ne suffit pas, il faut la
+  // soumettre. Sans ça le parcours ouvrait la première question venue — et
+  // ne prouvait rien.
+  await page.getByPlaceholder(/Chercher dans l'énoncé/).fill("homéotherme");
+  await page.getByPlaceholder(/Chercher dans l'énoncé/).press("Enter");
+  await page.waitForURL(/q=hom/, { timeout: 20_000 });
+  const fiche = page.locator("details").first();
+  await expect(fiche).toContainText("homéotherme", { timeout: 20_000 });
+  await fiche.click();
+  await fiche.getByRole("button", { name: "Jouer cette question" }).click();
+  await page.waitForURL(/\/duel\/[0-9a-f-]+/, { timeout: 60_000 });
+  await page.getByRole("button", { name: "Je suis en place" }).click();
+
+  /** Le bas de l'élément, rapporté au bas de la fenêtre. Négatif = hors champ. */
+  const marge = async (cible: Locator) => {
+    const boite = await cible.boundingBox();
+    if (!boite) throw new Error("élément absent");
+    return (await page.evaluate(() => window.innerHeight)) - (boite.y + boite.height);
+  };
+
+  // En partie : les quatre propositions tiennent sous l'énoncé, sans qu'on ait
+  // à faire défiler pour trouver la dernière.
+  const propositions = page.getByTestId("proposition");
+  await expect(propositions.first()).toBeEnabled({ timeout: 40_000 });
+  expect(await marge(propositions.last())).toBeGreaterThan(0);
+
+  await propositions.first().click();
+  await page.getByTestId("certitude").first().click();
+
+  // Au projecteur, jusqu'au décompte : il doit rester visible.
+  await page.getByRole("button", { name: "Lancer le reveal" }).click({ timeout: 45_000 });
+  await expect(page.locator("[data-reveal]")).toBeVisible({ timeout: 30_000 });
+  await deroulerLaCarte(page);
+  const decompte = page.locator(".candy-card").filter({ hasText: "LE DÉCOMPTE" }).first();
+  await expect(decompte).toBeVisible({ timeout: 20_000 });
+  expect(await marge(decompte)).toBeGreaterThan(0);
 });
 
 test("le journal des erreurs se rend, vide ou rempli", async ({ page }) => {

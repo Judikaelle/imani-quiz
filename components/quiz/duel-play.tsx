@@ -29,6 +29,7 @@ import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { caracteresTapes, chiffreDuDecompte, depuisDebutDeLecture, phaseDeQuestion } from "@/lib/duel/lecture";
 import { saigneePour } from "@/lib/duel/scoring";
 import { slugsDeMatieres } from "@/lib/quiz/matieres";
+import { tailleDEnonce, tailleDeProposition } from "@/lib/quiz/typo";
 import { NAV_BACK } from "@/lib/nav/transition";
 import type { DuelState, RevealVote } from "@/lib/duel/queries";
 import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
@@ -620,7 +621,7 @@ export function DuelPlay({
                 // Figé à la fin une fois le chrono parti : la frappe raconte
                 // la lecture, elle n'a plus rien à dire ensuite.
                 depuisMs={phase === "reponse" ? Number.MAX_SAFE_INTEGER : depuisDebutDeLecture(elapsedMs)}
-                className="text-2xl font-extrabold leading-snug sm:text-3xl"
+                className={`break-words font-extrabold leading-snug ${tailleDEnonce(question.question)}`}
               />
             </div>
 
@@ -671,7 +672,9 @@ export function DuelPlay({
                     // curseur resterait sur une réponse déjà donnée alors que
                     // c'est la certitude qui fait avancer le duel.
                     data-gamepad-default={i === 0 && !myAnswered ? "" : undefined}
-                    className={`duel-drop candy-btn block w-full px-6 py-5 text-left text-lg disabled:cursor-default ${
+                    className={`duel-drop candy-btn block w-full break-words px-6 py-5 text-left disabled:cursor-default ${tailleDeProposition(
+                      choice,
+                    )} ${
                       choice === myPick
                         ? "text-white"
                         : locked
