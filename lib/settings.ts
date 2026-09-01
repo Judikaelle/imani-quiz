@@ -21,6 +21,8 @@ export const SETTINGS_KEYS = {
   hideCode: "duel-hide-code",
   /** Figure proposée d'emblée dans le salon. La clé vient d'avatars.ts : deux littéraux identiques finissent toujours par diverger. */
   avatar: AVATAR_KEY,
+  /** Vitesse à laquelle le projecteur déroule ses temps. */
+  tempo: "duel-tempo",
 } as const;
 
 /** Les bruitages sont plus forts que la musique par défaut : des ponctuations brèves, pas un fond continu. */
@@ -98,3 +100,34 @@ export const writeAvatar = (id: string) => write(SETTINGS_KEYS.avatar, id);
 
 export const readHideCode = () => stored(SETTINGS_KEYS.hideCode) === "1";
 export const writeHideCode = (hidden: boolean) => write(SETTINGS_KEYS.hideCode, hidden ? "1" : "0");
+
+/**
+ * Le rythme du projecteur.
+ *
+ * Cinq temps d'environ deux secondes par question, c'est une minute et demie
+ * de projecteur sur une partie de dix — confortable la première fois, long la
+ * dixième. Le facteur multiplie toutes les durées : celles des temps, celle
+ * de la course, celle du décompte qui s'écrit.
+ *
+ * Réglage d'appareil et non de partie, comme le volume. Les deux écrans
+ * partagent le départ de chaque carte, pas la vitesse à laquelle ils la
+ * déroulent : un joueur pressé arrive au bout avant l'autre et l'attend, et
+ * tout le monde se retrouve à la carte suivante, que l'hôte déclenche. C'est
+ * le prix d'un réglage personnel, et il est borné à une carte.
+ */
+export const TEMPOS = [
+  { id: "pose", label: "Posé", facteur: 1.4 },
+  { id: "normal", label: "Normal", facteur: 1 },
+  { id: "rapide", label: "Rapide", facteur: 0.62 },
+] as const;
+
+export type Tempo = (typeof TEMPOS)[number]["id"];
+
+export const readTempo = (): Tempo => {
+  const raw = stored(SETTINGS_KEYS.tempo);
+  return TEMPOS.some((t) => t.id === raw) ? (raw as Tempo) : "normal";
+};
+export const writeTempo = (id: Tempo) => write(SETTINGS_KEYS.tempo, id);
+
+/** Le multiplicateur de durée associé, avec repli sur 1 pour une valeur inconnue. */
+export const facteurDeTempo = (id: Tempo): number => TEMPOS.find((t) => t.id === id)?.facteur ?? 1;

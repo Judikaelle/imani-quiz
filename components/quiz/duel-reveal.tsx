@@ -14,6 +14,7 @@ import { Stinger } from "@/components/quiz/reveal/stinger";
 import { TimeDuel } from "@/components/quiz/reveal/time-duel";
 import { useSharedClock } from "@/components/quiz/reveal/use-shared-clock";
 import { playerName } from "@/lib/duel/display";
+import { facteurDeTempo, readTempo } from "@/lib/settings";
 import { serieALaQuestion } from "@/lib/duel/serie";
 import { caracteresTapes } from "@/lib/duel/lecture";
 import type { DuelResultRow, DuelState, RevealVote } from "@/lib/duel/queries";
@@ -69,7 +70,18 @@ export function DuelReveal({
   const results = state.results ?? [];
   const index = Math.min(state.revealIndex, Math.max(0, results.length - 1));
   const row: DuelResultRow | undefined = results[index];
-  const elapsedMs = useSharedClock(state.revealElapsedMs, state.revealIndex);
+  const horloge = useSharedClock(state.revealElapsedMs, state.revealIndex);
+  /**
+   * Le rythme, réglé sur l'appareil (voir readTempo dans lib/settings.ts).
+   *
+   * Plutôt que de reconstruire le scénario avec des durées multipliées, on
+   * divise l'horloge : un facteur inférieur à 1 la fait courir plus vite, donc
+   * les temps passent plus tôt. Le scénario reste le même de part et d'autre,
+   * seule sa lecture change — et `onSkipTo`, qui parle au serveur en temps
+   * réel, remultiplie.
+   */
+  const [facteur] = useState(() => facteurDeTempo(readTempo()));
+  const elapsedMs = horloge / facteur;
   const lastCue = useRef("");
   // Un carton décollé au clic ne doit pas réapparaître tant que sa fenêtre
   // court : on retient son titre plutôt qu'un simple booléen, sinon le second
@@ -290,7 +302,7 @@ export function DuelReveal({
           // faire croire à un écran figé.
           <span className="duel-rise text-xs text-muted-foreground">
             <span className="duel-pulse mr-1.5 inline-block size-2 rounded-full bg-sky-500 align-middle" />
-            {them} donne le rythme…
+            {done ? `${them} lit… la suite viendra de lui.` : `${them} donne le rythme`}
           </span>
         )}
         <div className="flex items-center gap-1.5">
@@ -356,6 +368,7 @@ export function DuelReveal({
             answeredMs={myMs}
             showStake={shown.stakeA}
             showChoice={shown.bubbleA}
+            showTime={shown.points}
           />
 
           <div className="candy-card flex flex-col items-center justify-center gap-3 px-5 py-4 text-center">
@@ -387,12 +400,23 @@ export function DuelReveal({
             answeredMs={theirMs}
             showStake={shown.stakeB}
             showChoice={shown.bubbleB}
+            showTime={shown.points}
           />
         </div>
 
         {/* Le décompte, sous les colonnes et non dedans : deux additions à la
             même hauteur se comparent d'un regard. */}
-        {shown.points && <Decompte mien={myBreakdown} sien={theirBreakdown} me={me} them={them} avatarMien={isHost ? state.hostAvatar : state.guestAvatar} avatarSien={isHost ? state.guestAvatar : state.hostAvatar} />}
+        {shown.points && (
+          <Decompte
+            mien={myBreakdown}
+            sien={theirBreakdown}
+            me={me}
+            them={them}
+            avatarMien={isHost ? state.hostAvatar : state.guestAvatar}
+            avatarSien={isHost ? state.guestAvatar : state.hostAvatar}
+            facteur={facteur}
+          />
+        )}
 
         {shown.timeline && myMs !== null && theirMs !== null && (
           <TimeDuel
@@ -407,6 +431,7 @@ export function DuelReveal({
             // la frise ne peut pas désigner quelqu'un que le barème n'a pas payé.
             vainqueur={myBreakdown?.speedBonus ? me : theirBreakdown?.speedBonus ? them : null}
             graine={row.question.id}
+            facteur={facteur}
           />
         )}
 
@@ -449,7 +474,7 @@ export function DuelReveal({
 
       <RaccourciValider
         onValider={() => {
-          if (!done) onSkipTo(prochainTemps);
+          if (!done) onSkipTo(prochainTemps * facteur);
           // Dérouler la carte est à tout le monde — on ne fait qu'accélérer
           // ce qui allait arriver. Passer à la suivante est à l'hôte.
           else if (isHost) demander("suite");
