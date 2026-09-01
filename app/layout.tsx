@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Modak } from "next/font/google";
 import { GamepadNavigator } from "@/components/gamepad/gamepad-navigator";
 import { PauseMenu } from "@/components/ui/pause-menu";
+import { RapporteurErreurs } from "@/components/ui/rapporteur-erreurs";
 import { RouteAnnouncer } from "@/components/ui/route-announcer";
 import { CONTENU_ID } from "@/lib/nav/routes";
 import { SystemBar } from "@/components/ui/system-bar";
@@ -40,6 +41,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SystemBar />
         <PauseMenu />
         <RouteAnnouncer />
+        {/* Ce qu'aucune limite de rendu n'attrape : les erreurs de
+            gestionnaires et les promesses non gérées. */}
+        <RapporteurErreurs />
         {/* Le repère principal, et la cible du focus au changement d'écran.
             tabIndex={-1} le rend focalisable par programme sans l'insérer
             dans l'ordre de tabulation. */}

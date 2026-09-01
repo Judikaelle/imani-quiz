@@ -30,11 +30,38 @@ export default defineConfig({
     baseURL: "http://127.0.0.1:3210",
     trace: "retain-on-failure",
     video: process.env.CI ? "retain-on-failure" : "off",
-    // Le son est joué même sans fenêtre visible : on le coupe au niveau du
-    // navigateur, et chaque parcours le coupe aussi côté application.
-    launchOptions: { args: ["--mute-audio"] },
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  /**
+   * Les deux moteurs, et pas seulement celui qui arrange.
+   *
+   * Le seul vrai défaut d'affichage du projet — une bande grise sur la colonne
+   * du projecteur — n'existait que sous Firefox, et n'a été trouvé qu'en le
+   * lançant. C'est aussi le moteur de Zen, donc celui sur lequel le jeu est
+   * réellement joué ici. Les deux tournent l'un après l'autre : les parcours
+   * partagent une base, et la faire jouer par deux navigateurs à la fois
+   * mélangerait leurs duels.
+   *
+   * Le son se coupe différemment de part et d'autre — un argument de ligne de
+   * commande d'un côté, une préférence de l'autre — et chaque parcours le
+   * coupe une troisième fois côté application, parce qu'aucun des deux ne
+   * suffit seul.
+   */
+  projects: [
+    {
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"], launchOptions: { args: ["--mute-audio"] } },
+    },
+    {
+      name: "firefox",
+      use: {
+        ...devices["Desktop Firefox"],
+        // La valeur est une chaîne : `media.volume_scale` est une préférence
+        // de type texte, et un nombre fait échouer le lancement du navigateur
+        // sur un setIntPref.
+        launchOptions: { firefoxUserPrefs: { "media.volume_scale": "0.0" } },
+      },
+    },
+  ],
   webServer: {
     command: "npm run e2e:serveur",
     url: "http://127.0.0.1:3210",

@@ -38,3 +38,69 @@ jobs:
       # demande, aucune n'est pré-générée.
       - name: Build
         run: npm run build
+
+  # Les parcours vérifient qu'on peut encore jouer, ce qu'aucun test de
+  # fonction ne dira : un bouton devenu invisible, un écran qui n'arrive plus,
+  # une manche qui ne s'enchaîne pas laissent toute la suite au vert.
+  #
+  # Ils tournent dans leur propre tâche : ils demandent un navigateur et un
+  # serveur, et rien ne justifie de ralentir le retour du lint quand ils
+  # échouent.
+  parcours:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Le navigateur est mis en cache sur la version de Playwright : sans
+      # cela, chaque exécution retélécharge une centaine de mégaoctets.
+      - name: Version de Playwright
+        id: pw
+        run: echo "version=$(node -p "require('./package.json').devDependencies['@playwright/test']")" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v4
+        id: cache-navigateur
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}-chromium-firefox
+
+      # Les deux moteurs : le seul vrai défaut d'affichage du projet n'existait
+      # que sous Firefox, et c'est celui sur lequel le jeu est joué ici.
+      - name: Navigateurs
+        run: npx playwright install --with-deps chromium firefox
+
+      # Deux bases SQLite jetables. Le compte de démonstration tire ses
+      # questions du code, la base de contenu peut donc rester vide — seules
+      # ses tables doivent exister.
+      - name: Bases de parcours
+        run: npm run e2e:migrer
+        env:
+          TURSO_DATABASE_URL: file:./data/e2e-contenu.db
+          TURSO_DUEL_DATABASE_URL: file:./data/e2e-duel.db
+
+      # Pas d'étape de construction ici : `npm run e2e` monte le serveur, et
+      # celui-ci construit avant de servir (voir `e2e:serveur`). Il l'a appris
+      # à ses dépens — il servait la construction précédente, et les parcours
+      # passaient au vert sur du code qui n'était plus là.
+      #
+      # Les identifiants viennent de e2e/env.ts, versionné : rien n'y est
+      # secret, et c'est ce qui rend les parcours reproductibles à l'identique
+      # en local et ici.
+      - name: Parcours
+        run: npm run e2e
+        env:
+          TURSO_DATABASE_URL: file:./data/e2e-contenu.db
+          TURSO_DUEL_DATABASE_URL: file:./data/e2e-duel.db
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: rapport-parcours
+          path: playwright-report/
+          retention-days: 7
