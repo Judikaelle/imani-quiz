@@ -285,6 +285,61 @@ describe("gardes de participation — un duel n'est pas ouvert à tous les conne
   });
 });
 
+describe("le temps annoncé par le navigateur", () => {
+  it("est retenu tel quel quand il est plausible", () => {
+    // Le navigateur date le clic à l'instant du clic ; le serveur, lui, ne
+    // peut que dater la réception. Chronométrer à la réception faisait payer
+    // sa latence à chaque joueur.
+    return (async () => {
+      const { id, questionId } = await playingDuel({ timerSeconds: 30 });
+      await backdate(id, 6_000);
+      await submitDuelAnswer(id, HOST, questionId, "A", 5_400);
+      assert.equal((await answerOf(id, HOST))!.answeredAtMs, 5_400);
+    })();
+  });
+
+  it("ne laisse pas annoncer un temps postérieur à la réception", () => {
+    // Une requête ne voyage pas dans le temps : au-delà de ce que le serveur
+    // a vu, c'est le serveur qui a raison.
+    return (async () => {
+      const { id, questionId } = await playingDuel({ timerSeconds: 30 });
+      await backdate(id, 4_000);
+      await submitDuelAnswer(id, HOST, questionId, "A", 25_000);
+      const ms = (await answerOf(id, HOST))!.answeredAtMs;
+      assert.ok(ms <= 5_000, `attendu ≤ 5000 ms, obtenu ${ms}`);
+    })();
+  });
+
+  it("refuse un temps négatif", () => {
+    return (async () => {
+      const { id, questionId } = await playingDuel({ timerSeconds: 30 });
+      await backdate(id, 4_000);
+      await submitDuelAnswer(id, HOST, questionId, "A", -9_000);
+      assert.equal((await answerOf(id, HOST))!.answeredAtMs, 0);
+    })();
+  });
+
+  it("retombe sur l'horloge du serveur quand rien n'est annoncé", () => {
+    return (async () => {
+      const { id, questionId } = await playingDuel({ timerSeconds: 30 });
+      await backdate(id, 5_000);
+      await submitDuelAnswer(id, HOST, questionId, "A");
+      const ms = (await answerOf(id, HOST))!.answeredAtMs;
+      assert.ok(ms >= 4_900 && ms <= 6_000, `attendu ~5000 ms, obtenu ${ms}`);
+    })();
+  });
+
+  it("date aussi l'engagement sur l'horloge du navigateur", () => {
+    return (async () => {
+      const { id, questionId } = await playingDuel({ timerSeconds: 30 });
+      await submitDuelAnswer(id, HOST, questionId, "A", 1_000);
+      await backdate(id, 9_000);
+      await setDuelConfidence(id, HOST, questionId, "high", 8_600);
+      assert.equal((await answerOf(id, HOST))!.stakedAtMs, 8_600);
+    })();
+  });
+});
+
 describe("le chrono court jusqu'à la certitude", () => {
   it("date l'engagement sur l'horloge du serveur", async () => {
     const { id, questionId } = await playingDuel({ timerSeconds: 30 });
