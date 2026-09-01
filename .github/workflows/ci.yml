@@ -79,7 +79,9 @@ jobs:
       # questions du code, la base de contenu peut donc rester vide — seules
       # ses tables doivent exister.
       - name: Bases de parcours
-        run: npm run e2e:migrer
+        # `data/` n'est pas versionné : sans ce dossier, libsql refuse
+        # d'ouvrir le fichier avec un laconique « 14 » (SQLITE_CANTOPEN).
+        run: mkdir -p data && npm run e2e:migrer
         env:
           TURSO_DATABASE_URL: file:./data/e2e-contenu.db
           TURSO_DUEL_DATABASE_URL: file:./data/e2e-duel.db
