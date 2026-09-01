@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { duelContreLeBot, jouerJusquAuProjecteur, repondre, seConnecter } from "./parcours";
+import { deroulerLaCarte, duelContreLeBot, jouerJusquAuProjecteur, repondre, seConnecter } from "./parcours";
 
 /**
  * Le parcours qui compte : peut-on encore jouer un duel du début à la fin ?
@@ -77,18 +77,21 @@ test("l'espace fait avancer le projecteur, sans viser de bouton", async ({ page 
   await jouerJusquAuProjecteur(page);
   await page.getByRole("button", { name: "Lancer le reveal" }).click();
 
-  const toutAfficher = page.getByRole("button", { name: "Tout afficher" });
-  await expect(toutAfficher).toBeVisible({ timeout: 30_000 });
+  const etape = page.getByRole("button", { name: "Étape suivante" });
+  await expect(etape).toBeVisible({ timeout: 30_000 });
 
-  // Un premier espace déroule la carte jusqu'au bout…
+  // Une pression, un temps — et non toute la carte d'un coup : c'est le
+  // déroulé qui raconte la question, l'escamoter ne laisse qu'un résultat.
   await page.keyboard.press("Space");
-  await expect(page.getByRole("button", { name: /Question suivante|Voir le résultat/ })).toBeVisible({
-    timeout: 20_000,
-  });
+  await page.waitForTimeout(1500);
+  await expect(page.getByRole("button", { name: /Question suivante|Voir le résultat/ })).toHaveCount(0);
 
-  // …un second passe à la suivante, où les temps se rejouent.
+  // Les temps restants, un par pression.
+  expect(await deroulerLaCarte(page)).toBeGreaterThan(0);
+
+  // Puis l'espace passe à la carte suivante, où les temps se rejouent.
   await page.keyboard.press("Space");
-  await expect(toutAfficher.or(page.getByRole("heading", { name: /Victoire|Défaite|Égalité/ })).first()).toBeVisible({
+  await expect(etape.or(page.getByRole("heading", { name: /Victoire|Défaite|Égalité/ })).first()).toBeVisible({
     timeout: 20_000,
   });
 });
@@ -102,7 +105,7 @@ test("la dernière question s'annonce avant de se dérouler", async ({ page }) =
   await page.getByRole("button", { name: "Ouvrir le reveal" }).click();
   await page.waitForURL(/\/duel\/[0-9a-f-]+$/, { timeout: 60_000 });
   await page.getByRole("button", { name: "Lancer le reveal" }).click();
-  await expect(page.getByRole("button", { name: "Tout afficher" })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "Étape suivante" })).toBeVisible({ timeout: 30_000 });
 
   // Le carton ne se montre pas avant l'heure.
   await expect(page.getByText("Dernière question !")).toHaveCount(0);
@@ -113,9 +116,10 @@ test("la dernière question s'annonce avant de se dérouler", async ({ page }) =
   // le premier soit revenu du serveur.
   const suivante = page.getByRole("button", { name: /Question suivante|Voir le résultat/ });
   for (let i = 0; i < 2; i++) {
-    await expect(page.getByRole("button", { name: "Tout afficher" })).toBeVisible({ timeout: 20_000 });
-    await page.keyboard.press("Space");
-    await expect(suivante).toBeVisible({ timeout: 20_000 });
+    await deroulerLaCarte(page);
+    // Deux appuis d'affilée, comme un joueur pressé : ils faisaient sauter
+    // une carte entière quand le second vote partait avant que le premier ne
+    // soit revenu du serveur.
     await page.keyboard.press("Space");
     await page.keyboard.press("Space");
     await expect(suivante).toHaveCount(0, { timeout: 20_000 });

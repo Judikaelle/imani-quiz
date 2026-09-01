@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { porteDuProjecteur, repondreSansAttendre, seConnecter } from "./parcours";
+import { deroulerLaCarte, porteDuProjecteur, repondreSansAttendre, seConnecter } from "./parcours";
 
 /**
  * Le seul parcours qui met deux vrais joueurs face à face.
@@ -44,12 +44,12 @@ test("l'hôte mène le projecteur, et le récapitulatif se décide à deux", asy
 
   // L'invité n'a pas la main sur l'avance : il le voit dit, plutôt que de
   // chercher un bouton qui n'existe pas.
-  await b.getByRole("button", { name: "Tout afficher" }).click();
+  await deroulerLaCarte(b);
   await expect(b.getByText(/donne le rythme/)).toBeVisible({ timeout: 20_000 });
   await expect(b.getByRole("button", { name: /Question suivante|Voir le résultat/ })).toHaveCount(0);
 
   // L'hôte, lui, avance sans attendre personne — et les deux écrans suivent.
-  await a.getByRole("button", { name: "Tout afficher" }).click();
+  await deroulerLaCarte(a);
   await a.getByRole("button", { name: /Question suivante|Voir le résultat/ }).click();
   await expect(a.getByText("2/5")).toBeVisible({ timeout: 20_000 });
   await expect(b.getByText("2/5")).toBeVisible({ timeout: 20_000 });

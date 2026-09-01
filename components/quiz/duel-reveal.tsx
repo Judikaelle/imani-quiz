@@ -7,12 +7,14 @@ import { MOOD, titleFor } from "@/components/quiz/reveal/headline";
 import { Decompte } from "@/components/quiz/reveal/decompte";
 import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { PlayerColumn } from "@/components/quiz/reveal/player-column";
+import { PileDeStickers, type Sticker } from "@/components/quiz/reveal/stickers";
 import { RevealGate } from "@/components/quiz/reveal/reveal-gate";
 import { ScoreBoard } from "@/components/quiz/reveal/score-board";
 import { Stinger } from "@/components/quiz/reveal/stinger";
 import { TimeDuel } from "@/components/quiz/reveal/time-duel";
 import { useSharedClock } from "@/components/quiz/reveal/use-shared-clock";
 import { playerName } from "@/lib/duel/display";
+import { serieALaQuestion } from "@/lib/duel/serie";
 import { caracteresTapes } from "@/lib/duel/lecture";
 import type { DuelResultRow, DuelState, RevealVote } from "@/lib/duel/queries";
 import { revealScript, shownAt, stepAt, stepBoundaries } from "@/lib/duel/reveal-script";
@@ -49,7 +51,7 @@ export function DuelReveal({
   opponentUsername,
   onStart,
   onVote,
-  onSkipBeats,
+  onSkipTo,
   onDone,
   playFx,
 }: {
@@ -59,7 +61,8 @@ export function DuelReveal({
   opponentUsername: string | null;
   onStart: () => void;
   onVote: (vote: RevealVote) => void;
-  onSkipBeats: (totalMs: number) => void;
+  /** Porte le projecteur à ce temps de scénario, pour les deux écrans. */
+  onSkipTo: (versMs: number) => void;
   onDone: () => void;
   playFx: (name: DuelSound, gain?: number) => void;
 }) {
@@ -99,6 +102,8 @@ export function DuelReveal({
   const them = playerName(opponentUsername);
 
   const pointsOf = (r: DuelResultRow, mineSide: boolean) => (isHost === mineSide ? r.hostPoints : r.guestPoints);
+  const correctsOf = (mineSide: boolean) =>
+    results.map((r) => (isHost === mineSide ? r.hostCorrect : r.guestCorrect));
   const minePoints = results.map((r) => pointsOf(r, true));
   const theirPoints = results.map((r) => pointsOf(r, false));
 
@@ -153,6 +158,20 @@ export function DuelReveal({
 
   const mood = MOOD[script.mood];
   const done = stepIndex >= script.steps.length - 1 && elapsedMs >= bounds[script.steps.length] - 400;
+  // Le début du temps suivant. Une pression fait avancer d'un temps et d'un
+  // seul : d'abord la question, puis les mises, puis les réponses… Tout
+  // afficher d'un coup escamotait précisément ce que le projecteur raconte.
+  const prochainTemps = bounds[Math.min(stepIndex + 1, script.steps.length)];
+
+  // La série de chacun, telle qu'on a le droit de la connaître : celle des
+  // questions déjà révélées, plus la question en cours une fois ses points
+  // donnés. L'inclure plus tôt dirait qui a bon avant que le projecteur ne
+  // l'annonce.
+  const jusqua = shown.points ? index : index - 1;
+  const stickersDe = (mineSide: boolean, tone: string): Sticker[] => {
+    const serie = serieALaQuestion(correctsOf(mineSide), jusqua);
+    return serie >= 2 ? [{ id: `serie-${serie}`, emoji: "🔥", texte: `×${serie}`, tone }] : [];
+  };
 
   // Typed out from the shared clock, so both screens are on the same character.
   const text = row.question.question;
@@ -241,11 +260,11 @@ export function DuelReveal({
         {!done ? (
           <button
             type="button"
-            onClick={() => onSkipBeats(script.totalMs)}
+            onClick={() => onSkipTo(prochainTemps)}
             data-gamepad-default=""
             className="candy-btn bg-card px-4 py-2 text-sm"
           >
-            Tout afficher
+            Étape suivante ›
           </button>
         ) : isHost ? (
           <button
@@ -328,10 +347,8 @@ export function DuelReveal({
             choice={isHost ? row.hostChoice : row.guestChoice}
             correct={shown.answer ? myCorrect : null}
             answeredMs={myMs}
-            breakdown={myBreakdown}
             showStake={shown.stakeA}
             showChoice={shown.bubbleA}
-            showPoints={shown.points}
           />
 
           <div className="candy-card flex flex-col items-center justify-center gap-3 px-5 py-4 text-center">
@@ -361,10 +378,8 @@ export function DuelReveal({
             choice={isHost ? row.guestChoice : row.hostChoice}
             correct={shown.answer ? theirCorrect : null}
             answeredMs={theirMs}
-            breakdown={theirBreakdown}
             showStake={shown.stakeB}
             showChoice={shown.bubbleB}
-            showPoints={shown.points}
           />
         </div>
 
@@ -420,9 +435,14 @@ export function DuelReveal({
       {/* L'espace et la croix de la manette font avancer le projecteur sans
           viser un bouton : c'est une séquence qu'on regarde, pas un formulaire
           qu'on remplit. Le geste est le même que le bouton principal. */}
+      {/* Les marges du projecteur : à gauche la pile du joueur, à droite celle
+          de l'adversaire — le même côté que leurs colonnes. */}
+      <PileDeStickers stickers={stickersDe(true, "var(--candy-gold)")} cote="left" />
+      <PileDeStickers stickers={stickersDe(false, "var(--candy-gold)")} cote="right" />
+
       <RaccourciValider
         onValider={() => {
-          if (!done) onSkipBeats(script.totalMs);
+          if (!done) onSkipTo(prochainTemps);
           // Dérouler la carte est à tout le monde — on ne fait qu'accélérer
           // ce qui allait arriver. Passer à la suivante est à l'hôte.
           else if (isHost) demander("suite");
