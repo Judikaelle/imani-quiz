@@ -1,8 +1,10 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getSessionUsername } from "@/lib/auth/session";
 import { peutDebugger } from "@/lib/debug/acces";
+import { viderErreurs } from "@/lib/erreurs/journal";
 import { type ReglageQuestion, assainirReglages } from "@/lib/debug/reveal";
 import { pickDuelQuestions } from "@/lib/duel/question-pool";
 import { DUEL_TIMER_SECONDS, createDuelSurQuestions, creerDuelTermine } from "@/lib/duel/queries";
@@ -58,4 +60,12 @@ async function fabriquerPartie(reglages: ReglageQuestion[], timerSeconds = DUEL_
     timerSeconds,
   );
   return id;
+}
+
+/** Vide le journal des erreurs. Même garde que le reste du mode debug. */
+export async function viderErreursAction() {
+  const username = await getSessionUsername();
+  if (!peutDebugger(username)) throw new Error("Réservé au mode debug.");
+  await viderErreurs();
+  revalidatePath("/debug");
 }
