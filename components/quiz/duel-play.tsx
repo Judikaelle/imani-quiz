@@ -24,6 +24,7 @@ import { type DuelSound, useDuelSounds } from "@/components/quiz/duel-sounds";
 import { TimeAnnouncer } from "@/components/quiz/time-announcer";
 import { AVATAR_KEY } from "@/lib/duel/avatars";
 import { playerName } from "@/lib/duel/display";
+import { ChronoDebug } from "@/components/debug/chrono-debug";
 import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { caracteresTapes, chiffreDuDecompte, depuisDebutDeLecture, phaseDeQuestion } from "@/lib/duel/lecture";
 import { saigneePour } from "@/lib/duel/scoring";
@@ -64,9 +65,12 @@ export function DuelPlay({
   abandonAction,
   onRevealDone,
   lobbyCode,
+  chronoDebug = false,
 }: {
   duelId: string;
   username: string;
+  /** Affiche le chrono de mise au point — réservé à une partie ouverte depuis le mode debug. */
+  chronoDebug?: boolean;
   /** Shown right under the "Victoire"/"Défaite" title on the results screen — the Best of X match room uses this to make the round's outcome and the match score unmistakable, right where the player is already looking. */
   resultsBadge?: ReactNode;
   /** Replaces the results screen's default "Nouveau duel" link — the Best of X match room uses this to lead into the next round. */
@@ -169,9 +173,9 @@ export function DuelPlay({
     },
     [duelId, poll],
   );
-  const skipRevealBeats = useCallback(
-    (totalMs: number) => {
-      skipDuelRevealBeatsAction(duelId, totalMs).then(poll);
+  const skipRevealTo = useCallback(
+    (versMs: number) => {
+      skipDuelRevealBeatsAction(duelId, versMs).then(poll);
     },
     [duelId, poll],
   );
@@ -259,7 +263,7 @@ export function DuelPlay({
   // I've staked (state.myStaked, a bare boolean — see DuelState in
   // lib/duel/queries.ts) never *what*, so the value itself has to be
   // remembered locally to keep showing it once committed.
-  const [stake, setStake] = useState<{ questionId: string; value: Confidence } | null>(null);
+  const [stake, setStake] = useState<{ questionId: string; value: Confidence; atMs: number } | null>(null);
   const myStake = stake && stake.questionId === question?.id ? stake.value : null;
 
   // A pick can be changed for as long as the clock runs; it's the certainty
@@ -289,13 +293,20 @@ export function DuelPlay({
     (value: Confidence) => {
       if (!question) return;
       playFx("commit");
-      setStake({ questionId: question.id, value });
+      // L'instant du clic, tel que le navigateur le voit. Il ne sert à rien au
+      // jeu — c'est setDuelConfidence qui chronomètre, sur l'horloge du
+      // serveur — mais le chrono de debug compare les deux.
+      setStake({
+        questionId: question.id,
+        value,
+        atMs: questionStartedAtMs ? Date.now() - questionStartedAtMs : 0,
+      });
       // La rêverie ne se déclenche que si l'attente commence réellement :
       // quand l'autre a déjà terminé, la question tourne aussitôt.
       if (!state?.opponentStaked) window.setTimeout(() => playFx("waiting", 0.55), 700);
       setDuelConfidenceAction(duelId, question.id, value).then(poll);
     },
-    [duelId, poll, question, playFx, state?.opponentStaked],
+    [duelId, poll, question, playFx, questionStartedAtMs, state?.opponentStaked],
   );
 
   const handleAnswer = useCallback(
@@ -469,7 +480,7 @@ export function DuelPlay({
           opponentUsername={opponentUsername}
           onStart={startReveal}
           onVote={voteReveal}
-          onSkipBeats={skipRevealBeats}
+          onSkipTo={skipRevealTo}
           onDone={finishReveal}
           playFx={playFx}
         />
@@ -520,6 +531,14 @@ export function DuelPlay({
           </div>
         )}
         {!state.myStaked && phase === "reponse" && <TimeAnnouncer secondsLeft={secondesRestantes} />}
+        {chronoDebug && (
+          <ChronoDebug
+            state={state}
+            now={now}
+            clicReponseMs={mine?.atMs ?? null}
+            clicCertitudeMs={stake && stake.questionId === question?.id ? stake.atMs : null}
+          />
+        )}
         <div className="mb-4 flex items-center justify-between gap-4 text-sm text-muted-foreground">
           <span>
             Question {state.currentIndex + 1}/{state.totalQuestions}

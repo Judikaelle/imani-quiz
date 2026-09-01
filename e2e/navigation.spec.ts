@@ -94,8 +94,15 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
   const fiche = page.locator("details").first();
   await fiche.click();
   await fiche.getByRole("button", { name: "Jouer cette question" }).click();
-  await expect(page).toHaveURL(/\/duel\/[0-9a-f-]{36}$/);
+  // `?debug=1` : jouer une question depuis le debug allume le chrono de mise
+  // au point, puisque c'est pour l'observer qu'on vient d'ici.
+  await expect(page).toHaveURL(/\/duel\/[0-9a-f-]{36}\?debug=1$/);
   await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+  // Le chrono n'apparaît qu'une fois la question à l'écran — il n'a rien à
+  // chronométrer dans le salon.
+  await page.getByRole("button", { name: "Je suis en place" }).click();
+  await expect(page.getByText(/chrono · debug/)).toBeVisible({ timeout: 40_000 });
+  await expect(page.getByText("clic proposition")).toBeVisible();
 
   await page.goto("/debug?onglet=playoffs");
   // Le vrai résumé de match, dont on décide l'issue manche par manche.
