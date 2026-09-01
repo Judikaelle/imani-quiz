@@ -40,6 +40,24 @@ export function Stepper<T extends string | number>({
       tabIndex={0}
       data-adjust-id={id}
       role="spinbutton"
+      // Le clavier, qui manquait. Le réglage était focalisable et muet : ses
+      // deux flèches sont hors de l'ordre de tabulation — c'est voulu, la
+      // manette ne doit atterrir que sur l'enveloppe — si bien qu'au clavier
+      // on ne pouvait ni changer le nombre de questions, ni le chrono, ni le
+      // mode de thèmes. Un `role="spinbutton"` promet ces touches, en plus.
+      onKeyDown={(e) => {
+        const pas = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -1 : 0;
+        if (pas !== 0) {
+          e.preventDefault();
+          move(pas);
+          return;
+        }
+        // Home et End vont aux extrémités, comme sur tout réglage de ce rôle.
+        if (e.key === "Home" || e.key === "End") {
+          e.preventDefault();
+          onChange(options[e.key === "Home" ? 0 : options.length - 1]);
+        }
+      }}
       aria-valuenow={index}
       aria-valuetext={label ? label(value) : String(value)}
       className="flex items-center gap-1 rounded-xl border-[3px] border-foreground/15 bg-card px-1 py-1 text-sm font-semibold"

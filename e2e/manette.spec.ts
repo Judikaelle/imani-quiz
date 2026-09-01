@@ -38,6 +38,7 @@ async function presser(page: Page, bouton: number): Promise<void> {
 }
 
 const BAS = 13;
+const DROITE = 15;
 const A = 0;
 const START = 9;
 
@@ -79,4 +80,44 @@ test("la croix descend dans le menu et A ouvre l'écran choisi", async ({ page }
     !!document.querySelector('nav[aria-label="Navigation du jeu"]')?.contains(document.activeElement),
   );
   expect(dansLaBarre).toBe(false);
+});
+
+test("une partie se joue entièrement à la manette", async ({ page }) => {
+  // Le chemin complet, celui qu'on n'avait jamais vérifié : le menu, l'écran
+  // de duel, le salon, une question et sa certitude. Chaque écran doit poser
+  // le curseur quelque part d'utile — sans quoi la première pression sur A
+  // ne fait rien, et la manette a l'air cassée.
+  test.setTimeout(120_000);
+  await poserUneManette(page);
+  await seConnecter(page);
+
+  await presser(page, BAS);
+  await expect(page.locator('a[href="/duel"]')).toBeFocused();
+  await presser(page, A);
+  await page.waitForURL("/duel", { timeout: 30_000 });
+
+  // L'écran de création pose le curseur sur le geste qu'on vient faire, et
+  // non sur son premier réglage.
+  await expect(page.getByRole("button", { name: "Créer un duel" })).toBeFocused();
+  // À droite, et non en bas : les deux boutons sont côte à côte, et la
+  // navigation à la manette suit la géométrie de l'écran, pas l'ordre du
+  // document.
+  await presser(page, DROITE);
+  await expect(page.getByRole("button", { name: /Contre le bot/ })).toBeFocused();
+  await presser(page, A);
+  await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+
+  await expect(page.getByRole("button", { name: "Je suis en place" })).toBeFocused();
+  await presser(page, A);
+
+  // En jeu : la première proposition, puis la certitude — le curseur passe de
+  // l'une à l'autre tout seul, la réponse une fois donnée ne se rejoue pas.
+  const proposition = page.getByTestId("proposition").first();
+  await expect(proposition).toBeFocused({ timeout: 45_000 });
+  await presser(page, A);
+  await expect(page.getByTestId("certitude").first()).toBeFocused({ timeout: 20_000 });
+  await presser(page, A);
+
+  // La question a tourné : c'est la preuve que la manette a bien engagé.
+  await expect(page.getByText(/Question 2\/\d+/)).toBeVisible({ timeout: 45_000 });
 });
