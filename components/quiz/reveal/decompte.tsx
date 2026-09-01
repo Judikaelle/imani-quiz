@@ -30,6 +30,7 @@ export function Decompte({
   them,
   avatarMien,
   avatarSien,
+  facteur = 1,
 }: {
   mien: DuelPointsBreakdown | null;
   sien: DuelPointsBreakdown | null;
@@ -37,10 +38,12 @@ export function Decompte({
   them: string;
   avatarMien: string | null;
   avatarSien: string | null;
+  /** Le rythme du projecteur : l'addition s'écrit à la même vitesse que le reste. */
+  facteur?: number;
 }) {
   const lignes = [
     { who: me, avatar: avatarMien, detail: mien, tone: "var(--candy-p1)", retard: 0 },
-    { who: them, avatar: avatarSien, detail: sien, tone: "var(--candy-p2)", retard: DECALAGE_MS },
+    { who: them, avatar: avatarSien, detail: sien, tone: "var(--candy-p2)", retard: DECALAGE_MS * facteur },
   ];
 
   return (
@@ -60,7 +63,7 @@ export function Decompte({
             </span>
             <span className="w-20 shrink-0 truncate text-sm font-black">{who}</span>
             <span className="min-w-0 flex-1">
-              {detail && <PointsBreakdown detail={detail} tone={tone} retardMs={retard} />}
+              {detail && <PointsBreakdown detail={detail} tone={tone} retardMs={retard} facteur={facteur} />}
             </span>
           </div>
         ))}

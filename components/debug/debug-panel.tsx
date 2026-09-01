@@ -33,7 +33,7 @@ const CARTONS = [
   { id: "verdict", quoi: "Le mot de la fin" },
 ] as const;
 
-export function DebugPanel() {
+export function ProjecteurPanel() {
   const [carton, setCarton] = useState<string>("pari-perdu");
   const [gauche, setGauche] = useState<{ juste: boolean; mise: Confidence }>({ juste: true, mise: "certain" });
   const [droite, setDroite] = useState<{ juste: boolean; mise: Confidence }>({ juste: false, mise: "high" });
@@ -150,7 +150,7 @@ export function DebugPanel() {
             C'est le mécanisme qui avait causé la bande claire sous Firefox,
             employé cette fois à dessein. */}
         <div
-          className="relative min-h-[26rem] overflow-hidden rounded-2xl border-[3px] border-border p-4"
+          className="relative min-h-[19rem] overflow-hidden rounded-2xl border-[3px] border-border p-4"
           style={{ transform: "translate(0)" }}
         >
           {carte && (
@@ -181,6 +181,7 @@ export function DebugPanel() {
               answeredMs={3400}
               showStake
               showChoice
+              showTime
             />
             <PlayerColumn
               key={`d-${prise}`}
@@ -194,6 +195,7 @@ export function DebugPanel() {
               answeredMs={5900}
               showStake
               showChoice
+              showTime
             />
           </div>
         </div>

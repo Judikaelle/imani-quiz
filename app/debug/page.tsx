@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { ouvrirRecapDeDebug, ouvrirRevealDeDebug } from "@/app/debug/actions";
 import { AnimationsPanel } from "@/components/debug/animations-panel";
-import { DebugPanel } from "@/components/debug/debug-panel";
 import { PartieReglable } from "@/components/debug/partie-reglable";
 import { MatchSimulator } from "@/components/debug/match-simulator";
 import { QuestionsTable } from "@/components/debug/questions-table";
@@ -179,15 +178,12 @@ export default async function DebugPage({
           )}
 
           {onglet === "projecteur" && (
-            <div className="flex flex-col gap-8">
-              <PartieReglable
-                titre="Ouvrir un vrai projecteur"
-                quoi="Fabrique une partie déjà jouée sur de vraies questions, et ouvre son reveal."
-                libelleBouton="Ouvrir le reveal"
-                ouvrir={ouvrirRevealDeDebug}
-              />
-              <DebugPanel />
-            </div>
+            <PartieReglable
+              titre="Ouvrir un vrai projecteur"
+              quoi="Fabrique une partie déjà jouée sur de vraies questions, et ouvre son reveal. Pour regarder une pièce isolée, voir l'onglet Animations."
+              libelleBouton="Ouvrir le reveal"
+              ouvrir={ouvrirRevealDeDebug}
+            />
           )}
 
           {onglet === "recap" && (

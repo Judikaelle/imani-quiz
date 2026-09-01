@@ -154,6 +154,42 @@ export function revealScript(f: RevealFacts): RevealScript {
   const rB = rank(f.stakeB);
 
   const question: RevealStep = { ms: 6200, add: { question: true }, sound: { name: "next" } };
+
+  /**
+   * Le déroulé canonique : trois temps, et pas un de plus.
+   *
+   * 1. la question s'écrit ;
+   * 2. tout ce que les deux joueurs ont fait — leur annonce, leur réponse — et
+   *    la bonne réponse avec ;
+   * 3. le décompte des points.
+   *
+   * S'y ajoutent, quand il y a lieu, la course des temps (les deux ont juste)
+   * et la courbe des scores (dernière question) — voir withTimelineStep et
+   * withChartStep, qui se glissent entre le 2 et le 3 pour l'une, après pour
+   * l'autre.
+   *
+   * Le temps 2 en réunit quatre qui se suivaient : annonce de A, annonce de B,
+   * réponse de A, réponse de B, puis le verdict. Cinq relances pour une
+   * question sans histoire, c'était le déroulé qui prenait le pas sur ce qu'il
+   * déroulait. L'ordre y est conservé, mais par l'animation plutôt que par des
+   * temps : la capsule se pose, puis se peint (voir duel-capsule-land et
+   * duel-wash dans app/globals.css).
+   *
+   * Les scénarios qui *racontent* une asymétrie gardent la leur : chez « Le
+   * pari perdu » et « Tout les oppose », l'ordre de dévoilement est le récit.
+   */
+  const ordinaire = (id: string, label: string, mood: RevealMood, verdict: DuelSound): RevealScript =>
+    build(
+      id,
+      label,
+      mood,
+      [
+        question,
+        { ms: 3400, add: { stakeA: true, stakeB: true, bubbleA: true, bubbleB: true, answer: true }, sound: { name: verdict } },
+        { ms: 2600, add: { points: true }, sound: { name: pointsSound } },
+      ],
+      1,
+    );
   // Une série qui se poursuit sonne autrement qu'un point isolé.
   const onARun = (f.correctA === true || f.correctB === true) && (rA >= 2 || rB >= 2);
   const pointsSound: DuelSound = onARun ? "sparkle" : "coin";
@@ -171,18 +207,14 @@ export function revealScript(f: RevealFacts): RevealScript {
     // Deux joueurs qui s'avançaient et se trompent tous les deux, ce n'est
     // pas le même désert qu'un double haussement d'épaules.
     const bothBold = rA >= 3 && rB >= 3;
-    return finish(build(
-      bothBold ? "double-faute" : "desert",
-      bothBold ? "Double faute" : "Le désert",
-      bothBold ? "fall" : "muted",
-      [
-        { ms: 4200, add: { question: true }, sound: { name: "next" } },
-        { ms: 1600, add: { stakeA: true, stakeB: true, bubbleA: true, bubbleB: true } },
-        { ms: 2200, add: { answer: true }, sound: { name: bothBold ? "fail" : "wrong", gain: 0.8 } },
-        { ms: 1400, add: { points: true } },
-      ],
-      2,
-    ));
+    return finish(
+      ordinaire(
+        bothBold ? "double-faute" : "desert",
+        bothBold ? "Double faute" : "Le désert",
+        bothBold ? "fall" : "muted",
+        bothBold ? "fail" : "wrong",
+      ),
+    );
   }
 
   // --- Le pari perdu : l'un s'est avancé et s'est trompé. Le temps se
@@ -229,56 +261,18 @@ export function revealScript(f: RevealFacts): RevealScript {
   // --- Aucun ne cède : les deux se sont avancés et les deux ont tenu. Le
   // chrono est alors la seule chose qui reste à départager.
   if (bothRight && rA >= 3 && rB >= 3) {
-    return finish(build(
-      "aucun-ne-cede",
-      "Aucun ne cède",
-      "duel",
-      [
-        question,
-        { ms: 2200, add: { stakeA: true, stakeB: true }, sound: { name: "boing" } },
-        { ms: 1800, add: { bubbleA: true, bubbleB: true } },
-        { ms: 2200, add: { answer: true }, sound: { name: "right" } },
-        { ms: 2800, add: { timeline: true }, sound: { name: "tick" } },
-        { ms: 1800, add: { points: true }, sound: { name: pointsSound } },
-      ],
-      3,
-    ));
+    return finish(ordinaire("aucun-ne-cede", "Aucun ne cède", "duel", "right"));
   }
 
   // --- La chatte : les deux au hasard, les deux justes. Les dés roulent.
   if (bothRight && rA <= 1 && rB <= 1) {
-    return finish(build(
-      "la-chatte",
-      "La chatte",
-      "luck",
-      [
-        question,
-        { ms: 2600, add: { stakeA: true, stakeB: true }, sound: { name: "boing" } },
-        { ms: 1800, add: { bubbleA: true, bubbleB: true } },
-        { ms: 2400, add: { answer: true }, sound: { name: "right" } },
-        { ms: 2000, add: { points: true }, sound: { name: pointsSound } },
-      ],
-      3,
-    ));
+    return finish(ordinaire("la-chatte", "La chatte", "luck", "right"));
   }
 
   // --- Le duel serré : les deux ont bon à moins d'une seconde. Tout arrive
   // en miroir, rien ne les départage jusqu'à la frise des temps.
   if (bothRight && gap !== null && gap < 1000) {
-    return finish(build(
-      "photo-finish",
-      "Le duel serré",
-      "duel",
-      [
-        question,
-        { ms: 2200, add: { stakeA: true, stakeB: true }, sound: { name: "boing" } },
-        { ms: 1900, add: { bubbleA: true, bubbleB: true } },
-        { ms: 2200, add: { answer: true }, sound: { name: "right" } },
-        { ms: 3000, add: { timeline: true }, sound: { name: "tick" } },
-        { ms: 1900, add: { points: true }, sound: { name: pointsSound } },
-      ],
-      3,
-    ));
+    return finish(ordinaire("photo-finish", "Le duel serré", "duel", "right"));
   }
 
   // --- Même mise : les deux ont annoncé exactement le même niveau de
@@ -290,39 +284,33 @@ export function revealScript(f: RevealFacts): RevealScript {
   // identiques plutôt que de le laisser se remarquer en passant.
   const confidenceTie = rA === rB && rA >= 0;
   if (confidenceTie) {
-    return finish(build(
-      "meme-mise",
-      "Même mise",
-      "duel",
-      [
-        question,
-        { ms: 2600, add: { stakeA: true, stakeB: true }, sound: { name: "boing" } },
-        { ms: 1800, add: { bubbleA: true, bubbleB: true } },
-        { ms: 2200, add: { answer: true }, sound: { name: bothRight || f.correctA || f.correctB ? "right" : "wrong" } },
-        { ms: 1800, add: { points: true }, sound: { name: pointsSound } },
-      ],
-      1,
-    ));
+    return finish(
+      ordinaire("meme-mise", "Même mise", "duel", bothRight || f.correctA || f.correctB ? "right" : "wrong"),
+    );
   }
 
   // --- Le dépassement : la tête change. Seul script qui *ajoute* un temps —
   // le graphe, normalement réservé à la fin, surgit pour dessiner le
   // croisement, puis se replie.
   if (f.leadChanged || f.last) {
-    return finish(build(
+    // La courbe est ajoutée par withChartStep sur la dernière question ; pour
+    // un simple dépassement, on la pose ici — c'est elle qui dessine le
+    // croisement, et c'est tout l'objet du scénario.
+    const socle = ordinaire(
       f.last ? "verdict" : "depassement",
       f.last ? "La dernière" : "Le dépassement",
       "swing",
-      [
-        question,
-        { ms: 2600, add: { stakeA: true, stakeB: true }, sound: { name: "boing" } },
-        { ms: 2200, add: { bubbleA: true, bubbleB: true } },
-        { ms: 2000, add: { answer: true }, sound: { name: bothRight || f.correctA ? "right" : "wrong" } },
-        { ms: 1800, add: { points: true }, sound: { name: pointsSound } },
-        { ms: 3200, add: { chart: true }, sound: { name: "cheer" } },
-      ],
-      4,
-    ));
+      bothRight || f.correctA ? "right" : "wrong",
+    );
+    return finish(
+      f.last
+        ? socle
+        : {
+            ...socle,
+            steps: [...socle.steps, { ms: 3200, add: { chart: true }, sound: { name: "cheer" as const } }],
+            totalMs: socle.totalMs + 3200,
+          },
+    );
   }
 
   // --- Le déroulé ordinaire.
@@ -333,19 +321,7 @@ export function revealScript(f: RevealFacts): RevealScript {
   // sans que le découpage dise quoi que ce soit. Les scénarios qui *racontent*
   // une asymétrie — le pari perdu, les extrêmes — gardent la leur : chez eux,
   // l'ordre est le récit.
-  return finish(build(
-    "standard",
-    "",
-    "normal",
-    [
-      question,
-      { ms: 2600, add: { stakeA: true, stakeB: true }, sound: { name: "boing" } },
-      { ms: 2200, add: { bubbleA: true, bubbleB: true } },
-      { ms: 2000, add: { answer: true }, sound: { name: f.correctA || f.correctB ? "right" : "wrong" } },
-      { ms: 1800, add: { points: true }, sound: { name: pointsSound } },
-    ],
-    3,
-  ));
+  return finish(ordinaire("standard", "", "normal", f.correctA || f.correctB ? "right" : "wrong"));
 }
 
 /** Cumulative start time of each step, plus one past the end. */

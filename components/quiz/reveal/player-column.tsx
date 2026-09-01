@@ -14,12 +14,16 @@ import { CONFIDENCE_BY_VALUE, type Confidence } from "@/lib/quiz/confidence";
  * qui en fait quatre, une tache ne se lit plus comme une éclaboussure mais
  * comme un rectangle aux coins mous — ce qu'on a pris pour un bug d'affichage
  * était cet état transitoire, avant que la vague ne recouvre.
+ *
+ * Et retardées d'un demi-second : la capsule se pose d'abord, se peint
+ * ensuite. Les deux occupaient deux temps du projecteur, ils n'en occupent
+ * plus qu'un — mais l'ordre reste, porté par l'animation.
  */
 const TACHES = [
-  { x: 16, y: 38, r: 1.5, d: 0 },
-  { x: 44, y: 62, r: 1.9, d: 70 },
-  { x: 66, y: 30, r: 1.2, d: 120 },
-  { x: 86, y: 58, r: 1.4, d: 170 },
+  { x: 16, y: 38, r: 1.5, d: 540 },
+  { x: 44, y: 62, r: 1.9, d: 610 },
+  { x: 66, y: 30, r: 1.2, d: 660 },
+  { x: 86, y: 58, r: 1.4, d: 710 },
 ];
 
 /**
@@ -48,6 +52,7 @@ export function PlayerColumn({
   answeredMs,
   showStake,
   showChoice,
+  showTime = false,
 }: {
   who: string;
   avatar: string | null;
@@ -59,6 +64,8 @@ export function PlayerColumn({
   answeredMs: number | null;
   showStake: boolean;
   showChoice: boolean;
+  /** Le temps mis pour répondre — retenu jusqu'au décompte, voir plus bas. */
+  showTime?: boolean;
 }) {
   const verdict = correct === null ? null : correct ? "var(--candy-win)" : "var(--candy-lose)";
 
@@ -136,8 +143,12 @@ export function PlayerColumn({
         )}
       </div>
 
+      {/* Le temps mis, pas avant le décompte.
+          Affiché avec la réponse, il vendait la course : quand les deux ont
+          juste, on lisait les deux temps sur les cartes avant que les coureurs
+          ne soient partis, et il n'y avait plus rien à départager. */}
       <p className="mt-auto min-h-4 text-xs text-muted-foreground">
-        {showChoice && answeredMs !== null ? `Répondu en ${(answeredMs / 1000).toFixed(1)} s` : ""}
+        {showTime && answeredMs !== null ? `Répondu en ${(answeredMs / 1000).toFixed(1)} s` : ""}
       </p>
     </div>
   );
