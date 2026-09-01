@@ -1,7 +1,6 @@
 "use client";
 
 import { avatarEmoji, avatarLabel } from "@/lib/duel/avatars";
-import type { DuelPointsBreakdown } from "@/lib/duel/scoring";
 import { CONFIDENCE_BY_VALUE, type Confidence } from "@/lib/quiz/confidence";
 
 /**
@@ -9,14 +8,18 @@ import { CONFIDENCE_BY_VALUE, type Confidence } from "@/lib/quiz/confidence";
  *
  * Un tirage donnerait une éclaboussure différente à chaque rendu — et le
  * projecteur se rejoue, se met en pause, se reprend. Fixées, les deux joueurs
- * voient la même chose et le retour en arrière ne redessine rien. Les tailles
- * sont calées sur une capsule d'une quarantaine de pixels de haut.
+ * voient la même chose et le retour en arrière ne redessine rien.
+ *
+ * Petites, et volontairement : à trois centimètres de diamètre sur une capsule
+ * qui en fait quatre, une tache ne se lit plus comme une éclaboussure mais
+ * comme un rectangle aux coins mous — ce qu'on a pris pour un bug d'affichage
+ * était cet état transitoire, avant que la vague ne recouvre.
  */
 const TACHES = [
-  { x: 18, y: 40, r: 2.4, d: 0 },
-  { x: 68, y: 25, r: 1.9, d: 90 },
-  { x: 45, y: 70, r: 3.1, d: 60 },
-  { x: 88, y: 55, r: 2.1, d: 150 },
+  { x: 16, y: 38, r: 1.5, d: 0 },
+  { x: 44, y: 62, r: 1.9, d: 70 },
+  { x: 66, y: 30, r: 1.2, d: 120 },
+  { x: 86, y: 58, r: 1.4, d: 170 },
 ];
 
 /**
@@ -43,10 +46,8 @@ export function PlayerColumn({
   choice,
   correct,
   answeredMs,
-  breakdown,
   showStake,
   showChoice,
-  showPoints,
 }: {
   who: string;
   avatar: string | null;
@@ -56,15 +57,10 @@ export function PlayerColumn({
   choice: string | null;
   correct: boolean | null;
   answeredMs: number | null;
-  breakdown: DuelPointsBreakdown | null;
   showStake: boolean;
   showChoice: boolean;
-  showPoints: boolean;
 }) {
   const verdict = correct === null ? null : correct ? "var(--candy-win)" : "var(--candy-lose)";
-  // La série se voit dès qu'elle rapporte, c'est-à-dire à partir de la
-  // deuxième bonne réponse d'affilée : en dessous, il n'y a pas de série.
-  const serie = showPoints && breakdown && breakdown.comboBonus > 0 ? breakdown.combo : 0;
 
   return (
     <div
@@ -81,25 +77,11 @@ export function PlayerColumn({
           {avatarEmoji(avatar)}
         </span>
         <span className="truncate text-lg font-black">{who}</span>
-        {/* Le macaron de série, collé de travers comme un autocollant : la
-            série se lisait uniquement dans une ligne du décompte, noyée entre
-            cinq autres, alors que c'est elle qu'on suit d'une question à
-            l'autre. */}
-        {serie > 0 && (
-          <span
-            className="duel-pop ml-auto shrink-0 rounded-full border-[3px] px-2.5 py-1 text-sm font-black leading-none"
-            style={{
-              background: "var(--candy-gold)",
-              borderColor: "rgba(0,0,0,0.25)",
-              color: "var(--candy-ink)",
-              transform: "rotate(-7deg)",
-              boxShadow: "0 2px 0 rgba(0,0,0,0.25)",
-            }}
-            title={`${serie} bonnes réponses d'affilée`}
-          >
-            🔥 ×{serie}
-          </span>
-        )}
+        {/* Le macaron de série ne vit plus ici : un autocollant se colle et
+            reste collé, et celui-ci ne paraissait qu'à l'instant où la série
+            rapportait des points. Il est passé dans les marges du projecteur,
+            où il tient tant que la série tient — voir
+            components/quiz/reveal/stickers.tsx. */}
       </div>
 
       {/* La certitude, à la taille de la question.

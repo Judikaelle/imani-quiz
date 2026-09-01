@@ -210,10 +210,8 @@ export function DebugPanel() {
               choice="Le lac Tchad"
               correct={gauche.juste}
               answeredMs={3400}
-              breakdown={null}
               showStake
               showChoice
-              showPoints={false}
             />
             <PlayerColumn
               key={`d-${prise}`}
@@ -225,10 +223,8 @@ export function DebugPanel() {
               choice="Le lac Assal"
               correct={droite.juste}
               answeredMs={5900}
-              breakdown={null}
               showStake
               showChoice
-              showPoints={false}
             />
           </div>
         </div>

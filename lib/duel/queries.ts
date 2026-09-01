@@ -675,6 +675,9 @@ export interface DuelState {
   myAnswered: boolean;
   /** Certainty rated — which is what commits the answer, so answered-but-unrated is a state of its own. */
   myStaked: boolean;
+  /** Mes propres horodatages, tels que le serveur les a retenus — voir le chrono du mode debug. */
+  myAnsweredAtMs: number | null;
+  myStakedAtMs: number | null;
   opponentAnswered: boolean;
   opponentStaked: boolean;
   /** Question the shared reveal is showing, once the duel is finished. */
@@ -875,6 +878,8 @@ export async function readDuelState(duelId: string, viewerUsername: string): Pro
 
   let myAnswered = false;
   let myStaked = false;
+  let myAnsweredAtMs: number | null = null;
+  let myStakedAtMs: number | null = null;
   let opponentAnswered = false;
   let opponentStaked = false;
   let results: DuelResultRow[] | null = null;
@@ -886,6 +891,12 @@ export async function readDuelState(duelId: string, viewerUsername: string): Pro
     const theirs = currentAnswers.find((a) => a.username !== viewerUsername);
     myAnswered = !!mine;
     myStaked = mine?.confidence != null;
+    // Mes propres horodatages, tels que le serveur les a retenus. Ce n'est pas
+    // une fuite : savoir en combien de temps j'ai répondu ne dit rien de la
+    // bonne réponse. Ils servent au chrono du mode debug, qui compare ce que
+    // le navigateur a vu à ce que le serveur a écrit.
+    myAnsweredAtMs = mine?.answeredAtMs ?? null;
+    myStakedAtMs = mine?.stakedAtMs ?? null;
     opponentAnswered = !!theirs;
     opponentStaked = theirs?.confidence != null;
   } else if (session.status === "finished") {
@@ -938,6 +949,8 @@ export async function readDuelState(duelId: string, viewerUsername: string): Pro
     timerSeconds: Math.round(limitMs / 1000),
     myAnswered,
     myStaked,
+    myAnsweredAtMs,
+    myStakedAtMs,
     opponentAnswered,
     opponentStaked,
     revealIndex: session.revealIndex,

@@ -18,7 +18,9 @@ export async function jouerCetteQuestion(questionId: string) {
   const username = await getSessionUsername();
   if (!peutDebugger(username)) throw new Error("Réservé au mode debug.");
   const { id } = await createDuelSurQuestions(username!, [questionId]);
-  redirect(`/duel/${id}`);
+  // `?debug=1` allume le chrono de mise au point : c'est bien pour l'observer
+  // qu'on joue une question depuis ici.
+  redirect(`/duel/${id}?debug=1`);
 }
 
 /**
