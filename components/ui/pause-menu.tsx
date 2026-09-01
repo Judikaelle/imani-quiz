@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { IconVolume } from "@/components/ui/icons";
+import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
 import { useMasterVolume, writeMaster } from "@/lib/audio";
 import { usePartieEnCours } from "@/lib/nav/partie";
 import { demandeConfirmation } from "@/lib/nav/routes";
@@ -44,6 +45,11 @@ export function PauseMenu() {
   // page d'arrivée n'a aucun sens. Ajusté pendant le rendu et non dans un
   // effet — c'est le motif que React prévoit pour dériver un état d'une
   // valeur qui change, et le seul que la configuration eslint accepte.
+  // `aria-modal` promet que rien n'existe derrière : le piège tient la
+  // promesse, et rend le focus d'où il venait en se refermant.
+  const boite = useRef<HTMLDivElement>(null);
+  usePiegeAFocus(boite, ouvert);
+
   const [dernierChemin, setDernierChemin] = useState(pathname);
   if (dernierChemin !== pathname) {
     setDernierChemin(pathname);
@@ -60,7 +66,7 @@ export function PauseMenu() {
 
   return (
     <div role="dialog" aria-modal="true" aria-labelledby="titre-pause" className="fixed inset-0 z-[60] grid place-items-center bg-black/70 px-6">
-      <div className="candy-card w-full max-w-sm p-8">
+      <div ref={boite} className="candy-card w-full max-w-sm p-8">
         <p id="titre-pause" className="candy-title mb-1 text-center text-4xl" style={{ color: "var(--candy-gold)" }}>
           {enPartie ? "Pause" : "Menu"}
         </p>
