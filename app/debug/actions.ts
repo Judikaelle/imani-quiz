@@ -30,7 +30,22 @@ export async function jouerCetteQuestion(questionId: string) {
  * avant écriture : ils viennent du navigateur, et le barème n'a pas à se
  * défendre contre un temps de réponse négatif.
  */
-export async function ouvrirRevealDeDebug(reglages: ReglageQuestion[], timerSeconds = DUEL_TIMER_SECONDS) {
+export async function ouvrirRevealDeDebug(reglages: ReglageQuestion[]) {
+  redirect(`/duel/${await fabriquerPartie(reglages)}`);
+}
+
+/**
+ * La même partie, mais ouverte sur le récapitulatif.
+ *
+ * `?recap=1` saute le projecteur : c'est l'écran de fin qu'on vient regarder,
+ * et le traverser à chaque essai coûtait une minute pour trois secondes
+ * d'observation.
+ */
+export async function ouvrirRecapDeDebug(reglages: ReglageQuestion[]) {
+  redirect(`/duel/${await fabriquerPartie(reglages)}?recap=1`);
+}
+
+async function fabriquerPartie(reglages: ReglageQuestion[], timerSeconds = DUEL_TIMER_SECONDS): Promise<string> {
   const username = await getSessionUsername();
   if (!peutDebugger(username)) throw new Error("Réservé au mode debug.");
   const propres = assainirReglages(reglages, timerSeconds * 1000);
@@ -42,5 +57,5 @@ export async function ouvrirRevealDeDebug(reglages: ReglageQuestion[], timerSeco
     propres.map((r, i) => ({ questionId: questionIds[i], moi: r.moi, lui: r.lui })),
     timerSeconds,
   );
-  redirect(`/duel/${id}`);
+  return id;
 }

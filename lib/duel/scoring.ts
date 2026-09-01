@@ -212,6 +212,22 @@ interface ScorableAnswer {
   confidence: Confidence | null;
 }
 
+/**
+ * Le temps de réponse d'un tour : celui de l'engagement, pas celui du clic
+ * sur la proposition.
+ *
+ * C'est le geste qui compte le tour pour terminé. Cliquer une proposition ne
+ * l'est pas — on peut encore en changer, et le chrono continue de courir
+ * jusqu'à ce qu'on annonce sa certitude. Départager deux joueurs sur le
+ * premier clic revenait à chronométrer une hésitation plutôt qu'une réponse.
+ *
+ * Repli sur le clic de proposition pour les réponses écrites avant que
+ * stakedAtMs n'existe : c'était alors la seule date disponible.
+ */
+export function tempsDeReponse(a: { answeredAtMs: number; stakedAtMs?: number | null }): number {
+  return a.stakedAtMs ?? a.answeredAtMs;
+}
+
 function emptySummary(): DuelPlayerSummary {
   return { points: 0, correct: 0, answered: 0, bestCombo: 0, averageMs: null, fastest: 0, perQuestion: new Map() };
 }
@@ -259,7 +275,7 @@ function scorePlayer(
     }
 
     summary.answered++;
-    times.push(answer.answeredAtMs);
+    times.push(tempsDeReponse(answer));
     run = answer.correct ? run + 1 : 0;
     if (answer.correct) {
       summary.correct++;
@@ -271,7 +287,9 @@ function scorePlayer(
       confidence: answer.confidence,
       combo: run,
       speedBonus: answer.correct && gagneLaVitesse(qid),
-      answeredAtMs: answer.answeredAtMs,
+      // Le temps du tour, pas celui de la proposition : c'est lui qu'on
+      // affiche et qu'on fait courir au projecteur.
+      answeredAtMs: tempsDeReponse(answer),
       stakedAtMs: answer.stakedAtMs,
       limitMs,
     });
@@ -307,8 +325,8 @@ export function scoreDuel(
   for (const qid of questionIds) {
     const h = trouver(hostUsername, qid);
     const g = guestUsername ? trouver(guestUsername, qid) : undefined;
-    if (!h?.correct || !g?.correct || h.answeredAtMs === g.answeredAtMs) continue;
-    vainqueurVitesse.set(qid, h.answeredAtMs < g.answeredAtMs ? hostUsername : guestUsername!);
+    if (!h?.correct || !g?.correct || tempsDeReponse(h) === tempsDeReponse(g)) continue;
+    vainqueurVitesse.set(qid, tempsDeReponse(h) < tempsDeReponse(g) ? hostUsername : guestUsername!);
   }
 
   const host = scorePlayer(
@@ -329,8 +347,8 @@ export function scoreDuel(
   for (const qid of questionIds) {
     const h = trouver(hostUsername, qid);
     const g = guestUsername ? trouver(guestUsername, qid) : undefined;
-    if (h && (!g || h.answeredAtMs < g.answeredAtMs)) host.fastest++;
-    else if (g && (!h || g.answeredAtMs < h.answeredAtMs)) guest.fastest++;
+    if (h && (!g || tempsDeReponse(h) < tempsDeReponse(g))) host.fastest++;
+    else if (g && (!h || tempsDeReponse(g) < tempsDeReponse(h))) guest.fastest++;
   }
   return { host, guest };
 }

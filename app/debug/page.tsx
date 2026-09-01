@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
+import { ouvrirRecapDeDebug, ouvrirRevealDeDebug } from "@/app/debug/actions";
+import { AnimationsPanel } from "@/components/debug/animations-panel";
 import { DebugPanel } from "@/components/debug/debug-panel";
+import { PartieReglable } from "@/components/debug/partie-reglable";
 import { MatchSimulator } from "@/components/debug/match-simulator";
 import { QuestionsTable } from "@/components/debug/questions-table";
 import { ScoreSimulator } from "@/components/debug/score-simulator";
@@ -34,6 +37,8 @@ const ONGLETS = [
   { id: "corpus", label: "Corpus" },
   { id: "questions", label: "Questions" },
   { id: "projecteur", label: "Projecteur" },
+  { id: "recap", label: "Récapitulatif" },
+  { id: "animations", label: "Animations" },
   { id: "playoffs", label: "Playoffs" },
   { id: "bareme", label: "Barème" },
   { id: "systeme", label: "Système" },
@@ -173,7 +178,28 @@ export default async function DebugPage({
             />
           )}
 
-          {onglet === "projecteur" && <DebugPanel />}
+          {onglet === "projecteur" && (
+            <div className="flex flex-col gap-8">
+              <PartieReglable
+                titre="Ouvrir un vrai projecteur"
+                quoi="Fabrique une partie déjà jouée sur de vraies questions, et ouvre son reveal."
+                libelleBouton="Ouvrir le reveal"
+                ouvrir={ouvrirRevealDeDebug}
+              />
+              <DebugPanel />
+            </div>
+          )}
+
+          {onglet === "recap" && (
+            <PartieReglable
+              titre="Ouvrir un récapitulatif"
+              quoi="La même partie fabriquée, mais ouverte directement sur l'écran de fin — sans traverser le projecteur."
+              libelleBouton="Ouvrir le récapitulatif"
+              ouvrir={ouvrirRecapDeDebug}
+            />
+          )}
+
+          {onglet === "animations" && <AnimationsPanel />}
 
           {onglet === "playoffs" && <MatchSimulator />}
 

@@ -52,9 +52,15 @@ export async function joinLatestDuelAction(): Promise<JoinDuelResult> {
 
 // Only the choice crosses the wire: submitDuelAnswer grades it and times it
 // against the server's own clock.
-export async function submitDuelAnswerAction(duelId: string, questionId: string, choice: string) {
+export async function submitDuelAnswerAction(
+  duelId: string,
+  questionId: string,
+  choice: string,
+  /** Le temps mesuré par le navigateur, borné côté serveur — voir tempsRetenu. */
+  annonceMs?: number,
+) {
   const username = await requireUsername();
-  await submitDuelAnswer(duelId, username, questionId, choice);
+  await submitDuelAnswer(duelId, username, questionId, choice, annonceMs);
 }
 
 export async function startDuelRevealAction(duelId: string) {
@@ -72,9 +78,14 @@ export async function skipDuelRevealBeatsAction(duelId: string, totalBeatMs: num
   await skipDuelRevealBeats(duelId, username, totalBeatMs);
 }
 
-export async function setDuelConfidenceAction(duelId: string, questionId: string, confidence: Confidence) {
+export async function setDuelConfidenceAction(
+  duelId: string,
+  questionId: string,
+  confidence: Confidence,
+  annonceMs?: number,
+) {
   const username = await requireUsername();
-  await setDuelConfidence(duelId, username, questionId, confidence);
+  await setDuelConfidence(duelId, username, questionId, confidence, annonceMs);
 }
 
 export async function abandonDuelAction(duelId: string) {

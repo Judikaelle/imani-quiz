@@ -115,6 +115,18 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
   await expect(page.getByText("points pour cette réponse")).toBeVisible();
 });
 
+test("le debug ouvre aussi le récapitulatif, sans traverser le projecteur", async ({ page }) => {
+  // Le pendant du parcours ci-dessous : l'écran de fin se regarde souvent, et
+  // le traverser à chaque essai coûtait une minute pour trois secondes.
+  await seConnecter(page, "Pierre", "pierre");
+  await page.goto("/debug?onglet=recap");
+  await page.getByRole("button", { name: "Ouvrir le récapitulatif" }).click();
+  await page.waitForURL(/\/duel\/[0-9a-f-]+\?recap=1$/, { timeout: 60_000 });
+  await expect(page.getByRole("heading", { name: /Victoire|Défaite|Égalité/ })).toBeVisible({ timeout: 30_000 });
+  // Le projecteur n'a pas été proposé : c'est tout l'objet du raccourci.
+  await expect(page.getByRole("button", { name: "Lancer le reveal" })).toHaveCount(0);
+});
+
 test("le debug fabrique une partie et ouvre son vrai reveal", async ({ page }) => {
   // La promesse du panneau est qu'on tombe sur le *vrai* écran, pas sur une
   // maquette. Ce parcours la vérifie en suivant la redirection : une partie
@@ -122,7 +134,7 @@ test("le debug fabrique une partie et ouvre son vrai reveal", async ({ page }) =
   // son projecteur doit se lancer comme celui d'une partie jouée.
   await seConnecter(page, "Pierre", "pierre");
   await page.goto("/debug?onglet=projecteur");
-  await expect(page.getByRole("heading", { name: "Une partie entière" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Ouvrir un vrai projecteur" })).toBeVisible();
 
   await page.getByRole("button", { name: "🎲 Randomiser" }).click();
   await page.getByRole("button", { name: "Ouvrir le reveal" }).click();
