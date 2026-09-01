@@ -15,6 +15,7 @@ import { TimeDuel } from "@/components/quiz/reveal/time-duel";
 import { useSharedClock } from "@/components/quiz/reveal/use-shared-clock";
 import { playerName } from "@/lib/duel/display";
 import { explicationCourte } from "@/lib/quiz/explication";
+import { styleDeBonneReponse } from "@/lib/quiz/typo";
 import { facteurDeTempo, readTempo } from "@/lib/settings";
 import { serieALaQuestion } from "@/lib/duel/serie";
 import { caracteresTapes } from "@/lib/duel/lecture";
@@ -376,7 +377,16 @@ export function DuelReveal({
             <p className="text-[0.65rem] font-black uppercase tracking-[0.25em] text-muted-foreground">La bonne réponse</p>
             {shown.answer ? (
               <>
-                <p className="duel-sweep candy-title max-w-full break-words text-3xl" style={{ color: "var(--candy-win)" }}>
+                {/* Le corps suit la longueur : le corpus mêle des réponses
+                    d'un mot et des définitions de deux cents caractères, et
+                    les secondes remplissaient la carte entière au corps des
+                    premières, poussant le décompte hors de l'écran. On
+                    rapetisse plutôt qu'on ne tronque — une réponse coupée ne
+                    se vérifie plus, et c'est ce qu'on vient lire. */}
+                <p
+                  className={`duel-sweep max-w-full break-words ${styleDeBonneReponse(row.question.answer)}`}
+                  style={{ color: "var(--candy-win)" }}
+                >
                   {row.question.answer}
                 </p>
                 {/* La description seule, sans sa source : le projecteur n'est
