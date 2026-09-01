@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { DuelChart } from "@/components/quiz/duel-chart";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
 import { MOOD, titleFor } from "@/components/quiz/reveal/headline";
+import { Decompte } from "@/components/quiz/reveal/decompte";
+import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { PlayerColumn } from "@/components/quiz/reveal/player-column";
 import { RevealGate } from "@/components/quiz/reveal/reveal-gate";
 import { ScoreBoard } from "@/components/quiz/reveal/score-board";
@@ -84,7 +86,7 @@ export function DuelReveal({
   const [demande, setDemande] = useState<{ index: number; vote: RevealVote } | null>(null);
   const monVote = state.myRevealVote ?? (demande?.index === state.revealIndex ? demande.vote : null);
   const demander = (vote: RevealVote) => {
-    if (monVote) return;
+    if (monVote === vote) return;
     setDemande({ index: state.revealIndex, vote });
     onVote(vote);
   };
@@ -245,17 +247,25 @@ export function DuelReveal({
           >
             Tout afficher
           </button>
-        ) : (
+        ) : isHost ? (
           <button
             type="button"
             onClick={() => demander("suite")}
-            disabled={monVote !== null}
             data-gamepad-default=""
-            className="duel-pop candy-btn px-5 py-2 text-sm text-white disabled:opacity-60"
+            className="duel-pop candy-btn px-5 py-2 text-sm text-white"
             style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
           >
-            {monVote === "suite" ? "En attente…" : last ? "Voir le résultat" : "Question suivante ›"}
+            {last ? "Voir le résultat" : "Question suivante ›"}
           </button>
+        ) : (
+          // L'invité ne fait pas avancer le projecteur : quelqu'un doit donner
+          // le rythme d'une séance qu'on regarde à deux, et c'est celui qui a
+          // lancé la partie. Le dire, plutôt que de laisser un bouton absent
+          // faire croire à un écran figé.
+          <span className="duel-rise text-xs text-muted-foreground">
+            <span className="duel-pulse mr-1.5 inline-block size-2 rounded-full bg-sky-500 align-middle" />
+            {them} donne le rythme…
+          </span>
         )}
         <div className="flex items-center gap-1.5">
           {/* Le nom du temps fort n'apparaît qu'une fois la bonne réponse
@@ -295,10 +305,13 @@ export function DuelReveal({
             // eslint-disable-next-line @next/next/no-img-element -- illustration distante (Wikimedia), pas un asset local optimisable
             <img src={row.question.image} alt="" className="duel-rise mx-auto mb-3 max-h-28 w-auto rounded-xl border-[3px] border-foreground/15 object-contain" />
           )}
-          <p className="line-clamp-3 text-center text-xl font-extrabold leading-snug sm:text-2xl">
-            {text.slice(0, typed)}
-            {typed < text.length && <span className="duel-caret font-normal text-muted-foreground">▌</span>}
-          </p>
+          <MachineAEcrire
+            texte={text}
+            depuisMs={elapsedMs}
+            fenetreMs={TYPING_WINDOW_MS}
+            debutMs={TYPING_START_MS}
+            className="line-clamp-3 text-center text-xl font-extrabold leading-snug sm:text-2xl"
+          />
         </div>
 
         {/* shrink-0 : les colonnes prennent la hauteur de leur contenu, et
@@ -355,6 +368,10 @@ export function DuelReveal({
           />
         </div>
 
+        {/* Le décompte, sous les colonnes et non dedans : deux additions à la
+            même hauteur se comparent d'un regard. */}
+        {shown.points && <Decompte mien={myBreakdown} sien={theirBreakdown} me={me} them={them} avatarMien={isHost ? state.hostAvatar : state.guestAvatar} avatarSien={isHost ? state.guestAvatar : state.hostAvatar} />}
+
         {shown.timeline && myMs !== null && theirMs !== null && (
           <TimeDuel
             myMs={myMs}
@@ -362,6 +379,8 @@ export function DuelReveal({
             limitMs={myBreakdown?.limitMs ?? theirBreakdown?.limitMs ?? Math.max(myMs, theirMs)}
             me={me}
             them={them}
+            avatarMien={isHost ? state.hostAvatar : state.guestAvatar}
+            avatarSien={isHost ? state.guestAvatar : state.hostAvatar}
             // Le point de vitesse est repris du décompte plutôt que recalculé :
             // la frise ne peut pas désigner quelqu'un que le barème n'a pas payé.
             vainqueur={myBreakdown?.speedBonus ? me : theirBreakdown?.speedBonus ? them : null}
@@ -390,7 +409,7 @@ export function DuelReveal({
           <button
             type="button"
             onClick={() => demander("recap")}
-            disabled={monVote !== null}
+            disabled={monVote === "recap"}
             className="candy-btn bg-card px-4 py-2 text-xs disabled:opacity-60"
           >
             {monVote === "recap" ? "En attente…" : "Passer au récapitulatif ›"}
@@ -404,16 +423,17 @@ export function DuelReveal({
       <RaccourciValider
         onValider={() => {
           if (!done) onSkipBeats(script.totalMs);
-          else demander("suite");
+          // Dérouler la carte est à tout le monde — on ne fait qu'accélérer
+          // ce qui allait arriver. Passer à la suivante est à l'hôte.
+          else if (isHost) demander("suite");
         }}
       />
 
       <AttenteDuel
-        moi={monVote}
-        eux={state.opponentRevealVote}
+        moi={monVote === "recap" ? "recap" : null}
+        eux={state.opponentRevealVote === "recap" ? "recap" : null}
         them={them}
-        last={last}
-        onVote={onVote}
+        onVote={demander}
       />
     </>
   );
@@ -458,31 +478,28 @@ function RaccourciValider({ onValider }: { onValider: () => void }) {
 }
 
 /**
- * La fenêtre d'attente entre les deux joueurs.
+ * La fenêtre d'attente sur le récapitulatif.
  *
- * Le projecteur avançait à la première pression venue : celui qui lisait
- * encore son décompte se faisait couper. Chacun se prononce donc, et cette
- * fenêtre dit où en est l'autre — et propose le même geste à qui ne s'est pas
- * encore prononcé, pour qu'attendre ne soit jamais la seule option offerte.
+ * Filer au récapitulatif escamote ce que l'autre n'a peut-être pas fini de
+ * lire, et ne se rattrape pas : les deux doivent le vouloir. Cette fenêtre dit
+ * où en est l'autre, et propose le même geste à qui ne s'est pas encore
+ * prononcé — pour qu'attendre ne soit jamais la seule option offerte.
  *
- * Elle ne s'affiche que si quelqu'un a voté : sans vote, rien ne recouvre le
- * projecteur.
+ * L'avance d'une carte à l'autre, elle, n'attend personne : elle appartient à
+ * l'hôte, et rien ne s'affiche ici pour elle.
  */
 function AttenteDuel({
   moi,
   eux,
   them,
-  last,
   onVote,
 }: {
   moi: RevealVote | null;
   eux: RevealVote | null;
   them: string;
-  last: boolean;
   onVote: (vote: RevealVote) => void;
 }) {
   if (!moi && !eux) return null;
-  const nom = (v: RevealVote) => (v === "recap" ? "le récapitulatif" : last ? "le résultat" : "la question suivante");
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-6 z-40 flex justify-center px-4">
@@ -490,12 +507,12 @@ function AttenteDuel({
         {moi && (
           <span className="flex items-center gap-2">
             <span className="duel-pulse inline-block size-2 rounded-full bg-emerald-500" />
-            Tu demandes {nom(moi)}.
+            Tu demandes le récapitulatif.
           </span>
         )}
         {eux ? (
           <span className="font-black" style={{ color: "var(--candy-gold)" }}>
-            {them} demande {nom(eux)}.
+            {them} demande le récapitulatif.
           </span>
         ) : (
           <span className="text-muted-foreground">En attente de {them}…</span>
@@ -511,7 +528,7 @@ function AttenteDuel({
             className="candy-btn px-4 py-1.5 text-xs text-white"
             style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
           >
-            D&apos;accord, {nom(eux)}
+            D&apos;accord, le récapitulatif
           </button>
         )}
       </div>

@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 
 import {
   DUEL_LECTURE_MS,
+  avanceeDeFrappe,
   caracteresTapes,
   chiffreDuDecompte,
   depuisDebutDeLecture,
@@ -64,6 +65,23 @@ describe("frappe de l'énoncé", () => {
       assert.ok(n <= texte.length);
       precedent = n;
     }
+  });
+
+  it("dit où en est la lettre qui s'écrit, pas seulement combien sont posées", () => {
+    // C'est cette fraction qui lisse la frappe : sans elle, chaque lettre
+    // surgit d'un coup et l'énoncé se lit par saccades.
+    // Le rythme réel de ce texte : la fenêtre de frappe divisée par sa
+    // longueur, plafonnée — les mêmes constantes que le module.
+    const parCaractere = Math.min(110, (DUEL_LECTURE_MS - 900) / texte.length);
+    const a = avanceeDeFrappe(texte, 200 + parCaractere * 3.5);
+    assert.equal(a.ecrits, 3);
+    assert.ok(a.fraction > 0.4 && a.fraction < 0.6, `fraction inattendue : ${a.fraction}`);
+  });
+
+  it("cesse de fractionner une fois l'énoncé posé", () => {
+    const a = avanceeDeFrappe(texte, 10 * DUEL_LECTURE_MS);
+    assert.equal(a.ecrits, texte.length);
+    assert.equal(a.fraction, 1, "une lettre qui n'existe pas ne peut pas être à moitié écrite");
   });
 
   it("ne met pas une question courte au ralenti", () => {
