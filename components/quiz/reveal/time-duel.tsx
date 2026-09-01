@@ -132,6 +132,7 @@ export function TimeDuel({
   avatarSien,
   vainqueur,
   graine = "",
+  facteur = 1,
 }: {
   myMs: number;
   theirMs: number;
@@ -144,6 +145,8 @@ export function TimeDuel({
   vainqueur?: string | null;
   /** De quoi tirer les allures — l'identifiant de la question suffit. */
   graine?: string;
+  /** Le rythme du projecteur : la course dure ce que dure son temps. */
+  facteur?: number;
 }) {
   const span = Math.max(limitMs, myMs, theirMs, 1);
   const gap = Math.abs(myMs - theirMs);
@@ -173,7 +176,7 @@ export function TimeDuel({
             // Le plus lent occupe toute la course ; l'autre s'arrête d'autant
             // plus tôt qu'il a répondu vite. C'est là qu'est le suspense : on
             // regarde qui va s'immobiliser en premier.
-            dureeMs={Math.max(COURSE_MIN_MS, Math.round((COURSE_MS * c.ms) / lent))}
+            dureeMs={Math.max(COURSE_MIN_MS * facteur, Math.round((COURSE_MS * facteur * c.ms) / lent))}
             allure={allureDe(c.graine)}
             gagne={vainqueur === c.who}
           />
@@ -182,7 +185,7 @@ export function TimeDuel({
 
       <p
         className="duel-pop mt-1.5 text-center text-base font-black"
-        style={{ animationDelay: `${COURSE_MS + 200}ms` }}
+        style={{ animationDelay: `${(COURSE_MS + 200) * facteur}ms` }}
       >
         {gap === 0 ? (
           <span className="text-muted-foreground">Le même temps au dixième — personne ne prend le point.</span>

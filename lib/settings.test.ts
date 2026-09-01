@@ -1,6 +1,16 @@
 import assert from "node:assert/strict";
-import test from "node:test";
-import { MUSIC_VOLUME_EVENT, readFxVolume, readMusicVolume, SETTINGS_DEFAULTS, writeMusicVolume } from "./settings";
+import test, { describe, it } from "node:test";
+import {
+  facteurDeTempo,
+  MUSIC_VOLUME_EVENT,
+  readFxVolume,
+  readMusicVolume,
+  readTempo,
+  SETTINGS_DEFAULTS,
+  TEMPOS,
+  writeMusicVolume,
+  writeTempo,
+} from "./settings";
 
 const store = new Map<string, string>();
 const ecoutes: string[] = [];
@@ -47,4 +57,35 @@ test("régler la musique prévient le lecteur en cours", () => {
   ecoutes.length = 0;
   writeMusicVolume(0.4);
   assert.deepEqual(ecoutes, [MUSIC_VOLUME_EVENT]);
+});
+
+describe("le rythme du projecteur", () => {
+  it("laisse le déroulé intact au réglage normal", () => {
+    assert.equal(facteurDeTempo("normal"), 1);
+  });
+
+  it("allonge pour le rythme posé, raccourcit pour le rapide", () => {
+    assert.ok(facteurDeTempo("pose") > 1, "« posé » doit allonger les temps");
+    assert.ok(facteurDeTempo("rapide") < 1, "« rapide » doit les raccourcir");
+  });
+
+  it("retombe sur 1 pour un réglage inconnu", () => {
+    // La valeur vient de localStorage : elle peut avoir été écrite par une
+    // version d'avant, ou à la main. Un facteur nul figerait le projecteur.
+    // @ts-expect-error — exactement ce qu'une clé périmée peut contenir
+    assert.equal(facteurDeTempo("turbo"), 1);
+  });
+
+  it("ne propose que des facteurs qui font avancer le temps", () => {
+    for (const t of TEMPOS) assert.ok(t.facteur > 0, `${t.id} : facteur ${t.facteur}`);
+  });
+
+  it("retient le réglage écrit, et retombe sur « normal » sans lui", () => {
+    store.clear();
+    assert.equal(readTempo(), "normal");
+    writeTempo("rapide");
+    assert.equal(readTempo(), "rapide");
+    store.set("duel-tempo", "turbo");
+    assert.equal(readTempo(), "normal", "une valeur inconnue ne doit pas passer");
+  });
 });

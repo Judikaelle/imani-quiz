@@ -59,10 +59,13 @@ export function PointsBreakdown({
   tone,
   /** Décale toute la ligne, pour que les deux joueurs ne s'additionnent pas en même temps. */
   retardMs = 0,
+  facteur = 1,
 }: {
   detail: DuelPointsBreakdown;
   tone: string;
   retardMs?: number;
+  /** Le rythme du projecteur : les termes s'écrivent à la même vitesse que le reste. */
+  facteur?: number;
 }) {
   const termes = termesDe(detail);
   const net = detail.points - detail.saignee;
@@ -73,7 +76,7 @@ export function PointsBreakdown({
         <span
           key={terme.quoi}
           className="duel-rise inline-flex items-baseline gap-1 rounded-full bg-accent px-2 py-0.5"
-          style={{ animationDelay: `${retardMs + i * PAS_MS}ms` }}
+          style={{ animationDelay: `${retardMs + i * PAS_MS * facteur}ms` }}
         >
           <span className="text-muted-foreground">{terme.quoi}</span>
           <span
@@ -86,7 +89,7 @@ export function PointsBreakdown({
       ))}
       <span
         className="duel-pop ml-auto text-xl font-black tabular-nums"
-        style={{ color: tone, animationDelay: `${retardMs + termes.length * PAS_MS}ms` }}
+        style={{ color: tone, animationDelay: `${retardMs + termes.length * PAS_MS * facteur}ms` }}
       >
         {signe(net)}
       </span>

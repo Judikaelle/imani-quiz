@@ -1128,7 +1128,11 @@ button:not(:disabled),
      l'état d'avant : sans elle (mouvement réduit), la couleur est simplement
      là, ce qui est bien ce qu'on veut dire. */
   clip-path: circle(150% at 50% 96%);
-  animation: duel-wash-fill 700ms cubic-bezier(0.3, 0.9, 0.25, 1) 200ms both;
+  /* La capsule se pose d'abord (duel-capsule-land, 620 ms), et se peint
+     ensuite. Les deux tenaient dans deux temps du projecteur ; ils tiennent
+     maintenant dans un seul, et c'est ce retard qui garde l'ordre : on voit ce
+     que chacun a répondu avant de savoir si c'est juste. */
+  animation: duel-wash-fill 700ms cubic-bezier(0.3, 0.9, 0.25, 1) 720ms both;
 }
 /* Les taches, posées par le composant : chacune sa position, sa taille et son
    retard. Elles restent sous la vague, qui finit par les avaler. */

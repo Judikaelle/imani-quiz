@@ -83,10 +83,14 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
   await page.getByRole("link", { name: "Vérifiées sans astuce" }).click();
   await expect(page).toHaveURL(/statut=sans-astuce/);
 
-  await page.getByRole("navigation", { name: "Sections du debug" }).getByRole("link", { name: "Projecteur" }).click();
+  // Le contrôle élément par élément vit dans l'onglet Animations : on y
+  // regarde une pièce isolée, là où « Projecteur » ouvre une vraie partie.
+  await page.getByRole("navigation", { name: "Sections du debug" }).getByRole("link", { name: "Animations" }).click();
   await expect(page.getByRole("button", { name: "la-chatte" })).toBeVisible();
   await page.getByRole("button", { name: "double-faute" }).click();
   await expect(page.getByText(/carton « /)).toBeVisible();
+  // Et les pièces du reveal se rejouent chacune de son côté.
+  await expect(page.getByRole("heading", { name: "La course des temps" })).toBeVisible();
 
   // Une question se joue depuis sa fiche : le seul chemin pour la voir rendue
   // en jeu sans attendre qu'elle tombe au tirage.
@@ -142,4 +146,17 @@ test("le debug fabrique une partie et ouvre son vrai reveal", async ({ page }) =
   await page.waitForURL(/\/duel\/[0-9a-f-]+$/, { timeout: 60_000 });
   await page.getByRole("button", { name: "Lancer le reveal" }).click();
   await expect(page.getByText("La bonne réponse")).toBeVisible({ timeout: 40_000 });
+});
+
+test("le rythme du reveal se règle et se retient", async ({ page }) => {
+  // Réglage d'appareil, comme le son : il doit survivre au rechargement,
+  // sinon il faudrait le reposer à chaque partie.
+  await seConnecter(page);
+  await page.goto("/options");
+  await expect(page.getByRole("heading", { name: "Rythme du reveal" }).or(page.getByText("Rythme du reveal"))).toBeVisible();
+  const rapide = page.getByRole("button", { name: "Rapide" });
+  await rapide.click();
+  await expect(rapide).toHaveAttribute("aria-pressed", "true");
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Rapide" })).toHaveAttribute("aria-pressed", "true");
 });
