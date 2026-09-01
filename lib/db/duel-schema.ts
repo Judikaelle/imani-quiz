@@ -1,5 +1,5 @@
 /**
- * Ce que Tricky Quiz possède : les trois tables du jeu.
+ * Ce que Tricky Quiz possède : les tables du jeu, et son journal d'erreurs.
  *
  * Séparé de schema.ts, qui décrit le contenu appartenant à Hyphe. C'est ce
  * fichier — et lui seul — que drizzle-kit lit pour produire les migrations de
@@ -10,4 +10,4 @@
  * demanderait de dupliquer les types partagés, et la frontière qui compte est
  * celle du droit d'écriture, pas celle du fichier.
  */
-export { duelAnswer, duelMatch, duelSession } from "./schema";
+export { appError, duelAnswer, duelMatch, duelSession } from "./schema";

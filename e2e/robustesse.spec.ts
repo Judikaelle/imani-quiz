@@ -65,3 +65,25 @@ test("le journal des erreurs n'est pas une adresse publique", async ({ page, req
   // Un corps qui n'a pas la bonne forme est refusé plutôt qu'écrit.
   expect(await envoyer({ ou: 12 })).toBe(400);
 });
+
+test("une erreur remontée se retrouve dans le mode debug", async ({ page }) => {
+  // Le journal de l'hébergeur suppose d'aller le consulter — donc de savoir
+  // qu'il s'est passé quelque chose. C'est tout l'objet de cette table.
+  await seConnecter(page, "Pierre", "pierre");
+  const marque = `parcours-${Date.now()}`;
+  await page.evaluate(async (m) => {
+    await fetch("/api/erreur", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ message: m, ou: "parcours" }),
+    });
+  }, marque);
+
+  await page.goto("/debug?onglet=systeme");
+  await expect(page.getByRole("heading", { name: "Erreurs remontées" })).toBeVisible();
+  await expect(page.getByText(marque)).toBeVisible({ timeout: 20_000 });
+
+  // Et le brouilleur de réseau est à portée, sur le même écran.
+  await expect(page.getByRole("heading", { name: "Réseau" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Coupé" })).toBeVisible();
+});

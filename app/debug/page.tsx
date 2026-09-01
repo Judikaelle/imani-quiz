@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { ouvrirRecapDeDebug, ouvrirRevealDeDebug } from "@/app/debug/actions";
 import { AnimationsPanel } from "@/components/debug/animations-panel";
+import { JournalErreurs } from "@/components/debug/journal-erreurs";
+import { ReseauPanel } from "@/components/debug/reseau-panel";
 import { PartieReglable } from "@/components/debug/partie-reglable";
 import { MatchSimulator } from "@/components/debug/match-simulator";
 import { QuestionsTable } from "@/components/debug/questions-table";
@@ -11,6 +13,7 @@ import { GamepadDiagnostic } from "@/components/quiz/gamepad-diagnostic";
 import { DuelStage } from "@/components/quiz/duel-stage";
 import { getSessionUsername } from "@/lib/auth/session";
 import { VERSION } from "@/lib/changelog";
+import { compterErreurs, listerErreurs } from "@/lib/erreurs/journal";
 import { peutDebugger } from "@/lib/debug/acces";
 import { chercherQuestions, STATUTS, type Statut } from "@/lib/debug/questions";
 import { getCorpusStats, getJeuStats } from "@/lib/debug/stats";
@@ -76,6 +79,8 @@ export default async function DebugPage({
   const [corpus, jeu, themes] = await Promise.all([getCorpusStats(), getJeuStats(), listQuizThemes()]);
   const trouvees = onglet === "questions" ? await chercherQuestions(statut, theme, texte, page) : null;
   const duels = onglet === "systeme" ? (await listDuelHistory(username!)).slice(0, 8) : [];
+  const erreurs = onglet === "systeme" ? await listerErreurs(40) : [];
+  const compteErreurs = onglet === "systeme" ? await compterErreurs() : { total: 0, derniere: null };
 
   const lienOnglet = (id: Onglet) => `/debug${id === "corpus" ? "" : `?onglet=${id}`}`;
 
@@ -225,6 +230,27 @@ export default async function DebugPage({
                     ))}
                   </ul>
                 )}
+              </section>
+
+              {/* Les erreurs d'abord : c'est la question qu'on se pose en
+                  arrivant ici, et la seule dont la réponse peut être « oui,
+                  hier soir, chez l'autre ». */}
+              <section>
+                <h2 className="mb-3 text-xl font-black">Erreurs remontées</h2>
+                <JournalErreurs erreurs={erreurs} total={compteErreurs.total} />
+              </section>
+
+              {/* Le brouilleur : on a écrit un sondage qui ralentit et une
+                  bande qui prévient sans jamais pouvoir les regarder
+                  autrement qu'en coupant vraiment le Wi-Fi. */}
+              <section>
+                <h2 className="mb-1 text-xl font-black">Réseau</h2>
+                <p className="mb-3 text-xs text-muted-foreground">
+                  Retarder, perdre ou couper les appels au serveur, pour voir comment le jeu s&apos;en sort.
+                </p>
+                <div className="candy-card p-5">
+                  <ReseauPanel />
+                </div>
               </section>
 
               <section>

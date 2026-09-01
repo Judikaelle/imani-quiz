@@ -1,12 +1,14 @@
 import { getSessionUsername } from "@/lib/auth/session";
+import { enregistrerErreur } from "@/lib/erreurs/journal";
 
 /**
  * Le point de chute des erreurs du navigateur.
  *
- * Elles ne vont pas en base : le journal de l'hébergeur suffit à savoir qu'une
- * chose casse et chez qui, et une table de plus demanderait une migration en
- * production pour un besoin qu'on ne sait pas encore mesurer. Une ligne par
- * erreur, en JSON, cherchable dans `vercel logs`.
+ * Deux destinations, pour deux usages. Le journal de l'hébergeur reçoit une
+ * ligne JSON cherchable — c'est le filet quand c'est la base elle-même qui ne
+ * répond plus. Et la table `app_error`, pour que l'onglet Système du mode
+ * debug les montre : un journal qu'il faut penser à aller consulter ailleurs
+ * ne se consulte pas.
  *
  * Réservé aux sessions ouvertes : sans cette garde, c'est une adresse publique
  * qui écrit dans les journaux de qui veut.
@@ -40,6 +42,15 @@ export async function POST(request: Request) {
       agent: request.headers.get("user-agent")?.slice(0, 200),
     }),
   );
+
+  await enregistrerErreur({
+    username,
+    ou: ou.slice(0, 120),
+    message: message.slice(0, 500),
+    digest: typeof digest === "string" ? digest.slice(0, 120) : undefined,
+    pile: typeof pile === "string" ? pile.slice(0, 2000) : undefined,
+    agent: request.headers.get("user-agent")?.slice(0, 200) ?? undefined,
+  });
 
   return new Response(null, { status: 204 });
 }
