@@ -2,6 +2,7 @@
 
 import { avatarEmoji, avatarLabel } from "@/lib/duel/avatars";
 import { CONFIDENCE_BY_VALUE, type Confidence } from "@/lib/quiz/confidence";
+import { tailleDeCapsule } from "@/lib/quiz/typo";
 
 /**
  * Les taches de peinture de la capsule, écrites en dur plutôt que tirées.
@@ -117,7 +118,9 @@ export function PlayerColumn({
       <div className="flex min-h-12 items-center">
         {showChoice && (
           <p
-            className={`duel-capsule w-full px-4 py-2 text-center text-lg font-black leading-snug${verdict ? " duel-capsule--verdict" : ""}`}
+            className={`duel-capsule w-full break-words px-4 py-2 text-center font-black leading-snug ${tailleDeCapsule(
+              choice ?? "",
+            )}${verdict ? " duel-capsule--verdict" : ""}`}
             style={verdict ? ({ ["--duel-verdict" as string]: verdict } as React.CSSProperties) : undefined}
           >
             {verdict && (

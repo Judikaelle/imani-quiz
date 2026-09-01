@@ -31,15 +31,30 @@ async function main() {
       .run();
     await db.insert(documentType).values({ documentId: docId, typeId }).onConflictDoNothing().run();
     for (let i = 0; i < 8; i++) {
+      // La dernière de chaque thème est volontairement interminable : le
+      // corpus en contient, et c'est le genre de question qui poussait la
+      // mise en page hors de l'écran. Un parcours la joue (voir duel.spec.ts).
+      const longue = i === 7;
       await db
         .insert(quizQuestion)
         .values({
           id: `${theme.slug}-q${i}`,
           documentId: docId,
           mode: "qcm",
-          question: `${theme.nom} — question ${i + 1} ?`,
-          choices: ["A", "B", "C", "D"],
-          answer: "A",
+          question: longue
+            ? "Quelle est la différence entre un animal homéotherme (endotherme) et un animal poïkilotherme (ectotherme), et pourquoi cette distinction compte-t-elle en physiologie comparée ?"
+            : `${theme.nom} — question ${i + 1} ?`,
+          choices: longue
+            ? [
+                "L'homéotherme maintient une température interne constante grâce à sa propre production de chaleur ; le poïkilotherme dépend de la température du milieu extérieur",
+                "Cette distinction ne s'applique qu'aux plantes, jamais aux animaux",
+                "L'homéotherme vit dans l'eau et le poïkilotherme sur la terre ferme",
+                "Les deux termes désignent exactement la même chose en biologie moderne",
+              ]
+            : ["A", "B", "C", "D"],
+          answer: longue
+            ? "L'homéotherme maintient une température interne constante grâce à sa propre production de chaleur ; le poïkilotherme dépend de la température du milieu extérieur"
+            : "A",
           // Une explication comme le corpus en produit : une description, sa
           // source, et une adresse sans la moindre coupure où revenir à la
           // ligne. C'est elle qui débordait de la carte au projecteur, et

@@ -198,7 +198,13 @@ button:not(:disabled),
 /* Chunky button: solid slab, thick rim, and a shadow it sinks into. */
 .candy-btn {
   border: 3px solid color-mix(in srgb, var(--foreground) 18%, transparent);
-  border-radius: 999px;
+  /* La gélule est bornée. Sur une ligne — la quasi-totalité des boutons du
+     jeu — ce rayon dépasse la moitié de la hauteur et le navigateur le
+     ramène à elle : c'est exactement la même gélule qu'avant. Sur deux ou
+     trois lignes, un rayon infini donnait une ellipse, dont la courbe
+     rognait le texte : c'est ce qui arrivait aux propositions longues, et le
+     corpus en contient. */
+  border-radius: 2rem;
   box-shadow: 0 5px 0 var(--candy-shadow);
   font-weight: 800;
   transition:
@@ -1081,7 +1087,11 @@ button:not(:disabled),
 .duel-capsule {
   position: relative;
   overflow: hidden;
-  border-radius: 999px;
+  /* Un rayon borné plutôt qu'un rayon infini. Sur une ligne, il vaut la
+     moitié de la hauteur et donne la gélule voulue ; sur cinq, un rayon
+     infini transformait la capsule en ellipse, et la réponse tombait hors du
+     disque. Le corpus contient des réponses de deux cents caractères. */
+  border-radius: 1.35rem;
   border: 3px solid var(--border);
   transition: border-color 420ms ease;
   animation: duel-capsule-land 620ms cubic-bezier(0.2, 1.35, 0.35, 1);
