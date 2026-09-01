@@ -77,23 +77,24 @@ test("l'espace fait avancer le projecteur, sans viser de bouton", async ({ page 
   await jouerJusquAuProjecteur(page);
   await page.getByRole("button", { name: "Lancer le reveal" }).click();
 
-  const etape = page.getByRole("button", { name: "Étape suivante" });
-  await expect(etape).toBeVisible({ timeout: 30_000 });
+  const scene = page.locator("[data-reveal]");
+  await expect(scene).toHaveAttribute("data-reveal", "en-cours", { timeout: 30_000 });
 
   // Une pression, un temps — et non toute la carte d'un coup : c'est le
   // déroulé qui raconte la question, l'escamoter ne laisse qu'un résultat.
   await page.keyboard.press("Space");
   await page.waitForTimeout(1500);
-  await expect(page.getByRole("button", { name: /Question suivante|Voir le résultat/ })).toHaveCount(0);
+  await expect(scene).toHaveAttribute("data-reveal", "en-cours");
 
   // Les temps restants, un par pression.
   expect(await deroulerLaCarte(page)).toBeGreaterThan(0);
 
   // Puis l'espace passe à la carte suivante, où les temps se rejouent.
   await page.keyboard.press("Space");
-  await expect(etape.or(page.getByRole("heading", { name: /Victoire|Défaite|Égalité/ })).first()).toBeVisible({
-    timeout: 20_000,
-  });
+  await page.waitForTimeout(1500);
+  await expect(
+    scene.or(page.getByRole("heading", { name: /Victoire|Défaite|Égalité/ })).first(),
+  ).toBeVisible({ timeout: 20_000 });
 });
 
 test("la dernière question s'annonce avant de se dérouler", async ({ page }) => {
@@ -105,7 +106,7 @@ test("la dernière question s'annonce avant de se dérouler", async ({ page }) =
   await page.getByRole("button", { name: "Ouvrir le reveal" }).click();
   await page.waitForURL(/\/duel\/[0-9a-f-]+$/, { timeout: 60_000 });
   await page.getByRole("button", { name: "Lancer le reveal" }).click();
-  await expect(page.getByRole("button", { name: "Étape suivante" })).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator("[data-reveal]")).toBeVisible({ timeout: 30_000 });
 
   // Le carton ne se montre pas avant l'heure.
   await expect(page.getByText("Dernière question !")).toHaveCount(0);
@@ -114,15 +115,15 @@ test("la dernière question s'annonce avant de se dérouler", async ({ page }) =
   // se suivent sans temps mort — c'est le geste d'un joueur pressé, et il
   // faisait sauter une carte entière quand le second vote partait avant que
   // le premier soit revenu du serveur.
-  const suivante = page.getByRole("button", { name: /Question suivante|Voir le résultat/ });
-  for (let i = 0; i < 2; i++) {
+  for (let i = 1; i <= 2; i++) {
+    await expect(page.getByText(`${i}/3`)).toBeVisible({ timeout: 20_000 });
     await deroulerLaCarte(page);
     // Deux appuis d'affilée, comme un joueur pressé : ils faisaient sauter
     // une carte entière quand le second vote partait avant que le premier ne
-    // soit revenu du serveur.
+    // soit revenu du serveur. Le compteur de cartes le dirait.
     await page.keyboard.press("Space");
     await page.keyboard.press("Space");
-    await expect(suivante).toHaveCount(0, { timeout: 20_000 });
+    await expect(page.getByText(`${i + 1}/3`)).toBeVisible({ timeout: 20_000 });
   }
 
   // .first() : le carton est rendu trois fois — une pour la place qu'il

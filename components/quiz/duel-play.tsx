@@ -66,11 +66,14 @@ export function DuelPlay({
   onRevealDone,
   lobbyCode,
   chronoDebug = false,
+  recapDirect = false,
 }: {
   duelId: string;
   username: string;
   /** Affiche le chrono de mise au point — réservé à une partie ouverte depuis le mode debug. */
   chronoDebug?: boolean;
+  /** Saute le projecteur et ouvre le récapitulatif — le mode debug s'en sert pour n'observer que l'écran de fin. */
+  recapDirect?: boolean;
   /** Shown right under the "Victoire"/"Défaite" title on the results screen — the Best of X match room uses this to make the round's outcome and the match score unmistakable, right where the player is already looking. */
   resultsBadge?: ReactNode;
   /** Replaces the results screen's default "Nouveau duel" link — the Best of X match room uses this to lead into the next round. */
@@ -91,7 +94,7 @@ export function DuelPlay({
 }) {
   const [state, setState] = useState<DuelState | null>(null);
   const [now, setNow] = useState(() => Date.now());
-  const [revealWatched, setRevealWatched] = useState(false);
+  const [revealWatched, setRevealWatched] = useState(recapDirect);
   const answeringRef = useRef(false);
   const statsSubmittedRef = useRef(false);
 
@@ -274,14 +277,15 @@ export function DuelPlay({
     (label: string, tone: DuelSound = "pick") => {
       if (!question || answeringRef.current) return;
       answeringRef.current = true;
-      // `answeredAtMs` ne sert plus qu'à afficher le temps mis, le temps que
-      // le sondage revienne : c'est submitDuelAnswer qui chronomètre, sur
-      // l'horloge du serveur. Le navigateur ne sait pas non plus si la
-      // réponse est bonne — et n'a aucune raison de le savoir avant le reveal.
+      // Le temps est mesuré ici, à l'instant du clic, et annoncé au serveur
+      // qui le borne (voir tempsRetenu dans lib/duel/queries.ts). Chronométré
+      // à la réception, il faisait payer sa latence à chaque joueur. Le
+      // navigateur ne sait toujours pas si la réponse est bonne — et n'a
+      // aucune raison de le savoir avant le reveal.
       const answeredAtMs = questionStartedAtMs ? Date.now() - questionStartedAtMs : 0;
       playFx(tone);
       setPick({ questionId: question.id, label, atMs: answeredAtMs });
-      submitDuelAnswerAction(duelId, question.id, label).then(() => {
+      submitDuelAnswerAction(duelId, question.id, label, answeredAtMs).then(() => {
         answeringRef.current = false;
         poll();
       });
@@ -293,18 +297,14 @@ export function DuelPlay({
     (value: Confidence) => {
       if (!question) return;
       playFx("commit");
-      // L'instant du clic, tel que le navigateur le voit. Il ne sert à rien au
-      // jeu — c'est setDuelConfidence qui chronomètre, sur l'horloge du
-      // serveur — mais le chrono de debug compare les deux.
-      setStake({
-        questionId: question.id,
-        value,
-        atMs: questionStartedAtMs ? Date.now() - questionStartedAtMs : 0,
-      });
+      // C'est ce clic qui date le tour : il ferme la question, et c'est lui
+      // que le projecteur fait courir. Mesuré ici, borné côté serveur.
+      const stakedAtMs = questionStartedAtMs ? Date.now() - questionStartedAtMs : 0;
+      setStake({ questionId: question.id, value, atMs: stakedAtMs });
       // La rêverie ne se déclenche que si l'attente commence réellement :
       // quand l'autre a déjà terminé, la question tourne aussitôt.
       if (!state?.opponentStaked) window.setTimeout(() => playFx("waiting", 0.55), 700);
-      setDuelConfidenceAction(duelId, question.id, value).then(poll);
+      setDuelConfidenceAction(duelId, question.id, value, stakedAtMs).then(poll);
     },
     [duelId, poll, question, playFx, questionStartedAtMs, state?.opponentStaked],
   );

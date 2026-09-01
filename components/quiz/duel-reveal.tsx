@@ -221,7 +221,13 @@ export function DuelReveal({
           et un second contexte d'empilement plein écran fait composer sa boîte
           à part — sous Firefox, un voile gris d'environ 11 % apparaît sur elle
           seule, avec une arête nette à la limite de la colonne. */}
-      <div className="mx-auto flex h-dvh w-full max-w-5xl flex-col overflow-hidden px-10 py-4">
+      {/* Point d'accroche des parcours : ils déroulent la carte à l'espace et
+          doivent savoir quand elle est au bout. Rien ne le dit plus à l'écran
+          depuis que le bouton d'étape a disparu. */}
+      <div
+        data-reveal={done ? "fini" : "en-cours"}
+        className="mx-auto flex h-dvh w-full max-w-5xl flex-col overflow-hidden px-10 py-4"
+      >
       {lastCallOpen && (
         <Stinger
           key={DERNIERE_QUESTION}
@@ -257,22 +263,23 @@ export function DuelReveal({
       />
 
       <div className="mt-3 flex items-center justify-between gap-3">
-        {!done ? (
-          <button
-            type="button"
-            onClick={() => onSkipTo(prochainTemps)}
-            data-gamepad-default=""
-            className="candy-btn bg-card px-4 py-2 text-sm"
-          >
-            Étape suivante ›
-          </button>
-        ) : isHost ? (
+        {/* Un seul bouton, celui qui fait avancer la partie. Dérouler les
+            temps d'une carte se fait à l'espace (ou à la croix) : c'est un
+            geste qu'on répète, il n'a pas à occuper une cible à l'écran. */}
+        {isHost ? (
           <button
             type="button"
             onClick={() => demander("suite")}
             data-gamepad-default=""
-            className="duel-pop candy-btn px-5 py-2 text-sm text-white"
-            style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
+            className={`candy-btn px-5 py-2 text-sm text-white ${done ? "duel-pop" : ""}`}
+            style={{
+              background: "var(--candy-win)",
+              borderColor: "var(--candy-win-deep)",
+              // Tant que la carte se déroule, le bouton est là mais en
+              // retrait : il coupe ce qui reste à voir, ce n'est pas le geste
+              // qu'on propose en premier.
+              opacity: done ? 1 : 0.55,
+            }}
           >
             {last ? "Voir le résultat" : "Question suivante ›"}
           </button>

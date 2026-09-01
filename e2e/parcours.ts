@@ -101,14 +101,10 @@ export async function repondreSansAttendre(page: Page): Promise<void> {
  * avance d'un temps et non de tous d'un coup.
  */
 export async function deroulerLaCarte(page: Page): Promise<number> {
-  const avance = page.getByRole("button", { name: /Question suivante|Voir le résultat/ });
-  const etape = page.getByRole("button", { name: "Étape suivante" });
-  // Chez l'invité, la carte déroulée ne donne pas de bouton d'avance : le
-  // rythme appartient à l'hôte, et c'est dit à la place.
-  const rythme = page.getByText(/donne le rythme/);
+  const scene = page.locator("[data-reveal]");
   for (let n = 0; n < 12; n++) {
-    await expect(etape.or(avance).or(rythme).first()).toBeVisible({ timeout: 30_000 });
-    if ((await avance.isVisible()) || (await rythme.isVisible())) return n;
+    await expect(scene).toBeVisible({ timeout: 30_000 });
+    if ((await scene.getAttribute("data-reveal")) === "fini") return n;
     await page.keyboard.press("Space");
     // Le temps que l'avance fasse l'aller-retour et revienne par le sondage.
     await page.waitForTimeout(1100);

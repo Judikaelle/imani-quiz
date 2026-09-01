@@ -315,33 +315,36 @@ export function revealScript(f: RevealFacts): RevealScript {
       "swing",
       [
         question,
-        { ms: 2000, add: { stakeA: true }, sound: { name: "boing" } },
-        { ms: 2200, add: { stakeB: true }, sound: { name: "boing" } },
-        { ms: 1600, add: { bubbleA: true } },
-        { ms: 2000, add: { bubbleB: true } },
+        { ms: 2600, add: { stakeA: true, stakeB: true }, sound: { name: "boing" } },
+        { ms: 2200, add: { bubbleA: true, bubbleB: true } },
         { ms: 2000, add: { answer: true }, sound: { name: bothRight || f.correctA ? "right" : "wrong" } },
         { ms: 1800, add: { points: true }, sound: { name: pointsSound } },
         { ms: 3200, add: { chart: true }, sound: { name: "cheer" } },
       ],
-      6,
+      4,
     ));
   }
 
   // --- Le déroulé ordinaire.
+  //
+  // Les deux annonces tombent ensemble, les deux réponses aussi. Elles se
+  // dévoilaient une par une, ce qui faisait sept temps pour une question sans
+  // histoire particulière : sur dix questions, on passait son temps à relancer
+  // sans que le découpage dise quoi que ce soit. Les scénarios qui *racontent*
+  // une asymétrie — le pari perdu, les extrêmes — gardent la leur : chez eux,
+  // l'ordre est le récit.
   return finish(build(
     "standard",
     "",
     "normal",
     [
       question,
-      { ms: 2000, add: { stakeA: true }, sound: { name: "boing" } },
-      { ms: 2200, add: { stakeB: true }, sound: { name: "boing" } },
-      { ms: 1600, add: { bubbleA: true } },
-      { ms: 2000, add: { bubbleB: true } },
+      { ms: 2600, add: { stakeA: true, stakeB: true }, sound: { name: "boing" } },
+      { ms: 2200, add: { bubbleA: true, bubbleB: true } },
       { ms: 2000, add: { answer: true }, sound: { name: f.correctA || f.correctB ? "right" : "wrong" } },
       { ms: 1800, add: { points: true }, sound: { name: pointsSound } },
     ],
-    5,
+    3,
   ));
 }
 

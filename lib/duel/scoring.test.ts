@@ -7,6 +7,7 @@ import {
   questionPoints,
   questionTimerSeconds,
   saigneePour,
+  tempsDeReponse,
   scoreDuel,
 } from "./scoring";
 
@@ -69,6 +70,42 @@ describe("le barème d'une question", () => {
 
   it("la vitesse ajoute un point, et un seul", () => {
     assert.equal(q({ speedBonus: true }).points, 11);
+  });
+});
+
+describe("le temps d'un tour", () => {
+  it("est celui de l'engagement, pas du premier clic", () => {
+    // Cliquer une proposition ne termine rien : on peut encore en changer, et
+    // le chrono court jusqu'à ce qu'on annonce sa certitude. Départager sur
+    // le premier clic revenait à chronométrer une hésitation.
+    assert.equal(tempsDeReponse({ answeredAtMs: 3_100, stakedAtMs: 5_170 }), 5_170);
+  });
+
+  it("retombe sur le premier clic quand rien n'a été engagé", () => {
+    assert.equal(tempsDeReponse({ answeredAtMs: 3_100, stakedAtMs: null }), 3_100);
+    assert.equal(tempsDeReponse({ answeredAtMs: 3_100 }), 3_100);
+  });
+
+  it("départage la vitesse sur l'engagement", () => {
+    // Le cas de la capture : l'hôte clique une proposition plus tôt, mais
+    // s'engage plus tard. C'est l'engagement qui compte.
+    const rep = (username: string, answeredAtMs: number, stakedAtMs: number) => ({
+      username,
+      questionId: "q1",
+      correct: true,
+      answeredAtMs,
+      stakedAtMs,
+      confidence: "medium" as Confidence,
+    });
+    const { host, guest } = scoreDuel(
+      ["q1"],
+      "pierre",
+      "tony",
+      [rep("pierre", 3_100, 8_000), rep("tony", 5_600, 6_000)],
+      () => 15_000,
+    );
+    assert.equal(guest.perQuestion.get("q1")?.speedBonus, 1, "tony s'est engagé le premier");
+    assert.equal(host.perQuestion.get("q1")?.speedBonus, 0);
   });
 });
 

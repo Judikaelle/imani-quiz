@@ -14,6 +14,7 @@ import {
   type DuelSummaryPayload,
   questionTimerSeconds,
   scoreDuel,
+  tempsDeReponse,
   toPayload,
 } from "@/lib/duel/scoring";
 import type { Confidence } from "@/lib/quiz/confidence";
@@ -338,7 +339,33 @@ export async function setDuelReady(duelId: string, username: string) {
  * The caller says only *what* was answered. Whether it was right, and how
  * long it took, are decided here — see below.
  */
-export async function submitDuelAnswer(duelId: string, username: string, questionId: string, choice: string) {
+/**
+ * Retient le temps annoncé par le navigateur, borné par ce que le serveur a vu.
+ *
+ * Le chronométrage était entièrement côté serveur : chaque joueur payait alors
+ * sa latence réseau sur son temps de réponse, et deux joueurs mal connectés à
+ * parts inégales ne jouaient pas la même partie. Le navigateur, lui, date le
+ * clic à l'instant du clic.
+ *
+ * On lui fait donc confiance, mais pas les yeux fermés : le temps retenu ne
+ * peut pas être postérieur à l'instant où le serveur a reçu l'appel — une
+ * requête ne voyage pas dans le temps — ni négatif. Ce qui reste possible,
+ * c'est qu'un appel fabriqué à la main annonce zéro : le compromis est assumé,
+ * et il ne porte que sur le chronomètre. La justesse de la réponse, elle,
+ * reste jugée ici (voir `correct` plus bas) et ne se déclare pas.
+ */
+function tempsRetenu(annonceMs: number | undefined, serveurMs: number): number {
+  if (annonceMs === undefined || !Number.isFinite(annonceMs)) return Math.max(0, serveurMs);
+  return Math.max(0, Math.min(Math.round(annonceMs), serveurMs));
+}
+
+export async function submitDuelAnswer(
+  duelId: string,
+  username: string,
+  questionId: string,
+  choice: string,
+  annonceMs?: number,
+) {
   const db = getDuelDb();
   const session = await duelForParticipant(db, duelId, username);
   if (!session || session.status !== "playing" || !session.questionStartedAt) return;
@@ -365,10 +392,8 @@ export async function submitDuelAnswer(duelId: string, username: string, questio
     question.mode === "qcm"
       ? choice === question.answer
       : answerMatches(choice, question.answer, question.acceptedAnswers);
-  // The clock is the server's too. Costs each player their own network
-  // latency against the speed bonus — a few tens of ms on a timer of fifteen
-  // seconds and up, which is the cheap half of this trade.
-  const answeredAtMs = Math.min(Math.max(0, elapsedMs), limitMs);
+  // Le temps du navigateur, borné par celui du serveur (voir tempsRetenu).
+  const answeredAtMs = Math.min(tempsRetenu(annonceMs, elapsedMs), limitMs);
 
   await db
     .insert(duelAnswer)
@@ -529,14 +554,15 @@ export async function setDuelConfidence(
   username: string,
   questionId: string,
   confidence: Confidence,
+  annonceMs?: number,
 ) {
   const db = getDuelDb();
   const session = await duelForParticipant(db, duelId, username);
   if (!session) return;
-  // Daté sur l'horloge du serveur, comme la réponse elle-même : le retard se
-  // paie en points, il ne peut donc pas venir de l'appelant.
+  // C'est ce geste qui date le tour — voir tempsDeReponse dans
+  // lib/duel/scoring.ts. Le navigateur l'annonce, le serveur le borne.
   const stakedAtMs = session.questionStartedAt
-    ? Math.max(0, Date.now() - session.questionStartedAt.getTime())
+    ? tempsRetenu(annonceMs, Date.now() - session.questionStartedAt.getTime())
     : null;
   await db
     .update(duelAnswer)
@@ -916,8 +942,10 @@ export async function readDuelState(duelId: string, viewerUsername: string): Pro
         question: byId.get(qid)!,
         hostCorrect: hostAnswer?.correct ?? null,
         guestCorrect: guestAnswer?.correct ?? null,
-        hostMs: hostAnswer?.answeredAtMs ?? null,
-        guestMs: guestAnswer?.answeredAtMs ?? null,
+        // Le temps du tour — l'engagement, pas le premier clic. Voir
+        // tempsDeReponse dans lib/duel/scoring.ts.
+        hostMs: hostAnswer ? tempsDeReponse(hostAnswer) : null,
+        guestMs: guestAnswer ? tempsDeReponse(guestAnswer) : null,
         hostPoints: scored!.host.perQuestion.get(qid)?.points ?? 0,
         guestPoints: scored!.guest.perQuestion.get(qid)?.points ?? 0,
         hostBreakdown: scored!.host.perQuestion.get(qid) ?? null,
