@@ -271,12 +271,11 @@ describe("gardes de participation — un duel n'est pas ouvert à tous les conne
     await voteDuelReveal(id, INTRUS, "suite");
     assert.equal((await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!.revealIndex, 0);
 
-    // Un seul des deux joueurs ne suffit pas non plus : le projecteur se
-    // regarde à deux, et attend l'autre.
-    await voteDuelReveal(id, HOST, "suite");
+    // L'invité non plus : le rythme appartient à qui a créé la partie.
+    await voteDuelReveal(id, GUEST, "suite");
     assert.equal((await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!.revealIndex, 0);
 
-    await voteDuelReveal(id, GUEST, "suite");
+    await voteDuelReveal(id, HOST, "suite");
     assert.equal((await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!.revealIndex, 1);
 
     const before = (await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!.revealStartedAt;
@@ -324,7 +323,7 @@ describe("le chrono court jusqu'à la certitude", () => {
   });
 });
 
-describe("le projecteur avance quand les deux joueurs le demandent", () => {
+describe("le projecteur suit le rythme de l'hôte, et coupe court à deux", () => {
   /** Un duel terminé, projecteur lancé, prêt à être avancé. */
   async function projecteurLance(contreLeBot = false) {
     const { id } = await playingDuel();
@@ -338,10 +337,19 @@ describe("le projecteur avance quand les deux joueurs le demandent", () => {
   const relire = async (id: string) =>
     (await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!;
 
-  it("oublie les votes une fois la carte passée, pour ne pas enchaîner sur un vote périmé", async () => {
+  it("avance sur la seule demande de l'hôte", async () => {
     const id = await projecteurLance();
     await voteDuelReveal(id, HOST, "suite");
-    await voteDuelReveal(id, GUEST, "suite");
+    assert.equal((await relire(id)).revealIndex, 1, "l'hôte n'a personne à attendre");
+  });
+
+  it("oublie les votes une fois la carte passée, pour ne pas enchaîner sur un vote périmé", async () => {
+    const id = await projecteurLance();
+    // L'invité a demandé le récapitulatif ; l'hôte passe à la suite. Sa
+    // demande ne doit pas survivre à la carte, sans quoi elle s'appliquerait
+    // à la suivante sans qu'il ait rien fait.
+    await voteDuelReveal(id, GUEST, "recap");
+    await voteDuelReveal(id, HOST, "suite");
     const apres = await relire(id);
     assert.equal(apres.revealIndex, 1);
     assert.equal(apres.hostRevealVote, null);
@@ -356,13 +364,12 @@ describe("le projecteur avance quand les deux joueurs le demandent", () => {
     assert.equal((await relire(id)).revealIndex, total, "le projecteur aurait dû sauter à la fin");
   });
 
-  it("n'avance que d'une carte quand les deux ne demandent pas la même chose", async () => {
-    // Une carte de plus convient aussi à qui voulait la fin : il l'aura une
-    // carte plus tard. L'inverse escamoterait ce que l'autre voulait voir.
+  it("ne coupe pas court sur la demande d'un seul", async () => {
+    // Filer au récapitulatif escamote ce que l'autre n'a peut-être pas fini
+    // de lire, et ne se rattrape pas : les deux doivent le vouloir.
     const id = await projecteurLance();
     await voteDuelReveal(id, HOST, "recap");
-    await voteDuelReveal(id, GUEST, "suite");
-    assert.equal((await relire(id)).revealIndex, 1);
+    assert.equal((await relire(id)).revealIndex, 0);
   });
 
   it("n'attend pas le bot, qui n'a pas d'avis", async () => {
@@ -372,7 +379,7 @@ describe("le projecteur avance quand les deux joueurs le demandent", () => {
   });
 
   it("ne dépasse jamais la dernière carte", async () => {
-    const id = await projecteurLance(true);
+    const id = await projecteurLance();
     const total = (await relire(id)).questionIds.length;
     for (let i = 0; i < total + 3; i++) await voteDuelReveal(id, HOST, "suite");
     assert.equal((await relire(id)).revealIndex, total);

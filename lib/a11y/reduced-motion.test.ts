@@ -34,26 +34,36 @@ function blocMouvementReduit(): string {
   return CSS.slice(i, fin === -1 ? undefined : fin);
 }
 
-test("la capsule remplie est un état déclaré, pas le produit d'une animation", () => {
-  // Si ces largeurs ne vivaient que dans des images-clés, couper l'animation
-  // laisserait la capsule vide alors que le verdict est tombé.
-  const avant = regle(".duel-capsule--verdict::before,\n.duel-capsule--verdict::after");
-  assert.match(avant, /width:\s*50\.5%/, "le remplissage doit être l'état de repos de la classe verdict");
+test("la capsule peinte est un état déclaré, pas le produit d'une animation", () => {
+  // Le piège, et la raison d'être de ce fichier : si la peinture ne vivait que
+  // dans les images-clés, couper l'animation laisserait la capsule vide alors
+  // que le verdict est tombé. L'état de repos est donc l'arrivée — recouvert —
+  // et l'animation ne fait que le rejoindre depuis un disque de rayon nul.
+  const vague = regle(".duel-wash::after");
+  assert.match(vague, /clip-path:\s*circle\(150%/, "au repos, la vague doit avoir tout recouvert");
+  assert.match(CSS, /@keyframes duel-wash-fill \{\s*from \{/, "l'animation doit partir de l'état d'avant, pas y aller");
   assert.match(regle(".duel-capsule--verdict"), /border-color:\s*var\(--duel-verdict\)/);
-  assert.match(regle(".duel-capsule--verdict > span"), /color:\s*#fff/);
+  assert.match(regle(".duel-capsule--verdict > .duel-texte"), /color:\s*#fff/);
 });
 
 test("la capsule sans verdict reste vide", () => {
   // L'inverse compte autant : la capsule se pose avant qu'on sache, et se
-  // remplir trop tôt vendrait la mèche.
-  const pseudos = regle(".duel-capsule::before,\n.duel-capsule::after");
-  assert.match(pseudos, /width:\s*0/, "sans verdict, les deux moitiés sont à zéro");
+  // peindre trop tôt vendrait la mèche. Sans verdict le composant ne rend pas
+  // la peinture ; si elle passait quand même, elle serait transparente.
+  assert.match(regle(".duel-wash::after"), /background:\s*var\(--duel-verdict,\s*transparent\)/);
+  assert.match(regle(".duel-wash i"), /background:\s*var\(--duel-verdict,\s*transparent\)/);
 });
 
 test("mouvement réduit : animation et transition sont coupées ensemble", () => {
   const bloc = blocMouvementReduit();
   assert.ok(bloc.includes(".duel-capsule"), "la capsule doit figurer parmi les animations coupées");
-  // Couper l'animation sans couper la transition laisserait le remplissage
-  // se dérouler quand même — un demi-correctif qui ne se voit pas.
-  assert.match(bloc, /\.duel-capsule > span \{\n\s*transition: none;/, "les transitions de la capsule doivent être coupées aussi");
+  assert.ok(bloc.includes(".duel-wash::after"), "la vague de peinture doit être coupée");
+  assert.ok(bloc.includes(".duel-wash i"), "les taches de peinture doivent être coupées");
+  // Couper l'animation sans couper la transition laisserait la couleur du
+  // texte se dérouler quand même — un demi-correctif qui ne se voit pas.
+  assert.match(
+    bloc,
+    /\.duel-capsule > \.duel-texte \{\n\s*transition: none;/,
+    "les transitions de la capsule doivent être coupées aussi",
+  );
 });

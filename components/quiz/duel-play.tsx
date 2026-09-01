@@ -24,6 +24,7 @@ import { type DuelSound, useDuelSounds } from "@/components/quiz/duel-sounds";
 import { TimeAnnouncer } from "@/components/quiz/time-announcer";
 import { AVATAR_KEY } from "@/lib/duel/avatars";
 import { playerName } from "@/lib/duel/display";
+import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { caracteresTapes, chiffreDuDecompte, depuisDebutDeLecture, phaseDeQuestion } from "@/lib/duel/lecture";
 import { saigneePour } from "@/lib/duel/scoring";
 import { slugsDeMatieres } from "@/lib/quiz/matieres";
@@ -591,15 +592,17 @@ export function DuelPlay({
                   className="mb-3 max-h-48 w-auto rounded-xl border-[3px] border-foreground/15 object-contain"
                 />
               )}
-              {/* Écrit lettre à lettre, comme au projecteur : l'énoncé arrive
-                  avant les propositions, et on a le temps de le lire avant que
-                  le chrono ne parte. */}
-              <p className="text-2xl font-extrabold leading-snug sm:text-3xl">
-                {question.question.slice(0, tapes)}
-                {tapes < question.question.length && (
-                  <span className="duel-caret font-normal text-muted-foreground">▌</span>
-                )}
-              </p>
+              {/* Écrit lettre à lettre, par le composant du projecteur : la
+                  question se révèle de la même façon des deux côtés. L'énoncé
+                  arrive avant les propositions, et on a le temps de le lire
+                  avant que le chrono ne parte. */}
+              <MachineAEcrire
+                texte={question.question}
+                // Figé à la fin une fois le chrono parti : la frappe raconte
+                // la lecture, elle n'a plus rien à dire ensuite.
+                depuisMs={phase === "reponse" ? Number.MAX_SAFE_INTEGER : depuisDebutDeLecture(elapsedMs)}
+                className="text-2xl font-extrabold leading-snug sm:text-3xl"
+              />
             </div>
 
             {/* Les propositions n'arrivent qu'avec le chrono. Réservées à la

@@ -119,7 +119,12 @@ export function DuelMatchCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
           )}
 
           {themeMode === "manual" && (
-            <div className="mt-2 max-h-56 space-y-1.5 overflow-y-auto pr-1">
+            // Pas de hauteur bornée ni de défilement ici : sept manches au
+            // plus, ça tient. Le cadre coupait deux choses qui doivent en
+            // sortir — le contour jaune de la sélection manette sur la
+            // première ligne, et le menu déroulant des matières, qui se pose
+            // sous son bouton et tombait donc hors du cadre.
+            <div className="mt-2 space-y-1.5">
               {Array.from({ length: maxRounds }, (_, i) => (
                 <div key={i} className="flex items-center gap-2">
                   <span className="w-20 shrink-0 text-xs text-muted-foreground">Manche {i + 1}</span>

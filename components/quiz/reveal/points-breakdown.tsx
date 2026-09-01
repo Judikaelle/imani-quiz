@@ -11,11 +11,17 @@ import { CONFIDENCE_BY_VALUE } from "@/lib/quiz/confidence";
  * rapporté deux et la série un, c'est devoir croire le jeu sur parole. Or tout
  * l'intérêt d'annoncer sa certitude tient à ce qu'on en mesure le prix.
  *
+ * Écrit en ligne, comme l'addition qu'il est, et non plus en colonne dans la
+ * carte du joueur : là-bas trois choses de nature différente — la certitude,
+ * la réponse, le décompte — se disputaient six centimètres de large, et le
+ * décompte y arrivait en dernier, tassé. Sur une ligne il se lit de gauche à
+ * droite et se termine sur son total.
+ *
  * Les termes arrivent l'un après l'autre, décalés par leur seul délai
  * d'animation : aucun minuteur, donc rien qui puisse se désynchroniser d'un
  * écran à l'autre — les deux joueurs regardent la même chose au même instant.
  */
-const PAS_MS = 190;
+const PAS_MS = 220;
 
 interface Terme {
   quoi: string;
@@ -24,7 +30,7 @@ interface Terme {
   retranche?: boolean;
 }
 
-function termesDe(detail: DuelPointsBreakdown): Terme[] {
+export function termesDe(detail: DuelPointsBreakdown): Terme[] {
   const termes: Terme[] = [{ quoi: "base", valeur: detail.base }];
   if (detail.correct) termes.push({ quoi: "bonne réponse", valeur: detail.correctBonus });
   if (detail.confidence) {
@@ -43,41 +49,47 @@ function termesDe(detail: DuelPointsBreakdown): Terme[] {
   return termes;
 }
 
-export function PointsBreakdown({ detail, tone }: { detail: DuelPointsBreakdown; tone: string }) {
+/** Le nombre signé d'un terme — le seul endroit où le « + » est écrit à la main. */
+function signe(valeur: number): string {
+  return `${valeur >= 0 ? "+" : "−"}${Math.abs(valeur)}`;
+}
+
+export function PointsBreakdown({
+  detail,
+  tone,
+  /** Décale toute la ligne, pour que les deux joueurs ne s'additionnent pas en même temps. */
+  retardMs = 0,
+}: {
+  detail: DuelPointsBreakdown;
+  tone: string;
+  retardMs?: number;
+}) {
   const termes = termesDe(detail);
   const net = detail.points - detail.saignee;
 
   return (
-    <dl className="flex flex-col gap-0.5 text-xs">
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
       {termes.map((terme, i) => (
-        <div
+        <span
           key={terme.quoi}
-          className="duel-rise flex items-baseline justify-between gap-2"
-          style={{ animationDelay: `${i * PAS_MS}ms` }}
+          className="duel-rise inline-flex items-baseline gap-1 rounded-full bg-accent px-2 py-0.5"
+          style={{ animationDelay: `${retardMs + i * PAS_MS}ms` }}
         >
-          <dt className="truncate text-muted-foreground">{terme.quoi}</dt>
-          <dd
-            className="shrink-0 font-black tabular-nums"
-            style={{
-              color: terme.retranche || terme.valeur < 0 ? "var(--candy-lose)" : "var(--foreground)",
-            }}
+          <span className="text-muted-foreground">{terme.quoi}</span>
+          <span
+            className="font-black tabular-nums"
+            style={{ color: terme.retranche || terme.valeur < 0 ? "var(--candy-lose)" : "var(--foreground)" }}
           >
-            {terme.valeur >= 0 ? "+" : "−"}
-            {Math.abs(terme.valeur)}
-          </dd>
-        </div>
+            {signe(terme.valeur)}
+          </span>
+        </span>
       ))}
-
-      <div
-        className="duel-pop mt-1 flex items-baseline justify-between gap-2 border-t-2 border-border pt-1"
-        style={{ animationDelay: `${termes.length * PAS_MS}ms` }}
+      <span
+        className="duel-pop ml-auto text-xl font-black tabular-nums"
+        style={{ color: tone, animationDelay: `${retardMs + termes.length * PAS_MS}ms` }}
       >
-        <dt className="text-muted-foreground">total</dt>
-        <dd className="text-xl font-black tabular-nums" style={{ color: tone }}>
-          {net >= 0 ? "+" : "−"}
-          {Math.abs(net)}
-        </dd>
-      </div>
-    </dl>
+        {signe(net)}
+      </span>
+    </div>
   );
 }

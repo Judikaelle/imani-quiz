@@ -1,0 +1,70 @@
+"use client";
+
+import { PointsBreakdown } from "@/components/quiz/reveal/points-breakdown";
+import { avatarEmoji } from "@/lib/duel/avatars";
+import type { DuelPointsBreakdown } from "@/lib/duel/scoring";
+
+/**
+ * Le décompte des deux joueurs, dans son propre panneau.
+ *
+ * Il vivait au pied de chaque carte de joueur, sous la certitude et la
+ * réponse. Trois choses de nature différente s'y empilaient dans six
+ * centimètres de large, et le décompte, arrivant en dernier, était celle qui
+ * payait — six termes tassés en colonne, illisibles au moment précis où le jeu
+ * demande de les lire.
+ *
+ * Ici les deux additions se lisent l'une sous l'autre, à la même hauteur, sur
+ * toute la largeur : elles se comparent d'un regard, ce que deux colonnes
+ * séparées par la bonne réponse ne permettaient pas.
+ *
+ * Le second joueur s'additionne après le premier — le décalage suffit à ce
+ * qu'on suive les deux, là où deux lignes simultanées obligent à en choisir
+ * une et à relire l'autre.
+ */
+const DECALAGE_MS = 900;
+
+export function Decompte({
+  mien,
+  sien,
+  me,
+  them,
+  avatarMien,
+  avatarSien,
+}: {
+  mien: DuelPointsBreakdown | null;
+  sien: DuelPointsBreakdown | null;
+  me: string;
+  them: string;
+  avatarMien: string | null;
+  avatarSien: string | null;
+}) {
+  const lignes = [
+    { who: me, avatar: avatarMien, detail: mien, tone: "var(--candy-p1)", retard: 0 },
+    { who: them, avatar: avatarSien, detail: sien, tone: "var(--candy-p2)", retard: DECALAGE_MS },
+  ];
+
+  return (
+    <div className="duel-drop candy-card px-5 py-2">
+      <p className="mb-1 text-center text-[0.7rem] font-black uppercase tracking-[0.2em] text-muted-foreground">
+        Le décompte
+      </p>
+      <div className="flex flex-col gap-1.5">
+        {lignes.map(({ who, avatar, detail, tone, retard }) => (
+          <div key={who} className="flex items-center gap-2.5">
+            <span
+              className="flex size-7 shrink-0 items-center justify-center rounded-full text-sm"
+              style={{ background: tone }}
+              aria-hidden="true"
+            >
+              {avatarEmoji(avatar)}
+            </span>
+            <span className="w-20 shrink-0 truncate text-sm font-black">{who}</span>
+            <span className="min-w-0 flex-1">
+              {detail && <PointsBreakdown detail={detail} tone={tone} retardMs={retard} />}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

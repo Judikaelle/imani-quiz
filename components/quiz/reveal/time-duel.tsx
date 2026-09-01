@@ -1,21 +1,24 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { formatSeconds } from "@/components/quiz/reveal/format";
-import { allureDe } from "@/lib/duel/allure";
+import { type Allure, allureDe, avancementSelon } from "@/lib/duel/allure";
+import { avatarEmoji } from "@/lib/duel/avatars";
 
 /**
  * La course des temps de réponse.
  *
  * C'était une frise : deux points posés sur un axe, et l'affaire était pliée
- * avant qu'on ait regardé. C'est maintenant une course en deux couloirs. Les
- * deux coureurs partent ensemble et avancent sur l'axe du temps ; chacun
- * s'arrête à l'instant où son joueur a répondu, si bien que le premier arrêté
- * est le plus rapide. Rien n'est truqué : la position d'arrivée reste le vrai
- * temps de réponse, seule la façon d'y aller est mise en scène.
+ * avant qu'on ait regardé. Ce sont maintenant deux couloirs. Les deux coureurs
+ * partent ensemble et avancent sur l'axe du temps ; chacun s'arrête à
+ * l'instant où son joueur a répondu, si bien que le premier arrêté est le plus
+ * rapide. Rien n'est truqué : la position d'arrivée reste le vrai temps de
+ * réponse, seule la façon d'y aller est mise en scène.
  *
- * Et elle l'est franchement — voir lib/duel/allure.ts. À vitesse égale le meneur ne
- * changerait jamais, et une course dont on connaît l'issue au premier
- * cinquième n'est pas une course.
+ * Le coureur est l'avatar du joueur, et son chrono monte pendant qu'il avance.
+ * C'est ce chrono qui a fait passer le mouvement d'images-clés CSS à un calcul
+ * image par image : il lui faut la position à chaque instant, et non seulement
+ * au départ et à l'arrivée.
  *
  * Le projecteur s'arrête ici quand les deux ont juste, parce que c'est le seul
  * cas où le chrono décide de quelque chose : le point de vitesse.
@@ -26,12 +29,107 @@ const COURSE_MS = 4200;
 /** Le plus rapide met moins longtemps — mais jamais si peu qu'on rate son départ. */
 const COURSE_MIN_MS = 1100;
 
+/** Le mouvement se coupe si l'on n'en veut pas : la course se pose alors à l'arrivée. */
+function mouvementReduit(): boolean {
+  return typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+}
+
+/**
+ * Fait avancer un coureur, image par image, selon son allure.
+ *
+ * Le rendu ne dépend pas de l'horloge partagée du projecteur : celle-ci ne
+ * bat que dix fois par seconde, ce qui suffit pour enchaîner des temps mais
+ * ferait sauter un chrono qui monte. Les deux écrans restent d'accord parce
+ * que le composant se monte au même temps de scénario des deux côtés, et que
+ * l'allure est tirée de la question.
+ */
+function useAvancement(allure: Allure, dureeMs: number): number {
+  const [t, setT] = useState(() => (mouvementReduit() ? 1 : 0));
+
+  useEffect(() => {
+    if (mouvementReduit()) return;
+    let image = 0;
+    const debut = performance.now();
+    const boucle = (maintenant: number) => {
+      const avance = Math.min(1, (maintenant - debut) / dureeMs);
+      setT(avance);
+      if (avance < 1) image = requestAnimationFrame(boucle);
+    };
+    image = requestAnimationFrame(boucle);
+    return () => cancelAnimationFrame(image);
+  }, [dureeMs]);
+
+  return avancementSelon(allure, t);
+}
+
+function Couloir({
+  who,
+  avatar,
+  ms,
+  span,
+  color,
+  dureeMs,
+  allure,
+  gagne,
+}: {
+  who: string;
+  avatar: string | null;
+  ms: number;
+  span: number;
+  color: string;
+  dureeMs: number;
+  allure: Allure;
+  gagne: boolean;
+}) {
+  const p = useAvancement(allure, dureeMs);
+  const arrive = p >= 1;
+  // La position se lit sur l'axe des temps : la part du chemin, rapportée au
+  // temps de réponse, rapporté lui-même au chrono de la question.
+  const x = `${p * (ms / span) * 100}%`;
+
+  return (
+    <div className="duel-couloir h-4">
+      <div className="duel-remplissage" style={{ width: x, background: color }} />
+      <div className="duel-coureur" style={{ left: x }}>
+        <span
+          className={`absolute -top-3.5 -left-3.5 flex size-7 items-center justify-center rounded-full text-base ring-[3px] ring-background ${
+            arrive ? "duel-arrivee" : "duel-foulee"
+          }`}
+          style={{ background: color }}
+          title={who}
+          aria-hidden="true"
+        >
+          {avatarEmoji(avatar)}
+        </span>
+        {/* Le chrono monte avec le coureur : c'est lui qui dit à quel moment
+            de la question on est, et son arrêt est ce qu'on guette. */}
+        <span
+          className="absolute -top-2 left-4 whitespace-nowrap text-xs font-black tabular-nums"
+          style={{ color, opacity: arrive ? 1 : 0.75 }}
+        >
+          {formatSeconds(p * ms)}
+          {arrive && gagne && (
+            <span className="ml-1" style={{ color: "var(--candy-gold)" }}>
+              ⚡
+            </span>
+          )}
+        </span>
+      </div>
+      <span className="sr-only">
+        {who} a répondu en {formatSeconds(ms)}
+      </span>
+    </div>
+  );
+}
+
 export function TimeDuel({
   myMs,
   theirMs,
   limitMs,
   me,
   them,
+  avatarMien,
+  avatarSien,
   vainqueur,
   graine = "",
 }: {
@@ -40,6 +138,8 @@ export function TimeDuel({
   limitMs: number;
   me: string;
   them: string;
+  avatarMien: string | null;
+  avatarSien: string | null;
   /** Qui empoche le point de vitesse ; personne à égalité de temps. */
   vainqueur?: string | null;
   /** De quoi tirer les allures — l'identifiant de la question suffit. */
@@ -51,57 +151,33 @@ export function TimeDuel({
   const lent = Math.max(myMs, theirMs, 1);
 
   const couloirs = [
-    { who: me, ms: myMs, color: "var(--candy-p1)", graine: `${graine}|a` },
-    { who: them, ms: theirMs, color: "var(--candy-p2)", graine: `${graine}|b` },
+    { who: me, avatar: avatarMien, ms: myMs, color: "var(--candy-p1)", graine: `${graine}|a` },
+    { who: them, avatar: avatarSien, ms: theirMs, color: "var(--candy-p2)", graine: `${graine}|b` },
   ];
 
   return (
-    <div className="duel-drop candy-card px-7 py-2.5">
-      <p className="mb-1 text-center text-[0.7rem] font-black uppercase tracking-[0.2em] text-muted-foreground">
+    <div className="duel-drop candy-card px-7 py-2">
+      <p className="mb-1.5 text-center text-[0.7rem] font-black uppercase tracking-[0.2em] text-muted-foreground">
         Qui a répondu le premier
       </p>
 
-      <div className="flex flex-col gap-2">
-        {couloirs.map((c) => {
-          // Le plus lent occupe toute la course ; l'autre s'arrête d'autant
-          // plus tôt qu'il a répondu vite. C'est là qu'est le suspense : on
-          // regarde qui va s'immobiliser en premier.
-          const duree = Math.max(COURSE_MIN_MS, Math.round((COURSE_MS * c.ms) / lent));
-          const arrivee = `${(c.ms / span) * 100}%`;
-          const style = {
-            ["--arrivee" as string]: arrivee,
-            ["--duel-lane" as string]: c.color,
-            animationDuration: `${duree}ms`,
-          } as React.CSSProperties;
-          return (
-            // pt-5 : la place du nom, qui voyage au-dessus du point.
-            <div key={c.who} className="pt-5">
-              <div className="duel-couloir h-3.5">
-                <div className={`duel-remplissage duel-allure-${allureDe(c.graine)}`} style={style} />
-                <div className={`duel-coureur duel-allure-${allureDe(c.graine)}`} style={style}>
-                  {/* Au-dessus du point et non sous la barre : à deux couloirs,
-                      une légende en pied ne dit plus lequel est lequel. */}
-                  <span className="absolute bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs font-black">
-                    {c.who}
-                  </span>
-                  <span
-                    className="absolute -top-2 -left-2 block size-4 rounded-full ring-[3px] ring-background"
-                    style={{ background: c.color }}
-                  />
-                  {/* Le temps n'apparaît qu'à l'arrivée : l'afficher au départ
-                      dirait où le point va s'arrêter, et il n'y aurait plus
-                      rien à attendre. */}
-                  <span
-                    className="duel-pop absolute -top-2 left-3.5 whitespace-nowrap text-xs font-black tabular-nums"
-                    style={{ color: c.color, animationDelay: `${duree}ms` }}
-                  >
-                    {formatSeconds(c.ms)}
-                  </span>
-                </div>
-              </div>
-            </div>
-          );
-        })}
+      <div className="flex flex-col gap-3.5">
+        {couloirs.map((c) => (
+          <Couloir
+            key={c.who}
+            who={c.who}
+            avatar={c.avatar}
+            ms={c.ms}
+            span={span}
+            color={c.color}
+            // Le plus lent occupe toute la course ; l'autre s'arrête d'autant
+            // plus tôt qu'il a répondu vite. C'est là qu'est le suspense : on
+            // regarde qui va s'immobiliser en premier.
+            dureeMs={Math.max(COURSE_MIN_MS, Math.round((COURSE_MS * c.ms) / lent))}
+            allure={allureDe(c.graine)}
+            gagne={vainqueur === c.who}
+          />
+        ))}
       </div>
 
       <p

@@ -889,175 +889,56 @@ button:not(:disabled),
   animation: duel-marker 1.8s ease-out infinite;
 }
 
+/* La tête de lecture de la machine à écrire : un trait plein qui suit la
+   frappe. Elle ne clignote pas tant que ça écrit — un curseur qui clignote
+   pendant la frappe se bat avec les lettres qui arrivent — et se met à battre
+   une fois l'énoncé posé, pour dire que c'est fini et que ça attend. */
+.duel-tete {
+  display: inline-block;
+  width: 0.1em;
+  height: 0.95em;
+  margin-left: 0.12em;
+  vertical-align: -0.1em;
+  border-radius: 0.05em;
+  background: currentColor;
+  opacity: 0.55;
+}
+/* Une fois l'énoncé posé, la tête bat trois fois et s'efface. Un curseur qui
+   clignote indéfiniment sur une question qui reste vingt secondes à l'écran
+   n'est plus une tête de lecture, c'est un scintillement. L'état au repos est
+   donc l'effacement : mouvement coupé, elle n'est simplement plus là. */
+@keyframes duel-tete-fin {
+  0%,
+  20%,
+  40%,
+  60% {
+    opacity: 0.55;
+  }
+  10%,
+  30%,
+  50% {
+    opacity: 0.06;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.duel-tete--posee {
+  opacity: 0;
+  animation: duel-tete-fin 1.5s steps(1, end) both;
+}
+
 /* ── La course des temps de réponse ──────────────────────────────────────
    Deux couloirs, deux coureurs qui partent ensemble : chacun avance sur l'axe
    du temps et s'arrête à l'instant où son joueur a répondu. Celui qui
    s'arrête le premier a été le plus rapide — c'est la lecture honnête d'une
    frise, jouée plutôt que posée.
 
-   Les allures ci-dessous existent pour le suspense. À vitesse égale, le
-   meneur ne changerait jamais et il n'y aurait rien à regarder : l'un part en
-   trombe et s'essouffle, l'autre traîne et revient, et on ne sait qu'à
-   l'arrivée. Le tirage de l'allure est déterministe (voir allureDe dans
-   components/quiz/reveal/time-duel.tsx), sinon les deux écrans ne verraient
-   pas la même course.
-
-   `--arrivee` porte la position finale en pourcentage du couloir ; les
-   images-clés en prennent des fractions. Le remplissage est en flux (`left`
-   sans effet sur lui) et le coureur en absolu : les deux peuvent donc suivre
-   les mêmes images-clés, l'un par sa largeur, l'autre par sa position. */
-
-@keyframes duel-allure-elan {
-  0% {
-    width: 0;
-    left: 0;
-  }
-  18% {
-    width: calc(var(--arrivee) * 0.05);
-    left: calc(var(--arrivee) * 0.05);
-  }
-  38% {
-    width: calc(var(--arrivee) * 0.16);
-    left: calc(var(--arrivee) * 0.16);
-  }
-  58% {
-    width: calc(var(--arrivee) * 0.38);
-    left: calc(var(--arrivee) * 0.38);
-  }
-  76% {
-    width: calc(var(--arrivee) * 0.66);
-    left: calc(var(--arrivee) * 0.66);
-  }
-  90% {
-    width: calc(var(--arrivee) * 0.86);
-    left: calc(var(--arrivee) * 0.86);
-  }
-  100% {
-    width: calc(var(--arrivee) * 1.00);
-    left: calc(var(--arrivee) * 1.00);
-  }
-}
-
-@keyframes duel-allure-sprint {
-  0% {
-    width: 0;
-    left: 0;
-  }
-  14% {
-    width: calc(var(--arrivee) * 0.34);
-    left: calc(var(--arrivee) * 0.34);
-  }
-  28% {
-    width: calc(var(--arrivee) * 0.52);
-    left: calc(var(--arrivee) * 0.52);
-  }
-  48% {
-    width: calc(var(--arrivee) * 0.63);
-    left: calc(var(--arrivee) * 0.63);
-  }
-  70% {
-    width: calc(var(--arrivee) * 0.76);
-    left: calc(var(--arrivee) * 0.76);
-  }
-  88% {
-    width: calc(var(--arrivee) * 0.90);
-    left: calc(var(--arrivee) * 0.90);
-  }
-  100% {
-    width: calc(var(--arrivee) * 1.00);
-    left: calc(var(--arrivee) * 1.00);
-  }
-}
-
-@keyframes duel-allure-acoups {
-  0% {
-    width: 0;
-    left: 0;
-  }
-  11% {
-    width: calc(var(--arrivee) * 0.17);
-    left: calc(var(--arrivee) * 0.17);
-  }
-  21% {
-    width: calc(var(--arrivee) * 0.19);
-    left: calc(var(--arrivee) * 0.19);
-  }
-  38% {
-    width: calc(var(--arrivee) * 0.44);
-    left: calc(var(--arrivee) * 0.44);
-  }
-  50% {
-    width: calc(var(--arrivee) * 0.46);
-    left: calc(var(--arrivee) * 0.46);
-  }
-  68% {
-    width: calc(var(--arrivee) * 0.71);
-    left: calc(var(--arrivee) * 0.71);
-  }
-  82% {
-    width: calc(var(--arrivee) * 0.74);
-    left: calc(var(--arrivee) * 0.74);
-  }
-  100% {
-    width: calc(var(--arrivee) * 1.00);
-    left: calc(var(--arrivee) * 1.00);
-  }
-}
-
-@keyframes duel-allure-sursaut {
-  0% {
-    width: 0;
-    left: 0;
-  }
-  28% {
-    width: calc(var(--arrivee) * 0.29);
-    left: calc(var(--arrivee) * 0.29);
-  }
-  44% {
-    width: calc(var(--arrivee) * 0.30);
-    left: calc(var(--arrivee) * 0.30);
-  }
-  58% {
-    width: calc(var(--arrivee) * 0.60);
-    left: calc(var(--arrivee) * 0.60);
-  }
-  78% {
-    width: calc(var(--arrivee) * 0.76);
-    left: calc(var(--arrivee) * 0.76);
-  }
-  100% {
-    width: calc(var(--arrivee) * 1.00);
-    left: calc(var(--arrivee) * 1.00);
-  }
-}
-
-@keyframes duel-allure-traine {
-  0% {
-    width: 0;
-    left: 0;
-  }
-  40% {
-    width: calc(var(--arrivee) * 0.11);
-    left: calc(var(--arrivee) * 0.11);
-  }
-  66% {
-    width: calc(var(--arrivee) * 0.27);
-    left: calc(var(--arrivee) * 0.27);
-  }
-  84% {
-    width: calc(var(--arrivee) * 0.56);
-    left: calc(var(--arrivee) * 0.56);
-  }
-  94% {
-    width: calc(var(--arrivee) * 0.82);
-    left: calc(var(--arrivee) * 0.82);
-  }
-  100% {
-    width: calc(var(--arrivee) * 1.00);
-    left: calc(var(--arrivee) * 1.00);
-  }
-}
-
+   Les positions sont calculées image par image en JavaScript (voir
+   lib/duel/allure.ts) et non par des images-clés : la course affiche aussi un
+   chrono qui monte pendant qu'on avance, et il lui faut la position à chaque
+   instant. Deux descriptions du même mouvement auraient fini par diverger.
+   Ne restent ici que les décors — le couloir, le halo, le rebond d'arrivée. */
 .duel-couloir {
   position: relative;
   border-radius: 999px;
@@ -1068,38 +949,42 @@ button:not(:disabled),
   height: 100%;
   border-radius: 999px;
   background: var(--duel-lane, var(--foreground));
-  width: var(--arrivee, 0%);
-  animation-fill-mode: both;
-  animation-timing-function: linear;
+  box-shadow: 0 0 0.9rem -0.1rem var(--duel-lane, transparent);
 }
 .duel-coureur {
   position: absolute;
   top: 50%;
-  left: var(--arrivee, 0%);
   width: 0;
-  animation-fill-mode: both;
-  animation-timing-function: linear;
+}
+/* Le coureur tressaute tant qu'il court, et se pose d'un coup en arrivant :
+   un point qui glisse sans bouger a l'air tiré au fil, pas en train de courir. */
+@keyframes duel-foulee {
+  0%,
+  100% {
+    transform: translateY(-50%) scale(1);
+  }
+  50% {
+    transform: translateY(-54%) scale(1.06);
+  }
+}
+.duel-foulee {
+  animation: duel-foulee 380ms ease-in-out infinite;
+}
+@keyframes duel-arrivee {
+  0% {
+    transform: translateY(-50%) scale(1.35);
+  }
+  60% {
+    transform: translateY(-50%) scale(0.92);
+  }
+  100% {
+    transform: translateY(-50%) scale(1);
+  }
+}
+.duel-arrivee {
+  animation: duel-arrivee 420ms cubic-bezier(0.2, 1.5, 0.35, 1) both;
 }
 
-.duel-allure-elan {
-  animation-name: duel-allure-elan;
-}
-
-.duel-allure-sprint {
-  animation-name: duel-allure-sprint;
-}
-
-.duel-allure-acoups {
-  animation-name: duel-allure-acoups;
-}
-
-.duel-allure-sursaut {
-  animation-name: duel-allure-sursaut;
-}
-
-.duel-allure-traine {
-  animation-name: duel-allure-traine;
-}
 
 /* La course des marqueurs sur la frise des temps : ils partent de zéro et
    glissent jusqu'à leur arrivée, portée par --arrivee. L'élément porte déjà
@@ -1202,44 +1087,24 @@ button:not(:disabled),
   animation: duel-capsule-land 620ms cubic-bezier(0.2, 1.35, 0.35, 1);
 }
 
-.duel-capsule::before,
-.duel-capsule::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  z-index: 0;
-  width: 0;
-  background: var(--duel-verdict, transparent);
-  transition: width 560ms cubic-bezier(0.35, 0, 0.15, 1);
-}
-
-.duel-capsule::before {
-  left: 0;
-}
-
-.duel-capsule::after {
-  right: 0;
-}
-
-/* Le texte repasse au-dessus du remplissage, et vire au blanc quand la
-   couleur le rejoint — d'où le retard, calé sur la fin du balayage. */
-.duel-capsule > span {
+/* Le texte repasse au-dessus de la peinture, et vire au blanc quand la
+   couleur le rejoint — d'où le retard, calé sur la fin de la vague. */
+.duel-capsule > .duel-texte {
   position: relative;
   z-index: 1;
   transition: color 240ms ease 340ms;
 }
 
 /* ── La peinture du verdict ──────────────────────────────────────────────
-   Au projecteur, c'est la carte entière du joueur qui vire au vert ou au
-   rouge, et plus seulement sa réponse : la couleur se voit du coin de l'œil,
-   ce qu'une capsule de deux centimètres ne permettait pas.
-
-   Ça se joue en deux temps, comme de la peinture qu'on jette. D'abord
-   quelques taches qui éclaboussent la carte à des instants légèrement
-   décalés, puis la vague qui monte du bas et recouvre tout. Un simple fondu
+   La capsule de réponse vire au vert ou au rouge, en deux temps, comme de la
+   peinture qu'on jette : quelques taches éclaboussent à des instants
+   légèrement décalés, puis la vague monte du bas et recouvre tout. Un fondu
    de couleur de fond aurait fait le même travail d'information sans le
-   plaisir, et le plaisir était la demande. */
+   plaisir, et le plaisir était la demande.
+
+   Elle a recouvert la carte entière du joueur pendant une version : trop, et
+   ce qui vivait dessus devenait illisible. Elle se tient dans la capsule, qui
+   est précisément ce que le verdict juge. */
 .duel-wash {
   position: absolute;
   inset: 0;
@@ -1253,7 +1118,7 @@ button:not(:disabled),
 .duel-wash::after {
   content: "";
   position: absolute;
-  inset: -8%;
+  inset: -12%;
   background: var(--duel-verdict, transparent);
   /* L'état au repos est celui d'arrivée — carte peinte. L'animation part de
      l'état d'avant : sans elle (mouvement réduit), la couleur est simplement
@@ -1287,33 +1152,11 @@ button:not(:disabled),
     clip-path: circle(0% at 50% 96%);
   }
 }
-/* Une fois peinte, la carte n'a plus les contrastes du fond sombre : on
-   redéfinit les jetons de couleur dans sa portée plutôt que de reprendre
-   chaque libellé un à un. */
-.duel-washed {
-  --foreground: #fff;
-  --muted-foreground: rgba(255, 255, 255, 0.78);
-  --candy-gold: #fff;
-  color: #fff;
-}
-.duel-washed .duel-capsule {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.55);
-  color: #fff;
-}
-
 .duel-capsule--verdict {
   border-color: var(--duel-verdict);
 }
 
-/* Un demi-point de recouvrement : deux moitiés exactes laissent parfois une
-   couture d'un pixel au milieu, selon l'arrondi du navigateur. */
-.duel-capsule--verdict::before,
-.duel-capsule--verdict::after {
-  width: 50.5%;
-}
-
-.duel-capsule--verdict > span {
+.duel-capsule--verdict > .duel-texte {
   color: #fff;
 }
 
@@ -1353,8 +1196,9 @@ button:not(:disabled),
   .duel-track-fill,
   .duel-marker,
   .duel-course,
-  .duel-remplissage,
-  .duel-coureur,
+  .duel-foulee,
+  .duel-arrivee,
+  .duel-tete--posee,
   .duel-caret,
   .duel-crown,
   .candy-rays,
@@ -1382,7 +1226,7 @@ button:not(:disabled),
   .duel-capsule,
   .duel-capsule::before,
   .duel-capsule::after,
-  .duel-capsule > span {
+  .duel-capsule > .duel-texte {
     transition: none;
   }
 
