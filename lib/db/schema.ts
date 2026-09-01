@@ -534,3 +534,35 @@ export const documentVersion = sqliteTable(
   },
   (t) => [index("document_version_document").on(t.documentId, t.createdAt)],
 );
+
+/**
+ * Les erreurs remontées par les navigateurs.
+ *
+ * Elles partaient dans le journal de l'hébergeur, ce qui suppose d'aller le
+ * consulter — donc de savoir qu'il s'est passé quelque chose. Ici, elles sont
+ * sous les yeux dans l'onglet Système du mode debug, à côté du reste.
+ *
+ * Table à écriture seule, comme changelogEntry : rien ne la met à jour, on y
+ * ajoute et on élague. L'élagage est fait à l'insertion (voir enregistrerErreur
+ * dans lib/erreurs/journal.ts) — sans lui, une boucle de rendu chez un joueur
+ * remplirait la base en une soirée.
+ */
+export const appError = sqliteTable(
+  "app_error",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    /** Qui l'a rencontrée. Pas de clé étrangère : les comptes vivent dans AUTH_USERS, pas en base. */
+    username: text("username").notNull(),
+    /** Où, en clair : « salle de duel », « limite de rendu », « promesse non gérée ». */
+    ou: text("ou").notNull(),
+    message: text("message").notNull(),
+    /** L'empreinte que Next donne aux erreurs serveur, pour recouper avec son propre journal. */
+    digest: text("digest"),
+    pile: text("pile"),
+    agent: text("agent"),
+    createdAt: integer("created_at", { mode: "timestamp" })
+      .notNull()
+      .default(sql`(unixepoch())`),
+  },
+  (t) => [index("app_error_recent").on(t.createdAt)],
+);
