@@ -50,12 +50,19 @@ export function MachineAEcrire({
     let image = 0;
     const boucle = (maintenant: number) => {
       const { valeur, a } = ancre.current;
-      setLocal(valeur + (a === 0 ? 0 : maintenant - a));
-      image = requestAnimationFrame(boucle);
+      const ici = valeur + (a === 0 ? 0 : maintenant - a);
+      setLocal(ici);
+      // La boucle s'arrête avec la frappe. Elle tournait tant que le composant
+      // vivait, c'est-à-dire pendant toute la question puis tout le
+      // projecteur : soixante rendus par seconde d'un texte qui ne bougeait
+      // plus. Une nouvelle question remonte le composant et la relance.
+      if (avanceeDeFrappe(texte, ici, fenetreMs, debutMs).ecrits < texte.length) {
+        image = requestAnimationFrame(boucle);
+      }
     };
     image = requestAnimationFrame(boucle);
     return () => cancelAnimationFrame(image);
-  }, []);
+  }, [texte, fenetreMs, debutMs]);
 
   const { ecrits, fraction } = avanceeDeFrappe(texte, local, fenetreMs, debutMs);
   const fini = ecrits >= texte.length;

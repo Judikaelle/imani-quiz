@@ -40,6 +40,12 @@ async function main() {
           question: `${theme.nom} — question ${i + 1} ?`,
           choices: ["A", "B", "C", "D"],
           answer: "A",
+          // Une explication comme le corpus en produit : une description, sa
+          // source, et une adresse sans la moindre coupure où revenir à la
+          // ligne. C'est elle qui débordait de la carte au projecteur, et
+          // c'est elle qui garde le parcours honnête.
+          explanation:
+            "Une explication de contrôle, assez longue pour tenir sur deux lignes dans la carte. Source : https://fr.wikipedia.org/wiki/Jeux_olympiques_d%27%C3%A9t%C3%A9_de_1896",
         })
         .onConflictDoNothing()
         .run();

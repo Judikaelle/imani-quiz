@@ -2,6 +2,7 @@
 
 import { type ReactNode, useState } from "react";
 import { ProjecteurPanel } from "@/components/debug/debug-panel";
+import { ChoixDuRythme } from "@/components/quiz/choix-du-rythme";
 import { Decompte } from "@/components/quiz/reveal/decompte";
 import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { ScoreBoard } from "@/components/quiz/reveal/score-board";
@@ -98,7 +99,12 @@ export function AnimationsPanel() {
       <ProjecteurPanel />
 
       <section className="flex flex-col gap-6">
-        <h2 className="text-xl font-black">Les pièces du reveal</h2>
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <h2 className="text-xl font-black">Les pièces du reveal</h2>
+          {/* Le rythme se règle ici aussi : on veut pouvoir en changer sans
+              quitter ce qu'on est en train de regarder. */}
+          <ChoixDuRythme compact />
+        </div>
 
         <Cadre titre="Le décompte" quoi="L'addition terme à terme, décalée d'un joueur à l'autre.">
           {(prise) => (
