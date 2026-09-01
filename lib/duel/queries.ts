@@ -421,18 +421,39 @@ export type RevealVote = "suite" | "recap";
 /**
  * Ce qu'un joueur demande pour la suite du projecteur.
  *
- * Le projecteur avançait à la première pression venue, et les deux écrans
- * suivaient : celui qui lisait encore son décompte se faisait couper la
- * parole. Chacun se prononce donc, et rien ne bouge avant que les deux
- * l'aient fait.
+ * Deux gestes, deux règles, parce qu'ils n'engagent pas la même chose.
  *
- * Le vote se résout ici même, sans attendre le prochain sondage : contre le
- * bot, la partie n'attend personne, et la fenêtre d'attente n'apparaît pas.
+ * **Passer à la question suivante** appartient à celui qui a créé la partie.
+ * Quelqu'un doit donner le rythme d'une séance qu'on regarde à deux, et
+ * demander l'accord des deux à chaque carte transformait un projecteur en
+ * négociation. C'est l'hôte, parce que c'est lui qui a lancé la partie.
+ *
+ * **Filer au récapitulatif** reste une décision commune : elle escamote ce que
+ * l'autre n'a peut-être pas fini de lire, et ne se rattrape pas.
+ *
+ * Le vote se résout sans attendre le prochain sondage : contre le bot, la
+ * partie n'attend personne, et la fenêtre d'attente n'apparaît pas.
  */
 export async function voteDuelReveal(duelId: string, username: string, vote: RevealVote) {
   const db = getDuelDb();
   const session = await duelForParticipant(db, duelId, username);
   if (!session || session.status !== "finished") return;
+
+  if (vote === "suite") {
+    if (session.hostUsername !== username) return;
+    await db
+      .update(duelSession)
+      .set({
+        revealIndex: Math.min(session.revealIndex + 1, session.questionIds.length),
+        revealStartedAt: nextWholeSecond(),
+        hostRevealVote: null,
+        guestRevealVote: null,
+      })
+      .where(and(eq(duelSession.id, duelId), eq(duelSession.revealIndex, session.revealIndex)))
+      .run();
+    return;
+  }
+
   const mien = session.hostUsername === username ? "hostRevealVote" : "guestRevealVote";
   await db
     .update(duelSession)
@@ -444,14 +465,10 @@ export async function voteDuelReveal(duelId: string, username: string, vote: Rev
 }
 
 /**
- * Fait avancer le projecteur quand les deux joueurs se sont prononcés.
- *
- * Deux « récapitulatif » y vont ; sinon on avance d'une carte, parce que la
- * suite convient aussi bien à qui voulait la fin — il la verra une carte plus
- * tard — alors que l'inverse escamoterait ce que l'autre voulait voir.
+ * File au récapitulatif quand les deux joueurs le demandent.
  *
  * Le bot n'a pas d'avis : il suit celui d'en face. La garde sur revealIndex
- * fait que deux appels simultanés n'avancent que d'un cran.
+ * fait que deux appels simultanés ne sautent qu'une fois.
  */
 async function resoudreVoteReveal(
   db: DrizzleDb,
@@ -460,14 +477,12 @@ async function resoudreVoteReveal(
   if (session.status !== "finished") return;
   const hote = session.hostRevealVote;
   const invite = session.guestUsername === DUEL_BOT_USERNAME ? (hote ?? null) : session.guestRevealVote;
-  if (!hote || !invite) return;
+  if (hote !== "recap" || invite !== "recap") return;
 
-  const fin = session.questionIds.length;
-  const cible = hote === "recap" && invite === "recap" ? fin : Math.min(session.revealIndex + 1, fin);
   await db
     .update(duelSession)
     .set({
-      revealIndex: cible,
+      revealIndex: session.questionIds.length,
       revealStartedAt: nextWholeSecond(),
       hostRevealVote: null,
       guestRevealVote: null,

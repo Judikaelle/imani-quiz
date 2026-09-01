@@ -4,12 +4,12 @@ import { porteDuProjecteur, repondreSansAttendre, seConnecter } from "./parcours
 /**
  * Le seul parcours qui met deux vrais joueurs face à face.
  *
- * Il existe pour une règle qu'aucun test de fonction ne peut montrer à
- * l'écran : le projecteur n'avance que si les deux le demandent. Le reste des
- * parcours joue contre le bot, qui dit toujours oui — c'est-à-dire qui ne
- * montre jamais l'attente.
+ * Il existe pour deux règles qu'aucun test de fonction ne montre à l'écran :
+ * l'hôte donne le rythme du projecteur, et couper court au récapitulatif
+ * demande l'accord des deux. Le reste des parcours joue contre le bot, qui dit
+ * toujours oui — c'est-à-dire qui ne montre jamais ni l'un ni l'autre.
  */
-test("le projecteur attend l'accord des deux joueurs", async ({ browser }) => {
+test("l'hôte mène le projecteur, et le récapitulatif se décide à deux", async ({ browser }) => {
   test.setTimeout(180_000);
   const hote = await browser.newContext();
   const invite = await browser.newContext();
@@ -42,22 +42,32 @@ test("le projecteur attend l'accord des deux joueurs", async ({ browser }) => {
   await expect(porteDuProjecteur(a)).toBeVisible({ timeout: 45_000 });
   await porteDuProjecteur(a).click();
 
-  // Une carte déroulée jusqu'au bout, puis l'hôte demande la suite.
+  // L'invité n'a pas la main sur l'avance : il le voit dit, plutôt que de
+  // chercher un bouton qui n'existe pas.
+  await b.getByRole("button", { name: "Tout afficher" }).click();
+  await expect(b.getByText(/donne le rythme/)).toBeVisible({ timeout: 20_000 });
+  await expect(b.getByRole("button", { name: /Question suivante|Voir le résultat/ })).toHaveCount(0);
+
+  // L'hôte, lui, avance sans attendre personne — et les deux écrans suivent.
   await a.getByRole("button", { name: "Tout afficher" }).click();
   await a.getByRole("button", { name: /Question suivante|Voir le résultat/ }).click();
+  await expect(a.getByText("2/5")).toBeVisible({ timeout: 20_000 });
+  await expect(b.getByText("2/5")).toBeVisible({ timeout: 20_000 });
 
-  // Lui attend ; l'autre est prévenu, et se voit proposer le même geste.
-  await expect(a.getByRole("button", { name: "En attente…" })).toBeVisible({ timeout: 20_000 });
-  await expect(b.getByText(/Pierre demande/)).toBeVisible({ timeout: 20_000 });
-  await expect(a.getByText("2/5")).toHaveCount(0, { timeout: 5_000 });
+  // Couper court, en revanche, escamote ce que l'autre n'a pas fini de lire :
+  // les deux doivent le vouloir.
+  await b.getByRole("button", { name: /Passer au récapitulatif/ }).click();
+  await expect(b.getByRole("button", { name: "En attente…" })).toBeVisible({ timeout: 20_000 });
+  await expect(a.getByText(/Tony demande le récapitulatif/)).toBeVisible({ timeout: 20_000 });
+  await expect(a.getByRole("heading", { name: /Victoire|Défaite|Égalité/ })).toHaveCount(0);
 
-  const daccord = b.getByRole("button", { name: /D'accord/ });
+  const daccord = a.getByRole("button", { name: /D'accord/ });
   await expect(daccord).toBeVisible({ timeout: 20_000 });
   await daccord.click();
 
-  // Les deux écrans passent ensemble à la carte suivante.
-  await expect(a.getByText("2/5")).toBeVisible({ timeout: 20_000 });
-  await expect(b.getByText("2/5")).toBeVisible({ timeout: 20_000 });
+  // Le projecteur rend la main, des deux côtés.
+  await expect(a.getByRole("heading", { name: /Victoire|Défaite|Égalité/ })).toBeVisible({ timeout: 30_000 });
+  await expect(b.getByRole("heading", { name: /Victoire|Défaite|Égalité/ })).toBeVisible({ timeout: 30_000 });
 
   await hote.close();
   await invite.close();

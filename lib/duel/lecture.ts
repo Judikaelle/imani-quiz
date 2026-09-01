@@ -59,8 +59,29 @@ export function caracteresTapes(
   fenetreMs = FRAPPE_FENETRE_MS,
   debutMs = FRAPPE_DEBUT_MS,
 ): number {
+  return avanceeDeFrappe(texte, depuisMs, fenetreMs, debutMs).ecrits;
+}
+
+/**
+ * La frappe au caractère près — et à la fraction de caractère près.
+ *
+ * `ecrits` est le nombre de caractères entièrement posés ; `fraction` dit où
+ * en est celui qui s'écrit, entre 0 et 1. C'est cette fraction qui fait la
+ * différence entre une lettre qui apparaît d'un coup et une lettre qui vient :
+ * en dessous d'un certain rythme, l'apparition sèche donne une saccade, alors
+ * qu'un fondu de quelques dizaines de millisecondes se lit comme une frappe.
+ */
+export function avanceeDeFrappe(
+  texte: string,
+  depuisMs: number,
+  fenetreMs = FRAPPE_FENETRE_MS,
+  debutMs = FRAPPE_DEBUT_MS,
+): { ecrits: number; fraction: number } {
   const parCaractere = Math.min(FRAPPE_MAX_MS_PAR_CARACTERE, fenetreMs / Math.max(1, texte.length));
-  return Math.max(0, Math.min(texte.length, Math.floor((depuisMs - debutMs) / parCaractere)));
+  const brut = (depuisMs - debutMs) / parCaractere;
+  const ecrits = Math.max(0, Math.min(texte.length, Math.floor(brut)));
+  const fraction = ecrits >= texte.length ? 1 : Math.max(0, Math.min(1, brut - ecrits));
+  return { ecrits, fraction };
 }
 
 /** Le temps écoulé, ramené dans la lecture : 0 au tout début de l'énoncé. */
