@@ -1,6 +1,6 @@
 {
   "name": "tricky-quiz",
-  "version": "0.25.1",
+  "version": "0.25.2",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -11,6 +11,8 @@
     "db:generate": "drizzle-kit generate --config drizzle.duel.config.ts",
     "db:migrate": "tsx lib/db/migrate-duel.ts",
     "db:migrate:content": "tsx lib/db/migrate.ts",
+    "sauvegarde": "tsx scripts/sauvegarde.ts",
+    "purger": "tsx scripts/purger.ts",
     "e2e:migrer": "tsx lib/db/migrate.ts && tsx lib/db/migrate-duel.ts && tsx scripts/semer-e2e.ts",
     "e2e:serveur": "next build && next start --port ${PORT:-3210}",
     "e2e": "playwright test",

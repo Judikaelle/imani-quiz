@@ -40,6 +40,26 @@ function stored(key: string): string | null {
   }
 }
 
+/**
+ * Les écrans qui affichent un réglage, prévenus quand il change.
+ *
+ * Sans cela, un composant qui lit le stockage par `useReglage` ne verrait rien
+ * bouger avant un rechargement — or l'écran Options écrit et affiche le même
+ * réglage, à la même seconde.
+ */
+const abonnes = new Set<() => void>();
+
+export function sAbonnerAuxReglages(prevenir: () => void): () => void {
+  abonnes.add(prevenir);
+  // `storage` ne prévient que les *autres* onglets : le nôtre est prévenu par
+  // l'ensemble ci-dessus, l'autre par l'événement du navigateur.
+  window.addEventListener("storage", prevenir);
+  return () => {
+    abonnes.delete(prevenir);
+    window.removeEventListener("storage", prevenir);
+  };
+}
+
 function write(key: string, value: string): void {
   if (typeof window === "undefined") return;
   try {
@@ -47,6 +67,7 @@ function write(key: string, value: string): void {
   } catch {
     /* même raison qu'au-dessus */
   }
+  for (const prevenir of abonnes) prevenir();
 }
 
 /**

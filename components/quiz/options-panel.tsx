@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId } from "react";
 import { logout } from "@/app/login/actions";
 import { ChoixDuRythme } from "@/components/quiz/choix-du-rythme";
+import { useReglage } from "@/lib/use-reglage";
 import { GamepadDiagnostic } from "@/components/quiz/gamepad-diagnostic";
 import { registerAdjustable } from "@/lib/gamepad/adjustable-registry";
 import { AVATARS, avatarEmoji } from "@/lib/duel/avatars";
@@ -12,6 +13,7 @@ import {
   readFxEnabled,
   readFxVolume,
   readHideCode,
+  SETTINGS_DEFAULTS,
   readMusicVolume,
   writeFxEnabled,
   writeAvatar,
@@ -118,17 +120,24 @@ export function OptionsPanel({ playerName, isDemo }: { playerName: string; isDem
   const fullscreen = useIsFullscreen();
   // Lus une fois au montage : localStorage reste la source de vérité entre
   // deux visites, et rien d'autre ne les modifie pendant qu'on est ici.
-  const [musicVolume, setMusicVolume] = useState(readMusicVolume);
-  const [fxEnabled, setFxEnabled] = useState(readFxEnabled);
-  const [fxVolume, setFxVolume] = useState(readFxVolume);
-  const [hideCode, setHideCode] = useState(readHideCode);
-  const [avatar, setAvatar] = useState(readAvatar);
+  // Lus par useReglage et non par useState : le serveur ne voit pas le stockage
+  // de l'appareil, et un premier rendu du navigateur qui le contredit casse
+  // l'hydratation. Le volume s'affichait en toutes lettres — « 100 % » d'un
+  // côté, « 0 % » de l'autre — ce qui était exactement le cas d'école.
+  const musicVolume = useReglage(readMusicVolume, SETTINGS_DEFAULTS.musicVolume);
+  const fxEnabled = useReglage(readFxEnabled, SETTINGS_DEFAULTS.fxEnabled);
+  const fxVolume = useReglage(readFxVolume, SETTINGS_DEFAULTS.fxVolume);
+  const hideCode = useReglage(readHideCode, SETTINGS_DEFAULTS.hideCode);
+  const avatar = useReglage(readAvatar, null);
 
-  const changeMusic = (v: number) => { setMusicVolume(v); writeMusicVolume(v); };
-  const changeFxVolume = (v: number) => { setFxVolume(v); writeFxVolume(v); };
-  const toggleFx = () => setFxEnabled((prev) => { writeFxEnabled(!prev); return !prev; });
-  const toggleHideCode = () => setHideCode((prev) => { writeHideCode(!prev); return !prev; });
-  const pickAvatar = (id: string) => { setAvatar(id); writeAvatar(id); };
+  // Écrire suffit : l'écriture prévient les abonnés, et useReglage relit. Il
+  // n'y a plus d'état local à tenir en parallèle du stockage — c'était deux
+  // sources de vérité pour une seule valeur.
+  const changeMusic = (v: number) => writeMusicVolume(v);
+  const changeFxVolume = (v: number) => writeFxVolume(v);
+  const toggleFx = () => writeFxEnabled(!fxEnabled);
+  const toggleHideCode = () => writeHideCode(!hideCode);
+  const pickAvatar = (id: string) => writeAvatar(id);
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">

@@ -84,6 +84,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.25.2",
+    date: "2026-09-02",
+    title: "Un bilan qui dit d'où viennent les points",
+    entries: [
+      { kind: "ajout", text: "L'écran de statistiques ouvre sur ce qu'une question te rapporte en moyenne, et sur l'écart entre tes dix dernières parties et les dix précédentes. Trois compteurs de parties ne répondaient pas à la question qu'on se pose en arrivant là." },
+      { kind: "ajout", text: "« D'où viennent tes points » : la base, les bonnes réponses, ce que tes annonces ajoutent ou retirent, la vitesse, les séries, et ce que le temps perdu reprend. Le barème pesait six choses par question et l'écran n'en montrait aucune." },
+      { kind: "ajout", text: "Ce que chaque matière rapporte, par question et non par partie — la seule façon de comparer une matière jouée deux fois à une jouée trente fois — avec la plus coûteuse nommée." },
+      { kind: "ajout", text: "La calibration matière par matière : on peut être juste en moyenne et s'avancer bien trop sur un seul sujet, ce que la calibration globale ne montre pas." },
+      { kind: "correctif", text: "L'écran Options ne se recharge plus de travers quand tes réglages diffèrent des valeurs par défaut. Le volume s'affichait en toutes lettres, lu de l'appareil au premier rendu que le serveur, lui, ne pouvait pas connaître : le jeu se reconstruisait entièrement à l'arrivée sur cet écran." },
+      { kind: "changement", text: "Le serveur travaille moins pendant une partie : l'arbitrage ne tourne plus que sur le sondage de l'hôte — l'invité reprend la main si la question reste ouverte au-delà de la grâce — et les questions ne sont plus relues à chaque seconde." },
+    ],
+  },
+  {
     version: "0.25.1",
     date: "2026-09-01",
     title: "Une course pour départager, et la dernière question annoncée",

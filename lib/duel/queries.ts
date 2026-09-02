@@ -608,7 +608,7 @@ export async function setDuelAvatar(duelId: string, username: string, avatarId: 
  * pas à connaître la séparation.
  */
 export async function getDuelState(duelId: string, viewerUsername: string): Promise<DuelState | null> {
-  await refereeDuel(duelId);
+  await refereeDuel(duelId, viewerUsername);
   return readDuelState(duelId, viewerUsername);
 }
 
@@ -774,6 +774,35 @@ function questionComplete(
 }
 
 /**
+ * Qui arbitre, sur son propre sondage.
+ *
+ * Les deux joueurs sondaient chacun une fois par seconde, et chacun faisait
+ * tourner l'arbitre : deux fois le même travail, deux fois les mêmes écritures
+ * à chaque tour de question. L'hôte suffit — c'est déjà lui qui donne le
+ * rythme du projecteur.
+ *
+ * L'invité reste un filet, et c'est tout l'objet de la seconde condition : si
+ * l'hôte ferme son onglet au milieu d'une question, plus personne ne la
+ * fermerait, et le duel resterait ouvert indéfiniment. Passé le temps imparti
+ * et sa grâce, l'invité reprend donc la main. On perd au pire quelques
+ * secondes de réactivité dans un cas qui ne devrait pas arriver, contre la
+ * moitié des écritures dans le cas normal.
+ */
+export function doitArbitrer(
+  session: { hostUsername: string; questionStartedAt: Date | null; timerSeconds: number },
+  arbitre: string,
+  maintenantMs: number,
+): boolean {
+  if (session.hostUsername === arbitre) return true;
+  if (!session.questionStartedAt) return false;
+  const ecoule = maintenantMs - session.questionStartedAt.getTime();
+  // `timerSeconds` et non la durée propre à la question : le filet n'a pas
+  // besoin d'être au millimètre, et lire la question ici serait exactement la
+  // lecture qu'on cherche à éviter.
+  return ecoule > (session.timerSeconds + DUEL_STAKE_GRACE_SECONDS) * 1000;
+}
+
+/**
  * The single endpoint the client polls (every 1s) while a duel is in
  * progress — it both reports state AND acts as the referee: once the current
  * question is settled and its reveal has been shown, it advances the duel
@@ -799,10 +828,11 @@ function questionComplete(
  * un ordonnanceur, par un flux poussé, ou par les écritures des joueurs, sans
  * rien réécrire de la lecture.
  */
-export async function refereeDuel(duelId: string): Promise<void> {
+export async function refereeDuel(duelId: string, arbitre?: string): Promise<void> {
   const db = getDuelDb();
   let session = await db.select().from(duelSession).where(eq(duelSession.id, duelId)).get();
   if (!session) return;
+  if (arbitre !== undefined && !doitArbitrer(session, arbitre, Date.now())) return;
 
   // The question currently on screen, loaded before the referee runs because
   // its own length decides how long it stays open.
