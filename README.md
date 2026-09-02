@@ -100,7 +100,32 @@ npm test             # suite node:test (lib/ et app/)
 npm run db:generate       # génère une migration de la base de jeu
 npm run db:migrate        # applique les migrations de la base de jeu
 npm run db:migrate:content # bootstrap d'une base de contenu locale seulement
+npm run e2e          # parcours de bout en bout (Chromium et Firefox)
+npm run sauvegarde   # exporte la base de jeu en SQL rejouable
+npm run purger       # efface les salons et abandons de plus de 30 jours
 ```
+
+### Sauvegarder la base de jeu
+
+Turso ne garde pas d'historique sur l'offre gratuite : une base perdue, ce sont
+toutes les parties, toutes les statistiques et tout le journal des erreurs.
+Rien n'est automatique — la sauvegarde se lance à la main, et vaut ce que vaut
+la dernière fois qu'on y a pensé.
+
+```sh
+set -a; . ./.env.secrets.local; set +a
+npm run sauvegarde              # → data/sauvegardes/duel-AAAA-MM-JJ.sql
+npm run sauvegarde -- --vers /ailleurs
+```
+
+Le fichier contient les `CREATE` puis un `INSERT` par ligne : il se rejoue avec
+`sqlite3 nouvelle.db < fichier.sql`, et se relit à l'œil. `data/` n'est pas
+versionné — la sauvegarde contient de vraies parties.
+
+La purge, elle, n'efface que les salons jamais rejoints et les parties
+quittées, de plus de trente jours. Les parties terminées ne sont **jamais**
+touchées : c'est l'historique du jeu, les statistiques en dépendent. Sans
+`--vraiment`, le script se contente d'annoncer ce qu'il ferait.
 
 ## Architecture
 

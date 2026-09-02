@@ -87,3 +87,36 @@ test("une erreur remontée se retrouve dans le mode debug", async ({ page }) => 
   await expect(page.getByRole("heading", { name: "Réseau" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Coupé" })).toBeVisible();
 });
+
+test("les réglages d'appareil ne cassent pas l'hydratation", async ({ page }) => {
+  // Le cas d'école, et il était bien là : l'écran Options affichait le volume
+  // en toutes lettres, lu du stockage au premier rendu. Le serveur ne voit pas
+  // ce stockage — « 100 % » d'un côté, « 0 % » de l'autre — et React refusait
+  // l'hydratation. C'est le journal des erreurs qui l'a remonté.
+  // `pageerror` et non la console : React lève l'erreur d'hydratation, il ne
+  // se contente pas de l'écrire. Un premier essai écoutait la console et
+  // laissait tout passer — un garde-fou qui ne peut pas se déclencher est pire
+  // que pas de garde-fou.
+  const erreurs: string[] = [];
+  page.on("pageerror", (e) => erreurs.push(e.message));
+
+  // Des réglages volontairement différents des valeurs par défaut : sans cet
+  // écart, le serveur et le navigateur tombent d'accord par accident et le
+  // parcours ne prouve rien.
+  await page.addInitScript(() => {
+    localStorage.setItem("duel-music-volume-full", "0");
+    localStorage.setItem("duel-fx-level", "0.2");
+    localStorage.setItem("duel-fx", "off");
+    localStorage.setItem("duel-hide-code", "1");
+    localStorage.setItem("duel-tempo", "rapide");
+  });
+
+  await seConnecter(page);
+  await page.goto("/options");
+  await expect(page.getByText("Rythme du reveal")).toBeVisible({ timeout: 20_000 });
+  // Et les réglages sont bien ceux du stockage, pas ceux par défaut.
+  await expect(page.getByRole("button", { name: "Rapide" })).toHaveAttribute("aria-pressed", "true");
+
+  await page.waitForTimeout(1_000);
+  expect(erreurs).toEqual([]);
+});

@@ -91,7 +91,14 @@ test("une partie se joue entièrement à la manette", async ({ page }) => {
   await poserUneManette(page);
   await seConnecter(page);
 
-  await presser(page, BAS);
+  // Start puis Échap, comme les deux parcours ci-dessus : la toute première
+  // pression réveille le mode manette et pose le curseur, et une direction
+  // employée pour ça déplace tantôt d'un cran, tantôt de zéro — selon que la
+  // page a fini de s'installer. On réveille donc avec un geste qui ne dirige
+  // rien, et la suite est déterministe.
+  await presser(page, START);
+  await page.keyboard.press("Escape");
+
   await expect(page.locator('a[href="/duel"]')).toBeFocused();
   await presser(page, A);
   await page.waitForURL("/duel", { timeout: 30_000 });
