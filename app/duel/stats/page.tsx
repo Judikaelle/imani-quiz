@@ -1,11 +1,18 @@
 import { ViewTransition } from "react";
 import Link from "next/link";
+import {
+  CalibrationParMatiere,
+  ParMatiere,
+  Rendement,
+  Ventilation,
+} from "@/components/quiz/bilan-panels";
 import { CalibrationPanel } from "@/components/quiz/calibration-panel";
 import { DuelStage } from "@/components/quiz/duel-stage";
 import { getSessionUsername } from "@/lib/auth/session";
 import { getDuelCalibration, getDuelStats, listDuelHistory } from "@/lib/duel/history";
 import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
 import { listQuizThemes } from "@/lib/quiz/queries";
+import { getDuelBilan } from "@/lib/duel/bilan";
 import { themeIcon } from "@/lib/quiz/theme-icons";
 
 /** Les trois issues, dans la couleur qu'elles ont partout ailleurs dans le jeu. */
@@ -19,11 +26,12 @@ export default async function DuelStatsPage() {
   const username = await getSessionUsername();
   if (!username) return null; // proxy.ts already guarantees a session for every route
 
-  const [stats, themes, calibration, history] = await Promise.all([
+  const [stats, themes, calibration, history, bilan] = await Promise.all([
     getDuelStats(username),
     listQuizThemes(),
     getDuelCalibration(username),
     listDuelHistory(username),
+    getDuelBilan(username),
   ]);
   const themeNames = new Map(themes.map((t) => [t.slug, t.name]));
   const total = stats.wins + stats.losses + stats.draws;
@@ -44,8 +52,13 @@ export default async function DuelStatsPage() {
             <p className="text-sm text-muted-foreground">Aucun duel terminé pour l&apos;instant.</p>
           ) : (
             <>
-              <div className="mb-6 grid gap-6 sm:grid-cols-3">
-                {OUTCOMES.map((outcome) => (
+              {/* Le rendement d'abord : « combien me rapporte une question »
+                  est la question qu'on se pose en ouvrant cet écran, et trois
+                  compteurs de parties n'y répondent pas. */}
+              <div className="mb-6 grid gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
+                <Rendement bilan={bilan} />
+                <div className="grid gap-6 sm:grid-cols-3">
+                  {OUTCOMES.map((outcome) => (
                   <div key={outcome.key} className="candy-card p-7 text-center" style={{ borderColor: outcome.tone }}>
                     <p className="mb-2 text-[0.7rem] font-black uppercase tracking-[0.3em] text-muted-foreground">
                       {outcome.label}
@@ -53,8 +66,9 @@ export default async function DuelStatsPage() {
                     <p className="text-6xl font-black tabular-nums" style={{ color: outcome.tone }}>
                       {stats[outcome.key]}
                     </p>
-                  </div>
-                ))}
+                    </div>
+                  ))}
+                </div>
               </div>
 
               <div className="mb-6 flex flex-wrap gap-3 text-xs font-bold">
@@ -106,6 +120,14 @@ export default async function DuelStatsPage() {
                 </div>
 
                 <CalibrationPanel buckets={calibration} />
+
+                <Ventilation bilan={bilan} />
+
+                <ParMatiere bilan={bilan} noms={themeNames} />
+              </div>
+
+              <div className="mt-6">
+                <CalibrationParMatiere bilan={bilan} noms={themeNames} />
               </div>
 
               {/* La liste complète vit ici, et pas sur l'écran de

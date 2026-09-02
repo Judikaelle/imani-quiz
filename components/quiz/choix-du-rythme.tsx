@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { TEMPOS, readTempo, writeTempo } from "@/lib/settings";
+import { useReglage } from "@/lib/use-reglage";
 
 /**
  * Le rythme du projecteur, réglable.
@@ -16,7 +16,9 @@ import { TEMPOS, readTempo, writeTempo } from "@/lib/settings";
  * en changer sans quitter ce qu'on regarde.
  */
 export function ChoixDuRythme({ compact = false }: { compact?: boolean }) {
-  const [tempo, setTempo] = useState(readTempo);
+  // Lu par useReglage et non par useState : le serveur ne voit pas le stockage
+  // de l'appareil, et le premier rendu du navigateur ne doit pas le contredire.
+  const tempo = useReglage(readTempo, "normal");
 
   const boutons = (
     <div className="flex flex-wrap gap-2">
@@ -24,10 +26,7 @@ export function ChoixDuRythme({ compact = false }: { compact?: boolean }) {
         <button
           key={t.id}
           type="button"
-          onClick={() => {
-            setTempo(t.id);
-            writeTempo(t.id);
-          }}
+          onClick={() => writeTempo(t.id)}
           aria-pressed={tempo === t.id}
           className={`candy-btn text-sm ${compact ? "px-4 py-2" : "px-5 py-2.5"}`}
           style={
