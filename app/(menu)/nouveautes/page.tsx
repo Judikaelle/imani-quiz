@@ -1,5 +1,6 @@
 import { ViewTransition } from "react";
 import { CHANGELOG, groupByKind, KIND_LABEL, KIND_TONE, VERSION } from "@/lib/changelog";
+import { texteDuJournal } from "@/lib/changelog-texte";
 import { navTransition } from "@/lib/nav/transition";
 
 /**
@@ -59,10 +60,19 @@ export default function NouveautesPage() {
                     >
                       {KIND_LABEL[groupe.kind]}
                     </span>
+                    {/* Une puce par entrée, à la couleur de sa nature. Sans
+                        elle, trois paragraphes de six lignes se lisaient comme
+                        un seul bloc : on voyait où le groupe commençait, pas
+                        où chaque changement finissait. */}
                     <ul className="flex min-w-0 flex-col gap-3">
                       {groupe.entries.map((entry) => (
-                        <li key={entry.text} className="text-sm leading-relaxed text-muted-foreground">
-                          {entry.text}
+                        <li key={entry.text} className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
+                          <span
+                            aria-hidden="true"
+                            className="mt-2 size-1.5 shrink-0 rounded-full"
+                            style={{ background: KIND_TONE[groupe.kind] }}
+                          />
+                          <span className="min-w-0">{texteDuJournal(entry.text)}</span>
                         </li>
                       ))}
                     </ul>
