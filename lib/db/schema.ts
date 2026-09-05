@@ -566,3 +566,65 @@ export const appError = sqliteTable(
   },
   (t) => [index("app_error_recent").on(t.createdAt)],
 );
+
+/**
+ * Une séance d'entraînement, jouée seul.
+ *
+ * Tables à part et non une colonne de plus sur duel_session : une séance n'a
+ * pas d'adversaire, pas de projecteur, pas de votes — les deux tiers des
+ * vingt-deux colonnes du duel n'auraient aucun sens ici. Et surtout, mêler les
+ * deux obligerait chaque lecture de duel à se garder du solo pour toujours ;
+ * une seule garde oubliée et les séances comptent comme des parties. C'est
+ * déjà arrivé avec les manches de Playoffs (voir listDuelHistory).
+ *
+ * Le déroulé, lui, est le même qu'en duel : le serveur tire les questions,
+ * corrige, et date les réponses. Rien n'oblige à se défier de soi-même, mais
+ * un navigateur qui corrige lui-même est un navigateur qui connaît la réponse,
+ * et l'énoncé partirait avec elle.
+ */
+export const soloSession = sqliteTable(
+  "solo_session",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    username: text("username").notNull(),
+    questionIds: text("question_ids", { mode: "json" }).notNull().$type<string[]>(),
+    /** Même convention que duelSession.theme : null pour tout le corpus, plusieurs matières séparées par des virgules. */
+    theme: text("theme"),
+    timerSeconds: integer("timer_seconds").notNull().default(15),
+    currentIndex: integer("current_index").notNull().default(0),
+    /** Le départ de la question en cours, daté par le serveur — voir DUEL_LECTURE_MS. */
+    questionStartedAt: integer("question_started_at", { mode: "timestamp" }),
+    finishedAt: integer("finished_at", { mode: "timestamp" }),
+    createdAt: integer("created_at", { mode: "timestamp" })
+      .notNull()
+      .default(sql`(unixepoch())`),
+  },
+  (t) => [index("solo_session_recent").on(t.username, t.createdAt)],
+);
+
+export const soloAnswer = sqliteTable(
+  "solo_answer",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    soloSessionId: text("solo_session_id")
+      .notNull()
+      .references(() => soloSession.id, { onDelete: "cascade" }),
+    questionId: text("question_id").notNull(),
+    correct: integer("correct", { mode: "boolean" }).notNull(),
+    choice: text("choice"),
+    confidence: text("confidence", { enum: ["low", "unsure", "medium", "high", "certain"] }),
+    /** Le clic sur la proposition, et celui qui engage — mêmes rôles qu'en duel. */
+    answeredAtMs: integer("answered_at_ms").notNull(),
+    stakedAtMs: integer("staked_at_ms"),
+    createdAt: integer("created_at", { mode: "timestamp" })
+      .notNull()
+      .default(sql`(unixepoch())`),
+  },
+  // Une réponse par question et par séance : on change d'avis, on ne
+  // s'additionne pas. Sans cette contrainte, chaque clic sur une proposition
+  // insérait une ligne de plus — et `onConflictDoNothing` n'avait aucun
+  // conflit à ignorer.
+  (t) => [uniqueIndex("solo_answer_question").on(t.soloSessionId, t.questionId)],
+);

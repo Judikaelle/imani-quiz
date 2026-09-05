@@ -84,6 +84,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.26.0",
+    date: "2026-09-05",
+    title: "L'entraînement, seul et à ton rythme",
+    entries: [
+      { kind: "ajout", text: "**Un mode Entraînement, sans adversaire** : une série de 5 à 30 questions, dans les matières de ton choix, qu'on joue quand on veut et qu'on peut arrêter en cours de route. Jusqu'ici il fallait être deux pour toucher une seule question." },
+      { kind: "ajout", text: "**La correction arrive tout de suite après ta réponse** — l'astuce pour retenir d'abord, puis pourquoi la proposition que tu as choisie était fausse, puis l'explication. En duel il faut attendre la fin de la partie ; ici c'est ce qu'on vient chercher." },
+      { kind: "ajout", text: "**Un bilan de séance question par question** à la fin : les points, les justes, ta meilleure série et ton temps moyen." },
+      { kind: "changement", text: "**Le barème est celui du duel, moins le bonus de vitesse** — sans adversaire, il n'y a personne à devancer. La certitude compte toujours, la série aussi, et le temps se paie de la même façon : une séance vaut donc ce qu'elle vaudrait en partie." },
+      { kind: "changement", text: "**Tes séances d'entraînement nourrissent ton journal des erreurs et ta calibration**, au même titre que tes duels : réviser seul compte pour de vrai." },
+      { kind: "changement", text: "**La correction reste fermée tant que tu n'as pas annoncé ta certitude.** Sans cette règle, on lirait la réponse avant de s'engager, et l'annonce ne mesurerait plus rien." },
+    ],
+  },
+  {
     version: "0.25.2",
     date: "2026-09-02",
     title: "Un bilan qui dit d'où viennent les points",

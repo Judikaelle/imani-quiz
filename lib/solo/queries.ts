@@ -1,0 +1,302 @@
+import { and, desc, eq, isNull } from "drizzle-orm";
+import { soloAnswer, soloSession } from "@/lib/db/schema";
+import { getDuelDb } from "@/lib/duel/db";
+import { DUEL_LECTURE_MS } from "@/lib/duel/lecture";
+import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
+import { DUEL_TIMER_SECONDS, type PlayableQuestion, withoutSolution } from "@/lib/duel/queries";
+import { questionTimerSeconds } from "@/lib/duel/scoring";
+import { type BilanSeance, scoreSeance } from "@/lib/solo/scoring";
+import type { Confidence } from "@/lib/quiz/confidence";
+import { answerMatches } from "@/lib/quiz/match";
+import type { SessionQuestion } from "@/lib/quiz/queries";
+
+/**
+ * L'entraînement : une séance de questions, jouée seul.
+ *
+ * Le déroulé emprunte au duel tout ce qui a du sens seul — le tir des
+ * questions, le temps de lecture avant que les propositions n'arrivent, la
+ * correction côté serveur, le barème — et laisse tout le reste : pas
+ * d'adversaire à attendre, pas d'arbitre, pas de projecteur.
+ *
+ * La différence qui compte est la correction. En duel, tout est retenu
+ * jusqu'au projecteur : ni la bonne réponse, ni le verdict ne traversent le
+ * réseau pendant la partie. Ici, la correction arrive tout de suite, avec
+ * l'explication et l'astuce mnémotechnique — c'est l'objet du mode, et c'est
+ * ce qui fait retenir. Elle n'est envoyée qu'*après* la question engagée, pas
+ * avant : voir `corrigeDe`.
+ */
+
+/** Bornes du formulaire — au-delà, ce n'est plus une séance, c'est une soirée. */
+export const SOLO_QUESTION_COUNTS = [5, 10, 15, 20, 30] as const;
+
+export interface CorrigeSolo {
+  bonneReponse: string;
+  explication: string | null;
+  astuce: string | null;
+  /** Pourquoi la proposition choisie était fausse, quand le corpus le dit. */
+  notePourMaReponse: string | null;
+  correct: boolean;
+  choix: string | null;
+  points: number;
+  saignee: number;
+}
+
+export interface EtatSolo {
+  id: string;
+  total: number;
+  currentIndex: number;
+  theme: string | null;
+  timerSeconds: number;
+  question: PlayableQuestion | null;
+  questionStartedAtMs: number | null;
+  /** Posée dès que la certitude est engagée, et jamais avant. */
+  corrige: CorrigeSolo | null;
+  /** Points acquis jusqu'ici, corrigé compris. */
+  points: number;
+  justes: number;
+  finie: boolean;
+}
+
+export async function creerSeance(
+  username: string,
+  options: { count: number; theme: string | null; timerSeconds?: number },
+): Promise<{ id: string }> {
+  const count = Math.min(50, Math.max(1, Math.floor(options.count)));
+  const questionIds = await pickDuelQuestions(count, "qcm", options.theme);
+  if (questionIds.length === 0) throw new Error("Aucune question disponible pour ces matières.");
+
+  const db = getDuelDb();
+  const seance = await db
+    .insert(soloSession)
+    .values({
+      username,
+      questionIds,
+      theme: options.theme,
+      timerSeconds: options.timerSeconds ?? DUEL_TIMER_SECONDS,
+      // Le départ est daté en avance, comme en duel : l'énoncé s'écrit
+      // pendant ce temps, les propositions arrivent à zéro avec le chrono.
+      questionStartedAt: new Date(Date.now() + DUEL_LECTURE_MS),
+    })
+    .returning()
+    .get();
+  return { id: seance.id };
+}
+
+/** La séance d'un joueur, ou rien — une séance n'appartient qu'à qui la joue. */
+async function seancePour(id: string, username: string) {
+  return getDuelDb()
+    .select()
+    .from(soloSession)
+    .where(and(eq(soloSession.id, id), eq(soloSession.username, username)))
+    .get();
+}
+
+/**
+ * Enregistre une proposition. Corrigée ici, comme en duel : le navigateur ne
+ * sait pas ce qui est juste, et n'a aucune raison de le savoir avant d'avoir
+ * engagé sa certitude.
+ */
+export async function repondreSolo(
+  id: string,
+  username: string,
+  questionId: string,
+  choice: string,
+  annonceMs?: number,
+): Promise<void> {
+  const db = getDuelDb();
+  const seance = await seancePour(id, username);
+  if (!seance || seance.finishedAt) return;
+  if (seance.questionIds[seance.currentIndex] !== questionId) return;
+
+  const question = (await getQuestionsByIds([questionId])).get(questionId);
+  if (!question || !seance.questionStartedAt) return;
+  const limitMs = questionTimerSeconds(question, seance.timerSeconds) * 1000;
+  const serveurMs = Date.now() - seance.questionStartedAt.getTime();
+  if (serveurMs > limitMs) return;
+
+  const correct =
+    question.mode === "qcm"
+      ? choice === question.answer
+      : answerMatches(choice, question.answer, question.acceptedAnswers);
+  const answeredAtMs = Math.min(limitMs, borne(annonceMs, serveurMs));
+
+  // Changer d'avis remplace la ligne, tant que la certitude n'est pas posée :
+  // c'est elle qui engage, exactement comme en duel. L'unicité sur
+  // (séance, question) est ce qui donne son sens au `onConflict`.
+  await db
+    .insert(soloAnswer)
+    .values({ soloSessionId: id, questionId, correct, choice, answeredAtMs, confidence: null })
+    .onConflictDoUpdate({
+      target: [soloAnswer.soloSessionId, soloAnswer.questionId],
+      set: { correct, choice, answeredAtMs },
+      where: isNull(soloAnswer.confidence),
+    })
+    .run();
+}
+
+/** Le temps annoncé par le navigateur, borné par ce que le serveur a vu. */
+function borne(annonceMs: number | undefined, serveurMs: number): number {
+  if (annonceMs === undefined || !Number.isFinite(annonceMs)) return Math.max(0, serveurMs);
+  return Math.max(0, Math.min(Math.round(annonceMs), serveurMs));
+}
+
+/**
+ * Engage la réponse. C'est ce geste qui ferme la question et déclenche la
+ * correction — et c'est lui que le chrono date.
+ */
+export async function engagerSolo(
+  id: string,
+  username: string,
+  questionId: string,
+  confidence: Confidence,
+  annonceMs?: number,
+): Promise<void> {
+  const db = getDuelDb();
+  const seance = await seancePour(id, username);
+  if (!seance || seance.finishedAt) return;
+  const stakedAtMs = seance.questionStartedAt
+    ? borne(annonceMs, Date.now() - seance.questionStartedAt.getTime())
+    : null;
+
+  await db
+    .update(soloAnswer)
+    .set({ confidence, stakedAtMs })
+    .where(and(eq(soloAnswer.soloSessionId, id), eq(soloAnswer.questionId, questionId)))
+    .run();
+}
+
+/** Passe à la question suivante, ou referme la séance s'il n'y en a plus. */
+export async function suivanteSolo(id: string, username: string): Promise<void> {
+  const db = getDuelDb();
+  const seance = await seancePour(id, username);
+  if (!seance || seance.finishedAt) return;
+
+  const suivant = seance.currentIndex + 1;
+  if (suivant >= seance.questionIds.length) {
+    await db.update(soloSession).set({ finishedAt: new Date() }).where(eq(soloSession.id, id)).run();
+    return;
+  }
+  await db
+    .update(soloSession)
+    .set({ currentIndex: suivant, questionStartedAt: new Date(Date.now() + DUEL_LECTURE_MS) })
+    .where(and(eq(soloSession.id, id), eq(soloSession.currentIndex, seance.currentIndex)))
+    .run();
+}
+
+/** Referme la séance avant la fin — ce qui est joué reste acquis. */
+export async function abandonnerSolo(id: string, username: string): Promise<void> {
+  const seance = await seancePour(id, username);
+  if (!seance || seance.finishedAt) return;
+  await getDuelDb().update(soloSession).set({ finishedAt: new Date() }).where(eq(soloSession.id, id)).run();
+}
+
+/**
+ * Le corrigé d'une question, une fois la certitude engagée.
+ *
+ * Rien de tout cela ne part avant : la bonne réponse, l'astuce et les notes
+ * par proposition nomment toutes la solution, et les envoyer d'avance
+ * reviendrait à l'écrire dans la page.
+ */
+function corrigeDe(
+  question: SessionQuestion,
+  reponse: { correct: boolean; choice: string | null } | undefined,
+  points: number,
+  saignee: number,
+): CorrigeSolo {
+  const notes = question.choiceNotes as Record<string, string> | null | undefined;
+  return {
+    bonneReponse: question.answer,
+    explication: question.explanation ?? null,
+    astuce: question.mnemonic ?? null,
+    notePourMaReponse: reponse?.choice && notes ? (notes[reponse.choice] ?? null) : null,
+    correct: reponse?.correct ?? false,
+    choix: reponse?.choice ?? null,
+    points,
+    saignee,
+  };
+}
+
+export async function lireSeance(id: string, username: string): Promise<EtatSolo | null> {
+  const seance = await seancePour(id, username);
+  if (!seance) return null;
+
+  const reponses = await getDuelDb().select().from(soloAnswer).where(eq(soloAnswer.soloSessionId, id)).all();
+  const questions = await getQuestionsByIds(seance.questionIds);
+  const bilan = scoreSeance(
+    // Seules les questions déjà passées comptent : celles à venir n'ont pas à
+    // peser comme des silences dans le score en cours.
+    seance.questionIds.slice(0, seance.currentIndex + 1),
+    reponses.filter((r) => r.confidence !== null),
+    (qid) => questionTimerSeconds(questions.get(qid) ?? null, seance.timerSeconds) * 1000,
+  );
+
+  const questionId = seance.questionIds[seance.currentIndex];
+  const question = questions.get(questionId) ?? null;
+  const mienne = reponses.find((r) => r.questionId === questionId);
+  const engagee = mienne?.confidence != null;
+  const detail = bilan.detail.get(questionId);
+
+  return {
+    id: seance.id,
+    total: seance.questionIds.length,
+    currentIndex: seance.currentIndex,
+    theme: seance.theme,
+    timerSeconds: questionTimerSeconds(question, seance.timerSeconds),
+    question: question ? withoutSolution(question) : null,
+    questionStartedAtMs: seance.questionStartedAt?.getTime() ?? null,
+    corrige: engagee && question ? corrigeDe(question, mienne, detail?.points ?? 0, detail?.saignee ?? 0) : null,
+    points: bilan.points,
+    justes: bilan.justes,
+    finie: seance.finishedAt !== null,
+  };
+}
+
+export interface RecapSolo extends BilanSeance {
+  total: number;
+  theme: string | null;
+  lignes: { question: SessionQuestion; correct: boolean; choix: string | null; confidence: Confidence | null; points: number }[];
+}
+
+export async function recapSeance(id: string, username: string): Promise<RecapSolo | null> {
+  const seance = await seancePour(id, username);
+  if (!seance) return null;
+
+  const reponses = await getDuelDb().select().from(soloAnswer).where(eq(soloAnswer.soloSessionId, id)).all();
+  const questions = await getQuestionsByIds(seance.questionIds);
+  const bilan = scoreSeance(
+    seance.questionIds,
+    reponses.filter((r) => r.confidence !== null),
+    (qid) => questionTimerSeconds(questions.get(qid) ?? null, seance.timerSeconds) * 1000,
+  );
+
+  return {
+    ...bilan,
+    total: seance.questionIds.length,
+    theme: seance.theme,
+    lignes: seance.questionIds.flatMap((qid) => {
+      const question = questions.get(qid);
+      if (!question) return [];
+      const r = reponses.find((x) => x.questionId === qid);
+      return [
+        {
+          question,
+          correct: r?.correct ?? false,
+          choix: r?.choice ?? null,
+          confidence: r?.confidence ?? null,
+          points: (bilan.detail.get(qid)?.points ?? 0) - (bilan.detail.get(qid)?.saignee ?? 0),
+        },
+      ];
+    }),
+  };
+}
+
+/** Les dernières séances, pour l'écran de configuration. */
+export async function listerSeances(username: string, limite = 5) {
+  return getDuelDb()
+    .select()
+    .from(soloSession)
+    .where(eq(soloSession.username, username))
+    .orderBy(desc(soloSession.createdAt))
+    .limit(limite)
+    .all();
+}
