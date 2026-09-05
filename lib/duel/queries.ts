@@ -667,7 +667,7 @@ export type PlayableQuestion = Omit<
  * pourquoi une proposition est fausse désigne les autres. Ils n'arrivent
  * qu'au projecteur, avec la réponse.
  */
-function withoutSolution(q: SessionQuestion): PlayableQuestion {
+export function withoutSolution(q: SessionQuestion): PlayableQuestion {
   return {
     id: q.id,
     mode: q.mode,

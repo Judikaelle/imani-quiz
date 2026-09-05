@@ -20,6 +20,7 @@ import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
 const ENTRIES = [
   { href: "/duel", icon: "⚔️", label: "Duel", aside: "une manche", background: "var(--candy-p1)", border: "var(--candy-p1-deep)" },
   { href: "/duel/match", icon: "🏆", label: "Playoffs", aside: "BO3 · BO5 · BO7", background: "var(--candy-magic)", border: "var(--candy-p1-deep)" },
+  { href: "/solo", icon: "🎯", label: "Entraînement", aside: "seul, à ton rythme", background: "var(--candy-win)", border: "var(--candy-win-deep)" },
   { href: "/options", icon: "⚙️", label: "Options", aside: "plein écran · son · manette", background: "var(--card)", border: "var(--border)" },
   { href: "/duel/stats", icon: "📊", label: "Statistiques", aside: "duels joués", background: "var(--card)", border: "var(--border)" },
   { href: "/duel/erreurs", icon: "💡", label: "Mes erreurs", aside: "revoir et retenir", background: "var(--card)", border: "var(--border)" },
@@ -66,7 +67,7 @@ export default async function MainMenuPage() {
                 style={{
                   background: entry.background,
                   borderColor: entry.border,
-                  color: i < 2 ? "#fff" : "var(--foreground)",
+                  color: i < 3 ? "#fff" : "var(--foreground)",
                   animationDelay: `${120 + i * 90}ms`,
                 }}
               >

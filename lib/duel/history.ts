@@ -1,5 +1,5 @@
 import { and, desc, eq, inArray, isNull, or } from "drizzle-orm";
-import { duelAnswer, duelSession } from "@/lib/db/schema";
+import { duelAnswer, duelSession, soloAnswer, soloSession } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
 import { playerName } from "@/lib/duel/display";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
@@ -163,11 +163,22 @@ const MIN_DUEL_CALIBRATION_SAMPLE = 5;
 /** Same "confidence vs. actual accuracy" read as getCalibration in lib/quiz/queries.ts, scoped to duel answers — real-time pressure makes overconfidence a different (often worse) failure mode than solo quiz. */
 export async function getDuelCalibration(username: string): Promise<DuelCalibrationBucket[]> {
   const db = getDuelDb();
-  const rows = await db
-    .select({ confidence: duelAnswer.confidence, correct: duelAnswer.correct })
-    .from(duelAnswer)
-    .where(and(eq(duelAnswer.username, username)))
-    .all();
+  // Duels et entraînement confondus : la calibration mesure une connaissance
+  // de soi, pas une performance contre quelqu'un. Une annonce tenue seul vaut
+  // exactement celle tenue face à un adversaire.
+  const rows = [
+    ...(await db
+      .select({ confidence: duelAnswer.confidence, correct: duelAnswer.correct })
+      .from(duelAnswer)
+      .where(and(eq(duelAnswer.username, username)))
+      .all()),
+    ...(await db
+      .select({ confidence: soloAnswer.confidence, correct: soloAnswer.correct })
+      .from(soloAnswer)
+      .innerJoin(soloSession, eq(soloSession.id, soloAnswer.soloSessionId))
+      .where(eq(soloSession.username, username))
+      .all()),
+  ];
   const withConfidence = rows.filter((r): r is { confidence: Confidence; correct: boolean } => r.confidence !== null);
 
   return CONFIDENCE_OPTIONS.map(({ value: confidence }) => {
@@ -224,7 +235,7 @@ export async function listDuelMistakes(username: string): Promise<DuelMistake[]>
   // Trié sur la clé auto-incrémentée et non sur createdAt : Drizzle stocke
   // les horodatages à la seconde, et deux réponses de la même seconde ne
   // s'ordonnent donc pas entre elles. La clé, elle, ne ment pas.
-  const rows = await db
+  const enDuel = await db
     .select({
       id: duelAnswer.id,
       questionId: duelAnswer.questionId,
@@ -236,6 +247,30 @@ export async function listDuelMistakes(username: string): Promise<DuelMistake[]>
     .where(eq(duelAnswer.username, username))
     .orderBy(desc(duelAnswer.id))
     .all();
+
+  // Les séances d'entraînement comptent autant : une question ratée seul est
+  // une question ratée. La table solo_answer ne porte pas le compte — il est
+  // sur la séance — d'où la jointure.
+  const enSolo = await db
+    .select({
+      id: soloAnswer.id,
+      questionId: soloAnswer.questionId,
+      correct: soloAnswer.correct,
+      choice: soloAnswer.choice,
+      createdAt: soloAnswer.createdAt,
+    })
+    .from(soloAnswer)
+    .innerJoin(soloSession, eq(soloSession.id, soloAnswer.soloSessionId))
+    .where(eq(soloSession.username, username))
+    .orderBy(desc(soloAnswer.id))
+    .all();
+
+  // Les deux clés auto-incrémentées viennent de tables différentes et ne se
+  // comparent pas entre elles : on retombe sur l'horodatage pour fusionner,
+  // en gardant l'ordre par clé à l'intérieur de chaque source. Deux réponses
+  // de la même seconde dans les deux tables supposeraient de jouer un duel et
+  // une séance en même temps.
+  const rows = [...enDuel, ...enSolo].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
 
   interface Suivi {
     times: number;

@@ -37,6 +37,11 @@ const ACCUEIL: Destination = { href: "/", label: "Menu" };
 const ECRANS_MENU = new Set(["/duel/match", "/duel/stats", "/duel/erreurs"]);
 export const estSalleDuel = (pathname: string) => /^\/duel\/[^/]+$/.test(pathname) && !ECRANS_MENU.has(pathname);
 const estSalleMatch = (pathname: string) => /^\/duel\/match\/[^/]+$/.test(pathname);
+/**
+ * Une séance d'entraînement : /solo/<id>, mais pas son bilan, qui vit une
+ * adresse plus loin et ne s'abandonne pas — il n'y a plus rien à quitter.
+ */
+export const estSeanceSolo = (pathname: string) => /^\/solo\/[^/]+$/.test(pathname);
 
 /**
  * Le parent d'un chemin, ou null si l'on est déjà à la racine.
@@ -48,6 +53,7 @@ export function parentOf(pathname: string): Destination | null {
   if (pathname === "/" || pathname.startsWith("/login")) return null;
   if (estSalleMatch(pathname)) return { href: "/duel/match", label: "Playoffs" };
   if (estSalleDuel(pathname)) return { href: "/duel", label: "Duel" };
+  if (pathname.startsWith("/solo/")) return { href: "/solo", label: "Entraînement" };
   return ACCUEIL;
 }
 
@@ -58,7 +64,7 @@ export function parentOf(pathname: string): Destination | null {
  * aucune conséquence et demander confirmation serait une friction gratuite.
  */
 export function isInGame(pathname: string): boolean {
-  return estSalleMatch(pathname) || estSalleDuel(pathname);
+  return estSalleMatch(pathname) || estSalleDuel(pathname) || estSeanceSolo(pathname);
 }
 
 /**
@@ -75,6 +81,7 @@ const TITRES: Record<string, string> = {
   "/duel/match": "Playoffs",
   "/duel/stats": "Statistiques",
   "/duel/erreurs": "Mes erreurs",
+  "/solo": "Entraînement",
   "/options": "Options",
   "/nouveautes": "Nouveautés",
   "/debug": "Debug",
@@ -86,6 +93,8 @@ export function titleOf(pathname: string): string {
   if (connu) return connu;
   if (estSalleMatch(pathname)) return "Salon des Playoffs";
   if (estSalleDuel(pathname)) return "Salon du duel";
+  if (estSeanceSolo(pathname)) return "Séance d'entraînement";
+  if (pathname.endsWith("/recap")) return "Bilan de la séance";
   return "Tricky Quiz";
 }
 

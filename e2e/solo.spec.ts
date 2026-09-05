@@ -1,0 +1,74 @@
+import { expect, test } from "@playwright/test";
+import { seConnecter } from "./parcours";
+
+/**
+ * L'entraînement, du menu au bilan.
+ *
+ * Le mode existe pour réviser : ce qui compte n'est pas de marquer des points
+ * mais de voir la correction, tout de suite, avec l'astuce. C'est ce que ce
+ * parcours vérifie — et qu'une séance se termine vraiment.
+ */
+test("une séance se joue, se corrige et se conclut", async ({ page }) => {
+  test.setTimeout(120_000);
+  await seConnecter(page, "Pierre", "pierre");
+
+  await page.goto("/");
+  await page.getByRole("link", { name: /Entraînement/ }).click();
+  await page.waitForURL("/solo", { timeout: 20_000 });
+
+  // Le plus petit format proposé, pour que le parcours reste court.
+  await page.getByLabel("Valeur précédente").first().click();
+  await page.getByRole("button", { name: "Commencer" }).click();
+  await page.waitForURL(/\/solo\/[0-9a-f-]+$/, { timeout: 60_000 });
+
+  // La question s'écrit d'abord, seule : les propositions n'arrivent qu'avec
+  // le chrono, comme en duel.
+  await expect(page.getByText(/Lecture de la question/)).toBeVisible({ timeout: 30_000 });
+
+  // Une proposition encore désactivée reste affichée pendant la correction :
+  // ne viser que les propositions actives évite de confondre les deux écrans.
+  const active = page.locator('[data-testid="proposition"]:enabled').first();
+  await expect(active).toBeVisible({ timeout: 40_000 });
+  await active.click();
+
+  // La correction n'arrive pas avant l'engagement : c'est la règle qui empêche
+  // de lire la réponse sans avoir annoncé sa certitude.
+  await expect(page.getByText(/Juste|Raté/)).toHaveCount(0);
+
+  await page.getByTestId("certitude").first().click();
+  await expect(page.getByText(/Juste|Raté/).first()).toBeVisible({ timeout: 20_000 });
+
+  // On enchaîne jusqu'au bilan. L'un ou l'autre à chaque tour : une
+  // proposition s'il reste une question, le bilan sinon — attendre la
+  // proposition seule bloquerait sur la dernière.
+  const bilan = page.getByRole("heading", { name: "Séance terminée" });
+  for (let i = 0; i < 8; i++) {
+    await page.getByRole("button", { name: /Question suivante|Voir le bilan/ }).click();
+    await expect(active.or(bilan).first()).toBeVisible({ timeout: 40_000 });
+    if (await bilan.isVisible()) break;
+    await active.click();
+    await page.getByTestId("certitude").first().click();
+    await expect(page.getByText(/Juste|Raté/).first()).toBeVisible({ timeout: 20_000 });
+  }
+
+  await page.waitForURL(/\/solo\/[0-9a-f-]+\/recap$/, { timeout: 30_000 });
+  await expect(page.getByRole("heading", { name: "Séance terminée" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Question par question" })).toBeVisible();
+});
+
+test("une séance n'est lisible que par qui la joue", async ({ page, browser }) => {
+  // Une adresse de séance se devine mal, mais se partage : la garde est sur le
+  // compte, et une séance d'un autre est introuvable plutôt qu'interdite.
+  await seConnecter(page, "Pierre", "pierre");
+  await page.goto("/solo");
+  await page.getByRole("button", { name: "Commencer" }).click();
+  await page.waitForURL(/\/solo\/[0-9a-f-]+$/, { timeout: 60_000 });
+  const adresse = page.url();
+
+  const autre = await browser.newContext();
+  const b = await autre.newPage();
+  await seConnecter(b, "Tony", "tony");
+  await b.goto(adresse);
+  await expect(b.getByText("404")).toBeVisible({ timeout: 20_000 });
+  await autre.close();
+});
