@@ -157,10 +157,14 @@ servent qu'aux bases hébergées, et personne n'en a besoin pour contribuer.
 
 On pousse **directement sur `main`**, et Vercel déploie en production dans la
 foulée — sans attendre l'intégration continue. Le garde-fou est donc avant la
-poussée : `npm install` pose un hook `pre-push`
-([`.githooks/pre-push`](.githooks/pre-push)) qui lance le lint, les tests
-unitaires et la construction, et refuse la poussée au premier rouge. Une
-dizaine de secondes.
+poussée : un hook `pre-push` ([`.githooks/pre-push`](.githooks/pre-push)) lance
+le lint, les tests unitaires et la construction, et refuse la poussée au
+premier rouge. Une dizaine de secondes.
+
+**Il faut avoir lancé `npm install` au moins une fois depuis ce dépôt** : c'est
+son script `prepare` qui branche le hook, et ce branchement est local à chaque
+clone. `npm test` échoue s'il manque, plutôt que de laisser passer des
+poussées non vérifiées en silence.
 
 Les **36 parcours** de bout en bout n'y sont pas : quatre minutes et deux
 navigateurs, trop pour être payées à chaque poussée. Ils tournent en
