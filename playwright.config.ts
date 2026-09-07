@@ -15,9 +15,27 @@ import { E2E_ENV } from "./e2e/env";
  */
 export default defineConfig({
   testDir: "./e2e",
-  // Les parcours partagent une base : les faire tourner ensemble mélangerait
-  // leurs duels, et le pool de questions de démonstration est petit.
-  workers: 1,
+  /**
+   * Six travailleurs, et non un.
+   *
+   * La crainte — les parcours partagent une base, donc ils mélangeraient
+   * leurs duels — ne résiste pas à l'examen : aucun parcours ne rejoint une
+   * partie sans code, un compte de démonstration tire ses questions d'un
+   * mélange en mémoire sans rien lire en base, la fenêtre de non-répétition
+   * retombe sur le pool entier plutôt que d'échouer, et les assertions
+   * portent sur des marqueurs uniques ou sur la présence d'un élément,
+   * jamais sur un compteur global. Le serveur, lui, ne tient qu'une
+   * connexion : plusieurs travailleurs ne lui font que des requêtes
+   * concurrentes, ce que deux joueurs font déjà.
+   *
+   * Mesuré sur la suite entière : 13 min 18 s à un travailleur, 4 min 14 s à
+   * six, tout vert de part et d'autre.
+   *
+   * `fullyParallel` reste faux : le parallélisme est au fichier, et les
+   * parcours d'un même fichier gardent leur ordre — plusieurs racontent une
+   * suite, jouer puis relire ce qu'on a joué.
+   */
+  workers: process.env.CI ? 4 : 6,
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
@@ -37,9 +55,8 @@ export default defineConfig({
    * Le seul vrai défaut d'affichage du projet — une bande grise sur la colonne
    * du projecteur — n'existait que sous Firefox, et n'a été trouvé qu'en le
    * lançant. C'est aussi le moteur de Zen, donc celui sur lequel le jeu est
-   * réellement joué ici. Les deux tournent l'un après l'autre : les parcours
-   * partagent une base, et la faire jouer par deux navigateurs à la fois
-   * mélangerait leurs duels.
+   * réellement joué ici. Les deux se partagent les travailleurs, sans ordre
+   * imposé.
    *
    * Le son se coupe différemment de part et d'autre — un argument de ligne de
    * commande d'un côté, une préférence de l'autre — et chaque parcours le

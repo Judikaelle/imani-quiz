@@ -70,7 +70,9 @@ la main dès qu'on touche au jeu**.
 
 ## Les parcours
 
-Une seule exécution à la fois — port 3210 et bases partagés. Le son se coupe
+Une seule exécution à la fois — port 3210 et bases partagés. Dedans, six
+travailleurs : la suite entière tient en quatre minutes, contre treize à un
+seul. Le son se coupe
 aux trois niveaux (argument Chromium, préférence Firefox en **chaîne**,
 réglage de l'application) : aucun ne suffit seul.
 
