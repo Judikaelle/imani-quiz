@@ -62,9 +62,13 @@ npx tsx scripts/hash-password.ts demo
 Puis :
 
 ```sh
-npm run db:migrate   # applique les 33 migrations au fichier SQLite local
+mkdir -p data        # non versionné : sans le dossier, libsql refuse d'ouvrir
+npm run db:migrate   # crée les tables de jeu dans le fichier SQLite local
 npm run dev          # http://localhost:3000
 ```
+
+`TURSO_DUEL_DATABASE_URL` restant vide, jeu et contenu partagent le fichier —
+la migration retombe au même endroit que l'application.
 
 Se connecter avec `demo` et le mot de passe choisi. La connexion demande un
 prénom d'affichage : il sert à distinguer deux testeurs qui partagent le même
@@ -105,6 +109,23 @@ npm run sauvegarde   # exporte la base de jeu en SQL rejouable
 npm run purger       # efface les salons et abandons de plus de 30 jours
 ```
 
+### Lancer les parcours
+
+Ils ne demandent aucun identifiant : comptes, secret et bases sont dans
+[`e2e/env.ts`](e2e/env.ts), versionné et sans valeur réelle. Deux préparatifs,
+une fois pour toutes :
+
+```sh
+npx playwright install chromium firefox
+mkdir -p data && npm run e2e:migrer   # deux bases jetables dans data/
+npm run e2e                            # ~13 min, les deux moteurs
+npm run e2e -- e2e/solo.spec.ts --project=chromium   # un seul parcours
+```
+
+**Une seule exécution à la fois.** Le port 3210 et les bases de parcours sont
+partagés : deux exécutions en parallèle mélangent leurs duels et rapportent
+des échecs qui n'existent pas.
+
 ### Sauvegarder la base de jeu
 
 Turso ne garde pas d'historique sur l'offre gratuite : une base perdue, ce sont
@@ -127,6 +148,19 @@ quittées, de plus de trente jours. Les parties terminées ne sont **jamais**
 touchées : c'est l'historique du jeu, les statistiques en dépendent. Sans
 `--vraiment`, le script se contente d'annoncer ce qu'il ferait.
 
+## Contribuer
+
+Le dépôt tourne **sans aucun secret** : le démarrage rapide ci-dessus suffit
+pour développer, jouer et lancer toute la suite. Les identifiants Turso ne
+servent qu'aux bases hébergées, et personne n'en a besoin pour contribuer.
+
+Brancher, ouvrir une proposition de fusion : la CI y rejoue le lint, les tests,
+le build et les parcours ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
+
+Les conventions du projet — un test avec chaque correctif, le journal des
+nouveautés, les migrations manuelles — sont dans [`AGENTS.md`](AGENTS.md), que
+les assistants de code lisent aussi.
+
 ## Architecture
 
 ```
@@ -144,7 +178,7 @@ proxy.ts           garde d'authentification sur toutes les routes
 ```
 
 **La logique pure vit dans `lib/`** et c'est elle qui porte l'essentiel des
-134 tests : score, format des manches, script du reveal, tolérance
+428 tests : score, format des manches, script du reveal, tolérance
 orthographique. Les composants n'en font que l'affichage.
 
 Ce qui ne peut pas être testé purement — l'arbitrage — l'est sur une base
