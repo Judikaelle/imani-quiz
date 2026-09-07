@@ -84,6 +84,14 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.26.1",
+    date: "2026-09-07",
+    title: "L'entraînement s'ouvre aussi aux comptes de démonstration",
+    entries: [
+      { kind: "correctif", text: "**Une séance d'entraînement s'ouvre depuis un compte de démonstration.** Elle répondait « Aucune question disponible pour ces matières » : le mode allait chercher le corpus partagé, auquel ces comptes n'ont délibérément pas accès. Il tire maintenant du même petit lot de questions que leurs duels." },
+    ],
+  },
+  {
     version: "0.26.0",
     date: "2026-09-05",
     title: "L'entraînement, seul et à ton rythme",
