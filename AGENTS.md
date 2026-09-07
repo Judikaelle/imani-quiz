@@ -59,11 +59,18 @@ suivis avant de pousser.
 
 ## Avant de pousser
 
+**Après un clone comme après un `git pull` de ce dépôt : `npm install`.**
+C'est son script `prepare` qui pose le hook, en écrivant `core.hooksPath` dans
+la configuration git — une configuration **locale à chaque clone**, qui ne
+voyage pas avec le dépôt. Sans elle, `git push` ne vérifie rien et ne prévient
+pas : un hook absent est silencieux. `npm test` le dit à sa place, voir
+[`lib/depot/garde-pre-push.test.ts`](lib/depot/garde-pre-push.test.ts).
+
 On pousse sur `main`, et le déploiement part sans attendre l'intégration
-continue : la vérification a lieu **avant**. Le hook `pre-push` — posé par
-`npm install`, voir [`.githooks/pre-push`](.githooks/pre-push) — lance le lint,
-les tests et la construction, et refuse au premier rouge. `--no-verify` existe,
-mais alors c'est un choix qu'on assume et qu'on dit.
+continue : la vérification a lieu **avant**. Le hook `pre-push`
+([`.githooks/pre-push`](.githooks/pre-push)) lance le lint, les tests et la
+construction — une dizaine de secondes — et refuse au premier rouge.
+`--no-verify` existe, mais alors c'est un choix qu'on assume et qu'on dit.
 
 Les parcours n'y sont pas, faute de tenir en quelques secondes : **les lancer à
 la main dès qu'on touche au jeu**.
