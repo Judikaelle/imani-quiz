@@ -7,8 +7,13 @@ import { getDuelDb } from "./client";
 //
 // Pas de top-level await : ce script tourne via tsx, qui transpile en CJS.
 async function main() {
-  const url = process.env.TURSO_DUEL_DATABASE_URL;
-  if (!url) throw new Error("TURSO_DUEL_DATABASE_URL env var is not set");
+  // Le même repli que `getDuelDb()` : sans base de jeu déclarée, le jeu lit
+  // et écrit la base de contenu, et c'est donc elle qu'il faut migrer. Exiger
+  // la variable ici cassait la première commande du démarrage rapide, qui n'en
+  // déclare qu'une — et l'app, elle, démarrait quand même, sur des tables de
+  // duel qui n'existaient nulle part.
+  const url = process.env.TURSO_DUEL_DATABASE_URL || process.env.TURSO_DATABASE_URL;
+  if (!url) throw new Error("Ni TURSO_DUEL_DATABASE_URL ni TURSO_DATABASE_URL ne sont posées.");
   console.log("Base de jeu :", url);
   await migrate(getDuelDb(), { migrationsFolder: "./lib/db/duel-migrations" });
   console.log("Migrations de jeu appliquées.");

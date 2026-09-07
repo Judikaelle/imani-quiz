@@ -7,3 +7,66 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+# Les usages de ce dépôt
+
+Écrits pour qui arrive — humain ou assistant. Ils tiennent à ce que le jeu
+vise une sortie Steam : les régressions s'y voient tard, en pleine partie et
+non au build.
+
+## Un correctif ne part jamais seul
+
+Chaque bug corrigé s'accompagne d'un test, et **le test ne compte que si on
+l'a vu échouer sans le correctif** — retirer la correction, relancer, voir le
+rouge, remettre. Cinq tests de ce dépôt ne pouvaient structurellement pas
+échouer ; aucun n'a été démasqué autrement. Un test qui ne peut pas échouer
+est pire que pas de test : il occupe la place et rassure.
+
+Ce qui n'est pas testable — un état transitoire d'animation, par exemple — se
+vérifie à l'œil, et **se dit** plutôt que de laisser croire à une couverture.
+
+## Le journal des nouveautés
+
+Tout changement visible en jouant s'écrit dans
+[`lib/changelog.ts`](lib/changelog.ts) : c'est ce que les joueurs lisent dans
+le jeu. `npm run journal` donne la date du jour et le numéro à ouvrir — le
+dernier chiffre pour une journée de corrections, le deuxième pour un écran ou
+une mécanique. Reporter la même version dans `package.json`.
+
+Les refontes internes n'y figurent pas : elles comptent pour le projet et rien
+pour la partie en cours.
+
+## Les migrations sont manuelles
+
+**Rien ne migre au déploiement.** Modifier [`lib/db/schema.ts`](lib/db/schema.ts),
+`npm run db:generate`, committer la migration produite, puis `npm run db:migrate`
+sur la base visée **avant** de pousser — sinon le code déployé lit des colonnes
+qui n'existent pas.
+
+Ajouter une table ou une colonne facultative est sans danger. **Supprimer,
+renommer ou réécrire une colonne demande l'accord explicite de Pierre** : la
+base de jeu porte l'historique des parties, et Turso n'en garde aucune copie
+sur l'offre gratuite (`npm run sauvegarde` avant toute opération risquée).
+
+Tricky Quiz ne migre **que** la base de jeu. La base de contenu appartient à
+Hyphe, l'application sœur, et se lit seulement.
+
+## Les secrets
+
+`.env.example` est le seul `.env*` suivi par git, et ne contient que des
+gabarits vides. Ne jamais y faire `vercel env pull`. Vérifier les fichiers
+suivis avant de pousser.
+
+## Les parcours
+
+Une seule exécution à la fois — port 3210 et bases partagés. Le son se coupe
+aux trois niveaux (argument Chromium, préférence Firefox en **chaîne**,
+réglage de l'application) : aucun ne suffit seul.
+
+## L'écriture
+
+L'interface est en français, et le code aussi côté métier : les noms de
+`lib/` et des composants sont français, ceux du cadriciel restent anglais.
+[`lib/a11y/inclusive.test.ts`](lib/a11y/inclusive.test.ts) garde les textes
+affichés en écriture épicène — il échouera sur un participe accordé au
+masculin.
