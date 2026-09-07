@@ -57,6 +57,17 @@ Hyphe, l'application sœur, et se lit seulement.
 gabarits vides. Ne jamais y faire `vercel env pull`. Vérifier les fichiers
 suivis avant de pousser.
 
+## Avant de pousser
+
+On pousse sur `main`, et le déploiement part sans attendre l'intégration
+continue : la vérification a lieu **avant**. Le hook `pre-push` — posé par
+`npm install`, voir [`.githooks/pre-push`](.githooks/pre-push) — lance le lint,
+les tests et la construction, et refuse au premier rouge. `--no-verify` existe,
+mais alors c'est un choix qu'on assume et qu'on dit.
+
+Les parcours n'y sont pas, faute de tenir en quelques secondes : **les lancer à
+la main dès qu'on touche au jeu**.
+
 ## Les parcours
 
 Une seule exécution à la fois — port 3210 et bases partagés. Le son se coupe
