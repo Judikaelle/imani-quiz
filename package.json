@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "prepare": "git config core.hooksPath .githooks || exit 0",
     "lint": "eslint",
     "test": "tsx --test \"lib/**/*.test.ts\" \"app/**/*.test.ts\"",
     "db:generate": "drizzle-kit generate --config drizzle.duel.config.ts",
