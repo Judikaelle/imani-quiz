@@ -118,13 +118,14 @@ une fois pour toutes :
 ```sh
 npx playwright install chromium firefox
 mkdir -p data && npm run e2e:migrer   # deux bases jetables dans data/
-npm run e2e                            # ~13 min, les deux moteurs
+npm run e2e                            # ~4 min, les deux moteurs, 6 travailleurs
 npm run e2e -- e2e/solo.spec.ts --project=chromium   # un seul parcours
 ```
 
 **Une seule exécution à la fois.** Le port 3210 et les bases de parcours sont
-partagés : deux exécutions en parallèle mélangent leurs duels et rapportent
-des échecs qui n'existent pas.
+partagés : deux `npm run e2e` lancés côte à côte mélangent leurs duels et
+rapportent des échecs qui n'existent pas. À l'intérieur d'une exécution, en
+revanche, six travailleurs se partagent les fichiers — c'est prévu, et mesuré.
 
 ### Sauvegarder la base de jeu
 
@@ -161,10 +162,11 @@ poussée : `npm install` pose un hook `pre-push`
 unitaires et la construction, et refuse la poussée au premier rouge. Une
 dizaine de secondes.
 
-Les **36 parcours** de bout en bout n'y sont pas : treize minutes et deux
-navigateurs. Ils tournent en intégration continue après la poussée
+Les **36 parcours** de bout en bout n'y sont pas : quatre minutes et deux
+navigateurs, trop pour être payées à chaque poussée. Ils tournent en
+intégration continue après la poussée
 ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) — donc un défaut de
-jeu se voit une quinzaine de minutes plus tard, alors qu'il est déjà déployé.
+jeu se voit un quart d'heure plus tard, alors qu'il est déjà déployé.
 **Les lancer à la main (`npm run e2e`) avant toute poussée qui touche au jeu**,
 et surveiller la CI après les autres.
 
