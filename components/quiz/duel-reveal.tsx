@@ -324,7 +324,13 @@ export function DuelReveal({
               className={`h-1 rounded-full transition-all duration-500 ${i <= stepIndex ? "w-4 bg-foreground" : "w-2 bg-border"}`}
             />
           ))}
-          <span className="ml-1.5 text-xs tabular-nums text-muted-foreground">
+          {/* Nommé : « 3/3 » s'écrit aussi dans le bilan, pour une matière
+              réussie de bout en bout, et un parcours qui viserait le texte
+              seul tomberait sur deux éléments. */}
+          <span
+            data-testid="compteur-cartes"
+            className="ml-1.5 text-xs tabular-nums text-muted-foreground"
+          >
             {index + 1}/{results.length}
           </span>
         </div>
