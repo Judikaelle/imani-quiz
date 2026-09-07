@@ -154,8 +154,19 @@ Le dépôt tourne **sans aucun secret** : le démarrage rapide ci-dessus suffit
 pour développer, jouer et lancer toute la suite. Les identifiants Turso ne
 servent qu'aux bases hébergées, et personne n'en a besoin pour contribuer.
 
-Brancher, ouvrir une proposition de fusion : la CI y rejoue le lint, les tests,
-le build et les parcours ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
+On pousse **directement sur `main`**, et Vercel déploie en production dans la
+foulée — sans attendre l'intégration continue. Le garde-fou est donc avant la
+poussée : `npm install` pose un hook `pre-push`
+([`.githooks/pre-push`](.githooks/pre-push)) qui lance le lint, les tests
+unitaires et la construction, et refuse la poussée au premier rouge. Une
+dizaine de secondes.
+
+Les **36 parcours** de bout en bout n'y sont pas : treize minutes et deux
+navigateurs. Ils tournent en intégration continue après la poussée
+([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) — donc un défaut de
+jeu se voit une quinzaine de minutes plus tard, alors qu'il est déjà déployé.
+**Les lancer à la main (`npm run e2e`) avant toute poussée qui touche au jeu**,
+et surveiller la CI après les autres.
 
 Les conventions du projet — un test avec chaque correctif, le journal des
 nouveautés, les migrations manuelles — sont dans [`AGENTS.md`](AGENTS.md), que

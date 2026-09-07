@@ -1,0 +1,38 @@
+#!/bin/sh
+# Ce qui doit être vert avant que `git push` ne parte.
+#
+# Il n'y a pas de branche ni de relecture ici : on pousse sur main, et Vercel
+# déploie en production dans la foulée, sans attendre l'intégration continue.
+# Ce hook est donc le seul moment où un défaut peut encore être arrêté avant
+# les joueurs.
+#
+# Il ne lance QUE ce qui est rapide et déterministe — le lint, les tests
+# unitaires, la construction (qui fait aussi le typage). Les 36 parcours de
+# bout en bout demandent treize minutes et deux navigateurs : ils tournent en
+# intégration continue après la poussée, et se lancent à la main
+# (`npm run e2e`) avant de toucher au jeu lui-même.
+#
+# Pour passer outre en connaissance de cause : `git push --no-verify`.
+set -e
+
+# Sur la machine de Pierre, git tourne dans un bac à sable Flatpak où node
+# n'existe pas : on emprunte l'hôte, comme toutes les commandes du projet.
+# Ailleurs, npm répond directement et cette bascule ne sert pas.
+executer() {
+  if command -v npm >/dev/null 2>&1; then
+    npm "$@"
+  elif command -v host-spawn >/dev/null 2>&1; then
+    host-spawn --no-pty sh -c "export PATH=/home/linuxbrew/.linuxbrew/bin:\$PATH; cd '$(pwd)'; npm $*"
+  else
+    echo "npm introuvable : impossible de vérifier avant de pousser." >&2
+    exit 1
+  fi
+}
+
+echo "→ Lint"
+executer run lint
+echo "→ Tests unitaires"
+executer test
+echo "→ Construction et typage"
+executer run build
+echo "✓ Vert. Les 36 parcours tournent en intégration continue après la poussée."
