@@ -2,6 +2,8 @@ import { and, desc, eq, isNull } from "drizzle-orm";
 import { soloAnswer, soloSession } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
 import { DUEL_LECTURE_MS } from "@/lib/duel/lecture";
+import { isDemoUsername } from "@/lib/auth/demo";
+import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
 import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
 import { DUEL_TIMER_SECONDS, type PlayableQuestion, withoutSolution } from "@/lib/duel/queries";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
@@ -62,7 +64,14 @@ export async function creerSeance(
   options: { count: number; theme: string | null; timerSeconds?: number },
 ): Promise<{ id: string }> {
   const count = Math.min(50, Math.max(1, Math.floor(options.count)));
-  const questionIds = await pickDuelQuestions(count, "qcm", options.theme);
+  // Comme en duel : un compte de démonstration ne touche jamais
+  // quiz_question, son pool est écrit en dur. Sans cette bascule, l'unique
+  // façon de faire tourner le jeu sans le corpus de Hyphe — celle du
+  // démarrage rapide — n'ouvrait aucune séance. Le pool local n'étant pas
+  // thématisé, la matière est laissée tomber plutôt que refusée.
+  const demo = isDemoUsername(username);
+  const theme = demo ? null : options.theme;
+  const questionIds = demo ? pickDemoQuestionIds(count) : await pickDuelQuestions(count, "qcm", theme);
   if (questionIds.length === 0) throw new Error("Aucune question disponible pour ces matières.");
 
   const db = getDuelDb();
@@ -71,7 +80,7 @@ export async function creerSeance(
     .values({
       username,
       questionIds,
-      theme: options.theme,
+      theme,
       timerSeconds: options.timerSeconds ?? DUEL_TIMER_SECONDS,
       // Le départ est daté en avance, comme en duel : l'énoncé s'écrit
       // pendant ce temps, les propositions arrivent à zéro avec le chrono.
