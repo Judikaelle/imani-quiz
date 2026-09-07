@@ -115,15 +115,18 @@ test("la dernière question s'annonce avant de se dérouler", async ({ page }) =
   // se suivent sans temps mort — c'est le geste d'un joueur pressé, et il
   // faisait sauter une carte entière quand le second vote partait avant que
   // le premier soit revenu du serveur.
+  // Le compteur de cartes, et lui seul : « 3/3 » s'écrit aussi dans le bilan,
+  // pour une matière réussie de bout en bout.
+  const compteur = page.getByTestId("compteur-cartes");
   for (let i = 1; i <= 2; i++) {
-    await expect(page.getByText(`${i}/3`)).toBeVisible({ timeout: 20_000 });
+    await expect(compteur).toHaveText(`${i}/3`, { timeout: 20_000 });
     await deroulerLaCarte(page);
     // Deux appuis d'affilée, comme un joueur pressé : ils faisaient sauter
     // une carte entière quand le second vote partait avant que le premier ne
     // soit revenu du serveur. Le compteur de cartes le dirait.
     await page.keyboard.press("Space");
     await page.keyboard.press("Space");
-    await expect(page.getByText(`${i + 1}/3`)).toBeVisible({ timeout: 20_000 });
+    await expect(compteur).toHaveText(`${i + 1}/3`, { timeout: 20_000 });
   }
 
   // .first() : le carton est rendu trois fois — une pour la place qu'il

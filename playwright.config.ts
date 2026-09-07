@@ -28,14 +28,27 @@ export default defineConfig({
    * connexion : plusieurs travailleurs ne lui font que des requêtes
    * concurrentes, ce que deux joueurs font déjà.
    *
-   * Mesuré sur la suite entière : 13 min 18 s à un travailleur, 4 min 14 s à
-   * six, tout vert de part et d'autre.
+   * Mesuré sur la suite entière : 13 min 18 s à un travailleur, 5 min 25 s à
+   * trois, 4 min 14 s à six. Six a pourtant été écarté : la suite y est
+   * passée deux fois, puis a rendu deux échecs non reproductibles sur un lot
+   * relancé aussitôt. Rien n'indiquait une interférence entre parcours — le
+   * serveur Next est unique et six joueurs simultanés l'occupent pendant que
+   * les parcours, eux, courent contre de vrais chronos. Un garde-fou
+   * capricieux ne garde rien : au troisième blocage injustifié on le
+   * contourne. La minute et demie rendue achète cette marge.
+   *
+   * En intégration continue, un seul : le runner d'un dépôt privé a deux
+   * cœurs, et les parcours à la manette dépendent du rythme de
+   * `requestAnimationFrame` — affamés, ils ratent leurs échéances et rendent
+   * un rouge qui ne parle que de la machine. Personne n'attend la CI, elle
+   * peut prendre son temps ; c'est l'exécution locale, avant de pousser, qui
+   * devait descendre.
    *
    * `fullyParallel` reste faux : le parallélisme est au fichier, et les
    * parcours d'un même fichier gardent leur ordre — plusieurs racontent une
    * suite, jouer puis relire ce qu'on a joué.
    */
-  workers: process.env.CI ? 4 : 6,
+  workers: process.env.CI ? 1 : 3,
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
