@@ -42,7 +42,7 @@ const DROITE = 15;
 const A = 0;
 const START = 9;
 
-test("un premier appui allume le mode manette et pose le curseur sur Duel", async ({ page }) => {
+test("un premier appui allume le mode manette et pose le curseur sur Jouer", async ({ page }) => {
   await poserUneManette(page);
   await seConnecter(page);
 
@@ -53,7 +53,7 @@ test("un premier appui allume le mode manette et pose le curseur sur Duel", asyn
   // Le curseur se pose sur le geste qu'on vient faire, pas sur le premier
   // bouton du document — qui est celui du volume.
   await expect(page.locator("html")).toHaveAttribute("data-gamepad", "on");
-  await expect(page.locator('a[href="/duel"]')).toBeFocused();
+  await expect(page.locator('a[href="/jouer"]')).toBeFocused();
 
   // Et l'anneau doré est bien là : il dépendait d'une heuristique du
   // navigateur qui l'escamotait dès qu'on avait cliqué à la souris.
@@ -66,6 +66,11 @@ test("la croix descend dans le menu et A ouvre l'écran choisi", async ({ page }
   await seConnecter(page);
   await presser(page, START);
   await page.keyboard.press("Escape");
+
+  // Jouer d'abord : les modes ont quitté le menu principal pour cet écran.
+  await presser(page, A);
+  await page.waitForURL("/jouer", { timeout: 30_000 });
+  await expect(page.locator('a[href="/duel"]')).toBeFocused();
 
   await presser(page, BAS);
   await expect(page.locator('a[href="/duel/match"]')).toBeFocused();
@@ -99,6 +104,11 @@ test("une partie se joue entièrement à la manette", async ({ page }) => {
   await presser(page, START);
   await page.keyboard.press("Escape");
 
+  await expect(page.locator('a[href="/jouer"]')).toBeFocused();
+  await presser(page, A);
+  await page.waitForURL("/jouer", { timeout: 30_000 });
+
+  // L'écran Jouer pose lui aussi son curseur, sur le premier mode.
   await expect(page.locator('a[href="/duel"]')).toBeFocused();
   await presser(page, A);
   await page.waitForURL("/duel", { timeout: 30_000 });

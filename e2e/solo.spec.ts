@@ -13,6 +13,8 @@ test("une séance se joue, se corrige et se conclut", async ({ page }) => {
   await seConnecter(page, "Pierre", "pierre");
 
   await page.goto("/");
+  await page.getByRole("link", { name: /Jouer/ }).click();
+  await page.waitForURL("/jouer", { timeout: 20_000 });
   await page.getByRole("link", { name: /Entraînement/ }).click();
   await page.waitForURL("/solo", { timeout: 20_000 });
 

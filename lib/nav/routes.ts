@@ -24,6 +24,10 @@ export interface Destination {
 export const CONTENU_ID = "contenu";
 
 const ACCUEIL: Destination = { href: "/", label: "Menu" };
+const JOUER: Destination = { href: "/jouer", label: "Jouer" };
+
+/** Les écrans que porte /jouer, et qui y retournent plutôt qu'au menu. */
+const ECRANS_JEU = new Set(["/duel", "/duel/match", "/solo"]);
 
 /**
  * Une salle de duel : /duel/<id>, mais ni /duel/match ni /duel/stats, qui sont
@@ -54,6 +58,9 @@ export function parentOf(pathname: string): Destination | null {
   if (estSalleMatch(pathname)) return { href: "/duel/match", label: "Playoffs" };
   if (estSalleDuel(pathname)) return { href: "/duel", label: "Duel" };
   if (pathname.startsWith("/solo/")) return { href: "/solo", label: "Entraînement" };
+  // Les trois modes vivent sous Jouer : y revenir rend le choix qu'on vient
+  // de faire, et non le menu d'où l'on était parti deux écrans plus tôt.
+  if (ECRANS_JEU.has(pathname)) return JOUER;
   return ACCUEIL;
 }
 
@@ -77,6 +84,7 @@ export function isInGame(pathname: string): boolean {
  */
 const TITRES: Record<string, string> = {
   "/": "Menu principal",
+  "/jouer": "Jouer",
   "/duel": "Duel",
   "/duel/match": "Playoffs",
   "/duel/stats": "Statistiques",

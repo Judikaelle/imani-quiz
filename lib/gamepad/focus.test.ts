@@ -42,11 +42,18 @@ test("l'attribut est posé et retiré avec le mode manette", () => {
   assert.match(source, /delete document\.documentElement\.dataset\.gamepad/, "sans retrait, l'anneau survivrait à la manette");
 });
 
-test("l'écran d'accueil déclare où la manette se pose", () => {
-  const menu = lire("app", "(menu)", "page.tsx");
-  assert.match(menu, /data-gamepad-default/, "sans cible déclarée, le curseur arrive sur le bouton du volume");
-  // Une seule : deux cibles rendraient l'entrée dépendante de l'ordre du DOM,
-  // ce qu'on cherche précisément à ne plus subir.
-  assert.equal(menu.match(/data-gamepad-default/g)?.length, 1);
+test("les écrans de menu déclarent où la manette se pose", () => {
+  // Le marquage vit dans la liste partagée par le menu et par Jouer : les
+  // deux écrans posent donc leur curseur, et un seul endroit le décide.
+  const liste = lire("components", "menu", "liste-du-menu.tsx");
+  assert.match(liste, /data-gamepad-default/, "sans cible déclarée, le curseur arrive sur le bouton du volume");
+  // Une seule pose de l'attribut — la mention dans le commentaire ne compte
+  // pas : deux cibles rendraient l'entrée dépendante de l'ordre du DOM, ce
+  // qu'on cherche précisément à ne plus subir.
+  assert.equal(liste.match(/data-gamepad-default=/g)?.length, 1);
+  assert.match(liste, /i === 0/, "la cible est la première entrée, pas une au hasard");
+  for (const ecran of [["app", "(menu)", "page.tsx"], ["app", "(menu)", "jouer", "page.tsx"]]) {
+    assert.match(lire(...ecran), /ListeDuMenu/, `${ecran.join("/")} doit rendre la liste qui porte la cible`);
+  }
   assert.match(lire("lib", "gamepad", "use-gamepad-navigation.ts"), /\[data-gamepad-default\]/);
 });

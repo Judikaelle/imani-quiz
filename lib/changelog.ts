@@ -84,6 +84,16 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.27.0",
+    date: "2026-09-08",
+    title: "Un menu qui pose la question courte",
+    entries: [
+      { kind: "ajout", text: "**Un écran « Jouer » réunit les trois modes** — Duel, Playoffs et Entraînement. On y arrive d'une entrée depuis le menu, et les trois s'y comparent d'un coup d'œil au lieu d'ouvrir la liste." },
+      { kind: "changement", text: "**Le menu principal est passé de sept entrées à cinq.** Les modes de jeu tenaient la tête de la liste : il fallait la parcourir en entier pour en choisir un, alors qu'on arrive presque toujours pour jouer. Le menu pose maintenant la question courte — jouer, ou autre chose." },
+      { kind: "changement", text: "**Quitter un mode ramène à « Jouer », plus au menu.** Changer d'avis entre un duel et une séance d'entraînement ne demande plus de traverser l'accueil." },
+    ],
+  },
+  {
     version: "0.26.1",
     date: "2026-09-07",
     title: "L'entraînement s'ouvre aussi aux comptes de démonstration",

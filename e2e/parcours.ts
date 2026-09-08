@@ -32,7 +32,7 @@ export async function seConnecter(page: Page, prenom = "Testeuse", identifiant =
   // que le cookie ne soit posé — tous les parcours se jouaient alors sur la
   // page de connexion, et leurs assertions négatives y passaient au vert.
   await page.waitForURL("/", { timeout: 30_000 });
-  await expect(page.getByRole("link", { name: /Duel/ }).first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("link", { name: /Jouer/ }).first()).toBeVisible({ timeout: 30_000 });
 }
 
 /** Lance un duel contre le bot, en cinq questions pour que le parcours reste court. */
