@@ -24,7 +24,7 @@ test("un écran de menu montre le menu, et lui seul", async ({ page }) => {
   await expect(barre(page).getByRole("button", { name: "Aller au menu principal" })).toBeVisible();
   await expect(barre(page).getByRole("button", { name: /^Retour vers/ })).toHaveCount(0);
   await barre(page).getByRole("button", { name: "Aller au menu principal" }).click();
-  await expect(page.getByRole("link", { name: /Duel/ }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /Jouer/ }).first()).toBeVisible();
 });
 
 test("une salle montre les deux, le menu d'abord", async ({ page }) => {

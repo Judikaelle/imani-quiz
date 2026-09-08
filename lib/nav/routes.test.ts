@@ -9,8 +9,16 @@ test("parentOf : le menu et la connexion n'ont pas de parent", () => {
 });
 
 test("parentOf : les écrans du menu remontent au menu", () => {
-  for (const chemin of ["/duel", "/duel/match", "/duel/stats", "/duel/erreurs", "/options", "/nouveautes"]) {
+  for (const chemin of ["/jouer", "/duel/stats", "/duel/erreurs", "/options", "/nouveautes"]) {
     assert.deepEqual(parentOf(chemin), { href: "/", label: "Menu" }, chemin);
+  }
+});
+
+test("parentOf : un mode de jeu remonte à Jouer, pas au menu", () => {
+  // Sans quoi le retour sauterait l'écran qu'on vient d'utiliser pour venir,
+  // et changer d'avis entre deux modes demanderait de traverser le menu.
+  for (const chemin of ["/duel", "/duel/match", "/solo"]) {
+    assert.deepEqual(parentOf(chemin), { href: "/jouer", label: "Jouer" }, chemin);
   }
 });
 
@@ -33,6 +41,7 @@ test("isInGame : seules les salles comptent comme une partie en cours", () => {
 
 test("titleOf : chaque écran a un nom à annoncer", () => {
   assert.equal(titleOf("/"), "Menu principal");
+  assert.equal(titleOf("/jouer"), "Jouer");
   assert.equal(titleOf("/options"), "Options");
   assert.equal(titleOf("/duel/stats"), "Statistiques");
   assert.equal(titleOf("/duel/erreurs"), "Mes erreurs");

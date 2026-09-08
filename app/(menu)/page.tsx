@@ -1,10 +1,10 @@
 import { ViewTransition } from "react";
-import Link from "next/link";
+import { type EntreeMenu, ListeDuMenu } from "@/components/menu/liste-du-menu";
 import { getSessionUsername } from "@/lib/auth/session";
 import { playerName } from "@/lib/duel/display";
 import { VERSION } from "@/lib/changelog";
 import { peutDebugger } from "@/lib/debug/acces";
-import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
+import { navTransition } from "@/lib/nav/transition";
 
 /**
  * Le menu principal, en grammaire de jeu PC : une liste verticale à gauche,
@@ -17,10 +17,16 @@ import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
  * d'œil, sans rien mettre sous la ligne de flottaison.
  */
 
-const ENTRIES = [
-  { href: "/duel", icon: "⚔️", label: "Duel", aside: "une manche", background: "var(--candy-p1)", border: "var(--candy-p1-deep)" },
-  { href: "/duel/match", icon: "🏆", label: "Playoffs", aside: "BO3 · BO5 · BO7", background: "var(--candy-magic)", border: "var(--candy-p1-deep)" },
-  { href: "/solo", icon: "🎯", label: "Entraînement", aside: "seul, à ton rythme", background: "var(--candy-win)", border: "var(--candy-win-deep)" },
+/**
+ * Une seule porte vers les modes de jeu, puis les écrans de service.
+ *
+ * Les trois modes tenaient la tête de cette liste : sept entrées à parcourir
+ * pour en choisir une, alors qu'on arrive presque toujours pour jouer. Le
+ * menu pose maintenant la question courte — jouer, ou autre chose — et
+ * /jouer porte le choix du mode.
+ */
+const ENTRIES: EntreeMenu[] = [
+  { href: "/jouer", icon: "🎮", label: "Jouer", aside: "duel · playoffs · entraînement", background: "var(--candy-p1)", border: "var(--candy-p1-deep)", teinte: true },
   { href: "/options", icon: "⚙️", label: "Options", aside: "plein écran · son · manette", background: "var(--card)", border: "var(--border)" },
   { href: "/duel/stats", icon: "📊", label: "Statistiques", aside: "duels joués", background: "var(--card)", border: "var(--border)" },
   { href: "/duel/erreurs", icon: "💡", label: "Mes erreurs", aside: "revoir et retenir", background: "var(--card)", border: "var(--border)" },
@@ -28,7 +34,7 @@ const ENTRIES = [
 ];
 
 /** Réservée aux comptes nommés — voir lib/debug/acces.ts, qui porte la garde. */
-const DEBUG = {
+const DEBUG: EntreeMenu = {
   href: "/debug",
   icon: "🔧",
   label: "Debug",
@@ -54,29 +60,10 @@ export default async function MainMenuPage() {
             </h1>
           </div>
 
-          <nav aria-label="Menu principal" className="flex flex-col gap-3.5">
-            {[...ENTRIES, ...(peutDebugger(username) ? [DEBUG] : [])].map((entry, i) => (
-              <Link
-                key={entry.href}
-                href={entry.href}
-                // La manette se pose sur Duel en arrivant, pas sur le premier
-                // bouton du document — qui est celui du volume.
-                data-gamepad-default={i === 0 ? "" : undefined}
-                transitionTypes={[NAV_FORWARD]}
-                className="duel-boing candy-btn flex items-center gap-4 px-7 py-5 text-xl"
-                style={{
-                  background: entry.background,
-                  borderColor: entry.border,
-                  color: i < 3 ? "#fff" : "var(--foreground)",
-                  animationDelay: `${120 + i * 90}ms`,
-                }}
-              >
-                <span className="text-2xl leading-none">{entry.icon}</span>
-                <span className="font-black">{entry.label}</span>
-                <span className="ml-auto text-[0.7rem] font-bold opacity-70">{entry.aside}</span>
-              </Link>
-            ))}
-          </nav>
+          <ListeDuMenu
+            entrees={[...ENTRIES, ...(peutDebugger(username) ? [DEBUG] : [])]}
+            etiquette="Menu principal"
+          />
         </div>
 
         {/* Un paquet de cartes plutôt qu'une illustration : le jeu n'en a pas,
