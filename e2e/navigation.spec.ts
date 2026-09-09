@@ -153,10 +153,38 @@ test("le rythme du reveal se règle et se retient", async ({ page }) => {
   // sinon il faudrait le reposer à chaque partie.
   await seConnecter(page);
   await page.goto("/options");
+  // Le rythme vit dans Affichage : l'écran ouvre sur le son, qu'on vient
+  // changer bien plus souvent.
+  await page.getByRole("button", { name: "Affichage" }).click();
   await expect(page.getByRole("heading", { name: "Rythme du reveal" }).or(page.getByText("Rythme du reveal"))).toBeVisible();
   const rapide = page.getByRole("button", { name: "Rapide" });
   await rapide.click();
   await expect(rapide).toHaveAttribute("aria-pressed", "true");
   await page.reload();
+  // La rubrique ouverte ne survit pas au rechargement — le réglage, si.
+  await page.getByRole("button", { name: "Affichage" }).click();
   await expect(page.getByRole("button", { name: "Rapide" })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("les options se rangent par rubriques", async ({ page }) => {
+  // Une colonne de rubriques, une seule ouverte : ce qui n'est pas ouvert ne
+  // doit pas être à l'écran, sinon le rangement ne range rien. Et chaque
+  // rubrique doit rendre quelque chose — une entrée qui ouvre le vide ne se
+  // voit qu'en cliquant dessus.
+  await seConnecter(page);
+  await page.goto("/options");
+
+  const musique = page.getByRole("slider", { name: "Musique" });
+  await expect(musique).toBeVisible();
+  await expect(page.getByText("Menu de pause")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Manette" }).click();
+  await expect(page.getByText("Menu de pause")).toBeVisible();
+  await expect(musique).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Clavier" }).click();
+  await expect(page.getByText("Avancer le projecteur d'un temps")).toBeVisible();
+
+  await page.getByRole("button", { name: "Profil" }).click();
+  await expect(page.getByRole("button", { name: /Se déconnecter/ })).toBeVisible();
 });
