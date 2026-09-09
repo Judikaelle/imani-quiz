@@ -84,6 +84,17 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.28.0",
+    date: "2026-09-09",
+    title: "Des options qu'on parcourt du regard",
+    entries: [
+      { kind: "changement", text: "**L'écran Options se range en cinq rubriques** — Audio, Affichage, Manette, Clavier, Profil — choisies dans une colonne qui reste visible. Ses sept blocs se suivaient jusqu'ici sur deux colonnes, tout déplié en même temps, sans que rien ne dise lequel appartenait à quoi." },
+      { kind: "ajout", text: "**Les raccourcis clavier sont enfin écrits quelque part.** Ils existaient tous — Échap pour la pause, Espace pour avancer le projecteur, les flèches sur un réglage — mais il fallait les deviner. La manette avait sa fiche depuis toujours ; le clavier, non." },
+      { kind: "changement", text: "**« Couper les bruitages » devient un interrupteur**, comme le plein écran et le masquage du code. Un bouton qui bascule un état sans en avoir la forme oblige à lire son libellé pour savoir dans quel sens il va." },
+      { kind: "changement", text: "**La fiche des boutons de manette a sa propre rubrique.** Elle occupait le tiers de l'écran au milieu des réglages, alors qu'elle ne se règle pas : c'est de la documentation." },
+    ],
+  },
+  {
     version: "0.27.0",
     date: "2026-09-08",
     title: "Un menu qui pose la question courte",

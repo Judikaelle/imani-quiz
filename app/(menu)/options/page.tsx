@@ -1,5 +1,5 @@
 import { ViewTransition } from "react";
-import { OptionsPanel } from "@/components/quiz/options-panel";
+import { OptionsPanel } from "@/components/quiz/options/panneau";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { getSessionUsername } from "@/lib/auth/session";
 import { playerName } from "@/lib/duel/display";

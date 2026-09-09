@@ -113,8 +113,17 @@ test("les réglages d'appareil ne cassent pas l'hydratation", async ({ page }) =
 
   await seConnecter(page);
   await page.goto("/options");
+  // Le volume au premier rendu, sans avoir rien ouvert : c'est exactement là
+  // que le défaut se produisait, et l'écart avec la valeur par défaut (100 %)
+  // est ce qui rend l'épreuve concluante.
+  // En exact : « 0 % » se retrouve dans « 20 % », et l'assertion tomberait
+  // sur deux éléments.
+  await expect(page.getByText("0 %", { exact: true })).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText("20 %", { exact: true })).toBeVisible();
+
+  // Et les autres réglages sont bien ceux du stockage, dans leur rubrique.
+  await page.getByRole("button", { name: "Affichage" }).click();
   await expect(page.getByText("Rythme du reveal")).toBeVisible({ timeout: 20_000 });
-  // Et les réglages sont bien ceux du stockage, pas ceux par défaut.
   await expect(page.getByRole("button", { name: "Rapide" })).toHaveAttribute("aria-pressed", "true");
 
   await page.waitForTimeout(1_000);
