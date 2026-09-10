@@ -66,8 +66,11 @@ voyage pas avec le dépôt. Sans elle, `git push` ne vérifie rien et ne prévie
 pas : un hook absent est silencieux. `npm test` le dit à sa place, voir
 [`lib/depot/garde-pre-push.test.ts`](lib/depot/garde-pre-push.test.ts).
 
-On pousse sur `main`, et le déploiement part sans attendre l'intégration
-continue : la vérification a lieu **avant**. Le hook `pre-push`
+On pousse sur `main`. Le déploiement part sans attendre l'intégration continue
+— et **seulement si c'est le propriétaire du compte Vercel qui pousse** : une
+poussée de l'autre personne est refusée en silence, et la production reste sur
+le commit précédent (voir « Qui peut déclencher un déploiement » dans le
+README). La vérification a donc lieu **avant** de pousser. Le hook `pre-push`
 ([`.githooks/pre-push`](.githooks/pre-push)) lance le lint, les tests et la
 construction — une dizaine de secondes — et refuse au premier rouge.
 `--no-verify` existe, mais alors c'est un choix qu'on assume et qu'on dit.
