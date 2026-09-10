@@ -88,6 +88,7 @@ export const CHANGELOG: Release[] = [
     date: "2026-09-10",
     title: "La signature du studio",
     entries: [
+      { kind: "correctif", text: "**La connexion accepte son identifiant écrit avec une majuscule.** « Tony » se voyait répondre « Identifiant ou mot de passe incorrect » — un message qui envoie chercher l'erreur du mauvais côté. Les espaces d'un copier-coller passent aussi. La partie reste enregistrée sous l'identifiant du compte, pas sous ce qui a été tapé." },
       { kind: "ajout", text: "**« La singerie grecque » et le numéro de version s'affichent discrètement dans un coin**, sur tous les écrans sauf pendant une partie — au milieu d'un duel, personne n'a besoin de cette distraction." },
     ],
   },
