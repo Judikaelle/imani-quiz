@@ -43,6 +43,9 @@ export default function NouveautesPage() {
                 <time dateTime={release.date} className="text-xs text-muted-foreground">
                   {dateLongue(release.date)}
                 </time>
+                {/* Qui l'a poussée sur main — le journal évite d'avoir à ouvrir
+                    git pour savoir à qui poser une question sur une version. */}
+                <span className="text-xs text-muted-foreground">par {release.pousseur}</span>
               </div>
 
               {/* Groupé par nature : le neuf, puis le modifié, puis le

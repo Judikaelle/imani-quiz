@@ -17,6 +17,15 @@ export interface ChangeEntry {
   text: string;
 }
 
+/**
+ * Qui a poussé cette livraison sur `main`, et l'a donc mise devant les joueurs.
+ *
+ * Le dépôt se pousse à deux, directement sur `main`, sans relecture : savoir
+ * qui a livré une version, c'est savoir à qui poser une question dessus. Le
+ * journal le dit pour ne pas avoir à ouvrir `git`.
+ */
+export type Pousseur = "Tony" | "Pierre";
+
 export interface Release {
   /**
    * Où l'on en est de la route vers la v1.
@@ -48,6 +57,8 @@ export interface Release {
    */
   date: string;
   title: string;
+  /** Qui l'a poussée sur `main`. Voir {@link Pousseur}. */
+  pousseur: Pousseur;
   entries: ChangeEntry[];
 }
 
@@ -86,15 +97,18 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.28.1",
     date: "2026-09-10",
+    pousseur: "Tony",
     title: "La signature du studio",
     entries: [
       { kind: "correctif", text: "**La connexion accepte son identifiant écrit avec une majuscule.** « Tony » se voyait répondre « Identifiant ou mot de passe incorrect » — un message qui envoie chercher l'erreur du mauvais côté. Les espaces d'un copier-coller passent aussi. La partie reste enregistrée sous l'identifiant du compte, pas sous ce qui a été tapé." },
       { kind: "ajout", text: "**« La singerie grecque » et le numéro de version s'affichent discrètement dans un coin**, sur tous les écrans sauf pendant une partie — au milieu d'un duel, personne n'a besoin de cette distraction." },
+      { kind: "ajout", text: "**Chaque version du journal dit qui l'a livrée**, Tony ou Pierre. Le dépôt se pousse à deux, directement : savoir qui a mis une version en ligne, c'est savoir à qui poser une question dessus." },
     ],
   },
   {
     version: "0.28.0",
     date: "2026-09-09",
+    pousseur: "Pierre",
     title: "Des options qu'on parcourt du regard",
     entries: [
       { kind: "changement", text: "**L'écran Options se range en cinq rubriques** — Audio, Affichage, Manette, Clavier, Profil — choisies dans une colonne qui reste visible. Ses sept blocs se suivaient jusqu'ici sur deux colonnes, tout déplié en même temps, sans que rien ne dise lequel appartenait à quoi." },
@@ -106,6 +120,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.27.0",
     date: "2026-09-08",
+    pousseur: "Pierre",
     title: "Un menu qui pose la question courte",
     entries: [
       { kind: "ajout", text: "**Un écran « Jouer » réunit les trois modes** — Duel, Playoffs et Entraînement. On y arrive d'une entrée depuis le menu, et les trois s'y comparent d'un coup d'œil au lieu d'ouvrir la liste." },
@@ -116,6 +131,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.26.1",
     date: "2026-09-07",
+    pousseur: "Pierre",
     title: "L'entraînement s'ouvre aussi aux comptes de démonstration",
     entries: [
       { kind: "correctif", text: "**Une séance d'entraînement s'ouvre depuis un compte de démonstration.** Elle répondait « Aucune question disponible pour ces matières » : le mode allait chercher le corpus partagé, auquel ces comptes n'ont délibérément pas accès. Il tire maintenant du même petit lot de questions que leurs duels." },
@@ -124,6 +140,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.26.0",
     date: "2026-09-05",
+    pousseur: "Pierre",
     title: "L'entraînement, seul et à ton rythme",
     entries: [
       { kind: "ajout", text: "**Un mode Entraînement, sans adversaire** : une série de 5 à 30 questions, dans les matières de ton choix, qu'on joue quand on veut et qu'on peut arrêter en cours de route. Jusqu'ici il fallait être deux pour toucher une seule question." },
@@ -137,6 +154,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.25.2",
     date: "2026-09-02",
+    pousseur: "Pierre",
     title: "Un bilan qui dit d'où viennent les points",
     entries: [
       { kind: "ajout", text: "L'écran de statistiques **ouvre sur ce qu'une question te rapporte en moyenne**, et sur l'écart entre tes dix dernières parties et les dix précédentes. Trois compteurs de parties ne répondaient pas à la question qu'on se pose en arrivant là." },
@@ -151,6 +169,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.25.1",
     date: "2026-09-01",
+    pousseur: "Pierre",
     title: "Une course pour départager, et la dernière question annoncée",
     entries: [
       { kind: "changement", text: "Dans la course des temps de réponse, **le coureur est ton avatar et son chrono monte** pendant qu'il avance — c'est lui qui dit à quel moment de la question on en est, et son arrêt est ce qu'on guette. Le nom a disparu : à deux couloirs, l'avatar suffit." },
@@ -188,6 +207,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.25.0",
     date: "2026-08-31",
+    pousseur: "Pierre",
     title: "Un nouveau barème, et un projecteur qui se regarde à deux",
     entries: [
       { kind: "correctif", text: "**Le projecteur ne vend plus la mèche**. Le nom du temps fort — « Le désert », « Pari perdu » — s'affichait dès la première seconde : on savait ce qui allait arriver avant même de voir les réponses. Il n'apparaît qu'une fois la bonne réponse donnée." },
@@ -217,6 +237,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.24.0",
     date: "2026-08-30",
+    pousseur: "Pierre",
     title: "Un mode debug, et des versions qui tiennent la distance",
     entries: [
       { kind: "ajout", text: "**Un mode debug, réservé aux comptes nommés** : l'état du corpus en chiffres, les cartons du projecteur rejouables un à un selon qui a juste et ce qu'il avait annoncé, les animations relançables, le diagnostic manette et un accès direct aux derniers duels. Rien n'y est simulé — ce sont les composants du jeu, montés à la demande." },
@@ -232,6 +253,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.23.4",
     date: "2026-08-29",
+    pousseur: "Pierre",
     title: "Le repère ne bouge plus, et le journal se range",
     entries: [
       { kind: "changement", text: "Cette page **range les nouveautés par nature** : ce qui est neuf, puis ce qui a changé, puis ce qui est réparé. Une livraison de vingt lignes se parcourt autrement quand les trois ne s'entremêlent plus." },
@@ -243,6 +265,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.23.3",
     date: "2026-08-28",
+    pousseur: "Pierre",
     title: "Onze parcours joués à chaque changement",
     entries: [
       { kind: "ajout", text: "**Neuf parcours joués automatiquement à chaque changement du code** : un duel complet contre le bot, le chrono qui referme une question, la navigation à la manette, la barre du haut écran par écran. Ils vérifient qu'on peut encore jouer — ce qu'aucune autre vérification ne dit." },
@@ -251,6 +274,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.23.2",
     date: "2026-08-27",
+    pousseur: "Pierre",
     title: "Les livraisons prennent un numéro",
     entries: [
       { kind: "ajout", text: "Chaque livraison porte **un numéro de version**, ici et dans le menu. Il dit une distance plutôt qu'un état : la v1 sera atteinte quand tous les modes de jeu prévus seront jouables." },
@@ -259,6 +283,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.23.1",
     date: "2026-08-26",
+    pousseur: "Pierre",
     title: "Le journal des erreurs, et des Playoffs à la mesure du corpus",
     entries: [
       { kind: "correctif", text: "À la manette, l'élément sélectionné **porte toujours son anneau doré**, épousant sa forme. Le navigateur refusait de l'afficher dès qu'on avait cliqué une fois à la souris : la navigation marchait, mais sans qu'on voie où l'on était." },
@@ -286,6 +311,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.23.0",
     date: "2026-08-25",
+    pousseur: "Pierre",
     title: "Aux quatre coins de l'écran, et à voix haute",
     entries: [
       { kind: "changement", text: "**Le jeu ne suppose plus le genre de qui joue**. Le salon annonce « Je suis en place », la mise haute devient « J'y crois » : des tournures qui vont à tout le monde. Sans point médian — un lecteur d'écran l'énonce, et le texte devient moins lisible en voulant être plus accueillant." },
@@ -303,6 +329,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.22.0",
     date: "2026-08-22",
+    pousseur: "Pierre",
     title: "Les figures, et un projecteur qui ne cache plus rien",
     entries: [
       { kind: "ajout", text: "Chaque joueur **choisit sa figure dans le salon**, parmi dix. Elle le suit ensuite partout : au duel, au projecteur, sur le résumé du match." },
@@ -324,6 +351,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.21.0",
     date: "2026-08-21",
+    pousseur: "Pierre",
     title: "Le jeu passe en grand écran",
     entries: [
       { kind: "changement", text: "Tous les écrans sont **repensés pour un écran d'ordinateur** : menu en liste verticale, configurations en deux colonnes, salon en vis-à-vis, propositions en 2×2." },
