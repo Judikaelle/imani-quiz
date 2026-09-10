@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "nom": "macarons-proposes",
+    "base": "0.28.1"
+  },
+  "temps": {
+    "question": 6200,
+    "revelation": 3400,
+    "points": 2600,
+    "frise": 5400,
+    "courbe": 4200,
+    "courbeDepassement": 3200,
+    "dernierAppel": 2400,
+    "pariPerdu": {
+      "miseDuHardi": 3000,
+      "reponseDuHardi": 1800,
+      "verdict": 2400,
+      "lAutreJoueur": 2000,
+      "points": 1900
+    },
+    "extremes": {
+      "premiereMise": 2400,
+      "secondeMise": 2400,
+      "reponses": 1800,
+      "verdict": 2200,
+      "points": 1800
+    }
+  },
+  "cartons": {
+    "fenetreMs": 5000,
+    "frappeDebutMs": 600,
+    "frappeFenetreMs": 6000
+  },
+  "macarons": [
+    {
+      "id": "serie",
+      "emoji": "🔥",
+      "texte": "×{serie}",
+      "tone": "var(--candy-gold)",
+      "quand": { "variable": "serie", "operateur": ">=", "valeur": 2 },
+      "cible": "les-deux",
+      "apparition": { "groupe": 0, "delaiMs": 0, "animation": "duel-pop" },
+      "position": { "x": 5, "y": 25, "rotation": -6 }
+    },
+    {
+      "id": "yeux-fermes",
+      "emoji": "🙈",
+      "texte": "yeux fermés",
+      "tone": "var(--candy-magic)",
+      "quand": { "variable": "certitude", "operateur": "==", "valeur": 4 },
+      "cible": "les-deux",
+      "apparition": { "groupe": 1, "delaiMs": 120, "animation": "duel-boing" },
+      "position": { "x": 5, "y": 42, "rotation": 5 }
+    },
+    {
+      "id": "les-deux",
+      "emoji": "🤝",
+      "texte": "les deux",
+      "tone": "var(--candy-win)",
+      "quand": { "variable": "toutJuste", "operateur": "vrai" },
+      "cible": "les-deux",
+      "apparition": { "groupe": 2, "delaiMs": 200, "animation": "duel-drop" },
+      "position": { "x": 5, "y": 59, "rotation": -4 }
+    },
+    {
+      "id": "personne",
+      "emoji": "💥",
+      "texte": "personne",
+      "tone": "var(--candy-lose)",
+      "quand": { "variable": "toutFaux", "operateur": "vrai" },
+      "cible": "les-deux",
+      "apparition": { "groupe": 2, "delaiMs": 200, "animation": "duel-slam" },
+      "position": { "x": 5, "y": 59, "rotation": 6 }
+    },
+    {
+      "id": "pari-perdu",
+      "emoji": "🃏",
+      "texte": "pari perdu",
+      "tone": "var(--candy-lose)",
+      "quand": { "variable": "pariPerdu", "operateur": "vrai" },
+      "cible": "les-deux",
+      "apparition": { "groupe": 2, "delaiMs": 350, "animation": "duel-drop" },
+      "position": { "x": 5, "y": 76, "rotation": -8 }
+    },
+    {
+      "id": "en-tete",
+      "emoji": "📈",
+      "texte": "en tête",
+      "tone": "var(--candy-win)",
+      "quand": { "variable": "changementDeTete", "operateur": "vrai" },
+      "cible": "meneur",
+      "apparition": { "groupe": 3, "delaiMs": 0, "animation": "duel-gain" },
+      "position": { "x": 5, "y": 8, "rotation": 4 }
+    }
+  ]
+}
