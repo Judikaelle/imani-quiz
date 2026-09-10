@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { activeGroup, revealScript, shownAt, stepAt, stepBoundaries, type RevealFacts } from "./reveal-script";
+import { REGLAGE_DEFAUT } from "@/lib/reveal/reglage";
 
 // Every case below is checked by hand against revealScript()'s branch
 // order in this file's comments — not just re-asserting whatever the
@@ -282,5 +283,67 @@ describe("« Dernière question ! » — le carton d'annonce", () => {
       apres.totalMs,
       apres.steps.reduce((n, s) => n + s.ms, 0),
     );
+  });
+});
+
+// Les durées sont sorties du code dans un profil (lib/reveal/reglage.ts) pour
+// que le Banc puisse les régler. Ces trois tests gardent l'opération : que la
+// transcription n'ait rien changé, qu'aucun nombre ne soit resté en arrière, et
+// que régler un temps règle vraiment quelque chose.
+describe("revealScript — les durées viennent du profil", () => {
+  it("le profil par défaut redonne exactement les durées d'avant", () => {
+    // Vu rouge en changeant un seul nombre de REGLAGE_DEFAUT.
+    const attendu: Record<string, number> = {
+      desert: 12200,          // 6200 + 3400 + 2600
+      "double-faute": 12200,
+      "pari-perdu": 17300,    // 6200 + 3000 + 1800 + 2400 + 2000 + 1900
+      extremes: 16800,        // 6200 + 2400 + 2400 + 1800 + 2200 + 1800
+      "aucun-ne-cede": 17600, // ordinaire + la frise, les deux ayant juste
+      "la-chatte": 17600,
+      "photo-finish": 17600,
+      "meme-mise": 12200,     // un seul des deux a juste : pas de frise
+      depassement: 15400,     // ordinaire + la courbe brève du dépassement
+      standard: 12200,
+    };
+    for (const [label, facts] of SCENARIOS) {
+      const script = revealScript({ ...facts, last: false });
+      if (attendu[label] === undefined) continue;
+      assert.equal(script.totalMs, attendu[label], `${label} a changé de durée`);
+    }
+  });
+
+  it("aucune durée n'est restée écrite en dur", () => {
+    // Chaque champ du profil reçoit une valeur unique ; tout temps qui ne
+    // porte pas l'une d'elles est un nombre qui a échappé au profil, donc un
+    // réglage que le Banc ne pourra pas atteindre. Vu rouge en remettant
+    // `ms: 3200` dans la branche du dépassement.
+    let n = 0;
+    const marque = () => 1000 + 7 * n++;
+    const temps = {
+      question: marque(), revelation: marque(), points: marque(), frise: marque(),
+      courbe: marque(), courbeDepassement: marque(), dernierAppel: marque(),
+      pariPerdu: { miseDuHardi: marque(), reponseDuHardi: marque(), verdict: marque(), lAutreJoueur: marque(), points: marque() },
+      extremes: { premiereMise: marque(), secondeMise: marque(), reponses: marque(), verdict: marque(), points: marque() },
+    };
+    const marques = new Set<number>([
+      temps.question, temps.revelation, temps.points, temps.frise, temps.courbe,
+      temps.courbeDepassement, temps.dernierAppel,
+      ...Object.values(temps.pariPerdu), ...Object.values(temps.extremes),
+    ]);
+    for (const [label, facts] of SCENARIOS) {
+      for (const dernier of [false, true]) {
+        const script = revealScript({ ...facts, last: dernier }, temps);
+        for (const step of script.steps) {
+          assert.ok(marques.has(step.ms), `${label} : un temps de ${step.ms} ms n'est pas dans le profil`);
+        }
+      }
+    }
+  });
+
+  it("changer un temps du profil change le scénario", () => {
+    const base = revealScript(SCENARIOS[0][1]);
+    const rallonge = revealScript(SCENARIOS[0][1], { ...REGLAGE_DEFAUT.temps, question: REGLAGE_DEFAUT.temps.question + 5000 });
+    assert.equal(rallonge.totalMs, base.totalMs + 5000);
+    assert.equal(stepBoundaries(rallonge)[1], stepBoundaries(base)[1] + 5000);
   });
 });

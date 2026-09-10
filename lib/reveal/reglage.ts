@@ -1,0 +1,347 @@
+/**
+ * Ce qui se règle dans le projecteur, et où ça vit.
+ *
+ * Les durées des temps, le timing des cartons et le catalogue des macarons
+ * étaient des nombres écrits en dur dans reveal-script.ts et duel-reveal.tsx.
+ * Pour en changer un, il fallait ouvrir le code, comprendre à quelle branche
+ * il appartenait, relancer, retomber sur le bon scénario. À ce prix-là on ne
+ * règle pas une sensation : on la suppose.
+ *
+ * Ils sont donc devenus de la DONNÉE. La logique ne bouge pas — quel scénario
+ * raconte quelle question, dans quel ordre, reste dans reveal-script.ts. Seuls
+ * les nombres et le catalogue sortent, dans un profil qu'on peut regarder,
+ * comparer et remplacer.
+ *
+ * Un profil est un fichier de `profils-reveal/`. `actif.json` est celui que le
+ * jeu sert ; les autres sont des propositions qu'on garde pour les comparer.
+ * Le Banc (onglet du mode debug) les écrit, en local seulement.
+ */
+import type { RevealGroup } from "@/lib/duel/reveal-script";
+import profilActif from "@/profils-reveal/actif.json";
+
+// ---------------------------------------------------------------------------
+// Les temps
+// ---------------------------------------------------------------------------
+
+/**
+ * Les durées des temps du projecteur, en millisecondes.
+ *
+ * La forme suit celle de reveal-script.ts et non l'inverse : `question` est
+ * une clé unique parce que le scénario la partage entre ses onze branches
+ * (un seul `const question: RevealStep`), tandis que « le pari perdu » et
+ * « tout les oppose » ont leurs propres temps parce qu'eux seuls déroulent
+ * les deux joueurs séparément — chez eux l'ordre EST le récit.
+ *
+ * Ce qui n'apparaît pas ici n'est pas réglable, et c'est voulu : l'ordre des
+ * temps et le choix du scénario sont de la logique, pas des réglages.
+ */
+export interface ReglageTemps {
+  /** L'énoncé qui s'écrit. Partagé par tous les scénarios. */
+  question: number;
+  /** Le déroulé ordinaire : annonces, réponses et verdict d'un bloc. */
+  revelation: number;
+  /** Le décompte des points, à la fin du déroulé ordinaire. */
+  points: number;
+  /** La course des temps, glissée avant le décompte quand les deux ont juste. */
+  frise: number;
+  /** La courbe des scores, qui ferme la dernière question. */
+  courbe: number;
+  /** La même courbe, mais surgie au milieu d'un dépassement — elle est plus brève. */
+  courbeDepassement: number;
+  /** Le temps muet que « Dernière question ! » occupe en tête. */
+  dernierAppel: number;
+  /** « Le pari perdu » : la carte du hardi reste seule, puis s'effondre. */
+  pariPerdu: {
+    miseDuHardi: number;
+    reponseDuHardi: number;
+    verdict: number;
+    lAutreJoueur: number;
+    points: number;
+  };
+  /** « Tout les oppose » : les deux annonces tombent l'une après l'autre. */
+  extremes: {
+    premiereMise: number;
+    secondeMise: number;
+    reponses: number;
+    verdict: number;
+    points: number;
+  };
+}
+
+/** Ce qui tient au carton d'annonce et à la frappe de l'énoncé. */
+export interface ReglageCartons {
+  /** Combien de temps un carton reste à l'écran avant de se retirer. */
+  fenetreMs: number;
+  /** Le silence avant que l'énoncé ne commence à s'écrire. */
+  frappeDebutMs: number;
+  /** Sur combien de temps l'énoncé s'écrit en entier. */
+  frappeFenetreMs: number;
+}
+
+// ---------------------------------------------------------------------------
+// Les macarons
+// ---------------------------------------------------------------------------
+
+/**
+ * Ce qu'un macaron regarde pour décider s'il se colle.
+ *
+ * Déclaratif — une variable, un opérateur, une valeur — et non une fonction :
+ * c'est ce qui permet de l'écrire depuis le Banc, de l'enregistrer en JSON et
+ * de le relire. Une condition en JavaScript aurait été plus souple et
+ * n'aurait jamais quitté le code.
+ */
+export type VariableMacaron =
+  | "serie"
+  | "serieAdverse"
+  | "ecartTempsMs"
+  | "certitude"
+  | "certitudeAdverse"
+  | "ecartCertitude"
+  | "juste"
+  | "toutFaux"
+  | "toutJuste"
+  | "changementDeTete"
+  | "pariPerdu"
+  | "derniereQuestion";
+
+export type OperateurMacaron = ">=" | "<=" | "==" | "vrai";
+
+export interface DeclencheurDef {
+  variable: VariableMacaron;
+  operateur: OperateurMacaron;
+  /** Ignorée par l'opérateur « vrai ». */
+  valeur?: number;
+}
+
+/**
+ * Sur quel joueur un macaron se colle.
+ *
+ * Le projecteur montre deux colonnes ; un macaron n'a pas toujours de sens des
+ * deux côtés. « ×3 » suit la série de chacun, donc les deux ; « pari perdu »
+ * ne désigne que celui qui s'est effondré.
+ */
+export type CibleMacaron = "mien" | "sien" | "les-deux" | "meneur" | "traine";
+
+export interface MacaronDef {
+  /** Identité stable : elle sert de clé de rendu, et son changement rejoue l'arrivée. */
+  id: string;
+  emoji: string;
+  /** Gabarit — `{serie}`, `{serieAdverse}` et `{ecart}` y sont remplacés. */
+  texte: string;
+  /** Une variable CSS de la palette, `var(--candy-…)`. */
+  tone: string;
+  quand: DeclencheurDef;
+  cible: CibleMacaron;
+  apparition: {
+    /** Le chapitre du reveal à partir duquel il paraît (voir activeGroup). */
+    groupe: RevealGroup;
+    delaiMs: number;
+    /** Une classe d'animation de globals.css. */
+    animation: string;
+  };
+  /**
+   * En pourcentage du cadre, du point de vue du joueur qui regarde.
+   *
+   * Le côté adverse est le MIROIR de celui-ci (x devient 100 − x) : les deux
+   * colonnes du projecteur sont symétriques, et deux jeux de coordonnées
+   * auraient dérivé au premier réglage.
+   */
+  position: { x: number; y: number; rotation: number };
+}
+
+// ---------------------------------------------------------------------------
+// Le profil
+// ---------------------------------------------------------------------------
+
+export interface ReglageReveal {
+  meta: {
+    nom: string;
+    /** La version du jeu au moment où le profil a été enregistré. */
+    base: string;
+  };
+  temps: ReglageTemps;
+  cartons: ReglageCartons;
+  macarons: MacaronDef[];
+}
+
+// ---------------------------------------------------------------------------
+// Le défaut
+// ---------------------------------------------------------------------------
+
+/**
+ * Le comportement d'aujourd'hui, transcrit en donnée.
+ *
+ * Ces nombres viennent tels quels de reveal-script.ts et de duel-reveal.tsx —
+ * un test fige les frontières de temps de chaque scénario pour que la
+ * transcription reste vérifiable, et non seulement crue sur parole.
+ *
+ * Il sert aussi de socle de fusion : un profil incomplet ou abîmé retombe
+ * dessus champ par champ plutôt que de casser le projecteur.
+ */
+export const REGLAGE_DEFAUT: ReglageReveal = {
+  meta: { nom: "défaut", base: "0.28.1" },
+  temps: {
+    question: 6200,
+    revelation: 3400,
+    points: 2600,
+    frise: 5400,
+    courbe: 4200,
+    courbeDepassement: 3200,
+    dernierAppel: 2400,
+    pariPerdu: { miseDuHardi: 3000, reponseDuHardi: 1800, verdict: 2400, lAutreJoueur: 2000, points: 1900 },
+    extremes: { premiereMise: 2400, secondeMise: 2400, reponses: 1800, verdict: 2200, points: 1800 },
+  },
+  cartons: { fenetreMs: 5000, frappeDebutMs: 600, frappeFenetreMs: 6000 },
+  macarons: [
+    {
+      // Le seul qui existait avant le catalogue. Il vit tant que la série
+      // tient — un autocollant se colle et reste collé.
+      //
+      // Chapitre 0, et ce n'est pas un oubli : il paraissait dès l'ouverture
+      // de la carte, en comptant les questions DÉJÀ révélées. C'est le
+      // contexte qui avance sa valeur au chapitre du décompte (voir `jusqua`
+      // dans duel-reveal.tsx), pas son apparition.
+      id: "serie",
+      emoji: "🔥",
+      texte: "×{serie}",
+      tone: "var(--candy-gold)",
+      quand: { variable: "serie", operateur: ">=", valeur: 2 },
+      cible: "les-deux",
+      apparition: { groupe: 0, delaiMs: 0, animation: "duel-pop" },
+      position: { x: 5, y: 25, rotation: -6 },
+    },
+  ],
+};
+
+// ---------------------------------------------------------------------------
+// La fusion, et le profil servi
+// ---------------------------------------------------------------------------
+
+/** Un nombre venu d'un fichier édité à la main : fini, positif, et pas absurde. */
+function ms(valeur: unknown, defaut: number): number {
+  return typeof valeur === "number" && Number.isFinite(valeur) && valeur >= 0 && valeur <= 60_000
+    ? Math.round(valeur)
+    : defaut;
+}
+
+function pourcent(valeur: unknown, defaut: number): number {
+  return typeof valeur === "number" && Number.isFinite(valeur) ? Math.max(0, Math.min(100, valeur)) : defaut;
+}
+
+const VARIABLES_CONNUES = new Set<string>([
+  "serie", "serieAdverse", "ecartTempsMs", "certitude", "certitudeAdverse", "ecartCertitude",
+  "juste", "toutFaux", "toutJuste", "changementDeTete", "pariPerdu", "derniereQuestion",
+]);
+const CIBLES_CONNUES = new Set<string>(["mien", "sien", "les-deux", "meneur", "traine"]);
+const OPERATEURS_CONNUS = new Set<string>([">=", "<=", "==", "vrai"]);
+
+/**
+ * Ne garde d'un macaron que ce qui est utilisable, ou rien.
+ *
+ * Un profil est un fichier qu'on édite à la main autant qu'avec le Banc. Un
+ * macaron dont la variable n'existe pas ne doit pas faire tomber le
+ * projecteur au milieu d'un duel : il est simplement écarté, et le reste du
+ * profil tient.
+ */
+function assainirMacaron(brut: unknown): MacaronDef | null {
+  if (!brut || typeof brut !== "object") return null;
+  const m = brut as Record<string, unknown>;
+  const quand = (m.quand ?? {}) as Record<string, unknown>;
+  if (typeof m.id !== "string" || m.id.trim() === "") return null;
+  if (typeof quand.variable !== "string" || !VARIABLES_CONNUES.has(quand.variable)) return null;
+  if (typeof quand.operateur !== "string" || !OPERATEURS_CONNUS.has(quand.operateur)) return null;
+
+  const app = (m.apparition ?? {}) as Record<string, unknown>;
+  const pos = (m.position ?? {}) as Record<string, unknown>;
+  const groupe = typeof app.groupe === "number" && app.groupe >= 0 && app.groupe <= 4 ? app.groupe : 2;
+
+  return {
+    id: m.id,
+    emoji: typeof m.emoji === "string" && m.emoji !== "" ? m.emoji.slice(0, 4) : "✨",
+    texte: typeof m.texte === "string" ? m.texte.slice(0, 24) : "",
+    tone: typeof m.tone === "string" && m.tone.startsWith("var(--") ? m.tone : "var(--candy-gold)",
+    quand: {
+      variable: quand.variable as VariableMacaron,
+      operateur: quand.operateur as OperateurMacaron,
+      valeur: typeof quand.valeur === "number" && Number.isFinite(quand.valeur) ? quand.valeur : undefined,
+    },
+    cible: typeof m.cible === "string" && CIBLES_CONNUES.has(m.cible) ? (m.cible as CibleMacaron) : "les-deux",
+    apparition: {
+      groupe: groupe as RevealGroup,
+      delaiMs: ms(app.delaiMs, 0),
+      animation: typeof app.animation === "string" && /^[a-z-]+$/.test(app.animation) ? app.animation : "duel-pop",
+    },
+    position: {
+      x: pourcent(pos.x, 5),
+      y: pourcent(pos.y, 30),
+      rotation: typeof pos.rotation === "number" && Number.isFinite(pos.rotation) ? Math.max(-30, Math.min(30, pos.rotation)) : -6,
+    },
+  };
+}
+
+/**
+ * Un profil complet, à partir de ce qu'un fichier propose.
+ *
+ * Champ par champ, avec le défaut en repli : un profil écrit à la main peut
+ * ne régler que trois durées et laisser tout le reste tranquille, ce qui est
+ * exactement l'usage qu'on veut en avoir.
+ */
+export function fusionner(brut: unknown): ReglageReveal {
+  const d = REGLAGE_DEFAUT;
+  if (!brut || typeof brut !== "object") return d;
+  const p = brut as Record<string, unknown>;
+  const t = (p.temps ?? {}) as Record<string, unknown>;
+  const tp = (t.pariPerdu ?? {}) as Record<string, unknown>;
+  const te = (t.extremes ?? {}) as Record<string, unknown>;
+  const c = (p.cartons ?? {}) as Record<string, unknown>;
+  const meta = (p.meta ?? {}) as Record<string, unknown>;
+
+  const macarons = Array.isArray(p.macarons)
+    ? p.macarons.map(assainirMacaron).filter((m): m is MacaronDef => m !== null)
+    : d.macarons;
+
+  return {
+    meta: {
+      nom: typeof meta.nom === "string" && meta.nom !== "" ? meta.nom : d.meta.nom,
+      base: typeof meta.base === "string" ? meta.base : d.meta.base,
+    },
+    temps: {
+      question: ms(t.question, d.temps.question),
+      revelation: ms(t.revelation, d.temps.revelation),
+      points: ms(t.points, d.temps.points),
+      frise: ms(t.frise, d.temps.frise),
+      courbe: ms(t.courbe, d.temps.courbe),
+      courbeDepassement: ms(t.courbeDepassement, d.temps.courbeDepassement),
+      dernierAppel: ms(t.dernierAppel, d.temps.dernierAppel),
+      pariPerdu: {
+        miseDuHardi: ms(tp.miseDuHardi, d.temps.pariPerdu.miseDuHardi),
+        reponseDuHardi: ms(tp.reponseDuHardi, d.temps.pariPerdu.reponseDuHardi),
+        verdict: ms(tp.verdict, d.temps.pariPerdu.verdict),
+        lAutreJoueur: ms(tp.lAutreJoueur, d.temps.pariPerdu.lAutreJoueur),
+        points: ms(tp.points, d.temps.pariPerdu.points),
+      },
+      extremes: {
+        premiereMise: ms(te.premiereMise, d.temps.extremes.premiereMise),
+        secondeMise: ms(te.secondeMise, d.temps.extremes.secondeMise),
+        reponses: ms(te.reponses, d.temps.extremes.reponses),
+        verdict: ms(te.verdict, d.temps.extremes.verdict),
+        points: ms(te.points, d.temps.extremes.points),
+      },
+    },
+    cartons: {
+      fenetreMs: ms(c.fenetreMs, d.cartons.fenetreMs),
+      frappeDebutMs: ms(c.frappeDebutMs, d.cartons.frappeDebutMs),
+      frappeFenetreMs: ms(c.frappeFenetreMs, d.cartons.frappeFenetreMs),
+    },
+    macarons: macarons.length > 0 ? macarons : d.macarons,
+  };
+}
+
+/**
+ * Le profil que le jeu sert, résolu une fois au chargement du module.
+ *
+ * `profils-reveal/actif.json` est commité : ce que voient les joueurs part
+ * donc avec le déploiement, comme le journal des nouveautés, et non depuis une
+ * base qu'on pourrait changer sous leurs pieds au milieu d'un duel.
+ */
+export const REGLAGE_ACTIF: ReglageReveal = fusionner(profilActif);

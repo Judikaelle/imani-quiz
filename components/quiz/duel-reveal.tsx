@@ -7,7 +7,7 @@ import { MOOD, titleFor } from "@/components/quiz/reveal/headline";
 import { Decompte } from "@/components/quiz/reveal/decompte";
 import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { PlayerColumn } from "@/components/quiz/reveal/player-column";
-import { PileDeStickers, type Sticker } from "@/components/quiz/reveal/stickers";
+import { CoucheDeMacarons } from "@/components/quiz/reveal/stickers";
 import { RevealGate } from "@/components/quiz/reveal/reveal-gate";
 import { ScoreBoard } from "@/components/quiz/reveal/score-board";
 import { Stinger } from "@/components/quiz/reveal/stinger";
@@ -20,7 +20,10 @@ import { facteurDeTempo, readTempo } from "@/lib/settings";
 import { serieALaQuestion } from "@/lib/duel/serie";
 import { caracteresTapes } from "@/lib/duel/lecture";
 import type { DuelResultRow, DuelState, RevealVote } from "@/lib/duel/queries";
-import { revealScript, shownAt, stepAt, stepBoundaries } from "@/lib/duel/reveal-script";
+import { activeGroup, revealScript, shownAt, stepAt, stepBoundaries } from "@/lib/duel/reveal-script";
+import type { ContexteMacaron } from "@/lib/reveal/declencheur";
+import { macaronsRendus } from "@/lib/reveal/macarons";
+import { REGLAGE_ACTIF } from "@/lib/reveal/reglage";
 import { CONFIDENCE_RANK } from "@/lib/quiz/confidence";
 
 /**
@@ -43,9 +46,16 @@ import { CONFIDENCE_RANK } from "@/lib/quiz/confidence";
 /** Le carton qui annonce la dernière question. Son titre sert aussi de clé de décollement. */
 const DERNIERE_QUESTION = "Dernière question !";
 
-const TYPING_START_MS = 600;
-const TYPING_WINDOW_MS = 6000;
-const STINGER_MS = 5000;
+/**
+ * Le timing de la frappe et des cartons vient du profil actif — voir
+ * lib/reveal/reglage.ts. Renommés à la volée plutôt que lus à chaque usage :
+ * ces trois nombres se lisaient déjà sous ces noms-là dans tout le fichier.
+ */
+const {
+  frappeDebutMs: TYPING_START_MS,
+  frappeFenetreMs: TYPING_WINDOW_MS,
+  fenetreMs: STINGER_MS,
+} = REGLAGE_ACTIF.cartons;
 
 export function DuelReveal({
   state,
@@ -182,10 +192,43 @@ export function DuelReveal({
   // donnés. L'inclure plus tôt dirait qui a bon avant que le projecteur ne
   // l'annonce.
   const jusqua = shown.points ? index : index - 1;
-  const stickersDe = (mineSide: boolean, tone: string): Sticker[] => {
-    const serie = serieALaQuestion(correctsOf(mineSide), jusqua);
-    return serie >= 2 ? [{ id: `serie-${serie}`, emoji: "🔥", texte: `×${serie}`, tone }] : [];
-  };
+
+  /**
+   * Ce qu'un macaron a le droit de savoir, à cet instant du projecteur.
+   *
+   * Chaque champ est gardé par le chapitre qui le dévoile : une certitude
+   * avant `stakeA`, un temps de réponse avant la frise, un classement avant le
+   * décompte — un macaron qui les lirait plus tôt vendrait la mèche, ce que la
+   * série évitait déjà à sa façon avec `jusqua`.
+   *
+   * Deux contextes, un par colonne, chacun écrit de son point de vue : le
+   * catalogue dit « quand la série atteint 2 » sans savoir de qui il parle.
+   */
+  const contexteDe = (mineSide: boolean): ContexteMacaron => ({
+    serie: serieALaQuestion(correctsOf(mineSide), jusqua),
+    serieAdverse: serieALaQuestion(correctsOf(!mineSide), jusqua),
+    juste: shown.answer ? (mineSide ? myCorrect : theirCorrect) : null,
+    justeAdverse: shown.answer ? (mineSide ? theirCorrect : myCorrect) : null,
+    certitude: (mineSide ? shown.stakeA : shown.stakeB)
+      ? ((mineSide ? myStake : theirStake) ? CONFIDENCE_RANK[(mineSide ? myStake : theirStake)!] : -1)
+      : -1,
+    certitudeAdverse: (mineSide ? shown.stakeB : shown.stakeA)
+      ? ((mineSide ? theirStake : myStake) ? CONFIDENCE_RANK[(mineSide ? theirStake : myStake)!] : -1)
+      : -1,
+    msReponse: shown.timeline || shown.points ? (mineSide ? myMs : theirMs) : null,
+    msAdverse: shown.timeline || shown.points ? (mineSide ? theirMs : myMs) : null,
+    changementDeTete: shown.points && leadChanged,
+    meneur: shown.points
+      ? (mineSide ? afterMine >= afterTheirs : afterTheirs >= afterMine)
+      : (mineSide ? beforeMine >= beforeTheirs : beforeTheirs >= beforeMine),
+    derniereQuestion: last,
+  });
+
+  const macarons = macaronsRendus(
+    REGLAGE_ACTIF.macarons,
+    { mien: contexteDe(true), sien: contexteDe(false) },
+    activeGroup(shown),
+  );
 
   // Typed out from the shared clock, so both screens are on the same character.
   const text = row.question.question;
@@ -492,10 +535,10 @@ export function DuelReveal({
       {/* L'espace et la croix de la manette font avancer le projecteur sans
           viser un bouton : c'est une séquence qu'on regarde, pas un formulaire
           qu'on remplit. Le geste est le même que le bouton principal. */}
-      {/* Les marges du projecteur : à gauche la pile du joueur, à droite celle
-          de l'adversaire — le même côté que leurs colonnes. */}
-      <PileDeStickers stickers={stickersDe(true, "var(--candy-gold)")} cote="left" />
-      <PileDeStickers stickers={stickersDe(false, "var(--candy-gold)")} cote="right" />
+      {/* Les macarons du profil actif. Leur côté et leur place viennent du
+          catalogue : par défaut les marges, à gauche le joueur et à droite
+          l'adversaire — le même côté que leurs colonnes. */}
+      <CoucheDeMacarons macarons={macarons} />
 
       <RaccourciValider
         onValider={() => {
