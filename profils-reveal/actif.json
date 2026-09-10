@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "nom": "défaut",
+    "base": "0.28.1"
+  },
+  "temps": {
+    "question": 6200,
+    "revelation": 3400,
+    "points": 2600,
+    "frise": 5400,
+    "courbe": 4200,
+    "courbeDepassement": 3200,
+    "dernierAppel": 2400,
+    "pariPerdu": {
+      "miseDuHardi": 3000,
+      "reponseDuHardi": 1800,
+      "verdict": 2400,
+      "lAutreJoueur": 2000,
+      "points": 1900
+    },
+    "extremes": {
+      "premiereMise": 2400,
+      "secondeMise": 2400,
+      "reponses": 1800,
+      "verdict": 2200,
+      "points": 1800
+    }
+  },
+  "cartons": {
+    "fenetreMs": 5000,
+    "frappeDebutMs": 600,
+    "frappeFenetreMs": 6000
+  },
+  "macarons": [
+    {
+      "id": "serie",
+      "emoji": "🔥",
+      "texte": "×{serie}",
+      "tone": "var(--candy-gold)",
+      "quand": { "variable": "serie", "operateur": ">=", "valeur": 2 },
+      "cible": "les-deux",
+      "apparition": { "groupe": 0, "delaiMs": 0, "animation": "duel-pop" },
+      "position": { "x": 5, "y": 25, "rotation": -6 }
+    }
+  ]
+}

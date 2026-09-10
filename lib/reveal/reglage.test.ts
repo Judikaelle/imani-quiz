@@ -1,0 +1,135 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, it } from "node:test";
+import { fusionner, REGLAGE_ACTIF, REGLAGE_DEFAUT } from "./reglage";
+
+const RACINE = join(import.meta.dirname, "..", "..");
+
+describe("fusionner — un profil incomplet retombe sur le défaut", () => {
+  it("rend le défaut quand on ne lui donne rien", () => {
+    assert.deepEqual(fusionner({}), REGLAGE_DEFAUT);
+    assert.deepEqual(fusionner(null), REGLAGE_DEFAUT);
+    assert.deepEqual(fusionner("pas un profil"), REGLAGE_DEFAUT);
+  });
+
+  it("ne prend que ce que le profil règle vraiment", () => {
+    // L'usage visé : un profil qui ne touche que trois durées, écrit à la
+    // main, sans avoir à recopier les vingt autres.
+    const r = fusionner({ temps: { question: 9000 } });
+    assert.equal(r.temps.question, 9000);
+    assert.equal(r.temps.revelation, REGLAGE_DEFAUT.temps.revelation);
+    assert.deepEqual(r.temps.pariPerdu, REGLAGE_DEFAUT.temps.pariPerdu);
+    assert.deepEqual(r.cartons, REGLAGE_DEFAUT.cartons);
+  });
+
+  it("écarte les durées impossibles plutôt que de casser le projecteur", () => {
+    // Un fichier édité à la main est un fichier qu'on peut abîmer. Une durée
+    // négative ferait reculer l'horloge partagée des deux joueurs.
+    const r = fusionner({
+      temps: { question: -500, revelation: "beaucoup", points: Number.NaN, frise: 999_999 },
+    });
+    assert.equal(r.temps.question, REGLAGE_DEFAUT.temps.question);
+    assert.equal(r.temps.revelation, REGLAGE_DEFAUT.temps.revelation);
+    assert.equal(r.temps.points, REGLAGE_DEFAUT.temps.points);
+    assert.equal(r.temps.frise, REGLAGE_DEFAUT.temps.frise);
+  });
+});
+
+describe("fusionner — les macarons", () => {
+  const bon = {
+    id: "essai", emoji: "⚡", texte: "au buzzer", tone: "var(--candy-p1)",
+    quand: { variable: "ecartTempsMs", operateur: "<=", valeur: 300 },
+    cible: "les-deux",
+    apparition: { groupe: 2, delaiMs: 200, animation: "duel-slam" },
+    position: { x: 6, y: 40, rotation: -6 },
+  };
+
+  it("garde un macaron bien formé tel quel", () => {
+    const r = fusionner({ macarons: [bon] });
+    assert.equal(r.macarons.length, 1);
+    assert.equal(r.macarons[0].id, "essai");
+    assert.equal(r.macarons[0].quand.valeur, 300);
+    assert.equal(r.macarons[0].apparition.animation, "duel-slam");
+  });
+
+  it("écarte un macaron dont la condition ne veut rien dire", () => {
+    // Une variable qui n'existe pas ne doit pas faire tomber le projecteur au
+    // milieu d'un duel : le macaron saute, le reste du profil tient.
+    const r = fusionner({ macarons: [{ ...bon, id: "faux", quand: { variable: "lalune", operateur: ">=", valeur: 1 } }, bon] });
+    assert.deepEqual(r.macarons.map((m) => m.id), ["essai"]);
+  });
+
+  it("écarte un macaron sans identité", () => {
+    const r = fusionner({ macarons: [{ ...bon, id: "" }, bon] });
+    assert.equal(r.macarons.length, 1);
+  });
+
+  it("répare ce qui peut l'être plutôt que de tout jeter", () => {
+    const r = fusionner({ macarons: [{ ...bon, cible: "personne", tone: "rouge", apparition: { groupe: 12 } }] });
+    assert.equal(r.macarons[0].cible, "les-deux");
+    assert.equal(r.macarons[0].tone, "var(--candy-gold)");
+    assert.equal(r.macarons[0].apparition.groupe, 2);
+  });
+
+  it("ne laisse jamais un catalogue vide", () => {
+    // Un profil dont tous les macarons sont abîmés rend le catalogue par
+    // défaut : mieux vaut la série d'hier que plus rien du tout.
+    const r = fusionner({ macarons: [{ id: "", emoji: "x" }] });
+    assert.deepEqual(r.macarons, REGLAGE_DEFAUT.macarons);
+  });
+});
+
+describe("profils-reveal/actif.json — celui que le jeu sert", () => {
+  const brut = JSON.parse(readFileSync(join(RACINE, "profils-reveal", "actif.json"), "utf8"));
+
+  it("est un JSON qui se fusionne sans rien perdre", () => {
+    const r = fusionner(brut);
+    // Les durées et les cartons doivent traverser le fichier à l'identique :
+    // s'ils divergeaient du défaut sans qu'on l'ait voulu, le projecteur
+    // tournerait à un rythme que personne n'a réglé.
+    assert.deepEqual(r.temps, REGLAGE_DEFAUT.temps, "les durées du fichier ne sont plus celles du défaut");
+    assert.deepEqual(r.cartons, REGLAGE_DEFAUT.cartons);
+  });
+
+  it("ne perd aucun macaron à l'assainissement", () => {
+    // Si le fichier en déclare cinq et que le jeu n'en garde que quatre, c'est
+    // qu'un est mal écrit — et il aurait disparu en silence.
+    assert.equal(fusionner(brut).macarons.length, brut.macarons.length);
+  });
+});
+
+describe("le catalogue actif tient debout", () => {
+  const css = readFileSync(join(RACINE, "app", "globals.css"), "utf8");
+  const animations = new Set([...css.matchAll(/^\.(duel-[a-z-]+)\s*[,{]/gm)].map((m) => m[1]));
+  const couleurs = new Set([...css.matchAll(/^\s*(--[a-z0-9-]+):/gm)].map((m) => m[1]));
+
+  it("chaque macaron porte une animation qui existe", () => {
+    // Une classe absente ne lève rien : le macaron paraît sans arriver, et
+    // personne ne sait dire pourquoi il a l'air posé là.
+    for (const m of REGLAGE_ACTIF.macarons) {
+      assert.ok(animations.has(m.apparition.animation), `${m.id} : « ${m.apparition.animation} » n'est pas dans globals.css`);
+    }
+  });
+
+  it("chaque macaron porte une couleur qui existe", () => {
+    for (const m of REGLAGE_ACTIF.macarons) {
+      const nom = /^var\((--[a-z0-9-]+)\)$/.exec(m.tone)?.[1];
+      assert.ok(nom && couleurs.has(nom), `${m.id} : « ${m.tone} » n'est pas une couleur de la palette`);
+    }
+  });
+
+  it("chaque macaron a une identité unique", () => {
+    // L'identité sert de clé de rendu : deux macarons homonymes s'effaceraient
+    // l'un l'autre à l'écran.
+    const ids = REGLAGE_ACTIF.macarons.map((m) => m.id);
+    assert.equal(new Set(ids).size, ids.length, "deux macarons portent le même identifiant");
+  });
+
+  it("chaque macaron tient dans le cadre", () => {
+    for (const m of REGLAGE_ACTIF.macarons) {
+      assert.ok(m.position.x >= 0 && m.position.x <= 100, `${m.id} : x hors cadre`);
+      assert.ok(m.position.y >= 0 && m.position.y <= 100, `${m.id} : y hors cadre`);
+    }
+  });
+});
