@@ -48,6 +48,25 @@ jobs:
   # échouent.
   parcours:
     runs-on: ubuntu-latest
+    # Un moteur par machine, plutôt que les deux à la queue leu leu.
+    #
+    # Le runner d'un dépôt privé a deux cœurs, et les parcours courent après
+    # de vrais chronos de jeu : plusieurs travailleurs sur la même machine les
+    # affament et rendent un rouge qui ne parle que du processeur. D'où un
+    # seul travailleur — et dix-sept minutes d'attente, l'essentiel du temps
+    # de la CI.
+    #
+    # Deux machines résolvent ce que le parallélisme local ne pouvait pas :
+    # chacune garde son cœur pour elle, et l'attente tombe de moitié. Le
+    # nombre total de minutes ne bouge presque pas, seule l'horloge change.
+    #
+    # `fail-fast: false` : quand un moteur échoue, on veut savoir si l'autre
+    # tient — c'est ce qui distingue une régression d'un défaut propre à
+    # Firefox.
+    strategy:
+      fail-fast: false
+      matrix:
+        moteur: [chromium, firefox]
     steps:
       - uses: actions/checkout@v4
 
@@ -68,12 +87,13 @@ jobs:
         id: cache-navigateur
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}-chromium-firefox
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}-${{ matrix.moteur }}
 
-      # Les deux moteurs : le seul vrai défaut d'affichage du projet n'existait
-      # que sous Firefox, et c'est celui sur lequel le jeu est joué ici.
-      - name: Navigateurs
-        run: npx playwright install --with-deps chromium firefox
+      # Un seul moteur par machine, donc un seul à télécharger. Firefox reste
+      # de la partie : le seul vrai défaut d'affichage du projet n'existait que
+      # là, et c'est le moteur sur lequel le jeu est joué ici.
+      - name: Navigateur
+        run: npx playwright install --with-deps ${{ matrix.moteur }}
 
       # Deux bases SQLite jetables. Le compte de démonstration tire ses
       # questions du code, la base de contenu peut donc rester vide — seules
@@ -95,7 +115,7 @@ jobs:
       # secret, et c'est ce qui rend les parcours reproductibles à l'identique
       # en local et ici.
       - name: Parcours
-        run: npm run e2e
+        run: npm run e2e -- --project=${{ matrix.moteur }}
         env:
           TURSO_DATABASE_URL: file:./data/e2e-contenu.db
           TURSO_DUEL_DATABASE_URL: file:./data/e2e-duel.db
@@ -103,7 +123,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
-          name: rapport-parcours
+          # Nommé par moteur : deux machines déposent, et un nom commun les
+          # ferait se refuser l'une l'autre.
+          name: rapport-parcours-${{ matrix.moteur }}
           path: playwright-report/
           retention-days: 7
 
