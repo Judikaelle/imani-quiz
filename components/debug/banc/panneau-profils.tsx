@@ -26,8 +26,10 @@ export function PanneauProfils({
   onPropre,
 }: {
   reglage: ReglageReveal;
+  /** Pose ce profil comme réglage courant ET comme repère : il devient « propre ». */
   onCharger: (r: ReglageReveal) => void;
   sale: boolean;
+  /** Le réglage courant vient d'être écrit sur le disque : il devient le repère. */
   onPropre: () => void;
 }) {
   const [profils, setProfils] = useState<ProfilListe[]>([]);
@@ -75,8 +77,11 @@ export function PanneauProfils({
             agir(async () => {
               const r = await chargerProfil(choisi);
               if (!r) return dire("Profil introuvable.");
+              // `onCharger` pose le profil ET le repère. Appeler `onPropre`
+              // derrière écrasait le profil tout juste chargé par celui que
+              // sa fermeture avait capturé — charger ne changeait donc rien,
+              // et le message annonçait pourtant le contraire.
               onCharger(r);
-              onPropre();
               dire(`« ${choisi} » chargé.`);
             })
           }
