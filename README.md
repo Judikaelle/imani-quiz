@@ -294,10 +294,16 @@ Deux gestes, une fois pour toutes, par le propriétaire du compte :
 
 Sans ce secret le travail ne fait rien et l'annonce dans le journal de la CI —
 mieux vaut un déploiement manquant et visible qu'une intégration rouge pour un
-réglage. **Une fois le crochet vérifié**, couper le déploiement automatique de
-Vercel (Settings → Git → Ignored Build Step, ou `git.deploymentEnabled` dans un
-`vercel.json`) pour ne pas déployer deux fois par poussée, dont une avant les
-tests. Pas avant : sans crochet en état de marche, plus rien ne partirait.
+réglage.
+
+Le déploiement automatique de Vercel est **coupé sur `main`**, par
+[`vercel.json`](vercel.json) : sans cela chaque poussée déploierait deux fois,
+dont une immédiatement, sans attendre les tests. C'est par cette porte que du
+code rouge est parti en production le 2026-09-07. Les crochets, eux, ne
+dépendent pas de l'intégration Git et continuent de fonctionner.
+
+**Le jour où plus rien ne se déploie**, c'est le premier endroit à regarder :
+remettre `true` dans ce fichier rend la main à Vercel le temps de comprendre.
 
 Deux points propres à Next 16, à ne pas confondre avec les versions
 antérieures :
