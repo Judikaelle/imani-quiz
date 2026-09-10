@@ -76,8 +76,20 @@ hook `pre-push` reste la première ligne. Le hook `pre-push`
 construction — une dizaine de secondes — et refuse au premier rouge.
 `--no-verify` existe, mais alors c'est un choix qu'on assume et qu'on dit.
 
-Les parcours n'y sont pas, faute de tenir en quelques secondes : **les lancer à
-la main dès qu'on touche au jeu**.
+**Les parcours ne se lancent pas avant de pousser.** C'est l'intégration
+continue qui les joue, et depuis qu'elle tient la porte de la production, elle
+est la seule exécution qui décide de quelque chose. Les rejouer ici d'abord ne
+vérifierait rien de plus et coûterait six minutes à chaque poussée.
+
+Ils restent un **outil de mise au point** : pendant qu'on travaille sur le jeu,
+les lancer donne l'échec tout de suite, avec ses traces et ses captures, plutôt
+que dix minutes plus tard dans un artefact. Alors viser les fichiers concernés
+et un seul moteur — `npm run e2e -- e2e/duel.spec.ts --project=chromium` — et
+non la suite entière.
+
+Ce que la CI ne peut pas empêcher, c'est de laisser `main` cassé pour l'autre
+personne le temps qu'elle le dise. À deux, ça se répare plus vite que ça ne se
+prévient.
 
 ## Les parcours
 

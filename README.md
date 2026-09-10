@@ -172,8 +172,9 @@ deux navigateurs, trop pour être payées à chaque poussée. Ils tournent en
 intégration continue après la poussée
 ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) — donc un défaut de
 jeu se voit un quart d'heure plus tard, alors qu'il est déjà déployé.
-**Les lancer à la main (`npm run e2e`) avant toute poussée qui touche au jeu**,
-et surveiller la CI après les autres.
+**Inutile de les rejouer avant de pousser** : c'est la CI qui les joue, et elle
+seule décide de ce qui part en production. Ils servent ici de moyen de mise au
+point pendant qu'on travaille — un fichier, un moteur, pas la suite entière.
 
 Les conventions du projet — un test avec chaque correctif, le journal des
 nouveautés, les migrations manuelles — sont dans [`AGENTS.md`](AGENTS.md), que

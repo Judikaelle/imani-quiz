@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { explicationCourte } from "@/lib/quiz/explication";
+import { detacherSource, explicationCourte } from "@/lib/quiz/explication";
 
 describe("l'explication ramenée au projecteur", () => {
   it("coupe à la source", () => {
@@ -52,5 +52,51 @@ describe("l'explication ramenée au projecteur", () => {
     assert.equal(explicationCourte(null), "");
     assert.equal(explicationCourte(undefined), "");
     assert.equal(explicationCourte("   "), "");
+  });
+});
+
+/**
+ * La source détachée du texte, pour « Mes erreurs ».
+ *
+ * L'écran affichait l'explication telle quelle, adresse comprise : cent vingt
+ * caractères qui ne se lisent pas, ne se cliquent pas, et poussent la carte
+ * hors de son cadre. On en tire un mot sur lequel appuyer.
+ */
+describe("detacherSource", () => {
+  it("rend le nom du site plutôt que son adresse", () => {
+    const { texte, source } = detacherSource(
+      "Le mont Blanc culmine à 4 806 m. Source : https://fr.wikipedia.org/wiki/Mont_Blanc",
+    );
+    assert.equal(source?.libelle, "Wikipédia");
+    assert.equal(source?.url, "https://fr.wikipedia.org/wiki/Mont_Blanc");
+    assert.equal(texte, "Le mont Blanc culmine à 4 806 m.");
+  });
+
+  it("déduit le nom des autres sites du domaine", () => {
+    assert.equal(detacherSource("Voir https://www.larousse.fr/x").source?.libelle, "Larousse");
+    assert.equal(detacherSource("Voir https://www.britannica.com/y").source?.libelle, "Britannica");
+  });
+
+  it("laisse dehors la ponctuation qui referme la phrase", () => {
+    // Un point ou une parenthèse collés au bout donnent un lien mort.
+    assert.equal(
+      detacherSource("Un fait établi (https://fr.wikipedia.org/wiki/Chat).").source?.url,
+      "https://fr.wikipedia.org/wiki/Chat",
+    );
+  });
+
+  it("ne propose rien quand le texte ne cite personne", () => {
+    const { texte, source } = detacherSource("Une explication sans source.");
+    assert.equal(source, null);
+    assert.equal(texte, "Une explication sans source.");
+  });
+
+  it("ne propose rien pour une adresse qui n'en est pas une", () => {
+    // Mieux vaut pas de lien qu'un lien qui ne mène nulle part.
+    assert.equal(detacherSource("Voir https://").source, null);
+  });
+
+  it("supporte un texte absent", () => {
+    assert.deepEqual(detacherSource(null), { texte: "", source: null });
   });
 });

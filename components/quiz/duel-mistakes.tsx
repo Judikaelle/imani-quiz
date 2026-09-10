@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { detacherSource } from "@/lib/quiz/explication";
 import type { DuelMistake } from "@/lib/duel/history";
 
 /**
@@ -26,6 +27,36 @@ function garde(m: DuelMistake, filtre: Filtre): boolean {
   if (filtre === "a-revoir") return !m.recovered;
   if (filtre === "repetees") return m.times > 1;
   return true;
+}
+
+/**
+ * L'explication, et sa source réduite à un mot sur lequel appuyer.
+ *
+ * Le corpus vient de Hyphe, où l'explication cite sa source par une adresse
+ * complète. Affichée telle quelle, elle faisait cent vingt caractères de
+ * texte mort au bout de chaque carte — illisible, incliquable, et sans
+ * coupure où revenir à la ligne.
+ */
+function Explication({ texte }: { texte: string }) {
+  const { texte: corps, source } = detacherSource(texte);
+  return (
+    <p className="text-sm leading-relaxed text-muted-foreground">
+      {corps}
+      {source && (
+        <>
+          {" "}
+          <a
+            href={source.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold underline decoration-dotted underline-offset-4 hover:text-foreground"
+          >
+            {source.libelle}
+          </a>
+        </>
+      )}
+    </p>
+  );
 }
 
 export function DuelMistakes({ mistakes }: { mistakes: DuelMistake[] }) {
@@ -124,7 +155,7 @@ export function DuelMistakes({ mistakes }: { mistakes: DuelMistake[] }) {
                 <span className="font-bold">Pourquoi c&apos;était faux :</span> {m.choiceNote}
               </p>
             )}
-            {m.explanation && <p className="text-sm leading-relaxed text-muted-foreground">{m.explanation}</p>}
+            {m.explanation && <Explication texte={m.explanation} />}
 
             <p className="mt-4 text-xs text-muted-foreground">
               {m.documentTitle} · ratée le{" "}

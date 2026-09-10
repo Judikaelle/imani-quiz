@@ -23,13 +23,67 @@ const MARQUEURS = [
 /** Une adresse laissée seule dans le texte, sans marqueur pour l'annoncer. */
 const ADRESSE = /\bhttps?:\/\/\S+/gi;
 
+/** Le texte sans sa source : marqueur, adresse, et la ponctuation restée en l'air. */
+function sansLaSource(texte: string): string {
+  let net = texte;
+  for (const marqueur of MARQUEURS) net = net.replace(marqueur, "");
+  net = net.replace(ADRESSE, "").replace(/\s+/g, " ").trim();
+  // Une ponctuation qui pendait avant la source n'a plus rien à ponctuer.
+  return net.replace(/[\s,;:—–-]+$/, "");
+}
+
+/** Une source citée, telle qu'on peut l'offrir à lire. */
+export interface SourceCitee {
+  url: string;
+  /** Le nom du site, à afficher à la place de l'adresse. */
+  libelle: string;
+}
+
+/**
+ * D'où vient le nom qu'on affiche : le site, pas son adresse.
+ *
+ * Une URL de Wikipédia fait cent vingt caractères et ne se lit pas ; le mot
+ * « Wikipédia », si. Le nom se déduit du domaine plutôt que d'une liste à
+ * tenir à jour — le corpus cite ce qu'il veut, et une liste manquerait
+ * toujours le prochain site.
+ */
+function libelleDuSite(url: string): string | null {
+  let hote: string;
+  try {
+    hote = new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return null; // pas une adresse : on ne propose pas un lien mort
+  }
+  if (/(^|\.)wikipedia\.org$/i.test(hote)) return "Wikipédia";
+  const nom = hote.split(".").at(-2) ?? hote;
+  return nom.charAt(0).toUpperCase() + nom.slice(1);
+}
+
+/**
+ * L'explication d'un côté, sa source de l'autre.
+ *
+ * Sur « Mes erreurs » on vient vérifier, donc la source a sa place — mais
+ * collée en toutes lettres au bout du texte elle ne se lit pas, ne se clique
+ * pas, et pousse la carte hors de l'écran. Détachée, elle devient un mot sur
+ * lequel appuyer.
+ */
+export function detacherSource(texte: string | null | undefined): { texte: string; source: SourceCitee | null } {
+  if (!texte) return { texte: "", source: null };
+  const premiere = texte.match(ADRESSE)?.[0];
+  // La ponctuation qui referme la phrase n'appartient pas à l'adresse : une
+  // parenthèse ou un point collés au bout donnent un lien qui ne mène nulle
+  // part.
+  const url = premiere?.replace(/[).,;:»\]]+$/, "");
+  const libelle = url ? libelleDuSite(url) : null;
+  return {
+    texte: sansLaSource(texte),
+    source: url && libelle ? { url, libelle } : null,
+  };
+}
+
 export function explicationCourte(texte: string | null | undefined, maxCaracteres = 220): string {
   if (!texte) return "";
-  let court = texte;
-  for (const marqueur of MARQUEURS) court = court.replace(marqueur, "");
-  court = court.replace(ADRESSE, "").replace(/\s+/g, " ").trim();
-  // Une ponctuation qui pendait avant la source n'a plus rien à ponctuer.
-  court = court.replace(/[\s,;:—–-]+$/, "");
+  const court = sansLaSource(texte);
 
   if (court.length <= maxCaracteres) return court;
   // Coupe au dernier mot entier, plutôt qu'au milieu d'un mot.
