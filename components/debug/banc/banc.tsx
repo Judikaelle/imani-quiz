@@ -1,0 +1,328 @@
+"use client";
+
+import { type PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { Apercu } from "@/components/debug/banc/apercu";
+import { PanneauMacarons } from "@/components/debug/banc/panneau-macarons";
+import { PanneauProfils } from "@/components/debug/banc/panneau-profils";
+import { PanneauTemps } from "@/components/debug/banc/panneau-temps";
+import { ChoixDuRythme } from "@/components/quiz/choix-du-rythme";
+import type { ReglageQuestion } from "@/lib/debug/reveal";
+import { activeGroup, shownAt, stepAt } from "@/lib/duel/reveal-script";
+import {
+  depuisBrouillon,
+  ecrireBrouillon,
+  instantaneBrouillon,
+  instantaneServeur,
+  oublierBrouillon,
+  sAbonnerAuBrouillon,
+} from "@/lib/reveal/brouillon";
+import { contextesDuProjecteur } from "@/lib/reveal/contexte";
+import { macaronsRendus, type MacaronRendu } from "@/lib/reveal/macarons";
+import { fabriquerPartie } from "@/lib/reveal/partie-fabriquee";
+import { REGLAGE_ACTIF, type ReglageReveal } from "@/lib/reveal/reglage";
+import { CAS, type NomDeCas } from "@/lib/reveal/cas";
+
+const CHRONO_MS = 15_000;
+const ONGLETS = [
+  ["temps", "Temps"],
+  ["macarons", "Macarons"],
+  ["profils", "Profils"],
+] as const;
+type Onglet = (typeof ONGLETS)[number][0];
+
+/**
+ * Le Banc : régler le projecteur en le regardant.
+ *
+ * Pour voir ce que fait un dixième de seconde sur un temps du reveal, il
+ * fallait éditer le code, relancer, refabriquer une partie et retomber sur le
+ * bon scénario. Trois minutes pour un dixième — à ce prix-là on ne règle pas,
+ * on suppose.
+ *
+ * LA SCÈNE NE S'ARRÊTE PAS. Le curseur de temps se gratte pendant qu'on tourne
+ * un nombre, et l'aperçu suit. Régler une sensation en la regardant s'arrêter
+ * est ce qui faisait rater tous les réglages de sensation.
+ *
+ * LE BROUILLON SURVIT AU RECHARGEMENT. `next dev` en provoque un dès qu'on
+ * touche un fichier, et perdre une heure de réglages à cause de ça arrive
+ * une fois.
+ *
+ * OUTIL DE DÉVELOPPEMENT. La page /debug le cache aux comptes de démonstration,
+ * et l'écriture des profils est refusée hors du poste local.
+ */
+export function Banc() {
+  // Trois sources, dans cet ordre : ce qu'on est en train de régler, le
+  // brouillon de la dernière fois, puis le profil que le jeu sert. Le
+  // brouillon passe par un magasin externe — le lire dans un état initial
+  // casserait l'hydratation, et dans un effet ferait cascader les rendus.
+  const stocke = useSyncExternalStore(sAbonnerAuBrouillon, instantaneBrouillon, instantaneServeur);
+  const repris = useMemo(() => depuisBrouillon(stocke), [stocke]);
+  const [edite, setEdite] = useState<ReglageReveal | null>(null);
+  const reglage = edite ?? repris ?? REGLAGE_ACTIF;
+  // « Modifié » se mesure contre le dernier profil chargé ou enregistré, et
+  // non contre « a-t-on touché à quelque chose » : revenir à la main sur la
+  // valeur de départ doit éteindre le témoin, sans quoi il reste allumé pour
+  // rien et on finit par ne plus le regarder.
+  const [repere, setRepere] = useState(() => JSON.stringify(REGLAGE_ACTIF));
+  const sale = JSON.stringify(reglage) !== repere;
+
+  const [cas, setCas] = useState<NomDeCas>("pari-perdu");
+  // On ouvre sur la question que le cas veut faire regarder, pas sur la
+  // première : les cas commencent par un échauffement, et la dernière est
+  // souvent une question de remplissage.
+  const [index, setIndex] = useState(CAS["pari-perdu"].rang);
+  const [t, setT] = useState(0);
+  const [lecture, setLecture] = useState(false);
+  const [onglet, setOnglet] = useState<Onglet>("temps");
+  const [selMac, setSelMac] = useState(0);
+  const [forcer, setForcer] = useState(false);
+  const scene = useRef<HTMLDivElement>(null);
+
+  const poser = useCallback((suite: ReglageReveal) => {
+    setEdite(suite);
+    ecrireBrouillon(suite);
+  }, []);
+
+  const partie: ReglageQuestion[] = useMemo(() => CAS[cas].partie(), [cas]);
+  const questions = useMemo(() => fabriquerPartie(partie, reglage.temps, CHRONO_MS), [partie, reglage.temps]);
+  const q = questions[Math.min(index, questions.length - 1)];
+
+  // Raccourcir un temps peut rendre le curseur plus long que le scénario :
+  // sans cette borne, l'aperçu resterait bloqué au-delà de la fin et
+  // l'affichage annoncerait « 16,0 / 12,6 s ».
+  const tBorne = Math.min(t, q.script.totalMs);
+  const shown = shownAt(q.script, stepAt(q.script, tBorne));
+  const contextes = contextesDuProjecteur(
+    {
+      correctsMien: partie.map((r) => (r.moi.ms === null ? null : r.moi.juste)),
+      correctsSien: partie.map((r) => (r.lui.ms === null ? null : r.lui.juste)),
+      index: Math.min(index, questions.length - 1),
+      justeMien: q.facts.correctA,
+      justeSien: q.facts.correctB,
+      certitudeMien: q.facts.stakeA,
+      certitudeSien: q.facts.stakeB,
+      msMien: q.facts.msA,
+      msSien: q.facts.msB,
+      avantMien: q.avantMien,
+      avantSien: q.avantSien,
+      apresMien: q.apresMien,
+      apresSien: q.apresSien,
+      changementDeTete: q.changementDeTete,
+      derniere: q.facts.last,
+    },
+    shown,
+  );
+
+  const macaronChoisi = reglage.macarons[selMac]?.id;
+  const macarons = macaronsRendus(
+    reglage.macarons,
+    contextes,
+    activeGroup(shown),
+    forcer && macaronChoisi ? (id) => id === macaronChoisi : undefined,
+  );
+
+  // La lecture, au rythme réel — c'est celui qu'on juge.
+  useEffect(() => {
+    if (!lecture) return;
+    let brut = 0;
+    const boucle = (ts: number) => {
+      if (brut === 0) brut = ts;
+      const ecoule = ts - brut;
+      brut = ts;
+      setT((v) => {
+        const suivant = v + ecoule;
+        if (suivant >= q.script.totalMs) {
+          setLecture(false);
+          return q.script.totalMs;
+        }
+        return suivant;
+      });
+      image = requestAnimationFrame(boucle);
+    };
+    let image = requestAnimationFrame(boucle);
+    return () => cancelAnimationFrame(image);
+  }, [lecture, q.script.totalMs]);
+
+  const tempsSuivant = useCallback(() => {
+    const suivant = q.bornes.find((b) => b > tBorne + 1);
+    setT(suivant ?? q.script.totalMs);
+  }, [q, tBorne]);
+
+  // Les gestes qu'on fait cent fois par soirée de réglage, au clavier.
+  useEffect(() => {
+    const auClavier = (e: KeyboardEvent) => {
+      const cible = e.target as HTMLElement | null;
+      if (cible && ["INPUT", "SELECT", "TEXTAREA", "BUTTON"].includes(cible.tagName)) return;
+      if (e.key === "r" || e.key === "R") { setT(0); setLecture(false); }
+      if (e.key === "p" || e.key === "P") setLecture(false);
+      if (e.key === " ") { e.preventDefault(); tempsSuivant(); }
+    };
+    window.addEventListener("keydown", auClavier);
+    return () => window.removeEventListener("keydown", auClavier);
+  }, [tempsSuivant]);
+
+  /**
+   * Attraper un macaron sur la scène.
+   *
+   * Le côté adverse est le miroir : y déplacer un macaron doit régler la
+   * position de SON côté à lui, sinon le geste part dans la mauvaise
+   * direction et on croit l'outil cassé.
+   */
+  const saisir = (m: MacaronRendu, e: ReactPointerEvent) => {
+    const boite = scene.current?.getBoundingClientRect();
+    if (!boite) return;
+    const rang = reglage.macarons.findIndex((x) => x.id === m.id);
+    if (rang === -1) return;
+    setSelMac(rang);
+    setOnglet("macarons");
+    e.preventDefault();
+    const cible = e.currentTarget as HTMLElement;
+    cible.setPointerCapture(e.pointerId);
+    let dernier: ReglageReveal | null = null;
+
+    const bouger = (ev: PointerEvent) => {
+      const brutX = ((ev.clientX - boite.left) / boite.width) * 100;
+      const y = ((ev.clientY - boite.top) / boite.height) * 100;
+      const x = m.cote === "sien" ? 100 - brutX : brutX;
+      const borne = (v: number) => Math.round(Math.max(0, Math.min(100, v)));
+      // Pendant le glisser, seul l'état de React bouge : écrire dans le
+      // stockage à chaque image, c'est soixante écritures synchrones par
+      // seconde, et le macaron traîne derrière le curseur.
+      setEdite((prec) => {
+        const socle = prec ?? reglage;
+        dernier = {
+          ...socle,
+          macarons: socle.macarons.map((def, i) =>
+            i === rang ? { ...def, position: { ...def.position, x: borne(x), y: borne(y) } } : def,
+          ),
+        };
+        return dernier;
+      });
+    };
+    const lacher = () => {
+      cible.removeEventListener("pointermove", bouger);
+      cible.removeEventListener("pointerup", lacher);
+      // Le brouillon n'est écrit qu'une fois le macaron lâché.
+      if (dernier) ecrireBrouillon(dernier);
+    };
+    cible.addEventListener("pointermove", bouger);
+    cible.addEventListener("pointerup", lacher);
+  };
+
+  const bouton = "candy-btn bg-card px-3 py-1.5 text-[0.7rem]";
+
+  return (
+    <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_23rem]">
+      <section className="flex min-w-0 flex-col gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="flex items-center gap-2 text-[0.7rem] font-bold text-muted-foreground">
+            cas joué
+            <select
+              value={cas}
+              onChange={(e) => { const n = e.target.value as NomDeCas; setCas(n); setIndex(CAS[n].rang); setT(0); setLecture(false); }}
+              className="rounded-lg border-[3px] border-border bg-card px-2 py-1 text-xs font-bold text-foreground"
+            >
+              {Object.entries(CAS).map(([k, v]) => (
+                <option key={k} value={k}>
+                  {v.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div className="flex items-center gap-1">
+            <button type="button" className={bouton} onClick={() => { setIndex((i) => Math.max(0, i - 1)); setT(0); }} disabled={index === 0}>
+              ‹
+            </button>
+            <span className="font-mono text-[0.7rem] text-muted-foreground">
+              question {Math.min(index, questions.length - 1) + 1}/{questions.length}
+            </span>
+            <button
+              type="button"
+              className={bouton}
+              onClick={() => { setIndex((i) => Math.min(questions.length - 1, i + 1)); setT(0); }}
+              disabled={index >= questions.length - 1}
+            >
+              ›
+            </button>
+          </div>
+        </div>
+
+        <Apercu
+          q={q}
+          macarons={macarons}
+          t={tBorne}
+          onT={(ms) => { setT(ms); setLecture(false); }}
+          cartons={reglage.cartons}
+          onSaisirMacaron={saisir}
+          cadreRef={scene}
+          nomMien="Toi"
+          nomSien="Pierre"
+        />
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" className={bouton} onClick={() => { setT(0); setLecture(false); }} title="Relancer (R)">
+            ⏮
+          </button>
+          <button
+            type="button"
+            className="candy-btn px-4 py-1.5 text-[0.7rem]"
+            style={{ background: "var(--candy-magic)", borderColor: "#6f3fd0", color: "#150a2c" }}
+            onClick={() => setLecture((v) => !v)}
+          >
+            {lecture ? "⏸ Pause" : "▶ Lire"}
+          </button>
+          <button type="button" className={bouton} onClick={tempsSuivant} title="Temps suivant (Espace)">
+            ⏭
+          </button>
+          <span className="ml-auto text-[0.65rem] text-muted-foreground">
+            <kbd className="rounded border border-border bg-card px-1 font-mono">R</kbd> relance ·{" "}
+            <kbd className="rounded border border-border bg-card px-1 font-mono">Espace</kbd> temps suivant ·{" "}
+            <kbd className="rounded border border-border bg-card px-1 font-mono">P</kbd> pause
+          </span>
+        </div>
+
+        <ChoixDuRythme compact />
+      </section>
+
+      <aside className="flex min-w-0 flex-col gap-4 rounded-2xl border-[3px] border-border bg-card p-4">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex gap-1.5">
+            {ONGLETS.map(([id, nom]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setOnglet(id)}
+                aria-pressed={onglet === id}
+                className="rounded-lg border-2 px-2.5 py-1 text-[0.7rem] font-black"
+                style={
+                  onglet === id
+                    ? { background: "var(--candy-magic)", borderColor: "#6f3fd0", color: "#150a2c" }
+                    : { background: "var(--accent)", borderColor: "var(--border)", color: "var(--muted-foreground)" }
+                }
+              >
+                {nom}
+              </button>
+            ))}
+          </div>
+          <span
+            title={sale ? "modifié — non enregistré" : "au profil enregistré"}
+            className="size-2.5 rounded-full"
+            style={{ background: sale ? "var(--candy-magic)" : "var(--muted-foreground)" }}
+          />
+        </div>
+
+        {onglet === "temps" && <PanneauTemps reglage={reglage} onChange={poser} />}
+        {onglet === "macarons" && (
+          <PanneauMacarons reglage={reglage} onChange={poser} selection={selMac} onSelection={setSelMac} forcer={forcer} onForcer={setForcer} />
+        )}
+        {onglet === "profils" && (
+          <PanneauProfils
+            reglage={reglage}
+            onCharger={(r) => { oublierBrouillon(); setEdite(r); setRepere(JSON.stringify(r)); }}
+            sale={sale}
+            onPropre={() => { oublierBrouillon(); setEdite(reglage); setRepere(JSON.stringify(reglage)); }}
+          />
+        )}
+      </aside>
+    </div>
+  );
+}

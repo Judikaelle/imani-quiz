@@ -17,11 +17,10 @@ import { playerName } from "@/lib/duel/display";
 import { explicationCourte } from "@/lib/quiz/explication";
 import { styleDeBonneReponse } from "@/lib/quiz/typo";
 import { facteurDeTempo, readTempo } from "@/lib/settings";
-import { serieALaQuestion } from "@/lib/duel/serie";
 import { caracteresTapes } from "@/lib/duel/lecture";
 import type { DuelResultRow, DuelState, RevealVote } from "@/lib/duel/queries";
 import { activeGroup, revealScript, shownAt, stepAt, stepBoundaries } from "@/lib/duel/reveal-script";
-import type { ContexteMacaron } from "@/lib/reveal/declencheur";
+import { contextesDuProjecteur } from "@/lib/reveal/contexte";
 import { macaronsRendus } from "@/lib/reveal/macarons";
 import { REGLAGE_ACTIF } from "@/lib/reveal/reglage";
 import { CONFIDENCE_RANK } from "@/lib/quiz/confidence";
@@ -191,42 +190,31 @@ export function DuelReveal({
   // questions déjà révélées, plus la question en cours une fois ses points
   // donnés. L'inclure plus tôt dirait qui a bon avant que le projecteur ne
   // l'annonce.
-  const jusqua = shown.points ? index : index - 1;
-
-  /**
-   * Ce qu'un macaron a le droit de savoir, à cet instant du projecteur.
-   *
-   * Chaque champ est gardé par le chapitre qui le dévoile : une certitude
-   * avant `stakeA`, un temps de réponse avant la frise, un classement avant le
-   * décompte — un macaron qui les lirait plus tôt vendrait la mèche, ce que la
-   * série évitait déjà à sa façon avec `jusqua`.
-   *
-   * Deux contextes, un par colonne, chacun écrit de son point de vue : le
-   * catalogue dit « quand la série atteint 2 » sans savoir de qui il parle.
-   */
-  const contexteDe = (mineSide: boolean): ContexteMacaron => ({
-    serie: serieALaQuestion(correctsOf(mineSide), jusqua),
-    serieAdverse: serieALaQuestion(correctsOf(!mineSide), jusqua),
-    juste: shown.answer ? (mineSide ? myCorrect : theirCorrect) : null,
-    justeAdverse: shown.answer ? (mineSide ? theirCorrect : myCorrect) : null,
-    certitude: (mineSide ? shown.stakeA : shown.stakeB)
-      ? ((mineSide ? myStake : theirStake) ? CONFIDENCE_RANK[(mineSide ? myStake : theirStake)!] : -1)
-      : -1,
-    certitudeAdverse: (mineSide ? shown.stakeB : shown.stakeA)
-      ? ((mineSide ? theirStake : myStake) ? CONFIDENCE_RANK[(mineSide ? theirStake : myStake)!] : -1)
-      : -1,
-    msReponse: shown.timeline || shown.points ? (mineSide ? myMs : theirMs) : null,
-    msAdverse: shown.timeline || shown.points ? (mineSide ? theirMs : myMs) : null,
-    changementDeTete: shown.points && leadChanged,
-    meneur: shown.points
-      ? (mineSide ? afterMine >= afterTheirs : afterTheirs >= afterMine)
-      : (mineSide ? beforeMine >= beforeTheirs : beforeTheirs >= beforeMine),
-    derniereQuestion: last,
-  });
-
+  // Les macarons du profil actif. La construction du contexte vit dans lib/ —
+  // le Banc s'en sert aussi, et deux exemplaires auraient divergé au premier
+  // macaron ajouté.
   const macarons = macaronsRendus(
     REGLAGE_ACTIF.macarons,
-    { mien: contexteDe(true), sien: contexteDe(false) },
+    contextesDuProjecteur(
+      {
+        correctsMien: correctsOf(true),
+        correctsSien: correctsOf(false),
+        index,
+        justeMien: myCorrect,
+        justeSien: theirCorrect,
+        certitudeMien: myStake,
+        certitudeSien: theirStake,
+        msMien: myMs,
+        msSien: theirMs,
+        avantMien: beforeMine,
+        avantSien: beforeTheirs,
+        apresMien: afterMine,
+        apresSien: afterTheirs,
+        changementDeTete: leadChanged,
+        derniere: last,
+      },
+      shown,
+    ),
     activeGroup(shown),
   );
 
