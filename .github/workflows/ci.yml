@@ -106,3 +106,38 @@ jobs:
           name: rapport-parcours
           path: playwright-report/
           retention-days: 7
+
+  # Le déploiement, une fois que tout est vert.
+  #
+  # Vercel déploie sur poussée, mais seulement pour le propriétaire du compte :
+  # une poussée de l'autre personne du dépôt est refusée — « Deployment was
+  # blocked » — et la production reste figée sans que rien ne le dise. C'est
+  # arrivé le 2026-09-10, et son travail n'est parti qu'à la poussée suivante,
+  # celle de quelqu'un d'autre.
+  #
+  # Un crochet de déploiement n'a pas d'auteur : il déclenche sous le compte
+  # qui l'a créé, quel que soit celui qui pousse. Et comme il est appelé d'ici,
+  # il attend que le lint, les tests et les parcours soient verts — ce que le
+  # déploiement automatique de Vercel ne fait pas.
+  #
+  # Sans le secret, ce travail ne fait rien et le dit : mieux vaut un
+  # déploiement manquant et annoncé qu'une intégration rouge pour une raison
+  # de réglage.
+  deployer:
+    needs: [verifier, parcours]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Déclencher le déploiement
+        env:
+          CROCHET: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$CROCHET" ]; then
+            echo "::warning title=Déploiement non armé::Le secret VERCEL_DEPLOY_HOOK manque — rien n'a été déployé. Voir la section « Déploiement » du README."
+            exit 0
+          fi
+          code=$(curl -sS -X POST -o reponse.json -w '%{http_code}' "$CROCHET")
+          echo "Vercel a répondu $code"
+          cat reponse.json
+          echo
+          test "$code" -lt 400

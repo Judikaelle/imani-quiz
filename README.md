@@ -269,7 +269,35 @@ la base de jeu.
 Aucune configuration particulière : le projet se déploie tel quel. Renseigner
 les quatre variables d'environnement dans les réglages du projet. Elles sont
 lues au premier accès puis mémorisées pour la durée de vie de l'instance, donc
-les modifier demande un redéploiement pour être prise en compte.
+**les modifier demande un redéploiement** pour être prise en compte.
+
+### Qui peut déclencher un déploiement
+
+Vercel déploie sur poussée, mais **seulement pour le propriétaire du compte**.
+Une poussée de l'autre personne du dépôt est refusée — « Deployment was
+blocked » — et la production reste sur le commit précédent sans que git n'ait
+rien signalé. Son travail ne part alors qu'à la poussée suivante, faite par
+quelqu'un d'autre.
+
+Le contournement est un **crochet de déploiement**, appelé par l'intégration
+continue une fois tout vert (travail `deployer` dans
+[`ci.yml`](.github/workflows/ci.yml)). Il n'a pas d'auteur : il déclenche sous
+le compte qui l'a créé, quelle que soit la personne qui pousse — et il attend
+les tests, ce que le déploiement automatique de Vercel ne fait pas.
+
+Deux gestes, une fois pour toutes, par le propriétaire du compte :
+
+1. Vercel → le projet → Settings → Git → **Deploy Hooks** : en créer un sur la
+   branche `main`, et copier l'URL.
+2. GitHub → le dépôt → Settings → Secrets and variables → Actions : la coller
+   dans un secret nommé **`VERCEL_DEPLOY_HOOK`**.
+
+Sans ce secret le travail ne fait rien et l'annonce dans le journal de la CI —
+mieux vaut un déploiement manquant et visible qu'une intégration rouge pour un
+réglage. **Une fois le crochet vérifié**, couper le déploiement automatique de
+Vercel (Settings → Git → Ignored Build Step, ou `git.deploymentEnabled` dans un
+`vercel.json`) pour ne pas déployer deux fois par poussée, dont une avant les
+tests. Pas avant : sans crochet en état de marche, plus rien ne partirait.
 
 Deux points propres à Next 16, à ne pas confondre avec les versions
 antérieures :
