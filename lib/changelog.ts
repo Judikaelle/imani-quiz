@@ -95,6 +95,15 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.28.2",
+    date: "2026-09-11",
+    title: "La source d'une erreur se clique",
+    pousseur: "Pierre",
+    entries: [
+      { kind: "changement", text: "**Sur « Mes erreurs », la source d'une explication est devenue un mot sur lequel appuyer** — « Wikipédia » plutôt que cent vingt caractères d'adresse. Elle s'affichait en entier au bout de chaque carte : illisible, incliquable, et sans coupure où revenir à la ligne." },
+    ],
+  },
+  {
     version: "0.28.1",
     date: "2026-09-10",
     pousseur: "Tony",
