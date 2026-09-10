@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import { fusionner, REGLAGE_ACTIF, REGLAGE_DEFAUT } from "./reglage";
@@ -99,37 +99,53 @@ describe("profils-reveal/actif.json — celui que le jeu sert", () => {
   });
 });
 
-describe("le catalogue actif tient debout", () => {
+describe("les catalogues tiennent debout", () => {
   const css = readFileSync(join(RACINE, "app", "globals.css"), "utf8");
   const animations = new Set([...css.matchAll(/^\.(duel-[a-z-]+)\s*[,{]/gm)].map((m) => m[1]));
   const couleurs = new Set([...css.matchAll(/^\s*(--[a-z0-9-]+):/gm)].map((m) => m[1]));
 
-  it("chaque macaron porte une animation qui existe", () => {
-    // Une classe absente ne lève rien : le macaron paraît sans arriver, et
-    // personne ne sait dire pourquoi il a l'air posé là.
-    for (const m of REGLAGE_ACTIF.macarons) {
-      assert.ok(animations.has(m.apparition.animation), `${m.id} : « ${m.apparition.animation} » n'est pas dans globals.css`);
-    }
+  // Tous les profils du dépôt, pas seulement l'actif : une proposition qu'on
+  // se passe entre nous doit être saine AVANT qu'on la rende active, sinon
+  // le défaut ne se découvre qu'une fois devant les joueurs.
+  const DOSSIER = join(RACINE, "profils-reveal");
+  const profils = readdirSync(DOSSIER)
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => [f, fusionner(JSON.parse(readFileSync(join(DOSSIER, f), "utf8")))] as const);
+
+  it("il y a au moins le profil actif", () => {
+    assert.ok(profils.some(([f]) => f === "actif.json"), "actif.json manque : le jeu n'aurait plus de profil à servir");
   });
 
-  it("chaque macaron porte une couleur qui existe", () => {
-    for (const m of REGLAGE_ACTIF.macarons) {
-      const nom = /^var\((--[a-z0-9-]+)\)$/.exec(m.tone)?.[1];
-      assert.ok(nom && couleurs.has(nom), `${m.id} : « ${m.tone} » n'est pas une couleur de la palette`);
-    }
-  });
+  for (const [fichier, profil] of profils) {
+    it(`${fichier} : chaque macaron porte une animation qui existe`, () => {
+      // Une classe absente ne lève rien : le macaron paraît sans arriver, et
+      // personne ne sait dire pourquoi il a l'air posé là.
+      for (const m of profil.macarons) {
+        assert.ok(animations.has(m.apparition.animation), `${m.id} : « ${m.apparition.animation} » n'est pas dans globals.css`);
+      }
+    });
 
-  it("chaque macaron a une identité unique", () => {
-    // L'identité sert de clé de rendu : deux macarons homonymes s'effaceraient
-    // l'un l'autre à l'écran.
-    const ids = REGLAGE_ACTIF.macarons.map((m) => m.id);
-    assert.equal(new Set(ids).size, ids.length, "deux macarons portent le même identifiant");
-  });
+    it(`${fichier} : chaque macaron porte une couleur de la palette`, () => {
+      for (const m of profil.macarons) {
+        const nom = /^var\((--[a-z0-9-]+)\)$/.exec(m.tone)?.[1];
+        assert.ok(nom && couleurs.has(nom), `${m.id} : « ${m.tone} » n'est pas une couleur de la palette`);
+      }
+    });
 
-  it("chaque macaron tient dans le cadre", () => {
-    for (const m of REGLAGE_ACTIF.macarons) {
-      assert.ok(m.position.x >= 0 && m.position.x <= 100, `${m.id} : x hors cadre`);
-      assert.ok(m.position.y >= 0 && m.position.y <= 100, `${m.id} : y hors cadre`);
-    }
+    it(`${fichier} : chaque macaron a une identité unique et tient dans le cadre`, () => {
+      // L'identité sert de clé de rendu : deux macarons homonymes
+      // s'effaceraient l'un l'autre à l'écran.
+      const ids = profil.macarons.map((m) => m.id);
+      assert.equal(new Set(ids).size, ids.length, "deux macarons portent le même identifiant");
+      for (const m of profil.macarons) {
+        assert.ok(m.position.x >= 0 && m.position.x <= 100, `${m.id} : x hors cadre`);
+        assert.ok(m.position.y >= 0 && m.position.y <= 100, `${m.id} : y hors cadre`);
+      }
+    });
+  }
+
+  it("le profil actif est bien celui que le jeu a chargé", () => {
+    const surDisque = profils.find(([f]) => f === "actif.json")?.[1];
+    assert.deepEqual(REGLAGE_ACTIF, surDisque, "le module et le fichier ne disent pas la même chose");
   });
 });
