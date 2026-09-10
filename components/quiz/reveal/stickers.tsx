@@ -27,27 +27,49 @@ import type { MacaronRendu } from "@/lib/reveal/macarons";
  * plus, et un macaron par-dessus la scène volerait la place de ce qu'il
  * commente.
  */
-export function CoucheDeMacarons({ macarons }: { macarons: MacaronRendu[] }) {
+export function CoucheDeMacarons({
+  macarons,
+  dans = "ecran",
+  onSaisir,
+}: {
+  macarons: MacaronRendu[];
+  /**
+   * « ecran » pour le jeu — plein cadre, et masqué sous 1280 px faute de
+   * marges. « cadre » pour le Banc, qui le pose dans sa boîte d'aperçu et veut
+   * le voir quelle que soit la largeur de la fenêtre.
+   */
+  dans?: "ecran" | "cadre";
+  /** Le Banc seul : attraper un macaron pour le déplacer. */
+  onSaisir?: (macaron: MacaronRendu, e: React.PointerEvent) => void;
+}) {
   if (macarons.length === 0) return null;
+  const cadre = dans === "cadre";
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-20 hidden xl:block">
+    <div
+      aria-hidden="true"
+      className={cadre ? "absolute inset-0 z-20 overflow-hidden" : "pointer-events-none fixed inset-0 z-20 hidden xl:block"}
+    >
       {macarons.map((m, i) => (
         // Deux enveloppes : l'inclinaison sur l'une, le balancement sur
         // l'autre. Une animation écrase la transformation de l'élément
         // qu'elle anime, et le macaron se serait redressé en se balançant.
         <span
           key={m.cle}
-          className={`${m.animation} absolute block`}
+          className={`${m.animation} absolute block ${cadre ? "cursor-grab select-none active:cursor-grabbing" : ""}`}
           style={{
             left: `${m.x}%`,
             top: `${m.y}%`,
             transform: `translate(-50%, -50%) rotate(${m.rotation}deg)`,
             animationDelay: `${m.delaiMs}ms`,
+            // Sans quoi le glisser sélectionne le texte de la scène au lieu
+            // de déplacer le macaron, et le geste au doigt fait défiler la page.
+            touchAction: cadre ? "none" : undefined,
           }}
+          onPointerDown={onSaisir ? (e) => onSaisir(m, e) : undefined}
         >
           <span
-            className="duel-wobble flex size-24 flex-col items-center justify-center rounded-full border-[5px] px-2 text-center"
+            className={`duel-wobble flex flex-col items-center justify-center rounded-full border-[5px] px-2 text-center ${cadre ? "size-16" : "size-24"}`}
             style={{
               background: m.tone,
               borderColor: "rgba(255,255,255,0.9)",
@@ -58,9 +80,9 @@ export function CoucheDeMacarons({ macarons }: { macarons: MacaronRendu[] }) {
               animationDuration: `${2.6 + (i % 4) * 0.4}s`,
             }}
           >
-            <span className="text-3xl leading-none">{m.emoji}</span>
+            <span className={cadre ? "text-xl leading-none" : "text-3xl leading-none"}>{m.emoji}</span>
             {m.texte !== "" && (
-              <span className="mt-0.5 text-sm font-black leading-tight">{m.texte}</span>
+              <span className={`mt-0.5 font-black leading-tight ${cadre ? "text-[0.6rem]" : "text-sm"}`}>{m.texte}</span>
             )}
           </span>
         </span>
