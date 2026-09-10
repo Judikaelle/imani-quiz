@@ -33,12 +33,21 @@ export function LoginForm({ next }: { next: string }) {
       }}
       className="flex w-full flex-col gap-3"
     >
+      {/* Sans ces trois-là, un clavier de téléphone met une majuscule au
+          premier caractère : on tape « tony », le champ écrit « Tony ». Le
+          roster, lui, est en minuscules — et le jeu répondait « Identifiant
+          ou mot de passe incorrect », ce qui envoie chercher l'erreur du côté
+          du mot de passe. La connexion pardonne désormais la casse, mais le
+          champ n'a aucune raison de se battre contre ce qu'on lui donne. */}
       <input
         autoFocus
         value={username}
         onChange={(e) => setUsername(e.target.value)}
         placeholder="Identifiant"
         autoComplete="username"
+        autoCapitalize="none"
+        autoCorrect="off"
+        spellCheck={false}
         className={inputClass}
       />
       <input

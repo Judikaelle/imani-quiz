@@ -25,8 +25,24 @@ export function getAuthUsers(): AuthUser[] {
   return cachedUsers;
 }
 
+/**
+ * Le compte du roster qui correspond à ce qui a été tapé.
+ *
+ * La comparaison ignore la casse et les espaces de bord : le roster est écrit
+ * en minuscules, mais on tape son prénom comme on l'écrit, et « Tony » se
+ * voyait répondre « Identifiant ou mot de passe incorrect » — un message qui
+ * envoie chercher l'erreur du mauvais côté.
+ *
+ * C'est bien l'entrée du roster qui est rendue, jamais ce qui a été saisi :
+ * l'identifiant nomme le joueur dans toutes les parties enregistrées, et une
+ * session ouverte sous « Tony » couperait son historique en deux. La
+ * souplesse ne porte que sur la forme — elle n'ouvre aucun compte de plus, et
+ * le mot de passe reste à vérifier.
+ */
 export function findUser(username: string): AuthUser | undefined {
-  return getAuthUsers().find((u) => u.username === username);
+  const cherche = username.trim().toLowerCase();
+  if (!cherche) return undefined;
+  return getAuthUsers().find((u) => u.username.trim().toLowerCase() === cherche);
 }
 
 // scrypt is Node's built-in choice for this — no bcrypt/argon2 dependency
