@@ -1,5 +1,6 @@
 import type { DuelSound } from "@/components/quiz/duel-sounds";
 import { type Confidence, CONFIDENCE_RANK } from "@/lib/quiz/confidence";
+import { REGLAGE_ACTIF, type ReglageTemps } from "@/lib/reveal/reglage";
 
 /**
  * What is on screen at a given moment of a question's reveal.
@@ -81,9 +82,9 @@ function build(id: string, label: string, mood: RevealMood, steps: RevealStep[],
  * s'arrêtent dès qu'elles reconnaissent leur cas, et n'ont pas à se soucier
  * chacune de poser ce dernier temps.
  */
-function withChartStep(script: RevealScript, last: boolean): RevealScript {
+function withChartStep(script: RevealScript, last: boolean, temps: ReglageTemps): RevealScript {
   if (!last || script.steps.some((s) => s.add.chart)) return script;
-  const steps: RevealStep[] = [...script.steps, { ms: 4200, add: { chart: true }, sound: { name: "rollup" } }];
+  const steps: RevealStep[] = [...script.steps, { ms: temps.courbe, add: { chart: true }, sound: { name: "rollup" } }];
   return { ...script, steps, totalMs: steps.reduce((n, s) => n + s.ms, 0) };
 }
 
@@ -99,7 +100,7 @@ function withChartStep(script: RevealScript, last: boolean): RevealScript {
  *
  * Elle se glisse juste avant le décompte des points, qu'elle explique.
  */
-function withTimelineStep(script: RevealScript, bothRight: boolean): RevealScript {
+function withTimelineStep(script: RevealScript, bothRight: boolean, temps: ReglageTemps): RevealScript {
   if (!bothRight || script.steps.some((s) => s.add.timeline)) return script;
   const avant = script.steps.findIndex((s) => s.add.points);
   if (avant === -1) return script;
@@ -107,7 +108,7 @@ function withTimelineStep(script: RevealScript, bothRight: boolean): RevealScrip
   // Long, parce que c'est une course : les deux coureurs partent ensemble et
   // chacun s'arrête à son temps de réponse. Deux secondes et demie ne
   // laissaient voir qu'un résultat ; il faut le temps de croire à l'autre.
-  steps.splice(avant, 0, { ms: 5400, add: { timeline: true }, sound: { name: "tick" } });
+  steps.splice(avant, 0, { ms: temps.frise, add: { timeline: true }, sound: { name: "tick" } });
   return { ...script, steps, totalMs: steps.reduce((n, s) => n + s.ms, 0) };
 }
 
@@ -123,9 +124,9 @@ function withTimelineStep(script: RevealScript, bothRight: boolean): RevealScrip
  * prix d'un temps ajouté en tête, et l'oublier ferait tomber le carton du
  * scénario une case trop tôt.
  */
-function withLastCallStep(script: RevealScript, last: boolean): RevealScript {
+function withLastCallStep(script: RevealScript, last: boolean, temps: ReglageTemps): RevealScript {
   if (!last) return script;
-  const steps: RevealStep[] = [{ ms: 2400, add: {} }, ...script.steps];
+  const steps: RevealStep[] = [{ ms: temps.dernierAppel, add: {} }, ...script.steps];
   return {
     ...script,
     steps,
@@ -146,14 +147,14 @@ function withLastCallStep(script: RevealScript, last: boolean): RevealScript {
  * Derived only from facts both clients already have, so both compute the same
  * script without anything extra crossing the wire.
  */
-export function revealScript(f: RevealFacts): RevealScript {
+export function revealScript(f: RevealFacts, temps: ReglageTemps = REGLAGE_ACTIF.temps): RevealScript {
   const bothRight = f.correctA === true && f.correctB === true;
   const neitherRight = f.correctA === false && f.correctB === false;
   const gap = f.msA !== null && f.msB !== null ? Math.abs(f.msA - f.msB) : null;
   const rA = rank(f.stakeA);
   const rB = rank(f.stakeB);
 
-  const question: RevealStep = { ms: 6200, add: { question: true }, sound: { name: "next" } };
+  const question: RevealStep = { ms: temps.question, add: { question: true }, sound: { name: "next" } };
 
   /**
    * Le déroulé canonique : trois temps, et pas un de plus.
@@ -185,8 +186,8 @@ export function revealScript(f: RevealFacts): RevealScript {
       mood,
       [
         question,
-        { ms: 3400, add: { stakeA: true, stakeB: true, bubbleA: true, bubbleB: true, answer: true }, sound: { name: verdict } },
-        { ms: 2600, add: { points: true }, sound: { name: pointsSound } },
+        { ms: temps.revelation, add: { stakeA: true, stakeB: true, bubbleA: true, bubbleB: true, answer: true }, sound: { name: verdict } },
+        { ms: temps.points, add: { points: true }, sound: { name: pointsSound } },
       ],
       1,
     );
@@ -198,7 +199,7 @@ export function revealScript(f: RevealFacts): RevealScript {
   // L'ordre compte : le carton d'annonce s'ajoute en tête, donc en dernier —
   // les deux autres se placent par rapport à des rangs qu'il décale.
   const finish = (script: RevealScript) =>
-    withLastCallStep(withChartStep(withTimelineStep(script, bothRight), f.last), f.last);
+    withLastCallStep(withChartStep(withTimelineStep(script, bothRight, temps), f.last, temps), f.last, temps);
 
   // --- Le désert : personne n'a trouvé. Quatre temps au lieu de sept.
   // C'est le script qui protège le rythme de tous les autres : un échec
@@ -228,11 +229,11 @@ export function revealScript(f: RevealFacts): RevealScript {
       "fall",
       [
         question,
-        { ms: 3000, add: boldIsA ? { stakeA: true } : { stakeB: true }, sound: { name: "boing" } },
-        { ms: 1800, add: boldIsA ? { bubbleA: true } : { bubbleB: true } },
-        { ms: 2400, add: { answer: true }, sound: { name: "fail" } },
-        { ms: 2000, add: boldIsA ? { stakeB: true, bubbleB: true } : { stakeA: true, bubbleA: true }, sound: { name: "right", gain: 0.8 } },
-        { ms: 1900, add: { points: true }, sound: { name: pointsSound } },
+        { ms: temps.pariPerdu.miseDuHardi, add: boldIsA ? { stakeA: true } : { stakeB: true }, sound: { name: "boing" } },
+        { ms: temps.pariPerdu.reponseDuHardi, add: boldIsA ? { bubbleA: true } : { bubbleB: true } },
+        { ms: temps.pariPerdu.verdict, add: { answer: true }, sound: { name: "fail" } },
+        { ms: temps.pariPerdu.lAutreJoueur, add: boldIsA ? { stakeB: true, bubbleB: true } : { stakeA: true, bubbleA: true }, sound: { name: "right", gain: 0.8 } },
+        { ms: temps.pariPerdu.points, add: { points: true }, sound: { name: pointsSound } },
       ],
       3,
     ));
@@ -248,11 +249,11 @@ export function revealScript(f: RevealFacts): RevealScript {
       "swing",
       [
         question,
-        { ms: 2400, add: rA > rB ? { stakeA: true } : { stakeB: true }, sound: { name: "boing" } },
-        { ms: 2400, add: rA > rB ? { stakeB: true } : { stakeA: true }, sound: { name: "boing" } },
-        { ms: 1800, add: { bubbleA: true, bubbleB: true } },
-        { ms: 2200, add: { answer: true }, sound: { name: bothRight || f.correctA || f.correctB ? "right" : "wrong" } },
-        { ms: 1800, add: { points: true }, sound: { name: pointsSound } },
+        { ms: temps.extremes.premiereMise, add: rA > rB ? { stakeA: true } : { stakeB: true }, sound: { name: "boing" } },
+        { ms: temps.extremes.secondeMise, add: rA > rB ? { stakeB: true } : { stakeA: true }, sound: { name: "boing" } },
+        { ms: temps.extremes.reponses, add: { bubbleA: true, bubbleB: true } },
+        { ms: temps.extremes.verdict, add: { answer: true }, sound: { name: bothRight || f.correctA || f.correctB ? "right" : "wrong" } },
+        { ms: temps.extremes.points, add: { points: true }, sound: { name: pointsSound } },
       ],
       4,
     ));
@@ -307,8 +308,8 @@ export function revealScript(f: RevealFacts): RevealScript {
         ? socle
         : {
             ...socle,
-            steps: [...socle.steps, { ms: 3200, add: { chart: true }, sound: { name: "cheer" as const } }],
-            totalMs: socle.totalMs + 3200,
+            steps: [...socle.steps, { ms: temps.courbeDepassement, add: { chart: true }, sound: { name: "cheer" as const } }],
+            totalMs: socle.totalMs + temps.courbeDepassement,
           },
     );
   }

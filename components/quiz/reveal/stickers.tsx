@@ -1,7 +1,9 @@
 "use client";
 
+import type { MacaronRendu } from "@/lib/reveal/macarons";
+
 /**
- * Les macarons, dans les marges du projecteur.
+ * Les macarons, collés sur le projecteur.
  *
  * Un autocollant se colle et reste collé : celui de la série ne paraissait
  * qu'à l'instant où elle rapportait des points, c'est-à-dire une seconde par
@@ -9,54 +11,57 @@
  * suit justement d'une carte à l'autre. Il vit maintenant en permanence, tant
  * que la série tient.
  *
- * Dans les marges parce que la scène est déjà pleine et que la place y est
- * perdue : la colonne de contenu est centrée, et sur un écran large il reste
- * une bande de chaque côté. La pile est prévue pour plusieurs — d'autres
- * macarons viendront s'y empiler.
+ * CE COMPOSANT NE DÉCIDE PLUS RIEN. Quels macarons se collent, de quel côté et
+ * avec quel texte se calcule dans lib/reveal/macarons.ts, à partir du
+ * catalogue du profil actif. Ici il ne reste que la peinture — c'est ce qui
+ * permet au Banc d'afficher exactement ce que le joueur verra, en appelant la
+ * même fonction avec un contexte fabriqué.
+ *
+ * La position vient du profil, en pourcentage du cadre. Le catalogue par
+ * défaut les pose dans les marges, parce que la scène est déjà pleine et que
+ * la place y est perdue : la colonne de contenu est centrée, et sur un écran
+ * large il reste une bande de chaque côté. Rien n'interdit de les poser
+ * ailleurs depuis le Banc — c'est un défaut, pas une loi.
  *
  * Masqués en dessous de 1280 px : sous cette largeur les bandes n'existent
  * plus, et un macaron par-dessus la scène volerait la place de ce qu'il
  * commente.
  */
-export interface Sticker {
-  /** Identité stable : elle sert de clé, et son changement rejoue l'arrivée. */
-  id: string;
-  emoji: string;
-  texte: string;
-  tone: string;
-}
-
-export function PileDeStickers({ stickers, cote }: { stickers: Sticker[]; cote: "left" | "right" }) {
-  if (stickers.length === 0) return null;
+export function CoucheDeMacarons({ macarons }: { macarons: MacaronRendu[] }) {
+  if (macarons.length === 0) return null;
 
   return (
-    <div
-      aria-hidden="true"
-      className={`pointer-events-none fixed top-1/4 z-20 hidden w-28 flex-col items-center gap-4 xl:flex ${
-        cote === "left" ? "left-3" : "right-3"
-      }`}
-    >
-      {stickers.map((s, i) => (
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-20 hidden xl:block">
+      {macarons.map((m, i) => (
         // Deux enveloppes : l'inclinaison sur l'une, le balancement sur
         // l'autre. Une animation écrase la transformation de l'élément
         // qu'elle anime, et le macaron se serait redressé en se balançant.
         <span
-          key={s.id}
-          className="duel-pop block"
-          style={{ transform: `rotate(${i % 2 ? 5 : -6}deg)`, animationDelay: `${i * 120}ms` }}
+          key={m.cle}
+          className={`${m.animation} absolute block`}
+          style={{
+            left: `${m.x}%`,
+            top: `${m.y}%`,
+            transform: `translate(-50%, -50%) rotate(${m.rotation}deg)`,
+            animationDelay: `${m.delaiMs}ms`,
+          }}
         >
           <span
-            className="duel-wobble flex size-24 flex-col items-center justify-center rounded-full border-[5px] text-center"
+            className="duel-wobble flex size-24 flex-col items-center justify-center rounded-full border-[5px] px-2 text-center"
             style={{
-              background: s.tone,
+              background: m.tone,
               borderColor: "rgba(255,255,255,0.9)",
               color: "var(--candy-ink)",
               boxShadow: "0 6px 0 rgba(0,0,0,0.28)",
-              animationDuration: `${2.6 + i * 0.4}s`,
+              // Des balancements décalés : deux macarons côte à côte au même
+              // rythme se lisent comme un seul bloc qui bouge.
+              animationDuration: `${2.6 + (i % 4) * 0.4}s`,
             }}
           >
-            <span className="text-3xl leading-none">{s.emoji}</span>
-            <span className="mt-0.5 text-lg font-black leading-none">{s.texte}</span>
+            <span className="text-3xl leading-none">{m.emoji}</span>
+            {m.texte !== "" && (
+              <span className="mt-0.5 text-sm font-black leading-tight">{m.texte}</span>
+            )}
           </span>
         </span>
       ))}
