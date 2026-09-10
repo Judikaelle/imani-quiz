@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { ouvrirRecapDeDebug, ouvrirRevealDeDebug } from "@/app/debug/actions";
 import { AnimationsPanel } from "@/components/debug/animations-panel";
+import { Banc } from "@/components/debug/banc/banc";
 import { JournalErreurs } from "@/components/debug/journal-erreurs";
 import { ReseauPanel } from "@/components/debug/reseau-panel";
 import { PartieReglable } from "@/components/debug/partie-reglable";
@@ -40,6 +41,7 @@ const ONGLETS = [
   { id: "questions", label: "Questions" },
   { id: "projecteur", label: "Projecteur" },
   { id: "recap", label: "Récapitulatif" },
+  { id: "banc", label: "Banc" },
   { id: "animations", label: "Animations" },
   { id: "playoffs", label: "Playoffs" },
   { id: "bareme", label: "Barème" },
@@ -199,6 +201,11 @@ export default async function DebugPage({
               ouvrir={ouvrirRecapDeDebug}
             />
           )}
+
+          {/* Le Banc règle le profil du projecteur — durées, cartons, macarons —
+              en le regardant tourner. L'onglet Animations reste pour l'autre
+              besoin : regarder une pièce du reveal, isolée. */}
+          {onglet === "banc" && <Banc />}
 
           {onglet === "animations" && <AnimationsPanel />}
 
