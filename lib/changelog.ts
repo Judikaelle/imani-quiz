@@ -84,6 +84,14 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.28.1",
+    date: "2026-09-10",
+    title: "La signature du studio",
+    entries: [
+      { kind: "ajout", text: "**« La singerie grecque » et le numéro de version s'affichent discrètement dans un coin**, sur tous les écrans sauf pendant une partie — au milieu d'un duel, personne n'a besoin de cette distraction." },
+    ],
+  },
+  {
     version: "0.28.0",
     date: "2026-09-09",
     title: "Des options qu'on parcourt du regard",

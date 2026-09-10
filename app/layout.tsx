@@ -5,6 +5,7 @@ import { PauseMenu } from "@/components/ui/pause-menu";
 import { RapporteurErreurs } from "@/components/ui/rapporteur-erreurs";
 import { RouteAnnouncer } from "@/components/ui/route-announcer";
 import { CONTENU_ID } from "@/lib/nav/routes";
+import { Signature } from "@/components/ui/signature";
 import { SystemBar } from "@/components/ui/system-bar";
 import "./globals.css";
 
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <GamepadNavigator />
         <SystemBar />
+        <Signature />
         <PauseMenu />
         <RouteAnnouncer />
         {/* Ce qu'aucune limite de rendu n'attrape : les erreurs de
