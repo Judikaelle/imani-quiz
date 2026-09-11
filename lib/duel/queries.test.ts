@@ -80,6 +80,21 @@ const statusOf = async (duelId: string) =>
   (await db.select().from(duelSession).where(eq(duelSession.id, duelId)).get())!.status;
 
 /** Recule le départ de la question pour simuler du temps écoulé sans attendre. */
+/**
+ * Ce qu'un antidatage perd en s'écrivant.
+ *
+ * Drizzle range les horodatages en secondes (`mode: "timestamp"`) : une date
+ * posée à 4 000 ms d'ici est tronquée à la seconde inférieure, et se relit
+ * donc jusqu'à 999 ms plus tôt. Le temps mesuré par le serveur en ressort
+ * d'autant plus grand, toujours dans le même sens.
+ *
+ * Les bornes hautes de ces épreuves doivent laisser cette place. Faute de
+ * quoi elles tiennent tant que la machine est rapide, et tombent le jour où
+ * l'écriture prend un quart de seconde de plus — ce qui est arrivé en
+ * intégration continue le 2026-09-11, sur « ~5000 ms, obtenu 6239 ».
+ */
+const TRONCATURE_MS = 1_000;
+
 const backdate = (duelId: string, ms: number) =>
   db
     .update(duelSession)
@@ -303,10 +318,16 @@ describe("le temps annoncé par le navigateur", () => {
     // a vu, c'est le serveur qui a raison.
     return (async () => {
       const { id, questionId } = await playingDuel({ timerSeconds: 30 });
+      // La borne laisse la place à la troncature, et se calibre en plus sur
+      // le temps réellement passé ici — antidatage compris, puisque cette
+      // écriture-là compte aussi.
+      const avant = Date.now();
       await backdate(id, 4_000);
       await submitDuelAnswer(id, HOST, questionId, "A", 25_000);
+      const cout = Date.now() - avant;
       const ms = (await answerOf(id, HOST))!.answeredAtMs;
-      assert.ok(ms <= 5_000, `attendu ≤ 5000 ms, obtenu ${ms}`);
+      const plafond = 4_000 + TRONCATURE_MS + cout + 200;
+      assert.ok(ms <= plafond, `attendu ≤ ${plafond} ms, obtenu ${ms}`);
     })();
   });
 
@@ -322,10 +343,15 @@ describe("le temps annoncé par le navigateur", () => {
   it("retombe sur l'horloge du serveur quand rien n'est annoncé", () => {
     return (async () => {
       const { id, questionId } = await playingDuel({ timerSeconds: 30 });
+      // Borne haute calibrée, borne basse fixe : c'est elle qui porte le
+      // sens — un serveur qui ignorerait son horloge enregistrerait zéro.
+      const avant = Date.now();
       await backdate(id, 5_000);
       await submitDuelAnswer(id, HOST, questionId, "A");
+      const cout = Date.now() - avant;
       const ms = (await answerOf(id, HOST))!.answeredAtMs;
-      assert.ok(ms >= 4_900 && ms <= 6_000, `attendu ~5000 ms, obtenu ${ms}`);
+      const plafond = 5_000 + TRONCATURE_MS + cout + 200;
+      assert.ok(ms >= 4_900 && ms <= plafond, `attendu entre 4900 et ${plafond} ms, obtenu ${ms}`);
     })();
   });
 
