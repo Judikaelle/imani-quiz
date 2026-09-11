@@ -178,6 +178,11 @@ jobs:
           # `pull` rapporte les variables d'environnement de production, dont
           # la construction a besoin ; `build` les utilise ; `deploy
           # --prebuilt` téléverse le résultat sans reconstruire.
-          npx --yes vercel@59 pull --yes --environment=production --token="$JETON"
+          # `--scope` explicite : un jeton qui couvre plusieurs équipes se
+          # place par défaut sur le compte personnel, et le projet vit sous
+          # celle-ci. Sans lui, la CLI répond « Could not retrieve Project
+          # Settings », ce qui se lit comme une erreur de liaison alors que
+          # c'est une question de portée.
+          npx --yes vercel@59 pull --yes --environment=production --scope=judikaelles-projects --token="$JETON"
           npx --yes vercel@59 build --prod --token="$JETON"
-          npx --yes vercel@59 deploy --prebuilt --prod --token="$JETON"
+          npx --yes vercel@59 deploy --prebuilt --prod --scope=judikaelles-projects --token="$JETON"
