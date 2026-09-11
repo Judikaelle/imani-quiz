@@ -30,6 +30,9 @@ test("une erreur se décrit, puis se rejoue", async ({ page }) => {
   await page.getByRole("button", { name: /Annoncées haut/ }).click();
   await expect(page.getByText("J'y crois").first()).toBeVisible();
 
+  // Le fait de l'explication ressort, plutôt que de se fondre dans la phrase.
+  await expect(page.locator("strong").filter({ hasText: "90 % des cas" }).first()).toBeVisible();
+
   // Se rappeler plutôt que relire : la séance reprend ces questions-là.
   await page.getByRole("button", { name: /Rejouer/ }).click();
   await page.waitForURL(/\/solo\/[0-9a-f-]+$/, { timeout: 60_000 });

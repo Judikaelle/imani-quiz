@@ -16,6 +16,7 @@ import { chiffreDuDecompte, depuisDebutDeLecture, phaseDeQuestion } from "@/lib/
 import { setPartieEnCours } from "@/lib/nav/partie";
 import { NAV_FORWARD } from "@/lib/nav/transition";
 import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
+import { ExplicationSaillante } from "@/components/quiz/explication-saillante";
 import { explicationCourte } from "@/lib/quiz/explication";
 import { tailleDEnonce, tailleDeProposition } from "@/lib/quiz/typo";
 import { readFxEnabled, readFxVolume } from "@/lib/settings";
@@ -362,7 +363,9 @@ function Corrige({
       )}
 
       {corrige.explication && (
-        <p className="text-sm leading-relaxed text-muted-foreground">{explicationCourte(corrige.explication, 400)}</p>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          <ExplicationSaillante texte={explicationCourte(corrige.explication, 400)} />
+        </p>
       )}
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
