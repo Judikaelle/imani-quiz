@@ -143,7 +143,8 @@ export const CHANGELOG: Release[] = [
     title: "Le journal se trie",
     entries: [
       { kind: "ajout", text: "**Les Nouveautés se trient**, par qui a livré et par nature du changement. Vingt livraisons et cent cinquante entrées : « qu'est-ce qui a été corrigé cette semaine » demandait de tout relire." },
-      { kind: "ajout", text: "**Chaque pastille annonce son rendement** — le nombre d'entrées qu'elle laissera passer. On voit avant de cliquer, au lieu d'en essayer quatre pour tomber sur celle qui donne quelque chose." },
+      { kind: "ajout", text: "**Un seul clic suffit** : tout est affiché au départ, et choisir « Pierre » ne garde que ses livraisons. On désigne ce qu'on veut voir, jamais ce qu'on veut cacher." },
+      { kind: "ajout", text: "**Chaque pastille annonce son rendement** — le nombre d'entrées qu'elle laissera passer, et la couleur qu'elle donnera. On voit avant de cliquer, au lieu d'en essayer quatre pour tomber sur celle qui dit quelque chose." },
     ],
   },
   {
