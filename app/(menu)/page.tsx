@@ -85,12 +85,6 @@ export default async function MainMenuPage() {
             </div>
           </div>
         </div>
-
-        <p className="col-span-full flex flex-wrap justify-center gap-x-6 gap-y-2 text-[0.7rem] font-bold text-muted-foreground lg:justify-start">
-          <span>🎮 Manette prise en charge</span>
-          <span>Entrée — valider</span>
-          <span>Échap — pause</span>
-        </p>
       </div>
     </ViewTransition>
   );
