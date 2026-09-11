@@ -28,37 +28,53 @@ function bascule<T>(ensemble: ReadonlySet<T>, valeur: T): Set<T> {
 }
 
 /**
- * Une pastille de tri, allumée ou éteinte.
+ * Une pastille de tri, dans l'un de trois états.
  *
- * Éteinte, elle garde sa couleur en bordure : sans elle on ne saurait pas
- * qu'en l'allumant on obtiendra du vert, et il faudrait essayer pour voir.
+ * TROIS ET NON DEUX, et c'est ce qui rend le tri lisible. Tant qu'on n'a rien
+ * choisi dans une rangée, toutes ses pastilles sont NEUTRES — tout est
+ * affiché, aucune n'est ni retenue ni écartée. Dès qu'une est choisie, elle
+ * s'allume et ses voisines s'éteignent : la rangée dit alors qu'elle resserre.
+ *
+ * Avec deux états seulement, une rangée sans choix aurait eu l'air
+ * entièrement éteinte, donc d'avoir tout masqué — alors qu'elle montre tout.
+ *
+ * Sa couleur reste en bordure quel que soit l'état : sans elle on ne saurait
+ * pas qu'en choisissant « Nouveau » on obtiendra du vert, et il faudrait
+ * essayer pour voir.
  */
+type EtatDePastille = "neutre" | "choisie" | "ecartee";
+
 function Pastille({
   libelle,
   detail,
   compte,
   ton,
-  actif,
+  etat,
   onBascule,
 }: {
   libelle: string;
   detail?: string;
   compte: number;
   ton: string;
-  actif: boolean;
+  etat: EtatDePastille;
   onBascule: () => void;
 }) {
+  const style =
+    etat === "choisie"
+      ? { background: ton, borderColor: "var(--candy-ink)", color: "var(--candy-ink)" }
+      : {
+          background: "var(--card)",
+          borderColor: ton,
+          color: etat === "neutre" ? "var(--foreground)" : "var(--muted-foreground)",
+          opacity: etat === "ecartee" ? 0.45 : 1,
+        };
   return (
     <button
       type="button"
       onClick={onBascule}
-      aria-pressed={actif}
+      aria-pressed={etat === "choisie"}
       className="candy-btn flex items-baseline gap-2 px-3.5 py-1.5 text-xs transition-opacity"
-      style={
-        actif
-          ? { background: ton, borderColor: "var(--candy-ink)", color: "var(--candy-ink)" }
-          : { background: "var(--card)", borderColor: ton, color: "var(--muted-foreground)", opacity: 0.7 }
-      }
+      style={style}
     >
       <span className="font-black">{libelle}</span>
       {detail && <span className="font-semibold opacity-70">{detail}</span>}
@@ -80,16 +96,22 @@ function Pastille({
  * un fondu complet pour avoir décoché « Corrigé ».
  */
 export function JournalFiltrable({ journal }: { journal: Release[] }) {
-  const [pousseurs, setPousseurs] = useState<ReadonlySet<Pousseur>>(() => new Set(POUSSEURS));
-  const [natures, setNatures] = useState<ReadonlySet<ChangeKind>>(() => new Set(NATURES));
+  // On part de RIEN DE CHOISI, et tout est affiché : cliquer resserre. C'est
+  // le geste attendu d'un filtre — pour ne voir que les livraisons de Pierre,
+  // on clique « Pierre », pas « Tony » pour l'éteindre.
+  const [pousseurs, setPousseurs] = useState<ReadonlySet<Pousseur>>(() => new Set());
+  const [natures, setNatures] = useState<ReadonlySet<ChangeKind>>(() => new Set());
 
   const comptes = useMemo(() => comptesDuJournal(journal), [journal]);
   const visible = useMemo(() => filtrerJournal(journal, { pousseurs, natures }), [journal, pousseurs, natures]);
-  const trie = pousseurs.size < POUSSEURS.length || natures.size < NATURES.length;
+  const trie = pousseurs.size > 0 || natures.size > 0;
+
+  const etat = <T,>(choisis: ReadonlySet<T>, valeur: T): EtatDePastille =>
+    choisis.size === 0 ? "neutre" : choisis.has(valeur) ? "choisie" : "ecartee";
 
   const toutAfficher = () => {
-    setPousseurs(new Set(POUSSEURS));
-    setNatures(new Set(NATURES));
+    setPousseurs(new Set());
+    setNatures(new Set());
   };
 
   return (
@@ -103,7 +125,7 @@ export function JournalFiltrable({ journal }: { journal: Release[] }) {
               detail={LIEUX[p]}
               compte={comptes.parPousseur[p]}
               ton="var(--candy-gold)"
-              actif={pousseurs.has(p)}
+              etat={etat(pousseurs, p)}
               onBascule={() => setPousseurs((s) => bascule(s, p))}
             />
           ))}
@@ -116,7 +138,7 @@ export function JournalFiltrable({ journal }: { journal: Release[] }) {
               libelle={KIND_LABEL[k]}
               compte={comptes.parNature[k]}
               ton={KIND_TONE[k]}
-              actif={natures.has(k)}
+              etat={etat(natures, k)}
               onBascule={() => setNatures((s) => bascule(s, k))}
             />
           ))}
@@ -131,9 +153,9 @@ export function JournalFiltrable({ journal }: { journal: Release[] }) {
 
       {visible.length === 0 ? (
         <p className="candy-card p-7 text-sm text-muted-foreground">
-          Rien ne correspond à ce tri. Rallume une pastille, ou{" "}
+          Rien ne correspond à ce croisement — par exemple une nature qui ne figure pas chez la personne choisie.{" "}
           <button type="button" onClick={toutAfficher} className="font-black underline" style={{ color: "var(--candy-gold)" }}>
-            affiche tout
+            Tout afficher
           </button>
           .
         </p>

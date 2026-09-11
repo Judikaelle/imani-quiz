@@ -30,6 +30,14 @@ describe("filtrerJournal — le tamis des personnes", () => {
     const r = filtrerJournal(JOURNAL, { pousseurs: TOUS_POUSSEURS, natures: TOUTES_NATURES });
     assert.equal(r.length, JOURNAL.length);
   });
+
+  it("un seul clic suffit à ne voir qu'une personne", () => {
+    // Le geste qu'on attend d'un filtre : pour ne voir que Pierre, on choisit
+    // Pierre. L'inverse — éteindre Tony — demandait de désigner ce qu'on ne
+    // veut pas, et c'est un détour de plus à chaque fois.
+    const r = filtrerJournal(JOURNAL, { pousseurs: new Set(["Pierre"]), natures: new Set() });
+    assert.deepEqual(r.map((x) => x.version), ["0.1.02"]);
+  });
 });
 
 describe("filtrerJournal — le tamis des natures", () => {
@@ -63,12 +71,26 @@ describe("filtrerJournal — les deux tamis ensemble", () => {
     assert.deepEqual(r.map((x) => x.version), ["0.1.01"], "seule une livraison de Tony porte un changement");
   });
 
-  it("ne rend rien quand on ne demande rien", () => {
-    // Un ensemble vide veut dire « rien », pas « tout » : c'est ce que
-    // montrent les pastilles quand elles sont toutes éteintes, et l'écran
-    // l'annonce plutôt que de faire comme si de rien n'était.
-    assert.deepEqual(filtrerJournal(JOURNAL, { pousseurs: new Set(), natures: TOUTES_NATURES }), []);
-    assert.deepEqual(filtrerJournal(JOURNAL, { pousseurs: TOUS_POUSSEURS, natures: new Set() }), []);
+  it("un ensemble vide ne restreint rien", () => {
+    // L'état d'ouverture de l'écran : aucune pastille choisie, tout affiché.
+    // Vu rouge avec l'ancienne règle, où le vide voulait dire « rien » et
+    // laissait la page blanche tant qu'on n'avait rien cliqué.
+    const rien = filtrerJournal(JOURNAL, { pousseurs: new Set(), natures: new Set() });
+    assert.deepEqual(rien.map((x) => x.version), JOURNAL.map((x) => x.version));
+    assert.deepEqual(rien.map((x) => x.entries.length), JOURNAL.map((x) => x.entries.length));
+  });
+
+  it("un seul axe choisi laisse l'autre entier", () => {
+    const parNature = filtrerJournal(JOURNAL, { pousseurs: new Set(), natures: new Set(["correctif"]) });
+    assert.deepEqual(parNature.map((x) => x.version), ["0.1.03", "0.1.01"], "les deux personnes restent");
+    const parPersonne = filtrerJournal(JOURNAL, { pousseurs: new Set(["Tony"]), natures: new Set() });
+    assert.deepEqual(parPersonne.map((x) => x.entries.length), [2, 2], "toutes les natures restent");
+  });
+
+  it("ne rend rien quand le croisement est vide", () => {
+    // Reste possible : Pierre n'a aucun ajout dans ce journal. L'écran le dit
+    // plutôt que d'afficher une page blanche sans explication.
+    assert.deepEqual(filtrerJournal(JOURNAL, { pousseurs: new Set(["Pierre"]), natures: new Set(["ajout"]) }), []);
   });
 });
 
