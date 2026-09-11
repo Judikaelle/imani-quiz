@@ -136,6 +136,18 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.29.0",
+    date: "2026-09-11",
+    heure: "10:00",
+    pousseur: "Pierre",
+    title: "Ses erreurs se rejouent",
+    entries: [
+      { kind: "ajout", text: "**« Mes erreurs » se joue au lieu de se lire** : un bouton ouvre une séance d'entraînement bâtie sur les questions ratées, corrigées une à une. Relire une réponse donne surtout l'impression de la connaître — c'est de se la rappeler qui l'ancre, et le jeu savait déjà faire ça sans qu'aucune porte n'y mène." },
+      { kind: "ajout", text: "**Le bouton rejoue ce que le filtre montre** : toutes les erreurs, celles qui restent à revoir, ou les seules annoncées haut. La liste sous les yeux est la promesse du bouton." },
+      { kind: "ajout", text: "**Chaque erreur dit avec quelle certitude elle a été commise**, et un filtre isole celles qu'on avait annoncées haut. Une erreur assénée « J'y crois » est une croyance fausse — la plus coûteuse, puisqu'on ne la remet pas en question — là où une erreur au hasard n'est qu'un trou qu'on sait avoir." },
+    ],
+  },
+  {
     version: "0.28.5",
     date: "2026-09-11",
     heure: "08:49",
