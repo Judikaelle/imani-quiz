@@ -74,6 +74,20 @@ describe("l'arbitre du match", () => {
     assert.equal(state.rounds[1].sessionId !== null, true, "la manche 2 devrait avoir été créée");
   });
 
+  it("ne crée pas la manche suivante pour un étranger au match", async () => {
+    // La route rend bien un 403, mais après coup : un connecté qui n'est pas
+    // du match créait la manche suivante avant de se le voir refuser. Même
+    // règle que doitArbitrer côté duel — on autorise, puis on agit.
+    const id = await startedMatch();
+    await finishRound(id, 1, "host");
+
+    const vuParLIntrus = (await getDuelMatchState(id, INTRUS))!;
+    assert.equal(vuParLIntrus.rounds[1].sessionId, null, "la manche 2 n'avait pas à être créée");
+
+    const vuParLHote = (await getDuelMatchState(id, HOST))!;
+    assert.ok(vuParLHote.rounds[1].sessionId, "un joueur du match, lui, arbitre");
+  });
+
   it("arrête de créer des manches dès qu'un joueur a gagné le match", async () => {
     const id = await startedMatch();
     await finishRound(id, 1, "guest");

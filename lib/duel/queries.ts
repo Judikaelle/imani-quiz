@@ -522,13 +522,27 @@ async function resoudreVoteReveal(
  * Done by backdating the shared start rather than by a per-client flag: the
  * beats are all derived from that one timestamp, so moving it is the only
  * thing needed, and skipping stays as synchronised as playing.
+ *
+ * C'est aussi ce qui oblige à borner : le départ est partagé, donc un nombre
+ * fabriqué ne dérègle pas l'écran de qui l'envoie, mais celui d'en face. Un
+ * saut négatif postait le départ dans le futur et figeait le projecteur chez
+ * l'autre — à côté de `voteDuelReveal`, où le rythme est réservé à l'hôte
+ * précisément pour que personne ne l'impose, la porte était grande ouverte.
  */
+/** Au-delà, ce n'est plus un saut de temps mais une date arbitraire : le projecteur d'une question dure moins d'une minute. */
+export const SAUT_REVEAL_MAX_MS = 10 * 60_000;
+
 export async function skipDuelRevealBeats(duelId: string, username: string, totalBeatMs: number) {
   const db = getDuelDb();
-  if (!(await duelForParticipant(db, duelId, username))) return;
+  const session = await duelForParticipant(db, duelId, username);
+  // Il n'y a de temps à sauter que pendant le projecteur, qui n'existe qu'une
+  // fois la partie finie.
+  if (!session || session.status !== "finished") return;
+  if (!Number.isFinite(totalBeatMs)) return;
+  const saut = Math.min(Math.max(0, Math.round(totalBeatMs)), SAUT_REVEAL_MAX_MS);
   await db
     .update(duelSession)
-    .set({ revealStartedAt: new Date(Date.now() - totalBeatMs) })
+    .set({ revealStartedAt: new Date(Date.now() - saut) })
     .where(eq(duelSession.id, duelId))
     .run();
 }
@@ -546,8 +560,17 @@ export async function skipDuelRevealBeats(duelId: string, username: string, tota
  * imparti se paie (voir saigneePour dans lib/duel/scoring.ts). Hésiter sur son
  * annonce est un choix comme un autre, il a maintenant un prix.
  *
- * The `confidence IS NULL` guard makes it write-once: a player can't revise
- * their claim after the fact.
+ * Trois gardes, et il en faut trois. `confidence IS NULL` interdit de réviser
+ * son annonce ; le tour ouvert et la question courante interdisent d'en poser
+ * une une fois le verdict connu. La première seule ne suffisait pas : une
+ * réponse que la grâce a engagée de force garde `confidence` nulle, si bien
+ * qu'un appel tardif — le projecteur ouvert, ou la partie finie — venait la
+ * noter en sachant déjà si elle était juste, et réécrivait `stakedAtMs` au
+ * passage, effaçant la saignée que le silence avait coûtée.
+ *
+ * Mêmes gardes que submitDuelAnswer, et pour la même raison : une action
+ * serveur est une adresse comme une autre, et l'interface qui n'offre le
+ * bouton qu'au bon moment ne ferme rien.
  */
 export async function setDuelConfidence(
   duelId: string,
@@ -558,7 +581,8 @@ export async function setDuelConfidence(
 ) {
   const db = getDuelDb();
   const session = await duelForParticipant(db, duelId, username);
-  if (!session) return;
+  if (!session || session.status !== "playing") return;
+  if (session.questionIds[session.currentIndex] !== questionId) return;
   // C'est ce geste qui date le tour — voir tempsDeReponse dans
   // lib/duel/scoring.ts. Le navigateur l'annonce, le serveur le borne.
   const stakedAtMs = session.questionStartedAt
@@ -781,7 +805,7 @@ function questionComplete(
  * à chaque tour de question. L'hôte suffit — c'est déjà lui qui donne le
  * rythme du projecteur.
  *
- * L'invité reste un filet, et c'est tout l'objet de la seconde condition : si
+ * L'invité reste un filet, et c'est tout l'objet de la dernière condition : si
  * l'hôte ferme son onglet au milieu d'une question, plus personne ne la
  * fermerait, et le duel resterait ouvert indéfiniment. Passé le temps imparti
  * et sa grâce, l'invité reprend donc la main. On perd au pire quelques
@@ -789,11 +813,21 @@ function questionComplete(
  * moitié des écritures dans le cas normal.
  */
 export function doitArbitrer(
-  session: { hostUsername: string; questionStartedAt: Date | null; timerSeconds: number },
+  session: {
+    hostUsername: string;
+    guestUsername: string | null;
+    questionStartedAt: Date | null;
+    timerSeconds: number;
+  },
   arbitre: string,
   maintenantMs: number,
 ): boolean {
   if (session.hostUsername === arbitre) return true;
+  // Personne d'autre que les deux joueurs. La route vérifie bien la
+  // participation, mais *après* avoir arbitré : un connecté étranger au duel
+  // faisait tourner la partie des autres avant de recevoir son 403. On
+  // autorise, puis on agit — pas l'inverse.
+  if (session.guestUsername !== arbitre) return false;
   if (!session.questionStartedAt) return false;
   const ecoule = maintenantMs - session.questionStartedAt.getTime();
   // `timerSeconds` et non la durée propre à la question : le filet n'a pas

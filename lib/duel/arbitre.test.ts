@@ -5,6 +5,7 @@ import { DUEL_STAKE_GRACE_SECONDS, doitArbitrer } from "@/lib/duel/queries";
 
 const partie = (depuisMs: number | null, timerSeconds = 15) => ({
   hostUsername: "pierre",
+  guestUsername: "tony",
   questionStartedAt: depuisMs === null ? null : new Date(1_000_000 - depuisMs),
   timerSeconds,
 });
@@ -30,6 +31,17 @@ describe("qui arbitre", () => {
 
   it("n'arbitre pas pour un invité sur une partie qui n'a pas commencé", () => {
     assert.equal(doitArbitrer(partie(null), "tony", 1_000_000), false);
+  });
+
+  it("personne d'autre, jamais", () => {
+    // La route vérifie bien qu'on est du duel — mais après avoir arbitré.
+    // Un connecté étranger à la partie faisait donc tourner celle des autres
+    // avant de recevoir son 403, et pour un match il créait même la manche
+    // suivante. La garde a sa place ici : c'est la fonction qui dit qui
+    // arbitre.
+    const bienApres = (15 + DUEL_STAKE_GRACE_SECONDS) * 1000 + 1;
+    assert.equal(doitArbitrer(partie(2_000), "mallory", 1_000_000), false);
+    assert.equal(doitArbitrer(partie(bienApres), "mallory", 1_000_000), false);
   });
 
   it("suit le chrono de la partie, pas une durée fixe", () => {

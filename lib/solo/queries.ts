@@ -190,6 +190,14 @@ function borne(annonceMs: number | undefined, serveurMs: number): number {
 /**
  * Engage la réponse. C'est ce geste qui ferme la question et déclenche la
  * correction — et c'est lui que le chrono date.
+ *
+ * Mêmes gardes que repondreSolo juste au-dessus, et pour la même raison : le
+ * solo n'a pas d'adversaire à léser, mais il a une courbe de calibration, et
+ * c'est même tout son objet. Sans la garde sur la question courante, une
+ * annonce pouvait être posée sur un tour déjà corrigé — donc en connaissant
+ * le verdict — et sans `confidence IS NULL`, révisée autant de fois qu'on
+ * voulait. Une calibration mesurée sur des annonces d'après coup ne mesure
+ * rien.
  */
 export async function engagerSolo(
   id: string,
@@ -201,6 +209,7 @@ export async function engagerSolo(
   const db = getDuelDb();
   const seance = await seancePour(id, username);
   if (!seance || seance.finishedAt) return;
+  if (seance.questionIds[seance.currentIndex] !== questionId) return;
   const stakedAtMs = seance.questionStartedAt
     ? borne(annonceMs, Date.now() - seance.questionStartedAt.getTime())
     : null;
@@ -208,7 +217,13 @@ export async function engagerSolo(
   await db
     .update(soloAnswer)
     .set({ confidence, stakedAtMs })
-    .where(and(eq(soloAnswer.soloSessionId, id), eq(soloAnswer.questionId, questionId)))
+    .where(
+      and(
+        eq(soloAnswer.soloSessionId, id),
+        eq(soloAnswer.questionId, questionId),
+        isNull(soloAnswer.confidence),
+      ),
+    )
     .run();
 }
 
