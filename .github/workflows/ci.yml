@@ -175,14 +175,16 @@ jobs:
             echo "::warning title=Déploiement non armé::Le secret VERCEL_TOKEN manque — rien n'a été déployé. Voir la section « Déploiement » du README."
             exit 0
           fi
-          # `pull` rapporte les variables d'environnement de production, dont
-          # la construction a besoin ; `build` les utilise ; `deploy
-          # --prebuilt` téléverse le résultat sans reconstruire.
-          # `--scope` explicite : un jeton qui couvre plusieurs équipes se
-          # place par défaut sur le compte personnel, et le projet vit sous
-          # celle-ci. Sans lui, la CLI répond « Could not retrieve Project
-          # Settings », ce qui se lit comme une erreur de liaison alors que
-          # c'est une question de portée.
-          npx --yes vercel@59 pull --yes --environment=production --scope=judikaelles-projects --token="$JETON"
-          npx --yes vercel@59 build --prod --token="$JETON"
-          npx --yes vercel@59 deploy --prebuilt --prod --scope=judikaelles-projects --token="$JETON"
+          # Un seul geste, et la construction se fait chez Vercel.
+          #
+          # La recette documentée — `pull`, `build`, `deploy --prebuilt` —
+          # construit sur le runner, ce qui est plus rapide, mais `pull` va
+          # lire les réglages du projet et demande un jeton qui porte sur
+          # l'équipe entière. Le nôtre ne porte que sur ce projet, ce qui est
+          # le bon niveau de droit pour une CI : elle n'a aucune raison de
+          # pouvoir toucher aux autres projets du compte.
+          #
+          # `deploy` sans `--prebuilt` téléverse les sources et laisse Vercel
+          # construire avec ses propres variables d'environnement. Plus rien
+          # à rapatrier, donc plus rien à autoriser.
+          npx --yes vercel@59 deploy --prod --yes --token="$JETON"
