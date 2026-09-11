@@ -82,6 +82,7 @@ export function PlayerColumn({
 
   return (
     <div
+      data-bloc="colonnes"
       className={`${side === "left" ? "duel-from-left" : "duel-from-right"} candy-card flex flex-col gap-2 px-5 py-3`}
       style={{ borderColor: tone, borderRadius: `${apparence.blocRayon}rem`, fontSize: `${apparence.colonnesTexte}rem` }}
     >

@@ -66,6 +66,7 @@ export function Stinger({
 
   const card = (
     <div
+      data-bloc="carton"
       className="candy-stinger relative grid place-items-center rounded-[2rem] border-4 border-foreground/15 px-10 py-8 shadow-[0_10px_0_var(--candy-shadow)]"
       style={{ ["--candy-tone" as string]: tone, background: `color-mix(in srgb, ${tone} 14%, var(--card))` }}
     >
