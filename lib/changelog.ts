@@ -136,6 +136,17 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.29.3",
+    date: "2026-09-11",
+    heure: "18:17",
+    pousseur: "Pierre",
+    title: "L'annonce précède le verdict",
+    entries: [
+      { kind: "correctif", text: "**Une certitude annoncée trop tard n'est plus comptée.** Passé le temps imparti et sa grâce, la question se referme et la réponse reste engagée telle quelle. L'annonce arrivée après coup était encore acceptée : c'était parier en connaissant déjà le résultat, et cela effaçait au passage tout ce que l'attente avait coûté." },
+      { kind: "correctif", text: "**En entraînement, la certitude ne se révise plus** et ne se pose plus sur une question déjà corrigée. C'est ce qui donne son sens à la courbe de calibration : elle compare ce qu'on croyait savoir à ce qu'on savait, et une annonce faite après la correction ne compare plus rien." },
+    ],
+  },
+  {
     version: "0.29.2",
     date: "2026-09-11",
     heure: "13:12",
