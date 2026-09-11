@@ -131,35 +131,53 @@ jobs:
 
   # Le déploiement, une fois que tout est vert.
   #
-  # Vercel déploie sur poussée, mais seulement pour le propriétaire du compte :
-  # une poussée de l'autre personne du dépôt est refusée — « Deployment was
-  # blocked » — et la production reste figée sans que rien ne le dise. C'est
-  # arrivé le 2026-09-10, et son travail n'est parti qu'à la poussée suivante,
-  # celle de quelqu'un d'autre.
+  # Vercel refuse de déployer un commit dont l'auteur n'est pas membre de
+  # l'équipe, et l'offre gratuite n'en admet aucun d'autre que le
+  # propriétaire. Une poussée de l'autre personne du dépôt rend « Deployment
+  # was blocked », et la production reste sur le commit précédent sans que rien
+  # ne le dise.
   #
-  # Un crochet de déploiement n'a pas d'auteur : il déclenche sous le compte
-  # qui l'a créé, quel que soit celui qui pousse. Et comme il est appelé d'ici,
-  # il attend que le lint, les tests et les parcours soient verts — ce que le
-  # déploiement automatique de Vercel ne fait pas.
+  # Un crochet de déploiement ne suffit pas : il crée bien un déploiement, mais
+  # Vercel regarde ensuite qui a écrit le commit en tête de branche et le
+  # bloque pareil — vérifié le 2026-09-11, « Vercel a répondu 201 » suivi deux
+  # secondes plus tard d'un « Deployment was blocked ».
   #
-  # Sans le secret, ce travail ne fait rien et le dit : mieux vaut un
-  # déploiement manquant et annoncé qu'une intégration rouge pour une raison
-  # de réglage.
+  # D'où cette voie-ci : la CI construit elle-même et téléverse le résultat
+  # avec un jeton. Il n'y a plus de commit à attribuer, donc plus d'auteur à
+  # refuser. Et le déploiement attend le lint, les tests et les parcours, ce
+  # que l'intégration Git ne faisait pas.
+  #
+  # Sans le jeton, ce travail ne fait rien et le dit : mieux vaut un
+  # déploiement manquant et annoncé qu'une intégration rouge pour un réglage.
   deployer:
     needs: [verifier, parcours]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    # Des identifiants, pas des secrets : ils ne désignent qu'un projet, et
+    # ne servent à rien sans le jeton. Les écrire ici épargne deux secrets à
+    # poser à la main.
+    env:
+      VERCEL_ORG_ID: team_Zdw0PtPRDgjA89Vi2HBLIC9D
+      VERCEL_PROJECT_ID: prj_u2dEZfJF1ANgCmB3DhXHF1oeVuvD
     steps:
-      - name: Déclencher le déploiement
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Construire et déployer
         env:
-          CROCHET: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+          JETON: ${{ secrets.VERCEL_TOKEN }}
         run: |
-          if [ -z "$CROCHET" ]; then
-            echo "::warning title=Déploiement non armé::Le secret VERCEL_DEPLOY_HOOK manque — rien n'a été déployé. Voir la section « Déploiement » du README."
+          if [ -z "$JETON" ]; then
+            echo "::warning title=Déploiement non armé::Le secret VERCEL_TOKEN manque — rien n'a été déployé. Voir la section « Déploiement » du README."
             exit 0
           fi
-          code=$(curl -sS -X POST -o reponse.json -w '%{http_code}' "$CROCHET")
-          echo "Vercel a répondu $code"
-          cat reponse.json
-          echo
-          test "$code" -lt 400
+          # `pull` rapporte les variables d'environnement de production, dont
+          # la construction a besoin ; `build` les utilise ; `deploy
+          # --prebuilt` téléverse le résultat sans reconstruire.
+          npx --yes vercel@59 pull --yes --environment=production --token="$JETON"
+          npx --yes vercel@59 build --prod --token="$JETON"
+          npx --yes vercel@59 deploy --prebuilt --prod --token="$JETON"
