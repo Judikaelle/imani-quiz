@@ -2,10 +2,12 @@
 
 import { redirect } from "next/navigation";
 import { getSessionUsername } from "@/lib/auth/session";
+import { listDuelMistakes } from "@/lib/duel/history";
 import type { Confidence } from "@/lib/quiz/confidence";
 import {
   abandonnerSolo,
   creerSeance,
+  creerSeanceSurQuestions,
   engagerSolo,
   lireSeance,
   repondreSolo,
@@ -28,6 +30,23 @@ async function joueur(): Promise<string> {
 export async function creerSeanceAction(options: { count: number; theme: string | null }) {
   const { id } = await creerSeance(await joueur(), options);
   redirect(`/solo/${id}`);
+}
+
+/**
+ * Ouvre une séance sur des erreurs, depuis l'écran qui les liste.
+ *
+ * Les identifiants viennent du navigateur, donc on ne les croit pas sur
+ * parole : seules les questions que cette personne a réellement ratées sont
+ * retenues. Sans ce filtre, l'adresse d'une question suffirait à se composer
+ * une séance sur mesure — bénin ici, mais c'est la porte qu'on laisse
+ * ouverte qui finit par servir.
+ */
+export async function rejouerErreursAction(questionIds: string[]) {
+  const username = await joueur();
+  const siennes = new Set((await listDuelMistakes(username)).map((m) => m.questionId));
+  const retenues = questionIds.filter((id) => siennes.has(id));
+  if (retenues.length === 0) throw new Error("Aucune erreur à rejouer.");
+  return creerSeanceSurQuestions(username, retenues);
 }
 
 export async function repondreSoloAction(id: string, questionId: string, choice: string, annonceMs?: number) {

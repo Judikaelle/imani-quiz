@@ -1,6 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
+import { rejouerErreursAction } from "@/app/solo/actions";
+import { CONFIDENCE_BY_VALUE, CONFIDENCE_RANK } from "@/lib/quiz/confidence";
 import { detacherSource } from "@/lib/quiz/explication";
 import type { DuelMistake } from "@/lib/duel/history";
 
@@ -19,13 +22,26 @@ const FILTRES = [
   { id: "toutes", label: "Toutes" },
   { id: "a-revoir", label: "À revoir" },
   { id: "repetees", label: "Répétées" },
+  { id: "assurees", label: "Annoncées haut" },
 ] as const;
 
 type Filtre = (typeof FILTRES)[number]["id"];
 
+/**
+ * Une erreur commise en s'avançant — « J'y crois » ou mieux.
+ *
+ * C'est la plus coûteuse des erreurs : on ne la remet pas en question, donc
+ * elle ne se corrige pas toute seule. Une erreur au hasard n'est qu'un trou
+ * qu'on sait avoir ; celle-ci est une croyance fausse.
+ */
+function assuree(m: DuelMistake): boolean {
+  return m.confidence !== null && CONFIDENCE_RANK[m.confidence] >= 3;
+}
+
 function garde(m: DuelMistake, filtre: Filtre): boolean {
   if (filtre === "a-revoir") return !m.recovered;
   if (filtre === "repetees") return m.times > 1;
+  if (filtre === "assurees") return assuree(m);
   return true;
 }
 
@@ -64,6 +80,19 @@ export function DuelMistakes({ mistakes }: { mistakes: DuelMistake[] }) {
   const visibles = mistakes.filter((m) => garde(m, filtre));
   const aRevoir = mistakes.filter((m) => !m.recovered).length;
   const repetees = mistakes.filter((m) => m.times > 1).length;
+  const assurees = mistakes.filter(assuree).length;
+  const compteDe = (id: Filtre) =>
+    id === "toutes" ? mistakes.length : id === "a-revoir" ? aRevoir : id === "repetees" ? repetees : assurees;
+
+  const router = useRouter();
+  const [enCours, demarrer] = useTransition();
+  // Ce que le filtre montre, c'est ce qu'on rejoue : la liste sous les yeux
+  // est la promesse du bouton.
+  const rejouer = () =>
+    demarrer(async () => {
+      const { id } = await rejouerErreursAction(visibles.map((m) => m.questionId));
+      router.push(`/solo/${id}`);
+    });
 
   if (mistakes.length === 0) {
     return (
@@ -78,7 +107,7 @@ export function DuelMistakes({ mistakes }: { mistakes: DuelMistake[] }) {
       <div className="mb-6 flex flex-wrap items-center gap-3">
         {FILTRES.map((f) => {
           const actif = f.id === filtre;
-          const compte = f.id === "toutes" ? mistakes.length : f.id === "a-revoir" ? aRevoir : repetees;
+          const compte = compteDe(f.id);
           return (
             <button
               key={f.id}
@@ -96,6 +125,20 @@ export function DuelMistakes({ mistakes }: { mistakes: DuelMistake[] }) {
             </button>
           );
         })}
+        {/* Se rappeler, plutôt que relire : c'est l'un qui ancre, et l'écran
+            ne savait jusqu'ici que montrer. La séance reprend ces questions
+            telles quelles, corrigées une à une. */}
+        {visibles.length > 0 && (
+          <button
+            type="button"
+            onClick={rejouer}
+            disabled={enCours}
+            className="candy-btn ml-auto px-5 py-2 text-sm text-white disabled:opacity-60"
+            style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
+          >
+            {enCours ? "On prépare…" : `🎯 Rejouer ${visibles.length > 1 ? "ces erreurs" : "cette erreur"}`}
+          </button>
+        )}
       </div>
 
       <ul className="flex flex-col gap-4">
@@ -106,6 +149,17 @@ export function DuelMistakes({ mistakes }: { mistakes: DuelMistake[] }) {
               {m.times > 1 && (
                 <span className="shrink-0 text-xs font-black" style={{ color: "var(--candy-lose)" }}>
                   ratée {m.times} fois
+                </span>
+              )}
+              {/* Avec quelle assurance : « au hasard » et « les yeux fermés »
+                  ne demandent pas le même travail. */}
+              {m.confidence && (
+                <span
+                  className="shrink-0 text-xs font-bold"
+                  style={{ color: assuree(m) ? "var(--candy-gold)" : "var(--muted-foreground)" }}
+                  title={assuree(m) ? "Annoncée haut : une croyance fausse, pas un trou" : undefined}
+                >
+                  {CONFIDENCE_BY_VALUE[m.confidence].emoji} {CONFIDENCE_BY_VALUE[m.confidence].label}
                 </span>
               )}
               {m.recovered && (

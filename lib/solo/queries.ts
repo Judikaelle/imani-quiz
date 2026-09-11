@@ -59,6 +59,44 @@ export interface EtatSolo {
   finie: boolean;
 }
 
+/** Le plus grand nombre de questions qu'une séance de rattrapage emporte d'un coup. */
+export const SOLO_RATTRAPAGE_MAX = 20;
+
+/**
+ * Une séance bâtie sur des questions imposées — celles qu'on a ratées.
+ *
+ * L'écran « Mes erreurs » se lisait sans se jouer. Or relire une réponse
+ * donne surtout l'impression de la connaître : c'est de se la rappeler qui
+ * l'ancre. Le jeu possédait déjà la machine à se rappeler, il lui manquait
+ * cette porte.
+ *
+ * Les identifiants viennent de l'appelant et ne sont pas retirés au hasard :
+ * on garde donc l'ordre reçu, et on borne pour qu'une longue liste d'erreurs
+ * ne fasse pas une séance interminable — le reste attendra la prochaine.
+ */
+export async function creerSeanceSurQuestions(
+  username: string,
+  questionIds: string[],
+  options: { timerSeconds?: number } = {},
+): Promise<{ id: string }> {
+  const retenues = questionIds.slice(0, SOLO_RATTRAPAGE_MAX);
+  if (retenues.length === 0) throw new Error("Aucune erreur à rejouer.");
+
+  const db = getDuelDb();
+  const seance = await db
+    .insert(soloSession)
+    .values({
+      username,
+      questionIds: retenues,
+      theme: null,
+      timerSeconds: options.timerSeconds ?? DUEL_TIMER_SECONDS,
+      questionStartedAt: new Date(Date.now() + DUEL_LECTURE_MS),
+    })
+    .returning()
+    .get();
+  return { id: seance.id };
+}
+
 export async function creerSeance(
   username: string,
   options: { count: number; theme: string | null; timerSeconds?: number },

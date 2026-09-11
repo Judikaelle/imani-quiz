@@ -79,6 +79,38 @@ export async function repondre(page: Page): Promise<void> {
 }
 
 /**
+ * Répond faux, en s'avançant — pour fabriquer une erreur à coup sûr.
+ *
+ * Le corpus des parcours répond « A » à toute question et propose A/B/C/D
+ * (voir scripts/semer-e2e.ts) : choisir « B » rate à tous les coups. Sans
+ * cette certitude, un parcours sur le journal des erreurs dépendrait du
+ * hasard du tirage, et échouerait un jour sans rien avoir à dire.
+ *
+ * La certitude annoncée est haute, parce que c'est ce que l'écran distingue :
+ * une erreur assénée n'est pas une erreur au hasard.
+ */
+export async function repondreFaux(page: Page): Promise<void> {
+  const compteur = page.getByText(/Question \d+\/\d+/);
+  const avant = await compteur.textContent().catch(() => null);
+
+  const fausse = page.getByTestId("proposition").filter({ hasText: /^B$/ });
+  await expect(fausse).toBeEnabled({ timeout: 30_000 });
+  await fausse.click();
+
+  const assuree = page.getByTestId("certitude").filter({ hasText: /J'y crois/ });
+  await expect(assuree).toBeEnabled({ timeout: 20_000 });
+  await assuree.click();
+
+  const porte = porteDuProjecteur(page);
+  await expect
+    .poll(
+      async () => (await porte.isVisible()) || (await compteur.textContent().catch(() => null)) !== avant,
+      { timeout: 45_000, message: "la question n'a pas tourné après la mise" },
+    )
+    .toBe(true);
+}
+
+/**
  * Répond sans attendre que la question tourne.
  *
  * Il faut ça pour jouer à deux : la question ne tourne que quand les deux

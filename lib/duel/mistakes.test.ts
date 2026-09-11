@@ -4,6 +4,7 @@ import { eq } from "drizzle-orm";
 import type { DrizzleDb } from "@/lib/db/client";
 import { duelSession } from "@/lib/db/schema";
 import { seedThemes, useTestDb } from "@/lib/test-support/db";
+import type { Confidence } from "@/lib/quiz/confidence";
 import { listDuelMistakes } from "./history";
 import { createDuel, joinDuel, refereeDuel, setDuelConfidence, setDuelReady, submitDuelAnswer } from "./queries";
 
@@ -33,7 +34,7 @@ after(() => cleanup());
  * Un duel joué jusqu'au bout, où `MOI` répond ce qu'on lui dit et `AUTRE`
  * répond juste. Rend les identifiants des questions, dans l'ordre joué.
  */
-async function duelJoue(reponses: string[]): Promise<string[]> {
+async function duelJoue(reponses: string[], mise: Confidence = "medium"): Promise<string[]> {
   const { id, code } = await createDuel(MOI, { count: reponses.length, theme: "cg-qcm" });
   await joinDuel(code, AUTRE);
   await setDuelReady(id, MOI);
@@ -41,7 +42,7 @@ async function duelJoue(reponses: string[]): Promise<string[]> {
   const [session] = await db.select({ questionIds: duelSession.questionIds }).from(duelSession).where(eq(duelSession.id, id)).all();
   for (const [i, questionId] of session.questionIds.entries()) {
     await submitDuelAnswer(id, MOI, questionId, reponses[i]);
-    await setDuelConfidence(id, MOI, questionId, "medium");
+    await setDuelConfidence(id, MOI, questionId, mise);
     await submitDuelAnswer(id, AUTRE, questionId, "A");
     await setDuelConfidence(id, AUTRE, questionId, "medium");
     // Depuis que l'arbitre est sorti de la lecture, c'est lui qui fait
@@ -66,6 +67,17 @@ describe("le journal des erreurs", () => {
     assert.equal(premiere.explanation, "Parce que c'est ainsi.");
     assert.equal(premiere.times, 1);
     assert.equal(premiere.recovered, false);
+  });
+
+  it("retient avec quelle certitude l'erreur a été commise", async () => {
+    // Une erreur annoncée haut est une croyance fausse, et c'est la plus
+    // coûteuse : on ne la remet pas en question, donc elle ne se corrige pas
+    // toute seule. Une erreur au hasard n'est qu'un trou. L'écran ne peut pas
+    // les traiter différemment s'il ne les distingue pas.
+    await duelJoue(["B"], "certain");
+
+    const erreurs = await listDuelMistakes(MOI);
+    assert.equal(erreurs[0].confidence, "certain");
   });
 
   it("ne montre pas les erreurs des autres", async () => {
