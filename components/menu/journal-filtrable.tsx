@@ -1,9 +1,19 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { type ChangeKind, groupByKind, KIND_LABEL, KIND_TONE, LIEUX, type Pousseur, type Release } from "@/lib/changelog";
+import { useEffect, useMemo, useState } from "react";
+import {
+  type ChangeKind,
+  groupByKind,
+  KIND_LABEL,
+  KIND_TONE,
+  LIEUX,
+  type Pousseur,
+  type Release,
+  VERSION,
+} from "@/lib/changelog";
 import { comptesDuJournal, filtrerJournal } from "@/lib/changelog-filtre";
 import { texteDuJournal } from "@/lib/changelog-texte";
+import { marquerJournalVu } from "@/lib/settings";
 
 const POUSSEURS: Pousseur[] = ["Tony", "Pierre"];
 const NATURES: ChangeKind[] = ["ajout", "changement", "correctif"];
@@ -101,6 +111,11 @@ export function JournalFiltrable({ journal }: { journal: Release[] }) {
   // on clique « Pierre », pas « Tony » pour l'éteindre.
   const [pousseurs, setPousseurs] = useState<ReadonlySet<Pousseur>>(() => new Set());
   const [natures, setNatures] = useState<ReadonlySet<ChangeKind>>(() => new Set());
+
+  // Ouvrir l'écran vaut lecture : la pastille du menu s'éteint. Dans un effet
+  // et non au rendu — c'est une écriture dans un système extérieur, pas un
+  // état de React.
+  useEffect(() => marquerJournalVu(VERSION), []);
 
   const comptes = useMemo(() => comptesDuJournal(journal), [journal]);
   const visible = useMemo(() => filtrerJournal(journal, { pousseurs, natures }), [journal, pousseurs, natures]);

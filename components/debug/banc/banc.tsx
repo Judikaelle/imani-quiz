@@ -261,6 +261,8 @@ export function Banc() {
           t={tBorne}
           onT={(ms) => { setT(ms); setLecture(false); }}
           cartons={reglage.cartons}
+          apparence={reglage.apparence}
+          onVise={setVise}
           onSaisirMacaron={saisir}
           cadreRef={scene}
           vise={vise}
@@ -320,7 +322,7 @@ export function Banc() {
           />
         </div>
 
-        {onglet === "temps" && <PanneauTemps reglage={reglage} onChange={poser} onVise={setVise} employes={employes} />}
+        {onglet === "temps" && <PanneauTemps reglage={reglage} onChange={poser} onVise={setVise} employes={employes} vise={vise} />}
         {onglet === "macarons" && (
           <PanneauMacarons
             reglage={reglage}

@@ -68,6 +68,31 @@ export interface ReglageTemps {
   };
 }
 
+/**
+ * Les tailles, en un seul endroit.
+ *
+ * Elles étaient des classes Tailwind semées dans les composants — `size-24`
+ * ici, `text-3xl` là. Pour savoir si un macaron gagnait à être plus gros il
+ * fallait éditer, relancer, refabriquer une partie. Ce sont pourtant les
+ * réglages qu'on juge le plus vite à l'œil, et qu'on veut donc pouvoir
+ * pousser en regardant.
+ *
+ * Des multiplicateurs et des pixels plutôt que des classes : une classe
+ * Tailwind ne se règle pas au curseur, et la liste des tailles possibles
+ * n'est pas celle qu'on veut ici — entre `size-20` et `size-24` il manque
+ * précisément ce qu'on cherche.
+ */
+export interface ReglageApparence {
+  /** Le diamètre d'un macaron, en pixels. */
+  macaronPx: number;
+  /** L'échelle du texte d'un macaron, autour de sa valeur d'origine. */
+  macaronTexte: number;
+  /** L'échelle de l'énoncé, la plus grosse chose à l'écran. */
+  enonceTexte: number;
+  /** L'échelle des colonnes des deux joueurs. */
+  colonnesTexte: number;
+}
+
 /** Ce qui tient au carton d'annonce et à la frappe de l'énoncé. */
 export interface ReglageCartons {
   /** Combien de temps un carton reste à l'écran avant de se retirer. */
@@ -161,6 +186,7 @@ export interface ReglageReveal {
   };
   temps: ReglageTemps;
   cartons: ReglageCartons;
+  apparence: ReglageApparence;
   macarons: MacaronDef[];
 }
 
@@ -192,6 +218,9 @@ export const REGLAGE_DEFAUT: ReglageReveal = {
     extremes: { premiereMise: 2400, secondeMise: 2400, reponses: 1800, verdict: 2200, points: 1800 },
   },
   cartons: { fenetreMs: 5000, frappeDebutMs: 600, frappeFenetreMs: 6000 },
+  // Les valeurs d'aujourd'hui : 96 px, c'est `size-24`, et les échelles à 1
+  // laissent chaque texte à la taille qu'il avait.
+  apparence: { macaronPx: 96, macaronTexte: 1, enonceTexte: 1, colonnesTexte: 1 },
   macarons: [
     {
       // Le seul qui existait avant le catalogue. Il vit tant que la série
@@ -221,6 +250,13 @@ export const REGLAGE_DEFAUT: ReglageReveal = {
 function ms(valeur: unknown, defaut: number): number {
   return typeof valeur === "number" && Number.isFinite(valeur) && valeur >= 0 && valeur <= 60_000
     ? Math.round(valeur)
+    : defaut;
+}
+
+/** Une échelle reste dans un intervalle où le texte demeure lisible. */
+function echelle(valeur: unknown, defaut: number): number {
+  return typeof valeur === "number" && Number.isFinite(valeur) && valeur >= 0.5 && valeur <= 2.5
+    ? Math.round(valeur * 100) / 100
     : defaut;
 }
 
@@ -294,6 +330,7 @@ export function fusionner(brut: unknown): ReglageReveal {
   const tp = (t.pariPerdu ?? {}) as Record<string, unknown>;
   const te = (t.extremes ?? {}) as Record<string, unknown>;
   const c = (p.cartons ?? {}) as Record<string, unknown>;
+  const a = (p.apparence ?? {}) as Record<string, unknown>;
   const meta = (p.meta ?? {}) as Record<string, unknown>;
 
   const macarons = Array.isArray(p.macarons)
@@ -332,6 +369,15 @@ export function fusionner(brut: unknown): ReglageReveal {
       fenetreMs: ms(c.fenetreMs, d.cartons.fenetreMs),
       frappeDebutMs: ms(c.frappeDebutMs, d.cartons.frappeDebutMs),
       frappeFenetreMs: ms(c.frappeFenetreMs, d.cartons.frappeFenetreMs),
+    },
+    apparence: {
+      macaronPx:
+        typeof a.macaronPx === "number" && Number.isFinite(a.macaronPx) && a.macaronPx >= 32 && a.macaronPx <= 200
+          ? Math.round(a.macaronPx)
+          : d.apparence.macaronPx,
+      macaronTexte: echelle(a.macaronTexte, d.apparence.macaronTexte),
+      enonceTexte: echelle(a.enonceTexte, d.apparence.enonceTexte),
+      colonnesTexte: echelle(a.colonnesTexte, d.apparence.colonnesTexte),
     },
     macarons: macarons.length > 0 ? macarons : d.macarons,
   };

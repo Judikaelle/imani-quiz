@@ -1367,3 +1367,30 @@ button:not(:disabled),
     animation: none;
   }
 }
+
+/* Le petit signe des nouveautés non lues.
+   Un clignement toutes les trois secondes plutôt qu'une pulsation continue :
+   le journal est une invitation, pas une alerte, et un point qui bat sans
+   arrêt dans un menu finit par se faire ignorer — ou éteindre. */
+@keyframes candy-bling {
+  0%,
+  86%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--candy-gold) 60%, transparent);
+  }
+  93% {
+    transform: scale(1.4);
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--candy-gold) 0%, transparent);
+  }
+}
+
+.candy-bling {
+  animation: candy-bling 3.2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .candy-bling {
+    animation: none;
+  }
+}

@@ -1,8 +1,8 @@
 "use client";
 
 import type { CleDeTemps } from "@/lib/duel/reveal-script";
-import type { ReglageCartons, ReglageReveal, ReglageTemps } from "@/lib/reveal/reglage";
-import type { Vise } from "@/lib/reveal/vise";
+import type { ReglageApparence, ReglageCartons, ReglageReveal, ReglageTemps } from "@/lib/reveal/reglage";
+import { marque, memeCible, type Vise } from "@/lib/reveal/vise";
 
 /**
  * Les durées, une par curseur.
@@ -55,6 +55,7 @@ function Curseur({
   onVise,
   cible,
   employe,
+  vise,
   max = 9000,
 }: {
   libelle: string;
@@ -66,6 +67,8 @@ function Curseur({
   cible: Vise;
   /** Le scénario affiché emploie-t-il ce temps ? Sinon, tourner le curseur ne montre rien. */
   employe: boolean;
+  /** Ce qu'on survole ailleurs : si c'est ce curseur, il s'allume à son tour. */
+  vise: Vise;
   max?: number;
 }) {
   // Le survol POUR LA SOURIS, le focus POUR LA MANETTE : son navigateur donne
@@ -87,7 +90,7 @@ function Curseur({
     // montrerait rien, et on chercherait la panne du mauvais côté. « Le pari
     // perdu » a son propre décompte ; celui du déroulé ordinaire ne le touche
     // pas.
-    <div className={`flex flex-col gap-0.5${employe ? "" : " opacity-40"}`} {...designe}>
+    <div className={`flex flex-col gap-0.5 rounded-lg${employe ? "" : " opacity-40"}${marque(memeCible(vise, cible))}`} {...designe}>
       <div className="grid grid-cols-[1fr_auto] items-baseline gap-2">
         <label className="text-xs font-bold" htmlFor={id}>
           {libelle}
@@ -112,6 +115,57 @@ function Curseur({
   );
 }
 
+/**
+ * Un curseur d'apparence — des pixels ou un multiplicateur, pas des
+ * millisecondes.
+ *
+ * Il ne désigne rien sur la scène : sa valeur s'y voit directement, puisque
+ * c'est la taille de ce qu'on regarde qui bouge. Un halo par-dessus
+ * n'ajouterait rien et masquerait le changement qu'on cherche à juger.
+ */
+function CurseurTaille({
+  libelle,
+  quoi,
+  valeur,
+  onChange,
+  min,
+  max,
+  pas,
+  unite,
+}: {
+  libelle: string;
+  quoi: string;
+  valeur: number;
+  onChange: (v: number) => void;
+  min: number;
+  max: number;
+  pas: number;
+  unite: string;
+}) {
+  const id = `a-${libelle.replace(/\s+/g, "-")}`;
+  return (
+    <div className="flex flex-col gap-0.5">
+      <div className="grid grid-cols-[1fr_auto] items-baseline gap-2">
+        <label className="text-xs font-bold" htmlFor={id}>
+          {libelle}
+        </label>
+        <output className="font-mono text-[0.7rem]" style={{ color: "var(--candy-gold)" }}>
+          {unite === "×" ? `×${valeur.toFixed(2)}` : `${valeur} ${unite}`}
+        </output>
+      </div>
+      <input id={id} type="range" min={min} max={max} step={pas} value={valeur} onChange={(e) => onChange(Number(e.target.value))} style={{ accentColor: "var(--candy-gold)" }} />
+      <p className="text-[0.65rem] leading-snug text-muted-foreground">{quoi}</p>
+    </div>
+  );
+}
+
+const TAILLES: [keyof ReglageApparence, string, string, number, number, number, string][] = [
+  ["macaronPx", "taille d'un macaron", "Son diamètre. 96 px est la valeur d'origine.", 40, 180, 2, "px"],
+  ["macaronTexte", "texte d'un macaron", "L'emoji et son mot, autour de leur taille d'origine.", 0.6, 2, 0.05, "×"],
+  ["enonceTexte", "texte de l'énoncé", "La plus grosse chose à l'écran pendant la lecture.", 0.7, 2.2, 0.05, "×"],
+  ["colonnesTexte", "texte des colonnes", "Les noms, les annonces et les réponses, des deux côtés.", 0.7, 1.8, 0.05, "×"],
+];
+
 function Groupe({ titre, children }: { titre: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-3">
@@ -126,12 +180,15 @@ export function PanneauTemps({
   onChange,
   onVise,
   employes,
+  vise,
 }: {
   reglage: ReglageReveal;
   onChange: (suite: ReglageReveal) => void;
   onVise: (v: Vise) => void;
   /** Les clés de temps que le scénario affiché emploie vraiment. */
   employes: ReadonlySet<string>;
+  /** Ce qu'on survole, d'un côté comme de l'autre. */
+  vise: Vise;
 }) {
   const poserTemps = (cle: keyof ReglageTemps, v: number) =>
     onChange({ ...reglage, temps: { ...reglage.temps, [cle]: v } });
@@ -142,19 +199,35 @@ export function PanneauTemps({
     <div className="flex flex-col gap-7">
       <Groupe titre="Le déroulé ordinaire">
         {ORDINAIRE.map(([cle, libelle, quoi]) => (
-          <Curseur key={cle} libelle={libelle} quoi={quoi} valeur={reglage.temps[cle] as number} onChange={(v) => poserTemps(cle, v)} onVise={onVise} cible={{ quoi: "temps", cle: cle as CleDeTemps }} employe={employes.has(cle)} />
+          <Curseur key={cle} libelle={libelle} quoi={quoi} valeur={reglage.temps[cle] as number} onChange={(v) => poserTemps(cle, v)} onVise={onVise} cible={{ quoi: "temps", cle: cle as CleDeTemps }} employe={employes.has(cle)} vise={vise} />
         ))}
       </Groupe>
 
       <Groupe titre="Les temps de circonstance">
         {CIRCONSTANCE.map(([cle, libelle, quoi]) => (
-          <Curseur key={cle} libelle={libelle} quoi={quoi} valeur={reglage.temps[cle] as number} onChange={(v) => poserTemps(cle, v)} onVise={onVise} cible={{ quoi: "temps", cle: cle as CleDeTemps }} employe={employes.has(cle)} />
+          <Curseur key={cle} libelle={libelle} quoi={quoi} valeur={reglage.temps[cle] as number} onChange={(v) => poserTemps(cle, v)} onVise={onVise} cible={{ quoi: "temps", cle: cle as CleDeTemps }} employe={employes.has(cle)} vise={vise} />
         ))}
       </Groupe>
 
       <Groupe titre="Les cartons et la frappe">
         {CARTONS.map(([cle, libelle, quoi]) => (
-          <Curseur key={cle} libelle={libelle} quoi={quoi} valeur={reglage.cartons[cle]} max={10_000} onChange={(v) => poserCarton(cle, v)} onVise={onVise} cible={{ quoi: "carton", cle }} employe />
+          <Curseur key={cle} libelle={libelle} quoi={quoi} valeur={reglage.cartons[cle]} max={10_000} onChange={(v) => poserCarton(cle, v)} onVise={onVise} cible={{ quoi: "carton", cle }} employe vise={vise} />
+        ))}
+      </Groupe>
+
+      <Groupe titre="Les tailles">
+        {TAILLES.map(([cle, libelle, quoi, min, max, pas, unite]) => (
+          <CurseurTaille
+            key={cle}
+            libelle={libelle}
+            quoi={quoi}
+            valeur={reglage.apparence[cle]}
+            min={min}
+            max={max}
+            pas={pas}
+            unite={unite}
+            onChange={(v) => onChange({ ...reglage, apparence: { ...reglage.apparence, [cle]: v } })}
+          />
         ))}
       </Groupe>
 
@@ -168,6 +241,7 @@ export function PanneauTemps({
             onVise={onVise}
             cible={{ quoi: "temps", cle: `pariPerdu.${cle}` }}
             employe={employes.has(`pariPerdu.${cle}`)}
+            vise={vise}
           />
         ))}
       </Groupe>
@@ -182,6 +256,7 @@ export function PanneauTemps({
             onVise={onVise}
             cible={{ quoi: "temps", cle: `extremes.${cle}` }}
             employe={employes.has(`extremes.${cle}`)}
+            vise={vise}
           />
         ))}
       </Groupe>

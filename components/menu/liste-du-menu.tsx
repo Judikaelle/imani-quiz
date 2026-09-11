@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { NAV_FORWARD } from "@/lib/nav/transition";
 
@@ -16,6 +17,8 @@ export interface EntreeMenu {
   background: string;
   border: string;
   teinte?: boolean;
+  /** Un signe posé après le libellé — la pastille des nouveautés, par exemple. */
+  marque?: ReactNode;
 }
 
 /**
@@ -44,7 +47,10 @@ export function ListeDuMenu({ entrees, etiquette }: { entrees: EntreeMenu[]; eti
           }}
         >
           <span className="text-2xl leading-none">{entree.icon}</span>
-          <span className="font-black">{entree.label}</span>
+          <span className="font-black">
+            {entree.label}
+            {entree.marque}
+          </span>
           <span className="ml-auto text-[0.7rem] font-bold opacity-70">{entree.aside}</span>
         </Link>
       ))}

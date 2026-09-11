@@ -7,8 +7,8 @@ import { activeGroup, type RevealShown, shownAt, stepAt } from "@/lib/duel/revea
 import { CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
 import type { MacaronRendu } from "@/lib/reveal/macarons";
 import type { QuestionDuBanc } from "@/lib/reveal/partie-fabriquee";
-import type { ReglageCartons } from "@/lib/reveal/reglage";
-import { blocVise, marque, tempsVise, type Vise } from "@/lib/reveal/vise";
+import type { ReglageApparence, ReglageCartons } from "@/lib/reveal/reglage";
+import { type BlocDeScene, blocVise, marque, reglagePourBloc, tempsVise, type Vise } from "@/lib/reveal/vise";
 
 /** Un énoncé assez long pour que la frappe ait le temps de se voir travailler. */
 export const ENONCE_DU_BANC = "Quelle est la capitale de l'Australie, et pourquoi ce n'est pas celle qu'on croit ?";
@@ -47,6 +47,8 @@ export function Apercu({
   t,
   onT,
   cartons,
+  apparence,
+  onVise,
   onSaisirMacaron,
   cadreRef,
   vise,
@@ -58,6 +60,8 @@ export function Apercu({
   t: number;
   onT: (ms: number) => void;
   cartons: ReglageCartons;
+  apparence: ReglageApparence;
+  onVise: (v: Vise) => void;
   onSaisirMacaron: (m: MacaronRendu, e: ReactPointerEvent) => void;
   /**
    * Le cadre lui-même, et non son enveloppe : les macarons sont placés en
@@ -74,6 +78,13 @@ export function Apercu({
   const groupe = activeGroup(shown);
   const total = q.script.totalMs;
   const bloc = blocVise(vise);
+  // L'autre sens : survoler un élément désigne le réglage qui le pilote — et
+  // celui du scénario affiché, pas un temps générique qui n'y changerait rien.
+  const cles = q.script.steps.map((e) => e.cle);
+  const designe = (b: BlocDeScene) => ({
+    onMouseEnter: () => onVise(reglagePourBloc(b, cles)),
+    onMouseLeave: () => onVise(null),
+  });
 
   // Le premier temps de la question n'est pas toujours le premier du
   // scénario : « Dernière question ! » lui vole la place, en silence.
@@ -89,7 +100,11 @@ export function Apercu({
     const ms = mien ? q.facts.msA : q.facts.msB;
     const teinte = !shown.answer ? "var(--border)" : juste ? "var(--candy-win)" : "var(--candy-lose)";
     return (
-      <div className={`flex min-w-0 flex-col gap-2 rounded-xl border-[3px] border-border bg-card p-3${marque(bloc === "colonnes")}`}>
+      <div
+        className={`flex min-w-0 flex-col gap-2 rounded-xl border-[3px] border-border bg-card p-3${marque(bloc === "colonnes")}`}
+        style={{ fontSize: `${apparence.colonnesTexte}rem` }}
+        {...designe("colonnes")}
+      >
         <p className="flex items-baseline justify-between gap-2 text-sm font-black">
           <span className="truncate">{mien ? nomMien : nomSien}</span>
           <span className="font-mono text-[0.65rem] font-normal text-muted-foreground">
@@ -116,13 +131,18 @@ export function Apercu({
         {q.script.label !== "" && (
           <p
             className={`absolute left-1/2 top-3 -translate-x-1/2 rounded-full border-2 px-3 py-0.5 text-[0.7rem] font-black${marque(bloc === "carton")}`}
+            {...designe("carton")}
             style={{ borderColor: "var(--candy-gold)", color: "var(--candy-gold)" }}
           >
             {q.script.label}
           </p>
         )}
 
-        <p className={`absolute inset-x-8 top-12 rounded-xl border-[3px] border-border bg-card px-4 py-3 text-base font-black leading-snug${marque(bloc === "enonce")}`}>
+        <p
+          className={`absolute inset-x-8 top-12 rounded-xl border-[3px] border-border bg-card px-4 py-3 font-black leading-snug${marque(bloc === "enonce")}`}
+          style={{ fontSize: `${apparence.enonceTexte}rem` }}
+          {...designe("enonce")}
+        >
           {enonce}
           {enTrainDEcrire && <span className="duel-caret ml-0.5 inline-block h-[1em] w-[3px] align-[-2px]" style={{ background: "var(--candy-gold)" }} />}
         </p>
@@ -134,6 +154,7 @@ export function Apercu({
 
         <div
           className={`absolute inset-x-8 bottom-4 flex items-center justify-center gap-5 rounded-xl border-[3px] border-border bg-card px-4 py-2 font-black ${shown.points ? "" : "opacity-30"}${marque(bloc === "tableau")}`}
+          {...designe("tableau")}
         >
           <span>
             {nomMien} <span className="font-mono">{shown.points ? q.apresMien : q.avantMien}</span>
@@ -149,6 +170,7 @@ export function Apercu({
           dans="cadre"
           onSaisir={onSaisirMacaron}
           vise={vise?.quoi === "macaron" ? vise.id : undefined}
+          apparence={apparence}
         />
       </div>
 

@@ -2,6 +2,7 @@ import { ViewTransition } from "react";
 import { type EntreeMenu, ListeDuMenu } from "@/components/menu/liste-du-menu";
 import { getSessionUsername } from "@/lib/auth/session";
 import { playerName } from "@/lib/duel/display";
+import { PastilleNouveautes } from "@/components/menu/pastille-nouveautes";
 import { VERSION } from "@/lib/changelog";
 import { peutDebugger } from "@/lib/debug/acces";
 import { navTransition } from "@/lib/nav/transition";
@@ -30,7 +31,7 @@ const ENTRIES: EntreeMenu[] = [
   { href: "/options", icon: "⚙️", label: "Options", aside: "plein écran · son · manette", background: "var(--card)", border: "var(--border)" },
   { href: "/duel/stats", icon: "📊", label: "Statistiques", aside: "duels joués", background: "var(--card)", border: "var(--border)" },
   { href: "/duel/erreurs", icon: "💡", label: "Mes erreurs", aside: "revoir et retenir", background: "var(--card)", border: "var(--border)" },
-  { href: "/nouveautes", icon: "✨", label: "Nouveautés", aside: `v${VERSION}`, background: "var(--card)", border: "var(--border)" },
+  { href: "/nouveautes", icon: "✨", label: "Nouveautés", aside: `v${VERSION}`, background: "var(--card)", border: "var(--border)", marque: <PastilleNouveautes /> },
 ];
 
 /** Réservée aux comptes nommés — voir lib/debug/acces.ts, qui porte la garde. */
