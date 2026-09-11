@@ -4,6 +4,7 @@ import { duelAnswer, duelMatch, duelSession } from "@/lib/db/schema";
 import { DEMO_USERNAME_PREFIX, isDemoUsername } from "@/lib/auth/demo";
 import { BOT_AVATAR } from "@/lib/duel/avatars";
 import { DUEL_BOT_USERNAME } from "@/lib/duel/bot";
+import { codeUnique } from "@/lib/duel/code";
 import { playerName } from "@/lib/duel/display";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
 import { ALL_THEMES, deciderIssueDuMatch, type MatchThemeMode, RANDOM_THEME, roundsToWin } from "@/lib/duel/match-format";
@@ -21,22 +22,12 @@ import { shuffled } from "@/lib/quiz/queries";
 // a "partie rapide" uses — this file only decides when to create the next
 // round and when the match itself is over.
 
-const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no 0/O/1/I/L — read aloud without ambiguity
-
-function randomCode(length = 5): string {
-  let code = "";
-  for (let i = 0; i < length; i++) code += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)];
-  return code;
-}
-
-/** Same scheme as queries.ts's uniqueCode, scoped to duel_match's own code column instead of duel_session's. */
+/** Même fabrique que le code d'un duel (lib/duel/code.ts), sur la colonne de duel_match. */
 async function uniqueMatchCode(db: DrizzleDb): Promise<string> {
-  for (let attempt = 0; attempt < 10; attempt++) {
-    const code = randomCode();
-    const existing = await db.select({ id: duelMatch.id }).from(duelMatch).where(eq(duelMatch.code, code)).get();
-    if (!existing) return code;
-  }
-  throw new Error("Impossible de générer un code de match unique");
+  return codeUnique(
+    async (code) => !!(await db.select({ id: duelMatch.id }).from(duelMatch).where(eq(duelMatch.code, code)).get()),
+    "match",
+  );
 }
 
 type MatchRow = typeof duelMatch.$inferSelect;

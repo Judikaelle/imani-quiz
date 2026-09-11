@@ -5,6 +5,7 @@ import { DEMO_USERNAME_PREFIX, isDemoUsername } from "@/lib/auth/demo";
 import { BOT_AVATAR, isAvatarId } from "@/lib/duel/avatars";
 import { getDuelDb } from "@/lib/duel/db";
 import { DUEL_BOT_USERNAME, playBotTurn } from "@/lib/duel/bot";
+import { codeUnique } from "@/lib/duel/code";
 import { DUEL_LECTURE_MS } from "@/lib/duel/lecture";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
 import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
@@ -43,22 +44,13 @@ export const DUEL_STAKE_GRACE_SECONDS = 45;
  */
 export const DUEL_COUNTDOWN_SECONDS = 3;
 
-const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no 0/O/1/I/L — read aloud without ambiguity
-
-function randomCode(length = 5): string {
-  let code = "";
-  for (let i = 0; i < length; i++) code += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)];
-  return code;
-}
-
 /** Exported for lib/duel/match.ts, which creates duel_session rows (match rounds) the same way createDuel does. */
 export async function uniqueCode(db: DrizzleDb): Promise<string> {
-  for (let attempt = 0; attempt < 10; attempt++) {
-    const code = randomCode();
-    const existing = await db.select({ id: duelSession.id }).from(duelSession).where(eq(duelSession.code, code)).get();
-    if (!existing) return code;
-  }
-  throw new Error("Impossible de générer un code de duel unique");
+  return codeUnique(
+    async (code) =>
+      !!(await db.select({ id: duelSession.id }).from(duelSession).where(eq(duelSession.code, code)).get()),
+    "duel",
+  );
 }
 
 export interface CreateDuelOptions {
