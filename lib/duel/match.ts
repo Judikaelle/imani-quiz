@@ -392,6 +392,11 @@ async function scoreMatchRounds(
   return { rounds, hostWins, guestWins, playedRounds };
 }
 
+/** Qui a le droit de faire avancer ce match. Absent : l'appelant ne se nomme pas, donc on ne lui refuse rien. */
+function estDuMatch(match: MatchRow, arbitre: string | undefined): boolean {
+  return arbitre === undefined || match.hostUsername === arbitre || match.guestUsername === arbitre;
+}
+
 export interface DuelMatchState {
   id: string;
   code: string;
@@ -418,8 +423,15 @@ export interface DuelMatchState {
  * it both reports state AND referees round advancement: once the current
  * round is finished and neither side has clinched the match yet, it creates
  * the next round (with its own theme) before responding.
+ *
+ * `arbitre` dit qui sonde, et suit la convention de refereeDuel : absent, on
+ * arbitre sans se poser de question — c'est la porte d'un ordonnanceur ou
+ * d'un test ; présent, il faut être du match pour faire avancer quoi que ce
+ * soit. La route vérifiait bien la participation, mais après avoir appelé :
+ * un connecté étranger au match lui créait la manche suivante avant de
+ * recevoir son 403.
  */
-export async function getDuelMatchState(matchId: string): Promise<DuelMatchState | null> {
+export async function getDuelMatchState(matchId: string, arbitre?: string): Promise<DuelMatchState | null> {
   const db = getDuelDb();
   const match = await db.select().from(duelMatch).where(eq(duelMatch.id, matchId)).get();
   if (!match) return null;
@@ -440,7 +452,7 @@ export async function getDuelMatchState(matchId: string): Promise<DuelMatchState
     if (issue) {
       matchWinner = issue;
       status = "finished";
-    } else if (match.guestUsername) {
+    } else if (match.guestUsername && estDuMatch(match, arbitre)) {
       const nextRound = playedRounds + 1;
       const nextInfo = rounds[nextRound - 1];
       if (nextInfo && !nextInfo.sessionId) {

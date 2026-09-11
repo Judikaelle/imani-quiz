@@ -402,6 +402,50 @@ describe("le chrono court jusqu'à la certitude", () => {
       "la question aurait dû tourner",
     );
   });
+
+  it("refuse une certitude annoncée une fois le tour clos", async () => {
+    // L'annonce vaut parce qu'elle précède le verdict. Une réponse que la
+    // grâce a engagée de force reste `confidence` nulle : sans garde sur le
+    // tour, un appel tardif venait la noter en connaissant déjà le résultat —
+    // et réécrivait au passage `stakedAtMs`, effaçant toute la saignée.
+    const { id, questionId } = await playingDuel({ timerSeconds: 15 });
+    await submitDuelAnswer(id, HOST, questionId, "A");
+    await submitDuelAnswer(id, GUEST, questionId, "A");
+    await backdate(id, 15_000 + DUEL_STAKE_GRACE_SECONDS * 1000 + 2_000);
+    await getDuelState(id, HOST); // l'arbitre ferme la question et engage de force
+
+    await setDuelConfidence(id, HOST, questionId, "certain", 0);
+
+    const apres = (await answerOf(id, HOST))!;
+    assert.equal(apres.confidence, null, "un tour clos ne se note plus");
+    assert.equal(apres.stakedAtMs, 15_000 + DUEL_STAKE_GRACE_SECONDS * 1000, "la saignée reste due");
+  });
+
+  it("refuse une certitude posée sur une question déjà passée", async () => {
+    const { id, session } = await playingDuel({ timerSeconds: 30 });
+    const premiere = session.questionIds[0];
+    for (const joueur of [HOST, GUEST]) {
+      await submitDuelAnswer(id, joueur, premiere, "A");
+      await setDuelConfidence(id, joueur, premiere, "high");
+    }
+    await getDuelState(id, HOST); // la question tourne
+
+    // La réponse de la première question est verrouillée, mais une réponse
+    // sans certitude sur une question passée ne doit pas non plus s'ouvrir.
+    const deuxieme = session.questionIds[1];
+    await submitDuelAnswer(id, HOST, deuxieme, "A");
+    await db.update(duelSession).set({ currentIndex: 2 }).where(eq(duelSession.id, id)).run();
+    await setDuelConfidence(id, HOST, deuxieme, "certain");
+
+    const ligne = await db
+      .select()
+      .from(duelAnswer)
+      .where(
+        and(eq(duelAnswer.duelSessionId, id), eq(duelAnswer.username, HOST), eq(duelAnswer.questionId, deuxieme)),
+      )
+      .get();
+    assert.equal(ligne?.confidence, null, "seule la question à l'écran se note");
+  });
 });
 
 describe("le projecteur suit le rythme de l'hôte, et coupe court à deux", () => {
@@ -464,6 +508,24 @@ describe("le projecteur suit le rythme de l'hôte, et coupe court à deux", () =
     const total = (await relire(id)).questionIds.length;
     for (let i = 0; i < total + 3; i++) await voteDuelReveal(id, HOST, "suite");
     assert.equal((await relire(id)).revealIndex, total);
+  });
+
+  it("ne place jamais le départ du projecteur dans le futur", async () => {
+    // `revealStartedAt` est partagé : c'est de lui que les deux écrans
+    // dérivent tous leurs temps. Un saut négatif le poussait en avant, et
+    // figeait le projecteur chez l'autre autant de temps qu'on voulait.
+    const id = await projecteurLance();
+    const avant = Date.now();
+    await skipDuelRevealBeats(id, GUEST, -600_000);
+    const depart = (await relire(id)).revealStartedAt!.getTime();
+    assert.ok(depart <= avant + 1000, `départ posté ${depart - avant} ms dans le futur`);
+  });
+
+  it("ne saute les temps que sur un projecteur, pas sur une partie en cours", async () => {
+    const { id } = await playingDuel();
+    const avant = (await relire(id)).revealStartedAt;
+    await skipDuelRevealBeats(id, HOST, 30_000);
+    assert.equal((await relire(id)).revealStartedAt, avant, "rien à sauter tant qu'on joue");
   });
 });
 

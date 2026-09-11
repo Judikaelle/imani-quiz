@@ -8,7 +8,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   if (!username) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
   const { id } = await params;
-  const state = await getDuelMatchState(id);
+  const state = await getDuelMatchState(id, username);
   if (!state) return NextResponse.json({ error: "not_found" }, { status: 404 });
   if (state.hostUsername !== username && state.guestUsername !== username) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
