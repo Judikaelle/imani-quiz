@@ -72,12 +72,19 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
   await seConnecter(page, "Pierre", "pierre");
   await page.locator('a[href="/debug"]').click();
   await expect(page.getByRole("heading", { level: 1, name: "Debug" })).toBeVisible();
-  // L'onglet d'accueil : les chiffres du corpus et des parties.
+  // L'onglet d'accueil, c'est le banc d'essai : c'est là qu'on passe ses
+  // soirées, et le corpus ne paie ses requêtes que si on l'ouvre.
+  await expect(page.getByRole("button", { name: "Macarons" })).toBeVisible();
+
+  const sections = page.getByRole("navigation", { name: "Sections du debug" });
+
+  // Les onglets vivent dans l'adresse : une vue se partage d'un lien.
+  await sections.getByRole("link", { name: "Corpus" }).click();
+  await expect(page).toHaveURL(/onglet=corpus/);
   await expect(page.getByRole("heading", { name: "Corpus" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Parties" })).toBeVisible();
 
-  // Les onglets vivent dans l'adresse : une vue se partage d'un lien.
-  await page.getByRole("navigation", { name: "Sections du debug" }).getByRole("link", { name: "Questions" }).click();
+  await sections.getByRole("link", { name: "Questions" }).click();
   await expect(page).toHaveURL(/onglet=questions/);
   await expect(page.getByPlaceholder(/Chercher dans l'énoncé/)).toBeVisible();
   await page.getByRole("link", { name: "Vérifiées sans astuce" }).click();
@@ -85,7 +92,7 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
 
   // Le contrôle élément par élément vit dans l'onglet Animations : on y
   // regarde une pièce isolée, là où « Projecteur » ouvre une vraie partie.
-  await page.getByRole("navigation", { name: "Sections du debug" }).getByRole("link", { name: "Animations" }).click();
+  await sections.getByRole("link", { name: "Animations" }).click();
   await expect(page.getByRole("button", { name: "la-chatte" })).toBeVisible();
   await page.getByRole("button", { name: "double-faute" }).click();
   await expect(page.getByText(/carton « /)).toBeVisible();
