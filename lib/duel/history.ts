@@ -210,6 +210,18 @@ export interface DuelMistake {
   mnemonic: string | null;
   /** Ce qui a été répondu la dernière fois qu'on s'est trompé. */
   choice: string | null;
+  /**
+   * La certitude annoncée lors de cette erreur-là.
+   *
+   * Une erreur commise « certain » et une erreur commise « au hasard » ne
+   * demandent pas le même travail : la première est une croyance fausse, et
+   * c'est la plus coûteuse — on ne la remet pas en question, donc on ne la
+   * corrige pas toute seule. La seconde n'est qu'un trou.
+   *
+   * Nulle quand la question s'est refermée sans qu'on ait misé : le chrono
+   * peut trancher avant l'annonce.
+   */
+  confidence: Confidence | null;
   /** Pourquoi cette proposition-là était fausse, quand la fiche le dit. */
   choiceNote: string | null;
   /** Nombre de fois où cette question a été ratée. */
@@ -241,6 +253,7 @@ export async function listDuelMistakes(username: string): Promise<DuelMistake[]>
       questionId: duelAnswer.questionId,
       correct: duelAnswer.correct,
       choice: duelAnswer.choice,
+      confidence: duelAnswer.confidence,
       createdAt: duelAnswer.createdAt,
     })
     .from(duelAnswer)
@@ -257,6 +270,7 @@ export async function listDuelMistakes(username: string): Promise<DuelMistake[]>
       questionId: soloAnswer.questionId,
       correct: soloAnswer.correct,
       choice: soloAnswer.choice,
+      confidence: soloAnswer.confidence,
       createdAt: soloAnswer.createdAt,
     })
     .from(soloAnswer)
@@ -276,6 +290,7 @@ export async function listDuelMistakes(username: string): Promise<DuelMistake[]>
     times: number;
     lastMissedAt: Date;
     choice: string | null;
+    confidence: Confidence | null;
     /** L'issue de la rencontre la plus récente — la première ligne vue, l'ordre étant décroissant. */
     recovered: boolean;
     /** La dernière erreur a-t-elle déjà été relevée ? */
@@ -285,7 +300,14 @@ export async function listDuelMistakes(username: string): Promise<DuelMistake[]>
   for (const row of rows) {
     let suivi = parQuestion.get(row.questionId);
     if (!suivi) {
-      suivi = { times: 0, lastMissedAt: row.createdAt, choice: null, recovered: row.correct, erreurVue: false };
+      suivi = {
+        times: 0,
+        lastMissedAt: row.createdAt,
+        choice: null,
+        confidence: null,
+        recovered: row.correct,
+        erreurVue: false,
+      };
       parQuestion.set(row.questionId, suivi);
     }
     if (row.correct) continue;
@@ -293,6 +315,7 @@ export async function listDuelMistakes(username: string): Promise<DuelMistake[]>
     if (!suivi.erreurVue) {
       suivi.lastMissedAt = row.createdAt;
       suivi.choice = row.choice;
+      suivi.confidence = (row.confidence as Confidence | null) ?? null;
       suivi.erreurVue = true;
     }
   }
@@ -315,6 +338,7 @@ export async function listDuelMistakes(username: string): Promise<DuelMistake[]>
           explanation: q.explanation,
           mnemonic: q.mnemonic,
           choice: suivi.choice,
+          confidence: suivi.confidence,
           choiceNote: suivi.choice ? (q.choiceNotes?.[suivi.choice] ?? null) : null,
           times: suivi.times,
           lastMissedAt: suivi.lastMissedAt,
