@@ -38,3 +38,35 @@ test("une erreur se décrit, puis se rejoue", async ({ page }) => {
   await page.waitForURL(/\/solo\/[0-9a-f-]+$/, { timeout: 60_000 });
   await expect(page.locator('[data-testid="proposition"]:enabled').first()).toBeVisible({ timeout: 40_000 });
 });
+
+/**
+ * Se tromper sur la question la plus longue du corpus.
+ *
+ * Le parcours ci-dessus vise la proposition « B » pour rater à coup sûr. La
+ * question longue, elle, propose des phrases entières : elle n'avait pas de
+ * « B », et le parcours échouait le jour où le tirage la sortait — ce qui est
+ * arrivé en intégration continue, sous Firefox, sans rien avoir à dire sur le
+ * jeu.
+ *
+ * On ne laisse donc plus le hasard décider : cette question-ci s'ouvre par le
+ * mode debug, et le geste doit marcher sur elle comme sur les autres.
+ */
+test("on se trompe aussi sur la question la plus longue", async ({ page }) => {
+  test.setTimeout(120_000);
+  await seConnecter(page, "Pierre", "pierre");
+  await page.goto("/debug?onglet=questions");
+  await page.getByPlaceholder(/Chercher dans l'énoncé/).fill("homéotherme");
+  await page.getByPlaceholder(/Chercher dans l'énoncé/).press("Enter");
+  await page.waitForURL(/q=hom/, { timeout: 20_000 });
+
+  const fiche = page.locator("details").first();
+  await fiche.click();
+  await fiche.getByRole("button", { name: "Jouer cette question" }).click();
+  await page.waitForURL(/\/duel\/[0-9a-f-]+/, { timeout: 60_000 });
+  await page.getByRole("button", { name: "Je suis en place" }).click();
+
+  await repondreFaux(page);
+
+  await page.goto("/duel/erreurs");
+  await expect(page.getByText("homéotherme").first()).toBeVisible({ timeout: 20_000 });
+});

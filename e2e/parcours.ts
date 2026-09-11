@@ -81,10 +81,12 @@ export async function repondre(page: Page): Promise<void> {
 /**
  * Répond faux, en s'avançant — pour fabriquer une erreur à coup sûr.
  *
- * Le corpus des parcours répond « A » à toute question et propose A/B/C/D
- * (voir scripts/semer-e2e.ts) : choisir « B » rate à tous les coups. Sans
- * cette certitude, un parcours sur le journal des erreurs dépendrait du
- * hasard du tirage, et échouerait un jour sans rien avoir à dire.
+ * Le corpus des parcours répond « A » à toute question et préfixe ses
+ * propositions par leur lettre (voir scripts/semer-e2e.ts) : celle qui
+ * commence par « B » rate à tous les coups, y compris sur la question longue,
+ * dont les propositions sont des phrases entières. Sans cette certitude, le
+ * parcours dépendrait du tirage — et c'est arrivé : il a échoué en
+ * intégration continue le jour où la question longue est sortie.
  *
  * La certitude annoncée est haute, parce que c'est ce que l'écran distingue :
  * une erreur assénée n'est pas une erreur au hasard.
@@ -93,7 +95,7 @@ export async function repondreFaux(page: Page): Promise<void> {
   const compteur = page.getByText(/Question \d+\/\d+/);
   const avant = await compteur.textContent().catch(() => null);
 
-  const fausse = page.getByTestId("proposition").filter({ hasText: /^B$/ });
+  const fausse = page.getByTestId("proposition").filter({ hasText: /^B[)\s]/ }).or(page.getByTestId("proposition").filter({ hasText: /^B$/ })).first();
   await expect(fausse).toBeEnabled({ timeout: 30_000 });
   await fausse.click();
 
