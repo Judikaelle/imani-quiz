@@ -136,6 +136,17 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.28.4",
+    date: "2026-09-11",
+    heure: "02:41",
+    pousseur: "Tony",
+    title: "Le journal se trie",
+    entries: [
+      { kind: "ajout", text: "**Les Nouveautés se trient**, par qui a livré et par nature du changement. Vingt livraisons et cent cinquante entrées : « qu'est-ce qui a été corrigé cette semaine » demandait de tout relire." },
+      { kind: "ajout", text: "**Chaque pastille annonce son rendement** — le nombre d'entrées qu'elle laissera passer. On voit avant de cliquer, au lieu d'en essayer quatre pour tomber sur celle qui donne quelque chose." },
+    ],
+  },
+  {
     version: "0.28.3",
     date: "2026-09-11",
     heure: "02:28",
