@@ -274,6 +274,139 @@ lues au premier accès puis mémorisées pour la durée de vie de l'instance, do
 
 ### Qui peut déclencher un déploiement
 
+Vercel refuse de déployer un commit **dont l'auteur n'est pas membre de
+l'équipe**, et l'offre gratuite n'admet aucun membre en dehors du
+propriétaire. Une poussée de l'autre personne rend « Deployment was blocked »,
+et la production reste sur le commit précédent — sans que git ni le jeu ne
+signalent quoi que ce soit.
+
+Un crochet de déploiement ne suffit pas : il crée bien un déploiement, mais
+Vercel regarde ensuite l'auteur du commit en tête de branche et le bloque
+pareil. Vérifié le 2026-09-11 : « Vercel a répondu 201 », puis deux secondes
+plus tard « Deployment was blocked ».
+
+La CI construit donc elle-même et téléverse le résultat avec un jeton (travail
+`deployer` dans [`ci.yml`](.github/workflows/ci.yml)). Il n'y a alors plus de
+commit à attribuer, donc plus d'auteur à refuser — et le déploiement attend le
+lint, les tests et les parcours, ce que l'intégration Git ne faisait pas.
+
+Un seul geste, par le propriétaire du compte : créer un jeton dans Vercel
+(Account Settings → Tokens) et le coller dans un secret GitHub nommé
+**`VERCEL_TOKEN`** (Settings → Secrets and variables → Actions). Les
+identifiants du projet, eux, sont écrits en clair dans le workflow : ils ne
+désignent qu'un projet et ne servent à rien sans le jeton.
+
+Sans ce secret le travail ne fait rien et l'annonce dans le journal de la CI —
+mieux vaut un déploiement manquant et visible qu'une intégration rouge pour un
+réglage.
+
+Le déploiement automatique de Vercel est **coupé sur `main`**, par
+[`vercel.json`](vercel.json) : sans cela chaque poussée déploierait deux fois,
+dont une immédiatement, sans attendre les tests. C'est par cette porte que du
+code rouge est parti en production le 2026-09-07.
+
+**Le jour où plus rien ne se déploie**, c'est le premier endroit à regarder :
+remettre `true` dans ce fichier rend la main à Vercel le temps de comprendre.
+
+Une ligne rouge restera de toute façon dans la liste des déploiements à chaque
+poussée de qui n'est pas membre : Vercel tente, et refuse, avant même de lire
+le dépôt. Elle est sans effet — seul le déploiement de la CI compte — mais
+elle envoie un courriel, que ses réglages de notification permettent de taire.
+
+## Architecture
+
+```
+app/
+  (menu)/          menu principal et écrans de configuration
+  duel/[id]/       la salle de duel
+  duel/match/[id]/ un Best of 3/5/7 (plusieurs duels enchaînés)
+  api/duel/…       état du duel, interrogé une fois par seconde
+  *//actions.ts    server actions — seule voie d'écriture
+components/quiz/   l'interface de jeu, dont reveal/ pour le projecteur final
+lib/duel/          moteur : tirage, arbitrage, score, script du reveal
+lib/quiz/          notation d'une réponse, échelle de certitude
+lib/db/            schéma Drizzle et migrations
+proxy.ts           garde d'authentification sur toutes les routes
+```
+
+**La logique pure vit dans `lib/`** et c'est elle qui porte l'essentiel des
+428 tests : score, format des manches, script du reveal, tolérance
+orthographique. Les composants n'en font que l'affichage.
+
+Ce qui ne peut pas être testé purement — l'arbitrage — l'est sur une base
+SQLite temporaire montée par [`lib/test-support/db.ts`](lib/test-support/db.ts) :
+même client libsql qu'en production, mêmes contraintes d'intégrité, migrations
+comprises. C'est ce qui couvre la notation côté serveur, les gardes de
+participation et l'enchaînement des manches d'un Playoffs.
+
+### Le déroulé d'un duel
+
+Il n'y a **pas de websocket**. Chaque client interroge `/api/duel/[id]` une
+fois par seconde, et c'est cette lecture qui fait aussi office d'arbitre :
+`getDuelState` vérifie au passage si la question courante est réglée — les
+deux joueurs ont répondu et misé, ou le chrono a expiré — et fait avancer la
+partie si oui. Le statut suit `waiting → playing → finished`, plus
+`abandoned`.
+
+L'horloge fait autorité côté serveur. Le client n'envoie que **ce qu'il a
+répondu** ; `submitDuelAnswer` corrige lui-même la réponse et mesure lui-même
+le temps écoulé.
+
+### Le score
+
+Une bonne réponse vaut une base fixe, plus un bonus proportionnel au temps
+restant, le tout multiplié par la série en cours et par la certitude
+annoncée. Une mauvaise réponse fait redescendre la série d'un cran ; deux
+d'affilée la brisent. Tout est dans [`lib/duel/scoring.ts`](lib/duel/scoring.ts),
+les barèmes en constantes commentées en tête de fichier.
+
+## Base de données
+
+Le schéma est piloté par Drizzle depuis [`lib/db/schema.ts`](lib/db/schema.ts) :
+modifier le schéma, `npm run db:generate`, committer la migration produite,
+`npm run db:migrate`.
+
+### Deux bases, séparées par le droit d'écriture
+
+Le partage ne suit pas l'emplacement des données mais **qui a le droit
+d'écrire** :
+
+| Base | Tables | Régime |
+|---|---|---|
+| Jeu | `duel_session`, `duel_answer`, `duel_match` | écrite et migrée par Tricky Quiz seul |
+| Contenu | `quiz_question`, `document`, `document_type`, `entity_type` | appartient à Hyphe — lue seulement, jamais migrée d'ici |
+
+Ce découpage est possible parce qu'**aucune jointure ne traverse les deux
+domaines** (les trois du code partent toutes de `quiz_question`) et qu'aucune
+clé étrangère n'en sort : `duel_session → duel_match`, `duel_answer →
+duel_session`, rien d'autre. Deux connexions suffisent donc, sans réécrire une
+requête — voir `getDb()` et `getDuelDb()` dans
+[`lib/db/client.ts`](lib/db/client.ts).
+
+Il règle au passage un piège : les deux dépôts écrivaient dans la même table
+`__drizzle_migrations`, et Drizzle n'applique que les migrations postérieures
+à la dernière connue. Une migration de Hyphe pouvait donc faire **sauter en
+silence** une migration de Tricky Quiz. Chacun a désormais la sienne.
+
+Les questions restent partagées, avec une source de vérité unique : Hyphe, là
+où elles sont rédigées. Le couplage qui subsiste est celui de la forme de
+`quiz_question`, atténué par le fait que Tricky Quiz n'en sélectionne que les
+colonnes dont il a besoin.
+
+`lib/db/schema.ts` décrit encore les deux domaines ;
+[`lib/db/duel-schema.ts`](lib/db/duel-schema.ts) en isole ce que Tricky Quiz
+possède, et c'est lui seul que drizzle-kit lit pour produire les migrations de
+la base de jeu.
+
+## Déploiement (Vercel)
+
+Aucune configuration particulière : le projet se déploie tel quel. Renseigner
+les quatre variables d'environnement dans les réglages du projet. Elles sont
+lues au premier accès puis mémorisées pour la durée de vie de l'instance, donc
+**les modifier demande un redéploiement** pour être prise en compte.
+
+### Qui peut déclencher un déploiement
+
 Vercel déploie sur poussée, mais **seulement pour le propriétaire du compte**.
 Une poussée de l'autre personne du dépôt est refusée — « Deployment was
 blocked » — et la production reste sur le commit précédent sans que git n'ait
