@@ -40,6 +40,70 @@ export function estHorsLigne(echecs: number): boolean {
   return echecs >= ECHECS_AVANT_ALERTE;
 }
 
+/**
+ * De quoi poser et annuler un rendez-vous. `window` en fournit un ; un test
+ * en fournit un autre, qu'il fait avancer à la main.
+ */
+export interface Horloge {
+  planifier(action: () => void, delaiMs: number): number;
+  annuler(id: number): void;
+}
+
+/**
+ * La boucle elle-même, hors de React pour être vérifiable.
+ *
+ * Elle vivait dans le `useEffect`, et c'est là qu'était le défaut : `reprendre`
+ * annulait le rendez-vous puis relançait un tour, alors qu'`annuler` ne peut
+ * rien contre une requête **déjà en vol**. La chaîne en attente reprogrammait
+ * la sienne en se terminant, la nouvelle aussi, et le sondage se dédoublait —
+ * définitivement, et une fois de plus à chaque retour sur l'onglet tombé au
+ * mauvais moment. Exactement l'inverse de ce que ce fichier promet : la
+ * fenêtre est la plus large quand le réseau rame, c'est-à-dire quand le
+ * serveur a le moins besoin qu'on le martèle.
+ *
+ * D'où le numéro de génération : chaque tour retient le sien, et celui qui
+ * revient d'une requête périmée se retire au lieu de reprogrammer. La plus
+ * récente chaîne gagne toujours, et il n'y en a jamais qu'une.
+ */
+export function demarrerSondage(
+  sonder: () => Promise<boolean>,
+  surEchecs: (echecs: number) => void,
+  horloge: Horloge,
+): { reprendre: () => void; arreter: () => void } {
+  let vivant = true;
+  let generation = 0;
+  let minuteur: number | null = null;
+  let echecs = 0;
+
+  const tour = async () => {
+    const mien = ++generation;
+    const ok = await sonder();
+    if (!vivant || mien !== generation) return;
+    echecs = ok ? 0 : echecs + 1;
+    surEchecs(echecs);
+    minuteur = horloge.planifier(() => void tour(), delaiApres(echecs));
+  };
+
+  const oublierLeRendezVous = () => {
+    if (minuteur !== null) horloge.annuler(minuteur);
+    minuteur = null;
+  };
+
+  void tour();
+
+  return {
+    reprendre: () => {
+      if (!vivant) return;
+      oublierLeRendezVous();
+      void tour();
+    },
+    arreter: () => {
+      vivant = false;
+      oublierLeRendezVous();
+    },
+  };
+}
+
 export function useSondage<T>(url: string, appliquer: (data: T) => void, actif: boolean): { horsLigne: boolean } {
   const [echecs, setEchecs] = useState(0);
   // `appliquer` est souvent une flèche recréée à chaque rendu : la garder dans
@@ -64,33 +128,24 @@ export function useSondage<T>(url: string, appliquer: (data: T) => void, actif: 
 
   useEffect(() => {
     if (!actif) return;
-    let vivant = true;
-    let minuteur = 0;
-    let rates = 0;
-
-    const tour = async () => {
-      const ok = await sonder();
-      if (!vivant) return;
-      rates = ok ? 0 : rates + 1;
-      setEchecs(rates);
-      minuteur = window.setTimeout(tour, delaiApres(rates));
+    const horloge: Horloge = {
+      planifier: (action, delaiMs) => window.setTimeout(action, delaiMs),
+      annuler: (id) => window.clearTimeout(id),
     };
-    void tour();
+    const boucle = demarrerSondage(sonder, setEchecs, horloge);
 
     // Le navigateur sait avant nous que la connexion est revenue, et le retour
     // sur l'onglet est le moment où l'on regarde : dans les deux cas on
     // retente sans attendre la fin du délai.
     const reprendre = () => {
-      if (!vivant || document.visibilityState === "hidden") return;
-      window.clearTimeout(minuteur);
-      void tour();
+      if (document.visibilityState === "hidden") return;
+      boucle.reprendre();
     };
     window.addEventListener("online", reprendre);
     document.addEventListener("visibilitychange", reprendre);
 
     return () => {
-      vivant = false;
-      window.clearTimeout(minuteur);
+      boucle.arreter();
       window.removeEventListener("online", reprendre);
       document.removeEventListener("visibilitychange", reprendre);
     };
