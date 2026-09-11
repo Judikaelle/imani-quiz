@@ -136,6 +136,17 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.29.2",
+    date: "2026-09-11",
+    heure: "13:12",
+    pousseur: "Tony",
+    title: "Des bananes dans le décor",
+    entries: [
+      { kind: "changement", text: "**L'écran d'accueil perd son rappel des commandes.** Entrée, Échap, la manette : tout ça vit déjà dans Options, à jour celui-là — le redire en bas de l'accueil n'aidait personne." },
+      { kind: "ajout", text: "**Des bananes flottent dans le décor**, aux côtés des bonbons, des dés et des ballons — sans autre raison qu'elles amusent." },
+    ],
+  },
+  {
     version: "0.29.1",
     date: "2026-09-11",
     heure: "12:45",
