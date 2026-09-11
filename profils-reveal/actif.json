@@ -31,16 +31,34 @@
     "frappeDebutMs": 600,
     "frappeFenetreMs": 6000
   },
+  "apparence": {
+    "macaronPx": 96,
+    "macaronTexte": 1,
+    "enonceTexte": 1,
+    "colonnesTexte": 1
+  },
   "macarons": [
     {
       "id": "serie",
       "emoji": "🔥",
       "texte": "×{serie}",
       "tone": "var(--candy-gold)",
-      "quand": { "variable": "serie", "operateur": ">=", "valeur": 2 },
+      "quand": {
+        "variable": "serie",
+        "operateur": ">=",
+        "valeur": 2
+      },
       "cible": "les-deux",
-      "apparition": { "groupe": 0, "delaiMs": 0, "animation": "duel-pop" },
-      "position": { "x": 5, "y": 25, "rotation": -6 }
+      "apparition": {
+        "groupe": 0,
+        "delaiMs": 0,
+        "animation": "duel-pop"
+      },
+      "position": {
+        "x": 5,
+        "y": 25,
+        "rotation": -6
+      }
     }
   ]
 }

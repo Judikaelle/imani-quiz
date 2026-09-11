@@ -23,6 +23,8 @@ export const SETTINGS_KEYS = {
   avatar: AVATAR_KEY,
   /** Vitesse à laquelle le projecteur déroule ses temps. */
   tempo: "duel-tempo",
+  /** La dernière version dont on a ouvert le journal. Voir journalDejaVu. */
+  journalVu: "duel-journal-vu",
 } as const;
 
 /** Les bruitages sont plus forts que la musique par défaut : des ponctuations brèves, pas un fond continu. */
@@ -152,3 +154,22 @@ export const writeTempo = (id: Tempo) => write(SETTINGS_KEYS.tempo, id);
 
 /** Le multiplicateur de durée associé, avec repli sur 1 pour une valeur inconnue. */
 export const facteurDeTempo = (id: Tempo): number => TEMPOS.find((t) => t.id === id)?.facteur ?? 1;
+
+/**
+ * Le journal a-t-il été ouvert depuis la dernière livraison ?
+ *
+ * On garde la VERSION lue et non un simple oui/non : à la livraison suivante,
+ * un booléen resterait à « vu » et la pastille ne reviendrait jamais. La
+ * version, elle, change à chaque fois — la comparaison suffit.
+ *
+ * Rendue par `useSyncExternalStore` côté menu : lire le stockage dans un état
+ * initial casserait l'hydratation (voir lib/use-reglage.ts).
+ */
+export function journalDejaVu(): string | null {
+  return stored(SETTINGS_KEYS.journalVu);
+}
+
+export function marquerJournalVu(version: string): void {
+  if (journalDejaVu() === version) return;
+  write(SETTINGS_KEYS.journalVu, version);
+}

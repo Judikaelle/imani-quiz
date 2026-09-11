@@ -1,6 +1,7 @@
 "use client";
 
 import type { MacaronRendu } from "@/lib/reveal/macarons";
+import { REGLAGE_ACTIF, type ReglageApparence } from "@/lib/reveal/reglage";
 
 /**
  * Les macarons, collés sur le projecteur.
@@ -32,6 +33,7 @@ export function CoucheDeMacarons({
   dans = "ecran",
   onSaisir,
   vise,
+  apparence = REGLAGE_ACTIF.apparence,
 }: {
   macarons: MacaronRendu[];
   /**
@@ -44,6 +46,8 @@ export function CoucheDeMacarons({
   onSaisir?: (macaron: MacaronRendu, e: React.PointerEvent) => void;
   /** Le Banc seul : l'identifiant du macaron dont on survole les réglages. */
   vise?: string;
+  /** Les tailles. Le Banc passe son brouillon ; le jeu prend le profil actif. */
+  apparence?: ReglageApparence;
 }) {
   if (macarons.length === 0) return null;
   const cadre = dans === "cadre";
@@ -51,7 +55,11 @@ export function CoucheDeMacarons({
   return (
     <div
       aria-hidden="true"
-      className={cadre ? "absolute inset-0 z-20 overflow-hidden" : "pointer-events-none fixed inset-0 z-20 hidden xl:block"}
+      // `pointer-events-none` SUR LA COUCHE, même dans le Banc où l'on attrape
+      // les macarons : sans ça elle couvre toute la scène et intercepte le
+      // survol de l'énoncé, des colonnes et du tableau, qui ne désignent alors
+      // plus rien. Ce sont les macarons eux-mêmes qui reprennent le pointeur.
+      className={`pointer-events-none z-20 ${cadre ? "absolute inset-0 overflow-hidden" : "fixed inset-0 hidden xl:block"}`}
     >
       {macarons.map((m, i) => (
         // Deux enveloppes : l'inclinaison sur l'une, le balancement sur
@@ -59,7 +67,7 @@ export function CoucheDeMacarons({
         // qu'elle anime, et le macaron se serait redressé en se balançant.
         <span
           key={m.cle}
-          className={`${m.animation} absolute block ${cadre ? "cursor-grab select-none active:cursor-grabbing" : ""}`}
+          className={`${m.animation} absolute block ${cadre ? "pointer-events-auto cursor-grab select-none active:cursor-grabbing" : ""}`}
           style={{
             left: `${m.x}%`,
             top: `${m.y}%`,
@@ -72,20 +80,35 @@ export function CoucheDeMacarons({
           onPointerDown={onSaisir ? (e) => onSaisir(m, e) : undefined}
         >
           <span
-            className={`duel-wobble flex flex-col items-center justify-center rounded-full border-[5px] px-2 text-center ${cadre ? "size-16" : "size-24"}${vise === m.id ? " banc-vise" : ""}`}
+            className={`duel-wobble flex flex-col items-center justify-center rounded-full border-[5px] px-2 text-center${vise === m.id ? " banc-vise" : ""}`}
             style={{
               background: m.tone,
               borderColor: "rgba(255,255,255,0.9)",
               color: "var(--candy-ink)",
               boxShadow: "0 6px 0 rgba(0,0,0,0.28)",
+              // La taille vient du profil. Dans le cadre du Banc, plus petite
+              // à proportion : sa scène fait le tiers d'un vrai écran, et un
+              // macaron à sa taille réelle y mangerait une colonne.
+              width: `${apparence.macaronPx * (cadre ? 0.62 : 1)}px`,
+              height: `${apparence.macaronPx * (cadre ? 0.62 : 1)}px`,
               // Des balancements décalés : deux macarons côte à côte au même
               // rythme se lisent comme un seul bloc qui bouge.
               animationDuration: `${2.6 + (i % 4) * 0.4}s`,
             }}
           >
-            <span className={cadre ? "text-xl leading-none" : "text-3xl leading-none"}>{m.emoji}</span>
+            <span
+              className="leading-none"
+              style={{ fontSize: `${(cadre ? 1.25 : 1.875) * apparence.macaronTexte}rem` }}
+            >
+              {m.emoji}
+            </span>
             {m.texte !== "" && (
-              <span className={`mt-0.5 font-black leading-tight ${cadre ? "text-[0.6rem]" : "text-sm"}`}>{m.texte}</span>
+              <span
+                className="mt-0.5 font-black leading-tight"
+                style={{ fontSize: `${(cadre ? 0.6 : 0.875) * apparence.macaronTexte}rem` }}
+              >
+                {m.texte}
+              </span>
             )}
           </span>
         </span>
