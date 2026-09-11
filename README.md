@@ -291,10 +291,20 @@ commit à attribuer, donc plus d'auteur à refuser — et le déploiement attend
 lint, les tests et les parcours, ce que l'intégration Git ne faisait pas.
 
 Un seul geste, par le propriétaire du compte : créer un jeton dans Vercel
-(Account Settings → Tokens) et le coller dans un secret GitHub nommé
-**`VERCEL_TOKEN`** (Settings → Secrets and variables → Actions). Les
-identifiants du projet, eux, sont écrits en clair dans le workflow : ils ne
-désignent qu'un projet et ne servent à rien sans le jeton.
+(Account Settings → Tokens, ou <https://vercel.com/account/tokens> — la page
+est celle du **compte personnel**, pas celle de l'équipe ni du projet) et le
+coller dans un secret GitHub nommé **`VERCEL_TOKEN`** (Settings → Secrets and
+variables → Actions). Les identifiants du projet, eux, sont écrits en clair
+dans le workflow : ils ne désignent qu'un projet et ne servent à rien sans le
+jeton.
+
+**Portée du jeton : ce projet, et lui seul.** Une CI n'a aucune raison de
+pouvoir toucher aux autres projets du compte. C'est ce qui écarte la recette
+documentée par Vercel — `pull`, `build`, `deploy --prebuilt`, qui construit
+sur le runner mais dont le `pull` lit les réglages du projet et réclame un
+jeton portant sur l'équipe entière. Le workflow téléverse donc les sources et
+laisse Vercel construire, ce qui ne demande rien de plus que le droit de
+déployer.
 
 Sans ce secret le travail ne fait rien et l'annonce dans le journal de la CI —
 mieux vaut un déploiement manquant et visible qu'une intégration rouge pour un
