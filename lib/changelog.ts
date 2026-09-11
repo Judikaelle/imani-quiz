@@ -70,7 +70,18 @@ export interface Release {
    * C'est **la date du jour où l'entrée est écrite**, pas celle de la
    * livraison qu'on complète par habitude : ajouter à la dernière en date
    * antidate le travail, et le journal cesse de dire quand les choses ont
-   * changé. Si le jour n'a pas encore sa livraison, en ouvrir une.
+   * changé.
+   *
+   * ELLE N'EST PAS UNE IDENTITÉ. Deux livraisons peuvent partager un jour, et
+   * c'est la {@link Release.version} qui les distingue — y compris comme clé
+   * de rendu sur l'écran Nouveautés.
+   *
+   * La règle inverse a tenu trois semaines sans avoir été décidée : elle est
+   * arrivée avec le premier journal, rangée parmi les contrôles de forme, et
+   * ne coûtait rien tant qu'une personne poussait seule. À deux, elle casse —
+   * le jour n'est pas le même de part et d'autre. Un soir de Rennes est déjà
+   * le lendemain en Géorgie, et le journal forçait pourtant les deux
+   * livraisons dans la même case.
    */
   date: string;
   /**
@@ -125,6 +136,18 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.28.3",
+    date: "2026-09-11",
+    heure: "02:28",
+    pousseur: "Tony",
+    title: "D'où et à quelle heure",
+    entries: [
+      { kind: "ajout", text: "**Chaque livraison dit son heure et son lieu** — celle-ci est partie à 02 h 28, de Rennes ; celle d'en dessous à 00 h 20, de Géorgie. Les deux qui poussent ne sont pas dans le même fuseau : une heure sans son lieu ne dit pas si c'était une pause déjeuner ou une nuit blanche." },
+      { kind: "changement", text: "**Les livraisons les plus anciennes n'affichent pas d'heure**, et c'est voulu : elles ont été écrites en lot, après coup. Leur inventer une heure ferait dire au journal quelque chose qui n'est pas arrivé." },
+      { kind: "changement", text: "**Deux livraisons peuvent désormais partager une journée.** Le journal n'en acceptait qu'une par jour — une règle que personne n'avait décidée, et qui ne tenait plus à deux : quand l'un pousse le soir à Rennes, il est déjà le lendemain chez l'autre." },
+    ],
+  },
+  {
     version: "0.28.2",
     date: "2026-09-11",
     heure: "00:20",
@@ -132,8 +155,6 @@ export const CHANGELOG: Release[] = [
     title: "La source d'une erreur se clique",
     entries: [
       { kind: "changement", text: "**Sur « Mes erreurs », la source d'une explication est devenue un mot sur lequel appuyer** — « Wikipédia » plutôt que cent vingt caractères d'adresse. Elle s'affichait en entier au bout de chaque carte : illisible, incliquable, et sans coupure où revenir à la ligne." },
-      { kind: "ajout", text: "**Chaque livraison dit désormais son heure et son lieu** — celle-ci est partie à 00 h 20, de la Géorgie. Les deux qui poussent ne sont pas dans le même fuseau : une heure sans son lieu ne dit pas si c'était une pause déjeuner ou une nuit blanche." },
-      { kind: "changement", text: "**Les livraisons les plus anciennes n'affichent pas d'heure**, et c'est voulu : elles ont été écrites en lot, après coup. Leur inventer une heure ferait dire au journal quelque chose qui n'est pas arrivé." },
     ],
   },
   {

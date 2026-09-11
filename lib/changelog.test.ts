@@ -19,13 +19,30 @@ describe("le journal des nouveautés", () => {
   it("va de la plus récente à la plus ancienne", () => {
     // L'affichage ne trie pas : il rend le tableau tel quel, et une entrée
     // ajoutée à la fin passerait donc inaperçue en bas de page.
-    const dates = CHANGELOG.map((r) => r.date);
-    assert.deepEqual([...dates].sort().reverse(), dates, "les livraisons ne sont pas dans l'ordre");
+    //
+    // Les dates NE DÉCROISSENT PAS STRICTEMENT : deux livraisons peuvent
+    // partager un jour. C'est la version qui porte l'ordre total, vérifié
+    // juste en dessous — voir « les versions ».
+    for (let i = 1; i < CHANGELOG.length; i++) {
+      assert.ok(
+        CHANGELOG[i - 1].date >= CHANGELOG[i].date,
+        `${CHANGELOG[i - 1].version} (${CHANGELOG[i - 1].date}) devrait être au moins aussi récente que ${CHANGELOG[i].version} (${CHANGELOG[i].date})`,
+      );
+    }
   });
 
-  it("n'a ni date ni titre en double", () => {
-    assert.equal(new Set(CHANGELOG.map((r) => r.date)).size, CHANGELOG.length, "deux livraisons le même jour");
+  it("ne porte pas deux fois le même titre", () => {
     assert.equal(new Set(CHANGELOG.map((r) => r.title)).size, CHANGELOG.length, "deux titres identiques");
+  });
+
+  it("chaque livraison a un numéro qui n'appartient qu'à elle", () => {
+    // Load-bearing : la version est la CLÉ DE RENDU de l'écran Nouveautés.
+    // C'était la date, et c'est ce qui interdisait deux livraisons le même
+    // jour — une contrainte que rien n'avait décidée, et que deux personnes à
+    // deux fuseaux d'écart finissaient par heurter : un soir de Rennes est
+    // déjà le lendemain en Géorgie.
+    const versions = CHANGELOG.map((r) => r.version);
+    assert.equal(new Set(versions).size, versions.length, "deux livraisons portent le même numéro");
   });
 
   it("ne contient que des natures connues, et rien de vide", () => {
@@ -153,12 +170,30 @@ describe("les dates", () => {
     }
   });
 
-  it("une version plus haute est toujours plus récente", () => {
+  it("une version plus haute n'est jamais plus ancienne", () => {
+    // « Jamais plus ancienne » et non « toujours plus récente » : deux
+    // livraisons d'un même jour sont permises, une livraison qui remonterait
+    // le temps ne l'est pas.
     for (let i = 1; i < CHANGELOG.length; i++) {
       assert.ok(
-        CHANGELOG[i - 1].date > CHANGELOG[i].date,
-        `${CHANGELOG[i - 1].version} (${CHANGELOG[i - 1].date}) devrait suivre ${CHANGELOG[i].version} (${CHANGELOG[i].date})`,
+        CHANGELOG[i - 1].date >= CHANGELOG[i].date,
+        `${CHANGELOG[i - 1].version} (${CHANGELOG[i - 1].date}) ne peut pas précéder ${CHANGELOG[i].version} (${CHANGELOG[i].date})`,
       );
+    }
+  });
+
+  it("deux livraisons du même jour disent toutes deux leur heure", () => {
+    // L'heure est facultative en général — les plus anciennes n'en ont pas.
+    // Mais le jour où deux livraisons le partagent, elle devient le seul
+    // moyen de les distinguer à l'écran : sans elle, deux cartes affichent
+    // la même chose et on ne sait plus laquelle on lit.
+    const parJour = new Map<string, typeof CHANGELOG>();
+    for (const r of CHANGELOG) parJour.set(r.date, [...(parJour.get(r.date) ?? []), r]);
+    for (const [jour, livraisons] of parJour) {
+      if (livraisons.length < 2) continue;
+      for (const r of livraisons) {
+        assert.ok(r.heure, `${jour} porte ${livraisons.length} livraisons : ${r.version} doit dire son heure`);
+      }
     }
   });
 });

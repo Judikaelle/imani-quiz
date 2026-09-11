@@ -40,7 +40,11 @@ export default function NouveautesPage() {
 
         <div className="flex flex-col gap-6">
           {CHANGELOG.map((release) => (
-            <section key={release.date} className="candy-card p-7">
+            // La clé est la VERSION et non la date : deux livraisons peuvent
+            // partager un jour — à deux fuseaux d'écart, un soir de Rennes est
+            // déjà le lendemain en Géorgie — et deux clés identiques feraient
+            // rendre n'importe quoi.
+            <section key={release.version} className="candy-card p-7">
               <div className="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
                 <span
                   className="rounded-full border-[3px] px-3 py-0.5 text-xs font-black tabular-nums"
