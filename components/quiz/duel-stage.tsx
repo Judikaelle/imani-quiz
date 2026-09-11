@@ -25,6 +25,8 @@ const SPRINKLES = [
   { emoji: "🎈", left: "58%", size: "2.2rem", delay: "-5s", duration: "29s" },
   { emoji: "🧁", left: "74%", size: "2rem", delay: "-21s", duration: "37s" },
   { emoji: "⭐", left: "89%", size: "1.8rem", delay: "-13s", duration: "24s" },
+  { emoji: "🍌", left: "16%", size: "2.2rem", delay: "-12s", duration: "33s" },
+  { emoji: "🍌", left: "82%", size: "1.9rem", delay: "-3s", duration: "28s" },
 ];
 
 export function DuelStage() {
@@ -49,7 +51,7 @@ export function DuelStage() {
 
       {SPRINKLES.map((s) => (
         <span
-          key={s.emoji}
+          key={`${s.emoji}-${s.left}`}
           className="candy-sprinkle"
           style={{ left: s.left, bottom: "-8rem", fontSize: s.size, animationDelay: s.delay, animationDuration: s.duration }}
         >
