@@ -4,7 +4,7 @@ import { document, duelSession, quizQuestion } from "@/lib/db/schema";
 import { DEMO_QUESTIONS, isDemoQuestionId } from "@/lib/duel/demo-questions";
 import { getDuelDb } from "@/lib/duel/db";
 import { mettreEnCache, questionsEnCache } from "@/lib/duel/cache-questions";
-import { collectQuestionsWithTypes, matchesTheme, shuffled, type SessionQuestion } from "@/lib/quiz/queries";
+import { collectQuestionIdsWithTypes, matchesTheme, shuffled, type SessionQuestion } from "@/lib/quiz/queries";
 
 /**
  * Duels not to draw from again. Five covers an evening's play, which is when
@@ -31,7 +31,7 @@ export async function pickDuelQuestions(count: number, mode: "qcm" | "libre", th
   // Deux bases : le pool de questions appartient au contenu, la fenêtre de
   // non-répétition regarde les duels récents.
   const db = getDuelDb();
-  const all = await collectQuestionsWithTypes(getDb());
+  const all = await collectQuestionIdsWithTypes(getDb());
   const pool = all.filter((q) => q.mode === mode && matchesTheme(q.types, theme ?? "culture-generale"));
 
   const recent = await db
