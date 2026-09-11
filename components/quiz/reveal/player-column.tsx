@@ -3,6 +3,7 @@
 import { avatarEmoji, avatarLabel } from "@/lib/duel/avatars";
 import { CONFIDENCE_BY_VALUE, type Confidence } from "@/lib/quiz/confidence";
 import { tailleDeCapsule } from "@/lib/quiz/typo";
+import { REGLAGE_ACTIF, type ReglageApparence } from "@/lib/reveal/reglage";
 
 /**
  * Les taches de peinture de la capsule, écrites en dur plutôt que tirées.
@@ -46,6 +47,7 @@ export function PlayerColumn({
   who,
   avatar,
   tone,
+  apparence: apparenceDonnee,
   side,
   stake,
   choice,
@@ -58,6 +60,13 @@ export function PlayerColumn({
   who: string;
   avatar: string | null;
   tone: string;
+  /**
+   * L'apparence réglée, ou celle du profil actif.
+   *
+   * Passée en prop plutôt que lue ici : le banc d'essai en essaie une autre
+   * que celle du jeu, et il faut pouvoir les faire coexister à l'écran.
+   */
+  apparence?: ReglageApparence;
   side: "left" | "right";
   stake: Confidence | null;
   choice: string | null;
@@ -68,12 +77,13 @@ export function PlayerColumn({
   /** Le temps mis pour répondre — retenu jusqu'au décompte, voir plus bas. */
   showTime?: boolean;
 }) {
-  const verdict = correct === null ? null : correct ? "var(--candy-win)" : "var(--candy-lose)";
+  const apparence = apparenceDonnee ?? REGLAGE_ACTIF.apparence;
+  const verdict = correct === null ? null : correct ? apparence.couleurJuste : apparence.couleurRate;
 
   return (
     <div
       className={`${side === "left" ? "duel-from-left" : "duel-from-right"} candy-card flex flex-col gap-2 px-5 py-3`}
-      style={{ borderColor: tone }}
+      style={{ borderColor: tone, borderRadius: `${apparence.blocRayon}rem`, fontSize: `${apparence.colonnesTexte}rem` }}
     >
       <div className="flex items-center gap-3">
         <span
