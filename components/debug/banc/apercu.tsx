@@ -1,6 +1,7 @@
 "use client";
 
-import type { PointerEvent as ReactPointerEvent } from "react";
+import { type PointerEvent as ReactPointerEvent, useEffect, useState } from "react";
+import { HAUTEUR_DE_REFERENCE, LARGEUR_DE_REFERENCE, SceneReelle } from "@/components/debug/banc/scene-reelle";
 import { CoucheDeMacarons } from "@/components/quiz/reveal/stickers";
 import { caracteresTapes } from "@/lib/duel/lecture";
 import { activeGroup, type RevealShown, shownAt, stepAt } from "@/lib/duel/reveal-script";
@@ -54,6 +55,10 @@ export function Apercu({
   vise,
   nomMien,
   nomSien,
+  questions,
+  index,
+  reelle,
+  onReelle,
 }: {
   q: QuestionDuBanc;
   macarons: MacaronRendu[];
@@ -73,7 +78,27 @@ export function Apercu({
   vise: Vise;
   nomMien: string;
   nomSien: string;
+  /** Toutes les questions fabriquées : le vrai projecteur les lit d'un bloc. */
+  questions: QuestionDuBanc[];
+  index: number;
+  /** La vraie scène, ou celle de réglage — voir le commentaire du bouton. */
+  reelle: boolean;
+  onReelle: (v: boolean) => void;
 }) {
+  // La largeur du cadre donne l'échelle de la vraie scène : elle est dessinée
+  // pour un écran, et le banc lui en laisse un tiers.
+  const [largeur, setLargeur] = useState(0);
+  // La fenêtre garde les proportions d'un écran : c'est ce que le projecteur
+  // aura en partie, et ça borne la hauteur du cadre.
+  const hauteurReelle = largeur > 0 ? (largeur / LARGEUR_DE_REFERENCE) * HAUTEUR_DE_REFERENCE : 0;
+  useEffect(() => {
+    const cadre = cadreRef.current;
+    if (!cadre) return;
+    const observateur = new ResizeObserver(([e]) => setLargeur(e.contentRect.width));
+    observateur.observe(cadre);
+    return () => observateur.disconnect();
+  }, [cadreRef]);
+
   const shown: RevealShown = shownAt(q.script, stepAt(q.script, t));
   const groupe = activeGroup(shown);
   const total = q.script.totalMs;
@@ -126,7 +151,48 @@ export function Apercu({
 
   return (
     <div className="flex flex-col gap-3">
-      <div ref={cadreRef} className="relative min-h-[19rem] flex-1 overflow-hidden rounded-2xl border-[3px] border-border bg-background">
+      {/* Deux façons de regarder la même seconde.
+          « Réelle » montre le projecteur du jeu, seul juge de ce qu'on règle.
+          « Réglage » garde la scène schématique : elle seule désigne au survol
+          le réglage qui pilote chaque bloc, et la perdre reviendrait à régler
+          à l'aveugle. */}
+      <div className="flex items-center gap-2 text-xs">
+        {[
+          { v: true, l: "Réelle" },
+          { v: false, l: "Réglage" },
+        ].map(({ v, l }) => (
+          <button
+            key={l}
+            type="button"
+            onClick={() => onReelle(v)}
+            aria-pressed={reelle === v}
+            className="rounded-lg border-2 px-2.5 py-1 font-black"
+            style={
+              reelle === v
+                ? { borderColor: "var(--candy-gold)", color: "var(--foreground)" }
+                : { borderColor: "var(--border)", color: "var(--muted-foreground)" }
+            }
+          >
+            {l}
+          </button>
+        ))}
+      </div>
+
+      <div
+        ref={cadreRef}
+        className="relative min-h-[19rem] flex-1 overflow-hidden rounded-2xl border-[3px] border-border bg-background"
+        style={reelle && hauteurReelle > 0 ? { minHeight: hauteurReelle } : undefined}
+      >
+        {reelle && (
+          <SceneReelle
+            questions={questions}
+            index={index}
+            tMs={t}
+            enonce={ENONCE_DU_BANC}
+            largeurDuCadre={largeur}
+          />
+        )}
+        <div className={reelle ? "invisible" : undefined}>
         {/* Le carton du scénario, quand il en a un et que son temps est venu. */}
         {q.script.label !== "" && (
           <p
@@ -165,6 +231,10 @@ export function Apercu({
           </span>
         </div>
 
+        </div>
+
+        {/* Les macarons restent visibles dans les deux vues : ce sont eux
+            qu'on déplace, et leur position se mesure sur ce cadre. */}
         <CoucheDeMacarons
           macarons={macarons}
           dans="cadre"

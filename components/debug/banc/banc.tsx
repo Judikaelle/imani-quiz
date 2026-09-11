@@ -81,6 +81,9 @@ export function Banc() {
   // révélation » ne dit pas où elle se trouve à l'écran.
   const [vise, setVise] = useState<Vise>(null);
   const scene = useRef<HTMLDivElement>(null);
+  // La vraie scène par défaut : c'est elle qu'on vient régler. La schématique
+  // reste à un clic, pour la visée au survol qu'elle seule sait faire.
+  const [reelle, setReelle] = useState(true);
 
   const poser = useCallback((suite: ReglageReveal) => {
     setEdite(suite);
@@ -268,6 +271,10 @@ export function Banc() {
           vise={vise}
           nomMien="Toi"
           nomSien="Pierre"
+          questions={questions}
+          index={Math.min(index, questions.length - 1)}
+          reelle={reelle}
+          onReelle={setReelle}
         />
 
         <div className="flex flex-wrap items-center gap-2">

@@ -66,8 +66,21 @@ export function DuelReveal({
   onSkipTo,
   onDone,
   playFx,
+  elapsedMsImpose,
+  sansCommandes,
 }: {
-  state: DuelState;
+  /**
+   * Ce que le projecteur lit d'un duel, et rien de plus.
+   *
+   * Énuméré plutôt que pris en bloc : le banc d'essai fabrique cet état sans
+   * base de données, et un type complet l'aurait obligé à inventer vingt
+   * champs dont le projecteur ne fait rien — ou à passer par une conversion
+   * forcée, qui aurait caché le jour où il se met à en lire un de plus.
+   */
+  state: Pick<
+    DuelState,
+    "results" | "revealIndex" | "revealElapsedMs" | "myRevealVote" | "opponentRevealVote" | "hostAvatar" | "guestAvatar"
+  >;
   isHost: boolean;
   myUsername: string;
   opponentUsername: string | null;
@@ -77,6 +90,22 @@ export function DuelReveal({
   onSkipTo: (versMs: number) => void;
   onDone: () => void;
   playFx: (name: DuelSound, gain?: number) => void;
+  /**
+   * Le temps du scénario, imposé de l'extérieur — pour le banc d'essai.
+   *
+   * En partie, ce temps vient de l'horloge partagée : le serveur donne un
+   * point d'ancrage et l'horloge murale fait le reste, pour que les deux
+   * écrans voient la même chose au même instant. Le banc, lui, se fait
+   * défiler : il faut pouvoir poser la scène à un temps choisi et l'y laisser.
+   *
+   * L'horloge partagée continue de tourner dans le vide quand cette prop est
+   * posée. C'est voulu : détourner sa valeur ici coûte une ligne, alors que
+   * la débrancher demanderait de toucher à l'ancrage sur le serveur, qui est
+   * la pièce la plus délicate du temps réel.
+   */
+  elapsedMsImpose?: number;
+  /** Cache les commandes de partie : le banc a son propre transport. */
+  sansCommandes?: boolean;
 }) {
   const results = state.results ?? [];
   const index = Math.min(state.revealIndex, Math.max(0, results.length - 1));
@@ -92,7 +121,10 @@ export function DuelReveal({
    * réel, remultiplie.
    */
   const [facteur] = useState(() => facteurDeTempo(readTempo()));
-  const elapsedMs = horloge / facteur;
+  // Le rythme ne s'applique pas à un temps imposé : le curseur du banc est
+  // déjà exprimé dans le temps du scénario, et le diviser ferait mentir la
+  // graduation qu'on lit juste en dessous.
+  const elapsedMs = elapsedMsImpose ?? horloge / facteur;
   const lastCue = useRef("");
   // Un carton décollé au clic ne doit pas réapparaître tant que sa fenêtre
   // court : on retient son titre plutôt qu'un simple booléen, sinon le second
@@ -311,7 +343,7 @@ export function DuelReveal({
         {/* Un seul bouton, celui qui fait avancer la partie. Dérouler les
             temps d'une carte se fait à l'espace (ou à la croix) : c'est un
             geste qu'on répète, il n'a pas à occuper une cible à l'écran. */}
-        {isHost ? (
+        {sansCommandes ? null : isHost ? (
           <button
             type="button"
             onClick={() => demander("suite")}
@@ -508,7 +540,7 @@ export function DuelReveal({
         {/* En bas à droite, et en bouton plutôt qu'en lien souligné : c'est
             une sortie qu'on cherche du regard quand on l'a décidé, pas une
             note de bas de page. */}
-        <div className="mt-2 flex justify-end">
+        <div className={`mt-2 flex justify-end${sansCommandes ? " hidden" : ""}`}>
           <button
             type="button"
             onClick={() => demander("recap")}
@@ -528,6 +560,9 @@ export function DuelReveal({
           l'adversaire — le même côté que leurs colonnes. */}
       <CoucheDeMacarons macarons={macarons} />
 
+      {/* Sans raccourci au banc : l'espace y avance déjà le curseur, et les
+          deux gestes se disputeraient la même touche. */}
+      {sansCommandes ? null : (
       <RaccourciValider
         onValider={() => {
           if (!done) onSkipTo(prochainTemps * facteur);
@@ -536,13 +571,16 @@ export function DuelReveal({
           else if (isHost) demander("suite");
         }}
       />
+      )}
 
-      <AttenteDuel
-        moi={monVote === "recap" ? "recap" : null}
-        eux={state.opponentRevealVote === "recap" ? "recap" : null}
-        them={them}
-        onVote={demander}
-      />
+      {sansCommandes ? null : (
+        <AttenteDuel
+          moi={monVote === "recap" ? "recap" : null}
+          eux={state.opponentRevealVote === "recap" ? "recap" : null}
+          them={them}
+          onVote={demander}
+        />
+      )}
     </>
   );
 }
