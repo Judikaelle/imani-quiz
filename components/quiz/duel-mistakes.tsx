@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { rejouerErreursAction } from "@/app/solo/actions";
+import { ExplicationSaillante } from "@/components/quiz/explication-saillante";
 import { CONFIDENCE_BY_VALUE, CONFIDENCE_RANK } from "@/lib/quiz/confidence";
 import { detacherSource } from "@/lib/quiz/explication";
 import type { DuelMistake } from "@/lib/duel/history";
@@ -57,7 +58,7 @@ function Explication({ texte }: { texte: string }) {
   const { texte: corps, source } = detacherSource(texte);
   return (
     <p className="text-sm leading-relaxed text-muted-foreground">
-      {corps}
+      <ExplicationSaillante texte={corps} />
       {source && (
         <>
           {" "}
