@@ -42,16 +42,20 @@ async function main() {
           question: longue
             ? "Quelle est la différence entre un animal homéotherme (endotherme) et un animal poïkilotherme (ectotherme), et pourquoi cette distinction compte-t-elle en physiologie comparée ?"
             : `${theme.nom} — question ${i + 1} ?`,
+          // Les lettres en tête, y compris sur la question longue : un parcours
+          // qui veut se tromper à coup sûr vise « B », et la question longue
+          // n'en avait pas. Il dépendait donc du tirage, et échouait le jour
+          // où elle sortait — sans rien avoir à dire sur le jeu.
           choices: longue
             ? [
-                "L'homéotherme maintient une température interne constante grâce à sa propre production de chaleur ; le poïkilotherme dépend de la température du milieu extérieur",
-                "Cette distinction ne s'applique qu'aux plantes, jamais aux animaux",
-                "L'homéotherme vit dans l'eau et le poïkilotherme sur la terre ferme",
-                "Les deux termes désignent exactement la même chose en biologie moderne",
+                "A) L'homéotherme maintient une température interne constante grâce à sa propre production de chaleur ; le poïkilotherme dépend de la température du milieu extérieur",
+                "B) Cette distinction ne s'applique qu'aux plantes, jamais aux animaux",
+                "C) L'homéotherme vit dans l'eau et le poïkilotherme sur la terre ferme",
+                "D) Les deux termes désignent exactement la même chose en biologie moderne",
               ]
             : ["A", "B", "C", "D"],
           answer: longue
-            ? "L'homéotherme maintient une température interne constante grâce à sa propre production de chaleur ; le poïkilotherme dépend de la température du milieu extérieur"
+            ? "A) L'homéotherme maintient une température interne constante grâce à sa propre production de chaleur ; le poïkilotherme dépend de la température du milieu extérieur"
             : "A",
           // Une explication comme le corpus en produit : une description, une
           // grandeur, sa source, et une adresse sans la moindre coupure où
