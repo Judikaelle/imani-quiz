@@ -339,7 +339,12 @@ export function DuelReveal({
         />
       )}
 
-      <div style={{ fontSize: `${apparence.scoreTexte}rem` }}>
+      {/* `data-bloc` : des repères inertes, posés pour le banc d'essai, qui
+          s'en sert pour savoir quel réglage un clic désigne. Ils ne changent
+          rien au jeu — aucun style, aucun comportement — et les poser ici
+          évite au banc de deviner des positions à l'écran, qui bougent d'un
+          temps à l'autre. */}
+      <div data-bloc="tableau" style={{ fontSize: `${apparence.scoreTexte}rem` }}>
       <ScoreBoard
         mine={shown.points ? afterMine : beforeMine}
         theirs={shown.points ? afterTheirs : beforeTheirs}
@@ -423,6 +428,7 @@ export function DuelReveal({
       <div className="mt-3 flex min-h-0 flex-1 flex-col gap-3">
         <div
           key={row.question.id}
+          data-bloc="enonce"
           className="duel-curtain candy-card shrink-0 px-6 py-4"
           style={{ borderRadius: `${apparence.blocRayon}rem` }}
         >

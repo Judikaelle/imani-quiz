@@ -49,3 +49,29 @@ test("une couleur réglée au banc peint le vrai projecteur", async ({ page }) =
   await page.getByLabel("ta couleur").fill("rgb(255, 0, 0)");
   await expect.poll(peinte, { timeout: 10_000, message: "la teinte n'a pas atteint la scène" }).toBe(true);
 });
+
+/**
+ * Survoler un bloc de la vraie scène désigne le réglage qui le pilote.
+ *
+ * C'est le sens qui manquait : la scène schématique savait le faire, et la
+ * remplacer par le vrai projecteur aurait fait régler à l'aveugle — on cherche
+ * un réglage de deux façons, en descendant la liste ou en regardant l'écran et
+ * en trouvant que quelque chose traîne.
+ */
+test("survoler un bloc du vrai projecteur désigne son réglage", async ({ page }) => {
+  await seConnecter(page, "Pierre", "pierre");
+  await page.goto("/debug?onglet=banc");
+  const enonce = page.locator('[data-bloc="enonce"]');
+  await expect(enonce).toBeVisible({ timeout: 20_000 });
+
+  // Visibles seulement : la scène schématique porte les mêmes marques, mais
+  // elle est masquée tant qu'on regarde la vraie, et les compter reviendrait
+  // à se féliciter de ce qu'on ne voit pas.
+  const designes = page.locator(".banc-vise:visible");
+  await expect(designes).toHaveCount(0);
+
+  await enonce.hover();
+  // Le réglage désigné s'allume dans le panneau : c'est la même marque que
+  // celle de la scène schématique, et elle ne s'allume que sur visée.
+  await expect(designes.first()).toBeVisible({ timeout: 10_000 });
+});
