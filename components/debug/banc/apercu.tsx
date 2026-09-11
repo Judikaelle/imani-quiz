@@ -190,6 +190,7 @@ export function Apercu({
             tMs={t}
             enonce={ENONCE_DU_BANC}
             largeurDuCadre={largeur}
+            apparence={apparence}
           />
         )}
         <div className={reelle ? "invisible" : undefined}>
