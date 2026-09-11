@@ -8,6 +8,7 @@ import type {
   ReglageReveal,
   VariableMacaron,
 } from "@/lib/reveal/reglage";
+import type { Vise } from "@/lib/reveal/vise";
 
 /** Les tons de la palette qu'un macaron peut porter, et leur nom en clair. */
 const TONS: [string, string][] = [
@@ -51,6 +52,7 @@ export function PanneauMacarons({
   onSelection,
   forcer,
   onForcer,
+  onVise,
 }: {
   reglage: ReglageReveal;
   onChange: (suite: ReglageReveal) => void;
@@ -58,9 +60,20 @@ export function PanneauMacarons({
   onSelection: (i: number) => void;
   forcer: boolean;
   onForcer: (v: boolean) => void;
+  onVise: (v: Vise) => void;
 }) {
   const macarons = reglage.macarons;
   const m = macarons[selection];
+
+  // Survol pour la souris, focus pour la manette. Posé sur l'éditeur entier
+  // plutôt que champ par champ : ils règlent tous le même macaron, et un
+  // halo qui clignote d'un champ à l'autre fatiguerait pour rien.
+  const designe = (id: string | undefined) => ({
+    onMouseEnter: () => onVise(id ? { quoi: "macaron", id } : null),
+    onMouseLeave: () => onVise(null),
+    onFocus: () => onVise(id ? { quoi: "macaron", id } : null),
+    onBlur: () => onVise(null),
+  });
 
   const poser = (suite: Partial<MacaronDef>) =>
     onChange({ ...reglage, macarons: macarons.map((x, i) => (i === selection ? { ...x, ...suite } : x)) });
@@ -115,6 +128,7 @@ export function PanneauMacarons({
             <button
               type="button"
               onClick={() => onSelection(i)}
+              {...designe(x.id)}
               aria-current={i === selection ? "true" : undefined}
               className="flex w-full items-center gap-2.5 rounded-xl border-[3px] bg-card px-2.5 py-1.5 text-left"
               style={{ borderColor: i === selection ? "var(--candy-gold)" : "var(--border)" }}
@@ -135,7 +149,7 @@ export function PanneauMacarons({
       </ul>
 
       {m && (
-        <div className="flex flex-col gap-3 border-t-2 border-border pt-4">
+        <div className="flex flex-col gap-3 border-t-2 border-border pt-4" {...designe(m.id)}>
           <p className={etiquette}>Le macaron</p>
           <div className="grid grid-cols-[3rem_1fr] gap-2">
             <input className={`${champ} text-center text-base`} value={m.emoji} maxLength={4} onChange={(e) => poser({ emoji: e.target.value })} aria-label="Emoji" />

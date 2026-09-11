@@ -1,5 +1,5 @@
 import { ViewTransition } from "react";
-import { CHANGELOG, groupByKind, KIND_LABEL, KIND_TONE, VERSION } from "@/lib/changelog";
+import { CHANGELOG, groupByKind, KIND_LABEL, KIND_TONE, LIEUX, VERSION } from "@/lib/changelog";
 import { texteDuJournal } from "@/lib/changelog-texte";
 import { navTransition } from "@/lib/nav/transition";
 
@@ -12,6 +12,15 @@ import { navTransition } from "@/lib/nav/transition";
  */
 const dateLongue = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+
+/**
+ * « 19:54 » devient « 19 h 54 », comme on l'écrit et comme on le lit.
+ *
+ * Pas de `toLocaleTimeString` : l'heure du journal est déjà celle du fuseau de
+ * qui a poussé, et la remettre dans un fuseau la décalerait — un joueur en
+ * Géorgie lirait 23 h 54 pour une poussée faite à 19 h 54 à Rennes.
+ */
+const heureLongue = (hhmm: string) => hhmm.replace(":", " h ");
 
 export default function NouveautesPage() {
   return (
@@ -40,12 +49,20 @@ export default function NouveautesPage() {
                   v{release.version}
                 </span>
                 <h2 className="text-xl font-black">{release.title}</h2>
-                <time dateTime={release.date} className="text-xs text-muted-foreground">
+                <time
+                  dateTime={release.heure ? `${release.date}T${release.heure}` : release.date}
+                  className="text-xs text-muted-foreground"
+                >
                   {dateLongue(release.date)}
+                  {release.heure && ` à ${heureLongue(release.heure)}`}
                 </time>
-                {/* Qui l'a poussée sur main — le journal évite d'avoir à ouvrir
-                    git pour savoir à qui poser une question sur une version. */}
-                <span className="text-xs text-muted-foreground">par {release.pousseur}</span>
+                {/* Qui l'a poussée, et d'où. Le journal évite d'avoir à ouvrir
+                    git pour savoir à qui poser une question sur une version —
+                    et le lieu donne son fuseau à l'heure, sans quoi « 00 h 15 »
+                    ne dit pas s'il s'agit d'une nuit blanche. */}
+                <span className="text-xs text-muted-foreground">
+                  par {release.pousseur}, depuis {LIEUX[release.pousseur]}
+                </span>
               </div>
 
               {/* Groupé par nature : le neuf, puis le modifié, puis le

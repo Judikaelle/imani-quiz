@@ -41,7 +41,7 @@ const ONGLETS = [
   { id: "questions", label: "Questions" },
   { id: "projecteur", label: "Projecteur" },
   { id: "recap", label: "Récapitulatif" },
-  { id: "banc", label: "Banc" },
+  { id: "banc", label: "Banc d'essai" },
   { id: "animations", label: "Animations" },
   { id: "playoffs", label: "Playoffs" },
   { id: "bareme", label: "Barème" },
@@ -90,7 +90,11 @@ export default async function DebugPage({
     <>
       <DuelStage />
       <ViewTransition {...navTransition}>
-        <div className="relative z-10 mx-auto w-full max-w-6xl px-10 py-10">
+        {/* Le Banc prend toute la largeur : c'est une paillasse, et deux
+            colonnes de vide de part et d'autre lui coûtent la moitié de la
+            scène qu'on est venu regarder. Les autres onglets se lisent comme
+            du texte et gardent leur colonne mesurée. */}
+        <div className={`relative z-10 mx-auto w-full py-8 ${onglet === "banc" ? "max-w-none px-6" : "max-w-6xl px-10 py-10"}`}>
           <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-2">
             <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-magic)" }}>
               Debug

@@ -32,7 +32,23 @@ export interface RevealStep {
   add: Partial<RevealShown>;
   /** Fired once, on entering this step. */
   sound?: { name: DuelSound; gain?: number };
+  /**
+   * Le réglage d'où sort `ms`, en notation pointée — « question »,
+   * « pariPerdu.verdict ».
+   *
+   * Le Banc s'en sert pour montrer ce qu'un curseur va changer : sans elle il
+   * devrait redeviner la correspondance depuis `add`, et les deux dériveraient
+   * au premier temps ajouté. C'est le scénario qui sait d'où vient son
+   * nombre ; il le dit.
+   */
+  cle: CleDeTemps;
 }
+
+/** Les chemins de {@link ReglageTemps}, à plat. */
+export type CleDeTemps =
+  | "question" | "revelation" | "points" | "frise" | "courbe" | "courbeDepassement" | "dernierAppel"
+  | `pariPerdu.${keyof ReglageTemps["pariPerdu"]}`
+  | `extremes.${keyof ReglageTemps["extremes"]}`;
 
 export type RevealMood = "normal" | "muted" | "duel" | "fall" | "luck" | "swing";
 
@@ -84,7 +100,7 @@ function build(id: string, label: string, mood: RevealMood, steps: RevealStep[],
  */
 function withChartStep(script: RevealScript, last: boolean, temps: ReglageTemps): RevealScript {
   if (!last || script.steps.some((s) => s.add.chart)) return script;
-  const steps: RevealStep[] = [...script.steps, { ms: temps.courbe, add: { chart: true }, sound: { name: "rollup" } }];
+  const steps: RevealStep[] = [...script.steps, { ms: temps.courbe, cle: "courbe", add: { chart: true }, sound: { name: "rollup" } }];
   return { ...script, steps, totalMs: steps.reduce((n, s) => n + s.ms, 0) };
 }
 
@@ -108,7 +124,7 @@ function withTimelineStep(script: RevealScript, bothRight: boolean, temps: Regla
   // Long, parce que c'est une course : les deux coureurs partent ensemble et
   // chacun s'arrête à son temps de réponse. Deux secondes et demie ne
   // laissaient voir qu'un résultat ; il faut le temps de croire à l'autre.
-  steps.splice(avant, 0, { ms: temps.frise, add: { timeline: true }, sound: { name: "tick" } });
+  steps.splice(avant, 0, { ms: temps.frise, cle: "frise", add: { timeline: true }, sound: { name: "tick" } });
   return { ...script, steps, totalMs: steps.reduce((n, s) => n + s.ms, 0) };
 }
 
@@ -126,7 +142,7 @@ function withTimelineStep(script: RevealScript, bothRight: boolean, temps: Regla
  */
 function withLastCallStep(script: RevealScript, last: boolean, temps: ReglageTemps): RevealScript {
   if (!last) return script;
-  const steps: RevealStep[] = [{ ms: temps.dernierAppel, add: {} }, ...script.steps];
+  const steps: RevealStep[] = [{ ms: temps.dernierAppel, cle: "dernierAppel", add: {} }, ...script.steps];
   return {
     ...script,
     steps,
@@ -154,7 +170,7 @@ export function revealScript(f: RevealFacts, temps: ReglageTemps = REGLAGE_ACTIF
   const rA = rank(f.stakeA);
   const rB = rank(f.stakeB);
 
-  const question: RevealStep = { ms: temps.question, add: { question: true }, sound: { name: "next" } };
+  const question: RevealStep = { ms: temps.question, cle: "question", add: { question: true }, sound: { name: "next" } };
 
   /**
    * Le déroulé canonique : trois temps, et pas un de plus.
@@ -186,8 +202,8 @@ export function revealScript(f: RevealFacts, temps: ReglageTemps = REGLAGE_ACTIF
       mood,
       [
         question,
-        { ms: temps.revelation, add: { stakeA: true, stakeB: true, bubbleA: true, bubbleB: true, answer: true }, sound: { name: verdict } },
-        { ms: temps.points, add: { points: true }, sound: { name: pointsSound } },
+        { ms: temps.revelation, cle: "revelation", add: { stakeA: true, stakeB: true, bubbleA: true, bubbleB: true, answer: true }, sound: { name: verdict } },
+        { ms: temps.points, cle: "points", add: { points: true }, sound: { name: pointsSound } },
       ],
       1,
     );
@@ -229,11 +245,11 @@ export function revealScript(f: RevealFacts, temps: ReglageTemps = REGLAGE_ACTIF
       "fall",
       [
         question,
-        { ms: temps.pariPerdu.miseDuHardi, add: boldIsA ? { stakeA: true } : { stakeB: true }, sound: { name: "boing" } },
-        { ms: temps.pariPerdu.reponseDuHardi, add: boldIsA ? { bubbleA: true } : { bubbleB: true } },
-        { ms: temps.pariPerdu.verdict, add: { answer: true }, sound: { name: "fail" } },
-        { ms: temps.pariPerdu.lAutreJoueur, add: boldIsA ? { stakeB: true, bubbleB: true } : { stakeA: true, bubbleA: true }, sound: { name: "right", gain: 0.8 } },
-        { ms: temps.pariPerdu.points, add: { points: true }, sound: { name: pointsSound } },
+        { ms: temps.pariPerdu.miseDuHardi, cle: "pariPerdu.miseDuHardi", add: boldIsA ? { stakeA: true } : { stakeB: true }, sound: { name: "boing" } },
+        { ms: temps.pariPerdu.reponseDuHardi, cle: "pariPerdu.reponseDuHardi", add: boldIsA ? { bubbleA: true } : { bubbleB: true } },
+        { ms: temps.pariPerdu.verdict, cle: "pariPerdu.verdict", add: { answer: true }, sound: { name: "fail" } },
+        { ms: temps.pariPerdu.lAutreJoueur, cle: "pariPerdu.lAutreJoueur", add: boldIsA ? { stakeB: true, bubbleB: true } : { stakeA: true, bubbleA: true }, sound: { name: "right", gain: 0.8 } },
+        { ms: temps.pariPerdu.points, cle: "pariPerdu.points", add: { points: true }, sound: { name: pointsSound } },
       ],
       3,
     ));
@@ -249,11 +265,11 @@ export function revealScript(f: RevealFacts, temps: ReglageTemps = REGLAGE_ACTIF
       "swing",
       [
         question,
-        { ms: temps.extremes.premiereMise, add: rA > rB ? { stakeA: true } : { stakeB: true }, sound: { name: "boing" } },
-        { ms: temps.extremes.secondeMise, add: rA > rB ? { stakeB: true } : { stakeA: true }, sound: { name: "boing" } },
-        { ms: temps.extremes.reponses, add: { bubbleA: true, bubbleB: true } },
-        { ms: temps.extremes.verdict, add: { answer: true }, sound: { name: bothRight || f.correctA || f.correctB ? "right" : "wrong" } },
-        { ms: temps.extremes.points, add: { points: true }, sound: { name: pointsSound } },
+        { ms: temps.extremes.premiereMise, cle: "extremes.premiereMise", add: rA > rB ? { stakeA: true } : { stakeB: true }, sound: { name: "boing" } },
+        { ms: temps.extremes.secondeMise, cle: "extremes.secondeMise", add: rA > rB ? { stakeB: true } : { stakeA: true }, sound: { name: "boing" } },
+        { ms: temps.extremes.reponses, cle: "extremes.reponses", add: { bubbleA: true, bubbleB: true } },
+        { ms: temps.extremes.verdict, cle: "extremes.verdict", add: { answer: true }, sound: { name: bothRight || f.correctA || f.correctB ? "right" : "wrong" } },
+        { ms: temps.extremes.points, cle: "extremes.points", add: { points: true }, sound: { name: pointsSound } },
       ],
       4,
     ));
@@ -308,7 +324,7 @@ export function revealScript(f: RevealFacts, temps: ReglageTemps = REGLAGE_ACTIF
         ? socle
         : {
             ...socle,
-            steps: [...socle.steps, { ms: temps.courbeDepassement, add: { chart: true }, sound: { name: "cheer" as const } }],
+            steps: [...socle.steps, { ms: temps.courbeDepassement, cle: "courbeDepassement" as const, add: { chart: true }, sound: { name: "cheer" as const } }],
             totalMs: socle.totalMs + temps.courbeDepassement,
           },
     );

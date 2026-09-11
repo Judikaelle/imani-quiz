@@ -312,11 +312,13 @@ describe("revealScript — les durées viennent du profil", () => {
     }
   });
 
-  it("aucune durée n'est restée écrite en dur", () => {
-    // Chaque champ du profil reçoit une valeur unique ; tout temps qui ne
-    // porte pas l'une d'elles est un nombre qui a échappé au profil, donc un
-    // réglage que le Banc ne pourra pas atteindre. Vu rouge en remettant
-    // `ms: 3200` dans la branche du dépassement.
+  it("chaque temps dit de quel réglage il sort, et dit vrai", () => {
+    // Chaque champ du profil reçoit une valeur unique, et on vérifie que la
+    // durée d'un temps est bien celle du réglage que sa clé désigne. Deux
+    // défauts d'un coup : un nombre écrit en dur (aucune clé ne le rendrait),
+    // et une clé qui ment — ce qui ferait surligner le mauvais curseur dans
+    // le Banc. Vu rouge en remettant `ms: 3200` dans la branche du
+    // dépassement, puis en échangeant deux clés de « pari perdu ».
     let n = 0;
     const marque = () => 1000 + 7 * n++;
     const temps = {
@@ -325,16 +327,16 @@ describe("revealScript — les durées viennent du profil", () => {
       pariPerdu: { miseDuHardi: marque(), reponseDuHardi: marque(), verdict: marque(), lAutreJoueur: marque(), points: marque() },
       extremes: { premiereMise: marque(), secondeMise: marque(), reponses: marque(), verdict: marque(), points: marque() },
     };
-    const marques = new Set<number>([
-      temps.question, temps.revelation, temps.points, temps.frise, temps.courbe,
-      temps.courbeDepassement, temps.dernierAppel,
-      ...Object.values(temps.pariPerdu), ...Object.values(temps.extremes),
-    ]);
+    const selonLaCle = (cle: string): number | undefined => {
+      const [tete, queue] = cle.split(".");
+      const v = (temps as Record<string, unknown>)[tete];
+      return queue ? (v as Record<string, number>)?.[queue] : (v as number);
+    };
     for (const [label, facts] of SCENARIOS) {
       for (const dernier of [false, true]) {
         const script = revealScript({ ...facts, last: dernier }, temps);
         for (const step of script.steps) {
-          assert.ok(marques.has(step.ms), `${label} : un temps de ${step.ms} ms n'est pas dans le profil`);
+          assert.equal(step.ms, selonLaCle(step.cle), `${label} : le temps « ${step.cle} » ne vaut pas ce que le profil dit`);
         }
       }
     }

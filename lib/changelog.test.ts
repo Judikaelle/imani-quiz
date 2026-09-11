@@ -2,7 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { CHANGELOG, groupByKind, KIND_LABEL, KIND_TONE, VERSION } from "./changelog";
+import { CHANGELOG, groupByKind, KIND_LABEL, KIND_TONE, LIEUX, VERSION } from "./changelog";
 
 describe("le journal des nouveautés", () => {
   it("n'est pas vide", () => {
@@ -37,6 +37,24 @@ describe("le journal des nouveautés", () => {
         assert.ok(e.kind in KIND_TONE, `nature sans couleur : ${e.kind}`);
         assert.ok(e.text.trim().length > 12, `entrée trop courte pour dire quelque chose : « ${e.text} »`);
       }
+    }
+  });
+
+  it("dit une heure lisible, ou rien", () => {
+    // Facultative à dessein : les livraisons écrites en lot n'ont pas d'heure,
+    // et en inventer une ferait dire au journal quelque chose de faux. Mais
+    // celle qui est écrite doit être une vraie heure.
+    for (const r of CHANGELOG) {
+      if (r.heure === undefined) continue;
+      assert.match(r.heure, /^([01]\d|2[0-3]):[0-5]\d$/, `${r.version} : heure « ${r.heure} » mal formée`);
+    }
+  });
+
+  it("chaque pousseur a un lieu, et le lieu donne son fuseau à l'heure", () => {
+    // Une heure sans lieu ne dit rien : Rennes et la Géorgie sont à deux
+    // heures d'écart, et « 00 h 15 » ne raconte pas la même soirée.
+    for (const r of CHANGELOG) {
+      assert.ok(LIEUX[r.pousseur], `${r.version} : ${r.pousseur} n'a pas de lieu`);
     }
   });
 
