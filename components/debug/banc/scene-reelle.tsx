@@ -5,6 +5,8 @@ import { DuelReveal } from "@/components/quiz/duel-reveal";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
 import { etatDeBanc } from "@/lib/reveal/etat-fabrique";
 import type { ReglageApparence } from "@/lib/reveal/reglage";
+import type { CleDeTemps } from "@/lib/duel/reveal-script";
+import { type BlocDeScene, reglagePourBloc, type Vise } from "@/lib/reveal/vise";
 import type { QuestionDuBanc } from "@/lib/reveal/partie-fabriquee";
 
 /**
@@ -51,6 +53,8 @@ export function SceneReelle({
   enonce,
   largeurDuCadre,
   apparence,
+  clesDuScenario,
+  onVise,
 }: {
   questions: QuestionDuBanc[];
   index: number;
@@ -60,6 +64,9 @@ export function SceneReelle({
   largeurDuCadre: number;
   /** Celle qu'on est en train de régler, et non celle que sert le jeu. */
   apparence: ReglageApparence;
+  /** Les temps du scénario affiché : un bloc désigne le sien, pas un générique. */
+  clesDuScenario: readonly CleDeTemps[];
+  onVise: (v: Vise) => void;
 }) {
   const etat = useMemo(
     () => etatDeBanc(questions, index, tMs, enonce, { mien: null, sien: null }),
@@ -71,8 +78,25 @@ export function SceneReelle({
   // seraient pas celles du jeu.
   const echelle = largeurDuCadre > 0 ? Math.min(1, largeurDuCadre / LARGEUR_DE_REFERENCE) : 0.5;
 
+  /**
+   * Survoler un bloc de la scène désigne le réglage qui le pilote.
+   *
+   * Par délégation plutôt que par des poignées posées sur chaque élément : la
+   * scène est le composant du jeu, et lui attacher des gestes de mise au
+   * point l'aurait alourdi pour un usage qui n'est pas le sien. Il porte
+   * seulement des repères inertes (`data-bloc`), et tout le reste est ici.
+   */
+  const designer = (cible: EventTarget | null) => {
+    const bloc = (cible as HTMLElement | null)?.closest?.("[data-bloc]")?.getAttribute("data-bloc");
+    onVise(bloc ? reglagePourBloc(bloc as BlocDeScene, clesDuScenario) : null);
+  };
+
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div
+      className="absolute inset-0 overflow-hidden"
+      onPointerOver={(e) => designer(e.target)}
+      onPointerLeave={() => onVise(null)}
+    >
       <div
         style={{
           width: LARGEUR_DE_REFERENCE,

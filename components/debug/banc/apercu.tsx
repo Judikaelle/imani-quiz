@@ -191,6 +191,8 @@ export function Apercu({
             enonce={ENONCE_DU_BANC}
             largeurDuCadre={largeur}
             apparence={apparence}
+            clesDuScenario={cles}
+            onVise={onVise}
           />
         )}
         <div className={reelle ? "invisible" : undefined}>
