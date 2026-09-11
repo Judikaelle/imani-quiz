@@ -7,6 +7,7 @@ import { MOOD, titleFor } from "@/components/quiz/reveal/headline";
 import { Decompte } from "@/components/quiz/reveal/decompte";
 import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { PlayerColumn } from "@/components/quiz/reveal/player-column";
+import { REGLAGE_ACTIF, type ReglageApparence } from "@/lib/reveal/reglage";
 import { CoucheDeMacarons } from "@/components/quiz/reveal/stickers";
 import { RevealGate } from "@/components/quiz/reveal/reveal-gate";
 import { ScoreBoard } from "@/components/quiz/reveal/score-board";
@@ -22,7 +23,6 @@ import type { DuelResultRow, DuelState, RevealVote } from "@/lib/duel/queries";
 import { activeGroup, revealScript, shownAt, stepAt, stepBoundaries } from "@/lib/duel/reveal-script";
 import { contextesDuProjecteur } from "@/lib/reveal/contexte";
 import { macaronsRendus } from "@/lib/reveal/macarons";
-import { REGLAGE_ACTIF } from "@/lib/reveal/reglage";
 import { CONFIDENCE_RANK } from "@/lib/quiz/confidence";
 
 /**
@@ -68,6 +68,7 @@ export function DuelReveal({
   playFx,
   elapsedMsImpose,
   sansCommandes,
+  apparence: apparenceDonnee,
 }: {
   /**
    * Ce que le projecteur lit d'un duel, et rien de plus.
@@ -106,7 +107,16 @@ export function DuelReveal({
   elapsedMsImpose?: number;
   /** Cache les commandes de partie : le banc a son propre transport. */
   sansCommandes?: boolean;
+  /**
+   * L'apparence à appliquer, ou celle du profil actif.
+   *
+   * Le jeu n'en passe pas : il sert le profil commité, comme le journal des
+   * nouveautés, et non un réglage qu'on pourrait changer sous les joueurs au
+   * milieu d'un duel. Le banc, lui, en essaie une autre.
+   */
+  apparence?: ReglageApparence;
 }) {
+  const apparence = apparenceDonnee ?? REGLAGE_ACTIF.apparence;
   const results = state.results ?? [];
   const index = Math.min(state.revealIndex, Math.max(0, results.length - 1));
   const row: DuelResultRow | undefined = results[index];
@@ -329,6 +339,7 @@ export function DuelReveal({
         />
       )}
 
+      <div style={{ fontSize: `${apparence.scoreTexte}rem` }}>
       <ScoreBoard
         mine={shown.points ? afterMine : beforeMine}
         theirs={shown.points ? afterTheirs : beforeTheirs}
@@ -338,6 +349,7 @@ export function DuelReveal({
         gainedTheirs={pointsOf(row, false)}
         showGains={shown.points}
       />
+      </div>
 
       <div className="mt-3 flex items-center justify-between gap-3">
         {/* Un seul bouton, celui qui fait avancer la partie. Dérouler les
@@ -409,18 +421,27 @@ export function DuelReveal({
           elle filait se ranger, et comparer les deux joueurs demandait de
           relire ailleurs ce qu'on venait de voir. */}
       <div className="mt-3 flex min-h-0 flex-1 flex-col gap-3">
-        <div key={row.question.id} className="duel-curtain candy-card shrink-0 px-6 py-4">
+        <div
+          key={row.question.id}
+          className="duel-curtain candy-card shrink-0 px-6 py-4"
+          style={{ borderRadius: `${apparence.blocRayon}rem` }}
+        >
           {row.question.image && typed >= text.length && (
             // eslint-disable-next-line @next/next/no-img-element -- illustration distante (Wikimedia), pas un asset local optimisable
             <img src={row.question.image} alt="" className="duel-rise mx-auto mb-3 max-h-28 w-auto rounded-xl border-[3px] border-foreground/15 object-contain" />
           )}
+          {/* L'échelle de l'énoncé se pose sur l'enveloppe : la machine à
+              écrire ne prend qu'une classe, et lui ajouter un style pour ce
+              seul usage aurait élargi son contrat sans raison. */}
+          <div style={{ fontSize: `${1.5 * apparence.enonceTexte}rem` }}>
           <MachineAEcrire
             texte={text}
             depuisMs={elapsedMs}
             fenetreMs={TYPING_WINDOW_MS}
             debutMs={TYPING_START_MS}
-            className="line-clamp-3 text-center text-xl font-extrabold leading-snug sm:text-2xl"
+            className="line-clamp-3 text-center font-extrabold leading-snug"
           />
+          </div>
         </div>
 
         {/* shrink-0 : les colonnes prennent la hauteur de leur contenu, et
@@ -431,7 +452,8 @@ export function DuelReveal({
           <PlayerColumn
             who={me}
             avatar={isHost ? state.hostAvatar : state.guestAvatar}
-            tone="var(--candy-p1)"
+            tone={apparence.couleurMien}
+            apparence={apparence}
             side="left"
             stake={myStake}
             choice={isHost ? row.hostChoice : row.guestChoice}
@@ -480,7 +502,8 @@ export function DuelReveal({
           <PlayerColumn
             who={them}
             avatar={isHost ? state.guestAvatar : state.hostAvatar}
-            tone="var(--candy-p2)"
+            tone={apparence.couleurSien}
+            apparence={apparence}
             side="right"
             stake={theirStake}
             choice={isHost ? row.guestChoice : row.hostChoice}

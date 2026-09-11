@@ -91,6 +91,22 @@ export interface ReglageApparence {
   enonceTexte: number;
   /** L'échelle des colonnes des deux joueurs. */
   colonnesTexte: number;
+  /** L'échelle des deux scores, en tête de scène. */
+  scoreTexte: number;
+  /** L'arrondi des blocs, en rem — l'allure générale tient beaucoup à lui. */
+  blocRayon: number;
+  /**
+   * Les teintes des deux joueurs et des deux verdicts.
+   *
+   * Ce sont des chaînes CSS et non des noms de jeton : le banc doit pouvoir
+   * essayer une couleur qui n'existe pas encore dans la palette, sans quoi il
+   * ne servirait qu'à choisir parmi ce qui est déjà décidé. Une valeur qui
+   * n'en est pas une se replie sur le défaut plutôt que de peindre du vide.
+   */
+  couleurMien: string;
+  couleurSien: string;
+  couleurJuste: string;
+  couleurRate: string;
 }
 
 /** Ce qui tient au carton d'annonce et à la frappe de l'énoncé. */
@@ -220,7 +236,20 @@ export const REGLAGE_DEFAUT: ReglageReveal = {
   cartons: { fenetreMs: 5000, frappeDebutMs: 600, frappeFenetreMs: 6000 },
   // Les valeurs d'aujourd'hui : 96 px, c'est `size-24`, et les échelles à 1
   // laissent chaque texte à la taille qu'il avait.
-  apparence: { macaronPx: 96, macaronTexte: 1, enonceTexte: 1, colonnesTexte: 1 },
+  apparence: {
+    macaronPx: 96,
+    macaronTexte: 1,
+    enonceTexte: 1,
+    colonnesTexte: 1,
+    scoreTexte: 1,
+    blocRayon: 1.35,
+    // Les teintes que le projecteur écrivait en dur : les sortir ici ne
+    // change rien à l'écran tant qu'on n'y touche pas.
+    couleurMien: "var(--candy-p1)",
+    couleurSien: "var(--candy-p2)",
+    couleurJuste: "var(--candy-win)",
+    couleurRate: "var(--candy-lose)",
+  },
   macarons: [
     {
       // Le seul qui existait avant le catalogue. Il vit tant que la série
@@ -258,6 +287,29 @@ function echelle(valeur: unknown, defaut: number): number {
   return typeof valeur === "number" && Number.isFinite(valeur) && valeur >= 0.5 && valeur <= 2.5
     ? Math.round(valeur * 100) / 100
     : defaut;
+}
+
+/** Un arrondi reste entre l'angle droit et la pastille. */
+function rayon(valeur: unknown, defaut: number): number {
+  return typeof valeur === "number" && Number.isFinite(valeur) && valeur >= 0 && valeur <= 3
+    ? Math.round(valeur * 100) / 100
+    : defaut;
+}
+
+/**
+ * Une couleur, ou le défaut.
+ *
+ * On ne valide pas la syntaxe CSS — elle est trop vaste, et un profil écrit à
+ * la main a le droit d'essayer `oklch()` ou un dégradé. On écarte seulement ce
+ * qui n'est pas une chaîne, ce qui est vide, et ce qui contient de quoi sortir
+ * d'une valeur de style : un profil est du contenu, et il finit dans un
+ * attribut `style`.
+ */
+function couleur(valeur: unknown, defaut: string): string {
+  if (typeof valeur !== "string") return defaut;
+  const net = valeur.trim();
+  if (net === "" || net.length > 64) return defaut;
+  return /[;{}<>]/.test(net) ? defaut : net;
 }
 
 function pourcent(valeur: unknown, defaut: number): number {
@@ -378,6 +430,12 @@ export function fusionner(brut: unknown): ReglageReveal {
       macaronTexte: echelle(a.macaronTexte, d.apparence.macaronTexte),
       enonceTexte: echelle(a.enonceTexte, d.apparence.enonceTexte),
       colonnesTexte: echelle(a.colonnesTexte, d.apparence.colonnesTexte),
+      scoreTexte: echelle(a.scoreTexte, d.apparence.scoreTexte),
+      blocRayon: rayon(a.blocRayon, d.apparence.blocRayon),
+      couleurMien: couleur(a.couleurMien, d.apparence.couleurMien),
+      couleurSien: couleur(a.couleurSien, d.apparence.couleurSien),
+      couleurJuste: couleur(a.couleurJuste, d.apparence.couleurJuste),
+      couleurRate: couleur(a.couleurRate, d.apparence.couleurRate),
     },
     macarons: macarons.length > 0 ? macarons : d.macarons,
   };

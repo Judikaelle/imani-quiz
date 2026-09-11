@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { DuelReveal } from "@/components/quiz/duel-reveal";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
 import { etatDeBanc } from "@/lib/reveal/etat-fabrique";
+import type { ReglageApparence } from "@/lib/reveal/reglage";
 import type { QuestionDuBanc } from "@/lib/reveal/partie-fabriquee";
 
 /**
@@ -49,6 +50,7 @@ export function SceneReelle({
   tMs,
   enonce,
   largeurDuCadre,
+  apparence,
 }: {
   questions: QuestionDuBanc[];
   index: number;
@@ -56,6 +58,8 @@ export function SceneReelle({
   enonce: string;
   /** Mesurée par le banc : c'est elle qui donne l'échelle. */
   largeurDuCadre: number;
+  /** Celle qu'on est en train de régler, et non celle que sert le jeu. */
+  apparence: ReglageApparence;
 }) {
   const etat = useMemo(
     () => etatDeBanc(questions, index, tMs, enonce, { mien: null, sien: null }),
@@ -89,6 +93,7 @@ export function SceneReelle({
           playFx={(() => {}) as (name: DuelSound, gain?: number) => void}
           elapsedMsImpose={tMs}
           sansCommandes
+          apparence={apparence}
         />
       </div>
     </div>

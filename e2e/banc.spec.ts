@@ -26,3 +26,26 @@ test("le banc joue le vrai projecteur, et sait revenir au schéma", async ({ pag
   await page.getByRole("button", { name: "Réelle" }).click();
   await expect(page.getByText("La bonne réponse")).toBeVisible();
 });
+
+/**
+ * Régler une couleur doit peindre la scène, pas seulement le champ.
+ *
+ * L'apparence vivait dans un profil que seule la couche des macarons lisait :
+ * on pouvait changer une teinte et ne rien voir bouger, ce qui est la pire
+ * façon de régler — on croit que le réglage ne sert à rien, alors qu'il n'est
+ * simplement pas branché.
+ */
+test("une couleur réglée au banc peint le vrai projecteur", async ({ page }) => {
+  await seConnecter(page, "Pierre", "pierre");
+  await page.goto("/debug?onglet=banc");
+  await expect(page.getByText("La bonne réponse")).toBeVisible({ timeout: 20_000 });
+
+  const peinte = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll("*")].some((e) => getComputedStyle(e).borderColor === "rgb(255, 0, 0)"),
+    );
+  expect(await peinte()).toBe(false);
+
+  await page.getByLabel("ta couleur").fill("rgb(255, 0, 0)");
+  await expect.poll(peinte, { timeout: 10_000, message: "la teinte n'a pas atteint la scène" }).toBe(true);
+});
