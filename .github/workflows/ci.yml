@@ -34,8 +34,8 @@ jobs:
 
       # Le build est aussi ce qui typecheck le projet : `tsc --noEmit` seul
       # échoue sur les types que Next génère dans .next/types.
-      # Le build ne touche aucune base : les onze routes sont rendues à la
-      # demande, aucune n'est pré-générée.
+      # Le build ne touche aucune base : tout est rendu à la demande, sauf
+      # /nouveautes et la page 404, qui ne lisent rien.
       - name: Build
         run: npm run build
 
