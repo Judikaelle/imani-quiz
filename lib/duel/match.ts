@@ -8,7 +8,7 @@ import { playerName } from "@/lib/duel/display";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
 import { ALL_THEMES, deciderIssueDuMatch, type MatchThemeMode, RANDOM_THEME, roundsToWin } from "@/lib/duel/match-format";
 import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
-import { collectQuestionsWithTypes } from "@/lib/quiz/queries";
+import { collectQuestionIdsWithTypes } from "@/lib/quiz/queries";
 import { DUEL_TIMER_SECONDS, uniqueCode } from "@/lib/duel/queries";
 import { questionTimerSeconds, scoreDuel } from "@/lib/duel/scoring";
 import { shuffled } from "@/lib/quiz/queries";
@@ -95,7 +95,7 @@ async function createRoundSession(db: DrizzleDb, match: MatchRow, round: number,
  * salle interroge chaque seconde — le match aurait gelé sans rien dire.
  */
 async function randomThemeSlugs(mode: "qcm" | "libre"): Promise<string[]> {
-  const questions = await collectQuestionsWithTypes(getDb());
+  const questions = await collectQuestionIdsWithTypes(getDb());
   const slugs = new Set<string>();
   for (const question of questions) {
     if (question.mode !== mode) continue;

@@ -24,32 +24,33 @@ export interface SessionQuestion {
   documentSlug: string;
 }
 
-export interface QuestionWithTypes extends SessionQuestion {
+/** Ce qu'il faut d'une question pour la tirer : rien de ce qu'elle raconte. */
+export interface QuestionDuTirage {
+  id: string;
+  mode: "qcm" | "libre";
   types: Set<string>;
 }
 
 /**
- * Every question, joined with its document's type slugs (a document can
- * carry several, so the join repeats rows — collapsed here to one entry per
- * question). `cache()`-wrapped for React's per-request dedup, same reasoning
- * as Hyphe's own copy of this function.
+ * Tout le corpus, réduit à ce qui sert à choisir : l'identifiant, le mode, et
+ * les types du document (un document peut en porter plusieurs, d'où la
+ * jointure qui répète les lignes — recollées ici en une entrée par question).
+ *
+ * Trois colonnes, et pas treize. La requête ramenait l'énoncé, les
+ * propositions, l'explication, l'illustration et l'astuce de chaque question
+ * du corpus — soit quelques milliers de lignes de texte traversant le réseau
+ * jusqu'à Turso — pour que ses deux appelants n'en lisent que le mode, les
+ * types, puis l'identifiant des tirées. Le texte des questions retenues est
+ * relu juste après par getQuestionsByIds, qui a son cache pour ça.
+ *
+ * `cache()` de React par-dessus : une création de duel appelle le tirage et
+ * le choix des thèmes, qui passent tous deux par ici.
  */
-export const collectQuestionsWithTypes = cache(async (db: DrizzleDb): Promise<QuestionWithTypes[]> => {
+export const collectQuestionIdsWithTypes = cache(async (db: DrizzleDb): Promise<QuestionDuTirage[]> => {
   const rows = await db
     .select({
       id: quizQuestion.id,
       mode: quizQuestion.mode,
-      question: quizQuestion.question,
-      choices: quizQuestion.choices,
-      answer: quizQuestion.answer,
-      acceptedAnswers: quizQuestion.acceptedAnswers,
-      explanation: quizQuestion.explanation,
-      image: quizQuestion.image,
-      mnemonic: quizQuestion.mnemonic,
-      choiceNotes: quizQuestion.choiceNotes,
-      documentId: document.id,
-      documentTitle: document.title,
-      documentSlug: document.slug,
       typeSlug: entityType.slug,
     })
     .from(quizQuestion)
@@ -58,28 +59,13 @@ export const collectQuestionsWithTypes = cache(async (db: DrizzleDb): Promise<Qu
     .leftJoin(entityType, eq(entityType.id, documentType.typeId))
     .all();
 
-  const byId = new Map<string, QuestionWithTypes>();
+  const byId = new Map<string, QuestionDuTirage>();
   for (const r of rows) {
     const existing = byId.get(r.id);
     if (existing) {
       if (r.typeSlug) existing.types.add(r.typeSlug);
     } else {
-      byId.set(r.id, {
-        id: r.id,
-        mode: r.mode,
-        question: r.question,
-        choices: r.choices,
-        answer: r.answer,
-        acceptedAnswers: r.acceptedAnswers,
-        explanation: r.explanation,
-        image: r.image,
-        mnemonic: r.mnemonic,
-        choiceNotes: r.choiceNotes,
-        documentId: r.documentId,
-        documentTitle: r.documentTitle,
-        documentSlug: r.documentSlug,
-        types: new Set(r.typeSlug ? [r.typeSlug] : []),
-      });
+      byId.set(r.id, { id: r.id, mode: r.mode, types: new Set(r.typeSlug ? [r.typeSlug] : []) });
     }
   }
   return [...byId.values()];
