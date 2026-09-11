@@ -19,7 +19,20 @@ import { MUSIC_VOLUME_EVENT, readMusicVolume, SETTINGS_DEFAULTS } from "@/lib/se
 const KEY = "duel-master-volume";
 const EVENT = "duel:master-volume";
 
-/** Courbe perceptuelle partagée : à mi-course l'oreille attend bien moins que la moitié de l'amplitude. */
+/**
+ * La courbe qui va de la position d'un curseur à une amplitude.
+ *
+ * `<audio>.volume` est une amplitude linéaire, mais l'oreille entend à peu
+ * près logarithmiquement : à mi-course d'un curseur linéaire, la musique sonne
+ * déjà presque aussi fort qu'en haut, et tout ce qui est utilisable se trouve
+ * tassé dans le cinquième du bas. La sensation de volume est divisée par deux
+ * tous les 10 dB environ — un rapport d'amplitude de ~0,32 — d'où la puissance
+ * 5/3, qui met « deux fois moins fort » au milieu du curseur, là où on
+ * l'attend.
+ *
+ * (Cette explication vivait dans components/quiz/duel-play.tsx, où elle ne
+ * documentait plus rien depuis que la fonction est passée ici.)
+ */
 export const VOLUME_CURVE = 5 / 3;
 export const toAmplitude = (position: number) => position ** VOLUME_CURVE;
 
