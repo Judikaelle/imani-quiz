@@ -31,6 +31,7 @@ export function CoucheDeMacarons({
   macarons,
   dans = "ecran",
   onSaisir,
+  vise,
 }: {
   macarons: MacaronRendu[];
   /**
@@ -41,6 +42,8 @@ export function CoucheDeMacarons({
   dans?: "ecran" | "cadre";
   /** Le Banc seul : attraper un macaron pour le déplacer. */
   onSaisir?: (macaron: MacaronRendu, e: React.PointerEvent) => void;
+  /** Le Banc seul : l'identifiant du macaron dont on survole les réglages. */
+  vise?: string;
 }) {
   if (macarons.length === 0) return null;
   const cadre = dans === "cadre";
@@ -69,7 +72,7 @@ export function CoucheDeMacarons({
           onPointerDown={onSaisir ? (e) => onSaisir(m, e) : undefined}
         >
           <span
-            className={`duel-wobble flex flex-col items-center justify-center rounded-full border-[5px] px-2 text-center ${cadre ? "size-16" : "size-24"}`}
+            className={`duel-wobble flex flex-col items-center justify-center rounded-full border-[5px] px-2 text-center ${cadre ? "size-16" : "size-24"}${vise === m.id ? " banc-vise" : ""}`}
             style={{
               background: m.tone,
               borderColor: "rgba(255,255,255,0.9)",

@@ -1323,3 +1323,47 @@ button:not(:disabled),
     animation: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   LE BANC D'ESSAI — outil de développement, jamais servi à un joueur.
+
+   Ce qu'un réglage survolé va changer, désigné sur la scène. On règle en
+   regardant : encore faut-il savoir lequel des sept blocs à l'écran répond au
+   curseur qu'on a sous la souris, et un libellé ne suffit pas — « la
+   révélation » ne dit pas où elle se trouve.
+
+   Le violet est celui du mode debug (--candy-magic) et non l'or : l'or sert
+   déjà aux valeurs, à la tête de lecture et à l'anneau de focus du jeu, et un
+   troisième or aurait rendu les trois illisibles ensemble. Le violet ne porte
+   aucun sens dans la partie — il ne peut donc pas être confondu avec un
+   verdict.
+
+   L'anneau se pose à l'extérieur (`outline` et non `border`) pour ne pas
+   décaler d'un pixel ce qu'il désigne : un bloc qui bouge en le survolant
+   est un bloc qu'on ne peut pas comparer.
+   --------------------------------------------------------------------------- */
+.banc-vise {
+  outline: 3px solid var(--candy-magic);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--candy-magic) 20%, transparent);
+  animation: banc-vise-halo 1.6s ease-in-out infinite;
+}
+
+@keyframes banc-vise-halo {
+  50% {
+    box-shadow: 0 0 0 11px color-mix(in srgb, var(--candy-magic) 9%, transparent);
+  }
+}
+
+/* Le segment de piste que le curseur survolé allonge ou raccourcit. */
+.banc-vise-temps {
+  outline: 3px solid var(--candy-magic);
+  outline-offset: -3px;
+  background: color-mix(in srgb, var(--candy-magic) 26%, transparent) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banc-vise {
+    animation: none;
+  }
+}

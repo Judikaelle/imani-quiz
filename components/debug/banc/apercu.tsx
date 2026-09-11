@@ -8,6 +8,7 @@ import { CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
 import type { MacaronRendu } from "@/lib/reveal/macarons";
 import type { QuestionDuBanc } from "@/lib/reveal/partie-fabriquee";
 import type { ReglageCartons } from "@/lib/reveal/reglage";
+import { blocVise, marque, tempsVise, type Vise } from "@/lib/reveal/vise";
 
 /** Un énoncé assez long pour que la frappe ait le temps de se voir travailler. */
 export const ENONCE_DU_BANC = "Quelle est la capitale de l'Australie, et pourquoi ce n'est pas celle qu'on croit ?";
@@ -48,6 +49,7 @@ export function Apercu({
   cartons,
   onSaisirMacaron,
   cadreRef,
+  vise,
   nomMien,
   nomSien,
 }: {
@@ -63,12 +65,15 @@ export function Apercu({
    * de la hauteur de l'en-tête.
    */
   cadreRef: React.RefObject<HTMLDivElement | null>;
+  /** Le réglage survolé dans le panneau, s'il y en a un. Voir lib/reveal/vise.ts. */
+  vise: Vise;
   nomMien: string;
   nomSien: string;
 }) {
   const shown: RevealShown = shownAt(q.script, stepAt(q.script, t));
   const groupe = activeGroup(shown);
   const total = q.script.totalMs;
+  const bloc = blocVise(vise);
 
   // Le premier temps de la question n'est pas toujours le premier du
   // scénario : « Dernière question ! » lui vole la place, en silence.
@@ -84,7 +89,7 @@ export function Apercu({
     const ms = mien ? q.facts.msA : q.facts.msB;
     const teinte = !shown.answer ? "var(--border)" : juste ? "var(--candy-win)" : "var(--candy-lose)";
     return (
-      <div className="flex min-w-0 flex-col gap-2 rounded-xl border-[3px] border-border bg-card p-3">
+      <div className={`flex min-w-0 flex-col gap-2 rounded-xl border-[3px] border-border bg-card p-3${marque(bloc === "colonnes")}`}>
         <p className="flex items-baseline justify-between gap-2 text-sm font-black">
           <span className="truncate">{mien ? nomMien : nomSien}</span>
           <span className="font-mono text-[0.65rem] font-normal text-muted-foreground">
@@ -110,14 +115,14 @@ export function Apercu({
         {/* Le carton du scénario, quand il en a un et que son temps est venu. */}
         {q.script.label !== "" && (
           <p
-            className="absolute left-1/2 top-3 -translate-x-1/2 rounded-full border-2 px-3 py-0.5 text-[0.7rem] font-black"
+            className={`absolute left-1/2 top-3 -translate-x-1/2 rounded-full border-2 px-3 py-0.5 text-[0.7rem] font-black${marque(bloc === "carton")}`}
             style={{ borderColor: "var(--candy-gold)", color: "var(--candy-gold)" }}
           >
             {q.script.label}
           </p>
         )}
 
-        <p className="absolute inset-x-8 top-12 rounded-xl border-[3px] border-border bg-card px-4 py-3 text-base font-black leading-snug">
+        <p className={`absolute inset-x-8 top-12 rounded-xl border-[3px] border-border bg-card px-4 py-3 text-base font-black leading-snug${marque(bloc === "enonce")}`}>
           {enonce}
           {enTrainDEcrire && <span className="duel-caret ml-0.5 inline-block h-[1em] w-[3px] align-[-2px]" style={{ background: "var(--candy-gold)" }} />}
         </p>
@@ -128,7 +133,7 @@ export function Apercu({
         </div>
 
         <div
-          className={`absolute inset-x-8 bottom-4 flex items-center justify-center gap-5 rounded-xl border-[3px] border-border bg-card px-4 py-2 font-black ${shown.points ? "" : "opacity-30"}`}
+          className={`absolute inset-x-8 bottom-4 flex items-center justify-center gap-5 rounded-xl border-[3px] border-border bg-card px-4 py-2 font-black ${shown.points ? "" : "opacity-30"}${marque(bloc === "tableau")}`}
         >
           <span>
             {nomMien} <span className="font-mono">{shown.points ? q.apresMien : q.avantMien}</span>
@@ -139,7 +144,12 @@ export function Apercu({
           </span>
         </div>
 
-        <CoucheDeMacarons macarons={macarons} dans="cadre" onSaisir={onSaisirMacaron} />
+        <CoucheDeMacarons
+          macarons={macarons}
+          dans="cadre"
+          onSaisir={onSaisirMacaron}
+          vise={vise?.quoi === "macaron" ? vise.id : undefined}
+        />
       </div>
 
       {/* La piste : un segment par temps, à sa durée, coloré par son chapitre. */}
@@ -148,7 +158,7 @@ export function Apercu({
           {q.script.steps.map((s, i) => (
             <div
               key={`${i}-${s.ms}`}
-              className="flex min-w-0 flex-col justify-center border-r-2 border-border px-2 last:border-r-0"
+              className={`flex min-w-0 flex-col justify-center border-r-2 border-border px-2 last:border-r-0${marque(tempsVise(vise, s.cle), "banc-vise-temps")}`}
               style={{ flex: s.ms, background: TEINTE_DU_GROUPE[activeGroup(shownAt(q.script, i))] }}
             >
               <span className="truncate text-[0.65rem] font-black">{nomDuTemps(q.script.steps[i].add, i, q.script.lastCall)}</span>

@@ -21,6 +21,7 @@ import { macaronsRendus, type MacaronRendu } from "@/lib/reveal/macarons";
 import { fabriquerPartie } from "@/lib/reveal/partie-fabriquee";
 import { REGLAGE_ACTIF, type ReglageReveal } from "@/lib/reveal/reglage";
 import { CAS, type NomDeCas } from "@/lib/reveal/cas";
+import type { Vise } from "@/lib/reveal/vise";
 
 const CHRONO_MS = 15_000;
 const ONGLETS = [
@@ -75,6 +76,10 @@ export function Banc() {
   const [onglet, setOnglet] = useState<Onglet>("temps");
   const [selMac, setSelMac] = useState(0);
   const [forcer, setForcer] = useState(false);
+  // Ce qu'un réglage survolé va changer, désigné sur la scène. Voir
+  // lib/reveal/vise.ts : douze curseurs les uns sous les autres, et « la
+  // révélation » ne dit pas où elle se trouve à l'écran.
+  const [vise, setVise] = useState<Vise>(null);
   const scene = useRef<HTMLDivElement>(null);
 
   const poser = useCallback((suite: ReglageReveal) => {
@@ -111,6 +116,10 @@ export function Banc() {
     },
     shown,
   );
+
+  // Les temps que le scénario affiché emploie : le panneau éteint les autres,
+  // qu'on tournerait sans rien voir bouger.
+  const employes = useMemo(() => new Set(q.script.steps.map((s) => s.cle as string)), [q.script]);
 
   const macaronChoisi = reglage.macarons[selMac]?.id;
   const macarons = macaronsRendus(
@@ -211,7 +220,7 @@ export function Banc() {
   const bouton = "candy-btn bg-card px-3 py-1.5 text-[0.7rem]";
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_23rem]">
+    <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_24rem] 2xl:grid-cols-[minmax(0,1fr)_27rem]">
       <section className="flex min-w-0 flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <label className="flex items-center gap-2 text-[0.7rem] font-bold text-muted-foreground">
@@ -254,6 +263,7 @@ export function Banc() {
           cartons={reglage.cartons}
           onSaisirMacaron={saisir}
           cadreRef={scene}
+          vise={vise}
           nomMien="Toi"
           nomSien="Pierre"
         />
@@ -310,9 +320,17 @@ export function Banc() {
           />
         </div>
 
-        {onglet === "temps" && <PanneauTemps reglage={reglage} onChange={poser} />}
+        {onglet === "temps" && <PanneauTemps reglage={reglage} onChange={poser} onVise={setVise} employes={employes} />}
         {onglet === "macarons" && (
-          <PanneauMacarons reglage={reglage} onChange={poser} selection={selMac} onSelection={setSelMac} forcer={forcer} onForcer={setForcer} />
+          <PanneauMacarons
+            reglage={reglage}
+            onChange={poser}
+            selection={selMac}
+            onSelection={setSelMac}
+            forcer={forcer}
+            onForcer={setForcer}
+            onVise={setVise}
+          />
         )}
         {onglet === "profils" && (
           <PanneauProfils

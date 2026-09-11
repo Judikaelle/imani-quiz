@@ -26,6 +26,23 @@ export interface ChangeEntry {
  */
 export type Pousseur = "Tony" | "Pierre";
 
+/**
+ * D'où chacun pousse.
+ *
+ * Ce n'est pas de la coquetterie : les deux ne sont pas dans le même fuseau —
+ * ailleurs est à UTC+2, ailleurs à UTC+4, et git le confirme dans le décalage
+ * de chaque commit. Une heure sans son lieu ne dit donc rien. « 00 h 15 »
+ * depuis ailleurs est une nuit de travail ; la même heure lue ailleurs
+ * serait 22 h 15, et l'histoire n'est pas la même.
+ *
+ * Attaché à la personne et non à la livraison : c'est un fait stable, et une
+ * ligne à changer le jour où l'un déménage.
+ */
+export const LIEUX: Record<Pousseur, string> = {
+  Tony: "ailleurs",
+  Pierre: "ailleurs",
+};
+
 export interface Release {
   /**
    * Où l'on en est de la route vers la v1.
@@ -56,6 +73,19 @@ export interface Release {
    * changé. Si le jour n'a pas encore sa livraison, en ouvrir une.
    */
   date: string;
+  /**
+   * L'heure de la poussée, « HH:MM », dans le fuseau de qui l'a poussée —
+   * donc à lire avec {@link LIEUX}.
+   *
+   * FACULTATIVE, ET C'EST LE POINT. Six des premières livraisons ont été
+   * écrites en lot plus tard (voir le commit « Rend au journal les dates de
+   * son travail ») : leur heure n'existe nulle part, et l'inventer ferait
+   * exactement ce que ce fichier reproche à un journal en base — annoncer
+   * avec aplomb quelque chose qui n'est pas arrivé. Les dix autres viennent
+   * du commit qui a introduit leur numéro, quand il tombe bien le jour
+   * déclaré.
+   */
+  heure?: string;
   title: string;
   /** Qui l'a poussée sur `main`. Voir {@link Pousseur}. */
   pousseur: Pousseur;
@@ -97,15 +127,19 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.28.2",
     date: "2026-09-11",
-    title: "La source d'une erreur se clique",
+    heure: "00:20",
     pousseur: "Pierre",
+    title: "La source d'une erreur se clique",
     entries: [
       { kind: "changement", text: "**Sur « Mes erreurs », la source d'une explication est devenue un mot sur lequel appuyer** — « Wikipédia » plutôt que cent vingt caractères d'adresse. Elle s'affichait en entier au bout de chaque carte : illisible, incliquable, et sans coupure où revenir à la ligne." },
+      { kind: "ajout", text: "**Chaque livraison dit désormais son heure et son lieu** — celle-ci est partie à 00 h 20, ailleurs. Les deux qui poussent ne sont pas dans le même fuseau : une heure sans son lieu ne dit pas si c'était une pause déjeuner ou une nuit blanche." },
+      { kind: "changement", text: "**Les livraisons les plus anciennes n'affichent pas d'heure**, et c'est voulu : elles ont été écrites en lot, après coup. Leur inventer une heure ferait dire au journal quelque chose qui n'est pas arrivé." },
     ],
   },
   {
     version: "0.28.1",
     date: "2026-09-10",
+    heure: "19:54",
     pousseur: "Tony",
     title: "La signature du studio",
     entries: [
@@ -117,6 +151,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.28.0",
     date: "2026-09-09",
+    heure: "10:53",
     pousseur: "Pierre",
     title: "Des options qu'on parcourt du regard",
     entries: [
@@ -129,6 +164,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.27.0",
     date: "2026-09-08",
+    heure: "10:04",
     pousseur: "Pierre",
     title: "Un menu qui pose la question courte",
     entries: [
@@ -140,6 +176,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.26.1",
     date: "2026-09-07",
+    heure: "20:20",
     pousseur: "Pierre",
     title: "L'entraînement s'ouvre aussi aux comptes de démonstration",
     entries: [
@@ -149,6 +186,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.26.0",
     date: "2026-09-05",
+    heure: "19:38",
     pousseur: "Pierre",
     title: "L'entraînement, seul et à ton rythme",
     entries: [
@@ -163,6 +201,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.25.2",
     date: "2026-09-02",
+    heure: "16:55",
     pousseur: "Pierre",
     title: "Un bilan qui dit d'où viennent les points",
     entries: [
@@ -178,6 +217,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.25.1",
     date: "2026-09-01",
+    heure: "00:15",
     pousseur: "Pierre",
     title: "Une course pour départager, et la dernière question annoncée",
     entries: [
@@ -216,6 +256,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.25.0",
     date: "2026-08-31",
+    heure: "22:23",
     pousseur: "Pierre",
     title: "Un nouveau barème, et un projecteur qui se regarde à deux",
     entries: [
@@ -246,6 +287,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.24.0",
     date: "2026-08-30",
+    heure: "09:53",
     pousseur: "Pierre",
     title: "Un mode debug, et des versions qui tiennent la distance",
     entries: [
@@ -274,6 +316,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.23.3",
     date: "2026-08-28",
+    heure: "17:26",
     pousseur: "Pierre",
     title: "Onze parcours joués à chaque changement",
     entries: [
