@@ -156,9 +156,13 @@ Le dépôt tourne **sans aucun secret** : le démarrage rapide ci-dessus suffit
 pour développer, jouer et lancer toute la suite. Les identifiants Turso ne
 servent qu'aux bases hébergées, et personne n'en a besoin pour contribuer.
 
-On pousse **directement sur `main`**, et Vercel déploie en production dans la
-foulée — sans attendre l'intégration continue. Le garde-fou est donc avant la
-poussée : un hook `pre-push` ([`.githooks/pre-push`](.githooks/pre-push)) lance
+On pousse **directement sur `main`**, et le déploiement attend que
+l'intégration continue soit verte : Vercel ne déploie plus sur poussée (voir
+[Qui peut déclencher un déploiement](#qui-peut-déclencher-un-déploiement)),
+c'est la CI qui s'en charge une fois le lint, les tests et les parcours passés.
+Une poussée rouge ne part donc plus en production — mais elle laisse `main`
+cassé pour l'autre personne, et le hook `pre-push`
+([`.githooks/pre-push`](.githooks/pre-push)) reste la première ligne : il lance
 le lint, les tests unitaires et la construction, et refuse la poussée au
 premier rouge. Une dizaine de secondes.
 
@@ -167,14 +171,13 @@ son script `prepare` qui branche le hook, et ce branchement est local à chaque
 clone. `npm test` échoue s'il manque, plutôt que de laisser passer des
 poussées non vérifiées en silence.
 
-Les **36 parcours** de bout en bout n'y sont pas : cinq minutes et demie et
+Les **42 parcours** de bout en bout n'y sont pas : cinq minutes et demie et
 deux navigateurs, trop pour être payées à chaque poussée. Ils tournent en
-intégration continue après la poussée
-([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) — donc un défaut de
-jeu se voit un quart d'heure plus tard, alors qu'il est déjà déployé.
-**Inutile de les rejouer avant de pousser** : c'est la CI qui les joue, et elle
-seule décide de ce qui part en production. Ils servent ici de moyen de mise au
-point pendant qu'on travaille — un fichier, un moteur, pas la suite entière.
+intégration continue ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)),
+et c'est elle qui tient la porte de la production. **Inutile de les rejouer
+avant de pousser** : c'est la seule exécution qui décide de quelque chose. Ils
+servent ici de moyen de mise au point pendant qu'on travaille — un fichier, un
+moteur, pas la suite entière.
 
 Les conventions du projet — un test avec chaque correctif, le journal des
 nouveautés, les migrations manuelles — sont dans [`AGENTS.md`](AGENTS.md), que
@@ -197,7 +200,7 @@ proxy.ts           garde d'authentification sur toutes les routes
 ```
 
 **La logique pure vit dans `lib/`** et c'est elle qui porte l'essentiel des
-428 tests : score, format des manches, script du reveal, tolérance
+583 tests : score, format des manches, script du reveal, tolérance
 orthographique. Les composants n'en font que l'affichage.
 
 Ce qui ne peut pas être testé purement — l'arbitrage — l'est sur une base
@@ -209,11 +212,16 @@ participation et l'enchaînement des manches d'un Playoffs.
 ### Le déroulé d'un duel
 
 Il n'y a **pas de websocket**. Chaque client interroge `/api/duel/[id]` une
-fois par seconde, et c'est cette lecture qui fait aussi office d'arbitre :
-`getDuelState` vérifie au passage si la question courante est réglée — les
-deux joueurs ont répondu et misé, ou le chrono a expiré — et fait avancer la
-partie si oui. Le statut suit `waiting → playing → finished`, plus
-`abandoned`.
+fois par seconde, et la route fait deux choses à la suite : `refereeDuel`
+regarde si la question courante est réglée — les deux joueurs ont répondu et
+noté leur certitude, ou la grâce a expiré — et fait avancer la partie si oui,
+puis `readDuelState` rend l'état. **Lire n'écrit rien** : la séparation est
+récente, et un test le vérifie plutôt que de s'en remettre à la relecture.
+
+`doitArbitrer` réserve l'arbitrage à l'hôte, l'invité ne reprenant la main que
+si une question reste ouverte au-delà de sa grâce — sans quoi deux sondages
+refaisaient chaque seconde le même travail. Le statut suit
+`waiting → playing → finished`, plus `abandoned`.
 
 L'horloge fait autorité côté serveur. Le client n'envoie que **ce qu'il a
 répondu** ; `submitDuelAnswer` corrige lui-même la réponse et mesure lui-même
@@ -221,11 +229,17 @@ le temps écoulé.
 
 ### Le score
 
-Une bonne réponse vaut une base fixe, plus un bonus proportionnel au temps
-restant, le tout multiplié par la série en cours et par la certitude
-annoncée. Une mauvaise réponse fait redescendre la série d'un cran ; deux
-d'affilée la brisent. Tout est dans [`lib/duel/scoring.ts`](lib/duel/scoring.ts),
-les barèmes en constantes commentées en tête de fichier.
+Des entiers, et rien que des entiers : un joueur doit pouvoir suivre son
+propre score de tête. Toute question rapporte une base ; une bonne réponse
+ajoute autant ; le plus rapide des deux gagne un point, à condition que les
+deux aient juste ; la série en ajoute jusqu'à quatre. La certitude annoncée
+ajoute ou retire, et la punition croît plus vite que la récompense — se
+tromper les yeux fermés efface la base entière.
+
+Le chrono, lui, **ne ferme plus la question** : il ouvre une saignée, qui
+prélève sur le score acquis un tic toutes les trois secondes, de plus en plus
+cher. Tout est dans [`lib/duel/scoring.ts`](lib/duel/scoring.ts), les barèmes
+en constantes commentées en tête de fichier.
 
 ## Base de données
 
@@ -240,7 +254,7 @@ d'écrire** :
 
 | Base | Tables | Régime |
 |---|---|---|
-| Jeu | `duel_session`, `duel_answer`, `duel_match` | écrite et migrée par Tricky Quiz seul |
+| Jeu | `duel_session`, `duel_answer`, `duel_match`, `solo_session`, `solo_answer`, `app_error` | écrite et migrée par Tricky Quiz seul |
 | Contenu | `quiz_question`, `document`, `document_type`, `entity_type` | appartient à Hyphe — lue seulement, jamais migrée d'ici |
 
 Ce découpage est possible parce qu'**aucune jointure ne traverse les deux
@@ -323,132 +337,6 @@ poussée de qui n'est pas membre : Vercel tente, et refuse, avant même de lire
 le dépôt. Elle est sans effet — seul le déploiement de la CI compte — mais
 elle envoie un courriel, que ses réglages de notification permettent de taire.
 
-## Architecture
-
-```
-app/
-  (menu)/          menu principal et écrans de configuration
-  duel/[id]/       la salle de duel
-  duel/match/[id]/ un Best of 3/5/7 (plusieurs duels enchaînés)
-  api/duel/…       état du duel, interrogé une fois par seconde
-  *//actions.ts    server actions — seule voie d'écriture
-components/quiz/   l'interface de jeu, dont reveal/ pour le projecteur final
-lib/duel/          moteur : tirage, arbitrage, score, script du reveal
-lib/quiz/          notation d'une réponse, échelle de certitude
-lib/db/            schéma Drizzle et migrations
-proxy.ts           garde d'authentification sur toutes les routes
-```
-
-**La logique pure vit dans `lib/`** et c'est elle qui porte l'essentiel des
-428 tests : score, format des manches, script du reveal, tolérance
-orthographique. Les composants n'en font que l'affichage.
-
-Ce qui ne peut pas être testé purement — l'arbitrage — l'est sur une base
-SQLite temporaire montée par [`lib/test-support/db.ts`](lib/test-support/db.ts) :
-même client libsql qu'en production, mêmes contraintes d'intégrité, migrations
-comprises. C'est ce qui couvre la notation côté serveur, les gardes de
-participation et l'enchaînement des manches d'un Playoffs.
-
-### Le déroulé d'un duel
-
-Il n'y a **pas de websocket**. Chaque client interroge `/api/duel/[id]` une
-fois par seconde, et c'est cette lecture qui fait aussi office d'arbitre :
-`getDuelState` vérifie au passage si la question courante est réglée — les
-deux joueurs ont répondu et misé, ou le chrono a expiré — et fait avancer la
-partie si oui. Le statut suit `waiting → playing → finished`, plus
-`abandoned`.
-
-L'horloge fait autorité côté serveur. Le client n'envoie que **ce qu'il a
-répondu** ; `submitDuelAnswer` corrige lui-même la réponse et mesure lui-même
-le temps écoulé.
-
-### Le score
-
-Une bonne réponse vaut une base fixe, plus un bonus proportionnel au temps
-restant, le tout multiplié par la série en cours et par la certitude
-annoncée. Une mauvaise réponse fait redescendre la série d'un cran ; deux
-d'affilée la brisent. Tout est dans [`lib/duel/scoring.ts`](lib/duel/scoring.ts),
-les barèmes en constantes commentées en tête de fichier.
-
-## Base de données
-
-Le schéma est piloté par Drizzle depuis [`lib/db/schema.ts`](lib/db/schema.ts) :
-modifier le schéma, `npm run db:generate`, committer la migration produite,
-`npm run db:migrate`.
-
-### Deux bases, séparées par le droit d'écriture
-
-Le partage ne suit pas l'emplacement des données mais **qui a le droit
-d'écrire** :
-
-| Base | Tables | Régime |
-|---|---|---|
-| Jeu | `duel_session`, `duel_answer`, `duel_match` | écrite et migrée par Tricky Quiz seul |
-| Contenu | `quiz_question`, `document`, `document_type`, `entity_type` | appartient à Hyphe — lue seulement, jamais migrée d'ici |
-
-Ce découpage est possible parce qu'**aucune jointure ne traverse les deux
-domaines** (les trois du code partent toutes de `quiz_question`) et qu'aucune
-clé étrangère n'en sort : `duel_session → duel_match`, `duel_answer →
-duel_session`, rien d'autre. Deux connexions suffisent donc, sans réécrire une
-requête — voir `getDb()` et `getDuelDb()` dans
-[`lib/db/client.ts`](lib/db/client.ts).
-
-Il règle au passage un piège : les deux dépôts écrivaient dans la même table
-`__drizzle_migrations`, et Drizzle n'applique que les migrations postérieures
-à la dernière connue. Une migration de Hyphe pouvait donc faire **sauter en
-silence** une migration de Tricky Quiz. Chacun a désormais la sienne.
-
-Les questions restent partagées, avec une source de vérité unique : Hyphe, là
-où elles sont rédigées. Le couplage qui subsiste est celui de la forme de
-`quiz_question`, atténué par le fait que Tricky Quiz n'en sélectionne que les
-colonnes dont il a besoin.
-
-`lib/db/schema.ts` décrit encore les deux domaines ;
-[`lib/db/duel-schema.ts`](lib/db/duel-schema.ts) en isole ce que Tricky Quiz
-possède, et c'est lui seul que drizzle-kit lit pour produire les migrations de
-la base de jeu.
-
-## Déploiement (Vercel)
-
-Aucune configuration particulière : le projet se déploie tel quel. Renseigner
-les quatre variables d'environnement dans les réglages du projet. Elles sont
-lues au premier accès puis mémorisées pour la durée de vie de l'instance, donc
-**les modifier demande un redéploiement** pour être prise en compte.
-
-### Qui peut déclencher un déploiement
-
-Vercel déploie sur poussée, mais **seulement pour le propriétaire du compte**.
-Une poussée de l'autre personne du dépôt est refusée — « Deployment was
-blocked » — et la production reste sur le commit précédent sans que git n'ait
-rien signalé. Son travail ne part alors qu'à la poussée suivante, faite par
-quelqu'un d'autre.
-
-Le contournement est un **crochet de déploiement**, appelé par l'intégration
-continue une fois tout vert (travail `deployer` dans
-[`ci.yml`](.github/workflows/ci.yml)). Il n'a pas d'auteur : il déclenche sous
-le compte qui l'a créé, quelle que soit la personne qui pousse — et il attend
-les tests, ce que le déploiement automatique de Vercel ne fait pas.
-
-Deux gestes, une fois pour toutes, par le propriétaire du compte :
-
-1. Vercel → le projet → Settings → Git → **Deploy Hooks** : en créer un sur la
-   branche `main`, et copier l'URL.
-2. GitHub → le dépôt → Settings → Secrets and variables → Actions : la coller
-   dans un secret nommé **`VERCEL_DEPLOY_HOOK`**.
-
-Sans ce secret le travail ne fait rien et l'annonce dans le journal de la CI —
-mieux vaut un déploiement manquant et visible qu'une intégration rouge pour un
-réglage.
-
-Le déploiement automatique de Vercel est **coupé sur `main`**, par
-[`vercel.json`](vercel.json) : sans cela chaque poussée déploierait deux fois,
-dont une immédiatement, sans attendre les tests. C'est par cette porte que du
-code rouge est parti en production le 2026-09-07. Les crochets, eux, ne
-dépendent pas de l'intégration Git et continuent de fonctionner.
-
-**Le jour où plus rien ne se déploie**, c'est le premier endroit à regarder :
-remettre `true` dans ce fichier rend la main à Vercel le temps de comprendre.
-
 Deux points propres à Next 16, à ne pas confondre avec les versions
 antérieures :
 
@@ -466,7 +354,9 @@ antérieures :
 - **Sondage à 1 s.** Deux joueurs consomment ~2 requêtes/s pendant toute la
   partie, chacune déclenchant plusieurs lectures Turso. Tenable à deux, à
   revoir avant toute montée en charge.
-- **`collectQuestionsWithTypes` charge le pool entier en mémoire** à chaque
-  création de duel, pour en tirer les questions.
+- **`collectQuestionIdsWithTypes` charge le pool entier en mémoire** à chaque
+  création de duel, pour en tirer les questions. Il n'en lit plus que
+  l'identifiant, le mode et les types — trois colonnes au lieu de treize — mais
+  c'est toujours une ligne par question du corpus.
 - **Pas d'inscription ni de récupération de mot de passe** : le roster est une
   variable d'environnement.
