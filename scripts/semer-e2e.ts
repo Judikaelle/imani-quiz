@@ -35,12 +35,10 @@ async function main() {
       // corpus en contient, et c'est le genre de question qui poussait la
       // mise en page hors de l'écran. Un parcours la joue (voir duel.spec.ts).
       const longue = i === 7;
-      await db
-        .insert(quizQuestion)
-        .values({
+      const fiche = {
           id: `${theme.slug}-q${i}`,
           documentId: docId,
-          mode: "qcm",
+          mode: "qcm" as const,
           question: longue
             ? "Quelle est la différence entre un animal homéotherme (endotherme) et un animal poïkilotherme (ectotherme), et pourquoi cette distinction compte-t-elle en physiologie comparée ?"
             : `${theme.nom} — question ${i + 1} ?`,
@@ -55,14 +53,23 @@ async function main() {
           answer: longue
             ? "L'homéotherme maintient une température interne constante grâce à sa propre production de chaleur ; le poïkilotherme dépend de la température du milieu extérieur"
             : "A",
-          // Une explication comme le corpus en produit : une description, sa
-          // source, et une adresse sans la moindre coupure où revenir à la
-          // ligne. C'est elle qui débordait de la carte au projecteur, et
-          // c'est elle qui garde le parcours honnête.
+          // Une explication comme le corpus en produit : une description, une
+          // grandeur, sa source, et une adresse sans la moindre coupure où
+          // revenir à la ligne. L'adresse débordait de la carte au projecteur ;
+          // la grandeur est ce que les écrans mettent en gras, et sans elle
+          // aucun parcours ne pourrait vérifier qu'ils le font.
           explanation:
-            "Une explication de contrôle, assez longue pour tenir sur deux lignes dans la carte. Source : https://fr.wikipedia.org/wiki/Jeux_olympiques_d%27%C3%A9t%C3%A9_de_1896",
-        })
-        .onConflictDoNothing()
+            "Une explication de contrôle, assez longue pour tenir sur deux lignes dans la carte, et qui porte une grandeur : 90 % des cas s'y rangent. Source : https://fr.wikipedia.org/wiki/Jeux_olympiques_d%27%C3%A9t%C3%A9_de_1896",
+      };
+      await db
+        .insert(quizQuestion)
+        .values(fiche)
+        // Mise à jour, et non ignorée : l'intégration continue part d'une base
+        // vierge, mais pas une machine de développement. Modifier une question
+        // du semis n'y produisait donc aucun effet, et le parcours continuait
+        // de jouer l'ancien texte — un piège qui coûte une demi-heure avant
+        // qu'on ne soupçonne la graine.
+        .onConflictDoUpdate({ target: quizQuestion.id, set: fiche })
         .run();
     }
   }

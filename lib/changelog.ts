@@ -136,6 +136,17 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.29.1",
+    date: "2026-09-11",
+    heure: "12:45",
+    pousseur: "Pierre",
+    title: "Les faits ressortent d'une explication",
+    entries: [
+      { kind: "changement", text: "**Dans une explication, les grandeurs passent en gras** — « 90 % des séismes », « les trois quarts des volcans », « 1789 ». On lit une explication après coup, quand on vient de se tromper ou de tomber juste : l'œil y cherche le fait à retenir, pas la phrase qui le porte." },
+      { kind: "changement", text: "**Trois au maximum, et rien quand il n'y a pas de grandeur.** Une phrase toute grasse ne souligne plus rien, et un surlignage qui se trompe attire l'œil sur du vide — pire, il laisse croire que l'essentiel est ailleurs." },
+    ],
+  },
+  {
     version: "0.29.0",
     date: "2026-09-11",
     heure: "10:00",
