@@ -136,6 +136,17 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.28.5",
+    date: "2026-09-11",
+    heure: "08:49",
+    pousseur: "Tony",
+    title: "Le journal fait signe",
+    entries: [
+      { kind: "ajout", text: "**Un petit point doré cligne sur « Nouveautés » quand une livraison n'a pas encore été lue.** Le numéro de version affiché à côté ne se remarquait pas : une nouveauté pouvait passer inaperçue de qui elle concernait le plus. Il s'éteint dès qu'on ouvre le journal, et revient à la livraison suivante." },
+      { kind: "ajout", text: "**Discret à dessein** — un clignement toutes les trois secondes, pas un badge rouge qui bat sans arrêt. Le journal est une invitation, pas une alerte ; et sur un appareil réglé pour réduire les animations, le point reste simplement allumé." },
+    ],
+  },
+  {
     version: "0.28.4",
     date: "2026-09-11",
     heure: "02:41",

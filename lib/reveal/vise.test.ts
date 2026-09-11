@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import type { CleDeTemps } from "@/lib/duel/reveal-script";
 import { REGLAGE_DEFAUT } from "@/lib/reveal/reglage";
-import { blocVise, macaronVise, marque, tempsVise, type Vise } from "./vise";
+import { blocVise, macaronVise, marque, memeCible, reglagePourBloc, tempsVise, type Vise } from "./vise";
 
 /** Les clés que le profil déclare, à plat — celles que le scénario peut poser sur un temps. */
 function toutesLesCles(): CleDeTemps[] {
@@ -74,6 +74,56 @@ describe("tempsVise et macaronVise", () => {
   it("ne reconnaissent rien quand rien n'est survolé", () => {
     assert.equal(tempsVise(null, "points"), false);
     assert.equal(macaronVise(null, "serie"), false);
+  });
+});
+
+describe("reglagePourBloc — de l'élément vers son réglage", () => {
+  it("rend le temps que le scénario affiché emploie vraiment", () => {
+    // « Le pari perdu » a son propre décompte : désigner le décompte
+    // générique enverrait vers un curseur qui ne change rien à ce qu'on
+    // regarde.
+    const pariPerdu: CleDeTemps[] = ["question", "pariPerdu.miseDuHardi", "pariPerdu.verdict", "pariPerdu.points"];
+    assert.deepEqual(reglagePourBloc("tableau", pariPerdu), { quoi: "temps", cle: "pariPerdu.points" });
+    const ordinaire: CleDeTemps[] = ["question", "revelation", "points"];
+    assert.deepEqual(reglagePourBloc("tableau", ordinaire), { quoi: "temps", cle: "points" });
+  });
+
+  it("rend l'énoncé pour l'énoncé, les colonnes pour les colonnes", () => {
+    const cles: CleDeTemps[] = ["question", "revelation", "points"];
+    assert.deepEqual(reglagePourBloc("enonce", cles), { quoi: "temps", cle: "question" });
+    assert.deepEqual(reglagePourBloc("colonnes", cles), { quoi: "temps", cle: "revelation" });
+  });
+
+  it("retombe sur la fenêtre du carton quand le scénario n'a pas d'annonce", () => {
+    // « Dernière question ! » n'existe que sur la dernière : partout ailleurs
+    // le carton n'a pas de temps à lui, mais sa durée d'affichage vaut
+    // toujours quelque chose.
+    assert.deepEqual(reglagePourBloc("carton", ["question", "points"]), { quoi: "carton", cle: "fenetreMs" });
+    assert.deepEqual(reglagePourBloc("carton", ["dernierAppel", "question"]), { quoi: "temps", cle: "dernierAppel" });
+  });
+
+  it("rend null quand aucun réglage du scénario ne touche ce bloc", () => {
+    assert.equal(reglagePourBloc("tableau", ["question"]), null);
+  });
+
+  it("boucle avec blocVise : ce qu'il désigne le redésigne", () => {
+    // Les deux sens doivent se répondre, sinon survoler un curseur allumerait
+    // un bloc qui, survolé, renverrait vers un autre curseur.
+    const cles: CleDeTemps[] = ["question", "revelation", "points", "frise"];
+    for (const bloc of ["enonce", "colonnes", "tableau"] as const) {
+      const v = reglagePourBloc(bloc, cles);
+      assert.equal(blocVise(v), bloc, `${bloc} ne boucle pas`);
+    }
+  });
+});
+
+describe("memeCible", () => {
+  it("reconnaît deux désignations du même réglage", () => {
+    assert.equal(memeCible({ quoi: "temps", cle: "points" }, { quoi: "temps", cle: "points" }), true);
+    assert.equal(memeCible({ quoi: "temps", cle: "points" }, { quoi: "temps", cle: "question" }), false);
+    assert.equal(memeCible({ quoi: "carton", cle: "fenetreMs" }, { quoi: "temps", cle: "points" }), false);
+    assert.equal(memeCible({ quoi: "macaron", id: "serie" }, { quoi: "macaron", id: "serie" }), true);
+    assert.equal(memeCible(null, { quoi: "temps", cle: "points" }), false);
   });
 });
 

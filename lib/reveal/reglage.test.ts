@@ -36,6 +36,47 @@ describe("fusionner — un profil incomplet retombe sur le défaut", () => {
   });
 });
 
+describe("fusionner — les tailles", () => {
+  it("un brouillon d'avant les tailles retombe sur les tailles d'origine", () => {
+    // Le cas qui compte : Tony et Pierre ont chacun un brouillon enregistré
+    // avant que la section existe. Sans ce repli, le Banc lirait
+    // `reglage.apparence[cle]` sur `undefined` et ne s'ouvrirait plus du tout.
+    // Vu rouge en retirant la section `apparence` du retour de `fusionner`.
+    const avantLesTailles: Record<string, unknown> = { ...REGLAGE_DEFAUT, temps: { ...REGLAGE_DEFAUT.temps, question: 9000 } };
+    delete avantLesTailles.apparence;
+    const r = fusionner(avantLesTailles);
+    assert.deepEqual(r.apparence, REGLAGE_DEFAUT.apparence);
+    assert.equal(r.temps.question, 9000, "le reste du brouillon est gardé");
+  });
+
+  it("garde une taille raisonnable telle qu'on l'a réglée", () => {
+    const r = fusionner({ apparence: { macaronPx: 120, enonceTexte: 1.4 } });
+    assert.equal(r.apparence.macaronPx, 120);
+    assert.equal(r.apparence.enonceTexte, 1.4);
+    assert.equal(r.apparence.colonnesTexte, REGLAGE_DEFAUT.apparence.colonnesTexte, "ce qui n'est pas réglé reste d'origine");
+  });
+
+  it("écarte une taille qui rendrait l'écran illisible ou cassé", () => {
+    // Un fichier édité à la main peut porter n'importe quoi : un macaron de
+    // 5 px disparaît, un texte à ×9 déborde du cadre et pousse le tableau hors
+    // de l'écran.
+    const r = fusionner({
+      apparence: { macaronPx: 5, macaronTexte: 9, enonceTexte: "grand", colonnesTexte: Number.NaN },
+    });
+    assert.deepEqual(r.apparence, REGLAGE_DEFAUT.apparence);
+    assert.equal(fusionner({ apparence: { macaronPx: 999 } }).apparence.macaronPx, REGLAGE_DEFAUT.apparence.macaronPx);
+  });
+
+  it("arrondit plutôt que de garder le bruit d'un curseur", () => {
+    // Un curseur rend 1.2300000000000002 ; enregistré tel quel, le profil
+    // devient illisible à la relecture et deux profils égaux ne se comparent
+    // plus.
+    const r = fusionner({ apparence: { macaronPx: 97.6, enonceTexte: 1.23456 } });
+    assert.equal(r.apparence.macaronPx, 98);
+    assert.equal(r.apparence.enonceTexte, 1.23);
+  });
+});
+
 describe("fusionner — les macarons", () => {
   const bon = {
     id: "essai", emoji: "⚡", texte: "au buzzer", tone: "var(--candy-p1)",

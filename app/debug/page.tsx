@@ -70,7 +70,7 @@ export default async function DebugPage({
   if (!peutDebugger(username)) notFound();
 
   const params = await searchParams;
-  const onglet = (ONGLETS.find((o) => o.id === params.onglet)?.id ?? "corpus") as Onglet;
+  const onglet = (ONGLETS.find((o) => o.id === params.onglet)?.id ?? "banc") as Onglet;
   const statut = (STATUTS.includes(params.statut as Statut) ? params.statut : "toutes") as Statut;
   const theme = params.theme || null;
   const texte = params.q?.trim() || null;
@@ -78,13 +78,15 @@ export default async function DebugPage({
 
   // Chaque onglet ne paie que ses propres requêtes : la fouille du corpus est
   // la plus lourde, et rien ne justifie de la lancer pour regarder une animation.
+  // Le Banc est la porte d'entrée : c'est là qu'on passe ses soirées. Le
+  // corpus reste à un clic, et ne paie ses trois requêtes que si on l'ouvre.
   const [corpus, jeu, themes] = await Promise.all([getCorpusStats(), getJeuStats(), listQuizThemes()]);
   const trouvees = onglet === "questions" ? await chercherQuestions(statut, theme, texte, page) : null;
   const duels = onglet === "systeme" ? (await listDuelHistory(username!)).slice(0, 8) : [];
   const erreurs = onglet === "systeme" ? await listerErreurs(40) : [];
   const compteErreurs = onglet === "systeme" ? await compterErreurs() : { total: 0, derniere: null };
 
-  const lienOnglet = (id: Onglet) => `/debug${id === "corpus" ? "" : `?onglet=${id}`}`;
+  const lienOnglet = (id: Onglet) => `/debug${id === "banc" ? "" : `?onglet=${id}`}`;
 
   return (
     <>

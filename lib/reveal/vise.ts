@@ -65,9 +65,38 @@ export function blocVise(vise: Vise): BlocDeScene | null {
   }
 }
 
+/**
+ * Le réglage à désigner quand c'est L'ÉLÉMENT qu'on survole.
+ *
+ * L'inverse de {@link blocVise}, et il fallait les deux : on cherche un
+ * réglage de deux façons. Soit on descend la liste des curseurs en se
+ * demandant ce que chacun touche — c'est `blocVise`. Soit on regarde la scène,
+ * on trouve que l'énoncé traîne, et on veut savoir quel curseur le raccourcit.
+ * Sans ce sens-là il fallait tous les survoler jusqu'à tomber sur le bon.
+ *
+ * `clesDuScenario` est la liste des temps que le scénario affiché emploie
+ * vraiment : on rend le sien plutôt qu'un temps générique qui ne changerait
+ * rien à ce qu'on a sous les yeux. « Le pari perdu » a son propre décompte,
+ * et c'est celui-là qu'il faut désigner.
+ */
+export function reglagePourBloc(bloc: BlocDeScene, clesDuScenario: readonly CleDeTemps[]): Vise {
+  const sienne = clesDuScenario.find((cle) => blocVise({ quoi: "temps", cle }) === bloc);
+  if (sienne) return { quoi: "temps", cle: sienne };
+  // Le carton n'a pas toujours son temps — « Dernière question ! » n'existe
+  // que sur la dernière. Sa fenêtre d'affichage, elle, vaut toujours.
+  return bloc === "carton" ? { quoi: "carton", cle: "fenetreMs" } : null;
+}
+
 /** Ce temps de la piste est-il celui qu'on survole ? */
 export function tempsVise(vise: Vise, cle: CleDeTemps): boolean {
   return vise?.quoi === "temps" && vise.cle === cle;
+}
+
+/** Ce curseur du panneau est-il celui qu'on survole ? Compare les deux formes de cible. */
+export function memeCible(a: Vise, b: Vise): boolean {
+  if (!a || !b || a.quoi !== b.quoi) return false;
+  if (a.quoi === "macaron") return b.quoi === "macaron" && a.id === b.id;
+  return "cle" in b && a.cle === b.cle;
 }
 
 /** Ce macaron est-il celui qu'on survole ? */

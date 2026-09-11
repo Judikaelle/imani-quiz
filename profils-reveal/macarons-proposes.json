@@ -31,66 +31,140 @@
     "frappeDebutMs": 600,
     "frappeFenetreMs": 6000
   },
+  "apparence": {
+    "macaronPx": 96,
+    "macaronTexte": 1,
+    "enonceTexte": 1,
+    "colonnesTexte": 1
+  },
   "macarons": [
     {
       "id": "serie",
       "emoji": "🔥",
       "texte": "×{serie}",
       "tone": "var(--candy-gold)",
-      "quand": { "variable": "serie", "operateur": ">=", "valeur": 2 },
+      "quand": {
+        "variable": "serie",
+        "operateur": ">=",
+        "valeur": 2
+      },
       "cible": "les-deux",
-      "apparition": { "groupe": 0, "delaiMs": 0, "animation": "duel-pop" },
-      "position": { "x": 5, "y": 25, "rotation": -6 }
+      "apparition": {
+        "groupe": 0,
+        "delaiMs": 0,
+        "animation": "duel-pop"
+      },
+      "position": {
+        "x": 5,
+        "y": 25,
+        "rotation": -6
+      }
     },
     {
       "id": "yeux-fermes",
       "emoji": "🙈",
       "texte": "yeux fermés",
       "tone": "var(--candy-magic)",
-      "quand": { "variable": "certitude", "operateur": "==", "valeur": 4 },
+      "quand": {
+        "variable": "certitude",
+        "operateur": "==",
+        "valeur": 4
+      },
       "cible": "les-deux",
-      "apparition": { "groupe": 1, "delaiMs": 120, "animation": "duel-boing" },
-      "position": { "x": 5, "y": 42, "rotation": 5 }
+      "apparition": {
+        "groupe": 1,
+        "delaiMs": 120,
+        "animation": "duel-boing"
+      },
+      "position": {
+        "x": 5,
+        "y": 42,
+        "rotation": 5
+      }
     },
     {
       "id": "les-deux",
       "emoji": "🤝",
       "texte": "les deux",
       "tone": "var(--candy-win)",
-      "quand": { "variable": "toutJuste", "operateur": "vrai" },
+      "quand": {
+        "variable": "toutJuste",
+        "operateur": "vrai"
+      },
       "cible": "les-deux",
-      "apparition": { "groupe": 2, "delaiMs": 200, "animation": "duel-drop" },
-      "position": { "x": 5, "y": 59, "rotation": -4 }
+      "apparition": {
+        "groupe": 2,
+        "delaiMs": 200,
+        "animation": "duel-drop"
+      },
+      "position": {
+        "x": 5,
+        "y": 59,
+        "rotation": -4
+      }
     },
     {
       "id": "personne",
       "emoji": "💥",
       "texte": "personne",
       "tone": "var(--candy-lose)",
-      "quand": { "variable": "toutFaux", "operateur": "vrai" },
+      "quand": {
+        "variable": "toutFaux",
+        "operateur": "vrai"
+      },
       "cible": "les-deux",
-      "apparition": { "groupe": 2, "delaiMs": 200, "animation": "duel-slam" },
-      "position": { "x": 5, "y": 59, "rotation": 6 }
+      "apparition": {
+        "groupe": 2,
+        "delaiMs": 200,
+        "animation": "duel-slam"
+      },
+      "position": {
+        "x": 5,
+        "y": 59,
+        "rotation": 6
+      }
     },
     {
       "id": "pari-perdu",
       "emoji": "🃏",
       "texte": "pari perdu",
       "tone": "var(--candy-lose)",
-      "quand": { "variable": "pariPerdu", "operateur": "vrai" },
+      "quand": {
+        "variable": "pariPerdu",
+        "operateur": "vrai"
+      },
       "cible": "les-deux",
-      "apparition": { "groupe": 2, "delaiMs": 350, "animation": "duel-drop" },
-      "position": { "x": 5, "y": 76, "rotation": -8 }
+      "apparition": {
+        "groupe": 2,
+        "delaiMs": 350,
+        "animation": "duel-drop"
+      },
+      "position": {
+        "x": 5,
+        "y": 76,
+        "rotation": -8
+      }
     },
     {
       "id": "en-tete",
       "emoji": "📈",
       "texte": "en tête",
       "tone": "var(--candy-win)",
-      "quand": { "variable": "changementDeTete", "operateur": "vrai" },
+      "quand": {
+        "variable": "changementDeTete",
+        "operateur": "vrai"
+      },
       "cible": "meneur",
-      "apparition": { "groupe": 3, "delaiMs": 0, "animation": "duel-gain" },
-      "position": { "x": 5, "y": 8, "rotation": 4 }
+      "apparition": {
+        "groupe": 3,
+        "delaiMs": 0,
+        "animation": "duel-gain"
+      },
+      "position": {
+        "x": 5,
+        "y": 8,
+        "rotation": 4
+      }
     }
   ]
 }
