@@ -1,16 +1,17 @@
 #!/bin/sh
 # Ce qui doit être vert avant que `git push` ne parte.
 #
-# Il n'y a pas de branche ni de relecture ici : on pousse sur main, et Vercel
-# déploie en production dans la foulée, sans attendre l'intégration continue.
-# Ce hook est donc le seul moment où un défaut peut encore être arrêté avant
-# les joueurs.
+# Il n'y a pas de branche ni de relecture ici : on pousse sur main. Le
+# déploiement, lui, attend que l'intégration continue soit verte — donc ce
+# hook n'est plus la dernière porte avant les joueurs, mais il reste la
+# première : une poussée rouge laisse main cassé pour l'autre personne.
 #
 # Il ne lance QUE ce qui est rapide et déterministe — le lint, les tests
-# unitaires, la construction (qui fait aussi le typage). Les 36 parcours de
-# bout en bout demandent treize minutes et deux navigateurs : ils tournent en
-# intégration continue après la poussée, et se lancent à la main
-# (`npm run e2e`) avant de toucher au jeu lui-même.
+# unitaires, la construction (qui fait aussi le typage). Les 42 parcours de
+# bout en bout demandent deux navigateurs et cinq bonnes minutes : ils
+# tournent en intégration continue, et se lancent ici à la main
+# (`npm run e2e -- <fichier> --project=chromium`) pendant qu'on travaille sur
+# le jeu lui-même.
 #
 # Pour passer outre en connaissance de cause : `git push --no-verify`.
 set -e
@@ -35,4 +36,4 @@ echo "→ Tests unitaires"
 executer test
 echo "→ Construction et typage"
 executer run build
-echo "✓ Vert. Les 36 parcours tournent en intégration continue après la poussée."
+echo "✓ Vert. Les 42 parcours tournent en intégration continue après la poussée."
