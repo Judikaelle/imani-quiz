@@ -46,17 +46,6 @@ function shuffle<T>(items: T[]): T[] {
   return arr;
 }
 
-/**
- * Slider position → audio amplitude.
- *
- * `<audio>.volume` is a linear amplitude, but loudness is perceived roughly
- * logarithmically: at the middle of a linear slider the music already sounds
- * nearly as loud as at the top, and everything usable is crammed into the
- * bottom fifth. Perceived loudness halves about every 10 dB — an amplitude
- * ratio of ~0.32 — so raising the position to the power 5/3 puts "half as
- * loud" at the middle of the slider, which is where it reads as being.
- */
-
 /** Une note par proposition, dans l'ordre où elles s'affichent : parcourir les réponses joue une gamme. */
 const PICK_TONES: DuelSound[] = ["pick", "pick2", "pick3", "pick4"];
 
