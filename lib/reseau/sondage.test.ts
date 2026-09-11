@@ -1,7 +1,14 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { DELAI_MAX_MS, DELAI_NORMAL_MS, delaiApres, estHorsLigne } from "@/lib/reseau/sondage";
+import {
+  DELAI_MAX_MS,
+  DELAI_NORMAL_MS,
+  type Horloge,
+  delaiApres,
+  demarrerSondage,
+  estHorsLigne,
+} from "@/lib/reseau/sondage";
 
 describe("le rythme du sondage", () => {
   it("garde son rythme tant que le serveur répond", () => {
@@ -34,5 +41,103 @@ describe("quand on le dit au joueur", () => {
   it("le dit quand ça dure", () => {
     assert.equal(estHorsLigne(2), true);
     assert.equal(estHorsLigne(9), true);
+  });
+});
+
+/** Un jeu de rendez-vous qu'on déclenche à la main, au lieu d'attendre. */
+function horlogeFactice() {
+  const rdv = new Map<number, () => void>();
+  let suivant = 1;
+  const horloge: Horloge = {
+    planifier(action) {
+      const id = suivant++;
+      rdv.set(id, action);
+      return id;
+    },
+    annuler(id) {
+      rdv.delete(id);
+    },
+  };
+  return {
+    horloge,
+    enAttente: () => rdv.size,
+    declencher() {
+      const [id, action] = [...rdv][0]!;
+      rdv.delete(id);
+      action();
+    },
+  };
+}
+
+/** Une requête dont on décide quand elle répond — c'est le temps « en vol » qu'on veut provoquer. */
+function sondeFactice() {
+  const attentes: ((ok: boolean) => void)[] = [];
+  let total = 0;
+  return {
+    sonder: () => {
+      total++;
+      return new Promise<boolean>((r) => attentes.push(r));
+    },
+    appels: () => total,
+    async repondre(ok: boolean) {
+      while (attentes.length) attentes.shift()!(ok);
+      // Laisser les `await` reprendre la main avant de regarder le résultat.
+      await new Promise((r) => setTimeout(r, 0));
+    },
+  };
+}
+
+describe("la boucle ne se dédouble pas", () => {
+  it("ne laisse qu'une chaîne quand l'onglet revient pendant une requête en vol", async () => {
+    // `annuler` ne peut rien contre une requête déjà partie : sans numéro de
+    // génération, les deux chaînes reprogrammaient chacune la leur et le
+    // sondage doublait de cadence — pour de bon.
+    const { horloge, enAttente, declencher } = horlogeFactice();
+    const sonde = sondeFactice();
+    const boucle = demarrerSondage(sonde.sonder, () => {}, horloge);
+    assert.equal(sonde.appels(), 1);
+
+    boucle.reprendre(); // le retour sur l'onglet, requête toujours en vol
+    assert.equal(sonde.appels(), 2, "la reprise relance bien un tour");
+
+    await sonde.repondre(true);
+    assert.equal(enAttente(), 1, "une seule chaîne doit survivre");
+
+    declencher();
+    assert.equal(sonde.appels(), 3, "un tour par rendez-vous, pas deux");
+    boucle.arreter();
+  });
+
+  it("tient bon sur des reprises en rafale", async () => {
+    const { horloge, enAttente } = horlogeFactice();
+    const sonde = sondeFactice();
+    const boucle = demarrerSondage(sonde.sonder, () => {}, horloge);
+    for (let i = 0; i < 5; i++) boucle.reprendre();
+    await sonde.repondre(false);
+    assert.equal(enAttente(), 1, `six chaînes lancées, ${enAttente()} rendez-vous en attente`);
+    boucle.arreter();
+  });
+
+  it("ne laisse rien derrière elle une fois arrêtée", async () => {
+    const { horloge, enAttente } = horlogeFactice();
+    const sonde = sondeFactice();
+    const boucle = demarrerSondage(sonde.sonder, () => {}, horloge);
+    await sonde.repondre(true);
+    assert.equal(enAttente(), 1);
+    boucle.arreter();
+    assert.equal(enAttente(), 0, "l'écran quitté ne doit plus sonder");
+  });
+
+  it("compte les échecs de la seule chaîne vivante", async () => {
+    const vus: number[] = [];
+    const { horloge, declencher } = horlogeFactice();
+    const sonde = sondeFactice();
+    const boucle = demarrerSondage(sonde.sonder, (n) => vus.push(n), horloge);
+    boucle.reprendre();
+    await sonde.repondre(false);
+    declencher();
+    await sonde.repondre(false);
+    assert.deepEqual(vus, [1, 2], "un échec par tour, et la chaîne périmée ne compte pas le sien");
+    boucle.arreter();
   });
 });
