@@ -7,7 +7,7 @@ import { MOOD, titleFor } from "@/components/quiz/reveal/headline";
 import { Decompte } from "@/components/quiz/reveal/decompte";
 import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { PlayerColumn } from "@/components/quiz/reveal/player-column";
-import { REGLAGE_ACTIF, type ReglageApparence } from "@/lib/reveal/reglage";
+import { REGLAGE_ACTIF, type ReglageReveal, stylePlacement, variablesDuReveal } from "@/lib/reveal/reglage";
 import { CoucheDeMacarons } from "@/components/quiz/reveal/stickers";
 import { RevealGate } from "@/components/quiz/reveal/reveal-gate";
 import { ScoreBoard } from "@/components/quiz/reveal/score-board";
@@ -68,7 +68,7 @@ export function DuelReveal({
   playFx,
   elapsedMsImpose,
   sansCommandes,
-  apparence: apparenceDonnee,
+  reglage: reglageDonne,
 }: {
   /**
    * Ce que le projecteur lit d'un duel, et rien de plus.
@@ -108,15 +108,21 @@ export function DuelReveal({
   /** Cache les commandes de partie : le banc a son propre transport. */
   sansCommandes?: boolean;
   /**
-   * L'apparence à appliquer, ou celle du profil actif.
+   * Le profil à appliquer, ou celui que le jeu sert.
    *
    * Le jeu n'en passe pas : il sert le profil commité, comme le journal des
    * nouveautés, et non un réglage qu'on pourrait changer sous les joueurs au
-   * milieu d'un duel. Le banc, lui, en essaie une autre.
+   * milieu d'un duel. Le banc, lui, en essaie un autre.
+   *
+   * Le profil entier et non sa seule apparence : depuis qu'il porte aussi les
+   * placements et les animations, trois props auraient dit trois fois la même
+   * chose — « voici le réglage en cours ».
    */
-  apparence?: ReglageApparence;
+  reglage?: ReglageReveal;
 }) {
-  const apparence = apparenceDonnee ?? REGLAGE_ACTIF.apparence;
+  const reglage = reglageDonne ?? REGLAGE_ACTIF;
+  const apparence = reglage.apparence;
+  const placements = reglage.placements;
   const results = state.results ?? [];
   const index = Math.min(state.revealIndex, Math.max(0, results.length - 1));
   const row: DuelResultRow | undefined = results[index];
@@ -311,9 +317,14 @@ export function DuelReveal({
       {/* Point d'accroche des parcours : ils déroulent la carte à l'espace et
           doivent savoir quand elle est au bout. Rien ne le dit plus à l'écran
           depuis que le bouton d'étape a disparu. */}
+      {/* Les durées et les courbes du profil descendent d'ici : les règles de
+          `app/globals.css` les lisent en `var()`, avec la valeur d'origine en
+          repli. Rien à changer dans la feuille de style pour régler une
+          animation, et rien ne bouge tant qu'aucun profil n'est posé. */}
       <div
         data-reveal={done ? "fini" : "en-cours"}
         className="mx-auto flex h-dvh w-full max-w-5xl flex-col overflow-hidden px-10 py-4"
+        style={variablesDuReveal(reglage)}
       >
       {lastCallOpen && (
         <Stinger
@@ -323,6 +334,7 @@ export function DuelReveal({
           tone="var(--candy-gold)"
           joker={false}
           playFx={playFx}
+          placement={placements.carton}
           onTear={() => setTornCard(DERNIERE_QUESTION)}
         />
       )}
@@ -335,6 +347,7 @@ export function DuelReveal({
           tone={headlineCard.tone}
           joker={headlineCard.joker}
           playFx={playFx}
+          placement={placements.carton}
           onTear={() => setTornCard(headlineCard.title)}
         />
       )}
@@ -344,7 +357,7 @@ export function DuelReveal({
           rien au jeu — aucun style, aucun comportement — et les poser ici
           évite au banc de deviner des positions à l'écran, qui bougent d'un
           temps à l'autre. */}
-      <div data-bloc="tableau" style={{ fontSize: `${apparence.scoreTexte}rem` }}>
+      <div data-bloc="tableau" style={{ fontSize: `${apparence.scoreTexte}rem`, ...stylePlacement(placements.tableau) }}>
       <ScoreBoard
         mine={shown.points ? afterMine : beforeMine}
         theirs={shown.points ? afterTheirs : beforeTheirs}
@@ -426,10 +439,13 @@ export function DuelReveal({
           elle filait se ranger, et comparer les deux joueurs demandait de
           relire ailleurs ce qu'on venait de voir. */}
       <div className="mt-3 flex min-h-0 flex-1 flex-col gap-3">
+        {/* Une enveloppe pour le placement, et non l'élément lui-même :
+            `duel-curtain` anime déjà sa `transform`, et poser la nôtre
+            dessus, c'est lui prendre la propriété des mains. */}
+        <div data-bloc="enonce" className="shrink-0" style={stylePlacement(placements.enonce)}>
         <div
           key={row.question.id}
-          data-bloc="enonce"
-          className="duel-curtain candy-card shrink-0 px-6 py-4"
+          className="duel-curtain candy-card px-6 py-4"
           style={{ borderRadius: `${apparence.blocRayon}rem` }}
         >
           {row.question.image && typed >= text.length && (
@@ -449,12 +465,20 @@ export function DuelReveal({
           />
           </div>
         </div>
+        </div>
 
         {/* shrink-0 : les colonnes prennent la hauteur de leur contenu, et
             non une part égale de la scène. Étirées, elles laissaient un
             grand vide entre la réponse et la ligne de points, et volaient
-            à la courbe la place dont elle a besoin au dernier temps. */}
-        <div className="grid shrink-0 items-stretch gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)_minmax(0,1fr)]">
+            à la courbe la place dont elle a besoin au dernier temps.
+
+            Le placement porte sur les trois colonnes d'un bloc : les déplacer
+            séparément décollerait la bonne réponse d'entre les deux joueurs,
+            qui est tout ce que cette rangée raconte. */}
+        <div
+          className="grid shrink-0 items-stretch gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)_minmax(0,1fr)]"
+          style={stylePlacement(placements.colonnes)}
+        >
           <PlayerColumn
             who={me}
             avatar={isHost ? state.hostAvatar : state.guestAvatar}

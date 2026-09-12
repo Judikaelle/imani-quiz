@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
+import { type PlacementBloc, stylePlacement } from "@/lib/reveal/reglage";
 
 /**
  * The title card: rays turning slowly behind, a word extruded by a stack of
@@ -16,6 +17,7 @@ export function Stinger({
   playFx,
   onTear,
   autoTearMs,
+  placement,
 }: {
   title: string;
   subtitle: string;
@@ -25,6 +27,8 @@ export function Stinger({
   onTear: () => void;
   /** Décolle la carte tout seul après ce délai. Le reveal l'omet — là, c'est le joueur qui donne le rythme. */
   autoTearMs?: number;
+  /** Où le profil pose la carte. Absent — le menu, les parcours — elle reste centrée. */
+  placement?: PlacementBloc;
 }) {
   const [torn, setTorn] = useState(false);
 
@@ -68,7 +72,11 @@ export function Stinger({
     <div
       data-bloc="carton"
       className="candy-stinger relative grid place-items-center rounded-[2rem] border-4 border-foreground/15 px-10 py-8 shadow-[0_10px_0_var(--candy-shadow)]"
-      style={{ ["--candy-tone" as string]: tone, background: `color-mix(in srgb, ${tone} 14%, var(--card))` }}
+      style={{
+        ["--candy-tone" as string]: tone,
+        background: `color-mix(in srgb, ${tone} 14%, var(--card))`,
+        ...(placement ? stylePlacement(placement) : {}),
+      }}
     >
       <div className="candy-rays" />
       <p className="candy-word text-center text-5xl sm:text-7xl">{title}</p>
