@@ -1,8 +1,9 @@
 "use client";
 
 import type { CleDeTemps } from "@/lib/duel/reveal-script";
-import type { ReglageApparence, ReglageCartons, ReglageReveal, ReglageTemps } from "@/lib/reveal/reglage";
+import type { ReglageCartons, ReglageReveal, ReglageTemps } from "@/lib/reveal/reglage";
 import { marque, memeCible, type Vise } from "@/lib/reveal/vise";
+import { Groupe } from "@/components/debug/banc/controles";
 
 /**
  * Les durées, une par curseur.
@@ -115,85 +116,6 @@ function Curseur({
   );
 }
 
-/**
- * Un curseur d'apparence — des pixels ou un multiplicateur, pas des
- * millisecondes.
- *
- * Il ne désigne rien sur la scène : sa valeur s'y voit directement, puisque
- * c'est la taille de ce qu'on regarde qui bouge. Un halo par-dessus
- * n'ajouterait rien et masquerait le changement qu'on cherche à juger.
- */
-function CurseurTaille({
-  libelle,
-  quoi,
-  valeur,
-  onChange,
-  min,
-  max,
-  pas,
-  unite,
-}: {
-  libelle: string;
-  quoi: string;
-  valeur: number;
-  onChange: (v: number) => void;
-  min: number;
-  max: number;
-  pas: number;
-  unite: string;
-}) {
-  const id = `a-${libelle.replace(/\s+/g, "-")}`;
-  return (
-    <div className="flex flex-col gap-0.5">
-      <div className="grid grid-cols-[1fr_auto] items-baseline gap-2">
-        <label className="text-xs font-bold" htmlFor={id}>
-          {libelle}
-        </label>
-        <output className="font-mono text-[0.7rem]" style={{ color: "var(--candy-gold)" }}>
-          {unite === "×" ? `×${valeur.toFixed(2)}` : `${valeur} ${unite}`}
-        </output>
-      </div>
-      <input id={id} type="range" min={min} max={max} step={pas} value={valeur} onChange={(e) => onChange(Number(e.target.value))} style={{ accentColor: "var(--candy-gold)" }} />
-      <p className="text-[0.65rem] leading-snug text-muted-foreground">{quoi}</p>
-    </div>
-  );
-}
-
-/**
- * Les réglages d'apparence qui se règlent au curseur.
- *
- * Déduit plutôt qu'énuméré : depuis que l'apparence porte aussi des couleurs,
- * une liste écrite à la main aurait laissé passer une teinte dans un curseur,
- * et le compilateur n'aurait rien eu à en dire.
- */
-type CleTaille = { [K in keyof ReglageApparence]: ReglageApparence[K] extends number ? K : never }[keyof ReglageApparence];
-
-const TAILLES: [CleTaille, string, string, number, number, number, string][] = [
-  ["macaronPx", "taille d'un macaron", "Son diamètre. 96 px est la valeur d'origine.", 40, 180, 2, "px"],
-  ["macaronTexte", "texte d'un macaron", "L'emoji et son mot, autour de leur taille d'origine.", 0.6, 2, 0.05, "×"],
-  ["enonceTexte", "texte de l'énoncé", "La plus grosse chose à l'écran pendant la lecture.", 0.7, 2.2, 0.05, "×"],
-  ["colonnesTexte", "texte des colonnes", "Les noms, les annonces et les réponses, des deux côtés.", 0.7, 1.8, 0.05, "×"],
-  ["scoreTexte", "texte des scores", "Les deux nombres en tête de scène.", 0.7, 2, 0.05, "×"],
-  ["blocRayon", "arrondi des blocs", "L'allure générale y tient beaucoup. 1.35 rem est l'origine.", 0, 3, 0.05, "rem"],
-];
-
-/** Les teintes, avec ce qu'elles peignent. */
-const COULEURS: [Extract<keyof ReglageApparence, `couleur${string}`>, string, string][] = [
-  ["couleurMien", "ta couleur", "Ta colonne, ton nom, ton score."],
-  ["couleurSien", "celle de l'adversaire", "La colonne d'en face."],
-  ["couleurJuste", "une bonne réponse", "Le verdict quand c'est juste."],
-  ["couleurRate", "une réponse ratée", "Le verdict quand c'est manqué."],
-];
-
-function Groupe({ titre, children }: { titre: string; children: React.ReactNode }) {
-  return (
-    <section className="flex flex-col gap-3">
-      <h3 className="text-[0.65rem] font-black uppercase tracking-[0.15em] text-muted-foreground">{titre}</h3>
-      {children}
-    </section>
-  );
-}
-
 export function PanneauTemps({
   reglage,
   onChange,
@@ -231,43 +153,6 @@ export function PanneauTemps({
       <Groupe titre="Les cartons et la frappe">
         {CARTONS.map(([cle, libelle, quoi]) => (
           <Curseur key={cle} libelle={libelle} quoi={quoi} valeur={reglage.cartons[cle]} max={10_000} onChange={(v) => poserCarton(cle, v)} onVise={onVise} cible={{ quoi: "carton", cle }} employe vise={vise} />
-        ))}
-      </Groupe>
-
-      <Groupe titre="Les couleurs">
-        {COULEURS.map(([cle, libelle, quoi]) => (
-          <label key={cle} className="flex flex-col gap-1">
-            <span className="flex items-baseline justify-between gap-2">
-              <span className="text-sm font-black">{libelle}</span>
-              <input
-                type="text"
-                value={reglage.apparence[cle]}
-                onChange={(e) => onChange({ ...reglage, apparence: { ...reglage.apparence, [cle]: e.target.value } })}
-                aria-label={libelle}
-                // Un champ libre et non un sélecteur de couleur : le banc doit
-                // pouvoir essayer un jeton de la palette autant qu'une valeur
-                // écrite à la main, et un sélecteur ne rend que du #rrggbb.
-                className="w-40 rounded-lg border-2 border-border bg-card px-2 py-1 text-right font-mono text-[0.7rem]"
-              />
-            </span>
-            <span className="text-[0.7rem] text-muted-foreground">{quoi}</span>
-          </label>
-        ))}
-      </Groupe>
-
-      <Groupe titre="Les tailles">
-        {TAILLES.map(([cle, libelle, quoi, min, max, pas, unite]) => (
-          <CurseurTaille
-            key={cle}
-            libelle={libelle}
-            quoi={quoi}
-            valeur={reglage.apparence[cle]}
-            min={min}
-            max={max}
-            pas={pas}
-            unite={unite}
-            onChange={(v) => onChange({ ...reglage, apparence: { ...reglage.apparence, [cle]: v } })}
-          />
         ))}
       </Groupe>
 
