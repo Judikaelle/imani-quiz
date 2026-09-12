@@ -3,13 +3,11 @@
 import { type PointerEvent as ReactPointerEvent, useEffect, useState } from "react";
 import { HAUTEUR_DE_REFERENCE, LARGEUR_DE_REFERENCE, SceneReelle } from "@/components/debug/banc/scene-reelle";
 import { CoucheDeMacarons } from "@/components/quiz/reveal/stickers";
-import { caracteresTapes } from "@/lib/duel/lecture";
 import { activeGroup, type RevealShown, shownAt, stepAt } from "@/lib/duel/reveal-script";
-import { CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
 import type { MacaronRendu } from "@/lib/reveal/macarons";
 import type { QuestionDuBanc } from "@/lib/reveal/partie-fabriquee";
-import type { ReglageApparence, ReglageCartons } from "@/lib/reveal/reglage";
-import { type BlocDeScene, blocVise, marque, reglagePourBloc, tempsVise, type Vise } from "@/lib/reveal/vise";
+import type { ReglageReveal } from "@/lib/reveal/reglage";
+import { marque, tempsVise, type Vise } from "@/lib/reveal/vise";
 
 /** Un énoncé assez long pour que la frappe ait le temps de se voir travailler. */
 export const ENONCE_DU_BANC = "Quelle est la capitale de l'Australie, et pourquoi ce n'est pas celle qu'on croit ?";
@@ -25,11 +23,7 @@ const TEINTE_DU_GROUPE = [
   "color-mix(in srgb, var(--candy-magic) 16%, transparent)",
 ];
 
-function libelleCertitude(c: string | null): string {
-  if (!c) return "sans annonce";
-  const o = CONFIDENCE_OPTIONS.find((x) => x.value === c);
-  return o ? `${o.emoji} ${o.label}` : c;
-}
+
 
 /**
  * La scène du Banc : un projecteur réduit à ce qu'on y règle.
@@ -47,25 +41,20 @@ export function Apercu({
   macarons,
   t,
   onT,
-  cartons,
-  apparence,
+  reglage,
   onVise,
   onSaisirMacaron,
   cadreRef,
   vise,
-  nomMien,
-  nomSien,
   questions,
   index,
-  reelle,
-  onReelle,
 }: {
   q: QuestionDuBanc;
   macarons: MacaronRendu[];
   t: number;
   onT: (ms: number) => void;
-  cartons: ReglageCartons;
-  apparence: ReglageApparence;
+  /** Celui qu'on règle : la scène est le projecteur du jeu, elle le lit en entier. */
+  reglage: ReglageReveal;
   onVise: (v: Vise) => void;
   onSaisirMacaron: (m: MacaronRendu, e: ReactPointerEvent) => void;
   /**
@@ -76,14 +65,9 @@ export function Apercu({
   cadreRef: React.RefObject<HTMLDivElement | null>;
   /** Le réglage survolé dans le panneau, s'il y en a un. Voir lib/reveal/vise.ts. */
   vise: Vise;
-  nomMien: string;
-  nomSien: string;
   /** Toutes les questions fabriquées : le vrai projecteur les lit d'un bloc. */
   questions: QuestionDuBanc[];
   index: number;
-  /** La vraie scène, ou celle de réglage — voir le commentaire du bouton. */
-  reelle: boolean;
-  onReelle: (v: boolean) => void;
 }) {
   // La largeur du cadre donne l'échelle de la vraie scène : elle est dessinée
   // pour un écran, et le banc lui en laisse un tiers.
@@ -102,148 +86,43 @@ export function Apercu({
   const shown: RevealShown = shownAt(q.script, stepAt(q.script, t));
   const groupe = activeGroup(shown);
   const total = q.script.totalMs;
-  const bloc = blocVise(vise);
-  // L'autre sens : survoler un élément désigne le réglage qui le pilote — et
-  // celui du scénario affiché, pas un temps générique qui n'y changerait rien.
+  // Les temps du scénario affiché : la scène s'en sert pour qu'un bloc survolé
+  // désigne SON temps, et non un générique qui n'y changerait rien.
   const cles = q.script.steps.map((e) => e.cle);
-  const designe = (b: BlocDeScene) => ({
-    onMouseEnter: () => onVise(reglagePourBloc(b, cles)),
-    onMouseLeave: () => onVise(null),
-  });
-
-  // Le premier temps de la question n'est pas toujours le premier du
-  // scénario : « Dernière question ! » lui vole la place, en silence.
-  const debutEnonce = q.script.lastCall ? q.script.steps[0].ms : 0;
-  const tapes = caracteresTapes(ENONCE_DU_BANC, t - debutEnonce, cartons.frappeFenetreMs, cartons.frappeDebutMs);
-  const enonce = ENONCE_DU_BANC.slice(0, tapes);
-  const enTrainDEcrire = tapes > 0 && tapes < ENONCE_DU_BANC.length;
-
-  const colonne = (mien: boolean) => {
-    const vu = mien ? shown.stakeA : shown.stakeB;
-    const bulle = mien ? shown.bubbleA : shown.bubbleB;
-    const juste = mien ? q.facts.correctA : q.facts.correctB;
-    const ms = mien ? q.facts.msA : q.facts.msB;
-    const teinte = !shown.answer ? "var(--border)" : juste ? "var(--candy-win)" : "var(--candy-lose)";
-    return (
-      <div
-        className={`flex min-w-0 flex-col gap-2 rounded-xl border-[3px] border-border bg-card p-3${marque(bloc === "colonnes")}`}
-        style={{ fontSize: `${apparence.colonnesTexte}rem` }}
-        {...designe("colonnes")}
-      >
-        <p className="flex items-baseline justify-between gap-2 text-sm font-black">
-          <span className="truncate">{mien ? nomMien : nomSien}</span>
-          <span className="font-mono text-[0.65rem] font-normal text-muted-foreground">
-            {ms === null ? "—" : `${(ms / 1000).toFixed(1)} s`}
-          </span>
-        </p>
-        <p className={`text-xs font-bold ${vu ? "text-muted-foreground" : "opacity-25"}`}>
-          {libelleCertitude(mien ? q.facts.stakeA : q.facts.stakeB)}
-        </p>
-        <p
-          className={`rounded-lg border-[3px] px-2 py-1.5 text-xs font-black ${bulle ? "" : "opacity-25"}`}
-          style={{ borderColor: teinte, color: shown.answer ? teinte : "var(--foreground)" }}
-        >
-          {ms === null ? "sans réponse" : juste ? "bonne réponse" : "mauvaise réponse"}
-        </p>
-      </div>
-    );
-  };
 
   return (
     <div className="flex flex-col gap-3">
-      {/* Deux façons de regarder la même seconde.
-          « Réelle » montre le projecteur du jeu, seul juge de ce qu'on règle.
-          « Réglage » garde la scène schématique : elle seule désigne au survol
-          le réglage qui pilote chaque bloc, et la perdre reviendrait à régler
-          à l'aveugle. */}
-      <div className="flex items-center gap-2 text-xs">
-        {[
-          { v: true, l: "Réelle" },
-          { v: false, l: "Réglage" },
-        ].map(({ v, l }) => (
-          <button
-            key={l}
-            type="button"
-            onClick={() => onReelle(v)}
-            aria-pressed={reelle === v}
-            className="rounded-lg border-2 px-2.5 py-1 font-black"
-            style={
-              reelle === v
-                ? { borderColor: "var(--candy-gold)", color: "var(--foreground)" }
-                : { borderColor: "var(--border)", color: "var(--muted-foreground)" }
-            }
-          >
-            {l}
-          </button>
-        ))}
-      </div>
+      {/* Une seule scène, et c'est le projecteur du jeu.
 
+          Il y en avait deux, au choix : la vraie, et une schématique faite de
+          rectangles. La schématique se justifiait par une chose — elle seule
+          désignait au survol le réglage qui pilote chaque bloc. La vraie sait
+          le faire depuis qu'elle porte des repères `data-bloc`, et garder deux
+          scènes revenait à régler sur l'une ce qu'on juge sur l'autre. */}
       <div
         ref={cadreRef}
         className="relative min-h-[19rem] flex-1 overflow-hidden rounded-2xl border-[3px] border-border bg-background"
-        style={reelle && hauteurReelle > 0 ? { minHeight: hauteurReelle } : undefined}
+        style={hauteurReelle > 0 ? { minHeight: hauteurReelle } : undefined}
       >
-        {reelle && (
-          <SceneReelle
-            questions={questions}
-            index={index}
-            tMs={t}
-            enonce={ENONCE_DU_BANC}
-            largeurDuCadre={largeur}
-            apparence={apparence}
-            clesDuScenario={cles}
-            onVise={onVise}
-          />
-        )}
-        <div className={reelle ? "invisible" : undefined}>
-        {/* Le carton du scénario, quand il en a un et que son temps est venu. */}
-        {q.script.label !== "" && (
-          <p
-            className={`absolute left-1/2 top-3 -translate-x-1/2 rounded-full border-2 px-3 py-0.5 text-[0.7rem] font-black${marque(bloc === "carton")}`}
-            {...designe("carton")}
-            style={{ borderColor: "var(--candy-gold)", color: "var(--candy-gold)" }}
-          >
-            {q.script.label}
-          </p>
-        )}
+        <SceneReelle
+          questions={questions}
+          index={index}
+          tMs={t}
+          enonce={ENONCE_DU_BANC}
+          largeurDuCadre={largeur}
+          reglage={reglage}
+          clesDuScenario={cles}
+          onVise={onVise}
+        />
 
-        <p
-          className={`absolute inset-x-8 top-12 rounded-xl border-[3px] border-border bg-card px-4 py-3 font-black leading-snug${marque(bloc === "enonce")}`}
-          style={{ fontSize: `${apparence.enonceTexte}rem` }}
-          {...designe("enonce")}
-        >
-          {enonce}
-          {enTrainDEcrire && <span className="duel-caret ml-0.5 inline-block h-[1em] w-[3px] align-[-2px]" style={{ background: "var(--candy-gold)" }} />}
-        </p>
-
-        <div className="absolute inset-x-8 top-32 grid grid-cols-2 gap-3">
-          {colonne(true)}
-          {colonne(false)}
-        </div>
-
-        <div
-          className={`absolute inset-x-8 bottom-4 flex items-center justify-center gap-5 rounded-xl border-[3px] border-border bg-card px-4 py-2 font-black ${shown.points ? "" : "opacity-30"}${marque(bloc === "tableau")}`}
-          {...designe("tableau")}
-        >
-          <span>
-            {nomMien} <span className="font-mono">{shown.points ? q.apresMien : q.avantMien}</span>
-          </span>
-          <span className="text-xs text-muted-foreground">—</span>
-          <span>
-            {nomSien} <span className="font-mono">{shown.points ? q.apresSien : q.avantSien}</span>
-          </span>
-        </div>
-
-        </div>
-
-        {/* Les macarons restent visibles dans les deux vues : ce sont eux
-            qu'on déplace, et leur position se mesure sur ce cadre. */}
+        {/* Les macarons restent posés par-dessus : ce sont eux qu'on déplace,
+            et leur position se mesure sur ce cadre. */}
         <CoucheDeMacarons
           macarons={macarons}
           dans="cadre"
           onSaisir={onSaisirMacaron}
           vise={vise?.quoi === "macaron" ? vise.id : undefined}
-          apparence={apparence}
+          apparence={reglage.apparence}
         />
       </div>
 

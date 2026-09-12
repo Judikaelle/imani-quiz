@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { DuelReveal } from "@/components/quiz/duel-reveal";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
 import { etatDeBanc } from "@/lib/reveal/etat-fabrique";
-import type { ReglageApparence } from "@/lib/reveal/reglage";
+import type { ReglageReveal } from "@/lib/reveal/reglage";
 import type { CleDeTemps } from "@/lib/duel/reveal-script";
 import { type BlocDeScene, reglagePourBloc, type Vise } from "@/lib/reveal/vise";
 import type { QuestionDuBanc } from "@/lib/reveal/partie-fabriquee";
@@ -52,7 +52,7 @@ export function SceneReelle({
   tMs,
   enonce,
   largeurDuCadre,
-  apparence,
+  reglage,
   clesDuScenario,
   onVise,
 }: {
@@ -62,8 +62,8 @@ export function SceneReelle({
   enonce: string;
   /** Mesurée par le banc : c'est elle qui donne l'échelle. */
   largeurDuCadre: number;
-  /** Celle qu'on est en train de régler, et non celle que sert le jeu. */
-  apparence: ReglageApparence;
+  /** Celui qu'on est en train de régler, et non celui que sert le jeu. */
+  reglage: ReglageReveal;
   /** Les temps du scénario affiché : un bloc désigne le sien, pas un générique. */
   clesDuScenario: readonly CleDeTemps[];
   onVise: (v: Vise) => void;
@@ -117,7 +117,7 @@ export function SceneReelle({
           playFx={(() => {}) as (name: DuelSound, gain?: number) => void}
           elapsedMsImpose={tMs}
           sansCommandes
-          apparence={apparence}
+          reglage={reglage}
         />
       </div>
     </div>
