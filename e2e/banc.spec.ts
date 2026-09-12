@@ -1,44 +1,55 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { seConnecter } from "./parcours";
 
 /**
- * Le banc d'essai montre le vrai projecteur.
+ * Le groupe de réglages qui porte ce titre.
  *
- * On ne règle bien que ce qu'on voit. Le banc dessinait sa propre scène — des
- * rectangles à la place des blocs — ce qui suffisait à placer des durées mais
- * ne disait pas ce que le projecteur en ferait. La scène schématique reste
- * accessible, parce qu'elle seule désigne au survol le réglage qui pilote
- * chaque bloc.
+ * Par section et non par rang : « décalage vertical » existe quatre fois et
+ * « durée » neuf, et viser le premier venu revient à régler le carton en
+ * croyant régler l'énoncé — c'est exactement ce qui a fait passer ce test
+ * pour cassé alors qu'il visait à côté.
  */
-test("le banc joue le vrai projecteur, et sait revenir au schéma", async ({ page }) => {
+function groupe(page: Page, titre: string) {
+  return page.locator("section").filter({ has: page.getByRole("heading", { name: titre, exact: true }) });
+}
+
+/**
+ * Le banc d'essai montre le vrai projecteur, et lui seul.
+ *
+ * Il y en avait deux, au choix : la vraie scène et une schématique faite de
+ * rectangles. La schématique tenait à une chose — elle seule désignait au
+ * survol le réglage qui pilote chaque bloc. La vraie sait le faire depuis
+ * qu'elle porte des repères `data-bloc`, et garder les deux revenait à régler
+ * sur l'une ce qu'on juge sur l'autre.
+ */
+async function ouvrirLeBanc(page: Page) {
   await seConnecter(page, "Pierre", "pierre");
   await page.goto("/debug?onglet=banc");
-
-  // « La bonne réponse » n'existe que dans le composant du jeu : la scène
-  // schématique, elle, écrit « bonne réponse » dans une bulle de couleur.
+  // « La bonne réponse » n'existe que dans le composant du jeu : la voir prouve
+  // que c'est bien le projecteur qui est à l'écran, et non un croquis.
   await expect(page.getByText("La bonne réponse")).toBeVisible({ timeout: 20_000 });
-  await expect(page.getByRole("button", { name: "Réelle" })).toHaveAttribute("aria-pressed", "true");
+}
 
-  await page.getByRole("button", { name: "Réglage" }).click();
-  await expect(page.getByText("La bonne réponse")).toHaveCount(0);
-  await expect(page.getByText("mauvaise réponse").first()).toBeVisible();
-
-  await page.getByRole("button", { name: "Réelle" }).click();
-  await expect(page.getByText("La bonne réponse")).toBeVisible();
+test("le banc n'a qu'une scène, et c'est le vrai projecteur", async ({ page }) => {
+  await ouvrirLeBanc(page);
+  // Plus de bascule : ni l'une ni l'autre des deux vues d'avant.
+  await expect(page.getByRole("button", { name: "Réelle" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Réglage" })).toHaveCount(0);
 });
 
 /**
- * Régler une couleur doit peindre la scène, pas seulement le champ.
+ * Régler doit peindre la scène, pas seulement le champ.
  *
  * L'apparence vivait dans un profil que seule la couche des macarons lisait :
  * on pouvait changer une teinte et ne rien voir bouger, ce qui est la pire
  * façon de régler — on croit que le réglage ne sert à rien, alors qu'il n'est
- * simplement pas branché.
+ * simplement pas branché. Ces trois tests-là vérifient le branchement de
+ * chaque famille, et rien d'autre : ce qui fait une belle valeur ne se teste
+ * pas, ce qui l'empêche d'arriver à l'écran, si.
  */
 test("une couleur réglée au banc peint le vrai projecteur", async ({ page }) => {
-  await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/debug?onglet=banc");
-  await expect(page.getByText("La bonne réponse")).toBeVisible({ timeout: 20_000 });
+  await ouvrirLeBanc(page);
+  await page.getByRole("button", { name: "Apparence" }).click();
 
   const peinte = () =>
     page.evaluate(() =>
@@ -50,28 +61,58 @@ test("une couleur réglée au banc peint le vrai projecteur", async ({ page }) =
   await expect.poll(peinte, { timeout: 10_000, message: "la teinte n'a pas atteint la scène" }).toBe(true);
 });
 
+test("un placement réglé au banc déplace le bloc", async ({ page }) => {
+  await ouvrirLeBanc(page);
+  await page.getByRole("button", { name: "Placement" }).click();
+
+  const enonce = page.locator('[data-bloc="enonce"]').first();
+  const transforme = () => enonce.evaluate((e) => getComputedStyle(e).transform);
+  // Rien n'est posé tant que le placement est neutre : un `transform: none`
+  // gratuit créerait un contexte d'empilement là où il n'y en avait pas.
+  expect(await transforme()).toBe("none");
+
+  await groupe(page, "l'énoncé").getByLabel("décalage vertical").fill("40");
+  await expect
+    .poll(transforme, { timeout: 10_000, message: "le décalage n'a pas atteint le bloc" })
+    .not.toBe("none");
+});
+
+test("une durée d'animation réglée au banc descend jusqu'à la scène", async ({ page }) => {
+  await ouvrirLeBanc(page);
+  await page.getByRole("button", { name: "Animations" }).click();
+
+  // La variable est posée sur la racine du projecteur ; ce qu'on vérifie est
+  // qu'elle DESCEND, puisque c'est par héritage que les règles de globals.css
+  // la lisent, quelle que soit leur profondeur.
+  const heritee = () =>
+    page
+      .locator('[data-bloc="enonce"]')
+      .first()
+      .evaluate((e) => getComputedStyle(e).getPropertyValue("--duel-rise-duree").trim());
+  expect(await heritee()).toBe("350ms");
+
+  await groupe(page, "l'entrée par le bas").getByLabel("durée").fill("1200");
+  await expect
+    .poll(heritee, { timeout: 10_000, message: "la durée n'a pas atteint la scène" })
+    .toBe("1200ms");
+});
+
 /**
- * Survoler un bloc de la vraie scène désigne le réglage qui le pilote.
+ * Survoler un bloc de la scène désigne le réglage qui le pilote.
  *
- * C'est le sens qui manquait : la scène schématique savait le faire, et la
- * remplacer par le vrai projecteur aurait fait régler à l'aveugle — on cherche
- * un réglage de deux façons, en descendant la liste ou en regardant l'écran et
- * en trouvant que quelque chose traîne.
+ * C'est ce qui justifiait de garder une scène schématique, et c'est
+ * maintenant la vraie qui le fait : on cherche un réglage de deux façons, en
+ * descendant la liste ou en regardant l'écran et en trouvant que quelque chose
+ * traîne.
  */
 test("survoler un bloc du vrai projecteur désigne son réglage", async ({ page }) => {
-  await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/debug?onglet=banc");
-  const enonce = page.locator('[data-bloc="enonce"]');
+  await ouvrirLeBanc(page);
+  const enonce = page.locator('[data-bloc="enonce"]').first();
   await expect(enonce).toBeVisible({ timeout: 20_000 });
 
-  // Visibles seulement : la scène schématique porte les mêmes marques, mais
-  // elle est masquée tant qu'on regarde la vraie, et les compter reviendrait
-  // à se féliciter de ce qu'on ne voit pas.
   const designes = page.locator(".banc-vise:visible");
   await expect(designes).toHaveCount(0);
 
   await enonce.hover();
-  // Le réglage désigné s'allume dans le panneau : c'est la même marque que
-  // celle de la scène schématique, et elle ne s'allume que sur visée.
   await expect(designes.first()).toBeVisible({ timeout: 10_000 });
 });
