@@ -617,8 +617,16 @@ button:not(:disabled),
   animation: duel-from-right 0.95s cubic-bezier(0.22, 1.15, 0.36, 1) both;
 }
 
+/* Les durées et les courbes des animations du projecteur se règlent depuis le
+   Banc d'essai : elles sont lues en propriétés personnalisées, posées sur la
+   racine du reveal par `variablesDuReveal` (lib/reveal/reglage.ts).
+
+   Le repli de chaque `var()` est la valeur d'origine, et c'est ce qui compte :
+   hors du projecteur — et pour toute page qui ne pose pas ces variables — rien
+   ne change. Un test compare ces replis au profil par défaut, pour que les
+   deux ne se séparent pas en silence. */
 .duel-slam {
-  animation: duel-slam 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: duel-slam var(--duel-slam-duree, 0.7s) var(--duel-slam-courbe, cubic-bezier(0.16, 1, 0.3, 1)) both;
 }
 
 .duel-draw {
@@ -742,7 +750,7 @@ button:not(:disabled),
 }
 
 .duel-stinger {
-  animation: duel-stinger 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: duel-stinger var(--duel-stinger-duree, 2.4s) var(--duel-stinger-courbe, cubic-bezier(0.16, 1, 0.3, 1)) both;
 }
 
 .duel-flash {
@@ -770,7 +778,7 @@ button:not(:disabled),
 }
 
 .duel-gain {
-  animation: duel-gain 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: duel-gain var(--duel-gain-duree, 1.8s) var(--duel-gain-courbe, cubic-bezier(0.16, 1, 0.3, 1)) both;
 }
 
 /* Squash-and-stretch on arrival: the deformation is what makes a thing read
@@ -840,7 +848,7 @@ button:not(:disabled),
 }
 
 .duel-drop {
-  animation: duel-drop 0.7s cubic-bezier(0.34, 1.3, 0.5, 1) both;
+  animation: duel-drop var(--duel-drop-duree, 0.7s) var(--duel-drop-courbe, cubic-bezier(0.34, 1.3, 0.5, 1)) both;
 }
 
 .duel-boing {
@@ -848,7 +856,7 @@ button:not(:disabled),
 }
 
 .duel-wobble {
-  animation: duel-wobble 2.4s ease-in-out infinite;
+  animation: duel-wobble var(--duel-wobble-duree, 2.4s) var(--duel-wobble-courbe, ease-in-out) infinite;
 }
 
 .duel-drift {
@@ -974,7 +982,7 @@ button:not(:disabled),
   }
 }
 .duel-foulee {
-  animation: duel-foulee 380ms ease-in-out infinite;
+  animation: duel-foulee var(--duel-foulee-duree, 380ms) var(--duel-foulee-courbe, ease-in-out) infinite;
 }
 @keyframes duel-arrivee {
   0% {
@@ -1046,11 +1054,11 @@ button:not(:disabled),
 }
 
 .duel-rise {
-  animation: duel-rise 0.35s ease-out both;
+  animation: duel-rise var(--duel-rise-duree, 0.35s) var(--duel-rise-courbe, ease-out) both;
 }
 
 .duel-pop {
-  animation: duel-pop 0.4s ease-out;
+  animation: duel-pop var(--duel-pop-duree, 0.4s) var(--duel-pop-courbe, ease-out);
 }
 
 .duel-shake {
@@ -1058,7 +1066,7 @@ button:not(:disabled),
 }
 
 .duel-pulse {
-  animation: duel-pulse 1.4s ease-in-out infinite;
+  animation: duel-pulse var(--duel-pulse-duree, 1.4s) var(--duel-pulse-courbe, ease-in-out) infinite;
 }
 
 .duel-bar {
