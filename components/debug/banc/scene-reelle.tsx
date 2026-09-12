@@ -76,7 +76,12 @@ export function SceneReelle({
   // Une mise à l'échelle plutôt qu'une mise en page réduite : le projecteur
   // doit garder ses proportions, sinon le banc réglerait des tailles qui ne
   // seraient pas celles du jeu.
-  const echelle = largeurDuCadre > 0 ? Math.min(1, largeurDuCadre / LARGEUR_DE_REFERENCE) : 0.5;
+  //
+  // Sans plafond à 1, contrairement à avant. Le cadre garde les proportions
+  // d'un écran, donc l'échelle le remplit exactement — alors qu'un plafond
+  // laissait une bande morte à droite dès que le banc avait plus de
+  // seize cents pixels à offrir, ce qui est le cas courant sur un grand écran.
+  const echelle = largeurDuCadre > 0 ? largeurDuCadre / LARGEUR_DE_REFERENCE : 0.5;
 
   /**
    * Survoler un bloc de la scène désigne le réglage qui le pilote.

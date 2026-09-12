@@ -9,6 +9,16 @@ import type { QuestionDuBanc } from "@/lib/reveal/partie-fabriquee";
 import type { ReglageReveal } from "@/lib/reveal/reglage";
 import { marque, tempsVise, type Vise } from "@/lib/reveal/vise";
 
+/**
+ * Ce que la page garde pour elle autour de la scène.
+ *
+ * Le choix du cas et le numéro de question au-dessus ; la piste des temps, le
+ * transport et le choix du rythme en dessous. C'est cette place-là qui doit
+ * rester visible sans faire défiler : le transport se touche à chaque essai,
+ * et une scène qui le pousse hors de vue coûte un geste par réglage.
+ */
+const RESERVE_HORS_SCENE = "28rem";
+
 /** Un énoncé assez long pour que la frappe ait le temps de se voir travailler. */
 export const ENONCE_DU_BANC = "Quelle est la capitale de l'Australie, et pourquoi ce n'est pas celle qu'on croit ?";
 
@@ -70,11 +80,8 @@ export function Apercu({
   index: number;
 }) {
   // La largeur du cadre donne l'échelle de la vraie scène : elle est dessinée
-  // pour un écran, et le banc lui en laisse un tiers.
+  // pour un écran, et le banc lui en laisse une part.
   const [largeur, setLargeur] = useState(0);
-  // La fenêtre garde les proportions d'un écran : c'est ce que le projecteur
-  // aura en partie, et ça borne la hauteur du cadre.
-  const hauteurReelle = largeur > 0 ? (largeur / LARGEUR_DE_REFERENCE) * HAUTEUR_DE_REFERENCE : 0;
   useEffect(() => {
     const cadre = cadreRef.current;
     if (!cadre) return;
@@ -99,10 +106,22 @@ export function Apercu({
           désignait au survol le réglage qui pilote chaque bloc. La vraie sait
           le faire depuis qu'elle porte des repères `data-bloc`, et garder deux
           scènes revenait à régler sur l'une ce qu'on juge sur l'autre. */}
+      {/* Le cadre garde les proportions d'un écran — c'est ce que le projecteur
+          aura en partie — mais sa LARGEUR est bornée par la hauteur qui reste.
+
+          Sans cette borne, un grand écran donnait un cadre seize-neuvièmes de
+          toute la largeur disponible, donc très haut, qui poussait le transport
+          et la piste sous la ligne de flottaison : on réglait un dixième de
+          seconde en faisant défiler la page entre chaque essai. Borner la
+          largeur plutôt que la hauteur garde le rapport intact — un cadre
+          rogné en hauteur aurait rendu les bandes mortes sur les côtés. */}
       <div
         ref={cadreRef}
-        className="relative min-h-[19rem] flex-1 overflow-hidden rounded-2xl border-[3px] border-border bg-background"
-        style={hauteurReelle > 0 ? { minHeight: hauteurReelle } : undefined}
+        className="relative mx-auto w-full overflow-hidden rounded-2xl border-[3px] border-border bg-background"
+        style={{
+          aspectRatio: `${LARGEUR_DE_REFERENCE} / ${HAUTEUR_DE_REFERENCE}`,
+          maxWidth: `max(20rem, calc((100dvh - ${RESERVE_HORS_SCENE}) * ${LARGEUR_DE_REFERENCE} / ${HAUTEUR_DE_REFERENCE}))`,
+        }}
       >
         <SceneReelle
           questions={questions}

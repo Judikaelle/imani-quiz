@@ -323,7 +323,11 @@ export function DuelReveal({
           animation, et rien ne bouge tant qu'aucun profil n'est posé. */}
       <div
         data-reveal={done ? "fini" : "en-cours"}
-        className="mx-auto flex h-dvh w-full max-w-5xl flex-col overflow-hidden px-10 py-4"
+        // `h-full` au banc, `h-dvh` en partie : là-bas la hauteur vient du
+        // cadre de référence (seize par neuf), et prendre celle de la fenêtre
+        // ferait croire au projecteur qu'il a la hauteur du navigateur — sa
+        // colonne dépassait alors le cadre, qui en rognait le bas.
+        className={`mx-auto flex ${sansCommandes ? "h-full" : "h-dvh"} w-full max-w-5xl flex-col overflow-hidden px-10 py-4`}
         style={variablesDuReveal(reglage)}
       >
       {lastCallOpen && (
