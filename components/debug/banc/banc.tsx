@@ -2,7 +2,10 @@
 
 import { type PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Apercu } from "@/components/debug/banc/apercu";
+import { PanneauAnimations } from "@/components/debug/banc/panneau-animations";
+import { PanneauApparence } from "@/components/debug/banc/panneau-apparence";
 import { PanneauMacarons } from "@/components/debug/banc/panneau-macarons";
+import { PanneauPlacement } from "@/components/debug/banc/panneau-placement";
 import { PanneauProfils } from "@/components/debug/banc/panneau-profils";
 import { PanneauTemps } from "@/components/debug/banc/panneau-temps";
 import { ChoixDuRythme } from "@/components/quiz/choix-du-rythme";
@@ -24,8 +27,19 @@ import { CAS, type NomDeCas } from "@/lib/reveal/cas";
 import type { Vise } from "@/lib/reveal/vise";
 
 const CHRONO_MS = 15_000;
+/**
+ * Un onglet par famille de réglage, et chacun dit ce qu'il contient.
+ *
+ * « Temps » avait fini par tout porter — les couleurs, les tailles, les
+ * cartons — sous un nom qui n'en annonçait qu'une part. Un onglet nommé
+ * « Temps » dans lequel se règle la teinte d'un joueur est un onglet qu'on
+ * n'ouvre pas pour régler une teinte.
+ */
 const ONGLETS = [
   ["temps", "Temps"],
+  ["apparence", "Apparence"],
+  ["placement", "Placement"],
+  ["animations", "Animations"],
   ["macarons", "Macarons"],
   ["profils", "Profils"],
 ] as const;
@@ -296,7 +310,7 @@ export function Banc() {
 
       <aside className="flex min-w-0 flex-col gap-4 rounded-2xl border-[3px] border-border bg-card p-4">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex gap-1.5">
+          <div className="flex flex-wrap gap-1.5">
             {ONGLETS.map(([id, nom]) => (
               <button
                 key={id}
@@ -322,6 +336,9 @@ export function Banc() {
         </div>
 
         {onglet === "temps" && <PanneauTemps reglage={reglage} onChange={poser} onVise={setVise} employes={employes} vise={vise} />}
+        {onglet === "apparence" && <PanneauApparence reglage={reglage} onChange={poser} />}
+        {onglet === "placement" && <PanneauPlacement reglage={reglage} onChange={poser} />}
+        {onglet === "animations" && <PanneauAnimations reglage={reglage} onChange={poser} />}
         {onglet === "macarons" && (
           <PanneauMacarons
             reglage={reglage}
