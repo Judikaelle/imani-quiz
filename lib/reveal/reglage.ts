@@ -119,6 +119,81 @@ export interface ReglageCartons {
   frappeFenetreMs: number;
 }
 
+/**
+ * Où se pose chaque bloc, et quelle place il prend.
+ *
+ * Le projecteur est une colonne : le tableau, l'énoncé, les deux colonnes.
+ * Leur donner un `x/y` absolu casserait cette mise en page — et la réécrire
+ * en toile posée librement reviendrait à refaire le projecteur pour pouvoir
+ * le régler, ce qui est le mauvais sens.
+ *
+ * Un DÉCALAGE, donc, et non une position : `translate` déplace ce qu'on voit
+ * sans toucher à la place que la colonne réserve, si bien qu'un bloc se pousse
+ * où l'on veut sans pousser ses voisins. L'échelle suit le même principe.
+ *
+ * En pourcentage de la scène et non en pixels : le projecteur est mis à
+ * l'échelle de l'écran, et un décalage en pixels ne serait le bon que sur un
+ * seul.
+ */
+export interface PlacementBloc {
+  /** Décalage horizontal, en % de la largeur du bloc. Zéro = là où la colonne le pose. */
+  dx: number;
+  /** Décalage vertical, en % de la hauteur du bloc. */
+  dy: number;
+  /** Taille du bloc autour de sa taille naturelle. */
+  echelle: number;
+}
+
+/** Les blocs qui se placent — les mêmes que ceux que la scène sait désigner. */
+export type BlocReglable = "carton" | "enonce" | "colonnes" | "tableau";
+
+export type ReglagePlacements = Record<BlocReglable, PlacementBloc>;
+
+/**
+ * Les animations du projecteur : ce qu'elles durent et comment elles courent.
+ *
+ * Leurs durées et leurs courbes étaient écrites dans `app/globals.css`, une
+ * par règle. Même problème que les temps avant qu'ils ne sortent : pour
+ * savoir si un rebond gagne à durer cent millisecondes de plus, il fallait
+ * éditer la feuille de style et retomber sur le bon scénario.
+ *
+ * Elles sortent donc ici, et la feuille de style les lit en propriétés
+ * personnalisées — avec la valeur d'aujourd'hui en repli, de sorte qu'une page
+ * sans profil se comporte exactement comme avant.
+ *
+ * La courbe est une chaîne CSS libre : le banc doit pouvoir essayer un
+ * `cubic-bezier` qui n'existe nulle part, sinon il ne sert qu'à choisir parmi
+ * ce qui est déjà décidé.
+ */
+export interface ReglageAnimation {
+  dureeMs: number;
+  courbe: string;
+}
+
+/**
+ * Celles qui valent d'être réglées : ce qui entre, ce qui tombe, ce qui
+ * respire. Les fonds du menu — les bananes, les ballons — n'en sont pas :
+ * elles ne se jugent pas au dixième et n'appartiennent pas au projecteur.
+ */
+export type NomDAnimation =
+  | "rise"
+  | "pop"
+  | "drop"
+  | "slam"
+  | "stinger"
+  | "gain"
+  | "wobble"
+  | "pulse"
+  | "foulee";
+
+export type ReglageAnimations = Record<NomDAnimation, ReglageAnimation>;
+
+export const NOMS_DANIMATION: readonly NomDAnimation[] = [
+  "rise", "pop", "drop", "slam", "stinger", "gain", "wobble", "pulse", "foulee",
+];
+
+export const BLOCS_REGLABLES: readonly BlocReglable[] = ["carton", "enonce", "colonnes", "tableau"];
+
 // ---------------------------------------------------------------------------
 // Les macarons
 // ---------------------------------------------------------------------------
@@ -203,6 +278,8 @@ export interface ReglageReveal {
   temps: ReglageTemps;
   cartons: ReglageCartons;
   apparence: ReglageApparence;
+  placements: ReglagePlacements;
+  animations: ReglageAnimations;
   macarons: MacaronDef[];
 }
 
@@ -249,6 +326,27 @@ export const REGLAGE_DEFAUT: ReglageReveal = {
     couleurSien: "var(--candy-p2)",
     couleurJuste: "var(--candy-win)",
     couleurRate: "var(--candy-lose)",
+  },
+  // Aucun décalage, aucune mise à l'échelle : le projecteur tel qu'il se pose
+  // aujourd'hui. Un profil qui n'y touche pas ne change rien.
+  placements: {
+    carton: { dx: 0, dy: 0, echelle: 1 },
+    enonce: { dx: 0, dy: 0, echelle: 1 },
+    colonnes: { dx: 0, dy: 0, echelle: 1 },
+    tableau: { dx: 0, dy: 0, echelle: 1 },
+  },
+  // Les durées et les courbes que `app/globals.css` écrivait en dur, reprises
+  // telles quelles — un test les compare à la feuille de style.
+  animations: {
+    rise: { dureeMs: 350, courbe: "ease-out" },
+    pop: { dureeMs: 400, courbe: "ease-out" },
+    drop: { dureeMs: 700, courbe: "cubic-bezier(0.34, 1.3, 0.5, 1)" },
+    slam: { dureeMs: 700, courbe: "cubic-bezier(0.16, 1, 0.3, 1)" },
+    stinger: { dureeMs: 2400, courbe: "cubic-bezier(0.16, 1, 0.3, 1)" },
+    gain: { dureeMs: 1800, courbe: "cubic-bezier(0.16, 1, 0.3, 1)" },
+    wobble: { dureeMs: 2400, courbe: "ease-in-out" },
+    pulse: { dureeMs: 1400, courbe: "ease-in-out" },
+    foulee: { dureeMs: 380, courbe: "ease-in-out" },
   },
   macarons: [
     {
@@ -310,6 +408,50 @@ function couleur(valeur: unknown, defaut: string): string {
   const net = valeur.trim();
   if (net === "" || net.length > 64) return defaut;
   return /[;{}<>]/.test(net) ? defaut : net;
+}
+
+/** Un décalage reste dans ce qui garde le bloc à portée de la scène. */
+function decalage(valeur: unknown, defaut: number): number {
+  return typeof valeur === "number" && Number.isFinite(valeur) && valeur >= -200 && valeur <= 200
+    ? Math.round(valeur)
+    : defaut;
+}
+
+/**
+ * Une courbe d'animation, ou le défaut.
+ *
+ * Même raisonnement que pour les couleurs : on ne valide pas la grammaire CSS,
+ * on écarte seulement ce qui permettrait de sortir d'une valeur de propriété.
+ * Un profil est du contenu, et celui-ci finit dans un `style`.
+ */
+function courbe(valeur: unknown, defaut: string): string {
+  if (typeof valeur !== "string") return defaut;
+  const net = valeur.trim();
+  if (net === "" || net.length > 64) return defaut;
+  return /[;{}<>]/.test(net) ? defaut : net;
+}
+
+/** Une animation du projecteur, champ par champ. */
+function animation(brut: unknown, defaut: ReglageAnimation): ReglageAnimation {
+  const a = (brut ?? {}) as Record<string, unknown>;
+  return {
+    // Zéro est une valeur utile — elle coupe l'animation — d'où la borne
+    // basse à 0 et non à une durée minimale.
+    dureeMs: typeof a.dureeMs === "number" && Number.isFinite(a.dureeMs) && a.dureeMs >= 0 && a.dureeMs <= 20_000
+      ? Math.round(a.dureeMs)
+      : defaut.dureeMs,
+    courbe: courbe(a.courbe, defaut.courbe),
+  };
+}
+
+/** Le placement d'un bloc, champ par champ. */
+function placement(brut: unknown, defaut: PlacementBloc): PlacementBloc {
+  const p = (brut ?? {}) as Record<string, unknown>;
+  return {
+    dx: decalage(p.dx, defaut.dx),
+    dy: decalage(p.dy, defaut.dy),
+    echelle: echelle(p.echelle, defaut.echelle),
+  };
 }
 
 function pourcent(valeur: unknown, defaut: number): number {
@@ -383,6 +525,8 @@ export function fusionner(brut: unknown): ReglageReveal {
   const te = (t.extremes ?? {}) as Record<string, unknown>;
   const c = (p.cartons ?? {}) as Record<string, unknown>;
   const a = (p.apparence ?? {}) as Record<string, unknown>;
+  const pl = (p.placements ?? {}) as Record<string, unknown>;
+  const an = (p.animations ?? {}) as Record<string, unknown>;
   const meta = (p.meta ?? {}) as Record<string, unknown>;
 
   const macarons = Array.isArray(p.macarons)
@@ -437,8 +581,49 @@ export function fusionner(brut: unknown): ReglageReveal {
       couleurJuste: couleur(a.couleurJuste, d.apparence.couleurJuste),
       couleurRate: couleur(a.couleurRate, d.apparence.couleurRate),
     },
+    // Construits depuis la liste et non écrits un à un : ajouter un bloc ou
+    // une animation ne doit pas demander de penser à la fusion, qui est
+    // justement l'endroit qu'on oublie.
+    placements: Object.fromEntries(
+      BLOCS_REGLABLES.map((bloc) => [bloc, placement(pl[bloc], d.placements[bloc])]),
+    ) as ReglagePlacements,
+    animations: Object.fromEntries(
+      NOMS_DANIMATION.map((nom) => [nom, animation(an[nom], d.animations[nom])]),
+    ) as ReglageAnimations,
     macarons: macarons.length > 0 ? macarons : d.macarons,
   };
+}
+
+/**
+ * Le profil traduit en propriétés personnalisées CSS.
+ *
+ * Posées sur la racine du projecteur, elles descendent à toutes ses règles —
+ * c'est ce qui permet à `app/globals.css` de garder ses animations là où elles
+ * sont, en les laissant lire leur durée plutôt que l'écrire.
+ *
+ * Un seul objet pour les deux familles : l'appelant ne devrait pas avoir à
+ * savoir laquelle vient d'où.
+ */
+export function variablesDuReveal(reglage: ReglageReveal): Record<string, string> {
+  const vars: Record<string, string> = {};
+  for (const nom of NOMS_DANIMATION) {
+    vars[`--duel-${nom}-duree`] = `${reglage.animations[nom].dureeMs}ms`;
+    vars[`--duel-${nom}-courbe`] = reglage.animations[nom].courbe;
+  }
+  return vars;
+}
+
+/**
+ * Le style qui place un bloc : un décalage et une échelle, rien d'autre.
+ *
+ * `translate` en pourcentage du bloc lui-même, donc juste quelle que soit la
+ * taille de l'écran. Rendu vide quand le placement est neutre, pour ne pas
+ * poser un `transform: none` qui créerait un contexte d'empilement là où il
+ * n'y en avait pas.
+ */
+export function stylePlacement(p: PlacementBloc): { transform?: string } {
+  if (p.dx === 0 && p.dy === 0 && p.echelle === 1) return {};
+  return { transform: `translate(${p.dx}%, ${p.dy}%) scale(${p.echelle})` };
 }
 
 /**
