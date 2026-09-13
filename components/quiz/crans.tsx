@@ -1,0 +1,115 @@
+"use client";
+
+import { useCallback, useEffect, useId } from "react";
+import { registerAdjustable } from "@/lib/gamepad/adjustable-registry";
+
+/**
+ * Un réglage dont tous les choix sont à l'écran.
+ *
+ * Le pas-à-pas « ◀ 10 ▶ » cache trois valeurs derrière deux flèches : pour
+ * passer de 5 à 20 il fallait cliquer trois fois, alors que les quatre
+ * possibilités tiennent sur une ligne. Et ses deux flèches — bordure de 3 px,
+ * ombre de 5 px, rayon de 2 rem — pesaient plus lourd que le nombre qu'elles
+ * servaient, en donnant deux largeurs différentes selon la longueur de la
+ * valeur affichée.
+ *
+ * Ici les crans sont visibles et cliquables d'un coup, et la largeur ne dépend
+ * plus de ce qui est choisi mais de ce qui est proposé — deux réglages côte à
+ * côte s'alignent donc enfin.
+ *
+ * LE CONTRAT DE LA MANETTE EST INTACT, et c'est la partie délicate.
+ * L'enveloppe reste l'UNIQUE cible de navigation : elle seule est focalisable,
+ * les crans en sortent par `tabIndex={-1}` tout en restant de vrais boutons
+ * pour la souris. La gauche et la droite continuent donc de faire défiler les
+ * valeurs au lieu de sauter d'un cran à l'autre comme sur trois cibles
+ * distinctes — c'est exactement ce que `registerAdjustable` promet.
+ *
+ * Le rôle change, lui : un groupe dont toutes les options sont visibles est un
+ * `radiogroup`, pas un `spinbutton`. Annoncer « incrémenteur, 10 » devant
+ * quatre boutons visibles serait mentir sur ce qu'on a sous les yeux. Le focus
+ * reste sur le groupe et désigne le cran courant par `aria-activedescendant`,
+ * qui est la forme prévue pour un groupe à cible unique.
+ */
+export function Crans<T extends string | number>({
+  value,
+  options,
+  label,
+  etiquette,
+  onChange,
+}: {
+  value: T;
+  options: readonly T[];
+  label?: (value: T) => string;
+  /** Le nom du groupe : il vit à côté, pas dedans, donc il faut le lui dire. */
+  etiquette: string;
+  onChange: (value: T) => void;
+}) {
+  const id = useId();
+  const index = options.indexOf(value);
+
+  const move = useCallback(
+    (delta: 1 | -1) => {
+      const next = options[(index + delta + options.length) % options.length];
+      onChange(next);
+    },
+    [index, options, onChange],
+  );
+
+  useEffect(() => registerAdjustable(id, move), [id, move]);
+
+  const cranId = (i: number) => `${id}-${i}`;
+
+  return (
+    <div
+      tabIndex={0}
+      data-adjust-id={id}
+      role="radiogroup"
+      aria-label={etiquette}
+      aria-activedescendant={index >= 0 ? cranId(index) : undefined}
+      onKeyDown={(e) => {
+        const pas = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -1 : 0;
+        if (pas !== 0) {
+          e.preventDefault();
+          move(pas);
+          return;
+        }
+        // Home et End vont aux extrémités, comme sur tout groupe de ce rôle.
+        if (e.key === "Home" || e.key === "End") {
+          e.preventDefault();
+          onChange(options[e.key === "Home" ? 0 : options.length - 1]);
+        }
+      }}
+      // `flex-wrap` plutôt qu'une largeur calculée par écran : les Playoffs
+      // proposent six durées de manche là où le duel en propose quatre, et
+      // six crans débordaient sur le réglage d'à côté. Ils se replient
+      // maintenant sur une seconde ligne, dans leur propre cadre.
+      className="flex flex-wrap items-center gap-1 rounded-2xl border-[3px] border-foreground/15 bg-card p-1"
+    >
+      {options.map((option, i) => {
+        const choisi = option === value;
+        return (
+          <button
+            key={String(option)}
+            id={cranId(i)}
+            type="button"
+            tabIndex={-1}
+            role="radio"
+            aria-checked={choisi}
+            onClick={() => onChange(option)}
+            // `min-w` plutôt que la seule largeur du contenu : sans plancher,
+            // « 5 » donnait une pastille ronde à côté d'un « 30 s » allongé,
+            // et le rayon se lisait comme un cercle au lieu d'un segment.
+            className="min-w-[2.25rem] flex-1 whitespace-nowrap rounded-lg px-1.5 py-1.5 text-center text-sm font-black tabular-nums transition-colors duration-150"
+            style={
+              choisi
+                ? { background: "var(--candy-p1)", color: "#06232c" }
+                : { background: "transparent", color: "var(--muted-foreground)" }
+            }
+          >
+            {label ? label(option) : option}
+          </button>
+        );
+      })}
+    </div>
+  );
+}

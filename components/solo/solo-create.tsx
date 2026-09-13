@@ -2,9 +2,9 @@
 
 import { useState, useTransition } from "react";
 import { creerSeanceAction } from "@/app/solo/actions";
+import { Crans } from "@/components/quiz/crans";
 import { MatieresPicker } from "@/components/quiz/matieres-picker";
 import { RangeeDeReglages, Reglage } from "@/components/quiz/reglages-en-rangee";
-import { Stepper } from "@/components/quiz/stepper";
 import { libelleDesMatieres } from "@/lib/quiz/matieres";
 import type { ThemeWithCount } from "@/lib/quiz/queries";
 import { SOLO_QUESTION_COUNTS } from "@/lib/solo/queries";
@@ -66,9 +66,9 @@ export function SoloCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
         </span>
       </button>
 
-      <RangeeDeReglages titre="La séance" colonnes={2}>
-        <Reglage nom="Questions">
-          <Stepper value={count} options={[...SOLO_QUESTION_COUNTS]} onChange={setCount} />
+      <RangeeDeReglages titre="La séance">
+        <Reglage nom="Questions" enveloppe="div">
+          <Crans value={count} options={SOLO_QUESTION_COUNTS} etiquette="Questions" onChange={setCount} />
         </Reglage>
         <Reglage nom="Matières" enveloppe="div">
           <MatieresPicker themes={themes} value={theme} onChange={setTheme} etiquette="Matières" />
