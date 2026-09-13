@@ -136,6 +136,18 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.30.1",
+    date: "2026-09-13",
+    heure: "13:15",
+    pousseur: "Pierre",
+    title: "Les réglages montrent tous leurs crans",
+    entries: [
+      { kind: "changement", text: "**Les réglages affichent toutes leurs valeurs d'un coup** — 5, 10, 15, 20 — au lieu de les cacher derrière deux flèches. Il n'y en a que quatre ou six : passer de 5 à 20 demandait trois clics pour un choix qui tient sur une ligne." },
+      { kind: "correctif", text: "**Deux réglages côte à côte s'alignent enfin.** Leur largeur dépendait de la valeur affichée, si bien que « 10 » et « 15 s » donnaient deux boîtes différentes. Elle dépend maintenant des choix proposés, qui ne bougent pas." },
+      { kind: "changement", text: "**Les flèches disparaissent, et avec elles leur poids** : deux pavés colorés encadraient un petit nombre qu'ils écrasaient. La manette et le clavier n'y perdent rien — gauche et droite font toujours défiler les valeurs, et le réglage reste une seule cible à viser." },
+    ],
+  },
+  {
     version: "0.30.0",
     date: "2026-09-13",
     heure: "12:42",

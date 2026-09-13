@@ -3,10 +3,10 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { createDuelAction, joinDuelAction, joinLatestDuelAction } from "@/app/duel/actions";
+import { Crans } from "@/components/quiz/crans";
 import { MatieresPicker } from "@/components/quiz/matieres-picker";
 import { IconeDuel, PorteContreLeBot, PorteDeJeu } from "@/components/quiz/portes-de-jeu";
 import { RangeeDeReglages, Reglage } from "@/components/quiz/reglages-en-rangee";
-import { Stepper } from "@/components/quiz/stepper";
 import { NAV_FORWARD } from "@/lib/nav/transition";
 import { libelleDesMatieres } from "@/lib/quiz/matieres";
 import type { ThemeWithCount } from "@/lib/quiz/queries";
@@ -94,15 +94,17 @@ export function DuelCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
       </div>
 
       <RangeeDeReglages titre="Réglages de la partie">
-        <Reglage nom="Questions">
-          <Stepper value={count} options={QUESTION_COUNTS} onChange={setCount} />
+        {/* Un <div> et non un <label> : un `radiogroup` porte son propre nom
+            accessible, et l'envelopper d'un libellé le lui volerait. */}
+        <Reglage nom="Questions" enveloppe="div">
+          <Crans value={count} options={QUESTION_COUNTS} etiquette="Questions" onChange={setCount} />
         </Reglage>
-        <Reglage nom="Temps">
-          <Stepper value={timerSeconds} options={TIMER_OPTIONS} label={(v) => `${v}s`} onChange={setTimerSeconds} />
+        <Reglage nom="Temps" enveloppe="div">
+          <Crans value={timerSeconds} options={TIMER_OPTIONS} label={(v) => `${v} s`} etiquette="Temps par question" onChange={setTimerSeconds} />
         </Reglage>
         {/* Un <div> et non un <label> : voir la prop `etiquette` du
             sélecteur — un libellé autour d'un bouton lui vole son nom. */}
-        <Reglage nom="Matières" enveloppe="div">
+        <Reglage nom="Matières" enveloppe="div" seul>
           <MatieresPicker themes={themes} value={theme} onChange={setTheme} etiquette="Matières" />
         </Reglage>
       </RangeeDeReglages>
