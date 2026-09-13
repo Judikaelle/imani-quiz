@@ -14,10 +14,13 @@ test("le mode « Je choisis » ouvre une ligne par manche", async ({ page }) => 
   await seConnecter(page, "Pierre", "pierre");
   await page.goto("/duel/match");
 
-  const themes = page.locator("label").filter({ hasText: "Thèmes" }).first();
+  // Le réglage vit maintenant dans le panneau « Le programme », et non plus
+  // dans un <label> nommé « Thèmes » : c'est le pas-à-pas lui-même qu'on vise,
+  // par son rôle, ce qui ne dépend plus de l'enveloppe qui le porte.
+  const themes = page.getByRole("spinbutton").filter({ hasText: /Aléatoire|Un seul thème|Je choisis/ });
   await expect(themes).toBeVisible();
 
-  await expect(page.getByText(/pour fixer le thème de chaque manche/)).toBeVisible();
+  await expect(page.getByText(/pour les fixer/)).toBeVisible();
 
   for (let i = 0; i < 4; i++) {
     if ((await themes.textContent())?.includes("Je choisis")) break;
