@@ -136,6 +136,17 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.29.5",
+    date: "2026-09-13",
+    heure: "11:48",
+    pousseur: "Pierre",
+    title: "La manette ne pilote que ce qu'on regarde",
+    entries: [
+      { kind: "correctif", text: "**La manette ne joue plus à Tricky Quiz pendant qu'on joue à autre chose.** Le jeu laissé ouvert derrière, ce sont les boutons de l'autre partie qui naviguaient dans le menu, enchaînaient le projecteur et répondaient aux questions — une manette ne demande le focus à personne, et rien à l'écran ne disait ce qui se passait. La page doit désormais avoir la main." },
+      { kind: "correctif", text: "**Et rien ne se rattrape au retour** : une touche restée enfoncée pendant l'absence est déjà connue comme telle, elle ne déclenche donc rien en revenant. Sans ce trait, le problème n'aurait été que décalé d'une seconde." },
+    ],
+  },
+  {
     version: "0.29.4",
     date: "2026-09-13",
     heure: "11:46",
