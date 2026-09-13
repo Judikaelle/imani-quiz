@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { seConnecter } from "./parcours";
+import { cran, seConnecter } from "./parcours";
 
 /**
  * L'entraînement, du menu au bilan.
@@ -19,7 +19,7 @@ test("une séance se joue, se corrige et se conclut", async ({ page }) => {
   await page.waitForURL("/solo", { timeout: 20_000 });
 
   // Le plus petit format proposé, pour que le parcours reste court.
-  await page.getByLabel("Valeur précédente").first().click();
+  await cran(page, "Questions", "5").click();
   await page.getByRole("button", { name: "Commencer" }).click();
   await page.waitForURL(/\/solo\/[0-9a-f-]+$/, { timeout: 60_000 });
 
