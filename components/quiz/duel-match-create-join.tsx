@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { createDuelMatchAction, joinDuelMatchAction, joinLatestDuelMatchAction } from "@/app/duel/match/actions";
+import { Crans } from "@/components/quiz/crans";
 import { MatieresPicker } from "@/components/quiz/matieres-picker";
 import { IconePlayoffs, PorteContreLeBot, PorteDeJeu } from "@/components/quiz/portes-de-jeu";
 import { RangeeDeReglages, Reglage } from "@/components/quiz/reglages-en-rangee";
@@ -129,12 +130,13 @@ export function DuelMatchCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
         </div>
       </fieldset>
 
-      <RangeeDeReglages titre="Chaque manche" colonnes={2}>
-        <Reglage nom="Questions">
-          <Stepper value={roundQuestions} options={MATCH_ROUND_QUESTION_COUNTS} onChange={setRoundQuestions} />
+      <RangeeDeReglages titre="Chaque manche">
+        {/* Six durées de manche, contre quatre ailleurs : elles prennent la ligne. */}
+        <Reglage nom="Questions" enveloppe="div" seul>
+          <Crans value={roundQuestions} options={MATCH_ROUND_QUESTION_COUNTS} etiquette="Questions par manche" onChange={setRoundQuestions} />
         </Reglage>
-        <Reglage nom="Temps">
-          <Stepper value={timerSeconds} options={TIMER_OPTIONS} label={(v) => `${v}s`} onChange={setTimerSeconds} />
+        <Reglage nom="Temps" enveloppe="div">
+          <Crans value={timerSeconds} options={TIMER_OPTIONS} label={(v) => `${v} s`} etiquette="Temps par question" onChange={setTimerSeconds} />
         </Reglage>
       </RangeeDeReglages>
 
