@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { createDuelMatchAction, joinDuelMatchAction, joinLatestDuelMatchAction } from "@/app/duel/match/actions";
 import { MatieresPicker } from "@/components/quiz/matieres-picker";
+import { IconePlayoffs, PorteContreLeBot, PorteDeJeu } from "@/components/quiz/portes-de-jeu";
+import { RangeeDeReglages, Reglage } from "@/components/quiz/reglages-en-rangee";
 import { Stepper } from "@/components/quiz/stepper";
 import {
   ALL_THEMES,
@@ -80,43 +82,85 @@ export function DuelMatchCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
   };
 
   return (
-    <div className="candy-panel p-5">
-      <h2 className="mb-3 font-black">Créer des Playoffs</h2>
+    <div className="flex flex-col gap-4">
 
-      <div className="mb-3 grid grid-cols-2 gap-3 text-sm">
-        <label className="flex flex-col gap-1">
-          <span className="text-xs text-muted-foreground">Manches</span>
-          <Stepper value={maxRounds} options={MATCH_ROUND_COUNTS} label={(n) => `BO${n}`} onChange={setMaxRounds} />
-        </label>
-        <label className="flex flex-col gap-1">
-          <span className="text-xs text-muted-foreground">Questions par manche</span>
+      {/* LE CHOIX QUI COMPTE, EN TROIS CARTES.
+
+          Le format vivait dans un pas-à-pas « ◀ BO5 ▶ », à égalité visuelle
+          avec le nombre de questions — alors que c'est lui qui décide de la
+          longueur d'une soirée. Trois cartes le disent d'un coup, et chacune
+          annonce ce qu'il faut gagner, ce qu'un « BO7 » ne dit à personne. */}
+      <fieldset className="mb-4 border-0 p-0">
+        <legend className="mb-2 text-[0.65rem] font-black uppercase tracking-[0.16em] text-muted-foreground">
+          Le format
+        </legend>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {MATCH_ROUND_COUNTS.map((n) => {
+            const choisi = n === maxRounds;
+            return (
+              <button
+                key={n}
+                type="button"
+                aria-pressed={choisi}
+                onClick={() => setMaxRounds(n)}
+                className="candy-card flex flex-col gap-1 p-4 text-left transition"
+                style={
+                  choisi
+                    ? { background: "color-mix(in srgb, var(--candy-magic) 22%, var(--card))", borderColor: "var(--candy-magic)" }
+                    : undefined
+                }
+              >
+                <span className="candy-title text-3xl leading-none" style={{ color: choisi ? "var(--foreground)" : "var(--muted-foreground)" }}>
+                  BO{n}
+                </span>
+                <span className="text-xs font-bold text-muted-foreground">Le premier à {roundsToWin(n)} manches.</span>
+                <span aria-hidden="true" className="mt-1 flex gap-1">
+                  {Array.from({ length: n }, (_, i) => (
+                    <span
+                      key={i}
+                      className="h-2 w-5 rounded"
+                      style={{ background: choisi ? "var(--candy-magic)" : "var(--border)" }}
+                    />
+                  ))}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+
+      <RangeeDeReglages titre="Chaque manche" colonnes={2}>
+        <Reglage nom="Questions">
           <Stepper value={roundQuestions} options={MATCH_ROUND_QUESTION_COUNTS} onChange={setRoundQuestions} />
-        </label>
-        <label className="flex flex-col gap-1">
-          <span className="text-xs text-muted-foreground">Temps par question</span>
+        </Reglage>
+        <Reglage nom="Temps">
           <Stepper value={timerSeconds} options={TIMER_OPTIONS} label={(v) => `${v}s`} onChange={setTimerSeconds} />
-        </label>
-      </div>
+        </Reglage>
+      </RangeeDeReglages>
 
       {themesAvailable && (
-        <div className="mb-3 text-sm">
-          <label className="flex flex-col gap-1">
-            <span className="text-xs text-muted-foreground">Thèmes</span>
-            <Stepper
-              value={themeMode}
-              options={[...MATCH_THEME_MODES]}
-              label={(v) => MATCH_THEME_MODE_LABELS[v]}
-              onChange={setThemeMode}
-            />
-          </label>
+        <div className="candy-panel p-4 text-sm">
+          <div className="mb-3 flex flex-wrap items-center gap-3">
+            <h2 className="text-[0.65rem] font-black uppercase tracking-[0.16em] text-muted-foreground">
+              Le programme
+            </h2>
+            <span className="ml-auto min-w-0 flex-1 sm:max-w-[18rem]">
+              <Stepper
+                value={themeMode}
+                options={[...MATCH_THEME_MODES]}
+                label={(v) => MATCH_THEME_MODE_LABELS[v]}
+                onChange={setThemeMode}
+              />
+            </span>
+          </div>
           {/* Le troisième choix ne se devinait pas : un sélecteur qui affiche
               « Aléatoire par manche » n'annonce pas qu'il en cache un autre
               deux crans plus loin. On le dit, tant qu'on n'y est pas. */}
-          {themeMode !== "manual" && (
-            <p className="mt-1 text-xs text-muted-foreground">
-              ▶ jusqu&apos;à « {MATCH_THEME_MODE_LABELS.manual} » pour fixer le thème de chaque manche.
-            </p>
-          )}
+          <p className="mt-2 text-xs text-muted-foreground">
+            {themeMode === "manual"
+              ? "Chaque manche garde son thème secret jusqu'à ce qu'elle commence — ton adversaire ne verra pas le programme."
+              : `Tiré au hasard, révélé seulement au début de la manche — même toi, tu ne le sais pas à l'avance. ▶ jusqu'à « ${MATCH_THEME_MODE_LABELS.manual} » pour les fixer.`}
+          </p>
 
           {themeMode === "manual" && (
             // Pas de hauteur bornée ni de défilement ici : sept manches au
@@ -151,32 +195,21 @@ export function DuelMatchCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
         </div>
       )}
 
-      <p className="mb-3 text-xs text-muted-foreground">
-        Premier à {roundsToWin(maxRounds)} manches gagnées.{" "}
-        {themeMode === "manual"
-          ? "Chaque manche garde son thème secret jusqu'à ce qu'elle commence — ton adversaire ne verra pas le programme."
-          : "Thème de chaque manche tiré au hasard, révélé seulement au début de celle-ci — même toi, tu ne le sais pas à l'avance."}
-      </p>
-
-      <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          disabled={pending}
+      <div className="grid gap-4 sm:grid-cols-2">
+        <PorteDeJeu
+          titre="Créer les Playoffs"
+          note="Tu reçois un code à partager."
+          resume={`BO${maxRounds} · ${roundQuestions} questions par manche · ${timerSeconds} s`}
+          teinte="var(--candy-magic)"
+          bordure="#6f3fd0"
+          encre="#150a2c"
+          principal
+          enCours={pending}
           onClick={() => create(false)}
-          data-gamepad-default=""
-          className="candy-btn px-4 py-2.5 text-sm text-white disabled:opacity-50"
-          style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
         >
-          Créer les Playoffs
-        </button>
-        <button
-          type="button"
-          disabled={pending}
-          onClick={() => create(true)}
-          className="candy-btn bg-card px-4 py-2.5 text-sm disabled:opacity-50"
-        >
-          🤖 Contre le bot
-        </button>
+          <IconePlayoffs />
+        </PorteDeJeu>
+        <PorteContreLeBot note="Tout de suite, sans attendre personne." enCours={pending} onClick={() => create(true)} />
       </div>
       {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
     </div>
@@ -210,26 +243,32 @@ export function DuelMatchJoinPanel() {
   };
 
   return (
-    <div className="candy-panel p-5">
-      <h2 className="mb-2 font-black">Rejoindre des Playoffs</h2>
-      <p className="mb-3 text-xs text-muted-foreground">Sans code, tu rejoins les derniers Playoffs en attente.</p>
-      <div className="flex gap-2">
+    <div className="candy-panel p-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <h2 className="text-[0.65rem] font-black uppercase tracking-[0.16em] text-muted-foreground">
+          On t&apos;a donné un code ?
+        </h2>
         <input
           value={code}
           onChange={(e) => setCode(e.target.value.toUpperCase())}
-          placeholder="Code (facultatif)"
+          placeholder="XXXXX"
           maxLength={5}
-          className={`${inputClass} flex-1 tracking-[0.2em]`}
+          aria-label="Code des Playoffs"
+          className={`${inputClass} min-w-0 flex-1 text-center font-mono tracking-[0.35em] placeholder:text-border`}
         />
         <button
           type="button"
           disabled={pending}
           onClick={join}
-          className="candy-btn bg-card px-4 py-2.5 text-sm disabled:opacity-50"
+          className="candy-btn px-5 py-2.5 text-sm disabled:opacity-50"
+          style={{ background: "var(--candy-p2)", borderColor: "var(--candy-p2-deep)", color: "#3a0d24" }}
         >
           Rejoindre
         </button>
       </div>
+      {/* Sans code, on rejoint les derniers Playoffs en attente — dit ici
+          plutôt qu'en titre, puisque c'est le repli et non le geste. */}
+      <p className="mt-2 text-xs text-muted-foreground">Sans code, tu rejoins les derniers Playoffs en attente.</p>
       {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
     </div>
   );
