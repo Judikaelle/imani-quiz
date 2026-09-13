@@ -4,8 +4,11 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { createDuelAction, joinDuelAction, joinLatestDuelAction } from "@/app/duel/actions";
 import { MatieresPicker } from "@/components/quiz/matieres-picker";
+import { IconeDuel, PorteContreLeBot, PorteDeJeu } from "@/components/quiz/portes-de-jeu";
+import { RangeeDeReglages, Reglage } from "@/components/quiz/reglages-en-rangee";
 import { Stepper } from "@/components/quiz/stepper";
 import { NAV_FORWARD } from "@/lib/nav/transition";
+import { libelleDesMatieres } from "@/lib/quiz/matieres";
 import type { ThemeWithCount } from "@/lib/quiz/queries";
 
 const QUESTION_COUNTS = [5, 10, 15, 20];
@@ -15,10 +18,22 @@ const inputClass =
   "rounded-xl border-[3px] border-foreground/15 bg-card px-3 py-2 text-sm font-semibold outline-none transition focus:border-foreground/35";
 
 // Split into two panels (rather than kept as one component showing both
-// blocks) so app/(menu)/duel/page.tsx can slot each into its own tab —
-// create and join are never needed on screen at the same time, so the
-// small duplication of pending/error state below is simpler than sharing it.
+// blocks) so app/(menu)/duel/page.tsx can place each where it belongs —
+// create and join are never the same intent, so the small duplication of
+// pending/error state below is simpler than sharing it.
 
+/**
+ * Les deux façons de lancer un duel, de même poids.
+ *
+ * « Créer un duel » était une pilule en bas du panneau, sous deux curseurs
+ * qu'on ne touche presque jamais : le geste qu'on vient faire était le plus
+ * petit objet de l'écran, et le réglage le plus gros. Les deux portes passent
+ * donc au-dessus, à la taille de ce qu'elles engagent, et les réglages en
+ * dessous sur une seule rangée.
+ *
+ * Deux portes et non une par défaut : attendre quelqu'un et jouer tout de
+ * suite ne sont pas le même geste, et rien ne dit lequel on veut en arrivant.
+ */
 export function DuelCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
   const router = useRouter();
   const [count, setCount] = useState(10);
@@ -55,54 +70,54 @@ export function DuelCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
     });
   };
 
+  const resume = `${count} questions · ${timerSeconds} s · ${libelleDesMatieres(theme, (slug) => themes.find((t) => t.slug === slug)?.name)}`;
+
   return (
-    <div className="candy-panel p-5">
-      <h2 className="mb-3 font-black">Créer un duel</h2>
-      <div className="mb-3 grid grid-cols-2 gap-3 text-sm">
-        <label className="flex flex-col gap-1">
-          <span className="text-xs text-muted-foreground">Questions</span>
-          <Stepper value={count} options={QUESTION_COUNTS} onChange={setCount} />
-        </label>
-        <label className="flex flex-col gap-1">
-          <span className="text-xs text-muted-foreground">Temps par question</span>
-          <Stepper value={timerSeconds} options={TIMER_OPTIONS} label={(v) => `${v}s`} onChange={setTimerSeconds} />
-        </label>
-        {/* Un <div> et non un <label> : voir la prop `etiquette` du
-            sélecteur — un libellé autour d'un bouton lui vole son nom. */}
-        <div className="flex flex-col gap-1">
-          <span className="text-xs text-muted-foreground">Matières</span>
-          <MatieresPicker themes={themes} value={theme} onChange={setTheme} etiquette="Matières" />
-        </div>
-      </div>
-      <p className="mb-3 text-xs text-muted-foreground">Tu reçois un code à partager une fois créé.</p>
-      <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          disabled={pending}
+    <div className="flex flex-col gap-4">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <PorteDeJeu
+          titre="Créer un duel"
+          note="Tu reçois un code à partager."
+          resume={resume}
+          teinte="var(--candy-p1)"
+          bordure="var(--candy-p1-deep)"
+          encre="#06232c"
+          principal
+          enCours={pending}
           onClick={() => create(false)}
-          // Le geste qu'on vient faire ici, plutôt que le premier réglage.
-          data-gamepad-default=""
-          className="candy-btn px-4 py-2.5 text-sm text-white disabled:opacity-50"
-          style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
         >
-          Créer un duel
-        </button>
+          <IconeDuel />
+        </PorteDeJeu>
         {/* Le bot répond, rien de plus : de quoi voir tourner une partie
             entière sans mobiliser quelqu'un en face. */}
-        <button
-          type="button"
-          disabled={pending}
-          onClick={() => create(true)}
-          className="candy-btn bg-card px-4 py-2.5 text-sm disabled:opacity-50"
-        >
-          🤖 Contre le bot
-        </button>
+        <PorteContreLeBot note="Tout de suite, sans attendre personne." enCours={pending} onClick={() => create(true)} />
       </div>
-      {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
+
+      <RangeeDeReglages titre="Réglages de la partie">
+        <Reglage nom="Questions">
+          <Stepper value={count} options={QUESTION_COUNTS} onChange={setCount} />
+        </Reglage>
+        <Reglage nom="Temps">
+          <Stepper value={timerSeconds} options={TIMER_OPTIONS} label={(v) => `${v}s`} onChange={setTimerSeconds} />
+        </Reglage>
+        {/* Un <div> et non un <label> : voir la prop `etiquette` du
+            sélecteur — un libellé autour d'un bouton lui vole son nom. */}
+        <Reglage nom="Matières" enveloppe="div">
+          <MatieresPicker themes={themes} value={theme} onChange={setTheme} etiquette="Matières" />
+        </Reglage>
+      </RangeeDeReglages>
+
+      {error && <p className="text-xs text-red-400">{error}</p>}
     </div>
   );
 }
 
+/**
+ * Rejoindre : le cas où l'on a déjà un code, donc une rangée et non un pavé.
+ *
+ * Il occupait un panneau entier en tête de colonne, à égalité avec la création
+ * — alors qu'on ne rejoint que si quelqu'un vient de nous envoyer cinq lettres.
+ */
 export function DuelJoinPanel() {
   const router = useRouter();
   const [code, setCode] = useState("");
@@ -130,21 +145,25 @@ export function DuelJoinPanel() {
   };
 
   return (
-    <div className="candy-panel p-5">
-      <h2 className="mb-2 font-black">Rejoindre un duel</h2>
-      <div className="flex gap-2">
+    <div className="candy-panel p-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <h2 className="text-[0.65rem] font-black uppercase tracking-[0.16em] text-muted-foreground">
+          On t&apos;a donné un code ?
+        </h2>
         <input
           value={code}
           onChange={(e) => setCode(e.target.value.toUpperCase())}
-          placeholder="Code (facultatif)"
+          placeholder="XXXXX"
           maxLength={5}
-          className={`${inputClass} flex-1 tracking-[0.2em]`}
+          aria-label="Code du duel"
+          className={`${inputClass} min-w-0 flex-1 text-center font-mono tracking-[0.35em] placeholder:text-border`}
         />
         <button
           type="button"
           disabled={pending}
           onClick={join}
-          className="candy-btn bg-card px-4 py-2.5 text-sm disabled:opacity-50"
+          className="candy-btn px-5 py-2.5 text-sm disabled:opacity-50"
+          style={{ background: "var(--candy-magic)", borderColor: "#6f3fd0", color: "#150a2c" }}
         >
           Rejoindre
         </button>

@@ -8,6 +8,13 @@ import { listDuelHistory } from "@/lib/duel/history";
 import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
 import { listQuizThemes } from "@/lib/quiz/queries";
 
+/** L'issue d'un duel, en une couleur — la même que celle du projecteur. */
+const TEINTE_DISSUE = {
+  win: "var(--candy-win)",
+  loss: "var(--candy-lose)",
+  draw: "var(--candy-gold)",
+} as const;
+
 export default async function DuelConfigPage() {
   const username = await getSessionUsername();
   if (!username) return null; // proxy.ts already guarantees a session for every route
@@ -42,53 +49,69 @@ export default async function DuelConfigPage() {
             Duel
           </h1>
           <p className="text-sm text-muted-foreground">Réponds aux mêmes questions qu&apos;un adversaire, en direct.</p>
+
         </div>
 
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
-          <DuelCreatePanel themes={duelThemes} />
-
-          <div className="flex flex-col gap-6">
+        {/* Les portes et leurs réglages occupent les deux tiers ; l'historique
+            prend la colonne de droite entière. Il était coincé sous
+            « Rejoindre », et la moitié basse de l'écran ne servait à rien. */}
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+          <div className="flex flex-col gap-4">
+            <DuelCreatePanel themes={duelThemes} />
             <DuelJoinPanel />
+          </div>
 
-            {/* Cinq lignes, pas davantage : la liste complète poussait l'écran
-                de configuration à défiler indéfiniment, alors qu'on vient ici
-                pour lancer une partie. Tout est sur l'écran de statistiques. */}
-            <div className="candy-panel p-5">
-              <div className="mb-3 flex items-center justify-between">
-                <h2 className="font-black">Derniers duels</h2>
-                {history.length > 0 && (
-                  <Link href="/duel/stats" transitionTypes={[NAV_FORWARD]} className="text-xs text-muted-foreground hover:text-foreground">
-                    {wins}V · {losses}D{draws > 0 ? ` · ${draws}N` : ""} →
-                  </Link>
-                )}
-              </div>
-              {history.length === 0 ? (
-                <p className="text-sm text-muted-foreground">Aucun duel terminé pour l&apos;instant.</p>
-              ) : (
-                <>
-                  <HistoryTrend results={[...results].reverse()} className="mb-4" />
-                  <ul className="divide-y divide-border">
-                    {history.slice(0, 5).map((h) => (
-                      <li key={h.id} className="py-2">
-                        <Link href={`/duel/${h.id}`} transitionTypes={[NAV_FORWARD]} className="flex items-center justify-between text-sm hover:opacity-70">
-                          <span>{h.opponent ?? "Adversaire inconnu"}</span>
-                          <span className="text-muted-foreground">
-                            {h.myScore}–{h.opponentScore} · {new Date(h.createdAt).toLocaleDateString("fr-FR")}
+          {/* Six lignes, pas davantage : la liste complète poussait l'écran de
+              configuration à défiler indéfiniment, alors qu'on vient ici pour
+              lancer une partie. Tout est sur l'écran de statistiques. */}
+          <div className="candy-card p-5">
+            <div className="mb-3 flex items-baseline justify-between gap-3">
+              <h2 className="font-black">Tes derniers duels</h2>
+              {history.length > 0 && (
+                <span className="shrink-0 text-xs font-black text-muted-foreground">
+                  {wins} V · {losses} D{draws > 0 ? ` · ${draws} N` : ""}
+                </span>
+              )}
+            </div>
+            {history.length === 0 ? (
+              <p className="text-sm text-muted-foreground">Aucun duel terminé pour l&apos;instant.</p>
+            ) : (
+              <>
+                <HistoryTrend results={[...results].reverse()} className="mb-4" />
+                <ul className="flex flex-col">
+                  {history.slice(0, 6).map((h) => {
+                    const issue = h.myScore > h.opponentScore ? "win" : h.myScore < h.opponentScore ? "loss" : "draw";
+                    return (
+                      <li key={h.id} className="border-b-2 border-accent last:border-b-0">
+                        <Link
+                          href={`/duel/${h.id}`}
+                          transitionTypes={[NAV_FORWARD]}
+                          className="flex items-center gap-3 py-2.5 transition hover:opacity-80"
+                        >
+                          {/* L'issue se lit à la couleur avant de se lire au
+                              score : c'est ce qu'on cherche en parcourant. */}
+                          <span aria-hidden="true" className="h-7 w-2 shrink-0 rounded" style={{ background: TEINTE_DISSUE[issue] }} />
+                          <span className="min-w-0 flex-1 truncate text-sm font-bold">{h.opponent ?? "Adversaire inconnu"}</span>
+                          <span className="shrink-0 font-mono text-sm font-black">
+                            {h.myScore}–{h.opponentScore}
+                          </span>
+                          <span className="shrink-0 font-mono text-xs text-muted-foreground">
+                            {new Date(h.createdAt).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" })}
                           </span>
                         </Link>
                       </li>
-                    ))}
-                  </ul>
-                  <Link
-                    href="/duel/stats"
-                    transitionTypes={[NAV_FORWARD]}
-                    className="mt-3 inline-block text-xs text-muted-foreground hover:text-foreground"
-                  >
-                    Tout l&apos;historique et les statistiques →
-                  </Link>
-                </>
-              )}
-            </div>
+                    );
+                  })}
+                </ul>
+                <Link
+                  href="/duel/stats"
+                  transitionTypes={[NAV_FORWARD]}
+                  className="mt-3 inline-block text-xs font-bold text-muted-foreground hover:text-foreground"
+                >
+                  Tout l&apos;historique et les statistiques →
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </div>
