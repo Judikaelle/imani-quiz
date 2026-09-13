@@ -36,10 +36,26 @@ export async function seConnecter(page: Page, prenom = "Testeuse", identifiant =
 }
 
 /** Lance un duel contre le bot, en cinq questions pour que le parcours reste court. */
+/**
+ * Choisit une valeur dans un réglage à crans.
+ *
+ * Les réglages montraient deux flèches et la seule valeur retenue ; ils
+ * montrent maintenant tous leurs crans. On désigne donc la valeur voulue au
+ * lieu de compter les pas depuis celle de départ — ce qui ne dépend plus de
+ * ce que le réglage affichait en arrivant.
+ *
+ * Visé dans SON groupe : « 5 » existe aussi bien en questions qu'ailleurs, et
+ * `exact` évite d'attraper « 15 ».
+ */
+export function cran(page: Page, reglage: string, valeur: string) {
+  return page.getByRole("radiogroup", { name: reglage }).getByRole("radio", { name: valeur, exact: true });
+}
+
 export async function duelContreLeBot(page: Page): Promise<void> {
   await page.goto("/duel");
-  // Le pas précédent depuis 10 donne 5, le plus petit format proposé.
-  await page.getByLabel("Valeur précédente").first().click();
+  // Le plus petit format proposé : un parcours n'a rien à gagner à jouer dix
+  // questions là où cinq prouvent la même chose.
+  await cran(page, "Questions", "5").click();
   await page.getByRole("button", { name: "Contre le bot" }).click();
   await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
 }
