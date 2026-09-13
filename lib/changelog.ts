@@ -136,6 +136,20 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.30.0",
+    date: "2026-09-13",
+    heure: "12:42",
+    pousseur: "Pierre",
+    title: "Les écrans de lancement prennent leur place",
+    entries: [
+      { kind: "changement", text: "**Le bouton qui lance une partie est enfin le plus gros objet de l'écran.** Il était une pilule en bas d'un panneau, sous deux curseurs qu'on ne touche presque jamais — on voyait d'abord les réglages, et on cherchait le départ. Duel et Playoffs ont maintenant deux grandes portes de même poids : créer une partie, ou jouer contre le bot tout de suite." },
+      { kind: "changement", text: "**Chaque porte écrit sur elle ce qu'elle va lancer** — « 10 questions · 15 s · toutes les matières ». Plus besoin de relire les réglages d'à côté pour savoir ce qu'on déclenche." },
+      { kind: "changement", text: "**Les réglages tiennent sur une rangée** au lieu d'une colonne de gros curseurs, et **l'historique occupe enfin toute sa colonne** : la moitié basse de ces écrans ne servait à rien. L'issue d'un duel se lit à sa couleur avant de se lire à son score." },
+      { kind: "changement", text: "**Le format des Playoffs devient trois cartes**, et chacune dit ce qu'il faut gagner : « le premier à 3 manches ». Un « BO5 » dans un pas-à-pas ne l'annonçait à personne." },
+      { kind: "ajout", text: "**Les dernières séances d'entraînement disent ce qu'elles ont donné**, et mènent quelque part : une séance finie ouvre son récapitulatif, une séance laissée en cours se reprend. Les deux écrans existaient déjà, rien n'y menait." },
+    ],
+  },
+  {
     version: "0.29.5",
     date: "2026-09-13",
     heure: "11:48",
