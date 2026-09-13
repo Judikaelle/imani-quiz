@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { deroulerLaCarte, porteDuProjecteur, repondreSansAttendre, seConnecter } from "./parcours";
+import { cran, deroulerLaCarte, porteDuProjecteur, repondreSansAttendre, seConnecter } from "./parcours";
 
 /**
  * Le seul parcours qui met deux vrais joueurs face à face.
@@ -21,7 +21,7 @@ test("l'hôte mène le projecteur, et le récapitulatif se décide à deux", asy
 
   // Cinq questions, le plus court format proposé.
   await a.goto("/duel");
-  await a.getByLabel("Valeur précédente").first().click();
+  await cran(a, "Questions", "5").click();
   await a.getByRole("button", { name: "Créer un duel" }).click();
   await expect(a.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
 
