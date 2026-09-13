@@ -26,11 +26,24 @@ import { navTransition } from "@/lib/nav/transition";
  * menu pose maintenant la question courte — jouer, ou autre chose — et
  * /jouer porte le choix du mode.
  */
+/**
+ * Sans sous-titres, sauf un.
+ *
+ * Chaque entrée en portait un, aligné à droite — « plein écran · son ·
+ * manette », « revoir et retenir ». Cinq d'affilée formaient une seconde
+ * colonne qu'on parcourait comme s'il y avait là quelque chose à choisir,
+ * alors qu'ils ne faisaient que paraphraser des libellés qui se comprennent
+ * seuls. Le menu pose une question courte ; il n'a pas à l'expliquer.
+ *
+ * Reste le numéro de version des Nouveautés : celui-là ne paraphrase rien, il
+ * dit ce qu'on ne peut pas deviner — et c'est lui qu'on vient chercher pour
+ * savoir si on a déjà lu la dernière livraison.
+ */
 const ENTRIES: EntreeMenu[] = [
-  { href: "/jouer", icon: "🎮", label: "Jouer", aside: "duel · playoffs · entraînement", background: "var(--candy-p1)", border: "var(--candy-p1-deep)", teinte: true },
-  { href: "/options", icon: "⚙️", label: "Options", aside: "plein écran · son · manette", background: "var(--card)", border: "var(--border)" },
-  { href: "/duel/stats", icon: "📊", label: "Statistiques", aside: "duels joués", background: "var(--card)", border: "var(--border)" },
-  { href: "/duel/erreurs", icon: "💡", label: "Mes erreurs", aside: "revoir et retenir", background: "var(--card)", border: "var(--border)" },
+  { href: "/jouer", icon: "🎮", label: "Jouer", background: "var(--candy-p1)", border: "var(--candy-p1-deep)", teinte: true },
+  { href: "/options", icon: "⚙️", label: "Options", background: "var(--card)", border: "var(--border)" },
+  { href: "/duel/stats", icon: "📊", label: "Statistiques", background: "var(--card)", border: "var(--border)" },
+  { href: "/duel/erreurs", icon: "💡", label: "Mes erreurs", background: "var(--card)", border: "var(--border)" },
   { href: "/nouveautes", icon: "✨", label: "Nouveautés", aside: `v${VERSION}`, background: "var(--card)", border: "var(--border)", marque: <PastilleNouveautes /> },
 ];
 
@@ -39,7 +52,6 @@ const DEBUG: EntreeMenu = {
   href: "/debug",
   icon: "🔧",
   label: "Debug",
-  aside: "corpus · projecteur · animations",
   background: "var(--card)",
   border: "var(--border)",
 };
