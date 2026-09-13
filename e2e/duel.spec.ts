@@ -53,8 +53,11 @@ test("les matières se cochent dans une liste, plusieurs à la fois", async ({ p
   await seConnecter(page, "Pierre", "pierre");
   await page.goto("/duel");
 
-  // Fermé, le sélecteur annonce ce qu'on joue : tout, par défaut.
-  const bouton = page.getByRole("button", { name: "Toutes les matières" }).first();
+  // Visé par son nom complet, et non par le libellé affiché : la dalle
+  // « Créer un duel » écrit désormais les réglages sur elle, donc « Toutes les
+  // matières » apparaît aussi dans SON nom accessible. Le sélecteur, lui,
+  // s'annonce « Matières : … » — c'est ce qui le distingue.
+  const bouton = page.getByRole("button", { name: /^Matières :/ });
   await expect(bouton).toBeVisible();
   await bouton.click();
 
@@ -66,7 +69,7 @@ test("les matières se cochent dans une liste, plusieurs à la fois", async ({ p
   await expect(page.getByRole("button", { name: / et / }).first()).toBeVisible();
 
   // Un clic à côté referme — sans quoi le menu resterait par-dessus l'écran.
-  await page.getByRole("heading", { name: "Créer un duel" }).click();
+  await page.getByRole("heading", { name: "Réglages de la partie" }).click();
   await expect(cases.first()).toBeHidden();
 });
 
