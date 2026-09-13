@@ -8,6 +8,23 @@ on:
     branches: [main]
   pull_request:
 
+# Une seule exécution par branche, et c'est la plus récente qui gagne.
+#
+# Deux poussées rapprochées lançaient deux exécutions en parallèle, donc deux
+# déploiements — et rien ne garantissait leur ordre d'arrivée. Le 2026-09-13,
+# le déploiement du commit le PLUS ANCIEN a aliasé trente secondes après celui
+# du plus récent : la production est revenue en arrière toute seule, un
+# correctif en moins, sans qu'une seule ligne rouge n'apparaisse nulle part.
+# Les deux exécutions étaient vertes ; c'est leur ordre qui ne l'était pas.
+#
+# `cancel-in-progress` referme ça à la racine : la poussée suivante annule
+# celle qui court, et il ne reste qu'un déploiement, celui de la tête de
+# branche. On perd la vérification du commit intermédiaire — ce qu'on ne
+# regrette pas, puisque c'est la tête qu'on déploie.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verifier:
     runs-on: ubuntu-latest
