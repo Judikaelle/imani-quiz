@@ -1,9 +1,10 @@
+import Link from "next/link";
 import { ViewTransition } from "react";
 import { DuelStage } from "@/components/quiz/duel-stage";
 import { SoloCreatePanel } from "@/components/solo/solo-create";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { getSessionUsername } from "@/lib/auth/session";
-import { navTransition } from "@/lib/nav/transition";
+import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
 import { listQuizThemes } from "@/lib/quiz/queries";
 import { listerSeances } from "@/lib/solo/queries";
 
@@ -14,6 +15,20 @@ import { listerSeances } from "@/lib/solo/queries";
  * minutes, et trois réglages suffisent — les matières, le nombre de questions,
  * le temps par question.
  */
+/**
+ * La couleur d'une séance : ce qu'elle a donné, avant même de la lire.
+ *
+ * Une séance laissée en cours n'a pas de note — elle est en attente, pas
+ * ratée, et la peindre en rouge serait un reproche pour un abandon qui n'en
+ * est pas un.
+ */
+function teinteDeSeance(s: { finishedAt: Date | null; justes: number; repondues: number }): string {
+  if (!s.finishedAt) return "var(--candy-gold)";
+  if (s.repondues === 0) return "var(--border)";
+  const part = s.justes / s.repondues;
+  return part >= 0.7 ? "var(--candy-win)" : part >= 0.4 ? "var(--candy-gold)" : "var(--candy-lose)";
+}
+
 export default async function SoloConfigPage() {
   const username = await getSessionUsername();
   if (!username) return null; // proxy.ts garantit déjà une session
@@ -30,7 +45,7 @@ export default async function SoloConfigPage() {
   return (
     <ViewTransition {...navTransition}>
       <DuelStage />
-      <div className="relative z-10 mx-auto w-full max-w-4xl px-10 py-10">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-10 py-10">
         <div className="mb-8 flex flex-wrap items-baseline gap-x-6 gap-y-2">
           <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-gold)" }}>
             Entraînement
@@ -40,26 +55,55 @@ export default async function SoloConfigPage() {
           </p>
         </div>
 
-        <SoloCreatePanel themes={themes} />
+        {/* Deux colonnes : ce qu'on vient faire à gauche, ce qu'on a déjà
+            fait à droite. L'écran tenait dans une colonne étroite et laissait
+            la moitié basse vide — or c'est justement l'écart d'une séance à
+            l'autre qui donne envie d'en relancer une. */}
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+          <SoloCreatePanel themes={themes} />
 
-        {seances.length > 0 && (
-          <div className="candy-panel mt-6 p-5">
-            <h2 className="mb-3 font-black">Dernières séances</h2>
-            <ul className="flex flex-col gap-1 text-sm">
-              {seances.map((s) => (
-                <li key={s.id} className="flex items-baseline justify-between gap-4">
-                  <span>
-                    {s.questionIds.length} question{s.questionIds.length > 1 ? "s" : ""}
-                    {s.finishedAt ? "" : " — laissée en cours"}
-                  </span>
-                  <span className="font-mono text-xs text-muted-foreground">
-                    {s.createdAt.toLocaleDateString("fr-FR")}
-                  </span>
-                </li>
-              ))}
-            </ul>
+          <div className="candy-card p-5">
+            <h2 className="mb-3 font-black">Tes dernières séances</h2>
+            {seances.length === 0 ? (
+              <p className="text-sm text-muted-foreground">
+                Rien encore. La première séance ouvre cette liste.
+              </p>
+            ) : (
+              <ul className="flex flex-col">
+                {seances.map((s) => (
+                  <li key={s.id} className="border-b-2 border-accent last:border-b-0">
+                    {/* La ligne mène là où elle parle : une séance finie ouvre
+                        son récapitulatif, une séance en cours la reprend. Elle
+                        se lisait sans mener nulle part, alors que les deux
+                        écrans existaient déjà. */}
+                    <Link
+                      href={s.finishedAt ? `/solo/${s.id}/recap` : `/solo/${s.id}`}
+                      transitionTypes={[NAV_FORWARD]}
+                      className="flex items-center gap-3 py-2.5 transition hover:opacity-80"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="h-7 w-2 shrink-0 rounded"
+                        style={{ background: teinteDeSeance(s) }}
+                      />
+                      <span className="flex min-w-0 flex-col">
+                        <span className="text-sm font-bold">
+                          {s.total} question{s.total > 1 ? "s" : ""}
+                        </span>
+                        <span className="text-xs text-muted-foreground">
+                          {s.finishedAt ? `${s.justes} sur ${s.repondues}` : "à reprendre"}
+                        </span>
+                      </span>
+                      <span className="ml-auto shrink-0 font-mono text-xs text-muted-foreground">
+                        {s.createdAt.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" })}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
-        )}
+        </div>
       </div>
     </ViewTransition>
   );

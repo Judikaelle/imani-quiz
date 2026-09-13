@@ -1,4 +1,4 @@
-import { and, desc, eq, isNull } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull } from "drizzle-orm";
 import { soloAnswer, soloSession } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
 import { DUEL_LECTURE_MS } from "@/lib/duel/lecture";
@@ -353,12 +353,64 @@ export async function recapSeance(id: string, username: string): Promise<RecapSo
 }
 
 /** Les dernières séances, pour l'écran de configuration. */
-export async function listerSeances(username: string, limite = 5) {
-  return getDuelDb()
+export interface SeanceListee {
+  id: string;
+  total: number;
+  createdAt: Date;
+  finishedAt: Date | null;
+  /** Combien de questions ont reçu une réponse, et combien étaient justes. */
+  repondues: number;
+  justes: number;
+}
+
+/**
+ * Les dernières séances, avec ce qu'elles ont donné.
+ *
+ * La liste disait « 10 questions » et la date, rien de plus : de quoi savoir
+ * qu'on a joué, pas comment. Or c'est précisément ce qu'on vient voir en
+ * ouvrant l'écran — l'écart entre deux séances est ce qui donne envie d'en
+ * relancer une.
+ *
+ * Le compte se fait sur `solo_answer` et non par `recapSeance` : le bilan
+ * complet relit les questions pour rejouer le barème, ce qui vaut pour UNE
+ * séance qu'on ouvre, pas pour cinq lignes de liste. Ici deux colonnes
+ * suffisent, et une seule requête les rapporte toutes.
+ */
+export async function listerSeances(username: string, limite = 6): Promise<SeanceListee[]> {
+  const db = getDuelDb();
+  const seances = await db
     .select()
     .from(soloSession)
     .where(eq(soloSession.username, username))
     .orderBy(desc(soloSession.createdAt))
     .limit(limite)
     .all();
+  if (seances.length === 0) return [];
+
+  const reponses = await db
+    .select({ soloSessionId: soloAnswer.soloSessionId, correct: soloAnswer.correct })
+    .from(soloAnswer)
+    .where(
+      inArray(
+        soloAnswer.soloSessionId,
+        seances.map((s) => s.id),
+      ),
+    )
+    .all();
+
+  const parSeance = new Map<string, { repondues: number; justes: number }>();
+  for (const r of reponses) {
+    const compte = parSeance.get(r.soloSessionId) ?? { repondues: 0, justes: 0 };
+    compte.repondues += 1;
+    if (r.correct) compte.justes += 1;
+    parSeance.set(r.soloSessionId, compte);
+  }
+
+  return seances.map((s) => ({
+    id: s.id,
+    total: s.questionIds.length,
+    createdAt: s.createdAt,
+    finishedAt: s.finishedAt,
+    ...(parSeance.get(s.id) ?? { repondues: 0, justes: 0 }),
+  }));
 }
