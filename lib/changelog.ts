@@ -136,6 +136,17 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.29.4",
+    date: "2026-09-13",
+    heure: "11:46",
+    pousseur: "Pierre",
+    title: "Un menu qui ne s'explique plus",
+    entries: [
+      { kind: "changement", text: "**Les boutons de l'accueil perdent leur sous-titre.** « plein écran · son · manette », « revoir et retenir » : cinq lignes alignées à droite qui paraphrasaient des libellés se comprenant très bien seuls, et qui formaient une seconde colonne qu'on parcourait comme s'il y avait là quelque chose à choisir. Le menu pose une question courte, il n'a pas à l'expliquer." },
+      { kind: "changement", text: "**Le numéro de version reste sur « Nouveautés ».** Celui-là ne paraphrase rien : il dit ce qu'on ne peut pas deviner, et c'est lui qu'on vient chercher pour savoir si la dernière livraison a déjà été lue." },
+    ],
+  },
+  {
     version: "0.29.3",
     date: "2026-09-11",
     heure: "18:17",

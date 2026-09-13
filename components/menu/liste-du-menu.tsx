@@ -13,7 +13,17 @@ export interface EntreeMenu {
   href: string;
   icon: string;
   label: string;
-  aside: string;
+  /**
+   * Le mot posé à droite, quand il en faut un.
+   *
+   * Facultatif : sur l'accueil, les entrées n'en portent plus — « Options »,
+   * « Statistiques » ou « Mes erreurs » se comprennent seuls, et cinq
+   * sous-titres alignés à droite se lisaient comme une colonne à parcourir
+   * alors qu'il n'y a rien à y choisir. Il reste là où il dit quelque chose
+   * qu'on ne devine pas : le numéro de version des Nouveautés, et le format
+   * des trois modes sur Jouer.
+   */
+  aside?: string;
   background: string;
   border: string;
   teinte?: boolean;
@@ -51,7 +61,7 @@ export function ListeDuMenu({ entrees, etiquette }: { entrees: EntreeMenu[]; eti
             {entree.label}
             {entree.marque}
           </span>
-          <span className="ml-auto text-[0.7rem] font-bold opacity-70">{entree.aside}</span>
+          {entree.aside && <span className="ml-auto text-[0.7rem] font-bold opacity-70">{entree.aside}</span>}
         </Link>
       ))}
     </nav>
