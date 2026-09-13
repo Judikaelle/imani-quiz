@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { getAdjustable } from "./adjustable-registry";
+import { AUCUN_APPUI, doitAgir, frontsMontants } from "./attention";
 import { choisirEntree, choisirManette, doitReprendreEntree } from "./choisir";
 import { aUneActivite, lireDirection } from "./lecture";
 import { CONTENU_ID } from "@/lib/nav/routes";
@@ -159,9 +160,9 @@ function findNextFocusTarget(current: HTMLElement | null, direction: Direction):
 export function useGamepadNavigation(onStatusChange?: (active: boolean) => void) {
   const lastDirectionRef = useRef<Direction | null>(null);
   const nextRepeatAtRef = useRef(0);
-  const prevAPressedRef = useRef(false);
-  const prevBPressedRef = useRef(false);
-  const prevStartPressedRef = useRef(false);
+  // Un seul repère pour les trois touches : il se remplace d'un bloc à chaque
+  // image, y compris quand la page n'a pas la main — voir lib/gamepad/attention.ts.
+  const appuisPrecedentsRef = useRef(AUCUN_APPUI);
   /**
    * L'index de la manette qu'on écoute.
    *
@@ -242,15 +243,32 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
       findNextFocusTarget(current, direction)?.focus();
     }
 
-    function tick(gp: Gamepad) {
+    function tick(gp: Gamepad, agit: boolean) {
       const now = performance.now();
+      // Mis à jour même sans la main : sans ça, cinq minutes passées dans un
+      // autre jeu se liraient au retour comme une manette débranchée.
       lastSeenAtRef.current = now;
 
-      const direction = lireDirection(gp);
-      const aPressed = !!gp.buttons[0]?.pressed;
-      const bPressed = !!gp.buttons[1]?.pressed;
       // Mapping standard : 9 est Start (Options sur PlayStation, Menu sur Xbox).
-      const startPressed = !!gp.buttons[9]?.pressed;
+      const appuis = {
+        a: !!gp.buttons[0]?.pressed,
+        b: !!gp.buttons[1]?.pressed,
+        start: !!gp.buttons[9]?.pressed,
+      };
+      const fronts = frontsMontants(appuisPrecedentsRef.current, appuis, agit);
+      // Le repère suit dans tous les cas : une touche tenue pendant l'absence
+      // est déjà connue enfoncée au retour, donc elle ne déclenche rien.
+      appuisPrecedentsRef.current = appuis;
+
+      if (!agit) {
+        // Une direction tenue ailleurs ne doit pas non plus se répéter au
+        // retour : on repart d'une page blanche côté navigation.
+        lastDirectionRef.current = null;
+        nextRepeatAtRef.current = 0;
+        return;
+      }
+
+      const direction = lireDirection(gp);
 
       // N'importe quel geste allume le mode manette, et pas seulement les
       // touches dont le jeu se sert : appuyer sur X ou pousser une gâchette
@@ -307,7 +325,7 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
       if (engagedRef.current && engagedRef.current !== document.activeElement) disengage();
 
       // Edge-triggered: a press fires once, not every frame it's held.
-      if (aPressed && !prevAPressedRef.current) {
+      if (fronts.a) {
         const current = document.activeElement as HTMLElement | null;
         if (engagedRef.current) disengage();
         else if (current?.dataset.adjustId) engage(current);
@@ -317,9 +335,8 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
         // enchaîner ses temps sans qu'on ait à viser un bouton.
         else window.dispatchEvent(new Event("duel:valider"));
       }
-      prevAPressedRef.current = aPressed;
 
-      if (bPressed && !prevBPressedRef.current) {
+      if (fronts.b) {
         // B sort d'abord du réglage : revenir en arrière depuis un curseur
         // qu'on est en train de bouger n'est jamais ce qu'on voulait.
         //
@@ -332,15 +349,13 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
         if (engagedRef.current) disengage();
         else window.dispatchEvent(new Event("duel:back"));
       }
-      prevBPressedRef.current = bPressed;
 
       // Start ouvre le menu de pause, comme dans n'importe quel jeu : options,
       // son et sortie sans avoir à retrouver le bouton propre à l'écran.
-      if (startPressed && !prevStartPressedRef.current) {
+      if (fronts.start) {
         if (engagedRef.current) disengage();
         window.dispatchEvent(new Event("duel:pause"));
       }
-      prevStartPressedRef.current = startPressed;
     }
 
     function loop() {
@@ -350,8 +365,11 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
       const index = choisirManette(pads, choisieRef.current);
       const gp = index === null ? undefined : pads.find((g) => g.index === index);
       choisieRef.current = index;
+      // `hasFocus` plutôt que la seule visibilité : c'est lui qui tombe quand
+      // une autre application prend le dessus, la fenêtre restant à l'écran.
+      const agit = doitAgir({ focus: document.hasFocus(), visible: document.visibilityState === "visible" });
       if (gp) {
-        tick(gp);
+        tick(gp, agit);
       } else if (activeRef.current && performance.now() - lastSeenAtRef.current > DISCONNECT_DEBOUNCE_MS) {
         activeRef.current = false;
         onStatusChangeRef.current?.(false);

@@ -50,3 +50,22 @@ test("la lecture est aussi refaite depuis un geste de la personne", () => {
   assert.match(SOURCE, /removeEventListener\("pointerdown"/);
   assert.match(SOURCE, /removeEventListener\("keydown"/);
 });
+
+/**
+ * La boucle demande-t-elle encore si la page a la main ?
+ *
+ * `navigator.getGamepads()` ne demande le focus à personne. Sans cette garde,
+ * Tricky Quiz ouvert derrière répond aux boutons du jeu qu'on est en train de
+ * jouer : le menu navigue, le projecteur s'enchaîne, et rien à l'écran ne le
+ * dit. La logique elle-même est testée dans attention.test.ts ; ce test-ci
+ * garde le BRANCHEMENT, qui est ce qu'un ménage peut faire disparaître sans
+ * qu'aucun test pur ne bronche.
+ */
+test("la boucle ne lit la manette que pour une page qui a la main", () => {
+  assert.match(
+    SOURCE,
+    /doitAgir\(\{\s*focus: document\.hasFocus\(\)/,
+    "sans cette garde, une autre application pilote le jeu",
+  );
+  assert.match(SOURCE, /tick\(gp, agit\)/, "le verdict doit atteindre la lecture des touches");
+});
