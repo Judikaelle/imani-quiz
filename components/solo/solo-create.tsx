@@ -3,17 +3,23 @@
 import { useState, useTransition } from "react";
 import { creerSeanceAction } from "@/app/solo/actions";
 import { MatieresPicker } from "@/components/quiz/matieres-picker";
+import { RangeeDeReglages, Reglage } from "@/components/quiz/reglages-en-rangee";
 import { Stepper } from "@/components/quiz/stepper";
+import { libelleDesMatieres } from "@/lib/quiz/matieres";
 import type { ThemeWithCount } from "@/lib/quiz/queries";
 import { SOLO_QUESTION_COUNTS } from "@/lib/solo/queries";
 
 /**
- * Trois réglages, et on part.
+ * Deux réglages, et on part.
  *
  * Le temps par question n'est pas proposé : il vient du chrono ordinaire, et
  * s'allonge tout seul pour les questions longues (voir questionTimerSeconds).
- * Un réglage de plus sur un écran qu'on ouvre pour réviser dix minutes,
- * c'est un réglage qu'on subit.
+ * Un réglage de plus sur un écran qu'on ouvre pour réviser dix minutes, c'est
+ * un réglage qu'on subit.
+ *
+ * LA PORTE D'ABORD, LES RÉGLAGES ENSUITE. « Commencer » était un petit bouton
+ * sous deux libellés, alors qu'il n'y a rien à arbitrer ici : une seule chose
+ * à faire, donc une seule dalle, et elle dit ce qu'elle va lancer.
  */
 export function SoloCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
   const [count, setCount] = useState(10);
@@ -21,44 +27,58 @@ export function SoloCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
   const [erreur, setErreur] = useState<string | null>(null);
   const [enCours, demarrer] = useTransition();
 
-  return (
-    <div className="candy-panel p-5">
-      <h2 className="mb-3 font-black">Nouvelle séance</h2>
-      <div className="mb-4 grid gap-3 text-sm sm:grid-cols-2">
-        <label className="flex flex-col gap-1">
-          <span className="text-xs text-muted-foreground">Questions</span>
-          <Stepper value={count} options={[...SOLO_QUESTION_COUNTS]} onChange={setCount} />
-        </label>
-        {/* Un <div> et non un <label> : un libellé autour d'un bouton lui vole
-            son nom accessible. */}
-        <div className="flex flex-col gap-1">
-          <span className="text-xs text-muted-foreground">Matières</span>
-          <MatieresPicker themes={themes} value={theme} onChange={setTheme} etiquette="Matières" />
-        </div>
-      </div>
+  const commencer = () =>
+    demarrer(async () => {
+      setErreur(null);
+      try {
+        await creerSeanceAction({ count, theme });
+      } catch (e) {
+        // `redirect()` lève pour naviguer : ce n'est pas une panne.
+        if (e instanceof Error && e.message.includes("NEXT_REDIRECT")) throw e;
+        setErreur("Aucune question disponible pour ces matières — essaie un autre réglage.");
+      }
+    });
 
+  return (
+    <div className="flex flex-col gap-4">
       <button
         type="button"
         disabled={enCours}
         data-gamepad-default=""
-        onClick={() =>
-          demarrer(async () => {
-            setErreur(null);
-            try {
-              await creerSeanceAction({ count, theme });
-            } catch (e) {
-              // `redirect()` lève pour naviguer : ce n'est pas une panne.
-              if (e instanceof Error && e.message.includes("NEXT_REDIRECT")) throw e;
-              setErreur("Aucune question disponible pour ces matières — essaie un autre réglage.");
-            }
-          })
-        }
-        className="candy-btn px-6 py-2.5 text-sm text-white disabled:opacity-50"
-        style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
+        onClick={commencer}
+        className="candy-btn flex items-center gap-5 px-8 py-7 text-left disabled:opacity-50"
+        style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)", color: "#06301b" }}
       >
-        {enCours ? "On prépare…" : "Commencer"}
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#06301b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="5" />
+          <circle cx="12" cy="12" r="1.4" fill="#06301b" />
+        </svg>
+        <span className="flex min-w-0 flex-col gap-1">
+          <span className="text-2xl leading-tight sm:text-3xl">
+            {enCours ? "On prépare…" : "Commencer une séance"}
+          </span>
+          {/* Ce que la dalle va lancer, écrit sur elle : on n'a pas à relire
+              les réglages en dessous pour savoir ce qu'on déclenche. */}
+          <span className="text-sm font-bold opacity-75">
+            {count} questions · {libelleDesMatieres(theme, (slug) => themes.find((t) => t.slug === slug)?.name)}
+          </span>
+        </span>
       </button>
-      {erreur && <p className="mt-2 text-xs text-red-400">{erreur}</p>}
+
+      <RangeeDeReglages titre="La séance" colonnes={2}>
+        <Reglage nom="Questions">
+          <Stepper value={count} options={[...SOLO_QUESTION_COUNTS]} onChange={setCount} />
+        </Reglage>
+        <Reglage nom="Matières" enveloppe="div">
+          <MatieresPicker themes={themes} value={theme} onChange={setTheme} etiquette="Matières" />
+        </Reglage>
+      </RangeeDeReglages>
+
+      <p className="text-xs text-muted-foreground">
+        Pas de chrono à régler : il s&apos;allonge tout seul sur les questions longues.
+      </p>
+      {erreur && <p className="text-xs text-red-400">{erreur}</p>}
     </div>
   );
 }

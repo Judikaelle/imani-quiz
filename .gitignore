@@ -27,6 +27,11 @@ yarn-error.log*
 # captures d'écran de vérification
 /shots
 
+# Les fichiers de travail des maquettes : les sources .dc.html, et la page
+# assemblée qui pèse deux mégaoctets. La maquette elle-même vit en ligne,
+# publiée, et c'est elle qu'on partage.
+/maquettes
+
 # env files
 .env*
 !.env.example
