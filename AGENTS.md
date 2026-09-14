@@ -59,6 +59,28 @@ sur l'offre gratuite (`npm run sauvegarde` avant toute opération risquée).
 Tricky Quiz ne migre **que** la base de jeu. La base de contenu appartient à
 Hyphe, l'application sœur, et se lit seulement.
 
+## L'identité qui signe un commit
+
+**Ne jamais passer `-c user.name` ni `-c user.email` à `git commit`.** L'identité
+du dépôt est déjà configurée dans chaque clone ; la remplacer par une adresse
+prise ailleurs — un courriel affiché par l'outillage, une adresse voisine d'un
+caractère — a un coût qu'on ne voit pas tout de suite.
+
+Vercel refuse de construire un commit dont l'adresse d'auteur ne correspond à
+aucun compte GitHub. Le refus est **silencieux du côté où l'on regarde** :
+l'intégration continue passe au vert, puis `vercel deploy` attend un
+déploiement qui ne démarrera jamais, et le job reste « en cours » pendant des
+heures. On croit à une lenteur de Vercel, et on ne l'apprend qu'en ouvrant son
+tableau de bord.
+
+C'est arrivé le 14 septembre 2026 : huit commits écrits avec
+`pierre.gicquel@proton.me` — une adresse que le compte GitHub ne porte pas —
+là où le dépôt est configuré avec `pierre.gicquel@protonmail.ch`.
+
+Le hook `pre-push` le vérifie désormais avant le lint, à partir de
+[`lib/depot/identite.ts`](lib/depot/identite.ts). Ajouter une adresse à cette
+liste demande de l'avoir d'abord déclarée sur le compte GitHub correspondant.
+
 ## Les secrets
 
 `.env.example` est le seul `.env*` suivi par git, et ne contient que des
