@@ -21,6 +21,8 @@ const BLOCS: Record<BlocReglable, { nom: string; quoi: string }> = {
   enonce: { nom: "l'énoncé", quoi: "La question qui s'écrit, et son illustration." },
   colonnes: { nom: "les colonnes", quoi: "Les deux côtés et la bonne réponse entre eux, d'un bloc." },
   tableau: { nom: "le tableau", quoi: "Les deux scores, en tête de scène." },
+  frise: { nom: "la course des temps", quoi: "Les deux coureurs, avant le décompte." },
+  courbe: { nom: "la courbe", quoi: "Le graphique des scores, en fin de duel." },
 };
 
 function Placement({

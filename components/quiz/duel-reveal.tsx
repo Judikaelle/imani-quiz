@@ -563,7 +563,11 @@ export function DuelReveal({
           />
         )}
 
+        {/* Enveloppes de placement, comme pour l'énoncé : le banc les rend
+            cliquables, et un réglage qui ne déplacerait rien serait pire que
+            pas de réglage. */}
         {shown.timeline && myMs !== null && theirMs !== null && (
+          <div data-bloc="frise" style={stylePlacement(placements.frise)}>
           <TimeDuel
             myMs={myMs}
             theirMs={theirMs}
@@ -578,11 +582,13 @@ export function DuelReveal({
             graine={row.question.id}
             facteur={facteur}
           />
+          </div>
         )}
 
         {/* Le graphique en bandeau, et non plus en chapitre plein écran : il
             occupait la moitié de l'écran pour deux points sur dix questions. */}
         {shown.chart && (
+          <div data-bloc="courbe" className="flex min-h-0 flex-1 flex-col" style={stylePlacement(placements.courbe)}>
           <DuelChart
             mine={minePoints}
             theirs={theirPoints}
@@ -591,6 +597,7 @@ export function DuelReveal({
             upTo={index + 1}
             className="duel-drop candy-panel min-h-0 flex-1 px-4 py-3"
           />
+          </div>
         )}
       </div>
 

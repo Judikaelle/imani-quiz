@@ -31,6 +31,16 @@ export interface ChampsDuBloc {
   cartons: readonly (keyof ReglageCartons)[];
   /** Les animations par lesquelles il entre ou respire. */
   animations: readonly NomDAnimation[];
+  /**
+   * Où ce bloc est rendu.
+   *
+   * Sert au test qui vérifie que les animations listées sont bien celles que
+   * le bloc emploie. Trois erreurs s'étaient glissées ici avant qu'il
+   * n'existe — « la foulée » rangée sous le tableau alors qu'elle appartient
+   * à la course des temps, entre autres — et rien ne les disait : le curseur
+   * s'affichait, se tournait, et ne bougeait rien.
+   */
+  sources: readonly string[];
 }
 
 /**
@@ -44,7 +54,8 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     tailles: [],
     couleurs: [],
     cartons: ["fenetreMs"],
-    animations: ["stinger", "drop"],
+    animations: ["stinger"],
+    sources: ["components/quiz/reveal/stinger.tsx"],
   },
   enonce: {
     nom: "l'énoncé",
@@ -54,6 +65,7 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     couleurs: [],
     cartons: ["frappeDebutMs", "frappeFenetreMs"],
     animations: ["rise"],
+    sources: ["components/quiz/duel-reveal.tsx"],
   },
   colonnes: {
     nom: "les colonnes",
@@ -61,7 +73,8 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     tailles: ["colonnesTexte"],
     couleurs: ["couleurMien", "couleurSien", "couleurJuste", "couleurRate"],
     cartons: [],
-    animations: ["slam", "pop", "pulse"],
+    animations: ["pop", "rise"],
+    sources: ["components/quiz/reveal/player-column.tsx"],
   },
   tableau: {
     nom: "le tableau",
@@ -69,7 +82,29 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     tailles: ["scoreTexte"],
     couleurs: [],
     cartons: [],
-    animations: ["gain", "foulee"],
+    animations: ["gain"],
+    sources: ["components/quiz/reveal/score-board.tsx"],
+  },
+  frise: {
+    nom: "la course des temps",
+    quoi: "Les deux coureurs, glissés avant le décompte quand les deux ont juste.",
+    tailles: [],
+    // Elle peint ses deux couloirs en dur, sans lire le profil : proposer une
+    // teinte ici donnerait un champ qui ne peint rien.
+    couleurs: [],
+    cartons: [],
+    animations: ["foulee", "pop", "drop"],
+    sources: ["components/quiz/reveal/time-duel.tsx"],
+  },
+  courbe: {
+    nom: "la courbe",
+    quoi: "Le graphique des scores, qui ferme la dernière question — ou surgit sur un dépassement.",
+    tailles: [],
+    // Même chose : candy-p1 et candy-p2 y sont écrits en dur.
+    couleurs: [],
+    cartons: [],
+    animations: ["drop"],
+    sources: ["components/quiz/duel-reveal.tsx"],
   },
 };
 
