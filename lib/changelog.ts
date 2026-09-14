@@ -136,6 +136,18 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.31.0",
+    date: "2026-09-14",
+    heure: "22:08",
+    pousseur: "Pierre",
+    title: "Ce que tu retiens",
+    entries: [
+      { kind: "ajout", text: "**L'entraînement dit ce qui tient.** Il disait combien de questions tu avais justes par séance — un score, pas un apprentissage : dix sur dix sur ce que tu savais déjà n'apprend rien, quatre sur dix dont trois que tu ratais la semaine dernière en apprend beaucoup. Le nouveau bloc compte les questions **acquises** (ratées un jour, justes la dernière fois), celles qui **résistent**, et celles que tu **savais** — trois choses différentes qu'un pourcentage mélangeait." },
+      { kind: "ajout", text: "**Le duel compte autant que l'entraînement.** Une question ratée en duel puis retrouvée seul est retenue : c'est la personne qui apprend, pas le mode de jeu." },
+      { kind: "ajout", text: "**Le bloc dit ce qu'il ignore.** Une question vue une seule fois ne prouve rien — tu la savais peut-être, tu l'as peut-être devinée — alors il la compte à part et l'écrit, au lieu de la ranger avec les acquises pour gonfler le seul chiffre qui compte. Et il mène droit aux questions qui résistent." },
+    ],
+  },
+  {
     version: "0.30.12",
     date: "2026-09-14",
     heure: "21:47",
