@@ -131,13 +131,13 @@ function withTimelineStep(script: RevealScript, bothRight: boolean, temps: Regla
 /**
  * « Dernière question ! », annoncé avant la dernière.
  *
- * Un temps muet en tête du scénario, le temps que le carton passe : sans lui
+ * Un temps muet en tête du scénario, le temps que le sticker passe : sans lui
  * il se poserait par-dessus l'énoncé en train de s'écrire, et on lirait deux
- * choses à la fois. Le carton n'ajoute rien à l'écran — c'est un silence, et
+ * choses à la fois. Le sticker n'ajoute rien à l'écran — c'est un silence, et
  * c'est ce qui lui donne son poids.
  *
  * `stingerAfter` désigne un rang dans les temps : le décaler d'un cran est le
- * prix d'un temps ajouté en tête, et l'oublier ferait tomber le carton du
+ * prix d'un temps ajouté en tête, et l'oublier ferait tomber le sticker du
  * scénario une case trop tôt.
  */
 function withLastCallStep(script: RevealScript, last: boolean, temps: ReglageTemps): RevealScript {
@@ -212,7 +212,7 @@ export function revealScript(f: RevealFacts, temps: ReglageTemps = REGLAGE_ACTIF
   const pointsSound: DuelSound = onARun ? "sparkle" : "coin";
 
   /** Chaque branche se termine par là ; seule la dernière question y gagne la courbe. */
-  // L'ordre compte : le carton d'annonce s'ajoute en tête, donc en dernier —
+  // L'ordre compte : le sticker d'annonce s'ajoute en tête, donc en dernier —
   // les deux autres se placent par rapport à des rangs qu'il décale.
   const finish = (script: RevealScript) =>
     withLastCallStep(withChartStep(withTimelineStep(script, bothRight, temps), f.last, temps), f.last, temps);

@@ -111,7 +111,7 @@ test("la dernière question s'annonce avant de se dérouler", async ({ page }) =
   await page.getByRole("button", { name: "Lancer le reveal" }).click();
   await expect(page.locator("[data-reveal]")).toBeVisible({ timeout: 30_000 });
 
-  // Le carton ne se montre pas avant l'heure.
+  // Le sticker ne se montre pas avant l'heure.
   await expect(page.getByText("Dernière question !")).toHaveCount(0);
 
   // Deux cartes à passer : espace déroule, espace enchaîne. Les deux appuis
@@ -132,7 +132,7 @@ test("la dernière question s'annonce avant de se dérouler", async ({ page }) =
     await expect(compteur).toHaveText(`${i + 1}/3`, { timeout: 20_000 });
   }
 
-  // .first() : le carton est rendu trois fois — une pour la place qu'il
+  // .first() : le sticker est rendu trois fois — une pour la place qu'il
   // occupe, deux moitiés découpées qui se séparent quand on le décolle.
   await expect(page.getByText("Dernière question !").first()).toBeVisible({ timeout: 20_000 });
 });

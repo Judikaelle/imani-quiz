@@ -120,7 +120,7 @@ export function MatchSimulator() {
 
       {/* Le vrai résumé, monté avec cet état. `transform` en fait le bloc
           conteneur de ses descendants en position fixe, comme pour le
-          projecteur : sans lui, ses cartons flotteraient par-dessus la page. */}
+          projecteur : sans lui, ses stickers flotteraient par-dessus la page. */}
       <div className="overflow-hidden rounded-2xl border-[3px] border-border" style={{ transform: "translate(0)" }}>
         <DuelMatchSummary
           key={`${maxRounds}-${manches.join("")}`}

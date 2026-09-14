@@ -5,7 +5,7 @@ import type { Confidence } from "@/lib/quiz/confidence";
  *
  * Le panneau Projecteur monte les composants un à un, ce qui reste le moyen le
  * plus court de regarder une animation. Mais il ne dit rien de l'enchaînement :
- * la suite des cartons, les points qui s'additionnent d'une question à
+ * la suite des stickers, les points qui s'additionnent d'une question à
  * l'autre, la frise des temps, l'écran de fin. Pour ça il faut une partie —
  * alors on en fabrique une, terminée d'avance, et on ouvre son reveal.
  *

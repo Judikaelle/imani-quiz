@@ -24,7 +24,7 @@ export const DUEL_SOUNDS = [
   "wrong", // elle ne l'était pas
   "coin", // les points tombent sur le tableau
   "rollup", // les scores se posent en fin de question
-  "stinger", // un carton-titre claque
+  "stinger", // un sticker-titre claque
   "waiting", // réponse verrouillée, l'autre réfléchit encore
   "count3", // le décompte de départ
   "count2",
@@ -34,7 +34,7 @@ export const DUEL_SOUNDS = [
   "sparkle", // une série se poursuit
   "cheer", // la tête change
   "option", // survol d'un niveau de certitude
-  "tear", // un carton qu'on décolle
+  "tear", // un sticker qu'on décolle
   "win", // victoire
 ] as const;
 
@@ -54,7 +54,7 @@ import { amplitudeFor } from "@/lib/audio";
  * lecture ne démarre jamais. Ici chaque son est décodé une fois en mémoire,
  * puis joué par une source jetable : démarrage immédiat, superpositions
  * gratuites, et plus rien qui dépende du DOM. C'est ce qu'il faut de toute
- * façon pour un jeu — les points tombent pendant qu'un carton atterrit.
+ * façon pour un jeu — les points tombent pendant qu'un sticker atterrit.
  *
  * Le contexte est créé suspendu (les navigateurs l'exigent tant qu'aucun geste
  * n'a eu lieu) et réveillé à la première lecture. Le duel n'étant que des

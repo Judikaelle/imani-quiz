@@ -16,13 +16,13 @@ function toutesLesCles(): CleDeTemps[] {
 describe("blocVise — ce qu'un réglage désigne sur la scène", () => {
   it("l'énoncé pour ce qui l'écrit", () => {
     assert.equal(blocVise({ quoi: "temps", cle: "question" }), "enonce");
-    assert.equal(blocVise({ quoi: "carton", cle: "frappeDebutMs" }), "enonce");
-    assert.equal(blocVise({ quoi: "carton", cle: "frappeFenetreMs" }), "enonce");
+    assert.equal(blocVise({ quoi: "stickers", cle: "frappeDebutMs" }), "enonce");
+    assert.equal(blocVise({ quoi: "stickers", cle: "frappeFenetreMs" }), "enonce");
   });
 
-  it("le carton pour ce qui l'annonce", () => {
-    assert.equal(blocVise({ quoi: "carton", cle: "fenetreMs" }), "carton");
-    assert.equal(blocVise({ quoi: "temps", cle: "dernierAppel" }), "carton");
+  it("les stickers pour ce qui les annonce", () => {
+    assert.equal(blocVise({ quoi: "stickers", cle: "fenetreMs" }), "stickers");
+    assert.equal(blocVise({ quoi: "temps", cle: "dernierAppel" }), "stickers");
   });
 
   it("le tableau pour les décomptes, quel que soit le scénario", () => {
@@ -99,12 +99,12 @@ describe("reglagePourBloc — de l'élément vers son réglage", () => {
     assert.deepEqual(reglagePourBloc("colonnes", cles), { quoi: "temps", cle: "revelation" });
   });
 
-  it("retombe sur la fenêtre du carton quand le scénario n'a pas d'annonce", () => {
+  it("retombe sur la fenêtre du sticker quand le scénario n'a pas d'annonce", () => {
     // « Dernière question ! » n'existe que sur la dernière : partout ailleurs
-    // le carton n'a pas de temps à lui, mais sa durée d'affichage vaut
+    // le sticker n'a pas de temps à lui, mais sa durée d'affichage vaut
     // toujours quelque chose.
-    assert.deepEqual(reglagePourBloc("carton", ["question", "points"]), { quoi: "carton", cle: "fenetreMs" });
-    assert.deepEqual(reglagePourBloc("carton", ["dernierAppel", "question"]), { quoi: "temps", cle: "dernierAppel" });
+    assert.deepEqual(reglagePourBloc("stickers", ["question", "points"]), { quoi: "stickers", cle: "fenetreMs" });
+    assert.deepEqual(reglagePourBloc("stickers", ["dernierAppel", "question"]), { quoi: "temps", cle: "dernierAppel" });
   });
 
   it("rend null quand aucun réglage du scénario ne touche ce bloc", () => {
@@ -126,7 +126,7 @@ describe("memeCible", () => {
   it("reconnaît deux désignations du même réglage", () => {
     assert.equal(memeCible({ quoi: "temps", cle: "points" }, { quoi: "temps", cle: "points" }), true);
     assert.equal(memeCible({ quoi: "temps", cle: "points" }, { quoi: "temps", cle: "question" }), false);
-    assert.equal(memeCible({ quoi: "carton", cle: "fenetreMs" }, { quoi: "temps", cle: "points" }), false);
+    assert.equal(memeCible({ quoi: "stickers", cle: "fenetreMs" }, { quoi: "temps", cle: "points" }), false);
     assert.equal(memeCible({ quoi: "macaron", id: "serie" }, { quoi: "macaron", id: "serie" }), true);
     assert.equal(memeCible(null, { quoi: "temps", cle: "points" }), false);
   });

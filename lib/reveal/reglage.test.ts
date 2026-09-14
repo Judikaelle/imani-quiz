@@ -20,7 +20,7 @@ describe("fusionner — un profil incomplet retombe sur le défaut", () => {
     assert.equal(r.temps.question, 9000);
     assert.equal(r.temps.revelation, REGLAGE_DEFAUT.temps.revelation);
     assert.deepEqual(r.temps.pariPerdu, REGLAGE_DEFAUT.temps.pariPerdu);
-    assert.deepEqual(r.cartons, REGLAGE_DEFAUT.cartons);
+    assert.deepEqual(r.stickers, REGLAGE_DEFAUT.stickers);
   });
 
   it("écarte les durées impossibles plutôt que de casser le projecteur", () => {
@@ -119,6 +119,27 @@ describe("fusionner — les macarons", () => {
     const r = fusionner({ macarons: [{ id: "", emoji: "x" }] });
     assert.deepEqual(r.macarons, REGLAGE_DEFAUT.macarons);
   });
+
+  it("relit un brouillon qui appelait encore les stickers « cartons »", () => {
+    // Le bloc a changé de nom, et un brouillon vit dans le navigateur de qui
+    // réglait le projecteur la veille. Sans repli, ses valeurs retomberaient
+    // au défaut en silence — c'est-à-dire qu'on lui effacerait son travail
+    // sans le lui dire, ce qui est la pire façon de renommer quelque chose.
+    const r = fusionner({
+      cartons: { fenetreMs: 4200, frappeDebutMs: 900, frappeFenetreMs: 7000 },
+      placements: { carton: { dx: 12, dy: -8, echelle: 1.25 } },
+    });
+    assert.deepEqual(r.stickers, { fenetreMs: 4200, frappeDebutMs: 900, frappeFenetreMs: 7000 });
+    assert.deepEqual(r.placements.stickers, { dx: 12, dy: -8, echelle: 1.25 });
+  });
+
+  it("préfère le nom d'aujourd'hui quand un brouillon porte les deux", () => {
+    const r = fusionner({
+      cartons: { fenetreMs: 4200 },
+      stickers: { fenetreMs: 3000 },
+    });
+    assert.equal(r.stickers.fenetreMs, 3000);
+  });
 });
 
 describe("profils-reveal/actif.json — celui que le jeu sert", () => {
@@ -126,11 +147,11 @@ describe("profils-reveal/actif.json — celui que le jeu sert", () => {
 
   it("est un JSON qui se fusionne sans rien perdre", () => {
     const r = fusionner(brut);
-    // Les durées et les cartons doivent traverser le fichier à l'identique :
+    // Les durées et les stickers doivent traverser le fichier à l'identique :
     // s'ils divergeaient du défaut sans qu'on l'ait voulu, le projecteur
     // tournerait à un rythme que personne n'a réglé.
     assert.deepEqual(r.temps, REGLAGE_DEFAUT.temps, "les durées du fichier ne sont plus celles du défaut");
-    assert.deepEqual(r.cartons, REGLAGE_DEFAUT.cartons);
+    assert.deepEqual(r.stickers, REGLAGE_DEFAUT.stickers);
   });
 
   it("ne perd aucun macaron à l'assainissement", () => {

@@ -85,7 +85,7 @@ export const CAS = {
   // ordinairement, et ce cas est là pour qu'on puisse regarder ce qu'un
   // macaron fait quand il n'a rien à lire.
   "sans-reponse": cas("Personne ne répond", "standard", { moi: muet, lui: muet }),
-  // Une seule question, donc la dernière : c'est ce qui déclenche le carton
+  // Une seule question, donc la dernière : c'est ce qui déclenche le sticker
   // d'annonce et la courbe de fin. Pas de remplissage, évidemment.
   verdict: {
     label: "La dernière",

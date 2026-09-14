@@ -48,7 +48,7 @@ export function Stinger({
     window.setTimeout(onTear, 600);
   }, [torn, playFx, onTear]);
 
-  // Un carton qui sert de transition ne doit pas attendre un clic : il se
+  // Un sticker qui sert de transition ne doit pas attendre un clic : il se
   // décolle seul, et cliquer avant ne fait que l'accélérer.
   //
   // Le minuteur est armé une fois pour toutes, et appelle `tear` à travers
@@ -70,7 +70,7 @@ export function Stinger({
 
   const card = (
     <div
-      data-bloc="carton"
+      data-bloc="stickers"
       className="candy-stinger relative grid place-items-center rounded-[2rem] border-4 border-foreground/15 px-10 py-8 shadow-[0_10px_0_var(--candy-shadow)]"
       style={{
         ["--candy-tone" as string]: tone,

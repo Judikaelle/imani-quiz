@@ -5,7 +5,7 @@ import { seConnecter } from "./parcours";
  * Le groupe de réglages qui porte ce titre.
  *
  * Par section et non par rang : « décalage vertical » existe quatre fois et
- * « durée » neuf, et viser le premier venu revient à régler le carton en
+ * « durée » neuf, et viser le premier venu revient à régler le sticker en
  * croyant régler l'énoncé — c'est exactement ce qui a fait passer ce test
  * pour cassé alors qu'il visait à côté.
  */

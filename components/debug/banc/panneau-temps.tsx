@@ -1,7 +1,7 @@
 "use client";
 
 import type { CleDeTemps } from "@/lib/duel/reveal-script";
-import type { ReglageCartons, ReglageReveal, ReglageTemps } from "@/lib/reveal/reglage";
+import type { ReglageStickers, ReglageReveal, ReglageTemps } from "@/lib/reveal/reglage";
 import { marque, memeCible, type Vise } from "@/lib/reveal/vise";
 import { Groupe } from "@/components/debug/banc/controles";
 
@@ -23,11 +23,11 @@ const CIRCONSTANCE: [keyof ReglageTemps, string, string][] = [
   ["frise", "la course des temps", "Glissée avant le décompte quand les deux ont juste."],
   ["courbe", "la courbe", "Ferme la dernière question du duel."],
   ["courbeDepassement", "la courbe d'un dépassement", "Plus brève : elle surgit en cours de duel, puis se replie."],
-  ["dernierAppel", "« Dernière question ! »", "Un temps muet en tête, le temps que le carton passe."],
+  ["dernierAppel", "« Dernière question ! »", "Un temps muet en tête, le temps que le sticker passe."],
 ];
 
-const CARTONS: [keyof ReglageCartons, string, string][] = [
-  ["fenetreMs", "un carton à l'écran", "Combien de temps une annonce reste avant de se retirer."],
+const STICKERS: [keyof ReglageStickers, string, string][] = [
+  ["fenetreMs", "un sticker à l'écran", "Combien de temps une annonce reste avant de se retirer."],
   ["frappeDebutMs", "avant la frappe", "Le silence avant que l'énoncé ne commence à s'écrire."],
   ["frappeFenetreMs", "durée de la frappe", "Sur combien de temps l'énoncé s'écrit en entier."],
 ];
@@ -133,8 +133,8 @@ export function PanneauTemps({
 }) {
   const poserTemps = (cle: keyof ReglageTemps, v: number) =>
     onChange({ ...reglage, temps: { ...reglage.temps, [cle]: v } });
-  const poserCarton = (cle: keyof ReglageCartons, v: number) =>
-    onChange({ ...reglage, cartons: { ...reglage.cartons, [cle]: v } });
+  const poserSticker = (cle: keyof ReglageStickers, v: number) =>
+    onChange({ ...reglage, stickers: { ...reglage.stickers, [cle]: v } });
 
   return (
     <div className="flex flex-col gap-7">
@@ -150,9 +150,9 @@ export function PanneauTemps({
         ))}
       </Groupe>
 
-      <Groupe titre="Les cartons et la frappe">
-        {CARTONS.map(([cle, libelle, quoi]) => (
-          <Curseur key={cle} libelle={libelle} quoi={quoi} valeur={reglage.cartons[cle]} max={10_000} onChange={(v) => poserCarton(cle, v)} onVise={onVise} cible={{ quoi: "carton", cle }} employe vise={vise} />
+      <Groupe titre="Les stickers et la frappe">
+        {STICKERS.map(([cle, libelle, quoi]) => (
+          <Curseur key={cle} libelle={libelle} quoi={quoi} valeur={reglage.stickers[cle]} max={10_000} onChange={(v) => poserSticker(cle, v)} onVise={onVise} cible={{ quoi: "stickers", cle }} employe vise={vise} />
         ))}
       </Groupe>
 

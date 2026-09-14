@@ -1,7 +1,7 @@
 /**
  * Ce qui se règle dans le projecteur, et où ça vit.
  *
- * Les durées des temps, le timing des cartons et le catalogue des macarons
+ * Les durées des temps, le timing des stickers et le catalogue des macarons
  * étaient des nombres écrits en dur dans reveal-script.ts et duel-reveal.tsx.
  * Pour en changer un, il fallait ouvrir le code, comprendre à quelle branche
  * il appartenait, relancer, retomber sur le bon scénario. À ce prix-là on ne
@@ -109,9 +109,9 @@ export interface ReglageApparence {
   couleurRate: string;
 }
 
-/** Ce qui tient au carton d'annonce et à la frappe de l'énoncé. */
-export interface ReglageCartons {
-  /** Combien de temps un carton reste à l'écran avant de se retirer. */
+/** Ce qui tient au sticker d'annonce et à la frappe de l'énoncé. */
+export interface ReglageStickers {
+  /** Combien de temps un sticker reste à l'écran avant de se retirer. */
   fenetreMs: number;
   /** Le silence avant que l'énoncé ne commence à s'écrire. */
   frappeDebutMs: number;
@@ -145,7 +145,7 @@ export interface PlacementBloc {
 }
 
 /** Les blocs qui se placent — les mêmes que ceux que la scène sait désigner. */
-export type BlocReglable = "carton" | "enonce" | "colonnes" | "tableau" | "frise" | "courbe";
+export type BlocReglable = "stickers" | "enonce" | "colonnes" | "tableau" | "frise" | "courbe";
 
 export type ReglagePlacements = Record<BlocReglable, PlacementBloc>;
 
@@ -193,7 +193,7 @@ export const NOMS_DANIMATION: readonly NomDAnimation[] = [
 ];
 
 export const BLOCS_REGLABLES: readonly BlocReglable[] = [
-  "carton",
+  "stickers",
   "enonce",
   "colonnes",
   "tableau",
@@ -283,7 +283,7 @@ export interface ReglageReveal {
     base: string;
   };
   temps: ReglageTemps;
-  cartons: ReglageCartons;
+  stickers: ReglageStickers;
   apparence: ReglageApparence;
   placements: ReglagePlacements;
   animations: ReglageAnimations;
@@ -317,7 +317,7 @@ export const REGLAGE_DEFAUT: ReglageReveal = {
     pariPerdu: { miseDuHardi: 3000, reponseDuHardi: 1800, verdict: 2400, lAutreJoueur: 2000, points: 1900 },
     extremes: { premiereMise: 2400, secondeMise: 2400, reponses: 1800, verdict: 2200, points: 1800 },
   },
-  cartons: { fenetreMs: 5000, frappeDebutMs: 600, frappeFenetreMs: 6000 },
+  stickers: { fenetreMs: 5000, frappeDebutMs: 600, frappeFenetreMs: 6000 },
   // Les valeurs d'aujourd'hui : 96 px, c'est `size-24`, et les échelles à 1
   // laissent chaque texte à la taille qu'il avait.
   apparence: {
@@ -337,7 +337,7 @@ export const REGLAGE_DEFAUT: ReglageReveal = {
   // Aucun décalage, aucune mise à l'échelle : le projecteur tel qu'il se pose
   // aujourd'hui. Un profil qui n'y touche pas ne change rien.
   placements: {
-    carton: { dx: 0, dy: 0, echelle: 1 },
+    stickers: { dx: 0, dy: 0, echelle: 1 },
     enonce: { dx: 0, dy: 0, echelle: 1 },
     colonnes: { dx: 0, dy: 0, echelle: 1 },
     tableau: { dx: 0, dy: 0, echelle: 1 },
@@ -532,7 +532,9 @@ export function fusionner(brut: unknown): ReglageReveal {
   const t = (p.temps ?? {}) as Record<string, unknown>;
   const tp = (t.pariPerdu ?? {}) as Record<string, unknown>;
   const te = (t.extremes ?? {}) as Record<string, unknown>;
-  const c = (p.cartons ?? {}) as Record<string, unknown>;
+  // `cartons` est l'ancien nom du bloc : un brouillon écrit avant qu'il ne
+  // devienne « stickers » se relit sans perdre ses valeurs.
+  const c = (p.stickers ?? p.cartons ?? {}) as Record<string, unknown>;
   const a = (p.apparence ?? {}) as Record<string, unknown>;
   const pl = (p.placements ?? {}) as Record<string, unknown>;
   const an = (p.animations ?? {}) as Record<string, unknown>;
@@ -570,10 +572,10 @@ export function fusionner(brut: unknown): ReglageReveal {
         points: ms(te.points, d.temps.extremes.points),
       },
     },
-    cartons: {
-      fenetreMs: ms(c.fenetreMs, d.cartons.fenetreMs),
-      frappeDebutMs: ms(c.frappeDebutMs, d.cartons.frappeDebutMs),
-      frappeFenetreMs: ms(c.frappeFenetreMs, d.cartons.frappeFenetreMs),
+    stickers: {
+      fenetreMs: ms(c.fenetreMs, d.stickers.fenetreMs),
+      frappeDebutMs: ms(c.frappeDebutMs, d.stickers.frappeDebutMs),
+      frappeFenetreMs: ms(c.frappeFenetreMs, d.stickers.frappeFenetreMs),
     },
     apparence: {
       macaronPx:
@@ -594,7 +596,11 @@ export function fusionner(brut: unknown): ReglageReveal {
     // une animation ne doit pas demander de penser à la fusion, qui est
     // justement l'endroit qu'on oublie.
     placements: Object.fromEntries(
-      BLOCS_REGLABLES.map((bloc) => [bloc, placement(pl[bloc], d.placements[bloc])]),
+      // Même repli pour le placement, qui portait le même ancien nom.
+      BLOCS_REGLABLES.map((bloc) => [
+        bloc,
+        placement(bloc === "stickers" ? (pl.stickers ?? pl.carton) : pl[bloc], d.placements[bloc]),
+      ]),
     ) as ReglagePlacements,
     animations: Object.fromEntries(
       NOMS_DANIMATION.map((nom) => [nom, animation(an[nom], d.animations[nom])]),
