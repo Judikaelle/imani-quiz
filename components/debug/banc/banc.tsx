@@ -243,9 +243,13 @@ export function Banc() {
 
   const bouton = "candy-btn bg-card px-3 py-1.5 text-[0.7rem]";
 
+  // `min-h-0` sur la grille ET sur ses deux colonnes : sans lui, une colonne
+  // en `flex` refuse de rétrécir sous la taille de son contenu, et c'est la
+  // page entière qui se met à défiler au lieu du seul panneau.
+
   return (
-    <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_24rem] 2xl:grid-cols-[minmax(0,1fr)_27rem]">
-      <section className="flex min-w-0 flex-col gap-3">
+    <div className="grid min-h-0 flex-1 gap-6 xl:grid-cols-[minmax(0,1fr)_24rem] 2xl:grid-cols-[minmax(0,1fr)_27rem]">
+      <section className="flex min-h-0 min-w-0 flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <label className="flex items-center gap-2 text-[0.7rem] font-bold text-muted-foreground">
             cas joué
@@ -320,7 +324,9 @@ export function Banc() {
         <ChoixDuRythme compact />
       </section>
 
-      <aside className="flex min-w-0 flex-col gap-4 rounded-2xl border-[3px] border-border bg-card p-4">
+      {/* Seul lui défile : c'est le seul endroit dont le contenu peut
+          dépasser, un bloc pouvant porter une vingtaine de réglages. */}
+      <aside className="flex min-h-0 min-w-0 flex-col gap-4 overflow-y-auto rounded-2xl border-[3px] border-border bg-card p-4">
         <div className={`flex items-center justify-between gap-2${blocChoisi ? " hidden" : ""}`}>
           <div className="flex flex-wrap gap-1.5">
             {ONGLETS.map(([id, nom]) => (
