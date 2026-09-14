@@ -2,7 +2,7 @@
 
 import { type PointerEvent as ReactPointerEvent, useEffect, useRef, useState } from "react";
 import { HAUTEUR_DE_REFERENCE, LARGEUR_DE_REFERENCE, SceneReelle } from "@/components/debug/banc/scene-reelle";
-import { CoucheDeMacarons } from "@/components/quiz/reveal/stickers";
+import { CoucheDeMacarons } from "@/components/quiz/reveal/macarons";
 import { activeGroup, type RevealShown, shownAt, stepAt } from "@/lib/duel/reveal-script";
 import { aimanter, boucleDuTemps, bornerBoucle, type Boucle } from "@/lib/reveal/boucle";
 import type { MacaronRendu } from "@/lib/reveal/macarons";

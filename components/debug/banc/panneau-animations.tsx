@@ -1,6 +1,7 @@
 "use client";
 
 import { ChampCss, CurseurValeur, Groupe } from "@/components/debug/banc/controles";
+import { MOT_DE_LANIMATION } from "@/lib/reveal/lexique";
 import { type NomDAnimation, NOMS_DANIMATION, REGLAGE_DEFAUT, type ReglageReveal } from "@/lib/reveal/reglage";
 
 /**
@@ -14,18 +15,6 @@ import { type NomDAnimation, NOMS_DANIMATION, REGLAGE_DEFAUT, type ReglageReveal
  * Une durée nulle coupe l'animation net — c'est utile pour savoir ce qu'elle
  * apporte vraiment, et c'est pour ça que la borne basse est à zéro.
  */
-const ANIMATIONS: Record<NomDAnimation, { nom: string; quoi: string }> = {
-  rise: { nom: "l'entrée par le bas", quoi: "Ce qui paraît en montant : l'illustration, les gains, les lignes de la frise." },
-  pop: { nom: "le surgissement", quoi: "Les macarons et les pastilles, qui arrivent en gonflant." },
-  drop: { nom: "la chute", quoi: "Ce qui tombe en place avec un rebond." },
-  slam: { nom: "le claquement", quoi: "Le verdict qui s'abat au milieu des deux colonnes." },
-  stinger: { nom: "l'arrivée du sticker", quoi: "« Dernière question ! » et les stickers qui ouvrent une révélation." },
-  gain: { nom: "les points gagnés", quoi: "Le nombre qui s'échappe vers le score au décompte." },
-  wobble: { nom: "le balancement", quoi: "Le va-et-vient lent, qui ne s'arrête pas." },
-  pulse: { nom: "la pulsation", quoi: "Le battement de ce qui attend qu'on le regarde." },
-  foulee: { nom: "la foulée", quoi: "Le pas rapide de la course des temps." },
-};
-
 /** Quelques courbes qui reviennent, pour ne pas retaper un cubic-bezier de mémoire. */
 const COURBES = ["ease-out", "ease-in-out", "linear", "cubic-bezier(0.16, 1, 0.3, 1)", "cubic-bezier(0.34, 1.3, 0.5, 1)"];
 
@@ -45,8 +34,8 @@ export function PanneauAnimations({
   return (
     <div className="flex flex-col gap-7">
       {NOMS_DANIMATION.map((nom) => (
-        <Groupe key={nom} titre={ANIMATIONS[nom].nom}>
-          <p className="-mt-1 text-[0.7rem] leading-snug text-muted-foreground">{ANIMATIONS[nom].quoi}</p>
+        <Groupe key={nom} titre={MOT_DE_LANIMATION[nom].nom}>
+          <p className="-mt-1 text-[0.7rem] leading-snug text-muted-foreground">{MOT_DE_LANIMATION[nom].quoi}</p>
           <CurseurValeur
             libelle="durée"
             cle={nom}
