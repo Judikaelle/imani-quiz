@@ -56,6 +56,21 @@ test("une séance se joue, se corrige et se conclut", async ({ page }) => {
   await page.waitForURL(/\/solo\/[0-9a-f-]+\/recap$/, { timeout: 30_000 });
   await expect(page.getByRole("heading", { name: "Séance terminée" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Question par question" })).toBeVisible();
+
+  /*
+   * Et la séance compte dans ce qu'on retient.
+   *
+   * Le bloc dit ce qui tient d'une rencontre à l'autre. Sa règle se teste
+   * ailleurs, sur des rencontres écrites à la main ; ce qui ne se teste que
+   * d'ici est le BRANCHEMENT — qu'il lise les vraies réponses de la vraie
+   * base, et non un compte resté à zéro. Les cinq questions qu'on vient de
+   * jouer doivent s'y retrouver.
+   */
+  await page.goto("/solo");
+  const resume = page.getByText(/Sur \d+ questions? rencontrées?/);
+  await expect(resume).toBeVisible({ timeout: 20_000 });
+  const vues = Number(/Sur (\d+)/.exec((await resume.textContent()) ?? "")?.[1]);
+  expect(vues).toBeGreaterThanOrEqual(5);
 });
 
 test("une séance n'est lisible que par qui la joue", async ({ page, browser }) => {
