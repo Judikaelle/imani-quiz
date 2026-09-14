@@ -145,7 +145,7 @@ export interface PlacementBloc {
 }
 
 /** Les blocs qui se placent — les mêmes que ceux que la scène sait désigner. */
-export type BlocReglable = "stickers" | "enonce" | "colonnes" | "tableau" | "frise" | "courbe";
+export type BlocReglable = "stickers" | "enonce" | "reponse" | "colonnes" | "capsule" | "tableau" | "frise" | "courbe";
 
 export type ReglagePlacements = Record<BlocReglable, PlacementBloc>;
 
@@ -195,7 +195,9 @@ export const NOMS_DANIMATION: readonly NomDAnimation[] = [
 export const BLOCS_REGLABLES: readonly BlocReglable[] = [
   "stickers",
   "enonce",
+  "reponse",
   "colonnes",
+  "capsule",
   "tableau",
   "frise",
   "courbe",
@@ -338,8 +340,10 @@ export const REGLAGE_DEFAUT: ReglageReveal = {
   // aujourd'hui. Un profil qui n'y touche pas ne change rien.
   placements: {
     stickers: { dx: 0, dy: 0, echelle: 1 },
+    reponse: { dx: 0, dy: 0, echelle: 1 },
     enonce: { dx: 0, dy: 0, echelle: 1 },
     colonnes: { dx: 0, dy: 0, echelle: 1 },
+    capsule: { dx: 0, dy: 0, echelle: 1 },
     tableau: { dx: 0, dy: 0, echelle: 1 },
     frise: { dx: 0, dy: 0, echelle: 1 },
     courbe: { dx: 0, dy: 0, echelle: 1 },
