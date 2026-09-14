@@ -136,6 +136,18 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.30.6",
+    date: "2026-09-14",
+    heure: "20:53",
+    pousseur: "Pierre",
+    title: "Le Banc rejoue la partie qu'on lui pose",
+    entries: [
+      { kind: "ajout", text: "**Une partie sur mesure dans le Banc d'essai.** Les cas écrits d'avance couvrent les situations remarquables, et c'est leur limite : le réglage qui coince est souvent celui d'une situation qu'aucun cas ne décrit. Le tableau du projecteur s'ouvre en fenêtre, on pose qui a répondu quoi et à quelle seconde, et la scène le rejoue aussitôt." },
+      { kind: "changement", text: "**Le niveau de confiance se choisit d'un clic**, dans le Banc comme dans le projecteur : les cinq niveaux sont à l'écran au lieu d'être cachés dans une liste déroulante qu'il fallait ouvrir, lire, viser." },
+      { kind: "correctif", text: "**Le format d'une partie montre toujours sa longueur.** Les cas du Banc font quatre questions, que les formats proposés ignoraient : le réglage restait éteint, comme s'il ne savait pas ce qu'il affichait." },
+    ],
+  },
+  {
     version: "0.30.5",
     date: "2026-09-14",
     heure: "20:48",
