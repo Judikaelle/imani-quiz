@@ -1,5 +1,6 @@
 "use client";
 
+import { ChampCouleur } from "@/components/debug/banc/champ-couleur";
 import { ChampCss, CurseurValeur, Groupe } from "@/components/debug/banc/controles";
 import type { CleDeTemps } from "@/lib/duel/reveal-script";
 import { CHAMPS_DU_BLOC, tempsDuBloc } from "@/lib/reveal/reglages-du-bloc";
@@ -219,12 +220,17 @@ export function PanneauDuBloc({
       {champs.couleurs.length > 0 && (
         <Groupe titre="Ses couleurs">
           {champs.couleurs.map((cle) => (
-            <ChampCss
+            <ChampCouleur
               key={cle}
               libelle={NOM_DE_COULEUR[cle] ?? cle}
               cle={bloc}
-              quoi="Un jeton de la palette, ou une valeur écrite à la main."
+              quoi="Un jeton de la palette, une teinte prise à la roue, ou une valeur écrite à la main."
               valeur={reglage.apparence[cle] as string}
+              // Les autres couleurs de CE bloc : ce sont celles qui se
+              // retrouveront à côté d'elle, et dont elle doit se détacher.
+              voisines={champs.couleurs
+                .filter((autre) => autre !== cle)
+                .map((autre) => ({ nom: NOM_DE_COULEUR[autre] ?? autre, valeur: reglage.apparence[autre] as string }))}
               onChange={(v) => poserApparence(cle, v)}
             />
           ))}
