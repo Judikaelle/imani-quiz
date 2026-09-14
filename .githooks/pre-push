@@ -30,6 +30,12 @@ executer() {
   fi
 }
 
+# L'identité d'abord : c'est la vérification la moins chère, et celle dont
+# l'oubli se paye le plus tard. Un commit signé d'une adresse qu'aucun compte
+# GitHub ne porte laisse tout passer au vert, puis reste bloqué chez Vercel.
+echo "→ Identité des commits"
+executer run identite
+
 echo "→ Lint"
 executer run lint
 echo "→ Tests unitaires"

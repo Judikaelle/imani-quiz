@@ -185,6 +185,12 @@ jobs:
           cache: npm
 
       - name: Construire et déployer
+        # Quinze minutes, là où un déploiement en prend une. Un déploiement
+        # refusé par Vercel — une adresse d'auteur qu'aucun compte GitHub ne
+        # porte, par exemple — n'échoue pas : il n'est jamais construit, et la
+        # commande l'attend jusqu'à la limite de six heures du runner. Mieux
+        # vaut un rouge en quinze minutes qu'un job qui semble simplement lent.
+        timeout-minutes: 15
         env:
           JETON: ${{ secrets.VERCEL_TOKEN }}
         run: |

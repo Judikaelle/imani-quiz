@@ -136,6 +136,17 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.30.12",
+    date: "2026-09-14",
+    heure: "21:47",
+    pousseur: "Pierre",
+    title: "Le dépôt vérifie qui signe ses commits",
+    entries: [
+      { kind: "correctif", text: "**Huit commits portaient une adresse qu'aucun compte GitHub ne connaît**, et Vercel refusait de les construire — sans que rien ne le dise ici : la CI restait verte et le déploiement attendait dans le vide. Le hook d'avant poussée le vérifie maintenant en premier." },
+      { kind: "correctif", text: "**L'étape de déploiement rend la main au bout de quinze minutes.** Un déploiement refusé n'échoue pas, il n'est jamais construit : le job attendait jusqu'à la limite de six heures, et ça ressemblait à de la lenteur." },
+    ],
+  },
+  {
     version: "0.30.11",
     date: "2026-09-14",
     heure: "21:20",
