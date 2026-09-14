@@ -227,7 +227,7 @@ export default async function DebugPage({
             />
           )}
 
-          {/* Le Banc règle le profil du projecteur — durées, cartons, macarons —
+          {/* Le Banc règle le profil du projecteur — durées, stickers, macarons —
               en le regardant tourner. L'onglet Animations reste pour l'autre
               besoin : regarder une pièce du reveal, isolée. */}
           {onglet === "banc" && <Banc />}

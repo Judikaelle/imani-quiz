@@ -132,7 +132,7 @@ export async function createDuelSurQuestions(
  * Fabrique un duel déjà joué, réponses comprises, et le rend terminé.
  *
  * Réservé au mode debug (voir app/debug/actions.ts) : c'est le seul moyen de
- * regarder un reveal complet — l'enchaînement des cartons, les points qui
+ * regarder un reveal complet — l'enchaînement des stickers, les points qui
  * s'additionnent, l'écran de fin — sans jouer cinq questions à chaque essai.
  *
  * Rien n'est simulé en aval : la partie s'écrit dans les mêmes tables qu'une

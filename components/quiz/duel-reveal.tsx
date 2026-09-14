@@ -42,11 +42,11 @@ import { CONFIDENCE_RANK } from "@/lib/quiz/confidence";
  * this file is only the orchestration: which chapter is in the spotlight,
  * the question's typing effect, and wiring the shared clock to the script.
  */
-/** Le carton qui annonce la dernière question. Son titre sert aussi de clé de décollement. */
+/** Le sticker qui annonce la dernière question. Son titre sert aussi de clé de décollement. */
 const DERNIERE_QUESTION = "Dernière question !";
 
 /**
- * Le timing de la frappe et des cartons vient du profil actif — voir
+ * Le timing de la frappe et des stickers vient du profil actif — voir
  * lib/reveal/reglage.ts. Renommés à la volée plutôt que lus à chaque usage :
  * ces trois nombres se lisaient déjà sous ces noms-là dans tout le fichier.
  */
@@ -54,7 +54,7 @@ const {
   frappeDebutMs: TYPING_START_MS,
   frappeFenetreMs: TYPING_WINDOW_MS,
   fenetreMs: STINGER_MS,
-} = REGLAGE_ACTIF.cartons;
+} = REGLAGE_ACTIF.stickers;
 
 export function DuelReveal({
   state,
@@ -142,9 +142,9 @@ export function DuelReveal({
   // graduation qu'on lit juste en dessous.
   const elapsedMs = elapsedMsImpose ?? horloge / facteur;
   const lastCue = useRef("");
-  // Un carton décollé au clic ne doit pas réapparaître tant que sa fenêtre
+  // Un sticker décollé au clic ne doit pas réapparaître tant que sa fenêtre
   // court : on retient son titre plutôt qu'un simple booléen, sinon le second
-  // carton d'une même question naîtrait déjà décollé.
+  // sticker d'une même question naîtrait déjà décollé.
   const [tornCard, setTornCard] = useState<string | null>(null);
 
   /**
@@ -286,7 +286,7 @@ export function DuelReveal({
     theirStake ? CONFIDENCE_RANK[theirStake] : -1,
     row.question.id,
   );
-  // Le carton d'annonce occupe le temps muet que le scénario lui réserve en
+  // Le sticker d'annonce occupe le temps muet que le scénario lui réserve en
   // tête (withLastCallStep). On le décolle comme les autres, et il ne revient
   // pas : `tornCard` retient son titre.
   const lastCallOpen = !!script.lastCall && elapsedMs < bounds[1] && tornCard !== DERNIERE_QUESTION;
@@ -338,7 +338,7 @@ export function DuelReveal({
           tone="var(--candy-gold)"
           joker={false}
           playFx={playFx}
-          placement={placements.carton}
+          placement={placements.stickers}
           onTear={() => setTornCard(DERNIERE_QUESTION)}
         />
       )}
@@ -351,7 +351,7 @@ export function DuelReveal({
           tone={headlineCard.tone}
           joker={headlineCard.joker}
           playFx={playFx}
-          placement={placements.carton}
+          placement={placements.stickers}
           onTear={() => setTornCard(headlineCard.title)}
         />
       )}

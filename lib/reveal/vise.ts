@@ -1,5 +1,5 @@
 import type { CleDeTemps } from "@/lib/duel/reveal-script";
-import type { ReglageCartons } from "@/lib/reveal/reglage";
+import type { ReglageStickers } from "@/lib/reveal/reglage";
 
 /**
  * Ce qu'un réglage survolé va changer.
@@ -14,12 +14,12 @@ import type { ReglageCartons } from "@/lib/reveal/reglage";
  */
 export type Vise =
   | { quoi: "temps"; cle: CleDeTemps }
-  | { quoi: "carton"; cle: keyof ReglageCartons }
+  | { quoi: "stickers"; cle: keyof ReglageStickers }
   | { quoi: "macaron"; id: string }
   | null;
 
 /** Les blocs de la scène qu'un réglage peut désigner. */
-export type BlocDeScene = "carton" | "enonce" | "colonnes" | "tableau" | "frise" | "courbe";
+export type BlocDeScene = "stickers" | "enonce" | "colonnes" | "tableau" | "frise" | "courbe";
 
 /**
  * Le bloc de la scène qu'un réglage touche, s'il en touche un.
@@ -34,16 +34,16 @@ export function blocVise(vise: Vise): BlocDeScene | null {
   if (!vise) return null;
   if (vise.quoi === "macaron") return null;
 
-  if (vise.quoi === "carton") {
-    // La fenêtre d'un carton se juge sur le carton ; la frappe, sur l'énoncé.
-    return vise.cle === "fenetreMs" ? "carton" : "enonce";
+  if (vise.quoi === "stickers") {
+    // La fenêtre d'un sticker se juge sur lui ; la frappe, sur l'énoncé.
+    return vise.cle === "fenetreMs" ? "stickers" : "enonce";
   }
 
   switch (vise.cle) {
     case "question":
       return "enonce";
     case "dernierAppel":
-      return "carton";
+      return "stickers";
     case "points":
     case "pariPerdu.points":
     case "extremes.points":
@@ -88,9 +88,9 @@ export function blocVise(vise: Vise): BlocDeScene | null {
 export function reglagePourBloc(bloc: BlocDeScene, clesDuScenario: readonly CleDeTemps[]): Vise {
   const sienne = clesDuScenario.find((cle) => blocVise({ quoi: "temps", cle }) === bloc);
   if (sienne) return { quoi: "temps", cle: sienne };
-  // Le carton n'a pas toujours son temps — « Dernière question ! » n'existe
+  // Le sticker n'a pas toujours son temps — « Dernière question ! » n'existe
   // que sur la dernière. Sa fenêtre d'affichage, elle, vaut toujours.
-  return bloc === "carton" ? { quoi: "carton", cle: "fenetreMs" } : null;
+  return bloc === "stickers" ? { quoi: "stickers", cle: "fenetreMs" } : null;
 }
 
 /** Ce temps de la piste est-il celui qu'on survole ? */

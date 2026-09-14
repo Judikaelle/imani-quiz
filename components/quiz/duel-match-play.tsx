@@ -122,7 +122,7 @@ function RoundBadge({ outcome, myWins, theirWins }: { outcome: "win" | "loss" | 
 }
 
 /**
- * Carton de transition entre deux manches.
+ * Sticker de transition entre deux manches.
  *
  * Passer du tableau des scores au lobby de la manche suivante était une
  * coupure sèche : le même écran de duel réapparaissait sans rien dire de ce
@@ -182,7 +182,7 @@ export function DuelMatchPlay({
     (round: number) => setRevealedRounds((prev) => (prev.has(round) ? prev : new Set(prev).add(round))),
     [],
   );
-  // Non nul le temps du carton de transition, juste après avoir demandé la
+  // Non nul le temps du sticker de transition, juste après avoir demandé la
   // manche suivante.
   const [introRound, setIntroRound] = useState<number | null>(null);
   /** Dernier statut vu par manche — sert à repérer la bascule attente → en cours. */
@@ -198,7 +198,7 @@ export function DuelMatchPlay({
    * l'instant précis où la précédente se termine. Les deux joueurs étaient
    * donc téléportés sur la manche suivante sans que le reveal de celle qu'ils
    * venaient de finir soit joué, et le bouton « Manche suivante », qui porte
-   * le carton de transition, devenait inatteignable pour tout le monde.
+   * le sticker de transition, devenait inatteignable pour tout le monde.
    *
    * La manche affichée appartient maintenant au joueur : posée à l'arrivée,
    * avancée seulement quand il le demande. L'arbitre, lui, continue de
@@ -208,7 +208,7 @@ export function DuelMatchPlay({
     setState(data);
     setViewRound((prev) => prev ?? data.activeRound);
 
-    // Le carton annonce le démarrage d'une manche, pas sa création. Il se
+    // Le sticker annonce le démarrage d'une manche, pas sa création. Il se
     // déclenche donc sur la bascule attente → en cours, c'est-à-dire quand
     // les deux joueurs se sont déclarés prêts — et non à l'ouverture du
     // salon, où l'adversaire n'est même pas encore arrivé.

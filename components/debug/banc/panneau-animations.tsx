@@ -19,7 +19,7 @@ const ANIMATIONS: Record<NomDAnimation, { nom: string; quoi: string }> = {
   pop: { nom: "le surgissement", quoi: "Les macarons et les pastilles, qui arrivent en gonflant." },
   drop: { nom: "la chute", quoi: "Ce qui tombe en place avec un rebond." },
   slam: { nom: "le claquement", quoi: "Le verdict qui s'abat au milieu des deux colonnes." },
-  stinger: { nom: "la carte d'annonce", quoi: "« Dernière question ! » et les cartes qui ouvrent une révélation." },
+  stinger: { nom: "l'arrivée du sticker", quoi: "« Dernière question ! » et les stickers qui ouvrent une révélation." },
   gain: { nom: "les points gagnés", quoi: "Le nombre qui s'échappe vers le score au décompte." },
   wobble: { nom: "le balancement", quoi: "Le va-et-vient lent, qui ne s'arrête pas." },
   pulse: { nom: "la pulsation", quoi: "Le battement de ce qui attend qu'on le regarde." },

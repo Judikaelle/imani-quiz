@@ -14,7 +14,7 @@ export const MOOD: Record<RevealMood, { tone: string; wash: string }> = {
 
 /**
  * Ce que le jeu dit quand les deux ont deviné juste. Plusieurs formules,
- * pour que le carton ne se répète pas d'une partie à l'autre.
+ * pour que le sticker ne se répète pas d'une partie à l'autre.
  */
 const LUCK_LINES = [
   { title: "Cul béni", subtitle: "Deux fois au hasard, deux fois juste." },
@@ -26,7 +26,7 @@ const LUCK_LINES = [
  * Tire une variante à partir d'une chaîne plutôt qu'au hasard.
  *
  * Math.random() donnerait deux formules différentes sur les deux écrans, qui
- * regardent pourtant le même carton au même instant. L'identifiant de la
+ * regardent pourtant le même sticker au même instant. L'identifiant de la
  * question sert donc de graine : même question, même phrase, des deux côtés.
  */
 function pickFor<T>(seed: string, options: T[]): T {

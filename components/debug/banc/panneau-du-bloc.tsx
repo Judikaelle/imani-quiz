@@ -9,7 +9,7 @@ import {
   type NomDAnimation,
   type PlacementBloc,
   type ReglageApparence,
-  type ReglageCartons,
+  type ReglageStickers,
   type ReglageReveal,
 } from "@/lib/reveal/reglage";
 import type { BlocDeScene } from "@/lib/reveal/vise";
@@ -79,8 +79,8 @@ const NOM_DE_COULEUR: Record<string, string> = {
   couleurRate: "une réponse ratée",
 };
 
-const NOM_DE_CARTON: Record<string, string> = {
-  fenetreMs: "le carton reste à l'écran",
+const NOM_DE_STICKER: Record<string, string> = {
+  fenetreMs: "le sticker reste à l'écran",
   frappeDebutMs: "avant que la frappe commence",
   frappeFenetreMs: "durée de la frappe",
 };
@@ -90,7 +90,7 @@ const NOM_DANIMATION: Record<NomDAnimation, string> = {
   pop: "le surgissement",
   drop: "la chute",
   slam: "le claquement",
-  stinger: "la carte d'annonce",
+  stinger: "l'arrivée du sticker",
   gain: "les points gagnés",
   wobble: "le balancement",
   pulse: "la pulsation",
@@ -119,8 +119,8 @@ export function PanneauDuBloc({
     onChange({ ...reglage, placements: { ...reglage.placements, [bloc]: suite } });
   const poserApparence = (cle: keyof ReglageApparence, v: number | string) =>
     onChange({ ...reglage, apparence: { ...reglage.apparence, [cle]: v } });
-  const poserCarton = (cle: keyof ReglageCartons, v: number) =>
-    onChange({ ...reglage, cartons: { ...reglage.cartons, [cle]: v } });
+  const poserSticker = (cle: keyof ReglageStickers, v: number) =>
+    onChange({ ...reglage, stickers: { ...reglage.stickers, [cle]: v } });
   const poserAnimation = (nom: NomDAnimation, suite: Partial<{ dureeMs: number; courbe: string }>) =>
     onChange({ ...reglage, animations: { ...reglage.animations, [nom]: { ...reglage.animations[nom], ...suite } } });
 
@@ -197,20 +197,20 @@ export function PanneauDuBloc({
         </Groupe>
       )}
 
-      {champs.cartons.length > 0 && (
+      {champs.stickers.length > 0 && (
         <Groupe titre="Son rythme">
-          {champs.cartons.map((cle) => (
+          {champs.stickers.map((cle) => (
             <CurseurValeur
               key={cle}
-              libelle={NOM_DE_CARTON[cle] ?? cle}
+              libelle={NOM_DE_STICKER[cle] ?? cle}
               cle={bloc}
-              valeur={reglage.cartons[cle]}
-              defaut={REGLAGE_DEFAUT.cartons[cle]}
+              valeur={reglage.stickers[cle]}
+              defaut={REGLAGE_DEFAUT.stickers[cle]}
               min={0}
               max={10_000}
               pas={100}
               unite="ms"
-              onChange={(v) => poserCarton(cle, v)}
+              onChange={(v) => poserSticker(cle, v)}
             />
           ))}
         </Groupe>
