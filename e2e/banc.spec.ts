@@ -57,7 +57,10 @@ test("une couleur réglée au banc peint le vrai projecteur", async ({ page }) =
     );
   expect(await peinte()).toBe(false);
 
-  await page.getByLabel("ta couleur").fill("rgb(255, 0, 0)");
+  // Le champ, et non le bouton qui ouvre la roue à côté : les deux portent le
+  // nom du réglage, parce qu'un lecteur d'écran doit savoir de quelle couleur
+  // est cette roue-là. On vise donc le rôle.
+  await page.getByRole("textbox", { name: "ta couleur", exact: true }).fill("rgb(255, 0, 0)");
   await expect.poll(peinte, { timeout: 10_000, message: "la teinte n'a pas atteint la scène" }).toBe(true);
 });
 
@@ -129,7 +132,7 @@ test("cliquer un bloc rassemble tous ses réglages", async ({ page }) => {
       [...document.querySelectorAll("*")].some((e) => getComputedStyle(e).borderColor === "rgb(255, 0, 0)"),
     );
   expect(await peinte()).toBe(false);
-  await panneau.getByLabel(/^ta couleur/).fill("rgb(255, 0, 0)");
+  await panneau.getByRole("textbox", { name: /^ta couleur/ }).fill("rgb(255, 0, 0)");
   await expect.poll(peinte, { timeout: 10_000, message: "la teinte n'a pas atteint la scène" }).toBe(true);
 
   // On revient aux familles par le même chemin qu'on est venu.
@@ -178,7 +181,7 @@ for (const [cas, bloc, titre] of [
         }),
       );
     expect(await peint()).toBe(false);
-    await panneau.getByLabel(/^ta couleur/).fill("rgb(255, 0, 0)");
+    await panneau.getByRole("textbox", { name: /^ta couleur/ }).fill("rgb(255, 0, 0)");
     await expect.poll(peint, { timeout: 10_000, message: `la teinte n'a pas atteint ${titre}` }).toBe(true);
   });
 }
