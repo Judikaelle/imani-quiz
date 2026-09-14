@@ -184,6 +184,51 @@ for (const [cas, bloc, titre] of [
 }
 
 /**
+ * Les deux gestes qu'un curseur seul ne donne pas.
+ *
+ * Un curseur se pousse et ne se repousse jamais tout à fait là où il était :
+ * on tâtonne, on s'éloigne, et il n'y a plus de chemin de retour. Et viser
+ * 2400 ms au pixel près sur une piste de quatre secondes demande une adresse
+ * que personne n'a.
+ */
+test("un double-clic remet le curseur à son défaut", async ({ page }) => {
+  await ouvrirLeBanc(page);
+  await page.getByRole("button", { name: "Animations" }).click();
+
+  // Sur une durée, et non sur un décalage : un double-clic CLIQUE aussi le
+  // rail, et le centre d'un rail −100…100 tombe pile sur zéro, qui est le
+  // défaut d'un décalage. Le test passait alors sans rien prouver. Ici le
+  // défaut est 350 sur une plage 0…4000, dont le centre est 2000 : seul le
+  // geste peut y ramener.
+  const section = groupe(page, "l'entrée par le bas");
+  await section.getByLabel("durée").fill("1000");
+  await expect(section.getByText("1000 ms")).toBeVisible();
+
+  await section.getByLabel("durée").dblclick();
+  // L'affichage fait foi, pas le rail : 350 n'est pas un multiple du pas de
+  // 20 ms, donc l'élément rapporterait 340. Le profil, lui, retient 350.
+  await expect(section.getByText("350 ms")).toBeVisible();
+});
+
+test("un double-clic sur la valeur l'ouvre à la frappe", async ({ page }) => {
+  await ouvrirLeBanc(page);
+  await page.getByRole("button", { name: "Animations" }).click();
+
+  const section = groupe(page, "l'entrée par le bas");
+  await section.getByText("350 ms").dblclick();
+
+  const champ = section.getByLabel(/valeur$/);
+  await expect(champ).toBeVisible();
+  await champ.fill("1234");
+  await champ.press("Enter");
+
+  // C'est l'affichage qui fait foi, et non le curseur : celui-ci a un pas de
+  // 20 ms et rapporte 1240. Taper sert précisément à sortir de ce pas — le
+  // profil retient 1234, le rail ne sait pas le montrer.
+  await expect(section.getByText("1234 ms")).toBeVisible();
+});
+
+/**
  * Survoler un bloc de la scène désigne le réglage qui le pilote.
  *
  * C'est ce qui justifiait de garder une scène schématique, et c'est
