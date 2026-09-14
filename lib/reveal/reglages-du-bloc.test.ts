@@ -2,6 +2,8 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { CHAMPS_DU_BLOC, tempsDuBloc } from "@/lib/reveal/reglages-du-bloc";
 import { BLOCS_REGLABLES, NOMS_DANIMATION, REGLAGE_DEFAUT } from "@/lib/reveal/reglage";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { CleDeTemps } from "@/lib/duel/reveal-script";
 
 /**
@@ -13,7 +15,7 @@ import type { CleDeTemps } from "@/lib/duel/reveal-script";
  * simplement absent du panneau, qu'on cherche sans le trouver.
  */
 describe("les réglages d'un bloc", () => {
-  it("couvrent les quatre blocs de la scène", () => {
+  it("couvrent tous les blocs de la scène", () => {
     assert.deepEqual(Object.keys(CHAMPS_DU_BLOC).sort(), [...BLOCS_REGLABLES].sort());
   });
 
@@ -52,6 +54,46 @@ describe("les réglages d'un bloc", () => {
   });
 });
 
+describe("les animations d'un bloc", () => {
+  /**
+   * Chaque animation listée est-elle employée là où le bloc se dessine ?
+   *
+   * Trois erreurs s'étaient glissées dans la correspondance avant ce test :
+   * « la foulée » rangée sous le tableau alors qu'elle appartient à la course
+   * des temps, « la chute » sous le carton, « le claquement » sous les
+   * colonnes. Aucune ne se voyait : le curseur s'affichait, se tournait, et
+   * ne bougeait rien — la pire chose qu'un banc puisse faire.
+   *
+   * La vérification est PLUS GROSSIÈRE pour les blocs rendus dans
+   * duel-reveal.tsx — l'énoncé et la courbe — puisque ce fichier dessine tout
+   * le projecteur : elle y prouve seulement que la classe existe dans le
+   * voisinage. Pour les quatre autres, qui ont leur propre composant, elle
+   * est exacte.
+   */
+  const RACINE = join(import.meta.dirname, "..", "..");
+
+  it("sont employées par le composant qui dessine le bloc", () => {
+    for (const [bloc, champs] of Object.entries(CHAMPS_DU_BLOC)) {
+      const sources = champs.sources.map((f) => readFileSync(join(RACINE, f), "utf8")).join("\n");
+      for (const nom of champs.animations) {
+        assert.ok(
+          sources.includes(`duel-${nom}`),
+          `${bloc} annonce « ${nom} », que ${champs.sources.join(" ni ")} n'emploie pas`,
+        );
+      }
+    }
+  });
+
+  it("nomme des fichiers qui existent", () => {
+    for (const [bloc, champs] of Object.entries(CHAMPS_DU_BLOC)) {
+      assert.ok(champs.sources.length > 0, `${bloc} ne dit pas où il se dessine`);
+      for (const f of champs.sources) {
+        assert.doesNotThrow(() => readFileSync(join(RACINE, f), "utf8"), `${bloc} : ${f} est introuvable`);
+      }
+    }
+  });
+});
+
 describe("les temps d'un bloc", () => {
   const cles = (...c: CleDeTemps[]) => c;
 
@@ -62,6 +104,8 @@ describe("les temps d'un bloc", () => {
     assert.deepEqual(tempsDuBloc("tableau", scenario), ["points"]);
     // La frise n'a pas de bloc sur cette scène : elle ne suit personne.
     assert.deepEqual(tempsDuBloc("carton", scenario), []);
+    // La frise et la courbe ont désormais leur bloc, elles aussi.
+    assert.deepEqual(tempsDuBloc("frise", scenario), ["frise"]);
   });
 
   it("suivent le scénario affiché, et non une liste générique", () => {

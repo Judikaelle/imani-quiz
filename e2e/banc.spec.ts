@@ -138,6 +138,38 @@ test("cliquer un bloc rassemble tous ses réglages", async ({ page }) => {
 });
 
 /**
+ * La course des temps et la courbe se cliquent aussi.
+ *
+ * Elles n'apparaissent pas sur le cas par défaut : la frise ne se glisse que
+ * quand les deux ont juste, la courbe ne ferme que la dernière question. Elles
+ * n'avaient donc pas de repère sur la scène, et restaient réglables seulement
+ * par les onglets — alors que ce sont justement les deux blocs dont on ne
+ * devine pas quel temps les gouverne.
+ */
+for (const [cas, bloc, titre] of [
+  ["Le duel serré", "frise", "la course des temps"],
+  ["La dernière", "courbe", "la courbe"],
+] as const) {
+  test(`${titre} se clique et s'ouvre`, async ({ page }) => {
+    await ouvrirLeBanc(page);
+    await page.getByLabel("cas joué").selectOption({ label: cas });
+
+    // Jusqu'au bout du scénario : ces deux-là ne se montrent qu'à la fin.
+    const piste = page.getByRole("slider", { name: "Position dans le reveal" });
+    await piste.fill(String(await piste.getAttribute("max")));
+
+    const cible = page.locator(`[data-bloc="${bloc}"]`).first();
+    await expect(cible).toBeVisible({ timeout: 15_000 });
+    await cible.click();
+
+    const panneau = page.locator("aside");
+    await expect(panneau.getByRole("heading", { name: titre })).toBeVisible({ timeout: 10_000 });
+    // Son temps, et celui du scénario affiché — pas un générique.
+    await expect(panneau.getByRole("heading", { name: /Ses temps/ })).toBeVisible();
+  });
+}
+
+/**
  * Survoler un bloc de la scène désigne le réglage qui le pilote.
  *
  * C'est ce qui justifiait de garder une scène schématique, et c'est
