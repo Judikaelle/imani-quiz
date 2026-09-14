@@ -6,6 +6,11 @@ import { REGLAGE_ACTIF, type ReglageApparence } from "@/lib/reveal/reglage";
 /**
  * Les macarons, collés sur le projecteur.
  *
+ * Le fichier s'appelait `stickers.tsx` du temps où « sticker » ne désignait
+ * rien d'autre dans le jeu. Depuis que les cartes d'annonce portent ce nom,
+ * il valait mieux le lui rendre : ce fichier-ci ne peint que les macarons, et
+ * les stickers sont dans stinger.tsx.
+ *
  * Un autocollant se colle et reste collé : celui de la série ne paraissait
  * qu'à l'instant où elle rapportait des points, c'est-à-dire une seconde par
  * question — de quoi le manquer, et surtout de quoi ne pas suivre ce qui se

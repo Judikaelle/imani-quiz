@@ -2,6 +2,7 @@
 
 import type { CleDeTemps } from "@/lib/duel/reveal-script";
 import type { ReglageStickers, ReglageReveal, ReglageTemps } from "@/lib/reveal/reglage";
+import { MOT_DU_STICKER, MOT_DU_TEMPS } from "@/lib/reveal/lexique";
 import { marque, memeCible, type Vise } from "@/lib/reveal/vise";
 import { Groupe } from "@/components/debug/banc/controles";
 
@@ -13,40 +14,18 @@ import { Groupe } from "@/components/debug/banc/controles";
  * les temps circonstanciels, puis les deux scénarios qui déroulent les joueurs
  * séparément. On règle en descendant.
  */
-const ORDINAIRE: [keyof ReglageTemps, string, string][] = [
-  ["question", "l'énoncé", "Il s'écrit pendant ce temps. Partagé par tous les scénarios."],
-  ["revelation", "la révélation", "Annonces, réponses et verdict d'un bloc — le déroulé ordinaire."],
-  ["points", "le décompte", "L'addition terme à terme, et le tableau qui bouge."],
-];
-
-const CIRCONSTANCE: [keyof ReglageTemps, string, string][] = [
-  ["frise", "la course des temps", "Glissée avant le décompte quand les deux ont juste."],
-  ["courbe", "la courbe", "Ferme la dernière question du duel."],
-  ["courbeDepassement", "la courbe d'un dépassement", "Plus brève : elle surgit en cours de duel, puis se replie."],
-  ["dernierAppel", "« Dernière question ! »", "Un temps muet en tête, le temps que le sticker passe."],
-];
-
-const STICKERS: [keyof ReglageStickers, string, string][] = [
-  ["fenetreMs", "un sticker à l'écran", "Combien de temps une annonce reste avant de se retirer."],
-  ["frappeDebutMs", "avant la frappe", "Le silence avant que l'énoncé ne commence à s'écrire."],
-  ["frappeFenetreMs", "durée de la frappe", "Sur combien de temps l'énoncé s'écrit en entier."],
-];
-
-const PARI_PERDU: [keyof ReglageTemps["pariPerdu"], string][] = [
-  ["miseDuHardi", "la mise du hardi"],
-  ["reponseDuHardi", "sa réponse"],
-  ["verdict", "le verdict"],
-  ["lAutreJoueur", "l'autre joueur"],
-  ["points", "le décompte"],
-];
-
-const EXTREMES: [keyof ReglageTemps["extremes"], string][] = [
-  ["premiereMise", "la première mise"],
-  ["secondeMise", "la seconde"],
-  ["reponses", "les réponses"],
-  ["verdict", "le verdict"],
-  ["points", "le décompte"],
-];
+/**
+ * L'ordre des curseurs, et rien d'autre.
+ *
+ * Les noms et les phrases sont dans lib/reveal/lexique.ts : le même réglage
+ * s'ouvre aussi en cliquant son bloc sur la scène, et il portait alors un
+ * autre nom.
+ */
+const ORDINAIRE: (keyof ReglageTemps)[] = ["question", "revelation", "points"];
+const CIRCONSTANCE: (keyof ReglageTemps)[] = ["frise", "courbe", "courbeDepassement", "dernierAppel"];
+const STICKERS: (keyof ReglageStickers)[] = ["fenetreMs", "frappeDebutMs", "frappeFenetreMs"];
+const PARI_PERDU: (keyof ReglageTemps["pariPerdu"])[] = ["miseDuHardi", "reponseDuHardi", "verdict", "lAutreJoueur", "points"];
+const EXTREMES: (keyof ReglageTemps["extremes"])[] = ["premiereMise", "secondeMise", "reponses", "verdict", "points"];
 
 function Curseur({
   libelle,
@@ -139,28 +118,29 @@ export function PanneauTemps({
   return (
     <div className="flex flex-col gap-7">
       <Groupe titre="Le déroulé ordinaire">
-        {ORDINAIRE.map(([cle, libelle, quoi]) => (
-          <Curseur key={cle} libelle={libelle} quoi={quoi} valeur={reglage.temps[cle] as number} onChange={(v) => poserTemps(cle, v)} onVise={onVise} cible={{ quoi: "temps", cle: cle as CleDeTemps }} employe={employes.has(cle)} vise={vise} />
+        {ORDINAIRE.map((cle) => (
+          <Curseur key={cle} libelle={MOT_DU_TEMPS[cle as CleDeTemps].nom} quoi={MOT_DU_TEMPS[cle as CleDeTemps].quoi} valeur={reglage.temps[cle] as number} onChange={(v) => poserTemps(cle, v)} onVise={onVise} cible={{ quoi: "temps", cle: cle as CleDeTemps }} employe={employes.has(cle)} vise={vise} />
         ))}
       </Groupe>
 
       <Groupe titre="Les temps de circonstance">
-        {CIRCONSTANCE.map(([cle, libelle, quoi]) => (
-          <Curseur key={cle} libelle={libelle} quoi={quoi} valeur={reglage.temps[cle] as number} onChange={(v) => poserTemps(cle, v)} onVise={onVise} cible={{ quoi: "temps", cle: cle as CleDeTemps }} employe={employes.has(cle)} vise={vise} />
+        {CIRCONSTANCE.map((cle) => (
+          <Curseur key={cle} libelle={MOT_DU_TEMPS[cle as CleDeTemps].nom} quoi={MOT_DU_TEMPS[cle as CleDeTemps].quoi} valeur={reglage.temps[cle] as number} onChange={(v) => poserTemps(cle, v)} onVise={onVise} cible={{ quoi: "temps", cle: cle as CleDeTemps }} employe={employes.has(cle)} vise={vise} />
         ))}
       </Groupe>
 
       <Groupe titre="Les stickers et la frappe">
-        {STICKERS.map(([cle, libelle, quoi]) => (
-          <Curseur key={cle} libelle={libelle} quoi={quoi} valeur={reglage.stickers[cle]} max={10_000} onChange={(v) => poserSticker(cle, v)} onVise={onVise} cible={{ quoi: "stickers", cle }} employe vise={vise} />
+        {STICKERS.map((cle) => (
+          <Curseur key={cle} libelle={MOT_DU_STICKER[cle].nom} quoi={MOT_DU_STICKER[cle].quoi} valeur={reglage.stickers[cle]} max={10_000} onChange={(v) => poserSticker(cle, v)} onVise={onVise} cible={{ quoi: "stickers", cle }} employe vise={vise} />
         ))}
       </Groupe>
 
       <Groupe titre="« Le pari perdu »">
-        {PARI_PERDU.map(([cle, libelle]) => (
+        {PARI_PERDU.map((cle) => (
           <Curseur
             key={cle}
-            libelle={libelle}
+            libelle={MOT_DU_TEMPS[`pariPerdu.${cle}`].nom}
+            quoi={MOT_DU_TEMPS[`pariPerdu.${cle}`].quoi}
             valeur={reglage.temps.pariPerdu[cle]}
             onChange={(v) => onChange({ ...reglage, temps: { ...reglage.temps, pariPerdu: { ...reglage.temps.pariPerdu, [cle]: v } } })}
             onVise={onVise}
@@ -172,10 +152,11 @@ export function PanneauTemps({
       </Groupe>
 
       <Groupe titre="« Tout les oppose »">
-        {EXTREMES.map(([cle, libelle]) => (
+        {EXTREMES.map((cle) => (
           <Curseur
             key={cle}
-            libelle={libelle}
+            libelle={MOT_DU_TEMPS[`extremes.${cle}`].nom}
+            quoi={MOT_DU_TEMPS[`extremes.${cle}`].quoi}
             valeur={reglage.temps.extremes[cle]}
             onChange={(v) => onChange({ ...reglage, temps: { ...reglage.temps, extremes: { ...reglage.temps.extremes, [cle]: v } } })}
             onVise={onVise}

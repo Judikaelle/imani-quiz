@@ -136,6 +136,18 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.30.9",
+    date: "2026-09-14",
+    heure: "21:01",
+    pousseur: "Pierre",
+    title: "Un réglage, un nom",
+    entries: [
+      { kind: "changement", text: "**Chaque réglage du Banc porte un seul nom.** La même fenêtre s'appelait « un sticker à l'écran » dans l'onglet des temps et « le sticker reste à l'écran » en cliquant le bloc ; l'arrondi était « des blocs » d'un côté et « de la carte » de l'autre. À deux, sur un vocal, ça coûtait dix minutes à chercher ce que l'autre venait de nommer." },
+      { kind: "correctif", text: "**Trois animations étaient mal décrites.** « Le claquement » annonçait un verdict au milieu des colonnes alors qu'il n'entre jamais dans le projecteur ; « le balancement » ne disait pas qu'il appartient aux macarons. On tournait le curseur en cherchant l'effet ailleurs." },
+      { kind: "changement", text: "**Les temps des deux scénarios particuliers se distinguent enfin.** Trois curseurs s'appelaient « le décompte » et deux « le verdict » : ils portent maintenant le nom de leur scénario, et chacun dit ce qu'il déplace." },
+    ],
+  },
+  {
     version: "0.30.8",
     date: "2026-09-14",
     heure: "20:58",

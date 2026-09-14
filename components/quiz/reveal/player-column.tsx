@@ -104,7 +104,7 @@ export function PlayerColumn({
             reste collé, et celui-ci ne paraissait qu'à l'instant où la série
             rapportait des points. Il est passé dans les marges du projecteur,
             où il tient tant que la série tient — voir
-            components/quiz/reveal/stickers.tsx. */}
+            components/quiz/reveal/macarons.tsx. */}
       </div>
 
       {/* La certitude, à la taille de la question.

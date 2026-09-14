@@ -8,7 +8,7 @@ import { Decompte } from "@/components/quiz/reveal/decompte";
 import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { PlayerColumn } from "@/components/quiz/reveal/player-column";
 import { REGLAGE_ACTIF, type ReglageReveal, stylePlacement, variablesDuReveal } from "@/lib/reveal/reglage";
-import { CoucheDeMacarons } from "@/components/quiz/reveal/stickers";
+import { CoucheDeMacarons } from "@/components/quiz/reveal/macarons";
 import { RevealGate } from "@/components/quiz/reveal/reveal-gate";
 import { ScoreBoard } from "@/components/quiz/reveal/score-board";
 import { Stinger } from "@/components/quiz/reveal/stinger";
