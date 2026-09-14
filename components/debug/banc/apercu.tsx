@@ -158,6 +158,7 @@ export function Apercu({
           onSaisir={onSaisirMacaron}
           vise={vise?.quoi === "macaron" ? vise.id : undefined}
           apparence={reglage.apparence}
+          placement={reglage.placements.macarons}
         />
       </div>
 

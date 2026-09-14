@@ -218,6 +218,18 @@ export function Banc() {
     setT(suivant ?? q.script.totalMs);
   }, [q, tBorne]);
 
+  /**
+   * Le temps d'avant.
+   *
+   * Depuis le début de CELUI qu'on regarde, et non depuis le curseur : à mi-
+   * chemin d'un temps, on veut d'abord le revoir en entier. Un second appui
+   * remonte alors au précédent, puisqu'on est posé sur son bord.
+   */
+  const tempsPrecedent = useCallback(() => {
+    const bords = [...q.bornes].reverse();
+    setT(bords.find((b) => b < tBorne - 1) ?? 0);
+  }, [q, tBorne]);
+
   // Les gestes qu'on fait cent fois par soirée de réglage, au clavier.
   useEffect(() => {
     const auClavier = (e: KeyboardEvent) => {
@@ -239,7 +251,7 @@ export function Banc() {
     };
     window.addEventListener("keydown", auClavier);
     return () => window.removeEventListener("keydown", auClavier);
-  }, [tempsSuivant, fenetreDeLaPartie]);
+  }, [tempsSuivant, tempsPrecedent, fenetreDeLaPartie]);
 
   /**
    * Attraper un macaron sur la scène.
@@ -255,6 +267,10 @@ export function Banc() {
     if (rang === -1) return;
     setSelMac(rang);
     setOnglet("macarons");
+    // Le panneau d'un bloc couvre les onglets tant qu'il est ouvert : sans
+    // cette ligne, choisir l'onglet des macarons ne montrait rien, et le
+    // macaron qu'on venait de saisir restait sans réglages sous les yeux.
+    setBlocChoisi(null);
     e.preventDefault();
     const cible = e.currentTarget as HTMLElement;
     cible.setPointerCapture(e.pointerId);
@@ -385,7 +401,10 @@ export function Banc() {
           >
             {lecture ? "⏸ Pause" : "▶ Lire"}
           </button>
-          <button type="button" className={bouton} onClick={tempsSuivant} title="Temps suivant (Espace)">
+          <button type="button" className={bouton} onClick={tempsPrecedent} title="Temps précédent (flèche gauche)">
+            ⏪
+          </button>
+          <button type="button" className={bouton} onClick={tempsSuivant} title="Temps suivant (flèche droite)">
             ⏭
           </button>
           {/*
@@ -414,9 +433,10 @@ export function Banc() {
             </button>
           )}
           <span className="ml-auto text-[0.65rem] text-muted-foreground">
+            <kbd className="rounded border border-border bg-card px-1 font-mono">Espace</kbd> lire ou mettre en pause ·{" "}
+            <kbd className="rounded border border-border bg-card px-1 font-mono">←</kbd>{" "}
+            <kbd className="rounded border border-border bg-card px-1 font-mono">→</kbd> temps précédent ou suivant ·{" "}
             <kbd className="rounded border border-border bg-card px-1 font-mono">R</kbd> relance ·{" "}
-            <kbd className="rounded border border-border bg-card px-1 font-mono">Espace</kbd> temps suivant ·{" "}
-            <kbd className="rounded border border-border bg-card px-1 font-mono">P</kbd> pause ·{" "}
             <kbd className="rounded border border-border bg-card px-1 font-mono">L</kbd> boucle
           </span>
         </div>

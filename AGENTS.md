@@ -81,6 +81,21 @@ Le hook `pre-push` le vérifie désormais avant le lint, à partir de
 [`lib/depot/identite.ts`](lib/depot/identite.ts). Ajouter une adresse à cette
 liste demande de l'avoir d'abord déclarée sur le compte GitHub correspondant.
 
+## Couper le son avant d'ouvrir le jeu
+
+**Toute session de navigateur ouverte pour vérifier quelque chose commence par
+couper le son.** Le jeu démarre sa musique tout seul, et personne n'a demandé
+à l'entendre pour la trentième fois pendant qu'on regarde un curseur.
+
+Les trois réglages, avant la première navigation — ce sont ceux que les
+parcours posent déjà dans `seConnecter` :
+
+```js
+localStorage.setItem("duel-master-volume", "0");
+localStorage.setItem("duel-music-volume-full", "0");
+localStorage.setItem("duel-fx", "off");
+```
+
 ## Les secrets
 
 `.env.example` est le seul `.env*` suivi par git, et ne contient que des

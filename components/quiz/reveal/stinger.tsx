@@ -17,6 +17,7 @@ export function Stinger({
   playFx,
   onTear,
   autoTearMs,
+  decollable = true,
   placement,
 }: {
   title: string;
@@ -27,6 +28,15 @@ export function Stinger({
   onTear: () => void;
   /** Décolle la carte tout seul après ce délai. Le reveal l'omet — là, c'est le joueur qui donne le rythme. */
   autoTearMs?: number;
+  /**
+   * La carte se laisse-t-elle décoller ?
+   *
+   * Non au banc d'essai, où l'horloge est imposée : là, c'est la frise qui
+   * décide de ce qui est à l'écran, et un clic sert à ouvrir les réglages du
+   * bloc. Décoller y faisait disparaître pour toujours ce qu'on venait
+   * justement de désigner.
+   */
+  decollable?: boolean;
   /** Où le profil pose la carte. Absent — le menu, les parcours — elle reste centrée. */
   placement?: PlacementBloc;
 }) {
@@ -42,11 +52,11 @@ export function Stinger({
   // ferait disparaître l'animation avant qu'on la voie. Le son, lui, part
   // aussitôt — c'est le geste qu'il accompagne, pas sa conséquence.
   const tear = useCallback(() => {
-    if (torn) return;
+    if (torn || !decollable) return;
     setTorn(true);
     playFx("tear");
     window.setTimeout(onTear, 600);
-  }, [torn, playFx, onTear]);
+  }, [torn, decollable, playFx, onTear]);
 
   // Un sticker qui sert de transition ne doit pas attendre un clic : il se
   // décolle seul, et cliquer avant ne fait que l'accélérer.

@@ -1,7 +1,7 @@
 "use client";
 
 import type { MacaronRendu } from "@/lib/reveal/macarons";
-import { REGLAGE_ACTIF, type ReglageApparence } from "@/lib/reveal/reglage";
+import { REGLAGE_ACTIF, stylePlacement, type PlacementBloc, type ReglageApparence } from "@/lib/reveal/reglage";
 
 /**
  * Les macarons, collés sur le projecteur.
@@ -39,6 +39,7 @@ export function CoucheDeMacarons({
   onSaisir,
   vise,
   apparence = REGLAGE_ACTIF.apparence,
+  placement = REGLAGE_ACTIF.placements.macarons,
 }: {
   macarons: MacaronRendu[];
   /**
@@ -53,6 +54,8 @@ export function CoucheDeMacarons({
   vise?: string;
   /** Les tailles. Le Banc passe son brouillon ; le jeu prend le profil actif. */
   apparence?: ReglageApparence;
+  /** Le décalage et l'échelle de la couche entière, réglés comme ceux des autres blocs. */
+  placement?: PlacementBloc;
 }) {
   if (macarons.length === 0) return null;
   const cadre = dans === "cadre";
@@ -65,6 +68,11 @@ export function CoucheDeMacarons({
       // survol de l'énoncé, des colonnes et du tableau, qui ne désignent alors
       // plus rien. Ce sont les macarons eux-mêmes qui reprennent le pointeur.
       className={`pointer-events-none z-20 ${cadre ? "absolute inset-0 overflow-hidden" : "fixed inset-0 hidden xl:block"}`}
+      // Le placement porte sur la couche et non sur chaque macaron : les
+      // déplacer un à un est le travail de l'onglet, celui-ci les pousse tous
+      // ensemble — de quoi essayer une bande plus haute sans reprendre huit
+      // positions à la main.
+      style={stylePlacement(placement)}
     >
       {macarons.map((m, i) => (
         // Deux enveloppes : l'inclinaison sur l'une, le balancement sur
