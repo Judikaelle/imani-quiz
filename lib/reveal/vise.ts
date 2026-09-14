@@ -19,7 +19,7 @@ export type Vise =
   | null;
 
 /** Les blocs de la scène qu'un réglage peut désigner. */
-export type BlocDeScene = "stickers" | "enonce" | "colonnes" | "tableau" | "frise" | "courbe";
+export type BlocDeScene = "stickers" | "enonce" | "reponse" | "colonnes" | "capsule" | "tableau" | "frise" | "courbe";
 
 /**
  * Le bloc de la scène qu'un réglage touche, s'il en touche un.

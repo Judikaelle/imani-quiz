@@ -67,13 +67,35 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     animations: ["rise"],
     sources: ["components/quiz/duel-reveal.tsx"],
   },
+  reponse: {
+    nom: "la bonne réponse",
+    quoi: "La carte du milieu : ce qu'il fallait répondre, et l'explication sous elle.",
+    // `blocRayon` arrondit les cartes du projecteur, celle-ci comprise.
+    tailles: ["blocRayon"],
+    couleurs: [],
+    stickers: [],
+    // La pulsation est le point d'interrogation qui attend la révélation ;
+    // l'entrée par le bas, l'explication qui arrive sous la réponse.
+    animations: ["pulse", "rise"],
+    sources: ["components/quiz/duel-reveal.tsx"],
+  },
   colonnes: {
     nom: "les colonnes",
-    quoi: "Les deux côtés et la bonne réponse entre eux.",
+    quoi: "Les deux côtés : le nom, la mise, et le temps mis pour répondre.",
     tailles: ["colonnesTexte"],
-    couleurs: ["couleurMien", "couleurSien", "couleurJuste", "couleurRate"],
+    // Les teintes du verdict sont à la capsule, qui est ce qu'elles peignent.
+    couleurs: ["couleurMien", "couleurSien"],
     stickers: [],
     animations: ["pop", "rise"],
+    sources: ["components/quiz/reveal/player-column.tsx"],
+  },
+  capsule: {
+    nom: "la capsule",
+    quoi: "La réponse donnée, dans sa pastille — grise d'abord, peinte au verdict.",
+    tailles: [],
+    couleurs: ["couleurJuste", "couleurRate"],
+    stickers: [],
+    animations: [],
     sources: ["components/quiz/reveal/player-column.tsx"],
   },
   tableau: {

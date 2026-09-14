@@ -3,7 +3,7 @@
 import { avatarEmoji, avatarLabel } from "@/lib/duel/avatars";
 import { CONFIDENCE_BY_VALUE, type Confidence } from "@/lib/quiz/confidence";
 import { tailleDeCapsule } from "@/lib/quiz/typo";
-import { REGLAGE_ACTIF, type ReglageApparence } from "@/lib/reveal/reglage";
+import { REGLAGE_ACTIF, stylePlacement, type PlacementBloc, type ReglageApparence } from "@/lib/reveal/reglage";
 
 /**
  * Les taches de peinture de la capsule, écrites en dur plutôt que tirées.
@@ -48,6 +48,7 @@ export function PlayerColumn({
   avatar,
   tone,
   apparence: apparenceDonnee,
+  placementCapsule,
   side,
   stake,
   choice,
@@ -67,6 +68,8 @@ export function PlayerColumn({
    * que celle du jeu, et il faut pouvoir les faire coexister à l'écran.
    */
   apparence?: ReglageApparence;
+  /** Le décalage propre à la capsule, réglé depuis le banc. Le profil actif sinon. */
+  placementCapsule?: PlacementBloc;
   side: "left" | "right";
   stake: Confidence | null;
   choice: string | null;
@@ -78,6 +81,7 @@ export function PlayerColumn({
   showTime?: boolean;
 }) {
   const apparence = apparenceDonnee ?? REGLAGE_ACTIF.apparence;
+  const placeCapsule = placementCapsule ?? REGLAGE_ACTIF.placements.capsule;
   const verdict = correct === null ? null : correct ? apparence.couleurJuste : apparence.couleurRate;
 
   return (
@@ -129,10 +133,22 @@ export function PlayerColumn({
       <div className="flex min-h-12 items-center">
         {showChoice && (
           <p
+            data-bloc="capsule"
             className={`duel-capsule w-full break-words px-4 py-2 text-center font-black leading-snug ${tailleDeCapsule(
               choice ?? "",
             )}${verdict ? " duel-capsule--verdict" : ""}`}
-            style={verdict ? ({ ["--duel-verdict" as string]: verdict } as React.CSSProperties) : undefined}
+            /*
+              Le placement passe APRÈS l'atterrissage : `duel-capsule-land`
+              anime elle aussi la transformation, et une animation l'emporte
+              sur un style en ligne tant qu'elle court. La capsule décalée
+              atterrit donc à sa place d'origine avant de rejoindre la sienne
+              — c'est visible, et c'est le prix d'un réglage qu'on n'utilisera
+              que pour de petits décalages.
+            */
+            style={{
+              ...stylePlacement(placeCapsule),
+              ...(verdict ? ({ ["--duel-verdict" as string]: verdict } as React.CSSProperties) : {}),
+            }}
           >
             {verdict && (
               <span aria-hidden="true" className="duel-wash">
