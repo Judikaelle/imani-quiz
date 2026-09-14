@@ -57,6 +57,18 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     animations: ["stinger"],
     sources: ["components/quiz/reveal/stinger.tsx"],
   },
+  macarons: {
+    nom: "les macarons",
+    quoi: "Les autocollants des marges : la série, le podium, les coups d'éclat.",
+    // Leur diamètre et leur corps de texte. Le catalogue — qui se colle quand,
+    // de quel côté, avec quel emoji — a son propre onglet : un macaron s'y
+    // règle un par un, ici c'est ce qu'ils ont tous en commun.
+    tailles: ["macaronPx", "macaronTexte"],
+    couleurs: [],
+    stickers: [],
+    animations: ["wobble"],
+    sources: ["components/quiz/reveal/macarons.tsx"],
+  },
   enonce: {
     nom: "l'énoncé",
     quoi: "La question qui s'écrit, et son illustration.",

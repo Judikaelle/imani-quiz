@@ -148,6 +148,21 @@ export function DuelReveal({
   const [tornCard, setTornCard] = useState<string | null>(null);
 
   /**
+   * Une horloge imposée ne décolle rien.
+   *
+   * Décoller est un geste du temps qui passe : la carte s'en va, et la suite
+   * arrive. Au banc d'essai, le temps ne passe pas — on se place dessus. Un
+   * sticker décollé y disparaissait donc pour toujours, même en revenant
+   * avant son apparition, et il fallait recharger la page pour le revoir. Or
+   * c'est un clic qui le décolle, et cliquer un bloc est justement le geste
+   * qui ouvre ses réglages : on perdait ce qu'on venait d'ouvrir.
+   *
+   * Là-bas, c'est donc la frise qui décide, seule. La déchirure elle-même se
+   * regarde dans l'onglet Animations, qui existe pour ça.
+   */
+  const decollable = elapsedMsImpose === undefined;
+
+  /**
    * Ce qu'on vient de demander, avant que le serveur ne le confirme.
    *
    * Le vote met un aller-retour à revenir dans l'état, et pendant ce temps
@@ -321,13 +336,24 @@ export function DuelReveal({
           `app/globals.css` les lisent en `var()`, avec la valeur d'origine en
           repli. Rien à changer dans la feuille de style pour régler une
           animation, et rien ne bouge tant qu'aucun profil n'est posé. */}
+      {/*
+        Le rognage est à l'ÉCRAN, la colonne est dedans.
+        Les deux tenaient sur le même élément : la colonne de lecture — large
+        d'un millier de pixels, centrée — coupait aussi tout ce qui en
+        sortait. Un bloc qu'on déplace depuis le Banc butait donc contre elle,
+        alors que la scène est bien plus large : les macarons vivent dans les
+        marges, et un énoncé poussé de vingt pour cent y a toute la place.
+        Séparés, un bloc peut sortir de la colonne et n'est plus coupé que par
+        le bord de l'écran, qui est la seule limite vraie.
+      */}
+      <div className={`${sansCommandes ? "h-full" : "h-dvh"} w-full overflow-hidden`}>
       <div
         data-reveal={done ? "fini" : "en-cours"}
         // `h-full` au banc, `h-dvh` en partie : là-bas la hauteur vient du
         // cadre de référence (seize par neuf), et prendre celle de la fenêtre
         // ferait croire au projecteur qu'il a la hauteur du navigateur — sa
         // colonne dépassait alors le cadre, qui en rognait le bas.
-        className={`mx-auto flex ${sansCommandes ? "h-full" : "h-dvh"} w-full max-w-5xl flex-col overflow-hidden px-10 py-4`}
+        className={`mx-auto flex h-full w-full max-w-5xl flex-col px-10 py-4`}
         style={variablesDuReveal(reglage)}
       >
       {lastCallOpen && (
@@ -339,6 +365,7 @@ export function DuelReveal({
           joker={false}
           playFx={playFx}
           placement={placements.stickers}
+          decollable={decollable}
           onTear={() => setTornCard(DERNIERE_QUESTION)}
         />
       )}
@@ -352,6 +379,7 @@ export function DuelReveal({
           joker={headlineCard.joker}
           playFx={playFx}
           placement={placements.stickers}
+          decollable={decollable}
           onTear={() => setTornCard(headlineCard.title)}
         />
       )}
@@ -623,6 +651,7 @@ export function DuelReveal({
           </button>
         </div>
       </div>
+      </div>
 
       {/* L'espace et la croix de la manette font avancer le projecteur sans
           viser un bouton : c'est une séquence qu'on regarde, pas un formulaire
@@ -630,7 +659,7 @@ export function DuelReveal({
       {/* Les macarons du profil actif. Leur côté et leur place viennent du
           catalogue : par défaut les marges, à gauche le joueur et à droite
           l'adversaire — le même côté que leurs colonnes. */}
-      <CoucheDeMacarons macarons={macarons} />
+      <CoucheDeMacarons macarons={macarons} placement={placements.macarons} />
 
       {/* Sans raccourci au banc : l'espace y avance déjà le curseur, et les
           deux gestes se disputeraient la même touche. */}

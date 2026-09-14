@@ -25,6 +25,24 @@ const TONS: [string, string][] = [
   ["var(--candy-magic)", "violet"],
 ];
 
+/**
+ * Des emojis à essayer, sans quitter le Banc.
+ *
+ * Le champ reste libre — on colle ce qu'on veut, un emoji n'étant qu'un
+ * caractère — mais en trouver un demandait d'ouvrir le sélecteur du système,
+ * de chercher, de revenir. Or le choix se juge sur la scène, à côté des
+ * autres macarons et à leur taille : c'est en les essayant qu'on tranche, et
+ * il faut donc que les essayer ne coûte rien.
+ *
+ * Choisis pour ce que le jeu récompense : une série, un exploit, une chute,
+ * un coup de chance.
+ */
+const EMOJIS = [
+  "🔥", "⚡", "🎯", "✨", "🏆", "👑", "💎", "🧠",
+  "🚀", "⭐", "🥇", "🍀", "🎲", "💥", "🛡️", "🧊",
+  "💀", "😱", "🤯", "🫠", "🐍", "🎪", "📉", "🪦",
+];
+
 /** Celles de globals.css qui posent quelque chose à l'écran plutôt que de l'agiter en boucle. */
 const ANIMATIONS = ["duel-pop", "duel-boing", "duel-drop", "duel-rise", "duel-slam", "duel-from-left", "duel-from-right", "duel-gain", "duel-curtain"];
 
@@ -161,6 +179,24 @@ export function PanneauMacarons({
           <div className="grid grid-cols-[3rem_1fr] gap-2">
             <input className={`${champ} text-center text-base`} value={m.emoji} maxLength={4} onChange={(e) => poser({ emoji: e.target.value })} aria-label="Emoji" />
             <input className={champ} value={m.texte} placeholder="texte — gabarit : ×{serie}" onChange={(e) => poser({ texte: e.target.value })} aria-label="Texte" />
+          </div>
+          <div className="flex flex-wrap gap-1">
+            {EMOJIS.map((e) => (
+              <button
+                key={e}
+                type="button"
+                onClick={() => poser({ emoji: e })}
+                aria-pressed={m.emoji === e}
+                aria-label={`Essayer ${e}`}
+                className="grid size-7 place-items-center rounded-lg border-2 text-base transition-transform hover:scale-110"
+                style={{
+                  borderColor: m.emoji === e ? "var(--candy-gold)" : "var(--border)",
+                  background: "var(--card)",
+                }}
+              >
+                {e}
+              </button>
+            ))}
           </div>
           {/*
             L'identifiant se tape en brouillon, et ne s'applique qu'une fois
