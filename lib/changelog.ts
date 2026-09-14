@@ -136,6 +136,16 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.30.11",
+    date: "2026-09-14",
+    heure: "21:20",
+    pousseur: "Pierre",
+    title: "Les parcours du Banc retrouvent leur champ",
+    entries: [
+      { kind: "correctif", text: "**Quatre parcours du Banc visaient deux éléments à la fois** depuis que la roue chromatique a son bouton : lui et le champ portent tous deux le nom du réglage, ce qu'un lecteur d'écran demande. Les parcours visent maintenant le rôle, et non le seul nom." },
+    ],
+  },
+  {
     version: "0.30.10",
     date: "2026-09-14",
     heure: "21:05",
