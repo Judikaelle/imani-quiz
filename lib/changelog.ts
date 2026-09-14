@@ -136,6 +136,17 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.30.7",
+    date: "2026-09-14",
+    heure: "20:56",
+    pousseur: "Pierre",
+    title: "Le Banc rejoue un passage en boucle",
+    entries: [
+      { kind: "ajout", text: "**Une boucle sur la frise du Banc.** Juger une animation de trois cents millisecondes en relançant la scène depuis le début, c'est attendre douze secondes pour en regarder une demie — et décider sur un souvenir. Un clic sous la piste boucle le temps qu'on désigne, un glisser trace un passage libre, et le curseur qu'on tourne pendant ce temps-là se juge tout de suite." },
+      { kind: "ajout", text: "**Un interrupteur de boucle** (touche L) : la marque reste posée pendant qu'on revoit la scène entière, au lieu d'être à refaire." },
+    ],
+  },
+  {
     version: "0.30.6",
     date: "2026-09-14",
     heure: "20:53",

@@ -22,6 +22,7 @@ import {
   oublierBrouillon,
   sAbonnerAuBrouillon,
 } from "@/lib/reveal/brouillon";
+import { avancerDansLaBoucle, bornerBoucle, type Boucle } from "@/lib/reveal/boucle";
 import { contextesDuProjecteur } from "@/lib/reveal/contexte";
 import { macaronsRendus, type MacaronRendu } from "@/lib/reveal/macarons";
 import { fabriquerPartie } from "@/lib/reveal/partie-fabriquee";
@@ -101,6 +102,15 @@ export function Banc() {
   const [index, setIndex] = useState(CAS["pari-perdu"].rang);
   const [t, setT] = useState(0);
   const [lecture, setLecture] = useState(false);
+  /**
+   * Le passage qu'on rejoue sans fin, et l'interrupteur qui le prend en compte.
+   *
+   * Deux états et non un : on marque un passage, on le regarde tourner, puis
+   * on veut revoir la scène entière sans perdre la marque — l'interrupteur
+   * suffit alors, et le passage attend.
+   */
+  const [boucle, setBoucle] = useState<Boucle | null>(null);
+  const [enBoucle, setEnBoucle] = useState(false);
   const [onglet, setOnglet] = useState<Onglet>("temps");
   const [selMac, setSelMac] = useState(0);
   const [forcer, setForcer] = useState(false);
@@ -166,27 +176,36 @@ export function Banc() {
     forcer && macaronChoisi ? (id) => id === macaronChoisi : undefined,
   );
 
+  /**
+   * Le passage effectivement rejoué : celui qu'on a marqué, ou la scène
+   * entière quand l'interrupteur est mis sans qu'aucun passage ne le soit.
+   *
+   * Borné à chaque rendu : le scénario change sous la boucle dès qu'on
+   * raccourcit un temps ou qu'on passe à la question suivante.
+   */
+  const bouclee = useMemo(
+    () => (enBoucle ? bornerBoucle(boucle ?? { debut: 0, fin: q.script.totalMs }, q.script.totalMs) : null),
+    [enBoucle, boucle, q.script.totalMs],
+  );
+
   // La lecture, au rythme réel — c'est celui qu'on juge.
   useEffect(() => {
     if (!lecture) return;
     let brut = 0;
-    const boucle = (ts: number) => {
+    const tourner = (ts: number) => {
       if (brut === 0) brut = ts;
       const ecoule = ts - brut;
       brut = ts;
       setT((v) => {
-        const suivant = v + ecoule;
-        if (suivant >= q.script.totalMs) {
-          setLecture(false);
-          return q.script.totalMs;
-        }
-        return suivant;
+        const pas = avancerDansLaBoucle(v, ecoule, q.script.totalMs, bouclee);
+        if (!pas.continue) setLecture(false);
+        return pas.t;
       });
-      image = requestAnimationFrame(boucle);
+      image = requestAnimationFrame(tourner);
     };
-    let image = requestAnimationFrame(boucle);
+    let image = requestAnimationFrame(tourner);
     return () => cancelAnimationFrame(image);
-  }, [lecture, q.script.totalMs]);
+  }, [lecture, q.script.totalMs, bouclee]);
 
   const tempsSuivant = useCallback(() => {
     const suivant = q.bornes.find((b) => b > tBorne + 1);
@@ -200,6 +219,7 @@ export function Banc() {
       if (cible && ["INPUT", "SELECT", "TEXTAREA", "BUTTON"].includes(cible.tagName)) return;
       if (e.key === "r" || e.key === "R") { setT(0); setLecture(false); }
       if (e.key === "p" || e.key === "P") setLecture(false);
+      if (e.key === "l" || e.key === "L") setEnBoucle((v) => !v);
       if (e.key === " ") { e.preventDefault(); tempsSuivant(); }
     };
     window.addEventListener("keydown", auClavier);
@@ -325,6 +345,8 @@ export function Banc() {
           macarons={macarons}
           t={tBorne}
           onT={(ms) => { setT(ms); setLecture(false); }}
+          boucle={boucle}
+          onBoucle={(b) => { setBoucle(b); if (b) setEnBoucle(true); }}
           reglage={reglage}
           onVise={setVise}
           blocChoisi={blocChoisi}
@@ -351,10 +373,36 @@ export function Banc() {
           <button type="button" className={bouton} onClick={tempsSuivant} title="Temps suivant (Espace)">
             ⏭
           </button>
+          {/*
+            L'interrupteur de boucle, et non un bouton qui poserait la boucle :
+            le passage se marque sur la bande, sous la piste. Ici on décide
+            seulement si la lecture le respecte — de quoi comparer le passage
+            seul et la scène entière sans perdre la marque.
+          */}
+          <button
+            type="button"
+            className="candy-btn px-3 py-1.5 text-[0.7rem]"
+            aria-pressed={enBoucle}
+            style={
+              enBoucle
+                ? { background: "var(--candy-magic)", borderColor: "#6f3fd0", color: "#150a2c" }
+                : { background: "var(--card)", borderColor: "var(--border)" }
+            }
+            onClick={() => setEnBoucle((v) => !v)}
+            title={boucle ? "Rejouer le passage marqué, sans fin (L)" : "Rejouer la scène sans fin (L)"}
+          >
+            🔁 {boucle ? "boucle" : "tout"}
+          </button>
+          {boucle && (
+            <button type="button" className={bouton} onClick={() => setBoucle(null)} title="Oublier le passage marqué">
+              ✕ marque
+            </button>
+          )}
           <span className="ml-auto text-[0.65rem] text-muted-foreground">
             <kbd className="rounded border border-border bg-card px-1 font-mono">R</kbd> relance ·{" "}
             <kbd className="rounded border border-border bg-card px-1 font-mono">Espace</kbd> temps suivant ·{" "}
-            <kbd className="rounded border border-border bg-card px-1 font-mono">P</kbd> pause
+            <kbd className="rounded border border-border bg-card px-1 font-mono">P</kbd> pause ·{" "}
+            <kbd className="rounded border border-border bg-card px-1 font-mono">L</kbd> boucle
           </span>
         </div>
 
