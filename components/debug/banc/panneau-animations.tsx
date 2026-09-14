@@ -1,7 +1,7 @@
 "use client";
 
 import { ChampCss, CurseurValeur, Groupe } from "@/components/debug/banc/controles";
-import { type NomDAnimation, NOMS_DANIMATION, type ReglageReveal } from "@/lib/reveal/reglage";
+import { type NomDAnimation, NOMS_DANIMATION, REGLAGE_DEFAUT, type ReglageReveal } from "@/lib/reveal/reglage";
 
 /**
  * Ce que durent les animations du projecteur, et comment elles courent.
@@ -52,6 +52,7 @@ export function PanneauAnimations({
             cle={nom}
             quoi="À zéro, l'animation ne joue plus — de quoi voir ce qu'elle apportait."
             valeur={reglage.animations[nom].dureeMs}
+            defaut={REGLAGE_DEFAUT.animations[nom].dureeMs}
             min={0}
             max={4000}
             pas={20}

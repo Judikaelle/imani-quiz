@@ -136,6 +136,18 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.30.3",
+    date: "2026-09-14",
+    heure: "20:37",
+    pousseur: "Pierre",
+    title: "Le Banc se règle au doigt et au clavier",
+    entries: [
+      { kind: "ajout", text: "**Un double-clic sur un curseur le remet à son défaut.** Un curseur se pousse et ne se repousse jamais tout à fait là où il était : on tâtonne, on s'éloigne, et il n'y avait plus de chemin de retour. La teinte du rail dit maintenant s'il est au défaut ou non." },
+      { kind: "ajout", text: "**Un double-clic sur la valeur l'ouvre à la frappe.** Viser 2400 ms au pixel près sur une piste de quatre secondes demandait une adresse que personne n'a — et c'est le seul moyen de retomber exactement sur la valeur de la veille. Entrée valide, Échap annule." },
+      { kind: "changement", text: "**Le journal consigne désormais l'outillage aussi**, et non plus seulement ce qui se voit en jouant : à deux fuseaux d'écart, c'est ici qu'on lit ce que l'autre a fait. Le tri se fera avant la sortie du jeu." },
+    ],
+  },
+  {
     version: "0.30.2",
     date: "2026-09-14",
     heure: "19:25",

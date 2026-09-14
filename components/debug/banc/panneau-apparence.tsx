@@ -1,7 +1,7 @@
 "use client";
 
 import { ChampCss, CurseurValeur, Groupe } from "@/components/debug/banc/controles";
-import type { ReglageApparence, ReglageReveal } from "@/lib/reveal/reglage";
+import { REGLAGE_DEFAUT, type ReglageApparence, type ReglageReveal } from "@/lib/reveal/reglage";
 
 /**
  * Les couleurs et les tailles du projecteur.
@@ -55,6 +55,7 @@ export function PanneauApparence({
             libelle={libelle}
             quoi={quoi}
             valeur={reglage.apparence[cle]}
+            defaut={REGLAGE_DEFAUT.apparence[cle]}
             min={min}
             max={max}
             pas={pas}
