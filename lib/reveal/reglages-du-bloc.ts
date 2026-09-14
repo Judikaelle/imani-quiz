@@ -1,0 +1,90 @@
+import type { CleDeTemps } from "@/lib/duel/reveal-script";
+import type { NomDAnimation, ReglageApparence, ReglageCartons } from "@/lib/reveal/reglage";
+import { type BlocDeScene, blocVise } from "@/lib/reveal/vise";
+
+/**
+ * Tout ce qui touche un bloc de la scène, rassemblé.
+ *
+ * Le Banc range ses réglages par FAMILLE — les temps ensemble, les tailles
+ * ensemble, les couleurs ensemble — ce qui est la bonne façon de les écrire et
+ * la mauvaise façon de les trouver. Quand l'énoncé traîne, on ne se demande
+ * pas « est-ce un temps ou une taille ? » : on regarde l'énoncé, et on veut
+ * tout ce qui le concerne sous la main.
+ *
+ * D'où cette correspondance, qui est l'aboutissement de {@link blocVise} : on
+ * pouvait déjà désigner un réglage depuis un bloc, un seul à la fois. Ici on
+ * les veut tous.
+ *
+ * Déclaratif et pur, à part du rendu : c'est une correspondance qu'on veut
+ * pouvoir vérifier, et qu'un test tient à jour quand un réglage s'ajoute.
+ */
+export interface ChampsDuBloc {
+  /** Comme on le nomme à l'écran. */
+  nom: string;
+  /** Ce que le bloc est, en une phrase — le panneau l'affiche en tête. */
+  quoi: string;
+  /** Les échelles et diamètres qui le dimensionnent. */
+  tailles: readonly (keyof ReglageApparence)[];
+  /** Les teintes qu'il emploie. */
+  couleurs: readonly (keyof ReglageApparence)[];
+  /** Les temps de carton et de frappe qui le concernent. */
+  cartons: readonly (keyof ReglageCartons)[];
+  /** Les animations par lesquelles il entre ou respire. */
+  animations: readonly NomDAnimation[];
+}
+
+/**
+ * Le placement n'est pas listé : les quatre blocs en ont un, toujours, et le
+ * panneau le pose d'office. L'énumérer serait le répéter quatre fois pour rien.
+ */
+export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
+  carton: {
+    nom: "le carton",
+    quoi: "« Dernière question ! » et les annonces qui ouvrent une carte.",
+    tailles: [],
+    couleurs: [],
+    cartons: ["fenetreMs"],
+    animations: ["stinger", "drop"],
+  },
+  enonce: {
+    nom: "l'énoncé",
+    quoi: "La question qui s'écrit, et son illustration.",
+    // `blocRayon` arrondit la carte de l'énoncé — c'est là qu'il se voit.
+    tailles: ["enonceTexte", "blocRayon"],
+    couleurs: [],
+    cartons: ["frappeDebutMs", "frappeFenetreMs"],
+    animations: ["rise"],
+  },
+  colonnes: {
+    nom: "les colonnes",
+    quoi: "Les deux côtés et la bonne réponse entre eux.",
+    tailles: ["colonnesTexte"],
+    couleurs: ["couleurMien", "couleurSien", "couleurJuste", "couleurRate"],
+    cartons: [],
+    animations: ["slam", "pop", "pulse"],
+  },
+  tableau: {
+    nom: "le tableau",
+    quoi: "Les deux scores, en tête de scène.",
+    tailles: ["scoreTexte"],
+    couleurs: [],
+    cartons: [],
+    animations: ["gain", "foulee"],
+  },
+};
+
+/**
+ * Les temps que CE scénario emploie et qui touchent ce bloc.
+ *
+ * Tirés du scénario affiché plutôt que d'une liste écrite à la main : « le
+ * pari perdu » a son propre décompte, et montrer le décompte ordinaire pendant
+ * qu'on le regarde ferait tourner un curseur sans que rien ne bouge — ce qui
+ * est la pire chose qu'un banc puisse faire.
+ */
+export function tempsDuBloc(bloc: BlocDeScene, clesDuScenario: readonly CleDeTemps[]): CleDeTemps[] {
+  const vus = new Set<CleDeTemps>();
+  for (const cle of clesDuScenario) {
+    if (blocVise({ quoi: "temps", cle }) === bloc) vus.add(cle);
+  }
+  return [...vus];
+}

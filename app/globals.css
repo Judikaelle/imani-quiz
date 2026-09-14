@@ -1363,6 +1363,17 @@ button:not(:disabled),
   }
 }
 
+/* Le bloc qu'on a CLIQUÉ, et dont le panneau montre tous les réglages.
+   Doré et continu, là où la visée au survol est magenta et respire : l'un dit
+   « voilà ce que ce curseur touche » et passe avec le curseur, l'autre dit
+   « c'est ça que tu règles » et reste. Les confondre ferait douter de ce qu'on
+   a sous la main. */
+.banc-choisi {
+  outline: 3px dashed var(--candy-gold);
+  outline-offset: 5px;
+  border-radius: 14px;
+}
+
 /* Le segment de piste que le curseur survolé allonge ou raccourcit. */
 .banc-vise-temps {
   outline: 3px solid var(--candy-magic);
