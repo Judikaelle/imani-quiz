@@ -145,7 +145,7 @@ export interface PlacementBloc {
 }
 
 /** Les blocs qui se placent — les mêmes que ceux que la scène sait désigner. */
-export type BlocReglable = "stickers" | "macarons" | "enonce" | "reponse" | "colonnes" | "capsule" | "tableau" | "frise" | "courbe";
+export type BlocReglable = "stickers" | "macarons" | "enonce" | "reponse" | "colonnes" | "capsule" | "tableau" | "decompte" | "frise" | "courbe";
 
 export type ReglagePlacements = Record<BlocReglable, PlacementBloc>;
 
@@ -200,6 +200,7 @@ export const BLOCS_REGLABLES: readonly BlocReglable[] = [
   "colonnes",
   "capsule",
   "tableau",
+  "decompte",
   "frise",
   "courbe",
 ];
@@ -347,6 +348,7 @@ export const REGLAGE_DEFAUT: ReglageReveal = {
     colonnes: { dx: 0, dy: 0, echelle: 1 },
     capsule: { dx: 0, dy: 0, echelle: 1 },
     tableau: { dx: 0, dy: 0, echelle: 1 },
+    decompte: { dx: 0, dy: 0, echelle: 1 },
     frise: { dx: 0, dy: 0, echelle: 1 },
     courbe: { dx: 0, dy: 0, echelle: 1 },
   },

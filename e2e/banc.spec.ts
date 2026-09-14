@@ -152,6 +152,9 @@ test("cliquer un bloc rassemble tous ses réglages", async ({ page }) => {
 for (const [cas, bloc, titre] of [
   ["Le duel serré", "frise", "la course des temps"],
   ["La dernière", "courbe", "la courbe"],
+  // Le décompte peignait lui aussi ses deux teintes en dur : on réglait « ta
+  // couleur », toute la scène suivait, et l'addition restait bleue.
+  ["Le déroulé ordinaire", "decompte", "le décompte"],
 ] as const) {
   test(`${titre} se clique et s'ouvre`, async ({ page }) => {
     await ouvrirLeBanc(page);

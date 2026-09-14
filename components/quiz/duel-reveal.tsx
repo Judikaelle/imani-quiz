@@ -594,6 +594,8 @@ export function DuelReveal({
             avatarMien={isHost ? state.hostAvatar : state.guestAvatar}
             avatarSien={isHost ? state.guestAvatar : state.hostAvatar}
             facteur={facteur}
+            apparence={apparence}
+            placement={placements.decompte}
           />
         )}
 

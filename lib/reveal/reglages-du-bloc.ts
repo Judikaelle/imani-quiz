@@ -119,6 +119,17 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     animations: ["gain"],
     sources: ["components/quiz/reveal/score-board.tsx"],
   },
+  decompte: {
+    nom: "le décompte",
+    quoi: "L'addition des deux côtés, terme à terme, sous les colonnes.",
+    tailles: [],
+    // Les deux teintes de joueur : ce sont elles qui peignent les pastilles et
+    // les termes qui s'ajoutent.
+    couleurs: ["couleurMien", "couleurSien"],
+    stickers: [],
+    animations: ["drop"],
+    sources: ["components/quiz/reveal/decompte.tsx"],
+  },
   frise: {
     nom: "la course des temps",
     quoi: "Les deux coureurs, glissés avant le décompte quand les deux ont juste.",
