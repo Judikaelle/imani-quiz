@@ -8,7 +8,9 @@ import { PanneauDuBloc } from "@/components/debug/banc/panneau-du-bloc";
 import { PanneauMacarons } from "@/components/debug/banc/panneau-macarons";
 import { PanneauPlacement } from "@/components/debug/banc/panneau-placement";
 import { PanneauProfils } from "@/components/debug/banc/panneau-profils";
+import { Modale } from "@/components/debug/banc/modale";
 import { PanneauTemps } from "@/components/debug/banc/panneau-temps";
+import { TableauDeLaPartie } from "@/components/debug/partie-editable";
 import { ChoixDuRythme } from "@/components/quiz/choix-du-rythme";
 import type { ReglageQuestion } from "@/lib/debug/reveal";
 import { activeGroup, shownAt, stepAt } from "@/lib/duel/reveal-script";
@@ -82,6 +84,17 @@ export function Banc() {
   const sale = JSON.stringify(reglage) !== repere;
 
   const [cas, setCas] = useState<NomDeCas>("pari-perdu");
+  /**
+   * Une partie posée à la main, qui remplace le cas écrit d'avance.
+   *
+   * Les cas couvrent les situations remarquables, et c'est exactement leur
+   * limite : le réglage qui coince est souvent celui d'une situation qu'aucun
+   * cas ne décrit — deux justes dont l'un a mis dix secondes, une certitude
+   * ratée en dernière question. On la pose alors soi-même, dans le tableau du
+   * projecteur, sans quitter la scène des yeux.
+   */
+  const [surMesure, setSurMesure] = useState<ReglageQuestion[] | null>(null);
+  const [fenetreDeLaPartie, setFenetreDeLaPartie] = useState(false);
   // On ouvre sur la question que le cas veut faire regarder, pas sur la
   // première : les cas commencent par un échauffement, et la dernière est
   // souvent une question de remplissage.
@@ -111,7 +124,7 @@ export function Banc() {
     ecrireBrouillon(suite);
   }, []);
 
-  const partie: ReglageQuestion[] = useMemo(() => CAS[cas].partie(), [cas]);
+  const partie: ReglageQuestion[] = useMemo(() => surMesure ?? CAS[cas].partie(), [surMesure, cas]);
   const questions = useMemo(() => fabriquerPartie(partie, reglage.temps, CHRONO_MS), [partie, reglage.temps]);
   const q = questions[Math.min(index, questions.length - 1)];
 
@@ -255,8 +268,9 @@ export function Banc() {
             cas joué
             <select
               value={cas}
-              onChange={(e) => { const n = e.target.value as NomDeCas; setCas(n); setIndex(CAS[n].rang); setT(0); setLecture(false); }}
-              className="rounded-lg border-[3px] border-border bg-card px-2 py-1 text-xs font-bold text-foreground"
+              onChange={(e) => { const n = e.target.value as NomDeCas; setSurMesure(null); setCas(n); setIndex(CAS[n].rang); setT(0); setLecture(false); }}
+              className="rounded-lg border-[3px] border-border bg-card px-2 py-1 text-xs font-bold text-foreground disabled:opacity-40"
+              disabled={surMesure !== null}
             >
               {Object.entries(CAS).map(([k, v]) => (
                 <option key={k} value={k}>
@@ -265,6 +279,18 @@ export function Banc() {
               ))}
             </select>
           </label>
+          <button type="button" className={bouton} onClick={() => setFenetreDeLaPartie(true)}>
+            {surMesure ? "partie sur mesure ✎" : "partie sur mesure…"}
+          </button>
+          {surMesure && (
+            <button
+              type="button"
+              className={bouton}
+              onClick={() => { setSurMesure(null); setIndex(CAS[cas].rang); setT(0); setLecture(false); }}
+            >
+              revenir aux cas
+            </button>
+          )}
           <div className="flex items-center gap-1">
             <button type="button" className={bouton} onClick={() => { setIndex((i) => Math.max(0, i - 1)); setT(0); }} disabled={index === 0}>
               ‹
@@ -282,6 +308,17 @@ export function Banc() {
             </button>
           </div>
         </div>
+
+        <Modale titre="La partie que la scène rejoue" ouverte={fenetreDeLaPartie} onFermer={() => setFenetreDeLaPartie(false)}>
+          <p className="mb-4 text-xs text-muted-foreground">
+            Ce que chaque personne a répondu, à quelle seconde et avec quelle confiance. La scène le rejoue
+            aussitôt — les questions restent celles de la démonstration, seul le déroulé change.
+          </p>
+          <TableauDeLaPartie
+            partie={surMesure ?? partie}
+            onChange={(suite) => { setSurMesure(suite); setIndex((i) => Math.min(i, suite.length - 1)); setT(0); setLecture(false); }}
+          />
+        </Modale>
 
         <Apercu
           q={q}

@@ -34,12 +34,28 @@ export function Crans<T extends string | number>({
   value,
   options,
   label,
+  nomDuCran,
   etiquette,
+  desactive = false,
   onChange,
 }: {
   value: T;
   options: readonly T[];
   label?: (value: T) => string;
+  /**
+   * Ce que ce cran est, quand ce qu'il affiche ne suffit pas à le dire.
+   *
+   * Un cran peut ne porter qu'un emoji — c'est le cas des niveaux de
+   * confiance, dont les libellés tiendraient sur trois lignes. Un lecteur
+   * d'écran annoncerait alors « 🎯 » et rien d'autre.
+   */
+  nomDuCran?: (value: T) => string;
+  /**
+   * Un réglage qui n'a pas lieu d'être ici — la confiance d'un joueur qui n'a
+   * pas répondu. Il reste lisible et garde sa place, mais sort de la
+   * navigation : un groupe qu'on peut atteindre et pas changer est un piège.
+   */
+  desactive?: boolean;
   /** Le nom du groupe : il vit à côté, pas dedans, donc il faut le lui dire. */
   etiquette: string;
   onChange: (value: T) => void;
@@ -55,18 +71,22 @@ export function Crans<T extends string | number>({
     [index, options, onChange],
   );
 
-  useEffect(() => registerAdjustable(id, move), [id, move]);
+  // Désactivé, il ne s'inscrit pas : la manette sauterait sur un réglage
+  // qui ne répond pas.
+  useEffect(() => (desactive ? undefined : registerAdjustable(id, move)), [id, move, desactive]);
 
   const cranId = (i: number) => `${id}-${i}`;
 
   return (
     <div
-      tabIndex={0}
-      data-adjust-id={id}
+      tabIndex={desactive ? -1 : 0}
+      data-adjust-id={desactive ? undefined : id}
       role="radiogroup"
       aria-label={etiquette}
+      aria-disabled={desactive || undefined}
       aria-activedescendant={index >= 0 ? cranId(index) : undefined}
       onKeyDown={(e) => {
+        if (desactive) return;
         const pas = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -1 : 0;
         if (pas !== 0) {
           e.preventDefault();
@@ -83,7 +103,7 @@ export function Crans<T extends string | number>({
       // proposent six durées de manche là où le duel en propose quatre, et
       // six crans débordaient sur le réglage d'à côté. Ils se replient
       // maintenant sur une seconde ligne, dans leur propre cadre.
-      className="flex flex-wrap items-center gap-1 rounded-2xl border-[3px] border-foreground/15 bg-card p-1"
+      className={`flex flex-wrap items-center gap-1 rounded-2xl border-[3px] border-foreground/15 bg-card p-1${desactive ? " opacity-40" : ""}`}
     >
       {options.map((option, i) => {
         const choisi = option === value;
@@ -95,6 +115,9 @@ export function Crans<T extends string | number>({
             tabIndex={-1}
             role="radio"
             aria-checked={choisi}
+            aria-label={nomDuCran?.(option)}
+            title={nomDuCran?.(option)}
+            disabled={desactive}
             onClick={() => onChange(option)}
             // `min-w` plutôt que la seule largeur du contenu : sans plancher,
             // « 5 » donnait une pastille ronde à côté d'un « 30 s » allongé,

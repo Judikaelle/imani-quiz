@@ -80,3 +80,22 @@ export function assainirReglages(reglages: ReglageQuestion[], limitMs: number): 
     .slice(0, DEBUG_REVEAL_MAX)
     .map((r) => ({ moi: joueur(r.moi), lui: joueur(r.lui) }));
 }
+
+/** Les formats que le formulaire propose. Sept questions suffisent à voir un reveal complet. */
+export const COMBIEN_DE_QUESTIONS = [1, 3, 5, 7];
+
+/**
+ * Les crans à montrer, la longueur du moment comprise.
+ *
+ * Les cas écrits d'avance du Banc font quatre questions, qui ne figurent pas
+ * dans les formats proposés : sans ce rattrapage, le réglage n'aurait aucun
+ * cran allumé et donnerait à croire qu'il ne sait pas ce qu'il affiche.
+ */
+export function formatsProposes(combien: number): number[] {
+  return [...new Set([...COMBIEN_DE_QUESTIONS, combien])].sort((a, b) => a - b);
+}
+
+/** Allonge ou raccourcit la partie sans perdre les réglages déjà posés. */
+export function ajuster(partie: ReglageQuestion[], combien: number, limitMs: number): ReglageQuestion[] {
+  return Array.from({ length: combien }, (_, i) => partie[i] ?? reglageParDefaut(limitMs));
+}
