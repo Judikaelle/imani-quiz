@@ -19,7 +19,7 @@ export type Vise =
   | null;
 
 /** Les blocs de la scène qu'un réglage peut désigner. */
-export type BlocDeScene = "stickers" | "macarons" | "enonce" | "reponse" | "colonnes" | "capsule" | "tableau" | "frise" | "courbe";
+export type BlocDeScene = "stickers" | "macarons" | "enonce" | "reponse" | "colonnes" | "capsule" | "tableau" | "decompte" | "frise" | "courbe";
 
 /**
  * Le bloc de la scène qu'un réglage touche, s'il en touche un.
@@ -44,10 +44,14 @@ export function blocVise(vise: Vise): BlocDeScene | null {
       return "enonce";
     case "dernierAppel":
       return "stickers";
+    // Le décompte, et non le tableau : ces temps font courir l'addition, et
+    // c'est le panneau qui la porte. Le tableau bouge à son rythme, mais il
+    // suit — désigner ce qui suit plutôt que ce qui mène envoyait chercher le
+    // réglage du mauvais côté.
     case "points":
     case "pariPerdu.points":
     case "extremes.points":
-      return "tableau";
+      return "decompte";
     case "revelation":
     case "pariPerdu.miseDuHardi":
     case "pariPerdu.reponseDuHardi":

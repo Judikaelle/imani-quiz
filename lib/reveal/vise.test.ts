@@ -25,13 +25,17 @@ describe("blocVise — ce qu'un réglage désigne sur la scène", () => {
     assert.equal(blocVise({ quoi: "temps", cle: "dernierAppel" }), "stickers");
   });
 
-  it("le tableau pour les décomptes, quel que soit le scénario", () => {
+  it("le décompte pour les décomptes, quel que soit le scénario", () => {
     // Trois scénarios ont leur propre temps de décompte : les trois doivent
     // désigner le même bloc, sinon régler « le pari perdu » ne montrerait
     // rien alors que le déroulé ordinaire, si.
-    assert.equal(blocVise({ quoi: "temps", cle: "points" }), "tableau");
-    assert.equal(blocVise({ quoi: "temps", cle: "pariPerdu.points" }), "tableau");
-    assert.equal(blocVise({ quoi: "temps", cle: "extremes.points" }), "tableau");
+    //
+    // Le panneau du décompte et non le tableau : ces temps font courir
+    // l'addition, et le tableau la suit. Désigner ce qui suit plutôt que ce
+    // qui mène envoyait chercher le réglage du mauvais côté.
+    assert.equal(blocVise({ quoi: "temps", cle: "points" }), "decompte");
+    assert.equal(blocVise({ quoi: "temps", cle: "pariPerdu.points" }), "decompte");
+    assert.equal(blocVise({ quoi: "temps", cle: "extremes.points" }), "decompte");
   });
 
   it("les colonnes pour tout ce qui dévoile un joueur", () => {
@@ -88,9 +92,9 @@ describe("reglagePourBloc — de l'élément vers son réglage", () => {
     // générique enverrait vers un curseur qui ne change rien à ce qu'on
     // regarde.
     const pariPerdu: CleDeTemps[] = ["question", "pariPerdu.miseDuHardi", "pariPerdu.verdict", "pariPerdu.points"];
-    assert.deepEqual(reglagePourBloc("tableau", pariPerdu), { quoi: "temps", cle: "pariPerdu.points" });
+    assert.deepEqual(reglagePourBloc("decompte", pariPerdu), { quoi: "temps", cle: "pariPerdu.points" });
     const ordinaire: CleDeTemps[] = ["question", "revelation", "points"];
-    assert.deepEqual(reglagePourBloc("tableau", ordinaire), { quoi: "temps", cle: "points" });
+    assert.deepEqual(reglagePourBloc("decompte", ordinaire), { quoi: "temps", cle: "points" });
   });
 
   it("rend l'énoncé pour l'énoncé, les colonnes pour les colonnes", () => {
@@ -108,14 +112,14 @@ describe("reglagePourBloc — de l'élément vers son réglage", () => {
   });
 
   it("rend null quand aucun réglage du scénario ne touche ce bloc", () => {
-    assert.equal(reglagePourBloc("tableau", ["question"]), null);
+    assert.equal(reglagePourBloc("decompte", ["question"]), null);
   });
 
   it("boucle avec blocVise : ce qu'il désigne le redésigne", () => {
     // Les deux sens doivent se répondre, sinon survoler un curseur allumerait
     // un bloc qui, survolé, renverrait vers un autre curseur.
     const cles: CleDeTemps[] = ["question", "revelation", "points", "frise"];
-    for (const bloc of ["enonce", "colonnes", "tableau"] as const) {
+    for (const bloc of ["enonce", "colonnes", "decompte"] as const) {
       const v = reglagePourBloc(bloc, cles);
       assert.equal(blocVise(v), bloc, `${bloc} ne boucle pas`);
     }

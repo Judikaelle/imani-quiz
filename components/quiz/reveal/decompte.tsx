@@ -3,6 +3,7 @@
 import { PointsBreakdown } from "@/components/quiz/reveal/points-breakdown";
 import { avatarEmoji } from "@/lib/duel/avatars";
 import type { DuelPointsBreakdown } from "@/lib/duel/scoring";
+import { REGLAGE_ACTIF, stylePlacement, type PlacementBloc, type ReglageApparence } from "@/lib/reveal/reglage";
 
 /**
  * Le décompte des deux joueurs, dans son propre panneau.
@@ -31,6 +32,8 @@ export function Decompte({
   avatarMien,
   avatarSien,
   facteur = 1,
+  apparence = REGLAGE_ACTIF.apparence,
+  placement = REGLAGE_ACTIF.placements.decompte,
 }: {
   mien: DuelPointsBreakdown | null;
   sien: DuelPointsBreakdown | null;
@@ -40,14 +43,24 @@ export function Decompte({
   avatarSien: string | null;
   /** Le rythme du projecteur : l'addition s'écrit à la même vitesse que le reste. */
   facteur?: number;
+  /**
+   * Les teintes des deux joueurs.
+   *
+   * Elles étaient écrites en dur ici : on réglait « ta couleur » au banc, la
+   * scène entière suivait, et le décompte restait bleu. Un panneau ne promet
+   * une couleur que si le bloc la lit.
+   */
+  apparence?: ReglageApparence;
+  /** Son décalage propre, comme pour les autres blocs. */
+  placement?: PlacementBloc;
 }) {
   const lignes = [
-    { who: me, avatar: avatarMien, detail: mien, tone: "var(--candy-p1)", retard: 0 },
-    { who: them, avatar: avatarSien, detail: sien, tone: "var(--candy-p2)", retard: DECALAGE_MS * facteur },
+    { who: me, avatar: avatarMien, detail: mien, tone: apparence.couleurMien, retard: 0 },
+    { who: them, avatar: avatarSien, detail: sien, tone: apparence.couleurSien, retard: DECALAGE_MS * facteur },
   ];
 
   return (
-    <div className="duel-drop candy-card px-5 py-2">
+    <div data-bloc="decompte" className="duel-drop candy-card px-5 py-2" style={stylePlacement(placement)}>
       <p className="mb-1 text-center text-[0.7rem] font-black uppercase tracking-[0.2em] text-muted-foreground">
         Le décompte
       </p>

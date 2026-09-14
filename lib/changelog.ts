@@ -136,6 +136,18 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.31.3",
+    date: "2026-09-14",
+    heure: "23:29",
+    pousseur: "Pierre",
+    title: "Le décompte et les stickers se règlent aussi",
+    entries: [
+      { kind: "ajout", text: "**Le décompte est un bloc comme les autres** : il se clique sur la scène, porte son placement, et les temps qui font courir l'addition le désignent enfin — ils montraient le tableau, qui ne fait que suivre." },
+      { kind: "correctif", text: "**Le décompte prend les couleurs du profil.** Ses deux teintes étaient écrites en dur : on réglait « ta couleur », toute la scène suivait, et l'addition restait bleue." },
+      { kind: "ajout", text: "**Les stickers ont leur onglet**, comme les macarons. On ne pouvait les régler qu'en cliquant l'un d'eux sur la scène — encore fallait-il qu'il y en ait un à l'écran, or « Dernière question ! » ne paraît que sur la dernière question et pendant deux secondes." },
+    ],
+  },
+  {
     version: "0.31.2",
     date: "2026-09-14",
     heure: "23:20",
