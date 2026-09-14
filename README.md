@@ -174,9 +174,10 @@ livraisons : le travail qui déploie n'a pas démarré, et la production est
 restée une version en arrière sans que rien ne le dise. Ce qu'elle vérifiait
 se vérifie maintenant en local, gratuitement et plus tôt.
 
-**Déployer est un second geste** : `npm run deployer`, quand on l'a décidé.
-Pousser met à l'abri, déployer sert aux joueurs — et seul le propriétaire du
-compte Vercel peut le faire, pour la raison dite plus bas.
+**Déployer suit la poussée** : `npm run deployer`, dès que le hook a laissé
+passer. Le geste reste séparé — une poussée refusée ne déploie rien, et il
+arrive qu'on pousse sans vouloir servir — mais il n'attend plus. Seul le
+propriétaire du compte Vercel peut le lancer, pour la raison dite plus bas.
 
 Les conventions du projet — un test avec chaque correctif, le journal des
 nouveautés, les migrations manuelles — sont dans [`AGENTS.md`](AGENTS.md), que
