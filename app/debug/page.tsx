@@ -105,7 +105,17 @@ export default async function DebugPage({
             colonnes de vide de part et d'autre lui coûtent la moitié de la
             scène qu'on est venu regarder. Les autres onglets se lisent comme
             du texte et gardent leur colonne mesurée. */}
-        <div className={`relative z-10 mx-auto w-full py-8 ${onglet === "banc" ? "max-w-none px-6" : "max-w-6xl px-10 py-10"}`}>
+        {/* Le Banc tient dans la fenêtre, et ne la fait pas défiler : on y
+            règle en REGARDANT, et une scène qui s'échappe par le haut dès
+            qu'on descend chercher un curseur annule tout l'intérêt. C'est
+            donc le panneau de droite qui défile, seul, quand ses réglages
+            débordent. Les autres onglets se lisent comme du texte et gardent
+            le défilement ordinaire de la page. */}
+        <div
+          className={`relative z-10 mx-auto w-full py-8 ${
+            onglet === "banc" ? "flex h-dvh max-w-none flex-col overflow-hidden px-6 pb-4" : "max-w-6xl px-10 py-10"
+          }`}
+        >
           <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-2">
             <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-magic)" }}>
               Debug
