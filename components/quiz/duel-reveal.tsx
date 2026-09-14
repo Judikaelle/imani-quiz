@@ -581,6 +581,7 @@ export function DuelReveal({
             vainqueur={myBreakdown?.speedBonus ? me : theirBreakdown?.speedBonus ? them : null}
             graine={row.question.id}
             facteur={facteur}
+            apparence={apparence}
           />
           </div>
         )}
@@ -596,6 +597,7 @@ export function DuelReveal({
             them={them}
             upTo={index + 1}
             className="duel-drop candy-panel min-h-0 flex-1 px-4 py-3"
+            apparence={apparence}
           />
           </div>
         )}
