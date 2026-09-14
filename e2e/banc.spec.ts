@@ -229,6 +229,38 @@ test("un double-clic sur la valeur l'ouvre à la frappe", async ({ page }) => {
 });
 
 /**
+ * La page ne défile pas ; le panneau, si.
+ *
+ * On règle en REGARDANT : une scène qui s'échappe par le haut dès qu'on
+ * descend chercher un curseur annule tout l'intérêt de l'outil. Le panneau de
+ * droite, lui, doit pouvoir défiler — un bloc porte jusqu'à une vingtaine de
+ * réglages.
+ */
+test("seul le panneau défile, jamais la page", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 760 });
+  await ouvrirLeBanc(page);
+
+  const debordeLaPage = await page.evaluate(
+    () => document.documentElement.scrollHeight - window.innerHeight,
+  );
+  expect(debordeLaPage).toBeLessThanOrEqual(1);
+
+  // Un bloc aux nombreux réglages : c'est lui qui doit faire défiler l'aside.
+  await page.locator('[data-bloc="colonnes"]').first().click();
+  await expect(page.locator("aside").getByRole("heading", { name: "les colonnes" })).toBeVisible();
+
+  const aside = await page.locator("aside").evaluate((e) => ({
+    deborde: e.scrollHeight > e.clientHeight,
+    defilable: getComputedStyle(e).overflowY,
+  }));
+  expect(aside.defilable).toBe("auto");
+  expect(aside.deborde).toBe(true);
+
+  // Et la page, elle, n'a toujours pas bougé.
+  expect(await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)).toBeLessThanOrEqual(1);
+});
+
+/**
  * Survoler un bloc de la scène désigne le réglage qui le pilote.
  *
  * C'est ce qui justifiait de garder une scène schématique, et c'est
