@@ -136,6 +136,17 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.30.4",
+    date: "2026-09-14",
+    heure: "20:43",
+    pousseur: "Pierre",
+    title: "Les cartons deviennent des stickers",
+    entries: [
+      { kind: "changement", text: "**Le « carton » s'appelle maintenant le « sticker »**, partout : dans le Banc d'essai, dans le projecteur et jusque dans le code. C'est le nom qu'on emploie en parlant du jeu, et l'interface disait l'autre — on cherchait « les stickers » dans une liste qui annonçait « les cartons »." },
+      { kind: "correctif", text: "**Un brouillon du Banc écrit avant ce changement se relit sans rien perdre.** Le réglage vit dans le navigateur : renommer le bloc aurait fait retomber ses valeurs au défaut en silence, ce qui est la pire façon de renommer quelque chose." },
+    ],
+  },
+  {
     version: "0.30.3",
     date: "2026-09-14",
     heure: "20:37",

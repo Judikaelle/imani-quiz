@@ -93,7 +93,7 @@ export function AnimationsPanel() {
 
   return (
     <div className="flex flex-col gap-8">
-      {/* Le projecteur monté élément par élément : le carton, les deux
+      {/* Le projecteur monté élément par élément : le sticker, les deux
           colonnes, leur peinture. C'est ici qu'il a sa place — on y regarde
           une pièce isolée, pas une partie. */}
       <ProjecteurPanel />

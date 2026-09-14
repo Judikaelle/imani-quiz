@@ -203,14 +203,14 @@ describe("stepAt / stepBoundaries", () => {
   });
 });
 
-describe("les cartons proposés par le mode debug", () => {
+describe("les stickers proposés par le mode debug", () => {
   /**
-   * Le tableau de bord liste les cartons du projecteur pour les rejouer un à
+   * Le tableau de bord liste les stickers du projecteur pour les rejouer un à
    * un. Cette liste vit dans le composant, loin de titleFor : si un identifiant
-   * y était mal orthographié, ou si un carton disparaissait du projecteur, le
+   * y était mal orthographié, ou si un sticker disparaissait du projecteur, le
    * bouton n'afficherait rien et rien ne le dirait.
    */
-  const CARTONS = [
+  const STICKERS = [
     "desert",
     "double-faute",
     "aucun-ne-cede",
@@ -225,8 +225,8 @@ describe("les cartons proposés par le mode debug", () => {
 
   it("existent tous dans le projecteur", () => {
     const source = readFileSync(join(import.meta.dirname, "..", "..", "components", "quiz", "reveal", "headline.ts"), "utf8");
-    for (const id of CARTONS) {
-      assert.ok(source.includes(`case "${id}"`), `« ${id} » n'est plus un carton du projecteur`);
+    for (const id of STICKERS) {
+      assert.ok(source.includes(`case "${id}"`), `« ${id} » n'est plus un sticker du projecteur`);
     }
   });
 
@@ -235,13 +235,13 @@ describe("les cartons proposés par le mode debug", () => {
       join(import.meta.dirname, "..", "..", "components", "debug", "debug-panel.tsx"),
       "utf8",
     );
-    for (const id of CARTONS) {
+    for (const id of STICKERS) {
       assert.ok(panneau.includes(`id: "${id}"`), `« ${id} » manque au tableau de bord`);
     }
   });
 });
 
-describe("« Dernière question ! » — le carton d'annonce", () => {
+describe("« Dernière question ! » — le sticker d'annonce", () => {
   /** Les mêmes faits, la dernière question mise à part. */
   const faits = (last: boolean): RevealFacts => ({
     stakeA: "certain",
@@ -257,27 +257,27 @@ describe("« Dernière question ! » — le carton d'annonce", () => {
   it("ouvre la dernière question sur un temps muet, et le signale", () => {
     const s = revealScript(faits(true));
     assert.equal(s.lastCall, true);
-    assert.deepEqual(s.steps[0].add, {}, "le premier temps n'ajoute rien : le carton a la scène");
-    assert.ok(s.steps[0].ms >= 1500, "trop court pour qu'on lise le carton");
+    assert.deepEqual(s.steps[0].add, {}, "le premier temps n'ajoute rien : le sticker a la scène");
+    assert.ok(s.steps[0].ms >= 1500, "trop court pour qu'on lise le sticker");
   });
 
   it("ne l'annonce pas sur les autres questions", () => {
     assert.ok(!revealScript(faits(false)).lastCall);
   });
 
-  it("décale le carton du scénario, qui tombe sur le même temps qu'avant", () => {
+  it("décale le sticker du scénario, qui tombe sur le même temps qu'avant", () => {
     // Le piège du temps ajouté en tête : stingerAfter désigne un rang, et
-    // l'oublier ferait tomber le carton une case trop tôt.
+    // l'oublier ferait tomber le sticker une case trop tôt.
     const avant = revealScript(faits(false));
     const apres = revealScript(faits(true));
-    assert.notEqual(avant.stingerAfter, null, "ce scénario a bien un carton");
+    assert.notEqual(avant.stingerAfter, null, "ce scénario a bien un sticker");
     assert.equal(apres.stingerAfter, avant.stingerAfter! + 1);
     assert.deepEqual(apres.steps[apres.stingerAfter!].add, avant.steps[avant.stingerAfter!].add);
   });
 
   it("compte le temps muet dans la durée totale", () => {
     // « Tout afficher » recule l'horloge de totalMs : l'oublier ferait sauter
-    // le carton d'annonce d'un écran et laisserait le dernier temps à moitié.
+    // le sticker d'annonce d'un écran et laisserait le dernier temps à moitié.
     const apres = revealScript(faits(true));
     assert.equal(
       apres.totalMs,

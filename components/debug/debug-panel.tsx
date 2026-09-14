@@ -19,8 +19,8 @@ import { CONFIDENCE_OPTIONS, type Confidence } from "@/lib/quiz/confidence";
  * partageaient cet écran sans rapport entre elles, ont leurs onglets.
  */
 
-/** Les cartons que le projecteur sait poser, dans l'ordre où ils se rencontrent. */
-const CARTONS = [
+/** Les stickers que le projecteur sait poser, dans l'ordre où ils se rencontrent. */
+const STICKERS = [
   { id: "desert", quoi: "Personne n'a trouvé" },
   { id: "double-faute", quoi: "Deux certitudes, deux erreurs" },
   { id: "aucun-ne-cede", quoi: "Deux justes, le chrono tranche" },
@@ -34,7 +34,7 @@ const CARTONS = [
 ] as const;
 
 export function ProjecteurPanel() {
-  const [carton, setCarton] = useState<string>("pari-perdu");
+  const [sticker, setSticker] = useState<string>("pari-perdu");
   const [gauche, setGauche] = useState<{ juste: boolean; mise: Confidence }>({ juste: true, mise: "certain" });
   const [droite, setDroite] = useState<{ juste: boolean; mise: Confidence }>({ juste: false, mise: "high" });
   // Remonter, c'est rejouer : chaque relance change la clé des composants.
@@ -44,7 +44,7 @@ export function ProjecteurPanel() {
 
   const rang = (c: Confidence) => CONFIDENCE_OPTIONS.findIndex((o) => o.value === c);
   const carte = titleFor(
-    carton,
+    sticker,
     "Toi",
     "L'autre",
     gauche.juste,
@@ -73,17 +73,17 @@ export function ProjecteurPanel() {
         </div>
 
         <div className="mb-4 flex flex-wrap gap-2">
-          {CARTONS.map((c) => (
+          {STICKERS.map((c) => (
             <button
               key={c.id}
               type="button"
               onClick={() => {
-                setCarton(c.id);
+                setSticker(c.id);
                 setPrise((n) => n + 1);
               }}
               title={c.quoi}
               className={bouton}
-              style={carton === c.id ? actif : inactif}
+              style={sticker === c.id ? actif : inactif}
             >
               {c.id}
             </button>
@@ -138,12 +138,12 @@ export function ProjecteurPanel() {
             avec le son
           </label>
           <span className="text-xs text-muted-foreground">
-            {carte ? `carton « ${carte.title} »` : "aucun carton pour cette combinaison"}
+            {carte ? `sticker « ${carte.title} »` : "aucun sticker pour cette combinaison"}
           </span>
         </div>
 
         {/* `transform` fait de ce cadre le bloc conteneur de ses descendants
-            en position fixe : le carton du projecteur, qui se pose à 18 % du
+            en position fixe : le sticker du projecteur, qui se pose à 18 % du
             haut de la fenêtre en partie, se pose ici à 18 % du haut du cadre.
             Sans cela il flottait par-dessus la page — et dès qu'on faisait
             défiler, il venait couvrir les commandes et avalait les clics.
@@ -155,14 +155,14 @@ export function ProjecteurPanel() {
         >
           {carte && (
             <Stinger
-              key={`${carton}-${prise}`}
+              key={`${sticker}-${prise}`}
               title={carte.title}
               subtitle={carte.subtitle}
               tone={carte.tone}
               joker={carte.joker}
               playFx={playFx}
               onTear={() => {}}
-              // Le carton est en plein écran, comme en partie : sans retrait
+              // Le sticker est en plein écran, comme en partie : sans retrait
               // automatique il couvrirait les chiffres jusqu'au clic, et
               // enchaîner deux essais demanderait un geste de trop.
               autoTearMs={2600}

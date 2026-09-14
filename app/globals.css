@@ -237,7 +237,7 @@ button:not(:disabled),
 }
 
 /* ---------------------------------------------------------------------------
-   Carton-titre — trois couches, et c'est ce qui le sépare d'un gros texte :
+   Sticker-titre — trois couches, et c'est ce qui le sépare d'un gros texte :
    une explosion de rayons en rotation très lente derrière, un mot extrudé par
    une pile d'ombres PLEINES décalées vers le bas (un flou ne ferait que salir
    la lettre), et un bandeau de travers qui porte la phrase.
@@ -362,9 +362,9 @@ button:not(:disabled),
 }
 
 /* ---------------------------------------------------------------------------
-   Déchirer le carton comme un autocollant
+   Déchirer le sticker comme un autocollant
    ---------------------------------------------------------------------------
-   Le carton est rendu deux fois, superposé ; chaque copie est découpée par un
+   Le sticker est rendu deux fois, superposé ; chaque copie est découpée par un
    clip-path en dents de scie, l'un le complément de l'autre. Tant qu'elles
    coïncident, on ne voit qu'une carte. Au clic, les deux moitiés partent
    chacune de son côté en tournant — et la déchirure apparaît, parce qu'elle

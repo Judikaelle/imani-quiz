@@ -32,7 +32,7 @@ const CHRONO_MS = 15_000;
  * Un onglet par famille de réglage, et chacun dit ce qu'il contient.
  *
  * « Temps » avait fini par tout porter — les couleurs, les tailles, les
- * cartons — sous un nom qui n'en annonçait qu'une part. Un onglet nommé
+ * stickers — sous un nom qui n'en annonçait qu'une part. Un onglet nommé
  * « Temps » dans lequel se règle la teinte d'un joueur est un onglet qu'on
  * n'ouvre pas pour régler une teinte.
  */

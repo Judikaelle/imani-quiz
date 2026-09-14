@@ -24,8 +24,8 @@ describe("les réglages d'un bloc", () => {
       for (const cle of [...champs.tailles, ...champs.couleurs]) {
         assert.ok(cle in REGLAGE_DEFAUT.apparence, `${bloc} : apparence.${cle} n'existe pas`);
       }
-      for (const cle of champs.cartons) {
-        assert.ok(cle in REGLAGE_DEFAUT.cartons, `${bloc} : cartons.${cle} n'existe pas`);
+      for (const cle of champs.stickers) {
+        assert.ok(cle in REGLAGE_DEFAUT.stickers, `${bloc} : stickers.${cle} n'existe pas`);
       }
       for (const nom of champs.animations) {
         assert.ok(NOMS_DANIMATION.includes(nom), `${bloc} : l'animation « ${nom} » n'existe pas`);
@@ -60,7 +60,7 @@ describe("les animations d'un bloc", () => {
    *
    * Trois erreurs s'étaient glissées dans la correspondance avant ce test :
    * « la foulée » rangée sous le tableau alors qu'elle appartient à la course
-   * des temps, « la chute » sous le carton, « le claquement » sous les
+   * des temps, « la chute » sous les stickers, « le claquement » sous les
    * colonnes. Aucune ne se voyait : le curseur s'affichait, se tournait, et
    * ne bougeait rien — la pire chose qu'un banc puisse faire.
    *
@@ -103,7 +103,7 @@ describe("les temps d'un bloc", () => {
     assert.deepEqual(tempsDuBloc("colonnes", scenario), ["revelation"]);
     assert.deepEqual(tempsDuBloc("tableau", scenario), ["points"]);
     // La frise n'a pas de bloc sur cette scène : elle ne suit personne.
-    assert.deepEqual(tempsDuBloc("carton", scenario), []);
+    assert.deepEqual(tempsDuBloc("stickers", scenario), []);
     // La frise et la courbe ont désormais leur bloc, elles aussi.
     assert.deepEqual(tempsDuBloc("frise", scenario), ["frise"]);
   });

@@ -17,7 +17,7 @@ import { BLOCS_REGLABLES, type BlocReglable, type PlacementBloc, type ReglageRev
  * la scène : ils ont leur propre onglet.
  */
 const BLOCS: Record<BlocReglable, { nom: string; quoi: string }> = {
-  carton: { nom: "le carton", quoi: "« Dernière question ! » et les annonces qui ouvrent une carte." },
+  stickers: { nom: "les stickers", quoi: "« Dernière question ! » et les annonces qui ouvrent une carte." },
   enonce: { nom: "l'énoncé", quoi: "La question qui s'écrit, et son illustration." },
   colonnes: { nom: "les colonnes", quoi: "Les deux côtés et la bonne réponse entre eux, d'un bloc." },
   tableau: { nom: "le tableau", quoi: "Les deux scores, en tête de scène." },

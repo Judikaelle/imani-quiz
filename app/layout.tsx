@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 
 // Des lettres littéralement gonflées, contreformes minuscules — la seule
 // candidate qui supporte un contour de 4 px sans que ses contreformes se
-// referment, ce dont dépendent les cartons-titres du duel. Trop étroite pour
+// referment, ce dont dépendent les stickers-titres du duel. Trop étroite pour
 // du texte courant : réservée aux titres candy.
 const modak = Modak({
   variable: "--font-display",

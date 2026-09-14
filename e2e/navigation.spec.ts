@@ -95,7 +95,7 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
   await sections.getByRole("link", { name: "Animations" }).click();
   await expect(page.getByRole("button", { name: "la-chatte" })).toBeVisible();
   await page.getByRole("button", { name: "double-faute" }).click();
-  await expect(page.getByText(/carton « /)).toBeVisible();
+  await expect(page.getByText(/sticker « /)).toBeVisible();
   // Et les pièces du reveal se rejouent chacune de son côté.
   await expect(page.getByRole("heading", { name: "La course des temps" })).toBeVisible();
 

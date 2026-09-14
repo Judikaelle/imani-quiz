@@ -1,5 +1,5 @@
 import type { CleDeTemps } from "@/lib/duel/reveal-script";
-import type { NomDAnimation, ReglageApparence, ReglageCartons } from "@/lib/reveal/reglage";
+import type { NomDAnimation, ReglageApparence, ReglageStickers } from "@/lib/reveal/reglage";
 import { type BlocDeScene, blocVise } from "@/lib/reveal/vise";
 
 /**
@@ -27,8 +27,8 @@ export interface ChampsDuBloc {
   tailles: readonly (keyof ReglageApparence)[];
   /** Les teintes qu'il emploie. */
   couleurs: readonly (keyof ReglageApparence)[];
-  /** Les temps de carton et de frappe qui le concernent. */
-  cartons: readonly (keyof ReglageCartons)[];
+  /** Les temps de sticker et de frappe qui le concernent. */
+  stickers: readonly (keyof ReglageStickers)[];
   /** Les animations par lesquelles il entre ou respire. */
   animations: readonly NomDAnimation[];
   /**
@@ -48,12 +48,12 @@ export interface ChampsDuBloc {
  * panneau le pose d'office. L'énumérer serait le répéter quatre fois pour rien.
  */
 export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
-  carton: {
-    nom: "le carton",
+  stickers: {
+    nom: "les stickers",
     quoi: "« Dernière question ! » et les annonces qui ouvrent une carte.",
     tailles: [],
     couleurs: [],
-    cartons: ["fenetreMs"],
+    stickers: ["fenetreMs"],
     animations: ["stinger"],
     sources: ["components/quiz/reveal/stinger.tsx"],
   },
@@ -63,7 +63,7 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     // `blocRayon` arrondit la carte de l'énoncé — c'est là qu'il se voit.
     tailles: ["enonceTexte", "blocRayon"],
     couleurs: [],
-    cartons: ["frappeDebutMs", "frappeFenetreMs"],
+    stickers: ["frappeDebutMs", "frappeFenetreMs"],
     animations: ["rise"],
     sources: ["components/quiz/duel-reveal.tsx"],
   },
@@ -72,7 +72,7 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     quoi: "Les deux côtés et la bonne réponse entre eux.",
     tailles: ["colonnesTexte"],
     couleurs: ["couleurMien", "couleurSien", "couleurJuste", "couleurRate"],
-    cartons: [],
+    stickers: [],
     animations: ["pop", "rise"],
     sources: ["components/quiz/reveal/player-column.tsx"],
   },
@@ -81,7 +81,7 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     quoi: "Les deux scores, en tête de scène.",
     tailles: ["scoreTexte"],
     couleurs: [],
-    cartons: [],
+    stickers: [],
     animations: ["gain"],
     sources: ["components/quiz/reveal/score-board.tsx"],
   },
@@ -90,7 +90,7 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     quoi: "Les deux coureurs, glissés avant le décompte quand les deux ont juste.",
     tailles: [],
     couleurs: ["couleurMien", "couleurSien"],
-    cartons: [],
+    stickers: [],
     animations: ["foulee", "pop", "drop"],
     sources: ["components/quiz/reveal/time-duel.tsx"],
   },
@@ -99,7 +99,7 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     quoi: "Le graphique des scores, qui ferme la dernière question — ou surgit sur un dépassement.",
     tailles: [],
     couleurs: ["couleurMien", "couleurSien"],
-    cartons: [],
+    stickers: [],
     animations: ["drop"],
     // Deux fichiers : le graphique se dessine dans le sien, mais c'est le
     // projecteur qui lui pose sa classe d'entrée.
