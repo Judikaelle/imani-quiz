@@ -6,14 +6,25 @@
 # hook n'est plus la dernière porte avant les joueurs, mais il reste la
 # première : une poussée rouge laisse main cassé pour l'autre personne.
 #
-# Il ne lance QUE ce qui est rapide et déterministe — le lint, les tests
-# unitaires, la construction (qui fait aussi le typage). Les 42 parcours de
-# bout en bout demandent deux navigateurs et cinq bonnes minutes : ils
-# tournent en intégration continue, et se lancent ici à la main
-# (`npm run e2e -- <fichier> --project=chromium`) pendant qu'on travaille sur
-# le jeu lui-même.
+# Il lance TOUT ce qui décide de quelque chose. Il n'y a plus d'intégration
+# continue : elle coûtait vingt-quatre minutes de runner privé par poussée —
+# dont vingt-deux pour les parcours, joués deux fois, une par moteur — et le
+# quota a fini par lâcher un soir de sept livraisons. Ce qu'elle vérifiait se
+# vérifie ici, gratuitement, et plus tôt.
 #
-# Pour passer outre en connaissance de cause : `git push --no-verify`.
+# L'ordre va du moins cher au plus cher, pour que le rouge tombe vite :
+# l'identité des commits (instantanée), le lint, les tests unitaires, la
+# construction — qui fait aussi le typage — puis les 42 parcours sur deux
+# moteurs, cinq minutes et demie.
+#
+# Le déploiement, lui, ne part pas d'ici : il se demande, `npm run deployer`.
+# Pousser et servir aux joueurs sont deux décisions, et les coudre ensemble
+# ferait partir en production tout ce qui passe le vert — y compris ce qu'on
+# voulait seulement mettre à l'abri.
+#
+# Pour passer outre en connaissance de cause : `git push --no-verify`. Une
+# retouche de journal n'a pas besoin de cinq minutes de navigateurs — mais
+# c'est alors un choix qu'on assume et qu'on dit.
 set -e
 
 # Sur la machine de Pierre, git tourne dans un bac à sable Flatpak où node
@@ -42,4 +53,6 @@ echo "→ Tests unitaires"
 executer test
 echo "→ Construction et typage"
 executer run build
-echo "✓ Vert. Les 42 parcours tournent en intégration continue après la poussée."
+echo "→ Parcours (42, deux moteurs — cinq bonnes minutes)"
+executer run e2e
+echo "✓ Vert, du lint aux parcours. Pour servir aux joueurs : npm run deployer"

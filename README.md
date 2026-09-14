@@ -156,28 +156,27 @@ Le dépôt tourne **sans aucun secret** : le démarrage rapide ci-dessus suffit
 pour développer, jouer et lancer toute la suite. Les identifiants Turso ne
 servent qu'aux bases hébergées, et personne n'en a besoin pour contribuer.
 
-On pousse **directement sur `main`**, et le déploiement attend que
-l'intégration continue soit verte : Vercel ne déploie plus sur poussée (voir
-[Qui peut déclencher un déploiement](#qui-peut-déclencher-un-déploiement)),
-c'est la CI qui s'en charge une fois le lint, les tests et les parcours passés.
-Une poussée rouge ne part donc plus en production — mais elle laisse `main`
-cassé pour l'autre personne, et le hook `pre-push`
-([`.githooks/pre-push`](.githooks/pre-push)) reste la première ligne : il lance
-le lint, les tests unitaires et la construction, et refuse la poussée au
-premier rouge. Une dizaine de secondes.
+On pousse **directement sur `main`**, et **tout se vérifie avant** : le hook
+`pre-push` ([`.githooks/pre-push`](.githooks/pre-push)) lance l'identité des
+commits, le lint, les tests unitaires, la construction — qui fait aussi le
+typage — puis les **42 parcours** sur deux moteurs. Environ six minutes, dans
+cet ordre pour que le rouge tombe vite, et il refuse la poussée au premier.
 
 **Il faut avoir lancé `npm install` au moins une fois depuis ce dépôt** : c'est
 son script `prepare` qui branche le hook, et ce branchement est local à chaque
 clone. `npm test` échoue s'il manque, plutôt que de laisser passer des
 poussées non vérifiées en silence.
 
-Les **42 parcours** de bout en bout n'y sont pas : cinq minutes et demie et
-deux navigateurs, trop pour être payées à chaque poussée. Ils tournent en
-intégration continue ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)),
-et c'est elle qui tient la porte de la production. **Inutile de les rejouer
-avant de pousser** : c'est la seule exécution qui décide de quelque chose. Ils
-servent ici de moyen de mise au point pendant qu'on travaille — un fichier, un
-moteur, pas la suite entière.
+Il n'y a **plus d'intégration continue**. Elle coûtait vingt-quatre minutes de
+runner privé par poussée, dont vingt-deux pour les parcours joués une fois par
+moteur, et le quota du compte a lâché le 2026-09-14, un soir de sept
+livraisons : le travail qui déploie n'a pas démarré, et la production est
+restée une version en arrière sans que rien ne le dise. Ce qu'elle vérifiait
+se vérifie maintenant en local, gratuitement et plus tôt.
+
+**Déployer est un second geste** : `npm run deployer`, quand on l'a décidé.
+Pousser met à l'abri, déployer sert aux joueurs — et seul le propriétaire du
+compte Vercel peut le faire, pour la raison dite plus bas.
 
 Les conventions du projet — un test avec chaque correctif, le journal des
 nouveautés, les migrations manuelles — sont dans [`AGENTS.md`](AGENTS.md), que
@@ -299,43 +298,40 @@ Vercel regarde ensuite l'auteur du commit en tête de branche et le bloque
 pareil. Vérifié le 2026-09-11 : « Vercel a répondu 201 », puis deux secondes
 plus tard « Deployment was blocked ».
 
-La CI construit donc elle-même et téléverse le résultat avec un jeton (travail
-`deployer` dans [`ci.yml`](.github/workflows/ci.yml)). Il n'y a alors plus de
-commit à attribuer, donc plus d'auteur à refuser — et le déploiement attend le
-lint, les tests et les parcours, ce que l'intégration Git ne faisait pas.
+**Le déploiement se demande donc à la main, par le propriétaire du compte :**
 
-Un seul geste, par le propriétaire du compte : créer un jeton dans Vercel
-(Account Settings → Tokens, ou <https://vercel.com/account/tokens> — la page
-est celle du **compte personnel**, pas celle de l'équipe ni du projet) et le
-coller dans un secret GitHub nommé **`VERCEL_TOKEN`** (Settings → Secrets and
-variables → Actions). Les identifiants du projet, eux, sont écrits en clair
-dans le workflow : ils ne désignent qu'un projet et ne servent à rien sans le
-jeton.
+```bash
+npm run deployer
+```
 
-**Portée du jeton : ce projet, et lui seul.** Une CI n'a aucune raison de
-pouvoir toucher aux autres projets du compte. C'est ce qui écarte la recette
-documentée par Vercel — `pull`, `build`, `deploy --prebuilt`, qui construit
-sur le runner mais dont le `pull` lit les réglages du projet et réclame un
-jeton portant sur l'équipe entière. Le workflow téléverse donc les sources et
-laisse Vercel construire, ce qui ne demande rien de plus que le droit de
+C'est `vercel deploy --prod --yes` : la commande téléverse les sources et
+laisse Vercel construire. Il n'y a plus de commit à attribuer, donc plus
+d'auteur à refuser. La première fois, `npx vercel login` ouvre la session ;
+elle est ensuite gardée sur le poste, et rien ne circule dans le dépôt.
+
+**Conséquence à connaître :** une poussée de l'autre personne ne part pas en
+production toute seule. Elle attend que le propriétaire du compte déploie, et
+rien ne le signale — ça se dit.
+
+La recette documentée par Vercel — `pull`, `build`, `deploy --prebuilt` —
+construit sur le poste, ce qui serait plus rapide, mais son `pull` lit les
+réglages du projet et réclame un jeton portant sur l'équipe entière. On
+téléverse donc les sources, ce qui ne demande rien de plus que le droit de
 déployer.
 
-Sans ce secret le travail ne fait rien et l'annonce dans le journal de la CI —
-mieux vaut un déploiement manquant et visible qu'une intégration rouge pour un
-réglage.
-
 Le déploiement automatique de Vercel est **coupé sur `main`**, par
-[`vercel.json`](vercel.json) : sans cela chaque poussée déploierait deux fois,
-dont une immédiatement, sans attendre les tests. C'est par cette porte que du
-code rouge est parti en production le 2026-09-07.
+[`vercel.json`](vercel.json) : sans cela chaque poussée déploierait tout de
+suite, sans attendre quoi que ce soit. C'est par cette porte que du code rouge
+est parti en production le 2026-09-07.
 
 **Le jour où plus rien ne se déploie**, c'est le premier endroit à regarder :
 remettre `true` dans ce fichier rend la main à Vercel le temps de comprendre.
 
 Une ligne rouge restera de toute façon dans la liste des déploiements à chaque
 poussée de qui n'est pas membre : Vercel tente, et refuse, avant même de lire
-le dépôt. Elle est sans effet — seul le déploiement de la CI compte — mais
-elle envoie un courriel, que ses réglages de notification permettent de taire.
+le dépôt. Elle est sans effet — seul le déploiement demandé à la main compte —
+mais elle envoie un courriel, que ses réglages de notification permettent de
+taire.
 
 Deux points propres à Next 16, à ne pas confondre avec les versions
 antérieures :

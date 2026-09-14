@@ -136,6 +136,18 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.31.2",
+    date: "2026-09-14",
+    heure: "23:20",
+    pousseur: "Pierre",
+    title: "Le jeu s'affiche pareil partout",
+    entries: [
+      { kind: "changement", text: "**Le corps du texte prend la police embarquée.** Il suivait celle que le système du joueur voulait bien fournir — Arial sous Windows, Helvetica sous macOS, autre chose ailleurs — soit trois métriques pour une mise en page réglée au pixel. Geist était déjà téléchargée et servie à chaque page sans que rien ne l'emploie." },
+      { kind: "correctif", text: "**Le décompte ne passait plus sous la ligne de flottaison sur une question interminable**, là où la police de secours était plus large que prévu. Quatorze pixels, soit une ligne de texte." },
+      { kind: "changement", text: "**Tout se vérifie avant la poussée**, sur le poste : identité des commits, lint, tests, construction et les 42 parcours sur deux moteurs. L'intégration continue est retirée — elle coûtait vingt-quatre minutes de machine par poussée et son quota a lâché ce soir, laissant la production une version en arrière sans rien dire. Déployer devient un second geste, demandé." },
+    ],
+  },
+  {
     version: "0.31.1",
     date: "2026-09-14",
     heure: "22:27",
