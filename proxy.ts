@@ -30,6 +30,13 @@ export const config = {
   matcher: [
     // Everything except static assets and Next's own internals — auth
     // gating on those would just break CSS/JS/image loading for no reason.
-    "/((?!_next/static|_next/image|favicon.ico).*)",
+    //
+    // Les icônes de métadonnées en font partie, et l'oubli ne se voyait pas :
+    // Next les sert à la racine (`/icon.svg`, `/apple-icon.png`), le garde les
+    // prenait donc pour des pages et les redirigeait vers /login. Le navigateur
+    // recevait du HTML à la place d'une image et n'affichait rien — en
+    // particulier sur l'écran de connexion, où il n'y a par définition pas
+    // encore de session.
+    "/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png).*)",
   ],
 };

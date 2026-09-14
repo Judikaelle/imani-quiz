@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Tricky Quiz">
+  <!--
+    L'icône de l'onglet. Elle doit tenir dans seize pixels : une carte, un
+    point d'interrogation, rien d'autre. Le paquet de cartes de l'accueil et
+    les épées du duel sont trop détaillés à cette taille — ils deviennent une
+    tache.
+
+    Le point d'interrogation est TRACÉ et non écrit : un <text> se rendrait
+    avec la police du système, donc d'une forme différente sur chaque machine,
+    et Modak n'est pas embarquable dans une icône de deux kilo-octets.
+
+    Fond sombre plutôt que clair : l'onglet d'un navigateur est tantôt blanc
+    tantôt noir, et une marque vive sur fond sombre tient dans les deux.
+  -->
+  <rect x="3" y="3" width="94" height="94" rx="27" fill="#1a0e2e" />
+  <rect x="3" y="3" width="94" height="94" rx="27" fill="none" stroke="#a46bff" stroke-width="6" />
+  <path
+    d="M34 38 A16 16 0 1 1 50 54 L50 61"
+    fill="none"
+    stroke="#ffc63d"
+    stroke-width="12"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="50" cy="79" r="6.5" fill="#ffc63d" />
+</svg>
