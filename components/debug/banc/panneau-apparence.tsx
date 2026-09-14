@@ -1,6 +1,7 @@
 "use client";
 
-import { ChampCss, CurseurValeur, Groupe } from "@/components/debug/banc/controles";
+import { ChampCouleur } from "@/components/debug/banc/champ-couleur";
+import { CurseurValeur, Groupe } from "@/components/debug/banc/controles";
 import { REGLAGE_DEFAUT, type ReglageApparence, type ReglageReveal } from "@/lib/reveal/reglage";
 
 /**
@@ -67,7 +68,16 @@ export function PanneauApparence({
 
       <Groupe titre="Les couleurs">
         {COULEURS.map(([cle, libelle, quoi]) => (
-          <ChampCss key={cle} libelle={libelle} quoi={quoi} valeur={reglage.apparence[cle]} onChange={(v) => poser(cle, v)} />
+          <ChampCouleur
+            key={cle}
+            libelle={libelle}
+            quoi={quoi}
+            valeur={reglage.apparence[cle]}
+            // Les trois autres : une couleur ne se juge pas seule, elle se
+            // juge contre celles qui seront à côté d'elle à l'écran.
+            voisines={COULEURS.filter(([c]) => c !== cle).map(([c, nom]) => ({ nom, valeur: reglage.apparence[c] }))}
+            onChange={(v) => poser(cle, v)}
+          />
         ))}
       </Groupe>
     </div>

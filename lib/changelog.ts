@@ -136,6 +136,18 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.30.5",
+    date: "2026-09-14",
+    heure: "20:48",
+    pousseur: "Pierre",
+    title: "Une roue chromatique dans le Banc",
+    entries: [
+      { kind: "ajout", text: "**Les couleurs se choisissent à la roue.** On les écrivait à la main, ce qui revenait à deviner : la roue montre la teinte, ce qui lui fait face, ses voisines et sa triade, et un clic suffit. Les jetons du jeu restent proposés — ce sont eux qui suivent le thème clair ou sombre." },
+      { kind: "ajout", text: "**Le Banc dit si une couleur se voit.** Son contraste sur le fond, aux seuils des WCAG, et son écart avec les autres couleurs du même bloc. Il prévient aussi quand deux couleurs ne se distinguent que par la teinte : c'est le cas qu'une personne sur douze ne voit pas." },
+      { kind: "ajout", text: "**Une pipette prend une couleur n'importe où à l'écran** — sur Chrome et Edge, seuls navigateurs à la proposer ; ailleurs le Banc le dit plutôt que d'afficher un bouton mort." },
+    ],
+  },
+  {
     version: "0.30.4",
     date: "2026-09-14",
     heure: "20:43",
