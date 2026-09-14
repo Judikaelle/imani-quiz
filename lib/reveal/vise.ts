@@ -19,14 +19,13 @@ export type Vise =
   | null;
 
 /** Les blocs de la scène qu'un réglage peut désigner. */
-export type BlocDeScene = "carton" | "enonce" | "colonnes" | "tableau";
+export type BlocDeScene = "carton" | "enonce" | "colonnes" | "tableau" | "frise" | "courbe";
 
 /**
  * Le bloc de la scène qu'un réglage touche, s'il en touche un.
  *
- * Tous n'en touchent pas : la frise et la courbe ont leur temps dans la piste
- * mais aucune place sur cette scène réduite — elles ne sont alors surlignées
- * que dans la piste, ce qui est déjà l'essentiel de ce qu'on règle.
+ * Tous n'en touchent pas — les temps d'un scénario qu'on ne regarde pas, par
+ * exemple. Ceux-là ne sont surlignés que dans la piste.
  *
  * Pure et à part du rendu : c'est une correspondance qu'on veut pouvoir
  * vérifier, et qu'un test tient à jour quand un temps s'ajoute.
@@ -59,7 +58,14 @@ export function blocVise(vise: Vise): BlocDeScene | null {
     case "extremes.reponses":
     case "extremes.verdict":
       return "colonnes";
-    // La frise et les deux courbes n'ont pas de bloc sur la scène du Banc.
+    case "frise":
+      return "frise";
+    // Les deux courbes sont le MÊME bloc à l'écran : l'une ferme la dernière
+    // question, l'autre surgit au milieu d'un dépassement, mais c'est le même
+    // graphique qu'on regarde et qu'on déplace.
+    case "courbe":
+    case "courbeDepassement":
+      return "courbe";
     default:
       return null;
   }

@@ -40,11 +40,16 @@ describe("blocVise — ce qu'un réglage désigne sur la scène", () => {
     }
   });
 
-  it("rien pour ce qui n'a pas de bloc sur cette scène", () => {
-    // La frise et les courbes ne sont pas dessinées ici : elles restent
-    // surlignées dans la piste, et c'est assumé.
-    assert.equal(blocVise({ quoi: "temps", cle: "frise" }), null);
-    assert.equal(blocVise({ quoi: "temps", cle: "courbe" }), null);
+  it("désigne la course des temps et la courbe", () => {
+    // Elles n'avaient pas de bloc tant que le banc dessinait sa propre scène
+    // réduite. Le vrai projecteur les affiche, et elles se règlent comme le
+    // reste — les deux courbes étant le même graphique à l'écran.
+    assert.equal(blocVise({ quoi: "temps", cle: "frise" }), "frise");
+    assert.equal(blocVise({ quoi: "temps", cle: "courbe" }), "courbe");
+    assert.equal(blocVise({ quoi: "temps", cle: "courbeDepassement" }), "courbe");
+  });
+
+  it("rien pour ce qui ne désigne aucun bloc", () => {
     assert.equal(blocVise({ quoi: "macaron", id: "serie" }), null);
     assert.equal(blocVise(null), null);
   });
