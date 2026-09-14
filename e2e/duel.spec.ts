@@ -183,6 +183,17 @@ test("une question interminable ne pousse rien hors de l'écran", async ({ page 
   await page.waitForURL(/\/duel\/[0-9a-f-]+/, { timeout: 60_000 });
   await page.getByRole("button", { name: "Je suis en place" }).click();
 
+  /**
+   * Ce qu'on tolère : un pixel, et pas un de plus.
+   *
+   * Les boîtes se mesurent en fractions de pixel, et la colonne du projecteur
+   * tombe à neuf centièmes près sur la hauteur de la fenêtre. Exiger un
+   * nombre strictement positif revenait à exiger que l'arrondi tombe du bon
+   * côté. Ce que ce parcours garde, c'est qu'aucun bloc ne sorte de l'écran —
+   * quatorze pixels, une ligne de texte — pas la dernière décimale.
+   */
+  const ARRONDI = -1;
+
   /** Le bas de l'élément, rapporté au bas de la fenêtre. Négatif = hors champ. */
   const marge = async (cible: Locator) => {
     const boite = await cible.boundingBox();
@@ -194,7 +205,7 @@ test("une question interminable ne pousse rien hors de l'écran", async ({ page 
   // à faire défiler pour trouver la dernière.
   const propositions = page.getByTestId("proposition");
   await expect(propositions.first()).toBeEnabled({ timeout: 40_000 });
-  expect(await marge(propositions.last())).toBeGreaterThan(0);
+  expect(await marge(propositions.last())).toBeGreaterThan(ARRONDI);
 
   await propositions.first().click();
   await page.getByTestId("certitude").first().click();
@@ -205,7 +216,7 @@ test("une question interminable ne pousse rien hors de l'écran", async ({ page 
   await deroulerLaCarte(page);
   const decompte = page.locator(".candy-card").filter({ hasText: "LE DÉCOMPTE" }).first();
   await expect(decompte).toBeVisible({ timeout: 20_000 });
-  expect(await marge(decompte)).toBeGreaterThan(0);
+  expect(await marge(decompte)).toBeGreaterThan(ARRONDI);
 });
 
 test("le journal des erreurs se rend, vide ou rempli", async ({ page }) => {

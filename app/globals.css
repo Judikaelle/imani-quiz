@@ -31,10 +31,24 @@
   --font-display: var(--font-display);
 }
 
+/*
+ * Le corps du texte prend la police EMBARQUÉE.
+ *
+ * Il suivait `Arial, Helvetica, sans-serif` — le défaut du gabarit Next, jamais
+ * remplacé — c'est-à-dire la police que le système du joueur veut bien
+ * fournir : Arial sous Windows, Helvetica sous macOS, DejaVu ou Liberation
+ * sous Linux. Trois métriques différentes pour une mise en page réglée au
+ * pixel, et un parcours qui mesure une marge de quatorze pixels tombait au
+ * rouge sur le poste où Arial n'existe pas.
+ *
+ * Geist était déjà téléchargée, auto-hébergée et servie à chaque page —
+ * déclarée en `--font-sans` et référencée par personne. Elle sert maintenant,
+ * et le jeu s'affiche pareil partout.
+ */
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
 /* Tailwind's Preflight resets buttons to the browser default (cursor:

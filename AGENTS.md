@@ -67,11 +67,10 @@ prise ailleurs — un courriel affiché par l'outillage, une adresse voisine d'u
 caractère — a un coût qu'on ne voit pas tout de suite.
 
 Vercel refuse de construire un commit dont l'adresse d'auteur ne correspond à
-aucun compte GitHub. Le refus est **silencieux du côté où l'on regarde** :
-l'intégration continue passe au vert, puis `vercel deploy` attend un
-déploiement qui ne démarrera jamais, et le job reste « en cours » pendant des
-heures. On croit à une lenteur de Vercel, et on ne l'apprend qu'en ouvrant son
-tableau de bord.
+aucun compte GitHub. Le refus est **silencieux du côté où l'on regarde** : tout
+passe au vert, puis `vercel deploy` attend un déploiement qui ne démarrera
+jamais. On croit à une lenteur, et on ne l'apprend qu'en ouvrant le tableau de
+bord de Vercel.
 
 C'est arrivé le 14 septembre 2026 : huit commits écrits avec
 `pierre.gicquel@proton.me` — une adresse que le compte GitHub ne porte pas —
@@ -111,38 +110,52 @@ voyage pas avec le dépôt. Sans elle, `git push` ne vérifie rien et ne prévie
 pas : un hook absent est silencieux. `npm test` le dit à sa place, voir
 [`lib/depot/garde-pre-push.test.ts`](lib/depot/garde-pre-push.test.ts).
 
-On pousse sur `main`, et **le déploiement attend que l'intégration continue
-soit verte** : Vercel ne déploie plus sur poussée (voir « Qui peut déclencher
-un déploiement » dans le README), c'est la CI qui appelle un crochet une fois
-le lint, les tests et les parcours passés. Une poussée rouge ne va donc plus
-en production — mais elle laisse `main` cassé pour l'autre personne, et le
-hook `pre-push` reste la première ligne. Le hook `pre-push`
-([`.githooks/pre-push`](.githooks/pre-push)) lance le lint, les tests et la
-construction — une dizaine de secondes — et refuse au premier rouge.
-`--no-verify` existe, mais alors c'est un choix qu'on assume et qu'on dit.
+**Il n'y a plus d'intégration continue.** Elle coûtait vingt-quatre minutes de
+runner privé par poussée — dont vingt-deux pour les parcours, joués une fois
+par moteur — et le quota du compte a lâché le 14 septembre 2026, un soir de
+sept livraisons : le travail qui déploie n'a pas démarré, et la production est
+restée une version en arrière sans que rien ne le dise. Tout ce qu'elle
+vérifiait est redescendu dans le hook `pre-push`
+([`.githooks/pre-push`](.githooks/pre-push)), où c'est gratuit et plus tôt.
 
-**Les parcours ne se lancent pas avant de pousser.** C'est l'intégration
-continue qui les joue, et depuis qu'elle tient la porte de la production, elle
-est la seule exécution qui décide de quelque chose. Les rejouer ici d'abord ne
-vérifierait rien de plus et coûterait six minutes à chaque poussée.
+Il lance, du moins cher au plus cher, pour que le rouge tombe vite :
 
-Ils restent un **outil de mise au point** : pendant qu'on travaille sur le jeu,
-les lancer donne l'échec tout de suite, avec ses traces et ses captures, plutôt
-que dix minutes plus tard dans un artefact. Alors viser les fichiers concernés
-et un seul moteur — `npm run e2e -- e2e/duel.spec.ts --project=chromium` — et
-non la suite entière.
+1. **l'identité des commits** — instantanée, voir plus haut ;
+2. **le lint** ;
+3. **les tests unitaires** ;
+4. **la construction**, qui fait aussi le typage ;
+5. **les 42 parcours**, sur deux moteurs — cinq minutes et demie.
 
-Ce que la CI ne peut pas empêcher, c'est de laisser `main` cassé pour l'autre
-personne le temps qu'elle le dise. À deux, ça se répare plus vite que ça ne se
-prévient.
+[`lib/depot/garde-complete.test.ts`](lib/depot/garde-complete.test.ts) tient
+cette liste : un hook est un script, on en retire une étape en trois secondes,
+et il n'y a plus d'autre filet derrière.
+
+`--no-verify` existe, et une retouche de journal n'a pas besoin de cinq minutes
+de navigateurs — mais c'est alors un choix qu'on assume et qu'on dit.
 
 ## Les parcours
 
 Une seule exécution à la fois — port 3210 et bases partagés. Dedans, trois
 travailleurs : la suite entière tient en cinq minutes et demie, contre treize
-à un seul. Monter plus haut la rend capricieuse. Le son se coupe
-aux trois niveaux (argument Chromium, préférence Firefox en **chaîne**,
-réglage de l'application) : aucun ne suffit seul.
+à un seul. Monter plus haut la rend capricieuse. Le son se coupe aux trois
+niveaux (argument Chromium, préférence Firefox en **chaîne**, réglage de
+l'application) : aucun ne suffit seul.
+
+Ils tournent désormais à chaque poussée, dans le hook. Pendant qu'on travaille,
+en viser une part reste la bonne façon de s'en servir —
+`npm run e2e -- e2e/duel.spec.ts --project=chromium` — pour avoir l'échec tout
+de suite, avec ses traces et ses captures, plutôt qu'au moment de pousser.
+
+## Déployer est un second geste
+
+Pousser met à l'abri ; déployer sert aux joueurs. Le hook ne déploie donc pas :
+`npm run deployer` le fait, quand on l'a décidé.
+
+**Seul le propriétaire du compte Vercel peut le lancer.** Vercel refuse de
+construire un commit dont l'auteur n'est pas membre de l'équipe, et l'offre
+gratuite n'admet personne d'autre — voir « Qui peut déclencher un déploiement »
+dans le README. Une poussée de l'autre personne attend donc que Pierre
+déploie, et rien ne le signale : ça se dit.
 
 ## L'écriture
 
