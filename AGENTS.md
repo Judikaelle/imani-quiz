@@ -33,8 +33,16 @@ le jeu. `npm run journal` donne la date du jour et le numéro à ouvrir — le
 dernier chiffre pour une journée de corrections, le deuxième pour un écran ou
 une mécanique. Reporter la même version dans `package.json`.
 
-Les refontes internes n'y figurent pas : elles comptent pour le projet et rien
-pour la partie en cours.
+**Tout y figure, outillage compris** — le Banc d'essai, l'intégration
+continue, une requête allégée. Ce n'était pas le cas : les refontes internes en
+étaient exclues, au motif qu'elles comptent pour le projet et rien pour la
+partie en cours. C'est vrai pour un joueur ; ça ne l'est pas pour nous deux,
+qui travaillons à deux fuseaux d'écart et qui lisons ce journal pour savoir ce
+que l'autre a fait.
+
+Le tri se fera **avant la sortie** : ce qui ne regarde que le chantier
+disparaîtra alors du journal, d'un coup et en connaissance de cause. D'ici là,
+mieux vaut y mettre trop que d'avoir à reconstituer une semaine de mémoire.
 
 ## Les migrations sont manuelles
 
