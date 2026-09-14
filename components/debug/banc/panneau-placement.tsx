@@ -40,6 +40,7 @@ function Placement({
       <CurseurValeur
         libelle="décalage horizontal"
         cle={bloc}
+        defaut={0}
         valeur={valeur.dx}
         min={-100}
         max={100}
@@ -50,6 +51,7 @@ function Placement({
       <CurseurValeur
         libelle="décalage vertical"
         cle={bloc}
+        defaut={0}
         valeur={valeur.dy}
         min={-100}
         max={100}
@@ -60,6 +62,7 @@ function Placement({
       <CurseurValeur
         libelle="échelle"
         cle={bloc}
+        defaut={1}
         quoi="En pourcentage du bloc lui-même : un décalage juste quelle que soit la taille de l'écran."
         valeur={valeur.echelle}
         min={0.5}

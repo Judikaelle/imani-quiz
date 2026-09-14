@@ -4,6 +4,7 @@ import { ChampCss, CurseurValeur, Groupe } from "@/components/debug/banc/control
 import type { CleDeTemps } from "@/lib/duel/reveal-script";
 import { CHAMPS_DU_BLOC, tempsDuBloc } from "@/lib/reveal/reglages-du-bloc";
 import {
+  REGLAGE_DEFAUT,
   type BlocReglable,
   type NomDAnimation,
   type PlacementBloc,
@@ -142,9 +143,9 @@ export function PanneauDuBloc({
       </div>
 
       <Groupe titre="Où il se pose">
-        <CurseurValeur libelle="décalage horizontal" cle={bloc} valeur={placement.dx} min={-100} max={100} pas={1} unite="%" onChange={(dx) => poserPlacement({ ...placement, dx })} />
-        <CurseurValeur libelle="décalage vertical" cle={bloc} valeur={placement.dy} min={-100} max={100} pas={1} unite="%" onChange={(dy) => poserPlacement({ ...placement, dy })} />
-        <CurseurValeur libelle="échelle" cle={bloc} valeur={placement.echelle} min={0.5} max={2} pas={0.05} unite="×" onChange={(echelle) => poserPlacement({ ...placement, echelle })} />
+        <CurseurValeur libelle="décalage horizontal" cle={bloc} valeur={placement.dx} defaut={0} min={-100} max={100} pas={1} unite="%" onChange={(dx) => poserPlacement({ ...placement, dx })} />
+        <CurseurValeur libelle="décalage vertical" cle={bloc} valeur={placement.dy} defaut={0} min={-100} max={100} pas={1} unite="%" onChange={(dy) => poserPlacement({ ...placement, dy })} />
+        <CurseurValeur libelle="échelle" cle={bloc} valeur={placement.echelle} defaut={1} min={0.5} max={2} pas={0.05} unite="×" onChange={(echelle) => poserPlacement({ ...placement, echelle })} />
         <button
           type="button"
           disabled={neutre}
@@ -165,6 +166,7 @@ export function PanneauDuBloc({
                 libelle={nom}
                 cle={bloc}
                 valeur={reglage.apparence[cle] as number}
+                defaut={REGLAGE_DEFAUT.apparence[cle] as number}
                 min={min}
                 max={max}
                 pas={pas}
@@ -184,6 +186,7 @@ export function PanneauDuBloc({
               libelle={NOM_DU_TEMPS[cle.split(".").pop() ?? cle] ?? cle}
               cle={bloc}
               valeur={lireTemps(reglage, cle)}
+              defaut={lireTemps(REGLAGE_DEFAUT, cle)}
               min={0}
               max={9000}
               pas={100}
@@ -202,6 +205,7 @@ export function PanneauDuBloc({
               libelle={NOM_DE_CARTON[cle] ?? cle}
               cle={bloc}
               valeur={reglage.cartons[cle]}
+              defaut={REGLAGE_DEFAUT.cartons[cle]}
               min={0}
               max={10_000}
               pas={100}
@@ -236,6 +240,7 @@ export function PanneauDuBloc({
                 cle={`${bloc}-${nom}`}
                 quoi="À zéro, elle ne joue plus — de quoi voir ce qu'elle apportait."
                 valeur={reglage.animations[nom].dureeMs}
+                defaut={REGLAGE_DEFAUT.animations[nom].dureeMs}
                 min={0}
                 max={4000}
                 pas={20}
