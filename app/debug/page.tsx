@@ -36,12 +36,21 @@ import { listQuizThemes } from "@/lib/quiz/queries";
  * rechargement — ce qu'on attend d'un outil de mise au point, où l'on revient
  * dix fois sur le même écran.
  */
+/**
+ * Le Banc d'abord : c'est l'onglet qu'on vient ouvrir, et les autres sont des
+ * consultations. Il était au milieu de la rangée, entre le récapitulatif et
+ * les animations, et il fallait le chercher à chaque fois.
+ *
+ * L'onglet par défaut, lui, est nommé explicitement plus bas et non déduit de
+ * cette position : une réorganisation de la rangée ne doit pas changer l'écran
+ * sur lequel on arrive.
+ */
 const ONGLETS = [
+  { id: "banc", label: "Banc d'essai" },
   { id: "corpus", label: "Corpus" },
   { id: "questions", label: "Questions" },
   { id: "projecteur", label: "Projecteur" },
   { id: "recap", label: "Récapitulatif" },
-  { id: "banc", label: "Banc d'essai" },
   { id: "animations", label: "Animations" },
   { id: "playoffs", label: "Playoffs" },
   { id: "bareme", label: "Barème" },
