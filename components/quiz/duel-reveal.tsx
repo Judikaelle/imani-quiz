@@ -488,6 +488,7 @@ export function DuelReveal({
             avatar={isHost ? state.hostAvatar : state.guestAvatar}
             tone={apparence.couleurMien}
             apparence={apparence}
+            placementCapsule={placements.capsule}
             side="left"
             stake={myStake}
             choice={isHost ? row.hostChoice : row.guestChoice}
@@ -498,7 +499,11 @@ export function DuelReveal({
             showTime={shown.points}
           />
 
-          <div className="candy-card flex min-w-0 flex-col items-center justify-center gap-3 overflow-hidden px-5 py-4 text-center">
+          <div
+            data-bloc="reponse"
+            className="candy-card flex min-w-0 flex-col items-center justify-center gap-3 overflow-hidden px-5 py-4 text-center"
+            style={stylePlacement(placements.reponse)}
+          >
             <p className="text-[0.65rem] font-black uppercase tracking-[0.25em] text-muted-foreground">La bonne réponse</p>
             {shown.answer ? (
               <>
@@ -538,6 +543,7 @@ export function DuelReveal({
             avatar={isHost ? state.guestAvatar : state.hostAvatar}
             tone={apparence.couleurSien}
             apparence={apparence}
+            placementCapsule={placements.capsule}
             side="right"
             stake={theirStake}
             choice={isHost ? row.guestChoice : row.hostChoice}

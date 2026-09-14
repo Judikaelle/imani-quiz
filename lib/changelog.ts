@@ -136,6 +136,17 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.30.8",
+    date: "2026-09-14",
+    heure: "20:58",
+    pousseur: "Pierre",
+    title: "Deux blocs de plus se laissent cliquer",
+    entries: [
+      { kind: "ajout", text: "**La carte de la bonne réponse et la capsule s'ouvrent au clic** dans le Banc, comme les autres blocs. La première n'était atteignable par aucun chemin : sa pulsation — le point d'interrogation qui attend — se réglait sans qu'on sache à quoi elle appartenait." },
+      { kind: "changement", text: "**Les teintes du verdict appartiennent à la capsule**, qui est ce qu'elles peignent, et non plus aux colonnes. On clique ce qu'on veut changer." },
+    ],
+  },
+  {
     version: "0.30.7",
     date: "2026-09-14",
     heure: "20:56",

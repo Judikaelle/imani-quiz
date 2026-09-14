@@ -19,6 +19,8 @@ import { BLOCS_REGLABLES, type BlocReglable, type PlacementBloc, type ReglageRev
 const BLOCS: Record<BlocReglable, { nom: string; quoi: string }> = {
   stickers: { nom: "les stickers", quoi: "« Dernière question ! » et les annonces qui ouvrent une carte." },
   enonce: { nom: "l'énoncé", quoi: "La question qui s'écrit, et son illustration." },
+  reponse: { nom: "la bonne réponse", quoi: "La carte du milieu : ce qu'il fallait répondre." },
+  capsule: { nom: "la capsule", quoi: "La réponse donnée, dans sa pastille." },
   colonnes: { nom: "les colonnes", quoi: "Les deux côtés et la bonne réponse entre eux, d'un bloc." },
   tableau: { nom: "le tableau", quoi: "Les deux scores, en tête de scène." },
   frise: { nom: "la course des temps", quoi: "Les deux coureurs, avant le décompte." },
