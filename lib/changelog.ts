@@ -136,6 +136,16 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.30.2",
+    date: "2026-09-14",
+    heure: "19:25",
+    pousseur: "Pierre",
+    title: "L'onglet a enfin une tête",
+    entries: [
+      { kind: "ajout", text: "**Le jeu a une icône d'onglet** — une carte sombre et un point d'interrogation doré. De quoi le retrouver parmi quinze onglets ouverts, ce qui n'était jusqu'ici possible qu'en lisant leurs titres." },
+    ],
+  },
+  {
     version: "0.30.1",
     date: "2026-09-13",
     heure: "13:15",
