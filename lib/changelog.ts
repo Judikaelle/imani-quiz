@@ -136,6 +136,17 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.31.4",
+    date: "2026-09-14",
+    heure: "23:41",
+    pousseur: "Pierre",
+    title: "Ce qui est vert part en ligne",
+    entries: [
+      { kind: "changement", text: "**Le déploiement suit la poussée**, dès que les vérifications sont vertes. Le geste reste séparé — une poussée refusée ne déploie rien — mais il n'attend plus qu'on le demande." },
+      { kind: "correctif", text: "**La commande de déploiement marchait sur un outil absent** : elle appelait `vercel` en supposant qu'il soit installé sur le poste. Elle le télécharge maintenant à la version épinglée, comme le faisait l'ancienne intégration continue." },
+    ],
+  },
+  {
     version: "0.31.3",
     date: "2026-09-14",
     heure: "23:29",
