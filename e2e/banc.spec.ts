@@ -282,3 +282,77 @@ test("survoler un bloc du vrai projecteur désigne son réglage", async ({ page 
   await enonce.hover();
   await expect(designes.first()).toBeVisible({ timeout: 10_000 });
 });
+
+/**
+ * La scène suit la frise DANS LES DEUX SENS.
+ *
+ * C'est la promesse du banc : l'endroit où l'on se pose sur la frise décide de
+ * ce qu'on voit. Elle ne tenait pas. L'énoncé s'écrivait une fois puis restait
+ * écrit — sa machine à écrire tenait sa propre horloge et s'arrêtait à la fin
+ * de la frappe, si bien que revenir au début montrait la question entière. Et
+ * un sticker décollé ne revenait jamais, même en se replaçant avant son
+ * apparition : on ne pouvait plus le revoir sans recharger la page.
+ *
+ * Deux défauts du même ordre — un état qui avance et ne recule pas — et c'est
+ * d'ici qu'ils se voient, puisqu'en partie l'horloge ne recule jamais.
+ */
+test("l'énoncé se remet à s'écrire quand on remonte la frise", async ({ page }) => {
+  await ouvrirLeBanc(page);
+  const piste = page.getByRole("slider", { name: "Position dans le reveal" });
+  const total = Number(await piste.getAttribute("max"));
+
+  // Ce qui est VISIBLE : le texte complet vit aussi dans la page, hors écran,
+  // pour qui l'écoute — la frappe est un effet, elle ne décide pas de ce qui
+  // est lisible.
+  const ecrit = () =>
+    page.locator('[data-bloc="enonce"] p').first().evaluate((p) =>
+      [...p.childNodes]
+        .filter((n) => !(n instanceof HTMLElement && n.classList.contains("sr-only")))
+        .map((n) => n.textContent ?? "")
+        .join("")
+        .trim(),
+    );
+
+  await piste.fill("0");
+  // Une lettre au plus : celle qui est en train de venir, encore transparente.
+  await expect.poll(() => ecrit().then((t) => t.length), { timeout: 10_000 }).toBeLessThanOrEqual(1);
+
+  await piste.fill(String(total));
+  await expect.poll(() => ecrit().then((t) => t.length), { timeout: 10_000 }).toBeGreaterThan(20);
+
+  // Et le retour, qui est tout l'objet de ce test.
+  await piste.fill("0");
+  await expect
+    .poll(() => ecrit().then((t) => t.length), { timeout: 10_000, message: "l'énoncé est resté écrit" })
+    .toBeLessThanOrEqual(1);
+});
+
+test("le sticker suit la frise, et un clic ne le fait pas disparaître", async ({ page }) => {
+  await ouvrirLeBanc(page);
+  // « Dernière question ! » n'existe que sur la dernière question du duel.
+  await page.getByLabel("cas joué").selectOption({ label: "La dernière" });
+
+  const piste = page.getByRole("slider", { name: "Position dans le reveal" });
+  // Le sticker est rendu trois fois — une pour la place qu'il réserve, deux
+  // pour ses couches — d'où le compte plutôt qu'un `.first()` qui viserait
+  // n'importe laquelle.
+  const stickers = page.locator('[data-bloc="stickers"]');
+
+  await piste.fill("0");
+  await expect.poll(() => stickers.count(), { timeout: 15_000 }).toBeGreaterThan(0);
+
+  // Un clic ne l'emporte pas. Il le décollait — or cliquer un bloc est
+  // justement le geste qui ouvre ses réglages : on perdait ce qu'on venait de
+  // désigner, pour toute la session.
+  await stickers.first().click({ force: true });
+  await page.waitForTimeout(1200);
+  expect(await stickers.count(), "le clic a décollé le sticker").toBeGreaterThan(0);
+
+  // Et la frise décide : plus loin il n'est plus là, au retour il revient.
+  await piste.fill(String(Number(await piste.getAttribute("max"))));
+  await expect.poll(() => stickers.count(), { timeout: 10_000 }).toBe(0);
+  await piste.fill("0");
+  await expect
+    .poll(() => stickers.count(), { timeout: 10_000, message: "le sticker n'est jamais revenu" })
+    .toBeGreaterThan(0);
+});

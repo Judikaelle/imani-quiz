@@ -15,8 +15,9 @@ import { CHAMPS_DU_BLOC } from "@/lib/reveal/reglages-du-bloc";
  * la colonne réserve, donc un bloc se pousse où l'on veut sans pousser ses
  * voisins.
  *
- * Les macarons, eux, se posent bien en absolu et se traînent à la souris sur
- * la scène : ils ont leur propre onglet.
+ * Les macarons ont leur ligne, eux aussi : elle pousse la COUCHE entière,
+ * là où leur onglet en place un seul. Essayer une bande plus haute ne
+ * demande donc plus de reprendre huit positions à la main.
  */
 function Placement({
   bloc,

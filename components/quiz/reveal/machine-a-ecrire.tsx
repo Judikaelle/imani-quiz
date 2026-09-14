@@ -40,29 +40,35 @@ export function MachineAEcrire({
   const ancre = useRef({ valeur: depuisMs, a: 0 });
   const [local, setLocal] = useState(depuisMs);
 
-  // On repose l'ancre, sans toucher à l'état : la boucle d'images la lira au
-  // rendu suivant, seize millisecondes plus tard.
+  /*
+   * Une seule boucle, réarmée à chaque valeur reçue.
+   *
+   * Elle était en deux morceaux : l'ancre se reposait d'un côté, la boucle
+   * tournait de l'autre et s'arrêtait à la fin de la frappe. Tant que
+   * l'horloge n'allait que vers l'avant, ça tenait. Au banc d'essai elle
+   * recule — on se replace sur la frise, on boucle un passage — et plus rien
+   * ne relisait l'ancre : l'énoncé restait écrit en entier, quel que soit
+   * l'endroit du reveal où l'on se trouvait.
+   *
+   * En réarmant la boucle sur `depuisMs`, chaque valeur reçue est rendue
+   * telle quelle, et l'extrapolation ne sert plus qu'à ce pour quoi elle
+   * existe : lisser l'attente entre deux nouvelles du serveur. La frappe
+   * finie, la boucle s'arrête encore — une image, pas soixante par seconde.
+   */
   useEffect(() => {
     ancre.current = { valeur: depuisMs, a: performance.now() };
-  }, [depuisMs]);
-
-  useEffect(() => {
     let image = 0;
     const boucle = (maintenant: number) => {
       const { valeur, a } = ancre.current;
       const ici = valeur + (a === 0 ? 0 : maintenant - a);
       setLocal(ici);
-      // La boucle s'arrête avec la frappe. Elle tournait tant que le composant
-      // vivait, c'est-à-dire pendant toute la question puis tout le
-      // projecteur : soixante rendus par seconde d'un texte qui ne bougeait
-      // plus. Une nouvelle question remonte le composant et la relance.
       if (avanceeDeFrappe(texte, ici, fenetreMs, debutMs).ecrits < texte.length) {
         image = requestAnimationFrame(boucle);
       }
     };
     image = requestAnimationFrame(boucle);
     return () => cancelAnimationFrame(image);
-  }, [texte, fenetreMs, debutMs]);
+  }, [depuisMs, texte, fenetreMs, debutMs]);
 
   const { ecrits, fraction } = avanceeDeFrappe(texte, local, fenetreMs, debutMs);
   const fini = ecrits >= texte.length;

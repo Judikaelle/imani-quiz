@@ -136,6 +136,22 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.31.1",
+    date: "2026-09-14",
+    heure: "22:27",
+    pousseur: "Pierre",
+    title: "La scène suit la frise, dans les deux sens",
+    entries: [
+      { kind: "correctif", text: "**L'énoncé se remet à s'écrire quand on remonte la frise.** Il s'écrivait une fois puis restait écrit : sa machine à écrire tenait sa propre horloge et s'arrêtait à la fin de la frappe. Revenir au début du reveal montrait donc la question entière." },
+      { kind: "correctif", text: "**Un sticker ne disparaît plus pour de bon au Banc d'essai.** Le clic qui ouvre ses réglages le décollait aussi — on perdait ce qu'on venait de désigner, sans retour possible. Sous horloge imposée, c'est la frise qui décide seule de ce qui est à l'écran." },
+      { kind: "correctif", text: "**Un bloc déplacé n'est plus coupé par la colonne de lecture.** Le rognage vivait sur elle : pousser un bloc vers les marges — là où vivent les macarons — le tronquait net. Il est passé au bord de l'écran, qui est la seule limite vraie." },
+      { kind: "correctif", text: "**Cliquer un macaron montre enfin ses réglages.** Le panneau d'un bloc couvrait les onglets, et masquait celui qu'on venait justement d'ouvrir." },
+      { kind: "changement", text: "**L'espace lit et met en pause**, comme partout ailleurs. Le temps suivant passe à la flèche droite — et la flèche gauche, qui manquait, revient au temps d'avant." },
+      { kind: "ajout", text: "**Les macarons ont leur catégorie**, comme les autres blocs : elle pousse la couche entière, là où leur onglet en place un seul. Essayer une bande plus haute ne demande plus de reprendre huit positions à la main." },
+      { kind: "ajout", text: "**Une palette d'emojis pour les macarons** : vingt-quatre à essayer d'un clic, sans ouvrir le sélecteur du système. Le champ reste libre." },
+    ],
+  },
+  {
     version: "0.31.0",
     date: "2026-09-14",
     heure: "22:08",
