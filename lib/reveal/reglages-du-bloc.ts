@@ -89,9 +89,7 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     nom: "la course des temps",
     quoi: "Les deux coureurs, glissés avant le décompte quand les deux ont juste.",
     tailles: [],
-    // Elle peint ses deux couloirs en dur, sans lire le profil : proposer une
-    // teinte ici donnerait un champ qui ne peint rien.
-    couleurs: [],
+    couleurs: ["couleurMien", "couleurSien"],
     cartons: [],
     animations: ["foulee", "pop", "drop"],
     sources: ["components/quiz/reveal/time-duel.tsx"],
@@ -100,11 +98,12 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     nom: "la courbe",
     quoi: "Le graphique des scores, qui ferme la dernière question — ou surgit sur un dépassement.",
     tailles: [],
-    // Même chose : candy-p1 et candy-p2 y sont écrits en dur.
-    couleurs: [],
+    couleurs: ["couleurMien", "couleurSien"],
     cartons: [],
     animations: ["drop"],
-    sources: ["components/quiz/duel-reveal.tsx"],
+    // Deux fichiers : le graphique se dessine dans le sien, mais c'est le
+    // projecteur qui lui pose sa classe d'entrée.
+    sources: ["components/quiz/duel-chart.tsx", "components/quiz/duel-reveal.tsx"],
   },
 };
 

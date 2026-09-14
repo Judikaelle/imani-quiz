@@ -1,5 +1,7 @@
 "use client";
 
+import { REGLAGE_ACTIF, type ReglageApparence } from "@/lib/reveal/reglage";
+
 /**
  * Score cumulé des deux joueurs, question par question.
  *
@@ -20,6 +22,7 @@ export function DuelChart({
   them,
   upTo,
   className = "",
+  apparence = REGLAGE_ACTIF.apparence,
 }: {
   /** Points gagnés à chaque question, dans l'ordre. */
   mine: number[];
@@ -29,6 +32,8 @@ export function DuelChart({
   /** Ne tracer que jusqu'à cette question incluse — le graphe se dessine au fil du reveal. */
   upTo?: number;
   className?: string;
+  /** Les teintes des deux joueurs, du profil en cours — voir TimeDuel. */
+  apparence?: ReglageApparence;
 }) {
   const count = Math.min(mine.length, theirs.length);
   const limit = Math.max(0, Math.min(upTo ?? count, count));
@@ -58,8 +63,8 @@ export function DuelChart({
       .join(" ");
 
   const series = [
-    { name: me, cum: cumMine, color: "var(--candy-p1)" },
-    { name: them, cum: cumTheirs, color: "var(--candy-p2)" },
+    { name: me, cum: cumMine, color: apparence.couleurMien },
+    { name: them, cum: cumTheirs, color: apparence.couleurSien },
   ];
 
   // Première question où la tête change — le seul événement que ce graphe
@@ -79,11 +84,11 @@ export function DuelChart({
     <div className={`flex flex-col ${className}`}>
       <div className="mb-1 flex shrink-0 justify-center gap-4 text-xs font-bold">
         <span className="flex items-center gap-1.5">
-          <i className="size-3 rounded-full" style={{ background: "var(--candy-p1)" }} />
+          <i className="size-3 rounded-full" style={{ background: apparence.couleurMien }} />
           {me}
         </span>
         <span className="flex items-center gap-1.5">
-          <i className="size-3 rounded-full" style={{ background: "var(--candy-p2)" }} />
+          <i className="size-3 rounded-full" style={{ background: apparence.couleurSien }} />
           {them}
         </span>
       </div>
