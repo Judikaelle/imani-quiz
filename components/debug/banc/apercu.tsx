@@ -1,9 +1,10 @@
 "use client";
 
-import { type PointerEvent as ReactPointerEvent, useEffect, useState } from "react";
+import { type PointerEvent as ReactPointerEvent, useEffect, useRef, useState } from "react";
 import { HAUTEUR_DE_REFERENCE, LARGEUR_DE_REFERENCE, SceneReelle } from "@/components/debug/banc/scene-reelle";
 import { CoucheDeMacarons } from "@/components/quiz/reveal/stickers";
 import { activeGroup, type RevealShown, shownAt, stepAt } from "@/lib/duel/reveal-script";
+import { aimanter, boucleDuTemps, bornerBoucle, type Boucle } from "@/lib/reveal/boucle";
 import type { MacaronRendu } from "@/lib/reveal/macarons";
 import type { QuestionDuBanc } from "@/lib/reveal/partie-fabriquee";
 import type { ReglageReveal } from "@/lib/reveal/reglage";
@@ -61,6 +62,8 @@ export function Apercu({
   vise,
   questions,
   index,
+  boucle,
+  onBoucle,
 }: {
   q: QuestionDuBanc;
   macarons: MacaronRendu[];
@@ -85,10 +88,15 @@ export function Apercu({
   /** Toutes les questions fabriquées : le vrai projecteur les lit d'un bloc. */
   questions: QuestionDuBanc[];
   index: number;
+  /** Le passage marqué pour être rejoué sans fin, s'il y en a un. */
+  boucle: Boucle | null;
+  onBoucle: (b: Boucle | null) => void;
 }) {
   // La largeur du cadre donne l'échelle de la vraie scène : elle est dessinée
   // pour un écran, et le banc lui en laisse une part.
   const [largeur, setLargeur] = useState(0);
+  /** Le point de départ du geste en cours sur la bande de boucle, en ms. */
+  const departDuGeste = useRef<number | null>(null);
   useEffect(() => {
     const cadre = cadreRef.current;
     if (!cadre) return;
@@ -177,11 +185,90 @@ export function Apercu({
             aria-label="Position dans le reveal"
             className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
           />
+          {boucle && (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 border-x-2"
+              style={{
+                left: `${(boucle.debut / Math.max(1, total)) * 100}%`,
+                width: `${((boucle.fin - boucle.debut) / Math.max(1, total)) * 100}%`,
+                borderColor: "var(--candy-magic)",
+                background: "color-mix(in srgb, var(--candy-magic) 22%, transparent)",
+              }}
+            />
+          )}
           <span
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 w-[3px]"
             style={{ left: `${Math.min(100, (t / Math.max(1, total)) * 100)}%`, background: "var(--candy-gold)" }}
           />
+        </div>
+
+        {/*
+          La bande de boucle, sous la piste et non dessus : le curseur de
+          position occupe déjà toute la piste, et deux gestes sur le même
+          rectangle donnent un outil où l'on n'ose plus rien toucher.
+
+          Un clic marque LE temps qu'on désigne — c'est le geste de tous les
+          jours — un glisser trace un passage libre, et un double-clic défait.
+        */}
+        <div
+          role="slider"
+          tabIndex={0}
+          aria-label="Passage à rejouer en boucle"
+          aria-valuemin={0}
+          aria-valuemax={total}
+          aria-valuenow={boucle?.debut ?? 0}
+          aria-valuetext={boucle ? `de ${(boucle.debut / 1000).toFixed(1)} à ${(boucle.fin / 1000).toFixed(1)} secondes` : "aucun passage marqué"}
+          onKeyDown={(e) => {
+            // Au clavier : le temps courant se boucle, Échap défait. Tracer un
+            // intervalle à la flèche n'aurait servi personne.
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              onBoucle(boucleDuTemps(q.bornes, total, t));
+            }
+            if (e.key === "Escape") onBoucle(null);
+          }}
+          onDoubleClick={() => onBoucle(null)}
+          onPointerDown={(ev) => {
+            const r = ev.currentTarget.getBoundingClientRect();
+            const ms = aimanter(((ev.clientX - r.left) / r.width) * total, q.bornes, total * 0.02);
+            departDuGeste.current = ms;
+            ev.currentTarget.setPointerCapture(ev.pointerId);
+          }}
+          onPointerMove={(ev) => {
+            const depart = departDuGeste.current;
+            if (depart === null) return;
+            const r = ev.currentTarget.getBoundingClientRect();
+            const ms = aimanter(((ev.clientX - r.left) / r.width) * total, q.bornes, total * 0.02);
+            onBoucle(bornerBoucle({ debut: depart, fin: ms }, total));
+          }}
+          onPointerUp={(ev) => {
+            const depart = departDuGeste.current;
+            departDuGeste.current = null;
+            if (depart === null) return;
+            const r = ev.currentTarget.getBoundingClientRect();
+            const ms = aimanter(((ev.clientX - r.left) / r.width) * total, q.bornes, total * 0.02);
+            // Un geste qui n'a pas bougé est un clic : on boucle le temps visé.
+            if (Math.abs(ms - depart) < 100) onBoucle(boucleDuTemps(q.bornes, total, depart));
+          }}
+          className="relative h-5 cursor-ew-resize rounded-lg border-2 border-border bg-card"
+        >
+          {boucle ? (
+            <span
+              aria-hidden="true"
+              className="absolute inset-y-0 rounded-[0.3rem]"
+              style={{
+                left: `${(boucle.debut / Math.max(1, total)) * 100}%`,
+                width: `${((boucle.fin - boucle.debut) / Math.max(1, total)) * 100}%`,
+                background: "var(--candy-magic)",
+              }}
+            />
+          ) : (
+            <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-[0.6rem] font-bold text-muted-foreground">
+              clic : boucler ce temps · glisser : tracer un passage
+            </span>
+          )}
         </div>
         <p className="flex flex-wrap items-baseline gap-x-4 text-[0.7rem] text-muted-foreground">
           <span className="font-mono">
@@ -193,6 +280,14 @@ export function Apercu({
           <span>
             scénario : <b className="text-foreground">{q.script.id}</b>
           </span>
+          {boucle && (
+            <span>
+              boucle :{" "}
+              <b style={{ color: "var(--candy-magic)" }}>
+                {(boucle.debut / 1000).toFixed(1)} → {(boucle.fin / 1000).toFixed(1)} s
+              </b>
+            </span>
+          )}
         </p>
       </div>
     </div>
