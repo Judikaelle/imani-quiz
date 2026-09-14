@@ -101,7 +101,9 @@ describe("les temps d'un bloc", () => {
     const scenario = cles("question", "revelation", "points", "frise");
     assert.deepEqual(tempsDuBloc("enonce", scenario), ["question"]);
     assert.deepEqual(tempsDuBloc("colonnes", scenario), ["revelation"]);
-    assert.deepEqual(tempsDuBloc("tableau", scenario), ["points"]);
+    // Le décompte porte le temps, le tableau le suit.
+    assert.deepEqual(tempsDuBloc("decompte", scenario), ["points"]);
+    assert.deepEqual(tempsDuBloc("tableau", scenario), []);
     // La frise n'a pas de bloc sur cette scène : elle ne suit personne.
     assert.deepEqual(tempsDuBloc("stickers", scenario), []);
     // La frise et la courbe ont désormais leur bloc, elles aussi.
@@ -112,7 +114,7 @@ describe("les temps d'un bloc", () => {
     // « Le pari perdu » a son propre décompte : c'est celui-là qu'il faut
     // proposer, sinon on tourne un curseur sans que rien ne bouge.
     const pariPerdu = cles("question", "pariPerdu.miseDuHardi", "pariPerdu.verdict", "pariPerdu.points");
-    assert.deepEqual(tempsDuBloc("tableau", pariPerdu), ["pariPerdu.points"]);
+    assert.deepEqual(tempsDuBloc("decompte", pariPerdu), ["pariPerdu.points"]);
     assert.deepEqual(tempsDuBloc("colonnes", pariPerdu), ["pariPerdu.miseDuHardi", "pariPerdu.verdict"]);
   });
 

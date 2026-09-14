@@ -44,6 +44,7 @@ const ONGLETS = [
   ["apparence", "Apparence"],
   ["placement", "Placement"],
   ["animations", "Animations"],
+  ["stickers", "Stickers"],
   ["macarons", "Macarons"],
   ["profils", "Profils"],
 ] as const;
@@ -486,6 +487,25 @@ export function Banc() {
         {!blocChoisi && onglet === "apparence" && <PanneauApparence reglage={reglage} onChange={poser} />}
         {!blocChoisi && onglet === "placement" && <PanneauPlacement reglage={reglage} onChange={poser} />}
         {!blocChoisi && onglet === "animations" && <PanneauAnimations reglage={reglage} onChange={poser} />}
+        {/*
+          Les stickers ont leur onglet, comme les macarons.
+          On les réglait en cliquant l'un d'eux sur la scène — encore
+          fallait-il qu'il y en ait un à l'écran, or « Dernière question ! » ne
+          paraît que sur la dernière question et pendant deux secondes. Un
+          réglage qu'on ne peut atteindre qu'en attrapant ce qui passe n'est
+          pas un réglage. L'onglet montre le même panneau que le clic : c'est
+          un chemin de plus vers la même chose, pas une seconde façon de la
+          régler.
+        */}
+        {!blocChoisi && onglet === "stickers" && (
+          <PanneauDuBloc
+            bloc="stickers"
+            reglage={reglage}
+            onChange={poser}
+            clesDuScenario={q.script.steps.map((e) => e.cle)}
+            onFermer={() => setOnglet("temps")}
+          />
+        )}
         {!blocChoisi && onglet === "macarons" && (
           <PanneauMacarons
             reglage={reglage}
