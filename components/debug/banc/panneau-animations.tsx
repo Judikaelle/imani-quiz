@@ -1,7 +1,7 @@
 "use client";
 
 import { ChampCss, CurseurValeur, Groupe } from "@/components/debug/banc/controles";
-import { MOT_DE_LANIMATION } from "@/lib/reveal/lexique";
+import { BORNES_DUNE_ANIMATION, MOT_DE_LANIMATION } from "@/lib/reveal/lexique";
 import { type NomDAnimation, NOMS_DANIMATION, REGLAGE_DEFAUT, type ReglageReveal } from "@/lib/reveal/reglage";
 
 /**
@@ -42,10 +42,7 @@ export function PanneauAnimations({
             quoi="À zéro, l'animation ne joue plus — de quoi voir ce qu'elle apportait."
             valeur={reglage.animations[nom].dureeMs}
             defaut={REGLAGE_DEFAUT.animations[nom].dureeMs}
-            min={0}
-            max={4000}
-            pas={20}
-            unite="ms"
+            {...BORNES_DUNE_ANIMATION}
             onChange={(dureeMs) => poser(nom, { dureeMs })}
           />
           <ChampCss

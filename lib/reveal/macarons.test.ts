@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import type { ContexteMacaron } from "./declencheur";
-import { type ContextesDuDuel, macaronsRendus } from "./macarons";
+import { type ContextesDuDuel, idUnique, macaronsRendus } from "./macarons";
 import type { MacaronDef } from "./reglage";
 
 function ctx(suite: Partial<ContexteMacaron> = {}): ContexteMacaron {
@@ -120,5 +120,27 @@ describe("macaronsRendus — le forçage du Banc", () => {
     const vide: ContextesDuDuel = { mien: ctx(), sien: ctx() };
     const rendus = macaronsRendus([macaron({ id: "a" }), macaron({ id: "b" })], vide, 4, (id) => id === "a");
     assert.deepEqual([...new Set(rendus.map((m) => m.id))], ["a"]);
+  });
+});
+
+describe("un identifiant que le catalogue ne porte pas", () => {
+  it("laisse tel quel ce qui est libre", () => {
+    assert.equal(idUnique(["serie", "podium"], "eclair"), "eclair");
+  });
+
+  it("numérote ce qui est pris", () => {
+    // Le cas qui se produit tout seul : « Dupliquer », deux fois, sur le même
+    // macaron. Les deux copies portaient le même identifiant.
+    assert.equal(idUnique(["serie"], "serie"), "serie-2");
+    assert.equal(idUnique(["serie", "serie-2"], "serie"), "serie-3");
+  });
+
+  it("repart de la racine plutôt que d'empiler les numéros", () => {
+    // Dupliquer une copie : `serie-2-2` serait illisible au troisième tour.
+    assert.equal(idUnique(["serie", "serie-2"], "serie-2"), "serie-3");
+  });
+
+  it("ne confond pas un identifiant qui finit par un chiffre collé", () => {
+    assert.equal(idUnique(["top10"], "top10"), "top10-2");
   });
 });

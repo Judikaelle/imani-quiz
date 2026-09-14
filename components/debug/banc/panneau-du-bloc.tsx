@@ -5,6 +5,9 @@ import { ChampCss, CurseurValeur, Groupe } from "@/components/debug/banc/control
 import type { CleDeTemps } from "@/lib/duel/reveal-script";
 import {
   BORNES_DE_LAPPARENCE,
+  BORNES_DUNE_ANIMATION,
+  BORNES_DU_STICKER,
+  BORNES_DU_TEMPS,
   MOT_DE_LANIMATION,
   MOT_DE_LAPPARENCE,
   MOT_DU_PLACEMENT,
@@ -149,10 +152,7 @@ export function PanneauDuBloc({
               cle={bloc}
               valeur={lireTemps(reglage, cle)}
               defaut={lireTemps(REGLAGE_DEFAUT, cle)}
-              min={0}
-              max={9000}
-              pas={100}
-              unite="ms"
+              {...BORNES_DU_TEMPS}
               onChange={(v) => onChange(poserTemps(reglage, cle, v))}
             />
           ))}
@@ -169,10 +169,7 @@ export function PanneauDuBloc({
               cle={bloc}
               valeur={reglage.stickers[cle]}
               defaut={REGLAGE_DEFAUT.stickers[cle]}
-              min={0}
-              max={10_000}
-              pas={100}
-              unite="ms"
+              {...BORNES_DU_STICKER}
               onChange={(v) => poserSticker(cle, v)}
             />
           ))}
@@ -209,10 +206,7 @@ export function PanneauDuBloc({
                 quoi={`${MOT_DE_LANIMATION[nom].quoi} À zéro, elle ne joue plus.`}
                 valeur={reglage.animations[nom].dureeMs}
                 defaut={REGLAGE_DEFAUT.animations[nom].dureeMs}
-                min={0}
-                max={4000}
-                pas={20}
-                unite="ms"
+                {...BORNES_DUNE_ANIMATION}
                 onChange={(dureeMs) => poserAnimation(nom, { dureeMs })}
               />
               <ChampCss

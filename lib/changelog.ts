@@ -136,6 +136,21 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.30.10",
+    date: "2026-09-14",
+    heure: "21:05",
+    pousseur: "Pierre",
+    title: "Passe de revue sur le Banc",
+    entries: [
+      { kind: "correctif", text: "**Les curseurs de temps ont les gestes des autres** : double-clic pour revenir au défaut, double-clic sur la valeur pour la taper. Ils avaient leur propre curseur, resté en arrière — et ce sont ceux qu'on tourne le plus." },
+      { kind: "correctif", text: "**Espace sur la bande de boucle ne fait plus deux choses** : il marquait le passage ET avançait d'un temps. Les raccourcis du Banc se taisent aussi tant qu'une fenêtre est ouverte." },
+      { kind: "correctif", text: "**Dupliquer deux fois le même macaron donnait deux fois le même identifiant.** Rien ne le disait, et les dégâts arrivaient ailleurs : le halo désignait les deux quand on en survolait un." },
+      { kind: "correctif", text: "**Un macaron ne peut plus perdre son identifiant.** Vidé, il disparaissait au rechargement suivant — le champ le dit maintenant, et rend le nom d'avant." },
+      { kind: "changement", text: "**La marque de boucle s'oublie en changeant de question**, où le même intervalle ne désignait plus rien. L'interrupteur reste mis, et la lecture boucle alors sur la scène entière." },
+      { kind: "changement", text: "**Le délai d'entrée d'un macaron est un curseur comme les autres**, et les bornes de chaque réglage sont écrites une seule fois : deux panneaux proposaient le même curseur avec les siennes." },
+    ],
+  },
+  {
     version: "0.30.9",
     date: "2026-09-14",
     heure: "21:01",

@@ -124,21 +124,26 @@ export function ChampCouleur({
     () => false,
   );
 
-  const rvb = useMemo(() => (surLeClient ? resoudre(valeur) : null), [surLeClient, valeur]);
-  const fond = useMemo(() => (surLeClient ? resoudre("var(--background)") : null), [surLeClient]);
+  // Rien n'est résolu tant que la roue est fermée. Chaque résolution est un
+  // calcul de style forcé, et le panneau d'apparence porte quatre champs qui
+  // en demandaient chacun quatre — seize à chaque frappe dans un champ de
+  // texte, pour des chiffres que personne ne regardait.
+  const actif = surLeClient && ouvert;
+  const rvb = useMemo(() => (actif ? resoudre(valeur) : null), [actif, valeur]);
+  const fond = useMemo(() => (actif ? resoudre("var(--background)") : null), [actif]);
 
   // `voisines` est reconstruit à chaque rendu du parent : le comparer par son
   // contenu, et non par sa référence, évite de tout recalculer pour rien.
   const signatureDesVoisines = JSON.stringify(voisines);
   const voisinesRvb = useMemo(() => {
-    if (!surLeClient) return [];
+    if (!actif) return [];
     return (JSON.parse(signatureDesVoisines) as { nom: string; valeur: string }[])
       .map(({ nom, valeur: v }) => {
         const c = resoudre(v);
         return c ? { nom, rvb: c } : null;
       })
       .filter((x): x is { nom: string; rvb: Rvb } => x !== null);
-  }, [surLeClient, signatureDesVoisines]);
+  }, [actif, signatureDesVoisines]);
 
   const tsl = rvb ? versTsl(rvb) : null;
 

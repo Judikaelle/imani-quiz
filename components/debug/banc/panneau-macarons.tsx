@@ -1,6 +1,11 @@
 "use client";
 
+import { useState } from "react";
+
+import { CurseurValeur } from "@/components/debug/banc/controles";
 import { phraseDuDeclencheur, VARIABLES } from "@/lib/reveal/declencheur";
+import { NOM_DU_CHAPITRE } from "@/lib/reveal/lexique";
+import { idUnique } from "@/lib/reveal/macarons";
 import type {
   CibleMacaron,
   MacaronDef,
@@ -30,8 +35,6 @@ const CIBLES: [CibleMacaron, string][] = [
   ["meneur", "qui mène"],
   ["traine", "qui traîne"],
 ];
-
-const GROUPES = ["question", "confiance", "réponse", "tableau", "graphe"];
 
 const champ = "w-full rounded-lg border-[3px] border-border bg-card px-2 py-1.5 text-xs font-bold";
 const etiquette = "text-[0.6rem] font-black uppercase tracking-[0.12em] text-muted-foreground";
@@ -64,6 +67,10 @@ export function PanneauMacarons({
 }) {
   const macarons = reglage.macarons;
   const m = macarons[selection];
+  /** L'identifiant en cours de frappe, tant qu'il n'est pas validé. */
+  const [idEcrit, setIdEcrit] = useState<string | null>(null);
+  const pris = macarons.filter((_, i) => i !== selection).map((x) => x.id);
+  const idValide = idEcrit === null || (idEcrit.trim() !== "" && !pris.includes(idEcrit.trim()));
 
   // Survol pour la souris, focus pour la manette. Posé sur l'éditeur entier
   // plutôt que champ par champ : ils règlent tous le même macaron, et un
@@ -80,7 +87,7 @@ export function PanneauMacarons({
 
   const ajouter = () => {
     const nouveau: MacaronDef = {
-      id: `macaron-${macarons.length + 1}`,
+      id: idUnique(macarons.map((x) => x.id), `macaron-${macarons.length + 1}`),
       emoji: "✨",
       texte: "",
       tone: "var(--candy-gold)",
@@ -101,7 +108,7 @@ export function PanneauMacarons({
   };
 
   const dupliquer = () => {
-    const copie = { ...m, id: `${m.id}-2` };
+    const copie = { ...m, id: idUnique(macarons.map((x) => x.id), m.id) };
     onChange({ ...reglage, macarons: [...macarons.slice(0, selection + 1), copie, ...macarons.slice(selection + 1)] });
     onSelection(selection + 1);
   };
@@ -155,7 +162,31 @@ export function PanneauMacarons({
             <input className={`${champ} text-center text-base`} value={m.emoji} maxLength={4} onChange={(e) => poser({ emoji: e.target.value })} aria-label="Emoji" />
             <input className={champ} value={m.texte} placeholder="texte — gabarit : ×{serie}" onChange={(e) => poser({ texte: e.target.value })} aria-label="Texte" />
           </div>
-          <input className={champ} value={m.id} onChange={(e) => poser({ id: e.target.value })} aria-label="Identifiant" />
+          {/*
+            L'identifiant se tape en brouillon, et ne s'applique qu'une fois
+            le champ quitté. Écrit lettre par lettre, il passait par des états
+            vides ou déjà pris : un macaron sans identifiant est jeté au
+            rechargement — le brouillon du Banc repasse par la fusion — et deux
+            macarons qui en partagent un se désignent l'un pour l'autre.
+          */}
+          <input
+            className={champ}
+            style={idValide ? undefined : { borderColor: "var(--candy-lose)" }}
+            value={idEcrit ?? m.id}
+            onChange={(ev) => setIdEcrit(ev.target.value)}
+            onBlur={() => {
+              const voulu = (idEcrit ?? "").trim();
+              if (voulu !== "" && !pris.includes(voulu)) poser({ id: voulu });
+              setIdEcrit(null);
+            }}
+            aria-label="Identifiant"
+            aria-invalid={!idValide}
+          />
+          {!idValide && (
+            <p className="-mt-2 text-[0.65rem] font-bold" style={{ color: "var(--candy-lose)" }}>
+              {(idEcrit ?? "").trim() === "" ? "Un macaron sans identifiant serait perdu au rechargement." : "Un autre macaron porte déjà cet identifiant."}
+            </p>
+          )}
 
           <p className={etiquette}>Ton</p>
           <div className="flex gap-2">
@@ -242,7 +273,7 @@ export function PanneauMacarons({
               onChange={(e) => poser({ apparition: { ...m.apparition, groupe: Number(e.target.value) as MacaronDef["apparition"]["groupe"] } })}
               aria-label="Chapitre d'apparition"
             >
-              {GROUPES.map((g, i) => (
+              {NOM_DU_CHAPITRE.map((g, i) => (
                 <option key={g} value={i}>
                   dès « {g} »
                 </option>
@@ -254,23 +285,20 @@ export function PanneauMacarons({
               ))}
             </select>
           </div>
-          <div className="grid grid-cols-[1fr_auto] items-baseline gap-2">
-            <label className="text-xs font-bold" htmlFor="mac-delai">
-              délai d&apos;entrée
-            </label>
-            <output className="font-mono text-[0.7rem]" style={{ color: "var(--candy-gold)" }}>
-              {m.apparition.delaiMs} ms
-            </output>
-          </div>
-          <input
-            id="mac-delai"
-            type="range"
+          {/* Un curseur comme les autres : il avait le sien, sans double-clic
+              pour revenir au défaut ni frappe au clavier, alors que tout le
+              reste du Banc les a. */}
+          <CurseurValeur
+            libelle="délai d'entrée"
+            cle="macaron"
+            quoi="Après le chapitre choisi, avant que le macaron n'arrive."
+            valeur={m.apparition.delaiMs}
+            defaut={0}
             min={0}
             max={1500}
-            step={50}
-            value={m.apparition.delaiMs}
-            onChange={(e) => poser({ apparition: { ...m.apparition, delaiMs: Number(e.target.value) } })}
-            style={{ accentColor: "var(--candy-gold)" }}
+            pas={50}
+            unite="ms"
+            onChange={(delaiMs) => poser({ apparition: { ...m.apparition, delaiMs } })}
           />
 
           <p className={etiquette}>Position</p>
