@@ -146,10 +146,22 @@ en viser une part reste la bonne façon de s'en servir —
 `npm run e2e -- e2e/duel.spec.ts --project=chromium` — pour avoir l'échec tout
 de suite, avec ses traces et ses captures, plutôt qu'au moment de pousser.
 
-## Déployer est un second geste
+## Déployer suit la poussée, quand tout est vert
 
-Pousser met à l'abri ; déployer sert aux joueurs. Le hook ne déploie donc pas :
-`npm run deployer` le fait, quand on l'a décidé.
+`npm run deployer` — et **systématiquement** : dès que le hook a laissé passer
+une poussée, la version part en production. C'est le choix de Pierre du
+14 septembre 2026, et il se tient depuis que la porte est le hook lui-même :
+ce qui a franchi l'identité, le lint, les tests, la construction et les 108
+parcours n'a pas de raison d'attendre.
+
+Le geste reste séparé de `git push`, et ce n'est pas une nuance : une poussée
+refusée ne doit rien déployer, et il arrive qu'on pousse sans vouloir servir —
+un profil de travail, une bascule à finir. Coudre les deux enlèverait ce
+choix.
+
+**Dire la version servie, et l'avoir vérifiée.** Le vert du déploiement ne
+prouve pas que les joueurs l'ont : Vercel peut refuser après coup, et l'a
+fait. On lit donc la version sur la page avant de dire qu'elle est en ligne.
 
 **Seul le propriétaire du compte Vercel peut le lancer.** Vercel refuse de
 construire un commit dont l'auteur n'est pas membre de l'équipe, et l'offre
