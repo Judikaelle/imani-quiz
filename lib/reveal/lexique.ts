@@ -86,6 +86,14 @@ export interface Bornes {
   unite: string;
 }
 
+/**
+ * Les bornes d'une durée. Neuf secondes pour un temps du scénario, dix pour un
+ * sticker : au-delà on ne règle plus un rythme, on fait une pause.
+ */
+export const BORNES_DU_TEMPS: Bornes = { min: 0, max: 9000, pas: 100, unite: "ms" };
+export const BORNES_DU_STICKER: Bornes = { min: 0, max: 10_000, pas: 100, unite: "ms" };
+export const BORNES_DUNE_ANIMATION: Bornes = { min: 0, max: 4000, pas: 20, unite: "ms" };
+
 type CleDeTaille = { [K in keyof ReglageApparence]: ReglageApparence[K] extends number ? K : never }[keyof ReglageApparence];
 
 export const BORNES_DE_LAPPARENCE: Record<CleDeTaille, Bornes> = {
@@ -124,6 +132,15 @@ export const MOT_DU_PLACEMENT = {
   dy: { nom: "décalage vertical", quoi: "En pourcents de sa hauteur, vers le bas." },
   echelle: { nom: "échelle", quoi: "Sa taille, sans toucher à la place qu'il réserve autour de lui." },
 } satisfies Record<"dx" | "dy" | "echelle", Mot>;
+
+/**
+ * Le nom des cinq chapitres du reveal, dans l'ordre de `RevealGroup`.
+ *
+ * La piste les colore, le panneau des macarons les propose comme moment
+ * d'apparition : deux listes identiques, écrites chacune dans son fichier,
+ * dont l'une aurait fini par ne plus dire la même chose que l'autre.
+ */
+export const NOM_DU_CHAPITRE = ["question", "confiance", "réponse", "tableau", "graphe"] as const;
 
 /** Le nom court d'un temps, pour une liste où le scénario est déjà connu. */
 export function nomDuTemps(cle: CleDeTemps): string {

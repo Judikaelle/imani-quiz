@@ -94,3 +94,27 @@ export function macaronsRendus(
   }
   return sortie;
 }
+
+/**
+ * Un identifiant que le catalogue ne porte pas encore.
+ *
+ * « Dupliquer » ajoutait `-2` au nom d'origine : dupliquer deux fois le même
+ * macaron donnait donc deux `serie-2`. Rien ne le disait — l'identifiant ne
+ * s'affiche pas dans la liste — et les conséquences arrivaient plus tard,
+ * ailleurs : deux clés React identiques, et le halo du Banc qui désignait les
+ * deux macarons quand on en survolait un.
+ *
+ * On compte à partir de deux, parce que le premier n'a pas de numéro : la
+ * copie de `serie` est `serie-2`, et la copie suivante `serie-3`.
+ */
+export function idUnique(pris: readonly string[], souhaite: string): string {
+  const occupes = new Set(pris);
+  if (!occupes.has(souhaite)) return souhaite;
+  // Un identifiant déjà numéroté repart de sa racine, sinon les copies de
+  // copies s'appellent `serie-2-2-2`.
+  const racine = /^(.*)-\d+$/.exec(souhaite)?.[1] ?? souhaite;
+  for (let n = 2; ; n++) {
+    const essai = `${racine}-${n}`;
+    if (!occupes.has(essai)) return essai;
+  }
+}

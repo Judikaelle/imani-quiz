@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { marque, memeCible, type Vise } from "@/lib/reveal/vise";
 
 /**
  * Les briques communes aux panneaux du Banc.
@@ -50,6 +51,10 @@ export function CurseurValeur({
   pas,
   unite,
   defaut,
+  cible,
+  onVise,
+  vise,
+  employe = true,
 }: {
   libelle: string;
   /**
@@ -72,6 +77,19 @@ export function CurseurValeur({
   unite: string;
   /** La valeur du profil par défaut. Absente, le double-clic n'a rien vers quoi revenir. */
   defaut?: number;
+  /**
+   * Ce que ce curseur change, pour le désigner sur la scène.
+   *
+   * Réservé aux réglages dont l'effet n'est PAS sous les yeux — une durée, qui
+   * ne se voit qu'au moment où elle court. Une taille ou une teinte se passe
+   * de halo : il masquerait justement ce qu'on cherche à juger.
+   */
+  cible?: Vise;
+  onVise?: (v: Vise) => void;
+  /** Ce qu'on survole ailleurs : si c'est ce curseur, il s'allume à son tour. */
+  vise?: Vise;
+  /** Le scénario affiché emploie-t-il ce réglage ? Sinon le curseur s'éteint. */
+  employe?: boolean;
 }) {
   const id = `v-${[cle, libelle].filter(Boolean).join("-").replace(/\s+/g, "-")}`;
   const [saisie, setSaisie] = useState<string | null>(null);
@@ -92,11 +110,31 @@ export function CurseurValeur({
   const affiche = unite === "×" ? `×${valeur.toFixed(2)}` : `${valeur} ${unite}`;
   const auDefaut = defaut !== undefined && valeur === defaut;
 
+  // Le survol POUR LA SOURIS, le focus POUR LA MANETTE : son navigateur donne
+  // le focus sans jamais survoler quoi que ce soit, et l'outil serait muet
+  // pour qui règle une manette en main.
+  const designe = cible
+    ? {
+        onMouseEnter: () => onVise?.(cible),
+        onMouseLeave: () => onVise?.(null),
+        onFocus: () => onVise?.(cible),
+        onBlur: () => onVise?.(null),
+      }
+    : {};
+
   return (
-    <div className="flex flex-col gap-0.5">
+    // Éteint quand le scénario affiché n'emploie pas ce réglage : le tourner
+    // ne montrerait rien, et on chercherait la panne du mauvais côté. « Le
+    // pari perdu » a son propre décompte ; celui du déroulé ordinaire ne le
+    // touche pas.
+    <div
+      className={`flex flex-col gap-0.5 rounded-lg${employe ? "" : " opacity-40"}${marque(cible ? memeCible(vise ?? null, cible) : false)}`}
+      {...designe}
+    >
       <div className="grid grid-cols-[1fr_auto] items-baseline gap-2">
         <label className="text-xs font-bold" htmlFor={id}>
           {libelle}
+          {!employe && <span className="ml-1.5 font-normal text-muted-foreground">· hors de ce scénario</span>}
         </label>
         {saisie !== null ? (
           <input
