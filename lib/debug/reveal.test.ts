@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { DEBUG_REVEAL_MAX, assainirReglages, reglagesAleatoires } from "@/lib/debug/reveal";
+import { DEBUG_REVEAL_MAX, ajuster, assainirReglages, formatsProposes, reglagesAleatoires } from "@/lib/debug/reveal";
 
 /** Un tirage sans hasard : la suite est connue, donc le résultat aussi. */
 function alea(valeurs: number[]) {
@@ -69,5 +69,35 @@ describe("parties de debug — assainissement", () => {
       lui: { juste: true, confiance: "medium" as const, ms: 2 },
     }));
     assert.equal(assainirReglages(trop, 15_000).length, DEBUG_REVEAL_MAX);
+  });
+});
+
+describe("les formats proposés par le formulaire", () => {
+  it("rattrape la longueur du moment quand elle n'est pas un format", () => {
+    // Les cas écrits d'avance du Banc font quatre questions : sans ce
+    // rattrapage le réglage n'aurait aucun cran allumé, et un réglage qui
+    // n'affiche pas ce qu'il vaut est pire qu'un réglage absent.
+    assert.deepEqual(formatsProposes(4), [1, 3, 4, 5, 7]);
+  });
+
+  it("ne double pas un format déjà proposé", () => {
+    assert.deepEqual(formatsProposes(5), [1, 3, 5, 7]);
+  });
+});
+
+describe("ajuster la longueur d'une partie", () => {
+  it("garde ce qui est déjà posé en allongeant", () => {
+    const depart = ajuster([], 2, 15_000);
+    depart[0].moi.ms = 4321;
+    const allonge = ajuster(depart, 4, 15_000);
+    assert.equal(allonge.length, 4);
+    assert.equal(allonge[0].moi.ms, 4321, "le réglage de la première question s'est perdu");
+  });
+
+  it("coupe par la fin en raccourcissant", () => {
+    const depart = ajuster([], 4, 15_000);
+    depart[0].moi.juste = false;
+    assert.equal(ajuster(depart, 1, 15_000).length, 1);
+    assert.equal(ajuster(depart, 1, 15_000)[0].moi.juste, false);
   });
 });
