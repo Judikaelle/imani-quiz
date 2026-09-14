@@ -1,7 +1,9 @@
 "use client";
 
 import { CurseurValeur, Groupe } from "@/components/debug/banc/controles";
+import { MOT_DU_PLACEMENT } from "@/lib/reveal/lexique";
 import { BLOCS_REGLABLES, type BlocReglable, type PlacementBloc, type ReglageReveal } from "@/lib/reveal/reglage";
+import { CHAMPS_DU_BLOC } from "@/lib/reveal/reglages-du-bloc";
 
 /**
  * Où se pose chaque bloc du projecteur, et quelle place il prend.
@@ -16,17 +18,6 @@ import { BLOCS_REGLABLES, type BlocReglable, type PlacementBloc, type ReglageRev
  * Les macarons, eux, se posent bien en absolu et se traînent à la souris sur
  * la scène : ils ont leur propre onglet.
  */
-const BLOCS: Record<BlocReglable, { nom: string; quoi: string }> = {
-  stickers: { nom: "les stickers", quoi: "« Dernière question ! » et les annonces qui ouvrent une carte." },
-  enonce: { nom: "l'énoncé", quoi: "La question qui s'écrit, et son illustration." },
-  reponse: { nom: "la bonne réponse", quoi: "La carte du milieu : ce qu'il fallait répondre." },
-  capsule: { nom: "la capsule", quoi: "La réponse donnée, dans sa pastille." },
-  colonnes: { nom: "les colonnes", quoi: "Les deux côtés et la bonne réponse entre eux, d'un bloc." },
-  tableau: { nom: "le tableau", quoi: "Les deux scores, en tête de scène." },
-  frise: { nom: "la course des temps", quoi: "Les deux coureurs, avant le décompte." },
-  courbe: { nom: "la courbe", quoi: "Le graphique des scores, en fin de duel." },
-};
-
 function Placement({
   bloc,
   valeur,
@@ -40,7 +31,7 @@ function Placement({
   return (
     <>
       <CurseurValeur
-        libelle="décalage horizontal"
+        libelle={MOT_DU_PLACEMENT.dx.nom}
         cle={bloc}
         defaut={0}
         valeur={valeur.dx}
@@ -51,7 +42,7 @@ function Placement({
         onChange={(dx) => onChange({ ...valeur, dx })}
       />
       <CurseurValeur
-        libelle="décalage vertical"
+        libelle={MOT_DU_PLACEMENT.dy.nom}
         cle={bloc}
         defaut={0}
         valeur={valeur.dy}
@@ -62,7 +53,7 @@ function Placement({
         onChange={(dy) => onChange({ ...valeur, dy })}
       />
       <CurseurValeur
-        libelle="échelle"
+        libelle={MOT_DU_PLACEMENT.echelle.nom}
         cle={bloc}
         defaut={1}
         quoi="En pourcentage du bloc lui-même : un décalage juste quelle que soit la taille de l'écran."
@@ -92,8 +83,8 @@ export function PanneauPlacement({
   return (
     <div className="flex flex-col gap-7">
       {BLOCS_REGLABLES.map((bloc) => (
-        <Groupe key={bloc} titre={BLOCS[bloc].nom}>
-          <p className="-mt-1 text-[0.7rem] leading-snug text-muted-foreground">{BLOCS[bloc].quoi}</p>
+        <Groupe key={bloc} titre={CHAMPS_DU_BLOC[bloc].nom}>
+          <p className="-mt-1 text-[0.7rem] leading-snug text-muted-foreground">{CHAMPS_DU_BLOC[bloc].quoi}</p>
           <Placement
             bloc={bloc}
             valeur={reglage.placements[bloc]}

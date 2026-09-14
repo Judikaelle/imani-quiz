@@ -3,6 +3,14 @@
 import { ChampCouleur } from "@/components/debug/banc/champ-couleur";
 import { ChampCss, CurseurValeur, Groupe } from "@/components/debug/banc/controles";
 import type { CleDeTemps } from "@/lib/duel/reveal-script";
+import {
+  BORNES_DE_LAPPARENCE,
+  MOT_DE_LANIMATION,
+  MOT_DE_LAPPARENCE,
+  MOT_DU_PLACEMENT,
+  MOT_DU_STICKER,
+  MOT_DU_TEMPS,
+} from "@/lib/reveal/lexique";
 import { CHAMPS_DU_BLOC, tempsDuBloc } from "@/lib/reveal/reglages-du-bloc";
 import {
   REGLAGE_DEFAUT,
@@ -48,55 +56,6 @@ function poserTemps(reglage: ReglageReveal, cle: CleDeTemps, valeur: number): Re
   }
   return { ...reglage, temps: { ...reglage.temps, [famille]: valeur } };
 }
-
-/** Le nom lisible d'un temps : sa clé, débarrassée de son étage. */
-const NOM_DU_TEMPS: Record<string, string> = {
-  question: "l'énoncé s'écrit",
-  revelation: "la révélation",
-  points: "le décompte",
-  dernierAppel: "« Dernière question ! »",
-  miseDuHardi: "la mise du hardi",
-  reponseDuHardi: "sa réponse",
-  verdict: "le verdict",
-  lAutreJoueur: "l'autre joueur",
-  premiereMise: "la première mise",
-  secondeMise: "la seconde mise",
-  reponses: "les réponses",
-};
-
-const NOM_DE_TAILLE: Record<string, [string, number, number, number, string]> = {
-  enonceTexte: ["texte de l'énoncé", 0.7, 2.2, 0.05, "×"],
-  colonnesTexte: ["texte des colonnes", 0.7, 1.8, 0.05, "×"],
-  scoreTexte: ["texte des scores", 0.7, 2, 0.05, "×"],
-  blocRayon: ["arrondi de la carte", 0, 3, 0.05, "rem"],
-  macaronPx: ["diamètre d'un macaron", 40, 180, 2, "px"],
-  macaronTexte: ["texte d'un macaron", 0.6, 2, 0.05, "×"],
-};
-
-const NOM_DE_COULEUR: Record<string, string> = {
-  couleurMien: "ta couleur",
-  couleurSien: "celle de l'adversaire",
-  couleurJuste: "une bonne réponse",
-  couleurRate: "une réponse ratée",
-};
-
-const NOM_DE_STICKER: Record<string, string> = {
-  fenetreMs: "le sticker reste à l'écran",
-  frappeDebutMs: "avant que la frappe commence",
-  frappeFenetreMs: "durée de la frappe",
-};
-
-const NOM_DANIMATION: Record<NomDAnimation, string> = {
-  rise: "l'entrée par le bas",
-  pop: "le surgissement",
-  drop: "la chute",
-  slam: "le claquement",
-  stinger: "l'arrivée du sticker",
-  gain: "les points gagnés",
-  wobble: "le balancement",
-  pulse: "la pulsation",
-  foulee: "la foulée",
-};
 
 export function PanneauDuBloc({
   bloc,
@@ -144,9 +103,9 @@ export function PanneauDuBloc({
       </div>
 
       <Groupe titre="Où il se pose">
-        <CurseurValeur libelle="décalage horizontal" cle={bloc} valeur={placement.dx} defaut={0} min={-100} max={100} pas={1} unite="%" onChange={(dx) => poserPlacement({ ...placement, dx })} />
-        <CurseurValeur libelle="décalage vertical" cle={bloc} valeur={placement.dy} defaut={0} min={-100} max={100} pas={1} unite="%" onChange={(dy) => poserPlacement({ ...placement, dy })} />
-        <CurseurValeur libelle="échelle" cle={bloc} valeur={placement.echelle} defaut={1} min={0.5} max={2} pas={0.05} unite="×" onChange={(echelle) => poserPlacement({ ...placement, echelle })} />
+        <CurseurValeur libelle={MOT_DU_PLACEMENT.dx.nom} cle={bloc} valeur={placement.dx} defaut={0} min={-100} max={100} pas={1} unite="%" onChange={(dx) => poserPlacement({ ...placement, dx })} />
+        <CurseurValeur libelle={MOT_DU_PLACEMENT.dy.nom} cle={bloc} valeur={placement.dy} defaut={0} min={-100} max={100} pas={1} unite="%" onChange={(dy) => poserPlacement({ ...placement, dy })} />
+        <CurseurValeur libelle={MOT_DU_PLACEMENT.echelle.nom} cle={bloc} valeur={placement.echelle} defaut={1} min={0.5} max={2} pas={0.05} unite="×" onChange={(echelle) => poserPlacement({ ...placement, echelle })} />
         <button
           type="button"
           disabled={neutre}
@@ -160,18 +119,19 @@ export function PanneauDuBloc({
       {champs.tailles.length > 0 && (
         <Groupe titre="Sa taille">
           {champs.tailles.map((cle) => {
-            const [nom, min, max, pas, unite] = NOM_DE_TAILLE[cle] ?? [cle, 0, 2, 0.05, "×"];
+            const bornes = BORNES_DE_LAPPARENCE[cle as keyof typeof BORNES_DE_LAPPARENCE];
             return (
               <CurseurValeur
                 key={cle}
-                libelle={nom}
+                libelle={MOT_DE_LAPPARENCE[cle].nom}
+                quoi={MOT_DE_LAPPARENCE[cle].quoi}
                 cle={bloc}
                 valeur={reglage.apparence[cle] as number}
                 defaut={REGLAGE_DEFAUT.apparence[cle] as number}
-                min={min}
-                max={max}
-                pas={pas}
-                unite={unite}
+                min={bornes.min}
+                max={bornes.max}
+                pas={bornes.pas}
+                unite={bornes.unite}
                 onChange={(v) => poserApparence(cle, v)}
               />
             );
@@ -184,7 +144,8 @@ export function PanneauDuBloc({
           {temps.map((cle) => (
             <CurseurValeur
               key={cle}
-              libelle={NOM_DU_TEMPS[cle.split(".").pop() ?? cle] ?? cle}
+              quoi={MOT_DU_TEMPS[cle].quoi}
+              libelle={MOT_DU_TEMPS[cle].nom}
               cle={bloc}
               valeur={lireTemps(reglage, cle)}
               defaut={lireTemps(REGLAGE_DEFAUT, cle)}
@@ -203,7 +164,8 @@ export function PanneauDuBloc({
           {champs.stickers.map((cle) => (
             <CurseurValeur
               key={cle}
-              libelle={NOM_DE_STICKER[cle] ?? cle}
+              libelle={MOT_DU_STICKER[cle].nom}
+              quoi={MOT_DU_STICKER[cle].quoi}
               cle={bloc}
               valeur={reglage.stickers[cle]}
               defaut={REGLAGE_DEFAUT.stickers[cle]}
@@ -222,15 +184,15 @@ export function PanneauDuBloc({
           {champs.couleurs.map((cle) => (
             <ChampCouleur
               key={cle}
-              libelle={NOM_DE_COULEUR[cle] ?? cle}
+              libelle={MOT_DE_LAPPARENCE[cle].nom}
               cle={bloc}
-              quoi="Un jeton de la palette, une teinte prise à la roue, ou une valeur écrite à la main."
+              quoi={MOT_DE_LAPPARENCE[cle].quoi}
               valeur={reglage.apparence[cle] as string}
               // Les autres couleurs de CE bloc : ce sont celles qui se
               // retrouveront à côté d'elle, et dont elle doit se détacher.
               voisines={champs.couleurs
                 .filter((autre) => autre !== cle)
-                .map((autre) => ({ nom: NOM_DE_COULEUR[autre] ?? autre, valeur: reglage.apparence[autre] as string }))}
+                .map((autre) => ({ nom: MOT_DE_LAPPARENCE[autre].nom, valeur: reglage.apparence[autre] as string }))}
               onChange={(v) => poserApparence(cle, v)}
             />
           ))}
@@ -242,9 +204,9 @@ export function PanneauDuBloc({
           {champs.animations.map((nom) => (
             <div key={nom} className="flex flex-col gap-2">
               <CurseurValeur
-                libelle={NOM_DANIMATION[nom]}
+                libelle={MOT_DE_LANIMATION[nom].nom}
                 cle={`${bloc}-${nom}`}
-                quoi="À zéro, elle ne joue plus — de quoi voir ce qu'elle apportait."
+                quoi={`${MOT_DE_LANIMATION[nom].quoi} À zéro, elle ne joue plus.`}
                 valeur={reglage.animations[nom].dureeMs}
                 defaut={REGLAGE_DEFAUT.animations[nom].dureeMs}
                 min={0}
