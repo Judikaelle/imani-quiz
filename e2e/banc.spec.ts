@@ -166,6 +166,20 @@ for (const [cas, bloc, titre] of [
     await expect(panneau.getByRole("heading", { name: titre })).toBeVisible({ timeout: 10_000 });
     // Son temps, et celui du scénario affiché — pas un générique.
     await expect(panneau.getByRole("heading", { name: /Ses temps/ })).toBeVisible();
+
+    // Et sa teinte le peint VRAIMENT. Ces deux blocs peignaient leurs couleurs
+    // en dur : on pouvait changer la sienne et voir toute la scène suivre,
+    // sauf eux. Un panneau ne promet une couleur que si le bloc la lit.
+    const peint = () =>
+      cible.evaluate((racine) =>
+        [racine, ...racine.querySelectorAll("*")].some((e) => {
+          const s = getComputedStyle(e as Element);
+          return s.backgroundColor === "rgb(255, 0, 0)" || s.color === "rgb(255, 0, 0)";
+        }),
+      );
+    expect(await peint()).toBe(false);
+    await panneau.getByLabel(/^ta couleur/).fill("rgb(255, 0, 0)");
+    await expect.poll(peint, { timeout: 10_000, message: `la teinte n'a pas atteint ${titre}` }).toBe(true);
   });
 }
 

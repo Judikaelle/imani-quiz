@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { formatSeconds } from "@/components/quiz/reveal/format";
 import { type Allure, allureDe, avancementSelon } from "@/lib/duel/allure";
+import { REGLAGE_ACTIF, type ReglageApparence } from "@/lib/reveal/reglage";
 import { avatarEmoji } from "@/lib/duel/avatars";
 
 /**
@@ -133,6 +134,7 @@ export function TimeDuel({
   vainqueur,
   graine = "",
   facteur = 1,
+  apparence = REGLAGE_ACTIF.apparence,
 }: {
   myMs: number;
   theirMs: number;
@@ -147,6 +149,18 @@ export function TimeDuel({
   graine?: string;
   /** Le rythme du projecteur : la course dure ce que dure son temps. */
   facteur?: number;
+  /**
+   * Les teintes des deux joueurs, du profil en cours.
+   *
+   * Les deux couloirs étaient peints en dur : on pouvait changer sa couleur au
+   * Banc et voir toute la scène suivre SAUF la course, qui restait sur
+   * l'ancienne. Le panneau d'un bloc ne peut promettre une teinte que si le
+   * bloc la lit.
+   *
+   * Facultative : le panneau Animations du debug monte cette course seule,
+   * sans profil à lui donner.
+   */
+  apparence?: ReglageApparence;
 }) {
   const span = Math.max(limitMs, myMs, theirMs, 1);
   const gap = Math.abs(myMs - theirMs);
@@ -154,8 +168,8 @@ export function TimeDuel({
   const lent = Math.max(myMs, theirMs, 1);
 
   const couloirs = [
-    { who: me, avatar: avatarMien, ms: myMs, color: "var(--candy-p1)", graine: `${graine}|a` },
-    { who: them, avatar: avatarSien, ms: theirMs, color: "var(--candy-p2)", graine: `${graine}|b` },
+    { who: me, avatar: avatarMien, ms: myMs, color: apparence.couleurMien, graine: `${graine}|a` },
+    { who: them, avatar: avatarSien, ms: theirMs, color: apparence.couleurSien, graine: `${graine}|b` },
   ];
 
   return (
