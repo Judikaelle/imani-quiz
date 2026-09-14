@@ -55,6 +55,8 @@ export function SceneReelle({
   reglage,
   clesDuScenario,
   onVise,
+  blocChoisi,
+  onBlocChoisi,
 }: {
   questions: QuestionDuBanc[];
   index: number;
@@ -67,6 +69,16 @@ export function SceneReelle({
   /** Les temps du scénario affiché : un bloc désigne le sien, pas un générique. */
   clesDuScenario: readonly CleDeTemps[];
   onVise: (v: Vise) => void;
+  /**
+   * Un bloc cliqué sur la scène.
+   *
+   * Le survol désignait déjà UN réglage ; le clic en demande TOUS. On ne se
+   * demande pas, devant un énoncé qui traîne, si c'est un temps ou une taille
+   * qu'il faut changer — on le désigne, et le panneau s'ouvre sur lui.
+   */
+  onBlocChoisi: (bloc: BlocDeScene) => void;
+  /** Celui dont le panneau montre les réglages, s'il y en a un. */
+  blocChoisi: BlocDeScene | null;
 }) {
   const etat = useMemo(
     () => etatDeBanc(questions, index, tMs, enonce, { mien: null, sien: null }),
@@ -91,9 +103,12 @@ export function SceneReelle({
    * point l'aurait alourdi pour un usage qui n'est pas le sien. Il porte
    * seulement des repères inertes (`data-bloc`), et tout le reste est ici.
    */
+  const blocSous = (cible: EventTarget | null) =>
+    ((cible as HTMLElement | null)?.closest?.("[data-bloc]")?.getAttribute("data-bloc") ?? null) as BlocDeScene | null;
+
   const designer = (cible: EventTarget | null) => {
-    const bloc = (cible as HTMLElement | null)?.closest?.("[data-bloc]")?.getAttribute("data-bloc");
-    onVise(bloc ? reglagePourBloc(bloc as BlocDeScene, clesDuScenario) : null);
+    const bloc = blocSous(cible);
+    onVise(bloc ? reglagePourBloc(bloc, clesDuScenario) : null);
   };
 
   return (
@@ -101,7 +116,21 @@ export function SceneReelle({
       className="absolute inset-0 overflow-hidden"
       onPointerOver={(e) => designer(e.target)}
       onPointerLeave={() => onVise(null)}
+      onClick={(e) => {
+        const bloc = blocSous(e.target);
+        // Un clic à côté d'un bloc ne ferme rien : la scène est pleine de
+        // vide entre les cartes, et refermer le panneau à chaque geste
+        // manqué rendrait l'outil nerveux.
+        if (bloc) onBlocChoisi(bloc);
+      }}
     >
+      {/* La marque du bloc choisi, posée en règle plutôt qu'en classe : la
+          scène est le composant du jeu, et lui ajouter une classe de mise au
+          point l'alourdirait pour un usage qui n'est pas le sien. Il porte
+          déjà des repères inertes `data-bloc`, et c'est sur eux qu'on vise.
+          Le nom vient d'une union fermée de quatre valeurs, jamais d'une
+          saisie. */}
+      {blocChoisi && <style>{`[data-bloc="${blocChoisi}"]{outline:3px dashed #ffc63d;outline-offset:5px;border-radius:14px}`}</style>}
       <div
         style={{
           width: LARGEUR_DE_REFERENCE,

@@ -4,6 +4,7 @@ import { type PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo
 import { Apercu } from "@/components/debug/banc/apercu";
 import { PanneauAnimations } from "@/components/debug/banc/panneau-animations";
 import { PanneauApparence } from "@/components/debug/banc/panneau-apparence";
+import { PanneauDuBloc } from "@/components/debug/banc/panneau-du-bloc";
 import { PanneauMacarons } from "@/components/debug/banc/panneau-macarons";
 import { PanneauPlacement } from "@/components/debug/banc/panneau-placement";
 import { PanneauProfils } from "@/components/debug/banc/panneau-profils";
@@ -24,7 +25,7 @@ import { macaronsRendus, type MacaronRendu } from "@/lib/reveal/macarons";
 import { fabriquerPartie } from "@/lib/reveal/partie-fabriquee";
 import { REGLAGE_ACTIF, type ReglageReveal } from "@/lib/reveal/reglage";
 import { CAS, type NomDeCas } from "@/lib/reveal/cas";
-import type { Vise } from "@/lib/reveal/vise";
+import type { BlocDeScene, Vise } from "@/lib/reveal/vise";
 
 const CHRONO_MS = 15_000;
 /**
@@ -95,6 +96,15 @@ export function Banc() {
   // révélation » ne dit pas où elle se trouve à l'écran.
   const [vise, setVise] = useState<Vise>(null);
   const scene = useRef<HTMLDivElement>(null);
+  /**
+   * Le bloc qu'on vient de cliquer sur la scène, s'il y en a un.
+   *
+   * Tant qu'il est posé, le panneau montre TOUT ce qui le touche au lieu des
+   * familles de réglages. C'est l'autre façon de chercher : on ne descend plus
+   * la liste en se demandant ce que chaque curseur fait, on désigne ce qui
+   * traîne et on l'ajuste.
+   */
+  const [blocChoisi, setBlocChoisi] = useState<BlocDeScene | null>(null);
 
   const poser = useCallback((suite: ReglageReveal) => {
     setEdite(suite);
@@ -276,6 +286,8 @@ export function Banc() {
           onT={(ms) => { setT(ms); setLecture(false); }}
           reglage={reglage}
           onVise={setVise}
+          blocChoisi={blocChoisi}
+          onBlocChoisi={setBlocChoisi}
           onSaisirMacaron={saisir}
           cadreRef={scene}
           vise={vise}
@@ -309,7 +321,7 @@ export function Banc() {
       </section>
 
       <aside className="flex min-w-0 flex-col gap-4 rounded-2xl border-[3px] border-border bg-card p-4">
-        <div className="flex items-center justify-between gap-2">
+        <div className={`flex items-center justify-between gap-2${blocChoisi ? " hidden" : ""}`}>
           <div className="flex flex-wrap gap-1.5">
             {ONGLETS.map(([id, nom]) => (
               <button
@@ -335,11 +347,20 @@ export function Banc() {
           />
         </div>
 
-        {onglet === "temps" && <PanneauTemps reglage={reglage} onChange={poser} onVise={setVise} employes={employes} vise={vise} />}
-        {onglet === "apparence" && <PanneauApparence reglage={reglage} onChange={poser} />}
-        {onglet === "placement" && <PanneauPlacement reglage={reglage} onChange={poser} />}
-        {onglet === "animations" && <PanneauAnimations reglage={reglage} onChange={poser} />}
-        {onglet === "macarons" && (
+        {blocChoisi && (
+          <PanneauDuBloc
+            bloc={blocChoisi}
+            reglage={reglage}
+            onChange={poser}
+            clesDuScenario={q.script.steps.map((e) => e.cle)}
+            onFermer={() => setBlocChoisi(null)}
+          />
+        )}
+        {!blocChoisi && onglet === "temps" && <PanneauTemps reglage={reglage} onChange={poser} onVise={setVise} employes={employes} vise={vise} />}
+        {!blocChoisi && onglet === "apparence" && <PanneauApparence reglage={reglage} onChange={poser} />}
+        {!blocChoisi && onglet === "placement" && <PanneauPlacement reglage={reglage} onChange={poser} />}
+        {!blocChoisi && onglet === "animations" && <PanneauAnimations reglage={reglage} onChange={poser} />}
+        {!blocChoisi && onglet === "macarons" && (
           <PanneauMacarons
             reglage={reglage}
             onChange={poser}
@@ -350,7 +371,7 @@ export function Banc() {
             onVise={setVise}
           />
         )}
-        {onglet === "profils" && (
+        {!blocChoisi && onglet === "profils" && (
           <PanneauProfils
             reglage={reglage}
             onCharger={(r) => { oublierBrouillon(); setEdite(r); setRepere(JSON.stringify(r)); }}

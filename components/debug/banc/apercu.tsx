@@ -7,6 +7,7 @@ import { activeGroup, type RevealShown, shownAt, stepAt } from "@/lib/duel/revea
 import type { MacaronRendu } from "@/lib/reveal/macarons";
 import type { QuestionDuBanc } from "@/lib/reveal/partie-fabriquee";
 import type { ReglageReveal } from "@/lib/reveal/reglage";
+import type { BlocDeScene } from "@/lib/reveal/vise";
 import { marque, tempsVise, type Vise } from "@/lib/reveal/vise";
 
 /**
@@ -53,6 +54,8 @@ export function Apercu({
   onT,
   reglage,
   onVise,
+  blocChoisi,
+  onBlocChoisi,
   onSaisirMacaron,
   cadreRef,
   vise,
@@ -66,6 +69,10 @@ export function Apercu({
   /** Celui qu'on règle : la scène est le projecteur du jeu, elle le lit en entier. */
   reglage: ReglageReveal;
   onVise: (v: Vise) => void;
+  /** Un bloc cliqué sur la scène : le panneau s'ouvre sur tous ses réglages. */
+  onBlocChoisi: (bloc: BlocDeScene) => void;
+  /** Celui dont le panneau montre les réglages, s'il y en a un. */
+  blocChoisi: BlocDeScene | null;
   onSaisirMacaron: (m: MacaronRendu, e: ReactPointerEvent) => void;
   /**
    * Le cadre lui-même, et non son enveloppe : les macarons sont placés en
@@ -132,6 +139,8 @@ export function Apercu({
           reglage={reglage}
           clesDuScenario={cles}
           onVise={onVise}
+          blocChoisi={blocChoisi}
+          onBlocChoisi={onBlocChoisi}
         />
 
         {/* Les macarons restent posés par-dessus : ce sont eux qu'on déplace,

@@ -98,6 +98,46 @@ test("une durée d'animation réglée au banc descend jusqu'à la scène", async
 });
 
 /**
+ * Cliquer un bloc ouvre TOUS ses réglages.
+ *
+ * Le survol en désigne un ; le clic les rassemble. C'est l'autre façon de
+ * chercher : on ne descend plus la liste des familles en se demandant si ce
+ * qui traîne est un temps ou une taille — on désigne ce qui traîne.
+ *
+ * Ce parcours garde le RASSEMBLEMENT, pas l'apparence : que les cinq familles
+ * soient là, et que l'une d'elles écrive bien dans le même profil que l'onglet
+ * qui la contenait avant.
+ */
+test("cliquer un bloc rassemble tous ses réglages", async ({ page }) => {
+  await ouvrirLeBanc(page);
+  await page.locator('[data-bloc="colonnes"]').first().click();
+
+  const panneau = page.locator("aside");
+  await expect(panneau.getByRole("heading", { name: "les colonnes" })).toBeVisible({ timeout: 10_000 });
+  for (const famille of ["Où il se pose", "Sa taille", "Ses temps", "Ses couleurs", "Ses animations"]) {
+    await expect(panneau.getByRole("heading", { name: new RegExp(famille) })).toBeVisible();
+  }
+
+  // Les temps proposés sont ceux du scénario affiché, et non un décompte
+  // générique : « Le pari perdu » déroule les joueurs l'un après l'autre.
+  await expect(panneau.getByText("la mise du hardi")).toBeVisible();
+
+  // Et ça règle vraiment : la teinte écrite ici peint la scène, comme depuis
+  // l'onglet Apparence.
+  const peinte = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll("*")].some((e) => getComputedStyle(e).borderColor === "rgb(255, 0, 0)"),
+    );
+  expect(await peinte()).toBe(false);
+  await panneau.getByLabel(/^ta couleur/).fill("rgb(255, 0, 0)");
+  await expect.poll(peinte, { timeout: 10_000, message: "la teinte n'a pas atteint la scène" }).toBe(true);
+
+  // On revient aux familles par le même chemin qu'on est venu.
+  await panneau.getByRole("button", { name: "tous les réglages" }).click();
+  await expect(panneau.getByRole("button", { name: "Temps" })).toBeVisible();
+});
+
+/**
  * Survoler un bloc de la scène désigne le réglage qui le pilote.
  *
  * C'est ce qui justifiait de garder une scène schématique, et c'est
