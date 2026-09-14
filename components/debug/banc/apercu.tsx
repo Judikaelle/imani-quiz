@@ -5,6 +5,7 @@ import { HAUTEUR_DE_REFERENCE, LARGEUR_DE_REFERENCE, SceneReelle } from "@/compo
 import { CoucheDeMacarons } from "@/components/quiz/reveal/macarons";
 import { activeGroup, type RevealShown, shownAt, stepAt } from "@/lib/duel/reveal-script";
 import { aimanter, boucleDuTemps, bornerBoucle, type Boucle } from "@/lib/reveal/boucle";
+import { NOM_DU_CHAPITRE } from "@/lib/reveal/lexique";
 import type { MacaronRendu } from "@/lib/reveal/macarons";
 import type { QuestionDuBanc } from "@/lib/reveal/partie-fabriquee";
 import type { ReglageReveal } from "@/lib/reveal/reglage";
@@ -23,8 +24,6 @@ const RESERVE_HORS_SCENE = "28rem";
 
 /** Un énoncé assez long pour que la frappe ait le temps de se voir travailler. */
 export const ENONCE_DU_BANC = "Quelle est la capitale de l'Australie, et pourquoi ce n'est pas celle qu'on croit ?";
-
-const GROUPES = ["question", "confiance", "réponse", "tableau", "graphe"] as const;
 
 /** Les couleurs de la piste, une par chapitre, pour lire le découpage d'un coup d'œil. */
 const TEINTE_DU_GROUPE = [
@@ -212,14 +211,18 @@ export function Apercu({
           Un clic marque LE temps qu'on désigne — c'est le geste de tous les
           jours — un glisser trace un passage libre, et un double-clic défait.
         */}
-        <div
-          role="slider"
-          tabIndex={0}
-          aria-label="Passage à rejouer en boucle"
-          aria-valuemin={0}
-          aria-valuemax={total}
-          aria-valuenow={boucle?.debut ?? 0}
-          aria-valuetext={boucle ? `de ${(boucle.debut / 1000).toFixed(1)} à ${(boucle.fin / 1000).toFixed(1)} secondes` : "aucun passage marqué"}
+        {/*
+          Un bouton, et non un curseur : `role="slider"` promettait des flèches
+          qui ne faisaient rien. Ce qu'on fait ici est marquer et défaire, deux
+          actions — le nom accessible dit laquelle, et dans quel état.
+        */}
+        <button
+          type="button"
+          aria-label={
+            boucle
+              ? `Passage rejoué de ${(boucle.debut / 1000).toFixed(1)} à ${(boucle.fin / 1000).toFixed(1)} secondes. Entrée marque le temps courant, Échap défait.`
+              : "Aucun passage marqué. Entrée boucle le temps courant."
+          }
           onKeyDown={(e) => {
             // Au clavier : le temps courant se boucle, Échap défait. Tracer un
             // intervalle à la flèche n'aurait servi personne.
@@ -252,7 +255,7 @@ export function Apercu({
             // Un geste qui n'a pas bougé est un clic : on boucle le temps visé.
             if (Math.abs(ms - depart) < 100) onBoucle(boucleDuTemps(q.bornes, total, depart));
           }}
-          className="relative h-5 cursor-ew-resize rounded-lg border-2 border-border bg-card"
+          className="relative h-5 w-full cursor-ew-resize rounded-lg border-2 border-border bg-card"
         >
           {boucle ? (
             <span
@@ -269,13 +272,13 @@ export function Apercu({
               clic : boucler ce temps · glisser : tracer un passage
             </span>
           )}
-        </div>
+        </button>
         <p className="flex flex-wrap items-baseline gap-x-4 text-[0.7rem] text-muted-foreground">
           <span className="font-mono">
             t = <b className="text-foreground">{(t / 1000).toFixed(1)}</b> / {(total / 1000).toFixed(1)} s
           </span>
           <span>
-            chapitre : <b className="text-foreground">{GROUPES[groupe]}</b>
+            chapitre : <b className="text-foreground">{NOM_DU_CHAPITRE[groupe]}</b>
           </span>
           <span>
             scénario : <b className="text-foreground">{q.script.id}</b>

@@ -110,6 +110,12 @@ export function Banc() {
    * suffit alors, et le passage attend.
    */
   const [boucle, setBoucle] = useState<Boucle | null>(null);
+  /*
+   * La marque est OUBLIÉE en changeant de question : un passage se désigne sur
+   * un scénario, et le même intervalle tombe au milieu de rien sur le suivant.
+   * L'interrupteur, lui, reste mis — la lecture boucle alors sur la scène
+   * entière, ce qui est ce qu'on attend quand on vient d'arriver dessus.
+   */
   const [enBoucle, setEnBoucle] = useState(false);
   const [onglet, setOnglet] = useState<Onglet>("temps");
   const [selMac, setSelMac] = useState(0);
@@ -215,6 +221,15 @@ export function Banc() {
   // Les gestes qu'on fait cent fois par soirée de réglage, au clavier.
   useEffect(() => {
     const auClavier = (e: KeyboardEvent) => {
+      // Ce que l'élément focalisé a déjà traité ne se rejoue pas ici. La
+      // bande de boucle répond à Espace, et sans cette ligne la même touche
+      // marquait un passage ET avançait d'un temps — deux effets pour un
+      // geste, dont un qu'on n'avait pas demandé. La liste de balises ne
+      // suffisait pas : la bande est une commande, pas un champ.
+      if (e.defaultPrevented) return;
+      // Une fenêtre est modale : tant qu'elle est ouverte, R ne doit pas
+      // relancer la scène derrière elle.
+      if (fenetreDeLaPartie) return;
       const cible = e.target as HTMLElement | null;
       if (cible && ["INPUT", "SELECT", "TEXTAREA", "BUTTON"].includes(cible.tagName)) return;
       if (e.key === "r" || e.key === "R") { setT(0); setLecture(false); }
@@ -224,7 +239,7 @@ export function Banc() {
     };
     window.addEventListener("keydown", auClavier);
     return () => window.removeEventListener("keydown", auClavier);
-  }, [tempsSuivant]);
+  }, [tempsSuivant, fenetreDeLaPartie]);
 
   /**
    * Attraper un macaron sur la scène.
@@ -288,7 +303,7 @@ export function Banc() {
             cas joué
             <select
               value={cas}
-              onChange={(e) => { const n = e.target.value as NomDeCas; setSurMesure(null); setCas(n); setIndex(CAS[n].rang); setT(0); setLecture(false); }}
+              onChange={(e) => { const n = e.target.value as NomDeCas; setSurMesure(null); setCas(n); setIndex(CAS[n].rang); setT(0); setLecture(false); setBoucle(null); }}
               className="rounded-lg border-[3px] border-border bg-card px-2 py-1 text-xs font-bold text-foreground disabled:opacity-40"
               disabled={surMesure !== null}
             >
@@ -306,13 +321,13 @@ export function Banc() {
             <button
               type="button"
               className={bouton}
-              onClick={() => { setSurMesure(null); setIndex(CAS[cas].rang); setT(0); setLecture(false); }}
+              onClick={() => { setSurMesure(null); setIndex(CAS[cas].rang); setT(0); setLecture(false); setBoucle(null); }}
             >
               revenir aux cas
             </button>
           )}
           <div className="flex items-center gap-1">
-            <button type="button" className={bouton} onClick={() => { setIndex((i) => Math.max(0, i - 1)); setT(0); }} disabled={index === 0}>
+            <button type="button" className={bouton} onClick={() => { setIndex((i) => Math.max(0, i - 1)); setT(0); setBoucle(null); }} disabled={index === 0}>
               ‹
             </button>
             <span className="font-mono text-[0.7rem] text-muted-foreground">
@@ -321,7 +336,7 @@ export function Banc() {
             <button
               type="button"
               className={bouton}
-              onClick={() => { setIndex((i) => Math.min(questions.length - 1, i + 1)); setT(0); }}
+              onClick={() => { setIndex((i) => Math.min(questions.length - 1, i + 1)); setT(0); setBoucle(null); }}
               disabled={index >= questions.length - 1}
             >
               ›
