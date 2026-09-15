@@ -136,6 +136,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.33.3",
+    date: "2026-09-15",
+    heure: "12:10",
+    pousseur: "Pierre",
+    title: "Ne pas répondre ne coûte plus tout",
+    entries: [
+      { kind: "changement", text: "**Une question laissée sans réponse décompte, elle n'efface plus.** Le score accumulé repartait de la base : à cent points, se taire en coûtait quatre-vingt-quinze quand se tromper n'en coûtait que cinq. Le temps prend maintenant ce qu'il a eu le temps de manger — la saignée de la grâce entière, plafonnée par ce qu'on possède. Un petit score y passe toujours en entier ; un gros n'y laisse que quarante-cinq points. Même règle à l'entraînement." },
+      { kind: "correctif", text: "**Le bot était puni d'avoir répondu.** Il écrit sa réponse et sa certitude d'un seul geste, mais ne datait pas son engagement : l'arbitre le rattrapait comme un joueur resté muet et l'estampillait quarante-cinq secondes plus tard. Il y perdait la saignée à chaque question — cinq bonnes réponses lui valaient quinze points au lieu de soixante-cinq —, ne pouvait plus jamais gagner le point de vitesse, et le projecteur annonçait « Répondu en 83 s » sur une question de 38." },
+      { kind: "correctif", text: "**Cinq parties de démonstration vidaient la mémoire des questions déjà posées.** Elles tirent dans leur propre lot, mais occupaient les cinq places de la fenêtre : le duel suivant pouvait reprendre les questions du précédent." },
+      { kind: "changement", text: "**Une manche de Playoffs terminée n'est plus renotée chaque seconde.** La salle rechargeait les réponses de toutes les manches jouées à chaque relevé — cent quarante réponses par seconde et par joueur en fin de match — pour un verdict qui ne changera plus." },
+    ],
+  },
+  {
     version: "0.33.2",
     date: "2026-09-15",
     heure: "11:21",

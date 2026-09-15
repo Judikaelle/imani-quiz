@@ -86,6 +86,32 @@ describe("l'arbitre du match", () => {
     assert.equal((await matchRow(id)).status, "waiting", "la lecture a changé le statut du match");
   });
 
+  it("ne renote pas une manche terminée à chaque lecture", async () => {
+    // La salle sonde chaque seconde, et rechargeait les réponses de toutes
+    // les manches jouées pour rejouer leur score — un BO7 en fin de match,
+    // c'est cent quarante réponses renotées par seconde et par joueur, pour
+    // un verdict qui ne changera plus.
+    //
+    // Effacer les réponses d'une manche terminée est la preuve qu'on ne les
+    // relit plus : sans cache, la manche repasserait à égalité.
+    const id = await startedMatch();
+    await finishRound(id, 1, "host");
+    const avant = (await readDuelMatchState(id))!;
+    assert.equal(avant.hostWins, 1);
+
+    const session = (await db
+      .select()
+      .from(duelSession)
+      .where(and(eq(duelSession.matchId, id), eq(duelSession.matchRound, 1)))
+      .get())!;
+    await db.delete(duelAnswer).where(eq(duelAnswer.duelSessionId, session.id)).run();
+
+    const apres = (await readDuelMatchState(id))!;
+    assert.equal(apres.hostWins, 1, "la manche a été renotée");
+    assert.equal(apres.rounds[0].hostPoints, avant.rounds[0].hostPoints);
+    assert.equal(apres.rounds[0].winner, "host");
+  });
+
   it("l'arbitre, lui, la crée", async () => {
     const id = await startedMatch();
     await finishRound(id, 1, "host");
