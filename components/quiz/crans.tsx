@@ -119,10 +119,17 @@ export function Crans<T extends string | number>({
             title={nomDuCran?.(option)}
             disabled={desactive}
             onClick={() => onChange(option)}
-            // `min-w` plutôt que la seule largeur du contenu : sans plancher,
-            // « 5 » donnait une pastille ronde à côté d'un « 30 s » allongé,
-            // et le rayon se lisait comme un cercle au lieu d'un segment.
-            className="min-w-[2.25rem] flex-1 whitespace-nowrap rounded-lg px-1.5 py-1.5 text-center text-sm font-black tabular-nums transition-colors duration-150"
+            /*
+              Pas de plancher en dur sur la largeur.
+              Il y en avait un — 2.25rem — pour que « 5 » ne devienne pas une
+              pastille ronde à côté d'un « 30 s » allongé. Mais poser un
+              `min-width` écrase le `min-width: auto` qu'un élément de flexbox
+              porte par défaut, et c'est lui qui empêche de rétrécir sous son
+              propre texte : « Aléatoire par manche » s'y coupait en plein
+              milieu. Le rembourrage donne la largeur aux libellés courts, et
+              le défaut protège les longs.
+            */
+            className="flex-1 whitespace-nowrap rounded-lg px-3 py-1.5 text-center text-sm font-black tabular-nums transition-colors duration-150"
             style={
               choisi
                 ? { background: "var(--candy-p1)", color: "#06232c" }

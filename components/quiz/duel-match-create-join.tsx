@@ -7,7 +7,6 @@ import { Crans } from "@/components/quiz/crans";
 import { MatieresPicker } from "@/components/quiz/matieres-picker";
 import { IconePlayoffs, PorteContreLeBot, PorteDeJeu } from "@/components/quiz/portes-de-jeu";
 import { RangeeDeReglages, Reglage } from "@/components/quiz/reglages-en-rangee";
-import { Stepper } from "@/components/quiz/stepper";
 import {
   ALL_THEMES,
   MATCH_ROUND_COUNTS,
@@ -146,11 +145,18 @@ export function DuelMatchCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
             <h2 className="text-[0.65rem] font-black uppercase tracking-[0.16em] text-muted-foreground">
               Le programme
             </h2>
-            <span className="ml-auto min-w-0 flex-1 sm:max-w-[18rem]">
-              <Stepper
+            {/* Deux crans plutôt que deux flèches : les deux choix tiennent
+                sur une ligne, et une flèche cachait à l'autre qu'il existait.
+                Le paragraphe dessous devait le dire à sa place. */}
+            {/* Sans `min-w-0` : les deux libellés sont longs, et laisser le
+                groupe rétrécir tronquait « Aléatoire par manche ». Il passe à
+                la ligne plutôt que de se couper. */}
+            <span className="ml-auto">
+              <Crans
                 value={themeMode}
                 options={[...MATCH_THEME_MODES]}
                 label={(v) => MATCH_THEME_MODE_LABELS[v]}
+                etiquette="Le programme"
                 onChange={setThemeMode}
               />
             </span>
@@ -161,7 +167,7 @@ export function DuelMatchCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
           <p className="mt-2 text-xs text-muted-foreground">
             {themeMode === "manual"
               ? "Chaque manche garde son thème secret jusqu'à ce qu'elle commence — ton adversaire ne verra pas le programme."
-              : `Tiré au hasard, révélé seulement au début de la manche — même toi, tu ne le sais pas à l'avance. ▶ jusqu'à « ${MATCH_THEME_MODE_LABELS.manual} » pour les fixer.`}
+              : "Tiré au hasard, révélé seulement au début de la manche — même toi, tu ne le sais pas à l'avance."}
           </p>
 
           {themeMode === "manual" && (

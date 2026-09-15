@@ -213,10 +213,18 @@ export async function joinDuel(code: string, guestUsername: string): Promise<Joi
     .where(and(eq(duelSession.code, code.trim().toUpperCase()), isNull(duelSession.matchId)))
     .get();
   if (!session) return { error: "not_found" };
-  if (session.guestUsername && session.guestUsername !== guestUsername) return { error: "full" };
-  if (!session.guestUsername) {
-    await db.update(duelSession).set({ guestUsername }).where(eq(duelSession.id, session.id)).run();
+  // Déjà dedans — l'hôte comme l'invité : on rend sa salle, quel que soit
+  // l'état de la partie. Rafraîchir sa page au milieu d'un duel ne doit pas
+  // fermer la porte.
+  if (session.hostUsername === guestUsername || session.guestUsername === guestUsername) {
+    return { id: session.id };
   }
+  if (session.guestUsername) return { error: "full" };
+  // La place libre ne se prend que sur un duel qui attend encore. Sans cette
+  // garde, un code partagé faisait entrer dans une salle morte — abandonnée
+  // ou déjà jouée — que le raccourci sans code, lui, excluait depuis toujours.
+  if (session.status !== "waiting") return { error: "not_found" };
+  await db.update(duelSession).set({ guestUsername }).where(eq(duelSession.id, session.id)).run();
   return { id: session.id };
 }
 
@@ -623,14 +631,29 @@ export async function setDuelAvatar(duelId: string, username: string, avatarId: 
  * route de sondage veut toujours. Conservée pour que les appelants n'aient
  * pas à connaître la séparation.
  */
-export async function getDuelState(duelId: string, viewerUsername: string): Promise<DuelState | null> {
+export async function getDuelState(
+  duelId: string,
+  viewerUsername: string,
+  options: { avecResultats?: boolean } = {},
+): Promise<DuelState | null> {
   await refereeDuel(duelId, viewerUsername);
-  return readDuelState(duelId, viewerUsername);
+  return readDuelState(duelId, viewerUsername, options);
 }
 
+/**
+ * Quitte le duel, et le ferme pour les deux.
+ *
+ * Seulement tant qu'il se joue. Le projecteur et le récapitulatif se lisent
+ * sur un duel « finished » : le passer à « abandoned » les rendait
+ * inaccessibles aux deux joueurs, et sans retour possible. Le bouton n'est pas
+ * à l'écran à ce moment-là — mais une action serveur est une adresse comme une
+ * autre, et c'est le raisonnement que ce fichier tient partout ailleurs.
+ */
 export async function abandonDuel(duelId: string, username: string) {
   const db = getDuelDb();
-  if (!(await duelForParticipant(db, duelId, username))) return;
+  const session = await duelForParticipant(db, duelId, username);
+  if (!session) return;
+  if (session.status !== "waiting" && session.status !== "playing") return;
   await db.update(duelSession).set({ status: "abandoned" as const }).where(eq(duelSession.id, duelId)).run();
 }
 
@@ -742,7 +765,6 @@ export interface DuelState {
    * answer was right reaches the client before the end. It is all held back
    * and revealed in one go, afterwards.
    */
-  scores: { host: number; guest: number } | null;
   summary: { host: DuelSummaryPayload; guest: DuelSummaryPayload } | null;
   results: DuelResultRow[] | null;
 }
@@ -942,7 +964,11 @@ export async function refereeDuel(duelId: string, arbitre?: string): Promise<voi
  * cent fois sur une question réglée, elle ne doit pas faire tourner le duel
  * d'un cran.
  */
-export async function readDuelState(duelId: string, viewerUsername: string): Promise<DuelState | null> {
+export async function readDuelState(
+  duelId: string,
+  viewerUsername: string,
+  options: { avecResultats?: boolean } = {},
+): Promise<DuelState | null> {
   const db = getDuelDb();
   const session = await db.select().from(duelSession).where(eq(duelSession.id, duelId)).get();
   if (!session) return null;
@@ -981,10 +1007,24 @@ export async function readDuelState(duelId: string, viewerUsername: string): Pro
     myStakedAtMs = mine?.stakedAtMs ?? null;
     opponentAnswered = !!theirs;
     opponentStaked = theirs?.confidence != null;
-  } else if (session.status === "finished") {
-    // Scores are only ever computed here: they aren't exposed while the duel
-    // is running, and working them out needs every question's own clock,
-    // which means loading every question — pointless on each 1s poll.
+  } else if (session.status === "finished" && options.avecResultats) {
+    /*
+     * Une seule fois, et sur demande.
+     *
+     * Ce bloc recompose tout le duel : les dix questions avec leur réponse et
+     * leur explication, le barème de chaque joueur, le détail de chaque
+     * question. Mesuré sur une partie de cinq questions, il pèse 6,5 Ko des
+     * 7,1 Ko de l'état — 91 %.
+     *
+     * Il partait à CHAQUE sondage, une fois par seconde et par joueur,
+     * pendant tout le projecteur. Or il ne change plus : la partie est finie.
+     * Sur dix questions et deux minutes et demie de projecteur, cela faisait
+     * près de deux mégaoctets par joueur, dont 99 % d'octets identiques — et
+     * autant de passages dans scoreDuel.
+     *
+     * Le sondage demande donc l'état léger ; la salle réclame les résultats
+     * au moment où la partie se termine, et les garde.
+     */
     const byId = await getQuestionsByIds(session.questionIds);
     const limitFor = (qid: string) => questionTimerSeconds(byId.get(qid) ?? null, session!.timerSeconds) * 1000;
     scored = scoreDuel(session.questionIds, session.hostUsername, session.guestUsername, allAnswers, limitFor);
@@ -1046,7 +1086,6 @@ export async function readDuelState(duelId: string, viewerUsername: string): Pro
       session.guestUsername === DUEL_BOT_USERNAME
         ? ((isHost ? session.hostRevealVote : session.guestRevealVote) ?? null)
         : ((isHost ? session.guestRevealVote : session.hostRevealVote) ?? null),
-    scores: scored ? { host: scored.host.points, guest: scored.guest.points } : null,
     summary: scored ? { host: toPayload(scored.host), guest: toPayload(scored.guest) } : null,
     results,
   };
