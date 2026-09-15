@@ -18,6 +18,27 @@ export async function seConnecter(page: Page, prenom = "Testeuse", identifiant =
     } catch {
       /* stockage refusé : les parcours s'en passent */
     }
+    /*
+     * Aucune manette, sauf celle qu'un parcours fabrique lui-même.
+     *
+     * Le navigateur voit les manettes RÉELLEMENT branchées sur la machine, et
+     * il y en a deux ici. Un stick qui dérive ou un bouton enfoncé émet alors
+     * `duel:back` en pleine partie, la barre système ouvre « Quitter la
+     * partie ? », et la fenêtre couvre l'écran : le parcours clique dans le
+     * vide jusqu'à expiration. C'est ce qui a fait refuser une poussée le
+     * 2026-09-15, sur le BO3 des Playoffs — le plus long des parcours, donc
+     * le plus exposé — et seulement en Firefox, qui n'attend pas un geste de
+     * l'utilisateur pour exposer les manettes.
+     *
+     * Même raison que le son coupé juste au-dessus : ce qui est branché sur
+     * la machine ne doit pas décider si une poussée passe.
+     *
+     * `__pad` est posé par e2e/manette.spec.ts, dont le script d'init tourne
+     * avant celui-ci : le parcours de la manette garde la sienne.
+     */
+    if (!("__pad" in window)) {
+      Object.defineProperty(navigator, "getGamepads", { value: () => [], configurable: true });
+    }
   });
   await page.goto("/login");
   await page.getByPlaceholder("Identifiant").fill(identifiant);
