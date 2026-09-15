@@ -1,0 +1,61 @@
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+import { DUEL_LECTURE_MS } from "@/lib/duel/lecture";
+import { saigneePour } from "@/lib/duel/scoring";
+import { etatDuTour } from "./tour";
+
+const tour = (elapsedMs: number, extra: { premiere?: boolean; engage?: boolean; timerSeconds?: number } = {}) =>
+  etatDuTour({ elapsedMs, timerSeconds: extra.timerSeconds ?? 15, premiere: extra.premiere ?? false, engage: extra.engage ?? false });
+
+describe("l'état d'un tour", () => {
+  it("garde les propositions fermées tant que l'énoncé se lit", () => {
+    // Les voir pendant la lecture, c'est déjà commencer à choisir.
+    const pendant = tour(-DUEL_LECTURE_MS + 500);
+    assert.equal(pendant.phase, "lecture");
+    assert.equal(pendant.verrouille, true);
+    assert.equal(tour(0).verrouille, false, "à zéro, le chrono part et les propositions s'ouvrent");
+  });
+
+  it("réserve le décompte à la première question", () => {
+    const avant = -DUEL_LECTURE_MS - 2_500;
+    assert.equal(tour(avant, { premiere: true }).decompte, 3);
+    assert.equal(tour(avant, { premiere: false }).decompte, 0, "les suivantes n'ont que la lecture");
+  });
+
+  it("vide la barre au rythme du chrono, sans jamais sortir de ses bornes", () => {
+    assert.equal(tour(0).reste, 1);
+    assert.equal(tour(7_500).reste, 0.5);
+    assert.equal(tour(15_000).reste, 0);
+    assert.equal(tour(40_000).reste, 0, "au-delà du chrono, la barre reste vide");
+    assert.equal(tour(-3_000).reste, 1, "avant le départ, elle reste pleine");
+  });
+
+  it("annonce les secondes qui restent, arrondies vers le haut", () => {
+    assert.equal(tour(0).secondesRestantes, 15);
+    assert.equal(tour(1).secondesRestantes, 15, "une milliseconde ne retire pas une seconde");
+    assert.equal(tour(14_001).secondesRestantes, 1);
+    assert.equal(tour(15_000).secondesRestantes, 0);
+    assert.equal(tour(-2_000).secondesRestantes, 15, "le décompte ne mange pas le chrono");
+  });
+
+  it("chiffre le retard tant que la certitude n'est pas posée", () => {
+    assert.equal(tour(14_000).saignee, 0, "dans les temps, rien à payer");
+    assert.equal(tour(24_000).saignee, saigneePour(9_000));
+    assert.equal(tour(24_000, { engage: true }).saignee, 0, "engagé, le chrono ne court plus pour lui");
+  });
+
+  it("referme le tour dès que la certitude est posée, même dans les temps", () => {
+    assert.equal(tour(5_000).verrouille, false);
+    assert.equal(tour(5_000, { engage: true }).verrouille, true);
+    assert.equal(tour(15_000).verrouille, true, "le chrono ferme aussi");
+  });
+
+  it("suit le chrono allongé d'une question longue", () => {
+    // `timerSeconds` porte la limite de CETTE question, pas celle de la
+    // session : une question longue a plus de temps, et la barre doit le dire.
+    const longue = tour(20_000, { timerSeconds: 38 });
+    assert.equal(longue.timeUp, false);
+    assert.equal(longue.verrouille, false);
+    assert.equal(longue.saignee, 0);
+  });
+});

@@ -8,12 +8,14 @@ import { listDuelHistory } from "./history";
 import { DUEL_BOT_USERNAME } from "./bot";
 import { createDuelMatch } from "./match";
 import { DUEL_LECTURE_MS } from "./lecture";
+import { questionsEnCache, viderCacheQuestions } from "./cache-questions";
 import {
   DUEL_COUNTDOWN_SECONDS,
   DUEL_STAKE_GRACE_SECONDS,
   abandonDuel,
   createDuel,
   createDuelSurQuestions,
+  etatPourLecteur,
   getDuelState,
   joinDuel,
   joinLatestDuel,
@@ -501,6 +503,61 @@ describe("le chrono court jusqu'à la certitude", () => {
       )
       .get();
     assert.equal(ligne?.confidence, null, "seule la question à l'écran se note");
+  });
+});
+
+describe("qui a le droit de lire une salle", () => {
+  it("ne fait rien faire au serveur pour un inconnu", async () => {
+    // La route calculait l'état ENTIER puis rendait le 403 : un connecté
+    // étranger au duel faisait charger les questions des autres et, avec
+    // `?resultats=1`, rejouer leur barème — à chaque appel. L'arbitre avait
+    // reçu sa garde ; la lecture, non.
+    //
+    // Le cache des questions sert de témoin : il ne se remplit que si
+    // quelqu'un est allé les lire.
+    const { id } = await playingDuel();
+
+    viderCacheQuestions();
+    const refus = await etatPourLecteur(id, INTRUS, { avecResultats: true });
+    assert.equal(refus.quoi, "interdit");
+    assert.equal(
+      questionsEnCache((await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!.questionIds).size,
+      0,
+      "les questions ont été chargées pour quelqu'un qui n'y a pas droit",
+    );
+
+    const permis = await etatPourLecteur(id, HOST);
+    assert.equal(permis.quoi, "etat");
+  });
+
+  it("distingue une salle qui n'existe pas d'une salle qui n'est pas la sienne", async () => {
+    assert.equal((await etatPourLecteur("duel-imaginaire", HOST)).quoi, "introuvable");
+  });
+});
+
+describe("l'horloge servie à la salle", () => {
+  it("donne une durée, jamais seulement une date", async () => {
+    // L'écran comparait la date du serveur à son propre Date.now() : une
+    // pendule fausse décalait la phase, la barre, le verrou des propositions
+    // et le temps annoncé en retour. Le projecteur servait déjà une durée.
+    const { id } = await playingDuel({ timerSeconds: 15 });
+    await backdate(id, 4_000);
+    const etat = (await getDuelState(id, HOST))!;
+
+    assert.notEqual(etat.questionElapsedMs, null, "la salle n'a aucune durée à faire courir");
+    // L'antidatage se tronque à la seconde en s'écrivant — voir TRONCATURE_MS.
+    assert.ok(
+      etat.questionElapsedMs! >= 4_000 && etat.questionElapsedMs! <= 4_000 + TRONCATURE_MS + 2_000,
+      `durée hors de la fenêtre attendue : ${etat.questionElapsedMs}`,
+    );
+  });
+
+  it("compte en négatif tant que la question n'a pas commencé", async () => {
+    // Le départ est daté en avance : le décompte et la lecture vivent dans ce
+    // temps négatif, et c'est lui qui tient les propositions fermées.
+    const { id } = await playingDuel();
+    const etat = (await getDuelState(id, HOST))!;
+    assert.ok(etat.questionElapsedMs! < 0, `la première question devrait être à venir : ${etat.questionElapsedMs}`);
   });
 });
 

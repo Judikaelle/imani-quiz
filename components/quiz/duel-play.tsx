@@ -5,6 +5,7 @@ import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } fro
 import { submitSession } from "@/app/actions";
 import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
 import { setPartieEnCours, statutEnJeu } from "@/lib/nav/partie";
+import { rapporterErreur } from "@/lib/erreurs/rapport";
 import { useSondage } from "@/lib/reseau/sondage";
 import { readFxEnabled, readFxVolume } from "@/lib/settings";
 import {
@@ -20,6 +21,7 @@ import {
 import { DuelMenu } from "@/components/quiz/duel-menu";
 import { LoadingScreen } from "@/components/ui/loading-screen";
 import { MusiqueDuDuel } from "@/components/quiz/musique-du-duel";
+import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { DuelResults } from "@/components/quiz/duel-results";
 import { DuelReveal } from "@/components/quiz/duel-reveal";
 import { type DuelSound, useDuelSounds } from "@/components/quiz/duel-sounds";
@@ -28,8 +30,8 @@ import { AVATAR_KEY } from "@/lib/duel/avatars";
 import { playerName } from "@/lib/duel/display";
 import { ChronoDebug } from "@/components/debug/chrono-debug";
 import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
-import { caracteresTapes, chiffreDuDecompte, depuisDebutDeLecture, phaseDeQuestion } from "@/lib/duel/lecture";
-import { saigneePour } from "@/lib/duel/scoring";
+import { caracteresTapes, chiffreDuDecompte, depuisDebutDeLecture } from "@/lib/duel/lecture";
+import { etatDuTour } from "@/lib/duel/tour";
 import { slugsDeMatieres } from "@/lib/quiz/matieres";
 import { melange } from "@/lib/quiz/melange";
 import { tailleDEnonce, tailleDeProposition } from "@/lib/quiz/typo";
@@ -76,8 +78,16 @@ export function DuelPlay({
   lobbyCode?: string;
 }) {
   const [state, setState] = useState<DuelState | null>(null);
-  const [now, setNow] = useState(() => Date.now());
   const [revealWatched, setRevealWatched] = useState(recapDirect);
+  /**
+   * Le geste de sortie, demandé deux fois.
+   *
+   * Abandonner met fin au duel des DEUX joueurs et ne se rattrape pas : la
+   * partie passe à « abandonné », et l'autre y perd son projecteur et son
+   * récapitulatif. C'était un lien souligné de douze pixels, entre le compteur
+   * de questions et la barre de temps, et un clic suffisait.
+   */
+  const [sortieDemandee, setSortieDemandee] = useState(false);
   const answeringRef = useRef(false);
   const statsSubmittedRef = useRef(false);
 
@@ -125,6 +135,25 @@ export function DuelPlay({
 
   const { horsLigne } = useSondage<DuelState>(`/api/duel/${duelId}`, setState, !idle);
 
+  /**
+   * Un geste envoyé au serveur, et ce qu'on fait s'il n'arrive pas.
+   *
+   * Six appels s'écrivaient `.then(poll)` tout court. Un rejet — coupure,
+   * serveur qui redémarre — remontait alors jusqu'à `unhandledrejection`, et
+   * le journal l'enregistrait sous « promesse non gérée » : la trace d'un
+   * chunk minifié, sans un mot sur ce que le joueur avait tenté. `poll`, juste
+   * au-dessus, avait son `try/catch` depuis toujours ; le soin s'arrêtait à la
+   * frontière de la fonction.
+   *
+   * On ne l'avale pas pour autant : l'échec part au journal sous le nom du
+   * geste. La bannière de coupure, elle, dit déjà l'essentiel au joueur.
+   */
+  const envoyer = useCallback(
+    (geste: Promise<unknown>, quoi: string) =>
+      geste.then(poll).catch((e: unknown) => rapporterErreur(e, `salle de duel — ${quoi}`)),
+    [poll],
+  );
+
   /*
    * Le détail de fin de partie, réclamé UNE fois.
    *
@@ -168,13 +197,21 @@ export function DuelPlay({
   /** L'état complet, tel que les écrans de fin l'attendent. */
   const etat = useMemo(() => (state && resultats ? { ...state, ...resultats } : state), [state, resultats]);
 
-  // Local tick for a smooth countdown between polls — the timer's source of
-  // truth stays questionStartedAtMs from the server either way.
-  useEffect(() => {
-    if (!playing) return;
-    const id = setInterval(() => setNow(Date.now()), 250);
-    return () => clearInterval(id);
-  }, [playing]);
+  /**
+   * Le temps de la question, servi en DURÉE par le serveur et ancré ici.
+   *
+   * On comparait `questionStartedAtMs` — une date absolue du serveur — au
+   * `Date.now()` de la machine. Tout en dépendait : la phase, le décompte, la
+   * frappe, la barre, le verrou des propositions, et le temps annoncé en
+   * retour. Une pendule fausse décalait le tout, et dans le mauvais sens elle
+   * achetait de la vitesse : `tempsRetenu` garde le plus petit des deux, donc
+   * une horloge en retard annonçait un temps plus court que le vrai.
+   *
+   * Même horloge que le projecteur, qui ne s'y prenait pas ainsi et disait
+   * pourquoi — seuls comptent les écarts entre deux lectures d'une MÊME
+   * horloge. Quatre battements par seconde suffisent à une barre.
+   */
+  const elapsedMs = useHorlogePartagee(state?.questionElapsedMs ?? null, state?.currentIndex ?? 0, 250);
 
   // Le choix part au serveur — l'adversaire doit voir la figure — et reste sur
   // l'appareil pour être reproposé au duel suivant.
@@ -185,27 +222,27 @@ export function DuelPlay({
       } catch {
         /* stockage refusé : le choix vaut quand même pour cette partie */
       }
-      setDuelAvatarAction(duelId, id).then(poll);
+      envoyer(setDuelAvatarAction(duelId, id), "choisir sa figure");
     },
-    [duelId, poll],
+    [duelId, envoyer],
   );
 
   const finishReveal = useCallback(() => setRevealWatched(true), []);
   const voteReveal = useCallback(
     (vote: RevealVote) => {
-      voteDuelRevealAction(duelId, vote).then(poll);
+      envoyer(voteDuelRevealAction(duelId, vote), "avancer le projecteur");
     },
-    [duelId, poll],
+    [duelId, envoyer],
   );
   const skipRevealTo = useCallback(
     (versMs: number) => {
-      skipDuelRevealBeatsAction(duelId, versMs).then(poll);
+      envoyer(skipDuelRevealBeatsAction(duelId, versMs), "dérouler la carte");
     },
-    [duelId, poll],
+    [duelId, envoyer],
   );
   const startReveal = useCallback(() => {
-    startDuelRevealAction(duelId).then(poll);
-  }, [duelId, poll]);
+    envoyer(startDuelRevealAction(duelId), "lancer le projecteur");
+  }, [duelId, envoyer]);
 
   // Les bruitages sont déclarés ici, avant les fonctions qui les jouent : un
   // `const` référencé avant sa déclaration est dans sa zone morte, et
@@ -223,8 +260,8 @@ export function DuelPlay({
   // Un son par chiffre du décompte, sur le changement de chiffre. La voix est
   // le seul repère commun aux deux joueurs avant que la question n'arrive.
   const countdownLeft =
-    playing && state?.questionStartedAtMs && state.currentIndex === 0
-      ? chiffreDuDecompte(now - state.questionStartedAtMs, true)
+    playing && state?.questionElapsedMs !== null && state?.currentIndex === 0
+      ? chiffreDuDecompte(elapsedMs, true)
       : 0;
   const spokenRef = useRef(0);
   useEffect(() => {
@@ -264,7 +301,6 @@ export function DuelPlay({
 
   const question = state?.question;
   const myAnswered = state?.myAnswered ?? false;
-  const questionStartedAtMs = state?.questionStartedAtMs ?? null;
   const [freeText, setFreeText] = useState("");
 
   // Keyed by question id rather than reset by an effect: a poll can deliver
@@ -296,15 +332,27 @@ export function DuelPlay({
       // à la réception, il faisait payer sa latence à chaque joueur. Le
       // navigateur ne sait toujours pas si la réponse est bonne — et n'a
       // aucune raison de le savoir avant le reveal.
-      const answeredAtMs = questionStartedAtMs ? Date.now() - questionStartedAtMs : 0;
+      const answeredAtMs = Math.max(0, Math.round(elapsedMs));
       playFx(tone);
       setPick({ questionId: question.id, label, atMs: answeredAtMs });
-      submitDuelAnswerAction(duelId, question.id, label, answeredAtMs).then(() => {
-        answeringRef.current = false;
-        poll();
-      });
+      submitDuelAnswerAction(duelId, question.id, label, answeredAtMs)
+        .then(poll)
+        .catch((e: unknown) => {
+          // L'envoi n'est pas arrivé : le serveur n'a rien de ce clic. Retirer
+          // la tuile peinte plutôt que de laisser l'écran affirmer une réponse
+          // qui n'existe pas — la certitude se poserait dessus et ne noterait
+          // rien.
+          setPick((prec) => (prec?.questionId === question.id && prec.label === label ? null : prec));
+          rapporterErreur(e, "salle de duel — répondre");
+        })
+        // Le verrou se relevait dans le `.then`, et un rejet le sautait : il
+        // restait mis pour toute la partie, les propositions restaient
+        // cliquables et ne faisaient plus rien.
+        .finally(() => {
+          answeringRef.current = false;
+        });
     },
-    [duelId, poll, question, questionStartedAtMs, playFx],
+    [duelId, poll, question, elapsedMs, playFx],
   );
 
   const rateAnswer = useCallback(
@@ -313,14 +361,14 @@ export function DuelPlay({
       playFx("commit");
       // C'est ce clic qui date le tour : il ferme la question, et c'est lui
       // que le projecteur fait courir. Mesuré ici, borné côté serveur.
-      const stakedAtMs = questionStartedAtMs ? Date.now() - questionStartedAtMs : 0;
+      const stakedAtMs = Math.max(0, Math.round(elapsedMs));
       setStake({ questionId: question.id, value, atMs: stakedAtMs });
       // La rêverie ne se déclenche que si l'attente commence réellement :
       // quand l'autre a déjà terminé, la question tourne aussitôt.
       if (!state?.opponentStaked) window.setTimeout(() => playFx("waiting", 0.55), 700);
-      setDuelConfidenceAction(duelId, question.id, value, stakedAtMs).then(poll);
+      envoyer(setDuelConfidenceAction(duelId, question.id, value, stakedAtMs), "poser sa certitude");
     },
-    [duelId, poll, question, playFx, questionStartedAtMs, state?.opponentStaked],
+    [duelId, envoyer, question, playFx, elapsedMs, state?.opponentStaked],
   );
 
   const handleAnswer = useCallback(
@@ -332,8 +380,30 @@ export function DuelPlay({
     recordAnswer(freeText.trim());
   }, [recordAnswer, question, freeText]);
 
-  if (!etat || (etat.status === "finished" && !etat.results)) return <LoadingScreen />;
+  // Ce qu'on rend dans tous les cas : la musique, la bannière de coupure, et
+  // le corps du moment. L'écran de chargement sortait ici en court-circuit, et
+  // la bannière était montée plus bas — donc jamais tant que le premier
+  // sondage n'avait pas abouti. Ouvrir un duel hors ligne donnait un écran de
+  // chargement muet, pour toujours.
+  const enveloppe = (contenu: ReactNode) => (
+    // `relative z-10` : le décor du duel est fixe avec un z-index de 0, et
+    // sans contexte d'empilement explicite ici il passerait devant.
+    //
+    // Un seul, ici, pour tous les écrans du duel. Les phases n'en posent
+    // pas : un contexte d'empilement imbriqué fait composer sa boîte à part,
+    // et Firefox y pose un voile gris d'environ 11 % — d'où la bande claire
+    // aux bords nets que le projecteur montrait au milieu de l'écran.
+    <div className="relative z-10">
+      {/* Monté au-dessus des phases plutôt que dans l'écran de jeu : un
+          <audio> démonté s'arrête, et la musique se coupait à la dernière
+          réponse — précisément quand le projecteur commence. */}
+      <MusiqueDuDuel auMenu={inMenu} />
+      <BandeauHorsLigne visible={horsLigne} />
+      {contenu}
+    </div>
+  );
 
+  if (!etat || (etat.status === "finished" && !etat.results)) return enveloppe(<LoadingScreen />);
 
   const isHost = username === etat.hostUsername;
   const opponentUsername = isHost ? etat.guestUsername : etat.hostUsername;
@@ -358,7 +428,7 @@ export function DuelPlay({
         timerSeconds={etat.timerSeconds}
         onReady={() => {
           playFx("commit");
-          setDuelReadyAction(duelId).then(poll);
+          envoyer(setDuelReadyAction(duelId), "se mettre en place");
         }}
       />
     );
@@ -398,37 +468,42 @@ export function DuelPlay({
         />
       );
   } else {
-    const elapsedMs = etat.questionStartedAtMs ? now - etat.questionStartedAtMs : 0;
-    // Le départ est daté en avance côté serveur : tant que le temps écoulé est
-    // négatif, on est dans le décompte, et le chrono de la question n'a pas
-    // encore commencé.
-    // Réservé à la première question, comme l'est déjà le décompte sonore
-    // (countdownLeft plus haut). Depuis que le départ est arrondi à la
-    // seconde supérieure, le temps écoulé est brièvement négatif entre deux
-    // questions aussi — sans cette garde, un « 1 » clignoterait à chaque
-    // passage et verrouillerait les réponses le temps de s'afficher.
-    const phase = phaseDeQuestion(elapsedMs, etat.currentIndex === 0);
-    const countdown = chiffreDuDecompte(elapsedMs, etat.currentIndex === 0);
+    // Tout ce que l'écran déduit du temps écoulé vit dans lib/duel/tour.ts,
+    // où c'est vérifiable : ces huit valeurs décidaient de ce qu'on voit et de
+    // ce qu'on peut faire, depuis le corps d'un rendu, sans un test.
+    const {
+      phase,
+      decompte: countdown,
+      timeUp,
+      reste: running,
+      secondesRestantes,
+      saignee: saigneeEnCours,
+      verrouille: locked,
+    } = etatDuTour({
+      elapsedMs,
+      timerSeconds: etat.timerSeconds,
+      premiere: etat.currentIndex === 0,
+      engage: etat.myStaked,
+    });
     // L'énoncé s'écrit pendant la lecture, comme au projecteur, et reste
     // entier ensuite : le chrono n'a pas à courir sur une phrase incomplète.
     const enonce = etat.question?.question ?? "";
     const tapes = phase === "reponse" ? enonce.length : caracteresTapes(enonce, depuisDebutDeLecture(elapsedMs));
-    const limitMs = etat.timerSeconds * 1000;
-    const timeUp = elapsedMs >= limitMs;
-    // The clock never stops: picking an answer doesn't buy any time, so
-    // hesitating between two options is paid for in speed bonus.
-    const running = Math.min(1, Math.max(0, 1 - elapsedMs / limitMs));
-    // Picking stays open until the rating commits it, or the clock closes it.
-    const locked = etat.myStaked || timeUp || phase !== "reponse";
-    // La barre dit le temps qui reste à qui la voit ; ceci le dit aux autres.
-    // Une fois la réponse engagée, plus rien à annoncer : le chrono ne décide
-    // plus de rien pour ce joueur.
-    const secondesRestantes = Math.max(0, Math.ceil((limitMs - Math.max(0, elapsedMs)) / 1000));
-    // Ce que le retard a déjà coûté, tant que la certitude n'est pas posée.
-    const saigneeEnCours = etat.myStaked ? 0 : saigneePour(Math.max(0, elapsedMs - limitMs));
 
     body = (
-      <div className="mx-auto w-full max-w-5xl px-10 pb-12 pt-[5vh]">
+      <div
+        /*
+         * Assez de marge haute pour passer sous la barre système, qui est fixe
+         * en haut à droite et descend jusqu'à 56 px.
+         *
+         * Mesuré à 1280 de large : la colonne de jeu s'arrête à 1112 et le
+         * panneau des réglages commence à 1080 — « Quitter » était recouvert
+         * sur presque toute sa largeur, et le clic allait au réglage du
+         * volume. La colonne du duel est la plus large du jeu (max-w-5xl) ;
+         * l'entraînement, plus étroit, passait à côté.
+         */
+        className="mx-auto w-full max-w-5xl px-10 pb-12 pt-[max(5vh,4.5rem)]"
+      >
         {/* Le décompte, par-dessus tout : la partie ne commence plus sur un
             changement d'écran mais sur un départ annoncé. */}
         {countdown > 0 && (
@@ -446,7 +521,7 @@ export function DuelPlay({
         {chronoDebug && (
           <ChronoDebug
             state={etat}
-            now={now}
+            elapsedMs={elapsedMs}
             clicReponseMs={mine?.atMs ?? null}
             clicCertitudeMs={stake && stake.questionId === question?.id ? stake.atMs : null}
           />
@@ -471,13 +546,35 @@ export function DuelPlay({
             {playerName(opponentUsername)}{" "}
             {etat.opponentStaked ? "a terminé" : etat.opponentAnswered ? "s'évalue…" : "réfléchit…"}
           </span>
-          <button
-            type="button"
-            onClick={() => (abandonAction ?? abandonDuelAction)(duelId)}
-            className="text-xs underline"
-          >
-            Quitter
-          </button>
+          {sortieDemandee ? (
+            <span className="flex items-center gap-2 text-xs">
+              <span className="font-black" style={{ color: "var(--candy-lose)" }}>
+                {/* Dire ce que ça coûte à l'autre, et pas seulement à soi :
+                    c'est la seule information qui manque au moment du clic. */}
+                La partie s&apos;arrête pour vous deux.
+              </span>
+              <button
+                type="button"
+                onClick={() => envoyer(Promise.resolve((abandonAction ?? abandonDuelAction)(duelId)), "abandonner")}
+                className="candy-btn px-2.5 py-1 text-xs text-white"
+                style={{ background: "var(--candy-lose)", borderColor: "rgba(0,0,0,0.25)" }}
+              >
+                Abandonner
+              </button>
+              <button
+                type="button"
+                data-gamepad-default=""
+                onClick={() => setSortieDemandee(false)}
+                className="candy-btn bg-card px-2.5 py-1 text-xs"
+              >
+                Continuer
+              </button>
+            </span>
+          ) : (
+            <button type="button" onClick={() => setSortieDemandee(true)} className="text-xs underline">
+              Quitter
+            </button>
+          )}
         </div>
         {/* No figure: a countdown in seconds turns the question into a maths
             problem you also have to read. The bar alone says how much is
@@ -686,22 +783,5 @@ export function DuelPlay({
     );
   }
 
-  return (
-    // `relative z-10` : le décor du duel est fixe avec un z-index de 0, et
-    // sans contexte d'empilement explicite ici il passerait devant.
-    //
-    // Un seul, ici, pour tous les écrans du duel. Les phases n'en reposent
-    // pas : un contexte d'empilement imbriqué fait composer sa boîte à part,
-    // et Firefox y pose un voile gris d'environ 11 % — d'où la bande claire
-    // aux bords nets que le projecteur montrait au milieu de l'écran.
-    <div className="relative z-10">
-      {/* Mounted above the phases rather than inside the playing screen: an
-          <audio> element that unmounts stops playing, and the music used to
-          cut out the moment the last question was answered — precisely when
-          the reveal starts and the sound is doing the most work. */}
-      <MusiqueDuDuel auMenu={inMenu} />
-      <BandeauHorsLigne visible={horsLigne} />
-      {body}
-    </div>
-  );
+  return enveloppe(body);
 }

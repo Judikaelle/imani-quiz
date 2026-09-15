@@ -136,6 +136,20 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.34.0",
+    date: "2026-09-15",
+    heure: "14:48",
+    pousseur: "Pierre",
+    title: "La salle de duel ne dépend plus de ta pendule",
+    entries: [
+      { kind: "changement", text: "**Le chrono d'une question ne se lit plus sur l'horloge de ta machine.** L'écran comparait une date du serveur à l'heure du navigateur : une pendule fausse décalait la phase, la barre, le verrou des propositions et le temps annoncé en retour — en retard, l'écran croyait qu'il restait du temps pendant que le serveur refusait les réponses en silence ; en avance, la question paraissait expirée d'emblée. Le serveur envoie désormais une durée, comme il le faisait déjà pour le projecteur." },
+      { kind: "correctif", text: "**Une réponse perdue en route ne verrouille plus le duel.** Le garde-fou contre les doubles envois ne se relevait qu'en cas de succès : après une coupure, les propositions restaient cliquables et ne faisaient plus rien, pour le reste de la partie. La tuile choisie se retire aussi, plutôt que d'afficher une réponse que le serveur n'a jamais reçue." },
+      { kind: "correctif", text: "**Une salle qui n'arrive pas le dit.** La bannière « Connexion perdue » était montée sous l'écran de chargement : ouvrir un duel hors ligne donnait un chargement muet, pour toujours. Et les six gestes de la salle — se mettre en place, choisir sa figure, poser sa certitude, lancer et dérouler le projecteur — nomment ce qu'ils tentaient quand ils échouent." },
+      { kind: "correctif", text: "**« Quitter » demande confirmation, et dit ce que ça coûte.** Un clic mettait fin au duel des deux joueurs, sans retour possible. Au passage : le bouton était **recouvert par le panneau des réglages** sur un écran de 1280 — le clic allait au volume." },
+      { kind: "changement", text: "**Lire une salle dont on n'est pas demande son droit d'abord.** L'état entier se calculait avant que le refus ne tombe." },
+    ],
+  },
+  {
     version: "0.33.5",
     date: "2026-09-15",
     heure: "13:29",

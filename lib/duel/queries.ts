@@ -52,6 +52,7 @@ export {
   type DuelResultRow,
   type DuelState,
   type PlayableQuestion,
+  etatPourLecteur,
   getDuelState,
   readDuelState,
   withoutSolution,

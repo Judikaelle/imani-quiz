@@ -24,21 +24,20 @@ import { saigneePour } from "@/lib/duel/scoring";
  */
 export function ChronoDebug({
   state,
-  now,
+  elapsedMs,
   clicReponseMs,
   clicCertitudeMs,
 }: {
   state: DuelState;
-  /** L'horloge locale de l'écran de jeu, pour que le chrono coure entre deux sondages. */
-  now: number;
+  /** Le temps écoulé de la question, déjà ancré — la même horloge que l'écran de jeu. */
+  elapsedMs: number;
   /** Quand le navigateur a vu le clic, en ms depuis le départ du chrono. Null tant qu'il n'a pas eu lieu. */
   clicReponseMs: number | null;
   clicCertitudeMs: number | null;
 }) {
-  const depart = state.questionStartedAtMs;
-  if (!depart) return null;
+  if (state.questionElapsedMs === null) return null;
 
-  const ecoule = now - depart;
+  const ecoule = elapsedMs;
   const limitMs = state.timerSeconds * 1000;
   const phase = phaseDeQuestion(ecoule, state.currentIndex === 0);
   // La saignée court depuis la fin du chrono jusqu'à l'engagement — ou
