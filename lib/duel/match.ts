@@ -202,8 +202,17 @@ export async function joinDuelMatch(code: string, guestUsername: string): Promis
     .where(eq(duelMatch.code, code.trim().toUpperCase()))
     .get();
   if (!match) return { error: "not_found" };
-  if (match.guestUsername && match.guestUsername !== guestUsername) return { error: "full" };
-  if (!match.guestUsername) await attachGuest(db, match.id, guestUsername);
+  // Déjà dedans — l'hôte comme l'invité : on rend sa salle, quel que soit
+  // l'état du match. L'hôte y entrait comme son propre invité, le code étant
+  // sous ses yeux dans le salon.
+  if (match.hostUsername === guestUsername || match.guestUsername === guestUsername) {
+    return { id: match.id };
+  }
+  if (match.guestUsername) return { error: "full" };
+  // Même garde que joinDuel : la place libre ne se prend que sur un match qui
+  // attend encore.
+  if (match.status !== "waiting") return { error: "not_found" };
+  await attachGuest(db, match.id, guestUsername);
   return { id: match.id };
 }
 
@@ -515,6 +524,10 @@ export async function abandonDuelMatch(matchId: string, username: string) {
   const match = await db.select().from(duelMatch).where(eq(duelMatch.id, matchId)).get();
   if (!match) return;
   if (match.hostUsername !== username && match.guestUsername !== username) return;
+  // Le résumé d'un match se lit sur un match « finished » : le passer à
+  // « abandoned » le rendait inaccessible aux deux joueurs. Même raisonnement
+  // que abandonDuel.
+  if (match.status !== "waiting" && match.status !== "playing") return;
   await db.update(duelMatch).set({ status: "abandoned" as const }).where(eq(duelMatch.id, matchId)).run();
   const active = await db
     .select({ id: duelSession.id })

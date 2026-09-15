@@ -134,6 +134,49 @@ export function DuelPlay({
 
   const { horsLigne } = useSondage<DuelState>(`/api/duel/${duelId}`, setState, !idle);
 
+  /*
+   * Le détail de fin de partie, réclamé UNE fois.
+   *
+   * Il pèse 91 % de l'état — les questions avec leur solution, le barème, le
+   * détail par question — et ne change plus une fois la partie finie. Le
+   * sondage ne le porte donc plus : on le demande au moment où le duel se
+   * termine, et on le garde. Deux mégaoctets d'octets identiques par
+   * projecteur et par joueur en moins.
+   */
+  const [resultats, setResultats] = useState<Pick<DuelState, "results" | "summary"> | null>(null);
+  const fini = state?.status === "finished";
+  /** Une demande à la fois : le sondage relance l'effet chaque seconde. */
+  const demandeRef = useRef(false);
+  useEffect(() => {
+    if (!fini || resultats || demandeRef.current) return;
+    demandeRef.current = true;
+    let vivant = true;
+    // `no-store` : cette réponse dépend de l'instant, et une réponse gardée
+    // d'avant la fin de partie ne porterait aucun résultat.
+    fetch(`/api/duel/${duelId}?resultats=1`, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((recu: DuelState | null) => {
+        // On ne retient que ce qui en porte vraiment. Retenir une réponse
+        // vide fermerait la porte : l'état serait « demandé », et l'écran
+        // attendrait un détail qui ne viendrait jamais.
+        if (vivant && recu?.results) setResultats({ results: recu.results, summary: recu.summary });
+      })
+      .catch(() => {
+        // Le sondage continue ; le prochain tour redemandera.
+      })
+      .finally(() => {
+        demandeRef.current = false;
+      });
+    return () => {
+      vivant = false;
+    };
+    // `state` en dépendance : c'est le sondage qui rythme les reprises, une
+    // par seconde au plus, et elles s'arrêtent dès que le détail est là.
+  }, [fini, resultats, duelId, state]);
+
+  /** L'état complet, tel que les écrans de fin l'attendent. */
+  const etat = useMemo(() => (state && resultats ? { ...state, ...resultats } : state), [state, resultats]);
+
   // Local tick for a smooth countdown between polls — the timer's source of
   // truth stays questionStartedAtMs from the server either way.
   useEffect(() => {
@@ -212,15 +255,15 @@ export function DuelPlay({
   }, [state?.question?.id]); // eslint-disable-line react-hooks/exhaustive-deps -- reshuffle only when the question itself changes, not on every poll
 
   useEffect(() => {
-    if (state?.status === "finished" && !statsSubmittedRef.current) {
+    if (fini && resultats && !statsSubmittedRef.current) {
       statsSubmittedRef.current = true;
       // Composées ici, et non au fil des réponses : le navigateur ne sait
       // plus si une réponse était bonne — il ne reçoit plus la solution
       // pendant la partie. Le serveur, lui, l'a corrigée, et la renvoie avec
       // les résultats, où l'information ne décide plus de rien. La certitude
       // part au passage, ce que l'ancienne version ne faisait pas.
-      const jeSuisHote = state.hostUsername === username;
-      const miennes = (state.results ?? []).map((r) => ({
+      const jeSuisHote = state?.hostUsername === username;
+      const miennes = (resultats.results ?? []).map((r) => ({
         questionId: r.question.id,
         correct: (jeSuisHote ? r.hostCorrect : r.guestCorrect) ?? false,
         confidence: (jeSuisHote ? r.hostConfidence : r.guestConfidence) ?? undefined,
@@ -230,10 +273,10 @@ export function DuelPlay({
       // remonter en rejet non capturé au milieu de l'écran de fin.
       // Les statistiques se rangent par thème, et une liste de matières n'en
       // est pas un : une partie multi-matières compte pour la culture générale.
-      const matieres = slugsDeMatieres(state.theme);
+      const matieres = slugsDeMatieres(state?.theme ?? null);
       submitSession(matieres.length === 1 ? matieres[0] : "culture-generale", miennes).catch(() => {});
     }
-  }, [state?.status, state?.theme, state?.results, state?.hostUsername, username]);
+  }, [fini, resultats, state?.theme, state?.hostUsername, username]);
 
   const question = state?.question;
   const myAnswered = state?.myAnswered ?? false;
@@ -407,37 +450,40 @@ export function DuelPlay({
     }
   }, [trackIndex, order.length, tracks]);
 
-  if (!state) return <LoadingScreen />;
+  // Le détail de fin de partie arrive par un appel à part — il ne voyage plus
+  // à chaque sondage. Tant qu'il n'est pas là, le projecteur n'a rien à
+  // dérouler : on attend, plutôt que de le monter sur une liste vide.
+  if (!etat || (etat.status === "finished" && !etat.results)) return <LoadingScreen />;
 
 
-  const isHost = username === state.hostUsername;
-  const opponentUsername = isHost ? state.guestUsername : state.hostUsername;
+  const isHost = username === etat.hostUsername;
+  const opponentUsername = isHost ? etat.guestUsername : etat.hostUsername;
 
   let body: ReactNode;
 
-  if (state.status === "waiting") {
-    const myReady = isHost ? state.hostReady : state.guestReady;
-    const theirReady = isHost ? state.guestReady : state.hostReady;
+  if (etat.status === "waiting") {
+    const myReady = isHost ? etat.hostReady : etat.guestReady;
+    const theirReady = isHost ? etat.guestReady : etat.hostReady;
     body = (
       <DuelMenu
-        myAvatar={isHost ? state.hostAvatar : state.guestAvatar}
-        theirAvatar={isHost ? state.guestAvatar : state.hostAvatar}
+        myAvatar={isHost ? etat.hostAvatar : etat.guestAvatar}
+        theirAvatar={isHost ? etat.guestAvatar : etat.hostAvatar}
         onPickAvatar={pickAvatar}
-        code={lobbyCode ?? state.code}
+        code={lobbyCode ?? etat.code}
         me={playerName(username)}
         them={opponentUsername ? playerName(opponentUsername) : null}
         myReady={myReady}
         theirReady={theirReady}
-        totalQuestions={state.totalQuestions}
-        mode={state.mode}
-        timerSeconds={state.timerSeconds}
+        totalQuestions={etat.totalQuestions}
+        mode={etat.mode}
+        timerSeconds={etat.timerSeconds}
         onReady={() => {
           playFx("commit");
           setDuelReadyAction(duelId).then(poll);
         }}
       />
     );
-  } else if (state.status === "abandoned") {
+  } else if (etat.status === "abandoned") {
     body = (
       <div className="mx-auto max-w-md px-6 py-10 text-center">
         <p className="mb-4 text-sm text-muted-foreground">Ce duel a été abandonné.</p>
@@ -446,12 +492,12 @@ export function DuelPlay({
         </Link>
       </div>
     );
-  } else if (state.status === "finished") {
+  } else if (etat.status === "finished") {
     // The reveal first, then the figures.
     body =
-      revealWatched || state.revealIndex >= state.totalQuestions ? (
+      revealWatched || etat.revealIndex >= etat.totalQuestions ? (
         <DuelResults
-          state={state}
+          state={etat}
           isHost={isHost}
           myUsername={username}
           opponentUsername={opponentUsername}
@@ -461,7 +507,7 @@ export function DuelPlay({
         />
       ) : (
         <DuelReveal
-          state={state}
+          state={etat}
           isHost={isHost}
           myUsername={username}
           opponentUsername={opponentUsername}
@@ -473,7 +519,7 @@ export function DuelPlay({
         />
       );
   } else {
-    const elapsedMs = state.questionStartedAtMs ? now - state.questionStartedAtMs : 0;
+    const elapsedMs = etat.questionStartedAtMs ? now - etat.questionStartedAtMs : 0;
     // Le départ est daté en avance côté serveur : tant que le temps écoulé est
     // négatif, on est dans le décompte, et le chrono de la question n'a pas
     // encore commencé.
@@ -482,25 +528,25 @@ export function DuelPlay({
     // seconde supérieure, le temps écoulé est brièvement négatif entre deux
     // questions aussi — sans cette garde, un « 1 » clignoterait à chaque
     // passage et verrouillerait les réponses le temps de s'afficher.
-    const phase = phaseDeQuestion(elapsedMs, state.currentIndex === 0);
-    const countdown = chiffreDuDecompte(elapsedMs, state.currentIndex === 0);
+    const phase = phaseDeQuestion(elapsedMs, etat.currentIndex === 0);
+    const countdown = chiffreDuDecompte(elapsedMs, etat.currentIndex === 0);
     // L'énoncé s'écrit pendant la lecture, comme au projecteur, et reste
     // entier ensuite : le chrono n'a pas à courir sur une phrase incomplète.
-    const enonce = state.question?.question ?? "";
+    const enonce = etat.question?.question ?? "";
     const tapes = phase === "reponse" ? enonce.length : caracteresTapes(enonce, depuisDebutDeLecture(elapsedMs));
-    const limitMs = state.timerSeconds * 1000;
+    const limitMs = etat.timerSeconds * 1000;
     const timeUp = elapsedMs >= limitMs;
     // The clock never stops: picking an answer doesn't buy any time, so
     // hesitating between two options is paid for in speed bonus.
     const running = Math.min(1, Math.max(0, 1 - elapsedMs / limitMs));
     // Picking stays open until the rating commits it, or the clock closes it.
-    const locked = state.myStaked || timeUp || phase !== "reponse";
+    const locked = etat.myStaked || timeUp || phase !== "reponse";
     // La barre dit le temps qui reste à qui la voit ; ceci le dit aux autres.
     // Une fois la réponse engagée, plus rien à annoncer : le chrono ne décide
     // plus de rien pour ce joueur.
     const secondesRestantes = Math.max(0, Math.ceil((limitMs - Math.max(0, elapsedMs)) / 1000));
     // Ce que le retard a déjà coûté, tant que la certitude n'est pas posée.
-    const saigneeEnCours = state.myStaked ? 0 : saigneePour(Math.max(0, elapsedMs - limitMs));
+    const saigneeEnCours = etat.myStaked ? 0 : saigneePour(Math.max(0, elapsedMs - limitMs));
 
     body = (
       <div className="mx-auto w-full max-w-5xl px-10 pb-12 pt-[5vh]">
@@ -517,10 +563,10 @@ export function DuelPlay({
             </span>
           </div>
         )}
-        {!state.myStaked && phase === "reponse" && <TimeAnnouncer secondsLeft={secondesRestantes} />}
+        {!etat.myStaked && phase === "reponse" && <TimeAnnouncer secondsLeft={secondesRestantes} />}
         {chronoDebug && (
           <ChronoDebug
-            state={state}
+            state={etat}
             now={now}
             clicReponseMs={mine?.atMs ?? null}
             clicCertitudeMs={stake && stake.questionId === question?.id ? stake.atMs : null}
@@ -528,7 +574,7 @@ export function DuelPlay({
         )}
         <div className="mb-4 flex items-center justify-between gap-4 text-sm text-muted-foreground">
           <span>
-            Question {state.currentIndex + 1}/{state.totalQuestions}
+            Question {etat.currentIndex + 1}/{etat.totalQuestions}
           </span>
           {/* No running score, and no right/wrong — everything is held back for
               the reveal at the end. All that's shown is whether the opponent
@@ -536,15 +582,15 @@ export function DuelPlay({
           <span className="flex items-center gap-1.5 text-xs">
             <span
               className={`inline-block size-2 rounded-full transition ${
-                state.opponentStaked
+                etat.opponentStaked
                   ? "bg-emerald-500"
-                  : state.opponentAnswered
+                  : etat.opponentAnswered
                     ? "duel-pulse bg-sky-500"
                     : "duel-pulse bg-muted-foreground/50"
               }`}
             />
             {playerName(opponentUsername)}{" "}
-            {state.opponentStaked ? "a terminé" : state.opponentAnswered ? "s'évalue…" : "réfléchit…"}
+            {etat.opponentStaked ? "a terminé" : etat.opponentAnswered ? "s'évalue…" : "réfléchit…"}
           </span>
           <button
             type="button"
@@ -560,27 +606,27 @@ export function DuelPlay({
         <div
           role="progressbar"
           aria-label="Temps restant"
-          data-fige={state.myStaked ? "" : undefined}
+          data-fige={etat.myStaked ? "" : undefined}
           aria-valuemin={0}
-          aria-valuemax={state.timerSeconds}
+          aria-valuemax={etat.timerSeconds}
           aria-valuenow={secondesRestantes}
           aria-valuetext={`${secondesRestantes} seconde${secondesRestantes > 1 ? "s" : ""}`}
           className="mb-4 h-4 w-full overflow-hidden rounded-full border-[3px] border-foreground/15"
           style={{ background: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
         >
           <div
-            className={`h-full rounded-full transition-all duration-200 ease-linear ${running < 0.25 && !state.myStaked ? "duel-pulse" : ""}`}
+            className={`h-full rounded-full transition-all duration-200 ease-linear ${running < 0.25 && !etat.myStaked ? "duel-pulse" : ""}`}
             style={{
               // Une fois la certitude posée, la barre se fige pleine et verte :
               // le chrono ne court plus pour ce joueur, et une barre qui
               // continue de descendre lui ferait croire le contraire.
-              width: `${(state.myStaked ? 1 : running) * 100}%`,
-              background: state.myStaked
+              width: `${(etat.myStaked ? 1 : running) * 100}%`,
+              background: etat.myStaked
                 ? "var(--candy-win)"
                 : running < 0.25
                   ? "var(--candy-lose)"
                   : "var(--candy-p1)",
-              opacity: state.myStaked ? 0.45 : 1,
+              opacity: etat.myStaked ? 0.45 : 1,
             }}
           />
         </div>
@@ -619,7 +665,7 @@ export function DuelPlay({
               <p className="py-6 text-center text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
                 {tapes < enonce.length ? "Lecture de la question…" : "Les réponses arrivent…"}
               </p>
-            ) : state.mode === "libre" ? (
+            ) : etat.mode === "libre" ? (
               <div className="mb-4 flex gap-2">
                 <input
                   value={freeText}
@@ -694,7 +740,7 @@ export function DuelPlay({
             {(myPick !== null || myAnswered) && (
               <div className="duel-drop candy-panel mb-4 p-4">
                 <p className="mb-1 text-sm font-medium">
-                  {state.myStaked ? "Certitude enregistrée." : timeUp ? "Le temps imparti est passé." : "Tu peux encore changer d'avis."}
+                  {etat.myStaked ? "Certitude enregistrée." : timeUp ? "Le temps imparti est passé." : "Tu peux encore changer d'avis."}
                 </p>
                 {/* Le chrono ne s'arrête pas à la réponse : il court jusqu'à
                     l'engagement, et ce qui dépasse se paie. Le dire ici, et
@@ -702,10 +748,10 @@ export function DuelPlay({
                     silencieuse ne se découvrirait qu'au projecteur, trop tard
                     pour en faire quoi que ce soit. */}
                 <p
-                  className={`mb-3 text-xs ${!state.myStaked && timeUp ? "font-black" : "text-muted-foreground"}`}
-                  style={!state.myStaked && timeUp ? { color: "var(--candy-lose)" } : undefined}
+                  className={`mb-3 text-xs ${!etat.myStaked && timeUp ? "font-black" : "text-muted-foreground"}`}
+                  style={!etat.myStaked && timeUp ? { color: "var(--candy-lose)" } : undefined}
                 >
-                  {state.myStaked
+                  {etat.myStaked
                     ? `En attente de ${playerName(opponentUsername)}…`
                     : timeUp
                       ? `Chaque seconde coûte maintenant : −${saigneeEnCours} pt${saigneeEnCours > 1 ? "s" : ""} pour l'instant.`
@@ -725,18 +771,18 @@ export function DuelPlay({
                         // Une fois la réponse donnée, c'est ici que tout se
                         // joue : la certitude engage la question et la clôt.
                         data-gamepad-default={i === 0 ? "" : undefined}
-                        disabled={state.myStaked}
+                        disabled={etat.myStaked}
                         onClick={() => rateAnswer(opt.value)}
                         // Le survol accuse réception du geste avant le vrai
                         // clic : cinq grandes tuiles qu'on parcourt du regard
                         // méritent de répondre au passage.
-                        onPointerEnter={() => !state.myStaked && playFx("option", 0.5)}
+                        onPointerEnter={() => !etat.myStaked && playFx("option", 0.5)}
                         style={{
                           animationDelay: `${i * 80}ms`,
                           ...(chosen ? { background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" } : {}),
                         }}
                         className={`duel-boing candy-btn flex flex-col items-center gap-1.5 px-1.5 py-4 disabled:cursor-default ${
-                          chosen ? "text-white" : state.myStaked ? "bg-card/40 opacity-50" : "bg-card"
+                          chosen ? "text-white" : etat.myStaked ? "bg-card/40 opacity-50" : "bg-card"
                         }`}
                       >
                         <span className="text-3xl leading-none">{opt.emoji}</span>
@@ -751,7 +797,7 @@ export function DuelPlay({
             <p className="mt-3 text-xs text-muted-foreground">
               {timeUp && !myAnswered
                 ? "Temps écoulé — pas de réponse pour toi."
-                : state.myStaked
+                : etat.myStaked
                   ? `En attente de ${playerName(opponentUsername)}…`
                   : " "}
             </p>

@@ -41,6 +41,23 @@ export function SoloCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
 
   return (
     <div className="flex flex-col gap-4">
+      {/* Les réglages d'abord, la dalle en bas — même ordre que le duel et
+          les Playoffs. On lit ce qu'on va lancer, puis on le lance. */}
+      <RangeeDeReglages titre="La séance">
+        <Reglage nom="Questions" enveloppe="div">
+          <Crans value={count} options={SOLO_QUESTION_COUNTS} etiquette="Questions" onChange={setCount} />
+        </Reglage>
+        <Reglage nom="Matières" enveloppe="div">
+          <MatieresPicker themes={themes} value={theme} onChange={setTheme} etiquette="Matières" />
+        </Reglage>
+      </RangeeDeReglages>
+
+      {/* Sous les réglages et au-dessus de la dalle : c'est un réglage absent
+          qu'on explique, pas une note de bas de page. */}
+      <p className="text-xs text-muted-foreground">
+        Pas de chrono à régler : il s&apos;allonge tout seul sur les questions longues.
+      </p>
+
       <button
         type="button"
         disabled={enCours}
@@ -66,18 +83,6 @@ export function SoloCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
         </span>
       </button>
 
-      <RangeeDeReglages titre="La séance">
-        <Reglage nom="Questions" enveloppe="div">
-          <Crans value={count} options={SOLO_QUESTION_COUNTS} etiquette="Questions" onChange={setCount} />
-        </Reglage>
-        <Reglage nom="Matières" enveloppe="div">
-          <MatieresPicker themes={themes} value={theme} onChange={setTheme} etiquette="Matières" />
-        </Reglage>
-      </RangeeDeReglages>
-
-      <p className="text-xs text-muted-foreground">
-        Pas de chrono à régler : il s&apos;allonge tout seul sur les questions longues.
-      </p>
       {erreur && <p className="text-xs text-red-400">{erreur}</p>}
     </div>
   );
