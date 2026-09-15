@@ -74,6 +74,27 @@ export function DuelCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
 
   return (
     <div className="flex flex-col gap-4">
+      {/* Les réglages d'abord, la porte en bas — même ordre que les Playoffs
+          et que l'entraînement. On lit ce qu'on va lancer, puis on le lance :
+          le geste final est au même endroit sur les trois écrans, et on ne le
+          cherche plus. */}
+      <RangeeDeReglages titre="Réglages de la partie">
+        {/* Un <div> et non un <label> : un `radiogroup` porte son propre nom
+            accessible, et l'envelopper d'un libellé le lui volerait. */}
+        <Reglage nom="Questions" enveloppe="div">
+          <Crans value={count} options={QUESTION_COUNTS} etiquette="Questions" onChange={setCount} />
+        </Reglage>
+        <Reglage nom="Temps" enveloppe="div">
+          <Crans value={timerSeconds} options={TIMER_OPTIONS} label={(v) => `${v} s`} etiquette="Temps par question" onChange={setTimerSeconds} />
+        </Reglage>
+        {/* Un <div> et non un <label> : voir la prop `etiquette` du
+            sélecteur — un libellé autour d'un bouton lui vole son nom. */}
+        <Reglage nom="Matières" enveloppe="div" seul>
+          <MatieresPicker themes={themes} value={theme} onChange={setTheme} etiquette="Matières" />
+        </Reglage>
+      </RangeeDeReglages>
+
+
       <div className="grid gap-4 sm:grid-cols-2">
         <PorteDeJeu
           titre="Créer un duel"
@@ -92,22 +113,6 @@ export function DuelCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
             entière sans mobiliser quelqu'un en face. */}
         <PorteContreLeBot note="Tout de suite, sans attendre personne." enCours={pending} onClick={() => create(true)} />
       </div>
-
-      <RangeeDeReglages titre="Réglages de la partie">
-        {/* Un <div> et non un <label> : un `radiogroup` porte son propre nom
-            accessible, et l'envelopper d'un libellé le lui volerait. */}
-        <Reglage nom="Questions" enveloppe="div">
-          <Crans value={count} options={QUESTION_COUNTS} etiquette="Questions" onChange={setCount} />
-        </Reglage>
-        <Reglage nom="Temps" enveloppe="div">
-          <Crans value={timerSeconds} options={TIMER_OPTIONS} label={(v) => `${v} s`} etiquette="Temps par question" onChange={setTimerSeconds} />
-        </Reglage>
-        {/* Un <div> et non un <label> : voir la prop `etiquette` du
-            sélecteur — un libellé autour d'un bouton lui vole son nom. */}
-        <Reglage nom="Matières" enveloppe="div" seul>
-          <MatieresPicker themes={themes} value={theme} onChange={setTheme} etiquette="Matières" />
-        </Reglage>
-      </RangeeDeReglages>
 
       {error && <p className="text-xs text-red-400">{error}</p>}
     </div>

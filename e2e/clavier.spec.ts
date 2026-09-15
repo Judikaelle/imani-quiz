@@ -35,26 +35,6 @@ test("les crans se manœuvrent au clavier", async ({ page }) => {
   await expect.poll(choisi).not.toBe(fin);
 });
 
-/**
- * Le pas-à-pas n'a pas disparu : les modes de thèmes des Playoffs portent des
- * libellés — « Aléatoire par manche » — qui ne tiendront jamais en crans. Les
- * deux réglages coexistent, donc les deux se vérifient.
- */
-test("le pas-à-pas des thèmes se manœuvre au clavier", async ({ page }) => {
-  await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/duel/match");
-
-  const reglage = page.getByRole("spinbutton").first();
-  await reglage.focus();
-  const depart = await reglage.getAttribute("aria-valuetext");
-
-  await page.keyboard.press("ArrowRight");
-  await expect(reglage).not.toHaveAttribute("aria-valuetext", depart ?? "");
-
-  await page.keyboard.press("ArrowLeft");
-  await expect(reglage).toHaveAttribute("aria-valuetext", depart ?? "");
-});
-
 test("la fenêtre de pause garde le focus, et le rend en partant", async ({ page }) => {
   await seConnecter(page, "Pierre", "pierre");
   await page.goto("/duel");

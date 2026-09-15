@@ -136,6 +136,21 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.33.0",
+    date: "2026-09-15",
+    heure: "10:56",
+    pousseur: "Pierre",
+    title: "Le projecteur ne se répète plus, et les trois écrans s'alignent",
+    entries: [
+      { kind: "correctif", text: "**L'hôte qui tapait son propre code devenait son propre invité.** Un seul compte des deux côtés, une seule ligne de réponse par question, et un duel qui ne se jouait plus. Le raccourci sans code s'en gardait déjà ; celui avec, non." },
+      { kind: "correctif", text: "**Un duel ou des Playoffs terminés ne s'abandonnent plus.** Le projecteur et le récapitulatif se lisent dessus : les faire passer en « abandonné » les rendait inaccessibles, aux deux joueurs et sans retour." },
+      { kind: "correctif", text: "**Un code ne fait plus entrer dans une salle morte** — abandonnée ou déjà jouée. Celui qui est déjà dans la partie, lui, y revient toujours." },
+      { kind: "changement", text: "**Le projecteur ne renvoie plus le détail de fin de partie à chaque seconde.** Il pèse 91 % de l'état et ne change plus une fois la partie finie : c'était près de deux mégaoctets d'octets identiques par joueur et par projecteur. La salle le réclame une fois et le garde." },
+      { kind: "changement", text: "**Duel, Playoffs et Entraînement rangent leurs écrans de la même façon** : les réglages d'abord, le bouton qui lance en bas. On ne cherche plus le geste final d'un écran à l'autre." },
+      { kind: "changement", text: "**Le programme des Playoffs se choisit en boutons**, comme tous les autres réglages. Une flèche cachait à l'autre mode qu'il existait — le texte dessous devait le dire à sa place." },
+    ],
+  },
+  {
     version: "0.32.1",
     date: "2026-09-15",
     heure: "10:11",

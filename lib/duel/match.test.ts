@@ -17,6 +17,11 @@ const HOST = "pierre";
 const GUEST = "tony";
 const INTRUS = "mallory";
 
+/** La ligne du match, relue. Écrite quatre fois à la main avant d'être nommée. */
+async function matchRow(id: string) {
+  return (await db.select().from(duelMatch).where(eq(duelMatch.id, id)).get())!;
+}
+
 let db: DrizzleDb;
 let cleanup: () => void;
 
@@ -366,6 +371,28 @@ describe("abandonDuelMatch", () => {
     const id = await startedMatch();
     await abandonDuelMatch(id, INTRUS);
     assert.equal((await db.select().from(duelMatch).where(eq(duelMatch.id, id)).get())!.status, "waiting");
+  });
+
+  it("n'abandonne pas un match déjà joué", async () => {
+    // Le résumé d'un match se lit sur un match « finished » : le passer à
+    // « abandoned » le rendait inaccessible aux deux joueurs.
+    const { id, code } = await createDuelMatch(HOST, { maxRounds: 3, roundQuestions: 3 });
+    await joinDuelMatch(code, GUEST);
+    await db.update(duelMatch).set({ status: "finished" }).where(eq(duelMatch.id, id)).run();
+    await abandonDuelMatch(id, HOST);
+    assert.equal((await matchRow(id)).status, "finished");
+  });
+
+  it("ne fait pas de l'hôte son propre invité", async () => {
+    const { id, code } = await createDuelMatch(HOST, { maxRounds: 3, roundQuestions: 3 });
+    assert.deepEqual(await joinDuelMatch(code, HOST), { id }, "l'hôte doit retomber sur son propre match");
+    assert.equal((await matchRow(id)).guestUsername, null, "l'hôte a été inscrit comme invité");
+  });
+
+  it("ne fait entrer personne dans un match abandonné", async () => {
+    const { id, code } = await createDuelMatch(HOST, { maxRounds: 3, roundQuestions: 3 });
+    await abandonDuelMatch(id, HOST);
+    assert.deepEqual(await joinDuelMatch(code, GUEST), { error: "not_found" });
   });
 
   it("abandonne le match et les manches encore ouvertes", async () => {

@@ -266,6 +266,45 @@ describe("gardes de participation — un duel n'est pas ouvert à tous les conne
     assert.equal(await statusOf(id), "abandoned");
   });
 
+  it("n'abandonne pas un duel déjà terminé", async () => {
+    // Le projecteur et le récapitulatif se lisent sur un duel « finished » :
+    // le faire passer à « abandoned » les rend inaccessibles, et aux DEUX
+    // joueurs. Le bouton n'est pas à l'écran à ce moment-là — mais une action
+    // serveur est une adresse comme une autre, et c'est le raisonnement que
+    // ce fichier applique partout ailleurs.
+    const { id } = await playingDuel();
+    await db.update(duelSession).set({ status: "finished" }).where(eq(duelSession.id, id)).run();
+    await abandonDuel(id, HOST);
+    assert.equal(await statusOf(id), "finished");
+  });
+
+  it("ne fait pas de l'hôte son propre invité", async () => {
+    // Le code est sous ses yeux dans le salon, et « Rejoindre » l'acceptait :
+    // il devenait son propre invité. Un seul compte des deux côtés, une seule
+    // ligne de réponse par question, et un duel qui ne se joue plus. Le
+    // raccourci sans code s'en gardait déjà ; celui-ci, non.
+    const { id, code } = await createDuel(HOST, { count: 3, theme: "cg-qcm" });
+    assert.deepEqual(await joinDuel(code, HOST), { id }, "l'hôte doit retomber sur sa propre salle");
+    const session = (await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!;
+    assert.equal(session.guestUsername, null, "l'hôte a été inscrit comme invité");
+  });
+
+  it("ne fait entrer personne dans un duel abandonné", async () => {
+    const { id, code } = await createDuel(HOST, { count: 3, theme: "cg-qcm" });
+    await abandonDuel(id, HOST);
+    // La place était libre, mais la salle est morte : y entrer n'offrait
+    // qu'un écran « Ce duel a été abandonné ».
+    assert.deepEqual(await joinDuel(code, GUEST), { error: "not_found" });
+  });
+
+  it("laisse revenir qui est déjà dans la partie, même commencée", async () => {
+    // La garde de statut ne doit pas enfermer dehors celui qui retape son
+    // code au milieu d'un duel.
+    const { id, session } = await playingDuel();
+    assert.deepEqual(await joinDuel(session.code, GUEST), { id });
+    assert.deepEqual(await joinDuel(session.code, HOST), { id });
+  });
+
   it("un tiers ne peut pas déclarer l'invité prêt", async () => {
     const { id, code } = await createDuel(HOST, { count: 3, theme: "cg-qcm" });
     await joinDuel(code, GUEST);
@@ -708,16 +747,32 @@ describe("la solution ne quitte pas le serveur pendant la partie", () => {
     assert.equal(JSON.stringify(state).includes('"answer"'), false, "la réponse figure ailleurs dans l'état");
   });
 
-  it("rend la solution une fois le duel terminé", async () => {
+  it("rend la solution quand la salle réclame les résultats", async () => {
     // Au reveal, l'information ne décide plus de rien : elle doit revenir,
     // sans quoi l'écran de résultats n'a plus rien à montrer.
     const { id, code } = await createDuel(HOST, { count: 3, theme: "cg-qcm" });
     await joinDuel(code, GUEST);
     await db.update(duelSession).set({ status: "finished" }).where(eq(duelSession.id, id)).run();
 
-    const state = (await getDuelState(id, HOST))!;
+    const state = (await getDuelState(id, HOST, { avecResultats: true }))!;
     assert.ok(state.results && state.results.length > 0, "les résultats devraient être là");
     assert.equal(state.results[0].question.answer, "A", "la bonne réponse revient avec les résultats");
+  });
+
+  it("ne renvoie pas les résultats au sondage ordinaire", async () => {
+    // Ils ne changent plus — la partie est finie — et pèsent 91 % de l'état.
+    // Les renvoyer chaque seconde et par joueur, pendant tout le projecteur,
+    // faisait près de deux mégaoctets d'octets identiques par partie.
+    const { id, code } = await createDuel(HOST, { count: 3, theme: "cg-qcm" });
+    await joinDuel(code, GUEST);
+    await db.update(duelSession).set({ status: "finished" }).where(eq(duelSession.id, id)).run();
+
+    const leger = (await getDuelState(id, HOST))!;
+    assert.equal(leger.results, null);
+    assert.equal(leger.summary, null);
+    // Ce dont la salle a besoin à chaque seconde, en revanche, est toujours là.
+    assert.equal(leger.status, "finished");
+    assert.equal(leger.totalQuestions, 3);
   });
 });
 
