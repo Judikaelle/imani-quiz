@@ -144,6 +144,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       { kind: "changement", text: "**Une question laissée sans réponse ne vaut plus sa base de 5.** Elle vaut zéro, et la saignée prend par-dessus ce qu'elle trouve. La base récompense d'avoir joué la question : se taire ne la mérite pas — et surtout, elle posait un plancher. Une fois à cinq points, chaque silence reprenait ces cinq points et les rendait aussitôt, donc ne coûtait plus rien : une partie de dix questions dont sept muettes perdait vingt-cinq points à la première et zéro aux six suivantes. Le score descend maintenant jusqu'à zéro, et s'y arrête — il ne devient jamais négatif." },
       { kind: "changement", text: "**Même règle à l'entraînement**, qui partage le barème du duel." },
+      { kind: "correctif", text: "**Les parcours ne dépendent plus de ce qui est branché sur la machine.** Une manette réelle — il y en a deux sur la machine de développement — envoyait « retour » en pleine partie, la fenêtre « Quitter la partie ? » s'ouvrait par-dessus, et le parcours cliquait dans le vide. Une poussée a été refusée pour ça, sur du code parfaitement sain." },
     ],
   },
   {
