@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { submitSession } from "@/app/actions";
-import { amplitudeFor, useMasterVolume, useMusicVolume } from "@/lib/audio";
 import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
 import { setPartieEnCours, statutEnJeu } from "@/lib/nav/partie";
 import { useSondage } from "@/lib/reseau/sondage";
@@ -20,6 +19,7 @@ import {
 } from "@/app/duel/actions";
 import { DuelMenu } from "@/components/quiz/duel-menu";
 import { LoadingScreen } from "@/components/ui/loading-screen";
+import { MusiqueDuDuel } from "@/components/quiz/musique-du-duel";
 import { DuelResults } from "@/components/quiz/duel-results";
 import { DuelReveal } from "@/components/quiz/duel-reveal";
 import { type DuelSound, useDuelSounds } from "@/components/quiz/duel-sounds";
@@ -31,20 +31,11 @@ import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { caracteresTapes, chiffreDuDecompte, depuisDebutDeLecture, phaseDeQuestion } from "@/lib/duel/lecture";
 import { saigneePour } from "@/lib/duel/scoring";
 import { slugsDeMatieres } from "@/lib/quiz/matieres";
+import { melange } from "@/lib/quiz/melange";
 import { tailleDEnonce, tailleDeProposition } from "@/lib/quiz/typo";
 import { NAV_BACK } from "@/lib/nav/transition";
 import type { DuelState, RevealVote } from "@/lib/duel/queries";
 import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
-
-/** Fisher-Yates, same as lib/quiz/queries.ts's shuffled — duplicated here since that one isn't meant for client bundles (pulls in the db layer via its neighbors). */
-function shuffle<T>(items: T[]): T[] {
-  const arr = [...items];
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
-  }
-  return arr;
-}
 
 /** Une note par proposition, dans l'ordre où elles s'affichent : parcourir les réponses joue une gamme. */
 const PICK_TONES: DuelSound[] = ["pick", "pick2", "pick3", "pick4"];
@@ -216,20 +207,13 @@ export function DuelPlay({
     startDuelRevealAction(duelId).then(poll);
   }, [duelId, poll]);
 
-  // Volume and sound effects are declared here, ahead of the callbacks that
-  // fire them — a `const` referenced before its declaration is in its
-  // temporal dead zone, and useCallback captures it as the component renders.
+  // Les bruitages sont déclarés ici, avant les fonctions qui les jouent : un
+  // `const` référencé avant sa déclaration est dans sa zone morte, et
+  // useCallback le capture au rendu.
   //
-  // The slider position (not the amplitude — see toAmplitude) is remembered
-  // across duels as a preference. Guarded for SSR, where these initialisers
-  // also run. Stored under its own key: the old one held a raw amplitude,
-  // which under the current curve would read as a much louder position than
-  // it was set to.
-  // Les dosages viennent des Options ; le volume principal, de la barre
-  // système. La salle de duel ne porte plus ses propres curseurs : ils
-  // occupaient le haut de l'écran de jeu et faisaient double emploi.
-  const level = useMusicVolume();
-  const master = useMasterVolume();
+  // La musique, elle, a son composant — MusiqueDuDuel — avec ses pistes, son
+  // thème de menu et ses deux lecteurs. Elle ne regarde pas le duel.
+  //
   // Les bruitages sont lus au montage : l'écran Options n'est pas atteignable
   // sans quitter cette page, leur valeur ne peut donc pas changer sous nous.
   const [fxOn] = useState(readFxEnabled);
@@ -251,7 +235,7 @@ export function DuelPlay({
 
   const shuffledChoices = useMemo(() => {
     if (!state?.question?.choices) return null;
-    return shuffle(state.question.choices);
+    return melange(state.question.choices);
   }, [state?.question?.id]); // eslint-disable-line react-hooks/exhaustive-deps -- reshuffle only when the question itself changes, not on every poll
 
   useEffect(() => {
@@ -348,111 +332,6 @@ export function DuelPlay({
     recordAnswer(freeText.trim());
   }, [recordAnswer, question, freeText]);
 
-  // Background music — off by default, only shown at all once a track
-  // actually exists in public/audio/duel/ (see app/api/duel/tracks). Random
-  // order, reshuffled each time the playlist loops back to the start.
-  const [tracks, setTracks] = useState<string[]>([]);
-  // Le thème du menu : une seule piste, en boucle, distincte du fond des
-  // questions. Déposer un fichier dans public/audio/duel-menu/ suffit.
-  const [menuTrack, setMenuTrack] = useState<string | null>(null);
-  const menuAudioRef = useRef<HTMLAudioElement>(null);
-  // Les navigateurs refusent le son tant qu'aucun geste n'a eu lieu sur la
-  // page. Ce drapeau bascule au premier clic et relance les deux lecteurs,
-  // qui savent déjà lequel des deux doit sonner.
-  const [unlocked, setUnlocked] = useState(false);
-  const [playOrder, setPlayOrder] = useState<string[]>([]);
-  const [trackIndex, setTrackIndex] = useState(0);
-  // Slider position (not amplitude — see toAmplitude), remembered across
-  // duels as a preference. Guarded for SSR, where this initializer also runs.
-  // Stored under its own key: the old one held a raw amplitude, which under
-  // the new curve would read as a much louder position than it was set to.
-  const audioRef = useRef<HTMLAudioElement>(null);
-  // Read by the playback effect, which must not re-run every time the slider
-  // moves — restarting a track on each drag step would be worse than the
-  // volume being briefly wrong.
-  // Lu par l'effet de lecture, qui ne doit pas se rejouer à chaque cran du
-  // curseur : redémarrer une piste à chaque pas serait pire qu'un volume
-  // brièvement faux.
-  const levelRef = useRef(level);
-  useEffect(() => {
-    levelRef.current = level;
-  }, [level]);
-
-  // `volume` isn't a recognized JSX prop for <audio> in React's DOM typings
-  // (despite React supporting it at runtime) — set imperatively instead.
-  // Also re-applied once `tracks` arrives, since the element only mounts then.
-  useEffect(() => {
-    if (audioRef.current) audioRef.current.volume = amplitudeFor(level);
-  }, [level, master, tracks]);
-
-  useEffect(() => {
-    fetch("/api/duel/tracks")
-      .then((res) => (res.ok ? res.json() : { tracks: [] }))
-      .then((data: { tracks?: string[]; menu?: string[] }) => {
-        setTracks(data.tracks ?? []);
-        // Un thème de menu tiré au hasard : deux parties d'affilée n'ouvrent
-        // pas sur la même musique.
-        const menu = data.menu ?? [];
-        setMenuTrack(menu.length ? menu[Math.floor(Math.random() * menu.length)] : null);
-      });
-  }, []);
-
-  // La liste de lecture se constitue à l'arrivée des pistes — la musique étant
-  // allumée d'emblée, il n'y a plus de clic pour la déclencher. Dérivée du
-  // rendu plutôt que posée par un effet : un setState synchrone dans un effet
-  // provoquerait un second rendu pour rien.
-  const order = playOrder.length ? playOrder : tracks;
-
-  // Premier geste sur la page : les navigateurs y autorisent enfin le son.
-  useEffect(() => {
-    if (unlocked) return;
-    const unlock = () => setUnlocked(true);
-    window.addEventListener("pointerdown", unlock, { once: true });
-    window.addEventListener("keydown", unlock, { once: true });
-    return () => {
-      window.removeEventListener("pointerdown", unlock);
-      window.removeEventListener("keydown", unlock);
-    };
-  }, [unlocked]);
-
-  // Le duel s'ouvre en musique : c'est un jeu, pas un formulaire. On la coupe
-  // en descendant le volume — principal ou musique — jusqu'au silence.
-  const musicOn = amplitudeFor(level) > 0;
-
-  useEffect(() => {
-    const el = audioRef.current;
-    if (!el) return;
-    // Re-applied here, and again on loadeddata below, rather than trusting the
-    // effect that watches `level`: a track starts playing on a source that was
-    // just swapped in, and the first moments would otherwise come out at
-    // whatever volume the element happened to carry — full, in practice.
-    el.volume = amplitudeFor(levelRef.current);
-    if (musicOn && !inMenu) el.play().catch(() => {});
-    else el.pause();
-  }, [musicOn, trackIndex, inMenu, unlocked, level, master]);
-
-  // Le thème du menu s'arrête dès que la partie commence — sans quoi les deux
-  // musiques se chevaucheraient, l'élément du menu survivant à son écran.
-  useEffect(() => {
-    const el = menuAudioRef.current;
-    if (!el) return;
-    el.volume = amplitudeFor(levelRef.current);
-    if (inMenu && musicOn) el.play().catch(() => {});
-    else el.pause();
-  }, [inMenu, musicOn, unlocked, level, master]);
-
-  const handleTrackEnded = useCallback(() => {
-    if (trackIndex + 1 >= order.length) {
-      setPlayOrder(shuffle(tracks));
-      setTrackIndex(0);
-    } else {
-      setTrackIndex((i) => i + 1);
-    }
-  }, [trackIndex, order.length, tracks]);
-
-  // Le détail de fin de partie arrive par un appel à part — il ne voyage plus
-  // à chaque sondage. Tant qu'il n'est pas là, le projecteur n'a rien à
-  // dérouler : on attend, plutôt que de le monter sur une liste vide.
   if (!etat || (etat.status === "finished" && !etat.results)) return <LoadingScreen />;
 
 
@@ -820,28 +699,7 @@ export function DuelPlay({
           <audio> element that unmounts stops playing, and the music used to
           cut out the moment the last question was answered — precisely when
           the reveal starts and the sound is doing the most work. */}
-      {/* Les lecteurs, sans interface : les réglages sont dans les Options et
-          dans la barre système, jamais posés au milieu de la partie. */}
-      {menuTrack && (
-        <audio
-          ref={menuAudioRef}
-          src={menuTrack}
-          loop
-          onLoadedData={(e) => {
-            e.currentTarget.volume = amplitudeFor(levelRef.current);
-          }}
-        />
-      )}
-      {(tracks.length > 0 || menuTrack) && (
-        <audio
-          ref={audioRef}
-          src={order[trackIndex]}
-          onLoadedData={(e) => {
-            e.currentTarget.volume = amplitudeFor(levelRef.current);
-          }}
-          onEnded={handleTrackEnded}
-        />
-      )}
+      <MusiqueDuDuel auMenu={inMenu} />
       <BandeauHorsLigne visible={horsLigne} />
       {body}
     </div>

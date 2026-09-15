@@ -2,6 +2,7 @@ import { desc, eq, sql } from "drizzle-orm";
 import { cache } from "react";
 import { getDb, type DrizzleDb } from "@/lib/db/client";
 import { document, documentType, entityType, quizQuestion } from "@/lib/db/schema";
+import { melange } from "@/lib/quiz/melange";
 import { slugsDeMatieres } from "@/lib/quiz/matieres";
 
 // Reduced from Hyphe's own lib/quiz/queries.ts to just what the Duel feature
@@ -86,13 +87,15 @@ export function matchesTheme(types: Set<string> | string[], theme: string | unde
   });
 }
 
-export function shuffled<T>(items: T[]): T[] {
-  const arr = [...items];
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
-  }
-  return arr;
+/**
+ * Réexporté sous son ancien nom : cinq fichiers l'appellent ainsi.
+ *
+ * Une fonction et non un alias : un alias perd l'inférence du paramètre
+ * générique là où l'appelant compte dessus, et le typage des cinq remontait
+ * alors à `any` sans que rien ne le dise.
+ */
+export function shuffled<T>(items: readonly T[]): T[] {
+  return melange(items);
 }
 
 export interface ThemeWithCount {
