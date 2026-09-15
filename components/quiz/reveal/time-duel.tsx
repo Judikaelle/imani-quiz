@@ -45,11 +45,12 @@ function mouvementReduit(): boolean {
  * que le composant se monte au même temps de scénario des deux côtés, et que
  * l'allure est tirée de la question.
  */
-function useAvancement(allure: Allure, dureeMs: number): number {
+function useAvancement(allure: Allure, dureeMs: number, imposeMs: number | null): number {
   const [t, setT] = useState(() => (mouvementReduit() ? 1 : 0));
 
   useEffect(() => {
-    if (mouvementReduit()) return;
+    // Rien à faire courir quand la position est donnée : le rendu la lit.
+    if (imposeMs !== null || mouvementReduit()) return;
     let image = 0;
     const debut = performance.now();
     const boucle = (maintenant: number) => {
@@ -59,9 +60,10 @@ function useAvancement(allure: Allure, dureeMs: number): number {
     };
     image = requestAnimationFrame(boucle);
     return () => cancelAnimationFrame(image);
-  }, [dureeMs]);
+  }, [dureeMs, imposeMs]);
 
-  return avancementSelon(allure, t);
+  const avance = imposeMs === null ? t : Math.max(0, Math.min(1, imposeMs / dureeMs));
+  return avancementSelon(allure, avance);
 }
 
 function Couloir({
@@ -71,6 +73,7 @@ function Couloir({
   span,
   color,
   dureeMs,
+  imposeMs,
   allure,
   gagne,
 }: {
@@ -80,10 +83,12 @@ function Couloir({
   span: number;
   color: string;
   dureeMs: number;
+  /** La position dans la course, donnée par la frise du Banc. Absente, la course court seule. */
+  imposeMs: number | null;
   allure: Allure;
   gagne: boolean;
 }) {
-  const p = useAvancement(allure, dureeMs);
+  const p = useAvancement(allure, dureeMs, imposeMs);
   const arrive = p >= 1;
   // La position se lit sur l'axe des temps : la part du chemin, rapportée au
   // temps de réponse, rapporté lui-même au chrono de la question.
@@ -134,6 +139,7 @@ export function TimeDuel({
   avatarSien,
   vainqueur,
   graine = "",
+  depuisMs = null,
   facteur = 1,
   apparence = REGLAGE_ACTIF.apparence,
   rythmes = REGLAGE_ACTIF.rythmes,
@@ -149,6 +155,18 @@ export function TimeDuel({
   vainqueur?: string | null;
   /** De quoi tirer les allures — l'identifiant de la question suffit. */
   graine?: string;
+  /**
+   * Depuis combien de temps la course est à l'écran, dans le temps du scénario.
+   *
+   * Absent en partie : la course part à son montage et se suffit d'une boucle
+   * d'images — le chrono qui monte a besoin d'une position à chaque image, pas
+   * seulement au départ et à l'arrivée.
+   *
+   * Donné au Banc, où le temps ne passe pas : on se place dessus. Sans lui,
+   * tirer le curseur sur les quatre secondes de course ne montrait que
+   * l'arrivée, dans la page même qui existe pour en régler la durée.
+   */
+  depuisMs?: number | null;
   /** La durée de la course et son plancher, réglés au profil. */
   rythmes?: ReglageRythmes;
   /** Le rythme du projecteur : la course dure ce que dure son temps. */
@@ -195,6 +213,7 @@ export function TimeDuel({
             // plus tôt qu'il a répondu vite. C'est là qu'est le suspense : on
             // regarde qui va s'immobiliser en premier.
             dureeMs={Math.max(rythmes.courseMinMs * facteur, Math.round((rythmes.courseMs * facteur * c.ms) / lent))}
+            imposeMs={depuisMs}
             allure={allureDe(c.graine)}
             gagne={vainqueur === c.who}
           />

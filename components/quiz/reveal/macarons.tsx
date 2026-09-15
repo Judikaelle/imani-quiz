@@ -80,6 +80,9 @@ export function CoucheDeMacarons({
         // qu'elle anime, et le macaron se serait redressé en se balançant.
         <span
           key={m.cle}
+          // Le repère est sur le macaron et non sur la couche, qui couvre tout
+          // l'écran : le Banc entoure ce qu'on règle, pas la fenêtre entière.
+          data-bloc="macarons"
           className={`${m.animation} absolute block ${cadre ? "pointer-events-auto cursor-grab select-none active:cursor-grabbing" : ""}`}
           style={{
             left: `${m.x}%`,

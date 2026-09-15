@@ -504,6 +504,57 @@ describe("le chrono court jusqu'à la certitude", () => {
   });
 });
 
+describe("ce que le projecteur additionne", () => {
+  /**
+   * Un duel terminé où l'hôte a tardé à s'engager sur la question du milieu.
+   *
+   * C'est le cas qui séparait les deux comptes : la saignée retranche du
+   * score courant, et elle n'apparaît pas dans les points de la question.
+   */
+  async function duelAvecSaignee() {
+    const { id, session } = await playingDuel({ timerSeconds: 15 });
+    for (const [rang, questionId] of session.questionIds.entries()) {
+      for (const username of [HOST, GUEST]) {
+        const tard = username === HOST && rang === 1;
+        await db
+          .insert(duelAnswer)
+          .values({
+            duelSessionId: id,
+            username,
+            questionId,
+            choice: "A",
+            correct: true,
+            answeredAtMs: 2_000,
+            stakedAtMs: tard ? 45_000 : 2_500,
+            confidence: "medium",
+          })
+          .run();
+      }
+    }
+    await db.update(duelSession).set({ status: "finished" }).where(eq(duelSession.id, id)).run();
+    return id;
+  }
+
+  it("additionne exactement ce que le barème compte", async () => {
+    // Le tableau du projecteur, la courbe et la liste du récapitulatif
+    // cumulaient les points BRUTS d'une question — sans la saignée, qui se
+    // prélève sur le score et non sur la question. Un duel de cinq questions
+    // s'affichait 62 à 44 au projecteur et 41 à 44 au récapitulatif, l'écran
+    // suivant : le dernier sticker couronnait qui avait perdu.
+    const id = await duelAvecSaignee();
+    const etat = (await getDuelState(id, HOST, { avecResultats: true }))!;
+    const lignes = etat.results!;
+
+    assert.ok(
+      lignes.some((l) => (l.hostBreakdown?.saignee ?? 0) > 0),
+      "aucune saignée : l'épreuve ne prouverait rien",
+    );
+    const somme = lignes.reduce((n, l) => n + l.hostPoints, 0);
+    assert.equal(somme, etat.summary!.host.points, "la somme des questions n'est pas le score");
+    assert.equal(lignes.at(-1)!.hostTotal, etat.summary!.host.points, "le dernier cumul n'est pas le score");
+  });
+});
+
 describe("le projecteur suit le rythme de l'hôte, et coupe court à deux", () => {
   /** Un duel terminé, projecteur lancé, prêt à être avancé. */
   async function projecteurLance(contreLeBot = false) {

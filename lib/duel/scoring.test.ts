@@ -256,6 +256,37 @@ describe("le duel entier", () => {
     assert.equal(host.points, avant - saigneePour(DUEL_STAKE_GRACE_SECONDS * 1000) + 5);
   });
 
+  it("chaque question porte le score qu'on a à cet instant, saignée comprise", () => {
+    // Le projecteur, la courbe et le récapitulatif refaisaient chacun leur
+    // cumul à partir des points de la question — sans la saignée, qui n'y est
+    // pas. Trois écrans annonçaient donc un total que la partie ne comptait
+    // pas, et le dernier sticker pouvait couronner qui avait perdu.
+    //
+    // Le cumul est posé ici, par le seul qui le tienne vraiment.
+    const qids = ["q1", "q2", "q3"];
+    const { host } = scoreDuel(
+      qids,
+      "pierre",
+      null,
+      [
+        reponse("pierre", "q1", true, 1_000),
+        // Engagée bien après le chrono : la saignée mord.
+        { ...reponse("pierre", "q2", true, 2_000), stakedAtMs: 45_000 },
+        reponse("pierre", "q3", true, 1_000),
+      ],
+      LIMITE,
+    );
+    const detail = qids.map((q) => host.perQuestion.get(q)!);
+    assert.ok(detail[1].saignee > 0, "la question du milieu devait saigner");
+
+    assert.equal(detail.at(-1)!.cumul, host.points, "le dernier cumul est le score final");
+    let attendu = 0;
+    for (const d of detail) {
+      attendu += d.points - d.saignee;
+      assert.equal(d.cumul, attendu, "un cumul avance du net de sa question, jamais de son brut");
+    }
+  });
+
   it("la saignée ne fait jamais descendre sous zéro", () => {
     const { host } = scoreDuel(
       ["q1"],

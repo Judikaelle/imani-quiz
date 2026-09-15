@@ -35,6 +35,7 @@ export function Decompte({
   apparence = REGLAGE_ACTIF.apparence,
   placement = REGLAGE_ACTIF.placements.decompte,
   rythmes = REGLAGE_ACTIF.rythmes,
+  depuisMs = null,
 }: {
   mien: DuelPointsBreakdown | null;
   sien: DuelPointsBreakdown | null;
@@ -56,6 +57,8 @@ export function Decompte({
   placement?: PlacementBloc;
   /** Le décalage entre les deux additions et le pas de chacune. */
   rythmes?: ReglageRythmes;
+  /** Depuis combien de temps le panneau est à l'écran, quand une frise le pilote. Voir PointsBreakdown. */
+  depuisMs?: number | null;
 }) {
   const lignes = [
     { who: me, avatar: avatarMien, detail: mien, tone: apparence.couleurMien, retard: 0 },
@@ -79,7 +82,16 @@ export function Decompte({
             </span>
             <span className="w-20 shrink-0 truncate text-sm font-black">{who}</span>
             <span className="min-w-0 flex-1">
-              {detail && <PointsBreakdown detail={detail} tone={tone} retardMs={retard} facteur={facteur} pasMs={rythmes.decomptePasMs} />}
+              {detail && (
+                <PointsBreakdown
+                  detail={detail}
+                  tone={tone}
+                  retardMs={retard}
+                  facteur={facteur}
+                  pasMs={rythmes.decomptePasMs}
+                  depuisMs={depuisMs}
+                />
+              )}
             </span>
           </div>
         ))}

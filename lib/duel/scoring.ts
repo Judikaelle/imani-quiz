@@ -138,6 +138,23 @@ export interface DuelPointsBreakdown {
   points: number;
 }
 
+/**
+ * Une question notée, dans le fil d'une partie.
+ *
+ * `cumul` est ce que le barème ne peut pas savoir seul : le score qu'on a une
+ * fois cette question passée. Il est posé par scorePlayer, qui parcourt les
+ * questions dans l'ordre — le seul endroit où la saignée, prélevée sur le
+ * score et non sur la question, puisse être retranchée.
+ *
+ * Il existe parce que trois écrans le refaisaient chacun de leur côté, à
+ * partir de `points` seuls : le tableau du projecteur, la courbe et la liste
+ * du récapitulatif annonçaient un total que la partie ne comptait pas.
+ */
+export interface DuelQuestionRecord extends DuelPointsBreakdown {
+  /** Le score après cette question, saignée comprise. Jamais négatif. */
+  cumul: number;
+}
+
 export interface QuestionPointsInput {
   correct: boolean;
   confidence: Confidence | null;
@@ -201,7 +218,7 @@ export interface DuelPlayerSummary {
   /** Questions this player answered before the other (regardless of who was right). */
   fastest: number;
   /** How each question's points were arrived at, keyed by question id — drives the reveal's scoring panel. */
-  perQuestion: Map<string, DuelPointsBreakdown>;
+  perQuestion: Map<string, DuelQuestionRecord>;
 }
 
 interface ScorableAnswer {
@@ -283,8 +300,8 @@ function scorePlayer(
         limitMs,
       });
       const saignee = Math.min(brut.saignee, summary.points);
-      summary.perQuestion.set(qid, { ...brut, saignee });
       summary.points = summary.points - saignee + brut.points;
+      summary.perQuestion.set(qid, { ...brut, saignee, cumul: summary.points });
       continue;
     }
 
@@ -309,8 +326,8 @@ function scorePlayer(
     });
     // La saignée ne prend que ce qui existe : on ne descend pas sous zéro.
     const saignee = Math.min(brut.saignee, summary.points);
-    summary.perQuestion.set(qid, { ...brut, saignee });
     summary.points = summary.points - saignee + brut.points;
+    summary.perQuestion.set(qid, { ...brut, saignee, cumul: summary.points });
   }
 
   if (times.length) summary.averageMs = Math.round(times.reduce((a, b) => a + b, 0) / times.length);

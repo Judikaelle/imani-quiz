@@ -80,7 +80,6 @@ export function Stinger({
 
   const card = (
     <div
-      data-bloc="stickers"
       className="candy-stinger relative grid place-items-center rounded-[2rem] border-4 border-foreground/15 px-10 py-8 shadow-[0_10px_0_var(--candy-shadow)]"
       style={{
         ["--candy-tone" as string]: tone,
@@ -104,6 +103,13 @@ export function Stinger({
       <button
         type="button"
         onClick={tear}
+        // Le repère est ICI, et non sur la carte : la carte est rendue trois
+        // fois — la visible, plus les deux moitiés en dents de scie — donc le
+        // repère y paraissait en trois exemplaires. Le Banc dessinait trois
+        // contours superposés, et un parcours qui visait le sticker tombait
+        // sur un choix de trois éléments, ce qui l'a déjà rendu vert sur du
+        // code faux.
+        data-bloc="stickers"
         aria-label={`${title} — cliquer pour décoller`}
         className={`duel-stinger candy-tear ${torn ? "is-torn" : ""}`}
       >
