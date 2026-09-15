@@ -1,10 +1,11 @@
-import { and, desc, eq, inArray, isNull, like, ne, notLike, or } from "drizzle-orm";
+import { and, desc, eq, inArray, or } from "drizzle-orm";
 import { getDb, getDuelDb, type DrizzleDb } from "@/lib/db/client";
 import { duelAnswer, duelMatch, duelSession } from "@/lib/db/schema";
-import { DEMO_USERNAME_PREFIX, isDemoUsername } from "@/lib/auth/demo";
+import { isDemoUsername } from "@/lib/auth/demo";
 import { BOT_AVATAR } from "@/lib/duel/avatars";
 import { DUEL_BOT_USERNAME } from "@/lib/duel/bot";
 import { codeUnique } from "@/lib/duel/code";
+import { clauseDuDernierEnAttente, codeNormalise, deciderEntree } from "@/lib/duel/entree";
 import { playerName } from "@/lib/duel/display";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
 import { ALL_THEMES, deciderIssueDuMatch, type MatchThemeMode, RANDOM_THEME, roundsToWin } from "@/lib/duel/match-format";
@@ -196,24 +197,14 @@ export type JoinDuelMatchResult = { id: string } | { error: "not_found" | "full"
 
 export async function joinDuelMatch(code: string, guestUsername: string): Promise<JoinDuelMatchResult> {
   const db = getDuelDb();
-  const match = await db
-    .select()
-    .from(duelMatch)
-    .where(eq(duelMatch.code, code.trim().toUpperCase()))
-    .get();
-  if (!match) return { error: "not_found" };
-  // Déjà dedans — l'hôte comme l'invité : on rend sa salle, quel que soit
-  // l'état du match. L'hôte y entrait comme son propre invité, le code étant
-  // sous ses yeux dans le salon.
-  if (match.hostUsername === guestUsername || match.guestUsername === guestUsername) {
-    return { id: match.id };
-  }
-  if (match.guestUsername) return { error: "full" };
-  // Même garde que joinDuel : la place libre ne se prend que sur un match qui
-  // attend encore.
-  if (match.status !== "waiting") return { error: "not_found" };
-  await attachGuest(db, match.id, guestUsername);
-  return { id: match.id };
+  const match = await db.select().from(duelMatch).where(eq(duelMatch.code, codeNormalise(code))).get();
+
+  // La même règle que côté duel, écrite une fois — voir lib/duel/entree.ts.
+  const entree = deciderEntree(match, guestUsername);
+  if (entree.quoi === "introuvable") return { error: "not_found" };
+  if (entree.quoi === "complet") return { error: "full" };
+  if (entree.quoi === "prendre-la-place") await attachGuest(db, match!.id, guestUsername);
+  return { id: match!.id };
 }
 
 /** La manche 1 a été créée sans adversaire — on la complète maintenant qu'il y en a un. */
@@ -236,21 +227,10 @@ async function attachGuest(db: DrizzleDb, matchId: string, guestUsername: string
  */
 export async function joinLatestDuelMatch(guestUsername: string): Promise<JoinDuelMatchResult> {
   const db = getDuelDb();
-  const demo = isDemoUsername(guestUsername);
-  const pattern = `${DEMO_USERNAME_PREFIX}%`;
   const match = await db
     .select()
     .from(duelMatch)
-    .where(
-      and(
-        eq(duelMatch.status, "waiting"),
-        demo ? like(duelMatch.hostUsername, pattern) : notLike(duelMatch.hostUsername, pattern),
-        or(
-          and(isNull(duelMatch.guestUsername), ne(duelMatch.hostUsername, guestUsername)),
-          eq(duelMatch.guestUsername, guestUsername),
-        ),
-      ),
-    )
+    .where(clauseDuDernierEnAttente(duelMatch, guestUsername))
     .orderBy(desc(duelMatch.createdAt))
     .get();
   if (!match) return { error: "not_found" };
@@ -419,63 +399,44 @@ export interface DuelMatchState {
 }
 
 /**
- * The single endpoint the match room polls (every 1s) — like getDuelState,
- * it both reports state AND referees round advancement: once the current
- * round is finished and neither side has clinched the match yet, it creates
- * the next round (with its own theme) before responding.
+ * Fait avancer le match : crée la manche suivante quand la précédente est
+ * jouée, et arrête le match quand il est décidé. C'est la seule fonction qui
+ * écrit pour faire progresser des Playoffs.
  *
- * `arbitre` dit qui sonde, et suit la convention de refereeDuel : absent, on
- * arbitre sans se poser de question — c'est la porte d'un ordonnanceur ou
- * d'un test ; présent, il faut être du match pour faire avancer quoi que ce
- * soit. La route vérifiait bien la participation, mais après avoir appelé :
- * un connecté étranger au match lui créait la manche suivante avant de
- * recevoir son 403.
+ * Elle vivait à l'intérieur de `getDuelMatchState`, si bien que LIRE l'état
+ * faisait avancer le match. Le duel avait défait exactement ce nœud — voir
+ * `refereeDuel` et `readDuelState` dans queries.ts — et la leçon n'avait pas
+ * traversé : l'arbitrage se trouvait multiplié par le nombre de lecteurs, et
+ * l'on ne pouvait pas observer un match sans le pousser.
+ *
+ * Elle ne change rien au comportement d'aujourd'hui : la route appelle l'une
+ * puis l'autre. Elle rend en revanche la lecture raisonnable — et un jour
+ * possible depuis un écran qui regarde sans jouer.
  */
-export async function getDuelMatchState(matchId: string, arbitre?: string): Promise<DuelMatchState | null> {
+export async function refereeDuelMatch(matchId: string, arbitre?: string): Promise<void> {
   const db = getDuelDb();
   const match = await db.select().from(duelMatch).where(eq(duelMatch.id, matchId)).get();
-  if (!match) return null;
-
-  const maxRounds = match.maxRounds;
-  const roundsToWinCount = roundsToWin(maxRounds);
+  if (!match) return;
+  if (match.status === "abandoned") return;
+  if (!estDuMatch(match, arbitre)) return;
 
   const sessions = await db.select().from(duelSession).where(eq(duelSession.matchId, matchId)).all();
   const { rounds, hostWins, guestWins, playedRounds } = await scoreMatchRounds(db, match, sessions);
 
-  let matchWinner: DuelMatchState["matchWinner"] = null;
+  // La décision vit dans match-format.ts, avec ses tests : c'est elle qui
+  // avait déclaré nul un BO3 gagné une manche à zéro.
+  const issue = deciderIssueDuMatch(hostWins, guestWins, playedRounds, match.maxRounds);
   let status = match.status;
 
-  if (status !== "abandoned") {
-    // La décision vit dans match-format.ts, avec ses tests : c'est elle qui
-    // avait déclaré nul un BO3 gagné une manche à zéro.
-    const issue = deciderIssueDuMatch(hostWins, guestWins, playedRounds, maxRounds);
-    if (issue) {
-      matchWinner = issue;
-      status = "finished";
-    } else if (match.guestUsername && estDuMatch(match, arbitre)) {
-      const nextRound = playedRounds + 1;
-      const nextInfo = rounds[nextRound - 1];
-      if (nextInfo && !nextInfo.sessionId) {
-        const created = await createRoundSession(db, match, nextRound, match.themes[nextRound - 1] ?? null);
-        if (created) {
-          rounds[nextRound - 1] = {
-            round: nextRound,
-            theme: created.theme,
-            sessionId: created.id,
-            status: created.status,
-            hostPoints: null,
-            guestPoints: null,
-            winner: null,
-            hostCorrect: null,
-            guestCorrect: null,
-            hostBestCombo: null,
-            guestBestCombo: null,
-            questionCount: created.questionIds.length,
-          };
-        }
-      }
-      status = "playing";
+  if (issue) {
+    status = "finished";
+  } else if (match.guestUsername) {
+    const nextRound = playedRounds + 1;
+    const nextInfo = rounds[nextRound - 1];
+    if (nextInfo && !nextInfo.sessionId) {
+      await createRoundSession(db, match, nextRound, match.themes[nextRound - 1] ?? null);
     }
+    status = "playing";
   }
 
   if (status !== match.status) {
@@ -485,11 +446,33 @@ export async function getDuelMatchState(matchId: string, arbitre?: string): Prom
       .where(and(eq(duelMatch.id, matchId), eq(duelMatch.status, match.status)))
       .run();
   }
+}
+
+/**
+ * Lit l'état d'un match pour la salle. N'écrit rien, jamais.
+ *
+ * Le statut rendu est celui que l'arbitre vient de poser : on relit la ligne,
+ * plutôt que de redécider ici — deux endroits qui décident de la même chose
+ * finissent par ne plus dire la même.
+ */
+export async function readDuelMatchState(matchId: string): Promise<DuelMatchState | null> {
+  const db = getDuelDb();
+  const match = await db.select().from(duelMatch).where(eq(duelMatch.id, matchId)).get();
+  if (!match) return null;
+
+  const sessions = await db.select().from(duelSession).where(eq(duelSession.matchId, matchId)).all();
+  const { rounds, hostWins, guestWins, playedRounds } = await scoreMatchRounds(db, match, sessions);
+
+  // L'issue se relit ici aussi, mais sans rien écrire : elle nomme le
+  // vainqueur que la salle affiche, là où l'arbitre s'en sert pour arrêter le
+  // match. Même fonction, mêmes tests, deux usages.
+  const matchWinner =
+    match.status === "abandoned" ? null : deciderIssueDuMatch(hostWins, guestWins, playedRounds, match.maxRounds);
 
   // The last round that actually has a duel_session, which is the only one
   // the room can render. Using playedRounds + 1 here left a decided match
-  // pointing at a round that was never created — the referee above stops
-  // creating rounds the moment someone clinches — and the room sat on
+  // pointing at a round that was never created — the referee stops creating
+  // rounds the moment someone clinches — and the room sat on
   // "Préparation de la manche…" for ever, with the result unreachable. An
   // abandoned match hit the same wall.
   const createdRounds = rounds.filter((r) => r.sessionId !== null).length;
@@ -499,11 +482,11 @@ export async function getDuelMatchState(matchId: string, arbitre?: string): Prom
     code: match.code,
     hostUsername: match.hostUsername,
     guestUsername: match.guestUsername,
-    status,
+    status: match.status,
     mode: match.mode,
     timerSeconds: match.timerSeconds,
-    roundsToWin: roundsToWinCount,
-    maxRounds,
+    roundsToWin: roundsToWin(match.maxRounds),
+    maxRounds: match.maxRounds,
     hostWins,
     guestWins,
     matchWinner,
@@ -514,6 +497,16 @@ export async function getDuelMatchState(matchId: string, arbitre?: string): Prom
     rounds,
     activeRound: Math.max(1, createdRounds),
   };
+}
+
+/**
+ * Arbitre puis lit — ce que faisait l'ancienne fonction unique, et ce que la
+ * route de sondage veut toujours. Conservée pour que les appelants n'aient pas
+ * à connaître la séparation, comme `getDuelState` côté duel.
+ */
+export async function getDuelMatchState(matchId: string, arbitre?: string): Promise<DuelMatchState | null> {
+  await refereeDuelMatch(matchId, arbitre);
+  return readDuelMatchState(matchId);
 }
 
 export async function abandonDuelMatch(matchId: string, username: string) {
