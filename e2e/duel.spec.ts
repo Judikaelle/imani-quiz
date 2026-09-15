@@ -242,3 +242,132 @@ test("le chrono ferme la question quand personne ne répond", async ({ page }) =
   await expect(page.getByText(/Question 2\/5/)).toBeVisible({ timeout: 40_000 });
   await expect(page.getByText(/Question 3\/5/)).toBeVisible({ timeout: 60_000 });
 });
+
+/**
+ * Une réponse qui échoue ne condamne pas la suite du duel.
+ *
+ * Le verrou qui empêche deux envois simultanés se levait dans le `.then` de
+ * l'appel. Un rejet — coupure, serveur qui redémarre — saute le `.then` : le
+ * verrou restait mis pour toute la partie, les propositions restaient
+ * cliquables et ne faisaient plus rien, et le joueur pouvait encore poser une
+ * certitude sur une réponse qui n'existait pas en base.
+ */
+test("une réponse perdue en route ne verrouille pas les suivantes", async ({ page }) => {
+  await seConnecter(page, "Pierre");
+  await duelContreLeBot(page);
+  await page.getByRole("button", { name: "Je suis en place" }).click();
+  const proposition = page.getByTestId("proposition").first();
+  await expect(proposition).toBeEnabled({ timeout: 40_000 });
+
+  // On coupe le premier envoi de réponse, et lui seul : c'est une action
+  // serveur, donc un POST vers l'adresse de la page.
+  let coupee = false;
+  await page.route("**/duel/**", async (route) => {
+    if (!coupee && route.request().method() === "POST") {
+      coupee = true;
+      await route.abort("failed");
+      return;
+    }
+    await route.continue();
+  });
+
+  await proposition.click();
+  await expect.poll(() => coupee, { timeout: 20_000, message: "aucun envoi n'a été coupé" }).toBe(true);
+
+  // On change d'avis, et c'est ce changement qui prouve tout : la tuile
+  // choisie se peint. Verrou resté mis, le second clic ne fait rien et c'est
+  // la PREMIÈRE qui reste peinte — la certitude, elle, serait visible dans
+  // les deux cas, puisqu'elle s'affiche dès le clic sans attendre le serveur.
+  const autre = page.getByTestId("proposition").nth(1);
+  const peinte = (l: typeof autre) => l.evaluate((e) => getComputedStyle(e).backgroundColor);
+  const avant = await peinte(autre);
+  await page.waitForTimeout(400);
+  await autre.click();
+  await expect
+    .poll(() => peinte(autre), { timeout: 20_000, message: "le second choix n'a jamais été pris" })
+    .not.toEqual(avant);
+});
+
+/**
+ * Une salle qui n'arrive pas le dit.
+ *
+ * `BandeauHorsLigne` était monté SOUS la sortie anticipée qui rend l'écran de
+ * chargement : tant que le premier sondage n'avait pas abouti, la bannière ne
+ * pouvait pas s'afficher. Ouvrir un duel hors ligne donnait donc un écran de
+ * chargement muet, pour toujours — exactement ce que cette bannière existe
+ * pour nommer.
+ */
+test("une salle qui n'arrive pas le dit, au lieu de charger dans le vide", async ({ page }) => {
+  await seConnecter(page, "Pierre");
+  await duelContreLeBot(page);
+
+  // On coupe le sondage, puis on rouvre la salle : l'état repart de zéro et
+  // ne reviendra jamais.
+  await page.route("**/api/duel/**", (route) => route.abort("failed"));
+  await page.reload();
+
+  await expect(page.getByText(/Connexion perdue/)).toBeVisible({ timeout: 30_000 });
+});
+
+/**
+ * Un geste qui n'arrive pas se dit, au lieu de partir en rejet non géré.
+ *
+ * Six appels de la salle s'écrivaient `.then(poll)` sans `catch` : un rejet
+ * remontait jusqu'à `unhandledrejection`, et le journal l'enregistrait sous
+ * « promesse non gérée » — c'est-à-dire sans savoir ce que le joueur avait
+ * tenté de faire. Le nom du geste vaut mieux que la trace d'un chunk minifié.
+ */
+test("un geste qui n'arrive pas est nommé dans le journal", async ({ page }) => {
+  await seConnecter(page, "Pierre");
+  await duelContreLeBot(page);
+
+  const signalements: string[] = [];
+  await page.route("**/api/erreur", async (route) => {
+    signalements.push(JSON.parse(route.request().postData() ?? "{}").ou ?? "");
+    await route.fulfill({ status: 204, body: "" });
+  });
+  // Le geste part en action serveur — un POST vers l'adresse de la page.
+  await page.route("**/duel/**", async (route) => {
+    if (route.request().method() === "POST") return route.abort("failed");
+    await route.continue();
+  });
+
+  await page.getByRole("button", { name: "Je suis en place" }).click();
+
+  await expect
+    .poll(() => signalements.length, { timeout: 20_000, message: "rien n'a été signalé" })
+    .toBeGreaterThan(0);
+  expect(signalements, "le geste est parti en rejet non géré").not.toContain("promesse non gérée");
+  expect(signalements.some((ou) => ou.includes("salle de duel"))).toBe(true);
+});
+
+/**
+ * Quitter met fin au duel des DEUX joueurs, et ne se rattrape pas.
+ *
+ * Le bouton était un lien souligné de douze pixels, entre le compteur de
+ * questions et la barre de temps, et un clic suffisait : `abandonDuel` écrit
+ * « abandonné » sans réciproque, l'autre joueur perd sa partie, son projecteur
+ * et son récapitulatif. Un geste manqué coûtait la partie de quelqu'un
+ * d'autre.
+ */
+test("quitter demande confirmation avant d'emporter la partie", async ({ page }) => {
+  await seConnecter(page, "Pierre");
+  await duelContreLeBot(page);
+  await page.getByRole("button", { name: "Je suis en place" }).click();
+  await expect(page.getByTestId("proposition").first()).toBeEnabled({ timeout: 40_000 });
+
+  await page.getByRole("button", { name: "Quitter" }).click();
+  // Rien n'est encore arrivé : la question est toujours là.
+  await expect(page.getByText("Ce duel a été abandonné.")).toHaveCount(0);
+  await expect(page.getByTestId("proposition").first()).toBeVisible();
+
+  // On se ravise, et la partie continue.
+  await page.getByRole("button", { name: "Continuer" }).click();
+  await expect(page.getByRole("button", { name: "Quitter" })).toBeVisible();
+  await expect(page.getByText("Ce duel a été abandonné.")).toHaveCount(0);
+
+  // Et le second geste, lui, va au bout.
+  await page.getByRole("button", { name: "Quitter" }).click();
+  await page.getByRole("button", { name: "Abandonner" }).click();
+  await expect(page.getByText("Ce duel a été abandonné.")).toBeVisible({ timeout: 20_000 });
+});

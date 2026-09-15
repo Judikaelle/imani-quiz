@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSessionUsername } from "@/lib/auth/session";
-import { getDuelState } from "@/lib/duel/queries";
+import { etatPourLecteur } from "@/lib/duel/queries";
 
 /**
  * Sondée chaque seconde par la salle — voir getDuelState dans
@@ -17,10 +17,12 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
 
   const { id } = await params;
   const avecResultats = new URL(request.url).searchParams.get("resultats") === "1";
-  const state = await getDuelState(id, username, { avecResultats });
-  if (!state) return NextResponse.json({ error: "not_found" }, { status: 404 });
-  if (state.hostUsername !== username && state.guestUsername !== username) {
-    return NextResponse.json({ error: "forbidden" }, { status: 403 });
-  }
-  return NextResponse.json(state);
+  // La participation se vérifie AVANT le travail : l'état entier se calculait
+  // puis le 403 tombait, si bien qu'un connecté étranger au duel faisait
+  // charger les questions des autres et rejouer leur barème à chaque appel.
+  // Voir etatPourLecteur.
+  const lu = await etatPourLecteur(id, username, { avecResultats });
+  if (lu.quoi === "introuvable") return NextResponse.json({ error: "not_found" }, { status: 404 });
+  if (lu.quoi === "interdit") return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  return NextResponse.json(lu.etat);
 }
