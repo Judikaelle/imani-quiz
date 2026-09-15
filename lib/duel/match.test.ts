@@ -5,8 +5,10 @@ import type { DrizzleDb } from "@/lib/db/client";
 import { duelAnswer, duelMatch, duelSession } from "@/lib/db/schema";
 import { seedThemes, useTestDb } from "@/lib/test-support/db";
 import { ALL_THEMES, RANDOM_THEME } from "./match-format";
+import { questionsEnCache, viderCacheQuestions } from "./cache-questions";
 import {
   abandonDuelMatch,
+  etatDuMatchPourLecteur,
   createDuelMatch,
   getDuelMatchState,
   joinDuelMatch,
@@ -70,6 +72,39 @@ async function finishRound(matchId: string, round: number, winner: "host" | "gue
   }
   await db.update(duelSession).set({ status: "finished" }).where(eq(duelSession.id, session.id)).run();
 }
+
+describe("qui a le droit de lire un match", () => {
+  it("ne fait rien faire au serveur pour un inconnu", async () => {
+    // La route calculait l'état ENTIER — toutes les manches, toutes leurs
+    // notes — puis rendait le 403. L'arbitre avait reçu sa garde ; la lecture,
+    // non. La salle de duel a été corrigée la veille, sa jumelle était restée.
+    //
+    // Le cache des questions sert de témoin : il ne se remplit que si
+    // quelqu'un est allé les lire.
+    const id = await startedMatch();
+    await finishRound(id, 1, "host");
+
+    viderCacheQuestions();
+    const refus = await etatDuMatchPourLecteur(id, INTRUS);
+    assert.equal(refus.quoi, "interdit");
+    const manche = (await db
+      .select()
+      .from(duelSession)
+      .where(and(eq(duelSession.matchId, id), eq(duelSession.matchRound, 1)))
+      .get())!;
+    assert.equal(
+      questionsEnCache(manche.questionIds).size,
+      0,
+      "les questions ont été chargées pour quelqu'un qui n'a pas droit au match",
+    );
+
+    assert.equal((await etatDuMatchPourLecteur(id, HOST)).quoi, "etat");
+  });
+
+  it("distingue un match qui n'existe pas d'un match qui n'est pas le sien", async () => {
+    assert.equal((await etatDuMatchPourLecteur("match-imaginaire", HOST)).quoi, "introuvable");
+  });
+});
 
 describe("l'arbitre du match", () => {
   it("lire cent fois ne crée aucune manche", async () => {
