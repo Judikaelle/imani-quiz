@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { abandonDuelMatchAction } from "@/app/duel/match/actions";
 import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
 import { setPartieEnCours, statutEnJeu } from "@/lib/nav/partie";
@@ -8,7 +8,7 @@ import { useSondage } from "@/lib/reseau/sondage";
 import { DuelPlay } from "@/components/quiz/duel-play";
 import { DuelMatchSummary } from "@/components/quiz/duel-match-summary";
 import { LoadingScreen } from "@/components/ui/loading-screen";
-import { type DuelSound, useDuelSounds } from "@/components/quiz/duel-sounds";
+import { type DuelSound, useEffetsDuJeu } from "@/components/quiz/duel-sounds";
 import { Stinger } from "@/components/quiz/reveal/stinger";
 import { knownRounds, playoffLabel, scoreOf } from "@/lib/duel/match-format";
 import { libelleDesMatieres } from "@/lib/quiz/matieres";
@@ -187,7 +187,7 @@ export function DuelMatchPlay({
   const [introRound, setIntroRound] = useState<number | null>(null);
   /** Dernier statut vu par manche — sert à repérer la bascule attente → en cours. */
   const statusRef = useRef<Map<number, string>>(new Map());
-  const playFx = useDuelSounds(true, 0.75);
+  const playFx = useEffetsDuJeu();
 
   /**
    * Enregistre un état reçu du serveur, et fixe au passage la manche
@@ -242,13 +242,33 @@ export function DuelMatchPlay({
   }, [state?.status]);
 
 
-  if (!state) return <LoadingScreen />;
+  /**
+   * Ce qu'on rend dans tous les cas : la bannière de coupure, puis l'écran du
+   * moment.
+   *
+   * Elle n'était montée que dans UNE branche sur quatre — ni au chargement, ni
+   * au résumé du match, ni sur « Préparation de la manche… », qui est pourtant
+   * l'écran où l'on attend le serveur. Ouvrir des Playoffs hors ligne donnait
+   * un chargement muet, pour toujours. La salle de duel avait reçu ce
+   * correctif la veille ; sa jumelle, non.
+   */
+  const enveloppe = (contenu: ReactNode) => (
+    <>
+      {/* Le match sonde pour son compte : c'est lui qui prévient quand la
+          connexion lâche entre deux manches, là où la salle de duel s'est
+          arrêtée de sonder. */}
+      <BandeauHorsLigne visible={horsLigne} />
+      {contenu}
+    </>
+  );
+
+  if (!state) return enveloppe(<LoadingScreen />);
 
   const isHost = username === state.hostUsername;
   const opponentUsername = isHost ? state.guestUsername : state.hostUsername;
 
   if (showSummary) {
-    return (
+    return enveloppe(
       <DuelMatchSummary
         state={state}
         isHost={isHost}
@@ -256,14 +276,14 @@ export function DuelMatchPlay({
         opponentUsername={opponentUsername}
         themeNames={themeNames}
         playFx={playFx}
-      />
+      />,
     );
   }
 
   const round = state.rounds[(viewRound ?? state.activeRound) - 1];
 
   if (!round?.sessionId) {
-    return (
+    return enveloppe(
       <>
         <MatchTracker
           state={state}
@@ -275,7 +295,7 @@ export function DuelMatchPlay({
         <div className="relative z-10 mx-auto max-w-lg px-6 py-10 text-center text-sm text-muted-foreground">
           Préparation de la manche…
         </div>
-      </>
+      </>,
     );
   }
 
@@ -315,12 +335,8 @@ export function DuelMatchPlay({
 
   const roundThemeLabel = round.theme ? libelleDesMatieres(round.theme, (s) => themeNames.get(s)) : "Culture générale";
 
-  return (
+  return enveloppe(
     <>
-      {/* Le match sonde pour son compte : c'est lui qui prévient quand la
-          connexion lâche entre deux manches, là où la salle de duel s'est
-          arrêtée de sonder. */}
-      <BandeauHorsLigne visible={horsLigne} />
       <MatchTracker
         state={state}
         isHost={isHost}
@@ -347,6 +363,6 @@ export function DuelMatchPlay({
           onRevealDone={() => markRevealed(round.round)}
         />
       )}
-    </>
+    </>,
   );
 }

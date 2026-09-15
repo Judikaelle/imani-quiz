@@ -7,7 +7,7 @@ import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
 import { setPartieEnCours, statutEnJeu } from "@/lib/nav/partie";
 import { rapporterErreur } from "@/lib/erreurs/rapport";
 import { useSondage } from "@/lib/reseau/sondage";
-import { readFxEnabled, readFxVolume, readTempo } from "@/lib/settings";
+import { readTempo } from "@/lib/settings";
 import {
   abandonDuelAction,
   voteDuelRevealAction,
@@ -24,7 +24,7 @@ import { MusiqueDuDuel } from "@/components/quiz/musique-du-duel";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { DuelResults } from "@/components/quiz/duel-results";
 import { DuelReveal } from "@/components/quiz/duel-reveal";
-import { type DuelSound, useDuelSounds } from "@/components/quiz/duel-sounds";
+import { type DuelSound, useEffetsDuJeu } from "@/components/quiz/duel-sounds";
 import { TimeAnnouncer } from "@/components/quiz/time-announcer";
 import { AVATAR_KEY } from "@/lib/duel/avatars";
 import { playerName } from "@/lib/duel/display";
@@ -255,9 +255,7 @@ export function DuelPlay({
   //
   // Les bruitages sont lus au montage : l'écran Options n'est pas atteignable
   // sans quitter cette page, leur valeur ne peut donc pas changer sous nous.
-  const [fxOn] = useState(readFxEnabled);
-  const [fxLevel] = useState(readFxVolume);
-  const playFx = useDuelSounds(fxOn, fxLevel);
+  const playFx = useEffetsDuJeu();
 
   // Un son par chiffre du décompte, sur le changement de chiffre. La voix est
   // le seul repère commun aux deux joueurs avant que la question n'arrive.

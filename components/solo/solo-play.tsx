@@ -10,7 +10,7 @@ import {
   suivanteSoloAction,
 } from "@/app/solo/actions";
 import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
-import { type DuelSound, useDuelSounds } from "@/components/quiz/duel-sounds";
+import { type DuelSound, useEffetsDuJeu } from "@/components/quiz/duel-sounds";
 import { TimeAnnouncer } from "@/components/quiz/time-announcer";
 import { chiffreDuDecompte, depuisDebutDeLecture, phaseDeQuestion } from "@/lib/duel/lecture";
 import { setPartieEnCours } from "@/lib/nav/partie";
@@ -19,7 +19,6 @@ import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
 import { ExplicationSaillante } from "@/components/quiz/explication-saillante";
 import { explicationCourte } from "@/lib/quiz/explication";
 import { tailleDEnonce, tailleDeProposition } from "@/lib/quiz/typo";
-import { readFxEnabled, readFxVolume } from "@/lib/settings";
 import type { EtatSolo } from "@/lib/solo/queries";
 import { shuffled } from "@/lib/quiz/queries";
 
@@ -42,9 +41,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
   const [now, setNow] = useState(() => Date.now());
   const file = useRef<Promise<void>>(Promise.resolve());
 
-  const [fxOn] = useState(readFxEnabled);
-  const [fxLevel] = useState(readFxVolume);
-  const playFx = useDuelSounds(fxOn, fxLevel);
+  const playFx = useEffetsDuJeu();
 
   // Le repère de navigation : quitter en cours demande confirmation, comme
   // pour un duel — on n'abandonne pas une séance par un clic distrait.

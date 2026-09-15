@@ -531,6 +531,42 @@ export async function readDuelMatchState(matchId: string): Promise<DuelMatchStat
 }
 
 /**
+ * Ce qu'une lecture de salle de Playoffs peut donner. Même forme que du côté
+ * du duel — voir `LectureDeSalle` dans lib/duel/etat.ts.
+ */
+export type LectureDuMatch =
+  | { quoi: "introuvable" }
+  | { quoi: "interdit" }
+  | { quoi: "etat"; etat: DuelMatchState };
+
+/**
+ * L'état d'un match, pour qui a le droit de le voir — et le droit se vérifie
+ * D'ABORD.
+ *
+ * La route calculait l'état entier — toutes les manches, toutes leurs notes —
+ * puis rendait le 403 : n'importe quel compte connecté qui tape un identifiant
+ * faisait travailler le serveur sur le match des autres, à chaque appel.
+ *
+ * L'arbitre avait reçu cette garde (`estDuMatch`), la lecture non ; et la
+ * salle de duel a été corrigée la veille sans que sa jumelle le soit.
+ */
+export async function etatDuMatchPourLecteur(matchId: string, username: string): Promise<LectureDuMatch> {
+  const db = getDuelDb();
+  // Les deux noms, et rien d'autre : c'est tout ce qu'il faut pour savoir si
+  // l'on continue.
+  const qui = await db
+    .select({ hostUsername: duelMatch.hostUsername, guestUsername: duelMatch.guestUsername })
+    .from(duelMatch)
+    .where(eq(duelMatch.id, matchId))
+    .get();
+  if (!qui) return { quoi: "introuvable" };
+  if (qui.hostUsername !== username && qui.guestUsername !== username) return { quoi: "interdit" };
+
+  const etat = await getDuelMatchState(matchId, username);
+  return etat ? { quoi: "etat", etat } : { quoi: "introuvable" };
+}
+
+/**
  * Arbitre puis lit — ce que faisait l'ancienne fonction unique, et ce que la
  * route de sondage veut toujours. Conservée pour que les appelants n'aient pas
  * à connaître la séparation, comme `getDuelState` côté duel.
