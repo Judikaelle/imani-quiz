@@ -136,6 +136,18 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.32.1",
+    date: "2026-09-15",
+    heure: "10:11",
+    pousseur: "Pierre",
+    title: "Le Banc dit ce qu'on a changé",
+    entries: [
+      { kind: "ajout", text: "**Un onglet « Changements ».** Une soirée de réglage, c'est quatre-vingts curseurs qu'on peut tourner et une dizaine qu'on a tournés : au bout d'une heure la question n'est plus « où est le réglage » mais « qu'est-ce que j'ai touché ». La liste le dit, avec l'avant et l'après — et permet de remettre UNE valeur sans défaire les autres." },
+      { kind: "ajout", text: "**Un onglet « Blocs ».** Les dix blocs de la scène, listés : on atteint enfin ceux qui n'y sont pas en ce moment — la course des temps, la courbe, un sticker. Il remplace « Placement », qui alignait trente curseurs sans dire à quoi ils appartenaient." },
+      { kind: "correctif", text: "**L'énoncé ne s'écrit plus tout seul au Banc.** La machine à écrire comble l'attente entre deux nouvelles du serveur en avançant sur sa propre horloge — ce qu'il faut en partie. Ici on se plaçait au début du reveal, on regardait ailleurs, et six secondes plus tard il était écrit en entier sans que la frise ait bougé." },
+    ],
+  },
+  {
     version: "0.32.0",
     date: "2026-09-15",
     heure: "09:33",
