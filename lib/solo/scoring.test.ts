@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { DUEL_STAKE_GRACE_SECONDS } from "@/lib/duel/chrono";
+import { saigneePour } from "@/lib/duel/scoring";
 import { type ReponseSolo, scoreSeance } from "@/lib/solo/scoring";
 
 const limite = () => 15_000;
@@ -46,11 +48,27 @@ describe("le barème d'une séance", () => {
     assert.equal(bilan.detail.get("q1")?.saignee, 0);
   });
 
-  it("vide le score et brise la série sur une question sans réponse", () => {
+  it("décompte le temps et brise la série sur une question sans réponse", () => {
     const bilan = scoreSeance(["q1", "q2", "q3"], [rep("q1", true), rep("q3", true)], limite);
-    assert.equal(bilan.detail.get("q2")?.saignee, 10, "tout ce qui avait été marqué");
+    assert.equal(bilan.detail.get("q2")?.saignee, 10, "dix points, c'est tout ce qu'il avait");
     assert.equal(bilan.detail.get("q3")?.comboBonus, 0, "la série ne survit pas au silence");
     assert.equal(bilan.repondues, 2);
+  });
+
+  it("ne reprend au silence que ce que la saignée a eu le temps de manger", () => {
+    // Le cas qui distingue les deux règles : avec cent points derrière soi,
+    // laisser passer une question coûtait tout. Elle coûte maintenant la
+    // grâce entière, et pas un point de plus.
+    const ids = ["a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "muette"];
+    const bilan = scoreSeance(
+      ids,
+      ids.slice(0, 8).map((qid) => rep(qid, true)),
+      limite,
+    );
+    const avant = 8 * 5 + 8 * 5 + (0 + 1 + 2 + 3 + 4 + 4 + 4 + 4); // base, juste, série plafonnée
+    const mange = saigneePour(DUEL_STAKE_GRACE_SECONDS * 1000);
+    assert.equal(bilan.detail.get("muette")?.saignee, mange);
+    assert.equal(bilan.points, avant - mange + 5, "la base de la muette reste due");
   });
 
   it("moyenne les temps d'engagement, pas ceux du premier clic", () => {

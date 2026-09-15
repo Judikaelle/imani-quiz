@@ -30,6 +30,12 @@ function seedFrom(...parts: string[]): number {
  * Ce que le bot va faire sur une question, décidé par hachage plutôt qu'au
  * hasard : la fonction est appelée à chaque sondage, et un tirage aléatoire
  * changerait d'avis toutes les secondes.
+ *
+ * C'est ici que se décide s'il a juste — et c'est la seule exception du dépôt
+ * à la règle « le serveur corrige, le client ne déclare pas ». Elle se tient :
+ * le bot n'est pas un client, sa réponse est CHOISIE d'après ce verdict et non
+ * l'inverse, si bien que les deux ne peuvent pas diverger. Mais l'exception
+ * mérite d'être écrite, faute de quoi elle se lit comme un oubli.
  */
 function botPlan(duelId: string, questionId: string, limitMs: number) {
   const h = seedFrom(duelId, questionId);
@@ -72,8 +78,22 @@ export async function playBotTurn(
     ? question.answer
     : (wrong[seedFrom(session.id, question.id, "choice") % Math.max(1, wrong.length)] ?? "");
 
-  // Réponse et certitude d'un seul tenant : le bot n'a pas de raison de
-  // passer par les deux temps que l'interface impose à un humain.
+  /*
+   * Réponse et certitude d'un seul tenant : le bot n'a pas de raison de passer
+   * par les deux temps que l'interface impose à un humain.
+   *
+   * `stakedAtMs` avec, et ce n'est pas une décoration. L'arbitre engage de
+   * force toute ligne qui n'en porte pas — c'est ce qui fait payer le silence
+   * d'un joueur qui n'a jamais noté — et la ligne du bot, insérée dans la même
+   * passe, s'y faisait estampiller `chrono + 45 s`. Il payait donc quarante-
+   * cinq points de saignée à chaque question, ne pouvait plus jamais gagner le
+   * point de vitesse, et le projecteur annonçait qu'il avait répondu en
+   * quatre-vingt-trois secondes. Vérifié en base, et chiffré : sur cinq
+   * questions toutes justes, il finissait à quinze points au lieu de
+   * soixante-cinq.
+   *
+   * Le même instant pour les deux, puisque les deux gestes n'en font qu'un.
+   */
   await db
     .insert(duelAnswer)
     .values({
@@ -83,6 +103,7 @@ export async function playBotTurn(
       correct: plan.correct,
       choice,
       answeredAtMs: plan.answeredAtMs,
+      stakedAtMs: plan.answeredAtMs,
       confidence: plan.confidence,
     })
     .onConflictDoNothing()

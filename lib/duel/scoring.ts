@@ -1,3 +1,4 @@
+import { DUEL_STAKE_GRACE_SECONDS } from "@/lib/duel/chrono";
 import type { Confidence } from "@/lib/quiz/confidence";
 import type { SessionQuestion } from "@/lib/quiz/queries";
 
@@ -255,22 +256,35 @@ function scorePlayer(
     const answer = byQuestion.get(qid);
     const limitMs = limitMsFor(qid);
 
-    // Une question laissée sans réponse brise la série et vide le score : la
-    // saignée court jusqu'à ce qu'il n'y ait plus rien, et c'est ce qui ferme
-    // la question. La base reste due — elle l'est pour toute question.
+    // Une question laissée sans réponse brise la série, et le temps y décompte
+    // comme partout ailleurs : personne n'ayant engagé, le chrono a couru
+    // jusqu'au bout de la grâce, et c'est ce retard-là que la saignée prélève.
+    //
+    // Elle décompte, elle n'efface pas. Le score était remis à la base — un
+    // joueur à cent points qui laissait passer une question en perdait
+    // quatre-vingt-quinze, quand celui qui répondait faux n'en perdait que
+    // cinq : ne pas répondre était la pire chose qu'on pouvait faire, très
+    // loin devant se tromper. Un petit score y passe encore en entier, parce
+    // que la saignée est plafonnée par ce qu'il y a à prendre ; un gros n'y
+    // laisse que ce que les quarante-cinq secondes ont mangé. La base reste
+    // due — elle l'est pour toute question.
     if (!answer) {
       run = 0;
-      const breakdown = questionPoints({
+      const brut = questionPoints({
         correct: false,
         confidence: null,
         combo: 0,
         speedBonus: false,
         answeredAtMs: null,
+        // L'arbitre date l'engagement d'une question muette à la fin de la
+        // grâce, voir lib/duel/arbitre.ts. On compte pareil, sans quoi le
+        // score d'une partie dépendrait de qui l'a calculé.
+        stakedAtMs: limitMs + DUEL_STAKE_GRACE_SECONDS * 1000,
         limitMs,
       });
-      const saignee = summary.points;
-      summary.perQuestion.set(qid, { ...breakdown, saignee, points: DUEL_POINTS_BASE });
-      summary.points = DUEL_POINTS_BASE;
+      const saignee = Math.min(brut.saignee, summary.points);
+      summary.perQuestion.set(qid, { ...brut, saignee });
+      summary.points = summary.points - saignee + brut.points;
       continue;
     }
 

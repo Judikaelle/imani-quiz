@@ -1,4 +1,5 @@
 import { desc, eq, inArray } from "drizzle-orm";
+import { isDemoUsername } from "@/lib/auth/demo";
 import { getDb } from "@/lib/db/client";
 import { document, duelSession, quizQuestion } from "@/lib/db/schema";
 import { DEMO_QUESTIONS, isDemoQuestionId } from "@/lib/duel/demo-questions";
@@ -7,10 +8,19 @@ import { mettreEnCache, questionsEnCache } from "@/lib/duel/cache-questions";
 import { collectQuestionIdsWithTypes, matchesTheme, shuffled, type SessionQuestion } from "@/lib/quiz/queries";
 
 /**
- * Duels not to draw from again. Five covers an evening's play, which is when
- * a repeat is actually noticed — "on a eu la même question dans les deux".
+ * Combien de duels récents on s'interdit de repiocher. Cinq couvre une soirée
+ * de jeu, qui est le moment où une répétition se remarque — « on a eu la même
+ * question dans les deux ».
+ *
+ * La fenêtre est **commune, pas personnelle** : ce sont les cinq derniers
+ * duels du serveur, toutes personnes confondues, manches de Playoffs
+ * comprises. À deux, c'est ce qu'on veut — on ne retombe pas sur la question
+ * que l'autre vient d'avoir. À cent, il faudra la rendre personnelle.
  */
 const DUEL_NO_REPEAT_SESSIONS = 5;
+
+/** De quoi retrouver cinq vrais duels même si des parties de démo se sont glissées devant. */
+const DUEL_NO_REPEAT_LOOKBACK = DUEL_NO_REPEAT_SESSIONS * 8;
 
 /**
  * Picks the questions for a new duel, avoiding those the last few duels
@@ -34,12 +44,17 @@ export async function pickDuelQuestions(count: number, mode: "qcm" | "libre", th
   const all = await collectQuestionIdsWithTypes(getDb());
   const pool = all.filter((q) => q.mode === mode && matchesTheme(q.types, theme ?? "culture-generale"));
 
-  const recent = await db
-    .select({ questionIds: duelSession.questionIds })
+  // Les parties de démo tirent dans leur propre pool (lib/duel/demo-questions.ts),
+  // donc leurs identifiants n'excluent jamais rien — mais elles occupaient les
+  // cinq places de la fenêtre, et cinq d'affilée la vidaient entièrement : le
+  // tirage suivant reprenait les questions du duel d'avant.
+  const derniers = await db
+    .select({ questionIds: duelSession.questionIds, hostUsername: duelSession.hostUsername })
     .from(duelSession)
     .orderBy(desc(duelSession.createdAt))
-    .limit(DUEL_NO_REPEAT_SESSIONS)
+    .limit(DUEL_NO_REPEAT_LOOKBACK)
     .all();
+  const recent = derniers.filter((r) => !isDemoUsername(r.hostUsername)).slice(0, DUEL_NO_REPEAT_SESSIONS);
 
   for (let keep = recent.length; keep > 0; keep--) {
     const used = new Set(recent.slice(0, keep).flatMap((r) => r.questionIds));
