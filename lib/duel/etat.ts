@@ -117,6 +117,18 @@ export interface DuelState {
   totalQuestions: number;
   question: PlayableQuestion | null;
   questionStartedAtMs: number | null;
+  /**
+   * Depuis combien de temps cette question est ouverte, vu du serveur.
+   *
+   * **Une durée, et non une date.** L'écran comparait `questionStartedAtMs` à
+   * son propre `Date.now()`, si bien qu'une pendule fausse décalait la phase,
+   * la barre, le verrou des propositions et le temps annoncé en retour. Le
+   * projecteur ne s'y prenait pas ainsi, et son commentaire disait pourquoi :
+   * avec une durée, les deux machines n'ont jamais à être d'accord sur
+   * l'heure. Négatif pendant le décompte et la lecture, comme le veut un
+   * départ daté en avance.
+   */
+  questionElapsedMs: number | null;
   /** This question's own clock, stretched for its length — see questionTimerSeconds. */
   timerSeconds: number;
   myAnswered: boolean;
@@ -268,6 +280,7 @@ export async function readDuelState(
     // Amputée de sa solution : voir PlayableQuestion.
     question: question ? withoutSolution(question) : null,
     questionStartedAtMs: session.questionStartedAt?.getTime() ?? null,
+    questionElapsedMs: session.questionStartedAt ? Date.now() - session.questionStartedAt.getTime() : null,
     timerSeconds: Math.round(limitMs / 1000),
     myAnswered,
     myStaked,
@@ -294,6 +307,50 @@ export async function readDuelState(
  * route de sondage veut toujours. Conservée pour que les appelants n'aient
  * pas à connaître la séparation.
  */
+/**
+ * Ce qu'une lecture de salle peut donner.
+ *
+ * Trois cas, et l'appelant n'a qu'à les traduire en codes de réponse : la
+ * route ne décide de rien, elle rapporte.
+ */
+export type LectureDeSalle =
+  | { quoi: "introuvable" }
+  | { quoi: "interdit" }
+  | { quoi: "etat"; etat: DuelState };
+
+/**
+ * L'état d'une salle, pour qui a le droit de la voir — et le droit se vérifie
+ * D'ABORD.
+ *
+ * La route calculait l'état entier, puis rendait le 403 : un connecté étranger
+ * au duel faisait charger les questions des autres et, avec `?resultats=1`,
+ * rejouer tout leur barème, à chaque appel. Mesuré à 0,70 ms par appel en
+ * SQLite local — mais c'est surtout deux allers-retours Turso en production,
+ * offerts à n'importe quel compte connecté qui tape un identifiant.
+ *
+ * L'arbitre avait reçu cette garde et son commentaire le dit (`doitArbitrer`
+ * dans lib/duel/arbitre.ts) ; la lecture, elle, était restée derrière.
+ */
+export async function etatPourLecteur(
+  duelId: string,
+  username: string,
+  options: { avecResultats?: boolean } = {},
+): Promise<LectureDeSalle> {
+  const db = getDuelDb();
+  // Une seule colonne de plus que l'identité : c'est tout ce qu'il faut pour
+  // savoir si l'on continue.
+  const qui = await db
+    .select({ hostUsername: duelSession.hostUsername, guestUsername: duelSession.guestUsername })
+    .from(duelSession)
+    .where(eq(duelSession.id, duelId))
+    .get();
+  if (!qui) return { quoi: "introuvable" };
+  if (qui.hostUsername !== username && qui.guestUsername !== username) return { quoi: "interdit" };
+
+  const etat = await getDuelState(duelId, username, options);
+  return etat ? { quoi: "etat", etat } : { quoi: "introuvable" };
+}
+
 export async function getDuelState(
   duelId: string,
   viewerUsername: string,

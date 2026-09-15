@@ -13,7 +13,7 @@ import { RevealGate } from "@/components/quiz/reveal/reveal-gate";
 import { ScoreBoard } from "@/components/quiz/reveal/score-board";
 import { Stinger } from "@/components/quiz/reveal/stinger";
 import { TimeDuel } from "@/components/quiz/reveal/time-duel";
-import { useSharedClock } from "@/components/quiz/reveal/use-shared-clock";
+import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { playerName } from "@/lib/duel/display";
 import { explicationCourte } from "@/lib/quiz/explication";
 import { styleDeBonneReponse } from "@/lib/quiz/typo";
@@ -131,7 +131,7 @@ export function DuelReveal({
   const results = state.results ?? [];
   const index = Math.min(state.revealIndex, Math.max(0, results.length - 1));
   const row: DuelResultRow | undefined = results[index];
-  const horloge = useSharedClock(state.revealElapsedMs, state.revealIndex);
+  const horloge = useHorlogePartagee(state.revealElapsedMs, state.revealIndex);
   /**
    * Le rythme, réglé sur l'appareil (voir readTempo dans lib/settings.ts).
    *
