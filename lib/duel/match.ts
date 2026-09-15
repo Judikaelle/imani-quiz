@@ -4,13 +4,14 @@ import { duelAnswer, duelMatch, duelSession } from "@/lib/db/schema";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { BOT_AVATAR } from "@/lib/duel/avatars";
 import { DUEL_BOT_USERNAME } from "@/lib/duel/bot";
+import { type MancheNotee, manchesEnCache, mettreEnCacheManche } from "@/lib/duel/cache-manches";
 import { codeUnique } from "@/lib/duel/code";
 import { clauseDuDernierEnAttente, codeNormalise, deciderEntree } from "@/lib/duel/entree";
 import { playerName } from "@/lib/duel/display";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
 import { ALL_THEMES, deciderIssueDuMatch, type MatchThemeMode, RANDOM_THEME, roundsToWin } from "@/lib/duel/match-format";
 import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
-import { collectQuestionIdsWithTypes } from "@/lib/quiz/queries";
+import { collectQuestionIdsWithTypes, type SessionQuestion } from "@/lib/quiz/queries";
 import { DUEL_TIMER_SECONDS, uniqueCode } from "@/lib/duel/queries";
 import { questionTimerSeconds, scoreDuel } from "@/lib/duel/scoring";
 import { shuffled } from "@/lib/quiz/queries";
@@ -261,6 +262,39 @@ export interface DuelMatchRoundInfo {
 }
 
 /**
+ * Note une manche terminée — et la retient, puisqu'elle ne changera plus.
+ *
+ * Séparée de la boucle pour que le cache ait un seul point d'entrée : une
+ * manche est notée ici ou nulle part, et mise en cache dans le même geste.
+ */
+function noterLaManche(
+  session: typeof duelSession.$inferSelect,
+  byId: Map<string, SessionQuestion>,
+  answers: (typeof duelAnswer.$inferSelect)[],
+): MancheNotee {
+  const limitFor = (qid: string) => questionTimerSeconds(byId.get(qid) ?? null, session.timerSeconds) * 1000;
+  const scored = scoreDuel(
+    session.questionIds,
+    session.hostUsername,
+    session.guestUsername,
+    answers.filter((a) => a.duelSessionId === session.id),
+    limitFor,
+  );
+  const note: MancheNotee = {
+    hostPoints: scored.host.points,
+    guestPoints: scored.guest.points,
+    hostCorrect: scored.host.correct,
+    guestCorrect: scored.guest.correct,
+    hostBestCombo: scored.host.bestCombo,
+    guestBestCombo: scored.guest.bestCombo,
+    winner:
+      scored.host.points > scored.guest.points ? "host" : scored.host.points < scored.guest.points ? "guest" : "draw",
+  };
+  mettreEnCacheManche(session.id, note);
+  return note;
+}
+
+/**
  * Pure — no writes, no round creation. Walks every round slot the format
  * allows, scoring the ones that have a finished duel_session and leaving the
  * rest empty. Shared between the live match state (which adds the referee
@@ -274,15 +308,19 @@ async function scoreMatchRounds(
 ): Promise<{ rounds: DuelMatchRoundInfo[]; hostWins: number; guestWins: number; playedRounds: number }> {
   const maxRounds = match.maxRounds;
   const finished = sessions.filter((s) => s.status === "finished");
-  const byId = await getQuestionsByIds([...new Set(finished.flatMap((s) => s.questionIds))]);
-  const allAnswers = finished.length
+  // Une manche terminée ne change plus : sa note est gardée, et seules celles
+  // qu'on n'a jamais notées coûtent une lecture. Voir lib/duel/cache-manches.ts.
+  const dejaNotees = manchesEnCache(finished.map((s) => s.id));
+  const aNoter = finished.filter((s) => !dejaNotees.has(s.id));
+  const byId = await getQuestionsByIds([...new Set(aNoter.flatMap((s) => s.questionIds))]);
+  const allAnswers = aNoter.length
     ? await db
         .select()
         .from(duelAnswer)
         .where(
           inArray(
             duelAnswer.duelSessionId,
-            finished.map((s) => s.id),
+            aNoter.map((s) => s.id),
           ),
         )
         .all()
@@ -330,21 +368,14 @@ async function scoreMatchRounds(
 
     if (session.status === "finished") {
       playedRounds++;
-      const limitFor = (qid: string) => questionTimerSeconds(byId.get(qid) ?? null, session.timerSeconds) * 1000;
-      const scored = scoreDuel(
-        session.questionIds,
-        session.hostUsername,
-        session.guestUsername,
-        allAnswers.filter((a) => a.duelSessionId === session.id),
-        limitFor,
-      );
-      hostPoints = scored.host.points;
-      guestPoints = scored.guest.points;
-      hostCorrect = scored.host.correct;
-      guestCorrect = scored.guest.correct;
-      hostBestCombo = scored.host.bestCombo;
-      guestBestCombo = scored.guest.bestCombo;
-      winner = hostPoints > guestPoints ? "host" : hostPoints < guestPoints ? "guest" : "draw";
+      const note = dejaNotees.get(session.id) ?? noterLaManche(session, byId, allAnswers);
+      hostPoints = note.hostPoints;
+      guestPoints = note.guestPoints;
+      hostCorrect = note.hostCorrect;
+      guestCorrect = note.guestCorrect;
+      hostBestCombo = note.hostBestCombo;
+      guestBestCombo = note.guestBestCombo;
+      winner = note.winner;
       if (winner === "host") hostWins++;
       else if (winner === "guest") guestWins++;
     } else if (session.status === "abandoned") {

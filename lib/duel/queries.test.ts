@@ -424,6 +424,23 @@ describe("le chrono court jusqu'à la certitude", () => {
     assert.ok(ms > 15_000, `l'engagement aurait dû être daté au-delà du chrono, obtenu ${ms}`);
   });
 
+  it("laisse au bot sa propre notation, sans l'engager de force", async () => {
+    // L'arbitre estampille « chrono + grâce » toute ligne sans engagement :
+    // c'est ce qui fait payer le silence. Le bot écrit sa certitude dans le
+    // même geste que sa réponse, et s'y faisait prendre quand même — sa ligne
+    // naît dans la passe qui ferme la question. Il payait donc quarante-cinq
+    // points de saignée par question, perdait tout point de vitesse, et le
+    // projecteur annonçait qu'il avait répondu en quatre-vingts secondes.
+    const { id } = await createDuel(HOST, { count: 3, theme: "cg-qcm", againstBot: true });
+    await setDuelReady(id, HOST);
+    await backdate(id, 14_000);
+    await getDuelState(id, HOST); // le bot joue, puis l'arbitre ferme
+
+    const duBot = (await answerOf(id, DUEL_BOT_USERNAME))!;
+    assert.ok(duBot, "le bot aurait dû répondre");
+    assert.equal(duBot.stakedAtMs, duBot.answeredAtMs, "le bot a été engagé de force");
+  });
+
   it("engage de force une réponse jamais notée, quand la grâce expire", async () => {
     // Sans ce trait, ne pas noter sa certitude serait gratuit : on éviterait
     // la saignée en renonçant à un bonus qui peut valoir zéro.
