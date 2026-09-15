@@ -1,11 +1,12 @@
-import { and, desc, eq, isNull, like, ne, notLike, or } from "drizzle-orm";
+import { and, desc, eq, isNull } from "drizzle-orm";
 import type { DrizzleDb } from "@/lib/db/client";
 import { duelAnswer, duelSession } from "@/lib/db/schema";
-import { DEMO_USERNAME_PREFIX, isDemoUsername } from "@/lib/auth/demo";
+import { isDemoUsername } from "@/lib/auth/demo";
 import { BOT_AVATAR, isAvatarId } from "@/lib/duel/avatars";
 import { getDuelDb } from "@/lib/duel/db";
 import { DUEL_BOT_USERNAME, playBotTurn } from "@/lib/duel/bot";
 import { codeUnique } from "@/lib/duel/code";
+import { clauseDuDernierEnAttente, codeNormalise, deciderEntree } from "@/lib/duel/entree";
 import { DUEL_LECTURE_MS } from "@/lib/duel/lecture";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
 import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
@@ -210,22 +211,18 @@ export async function joinDuel(code: string, guestUsername: string): Promise<Joi
   const session = await db
     .select()
     .from(duelSession)
-    .where(and(eq(duelSession.code, code.trim().toUpperCase()), isNull(duelSession.matchId)))
+    .where(and(eq(duelSession.code, codeNormalise(code)), isNull(duelSession.matchId)))
     .get();
-  if (!session) return { error: "not_found" };
-  // Déjà dedans — l'hôte comme l'invité : on rend sa salle, quel que soit
-  // l'état de la partie. Rafraîchir sa page au milieu d'un duel ne doit pas
-  // fermer la porte.
-  if (session.hostUsername === guestUsername || session.guestUsername === guestUsername) {
-    return { id: session.id };
+
+  // La règle est partagée avec les Playoffs — voir lib/duel/entree.ts. Elle
+  // l'était déjà, en deux exemplaires, et ils avaient divergé.
+  const entree = deciderEntree(session, guestUsername);
+  if (entree.quoi === "introuvable") return { error: "not_found" };
+  if (entree.quoi === "complet") return { error: "full" };
+  if (entree.quoi === "prendre-la-place") {
+    await db.update(duelSession).set({ guestUsername }).where(eq(duelSession.id, session!.id)).run();
   }
-  if (session.guestUsername) return { error: "full" };
-  // La place libre ne se prend que sur un duel qui attend encore. Sans cette
-  // garde, un code partagé faisait entrer dans une salle morte — abandonnée
-  // ou déjà jouée — que le raccourci sans code, lui, excluait depuis toujours.
-  if (session.status !== "waiting") return { error: "not_found" };
-  await db.update(duelSession).set({ guestUsername }).where(eq(duelSession.id, session.id)).run();
-  return { id: session.id };
+  return { id: session!.id };
 }
 
 /**
@@ -245,23 +242,16 @@ export async function joinDuel(code: string, guestUsername: string): Promise<Joi
  */
 export async function joinLatestDuel(guestUsername: string): Promise<JoinDuelResult> {
   const db = getDuelDb();
-  const demo = isDemoUsername(guestUsername);
-  const pattern = `${DEMO_USERNAME_PREFIX}%`;
   const session = await db
     .select()
     .from(duelSession)
     .where(
       and(
-        eq(duelSession.status, "waiting"),
         // Même raison que dans joinDuel : la manche 1 d'un Playoffs attend
         // elle aussi un invité, et serait sinon le « dernier duel en
         // attente » que ce raccourci propose.
         isNull(duelSession.matchId),
-        demo ? like(duelSession.hostUsername, pattern) : notLike(duelSession.hostUsername, pattern),
-        or(
-          and(isNull(duelSession.guestUsername), ne(duelSession.hostUsername, guestUsername)),
-          eq(duelSession.guestUsername, guestUsername),
-        ),
+        clauseDuDernierEnAttente(duelSession, guestUsername),
       ),
     )
     .orderBy(desc(duelSession.createdAt))

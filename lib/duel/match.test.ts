@@ -11,6 +11,8 @@ import {
   getDuelMatchState,
   joinDuelMatch,
   joinLatestDuelMatch,
+  readDuelMatchState,
+  refereeDuelMatch,
 } from "./match";
 
 const HOST = "pierre";
@@ -70,6 +72,27 @@ async function finishRound(matchId: string, round: number, winner: "host" | "gue
 }
 
 describe("l'arbitre du match", () => {
+  it("lire cent fois ne crée aucune manche", async () => {
+    // C'est toute la raison du découpage, et le duel l'avait fait avant :
+    // LIRE l'état faisait avancer le match, donc l'arbitrage se trouvait
+    // multiplié par le nombre de lecteurs — et l'on ne pouvait pas observer
+    // un match sans le pousser.
+    const id = await startedMatch();
+    await finishRound(id, 1, "host");
+
+    for (let i = 0; i < 100; i++) await readDuelMatchState(id);
+    const apres = (await readDuelMatchState(id))!;
+    assert.equal(apres.rounds[1].sessionId, null, "la lecture a créé la manche suivante");
+    assert.equal((await matchRow(id)).status, "waiting", "la lecture a changé le statut du match");
+  });
+
+  it("l'arbitre, lui, la crée", async () => {
+    const id = await startedMatch();
+    await finishRound(id, 1, "host");
+    await refereeDuelMatch(id);
+    assert.notEqual((await readDuelMatchState(id))!.rounds[1].sessionId, null);
+  });
+
   it("crée la manche suivante une fois la précédente terminée", async () => {
     const id = await startedMatch();
     await finishRound(id, 1, "host");
