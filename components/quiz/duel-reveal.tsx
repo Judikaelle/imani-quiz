@@ -20,8 +20,9 @@ import { styleDeBonneReponse } from "@/lib/quiz/typo";
 import { facteurDeTempo, readTempo } from "@/lib/settings";
 import { caracteresTapes } from "@/lib/duel/lecture";
 import type { DuelResultRow, DuelState, RevealVote } from "@/lib/duel/queries";
-import { activeGroup, revealScript, shownAt, stepAt, stepBoundaries } from "@/lib/duel/reveal-script";
+import { activeGroup, debutDe, revealScript, shownAt, stepAt, stepBoundaries } from "@/lib/duel/reveal-script";
 import { contextesDuProjecteur } from "@/lib/reveal/contexte";
+import { cleDeDecollement } from "@/lib/reveal/decollement";
 import { macaronsRendus } from "@/lib/reveal/macarons";
 import { CONFIDENCE_RANK } from "@/lib/quiz/confidence";
 
@@ -147,8 +148,12 @@ export function DuelReveal({
   const elapsedMs = elapsedMsImpose ?? horloge / facteur;
   const lastCue = useRef("");
   // Un sticker décollé au clic ne doit pas réapparaître tant que sa fenêtre
-  // court : on retient son titre plutôt qu'un simple booléen, sinon le second
-  // sticker d'une même question naîtrait déjà décollé.
+  // court : on retient de QUELLE carte il s'agit plutôt qu'un simple booléen,
+  // sinon le second sticker d'une même question naîtrait déjà décollé.
+  //
+  // Sa question fait partie de son identité — voir lib/reveal/decollement.ts.
+  // Le titre seul se répète d'une question à l'autre, et décoller « Personne »
+  // à la deuxième effaçait le « Personne » de la septième.
   const [tornCard, setTornCard] = useState<string | null>(null);
 
   /**
@@ -203,15 +208,28 @@ export function DuelReveal({
   const them = playerName(opponentUsername);
 
   const pointsOf = (r: DuelResultRow, mineSide: boolean) => (isHost === mineSide ? r.hostPoints : r.guestPoints);
+  const totalOf = (r: DuelResultRow | undefined, mineSide: boolean) =>
+    r ? (isHost === mineSide ? r.hostTotal : r.guestTotal) : 0;
   const correctsOf = (mineSide: boolean) =>
     results.map((r) => (isHost === mineSide ? r.hostCorrect : r.guestCorrect));
   const minePoints = results.map((r) => pointsOf(r, true));
   const theirPoints = results.map((r) => pointsOf(r, false));
 
-  const beforeMine = minePoints.slice(0, index).reduce((a, b) => a + b, 0);
-  const beforeTheirs = theirPoints.slice(0, index).reduce((a, b) => a + b, 0);
-  const afterMine = beforeMine + (row ? pointsOf(row, true) : 0);
-  const afterTheirs = beforeTheirs + (row ? pointsOf(row, false) : 0);
+  /*
+   * Les totaux viennent du barème, ils ne se refont pas ici.
+   *
+   * Ils s'additionnaient à partir des points de chaque question — sans la
+   * saignée, qui se prélève sur le score et non sur la question. Le tableau
+   * montait donc plus vite que le vrai score, la courbe avec lui, et le
+   * dernier sticker pouvait couronner qui avait perdu : 62 à 44 au
+   * projecteur, 41 à 44 au récapitulatif, l'écran d'après.
+   *
+   * Un cumul, posé par scorePlayer, servi par l'état. Voir DuelResultRow.
+   */
+  const beforeMine = totalOf(results[index - 1], true);
+  const beforeTheirs = totalOf(results[index - 1], false);
+  const afterMine = totalOf(row, true);
+  const afterTheirs = totalOf(row, false);
   const leadChanged =
     Math.sign(beforeMine - beforeTheirs) !== Math.sign(afterMine - afterTheirs) &&
     Math.sign(afterMine - afterTheirs) !== 0 &&
@@ -237,6 +255,27 @@ export function DuelReveal({
     leadChanged,
     last,
   });
+  /*
+   * Ce que le Banc donne aux deux blocs qui ont leur propre durée.
+   *
+   * La course et le décompte s'animaient depuis leur montage — une boucle
+   * d'images pour l'une, un délai CSS pour l'autre. En partie c'est ce qu'il
+   * faut : aucun minuteur à synchroniser, et les deux écrans montent le bloc
+   * au même temps du scénario. Au Banc, le temps ne passe pas — on se place
+   * dessus — et ces 36 % de la durée d'une question ne se laissaient pas
+   * regarder autrement qu'au début et à la fin.
+   *
+   * Rien en partie, où `null` rend aux deux leur horloge à eux.
+   */
+  const depuisLe = (quoi: "timeline" | "points") => {
+    if (!dansLeBanc) return null;
+    const debut = debutDe(script, quoi);
+    return debut === null ? null : elapsedMs - debut;
+  };
+  // Le tempo de l'appareil n'a pas cours sous une horloge imposée : la frise du
+  // Banc est graduée dans le temps du scénario, et un bloc qui le multiplierait
+  // ne tomberait plus sur sa propre graduation.
+  const facteurDuRythme = dansLeBanc ? 1 : facteur;
   const stepIndex = stepAt(script, elapsedMs);
   const shown = shownAt(script, stepIndex);
   const bounds = stepBoundaries(script);
@@ -318,15 +357,16 @@ export function DuelReveal({
   );
   // Le sticker d'annonce occupe le temps muet que le scénario lui réserve en
   // tête (withLastCallStep). On le décolle comme les autres, et il ne revient
-  // pas : `tornCard` retient son titre.
-  const lastCallOpen = !!script.lastCall && elapsedMs < bounds[1] && tornCard !== DERNIERE_QUESTION;
+  // pas : `tornCard` retient sa carte, question comprise.
+  const cleDe = (titre: string) => cleDeDecollement(row.question.id, titre);
+  const lastCallOpen = !!script.lastCall && elapsedMs < bounds[1] && tornCard !== cleDe(DERNIERE_QUESTION);
   const stingerOpen =
     !lastCallOpen &&
     script.stingerAfter !== null &&
     headlineCard !== null &&
     elapsedMs >= bounds[script.stingerAfter + 1] &&
     elapsedMs < bounds[script.stingerAfter + 1] + STINGER_MS &&
-    tornCard !== headlineCard?.title;
+    tornCard !== cleDe(headlineCard.title);
 
   return (
     <>
@@ -381,7 +421,7 @@ export function DuelReveal({
           playFx={playFx}
           placement={placements.stickers}
           decollable={decollable}
-          onTear={() => setTornCard(DERNIERE_QUESTION)}
+          onTear={() => setTornCard(cleDe(DERNIERE_QUESTION))}
         />
       )}
 
@@ -395,7 +435,7 @@ export function DuelReveal({
           playFx={playFx}
           placement={placements.stickers}
           decollable={decollable}
-          onTear={() => setTornCard(headlineCard.title)}
+          onTear={() => setTornCard(cleDe(headlineCard.title))}
         />
       )}
 
@@ -609,10 +649,11 @@ export function DuelReveal({
             them={them}
             avatarMien={isHost ? state.hostAvatar : state.guestAvatar}
             avatarSien={isHost ? state.guestAvatar : state.hostAvatar}
-            facteur={facteur}
+            facteur={facteurDuRythme}
             apparence={apparence}
             placement={placements.decompte}
             rythmes={reglage.rythmes}
+            depuisMs={depuisLe("points")}
           />
         )}
 
@@ -633,7 +674,8 @@ export function DuelReveal({
             // la frise ne peut pas désigner quelqu'un que le barème n'a pas payé.
             vainqueur={myBreakdown?.speedBonus ? me : theirBreakdown?.speedBonus ? them : null}
             graine={row.question.id}
-            facteur={facteur}
+            depuisMs={depuisLe("timeline")}
+            facteur={facteurDuRythme}
             rythmes={reglage.rythmes}
             apparence={apparence}
           />

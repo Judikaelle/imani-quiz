@@ -25,14 +25,28 @@ import type { SessionQuestion } from "@/lib/quiz/queries";
  * court. Ce qui fait avancer le jeu est chez l'arbitre.
  */
 
+/** Ce qu'une question a fait bouger : ses points moins ce que le temps a pris. */
+const net = (d: { points: number; saignee: number } | undefined) => (d ? d.points - d.saignee : 0);
+
 export interface DuelResultRow {
   question: SessionQuestion;
   hostCorrect: boolean | null;
   guestCorrect: boolean | null;
   hostMs: number | null;
   guestMs: number | null;
+  /**
+   * Ce que la question a rapporté, NET de la saignée — c'est-à-dire de combien
+   * le score a bougé, et rien d'autre.
+   *
+   * Brut auparavant, sans la saignée : elle se prélève sur le score courant et
+   * non sur la question, donc elle n'y figurait pas. Trois écrans en faisaient
+   * la somme et annonçaient un total que la partie ne comptait pas.
+   */
   hostPoints: number;
   guestPoints: number;
+  /** Le score de chacun une fois cette question passée. Posé par le barème, jamais recalculé ailleurs. */
+  hostTotal: number;
+  guestTotal: number;
   /** How those points were arrived at — null when the answer was wrong or absent, since nothing was scored. */
   hostBreakdown: DuelPointsBreakdown | null;
   guestBreakdown: DuelPointsBreakdown | null;
@@ -223,8 +237,11 @@ export async function readDuelState(
         // tempsDeReponse dans lib/duel/scoring.ts.
         hostMs: hostAnswer ? tempsDeReponse(hostAnswer) : null,
         guestMs: guestAnswer ? tempsDeReponse(guestAnswer) : null,
-        hostPoints: scored!.host.perQuestion.get(qid)?.points ?? 0,
-        guestPoints: scored!.guest.perQuestion.get(qid)?.points ?? 0,
+        // Net, et non brut : voir DuelResultRow.hostPoints.
+        hostPoints: net(scored!.host.perQuestion.get(qid)),
+        guestPoints: net(scored!.guest.perQuestion.get(qid)),
+        hostTotal: scored!.host.perQuestion.get(qid)?.cumul ?? 0,
+        guestTotal: scored!.guest.perQuestion.get(qid)?.cumul ?? 0,
         hostBreakdown: scored!.host.perQuestion.get(qid) ?? null,
         guestBreakdown: scored!.guest.perQuestion.get(qid) ?? null,
         hostConfidence: hostAnswer?.confidence ?? null,

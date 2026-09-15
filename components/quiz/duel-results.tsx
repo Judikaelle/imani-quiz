@@ -26,6 +26,15 @@ function StatRow({ label, mine, theirs, delayMs }: { label: string; mine: string
   );
 }
 
+/**
+ * Ce qu'une question a fait bouger, signe compris.
+ *
+ * La liste écrivait « ✓ +11 » en collant un plus devant les points bruts.
+ * Depuis que la ligne porte le net, une bonne réponse engagée trop tard peut
+ * coûter des points : « ✓ +-40 » aurait été le résultat du raccourci.
+ */
+const signeDuNet = (n: number) => `${n >= 0 ? "+" : "−"}${Math.abs(n)}`;
+
 export function DuelResults({
   state,
   isHost,
@@ -205,14 +214,14 @@ export function DuelResults({
               <p className="mb-1 text-xs text-muted-foreground">Réponse : {r.question.answer}</p>
               <p className="text-xs">
                 <span className={myCorrect ? "text-emerald-600 dark:text-emerald-400" : "text-red-600 dark:text-red-400"}>
-                  {me} : {myCorrect === null ? "pas répondu" : myCorrect ? `✓ +${myQuestionPoints}` : "✗"}
+                  {me} : {myCorrect === null ? "pas répondu" : myCorrect ? `✓ ${signeDuNet(myQuestionPoints)}` : "✗"}
                 </span>
                 {" · "}
                 <span
                   className={opponentCorrect ? "text-emerald-600 dark:text-emerald-400" : "text-red-600 dark:text-red-400"}
                 >
                   {them} :{" "}
-                  {opponentCorrect === null ? "pas répondu" : opponentCorrect ? `✓ +${theirQuestionPoints}` : "✗"}
+                  {opponentCorrect === null ? "pas répondu" : opponentCorrect ? `✓ ${signeDuNet(theirQuestionPoints)}` : "✗"}
                 </span>
               </p>
             </li>

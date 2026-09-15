@@ -349,20 +349,22 @@ test("le sticker suit la frise, et un clic ne le fait pas disparaître", async (
   await page.getByLabel("cas joué").selectOption({ label: "La dernière" });
 
   const piste = page.getByRole("slider", { name: "Position dans le reveal" });
-  // Le sticker est rendu trois fois — une pour la place qu'il réserve, deux
-  // pour ses couches — d'où le compte plutôt qu'un `.first()` qui viserait
-  // n'importe laquelle.
+  // Un repère et un seul. La carte est rendue trois fois — celle qu'on voit,
+  // plus les deux moitiés en dents de scie — et le repère vivait DEDANS : le
+  // Banc dessinait trois contours superposés, et un parcours qui visait le
+  // sticker choisissait parmi trois éléments, ce qui l'a déjà rendu vert sur
+  // du code faux. Il est sur le bouton, qui n'existe qu'une fois.
   const stickers = page.locator('[data-bloc="stickers"]');
 
   await piste.fill("0");
-  await expect.poll(() => stickers.count(), { timeout: 15_000 }).toBeGreaterThan(0);
+  await expect.poll(() => stickers.count(), { timeout: 15_000 }).toBe(1);
 
   // Un clic ne l'emporte pas. Il le décollait — or cliquer un bloc est
   // justement le geste qui ouvre ses réglages : on perdait ce qu'on venait de
   // désigner, pour toute la session.
-  await stickers.first().click({ force: true });
+  await stickers.click({ force: true });
   await page.waitForTimeout(1200);
-  expect(await stickers.count(), "le clic a décollé le sticker").toBeGreaterThan(0);
+  expect(await stickers.count(), "le clic a décollé le sticker").toBe(1);
 
   // Et la frise décide : plus loin il n'est plus là, au retour il revient.
   await piste.fill(String(Number(await piste.getAttribute("max"))));
@@ -370,5 +372,70 @@ test("le sticker suit la frise, et un clic ne le fait pas disparaître", async (
   await piste.fill("0");
   await expect
     .poll(() => stickers.count(), { timeout: 10_000, message: "le sticker n'est jamais revenu" })
-    .toBeGreaterThan(0);
+    .toBe(1);
+});
+
+/**
+ * La course et le décompte se parcourent, comme le reste de la scène.
+ *
+ * Ces deux blocs ont une durée à eux : quatre secondes de course, deux de plus
+ * pour l'addition qui s'écrit terme à terme — 36 % de la durée d'une question.
+ * Ils s'animaient depuis leur montage, une boucle d'images pour l'une et un
+ * délai CSS pour l'autre, si bien que tirer le curseur dessus ne montrait que
+ * le début en arrivant puis la fin. Dans la page même qui règle leur rythme.
+ *
+ * Ce qu'on vérifie n'est pas qu'ils bougent — une animation qui tourne bouge
+ * aussi — mais qu'une graduation donne TOUJOURS la même image. C'est la
+ * différence entre une frise qui commande et une frise qui déclenche.
+ */
+test("la course et le décompte se laissent parcourir à la frise", async ({ page }) => {
+  await ouvrirLeBanc(page);
+  // Les deux ont juste : le seul cas où la course se glisse dans le scénario.
+  await page.getByLabel("cas joué").selectOption({ label: "Le duel serré" });
+
+  const piste = page.getByRole("slider", { name: "Position dans le reveal" });
+  // La piste avance par pas de 50 ms : une valeur entre deux crans est refusée.
+  const max = Math.floor(Number(await piste.getAttribute("max")) / 50) * 50;
+  const poser = async (ms: number) => {
+    await piste.fill(String(ms));
+    await page.waitForTimeout(150);
+  };
+  const frise = page.locator('[data-bloc="frise"]');
+  const chrono = async () => (await frise.innerText()).replace(/\s+/g, " ");
+  const termes = page.locator('[data-bloc="decompte"] .bg-accent');
+
+  // Où la course commence, sans présumer du découpage du scénario : il dépend
+  // du profil actif, et le Banc sert justement à le changer.
+  const pas = Math.round(max / 20 / 50) * 50;
+  let debutDeLaCourse = 0;
+  for (let ms = 0; ms <= max; ms += pas) {
+    await poser(ms);
+    if (await frise.isVisible()) {
+      debutDeLaCourse = ms;
+      break;
+    }
+  }
+  expect(debutDeLaCourse, "la course ne s'est jamais montrée").toBeGreaterThan(0);
+
+  // Un cran dans la course : ni son départ, ni son arrivée.
+  const dedans = debutDeLaCourse + pas;
+  await poser(dedans);
+  const aLAller = await chrono();
+  await poser(max);
+  const aLArrivee = await chrono();
+  await poser(dedans);
+  const auRetour = await chrono();
+
+  expect(aLAller, "la course était déjà finie au premier cran").not.toEqual(aLArrivee);
+  expect(auRetour, "revenir au même cran ne redonne pas la même image").toEqual(aLAller);
+
+  // Le décompte, lui, se compte : ses termes arrivent l'un après l'autre, et
+  // la frise doit pouvoir s'arrêter entre deux.
+  const comptes = new Set<number>();
+  for (let ms = 0; ms <= max; ms += pas) {
+    await poser(ms);
+    const n = await termes.count();
+    if (n > 0) comptes.add(n);
+  }
+  expect(comptes.size, `l'addition s'écrit d'un bloc : ${[...comptes].join(" | ")}`).toBeGreaterThan(1);
 });
