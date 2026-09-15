@@ -136,6 +136,17 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.35.0",
+    date: "2026-09-15",
+    heure: "17:06",
+    pousseur: "Pierre",
+    title: "Se taire ne rapporte plus rien",
+    entries: [
+      { kind: "changement", text: "**Une question laissée sans réponse ne vaut plus sa base de 5.** Elle vaut zéro, et la saignée prend par-dessus ce qu'elle trouve. La base récompense d'avoir joué la question : se taire ne la mérite pas — et surtout, elle posait un plancher. Une fois à cinq points, chaque silence reprenait ces cinq points et les rendait aussitôt, donc ne coûtait plus rien : une partie de dix questions dont sept muettes perdait vingt-cinq points à la première et zéro aux six suivantes. Le score descend maintenant jusqu'à zéro, et s'y arrête — il ne devient jamais négatif." },
+      { kind: "changement", text: "**Même règle à l'entraînement**, qui partage le barème du duel." },
+    ],
+  },
+  {
     version: "0.34.2",
     date: "2026-09-15",
     heure: "16:54",
