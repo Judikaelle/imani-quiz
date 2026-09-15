@@ -136,6 +136,16 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.35.1",
+    date: "2026-09-15",
+    heure: "19:18",
+    pousseur: "Tony",
+    title: "Cinq macarons de plus sortent de l'ombre",
+    entries: [
+      { kind: "ajout", text: "**Cinq autocollants situationnels rejoignent la série au projecteur** : yeux fermés (une certitude annoncée au maximum), les deux (tout le monde juste), personne (tout le monde faux), pari perdu, et en tête (un changement de tête). Ils existaient déjà dans le code depuis un moment, en attente d'être activés." },
+    ],
+  },
+  {
     version: "0.35.0",
     date: "2026-09-15",
     heure: "17:06",
