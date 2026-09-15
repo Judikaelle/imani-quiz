@@ -136,6 +136,17 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.33.2",
+    date: "2026-09-15",
+    heure: "11:21",
+    pousseur: "Pierre",
+    title: "Le duel se range par métier",
+    entries: [
+      { kind: "changement", text: "**Le moteur du duel tenait dans un fichier de mille lignes et trente exports** — la création, le salon, les réponses, le projecteur, l'arbitre et la lecture — qu'on ouvrait pour en changer un seul. Il est découpé par métier, et l'ancien nom reste comme façade : rien à retoucher ailleurs." },
+      { kind: "changement", text: "**La musique quitte la salle de duel.** Sept états, quatre effets et deux lecteurs vivaient au milieu d'un composant qui gère déjà le sondage, le chrono, les réponses et quatre écrans. Le mélange de Fisher-Yates, lui, était écrit trois fois." },
+    ],
+  },
+  {
     version: "0.33.1",
     date: "2026-09-15",
     heure: "11:06",

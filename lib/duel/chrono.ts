@@ -1,0 +1,70 @@
+/**
+ * Les horloges d'une partie de duel.
+ *
+ * Trois durées, un arrondi et un bornage. C'est peu, et tout le reste en
+ * dépend : le chrono d'une question, la grâce accordée à la notation, le
+ * départ du projecteur. Les rassembler évite qu'une quatrième naisse ailleurs
+ * avec ses propres règles.
+ */
+
+export const DUEL_TIMER_SECONDS = 15;
+
+/**
+ * How long past the clock a player may still be rating their own certainty
+ * before the duel gives up waiting and moves on without it.
+ *
+ * Rating is off the clock on purpose, so there is no deadline to speak of —
+ * this only stops a player who closed their laptop mid-question from freezing
+ * the duel for the other one, who has no way out but abandoning it.
+ */
+export const DUEL_STAKE_GRACE_SECONDS = 45;
+
+/**
+ * Trois, deux, un.
+ *
+ * Le départ est daté *en avance* : questionStartedAt est posé quelques
+ * secondes dans le futur, si bien que le temps écoulé de la première question
+ * est négatif pendant le décompte, et vaut exactement zéro quand il s'achève.
+ * Les deux écrans comptent donc ensemble, et le chrono ne perd rien.
+ */
+export const DUEL_COUNTDOWN_SECONDS = 3;
+
+
+/**
+ * Le moment présent, arrondi à la seconde supérieure.
+ *
+ * Drizzle stocke ces colonnes en secondes (`mode: "timestamp"`) : la fraction
+ * est perdue à l'écriture, et perdue vers le bas — un `new Date()` écrit tel
+ * quel se relit jusqu'à 999 ms dans le passé. Le départ d'une question s'en
+ * trouvait antidaté d'autant, et sa fenêtre se refermait d'autant plus tôt :
+ * les questions après la première duraient jusqu'à une seconde de moins que
+ * le chrono réglé, soit près de 7 % sur un chrono de 15 s.
+ *
+ * Écrire une seconde déjà entière rend la troncature sans effet : la valeur
+ * relue est exactement celle écrite. L'encodage de la colonne ne change pas,
+ * donc rien à migrer et rien à coordonner avec Hyphe, qui lit la même table.
+ */
+export function nextWholeSecond(atMs: number = Date.now()): Date {
+  return new Date(Math.ceil(atMs / 1000) * 1000);
+}
+
+
+/**
+ * Retient le temps annoncé par le navigateur, borné par ce que le serveur a vu.
+ *
+ * Le chronométrage était entièrement côté serveur : chaque joueur payait alors
+ * sa latence réseau sur son temps de réponse, et deux joueurs mal connectés à
+ * parts inégales ne jouaient pas la même partie. Le navigateur, lui, date le
+ * clic à l'instant du clic.
+ *
+ * On lui fait donc confiance, mais pas les yeux fermés : le temps retenu ne
+ * peut pas être postérieur à l'instant où le serveur a reçu l'appel — une
+ * requête ne voyage pas dans le temps — ni négatif. Ce qui reste possible,
+ * c'est qu'un appel fabriqué à la main annonce zéro : le compromis est assumé,
+ * et il ne porte que sur le chronomètre. La justesse de la réponse, elle, se
+ * juge en base et ne se déclare pas.
+ */
+export function tempsRetenu(annonceMs: number | undefined, serveurMs: number): number {
+  if (annonceMs === undefined || !Number.isFinite(annonceMs)) return Math.max(0, serveurMs);
+  return Math.max(0, Math.min(Math.round(annonceMs), serveurMs));
+}
