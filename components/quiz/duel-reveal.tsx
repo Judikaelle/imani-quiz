@@ -508,6 +508,7 @@ export function DuelReveal({
             depuisMs={elapsedMs}
             fenetreMs={TYPING_WINDOW_MS}
             debutMs={TYPING_START_MS}
+            imposee={dansLeBanc}
             className="line-clamp-3 text-center font-extrabold leading-snug"
           />
           </div>

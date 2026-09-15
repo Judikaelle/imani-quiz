@@ -66,7 +66,11 @@ test("une couleur réglée au banc peint le vrai projecteur", async ({ page }) =
 
 test("un placement réglé au banc déplace le bloc", async ({ page }) => {
   await ouvrirLeBanc(page);
-  await page.getByRole("button", { name: "Placement" }).click();
+  // Par la liste des blocs : le placement est un réglage DU bloc, et se règle
+  // là où sont les autres. L'onglet qui alignait trente curseurs — trois par
+  // bloc, sans dire à quoi ils appartenaient — a disparu avec elle.
+  await page.getByRole("button", { name: "Blocs" }).click();
+  await page.getByRole("button", { name: /l'énoncé/ }).click();
 
   const enonce = page.locator('[data-bloc="enonce"]').first();
   const transforme = () => enonce.evaluate((e) => getComputedStyle(e).transform);
@@ -74,7 +78,7 @@ test("un placement réglé au banc déplace le bloc", async ({ page }) => {
   // gratuit créerait un contexte d'empilement là où il n'y en avait pas.
   expect(await transforme()).toBe("none");
 
-  await groupe(page, "l'énoncé").getByLabel("décalage vertical").fill("40");
+  await page.locator("aside").getByLabel("décalage vertical").fill("40");
   await expect
     .poll(transforme, { timeout: 10_000, message: "le décalage n'a pas atteint le bloc" })
     .not.toBe("none");
@@ -319,6 +323,15 @@ test("l'énoncé se remet à s'écrire quand on remonte la frise", async ({ page
   await piste.fill("0");
   // Une lettre au plus : celle qui est en train de venir, encore transparente.
   await expect.poll(() => ecrit().then((t) => t.length), { timeout: 10_000 }).toBeLessThanOrEqual(1);
+
+  // ET ELLE Y RESTE. La machine à écrire comble l'attente entre deux nouvelles
+  // du serveur en extrapolant sur sa propre horloge — ce qu'il faut en partie,
+  // et ce qui, ici, écrivait l'énoncé tout seul : on se plaçait au début du
+  // reveal, on regardait ailleurs, et six secondes plus tard il était entier
+  // sans que la frise ait bougé. Assez d'attente pour que la frappe ait eu le
+  // temps de courir.
+  await page.waitForTimeout(2500);
+  expect((await ecrit()).length, "l'énoncé s'écrit tout seul, horloge arrêtée").toBeLessThanOrEqual(1);
 
   await piste.fill(String(total));
   await expect.poll(() => ecrit().then((t) => t.length), { timeout: 10_000 }).toBeGreaterThan(20);

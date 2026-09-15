@@ -3,10 +3,11 @@
 import { type PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Apercu } from "@/components/debug/banc/apercu";
 import { PanneauAnimations } from "@/components/debug/banc/panneau-animations";
+import { PanneauChangements } from "@/components/debug/banc/panneau-changements";
 import { PanneauApparence } from "@/components/debug/banc/panneau-apparence";
 import { PanneauDuBloc } from "@/components/debug/banc/panneau-du-bloc";
+import { PanneauBlocs } from "@/components/debug/banc/panneau-blocs";
 import { PanneauMacarons } from "@/components/debug/banc/panneau-macarons";
-import { PanneauPlacement } from "@/components/debug/banc/panneau-placement";
 import { PanneauProfils } from "@/components/debug/banc/panneau-profils";
 import { Modale } from "@/components/debug/banc/modale";
 import { PanneauTemps } from "@/components/debug/banc/panneau-temps";
@@ -24,6 +25,7 @@ import {
 } from "@/lib/reveal/brouillon";
 import { avancerDansLaBoucle, bornerBoucle, type Boucle } from "@/lib/reveal/boucle";
 import { contextesDuProjecteur } from "@/lib/reveal/contexte";
+import { differences } from "@/lib/reveal/difference";
 import { macaronsRendus, type MacaronRendu } from "@/lib/reveal/macarons";
 import { fabriquerPartie } from "@/lib/reveal/partie-fabriquee";
 import { REGLAGE_ACTIF, type ReglageReveal } from "@/lib/reveal/reglage";
@@ -40,12 +42,12 @@ const CHRONO_MS = 15_000;
  * n'ouvre pas pour régler une teinte.
  */
 const ONGLETS = [
+  ["blocs", "Blocs"],
   ["temps", "Temps"],
   ["apparence", "Apparence"],
-  ["placement", "Placement"],
   ["animations", "Animations"],
-  ["stickers", "Stickers"],
   ["macarons", "Macarons"],
+  ["changements", "Changements"],
   ["profils", "Profils"],
 ] as const;
 type Onglet = (typeof ONGLETS)[number][0];
@@ -84,6 +86,14 @@ export function Banc() {
   // rien et on finit par ne plus le regarder.
   const [repere, setRepere] = useState(() => JSON.stringify(REGLAGE_ACTIF));
   const sale = JSON.stringify(reglage) !== repere;
+  /**
+   * Le profil de référence, relu depuis le repère.
+   *
+   * Le repère était gardé en chaîne — c'est ce qui rend la comparaison
+   * « modifié ou non » immédiate — mais l'onglet des changements a besoin de
+   * l'objet pour dire ce qui a bougé, et pour y remettre une valeur.
+   */
+  const reference = useMemo(() => JSON.parse(repere) as ReglageReveal, [repere]);
 
   const [cas, setCas] = useState<NomDeCas>("pari-perdu");
   /**
@@ -307,6 +317,9 @@ export function Banc() {
   };
 
   const bouton = "candy-btn bg-card px-3 py-1.5 text-[0.7rem]";
+  // Compté ici plutôt que dans le témoin : la liste et le compte doivent
+  // toujours dire la même chose.
+  const combien = differences(reference, reglage).length;
 
   // `min-h-0` sur la grille ET sur ses deux colonnes : sans lui, une colonne
   // en `flex` refuse de rétrécir sous la taille de son contenu, et c'est la
@@ -467,11 +480,19 @@ export function Banc() {
               </button>
             ))}
           </div>
-          <span
-            title={sale ? "modifié — non enregistré" : "au profil enregistré"}
-            className="size-2.5 rounded-full"
-            style={{ background: sale ? "var(--candy-magic)" : "var(--muted-foreground)" }}
-          />
+          {/* Le témoin dit COMBIEN, et mène à la liste. Un point qui s'allume
+              disait qu'on avait touché à quelque chose, sans dire à quoi — la
+              question qu'on se pose au bout d'une heure. */}
+          <button
+            type="button"
+            onClick={() => setOnglet("changements")}
+            title={sale ? "voir ce qui a changé" : "rien n'a changé depuis le profil chargé"}
+            className="flex shrink-0 items-center gap-1.5 rounded-lg px-1.5 py-1 text-[0.65rem] font-black"
+            style={{ color: sale ? "var(--candy-magic)" : "var(--muted-foreground)" }}
+          >
+            <span className="size-2.5 rounded-full" style={{ background: "currentColor" }} />
+            {sale ? combien : "au profil"}
+          </button>
         </div>
 
         {blocChoisi && (
@@ -483,29 +504,10 @@ export function Banc() {
             onFermer={() => setBlocChoisi(null)}
           />
         )}
+        {!blocChoisi && onglet === "blocs" && <PanneauBlocs reglage={reglage} onChoisir={setBlocChoisi} />}
         {!blocChoisi && onglet === "temps" && <PanneauTemps reglage={reglage} onChange={poser} onVise={setVise} employes={employes} vise={vise} />}
         {!blocChoisi && onglet === "apparence" && <PanneauApparence reglage={reglage} onChange={poser} />}
-        {!blocChoisi && onglet === "placement" && <PanneauPlacement reglage={reglage} onChange={poser} />}
         {!blocChoisi && onglet === "animations" && <PanneauAnimations reglage={reglage} onChange={poser} />}
-        {/*
-          Les stickers ont leur onglet, comme les macarons.
-          On les réglait en cliquant l'un d'eux sur la scène — encore
-          fallait-il qu'il y en ait un à l'écran, or « Dernière question ! » ne
-          paraît que sur la dernière question et pendant deux secondes. Un
-          réglage qu'on ne peut atteindre qu'en attrapant ce qui passe n'est
-          pas un réglage. L'onglet montre le même panneau que le clic : c'est
-          un chemin de plus vers la même chose, pas une seconde façon de la
-          régler.
-        */}
-        {!blocChoisi && onglet === "stickers" && (
-          <PanneauDuBloc
-            bloc="stickers"
-            reglage={reglage}
-            onChange={poser}
-            clesDuScenario={q.script.steps.map((e) => e.cle)}
-            onFermer={() => setOnglet("temps")}
-          />
-        )}
         {!blocChoisi && onglet === "macarons" && (
           <PanneauMacarons
             reglage={reglage}
@@ -515,6 +517,14 @@ export function Banc() {
             forcer={forcer}
             onForcer={setForcer}
             onVise={setVise}
+          />
+        )}
+        {!blocChoisi && onglet === "changements" && (
+          <PanneauChangements
+            reference={reference}
+            reglage={reglage}
+            onChange={poser}
+            onToutRemettre={() => poser(reference)}
           />
         )}
         {!blocChoisi && onglet === "profils" && (
