@@ -24,7 +24,7 @@ function groupe(page: Page, titre: string) {
  */
 async function ouvrirLeBanc(page: Page) {
   await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/debug?onglet=banc");
+  await page.goto("/debug?onglet=regler");
   // « La bonne réponse » n'existe que dans le composant du jeu : la voir prouve
   // que c'est bien le projecteur qui est à l'écran, et non un croquis.
   await expect(page.getByText("La bonne réponse")).toBeVisible({ timeout: 20_000 });

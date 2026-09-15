@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { formatSeconds } from "@/components/quiz/reveal/format";
 import { type Allure, allureDe, avancementSelon } from "@/lib/duel/allure";
-import { REGLAGE_ACTIF, type ReglageApparence } from "@/lib/reveal/reglage";
+import { REGLAGE_ACTIF, type ReglageApparence, type ReglageRythmes } from "@/lib/reveal/reglage";
 import { avatarEmoji } from "@/lib/duel/avatars";
 
 /**
@@ -25,10 +25,11 @@ import { avatarEmoji } from "@/lib/duel/avatars";
  * cas où le chrono décide de quelque chose : le point de vitesse.
  */
 
-/** Combien de temps dure la course, pour le plus lent des deux. */
-const COURSE_MS = 4200;
-/** Le plus rapide met moins longtemps — mais jamais si peu qu'on rate son départ. */
-const COURSE_MIN_MS = 1100;
+/*
+ * La durée de la course et son plancher vivaient ici, en dur. Ils sont dans le
+ * profil — le Banc les règle — et ce qui reste est le repli, pour les appels
+ * qui ne passent pas de réglage : le panneau des animations, les parcours.
+ */
 
 /** Le mouvement se coupe si l'on n'en veut pas : la course se pose alors à l'arrivée. */
 function mouvementReduit(): boolean {
@@ -135,6 +136,7 @@ export function TimeDuel({
   graine = "",
   facteur = 1,
   apparence = REGLAGE_ACTIF.apparence,
+  rythmes = REGLAGE_ACTIF.rythmes,
 }: {
   myMs: number;
   theirMs: number;
@@ -147,6 +149,8 @@ export function TimeDuel({
   vainqueur?: string | null;
   /** De quoi tirer les allures — l'identifiant de la question suffit. */
   graine?: string;
+  /** La durée de la course et son plancher, réglés au profil. */
+  rythmes?: ReglageRythmes;
   /** Le rythme du projecteur : la course dure ce que dure son temps. */
   facteur?: number;
   /**
@@ -190,7 +194,7 @@ export function TimeDuel({
             // Le plus lent occupe toute la course ; l'autre s'arrête d'autant
             // plus tôt qu'il a répondu vite. C'est là qu'est le suspense : on
             // regarde qui va s'immobiliser en premier.
-            dureeMs={Math.max(COURSE_MIN_MS * facteur, Math.round((COURSE_MS * facteur * c.ms) / lent))}
+            dureeMs={Math.max(rythmes.courseMinMs * facteur, Math.round((rythmes.courseMs * facteur * c.ms) / lent))}
             allure={allureDe(c.graine)}
             gagne={vainqueur === c.who}
           />
@@ -199,7 +203,7 @@ export function TimeDuel({
 
       <p
         className="duel-pop mt-1.5 text-center text-base font-black"
-        style={{ animationDelay: `${(COURSE_MS + 200) * facteur}ms` }}
+        style={{ animationDelay: `${(rythmes.courseMs + 200) * facteur}ms` }}
       >
         {gap === 0 ? (
           <span className="text-muted-foreground">Le même temps au dixième — personne ne prend le point.</span>

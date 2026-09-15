@@ -25,12 +25,23 @@ export function PartieReglable({
   quoi,
   libelleBouton,
   ouvrir,
+  libelleSecond,
+  ouvrirSecond,
 }: {
   titre: string;
   quoi: string;
   libelleBouton: string;
   /** L'action serveur qui fabrique la partie et redirige vers l'écran voulu. */
   ouvrir: (reglages: ReglageQuestion[]) => Promise<void>;
+  /**
+   * La seconde porte, s'il y en a une.
+   *
+   * Le projecteur et le récapitulatif se regardent sur la MÊME partie, et
+   * avaient chacun leur onglet : on remplissait donc deux fois le même
+   * tableau pour comparer deux écrans du même déroulé.
+   */
+  libelleSecond?: string;
+  ouvrirSecond?: (reglages: ReglageQuestion[]) => Promise<void>;
 }) {
   const [partie, setPartie] = useState<ReglageQuestion[]>(() => ajuster([], 3, CHRONO_MS));
   const [enCours, demarrer] = useTransition();
@@ -54,6 +65,16 @@ export function PartieReglable({
           >
             {enCours ? "On fabrique…" : libelleBouton}
           </button>
+          {libelleSecond && ouvrirSecond && (
+            <button
+              type="button"
+              disabled={enCours}
+              onClick={() => demarrer(async () => void (await ouvrirSecond(partie)))}
+              className="candy-btn bg-card px-5 py-2.5 text-sm disabled:opacity-50"
+            >
+              {libelleSecond}
+            </button>
+          )}
           <span className="text-xs text-muted-foreground">
             Les questions sont tirées du corpus, hors des derniers duels joués — comme une vraie partie.
           </span>

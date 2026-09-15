@@ -16,6 +16,7 @@ import { getSessionUsername } from "@/lib/auth/session";
 import { VERSION } from "@/lib/changelog";
 import { compterErreurs, listerErreurs } from "@/lib/erreurs/journal";
 import { peutDebugger } from "@/lib/debug/acces";
+import { ONGLETS, OUTILS, lienDOnglet, ongletDemande, outilDemande } from "@/lib/debug/onglets";
 import { chercherQuestions, STATUTS, type Statut } from "@/lib/debug/questions";
 import { getCorpusStats, getJeuStats } from "@/lib/debug/stats";
 import { playerName } from "@/lib/duel/display";
@@ -36,28 +37,6 @@ import { listQuizThemes } from "@/lib/quiz/queries";
  * rechargement — ce qu'on attend d'un outil de mise au point, où l'on revient
  * dix fois sur le même écran.
  */
-/**
- * Le Banc d'abord : c'est l'onglet qu'on vient ouvrir, et les autres sont des
- * consultations. Il était au milieu de la rangée, entre le récapitulatif et
- * les animations, et il fallait le chercher à chaque fois.
- *
- * L'onglet par défaut, lui, est nommé explicitement plus bas et non déduit de
- * cette position : une réorganisation de la rangée ne doit pas changer l'écran
- * sur lequel on arrive.
- */
-const ONGLETS = [
-  { id: "banc", label: "Banc d'essai" },
-  { id: "corpus", label: "Corpus" },
-  { id: "questions", label: "Questions" },
-  { id: "projecteur", label: "Projecteur" },
-  { id: "recap", label: "Récapitulatif" },
-  { id: "animations", label: "Animations" },
-  { id: "playoffs", label: "Playoffs" },
-  { id: "bareme", label: "Barème" },
-  { id: "systeme", label: "Système" },
-] as const;
-
-type Onglet = (typeof ONGLETS)[number]["id"];
 
 function Chiffre({ valeur, quoi, ton }: { valeur: number | string; quoi: string; ton?: string }) {
   return (
@@ -73,29 +52,40 @@ function Chiffre({ valeur, quoi, ton }: { valeur: number | string; quoi: string;
 export default async function DebugPage({
   searchParams,
 }: {
-  searchParams: Promise<{ onglet?: string; statut?: string; theme?: string; q?: string; page?: string }>;
+  searchParams: Promise<{ onglet?: string; outil?: string; statut?: string; theme?: string; q?: string; page?: string }>;
 }) {
   const username = await getSessionUsername();
   if (!peutDebugger(username)) notFound();
 
   const params = await searchParams;
-  const onglet = (ONGLETS.find((o) => o.id === params.onglet)?.id ?? "banc") as Onglet;
+  const onglet = ongletDemande(params.onglet);
+  const outil = outilDemande(params.outil, params.onglet);
   const statut = (STATUTS.includes(params.statut as Statut) ? params.statut : "toutes") as Statut;
   const theme = params.theme || null;
   const texte = params.q?.trim() || null;
   const page = Math.max(1, Number(params.page) || 1);
 
-  // Chaque onglet ne paie que ses propres requêtes : la fouille du corpus est
-  // la plus lourde, et rien ne justifie de la lancer pour regarder une animation.
-  // Le Banc est la porte d'entrée : c'est là qu'on passe ses soirées. Le
-  // corpus reste à un clic, et ne paie ses trois requêtes que si on l'ouvre.
-  const [corpus, jeu, themes] = await Promise.all([getCorpusStats(), getJeuStats(), listQuizThemes()]);
-  const trouvees = onglet === "questions" ? await chercherQuestions(statut, theme, texte, page) : null;
-  const duels = onglet === "systeme" ? (await listDuelHistory(username!)).slice(0, 8) : [];
-  const erreurs = onglet === "systeme" ? await listerErreurs(40) : [];
-  const compteErreurs = onglet === "systeme" ? await compterErreurs() : { total: 0, derniere: null };
-
-  const lienOnglet = (id: Onglet) => `/debug${id === "banc" ? "" : `?onglet=${id}`}`;
+  /*
+   * Chaque onglet ne paie que SES requêtes.
+   *
+   * Le commentaire le disait déjà ; le code, non. Les trois agrégats du
+   * corpus — six comptages sur la base de contenu, deux sur celle du jeu —
+   * partaient sur tous les onglets, Banc compris, c'est-à-dire sur celui où
+   * l'on passe ses soirées et où ils ne servent à rien.
+   */
+  const corpusOuvert = onglet === "corpus";
+  const systeme = onglet === "systeme";
+  const [corpus, jeu, themes, trouvees] = await Promise.all([
+    corpusOuvert ? getCorpusStats() : null,
+    corpusOuvert ? getJeuStats() : null,
+    corpusOuvert ? listQuizThemes() : [],
+    corpusOuvert ? chercherQuestions(statut, theme, texte, page) : null,
+  ]);
+  const [duels, erreurs, compteErreurs] = await Promise.all([
+    systeme ? listDuelHistory(username!).then((h) => h.slice(0, 8)) : [],
+    systeme ? listerErreurs(40) : [],
+    systeme ? compterErreurs() : { total: 0, derniere: null },
+  ]);
 
   return (
     <>
@@ -113,7 +103,7 @@ export default async function DebugPage({
             le défilement ordinaire de la page. */}
         <div
           className={`relative z-10 mx-auto w-full py-8 ${
-            onglet === "banc" ? "flex h-dvh max-w-none flex-col overflow-hidden px-6 pb-4" : "max-w-6xl px-10 py-10"
+            onglet === "regler" ? "flex h-dvh max-w-none flex-col overflow-hidden px-6 pb-4" : "max-w-6xl px-10 py-10"
           }`}
         >
           <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-2">
@@ -129,7 +119,7 @@ export default async function DebugPage({
             {ONGLETS.map((o) => (
               <Link
                 key={o.id}
-                href={lienOnglet(o.id)}
+                href={lienDOnglet(o.id)}
                 aria-current={onglet === o.id ? "page" : undefined}
                 className="candy-btn px-5 py-2 text-sm"
                 style={
@@ -143,7 +133,7 @@ export default async function DebugPage({
             ))}
           </nav>
 
-          {onglet === "corpus" && (
+          {onglet === "corpus" && corpus && jeu && (
             <div className="flex flex-col gap-8">
               <section>
                 <h2 className="mb-3 text-xl font-black">Corpus</h2>
@@ -174,6 +164,10 @@ export default async function DebugPage({
                 </div>
               </section>
 
+              {/* La fouille sous les chiffres, et non dans son propre onglet :
+                  on lit « douze vérifiées sans astuce », on veut les douze. Le
+                  lien des thèmes, lui, ne mène plus ailleurs — il filtre la
+                  table qui est juste en dessous. */}
               <section>
                 <h2 className="mb-3 text-xl font-black">Thèmes</h2>
                 {themes.length === 0 ? (
@@ -183,7 +177,7 @@ export default async function DebugPage({
                     {themes.map((t) => (
                       <li key={t.slug}>
                         <Link
-                          href={`/debug?onglet=questions&theme=${encodeURIComponent(t.slug)}`}
+                          href={`/debug?onglet=corpus&theme=${encodeURIComponent(t.slug)}`}
                           className="candy-panel flex items-baseline gap-2 px-3 py-1.5 text-xs hover:opacity-80"
                         >
                           <span className="font-bold">{t.name}</span>
@@ -194,49 +188,68 @@ export default async function DebugPage({
                   </ul>
                 )}
               </section>
+              {trouvees && (
+                <section>
+                  <h2 className="mb-3 text-xl font-black">Les questions</h2>
+                  <QuestionsTable
+                    questions={trouvees.questions}
+                    total={trouvees.total}
+                    statut={statut}
+                    theme={theme}
+                    texte={texte}
+                    page={page}
+                    themes={themes}
+                  />
+                </section>
+              )}
             </div>
           )}
 
-          {onglet === "questions" && trouvees && (
-            <QuestionsTable
-              questions={trouvees.questions}
-              total={trouvees.total}
-              statut={statut}
-              theme={theme}
-              texte={texte}
-              page={page}
-              themes={themes}
-            />
+          {onglet === "eprouver" && (
+            <div className="flex flex-col gap-6">
+              {/* Un outil à la fois, choisi dans l'adresse.
+                  Les quatre montés ensemble faisaient une page entière à
+                  hydrater — le panneau des pièces monte à lui seul le
+                  décompte, la course, le tableau et la frappe — et deux
+                  parcours sont tombés en dépassement de temps le jour où la
+                  section les a réunis. */}
+              <nav aria-label="Outils d'épreuve" className="flex flex-wrap gap-2">
+                {OUTILS.map((o) => (
+                  <Link
+                    key={o.id}
+                    href={`/debug?onglet=eprouver&outil=${o.id}`}
+                    aria-current={outil === o.id ? "page" : undefined}
+                    className="rounded-lg border-2 px-3 py-1.5 text-xs font-black"
+                    style={
+                      outil === o.id
+                        ? { background: "var(--accent)", borderColor: "var(--candy-magic)", color: "var(--foreground)" }
+                        : { background: "var(--card)", borderColor: "var(--border)", color: "var(--muted-foreground)" }
+                    }
+                  >
+                    {o.label}
+                  </Link>
+                ))}
+              </nav>
+
+              {outil === "partie" && (
+                <PartieReglable
+                  titre="Une partie fabriquée"
+                  quoi="Sur de vraies questions, déjà jouée : pose le déroulé, puis ouvre son reveal — ou son écran de fin, sans le traverser."
+                  libelleBouton="Ouvrir le reveal"
+                  ouvrir={ouvrirRevealDeDebug}
+                  libelleSecond="Ouvrir le récapitulatif"
+                  ouvrirSecond={ouvrirRecapDeDebug}
+                />
+              )}
+              {outil === "pieces" && <AnimationsPanel />}
+              {outil === "playoffs" && <MatchSimulator />}
+              {outil === "bareme" && <ScoreSimulator />}
+            </div>
           )}
 
-          {onglet === "projecteur" && (
-            <PartieReglable
-              titre="Ouvrir un vrai projecteur"
-              quoi="Fabrique une partie déjà jouée sur de vraies questions, et ouvre son reveal. Pour regarder une pièce isolée, voir l'onglet Animations."
-              libelleBouton="Ouvrir le reveal"
-              ouvrir={ouvrirRevealDeDebug}
-            />
-          )}
-
-          {onglet === "recap" && (
-            <PartieReglable
-              titre="Ouvrir un récapitulatif"
-              quoi="La même partie fabriquée, mais ouverte directement sur l'écran de fin — sans traverser le projecteur."
-              libelleBouton="Ouvrir le récapitulatif"
-              ouvrir={ouvrirRecapDeDebug}
-            />
-          )}
-
-          {/* Le Banc règle le profil du projecteur — durées, stickers, macarons —
-              en le regardant tourner. L'onglet Animations reste pour l'autre
-              besoin : regarder une pièce du reveal, isolée. */}
-          {onglet === "banc" && <Banc />}
-
-          {onglet === "animations" && <AnimationsPanel />}
-
-          {onglet === "playoffs" && <MatchSimulator />}
-
-          {onglet === "bareme" && <ScoreSimulator />}
+          {/* Le Banc : le profil du reveal, réglé en le regardant tourner.
+              C'est la porte qu'on vient ouvrir. */}
+          {onglet === "regler" && <Banc />}
 
           {onglet === "systeme" && (
             <div className="flex flex-col gap-8">

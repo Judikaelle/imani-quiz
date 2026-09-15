@@ -1,5 +1,5 @@
 import type { CleDeTemps } from "@/lib/duel/reveal-script";
-import type { NomDAnimation, ReglageApparence, ReglageStickers } from "@/lib/reveal/reglage";
+import type { NomDAnimation, ReglageApparence, ReglageRythmes, ReglageStickers } from "@/lib/reveal/reglage";
 
 /**
  * Le nom de chaque réglage, écrit une fois.
@@ -55,6 +55,21 @@ export const MOT_DU_STICKER: Record<keyof ReglageStickers, Mot> = {
   fenetreMs: { nom: "un sticker à l'écran", quoi: "Combien de temps une annonce reste avant de se retirer." },
   frappeDebutMs: { nom: "avant la frappe", quoi: "Le silence avant que l'énoncé ne commence à s'écrire." },
   frappeFenetreMs: { nom: "durée de la frappe", quoi: "Sur combien de temps l'énoncé s'écrit en entier." },
+};
+
+/** Les rythmes internes : ce qui court à l'intérieur d'un bloc déjà posé. */
+export const MOT_DU_RYTHME: Record<keyof ReglageRythmes, Mot> = {
+  decompteDecalageMs: { nom: "le décalage entre les deux", quoi: "Le temps que la seconde addition laisse à la première, pour qu'on suive les deux." },
+  decomptePasMs: { nom: "le pas de l'addition", quoi: "D'un terme au suivant. Court, ça claque ; long, ça se lit." },
+  courseMs: { nom: "la durée de la course", quoi: "Du départ à l'arrivée du plus lent des deux coureurs." },
+  courseMinMs: { nom: "le plancher de la course", quoi: "En dessous, on ne voit plus courir : on voit arriver." },
+};
+
+export const BORNES_DU_RYTHME: Record<keyof ReglageRythmes, Bornes> = {
+  decompteDecalageMs: { min: 0, max: 3000, pas: 50, unite: "ms" },
+  decomptePasMs: { min: 0, max: 1000, pas: 10, unite: "ms" },
+  courseMs: { min: 500, max: 12_000, pas: 100, unite: "ms" },
+  courseMinMs: { min: 0, max: 5000, pas: 50, unite: "ms" },
 };
 
 /** Les tailles et les teintes, avec ce qu'elles touchent. */

@@ -4,9 +4,11 @@ import { join } from "node:path";
 import { describe, it } from "node:test";
 import {
   BORNES_DE_LAPPARENCE,
+  BORNES_DU_RYTHME,
   MOT_DE_LANIMATION,
   MOT_DE_LAPPARENCE,
   MOT_DU_PLACEMENT,
+  MOT_DU_RYTHME,
   MOT_DU_STICKER,
   MOT_DU_TEMPS,
   type Mot,
@@ -23,6 +25,7 @@ import { NOMS_DANIMATION, REGLAGE_DEFAUT } from "@/lib/reveal/reglage";
 const familles: [string, Record<string, Mot>][] = [
   ["les temps", MOT_DU_TEMPS],
   ["les stickers", MOT_DU_STICKER],
+  ["les rythmes", MOT_DU_RYTHME],
   ["l'apparence", MOT_DE_LAPPARENCE],
   ["les animations", MOT_DE_LANIMATION],
   ["le placement", MOT_DU_PLACEMENT],
@@ -31,6 +34,18 @@ const familles: [string, Record<string, Mot>][] = [
 describe("le lexique du Banc", () => {
   it("couvre tous les réglages d'apparence", () => {
     assert.deepEqual(Object.keys(MOT_DE_LAPPARENCE).sort(), Object.keys(REGLAGE_DEFAUT.apparence).sort());
+  });
+
+  it("couvre tous les rythmes internes", () => {
+    assert.deepEqual(Object.keys(MOT_DU_RYTHME).sort(), Object.keys(REGLAGE_DEFAUT.rythmes).sort());
+    assert.deepEqual(Object.keys(BORNES_DU_RYTHME).sort(), Object.keys(REGLAGE_DEFAUT.rythmes).sort());
+  });
+
+  it("garde le défaut d'un rythme dans les bornes qu'il propose", () => {
+    for (const [cle, bornes] of Object.entries(BORNES_DU_RYTHME)) {
+      const v = REGLAGE_DEFAUT.rythmes[cle as keyof typeof REGLAGE_DEFAUT.rythmes];
+      assert.ok(v >= bornes.min && v <= bornes.max, `${cle} : le défaut ${v} sort de [${bornes.min}, ${bornes.max}]`);
+    }
   });
 
   it("couvre tous les temps de stickers", () => {
