@@ -41,12 +41,16 @@ const CHRONO_MS = 15_000;
  * « Temps » dans lequel se règle la teinte d'un joueur est un onglet qu'on
  * n'ouvre pas pour régler une teinte.
  */
+// Les macarons n'ont plus d'onglet : ils sont un bloc de la scène comme les
+// neuf autres, et leur catalogue se règle dans le panneau de ce bloc. Il y
+// avait deux portes, et chacune masquait l'autre — cliquer un macaron ouvrait
+// son emoji et son déclencheur sans sa taille, le choisir dans la liste
+// ouvrait sa taille sans son emoji.
 const ONGLETS = [
   ["blocs", "Blocs"],
   ["temps", "Temps"],
   ["apparence", "Apparence"],
   ["animations", "Animations"],
-  ["macarons", "Macarons"],
   ["changements", "Changements"],
   ["profils", "Profils"],
 ] as const;
@@ -277,11 +281,10 @@ export function Banc() {
     const rang = reglage.macarons.findIndex((x) => x.id === m.id);
     if (rang === -1) return;
     setSelMac(rang);
-    setOnglet("macarons");
-    // Le panneau d'un bloc couvre les onglets tant qu'il est ouvert : sans
-    // cette ligne, choisir l'onglet des macarons ne montrait rien, et le
-    // macaron qu'on venait de saisir restait sans réglages sous les yeux.
-    setBlocChoisi(null);
+    // Le même geste que pour les neuf autres blocs : on désigne, le panneau du
+    // bloc s'ouvre. Il menait ailleurs — vers le seul catalogue — et l'on
+    // réglait l'emoji d'un macaron sans pouvoir toucher à sa taille.
+    setBlocChoisi("macarons");
     e.preventDefault();
     const cible = e.currentTarget as HTMLElement;
     cible.setPointerCapture(e.pointerId);
@@ -496,29 +499,34 @@ export function Banc() {
         </div>
 
         {blocChoisi && (
-          <PanneauDuBloc
-            bloc={blocChoisi}
-            reglage={reglage}
-            onChange={poser}
-            clesDuScenario={q.script.steps.map((e) => e.cle)}
-            onFermer={() => setBlocChoisi(null)}
-          />
+          <>
+            <PanneauDuBloc
+              bloc={blocChoisi}
+              reglage={reglage}
+              onChange={poser}
+              clesDuScenario={q.script.steps.map((e) => e.cle)}
+              onFermer={() => setBlocChoisi(null)}
+            />
+            {/* Le catalogue sous les réglages communs : ce que les macarons
+                ont tous en commun d'abord — leur taille, leur balancement, où
+                la bande se pose — puis celui qu'on désigne. */}
+            {blocChoisi === "macarons" && (
+              <PanneauMacarons
+                reglage={reglage}
+                onChange={poser}
+                selection={selMac}
+                onSelection={setSelMac}
+                forcer={forcer}
+                onForcer={setForcer}
+                onVise={setVise}
+              />
+            )}
+          </>
         )}
         {!blocChoisi && onglet === "blocs" && <PanneauBlocs reglage={reglage} onChoisir={setBlocChoisi} />}
         {!blocChoisi && onglet === "temps" && <PanneauTemps reglage={reglage} onChange={poser} onVise={setVise} employes={employes} vise={vise} />}
         {!blocChoisi && onglet === "apparence" && <PanneauApparence reglage={reglage} onChange={poser} />}
         {!blocChoisi && onglet === "animations" && <PanneauAnimations reglage={reglage} onChange={poser} />}
-        {!blocChoisi && onglet === "macarons" && (
-          <PanneauMacarons
-            reglage={reglage}
-            onChange={poser}
-            selection={selMac}
-            onSelection={setSelMac}
-            forcer={forcer}
-            onForcer={setForcer}
-            onVise={setVise}
-          />
-        )}
         {!blocChoisi && onglet === "changements" && (
           <PanneauChangements
             reference={reference}

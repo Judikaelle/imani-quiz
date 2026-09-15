@@ -136,6 +136,16 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.33.5",
+    date: "2026-09-15",
+    heure: "13:29",
+    pousseur: "Pierre",
+    title: "Les macarons n'ont plus qu'une porte",
+    entries: [
+      { kind: "changement", text: "**Au Banc, un macaron se règle d'un seul endroit.** Il en avait deux qui se masquaient l'un l'autre : le cliquer sur la scène ouvrait son emoji, son côté et son déclencheur — sans sa taille ni son balancement ; le choisir dans la liste des blocs ouvrait sa taille — sans son emoji. Le panneau du bloc porte maintenant les deux, ce que les macarons ont en commun puis celui qu'on désigne, et l'onglet « Macarons » disparaît : c'est un bloc de la scène comme les neuf autres." },
+    ],
+  },
+  {
     version: "0.33.4",
     date: "2026-09-15",
     heure: "12:41",

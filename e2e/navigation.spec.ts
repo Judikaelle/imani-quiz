@@ -74,7 +74,7 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: "Debug" })).toBeVisible();
   // L'onglet d'accueil, c'est le banc d'essai : c'est là qu'on passe ses
   // soirées, et le corpus ne paie ses requêtes que si on l'ouvre.
-  await expect(page.getByRole("button", { name: "Macarons" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Blocs" })).toBeVisible();
 
   const sections = page.getByRole("navigation", { name: "Sections du debug" });
 

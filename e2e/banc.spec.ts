@@ -439,3 +439,35 @@ test("la course et le décompte se laissent parcourir à la frise", async ({ pag
   }
   expect(comptes.size, `l'addition s'écrit d'un bloc : ${[...comptes].join(" | ")}`).toBeGreaterThan(1);
 });
+
+/**
+ * Les macarons n'ont qu'un panneau, comme les neuf autres blocs.
+ *
+ * Ils en avaient deux, et chacun masquait l'autre : cliquer un macaron sur la
+ * scène ouvrait son catalogue — emoji, côté, déclencheur — et refermait le
+ * panneau du bloc ; le choisir dans la liste des blocs ouvrait sa taille et
+ * son animation, et masquait le catalogue. Le même objet, deux jeux de
+ * réglages, jamais ensemble : on réglait la moitié qu'on avait sous la main.
+ */
+test("les macarons n'ont qu'un panneau, qu'on les clique ou qu'on les liste", async ({ page }) => {
+  await ouvrirLeBanc(page);
+  // Deux questions gagnées avant celle-ci : la série tient, donc son macaron
+  // est collé sur la scène et se laisse cliquer.
+  await page.getByLabel("cas joué").selectOption({ label: "Le duel serré" });
+
+  const panneau = page.locator("aside");
+  const macaron = page.locator('[data-bloc="macarons"]').first();
+  await expect(macaron).toBeVisible({ timeout: 15_000 });
+
+  // Par la scène.
+  await macaron.click();
+  await expect(panneau.getByRole("heading", { name: "les macarons" })).toBeVisible({ timeout: 10_000 });
+  await expect(panneau.getByRole("button", { name: "+ Nouveau" })).toBeVisible();
+
+  // Par la liste des blocs — et l'on doit arriver au même endroit.
+  await panneau.getByRole("button", { name: "tous les réglages" }).click();
+  await panneau.getByRole("button", { name: "Blocs" }).click();
+  await panneau.getByRole("button", { name: "les macarons" }).click();
+  await expect(panneau.getByRole("heading", { name: "les macarons" })).toBeVisible({ timeout: 10_000 });
+  await expect(panneau.getByRole("button", { name: "+ Nouveau" })).toBeVisible();
+});
