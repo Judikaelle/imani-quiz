@@ -27,6 +27,9 @@ describe("les réglages d'un bloc", () => {
       for (const cle of champs.stickers) {
         assert.ok(cle in REGLAGE_DEFAUT.stickers, `${bloc} : stickers.${cle} n'existe pas`);
       }
+      for (const cle of champs.rythmes) {
+        assert.ok(cle in REGLAGE_DEFAUT.rythmes, `${bloc} : rythmes.${cle} n'existe pas`);
+      }
       for (const nom of champs.animations) {
         assert.ok(NOMS_DANIMATION.includes(nom), `${bloc} : l'animation « ${nom} » n'existe pas`);
       }
@@ -91,6 +94,16 @@ describe("les animations d'un bloc", () => {
         assert.doesNotThrow(() => readFileSync(join(RACINE, f), "utf8"), `${bloc} : ${f} est introuvable`);
       }
     }
+  });
+});
+
+describe("les rythmes internes", () => {
+  it("sont tous rattachés à un bloc, et à un seul", () => {
+    // Un rythme sans bloc est un réglage qu'aucun clic n'atteint ; un rythme
+    // sur deux blocs se règle deux fois et diverge dans la tête de qui règle.
+    const vus = Object.values(CHAMPS_DU_BLOC).flatMap((c) => [...c.rythmes]);
+    assert.deepEqual([...vus].sort(), Object.keys(REGLAGE_DEFAUT.rythmes).sort());
+    assert.equal(new Set(vus).size, vus.length, "un rythme est rattaché à deux blocs");
   });
 });
 

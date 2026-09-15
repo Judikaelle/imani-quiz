@@ -280,6 +280,29 @@ export interface MacaronDef {
 // Le profil
 // ---------------------------------------------------------------------------
 
+/**
+ * Les rythmes internes d'un bloc : ce qui court À L'INTÉRIEUR une fois qu'il
+ * est à l'écran.
+ *
+ * À distinguer des temps du scénario, qui disent COMBIEN DE TEMPS un bloc
+ * reste. Le décompte dure ce que le scénario lui accorde ; la vitesse à
+ * laquelle ses termes s'ajoutent est autre chose, et c'est celle-ci.
+ *
+ * Ces quatre nombres vivaient en dur dans trois composants. Le Banc existe
+ * pour régler le rythme du reveal, et ceux-là demandaient encore d'éditer le
+ * code et de relancer — le trou le plus visible dans ce qu'il promet.
+ */
+export interface ReglageRythmes {
+  /** Entre la première addition et la seconde : le décalage qui permet de suivre les deux. */
+  decompteDecalageMs: number;
+  /** Le pas de l'addition, d'un terme au suivant. */
+  decomptePasMs: number;
+  /** La course des temps, du départ à l'arrivée du plus lent. */
+  courseMs: number;
+  /** Son plancher : en dessous, la course ne se voit plus courir. */
+  courseMinMs: number;
+}
+
 export interface ReglageReveal {
   meta: {
     nom: string;
@@ -288,6 +311,7 @@ export interface ReglageReveal {
   };
   temps: ReglageTemps;
   stickers: ReglageStickers;
+  rythmes: ReglageRythmes;
   apparence: ReglageApparence;
   placements: ReglagePlacements;
   animations: ReglageAnimations;
@@ -322,6 +346,7 @@ export const REGLAGE_DEFAUT: ReglageReveal = {
     extremes: { premiereMise: 2400, secondeMise: 2400, reponses: 1800, verdict: 2200, points: 1800 },
   },
   stickers: { fenetreMs: 5000, frappeDebutMs: 600, frappeFenetreMs: 6000 },
+  rythmes: { decompteDecalageMs: 900, decomptePasMs: 220, courseMs: 4200, courseMinMs: 1100 },
   // Les valeurs d'aujourd'hui : 96 px, c'est `size-24`, et les échelles à 1
   // laissent chaque texte à la taille qu'il avait.
   apparence: {
@@ -543,6 +568,7 @@ export function fusionner(brut: unknown): ReglageReveal {
   // `cartons` est l'ancien nom du bloc : un brouillon écrit avant qu'il ne
   // devienne « stickers » se relit sans perdre ses valeurs.
   const c = (p.stickers ?? p.cartons ?? {}) as Record<string, unknown>;
+  const ry = (p.rythmes ?? {}) as Record<string, unknown>;
   const a = (p.apparence ?? {}) as Record<string, unknown>;
   const pl = (p.placements ?? {}) as Record<string, unknown>;
   const an = (p.animations ?? {}) as Record<string, unknown>;
@@ -584,6 +610,12 @@ export function fusionner(brut: unknown): ReglageReveal {
       fenetreMs: ms(c.fenetreMs, d.stickers.fenetreMs),
       frappeDebutMs: ms(c.frappeDebutMs, d.stickers.frappeDebutMs),
       frappeFenetreMs: ms(c.frappeFenetreMs, d.stickers.frappeFenetreMs),
+    },
+    rythmes: {
+      decompteDecalageMs: ms(ry.decompteDecalageMs, d.rythmes.decompteDecalageMs),
+      decomptePasMs: ms(ry.decomptePasMs, d.rythmes.decomptePasMs),
+      courseMs: ms(ry.courseMs, d.rythmes.courseMs),
+      courseMinMs: ms(ry.courseMinMs, d.rythmes.courseMinMs),
     },
     apparence: {
       macaronPx:

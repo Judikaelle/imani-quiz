@@ -3,7 +3,7 @@
 import { PointsBreakdown } from "@/components/quiz/reveal/points-breakdown";
 import { avatarEmoji } from "@/lib/duel/avatars";
 import type { DuelPointsBreakdown } from "@/lib/duel/scoring";
-import { REGLAGE_ACTIF, stylePlacement, type PlacementBloc, type ReglageApparence } from "@/lib/reveal/reglage";
+import { REGLAGE_ACTIF, stylePlacement, type PlacementBloc, type ReglageApparence, type ReglageRythmes } from "@/lib/reveal/reglage";
 
 /**
  * Le décompte des deux joueurs, dans son propre panneau.
@@ -22,7 +22,7 @@ import { REGLAGE_ACTIF, stylePlacement, type PlacementBloc, type ReglageApparenc
  * qu'on suive les deux, là où deux lignes simultanées obligent à en choisir
  * une et à relire l'autre.
  */
-const DECALAGE_MS = 900;
+
 
 export function Decompte({
   mien,
@@ -34,6 +34,7 @@ export function Decompte({
   facteur = 1,
   apparence = REGLAGE_ACTIF.apparence,
   placement = REGLAGE_ACTIF.placements.decompte,
+  rythmes = REGLAGE_ACTIF.rythmes,
 }: {
   mien: DuelPointsBreakdown | null;
   sien: DuelPointsBreakdown | null;
@@ -53,10 +54,12 @@ export function Decompte({
   apparence?: ReglageApparence;
   /** Son décalage propre, comme pour les autres blocs. */
   placement?: PlacementBloc;
+  /** Le décalage entre les deux additions et le pas de chacune. */
+  rythmes?: ReglageRythmes;
 }) {
   const lignes = [
     { who: me, avatar: avatarMien, detail: mien, tone: apparence.couleurMien, retard: 0 },
-    { who: them, avatar: avatarSien, detail: sien, tone: apparence.couleurSien, retard: DECALAGE_MS * facteur },
+    { who: them, avatar: avatarSien, detail: sien, tone: apparence.couleurSien, retard: rythmes.decompteDecalageMs * facteur },
   ];
 
   return (
@@ -76,7 +79,7 @@ export function Decompte({
             </span>
             <span className="w-20 shrink-0 truncate text-sm font-black">{who}</span>
             <span className="min-w-0 flex-1">
-              {detail && <PointsBreakdown detail={detail} tone={tone} retardMs={retard} facteur={facteur} />}
+              {detail && <PointsBreakdown detail={detail} tone={tone} retardMs={retard} facteur={facteur} pasMs={rythmes.decomptePasMs} />}
             </span>
           </div>
         ))}

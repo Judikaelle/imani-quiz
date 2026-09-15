@@ -1,0 +1,64 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { ONGLETS, ONGLET_PAR_DEFAUT, OUTILS, OUTIL_PAR_DEFAUT, lienDOnglet, ongletDemande, outilDemande } from "@/lib/debug/onglets";
+
+describe("les sections du debug", () => {
+  it("reconnaît les quatre d'aujourd'hui", () => {
+    for (const { id } of ONGLETS) assert.equal(ongletDemande(id), id);
+  });
+
+  it("garde vivantes les adresses d'avant la refonte", () => {
+    // Elles vivaient dans l'adresse pour être partagées d'un lien et gardées
+    // en marque-page. Les casser casserait ces liens-là.
+    assert.equal(ongletDemande("banc"), "regler");
+    assert.equal(ongletDemande("questions"), "corpus");
+    for (const ancien of ["projecteur", "recap", "animations", "playoffs", "bareme"]) {
+      assert.equal(ongletDemande(ancien), "eprouver", `« ${ancien} » ne mène plus nulle part`);
+    }
+  });
+
+  it("retombe sur le Banc plutôt que sur du vide", () => {
+    assert.equal(ongletDemande(undefined), ONGLET_PAR_DEFAUT);
+    assert.equal(ongletDemande(""), ONGLET_PAR_DEFAUT);
+    assert.equal(ongletDemande("nimporte-quoi"), ONGLET_PAR_DEFAUT);
+  });
+
+  it("met le Banc à la racine, et les autres en paramètre", () => {
+    // `/debug` doit ouvrir le Banc sans query : c'est l'adresse qu'on tape.
+    assert.equal(lienDOnglet("regler"), "/debug");
+    assert.equal(lienDOnglet("corpus"), "/debug?onglet=corpus");
+  });
+
+  it("ne range aucun ancien nom vers une section qui n'existe pas", () => {
+    const ids = ONGLETS.map((o) => o.id);
+    for (const ancien of ["banc", "questions", "projecteur", "recap", "animations", "playoffs", "bareme"]) {
+      assert.ok(ids.includes(ongletDemande(ancien)), `« ${ancien} » mène hors des sections`);
+    }
+  });
+});
+
+describe("les outils d'Éprouver", () => {
+  it("reconnaît les quatre", () => {
+    for (const { id } of OUTILS) assert.equal(outilDemande(id, undefined), id);
+  });
+
+  it("rouvre l'outil que désignait l'ancien onglet", () => {
+    // Une adresse gardée sur « playoffs » doit rouvrir le simulateur de
+    // match, et non le formulaire de partie parce que le paramètre a changé
+    // de nom entre-temps.
+    assert.equal(outilDemande(undefined, "playoffs"), "playoffs");
+    assert.equal(outilDemande(undefined, "bareme"), "bareme");
+    assert.equal(outilDemande(undefined, "animations"), "pieces");
+    assert.equal(outilDemande(undefined, "projecteur"), "partie");
+    assert.equal(outilDemande(undefined, "recap"), "partie");
+  });
+
+  it("laisse l'outil demandé l'emporter sur l'ancien onglet", () => {
+    assert.equal(outilDemande("bareme", "playoffs"), "bareme");
+  });
+
+  it("retombe sur la partie fabriquée", () => {
+    assert.equal(outilDemande(undefined, undefined), OUTIL_PAR_DEFAUT);
+    assert.equal(outilDemande("nimporte-quoi", "eprouver"), OUTIL_PAR_DEFAUT);
+  });
+});

@@ -54,7 +54,7 @@ test("une erreur se décrit, puis se rejoue", async ({ page }) => {
 test("on se trompe aussi sur la question la plus longue", async ({ page }) => {
   test.setTimeout(120_000);
   await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/debug?onglet=questions");
+  await page.goto("/debug?onglet=corpus");
   await page.getByPlaceholder(/Chercher dans l'énoncé/).fill("homéotherme");
   await page.getByPlaceholder(/Chercher dans l'énoncé/).press("Enter");
   await page.waitForURL(/q=hom/, { timeout: 20_000 });

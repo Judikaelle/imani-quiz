@@ -37,22 +37,35 @@ export default defineConfig({
    * capricieux ne garde rien : au troisième blocage injustifié on le
    * contourne. La minute et demie rendue achète cette marge.
    *
-   * En intégration continue, un seul : le runner d'un dépôt privé a deux
-   * cœurs, et les parcours à la manette dépendent du rythme de
-   * `requestAnimationFrame` — affamés, ils ratent leurs échéances et rendent
-   * un rouge qui ne parle que de la machine. Personne n'attend la CI, elle
-   * peut prendre son temps ; c'est l'exécution locale, avant de pousser, qui
-   * devait descendre.
+   * L'intégration continue a disparu, et le hook d'avant poussée a pris sa
+   * place : ces trois travailleurs tournent donc sur un poste de travail, qui
+   * fait autre chose en même temps. C'est ce qui justifie la reprise
+   * ci-dessous.
    *
    * `fullyParallel` reste faux : le parallélisme est au fichier, et les
    * parcours d'un même fichier gardent leur ordre — plusieurs racontent une
    * suite, jouer puis relire ce qu'on a joué.
    */
-  workers: process.env.CI ? 1 : 3,
+  workers: 3,
   fullyParallel: false,
-  forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 1 : 0,
-  reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : [["list"]],
+  forbidOnly: false,
+  /**
+   * Une reprise, comme l'intégration continue en accordait.
+   *
+   * Les plus longs de ces parcours courent contre de vraies horloges : un duel
+   * complet, deux navigateurs, un projecteur qui s'écoule au rythme réel. Trois
+   * travailleurs sur un poste qui fait autre chose en même temps, et l'un
+   * d'eux rate son échéance — deux fois de suite le 2026-09-15, sur un
+   * parcours différent à chaque fois, et chacun vert joué seul.
+   *
+   * La CI accordait cette reprise pour exactement cette raison, sur un runner
+   * à deux cœurs. Le hook a pris sa place de porte ; il reprend sa politique.
+   * Une reprise ne cache rien : Playwright annonce « flaky » et le dit dans le
+   * compte final, là où zéro reprise refusait la poussée pour la charge de la
+   * machine.
+   */
+  retries: 1,
+  reporter: [["list"]],
   // Un duel complet de cinq questions tient largement dedans ; la marge sert
   // aux tours où le bot prend son temps.
   timeout: 150_000,
@@ -60,7 +73,10 @@ export default defineConfig({
   use: {
     baseURL: "http://127.0.0.1:3210",
     trace: "retain-on-failure",
-    video: process.env.CI ? "retain-on-failure" : "off",
+    // La trace suffit à comprendre un échec, et elle est déjà gardée : une
+    // vidéo par parcours raté coûterait des dizaines de mégaoctets sur le
+    // poste, là où la CI les jetait après coup.
+    video: "off",
   },
   /**
    * Les deux moteurs, et pas seulement celui qui arrange.
@@ -95,7 +111,9 @@ export default defineConfig({
   webServer: {
     command: "npm run e2e:serveur",
     url: "http://127.0.0.1:3210",
-    reuseExistingServer: !process.env.CI,
+    // On réutilise un serveur déjà debout : pendant qu'on travaille, en
+    // relancer un à chaque essai coûterait une construction complète.
+    reuseExistingServer: true,
     timeout: 180_000,
     env: { ...E2E_ENV, PORT: "3210" },
   },
