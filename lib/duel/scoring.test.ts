@@ -222,10 +222,10 @@ describe("le duel entier", () => {
     assert.equal(host.bestCombo, 2);
   });
 
-  it("une question laissée sans réponse décompte le temps, et brise la série", () => {
-    // La saignée court du chrono jusqu'à la fermeture de la question, et
-    // décompte — elle n'efface pas. Un petit score y passe en entier, un gros
-    // n'y laisse que ce que le temps a mangé. La base reste due.
+  it("une question laissée sans réponse ne rapporte rien, et brise la série", () => {
+    // La base récompense d'avoir joué la question : se taire ne la mérite pas.
+    // Elle était due quand même, et c'est ce qui posait un plancher à 5 — une
+    // fois dessus, les silences suivants ne coûtaient plus rien du tout.
     const { host } = scoreDuel(
       ["q1", "q2", "q3"],
       "pierre",
@@ -233,10 +233,12 @@ describe("le duel entier", () => {
       [reponse("pierre", "q1", true, 1_000), reponse("pierre", "q3", true, 1_000)],
       LIMITE,
     );
-    assert.equal(host.perQuestion.get("q2")?.points, 5, "la base est due même sans réponse");
+    assert.equal(host.perQuestion.get("q2")?.points, 0, "une question muette ne rapporte rien");
+    assert.equal(host.perQuestion.get("q2")?.base, 0, "pas même sa base");
     assert.equal(host.perQuestion.get("q2")?.saignee, 10, "dix points, c'est tout ce qu'il avait");
+    assert.equal(host.perQuestion.get("q2")?.cumul, 0, "le silence descend jusqu'à zéro");
     assert.equal(host.perQuestion.get("q3")?.comboBonus, 0, "la série est brisée");
-    assert.equal(host.points, 15, "5 après la question muette, puis 10");
+    assert.equal(host.points, 10, "tout repris, puis la dernière question");
   });
 
   it("une question sans réponse ne prend que ce que le temps a mangé", () => {
@@ -253,7 +255,7 @@ describe("le duel entier", () => {
     );
     const avant = 8 * 5 + 8 * 5 + (0 + 1 + 2 + 3 + 4 + 4 + 4 + 4); // base, juste, série plafonnée
     assert.equal(host.perQuestion.get("muette")?.saignee, saigneePour(DUEL_STAKE_GRACE_SECONDS * 1000));
-    assert.equal(host.points, avant - saigneePour(DUEL_STAKE_GRACE_SECONDS * 1000) + 5);
+    assert.equal(host.points, avant - saigneePour(DUEL_STAKE_GRACE_SECONDS * 1000));
   });
 
   it("chaque question porte le score qu'on a à cet instant, saignée comprise", () => {
