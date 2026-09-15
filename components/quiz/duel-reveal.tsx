@@ -17,6 +17,7 @@ import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { playerName } from "@/lib/duel/display";
 import { explicationCourte } from "@/lib/quiz/explication";
 import { styleDeBonneReponse } from "@/lib/quiz/typo";
+import { rythmeDuProjecteur } from "@/lib/duel/rythme";
 import { facteurDeTempo, readTempo } from "@/lib/settings";
 import { caracteresTapes } from "@/lib/duel/lecture";
 import type { DuelResultRow, DuelState, RevealVote } from "@/lib/duel/queries";
@@ -70,7 +71,14 @@ export function DuelReveal({
    */
   state: Pick<
     DuelState,
-    "results" | "revealIndex" | "revealElapsedMs" | "myRevealVote" | "opponentRevealVote" | "hostAvatar" | "guestAvatar"
+    | "results"
+    | "revealIndex"
+    | "revealElapsedMs"
+    | "revealTempo"
+    | "myRevealVote"
+    | "opponentRevealVote"
+    | "hostAvatar"
+    | "guestAvatar"
   >;
   isHost: boolean;
   myUsername: string;
@@ -141,7 +149,19 @@ export function DuelReveal({
    * seule sa lecture change — et `onSkipTo`, qui parle au serveur en temps
    * réel, remultiplie.
    */
-  const [facteur] = useState(() => facteurDeTempo(readTempo()));
+  /*
+   * Le rythme de la partie, et non celui de l'appareil.
+   *
+   * Il divisait une horloge PARTAGÉE : entre « Rapide » (0,62) et « Posé »
+   * (1,4), l'un lisait deux fois plus loin dans la carte que l'autre au même
+   * instant. Et comme la carte tourne sur la demande de l'hôte, quand SON
+   * écran a fini, l'autre en perdait la fin — à chaque carte.
+   *
+   * Figé au montage, comme avant : la cadence ne change pas sous les yeux de
+   * celui qui regarde. Le réglage de l'appareil reste le repli, pour le banc
+   * d'essai et les duels d'avant la colonne.
+   */
+  const [facteur] = useState(() => facteurDeTempo(rythmeDuProjecteur(state.revealTempo, readTempo())));
   // Le rythme ne s'applique pas à un temps imposé : le curseur du banc est
   // déjà exprimé dans le temps du scénario, et le diviser ferait mentir la
   // graduation qu'on lit juste en dessous.

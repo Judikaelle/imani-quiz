@@ -7,7 +7,7 @@ import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
 import { setPartieEnCours, statutEnJeu } from "@/lib/nav/partie";
 import { rapporterErreur } from "@/lib/erreurs/rapport";
 import { useSondage } from "@/lib/reseau/sondage";
-import { readFxEnabled, readFxVolume } from "@/lib/settings";
+import { readFxEnabled, readFxVolume, readTempo } from "@/lib/settings";
 import {
   abandonDuelAction,
   voteDuelRevealAction,
@@ -241,7 +241,9 @@ export function DuelPlay({
     [duelId, envoyer],
   );
   const startReveal = useCallback(() => {
-    envoyer(startDuelRevealAction(duelId), "lancer le projecteur");
+    // Le rythme de CET appareil, qui devient celui de la partie : c'est le
+    // geste de lancement qui le pose, et les deux écrans le suivent ensuite.
+    envoyer(startDuelRevealAction(duelId, readTempo()), "lancer le projecteur");
   }, [duelId, envoyer]);
 
   // Les bruitages sont déclarés ici, avant les fonctions qui les jouent : un

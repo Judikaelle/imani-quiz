@@ -101,6 +101,10 @@ export function etatDeBanc(
     results: questions.map((q) => ligneDeResultat(q, enonce)),
     revealIndex: index,
     revealElapsedMs: tMs,
+    // Aucun rythme imposé : le banc se fait défiler, et son curseur EST la
+    // position. C'est le réglage de l'appareil qui vaut, comme partout où le
+    // projecteur se regarde seul.
+    revealTempo: null,
     myRevealVote: null,
     opponentRevealVote: null,
     hostAvatar: avatars.mien,

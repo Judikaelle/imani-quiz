@@ -1,0 +1,1 @@
+ALTER TABLE `duel_session` ADD `reveal_tempo` text;
