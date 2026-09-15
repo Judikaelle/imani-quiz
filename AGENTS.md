@@ -144,6 +144,16 @@ de navigateurs — mais c'est alors un choix qu'on assume et qu'on dit.
 
 ## Les parcours
 
+**Ce qui est branché sur la machine ne décide pas d'une poussée.** Le son se
+coupe aux trois niveaux, et les manettes réelles sont masquées
+(`navigator.getGamepads` rendue vide dans `seConnecter`) : deux manettes sont
+branchées ici, un stick qui dérive émet `duel:back` en pleine partie, la barre
+système ouvre « Quitter la partie ? », et le parcours clique dans le vide
+jusqu'à expiration. Une poussée a été refusée pour ça le 15 septembre 2026, sur
+le plus long des parcours et en Firefox seulement — qui n'attend pas un geste
+de l'utilisateur pour exposer les manettes. `e2e/manette.spec.ts` garde la
+sienne : elle pose `window.__pad`, que le masque respecte.
+
 Une seule exécution à la fois — port 3210 et bases partagés. Dedans, trois
 travailleurs : la suite entière tient en cinq minutes et demie, contre treize
 à un seul. Monter plus haut la rend capricieuse. Le son se coupe aux trois
