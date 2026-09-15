@@ -136,6 +136,17 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.33.1",
+    date: "2026-09-15",
+    heure: "11:06",
+    pousseur: "Pierre",
+    title: "Regarder un match ne le pousse plus",
+    entries: [
+      { kind: "changement", text: "**Lire l'état d'un match ne le fait plus avancer.** La création de la manche suivante se déclenchait au milieu d'une fonction que la salle interroge chaque seconde : l'arbitrage était multiplié par le nombre de lecteurs, et on ne pouvait pas observer un match sans le pousser. Le duel avait défait ce nœud ; les Playoffs suivent." },
+      { kind: "changement", text: "**Les quatre portes d'entrée — avec code et sans, duel et Playoffs — partagent enfin leur règle.** Elles étaient écrites deux fois à la table près, et avaient divergé : c'est exactement là que la garde manquante s'était glissée." },
+    ],
+  },
+  {
     version: "0.33.0",
     date: "2026-09-15",
     heure: "10:56",
