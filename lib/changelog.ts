@@ -136,6 +136,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.34.2",
+    date: "2026-09-15",
+    heure: "16:54",
+    pousseur: "Pierre",
+    title: "Les Playoffs rattrapent leur retard sur le duel",
+    entries: [
+      { kind: "correctif", text: "**Une salle de Playoffs qui n'arrive pas le dit.** La bannière « Connexion perdue » n'était montée que dans un écran sur quatre — ni au chargement, ni au résumé du match, ni sur « Préparation de la manche… », qui est pourtant celui où l'on attend le serveur." },
+      { kind: "correctif", text: "**Les Playoffs respectent enfin le réglage des effets sonores.** C'était le seul écran du jeu à l'ignorer : le sticker entre deux manches et le verdict du match se jouaient même effets coupés. Le réglage n'a plus qu'une porte, et un garde empêche le prochain écran de l'oublier." },
+      { kind: "changement", text: "**Lire un match dont on n'est pas demande son droit d'abord**, comme la salle de duel depuis hier : l'état entier — toutes les manches, toutes leurs notes — se calculait avant que le refus ne tombe." },
+      { kind: "changement", text: "**Un parcours joue désormais un BO3 de bout en bout.** Le second mode de jeu n'en avait qu'un, qui ne quittait pas le formulaire de création : rien ne vérifiait en jouant la transition entre deux manches, le bandeau des manches ni le résumé du match." },
+    ],
+  },
+  {
     version: "0.34.1",
     date: "2026-09-15",
     heure: "16:04",

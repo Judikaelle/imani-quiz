@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { readFxEnabled, readFxVolume } from "@/lib/settings";
 
 /**
  * Banque de sons du duel, construite depuis les WAV de bibliothèque par
@@ -60,6 +61,23 @@ import { amplitudeFor } from "@/lib/audio";
  * n'a eu lieu) et réveillé à la première lecture. Le duel n'étant que des
  * clics, cela arrive dès la première réponse.
  */
+/**
+ * Les effets sonores du jeu, réglés comme le joueur les a réglés.
+ *
+ * La porte unique vers `useDuelSounds` : la salle de Playoffs l'appelait en
+ * dur — `useDuelSounds(true, 0.75)` — et était le seul écran à ignorer
+ * « Effets sonores ». Un joueur qui les avait coupés entendait quand même le
+ * sticker entre deux manches et le verdict du match.
+ *
+ * Lu au montage : l'écran Options n'est pas atteignable sans quitter une
+ * partie, donc la valeur ne peut pas changer sous nos pieds.
+ */
+export function useEffetsDuJeu() {
+  const [actifs] = useState(readFxEnabled);
+  const [niveau] = useState(readFxVolume);
+  return useDuelSounds(actifs, niveau);
+}
+
 export function useDuelSounds(enabled: boolean, level: number) {
   const ctxRef = useRef<AudioContext | null>(null);
   const buffers = useRef<Map<DuelSound, AudioBuffer>>(new Map());
