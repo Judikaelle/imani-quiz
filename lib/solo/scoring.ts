@@ -39,9 +39,9 @@ export interface BilanSeance {
  * Parcourt les questions dans leur ordre — le seul où une série ait un sens,
  * et où la saignée puisse être plafonnée par ce qui reste à perdre.
  *
- * Même règle qu'en duel : une question laissée sans réponse vaut sa base,
- * brise la série, et laisse la saignée courir la grâce entière — elle
- * décompte ce que le temps a mangé, plafonné par ce qu'il y avait à prendre.
+ * Même règle qu'en duel : une question laissée sans réponse ne rapporte rien
+ * — pas même sa base —, brise la série, et laisse la saignée courir la grâce
+ * entière, plafonnée par ce qu'il y avait à prendre.
  */
 export function scoreSeance(
   questionIds: string[],
@@ -74,8 +74,8 @@ export function scoreSeance(
         limitMs,
       });
       const saignee = Math.min(brut.saignee, points);
-      points = points - saignee + brut.points;
-      detail.set(qid, { ...brut, saignee, cumul: points });
+      points -= saignee;
+      detail.set(qid, { ...brut, base: 0, points: 0, saignee, cumul: points });
       continue;
     }
 

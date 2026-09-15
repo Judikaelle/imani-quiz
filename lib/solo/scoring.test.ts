@@ -51,6 +51,7 @@ describe("le barème d'une séance", () => {
   it("décompte le temps et brise la série sur une question sans réponse", () => {
     const bilan = scoreSeance(["q1", "q2", "q3"], [rep("q1", true), rep("q3", true)], limite);
     assert.equal(bilan.detail.get("q2")?.saignee, 10, "dix points, c'est tout ce qu'il avait");
+    assert.equal(bilan.detail.get("q2")?.points, 0, "se taire ne mérite pas la base");
     assert.equal(bilan.detail.get("q3")?.comboBonus, 0, "la série ne survit pas au silence");
     assert.equal(bilan.repondues, 2);
   });
@@ -68,7 +69,7 @@ describe("le barème d'une séance", () => {
     const avant = 8 * 5 + 8 * 5 + (0 + 1 + 2 + 3 + 4 + 4 + 4 + 4); // base, juste, série plafonnée
     const mange = saigneePour(DUEL_STAKE_GRACE_SECONDS * 1000);
     assert.equal(bilan.detail.get("muette")?.saignee, mange);
-    assert.equal(bilan.points, avant - mange + 5, "la base de la muette reste due");
+    assert.equal(bilan.points, avant - mange, "la muette ne rapporte rien, elle ne fait que coûter");
   });
 
   it("moyenne les temps d'engagement, pas ceux du premier clic", () => {

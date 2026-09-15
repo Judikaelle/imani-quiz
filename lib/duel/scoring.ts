@@ -273,18 +273,20 @@ function scorePlayer(
     const answer = byQuestion.get(qid);
     const limitMs = limitMsFor(qid);
 
-    // Une question laissée sans réponse brise la série, et le temps y décompte
-    // comme partout ailleurs : personne n'ayant engagé, le chrono a couru
-    // jusqu'au bout de la grâce, et c'est ce retard-là que la saignée prélève.
+    // Une question laissée sans réponse ne rapporte RIEN, et le temps y
+    // décompte comme partout ailleurs : personne n'ayant engagé, le chrono a
+    // couru jusqu'au bout de la grâce, et c'est ce retard-là que la saignée
+    // prélève.
     //
-    // Elle décompte, elle n'efface pas. Le score était remis à la base — un
-    // joueur à cent points qui laissait passer une question en perdait
-    // quatre-vingt-quinze, quand celui qui répondait faux n'en perdait que
-    // cinq : ne pas répondre était la pire chose qu'on pouvait faire, très
-    // loin devant se tromper. Un petit score y passe encore en entier, parce
-    // que la saignée est plafonnée par ce qu'il y a à prendre ; un gros n'y
-    // laisse que ce que les quarante-cinq secondes ont mangé. La base reste
-    // due — elle l'est pour toute question.
+    // Pas même la base. Elle était due quand même, et c'est ce qui posait un
+    // plancher à cinq points : une fois dessus, chaque silence reprenait ces
+    // cinq points et les rendait aussitôt — donc ne coûtait plus rien. Une
+    // partie réelle l'a montré, dix questions dont sept muettes : vingt-cinq
+    // points repris à la première, puis six silences gratuits. La base
+    // récompense d'avoir joué la question ; se taire ne la mérite pas.
+    //
+    // La saignée reste plafonnée par ce qu'il y a à prendre : le score
+    // descend jusqu'à zéro et s'y arrête, il ne devient jamais négatif.
     if (!answer) {
       run = 0;
       const brut = questionPoints({
@@ -300,8 +302,11 @@ function scorePlayer(
         limitMs,
       });
       const saignee = Math.min(brut.saignee, summary.points);
-      summary.points = summary.points - saignee + brut.points;
-      summary.perQuestion.set(qid, { ...brut, saignee, cumul: summary.points });
+      summary.points -= saignee;
+      // `base` à zéro comme `points` : le détail du projecteur montre les
+      // termes d'une addition, et une base de cinq qui ne serait pas comptée
+      // ferait mentir la ligne.
+      summary.perQuestion.set(qid, { ...brut, base: 0, points: 0, saignee, cumul: summary.points });
       continue;
     }
 
