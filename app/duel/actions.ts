@@ -63,9 +63,11 @@ export async function submitDuelAnswerAction(
   await submitDuelAnswer(duelId, username, questionId, choice, annonceMs);
 }
 
-export async function startDuelRevealAction(duelId: string) {
+export async function startDuelRevealAction(duelId: string, tempo?: string) {
   const username = await requireUsername();
-  await startDuelReveal(duelId, username);
+  // Le rythme du projecteur part avec son départ : celui qui lance donne la
+  // cadence, et elle vaut pour les deux écrans. Validée côté serveur.
+  await startDuelReveal(duelId, username, tempo);
 }
 
 export async function voteDuelRevealAction(duelId: string, vote: RevealVote) {

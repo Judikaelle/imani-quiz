@@ -155,6 +155,16 @@ export interface DuelState {
    */
   revealElapsedMs: number | null;
   /**
+   * À quelle vitesse ce projecteur déroule ses temps, pour les DEUX écrans.
+   *
+   * C'était un réglage d'appareil qui divisait une horloge partagée : les deux
+   * joueurs n'étaient alors jamais sur le même temps du scénario, et celui qui
+   * passe à la question suivante coupait l'autre en pleine carte. Nul pour les
+   * duels d'avant cette colonne, et pour le banc d'essai — on retombe alors
+   * sur le réglage de l'appareil, voir lib/duel/rythme.ts.
+   */
+  revealTempo: string | null;
+  /**
    * Null while the duel is being played — neither the score nor whether an
    * answer was right reaches the client before the end. It is all held back
    * and revealed in one go, afterwards.
@@ -290,6 +300,7 @@ export async function readDuelState(
     opponentStaked,
     revealIndex: session.revealIndex,
     revealElapsedMs: session.revealStartedAt ? Date.now() - session.revealStartedAt.getTime() : null,
+    revealTempo: session.revealTempo,
     myRevealVote: (isHost ? session.hostRevealVote : session.guestRevealVote) ?? null,
     // Le bot suit toujours : l'annoncer en attente ferait apparaître une
     // fenêtre pour une décision qui est déjà prise.

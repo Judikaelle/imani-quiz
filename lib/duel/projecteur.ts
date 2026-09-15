@@ -5,6 +5,7 @@ import { DUEL_BOT_USERNAME } from "@/lib/duel/bot";
 import { nextWholeSecond } from "@/lib/duel/chrono";
 import { getDuelDb } from "@/lib/duel/db";
 import { duelForParticipant } from "@/lib/duel/participation";
+import { estTempo } from "@/lib/settings";
 
 /**
  * Le projecteur, une fois la partie finie : qui le lance, qui le fait avancer,
@@ -15,12 +16,21 @@ import { duelForParticipant } from "@/lib/duel/participation";
  * rythme appartient à l'hôte, filer au récapitulatif se décide à deux.
  */
 
-export async function startDuelReveal(duelId: string, username: string) {
+export async function startDuelReveal(duelId: string, username: string, tempo?: string) {
   const db = getDuelDb();
   if (!(await duelForParticipant(db, duelId, username))) return;
   await db
     .update(duelSession)
-    .set({ revealStartedAt: nextWholeSecond() })
+    // Le rythme part avec le départ, dans la même écriture et sous la même
+    // garde : celui qui lance le projecteur donne la cadence, et elle vaut
+    // pour les deux écrans. Réglée par appareil, elle divisait une horloge
+    // partagée — les deux joueurs n'étaient alors jamais sur le même temps du
+    // scénario, et l'hôte coupait l'autre en plein milieu de chaque carte.
+    //
+    // Validée ici : la valeur vient d'un appel qu'on peut fabriquer, et un
+    // rythme inconnu ferait retomber les deux écrans sur leur propre réglage,
+    // c'est-à-dire sur le défaut qu'on vient de corriger.
+    .set({ revealStartedAt: nextWholeSecond(), revealTempo: estTempo(tempo) ? tempo : null })
     .where(and(eq(duelSession.id, duelId), isNull(duelSession.revealStartedAt)))
     .run();
 }
