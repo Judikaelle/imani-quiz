@@ -59,6 +59,15 @@ sur l'offre gratuite (`npm run sauvegarde` avant toute opération risquée).
 Tricky Quiz ne migre **que** la base de jeu. La base de contenu appartient à
 Hyphe, l'application sœur, et se lit seulement.
 
+**La base des parcours se migre toute seule, et c'est récent.** Elle est
+jetable, donc personne ne pense à elle : on change le schéma, on lance les
+parcours, et un serveur fraîchement construit interroge une colonne qui
+n'existe pas. Rien ne le dit — chaque parcours attend son écran deux minutes
+et demie avant de renoncer, et on cherche le défaut dans le code. La migration
+part maintenant avec le serveur des parcours, dans la commande de
+`playwright.config.ts`, gardée par
+[`lib/depot/garde-migrations.test.ts`](lib/depot/garde-migrations.test.ts).
+
 ## L'identité qui signe un commit
 
 **Ne jamais passer `-c user.name` ni `-c user.email` à `git commit`.** L'identité

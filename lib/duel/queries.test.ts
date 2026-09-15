@@ -506,6 +506,41 @@ describe("le chrono court jusqu'à la certitude", () => {
   });
 });
 
+describe("le rythme du projecteur", () => {
+  it("est celui de qui le lance, et vaut pour les deux écrans", async () => {
+    // Réglé par appareil, il divisait une horloge partagée : entre « Rapide »
+    // et « Posé », l'un lisait deux fois plus loin dans la carte que l'autre,
+    // et comme c'est l'hôte qui passe à la suivante — quand SON écran a fini —
+    // l'autre perdait la fin de chaque carte.
+    const { id } = await playingDuel();
+    await db.update(duelSession).set({ status: "finished" }).where(eq(duelSession.id, id)).run();
+    await startDuelReveal(id, HOST, "pose");
+
+    for (const qui of [HOST, GUEST]) {
+      assert.equal((await getDuelState(id, qui))!.revealTempo, "pose", `${qui} ne suit pas le même rythme`);
+    }
+  });
+
+  it("ne se laisse pas reposer une fois le projecteur parti", async () => {
+    // Même garde que le départ, et pour la même raison : la cadence ne change
+    // pas sous les yeux de celui qui regarde.
+    const { id } = await playingDuel();
+    await db.update(duelSession).set({ status: "finished" }).where(eq(duelSession.id, id)).run();
+    await startDuelReveal(id, HOST, "pose");
+    await startDuelReveal(id, GUEST, "rapide");
+    assert.equal((await getDuelState(id, HOST))!.revealTempo, "pose");
+  });
+
+  it("refuse un rythme inconnu plutôt que de le servir", async () => {
+    // Servi tel quel, chaque écran le rejetterait de son côté et retomberait
+    // sur son propre réglage — c'est-à-dire sur le défaut qu'on corrige.
+    const { id } = await playingDuel();
+    await db.update(duelSession).set({ status: "finished" }).where(eq(duelSession.id, id)).run();
+    await startDuelReveal(id, HOST, "turbo");
+    assert.equal((await getDuelState(id, HOST))!.revealTempo, null);
+  });
+});
+
 describe("qui a le droit de lire une salle", () => {
   it("ne fait rien faire au serveur pour un inconnu", async () => {
     // La route calculait l'état ENTIER puis rendait le 403 : un connecté

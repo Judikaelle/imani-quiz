@@ -353,6 +353,19 @@ export const duelSession = sqliteTable(
   // table sans connaître ces colonnes.
   hostRevealVote: text("host_reveal_vote", { enum: ["suite", "recap"] }),
   guestRevealVote: text("guest_reveal_vote", { enum: ["suite", "recap"] }),
+  // À quelle vitesse ce projecteur-ci déroule ses temps.
+  //
+  // C'était un réglage d'appareil, et il pilotait une horloge partagée : deux
+  // joueurs aux rythmes différents n'étaient jamais sur le même temps du
+  // scénario, et celui qui donne la cadence coupait l'autre en plein milieu de
+  // chaque carte — jusqu'à 56 % de la carte perdue entre « Rapide » et
+  // « Posé ». Le rythme est donc celui de la partie, posé par qui lance le
+  // projecteur.
+  //
+  // Nullable, comme les votes juste au-dessus : les duels déjà joués n'en ont
+  // pas, et le code hérité de knowledge-base écrit dans cette table sans la
+  // connaître. Absente, on retombe sur le réglage de l'appareil.
+  revealTempo: text("reveal_tempo"),
   createdAt: integer("created_at", { mode: "timestamp" })
     .notNull()
     .default(sql`(unixepoch())`),

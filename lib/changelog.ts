@@ -136,6 +136,17 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.34.1",
+    date: "2026-09-15",
+    heure: "16:04",
+    pousseur: "Pierre",
+    title: "Le projecteur tourne au même rythme pour les deux",
+    entries: [
+      { kind: "correctif", text: "**Vous ne regardiez pas la même chose au même instant.** Le rythme du projecteur était réglé par appareil, mais il divisait une horloge partagée : entre « Rapide » et « Posé », l'un lisait deux fois plus loin dans la carte que l'autre — et comme c'est l'hôte qui passe à la question suivante, quand SON écran a fini, l'autre en perdait plus de la moitié, à chaque carte. Le rythme est désormais celui de la partie, posé par la personne qui lance le projecteur." },
+      { kind: "changement", text: "**L'écran Options le dit maintenant** : le réglage vaut pour ce que tu lances. Ailleurs — banc d'essai, projecteur regardé seul — il sert directement, comme avant." },
+    ],
+  },
+  {
     version: "0.34.0",
     date: "2026-09-15",
     heure: "14:48",

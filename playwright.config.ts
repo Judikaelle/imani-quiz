@@ -109,7 +109,12 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "npm run e2e:serveur",
+    // La migration part avec le serveur, et avec le même environnement : c'est
+    // le seul endroit qui connaisse les chemins des bases jetables. Sans elle,
+    // un schéma qui vient de changer donnait un serveur tout neuf devant une
+    // base d'hier — et chaque parcours attendait son écran deux minutes et
+    // demie avant de renoncer, sans que rien ne dise pourquoi.
+    command: "npm run e2e:migrer && npm run e2e:serveur",
     url: "http://127.0.0.1:3210",
     // On réutilise un serveur déjà debout : pendant qu'on travaille, en
     // relancer un à chaque essai coûterait une construction complète.

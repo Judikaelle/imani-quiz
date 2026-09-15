@@ -146,9 +146,13 @@ export const TEMPOS = [
 
 export type Tempo = (typeof TEMPOS)[number]["id"];
 
+/** Ce libellé est-il un rythme connu ? Une valeur venue de la base ou d'un appel fabriqué passe par ici. */
+export const estTempo = (valeur: unknown): valeur is Tempo =>
+  typeof valeur === "string" && TEMPOS.some((t) => t.id === valeur);
+
 export const readTempo = (): Tempo => {
   const raw = stored(SETTINGS_KEYS.tempo);
-  return TEMPOS.some((t) => t.id === raw) ? (raw as Tempo) : "normal";
+  return estTempo(raw) ? raw : "normal";
 };
 export const writeTempo = (id: Tempo) => write(SETTINGS_KEYS.tempo, id);
 
