@@ -105,7 +105,7 @@ test("la dernière question s'annonce avant de se dérouler", async ({ page }) =
   // questions, et c'est le moyen le plus court d'arriver à la dernière — ce
   // qui est tout l'objet de ce parcours.
   await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/debug?onglet=projecteur");
+  await page.goto("/debug?onglet=eprouver");
   await page.getByRole("button", { name: "Ouvrir le reveal" }).click();
   await page.waitForURL(/\/duel\/[0-9a-f-]+$/, { timeout: 60_000 });
   await page.getByRole("button", { name: "Lancer le reveal" }).click();
@@ -139,7 +139,7 @@ test("la dernière question s'annonce avant de se dérouler", async ({ page }) =
 
 test("au projecteur, l'explication tient dans sa carte et laisse sa source dehors", async ({ page }) => {
   await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/debug?onglet=projecteur");
+  await page.goto("/debug?onglet=eprouver");
   await page.getByRole("button", { name: "Ouvrir le reveal" }).click();
   await page.waitForURL(/\/duel\/[0-9a-f-]+$/, { timeout: 60_000 });
   await page.getByRole("button", { name: "Lancer le reveal" }).click();
@@ -169,7 +169,7 @@ test("une question interminable ne pousse rien hors de l'écran", async ({ page 
   // C'est cela qu'on mesure, et non un débordement de défilement : la scène du
   // projecteur est en `overflow: hidden`, elle ne déborde jamais, elle escamote.
   await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/debug?onglet=questions");
+  await page.goto("/debug?onglet=corpus");
   // La recherche vit dans l'adresse : la remplir ne suffit pas, il faut la
   // soumettre. Sans ça le parcours ouvrait la première question venue — et
   // ne prouvait rien.

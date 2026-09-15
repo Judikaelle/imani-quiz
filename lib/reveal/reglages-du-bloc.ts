@@ -1,5 +1,5 @@
 import type { CleDeTemps } from "@/lib/duel/reveal-script";
-import type { NomDAnimation, ReglageApparence, ReglageStickers } from "@/lib/reveal/reglage";
+import type { NomDAnimation, ReglageApparence, ReglageRythmes, ReglageStickers } from "@/lib/reveal/reglage";
 import { type BlocDeScene, blocVise } from "@/lib/reveal/vise";
 
 /**
@@ -29,6 +29,8 @@ export interface ChampsDuBloc {
   couleurs: readonly (keyof ReglageApparence)[];
   /** Les temps de sticker et de frappe qui le concernent. */
   stickers: readonly (keyof ReglageStickers)[];
+  /** Les rythmes qui courent à l'intérieur de lui. */
+  rythmes: readonly (keyof ReglageRythmes)[];
   /** Les animations par lesquelles il entre ou respire. */
   animations: readonly NomDAnimation[];
   /**
@@ -54,6 +56,7 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     tailles: [],
     couleurs: [],
     stickers: ["fenetreMs"],
+    rythmes: [],
     animations: ["stinger"],
     sources: ["components/quiz/reveal/stinger.tsx"],
   },
@@ -66,6 +69,7 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     tailles: ["macaronPx", "macaronTexte"],
     couleurs: [],
     stickers: [],
+    rythmes: [],
     animations: ["wobble"],
     sources: ["components/quiz/reveal/macarons.tsx"],
   },
@@ -76,6 +80,7 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     tailles: ["enonceTexte", "blocRayon"],
     couleurs: [],
     stickers: ["frappeDebutMs", "frappeFenetreMs"],
+    rythmes: [],
     animations: ["rise"],
     sources: ["components/quiz/duel-reveal.tsx"],
   },
@@ -86,6 +91,7 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     tailles: ["blocRayon"],
     couleurs: [],
     stickers: [],
+    rythmes: [],
     // La pulsation est le point d'interrogation qui attend la révélation ;
     // l'entrée par le bas, l'explication qui arrive sous la réponse.
     animations: ["pulse", "rise"],
@@ -98,6 +104,7 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     // Les teintes du verdict sont à la capsule, qui est ce qu'elles peignent.
     couleurs: ["couleurMien", "couleurSien"],
     stickers: [],
+    rythmes: [],
     animations: ["pop", "rise"],
     sources: ["components/quiz/reveal/player-column.tsx"],
   },
@@ -107,6 +114,7 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     tailles: [],
     couleurs: ["couleurJuste", "couleurRate"],
     stickers: [],
+    rythmes: [],
     animations: [],
     sources: ["components/quiz/reveal/player-column.tsx"],
   },
@@ -116,6 +124,7 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     tailles: ["scoreTexte"],
     couleurs: [],
     stickers: [],
+    rythmes: [],
     animations: ["gain"],
     sources: ["components/quiz/reveal/score-board.tsx"],
   },
@@ -127,6 +136,7 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     // les termes qui s'ajoutent.
     couleurs: ["couleurMien", "couleurSien"],
     stickers: [],
+    rythmes: ["decompteDecalageMs", "decomptePasMs"],
     animations: ["drop"],
     sources: ["components/quiz/reveal/decompte.tsx"],
   },
@@ -136,6 +146,7 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     tailles: [],
     couleurs: ["couleurMien", "couleurSien"],
     stickers: [],
+    rythmes: ["courseMs", "courseMinMs"],
     animations: ["foulee", "pop", "drop"],
     sources: ["components/quiz/reveal/time-duel.tsx"],
   },
@@ -145,6 +156,7 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     tailles: [],
     couleurs: ["couleurMien", "couleurSien"],
     stickers: [],
+    rythmes: [],
     animations: ["drop"],
     // Deux fichiers : le graphique se dessine dans le sien, mais c'est le
     // projecteur qui lui pose sa classe d'entrée.

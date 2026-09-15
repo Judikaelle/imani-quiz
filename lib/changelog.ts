@@ -136,6 +136,20 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.32.0",
+    date: "2026-09-15",
+    heure: "09:33",
+    pousseur: "Pierre",
+    title: "Debug en quatre portes, et trois curseurs qui servent enfin",
+    entries: [
+      { kind: "correctif", text: "**Trois curseurs du Banc ne changeaient rien à ce qu'on regardait.** La fenêtre d'un sticker et les deux temps de la frappe étaient lus sur le profil livré, hors du composant : on les tournait, le profil changeait, la scène restait la même. Trois curseurs pour rien, c'est-à-dire pire que trois curseurs absents." },
+      { kind: "correctif", text: "**Le Banc dessinait deux couches de macarons** — celle du brouillon dans le cadre, et celle du profil livré par-dessus toute la page." },
+      { kind: "ajout", text: "**Quatre temps du reveal entrent dans le profil** : le décalage entre les deux additions, le pas de l'addition, la durée de la course des temps et son plancher. Ils vivaient en dur dans trois composants — le Banc existe pour régler le rythme du reveal, et ceux-là demandaient encore d'éditer le code." },
+      { kind: "changement", text: "**Debug passe de neuf onglets à quatre** : Régler, Éprouver, Corpus, Système. Trois se recouvraient — « Projecteur » et « Récapitulatif » étaient le même formulaire au bouton près, « Corpus » et « Questions » deux vues du même sujet. Les quatre outils d'épreuve se choisissent dedans, un à la fois, et toutes les anciennes adresses continuent de mener où elles menaient." },
+      { kind: "correctif", text: "**Le debug ne paie plus les huit comptages du corpus sur tous ses onglets**, Banc compris — c'est-à-dire là où ils ne servaient à rien." },
+    ],
+  },
+  {
     version: "0.31.4",
     date: "2026-09-14",
     heure: "23:41",

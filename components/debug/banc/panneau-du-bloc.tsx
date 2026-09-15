@@ -5,12 +5,14 @@ import { ChampCss, CurseurValeur, Groupe } from "@/components/debug/banc/control
 import type { CleDeTemps } from "@/lib/duel/reveal-script";
 import {
   BORNES_DE_LAPPARENCE,
+  BORNES_DU_RYTHME,
   BORNES_DUNE_ANIMATION,
   BORNES_DU_STICKER,
   BORNES_DU_TEMPS,
   MOT_DE_LANIMATION,
   MOT_DE_LAPPARENCE,
   MOT_DU_PLACEMENT,
+  MOT_DU_RYTHME,
   MOT_DU_STICKER,
   MOT_DU_TEMPS,
 } from "@/lib/reveal/lexique";
@@ -159,8 +161,24 @@ export function PanneauDuBloc({
         </Groupe>
       )}
 
-      {champs.stickers.length > 0 && (
+      {(champs.stickers.length > 0 || champs.rythmes.length > 0) && (
         <Groupe titre="Son rythme">
+          {/* Les deux familles sous un seul titre : ce sont des durées qui
+              courent À L'INTÉRIEUR du bloc, par opposition aux temps du
+              scénario, qui disent combien de temps il reste à l'écran. Les
+              séparer aurait donné deux sections d'un curseur chacune. */}
+          {champs.rythmes.map((cle) => (
+            <CurseurValeur
+              key={cle}
+              libelle={MOT_DU_RYTHME[cle].nom}
+              quoi={MOT_DU_RYTHME[cle].quoi}
+              cle={bloc}
+              valeur={reglage.rythmes[cle]}
+              defaut={REGLAGE_DEFAUT.rythmes[cle]}
+              {...BORNES_DU_RYTHME[cle]}
+              onChange={(v) => onChange({ ...reglage, rythmes: { ...reglage.rythmes, [cle]: v } })}
+            />
+          ))}
           {champs.stickers.map((cle) => (
             <CurseurValeur
               key={cle}

@@ -1,8 +1,8 @@
 "use client";
 
 import type { CleDeTemps } from "@/lib/duel/reveal-script";
-import { REGLAGE_DEFAUT, type ReglageStickers, type ReglageReveal, type ReglageTemps } from "@/lib/reveal/reglage";
-import { BORNES_DU_STICKER, BORNES_DU_TEMPS, MOT_DU_STICKER, MOT_DU_TEMPS } from "@/lib/reveal/lexique";
+import { REGLAGE_DEFAUT, type ReglageReveal, type ReglageTemps } from "@/lib/reveal/reglage";
+import { BORNES_DU_TEMPS, MOT_DU_TEMPS } from "@/lib/reveal/lexique";
 import type { Vise } from "@/lib/reveal/vise";
 import { CurseurValeur, Groupe } from "@/components/debug/banc/controles";
 
@@ -15,6 +15,13 @@ import { CurseurValeur, Groupe } from "@/components/debug/banc/controles";
  * séparément. On règle en descendant.
  */
 /**
+ * Les temps DU SCÉNARIO, et eux seuls.
+ *
+ * La fenêtre d'un sticker et la frappe de l'énoncé vivaient ici aussi. Ce sont
+ * des rythmes internes, pas des temps du déroulé, et ils ont leur onglet
+ * depuis qu'on peut ouvrir les stickers sans en attraper un au vol. Les
+ * laisser aux deux endroits donnait les mêmes trois curseurs par deux chemins.
+ *
  * L'ordre des curseurs, et rien d'autre.
  *
  * Les noms et les phrases sont dans lib/reveal/lexique.ts : le même réglage
@@ -23,7 +30,6 @@ import { CurseurValeur, Groupe } from "@/components/debug/banc/controles";
  */
 const ORDINAIRE: (keyof ReglageTemps)[] = ["question", "revelation", "points"];
 const CIRCONSTANCE: (keyof ReglageTemps)[] = ["frise", "courbe", "courbeDepassement", "dernierAppel"];
-const STICKERS: (keyof ReglageStickers)[] = ["fenetreMs", "frappeDebutMs", "frappeFenetreMs"];
 const PARI_PERDU: (keyof ReglageTemps["pariPerdu"])[] = ["miseDuHardi", "reponseDuHardi", "verdict", "lAutreJoueur", "points"];
 const EXTREMES: (keyof ReglageTemps["extremes"])[] = ["premiereMise", "secondeMise", "reponses", "verdict", "points"];
 
@@ -44,8 +50,6 @@ export function PanneauTemps({
 }) {
   const poserTemps = (cle: keyof ReglageTemps, v: number) =>
     onChange({ ...reglage, temps: { ...reglage.temps, [cle]: v } });
-  const poserSticker = (cle: keyof ReglageStickers, v: number) =>
-    onChange({ ...reglage, stickers: { ...reglage.stickers, [cle]: v } });
 
   return (
     <div className="flex flex-col gap-7">
@@ -82,24 +86,6 @@ export function PanneauTemps({
             onVise={onVise}
             cible={{ quoi: "temps", cle: cle as CleDeTemps }}
             employe={employes.has(cle)}
-            vise={vise}
-          />
-        ))}
-      </Groupe>
-
-      <Groupe titre="Les stickers et la frappe">
-        {STICKERS.map((cle) => (
-          <CurseurValeur
-            key={cle}
-            libelle={MOT_DU_STICKER[cle].nom}
-            quoi={MOT_DU_STICKER[cle].quoi}
-            cle="sticker"
-            valeur={reglage.stickers[cle]}
-            defaut={REGLAGE_DEFAUT.stickers[cle]}
-            {...BORNES_DU_STICKER}
-            onChange={(v) => poserSticker(cle, v)}
-            onVise={onVise}
-            cible={{ quoi: "stickers", cle }}
             vise={vise}
           />
         ))}

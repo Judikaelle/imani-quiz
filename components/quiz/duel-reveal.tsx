@@ -45,17 +45,6 @@ import { CONFIDENCE_RANK } from "@/lib/quiz/confidence";
 /** Le sticker qui annonce la dernière question. Son titre sert aussi de clé de décollement. */
 const DERNIERE_QUESTION = "Dernière question !";
 
-/**
- * Le timing de la frappe et des stickers vient du profil actif — voir
- * lib/reveal/reglage.ts. Renommés à la volée plutôt que lus à chaque usage :
- * ces trois nombres se lisaient déjà sous ces noms-là dans tout le fichier.
- */
-const {
-  frappeDebutMs: TYPING_START_MS,
-  frappeFenetreMs: TYPING_WINDOW_MS,
-  fenetreMs: STINGER_MS,
-} = REGLAGE_ACTIF.stickers;
-
 export function DuelReveal({
   state,
   isHost,
@@ -121,6 +110,21 @@ export function DuelReveal({
   reglage?: ReglageReveal;
 }) {
   const reglage = reglageDonne ?? REGLAGE_ACTIF;
+  /*
+   * Le timing de la frappe et des stickers, pris sur le réglage REÇU.
+   *
+   * Ces trois nombres se lisaient hors du composant, sur le profil livré :
+   * `const { … } = REGLAGE_ACTIF.stickers` au niveau du module. En partie cela
+   * ne se voyait pas — c'est le même profil. Au banc d'essai, si : on tournait
+   * « un sticker à l'écran », « avant la frappe », « durée de la frappe », le
+   * profil changeait, et la scène ne bougeait pas. Trois curseurs pour rien,
+   * c'est-à-dire pire que trois curseurs absents.
+   */
+  const {
+    frappeDebutMs: TYPING_START_MS,
+    frappeFenetreMs: TYPING_WINDOW_MS,
+    fenetreMs: STINGER_MS,
+  } = reglage.stickers;
   const apparence = reglage.apparence;
   const placements = reglage.placements;
   const results = state.results ?? [];
@@ -148,6 +152,17 @@ export function DuelReveal({
   const [tornCard, setTornCard] = useState<string | null>(null);
 
   /**
+   * L'horloge est-elle imposée ? Alors c'est le banc d'essai qui la tient.
+   *
+   * Deux comportements en dépendent, et les nommer ensemble évite de les
+   * découvrir séparément : les stickers ne s'y décollent pas, et les macarons
+   * n'y sont pas dessinés — le banc pose sa propre couche, qu'on attrape à la
+   * souris. Sans cela il y en avait deux à l'écran, celle du brouillon dans le
+   * cadre et celle du profil livré par-dessus toute la page.
+   */
+  const dansLeBanc = elapsedMsImpose !== undefined;
+
+  /**
    * Une horloge imposée ne décolle rien.
    *
    * Décoller est un geste du temps qui passe : la carte s'en va, et la suite
@@ -160,7 +175,7 @@ export function DuelReveal({
    * Là-bas, c'est donc la frise qui décide, seule. La déchirure elle-même se
    * regarde dans l'onglet Animations, qui existe pour ça.
    */
-  const decollable = elapsedMsImpose === undefined;
+  const decollable = !dansLeBanc;
 
   /**
    * Ce qu'on vient de demander, avant que le serveur ne le confirme.
@@ -257,7 +272,7 @@ export function DuelReveal({
   // le Banc s'en sert aussi, et deux exemplaires auraient divergé au premier
   // macaron ajouté.
   const macarons = macaronsRendus(
-    REGLAGE_ACTIF.macarons,
+    reglage.macarons,
     contextesDuProjecteur(
       {
         correctsMien: correctsOf(true),
@@ -596,6 +611,7 @@ export function DuelReveal({
             facteur={facteur}
             apparence={apparence}
             placement={placements.decompte}
+            rythmes={reglage.rythmes}
           />
         )}
 
@@ -617,6 +633,7 @@ export function DuelReveal({
             vainqueur={myBreakdown?.speedBonus ? me : theirBreakdown?.speedBonus ? them : null}
             graine={row.question.id}
             facteur={facteur}
+            rythmes={reglage.rythmes}
             apparence={apparence}
           />
           </div>
@@ -658,10 +675,12 @@ export function DuelReveal({
       {/* L'espace et la croix de la manette font avancer le projecteur sans
           viser un bouton : c'est une séquence qu'on regarde, pas un formulaire
           qu'on remplit. Le geste est le même que le bouton principal. */}
-      {/* Les macarons du profil actif. Leur côté et leur place viennent du
+      {/* Les macarons du profil. Leur côté et leur place viennent du
           catalogue : par défaut les marges, à gauche le joueur et à droite
-          l'adversaire — le même côté que leurs colonnes. */}
-      <CoucheDeMacarons macarons={macarons} placement={placements.macarons} />
+          l'adversaire — le même côté que leurs colonnes.
+
+          Pas au banc : il pose la sienne, qu'on attrape à la souris. */}
+      {!dansLeBanc && <CoucheDeMacarons macarons={macarons} placement={placements.macarons} />}
 
       {/* Sans raccourci au banc : l'espace y avance déjà le curseur, et les
           deux gestes se disputeraient la même touche. */}

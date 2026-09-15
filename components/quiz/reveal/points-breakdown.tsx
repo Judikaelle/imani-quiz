@@ -2,6 +2,7 @@
 
 import type { DuelPointsBreakdown } from "@/lib/duel/scoring";
 import { CONFIDENCE_BY_VALUE } from "@/lib/quiz/confidence";
+import { REGLAGE_ACTIF } from "@/lib/reveal/reglage";
 
 /**
  * D'où viennent les points, terme à terme.
@@ -21,7 +22,8 @@ import { CONFIDENCE_BY_VALUE } from "@/lib/quiz/confidence";
  * d'animation : aucun minuteur, donc rien qui puisse se désynchroniser d'un
  * écran à l'autre — les deux joueurs regardent la même chose au même instant.
  */
-const PAS_MS = 220;
+/** Le pas par défaut, quand personne ne le donne : celui du profil livré. */
+const PAS_DEFAUT = REGLAGE_ACTIF.rythmes.decomptePasMs;
 
 interface Terme {
   quoi: string;
@@ -60,12 +62,15 @@ export function PointsBreakdown({
   /** Décale toute la ligne, pour que les deux joueurs ne s'additionnent pas en même temps. */
   retardMs = 0,
   facteur = 1,
+  pasMs = PAS_DEFAUT,
 }: {
   detail: DuelPointsBreakdown;
   tone: string;
   retardMs?: number;
   /** Le rythme du projecteur : les termes s'écrivent à la même vitesse que le reste. */
   facteur?: number;
+  /** Le pas d'un terme au suivant, réglé au profil. */
+  pasMs?: number;
 }) {
   const termes = termesDe(detail);
   const net = detail.points - detail.saignee;
@@ -76,7 +81,7 @@ export function PointsBreakdown({
         <span
           key={terme.quoi}
           className="duel-rise inline-flex items-baseline gap-1 rounded-full bg-accent px-2 py-0.5"
-          style={{ animationDelay: `${retardMs + i * PAS_MS * facteur}ms` }}
+          style={{ animationDelay: `${retardMs + i * pasMs * facteur}ms` }}
         >
           <span className="text-muted-foreground">{terme.quoi}</span>
           <span
@@ -89,7 +94,7 @@ export function PointsBreakdown({
       ))}
       <span
         className="duel-pop ml-auto text-xl font-black tabular-nums"
-        style={{ color: tone, animationDelay: `${retardMs + termes.length * PAS_MS * facteur}ms` }}
+        style={{ color: tone, animationDelay: `${retardMs + termes.length * pasMs * facteur}ms` }}
       >
         {signe(net)}
       </span>

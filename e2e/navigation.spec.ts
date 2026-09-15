@@ -84,15 +84,18 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Corpus" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Parties" })).toBeVisible();
 
-  await sections.getByRole("link", { name: "Questions" }).click();
-  await expect(page).toHaveURL(/onglet=questions/);
+  // La fouille vit sous les chiffres, dans la même section : on lit « douze
+  // vérifiées sans astuce », et on veut les douze sans changer d'écran.
   await expect(page.getByPlaceholder(/Chercher dans l'énoncé/)).toBeVisible();
   await page.getByRole("link", { name: "Vérifiées sans astuce" }).click();
   await expect(page).toHaveURL(/statut=sans-astuce/);
 
-  // Le contrôle élément par élément vit dans l'onglet Animations : on y
-  // regarde une pièce isolée, là où « Projecteur » ouvre une vraie partie.
-  await sections.getByRole("link", { name: "Animations" }).click();
+  // Le contrôle élément par élément vit dans « Éprouver », avec le reste de
+  // ce qu'on monte pour regarder : une partie fabriquée, un match, un barème.
+  await sections.getByRole("link", { name: "Éprouver" }).click();
+  // Un outil à la fois : la section s'ouvre sur la partie fabriquée, et les
+  // pièces se demandent.
+  await page.getByRole("link", { name: "Les pièces du reveal" }).click();
   await expect(page.getByRole("button", { name: "la-chatte" })).toBeVisible();
   await page.getByRole("button", { name: "double-faute" }).click();
   await expect(page.getByText(/sticker « /)).toBeVisible();
@@ -101,7 +104,7 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
 
   // Une question se joue depuis sa fiche : le seul chemin pour la voir rendue
   // en jeu sans attendre qu'elle tombe au tirage.
-  await page.getByRole("navigation", { name: "Sections du debug" }).getByRole("link", { name: "Questions" }).click();
+  await page.getByRole("navigation", { name: "Sections du debug" }).getByRole("link", { name: "Corpus" }).click();
   const fiche = page.locator("details").first();
   await fiche.click();
   await fiche.getByRole("button", { name: "Jouer cette question" }).click();
@@ -115,14 +118,14 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
   await expect(page.getByText(/chrono · debug/)).toBeVisible({ timeout: 40_000 });
   await expect(page.getByText("clic proposition")).toBeVisible();
 
-  await page.goto("/debug?onglet=playoffs");
+  await page.goto("/debug?onglet=eprouver&outil=playoffs");
   // Le vrai résumé de match, dont on décide l'issue manche par manche.
   await expect(page.getByRole("button", { name: /^Manche 1/ })).toBeVisible();
   await expect(page.getByText(/verdict : /)).toBeVisible();
 
-  await page.getByRole("navigation", { name: "Sections du debug" }).getByRole("link", { name: "Barème" }).click();
-  // Le barème calcule avec la vraie fonction du jeu : une réponse instantanée
-  // en série vaut forcément plus que zéro.
+  // Le barème est un outil de la même section : il calcule avec la vraie
+  // fonction du jeu, et une réponse instantanée en série vaut plus que zéro.
+  await page.getByRole("link", { name: "Le barème" }).click();
   await expect(page.getByText("points pour cette réponse")).toBeVisible();
 });
 
@@ -130,7 +133,7 @@ test("le debug ouvre aussi le récapitulatif, sans traverser le projecteur", asy
   // Le pendant du parcours ci-dessous : l'écran de fin se regarde souvent, et
   // le traverser à chaque essai coûtait une minute pour trois secondes.
   await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/debug?onglet=recap");
+  await page.goto("/debug?onglet=eprouver");
   await page.getByRole("button", { name: "Ouvrir le récapitulatif" }).click();
   await page.waitForURL(/\/duel\/[0-9a-f-]+\?recap=1$/, { timeout: 60_000 });
   await expect(page.getByRole("heading", { name: /Victoire|Défaite|Égalité/ })).toBeVisible({ timeout: 30_000 });
@@ -144,8 +147,8 @@ test("le debug fabrique une partie et ouvre son vrai reveal", async ({ page }) =
   // écrite dans les mêmes tables qu'une vraie doit s'ouvrir sur /duel/…, et
   // son projecteur doit se lancer comme celui d'une partie jouée.
   await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/debug?onglet=projecteur");
-  await expect(page.getByRole("heading", { name: "Ouvrir un vrai projecteur" })).toBeVisible();
+  await page.goto("/debug?onglet=eprouver");
+  await expect(page.getByRole("heading", { name: "Une partie fabriquée" })).toBeVisible();
 
   await page.getByRole("button", { name: "🎲 Randomiser" }).click();
   await page.getByRole("button", { name: "Ouvrir le reveal" }).click();
