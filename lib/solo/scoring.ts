@@ -1,5 +1,5 @@
 import { DUEL_STAKE_GRACE_SECONDS } from "@/lib/duel/chrono";
-import { type DuelPointsBreakdown, questionPoints, tempsDeReponse } from "@/lib/duel/scoring";
+import { type DuelQuestionRecord, questionPoints, tempsDeReponse } from "@/lib/duel/scoring";
 import type { Confidence } from "@/lib/quiz/confidence";
 
 /**
@@ -32,7 +32,7 @@ export interface BilanSeance {
   meilleureSerie: number;
   /** Temps moyen d'engagement, sur les questions répondues. */
   moyenneMs: number | null;
-  detail: Map<string, DuelPointsBreakdown>;
+  detail: Map<string, DuelQuestionRecord>;
 }
 
 /**
@@ -49,7 +49,7 @@ export function scoreSeance(
   limitMsFor: (questionId: string) => number,
 ): BilanSeance {
   const parQuestion = new Map(reponses.map((r) => [r.questionId, r]));
-  const detail = new Map<string, DuelPointsBreakdown>();
+  const detail = new Map<string, DuelQuestionRecord>();
   const temps: number[] = [];
   let points = 0;
   let justes = 0;
@@ -74,8 +74,8 @@ export function scoreSeance(
         limitMs,
       });
       const saignee = Math.min(brut.saignee, points);
-      detail.set(qid, { ...brut, saignee });
       points = points - saignee + brut.points;
+      detail.set(qid, { ...brut, saignee, cumul: points });
       continue;
     }
 
@@ -98,8 +98,8 @@ export function scoreSeance(
       limitMs,
     });
     const saignee = Math.min(brut.saignee, points);
-    detail.set(qid, { ...brut, saignee });
     points = points - saignee + brut.points;
+    detail.set(qid, { ...brut, saignee, cumul: points });
   }
 
   return {

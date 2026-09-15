@@ -2,7 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { activeGroup, revealScript, shownAt, stepAt, stepBoundaries, type RevealFacts } from "./reveal-script";
+import { activeGroup, debutDe, revealScript, shownAt, stepAt, stepBoundaries, type RevealFacts } from "./reveal-script";
 import { REGLAGE_DEFAUT } from "@/lib/reveal/reglage";
 
 // Every case below is checked by hand against revealScript()'s branch
@@ -193,6 +193,26 @@ describe("stepAt / stepBoundaries", () => {
 
   it("se bloque sur le dernier temps au-delà de la durée totale", () => {
     assert.equal(stepAt(script, script.totalMs + 10_000), script.steps.length - 1);
+  });
+
+  it("debutDe donne l'instant exact où un bloc paraît", () => {
+    // Le Banc s'en sert pour placer la course et le décompte dans le temps du
+    // scénario plutôt que dans celui de leur montage : un temps faux d'un
+    // cran, et la course repartirait de zéro au milieu.
+    for (const quoi of ["points", "answer"] as const) {
+      const debut = debutDe(script, quoi);
+      assert.notEqual(debut, null, `« ${quoi} » devrait paraître dans ce scénario`);
+      assert.equal(shownAt(script, stepAt(script, debut!))[quoi], true, `« ${quoi} » n'est pas là à son début`);
+      if (debut! > 0) {
+        assert.equal(shownAt(script, stepAt(script, debut! - 1))[quoi], false, `« ${quoi} » était déjà là avant`);
+      }
+    }
+  });
+
+  it("debutDe ne promet rien d'un bloc que le scénario ne montre pas", () => {
+    // La courbe ne ferme que la dernière question : ailleurs, il n'y a pas
+    // d'instant à donner, et rendre zéro la ferait paraître d'emblée.
+    assert.equal(debutDe(script, "chart"), null);
   });
 
   it("stepBoundaries a un point de plus que de temps, cumulés dans l'ordre et se terminant à totalMs", () => {

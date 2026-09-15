@@ -69,10 +69,13 @@ export function ligneDeResultat(q: QuestionDuBanc, enonce: string): DuelResultRo
     guestMs: q.facts.msB,
     hostPoints: q.ptsMien,
     guestPoints: q.ptsSien,
-    // Le détail terme à terme n'est pas fabriqué : le Banc règle le rythme et
-    // l'apparence, et une ventilation inventée se donnerait pour un calcul.
-    hostBreakdown: null,
-    guestBreakdown: null,
+    hostTotal: q.apresMien,
+    guestTotal: q.apresSien,
+    // Le détail terme à terme vient du vrai barème, comme les points : sans
+    // lui le décompte du Banc s'affichait vide, et on ne pouvait pas régler le
+    // pas d'une addition qui ne s'écrivait pas.
+    hostBreakdown: q.detailMien,
+    guestBreakdown: q.detailSien,
     hostConfidence: q.facts.stakeA,
     guestConfidence: q.facts.stakeB,
     hostChoice: choixDe(q.facts.correctA, question),

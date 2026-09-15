@@ -136,6 +136,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.33.4",
+    date: "2026-09-15",
+    heure: "12:41",
+    pousseur: "Pierre",
+    title: "Le projecteur compte comme le jeu",
+    entries: [
+      { kind: "correctif", text: "**Le projecteur annonçait un score que la partie ne comptait pas.** Le tableau, la courbe et la liste du récapitulatif additionnaient les points bruts de chaque question — sans la saignée, qui se prélève sur le score et non sur la question. Un duel pouvait s'afficher 62 à 44 au projecteur, puis 41 à 44 au récapitulatif : **le dernier sticker couronnait qui avait perdu**. Un seul cumul désormais, celui du barème." },
+      { kind: "correctif", text: "**Un sticker décollé emportait un autre sticker, plus tard dans la partie.** Le projecteur retenait le titre de la carte, or les titres se répètent — « Personne », « Pari perdu », « Photo-finish ». Dans un duel de dix questions, cliquer une carte en supprimait une autre **neuf fois sur dix**. Une carte appartient maintenant à sa question." },
+      { kind: "changement", text: "**Au Banc, la course des temps et le décompte se parcourent enfin.** Ils s'animaient depuis leur apparition : tirer le curseur dessus ne montrait que la fin, soit 36 % de la durée d'une question — précisément les deux blocs dont le Banc règle le rythme. Et le décompte y affiche ses termes, qu'il laissait vides." },
+      { kind: "correctif", text: "**Les macarons se désignent sur la scène du Banc**, comme les neuf autres blocs ; et le sticker ne s'y entoure plus en triple." },
+    ],
+  },
+  {
     version: "0.33.3",
     date: "2026-09-15",
     heure: "12:10",

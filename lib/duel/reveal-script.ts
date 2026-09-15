@@ -348,6 +348,25 @@ export function stepBoundaries(script: RevealScript): number[] {
   return out;
 }
 
+/**
+ * Le temps du scénario où un bloc paraît — zéro s'il est là depuis le début,
+ * `null` si ce scénario ne le montre jamais.
+ *
+ * Deux blocs s'animent sur une durée à eux : la course des temps et le
+ * décompte qui s'écrit terme à terme. Tant qu'ils partaient de leur montage —
+ * une boucle d'images pour l'une, un délai d'animation CSS pour l'autre — le
+ * Banc ne pouvait pas se placer dedans : on voyait le début en arrivant, puis
+ * l'état final, et rien entre les deux. Soit 36 % de la durée d'une question,
+ * précisément les deux blocs dont il règle le rythme.
+ *
+ * Leur donner leur propre départ suffit : le reste est une soustraction.
+ */
+export function debutDe(script: RevealScript, quoi: keyof RevealShown): number | null {
+  const rang = script.steps.findIndex((s) => s.add[quoi]);
+  if (rang < 0) return null;
+  return stepBoundaries(script)[rang];
+}
+
 /** Which step is running at `elapsedMs`, clamped to the last one. */
 export function stepAt(script: RevealScript, elapsedMs: number): number {
   const at = stepBoundaries(script);

@@ -13,6 +13,7 @@
 import { revealScript, type RevealFacts, type RevealScript, stepBoundaries } from "@/lib/duel/reveal-script";
 import { questionPoints } from "@/lib/duel/scoring";
 import { serieALaQuestion } from "@/lib/duel/serie";
+import type { DuelPointsBreakdown } from "@/lib/duel/scoring";
 import type { ReglageJoueur, ReglageQuestion } from "@/lib/debug/reveal";
 import type { ReglageTemps } from "@/lib/reveal/reglage";
 
@@ -23,6 +24,17 @@ export interface QuestionDuBanc {
   bornes: number[];
   ptsMien: number;
   ptsSien: number;
+  /**
+   * Le détail terme à terme, du vrai barème.
+   *
+   * Il n'était pas fabriqué, « une ventilation inventée se donnerait pour un
+   * calcul ». Elle ne l'est pas : `questionPoints` est la fonction du jeu, et
+   * c'est déjà elle qui donne les points ci-dessus. La laisser de côté rendait
+   * le décompte vide au Banc — deux noms, deux avatars, et rien à régler dans
+   * la page qui règle le pas de l'addition.
+   */
+  detailMien: DuelPointsBreakdown;
+  detailSien: DuelPointsBreakdown;
   avantMien: number;
   avantSien: number;
   apresMien: number;
@@ -52,7 +64,14 @@ export function fabriquerPartie(
     const lesDeuxJustes = correctsMien[i] === true && correctsSien[i] === true;
     const plusRapide = (a: number | null, b: number | null) => a !== null && b !== null && a < b;
 
-    const points = (j: ReglageJoueur, corrects: (boolean | null)[], vite: boolean) =>
+    /**
+     * Le net d'une question : ses points moins ce que le temps a pris.
+     *
+     * Le brut se cumulait ici, comme il se cumulait au projecteur — et le Banc
+     * affichait donc le même total faux que le jeu. Le plafond par le score
+     * courant est celui de scorePlayer : on ne prend pas ce qui n'existe pas.
+     */
+    const detailDe = (j: ReglageJoueur, corrects: (boolean | null)[], vite: boolean) =>
       questionPoints({
         correct: justesse(j) === true,
         confidence: j.ms === null ? null : j.confiance,
@@ -60,10 +79,15 @@ export function fabriquerPartie(
         speedBonus: lesDeuxJustes && vite,
         answeredAtMs: j.ms,
         limitMs,
-      }).points;
+      });
 
-    const ptsMien = points(r.moi, correctsMien, plusRapide(r.moi.ms, r.lui.ms));
-    const ptsSien = points(r.lui, correctsSien, plusRapide(r.lui.ms, r.moi.ms));
+    const detailMien = detailDe(r.moi, correctsMien, plusRapide(r.moi.ms, r.lui.ms));
+    const detailSien = detailDe(r.lui, correctsSien, plusRapide(r.lui.ms, r.moi.ms));
+    // Le net, plafonné par le score courant comme dans scorePlayer : on ne
+    // prend pas ce qui n'existe pas. Le brut se cumulait ici comme il se
+    // cumulait au projecteur, et le Banc affichait le même total faux.
+    const ptsMien = detailMien.points - Math.min(detailMien.saignee, cumulMien);
+    const ptsSien = detailSien.points - Math.min(detailSien.saignee, cumulSien);
 
     const avantMien = cumulMien;
     const avantSien = cumulSien;
@@ -95,6 +119,8 @@ export function fabriquerPartie(
       bornes: stepBoundaries(script),
       ptsMien,
       ptsSien,
+      detailMien,
+      detailSien,
       avantMien,
       avantSien,
       apresMien: cumulMien,

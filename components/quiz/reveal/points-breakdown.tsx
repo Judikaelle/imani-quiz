@@ -63,6 +63,7 @@ export function PointsBreakdown({
   retardMs = 0,
   facteur = 1,
   pasMs = PAS_DEFAUT,
+  depuisMs = null,
 }: {
   detail: DuelPointsBreakdown;
   tone: string;
@@ -71,17 +72,34 @@ export function PointsBreakdown({
   facteur?: number;
   /** Le pas d'un terme au suivant, réglé au profil. */
   pasMs?: number;
+  /**
+   * Depuis combien de temps l'addition est à l'écran, dans le temps du scénario.
+   *
+   * Absent en partie : les termes arrivent par leur seul délai d'animation, et
+   * c'est ce qui les garde synchrones d'un écran à l'autre sans minuteur.
+   *
+   * Donné au Banc, où le temps ne passe pas. Le délai CSS part du montage, si
+   * bien que se placer au milieu de l'addition ne montrait que sa fin — dans
+   * la page même qui règle le pas et le décalage entre les deux joueurs.
+   */
+  depuisMs?: number | null;
 }) {
   const termes = termesDe(detail);
   const net = detail.points - detail.saignee;
+  const quand = (i: number) => retardMs + i * pasMs * facteur;
+  // Position donnée : un terme est là quand son tour est passé, et le délai
+  // d'animation retombe à zéro — il a déjà servi à décider de sa présence.
+  const du = (i: number) => depuisMs === null || depuisMs >= quand(i);
+  const delai = (i: number) => (depuisMs === null ? quand(i) : 0);
 
   return (
     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
-      {termes.map((terme, i) => (
+      {termes.map((terme, i) =>
+        !du(i) ? null : (
         <span
           key={terme.quoi}
           className="duel-rise inline-flex items-baseline gap-1 rounded-full bg-accent px-2 py-0.5"
-          style={{ animationDelay: `${retardMs + i * pasMs * facteur}ms` }}
+          style={{ animationDelay: `${delai(i)}ms` }}
         >
           <span className="text-muted-foreground">{terme.quoi}</span>
           <span
@@ -91,13 +109,16 @@ export function PointsBreakdown({
             {signe(terme.valeur)}
           </span>
         </span>
-      ))}
-      <span
-        className="duel-pop ml-auto text-xl font-black tabular-nums"
-        style={{ color: tone, animationDelay: `${retardMs + termes.length * pasMs * facteur}ms` }}
-      >
-        {signe(net)}
-      </span>
+        ),
+      )}
+      {du(termes.length) && (
+        <span
+          className="duel-pop ml-auto text-xl font-black tabular-nums"
+          style={{ color: tone, animationDelay: `${delai(termes.length)}ms` }}
+        >
+          {signe(net)}
+        </span>
+      )}
     </div>
   );
 }
