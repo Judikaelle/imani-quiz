@@ -26,6 +26,7 @@ export function MachineAEcrire({
   depuisMs,
   fenetreMs,
   debutMs,
+  imposee = false,
   className,
 }: {
   texte: string;
@@ -33,6 +34,18 @@ export function MachineAEcrire({
   depuisMs: number;
   fenetreMs?: number;
   debutMs?: number;
+  /**
+   * L'horloge est-elle imposée ?
+   *
+   * En partie, `depuisMs` arrive du serveur quelques fois par seconde et le
+   * composant comble l'attente en extrapolant : c'est ce qui fait une frappe
+   * et non une saccade. Au banc d'essai, `depuisMs` EST la position — on la
+   * choisit sur la frise, et elle n'avance que si on l'avance. Extrapoler y
+   * revient à écrire tout seul : on se plaçait au début du reveal, et six
+   * secondes plus tard l'énoncé était écrit en entier sans que rien n'ait
+   * bougé.
+   */
+  imposee?: boolean;
   className?: string;
 }) {
   // L'ancre : la dernière valeur reçue, et l'instant local où elle est
@@ -56,6 +69,9 @@ export function MachineAEcrire({
    * finie, la boucle s'arrête encore — une image, pas soixante par seconde.
    */
   useEffect(() => {
+    // Rien à combler quand l'horloge est donnée : le rendu lit `depuisMs`
+    // directement, et la boucle n'a pas lieu d'être.
+    if (imposee) return;
     ancre.current = { valeur: depuisMs, a: performance.now() };
     let image = 0;
     const boucle = (maintenant: number) => {
@@ -68,9 +84,11 @@ export function MachineAEcrire({
     };
     image = requestAnimationFrame(boucle);
     return () => cancelAnimationFrame(image);
-  }, [depuisMs, texte, fenetreMs, debutMs]);
+  }, [depuisMs, texte, fenetreMs, debutMs, imposee]);
 
-  const { ecrits, fraction } = avanceeDeFrappe(texte, local, fenetreMs, debutMs);
+  // Imposée, l'horloge fait foi telle quelle ; libre, c'est l'extrapolation
+  // qui comble l'attente entre deux nouvelles du serveur.
+  const { ecrits, fraction } = avanceeDeFrappe(texte, imposee ? depuisMs : local, fenetreMs, debutMs);
   const fini = ecrits >= texte.length;
 
   return (
