@@ -5,7 +5,13 @@ import { saigneePour } from "@/lib/duel/scoring";
 import { etatDuTour } from "./tour";
 
 const tour = (elapsedMs: number, extra: { premiere?: boolean; engage?: boolean; timerSeconds?: number } = {}) =>
-  etatDuTour({ elapsedMs, timerSeconds: extra.timerSeconds ?? 15, premiere: extra.premiere ?? false, engage: extra.engage ?? false });
+  etatDuTour({
+    elapsedMs,
+    timerSeconds: extra.timerSeconds ?? 15,
+    lectureMs: DUEL_LECTURE_MS,
+    premiere: extra.premiere ?? false,
+    engage: extra.engage ?? false,
+  });
 
 describe("l'état d'un tour", () => {
   it("garde les propositions fermées tant que l'énoncé se lit", () => {

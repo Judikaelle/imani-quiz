@@ -540,3 +540,44 @@ test("le temps de réponse ne s'affiche que dans la course", async ({ page }) =>
   expect(vuLaCourse, "la course ne s'est jamais montrée").not.toEqual("");
   expect(vuLaCourse.replace(/\s+/g, " ")).toMatch(/a été plus rapide de/);
 });
+
+/**
+ * Les points se lisent dans des bulles, et nulle part ailleurs.
+ *
+ * La course annonçait « +1 » dans sa conclusion : un point donné à un endroit
+ * qui raconte le temps, alors que le décompte juste en dessous existe pour
+ * dire d'où viennent les points. Il n'y est plus, et le décompte porte tous
+ * les siens de la même façon — une pastille de couleur par terme.
+ */
+test("les points du décompte sont des pastilles, et la course n'en donne plus", async ({ page }) => {
+  await ouvrirLeBanc(page);
+  await page.getByLabel("cas joué").selectOption({ label: "Le duel serré" });
+
+  const piste = page.getByRole("slider", { name: "Position dans le reveal" });
+  const max = Math.floor(Number(await piste.getAttribute("max")) / 50) * 50;
+  await piste.fill(String(max));
+  await page.waitForTimeout(400);
+
+  // La course ne donne plus de point : elle dit qui, et de combien.
+  const frise = page.locator('[data-bloc="frise"]');
+  await expect(frise).toBeVisible({ timeout: 15_000 });
+  const course = (await frise.innerText()).replace(/\s+/g, " ");
+  expect(course).toMatch(/a été plus rapide de/);
+  expect(course, "la course distribue encore des points").not.toMatch(/\+1\b/);
+
+  // Chaque terme du décompte porte sa valeur dans une pastille peinte.
+  const decompte = page.locator('[data-bloc="decompte"]');
+  await expect(decompte).toBeVisible({ timeout: 15_000 });
+  // Les feuilles seulement : l'enveloppe du total porte le même texte que la
+  // pastille qu'elle contient, et n'a pas à être peinte elle-même.
+  const fonds = await decompte.locator("span").evaluateAll((spans) =>
+    spans
+      .filter((s) => s.children.length === 0 && /^[+−]\d+$/.test((s.textContent ?? "").trim()))
+      .map((s) => getComputedStyle(s).backgroundColor),
+  );
+  expect(fonds.length, "aucune valeur de point dans le décompte").toBeGreaterThan(2);
+  expect(
+    fonds.filter((f) => f === "rgba(0, 0, 0, 0)" || f === "transparent"),
+    "des points sont écrits sans pastille",
+  ).toEqual([]);
+});

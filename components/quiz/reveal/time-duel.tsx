@@ -227,17 +227,12 @@ export function TimeDuel({
         {gap === 0 ? (
           <span className="text-muted-foreground">Le même temps au dixième — personne ne prend le point.</span>
         ) : (
-          <>
-            ⚡ {premier} a été plus rapide de {formatSeconds(gap)}
-            {vainqueur === premier && (
-              <span
-                className="ml-2 rounded-full px-2 py-0.5 text-sm"
-                style={{ background: "var(--candy-gold)", color: "var(--candy-ink)" }}
-              >
-                +1
-              </span>
-            )}
-          </>
+          /* Le point de vitesse ne s'annonce plus ici.
+             La course raconte le TEMPS ; le décompte, juste en dessous, existe
+             pour dire d'où viennent les points — et il porte celui-ci comme
+             les autres. L'annoncer deux fois, à deux endroits et sous deux
+             formes, revenait à le compter deux fois pour qui lit vite. */
+          <>⚡ {premier} a été plus rapide de {formatSeconds(gap)}</>
         )}
       </p>
     </div>

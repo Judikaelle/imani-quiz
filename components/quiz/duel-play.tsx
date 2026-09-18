@@ -30,7 +30,7 @@ import { AVATAR_KEY } from "@/lib/duel/avatars";
 import { playerName } from "@/lib/duel/display";
 import { ChronoDebug } from "@/components/debug/chrono-debug";
 import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
-import { caracteresTapes, chiffreDuDecompte, depuisDebutDeLecture } from "@/lib/duel/lecture";
+import { caracteresTapes, chiffreDuDecompte, depuisDebutDeLecture, lectureDe } from "@/lib/duel/lecture";
 import { etatDuTour } from "@/lib/duel/tour";
 import { slugsDeMatieres } from "@/lib/quiz/matieres";
 import { melange } from "@/lib/quiz/melange";
@@ -212,6 +212,15 @@ export function DuelPlay({
    * horloge. Quatre battements par seconde suffisent à une barre.
    */
   const elapsedMs = useHorlogePartagee(state?.questionElapsedMs ?? null, state?.currentIndex ?? 0, 250);
+  /**
+   * Le temps de lecture de CETTE question, déduit de son énoncé.
+   *
+   * La même fonction pure tourne côté serveur pour dater le départ (voir
+   * setDuelReady et refereeDuel) : les deux tombent donc sur le même instant
+   * sans avoir à se le dire, et le chrono part quand l'énoncé a fini d'être
+   * lu — pas trois secondes après son apparition, quelle que soit sa longueur.
+   */
+  const lectureMs = lectureDe(state?.question?.question ?? "");
 
   // Le choix part au serveur — l'adversaire doit voir la figure — et reste sur
   // l'appareil pour être reproposé au duel suivant.
@@ -261,7 +270,7 @@ export function DuelPlay({
   // le seul repère commun aux deux joueurs avant que la question n'arrive.
   const countdownLeft =
     playing && state?.questionElapsedMs !== null && state?.currentIndex === 0
-      ? chiffreDuDecompte(elapsedMs, true)
+      ? chiffreDuDecompte(elapsedMs, true, lectureMs)
       : 0;
   const spokenRef = useRef(0);
   useEffect(() => {
@@ -482,13 +491,14 @@ export function DuelPlay({
     } = etatDuTour({
       elapsedMs,
       timerSeconds: etat.timerSeconds,
+      lectureMs,
       premiere: etat.currentIndex === 0,
       engage: etat.myStaked,
     });
     // L'énoncé s'écrit pendant la lecture, comme au projecteur, et reste
     // entier ensuite : le chrono n'a pas à courir sur une phrase incomplète.
     const enonce = etat.question?.question ?? "";
-    const tapes = phase === "reponse" ? enonce.length : caracteresTapes(enonce, depuisDebutDeLecture(elapsedMs));
+    const tapes = phase === "reponse" ? enonce.length : caracteresTapes(enonce, depuisDebutDeLecture(elapsedMs, lectureMs));
 
     body = (
       <div
@@ -628,7 +638,7 @@ export function DuelPlay({
                 texte={question.question}
                 // Figé à la fin une fois le chrono parti : la frappe raconte
                 // la lecture, elle n'a plus rien à dire ensuite.
-                depuisMs={phase === "reponse" ? Number.MAX_SAFE_INTEGER : depuisDebutDeLecture(elapsedMs)}
+                depuisMs={phase === "reponse" ? Number.MAX_SAFE_INTEGER : depuisDebutDeLecture(elapsedMs, lectureMs)}
                 className={`break-words font-extrabold leading-snug ${tailleDEnonce(question.question)}`}
               />
             </div>

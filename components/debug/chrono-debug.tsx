@@ -1,6 +1,6 @@
 "use client";
 
-import { DUEL_LECTURE_MS, phaseDeQuestion } from "@/lib/duel/lecture";
+import { lectureDe, phaseDeQuestion } from "@/lib/duel/lecture";
 import type { DuelState } from "@/lib/duel/queries";
 import { saigneePour } from "@/lib/duel/scoring";
 
@@ -39,7 +39,8 @@ export function ChronoDebug({
 
   const ecoule = elapsedMs;
   const limitMs = state.timerSeconds * 1000;
-  const phase = phaseDeQuestion(ecoule, state.currentIndex === 0);
+  const lectureMs = lectureDe(state.question?.question ?? "");
+  const phase = phaseDeQuestion(ecoule, state.currentIndex === 0, lectureMs);
   // La saignée court depuis la fin du chrono jusqu'à l'engagement — ou
   // jusqu'à maintenant, tant qu'on n'a pas engagé.
   const engageMs = state.myStakedAtMs ?? Math.max(0, ecoule);
@@ -66,7 +67,7 @@ export function ChronoDebug({
 
         <span className="text-muted-foreground">phase</span>
         <span>
-          {phase} · lecture {(-DUEL_LECTURE_MS / 1000).toFixed(1)} s → 0 · chrono {(limitMs / 1000).toFixed(1)} s
+          {phase} · lecture {(-lectureMs / 1000).toFixed(1)} s → 0 · chrono {(limitMs / 1000).toFixed(1)} s
         </span>
 
         <span className="text-muted-foreground">maintenant</span>

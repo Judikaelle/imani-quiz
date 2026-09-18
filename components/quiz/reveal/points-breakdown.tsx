@@ -56,6 +56,29 @@ function signe(valeur: number): string {
   return `${valeur >= 0 ? "+" : "−"}${Math.abs(valeur)}`;
 }
 
+/**
+ * La pastille d'un nombre de points.
+ *
+ * Les valeurs s'écrivaient en texte nu, à côté du terme qui les nomme, et
+ * seule celle du point de vitesse avait droit à une pastille — mais dans la
+ * course, deux blocs plus haut. On lisait donc les points sous deux formes
+ * selon l'endroit où ils tombaient.
+ *
+ * Trois teintes, et pas une de plus : ce qui rapporte, ce qui retranche, et ce
+ * qui ne fait ni l'un ni l'autre — une certitude moyenne vaut zéro, et la
+ * peindre en or la ferait passer pour un gain.
+ */
+function Pastille({ valeur, retranche, teinte }: { valeur: number; retranche?: boolean; teinte?: string }) {
+  const negatif = retranche || valeur < 0;
+  const fond = teinte ?? (negatif ? "var(--candy-lose)" : valeur > 0 ? "var(--candy-gold)" : "var(--accent)");
+  const encre = negatif || teinte ? "#fff" : valeur > 0 ? "var(--candy-ink)" : "var(--muted-foreground)";
+  return (
+    <span className="rounded-full px-1.5 py-0.5 font-black tabular-nums" style={{ background: fond, color: encre }}>
+      {signe(valeur)}
+    </span>
+  );
+}
+
 export function PointsBreakdown({
   detail,
   tone,
@@ -98,25 +121,19 @@ export function PointsBreakdown({
         !du(i) ? null : (
         <span
           key={terme.quoi}
-          className="duel-rise inline-flex items-baseline gap-1 rounded-full bg-accent px-2 py-0.5"
+          className="duel-rise inline-flex items-center gap-1.5 rounded-full bg-accent py-0.5 pl-2 pr-0.5"
           style={{ animationDelay: `${delai(i)}ms` }}
         >
           <span className="text-muted-foreground">{terme.quoi}</span>
-          <span
-            className="font-black tabular-nums"
-            style={{ color: terme.retranche || terme.valeur < 0 ? "var(--candy-lose)" : "var(--foreground)" }}
-          >
-            {signe(terme.valeur)}
-          </span>
+          <Pastille valeur={terme.valeur} retranche={terme.retranche} />
         </span>
         ),
       )}
       {du(termes.length) && (
-        <span
-          className="duel-pop ml-auto text-xl font-black tabular-nums"
-          style={{ color: tone, animationDelay: `${delai(termes.length)}ms` }}
-        >
-          {signe(net)}
+        <span className="duel-pop ml-auto text-xl" style={{ animationDelay: `${delai(termes.length)}ms` }}>
+          {/* Le total porte la couleur du joueur, pas celle d'un gain : c'est
+              ce qui le distingue des termes qu'il additionne. */}
+          <Pastille valeur={net} teinte={tone} />
         </span>
       )}
     </div>
