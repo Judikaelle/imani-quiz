@@ -1,0 +1,14 @@
+# Ce qui n'a rien à monter chez Vercel.
+#
+# Sans ce fichier, une trace Playwright de 126 Mo — laissée dans
+# test-results/ par un parcours tombé — a fait refuser un déploiement avec
+# « File size limit exceeded (100 MB) ». Le message ne nomme pas le fichier,
+# et `.gitignore` ne suffit pas : c'est ce fichier-ci que la CLI regarde.
+#
+# Tout est reconstruit ou jetable : rien ici n'est nécessaire à la
+# construction, qui se fait chez eux à partir des sources.
+test-results
+playwright-report
+data
+coverage
+.next

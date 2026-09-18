@@ -1,5 +1,5 @@
 import { expect, type Locator, test } from "@playwright/test";
-import { deroulerLaCarte, duelContreLeBot, jouerJusquAuProjecteur, repondre, seConnecter } from "./parcours";
+import { deroulerLaCarte, duelContreLeBot, jouerJusquAuProjecteur, porteDuProjecteur, repondre, seConnecter } from "./parcours";
 
 /**
  * Le parcours qui compte : peut-on encore jouer un duel du début à la fin ?
@@ -403,4 +403,35 @@ test("le salon explique comment on marque des points", async ({ page }) => {
 
   // Et le salon est toujours jouable derrière.
   await expect(page.getByRole("button", { name: "Je suis en place" })).toBeVisible();
+});
+
+/**
+ * Le projecteur enchaîne ses cartes tout seul.
+ *
+ * Dix questions, c'est neuf fois « Question suivante » pour voir une séquence
+ * qui se déroule déjà toute seule entre deux clics. La bascule « Auto » les
+ * enchaîne — et la dernière carte garde son clic, parce que « Voir le
+ * résultat » emmène les deux joueurs au récapitulatif.
+ */
+test("le projecteur enchaîne ses cartes quand on le lui demande", async ({ page }) => {
+  await seConnecter(page, "Pierre");
+  await duelContreLeBot(page);
+  await page.getByRole("button", { name: "Je suis en place" }).click();
+  await jouerJusquAuProjecteur(page, 5);
+  await porteDuProjecteur(page).click();
+
+  const compteur = page.getByTestId("compteur-cartes");
+  await expect(compteur).toHaveText("1/5", { timeout: 30_000 });
+
+  // Le seul geste de tout le parcours : allumer la bascule.
+  await page.getByRole("button", { name: "Auto" }).click();
+  await expect(page.getByRole("button", { name: "Auto" })).toHaveAttribute("aria-pressed", "true");
+
+  // Puis plus rien : les cartes s'enchaînent sans qu'on touche à l'écran.
+  await expect(compteur).toHaveText("5/5", { timeout: 120_000 });
+  await expect(page.getByRole("button", { name: "Voir le résultat" })).toBeVisible({ timeout: 30_000 });
+
+  // La dernière, elle, attend toujours une main.
+  await page.waitForTimeout(4_000);
+  await expect(page.getByRole("heading", { name: /Victoire|Défaite|Égalité/ })).toHaveCount(0);
 });
