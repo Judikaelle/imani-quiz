@@ -376,6 +376,41 @@ test("le sticker suit la frise, et un clic ne le fait pas disparaître", async (
 });
 
 /**
+ * Le sticker ne s'efface pas tout seul sous une horloge arrêtée.
+ *
+ * Son animation d'entrée FINIT à opacité zéro — elle raconte toute la vie de
+ * la carte, apparition, pause, effacement — et elle courait sur l'horloge du
+ * navigateur. En partie c'est ce qu'il faut. Au Banc, où l'on s'arrête
+ * justement pour regarder, la carte s'effaçait deux secondes et demie après
+ * s'être posée, frise immobile : on réglait un sticker qui n'était plus là.
+ *
+ * Compter les éléments ne l'attrape pas — la carte reste montée, c'est son
+ * opacité qui tombe. Ce test regarde donc ce qu'on voit, pas ce qui existe.
+ */
+test("le sticker ne s'efface pas tout seul quand la frise est à l'arrêt", async ({ page }) => {
+  await ouvrirLeBanc(page);
+  await page.getByLabel("cas joué").selectOption({ label: "La dernière" });
+
+  const piste = page.getByRole("slider", { name: "Position dans le reveal" });
+  const sticker = page.locator('[data-bloc="stickers"]');
+
+  // Une graduation APRÈS l'entrée de la carte : à zéro, elle est à la première
+  // image de son apparition, donc encore transparente — et c'est juste, puisque
+  // c'est là que la frise est posée.
+  await piste.fill("600");
+  await expect.poll(() => sticker.count(), { timeout: 15_000 }).toBe(1);
+  await expect
+    .poll(() => sticker.evaluate((el) => Number(getComputedStyle(el).opacity)), { timeout: 10_000 })
+    .toBeGreaterThan(0.9);
+
+  // Plus que la durée de l'animation (2,4 s par défaut), sans toucher à la
+  // frise : ce qui était visible doit le rester.
+  await page.waitForTimeout(3500);
+  const opacite = await sticker.evaluate((el) => Number(getComputedStyle(el).opacity));
+  expect(opacite, "le sticker s'est effacé alors que la frise n'avait pas bougé").toBeGreaterThan(0.9);
+});
+
+/**
  * La course et le décompte se parcourent, comme le reste de la scène.
  *
  * Ces deux blocs ont une durée à eux : quatre secondes de course, deux de plus

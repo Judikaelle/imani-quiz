@@ -379,6 +379,8 @@ export function DuelReveal({
   // tête (withLastCallStep). On le décolle comme les autres, et il ne revient
   // pas : `tornCard` retient sa carte, question comprise.
   const cleDe = (titre: string) => cleDeDecollement(row.question.id, titre);
+  /** Quand la fenêtre du sticker d'annonce s'ouvre — l'origine de son animation. */
+  const debutDuSticker = script.stingerAfter === null ? 0 : bounds[script.stingerAfter + 1];
   const lastCallOpen = !!script.lastCall && elapsedMs < bounds[1] && tornCard !== cleDe(DERNIERE_QUESTION);
   const stingerOpen =
     !lastCallOpen &&
@@ -441,6 +443,8 @@ export function DuelReveal({
           playFx={playFx}
           placement={placements.stickers}
           decollable={decollable}
+          // Sa fenêtre s'ouvre en tête de scénario : le temps écoulé EST son âge.
+          depuisMs={dansLeBanc ? elapsedMs : undefined}
           onTear={() => setTornCard(cleDe(DERNIERE_QUESTION))}
         />
       )}
@@ -455,6 +459,7 @@ export function DuelReveal({
           playFx={playFx}
           placement={placements.stickers}
           decollable={decollable}
+          depuisMs={dansLeBanc ? elapsedMs - debutDuSticker : undefined}
           onTear={() => setTornCard(cleDe(headlineCard.title))}
         />
       )}

@@ -136,6 +136,16 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.35.2",
+    date: "2026-09-18",
+    heure: "14:08",
+    pousseur: "Tony",
+    title: "Le sticker attend qu'on le regarde",
+    entries: [
+      { kind: "correctif", text: "**Au Banc d'essai, un sticker d'annonce ne s'efface plus tout seul.** Son animation raconte toute la vie de la carte — elle paraît, tient, puis s'efface — et elle courait sur l'horloge du navigateur : on arrêtait la frise pour régler la carte, et deux secondes et demie plus tard elle avait disparu, frise immobile. Elle est maintenant **posée par la frise** plutôt que déclenchée par elle, comme la course des temps et le décompte : une graduation donne toujours la même image. Rien ne change en partie, où c'est bien l'horloge qui doit commander." },
+    ],
+  },
+  {
     version: "0.35.1",
     date: "2026-09-15",
     heure: "19:18",
