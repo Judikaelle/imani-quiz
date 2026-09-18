@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { DUEL_POINTS_BASE, SAIGNEE_INTERVAL_MS } from "@/lib/duel/scoring";
+import { CroixDeFermeture } from "@/components/ui/croix-de-fermeture";
 import { echelleDeCertitude, paliersDeSaignee, questionRatee, termesDuBareme } from "@/lib/duel/tuto";
 
 /**
@@ -201,17 +202,11 @@ export function TutoDesPoints() {
           className="fixed inset-0 z-[60] grid place-items-center bg-black/70 px-4 py-6"
         >
           <div className="candy-card flex max-h-full w-full max-w-xl flex-col overflow-y-auto p-6 text-left">
-            <div className="mb-1 flex items-baseline justify-between gap-4">
+            <div className="mb-1 flex items-start justify-between gap-4">
               <p className="text-[0.6rem] font-black uppercase tracking-widest text-muted-foreground">
                 Comment on marque des points — {page + 1} sur {PAGES.length}
               </p>
-              <button
-                type="button"
-                onClick={() => setOuvert(false)}
-                className="shrink-0 text-xs text-muted-foreground underline"
-              >
-                Fermer
-              </button>
+              <CroixDeFermeture onFermer={() => setOuvert(false)} />
             </div>
             <h2 id="titre-tuto" className="candy-title mb-3 text-4xl" style={{ color: "var(--candy-gold)" }}>
               {PAGES[page].titre}

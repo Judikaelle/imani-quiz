@@ -435,3 +435,40 @@ test("le projecteur enchaîne ses cartes quand on le lui demande", async ({ page
   await page.waitForTimeout(4_000);
   await expect(page.getByRole("heading", { name: /Victoire|Défaite|Égalité/ })).toHaveCount(0);
 });
+
+/**
+ * Les fenêtres se referment par une croix, et le jeu se tient au milieu.
+ *
+ * Une croix dans un coin se cherche du regard toujours au même endroit ; un
+ * bouton « Fermer » écrit en toutes lettres se lit, donc se confond avec les
+ * autres boutons de la fenêtre, qui eux demandent une décision.
+ *
+ * Et l'écran de jeu était collé en haut : la question, les propositions et la
+ * certitude tenaient dans le tiers supérieur, le reste vide.
+ */
+test("les fenêtres se ferment par une croix, et le jeu est centré", async ({ page }) => {
+  await seConnecter(page, "Pierre");
+  await duelContreLeBot(page);
+
+  await page.getByRole("button", { name: /Comment on marque des points/ }).click();
+  const fenetre = page.getByRole("dialog");
+  await expect(fenetre.getByRole("button", { name: "Fermer" })).toBeVisible();
+  // Nulle part le mot écrit : c'est la croix qui referme.
+  await expect(fenetre.getByText("Fermer", { exact: true })).toHaveCount(0);
+  await fenetre.getByRole("button", { name: "Fermer" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Je suis en place" }).click();
+  await expect(page.getByTestId("proposition").first()).toBeEnabled({ timeout: 40_000 });
+
+  // Le vide au-dessus et le vide en dessous se valent, à une marge près.
+  const bloc = page.locator('[role="progressbar"]').locator("..");
+  const boite = (await bloc.boundingBox())!;
+  const hauteur = await page.evaluate(() => window.innerHeight);
+  const dessus = boite.y;
+  const dessous = hauteur - (boite.y + boite.height);
+  expect(dessous, `${dessous} px sous le bloc pour ${dessus} px au-dessus`).toBeGreaterThan(0);
+  expect(Math.abs(dessus - dessous), `écart haut/bas de ${Math.round(Math.abs(dessus - dessous))} px`).toBeLessThan(
+    hauteur * 0.15,
+  );
+});
