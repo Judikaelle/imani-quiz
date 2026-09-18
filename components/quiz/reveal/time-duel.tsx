@@ -228,7 +228,7 @@ export function TimeDuel({
           <span className="text-muted-foreground">Le même temps au dixième — personne ne prend le point.</span>
         ) : (
           <>
-            ⚡ {formatSeconds(gap)} d&apos;avance pour {premier}
+            ⚡ {premier} a été plus rapide de {formatSeconds(gap)}
             {vainqueur === premier && (
               <span
                 className="ml-2 rounded-full px-2 py-0.5 text-sm"

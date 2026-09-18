@@ -178,10 +178,8 @@ export function ProjecteurPanel() {
               stake={gauche.mise}
               choice="Le lac Tchad"
               correct={gauche.juste}
-              answeredMs={3400}
               showStake
               showChoice
-              showTime
             />
             <PlayerColumn
               key={`d-${prise}`}
@@ -192,10 +190,8 @@ export function ProjecteurPanel() {
               stake={droite.mise}
               choice="Le lac Assal"
               correct={droite.juste}
-              answeredMs={5900}
               showStake
               showChoice
-              showTime
             />
           </div>
         </div>

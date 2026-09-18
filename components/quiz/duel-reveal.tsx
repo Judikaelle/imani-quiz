@@ -602,10 +602,8 @@ export function DuelReveal({
             stake={myStake}
             choice={isHost ? row.hostChoice : row.guestChoice}
             correct={shown.answer ? myCorrect : null}
-            answeredMs={myMs}
             showStake={shown.stakeA}
             showChoice={shown.bubbleA}
-            showTime={shown.points}
           />
 
           <div
@@ -657,10 +655,8 @@ export function DuelReveal({
             stake={theirStake}
             choice={isHost ? row.guestChoice : row.hostChoice}
             correct={shown.answer ? theirCorrect : null}
-            answeredMs={theirMs}
             showStake={shown.stakeB}
             showChoice={shown.bubbleB}
-            showTime={shown.points}
           />
         </div>
 
