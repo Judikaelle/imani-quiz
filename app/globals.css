@@ -886,6 +886,12 @@ button:not(:disabled),
 
 .duel-drop {
   animation: duel-drop var(--duel-drop-duree, 0.7s) var(--duel-drop-courbe, cubic-bezier(0.34, 1.3, 0.5, 1)) both;
+  /* Les images de cette animation posent une `transform`, et `both` fige la
+     dernière POUR TOUJOURS : un bloc placé par le profil ne bougeait pas d'un
+     pixel, l'animation lui prenant la propriété des mains. En composant, les
+     deux cohabitent — la dernière image vaut `none`, donc au repos il ne
+     reste que le placement. */
+  animation-composition: add;
 }
 
 .duel-boing {
