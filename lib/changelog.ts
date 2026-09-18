@@ -136,6 +136,16 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.37.1",
+    date: "2026-09-18",
+    heure: "17:59",
+    pousseur: "Pierre",
+    title: "Le projecteur peut enchaîner tout seul",
+    entries: [
+      { kind: "ajout", text: "**Une bascule « Auto », contre le bouton « Question suivante ».** Dix questions, c'était neuf relances à la main pour une séquence qui se déroule déjà toute seule entre deux clics. Le réglage est retenu sur l'appareil. **La dernière carte garde son clic** : « Voir le résultat » emmène les deux joueurs au récapitulatif, et cette sortie-là se décide." },
+    ],
+  },
+  {
     version: "0.37.0",
     date: "2026-09-18",
     heure: "17:25",
