@@ -414,6 +414,22 @@ test("le salon explique comment on marque des points", async ({ page }) => {
  * résultat » emmène les deux joueurs au récapitulatif.
  */
 test("le projecteur enchaîne ses cartes quand on le lui demande", async ({ page }) => {
+  // Ce parcours joue cinq questions PUIS regarde cinq cartes se dérouler sans
+  // toucher à rien : il est structurellement plus long que les autres, et il a
+  // expiré à 4/5 le jour où la machine travaillait ailleurs. On le dit, plutôt
+  // que de raboter ce qu'il vérifie.
+  test.slow();
+  // Au rythme « Rapide » : cinq cartes au rythme normal frôlent les deux
+  // minutes et demie d'un test, et c'est ce qui l'a fait expirer à 4/5 le
+  // jour où la machine travaillait ailleurs. Ce qu'on vérifie — l'enchaînement
+  // sans un clic — ne dépend pas de la vitesse.
+  await page.addInitScript(() => {
+    try {
+      localStorage.setItem("duel-tempo", "rapide");
+    } catch {
+      /* stockage refusé : le parcours joue au rythme normal, et prend son temps */
+    }
+  });
   await seConnecter(page, "Pierre");
   await duelContreLeBot(page);
   await page.getByRole("button", { name: "Je suis en place" }).click();

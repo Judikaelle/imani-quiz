@@ -798,7 +798,11 @@ export function DuelReveal({
           deux gestes se disputeraient la même touche. */}
       {/* La dernière carte garde son clic : « Voir le résultat » emmène les
           deux joueurs au récapitulatif, et cette sortie-là se décide. */}
-      <AvanceAutomatique actif={auto && !sansCommandes && isHost && done && !last && monVote !== "suite"} onAvancer={() => demander("suite")} />
+      <AvanceAutomatique
+        actif={auto && !sansCommandes && isHost && done && !last && monVote !== "suite"}
+        attenteMs={PAUSE_AVANT_LA_SUITE_MS * facteur}
+        onAvancer={() => demander("suite")}
+      />
 
       {sansCommandes ? null : (
       <RaccourciValider
@@ -829,6 +833,10 @@ export function DuelReveal({
  * `done` tombe quatre cents millisecondes avant la fin du scénario, pour que
  * le bouton s'anime pendant que ça se termine : enchaîner à cet instant
  * couperait la fin de la carte.
+ *
+ * Multipliée par le rythme comme tout le reste du projecteur : à « Rapide »
+ * cette respiration serait la seule chose à garder sa longueur, et elle
+ * pèserait d'autant plus lourd que le reste s'est raccourci.
  */
 const PAUSE_AVANT_LA_SUITE_MS = 1_400;
 
@@ -843,7 +851,15 @@ const PAUSE_AVANT_LA_SUITE_MS = 1_400;
  * tourne : rien ne s'accumule, et couper la bascule en cours de route annule
  * l'avance en attente.
  */
-function AvanceAutomatique({ actif, onAvancer }: { actif: boolean; onAvancer: () => void }) {
+function AvanceAutomatique({
+  actif,
+  attenteMs,
+  onAvancer,
+}: {
+  actif: boolean;
+  attenteMs: number;
+  onAvancer: () => void;
+}) {
   const dernier = useRef(onAvancer);
   useEffect(() => {
     dernier.current = onAvancer;
@@ -851,9 +867,9 @@ function AvanceAutomatique({ actif, onAvancer }: { actif: boolean; onAvancer: ()
 
   useEffect(() => {
     if (!actif) return;
-    const id = window.setTimeout(() => dernier.current(), PAUSE_AVANT_LA_SUITE_MS);
+    const id = window.setTimeout(() => dernier.current(), attenteMs);
     return () => window.clearTimeout(id);
-  }, [actif]);
+  }, [actif, attenteMs]);
 
   return null;
 }
