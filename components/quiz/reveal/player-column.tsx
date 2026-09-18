@@ -87,14 +87,14 @@ export function PlayerColumn({
     >
       <div className="flex items-center gap-3">
         <span
-          className="flex size-10 shrink-0 items-center justify-center rounded-full text-xl"
+          className="flex size-10 shrink-0 items-center justify-center rounded-full text-[1.25em]"
           style={{ background: tone }}
           title={avatarLabel(avatar)}
           aria-hidden="true"
         >
           {avatarEmoji(avatar)}
         </span>
-        <span className="truncate text-lg font-black">{who}</span>
+        <span className="truncate text-[1.125em] font-black">{who}</span>
         {/* Le macaron de série ne vit plus ici : un autocollant se colle et
             reste collé, et celui-ci ne paraissait qu'à l'instant où la série
             rapportait des points. Il est passé dans les marges du projecteur,
@@ -111,10 +111,10 @@ export function PlayerColumn({
       <div className="flex min-h-12 items-center gap-3">
         {showStake && stake && (
           <>
-            <span className="duel-pop text-4xl leading-none" aria-hidden="true">
+            <span className="duel-pop text-[2.25em] leading-none" aria-hidden="true">
               {CONFIDENCE_BY_VALUE[stake].emoji}
             </span>
-            <span className="duel-rise text-xl font-black leading-tight sm:text-2xl" style={{ color: "var(--candy-gold)" }}>
+            <span className="duel-rise text-[1.25em] font-black leading-tight sm:text-[1.5em]" style={{ color: "var(--candy-gold)" }}>
               {CONFIDENCE_BY_VALUE[stake].label}
             </span>
           </>

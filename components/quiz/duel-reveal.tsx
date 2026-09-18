@@ -58,6 +58,7 @@ export function DuelReveal({
   onDone,
   playFx,
   elapsedMsImpose,
+  stickerImpose,
   sansCommandes,
   reglage: reglageDonne,
 }: {
@@ -103,6 +104,8 @@ export function DuelReveal({
    * la pièce la plus délicate du temps réel.
    */
   elapsedMsImpose?: number;
+  /** Garde le sticker à l'écran pendant qu'on le règle. Banc seulement. */
+  stickerImpose?: boolean;
   /** Cache les commandes de partie : le banc a son propre transport. */
   sansCommandes?: boolean;
   /**
@@ -389,14 +392,24 @@ export function DuelReveal({
   const cleDe = (titre: string) => cleDeDecollement(row.question.id, titre);
   /** Quand la fenêtre du sticker d'annonce s'ouvre — l'origine de son animation. */
   const debutDuSticker = script.stingerAfter === null ? 0 : bounds[script.stingerAfter + 1];
-  const lastCallOpen = !!script.lastCall && elapsedMs < bounds[1] && tornCard !== cleDe(DERNIERE_QUESTION);
+  /**
+   * Le sticker reste posé, quelle que soit la frise — au Banc seulement.
+   *
+   * Sa fenêtre dure cinq secondes de scénario, et son animation moins encore :
+   * pour en régler la place ou la teinte, il fallait reposer la frise dessus
+   * après chaque curseur touché. Coché, il ne bouge plus et se montre à une
+   * image où on le voit entier.
+   */
+  const stickerFige = dansLeBanc && stickerImpose === true;
+  const lastCallOpen = !!script.lastCall && (stickerFige || elapsedMs < bounds[1]) && tornCard !== cleDe(DERNIERE_QUESTION);
   const stingerOpen =
     !lastCallOpen &&
     script.stingerAfter !== null &&
     headlineCard !== null &&
-    elapsedMs >= bounds[script.stingerAfter + 1] &&
-    elapsedMs < bounds[script.stingerAfter + 1] + STINGER_MS &&
+    (stickerFige || (elapsedMs >= bounds[script.stingerAfter + 1] && elapsedMs < bounds[script.stingerAfter + 1] + STINGER_MS)) &&
     tornCard !== cleDe(headlineCard.title);
+  /** L'image à laquelle figer la carte : au milieu de son palier, là où elle est entière. */
+  const imageFigee = reglage.animations.stinger.dureeMs * 0.4;
 
   return (
     <>
@@ -452,7 +465,7 @@ export function DuelReveal({
           placement={placements.stickers}
           decollable={decollable}
           // Sa fenêtre s'ouvre en tête de scénario : le temps écoulé EST son âge.
-          depuisMs={dansLeBanc ? elapsedMs : undefined}
+          depuisMs={stickerFige ? imageFigee : dansLeBanc ? elapsedMs : undefined}
           onTear={() => setTornCard(cleDe(DERNIERE_QUESTION))}
         />
       )}
@@ -467,7 +480,7 @@ export function DuelReveal({
           playFx={playFx}
           placement={placements.stickers}
           decollable={decollable}
-          depuisMs={dansLeBanc ? elapsedMs - debutDuSticker : undefined}
+          depuisMs={stickerFige ? imageFigee : dansLeBanc ? elapsedMs - debutDuSticker : undefined}
           onTear={() => setTornCard(cleDe(headlineCard.title))}
         />
       )}

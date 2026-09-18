@@ -68,6 +68,8 @@ export function PanneauDuBloc({
   onChange,
   clesDuScenario,
   onFermer,
+  stickerImpose,
+  onStickerImpose,
 }: {
   bloc: BlocDeScene;
   reglage: ReglageReveal;
@@ -75,6 +77,9 @@ export function PanneauDuBloc({
   /** Les temps du scénario affiché : seuls ceux-là valent d'être proposés. */
   clesDuScenario: readonly CleDeTemps[];
   onFermer: () => void;
+  /** Garde le sticker posé, le temps de le régler — Banc seulement. */
+  stickerImpose?: boolean;
+  onStickerImpose?: (v: boolean) => void;
 }) {
   const champs = CHAMPS_DU_BLOC[bloc];
   const temps = tempsDuBloc(bloc, clesDuScenario);
@@ -94,18 +99,39 @@ export function PanneauDuBloc({
   return (
     <div className="flex flex-col gap-7">
       <div className="flex flex-col gap-1">
-        <div className="flex items-baseline justify-between gap-3">
-          <h2 className="text-lg font-black">{champs.nom}</h2>
+        <div className="flex items-center gap-2">
+          {/* Une flèche, et le nom du bloc à côté : le geste se lit sans le
+              lire. « tous les réglages » disait la destination, pas le retour,
+              et occupait le coin où l'œil cherche d'abord de quoi revenir. */}
           <button
             type="button"
             onClick={onFermer}
-            className="shrink-0 rounded-lg border-2 border-border bg-card px-2 py-1 text-[0.65rem] font-bold text-muted-foreground"
+            aria-label="Revenir à la liste des blocs"
+            title="Revenir à la liste des blocs"
+            className="shrink-0 rounded-lg border-2 border-border bg-card px-2 py-1 text-sm font-black text-muted-foreground"
           >
-            tous les réglages
+            ←
           </button>
+          <h2 className="text-lg font-black">{champs.nom}</h2>
         </div>
         <p className="text-[0.7rem] leading-snug text-muted-foreground">{champs.quoi}</p>
       </div>
+
+      {bloc === "stickers" && onStickerImpose && (
+        // Même geste que « le montrer même si la partie ne le déclenche pas »
+        // côté macarons : sa fenêtre dure cinq secondes de scénario, et son
+        // animation moins encore — sans ça, régler sa place demandait de
+        // reposer la frise dessus après chaque curseur touché.
+        <label className="flex items-center gap-2 text-[0.7rem] text-muted-foreground">
+          <input
+            type="checkbox"
+            checked={stickerImpose === true}
+            onChange={(e) => onStickerImpose(e.target.checked)}
+            style={{ accentColor: "var(--candy-magic)" }}
+          />
+          ne pas le laisser disparaître — pour le régler
+        </label>
+      )}
 
       <Groupe titre="Où il se pose">
         <CurseurValeur libelle={MOT_DU_PLACEMENT.dx.nom} cle={bloc} valeur={placement.dx} defaut={0} min={-100} max={100} pas={1} unite="%" onChange={(dx) => poserPlacement({ ...placement, dx })} />
