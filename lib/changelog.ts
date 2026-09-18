@@ -136,6 +136,20 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.37.2",
+    date: "2026-09-18",
+    heure: "18:20",
+    pousseur: "Tony",
+    title: "Trois curseurs du Banc se mettent enfin à servir",
+    entries: [
+      { kind: "correctif", text: "**« Texte des scores » et « texte des colonnes » agissent enfin.** Les deux posaient bien leur valeur sur le bloc, mais ce qu'il y a dedans — le score, le nom du joueur, la mise — portait des tailles absolues, qui n'héritent de rien. On tournait deux curseurs sans que rien ne bouge, ce qui est pire que deux curseurs absents." },
+      { kind: "correctif", text: "**Le décompte se laisse enfin déplacer.** Son animation d'entrée anime la même propriété que le placement et la fige en dernière image : elle lui prenait la main, et ses trois curseurs ne déplaçaient rien. L'animation et le placement composent maintenant sur le même élément, au lieu de se disputer la propriété." },
+      { kind: "ajout", text: "**Un sticker peut rester posé pendant qu'on le règle** : une case le garde à l'écran quelle que soit la frise. Sa fenêtre dure quelques secondes, son animation moins encore — sans ça, il fallait reposer la frise dessus après chaque curseur touché." },
+      { kind: "changement", text: "**Les blocs disent mieux ce qu'ils sont** : les capsules des réponses, le tableau des scores, le décompte des points, le graph. Et le sticker ne promet plus ce qu'il ne tient pas — « la place gardée au sticker » réserve son temps, c'est son animation qui décide de combien de temps on le voit." },
+      { kind: "changement", text: "**Revenir à la liste des blocs se fait par une flèche**, à l'endroit où l'œil la cherche, au lieu d'un « tous les réglages » qui nommait la destination plutôt que le geste. L'onglet « Changements » s'appelle maintenant « Modifications »." },
+    ],
+  },
+  {
     version: "0.37.1",
     date: "2026-09-18",
     heure: "17:59",

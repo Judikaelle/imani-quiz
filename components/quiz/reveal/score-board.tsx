@@ -25,16 +25,16 @@ export function ScoreBoard({
 
   const side = (label: string, value: number, gained: number, color: string, align: "left" | "right") => (
     <div className={`flex-1 ${align === "right" ? "text-right" : ""}`}>
-      <p className="text-[0.7rem] font-black uppercase tracking-[0.2em]" style={{ color }}>
+      <p className="text-[0.7em] font-black uppercase tracking-[0.2em]" style={{ color }}>
         {label}
       </p>
       <p className="relative inline-block">
-        <span className="text-5xl font-black tabular-nums sm:text-6xl" style={{ color }}>
+        <span className="text-[3em] font-black tabular-nums sm:text-[3.75em]" style={{ color }}>
           {value}
         </span>
         {showGains && gained > 0 && (
           <span
-            className={`duel-gain absolute -top-1 ${align === "right" ? "-left-11" : "-right-11"} text-xl font-black`}
+            className={`duel-gain absolute -top-1 ${align === "right" ? "-left-11" : "-right-11"} text-[1.25em] font-black`}
             style={{ color: "var(--candy-win)" }}
           >
             +{gained}
@@ -47,7 +47,7 @@ export function ScoreBoard({
   return (
     <div className="flex items-end gap-3">
       {side(me, myScore, gainedMine, "var(--candy-p1)", "left")}
-      <span className="pb-3 text-xl font-black text-muted-foreground">·</span>
+      <span className="pb-3 text-[1.25em] font-black text-muted-foreground">·</span>
       {side(them, theirScore, gainedTheirs, "var(--candy-p2)", "right")}
     </div>
   );

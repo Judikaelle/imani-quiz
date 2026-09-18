@@ -109,7 +109,7 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     sources: ["components/quiz/reveal/player-column.tsx"],
   },
   capsule: {
-    nom: "la capsule",
+    nom: "les capsules des réponses",
     quoi: "La réponse donnée, dans sa pastille — grise d'abord, peinte au verdict.",
     tailles: [],
     couleurs: ["couleurJuste", "couleurRate"],
@@ -119,7 +119,7 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     sources: ["components/quiz/reveal/player-column.tsx"],
   },
   tableau: {
-    nom: "le tableau",
+    nom: "le tableau des scores",
     quoi: "Les deux scores, en tête de scène.",
     tailles: ["scoreTexte"],
     couleurs: [],
@@ -129,7 +129,7 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     sources: ["components/quiz/reveal/score-board.tsx"],
   },
   decompte: {
-    nom: "le décompte",
+    nom: "le décompte des points",
     quoi: "L'addition des deux côtés, terme à terme, sous les colonnes.",
     tailles: [],
     // Les deux teintes de joueur : ce sont elles qui peignent les pastilles et
@@ -151,7 +151,7 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     sources: ["components/quiz/reveal/time-duel.tsx"],
   },
   courbe: {
-    nom: "la courbe",
+    nom: "le graph",
     quoi: "Le graphique des scores, qui ferme la dernière question — ou surgit sur un dépassement.",
     tailles: [],
     couleurs: ["couleurMien", "couleurSien"],

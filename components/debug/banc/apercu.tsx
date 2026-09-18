@@ -63,8 +63,11 @@ export function Apercu({
   index,
   boucle,
   onBoucle,
+  stickerImpose,
 }: {
   q: QuestionDuBanc;
+  /** Garde le sticker posé pendant qu'on le règle. */
+  stickerImpose?: boolean;
   macarons: MacaronRendu[];
   t: number;
   onT: (ms: number) => void;
@@ -138,6 +141,7 @@ export function Apercu({
         }}
       >
         <SceneReelle
+          stickerImpose={stickerImpose}
           questions={questions}
           index={index}
           tMs={t}
