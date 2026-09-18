@@ -512,8 +512,18 @@ export function DuelPlay({
          * volume. La colonne du duel est la plus large du jeu (max-w-5xl) ;
          * l'entraînement, plus étroit, passait à côté.
          */
-        className="mx-auto w-full max-w-5xl px-10 pb-12 pt-[max(5vh,4.5rem)]"
+        /*
+         * Centré dans la fenêtre, et non collé en haut.
+         *
+         * `my-auto` plutôt que `justify-center` : quand la question dépasse la
+         * hauteur disponible — une question fleuve et ses quatre propositions
+         * longues — les marges automatiques retombent à zéro et le contenu
+         * repart du haut. `justify-center`, lui, le déborderait des DEUX côtés,
+         * et la moitié qui sort par le haut est inatteignable.
+         */
+        className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-10 pb-12 pt-[max(5vh,4.5rem)]"
       >
+        <div className="my-auto w-full">
         {/* Le décompte, par-dessus tout : la partie ne commence plus sur un
             changement d'écran mais sur un départ annoncé. */}
         {countdown > 0 && (
@@ -789,6 +799,7 @@ export function DuelPlay({
             </p>
           </div>
         )}
+        </div>
       </div>
     );
   }

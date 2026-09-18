@@ -1,5 +1,6 @@
 "use client";
 
+import { CroixDeFermeture } from "@/components/ui/croix-de-fermeture";
 import { useEffect, useRef } from "react";
 
 /**
@@ -48,16 +49,9 @@ export function Modale({
       }}
       className="m-auto max-h-[85dvh] w-[min(56rem,92vw)] overflow-y-auto rounded-2xl border-[3px] border-border bg-card p-6 text-foreground backdrop:bg-black/60"
     >
-      <div className="mb-4 flex items-baseline justify-between gap-4">
+      <div className="mb-4 flex items-start justify-between gap-4">
         <h2 className="text-xl font-black">{titre}</h2>
-        <button
-          type="button"
-          onClick={onFermer}
-          className="candy-btn px-3 py-1 text-sm"
-          style={{ background: "var(--card)", borderColor: "var(--border)" }}
-        >
-          fermer
-        </button>
+        <CroixDeFermeture onFermer={onFermer} />
       </div>
       {/*
         Rien n'est monté tant que la fenêtre est fermée : les réglages à crans
