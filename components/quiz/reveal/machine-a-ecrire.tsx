@@ -102,6 +102,24 @@ export function MachineAEcrire({
           {texte[ecrits]}
         </span>
       )}
+      {!fini && (
+        /*
+         * La fin de l'énoncé, invisible mais présente : elle tient la boîte.
+         *
+         * Sans elle, le paragraphe grandit à chaque lettre — d'une ligne à
+         * trois — et tout ce qui l'entoure se remet en page soixante fois par
+         * seconde. Tant que l'écran était collé en haut, ça ne coûtait qu'un
+         * peu de travail ; centré, chaque lettre déplace aussi tout le bloc,
+         * et Firefox a fini par tuer le script en pleine hydratation — cinq
+         * minutes d'attente là où il en fallait quarante secondes.
+         *
+         * `visibility` et non `opacity` : elle seule retire le texte de la
+         * lecture tout en lui gardant sa place.
+         */
+        <span aria-hidden="true" style={{ visibility: "hidden" }}>
+          {texte.slice(ecrits + 1)}
+        </span>
+      )}
       <span aria-hidden="true" className={`duel-tete${fini ? " duel-tete--posee" : ""}`} />
       {/* L'énoncé entier, hors écran, pour qui l'écoute : la frappe est un
           effet, elle ne doit pas décider de ce qui est lisible. */}
