@@ -19,6 +19,7 @@ export function Stinger({
   autoTearMs,
   decollable = true,
   placement,
+  depuisMs,
 }: {
   title: string;
   subtitle: string;
@@ -39,6 +40,21 @@ export function Stinger({
   decollable?: boolean;
   /** Où le profil pose la carte. Absent — le menu, les parcours — elle reste centrée. */
   placement?: PlacementBloc;
+  /**
+   * Depuis combien de temps la carte est posée, dans le temps du SCÉNARIO.
+   *
+   * Absent en partie : l'animation court alors sur l'horloge du navigateur,
+   * ce qui est exactement ce qu'il faut — elle raconte toute la vie de la
+   * carte, apparition, pause, effacement, et finit à opacité zéro.
+   *
+   * Au Banc, cette horloge-là est la mauvaise. On s'y arrête justement pour
+   * regarder, et la carte s'effaçait deux secondes et demie plus tard, frise
+   * immobile : on réglait un sticker qui n'était plus là. Donné, ce temps
+   * POSITIONNE l'animation au lieu de la déclencher — même principe que la
+   * course des temps et le décompte, et même conséquence : une graduation
+   * donne toujours la même image.
+   */
+  depuisMs?: number;
 }) {
   const [torn, setTorn] = useState(false);
 
@@ -112,6 +128,10 @@ export function Stinger({
         data-bloc="stickers"
         aria-label={`${title} — cliquer pour décoller`}
         className={`duel-stinger candy-tear ${torn ? "is-torn" : ""}`}
+        // Un délai négatif place l'animation à l'instant voulu ; la mettre en
+        // pause l'y laisse. C'est ce couple qui transforme une animation qui
+        // court en une image qu'on choisit.
+        style={depuisMs === undefined ? undefined : { animationDelay: `-${Math.max(0, depuisMs)}ms`, animationPlayState: "paused" }}
       >
         {/* La carte est rendue trois fois : une pour la place qu'elle occupe,
             deux copies découpées en dents de scie qui se séparent au clic. */}
