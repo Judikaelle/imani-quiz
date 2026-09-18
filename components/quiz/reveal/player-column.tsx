@@ -53,10 +53,8 @@ export function PlayerColumn({
   stake,
   choice,
   correct,
-  answeredMs,
   showStake,
   showChoice,
-  showTime = false,
 }: {
   who: string;
   avatar: string | null;
@@ -74,11 +72,8 @@ export function PlayerColumn({
   stake: Confidence | null;
   choice: string | null;
   correct: boolean | null;
-  answeredMs: number | null;
   showStake: boolean;
   showChoice: boolean;
-  /** Le temps mis pour répondre — retenu jusqu'au décompte, voir plus bas. */
-  showTime?: boolean;
 }) {
   const apparence = apparenceDonnee ?? REGLAGE_ACTIF.apparence;
   const placeCapsule = placementCapsule ?? REGLAGE_ACTIF.placements.capsule;
@@ -173,13 +168,11 @@ export function PlayerColumn({
         )}
       </div>
 
-      {/* Le temps mis, pas avant le décompte.
-          Affiché avec la réponse, il vendait la course : quand les deux ont
-          juste, on lisait les deux temps sur les cartes avant que les coureurs
-          ne soient partis, et il n'y avait plus rien à départager. */}
-      <p className="mt-auto min-h-4 text-xs text-muted-foreground">
-        {showTime && answeredMs !== null ? `Répondu en ${(answeredMs / 1000).toFixed(1)} s` : ""}
-      </p>
+      {/* Le temps de réponse ne se lit plus ici.
+          Il s'affichait au pied de la colonne, sous la réponse, alors que la
+          course en fait un événement quelques secondes plus tard : deux
+          endroits pour la même information, et le plus discret arrivait le
+          premier. Il reste dans la course, voir components/quiz/reveal/time-duel.tsx. */}
     </div>
   );
 }
