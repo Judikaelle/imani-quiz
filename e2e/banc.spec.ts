@@ -386,13 +386,17 @@ test("l'énoncé se remet à s'écrire quand on remonte la frise", async ({ page
   const piste = page.getByRole("slider", { name: "Position dans le reveal" });
   const total = Number(await piste.getAttribute("max"));
 
-  // Ce qui est VISIBLE : le texte complet vit aussi dans la page, hors écran,
-  // pour qui l'écoute — la frappe est un effet, elle ne décide pas de ce qui
-  // est lisible.
+  // Ce qui est VISIBLE, et rien d'autre. Deux choses portent le texte sans
+  // s'afficher : la copie hors écran pour qui écoute, et la fin de l'énoncé
+  // qui réserve sa place le temps de la frappe (voir MachineAEcrire). Les
+  // compter, c'est lire l'énoncé entier dès la première lettre.
   const ecrit = () =>
     page.locator('[data-bloc="enonce"] p').first().evaluate((p) =>
       [...p.childNodes]
-        .filter((n) => !(n instanceof HTMLElement && n.classList.contains("sr-only")))
+        .filter((n) => {
+          if (!(n instanceof HTMLElement)) return true;
+          return !n.classList.contains("sr-only") && getComputedStyle(n).visibility !== "hidden";
+        })
         .map((n) => n.textContent ?? "")
         .join("")
         .trim(),
