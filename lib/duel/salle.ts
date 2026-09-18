@@ -4,8 +4,9 @@ import { isAvatarId } from "@/lib/duel/avatars";
 import { DUEL_COUNTDOWN_SECONDS } from "@/lib/duel/chrono";
 import { getDuelDb } from "@/lib/duel/db";
 import { clauseDuDernierEnAttente, codeNormalise, deciderEntree } from "@/lib/duel/entree";
-import { DUEL_LECTURE_MS } from "@/lib/duel/lecture";
+import { lectureDe } from "@/lib/duel/lecture";
 import { duelForParticipant } from "@/lib/duel/participation";
+import { getQuestionsByIds } from "@/lib/duel/question-pool";
 
 /**
  * Le salon : entrer, choisir sa figure, se déclarer prêt — et partir.
@@ -99,6 +100,11 @@ export async function setDuelReady(duelId: string, username: string) {
 
   const updated = await db.select().from(duelSession).where(eq(duelSession.id, duelId)).get();
   if (updated?.hostReady && updated.guestReady && updated.guestUsername) {
+    // L'énoncé de la première question décide de son temps de lecture : on le
+    // charge pour dater le départ. Le navigateur applique la même fonction au
+    // même texte et tombe sur le même instant, sans qu'on ait à le lui dire.
+    const premiere = updated.questionIds[0];
+    const enonce = (await getQuestionsByIds([premiere])).get(premiere)?.question ?? "";
     // currentIndex-style guard, on status this time — if both calls somehow
     // reach here at once, only the first commits the transition.
     await db
@@ -107,7 +113,7 @@ export async function setDuelReady(duelId: string, username: string) {
         status: "playing" as const,
         // Le décompte, puis le temps de lecture de l'énoncé : le chrono de la
         // première question ne part qu'au bout des deux.
-        questionStartedAt: new Date(Date.now() + DUEL_COUNTDOWN_SECONDS * 1000 + DUEL_LECTURE_MS),
+        questionStartedAt: new Date(Date.now() + DUEL_COUNTDOWN_SECONDS * 1000 + lectureDe(enonce)),
       })
       .where(and(eq(duelSession.id, duelId), eq(duelSession.status, "waiting")))
       .run();

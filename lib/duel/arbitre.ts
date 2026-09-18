@@ -1,7 +1,7 @@
 import { and, eq, isNull } from "drizzle-orm";
 import { duelAnswer, duelSession } from "@/lib/db/schema";
 import { DUEL_BOT_USERNAME, playBotTurn } from "@/lib/duel/bot";
-import { DUEL_LECTURE_MS } from "@/lib/duel/lecture";
+import { lectureDe } from "@/lib/duel/lecture";
 import { DUEL_STAKE_GRACE_SECONDS, nextWholeSecond } from "@/lib/duel/chrono";
 import { getDuelDb } from "@/lib/duel/db";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
@@ -176,6 +176,13 @@ export async function refereeDuel(duelId: string, arbitre?: string): Promise<voi
         .run();
       const nextIndex = session.currentIndex + 1;
       const isLast = nextIndex >= session.questionIds.length;
+      // L'énoncé qui vient décide de son propre temps de lecture, donc on le
+      // charge AVANT de dater son départ. Le navigateur appliquera la même
+      // fonction au même texte : les deux tombent sur le même instant.
+      const suivant = isLast
+        ? ""
+        : ((await getQuestionsByIds([session.questionIds[nextIndex]])).get(session.questionIds[nextIndex])?.question ??
+          "");
       await db
         .update(duelSession)
         // revealStartedAt is deliberately left null here: the reveal waits to
@@ -188,7 +195,7 @@ export async function refereeDuel(duelId: string, arbitre?: string): Promise<voi
             : // Pas de décompte entre deux questions, mais le même temps de
               // lecture : l'énoncé s'écrit, puis les propositions arrivent avec
               // le chrono.
-              { currentIndex: nextIndex, questionStartedAt: nextWholeSecond(Date.now() + DUEL_LECTURE_MS) },
+              { currentIndex: nextIndex, questionStartedAt: nextWholeSecond(Date.now() + lectureDe(suivant)) },
         )
         .where(and(eq(duelSession.id, duelId), eq(duelSession.currentIndex, session.currentIndex)))
         .run();

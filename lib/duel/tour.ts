@@ -30,22 +30,25 @@ export interface EtatDuTour {
 export function etatDuTour({
   elapsedMs,
   timerSeconds,
+  lectureMs,
   premiere,
   engage,
 }: {
   elapsedMs: number;
   timerSeconds: number;
+  /** Combien de temps l'énoncé de CETTE question reste seul — voir lectureDe. */
+  lectureMs: number;
   /** Seule la première question a le décompte ; les suivantes n'ont que la lecture. */
   premiere: boolean;
   /** La certitude est-elle posée ? C'est elle qui referme le tour. */
   engage: boolean;
 }): EtatDuTour {
-  const phase = phaseDeQuestion(elapsedMs, premiere);
+  const phase = phaseDeQuestion(elapsedMs, premiere, lectureMs);
   const limitMs = timerSeconds * 1000;
   const timeUp = elapsedMs >= limitMs;
   return {
     phase,
-    decompte: chiffreDuDecompte(elapsedMs, premiere),
+    decompte: chiffreDuDecompte(elapsedMs, premiere, lectureMs),
     limitMs,
     timeUp,
     // Le chrono ne s'arrête jamais de lui-même : choisir une proposition
