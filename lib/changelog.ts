@@ -138,11 +138,12 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.37.3",
     date: "2026-09-18",
-    heure: "19:23",
+    heure: "20:36",
     pousseur: "Pierre",
     title: "Le jeu se tient au milieu de l'écran",
     entries: [
       { kind: "changement", text: "**L'écran de jeu est centré, au lieu d'être collé en haut.** La question, les propositions et la certitude tenaient dans le tiers supérieur — deux cents pixels de vide en dessous. Même chose à l'entraînement. Une question trop longue repart du haut plutôt que de déborder par les deux bouts." },
+      { kind: "correctif", text: "**L'énoncé ne remet plus la page en page à chaque lettre.** Le paragraphe grandissait d'une ligne à trois au fil de la frappe ; une fois l'écran centré, chaque lettre déplaçait aussi tout le bloc, soixante fois par seconde. La fin de l'énoncé est désormais déjà là, invisible, et tient sa place dès la première lettre." },
       { kind: "changement", text: "**Les fenêtres se referment par une croix, en haut à droite.** Un bouton « Fermer » écrit en toutes lettres se lit, donc se confond avec les autres boutons de la fenêtre — qui, eux, demandent une décision. « Reprendre » et « Quitter » restent des mots : ils ne referment pas, ils tranchent." },
     ],
   },
