@@ -581,3 +581,29 @@ test("les points du décompte sont des pastilles, et la course n'en donne plus",
     "des points sont écrits sans pastille",
   ).toEqual([]);
 });
+
+/**
+ * Le graphe nomme son croisement, et se laisse survoler.
+ *
+ * Il ressemblait à un graphique de tableur posé au milieu d'un jeu : le
+ * croisement — le seul événement qu'il existe pour montrer — n'était qu'un
+ * trait pointillé anonyme, et rien ne donnait le détail d'une question.
+ */
+test("le graphe nomme le dépassement et répond au survol", async ({ page }) => {
+  await ouvrirLeBanc(page);
+  // Ce cas renverse la partie : c'est celui qui fait paraître la courbe.
+  await page.getByLabel("cas joué").selectOption({ label: "Le dépassement" });
+
+  const piste = page.getByRole("slider", { name: "Position dans le reveal" });
+  const max = Math.floor(Number(await piste.getAttribute("max")) / 50) * 50;
+  await piste.fill(String(max));
+
+  const courbe = page.locator('[data-bloc="courbe"]');
+  await expect(courbe).toBeVisible({ timeout: 15_000 });
+  await expect(courbe.getByText(/passe devant/)).toBeVisible({ timeout: 10_000 });
+
+  // Le survol désigne une question et donne les deux totaux.
+  const boite = (await courbe.locator("svg").boundingBox())!;
+  await page.mouse.move(boite.x + boite.width * 0.45, boite.y + boite.height * 0.5);
+  await expect(courbe.getByText(/^Question \d+$/)).toBeVisible({ timeout: 10_000 });
+});

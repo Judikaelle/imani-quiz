@@ -98,9 +98,27 @@ function build(id: string, label: string, mood: RevealMood, steps: RevealStep[],
  * s'arrêtent dès qu'elles reconnaissent leur cas, et n'ont pas à se soucier
  * chacune de poser ce dernier temps.
  */
-function withChartStep(script: RevealScript, last: boolean, temps: ReglageTemps): RevealScript {
-  if (!last || script.steps.some((s) => s.add.chart)) return script;
-  const steps: RevealStep[] = [...script.steps, { ms: temps.courbe, cle: "courbe", add: { chart: true }, sound: { name: "rollup" } }];
+function withChartStep(
+  script: RevealScript,
+  last: boolean,
+  leadChanged: boolean,
+  temps: ReglageTemps,
+): RevealScript {
+  if (script.steps.some((s) => s.add.chart)) return script;
+  // La dernière question la déroule et la garde ; un dépassement la fait
+  // surgir plus brièvement, puis elle se replie.
+  //
+  // Elle n'était posée que par le scénario « dépassement », qui est le
+  // DERNIER servi : un renversement qui était aussi un pari perdu ou une même
+  // mise n'avait pas de courbe, alors que c'est précisément là qu'elle a
+  // quelque chose à montrer. Elle suit donc l'événement et non le récit qui
+  // l'entoure — même raisonnement que la frise des temps juste au-dessus.
+  const cle = last ? ("courbe" as const) : ("courbeDepassement" as const);
+  if (!last && !leadChanged) return script;
+  const steps: RevealStep[] = [
+    ...script.steps,
+    { ms: temps[cle], cle, add: { chart: true }, sound: { name: last ? "rollup" : "cheer" } },
+  ];
   return { ...script, steps, totalMs: steps.reduce((n, s) => n + s.ms, 0) };
 }
 
@@ -215,7 +233,7 @@ export function revealScript(f: RevealFacts, temps: ReglageTemps = REGLAGE_ACTIF
   // L'ordre compte : le sticker d'annonce s'ajoute en tête, donc en dernier —
   // les deux autres se placent par rapport à des rangs qu'il décale.
   const finish = (script: RevealScript) =>
-    withLastCallStep(withChartStep(withTimelineStep(script, bothRight, temps), f.last, temps), f.last, temps);
+    withLastCallStep(withChartStep(withTimelineStep(script, bothRight, temps), f.last, f.leadChanged, temps), f.last, temps);
 
   // --- Le désert : personne n'a trouvé. Quatre temps au lieu de sept.
   // C'est le script qui protège le rythme de tous les autres : un échec
@@ -306,27 +324,18 @@ export function revealScript(f: RevealFacts, temps: ReglageTemps = REGLAGE_ACTIF
     );
   }
 
-  // --- Le dépassement : la tête change. Seul script qui *ajoute* un temps —
-  // le graphe, normalement réservé à la fin, surgit pour dessiner le
-  // croisement, puis se replie.
+  // --- Le dépassement : la tête change. Le récit prend la teinte du
+  // renversement ; la courbe, elle, est posée par withChartStep — elle suit
+  // l'événement et non le scénario, sans quoi un dépassement qui serait aussi
+  // un pari perdu n'en aurait pas.
   if (f.leadChanged || f.last) {
-    // La courbe est ajoutée par withChartStep sur la dernière question ; pour
-    // un simple dépassement, on la pose ici — c'est elle qui dessine le
-    // croisement, et c'est tout l'objet du scénario.
-    const socle = ordinaire(
-      f.last ? "verdict" : "depassement",
-      f.last ? "La dernière" : "Le dépassement",
-      "swing",
-      bothRight || f.correctA ? "right" : "wrong",
-    );
     return finish(
-      f.last
-        ? socle
-        : {
-            ...socle,
-            steps: [...socle.steps, { ms: temps.courbeDepassement, cle: "courbeDepassement" as const, add: { chart: true }, sound: { name: "cheer" as const } }],
-            totalMs: socle.totalMs + temps.courbeDepassement,
-          },
+      ordinaire(
+        f.last ? "verdict" : "depassement",
+        f.last ? "La dernière" : "Le dépassement",
+        "swing",
+        bothRight || f.correctA ? "right" : "wrong",
+      ),
     );
   }
 
