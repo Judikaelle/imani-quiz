@@ -50,6 +50,7 @@ export function SceneReelle({
   questions,
   index,
   tMs,
+  stickerImpose,
   enonce,
   largeurDuCadre,
   reglage,
@@ -61,6 +62,8 @@ export function SceneReelle({
   questions: QuestionDuBanc[];
   index: number;
   tMs: number;
+  /** Garde le sticker posé pendant qu'on le règle. */
+  stickerImpose?: boolean;
   enonce: string;
   /** Mesurée par le banc : c'est elle qui donne l'échelle. */
   largeurDuCadre: number;
@@ -150,6 +153,7 @@ export function SceneReelle({
           onDone={() => {}}
           playFx={(() => {}) as (name: DuelSound, gain?: number) => void}
           elapsedMsImpose={tMs}
+          stickerImpose={stickerImpose}
           sansCommandes
           reglage={reglage}
         />

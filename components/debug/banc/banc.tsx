@@ -51,7 +51,7 @@ const ONGLETS = [
   ["temps", "Temps"],
   ["apparence", "Apparence"],
   ["animations", "Animations"],
-  ["changements", "Changements"],
+  ["changements", "Modifications"],
   ["profils", "Profils"],
 ] as const;
 type Onglet = (typeof ONGLETS)[number][0];
@@ -135,6 +135,8 @@ export function Banc() {
   const [onglet, setOnglet] = useState<Onglet>("temps");
   const [selMac, setSelMac] = useState(0);
   const [forcer, setForcer] = useState(false);
+  // Même rôle que `forcer` pour un macaron : montrer pour pouvoir régler.
+  const [stickerImpose, setStickerImpose] = useState(false);
   // Ce qu'un réglage survolé va changer, désigné sur la scène. Voir
   // lib/reveal/vise.ts : douze curseurs les uns sous les autres, et « la
   // révélation » ne dit pas où elle se trouve à l'écran.
@@ -390,6 +392,7 @@ export function Banc() {
 
         <Apercu
           q={q}
+          stickerImpose={stickerImpose}
           macarons={macarons}
           t={tBorne}
           onT={(ms) => { setT(ms); setLecture(false); }}
@@ -506,6 +509,8 @@ export function Banc() {
               onChange={poser}
               clesDuScenario={q.script.steps.map((e) => e.cle)}
               onFermer={() => setBlocChoisi(null)}
+              stickerImpose={stickerImpose}
+              onStickerImpose={setStickerImpose}
             />
             {/* Le catalogue sous les réglages communs : ce que les macarons
                 ont tous en commun d'abord — leur taille, leur balancement, où

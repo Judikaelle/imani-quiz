@@ -64,6 +64,48 @@ test("une couleur réglée au banc peint le vrai projecteur", async ({ page }) =
   await expect.poll(peinte, { timeout: 10_000, message: "la teinte n'a pas atteint la scène" }).toBe(true);
 });
 
+/**
+ * Une taille réglée au banc grandit vraiment le texte visé.
+ *
+ * Le curseur posait bien sa valeur sur le bloc, en `rem`. Mais ce qu'il y a
+ * dedans — le score en `text-5xl`, le nom du joueur en `text-lg` — porte des
+ * tailles ABSOLUES, elles aussi en `rem` : elles n'héritent de rien, et le
+ * curseur ne changeait donc rien du tout. Deux curseurs pour rien, c'est-à-dire
+ * pire que deux curseurs absents.
+ *
+ * On mesure ici ce que le navigateur calcule, pas ce que le style déclare :
+ * c'est la seule façon de voir la différence entre « la valeur est posée » et
+ * « le texte a grandi ».
+ */
+test("une taille réglée au banc grandit le vrai projecteur", async ({ page }) => {
+  await ouvrirLeBanc(page);
+  await page.getByRole("button", { name: "Apparence" }).click();
+
+  // Le plus gros texte du bloc visé, en pixels calculés.
+  const corpsDe = (bloc: string) =>
+    page.evaluate((sel) => {
+      const racine = document.querySelector(`[data-bloc="${sel}"]`);
+      if (!racine) return 0;
+      const tailles = [...racine.querySelectorAll("*")].map((e) => Number.parseFloat(getComputedStyle(e).fontSize));
+      return Math.max(0, ...tailles);
+    }, bloc);
+
+  const scoreAvant = await corpsDe("tableau");
+  const colonneAvant = await corpsDe("colonnes");
+  expect(scoreAvant, "le tableau des scores est introuvable").toBeGreaterThan(0);
+  expect(colonneAvant, "les colonnes sont introuvables").toBeGreaterThan(0);
+
+  await page.getByRole("slider", { name: "texte des scores" }).fill("1.8");
+  await expect
+    .poll(() => corpsDe("tableau"), { timeout: 10_000, message: "le texte des scores n'a pas bougé" })
+    .toBeGreaterThan(scoreAvant * 1.3);
+
+  await page.getByRole("slider", { name: "texte des colonnes" }).fill("1.6");
+  await expect
+    .poll(() => corpsDe("colonnes"), { timeout: 10_000, message: "le texte des colonnes n'a pas bougé" })
+    .toBeGreaterThan(colonneAvant * 1.2);
+});
+
 test("un placement réglé au banc déplace le bloc", async ({ page }) => {
   await ouvrirLeBanc(page);
   // Par la liste des blocs : le placement est un réglage DU bloc, et se règle
@@ -82,6 +124,42 @@ test("un placement réglé au banc déplace le bloc", async ({ page }) => {
   await expect
     .poll(transforme, { timeout: 10_000, message: "le décalage n'a pas atteint le bloc" })
     .not.toBe("none");
+});
+
+/**
+ * Un bloc qui entre en s'animant se laisse quand même placer.
+ *
+ * Le décompte porte `duel-drop`, dont les images posent un `transform` — et
+ * l'animation est remplie en `both`, donc sa dernière image le fige POUR
+ * TOUJOURS. Le placement s'écrivait sur le même élément : l'animation lui
+ * prenait la propriété des mains, et les trois curseurs du bloc ne déplaçaient
+ * rien. C'est le défaut que l'énoncé avait déjà eu, et qui s'était réglé de la
+ * même façon — une enveloppe pour le placement, l'animation sur la carte.
+ *
+ * Vérifier `transform !== none` ne suffit donc pas ici : l'animation en pose
+ * un de toute façon. On regarde où le bloc se trouve à l'écran.
+ */
+test("un bloc qui s'anime en entrant se laisse quand même déplacer", async ({ page }) => {
+  await ouvrirLeBanc(page);
+
+  // Le décompte n'existe qu'une fois les points donnés : on pose la frise au bout.
+  const piste = page.getByRole("slider", { name: "Position dans le reveal" });
+  await piste.fill(String(Number(await piste.getAttribute("max"))));
+
+  await page.getByRole("button", { name: "Blocs" }).click();
+  await page.getByRole("button", { name: /le décompte des points/ }).click();
+
+  const decompte = page.locator('[data-bloc="decompte"]').first();
+  await expect(decompte).toBeVisible({ timeout: 15_000 });
+  const avant = await decompte.boundingBox();
+
+  await page.locator("aside").getByLabel("décalage vertical").fill("40");
+  await expect
+    .poll(async () => (await decompte.boundingBox())?.y ?? 0, {
+      timeout: 10_000,
+      message: "le décompte n'a pas bougé d'un pixel",
+    })
+    .toBeGreaterThan((avant?.y ?? 0) + 8);
 });
 
 test("une durée d'animation réglée au banc descend jusqu'à la scène", async ({ page }) => {
@@ -140,7 +218,7 @@ test("cliquer un bloc rassemble tous ses réglages", async ({ page }) => {
   await expect.poll(peinte, { timeout: 10_000, message: "la teinte n'a pas atteint la scène" }).toBe(true);
 
   // On revient aux familles par le même chemin qu'on est venu.
-  await panneau.getByRole("button", { name: "tous les réglages" }).click();
+  await panneau.getByRole("button", { name: "Revenir à la liste des blocs" }).click();
   await expect(panneau.getByRole("button", { name: "Temps" })).toBeVisible();
 });
 
@@ -155,10 +233,10 @@ test("cliquer un bloc rassemble tous ses réglages", async ({ page }) => {
  */
 for (const [cas, bloc, titre] of [
   ["Le duel serré", "frise", "la course des temps"],
-  ["La dernière", "courbe", "la courbe"],
+  ["La dernière", "courbe", "le graph"],
   // Le décompte peignait lui aussi ses deux teintes en dur : on réglait « ta
   // couleur », toute la scène suivait, et l'addition restait bleue.
-  ["Le déroulé ordinaire", "decompte", "le décompte"],
+  ["Le déroulé ordinaire", "decompte", "le décompte des points"],
 ] as const) {
   test(`${titre} se clique et s'ouvre`, async ({ page }) => {
     await ouvrirLeBanc(page);
@@ -500,7 +578,7 @@ test("les macarons n'ont qu'un panneau, qu'on les clique ou qu'on les liste", as
   await expect(panneau.getByRole("button", { name: "+ Nouveau" })).toBeVisible();
 
   // Par la liste des blocs — et l'on doit arriver au même endroit.
-  await panneau.getByRole("button", { name: "tous les réglages" }).click();
+  await panneau.getByRole("button", { name: "Revenir à la liste des blocs" }).click();
   await panneau.getByRole("button", { name: "Blocs" }).click();
   await panneau.getByRole("button", { name: "les macarons" }).click();
   await expect(panneau.getByRole("heading", { name: "les macarons" })).toBeVisible({ timeout: 10_000 });

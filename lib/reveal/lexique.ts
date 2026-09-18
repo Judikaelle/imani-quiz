@@ -52,7 +52,11 @@ export const MOT_DU_TEMPS: Record<CleDeTemps, Mot> = {
 
 /** Le rythme des stickers et de la frappe de l'énoncé. */
 export const MOT_DU_STICKER: Record<keyof ReglageStickers, Mot> = {
-  fenetreMs: { nom: "un sticker à l'écran", quoi: "Combien de temps une annonce reste avant de se retirer." },
+  // Ce curseur ne décide PAS de la durée visible : l'animation du sticker
+  // finit à opacité zéro, donc c'est elle qui l'efface, souvent bien avant
+  // la fin de cette fenêtre. Le nom promettait l'inverse, et on le tournait
+  // sans rien voir bouger.
+  fenetreMs: { nom: "la place gardée au sticker", quoi: "Le temps que le scénario lui réserve. Sa durée visible, elle, vient de son animation." },
   frappeDebutMs: { nom: "avant la frappe", quoi: "Le silence avant que l'énoncé ne commence à s'écrire." },
   frappeFenetreMs: { nom: "durée de la frappe", quoi: "Sur combien de temps l'énoncé s'écrit en entier." },
 };
@@ -134,7 +138,7 @@ export const MOT_DE_LANIMATION: Record<NomDAnimation, Mot> = {
   pop: { nom: "le surgissement", quoi: "L'emoji d'une mise, le temps sous un coureur, et l'arrivée des macarons qui la choisissent." },
   drop: { nom: "la chute", quoi: "La courbe et les médailles de la course, qui tombent en place avec un rebond." },
   slam: { nom: "le claquement", quoi: "Le nombre de questions sur l'écran d'ouverture — il n'entre pas dans le projecteur lui-même, mais un macaron peut le choisir." },
-  stinger: { nom: "l'arrivée du sticker", quoi: "« Dernière question ! » et les stickers qui ouvrent une révélation." },
+  stinger: { nom: "l'arrivée du sticker", quoi: "Toute sa vie, en fait : il paraît, tient, puis s'efface. C'est donc elle qui dit combien de temps on le voit." },
   gain: { nom: "les points gagnés", quoi: "Le nombre qui s'échappe vers le score au décompte." },
   wobble: { nom: "le balancement", quoi: "Le va-et-vient lent des macarons, qui ne s'arrête pas." },
   pulse: { nom: "la pulsation", quoi: "Le battement du point d'interrogation, tant que la réponse n'est pas dite." },
