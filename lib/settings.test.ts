@@ -5,10 +5,12 @@ import {
   MUSIC_VOLUME_EVENT,
   readFxVolume,
   readMusicVolume,
+  readRevealAuto,
   readTempo,
   SETTINGS_DEFAULTS,
   TEMPOS,
   writeMusicVolume,
+  writeRevealAuto,
   writeTempo,
 } from "./settings";
 
@@ -87,5 +89,17 @@ describe("le rythme du projecteur", () => {
     assert.equal(readTempo(), "rapide");
     store.set("duel-tempo", "turbo");
     assert.equal(readTempo(), "normal", "une valeur inconnue ne doit pas passer");
+  });
+});
+
+describe("l'enchaînement automatique du projecteur", () => {
+  it("est refusé par défaut, et retenu une fois choisi", () => {
+    // Retenu d'une partie à l'autre : le redemander à chaque duel serait
+    // exactement le clic qu'on cherche à supprimer.
+    assert.equal(readRevealAuto(), SETTINGS_DEFAULTS.revealAuto);
+    writeRevealAuto(true);
+    assert.equal(readRevealAuto(), true);
+    writeRevealAuto(false);
+    assert.equal(readRevealAuto(), false);
   });
 });

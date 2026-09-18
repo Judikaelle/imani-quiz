@@ -25,10 +25,12 @@ export const SETTINGS_KEYS = {
   tempo: "duel-tempo",
   /** La dernière version dont on a ouvert le journal. Voir journalDejaVu. */
   journalVu: "duel-journal-vu",
+  /** Le projecteur enchaîne ses cartes tout seul, sans qu'on ait à les relancer. */
+  revealAuto: "duel-reveal-auto",
 } as const;
 
 /** Les bruitages sont plus forts que la musique par défaut : des ponctuations brèves, pas un fond continu. */
-export const SETTINGS_DEFAULTS = { musicVolume: 1, fxEnabled: true, fxVolume: 0.75, hideCode: false };
+export const SETTINGS_DEFAULTS = { musicVolume: 1, fxEnabled: true, fxVolume: 0.75, hideCode: false, revealAuto: false };
 
 /** Les initialiseurs de `useState` tournent aussi au rendu serveur, où `window` n'existe pas. */
 function stored(key: string): string | null {
@@ -123,6 +125,16 @@ export const writeAvatar = (id: string) => write(SETTINGS_KEYS.avatar, id);
 
 export const readHideCode = () => stored(SETTINGS_KEYS.hideCode) === "1";
 export const writeHideCode = (hidden: boolean) => write(SETTINGS_KEYS.hideCode, hidden ? "1" : "0");
+
+/**
+ * Le projecteur enchaîne-t-il ses cartes tout seul ?
+ *
+ * Réglage d'appareil, et retenu d'une partie à l'autre : qui le veut le veut
+ * à chaque duel, et le redemander à chaque fois serait exactement le clic
+ * qu'on cherche à supprimer.
+ */
+export const readRevealAuto = () => stored(SETTINGS_KEYS.revealAuto) === "1";
+export const writeRevealAuto = (auto: boolean) => write(SETTINGS_KEYS.revealAuto, auto ? "1" : "0");
 
 /**
  * Le rythme du projecteur.

@@ -18,7 +18,7 @@ import { playerName } from "@/lib/duel/display";
 import { explicationCourte } from "@/lib/quiz/explication";
 import { styleDeBonneReponse } from "@/lib/quiz/typo";
 import { rythmeDuProjecteur } from "@/lib/duel/rythme";
-import { facteurDeTempo, readTempo } from "@/lib/settings";
+import { facteurDeTempo, readRevealAuto, readTempo, writeRevealAuto } from "@/lib/settings";
 import { caracteresTapes } from "@/lib/duel/lecture";
 import type { DuelResultRow, DuelState, RevealVote } from "@/lib/duel/queries";
 import { activeGroup, debutDe, revealScript, shownAt, stepAt, stepBoundaries } from "@/lib/duel/reveal-script";
@@ -162,6 +162,14 @@ export function DuelReveal({
    * d'essai et les duels d'avant la colonne.
    */
   const [facteur] = useState(() => facteurDeTempo(rythmeDuProjecteur(state.revealTempo, readTempo())));
+  /**
+   * Enchaîner les cartes sans les relancer.
+   *
+   * Dix questions, c'est neuf fois « Question suivante » pour voir une
+   * séquence qui se déroule toute seule entre deux clics. Le réglage est
+   * retenu sur l'appareil : qui le veut le veut à chaque duel.
+   */
+  const [auto, setAuto] = useState(readRevealAuto);
   // Le rythme ne s'applique pas à un temps imposé : le curseur du banc est
   // déjà exprimé dans le temps du scénario, et le diviser ferait mentir la
   // graduation qu'on lit juste en dessous.
@@ -486,6 +494,7 @@ export function DuelReveal({
             temps d'une carte se fait à l'espace (ou à la croix) : c'est un
             geste qu'on répète, il n'a pas à occuper une cible à l'écran. */}
         {sansCommandes ? null : isHost ? (
+          <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => demander("suite")}
@@ -502,6 +511,32 @@ export function DuelReveal({
           >
             {last ? "Voir le résultat" : "Question suivante ›"}
           </button>
+          {/* La bascule est ici, contre le bouton qu'elle remplace : c'est là
+              qu'on se dit « encore un clic ». */}
+          <button
+            type="button"
+            aria-pressed={auto}
+            onClick={() => {
+              const suite = !auto;
+              setAuto(suite);
+              writeRevealAuto(suite);
+            }}
+            title={auto ? "Le projecteur enchaîne tout seul" : "Enchaîner les cartes sans les relancer"}
+            className="candy-btn flex items-center gap-1.5 px-3 py-2 text-xs"
+            style={
+              auto
+                ? { background: "var(--candy-gold)", borderColor: "var(--candy-p1-deep)", color: "var(--candy-ink)" }
+                : { background: "var(--card)" }
+            }
+          >
+            <span
+              aria-hidden="true"
+              className={`inline-block size-2 rounded-full ${auto ? "duel-pulse" : ""}`}
+              style={{ background: auto ? "var(--candy-ink)" : "var(--muted-foreground)" }}
+            />
+            Auto
+          </button>
+          </div>
         ) : (
           // L'invité ne fait pas avancer le projecteur : quelqu'un doit donner
           // le rythme d'une séance qu'on regarde à deux, et c'est celui qui a
@@ -748,6 +783,10 @@ export function DuelReveal({
 
       {/* Sans raccourci au banc : l'espace y avance déjà le curseur, et les
           deux gestes se disputeraient la même touche. */}
+      {/* La dernière carte garde son clic : « Voir le résultat » emmène les
+          deux joueurs au récapitulatif, et cette sortie-là se décide. */}
+      <AvanceAutomatique actif={auto && !sansCommandes && isHost && done && !last && monVote !== "suite"} onAvancer={() => demander("suite")} />
+
       {sansCommandes ? null : (
       <RaccourciValider
         onValider={() => {
@@ -769,6 +808,41 @@ export function DuelReveal({
       )}
     </>
   );
+}
+
+/**
+ * Le temps qu'on laisse à la dernière ligne avant d'enchaîner.
+ *
+ * `done` tombe quatre cents millisecondes avant la fin du scénario, pour que
+ * le bouton s'anime pendant que ça se termine : enchaîner à cet instant
+ * couperait la fin de la carte.
+ */
+const PAUSE_AVANT_LA_SUITE_MS = 1_400;
+
+/**
+ * Enchaîne la carte suivante, quand on a demandé à ne plus cliquer.
+ *
+ * Un composant à part pour la même raison que RaccourciValider : le geste
+ * dépend de valeurs calculées après les retours anticipés du projecteur, où
+ * un crochet ne peut pas descendre — mais un enfant peut y monter.
+ *
+ * Le minuteur s'arme quand la carte est finie et se désarme dès qu'elle
+ * tourne : rien ne s'accumule, et couper la bascule en cours de route annule
+ * l'avance en attente.
+ */
+function AvanceAutomatique({ actif, onAvancer }: { actif: boolean; onAvancer: () => void }) {
+  const dernier = useRef(onAvancer);
+  useEffect(() => {
+    dernier.current = onAvancer;
+  });
+
+  useEffect(() => {
+    if (!actif) return;
+    const id = window.setTimeout(() => dernier.current(), PAUSE_AVANT_LA_SUITE_MS);
+    return () => window.clearTimeout(id);
+  }, [actif]);
+
+  return null;
 }
 
 /**
