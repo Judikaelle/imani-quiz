@@ -488,3 +488,44 @@ test("les fenêtres se ferment par une croix, et le jeu est centré", async ({ p
     hauteur * 0.15,
   );
 });
+
+/**
+ * L'énoncé qui s'écrit tient sa place dès la première lettre.
+ *
+ * Le paragraphe grandissait d'une ligne à trois au fil de la frappe. Tant que
+ * l'écran était collé en haut, ça ne coûtait qu'un peu de travail ; centré,
+ * chaque lettre déplaçait aussi tout le bloc — soixante fois par seconde — et
+ * Firefox a fini par tuer le script en pleine hydratation : cinq minutes
+ * d'attente là où il en fallait quarante secondes.
+ *
+ * Ce qui tient la boîte est la fin de l'énoncé, rendue invisible mais
+ * présente. C'est elle qu'on vérifie ici, sur la question la plus longue du
+ * corpus : une question d'une ligne ne prouverait rien, et mesurer une hauteur
+ * pendant une animation d'entrée mesure l'animation.
+ */
+test("l'énoncé garde sa place pendant qu'il s'écrit", async ({ page }) => {
+  await seConnecter(page, "Pierre", "pierre");
+  await page.goto("/debug?onglet=corpus");
+  await page.getByPlaceholder(/Chercher dans l'énoncé/).fill("homéotherme");
+  await page.getByPlaceholder(/Chercher dans l'énoncé/).press("Enter");
+  await page.waitForURL(/q=hom/, { timeout: 20_000 });
+  const fiche = page.locator("details").first();
+  await expect(fiche).toContainText("homéotherme", { timeout: 20_000 });
+  await fiche.click();
+  await fiche.getByRole("button", { name: "Jouer cette question" }).click();
+  await page.waitForURL(/\/duel\/[0-9a-f-]+/, { timeout: 60_000 });
+  await page.getByRole("button", { name: "Je suis en place" }).click();
+
+  const carte = page.locator(".duel-drop.candy-card").first();
+  await expect(carte).toBeVisible({ timeout: 40_000 });
+
+  // Pendant la frappe : ce qui reste à écrire est déjà dans la page, invisible.
+  const reste = carte.locator('span[style*="visibility: hidden"]');
+  await expect(reste).toHaveCount(1);
+  const cache = (await reste.textContent()) ?? "";
+  expect(cache.length, "la fin de l'énoncé n'est pas réservée").toBeGreaterThan(40);
+
+  // Une fois tout écrit, il n'y a plus rien à réserver.
+  await expect(page.getByTestId("proposition").first()).toBeEnabled({ timeout: 40_000 });
+  await expect(reste).toHaveCount(0);
+});
