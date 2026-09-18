@@ -12,7 +12,7 @@ import {
 import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { type DuelSound, useEffetsDuJeu } from "@/components/quiz/duel-sounds";
 import { TimeAnnouncer } from "@/components/quiz/time-announcer";
-import { chiffreDuDecompte, depuisDebutDeLecture, phaseDeQuestion } from "@/lib/duel/lecture";
+import { chiffreDuDecompte, depuisDebutDeLecture, lectureDe, phaseDeQuestion } from "@/lib/duel/lecture";
 import { setPartieEnCours } from "@/lib/nav/partie";
 import { NAV_FORWARD } from "@/lib/nav/transition";
 import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
@@ -112,8 +112,11 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
   const depart = etat.questionStartedAtMs;
   const ecoule = depart ? now - depart : 0;
   // Le décompte n'a lieu que sur la première question, comme en duel.
-  const phase = phaseDeQuestion(ecoule, etat.currentIndex === 0);
-  const decompte = chiffreDuDecompte(ecoule, etat.currentIndex === 0);
+  // Le temps de lecture suit la longueur de l'énoncé, comme en duel : c'est la
+  // même fonction, et c'est elle qui date le départ côté serveur.
+  const lectureMs = lectureDe(etat.question?.question ?? "");
+  const phase = phaseDeQuestion(ecoule, etat.currentIndex === 0, lectureMs);
+  const decompte = chiffreDuDecompte(ecoule, etat.currentIndex === 0, lectureMs);
   const limitMs = etat.timerSeconds * 1000;
   const tempsEcoule = ecoule >= limitMs;
   const restant = Math.max(0, Math.ceil((limitMs - Math.max(0, ecoule)) / 1000));
@@ -193,7 +196,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
             )}
             <MachineAEcrire
               texte={etat.question.question}
-              depuisMs={phase === "reponse" ? Number.MAX_SAFE_INTEGER : depuisDebutDeLecture(ecoule)}
+              depuisMs={phase === "reponse" ? Number.MAX_SAFE_INTEGER : depuisDebutDeLecture(ecoule, lectureMs)}
               className={`break-words font-extrabold leading-snug ${tailleDEnonce(etat.question.question)}`}
             />
           </div>

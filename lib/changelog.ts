@@ -136,6 +136,17 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.36.0",
+    date: "2026-09-18",
+    heure: "16:36",
+    pousseur: "Pierre",
+    title: "Une question reste à l'écran le temps qu'on la lise",
+    entries: [
+      { kind: "changement", text: "**L'énoncé ne s'affiche plus trois secondes, quelle que soit sa longueur.** Il s'écrit à vingt caractères par seconde — de quoi lire en même temps — puis **deux secondes de silence** avant que les propositions et le chrono n'arrivent. Une question d'une ligne attend 4 s au lieu de 3 ; une de six lignes, 8 s au lieu de 3. On y mesurait la vitesse de lecture autant que le savoir." },
+      { kind: "changement", text: "**Même rythme à l'entraînement**, qui partage ce temps de lecture avec le duel." },
+    ],
+  },
+  {
     version: "0.35.3",
     date: "2026-09-18",
     heure: "16:02",
@@ -143,7 +154,8 @@ export const CHANGELOG: Release[] = [
     title: "Le temps de réponse ne se lit plus que dans la course",
     entries: [
       { kind: "changement", text: "**Le temps mis à répondre quitte la carte de chaque joueur.** Il s'y affichait sous la réponse, alors que la course le raconte quelques secondes plus tard : deux endroits pour la même information, et le plus discret arrivait le premier." },
-      { kind: "changement", text: "**La course nomme d'abord la personne** : « Pierre a été plus rapide de 2,0 s », au lieu de « 2,0 s d'avance pour Pierre »." },
+      { kind: "changement", text: "**La course nomme d'abord la personne** : « Pierre a été plus rapide de 2,0 s », au lieu de « 2,0 s d'avance pour Pierre » — et elle ne donne plus le point de vitesse, que le décompte juste en dessous porte déjà." },
+      { kind: "changement", text: "**Tous les points du décompte se lisent dans une pastille de couleur** : or pour ce qui rapporte, rouge pour ce que le temps reprend. Seul le point de vitesse en avait une, et elle était ailleurs." },
     ],
   },
   {

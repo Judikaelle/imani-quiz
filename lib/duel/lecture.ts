@@ -13,16 +13,61 @@
  * deux écrans restent d'accord sans qu'on ait à leur parler.
  */
 
-/** Combien de temps l'énoncé reste seul à l'écran, avant les propositions. */
-export const DUEL_LECTURE_SECONDS = 3;
-export const DUEL_LECTURE_MS = DUEL_LECTURE_SECONDS * 1000;
+/**
+ * À quelle vitesse l'énoncé s'écrit.
+ *
+ * Vingt caractères par seconde, soit environ deux cent quarante mots par
+ * minute : on lit en même temps que ça s'écrit, sans courir derrière. La
+ * frappe n'est donc pas un effet posé sur une durée fixe — c'est elle qui
+ * DONNE la durée, et une question deux fois plus longue reste deux fois plus
+ * longtemps à l'écran.
+ *
+ * Le chrono de la réponse, lui, s'allonge de son côté selon la même idée —
+ * voir questionTimerSeconds dans lib/duel/scoring.ts, qui compte quinze
+ * caractères par seconde pour une relecture.
+ */
+export const LECTURE_CARACTERES_PAR_SECONDE = 20;
+const MS_PAR_CARACTERE = 1000 / LECTURE_CARACTERES_PAR_SECONDE;
+
+/**
+ * Le temps d'arrêt entre la dernière lettre et l'arrivée des propositions.
+ *
+ * L'énoncé fini, on ne bascule pas aussitôt : deux secondes pour le relire en
+ * entier — c'est le moment où l'on comprend la question, la frappe n'étant que
+ * le moment où on la découvre.
+ */
+export const LECTURE_PAUSE_MS = 2_000;
+
+/** Au-delà, une question fleuve retiendrait l'écran trop longtemps. */
+export const FRAPPE_MAX_MS = 6_000;
 
 /** Petit retard avant la première lettre, pour que la carte soit posée quand ça s'écrit. */
 const FRAPPE_DEBUT_MS = 200;
-/** L'énoncé finit de s'écrire un peu avant les propositions : on le lit posément. */
-const FRAPPE_FENETRE_MS = DUEL_LECTURE_MS - 900;
 /** Au-delà, une question courte s'écrirait au ralenti. */
 const FRAPPE_MAX_MS_PAR_CARACTERE = 110;
+
+/** Combien de temps l'énoncé de CE texte met à s'écrire. */
+export function frappeDe(texte: string): number {
+  return Math.min(FRAPPE_MAX_MS, Math.ceil(texte.length * MS_PAR_CARACTERE));
+}
+
+/**
+ * Combien de temps l'énoncé reste seul à l'écran, avant les propositions.
+ *
+ * C'était trois secondes pour toute question, quelle que soit sa longueur :
+ * une question d'une ligne attendait pour rien, une de six lignes n'était pas
+ * lue quand le chrono partait — et c'est alors la vitesse de lecture qu'on
+ * mesurait, pas le savoir.
+ */
+export function lectureDe(texte: string): number {
+  return FRAPPE_DEBUT_MS + frappeDe(texte) + LECTURE_PAUSE_MS;
+}
+
+/**
+ * Le repli, pour qui n'a pas encore l'énoncé sous la main : la page de jeu
+ * avant sa première lecture, les panneaux de mise au point.
+ */
+export const DUEL_LECTURE_MS = lectureDe("x".repeat(60));
 
 export type PhaseQuestion = "decompte" | "lecture" | "reponse";
 
@@ -34,16 +79,16 @@ export type PhaseQuestion = "decompte" | "lecture" | "reponse";
  * bien que leur avance dépasse légèrement le temps de lecture — sans cette
  * garde, un décompte d'une seconde clignoterait à chaque passage.
  */
-export function phaseDeQuestion(elapsedMs: number, premiere: boolean): PhaseQuestion {
+export function phaseDeQuestion(elapsedMs: number, premiere: boolean, lectureMs: number): PhaseQuestion {
   if (elapsedMs >= 0) return "reponse";
-  if (premiere && elapsedMs < -DUEL_LECTURE_MS) return "decompte";
+  if (premiere && elapsedMs < -lectureMs) return "decompte";
   return "lecture";
 }
 
 /** Le chiffre du décompte, ou 0 quand on n'y est plus. */
-export function chiffreDuDecompte(elapsedMs: number, premiere: boolean): number {
-  if (phaseDeQuestion(elapsedMs, premiere) !== "decompte") return 0;
-  return Math.ceil((-elapsedMs - DUEL_LECTURE_MS) / 1000);
+export function chiffreDuDecompte(elapsedMs: number, premiere: boolean, lectureMs: number): number {
+  if (phaseDeQuestion(elapsedMs, premiere, lectureMs) !== "decompte") return 0;
+  return Math.ceil((-elapsedMs - lectureMs) / 1000);
 }
 
 /**
@@ -56,7 +101,7 @@ export function chiffreDuDecompte(elapsedMs: number, premiere: boolean): number 
 export function caracteresTapes(
   texte: string,
   depuisMs: number,
-  fenetreMs = FRAPPE_FENETRE_MS,
+  fenetreMs?: number,
   debutMs = FRAPPE_DEBUT_MS,
 ): number {
   return avanceeDeFrappe(texte, depuisMs, fenetreMs, debutMs).ecrits;
@@ -74,10 +119,13 @@ export function caracteresTapes(
 export function avanceeDeFrappe(
   texte: string,
   depuisMs: number,
-  fenetreMs = FRAPPE_FENETRE_MS,
+  fenetreMs?: number,
   debutMs = FRAPPE_DEBUT_MS,
 ): { ecrits: number; fraction: number } {
-  const parCaractere = Math.min(FRAPPE_MAX_MS_PAR_CARACTERE, fenetreMs / Math.max(1, texte.length));
+  // Sans fenêtre donnée, c'est celle du texte : la frappe dure ce qu'il faut
+  // pour le lire. Le projecteur, lui, passe la sienne — elle vient du profil.
+  const fenetre = fenetreMs ?? frappeDe(texte);
+  const parCaractere = Math.min(FRAPPE_MAX_MS_PAR_CARACTERE, fenetre / Math.max(1, texte.length));
   const brut = (depuisMs - debutMs) / parCaractere;
   const ecrits = Math.max(0, Math.min(texte.length, Math.floor(brut)));
   const fraction = ecrits >= texte.length ? 1 : Math.max(0, Math.min(1, brut - ecrits));
@@ -85,6 +133,6 @@ export function avanceeDeFrappe(
 }
 
 /** Le temps écoulé, ramené dans la lecture : 0 au tout début de l'énoncé. */
-export function depuisDebutDeLecture(elapsedMs: number): number {
-  return elapsedMs + DUEL_LECTURE_MS;
+export function depuisDebutDeLecture(elapsedMs: number, lectureMs: number): number {
+  return elapsedMs + lectureMs;
 }

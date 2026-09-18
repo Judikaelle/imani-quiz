@@ -7,8 +7,9 @@ import { seedThemes, useTestDb } from "@/lib/test-support/db";
 import { listDuelHistory } from "./history";
 import { DUEL_BOT_USERNAME } from "./bot";
 import { createDuelMatch } from "./match";
-import { DUEL_LECTURE_MS } from "./lecture";
+import { lectureDe } from "./lecture";
 import { questionsEnCache, viderCacheQuestions } from "./cache-questions";
+import { getQuestionsByIds } from "./question-pool";
 import {
   DUEL_COUNTDOWN_SECONDS,
   DUEL_STAKE_GRACE_SECONDS,
@@ -225,9 +226,14 @@ describe("le départ d'une question survit au stockage", () => {
     // Le temps de lecture : l'énoncé s'écrit avant que les propositions et le
     // chrono n'arrivent. Sans cette avance, le chrono partirait sur une
     // question qu'on n'a pas encore lue — c'était le cas avant le 31 août.
+    //
+    // Celui de CETTE question : la lecture suit la longueur de l'énoncé, donc
+    // la comparer à une constante ne dirait plus rien.
+    const enonce = (await getQuestionsByIds([suivante.questionIds[1]])).get(suivante.questionIds[1])!.question;
+    const lecture = lectureDe(enonce);
     assert.ok(
-      depart >= avant + DUEL_LECTURE_MS,
-      `pas de temps de lecture : ${depart - avant} ms d'avance au lieu de ${DUEL_LECTURE_MS}`,
+      depart >= avant + lecture,
+      `pas de temps de lecture : ${depart - avant} ms d'avance au lieu de ${lecture}`,
     );
   });
 
@@ -237,7 +243,8 @@ describe("le départ d'une question survit au stockage", () => {
     const depart = session.questionStartedAt!.getTime();
     // Une seconde de marge : la colonne est stockée à la seconde (voir
     // lib/db/schema.ts), et l'arrondi rabote toujours du même côté.
-    const attendue = DUEL_COUNTDOWN_SECONDS * 1000 + DUEL_LECTURE_MS - 1000;
+    const enonce = (await getQuestionsByIds([session.questionIds[0]])).get(session.questionIds[0])!.question;
+    const attendue = DUEL_COUNTDOWN_SECONDS * 1000 + lectureDe(enonce) - 1000;
     assert.ok(depart >= avant + attendue, `avance de ${depart - avant} ms, attendue au moins ${attendue}`);
   });
 });
