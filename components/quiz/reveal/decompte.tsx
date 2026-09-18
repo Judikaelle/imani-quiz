@@ -66,13 +66,11 @@ export function Decompte({
   ];
 
   return (
-    // Une enveloppe pour le placement, et non la carte elle-même : `duel-drop`
-    // anime sa `transform` et se remplit en `both`, donc sa dernière image la
-    // fige pour toujours — le placement écrit dessus n'arrivait jamais à
-    // l'écran, et les trois curseurs du bloc ne déplaçaient rien. Même défaut
-    // et même remède que l'énoncé, qui porte `duel-curtain`.
-    <div data-bloc="decompte" style={stylePlacement(placement)}>
-    <div className="duel-drop candy-card px-5 py-2">
+    // Le placement et l'animation sur le MÊME élément, et c'est voulu : une
+    // enveloppe le sortait de la colonne qui le comprime, et il dépassait de
+    // l'écran de six pixels. C'est `animation-composition: add` qui les
+    // réconcilie — voir `.duel-drop` dans app/globals.css.
+    <div data-bloc="decompte" className="duel-drop candy-card px-5 py-2" style={stylePlacement(placement)}>
       <p className="mb-1 text-center text-[0.7rem] font-black uppercase tracking-[0.2em] text-muted-foreground">
         Le décompte
       </p>
@@ -102,7 +100,6 @@ export function Decompte({
           </div>
         ))}
       </div>
-    </div>
     </div>
   );
 }
