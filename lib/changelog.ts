@@ -136,6 +136,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.37.0",
+    date: "2026-09-18",
+    heure: "17:25",
+    pousseur: "Pierre",
+    title: "La courbe raconte enfin le renversement",
+    entries: [
+      { kind: "ajout", text: "**Le salon explique comment on marque des points.** Trois pages, dont celle qui manquait vraiment : l'échelle de certitude est **asymétrique** — « les yeux fermés » rapporte +2 mais coûte −5, et une question ratée les yeux fermés ne rapporte alors rien du tout. Rien dans le jeu ne le disait ; on le découvrait en perdant. Les chiffres du tuto sont lus dans le barème, jamais recopiés." },
+      { kind: "correctif", text: "**La courbe surgit maintenant sur TOUT renversement.** Elle n'était posée que par le scénario « dépassement », qui est le dernier servi : un renversement qui était aussi un pari perdu ou une même mise n'avait pas de courbe — c'est-à-dire précisément les cas où elle a quelque chose à montrer." },
+      { kind: "changement", text: "**Le graphe ressemble enfin au jeu.** Le croisement est nommé — « Pierre passe devant » — au lieu d'un trait pointillé anonyme ; l'échelle colle au score au lieu de monter au palier suivant, qui tassait les deux courbes dans le tiers bas ; les courbes se dessinent en arrivant, et un dégradé les habille." },
+      { kind: "ajout", text: "**Survoler la courbe donne le détail d'une question** : le repère s'aimante sur la plus proche et affiche les deux scores à cet instant. Au doigt, un appui fait la même chose." },
+    ],
+  },
+  {
     version: "0.36.0",
     date: "2026-09-18",
     heure: "16:36",

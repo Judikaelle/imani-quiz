@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AVATAR_KEY, AVATARS, avatarEmoji, avatarLabel } from "@/lib/duel/avatars";
+import { TutoDesPoints } from "@/components/quiz/tuto-des-points";
 import { readHideCode, writeHideCode } from "@/lib/settings";
 
 /** 20px, tracé, currentColor — lisibles à cette taille là où un emoji ne le serait pas. */
@@ -294,6 +295,12 @@ export function DuelMenu({
         <p className="max-w-md text-xs text-muted-foreground">
           Questions muettes&nbsp;: ni bonne réponse, ni score. Tout se dévoile à la fin.
         </p>
+
+        {/* Le tuto est ici et pas ailleurs : c'est le seul temps mort du jeu —
+            on attend l'autre, on ne fait rien — et c'est juste avant que ça
+            compte. Pendant la partie il n'y a pas de place pour lire ; après,
+            le projecteur montre le résultat sans expliquer la règle. */}
+        <TutoDesPoints />
       </div>
     </div>
   );

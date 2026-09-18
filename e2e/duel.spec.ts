@@ -371,3 +371,36 @@ test("quitter demande confirmation avant d'emporter la partie", async ({ page })
   await page.getByRole("button", { name: "Abandonner" }).click();
   await expect(page.getByText("Ce duel a été abandonné.")).toBeVisible({ timeout: 20_000 });
 });
+
+/**
+ * Le tuto du barème, dans le salon.
+ *
+ * Posé là parce que c'est le seul temps mort du jeu : on attend l'adversaire,
+ * on ne fait rien, et c'est juste avant que ça compte. Sa deuxième page est
+ * celle qui justifie l'écran — l'échelle de certitude est asymétrique, et rien
+ * dans le jeu ne le disait.
+ */
+test("le salon explique comment on marque des points", async ({ page }) => {
+  await seConnecter(page, "Pierre");
+  await duelContreLeBot(page);
+
+  await page.getByRole("button", { name: /Comment on marque des points/ }).click();
+  const fenetre = page.getByRole("dialog");
+  await expect(fenetre.getByRole("heading", { name: "Le barème" })).toBeVisible();
+
+  // La page qui compte : les deux colonnes, et le pire cas chiffré.
+  await fenetre.getByRole("button", { name: /Suivant/ }).click();
+  await expect(fenetre.getByRole("heading", { name: "Ta certitude" })).toBeVisible();
+  // « Les yeux fermés » est aussi le nom du cran dans le libellé de sa ligne :
+  // on vise le titre, qui est le seul en gras.
+  await expect(fenetre.getByText("Les yeux fermés").first()).toBeVisible();
+  await expect(fenetre.getByText(/Raté, la question vaut 0\./)).toBeVisible();
+
+  await fenetre.getByRole("button", { name: /Suivant/ }).click();
+  await expect(fenetre.getByRole("heading", { name: "Le temps" })).toBeVisible();
+  await fenetre.getByRole("button", { name: /J'ai compris/ }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // Et le salon est toujours jouable derrière.
+  await expect(page.getByRole("button", { name: "Je suis en place" })).toBeVisible();
+});

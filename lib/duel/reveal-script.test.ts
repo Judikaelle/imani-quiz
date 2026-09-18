@@ -178,6 +178,50 @@ describe("revealScript — asymétrie de pari-perdu", () => {
   });
 });
 
+describe("la courbe d'un dépassement", () => {
+  const dépassement = (extra: Partial<RevealFacts>): RevealFacts => ({
+    stakeA: "certain",
+    stakeB: "low",
+    correctA: false,
+    correctB: true,
+    msA: 4_000,
+    msB: 4_200,
+    leadChanged: true,
+    last: false,
+    ...extra,
+  });
+
+  it("surgit quel que soit le scénario, dès que la tête change", () => {
+    // Elle n'était posée que par le scénario « dépassement », qui est le
+    // DERNIER servi : un dépassement qui était aussi un pari perdu, ou une
+    // même mise, n'avait pas de courbe — et ce sont des cas courants. La
+    // courbe suit maintenant l'événement, pas le récit qui l'entoure, comme
+    // la frise des temps juste au-dessus.
+    const pariPerdu = revealScript(dépassement({}));
+    assert.equal(pariPerdu.id, "pari-perdu", "ce cas doit rester un pari perdu");
+    assert.ok(
+      pariPerdu.steps.some((e) => e.add.chart),
+      "un pari perdu qui renverse la partie n'a pas sa courbe",
+    );
+
+    // Deux annonces moyennes : ni pari perdu (rien n'était annoncé haut), ni
+    // désert (l'un a juste) — le scénario qu'il reste est « même mise ».
+    const memeMise = revealScript(dépassement({ stakeA: "medium", stakeB: "medium", correctA: true, correctB: false }));
+    assert.equal(memeMise.id, "meme-mise");
+    assert.ok(memeMise.steps.some((e) => e.add.chart), "une même mise qui renverse la partie n'a pas sa courbe");
+  });
+
+  it("ne la pose pas deux fois sur la dernière question", () => {
+    const derniere = revealScript(dépassement({ last: true }));
+    assert.equal(derniere.steps.filter((e) => e.add.chart).length, 1);
+  });
+
+  it("laisse les questions sans dépassement s'en passer", () => {
+    const calme = revealScript(dépassement({ leadChanged: false }));
+    assert.equal(calme.steps.some((e) => e.add.chart), false);
+  });
+});
+
 describe("stepAt / stepBoundaries", () => {
   const script = revealScript({ stakeA: "medium", stakeB: "high", correctA: true, correctB: false, msA: 4000, msB: 4200, leadChanged: false, last: false });
 
