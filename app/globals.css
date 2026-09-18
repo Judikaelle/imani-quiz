@@ -241,6 +241,29 @@ button:not(:disabled),
   box-shadow: 0 5px 0 color-mix(in srgb, var(--foreground) 10%, transparent);
 }
 
+/* La courbe des scores se dessine de gauche à droite en arrivant.
+   Le tracé est plus long que le cadre, d'où le 1000 : `pathLength` le
+   normaliserait, mais tous les navigateurs ne l'honorent pas sur un `path`
+   animé. Sans mouvement demandé, elle est simplement là. */
+.duel-trace {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: duel-tracer var(--duel-trace-duree, 900ms) ease-out forwards;
+}
+
+@keyframes duel-tracer {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .duel-trace {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
 /* Titles with a rim, the way arcade lettering is drawn. */
 .candy-title {
   font-family: var(--font-display), system-ui, sans-serif;
