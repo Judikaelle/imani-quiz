@@ -136,6 +136,17 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.35.3",
+    date: "2026-09-18",
+    heure: "16:02",
+    pousseur: "Pierre",
+    title: "Le temps de réponse ne se lit plus que dans la course",
+    entries: [
+      { kind: "changement", text: "**Le temps mis à répondre quitte la carte de chaque joueur.** Il s'y affichait sous la réponse, alors que la course le raconte quelques secondes plus tard : deux endroits pour la même information, et le plus discret arrivait le premier." },
+      { kind: "changement", text: "**La course nomme d'abord la personne** : « Pierre a été plus rapide de 2,0 s », au lieu de « 2,0 s d'avance pour Pierre »." },
+    ],
+  },
+  {
     version: "0.35.2",
     date: "2026-09-18",
     heure: "14:08",

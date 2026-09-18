@@ -506,3 +506,37 @@ test("les macarons n'ont qu'un panneau, qu'on les clique ou qu'on les liste", as
   await expect(panneau.getByRole("heading", { name: "les macarons" })).toBeVisible({ timeout: 10_000 });
   await expect(panneau.getByRole("button", { name: "+ Nouveau" })).toBeVisible();
 });
+
+/**
+ * Le temps de réponse ne se lit que dans la course.
+ *
+ * Il s'affichait aussi au pied de chaque colonne de joueur, sous la réponse —
+ * deux endroits pour la même information, et le plus discret des deux arrivait
+ * juste avant celui qui en fait un événement. La course le dit mieux : deux
+ * coureurs partent ensemble, et le premier arrêté est le plus rapide.
+ */
+test("le temps de réponse ne s'affiche que dans la course", async ({ page }) => {
+  await ouvrirLeBanc(page);
+  // Les deux ont juste : le seul cas où la course se glisse dans le scénario.
+  await page.getByLabel("cas joué").selectOption({ label: "Le duel serré" });
+
+  const piste = page.getByRole("slider", { name: "Position dans le reveal" });
+  const max = Math.floor(Number(await piste.getAttribute("max")) / 50) * 50;
+  const pas = Math.round(max / 12 / 50) * 50;
+  const colonnes = page.locator('[data-bloc="colonnes"]');
+
+  let vuLaCourse = "";
+  for (let ms = 0; ms <= max; ms += pas) {
+    await piste.fill(String(ms));
+    await page.waitForTimeout(120);
+    // Nulle part, à aucun temps du scénario.
+    if (await colonnes.first().isVisible()) {
+      expect(await colonnes.first().innerText(), `à ${ms} ms, la colonne annonce le temps`).not.toContain("Répondu en");
+    }
+    const frise = page.locator('[data-bloc="frise"]');
+    if (await frise.isVisible()) vuLaCourse = await frise.innerText();
+  }
+
+  expect(vuLaCourse, "la course ne s'est jamais montrée").not.toEqual("");
+  expect(vuLaCourse.replace(/\s+/g, " ")).toMatch(/a été plus rapide de/);
+});
