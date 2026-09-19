@@ -501,6 +501,146 @@ test("le sticker ne s'efface pas tout seul quand la frise est à l'arrêt", asyn
 });
 
 /**
+ * Une fenêtre plus courte que l'animation ne coupe plus le sticker en plein
+ * fondu.
+ *
+ * Bug trouvé en lisant le code : l'entrée et la sortie du sticker sont la
+ * MÊME animation CSS, à durée fixe (2,4 s par défaut). Tant que la fenêtre
+ * qu'on lui réserve dure plus longtemps que cette animation, rien ne se voit —
+ * la carte est déjà invisible quand elle se démonte. Mais la raccourcir sous
+ * la durée de l'animation, ce que « la place gardée au sticker » invite
+ * justement à faire, démontait la carte EN PLEIN MILIEU de son fondu : une
+ * carte à pleine opacité qui disparaît d'un coup, sans transition.
+ */
+test("une fenêtre plus courte que l'animation ne coupe plus le sticker en plein fondu", async ({ page }) => {
+  await ouvrirLeBanc(page);
+  const piste = page.getByRole("slider", { name: "Position dans le reveal" });
+  const sticker = page.locator('[data-bloc="stickers"]');
+  const total = Number(await piste.getAttribute("max"));
+
+  // L'annonce du verdict s'ouvre au milieu du scénario, à un temps qui dépend
+  // du récit tiré par défaut : on le découvre en balayant la frise, plutôt
+  // que de supposer une valeur qui se déréglerait au premier récit changé.
+  let debut = -1;
+  for (let t = 0; t <= total; t += 250) {
+    await piste.fill(String(t));
+    if (await sticker.count() > 0) {
+      debut = t;
+      break;
+    }
+  }
+  expect(debut, "le sticker d'annonce ne s'ouvre jamais sur ce scénario").toBeGreaterThanOrEqual(0);
+
+  // Bien plus court que les 2,4 s de l'animation : la fenêtre du sticker, à ce
+  // nombre-là, se fermerait avant même que l'entrée n'ait fini de jouer.
+  await sticker.first().click();
+  await page.locator("aside").getByLabel("la place gardée au sticker").fill("200");
+
+  // Une image bien après la fenêtre réglée (200 ms), mais dans les 2,4 s que
+  // l'animation prend de toute façon : sans le plancher, la carte aurait déjà
+  // été démontée ici, à pleine opacité.
+  await piste.fill(String(debut + 900));
+  await expect.poll(() => sticker.count(), { timeout: 10_000, message: "la fenêtre raccourcie a démonté la carte trop tôt" }).toBe(1);
+  await expect
+    .poll(() => sticker.evaluate((el) => Number(getComputedStyle(el).opacity)), { timeout: 10_000 })
+    .toBeGreaterThan(0.9);
+});
+
+/**
+ * « Reste indéfiniment » empêche le sticker de se décoller tout seul — même
+ * bien après que son animation, et la fenêtre qui lui est réservée, ont fini.
+ */
+test("« reste indéfiniment » empêche le sticker de se décoller tout seul", async ({ page }) => {
+  await ouvrirLeBanc(page);
+  const piste = page.getByRole("slider", { name: "Position dans le reveal" });
+  const sticker = page.locator('[data-bloc="stickers"]');
+  const total = Number(await piste.getAttribute("max"));
+
+  let debut = -1;
+  for (let t = 0; t <= total; t += 250) {
+    await piste.fill(String(t));
+    if (await sticker.count() > 0) {
+      debut = t;
+      break;
+    }
+  }
+  expect(debut, "le sticker d'annonce ne s'ouvre jamais sur ce scénario").toBeGreaterThanOrEqual(0);
+
+  await sticker.first().click();
+  await page.locator("aside").getByLabel(/reste indéfiniment/).check();
+
+  // Loin après la fenêtre par défaut (5 s) : sans la case cochée, la carte
+  // aurait fini par se démonter depuis longtemps.
+  await piste.fill(String(Math.min(total, debut + 8000)));
+  await expect.poll(() => sticker.count(), { timeout: 10_000, message: "le sticker s'est décollé malgré « indéfiniment »" }).toBe(1);
+});
+
+/**
+ * L'empilement : les stickers non décollés restent d'une question à l'autre
+ * et s'accumulent, au lieu que le suivant remplace le précédent.
+ *
+ * Le Banc garde le même `DuelReveal` monté d'une question à l'autre — seul
+ * l'index change — ce qui est justement ce qui permet à la pile de survivre
+ * au changement de question, comme dans un vrai duel qui enchaîne ses cartes.
+ */
+test("les stickers non décollés s'empilent d'une question à l'autre", async ({ page }) => {
+  await ouvrirLeBanc(page);
+  const piste = page.getByRole("slider", { name: "Position dans le reveal" });
+  const sticker = page.locator('[data-bloc="stickers"]');
+  const precedente = page.getByRole("button", { name: "‹" });
+  const suivante = page.getByRole("button", { name: "›" });
+
+  // Loin de la dernière question du cas ouvert par défaut : « Dernière
+  // question ! » a sa propre carte, indépendante de la pile, et viendrait
+  // fausser le compte. Les deux premières de l'échauffement n'ont que
+  // l'annonce du verdict.
+  while (await precedente.isEnabled()) await precedente.click();
+
+  // Scanne la frise jusqu'à voir au moins `n` stickers empilés — et non
+  // seulement « au moins un », qui serait déjà vrai dès t=0 une fois la
+  // première carte empilée : elle reste à l'écran pendant qu'on cherche
+  // l'ouverture de la seconde.
+  const avanceJusqua = async (n: number) => {
+    const total = Number(await piste.getAttribute("max"));
+    for (let t = 0; t <= total; t += 250) {
+      await piste.fill(String(t));
+      if ((await sticker.count()) >= n) return t;
+    }
+    throw new Error(`jamais ${n} sticker(s) à l'écran sur cette question`);
+  };
+
+  await avanceJusqua(1);
+  await sticker.first().click();
+  await page.locator("aside").getByLabel(/s'empile d'une question à l'autre/).check();
+  await expect.poll(() => sticker.count(), { timeout: 10_000 }).toBe(1);
+
+  // La question suivante remet la frise à zéro : il faut rouvrir sa propre
+  // fenêtre, mais la carte de la précédente doit rester là où on l'a laissée.
+  await suivante.click();
+  await avanceJusqua(2);
+  expect(await sticker.count(), "les stickers ne se sont pas empilés").toBe(2);
+});
+
+/**
+ * Le placement d'un bloc peut aussi s'incliner — pas seulement se décaler ou
+ * s'agrandir. Les macarons avaient déjà une rotation ; les autres blocs de la
+ * scène n'en avaient aucune.
+ */
+test("incliner un bloc le fait vraiment tourner sur la scène", async ({ page }) => {
+  await ouvrirLeBanc(page);
+  await page.locator('[data-bloc="enonce"]').first().click();
+
+  const enonce = page.locator('[data-bloc="enonce"]').first();
+  const transforme = () => enonce.evaluate((e) => getComputedStyle(e).transform);
+  expect(await transforme()).toBe("none");
+
+  await page.locator("aside").getByLabel("inclinaison").fill("20");
+  await expect
+    .poll(transforme, { timeout: 10_000, message: "l'inclinaison n'a pas atteint la scène" })
+    .not.toBe("none");
+});
+
+/**
  * La course et le décompte se parcourent, comme le reste de la scène.
  *
  * Ces deux blocs ont une durée à eux : quatre secondes de course, deux de plus

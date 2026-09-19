@@ -43,8 +43,9 @@ export interface Difference {
   apres: string;
 }
 
-/** Un nombre, avec son unité, tel qu'un curseur l'affiche. */
-function dire(valeur: number | string, unite: string): string {
+/** Un nombre, avec son unité, tel qu'un curseur l'affiche — ou une case, dite oui ou non. */
+function dire(valeur: number | string | boolean, unite: string): string {
+  if (typeof valeur === "boolean") return valeur ? "oui" : "non";
   if (typeof valeur === "string") return valeur;
   return unite === "×" ? `×${valeur.toFixed(2)}` : `${valeur} ${unite}`;
 }
@@ -64,7 +65,7 @@ function nomDuBloc(bloc: string): string {
  */
 export function differences(reference: ReglageReveal, courant: ReglageReveal): Difference[] {
   const out: Difference[] = [];
-  const ajouter = (chemin: string, nom: string, ou: string | null, avant: number | string, apres: number | string, unite: string) => {
+  const ajouter = (chemin: string, nom: string, ou: string | null, avant: number | string | boolean, apres: number | string | boolean, unite: string) => {
     if (avant === apres) return;
     out.push({ chemin, nom, ou, avant: dire(avant, unite), apres: dire(apres, unite) });
   };
@@ -122,13 +123,13 @@ export function differences(reference: ReglageReveal, courant: ReglageReveal): D
 }
 
 /** La valeur d'un chemin pointé, quelle que soit sa profondeur. */
-export function lireChemin(reglage: ReglageReveal, chemin: string): number | string | undefined {
+export function lireChemin(reglage: ReglageReveal, chemin: string): number | string | boolean | undefined {
   let ici: unknown = reglage;
   for (const pas of chemin.split(".")) {
     if (ici === null || typeof ici !== "object") return undefined;
     ici = (ici as Record<string, unknown>)[pas];
   }
-  return typeof ici === "number" || typeof ici === "string" ? ici : undefined;
+  return typeof ici === "number" || typeof ici === "string" || typeof ici === "boolean" ? ici : undefined;
 }
 
 /**
@@ -137,7 +138,7 @@ export function lireChemin(reglage: ReglageReveal, chemin: string): number | str
  * Recopie chaque étage traversé plutôt que d'écrire dedans : le réglage est
  * lu par React, et le modifier sur place ne redessinerait rien.
  */
-export function poserChemin(reglage: ReglageReveal, chemin: string, valeur: number | string): ReglageReveal {
+export function poserChemin(reglage: ReglageReveal, chemin: string, valeur: number | string | boolean): ReglageReveal {
   const pas = chemin.split(".");
   const copie = (objet: Record<string, unknown>, rang: number): Record<string, unknown> => {
     const cle = pas[rang];

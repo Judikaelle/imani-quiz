@@ -7,7 +7,7 @@ import { MOOD, teinteDeLaScene, titleFor } from "@/components/quiz/reveal/headli
 import { Decompte } from "@/components/quiz/reveal/decompte";
 import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { PlayerColumn } from "@/components/quiz/reveal/player-column";
-import { REGLAGE_ACTIF, type ReglageReveal, stylePlacement, variablesDuReveal } from "@/lib/reveal/reglage";
+import { REGLAGE_ACTIF, type PlacementBloc, type ReglageReveal, stylePlacement, variablesDuReveal } from "@/lib/reveal/reglage";
 import { CoucheDeMacarons } from "@/components/quiz/reveal/macarons";
 import { RevealGate } from "@/components/quiz/reveal/reveal-gate";
 import { ScoreBoard } from "@/components/quiz/reveal/score-board";
@@ -46,6 +46,23 @@ import { CONFIDENCE_RANK } from "@/lib/quiz/confidence";
  */
 /** Le sticker qui annonce la dernière question. Son titre sert aussi de clé de décollement. */
 const DERNIERE_QUESTION = "Dernière question !";
+
+/**
+ * Le décalage propre à une carte empilée, par-dessus le placement réglé.
+ *
+ * Une vraie pile d'autocollants ne les pose jamais exactement les uns sur
+ * les autres : chacun ajoute son propre angle et son propre écart, sinon on
+ * ne verrait jamais que le dernier posé.
+ */
+function placementEmpile(base: PlacementBloc, rang: number): PlacementBloc {
+  const signe = rang % 2 === 0 ? 1 : -1;
+  return {
+    ...base,
+    dx: base.dx + signe * rang * 1.5,
+    dy: base.dy + rang * 1.2,
+    rotation: base.rotation + signe * (3 + (rang % 4) * 2.5),
+  };
+}
 
 export function DuelReveal({
   state,
@@ -326,6 +343,113 @@ export function DuelReveal({
     if (cue) playFx(cue.name, cue.gain);
   }, [stepIndex, row, script, playFx]);
 
+  /*
+   * Le sticker d'annonce et « Dernière question ! », remontés ici — avant le
+   * retour anticipé qui suit (`if (!row) return null`) — parce que le nouvel
+   * empilement a besoin d'un état, et les crochets de React n'ont pas le
+   * droit de dépendre d'un retour conditionnel qui les précède.
+   */
+  // Le sticker d'annonce occupe le temps muet que le scénario lui réserve en
+  // tête (withLastCallStep). On le décolle comme les autres, et il ne revient
+  // pas : `tornCard` retient sa carte, question comprise.
+  const cleDe = (titre: string) => cleDeDecollement(row.question.id, titre);
+  const headlineCard = titleFor(
+    script.id,
+    me,
+    them,
+    myCorrect,
+    theirCorrect,
+    myMs,
+    theirMs,
+    afterMine,
+    afterTheirs,
+    myStake ? CONFIDENCE_RANK[myStake] : -1,
+    theirStake ? CONFIDENCE_RANK[theirStake] : -1,
+    row.question.id,
+  );
+  /** Quand la fenêtre du sticker d'annonce s'ouvre — l'origine de son animation. */
+  const debutDuSticker = script.stingerAfter === null ? 0 : bounds[script.stingerAfter + 1];
+  /**
+   * Le sticker reste posé, quelle que soit la frise — au Banc seulement.
+   *
+   * Sa fenêtre dure cinq secondes de scénario, et son animation moins encore :
+   * pour en régler la place ou la teinte, il fallait reposer la frise dessus
+   * après chaque curseur touché. Coché, il ne bouge plus et se montre à une
+   * image où on le voit entier.
+   */
+  const stickerFige = dansLeBanc && stickerImpose === true;
+  const dureeAnimStinger = reglage.animations.stinger.dureeMs;
+  /**
+   * La fenêtre effective ne se ferme jamais avant que l'animation d'entrée
+   * n'ait fini de jouer — sinon la carte disparaissait en plein milieu de son
+   * fondu au lieu de le terminer, ce qui est le bug que ce réglage venait de
+   * révéler. « Indéfiniment » l'empêche même de se refermer.
+   */
+  const fenetreEffectiveMs = reglage.stickers.dureeIllimitee ? Infinity : Math.max(STINGER_MS, dureeAnimStinger);
+  // « Dernière question ! » est un sticker comme les autres : « indéfiniment »
+  // l'empêche de se refermer, lui aussi, et pas seulement l'annonce du verdict.
+  const finDuDernierAppelMs = reglage.stickers.dureeIllimitee ? Infinity : Math.max(bounds[1], dureeAnimStinger);
+  /**
+   * Deux façons de fermer la fenêtre, TOUTES DEUX bornées sur la même
+   * fenêtre effective — jamais plus courte que l'animation.
+   *
+   * Au Banc, l'horloge ne joue jamais vraiment : `depuisMs` fige l'animation
+   * sur une image, et se placer hors fenêtre doit rester réversible — revenir
+   * en arrière doit faire réapparaître la carte, comme avant. La fermeture y
+   * reste donc une pure comparaison sur `elapsedMs`, sans jamais toucher à
+   * `tornCard` : c'est la fenêtre trop courte, floutée par le plancher
+   * ci-dessus, qui provoquait le décrochage net qu'on nous a signalé — une
+   * carte à pleine opacité qui disparaît d'un cran de curseur à l'autre.
+   *
+   * En vraie partie, l'horloge tourne pour de bon, et le plancher seul ne
+   * suffit pas à garantir qu'aucun décalage d'un rendu à l'autre ne coupe la
+   * carte en plein fondu. La carte y reste donc MONTÉE au-delà de la
+   * fenêtre, et c'est `expire` qui la fait se décoller proprement — jamais un
+   * démontage direct, qui est le bug d'origine.
+   */
+  const lastCallOpen =
+    !!script.lastCall &&
+    (dansLeBanc ? stickerFige || elapsedMs < finDuDernierAppelMs : true) &&
+    tornCard !== cleDe(DERNIERE_QUESTION);
+  const lastCallExpire = !dansLeBanc && elapsedMs >= finDuDernierAppelMs;
+  const stingerOpen =
+    !lastCallOpen &&
+    script.stingerAfter !== null &&
+    headlineCard !== null &&
+    (dansLeBanc
+      ? stickerFige || (elapsedMs >= debutDuSticker && elapsedMs < debutDuSticker + fenetreEffectiveMs)
+      : elapsedMs >= debutDuSticker) &&
+    tornCard !== cleDe(headlineCard.title);
+  const stickerExpire = !dansLeBanc && elapsedMs >= debutDuSticker + fenetreEffectiveMs;
+  /** L'image à laquelle figer la carte : au milieu de son palier, là où elle est entière. */
+  const imageFigee = dureeAnimStinger * 0.4;
+
+  /**
+   * L'empilement : les stickers non décollés RESTENT d'une question à
+   * l'autre et s'accumulent, au lieu que le suivant remplace le précédent.
+   *
+   * Une carte entre dans la pile une fois pour toutes, dès que sa fenêtre
+   * s'ouvre — le filtre `some` en fait un ajout idempotent, donc l'effet peut
+   * s'exécuter à chaque tic de l'horloge sans jamais dupliquer une carte.
+   * Elle n'en ressort que décollée, jamais toute seule : chaque carte
+   * empilée vaut donc, de fait, une durée illimitée.
+   */
+  const [pile, setPile] = useState<{ id: string; title: string; subtitle: string; tone: string; joker: boolean }[]>([]);
+  // Un délai nul sort l'écriture de l'état de l'effet lui-même — même schéma
+  // que le décollage automatique du sticker — pour ne pas modifier un état
+  // React en plein rendu.
+  useEffect(() => {
+    if (!reglage.stickers.empileALaQuestion) return;
+    if (!headlineCard) return;
+    if (!(stickerFige || elapsedMs >= debutDuSticker)) return;
+    const id = cleDeDecollement(row.question.id, headlineCard.title);
+    const carte = { id, ...headlineCard };
+    const minuteur = window.setTimeout(() => {
+      setPile((avant) => (avant.some((c) => c.id === id) ? avant : [...avant, carte]));
+    }, 0);
+    return () => window.clearTimeout(minuteur);
+  }, [reglage.stickers.empileALaQuestion, headlineCard, stickerFige, elapsedMs, debutDuSticker, row.question.id]);
+
   if (!row || state.revealIndex >= results.length) return null;
   if (state.revealElapsedMs === null) {
     return <RevealGate total={results.length} onStart={onStart} onDone={onDone} />;
@@ -375,45 +499,6 @@ export function DuelReveal({
   // Même frappe que pendant la partie (lib/duel/lecture.ts), sur une fenêtre
   // plus large : le projecteur a le temps, la question en jeu ne l'a pas.
   const typed = caracteresTapes(text, elapsedMs, TYPING_WINDOW_MS, TYPING_START_MS);
-
-  const headlineCard = titleFor(
-    script.id,
-    me,
-    them,
-    myCorrect,
-    theirCorrect,
-    myMs,
-    theirMs,
-    afterMine,
-    afterTheirs,
-    myStake ? CONFIDENCE_RANK[myStake] : -1,
-    theirStake ? CONFIDENCE_RANK[theirStake] : -1,
-    row.question.id,
-  );
-  // Le sticker d'annonce occupe le temps muet que le scénario lui réserve en
-  // tête (withLastCallStep). On le décolle comme les autres, et il ne revient
-  // pas : `tornCard` retient sa carte, question comprise.
-  const cleDe = (titre: string) => cleDeDecollement(row.question.id, titre);
-  /** Quand la fenêtre du sticker d'annonce s'ouvre — l'origine de son animation. */
-  const debutDuSticker = script.stingerAfter === null ? 0 : bounds[script.stingerAfter + 1];
-  /**
-   * Le sticker reste posé, quelle que soit la frise — au Banc seulement.
-   *
-   * Sa fenêtre dure cinq secondes de scénario, et son animation moins encore :
-   * pour en régler la place ou la teinte, il fallait reposer la frise dessus
-   * après chaque curseur touché. Coché, il ne bouge plus et se montre à une
-   * image où on le voit entier.
-   */
-  const stickerFige = dansLeBanc && stickerImpose === true;
-  const lastCallOpen = !!script.lastCall && (stickerFige || elapsedMs < bounds[1]) && tornCard !== cleDe(DERNIERE_QUESTION);
-  const stingerOpen =
-    !lastCallOpen &&
-    script.stingerAfter !== null &&
-    headlineCard !== null &&
-    (stickerFige || (elapsedMs >= bounds[script.stingerAfter + 1] && elapsedMs < bounds[script.stingerAfter + 1] + STINGER_MS)) &&
-    tornCard !== cleDe(headlineCard.title);
-  /** L'image à laquelle figer la carte : au milieu de son palier, là où elle est entière. */
-  const imageFigee = reglage.animations.stinger.dureeMs * 0.4;
 
   return (
     <>
@@ -473,24 +558,45 @@ export function DuelReveal({
           decollable={decollable}
           // Sa fenêtre s'ouvre en tête de scénario : le temps écoulé EST son âge.
           depuisMs={stickerFige ? imageFigee : dansLeBanc ? elapsedMs : undefined}
+          expire={lastCallExpire}
           onTear={() => setTornCard(cleDe(DERNIERE_QUESTION))}
         />
       )}
 
-      {stingerOpen && headlineCard && (
-        <Stinger
-          key={headlineCard.title}
-          title={headlineCard.title}
-          subtitle={headlineCard.subtitle}
-          tone={headlineCard.tone}
-          joker={headlineCard.joker}
-          playFx={playFx}
-          placement={placements.stickers}
-          decollable={decollable}
-          depuisMs={stickerFige ? imageFigee : dansLeBanc ? elapsedMs - debutDuSticker : undefined}
-          onTear={() => setTornCard(cleDe(headlineCard.title))}
-        />
-      )}
+      {/* Deux branches, pas une réécriture : l'empilement en est une à côté,
+          et le chemin d'une seule carte remplacée à chaque question reste
+          entier quand `empileALaQuestion` est faux. */}
+      {reglage.stickers.empileALaQuestion
+        ? pile.map((carte, rang) => (
+            <Stinger
+              key={carte.id}
+              title={carte.title}
+              subtitle={carte.subtitle}
+              tone={carte.tone}
+              joker={carte.joker}
+              playFx={playFx}
+              placement={placementEmpile(placements.stickers, rang)}
+              decollable={decollable}
+              depuisMs={dansLeBanc ? imageFigee : undefined}
+              onTear={() => setPile((avant) => avant.filter((c) => c.id !== carte.id))}
+            />
+          ))
+        : stingerOpen &&
+          headlineCard && (
+            <Stinger
+              key={headlineCard.title}
+              title={headlineCard.title}
+              subtitle={headlineCard.subtitle}
+              tone={headlineCard.tone}
+              joker={headlineCard.joker}
+              playFx={playFx}
+              placement={placements.stickers}
+              decollable={decollable}
+              depuisMs={stickerFige ? imageFigee : dansLeBanc ? elapsedMs - debutDuSticker : undefined}
+              expire={stickerExpire}
+              onTear={() => setTornCard(cleDe(headlineCard.title))}
+            />
+          )}
 
       {/* `data-bloc` : des repères inertes, posés pour le banc d'essai, qui
           s'en sert pour savoir quel réglage un clic désigne. Ils ne changent
