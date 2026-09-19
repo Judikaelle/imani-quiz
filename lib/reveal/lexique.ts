@@ -46,9 +46,11 @@ export const MOT_DU_STICKER: Record<keyof ReglageStickers, Mot> = {
   // finit à opacité zéro, donc c'est elle qui l'efface, souvent bien avant
   // la fin de cette fenêtre. Le nom promettait l'inverse, et on le tournait
   // sans rien voir bouger.
-  fenetreMs: { nom: "la place gardée au sticker", quoi: "Le temps que le scénario lui réserve. Sa durée visible, elle, vient de son animation." },
+  fenetreMs: { nom: "la place gardée au sticker", quoi: "Combien de temps il reste avant de se décoller tout seul, comme un clic. Sans effet si « indéfiniment » est coché." },
   frappeDebutMs: { nom: "avant la frappe", quoi: "Le silence avant que l'énoncé ne commence à s'écrire." },
   frappeFenetreMs: { nom: "durée de la frappe", quoi: "Sur combien de temps l'énoncé s'écrit en entier." },
+  dureeIllimitee: { nom: "reste indéfiniment", quoi: "Le sticker ne se décolle plus jamais tout seul." },
+  empileALaQuestion: { nom: "s'empile d'une question à l'autre", quoi: "Les stickers non décollés s'accumulent au lieu d'être remplacés." },
 };
 
 /** Les rythmes internes : ce qui court à l'intérieur d'un bloc déjà posé. */
@@ -102,6 +104,8 @@ export interface Bornes {
 export const BORNES_DU_TEMPS: Bornes = { min: 0, max: 9000, pas: 100, unite: "ms" };
 export const BORNES_DU_STICKER: Bornes = { min: 0, max: 10_000, pas: 100, unite: "ms" };
 export const BORNES_DUNE_ANIMATION: Bornes = { min: 0, max: 4000, pas: 20, unite: "ms" };
+/** Une inclinaison de placement : un tour complet dans chaque sens, à peu près. */
+export const BORNES_DE_LINCLINAISON: Bornes = { min: -180, max: 180, pas: 1, unite: "°" };
 
 type CleDeTaille = { [K in keyof ReglageApparence]: ReglageApparence[K] extends number ? K : never }[keyof ReglageApparence];
 
@@ -135,12 +139,13 @@ export const MOT_DE_LANIMATION: Record<NomDAnimation, Mot> = {
   foulee: { nom: "la foulée", quoi: "Le pas rapide des coureurs, sur la course des temps." },
 };
 
-/** Les trois réglages que porte tout bloc de la scène. */
+/** Les quatre réglages que porte tout bloc de la scène. */
 export const MOT_DU_PLACEMENT = {
   dx: { nom: "décalage horizontal", quoi: "En pourcents de la largeur du bloc, vers la droite." },
   dy: { nom: "décalage vertical", quoi: "En pourcents de sa hauteur, vers le bas." },
   echelle: { nom: "échelle", quoi: "Sa taille, sans toucher à la place qu'il réserve autour de lui." },
-} satisfies Record<"dx" | "dy" | "echelle", Mot>;
+  rotation: { nom: "inclinaison", quoi: "En degrés, penché comme un vrai autocollant posé à la main." },
+} satisfies Record<"dx" | "dy" | "echelle" | "rotation", Mot>;
 
 /**
  * Le nom des cinq chapitres du reveal, dans l'ordre de `RevealGroup`.

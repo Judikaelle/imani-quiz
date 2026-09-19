@@ -330,6 +330,36 @@ button:not(:disabled),
 }
 
 /* ---------------------------------------------------------------------------
+   Un vrai look d'autocollant — posée à côté de `.candy-stinger`, sur la même
+   carte, sans toucher à son contenu (rayons, mot, bandeau, joker).
+   ---------------------------------------------------------------------------
+   Un `outline` plutôt qu'un second `box-shadow` : la carte porte déjà une
+   ombre portée en `box-shadow`, et les deux propriétés se seraient disputé
+   la même déclaration. L'outline peint sa bordure crème sans y toucher, et
+   n'est pas rogné par le `overflow: hidden` de `.candy-stinger` — qui ne
+   s'applique qu'au CONTENU de la carte, jamais à son contour.
+
+   Le coin qui se soulève est un dégradé en triangle calé pile dans le coin :
+   sortir du cadre l'aurait fait disparaître, coupé par ce même
+   `overflow: hidden`. */
+.candy-sticker-peau {
+  outline: 0.4rem solid color-mix(in srgb, var(--card) 92%, var(--candy-tone, var(--candy-gold)) 8%);
+  outline-offset: 0.2rem;
+}
+
+.candy-sticker-peau::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: linear-gradient(135deg, transparent 50%, var(--card) 52%);
+  box-shadow: -2px -2px 5px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------------------
    Le décor du duel — taches qui dérivent, joker, friandises.
    ---------------------------------------------------------------------------
    Tout est décoratif et hors du flux : rien ici ne doit décaler la mise en

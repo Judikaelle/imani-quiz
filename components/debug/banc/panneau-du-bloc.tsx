@@ -5,6 +5,7 @@ import { ChampCss, CurseurValeur, Groupe } from "@/components/debug/banc/control
 import type { CleDeTemps } from "@/lib/duel/reveal-script";
 import {
   BORNES_DE_LAPPARENCE,
+  BORNES_DE_LINCLINAISON,
   BORNES_DU_RYTHME,
   BORNES_DUNE_ANIMATION,
   BORNES_DU_STICKER,
@@ -85,12 +86,12 @@ export function PanneauDuBloc({
     onChange({ ...reglage, placements: { ...reglage.placements, [bloc]: suite } });
   const poserApparence = (cle: keyof ReglageApparence, v: number | string) =>
     onChange({ ...reglage, apparence: { ...reglage.apparence, [cle]: v } });
-  const poserSticker = (cle: keyof ReglageStickers, v: number) =>
+  const poserSticker = (cle: keyof ReglageStickers, v: number | boolean) =>
     onChange({ ...reglage, stickers: { ...reglage.stickers, [cle]: v } });
   const poserAnimation = (nom: NomDAnimation, suite: Partial<{ dureeMs: number; courbe: string }>) =>
     onChange({ ...reglage, animations: { ...reglage.animations, [nom]: { ...reglage.animations[nom], ...suite } } });
 
-  const neutre = placement.dx === 0 && placement.dy === 0 && placement.echelle === 1;
+  const neutre = placement.dx === 0 && placement.dy === 0 && placement.echelle === 1 && placement.rotation === 0;
 
   return (
     <div className="flex flex-col gap-7">
@@ -130,13 +131,14 @@ export function PanneauDuBloc({
       )}
 
       <Groupe titre="Où il se pose">
-        <CurseurValeur libelle={MOT_DU_PLACEMENT.dx.nom} cle={bloc} valeur={placement.dx} defaut={0} min={-100} max={100} pas={1} unite="%" onChange={(dx) => poserPlacement({ ...placement, dx })} />
-        <CurseurValeur libelle={MOT_DU_PLACEMENT.dy.nom} cle={bloc} valeur={placement.dy} defaut={0} min={-100} max={100} pas={1} unite="%" onChange={(dy) => poserPlacement({ ...placement, dy })} />
+        <CurseurValeur libelle={MOT_DU_PLACEMENT.dx.nom} cle={bloc} valeur={placement.dx} defaut={0} min={-300} max={300} pas={1} unite="%" onChange={(dx) => poserPlacement({ ...placement, dx })} />
+        <CurseurValeur libelle={MOT_DU_PLACEMENT.dy.nom} cle={bloc} valeur={placement.dy} defaut={0} min={-300} max={300} pas={1} unite="%" onChange={(dy) => poserPlacement({ ...placement, dy })} />
         <CurseurValeur libelle={MOT_DU_PLACEMENT.echelle.nom} cle={bloc} valeur={placement.echelle} defaut={1} min={0.5} max={2} pas={0.05} unite="×" onChange={(echelle) => poserPlacement({ ...placement, echelle })} />
+        <CurseurValeur libelle={MOT_DU_PLACEMENT.rotation.nom} quoi={MOT_DU_PLACEMENT.rotation.quoi} cle={bloc} valeur={placement.rotation} defaut={0} {...BORNES_DE_LINCLINAISON} onChange={(rotation) => poserPlacement({ ...placement, rotation })} />
         <button
           type="button"
           disabled={neutre}
-          onClick={() => poserPlacement({ dx: 0, dy: 0, echelle: 1 })}
+          onClick={() => poserPlacement({ dx: 0, dy: 0, echelle: 1, rotation: 0 })}
           className="self-start rounded-lg border-2 border-border bg-card px-2 py-1 text-[0.65rem] font-bold text-muted-foreground disabled:opacity-40"
         >
           remettre d&apos;aplomb
@@ -202,17 +204,40 @@ export function PanneauDuBloc({
             />
           ))}
           {champs.stickers.map((cle) => (
-            <CurseurValeur
-              key={cle}
-              libelle={MOT_DU_STICKER[cle].nom}
-              quoi={MOT_DU_STICKER[cle].quoi}
-              cle={bloc}
-              valeur={reglage.stickers[cle]}
-              defaut={REGLAGE_DEFAUT.stickers[cle]}
-              {...BORNES_DU_STICKER}
-              onChange={(v) => poserSticker(cle, v)}
-            />
+            <div key={cle} className={cle === "fenetreMs" && reglage.stickers.dureeIllimitee ? "pointer-events-none opacity-40" : undefined}>
+              <CurseurValeur
+                libelle={MOT_DU_STICKER[cle].nom}
+                quoi={MOT_DU_STICKER[cle].quoi}
+                cle={bloc}
+                valeur={reglage.stickers[cle]}
+                defaut={REGLAGE_DEFAUT.stickers[cle]}
+                {...BORNES_DU_STICKER}
+                onChange={(v) => poserSticker(cle, v)}
+              />
+            </div>
           ))}
+          {bloc === "stickers" && (
+            <div className="flex flex-col gap-1.5">
+              <label className="flex items-center gap-2 text-[0.7rem] text-muted-foreground">
+                <input
+                  type="checkbox"
+                  checked={reglage.stickers.dureeIllimitee}
+                  onChange={(e) => poserSticker("dureeIllimitee", e.target.checked)}
+                  style={{ accentColor: "var(--candy-magic)" }}
+                />
+                reste indéfiniment, jusqu&apos;à ce qu&apos;on le décolle
+              </label>
+              <label className="flex items-center gap-2 text-[0.7rem] text-muted-foreground">
+                <input
+                  type="checkbox"
+                  checked={reglage.stickers.empileALaQuestion}
+                  onChange={(e) => poserSticker("empileALaQuestion", e.target.checked)}
+                  style={{ accentColor: "var(--candy-magic)" }}
+                />
+                s&apos;empile d&apos;une question à l&apos;autre, au lieu d&apos;être remplacé
+              </label>
+            </div>
+          )}
         </Groupe>
       )}
 

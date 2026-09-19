@@ -3,6 +3,16 @@ import type { NomDAnimation, ReglageApparence, ReglageRythmes, ReglageStickers }
 import { type BlocDeScene, blocVise } from "@/lib/reveal/vise";
 
 /**
+ * Les temps de sticker et de frappe, à l'exclusion des deux cases à cocher.
+ *
+ * `ReglageStickers` porte désormais aussi `dureeIllimitee` et
+ * `empileALaQuestion` : deux booléens, réglés par leur propre case dans le
+ * panneau plutôt que par un curseur. Cette clé garde `stickers` typé sur ce
+ * qu'un curseur sait vraiment afficher.
+ */
+type CleDeTempsDeSticker = { [K in keyof ReglageStickers]: ReglageStickers[K] extends number ? K : never }[keyof ReglageStickers];
+
+/**
  * Tout ce qui touche un bloc de la scène, rassemblé.
  *
  * Le Banc range ses réglages par FAMILLE — les temps ensemble, les tailles
@@ -28,7 +38,7 @@ export interface ChampsDuBloc {
   /** Les teintes qu'il emploie. */
   couleurs: readonly (keyof ReglageApparence)[];
   /** Les temps de sticker et de frappe qui le concernent. */
-  stickers: readonly (keyof ReglageStickers)[];
+  stickers: readonly CleDeTempsDeSticker[];
   /** Les rythmes qui courent à l'intérieur de lui. */
   rythmes: readonly (keyof ReglageRythmes)[];
   /** Les animations par lesquelles il entre ou respire. */

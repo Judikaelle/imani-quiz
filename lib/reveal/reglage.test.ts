@@ -129,8 +129,14 @@ describe("fusionner — les macarons", () => {
       cartons: { fenetreMs: 4200, frappeDebutMs: 900, frappeFenetreMs: 7000 },
       placements: { carton: { dx: 12, dy: -8, echelle: 1.25 } },
     });
-    assert.deepEqual(r.stickers, { fenetreMs: 4200, frappeDebutMs: 900, frappeFenetreMs: 7000 });
-    assert.deepEqual(r.placements.stickers, { dx: 12, dy: -8, echelle: 1.25 });
+    assert.deepEqual(r.stickers, {
+      fenetreMs: 4200,
+      frappeDebutMs: 900,
+      frappeFenetreMs: 7000,
+      dureeIllimitee: false,
+      empileALaQuestion: false,
+    });
+    assert.deepEqual(r.placements.stickers, { dx: 12, dy: -8, echelle: 1.25, rotation: -4 });
   });
 
   it("préfère le nom d'aujourd'hui quand un brouillon porte les deux", () => {
@@ -139,6 +145,47 @@ describe("fusionner — les macarons", () => {
       stickers: { fenetreMs: 3000 },
     });
     assert.equal(r.stickers.fenetreMs, 3000);
+  });
+});
+
+describe("fusionner — durée illimitée et empilement des stickers", () => {
+  it("un brouillon d'avant ces deux cases retombe sur le comportement d'aujourd'hui", () => {
+    // Vu rouge en retirant `dureeIllimitee`/`empileALaQuestion` du retour de
+    // `fusionner` : un profil enregistré la veille perdrait sinon la place
+    // qu'il réservait au sticker, ou pire, verrait ses cartes s'empiler sans
+    // qu'on l'ait demandé.
+    const r = fusionner({ stickers: { fenetreMs: 3000 } });
+    assert.equal(r.stickers.dureeIllimitee, false);
+    assert.equal(r.stickers.empileALaQuestion, false);
+  });
+
+  it("garde les deux cases telles qu'on les a cochées", () => {
+    const r = fusionner({ stickers: { dureeIllimitee: true, empileALaQuestion: true } });
+    assert.equal(r.stickers.dureeIllimitee, true);
+    assert.equal(r.stickers.empileALaQuestion, true);
+  });
+
+  it("écarte une valeur qui n'est pas un booléen", () => {
+    const r = fusionner({ stickers: { dureeIllimitee: "oui", empileALaQuestion: 1 } });
+    assert.equal(r.stickers.dureeIllimitee, REGLAGE_DEFAUT.stickers.dureeIllimitee);
+    assert.equal(r.stickers.empileALaQuestion, REGLAGE_DEFAUT.stickers.empileALaQuestion);
+  });
+});
+
+describe("fusionner — incliner un placement", () => {
+  it("garde une inclinaison raisonnable telle qu'on l'a réglée", () => {
+    const r = fusionner({ placements: { enonce: { rotation: 12 } } });
+    assert.equal(r.placements.enonce.rotation, 12);
+  });
+
+  it("écarte une inclinaison qui dépasserait le tour", () => {
+    const r = fusionner({ placements: { enonce: { rotation: 400 } } });
+    assert.equal(r.placements.enonce.rotation, REGLAGE_DEFAUT.placements.enonce.rotation);
+  });
+
+  it("un brouillon d'avant l'inclinaison retombe sur celle du sticker posé à la main", () => {
+    const r = fusionner({ placements: { stickers: { dx: 3 } } });
+    assert.equal(r.placements.stickers.rotation, REGLAGE_DEFAUT.placements.stickers.rotation);
   });
 });
 

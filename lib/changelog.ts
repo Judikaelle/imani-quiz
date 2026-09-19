@@ -136,6 +136,20 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.39.0",
+    date: "2026-09-19",
+    heure: "15:40",
+    pousseur: "Tony",
+    title: "Le sticker se décolle proprement, et se pousse vraiment",
+    entries: [
+      { kind: "correctif", text: "**Au Banc, régler la place gardée par un sticker en dessous de la durée de son animation ne le faisait plus disparaître en plein fondu.** L'entrée et la sortie d'un sticker sont la même animation, à durée fixe : une fenêtre plus courte démontait la carte à pleine opacité, d'un coup, au lieu de la laisser finir de s'effacer. Elle se décolle maintenant comme au clic, jamais plus tôt que son animation ne l'a jouée." },
+      { kind: "ajout", text: "**Un sticker peut rester affiché indéfiniment, ou s'empiler d'une question à l'autre au lieu d'être remplacé.** Coché, il s'accumule avec les précédents plutôt que de les effacer — de quoi voir grossir la pile au fil du duel." },
+      { kind: "ajout", text: "**Tous les blocs de la scène peuvent maintenant s'incliner, pas seulement les macarons.** Un quatrième curseur — l'inclinaison — s'ajoute au décalage et à l'échelle ; le sticker penche même un peu par défaut, comme un autocollant posé à la main." },
+      { kind: "changement", text: "**Le sticker a l'allure d'un vrai autocollant.** Une bordure crème en découpe et un coin qui se soulève légèrement, sans toucher aux rayons, au mot ni au bandeau." },
+      { kind: "changement", text: "**Décaler un bloc au Banc le déplace vraiment.** Le curseur allait jusqu'à 100 %, qui ne déplaçait un petit bloc — un sticker, un macaron — que d'à peu près sa propre largeur. Il va maintenant jusqu'à 300 %, largement de quoi traverser l'écran." },
+    ],
+  },
+  {
     version: "0.38.0",
     date: "2026-09-19",
     heure: "10:10",
