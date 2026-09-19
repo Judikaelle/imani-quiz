@@ -13,7 +13,7 @@ import type {
   ReglageReveal,
   VariableMacaron,
 } from "@/lib/reveal/reglage";
-import type { Vise } from "@/lib/reveal/vise";
+import { apresAvoirQuitte, type DesignateurDeVise, type Vise } from "@/lib/reveal/vise";
 
 /** Les tons de la palette qu'un macaron peut porter, et leur nom en clair. */
 const TONS: [string, string][] = [
@@ -81,7 +81,7 @@ export function PanneauMacarons({
   onSelection: (i: number) => void;
   forcer: boolean;
   onForcer: (v: boolean) => void;
-  onVise: (v: Vise) => void;
+  onVise: DesignateurDeVise;
 }) {
   const macarons = reglage.macarons;
   const m = macarons[selection];
@@ -95,9 +95,9 @@ export function PanneauMacarons({
   // halo qui clignote d'un champ à l'autre fatiguerait pour rien.
   const designe = (id: string | undefined) => ({
     onMouseEnter: () => onVise(id ? { quoi: "macaron", id } : null),
-    onMouseLeave: () => onVise(null),
+    onMouseLeave: () => onVise((actuel) => apresAvoirQuitte(actuel, id ? { quoi: "macaron", id } : null)),
     onFocus: () => onVise(id ? { quoi: "macaron", id } : null),
-    onBlur: () => onVise(null),
+    onBlur: () => onVise((actuel) => apresAvoirQuitte(actuel, id ? { quoi: "macaron", id } : null)),
   });
 
   const poser = (suite: Partial<MacaronDef>) =>

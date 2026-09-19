@@ -3,7 +3,7 @@
 import type { CleDeTemps } from "@/lib/duel/reveal-script";
 import { REGLAGE_DEFAUT, type ReglageReveal, type ReglageTemps } from "@/lib/reveal/reglage";
 import { BORNES_DU_TEMPS, MOT_DU_TEMPS } from "@/lib/reveal/lexique";
-import type { Vise } from "@/lib/reveal/vise";
+import type { DesignateurDeVise, Vise } from "@/lib/reveal/vise";
 import { CurseurValeur, Groupe } from "@/components/debug/banc/controles";
 
 /**
@@ -52,7 +52,7 @@ export function PanneauTemps({
 }: {
   reglage: ReglageReveal;
   onChange: (suite: ReglageReveal) => void;
-  onVise: (v: Vise) => void;
+  onVise: DesignateurDeVise;
   /** Les clés de temps que le scénario affiché emploie vraiment. */
   employes: ReadonlySet<string>;
   /** Ce qu'on survole, d'un côté comme de l'autre. */
