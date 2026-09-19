@@ -466,6 +466,40 @@ test("le sticker suit la frise, et un clic ne le fait pas disparaître", async (
 });
 
 /**
+ * Un temps du scénario réglé au banc décale vraiment la scène.
+ *
+ * `revealScript` prend `reglage.temps` en second argument, avec un défaut
+ * pour les appels directs des tests unitaires. L'appel du composant
+ * l'omettait : le curseur tournait, `reglage.temps` changeait bien dans
+ * l'état du Banc, mais le scénario donné à la scène retombait toujours sur
+ * REGLAGE_ACTIF.temps, figé. On mesure ici la fenêtre de « Dernière
+ * question ! », pas sa valeur affichée — un curseur qui bouge ne prouve rien,
+ * seule la scène en est la preuve.
+ */
+test("le temps de « Dernière question ! » réglé au banc décale la scène", async ({ page }) => {
+  await ouvrirLeBanc(page);
+  await page.getByLabel("cas joué").selectOption({ label: "La dernière" });
+
+  const piste = page.getByRole("slider", { name: "Position dans le reveal" });
+  const stickers = page.locator('[data-bloc="stickers"]');
+
+  await page.getByRole("button", { name: "Temps", exact: true }).click();
+  const curseur = page.getByLabel("« Dernière question ! »", { exact: true });
+  const depart = Number(await curseur.inputValue());
+
+  // Juste après la fenêtre par défaut : le sticker est déjà parti.
+  const bord = depart + 500;
+  await piste.fill(String(bord));
+  await expect.poll(() => stickers.count(), { timeout: 10_000 }).toBe(0);
+
+  // On allonge la fenêtre bien au-delà de ce bord, sans toucher à la piste.
+  await curseur.fill(String(bord + 3000));
+  await expect
+    .poll(() => stickers.count(), { timeout: 10_000, message: "le temps réglé n'a pas atteint la scène" })
+    .toBe(1);
+});
+
+/**
  * Le sticker ne s'efface pas tout seul sous une horloge arrêtée.
  *
  * Son animation d'entrée FINIT à opacité zéro — elle raconte toute la vie de
