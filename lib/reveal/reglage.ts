@@ -109,6 +109,15 @@ export interface ReglageStickers {
   frappeDebutMs: number;
   /** Sur combien de temps l'énoncé s'écrit en entier. */
   frappeFenetreMs: number;
+  /** Ignore `fenetreMs` : le sticker ne s'efface jamais tout seul. */
+  dureeIllimitee: boolean;
+  /**
+   * Les stickers non décollés RESTENT d'une question à l'autre et
+   * s'EMPILENT, au lieu que le suivant remplace le précédent. Implique de
+   * fait une durée illimitée pour chaque carte empilée — un empilement qui
+   * s'auto-vide au fil du temps n'accumulerait jamais rien.
+   */
+  empileALaQuestion: boolean;
 }
 
 /**
@@ -134,6 +143,8 @@ export interface PlacementBloc {
   dy: number;
   /** Taille du bloc autour de sa taille naturelle. */
   echelle: number;
+  /** Inclinaison, en degrés — même principe que la rotation d'un macaron. */
+  rotation: number;
 }
 
 /** Les blocs qui se placent — les mêmes que ceux que la scène sait désigner. */
@@ -343,7 +354,7 @@ export const REGLAGE_DEFAUT: ReglageReveal = {
     courbeDepassement: 3200,
     dernierAppel: 2400,
   },
-  stickers: { fenetreMs: 5000, frappeDebutMs: 600, frappeFenetreMs: 6000 },
+  stickers: { fenetreMs: 5000, frappeDebutMs: 600, frappeFenetreMs: 6000, dureeIllimitee: false, empileALaQuestion: false },
   rythmes: { decompteDecalageMs: 900, decomptePasMs: 220, courseMs: 4200, courseMinMs: 1100 },
   // Les valeurs d'aujourd'hui : 96 px, c'est `size-24`, et les échelles à 1
   // laissent chaque texte à la taille qu'il avait.
@@ -364,16 +375,18 @@ export const REGLAGE_DEFAUT: ReglageReveal = {
   // Aucun décalage, aucune mise à l'échelle : le projecteur tel qu'il se pose
   // aujourd'hui. Un profil qui n'y touche pas ne change rien.
   placements: {
-    stickers: { dx: 0, dy: 0, echelle: 1 },
-    macarons: { dx: 0, dy: 0, echelle: 1 },
-    reponse: { dx: 0, dy: 0, echelle: 1 },
-    enonce: { dx: 0, dy: 0, echelle: 1 },
-    colonnes: { dx: 0, dy: 0, echelle: 1 },
-    capsule: { dx: 0, dy: 0, echelle: 1 },
-    tableau: { dx: 0, dy: 0, echelle: 1 },
-    decompte: { dx: 0, dy: 0, echelle: 1 },
-    frise: { dx: 0, dy: 0, echelle: 1 },
-    courbe: { dx: 0, dy: 0, echelle: 1 },
+    // Un tout petit angle par défaut sur les stickers : même sans toucher à
+    // rien, la carte a l'air posée à la main plutôt qu'alignée au pixel.
+    stickers: { dx: 0, dy: 0, echelle: 1, rotation: -4 },
+    macarons: { dx: 0, dy: 0, echelle: 1, rotation: 0 },
+    reponse: { dx: 0, dy: 0, echelle: 1, rotation: 0 },
+    enonce: { dx: 0, dy: 0, echelle: 1, rotation: 0 },
+    colonnes: { dx: 0, dy: 0, echelle: 1, rotation: 0 },
+    capsule: { dx: 0, dy: 0, echelle: 1, rotation: 0 },
+    tableau: { dx: 0, dy: 0, echelle: 1, rotation: 0 },
+    decompte: { dx: 0, dy: 0, echelle: 1, rotation: 0 },
+    frise: { dx: 0, dy: 0, echelle: 1, rotation: 0 },
+    courbe: { dx: 0, dy: 0, echelle: 1, rotation: 0 },
   },
   // Les durées et les courbes que `app/globals.css` écrivait en dur, reprises
   // telles quelles — un test les compare à la feuille de style.
@@ -450,11 +463,31 @@ function couleur(valeur: unknown, defaut: string): string {
   return /[;{}<>]/.test(net) ? defaut : net;
 }
 
-/** Un décalage reste dans ce qui garde le bloc à portée de la scène. */
+/**
+ * Un décalage reste dans ce qui garde le bloc à portée de la scène.
+ *
+ * En pourcents de la taille du BLOC lui-même — un `translate()` CSS ne sait
+ * pas faire autrement. Un petit bloc (un sticker, un macaron) devait donc se
+ * pousser de plusieurs fois sa propre largeur pour aller loin sur un grand
+ * écran, et la borne d'avant (200) ne le lui permettait pas — 100%, déjà le
+ * maximum proposé par le Banc, ne le déplaçait que d'une largeur de carte.
+ */
 function decalage(valeur: unknown, defaut: number): number {
-  return typeof valeur === "number" && Number.isFinite(valeur) && valeur >= -200 && valeur <= 200
+  return typeof valeur === "number" && Number.isFinite(valeur) && valeur >= -600 && valeur <= 600
     ? Math.round(valeur)
     : defaut;
+}
+
+/** Une inclinaison reste un angle, pas un tour complet. */
+function angle(valeur: unknown, defaut: number): number {
+  return typeof valeur === "number" && Number.isFinite(valeur) && valeur >= -180 && valeur <= 180
+    ? Math.round(valeur)
+    : defaut;
+}
+
+/** Un réglage qui ne vaut que oui ou non. */
+function booleen(valeur: unknown, defaut: boolean): boolean {
+  return typeof valeur === "boolean" ? valeur : defaut;
 }
 
 /**
@@ -491,6 +524,7 @@ function placement(brut: unknown, defaut: PlacementBloc): PlacementBloc {
     dx: decalage(p.dx, defaut.dx),
     dy: decalage(p.dy, defaut.dy),
     echelle: echelle(p.echelle, defaut.echelle),
+    rotation: angle(p.rotation, defaut.rotation),
   };
 }
 
@@ -596,6 +630,8 @@ export function fusionner(brut: unknown): ReglageReveal {
       fenetreMs: ms(c.fenetreMs, d.stickers.fenetreMs),
       frappeDebutMs: ms(c.frappeDebutMs, d.stickers.frappeDebutMs),
       frappeFenetreMs: ms(c.frappeFenetreMs, d.stickers.frappeFenetreMs),
+      dureeIllimitee: booleen(c.dureeIllimitee, d.stickers.dureeIllimitee),
+      empileALaQuestion: booleen(c.empileALaQuestion, d.stickers.empileALaQuestion),
     },
     rythmes: {
       decompteDecalageMs: ms(ry.decompteDecalageMs, d.rythmes.decompteDecalageMs),
@@ -663,8 +699,9 @@ export function variablesDuReveal(reglage: ReglageReveal): Record<string, string
  * n'y en avait pas.
  */
 export function stylePlacement(p: PlacementBloc): { transform?: string } {
-  if (p.dx === 0 && p.dy === 0 && p.echelle === 1) return {};
-  return { transform: `translate(${p.dx}%, ${p.dy}%) scale(${p.echelle})` };
+  if (p.dx === 0 && p.dy === 0 && p.echelle === 1 && p.rotation === 0) return {};
+  const rotate = p.rotation === 0 ? "" : ` rotate(${p.rotation}deg)`;
+  return { transform: `translate(${p.dx}%, ${p.dy}%) scale(${p.echelle})${rotate}` };
 }
 
 /**

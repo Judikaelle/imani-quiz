@@ -20,6 +20,7 @@ export function Stinger({
   decollable = true,
   placement,
   depuisMs,
+  expire,
 }: {
   title: string;
   subtitle: string;
@@ -55,6 +56,17 @@ export function Stinger({
    * donne toujours la même image.
    */
   depuisMs?: number;
+  /**
+   * La fenêtre que le scénario réservait au sticker vient de se refermer.
+   *
+   * Avant, `duel-reveal.tsx` démontait directement la carte à cet instant —
+   * en plein milieu de l'animation de sortie si la fenêtre était plus
+   * courte que celle-ci, ce qui la faisait sauter d'un coup au lieu de
+   * s'effacer. `expire` passe plutôt par le même chemin que le clic : la
+   * carte se déchire, joue son son, et ne disparaît vraiment que 600 ms
+   * plus tard.
+   */
+  expire?: boolean;
 }) {
   const [torn, setTorn] = useState(false);
 
@@ -64,15 +76,37 @@ export function Stinger({
     playFx("stinger");
   }, [playFx]);
 
-  // Le retrait attend la fin de la déchirure : l'enlever du DOM au clic
-  // ferait disparaître l'animation avant qu'on la voie. Le son, lui, part
-  // aussitôt — c'est le geste qu'il accompagne, pas sa conséquence.
+  // La mécanique commune au clic et à l'expiration naturelle : marquer la
+  // carte déchirée, jouer le son aussitôt, et n'appeler `onTear` — le vrai
+  // retrait — qu'une fois l'animation de déchirure terminée.
+  const retirer = useCallback(() => {
+    setTorn((deja) => {
+      if (deja) return deja;
+      playFx("tear");
+      window.setTimeout(onTear, 600);
+      return true;
+    });
+  }, [playFx, onTear]);
+
   const tear = useCallback(() => {
-    if (torn || !decollable) return;
-    setTorn(true);
-    playFx("tear");
-    window.setTimeout(onTear, 600);
-  }, [torn, decollable, playFx, onTear]);
+    if (!decollable) return;
+    retirer();
+  }, [decollable, retirer]);
+
+  // L'expiration est calculée par `duel-reveal.tsx` depuis `elapsedMs`, pas
+  // par un minuteur réel : elle reste donc correcte au Banc, à l'arrêt comme
+  // en lecture, au lieu de courir sur l'horloge du navigateur. Un délai nul
+  // suffit à sortir l'appel de l'effet lui-même — même schéma que le
+  // minuteur ci-dessous, pour ne pas modifier un état React en plein rendu.
+  const retirerRef = useRef(retirer);
+  useEffect(() => {
+    retirerRef.current = retirer;
+  }, [retirer]);
+  useEffect(() => {
+    if (!expire) return;
+    const id = window.setTimeout(() => retirerRef.current(), 0);
+    return () => window.clearTimeout(id);
+  }, [expire]);
 
   // Un sticker qui sert de transition ne doit pas attendre un clic : il se
   // décolle seul, et cliquer avant ne fait que l'accélérer.
@@ -96,7 +130,7 @@ export function Stinger({
 
   const card = (
     <div
-      className="candy-stinger relative grid place-items-center rounded-[2rem] border-4 border-foreground/15 px-10 py-8 shadow-[0_10px_0_var(--candy-shadow)]"
+      className="candy-stinger candy-sticker-peau relative grid place-items-center rounded-[2rem] border-4 border-foreground/15 px-10 py-8 shadow-[0_10px_0_var(--candy-shadow)]"
       style={{
         ["--candy-tone" as string]: tone,
         background: `color-mix(in srgb, ${tone} 14%, var(--card))`,
