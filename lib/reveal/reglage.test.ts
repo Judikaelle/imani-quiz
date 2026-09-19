@@ -18,8 +18,8 @@ describe("fusionner — un profil incomplet retombe sur le défaut", () => {
     // main, sans avoir à recopier les vingt autres.
     const r = fusionner({ temps: { question: 9000 } });
     assert.equal(r.temps.question, 9000);
-    assert.equal(r.temps.revelation, REGLAGE_DEFAUT.temps.revelation);
-    assert.deepEqual(r.temps.pariPerdu, REGLAGE_DEFAUT.temps.pariPerdu);
+    assert.equal(r.temps.verdict, REGLAGE_DEFAUT.temps.verdict);
+    assert.equal(r.temps.mise, REGLAGE_DEFAUT.temps.mise);
     assert.deepEqual(r.stickers, REGLAGE_DEFAUT.stickers);
   });
 
@@ -27,10 +27,10 @@ describe("fusionner — un profil incomplet retombe sur le défaut", () => {
     // Un fichier édité à la main est un fichier qu'on peut abîmer. Une durée
     // négative ferait reculer l'horloge partagée des deux joueurs.
     const r = fusionner({
-      temps: { question: -500, revelation: "beaucoup", points: Number.NaN, frise: 999_999 },
+      temps: { question: -500, verdict: "beaucoup", points: Number.NaN, frise: 999_999 },
     });
     assert.equal(r.temps.question, REGLAGE_DEFAUT.temps.question);
-    assert.equal(r.temps.revelation, REGLAGE_DEFAUT.temps.revelation);
+    assert.equal(r.temps.verdict, REGLAGE_DEFAUT.temps.verdict);
     assert.equal(r.temps.points, REGLAGE_DEFAUT.temps.points);
     assert.equal(r.temps.frise, REGLAGE_DEFAUT.temps.frise);
   });

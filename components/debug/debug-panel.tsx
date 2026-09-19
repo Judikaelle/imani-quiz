@@ -22,6 +22,9 @@ import { CONFIDENCE_OPTIONS, type Confidence } from "@/lib/quiz/confidence";
 /** Les stickers que le projecteur sait poser, dans l'ordre où ils se rencontrent. */
 const STICKERS = [
   { id: "desert", quoi: "Personne n'a trouvé" },
+  { id: "desert-2", quoi: "Personne n'a trouvé, chacun de son côté" },
+  { id: "silence", quoi: "Personne n'a tenté" },
+  { id: "forfait", quoi: "L'un a joué, l'autre a laissé filer" },
   { id: "double-faute", quoi: "Deux certitudes, deux erreurs" },
   { id: "aucun-ne-cede", quoi: "Deux justes, le chrono tranche" },
   { id: "extremes", quoi: "Le doute contre la certitude" },
@@ -29,6 +32,7 @@ const STICKERS = [
   { id: "la-chatte", quoi: "Deux fois au hasard, deux fois juste" },
   { id: "meme-mise", quoi: "La même certitude des deux côtés" },
   { id: "photo-finish", quoi: "Départagés au centième" },
+  { id: "photo-finish-2", quoi: "Même seconde, même mise" },
   { id: "depassement", quoi: "Le score bascule" },
   { id: "verdict", quoi: "Le mot de la fin" },
 ] as const;

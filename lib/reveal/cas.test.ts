@@ -46,8 +46,8 @@ describe("les cas du Banc", () => {
   });
 
   it("une question sans réponse ne compte de série pour personne", () => {
-    const questions = fabriquerPartie(CAS["sans-reponse"].partie(), REGLAGE_DEFAUT.temps, CHRONO_MS);
-    const visee = questions[CAS["sans-reponse"].rang];
+    const questions = fabriquerPartie(CAS.silence.partie(), REGLAGE_DEFAUT.temps, CHRONO_MS);
+    const visee = questions[CAS.silence.rang];
     assert.equal(visee.facts.correctA, null);
     assert.equal(visee.facts.stakeA, null, "sans réponse, aucune annonce n'a été posée");
   });

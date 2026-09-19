@@ -283,6 +283,10 @@ export function DuelReveal({
     correctB: theirCorrect,
     msA: myMs,
     msB: theirMs,
+    // `null` quand l'un des deux s'est tu, ou quand la partie date d'avant la
+    // colonne : le scénario retombe alors sur le désert d'un seul tenant.
+    memeChoix:
+      row.hostChoice === null || row.guestChoice === null ? null : row.hostChoice === row.guestChoice,
     leadChanged,
     last,
   });

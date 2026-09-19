@@ -39,7 +39,7 @@ describe("parties de debug — tirage", () => {
 describe("parties de debug — assainissement", () => {
   it("ramène un temps hors chrono dans le chrono", () => {
     const [r] = assainirReglages(
-      [{ moi: { juste: true, confiance: "high", ms: -900 }, lui: { juste: true, confiance: "high", ms: 90_000 } }],
+      [{ moi: { juste: true, confiance: "high", ms: -900 }, lui: { juste: true, confiance: "high", ms: 90_000 }, memeErreur: false }],
       15_000,
     );
     assert.equal(r.moi.ms, 0);
@@ -48,7 +48,7 @@ describe("parties de debug — assainissement", () => {
 
   it("refuse d'avoir juste sans avoir répondu", () => {
     const [r] = assainirReglages(
-      [{ moi: { juste: true, confiance: "certain", ms: null }, lui: { juste: false, confiance: "low", ms: 1 } }],
+      [{ moi: { juste: true, confiance: "certain", ms: null }, lui: { juste: false, confiance: "low", ms: 1 }, memeErreur: false }],
       15_000,
     );
     assert.equal(r.moi.juste, false);
@@ -57,7 +57,7 @@ describe("parties de debug — assainissement", () => {
   it("remplace une certitude inconnue plutôt que de la laisser passer", () => {
     const [r] = assainirReglages(
       // @ts-expect-error — exactement ce qu'un appel direct pourrait envoyer
-      [{ moi: { juste: true, confiance: "énorme", ms: 1 }, lui: { juste: true, confiance: "high", ms: 2 } }],
+      [{ moi: { juste: true, confiance: "énorme", ms: 1 }, lui: { juste: true, confiance: "high", ms: 2 }, memeErreur: false }],
       15_000,
     );
     assert.equal(r.moi.confiance, "medium");
@@ -67,6 +67,7 @@ describe("parties de debug — assainissement", () => {
     const trop = Array.from({ length: 40 }, () => ({
       moi: { juste: true, confiance: "medium" as const, ms: 1 },
       lui: { juste: true, confiance: "medium" as const, ms: 2 },
+      memeErreur: false,
     }));
     assert.equal(assainirReglages(trop, 15_000).length, DEBUG_REVEAL_MAX);
   });

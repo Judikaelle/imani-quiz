@@ -21,12 +21,15 @@ describe("ce qu'on a changé", () => {
     assert.equal(d.apres, "4000 ms");
   });
 
-  it("descend dans les temps d'un scénario particulier", () => {
+  it("nomme un temps par ce qu'il pose, et non par le récit qui l'emploie", () => {
+    // Les temps étaient à deux étages : « le verdict du hardi » et « le
+    // verdict des extrêmes » étaient le même moment de la scène, réglé à deux
+    // endroits, et les onze autres récits n'avaient rien à régler du tout.
     const apres = depart();
-    apres.temps.pariPerdu.verdict = 1234;
+    apres.temps.verdict = 1234;
     const [d] = differences(REGLAGE_DEFAUT, apres);
-    assert.equal(d.chemin, "temps.pariPerdu.verdict");
-    assert.equal(d.nom, "le verdict du hardi");
+    assert.equal(d.chemin, "temps.verdict");
+    assert.equal(d.nom, "le verdict");
   });
 
   it("dit à quel bloc appartient un placement", () => {
@@ -85,7 +88,7 @@ describe("ce qu'on a changé", () => {
 describe("lire et poser un chemin", () => {
   it("lit à toutes les profondeurs", () => {
     assert.equal(lireChemin(REGLAGE_DEFAUT, "temps.question"), REGLAGE_DEFAUT.temps.question);
-    assert.equal(lireChemin(REGLAGE_DEFAUT, "temps.pariPerdu.verdict"), REGLAGE_DEFAUT.temps.pariPerdu.verdict);
+    assert.equal(lireChemin(REGLAGE_DEFAUT, "temps.verdict"), REGLAGE_DEFAUT.temps.verdict);
     assert.equal(lireChemin(REGLAGE_DEFAUT, "placements.enonce.dx"), 0);
     assert.equal(lireChemin(REGLAGE_DEFAUT, "nimporte.quoi"), undefined);
   });
@@ -94,11 +97,11 @@ describe("lire et poser un chemin", () => {
     // Le réglage est lu par React : le modifier sur place ne redessinerait
     // rien. La valeur d'avant est retenue AVANT l'appel — la relire après
     // passerait quand même si l'appel avait écrit dedans.
-    const avant = REGLAGE_DEFAUT.temps.pariPerdu.verdict;
-    const suite = poserChemin(REGLAGE_DEFAUT, "temps.pariPerdu.verdict", 999);
-    assert.equal(suite.temps.pariPerdu.verdict, 999);
-    assert.notEqual(suite.temps.pariPerdu, REGLAGE_DEFAUT.temps.pariPerdu, "l'étage n'a pas été recopié");
-    assert.equal(REGLAGE_DEFAUT.temps.pariPerdu.verdict, avant);
+    const avant = REGLAGE_DEFAUT.placements.enonce.dx;
+    const suite = poserChemin(REGLAGE_DEFAUT, "placements.enonce.dx", 999);
+    assert.equal(suite.placements.enonce.dx, 999);
+    assert.notEqual(suite.placements.enonce, REGLAGE_DEFAUT.placements.enonce, "l'étage n'a pas été recopié");
+    assert.equal(REGLAGE_DEFAUT.placements.enonce.dx, avant);
   });
 
   it("laisse intact ce qui n'est pas sur le chemin", () => {

@@ -108,6 +108,8 @@ export function fabriquerPartie(
       correctB: correctsSien[i],
       msA: r.moi.ms,
       msB: r.lui.ms,
+      // Le Banc le règle par question : voir ReglageQuestion.memeErreur.
+      memeChoix: r.moi.ms === null || r.lui.ms === null ? null : r.memeErreur,
       leadChanged: changementDeTete,
       last: i === reglages.length - 1,
     };
