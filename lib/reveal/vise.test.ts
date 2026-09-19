@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import type { CleDeTemps } from "@/lib/duel/reveal-script";
 import { REGLAGE_DEFAUT } from "@/lib/reveal/reglage";
-import { blocVise, macaronVise, marque, memeCible, reglagePourBloc, tempsVise, type Vise } from "./vise";
+import { apresAvoirQuitte, blocVise, macaronVise, marque, memeCible, reglagePourBloc, tempsVise, type Vise } from "./vise";
 
 /** Les clés que le profil déclare — celles que le scénario peut poser sur un temps. */
 function toutesLesCles(): CleDeTemps[] {
@@ -137,5 +137,30 @@ describe("marque", () => {
     assert.equal(marque(true), " banc-vise");
     assert.equal(marque(false), "");
     assert.equal(marque(true, "banc-vise-temps"), " banc-vise-temps");
+  });
+});
+
+describe("apresAvoirQuitte — quitter n'efface que ce qu'on avait soi-même désigné", () => {
+  const curseur: Vise = { quoi: "temps", cle: "question" };
+  const autre: Vise = { quoi: "temps", cle: "points" };
+
+  it("efface sa propre désignation", () => {
+    assert.equal(apresAvoirQuitte(curseur, { quoi: "temps", cle: "question" }), null);
+  });
+
+  it("laisse celle que quelqu'un d'autre vient de poser", () => {
+    // Le cœur de l'affaire : passer d'un curseur à un bloc de la scène envoie
+    // une arrivée et un départ, et Firefox les envoie dans cet ordre-là. Le
+    // départ du curseur effaçait ce que l'arrivée sur le bloc venait de poser,
+    // et plus rien n'était désigné.
+    assert.deepEqual(apresAvoirQuitte(autre, curseur), autre);
+  });
+
+  it("ne défait rien quand on n'avait rien désigné", () => {
+    assert.deepEqual(apresAvoirQuitte(autre, null), autre);
+  });
+
+  it("laisse « rien » à rien", () => {
+    assert.equal(apresAvoirQuitte(null, curseur), null);
   });
 });

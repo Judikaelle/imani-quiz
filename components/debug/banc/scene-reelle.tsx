@@ -1,12 +1,12 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 import { DuelReveal } from "@/components/quiz/duel-reveal";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
 import { etatDeBanc } from "@/lib/reveal/etat-fabrique";
 import type { ReglageReveal } from "@/lib/reveal/reglage";
 import type { CleDeTemps } from "@/lib/duel/reveal-script";
-import { type BlocDeScene, reglagePourBloc, type Vise } from "@/lib/reveal/vise";
+import { apresAvoirQuitte, type BlocDeScene, reglagePourBloc, type DesignateurDeVise, type Vise } from "@/lib/reveal/vise";
 import type { QuestionDuBanc } from "@/lib/reveal/partie-fabriquee";
 
 /**
@@ -71,7 +71,7 @@ export function SceneReelle({
   reglage: ReglageReveal;
   /** Les temps du scénario affiché : un bloc désigne le sien, pas un générique. */
   clesDuScenario: readonly CleDeTemps[];
-  onVise: (v: Vise) => void;
+  onVise: DesignateurDeVise;
   /**
    * Un bloc cliqué sur la scène.
    *
@@ -109,16 +109,27 @@ export function SceneReelle({
   const blocSous = (cible: EventTarget | null) =>
     ((cible as HTMLElement | null)?.closest?.("[data-bloc]")?.getAttribute("data-bloc") ?? null) as BlocDeScene | null;
 
+  /**
+   * Ce que la scène a désigné en dernier.
+   *
+   * Pour ne défaire que ça en la quittant : partir vers un curseur du panneau
+   * envoie un départ d'ici APRÈS l'arrivée là-bas, sur l'un des deux
+   * navigateurs. Voir apresAvoirQuitte.
+   */
+  const dernierVise = useRef<Vise>(null);
+
   const designer = (cible: EventTarget | null) => {
     const bloc = blocSous(cible);
-    onVise(bloc ? reglagePourBloc(bloc, clesDuScenario) : null);
+    const v = bloc ? reglagePourBloc(bloc, clesDuScenario) : null;
+    dernierVise.current = v;
+    onVise(v);
   };
 
   return (
     <div
       className="absolute inset-0 overflow-hidden"
       onPointerOver={(e) => designer(e.target)}
-      onPointerLeave={() => onVise(null)}
+      onPointerLeave={() => onVise((actuel) => apresAvoirQuitte(actuel, dernierVise.current))}
       onClick={(e) => {
         const bloc = blocSous(e.target);
         // Un clic à côté d'un bloc ne ferme rien : la scène est pleine de

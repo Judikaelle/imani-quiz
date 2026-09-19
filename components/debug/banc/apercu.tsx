@@ -10,7 +10,7 @@ import type { MacaronRendu } from "@/lib/reveal/macarons";
 import type { QuestionDuBanc } from "@/lib/reveal/partie-fabriquee";
 import type { ReglageReveal } from "@/lib/reveal/reglage";
 import type { BlocDeScene } from "@/lib/reveal/vise";
-import { marque, tempsVise, type Vise } from "@/lib/reveal/vise";
+import { marque, tempsVise, type DesignateurDeVise, type Vise } from "@/lib/reveal/vise";
 
 /**
  * Ce que la page garde pour elle autour de la scène.
@@ -73,7 +73,7 @@ export function Apercu({
   onT: (ms: number) => void;
   /** Celui qu'on règle : la scène est le projecteur du jeu, elle le lit en entier. */
   reglage: ReglageReveal;
-  onVise: (v: Vise) => void;
+  onVise: DesignateurDeVise;
   /** Un bloc cliqué sur la scène : le panneau s'ouvre sur tous ses réglages. */
   onBlocChoisi: (bloc: BlocDeScene) => void;
   /** Celui dont le panneau montre les réglages, s'il y en a un. */

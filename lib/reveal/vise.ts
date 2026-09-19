@@ -18,6 +18,15 @@ export type Vise =
   | { quoi: "macaron"; id: string }
   | null;
 
+/**
+ * Ce qui désigne — la même signature que le poseur d'état de React.
+ *
+ * Il ne prenait qu'une valeur, et un départ ne pouvait donc qu'effacer : voir
+ * {@link apresAvoirQuitte}, et la course entre l'arrivée sur un élément et le
+ * départ de l'autre qu'un simple « rien » perdait.
+ */
+export type DesignateurDeVise = (v: Vise | ((actuel: Vise) => Vise)) => void;
+
 /** Les blocs de la scène qu'un réglage peut désigner. */
 export type BlocDeScene = "stickers" | "macarons" | "enonce" | "reponse" | "colonnes" | "capsule" | "tableau" | "decompte" | "frise" | "courbe";
 
@@ -104,6 +113,26 @@ export function memeCible(a: Vise, b: Vise): boolean {
   if (!a || !b || a.quoi !== b.quoi) return false;
   if (a.quoi === "macaron") return b.quoi === "macaron" && a.id === b.id;
   return "cle" in b && a.cle === b.cle;
+}
+
+/**
+ * Ce que devient la désignation quand la souris QUITTE `cible`.
+ *
+ * Elle redevenait « rien » sans autre forme de procès, et c'est une course
+ * perdue d'avance : passer d'un curseur à la scène envoie deux gestes, une
+ * arrivée et un départ, et les deux navigateurs ne les envoient pas dans le
+ * même ordre. Firefox annonce l'arrivée sur le nouvel élément AVANT le départ
+ * de l'ancien — le départ effaçait donc ce que l'arrivée venait de poser, et
+ * le bloc survolé ne désignait plus rien. Chromium fait l'inverse, et ne
+ * montrait rien.
+ *
+ * Un départ ne défait donc que SA PROPRE désignation. Si quelqu'un d'autre a
+ * pris la main entre-temps, on lui laisse.
+ */
+export function apresAvoirQuitte(actuel: Vise, cible: Vise): Vise {
+  // Un élément qui n'avait rien désigné n'a rien à effacer.
+  if (!cible) return actuel;
+  return memeCible(actuel, cible) ? null : actuel;
 }
 
 /** Ce macaron est-il celui qu'on survole ? */

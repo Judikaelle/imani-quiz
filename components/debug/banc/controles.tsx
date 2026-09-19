@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { marque, memeCible, type Vise } from "@/lib/reveal/vise";
+import { apresAvoirQuitte, marque, memeCible, type DesignateurDeVise, type Vise } from "@/lib/reveal/vise";
 
 /**
  * Les briques communes aux panneaux du Banc.
@@ -85,7 +85,7 @@ export function CurseurValeur({
    * de halo : il masquerait justement ce qu'on cherche à juger.
    */
   cible?: Vise;
-  onVise?: (v: Vise) => void;
+  onVise?: DesignateurDeVise;
   /** Ce qu'on survole ailleurs : si c'est ce curseur, il s'allume à son tour. */
   vise?: Vise;
   /** Le scénario affiché emploie-t-il ce réglage ? Sinon le curseur s'éteint. */
@@ -113,12 +113,16 @@ export function CurseurValeur({
   // Le survol POUR LA SOURIS, le focus POUR LA MANETTE : son navigateur donne
   // le focus sans jamais survoler quoi que ce soit, et l'outil serait muet
   // pour qui règle une manette en main.
+  // Un départ ne défait que SA PROPRE désignation : passer d'un curseur à un
+  // bloc de la scène envoie une arrivée et un départ, et Firefox les envoie
+  // dans cet ordre-là — un « rien » sec effaçait ce que l'arrivée venait de
+  // poser. Voir apresAvoirQuitte.
   const designe = cible
     ? {
         onMouseEnter: () => onVise?.(cible),
-        onMouseLeave: () => onVise?.(null),
+        onMouseLeave: () => onVise?.((actuel) => apresAvoirQuitte(actuel, cible)),
         onFocus: () => onVise?.(cible),
-        onBlur: () => onVise?.(null),
+        onBlur: () => onVise?.((actuel) => apresAvoirQuitte(actuel, cible)),
       }
     : {};
 
