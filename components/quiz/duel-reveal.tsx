@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { DuelChart } from "@/components/quiz/duel-chart";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
-import { MOOD, titleFor } from "@/components/quiz/reveal/headline";
+import { MOOD, teinteDeLaScene, titleFor } from "@/components/quiz/reveal/headline";
 import { Decompte } from "@/components/quiz/reveal/decompte";
 import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { PlayerColumn } from "@/components/quiz/reveal/player-column";
@@ -417,11 +417,14 @@ export function DuelReveal({
           Elle était posée sur la colonne de contenu : sur un écran large, elle
           dessinait un rectangle plus clair au milieu, aux bords nets, au lieu
           de colorer le duel. Une couche plein cadre, au-dessus du décor
-          (z-index 0) et sous le contenu (z-index 10), fait ce qui était voulu. */}
+          (z-index 0) et sous le contenu (z-index 10), fait ce qui était voulu.
+
+          Elle n'arrive qu'au verdict : la couleur d'une carte se déduit de son
+          scénario, donc du résultat. Voir teinteDeLaScene. */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-[1] transition-colors duration-700"
-        style={{ background: mood.wash }}
+        style={{ background: teinteDeLaScene(script.mood, shown.answer) }}
       />
       {/* Pas de `relative z-10` ici : l'enveloppe de duel-play en pose déjà un,
           et un second contexte d'empilement plein écran fait composer sa boîte
