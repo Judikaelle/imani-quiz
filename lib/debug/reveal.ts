@@ -21,7 +21,20 @@ export type ReglageJoueur = {
   ms: number | null;
 };
 
-export type ReglageQuestion = { moi: ReglageJoueur; lui: ReglageJoueur };
+export type ReglageQuestion = {
+  moi: ReglageJoueur;
+  lui: ReglageJoueur;
+  /**
+   * Quand les deux se trompent : sur la même réponse, ou chacun sur la sienne ?
+   *
+   * Ça ne change rien aux points et tout au récit — deux erreurs identiques
+   * sont une question piégeuse, dont la chute est commune ; deux erreurs
+   * différentes sont deux joueurs perdus chacun de son côté, et le projecteur
+   * les raconte l'un après l'autre. Sans ce réglage, le Banc ne pourrait
+   * montrer qu'un des deux déserts.
+   */
+  memeErreur: boolean;
+};
 
 /** Bornes du formulaire — au-delà, ce n'est plus une partie qu'on regarde. */
 export const DEBUG_REVEAL_MIN = 1;
@@ -54,13 +67,16 @@ export function reglagesAleatoires(nombre: number, limitMs: number, alea: () => 
   return Array.from({ length: combien }, () => ({
     moi: joueurAleatoire(limitMs, alea),
     lui: joueurAleatoire(limitMs, alea),
+    // Une fois sur trois : c'est à peu près ce que donne un quiz à quatre
+    // propositions quand deux joueurs se trompent chacun de son côté.
+    memeErreur: alea() < 1 / 3,
   }));
 }
 
 /** Le réglage neutre d'où part le formulaire : les deux justes, à mi-chrono. */
 export function reglageParDefaut(limitMs: number): ReglageQuestion {
   const joueur = (ms: number): ReglageJoueur => ({ juste: true, confiance: "medium", ms });
-  return { moi: joueur(Math.round(limitMs * 0.4)), lui: joueur(Math.round(limitMs * 0.6)) };
+  return { moi: joueur(Math.round(limitMs * 0.4)), lui: joueur(Math.round(limitMs * 0.6)), memeErreur: false };
 }
 
 /**
@@ -78,7 +94,7 @@ export function assainirReglages(reglages: ReglageQuestion[], limitMs: number): 
   });
   return reglages
     .slice(0, DEBUG_REVEAL_MAX)
-    .map((r) => ({ moi: joueur(r.moi), lui: joueur(r.lui) }));
+    .map((r) => ({ moi: joueur(r.moi), lui: joueur(r.lui), memeErreur: !!r.memeErreur }));
 }
 
 /** Les formats que le formulaire propose. Sept questions suffisent à voir un reveal complet. */

@@ -38,9 +38,17 @@ import profilActif from "@/profils-reveal/actif.json";
 export interface ReglageTemps {
   /** L'énoncé qui s'écrit. Partagé par tous les scénarios. */
   question: number;
-  /** Le déroulé ordinaire : annonces, réponses et verdict d'un bloc. */
-  revelation: number;
-  /** Le décompte des points, à la fin du déroulé ordinaire. */
+  /** Une annonce qui tombe seule. */
+  mise: number;
+  /** Les deux annonces d'un bloc — quand c'est leur égalité qui est le message. */
+  misesEnsemble: number;
+  /** Une réponse qui tombe seule. */
+  reponse: number;
+  /** Les deux réponses d'un bloc. */
+  reponsesEnsemble: number;
+  /** La bonne réponse, et les capsules qui se peignent avec. */
+  verdict: number;
+  /** Le décompte des points, qui ferme tous les récits. */
   points: number;
   /** La course des temps, glissée avant le décompte quand les deux ont juste. */
   frise: number;
@@ -50,22 +58,6 @@ export interface ReglageTemps {
   courbeDepassement: number;
   /** Le temps muet que « Dernière question ! » occupe en tête. */
   dernierAppel: number;
-  /** « Le pari perdu » : la carte du hardi reste seule, puis s'effondre. */
-  pariPerdu: {
-    miseDuHardi: number;
-    reponseDuHardi: number;
-    verdict: number;
-    lAutreJoueur: number;
-    points: number;
-  };
-  /** « Tout les oppose » : les deux annonces tombent l'une après l'autre. */
-  extremes: {
-    premiereMise: number;
-    secondeMise: number;
-    reponses: number;
-    verdict: number;
-    points: number;
-  };
 }
 
 /**
@@ -336,14 +328,20 @@ export const REGLAGE_DEFAUT: ReglageReveal = {
   meta: { nom: "défaut", base: "0.28.1" },
   temps: {
     question: 6200,
-    revelation: 3400,
+    // Les temps d'un récit qui se déroule élément par élément. Le bloc unique
+    // qu'ils remplacent durait 3 400 ms pour les quatre à la fois : les
+    // séparer allonge une question ordinaire d'environ quatre secondes, et
+    // c'est le prix du suspense qu'on a décidé de payer.
+    mise: 1200,
+    misesEnsemble: 1600,
+    reponse: 1200,
+    reponsesEnsemble: 1600,
+    verdict: 2600,
     points: 2600,
     frise: 5400,
     courbe: 4200,
     courbeDepassement: 3200,
     dernierAppel: 2400,
-    pariPerdu: { miseDuHardi: 3000, reponseDuHardi: 1800, verdict: 2400, lAutreJoueur: 2000, points: 1900 },
-    extremes: { premiereMise: 2400, secondeMise: 2400, reponses: 1800, verdict: 2200, points: 1800 },
   },
   stickers: { fenetreMs: 5000, frappeDebutMs: 600, frappeFenetreMs: 6000 },
   rythmes: { decompteDecalageMs: 900, decomptePasMs: 220, courseMs: 4200, courseMinMs: 1100 },
@@ -563,8 +561,6 @@ export function fusionner(brut: unknown): ReglageReveal {
   if (!brut || typeof brut !== "object") return d;
   const p = brut as Record<string, unknown>;
   const t = (p.temps ?? {}) as Record<string, unknown>;
-  const tp = (t.pariPerdu ?? {}) as Record<string, unknown>;
-  const te = (t.extremes ?? {}) as Record<string, unknown>;
   // `cartons` est l'ancien nom du bloc : un brouillon écrit avant qu'il ne
   // devienne « stickers » se relit sans perdre ses valeurs.
   const c = (p.stickers ?? p.cartons ?? {}) as Record<string, unknown>;
@@ -585,26 +581,16 @@ export function fusionner(brut: unknown): ReglageReveal {
     },
     temps: {
       question: ms(t.question, d.temps.question),
-      revelation: ms(t.revelation, d.temps.revelation),
+      mise: ms(t.mise, d.temps.mise),
+      misesEnsemble: ms(t.misesEnsemble, d.temps.misesEnsemble),
+      reponse: ms(t.reponse, d.temps.reponse),
+      reponsesEnsemble: ms(t.reponsesEnsemble, d.temps.reponsesEnsemble),
+      verdict: ms(t.verdict, d.temps.verdict),
       points: ms(t.points, d.temps.points),
       frise: ms(t.frise, d.temps.frise),
       courbe: ms(t.courbe, d.temps.courbe),
       courbeDepassement: ms(t.courbeDepassement, d.temps.courbeDepassement),
       dernierAppel: ms(t.dernierAppel, d.temps.dernierAppel),
-      pariPerdu: {
-        miseDuHardi: ms(tp.miseDuHardi, d.temps.pariPerdu.miseDuHardi),
-        reponseDuHardi: ms(tp.reponseDuHardi, d.temps.pariPerdu.reponseDuHardi),
-        verdict: ms(tp.verdict, d.temps.pariPerdu.verdict),
-        lAutreJoueur: ms(tp.lAutreJoueur, d.temps.pariPerdu.lAutreJoueur),
-        points: ms(tp.points, d.temps.pariPerdu.points),
-      },
-      extremes: {
-        premiereMise: ms(te.premiereMise, d.temps.extremes.premiereMise),
-        secondeMise: ms(te.secondeMise, d.temps.extremes.secondeMise),
-        reponses: ms(te.reponses, d.temps.extremes.reponses),
-        verdict: ms(te.verdict, d.temps.extremes.verdict),
-        points: ms(te.points, d.temps.extremes.points),
-      },
     },
     stickers: {
       fenetreMs: ms(c.fenetreMs, d.stickers.fenetreMs),

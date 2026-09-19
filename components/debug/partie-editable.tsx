@@ -50,6 +50,7 @@ export function TableauDeLaPartie({
               <th className="py-1 pr-2 font-black">#</th>
               <th className="py-1 pr-2 font-black">Toi</th>
               <th className="py-1 pr-2 font-black">Bot</th>
+              <th className="py-1 pr-2 font-black">Si les deux ratent</th>
             </tr>
           </thead>
           <tbody>
@@ -125,6 +126,33 @@ export function TableauDeLaPartie({
                     </td>
                   );
                 })}
+                {/*
+                  Deux erreurs sur la MÊME réponse ou chacun sur la sienne : ça
+                  ne change rien aux points et tout au récit — le projecteur
+                  raconte le premier cas d'un bloc et le second joueur par
+                  joueur. Sans cette case, le Banc ne pourrait montrer qu'un des
+                  deux déserts, et c'est justement le genre de choix qu'on vient
+                  y juger.
+
+                  Elle ne s'affiche que quand les deux se trompent : partout
+                  ailleurs elle ne décide de rien, et une case sans effet est
+                  pire qu'une case absente.
+                */}
+                <td className="py-2 pr-2">
+                  {q.moi.ms !== null && !q.moi.juste && q.lui.ms !== null && !q.lui.juste ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onChange(partie.map((r, k) => (k === i ? { ...r, memeErreur: !r.memeErreur } : r)))
+                      }
+                      className="candy-btn bg-card px-3 py-1 text-xs"
+                    >
+                      {q.memeErreur ? "même erreur" : "erreurs différentes"}
+                    </button>
+                  ) : (
+                    <span className="text-xs text-muted-foreground">—</span>
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>
