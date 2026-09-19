@@ -27,27 +27,17 @@ export interface Mot {
 
 /** Les durées du scénario, chemin par chemin. */
 export const MOT_DU_TEMPS: Record<CleDeTemps, Mot> = {
-  question: { nom: "l'énoncé", quoi: "Il s'écrit pendant ce temps. Partagé par tous les scénarios." },
-  revelation: { nom: "la révélation", quoi: "Annonces, réponses et verdict d'un bloc — le déroulé ordinaire." },
-  points: { nom: "le décompte", quoi: "L'addition terme à terme, et le tableau qui bouge." },
+  question: { nom: "l'énoncé", quoi: "Il s'écrit pendant ce temps. Partagé par tous les scénarios, et jamais accéléré." },
+  mise: { nom: "une annonce", quoi: "Une certitude qui tombe seule, quand le récit la fait peser." },
+  misesEnsemble: { nom: "les deux annonces", quoi: "Les deux d'un bloc, quand c'est leur égalité qui est le message." },
+  reponse: { nom: "une réponse", quoi: "Une capsule qui se pose, avant qu'on sache si elle est bonne." },
+  reponsesEnsemble: { nom: "les deux réponses", quoi: "Les deux capsules d'un bloc." },
+  verdict: { nom: "le verdict", quoi: "La bonne réponse, les capsules qui se peignent, et le nom du temps fort." },
+  points: { nom: "le décompte", quoi: "L'addition terme à terme, et le tableau qui bouge. Ferme tous les récits." },
   frise: { nom: "la course des temps", quoi: "Glissée avant le décompte quand les deux ont juste." },
   courbe: { nom: "la courbe", quoi: "Ferme la dernière question du duel." },
   courbeDepassement: { nom: "la courbe d'un dépassement", quoi: "Plus brève : elle surgit en cours de duel, puis se replie." },
   dernierAppel: { nom: "« Dernière question ! »", quoi: "Un temps muet en tête, le temps que le sticker passe." },
-
-  // « Le pari perdu » déroule les deux joueurs l'un après l'autre : ses temps
-  // portent les mêmes noms que le déroulé ordinaire et ne sont pas les mêmes.
-  "pariPerdu.miseDuHardi": { nom: "la mise du hardi", quoi: "Sa carte reste seule à l'écran, le temps qu'on lise ce qu'il annonçait." },
-  "pariPerdu.reponseDuHardi": { nom: "sa réponse", quoi: "Ce qu'il a répondu, avant qu'on sache si c'était bon." },
-  "pariPerdu.verdict": { nom: "le verdict du hardi", quoi: "Le moment où sa capsule se peint." },
-  "pariPerdu.lAutreJoueur": { nom: "l'autre joueur", quoi: "Le côté d'en face, dévoilé d'un bloc après l'effondrement." },
-  "pariPerdu.points": { nom: "le décompte du pari perdu", quoi: "Son propre décompte : celui du déroulé ordinaire ne s'applique pas ici." },
-
-  "extremes.premiereMise": { nom: "la première mise", quoi: "La plus basse des deux annonces, qui tombe en premier." },
-  "extremes.secondeMise": { nom: "la seconde mise", quoi: "L'autre annonce, pour que l'écart se voie." },
-  "extremes.reponses": { nom: "les deux réponses", quoi: "Les deux capsules, montrées ensemble." },
-  "extremes.verdict": { nom: "le verdict des extrêmes", quoi: "Les deux capsules se peignent." },
-  "extremes.points": { nom: "le décompte des extrêmes", quoi: "Son propre décompte, comme pour le pari perdu." },
 };
 
 /** Le rythme des stickers et de la frappe de l'énoncé. */

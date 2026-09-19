@@ -136,6 +136,20 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.38.0",
+    date: "2026-09-19",
+    heure: "10:10",
+    pousseur: "Pierre",
+    title: "Le projecteur raconte la question au lieu de l'afficher",
+    entries: [
+      { kind: "changement", text: "**Chaque question se dévoile dans l'ordre qui lui va.** Les annonces, les réponses et le verdict tombaient d'un seul bloc sur neuf scénarios sur onze : il n'y avait pas de suspense à préserver, il n'y en avait pas du tout. Chacun des quinze récits a maintenant sa suite. « Le désert » montre la chute avant la petitesse de la mise, « Double faute » ouvre sur le bluff et garde l'énoncé pour après, « Le duel serré » garde les mises pour après le verdict — la vitesse est son sujet, elle s'entend dans son rythme." },
+      { kind: "correctif", text: "**La teinte de l'écran ne vend plus la mèche.** L'ambiance d'une carte vient de son scénario, et son scénario du résultat : on voyait du rouge — un pari qui s'effondre — pendant que l'énoncé s'écrivait encore. Elle n'arrive plus qu'au verdict. C'était la dernière fuite du projecteur ; le nom du temps fort et les macarons obéissaient déjà à la règle." },
+      { kind: "ajout", text: "**Se taire a enfin son récit.** Une question que personne n'a tentée prenait trois temps pleins pour une carte vide, alors que c'est devenu le cas le plus coûteux du barème. Elle a le sien, et l'abandon d'un seul aussi : celui qui a joué passe en premier, et le vide d'en face reste à l'écran." },
+      { kind: "ajout", text: "**Deux erreurs différentes ne se racontent plus comme une erreur commune.** La même mauvaise réponse des deux côtés est une question piégeuse, dont la chute est partagée ; deux réponses différentes sont deux joueurs perdus chacun de son côté, et le projecteur les déroule l'un après l'autre. Même chose quand rien ne sépare les deux joueurs — même seconde et même mise : tout tombe par paires, et seul le verdict départage." },
+      { kind: "changement", text: "**Les temps du projecteur se règlent tous, et non plus deux.** Dix-sept curseurs appartenaient en propre à deux scénarios ; les onze autres n'avaient rien à régler. Un temps nomme désormais ce qu'il pose — une annonce, deux annonces, le verdict — et les quinze récits y puisent. Le Banc en compte sept au lieu de dix-sept." },
+    ],
+  },
+  {
     version: "0.37.3",
     date: "2026-09-18",
     heure: "20:36",

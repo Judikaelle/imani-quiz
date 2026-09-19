@@ -111,9 +111,9 @@ describe("les temps d'un bloc", () => {
   const cles = (...c: CleDeTemps[]) => c;
 
   it("ne retiennent du scénario que ce qui touche le bloc", () => {
-    const scenario = cles("question", "revelation", "points", "frise");
+    const scenario = cles("question", "verdict", "points", "frise");
     assert.deepEqual(tempsDuBloc("enonce", scenario), ["question"]);
-    assert.deepEqual(tempsDuBloc("colonnes", scenario), ["revelation"]);
+    assert.deepEqual(tempsDuBloc("colonnes", scenario), ["verdict"]);
     // Le décompte porte le temps, le tableau le suit.
     assert.deepEqual(tempsDuBloc("decompte", scenario), ["points"]);
     assert.deepEqual(tempsDuBloc("tableau", scenario), []);
@@ -124,15 +124,16 @@ describe("les temps d'un bloc", () => {
   });
 
   it("suivent le scénario affiché, et non une liste générique", () => {
-    // « Le pari perdu » a son propre décompte : c'est celui-là qu'il faut
-    // proposer, sinon on tourne un curseur sans que rien ne bouge.
-    const pariPerdu = cles("question", "pariPerdu.miseDuHardi", "pariPerdu.verdict", "pariPerdu.points");
-    assert.deepEqual(tempsDuBloc("decompte", pariPerdu), ["pariPerdu.points"]);
-    assert.deepEqual(tempsDuBloc("colonnes", pariPerdu), ["pariPerdu.miseDuHardi", "pariPerdu.verdict"]);
+    // Un récit qui dévoile les deux annonces d'un bloc n'a pas de temps
+    // « une annonce » à proposer : on tournerait un curseur sans que rien ne
+    // bouge à l'écran.
+    const parPaires = cles("question", "misesEnsemble", "reponsesEnsemble", "verdict", "points");
+    assert.deepEqual(tempsDuBloc("decompte", parPaires), ["points"]);
+    assert.deepEqual(tempsDuBloc("colonnes", parPaires), ["misesEnsemble", "reponsesEnsemble", "verdict"]);
   });
 
   it("ne rendent jamais deux fois le même temps", () => {
-    const repete = cles("revelation", "revelation", "revelation");
-    assert.deepEqual(tempsDuBloc("colonnes", repete), ["revelation"]);
+    const repete = cles("mise", "mise", "mise");
+    assert.deepEqual(tempsDuBloc("colonnes", repete), ["mise"]);
   });
 });

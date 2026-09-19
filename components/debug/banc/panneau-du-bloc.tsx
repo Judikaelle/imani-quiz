@@ -42,24 +42,20 @@ import type { BlocDeScene } from "@/lib/reveal/vise";
  * la donnée.
  */
 
-/** Ce qu'un temps du scénario vaut, quel que soit l'étage où il se range. */
+/**
+ * Ce qu'un temps du scénario vaut.
+ *
+ * Les temps étaient à deux étages — les partagés à plat, ceux du pari perdu et
+ * des extrêmes dans un groupe à eux. Ces deux-là n'existent plus : un temps
+ * nomme désormais ce qu'il pose, et tous les récits y puisent.
+ */
 function lireTemps(reglage: ReglageReveal, cle: CleDeTemps): number {
-  const [famille, sous] = cle.split(".");
-  if (sous) {
-    const groupe = reglage.temps[famille as "pariPerdu" | "extremes"];
-    return groupe[sous as keyof typeof groupe];
-  }
-  return reglage.temps[famille as keyof typeof reglage.temps] as number;
+  return reglage.temps[cle];
 }
 
-/** Et la même chose pour l'écrire, sans que l'appelant ait à connaître l'étage. */
+/** Et la même chose pour l'écrire. */
 function poserTemps(reglage: ReglageReveal, cle: CleDeTemps, valeur: number): ReglageReveal {
-  const [famille, sous] = cle.split(".");
-  if (sous) {
-    const nom = famille as "pariPerdu" | "extremes";
-    return { ...reglage, temps: { ...reglage.temps, [nom]: { ...reglage.temps[nom], [sous]: valeur } } };
-  }
-  return { ...reglage, temps: { ...reglage.temps, [famille]: valeur } };
+  return { ...reglage, temps: { ...reglage.temps, [cle]: valeur } };
 }
 
 export function PanneauDuBloc({

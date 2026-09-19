@@ -44,11 +44,28 @@ export interface RevealStep {
   cle: CleDeTemps;
 }
 
-/** Les chemins de {@link ReglageTemps}, à plat. */
+/**
+ * Les temps que le projecteur sait mesurer.
+ *
+ * Ils nomment CE QU'UN TEMPS POSE — une mise, deux mises, le verdict — et non
+ * le scénario qui l'emploie. Deux scénarios avaient les leurs en propre, le
+ * pari perdu et les extrêmes : eux seuls déroulaient les joueurs séparément,
+ * donc eux seuls avaient besoin de temps à eux. Depuis que chaque scénario a
+ * son ordre de dévoilement, ils le font tous — dix-sept curseurs pour deux
+ * récits seraient devenus soixante-dix-huit pour treize.
+ */
 export type CleDeTemps =
-  | "question" | "revelation" | "points" | "frise" | "courbe" | "courbeDepassement" | "dernierAppel"
-  | `pariPerdu.${keyof ReglageTemps["pariPerdu"]}`
-  | `extremes.${keyof ReglageTemps["extremes"]}`;
+  | "question"
+  | "mise"
+  | "misesEnsemble"
+  | "reponse"
+  | "reponsesEnsemble"
+  | "verdict"
+  | "points"
+  | "frise"
+  | "courbe"
+  | "courbeDepassement"
+  | "dernierAppel";
 
 export type RevealMood = "normal" | "muted" | "duel" | "fall" | "luck" | "swing";
 
@@ -73,6 +90,15 @@ export interface RevealFacts {
   correctB: boolean | null;
   msA: number | null;
   msB: number | null;
+  /**
+   * Les deux ont-ils dit la même chose ?
+   *
+   * `null` quand l'un des deux s'est tu, ou quand la partie est d'avant la
+   * colonne qui garde les réponses. Deux erreurs identiques et deux erreurs
+   * différentes ne sont pas la même scène : la première est une question
+   * piégeuse, la seconde deux joueurs perdus chacun de son côté.
+   */
+  memeChoix: boolean | null;
   /** Did the standings change hands on this question? */
   leadChanged: boolean;
   /** Last question of the duel. */
@@ -171,12 +197,195 @@ function withLastCallStep(script: RevealScript, last: boolean, temps: ReglageTem
 }
 
 /**
+ * Les six éléments d'un récit de question, numérotés comme au document.
+ *
+ * « 1 » est l'énoncé, « 2 » et « 3 » les deux annonces, « 4 » et « 5 » les
+ * deux réponses, « 6 » le verdict. « Premier » et « second » sont des RÔLES et
+ * non des côtés : chez « Le pari perdu », le premier est celui qui s'est
+ * avancé ; partout ailleurs c'est celui qui regarde.
+ *
+ * Que ce soit le spectateur qui passe en premier n'est pas un défaut de
+ * symétrie : c'est ce qu'il sait déjà. Dévoiler sa propre carte d'abord ne lui
+ * apprend rien — et garde pour la fin la seule chose qu'il ignore.
+ */
+export type ElementDuRecit =
+  | "question"
+  | "misePremier"
+  | "miseSecond"
+  | "reponsePremier"
+  | "reponseSecond"
+  | "verdict";
+
+/** Un temps : ce qui se pose ensemble — le « + » du document. */
+export type TempsDuRecit = readonly ElementDuRecit[];
+
+/** L'ordre de dévoilement, de gauche à droite. */
+export type OrdreDuRecit = readonly TempsDuRecit[];
+
+/** Ce qu'un élément allume à l'écran, une fois le rôle attribué à un côté. */
+function aPoser(element: ElementDuRecit, premierEstMoi: boolean): Partial<RevealShown> {
+  switch (element) {
+    case "question": return { question: true };
+    case "misePremier": return premierEstMoi ? { stakeA: true } : { stakeB: true };
+    case "miseSecond": return premierEstMoi ? { stakeB: true } : { stakeA: true };
+    case "reponsePremier": return premierEstMoi ? { bubbleA: true } : { bubbleB: true };
+    case "reponseSecond": return premierEstMoi ? { bubbleB: true } : { bubbleA: true };
+    case "verdict": return { answer: true };
+  }
+}
+
+/**
+ * Le temps qu'un temps demande, d'après ce qu'il pose.
+ *
+ * Total par construction : un temps mêlé — une mise et une réponse ensemble,
+ * qu'aucun récit ne demande aujourd'hui — prend le temps du plus tardif de ce
+ * qu'il contient, plutôt que de n'en trouver aucun.
+ */
+export function cleDuTemps(temps: TempsDuRecit): CleDeTemps {
+  if (temps.includes("question")) return "question";
+  if (temps.includes("verdict")) return "verdict";
+  const reponses = temps.filter((e) => e === "reponsePremier" || e === "reponseSecond").length;
+  if (reponses > 0) return reponses > 1 ? "reponsesEnsemble" : "reponse";
+  return temps.length > 1 ? "misesEnsemble" : "mise";
+}
+
+/**
+ * Ce qu'on entend sur un temps.
+ *
+ * Une mise qui tombe seule est un événement — elle se pose avec son bruit.
+ * Une réponse n'en fait pas : on la lit, et c'est le verdict qui la tranche.
+ */
+function sonDuTemps(groupe: TempsDuRecit, verdict: DuelSound): RevealStep["sound"] {
+  if (groupe.includes("question")) return { name: "next" };
+  if (groupe.includes("verdict")) return { name: verdict };
+  if (groupe.some((e) => e === "misePremier" || e === "miseSecond")) return { name: "boing" };
+  return undefined;
+}
+
+/** Ce que raconte un scénario, avant qu'on en fasse des temps. */
+interface Recit {
+  id: string;
+  /** Montré aux joueurs — il nomme ce que la question s'est révélée être. */
+  label: string;
+  mood: RevealMood;
+  ordre: OrdreDuRecit;
+  /** Qui tient le rôle du premier. Le spectateur, sauf récit qui désigne quelqu'un. */
+  premierEstMoi?: boolean;
+  /**
+   * Multiplie les temps de ce récit, l'énoncé excepté.
+   *
+   * Deux récits le demandent, et deux seulement : « Le duel serré » est une
+   * question de vitesse et doit s'entendre comme telle, « La dernière » est le
+   * seul moment où allonger est un instrument. Partout ailleurs, un récit qui
+   * voudrait son propre tempo demande d'abord pourquoi.
+   */
+  tempo?: number;
+  /** Le son du verdict — ce qu'on entend quand les capsules se peignent. */
+  verdict: DuelSound;
+}
+
+/**
+ * Le récit, mis en temps.
+ *
+ * Le décompte n'est pas dans l'ordre du document : il ne fait pas partie du
+ * dévoilement, il en est la conséquence, et il ferme tous les récits sans
+ * exception. La course des temps et la courbe s'y glissent ensuite, selon
+ * l'événement et non selon le récit — voir withTimelineStep et withChartStep.
+ *
+ * Le carton-titre tombe sur le temps du verdict, et cela ne se règle pas : il
+ * porte le nom du temps fort, qui découle du résultat. L'annoncer avant serait
+ * la fuite que tout ce fichier s'emploie à fermer.
+ */
+function raconter(recit: Recit, temps: ReglageTemps, pointsSound: DuelSound): RevealScript {
+  const premierEstMoi = recit.premierEstMoi ?? true;
+  const tempo = recit.tempo ?? 1;
+  const steps: RevealStep[] = recit.ordre.map((groupe) => {
+    const cle = cleDuTemps(groupe);
+    const add: Partial<RevealShown> = {};
+    for (const element of groupe) Object.assign(add, aPoser(element, premierEstMoi));
+    // L'énoncé garde sa durée : c'est une frappe, pas un temps de récit, et
+    // l'accélérer rendrait la question illisible sur les récits rapides.
+    const ms = cle === "question" ? temps.question : Math.round(temps[cle] * tempo);
+    return { ms, cle, add, sound: sonDuTemps(groupe, recit.verdict) };
+  });
+  steps.push({
+    ms: Math.round(temps.points * tempo),
+    cle: "points",
+    add: { points: true },
+    sound: { name: pointsSound },
+  });
+  return build(
+    recit.id,
+    recit.label,
+    recit.mood,
+    steps,
+    recit.ordre.findIndex((groupe) => groupe.includes("verdict")),
+  );
+}
+
+// --- Les ordres de dévoilement, un par récit ------------------------------
+//
+// C'est la colonne « ce qu'on veut » du document, telle quelle. Rien d'autre
+// ne décide de l'ordre : un récit qu'on veut raconter autrement se change ici,
+// sur une ligne, sans toucher au moteur. Un test les fige tous
+// (lib/duel/reveal-ordre.test.ts), sans quoi un temps déplacé changerait le
+// récit sans rien casser de visible.
+//
+// Quand le document ne nomme pas l'énoncé, il est en tête : une question qu'on
+// n'a pas lue ne se raconte pas. Deux récits le déplacent exprès — « Double
+// faute » et « La dernière » posent les mises AVANT l'énoncé, parce que chez
+// eux l'enjeu précède la question.
+
+const Q = "question" as const;
+const M1 = "misePremier" as const;
+const M2 = "miseSecond" as const;
+const R1 = "reponsePremier" as const;
+const R2 = "reponseSecond" as const;
+const V = "verdict" as const;
+
+/** « Le désert » — 1, 4, 5, 2, 3, 6. La chute avant la petitesse de la mise. */
+const DESERT: OrdreDuRecit = [[Q], [R1], [R2], [M1], [M2], [V]];
+/** « Le désert 2 » — 1, 4, 2, 5, 3, 6. Deux réponses différentes, deux blagues distinctes. */
+const DESERT_DEUX: OrdreDuRecit = [[Q], [R1], [M1], [R2], [M2], [V]];
+/** « Double faute » — 2, 3, 1, 4, 5, 6. Le bluff d'abord, pour que le ridicule dure. */
+const DOUBLE_FAUTE: OrdreDuRecit = [[M1], [M2], [Q], [R1], [R2], [V]];
+/** « Le pari perdu » — 2, 4, 5, 6, 3. La mise de l'autre en dernier : c'est la leçon. */
+const PARI_PERDU: OrdreDuRecit = [[Q], [M1], [R1], [R2], [V], [M2]];
+/** « Tout les oppose » — 2, 3, 4, 5, 6. L'écart des annonces est l'histoire. */
+const EXTREMES: OrdreDuRecit = [[Q], [M1], [M2], [R1], [R2], [V]];
+/** « Aucun ne cède » — 2, 4, 3, 5, 6. Duel alterné, mise et réponse, coup par coup. */
+const ALTERNE: OrdreDuRecit = [[Q], [M1], [R1], [M2], [R2], [V]];
+/** « La chatte » — 4, 5, 2, 3, 6. La réussite d'abord, le doute ensuite. */
+const CHATTE: OrdreDuRecit = [[Q], [R1], [R2], [M1], [M2], [V]];
+/** « Le duel serré » — 4, 5, 6, 2, 3. Les mises après le verdict : la vitesse est le sujet. */
+const SERRE: OrdreDuRecit = [[Q], [R1], [R2], [V], [M1], [M2]];
+/** « Le duel serré 2 » — 2+3, 4+5, 6. Tout à égalité : seul le verdict départage. */
+const SERRE_EGAL: OrdreDuRecit = [[Q], [M1, M2], [R1, R2], [V]];
+/** « Même mise » — 2+3, 4, 5, 6. Les mises jumelles ensemble : l'égalité est le message. */
+const MEME_MISE: OrdreDuRecit = [[Q], [M1, M2], [R1], [R2], [V]];
+/** « La dernière » — 2, 3, 1, 4, 5, 6. Tout sur la ligne. */
+const DERNIERE: OrdreDuRecit = [[M1], [M2], [Q], [R1], [R2], [V]];
+/** Le déroulé ordinaire — 1, 2, 3, 4, 5, 6. */
+const ORDINAIRE: OrdreDuRecit = [[Q], [M1], [M2], [R1], [R2], [V]];
+/** Le silence à deux — 1, 6, 2+3, 4+5. Il n'y a rien à révéler : on montre le vide. */
+const SILENCE: OrdreDuRecit = [[Q], [V], [M1, M2], [R1, R2]];
+/** Le forfait — 1, 6, 2, 4, 5. Celui qui a tenté passe en premier ; l'autre n'a pas de mise. */
+const FORFAIT: OrdreDuRecit = [[Q], [V], [M1], [R1], [R2]];
+
+/**
  * Chooses how this question gets told.
  *
- * The seven beats used to run in the same order at the same pace whatever had
- * happened, so a question both players missed took as long as one that turned
- * the duel around. Each script below redistributes order, duration and
- * emphasis; the mood is a hint the component uses for colour and motion.
+ * Les récits sont essayés dans l'ordre de ce corps, et LE PREMIER QUI
+ * RECONNAÎT SON CAS GAGNE : un renversement qui est aussi un pari perdu se
+ * raconte donc comme un pari perdu. L'ordre est une hiérarchie de récits, pas
+ * une liste.
+ *
+ * Deux places s'écartent de la numérotation du document, faute de quoi les
+ * deux récits en question ne seraient jamais servis : « Le désert 2 » passe
+ * avant « Le désert », dont il est un cas particulier, et « Le duel serré 2 »
+ * avant « Le duel serré », pour la même raison. Ils restent APRÈS « Aucun ne
+ * cède » et « La chatte », qui ont un récit plus riche à raconter que la
+ * coïncidence — c'est déjà pourquoi « Même mise » est essayé tard.
  *
  * Derived only from facts both clients already have, so both compute the same
  * script without anything extra crossing the wire.
@@ -187,44 +396,6 @@ export function revealScript(f: RevealFacts, temps: ReglageTemps = REGLAGE_ACTIF
   const gap = f.msA !== null && f.msB !== null ? Math.abs(f.msA - f.msB) : null;
   const rA = rank(f.stakeA);
   const rB = rank(f.stakeB);
-
-  const question: RevealStep = { ms: temps.question, cle: "question", add: { question: true }, sound: { name: "next" } };
-
-  /**
-   * Le déroulé canonique : trois temps, et pas un de plus.
-   *
-   * 1. la question s'écrit ;
-   * 2. tout ce que les deux joueurs ont fait — leur annonce, leur réponse — et
-   *    la bonne réponse avec ;
-   * 3. le décompte des points.
-   *
-   * S'y ajoutent, quand il y a lieu, la course des temps (les deux ont juste)
-   * et la courbe des scores (dernière question) — voir withTimelineStep et
-   * withChartStep, qui se glissent entre le 2 et le 3 pour l'une, après pour
-   * l'autre.
-   *
-   * Le temps 2 en réunit quatre qui se suivaient : annonce de A, annonce de B,
-   * réponse de A, réponse de B, puis le verdict. Cinq relances pour une
-   * question sans histoire, c'était le déroulé qui prenait le pas sur ce qu'il
-   * déroulait. L'ordre y est conservé, mais par l'animation plutôt que par des
-   * temps : la capsule se pose, puis se peint (voir duel-capsule-land et
-   * duel-wash dans app/globals.css).
-   *
-   * Les scénarios qui *racontent* une asymétrie gardent la leur : chez « Le
-   * pari perdu » et « Tout les oppose », l'ordre de dévoilement est le récit.
-   */
-  const ordinaire = (id: string, label: string, mood: RevealMood, verdict: DuelSound): RevealScript =>
-    build(
-      id,
-      label,
-      mood,
-      [
-        question,
-        { ms: temps.revelation, cle: "revelation", add: { stakeA: true, stakeB: true, bubbleA: true, bubbleB: true, answer: true }, sound: { name: verdict } },
-        { ms: temps.points, cle: "points", add: { points: true }, sound: { name: pointsSound } },
-      ],
-      1,
-    );
   // Une série qui se poursuit sonne autrement qu'un point isolé.
   const onARun = (f.correctA === true || f.correctB === true) && (rA >= 2 || rB >= 2);
   const pointsSound: DuelSound = onARun ? "sparkle" : "coin";
@@ -235,119 +406,139 @@ export function revealScript(f: RevealFacts, temps: ReglageTemps = REGLAGE_ACTIF
   const finish = (script: RevealScript) =>
     withLastCallStep(withChartStep(withTimelineStep(script, bothRight, temps), f.last, f.leadChanged, temps), f.last, temps);
 
-  // --- Le désert : personne n'a trouvé. Quatre temps au lieu de sept.
-  // C'est le script qui protège le rythme de tous les autres : un échec
-  // partagé n'a pas de récit, il n'a pas à durer.
+  const dire = (recit: Recit) => finish(raconter(recit, temps, pointsSound));
+
+  // --- Le silence. Personne n'a tenté : il n'y a rien à révéler, et le
+  // projecteur prenait pourtant ses temps pleins pour une carte vide. C'est
+  // devenu le cas le plus coûteux du barème — se taire ne rapporte plus rien
+  // et la saignée continue de courir — donc le plus utile à montrer.
+  const muetA = f.correctA === null;
+  const muetB = f.correctB === null;
+  if (muetA && muetB) {
+    return dire({ id: "silence", label: "Le silence", mood: "muted", ordre: SILENCE, verdict: "wrong" });
+  }
+
+  // --- Le forfait : l'un a répondu, l'autre a laissé filer. Celui qui a tenté
+  // passe en premier — l'autre n'a ni mise ni réponse, et c'est ce vide qui
+  // est la scène.
+  if (muetA || muetB) {
+    return dire({
+      id: "forfait",
+      label: "Le forfait",
+      mood: "fall",
+      ordre: FORFAIT,
+      premierEstMoi: !muetA,
+      verdict: (muetA ? f.correctB : f.correctA) ? "right" : "wrong",
+    });
+  }
+
+  // --- Le désert : personne n'a trouvé.
   if (neitherRight) {
     // Deux joueurs qui s'avançaient et se trompent tous les deux, ce n'est
     // pas le même désert qu'un double haussement d'épaules.
-    const bothBold = rA >= 3 && rB >= 3;
-    return finish(
-      ordinaire(
-        bothBold ? "double-faute" : "desert",
-        bothBold ? "Double faute" : "Le désert",
-        bothBold ? "fall" : "muted",
-        bothBold ? "fail" : "wrong",
-      ),
-    );
+    if (rA >= 3 && rB >= 3) {
+      return dire({ id: "double-faute", label: "Double faute", mood: "fall", ordre: DOUBLE_FAUTE, verdict: "fail" });
+    }
+    // Deux erreurs différentes se racontent joueur par joueur ; la même erreur
+    // partagée n'a qu'une chute, et les deux réponses tombent l'une derrière
+    // l'autre avant qu'on regarde les mises.
+    if (f.memeChoix === false) {
+      return dire({ id: "desert-2", label: "Le désert", mood: "muted", ordre: DESERT_DEUX, verdict: "wrong" });
+    }
+    return dire({ id: "desert", label: "Le désert", mood: "muted", ordre: DESERT, verdict: "wrong" });
   }
 
-  // --- Le pari perdu : l'un s'est avancé et s'est trompé. Le temps se
-  // suspend sur lui — sa carte reste seule à l'écran, puis s'effondre.
+  // --- Le pari perdu : l'un s'est avancé et s'est trompé. Sa mise ouvre, sa
+  // réponse suit, celle de l'autre fait attendre le verdict — et la mise de
+  // l'autre tombe après, en guise de leçon.
   const boldWrong = (rA >= 3 && f.correctA === false && f.correctB) || (rB >= 3 && f.correctB === false && f.correctA);
   if (boldWrong) {
-    const boldIsA = rA >= 3 && f.correctA === false;
-    return finish(build(
-      "pari-perdu",
-      "Le pari perdu",
-      "fall",
-      [
-        question,
-        { ms: temps.pariPerdu.miseDuHardi, cle: "pariPerdu.miseDuHardi", add: boldIsA ? { stakeA: true } : { stakeB: true }, sound: { name: "boing" } },
-        { ms: temps.pariPerdu.reponseDuHardi, cle: "pariPerdu.reponseDuHardi", add: boldIsA ? { bubbleA: true } : { bubbleB: true } },
-        { ms: temps.pariPerdu.verdict, cle: "pariPerdu.verdict", add: { answer: true }, sound: { name: "fail" } },
-        { ms: temps.pariPerdu.lAutreJoueur, cle: "pariPerdu.lAutreJoueur", add: boldIsA ? { stakeB: true, bubbleB: true } : { stakeA: true, bubbleA: true }, sound: { name: "right", gain: 0.8 } },
-        { ms: temps.pariPerdu.points, cle: "pariPerdu.points", add: { points: true }, sound: { name: pointsSound } },
-      ],
-      3,
-    ));
+    return dire({
+      id: "pari-perdu",
+      label: "Le pari perdu",
+      mood: "fall",
+      ordre: PARI_PERDU,
+      premierEstMoi: rA >= 3 && f.correctA === false,
+      verdict: "fail",
+    });
   }
 
   // --- Les extrêmes : l'un annonce au hasard, l'autre les yeux fermés. La
   // paire la plus parlante de l'échelle, quel que soit le résultat — on
   // dévoile donc les deux annonces avant tout, l'une après l'autre.
   if (Math.abs(rA - rB) >= 3 && rA >= 0 && rB >= 0) {
-    return finish(build(
-      "extremes",
-      "Tout les oppose",
-      "swing",
-      [
-        question,
-        { ms: temps.extremes.premiereMise, cle: "extremes.premiereMise", add: rA > rB ? { stakeA: true } : { stakeB: true }, sound: { name: "boing" } },
-        { ms: temps.extremes.secondeMise, cle: "extremes.secondeMise", add: rA > rB ? { stakeB: true } : { stakeA: true }, sound: { name: "boing" } },
-        { ms: temps.extremes.reponses, cle: "extremes.reponses", add: { bubbleA: true, bubbleB: true } },
-        { ms: temps.extremes.verdict, cle: "extremes.verdict", add: { answer: true }, sound: { name: bothRight || f.correctA || f.correctB ? "right" : "wrong" } },
-        { ms: temps.extremes.points, cle: "extremes.points", add: { points: true }, sound: { name: pointsSound } },
-      ],
-      4,
-    ));
+    return dire({
+      id: "extremes",
+      label: "Tout les oppose",
+      mood: "swing",
+      ordre: EXTREMES,
+      premierEstMoi: rA > rB,
+      verdict: bothRight || f.correctA || f.correctB ? "right" : "wrong",
+    });
   }
 
-  // --- Aucun ne cède : les deux se sont avancés et les deux ont tenu. Le
-  // chrono est alors la seule chose qui reste à départager.
+  // --- Aucun ne cède : les deux se sont avancés et les deux ont tenu. La
+  // surenchère se mime — mise, réponse, mise, réponse.
   if (bothRight && rA >= 3 && rB >= 3) {
-    return finish(ordinaire("aucun-ne-cede", "Aucun ne cède", "duel", "right"));
+    return dire({ id: "aucun-ne-cede", label: "Aucun ne cède", mood: "duel", ordre: ALTERNE, verdict: "right" });
   }
 
   // --- La chatte : les deux au hasard, les deux justes. Les dés roulent.
   if (bothRight && rA <= 1 && rB <= 1) {
-    return finish(ordinaire("la-chatte", "La chatte", "luck", "right"));
+    return dire({ id: "la-chatte", label: "La chatte", mood: "luck", ordre: CHATTE, verdict: "right" });
   }
 
-  // --- Le duel serré : les deux ont bon à moins d'une seconde. Tout arrive
-  // en miroir, rien ne les départage jusqu'à la frise des temps.
+  // --- Le duel serré : les deux ont bon à moins d'une seconde.
   if (bothRight && gap !== null && gap < 1000) {
-    return finish(ordinaire("photo-finish", "Le duel serré", "duel", "right"));
+    // Même mise en plus de la même seconde : plus rien ne les sépare avant le
+    // verdict, et les deux colonnes tombent donc par paires.
+    if (rA === rB) {
+      return dire({ id: "photo-finish-2", label: "Le duel serré", mood: "duel", ordre: SERRE_EGAL, verdict: "right" });
+    }
+    // Un tempo à part, et c'est le seul avec « La dernière » : la vitesse est
+    // le sujet de ce récit, elle doit s'entendre dans son rythme.
+    return dire({ id: "photo-finish", label: "Le duel serré", mood: "duel", ordre: SERRE, tempo: 0.65, verdict: "right" });
   }
 
   // --- Même mise : les deux ont annoncé exactement le même niveau de
-  // certitude. Vérifié après les six scénarios ci-dessus — plusieurs
-  // d'entre eux (aucun-ne-cède, la chatte) sont eux-mêmes souvent des mises
-  // égales et ont un récit plus riche à raconter que la simple coïncidence.
-  // Les deux mises tombent dans le même temps, pas l'une après l'autre comme
-  // le déroulé ordinaire : c'est ce qui rend visible d'un coup qu'elles sont
-  // identiques plutôt que de le laisser se remarquer en passant.
-  const confidenceTie = rA === rB && rA >= 0;
-  if (confidenceTie) {
-    return finish(
-      ordinaire("meme-mise", "Même mise", "duel", bothRight || f.correctA || f.correctB ? "right" : "wrong"),
-    );
+  // certitude. Vérifié après les récits ci-dessus — plusieurs d'entre eux sont
+  // eux-mêmes souvent des mises égales et ont plus à raconter que la simple
+  // coïncidence.
+  if (rA === rB && rA >= 0) {
+    return dire({
+      id: "meme-mise",
+      label: "Même mise",
+      mood: "duel",
+      ordre: MEME_MISE,
+      verdict: bothRight || f.correctA || f.correctB ? "right" : "wrong",
+    });
   }
 
-  // --- Le dépassement : la tête change. Le récit prend la teinte du
-  // renversement ; la courbe, elle, est posée par withChartStep — elle suit
-  // l'événement et non le scénario, sans quoi un dépassement qui serait aussi
-  // un pari perdu n'en aurait pas.
-  if (f.leadChanged || f.last) {
-    return finish(
-      ordinaire(
-        f.last ? "verdict" : "depassement",
-        f.last ? "La dernière" : "Le dépassement",
-        "swing",
-        bothRight || f.correctA ? "right" : "wrong",
-      ),
-    );
+  // --- La dernière, et le dépassement. La courbe, elle, est posée par
+  // withChartStep — elle suit l'événement et non le récit, sans quoi un
+  // renversement qui serait aussi un pari perdu n'en aurait pas.
+  if (f.last) {
+    return dire({
+      id: "verdict",
+      label: "La dernière",
+      mood: "swing",
+      ordre: DERNIERE,
+      tempo: 1.25,
+      verdict: bothRight || f.correctA ? "right" : "wrong",
+    });
+  }
+  if (f.leadChanged) {
+    return dire({
+      id: "depassement",
+      label: "Le dépassement",
+      mood: "swing",
+      ordre: ALTERNE,
+      verdict: bothRight || f.correctA ? "right" : "wrong",
+    });
   }
 
   // --- Le déroulé ordinaire.
-  //
-  // Les deux annonces tombent ensemble, les deux réponses aussi. Elles se
-  // dévoilaient une par une, ce qui faisait sept temps pour une question sans
-  // histoire particulière : sur dix questions, on passait son temps à relancer
-  // sans que le découpage dise quoi que ce soit. Les scénarios qui *racontent*
-  // une asymétrie — le pari perdu, les extrêmes — gardent la leur : chez eux,
-  // l'ordre est le récit.
-  return finish(ordinaire("standard", "", "normal", f.correctA || f.correctB ? "right" : "wrong"));
+  return dire({ id: "standard", label: "", mood: "normal", ordre: ORDINAIRE, verdict: f.correctA || f.correctB ? "right" : "wrong" });
 }
 
 /** Cumulative start time of each step, plus one past the end. */

@@ -69,13 +69,11 @@ export function differences(reference: ReglageReveal, courant: ReglageReveal): D
     out.push({ chemin, nom, ou, avant: dire(avant, unite), apres: dire(apres, unite) });
   };
 
-  // Les temps du scénario, chemins imbriqués compris.
+  // Les temps du scénario. Ils étaient à deux étages — les partagés à plat,
+  // ceux du pari perdu et des extrêmes dans un groupe à eux ; un temps nomme
+  // désormais ce qu'il pose, et tous les récits y puisent.
   for (const [cle, mot] of Object.entries(MOT_DU_TEMPS)) {
-    const [famille, sous] = cle.split(".");
-    const lire = (r: ReglageReveal) =>
-      sous
-        ? (r.temps[famille as "pariPerdu" | "extremes"] as Record<string, number>)[sous]
-        : (r.temps[famille as keyof typeof r.temps] as number);
+    const lire = (r: ReglageReveal) => r.temps[cle as keyof typeof r.temps];
     ajouter(`temps.${cle}`, mot.nom, null, lire(reference), lire(courant), BORNES_DU_TEMPS.unite);
   }
 

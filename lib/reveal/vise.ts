@@ -49,18 +49,15 @@ export function blocVise(vise: Vise): BlocDeScene | null {
     // suit — désigner ce qui suit plutôt que ce qui mène envoyait chercher le
     // réglage du mauvais côté.
     case "points":
-    case "pariPerdu.points":
-    case "extremes.points":
       return "decompte";
-    case "revelation":
-    case "pariPerdu.miseDuHardi":
-    case "pariPerdu.reponseDuHardi":
-    case "pariPerdu.verdict":
-    case "pariPerdu.lAutreJoueur":
-    case "extremes.premiereMise":
-    case "extremes.secondeMise":
-    case "extremes.reponses":
-    case "extremes.verdict":
+    // Les annonces, les réponses et le verdict se jouent tous dans les deux
+    // colonnes des joueurs : c'est le même bloc qu'on regarde bouger, quel que
+    // soit celui de ses temps qu'on règle.
+    case "mise":
+    case "misesEnsemble":
+    case "reponse":
+    case "reponsesEnsemble":
+    case "verdict":
       return "colonnes";
     case "frise":
       return "frise";

@@ -82,6 +82,17 @@ export function titleFor(
   switch (id) {
     case "desert":
       return { title: "Personne", subtitle: "Ni d'un côté, ni de l'autre. On passe.", tone: "var(--muted-foreground)", joker: false };
+    case "desert-2":
+      return { title: "Personne", subtitle: "Deux réponses, deux fois à côté.", tone: "var(--muted-foreground)", joker: false };
+    case "silence":
+      // Personne n'a rien tenté. C'est devenu le cas le plus coûteux du
+      // barème : se taire ne rapporte plus rien, et le chrono continue de
+      // prendre sur ce qu'on a.
+      return { title: "Le silence", subtitle: "Personne n'a tenté. La question passe, et elle coûte.", tone: "var(--muted-foreground)", joker: false };
+    case "forfait": {
+      const absent = mineOk === null ? me : them;
+      return { title: "Forfait", subtitle: `${absent} a laissé filer.`, tone: "var(--candy-lose)", joker: false };
+    }
     case "double-faute":
       return { title: "Double faute", subtitle: "Belle assurance de part et d'autre. Et deux fois à côté.", tone: "var(--candy-lose)", joker: true };
     case "aucun-ne-cede":
@@ -122,6 +133,13 @@ export function titleFor(
         joker: false,
       };
     }
+    case "photo-finish-2":
+      return {
+        title: "Photo-finish",
+        subtitle: "Même seconde, même mise. Rien ne les sépare.",
+        tone: "var(--candy-p1)",
+        joker: false,
+      };
     case "photo-finish":
       return {
         title: "Photo-finish",
