@@ -46,3 +46,10 @@ next-env.d.ts
 # Sorties des parcours de bout en bout
 /test-results
 /playwright-report
+
+# Les copies de travail que Claude Code ouvre dans des worktrees, sous ce
+# dossier, pour ses agents en tâche de fond. Une session encore active y
+# laisse un second exemplaire du dépôt — lib/, app/, node_modules compris —
+# et sans cette ligne, il se relisait au lint et aux tests comme s'il
+# appartenait au projet.
+/.claude/worktrees/
