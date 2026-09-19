@@ -306,7 +306,7 @@ export function DuelReveal({
       row.hostChoice === null || row.guestChoice === null ? null : row.hostChoice === row.guestChoice,
     leadChanged,
     last,
-  });
+  }, reglage.temps);
   /*
    * Ce que le Banc donne aux deux blocs qui ont leur propre durée.
    *
