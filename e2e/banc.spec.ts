@@ -27,7 +27,12 @@ async function ouvrirLeBanc(page: Page) {
   await page.goto("/debug?onglet=regler");
   // « La bonne réponse » n'existe que dans le composant du jeu : la voir prouve
   // que c'est bien le projecteur qui est à l'écran, et non un croquis.
-  await expect(page.getByText("La bonne réponse")).toBeVisible({ timeout: 20_000 });
+  //
+  // Exact, parce que le Banc affiche AUSSI des phrases : le panneau des temps
+  // décrit chaque curseur, et « la bonne réponse » revient forcément dans
+  // celle du verdict. Sans ça, ce repère tombe le jour où l'on écrit une
+  // explication — ce qui est arrivé, sur les vingt parcours d'un coup.
+  await expect(page.getByText("La bonne réponse", { exact: true })).toBeVisible({ timeout: 20_000 });
 }
 
 test("le banc n'a qu'une scène, et c'est le vrai projecteur", async ({ page }) => {
@@ -203,9 +208,12 @@ test("cliquer un bloc rassemble tous ses réglages", async ({ page }) => {
     await expect(panneau.getByRole("heading", { name: new RegExp(famille) })).toBeVisible();
   }
 
-  // Les temps proposés sont ceux du scénario affiché, et non un décompte
-  // générique : « Le pari perdu » déroule les joueurs l'un après l'autre.
-  await expect(panneau.getByText("la mise du hardi")).toBeVisible();
+  // Les temps proposés sont ceux du scénario affiché, et non la liste
+  // complète : « Le pari perdu » — le cas ouvert par défaut — dévoile les
+  // annonces une par une, donc il règle « une annonce » et n'a rien à faire
+  // de « les deux annonces », qu'un autre récit emploie.
+  await expect(panneau.getByText("une annonce", { exact: true })).toBeVisible();
+  await expect(panneau.getByText("les deux annonces", { exact: true })).toHaveCount(0);
 
   // Et ça règle vraiment : la teinte écrite ici peint la scène, comme depuis
   // l'onglet Apparence.
