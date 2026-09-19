@@ -136,6 +136,16 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.39.1",
+    date: "2026-09-19",
+    heure: "16:05",
+    pousseur: "Tony",
+    title: "Le panneau « Temps » du Banc règle enfin la scène",
+    entries: [
+      { kind: "correctif", text: "**Au Banc, le panneau « Temps » ne réglait plus la scène.** L'appel qui construit le scénario d'une carte omettait le réglage affiché, et retombait donc toujours sur celui du jeu, figé — les curseurs bougeaient, la valeur changeait dans l'état, rien n'atteignait le projecteur. Le seul à s'être fait remarquer : « Dernière question ! » gardait sa fenêtre de 2,4 s quel que soit le curseur." },
+    ],
+  },
+  {
     version: "0.39.0",
     date: "2026-09-19",
     heure: "15:40",
@@ -162,7 +172,6 @@ export const CHANGELOG: Release[] = [
       { kind: "ajout", text: "**Deux erreurs différentes ne se racontent plus comme une erreur commune.** La même mauvaise réponse des deux côtés est une question piégeuse, dont la chute est partagée ; deux réponses différentes sont deux joueurs perdus chacun de son côté, et le projecteur les déroule l'un après l'autre. Même chose quand rien ne sépare les deux joueurs — même seconde et même mise : tout tombe par paires, et seul le verdict départage." },
       { kind: "correctif", text: "**Au Banc, passer d'un curseur à la scène n'éteint plus la désignation.** Survoler un bloc allume le réglage qui le pilote, et inversement — sauf que le geste envoie une arrivée ET un départ, que les deux navigateurs n'ordonnent pas pareil : le départ effaçait ce que l'arrivée venait de poser. Un départ ne défait plus que sa propre désignation." },
       { kind: "changement", text: "**Les temps du projecteur se règlent tous, et non plus deux.** Dix-sept curseurs appartenaient en propre à deux scénarios ; les onze autres n'avaient rien à régler. Un temps nomme désormais ce qu'il pose — une annonce, deux annonces, le verdict — et les quinze récits y puisent. Le Banc en compte sept au lieu de dix-sept." },
-      { kind: "correctif", text: "**Le panneau « Temps », au Banc, ne réglait plus la scène.** L'appel qui construit le scénario d'une carte omettait le réglage affiché, et retombait donc toujours sur celui du jeu, figé — les curseurs bougeaient, la valeur changeait dans l'état, rien n'atteignait le projecteur. Le seul de ce panneau à s'être fait remarquer : « Dernière question ! » gardait sa fenêtre de 2,4 s quel que soit le curseur." },
     ],
   },
   {
