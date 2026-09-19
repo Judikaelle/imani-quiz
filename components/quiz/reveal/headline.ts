@@ -13,6 +13,27 @@ export const MOOD: Record<RevealMood, { tone: string; wash: string }> = {
 };
 
 /**
+ * La teinte de la scène à cet instant — transparente tant que le verdict
+ * n'est pas tombé.
+ *
+ * L'ambiance d'une carte vient de son scénario, et le scénario se déduit du
+ * résultat : rouge quand un pari a échoué, vert quand les deux ont eu de la
+ * chance, violet sur un renversement. Peinte dès l'ouverture, elle donnait la
+ * couleur de la question avant qu'on ait lu l'énoncé — le projecteur
+ * annonçait sa fin sur son premier temps.
+ *
+ * C'est la première des règles qu'on s'est données : rien de ce qui découle
+ * du résultat ne paraît avant le résultat. Le nom du temps fort obéissait
+ * déjà à la même, et les macarons par leur contexte (voir lib/reveal/contexte.ts).
+ *
+ * La couche porte une transition de 700 ms : la teinte ne s'allume donc pas
+ * d'un coup au verdict, elle monte avec lui.
+ */
+export function teinteDeLaScene(mood: RevealMood, verdictDonne: boolean): string {
+  return verdictDonne ? MOOD[mood].wash : "transparent";
+}
+
+/**
  * Ce que le jeu dit quand les deux ont deviné juste. Plusieurs formules,
  * pour que le sticker ne se répète pas d'une partie à l'autre.
  */

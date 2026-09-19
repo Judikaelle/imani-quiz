@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
+import { MOOD, teinteDeLaScene } from "@/components/quiz/reveal/headline";
+import type { RevealMood } from "@/lib/duel/reveal-script";
 
 /**
  * Un effet qui vaut pour toute la scène doit être peint sur toute la scène.
@@ -24,7 +26,7 @@ function elementPortant(source: string, style: string): string {
 
 test("la teinte d'ambiance couvre la scène, pas la colonne", () => {
   const source = readFileSync(join(RACINE, "components/quiz/duel-reveal.tsx"), "utf8");
-  const el = elementPortant(source, "background: mood.wash");
+  const el = elementPortant(source, "background: teinteDeLaScene(");
   assert.match(el, /\bfixed\b/, "la couche doit être fixe");
   assert.match(el, /\binset-0\b/, "la couche doit couvrir le cadre entier");
   assert.doesNotMatch(el, /\bmax-w-/, "une largeur maximale la ramènerait à une bande centrale");
@@ -85,4 +87,25 @@ test("les phases du duel ne reposent pas de contexte d'empilement", () => {
   // Et l'enveloppe, elle, doit rester le seul endroit qui le pose.
   const play = sansCommentaires(readFileSync(join(RACINE, "components/quiz/duel-play.tsx"), "utf8"));
   assert.equal(play.match(/\bz-10\b/g)?.length, 1, "duel-play ne doit poser qu'un seul z-10");
+});
+
+/**
+ * La première des règles qu'on s'est données pour le projecteur : rien de ce
+ * qui découle du résultat ne paraît avant le résultat.
+ *
+ * La teinte était la plus grosse fuite, et la moins visible : l'ambiance vient
+ * du scénario, le scénario du résultat. On voyait donc du rouge — un pari qui
+ * s'effondre — pendant que l'énoncé s'écrivait encore, et la carte n'avait
+ * plus rien à révéler.
+ */
+test("la teinte ne dit rien avant le verdict", () => {
+  const humeurs = Object.keys(MOOD) as RevealMood[];
+  assert.ok(humeurs.length > 0);
+  for (const humeur of humeurs) {
+    assert.equal(teinteDeLaScene(humeur, false), "transparent", `« ${humeur} » se peint avant le verdict`);
+    assert.equal(teinteDeLaScene(humeur, true), MOOD[humeur].wash, `« ${humeur} » perd sa teinte après le verdict`);
+  }
+  // Et au moins une humeur doit réellement peindre quelque chose, sans quoi le
+  // test passerait sur un catalogue vide de couleurs.
+  assert.ok(humeurs.some((h) => MOOD[h].wash !== "transparent"), "aucune humeur ne peint rien");
 });
