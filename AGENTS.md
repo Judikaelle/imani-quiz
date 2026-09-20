@@ -89,6 +89,33 @@ Le hook `pre-push` le vérifie désormais avant le lint, à partir de
 [`lib/depot/identite.ts`](lib/depot/identite.ts). Ajouter une adresse à cette
 liste demande de l'avoir d'abord déclarée sur le compte GitHub correspondant.
 
+**Et le hook ne suffit pas : c'est LE COMMIT DE TÊTE qui est jugé.** Vercel lit
+les métadonnées git du dossier d'où part le déploiement, donc l'auteur du
+dernier commit. Un `git pull` qui ramène du travail de Tony met donc une
+adresse à lui en tête, et le déploiement suivant est refusé — alors que rien
+n'est en faute : son adresse est bien celle du dépôt, le hook l'accepte, ses
+commits sont bons.
+
+C'est arrivé le 19 septembre 2026, et ça a coûté une heure. Le refus dit
+seulement, **et seulement sur le tableau de bord** :
+
+> Deployment Blocked — the commit email `tony.corlay@gmail.com` could not be
+> matched to a GitHub account.
+
+Partout ailleurs, rien. `vercel deploy` affiche « Building… » sans fin, l'API
+répond `200`, `vercel inspect --logs` ne rend pas une ligne, la page d'état de
+Vercel est au vert, et le déploiement se range en `UNKNOWN` sans durée. Six
+pistes ont été éliminées avant d'ouvrir la bonne page.
+
+**Donc : déployer demande un commit de soi en tête.** Les déploiements partent
+du compte de Pierre ; après un `pull` qui ramène du Tony, la mise en production
+attend un commit de Pierre — le prochain correctif suffit, et il n'y a rien à
+inventer pour ça. Un commit vide pour débloquer est le dernier recours, et il
+se dit.
+
+La sortie par le haut serait que Tony déclare `tony.corlay@gmail.com` sur son
+compte GitHub : le refus disparaîtrait à la source, et ce paragraphe avec.
+
 ## Couper le son avant d'ouvrir le jeu
 
 **Toute session de navigateur ouverte pour vérifier quelque chose commence par
@@ -181,6 +208,11 @@ choix.
 **Dire la version servie, et l'avoir vérifiée.** Le vert du déploiement ne
 prouve pas que les joueurs l'ont : Vercel peut refuser après coup, et l'a
 fait. On lit donc la version sur la page avant de dire qu'elle est en ligne.
+
+**Le déploiement part du compte de Pierre, et du commit de tête.** Les deux
+comptent : voir « L'identité qui signe un commit » — un dernier commit signé de
+quelqu'un que Vercel ne relie à aucun compte GitHub bloque la construction, en
+silence.
 
 **Seul le propriétaire du compte Vercel peut le lancer.** Vercel refuse de
 construire un commit dont l'auteur n'est pas membre de l'équipe, et l'offre
