@@ -107,14 +107,17 @@ répond `200`, `vercel inspect --logs` ne rend pas une ligne, la page d'état de
 Vercel est au vert, et le déploiement se range en `UNKNOWN` sans durée. Six
 pistes ont été éliminées avant d'ouvrir la bonne page.
 
-**Donc : déployer demande un commit de soi en tête.** Les déploiements partent
-du compte de Pierre ; après un `pull` qui ramène du Tony, la mise en production
-attend un commit de Pierre — le prochain correctif suffit, et il n'y a rien à
-inventer pour ça. Un commit vide pour débloquer est le dernier recours, et il
-se dit.
+**Donc : déployer demande un commit de PIERRE en tête.** Ce n'est pas un
+réglage à corriger, c'est la forme du compte : l'offre gratuite n'admet qu'une
+personne, et Vercel ne reliera donc jamais l'adresse de Tony à un compte qui
+ait accès à ce projet. Déclarer cette adresse sur son compte GitHub n'y
+changerait rien — la piste a été essayée en pensée puis écartée, autant qu'elle
+ne soit pas retentée.
 
-La sortie par le haut serait que Tony déclare `tony.corlay@gmail.com` sur son
-compte GitHub : le refus disparaîtrait à la source, et ce paragraphe avec.
+Après un `pull` qui ramène du Tony, la mise en production attend donc un commit
+de Pierre. Le prochain correctif suffit, et il n'y a rien à inventer pour ça —
+un verrou de dépendances à resynchroniser, une phrase de journal. Un commit
+vide pour débloquer reste le dernier recours, et il se dit.
 
 ## Couper le son avant d'ouvrir le jeu
 
