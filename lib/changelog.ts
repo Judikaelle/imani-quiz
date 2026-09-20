@@ -136,6 +136,17 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.39.2",
+    date: "2026-09-20",
+    heure: "12:31",
+    pousseur: "Pierre",
+    title: "Le piège qui a retenu une livraison en coulisses",
+    entries: [
+      { kind: "correctif", text: "**La livraison d'hier a mis une nuit à sortir, pour une raison écrite nulle part.** Vercel juge le dernier commit du dossier d'où part le déploiement : quand c'est celui de l'autre personne, il refuse de construire et ne le dit que sur son tableau de bord. Ailleurs, tout a l'air normal — « Building… » sans fin, une réponse 200, pas une ligne de journal. Le piège est maintenant écrit dans les usages du dépôt, avec ce qu'il faut faire : déployer demande un commit de soi en tête." },
+      { kind: "correctif", text: "**Le verrou des dépendances repart de la bonne version.** Il était resté quatre livraisons en arrière ; npm le resynchronise tout seul, et la correction traînait dans la copie de travail sans jamais partir." },
+    ],
+  },
+  {
     version: "0.39.1",
     date: "2026-09-19",
     heure: "16:05",
