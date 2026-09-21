@@ -22,6 +22,7 @@ import { facteurDeTempo, readRevealAuto, readTempo, writeRevealAuto } from "@/li
 import { caracteresTapes } from "@/lib/duel/lecture";
 import type { DuelResultRow, DuelState, RevealVote } from "@/lib/duel/queries";
 import { activeGroup, debutDe, revealScript, shownAt, stepAt, stepBoundaries } from "@/lib/duel/reveal-script";
+import { justesRevelees } from "@/lib/reveal/comptes";
 import { contextesDuProjecteur } from "@/lib/reveal/contexte";
 import { cleDeDecollement } from "@/lib/reveal/decollement";
 import { macaronsRendus } from "@/lib/reveal/macarons";
@@ -612,6 +613,8 @@ export function DuelReveal({
         gainedMine={pointsOf(row, true)}
         gainedTheirs={pointsOf(row, false)}
         showGains={shown.points}
+        justesMine={justesRevelees(correctsOf(true), index, shown.points)}
+        justesTheirs={justesRevelees(correctsOf(false), index, shown.points)}
       />
       </div>
 
