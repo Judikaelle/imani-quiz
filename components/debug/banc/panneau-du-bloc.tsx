@@ -19,6 +19,7 @@ import {
 } from "@/lib/reveal/lexique";
 import { CHAMPS_DU_BLOC, tempsDuBloc } from "@/lib/reveal/reglages-du-bloc";
 import { type ChoixDEntree, ENTREES } from "@/lib/reveal/entrees";
+import { type ChoixDeRarete, RARETES } from "@/lib/reveal/rarete";
 import {
   REGLAGE_DEFAUT,
   type BlocReglable,
@@ -145,6 +146,37 @@ export function PanneauDuBloc({
           remettre d&apos;aplomb
         </button>
       </Groupe>
+
+      {bloc === "stickers" && (
+        <Groupe titre="Sa rareté">
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Rareté des stickers">
+            {([{ id: "aleatoire", nom: "au hasard", marque: "" }, ...[...RARETES].reverse()] as const).map((r) => {
+              const choisie = reglage.stickers.rarete === r.id;
+              return (
+                <button
+                  key={r.id}
+                  type="button"
+                  aria-pressed={choisie}
+                  onClick={() => onChange({ ...reglage, stickers: { ...reglage.stickers, rarete: r.id as ChoixDeRarete } })}
+                  className="rounded-lg border-2 px-2 py-1 text-[0.7rem] font-bold"
+                  style={
+                    choisie
+                      ? { borderColor: "var(--candy-gold)", color: "var(--candy-gold)", background: "color-mix(in srgb, var(--candy-gold) 12%, transparent)" }
+                      : { borderColor: "var(--border)", color: "var(--muted-foreground)" }
+                  }
+                >
+                  {r.marque ? `${r.marque} ` : ""}
+                  {r.nom}
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-[0.65rem] leading-snug text-muted-foreground">
+            En partie, le hasard : {[...RARETES].reverse().map((r) => `${Math.round(r.chance * 100)} % ${r.nom}`).join(", ")}. Le tirage
+            part de la question et du titre, donc les deux écrans voient la même.
+          </p>
+        </Groupe>
+      )}
 
       {/* Les macarons n'ont pas d'entrée commune : chacun choisit la sienne
           dans son propre panneau. Le cahier non plus : il tient la marge tout

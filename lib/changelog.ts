@@ -136,6 +136,18 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.41.0",
+    date: "2026-09-21",
+    heure: "19:11",
+    pousseur: "Tony",
+    title: "Les stickers sortent plus ou moins rares",
+    entries: [
+      { kind: "ajout", text: "**Chaque sticker du projecteur a désormais une rareté, comme une carte à collectionner.** La plupart sortent communs ; de temps en temps un foil, au reflet bleu acier, ou un holographique, rayé de rouge et de bleu ; et de loin en loin — trois fois sur cent — un légendaire doré, avec son halo, ses étoiles et un tintement en plus. Le reflet se balance tout seul, puisque personne ne tient la souris au projecteur. Les deux joueurs voient la même rareté : elle se tire de la question et du titre, pas au hasard de chaque écran." },
+      { kind: "changement", text: "**Les stickers passent en vinyle blanc, à contour blanc découpé**, comme de vrais autocollants — c'est sur ce blanc que les reflets se lisent." },
+      { kind: "ajout", text: "**Au Banc, la rareté d'un sticker se force** pour la régler, et le panneau affiche les chances de chacune." },
+    ],
+  },
+  {
     version: "0.40.1",
     date: "2026-09-21",
     heure: "18:52",
