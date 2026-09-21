@@ -513,17 +513,15 @@ export function DuelPlay({
          * l'entraînement, plus étroit, passait à côté.
          */
         /*
-         * Centré dans la fenêtre, et non collé en haut.
+         * En haut, et non centré verticalement.
          *
-         * `my-auto` plutôt que `justify-center` : quand la question dépasse la
-         * hauteur disponible — une question fleuve et ses quatre propositions
-         * longues — les marges automatiques retombent à zéro et le contenu
-         * repart du haut. `justify-center`, lui, le déborderait des DEUX côtés,
-         * et la moitié qui sort par le haut est inatteignable.
+         * Le centrage a été essayé le 18 septembre et retiré le 21 : en jeu,
+         * l'œil part chercher la question là où elle était à la manche
+         * précédente, et elle avait bougé — la hauteur du bloc change avec la
+         * longueur de l'énoncé et le nombre de propositions.
          */
-        className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-10 pb-12 pt-[max(5vh,4.5rem)]"
+        className="mx-auto w-full max-w-5xl px-10 pb-12 pt-[max(5vh,4.5rem)]"
       >
-        <div className="my-auto w-full">
         {/* Le décompte, par-dessus tout : la partie ne commence plus sur un
             changement d'écran mais sur un départ annoncé. */}
         {countdown > 0 && (
@@ -790,16 +788,26 @@ export function DuelPlay({
               </div>
             )}
 
-            <p className="mt-3 text-xs text-muted-foreground">
-              {timeUp && !myAnswered
-                ? "Temps écoulé — pas de réponse pour toi."
-                : etat.myStaked
-                  ? `En attente de ${playerName(opponentUsername)}…`
-                  : " "}
-            </p>
+            {/* Passé le chrono sans avoir répondu, la saignée court — et c'est
+                précisément là qu'elle était invisible : la phrase qui la
+                chiffre vit dans le panneau de certitude, qui n'existe pas tant
+                qu'on n'a rien choisi. On voyait « Temps écoulé », on croyait la
+                question finie, et on perdait des points sans rien en savoir.
+
+                La question reste jouable : le dire, sinon l'écran contredit le
+                tuto et le journal. */}
+            {timeUp && !myAnswered && !etat.myStaked ? (
+              <p className="mt-3 text-xs font-black" style={{ color: "var(--candy-lose)" }}>
+                Temps écoulé, mais la question reste ouverte — chaque seconde coûte&nbsp;: −{saigneeEnCours} pt
+                {saigneeEnCours > 1 ? "s" : ""} pour l&rsquo;instant.
+              </p>
+            ) : (
+              <p className="mt-3 text-xs text-muted-foreground">
+                {etat.myStaked ? `En attente de ${playerName(opponentUsername)}…` : " "}
+              </p>
+            )}
           </div>
         )}
-        </div>
       </div>
     );
   }

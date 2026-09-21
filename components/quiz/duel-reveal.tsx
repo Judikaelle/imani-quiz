@@ -18,7 +18,7 @@ import { TimeDuel } from "@/components/quiz/reveal/time-duel";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { playerName } from "@/lib/duel/display";
 import { explicationCourte } from "@/lib/quiz/explication";
-import { styleDeBonneReponse } from "@/lib/quiz/typo";
+import { remDEnonce, styleDeBonneReponse } from "@/lib/quiz/typo";
 import { rythmeDuProjecteur } from "@/lib/duel/rythme";
 import { facteurDeTempo, readRevealAuto, readTempo, writeRevealAuto } from "@/lib/settings";
 import { caracteresTapes } from "@/lib/duel/lecture";
@@ -26,7 +26,7 @@ import type { DuelResultRow, DuelState, RevealVote } from "@/lib/duel/queries";
 import { activeGroup, debutDe, revealScript, shownAt, stepAt, stepBoundaries } from "@/lib/duel/reveal-script";
 import { justesRevelees } from "@/lib/reveal/comptes";
 import { contextesDuProjecteur } from "@/lib/reveal/contexte";
-import { cleDeDecollement } from "@/lib/reveal/decollement";
+import { apresDecollement, cleDeDecollement } from "@/lib/reveal/decollement";
 import { classeDEntree } from "@/lib/reveal/entrees";
 import { rareteDuSticker } from "@/lib/reveal/rarete";
 import { macaronsRendus } from "@/lib/reveal/macarons";
@@ -207,7 +207,15 @@ export function DuelReveal({
   // Sa question fait partie de son identité — voir lib/reveal/decollement.ts.
   // Le titre seul se répète d'une question à l'autre, et décoller « Personne »
   // à la deuxième effaçait le « Personne » de la septième.
-  const [tornCard, setTornCard] = useState<string | null>(null);
+  //
+  // UN ENSEMBLE, ET NON UNE SEULE CARTE. Sur la dernière question, DEUX
+  // stickers coexistent — l'annonce « Dernière question ! » et le verdict — et
+  // ils se partageaient cet emplacement unique : décoller le second effaçait
+  // la mémoire du premier, dont la fenêtre se rouvrait aussitôt, qui se
+  // déchirait, ce qui effaçait le second… un cycle de 1 200 ms, sans fin, et
+  // la partie n'avançait plus puisque l'enchaînement automatique s'arrête sur
+  // la dernière carte. Les clés portent déjà leur question : rien à purger.
+  const [decolles, setDecolles] = useState<ReadonlySet<string>>(() => new Set());
 
   /**
    * L'horloge est-elle imposée ? Alors c'est le banc d'essai qui la tient.
@@ -356,8 +364,10 @@ export function DuelReveal({
    */
   // Le sticker d'annonce occupe le temps muet que le scénario lui réserve en
   // tête (withLastCallStep). On le décolle comme les autres, et il ne revient
-  // pas : `tornCard` retient sa carte, question comprise.
+  // pas : l'ensemble des décollées retient sa carte, question comprise.
   const cleDe = (titre: string) => cleDeDecollement(row.question.id, titre);
+  const estDecollee = (titre: string) => decolles.has(cleDe(titre));
+  const decoller = (titre: string) => setDecolles((avant) => apresDecollement(avant, cleDe(titre)));
   const headlineCard = titleFor(
     script.id,
     me,
@@ -402,7 +412,7 @@ export function DuelReveal({
    * sur une image, et se placer hors fenêtre doit rester réversible — revenir
    * en arrière doit faire réapparaître la carte, comme avant. La fermeture y
    * reste donc une pure comparaison sur `elapsedMs`, sans jamais toucher à
-   * `tornCard` : c'est la fenêtre trop courte, floutée par le plancher
+   * l'ensemble des décollées : c'est la fenêtre trop courte, floutée par le plancher
    * ci-dessus, qui provoquait le décrochage net qu'on nous a signalé — une
    * carte à pleine opacité qui disparaît d'un cran de curseur à l'autre.
    *
@@ -415,7 +425,7 @@ export function DuelReveal({
   const lastCallOpen =
     !!script.lastCall &&
     (dansLeBanc ? stickerFige || elapsedMs < finDuDernierAppelMs : true) &&
-    tornCard !== cleDe(DERNIERE_QUESTION);
+    !estDecollee(DERNIERE_QUESTION);
   const lastCallExpire = !dansLeBanc && elapsedMs >= finDuDernierAppelMs;
   const stingerOpen =
     !lastCallOpen &&
@@ -424,7 +434,7 @@ export function DuelReveal({
     (dansLeBanc
       ? stickerFige || (elapsedMs >= debutDuSticker && elapsedMs < debutDuSticker + fenetreEffectiveMs)
       : elapsedMs >= debutDuSticker) &&
-    tornCard !== cleDe(headlineCard.title);
+    !estDecollee(headlineCard.title);
   const stickerExpire = !dansLeBanc && elapsedMs >= debutDuSticker + fenetreEffectiveMs;
   /** L'image à laquelle figer la carte : au milieu de son palier, là où elle est entière. */
   const imageFigee = dureeAnimStinger * 0.4;
@@ -602,7 +612,7 @@ export function DuelReveal({
           // Sa fenêtre s'ouvre en tête de scénario : le temps écoulé EST son âge.
           depuisMs={stickerFige ? imageFigee : dansLeBanc ? elapsedMs : undefined}
           expire={lastCallExpire}
-          onTear={() => setTornCard(cleDe(DERNIERE_QUESTION))}
+          onTear={() => decoller(DERNIERE_QUESTION)}
         />
       )}
 
@@ -645,7 +655,7 @@ export function DuelReveal({
               decollable={decollable}
               depuisMs={stickerFige ? imageFigee : dansLeBanc ? elapsedMs - debutDuSticker : undefined}
               expire={stickerExpire}
-              onTear={() => setTornCard(cleDe(headlineCard.title))}
+              onTear={() => decoller(headlineCard.title)}
             />
           )}
 
@@ -788,15 +798,20 @@ export function DuelReveal({
           )}
           {/* L'échelle de l'énoncé se pose sur l'enveloppe : la machine à
               écrire ne prend qu'une classe, et lui ajouter un style pour ce
-              seul usage aurait élargi son contrat sans raison. */}
-          <div style={{ fontSize: `${1.5 * apparence.enonceTexte}rem` }}>
+              seul usage aurait élargi son contrat sans raison.
+
+              Elle DÉCROÎT avec la longueur (remDEnonce). Un `line-clamp-3`
+              coupait les questions fleuves au bout de trois lignes, points de
+              suspension compris : on rejouait une question dont on ne pouvait
+              pas lire la fin. Rapetisser vaut mieux que tronquer. */}
+          <div style={{ fontSize: `${remDEnonce(text) * apparence.enonceTexte}rem` }}>
           <MachineAEcrire
             texte={text}
             depuisMs={elapsedMs}
             fenetreMs={TYPING_WINDOW_MS}
             debutMs={TYPING_START_MS}
             imposee={dansLeBanc}
-            className="line-clamp-3 text-center font-extrabold leading-snug"
+            className="text-center font-extrabold leading-snug break-words"
           />
           </div>
         </div>

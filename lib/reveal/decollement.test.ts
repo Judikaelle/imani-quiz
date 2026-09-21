@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { titleFor } from "@/components/quiz/reveal/headline";
-import { cleDeDecollement } from "./decollement";
+import { apresDecollement, cleDeDecollement } from "./decollement";
 
 describe("ce qui identifie un sticker décollé", () => {
   it("sépare deux questions dont le sticker porte le même titre", () => {
@@ -20,5 +20,36 @@ describe("ce qui identifie un sticker décollé", () => {
 
   it("reconnaît la même carte de la même question", () => {
     assert.equal(cleDeDecollement("q2", "Personne"), cleDeDecollement("q2", "Personne"));
+  });
+});
+
+describe("apresDecollement — deux stickers, deux mémoires", () => {
+  it("garde la carte déjà décollée quand on en décolle une autre", () => {
+    // LE DÉFAUT. Sur la dernière question, l'annonce et le verdict coexistent.
+    // Avec une seule case mémoire, décoller le verdict rendait son écran à
+    // l'annonce, qui se redéchirait, qui rendait l'écran au verdict… sans fin.
+    const annonce = cleDeDecollement("q10", "Dernière question !");
+    const verdict = cleDeDecollement("q10", "Pierre l'emporte");
+
+    const apresLaPremiere = apresDecollement(new Set(), annonce);
+    const apresLesDeux = apresDecollement(apresLaPremiere, verdict);
+
+    assert.ok(apresLesDeux.has(annonce), "la première est revenue : c'est la boucle");
+    assert.ok(apresLesDeux.has(verdict));
+    assert.equal(apresLesDeux.size, 2);
+  });
+
+  it("ne touche pas à l'ensemble qu'on lui donne", () => {
+    // Le projecteur le tient en état React : le modifier sur place ne
+    // redessinerait rien.
+    const avant = new Set([cleDeDecollement("q1", "Personne")]);
+    const apres = apresDecollement(avant, cleDeDecollement("q2", "Personne"));
+    assert.equal(avant.size, 1);
+    assert.equal(apres.size, 2);
+  });
+
+  it("décoller deux fois la même carte ne l'ajoute qu'une fois", () => {
+    const cle = cleDeDecollement("q3", "La chatte");
+    assert.equal(apresDecollement(apresDecollement(new Set(), cle), cle).size, 1);
   });
 });

@@ -102,16 +102,24 @@ export function MachineAEcrire({
           {texte[ecrits]}
         </span>
       )}
+      {/* La tête de lecture, POSÉE CONTRE LA DERNIÈRE LETTRE ÉCRITE.
+
+          Elle était rendue après la queue invisible ci-dessous. Or cette queue
+          garde sa boîte — c'est tout son objet — donc elle occupe la place de
+          tout le reste de l'énoncé, souvent deux ou trois lignes : la tête se
+          retrouvait collée à la fin de la dernière ligne, très loin devant ce
+          qui s'écrivait. Elle passe donc avant. */}
+      <span aria-hidden="true" className={`duel-tete${fini ? " duel-tete--posee" : ""}`} />
       {!fini && (
         /*
          * La fin de l'énoncé, invisible mais présente : elle tient la boîte.
          *
          * Sans elle, le paragraphe grandit à chaque lettre — d'une ligne à
          * trois — et tout ce qui l'entoure se remet en page soixante fois par
-         * seconde. Tant que l'écran était collé en haut, ça ne coûtait qu'un
-         * peu de travail ; centré, chaque lettre déplace aussi tout le bloc,
-         * et Firefox a fini par tuer le script en pleine hydratation — cinq
-         * minutes d'attente là où il en fallait quarante secondes.
+         * seconde — ce que Firefox a fini par payer en tuant le script en
+         * pleine hydratation, cinq minutes d'attente là où il en fallait
+         * quarante secondes. Elle tient aussi la tête de lecture en place :
+         * sans boîte réservée, la ligne se réajuste sous elle.
          *
          * `visibility` et non `opacity` : elle seule retire le texte de la
          * lecture tout en lui gardant sa place.
@@ -120,7 +128,6 @@ export function MachineAEcrire({
           {texte.slice(ecrits + 1)}
         </span>
       )}
-      <span aria-hidden="true" className={`duel-tete${fini ? " duel-tete--posee" : ""}`} />
       {/* L'énoncé entier, hors écran, pour qui l'écoute : la frappe est un
           effet, elle ne doit pas décider de ce qui est lisible. */}
       <span className="sr-only">{texte}</span>

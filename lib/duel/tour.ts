@@ -56,6 +56,10 @@ export function etatDuTour({
     reste: Math.min(1, Math.max(0, 1 - elapsedMs / limitMs)),
     secondesRestantes: Math.max(0, Math.ceil((limitMs - Math.max(0, elapsedMs)) / 1000)),
     saignee: engage ? 0 : saigneePour(Math.max(0, elapsedMs - limitMs)),
-    verrouille: engage || timeUp || phase !== "reponse",
+    // `timeUp` ne verrouille pas : la saignée n'a de sens que si l'on peut
+    // encore répondre pendant qu'elle court. C'est la règle annoncée — « la
+    // question reste jouable, mais chaque hésitation coûte plus cher que la
+    // précédente » — et elle était contredite ici.
+    verrouille: engage || phase !== "reponse",
   };
 }

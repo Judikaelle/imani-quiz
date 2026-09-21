@@ -136,6 +136,22 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.42.0",
+    date: "2026-09-21",
+    heure: "21:17",
+    pousseur: "Pierre",
+    title: "Le chrono cesse de fermer les questions",
+    entries: [
+      { kind: "correctif", text: "**Passé le temps imparti, la question reste jouable — comme promis.** C'est la règle annoncée depuis la 0.25.0 et répétée par le tuto&nbsp;: le chrono ne ferme pas la question, il commence à manger le score. L'arbitre, lui, refermait le tour d'un joueur resté muet dès la fin du chrono&nbsp;: on passait à la question suivante à la seconde exacte où la saignée aurait dû commencer à courir. Elle court maintenant, et on peut encore répondre pendant qu'elle court." },
+      { kind: "correctif", text: "**La saignée se voit enfin quand on n'a pas répondu.** La phrase qui la chiffre vivait dans le panneau de certitude, qui n'existe pas tant qu'on n'a rien choisi&nbsp;: on lisait « Temps écoulé », on croyait la question finie, et on perdait des points sans rien en savoir." },
+      { kind: "correctif", text: "**Les stickers ne se déchirent plus en boucle à la fin du projecteur.** Sur la dernière question, deux cartes coexistent — l'annonce et le verdict — et elles se partageaient une seule case mémoire&nbsp;: décoller la seconde rendait l'écran à la première, qui se redéchirait, sans fin. Chaque carte a désormais la sienne." },
+      { kind: "changement", text: "**L'écran de jeu revient en haut.** Le centrage vertical essayé vendredi est retiré&nbsp;: l'œil part chercher la question là où elle était à la manche précédente, et elle avait bougé — la hauteur du bloc change avec la longueur de l'énoncé." },
+      { kind: "correctif", text: "**La tête de lecture suit la dernière lettre écrite.** Elle était posée après la place réservée au reste de l'énoncé, donc deux ou trois lignes plus loin que ce qui s'écrivait." },
+      { kind: "correctif", text: "**Les questions fleuves s'affichent en entier au projecteur.** Elles étaient coupées au bout de trois lignes, points de suspension compris&nbsp;: on rejouait une question dont on ne pouvait pas lire la fin. Le texte rapetisse maintenant avec la longueur plutôt que d'être tronqué." },
+      { kind: "changement", text: "**Le cahier prend toute sa marge.** Il était plafonné à 232 pixels quelle que soit la largeur de l'écran&nbsp;: un écran large lui offrait le double sans qu'il en profite. Chaque feuille remplit sa bande, et son texte comme ses gommettes suivent." },
+    ],
+  },
+  {
     version: "0.41.0",
     date: "2026-09-21",
     heure: "19:11",
@@ -145,6 +161,8 @@ export const CHANGELOG: Release[] = [
       { kind: "ajout", text: "**Chaque sticker du projecteur a désormais une rareté, comme une carte à collectionner.** La plupart sortent communs ; de temps en temps un foil, au reflet bleu acier, ou un holographique, rayé de rouge et de bleu ; et de loin en loin — trois fois sur cent — un légendaire doré, avec son halo, ses étoiles et un tintement en plus. Le reflet se balance tout seul, puisque personne ne tient la souris au projecteur. Les deux joueurs voient la même rareté : elle se tire de la question et du titre, pas au hasard de chaque écran." },
       { kind: "changement", text: "**Les stickers passent en vinyle blanc, à contour blanc découpé**, comme de vrais autocollants — c'est sur ce blanc que les reflets se lisent." },
       { kind: "ajout", text: "**Au Banc, la rareté d'un sticker se force** pour la régler, et le panneau affiche les chances de chacune." },
+    ],
+  },
     ],
   },
   {

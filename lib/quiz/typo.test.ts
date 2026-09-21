@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import {
+  remDEnonce,
   styleDeBonneReponse,
   tailleDeCapsule,
   tailleDeProposition,
@@ -53,5 +54,28 @@ describe("les échelles du jeu", () => {
     for (const echelle of [tailleDeCapsule, tailleDEnonce, tailleDeProposition, styleDeBonneReponse]) {
       assert.match(echelle(""), /text-/, echelle.name);
     }
+  });
+});
+
+describe("l'énoncé au projecteur", () => {
+  it("rapetisse quand la question s'allonge, au lieu d'être coupée", () => {
+    // Le projecteur portait un `line-clamp-3` : au-delà de trois lignes, la
+    // question était tronquée avec des points de suspension. On rejouait donc
+    // une question dont on ne pouvait pas lire la fin.
+    const courte = remDEnonce("Capitale de l'Australie ?");
+    const moyenne = remDEnonce("x".repeat(120));
+    const longue = remDEnonce("x".repeat(200));
+    const fleuve = remDEnonce("x".repeat(400));
+    assert.ok(courte > moyenne && moyenne > longue && longue > fleuve, "la taille doit décroître");
+    assert.ok(fleuve >= 1, "mais rester lisible");
+  });
+
+  it("ne change rien aux énoncés moyens", () => {
+    // 1,5 rem est la valeur qu'ils avaient : le rendu courant ne bouge pas.
+    assert.equal(remDEnonce("x".repeat(100)), 1.5);
+  });
+
+  it("compte les caractères utiles, pas les espaces autour", () => {
+    assert.equal(remDEnonce(`   ${"x".repeat(60)}   `), remDEnonce("x".repeat(60)));
   });
 });

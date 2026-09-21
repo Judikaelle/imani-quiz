@@ -128,10 +128,8 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
   if (etat.finie) return null;
 
   return (
-    /* Centré comme la salle de duel — voir le commentaire là-bas pour le
-       choix de `my-auto` plutôt que `justify-center`. */
-    <div className="mx-auto flex min-h-dvh w-full max-w-4xl flex-col px-10 pb-12 pt-[max(5vh,4.5rem)]">
-      <div className="my-auto w-full">
+    /* En haut, comme la salle de duel — voir le commentaire là-bas. */
+    <div className="mx-auto w-full max-w-4xl px-10 pb-12 pt-[max(5vh,4.5rem)]">
       {decompte > 0 && (
         <div className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center">
           <span
@@ -302,7 +300,6 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
           {corrige && <Corrige corrige={corrige} etat={etat} agir={agir} />}
         </div>
       )}
-      </div>
     </div>
   );
 }
