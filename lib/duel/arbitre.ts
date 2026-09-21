@@ -28,12 +28,16 @@ import type { SessionQuestion } from "@/lib/quiz/queries";
 function turnDone(
   username: string | null,
   answers: { username: string; confidence: string | null }[],
-  timeUp: boolean,
 ): boolean {
   if (!username) return true;
   const answer = answers.find((a) => a.username === username);
-  // Never answered: only the clock can close their turn.
-  if (!answer) return timeUp;
+  // Never answered: the turn stays open through the grace, and questionComplete
+  // closes it. LE CHRONO NE FERME PAS LA QUESTION — c'est ce que le journal de
+  // la 0.25.0 a annoncé aux joueurs et ce que la page « Le temps » du tuto leur
+  // répète : passé le temps imparti, la question reste jouable et chaque
+  // seconde coûte. Fermer ici au chrono sautait la saignée entière : on passait
+  // à la question suivante à l'instant où elle aurait dû commencer à courir.
+  if (!answer) return false;
   // Answered: the turn isn't over until they've said how sure they were.
   return answer.confidence !== null;
 }
@@ -41,21 +45,28 @@ function turnDone(
 /**
  * Is the current question over for both players?
  *
+ * Exportée pour être testée : c'est LA règle qui décide qu'on passe à la
+ * question suivante, et elle s'est trompée pendant une semaine sans que rien
+ * ne le dise — un joueur resté muet voyait la question tourner au chrono,
+ * c'est-à-dire à l'instant précis où la saignée aurait dû commencer.
+ *
  * Rating one's own certainty happens after the answer and off the clock — the
  * point of the rating is to commit to a claim before knowing the outcome, and
  * making it race the timer turns it into whatever can be clicked fastest. A
  * player who answered on the buzzer therefore still owes a rating, and the
  * question waits for it.
  */
-function questionComplete(
+export function questionComplete(
   session: { hostUsername: string; guestUsername: string | null },
   answers: { username: string; confidence: string | null }[],
   elapsedMs: number,
   limitMs: number,
 ): boolean {
   if (elapsedMs >= limitMs + DUEL_STAKE_GRACE_SECONDS * 1000) return true;
-  const timeUp = elapsedMs >= limitMs;
-  return turnDone(session.hostUsername, answers, timeUp) && turnDone(session.guestUsername, answers, timeUp);
+  // Plus de `timeUp` ici : le chrono ne ferme plus rien, seule la grâce
+  // ci-dessus le fait. C'est la ligne au-dessus qui est désormais la seule
+  // porte temporelle.
+  return turnDone(session.hostUsername, answers) && turnDone(session.guestUsername, answers);
 }
 
 /**
