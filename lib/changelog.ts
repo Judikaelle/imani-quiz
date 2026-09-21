@@ -136,6 +136,16 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.39.3",
+    date: "2026-09-21",
+    heure: "20:19",
+    pousseur: "Pierre",
+    title: "Le tableau dit enfin combien de réponses on a trouvées",
+    entries: [
+      { kind: "ajout", text: "**Sous chaque score, le nombre de bonnes réponses.** Le total est pondéré par la mise&nbsp;: 23 contre 21 ne dit pas qui a trouvé le plus de réponses, et c'est pourtant la première chose qu'on se demande devant le projecteur. Le chiffre n'existait qu'au récapitulatif, l'écran d'après. Il ne compte que les questions déjà révélées — ailleurs il dirait le résultat d'une question que le projecteur fait encore attendre." },
+    ],
+  },
+  {
     version: "0.39.2",
     date: "2026-09-20",
     heure: "12:31",

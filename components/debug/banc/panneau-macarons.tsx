@@ -13,7 +13,7 @@ import type {
   ReglageReveal,
   VariableMacaron,
 } from "@/lib/reveal/reglage";
-import { apresAvoirQuitte, type DesignateurDeVise, type Vise } from "@/lib/reveal/vise";
+import { apresAvoirQuitte, type DesignateurDeVise } from "@/lib/reveal/vise";
 
 /** Les tons de la palette qu'un macaron peut porter, et leur nom en clair. */
 const TONS: [string, string][] = [
