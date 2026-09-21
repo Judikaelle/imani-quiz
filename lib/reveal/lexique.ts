@@ -59,6 +59,7 @@ export const MOT_DU_RYTHME: Record<keyof ReglageRythmes, Mot> = {
   decomptePasMs: { nom: "le pas de l'addition", quoi: "D'un terme au suivant. Court, ça claque ; long, ça se lit." },
   courseMs: { nom: "la durée de la course", quoi: "Du départ à l'arrivée du plus lent des deux coureurs." },
   courseMinMs: { nom: "le plancher de la course", quoi: "En dessous, on ne voit plus courir : on voit arriver." },
+  cahierEcritureMs: { nom: "avant que le cahier écrive", quoi: "Le temps qu'il laisse au décompte avant de poser sa ligne. Il écrit après, jamais pendant." },
 };
 
 export const BORNES_DU_RYTHME: Record<keyof ReglageRythmes, Bornes> = {
@@ -66,6 +67,7 @@ export const BORNES_DU_RYTHME: Record<keyof ReglageRythmes, Bornes> = {
   decomptePasMs: { min: 0, max: 1000, pas: 10, unite: "ms" },
   courseMs: { min: 500, max: 12_000, pas: 100, unite: "ms" },
   courseMinMs: { min: 0, max: 5000, pas: 50, unite: "ms" },
+  cahierEcritureMs: { min: 0, max: 3000, pas: 20, unite: "ms" },
 };
 
 /** Les tailles et les teintes, avec ce qu'elles touchent. */
@@ -76,6 +78,10 @@ export const MOT_DE_LAPPARENCE: Record<keyof ReglageApparence, Mot> = {
   colonnesTexte: { nom: "texte des colonnes", quoi: "Les noms, les annonces et les réponses, des deux côtés." },
   scoreTexte: { nom: "texte des scores", quoi: "Les deux nombres en tête de scène." },
   blocRayon: { nom: "arrondi des cartes", quoi: "Toutes les cartes du projecteur. 1.35 rem est l'origine." },
+  cahierLargeurPx: { nom: "largeur d'une feuille", quoi: "Son plafond : une marge plus étroite la rétrécit d'elle-même." },
+  cahierLignePx: { nom: "hauteur d'une ligne", quoi: "Une ligne du cahier, donc une question. Elle décide de la hauteur de la feuille." },
+  cahierGommettePx: { nom: "taille d'une gommette", quoi: "Le macaron réduit qui s'empile en bout de ligne." },
+  cahierTexte: { nom: "texte du cahier", quoi: "Les numéros, les mises et les verdicts, autour de leur taille d'origine." },
   couleurMien: { nom: "ta couleur", quoi: "Ta colonne, ton nom, ton score." },
   couleurSien: { nom: "celle de l'adversaire", quoi: "La colonne d'en face." },
   couleurJuste: { nom: "une bonne réponse", quoi: "La capsule quand c'est juste." },
@@ -116,6 +122,10 @@ export const BORNES_DE_LAPPARENCE: Record<CleDeTaille, Bornes> = {
   colonnesTexte: { min: 0.7, max: 1.8, pas: 0.05, unite: "×" },
   scoreTexte: { min: 0.7, max: 2, pas: 0.05, unite: "×" },
   blocRayon: { min: 0, max: 3, pas: 0.05, unite: "rem" },
+  cahierLargeurPx: { min: 160, max: 360, pas: 4, unite: "px" },
+  cahierLignePx: { min: 20, max: 40, pas: 1, unite: "px" },
+  cahierGommettePx: { min: 14, max: 40, pas: 1, unite: "px" },
+  cahierTexte: { min: 0.6, max: 2, pas: 0.05, unite: "×" },
 };
 
 /**

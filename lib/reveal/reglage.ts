@@ -87,6 +87,14 @@ export interface ReglageApparence {
   scoreTexte: number;
   /** L'arrondi des blocs, en rem — l'allure générale tient beaucoup à lui. */
   blocRayon: number;
+  /** La largeur d'une feuille du cahier, en pixels — son plafond : la marge peut être plus étroite. */
+  cahierLargeurPx: number;
+  /** La hauteur d'une ligne du cahier, en pixels. */
+  cahierLignePx: number;
+  /** Le diamètre d'une gommette, en pixels. */
+  cahierGommettePx: number;
+  /** L'échelle du texte du cahier, autour de sa valeur d'origine. */
+  cahierTexte: number;
   /**
    * Les teintes des deux joueurs et des deux verdicts.
    *
@@ -148,7 +156,7 @@ export interface PlacementBloc {
 }
 
 /** Les blocs qui se placent — les mêmes que ceux que la scène sait désigner. */
-export type BlocReglable = "stickers" | "macarons" | "enonce" | "reponse" | "colonnes" | "capsule" | "tableau" | "decompte" | "frise" | "courbe";
+export type BlocReglable = "stickers" | "macarons" | "enonce" | "reponse" | "colonnes" | "capsule" | "tableau" | "decompte" | "frise" | "courbe" | "cahier";
 
 export type ReglagePlacements = Record<BlocReglable, PlacementBloc>;
 
@@ -206,6 +214,7 @@ export const BLOCS_REGLABLES: readonly BlocReglable[] = [
   "decompte",
   "frise",
   "courbe",
+  "cahier",
 ];
 
 // ---------------------------------------------------------------------------
@@ -304,6 +313,8 @@ export interface ReglageRythmes {
   courseMs: number;
   /** Son plancher : en dessous, la course ne se voit plus courir. */
   courseMinMs: number;
+  /** Le temps que le cahier laisse au décompte avant d'écrire sa ligne. */
+  cahierEcritureMs: number;
 }
 
 export interface ReglageReveal {
@@ -355,7 +366,7 @@ export const REGLAGE_DEFAUT: ReglageReveal = {
     dernierAppel: 2400,
   },
   stickers: { fenetreMs: 5000, frappeDebutMs: 600, frappeFenetreMs: 6000, dureeIllimitee: false, empileALaQuestion: false },
-  rythmes: { decompteDecalageMs: 900, decomptePasMs: 220, courseMs: 4200, courseMinMs: 1100 },
+  rythmes: { decompteDecalageMs: 900, decomptePasMs: 220, courseMs: 4200, courseMinMs: 1100, cahierEcritureMs: 260 },
   // Les valeurs d'aujourd'hui : 96 px, c'est `size-24`, et les échelles à 1
   // laissent chaque texte à la taille qu'il avait.
   apparence: {
@@ -365,6 +376,10 @@ export const REGLAGE_DEFAUT: ReglageReveal = {
     colonnesTexte: 1,
     scoreTexte: 1,
     blocRayon: 1.35,
+    cahierLargeurPx: 232,
+    cahierLignePx: 28,
+    cahierGommettePx: 24,
+    cahierTexte: 1,
     // Les teintes que le projecteur écrivait en dur : les sortir ici ne
     // change rien à l'écran tant qu'on n'y touche pas.
     couleurMien: "var(--candy-p1)",
@@ -387,6 +402,7 @@ export const REGLAGE_DEFAUT: ReglageReveal = {
     decompte: { dx: 0, dy: 0, echelle: 1, rotation: 0 },
     frise: { dx: 0, dy: 0, echelle: 1, rotation: 0 },
     courbe: { dx: 0, dy: 0, echelle: 1, rotation: 0 },
+    cahier: { dx: 0, dy: 0, echelle: 1, rotation: 0 },
   },
   // Les durées et les courbes que `app/globals.css` écrivait en dur, reprises
   // telles quelles — un test les compare à la feuille de style.
@@ -437,6 +453,20 @@ function ms(valeur: unknown, defaut: number): number {
 function echelle(valeur: unknown, defaut: number): number {
   return typeof valeur === "number" && Number.isFinite(valeur) && valeur >= 0.5 && valeur <= 2.5
     ? Math.round(valeur * 100) / 100
+    : defaut;
+}
+
+/**
+ * Une taille en pixels, avec SES bornes.
+ *
+ * Elles n'étaient nulle part : `macaronPx` portait sa condition écrite en
+ * ligne, bornée à [32, 200]. La recopier pour une largeur de feuille aurait
+ * rejeté 232 en silence — le profil serait retombé sur son défaut sans rien
+ * dire, et on aurait cherché la panne dans le rendu.
+ */
+function pixels(valeur: unknown, defaut: number, min: number, max: number): number {
+  return typeof valeur === "number" && Number.isFinite(valeur) && valeur >= min && valeur <= max
+    ? Math.round(valeur)
     : defaut;
 }
 
@@ -638,17 +668,19 @@ export function fusionner(brut: unknown): ReglageReveal {
       decomptePasMs: ms(ry.decomptePasMs, d.rythmes.decomptePasMs),
       courseMs: ms(ry.courseMs, d.rythmes.courseMs),
       courseMinMs: ms(ry.courseMinMs, d.rythmes.courseMinMs),
+      cahierEcritureMs: ms(ry.cahierEcritureMs, d.rythmes.cahierEcritureMs),
     },
     apparence: {
-      macaronPx:
-        typeof a.macaronPx === "number" && Number.isFinite(a.macaronPx) && a.macaronPx >= 32 && a.macaronPx <= 200
-          ? Math.round(a.macaronPx)
-          : d.apparence.macaronPx,
+      macaronPx: pixels(a.macaronPx, d.apparence.macaronPx, 32, 200),
       macaronTexte: echelle(a.macaronTexte, d.apparence.macaronTexte),
       enonceTexte: echelle(a.enonceTexte, d.apparence.enonceTexte),
       colonnesTexte: echelle(a.colonnesTexte, d.apparence.colonnesTexte),
       scoreTexte: echelle(a.scoreTexte, d.apparence.scoreTexte),
       blocRayon: rayon(a.blocRayon, d.apparence.blocRayon),
+      cahierLargeurPx: pixels(a.cahierLargeurPx, d.apparence.cahierLargeurPx, 160, 360),
+      cahierLignePx: pixels(a.cahierLignePx, d.apparence.cahierLignePx, 20, 40),
+      cahierGommettePx: pixels(a.cahierGommettePx, d.apparence.cahierGommettePx, 14, 40),
+      cahierTexte: echelle(a.cahierTexte, d.apparence.cahierTexte),
       couleurMien: couleur(a.couleurMien, d.apparence.couleurMien),
       couleurSien: couleur(a.couleurSien, d.apparence.couleurSien),
       couleurJuste: couleur(a.couleurJuste, d.apparence.couleurJuste),
