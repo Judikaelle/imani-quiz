@@ -172,6 +172,19 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     // projecteur qui lui pose sa classe d'entrée.
     sources: ["components/quiz/duel-chart.tsx", "components/quiz/duel-reveal.tsx"],
   },
+  cahier: {
+    nom: "le cahier",
+    quoi: "La feuille de chaque joueur, dans la marge : une ligne par question, sa mise, son verdict, et les gommettes qui s'y empilent.",
+    tailles: ["cahierLargeurPx", "cahierLignePx", "cahierGommettePx", "cahierTexte"],
+    couleurs: ["couleurMien", "couleurSien", "couleurJuste", "couleurRate"],
+    stickers: [],
+    rythmes: ["cahierEcritureMs"],
+    // Aucune classe `duel-*` : la feuille ne s'anime pas. Elle écrit après la
+    // question, et son lavis passe par une transition, pas une animation —
+    // annoncer une animation ici ferait échouer le test qui relit la source.
+    animations: [],
+    sources: ["components/quiz/reveal/cahier.tsx"],
+  },
 };
 
 /**

@@ -28,7 +28,7 @@ export type Vise =
 export type DesignateurDeVise = (v: Vise | ((actuel: Vise) => Vise)) => void;
 
 /** Les blocs de la scène qu'un réglage peut désigner. */
-export type BlocDeScene = "stickers" | "macarons" | "enonce" | "reponse" | "colonnes" | "capsule" | "tableau" | "decompte" | "frise" | "courbe";
+export type BlocDeScene = "stickers" | "macarons" | "enonce" | "reponse" | "colonnes" | "capsule" | "tableau" | "decompte" | "frise" | "courbe" | "cahier";
 
 /**
  * Le bloc de la scène qu'un réglage touche, s'il en touche un.

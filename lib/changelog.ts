@@ -136,6 +136,20 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.40.0",
+    date: "2026-09-21",
+    heure: "20:32",
+    pousseur: "Pierre",
+    title: "Chaque joueur tient son cahier, dans la marge",
+    entries: [
+      { kind: "ajout", text: "**Les deux bandes vides de chaque côté du projecteur deviennent une feuille par joueur.** Une ligne par question, tracée d'avance&nbsp;: dès la première image, les dix numéros et leurs cases vides sont là — on lit un exercice à faire, plus un cadre resté vide. La feuille se remplit et ne se vide jamais." },
+      { kind: "ajout", text: "**Ce qu'elle apporte, c'est la colonne des mises.** Le récapitulatif d'après-partie liste déjà chaque question avec sa justesse et ses points&nbsp;; la certitude annoncée, elle, n'était nulle part. Dix emojis alignés disent un tempérament d'un coup d'œil — et les macarons cessent de flotter dans le vide&nbsp;: ils s'ancrent sur la ligne qui les a mérités." },
+      { kind: "changement", text: "**La feuille écrit APRÈS la question, jamais pendant.** Le regard doit rester au milieu&nbsp;: tant que la question n'est pas réglée, la ligne en cours ne porte que son numéro. Une fois le décompte passé, elle prend sa mise, sa coche ou sa croix, et un lavis vert ou rouge sur toute sa largeur." },
+      { kind: "changement", text: "**Le macaron s'adapte désormais à la largeur de la feuille** au lieu de lui passer en travers. Et le cahier ne paraît qu'au-delà de 1440 pixels&nbsp;: en dessous, la marge n'existe plus, et c'est le compte des bonnes réponses au tableau des scores qui porte seul ce qu'un petit écran doit garder." },
+      { kind: "ajout", text: "**Le Banc le règle comme les autres blocs** — largeur, hauteur de ligne, taille des gommettes, texte, et le temps qu'il laisse au décompte avant d'écrire." },
+    ],
+  },
+  {
     version: "0.39.3",
     date: "2026-09-21",
     heure: "20:19",
