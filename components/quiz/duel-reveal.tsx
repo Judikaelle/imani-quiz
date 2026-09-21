@@ -28,6 +28,7 @@ import { justesRevelees } from "@/lib/reveal/comptes";
 import { contextesDuProjecteur } from "@/lib/reveal/contexte";
 import { cleDeDecollement } from "@/lib/reveal/decollement";
 import { classeDEntree } from "@/lib/reveal/entrees";
+import { rareteDuSticker } from "@/lib/reveal/rarete";
 import { macaronsRendus } from "@/lib/reveal/macarons";
 import { CONFIDENCE_RANK } from "@/lib/quiz/confidence";
 
@@ -590,6 +591,7 @@ export function DuelReveal({
         <Stinger
               entree={reglage.entrees.stickers}
           key={DERNIERE_QUESTION}
+          rarete={rareteDuSticker(reglage.stickers.rarete, cleDe(DERNIERE_QUESTION))}
           title={DERNIERE_QUESTION}
           subtitle="Tout se joue ici."
           tone="var(--candy-gold)"
@@ -612,6 +614,7 @@ export function DuelReveal({
             <Stinger
               entree={reglage.entrees.stickers}
               key={carte.id}
+              rarete={rareteDuSticker(reglage.stickers.rarete, carte.id)}
               title={carte.title}
               subtitle={carte.subtitle}
               tone={carte.tone}
@@ -629,6 +632,9 @@ export function DuelReveal({
             <Stinger
               entree={reglage.entrees.stickers}
               key={headlineCard.title}
+              // La graine est celle du décollement : la question et le titre,
+              // que les deux écrans partagent — ils tirent donc la même rareté.
+              rarete={rareteDuSticker(reglage.stickers.rarete, cleDe(headlineCard.title))}
               title={headlineCard.title}
               subtitle={headlineCard.subtitle}
               tone={headlineCard.tone}

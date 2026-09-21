@@ -19,6 +19,7 @@
 import type { RevealGroup } from "@/lib/duel/reveal-script";
 import profilActif from "@/profils-reveal/actif.json";
 import { type ChoixDEntree, estUneEntree } from "@/lib/reveal/entrees";
+import { type ChoixDeRarete, estUnChoixDeRarete } from "@/lib/reveal/rarete";
 
 // ---------------------------------------------------------------------------
 // Les temps
@@ -127,6 +128,12 @@ export interface ReglageStickers {
    * s'auto-vide au fil du temps n'accumulerait jamais rien.
    */
   empileALaQuestion: boolean;
+  /**
+   * La rareté des stickers : tirée au hasard en partie, comme une carte à
+   * collectionner — voir lib/reveal/rarete.ts. Le Banc en force une pour la
+   * régler.
+   */
+  rarete: ChoixDeRarete;
 }
 
 /**
@@ -374,7 +381,7 @@ export const REGLAGE_DEFAUT: ReglageReveal = {
     courbeDepassement: 3200,
     dernierAppel: 2400,
   },
-  stickers: { fenetreMs: 5000, frappeDebutMs: 600, frappeFenetreMs: 6000, dureeIllimitee: false, empileALaQuestion: false },
+  stickers: { fenetreMs: 5000, frappeDebutMs: 600, frappeFenetreMs: 6000, dureeIllimitee: false, empileALaQuestion: false, rarete: "aleatoire" },
   rythmes: { decompteDecalageMs: 900, decomptePasMs: 220, courseMs: 4200, courseMinMs: 1100, cahierEcritureMs: 260 },
   // Les valeurs d'aujourd'hui : 96 px, c'est `size-24`, et les échelles à 1
   // laissent chaque texte à la taille qu'il avait.
@@ -686,6 +693,7 @@ export function fusionner(brut: unknown): ReglageReveal {
       frappeFenetreMs: ms(c.frappeFenetreMs, d.stickers.frappeFenetreMs),
       dureeIllimitee: booleen(c.dureeIllimitee, d.stickers.dureeIllimitee),
       empileALaQuestion: booleen(c.empileALaQuestion, d.stickers.empileALaQuestion),
+      rarete: estUnChoixDeRarete(c.rarete) ? c.rarete : d.stickers.rarete,
     },
     rythmes: {
       decompteDecalageMs: ms(ry.decompteDecalageMs, d.rythmes.decompteDecalageMs),

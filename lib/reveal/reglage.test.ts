@@ -135,6 +135,7 @@ describe("fusionner — les macarons", () => {
       frappeFenetreMs: 7000,
       dureeIllimitee: false,
       empileALaQuestion: false,
+      rarete: "aleatoire",
     });
     assert.deepEqual(r.placements.stickers, { dx: 12, dy: -8, echelle: 1.25, rotation: -4 });
   });

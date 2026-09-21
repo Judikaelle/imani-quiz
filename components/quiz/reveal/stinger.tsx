@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
 import { type PlacementBloc, stylePlacement } from "@/lib/reveal/reglage";
 import { type ChoixDEntree, classeDEntree } from "@/lib/reveal/entrees";
+import { type Rarete, definitionDe } from "@/lib/reveal/rarete";
 
 /**
  * The title card: rays turning slowly behind, a word extruded by a stack of
@@ -24,6 +25,7 @@ export function Stinger({
   expire,
   cote,
   entree,
+  rarete = "commune",
 }: {
   title: string;
   subtitle: string;
@@ -77,6 +79,12 @@ export function Stinger({
   cote?: "mien" | "sien";
   /** L'entrée choisie au Banc, portée par la carte : l'arrivée d'origine continue sur le bouton. */
   entree?: ChoixDEntree;
+  /**
+   * Sa rareté, tirée par le projecteur — voir lib/reveal/rarete.ts. Commune,
+   * elle reste mate ; les autres portent un reflet qui se balance, et la
+   * légendaire sa dorure, son halo et ses étoiles.
+   */
+  rarete?: Rarete;
 }) {
   const [torn, setTorn] = useState(false);
 
@@ -84,7 +92,10 @@ export function Stinger({
   // mounting is the cue, and it can't fire twice for the same card.
   useEffect(() => {
     playFx("stinger");
-  }, [playFx]);
+    // Une légendaire se fait entendre en plus : le tintement d'une série
+    // qui continue, le son le plus gratifiant que le jeu ait déjà.
+    if (rarete === "legendaire") playFx("sparkle");
+  }, [playFx, rarete]);
 
   // La mécanique commune au clic et à l'expiration naturelle : marquer la
   // carte déchirée, jouer le son aussitôt, et n'appeler `onTear` — le vrai
@@ -140,14 +151,28 @@ export function Stinger({
 
   const card = (
     <div
-      className={`candy-stinger candy-sticker-peau ${classeDEntree(entree)} relative grid place-items-center rounded-[2rem] border-4 border-foreground/15 px-10 py-8 shadow-[0_10px_0_var(--candy-shadow)]`}
+      className={`candy-stinger candy-sticker-peau sticker--${rarete} ${classeDEntree(entree)} relative grid place-items-center rounded-[2rem] border-4 border-foreground/15 px-10 py-8 shadow-[0_10px_0_var(--candy-shadow)]`}
       style={{
         ["--candy-tone" as string]: tone,
-        background: `color-mix(in srgb, ${tone} 14%, var(--card))`,
+        // Du vinyle blanc, comme un autocollant : c'est sur lui que les
+        // reflets des raretés se lisent.
+        background: "#ffffff",
         ...(placement ? stylePlacement(placement) : {}),
       }}
     >
       <div className="candy-rays" />
+      {rarete !== "commune" && (
+        <div className="sticker-reflet" aria-hidden="true">
+          <div className="sticker-reflet__fx" />
+          {rarete === "legendaire" && <Etoiles />}
+          <div className="sticker-reflet__lueur" />
+        </div>
+      )}
+      {rarete !== "commune" && (
+        <span className="sticker-marque">
+          {definitionDe(rarete).marque} {definitionDe(rarete).nom}
+        </span>
+      )}
       <p className="candy-word text-center text-5xl sm:text-7xl">{title}</p>
       <p className="candy-ribbon mt-4 px-4 py-1.5 text-center text-base font-bold">{subtitle}</p>
       {joker && (
@@ -191,6 +216,37 @@ export function Stinger({
         </span>
       </button>
       </div>
+    </div>
+  );
+}
+
+/** Des étoiles à place fixe : elles scintillent, elles ne bougent pas d'un rendu à l'autre. */
+const ETOILES = [
+  { x: 8, y: 18, t: 16, c: "#ffc63d", d: 0 },
+  { x: 86, y: 14, t: 12, c: "#ff5fa8", d: 0.7 },
+  { x: 74, y: 78, t: 18, c: "#ffc63d", d: 1.3 },
+  { x: 16, y: 72, t: 11, c: "#1fb8de", d: 1.9 },
+  { x: 50, y: 8, t: 10, c: "#a46bff", d: 0.4 },
+  { x: 93, y: 52, t: 13, c: "#ffc63d", d: 2.2 },
+];
+
+function Etoiles() {
+  return (
+    <div className="sticker-etoiles absolute inset-0">
+      {ETOILES.map((e) => (
+        <i
+          key={`${e.x}-${e.y}`}
+          style={{
+            left: `${e.x}%`,
+            top: `${e.y}%`,
+            fontSize: `${e.t}px`,
+            ["--c" as string]: e.c,
+            ["--d" as string]: `${e.d}s`,
+          }}
+        >
+          ✦
+        </i>
+      ))}
     </div>
   );
 }

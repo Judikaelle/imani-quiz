@@ -709,6 +709,42 @@ test("une entrée choisie au Banc anime le bloc, sans perdre son placement", asy
 });
 
 /**
+ * Les stickers ont une rareté, comme des cartes à collectionner.
+ *
+ * Tirée au hasard en partie ; au Banc on la force pour la régler. Ce qu'on
+ * vérifie : la rareté choisie atteint la carte, sa marque s'affiche, et le
+ * reflet bouge vraiment — c'est une animation de propriétés personnalisées,
+ * qui ne glissent que si elles sont déclarées par `@property`.
+ */
+test("une rareté forcée au Banc habille le sticker, et son reflet se balance", async ({ page }) => {
+  await ouvrirLeBanc(page);
+  await page.getByLabel("cas joué").selectOption({ label: "La dernière" });
+  const piste = page.getByRole("slider", { name: "Position dans le reveal" });
+  await piste.fill("900");
+  await page.locator('[data-bloc="stickers"]').first().click();
+
+  const panneau = page.locator("aside");
+  await panneau.getByLabel(/ne pas le laisser disparaître/).check();
+  await panneau.getByRole("group", { name: "Rareté des stickers" }).getByRole("button", { name: /légendaire/ }).click();
+
+  const carte = page.locator('[data-bloc="stickers"] .candy-stinger').first();
+  await expect(carte).toHaveClass(/sticker--legendaire/);
+  await expect(carte.locator(".sticker-marque")).toContainText("légendaire");
+
+  const reflet = carte.locator(".sticker-reflet");
+  const x = () => reflet.evaluate((e) => getComputedStyle(e).getPropertyValue("--reflet-x").trim());
+  const avant = await x();
+  await page.waitForTimeout(700);
+  expect(await x(), "le reflet ne bouge pas").not.toBe(avant);
+
+  // Commune : ni reflet, ni marque.
+  await panneau.getByRole("group", { name: "Rareté des stickers" }).getByRole("button", { name: "commune", exact: true }).click();
+  await expect(carte).toHaveClass(/sticker--commune/);
+  await expect(carte.locator(".sticker-reflet")).toHaveCount(0);
+  await expect(carte.locator(".sticker-marque")).toHaveCount(0);
+});
+
+/**
  * Le placement d'un bloc peut aussi s'incliner — pas seulement se décaler ou
  * s'agrandir. Les macarons avaient déjà une rotation ; les autres blocs de la
  * scène n'en avaient aucune.

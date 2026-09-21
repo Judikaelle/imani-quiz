@@ -195,8 +195,16 @@ test("une question interminable ne pousse rien hors de l'écran", async ({ page 
   const ARRONDI = -1;
 
   /** Le bas de l'élément, rapporté au bas de la fenêtre. Négatif = hors champ. */
+  // Une seule lecture ne suffisait pas : la question se réinstalle juste après
+  // que ses propositions deviennent actives, et la dernière pouvait être
+  // remplacée entre « activée » et la mesure — sa boîte valait alors `null`,
+  // une fois sur deux sous Firefox. On attend qu'elle en ait une.
   const marge = async (cible: Locator) => {
-    const boite = await cible.boundingBox();
+    let boite = await cible.boundingBox();
+    for (let essai = 0; !boite && essai < 20; essai++) {
+      await page.waitForTimeout(150);
+      boite = await cible.boundingBox();
+    }
     if (!boite) throw new Error("élément absent");
     return (await page.evaluate(() => window.innerHeight)) - (boite.y + boite.height);
   };
