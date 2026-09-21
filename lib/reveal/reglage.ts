@@ -18,6 +18,7 @@
  */
 import type { RevealGroup } from "@/lib/duel/reveal-script";
 import profilActif from "@/profils-reveal/actif.json";
+import { type ChoixDEntree, estUneEntree } from "@/lib/reveal/entrees";
 
 // ---------------------------------------------------------------------------
 // Les temps
@@ -329,8 +330,16 @@ export interface ReglageReveal {
   apparence: ReglageApparence;
   placements: ReglagePlacements;
   animations: ReglageAnimations;
+  /**
+   * L'entrée de chaque bloc, choisie au Banc dans le catalogue de
+   * lib/reveal/entrees.ts — « » garde celle que le composant écrit.
+   * Les macarons n'en ont pas ici : chacun choisit la sienne.
+   */
+  entrees: ReglageEntrees;
   macarons: MacaronDef[];
 }
+
+export type ReglageEntrees = Record<BlocReglable, ChoixDEntree>;
 
 // ---------------------------------------------------------------------------
 // Le défaut
@@ -403,6 +412,20 @@ export const REGLAGE_DEFAUT: ReglageReveal = {
     frise: { dx: 0, dy: 0, echelle: 1, rotation: 0 },
     courbe: { dx: 0, dy: 0, echelle: 1, rotation: 0 },
     cahier: { dx: 0, dy: 0, echelle: 1, rotation: 0 },
+  },
+  // Chaque bloc garde l'entrée que son composant écrit.
+  entrees: {
+    stickers: "",
+    macarons: "",
+    enonce: "",
+    reponse: "",
+    colonnes: "",
+    capsule: "",
+    tableau: "",
+    decompte: "",
+    frise: "",
+    courbe: "",
+    cahier: "",
   },
   // Les durées et les courbes que `app/globals.css` écrivait en dur, reprises
   // telles quelles — un test les compare à la feuille de style.
@@ -632,6 +655,7 @@ export function fusionner(brut: unknown): ReglageReveal {
   const a = (p.apparence ?? {}) as Record<string, unknown>;
   const pl = (p.placements ?? {}) as Record<string, unknown>;
   const an = (p.animations ?? {}) as Record<string, unknown>;
+  const en = (p.entrees ?? {}) as Record<string, unknown>;
   const meta = (p.meta ?? {}) as Record<string, unknown>;
 
   const macarons = Array.isArray(p.macarons)
@@ -699,6 +723,12 @@ export function fusionner(brut: unknown): ReglageReveal {
     animations: Object.fromEntries(
       NOMS_DANIMATION.map((nom) => [nom, animation(an[nom], d.animations[nom])]),
     ) as ReglageAnimations,
+    // Une entrée inconnue — un profil d'avant le catalogue, ou une animation
+    // retirée depuis — retombe sur celle d'origine plutôt que de laisser le
+    // bloc sans animation du tout.
+    entrees: Object.fromEntries(
+      BLOCS_REGLABLES.map((bloc) => [bloc, estUneEntree(en[bloc]) ? en[bloc] : d.entrees[bloc]]),
+    ) as ReglageEntrees,
     macarons: macarons.length > 0 ? macarons : d.macarons,
   };
 }

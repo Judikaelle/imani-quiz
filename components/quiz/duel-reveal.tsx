@@ -7,7 +7,7 @@ import { MOOD, teinteDeLaScene, titleFor } from "@/components/quiz/reveal/headli
 import { Decompte } from "@/components/quiz/reveal/decompte";
 import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { PlayerColumn } from "@/components/quiz/reveal/player-column";
-import { REGLAGE_ACTIF, type PlacementBloc, type ReglageReveal, stylePlacement, variablesDuReveal } from "@/lib/reveal/reglage";
+import { type BlocReglable, REGLAGE_ACTIF, type PlacementBloc, type ReglageReveal, stylePlacement, variablesDuReveal } from "@/lib/reveal/reglage";
 import { Cahier } from "@/components/quiz/reveal/cahier";
 import { PART_DU_MACARON } from "@/lib/reveal/cahier";
 import { CoucheDeMacarons } from "@/components/quiz/reveal/macarons";
@@ -27,6 +27,7 @@ import { activeGroup, debutDe, revealScript, shownAt, stepAt, stepBoundaries } f
 import { justesRevelees } from "@/lib/reveal/comptes";
 import { contextesDuProjecteur } from "@/lib/reveal/contexte";
 import { cleDeDecollement } from "@/lib/reveal/decollement";
+import { classeDEntree } from "@/lib/reveal/entrees";
 import { macaronsRendus } from "@/lib/reveal/macarons";
 import { CONFIDENCE_RANK } from "@/lib/quiz/confidence";
 
@@ -437,7 +438,7 @@ export function DuelReveal({
    * Elle n'en ressort que décollée, jamais toute seule : chaque carte
    * empilée vaut donc, de fait, une durée illimitée.
    */
-  const [pile, setPile] = useState<{ id: string; title: string; subtitle: string; tone: string; joker: boolean }[]>([]);
+  const [pile, setPile] = useState<{ id: string; title: string; subtitle: string; tone: string; joker: boolean; cote?: "mien" | "sien" }[]>([]);
   // Un délai nul sort l'écriture de l'état de l'effet lui-même — même schéma
   // que le décollage automatique du sticker — pour ne pas modifier un état
   // React en plein rendu.
@@ -526,6 +527,19 @@ export function DuelReveal({
   // plus large : le projecteur a le temps, la question en jeu ne l'a pas.
   const typed = caracteresTapes(text, elapsedMs, TYPING_WINDOW_MS, TYPING_START_MS);
 
+  /*
+   * L'entrée choisie au Banc pour un bloc, et la clé qui la rejoue.
+   *
+   * Sans clé, un bloc toujours à l'écran — le tableau, les colonnes — ne
+   * jouerait son entrée qu'une fois pour tout le projecteur. La clé change
+   * avec la carte ET avec l'entrée, pour qu'un nouveau choix au Banc se voie
+   * aussitôt. Aucune clé tant qu'aucune entrée n'est choisie : le bloc garde
+   * exactement la vie qu'il avait.
+   */
+  const entree = (bloc: BlocReglable) => classeDEntree(reglage.entrees[bloc]);
+  const cleDEntree = (bloc: BlocReglable) =>
+    reglage.entrees[bloc] ? `${row.question.id}:${reglage.entrees[bloc]}` : undefined;
+
   return (
     <>
       {/* La teinte d'ambiance, sur toute la scène.
@@ -574,6 +588,7 @@ export function DuelReveal({
       >
       {lastCallOpen && (
         <Stinger
+              entree={reglage.entrees.stickers}
           key={DERNIERE_QUESTION}
           title={DERNIERE_QUESTION}
           subtitle="Tout se joue ici."
@@ -595,11 +610,13 @@ export function DuelReveal({
       {reglage.stickers.empileALaQuestion
         ? pile.map((carte, rang) => (
             <Stinger
+              entree={reglage.entrees.stickers}
               key={carte.id}
               title={carte.title}
               subtitle={carte.subtitle}
               tone={carte.tone}
               joker={carte.joker}
+              cote={carte.cote}
               playFx={playFx}
               placement={placementEmpile(placements.stickers, rang)}
               decollable={decollable}
@@ -610,11 +627,13 @@ export function DuelReveal({
         : stingerOpen &&
           headlineCard && (
             <Stinger
+              entree={reglage.entrees.stickers}
               key={headlineCard.title}
               title={headlineCard.title}
               subtitle={headlineCard.subtitle}
               tone={headlineCard.tone}
               joker={headlineCard.joker}
+              cote={headlineCard.cote}
               playFx={playFx}
               placement={placements.stickers}
               decollable={decollable}
@@ -629,7 +648,12 @@ export function DuelReveal({
           rien au jeu — aucun style, aucun comportement — et les poser ici
           évite au banc de deviner des positions à l'écran, qui bougent d'un
           temps à l'autre. */}
-      <div data-bloc="tableau" style={{ fontSize: `${apparence.scoreTexte}rem`, ...stylePlacement(placements.tableau) }}>
+      <div
+        key={cleDEntree("tableau")}
+        data-bloc="tableau"
+        className={entree("tableau") || undefined}
+        style={{ fontSize: `${apparence.scoreTexte}rem`, ...stylePlacement(placements.tableau) }}
+      >
       <ScoreBoard
         mine={shown.points ? afterMine : beforeMine}
         theirs={shown.points ? afterTheirs : beforeTheirs}
@@ -653,6 +677,9 @@ export function DuelReveal({
             type="button"
             onClick={() => demander("suite")}
             data-gamepad-default=""
+            // A la manette, A y valide la carte au lieu de la couper : voir
+            // use-gamepad-navigation.ts.
+            data-gamepad-valider=""
             className={`candy-btn px-5 py-2 text-sm text-white ${done ? "duel-pop" : ""}`}
             style={{
               background: "var(--candy-win)",
@@ -745,8 +772,8 @@ export function DuelReveal({
             dessus, c'est lui prendre la propriété des mains. */}
         <div data-bloc="enonce" className="shrink-0" style={stylePlacement(placements.enonce)}>
         <div
-          key={row.question.id}
-          className="duel-curtain candy-card px-6 py-4"
+          key={`${row.question.id}:${reglage.entrees.enonce}`}
+          className={`${entree("enonce") || "duel-curtain"} candy-card px-6 py-4`}
           style={{ borderRadius: `${apparence.blocRayon}rem` }}
         >
           {row.question.image && typed >= text.length && (
@@ -782,6 +809,9 @@ export function DuelReveal({
           style={stylePlacement(placements.colonnes)}
         >
           <PlayerColumn
+            key={cleDEntree("colonnes")}
+            entree={reglage.entrees.colonnes}
+            entreeCapsule={reglage.entrees.capsule}
             who={me}
             avatar={isHost ? state.hostAvatar : state.guestAvatar}
             tone={apparence.couleurMien}
@@ -796,8 +826,9 @@ export function DuelReveal({
           />
 
           <div
+            key={cleDEntree("reponse")}
             data-bloc="reponse"
-            className="candy-card flex min-w-0 flex-col items-center justify-center gap-3 overflow-hidden px-5 py-4 text-center"
+            className={`${entree("reponse")} candy-card flex min-w-0 flex-col items-center justify-center gap-3 overflow-hidden px-5 py-4 text-center`}
             style={stylePlacement(placements.reponse)}
           >
             <p className="text-[0.65rem] font-black uppercase tracking-[0.25em] text-muted-foreground">La bonne réponse</p>
@@ -835,6 +866,9 @@ export function DuelReveal({
           </div>
 
           <PlayerColumn
+            key={cleDEntree("colonnes")}
+            entree={reglage.entrees.colonnes}
+            entreeCapsule={reglage.entrees.capsule}
             who={them}
             avatar={isHost ? state.guestAvatar : state.hostAvatar}
             tone={apparence.couleurSien}
@@ -853,6 +887,8 @@ export function DuelReveal({
             même hauteur se comparent d'un regard. */}
         {shown.points && (
           <Decompte
+            key={cleDEntree("decompte")}
+            entree={reglage.entrees.decompte}
             mien={myBreakdown}
             sien={theirBreakdown}
             me={me}
@@ -871,7 +907,7 @@ export function DuelReveal({
             cliquables, et un réglage qui ne déplacerait rien serait pire que
             pas de réglage. */}
         {shown.timeline && myMs !== null && theirMs !== null && (
-          <div data-bloc="frise" style={stylePlacement(placements.frise)}>
+          <div key={cleDEntree("frise")} data-bloc="frise" className={entree("frise") || undefined} style={stylePlacement(placements.frise)}>
           <TimeDuel
             myMs={myMs}
             theirMs={theirMs}
@@ -895,7 +931,12 @@ export function DuelReveal({
         {/* Le graphique en bandeau, et non plus en chapitre plein écran : il
             occupait la moitié de l'écran pour deux points sur dix questions. */}
         {shown.chart && (
-          <div data-bloc="courbe" className="flex min-h-0 flex-1 flex-col" style={stylePlacement(placements.courbe)}>
+          <div
+            key={cleDEntree("courbe")}
+            data-bloc="courbe"
+            className={`${entree("courbe")} flex min-h-0 flex-1 flex-col`}
+            style={stylePlacement(placements.courbe)}
+          >
           <DuelChart
             mine={minePoints}
             theirs={theirPoints}

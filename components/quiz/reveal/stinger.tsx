@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
 import { type PlacementBloc, stylePlacement } from "@/lib/reveal/reglage";
+import { type ChoixDEntree, classeDEntree } from "@/lib/reveal/entrees";
 
 /**
  * The title card: rays turning slowly behind, a word extruded by a stack of
@@ -21,6 +22,8 @@ export function Stinger({
   placement,
   depuisMs,
   expire,
+  cote,
+  entree,
 }: {
   title: string;
   subtitle: string;
@@ -67,6 +70,13 @@ export function Stinger({
    * plus tard.
    */
   expire?: boolean;
+  /**
+   * Le côté où la carte se colle : celui du joueur qu'elle concerne (« Pari
+   * perdu » sur la colonne de qui l'a perdu). Absent, elle reste centrée.
+   */
+  cote?: "mien" | "sien";
+  /** L'entrée choisie au Banc, portée par la carte : l'arrivée d'origine continue sur le bouton. */
+  entree?: ChoixDEntree;
 }) {
   const [torn, setTorn] = useState(false);
 
@@ -130,7 +140,7 @@ export function Stinger({
 
   const card = (
     <div
-      className="candy-stinger candy-sticker-peau relative grid place-items-center rounded-[2rem] border-4 border-foreground/15 px-10 py-8 shadow-[0_10px_0_var(--candy-shadow)]"
+      className={`candy-stinger candy-sticker-peau ${classeDEntree(entree)} relative grid place-items-center rounded-[2rem] border-4 border-foreground/15 px-10 py-8 shadow-[0_10px_0_var(--candy-shadow)]`}
       style={{
         ["--candy-tone" as string]: tone,
         background: `color-mix(in srgb, ${tone} 14%, var(--card))`,
@@ -150,6 +160,9 @@ export function Stinger({
 
   return (
     <div className="fixed inset-x-0 top-[18%] z-30 flex justify-center px-6">
+      <div
+        className={`flex w-full ${cote ? "max-w-5xl px-10" : ""} ${cote === "mien" ? "justify-start" : cote === "sien" ? "justify-end" : "justify-center"}`}
+      >
       <button
         type="button"
         onClick={tear}
@@ -177,6 +190,7 @@ export function Stinger({
           {card}
         </span>
       </button>
+      </div>
     </div>
   );
 }

@@ -35,6 +35,13 @@ export function Modale({
     if (!ouverte && d.open) d.close();
   }, [ouverte]);
 
+  // B à la manette : même sortie que la croix et Échap.
+  useEffect(() => {
+    if (!ouverte) return;
+    window.addEventListener("duel:fermer", onFermer);
+    return () => window.removeEventListener("duel:fermer", onFermer);
+  }, [ouverte, onFermer]);
+
   return (
     <dialog
       ref={boite}

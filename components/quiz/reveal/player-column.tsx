@@ -1,6 +1,7 @@
 "use client";
 
 import { avatarEmoji, avatarLabel } from "@/lib/duel/avatars";
+import { type ChoixDEntree, classeDEntree } from "@/lib/reveal/entrees";
 import { CONFIDENCE_BY_VALUE, type Confidence } from "@/lib/quiz/confidence";
 import { tailleDeCapsule } from "@/lib/quiz/typo";
 import { REGLAGE_ACTIF, stylePlacement, type PlacementBloc, type ReglageApparence } from "@/lib/reveal/reglage";
@@ -49,6 +50,8 @@ export function PlayerColumn({
   tone,
   apparence: apparenceDonnee,
   placementCapsule,
+  entree,
+  entreeCapsule,
   side,
   stake,
   choice,
@@ -68,6 +71,9 @@ export function PlayerColumn({
   apparence?: ReglageApparence;
   /** Le décalage propre à la capsule, réglé depuis le banc. Le profil actif sinon. */
   placementCapsule?: PlacementBloc;
+  /** L'entrée choisie au Banc pour la colonne, et pour sa capsule. Voir lib/reveal/entrees.ts. */
+  entree?: ChoixDEntree;
+  entreeCapsule?: ChoixDEntree;
   side: "left" | "right";
   stake: Confidence | null;
   choice: string | null;
@@ -82,7 +88,7 @@ export function PlayerColumn({
   return (
     <div
       data-bloc="colonnes"
-      className={`${side === "left" ? "duel-from-left" : "duel-from-right"} candy-card flex flex-col gap-2 px-5 py-3`}
+      className={`${classeDEntree(entree) || (side === "left" ? "duel-from-left" : "duel-from-right")} candy-card flex flex-col gap-2 px-5 py-3`}
       style={{ borderColor: tone, borderRadius: `${apparence.blocRayon}rem`, fontSize: `${apparence.colonnesTexte}rem` }}
     >
       <div className="flex items-center gap-3">
@@ -129,7 +135,8 @@ export function PlayerColumn({
         {showChoice && (
           <p
             data-bloc="capsule"
-            className={`duel-capsule w-full break-words px-4 py-2 text-center font-black leading-snug ${tailleDeCapsule(
+            key={entreeCapsule || undefined}
+            className={`duel-capsule ${classeDEntree(entreeCapsule)} w-full break-words px-4 py-2 text-center font-black leading-snug ${tailleDeCapsule(
               choice ?? "",
             )}${verdict ? " duel-capsule--verdict" : ""}`}
             /*

@@ -1,6 +1,7 @@
 "use client";
 
 import { PointsBreakdown } from "@/components/quiz/reveal/points-breakdown";
+import { type ChoixDEntree, classeDEntree } from "@/lib/reveal/entrees";
 import { avatarEmoji } from "@/lib/duel/avatars";
 import type { DuelPointsBreakdown } from "@/lib/duel/scoring";
 import { REGLAGE_ACTIF, stylePlacement, type PlacementBloc, type ReglageApparence, type ReglageRythmes } from "@/lib/reveal/reglage";
@@ -36,6 +37,7 @@ export function Decompte({
   placement = REGLAGE_ACTIF.placements.decompte,
   rythmes = REGLAGE_ACTIF.rythmes,
   depuisMs = null,
+  entree,
 }: {
   mien: DuelPointsBreakdown | null;
   sien: DuelPointsBreakdown | null;
@@ -59,6 +61,8 @@ export function Decompte({
   rythmes?: ReglageRythmes;
   /** Depuis combien de temps le panneau est à l'écran, quand une frise le pilote. Voir PointsBreakdown. */
   depuisMs?: number | null;
+  /** L'entrée choisie au Banc, à la place de la chute d'origine. Voir lib/reveal/entrees.ts. */
+  entree?: ChoixDEntree;
 }) {
   const lignes = [
     { who: me, avatar: avatarMien, detail: mien, tone: apparence.couleurMien, retard: 0 },
@@ -70,7 +74,7 @@ export function Decompte({
     // enveloppe le sortait de la colonne qui le comprime, et il dépassait de
     // l'écran de six pixels. C'est `animation-composition: add` qui les
     // réconcilie — voir `.duel-drop` dans app/globals.css.
-    <div data-bloc="decompte" className="duel-drop candy-card px-5 py-2" style={stylePlacement(placement)}>
+    <div data-bloc="decompte" className={`${classeDEntree(entree) || "duel-drop"} candy-card px-5 py-2`} style={stylePlacement(placement)}>
       <p className="mb-1 text-center text-[0.7rem] font-black uppercase tracking-[0.2em] text-muted-foreground">
         Le décompte
       </p>

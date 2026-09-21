@@ -500,6 +500,30 @@ test("le temps de « Dernière question ! » réglé au banc décale la scène",
 });
 
 /**
+ * « Pari perdu » se colle du côté de celui qui a perdu son pari.
+ *
+ * Il tombait au centre, au-dessus des deux colonnes : rien ne disait de qui
+ * il parlait sans lire son bandeau. Dans le cas ouvert par défaut, c'est
+ * toi qui as perdu — ta colonne est à gauche.
+ */
+test("« Pari perdu » se colle sur la colonne de celui qui a perdu", async ({ page }) => {
+  await ouvrirLeBanc(page);
+  const piste = page.getByRole("slider", { name: "Position dans le reveal" });
+  const sticker = page.locator('[data-bloc="stickers"]');
+  const total = Number(await piste.getAttribute("max"));
+  for (let t = 0; t <= total && (await sticker.count()) === 0; t += 250) await piste.fill(String(t));
+  await expect(sticker).toHaveCount(1);
+  await expect(sticker).toContainText("Pari perdu");
+  // Par rapport à la colonne du projecteur, pas à la fenêtre : au Banc la scène
+  // n'est pas centrée dans la page, et centré ou non, un sticker y paraîtrait
+  // « à gauche ».
+  const boite = await sticker.boundingBox();
+  const colonne = await page.locator("[data-reveal]").boundingBox();
+  const milieu = colonne ? colonne.x + colonne.width / 2 : 0;
+  expect(boite && boite.x + boite.width / 2 < milieu - 40, "le sticker n'est pas du côté de celui qui a perdu").toBe(true);
+});
+
+/**
  * Le sticker ne s'efface pas tout seul sous une horloge arrêtée.
  *
  * Son animation d'entrée FINIT à opacité zéro — elle raconte toute la vie de
@@ -653,6 +677,35 @@ test("les stickers non décollés s'empilent d'une question à l'autre", async (
   await suivante.click();
   await avanceJusqua(2);
   expect(await sticker.count(), "les stickers ne se sont pas empilés").toBe(2);
+});
+
+/**
+ * Chaque bloc choisit son entrée dans un catalogue.
+ *
+ * Elle était écrite dans le composant : le rideau pour l'énoncé, la chute
+ * pour le décompte, rien pour le tableau. Le choix doit atteindre la scène —
+ * et laisser le placement du bloc là où on l'a réglé.
+ */
+test("une entrée choisie au Banc anime le bloc, sans perdre son placement", async ({ page }) => {
+  await ouvrirLeBanc(page);
+  await page.getByRole("button", { name: "Blocs" }).click();
+  await page.getByRole("button", { name: /le tableau des scores/ }).click();
+
+  const panneau = page.locator("aside");
+  await panneau.getByLabel("décalage vertical").fill("40");
+  await panneau.getByRole("group", { name: /Entrée/ }).getByRole("button", { name: "zoom", exact: true }).click();
+
+  const tableau = page.locator('[data-bloc="tableau"]').first();
+  await expect
+    .poll(() => tableau.evaluate((e) => getComputedStyle(e).animationName), { message: "l'entrée n'a pas atteint le bloc" })
+    .toBe("duel-entree-zoom");
+  // L'animation finie, le placement est toujours là.
+  await page.waitForTimeout(800);
+  expect(await tableau.evaluate((e) => getComputedStyle(e).transform)).not.toBe("none");
+
+  // Et « d'origine » la retire.
+  await panneau.getByRole("button", { name: "d'origine" }).click();
+  await expect.poll(() => tableau.evaluate((e) => getComputedStyle(e).animationName)).toBe("none");
 });
 
 /**
