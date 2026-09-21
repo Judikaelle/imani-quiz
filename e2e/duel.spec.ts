@@ -239,16 +239,32 @@ test("le journal des erreurs se rend, vide ou rempli", async ({ page }) => {
   await expect(filtres.or(vide).first()).toBeVisible();
 });
 
-test("le chrono ferme la question quand personne ne répond", async ({ page }) => {
+test("passé le chrono, la question reste ouverte et la saignée court", async ({ page }) => {
+  test.slow();
   await seConnecter(page, "Pierre");
   await duelContreLeBot(page);
   await page.getByRole("button", { name: "Je suis en place" }).click();
 
-  // On répond à la première, puis on laisse filer la suivante : le duel doit
-  // avancer tout seul, l'arbitrage étant côté serveur.
+  // On répond à la première, puis on laisse filer la suivante.
   await repondre(page);
   await expect(page.getByText(/Question 2\/5/)).toBeVisible({ timeout: 40_000 });
-  await expect(page.getByText(/Question 3\/5/)).toBeVisible({ timeout: 60_000 });
+
+  /*
+   * CE PARCOURS AFFIRMAIT L'INVERSE, et c'est le jeu qui avait tort.
+   *
+   * Il s'appelait « le chrono ferme la question quand personne ne répond » et
+   * attendait la question 3 dans les soixante secondes. Or le journal de la
+   * 0.25.0 et la page « Le temps » du tuto promettent aux joueurs que la
+   * question RESTE JOUABLE passé le temps imparti, et que c'est le score qui
+   * paie. L'arbitre refermait le tour au chrono : on passait à la suivante à
+   * la seconde exacte où la saignée aurait dû commencer à courir.
+   */
+  await expect(page.getByText(/la question reste ouverte/)).toBeVisible({ timeout: 40_000 });
+  await expect(page.getByText(/Question 2\/5/)).toBeVisible();
+
+  // Et elle finit par se fermer, au bout de la grâce — sans quoi un joueur
+  // parti se faire un café bloquerait l'autre pour toujours.
+  await expect(page.getByText(/Question 3\/5/)).toBeVisible({ timeout: 90_000 });
 });
 
 /**
@@ -461,16 +477,19 @@ test("le projecteur enchaîne ses cartes quand on le lui demande", async ({ page
 });
 
 /**
- * Les fenêtres se referment par une croix, et le jeu se tient au milieu.
+ * Les fenêtres se referment par une croix, et le jeu se tient en haut.
  *
  * Une croix dans un coin se cherche du regard toujours au même endroit ; un
  * bouton « Fermer » écrit en toutes lettres se lit, donc se confond avec les
  * autres boutons de la fenêtre, qui eux demandent une décision.
  *
- * Et l'écran de jeu était collé en haut : la question, les propositions et la
- * certitude tenaient dans le tiers supérieur, le reste vide.
+ * Le centrage vertical, lui, a été essayé le 18 septembre et retiré le 21 :
+ * en jeu, l'œil part chercher la question là où elle était à la manche
+ * précédente, et elle avait bougé — la hauteur du bloc change avec la longueur
+ * de l'énoncé et le nombre de propositions. Ce parcours gardait le centrage ;
+ * il garde maintenant son contraire.
  */
-test("les fenêtres se ferment par une croix, et le jeu est centré", async ({ page }) => {
+test("les fenêtres se ferment par une croix, et le jeu commence en haut", async ({ page }) => {
   await seConnecter(page, "Pierre");
   await duelContreLeBot(page);
 
@@ -485,26 +504,22 @@ test("les fenêtres se ferment par une croix, et le jeu est centré", async ({ p
   await page.getByRole("button", { name: "Je suis en place" }).click();
   await expect(page.getByTestId("proposition").first()).toBeEnabled({ timeout: 40_000 });
 
-  // Le vide au-dessus et le vide en dessous se valent, à une marge près.
+  // Le contenu commence en haut : le vide est SOUS le bloc, pas réparti.
   const bloc = page.locator('[role="progressbar"]').locator("..");
   const boite = (await bloc.boundingBox())!;
   const hauteur = await page.evaluate(() => window.innerHeight);
   const dessus = boite.y;
-  const dessous = hauteur - (boite.y + boite.height);
-  expect(dessous, `${dessous} px sous le bloc pour ${dessus} px au-dessus`).toBeGreaterThan(0);
-  expect(Math.abs(dessus - dessous), `écart haut/bas de ${Math.round(Math.abs(dessus - dessous))} px`).toBeLessThan(
-    hauteur * 0.15,
-  );
+  expect(dessus, `${Math.round(dessus)} px au-dessus du bloc`).toBeLessThan(hauteur * 0.25);
 });
 
 /**
  * L'énoncé qui s'écrit tient sa place dès la première lettre.
  *
- * Le paragraphe grandissait d'une ligne à trois au fil de la frappe. Tant que
- * l'écran était collé en haut, ça ne coûtait qu'un peu de travail ; centré,
- * chaque lettre déplaçait aussi tout le bloc — soixante fois par seconde — et
+ * Le paragraphe grandissait d'une ligne à trois au fil de la frappe, ce qui
+ * remettait en page tout ce qui l'entourait soixante fois par seconde —
  * Firefox a fini par tuer le script en pleine hydratation : cinq minutes
- * d'attente là où il en fallait quarante secondes.
+ * d'attente là où il en fallait quarante secondes. La place réservée tient
+ * aussi la tête de lecture, qui se poserait autrement sur une ligne qui bouge.
  *
  * Ce qui tient la boîte est la fin de l'énoncé, rendue invisible mais
  * présente. C'est elle qu'on vérifie ici, sur la question la plus longue du
