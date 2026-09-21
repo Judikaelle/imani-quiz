@@ -136,6 +136,22 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.40.1",
+    date: "2026-09-21",
+    heure: "18:52",
+    pousseur: "Tony",
+    title: "Treize entrées au choix, et une manette qui tient ses fenêtres",
+    entries: [
+      { kind: "ajout", text: "**Au Banc, chaque bloc du projecteur choisit son entrée.** Elle était écrite une fois pour toutes dans son composant — le rideau pour l'énoncé, la chute pour le décompte, rien pour le tableau. Le panneau d'un bloc propose maintenant treize entrées en plus de celle d'origine : rebond, fondu, montée, chute, par la gauche ou la droite, zoom, coup de tampon, tourbillon, bascule, élastique, mise au point et secousse. Elles respectent le placement réglé, et les macarons les ont aussi dans leur liste." },
+      { kind: "correctif", text: "**À la manette, la croix ne sort plus d'une fenêtre ouverte.** Elle cherchait sa cible dans tout l'écran : au bord du menu de pause, elle passait sur les boutons cachés derrière le voile, et A les activait sans qu'on les voie. Le tuto des points, lui, s'ouvrait sans même prendre le curseur." },
+      { kind: "correctif", text: "**B referme la fenêtre ouverte au lieu de quitter l'écran.** Dans le menu de pause, il déclenchait le retour de l'écran du dessous ; au salon, il ouvrait « Quitter la partie ? » par-dessus le tuto ; et dans cette confirmation, il la redemandait au lieu de l'annuler. Échap l'annule aussi, désormais, au lieu d'empiler le menu de pause par-dessus." },
+      { kind: "correctif", text: "**Au projecteur, A déroule la carte temps par temps, comme l'espace.** Le curseur se pose sur « Question suivante » : A cliquait donc ce bouton, qui coupe tout ce qui reste à voir, et l'hôte sautait chaque carte d'un seul appui." },
+      { kind: "correctif", text: "**Le volume du menu de pause se règle à la manette**, comme celui de la barre : A n'y faisait rien, et ◀ ▶ quittaient le curseur au lieu de le déplacer." },
+      { kind: "ajout", text: "**La croix fait défiler les longues pages.** Elle ne savait que sauter d'un bouton à l'autre : sur les Nouveautés, passé les filtres du haut, le journal entier restait inatteignable à la manette." },
+      { kind: "changement", text: "**Le sticker « Pari perdu » se colle du côté de celui qui a perdu son pari.** Il tombait au milieu, au-dessus des deux colonnes, et il fallait lire son bandeau pour savoir de qui il parlait. Il se pose maintenant sur la colonne concernée — à gauche si c'est toi, à droite si c'est l'adversaire." },
+    ],
+  },
+  {
     version: "0.40.0",
     date: "2026-09-21",
     heure: "20:32",

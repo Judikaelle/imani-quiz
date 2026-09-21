@@ -88,6 +88,22 @@ export function SystemBar() {
     return () => window.removeEventListener("duel:back", retour);
   }, [parent, aller]);
 
+  // B dans la confirmation l'annule — il la redemandait. Échap aussi, qui
+  // ouvrait le menu de pause par-dessus.
+  useEffect(() => {
+    if (!aConfirmer) return;
+    const annuler = () => setAConfirmer(null);
+    const auClavier = (e: KeyboardEvent) => {
+      if (e.key === "Escape") annuler();
+    };
+    window.addEventListener("duel:fermer", annuler);
+    window.addEventListener("keydown", auClavier);
+    return () => {
+      window.removeEventListener("duel:fermer", annuler);
+      window.removeEventListener("keydown", auClavier);
+    };
+  }, [aConfirmer]);
+
   useEffect(
     () => registerAdjustable(adjustId, (delta) => writeMaster(readMaster() + delta * VOLUME_STEP)),
     [adjustId],
