@@ -8,6 +8,8 @@ import { Decompte } from "@/components/quiz/reveal/decompte";
 import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { PlayerColumn } from "@/components/quiz/reveal/player-column";
 import { REGLAGE_ACTIF, type PlacementBloc, type ReglageReveal, stylePlacement, variablesDuReveal } from "@/lib/reveal/reglage";
+import { Cahier } from "@/components/quiz/reveal/cahier";
+import { PART_DU_MACARON } from "@/lib/reveal/cahier";
 import { CoucheDeMacarons } from "@/components/quiz/reveal/macarons";
 import { RevealGate } from "@/components/quiz/reveal/reveal-gate";
 import { ScoreBoard } from "@/components/quiz/reveal/score-board";
@@ -495,6 +497,29 @@ export function DuelReveal({
     activeGroup(shown),
   );
 
+  /*
+   * Quand le cahier écrit sa ligne — APRÈS la question, jamais pendant.
+   *
+   * C'est le choix de Pierre : le regard doit rester au milieu. La ligne
+   * attend donc que le décompte soit à l'écran, puis le temps que le profil
+   * lui donne, pour ne pas écrire dans la même seconde que les points.
+   */
+  const debutDuDecompte = debutDe(script, "points");
+  const ligneDuCahierEcrite =
+    shown.points && (debutDuDecompte === null || elapsedMs >= debutDuDecompte + reglage.rythmes.cahierEcritureMs);
+
+  /*
+   * Le macaron s'adapte à la feuille au lieu de lui passer en travers.
+   *
+   * Il garde sa taille quand il n'y a pas de cahier — sous 1440 px, la marge
+   * n'en porte pas — mais au-delà il se range dans le bandeau que la feuille
+   * lui réserve.
+   */
+  const apparenceDesMacarons = {
+    ...apparence,
+    macaronPx: Math.round(Math.min(apparence.macaronPx, apparence.cahierLargeurPx * PART_DU_MACARON)),
+  };
+
   // Typed out from the shared clock, so both screens are on the same character.
   const text = row.question.question;
   // Même frappe que pendant la partie (lib/duel/lecture.ts), sur une fenêtre
@@ -908,7 +933,26 @@ export function DuelReveal({
           l'adversaire — le même côté que leurs colonnes.
 
           Pas au banc : il pose la sienne, qu'on attrape à la souris. */}
-      {!dansLeBanc && <CoucheDeMacarons macarons={macarons} placement={placements.macarons} />}
+      {/* Le cahier, sous les macarons : un macaron vivant se lit alors comme
+          collé sur la feuille. Il ne relit que `results` — rien n'est accumulé,
+          donc reculer la frise du Banc le fait reculer avec elle. */}
+      <Cahier
+        faits={{
+          results,
+          index,
+          isHost,
+          ligneEnCoursEcrite: ligneDuCahierEcrite,
+          defs: reglage.macarons,
+        }}
+        apparence={apparence}
+        placement={placements.cahier}
+        // Au Banc la scène est posée dans une boîte mise à l'échelle, où
+        // `100vw` vaut la fenêtre réelle : un seuil en largeur d'écran y
+        // mentirait, et le bloc serait irréglable. Même issue que les macarons.
+        dans={dansLeBanc ? "cadre" : "ecran"}
+      />
+
+      {!dansLeBanc && <CoucheDeMacarons macarons={macarons} placement={placements.macarons} apparence={apparenceDesMacarons} />}
 
       {/* Sans raccourci au banc : l'espace y avance déjà le curseur, et les
           deux gestes se disputeraient la même touche. */}
