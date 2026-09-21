@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { IconVolume } from "@/components/ui/icons";
 import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
-import { useMasterVolume, writeMaster } from "@/lib/audio";
+import { readMaster, useMasterVolume, writeMaster } from "@/lib/audio";
+import { registerAdjustable } from "@/lib/gamepad/adjustable-registry";
 import { usePartieEnCours } from "@/lib/nav/partie";
 import { demandeConfirmation } from "@/lib/nav/routes";
 import { NAV_BACK, NAV_FORWARD } from "@/lib/nav/transition";
@@ -29,17 +30,32 @@ export function PauseMenu() {
   const enPartie = demandeConfirmation(pathname, usePartieEnCours());
 
   useEffect(() => {
-    const bascule = () => setOuvert((v) => !v);
-    const fermer = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { e.preventDefault(); setOuvert((v) => !v); }
+    // Ne s'ouvre pas par-dessus une autre fenêtre — le tuto, la confirmation
+    // d'abandon : Échap ou Start y voulaient la refermer, pas empiler la pause.
+    // Lue avant la mise à jour : ouvert, le menu est lui-même cette fenêtre.
+    const bascule = () => {
+      const autre = document.querySelector('[aria-modal="true"]');
+      setOuvert((v) => !v && !autre);
     };
+    const auClavier = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { e.preventDefault(); bascule(); }
+    };
+    // B à la manette : refermer, comme partout où une fenêtre est ouverte.
+    const fermer = () => setOuvert(false);
     window.addEventListener("duel:pause", bascule);
-    window.addEventListener("keydown", fermer);
+    window.addEventListener("duel:fermer", fermer);
+    window.addEventListener("keydown", auClavier);
     return () => {
       window.removeEventListener("duel:pause", bascule);
-      window.removeEventListener("keydown", fermer);
+      window.removeEventListener("duel:fermer", fermer);
+      window.removeEventListener("keydown", auClavier);
     };
   }, []);
+
+  // Le curseur de volume se règle à la manette comme celui de la barre : sans
+  // cet enregistrement, A n'y faisait rien et ◀ ▶ quittaient le curseur.
+  const volumeId = useId();
+  useEffect(() => registerAdjustable(volumeId, (delta) => writeMaster(readMaster() + delta * 0.1)), [volumeId]);
 
   // Un changement d'écran referme le menu : le garder ouvert par-dessus la
   // page d'arrivée n'a aucun sens. Ajusté pendant le rendu et non dans un
@@ -104,6 +120,7 @@ export function PauseMenu() {
               value={master}
               onChange={(e) => writeMaster(Number(e.target.value))}
               aria-label="Volume général"
+              data-adjust-id={volumeId}
               className="h-1.5 flex-1 cursor-pointer"
               style={{ accentColor: "var(--candy-gold)" }}
             />

@@ -18,6 +18,7 @@ import {
   MOT_DU_TEMPS,
 } from "@/lib/reveal/lexique";
 import { CHAMPS_DU_BLOC, tempsDuBloc } from "@/lib/reveal/reglages-du-bloc";
+import { type ChoixDEntree, ENTREES } from "@/lib/reveal/entrees";
 import {
   REGLAGE_DEFAUT,
   type BlocReglable,
@@ -144,6 +145,42 @@ export function PanneauDuBloc({
           remettre d&apos;aplomb
         </button>
       </Groupe>
+
+      {/* Les macarons n'ont pas d'entrée commune : chacun choisit la sienne
+          dans son propre panneau. Le cahier non plus : il tient la marge tout
+          le projecteur et ne s'anime pas — une entrée rejouée à chaque
+          question le ferait sauter sous les yeux. */}
+      {bloc !== "macarons" && bloc !== "cahier" && (
+        <Groupe titre="Son entrée">
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label={`Entrée — ${champs.nom}`}>
+            {([{ id: "", nom: "d'origine", quoi: "Celle que le bloc a toujours eue." }, ...ENTREES] as const).map((e) => {
+              const choisie = (reglage.entrees[bloc as BlocReglable] ?? "") === e.id;
+              return (
+                <button
+                  key={e.id || "origine"}
+                  type="button"
+                  aria-pressed={choisie}
+                  title={e.quoi}
+                  onClick={() =>
+                    onChange({ ...reglage, entrees: { ...reglage.entrees, [bloc]: e.id as ChoixDEntree } })
+                  }
+                  className="rounded-lg border-2 px-2 py-1 text-[0.7rem] font-bold"
+                  style={
+                    choisie
+                      ? { borderColor: "var(--candy-gold)", color: "var(--candy-gold)", background: "color-mix(in srgb, var(--candy-gold) 12%, transparent)" }
+                      : { borderColor: "var(--border)", color: "var(--muted-foreground)" }
+                  }
+                >
+                  {e.nom}
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-[0.65rem] leading-snug text-muted-foreground">
+            Elle se joue quand le bloc paraît, et se rejoue en la choisissant. Au survol, ce qu&apos;elle fait.
+          </p>
+        </Groupe>
+      )}
 
       {champs.tailles.length > 0 && (
         <Groupe titre="Sa taille">

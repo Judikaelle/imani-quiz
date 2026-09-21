@@ -13,6 +13,7 @@ import {
 } from "@/lib/reveal/lexique";
 import { BLOCS_REGLABLES, NOMS_DANIMATION, type ReglageReveal } from "@/lib/reveal/reglage";
 import { CHAMPS_DU_BLOC } from "@/lib/reveal/reglages-du-bloc";
+import { ENTREES } from "@/lib/reveal/entrees";
 import type { CleDeTemps } from "@/lib/duel/reveal-script";
 
 /**
@@ -102,6 +103,13 @@ export function differences(reference: ReglageReveal, courant: ReglageReveal): D
         axe === "echelle" ? "×" : "%",
       );
     }
+  }
+
+  for (const bloc of BLOCS_REGLABLES) {
+    const nom = (id: string) => ENTREES.find((e) => e.id === id)?.nom ?? "d'origine";
+    const avant = reference.entrees[bloc];
+    const apres = courant.entrees[bloc];
+    if (avant !== apres) out.push({ chemin: `entrees.${bloc}`, nom: "son entrée", ou: nomDuBloc(bloc), avant: nom(avant), apres: nom(apres) });
   }
 
   for (const nom of NOMS_DANIMATION) {

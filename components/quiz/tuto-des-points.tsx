@@ -168,8 +168,14 @@ export function TutoDesPoints() {
     const auClavier = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOuvert(false);
     };
+    // B à la manette, qui déclenchait sinon le retour du salon.
+    const fermer = () => setOuvert(false);
     window.addEventListener("keydown", auClavier);
-    return () => window.removeEventListener("keydown", auClavier);
+    window.addEventListener("duel:fermer", fermer);
+    return () => {
+      window.removeEventListener("keydown", auClavier);
+      window.removeEventListener("duel:fermer", fermer);
+    };
   }, [ouvert]);
 
   const Corps = PAGES[page].corps;

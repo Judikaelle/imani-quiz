@@ -76,7 +76,7 @@ export function titleFor(
   myRank: number,
   theirRank: number,
   seed: string,
-): { title: string; subtitle: string; tone: string; joker: boolean } | null {
+): { title: string; subtitle: string; tone: string; joker: boolean; cote?: "mien" | "sien" } | null {
   const gap = myMs !== null && theirMs !== null ? Math.abs(myMs - theirMs) : null;
 
   switch (id) {
@@ -118,7 +118,9 @@ export function titleFor(
     }
     case "pari-perdu": {
       const loser = mineOk === false ? me : them;
-      return { title: "Pari perdu", subtitle: `${loser} l'annonçait. Raté.`, tone: "var(--candy-lose)", joker: true };
+      // Le sticker se colle du côté de celui qui a perdu son pari : mes colonnes
+      // sont à gauche, celles de l'adversaire à droite.
+      return { title: "Pari perdu", subtitle: `${loser} l'annonçait. Raté.`, tone: "var(--candy-lose)", joker: true, cote: mineOk === false ? "mien" : "sien" };
     }
     case "la-chatte": {
       const line = pickFor(seed, LUCK_LINES);

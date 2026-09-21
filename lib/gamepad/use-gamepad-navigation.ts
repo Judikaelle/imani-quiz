@@ -25,12 +25,43 @@ import type { Direction } from "./lecture";
 const FOCUSABLE_SELECTOR =
   'button:not(:disabled):not([tabindex="-1"]), a[href]:not([tabindex="-1"]), input:not([type="hidden"]):not(:disabled):not([tabindex="-1"]), [tabindex="0"]';
 
+/**
+ * L'élément est-il affiché ?
+ *
+ * `offsetParent` servait de test, et il ment pour tout élément lui-même en
+ * `position: fixed` — il vaut alors `null`, affiché ou non. Les fenêtres
+ * modales en sont toutes : la manette ne les voyait pas, et continuait de
+ * naviguer dans l'écran caché derrière.
+ */
 function isVisible(el: HTMLElement): boolean {
-  return el.offsetParent !== null;
+  if (typeof el.checkVisibility === "function") return el.checkVisibility({ visibilityProperty: true });
+  return el.offsetParent !== null || getComputedStyle(el).position === "fixed";
+}
+
+/**
+ * La fenêtre modale ouverte, s'il y en a une.
+ *
+ * Tant qu'elle est là, rien d'autre n'existe pour la manette. La croix
+ * cherchait sa cible dans tout le document : au bord du menu de pause, elle
+ * passait sur les boutons de l'écran caché derrière le voile, et A les
+ * activait sans qu'on les voie. `dialog:modal` couvre les `<dialog>` ouverts
+ * par `showModal()`, qui ne portent pas `aria-modal`.
+ */
+function modaleOuverte(): HTMLElement | null {
+  const modales = Array.from(document.querySelectorAll<HTMLElement>('[aria-modal="true"], dialog:modal')).filter(isVisible);
+  if (modales.length === 0) return null;
+  // Celle qui a déjà le curseur ; sinon la dernière rendue, qui est au-dessus.
+  return modales.find((m) => m.contains(document.activeElement)) ?? modales[modales.length - 1];
+}
+
+function focalisablesDans(racine: ParentNode): HTMLElement[] {
+  return Array.from(racine.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+    (el) => isVisible(el) && !el.closest("[inert]"),
+  );
 }
 
 function getFocusableElements(): HTMLElement[] {
-  return Array.from(document.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(isVisible);
+  return focalisablesDans(modaleOuverte() ?? document);
 }
 
 /**
@@ -43,6 +74,13 @@ function getFocusableElements(): HTMLElement[] {
  * cible d'entrée par `data-gamepad-default`.
  */
 function entreeParDefaut(): HTMLElement | null {
+  // Une fenêtre ouverte est tout l'écran : on entre par elle, et par sa cible
+  // déclarée s'il y en a une.
+  const modale = modaleOuverte();
+  if (modale) {
+    const declaree = focalisablesDans(modale).find((el) => el.hasAttribute("data-gamepad-default")) ?? null;
+    return choisirEntree(declaree, focalisablesDans(modale));
+  }
   // Plusieurs cibles peuvent coexister sur un écran dont les phases se
   // succèdent — les propositions puis la certitude, par exemple. On retient la
   // première qui accepte vraiment le focus : un bouton désactivé, comme « Je
@@ -57,6 +95,72 @@ function entreeParDefaut(): HTMLElement | null {
     ? Array.from(contenu.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(isVisible)
     : [];
   return choisirEntree(declaree, dansLeContenu);
+}
+
+
+/** L'élément est-il, au moins en partie, dans la hauteur de l'écran ? */
+function dansLaVue(el: HTMLElement): boolean {
+  const r = el.getBoundingClientRect();
+  return r.bottom > 0 && r.top < window.innerHeight;
+}
+
+/** Porté par une couche fixe — la barre système, un sticker : elle ne défile pas avec le contenu. */
+function surCoucheFixe(el: HTMLElement): boolean {
+  for (let noeud: HTMLElement | null = el; noeud; noeud = noeud.parentElement) {
+    const position = getComputedStyle(noeud).position;
+    if (position === "fixed" || position === "sticky") return true;
+  }
+  return false;
+}
+
+function peutDefiler(defileur: Element, direction: "up" | "down"): boolean {
+  return direction === "down"
+    ? defileur.scrollTop + defileur.clientHeight < defileur.scrollHeight - 2
+    : defileur.scrollTop > 2;
+}
+
+/** Plus d'un demi-écran au-delà du bord : entre les deux, il y a de quoi lire. */
+function loinDuBord(el: HTMLElement, direction: "up" | "down"): boolean {
+  const r = el.getBoundingClientRect();
+  const marge = window.innerHeight / 2;
+  return direction === "down" ? r.top > window.innerHeight + marge : r.bottom < -marge;
+}
+
+/**
+ * La croix sait aussi faire défiler.
+ *
+ * Elle ne savait que sauter d'un bouton à l'autre : sur une longue page de
+ * texte — les Nouveautés — il n'y en a plus passé les filtres du haut, et le
+ * journal restait inatteignable à la manette. Haut et bas défilent donc quand
+ * rien n'est à portée dans ce sens, ou que la prochaine cible est si loin
+ * qu'y sauter ferait passer tout ce qu'il y a entre les deux.
+ *
+ * Rend vrai si le geste a été pris ici.
+ */
+function defilerAuBesoin(current: HTMLElement | null, cible: HTMLElement | null, direction: "up" | "down"): boolean {
+  // Une fenêtre modale garde la navigation d'un bouton à l'autre : ce qu'elle
+  // contient tient à l'écran, ou défile tout seul avec le focus.
+  if (modaleOuverte()) return false;
+  const defileur = document.scrollingElement;
+  if (!defileur || !peutDefiler(defileur, direction)) return false;
+
+  const pas = () => defileur.scrollBy({ top: (direction === "down" ? 1 : -1) * window.innerHeight * 0.6, behavior: "smooth" });
+
+  // Le curseur est parti avec le défilement : on repart de ce qu'on voit,
+  // plutôt que de sauter vers la barre système — qui, elle, reste à l'écran.
+  if (current && !dansLaVue(current)) {
+    const visibles = getFocusableElements().filter((el) => dansLaVue(el) && !surCoucheFixe(el));
+    const pris = direction === "down" ? visibles[0] : visibles[visibles.length - 1];
+    if (pris) pris.focus();
+    else pas();
+    return true;
+  }
+
+  if (!cible || loinDuBord(cible, direction)) {
+    pas();
+    return true;
+  }
+  return false;
 }
 
 /**
@@ -240,7 +344,9 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
 
       // La personne prend la main : le curseur n'est plus « posé par défaut ».
       entreeAutoRef.current = null;
-      findNextFocusTarget(current, direction)?.focus();
+      const cible = findNextFocusTarget(current, direction);
+      if ((direction === "up" || direction === "down") && defilerAuBesoin(current, cible, direction)) return;
+      cible?.focus();
     }
 
     function tick(gp: Gamepad, agit: boolean) {
@@ -299,7 +405,11 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
         // changement d'écran pose le focus pour les lecteurs d'écran (voir
         // components/ui/route-announcer.tsx), et s'en contenter laisserait la
         // manette sans curseur visible à chaque arrivée.
-        if (!current || current === document.body || (current as HTMLElement).tagName === "MAIN") {
+        // Une fenêtre vient de s'ouvrir sans prendre le curseur : il est resté
+        // derrière le voile, sur le bouton qui l'a ouverte. On l'y fait entrer.
+        const modale = modaleOuverte();
+        const horsDeLaModale = !!modale && !modale.contains(current);
+        if (horsDeLaModale || !current || current === document.body || (current as HTMLElement).tagName === "MAIN") {
           const entree = entreeParDefaut();
           if (entree) {
             entreeAutoRef.current = entree;
@@ -329,6 +439,11 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
         const current = document.activeElement as HTMLElement | null;
         if (engagedRef.current) disengage();
         else if (current?.dataset.adjustId) engage(current);
+        // Un bouton peut demander que A valide l'écran plutôt que de le
+        // cliquer : au projecteur, « Question suivante » coupe la carte à la
+        // souris, mais le curseur s'y pose d'office — A doit y dérouler la
+        // carte temps par temps, comme l'espace, et n'en passer qu'au bout.
+        else if (current?.hasAttribute("data-gamepad-valider")) window.dispatchEvent(new Event("duel:valider"));
         else if (current && current !== document.body) current.click();
         // Rien sous le curseur : la croix vaut alors validation de l'écran,
         // annoncée comme le retour l'est sur B. Le projecteur s'en sert pour
@@ -346,8 +461,12 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
         // par lien direct, il sortait de l'app. La barre système sait, elle,
         // de quel écran on vient (voir lib/nav/routes.ts), et à la manette le
         // retour doit rester une pression, jamais une cible à atteindre.
+        //
+        // Une fenêtre ouverte se referme d'abord, comme sur toute console :
+        // le retour de l'écran du dessous changeait de page — ou, en partie,
+        // ouvrait « Quitter la partie ? » par-dessus la fenêtre.
         if (engagedRef.current) disengage();
-        else window.dispatchEvent(new Event("duel:back"));
+        else window.dispatchEvent(new Event(modaleOuverte() ? "duel:fermer" : "duel:back"));
       }
 
       // Start ouvre le menu de pause, comme dans n'importe quel jeu : options,
