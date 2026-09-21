@@ -533,6 +533,20 @@ test("l'énoncé garde sa place pendant qu'il s'écrit", async ({ page }) => {
   const cache = (await reste.textContent()) ?? "";
   expect(cache.length, "la fin de l'énoncé n'est pas réservée").toBeGreaterThan(40);
 
+  // Et la tête de lecture est posée AVANT cette queue, donc contre la dernière
+  // lettre écrite. Rendue après, elle se retrouvait à la fin de la boîte
+  // réservée — c'est-à-dire deux ou trois lignes plus loin que ce qui
+  // s'écrivait, ce qu'on voit tout de suite et qu'aucun test ne voyait.
+  const ordre = await carte.evaluate((el) => {
+    const enfants = [...el.querySelectorAll("span")];
+    const tete = enfants.findIndex((n) => n.classList.contains("duel-tete"));
+    const queue = enfants.findIndex((n) => (n as HTMLElement).style.visibility === "hidden");
+    return { tete, queue };
+  });
+  expect(ordre.tete, "pas de tête de lecture").toBeGreaterThanOrEqual(0);
+  expect(ordre.queue, "pas de queue réservée").toBeGreaterThanOrEqual(0);
+  expect(ordre.tete, "la tête de lecture suit la queue au lieu de la précéder").toBeLessThan(ordre.queue);
+
   // Une fois tout écrit, il n'y a plus rien à réserver.
   await expect(page.getByTestId("proposition").first()).toBeEnabled({ timeout: 40_000 });
   await expect(reste).toHaveCount(0);

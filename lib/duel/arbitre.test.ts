@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { DUEL_STAKE_GRACE_SECONDS, doitArbitrer } from "@/lib/duel/queries";
+import { questionComplete } from "@/lib/duel/arbitre";
 
 const partie = (depuisMs: number | null, timerSeconds = 15) => ({
   hostUsername: "pierre",
@@ -48,5 +49,42 @@ describe("qui arbitre", () => {
     const long = (30 + DUEL_STAKE_GRACE_SECONDS) * 1000 - 1;
     assert.equal(doitArbitrer(partie(long, 30), "tony", 1_000_000), false);
     assert.equal(doitArbitrer(partie(long + 2, 30), "tony", 1_000_000), true);
+  });
+});
+
+describe("quand une question se referme", () => {
+  const limitMs = 15_000;
+  const grace = DUEL_STAKE_GRACE_SECONDS * 1000;
+  const duel = { hostUsername: "pierre", guestUsername: "tony" };
+  const mise = { username: "tony", confidence: "high" };
+  const sansMise = { username: "tony", confidence: null };
+
+  it("laisse la question ouverte pendant la saignée, pour qui n'a rien répondu", () => {
+    // C'EST LA RÈGLE ANNONCÉE AUX JOUEURS. Le journal de la 0.25.0 : « Le
+    // chrono ne ferme plus la question : il commence à manger le score […] la
+    // question reste jouable ». La page « Le temps » du tuto le répète.
+    //
+    // L'arbitre fermait pourtant le tour d'un joueur muet dès `timeUp`. Résultat :
+    // la question suivante arrivait à la seconde où la saignée aurait dû
+    // commencer à courir — et le barème, lui, facturait la grâce entière.
+    assert.equal(questionComplete(duel, [mise], limitMs + 200, limitMs), false);
+    assert.equal(questionComplete(duel, [], limitMs + 200, limitMs), false, "deux joueurs muets attendent aussi");
+    assert.equal(questionComplete(duel, [mise], limitMs + grace - 1, limitMs), false, "jusqu'au bout de la grâce");
+  });
+
+  it("la referme au bout de la grâce, quand il n'y a plus rien à perdre", () => {
+    assert.equal(questionComplete(duel, [mise], limitMs + grace, limitMs), true);
+    assert.equal(questionComplete(duel, [], limitMs + grace, limitMs), true);
+  });
+
+  it("la referme tout de suite quand les deux ont posé leur certitude", () => {
+    const deux = [{ username: "pierre", confidence: "low" }, mise];
+    assert.equal(questionComplete(duel, deux, 3_000, limitMs), true);
+  });
+
+  it("attend la certitude de qui a répondu sans la poser", () => {
+    // Noter sa certitude se fait hors du chrono : le point de l'annonce est de
+    // s'engager avant de savoir, pas de cliquer vite.
+    assert.equal(questionComplete(duel, [{ username: "pierre", confidence: "low" }, sansMise], 3_000, limitMs), false);
   });
 });

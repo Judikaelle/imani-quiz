@@ -38,7 +38,6 @@ function Feuille({
   couleurJuste,
   couleurRate,
   cote,
-  dans,
 }: {
   lignes: LigneDeCahier[];
   ton: string;
@@ -49,7 +48,6 @@ function Feuille({
   couleurJuste: string;
   couleurRate: string;
   cote: "gauche" | "droite";
-  dans: "ecran" | "cadre";
 }) {
   const aGauche = cote === "gauche";
   return (
@@ -59,7 +57,15 @@ function Feuille({
         // La marge décide, sauf au Banc : sa scène est une boîte mise à
         // l'échelle où `100vw` vaut la fenêtre réelle, et la feuille y prendrait
         // une largeur qui n'est pas celle du jeu.
-        width: dans === "cadre" ? largeurPx : `clamp(160px, calc((100vw - 64rem) / 2 - 0.5rem), ${largeurPx}px)`,
+        // TOUTE LA BANDE, bornée par le plafond du profil.
+        //
+        // Ni `100vw` ni une largeur fixe : la feuille remplit sa colonne, qui
+        // vaut déjà (cadre − scène)/2. C'est ce qui la fait tomber juste des
+        // deux côtés — en partie la bande se mesure sur la fenêtre, au Banc sur
+        // le cadre de 1600 qu'on met à l'échelle, et une formule en `100vw`
+        // mentait là-bas.
+        width: "100%",
+        maxWidth: largeurPx,
         boxSizing: "border-box",
         background: "var(--card)",
         border: "3px solid color-mix(in srgb, var(--foreground) 14%, transparent)",
@@ -153,7 +159,7 @@ function Ligne({
     >
       <span
         style={{
-          width: 20,
+          width: 20 * texte,
           textAlign: "right",
           fontSize: `${0.62 * texte}rem`,
           fontWeight: 700,
@@ -165,12 +171,12 @@ function Ligne({
         {ligne.rang}.
       </span>
       <span style={{ width: 2 }} />
-      <span style={{ width: 24, textAlign: "center", fontSize: `${1 * texte}rem`, lineHeight: 1 }}>
+      <span style={{ width: 24 * texte, textAlign: "center", fontSize: `${1 * texte}rem`, lineHeight: 1 }}>
         {ligne.mise ?? <Anneau />}
       </span>
       <span
         style={{
-          width: 22,
+          width: 22 * texte,
           textAlign: "center",
           fontSize: `${0.9 * texte}rem`,
           fontWeight: 900,
@@ -253,7 +259,10 @@ export function Cahier({
   const gommettePx = apparence.cahierGommettePx;
   // La zone des gommettes, une fois retirés le numéro, le filet, la mise et le
   // verdict de la largeur utile.
-  const zonePx = Math.max(gommettePx, largeurPx - 6 - 20 - 20 - 6 - 2 - 6 - 24 - 22);
+  // Ce qui reste de la largeur utile une fois retirés les bords, le padding,
+  // le numéro, le filet, la mise et le verdict — tous mis à l'échelle du texte.
+  const texte = apparence.cahierTexte;
+  const zonePx = Math.max(gommettePx, largeurPx - 6 - 20 - (20 + 2 + 24 + 22) * texte - 18);
   const commun = { ...faits, zonePx, gommettePx };
 
   const miennes = lignesDuCahier({ ...commun, cote: "mien" });
@@ -266,11 +275,10 @@ export function Cahier({
       largeurPx={largeurPx}
       lignePx={apparence.cahierLignePx}
       gommettePx={gommettePx}
-      texte={apparence.cahierTexte}
+      texte={texte}
       couleurJuste={apparence.couleurJuste}
       couleurRate={apparence.couleurRate}
       cote={cote}
-      dans={dans}
     />
   );
 
@@ -282,14 +290,23 @@ export function Cahier({
       className={`pointer-events-none z-[15] ${dans === "ecran" ? "fixed inset-0" : "absolute inset-0"} ${dans === "ecran" ? "hidden min-[1440px]:block" : ""}`}
       style={stylePlacement(placement)}
     >
-      <div className="relative mx-auto flex h-full max-w-[94rem] items-center justify-between">
+      {/* Trois colonnes : la bande de gauche, la scène, la bande de droite.
+
+          Le conteneur plafonnait à 94rem (1504 px) avec `justify-between`, ce
+          qui épinglait le bord extérieur de chaque feuille à (100vw − 1504)/2 :
+          la place offerte valait donc 240 px CONSTANTS, quelle que soit la
+          largeur de l'écran. Un écran de 2560 laissait 768 px de marge et la
+          feuille en prenait toujours 232. Chaque bande vaut maintenant
+          exactement (100vw − 64rem)/2, et la feuille la remplit. */}
+      <div className="relative flex h-full w-full items-center">
         {/* Le repère du Banc, posé sur UNE seule feuille : deux en donneraient
             deux cibles, et le Banc dessinerait deux contours. C'est le piège
             déjà payé sur le sticker rendu trois fois. */}
-        <div data-bloc="cahier" className="flex">
+        <div data-bloc="cahier" className="flex min-w-0 flex-1 justify-center px-4">
           {feuille("gauche")}
         </div>
-        {feuille("droite")}
+        <div className="w-[64rem] shrink-0" />
+        <div className="flex min-w-0 flex-1 justify-center px-4">{feuille("droite")}</div>
       </div>
     </div>
   );

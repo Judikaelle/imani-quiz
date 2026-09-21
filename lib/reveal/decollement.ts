@@ -17,3 +17,21 @@
 export function cleDeDecollement(questionId: string, titre: string): string {
   return `${questionId} ${titre}`;
 }
+
+/**
+ * Décoller une carte n'en décolle QU'UNE.
+ *
+ * Le projecteur ne retenait qu'une seule carte à la fois. Sur la dernière
+ * question, deux stickers coexistent — l'annonce « Dernière question ! » et le
+ * verdict — et ils se partageaient cet unique emplacement : décoller le second
+ * effaçait la mémoire du premier, dont la fenêtre se rouvrait aussitôt, qui se
+ * déchirait à son tour, ce qui effaçait le second. Un cycle de 1 200 ms, sans
+ * fin, sur toutes les parties — et le duel n'avançait plus, l'enchaînement
+ * automatique s'arrêtant sur la dernière carte.
+ *
+ * Un ensemble, donc. Les clés portent leur question, rien n'a besoin d'être
+ * purgé entre deux questions.
+ */
+export function apresDecollement(decolles: ReadonlySet<string>, cle: string): ReadonlySet<string> {
+  return new Set(decolles).add(cle);
+}

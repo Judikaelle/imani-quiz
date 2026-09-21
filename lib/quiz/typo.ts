@@ -72,6 +72,29 @@ export function tailleDEnonce(texte: string): string {
   );
 }
 
+/**
+ * L'énoncé au PROJECTEUR, en rem plutôt qu'en classe.
+ *
+ * Le projecteur multiplie cette taille par le réglage du Banc
+ * (`apparence.enonceTexte`) : une classe Tailwind posée sur le paragraphe
+ * reprendrait la main sur cette multiplication, et le curseur ne servirait
+ * plus à rien.
+ *
+ * 1,5 rem est la valeur que les énoncés moyens avaient : le rendu courant ne
+ * bouge pas, seules les questions fleuves rapetissent au lieu d'être coupées.
+ */
+export function remDEnonce(texte: string): number {
+  const n = texte.trim().length;
+  for (const [max, rem] of [
+    [70, 2],
+    [140, 1.5],
+    [220, 1.2],
+  ] as const) {
+    if (n <= max) return rem;
+  }
+  return 1;
+}
+
 /** Une proposition, dans la grille de réponses. */
 export function tailleDeProposition(texte: string): string {
   return taillePour(

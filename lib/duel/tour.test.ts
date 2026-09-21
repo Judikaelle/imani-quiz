@@ -50,10 +50,18 @@ describe("l'état d'un tour", () => {
     assert.equal(tour(24_000, { engage: true }).saignee, 0, "engagé, le chrono ne court plus pour lui");
   });
 
-  it("referme le tour dès que la certitude est posée, même dans les temps", () => {
+  it("ne referme le tour que sur la certitude, jamais sur le chrono", () => {
     assert.equal(tour(5_000).verrouille, false);
     assert.equal(tour(5_000, { engage: true }).verrouille, true);
-    assert.equal(tour(15_000).verrouille, true, "le chrono ferme aussi");
+    // Ce test affirmait l'inverse — « le chrono ferme aussi » — et c'est ce que
+    // le jeu faisait. Or le journal de la 0.25.0 et la page « Le temps » du
+    // tuto promettent aux joueurs que « la question reste jouable » passé le
+    // temps imparti, et que c'est le score qui paie. Verrouiller au chrono
+    // sautait la saignée entière : on passait à la question suivante à
+    // l'instant où elle aurait dû commencer à courir.
+    assert.equal(tour(15_000).verrouille, false, "passé le chrono, on peut encore répondre");
+    assert.equal(tour(40_000).verrouille, false, "et jusqu'au bout de la grâce");
+    assert.ok(tour(40_000).saignee > tour(15_500).saignee, "mais chaque seconde coûte plus cher");
   });
 
   it("suit le chrono allongé d'une question longue", () => {

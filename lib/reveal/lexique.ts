@@ -123,9 +123,9 @@ export const BORNES_DE_LAPPARENCE: Record<CleDeTaille, Bornes> = {
   colonnesTexte: { min: 0.7, max: 1.8, pas: 0.05, unite: "×" },
   scoreTexte: { min: 0.7, max: 2, pas: 0.05, unite: "×" },
   blocRayon: { min: 0, max: 3, pas: 0.05, unite: "rem" },
-  cahierLargeurPx: { min: 160, max: 360, pas: 4, unite: "px" },
-  cahierLignePx: { min: 20, max: 40, pas: 1, unite: "px" },
-  cahierGommettePx: { min: 14, max: 40, pas: 1, unite: "px" },
+  cahierLargeurPx: { min: 160, max: 640, pas: 4, unite: "px" },
+  cahierLignePx: { min: 20, max: 56, pas: 1, unite: "px" },
+  cahierGommettePx: { min: 14, max: 52, pas: 1, unite: "px" },
   cahierTexte: { min: 0.6, max: 2, pas: 0.05, unite: "×" },
 };
 

@@ -392,9 +392,9 @@ export const REGLAGE_DEFAUT: ReglageReveal = {
     colonnesTexte: 1,
     scoreTexte: 1,
     blocRayon: 1.35,
-    cahierLargeurPx: 232,
-    cahierLignePx: 28,
-    cahierGommettePx: 24,
+    cahierLargeurPx: 400,
+    cahierLignePx: 34,
+    cahierGommettePx: 30,
     cahierTexte: 1,
     // Les teintes que le projecteur écrivait en dur : les sortir ici ne
     // change rien à l'écran tant qu'on n'y touche pas.
@@ -709,7 +709,7 @@ export function fusionner(brut: unknown): ReglageReveal {
       colonnesTexte: echelle(a.colonnesTexte, d.apparence.colonnesTexte),
       scoreTexte: echelle(a.scoreTexte, d.apparence.scoreTexte),
       blocRayon: rayon(a.blocRayon, d.apparence.blocRayon),
-      cahierLargeurPx: pixels(a.cahierLargeurPx, d.apparence.cahierLargeurPx, 160, 360),
+      cahierLargeurPx: pixels(a.cahierLargeurPx, d.apparence.cahierLargeurPx, 160, 640),
       cahierLignePx: pixels(a.cahierLignePx, d.apparence.cahierLignePx, 20, 40),
       cahierGommettePx: pixels(a.cahierGommettePx, d.apparence.cahierGommettePx, 14, 40),
       cahierTexte: echelle(a.cahierTexte, d.apparence.cahierTexte),
