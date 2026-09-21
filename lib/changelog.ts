@@ -163,8 +163,6 @@ export const CHANGELOG: Release[] = [
       { kind: "ajout", text: "**Au Banc, la rareté d'un sticker se force** pour la régler, et le panneau affiche les chances de chacune." },
     ],
   },
-    ],
-  },
   {
     version: "0.40.1",
     date: "2026-09-21",
