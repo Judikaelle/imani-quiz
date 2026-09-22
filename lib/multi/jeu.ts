@@ -1,0 +1,205 @@
+import { and, eq, isNull } from "drizzle-orm";
+import { partie, partieReponse } from "@/lib/db/schema";
+import { DUEL_STAKE_GRACE_SECONDS, nextWholeSecond, tempsRetenu } from "@/lib/duel/chrono";
+import { getDuelDb } from "@/lib/duel/db";
+import { lectureDe } from "@/lib/duel/lecture";
+import { getQuestionsByIds } from "@/lib/duel/question-pool";
+import { questionTimerSeconds } from "@/lib/duel/scoring";
+import { botsQuiRepondent, caractereDe, choixDuBot, estBot, planDuBot } from "@/lib/multi/bots";
+import { doitArbitrerMulti, joueursActifs, peutMenerLeReveal, questionCloseMulti } from "@/lib/multi/regles";
+import { joueursDe, partiePourJoueur } from "@/lib/multi/salle";
+import type { Confidence } from "@/lib/quiz/confidence";
+import { answerMatches } from "@/lib/quiz/match";
+
+/**
+ * Pendant la partie : répondre, s'engager, et faire tourner les questions.
+ *
+ * Les deux gestes sont ceux du duel (lib/duel/reponses.ts), gardes comprises :
+ * corrigé et chronométré ici, jamais par le navigateur ; une réponse engagée
+ * ne se réécrit plus ; un geste arrivé après la question ne compte pas.
+ */
+
+export async function repondreMulti(
+  partieId: string,
+  username: string,
+  questionId: string,
+  choice: string,
+  annonceMs?: number,
+) {
+  const db = getDuelDb();
+  const lue = await partiePourJoueur(db, partieId, username);
+  if (!lue) return;
+  const { partie: p, joueurs } = lue;
+  if (p.status !== "playing" || !p.questionStartedAt) return;
+  if (p.questionIds[p.currentIndex] !== questionId) return;
+  if (joueurs.find((j) => j.username === username)?.abandonne) return;
+
+  const question = (await getQuestionsByIds([questionId])).get(questionId) ?? null;
+  if (!question) return;
+  const limitMs = questionTimerSeconds(question, p.timerSeconds) * 1000;
+  const elapsedMs = Date.now() - p.questionStartedAt.getTime();
+  if (elapsedMs > limitMs) return;
+
+  const correct =
+    question.mode === "qcm" ? choice === question.answer : answerMatches(choice, question.answer, question.acceptedAnswers);
+  const answeredAtMs = Math.min(tempsRetenu(annonceMs, elapsedMs), limitMs);
+
+  await db
+    .insert(partieReponse)
+    .values({ partieId, username, questionId, correct, choice, answeredAtMs, confidence: null })
+    .onConflictDoUpdate({
+      target: [partieReponse.partieId, partieReponse.username, partieReponse.questionId],
+      set: { correct, choice, answeredAtMs },
+      setWhere: isNull(partieReponse.confidence),
+    })
+    .run();
+}
+
+export async function miserMulti(
+  partieId: string,
+  username: string,
+  questionId: string,
+  confidence: Confidence,
+  annonceMs?: number,
+) {
+  const db = getDuelDb();
+  const lue = await partiePourJoueur(db, partieId, username);
+  if (!lue) return;
+  const { partie: p, joueurs } = lue;
+  if (p.status !== "playing") return;
+  if (p.questionIds[p.currentIndex] !== questionId) return;
+  // Même garde que repondreMulti : un joueur parti ne s'engage plus.
+  if (joueurs.find((j) => j.username === username)?.abandonne) return;
+  const stakedAtMs = p.questionStartedAt ? tempsRetenu(annonceMs, Date.now() - p.questionStartedAt.getTime()) : null;
+  await db
+    .update(partieReponse)
+    .set({ confidence, stakedAtMs })
+    .where(
+      and(
+        eq(partieReponse.partieId, partieId),
+        eq(partieReponse.username, username),
+        eq(partieReponse.questionId, questionId),
+        isNull(partieReponse.confidence),
+      ),
+    )
+    .run();
+}
+
+/** Le souffle entre la dernière réponse et le projecteur. */
+const DEPART_DU_REVEAL_MS = 1_500;
+
+/**
+ * Fait tourner la question quand elle est close — sur le sondage de celui
+ * qui arbitre (voir doitArbitrerMulti).
+ *
+ * Même garde que refereeDuel : la mise à jour exige le currentIndex lu, si
+ * bien que deux arbitres qui se croisent n'avancent la partie qu'une fois.
+ */
+export async function arbitrerPartie(partieId: string, arbitre: string): Promise<void> {
+  const db = getDuelDb();
+  const p = await db.select().from(partie).where(eq(partie.id, partieId)).get();
+  if (!p || p.status !== "playing" || !p.questionStartedAt) return;
+  const joueurs = await joueursDe(db, partieId);
+  if (!doitArbitrerMulti(p, joueurs, arbitre, Date.now())) return;
+
+  const questionId = p.questionIds[p.currentIndex];
+  const question = (await getQuestionsByIds([questionId])).get(questionId) ?? null;
+  const limitMs = questionTimerSeconds(question, p.timerSeconds) * 1000;
+  const elapsedMs = Date.now() - p.questionStartedAt.getTime();
+
+  const reponses = await db
+    .select({ username: partieReponse.username, confidence: partieReponse.confidence })
+    .from(partieReponse)
+    .where(and(eq(partieReponse.partieId, partieId), eq(partieReponse.questionId, questionId)))
+    .all();
+
+  // Les bots jouent ici, sur le sondage de l'arbitre — comme le bot du duel :
+  // pas de tâche de fond, ils n'existent que quand quelqu'un regarde. Une
+  // seule écriture, pour ceux dont c'est le tour ; voir botsQuiRepondent.
+  const bots = joueursActifs(joueurs).flatMap((u) => {
+    const c = caractereDe(u);
+    return c ? [{ username: u, id: c.id, plan: planDuBot(c.id, partieId, questionId, limitMs) }] : [];
+  });
+  const plans = new Map(bots.map((b) => [b.username, b.plan]));
+  const aJouer = question ? botsQuiRepondent(bots, new Set(reponses.map((r) => r.username)), elapsedMs) : [];
+  if (aJouer.length > 0) {
+    // Réponse et certitude d'un seul tenant, datées du même instant : voir
+    // playBotTurn dans lib/duel/bot.ts, et ce que coûtait de l'oublier.
+    await db
+      .insert(partieReponse)
+      .values(
+        aJouer.map(({ username, id, plan }) => ({
+          partieId,
+          username,
+          questionId,
+          correct: plan.correct,
+          choice: choixDuBot(plan, id, partieId, question!),
+          answeredAtMs: plan.answeredAtMs,
+          stakedAtMs: plan.answeredAtMs,
+          confidence: plan.confidence,
+        })),
+      )
+      .onConflictDoNothing()
+      .run();
+    reponses.push(...aJouer.map((b) => ({ username: b.username, confidence: b.plan.confidence })));
+  }
+
+  // On attend les humains encore là, et les bots qui comptent répondre — pas
+  // celui qui laisse passer la question, qui ferait attendre la grâce.
+  const attendus = joueursActifs(joueurs).filter((u) => !estBot(u) || plans.get(u)?.repond);
+  if (!questionCloseMulti(attendus, reponses, elapsedMs, limitMs)) return;
+
+  // Une réponse jamais engagée l'est de force, datée de la fin de la grâce —
+  // la même convention que le duel, que scorePlayer suppose.
+  await db
+    .update(partieReponse)
+    .set({ stakedAtMs: limitMs + DUEL_STAKE_GRACE_SECONDS * 1000 })
+    .where(
+      and(
+        eq(partieReponse.partieId, partieId),
+        eq(partieReponse.questionId, questionId),
+        isNull(partieReponse.stakedAtMs),
+      ),
+    )
+    .run();
+
+  const suivante = p.currentIndex + 1;
+  const derniere = suivante >= p.questionIds.length;
+  const enonce = derniere
+    ? ""
+    : ((await getQuestionsByIds([p.questionIds[suivante]])).get(p.questionIds[suivante])?.question ?? "");
+  await db
+    .update(partie)
+    .set(
+      derniere
+        ? // Le projecteur démarre de lui-même, un temps après la dernière
+          // réponse : pas de porte à pousser comme en duel, où il s'agit
+          // d'attendre l'autre — à huit, on attendrait toujours quelqu'un.
+          { status: "finished" as const, revealIndex: 0, revealStartedAt: nextWholeSecond(Date.now() + DEPART_DU_REVEAL_MS) }
+        : { currentIndex: suivante, questionStartedAt: nextWholeSecond(Date.now() + lectureDe(enonce)) },
+    )
+    .where(and(eq(partie.id, partieId), eq(partie.currentIndex, p.currentIndex), eq(partie.status, "playing")))
+    .run();
+}
+
+/**
+ * Passe le projecteur à la question suivante — ou au classement, après la
+ * dernière — pour tout le monde.
+ *
+ * `depuis` est la question que l'appelant regardait : la mise à jour l'exige,
+ * si bien qu'un double clic, ou le meneur et un filet qui se croisent,
+ * n'avancent le projecteur qu'une fois.
+ */
+export async function avancerReveal(partieId: string, username: string, depuis: number) {
+  const db = getDuelDb();
+  const lue = await partiePourJoueur(db, partieId, username);
+  if (!lue) return;
+  const { partie: p, joueurs } = lue;
+  if (p.status !== "finished" || p.revealIndex !== depuis || depuis >= p.questionIds.length) return;
+  if (!peutMenerLeReveal(p, joueurs, username, Date.now())) return;
+  await db
+    .update(partie)
+    .set({ revealIndex: depuis + 1, revealStartedAt: new Date() })
+    .where(and(eq(partie.id, partieId), eq(partie.revealIndex, depuis)))
+    .run();
+}

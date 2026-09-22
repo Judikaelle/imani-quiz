@@ -1,0 +1,164 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { DUEL_STAKE_GRACE_SECONDS } from "@/lib/duel/chrono";
+import {
+  deciderEntreeMulti,
+  doitArbitrerMulti,
+  meneurDe,
+  MULTI_MAX_JOUEURS,
+  partieSArreteApresDepart,
+  peutMenerLeReveal,
+  questionCloseMulti,
+  REPLI_DU_REVEAL_MS,
+  salleOuverte,
+  vainqueurDeVitesse,
+} from "./regles";
+
+const joueurs = (n: number) => Array.from({ length: n }, (_, i) => ({ username: `j${i}` }));
+
+describe("entrer dans une partie à plusieurs", () => {
+  it("on entre dans un salon qui attend, jusqu'à huit", () => {
+    assert.deepEqual(deciderEntreeMulti({ status: "waiting" }, joueurs(7), "nouveau"), { quoi: "prendre-une-place" });
+    assert.deepEqual(deciderEntreeMulti({ status: "waiting" }, joueurs(MULTI_MAX_JOUEURS), "nouveau"), { quoi: "complet" });
+  });
+
+  it("qui en fait partie y retourne, même partie lancée ou pleine", () => {
+    assert.deepEqual(deciderEntreeMulti({ status: "playing" }, joueurs(8), "j3"), { quoi: "dedans" });
+    assert.deepEqual(deciderEntreeMulti({ status: "finished" }, joueurs(2), "j1"), { quoi: "dedans" });
+  });
+
+  it("une partie lancée ne prend plus personne", () => {
+    assert.deepEqual(deciderEntreeMulti({ status: "playing" }, joueurs(3), "nouveau"), { quoi: "introuvable" });
+    assert.deepEqual(deciderEntreeMulti(null, [], "nouveau"), { quoi: "introuvable" });
+  });
+});
+
+describe("la fin d'une question à plusieurs", () => {
+  const engage = (username: string) => ({ username, confidence: "medium" });
+  const choisi = (username: string) => ({ username, confidence: null });
+
+  it("attend que chaque joueur encore là se soit engagé", () => {
+    assert.equal(questionCloseMulti(["a", "b", "c"], [engage("a"), engage("b"), choisi("c")], 5_000, 15_000), false);
+    assert.equal(questionCloseMulti(["a", "b", "c"], [engage("a"), engage("b"), engage("c")], 5_000, 15_000), true);
+  });
+
+  it("n'attend pas un joueur parti", () => {
+    // `c` a quitté : il n'est plus dans la liste des actifs.
+    assert.equal(questionCloseMulti(["a", "b"], [engage("a"), engage("b")], 5_000, 15_000), true);
+  });
+
+  it("se ferme de toute façon passé le chrono et sa grâce", () => {
+    const fin = 15_000 + DUEL_STAKE_GRACE_SECONDS * 1000;
+    assert.equal(questionCloseMulti(["a", "b"], [], fin - 1, 15_000), false);
+    assert.equal(questionCloseMulti(["a", "b"], [], fin, 15_000), true);
+  });
+});
+
+describe("qui arbitre une partie à plusieurs", () => {
+  const partie = { hostUsername: "hote", questionStartedAt: new Date(0), timerSeconds: 15 };
+  const liste = (...noms: [string, boolean][]) => noms.map(([username, abandonne]) => ({ username, abandonne }));
+  const tot = 1_000;
+  const tard = (15 + DUEL_STAKE_GRACE_SECONDS) * 1000 + 1;
+
+  it("l'hôte, et lui seul tant que le chrono court", () => {
+    const js = liste(["hote", false], ["b", false], ["c", false]);
+    assert.equal(doitArbitrerMulti(partie, js, "hote", tot), true);
+    assert.equal(doitArbitrerMulti(partie, js, "b", tot), false);
+  });
+
+  it("le premier arrivé qui reste, si l'hôte a quitté", () => {
+    const js = liste(["hote", true], ["b", false], ["c", false]);
+    assert.equal(doitArbitrerMulti(partie, js, "hote", tot), false);
+    assert.equal(doitArbitrerMulti(partie, js, "b", tot), true);
+    assert.equal(doitArbitrerMulti(partie, js, "c", tot), false);
+  });
+
+  it("n'importe quel joueur actif, passé le chrono et sa grâce", () => {
+    const js = liste(["hote", false], ["b", false], ["c", true]);
+    assert.equal(doitArbitrerMulti(partie, js, "b", tard), true);
+    assert.equal(doitArbitrerMulti(partie, js, "c", tard), false, "un joueur parti n'arbitre plus");
+    assert.equal(doitArbitrerMulti(partie, js, "inconnu", tard), false);
+  });
+});
+
+describe("le point de vitesse à plusieurs", () => {
+  const r = (username: string, correct: boolean, ms: number) => ({ username, correct, answeredAtMs: ms, stakedAtMs: ms });
+
+  it("va au plus rapide de ceux qui ont juste", () => {
+    assert.equal(vainqueurDeVitesse([r("a", false, 1_000), r("b", true, 3_000), r("c", true, 2_000)]), "c");
+  });
+
+  it("personne, si les deux premiers sont ex æquo", () => {
+    assert.equal(vainqueurDeVitesse([r("a", true, 2_000), r("b", true, 2_000), r("c", true, 5_000)]), null);
+  });
+
+  it("personne, si un seul a juste : il n'a battu personne de vitesse", () => {
+    assert.equal(vainqueurDeVitesse([r("a", false, 1_000), r("b", true, 3_000), r("c", false, 2_000)]), null);
+  });
+
+  it("personne, si personne n'a juste", () => {
+    assert.equal(vainqueurDeVitesse([r("a", false, 1_000), r("b", false, 2_000)]), null);
+  });
+});
+
+describe("qui mène le projecteur", () => {
+  const partie = { hostUsername: "hote", revealStartedAt: new Date(0) };
+  const js = (hoteParti: boolean) => [
+    { username: "hote", abandonne: hoteParti },
+    { username: "b", abandonne: false },
+    { username: "c", abandonne: false },
+  ];
+
+  it("l'hôte, ou le premier arrivé qui reste s'il est parti", () => {
+    assert.equal(meneurDe("hote", js(false)), "hote");
+    assert.equal(meneurDe("hote", js(true)), "b");
+  });
+
+  it("les autres ne prennent la main qu'après le délai de repli", () => {
+    assert.equal(peutMenerLeReveal(partie, js(false), "hote", 1_000), true);
+    assert.equal(peutMenerLeReveal(partie, js(false), "c", 1_000), false);
+    assert.equal(peutMenerLeReveal(partie, js(false), "c", REPLI_DU_REVEAL_MS + 1), true);
+    assert.equal(peutMenerLeReveal(partie, js(true), "hote", REPLI_DU_REVEAL_MS + 1), false, "un joueur parti ne mène plus rien");
+  });
+});
+
+describe("rejoindre sans code", () => {
+  const plein = Array.from({ length: MULTI_MAX_JOUEURS }, (_, i) => `j${i}`);
+
+  it("passe un salon plein pour le suivant qui a de la place", () => {
+    assert.equal(salleOuverte([{ id: "recent", joueurs: plein }, { id: "ancien", joueurs: ["x"] }], "moi"), "ancien");
+  });
+
+  it("le plus récent d'abord, même si l'on est resté inscrit dans un plus ancien", () => {
+    // Un vieux salon quitté en fermant l'onglet ne doit pas retenir : les
+    // amis viennent d'en ouvrir un autre.
+    assert.equal(salleOuverte([{ id: "recent", joueurs: ["x"] }, { id: "ancien", joueurs: ["moi", "y"] }], "moi"), "recent");
+  });
+
+  it("un salon plein où l'on est déjà reste le sien", () => {
+    const pleinAvecMoi = ["moi", ...plein.slice(1)];
+    assert.equal(salleOuverte([{ id: "le-mien", joueurs: pleinAvecMoi }, { id: "autre", joueurs: ["x"] }], "moi"), "le-mien");
+  });
+
+  it("rien, si tous sont pleins", () => {
+    assert.equal(salleOuverte([{ id: "a", joueurs: plein }], "moi"), null);
+  });
+});
+
+describe("les bots et la conduite de la partie", () => {
+  it("un bot ne mène jamais : il ne regarde pas l'écran", () => {
+    const js = [
+      { username: "hote", abandonne: true },
+      { username: "bot:bip", abandonne: false },
+      { username: "tony", abandonne: false },
+    ];
+    assert.equal(meneurDe("hote", js), "tony");
+    assert.equal(meneurDe("hote", [{ username: "bot:bip", abandonne: false }]), null);
+  });
+
+  it("la partie s'arrête s'il ne reste qu'une personne, ou que des bots", () => {
+    assert.equal(partieSArreteApresDepart(["tony"]), true);
+    assert.equal(partieSArreteApresDepart(["bot:bip", "bot:watt"]), true);
+    assert.equal(partieSArreteApresDepart(["tony", "bot:bip"]), false);
+  });
+});

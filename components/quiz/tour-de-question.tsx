@@ -1,0 +1,472 @@
+"use client";
+
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type DuelSound } from "@/components/quiz/duel-sounds";
+import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
+import { TimeAnnouncer } from "@/components/quiz/time-announcer";
+import type { PlayableQuestion } from "@/lib/duel/etat";
+import { caracteresTapes, chiffreDuDecompte, depuisDebutDeLecture, lectureDe } from "@/lib/duel/lecture";
+import { etatDuTour } from "@/lib/duel/tour";
+import { rapporterErreur } from "@/lib/erreurs/rapport";
+import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
+import { melange } from "@/lib/quiz/melange";
+import { tailleDEnonce, tailleDeProposition } from "@/lib/quiz/typo";
+
+/** Une note par proposition, dans l'ordre où elles s'affichent : parcourir les réponses joue une gamme. */
+const PICK_TONES: DuelSound[] = ["pick", "pick2", "pick3", "pick4"];
+
+/**
+ * Une question en cours de jeu : le décompte, l'énoncé qui s'écrit, les
+ * propositions, la certitude qui engage.
+ *
+ * Sorti de duel-play.tsx quand le mode Multijoueur est arrivé : les deux
+ * jouent la question exactement de la même façon, et deux copies de ces trois
+ * cents lignes auraient fini par diverger — une barre qui se fige ici et pas
+ * là, une saignée annoncée dans un mode seulement. Ce qui diffère entre les
+ * deux se passe en props : ce qu'on dit des autres joueurs, la sortie, et à
+ * qui s'envoient les gestes.
+ */
+export function TourDeQuestion({
+  question,
+  mode,
+  timerSeconds,
+  elapsedMs,
+  horlogeConnue,
+  currentIndex,
+  totalQuestions,
+  myAnswered,
+  myStaked,
+  autresEngages,
+  repondre,
+  miser,
+  playFx,
+  statut,
+  sortie,
+  attente,
+  contexte,
+  chronoDebug,
+}: {
+  question: PlayableQuestion | null;
+  mode: "qcm" | "libre";
+  timerSeconds: number;
+  /** Le temps écoulé depuis le départ de la question, ancré sur l'horloge du serveur. */
+  elapsedMs: number;
+  /** Faux tant que le serveur n'a pas daté le départ : le décompte ne parle pas avant. */
+  horlogeConnue: boolean;
+  currentIndex: number;
+  totalQuestions: number;
+  myAnswered: boolean;
+  myStaked: boolean;
+  /** Les autres se sont tous engagés : ma certitude fera tourner la question, inutile de rêvasser. */
+  autresEngages: boolean;
+  /** Envoie la proposition. Un rejet retire la tuile peinte : le serveur n'a rien reçu. */
+  repondre: (questionId: string, label: string, atMs: number) => Promise<unknown>;
+  /** Envoie la certitude. L'appelant s'occupe de son échec. */
+  miser: (questionId: string, value: Confidence, atMs: number) => void;
+  playFx: (sound: DuelSound, volume?: number) => void;
+  /** Ce qu'on dit des autres joueurs, dans l'en-tête. */
+  statut: ReactNode;
+  /** Le geste pour quitter, et sa confirmation. */
+  sortie: ReactNode;
+  /** Ce qu'on attend une fois engagé : « En attente de Pierre… ». */
+  attente: string;
+  /** Le nom de la salle dans le journal d'erreurs. */
+  contexte: string;
+  /** Le chrono de mise au point, s'il est demandé — il a besoin des instants des deux clics. */
+  chronoDebug?: (clics: { reponseMs: number | null; certitudeMs: number | null }) => ReactNode;
+}) {
+  const answeringRef = useRef(false);
+  /**
+   * Le temps de lecture de CETTE question, déduit de son énoncé.
+   *
+   * La même fonction pure tourne côté serveur pour dater le départ (voir
+   * setDuelReady et refereeDuel) : les deux tombent donc sur le même instant
+   * sans avoir à se le dire, et le chrono part quand l'énoncé a fini d'être
+   * lu — pas trois secondes après son apparition, quelle que soit sa longueur.
+   */
+  const lectureMs = lectureDe(question?.question ?? "");
+  // Un son par chiffre du décompte, sur le changement de chiffre. La voix est
+  // le seul repère commun aux deux joueurs avant que la question n'arrive.
+  const countdownLeft =
+    horlogeConnue && currentIndex === 0
+      ? chiffreDuDecompte(elapsedMs, true, lectureMs)
+      : 0;
+  const spokenRef = useRef(0);
+  useEffect(() => {
+    if (countdownLeft <= 0 || countdownLeft > 3 || spokenRef.current === countdownLeft) return;
+    spokenRef.current = countdownLeft;
+    playFx(`count${countdownLeft}` as DuelSound);
+  }, [countdownLeft, playFx]);
+
+  const shuffledChoices = useMemo(() => {
+    if (!question?.choices) return null;
+    return melange(question.choices);
+  }, [question?.id]); // eslint-disable-line react-hooks/exhaustive-deps -- reshuffle only when the question itself changes, not on every poll
+
+  const [freeText, setFreeText] = useState("");
+
+  // Keyed by question id rather than reset by an effect: a poll can deliver
+  // the next question in the same tick as my own answer, and a
+  // reset-on-change effect would leave the previous value showing for a frame.
+  // `atMs` records when the pick was committed, so the header can show how
+  // long it actually took rather than only what is left.
+  const [pick, setPick] = useState<{ questionId: string; label: string; atMs: number } | null>(null);
+  const mine = pick && pick.questionId === question?.id ? pick : null;
+  const myPick = mine?.label ?? null;
+
+  // Same reasoning as `pick` above: the server only ever confirms *that*
+  // I've staked (myStaked, a bare boolean — see DuelState in
+  // lib/duel/queries.ts) never *what*, so the value itself has to be
+  // remembered locally to keep showing it once committed.
+  const [stake, setStake] = useState<{ questionId: string; value: Confidence; atMs: number } | null>(null);
+  const myStake = stake && stake.questionId === question?.id ? stake.value : null;
+
+  // A pick can be changed for as long as the clock runs; it's the certainty
+  // rating that commits it. The clock keeps running throughout, so changing
+  // your mind costs speed rather than being free — the timestamp sent with
+  // each change is the one that counts.
+  const recordAnswer = useCallback(
+    (label: string, tone: DuelSound = "pick") => {
+      if (!question || answeringRef.current) return;
+      answeringRef.current = true;
+      // Le temps est mesuré ici, à l'instant du clic, et annoncé au serveur
+      // qui le borne (voir tempsRetenu dans lib/duel/queries.ts). Chronométré
+      // à la réception, il faisait payer sa latence à chaque joueur. Le
+      // navigateur ne sait toujours pas si la réponse est bonne — et n'a
+      // aucune raison de le savoir avant le reveal.
+      const answeredAtMs = Math.max(0, Math.round(elapsedMs));
+      playFx(tone);
+      setPick({ questionId: question.id, label, atMs: answeredAtMs });
+      repondre(question.id, label, answeredAtMs)
+        .catch((e: unknown) => {
+          // L'envoi n'est pas arrivé : le serveur n'a rien de ce clic. Retirer
+          // la tuile peinte plutôt que de laisser l'écran affirmer une réponse
+          // qui n'existe pas — la certitude se poserait dessus et ne noterait
+          // rien.
+          setPick((prec) => (prec?.questionId === question.id && prec.label === label ? null : prec));
+          rapporterErreur(e, `${contexte} — répondre`);
+        })
+        // Le verrou se relevait dans le `.then`, et un rejet le sautait : il
+        // restait mis pour toute la partie, les propositions restaient
+        // cliquables et ne faisaient plus rien.
+        .finally(() => {
+          answeringRef.current = false;
+        });
+    },
+    [repondre, contexte, question, elapsedMs, playFx],
+  );
+
+  const rateAnswer = useCallback(
+    (value: Confidence) => {
+      if (!question) return;
+      playFx("commit");
+      // C'est ce clic qui date le tour : il ferme la question, et c'est lui
+      // que le projecteur fait courir. Mesuré ici, borné côté serveur.
+      const stakedAtMs = Math.max(0, Math.round(elapsedMs));
+      setStake({ questionId: question.id, value, atMs: stakedAtMs });
+      // La rêverie ne se déclenche que si l'attente commence réellement :
+      // quand l'autre a déjà terminé, la question tourne aussitôt.
+      if (!autresEngages) window.setTimeout(() => playFx("waiting", 0.55), 700);
+      miser(question.id, value, stakedAtMs);
+    },
+    [miser, question, playFx, elapsedMs, autresEngages],
+  );
+
+  const handleAnswer = useCallback(
+    (choice: string, index: number) => recordAnswer(choice, PICK_TONES[index % PICK_TONES.length]),
+    [recordAnswer],
+  );
+  const handleFreeAnswer = useCallback(() => {
+    if (!question || !freeText.trim()) return;
+    recordAnswer(freeText.trim());
+  }, [recordAnswer, question, freeText]);
+
+  // Tout ce que l'écran déduit du temps écoulé vit dans lib/duel/tour.ts,
+  // où c'est vérifiable : ces huit valeurs décidaient de ce qu'on voit et de
+  // ce qu'on peut faire, depuis le corps d'un rendu, sans un test.
+  const {
+    phase,
+    decompte: countdown,
+    timeUp,
+    reste: running,
+    secondesRestantes,
+    saignee: saigneeEnCours,
+    verrouille: locked,
+  } = etatDuTour({
+    elapsedMs,
+    timerSeconds: timerSeconds,
+    lectureMs,
+    premiere: currentIndex === 0,
+    engage: myStaked,
+  });
+  // L'énoncé s'écrit pendant la lecture, comme au projecteur, et reste
+  // entier ensuite : le chrono n'a pas à courir sur une phrase incomplète.
+  const enonce = question?.question ?? "";
+  const tapes = phase === "reponse" ? enonce.length : caracteresTapes(enonce, depuisDebutDeLecture(elapsedMs, lectureMs));
+
+  return (
+    <div
+      /*
+       * Assez de marge haute pour passer sous la barre système, qui est fixe
+       * en haut à droite et descend jusqu'à 56 px.
+       *
+       * Mesuré à 1280 de large : la colonne de jeu s'arrête à 1112 et le
+       * panneau des réglages commence à 1080 — « Quitter » était recouvert
+       * sur presque toute sa largeur, et le clic allait au réglage du
+       * volume. La colonne du duel est la plus large du jeu (max-w-5xl) ;
+       * l'entraînement, plus étroit, passait à côté.
+       */
+      /*
+       * En haut, et non centré verticalement.
+       *
+       * Le centrage a été essayé le 18 septembre et retiré le 21 : en jeu,
+       * l'œil part chercher la question là où elle était à la manche
+       * précédente, et elle avait bougé — la hauteur du bloc change avec la
+       * longueur de l'énoncé et le nombre de propositions.
+       */
+      className="mx-auto w-full max-w-5xl px-10 pb-12 pt-[max(5vh,4.5rem)]"
+    >
+      {/* Le décompte, par-dessus tout : la partie ne commence plus sur un
+          changement d'écran mais sur un départ annoncé. */}
+      {countdown > 0 && (
+        <div className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center">
+          <span
+            key={countdown}
+            className="duel-boing candy-word text-[10rem] leading-none"
+            style={{ ["--candy-tone" as string]: "var(--candy-gold)" }}
+          >
+            {countdown}
+          </span>
+        </div>
+      )}
+      {!myStaked && phase === "reponse" && <TimeAnnouncer secondsLeft={secondesRestantes} />}
+      {chronoDebug?.({
+        reponseMs: mine?.atMs ?? null,
+        certitudeMs: stake && stake.questionId === question?.id ? stake.atMs : null,
+      })}
+      <div className="mb-4 flex items-center justify-between gap-4 text-sm text-muted-foreground">
+        <span>
+          Question {currentIndex + 1}/{totalQuestions}
+        </span>
+        {/* Ni score, ni juste ou faux : tout est gardé pour la fin. On
+            montre seulement où en sont les autres. */}
+        {statut}
+        {sortie}
+      </div>
+      {/* No figure: a countdown in seconds turns the question into a maths
+          problem you also have to read. The bar alone says how much is
+          left, and turns red when it stops being comfortable. */}
+      <div
+        role="progressbar"
+        aria-label="Temps restant"
+        data-fige={myStaked ? "" : undefined}
+        aria-valuemin={0}
+        aria-valuemax={timerSeconds}
+        aria-valuenow={secondesRestantes}
+        aria-valuetext={`${secondesRestantes} seconde${secondesRestantes > 1 ? "s" : ""}`}
+        className="mb-4 h-4 w-full overflow-hidden rounded-full border-[3px] border-foreground/15"
+        style={{ background: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
+      >
+        <div
+          className={`h-full rounded-full transition-all duration-200 ease-linear ${running < 0.25 && !myStaked ? "duel-pulse" : ""}`}
+          style={{
+            // Une fois la certitude posée, la barre se fige pleine et verte :
+            // le chrono ne court plus pour ce joueur, et une barre qui
+            // continue de descendre lui ferait croire le contraire.
+            width: `${(myStaked ? 1 : running) * 100}%`,
+            background: myStaked
+              ? "var(--candy-win)"
+              : running < 0.25
+                ? "var(--candy-lose)"
+                : "var(--candy-p1)",
+            opacity: myStaked ? 0.45 : 1,
+          }}
+        />
+      </div>
+      {question && phase !== "decompte" && (
+        <div key={question.id} className="duel-rise">
+          {/* La question dans sa propre carte, comme au reveal : c'est le
+              sujet de l'écran, et un simple paragraphe la laissait flotter
+              au-dessus des propositions sans rien affirmer. */}
+          <div className="duel-drop candy-card mb-5 px-8 py-7">
+            {question.image && (
+              // eslint-disable-next-line @next/next/no-img-element -- remote illustration (Wikimedia), not an optimizable local asset
+              <img
+                src={question.image}
+                alt=""
+                className="mb-3 max-h-48 w-auto rounded-xl border-[3px] border-foreground/15 object-contain"
+              />
+            )}
+            {/* Écrit lettre à lettre, par le composant du projecteur : la
+                question se révèle de la même façon des deux côtés. L'énoncé
+                arrive avant les propositions, et on a le temps de le lire
+                avant que le chrono ne parte. */}
+            <MachineAEcrire
+              texte={question.question}
+              // Figé à la fin une fois le chrono parti : la frappe raconte
+              // la lecture, elle n'a plus rien à dire ensuite.
+              depuisMs={phase === "reponse" ? Number.MAX_SAFE_INTEGER : depuisDebutDeLecture(elapsedMs, lectureMs)}
+              className={`break-words font-extrabold leading-snug ${tailleDEnonce(question.question)}`}
+            />
+          </div>
+
+          {/* Les propositions n'arrivent qu'avec le chrono. Réservées à la
+              phase de réponse et non simplement grisées : les voir pendant
+              la lecture, c'est déjà commencer à choisir, et l'énoncé
+              n'aurait plus l'écran pour lui. */}
+          {phase !== "reponse" ? (
+            <p className="py-6 text-center text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
+              {tapes < enonce.length ? "Lecture de la question…" : "Les réponses arrivent…"}
+            </p>
+          ) : mode === "libre" ? (
+            <div className="mb-4 flex gap-2">
+              <input
+                value={freeText}
+                disabled={locked}
+                onChange={(e) => setFreeText(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && handleFreeAnswer()}
+                placeholder="Ta réponse…"
+                className="flex-1 rounded-full border-[3px] border-foreground/15 bg-card px-5 py-3 text-base font-semibold outline-none transition focus:border-foreground/35 disabled:opacity-50"
+                style={myPick ? { borderColor: "var(--candy-p1)" } : undefined}
+              />
+              <button
+                type="button"
+                disabled={locked || !freeText.trim()}
+                onClick={handleFreeAnswer}
+                className="candy-btn px-5 py-3 text-base text-white disabled:opacity-50"
+                style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
+              >
+                Valider
+              </button>
+            </div>
+          ) : (
+            <div className="mb-5 grid gap-3 sm:grid-cols-2">
+              {shuffledChoices?.map((choice, i) => (
+                <button
+                  key={choice}
+                  type="button"
+                  disabled={locked}
+                  onClick={() => handleAnswer(choice, i)}
+                  // Points d'accroche des parcours de bout en bout : le
+                  // libellé d'une proposition change à chaque question, et
+                  // s'accrocher aux classes ferait casser les tests à la
+                  // moindre retouche de style.
+                  data-testid="proposition"
+                  // La première proposition, tant qu'on n'a pas répondu.
+                  // Ensuite la cible passe à la certitude, sans quoi le
+                  // curseur resterait sur une réponse déjà donnée alors que
+                  // c'est la certitude qui fait avancer le duel.
+                  data-gamepad-default={i === 0 && !myAnswered ? "" : undefined}
+                  className={`duel-drop candy-btn block w-full break-words px-6 py-5 text-left disabled:cursor-default ${tailleDeProposition(
+                    choice,
+                  )} ${
+                    choice === myPick
+                      ? "text-white"
+                      : locked
+                        ? "bg-card/40 opacity-50"
+                        : "bg-card"
+                  }`}
+                  style={{
+                    animationDelay: `${i * 70}ms`,
+                    ...(choice === myPick ? { background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" } : {}),
+                  }}
+                >
+                  {choice}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {/* The rating comes after the answer and outside the clock. Made
+              to race the timer it measures how fast a button can be
+              clicked; given its own moment it measures what it's for —
+              what you claimed before you knew.
+              Stays on screen once staked instead of disappearing — same
+              treatment as the question and the chosen answer above: it
+              doesn't vanish until the next question replaces it, it just
+              locks in on whichever tile was picked. */}
+          {/* `myPick` et non `myAnswered` : le premier est local, le second
+              revient du serveur au relevé suivant. Attendre la confirmation
+              laissait jusqu'à une seconde de vide entre le clic sur une
+              proposition et l'apparition de la certitude — un temps mort
+              pile au moment où le jeu demande d'agir vite. */}
+          {(myPick !== null || myAnswered) && (
+            <div className="duel-drop candy-panel mb-4 p-4">
+              <p className="mb-1 text-sm font-medium">
+                {myStaked ? "Certitude enregistrée." : timeUp ? "Le temps imparti est passé." : "Tu peux encore changer d'avis."}
+              </p>
+              {/* Le chrono ne s'arrête pas à la réponse : il court jusqu'à
+                  l'engagement, et ce qui dépasse se paie. Le dire ici, et
+                  chiffrer la perte pendant qu'elle court — une saignée
+                  silencieuse ne se découvrirait qu'au projecteur, trop tard
+                  pour en faire quoi que ce soit. */}
+              <p
+                className={`mb-3 text-xs ${!myStaked && timeUp ? "font-black" : "text-muted-foreground"}`}
+                style={!myStaked && timeUp ? { color: "var(--candy-lose)" } : undefined}
+              >
+                {myStaked
+                  ? attente
+                  : timeUp
+                    ? `Chaque seconde coûte maintenant : −${saigneeEnCours} pt${saigneeEnCours > 1 ? "s" : ""} pour l'instant.`
+                    : "Quelle confiance donnes-tu à ta réponse ? C’est ce choix qui la valide, et le chrono court jusque-là."}
+              </p>
+              {/* Big targets: this is the one click that commits the answer
+                  and moves the duel on, and it's made under the pressure of
+                  the other player waiting. */}
+              <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+                {CONFIDENCE_OPTIONS.map((opt, i) => {
+                  const chosen = myStake === opt.value;
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      data-testid="certitude"
+                      // Une fois la réponse donnée, c'est ici que tout se
+                      // joue : la certitude engage la question et la clôt.
+                      data-gamepad-default={i === 0 ? "" : undefined}
+                      disabled={myStaked}
+                      onClick={() => rateAnswer(opt.value)}
+                      // Le survol accuse réception du geste avant le vrai
+                      // clic : cinq grandes tuiles qu'on parcourt du regard
+                      // méritent de répondre au passage.
+                      onPointerEnter={() => !myStaked && playFx("option", 0.5)}
+                      style={{
+                        animationDelay: `${i * 80}ms`,
+                        ...(chosen ? { background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" } : {}),
+                      }}
+                      className={`duel-boing candy-btn flex flex-col items-center gap-1.5 px-1.5 py-4 disabled:cursor-default ${
+                        chosen ? "text-white" : myStaked ? "bg-card/40 opacity-50" : "bg-card"
+                      }`}
+                    >
+                      <span className="text-3xl leading-none">{opt.emoji}</span>
+                      <span className="text-center text-[0.7rem] font-extrabold leading-tight sm:text-xs">{opt.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Passé le chrono sans avoir répondu, la saignée court — et c'est
+              précisément là qu'elle était invisible : la phrase qui la
+              chiffre vit dans le panneau de certitude, qui n'existe pas tant
+              qu'on n'a rien choisi. On voyait « Temps écoulé », on croyait la
+              question finie, et on perdait des points sans rien en savoir.
+
+              La question reste jouable : le dire, sinon l'écran contredit le
+              tuto et le journal. */}
+          {timeUp && !myAnswered && !myStaked ? (
+            <p className="mt-3 text-xs font-black" style={{ color: "var(--candy-lose)" }}>
+              Temps écoulé, mais la question reste ouverte — chaque seconde coûte&nbsp;: −{saigneeEnCours} pt
+              {saigneeEnCours > 1 ? "s" : ""} pour l&rsquo;instant.
+            </p>
+          ) : (
+            <p className="mt-3 text-xs text-muted-foreground">
+              {myStaked ? attente : " "}
+            </p>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

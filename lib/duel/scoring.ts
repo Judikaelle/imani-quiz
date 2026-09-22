@@ -221,7 +221,7 @@ export interface DuelPlayerSummary {
   perQuestion: Map<string, DuelQuestionRecord>;
 }
 
-interface ScorableAnswer {
+export interface ScorableAnswer {
   username: string;
   questionId: string;
   correct: boolean;
@@ -258,7 +258,7 @@ function emptySummary(): DuelPlayerSummary {
  * sur ce qu'on avait avant elle, jamais au-delà. C'est ce qui fait qu'un total
  * ne descend pas sous zéro, et que la question se ferme quand il l'atteint.
  */
-function scorePlayer(
+export function scorePlayer(
   questionIds: string[],
   answers: ScorableAnswer[],
   limitMsFor: (questionId: string) => number,

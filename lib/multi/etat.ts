@@ -1,0 +1,185 @@
+import { and, eq } from "drizzle-orm";
+import { partie, partieReponse } from "@/lib/db/schema";
+import { getDuelDb } from "@/lib/duel/db";
+import { type PlayableQuestion, withoutSolution } from "@/lib/duel/etat";
+import { getQuestionsByIds } from "@/lib/duel/question-pool";
+import { questionTimerSeconds, tempsDeReponse } from "@/lib/duel/scoring";
+import { arbitrerPartie } from "@/lib/multi/jeu";
+import { meneurDe, vainqueurDeVitesse } from "@/lib/multi/regles";
+import type { QuestionAuProjecteur } from "@/lib/multi/reveal";
+import { joueursDe } from "@/lib/multi/salle";
+import { classer, type LigneDeClassement, scorePartie } from "@/lib/multi/scoring";
+import type { SessionQuestion } from "@/lib/quiz/queries";
+
+/**
+ * Ce que la salle sonde chaque seconde.
+ *
+ * Même discrétion qu'en duel pendant la partie : personne ne sait si une
+ * réponse est juste, ni le score de quiconque. On voit seulement qui a
+ * répondu et qui s'est engagé. Tout se découvre au classement.
+ */
+
+export interface JoueurVu {
+  username: string;
+  avatar: string | null;
+  abandonne: boolean;
+  /** A choisi une proposition pour la question en cours. */
+  aRepondu: boolean;
+  /** S'est engagé — sa question est finie. */
+  aMise: boolean;
+}
+
+/** Une question du récapitulatif : sa solution, et ce qu'en a fait chacun — de quoi la jouer au projecteur. */
+export interface LigneDeRecap extends QuestionAuProjecteur {
+  question: SessionQuestion;
+  /** Le temps imparti à cette question : la course se trace contre lui. */
+  limitMs: number;
+}
+
+export interface EtatDePartie {
+  code: string;
+  hostUsername: string;
+  status: "waiting" | "playing" | "finished" | "abandoned";
+  mode: "qcm" | "libre";
+  theme: string | null;
+  joueurs: JoueurVu[];
+  currentIndex: number;
+  totalQuestions: number;
+  question: PlayableQuestion | null;
+  /** Une durée, pas une date — voir DuelState.questionElapsedMs. */
+  questionElapsedMs: number | null;
+  timerSeconds: number;
+  myAnswered: boolean;
+  myStaked: boolean;
+  /** Tous les autres encore là se sont engagés : ma certitude fera tourner la question. */
+  autresEngages: boolean;
+  /** La question que montre le projecteur ; égale au total, il est fini. */
+  revealIndex: number;
+  /** Depuis quand elle est montrée, vu du serveur — une durée, négative avant le départ. */
+  revealElapsedMs: number | null;
+  /** Qui fait avancer le projecteur. */
+  meneur: string | null;
+  /** Null pendant la partie, et tant qu'on ne les demande pas : voir `avecResultats`. */
+  classement: LigneDeClassement[] | null;
+  recap: LigneDeRecap[] | null;
+}
+
+/**
+ * `avecResultats` ajoute le classement et le récapitulatif : les questions
+ * avec leur solution et le barème rejoué. Comme en duel, la salle le demande
+ * une fois la partie finie et le garde — le sondage, lui, continue pendant le
+ * projecteur, et n'a pas à rejouer le barème de huit joueurs chaque seconde.
+ */
+export async function lireEtatDePartie(
+  partieId: string,
+  lecteur: string,
+  options: { avecResultats?: boolean } = {},
+): Promise<EtatDePartie | null> {
+  const db = getDuelDb();
+  const p = await db.select().from(partie).where(eq(partie.id, partieId)).get();
+  if (!p) return null;
+  const joueurs = await joueursDe(db, partieId);
+  // Toutes les réponses de la partie ne servent qu'au barème : pendant le jeu,
+  // celles de la question en cours suffisent, et pendant le projecteur aucune
+  // — c'est le sondage de huit joueurs, chaque seconde.
+  const reponses =
+    p.status === "finished" && options.avecResultats
+      ? await db.select().from(partieReponse).where(eq(partieReponse.partieId, partieId)).all()
+      : p.status === "playing"
+        ? await db
+            .select()
+            .from(partieReponse)
+            .where(and(eq(partieReponse.partieId, partieId), eq(partieReponse.questionId, p.questionIds[p.currentIndex])))
+            .all()
+        : [];
+
+  const questionId = p.questionIds[p.currentIndex];
+  const question: SessionQuestion | null =
+    p.status === "playing" ? ((await getQuestionsByIds([questionId])).get(questionId) ?? null) : null;
+  const limitMs = questionTimerSeconds(question, p.timerSeconds) * 1000;
+  const duTour = p.status === "playing" ? reponses.filter((r) => r.questionId === questionId) : [];
+
+  const vus: JoueurVu[] = joueurs.map((j) => {
+    const r = duTour.find((x) => x.username === j.username);
+    return { username: j.username, avatar: j.avatar, abandonne: j.abandonne, aRepondu: !!r, aMise: r?.confidence != null };
+  });
+  const moi = vus.find((j) => j.username === lecteur);
+
+  let classement: LigneDeClassement[] | null = null;
+  let recap: LigneDeRecap[] | null = null;
+  if (p.status === "finished" && options.avecResultats) {
+    const byId = await getQuestionsByIds(p.questionIds);
+    const limitFor = (qid: string) => questionTimerSeconds(byId.get(qid) ?? null, p.timerSeconds) * 1000;
+    const usernames = joueurs.map((j) => j.username);
+    const scores = scorePartie(p.questionIds, usernames, reponses, limitFor);
+    classement = classer(scores);
+    recap = p.questionIds.flatMap((qid) => {
+      const q = byId.get(qid);
+      if (!q) return [];
+      const ligne: LigneDeRecap = {
+        question: q,
+        questionId: q.id,
+        answer: q.answer,
+        choices: q.choices,
+        limitMs: limitFor(qid),
+        reponses: {},
+        points: {},
+        cumul: {},
+        // La même fonction que le barème : le sticker « Éclair » ne peut pas
+        // désigner quelqu'un d'autre que celui qui a eu le point.
+        vitesse: vainqueurDeVitesse(reponses.filter((x) => x.questionId === qid)),
+      };
+      for (const u of usernames) {
+        const r = reponses.find((x) => x.username === u && x.questionId === qid);
+        if (r) ligne.reponses[u] = { correct: r.correct, choice: r.choice, ms: tempsDeReponse(r), confidence: r.confidence };
+        const d = scores.get(u)?.perQuestion.get(qid);
+        ligne.points[u] = d ? d.points - d.saignee : 0;
+        ligne.cumul[u] = d?.cumul ?? 0;
+      }
+      return [ligne];
+    });
+  }
+
+  return {
+    code: p.code,
+    hostUsername: p.hostUsername,
+    status: p.status,
+    mode: p.mode,
+    theme: p.theme,
+    joueurs: vus,
+    currentIndex: p.currentIndex,
+    totalQuestions: p.questionIds.length,
+    question: question ? withoutSolution(question) : null,
+    questionElapsedMs: p.questionStartedAt ? Date.now() - p.questionStartedAt.getTime() : null,
+    timerSeconds: Math.round(limitMs / 1000),
+    myAnswered: moi?.aRepondu ?? false,
+    myStaked: moi?.aMise ?? false,
+    autresEngages: vus.filter((j) => j.username !== lecteur && !j.abandonne).every((j) => j.aMise),
+    revealIndex: p.revealIndex,
+    revealElapsedMs: p.revealStartedAt ? Date.now() - p.revealStartedAt.getTime() : null,
+    meneur: meneurDe(p.hostUsername, joueurs),
+    classement,
+    recap,
+  };
+}
+
+export type LectureDePartie = { quoi: "introuvable" } | { quoi: "interdit" } | { quoi: "etat"; etat: EtatDePartie };
+
+/**
+ * Arbitre puis lit — pour qui fait partie de la salle, et on le vérifie
+ * d'abord, comme etatPourLecteur le fait pour le duel.
+ */
+export async function etatDePartiePourLecteur(
+  partieId: string,
+  username: string,
+  options: { avecResultats?: boolean } = {},
+): Promise<LectureDePartie> {
+  const db = getDuelDb();
+  const p = await db.select({ id: partie.id }).from(partie).where(eq(partie.id, partieId)).get();
+  if (!p) return { quoi: "introuvable" };
+  const joueurs = await joueursDe(db, partieId);
+  if (!joueurs.some((j) => j.username === username)) return { quoi: "interdit" };
+  await arbitrerPartie(partieId, username);
+  const etat = await lireEtatDePartie(partieId, username, options);
+  return etat ? { quoi: "etat", etat } : { quoi: "introuvable" };
+}

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { abandonDuelAction } from "@/app/duel/actions";
 import { abandonDuelMatchAction } from "@/app/duel/match/actions";
+import { quitterPartieAction } from "@/app/multi/actions";
 import { IconBack, IconCompress, IconExpand, IconHome, IconVolume } from "@/components/ui/icons";
 import { readMaster, useMasterVolume, writeMaster } from "@/lib/audio";
 import { registerAdjustable } from "@/lib/gamepad/adjustable-registry";
@@ -65,7 +66,9 @@ export function SystemBar() {
   const abandonner = useCallback(async (): Promise<void> => {
     const cible = abandonTargetOf(pathname);
     if (!cible) return;
-    await (cible.kind === "match" ? abandonDuelMatchAction(cible.id) : abandonDuelAction(cible.id));
+    if (cible.kind === "match") await abandonDuelMatchAction(cible.id);
+    else if (cible.kind === "multi") await quitterPartieAction(cible.id);
+    else await abandonDuelAction(cible.id);
   }, [pathname]);
 
   // Quitter une salle, c'est abandonner la partie. Ailleurs, demander
@@ -180,7 +183,10 @@ export function SystemBar() {
           <div className="candy-card max-w-md p-8 text-center">
             <p id="titre-abandon" className="candy-title mb-2 text-3xl">Quitter la partie ?</p>
             <p className="mb-7 text-sm text-muted-foreground">
-              Elle sera abandonnée, et ton adversaire en sera averti.
+              {/* À plusieurs, partir ne coûte qu'à soi : la partie continue. */}
+              {abandonTargetOf(pathname)?.kind === "multi"
+                ? "Tu la quittes ; elle continue sans toi."
+                : "Elle sera abandonnée, et ton adversaire en sera averti."}
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <button

@@ -1,0 +1,139 @@
+import { expect, type Page, test } from "@playwright/test";
+import { cran, repondreSansAttendre, seConnecter } from "./parcours";
+
+/**
+ * Une partie à trois, du salon au classement.
+ *
+ * Trois choses qu'aucun test de fonction ne montre à l'écran : on entre par
+ * le code comme par « le dernier salon », seul l'hôte lance, et quelqu'un qui
+ * quitte en route ne retient plus personne — les deux autres enchaînent sans
+ * attendre la grâce de quarante-cinq secondes, qui ferait expirer le parcours.
+ */
+test("trois joueurs, un départ en route, le projecteur, et un classement pour tous", async ({ browser }) => {
+  test.setTimeout(240_000);
+  const contextes = await Promise.all([browser.newContext(), browser.newContext(), browser.newContext()]);
+  const [a, b, c] = await Promise.all(contextes.map((ctx) => ctx.newPage()));
+
+  await seConnecter(a, "Pierre", "pierre");
+  await seConnecter(b, "Tony", "tony");
+  await seConnecter(c);
+
+  // L'entrée est au menu Jouer, à côté du duel.
+  await a.goto("/jouer");
+  await a.getByRole("link", { name: /Multijoueur/ }).click();
+  await expect(a.getByRole("heading", { name: "Multijoueur" })).toBeVisible({ timeout: 30_000 });
+  await cran(a, "Questions", "5").click();
+  await a.getByRole("button", { name: /Créer une partie/ }).click();
+  await expect(a.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+
+  // Seul, l'hôte ne peut pas lancer.
+  await expect(a.getByRole("button", { name: /deuxième personne/ })).toBeDisabled();
+  const code = (await a.locator(".duel-wobble").textContent())?.trim() ?? "";
+  expect(code).toMatch(/^[A-Z0-9]{5}$/);
+
+  // Sans code : le dernier salon qui attend.
+  await b.goto("/multi");
+  await b.getByRole("button", { name: "Rejoindre" }).click();
+  await expect(b.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+  // Avec le code.
+  await c.goto("/multi");
+  await c.getByLabel("Code de la partie").fill(code);
+  await c.getByRole("button", { name: "Rejoindre" }).click();
+  await expect(c.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+
+  // Les invités attendent l'hôte ; ils n'ont pas de bouton pour lancer.
+  await expect(b.getByText(/lance la partie quand tout le monde est là/)).toBeVisible();
+  await expect(b.getByRole("button", { name: "Lancer la partie" })).toHaveCount(0);
+  await expect(a.getByText("3/8 joueurs")).toBeVisible({ timeout: 20_000 });
+  await a.getByRole("button", { name: "Lancer la partie" }).click();
+
+  // Première question, à trois.
+  await Promise.all([repondreSansAttendre(a), repondreSansAttendre(b), repondreSansAttendre(c)]);
+  await expect(a.getByText("Question 2/5")).toBeVisible({ timeout: 45_000 });
+
+  // Le troisième s'en va. Les deux autres ne l'attendent plus.
+  await c.getByRole("button", { name: "Quitter" }).click();
+  await c.getByRole("button", { name: "Quitter" }).click();
+  await expect(c.getByText("Tu as quitté cette partie.")).toBeVisible({ timeout: 20_000 });
+
+  for (let tour = 2; tour <= 5; tour++) {
+    await Promise.all([repondreSansAttendre(a), repondreSansAttendre(b)]);
+    // Bien avant la grâce : 45 s la ferait passer d'elle-même.
+    if (tour < 5) await expect(a.getByText(`Question ${tour + 1}/5`)).toBeVisible({ timeout: 20_000 });
+  }
+
+  // Le projecteur s'allume chez les deux, sur la première question : la
+  // foule d'abord, puis le verdict sur les tuiles.
+  for (const page of [a, b] as Page[]) {
+    await expect(page.locator("[data-reveal-multi]")).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText("Question 1/5")).toBeVisible();
+    await expect(page.locator("[data-tuile][data-verdict=juste]").first()).toBeVisible({ timeout: 20_000 });
+  }
+
+  // L'invité ne mène pas : il le voit dit, sans bouton pour avancer.
+  await expect(b.getByText(/Pierre mène le projecteur/)).toBeVisible();
+  await expect(b.getByRole("button", { name: "Question suivante" })).toHaveCount(0);
+
+  // L'hôte avance, et les deux écrans suivent.
+  await a.getByRole("button", { name: "Question suivante" }).click();
+  await expect(a.getByText("Question 2/5")).toBeVisible({ timeout: 20_000 });
+  await expect(b.getByText("Question 2/5")).toBeVisible({ timeout: 20_000 });
+
+  // Passer au classement ne vaut que pour soi : l'hôte reste au projecteur.
+  await b.getByRole("button", { name: "Passer au classement" }).click();
+  await expect(b.getByRole("table", { name: "Classement complet" })).toBeVisible({ timeout: 20_000 });
+  await expect(a.locator("[data-reveal-multi]")).toBeVisible();
+  await a.getByRole("button", { name: "Passer au classement" }).click();
+
+  // Le classement, chez les deux qui ont fini, avec les trois joueurs — et le
+  // cahier de classe, une case par joueur et par question.
+  for (const page of [a, b] as Page[]) {
+    await expect(page.getByRole("table", { name: "Classement complet" })).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator("[data-classement]")).toHaveCount(3);
+    await expect(page.getByText("(a quitté)")).toBeVisible();
+    await expect(page.locator("[data-case]")).toHaveCount(15);
+  }
+
+  await Promise.all(contextes.map((ctx) => ctx.close()));
+});
+
+/**
+ * Seul, avec sept bots : la table pleine, et le projecteur à huit.
+ *
+ * C'est la seule façon d'avoir huit joueurs dans un parcours — et c'est à
+ * huit que la mise en page du projecteur se juge. Les bots répondent à leur
+ * heure, sur le sondage de l'hôte : la partie avance sans personne d'autre.
+ */
+test("une partie seul avec sept bots, du salon au classement", async ({ page }) => {
+  test.setTimeout(240_000);
+  await seConnecter(page, "Pierre", "pierre");
+  await page.goto("/multi");
+  await cran(page, "Questions", "5").click();
+  await page.getByRole("button", { name: /Avec des bots/ }).click();
+  await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("8/8 joueurs")).toBeVisible();
+
+  // L'hôte règle sa table : un bot de moins, puis un de plus.
+  await page.getByRole("button", { name: "Retirer 🤖 Rouille" }).click();
+  await expect(page.getByText("7/8 joueurs")).toBeVisible({ timeout: 20_000 });
+  await page.getByRole("button", { name: /Ajouter un bot/ }).click();
+  await expect(page.getByText("8/8 joueurs")).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByRole("button", { name: /Ajouter un bot/ })).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Lancer la partie" }).click();
+  for (let tour = 1; tour <= 5; tour++) {
+    await repondreSansAttendre(page);
+    // Le plus lent des bots répond avant la fin du chrono : on n'attend
+    // jamais la grâce de quarante-cinq secondes.
+    if (tour < 5) await expect(page.getByText(`Question ${tour + 1}/5`)).toBeVisible({ timeout: 30_000 });
+  }
+
+  // Le projecteur à huit : les figures tombent sur les tuiles.
+  await expect(page.locator("[data-reveal-multi]")).toBeVisible({ timeout: 40_000 });
+  await expect(page.locator("[data-tuile][data-verdict=juste]").first()).toBeVisible({ timeout: 20_000 });
+  expect(await page.locator("[data-tuile] [data-joueur]").count()).toBeGreaterThanOrEqual(6);
+
+  await page.getByRole("button", { name: "Passer au classement" }).click();
+  await expect(page.locator("[data-classement]")).toHaveCount(8, { timeout: 20_000 });
+  await expect(page.locator("[data-case]")).toHaveCount(40);
+});

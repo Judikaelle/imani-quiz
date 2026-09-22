@@ -1733,3 +1733,129 @@ button:not(:disabled),
     opacity: 0.8;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Le projecteur à plusieurs — components/multi/reveal-multi.tsx.
+   ---------------------------------------------------------------------------
+   Même règle que la capsule du duel : l'état d'arrivée est écrit en clair, et
+   l'animation ne fait que le rejoindre depuis son image de départ. Coupée par
+   le mouvement réduit, elle laisse donc chaque chose à sa place, pas à mi-course. */
+.multi-jeton {
+  animation: multi-tombe 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes multi-tombe {
+  from {
+    transform: translateY(-3rem) scale(0.6);
+    opacity: 0;
+  }
+}
+
+.multi-tuile {
+  transition:
+    border-color 0.5s,
+    background-color 0.5s,
+    opacity 0.5s,
+    transform 0.5s;
+}
+.multi-tuile--juste {
+  border-color: var(--candy-win);
+  background-color: color-mix(in srgb, var(--candy-win) 20%, var(--card));
+  transform: scale(1.02);
+}
+.multi-tuile--fausse {
+  opacity: 0.5;
+}
+.multi-tuile--fausse .multi-jeton__fig {
+  filter: grayscale(1);
+}
+
+/* Un petit autocollant, collé sur une carte, une tuile ou une ligne : le
+   vinyle et les reflets du grand sticker (candy-sticker-peau, sticker--*),
+   à la taille d'une étiquette. Déclaré après eux pour en ajuster le contour. */
+.multi-autocollant {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 1rem;
+  padding: 0.45rem 0.95rem 0.5rem;
+  background: #ffffff;
+  color: var(--candy-ink);
+  outline-width: 0.3rem;
+  box-shadow: 0 8px 14px rgb(0 0 0 / 0.4);
+  transform: rotate(var(--penche, -6deg));
+  pointer-events: none;
+  animation: multi-colle 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.multi-autocollant::after {
+  width: 1rem;
+  height: 1rem;
+}
+.multi-autocollant.sticker--legendaire {
+  box-shadow:
+    0 8px 14px rgb(0 0 0 / 0.4),
+    0 0 22px 4px rgb(255 198 61 / 0.5);
+}
+@keyframes multi-colle {
+  from {
+    transform: rotate(-20deg) scale(1.8);
+    opacity: 0;
+  }
+}
+.multi-autocollant__titre {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1.4rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+.multi-autocollant__sous {
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #5a4a78;
+}
+
+.multi-vedette {
+  animation: multi-entre 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+@keyframes multi-entre {
+  from {
+    transform: translateY(1.5rem) scale(0.94);
+    opacity: 0;
+  }
+}
+
+.multi-ligne {
+  transition:
+    top 0.9s cubic-bezier(0.5, 0, 0.2, 1),
+    background-color 0.4s;
+}
+.multi-couloir__barre {
+  transition-property: width;
+  transition-timing-function: linear;
+}
+
+.multi-gommette {
+  animation: multi-gommette 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+@keyframes multi-gommette {
+  from {
+    transform: scale(0) rotate(-20deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .multi-jeton,
+  .multi-autocollant,
+  .multi-vedette,
+  .multi-gommette {
+    animation: none;
+  }
+  .multi-tuile,
+  .multi-ligne,
+  .multi-couloir__barre {
+    transition: none;
+  }
+}

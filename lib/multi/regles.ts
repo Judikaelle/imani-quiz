@@ -1,0 +1,177 @@
+import { DUEL_STAKE_GRACE_SECONDS } from "@/lib/duel/chrono";
+import { tempsDeReponse } from "@/lib/duel/scoring";
+import { estBot } from "@/lib/multi/bots";
+
+/**
+ * Les règles d'une partie à plusieurs, sans base ni horloge : ce qui décide
+ * qui entre, qui arbitre, quand une question se ferme et qui prend le point
+ * de vitesse.
+ *
+ * Le duel a les siennes, écrites pour deux (voir lib/duel/entree.ts et
+ * lib/duel/arbitre.ts). Ici tout se compte sur une liste de joueurs, et c'est
+ * la seule différence de fond : le reste du déroulé est celui du duel.
+ */
+
+/** Au-delà, le bandeau des joueurs ne tient plus sur une ligne, et la partie ne se lit plus. */
+export const MULTI_MAX_JOUEURS = 8;
+/** Seul, ce serait l'entraînement. */
+export const MULTI_MIN_JOUEURS = 2;
+
+export interface JoueurDePartie {
+  username: string;
+  abandonne: boolean;
+}
+
+export type EntreeMulti =
+  | { quoi: "dedans" }
+  | { quoi: "prendre-une-place" }
+  | { quoi: "complet" }
+  | { quoi: "introuvable" };
+
+/**
+ * Peut-on entrer dans cette salle ?
+ *
+ * Qui en fait déjà partie y retourne quel que soit l'état — c'est ainsi qu'on
+ * retrouve une partie après avoir fermé l'onglet. Les autres n'entrent que
+ * dans un salon qui attend encore, et qui a de la place.
+ */
+export function deciderEntreeMulti(
+  salle: { status: string } | null | undefined,
+  joueurs: { username: string }[],
+  arrivant: string,
+): EntreeMulti {
+  if (!salle) return { quoi: "introuvable" };
+  if (joueurs.some((j) => j.username === arrivant)) return { quoi: "dedans" };
+  if (salle.status !== "waiting") return { quoi: "introuvable" };
+  if (joueurs.length >= MULTI_MAX_JOUEURS) return { quoi: "complet" };
+  return { quoi: "prendre-une-place" };
+}
+
+/** Ceux qu'on attend encore : les partis ne ferment plus rien. */
+export function joueursActifs(joueurs: JoueurDePartie[]): string[] {
+  return joueurs.filter((j) => !j.abandonne).map((j) => j.username);
+}
+
+/**
+ * La question est-elle close ?
+ *
+ * Quand chaque joueur encore là a engagé sa réponse — c'est la certitude qui
+ * engage, comme en duel —, ou quand le chrono et sa grâce sont passés. Un
+ * joueur parti ne retient personne : sans ça, un seul onglet fermé figerait
+ * la partie des sept autres jusqu'à la grâce, à chaque question.
+ */
+export function questionCloseMulti(
+  actifs: string[],
+  reponses: { username: string; confidence: string | null }[],
+  elapsedMs: number,
+  limitMs: number,
+): boolean {
+  if (elapsedMs >= limitMs + DUEL_STAKE_GRACE_SECONDS * 1000) return true;
+  return actifs.every((u) => reponses.some((r) => r.username === u && r.confidence !== null));
+}
+
+/**
+ * Qui fait tourner l'arbitre, sur son propre sondage.
+ *
+ * À huit, laisser chacun arbitrer ferait huit fois le même travail chaque
+ * seconde. L'hôte suffit tant qu'il est là ; s'il a quitté la partie, c'est le
+ * premier arrivé parmi ceux qui restent. Et comme en duel, passé le chrono et
+ * sa grâce, n'importe quel joueur actif reprend la main : un hôte qui ferme
+ * son onglet sans quitter ne doit pas figer la salle.
+ */
+export function doitArbitrerMulti(
+  partie: { hostUsername: string; questionStartedAt: Date | null; timerSeconds: number },
+  joueurs: JoueurDePartie[],
+  arbitre: string,
+  maintenantMs: number,
+): boolean {
+  if (!joueursActifs(joueurs).includes(arbitre)) return false;
+  if (arbitre === meneurDe(partie.hostUsername, joueurs)) return true;
+  if (!partie.questionStartedAt) return false;
+  const ecoule = maintenantMs - partie.questionStartedAt.getTime();
+  return ecoule > (partie.timerSeconds + DUEL_STAKE_GRACE_SECONDS) * 1000;
+}
+
+/**
+ * Le point de vitesse d'une question, à plusieurs.
+ *
+ * La règle du duel, généralisée : il DÉPARTAGE des bonnes réponses, il ne
+ * paie pas la course. Il faut donc au moins deux joueurs justes — seul à
+ * avoir trouvé, on n'a battu personne de vitesse, et en duel on n'était pas
+ * payé pour s'être précipité face à quelqu'un qui se trompait. Il va alors
+ * au plus rapide d'entre eux, s'il est seul à ce temps : deux premiers ex
+ * æquo, personne ne l'a.
+ */
+export function vainqueurDeVitesse(
+  reponses: { username: string; correct: boolean; answeredAtMs: number; stakedAtMs?: number | null }[],
+): string | null {
+  const justes = reponses.filter((r) => r.correct);
+  if (justes.length < 2) return null;
+  const meilleur = Math.min(...justes.map(tempsDeReponse));
+  const premiers = justes.filter((r) => tempsDeReponse(r) === meilleur);
+  return premiers.length === 1 ? premiers[0].username : null;
+}
+
+/**
+ * Au-delà, n'importe quel joueur encore là peut faire avancer le projecteur :
+ * un meneur qui a fermé son onglet ne doit pas figer l'écran des autres.
+ */
+export const REPLI_DU_REVEAL_MS = 30_000;
+
+/**
+ * Qui mène — l'arbitre pendant la partie, le projecteur ensuite : l'hôte s'il
+ * est encore là, sinon le premier humain arrivé qui reste.
+ *
+ * Jamais un bot : il ne sonde pas, il n'a pas d'écran. Le désigner, ce serait
+ * confier la partie à quelqu'un qui ne la regarde pas — plus rien n'avancerait
+ * avant le repli.
+ */
+export function meneurDe(hostUsername: string, joueurs: JoueurDePartie[]): string | null {
+  const humains = joueursActifs(joueurs).filter((u) => !estBot(u));
+  return humains.includes(hostUsername) ? hostUsername : (humains[0] ?? null);
+}
+
+/**
+ * Ce joueur peut-il faire passer le projecteur à la question suivante ?
+ *
+ * Le meneur, toujours. Les autres joueurs encore là, seulement quand la
+ * question est affichée depuis plus de REPLI_DU_REVEAL_MS — même filet que
+ * l'arbitre pendant la partie.
+ */
+export function peutMenerLeReveal(
+  partie: { hostUsername: string; revealStartedAt: Date | null },
+  joueurs: JoueurDePartie[],
+  qui: string,
+  maintenantMs: number,
+): boolean {
+  if (!joueursActifs(joueurs).includes(qui)) return false;
+  if (meneurDe(partie.hostUsername, joueurs) === qui) return true;
+  if (!partie.revealStartedAt) return false;
+  return maintenantMs - partie.revealStartedAt.getTime() > REPLI_DU_REVEAL_MS;
+}
+
+/**
+ * Le salon où « Rejoindre » sans code fait entrer : le plus récent où l'on a
+ * sa place — qu'on y soit déjà, ou qu'il y reste une chaise.
+ *
+ * Ne regarder que le tout dernier refusait l'entrée dès qu'il était plein,
+ * alors qu'un autre salon attendait juste derrière. Et préférer, quel que soit
+ * son âge, celui dont on fait déjà partie renvoyait dans un vieux salon quitté
+ * en fermant l'onglet, au lieu de celui que des amis venaient d'ouvrir : c'est
+ * la règle du duel (clauseDuDernierEnAttente), et elle vaut ici aussi.
+ *
+ * `salles` va du plus récent au plus ancien.
+ */
+export function salleOuverte(salles: { id: string; joueurs: string[] }[], arrivant: string): string | null {
+  return salles.find((s) => s.joueurs.includes(arrivant) || s.joueurs.length < MULTI_MAX_JOUEURS)?.id ?? null;
+}
+
+/**
+ * Après un départ, la partie s'arrête-t-elle ?
+ *
+ * Oui s'il ne reste qu'une personne, qui n'aurait plus personne à affronter —
+ * ou s'il ne reste que des bots, qui ne jouent pas pour une salle vide.
+ */
+export function partieSArreteApresDepart(restants: string[]): boolean {
+  return restants.length < MULTI_MIN_JOUEURS || restants.every(estBot);
+}
