@@ -13,8 +13,26 @@ async function main() {
   // déclare qu'une — et l'app, elle, démarrait quand même, sur des tables de
   // duel qui n'existaient nulle part.
   const url = process.env.TURSO_DUEL_DATABASE_URL || process.env.TURSO_DATABASE_URL;
-  if (!url) throw new Error("Ni TURSO_DUEL_DATABASE_URL ni TURSO_DATABASE_URL ne sont posées.");
-  console.log("Base de jeu :", url);
+  if (!url) {
+    // Dire COMMENT, et pas seulement QUOI. `npm run db:migrate` ne charge
+    // aucun fichier d'environnement : il faut le nommer, et le choix du
+    // fichier est le choix de la base qu'on va modifier. Sans cette phrase, on
+    // lit le message, on ouvre le script, on cherche où vivent les adresses —
+    // et on finit par migrer la mauvaise base sans s'en apercevoir, puisque
+    // les deux répondent « Migrations de jeu appliquées ».
+    throw new Error(
+      [
+        "Aucune base de jeu déclarée : ni TURSO_DUEL_DATABASE_URL ni TURSO_DATABASE_URL.",
+        "",
+        "Ce script ne charge aucun fichier d'environnement — nommer celui qu'on vise :",
+        "  npx tsx --env-file=.env.local        lib/db/migrate-duel.ts   # la base locale",
+        "  npx tsx --env-file=.env.secrets.local lib/db/migrate-duel.ts  # la base de production",
+        "",
+        "Et sur la production, une sauvegarde d'abord : npm run sauvegarde.",
+      ].join("\n"),
+    );
+  }
+  console.log(url.startsWith("file:") ? "Base de jeu LOCALE :" : "Base de jeu DISTANTE :", url);
   await migrate(getDuelDb(), { migrationsFolder: "./lib/db/duel-migrations" });
   console.log("Migrations de jeu appliquées.");
 }
