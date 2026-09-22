@@ -115,3 +115,13 @@ test("boutonsDeNavigation : le menu s'affiche jusque sur le menu", () => {
   assert.equal(boutonsDeNavigation("/login", false), null);
   assert.equal(boutonsDeNavigation("/login?next=%2Fduel", false), null);
 });
+
+test("la partie à plusieurs : sa salle remonte à son écran, et la quitter se confirme", () => {
+  assert.deepEqual(parentOf("/multi"), { href: "/jouer", label: "Jouer" });
+  assert.deepEqual(parentOf("/multi/abc-123"), { href: "/multi", label: "Multijoueur" });
+  assert.equal(isInGame("/multi/abc-123"), true);
+  assert.equal(isInGame("/multi"), false);
+  assert.deepEqual(abandonTargetOf("/multi/abc-123"), { kind: "multi", id: "abc-123" });
+  assert.equal(abandonTargetOf("/multi"), null);
+  assert.equal(titleOf("/multi"), "Multijoueur");
+});

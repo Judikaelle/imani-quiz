@@ -641,3 +641,90 @@ export const soloAnswer = sqliteTable(
   // conflit à ignorer.
   (t) => [uniqueIndex("solo_answer_question").on(t.soloSessionId, t.questionId)],
 );
+
+/**
+ * Le mode Multijoueur : une partie de deux à huit joueurs, à côté du duel.
+ *
+ * Trois tables neuves plutôt qu'un élargissement de duel_session, câblée à deux
+ * jusque dans ses colonnes (hostReady/guestReady, hostAvatar/guestAvatar, les
+ * votes du projecteur). La rendre plurielle aurait voulu réécrire des colonnes
+ * qui portent l'historique des parties — et le reveal, qui en dépend le plus,
+ * se retravaille à part. Ici, ni projecteur ni votes : la partie se finit sur
+ * un classement.
+ *
+ * Le déroulé est celui du duel, colonne pour colonne : départ daté par le
+ * serveur, correction côté serveur, arbitre gardé par currentIndex.
+ */
+export const partie = sqliteTable("partie", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  code: text("code").notNull().unique(),
+  /** Qui a créé la salle : c'est lui qui lance, et qui arbitre en priorité. */
+  hostUsername: text("host_username").notNull(),
+  questionIds: text("question_ids", { mode: "json" }).notNull().$type<string[]>(),
+  mode: text("mode", { enum: ["qcm", "libre"] }).notNull().default("qcm"),
+  timerSeconds: integer("timer_seconds").notNull().default(15),
+  theme: text("theme"),
+  status: text("status", { enum: ["waiting", "playing", "finished", "abandoned"] })
+    .notNull()
+    .default("waiting"),
+  currentIndex: integer("current_index").notNull().default(0),
+  questionStartedAt: integer("question_started_at", { mode: "timestamp" }),
+  /**
+   * La question que le projecteur montre, pour tout le monde à la fois — même
+   * raison qu'en duel : on le regarde ensemble, et c'est le meneur qui le
+   * fait avancer (voir peutMenerLeReveal).
+   */
+  revealIndex: integer("reveal_index").notNull().default(0),
+  /** Le départ de cette question au projecteur : les temps se comptent de là, sur tous les écrans. */
+  revealStartedAt: integer("reveal_started_at", { mode: "timestamp" }),
+  createdAt: integer("created_at", { mode: "timestamp" })
+    .notNull()
+    .default(sql`(unixepoch())`),
+});
+
+export const partieJoueur = sqliteTable(
+  "partie_joueur",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    partieId: text("partie_id")
+      .notNull()
+      .references(() => partie.id, { onDelete: "cascade" }),
+    username: text("username").notNull(),
+    avatar: text("avatar"),
+    /**
+     * Parti en cours de route. La ligne reste — ses réponses comptent au
+     * classement — mais on ne l'attend plus pour fermer une question.
+     */
+    abandonne: integer("abandonne", { mode: "boolean" }).notNull().default(false),
+    /** En millisecondes : l'ordre d'arrivée départage deux entrées dans la même seconde. */
+    joinedAtMs: integer("joined_at_ms").notNull(),
+  },
+  (t) => [uniqueIndex("partie_joueur_unique").on(t.partieId, t.username)],
+);
+
+/** Même forme que duel_answer — voir ses commentaires, colonne par colonne. */
+export const partieReponse = sqliteTable(
+  "partie_reponse",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    partieId: text("partie_id")
+      .notNull()
+      .references(() => partie.id, { onDelete: "cascade" }),
+    username: text("username").notNull(),
+    questionId: text("question_id").notNull(),
+    correct: integer("correct", { mode: "boolean" }).notNull(),
+    choice: text("choice"),
+    confidence: text("confidence", { enum: ["low", "unsure", "medium", "high", "certain"] }),
+    answeredAtMs: integer("answered_at_ms").notNull(),
+    stakedAtMs: integer("staked_at_ms"),
+    createdAt: integer("created_at", { mode: "timestamp" })
+      .notNull()
+      .default(sql`(unixepoch())`),
+  },
+  (t) => [
+    index("partie_reponse_partie").on(t.partieId),
+    uniqueIndex("partie_reponse_unique").on(t.partieId, t.username, t.questionId),
+  ],
+);

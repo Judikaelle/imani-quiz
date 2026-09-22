@@ -1,0 +1,268 @@
+import { rareteDe, type Rarete } from "@/lib/reveal/rarete";
+import type { Confidence } from "@/lib/quiz/confidence";
+
+/**
+ * Le projecteur à plusieurs, sans rendu : ce qu'une question raconte, et
+ * quand chaque temps tombe.
+ *
+ * Tout est déduit des réponses, jamais tiré au hasard : les écrans de huit
+ * joueurs regardent la même question au même instant, et doivent y voir les
+ * mêmes vedettes, les mêmes stickers, la même rareté. C'est la règle que
+ * `pickFor` et `rarete.ts` tiennent déjà pour le duel.
+ *
+ * Trois temps par question, dans cet ordre : la foule (les tuiles), une ou
+ * deux vedettes, puis le classement qui bouge — et la course, entre les deux
+ * derniers, seulement quand la vitesse a départagé de peu.
+ */
+
+export interface ReponseVue {
+  correct: boolean;
+  choice: string | null;
+  ms: number;
+  confidence: Confidence | null;
+}
+
+/** Ce que le projecteur sait d'une question, une fois la partie finie. */
+export interface QuestionAuProjecteur {
+  questionId: string;
+  answer: string;
+  choices: string[] | null;
+  reponses: Record<string, ReponseVue | undefined>;
+  /** Ce que cette question a rapporté à chacun, net de la saignée. */
+  points: Record<string, number>;
+  /** Le score après cette question, par joueur. */
+  cumul: Record<string, number>;
+  /** Qui a pris le point de vitesse, s'il est tombé. */
+  vitesse: string | null;
+}
+
+export interface Autocollant {
+  titre: string;
+  sous: string;
+  rarete: Rarete;
+}
+
+export interface Vedette {
+  username: string;
+  sticker: Autocollant;
+}
+
+export interface Histoire {
+  vedettes: Vedette[];
+  /** Collé sur l'énoncé : personne, ou tout le monde. */
+  surEnonce: Autocollant | null;
+  /** Collé sur une tuile : la mauvaise réponse qu'une majorité a suivie. */
+  troupeau: { choice: string; sticker: Autocollant } | null;
+  /** Deux bonnes réponses à moins d'une seconde : la course vaut d'être montée. */
+  photoFinish: boolean;
+}
+
+/** Au-delà, la vitesse n'a rien départagé de serré : la course n'apprendrait rien. */
+export const ECART_PHOTO_FINISH_MS = 1_000;
+
+/** Les deux certitudes qui font d'une erreur un pari perdu. */
+const GROS_PARIS: Confidence[] = ["certain", "high"];
+
+function autocollant(questionId: string, titre: string, sous: string, qui = ""): Autocollant {
+  return { titre, sous, rarete: rareteDe(`multi:${questionId}:${titre}:${qui}`) };
+}
+
+/**
+ * Ce que la question raconte.
+ *
+ * Les vedettes sont au plus deux, par ordre d'intérêt : l'isolé qui avait
+ * raison contre tous, le pari perdu le plus lourd, le plus rapide des justes.
+ * Faute d'histoire, celui qui a le plus marqué — le projecteur montre
+ * toujours quelqu'un, sauf quand personne n'a rien marqué.
+ *
+ * `partis` : qui a quitté la partie. Ses réponses comptent pour la foule — il
+ * a bien fait partie du troupeau —, mais il n'est jamais mis en vedette : on
+ * braquerait le projecteur sur une chaise vide.
+ */
+export function histoireDe(q: QuestionAuProjecteur, joueurs: string[], partis: string[] = []): Histoire {
+  const repondants = joueurs.filter((u) => q.reponses[u]);
+  // On compte sur ceux qui ont répondu : un joueur parti en cours de route
+  // n'empêche pas un carton plein, ni ne grossit un troupeau.
+  const n = repondants.length;
+  const justes = repondants.filter((u) => q.reponses[u]!.correct);
+  const faux = repondants.filter((u) => !q.reponses[u]!.correct);
+
+  let surEnonce: Autocollant | null = null;
+  if (justes.length === 0) surEnonce = autocollant(q.questionId, "Hécatombe", "Personne ne l'a eue");
+  else if (n >= 2 && justes.length === n) surEnonce = autocollant(q.questionId, "Carton plein", "Tout le monde a bon");
+
+  let troupeau: Histoire["troupeau"] = null;
+  const parChoix = new Map<string, number>();
+  for (const u of faux) {
+    const c = q.reponses[u]!.choice;
+    if (c) parChoix.set(c, (parChoix.get(c) ?? 0) + 1);
+  }
+  const [choixDuTroupeau, taille] = [...parChoix].sort((a, b) => b[1] - a[1])[0] ?? [null, 0];
+  if (choixDuTroupeau && taille >= 2 && taille >= Math.ceil(n / 2)) {
+    troupeau = {
+      choice: choixDuTroupeau,
+      sticker: autocollant(q.questionId, "Le troupeau", `${taille} au même endroit, à tort`),
+    };
+  }
+
+  const vedettes: Vedette[] = [];
+  const ajouter = (username: string, titre: string, sous: string) => {
+    if (vedettes.length >= 2 || partis.includes(username) || vedettes.some((v) => v.username === username)) return;
+    vedettes.push({ username, sticker: autocollant(q.questionId, titre, sous, username) });
+  };
+
+  if (justes.length === 1 && n >= 3) ajouter(justes[0], "Envers et contre tous", "La seule bonne réponse");
+
+  const parieurs = faux
+    .filter((u) => GROS_PARIS.includes(q.reponses[u]!.confidence as Confidence))
+    .sort((a, b) => {
+      const ca = GROS_PARIS.indexOf(q.reponses[a]!.confidence as Confidence);
+      const cb = GROS_PARIS.indexOf(q.reponses[b]!.confidence as Confidence);
+      return ca - cb || q.reponses[a]!.ms - q.reponses[b]!.ms;
+    });
+  if (parieurs[0]) ajouter(parieurs[0], "Pari perdu", "Tout misé, et raté");
+
+  if (q.vitesse) ajouter(q.vitesse, "Éclair", "La plus vive des bonnes réponses");
+
+  if (vedettes.length === 0 && justes.length > 0) {
+    const gains = (u: string) => q.points[u] ?? 0;
+    const meilleur = justes.filter((u) => !partis.includes(u)).sort((a, b) => gains(b) - gains(a) || q.reponses[a]!.ms - q.reponses[b]!.ms)[0];
+    if (meilleur) ajouter(meilleur, "Joli coup", "Le meilleur score de la question");
+  }
+
+  const temps = justes.map((u) => q.reponses[u]!.ms).sort((a, b) => a - b);
+  const photoFinish = temps.length >= 2 && temps[1] - temps[0] < ECART_PHOTO_FINISH_MS;
+
+  return { vedettes, surEnonce, troupeau, photoFinish };
+}
+
+/**
+ * Le rang de chacun pour un jeu de scores : 1 pour le premier, et deux scores
+ * égaux partagent leur rang — le suivant saute d'autant, comme au sport.
+ */
+export function rangsDe(scores: Record<string, number>, joueurs: string[]): Map<string, number> {
+  const tries = [...joueurs].sort((a, b) => (scores[b] ?? 0) - (scores[a] ?? 0));
+  const rangs = new Map<string, number>();
+  tries.forEach((u, i) => {
+    const precedent = tries[i - 1];
+    rangs.set(u, precedent !== undefined && (scores[precedent] ?? 0) === (scores[u] ?? 0) ? rangs.get(precedent)! : i + 1);
+  });
+  return rangs;
+}
+
+export interface Mouvement {
+  username: string;
+  avant: number;
+  apres: number;
+  rangAvant: number;
+  rangApres: number;
+}
+
+/**
+ * Le classement avant et après une question, et le sticker qui va avec.
+ *
+ * Un seul sticker par question, par ordre de priorité : la plus forte
+ * remontée (deux places au moins), sinon un changement de tête, sinon la
+ * plus forte chute. Plusieurs à la fois, on ne saurait plus où regarder.
+ *
+ * Avant la première question, il n'y a pas de classement : tout le monde
+ * partageait le rang 1 à zéro point, et « descendre » de là ne voudrait rien
+ * dire. On part donc du classement d'après, sans flèche ni sticker.
+ *
+ * Un joueur parti ne reçoit pas de sticker : sa chute n'est que la saignée de
+ * ses silences, et le montrer du doigt n'apprend rien à personne.
+ */
+export function mouvementsDe(
+  avant: Record<string, number> | null,
+  apres: Record<string, number>,
+  joueurs: string[],
+  questionId: string,
+  partis: string[] = [],
+): { lignes: Mouvement[]; premiere: boolean; sticker: (Autocollant & { username: string }) | null } {
+  const premiere = avant === null;
+  const rp = rangsDe(apres, joueurs);
+  const ra = avant ? rangsDe(avant, joueurs) : rp;
+  const lignes = joueurs.map((u) => ({
+    username: u,
+    avant: avant?.[u] ?? 0,
+    apres: apres[u] ?? 0,
+    rangAvant: ra.get(u)!,
+    rangApres: rp.get(u)!,
+  }));
+  const gain = (l: Mouvement) => l.rangAvant - l.rangApres;
+  const presents = lignes.filter((l) => !partis.includes(l.username));
+
+  const remontee = [...presents].sort((a, b) => gain(b) - gain(a))[0];
+  if (remontee && gain(remontee) >= 2) {
+    return {
+      lignes,
+      premiere,
+      sticker: { username: remontee.username, ...autocollant(questionId, "Remontada", `+${gain(remontee)} places`, remontee.username) },
+    };
+  }
+  // Seul en tête, et ne l'était pas. À la première question tout le monde
+  // part de zéro et partage le rang 1 : personne n'y « prend » la tête.
+  const tete = lignes.filter((l) => l.rangApres === 1);
+  if (tete.length === 1 && tete[0].rangAvant !== 1 && !partis.includes(tete[0].username)) {
+    return {
+      lignes,
+      premiere,
+      sticker: { username: tete[0].username, ...autocollant(questionId, "Nouveau leader", "La tête change de mains", tete[0].username) },
+    };
+  }
+  const chute = [...presents].sort((a, b) => gain(a) - gain(b))[0];
+  if (chute && gain(chute) <= -2) {
+    return {
+      lignes,
+      premiere,
+      sticker: { username: chute.username, ...autocollant(questionId, "Dégringolade", `${gain(chute)} places`, chute.username) },
+    };
+  }
+  return { lignes, premiere, sticker: null };
+}
+
+/**
+ * Quand chaque temps tombe, en millisecondes depuis le départ de la question.
+ *
+ * Calculée, pas réglée : elle dépend du nombre de joueurs — une figure tombe
+ * toutes les 140 ms — et de ce que la question raconte. Une question sans
+ * vedette saute ce temps ; sans photo-finish, la course n'a pas lieu.
+ */
+export interface Frise {
+  tuiles: number;
+  verdict: number;
+  vedettes: number | null;
+  course: number | null;
+  tableau: number;
+  gains: number;
+  reclassement: number;
+  stickerDuTableau: number;
+  fin: number;
+}
+
+export const CHUTE_PAR_FIGURE_MS = 140;
+
+export function friseDe(histoire: Histoire, nombreDeJoueurs: number): Frise {
+  const tuiles = 700;
+  const verdict = tuiles + nombreDeJoueurs * CHUTE_PAR_FIGURE_MS + 700;
+  let t = verdict + 1_600;
+  const vedettes = histoire.vedettes.length > 0 ? t : null;
+  if (vedettes !== null) t += 1_600 + histoire.vedettes.length * 900;
+  const course = histoire.photoFinish ? t : null;
+  if (course !== null) t += 2_800;
+  const tableau = t;
+  return {
+    tuiles,
+    verdict,
+    vedettes,
+    course,
+    tableau,
+    gains: tableau + 600,
+    reclassement: tableau + 1_400,
+    stickerDuTableau: tableau + 2_300,
+    fin: tableau + 3_200,
+  };
+}
+
+/** La pause après le dernier temps, avant que le meneur ne passe à la suite. */
+export const PAUSE_APRES_LA_QUESTION_MS = 2_500;

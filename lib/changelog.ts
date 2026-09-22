@@ -136,6 +136,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.43.0",
+    date: "2026-09-22",
+    heure: "00:54",
+    pousseur: "Tony",
+    title: "On joue à huit",
+    entries: [
+      { kind: "ajout", text: "**Un nouveau mode, Multijoueur : de deux à huit, les mêmes questions en même temps.** On crée une partie, on partage le code — ou les autres rejoignent le dernier salon ouvert —, chacun choisit sa figure, et l'hôte lance dès qu'il a quelqu'un en face. Les questions se jouent exactement comme en duel : l'énoncé qui s'écrit, la certitude qui engage, la saignée passé le chrono. Un bandeau de figures montre qui réfléchit, qui s'évalue et qui a fini, sans rien dévoiler des réponses." },
+      { kind: "ajout", text: "**Un projecteur pensé pour la foule.** Chaque question se rejoue en trois temps : les figures tombent sur la proposition qu'elles ont choisie, puis la bonne s'allume ; une ou deux vedettes ont droit à leur carte et à leur sticker ; enfin le classement se réordonne sous vos yeux. Quand deux bonnes réponses se jouent à moins d'une seconde, une course départage le photo-finish. L'hôte mène, et chacun peut filer au classement de son côté." },
+      { kind: "ajout", text: "**Des stickers de groupe** — Envers et contre tous, Le troupeau, Éclair, Hécatombe, Carton plein, Remontada, Nouveau leader, Dégringolade — avec leurs raretés, collés sur la personne, la tuile ou la ligne qu'ils concernent. Un joueur parti n'est jamais montré du doigt." },
+      { kind: "ajout", text: "**La partie se termine sur un classement** — un podium, le tableau des points, des bonnes réponses et du temps moyen, le cahier de classe (une gommette par joueur et par question), puis chaque question avec sa réponse et qui l'a trouvée." },
+      { kind: "ajout", text: "**Des bots pour jouer seul, ou compléter la table.** La porte « Avec des bots » installe sept bots, chacun son caractère — Bip, rapide ; Pixel, qui le talonne ; Watt, qui parie toujours à fond ; Boulon et Octet, qui suivent le troupeau ; Circuit, lent mais rarement piégé ; Rouille, qui oublie parfois de répondre. Assez pour que le projecteur ait toujours quelque chose à raconter. Au salon, l'hôte en ajoute ou en retire." },
+      { kind: "ajout", text: "**Quitter une partie à plusieurs ne l'arrête pas** : les autres continuent sans attendre, et on figure quand même au classement. Elle ne s'arrête que s'il ne reste qu'une personne." },
+      { kind: "changement", text: "**Le point de vitesse garde sa règle à plusieurs** : il départage des bonnes réponses, il ne paie pas la course. Il faut être au moins deux à avoir juste, et il va au plus rapide — personne s'ils sont ex æquo. À égalité de points, le classement départage aux bonnes réponses, puis au temps moyen." },
+      { kind: "changement", text: "Outillage : le panneau de question du duel devient un composant partagé avec le Multijoueur, sans changer de rendu. **Trois tables et deux colonnes nouvelles dans la base de jeu (migrations 0006 et 0007, purement additives) : à appliquer avec `npm run db:migrate` avant de déployer.**" },
+    ],
+  },
+  {
     version: "0.42.0",
     date: "2026-09-21",
     heure: "21:17",

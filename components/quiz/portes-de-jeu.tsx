@@ -64,17 +64,19 @@ export function PorteDeJeu({
 
 /** La même porte, mais celle du bot — même dessin partout, donc écrite une fois. */
 export function PorteContreLeBot({
+  titre = "Contre le bot",
   note,
   enCours,
   onClick,
 }: {
+  titre?: string;
   note: string;
   enCours: boolean;
   onClick: () => void;
 }) {
   return (
     <PorteDeJeu
-      titre="Contre le bot"
+      titre={titre}
       note={note}
       teinte="var(--card)"
       bordure="var(--border)"
@@ -121,6 +123,18 @@ export function IconePlayoffs() {
       <path d="M8 21h8M12 17v4" />
       <path d="M6 4h12v6a6 6 0 0 1-12 0z" />
       <path d="M6 6H3v2a4 4 0 0 0 3 3.9M18 6h3v2a4 4 0 0 1-3 3.9" />
+    </svg>
+  );
+}
+
+/** Plusieurs silhouettes : le mode Multijoueur. */
+export function IconeMulti() {
+  return (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2a1c00" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="9" cy="8" r="3.2" />
+      <path d="M3 20a6 6 0 0 1 12 0" />
+      <circle cx="17" cy="9" r="2.6" />
+      <path d="M16 14.2a5 5 0 0 1 5.5 5" />
     </svg>
   );
 }

@@ -27,7 +27,7 @@ const ACCUEIL: Destination = { href: "/", label: "Menu" };
 const JOUER: Destination = { href: "/jouer", label: "Jouer" };
 
 /** Les écrans que porte /jouer, et qui y retournent plutôt qu'au menu. */
-const ECRANS_JEU = new Set(["/duel", "/duel/match", "/solo"]);
+const ECRANS_JEU = new Set(["/duel", "/duel/match", "/multi", "/solo"]);
 
 /**
  * Une salle de duel : /duel/<id>, mais ni /duel/match ni /duel/stats, qui sont
@@ -45,6 +45,8 @@ const estSalleMatch = (pathname: string) => /^\/duel\/match\/[^/]+$/.test(pathna
  * Une séance d'entraînement : /solo/<id>, mais pas son bilan, qui vit une
  * adresse plus loin et ne s'abandonne pas — il n'y a plus rien à quitter.
  */
+/** Une salle de partie à plusieurs : /multi/<id>. */
+export const estSalleMulti = (pathname: string) => /^\/multi\/[^/]+$/.test(pathname);
 export const estSeanceSolo = (pathname: string) => /^\/solo\/[^/]+$/.test(pathname);
 
 /**
@@ -57,6 +59,7 @@ export function parentOf(pathname: string): Destination | null {
   if (pathname === "/" || pathname.startsWith("/login")) return null;
   if (estSalleMatch(pathname)) return { href: "/duel/match", label: "Playoffs" };
   if (estSalleDuel(pathname)) return { href: "/duel", label: "Duel" };
+  if (estSalleMulti(pathname)) return { href: "/multi", label: "Multijoueur" };
   if (pathname.startsWith("/solo/")) return { href: "/solo", label: "Entraînement" };
   // Les trois modes vivent sous Jouer : y revenir rend le choix qu'on vient
   // de faire, et non le menu d'où l'on était parti deux écrans plus tôt.
@@ -71,7 +74,7 @@ export function parentOf(pathname: string): Destination | null {
  * aucune conséquence et demander confirmation serait une friction gratuite.
  */
 export function isInGame(pathname: string): boolean {
-  return estSalleMatch(pathname) || estSalleDuel(pathname) || estSeanceSolo(pathname);
+  return estSalleMatch(pathname) || estSalleDuel(pathname) || estSalleMulti(pathname) || estSeanceSolo(pathname);
 }
 
 /**
@@ -87,6 +90,7 @@ const TITRES: Record<string, string> = {
   "/jouer": "Jouer",
   "/duel": "Duel",
   "/duel/match": "Playoffs",
+  "/multi": "Multijoueur",
   "/duel/stats": "Statistiques",
   "/duel/erreurs": "Mes erreurs",
   "/solo": "Entraînement",
@@ -101,6 +105,7 @@ export function titleOf(pathname: string): string {
   if (connu) return connu;
   if (estSalleMatch(pathname)) return "Salon des Playoffs";
   if (estSalleDuel(pathname)) return "Salon du duel";
+  if (estSalleMulti(pathname)) return "Partie à plusieurs";
   if (estSeanceSolo(pathname)) return "Séance d'entraînement";
   if (pathname.endsWith("/recap")) return "Bilan de la séance";
   return "Tricky Quiz";
@@ -114,13 +119,15 @@ export function titleOf(pathname: string): string {
  * le composant permet de vérifier qu'un écran du menu — /duel/match, qui a
  * la forme d'une salle sans en être une — n'abandonne rien du tout.
  */
-export type AbandonTarget = { kind: "duel" | "match"; id: string };
+export type AbandonTarget = { kind: "duel" | "match" | "multi"; id: string };
 
 export function abandonTargetOf(pathname: string): AbandonTarget | null {
   const match = /^\/duel\/match\/([^/]+)$/.exec(pathname);
   if (match) return { kind: "match", id: match[1] };
   const duel = /^\/duel\/([^/]+)$/.exec(pathname);
   if (duel && estSalleDuel(pathname)) return { kind: "duel", id: duel[1] };
+  const multi = /^\/multi\/([^/]+)$/.exec(pathname);
+  if (multi) return { kind: "multi", id: multi[1] };
   return null;
 }
 
