@@ -6,7 +6,7 @@ import { navTransition } from "@/lib/nav/transition";
 /**
  * Le choix du mode de jeu.
  *
- * Les trois modes vivaient en tête du menu principal, devant les écrans de
+ * Les modes vivaient en tête du menu principal, devant les écrans de
  * service — options, statistiques, erreurs, nouveautés. Sept entrées à lire
  * pour en choisir une, alors qu'on arrive presque toujours pour jouer. Les
  * regrouper laisse au menu la question qu'il pose vraiment : jouer, ou autre
@@ -22,7 +22,7 @@ export default async function JouerPage() {
         <div className="flex flex-col gap-10">
           <div className="duel-drop">
             <p className="mb-2 text-[0.7rem] font-black uppercase tracking-[0.3em] text-muted-foreground">
-              À deux, ou seul
+              À plusieurs, ou seul
             </p>
             <h1 className="candy-title duel-boing text-6xl leading-[0.9] sm:text-7xl" style={{ color: "var(--candy-gold)" }}>
               Jouer
@@ -44,7 +44,7 @@ export default async function JouerPage() {
             >
               <span className="candy-joker text-[7rem] leading-none">🎲</span>
               <span className="candy-title text-4xl" style={{ color: "var(--candy-p2)" }}>
-                Trois modes
+                Quatre modes
               </span>
             </div>
           </div>

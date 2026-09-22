@@ -1,4 +1,5 @@
 import { demoDisplayName, isDemoUsername } from "@/lib/auth/demo";
+import { caractereDe } from "@/lib/multi/bots";
 
 /**
  * Account names are stored lowercase ("pierre", "tony"); the duel shows them
@@ -11,6 +12,9 @@ import { demoDisplayName, isDemoUsername } from "@/lib/auth/demo";
 export function playerName(username: string | null | undefined): string {
   if (!username) return "Adversaire";
   if (username === "bot") return "🤖 Bot";
+  // Les bots du Multijoueur ont chacun un nom : à sept, « Bot » ne dirait plus qui a fait quoi.
+  const bot = caractereDe(username);
+  if (bot) return `🤖 ${bot.nom}`;
   if (isDemoUsername(username)) return demoDisplayName(username) ?? "Invité";
   return username.charAt(0).toUpperCase() + username.slice(1);
 }

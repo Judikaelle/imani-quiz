@@ -72,5 +72,6 @@ export function ListeDuMenu({ entrees, etiquette }: { entrees: EntreeMenu[]; eti
 export const MODES_DE_JEU: EntreeMenu[] = [
   { href: "/duel", icon: "⚔️", label: "Duel", aside: "une manche", background: "var(--candy-p1)", border: "var(--candy-p1-deep)", teinte: true },
   { href: "/duel/match", icon: "🏆", label: "Playoffs", aside: "BO3 · BO5 · BO7", background: "var(--candy-magic)", border: "var(--candy-p1-deep)", teinte: true },
+  { href: "/multi", icon: "🎉", label: "Multijoueur", aside: "de 2 à 8", background: "var(--candy-p2)", border: "var(--candy-p2-deep)", teinte: true },
   { href: "/solo", icon: "🎯", label: "Entraînement", aside: "seul, à ton rythme", background: "var(--candy-win)", border: "var(--candy-win-deep)", teinte: true },
 ];

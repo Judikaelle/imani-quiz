@@ -42,7 +42,7 @@ function IconEye({ off }: { off: boolean }) {
  * c'est même là qu'il devient indispensable, puisqu'on ne peut plus le lire
  * pour le recopier.
  */
-function CodeCard({ code }: { code: string }) {
+export function CodeCard({ code }: { code: string }) {
   // Initialiseur gardé pour le SSR, même forme que le curseur de volume de
   // duel-play.tsx, qui s'exécute lui aussi au rendu serveur.
   // Même réglage que celui de l'écran Options — une seule clé, lue ici au montage.
@@ -177,7 +177,7 @@ function Slot({
  * est retenu sur l'appareil et proposé d'emblée, pour que ce soit un geste
  * facultatif plutôt qu'une case à remplir avant chaque duel.
  */
-function AvatarPicker({ chosen, onPick }: { chosen: string | null; onPick: (id: string) => void }) {
+export function AvatarPicker({ chosen, onPick }: { chosen: string | null; onPick: (id: string) => void }) {
   return (
     <div className="flex flex-col items-center gap-2">
       <p className="text-[0.65rem] font-black uppercase tracking-[0.25em] text-muted-foreground">Ta figure</p>

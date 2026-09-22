@@ -1,0 +1,263 @@
+import { and, desc, eq, gt, inArray, like, notLike } from "drizzle-orm";
+import { DEMO_USERNAME_PREFIX, isDemoUsername } from "@/lib/auth/demo";
+import type { DrizzleDb } from "@/lib/db/client";
+import { partie, partieJoueur } from "@/lib/db/schema";
+import { isAvatarId } from "@/lib/duel/avatars";
+import { DUEL_COUNTDOWN_SECONDS, DUEL_TIMER_SECONDS } from "@/lib/duel/chrono";
+import { codeUnique } from "@/lib/duel/code";
+import { getDuelDb } from "@/lib/duel/db";
+import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
+import { codeNormalise } from "@/lib/duel/entree";
+import { lectureDe } from "@/lib/duel/lecture";
+import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
+import { CARACTERES, estBot, prochainBot, usernameDuBot } from "@/lib/multi/bots";
+import {
+  deciderEntreeMulti,
+  joueursActifs,
+  MULTI_MAX_JOUEURS,
+  MULTI_MIN_JOUEURS,
+  partieSArreteApresDepart,
+  salleOuverte,
+} from "@/lib/multi/regles";
+
+/**
+ * Le salon d'une partie à plusieurs : la créer, y entrer, choisir sa figure,
+ * la lancer, la quitter.
+ *
+ * Mêmes précautions que le salon du duel (lib/duel/salle.ts), et pour les
+ * mêmes raisons : chaque fonction est une action serveur, donc une adresse
+ * qu'on peut appeler à la main, et vérifie elle-même qui la demande.
+ */
+
+export type RejoindrePartieResult = { id: string } | { error: "not_found" | "full" };
+
+export interface CreerPartieOptions {
+  count?: number;
+  timerSeconds?: number;
+  theme?: string | null;
+  /** Des bots à la table dès la création — pour jouer seul, ou voir le projecteur à huit. */
+  bots?: number;
+}
+
+/** La partie, et ses joueurs — mais seulement pour quelqu'un qui en fait partie. */
+export async function partiePourJoueur(db: DrizzleDb, partieId: string, username: string) {
+  const ligne = await db.select().from(partie).where(eq(partie.id, partieId)).get();
+  if (!ligne) return null;
+  const joueurs = await joueursDe(db, partieId);
+  if (!joueurs.some((j) => j.username === username)) return null;
+  return { partie: ligne, joueurs };
+}
+
+export async function joueursDe(db: DrizzleDb, partieId: string) {
+  return db
+    .select()
+    .from(partieJoueur)
+    .where(eq(partieJoueur.partieId, partieId))
+    .orderBy(partieJoueur.joinedAtMs, partieJoueur.id)
+    .all();
+}
+
+export async function creerPartie(hote: string, options: CreerPartieOptions = {}) {
+  const { count = 10, timerSeconds = DUEL_TIMER_SECONDS, theme = null, bots = 0 } = options;
+  // Les comptes de démonstration jouent sur leur petit lot de questions,
+  // jamais sur le contenu — voir lib/duel/demo-questions.ts.
+  const demo = isDemoUsername(hote);
+  const questionIds = demo ? pickDemoQuestionIds(count) : await pickDuelQuestions(count, "qcm", theme);
+  if (questionIds.length === 0) throw new Error("Aucune question disponible pour ce thème.");
+  const db = getDuelDb();
+  const code = await codeUnique(
+    async (c) => !!(await db.select({ id: partie.id }).from(partie).where(eq(partie.code, c)).get()),
+    "partie",
+  );
+  const ligne = await db
+    .insert(partie)
+    .values({ code, hostUsername: hote, questionIds, mode: "qcm", timerSeconds, theme: demo ? null : theme })
+    .returning()
+    .get();
+  const maintenant = Date.now();
+  await db
+    .insert(partieJoueur)
+    .values([
+      { partieId: ligne.id, username: hote, joinedAtMs: maintenant },
+      // Arrivés une milliseconde après l'hôte, chacun la sienne : l'ordre du
+      // salon est celui des caractères.
+      ...CARACTERES.slice(0, Math.max(0, Math.min(bots, MULTI_MAX_JOUEURS - 1))).map((c, i) => ({
+        partieId: ligne.id,
+        username: usernameDuBot(c.id),
+        avatar: c.avatar,
+        joinedAtMs: maintenant + 1 + i,
+      })),
+    ])
+    .run();
+  return { id: ligne.id, code: ligne.code };
+}
+
+async function entrer(db: DrizzleDb, salle: typeof partie.$inferSelect | undefined, arrivant: string): Promise<RejoindrePartieResult> {
+  const joueurs = salle ? await joueursDe(db, salle.id) : [];
+  const entree = deciderEntreeMulti(salle, joueurs, arrivant);
+  if (entree.quoi === "introuvable") return { error: "not_found" };
+  if (entree.quoi === "complet") return { error: "full" };
+  if (entree.quoi === "prendre-une-place") {
+    // L'index unique (partie, joueur) rend le double clic sans effet.
+    await db
+      .insert(partieJoueur)
+      .values({ partieId: salle!.id, username: arrivant, joinedAtMs: Date.now() })
+      .onConflictDoNothing()
+      .run();
+  }
+  return { id: salle!.id };
+}
+
+export async function rejoindrePartie(code: string, arrivant: string): Promise<RejoindrePartieResult> {
+  const db = getDuelDb();
+  const salle = await db.select().from(partie).where(eq(partie.code, codeNormalise(code))).get();
+  return entrer(db, salle, arrivant);
+}
+
+/** Un salon plus vieux que ça a été oublié ouvert : on n'y fait plus entrer personne sans son code. */
+const AGE_MAX_D_UN_SALON_MS = 60 * 60 * 1000;
+/** Assez pour trouver une place quand les plus récents sont pleins. */
+const SALONS_REGARDES = 20;
+
+/**
+ * Sans code : un salon récent qui attend encore — voir salleOuverte.
+ *
+ * Même cloison que le duel entre comptes de démonstration et comptes réels :
+ * une démonstration ne tombe jamais dans la partie de vrais joueurs.
+ */
+export async function rejoindreDernierePartie(arrivant: string): Promise<RejoindrePartieResult> {
+  const db = getDuelDb();
+  const motif = `${DEMO_USERNAME_PREFIX}%`;
+  const salles = await db
+    .select()
+    .from(partie)
+    .where(
+      and(
+        eq(partie.status, "waiting"),
+        gt(partie.createdAt, new Date(Date.now() - AGE_MAX_D_UN_SALON_MS)),
+        isDemoUsername(arrivant) ? like(partie.hostUsername, motif) : notLike(partie.hostUsername, motif),
+      ),
+    )
+    .orderBy(desc(partie.createdAt))
+    .limit(SALONS_REGARDES)
+    .all();
+  if (salles.length === 0) return { error: "not_found" };
+  const inscrits = await db
+    .select({ partieId: partieJoueur.partieId, username: partieJoueur.username })
+    .from(partieJoueur)
+    .where(inArray(partieJoueur.partieId, salles.map((s) => s.id)))
+    .all();
+  const id = salleOuverte(
+    salles.map((s) => ({ id: s.id, joueurs: inscrits.filter((i) => i.partieId === s.id).map((i) => i.username) })),
+    arrivant,
+  );
+  // Tous pleins : on le dit, plutôt que « aucun salon ».
+  if (!id) return { error: "full" };
+  return entrer(db, salles.find((s) => s.id === id), arrivant);
+}
+
+export async function choisirAvatarMulti(partieId: string, username: string, avatarId: string) {
+  if (!isAvatarId(avatarId)) return;
+  const db = getDuelDb();
+  const lue = await partiePourJoueur(db, partieId, username);
+  if (!lue || lue.partie.status !== "waiting") return;
+  await db
+    .update(partieJoueur)
+    .set({ avatar: avatarId })
+    .where(and(eq(partieJoueur.partieId, partieId), eq(partieJoueur.username, username)))
+    .run();
+}
+
+/** L'hôte fait entrer un bot de plus, tant que le salon a de la place. */
+export async function ajouterBot(partieId: string, username: string) {
+  const db = getDuelDb();
+  const lue = await partiePourJoueur(db, partieId, username);
+  if (!lue || lue.partie.status !== "waiting" || lue.partie.hostUsername !== username) return;
+  if (lue.joueurs.length >= MULTI_MAX_JOUEURS) return;
+  const bot = prochainBot(lue.joueurs.map((j) => j.username));
+  if (!bot) return;
+  await db
+    .insert(partieJoueur)
+    .values({ partieId, username: usernameDuBot(bot.id), avatar: bot.avatar, joinedAtMs: Date.now() })
+    .onConflictDoNothing()
+    .run();
+}
+
+/** …et en fait sortir un. Seulement un bot : l'hôte ne met personne dehors. */
+export async function retirerBot(partieId: string, username: string, bot: string) {
+  if (!estBot(bot)) return;
+  const db = getDuelDb();
+  const lue = await partiePourJoueur(db, partieId, username);
+  if (!lue || lue.partie.status !== "waiting" || lue.partie.hostUsername !== username) return;
+  await db
+    .delete(partieJoueur)
+    .where(and(eq(partieJoueur.partieId, partieId), eq(partieJoueur.username, bot)))
+    .run();
+}
+
+/**
+ * L'hôte lance, dès qu'il a quelqu'un en face.
+ *
+ * Pas de « tous prêts » comme en duel : à huit, attendre le dernier bouton
+ * bloque sept personnes pour une. Le départ est daté comme en duel —
+ * décompte puis temps de lecture de la première question.
+ */
+export async function lancerPartie(partieId: string, username: string) {
+  const db = getDuelDb();
+  const lue = await partiePourJoueur(db, partieId, username);
+  if (!lue || lue.partie.status !== "waiting" || lue.partie.hostUsername !== username) return;
+  if (joueursActifs(lue.joueurs).length < MULTI_MIN_JOUEURS) return;
+  const premiere = lue.partie.questionIds[0];
+  const enonce = (await getQuestionsByIds([premiere])).get(premiere)?.question ?? "";
+  await db
+    .update(partie)
+    .set({
+      status: "playing" as const,
+      questionStartedAt: new Date(Date.now() + DUEL_COUNTDOWN_SECONDS * 1000 + lectureDe(enonce)),
+    })
+    .where(and(eq(partie.id, partieId), eq(partie.status, "waiting")))
+    .run();
+}
+
+/**
+ * Quitter la partie.
+ *
+ * Dans le salon, on s'en va simplement — et si c'est l'hôte, le salon ferme :
+ * personne d'autre ne pourrait le lancer. En jeu, le joueur est marqué parti
+ * et la partie continue sans lui ; elle ne s'arrête que s'il ne reste plus
+ * qu'une personne, qui n'aurait plus personne à affronter — ou plus aucun
+ * humain : des bots ne jouent pas pour une salle vide.
+ */
+export async function quitterPartie(partieId: string, username: string) {
+  const db = getDuelDb();
+  const lue = await partiePourJoueur(db, partieId, username);
+  if (!lue) return;
+  const { partie: p, joueurs } = lue;
+
+  if (p.status === "waiting") {
+    if (p.hostUsername === username) {
+      await db.update(partie).set({ status: "abandoned" as const }).where(eq(partie.id, partieId)).run();
+    } else {
+      await db
+        .delete(partieJoueur)
+        .where(and(eq(partieJoueur.partieId, partieId), eq(partieJoueur.username, username)))
+        .run();
+    }
+    return;
+  }
+  if (p.status !== "playing") return;
+
+  await db
+    .update(partieJoueur)
+    .set({ abandonne: true })
+    .where(and(eq(partieJoueur.partieId, partieId), eq(partieJoueur.username, username)))
+    .run();
+  const restants = joueursActifs(joueurs).filter((u) => u !== username);
+  if (partieSArreteApresDepart(restants)) {
+    await db
+      .update(partie)
+      .set({ status: "abandoned" as const })
+      .where(and(eq(partie.id, partieId), eq(partie.status, "playing")))
+      .run();
+  }
+}

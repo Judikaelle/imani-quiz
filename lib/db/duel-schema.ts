@@ -11,4 +11,14 @@
  * demanderait de dupliquer les types partagés, et la frontière qui compte est
  * celle du droit d'écriture, pas celle du fichier.
  */
-export { appError, duelAnswer, duelMatch, duelSession, soloAnswer, soloSession } from "./schema";
+export {
+  appError,
+  duelAnswer,
+  duelMatch,
+  duelSession,
+  partie,
+  partieJoueur,
+  partieReponse,
+  soloAnswer,
+  soloSession,
+} from "./schema";
