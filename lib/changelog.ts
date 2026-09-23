@@ -136,6 +136,31 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.45.0",
+    date: "2026-09-23",
+    heure: "16:18",
+    pousseur: "Tony",
+    title: "Les Playoffs s'ouvrent à plusieurs",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Un nouveau format pour le Multijoueur : les Playoffs, meilleur des 3, 5 ou 7 manches, de deux à huit joueurs.** Depuis l'écran Multijoueur, un lien mène à un salon de match — code à partager, figures, bots à régler — où l'effectif se fige pour tout le match dès que l'hôte lance. Chaque manche se joue exactement comme une partie rapide, projecteur compris, et se conclut sur son propre classement avant d'enchaîner.",
+      },
+      {
+        kind: "ajout",
+        text: "**Le thème de chaque manche se règle comme au duel** : tiré au hasard et révélé au fil de l'eau, ou choisi manche par manche — le programme reste secret jusqu'à ce que la manche commence, même pour qui l'a composé.",
+      },
+      {
+        kind: "ajout",
+        text: "**Qui quitte une manche n'est pas ré-invité aux suivantes** — le match continue sans lui, comme une partie rapide, mais son départ compte pour de bon plutôt que d'une manche à l'autre.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage : `MultiPlay` gagne les mêmes prises que `DuelPlay` pour s'insérer dans un match (badge, pied de page, abandon, fin de projecteur) — sans rien changer pour une partie rapide. **Deux tables neuves et deux colonnes sur `partie` (migration 0008, purement additive) : à appliquer avec `npm run db:migrate` avant de déployer.**",
+      },
+    ],
+  },
+  {
     version: "0.44.1",
     date: "2026-09-23",
     heure: "15:30",

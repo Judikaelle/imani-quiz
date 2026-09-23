@@ -57,6 +57,13 @@
       "when": 1790029459596,
       "tag": "0007_reveal-multijoueur",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1790171150561,
+      "tag": "0008_playoffs-multi",
+      "breakpoints": true
     }
   ]
 }
