@@ -136,6 +136,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.44.1",
+    date: "2026-09-23",
+    heure: "15:30",
+    pousseur: "Tony",
+    title: "Des bots à la table n'empêchent plus d'inviter",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Choisir des bots en créant une partie ne lance plus la partie toute seule.** La version du matin le faisait dès qu'il y avait de quoi jouer — pratique pour jouer seul, mais ça fermait la porte à qui rejoignait ensuite : un salon à trois bots n'accueillait plus jamais personne d'autre, alors qu'il restait cinq places. « Lancer la partie » crée maintenant toujours le salon et s'arrête là, quel que soit le nombre de bots choisi ; c'est l'hôte qui décide quand tout le monde est là.",
+      },
+    ],
+  },
+  {
     version: "0.44.0",
     date: "2026-09-23",
     heure: "14:33",
