@@ -98,18 +98,59 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
 });
 
 /**
- * Seul, avec sept bots choisis à la création : la table pleine, et la partie
- * démarre tout de suite — sans passer par le salon.
+ * Des bots à la création laissent de la place — quelqu'un peut encore
+ * rejoindre, avant que l'hôte ne lance.
  *
- * C'est le geste que l'écran de création promet : régler la partie, puis
- * lancer en un clic. Avec au moins un bot il y a déjà de quoi jouer, donc
- * creerEtLancerPartieAction lance dans la foulée — voir lib/multi/salle.ts.
- * C'est aussi la seule façon d'avoir huit joueurs dans un parcours, et c'est
- * à huit que la mise en page du projecteur se juge. Les bots répondent à
- * leur heure, sur le sondage de l'hôte : la partie avance sans personne
- * d'autre.
+ * Régression du 23 septembre 2026 : un premier essai faisait démarrer la
+ * partie toute seule dès qu'un bot était choisi à la création, dans l'idée
+ * que c'était toujours assez pour jouer. Vrai, mais ça fermait la porte à
+ * qui arrivait ensuite — la table restait ouverte à l'écran, mais plus
+ * personne n'y entrait jamais. Choisir des bots à la création n'est donc
+ * qu'un réglage de la table : ça ne lance rien. Le départ reste un geste du
+ * salon, au moment choisi par l'hôte.
  */
-test("réglages puis lancer, avec sept bots : la partie démarre tout de suite", async ({ page }) => {
+test("des bots à la création n'empêchent pas quelqu'un de rejoindre ensuite", async ({ browser }) => {
+  test.setTimeout(120_000);
+  const [hoteCtx, inviteCtx] = await Promise.all([browser.newContext(), browser.newContext()]);
+  const [hote, invite] = await Promise.all([hoteCtx.newPage(), inviteCtx.newPage()]);
+
+  await seConnecter(hote, "Pierre", "pierre");
+  await seConnecter(invite, "Tony", "tony");
+
+  await hote.goto("/multi");
+  await cran(hote, "Questions", "5").click();
+  await cran(hote, "Bots à la table", "3").click();
+  await hote.getByRole("button", { name: "Lancer la partie" }).click();
+
+  // Des bots à table, mais toujours au salon — et de la place pour quatre de plus.
+  await expect(hote.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+  await expect(hote.getByText("4/8 joueurs")).toBeVisible();
+
+  const code = (await hote.locator(".duel-wobble").textContent())?.trim() ?? "";
+  await invite.goto("/multi");
+  await invite.getByLabel("Code de la partie").fill(code);
+  await invite.getByRole("button", { name: "Rejoindre" }).click();
+  await expect(invite.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+  await expect(hote.getByText("5/8 joueurs")).toBeVisible({ timeout: 20_000 });
+  await expect(hote.getByText("Tony")).toBeVisible();
+
+  // C'est l'hôte qui décide, et lui seul — un geste au salon, pas à la création.
+  await hote.getByRole("button", { name: "Lancer la partie" }).click();
+  await expect(hote.getByText("Question 1/5")).toBeVisible({ timeout: 30_000 });
+  await expect(invite.getByText("Question 1/5")).toBeVisible({ timeout: 30_000 });
+
+  await Promise.all([hoteCtx.close(), inviteCtx.close()]);
+});
+
+/**
+ * Seul, avec sept bots choisis à la création : la table pleine dès le salon,
+ * et le projecteur à huit.
+ *
+ * C'est la seule façon d'avoir huit joueurs dans un parcours, et c'est à
+ * huit que la mise en page du projecteur se juge. Les bots répondent à leur
+ * heure, sur le sondage de l'hôte : la partie avance sans personne d'autre.
+ */
+test("sept bots à la création, lancée depuis le salon : le projecteur à huit", async ({ page }) => {
   test.setTimeout(240_000);
   await seConnecter(page, "Pierre", "pierre");
   await page.goto("/multi");
@@ -117,9 +158,10 @@ test("réglages puis lancer, avec sept bots : la partie démarre tout de suite",
   await cran(page, "Bots à la table", "7").click();
   await page.getByRole("button", { name: "Lancer la partie" }).click();
 
-  // Aucun salon à traverser : on est déjà en train de jouer.
-  await expect(page.getByText("Question 1/5")).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByRole("heading", { name: "Salon" })).toHaveCount(0);
+  // La table est pleine, mais rien ne commence sans l'hôte.
+  await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("8/8 joueurs")).toBeVisible();
+  await page.getByRole("button", { name: "Lancer la partie" }).click();
 
   for (let tour = 1; tour <= 5; tour++) {
     await repondreSansAttendre(page);
@@ -140,12 +182,11 @@ test("réglages puis lancer, avec sept bots : la partie démarre tout de suite",
 
 /**
  * Sans bot à la création : on atterrit dans un salon qui attend, comme avant
- * — et l'hôte peut toujours y régler sa table à la main, avant de lancer.
+ * — et l'hôte y règle sa table à la main avant de lancer.
  *
- * C'est le même bouton « Lancer la partie » que le parcours précédent, mais
- * seul et sans bot, il ne peut rien démarrer : lancerPartie ne trouve qu'un
- * joueur actif et ne fait rien (voir creerEtLancerPartie). Le salon garde
- * donc son propre bouton pour lancer une fois la table prête.
+ * « Lancer la partie » crée toujours la salle et s'arrête là — voir
+ * lib/multi/salle.ts, creerPartie. Le salon garde donc son propre bouton du
+ * même nom pour lancer une fois la table prête.
  */
 test("sans bot, le salon attend — et garde ses boutons pour compléter la table", async ({ page }) => {
   test.setTimeout(120_000);
