@@ -43,7 +43,25 @@ import { useSondage } from "@/lib/reseau/sondage";
  * au lieu d'un adversaire, un hôte qui lance au lieu de deux « prêts », et un
  * classement au lieu du projecteur, qui se retravaille à part.
  */
-export function MultiPlay({ partieId, username }: { partieId: string; username: string }) {
+export function MultiPlay({
+  partieId,
+  username,
+  resultsBadge,
+  resultsFooter,
+  abandonAction,
+  onRevealDone,
+}: {
+  partieId: string;
+  username: string;
+  /** Affiché juste sous le titre du classement — les Playoffs y montrent l'issue de la manche. */
+  resultsBadge?: ReactNode;
+  /** Remplace le lien « Nouvelle partie » par défaut — les Playoffs y mènent à la manche suivante. */
+  resultsFooter?: ReactNode;
+  /** Remplace le quitterPartieAction par défaut — les Playoffs quittent le match entier, pas la seule manche. */
+  abandonAction?: (partieId: string) => void | Promise<void>;
+  /** Une fois le projecteur de CETTE manche joué — les Playoffs attendent ça avant d'afficher le score courant. */
+  onRevealDone?: () => void;
+}) {
   const [etat, setEtat] = useState<EtatDePartie | null>(null);
   const [sortieDemandee, setSortieDemandee] = useState(false);
   /** Le projecteur quitté pour soi seul : les autres le regardent encore. */
@@ -86,6 +104,13 @@ export function MultiPlay({ partieId, username }: { partieId: string; username: 
   const idle =
     etat?.status === "abandoned" || !!moiDansLaPartie?.abandonne || (fini && projecteurFini && resultats !== null);
   const { horsLigne } = useSondage<EtatDePartie>(`/api/multi/${partieId}`, setEtat, !idle);
+
+  // Re-signale à chaque rendu tant que le projecteur est fini ; l'appelant
+  // (les Playoffs, qui accumulent une Map par manche jouée) est idempotent —
+  // moins cher ici qu'une référence à mémoriser.
+  useEffect(() => {
+    if (fini && projecteurFini) onRevealDone?.();
+  }, [fini, projecteurFini, onRevealDone]);
 
   useEffect(() => {
     setPartieEnCours(statutEnJeu(etat?.status));
@@ -163,7 +188,7 @@ export function MultiPlay({ partieId, username }: { partieId: string; username: 
 
   const quitter = () => {
     setSortieDemandee(false);
-    envoyer(quitterPartieAction(partieId), "quitter");
+    envoyer(Promise.resolve((abandonAction ?? quitterPartieAction)(partieId)), "quitter");
   };
   const moi = etat.joueurs.find((j) => j.username === username);
 
@@ -200,7 +225,9 @@ export function MultiPlay({ partieId, username }: { partieId: string; username: 
         />,
       );
     }
-    return enveloppe(<Classement etat={{ ...etat, ...resultats }} username={username} />);
+    return enveloppe(
+      <Classement etat={{ ...etat, ...resultats }} username={username} badge={resultsBadge} footer={resultsFooter} />,
+    );
   }
 
   const autres = etat.joueurs.filter((j) => j.username !== username && !j.abandonne);
@@ -470,7 +497,17 @@ const PODIUM = [
 ] as const;
 const MEDAILLES = ["🥇", "🥈", "🥉"];
 
-function Classement({ etat, username }: { etat: EtatDePartie; username: string }) {
+function Classement({
+  etat,
+  username,
+  badge,
+  footer,
+}: {
+  etat: EtatDePartie;
+  username: string;
+  badge?: ReactNode;
+  footer?: ReactNode;
+}) {
   const classement = etat.classement ?? [];
   const avatarDe = (u: string) => etat.joueurs.find((j) => j.username === u)?.avatar ?? null;
   const partis = new Set(etat.joueurs.filter((j) => j.abandonne).map((j) => j.username));
@@ -482,10 +519,11 @@ function Classement({ etat, username }: { etat: EtatDePartie; username: string }
         {monRang === 1 ? "Victoire !" : "Classement"}
       </h1>
       {monRang !== undefined && (
-        <p className="mb-8 text-center text-sm font-bold text-muted-foreground">
+        <p className={`text-center text-sm font-bold text-muted-foreground ${badge ? "mb-4" : "mb-8"}`}>
           {monRang === 1 ? "En tête" : `${monRang}ᵉ place`} sur {classement.length}.
         </p>
       )}
+      {badge && <div className="mb-8 flex justify-center">{badge}</div>}
 
       <div className="mb-10 flex items-end justify-center gap-3">
         {PODIUM.map(({ place, hauteur, teinte }) => {
@@ -569,15 +607,17 @@ function Classement({ etat, username }: { etat: EtatDePartie; username: string }
       )}
 
       <div className="mt-10 flex justify-center">
-        <Link
-          href="/multi"
-          transitionTypes={[NAV_BACK]}
-          data-gamepad-default=""
-          className="candy-btn px-8 py-4 text-lg text-white"
-          style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
-        >
-          Nouvelle partie
-        </Link>
+        {footer ?? (
+          <Link
+            href="/multi"
+            transitionTypes={[NAV_BACK]}
+            data-gamepad-default=""
+            className="candy-btn px-8 py-4 text-lg text-white"
+            style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
+          >
+            Nouvelle partie
+          </Link>
+        )}
       </div>
     </div>
   );

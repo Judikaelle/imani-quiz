@@ -118,7 +118,12 @@ function spreadRandomly(slugs: string[], maxRounds: number): (string | null)[] {
  * round that hasn't started, a hand-picked programme stays as hidden from
  * the opponent as a drawn one.
  */
-async function resolveThemes(
+/**
+ * Exportée pour lib/multi/match.ts : ce calcul ne dépend ni du nombre de
+ * joueurs ni du moteur de manche, c'est le même tirage pour un duel ou pour
+ * une partie à huit. Réutilisée plutôt que recopiée.
+ */
+export async function resolveThemes(
   maxRounds: number,
   themeMode: MatchThemeMode,
   chosen: string[] | undefined,

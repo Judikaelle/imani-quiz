@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { abandonDuelAction } from "@/app/duel/actions";
 import { abandonDuelMatchAction } from "@/app/duel/match/actions";
 import { quitterPartieAction } from "@/app/multi/actions";
+import { quitterPartieMatchAction } from "@/app/multi/match/actions";
 import { IconBack, IconCompress, IconExpand, IconHome, IconVolume } from "@/components/ui/icons";
 import { readMaster, useMasterVolume, writeMaster } from "@/lib/audio";
 import { registerAdjustable } from "@/lib/gamepad/adjustable-registry";
@@ -67,6 +68,7 @@ export function SystemBar() {
     const cible = abandonTargetOf(pathname);
     if (!cible) return;
     if (cible.kind === "match") await abandonDuelMatchAction(cible.id);
+    else if (cible.kind === "multi-match") await quitterPartieMatchAction(cible.id);
     else if (cible.kind === "multi") await quitterPartieAction(cible.id);
     else await abandonDuelAction(cible.id);
   }, [pathname]);
@@ -184,7 +186,7 @@ export function SystemBar() {
             <p id="titre-abandon" className="candy-title mb-2 text-3xl">Quitter la partie ?</p>
             <p className="mb-7 text-sm text-muted-foreground">
               {/* À plusieurs, partir ne coûte qu'à soi : la partie continue. */}
-              {abandonTargetOf(pathname)?.kind === "multi"
+              {abandonTargetOf(pathname)?.kind === "multi" || abandonTargetOf(pathname)?.kind === "multi-match"
                 ? "Tu la quittes ; elle continue sans toi."
                 : "Elle sera abandonnée, et ton adversaire en sera averti."}
             </p>
