@@ -1,8 +1,9 @@
+import Link from "next/link";
 import { ViewTransition } from "react";
 import { MultiCreatePanel, MultiJoinPanel } from "@/components/multi/multi-create-join";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { getSessionUsername } from "@/lib/auth/session";
-import { navTransition } from "@/lib/nav/transition";
+import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
 import { listQuizThemes } from "@/lib/quiz/queries";
 
 export default async function MultiConfigPage() {
@@ -25,6 +26,22 @@ export default async function MultiConfigPage() {
         <div className="flex flex-col gap-4">
           <MultiCreatePanel themes={themes} />
           <MultiJoinPanel />
+
+          {/* Un lien, pas une tuile de plus dans Jouer : les Playoffs à
+              plusieurs restent une variante de ce mode-ci, pas un cinquième
+              mode à part. */}
+          <Link
+            href="/multi/match"
+            transitionTypes={[NAV_FORWARD]}
+            className="candy-panel flex items-center gap-3 p-4 transition hover:opacity-80"
+          >
+            <span className="text-2xl leading-none" aria-hidden="true">🏆</span>
+            <span className="flex-1">
+              <span className="block text-sm font-black">Jouer des Playoffs à plusieurs</span>
+              <span className="block text-xs text-muted-foreground">Meilleur des 3, 5 ou 7 manches, avec le même roster du début à la fin.</span>
+            </span>
+            <span aria-hidden="true" className="text-muted-foreground">→</span>
+          </Link>
         </div>
       </div>
     </ViewTransition>

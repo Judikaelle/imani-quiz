@@ -655,7 +655,9 @@ export const soloAnswer = sqliteTable(
  * Le déroulé est celui du duel, colonne pour colonne : départ daté par le
  * serveur, correction côté serveur, arbitre gardé par currentIndex.
  */
-export const partie = sqliteTable("partie", {
+export const partie = sqliteTable(
+  "partie",
+  {
   id: text("id")
     .primaryKey()
     .$defaultFn(() => crypto.randomUUID()),
@@ -679,10 +681,21 @@ export const partie = sqliteTable("partie", {
   revealIndex: integer("reveal_index").notNull().default(0),
   /** Le départ de cette question au projecteur : les temps se comptent de là, sur tous les écrans. */
   revealStartedAt: integer("reveal_started_at", { mode: "timestamp" }),
+  // Posée quand cette partie est une manche de Playoffs à plusieurs plutôt
+  // qu'une partie rapide — même convention que duel_session.matchId/matchRound.
+  // Voir lib/multi/match.ts.
+  matchId: text("match_id").references(() => partieMatch.id, { onDelete: "cascade" }),
+  matchRound: integer("match_round"),
   createdAt: integer("created_at", { mode: "timestamp" })
     .notNull()
     .default(sql`(unixepoch())`),
-});
+  },
+  // Même garantie que duel_session_match_round : NULL ne collisionne jamais
+  // (chaque partie rapide a matchId NULL), donc seules les vraies manches
+  // sont contraintes — et c'est ce qui rend sûre la création concurrente
+  // de « la manche suivante » par l'arbitre du match.
+  (t) => [uniqueIndex("partie_match_round").on(t.matchId, t.matchRound)],
+);
 
 export const partieJoueur = sqliteTable(
   "partie_joueur",
@@ -727,4 +740,61 @@ export const partieReponse = sqliteTable(
     index("partie_reponse_partie").on(t.partieId),
     uniqueIndex("partie_reponse_unique").on(t.partieId, t.username, t.questionId),
   ],
+);
+
+/**
+ * Les Playoffs à plusieurs : un match n'est pas un moteur de jeu à part,
+ * c'est une suite de `partie` ordinaires reliées par ce qui dépasse une
+ * seule manche — même découpage que duel_match pour le duel.
+ *
+ * Un écart de fond, cependant : une duel_session sert de salon à elle-même
+ * (la manche 1 est créée avec l'adversaire encore absent, et se remplit
+ * quand il rejoint), ce qui marche parce qu'il n'y a qu'une place à remplir.
+ * Une partie à plusieurs ne peut pas faire ça — voir partieMatchJoueur,
+ * juste en dessous, qui est le salon du MATCH, avant toute manche.
+ */
+export const partieMatch = sqliteTable("partie_match", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  code: text("code").notNull().unique(),
+  hostUsername: text("host_username").notNull(),
+  maxRounds: integer("max_rounds").notNull().default(3),
+  roundQuestions: integer("round_questions").notNull().default(5),
+  // Un slug par manche, longueur fixée à maxRounds — null pour une manche
+  // culture générale mixte, même convention que duel_match.themes. Tiré
+  // côté serveur et jamais envoyé pour une manche qui n'a pas commencé.
+  themes: text("themes", { mode: "json" }).notNull().$type<(string | null)[]>(),
+  mode: text("mode", { enum: ["qcm", "libre"] }).notNull().default("qcm"),
+  timerSeconds: integer("timer_seconds").notNull().default(15),
+  status: text("status", { enum: ["waiting", "playing", "finished", "abandoned"] })
+    .notNull()
+    .default("waiting"),
+  createdAt: integer("created_at", { mode: "timestamp" })
+    .notNull()
+    .default(sql`(unixepoch())`),
+});
+
+/**
+ * Le salon du match — le pendant de partie_joueur, mais qui vit au niveau du
+ * match et pas d'une manche : c'est ici qu'on rejoint par code, choisit sa
+ * figure et règle les bots, avant que l'hôte ne lance la manche 1.
+ *
+ * `abandonne` : qui quitte en cours de match n'est pas réinscrit aux manches
+ * suivantes — creerMancheDuMatch (lib/multi/match.ts) ne sème que les lignes
+ * qui n'ont pas ce drapeau.
+ */
+export const partieMatchJoueur = sqliteTable(
+  "partie_match_joueur",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    matchId: text("match_id")
+      .notNull()
+      .references(() => partieMatch.id, { onDelete: "cascade" }),
+    username: text("username").notNull(),
+    avatar: text("avatar"),
+    abandonne: integer("abandonne", { mode: "boolean" }).notNull().default(false),
+    joinedAtMs: integer("joined_at_ms").notNull(),
+  },
+  (t) => [uniqueIndex("partie_match_joueur_unique").on(t.matchId, t.username)],
 );

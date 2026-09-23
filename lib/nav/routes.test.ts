@@ -125,3 +125,18 @@ test("la partie à plusieurs : sa salle remonte à son écran, et la quitter se 
   assert.equal(abandonTargetOf("/multi"), null);
   assert.equal(titleOf("/multi"), "Multijoueur");
 });
+
+test("les Playoffs à plusieurs : /multi/match n'est pas une salle, sa salle si", () => {
+  // /multi/match a la forme d'une salle de partie rapide (/multi/<id>) sans
+  // en être une : c'est l'écran de création des Playoffs.
+  assert.equal(isInGame("/multi/match"), false);
+  assert.equal(abandonTargetOf("/multi/match"), null);
+  assert.deepEqual(parentOf("/multi/match"), { href: "/multi", label: "Multijoueur" });
+  assert.equal(titleOf("/multi/match"), "Playoffs à plusieurs");
+
+  // Sa salle, elle, une fois le match créé.
+  assert.equal(isInGame("/multi/match/abc-123"), true);
+  assert.deepEqual(abandonTargetOf("/multi/match/abc-123"), { kind: "multi-match", id: "abc-123" });
+  assert.deepEqual(parentOf("/multi/match/abc-123"), { href: "/multi/match", label: "Playoffs à plusieurs" });
+  assert.equal(titleOf("/multi/match/abc-123"), "Salon des Playoffs à plusieurs");
+});

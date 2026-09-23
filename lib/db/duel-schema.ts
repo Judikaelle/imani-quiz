@@ -18,6 +18,8 @@ export {
   duelSession,
   partie,
   partieJoueur,
+  partieMatch,
+  partieMatchJoueur,
   partieReponse,
   soloAnswer,
   soloSession,
