@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { creerEtLancerPartieAction, rejoindrePartieAction } from "@/app/multi/actions";
+import { creerPartieAction, rejoindrePartieAction } from "@/app/multi/actions";
 import { Crans } from "@/components/quiz/crans";
 import { MatieresPicker } from "@/components/quiz/matieres-picker";
 import { IconeMulti, PorteDeJeu } from "@/components/quiz/portes-de-jeu";
@@ -22,9 +22,11 @@ const BOT_COUNTS = [0, 1, 3, MULTI_MAX_JOUEURS - 1];
  * Créer une partie à plusieurs, ou en rejoindre une.
  *
  * Un seul geste : on choisit ses réglages — questions, temps, matière, et le
- * nombre de bots à la table — puis on lance. Avec au moins un bot, la partie
- * démarre tout de suite (voir creerEtLancerPartieAction) ; sans bot, elle
- * s'ouvre en salon comme avant, le temps qu'un code circule.
+ * nombre de bots à la table — puis on lance. « Lancer la partie » crée
+ * toujours la salle et s'arrête là, quel que soit le nombre de bots : elle
+ * s'ouvre en salon, le temps qu'un code circule. Démarrer aussitôt aurait
+ * fermé la porte à qui rejoint après coup — un salon à trois bots n'aurait
+ * plus jamais accueilli personne d'autre, alors qu'il reste cinq places.
  */
 export function MultiCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
   const router = useRouter();
@@ -39,7 +41,7 @@ export function MultiCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
     setError(null);
     startTransition(async () => {
       try {
-        const { id } = await creerEtLancerPartieAction({ count, timerSeconds, theme, bots });
+        const { id } = await creerPartieAction({ count, timerSeconds, theme, bots });
         router.push(`/multi/${id}`, { transitionTypes: [NAV_FORWARD] });
       } catch {
         setError("Aucune question disponible pour ce thème — essaie un autre réglage.");
@@ -48,6 +50,16 @@ export function MultiCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
   };
 
   const resume = `${count} questions · ${timerSeconds} s · ${bots > 0 ? `${bots} bot${bots > 1 ? "s" : ""}` : "sans bot"} · ${libelleDesMatieres(theme, (slug) => themes.find((t) => t.slug === slug)?.name)}`;
+  // Ce que la porte promet, une fois les bots assis : encore de la place pour
+  // du monde, ou déjà la table pleine — jamais « ça démarre », puisque ça
+  // n'arrive qu'au salon, d'un geste qu'on choisit.
+  const placesRestantes = MULTI_MAX_JOUEURS - 1 - bots;
+  const note =
+    bots === 0
+      ? "Tu reçois un code à partager — jusqu'à huit personnes."
+      : placesRestantes > 0
+        ? `Tu reçois un code à partager — encore ${placesRestantes} place${placesRestantes > 1 ? "s" : ""}.`
+        : "La table est pleine ; tu lances quand tu veux, depuis le salon.";
 
   return (
     <div className="flex flex-col gap-4">
@@ -68,11 +80,7 @@ export function MultiCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
 
       <PorteDeJeu
         titre="Lancer la partie"
-        note={
-          bots > 0
-            ? "Ça démarre tout de suite, avec toi et tes bots."
-            : "Tu reçois un code à partager — jusqu'à huit personnes."
-        }
+        note={note}
         resume={resume}
         teinte="var(--candy-gold)"
         bordure="#b8860b"
