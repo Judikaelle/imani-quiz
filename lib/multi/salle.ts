@@ -220,6 +220,22 @@ export async function lancerPartie(partieId: string, username: string) {
 }
 
 /**
+ * Crée la partie et la lance dans la foulée, si elle peut déjà commencer.
+ *
+ * Un seul geste pour l'écran de création : on choisit ses réglages, puis on
+ * lance. Avec des bots, ça suffit à démarrer tout de suite — creerPartie les
+ * a déjà assis à la table avant que lancerPartie ne compte les joueurs actifs.
+ * Sans bot, lancerPartie ne trouve que l'hôte et ne fait rien : la partie
+ * reste « waiting », et l'écran de salon prend le relais comme avant, avec
+ * son propre bouton pour lancer une fois que quelqu'un a rejoint.
+ */
+export async function creerEtLancerPartie(hote: string, options: CreerPartieOptions = {}) {
+  const { id, code } = await creerPartie(hote, options);
+  await lancerPartie(id, hote);
+  return { id, code };
+}
+
+/**
  * Quitter la partie.
  *
  * Dans le salon, on s'en va simplement — et si c'est l'hôte, le salon ferme :

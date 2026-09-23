@@ -23,7 +23,7 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
   await a.getByRole("link", { name: /Multijoueur/ }).click();
   await expect(a.getByRole("heading", { name: "Multijoueur" })).toBeVisible({ timeout: 30_000 });
   await cran(a, "Questions", "5").click();
-  await a.getByRole("button", { name: /Créer une partie/ }).click();
+  await a.getByRole("button", { name: "Lancer la partie" }).click();
   await expect(a.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
 
   // Seul, l'hôte ne peut pas lancer.
@@ -98,29 +98,29 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
 });
 
 /**
- * Seul, avec sept bots : la table pleine, et le projecteur à huit.
+ * Seul, avec sept bots choisis à la création : la table pleine, et la partie
+ * démarre tout de suite — sans passer par le salon.
  *
- * C'est la seule façon d'avoir huit joueurs dans un parcours — et c'est à
- * huit que la mise en page du projecteur se juge. Les bots répondent à leur
- * heure, sur le sondage de l'hôte : la partie avance sans personne d'autre.
+ * C'est le geste que l'écran de création promet : régler la partie, puis
+ * lancer en un clic. Avec au moins un bot il y a déjà de quoi jouer, donc
+ * creerEtLancerPartieAction lance dans la foulée — voir lib/multi/salle.ts.
+ * C'est aussi la seule façon d'avoir huit joueurs dans un parcours, et c'est
+ * à huit que la mise en page du projecteur se juge. Les bots répondent à
+ * leur heure, sur le sondage de l'hôte : la partie avance sans personne
+ * d'autre.
  */
-test("une partie seul avec sept bots, du salon au classement", async ({ page }) => {
+test("réglages puis lancer, avec sept bots : la partie démarre tout de suite", async ({ page }) => {
   test.setTimeout(240_000);
   await seConnecter(page, "Pierre", "pierre");
   await page.goto("/multi");
   await cran(page, "Questions", "5").click();
-  await page.getByRole("button", { name: /Avec des bots/ }).click();
-  await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByText("8/8 joueurs")).toBeVisible();
-
-  // L'hôte règle sa table : un bot de moins, puis un de plus.
-  await page.getByRole("button", { name: "Retirer 🤖 Rouille" }).click();
-  await expect(page.getByText("7/8 joueurs")).toBeVisible({ timeout: 20_000 });
-  await page.getByRole("button", { name: /Ajouter un bot/ }).click();
-  await expect(page.getByText("8/8 joueurs")).toBeVisible({ timeout: 20_000 });
-  await expect(page.getByRole("button", { name: /Ajouter un bot/ })).toHaveCount(0);
-
+  await cran(page, "Bots à la table", "7").click();
   await page.getByRole("button", { name: "Lancer la partie" }).click();
+
+  // Aucun salon à traverser : on est déjà en train de jouer.
+  await expect(page.getByText("Question 1/5")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("heading", { name: "Salon" })).toHaveCount(0);
+
   for (let tour = 1; tour <= 5; tour++) {
     await repondreSansAttendre(page);
     // Le plus lent des bots répond avant la fin du chrono : on n'attend
@@ -136,4 +136,38 @@ test("une partie seul avec sept bots, du salon au classement", async ({ page }) 
   await page.getByRole("button", { name: "Passer au classement" }).click();
   await expect(page.locator("[data-classement]")).toHaveCount(8, { timeout: 20_000 });
   await expect(page.locator("[data-case]")).toHaveCount(40);
+});
+
+/**
+ * Sans bot à la création : on atterrit dans un salon qui attend, comme avant
+ * — et l'hôte peut toujours y régler sa table à la main, avant de lancer.
+ *
+ * C'est le même bouton « Lancer la partie » que le parcours précédent, mais
+ * seul et sans bot, il ne peut rien démarrer : lancerPartie ne trouve qu'un
+ * joueur actif et ne fait rien (voir creerEtLancerPartie). Le salon garde
+ * donc son propre bouton pour lancer une fois la table prête.
+ */
+test("sans bot, le salon attend — et garde ses boutons pour compléter la table", async ({ page }) => {
+  test.setTimeout(120_000);
+  await seConnecter(page, "Pierre", "pierre");
+  await page.goto("/multi");
+  await cran(page, "Questions", "5").click();
+  await page.getByRole("button", { name: "Lancer la partie" }).click();
+  await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("1/8 joueurs")).toBeVisible();
+
+  // On complète la table, un bot après l'autre.
+  for (let i = 0; i < 7; i++) await page.getByRole("button", { name: /Ajouter un bot/ }).click();
+  await expect(page.getByText("8/8 joueurs")).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByRole("button", { name: /Ajouter un bot/ })).toHaveCount(0);
+
+  // Un bot de moins, puis un de plus.
+  await page.getByRole("button", { name: "Retirer 🤖 Rouille" }).click();
+  await expect(page.getByText("7/8 joueurs")).toBeVisible({ timeout: 20_000 });
+  await page.getByRole("button", { name: /Ajouter un bot/ }).click();
+  await expect(page.getByText("8/8 joueurs")).toBeVisible({ timeout: 20_000 });
+
+  // Le bouton du salon, cette fois — la table est prête, à l'hôte de lancer.
+  await page.getByRole("button", { name: "Lancer la partie" }).click();
+  await expect(page.getByText("Question 1/5")).toBeVisible({ timeout: 30_000 });
 });

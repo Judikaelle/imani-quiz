@@ -136,6 +136,17 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.44.0",
+    date: "2026-09-23",
+    heure: "14:33",
+    pousseur: "Tony",
+    title: "Régler la partie, puis lancer",
+    entries: [
+      { kind: "changement", text: "**L'écran de création du Multijoueur tient en un seul geste.** Le nombre de bots à la table devient un réglage comme les autres — plus une porte à part, figée à sept — et un seul bouton, « Lancer la partie », le termine. Avec au moins un bot, la partie démarre aussitôt, sans passer par le salon ; sans bot, on retrouve le salon d'avant, le temps qu'un code circule." },
+      { kind: "changement", text: "**Le salon garde ses boutons**, pour qui préfère régler la table à la main — ajouter ou retirer un bot, attendre un code — avant de la lancer soi-même." },
+    ],
+  },
+  {
     version: "0.43.0",
     date: "2026-09-22",
     heure: "00:54",

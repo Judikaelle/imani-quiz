@@ -5,6 +5,7 @@ import { avancerReveal, miserMulti, repondreMulti } from "@/lib/multi/jeu";
 import {
   ajouterBot,
   choisirAvatarMulti,
+  creerEtLancerPartie,
   creerPartie,
   type CreerPartieOptions,
   lancerPartie,
@@ -24,6 +25,11 @@ async function requireUsername(): Promise<string> {
 
 export async function creerPartieAction(options?: CreerPartieOptions) {
   return creerPartie(await requireUsername(), options);
+}
+
+/** L'écran de création : les réglages d'abord, un seul bouton ensuite — voir creerEtLancerPartie. */
+export async function creerEtLancerPartieAction(options?: CreerPartieOptions) {
+  return creerEtLancerPartie(await requireUsername(), options);
 }
 
 /** Avec un code, cette salle-là ; sans, le dernier salon qui attend. */
