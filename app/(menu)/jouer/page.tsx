@@ -44,7 +44,7 @@ export default async function JouerPage() {
             >
               <span className="candy-joker text-[7rem] leading-none">🎲</span>
               <span className="candy-title text-4xl" style={{ color: "var(--candy-p2)" }}>
-                Quatre modes
+                Deux modes
               </span>
             </div>
           </div>

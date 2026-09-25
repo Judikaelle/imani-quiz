@@ -37,10 +37,19 @@ const inputClass =
  * salon (voir creerPartieMatch dans lib/multi/match.ts), pour les mêmes
  * raisons qu'une partie rapide : lancer dès qu'il y a de quoi jouer
  * fermerait la porte à qui rejoint ensuite.
+ *
+ * @param format Le nombre de manches, quand il est déjà choisi ailleurs.
+ *
+ * L'écran Multijoueur porte désormais le format en tête de sa configuration,
+ * et passe ici celui qu'on y a pris ; le panneau n'affiche alors pas ses
+ * propres cartes, qui feraient deux fois le même choix sur un seul écran.
+ * Laissé vide — c'est le cas de `/multi/match`, qui reste servi pour les liens
+ * directs — le panneau garde ses trois cartes et son état, comme avant.
  */
-export function MultiMatchCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
+export function MultiMatchCreatePanel({ themes, format }: { themes: ThemeWithCount[]; format?: number }) {
   const router = useRouter();
-  const [maxRounds, setMaxRounds] = useState(3);
+  const [maxRoundsLocal, setMaxRoundsLocal] = useState(3);
+  const maxRounds = format ?? maxRoundsLocal;
   const [roundQuestions, setRoundQuestions] = useState(5);
   const [timerSeconds, setTimerSeconds] = useState(15);
   const [bots, setBots] = useState(0);
@@ -77,6 +86,7 @@ export function MultiMatchCreatePanel({ themes }: { themes: ThemeWithCount[] }) 
   return (
     <div className="flex flex-col gap-4">
       {/* LE CHOIX QUI COMPTE, EN TROIS CARTES — voir DuelMatchCreatePanel. */}
+      {format === undefined && (
       <fieldset className="mb-4 border-0 p-0">
         <legend className="mb-2 text-[0.65rem] font-black uppercase tracking-[0.16em] text-muted-foreground">
           Le format
@@ -89,7 +99,7 @@ export function MultiMatchCreatePanel({ themes }: { themes: ThemeWithCount[] }) 
                 key={n}
                 type="button"
                 aria-pressed={choisi}
-                onClick={() => setMaxRounds(n)}
+                onClick={() => setMaxRoundsLocal(n)}
                 className="candy-card flex flex-col gap-1 p-4 text-left transition"
                 style={
                   choisi
@@ -115,6 +125,7 @@ export function MultiMatchCreatePanel({ themes }: { themes: ThemeWithCount[] }) 
           })}
         </div>
       </fieldset>
+      )}
 
       <RangeeDeReglages titre="Chaque manche">
         <Reglage nom="Questions" enveloppe="div">
