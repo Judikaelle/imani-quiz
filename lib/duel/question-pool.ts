@@ -105,6 +105,49 @@ export async function pickDuelQuestions(
 }
 
 /**
+ * Un lot de questions pour rallonger une partie déjà commencée.
+ *
+ * Voisine de pickDuelQuestions, et non un paramètre de plus, pour deux
+ * différences de fond :
+ *
+ * - **elle ne consulte pas la fenêtre de non-répétition.** C'est cela, lever
+ *   la fenêtre : à ce stade il reste une poignée de survivants qui ont vu ces
+ *   questions dans une partie PRÉCÉDENTE, il y a une heure, et une partie qui
+ *   ne s'arrête jamais est pire qu'une question revue. Deux balayages de
+ *   table en moins au passage — ni duel_session ni partie n'ont d'index sur
+ *   created_at, et les royales font grossir leur blob question_ids.
+ * - **elle ne retombe jamais sur le vivier entier.** Le `pool = horsMatch >= count ? … : tout`
+ *   de pickDuelQuestions rendrait vingt identifiants quand il en reste quinze
+ *   de frais, rejeux compris. Dans une même partie, un rejeu n'est pas une
+ *   question revue : c'est un tour cassé.
+ *
+ * Rend donc entre zéro et `taille` identifiants, tous absents de `dejaPosees`.
+ * Un tableau vide est un résultat, pas une panne.
+ */
+export async function lotHorsPartie(
+  taille: number,
+  mode: "qcm" | "libre",
+  theme: string | null,
+  dejaPosees: readonly string[],
+): Promise<string[]> {
+  const posees = new Set(dejaPosees);
+  // Une partie de démonstration reste dans son pool : c'est la même règle
+  // qu'à la création (voir creerPartie), et l'oublier donnerait à un compte
+  // de démo des questions que sa base ne porte pas.
+  if (dejaPosees.some(isDemoQuestionId)) {
+    return shuffled(DEMO_QUESTIONS.filter((q) => !posees.has(q.id)))
+      .slice(0, taille)
+      .map((q) => q.id);
+  }
+  const tout = (await collectQuestionIdsWithTypes(getDb())).filter(
+    (q) => q.mode === mode && matchesTheme(q.types, theme ?? "culture-generale"),
+  );
+  return shuffled(tout.filter((q) => !posees.has(q.id)))
+    .slice(0, taille)
+    .map((q) => q.id);
+}
+
+/**
  * Raw (unshuffled — choices keep their authored order) question rows by id,
  * for the duel's live state. Exported for lib/duel/match.ts.
  *

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import type { DrizzleDb } from "@/lib/db/client";
 import { duelSession, partie } from "@/lib/db/schema";
 import { seedThemes, useTestDb } from "@/lib/test-support/db";
-import { pickDuelQuestions } from "./question-pool";
+import { lotHorsPartie, pickDuelQuestions } from "./question-pool";
 
 let db: DrizzleDb;
 let cleanup: () => void;
@@ -81,5 +81,45 @@ describe("la fenêtre de non-répétition, à plusieurs aussi", () => {
       const tire = await pickDuelQuestions(5, "qcm", THEME, idsDuTheme.slice(5));
       assert.deepEqual([...tire].sort(), idsDuTheme.slice(0, 5), `essai ${essai} : une question d'une manche précédente est revenue`);
     }
+  });
+});
+
+describe("le lot qui rallonge une partie en cours", () => {
+  it("ne rend jamais une question déjà posée dans cette partie", async () => {
+    const lot = await lotHorsPartie(10, "qcm", THEME, idsDuTheme.slice(0, 6));
+    assert.deepEqual([...lot].sort(), idsDuTheme.slice(6), "le lot a repiqué dans ce qui était déjà posé");
+  });
+
+  it("rend moins que demandé plutôt que de repiocher", async () => {
+    // pickDuelQuestions retomberait ici sur le vivier entier et rendrait dix
+    // identifiants, dont des rejeux. Le tampon ne peut pas se le permettre.
+    const lot = await lotHorsPartie(10, "qcm", THEME, idsDuTheme.slice(0, 8));
+    assert.equal(lot.length, 2);
+  });
+
+  it("rend un tableau vide quand le vivier est à sec, et c'est un résultat", async () => {
+    assert.deepEqual(await lotHorsPartie(10, "qcm", THEME, idsDuTheme), []);
+  });
+
+  it("ne consulte pas la fenêtre de non-répétition", async () => {
+    // « Lever la fenêtre », c'est ne pas la regarder : les survivants ont vu
+    // ces questions dans une partie PRÉCÉDENTE, il y a une heure, et une
+    // partie qui ne s'arrête jamais est pire qu'une question revue.
+    await poserPartie("pierre", idsDuTheme.slice(0, 5), new Date(9_000));
+    const lot = await lotHorsPartie(5, "qcm", THEME, idsDuTheme.slice(5));
+    assert.deepEqual([...lot].sort(), idsDuTheme.slice(0, 5), "le lot a évité les questions d'une partie récente");
+  });
+
+  it("reste dans le pool de démonstration quand la partie en vient", async () => {
+    // Un compte de démo joue sur son propre lot, jamais sur le contenu : un
+    // rallongement qui irait chercher du vrai contenu au milieu d'une partie
+    // de démonstration lui donnerait des questions qu'elle ne sait pas servir.
+    const lot = await lotHorsPartie(3, "qcm", null, ["demo-1", "demo-2"]);
+    assert.equal(lot.length, 3);
+    assert.ok(
+      lot.every((id) => id.startsWith("demo-")),
+      `le lot est sorti du pool de démonstration : ${lot.join(", ")}`,
+    );
+    assert.ok(!lot.includes("demo-1") && !lot.includes("demo-2"));
   });
 });
