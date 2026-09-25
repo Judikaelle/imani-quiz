@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { duelContreLeBot, seConnecter } from "./parcours";
+import { cran, duelContreLeBot, seConnecter } from "./parcours";
 
 /**
  * Ce que fait le jeu quand ça se passe mal.
@@ -34,6 +34,35 @@ test("la connexion perdue se voit, et la reprise se fait toute seule", async ({ 
   // que ce soit — c'est tout l'objet du sondage qui ralentit sans renoncer.
   await page.unroute("**/api/duel/**");
   await expect(bandeau).toHaveCount(0, { timeout: 30_000 });
+});
+
+/**
+ * Le brouilleur du mode debug atteint bien une partie.
+ *
+ * Il remplaçait `fetch` dans l'onglet du debug, et le retirait en quittant la
+ * page : une partie ouverte dans un autre onglet ne le voyait pas, et une
+ * partie ouverte dans le même onglet l'avait déjà vu partir. Il ne pouvait
+ * donc rien brouiller du tout.
+ */
+test("le brouilleur du debug suit la navigation jusqu'à la partie, et se retire", async ({ page }) => {
+  await seConnecter(page, "Pierre", "pierre");
+  await page.goto("/debug?onglet=systeme");
+  await page.getByRole("button", { name: "Coupé", exact: true }).click();
+
+  // Une vraie navigation — la page de la partie se charge de zéro. La
+  // création passe (c'est une action serveur, pas un appel à /api/), mais le
+  // salon, lui, attend son sondage : il ne s'affiche pas, la bande si.
+  await page.goto("/duel");
+  await cran(page, "Questions", "5").click();
+  await page.getByRole("button", { name: "Contre le bot" }).click();
+  await page.waitForURL(/\/duel\/[0-9a-f-]{36}/, { timeout: 30_000 });
+  await expect(page.getByText(/Réseau brouillé/)).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText(/Connexion perdue/)).toBeVisible({ timeout: 30_000 });
+
+  // Le rétablir se fait d'où l'on est, sans retourner au debug.
+  await page.getByRole("button", { name: "Rétablir le réseau" }).click();
+  await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/Connexion perdue/)).toHaveCount(0, { timeout: 30_000 });
 });
 
 test("le journal des erreurs n'est pas une adresse publique", async ({ page, request }) => {

@@ -26,7 +26,7 @@ import type { DuelResultRow, DuelState, RevealVote } from "@/lib/duel/queries";
 import { activeGroup, debutDe, revealScript, shownAt, stepAt, stepBoundaries } from "@/lib/duel/reveal-script";
 import { justesRevelees } from "@/lib/reveal/comptes";
 import { contextesDuProjecteur } from "@/lib/reveal/contexte";
-import { apresDecollement, cleDeDecollement } from "@/lib/reveal/decollement";
+import { apresDecollement, cleDeDecollement, empiler } from "@/lib/reveal/decollement";
 import { classeDEntree } from "@/lib/reveal/entrees";
 import { rareteDuSticker } from "@/lib/reveal/rarete";
 import { macaronsRendus } from "@/lib/reveal/macarons";
@@ -401,9 +401,10 @@ export function DuelReveal({
    * révéler. « Indéfiniment » l'empêche même de se refermer.
    */
   const fenetreEffectiveMs = reglage.stickers.dureeIllimitee ? Infinity : Math.max(STINGER_MS, dureeAnimStinger);
-  // « Dernière question ! » est un sticker comme les autres : « indéfiniment »
-  // l'empêche de se refermer, lui aussi, et pas seulement l'annonce du verdict.
-  const finDuDernierAppelMs = reglage.stickers.dureeIllimitee ? Infinity : Math.max(bounds[1], dureeAnimStinger);
+  // « Dernière question ! » est une annonce, pas un sticker de jeu : elle se
+  // décolle toujours toute seule, « indéfiniment » ou non. Restée collée, elle
+  // couvrirait la dernière question pendant qu'elle se déroule.
+  const finDuDernierAppelMs = Math.max(bounds[1], dureeAnimStinger);
   /**
    * Deux façons de fermer la fenêtre, TOUTES DEUX bornées sur la même
    * fenêtre effective — jamais plus courte que l'animation.
@@ -449,7 +450,9 @@ export function DuelReveal({
    * Elle n'en ressort que décollée, jamais toute seule : chaque carte
    * empilée vaut donc, de fait, une durée illimitée.
    */
-  const [pile, setPile] = useState<{ id: string; title: string; subtitle: string; tone: string; joker: boolean; cote?: "mien" | "sien" }[]>([]);
+  /** Les cartes décollées de la pile, retenues sur-le-champ — voir l'effet ci-dessous. */
+  const decolleesDeLaPile = useRef(new Set<string>());
+  const [pile, setPile] = useState<readonly { id: string; title: string; subtitle: string; tone: string; joker: boolean; cote?: "mien" | "sien" }[]>([]);
   // Un délai nul sort l'écriture de l'état de l'effet lui-même — même schéma
   // que le décollage automatique du sticker — pour ne pas modifier un état
   // React en plein rendu.
@@ -460,7 +463,15 @@ export function DuelReveal({
     const id = cleDeDecollement(row.question.id, headlineCard.title);
     const carte = { id, ...headlineCard };
     const minuteur = window.setTimeout(() => {
-      setPile((avant) => (avant.some((c) => c.id === id) ? avant : [...avant, carte]));
+      // Une carte décollée n'y rentre plus — voir empiler. La liste est lue
+      // dans une référence, et non dans l'état : un minuteur programmé juste
+      // avant le décollement se déclenchait avant que React ait pris la
+      // nouvelle liste en compte, et remettait la carte avec l'ancienne.
+      // Le même tableau quand rien ne change : en rendre un neuf à chaque tic
+      // relançait le rendu du projecteur en continu, et une navigation — une
+      // transition, donc moins urgente — n'arrivait plus jamais à passer :
+      // le bouton du menu ne faisait plus rien.
+      setPile((avant) => empiler(avant, carte, decolleesDeLaPile.current));
     }, 0);
     return () => window.clearTimeout(minuteur);
   }, [reglage.stickers.empileALaQuestion, headlineCard, stickerFige, elapsedMs, debutDuSticker, row.question.id]);
@@ -600,6 +611,7 @@ export function DuelReveal({
       {lastCallOpen && (
         <Stinger
               entree={reglage.entrees.stickers}
+              vinyle={reglage.stickers.vinyle}
           key={DERNIERE_QUESTION}
           rarete={rareteDuSticker(reglage.stickers.rarete, cleDe(DERNIERE_QUESTION))}
           title={DERNIERE_QUESTION}
@@ -623,6 +635,7 @@ export function DuelReveal({
         ? pile.map((carte, rang) => (
             <Stinger
               entree={reglage.entrees.stickers}
+              vinyle={reglage.stickers.vinyle}
               key={carte.id}
               rarete={rareteDuSticker(reglage.stickers.rarete, carte.id)}
               title={carte.title}
@@ -634,13 +647,23 @@ export function DuelReveal({
               placement={placementEmpile(placements.stickers, rang)}
               decollable={decollable}
               depuisMs={dansLeBanc ? imageFigee : undefined}
-              onTear={() => setPile((avant) => avant.filter((c) => c.id !== carte.id))}
+              // En partie, elle reste à l'écran si le projecteur se termine
+              // sans qu'on l'ait décollée — voir lib/stickers/planche.ts.
+              persistant={dansLeBanc ? undefined : carte.id}
+              onTear={() => {
+                // Retenue comme décollée, sans quoi l'empilement la remettrait
+                // au tic suivant. Sa propre clé, et non celle de la question à
+                // l'écran : une carte empilée peut venir d'une question passée.
+                decolleesDeLaPile.current.add(carte.id);
+                setPile((avant) => avant.filter((c) => c.id !== carte.id));
+              }}
             />
           ))
         : stingerOpen &&
           headlineCard && (
             <Stinger
               entree={reglage.entrees.stickers}
+              vinyle={reglage.stickers.vinyle}
               key={headlineCard.title}
               // La graine est celle du décollement : la question et le titre,
               // que les deux écrans partagent — ils tirent donc la même rareté.
@@ -655,6 +678,7 @@ export function DuelReveal({
               decollable={decollable}
               depuisMs={stickerFige ? imageFigee : dansLeBanc ? elapsedMs - debutDuSticker : undefined}
               expire={stickerExpire}
+              persistant={dansLeBanc ? undefined : cleDe(headlineCard.title)}
               onTear={() => decoller(headlineCard.title)}
             />
           )}
@@ -1014,7 +1038,9 @@ export function DuelReveal({
         dans={dansLeBanc ? "cadre" : "ecran"}
       />
 
-      {!dansLeBanc && <CoucheDeMacarons macarons={macarons} placement={placements.macarons} apparence={apparenceDesMacarons} />}
+      {!dansLeBanc && (
+        <CoucheDeMacarons macarons={macarons} placement={placements.macarons} apparence={apparenceDesMacarons} question={row.question.id} />
+      )}
 
       {/* Sans raccourci au banc : l'espace y avance déjà le curseur, et les
           deux gestes se disputeraient la même touche. */}

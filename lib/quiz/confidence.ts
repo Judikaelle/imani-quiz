@@ -27,6 +27,19 @@ export const CONFIDENCE_LABEL = Object.fromEntries(
   CONFIDENCE_OPTIONS.map((o) => [o.value, `${o.emoji} ${o.label}`]),
 ) as Record<Confidence, string>;
 
+/**
+ * Vrai si la valeur est l'un des cinq niveaux.
+ *
+ * Une certitude arrive par une action serveur, donc d'une requête que
+ * n'importe qui peut fabriquer — le type `Confidence` ne dit rien de ce qui
+ * transite réellement. Une valeur inconnue passait jusqu'au barème, où
+ * `bareme[confidence]` rendait `undefined` : le total de la partie devenait
+ * NaN, pour les deux joueurs.
+ */
+export function estConfiance(valeur: unknown): valeur is Confidence {
+  return typeof valeur === "string" && CONFIDENCE_OPTIONS.some((o) => o.value === valeur);
+}
+
 /** Rank on the scale, 0 (lowest) to 4 — for anything that needs to compare two claims. */
 export const CONFIDENCE_RANK = Object.fromEntries(CONFIDENCE_OPTIONS.map((o, i) => [o.value, i])) as Record<
   Confidence,

@@ -2,11 +2,13 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { DUEL_STAKE_GRACE_SECONDS } from "@/lib/duel/chrono";
 import {
+  consequenceDuDepart,
   deciderEntreeMulti,
   doitArbitrerMulti,
   meneurDe,
   MULTI_MAX_JOUEURS,
   partieSArreteApresDepart,
+  peutLancerMancheSuivante,
   peutMenerLeReveal,
   questionCloseMulti,
   REPLI_DU_REVEAL_MS,
@@ -122,6 +124,35 @@ describe("qui mène le projecteur", () => {
   });
 });
 
+describe("lancer la manche suivante d'un Playoffs", () => {
+  const js = (hoteParti: boolean) => [
+    { username: "hote", abandonne: hoteParti },
+    { username: "b", abandonne: false },
+  ];
+  const classement = { status: "finished", revealIndex: 5, questionCount: 5, revealStartedAt: new Date(0) };
+
+  it("le meneur, dès que le classement est à l'écran", () => {
+    assert.equal(peutLancerMancheSuivante(classement, "hote", js(false), "hote", 1_000), true);
+  });
+
+  it("personne pendant les questions", () => {
+    assert.equal(peutLancerMancheSuivante({ ...classement, status: "playing" }, "hote", js(false), "hote", 1_000), false);
+  });
+
+  it("le meneur même pendant le projecteur des autres — passer au classement ne le saute que chez lui", () => {
+    const pendant = { ...classement, revealIndex: 2 };
+    assert.equal(peutLancerMancheSuivante(pendant, "hote", js(false), "hote", 1_000), true);
+    assert.equal(peutLancerMancheSuivante(pendant, "hote", js(false), "b", REPLI_DU_REVEAL_MS + 1), false);
+  });
+
+  it("les autres seulement après le délai de repli, et jamais un joueur parti", () => {
+    assert.equal(peutLancerMancheSuivante(classement, "hote", js(false), "b", 1_000), false);
+    assert.equal(peutLancerMancheSuivante(classement, "hote", js(false), "b", REPLI_DU_REVEAL_MS + 1), true);
+    assert.equal(peutLancerMancheSuivante(classement, "hote", js(true), "b", 1_000), true, "l'hôte parti, b mène");
+    assert.equal(peutLancerMancheSuivante(classement, "hote", js(true), "hote", REPLI_DU_REVEAL_MS + 1), false);
+  });
+});
+
 describe("rejoindre sans code", () => {
   const plein = Array.from({ length: MULTI_MAX_JOUEURS }, (_, i) => `j${i}`);
 
@@ -160,5 +191,18 @@ describe("les bots et la conduite de la partie", () => {
     assert.equal(partieSArreteApresDepart(["tony"]), true);
     assert.equal(partieSArreteApresDepart(["bot:bip", "bot:watt"]), true);
     assert.equal(partieSArreteApresDepart(["tony", "bot:bip"]), false);
+  });
+});
+
+describe("ce que la confirmation annonce en partant", () => {
+  it("l'hôte d'un salon le ferme pour tout le monde", () => {
+    assert.match(consequenceDuDepart("waiting", true, ["b"]), /Le salon fermera/);
+    assert.doesNotMatch(consequenceDuDepart("waiting", false, ["hote"]), /fermera/);
+  });
+
+  it("en jeu, la partie continue — sauf s'il ne resterait personne à affronter", () => {
+    assert.match(consequenceDuDepart("playing", true, ["b", "c"]), /continue sans toi/);
+    assert.match(consequenceDuDepart("playing", false, ["hote"]), /s'arrêtera/);
+    assert.match(consequenceDuDepart("playing", false, ["hote", "bot:rita"]), /continue sans toi/);
   });
 });

@@ -249,7 +249,7 @@ export function TourDeQuestion({
         <div className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center">
           <span
             key={countdown}
-            className="duel-boing candy-word text-[10rem] leading-none"
+            className="duel-pose candy-word text-[10rem] leading-none"
             style={{ ["--candy-tone" as string]: "var(--candy-gold)" }}
           >
             {countdown}
@@ -451,7 +451,7 @@ export function TourDeQuestion({
                         animationDelay: `${i * 80}ms`,
                         ...(chosen ? { background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" } : {}),
                       }}
-                      className={`duel-boing candy-btn flex flex-col items-center gap-1.5 px-1.5 py-4 disabled:cursor-default ${
+                      className={`duel-pose candy-btn flex flex-col items-center gap-1.5 px-1.5 py-4 disabled:cursor-default ${
                         chosen ? "text-white" : engage ? "bg-card/40 opacity-50" : "bg-card"
                       }`}
                     >

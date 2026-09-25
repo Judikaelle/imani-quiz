@@ -74,7 +74,7 @@
       "apparition": {
         "groupe": 1,
         "delaiMs": 120,
-        "animation": "duel-boing"
+        "animation": "duel-pose"
       },
       "position": {
         "x": 5,

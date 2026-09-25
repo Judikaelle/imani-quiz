@@ -366,6 +366,13 @@ export const duelSession = sqliteTable(
   // pas, et le code hérité de knowledge-base écrit dans cette table sans la
   // connaître. Absente, on retombe sur le réglage de l'appareil.
   revealTempo: text("reveal_tempo"),
+  // Fabriqué par le mode debug (une partie finie d'avance, une question
+  // jouée seule contre le bot) plutôt que joué. Ces parties sont de vraies
+  // lignes — c'est ce qui rend leur projecteur fidèle —, mais elles n'ont rien
+  // à faire dans l'historique, le bilan, les erreurs à rejouer, la fenêtre de
+  // non-répétition ni les statistiques de Hyphe : elles y figuraient toutes.
+  // Défaut à faux : le code hérité qui écrit ici sans la connaître reste juste.
+  debug: integer("debug", { mode: "boolean" }).notNull().default(false),
   createdAt: integer("created_at", { mode: "timestamp" })
     .notNull()
     .default(sql`(unixepoch())`),
@@ -797,4 +804,29 @@ export const partieMatchJoueur = sqliteTable(
     joinedAtMs: integer("joined_at_ms").notNull(),
   },
   (t) => [uniqueIndex("partie_match_joueur_unique").on(t.matchId, t.username)],
+);
+
+/**
+ * Les statistiques de Hyphe déjà envoyées : une ligne par joueur et par
+ * partie finie.
+ *
+ * Le navigateur les envoyait à l'écran de fin, gardé par un simple drapeau de
+ * composant : chaque réouverture d'une partie finie — depuis l'historique, ou
+ * en rechargeant la page — les renvoyait, et Hyphe comptait la même partie
+ * autant de fois. L'index unique fait de l'envoi un geste qui ne réussit
+ * qu'une fois, où qu'il parte. Voir lib/stats/envoi.ts.
+ */
+export const statsEnvoyees = sqliteTable(
+  "stats_envoyees",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    /** Le moteur de la partie : duel_session ou partie. */
+    genre: text("genre", { enum: ["duel", "partie"] }).notNull(),
+    partieId: text("partie_id").notNull(),
+    username: text("username").notNull(),
+    createdAt: integer("created_at", { mode: "timestamp" })
+      .notNull()
+      .default(sql`(unixepoch())`),
+  },
+  (t) => [uniqueIndex("stats_envoyees_unique").on(t.genre, t.partieId, t.username)],
 );

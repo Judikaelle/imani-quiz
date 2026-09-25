@@ -68,4 +68,13 @@ describe("engagerSolo — la certitude s'annonce avant le verdict", () => {
     await engagerSolo(id, JOUEUR, questionIds[0], "certain");
     assert.equal((await ligne(id, questionIds[0]))?.confidence, null);
   });
+
+  it("refuse une certitude qui n'est pas l'un des cinq niveaux", async () => {
+    const { engagerSolo, repondreSolo } = await import("./queries");
+    const { id, questionIds } = await seanceLancee();
+    await repondreSolo(id, JOUEUR, questionIds[0], "peu importe");
+    // Une requête fabriquée : le type ne protège de rien à l'exécution.
+    await engagerSolo(id, JOUEUR, questionIds[0], "absolument" as never);
+    assert.equal((await ligne(id, questionIds[0]))?.confidence, null);
+  });
 });

@@ -151,6 +151,36 @@ export function peutMenerLeReveal(
 }
 
 /**
+ * Ce joueur peut-il lancer la manche suivante d'un Playoffs ?
+ *
+ * La manche suivante ne naît plus d'elle-même à la dernière réponse : elle
+ * naissait déjà en cours, chrono lancé, pendant que tout le monde regardait
+ * encore le projecteur de la précédente — et la première question expirait
+ * avant que quiconque l'ait vue. Elle se lance donc, depuis le classement.
+ *
+ * Le meneur la lance dès que la manche est jouée : c'est lui qui donne le
+ * rythme, comme au projecteur, et « Passer au classement » ne saute le
+ * projecteur que sur son écran — lui refuser le lancement tant que celui des
+ * autres tourne encore rendait son bouton muet. Les autres joueurs encore là
+ * ne prennent la main qu'une fois le projecteur fini pour tous, et le
+ * classement affiché depuis plus de REPLI_DU_REVEAL_MS — même filet que pour
+ * le projecteur.
+ */
+export function peutLancerMancheSuivante(
+  manche: { status: string; revealIndex: number; questionCount: number; revealStartedAt: Date | null },
+  hostUsername: string,
+  joueurs: JoueurDePartie[],
+  qui: string,
+  maintenantMs: number,
+): boolean {
+  if (manche.status !== "finished") return false;
+  if (!joueursActifs(joueurs).includes(qui)) return false;
+  if (meneurDe(hostUsername, joueurs) === qui) return true;
+  if (manche.revealIndex < manche.questionCount || !manche.revealStartedAt) return false;
+  return maintenantMs - manche.revealStartedAt.getTime() > REPLI_DU_REVEAL_MS;
+}
+
+/**
  * Le salon où « Rejoindre » sans code fait entrer : le plus récent où l'on a
  * sa place — qu'on y soit déjà, ou qu'il y reste une chaise.
  *
@@ -174,4 +204,22 @@ export function salleOuverte(salles: { id: string; joueurs: string[] }[], arriva
  */
 export function partieSArreteApresDepart(restants: string[]): boolean {
   return restants.length < MULTI_MIN_JOUEURS || restants.every(estBot);
+}
+
+/**
+ * Ce que coûte de partir, dit dans la confirmation « Quitter la partie ? ».
+ *
+ * La barre système annonçait « elle continue sans toi » à tout le monde, y
+ * compris à l'hôte d'un salon — alors que son départ le ferme pour tous — et
+ * au dernier adversaire d'une partie, qui s'arrête avec lui. Une confirmation
+ * qui décrit mal ce qu'elle confirme ne protège de rien.
+ *
+ * `restants` : les joueurs encore là une fois qu'on serait parti.
+ */
+export function consequenceDuDepart(statut: string, hote: boolean, restants: string[]): string {
+  if (statut === "waiting") {
+    return hote ? "Le salon fermera : personne d'autre ne peut lancer la partie." : "Tu quittes le salon ; les autres t'y attendaient.";
+  }
+  if (partieSArreteApresDepart(restants)) return "La partie s'arrêtera : il ne restera personne à affronter.";
+  return "Tu la quittes ; elle continue sans toi.";
 }
