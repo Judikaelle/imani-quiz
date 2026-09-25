@@ -51,3 +51,35 @@ export function estElimine(j: JoueurRoyale): boolean {
 export function survivants(joueurs: JoueurRoyale[]): string[] {
   return joueurs.filter((j) => !j.abandonne && j.vies > 0).map((j) => j.username);
 }
+
+/**
+ * La partie est-elle finie ?
+ *
+ * Au dernier debout — ou quand il ne reste personne, ce qui arrive dès que les
+ * derniers survivants se trompent tous sur la même question. Les deux cas
+ * tiennent dans la même comparaison, et c'est voulu : une partie qui
+ * continuerait à zéro survivant ne finirait jamais.
+ */
+export function royaleTerminee(joueurs: JoueurRoyale[]): boolean {
+  return survivants(joueurs).length <= 1;
+}
+
+/**
+ * Qui a gagné.
+ *
+ * La dernière personne debout, normalement. Mais si tout le monde est tombé
+ * sur la même question, ce sont celles et ceux tombés au dernier tour : un
+ * Battle Royale sans vainqueur serait une fin ratée, et l'ex aequo décrit le
+ * mieux ce qui s'est passé.
+ *
+ * `elimineAuTour` porte, pour chaque éliminé, l'index de la question qui l'a
+ * emporté — la colonne `partie_joueur.elimine_au_tour`.
+ */
+export function vainqueursRoyale(joueurs: JoueurRoyale[], elimineAuTour: Map<string, number>): string[] {
+  const debout = survivants(joueurs);
+  if (debout.length > 0) return debout;
+  const elimines = joueurs.filter(estElimine).map((j) => j.username);
+  if (elimines.length === 0) return [];
+  const dernier = Math.max(...elimines.map((u) => elimineAuTour.get(u) ?? -1));
+  return elimines.filter((u) => (elimineAuTour.get(u) ?? -1) === dernier);
+}
