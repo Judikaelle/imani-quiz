@@ -134,7 +134,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
         <div className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center">
           <span
             key={decompte}
-            className="duel-pose candy-word text-[10rem] leading-none"
+            className="ui-arrivee candy-word text-[10rem] leading-none"
             style={{ ["--candy-tone" as string]: "var(--candy-gold)" }}
           >
             {decompte}
@@ -186,7 +186,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
 
       {etat.question && phase !== "decompte" && (
         <div key={etat.question.id} className="duel-rise">
-          <div className="duel-drop candy-card mb-5 px-8 py-7">
+          <div className="ui-arrivee candy-card mb-5 px-8 py-7">
             {etat.question.image && (
               // eslint-disable-next-line @next/next/no-img-element -- illustration distante (Wikimedia), pas un asset local optimisable
               <img
@@ -234,7 +234,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
                         "pick",
                       );
                     }}
-                    className={`duel-drop candy-btn block w-full break-words px-6 py-5 text-left disabled:cursor-default ${tailleDeProposition(choix)} ${
+                    className={`ui-arrivee candy-btn block w-full break-words px-6 py-5 text-left disabled:cursor-default ${tailleDeProposition(choix)} ${
                       bonne || mauvais || choisi ? "text-white" : verrouille ? "bg-card/40 opacity-50" : "bg-card"
                     }`}
                     style={{
@@ -256,7 +256,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
           )}
 
           {monPick !== null && !corrige && (
-            <div className="duel-drop candy-panel mb-4 p-4">
+            <div className="ui-arrivee candy-panel mb-4 p-4">
               <p className="mb-1 text-sm font-medium">
                 {tempsEcoule ? "Le temps imparti est passé." : "Tu peux encore changer d'avis."}
               </p>
@@ -285,7 +285,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
                     }
                     onPointerEnter={() => playFx("option", 0.5)}
                     style={{ animationDelay: `${i * 80}ms` }}
-                    className="duel-pose candy-btn flex flex-col items-center gap-1.5 bg-card px-1.5 py-4"
+                    className="ui-arrivee candy-btn flex flex-col items-center gap-1.5 bg-card px-1.5 py-4"
                   >
                     <span className="text-3xl leading-none">{opt.emoji}</span>
                     <span className="text-center text-[0.7rem] font-extrabold leading-tight sm:text-xs">
@@ -325,7 +325,7 @@ function Corrige({
   const dernier = etat.currentIndex + 1 >= etat.total;
 
   return (
-    <div className="duel-drop candy-card p-6">
+    <div className="ui-arrivee candy-card p-6">
       <div className="mb-4 flex flex-wrap items-baseline gap-3">
         <p
           className="candy-title text-3xl"
