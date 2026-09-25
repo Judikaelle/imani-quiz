@@ -20,11 +20,11 @@ export default async function JouerPage() {
     <ViewTransition {...navTransition}>
       <div className="relative z-10 mx-auto grid min-h-dvh w-full max-w-6xl items-center gap-12 px-10 py-10 lg:grid-cols-[minmax(0,26rem)_1fr]">
         <div className="flex flex-col gap-10">
-          <div className="duel-drop">
+          <div className="ui-arrivee">
             <p className="mb-2 text-[0.7rem] font-black uppercase tracking-[0.3em] text-muted-foreground">
               À plusieurs, ou seul
             </p>
-            <h1 className="candy-title duel-pose text-6xl leading-[0.9] sm:text-7xl" style={{ color: "var(--candy-gold)" }}>
+            <h1 className="candy-title ui-arrivee text-6xl leading-[0.9] sm:text-7xl" style={{ color: "var(--candy-gold)" }}>
               Jouer
             </h1>
           </div>

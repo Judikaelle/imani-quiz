@@ -110,7 +110,7 @@ export function MatieresPicker({
       {ouvert && (
         <div
           id={id}
-          className="duel-drop absolute left-0 right-0 top-[calc(100%+0.35rem)] z-30 max-h-64 overflow-y-auto rounded-xl border-[3px] border-foreground/15 bg-card p-1.5 shadow-xl"
+          className="ui-arrivee absolute left-0 right-0 top-[calc(100%+0.35rem)] z-30 max-h-64 overflow-y-auto rounded-xl border-[3px] border-foreground/15 bg-card p-1.5 shadow-xl"
         >
           {sentinelles.map((s) => (
             <button

@@ -11,6 +11,7 @@
  * montage et qu'on écrit à la volée, et localStorage est déjà la source de
  * vérité entre deux visites.
  */
+import { ARRIVEE_PAR_DEFAUT, type Arrivee, estArrivee } from "@/lib/arrivee";
 import { AVATAR_KEY } from "@/lib/duel/avatars";
 
 export const SETTINGS_KEYS = {
@@ -27,6 +28,8 @@ export const SETTINGS_KEYS = {
   journalVu: "duel-journal-vu",
   /** Le projecteur enchaîne ses cartes tout seul, sans qu'on ait à les relancer. */
   revealAuto: "duel-reveal-auto",
+  /** Comment les éléments arrivent à l'écran — voir lib/arrivee.ts. */
+  arrivee: "duel-arrivee",
 } as const;
 
 /** Les bruitages sont plus forts que la musique par défaut : des ponctuations brèves, pas un fond continu. */
@@ -189,3 +192,13 @@ export function marquerJournalVu(version: string): void {
   if (journalDejaVu() === version) return;
   write(SETTINGS_KEYS.journalVu, version);
 }
+
+/**
+ * L'animation d'arrivée choisie dans Options — voir lib/arrivee.ts. Une
+ * valeur inconnue, ou l'ancienne clé absente, donne le posé.
+ */
+export const readArrivee = (): Arrivee => {
+  const raw = stored(SETTINGS_KEYS.arrivee);
+  return estArrivee(raw) ? raw : ARRIVEE_PAR_DEFAUT;
+};
+export const writeArrivee = (id: Arrivee) => write(SETTINGS_KEYS.arrivee, id);

@@ -136,6 +136,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.46.1",
+    date: "2026-09-25",
+    heure: "18:02",
+    pousseur: "Tony",
+    title: "L'arrivée des écrans se choisit",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Plus rien n'arrive en rebondissant, et l'arrivée se choisit dans Options › Affichage.** Le « boing » avait été retiré, mais la chute qui rebondit (titres de l'accueil, cartes de question, propositions, en-têtes de salon) restait. Tout passe maintenant par une seule animation, au choix : posé (par défaut), fondu montant, glissé, zoom doux, coup de tampon, bascule — ou aucune. Un aperçu la rejoue à chaque choix, et elle s'applique dès le chargement de la page.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage : au Banc, **le décompte, la course des temps et la courbe n'annoncent plus de réglage de chute** — ils arrivent avec l'animation choisie dans Options, et le curseur ne bougeait plus rien.",
+      },
+    ],
+  },
+  {
     version: "0.46.0",
     date: "2026-09-25",
     heure: "15:05",
