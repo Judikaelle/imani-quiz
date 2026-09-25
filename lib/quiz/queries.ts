@@ -2,6 +2,7 @@ import { desc, eq, sql } from "drizzle-orm";
 import { cache } from "react";
 import { getDb, type DrizzleDb } from "@/lib/db/client";
 import { document, documentType, entityType, quizQuestion } from "@/lib/db/schema";
+import { corpusEnCache, mettreLeCorpusEnCache } from "@/lib/quiz/cache-corpus";
 import { melange } from "@/lib/quiz/melange";
 import { slugsDeMatieres } from "@/lib/quiz/matieres";
 
@@ -32,22 +33,7 @@ export interface QuestionDuTirage {
   types: Set<string>;
 }
 
-/**
- * Tout le corpus, réduit à ce qui sert à choisir : l'identifiant, le mode, et
- * les types du document (un document peut en porter plusieurs, d'où la
- * jointure qui répète les lignes — recollées ici en une entrée par question).
- *
- * Trois colonnes, et pas treize. La requête ramenait l'énoncé, les
- * propositions, l'explication, l'illustration et l'astuce de chaque question
- * du corpus — soit quelques milliers de lignes de texte traversant le réseau
- * jusqu'à Turso — pour que ses deux appelants n'en lisent que le mode, les
- * types, puis l'identifiant des tirées. Le texte des questions retenues est
- * relu juste après par getQuestionsByIds, qui a son cache pour ça.
- *
- * `cache()` de React par-dessus : une création de duel appelle le tirage et
- * le choix des thèmes, qui passent tous deux par ici.
- */
-export const collectQuestionIdsWithTypes = cache(async (db: DrizzleDb): Promise<QuestionDuTirage[]> => {
+const lireLeCorpus = cache(async (db: DrizzleDb): Promise<QuestionDuTirage[]> => {
   const rows = await db
     .select({
       id: quizQuestion.id,
@@ -71,6 +57,37 @@ export const collectQuestionIdsWithTypes = cache(async (db: DrizzleDb): Promise<
   }
   return [...byId.values()];
 });
+
+/**
+ * Tout le corpus, réduit à ce qui sert à choisir : l'identifiant, le mode, et
+ * les types du document (un document peut en porter plusieurs, d'où la
+ * jointure qui répète les lignes — recollées ici en une entrée par question).
+ *
+ * Trois colonnes, et pas treize. La requête ramenait l'énoncé, les
+ * propositions, l'explication, l'illustration et l'astuce de chaque question
+ * du corpus — soit quelques milliers de lignes de texte traversant le réseau
+ * jusqu'à Turso — pour que ses deux appelants n'en lisent que le mode, les
+ * types, puis l'identifiant des tirées. Le texte des questions retenues est
+ * relu juste après par getQuestionsByIds, qui a son cache pour ça.
+ *
+ * Deux caches empilés, et ils ne font pas le même travail : celui de React
+ * dédouble les appels d'UNE requête (le tirage et le choix des thèmes passent
+ * tous deux par ici), celui de cache-corpus.ts couvre la rafale de requêtes
+ * d'une même charnière de Battle Royale. Sans le second, cinquante arbitres
+ * relisent cinquante fois le même contenu figé.
+ *
+ * **`db` n'est plus consulté quand le cache est chaud.** Il n'y a qu'une base
+ * de contenu, et les deux appelants passent `getDb()` : le cas ne se présente
+ * pas. Le jour où un outil lirait deux bases dans un même processus, c'est
+ * `viderLeCorpus()` entre les deux — ou une clé par base.
+ */
+export async function collectQuestionIdsWithTypes(db: DrizzleDb): Promise<QuestionDuTirage[]> {
+  const enCache = corpusEnCache();
+  if (enCache) return enCache;
+  const corpus = await lireLeCorpus(db);
+  mettreLeCorpusEnCache(corpus);
+  return corpus;
+}
 
 /** A theme is a type slug, or the "culture-generale"/"base-de-connaissance" aggregates — same convention as Hyphe's quiz. */
 export function matchesTheme(types: Set<string> | string[], theme: string | undefined): boolean {
