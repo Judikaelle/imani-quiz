@@ -56,3 +56,23 @@ describe("fusionner — les entrées des blocs", () => {
     assert.equal(r.entrees.colonnes, "");
   });
 });
+
+describe("le boing a laissé sa place au « posé »", () => {
+  it("un profil qui demandait le rebond reçoit le posé", () => {
+    // Le rebond est sorti du catalogue. Un profil enregistré avant ne doit
+    // pas retomber en silence sur l'entrée d'origine : on lui donne celle qui
+    // l'a remplacé.
+    assert.equal(fusionner({ entrees: { stickers: "rebond" } }).entrees.stickers, "pose");
+  });
+
+  it("un macaron qui arrivait en boing arrive posé", () => {
+    const r = fusionner({
+      macarons: [{ id: "m", quand: { variable: "juste", operateur: "vrai" }, apparition: { animation: "duel-boing" } }],
+    });
+    assert.equal(r.macarons[0].apparition.animation, "duel-pose");
+  });
+
+  it("le boing n'existe plus nulle part dans la feuille de style", () => {
+    assert.doesNotMatch(CSS, /duel-boing|duel-entree-rebond/);
+  });
+});

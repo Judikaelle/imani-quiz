@@ -23,7 +23,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             <p className="text-[0.7rem] font-black uppercase tracking-[0.3em] text-muted-foreground">
               Quiz en duel · à deux
             </p>
-            <h1 className="candy-title duel-boing text-6xl leading-[0.9] sm:text-7xl" style={{ color: "var(--candy-gold)" }}>
+            <h1 className="candy-title duel-pose text-6xl leading-[0.9] sm:text-7xl" style={{ color: "var(--candy-gold)" }}>
               Tricky Quiz
             </h1>
             <p className="max-w-lg text-lg leading-relaxed text-muted-foreground">

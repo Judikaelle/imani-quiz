@@ -1,7 +1,7 @@
 import { desc, eq, inArray } from "drizzle-orm";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { getDb } from "@/lib/db/client";
-import { document, duelSession, quizQuestion } from "@/lib/db/schema";
+import { document, duelSession, partie, quizQuestion } from "@/lib/db/schema";
 import { DEMO_QUESTIONS, isDemoQuestionId } from "@/lib/duel/demo-questions";
 import { getDuelDb } from "@/lib/duel/db";
 import { mettreEnCache, questionsEnCache } from "@/lib/duel/cache-questions";
@@ -36,25 +36,58 @@ const DUEL_NO_REPEAT_LOOKBACK = DUEL_NO_REPEAT_SESSIONS * 8;
  * subject still yields a full round instead of falling straight back to an
  * unconstrained draw.
  */
-/** Exported for lib/duel/match.ts, which draws each match round's questions the same way createDuel does. */
-export async function pickDuelQuestions(count: number, mode: "qcm" | "libre", theme: string | null): Promise<string[]> {
+/**
+ * Exported for lib/duel/match.ts, which draws each match round's questions the same way createDuel does.
+ *
+ * Deux protections, de force inégale :
+ *
+ * - `exclure`, strict : les questions des manches précédentes du même
+ *   Playoffs. Une question revue d'une manche à l'autre saute aux yeux ; elle
+ *   n'est reprise que si le thème n'a vraiment plus de quoi remplir la manche.
+ * - la fenêtre des dernières parties, qui se resserre plutôt que de rendre
+ *   une manche incomplète. Elle regarde les duels ET les parties à plusieurs :
+ *   ne regarder que les duels laissait une soirée de multijoueur retomber sur
+ *   ses propres questions d'une partie à l'autre.
+ */
+export async function pickDuelQuestions(
+  count: number,
+  mode: "qcm" | "libre",
+  theme: string | null,
+  exclure: string[] = [],
+): Promise<string[]> {
   // Deux bases : le pool de questions appartient au contenu, la fenêtre de
-  // non-répétition regarde les duels récents.
+  // non-répétition regarde les parties récentes.
   const db = getDuelDb();
   const all = await collectQuestionIdsWithTypes(getDb());
-  const pool = all.filter((q) => q.mode === mode && matchesTheme(q.types, theme ?? "culture-generale"));
+  const tout = all.filter((q) => q.mode === mode && matchesTheme(q.types, theme ?? "culture-generale"));
+  const exclues = new Set(exclure);
+  const horsMatch = tout.filter((q) => !exclues.has(q.id));
+  const pool = horsMatch.length >= count ? horsMatch : tout;
 
   // Les parties de démo tirent dans leur propre pool (lib/duel/demo-questions.ts),
   // donc leurs identifiants n'excluent jamais rien — mais elles occupaient les
   // cinq places de la fenêtre, et cinq d'affilée la vidaient entièrement : le
   // tirage suivant reprenait les questions du duel d'avant.
-  const derniers = await db
-    .select({ questionIds: duelSession.questionIds, hostUsername: duelSession.hostUsername })
-    .from(duelSession)
-    .orderBy(desc(duelSession.createdAt))
-    .limit(DUEL_NO_REPEAT_LOOKBACK)
-    .all();
-  const recent = derniers.filter((r) => !isDemoUsername(r.hostUsername)).slice(0, DUEL_NO_REPEAT_SESSIONS);
+  const [duels, parties] = await Promise.all([
+    db
+      .select({ questionIds: duelSession.questionIds, hostUsername: duelSession.hostUsername, createdAt: duelSession.createdAt })
+      .from(duelSession)
+      // Deux essais au Banc n'ont pas à appauvrir la soirée suivante.
+      .where(eq(duelSession.debug, false))
+      .orderBy(desc(duelSession.createdAt))
+      .limit(DUEL_NO_REPEAT_LOOKBACK)
+      .all(),
+    db
+      .select({ questionIds: partie.questionIds, hostUsername: partie.hostUsername, createdAt: partie.createdAt })
+      .from(partie)
+      .orderBy(desc(partie.createdAt))
+      .limit(DUEL_NO_REPEAT_LOOKBACK)
+      .all(),
+  ]);
+  const recent = [...duels, ...parties]
+    .filter((r) => !isDemoUsername(r.hostUsername))
+    .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
+    .slice(0, DUEL_NO_REPEAT_SESSIONS);
 
   for (let keep = recent.length; keep > 0; keep--) {
     const used = new Set(recent.slice(0, keep).flatMap((r) => r.questionIds));

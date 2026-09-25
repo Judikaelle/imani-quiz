@@ -3,6 +3,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { DEMO_LOGIN_USERNAME, makeDemoIdentity } from "@/lib/auth/demo";
+import { cheminDeRetour } from "@/lib/auth/retour";
 import { createSessionToken, findUser, SESSION_COOKIE_NAME, verifyPassword } from "@/lib/auth/session";
 
 const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 90; // matches SESSION_TTL_MS in lib/auth/session.ts
@@ -33,7 +34,7 @@ export async function login(username: string, password: string, next: string, di
     maxAge: SESSION_MAX_AGE_SECONDS,
   });
 
-  redirect(next.startsWith("/") ? next : "/");
+  redirect(cheminDeRetour(next));
 }
 
 export async function logout() {

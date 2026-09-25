@@ -6,6 +6,8 @@ import { titleFor } from "@/components/quiz/reveal/headline";
 import { PlayerColumn } from "@/components/quiz/reveal/player-column";
 import { Stinger } from "@/components/quiz/reveal/stinger";
 import { CONFIDENCE_OPTIONS, type Confidence } from "@/lib/quiz/confidence";
+import { REGLAGE_ACTIF } from "@/lib/reveal/reglage";
+import { VINYLES, type Vinyle } from "@/lib/reveal/vinyle";
 
 /**
  * Le contrôle du projecteur, élément par élément.
@@ -44,6 +46,9 @@ export function ProjecteurPanel() {
   // Remonter, c'est rejouer : chaque relance change la clé des composants.
   const [prise, setPrise] = useState(0);
   const [avecSon, setAvecSon] = useState(false);
+  // Le vinyle se choisit ici aussi : c'est le seul sticker du debug qu'on
+  // peut décoller, donc le seul où regarder le dos de chacun.
+  const [vinyle, setVinyle] = useState<Vinyle>(REGLAGE_ACTIF.stickers.vinyle);
   const playFx = useDuelSounds(avecSon, 0.6);
 
   const rang = (c: Confidence) => CONFIDENCE_OPTIONS.findIndex((o) => o.value === c);
@@ -141,6 +146,23 @@ export function ProjecteurPanel() {
             <input type="checkbox" checked={avecSon} onChange={(e) => setAvecSon(e.target.checked)} />
             avec le son
           </label>
+          <span className="flex gap-1.5" role="group" aria-label="Vinyle du sticker">
+            {VINYLES.map((v) => (
+              <button
+                key={v.id}
+                type="button"
+                aria-pressed={vinyle === v.id}
+                onClick={() => {
+                  setVinyle(v.id);
+                  setPrise((n) => n + 1);
+                }}
+                className="candy-btn px-3 py-1.5 text-xs"
+                style={vinyle === v.id ? actif : inactif}
+              >
+                {v.nom}
+              </button>
+            ))}
+          </span>
           <span className="text-xs text-muted-foreground">
             {carte ? `sticker « ${carte.title} »` : "aucun sticker pour cette combinaison"}
           </span>
@@ -165,11 +187,10 @@ export function ProjecteurPanel() {
               tone={carte.tone}
               joker={carte.joker}
               playFx={playFx}
+              vinyle={vinyle}
+              // Comme en partie : il reste collé jusqu'à ce qu'on le décolle.
+              // « Rejouer », ou changer un réglage, en repose un neuf.
               onTear={() => {}}
-              // Le sticker est en plein écran, comme en partie : sans retrait
-              // automatique il couvrirait les chiffres jusqu'au clic, et
-              // enchaîner deux essais demanderait un geste de trop.
-              autoTearMs={2600}
             />
           )}
           <div className="grid gap-3 sm:grid-cols-2">

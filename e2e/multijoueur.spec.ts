@@ -28,6 +28,12 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
 
   // Seul, l'hôte ne peut pas lancer.
   await expect(a.getByRole("button", { name: /deuxième personne/ })).toBeDisabled();
+
+  // Quitter le salon quand on l'a ouvert le ferme pour tout le monde — et la
+  // confirmation le dit, au lieu d'annoncer que la partie continuera.
+  await a.getByRole("button", { name: "Aller au menu principal" }).click();
+  await expect(a.getByText(/Le salon fermera/)).toBeVisible();
+  await a.getByRole("button", { name: "Continuer à jouer" }).click();
   const code = (await a.locator(".duel-wobble").textContent())?.trim() ?? "";
   expect(code).toMatch(/^[A-Z0-9]{5}$/);
 

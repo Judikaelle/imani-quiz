@@ -5,7 +5,7 @@ import { getDuelDb } from "@/lib/duel/db";
 import { duelForParticipant } from "@/lib/duel/participation";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
-import type { Confidence } from "@/lib/quiz/confidence";
+import { type Confidence, estConfiance } from "@/lib/quiz/confidence";
 import { answerMatches } from "@/lib/quiz/match";
 
 /**
@@ -119,6 +119,8 @@ export async function setDuelConfidence(
   confidence: Confidence,
   annonceMs?: number,
 ) {
+  // Voir estConfiance : une valeur inconnue rendrait le score des deux NaN.
+  if (!estConfiance(confidence)) return;
   const db = getDuelDb();
   const session = await duelForParticipant(db, duelId, username);
   if (!session || session.status !== "playing") return;

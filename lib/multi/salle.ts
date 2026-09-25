@@ -3,6 +3,7 @@ import { DEMO_USERNAME_PREFIX, isDemoUsername } from "@/lib/auth/demo";
 import type { DrizzleDb } from "@/lib/db/client";
 import { partie, partieJoueur } from "@/lib/db/schema";
 import { isAvatarId } from "@/lib/duel/avatars";
+import { BORNES, borner } from "@/lib/duel/bornes";
 import { DUEL_COUNTDOWN_SECONDS, DUEL_TIMER_SECONDS } from "@/lib/duel/chrono";
 import { codeUnique } from "@/lib/duel/code";
 import { getDuelDb } from "@/lib/duel/db";
@@ -11,6 +12,7 @@ import { codeNormalise } from "@/lib/duel/entree";
 import { lectureDe } from "@/lib/duel/lecture";
 import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
 import { CARACTERES, estBot, prochainBot, usernameDuBot } from "@/lib/multi/bots";
+import { prendreUnePlace } from "@/lib/multi/place";
 import {
   deciderEntreeMulti,
   joueursActifs,
@@ -28,6 +30,9 @@ import {
  * mêmes raisons : chaque fonction est une action serveur, donc une adresse
  * qu'on peut appeler à la main, et vérifie elle-même qui la demande.
  */
+
+/** Les places d'une partie rapide — voir prendreUnePlace. */
+const PLACES = { table: "partie_joueur", cle: "partie_id" } as const;
 
 export type RejoindrePartieResult = { id: string } | { error: "not_found" | "full" };
 
@@ -58,7 +63,11 @@ export async function joueursDe(db: DrizzleDb, partieId: string) {
 }
 
 export async function creerPartie(hote: string, options: CreerPartieOptions = {}) {
-  const { count = 10, timerSeconds = DUEL_TIMER_SECONDS, theme = null, bots = 0 } = options;
+  const { theme = null } = options;
+  // Bornés ici, et non seulement par les crans de l'écran — voir lib/duel/bornes.ts.
+  const count = borner(options.count ?? BORNES.questions.defaut, BORNES.questions);
+  const timerSeconds = borner(options.timerSeconds ?? DUEL_TIMER_SECONDS, BORNES.chrono);
+  const bots = borner(options.bots ?? 0, BORNES.bots);
   // Les comptes de démonstration jouent sur leur petit lot de questions,
   // jamais sur le contenu — voir lib/duel/demo-questions.ts.
   const demo = isDemoUsername(hote);
@@ -98,12 +107,11 @@ async function entrer(db: DrizzleDb, salle: typeof partie.$inferSelect | undefin
   if (entree.quoi === "introuvable") return { error: "not_found" };
   if (entree.quoi === "complet") return { error: "full" };
   if (entree.quoi === "prendre-une-place") {
-    // L'index unique (partie, joueur) rend le double clic sans effet.
-    await db
-      .insert(partieJoueur)
-      .values({ partieId: salle!.id, username: arrivant, joinedAtMs: Date.now() })
-      .onConflictDoNothing()
-      .run();
+    // Compter et s'asseoir d'une seule écriture : voir prendreUnePlace. Si
+    // quelqu'un a pris la dernière place entre-temps, on le dit plutôt que
+    // d'ouvrir une salle où l'on n'est pas.
+    const assis = await prendreUnePlace(db, PLACES, salle!.id, arrivant, null, Date.now());
+    if (!assis && !(await joueursDe(db, salle!.id)).some((j) => j.username === arrivant)) return { error: "full" };
   }
   return { id: salle!.id };
 }
@@ -176,11 +184,7 @@ export async function ajouterBot(partieId: string, username: string) {
   if (lue.joueurs.length >= MULTI_MAX_JOUEURS) return;
   const bot = prochainBot(lue.joueurs.map((j) => j.username));
   if (!bot) return;
-  await db
-    .insert(partieJoueur)
-    .values({ partieId, username: usernameDuBot(bot.id), avatar: bot.avatar, joinedAtMs: Date.now() })
-    .onConflictDoNothing()
-    .run();
+  await prendreUnePlace(db, PLACES, partieId, usernameDuBot(bot.id), bot.avatar, Date.now());
 }
 
 /** …et en fait sortir un. Seulement un bot : l'hôte ne met personne dehors. */

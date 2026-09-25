@@ -17,7 +17,10 @@ export interface DuelHistoryRow {
 }
 
 /** Past finished duels this user played, most recent first — each row links to /quiz/duel/[id], which already renders the full results screen for a finished duel. */
-export async function listDuelHistory(username: string): Promise<DuelHistoryRow[]> {
+export async function listDuelHistory(
+  username: string,
+  { avecDebug = false }: { avecDebug?: boolean } = {},
+): Promise<DuelHistoryRow[]> {
   const db = getDuelDb();
   const sessions = await db
     .select()
@@ -31,6 +34,9 @@ export async function listDuelHistory(username: string): Promise<DuelHistoryRow[
         // chaque ligne menait vers /duel/[id] — la manche détachée de son
         // match. Les matchs ont leur propre historique (listDuelMatchHistory).
         isNull(duelSession.matchId),
+        // Les parties fabriquées par le mode debug n'y figurent pas — sauf
+        // pour la liste du Système, qui est là pour les retrouver.
+        avecDebug ? undefined : eq(duelSession.debug, false),
         or(eq(duelSession.hostUsername, username), eq(duelSession.guestUsername, username)),
       ),
     )
@@ -170,7 +176,9 @@ export async function getDuelCalibration(username: string): Promise<DuelCalibrat
     ...(await db
       .select({ confidence: duelAnswer.confidence, correct: duelAnswer.correct })
       .from(duelAnswer)
-      .where(and(eq(duelAnswer.username, username)))
+      // Une annonce fabriquée par le mode debug ne dit rien de soi.
+      .innerJoin(duelSession, eq(duelSession.id, duelAnswer.duelSessionId))
+      .where(and(eq(duelAnswer.username, username), eq(duelSession.debug, false)))
       .all()),
     ...(await db
       .select({ confidence: soloAnswer.confidence, correct: soloAnswer.correct })
@@ -257,7 +265,9 @@ export async function listDuelMistakes(username: string): Promise<DuelMistake[]>
       createdAt: duelAnswer.createdAt,
     })
     .from(duelAnswer)
-    .where(eq(duelAnswer.username, username))
+    // Pas d'erreurs à rejouer tirées d'une partie fabriquée par le debug.
+    .innerJoin(duelSession, eq(duelSession.id, duelAnswer.duelSessionId))
+    .where(and(eq(duelAnswer.username, username), eq(duelSession.debug, false)))
     .orderBy(desc(duelAnswer.id))
     .all();
 

@@ -36,6 +36,19 @@ async function garde(ecriture: boolean): Promise<void> {
   }
 }
 
+/**
+ * Les boutons d'écriture ont-ils un sens ici ?
+ *
+ * Le refus de `garde` suffit à protéger le disque, mais pas à informer : Next
+ * masque en production le message d'une action qui lève, et l'on lisait une
+ * erreur générique en anglais au lieu de la raison. Le panneau demande donc
+ * d'abord, et grise ses boutons.
+ */
+export async function ecritureDesProfils(): Promise<boolean> {
+  await garde(false);
+  return process.env.NODE_ENV !== "production";
+}
+
 export interface ProfilListe {
   nom: string;
   base: string;

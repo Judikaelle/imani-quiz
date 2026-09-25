@@ -23,7 +23,7 @@ const ENONCE_DEMO = "Quelle est la capitale de l'Australie, et pourquoi ce n'est
  * quoi reposer la même classe ne rejoue rien.
  */
 const ANIMATIONS = [
-  "duel-boing",
+  "duel-pose",
   "duel-drop",
   "duel-rise",
   "duel-pop",

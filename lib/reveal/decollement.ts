@@ -35,3 +35,17 @@ export function cleDeDecollement(questionId: string, titre: string): string {
 export function apresDecollement(decolles: ReadonlySet<string>, cle: string): ReadonlySet<string> {
   return new Set(decolles).add(cle);
 }
+
+/**
+ * La pile des stickers, un tic d'horloge plus tard.
+ *
+ * Une carte y entre une fois, dès que sa fenêtre s'ouvre, et l'effet qui l'y
+ * met repasse à chaque tic : l'ajout doit donc être idempotent. Il ne
+ * regardait que la pile — or décoller une carte l'en retire. Au tic suivant,
+ * elle n'y était plus, et l'effet la remettait : le sticker qu'on venait de
+ * décoller revenait aussitôt. Une carte décollée ne rentre plus.
+ */
+export function empiler<T extends { id: string }>(pile: readonly T[], carte: T, decolles: ReadonlySet<string>): readonly T[] {
+  if (decolles.has(carte.id) || pile.some((c) => c.id === carte.id)) return pile;
+  return [...pile, carte];
+}

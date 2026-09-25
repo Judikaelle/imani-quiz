@@ -6,6 +6,7 @@ import {
   choisirAvatarMatch,
   creerPartieMatch,
   type CreerPartieMatchOptions,
+  lancerMancheSuivante,
   lancerPartieMatch,
   quitterPartieMatch,
   rejoindreDernierPartieMatch,
@@ -48,4 +49,9 @@ export async function ajouterBotMatchAction(matchId: string) {
 
 export async function retirerBotMatchAction(matchId: string, bot: string) {
   await retirerBotMatch(matchId, await requireUsername(), bot);
+}
+
+/** Depuis le classement d'une manche — voir lancerMancheSuivante. */
+export async function lancerMancheSuivanteAction(matchId: string) {
+  await lancerMancheSuivante(matchId, await requireUsername());
 }
