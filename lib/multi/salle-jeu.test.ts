@@ -8,7 +8,7 @@ import { DUEL_STAKE_GRACE_SECONDS } from "@/lib/duel/chrono";
 import { etatDePartiePourLecteur } from "./etat";
 import { arbitrerPartie, miserMulti, repondreMulti } from "./jeu";
 import { MULTI_MAX_JOUEURS } from "./regles";
-import { creerPartie, lancerPartie, rejoindrePartie } from "./salle";
+import { creerPartie, lancerPartie, quitterPartie, rejoindrePartie } from "./salle";
 
 /**
  * Le salon et le jeu d'une partie à plusieurs, contre une vraie base.
@@ -185,5 +185,179 @@ describe("un éliminé ne joue plus, mais reste à table", () => {
       .run();
     const vu = await etatDePartiePourLecteur(id, INVITE);
     assert.notEqual(vu.quoi, "interdit", "l'éliminé garde le droit de regarder");
+  });
+});
+
+describe("le décompte des vies ne s'applique qu'une fois par tour", () => {
+  it("résiste à plusieurs arbitres qui se croisent", async () => {
+    // `doitArbitrerMulti` rend vrai pour TOUT joueur actif passé le chrono et
+    // sa grâce — et c'est le cas normal en royale, où la question expire
+    // presque toujours. Les sondages de la seconde de l'échéance arbitrent
+    // donc tous. Les autres écritures posées avant la garde de concurrence
+    // sont idempotentes (onConflictDoNothing, where stakedAtMs is null) ; le
+    // décompte doit l'être aussi, sinon trois arbitres coûtent trois vies.
+    const { id } = await royaleLancee(3);
+    const p = (await db.select().from(partie).where(eq(partie.id, id)).get())!;
+    const recul = (p.timerSeconds + DUEL_STAKE_GRACE_SECONDS + 1) * 1_000;
+    await db
+      .update(partie)
+      .set({ questionStartedAt: new Date(Date.now() - recul) })
+      .where(eq(partie.id, id))
+      .run();
+
+    // Personne n'a répondu : les deux perdent une vie, et une seule.
+    await Promise.all([arbitrerPartie(id, HOTE), arbitrerPartie(id, INVITE), arbitrerPartie(id, HOTE)]);
+
+    const apres = await viesDe(id);
+    assert.equal(apres.get(HOTE), 2, "l'hôte a perdu plus d'une vie sur un seul tour");
+    assert.equal(apres.get(INVITE), 2, "l'invité a perdu plus d'une vie sur un seul tour");
+  });
+});
+
+const TIERS = "demo:Zoe|ccc333";
+
+/** Une royale à trois, lancée, première question ouverte. */
+async function royaleATrois(vies = 3) {
+  const { id, code } = await creerPartie(HOTE, { count: 3, mode: "royale", viesInitiales: vies });
+  await rejoindrePartie(code, INVITE);
+  await rejoindrePartie(code, TIERS);
+  await lancerPartie(id, HOTE);
+  await db
+    .update(partie)
+    .set({ questionStartedAt: new Date(Date.now() - 1_000) })
+    .where(eq(partie.id, id))
+    .run();
+  const p = (await db.select().from(partie).where(eq(partie.id, id)).get())!;
+  return { id, questionId: p.questionIds[0] };
+}
+
+describe("un éliminé ne retient plus rien", () => {
+  it("ne fait pas attendre la clôture d'une question", async () => {
+    // Il ne peut plus répondre depuis que repondreMulti le refuse : l'attendre
+    // fige la question jusqu'au chrono et sa grâce, à chaque tour, dès la
+    // première élimination.
+    const { id, questionId } = await royaleATrois(3);
+    await db
+      .update(partieJoueur)
+      .set({ vies: 0 })
+      .where(and(eq(partieJoueur.partieId, id), eq(partieJoueur.username, TIERS)))
+      .run();
+
+    // Les deux survivants ont répondu ET engagé : la question doit tourner.
+    await poserUneReponse(id, questionId, HOTE, true);
+    await poserUneReponse(id, questionId, INVITE, true);
+    await arbitrerPartie(id, HOTE);
+
+    const p = (await db.select().from(partie).where(eq(partie.id, id)).get())!;
+    assert.equal(p.currentIndex, 1, "la question n'a pas tourné alors que tous les survivants avaient engagé");
+  });
+
+  it("ne laisse pas un bot éliminé continuer à répondre", async () => {
+    // Les bots écrivent directement dans partie_reponse, sans passer par
+    // repondreMulti : la garde de l'éliminé ne les attrape pas.
+    const { id, code } = await creerPartie(HOTE, { count: 3, mode: "royale", bots: 2 });
+    await rejoindrePartie(code, INVITE);
+    await lancerPartie(id, HOTE);
+    const p = (await db.select().from(partie).where(eq(partie.id, id)).get())!;
+    const mort = (await db.select().from(partieJoueur).where(eq(partieJoueur.partieId, id)).all()).find((x) =>
+      x.username.startsWith("bot:"),
+    )!.username;
+    await db
+      .update(partieJoueur)
+      .set({ vies: 0 })
+      .where(and(eq(partieJoueur.partieId, id), eq(partieJoueur.username, mort)))
+      .run();
+    await db
+      .update(partie)
+      .set({ questionStartedAt: new Date(Date.now() - (p.timerSeconds + 1) * 1_000) })
+      .where(eq(partie.id, id))
+      .run();
+
+    await arbitrerPartie(id, HOTE);
+
+    assert.equal(await reponseDe(id, mort), undefined, "un bot éliminé a quand même répondu");
+  });
+});
+
+describe("une royale n'a pas la table du Multijoueur", () => {
+  it("assoit bien plus de huit personnes", async () => {
+    // `plafondDe("royale")` ne servait à rien : `entrer` ne passait pas le mode
+    // à `deciderEntreeMulti`, et `prendreUnePlace` comptait contre la
+    // constante du mode classique. Le livrable de la tâche 1 était
+    // inatteignable, et le journal l'annonçait fait.
+    const { id, code } = await creerPartie(HOTE, { count: 3, mode: "royale" });
+    await Promise.all(
+      Array.from({ length: 14 }, (_, i) => rejoindrePartie(code, `demo:J${i}|x${i}${i}${i}`)),
+    );
+    const assis = await db.select().from(partieJoueur).where(eq(partieJoueur.partieId, id)).all();
+    assert.equal(assis.length, 15, "la royale s'est arrêtée au plafond du Multijoueur");
+  });
+
+  it("laisse le Multijoueur à huit", async () => {
+    const { id, code } = await creerPartie(HOTE, { count: 3 });
+    await Promise.all(Array.from({ length: 14 }, (_, i) => rejoindrePartie(code, `demo:K${i}|y${i}${i}${i}`)));
+    const assis = await db.select().from(partieJoueur).where(eq(partieJoueur.partieId, id)).all();
+    assert.equal(assis.length, 8);
+  });
+
+  it("distribue les mêmes vies à qui arrive par le code qu'à qui a ouvert la partie", async () => {
+    // `creerPartie` posait `vies` sur ses propres lignes ; tous les autres
+    // entrent par `prendreUnePlace`, qui ne l'écrivait pas — une royale à cinq
+    // vies se jouait à cinq pour l'hôte et à trois pour tout le monde.
+    const { id, code } = await creerPartie(HOTE, { count: 3, mode: "royale", viesInitiales: 5 });
+    await rejoindrePartie(code, INVITE);
+    const apres = await viesDe(id);
+    assert.equal(apres.get(HOTE), 5);
+    assert.equal(apres.get(INVITE), 5, "l'arrivant n'a pas reçu les vies de la partie");
+  });
+});
+
+describe("la fin d'une royale quand quelqu'un s'en va", () => {
+  it("couronne le dernier debout au lieu d'annoncer une partie arrêtée", async () => {
+    // Le spec le demande mot pour mot : partieSArreteApresDepart « dit déjà
+    // qu'il ne reste plus qu'une personne, c'est la bonne forme au mauvais
+    // verdict ». En `abandoned`, le survivant lit « Cette partie s'est
+    // arrêtée. » — l'inverse de ce que le mode promet.
+    const { id } = await royaleLancee(3);
+    await quitterPartie(id, INVITE);
+    const p = (await db.select().from(partie).where(eq(partie.id, id)).get())!;
+    assert.equal(p.status, "finished", "une royale à un survivant s'est arrêtée au lieu de finir");
+  });
+
+  it("laisse le Multijoueur s'arrêter comme avant", async () => {
+    const { id } = await partieLancee();
+    await quitterPartie(id, INVITE);
+    const p = (await db.select().from(partie).where(eq(partie.id, id)).get())!;
+    assert.equal(p.status, "abandoned");
+  });
+});
+
+describe("une royale finie tôt ne traîne pas les questions jamais posées", () => {
+  it("ramène la liste des questions à ce qui a réellement été joué", async () => {
+    // `finished` sans toucher à questionIds laissait totalQuestions à dix : le
+    // survivant devait cliquer à travers neuf diapositives vides, et le
+    // classement les notait toutes — saignée comprise — pour finir à 0 contre 0.
+    const { id, code } = await creerPartie(HOTE, { count: 10, mode: "royale", viesInitiales: 1 });
+    await rejoindrePartie(code, INVITE);
+    await lancerPartie(id, HOTE);
+    const avant = (await db.select().from(partie).where(eq(partie.id, id)).get())!;
+    assert.equal(avant.questionIds.length, 10);
+
+    await poserUneReponse(id, avant.questionIds[0], HOTE, true);
+    // L'invité se tait : une vie, donc éliminé — il ne reste qu'un debout.
+    await fermerLaQuestion(id);
+
+    const p = (await db.select().from(partie).where(eq(partie.id, id)).get())!;
+    assert.equal(p.status, "finished");
+    assert.equal(p.questionIds.length, 1, "la partie porte encore des questions qui n'ont jamais été posées");
+  });
+
+  it("ne touche pas à la liste quand ce sont les questions qui s'épuisent", async () => {
+    const { id, questionId } = await royaleLancee(3);
+    await poserUneReponse(id, questionId, HOTE, true);
+    await poserUneReponse(id, questionId, INVITE, true);
+    await fermerLaQuestion(id);
+    const p = (await db.select().from(partie).where(eq(partie.id, id)).get())!;
+    assert.equal(p.questionIds.length, 3, "une partie qui continue a perdu des questions");
   });
 });

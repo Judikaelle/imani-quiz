@@ -1,4 +1,4 @@
-import { and, eq, inArray, isNull, sql } from "drizzle-orm";
+import { and, eq, inArray, isNull, lt, or, sql } from "drizzle-orm";
 import { partie, partieJoueur, partieReponse } from "@/lib/db/schema";
 import { DUEL_STAKE_GRACE_SECONDS, nextWholeSecond, tempsRetenu } from "@/lib/duel/chrono";
 import { getDuelDb } from "@/lib/duel/db";
@@ -6,7 +6,13 @@ import { lectureDe } from "@/lib/duel/lecture";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
 import { botsQuiRepondent, caractereDe, choixDuBot, estBot, planDuBot } from "@/lib/multi/bots";
-import { doitArbitrerMulti, joueursActifs, peutMenerLeReveal, questionCloseMulti } from "@/lib/multi/regles";
+import {
+  DEPART_DU_REVEAL_MS,
+  doitArbitrerMulti,
+  joueursActifs,
+  peutMenerLeReveal,
+  questionCloseMulti,
+} from "@/lib/multi/regles";
 import { estElimine, perdentUneVie, royaleTerminee, survivants } from "@/lib/multi/royale";
 import { joueursDe, partiePourJoueur } from "@/lib/multi/salle";
 import { type Confidence, estConfiance } from "@/lib/quiz/confidence";
@@ -97,7 +103,6 @@ export async function miserMulti(
 }
 
 /** Le souffle entre la dernière réponse et le projecteur. */
-const DEPART_DU_REVEAL_MS = 1_500;
 
 /**
  * Fait tourner la question quand elle est close — sur le sondage de celui
@@ -127,7 +132,14 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
   // Les bots jouent ici, sur le sondage de l'arbitre — comme le bot du duel :
   // pas de tâche de fond, ils n'existent que quand quelqu'un regarde. Une
   // seule écriture, pour ceux dont c'est le tour ; voir botsQuiRepondent.
-  const bots = joueursActifs(joueurs).flatMap((u) => {
+  // Qui est encore en jeu. En royale un éliminé ne joue plus : il ne répond
+  // pas — bot compris, puisque les bots écrivent sans passer par repondreMulti
+  // — et il ne retient pas la clôture, exactement comme un bot muet n'y entre
+  // pas. L'attendre figeait chaque question jusqu'à la grâce dès la première
+  // élimination, et faisait de tous les joueurs des arbitres à chaque tour.
+  const enJeu = p.modeDeJeu === "royale" ? survivants(joueurs) : joueursActifs(joueurs);
+
+  const bots = enJeu.flatMap((u) => {
     const c = caractereDe(u);
     return c ? [{ username: u, id: c.id, plan: planDuBot(c.id, partieId, questionId, limitMs) }] : [];
   });
@@ -157,7 +169,7 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
 
   // On attend les humains encore là, et les bots qui comptent répondre — pas
   // celui qui laisse passer la question, qui ferait attendre la grâce.
-  const attendus = joueursActifs(joueurs).filter((u) => !estBot(u) || plans.get(u)?.repond);
+  const attendus = enJeu.filter((u) => !estBot(u) || plans.get(u)?.repond);
   if (!questionCloseMulti(attendus, reponses, elapsedMs, limitMs)) return;
 
   // Une réponse jamais engagée l'est de force, datée de la fin de la grâce —
@@ -189,13 +201,23 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
       .all();
     // On ne prend de vie qu'à ceux qui en ont encore : un éliminé ne tombe pas
     // deux fois, et un parti ne tombe pas du tout.
-    const enLice = survivants(joueurs);
-    const perdants = perdentUneVie(enLice, verdicts);
+    const perdants = perdentUneVie(enJeu, verdicts);
     if (perdants.length > 0) {
+      // Une seule instruction, et elle porte sa propre garde : `arbitrerPartie`
+      // écrit ici AVANT la garde de concurrence, et à chaque question expirée
+      // — le cas normal en royale — tous les joueurs actifs arbitrent en même
+      // temps. Sans `dernier_tour_perdu` dans le `where`, trois arbitres
+      // coûtaient trois vies, et le champ se vidait sur la première question.
       await db
         .update(partieJoueur)
-        .set({ vies: sql`max(0, ${partieJoueur.vies} - 1)` })
-        .where(and(eq(partieJoueur.partieId, partieId), inArray(partieJoueur.username, perdants)))
+        .set({ vies: sql`max(0, ${partieJoueur.vies} - 1)`, dernierTourPerdu: p.currentIndex })
+        .where(
+          and(
+            eq(partieJoueur.partieId, partieId),
+            inArray(partieJoueur.username, perdants),
+            or(isNull(partieJoueur.dernierTourPerdu), lt(partieJoueur.dernierTourPerdu, p.currentIndex)),
+          ),
+        )
         .run();
       // Qui vient de tomber à zéro est éliminé à CETTE question : c'est ce
       // numéro qui départagera l'ex aequo si tout le monde tombe ensemble.
@@ -229,7 +251,18 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
         ? // Le projecteur démarre de lui-même, un temps après la dernière
           // réponse : pas de porte à pousser comme en duel, où il s'agit
           // d'attendre l'autre — à huit, on attendrait toujours quelqu'un.
-          { status: "finished" as const, revealIndex: 0, revealStartedAt: nextWholeSecond(Date.now() + DEPART_DU_REVEAL_MS) }
+          {
+            status: "finished" as const,
+            revealIndex: 0,
+            revealStartedAt: nextWholeSecond(Date.now() + DEPART_DU_REVEAL_MS),
+            // Une royale s'arrête sur une élimination, pas sur la dernière
+            // question : la liste garde donc une queue jamais posée, que le
+            // projecteur ferait défiler à vide et que le classement noterait —
+            // saignée comprise, jusqu'à un podium à zéro partout. On la ramène
+            // à ce qui a été joué. Ce n'est pas réécrire l'historique : les
+            // questions retirées n'ont jamais été montrées à personne.
+            ...(finParElimination ? { questionIds: p.questionIds.slice(0, p.currentIndex + 1) } : {}),
+          }
         : { currentIndex: suivante, questionStartedAt: nextWholeSecond(Date.now() + lectureDe(enonce)) },
     )
     .where(and(eq(partie.id, partieId), eq(partie.currentIndex, p.currentIndex), eq(partie.status, "playing")))

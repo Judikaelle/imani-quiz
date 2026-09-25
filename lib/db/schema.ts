@@ -735,6 +735,17 @@ export const partieJoueur = sqliteTable(
      * derniers survivants tombent tous sur la même question.
      */
     elimineAuTour: integer("elimine_au_tour"),
+    /**
+     * Le dernier tour où cette ligne a déjà perdu une vie.
+     *
+     * C'est ce qui rend le décompte idempotent. `arbitrerPartie` écrit AVANT
+     * sa garde de concurrence, et plusieurs arbitres se croisent à chaque
+     * question expirée — ce qui est le cas normal en royale. Les autres
+     * écritures d'avant-garde se protègent déjà toutes seules
+     * (`onConflictDoNothing`, `where staked_at_ms is null`) ; celle-ci se
+     * protège par ce numéro, comparé dans le même ordre SQL que la mise à jour.
+     */
+    dernierTourPerdu: integer("dernier_tour_perdu"),
     /** En millisecondes : l'ordre d'arrivée départage deux entrées dans la même seconde. */
     joinedAtMs: integer("joined_at_ms").notNull(),
   },

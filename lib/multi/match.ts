@@ -156,7 +156,7 @@ async function entrerMatch(
   if (entree.quoi === "complet") return { error: "full" };
   if (entree.quoi === "prendre-une-place") {
     // Même écriture d'un seul tenant que le salon d'une partie rapide.
-    const assis = await prendreUnePlace(db, PLACES, salle!.id, arrivant, null, Date.now());
+    const assis = await prendreUnePlace(db, PLACES, salle!.id, arrivant, null, Date.now(), MULTI_MAX_JOUEURS);
     if (!assis && !(await joueursDuMatch(db, salle!.id)).some((j) => j.username === arrivant)) return { error: "full" };
   }
   return { id: salle!.id };
@@ -221,7 +221,7 @@ export async function ajouterBotMatch(matchId: string, username: string) {
   if (lue.joueurs.length >= MULTI_MAX_JOUEURS) return;
   const bot = prochainBot(lue.joueurs.map((j) => j.username));
   if (!bot) return;
-  await prendreUnePlace(db, PLACES, matchId, usernameDuBot(bot.id), bot.avatar, Date.now());
+  await prendreUnePlace(db, PLACES, matchId, usernameDuBot(bot.id), bot.avatar, Date.now(), MULTI_MAX_JOUEURS);
 }
 
 export async function retirerBotMatch(matchId: string, username: string, bot: string) {
