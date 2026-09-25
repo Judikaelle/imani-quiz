@@ -8,6 +8,7 @@ import {
   meneurDe,
   MULTI_MAX_JOUEURS,
   partieSArreteApresDepart,
+  plafondDe,
   peutLancerMancheSuivante,
   peutMenerLeReveal,
   questionCloseMulti,
@@ -204,5 +205,25 @@ describe("ce que la confirmation annonce en partant", () => {
     assert.match(consequenceDuDepart("playing", true, ["b", "c"]), /continue sans toi/);
     assert.match(consequenceDuDepart("playing", false, ["hote"]), /s'arrêtera/);
     assert.match(consequenceDuDepart("playing", false, ["hote", "bot:rita"]), /continue sans toi/);
+  });
+});
+
+describe("le plafond de joueurs", () => {
+  it("dépend du mode : huit en classique, cinquante en royale", () => {
+    assert.equal(plafondDe("classique"), 8);
+    assert.equal(plafondDe("royale"), 50);
+  });
+
+  it("laisse MULTI_MAX_JOUEURS valoir le plafond classique", () => {
+    // Une douzaine d'appels la lisent encore ; elle doit rester d'accord.
+    assert.equal(MULTI_MAX_JOUEURS, plafondDe("classique"));
+  });
+
+  it("ouvre une royale bien au-delà de huit", () => {
+    const table = Array.from({ length: 30 }, (_, i) => ({ username: `j${i}` }));
+    assert.deepEqual(deciderEntreeMulti({ status: "waiting" }, table, "nouveau", "royale"), {
+      quoi: "prendre-une-place",
+    });
+    assert.deepEqual(deciderEntreeMulti({ status: "waiting" }, table, "nouveau", "classique"), { quoi: "complet" });
   });
 });
