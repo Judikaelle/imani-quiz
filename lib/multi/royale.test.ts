@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { estElimine, perdentUneVie, royaleTerminee, survivants, vainqueursRoyale } from "./royale";
+import { estElimine, fautRallonger, MARGE_ROYALE, perdentUneVie, royaleTerminee, survivants, vainqueursRoyale } from "./royale";
 
 describe("qui perd une vie", () => {
   it("épargne qui a répondu juste", () => {
@@ -83,5 +83,23 @@ describe("la fin d'un Battle Royale", () => {
   it("compte un départ comme une sortie, pas comme une élimination", () => {
     assert.equal(royaleTerminee([j("a", 3), j("b", 3, true)]), true);
     assert.deepEqual(vainqueursRoyale([j("a", 3), j("b", 3, true)], new Map()), ["a"]);
+  });
+});
+
+describe("quand aller chercher d'autres questions", () => {
+  it("ne bouge pas tant qu'on est loin du bout", () => {
+    assert.equal(fautRallonger(30, 10), false);
+  });
+
+  it("part dès qu'on entre dans la marge", () => {
+    assert.equal(fautRallonger(30, 30 - MARGE_ROYALE), true);
+    assert.equal(fautRallonger(30, 30 - MARGE_ROYALE - 1), false);
+  });
+
+  it("part aussi quand on a dépassé le bout", () => {
+    // Le cas d'une partie déjà arrivée au bout de sa liste : c'est le seul
+    // moment où le rallongement décide de la fin de la partie.
+    assert.equal(fautRallonger(30, 30), true);
+    assert.equal(fautRallonger(3, 7), true);
   });
 });

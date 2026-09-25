@@ -26,6 +26,8 @@ before(async () => {
 });
 after(() => cleanup());
 
+const lirePartie = async (partieId: string) => (await db.select().from(partie).where(eq(partie.id, partieId)).get())!;
+
 /** Une partie à deux, lancée, la première question ouverte depuis une seconde. */
 async function partieLancee() {
   const { id, code } = await creerPartie(HOTE, { count: 3 });
@@ -354,10 +356,14 @@ describe("une royale finie tôt ne traîne pas les questions jamais posées", ()
 
   it("ne touche pas à la liste quand ce sont les questions qui s'épuisent", async () => {
     const { id, questionId } = await royaleLancee(3);
+    const avant = (await lirePartie(id)).questionIds;
     await poserUneReponse(id, questionId, HOTE, true);
     await poserUneReponse(id, questionId, INVITE, true);
     await fermerLaQuestion(id);
-    const p = (await db.select().from(partie).where(eq(partie.id, id)).get())!;
-    assert.equal(p.questionIds.length, 3, "une partie qui continue a perdu des questions");
+    const p = await lirePartie(id);
+    // La troncature est réservée à la fin par élimination : une partie qui
+    // continue ne doit rien perdre — elle a même le droit de s'allonger.
+    assert.deepEqual(p.questionIds.slice(0, 3), avant, "une partie qui continue a perdu des questions");
+    assert.ok(p.questionIds.length >= 3);
   });
 });
