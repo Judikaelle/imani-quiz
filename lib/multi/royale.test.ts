@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { estElimine, perdentUneVie, survivants } from "./royale";
+import { estElimine, perdentUneVie, royaleTerminee, survivants, vainqueursRoyale } from "./royale";
 
 describe("qui perd une vie", () => {
   it("épargne qui a répondu juste", () => {
@@ -48,5 +48,40 @@ describe("qui est encore en lice", () => {
   it("distingue l'éliminé du parti", () => {
     assert.equal(estElimine(j("b", 0)), true);
     assert.equal(estElimine(j("b", 2, true)), false, "parti n'est pas éliminé — il ne regardera pas");
+  });
+});
+
+describe("la fin d'un Battle Royale", () => {
+  it("continue tant qu'il reste au moins deux personnes", () => {
+    assert.equal(royaleTerminee([j("a", 1), j("b", 2), j("c", 0)]), false);
+  });
+
+  it("s'arrête au dernier debout", () => {
+    assert.equal(royaleTerminee([j("a", 1), j("b", 0), j("c", 0)]), true);
+    assert.deepEqual(vainqueursRoyale([j("a", 1), j("b", 0)], new Map([["b", 4]])), ["a"]);
+  });
+
+  it("s'arrête aussi quand plus personne ne tient, et couronne les derniers tombés", () => {
+    // Deux survivants qui se trompent sur la MÊME question : zéro survivant.
+    // Sans cette règle, la partie finirait sans vainqueur.
+    const joueurs = [j("a", 0), j("b", 0), j("c", 0)];
+    const tours = new Map([
+      ["a", 7],
+      ["b", 7],
+      ["c", 3],
+    ]);
+    assert.equal(royaleTerminee(joueurs), true);
+    assert.deepEqual(vainqueursRoyale(joueurs, tours), ["a", "b"], "ex aequo au dernier tour");
+  });
+
+  it("finit à la première élimination quand la partie était à deux", () => {
+    // Le minimum d'effectif : rien ne doit boucler.
+    assert.equal(royaleTerminee([j("a", 3), j("b", 3)]), false);
+    assert.equal(royaleTerminee([j("a", 3), j("b", 0)]), true);
+  });
+
+  it("compte un départ comme une sortie, pas comme une élimination", () => {
+    assert.equal(royaleTerminee([j("a", 3), j("b", 3, true)]), true);
+    assert.deepEqual(vainqueursRoyale([j("a", 3), j("b", 3, true)], new Map()), ["a"]);
   });
 });
