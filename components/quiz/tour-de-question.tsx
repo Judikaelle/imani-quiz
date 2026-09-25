@@ -249,7 +249,7 @@ export function TourDeQuestion({
         <div className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center">
           <span
             key={countdown}
-            className="duel-pose candy-word text-[10rem] leading-none"
+            className="ui-arrivee candy-word text-[10rem] leading-none"
             style={{ ["--candy-tone" as string]: "var(--candy-gold)" }}
           >
             {countdown}
@@ -305,7 +305,7 @@ export function TourDeQuestion({
           {/* La question dans sa propre carte, comme au reveal : c'est le
               sujet de l'écran, et un simple paragraphe la laissait flotter
               au-dessus des propositions sans rien affirmer. */}
-          <div className="duel-drop candy-card mb-5 px-8 py-7">
+          <div className="ui-arrivee candy-card mb-5 px-8 py-7">
             {question.image && (
               // eslint-disable-next-line @next/next/no-img-element -- remote illustration (Wikimedia), not an optimizable local asset
               <img
@@ -374,7 +374,7 @@ export function TourDeQuestion({
                   // curseur resterait sur une réponse déjà donnée alors que
                   // c'est la certitude qui fait avancer le duel.
                   data-gamepad-default={i === 0 && !myAnswered ? "" : undefined}
-                  className={`duel-drop candy-btn block w-full break-words px-6 py-5 text-left disabled:cursor-default ${tailleDeProposition(
+                  className={`ui-arrivee candy-btn block w-full break-words px-6 py-5 text-left disabled:cursor-default ${tailleDeProposition(
                     choice,
                   )} ${
                     choice === myPick
@@ -408,7 +408,7 @@ export function TourDeQuestion({
               proposition et l'apparition de la certitude — un temps mort
               pile au moment où le jeu demande d'agir vite. */}
           {(myPick !== null || myAnswered) && (
-            <div className="duel-drop candy-panel mb-4 p-4">
+            <div className="ui-arrivee candy-panel mb-4 p-4">
               <p className="mb-1 text-sm font-medium">
                 {engage ? "Certitude enregistrée." : timeUp ? "Le temps imparti est passé." : "Tu peux encore changer d'avis."}
               </p>
@@ -451,7 +451,7 @@ export function TourDeQuestion({
                         animationDelay: `${i * 80}ms`,
                         ...(chosen ? { background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" } : {}),
                       }}
-                      className={`duel-pose candy-btn flex flex-col items-center gap-1.5 px-1.5 py-4 disabled:cursor-default ${
+                      className={`ui-arrivee candy-btn flex flex-col items-center gap-1.5 px-1.5 py-4 disabled:cursor-default ${
                         chosen ? "text-white" : engage ? "bg-card/40 opacity-50" : "bg-card"
                       }`}
                     >

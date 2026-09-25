@@ -18,7 +18,7 @@ export function BandeauHorsLigne({ visible }: { visible: boolean }) {
     <div
       role="status"
       aria-live="polite"
-      className="duel-drop pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-2"
+      className="ui-arrivee pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-2"
     >
       <p
         className="flex items-center gap-2 rounded-full border-[3px] px-4 py-1.5 text-xs font-black shadow-lg"

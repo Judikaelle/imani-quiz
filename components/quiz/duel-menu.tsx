@@ -76,7 +76,7 @@ export function CodeCard({ code }: { code: string }) {
     "flex size-11 items-center justify-center rounded-xl border-[3px] border-border bg-card transition-colors hover:border-foreground/35";
 
   return (
-    <div className="duel-pose">
+    <div className="ui-arrivee">
       <p className="mb-2 text-sm text-muted-foreground">Partage ce code&nbsp;:</p>
       <div className="flex items-center justify-center gap-2">
         <p
@@ -243,7 +243,7 @@ export function DuelMenu({
   }, [myAvatar, onPickAvatar]);
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-6xl flex-col justify-center gap-10 px-10 py-8">
-      <div className="duel-drop flex flex-wrap items-baseline gap-x-6 gap-y-2">
+      <div className="ui-arrivee flex flex-wrap items-baseline gap-x-6 gap-y-2">
         <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-gold)" }}>
           Salon
         </h1>
@@ -282,7 +282,7 @@ export function DuelMenu({
           // se rabat alors sur le choix de figure, qui est le seul geste
           // disponible.
           data-gamepad-default=""
-          className="duel-pose candy-btn px-12 py-5 text-2xl text-white disabled:opacity-50"
+          className="ui-arrivee candy-btn px-12 py-5 text-2xl text-white disabled:opacity-50"
           style={{
             background: myReady ? "var(--candy-p1)" : "var(--candy-win)",
             borderColor: myReady ? "var(--candy-p1-deep)" : "var(--candy-win-deep)",

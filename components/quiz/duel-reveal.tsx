@@ -988,7 +988,7 @@ export function DuelReveal({
             me={me}
             them={them}
             upTo={index + 1}
-            className="duel-drop candy-panel min-h-0 flex-1 px-4 py-3"
+            className="ui-arrivee candy-panel min-h-0 flex-1 px-4 py-3"
             apparence={apparence}
           />
           </div>
@@ -1186,7 +1186,7 @@ function AttenteDuel({
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-6 z-40 flex justify-center px-4">
-      <div className="duel-drop candy-card pointer-events-auto flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3 text-sm shadow-lg">
+      <div className="ui-arrivee candy-card pointer-events-auto flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3 text-sm shadow-lg">
         {moi && (
           <span className="flex items-center gap-2">
             <span className="duel-pulse inline-block size-2 rounded-full bg-emerald-500" />
