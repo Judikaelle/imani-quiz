@@ -136,6 +136,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.47.1",
+    date: "2026-09-25",
+    heure: "21:06",
+    pousseur: "Pierre",
+    title: "Le moteur sait compter des vies",
+    entries: [
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **le moteur sait désormais compter des vies et éliminer**, en vue du Battle Royale — une mauvaise réponse ou le silence coûtent une vie, à zéro on est éliminé mais on continue de regarder, et la partie s'arrête au dernier debout. Le plafond de joueurs devient propre au mode, pour que le Multijoueur garde ses huit places pendant que la royale monte à cinquante. Rien n'est encore jouable&nbsp;: l'écran et le transport suivent. Deux colonnes sur `partie` et deux sur `partie_joueur` (migration 0010, purement additive)&nbsp;: à appliquer avant de déployer.",
+      },
+    ],
+  },
+  {
     version: "0.47.0",
     date: "2026-09-25",
     heure: "19:30",
