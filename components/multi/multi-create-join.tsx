@@ -3,10 +3,12 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { creerPartieAction, rejoindrePartieAction } from "@/app/multi/actions";
+import { MultiMatchCreatePanel, MultiMatchJoinPanel } from "@/components/multi/multi-match-create-join";
 import { Crans } from "@/components/quiz/crans";
 import { MatieresPicker } from "@/components/quiz/matieres-picker";
 import { IconeMulti, PorteDeJeu } from "@/components/quiz/portes-de-jeu";
 import { RangeeDeReglages, Reglage } from "@/components/quiz/reglages-en-rangee";
+import { MATCH_ROUND_COUNTS, roundsToWin } from "@/lib/multi/match-format";
 import { MULTI_MAX_JOUEURS } from "@/lib/multi/regles";
 import { NAV_FORWARD } from "@/lib/nav/transition";
 import { libelleDesMatieres } from "@/lib/quiz/matieres";
@@ -17,6 +19,103 @@ const QUESTION_COUNTS = [5, 10, 15, 20];
 const TIMER_OPTIONS = [10, 15, 20, 30];
 /** De zéro — de vrais joueurs rejoindront au code — à sept, la table pleine sans personne d'autre. */
 const BOT_COUNTS = [0, 1, 3, MULTI_MAX_JOUEURS - 1];
+
+
+/**
+ * Le format d'une partie, en tête de sa configuration.
+ *
+ * Les Playoffs à plusieurs avaient leur écran, atteint par un lien en bas de
+ * celui-ci — et le commentaire qui les y justifiait disait déjà l'essentiel :
+ * « une variante de ce mode-ci, pas un mode à part ». Ils sont donc remontés
+ * là où l'on choisit comment on joue, à côté de la partie d'une manche.
+ *
+ * Le choix commande tout l'écran, y compris le code qu'on tape pour rejoindre :
+ * les deux salons restent distincts en base (`partie` d'un côté,
+ * `partie_match` de l'autre), et leurs codes peuvent se télescoper. Un champ
+ * unique qui devine aurait eu à trancher ; l'axe tranche à sa place.
+ */
+export type FormatDePartie = "rapide" | (typeof MATCH_ROUND_COUNTS)[number];
+
+const FORMATS: { value: FormatDePartie; titre: string; note: string; manches: number }[] = [
+  { value: "rapide", titre: "Rapide", note: "Une manche, un classement.", manches: 1 },
+  ...MATCH_ROUND_COUNTS.map((n) => ({
+    value: n as FormatDePartie,
+    titre: `BO${n}`,
+    note: `Le premier à ${roundsToWin(n)} manches.`,
+    manches: n,
+  })),
+];
+
+function ChoixDuFormat({ value, onChange }: { value: FormatDePartie; onChange: (v: FormatDePartie) => void }) {
+  return (
+    <fieldset className="border-0 p-0">
+      <legend className="mb-2 text-[0.65rem] font-black uppercase tracking-[0.16em] text-muted-foreground">
+        Le format
+      </legend>
+      <div className="grid gap-3 sm:grid-cols-4">
+        {FORMATS.map((f) => {
+          const choisi = f.value === value;
+          // L'or pour la manche unique, le magenta pour les matchs : les deux
+          // couleurs que les portes de ces deux modes portaient déjà.
+          const teinte = f.value === "rapide" ? "var(--candy-gold)" : "var(--candy-magic)";
+          return (
+            <button
+              key={String(f.value)}
+              type="button"
+              aria-pressed={choisi}
+              onClick={() => onChange(f.value)}
+              className="candy-card flex flex-col gap-1 p-4 text-left transition"
+              style={
+                choisi
+                  ? { background: `color-mix(in srgb, ${teinte} 22%, var(--card))`, borderColor: teinte }
+                  : undefined
+              }
+            >
+              <span
+                className="candy-title text-3xl leading-none"
+                style={{ color: choisi ? "var(--foreground)" : "var(--muted-foreground)" }}
+              >
+                {f.titre}
+              </span>
+              <span className="text-xs font-bold text-muted-foreground">{f.note}</span>
+              <span aria-hidden="true" className="mt-1 flex gap-1">
+                {Array.from({ length: f.manches }, (_, i) => (
+                  <span key={i} className="h-2 w-5 rounded" style={{ background: choisi ? teinte : "var(--border)" }} />
+                ))}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}
+
+/**
+ * L'écran Multijoueur en entier : le format, puis ce qu'il commande.
+ *
+ * Un seul composant plutôt que deux posés côte à côte par la page, parce que
+ * le format est un état partagé entre la création et le fait de rejoindre.
+ */
+export function MultiConfig({ themes }: { themes: ThemeWithCount[] }) {
+  const [format, setFormat] = useState<FormatDePartie>("rapide");
+  return (
+    <div className="flex flex-col gap-4">
+      <ChoixDuFormat value={format} onChange={setFormat} />
+      {format === "rapide" ? (
+        <>
+          <MultiCreatePanel themes={themes} />
+          <MultiJoinPanel />
+        </>
+      ) : (
+        <>
+          <MultiMatchCreatePanel themes={themes} format={format} />
+          <MultiMatchJoinPanel />
+        </>
+      )}
+    </div>
+  );
+}
 
 /**
  * Créer une partie à plusieurs, ou en rejoindre une.

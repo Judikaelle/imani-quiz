@@ -121,6 +121,23 @@ export function TourDeQuestion({
   const [stake, setStake] = useState<{ questionId: string; value: Confidence; atMs: number } | null>(null);
   const myStake = stake && stake.questionId === question?.id ? stake.value : null;
 
+  /**
+   * L'engagement, tel que l'écran le connaît — sans attendre le serveur.
+   *
+   * `myStaked` revient de la base, et il met un aller-retour complet à
+   * arriver : `miser`, l'écriture de `confidence`, puis le relevé suivant.
+   * Mesuré à 202, 203 et 204 ms. Pendant ce trou, l'écran invitait à
+   * recliquer une proposition sur une question DÉJÀ engagée ; ce second clic
+   * reposait `pick`, le panneau de certitude se remontait — et `myStaked`
+   * arrivait juste après pour verrouiller ses cinq tuiles, qui ne se
+   * rouvraient plus de la question. Chromium y tombait (il replace un clic en
+   * 48 ms), Firefox non : d'où un défaut qui ne se voyait que sur un moteur.
+   *
+   * `myStake` est déjà daté de la question en cours — même raison que `pick`
+   * plus haut — donc le verrou ne fuit pas sur la question suivante.
+   */
+  const engage = myStaked || myStake !== null;
+
   // A pick can be changed for as long as the clock runs; it's the certainty
   // rating that commits it. The clock keeps running throughout, so changing
   // your mind costs speed rather than being free — the timestamp sent with
@@ -197,7 +214,7 @@ export function TourDeQuestion({
     timerSeconds: timerSeconds,
     lectureMs,
     premiere: currentIndex === 0,
-    engage: myStaked,
+    engage,
   });
   // L'énoncé s'écrit pendant la lecture, comme au projecteur, et reste
   // entier ensuite : le chrono n'a pas à courir sur une phrase incomplète.
@@ -239,7 +256,7 @@ export function TourDeQuestion({
           </span>
         </div>
       )}
-      {!myStaked && phase === "reponse" && <TimeAnnouncer secondsLeft={secondesRestantes} />}
+      {!engage && phase === "reponse" && <TimeAnnouncer secondsLeft={secondesRestantes} />}
       {chronoDebug?.({
         reponseMs: mine?.atMs ?? null,
         certitudeMs: stake && stake.questionId === question?.id ? stake.atMs : null,
@@ -259,7 +276,7 @@ export function TourDeQuestion({
       <div
         role="progressbar"
         aria-label="Temps restant"
-        data-fige={myStaked ? "" : undefined}
+        data-fige={engage ? "" : undefined}
         aria-valuemin={0}
         aria-valuemax={timerSeconds}
         aria-valuenow={secondesRestantes}
@@ -268,18 +285,18 @@ export function TourDeQuestion({
         style={{ background: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
       >
         <div
-          className={`h-full rounded-full transition-all duration-200 ease-linear ${running < 0.25 && !myStaked ? "duel-pulse" : ""}`}
+          className={`h-full rounded-full transition-all duration-200 ease-linear ${running < 0.25 && !engage ? "duel-pulse" : ""}`}
           style={{
             // Une fois la certitude posée, la barre se fige pleine et verte :
             // le chrono ne court plus pour ce joueur, et une barre qui
             // continue de descendre lui ferait croire le contraire.
-            width: `${(myStaked ? 1 : running) * 100}%`,
-            background: myStaked
+            width: `${(engage ? 1 : running) * 100}%`,
+            background: engage
               ? "var(--candy-win)"
               : running < 0.25
                 ? "var(--candy-lose)"
                 : "var(--candy-p1)",
-            opacity: myStaked ? 0.45 : 1,
+            opacity: engage ? 0.45 : 1,
           }}
         />
       </div>
@@ -393,7 +410,7 @@ export function TourDeQuestion({
           {(myPick !== null || myAnswered) && (
             <div className="duel-drop candy-panel mb-4 p-4">
               <p className="mb-1 text-sm font-medium">
-                {myStaked ? "Certitude enregistrée." : timeUp ? "Le temps imparti est passé." : "Tu peux encore changer d'avis."}
+                {engage ? "Certitude enregistrée." : timeUp ? "Le temps imparti est passé." : "Tu peux encore changer d'avis."}
               </p>
               {/* Le chrono ne s'arrête pas à la réponse : il court jusqu'à
                   l'engagement, et ce qui dépasse se paie. Le dire ici, et
@@ -401,10 +418,10 @@ export function TourDeQuestion({
                   silencieuse ne se découvrirait qu'au projecteur, trop tard
                   pour en faire quoi que ce soit. */}
               <p
-                className={`mb-3 text-xs ${!myStaked && timeUp ? "font-black" : "text-muted-foreground"}`}
-                style={!myStaked && timeUp ? { color: "var(--candy-lose)" } : undefined}
+                className={`mb-3 text-xs ${!engage && timeUp ? "font-black" : "text-muted-foreground"}`}
+                style={!engage && timeUp ? { color: "var(--candy-lose)" } : undefined}
               >
-                {myStaked
+                {engage
                   ? attente
                   : timeUp
                     ? `Chaque seconde coûte maintenant : −${saigneeEnCours} pt${saigneeEnCours > 1 ? "s" : ""} pour l'instant.`
@@ -424,18 +441,18 @@ export function TourDeQuestion({
                       // Une fois la réponse donnée, c'est ici que tout se
                       // joue : la certitude engage la question et la clôt.
                       data-gamepad-default={i === 0 ? "" : undefined}
-                      disabled={myStaked}
+                      disabled={engage}
                       onClick={() => rateAnswer(opt.value)}
                       // Le survol accuse réception du geste avant le vrai
                       // clic : cinq grandes tuiles qu'on parcourt du regard
                       // méritent de répondre au passage.
-                      onPointerEnter={() => !myStaked && playFx("option", 0.5)}
+                      onPointerEnter={() => !engage && playFx("option", 0.5)}
                       style={{
                         animationDelay: `${i * 80}ms`,
                         ...(chosen ? { background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" } : {}),
                       }}
                       className={`duel-boing candy-btn flex flex-col items-center gap-1.5 px-1.5 py-4 disabled:cursor-default ${
-                        chosen ? "text-white" : myStaked ? "bg-card/40 opacity-50" : "bg-card"
+                        chosen ? "text-white" : engage ? "bg-card/40 opacity-50" : "bg-card"
                       }`}
                     >
                       <span className="text-3xl leading-none">{opt.emoji}</span>
@@ -455,14 +472,14 @@ export function TourDeQuestion({
 
               La question reste jouable : le dire, sinon l'écran contredit le
               tuto et le journal. */}
-          {timeUp && !myAnswered && !myStaked ? (
+          {timeUp && !myAnswered && !engage ? (
             <p className="mt-3 text-xs font-black" style={{ color: "var(--candy-lose)" }}>
               Temps écoulé, mais la question reste ouverte — chaque seconde coûte&nbsp;: −{saigneeEnCours} pt
               {saigneeEnCours > 1 ? "s" : ""} pour l&rsquo;instant.
             </p>
           ) : (
             <p className="mt-3 text-xs text-muted-foreground">
-              {myStaked ? attente : " "}
+              {engage ? attente : " "}
             </p>
           )}
         </div>
