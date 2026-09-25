@@ -136,6 +136,16 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.45.1",
+    date: "2026-09-25",
+    heure: "15:20",
+    pousseur: "Pierre",
+    title: "Le chemin des migrations est écrit noir sur blanc",
+    entries: [
+      { kind: "changement", text: "**Les usages du dépôt disent maintenant comment on choisit la base qu'on migre.** Ils demandaient de migrer « la base visée » sans dire que ce choix se fait par le fichier d'environnement, et qu'aucun n'est chargé par défaut&nbsp;: avec le mauvais, on migre le fichier local et la commande répond exactement la même phrase que pour la vraie. Le piège a coûté une manœuvre le 22 septembre&nbsp;; il est décrit, avec les deux lignes de commande et l'ordre à tenir quand une poussée touche au schéma." },
+    ],
+  },
+  {
     version: "0.45.0",
     date: "2026-09-23",
     heure: "16:18",
