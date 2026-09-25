@@ -1,8 +1,8 @@
-# Battle Royale — étape 2 : le transport
+# Battle Royale — étape 2b : le sondage aux charnières
 
 > **Pour les agents :** SOUS-COMPÉTENCE REQUISE — utiliser `superpowers:subagent-driven-development` (recommandé) ou `superpowers:executing-plans` pour dérouler ce plan tâche par tâche. Les étapes sont des cases à cocher (`- [ ]`).
 
-**But :** faire qu'une partie de Battle Royale ne parle au serveur qu'**une fois par question** au lieu d'une fois par seconde, et qu'elle ne s'arrête plus au bout d'une liste de questions fixée d'avance. Le chrono devient fixe, le balayage de la grille se joue côté navigateur à partir d'une seule charge, et la liste des questions se rallonge d'elle-même.
+**But :** faire qu'une partie de Battle Royale ne parle au serveur qu'**une fois par question** au lieu d'une fois par seconde. Le chrono devient fixe, le balayage de la grille se joue côté navigateur à partir d'une seule charge, et cette charge porte déjà la question suivante — c'est ce qui ramène les deux rendez-vous du spec à un.
 
 **Architecture :** rien de neuf sous `lib/multi/` — une couche de plus sur celle de l'étape 1. Les décisions pures (quand la question ferme, combien dure le balayage, dans combien de temps reparler) vont dans `lib/multi/royale.ts`, à côté de celles de l'étape 1. La charge de résolution — tout ce qu'un balayage a besoin de savoir, plus la question suivante — vit dans un nouveau `lib/multi/resolution.ts`, voisin de `lib/multi/etat.ts` et construit comme lui. Une route à part, `/api/royale/[id]`, sert la royale ; `/api/multi/[id]` n'est pas touchée. Côté navigateur, la boucle de `lib/reseau/sondage.ts` sert telle quelle, numéro de génération compris : on lui ouvre seulement son délai.
 
@@ -10,8 +10,11 @@
 
 **Spec :** [`docs/superpowers/specs/2026-09-25-battle-royale-design.md`](../specs/2026-09-25-battle-royale-design.md)
 **Étape 1 :** [`docs/superpowers/plans/2026-09-25-battle-royale-moteur.md`](2026-09-25-battle-royale-moteur.md) — livrée en v0.47.1.
+**Étape 2a :** [`docs/superpowers/plans/2026-09-25-battle-royale-tampon.md`](2026-09-25-battle-royale-tampon.md) — le tampon de questions, **à jouer avant celle-ci**.
 
-**Ce que l'étape 2 NE fait pas :** pas d'écran, pas de route `/royale`, pas d'avatars, pas de bots instanciés, **et pas de migration** — les quatre colonnes de l'étape 1 suffisent, `partie.question_ids` est rallongée et jamais réécrite. Le crochet de sondage est écrit et exporté, mais **rien ne le monte encore** : c'est l'étape 3 qui le branchera sur l'écran de royale. D'ici là, une partie `mode_de_jeu = 'royale'` continue de se jouer par les routes du Multijoueur, ce qui la garde testable seule.
+**L'ordre, et pourquoi il n'oblige à rien.** L'étape 2 était un seul plan de treize tâches. Treize d'une traite, c'est plus de contexte qu'un déroulé n'en garde : les dernières se seraient exécutées sur une mémoire déjà compactée. La coupe est là pour ça, et pas pour créer une dépendance. **2a d'abord, 2b ensuite** — mais les deux sont indépendantes : chacune se déroule seule, laisse le dépôt jouable et `npm test` vert, et part en production pour son compte. 2a passe en tête pour deux raisons. Elle pose le cache du corpus, sans lequel les cinquante arbitres d'une charnière reliraient cinquante fois tout le contenu et annuleraient à eux seuls le gain que ce plan-ci vient chercher. Et elle est la seule des deux à changer quelque chose qu'un joueur peut constater. **Si 2a n'a pas encore été jouée**, ce plan se déroule quand même du début à la fin : un seul endroit s'en ressent, la tâche 3, dont le `set` d'`arbitrerPartie` n'aura pas encore reçu son `questionIds` — les deux écritures cohabitent et ne s'attendent pas.
+
+**Ce que l'étape 2b NE fait pas :** pas de tampon de questions — le rallongement de `partie.question_ids`, le lot hors partie et le cache du corpus sont l'étape 2a, et une royale reste ici bornée par `BORNES.questions.max` si 2a n'a pas encore été jouée. Pas d'écran, pas de route `/royale`, pas d'avatars, pas de bots instanciés, **et pas de migration** — les quatre colonnes de l'étape 1 suffisent, et rien ne change de forme. Le crochet de sondage est écrit et exporté, mais **rien ne le monte encore** : c'est l'étape 3 qui le branchera sur l'écran de royale. D'ici là, une partie `mode_de_jeu = 'royale'` continue de se jouer par les routes du Multijoueur, ce qui la garde testable seule.
 
 ## Ce que ça change, chiffré
 
@@ -32,7 +35,7 @@ Le détail, parce qu'aucun des trois chiffres du spec ne tient au recomptage :
 
 ## Ce qu'on a tranché
 
-Trois conceptions ont rendu, et elles se contredisent sur neuf points. Les arbitrages, avec leur raison :
+Trois conceptions ont rendu, et elles se contredisent sur neuf points. **Huit de ces arbitrages regardent le transport et sont ici** ; le neuvième — le tampon propre à la royale, et `totalQuestions` qui ne bouge pas — est parti à l'étape 2a, avec le code qu'il concerne. Les arbitrages, avec leur raison :
 
 1. **On ouvre le délai de `demarrerSondage` plutôt que d'écrire une seconde boucle.** L'objection — « à une charnière ratée il faut retenter tout de suite, pas ralentir » — confond deux choses. Un `fetch` qui échoue veut bien le repli exponentiel : le serveur ne répond pas, le marteler n'aide personne. Une charnière ratée, elle, est une **réponse** (`pas-encore`), qui dit elle-même dans combien de temps redemander. Les deux politiques ne se croisent jamais, et la boucle existante apporte le numéro de génération — exactement ce qui empêche deux chaînes de cohabiter quand une charnière ratée et une reprise sur `visibilitychange` se croisent (`sondage.ts:52-66`).
 2. **`questionCloseRoyale` est une fonction à part, pas un paramètre `graceMs` sur `questionCloseMulti`.** Mettre la grâce à zéro ne suffirait pas : `questionCloseMulti` ferme aussi **tôt** dès que tous les attendus ont une `confidence`, et les bots en écrivent une (`jeu.ts:162`). Une table de bots — c'est-à-dire tous les parcours de l'étape 3 — fermerait donc chaque question au quart du chrono, et la charnière mentirait pour tout le monde.
@@ -41,8 +44,7 @@ Trois conceptions ont rendu, et elles se contredisent sur neuf points. Les arbit
 5. **Une route `/api/royale/[id]` à part, pas un `?arbitrer=1` sur `/api/multi/[id]`.** La route du Multijoueur promet « arbitre puis lit » ; c'est son moteur. Lui ajouter un mode « ne pas arbitrer » met le classique à un changement d'appelant d'une partie qui n'avance plus.
 6. **`prochainDelaiDeRoyale` ignore les échecs.** Elle vit dans `lib/multi/royale.ts`, lu par le serveur ; `delaiApres` vit dans un module `"use client"`. Importer l'un dans l'autre ferait passer une fonction de décision serveur par une référence client. La politique d'échec reste donc dans le crochet, qui connaît les deux.
 7. **Une seule charnière par question, pas deux.** La charge de résolution porte la question suivante (`suite`). Les « deux rendez-vous » du spec — résolution, puis question d'après — n'en font qu'un, et c'est ce qui fait tomber le compte de quatre requêtes par question à deux.
-8. **Le tampon reste propre à la royale, et `totalQuestions` ne change pas à cette étape.** Une partie classique a un nombre de questions *choisi* par l'hôte ; le rallonger serait changer sa partie sous lui. Et la barre « Question N/M » est une décision d'écran : elle part avec l'écran de royale, à l'étape 3.
-9. **Le salon garde sa cadence d'une seconde.** Rien ne date l'arrivée du trente-septième joueur ni le clic « Lancer » de l'hôte : il n'y a pas de charnière à viser. C'est le mur suivant, pas celui-ci.
+8. **Le salon garde sa cadence d'une seconde.** Rien ne date l'arrivée du trente-septième joueur ni le clic « Lancer » de l'hôte : il n'y a pas de charnière à viser. C'est le mur suivant, pas celui-ci.
 
 ## Contraintes générales
 
@@ -58,13 +60,12 @@ Trois conceptions ont rendu, et elles se contredisent sur neuf points. Les arbit
 
 ## Points de vigilance
 
-Cinq classes d'entrée que le spec implique sans qu'aucune tâche ne les exerce naturellement. Chacune reçoit son test dans la tâche qui possède le code.
+Cinq classes d'entrée que le spec implique sans qu'aucune tâche ne les exerce naturellement. Chacune reçoit son test dans la tâche qui possède le code. **Quatre tombent de ce côté-ci de la coupe** ; la cinquième — le vivier épuisé en cours de partie — est partie à l'étape 2a, avec la tâche qui la porte.
 
 1. **Une royale dont tout le monde a posé une certitude** — c'est-à-dire une table de bots, donc tous les parcours de l'étape 3. `questionCloseMulti` fermerait la question au premier arbitrage, plusieurs secondes avant l'échéance que le client vise : la charnière tomberait sur une question déjà dépassée, à chaque tour. *(Tâche 1)*
 2. **Le meneur ferme son onglet pile à la charnière.** Personne n'arbitre, les quarante-neuf autres reçoivent `pas-encore`, et l'écran gèle quarante-cinq secondes. `meneurDe` ne le voit pas partir — il ne filtre que `abandonne` — il n'y a donc pas d'élection à écrire, seulement un repli assez court. *(Tâche 2)*
-3. **Un onglet gelé qui revient après une charnière ratée**, et demande un tour que le serveur a dépassé. Seul le dernier tour fermé est reconstructible : `dernier_tour_perdu` n'en porte qu'un. Le client doit être renvoyé au direct sans balayage, pas laissé sur une grille périmée qui continue de décompter. *(Tâche 9)*
-4. **Le vivier épuisé en cours de partie.** `data/e2e-contenu.db` n'a que vingt-quatre questions et une royale de bots en consomme une trentaine : la branche « plus rien à poser » est le chemin **normal** des parcours, pas un cas limite. Elle doit finir la partie sur les survivants, jamais rejouer une question déjà posée — la clé `partie_reponse_unique(partie_id, username, question_id)` rendrait le tour faux, pas répétitif. *(Tâche 7)*
-5. **Une réponse cliquée avant l'échéance et arrivée après.** Le client est en retard de la latence descendante : c'est le cas courant, pas l'exception. `repondreMulti` la refuse en silence, et le silence coûte une vie. C'est le comportement, pas un défaut — il se pine et il se dit. *(Tâche 11)*
+3. **Un onglet gelé qui revient après une charnière ratée**, et demande un tour que le serveur a dépassé. Seul le dernier tour fermé est reconstructible : `dernier_tour_perdu` n'en porte qu'un. Le client doit être renvoyé au direct sans balayage, pas laissé sur une grille périmée qui continue de décompter. *(Tâche 6)*
+4. **Une réponse cliquée avant l'échéance et arrivée après.** Le client est en retard de la latence descendante : c'est le cas courant, pas l'exception. `repondreMulti` la refuse en silence, et le silence coûte une vie. C'est le comportement, pas un défaut — il se pine et il se dit. *(Tâche 8)*
 
 ---
 
@@ -72,21 +73,17 @@ Cinq classes d'entrée que le spec implique sans qu'aucune tâche ne les exerce 
 
 | Fichier | Responsabilité |
 |---|---|
-| `lib/multi/royale.ts` *(modifié)* | Toutes les décisions pures de l'étape : fermeture au chrono, durée du balayage, constantes et délai de charnière, gigue, seuil de rallongement. |
+| `lib/multi/royale.ts` *(modifié)* | Les décisions pures du transport : fermeture au chrono, durée du balayage, constantes et délai de charnière, gigue. |
 | `lib/multi/royale.test.ts` *(modifié)* | Leurs tests. |
 | `lib/multi/regles.ts` *(modifié)* | `doitArbitrerMulti` accepte un chrono effectif et un repli. |
-| `lib/multi/jeu.ts` *(modifié)* | Les quatre branchements d'`arbitrerPartie` : fermeture, repli, départ décalé du balayage, lot de questions. Et l'allègement de `repondreMulti` / `miserMulti`. |
+| `lib/multi/jeu.ts` *(modifié)* | Les trois branchements d'`arbitrerPartie` : fermeture, repli, départ décalé du balayage. Et l'allègement de `repondreMulti` / `miserMulti`. |
 | `lib/multi/resolution.ts` *(créé)* | La charge de résolution d'un tour, et ce que l'adresse demande. |
 | `lib/multi/resolution.test.ts` *(créé)* | Ses tests, contre une vraie base. |
-| `lib/multi/royale-tampon.test.ts` *(créé)* | Le rallongement contre un thème semé, pour éprouver le vivier à sec. |
 | `lib/multi/etat.ts` *(modifié)* | `JoueurVu` porte les vies ; `EtatDePartie` dit les miennes. |
 | `lib/multi/salle.ts` *(modifié)* | `membreDe` : une ligne au lieu de cinquante. |
 | `app/api/royale/[id]/route.ts` *(créé)* | Le sondage de la royale. |
 | `lib/reseau/sondage.ts` *(modifié)* | La boucle accepte qu'on lui dicte son prochain rendez-vous. |
 | `lib/reseau/charnieres.ts` *(créé)* | Le crochet qui s'en sert. |
-| `lib/duel/question-pool.ts` *(modifié)* | `lotHorsPartie` : un lot qui ne rejoue rien de la partie. |
-| `lib/quiz/cache-corpus.ts` *(créé)* + `lib/quiz/queries.ts` *(modifié)* | Le corpus ne se relit pas cinquante fois par charnière. |
-| `lib/test-support/db.ts` *(modifié)* | `seedThemes` vide le cache du corpus. |
 | `lib/changelog.ts`, `package.json` *(modifiés)* | Le journal. |
 
 ---
@@ -133,7 +130,7 @@ describe("la fermeture d'une question de royale", () => {
 });
 ```
 
-Puis, dans `lib/multi/salle-jeu.test.ts`, ajouter d'abord trois aides que les tâches suivantes réutiliseront, juste après `viesDe` — et compléter les imports avec `getQuestionsByIds` depuis `@/lib/duel/question-pool` et `questionTimerSeconds` depuis `@/lib/duel/scoring` :
+Puis, dans `lib/multi/salle-jeu.test.ts`, ajouter d'abord trois aides que les tâches suivantes réutiliseront, juste après `viesDe` — **si l'étape 2a a déjà été jouée, `lirePartie` y est déjà** : sa tâche 3 la pose, et la redéclarer donnerait `SyntaxError: Identifier 'lirePartie' has already been declared`, qui ferait échouer tout le fichier — et compléter les imports avec `getQuestionsByIds` depuis `@/lib/duel/question-pool` et `questionTimerSeconds` depuis `@/lib/duel/scoring` :
 
 ```ts
 const lirePartie = async (partieId: string) => (await db.select().from(partie).where(eq(partie.id, partieId)).get())!;
@@ -496,6 +493,7 @@ La durée doit être une fonction pure, appelée des deux côtés sans qu'ils se
 **Interfaces :**
 - Produit : `CADENCE_DU_BALAYAGE_MS = 250`, `dureeDuBalayage(aBalayer: number, cadenceMs?: number): number`.
 - Consomme : `royale` et l'ordre des lectures posés par la tâche 2.
+- **Si l'étape 2a a déjà été jouée** — c'est l'ordre prévu —, la branche non-`derniere` du `.set()` porte déjà `...(lot.length > 0 ? { questionIds } : {})`, posé par sa tâche 3. Le bloc montré à l'étape 3 ci-dessous est celui d'avant la coupe et ne la fait pas figurer : **le remplacement ne doit toucher que la ligne `questionStartedAt`**, et laisser la ligne du tampon où elle est. L'emporter au passage ne rendrait rien rouge — une royale se remettrait seulement à s'arrêter au bout de trente questions, et on chercherait le défaut dans le tirage.
 
 - [ ] **Étape 1 : écrire les tests qui échouent**
 
@@ -833,565 +831,7 @@ git commit -m "Pose la gigue de charnière et le délai qui en découle"
 
 ---
 
-### Tâche 5 : le corpus ne se relit pas cinquante fois
-
-Le tampon des tâches 6 et 7 lira le corpus à chaque rallongement, et `collectQuestionIdsWithTypes` (`queries.ts:50`) ramène ~3 500 lignes. Le `cache()` de React qui l'enveloppe ne mémoïse **que dans une requête HTTP** : à la charnière, chacun des arbitres est sa propre requête. Cinquante tirages simultanés feraient 175 000 lignes lues en un instant, dans un mode dimensionné pour 175 lignes par seconde — le tampon annulerait à lui seul le gain du transport.
-
-Le remède est déjà écrit à côté : le motif de `lib/duel/cache-questions.ts`, un cache de processus à durée de vie courte. Même justification — le corpus est du contenu figé écrit par Hyphe, une correction arrive au lot d'après.
-
-**Fichiers :**
-- Créer : `lib/quiz/cache-corpus.ts`, `lib/quiz/cache-corpus.test.ts`
-- Modifier : `lib/quiz/queries.ts`, `lib/test-support/db.ts`
-
-**Interfaces :**
-- Produit : `DUREE_CACHE_CORPUS_MS`, `corpusEnCache(maintenant?): QuestionDuTirage[] | null`, `mettreLeCorpusEnCache(corpus, maintenant?)`, `viderLeCorpus()`. `collectQuestionIdsWithTypes` garde sa signature.
-- Consomme : rien.
-
-- [ ] **Étape 1 : écrire le test qui échoue**
-
-Créer `lib/quiz/cache-corpus.test.ts` :
-
-```ts
-import assert from "node:assert/strict";
-import { after, before, describe, it } from "node:test";
-import { eq } from "drizzle-orm";
-import { getDb } from "@/lib/db/client";
-import { quizQuestion } from "@/lib/db/schema";
-import { seedThemes, useTestDb } from "@/lib/test-support/db";
-import { corpusEnCache, DUREE_CACHE_CORPUS_MS, mettreLeCorpusEnCache, viderLeCorpus } from "./cache-corpus";
-import { collectQuestionIdsWithTypes } from "./queries";
-
-let cleanup: () => void;
-const THEME = "cg-silex";
-
-before(async () => {
-  ({ cleanup } = await useTestDb());
-  await seedThemes([{ slug: THEME, name: "Silex", questions: 4 }]);
-});
-after(() => cleanup());
-
-describe("le corpus en cache", () => {
-  it("ne rend rien tant qu'on n'y a rien mis", () => {
-    viderLeCorpus();
-    assert.equal(corpusEnCache(), null);
-  });
-
-  it("rend ce qu'on vient d'y poser", () => {
-    viderLeCorpus();
-    const corpus = [{ id: "q1", mode: "qcm" as const, types: new Set(["cg-silex"]) }];
-    mettreLeCorpusEnCache(corpus, 1_000);
-    assert.deepEqual(corpusEnCache(1_500), corpus);
-  });
-
-  it("l'oublie passé sa durée de vie — une correction chez Hyphe doit arriver", () => {
-    viderLeCorpus();
-    mettreLeCorpusEnCache([], 1_000);
-    assert.notEqual(corpusEnCache(1_000 + DUREE_CACHE_CORPUS_MS - 1), null);
-    assert.equal(corpusEnCache(1_000 + DUREE_CACHE_CORPUS_MS), null);
-  });
-});
-
-describe("le corpus ne se relit pas à chaque tirage", () => {
-  it("sert la même liste sans retourner en base", async () => {
-    // Cinquante arbitres sur une charnière, c'est cinquante fois trois mille
-    // cinq cents lignes en un instant. Le cache() de React ne porte QUE dans
-    // une requête HTTP, et chacun de ces cinquante est la sienne.
-    viderLeCorpus();
-    const premier = await collectQuestionIdsWithTypes(getDb());
-    assert.equal(premier.length, 4);
-
-    await getDb()
-      .insert(quizQuestion)
-      .values({ id: "intruse", documentId: `doc-${THEME}`, mode: "qcm", question: "Ajoutée après coup ?", choices: ["A", "B"], answer: "A" })
-      .run();
-
-    const second = await collectQuestionIdsWithTypes(getDb());
-    assert.equal(second.length, 4, "le corpus a été relu alors qu'il venait de l'être");
-
-    viderLeCorpus();
-    const troisieme = await collectQuestionIdsWithTypes(getDb());
-    assert.equal(troisieme.length, 5, "le cache vidé n'a pas rendu la main à la base");
-
-    await getDb().delete(quizQuestion).where(eq(quizQuestion.id, "intruse")).run();
-    viderLeCorpus();
-  });
-});
-```
-
-- [ ] **Étape 2 : le lancer pour le voir échouer**
-
-Lancer : `npx tsx --test lib/quiz/cache-corpus.test.ts`
-Attendu : ÉCHEC — le module `./cache-corpus` n'existe pas.
-
-- [ ] **Étape 3 : écrire le minimum**
-
-Créer `lib/quiz/cache-corpus.ts` :
-
-```ts
-import type { QuestionDuTirage } from "@/lib/quiz/queries";
-
-/**
- * Le corpus réduit, en mémoire de processus.
- *
- * `collectQuestionIdsWithTypes` ramène trois colonnes de tout le contenu —
- * quelques milliers de lignes — et n'est mémoïsée que par le `cache()` de
- * React, c'est-à-dire **par requête HTTP**. C'était sans conséquence tant
- * qu'on tirait à la création d'une partie. Le Battle Royale rallonge sa liste
- * en cours de route, et cinquante arbitres tombent sur la même charnière :
- * cinquante lectures du corpus en un instant, dans un mode dont toute la
- * conception vise cent soixante-quinze lignes par seconde.
- *
- * Même motif et même justification que lib/duel/cache-questions.ts : le
- * corpus est du contenu figé, écrit par Hyphe ; une correction faite là-bas
- * pendant qu'on joue arrive au lot suivant. En mémoire de processus, donc
- * perdu à chaque démarrage à froid et non partagé entre instances — c'est
- * voulu, il n'y a rien à invalider quand tout expire tout seul.
- */
-
-/** Assez pour tenir une rafale de charnières, assez court pour ne rien figer. */
-export const DUREE_CACHE_CORPUS_MS = 60_000;
-
-let entree: { corpus: QuestionDuTirage[]; jusqua: number } | null = null;
-
-export function corpusEnCache(maintenant = Date.now()): QuestionDuTirage[] | null {
-  if (!entree || entree.jusqua <= maintenant) {
-    entree = null;
-    return null;
-  }
-  return entree.corpus;
-}
-
-export function mettreLeCorpusEnCache(corpus: QuestionDuTirage[], maintenant = Date.now()): void {
-  entree = { corpus, jusqua: maintenant + DUREE_CACHE_CORPUS_MS };
-}
-
-/** Pour les tests, et pour le jour où l'on voudra forcer une relecture. */
-export function viderLeCorpus(): void {
-  entree = null;
-}
-```
-
-Dans `lib/quiz/queries.ts`, renommer l'enveloppe `cache()` existante en `lireLeCorpus` (le corps ne change pas d'une ligne) et poser le cache de processus par-dessus :
-
-```ts
-const lireLeCorpus = cache(async (db: DrizzleDb): Promise<QuestionDuTirage[]> => {
-  // …corps inchangé de l'ancienne collectQuestionIdsWithTypes…
-});
-
-/**
- * Tout le corpus, réduit à ce qui sert à choisir.
- *
- * Deux caches empilés, et ils ne font pas le même travail : celui de React
- * dédouble les appels d'UNE requête (le tirage et le choix des thèmes passent
- * tous deux par ici), celui de cache-corpus.ts couvre la rafale de requêtes
- * d'une même charnière de Battle Royale. Sans le second, cinquante arbitres
- * relisent cinquante fois le même contenu figé.
- *
- * **`db` n'est plus consulté quand le cache est chaud.** Il n'y a qu'une base
- * de contenu, et les deux appelants passent `getDb()` : le cas ne se présente
- * pas. Le jour où un outil lirait deux bases dans un même processus, c'est
- * `viderLeCorpus()` entre les deux — ou une clé par base.
- */
-export async function collectQuestionIdsWithTypes(db: DrizzleDb): Promise<QuestionDuTirage[]> {
-  const enCache = corpusEnCache();
-  if (enCache) return enCache;
-  const corpus = await lireLeCorpus(db);
-  mettreLeCorpusEnCache(corpus);
-  return corpus;
-}
-```
-
-Et dans `lib/test-support/db.ts`, ajouter en tête `import { viderLeCorpus } from "@/lib/quiz/cache-corpus";` — ce fichier n'importe rien de `lib/quiz/` aujourd'hui —, puis à la fin de `seedThemes` :
-
-```ts
-  // Un thème semé après un premier tirage resterait invisible une minute :
-  // le corpus est mémoïsé en mémoire de processus, et un fichier de test qui
-  // sème en deux temps verrait ses tests passer ou non selon leur ordre.
-  viderLeCorpus();
-```
-
-- [ ] **Étape 4 : le lancer pour le voir passer**
-
-Lancer : `npx tsx --test lib/quiz/cache-corpus.test.ts` puis `npm test` puis `npx tsc --noEmit`
-Attendu : tout passe. Surveiller particulièrement `lib/duel/question-pool.test.ts` et `lib/duel/match.test.ts`, qui sèment puis tirent : c'est là qu'un cache mal vidé se voit.
-
-- [ ] **Étape 5 : committer**
-
-```bash
-git add lib/quiz/cache-corpus.ts lib/quiz/cache-corpus.test.ts lib/quiz/queries.ts lib/test-support/db.ts
-git commit -m "Mémoïse le corpus entre deux requêtes, pour tenir une charnière à cinquante"
-```
-
----
-
-### Tâche 6 : un lot qui ne rejoue rien de la partie en cours
-
-`pickDuelQuestions(count, mode, theme, exclure)` a l'air taillée pour rallonger. Elle ne l'est pas, à cause d'une seule ligne (`question-pool.ts:65`) :
-
-```ts
-const pool = horsMatch.length >= count ? horsMatch : tout;
-```
-
-C'est un tout-ou-rien. Demander vingt questions alors qu'il en reste quinze fraîches en rend vingt tirées dans le vivier **entier**, rejeux compris, alors que quinze fraîches existaient. C'est le bon comportement pour un duel — une manche incomplète est pire qu'une répétition d'il y a trois jours — et exactement le mauvais ici : dans une même partie, remettre un identifiant déjà posé ne donne pas « une question revue », il donne un tour cassé (voir les pièges de la tâche 7).
-
-Et la fenêtre de non-répétition n'a rien à faire dans un rallongement : ce sont des parties **précédentes** qu'elle protège, et « lever la fenêtre » veut simplement dire ne pas la consulter. Deux balayages de table en moins au passage — ni `duel_session` ni `partie` n'ont d'index sur `created_at`.
-
-**Fichiers :**
-- Modifier : `lib/duel/question-pool.ts`
-- Test : `lib/duel/question-pool.test.ts`
-
-**Interfaces :**
-- Produit : `lotHorsPartie(taille: number, mode: "qcm" | "libre", theme: string | null, dejaPosees: readonly string[]): Promise<string[]>`.
-- Consomme : le corpus mémoïsé de la tâche 5.
-
-- [ ] **Étape 1 : écrire les tests qui échouent**
-
-Dans `lib/duel/question-pool.test.ts`, compléter l'import avec `lotHorsPartie` et ajouter :
-
-```ts
-describe("le lot qui rallonge une partie en cours", () => {
-  it("ne rend jamais une question déjà posée dans cette partie", async () => {
-    const lot = await lotHorsPartie(10, "qcm", THEME, idsDuTheme.slice(0, 6));
-    assert.deepEqual([...lot].sort(), idsDuTheme.slice(6), "le lot a repiqué dans ce qui était déjà posé");
-  });
-
-  it("rend moins que demandé plutôt que de repiocher", async () => {
-    // pickDuelQuestions retomberait ici sur le vivier entier et rendrait dix
-    // identifiants, dont des rejeux. Le tampon ne peut pas se le permettre.
-    const lot = await lotHorsPartie(10, "qcm", THEME, idsDuTheme.slice(0, 8));
-    assert.equal(lot.length, 2);
-  });
-
-  it("rend un tableau vide quand le vivier est à sec, et c'est un résultat", async () => {
-    assert.deepEqual(await lotHorsPartie(10, "qcm", THEME, idsDuTheme), []);
-  });
-
-  it("ne consulte pas la fenêtre de non-répétition", async () => {
-    // « Lever la fenêtre », c'est ne pas la regarder : les survivants ont vu
-    // ces questions dans une partie PRÉCÉDENTE, il y a une heure, et une
-    // partie qui ne s'arrête jamais est pire qu'une question revue.
-    await poserPartie("pierre", idsDuTheme.slice(0, 5), new Date(9_000));
-    const lot = await lotHorsPartie(5, "qcm", THEME, idsDuTheme.slice(5));
-    assert.deepEqual([...lot].sort(), idsDuTheme.slice(0, 5), "le lot a évité les questions d'une partie récente");
-  });
-
-  it("reste dans le pool de démonstration quand la partie en vient", async () => {
-    // Un compte de démo joue sur son propre lot, jamais sur le contenu : un
-    // rallongement qui irait chercher du vrai contenu au milieu d'une partie
-    // de démonstration lui donnerait des questions qu'elle ne sait pas servir.
-    const lot = await lotHorsPartie(3, "qcm", null, ["demo-1", "demo-2"]);
-    assert.equal(lot.length, 3);
-    assert.ok(
-      lot.every((id) => id.startsWith("demo-")),
-      `le lot est sorti du pool de démonstration : ${lot.join(", ")}`,
-    );
-    assert.ok(!lot.includes("demo-1") && !lot.includes("demo-2"));
-  });
-});
-```
-
-- [ ] **Étape 2 : les lancer pour les voir échouer**
-
-Lancer : `npx tsx --test lib/duel/question-pool.test.ts`
-Attendu : ÉCHEC — `lotHorsPartie` n'est pas exporté.
-
-- [ ] **Étape 3 : écrire le minimum**
-
-Ajouter à `lib/duel/question-pool.ts`, juste après `pickDuelQuestions` :
-
-```ts
-/**
- * Un lot de questions pour rallonger une partie déjà commencée.
- *
- * Voisine de pickDuelQuestions, et non un paramètre de plus, pour deux
- * différences de fond :
- *
- * - **elle ne consulte pas la fenêtre de non-répétition.** C'est cela, lever
- *   la fenêtre : à ce stade il reste une poignée de survivants qui ont vu ces
- *   questions dans une partie PRÉCÉDENTE, il y a une heure, et une partie qui
- *   ne s'arrête jamais est pire qu'une question revue. Deux balayages de
- *   table en moins au passage — ni duel_session ni partie n'ont d'index sur
- *   created_at, et les royales font grossir leur blob question_ids.
- * - **elle ne retombe jamais sur le vivier entier.** Le `pool = horsMatch >= count ? … : tout`
- *   de pickDuelQuestions rendrait vingt identifiants quand il en reste quinze
- *   de frais, rejeux compris. Dans une même partie, un rejeu n'est pas une
- *   question revue : c'est un tour cassé.
- *
- * Rend donc entre zéro et `taille` identifiants, tous absents de `dejaPosees`.
- * Un tableau vide est un résultat, pas une panne.
- */
-export async function lotHorsPartie(
-  taille: number,
-  mode: "qcm" | "libre",
-  theme: string | null,
-  dejaPosees: readonly string[],
-): Promise<string[]> {
-  const posees = new Set(dejaPosees);
-  // Une partie de démonstration reste dans son pool : c'est la même règle
-  // qu'à la création (voir creerPartie), et l'oublier donnerait à un compte
-  // de démo des questions que sa base ne porte pas.
-  if (dejaPosees.some(isDemoQuestionId)) {
-    return shuffled(DEMO_QUESTIONS.filter((q) => !posees.has(q.id)))
-      .slice(0, taille)
-      .map((q) => q.id);
-  }
-  const tout = (await collectQuestionIdsWithTypes(getDb())).filter(
-    (q) => q.mode === mode && matchesTheme(q.types, theme ?? "culture-generale"),
-  );
-  return shuffled(tout.filter((q) => !posees.has(q.id)))
-    .slice(0, taille)
-    .map((q) => q.id);
-}
-```
-
-- [ ] **Étape 4 : les lancer pour les voir passer**
-
-Lancer : `npx tsx --test lib/duel/question-pool.test.ts` puis `npm test`
-Attendu : tout passe.
-
-- [ ] **Étape 5 : committer**
-
-```bash
-git add lib/duel/question-pool.ts lib/duel/question-pool.test.ts
-git commit -m "Tire un lot qui ne rejoue rien de la partie en cours"
-```
-
----
-
-### Tâche 7 : le tampon, dans l'UPDATE déjà gardé
-
-`BORNES.questions.max = 30`, et une royale à cinquante dépasse trente questions dans la majorité des parties. Le rallongement n'est donc pas un filet de sécurité rare : **c'est le régime ordinaire du mode.**
-
-Il se plie dans le `set` de l'`UPDATE` existant (`jeu.ts:247-269`), celui dont le `where` porte `currentIndex = celui lu AND status = 'playing'`. C'est cette garde — et elle seule — qui rend cinquante tirages concurrents inoffensifs : `melange` étant aléatoire, cinquante arbitres tirent cinquante lots **différents**, un seul atterrit, les quarante-neuf autres sont jetés avec l'écriture qui les portait. Un `UPDATE` séparé perdrait la garde et appendrait mille questions.
-
-Et un lot **d'avance**, jamais à l'épuisement : sinon le tirage se paie dans la requête de charnière, celle que quarante-neuf personnes attendent.
-
-**Fichiers :**
-- Modifier : `lib/multi/royale.ts`, `lib/multi/jeu.ts`
-- Test : `lib/multi/royale.test.ts`, `lib/multi/royale-tampon.test.ts` *(créé)*, `lib/multi/salle-jeu.test.ts`
-
-**Interfaces :**
-- Produit : `LOT_ROYALE = 20`, `MARGE_ROYALE = 5`, `fautRallonger(nbQuestions: number, suivante: number, marge?): boolean`.
-- Consomme : `lotHorsPartie` (tâche 6), le corpus mémoïsé (tâche 5), `royale` et `finParElimination` (étape 1 et tâche 2).
-
-- [ ] **Étape 1 : écrire les tests qui échouent**
-
-Dans `lib/multi/royale.test.ts`, compléter l'import avec `fautRallonger, MARGE_ROYALE` :
-
-```ts
-describe("quand aller chercher d'autres questions", () => {
-  it("ne bouge pas tant qu'on est loin du bout", () => {
-    assert.equal(fautRallonger(30, 10), false);
-  });
-
-  it("part dès qu'on entre dans la marge", () => {
-    assert.equal(fautRallonger(30, 30 - MARGE_ROYALE), true);
-    assert.equal(fautRallonger(30, 30 - MARGE_ROYALE - 1), false);
-  });
-
-  it("part aussi quand on a dépassé le bout", () => {
-    // Le cas d'une partie déjà arrivée au bout de sa liste : c'est le seul
-    // moment où le rallongement décide de la fin de la partie.
-    assert.equal(fautRallonger(30, 30), true);
-    assert.equal(fautRallonger(3, 7), true);
-  });
-});
-```
-
-Créer `lib/multi/royale-tampon.test.ts` — un fichier à part parce qu'il lui faut un thème semé, là où `salle-jeu.test.ts` joue sur le pool de démonstration :
-
-```ts
-import assert from "node:assert/strict";
-import { after, before, describe, it } from "node:test";
-import { eq } from "drizzle-orm";
-import type { DrizzleDb } from "@/lib/db/client";
-import { partie } from "@/lib/db/schema";
-import { getQuestionsByIds } from "@/lib/duel/question-pool";
-import { questionTimerSeconds } from "@/lib/duel/scoring";
-import { seedThemes, useTestDb } from "@/lib/test-support/db";
-import { arbitrerPartie } from "./jeu";
-import { creerPartie, lancerPartie, rejoindrePartie } from "./salle";
-
-const HOTE = "pierre";
-const INVITE = "tony";
-let db: DrizzleDb;
-let cleanup: () => void;
-
-before(async () => {
-  ({ db, cleanup } = await useTestDb());
-  // Deux thèmes : l'un a de quoi rallonger, l'autre est exactement épuisé par
-  // la partie qu'on y joue.
-  await seedThemes([
-    { slug: "cg-large", name: "Large", questions: 8 },
-    { slug: "cg-juste", name: "Juste", questions: 6 },
-  ]);
-});
-after(() => cleanup());
-
-const lirePartie = async (id: string) => (await db.select().from(partie).where(eq(partie.id, id)).get())!;
-
-/** Une royale à deux sur un thème semé, posée sur sa dernière question, chrono passé. */
-async function royaleAuBout(theme: string, count: number) {
-  const { id, code } = await creerPartie(HOTE, { count, theme, mode: "royale", viesInitiales: 3 });
-  await rejoindrePartie(code, INVITE);
-  await lancerPartie(id, HOTE);
-  const p = await lirePartie(id);
-  const qid = p.questionIds[count - 1];
-  const limite = questionTimerSeconds((await getQuestionsByIds([qid])).get(qid) ?? null, p.timerSeconds) * 1000;
-  await db
-    .update(partie)
-    .set({ currentIndex: count - 1, questionStartedAt: new Date(Date.now() - limite - 1_000) })
-    .where(eq(partie.id, id))
-    .run();
-  return { id, avant: p.questionIds };
-}
-
-describe("le tampon de questions", () => {
-  it("va chercher un lot plutôt que de s'arrêter au bout de la liste", async () => {
-    // Huit questions au thème, six tirées : arrivé au bout, il en reste deux
-    // à poser. Sans rallongement la partie s'arrêtait là — à la question six
-    // d'un mode qui se dit illimité.
-    const { id, avant } = await royaleAuBout("cg-large", 6);
-    await arbitrerPartie(id, HOTE);
-
-    const p = await lirePartie(id);
-    assert.equal(p.status, "playing", "la partie s'est arrêtée alors qu'il restait des questions");
-    assert.equal(p.questionIds.length, 8, "le lot n'a pas été ajouté");
-    assert.deepEqual(p.questionIds.slice(0, 6), avant, "le rallongement a réécrit ce qui était déjà posé");
-    assert.equal(new Set(p.questionIds).size, 8, "le lot a reposé une question déjà tirée");
-  });
-
-  it("s'arrête quand il n'y a vraiment plus rien à poser", async () => {
-    // Six questions au thème, six tirées : le lot revient vide, et c'est un
-    // résultat. Cette moitié-là ne pouvait pas échouer avant le rallongement
-    // — elle est là pour borner la précédente, pas pour la doubler. C'est
-    // aussi le chemin NORMAL des parcours : e2e-contenu.db n'a que
-    // vingt-quatre questions quand une royale de bots en consomme une
-    // trentaine.
-    const { id } = await royaleAuBout("cg-juste", 6);
-    await arbitrerPartie(id, HOTE);
-
-    const p = await lirePartie(id);
-    assert.equal(p.status, "finished");
-    assert.equal(p.questionIds.length, 6, "le vivier à sec a quand même rallongé la liste");
-  });
-});
-```
-
-Enfin, **adapter le test existant que le tampon contredit**. Dans `lib/multi/salle-jeu.test.ts`, `it("ne touche pas à la liste quand ce sont les questions qui s'épuisent", …)` : la liste d'une royale grandit désormais, ce qu'il gardait vraiment c'est que rien n'est **retiré**. Son corps devient :
-
-```ts
-    const { id, questionId } = await royaleLancee(3);
-    const avant = (await lirePartie(id)).questionIds;
-    await poserUneReponse(id, questionId, HOTE, true);
-    await poserUneReponse(id, questionId, INVITE, true);
-    await fermerLaQuestion(id);
-    const p = await lirePartie(id);
-    // La troncature est réservée à la fin par élimination : une partie qui
-    // continue ne doit rien perdre — elle a même le droit de s'allonger.
-    assert.deepEqual(p.questionIds.slice(0, 3), avant, "une partie qui continue a perdu des questions");
-    assert.ok(p.questionIds.length >= 3);
-```
-
-- [ ] **Étape 2 : les lancer pour les voir échouer**
-
-Lancer : `npx tsx --test lib/multi/royale.test.ts lib/multi/royale-tampon.test.ts lib/multi/salle-jeu.test.ts`
-Attendu : ÉCHEC — `fautRallonger` n'est pas exporté ; et dans `royale-tampon.test.ts`, « va chercher un lot » échoue avec `status` à `finished` et une liste restée à six.
-
-- [ ] **Étape 3 : écrire le minimum**
-
-Ajouter à `lib/multi/royale.ts` :
-
-```ts
-/**
- * La taille d'un lot de rallongement.
- *
- * Vingt : assez gros pour qu'une partie médiane n'en tire qu'un seul, assez
- * petit pour que la colonne question_ids reste sous deux kilo-octets dans
- * presque toutes les parties. Sa taille n'est d'ailleurs pas le risque —
- * deux cents questions font sept kilo-octets, trois ordres de grandeur sous
- * les limites de SQLite ; ce qu'elle coûte, c'est d'être relue en entier à
- * chaque lecture de la partie, et à trois requêtes par seconde c'est de
- * l'ordre du rien.
- */
-export const LOT_ROYALE = 20;
-
-/** Combien de questions d'avance on garde devant soi. */
-export const MARGE_ROYALE = 5;
-
-/**
- * Faut-il aller chercher d'autres questions ?
- *
- * Un lot D'AVANCE, jamais à l'épuisement. À l'épuisement, le tirage se paie
- * dans la requête de charnière — celle que quarante-neuf personnes attendent
- * pour voir la question suivante, et qui a besoin de l'énoncé tout de suite
- * pour dater son départ. Cinq questions d'avance, c'est soixante-quinze
- * secondes à quinze secondes la question : de quoi absorber un tirage lent,
- * et assez court pour qu'une partie qui s'arrête tôt n'ait pas tiré pour rien.
- */
-export function fautRallonger(nbQuestions: number, suivante: number, marge = MARGE_ROYALE): boolean {
-  return nbQuestions - suivante <= marge;
-}
-```
-
-Dans `lib/multi/jeu.ts`, compléter les imports (`lotHorsPartie` depuis `@/lib/duel/question-pool`, `fautRallonger` et `LOT_ROYALE` depuis `@/lib/multi/royale`), puis remplacer le bloc qui décide de la fin (lignes 240-246) :
-
-```ts
-  const suivante = p.currentIndex + 1;
-  // LE TAMPON — royale seulement, et un lot d'avance.
-  //
-  // Tiré ici, puis posé dans le `set` de l'UPDATE juste en dessous : c'est sa
-  // garde — where(id, currentIndex lu, status 'playing') — qui rend cinquante
-  // tirages concurrents inoffensifs. `melange` étant aléatoire, cinquante
-  // arbitres tirent cinquante lots DIFFÉRENTS ; un seul atterrit, les autres
-  // sont jetés avec l'écriture qui les portait. Un UPDATE séparé perdrait la
-  // garde et appendrait mille questions.
-  //
-  // Pas quand la partie se termine par élimination : la liste est alors
-  // ramenée à ce qui a été joué, et lui ajouter un lot pour le retrancher
-  // aussitôt serait un tirage payé pour rien.
-  const lot =
-    royale && !finParElimination && fautRallonger(p.questionIds.length, suivante)
-      ? await lotHorsPartie(LOT_ROYALE, p.mode, p.theme, p.questionIds)
-      : [];
-  const questionIds = lot.length > 0 ? [...p.questionIds, ...lot] : p.questionIds;
-  // En royale, la fin ne vient pas de l'épuisement des questions — il n'y en a
-  // pas de nombre fixé — mais du dernier debout. Sauf quand le vivier est
-  // vraiment à sec : on finit alors sur cette question, plutôt que de rejouer
-  // une question déjà posée, ce qui casserait le tour au lieu de le répéter.
-  const derniere = finParElimination || suivante >= questionIds.length;
-  const enonce = derniere
-    ? ""
-    : ((await getQuestionsByIds([questionIds[suivante]])).get(questionIds[suivante])?.question ?? "");
-```
-
-Et dans la branche non-`derniere` du `.set()`, ajouter la liste :
-
-```ts
-        : {
-            currentIndex: suivante,
-            ...(lot.length > 0 ? { questionIds } : {}),
-            questionStartedAt: nextWholeSecond(
-              Date.now() + (royale ? dureeDuBalayage(enJeu.length) : 0) + lectureDe(enonce),
-            ),
-          },
-```
-
-- [ ] **Étape 4 : les lancer pour les voir passer**
-
-Lancer : `npx tsx --test lib/multi/royale.test.ts lib/multi/royale-tampon.test.ts lib/multi/salle-jeu.test.ts` puis `npm test`
-Attendu : tout passe. Vérifier que « une royale finie tôt ne traîne pas les questions jamais posées » est toujours vert : c'est la cohabitation entre la troncature de l'étape 1 et le lot, deux écritures de `question_ids` dans le même `set`, sur des branches exclusives.
-
-- [ ] **Étape 5 : committer**
-
-```bash
-git add lib/multi/royale.ts lib/multi/royale.test.ts lib/multi/royale-tampon.test.ts lib/multi/jeu.ts lib/multi/salle-jeu.test.ts
-git commit -m "Rallonge la liste des questions d'une royale, dans l'UPDATE déjà gardé"
-```
-
----
-
-### Tâche 8 : l'état dit les vies, et qui est éliminé
+### Tâche 5 : l'état dit les vies, et qui est éliminé
 
 Le spec le demande depuis le début (« `EtatDePartie` gagne `mesVies` et `jeSuisElimine` »), et l'étape 1 ne l'a pas fait : elle n'avait pas d'écran à servir. La charge de résolution en a besoin — le chemin `trop-tard` rend un état, et c'est lui qui doit dire au revenant combien de vies il lui reste.
 
@@ -1531,7 +971,7 @@ git commit -m "Sert les vies et l'élimination dans l'état de la partie"
 
 ---
 
-### Tâche 9 : la charge de résolution
+### Tâche 6 : la charge de résolution
 
 **Le cœur de l'étape.** Une seule requête par joueur et par question, qui rend à la fois la résolution du tour qui vient de se fermer **et** la question suivante. C'est cette seconde moitié qui ramène les « deux charnières » du spec à une, et qui paie douze secondes et demie de balayage sans un octet de réseau.
 
@@ -1549,7 +989,7 @@ Ce que la charge ne porte pas, et c'est délibéré : ni score, ni certitude, ni
 
 **Interfaces :**
 - Produit : `ResolutionDeTour`, `SortDeJoueur`, `SuiteDeRoyale`, `LectureDeResolution`, `lireResolution(partieId, lecteur, tour)`.
-- Consomme : `dureeDuBalayage`, `CADENCE_DU_BALAYAGE_MS`, `MARGE_DE_CHARNIERE_MS`, `REPLI_D_ARBITRAGE_ROYALE_MS`, `gigueDeCharniere` et `AVANCE_DU_MENEUR_MS` (tâches 3 et 4) ; `doitArbitrerMulti` avec options et `meneurDe` (tâche 2 et `regles.ts`) ; `mesVies`/`elimine` (tâche 8) ; `estElimine`, `vainqueursRoyale` (étape 1).
+- Consomme : `dureeDuBalayage`, `CADENCE_DU_BALAYAGE_MS`, `MARGE_DE_CHARNIERE_MS`, `REPLI_D_ARBITRAGE_ROYALE_MS`, `gigueDeCharniere` et `AVANCE_DU_MENEUR_MS` (tâches 3 et 4) ; `doitArbitrerMulti` avec options et `meneurDe` (tâche 2 et `regles.ts`) ; `mesVies`/`elimine` (tâche 5) ; `estElimine`, `vainqueursRoyale` (étape 1).
 
 - [ ] **Étape 1 : écrire les tests qui échouent**
 
@@ -2029,7 +1469,7 @@ git commit -m "Compose la charge de résolution d'un tour de royale, question su
 
 ---
 
-### Tâche 10 : la route de la royale
+### Tâche 7 : la route de la royale
 
 Une route à part de `/api/multi/[id]`, qui appelle `etatDePartiePourLecteur` à chaque coup et arbitre donc pour tout le monde : c'est précisément ce qu'on retire aux quarante-neuf non-meneurs.
 
@@ -2042,7 +1482,7 @@ La route est de la colle. Ce qu'elle **décide** — l'adresse demande-t-elle un
 
 **Interfaces :**
 - Produit : `type DemandeDeRoyale`, `tourDemande(brut: string | null): DemandeDeRoyale` ; la route `GET /api/royale/[id]`.
-- Consomme : `lireResolution` (tâche 9), `etatDePartiePourLecteur` (existant).
+- Consomme : `lireResolution` (tâche 6), `etatDePartiePourLecteur` (existant).
 
 - [ ] **Étape 1 : écrire le test qui échoue**
 
@@ -2155,11 +1595,11 @@ git commit -m "Ouvre la route de sondage du Battle Royale"
 
 ---
 
-### Tâche 11 : une appartenance ne coûte plus cinquante lignes
+### Tâche 8 : une appartenance ne coûte plus cinquante lignes
 
 `partiePourJoueur` (`salle.ts:55`) lit les cinquante lignes de joueurs pour vérifier une appartenance — sur le chemin d'écriture le plus chaud du mode : cinquante réponses postées dans la dernière seconde du chrono, soit deux mille six cents lignes lues en rafale pour une question à laquelle une seule ligne répond. C'est la différence entre 249 et 175 lignes par seconde.
 
-Et c'est la tâche qui possède la vigilance n° 5 : `repondreMulti` refuse en silence ce qui arrive après l'échéance, et en royale ce refus coûte une vie. On ne la répare pas ici — toute marge de vol côté serveur chevaucherait la fenêtre d'arbitrage et ferait perdre une vie à quelqu'un qui se verrait répondre juste. On la **pine**, et on la dira au journal.
+Et c'est la tâche qui possède la vigilance n° 4 : `repondreMulti` refuse en silence ce qui arrive après l'échéance, et en royale ce refus coûte une vie. On ne la répare pas ici — toute marge de vol côté serveur chevaucherait la fenêtre d'arbitrage et ferait perdre une vie à quelqu'un qui se verrait répondre juste. On la **pine**, et on la dira au journal.
 
 **Fichiers :**
 - Modifier : `lib/multi/salle.ts`, `lib/multi/jeu.ts`
@@ -2292,7 +1732,7 @@ git commit -m "Vérifie une appartenance sur une ligne au lieu de cinquante"
 
 ---
 
-### Tâche 12 : la boucle ouvre son délai, et le crochet des charnières
+### Tâche 9 : la boucle ouvre son délai, et le crochet des charnières
 
 `lib/reseau/sondage.ts` est déjà la bonne boucle : elle porte le numéro de génération — ce qui empêche deux chaînes de cohabiter quand une charnière ratée et une reprise sur `visibilitychange` se croisent —, la reprise sur `online`, et le repli qui ne rejette jamais. Le délai est la seule chose en dur dedans, et c'est le seul point à ouvrir.
 
@@ -2547,9 +1987,9 @@ git commit -m "Ouvre le délai de la boucle de sondage, et pose le crochet des c
 
 ---
 
-### Tâche 13 : le journal, et la mise en production
+### Tâche 10 : le journal, et la mise en production
 
-Pas de migration à cette étape : les quatre colonnes de l'étape 1 suffisent, et `partie.question_ids` est rallongée sans changer de forme. **Si le déroulé vous a fait produire un fichier sous `lib/db/duel-migrations/`, arrêtez-vous et cherchez pourquoi** — ce n'était pas le plan.
+Pas de migration à cette étape : les quatre colonnes de l'étape 1 suffisent, et rien n'a changé de forme — ni ici, ni à l'étape 2a. **Si le déroulé vous a fait produire un fichier sous `lib/db/duel-migrations/`, arrêtez-vous et cherchez pourquoi** — ce n'était pas le plan.
 
 **Fichiers :**
 - Modifier : `lib/changelog.ts`, `package.json`
@@ -2560,9 +2000,9 @@ Lancer : `npm run journal`
 Attendu : la date du jour et la dernière livraison. Deux cas, et la commande dit lequel :
 
 - **si la dernière livraison est datée d'aujourd'hui**, compléter ses `entries` sans toucher au numéro ;
-- **sinon**, ouvrir une livraison neuve avec le **deuxième chiffre** — pas le dernier. L'étape 2 n'est pas une journée de corrections : le chrono d'une question de royale devient fixe, la question suivante attend la fin du balayage, et une royale n'est plus bornée à trente questions. C'est une mécanique.
+- **sinon**, ouvrir une livraison neuve avec le **deuxième chiffre** — pas le dernier. Ce n'est pas une journée de corrections : le chrono d'une question de royale devient fixe, la question suivante attend la fin du balayage, et le mode passe de cinquante-trois à trois requêtes par seconde. C'est une mécanique.
 
-À l'heure où ce plan s'écrit, c'est le **premier** cas : `v0.47.1` est datée d'aujourd'hui, et la commande répondra de la compléter. La branche « deuxième chiffre » ne servira que si l'exécution traverse minuit — ne pas la prendre par principe.
+**L'étape 2a est passée avant, et elle a écrit au journal.** Si elle a ouvert une livraison neuve, c'est celle-là que la commande proposera de compléter, et le numéro d'exemple ci-dessous aura bougé d'autant. Prendre ce que `npm run journal` affiche, jamais ce qui est écrit ici : le plan a été rédigé quand `v0.47.1` était la dernière.
 
 Reporter le même numéro dans `package.json`.
 
@@ -2572,7 +2012,7 @@ Si la commande demande une livraison neuve, l'écrire en tête du tableau — le
 
 ```ts
   {
-    version: "0.48.0",        // le numéro que npm run journal donne pour « une mécanique »
+    version: "0.49.0",        // le numéro que npm run journal donne pour « une mécanique »
     date: "AAAA-MM-JJ",       // celui que la commande affiche
     heure: "HH:MM",           // facultative, mais dans le fuseau d'où l'on pousse
     pousseur: "Pierre",       // ou "Tony" — LIEUX donne le fuseau
@@ -2581,14 +2021,14 @@ Si la commande demande une livraison neuve, l'écrire en tête du tableau — le
   },
 ```
 
-Le titre doit n'appartenir qu'à cette livraison (`changelog.test.ts` le vérifie), et la même version se reporte dans `package.json`. Si la commande dit au contraire de compléter la livraison du jour, n'ajouter que les deux `entries` et ne toucher ni au numéro, ni au titre, ni à `package.json`.
+Le titre doit n'appartenir qu'à cette livraison (`changelog.test.ts` le vérifie) — celui de l'étape 2a en est déjà un autre —, et la même version se reporte dans `package.json`. Si la commande dit au contraire de compléter la livraison du jour, n'ajouter que les deux `entries` et ne toucher ni au numéro, ni au titre, ni à `package.json`.
 
 Chaque entrée doit porter **au moins un passage en `**gras**`** — `lib/changelog-texte.test.ts` échoue sinon. Deux entrées, parce que la seconde est une règle que les joueurs doivent connaître :
 
 ```ts
 {
   kind: "changement",
-  text: "Outillage&nbsp;: **le Battle Royale ne parle au serveur qu'aux charnières** — une fois par question au lieu d'une fois par seconde. Le chrono d'une question de royale est désormais fixe (elle se ferme à l'échéance, jamais avant, même si tout le monde a déjà répondu), le balayage de la grille se joue dans le navigateur à partir d'une seule charge, et la question suivante attend la fin du balayage pour démarrer. À cinquante, le mode passe de 53 à 3,2 requêtes par seconde et de 10 250 à 175 lignes lues par seconde. La liste des questions se rallonge d'elle-même par lots de vingt&nbsp;: une royale n'est plus bornée à trente questions, et ne s'arrête que faute de vivier. Rien n'est encore jouable&nbsp;: l'écran suit. Rien à migrer, cette étape ne touche pas au schéma.",
+  text: "Outillage&nbsp;: **le Battle Royale ne parle au serveur qu'aux charnières** — une fois par question au lieu d'une fois par seconde. Le chrono d'une question de royale est désormais fixe (elle se ferme à l'échéance, jamais avant, même si tout le monde a déjà répondu), le balayage de la grille se joue dans le navigateur à partir d'une seule charge, et la question suivante attend la fin du balayage pour démarrer. À cinquante, le mode passe de 53 à 3,2 requêtes par seconde et de 10 250 à 175 lignes lues par seconde. Rien n'est encore jouable&nbsp;: l'écran suit. Rien à migrer, cette étape ne touche pas au schéma.",
 },
 {
   kind: "changement",
@@ -2605,15 +2045,13 @@ Attendu : tout passe, y compris `lib/changelog.test.ts` (numéro unique, décroi
 
 ```bash
 git add lib/changelog.ts package.json
-git commit -m "Ouvre le journal sur le transport du Battle Royale"
+git commit -m "Ouvre le journal sur le sondage aux charnières du Battle Royale"
 git push
 ```
 
 Le hook joue, du moins cher au plus cher : l'identité des commits, le lint, les tests unitaires, la construction, puis les parcours sur deux moteurs. **Ne pas utiliser `--no-verify`** sans le dire. C'est la seule porte : il n'y a plus d'intégration continue derrière.
 
-Deux points à surveiller dans les parcours, parce que l'étape y touche indirectement :
-- `e2e/multijoueur.spec.ts` attend « Question N/5 » en vingt secondes, avec le commentaire « Bien avant la grâce ». Le classique garde sa fermeture au dernier engagement — la tâche 1 le vérifie — donc ces attentes tiennent. Si elles devenaient limites, c'est que le branchement a débordé sur le mode classique.
-- Le tirage passe maintenant par un corpus mémoïsé une minute. Un parcours qui sèmerait du contenu en cours de route ne le verrait pas ; `seedThemes` vide le cache, mais `scripts/semer-e2e.ts` tourne dans un autre processus, donc rien à faire de ce côté.
+Un point à surveiller dans les parcours, parce que l'étape y touche indirectement : `e2e/multijoueur.spec.ts` attend « Question N/5 » en vingt secondes, avec le commentaire « Bien avant la grâce ». Le classique garde sa fermeture au dernier engagement — la tâche 1 le vérifie — donc ces attentes tiennent. Si elles devenaient limites, c'est que le branchement a débordé sur le mode classique.
 
 - [ ] **Étape 5 : déployer, et lire la version servie**
 
@@ -2633,8 +2071,8 @@ Deux rappels qui ont coûté des heures et qui sont dans `AGENTS.md` : le déplo
   2. **Les pastilles « untel a répondu » disparaissent en royale**, et c'est le transport qui le décide : il n'y a plus de relevé pendant la question. Les redemander, c'est redemander les cinquante requêtes par seconde qu'on vient de supprimer.
   3. **`idle` (`multi-play.tsx:107`) se calcule sur `abandonne`, et il ne faut pas y toucher.** Recoller éliminé et parti — « les deux ne jouent plus » — couperait le sondage de quarante-cinq spectateurs et leur afficherait « Tu as quitté cette partie. » au moment précis où le mode devient un spectacle.
   4. **Le `.then(poll)` de `multi-play.tsx:163` ne doit pas suivre en royale.** Après avoir répondu, le client n'a rien à redemander : il se marque répondu localement, le serveur lui dira au tour d'après ce que ça valait. C'est la moitié du trafic.
-  5. **Fermer les propositions un souffle avant l'échéance**, pour que la latence ne coûte pas une vie — la vigilance n° 5, et la seule réparation possible sans rouvrir une course d'arbitrage.
-  6. **La barre « Question N/M » n'a plus de M.** Avec le tampon, `totalQuestions` saute de trente à cinquante au milieu d'une partie et la barre reculerait sous les yeux du joueur. La jauge du mode, c'est le champ qui se vide — « 7 en lice » — et `TourDeQuestion` a déjà la prop `statut` rendue juste à côté du compteur.
+  5. **Fermer les propositions un souffle avant l'échéance**, pour que la latence ne coûte pas une vie — la vigilance n° 4, et la seule réparation possible sans rouvrir une course d'arbitrage.
+  6. **La barre « Question N/M » n'a plus de M.** Avec le tampon de l'étape 2a, `totalQuestions` saute de trente à cinquante au milieu d'une partie et la barre reculerait sous les yeux du joueur. La jauge du mode, c'est le champ qui se vide — « 7 en lice » — et `TourDeQuestion` a déjà la prop `statut` rendue juste à côté du compteur.
   7. **Un éliminé peut être meneur**, et c'est souhaitable : un spectateur a un onglet ouvert et arbitre très bien. `meneurDe` ne filtre que `abandonne`. Quelqu'un « corrigera » ça un jour en excluant les éliminés, ce qui confierait la partie à personne dans une fin à un seul survivant.
 
 - **Ce qui reste ouvert, et qui se tranche avec Pierre :**
@@ -2642,7 +2080,6 @@ Deux rappels qui ont coûté des heures et qui sont dans `AGENTS.md` : le déplo
   - **La cadence du balayage** est constante en secondes : douze secondes et demie à cinquante, une et quart à cinq. Le spectacle change de nature entre le début et la fin. Un plancher — jamais plus court que quatre secondes — donnerait un rythme stable, au prix d'une cadence qui accélère.
   - **Le salon à cinquante**, qui reste à une requête par seconde pendant un remplissage qui peut durer plus longtemps que la partie. C'est le mur suivant.
   - **`REPLI_D_ARBITRAGE_ROYALE_MS = 4 000`** et **`AVANCE_DU_MENEUR_MS = 700`**, posés au jugé tous les deux : le bon repère est la latence réelle d'un arbitrage à cinquante sur Turso depuis Vercel. Le repli a été porté de 3 000 à 4 000 avant même d'écrire la première ligne, parce que marge (300) + avance (700) + gigue (jusqu'à 2 000) faisait exactement 3 000 : le non-meneur le plus malchanceux demandait à l'instant précis où le repli s'ouvre. La seconde de marge est arbitraire ; c'est la latence mesurée qui dira si elle suffit, ou si c'est la gigue qu'il faut rétrécir.
-  - **`BORNES.bots.max = 7`** empêche de remplir une royale de bots, et `BORNES.questions.max = 30` force le rallongement dans la plupart des parties. Les deux bornes n'ont pas suivi l'étape 1.
   - **La rafale de charnière** concentre cinquante requêtes dans une fenêtre de deux secondes toutes les trente et une : un démarrage à froid tient-il dans les trois cents millisecondes de marge, ou faut-il l'élargir ? À mesurer avant de figer la constante.
 
 - **Ce qui ne se testera jamais**, et qui se vérifie à deux navigateurs côte à côte : la synchronie des écrans pendant le balayage — la même figure qui tombe au même instant sur les deux. Aucun test ne la montrera, et c'est pourtant elle qui fait le spectacle.
