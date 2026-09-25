@@ -74,7 +74,7 @@ export function Decompte({
     // enveloppe le sortait de la colonne qui le comprime, et il dépassait de
     // l'écran de six pixels. C'est `animation-composition: add` qui les
     // réconcilie — voir `.duel-drop` dans app/globals.css.
-    <div data-bloc="decompte" className={`${classeDEntree(entree) || "duel-drop"} candy-card px-5 py-2`} style={stylePlacement(placement)}>
+    <div data-bloc="decompte" className={`${classeDEntree(entree) || "ui-arrivee"} candy-card px-5 py-2`} style={stylePlacement(placement)}>
       <p className="mb-1 text-center text-[0.7rem] font-black uppercase tracking-[0.2em] text-muted-foreground">
         Le décompte
       </p>

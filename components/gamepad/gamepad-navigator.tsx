@@ -54,7 +54,7 @@ export function GamepadNavigator() {
           // Sous la barre système, qui occupe le coin depuis qu'elle y porte le
           // volume et le plein écran : au ras du bord, le bandeau passait
           // par-dessus.
-          className="duel-drop candy-panel pointer-events-none fixed top-20 right-4 z-50 flex items-center gap-2 px-4 py-2.5 text-sm font-bold"
+          className="ui-arrivee candy-panel pointer-events-none fixed top-20 right-4 z-50 flex items-center gap-2 px-4 py-2.5 text-sm font-bold"
           style={
             toast === "connected"
               ? { borderColor: "var(--candy-win)", color: "var(--candy-win)" }

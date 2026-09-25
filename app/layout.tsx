@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Geist, Geist_Mono, Modak } from "next/font/google";
 import { BrouilleurReseau } from "@/components/debug/brouilleur-reseau";
 import { PlancheDeStickers } from "@/components/stickers/planche";
 import { GamepadNavigator } from "@/components/gamepad/gamepad-navigator";
+import { AppliqueArrivee } from "@/components/ui/applique-arrivee";
+import { ARRIVEES, ATTRIBUT_ARRIVEE } from "@/lib/arrivee";
+import { SETTINGS_KEYS } from "@/lib/settings";
 import { PauseMenu } from "@/components/ui/pause-menu";
 import { RapporteurErreurs } from "@/components/ui/rapporteur-erreurs";
 import { RouteAnnouncer } from "@/components/ui/route-announcer";
@@ -38,8 +42,21 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`dark ${geistSans.variable} ${geistMono.variable} ${modak.variable} h-full antialiased`}>
+    // `suppressHydrationWarning` : le script ci-dessous pose l'attribut de
+    // l'animation d'arrivée avant l'hydratation, que le serveur ne connaît pas.
+    <html
+      lang="fr"
+      className={`dark ${geistSans.variable} ${geistMono.variable} ${modak.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
       <body className="min-h-full flex flex-col">
+        {/* L'animation d'arrivée choisie dans Options (lib/arrivee.ts), posée
+            avant que la page ne s'affiche : sinon la première arrivée
+            jouerait celle par défaut. */}
+        <Script id="arrivee" strategy="beforeInteractive">
+          {`try{var a=localStorage.getItem(${JSON.stringify(SETTINGS_KEYS.arrivee)});if(${JSON.stringify(ARRIVEES.map((x) => x.id))}.indexOf(a)>=0)document.documentElement.setAttribute(${JSON.stringify(ATTRIBUT_ARRIVEE)},a)}catch{}`}
+        </Script>
+        <AppliqueArrivee />
         <GamepadNavigator />
         <SystemBar />
         <Signature />

@@ -64,7 +64,7 @@ export function LoginForm({ next }: { next: string }) {
           onChange={(e) => setDisplayName(e.target.value)}
           placeholder="Ton prénom (affiché à ton adversaire)"
           maxLength={24}
-          className={`${inputClass} duel-drop`}
+          className={`${inputClass} ui-arrivee`}
         />
       )}
       {error && <p className="text-sm text-red-500">{error}</p>}

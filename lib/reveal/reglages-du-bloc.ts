@@ -147,7 +147,9 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     couleurs: ["couleurMien", "couleurSien"],
     stickers: [],
     rythmes: ["decompteDecalageMs", "decomptePasMs"],
-    animations: ["drop"],
+    // Il arrive avec l'animation choisie dans Options (lib/arrivee.ts) :
+    // plus de réglage de chute ici, il ne bougerait rien.
+    animations: [],
     sources: ["components/quiz/reveal/decompte.tsx"],
   },
   frise: {
@@ -157,7 +159,8 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     couleurs: ["couleurMien", "couleurSien"],
     stickers: [],
     rythmes: ["courseMs", "courseMinMs"],
-    animations: ["foulee", "pop", "drop"],
+    // Son arrivée suit l'animation choisie dans Options (lib/arrivee.ts).
+    animations: ["foulee", "pop"],
     sources: ["components/quiz/reveal/time-duel.tsx"],
   },
   courbe: {
@@ -167,7 +170,9 @@ export const CHAMPS_DU_BLOC: Record<BlocDeScene, ChampsDuBloc> = {
     couleurs: ["couleurMien", "couleurSien"],
     stickers: [],
     rythmes: [],
-    animations: ["drop"],
+    // Il arrive avec l'animation choisie dans Options (lib/arrivee.ts) :
+    // plus de réglage de chute ici, il ne bougerait rien.
+    animations: [],
     // Deux fichiers : le graphique se dessine dans le sien, mais c'est le
     // projecteur qui lui pose sa classe d'entrée.
     sources: ["components/quiz/duel-chart.tsx", "components/quiz/duel-reveal.tsx"],
