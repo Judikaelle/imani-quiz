@@ -19,6 +19,7 @@
     "e2e:migrer": "tsx lib/db/migrate.ts && tsx lib/db/migrate-duel.ts && tsx scripts/semer-e2e.ts",
     "e2e:serveur": "next build && next start --port ${PORT:-3210}",
     "e2e": "playwright test",
+    "e2e:duel": "playwright test duel.spec.ts deux-joueurs.spec.ts playoffs.spec.ts",
     "journal": "tsx scripts/journal-du-jour.ts"
   },
   "dependencies": {
