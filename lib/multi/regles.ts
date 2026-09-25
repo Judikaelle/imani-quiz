@@ -33,6 +33,15 @@ export const MULTI_MAX_JOUEURS = PLAFONDS.classique;
 /** Seul, ce serait l'entraînement. */
 export const MULTI_MIN_JOUEURS = 2;
 
+/**
+ * Le temps mort avant que le projecteur ne démarre de lui-même.
+ *
+ * Ici plutôt que dans jeu.ts depuis que salle.ts en a besoin aussi : une
+ * royale qu'un départ termine allume le projecteur comme une partie finie, et
+ * salle.ts ne peut pas importer jeu.ts, qui l'importe déjà.
+ */
+export const DEPART_DU_REVEAL_MS = 1_500;
+
 export interface JoueurDePartie {
   username: string;
   abandonne: boolean;

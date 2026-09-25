@@ -4,7 +4,7 @@ import type { DrizzleDb } from "@/lib/db/client";
 import { partie, partieJoueur } from "@/lib/db/schema";
 import { isAvatarId } from "@/lib/duel/avatars";
 import { BORNES, borner } from "@/lib/duel/bornes";
-import { DUEL_COUNTDOWN_SECONDS, DUEL_TIMER_SECONDS } from "@/lib/duel/chrono";
+import { DUEL_COUNTDOWN_SECONDS, DUEL_TIMER_SECONDS, nextWholeSecond } from "@/lib/duel/chrono";
 import { codeUnique } from "@/lib/duel/code";
 import { getDuelDb } from "@/lib/duel/db";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
@@ -14,9 +14,11 @@ import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
 import { CARACTERES, estBot, prochainBot, usernameDuBot } from "@/lib/multi/bots";
 import { prendreUnePlace } from "@/lib/multi/place";
 import {
+  DEPART_DU_REVEAL_MS,
   deciderEntreeMulti,
   joueursActifs,
   type ModeDePartie,
+  plafondDe,
   MULTI_MAX_JOUEURS,
   MULTI_MIN_JOUEURS,
   partieSArreteApresDepart,
@@ -122,14 +124,24 @@ export async function creerPartie(hote: string, options: CreerPartieOptions = {}
 
 async function entrer(db: DrizzleDb, salle: typeof partie.$inferSelect | undefined, arrivant: string): Promise<RejoindrePartieResult> {
   const joueurs = salle ? await joueursDe(db, salle.id) : [];
-  const entree = deciderEntreeMulti(salle, joueurs, arrivant);
+  const mode = (salle?.modeDeJeu ?? "classique") as ModeDePartie;
+  const entree = deciderEntreeMulti(salle, joueurs, arrivant, mode);
   if (entree.quoi === "introuvable") return { error: "not_found" };
   if (entree.quoi === "complet") return { error: "full" };
   if (entree.quoi === "prendre-une-place") {
     // Compter et s'asseoir d'une seule écriture : voir prendreUnePlace. Si
     // quelqu'un a pris la dernière place entre-temps, on le dit plutôt que
     // d'ouvrir une salle où l'on n'est pas.
-    const assis = await prendreUnePlace(db, PLACES, salle!.id, arrivant, null, Date.now());
+    const assis = await prendreUnePlace(
+      db,
+      PLACES,
+      salle!.id,
+      arrivant,
+      null,
+      Date.now(),
+      plafondDe(mode),
+      salle!.viesInitiales,
+    );
     if (!assis && !(await joueursDe(db, salle!.id)).some((j) => j.username === arrivant)) return { error: "full" };
   }
   return { id: salle!.id };
@@ -200,10 +212,20 @@ export async function ajouterBot(partieId: string, username: string) {
   const db = getDuelDb();
   const lue = await partiePourJoueur(db, partieId, username);
   if (!lue || lue.partie.status !== "waiting" || lue.partie.hostUsername !== username) return;
-  if (lue.joueurs.length >= MULTI_MAX_JOUEURS) return;
+  const mode = (lue.partie.modeDeJeu ?? "classique") as ModeDePartie;
+  if (lue.joueurs.length >= plafondDe(mode)) return;
   const bot = prochainBot(lue.joueurs.map((j) => j.username));
   if (!bot) return;
-  await prendreUnePlace(db, PLACES, partieId, usernameDuBot(bot.id), bot.avatar, Date.now());
+  await prendreUnePlace(
+    db,
+    PLACES,
+    partieId,
+    usernameDuBot(bot.id),
+    bot.avatar,
+    Date.now(),
+    plafondDe(mode),
+    lue.partie.viesInitiales,
+  );
 }
 
 /** …et en fait sortir un. Seulement un bot : l'hôte ne met personne dehors. */
@@ -277,9 +299,17 @@ export async function quitterPartie(partieId: string, username: string) {
     .run();
   const restants = joueursActifs(joueurs).filter((u) => u !== username);
   if (partieSArreteApresDepart(restants)) {
+    // En royale, il ne reste qu'une personne : c'est une victoire, pas une
+    // partie qui s'arrête. Le même prédicat, le verdict opposé — `abandoned`
+    // affiche « Cette partie s'est arrêtée. » au dernier debout.
+    const finit = ((p.modeDeJeu ?? "classique") as ModeDePartie) === "royale" && restants.length === 1;
     await db
       .update(partie)
-      .set({ status: "abandoned" as const })
+      .set(
+        finit
+          ? { status: "finished" as const, revealIndex: 0, revealStartedAt: nextWholeSecond(Date.now() + DEPART_DU_REVEAL_MS) }
+          : { status: "abandoned" as const },
+      )
       .where(and(eq(partie.id, partieId), eq(partie.status, "playing")))
       .run();
   }
