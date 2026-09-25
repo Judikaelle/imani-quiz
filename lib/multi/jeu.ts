@@ -1,5 +1,5 @@
-import { and, eq, isNull } from "drizzle-orm";
-import { partie, partieReponse } from "@/lib/db/schema";
+import { and, eq, inArray, isNull, sql } from "drizzle-orm";
+import { partie, partieJoueur, partieReponse } from "@/lib/db/schema";
 import { DUEL_STAKE_GRACE_SECONDS, nextWholeSecond, tempsRetenu } from "@/lib/duel/chrono";
 import { getDuelDb } from "@/lib/duel/db";
 import { lectureDe } from "@/lib/duel/lecture";
@@ -7,6 +7,7 @@ import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
 import { botsQuiRepondent, caractereDe, choixDuBot, estBot, planDuBot } from "@/lib/multi/bots";
 import { doitArbitrerMulti, joueursActifs, peutMenerLeReveal, questionCloseMulti } from "@/lib/multi/regles";
+import { perdentUneVie, royaleTerminee, survivants } from "@/lib/multi/royale";
 import { joueursDe, partiePourJoueur } from "@/lib/multi/salle";
 import { type Confidence, estConfiance } from "@/lib/quiz/confidence";
 import { answerMatches } from "@/lib/quiz/match";
@@ -165,8 +166,51 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
     )
     .run();
 
+  // LE DÉCOMPTE DES VIES — royale seulement.
+  //
+  // Ici et pas ailleurs : la question vient de se fermer, les réponses sont
+  // toutes écrites, et `currentIndex` n'a pas encore bougé — c'est donc le
+  // seul instant où l'on sait à la fois ce qui a été répondu et à quelle
+  // question l'attribuer.
+  let finParElimination = false;
+  if (p.modeDeJeu === "royale") {
+    const verdicts = await db
+      .select({ username: partieReponse.username, correct: partieReponse.correct })
+      .from(partieReponse)
+      .where(and(eq(partieReponse.partieId, partieId), eq(partieReponse.questionId, questionId)))
+      .all();
+    // On ne prend de vie qu'à ceux qui en ont encore : un éliminé ne tombe pas
+    // deux fois, et un parti ne tombe pas du tout.
+    const enLice = survivants(joueurs);
+    const perdants = perdentUneVie(enLice, verdicts);
+    if (perdants.length > 0) {
+      await db
+        .update(partieJoueur)
+        .set({ vies: sql`max(0, ${partieJoueur.vies} - 1)` })
+        .where(and(eq(partieJoueur.partieId, partieId), inArray(partieJoueur.username, perdants)))
+        .run();
+      // Qui vient de tomber à zéro est éliminé à CETTE question : c'est ce
+      // numéro qui départagera l'ex aequo si tout le monde tombe ensemble.
+      await db
+        .update(partieJoueur)
+        .set({ elimineAuTour: p.currentIndex })
+        .where(
+          and(
+            eq(partieJoueur.partieId, partieId),
+            inArray(partieJoueur.username, perdants),
+            eq(partieJoueur.vies, 0),
+            isNull(partieJoueur.elimineAuTour),
+          ),
+        )
+        .run();
+    }
+    finParElimination = royaleTerminee(await joueursDe(db, partieId));
+  }
+
   const suivante = p.currentIndex + 1;
-  const derniere = suivante >= p.questionIds.length;
+  // En royale, la fin ne vient pas de l'épuisement des questions — il n'y en a
+  // pas de nombre fixé — mais du dernier debout.
+  const derniere = finParElimination || suivante >= p.questionIds.length;
   const enonce = derniere
     ? ""
     : ((await getQuestionsByIds([p.questionIds[suivante]])).get(p.questionIds[suivante])?.question ?? "");

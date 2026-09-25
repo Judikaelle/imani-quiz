@@ -4,7 +4,8 @@ import { and, eq } from "drizzle-orm";
 import type { DrizzleDb } from "@/lib/db/client";
 import { partie, partieJoueur, partieReponse } from "@/lib/db/schema";
 import { useTestDb } from "@/lib/test-support/db";
-import { miserMulti, repondreMulti } from "./jeu";
+import { DUEL_STAKE_GRACE_SECONDS } from "@/lib/duel/chrono";
+import { arbitrerPartie, miserMulti, repondreMulti } from "./jeu";
 import { MULTI_MAX_JOUEURS } from "./regles";
 import { creerPartie, lancerPartie, rejoindrePartie } from "./salle";
 
@@ -79,5 +80,79 @@ describe("le salon — huit places, pas une de plus", () => {
     await Promise.all(["demo:A|a1", "demo:B|b2", "demo:C|c3"].map((u) => rejoindrePartie(code, u)));
     const assis = await db.select().from(partieJoueur).where(eq(partieJoueur.partieId, id)).all();
     assert.equal(assis.length, MULTI_MAX_JOUEURS);
+  });
+});
+
+/** Une royale à deux, lancée, première question ouverte depuis une seconde. */
+async function royaleLancee(vies = 3) {
+  const { id, code } = await creerPartie(HOTE, { count: 3, mode: "royale", viesInitiales: vies });
+  await rejoindrePartie(code, INVITE);
+  await lancerPartie(id, HOTE);
+  await db
+    .update(partie)
+    .set({ questionStartedAt: new Date(Date.now() - 1_000) })
+    .where(eq(partie.id, id))
+    .run();
+  const p = (await db.select().from(partie).where(eq(partie.id, id)).get())!;
+  return { id, questionId: p.questionIds[0] };
+}
+
+/**
+ * Pose une réponse directement en base.
+ *
+ * Plutôt que de passer par `repondreMulti`, qui demanderait de connaître la
+ * bonne réponse de la question tirée : ce qu'on vérifie ici est le décompte
+ * des vies, pas le chemin d'une réponse.
+ */
+const poserUneReponse = (partieId: string, questionId: string, username: string, correct: boolean) =>
+  db
+    .insert(partieReponse)
+    .values({ partieId, username, questionId, correct, choice: "x", answeredAtMs: 500, stakedAtMs: 600, confidence: "high" })
+    .run();
+
+/** Recule l'horloge au-delà du chrono et de sa grâce, puis fait arbitrer l'hôte. */
+async function fermerLaQuestion(partieId: string) {
+  const p = (await db.select().from(partie).where(eq(partie.id, partieId)).get())!;
+  const recul = (p.timerSeconds + DUEL_STAKE_GRACE_SECONDS + 1) * 1_000;
+  await db
+    .update(partie)
+    .set({ questionStartedAt: new Date(Date.now() - recul) })
+    .where(eq(partie.id, partieId))
+    .run();
+  await arbitrerPartie(partieId, HOTE);
+}
+
+const viesDe = async (partieId: string) =>
+  new Map(
+    (
+      await db
+        .select({ username: partieJoueur.username, vies: partieJoueur.vies })
+        .from(partieJoueur)
+        .where(eq(partieJoueur.partieId, partieId))
+        .all()
+    ).map((r) => [r.username, r.vies] as const),
+  );
+
+describe("une partie royale", () => {
+  it("retire une vie à qui se trompe et à qui se tait, pas à qui a juste", async () => {
+    const { id, questionId } = await royaleLancee(3);
+    await poserUneReponse(id, questionId, HOTE, true);
+    // L'invité ne pose rien du tout : muet.
+    await fermerLaQuestion(id);
+
+    const apres = await viesDe(id);
+    assert.equal(apres.get(HOTE), 3, "une bonne réponse ne coûte rien");
+    assert.equal(apres.get(INVITE), 2, "le silence coûte une vie");
+  });
+
+  it("n'applique aucun décompte à une partie classique", async () => {
+    // La colonne existe sur toutes les parties ; seule la royale la consomme.
+    const { id, questionId } = await partieLancee();
+    await poserUneReponse(id, questionId, HOTE, false);
+    await fermerLaQuestion(id);
+
+    const apres = await viesDe(id);
+    assert.equal(apres.get(HOTE), 3, "les vies ne bougent pas hors royale");
+    assert.equal(apres.get(INVITE), 3);
   });
 });
