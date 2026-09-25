@@ -51,6 +51,24 @@ mieux vaut y mettre trop que d'avoir à reconstituer une semaine de mémoire.
 sur la base visée **avant** de pousser — sinon le code déployé lit des colonnes
 qui n'existent pas.
 
+**« La base visée » se choisit par le fichier d'environnement, et rien ne le
+dit sur la ligne de commande.** `npm run db:migrate` n'en charge aucun : sans
+fichier nommé, il échoue ; avec le mauvais, il migre `data/duel.db` et répond
+« Migrations de jeu appliquées » — mot pour mot ce qu'il répond pour la vraie.
+C'est arrivé le 22 septembre 2026, en migrant le Multijoueur.
+
+```bash
+npx tsx --env-file=.env.local         lib/db/migrate-duel.ts  # le fichier local
+npx tsx --env-file=.env.secrets.local lib/db/migrate-duel.ts  # la production
+```
+
+Le script annonce désormais **LOCALE** ou **DISTANTE** avant de toucher à quoi
+que ce soit, et son message d'échec donne ces deux lignes. Le lire.
+
+**Une poussée de Tony qui touche au schéma demande donc ce geste avant le
+déploiement**, et lui seul le rend sûr : on tire, on sauvegarde, on migre la
+production, et seulement ensuite on sert.
+
 Ajouter une table ou une colonne facultative est sans danger. **Supprimer,
 renommer ou réécrire une colonne demande l'accord explicite de Pierre** : la
 base de jeu porte l'historique des parties, et Turso n'en garde aucune copie
