@@ -142,6 +142,7 @@ export const CHANGELOG: Release[] = [
     pousseur: "Pierre",
     title: "Le chemin des migrations est écrit noir sur blanc",
     entries: [
+      { kind: "changement", text: "**Les parcours du duel sortent de la porte.** Ils pesaient 42 % du travail d'une poussée — plus que tout le reste réuni — pour un mode qui sort du menu&nbsp;: on joue à deux dans le Multijoueur, et le duel ne reste joignable que par un lien direct. Ils ne sont pas supprimés&nbsp;: `npm run e2e:duel` les rejoue le jour où il faudra savoir ce que le duel est devenu." },
       { kind: "changement", text: "**Les usages du dépôt disent maintenant comment on choisit la base qu'on migre.** Ils demandaient de migrer « la base visée » sans dire que ce choix se fait par le fichier d'environnement, et qu'aucun n'est chargé par défaut&nbsp;: avec le mauvais, on migre le fichier local et la commande répond exactement la même phrase que pour la vraie. Le piège a coûté une manœuvre le 22 septembre&nbsp;; il est décrit, avec les deux lignes de commande et l'ordre à tenir quand une poussée touche au schéma." },
     ],
   },
