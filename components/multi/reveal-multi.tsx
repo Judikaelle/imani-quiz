@@ -16,6 +16,9 @@ import {
   PAUSE_APRES_LA_QUESTION_MS,
 } from "@/lib/multi/reveal";
 import { CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
+import { REGLAGE_ACTIF } from "@/lib/reveal/reglage";
+import { Pelable } from "@/components/stickers/pelable";
+import { useConnu } from "@/components/stickers/planche";
 
 /**
  * Le projecteur à plusieurs : la foule, les vedettes, le classement.
@@ -131,7 +134,7 @@ export function RevealMulti({
       <div className="candy-card relative mb-6 px-8 py-6">
         <p className="break-words text-xl font-extrabold leading-snug sm:text-2xl">{ligne.question.question}</p>
         {histoire.surEnonce && elapsed >= frise.verdict + 500 && (
-          <Autocollant a={histoire.surEnonce} style={{ right: "-0.5rem", bottom: "-1.4rem", ["--penche" as string]: "5deg" }} />
+          <Autocollant id={`${ligne.question.id}:enonce:${histoire.surEnonce.titre}`} a={histoire.surEnonce} style={{ right: "-0.5rem", bottom: "-1.4rem", ["--penche" as string]: "5deg" }} />
         )}
       </div>
 
@@ -167,6 +170,7 @@ export function RevealMulti({
         {scene === "course" && <SceneCourse ligne={ligne} elapsed={elapsed} debut={frise.course!} avatarDe={avatarDe} />}
         {scene === "tableau" && (
           <SceneTableau
+            questionId={ligne.question.id}
             mouvements={mouvements}
             elapsed={elapsed}
             gains={frise.gains}
@@ -200,10 +204,27 @@ export function RevealMulti({
   );
 }
 
-/** Un autocollant en vinyle blanc, collé sur quelque chose — sa rareté comprise. */
-function Autocollant({ a, style }: { a: DonneesDAutocollant; style?: CSSProperties }) {
-  return (
-    <span className={`multi-autocollant candy-sticker-peau sticker--${a.rarete}`} style={style} data-sticker={a.titre}>
+/**
+ * Un autocollant, collé sur quelque chose — sa rareté et son vinyle compris.
+ *
+ * Il se décolle à la souris, et ne s'en va que comme ça : quand ce sur quoi
+ * il est collé quitte l'écran (la scène change, la question passe), il s'en
+ * détache et reste posé à sa place, sur la planche (lib/stickers/planche.ts).
+ *
+ * `id` le suit de scène en scène : décollé ou détaché, il n'est plus repeint
+ * ici — sans quoi un écran qui redessine la scène le ressusciterait, ou le
+ * doublerait.
+ */
+function Autocollant({ id, a, style }: { id: string; a: DonneesDAutocollant; style?: CSSProperties }) {
+  const parti = useConnu(id);
+  if (parti) return null;
+  const vinyle = REGLAGE_ACTIF.stickers.vinyle;
+  const peau = (
+    <span
+      className={`multi-autocollant candy-sticker-peau sticker--${a.rarete} sticker--vinyle-${vinyle}`}
+      data-sticker={a.titre}
+    >
+      {vinyle === "transparent" && <span className="sticker-brillance" aria-hidden="true" />}
       {a.rarete !== "commune" && (
         <span className="sticker-reflet" aria-hidden="true">
           <span className="sticker-reflet__fx" />
@@ -212,6 +233,20 @@ function Autocollant({ a, style }: { a: DonneesDAutocollant; style?: CSSProperti
       )}
       <span className="multi-autocollant__titre">{a.titre}</span>
       <span className="multi-autocollant__sous">{a.sous}</span>
+    </span>
+  );
+  // Détaché, il garde son inclinaison : c'est la place, et non la peau, qui la portait.
+  const penche = (style as Record<string, string> | undefined)?.["--penche"] ?? "-6deg";
+  return (
+    <span className="multi-autocollant__place" style={style}>
+      <Pelable
+        libelle={a.titre}
+        dos={vinyle === "transparent" ? "envers" : "papier"}
+        marge={4.8}
+        persistant={{ id, rendu: <span className="block" style={{ transform: `rotate(${penche})` }}>{peau}</span> }}
+      >
+        {peau}
+      </Pelable>
     </span>
   );
 }
@@ -301,7 +336,7 @@ function SceneTuiles({
                 )}
               </div>
               {troupeau?.choice === tuile && elapsed >= verdict + 500 && (
-                <Autocollant a={troupeau.sticker} style={{ right: "-0.4rem", top: "-1rem", ["--penche" as string]: "7deg" }} />
+                <Autocollant id={`${ligne.question.id}:troupeau:${troupeau.sticker.titre}`} a={troupeau.sticker} style={{ right: "-0.4rem", top: "-1rem", ["--penche" as string]: "7deg" }} />
               )}
             </div>
           );
@@ -377,7 +412,7 @@ function SceneVedettes({
                 {ligne.vitesse === v.username ? " ⚡" : ""}
               </p>
               {elapsed >= t + 600 && (
-                <Autocollant a={v.sticker} style={{ right: "-0.6rem", top: "-1.1rem", ["--penche" as string]: k % 2 ? "-6deg" : "7deg" }} />
+                <Autocollant id={`${ligne.question.id}:vedette-${k}:${v.sticker.titre}`} a={v.sticker} style={{ right: "-0.6rem", top: "-1.1rem", ["--penche" as string]: k % 2 ? "-6deg" : "7deg" }} />
               )}
             </div>
           );
@@ -458,6 +493,7 @@ function SceneCourse({
 const pasDuTableau = (lignes: number) => (lignes > 6 ? 3.25 : 3.75);
 
 function SceneTableau({
+  questionId,
   mouvements,
   elapsed,
   gains,
@@ -467,6 +503,8 @@ function SceneTableau({
   username,
   partis,
 }: {
+  /** Pour nommer l'autocollant du tableau — voir Autocollant. */
+  questionId: string;
   mouvements: ReturnType<typeof mouvementsDe>;
   elapsed: number;
   gains: number;
@@ -535,7 +573,7 @@ function SceneTableau({
               </span>
               <span className="text-right font-mono text-lg font-black">{apres ? l.apres : l.avant}</span>
               {mouvements.sticker?.username === l.username && elapsed >= stickerDuTableau && (
-                <Autocollant a={mouvements.sticker} style={{ left: "min(45%, 18rem)", top: "-0.9rem", ["--penche" as string]: "-5deg" }} />
+                <Autocollant id={`${questionId}:tableau:${mouvements.sticker.titre}`} a={mouvements.sticker} style={{ left: "min(45%, 18rem)", top: "-0.9rem", ["--penche" as string]: "-5deg" }} />
               )}
             </li>
           );

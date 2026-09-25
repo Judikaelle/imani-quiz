@@ -136,6 +136,7 @@ describe("fusionner — les macarons", () => {
       dureeIllimitee: false,
       empileALaQuestion: false,
       rarete: "aleatoire",
+      vinyle: "blanc",
     });
     assert.deepEqual(r.placements.stickers, { dx: 12, dy: -8, echelle: 1.25, rotation: -4 });
   });
@@ -146,6 +147,17 @@ describe("fusionner — les macarons", () => {
       stickers: { fenetreMs: 3000 },
     });
     assert.equal(r.stickers.fenetreMs, 3000);
+  });
+});
+
+describe("fusionner — le vinyle des stickers", () => {
+  it("un profil d'avant le réglage garde le vinyle blanc", () => {
+    assert.equal(fusionner({ stickers: { fenetreMs: 3000 } }).stickers.vinyle, "blanc");
+  });
+
+  it("garde le transparent, et remplace ce qui n'est pas un vinyle", () => {
+    assert.equal(fusionner({ stickers: { vinyle: "transparent" } }).stickers.vinyle, "transparent");
+    assert.equal(fusionner({ stickers: { vinyle: "papier" } }).stickers.vinyle, "blanc");
   });
 });
 
@@ -199,7 +211,11 @@ describe("profils-reveal/actif.json — celui que le jeu sert", () => {
     // s'ils divergeaient du défaut sans qu'on l'ait voulu, le projecteur
     // tournerait à un rythme que personne n'a réglé.
     assert.deepEqual(r.temps, REGLAGE_DEFAUT.temps, "les durées du fichier ne sont plus celles du défaut");
-    assert.deepEqual(r.stickers, REGLAGE_DEFAUT.stickers);
+    // Un seul écart voulu : la règle du jeu. Un sticker reste collé jusqu'à
+    // ce qu'un joueur le décolle, et les suivants s'empilent par-dessus. Les
+    // deux cases restent au Banc pour essayer autre chose ; le profil servi,
+    // lui, suit la règle.
+    assert.deepEqual(r.stickers, { ...REGLAGE_DEFAUT.stickers, dureeIllimitee: true, empileALaQuestion: true });
   });
 
   it("ne perd aucun macaron à l'assainissement", () => {

@@ -17,20 +17,31 @@ import { useSyncExternalStore } from "react";
 const EVENT = "duel:partie-en-cours";
 
 let enCours = false;
+let depart: string | null = null;
 
 /**
  * Déclaré par l'écran qui possède la partie — DuelPlay pour un duel seul,
  * DuelMatchPlay pour un match. Un duel joué à l'intérieur d'un match ne le
  * déclare pas : sa manche peut être finie alors que le match continue.
+ *
+ * `consequence` : ce que partir coûterait, si l'écran le sait mieux que la
+ * barre système — voir consequenceDuDepart dans lib/multi/regles.ts. Absente,
+ * la barre dit ce qu'elle déduit de l'adresse.
  */
-export function setPartieEnCours(valeur: boolean): void {
-  if (valeur === enCours) return;
+export function setPartieEnCours(valeur: boolean, consequence: string | null = null): void {
+  const nouvelle = valeur ? consequence : null;
+  if (valeur === enCours && nouvelle === depart) return;
   enCours = valeur;
+  depart = nouvelle;
   if (typeof window !== "undefined") window.dispatchEvent(new Event(EVENT));
 }
 
 export function lirePartieEnCours(): boolean {
   return enCours;
+}
+
+export function lireConsequenceDuDepart(): string | null {
+  return depart;
 }
 
 function subscribe(onChange: () => void): () => void {
@@ -41,6 +52,11 @@ function subscribe(onChange: () => void): () => void {
 /** Faux au rendu serveur : une partie ne commence jamais avant l'hydratation. */
 export function usePartieEnCours(): boolean {
   return useSyncExternalStore(subscribe, lirePartieEnCours, () => false);
+}
+
+/** Ce que partir coûterait, tel que l'écran de jeu l'a déclaré — null s'il n'a rien précisé. */
+export function useConsequenceDuDepart(): string | null {
+  return useSyncExternalStore(subscribe, lireConsequenceDuDepart, () => null);
 }
 
 /** Les statuts où quitter coûte quelque chose. */

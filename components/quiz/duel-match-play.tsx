@@ -150,10 +150,10 @@ function RoundIntro({
         joker={false}
         playFx={playFx}
         onTear={onDone}
-        autoTearMs={1800}
+        autoTearMs={1400}
       />
       <p className="absolute bottom-6 text-xs font-bold text-muted-foreground">
-        Clique la carte pour enchaîner — sinon elle part toute seule.
+        Décolle la carte pour enchaîner — sinon elle se décolle toute seule.
       </p>
     </div>
   );

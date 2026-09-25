@@ -134,7 +134,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
         <div className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center">
           <span
             key={decompte}
-            className="duel-boing candy-word text-[10rem] leading-none"
+            className="duel-pose candy-word text-[10rem] leading-none"
             style={{ ["--candy-tone" as string]: "var(--candy-gold)" }}
           >
             {decompte}
@@ -285,7 +285,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
                     }
                     onPointerEnter={() => playFx("option", 0.5)}
                     style={{ animationDelay: `${i * 80}ms` }}
-                    className="duel-boing candy-btn flex flex-col items-center gap-1.5 bg-card px-1.5 py-4"
+                    className="duel-pose candy-btn flex flex-col items-center gap-1.5 bg-card px-1.5 py-4"
                   >
                     <span className="text-3xl leading-none">{opt.emoji}</span>
                     <span className="text-center text-[0.7rem] font-extrabold leading-tight sm:text-xs">

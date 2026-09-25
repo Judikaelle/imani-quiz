@@ -9,7 +9,7 @@ import { quitterPartieMatchAction } from "@/app/multi/match/actions";
 import { IconBack, IconCompress, IconExpand, IconHome, IconVolume } from "@/components/ui/icons";
 import { readMaster, useMasterVolume, writeMaster } from "@/lib/audio";
 import { registerAdjustable } from "@/lib/gamepad/adjustable-registry";
-import { usePartieEnCours } from "@/lib/nav/partie";
+import { useConsequenceDuDepart, usePartieEnCours } from "@/lib/nav/partie";
 import { abandonTargetOf, boutonsDeNavigation, demandeConfirmation, parentOf } from "@/lib/nav/routes";
 import { NAV_BACK } from "@/lib/nav/transition";
 import { toggleFullscreen, useIsFullscreen } from "@/lib/fullscreen";
@@ -37,6 +37,7 @@ export function SystemBar() {
   // tourne encore. Le tableau des résultats vit à la même adresse que la
   // question précédente.
   const partieEnCours = usePartieEnCours();
+  const consequence = useConsequenceDuDepart();
   const enPartie = demandeConfirmation(pathname, partieEnCours);
   const boutons = boutonsDeNavigation(pathname, partieEnCours);
   // L'écran d'où l'on vient, indépendamment des boutons affichés : c'est aussi
@@ -185,10 +186,13 @@ export function SystemBar() {
           <div className="candy-card max-w-md p-8 text-center">
             <p id="titre-abandon" className="candy-title mb-2 text-3xl">Quitter la partie ?</p>
             <p className="mb-7 text-sm text-muted-foreground">
-              {/* À plusieurs, partir ne coûte qu'à soi : la partie continue. */}
-              {abandonTargetOf(pathname)?.kind === "multi" || abandonTargetOf(pathname)?.kind === "multi-match"
-                ? "Tu la quittes ; elle continue sans toi."
-                : "Elle sera abandonnée, et ton adversaire en sera averti."}
+              {/* L'écran de jeu sait mieux que l'adresse ce que coûte le
+                  départ — un hôte qui ferme son salon, un dernier adversaire
+                  qui arrête la partie. À défaut, ce que l'adresse en dit. */}
+              {consequence ??
+                (abandonTargetOf(pathname)?.kind === "multi" || abandonTargetOf(pathname)?.kind === "multi-match"
+                  ? "Tu la quittes ; elle continue sans toi."
+                  : "Elle sera abandonnée, et ton adversaire en sera averti.")}
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <button

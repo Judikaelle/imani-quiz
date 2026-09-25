@@ -4,7 +4,8 @@ import { useState } from "react";
 import { DuelMatchSummary } from "@/components/quiz/duel-match-summary";
 import { useDuelSounds } from "@/components/quiz/duel-sounds";
 import type { DuelMatchRoundInfo, DuelMatchState } from "@/lib/duel/match";
-import { deciderIssueDuMatch, MATCH_ROUND_COUNTS, roundsToWin } from "@/lib/duel/match-format";
+import { deroulerMatch, type IssueSimulee } from "@/lib/debug/simulateur-match";
+import { MATCH_ROUND_COUNTS, roundsToWin } from "@/lib/duel/match-format";
 
 /**
  * Un match dont on décide l'issue manche par manche.
@@ -17,14 +18,17 @@ import { deciderIssueDuMatch, MATCH_ROUND_COUNTS, roundsToWin } from "@/lib/duel
  * Le verdict vient de `deciderIssueDuMatch`, celui du serveur, et l'écran est
  * le vrai résumé : une copie dériverait sans qu'on le voie.
  */
-type Issue = "moi" | "adversaire" | "nul";
+type Issue = IssueSimulee;
 
-const CYCLE: Issue[] = ["moi", "adversaire", "nul"];
-const LABEL: Record<Issue, string> = { moi: "je gagne", adversaire: "il gagne", nul: "manche nulle" };
+// « non jouée » arrête le match là : c'est ce qui rend l'état « match en
+// cours » atteignable — voir deroulerMatch.
+const CYCLE: Issue[] = ["moi", "adversaire", "nul", "non-jouee"];
+const LABEL: Record<Issue, string> = { moi: "je gagne", adversaire: "l'autre gagne", nul: "manche nulle", "non-jouee": "pas encore jouée" };
 const TON: Record<Issue, string> = {
   moi: "var(--candy-win)",
   adversaire: "var(--candy-lose)",
   nul: "var(--muted-foreground)",
+  "non-jouee": "var(--border)",
 };
 
 export function MatchSimulator() {
@@ -32,10 +36,11 @@ export function MatchSimulator() {
   const [issues, setIssues] = useState<Issue[]>(["moi", "nul", "adversaire"]);
   const playFx = useDuelSounds(false, 0);
 
-  const manches = issues.slice(0, maxRounds);
+  // Le match s'arrête comme sur le serveur : au premier verdict, ou à la
+  // première manche pas encore jouée.
+  const { jouees: manches, verdict: matchWinner } = deroulerMatch(issues, maxRounds);
   const hostWins = manches.filter((i) => i === "moi").length;
   const guestWins = manches.filter((i) => i === "adversaire").length;
-  const matchWinner = deciderIssueDuMatch(hostWins, guestWins, manches.length, maxRounds);
 
   const rounds: DuelMatchRoundInfo[] = manches.map((issue, i) => ({
     round: i + 1,
@@ -98,7 +103,7 @@ export function MatchSimulator() {
       </div>
 
       <div className="flex flex-wrap gap-2">
-        {manches.map((issue, i) => (
+        {issues.slice(0, maxRounds).map((issue, i) => (
           <button
             // biome-ignore lint/suspicious/noArrayIndexKey: une manche n'a d'identité que son rang
             key={i}
@@ -111,9 +116,16 @@ export function MatchSimulator() {
               })
             }
             className="candy-btn px-4 py-2 text-xs"
-            style={{ background: "var(--card)", borderColor: TON[issue], color: TON[issue] }}
+            style={{
+              background: "var(--card)",
+              borderColor: TON[issue],
+              color: TON[issue],
+              // Au-delà du verdict ou d'une manche pas jouée, le serveur ne
+              // la créerait pas : on la garde réglable, mais on la dit hors jeu.
+              opacity: i < manches.length ? 1 : 0.45,
+            }}
           >
-            Manche {i + 1} — {LABEL[issue]}
+            Manche {i + 1} — {i < manches.length ? LABEL[issue] : "hors du match"}
           </button>
         ))}
       </div>
