@@ -195,7 +195,7 @@ export function TimeDuel({
   ];
 
   return (
-    <div className="duel-drop candy-card px-7 py-2">
+    <div className="ui-arrivee candy-card px-7 py-2">
       <p className="mb-1.5 text-center text-[0.7rem] font-black uppercase tracking-[0.2em] text-muted-foreground">
         Qui a répondu le premier
       </p>

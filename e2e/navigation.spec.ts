@@ -198,3 +198,29 @@ test("les options se rangent par rubriques", async ({ page }) => {
   await page.getByRole("button", { name: "Profil" }).click();
   await expect(page.getByRole("button", { name: /Se déconnecter/ })).toBeVisible();
 });
+
+/**
+ * L'animation d'arrivée se choisit dans Options, s'applique tout de suite, et
+ * tient au rechargement — posée avant l'affichage, pas après.
+ */
+test("l'animation d'arrivée se choisit dans les options, et tient au rechargement", async ({ page }) => {
+  await seConnecter(page, "Pierre", "pierre");
+  await page.goto("/options");
+  await page.getByRole("button", { name: "Affichage" }).click();
+  const groupe = page.getByRole("group", { name: "Animation d'arrivée" });
+  // Le rebond n'est pas au catalogue, le posé est choisi d'office.
+  await expect(groupe.getByRole("button", { name: "Posé" })).toHaveAttribute("aria-pressed", "true");
+
+  await groupe.getByRole("button", { name: "Coup de tampon" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-arrivee", "tampon");
+  const nom = () => page.locator("[data-apercu-arrivee]").evaluate((el) => getComputedStyle(el).animationName);
+  await expect.poll(nom).toBe("arrivee-tampon");
+
+  // Au rechargement, avant toute hydratation.
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-arrivee", "tampon");
+  await page.goto("/options");
+  await page.getByRole("button", { name: "Affichage" }).click();
+  await page.getByRole("group", { name: "Animation d'arrivée" }).getByRole("button", { name: "Aucune" }).click();
+  await expect.poll(nom).toBe("none");
+});

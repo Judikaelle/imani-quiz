@@ -48,7 +48,7 @@ export function ListeDuMenu({ entrees, etiquette }: { entrees: EntreeMenu[]; eti
           href={entree.href}
           data-gamepad-default={i === 0 ? "" : undefined}
           transitionTypes={[NAV_FORWARD]}
-          className="duel-pose candy-btn flex items-center gap-4 px-7 py-5 text-xl"
+          className="ui-arrivee candy-btn flex items-center gap-4 px-7 py-5 text-xl"
           style={{
             background: entree.background,
             borderColor: entree.border,

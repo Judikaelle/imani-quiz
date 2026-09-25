@@ -184,7 +184,7 @@ function MatchSalon({
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-6xl flex-col justify-center gap-8 px-10 py-8">
-      <div className="duel-drop flex flex-wrap items-baseline gap-x-6 gap-y-2">
+      <div className="ui-arrivee flex flex-wrap items-baseline gap-x-6 gap-y-2">
         <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-magic)" }}>
           Salon des Playoffs
         </h1>
@@ -203,7 +203,7 @@ function MatchSalon({
           {places.map((j, i) => (
             <li
               key={j?.username ?? `libre-${i}`}
-              className="duel-drop flex flex-col items-center gap-2 rounded-3xl border-[3px] px-3 py-5 text-center"
+              className="ui-arrivee flex flex-col items-center gap-2 rounded-3xl border-[3px] px-3 py-5 text-center"
               style={{
                 animationDelay: `${i * 50}ms`,
                 borderColor: j ? (j.username === username ? "var(--candy-gold)" : "var(--candy-magic)") : "var(--border)",
@@ -258,7 +258,7 @@ function MatchSalon({
               playFx("commit");
               envoyer(lancerPartieMatchAction(matchId), "lancer les Playoffs");
             }}
-            className="duel-pose candy-btn px-12 py-5 text-2xl text-white disabled:opacity-50"
+            className="ui-arrivee candy-btn px-12 py-5 text-2xl text-white disabled:opacity-50"
             style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
           >
             {assez ? "Lancer les Playoffs" : "En attente d'une deuxième personne…"}
@@ -556,7 +556,7 @@ function MultiMatchSummary({
       <p className="duel-rise mb-2 text-center text-xs font-black uppercase tracking-widest text-muted-foreground">
         {playoffLabel(state.maxRounds)}
       </p>
-      <h1 className="duel-pose candy-title mb-1 text-center text-5xl sm:text-6xl" style={{ color: jaiGagne ? "var(--candy-win)" : "var(--candy-p2)" }}>
+      <h1 className="ui-arrivee candy-title mb-1 text-center text-5xl sm:text-6xl" style={{ color: jaiGagne ? "var(--candy-win)" : "var(--candy-p2)" }}>
         {outcome}
       </h1>
       <p className="duel-rise mb-8 text-center text-xs text-muted-foreground" style={{ animationDelay: "120ms" }}>

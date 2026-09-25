@@ -53,3 +53,6 @@ next-env.d.ts
 # et sans cette ligne, il se relisait au lint et aux tests comme s'il
 # appartenait au projet.
 /.claude/worktrees/
+
+# La passation : un document de travail local, pas une pièce du dépôt.
+/PASSATION.md
