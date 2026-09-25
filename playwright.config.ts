@@ -15,6 +15,24 @@ import { E2E_ENV } from "./e2e/env";
  */
 export default defineConfig({
   testDir: "./e2e",
+  /*
+   * LE DUEL N'EST PLUS DANS LA PORTE.
+   *
+   * Il pesait 42 % des quarante-sept minutes de travail d'une poussée — à lui
+   * seul plus que tout le reste réuni — pour un mode qui sort du menu : on
+   * joue désormais à deux dans le Multijoueur, et le duel ne reste joignable
+   * que par un lien direct.
+   *
+   * Ignorés, pas supprimés : ces parcours savent des choses qu'aucun autre ne
+   * sait, et le jour où le duel revient ou qu'on veut vérifier ce qu'il est
+   * devenu, `npm run e2e:duel` les rejoue tels quels. Un fichier effacé, lui,
+   * ne se rejoue pas.
+   *
+   * Ce qui les remplace dans la porte : multijoueur.spec.ts et
+   * playoffs-multi.spec.ts, qui couvrent le même terrain à deux joueurs et
+   * au-delà.
+   */
+  testIgnore: ["duel.spec.ts", "deux-joueurs.spec.ts", "playoffs.spec.ts"],
   /**
    * Six travailleurs, et non un.
    *
