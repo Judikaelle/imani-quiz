@@ -675,6 +675,14 @@ export const partie = sqliteTable(
   mode: text("mode", { enum: ["qcm", "libre"] }).notNull().default("qcm"),
   timerSeconds: integer("timer_seconds").notNull().default(15),
   theme: text("theme"),
+  /**
+   * Le mode de jeu. `classique` couvre la partie rapide et les Playoffs, qui
+   * partagent tout le déroulé ; `royale` ajoute les vies et l'élimination.
+   * Par défaut sur toutes les parties déjà en base, qui sont classiques.
+   */
+  modeDeJeu: text("mode_de_jeu").notNull().default("classique"),
+  /** Le nombre de vies distribuées au départ. Nul hors royale. */
+  viesInitiales: integer("vies_initiales"),
   status: text("status", { enum: ["waiting", "playing", "finished", "abandoned"] })
     .notNull()
     .default("waiting"),
@@ -718,6 +726,15 @@ export const partieJoueur = sqliteTable(
      * classement — mais on ne l'attend plus pour fermer une question.
      */
     abandonne: integer("abandonne", { mode: "boolean" }).notNull().default(false),
+    /** Les vies qu'il reste. Trois au départ d'une royale ; sans effet ailleurs. */
+    vies: integer("vies").notNull().default(3),
+    /**
+     * L'index de la question qui l'a éliminé, ou nul s'il tient encore.
+     *
+     * Retenu plutôt que déduit : c'est lui qui départage l'ex aequo quand les
+     * derniers survivants tombent tous sur la même question.
+     */
+    elimineAuTour: integer("elimine_au_tour"),
     /** En millisecondes : l'ordre d'arrivée départage deux entrées dans la même seconde. */
     joinedAtMs: integer("joined_at_ms").notNull(),
   },
