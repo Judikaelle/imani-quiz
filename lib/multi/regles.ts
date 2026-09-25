@@ -12,8 +12,24 @@ import { estBot } from "@/lib/multi/bots";
  * la seule différence de fond : le reste du déroulé est celui du duel.
  */
 
-/** Au-delà, le bandeau des joueurs ne tient plus sur une ligne, et la partie ne se lit plus. */
-export const MULTI_MAX_JOUEURS = 8;
+/** Les modes qu'une partie peut prendre. `classique` couvre aussi les Playoffs, qui n'en changent pas les règles d'effectif. */
+export type ModeDePartie = "classique" | "royale";
+
+/**
+ * Le plafond de joueurs, par mode.
+ *
+ * Huit en classique parce qu'au-delà le bandeau des joueurs ne tient plus sur
+ * une ligne et que la partie ne se lit plus. Le Battle Royale ne montre pas ce
+ * bandeau — il a ses colonnes latérales — et n'a donc pas cette limite-là.
+ */
+const PLAFONDS: Record<ModeDePartie, number> = { classique: 8, royale: 50 };
+
+export function plafondDe(mode: ModeDePartie): number {
+  return PLAFONDS[mode];
+}
+
+/** Le plafond du mode classique, conservé pour la douzaine d'appels qui le lisent encore. */
+export const MULTI_MAX_JOUEURS = PLAFONDS.classique;
 /** Seul, ce serait l'entraînement. */
 export const MULTI_MIN_JOUEURS = 2;
 
@@ -39,11 +55,12 @@ export function deciderEntreeMulti(
   salle: { status: string } | null | undefined,
   joueurs: { username: string }[],
   arrivant: string,
+  mode: ModeDePartie = "classique",
 ): EntreeMulti {
   if (!salle) return { quoi: "introuvable" };
   if (joueurs.some((j) => j.username === arrivant)) return { quoi: "dedans" };
   if (salle.status !== "waiting") return { quoi: "introuvable" };
-  if (joueurs.length >= MULTI_MAX_JOUEURS) return { quoi: "complet" };
+  if (joueurs.length >= plafondDe(mode)) return { quoi: "complet" };
   return { quoi: "prendre-une-place" };
 }
 
