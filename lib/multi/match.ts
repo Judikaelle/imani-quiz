@@ -3,6 +3,7 @@ import { DEMO_USERNAME_PREFIX, isDemoUsername } from "@/lib/auth/demo";
 import type { DrizzleDb } from "@/lib/db/client";
 import { partie, partieJoueur, partieMatch, partieMatchJoueur, partieReponse } from "@/lib/db/schema";
 import { isAvatarId } from "@/lib/duel/avatars";
+import { BORNES, borner, formatDeMatch } from "@/lib/duel/bornes";
 import { DUEL_COUNTDOWN_SECONDS, DUEL_TIMER_SECONDS } from "@/lib/duel/chrono";
 import { codeUnique } from "@/lib/duel/code";
 import { getDuelDb } from "@/lib/duel/db";
@@ -17,12 +18,15 @@ import { questionTimerSeconds } from "@/lib/duel/scoring";
 import { CARACTERES, estBot, prochainBot, usernameDuBot } from "@/lib/multi/bots";
 import { type MancheNoteeMulti, manchesEnCache, mettreEnCacheManche } from "@/lib/multi/cache-manches";
 import { deciderIssueDuMatchMulti, roundsToWin } from "@/lib/multi/match-format";
+import { prendreUnePlace } from "@/lib/multi/place";
 import {
   deciderEntreeMulti,
   joueursActifs,
   MULTI_MAX_JOUEURS,
   MULTI_MIN_JOUEURS,
+  meneurDe,
   partieSArreteApresDepart,
+  peutLancerMancheSuivante,
   salleOuverte,
 } from "@/lib/multi/regles";
 import { quitterPartie } from "@/lib/multi/salle";
@@ -34,6 +38,9 @@ import { classer, type LigneDeClassement, scorePartie } from "@/lib/multi/scorin
  * seule manche — calque de lib/duel/match.ts, à un écart de fond près (voir
  * creerMancheDuMatch plus bas).
  */
+
+/** Les places du salon d'un match — voir prendreUnePlace. */
+const PLACES = { table: "partie_match_joueur", cle: "match_id" } as const;
 
 async function uniqueMatchCode(db: DrizzleDb): Promise<string> {
   return codeUnique(
@@ -88,7 +95,12 @@ export interface CreerPartieMatchOptions {
  * manche 1.
  */
 export async function creerPartieMatch(hote: string, options: CreerPartieMatchOptions) {
-  const { maxRounds, roundQuestions, timerSeconds = DUEL_TIMER_SECONDS, themeMode = "random-per-round", bots = 0 } = options;
+  const { themeMode = "random-per-round" } = options;
+  // Bornés ici, et non seulement par les crans de l'écran — voir lib/duel/bornes.ts.
+  const maxRounds = formatDeMatch(options.maxRounds);
+  const roundQuestions = borner(options.roundQuestions, BORNES.questionsParManche);
+  const timerSeconds = borner(options.timerSeconds ?? DUEL_TIMER_SECONDS, BORNES.chrono);
+  const bots = borner(options.bots ?? 0, BORNES.bots);
   const isDemo = isDemoUsername(hote);
   const mode = isDemo ? "qcm" : (options.mode ?? "qcm");
   // Les comptes de démo jouent sur le pool local, qui n'a pas de thèmes.
@@ -143,12 +155,9 @@ async function entrerMatch(
   if (entree.quoi === "introuvable") return { error: "not_found" };
   if (entree.quoi === "complet") return { error: "full" };
   if (entree.quoi === "prendre-une-place") {
-    // L'index unique (match, joueur) rend le double clic sans effet.
-    await db
-      .insert(partieMatchJoueur)
-      .values({ matchId: salle!.id, username: arrivant, joinedAtMs: Date.now() })
-      .onConflictDoNothing()
-      .run();
+    // Même écriture d'un seul tenant que le salon d'une partie rapide.
+    const assis = await prendreUnePlace(db, PLACES, salle!.id, arrivant, null, Date.now());
+    if (!assis && !(await joueursDuMatch(db, salle!.id)).some((j) => j.username === arrivant)) return { error: "full" };
   }
   return { id: salle!.id };
 }
@@ -212,11 +221,7 @@ export async function ajouterBotMatch(matchId: string, username: string) {
   if (lue.joueurs.length >= MULTI_MAX_JOUEURS) return;
   const bot = prochainBot(lue.joueurs.map((j) => j.username));
   if (!bot) return;
-  await db
-    .insert(partieMatchJoueur)
-    .values({ matchId, username: usernameDuBot(bot.id), avatar: bot.avatar, joinedAtMs: Date.now() })
-    .onConflictDoNothing()
-    .run();
+  await prendreUnePlace(db, PLACES, matchId, usernameDuBot(bot.id), bot.avatar, Date.now());
 }
 
 export async function retirerBotMatch(matchId: string, username: string, bot: string) {
@@ -249,9 +254,13 @@ async function creerMancheDuMatch(
   roster: { username: string; avatar: string | null }[],
 ): Promise<void> {
   const isDemo = isDemoUsername(match.hostUsername);
+  // Les questions des manches déjà jouées de CE match — voir pickDuelQuestions.
+  const dejaPosees = (await db.select({ questionIds: partie.questionIds }).from(partie).where(eq(partie.matchId, match.id)).all()).flatMap(
+    (r) => r.questionIds,
+  );
   const questionIds = isDemo
     ? pickDemoQuestionIds(match.roundQuestions)
-    : await pickDuelQuestions(match.roundQuestions, match.mode, theme);
+    : await pickDuelQuestions(match.roundQuestions, match.mode, theme, dejaPosees);
   if (questionIds.length === 0) throw new Error(`Aucune question disponible pour le thème de la manche ${round}.`);
 
   // Un code de plus, dans la même colonne que les parties rapides : il ne
@@ -518,13 +527,19 @@ export interface PartieMatchState {
   rounds: PartieMatchRoundInfo[];
   /** 1-based : la manche à afficher — celle en cours, ou la dernière qui existe une fois le match joué. */
   activeRound: number;
+  /** Qui lance la manche suivante — voir peutLancerMancheSuivante. Null s'il ne reste aucun humain. */
+  meneur: string | null;
 }
 
 /**
- * Fait avancer le match : crée la manche suivante quand la précédente est
- * jouée, arrête le match quand il est décidé. Seule fonction qui écrit pour
- * faire progresser un match — même séparation lecture/écriture que
- * arbitrerPartie et refereeDuelMatch.
+ * Fait avancer le match : l'arrête quand il est décidé, ou quand il ne reste
+ * plus assez de monde. Seule fonction qui écrit le statut d'un match en cours.
+ *
+ * Elle ne crée plus la manche suivante. Elle le faisait à la dernière réponse
+ * de la précédente, et la manche naissait déjà en cours, chrono lancé,
+ * pendant que tout le monde regardait encore le projecteur : la première
+ * question expirait avant d'avoir été vue. C'est maintenant un geste — voir
+ * lancerMancheSuivante.
  */
 export async function arbitrerPartieMatch(matchId: string, arbitre?: string): Promise<void> {
   const db = getDuelDb();
@@ -539,22 +554,8 @@ export async function arbitrerPartieMatch(matchId: string, arbitre?: string): Pr
   const roster = joueurs.map((j) => j.username);
   const issue = deciderIssueDuMatchMulti(wins, roster, playedRounds, match.maxRounds);
   let status: typeof partieMatch.$inferSelect.status = match.status;
-
-  if (issue) {
-    status = "finished";
-  } else {
-    const nextRound = playedRounds + 1;
-    const dejaCreee = rounds.some((r) => r.matchRound === nextRound);
-    if (!dejaCreee && nextRound <= match.maxRounds) {
-      const actifs = joueursActifs(joueurs);
-      if (partieSArreteApresDepart(actifs)) {
-        status = "abandoned";
-      } else {
-        const rosterActif = joueurs.filter((j) => actifs.includes(j.username));
-        await creerMancheDuMatch(db, match, nextRound, match.themes[nextRound - 1] ?? null, rosterActif);
-      }
-    }
-  }
+  if (issue) status = "finished";
+  else if (partieSArreteApresDepart(joueursActifs(joueurs))) status = "abandoned";
 
   if (status !== match.status) {
     await db
@@ -563,6 +564,45 @@ export async function arbitrerPartieMatch(matchId: string, arbitre?: string): Pr
       .where(and(eq(partieMatch.id, matchId), eq(partieMatch.status, match.status)))
       .run();
   }
+}
+
+/**
+ * Lance la manche suivante — le geste qui remplace la création automatique.
+ *
+ * Le meneur le fait depuis le classement de la manche qui s'achève ; les
+ * autres après un délai, si le meneur ne le fait pas (voir
+ * peutLancerMancheSuivante). La manche naît en cours, son chrono partant
+ * après le décompte : tous les écrans la suivent au sondage suivant, et
+ * personne n'y arrive avec une question déjà entamée.
+ *
+ * Deux lancements qui se croisent n'en créent qu'une : l'index unique
+ * (match, manche) ne laisse commiter que le premier — voir creerMancheDuMatch.
+ */
+export async function lancerMancheSuivante(matchId: string, username: string): Promise<void> {
+  const db = getDuelDb();
+  const lue = await matchPourJoueur(db, matchId, username);
+  if (!lue || lue.match.status !== "playing") return;
+  const { match, joueurs } = lue;
+
+  const rounds = await db.select().from(partie).where(eq(partie.matchId, matchId)).all();
+  const derniere = rounds.reduce<(typeof rounds)[number] | undefined>(
+    (plus, r) => (!plus || (r.matchRound ?? 0) > (plus.matchRound ?? 0) ? r : plus),
+    undefined,
+  );
+  if (!derniere) return;
+  const vue = { ...derniere, questionCount: derniere.questionIds.length };
+  if (!peutLancerMancheSuivante(vue, match.hostUsername, joueurs, username, Date.now())) return;
+
+  // Un match déjà décidé n'a pas de manche suivante : c'est le résumé qui vient.
+  const { wins, playedRounds } = await scoreMatchRounds(db, match, rounds);
+  if (deciderIssueDuMatchMulti(wins, joueurs.map((j) => j.username), playedRounds, match.maxRounds)) return;
+
+  const suivante = (derniere.matchRound ?? 0) + 1;
+  if (suivante > match.maxRounds) return;
+  const actifs = joueursActifs(joueurs);
+  if (partieSArreteApresDepart(actifs)) return;
+  const roster = joueurs.filter((j) => actifs.includes(j.username));
+  await creerMancheDuMatch(db, match, suivante, match.themes[suivante - 1] ?? null, roster);
 }
 
 /** Lit l'état du match pour la salle. N'écrit rien, jamais. */
@@ -596,6 +636,7 @@ export async function lirePartieMatch(matchId: string): Promise<PartieMatchState
     matchWinner,
     rounds: roundInfos,
     activeRound: Math.max(1, createdRounds),
+    meneur: meneurDe(match.hostUsername, joueurs),
   };
 }
 

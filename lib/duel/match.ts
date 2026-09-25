@@ -3,6 +3,7 @@ import { getDb, getDuelDb, type DrizzleDb } from "@/lib/db/client";
 import { duelAnswer, duelMatch, duelSession } from "@/lib/db/schema";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { BOT_AVATAR } from "@/lib/duel/avatars";
+import { BORNES, borner, formatDeMatch } from "@/lib/duel/bornes";
 import { DUEL_BOT_USERNAME } from "@/lib/duel/bot";
 import { type MancheNotee, manchesEnCache, mettreEnCacheManche } from "@/lib/duel/cache-manches";
 import { codeUnique } from "@/lib/duel/code";
@@ -42,10 +43,15 @@ type MatchRow = typeof duelMatch.$inferSelect;
  */
 async function createRoundSession(db: DrizzleDb, match: MatchRow, round: number, theme: string | null) {
   const isDemo = isDemoUsername(match.hostUsername);
+  // Les questions des manches déjà jouées de CE match : la fenêtre des cinq
+  // dernières parties ne les couvre plus dès la sixième manche d'un BO7.
+  const dejaPosees = (
+    await db.select({ questionIds: duelSession.questionIds }).from(duelSession).where(eq(duelSession.matchId, match.id)).all()
+  ).flatMap((r) => r.questionIds);
   // Demo accounts never touch quiz_question/document — see lib/duel/demo-questions.ts.
   const questionIds = isDemo
     ? pickDemoQuestionIds(match.roundQuestions)
-    : await pickDuelQuestions(match.roundQuestions, match.mode, theme);
+    : await pickDuelQuestions(match.roundQuestions, match.mode, theme, dejaPosees);
   if (questionIds.length === 0) throw new Error(`Aucune question disponible pour le thème de la manche ${round}.`);
   const code = await uniqueCode(db);
   return db
@@ -163,13 +169,11 @@ export interface CreateDuelMatchOptions {
 
 export async function createDuelMatch(hostUsername: string, options: CreateDuelMatchOptions) {
   const isDemo = isDemoUsername(hostUsername);
-  const {
-    maxRounds,
-    roundQuestions,
-    timerSeconds = DUEL_TIMER_SECONDS,
-    againstBot = false,
-    themeMode = "random-per-round",
-  } = options;
+  const { againstBot = false, themeMode = "random-per-round" } = options;
+  // Bornés ici, et non seulement par les crans de l'écran — voir lib/duel/bornes.ts.
+  const maxRounds = formatDeMatch(options.maxRounds);
+  const roundQuestions = borner(options.roundQuestions, BORNES.questionsParManche);
+  const timerSeconds = borner(options.timerSeconds ?? DUEL_TIMER_SECONDS, BORNES.chrono);
   const mode = isDemo ? "qcm" : (options.mode ?? "qcm");
   // Les comptes de démo jouent sur le pool local, qui n'a pas de thèmes.
   const themes = isDemo

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
-import { submitSession } from "@/app/actions";
+import { enregistrerMesStatsAction } from "@/app/actions";
 import {
   ajouterBotAction,
   avancerRevealAction,
@@ -30,9 +30,9 @@ import { caractereDe, estBot } from "@/lib/multi/bots";
 import type { EtatDePartie, JoueurVu } from "@/lib/multi/etat";
 import { MULTI_MAX_JOUEURS, MULTI_MIN_JOUEURS } from "@/lib/multi/regles";
 import { setPartieEnCours, statutEnJeu } from "@/lib/nav/partie";
+import { consequenceDuDepart } from "@/lib/multi/regles";
 import { NAV_BACK } from "@/lib/nav/transition";
 import type { Confidence } from "@/lib/quiz/confidence";
-import { slugsDeMatieres } from "@/lib/quiz/matieres";
 import { useSondage } from "@/lib/reseau/sondage";
 
 /**
@@ -50,6 +50,7 @@ export function MultiPlay({
   resultsFooter,
   abandonAction,
   onRevealDone,
+  lienNouvellePartie = "/multi",
 }: {
   partieId: string;
   username: string;
@@ -61,6 +62,8 @@ export function MultiPlay({
   abandonAction?: (partieId: string) => void | Promise<void>;
   /** Une fois le projecteur de CETTE manche joué — les Playoffs attendent ça avant d'afficher le score courant. */
   onRevealDone?: () => void;
+  /** Où mène « Nouvelle partie » — les Playoffs y ramènent aux Playoffs, pas à la partie rapide. */
+  lienNouvellePartie?: string;
 }) {
   const [etat, setEtat] = useState<EtatDePartie | null>(null);
   const [sortieDemandee, setSortieDemandee] = useState(false);
@@ -112,10 +115,19 @@ export function MultiPlay({
     if (fini && projecteurFini) onRevealDone?.();
   }, [fini, projecteurFini, onRevealDone]);
 
+  // Déclaré ici seulement quand la partie se joue seule — même règle que
+  // DuelPlay. Dans des Playoffs, la manche finie ne dit rien du match, qui
+  // continue : la déclarer « plus en cours » laissait quitter le match entre
+  // deux manches sans confirmation, et sans que le serveur l'apprenne.
+  const autonome = abandonAction === undefined;
+  const hote = etat?.hostUsername === username;
+  const restantsSiJePars = (etat?.joueurs ?? []).filter((j) => !j.abandonne && j.username !== username).map((j) => j.username);
+  const depart = etat ? consequenceDuDepart(etat.status, hote, restantsSiJePars) : null;
   useEffect(() => {
-    setPartieEnCours(statutEnJeu(etat?.status));
+    if (!autonome) return;
+    setPartieEnCours(statutEnJeu(etat?.status), depart);
     return () => setPartieEnCours(false);
-  }, [etat?.status]);
+  }, [autonome, etat?.status, depart]);
 
   const poll = useCallback(async () => {
     try {
@@ -161,20 +173,15 @@ export function MultiPlay({
     [partieId, envoyer],
   );
 
-  // L'historique de chacun, comme après un duel : les réponses de ce joueur,
-  // corrigées par le serveur, dans ses propres statistiques.
-  const theme = etat?.theme ?? null;
+  // L'historique de chacun, comme après un duel : le serveur relit ses
+  // réponses corrigées et ne les range qu'une fois, même si l'on revient sur
+  // cet écran — voir lib/stats/envoi.ts. Le drapeau d'ici n'évite que de lui
+  // redemander à chaque rendu.
   useEffect(() => {
     if (!resultats?.recap || statsEnvoyeesRef.current) return;
     statsEnvoyeesRef.current = true;
-    const miennes = resultats.recap.map((l) => ({
-      questionId: l.question.id,
-      correct: l.reponses[username]?.correct ?? false,
-      confidence: l.reponses[username]?.confidence ?? undefined,
-    }));
-    const matieres = slugsDeMatieres(theme);
-    submitSession(matieres.length === 1 ? matieres[0] : "culture-generale", miennes).catch(() => {});
-  }, [resultats, theme, username]);
+    enregistrerMesStatsAction("partie", partieId).catch(() => {});
+  }, [resultats, partieId]);
 
   const enveloppe = (contenu: ReactNode) => (
     <div className="relative z-10">
@@ -198,7 +205,7 @@ export function MultiPlay({
         <p className="mb-4 text-sm text-muted-foreground">
           {moi?.abandonne ? "Tu as quitté cette partie." : "Cette partie s'est arrêtée."}
         </p>
-        <Link href="/multi" transitionTypes={[NAV_BACK]} className="text-sm underline">
+        <Link href={lienNouvellePartie} transitionTypes={[NAV_BACK]} className="text-sm underline">
           Nouvelle partie
         </Link>
       </div>,
@@ -445,7 +452,7 @@ function Salon({
               playFx("commit");
               envoyer(lancerPartieAction(partieId), "lancer la partie");
             }}
-            className="duel-boing candy-btn px-12 py-5 text-2xl text-white disabled:opacity-50"
+            className="duel-pose candy-btn px-12 py-5 text-2xl text-white disabled:opacity-50"
             style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
           >
             {assez ? "Lancer la partie" : "En attente d'une deuxième personne…"}

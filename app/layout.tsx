@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Modak } from "next/font/google";
+import { BrouilleurReseau } from "@/components/debug/brouilleur-reseau";
+import { PlancheDeStickers } from "@/components/stickers/planche";
 import { GamepadNavigator } from "@/components/gamepad/gamepad-navigator";
 import { PauseMenu } from "@/components/ui/pause-menu";
 import { RapporteurErreurs } from "@/components/ui/rapporteur-erreurs";
@@ -46,6 +48,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Ce qu'aucune limite de rendu n'attrape : les erreurs de
             gestionnaires et les promesses non gérées. */}
         <RapporteurErreurs />
+        <BrouilleurReseau />
+        <PlancheDeStickers />
         {/* Le repère principal, et la cible du focus au changement d'écran.
             tabIndex={-1} le rend focalisable par programme sans l'insérer
             dans l'ordre de tabulation. */}

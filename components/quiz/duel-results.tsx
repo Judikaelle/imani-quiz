@@ -110,7 +110,7 @@ export function DuelResults({
   // contexte d'empilement, dont Firefox compose la boîte à part.
   return (
     <div className="mx-auto w-full max-w-5xl px-10 py-10">
-      <h1 className="duel-boing candy-title mb-1 text-center text-5xl sm:text-6xl" style={{ color: won ? "var(--candy-win)" : "var(--candy-p2)" }}>
+      <h1 className="duel-pose candy-title mb-1 text-center text-5xl sm:text-6xl" style={{ color: won ? "var(--candy-win)" : "var(--candy-p2)" }}>
         {outcome}
       </h1>
       <p className="duel-rise mb-8 text-center text-xs text-muted-foreground" style={{ animationDelay: "120ms" }}>

@@ -78,7 +78,7 @@ export function DuelMatchSummary({
         {playoffLabel(state.maxRounds)} · {me} contre {them}
       </p>
       <h1
-        className="duel-boing candy-title mb-1 text-center text-5xl sm:text-6xl"
+        className="duel-pose candy-title mb-1 text-center text-5xl sm:text-6xl"
         style={{ color: won ? "var(--candy-win)" : "var(--candy-p2)" }}
       >
         {outcome}

@@ -18,8 +18,9 @@
  */
 import type { RevealGroup } from "@/lib/duel/reveal-script";
 import profilActif from "@/profils-reveal/actif.json";
-import { type ChoixDEntree, estUneEntree } from "@/lib/reveal/entrees";
+import { type ChoixDEntree, entreeRelue } from "@/lib/reveal/entrees";
 import { type ChoixDeRarete, estUnChoixDeRarete } from "@/lib/reveal/rarete";
+import { estUnVinyle, type Vinyle } from "@/lib/reveal/vinyle";
 
 // ---------------------------------------------------------------------------
 // Les temps
@@ -134,6 +135,8 @@ export interface ReglageStickers {
    * régler.
    */
   rarete: ChoixDeRarete;
+  /** Blanc, ou transparent là où il était blanc — voir lib/reveal/vinyle.ts. */
+  vinyle: Vinyle;
 }
 
 /**
@@ -381,7 +384,7 @@ export const REGLAGE_DEFAUT: ReglageReveal = {
     courbeDepassement: 3200,
     dernierAppel: 2400,
   },
-  stickers: { fenetreMs: 5000, frappeDebutMs: 600, frappeFenetreMs: 6000, dureeIllimitee: false, empileALaQuestion: false, rarete: "aleatoire" },
+  stickers: { fenetreMs: 5000, frappeDebutMs: 600, frappeFenetreMs: 6000, dureeIllimitee: false, empileALaQuestion: false, rarete: "aleatoire", vinyle: "blanc" },
   rythmes: { decompteDecalageMs: 900, decomptePasMs: 220, courseMs: 4200, courseMinMs: 1100, cahierEcritureMs: 260 },
   // Les valeurs d'aujourd'hui : 96 px, c'est `size-24`, et les échelles à 1
   // laissent chaque texte à la taille qu'il avait.
@@ -600,6 +603,12 @@ const CIBLES_CONNUES = new Set<string>(["mien", "sien", "les-deux", "meneur", "t
 const OPERATEURS_CONNUS = new Set<string>([">=", "<=", "==", "vrai"]);
 
 /**
+ * Les animations de macaron sorties du jeu, et celle qui les remplace — le
+ * « boing » a laissé sa place au « posé » (voir `.duel-pose`).
+ */
+const ANIMATIONS_REMPLACEES: Record<string, string> = { "duel-boing": "duel-pose" };
+
+/**
  * Ne garde d'un macaron que ce qui est utilisable, ou rien.
  *
  * Un profil est un fichier qu'on édite à la main autant qu'avec le Banc. Un
@@ -633,7 +642,10 @@ function assainirMacaron(brut: unknown): MacaronDef | null {
     apparition: {
       groupe: groupe as RevealGroup,
       delaiMs: ms(app.delaiMs, 0),
-      animation: typeof app.animation === "string" && /^[a-z-]+$/.test(app.animation) ? app.animation : "duel-pop",
+      animation:
+        typeof app.animation === "string" && /^[a-z-]+$/.test(app.animation)
+          ? (ANIMATIONS_REMPLACEES[app.animation] ?? app.animation)
+          : "duel-pop",
     },
     position: {
       x: pourcent(pos.x, 5),
@@ -694,6 +706,7 @@ export function fusionner(brut: unknown): ReglageReveal {
       dureeIllimitee: booleen(c.dureeIllimitee, d.stickers.dureeIllimitee),
       empileALaQuestion: booleen(c.empileALaQuestion, d.stickers.empileALaQuestion),
       rarete: estUnChoixDeRarete(c.rarete) ? c.rarete : d.stickers.rarete,
+      vinyle: estUnVinyle(c.vinyle) ? c.vinyle : d.stickers.vinyle,
     },
     rythmes: {
       decompteDecalageMs: ms(ry.decompteDecalageMs, d.rythmes.decompteDecalageMs),
@@ -735,7 +748,7 @@ export function fusionner(brut: unknown): ReglageReveal {
     // retirée depuis — retombe sur celle d'origine plutôt que de laisser le
     // bloc sans animation du tout.
     entrees: Object.fromEntries(
-      BLOCS_REGLABLES.map((bloc) => [bloc, estUneEntree(en[bloc]) ? en[bloc] : d.entrees[bloc]]),
+      BLOCS_REGLABLES.map((bloc) => [bloc, entreeRelue(en[bloc]) ?? d.entrees[bloc]]),
     ) as ReglageEntrees,
     macarons: macarons.length > 0 ? macarons : d.macarons,
   };

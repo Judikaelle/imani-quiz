@@ -3,6 +3,7 @@ import type { DrizzleDb } from "@/lib/db/client";
 import { duelAnswer, duelSession } from "@/lib/db/schema";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { BOT_AVATAR } from "@/lib/duel/avatars";
+import { BORNES, borner } from "@/lib/duel/bornes";
 import { DUEL_BOT_USERNAME } from "@/lib/duel/bot";
 import { DUEL_TIMER_SECONDS } from "@/lib/duel/chrono";
 import { codeUnique } from "@/lib/duel/code";
@@ -37,7 +38,10 @@ export interface CreateDuelOptions {
 
 export async function createDuel(hostUsername: string, options: CreateDuelOptions = {}) {
   const isDemo = isDemoUsername(hostUsername);
-  const { count = 10, timerSeconds = DUEL_TIMER_SECONDS, theme = null, againstBot = false } = options;
+  const { theme = null, againstBot = false } = options;
+  // Bornés ici, et non seulement par les crans de l'écran — voir lib/duel/bornes.ts.
+  const count = borner(options.count ?? BORNES.questions.defaut, BORNES.questions);
+  const timerSeconds = borner(options.timerSeconds ?? DUEL_TIMER_SECONDS, BORNES.chrono);
   // Demo accounts never touch quiz_question/document — see lib/duel/demo-questions.ts.
   // Their small pool isn't themed either, so a "Texte libre"/theme pick is
   // silently dropped back to qcm/unthemed rather than surfaced as an error.
@@ -95,6 +99,8 @@ export async function createDuelSurQuestions(
       guestUsername: DUEL_BOT_USERNAME,
       guestReady: true,
       guestAvatar: BOT_AVATAR,
+      // Réservé au debug : à tenir hors de l'historique et des statistiques.
+      debug: true,
     })
     .returning()
     .get();
@@ -114,7 +120,7 @@ export async function createDuelSurQuestions(
  */
 export async function creerDuelTermine(
   hostUsername: string,
-  reglages: { questionId: string; moi: DebugReponse; lui: DebugReponse }[],
+  reglages: { questionId: string; moi: DebugReponse; lui: DebugReponse; memeErreur?: boolean }[],
   timerSeconds = DUEL_TIMER_SECONDS,
 ): Promise<{ id: string }> {
   if (reglages.length === 0) throw new Error("Aucune question à jouer.");
@@ -135,14 +141,21 @@ export async function creerDuelTermine(
       guestAvatar: BOT_AVATAR,
       hostReady: true,
       status: "finished" as const,
+      // Fabriqué, pas joué : voir la colonne dans lib/db/schema.ts.
+      debug: true,
       currentIndex: reglages.length - 1,
       questionStartedAt: new Date(),
     })
     .returning()
     .get();
 
-  for (const { questionId, moi, lui } of reglages) {
+  for (const { questionId, moi, lui, memeErreur = true } of reglages) {
     const question = questions.get(questionId);
+    // Les mauvaises réponses, dans l'ordre : quand les deux se trompent
+    // chacun de son côté, le bot prend la deuxième. Le réglage arrivait
+    // jusqu'ici et s'y perdait — les deux recevaient toujours la même, et le
+    // projecteur ne pouvait jamais raconter deux erreurs différentes.
+    const mauvaises = (question?.choices ?? []).filter((c) => c !== question?.answer);
     for (const [username, r] of [
       [hostUsername, moi],
       [DUEL_BOT_USERNAME, lui],
@@ -151,7 +164,7 @@ export async function creerDuelTermine(
       // sur un joueur qui n'a rien cliqué. Une ligne « fausse » à la place
       // ferait mentir la saignée du barème.
       if (r.ms === null) continue;
-      const faux = (question?.choices ?? []).find((c) => c !== question?.answer) ?? "";
+      const faux = (username === DUEL_BOT_USERNAME && !memeErreur ? mauvaises[1] : mauvaises[0]) ?? mauvaises[0] ?? "";
       await db
         .insert(duelAnswer)
         .values({

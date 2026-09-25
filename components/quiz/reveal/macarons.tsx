@@ -1,5 +1,7 @@
 "use client";
 
+import { Pelable } from "@/components/stickers/pelable";
+import { connu } from "@/lib/stickers/planche";
 import type { MacaronRendu } from "@/lib/reveal/macarons";
 import { REGLAGE_ACTIF, stylePlacement, type PlacementBloc, type ReglageApparence } from "@/lib/reveal/reglage";
 
@@ -40,6 +42,7 @@ export function CoucheDeMacarons({
   vise,
   apparence = REGLAGE_ACTIF.apparence,
   placement = REGLAGE_ACTIF.placements.macarons,
+  question,
 }: {
   macarons: MacaronRendu[];
   /**
@@ -56,13 +59,25 @@ export function CoucheDeMacarons({
   apparence?: ReglageApparence;
   /** Le décalage et l'échelle de la couche entière, réglés comme ceux des autres blocs. */
   placement?: PlacementBloc;
+  /**
+   * En partie seulement : la question à laquelle ces macarons sont collés.
+   * Donnée, ils se décollent à la souris, et restent à l'écran quand la
+   * question passe (lib/stickers/planche.ts). Absente — le Banc —, ils ne se
+   * décollent pas : on les y attrape pour les déplacer.
+   */
+  question?: string;
 }) {
-  if (macarons.length === 0) return null;
   const cadre = dans === "cadre";
+  const decollables = !cadre && question !== undefined;
+  const idDe = (m: MacaronRendu) => `${question}:macaron:${m.cle}`;
+  // Décollé, ou resté sur la planche : il n'est plus repeint ici.
+  const aPeindre = decollables ? macarons.filter((m) => !connu(idDe(m))) : macarons;
+  if (aPeindre.length === 0) return null;
 
   return (
     <div
-      aria-hidden="true"
+      // Décollables, ce sont des boutons : on ne les cache pas aux lecteurs d'écran.
+      aria-hidden={decollables ? undefined : "true"}
       // `pointer-events-none` SUR LA COUCHE, même dans le Banc où l'on attrape
       // les macarons : sans ça elle couvre toute la scène et intercepte le
       // survol de l'énoncé, des colonnes et du tableau, qui ne désignent alors
@@ -74,29 +89,10 @@ export function CoucheDeMacarons({
       // positions à la main.
       style={stylePlacement(placement)}
     >
-      {macarons.map((m, i) => (
-        // Deux enveloppes : l'inclinaison sur l'une, le balancement sur
-        // l'autre. Une animation écrase la transformation de l'élément
-        // qu'elle anime, et le macaron se serait redressé en se balançant.
-        <span
-          key={m.cle}
-          // Le repère est sur le macaron et non sur la couche, qui couvre tout
-          // l'écran : le Banc entoure ce qu'on règle, pas la fenêtre entière.
-          data-bloc="macarons"
-          className={`${m.animation} absolute block ${cadre ? "pointer-events-auto cursor-grab select-none active:cursor-grabbing" : ""}`}
-          style={{
-            left: `${m.x}%`,
-            top: `${m.y}%`,
-            transform: `translate(-50%, -50%) rotate(${m.rotation}deg)`,
-            animationDelay: `${m.delaiMs}ms`,
-            // Sans quoi le glisser sélectionne le texte de la scène au lieu
-            // de déplacer le macaron, et le geste au doigt fait défiler la page.
-            touchAction: cadre ? "none" : undefined,
-          }}
-          onPointerDown={onSaisir ? (e) => onSaisir(m, e) : undefined}
-        >
+      {aPeindre.map((m, i) => {
+        const peau = (
           <span
-            className={`duel-wobble flex flex-col items-center justify-center rounded-full border-[5px] px-2 text-center${vise === m.id ? " banc-vise" : ""}`}
+            className={`macaron-peau duel-wobble flex flex-col items-center justify-center rounded-full border-[5px] px-2 text-center${vise === m.id ? " banc-vise" : ""}`}
             style={{
               background: m.tone,
               borderColor: "rgba(255,255,255,0.9)",
@@ -127,8 +123,43 @@ export function CoucheDeMacarons({
               </span>
             )}
           </span>
-        </span>
-      ))}
+        );
+        return (
+          // Deux enveloppes : l'inclinaison sur l'une, le balancement sur
+          // l'autre. Une animation écrase la transformation de l'élément
+          // qu'elle anime, et le macaron se serait redressé en se balançant.
+          <span
+            key={m.cle}
+            // Le repère est sur le macaron et non sur la couche, qui couvre tout
+            // l'écran : le Banc entoure ce qu'on règle, pas la fenêtre entière.
+            data-bloc="macarons"
+            className={`${m.animation} absolute block ${cadre ? "pointer-events-auto cursor-grab select-none active:cursor-grabbing" : ""}`}
+            style={{
+              left: `${m.x}%`,
+              top: `${m.y}%`,
+              transform: `translate(-50%, -50%) rotate(${m.rotation}deg)`,
+              animationDelay: `${m.delaiMs}ms`,
+              // Sans quoi le glisser sélectionne le texte de la scène au lieu
+              // de déplacer le macaron, et le geste au doigt fait défiler la page.
+              touchAction: cadre ? "none" : undefined,
+            }}
+            onPointerDown={onSaisir ? (e) => onSaisir(m, e) : undefined}
+          >
+            {decollables ? (
+              <Pelable
+                libelle={m.texte ? `${m.emoji} ${m.texte}` : m.emoji}
+                marge={0}
+                // Détaché, il garde son inclinaison : c'est l'enveloppe qui la portait.
+                persistant={{ id: idDe(m), rendu: <span className="block" style={{ transform: `rotate(${m.rotation}deg)` }}>{peau}</span> }}
+              >
+                {peau}
+              </Pelable>
+            ) : (
+              peau
+            )}
+          </span>
+        );
+      })}
     </div>
   );
 }

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { submitSession } from "@/app/actions";
+import { enregistrerMesStatsAction } from "@/app/actions";
 import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
 import { setPartieEnCours, statutEnJeu } from "@/lib/nav/partie";
 import { rapporterErreur } from "@/lib/erreurs/rapport";
@@ -29,7 +29,6 @@ import { AVATAR_KEY } from "@/lib/duel/avatars";
 import { playerName } from "@/lib/duel/display";
 import { ChronoDebug } from "@/components/debug/chrono-debug";
 import { TourDeQuestion } from "@/components/quiz/tour-de-question";
-import { slugsDeMatieres } from "@/lib/quiz/matieres";
 import { NAV_BACK } from "@/lib/nav/transition";
 import type { DuelState, RevealVote } from "@/lib/duel/queries";
 import type { Confidence } from "@/lib/quiz/confidence";
@@ -247,26 +246,14 @@ export function DuelPlay({
   useEffect(() => {
     if (fini && resultats && !statsSubmittedRef.current) {
       statsSubmittedRef.current = true;
-      // Composées ici, et non au fil des réponses : le navigateur ne sait
-      // plus si une réponse était bonne — il ne reçoit plus la solution
-      // pendant la partie. Le serveur, lui, l'a corrigée, et la renvoie avec
-      // les résultats, où l'information ne décide plus de rien. La certitude
-      // part au passage, ce que l'ancienne version ne faisait pas.
-      const jeSuisHote = state?.hostUsername === username;
-      const miennes = (resultats.results ?? []).map((r) => ({
-        questionId: r.question.id,
-        correct: (jeSuisHote ? r.hostCorrect : r.guestCorrect) ?? false,
-        confidence: (jeSuisHote ? r.hostConfidence : r.guestConfidence) ?? undefined,
-      }));
-      // Les statistiques sont un à-côté : la partie est finie et le reveal
-      // se joue sur les tables duel_*. Une base indisponible ne doit pas
+      // Le serveur relit les réponses corrigées et ne range la partie qu'une
+      // fois par joueur — voir lib/stats/envoi.ts. Rouvrir ce duel depuis
+      // l'historique la renvoyait, et Hyphe la comptait autant de fois. Les
+      // statistiques sont un à-côté : une base indisponible ne doit pas
       // remonter en rejet non capturé au milieu de l'écran de fin.
-      // Les statistiques se rangent par thème, et une liste de matières n'en
-      // est pas un : une partie multi-matières compte pour la culture générale.
-      const matieres = slugsDeMatieres(state?.theme ?? null);
-      submitSession(matieres.length === 1 ? matieres[0] : "culture-generale", miennes).catch(() => {});
+      enregistrerMesStatsAction("duel", duelId).catch(() => {});
     }
-  }, [fini, resultats, state?.theme, state?.hostUsername, username]);
+  }, [fini, resultats, duelId]);
 
   // Les deux gestes du tour, tels que le panneau de question les envoie.
   // Le panneau garde pour lui ce qu'on a cliqué et quand ; la salle, elle,

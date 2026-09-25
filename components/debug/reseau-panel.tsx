@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { RESEAU_NORMAL, type ReglageReseau, reglerReseau } from "@/lib/debug/reseau";
+import { brouillerReseau, EVENEMENT_RESEAU, RESEAU_NORMAL, type ReglageReseau, reseauMemorise } from "@/lib/debug/reseau";
 
 /**
  * De quoi voir le jeu se comporter mal, sans débrancher le Wi-Fi.
@@ -11,9 +11,9 @@ import { RESEAU_NORMAL, type ReglageReseau, reglerReseau } from "@/lib/debug/res
  * vraiment la connexion, ce qu'on ne fait qu'une fois. Ici, trois curseurs et
  * on va jouer.
  *
- * Le brouillage suit la navigation : il vit sur `window.fetch`, donc tant
- * qu'on ne recharge pas la page. C'est dit à l'écran, parce que c'est
- * exactement le genre de réglage qu'on oublie d'avoir mis.
+ * Le brouillage suit l'onglet : il est retenu pour lui et réinstallé à
+ * chaque page (voir reseauMemorise), jusqu'à ce qu'on le remette à
+ * « Normal » — ici, ou depuis la bande qui le signale partout.
  */
 const PRESETS: { label: string; quoi: string; reglage: ReglageReseau }[] = [
   { label: "Normal", quoi: "Rien n'est touché.", reglage: RESEAU_NORMAL },
@@ -23,19 +23,21 @@ const PRESETS: { label: string; quoi: string; reglage: ReglageReseau }[] = [
 ];
 
 export function ReseauPanel() {
-  const [reglage, setReglage] = useState<ReglageReseau>(RESEAU_NORMAL);
-
+  const [reglage, setReglageLocal] = useState<ReglageReseau>(RESEAU_NORMAL);
+  // Le réglage retenu pour l'onglet, relu au montage et quand la bande le
+  // rétablit — l'écran ne ment pas sur ce qui est en place.
   useEffect(() => {
-    reglerReseau(reglage);
-  }, [reglage]);
+    const relire = () => setReglageLocal(reseauMemorise());
+    relire();
+    window.addEventListener(EVENEMENT_RESEAU, relire);
+    return () => window.removeEventListener(EVENEMENT_RESEAU, relire);
+  }, []);
+  const setReglage = (r: ReglageReseau) => {
+    setReglageLocal(r);
+    brouillerReseau(r);
+  };
 
-  // Un brouillage qu'on oublie en quittant l'écran est un piège : on le retire
-  // au démontage, et il faut donc rester ici pendant qu'on observe… d'où le
-  // rappel à l'écran, et le fait qu'il survive à la navigation interne tant
-  // que ce composant vit.
-  useEffect(() => () => reglerReseau(RESEAU_NORMAL), []);
-
-  const actif = reglage !== RESEAU_NORMAL;
+  const actif = reglage.coupe || reglage.latenceMs > 0 || reglage.perte > 0;
 
   return (
     <div className="flex flex-col gap-4">
@@ -91,13 +93,13 @@ export function ReseauPanel() {
 
       <p className="text-xs text-muted-foreground">
         Ne touche que les appels au serveur de jeu (<code>/api/</code>) : la page, ses polices et sa musique
-        continuent de charger normalement. Le brouillage tient tant que cet onglet reste ouvert et disparaît au
-        rechargement.
+        continuent de charger normalement. Le brouillage suit cet onglet d&apos;une page à l&apos;autre, rechargement
+        compris, jusqu&apos;à ce qu&apos;on revienne à « Normal » — ici, ou depuis la bande qui le signale.
       </p>
 
       {actif && (
         <p className="duel-pulse text-sm font-black" style={{ color: "var(--candy-lose)" }}>
-          ⚠ Réseau brouillé. Ouvre une partie dans un autre onglet pour l&apos;observer — celui-ci doit rester ouvert.
+          ⚠ Réseau brouillé. Ouvre une partie depuis cet onglet pour l&apos;observer.
         </p>
       )}
     </div>

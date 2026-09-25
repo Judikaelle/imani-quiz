@@ -82,7 +82,8 @@ export default async function DebugPage({
     corpusOuvert ? chercherQuestions(statut, theme, texte, page) : null,
   ]);
   const [duels, erreurs, compteErreurs] = await Promise.all([
-    systeme ? listDuelHistory(username!).then((h) => h.slice(0, 8)) : [],
+    // Parties fabriquées comprises : c'est ici qu'on vient les retrouver.
+    systeme ? listDuelHistory(username!, { avecDebug: true }).then((h) => h.slice(0, 8)) : [],
     systeme ? listerErreurs(40) : [],
     systeme ? compterErreurs() : { total: 0, derniere: null },
   ]);
@@ -152,11 +153,16 @@ export default async function DebugPage({
               </section>
 
               <section>
-                <h2 className="mb-3 text-xl font-black">Parties</h2>
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <h2 className="mb-1 text-xl font-black">Parties</h2>
+                <p className="mb-3 text-xs text-muted-foreground">
+                  Vrais comptes seulement : ni démonstration, ni parties fabriquées ici, ni réponses des bots.
+                </p>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
                   <Chiffre valeur={jeu.duels} quoi="duels créés" />
                   <Chiffre valeur={jeu.duelsTermines} quoi="terminés" />
-                  <Chiffre valeur={jeu.reponses} quoi="réponses" />
+                  <Chiffre valeur={jeu.playoffs} quoi="Playoffs" />
+                  <Chiffre valeur={jeu.multi} quoi="parties à plusieurs" />
+                  <Chiffre valeur={jeu.reponses} quoi="réponses des joueurs" />
                   <Chiffre
                     valeur={jeu.reponses ? `${Math.round((jeu.bonnesReponses / jeu.reponses) * 100)} %` : "—"}
                     quoi="de réussite"

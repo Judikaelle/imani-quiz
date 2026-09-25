@@ -56,7 +56,7 @@ async function fabriquerPartie(reglages: ReglageQuestion[], timerSeconds = DUEL_
   if (questionIds.length < propres.length) throw new Error("Pas assez de questions dans le corpus.");
   const { id } = await creerDuelTermine(
     username!,
-    propres.map((r, i) => ({ questionId: questionIds[i], moi: r.moi, lui: r.lui })),
+    propres.map((r, i) => ({ questionId: questionIds[i], moi: r.moi, lui: r.lui, memeErreur: r.memeErreur })),
     timerSeconds,
   );
   return id;
