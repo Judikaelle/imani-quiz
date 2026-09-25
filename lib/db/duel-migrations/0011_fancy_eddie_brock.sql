@@ -1,0 +1,1 @@
+ALTER TABLE `partie_joueur` ADD `dernier_tour_perdu` integer;

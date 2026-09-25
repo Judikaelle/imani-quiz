@@ -144,7 +144,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "changement",
-        text: "Outillage&nbsp;: **le moteur sait désormais compter des vies et éliminer**, en vue du Battle Royale — une mauvaise réponse ou le silence coûtent une vie, à zéro on est éliminé mais on continue de regarder, et la partie s'arrête au dernier debout. Le plafond de joueurs devient propre au mode, pour que le Multijoueur garde ses huit places pendant que la royale monte à cinquante. Rien n'est encore jouable&nbsp;: l'écran et le transport suivent. Deux colonnes sur `partie` et deux sur `partie_joueur` (migration 0010, purement additive)&nbsp;: à appliquer avant de déployer.",
+        text: "Outillage&nbsp;: **le moteur sait désormais compter des vies et éliminer**, en vue du Battle Royale — une mauvaise réponse ou le silence coûtent une vie, à zéro on est éliminé mais on continue de regarder, et la partie s'arrête au dernier debout. Le plafond de joueurs devient propre au mode, pour que le Multijoueur garde ses huit places pendant que la royale monte à cinquante. Rien n'est encore jouable&nbsp;: l'écran et le transport suivent. Deux colonnes sur `partie` et deux sur `partie_joueur` (migrations 0010 et 0011, purement additives)&nbsp;: à appliquer avant de déployer.",
       },
     ],
   },
