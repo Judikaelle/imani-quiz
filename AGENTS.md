@@ -181,7 +181,7 @@ Il lance, du moins cher au plus cher, pour que le rouge tombe vite :
 2. **le lint** ;
 3. **les tests unitaires** ;
 4. **la construction**, qui fait aussi le typage ;
-5. **les 42 parcours**, sur deux moteurs — cinq minutes et demie.
+5. **les parcours**, sur deux moteurs.
 
 [`lib/depot/garde-complete.test.ts`](lib/depot/garde-complete.test.ts) tient
 cette liste : un hook est un script, on en retire une étape en trois secondes,
@@ -189,6 +189,19 @@ et il n'y a plus d'autre filet derrière.
 
 `--no-verify` existe, et une retouche de journal n'a pas besoin de cinq minutes
 de navigateurs — mais c'est alors un choix qu'on assume et qu'on dit.
+
+**Le duel n'est plus dans la porte.** Ses parcours pesaient 42 % du travail
+d'une poussée — plus que tout le reste réuni — pour un mode qui sort du menu :
+on joue à deux dans le Multijoueur, et le duel ne reste joignable que par un
+lien direct. `playwright.config.ts` les ignore ; ils ne sont pas supprimés, et
+`npm run e2e:duel` les rejoue tels quels le jour où il faut savoir ce que le
+duel est devenu.
+
+**Mesurer avant de couper.** Le journal d'une poussée porte la durée de chaque
+parcours : c'est en les additionnant par fichier qu'on a vu que le duel pesait
+la moitié, et qu'un seul parcours de navigation coûtait cinq des seize minutes
+en Firefox pour trois secondes et demie en Chromium. Couper au jugé aurait
+enlevé les mauvais.
 
 ## Les parcours
 
