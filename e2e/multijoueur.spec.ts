@@ -212,3 +212,71 @@ test("sans bot, le salon attend — et garde ses boutons pour compléter la tabl
   await page.getByRole("button", { name: "Lancer la partie" }).click();
   await expect(page.getByText("Question 1/5")).toBeVisible({ timeout: 30_000 });
 });
+
+/**
+ * La certitude ferme la question à l'instant du clic, sans attendre le serveur.
+ *
+ * Le verrou ne venait que de la prop serveur `myStaked`, qui fait l'aller-retour
+ * complet — `miserMulti`, puis le relevé suivant. Mesuré : 202, 203 et 204 ms
+ * pendant lesquelles les propositions d'une question DÉJÀ engagée restent
+ * cliquables. En recliquer une repose `pick`, ce qui remonte le panneau de
+ * certitude — et `myStaked` arrive juste après et désactive ses cinq tuiles,
+ * qui ne se rouvriront plus de la question.
+ *
+ * Chromium tombe dedans (il replace un clic en 48 ms), Firefox non (390 à
+ * 930 ms) : d'où un défaut qui ne se voyait que sur un moteur. `repondre()`
+ * dans parcours.ts le contourne depuis des semaines en attendant que la
+ * question tourne ; `repondreSansAttendre()`, qui sert à jouer à plusieurs,
+ * ne peut pas se le permettre — c'est ce qui faisait échouer les Playoffs.
+ *
+ * Les assertions sont prises en un coup (`isDisabled`, sans la reprise
+ * automatique d'`expect`) : avec la reprise, elles finiraient par passer au
+ * retour du serveur et ne verraient jamais le trou.
+ */
+test("la certitude verrouille la question sans attendre le serveur", async ({ page }) => {
+  test.setTimeout(120_000);
+  await seConnecter(page, "Pierre", "pierre");
+  await page.goto("/multi");
+  await cran(page, "Questions", "5").click();
+  await cran(page, "Bots à la table", "3").click();
+  await page.getByRole("button", { name: "Lancer la partie" }).click();
+  await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("button", { name: "Lancer la partie" }).click();
+
+  const proposition = page.getByTestId("proposition").first();
+  await expect(proposition).toBeEnabled({ timeout: 40_000 });
+  await proposition.click();
+  const certitude = page.getByTestId("certitude").first();
+  await expect(certitude).toBeEnabled({ timeout: 20_000 });
+  await certitude.click();
+
+  expect(await proposition.isDisabled(), "les propositions restent cliquables sur une question engagée").toBe(true);
+  expect(await certitude.isDisabled(), "la certitude se laisse recliquer après l'engagement").toBe(true);
+});
+
+/**
+ * Le format vit dans la configuration de la partie, plus dans un mode à part.
+ *
+ * Les Playoffs à plusieurs avaient leur propre écran, atteint par un lien en
+ * bas de celui-ci. C'est une variante du Multijoueur, pas un mode : elle
+ * prend donc sa place en tête des réglages, entre « partie rapide » et les
+ * trois BO. Le choix commande tout l'écran — le libellé des questions, le
+ * programme des thèmes, le bouton, et jusqu'au code qu'on tape pour
+ * rejoindre — puis décide de la porte : `creerPartieAction` ou
+ * `creerPartieMatchAction`, deux salons qui restent distincts.
+ */
+test("le format choisi sur l'écran Multijoueur décide de la partie créée", async ({ page }) => {
+  test.setTimeout(120_000);
+  await seConnecter(page, "Pierre", "pierre");
+  await page.goto("/multi");
+
+  // Par défaut, la partie rapide : l'écran ne s'ouvre pas sur des Playoffs.
+  await expect(page.getByRole("button", { name: "Lancer la partie" })).toBeVisible({ timeout: 30_000 });
+
+  await page.getByRole("button", { name: /^BO3/ }).click();
+  await cran(page, "Questions par manche", "3").click();
+  await page.getByRole("button", { name: "Lancer les Playoffs" }).click();
+
+  await expect(page).toHaveURL(/\/multi\/match\/[^/]+$/, { timeout: 30_000 });
+  await expect(page.getByRole("heading", { name: "Salon des Playoffs" })).toBeVisible({ timeout: 30_000 });
+});

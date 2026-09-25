@@ -20,8 +20,8 @@ export interface EntreeMenu {
    * « Statistiques » ou « Mes erreurs » se comprennent seuls, et cinq
    * sous-titres alignés à droite se lisaient comme une colonne à parcourir
    * alors qu'il n'y a rien à y choisir. Il reste là où il dit quelque chose
-   * qu'on ne devine pas : le numéro de version des Nouveautés, et le format
-   * des trois modes sur Jouer.
+   * qu'on ne devine pas : le numéro de version des Nouveautés, et ce que
+   * proposent les modes sur Jouer.
    */
   aside?: string;
   background: string;
@@ -68,10 +68,22 @@ export function ListeDuMenu({ entrees, etiquette }: { entrees: EntreeMenu[]; eti
   );
 }
 
-/** Les trois modes de jeu, tels que l'écran Jouer les propose. */
+/**
+ * Les modes de jeu, tels que l'écran Jouer les propose.
+ *
+ * Le Duel en est sorti : on joue à deux dans le Multijoueur, et ses Playoffs
+ * sont devenus un format de sa configuration plutôt qu'une tuile de plus.
+ * Quatre entrées pour deux façons de jouer se lisaient comme quatre choix à
+ * peser, là où deux d'entre eux n'étaient qu'un réglage de l'autre.
+ *
+ * `/duel` et `/duel/match` restent servis et joignables par adresse directe —
+ * `npm run e2e:duel` rejoue leurs parcours tels quels — mais rien n'y mène
+ * plus depuis le jeu.
+ *
+ * L'ORDRE EST PORTEUR : `data-gamepad-default` va sur la première entrée
+ * (voir ListeDuMenu), et c'est elle que la manette éclaire en arrivant.
+ */
 export const MODES_DE_JEU: EntreeMenu[] = [
-  { href: "/duel", icon: "⚔️", label: "Duel", aside: "une manche", background: "var(--candy-p1)", border: "var(--candy-p1-deep)", teinte: true },
-  { href: "/duel/match", icon: "🏆", label: "Playoffs", aside: "BO3 · BO5 · BO7", background: "var(--candy-magic)", border: "var(--candy-p1-deep)", teinte: true },
   { href: "/multi", icon: "🎉", label: "Multijoueur", aside: "de 2 à 8", background: "var(--candy-p2)", border: "var(--candy-p2-deep)", teinte: true },
   { href: "/solo", icon: "🎯", label: "Entraînement", aside: "seul, à ton rythme", background: "var(--candy-win)", border: "var(--candy-win-deep)", teinte: true },
 ];

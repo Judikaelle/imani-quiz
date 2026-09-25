@@ -136,6 +136,31 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.46.0",
+    date: "2026-09-25",
+    heure: "19:30",
+    pousseur: "Pierre",
+    title: "Jouer ne propose plus que deux modes, et les Playoffs entrent dans la configuration",
+    entries: [
+      {
+        kind: "changement",
+        text: "**L'écran Jouer passe de quatre tuiles à deux&nbsp;: Multijoueur et Entraînement.** Le Duel en sort — on joue à deux dans le Multijoueur — et ses Playoffs avec lui. Quatre entrées pour deux façons de jouer se lisaient comme quatre choix à peser, là où deux d'entre eux n'étaient qu'un réglage de l'autre. Les écrans du duel restent servis et joignables par adresse directe.",
+      },
+      {
+        kind: "changement",
+        text: "**Les Playoffs sont devenus un format de la partie, en tête de l'écran Multijoueur&nbsp;: Rapide, BO3, BO5 ou BO7.** Ils avaient leur propre écran, atteint par un lien en bas de celui-ci. Le choix commande tout le reste — le libellé des questions, le programme des thèmes, le bouton, et jusqu'au code qu'on tape pour rejoindre.",
+      },
+      {
+        kind: "correctif",
+        text: "**La certitude ferme la question à l'instant du clic.** Le verrou attendait le retour du serveur — deux cents millisecondes pendant lesquelles les propositions d'une question déjà engagée se laissaient recliquer. En recliquer une remontait le panneau de certitude pour le désactiver aussitôt, et il ne se rouvrait plus de la question. Le défaut vivait dans l'écran de jeu partagé&nbsp;: le duel et le Multijoueur l'avaient aussi, mais seuls les Playoffs à plusieurs recliquaient assez vite pour y tomber.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **le parcours de la manette se joue désormais sur le Multijoueur** — menu, configuration, salon, une question et sa certitude — au lieu du duel, qui a quitté le menu. Il garde ce qu'il gardait&nbsp;: que chaque écran pose le curseur quelque part d'utile, ce qui vaut maintenant aussi pour le nouvel axe « Format ».",
+      },
+    ],
+  },
+  {
     version: "0.45.1",
     date: "2026-09-25",
     heure: "15:20",

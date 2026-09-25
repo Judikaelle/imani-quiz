@@ -1,9 +1,8 @@
-import Link from "next/link";
 import { ViewTransition } from "react";
-import { MultiCreatePanel, MultiJoinPanel } from "@/components/multi/multi-create-join";
+import { MultiConfig } from "@/components/multi/multi-create-join";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { getSessionUsername } from "@/lib/auth/session";
-import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
+import { navTransition } from "@/lib/nav/transition";
 import { listQuizThemes } from "@/lib/quiz/queries";
 
 export default async function MultiConfigPage() {
@@ -23,26 +22,12 @@ export default async function MultiConfigPage() {
           </h1>
           <p className="text-sm text-muted-foreground">De deux à huit, les mêmes questions en même temps.</p>
         </div>
-        <div className="flex flex-col gap-4">
-          <MultiCreatePanel themes={themes} />
-          <MultiJoinPanel />
-
-          {/* Un lien, pas une tuile de plus dans Jouer : les Playoffs à
-              plusieurs restent une variante de ce mode-ci, pas un cinquième
-              mode à part. */}
-          <Link
-            href="/multi/match"
-            transitionTypes={[NAV_FORWARD]}
-            className="candy-panel flex items-center gap-3 p-4 transition hover:opacity-80"
-          >
-            <span className="text-2xl leading-none" aria-hidden="true">🏆</span>
-            <span className="flex-1">
-              <span className="block text-sm font-black">Jouer des Playoffs à plusieurs</span>
-              <span className="block text-xs text-muted-foreground">Meilleur des 3, 5 ou 7 manches, avec le même roster du début à la fin.</span>
-            </span>
-            <span aria-hidden="true" className="text-muted-foreground">→</span>
-          </Link>
-        </div>
+        {/* Le format est en tête de la configuration, et c'est lui qui décide
+            de la porte — `creerPartieAction` ou `creerPartieMatchAction`. Les
+            Playoffs avaient un lien vers leur propre écran ici même ; il disait
+            déjà qu'ils n'étaient « pas un mode à part ». `/multi/match` reste
+            servi pour les liens directs. */}
+        <MultiConfig themes={themes} />
       </div>
     </ViewTransition>
   );

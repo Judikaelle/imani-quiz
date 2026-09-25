@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { aller, duelContreLeBot, seConnecter } from "./parcours";
+import { aller, cran, duelContreLeBot, seConnecter } from "./parcours";
 
 /**
  * La navigation à la manette, jouée avec une fausse manette.
@@ -78,14 +78,14 @@ test("la croix descend dans le menu et A ouvre l'écran choisi", async ({ page }
   // Jouer d'abord : les modes ont quitté le menu principal pour cet écran.
   await presser(page, A);
   await page.waitForURL("/jouer", { timeout: 30_000 });
-  await expect(page.locator('a[href="/duel"]')).toBeFocused();
+  await expect(page.locator('a[href="/multi"]')).toBeFocused();
 
   await presser(page, BAS);
-  await expect(page.locator('a[href="/duel/match"]')).toBeFocused();
+  await expect(page.locator('a[href="/solo"]')).toBeFocused();
   await presser(page, A);
-  // Le niveau compte : « Playoffs » titre aussi les manches et la carte du
-  // menu, et un rôle sans niveau en trouve quatre.
-  await expect(page.getByRole("heading", { level: 1, name: "Playoffs" })).toBeVisible({ timeout: 30_000 });
+  // Le niveau compte : « Entraînement » nomme aussi une tuile du menu, et un
+  // rôle sans niveau en trouverait plusieurs.
+  await expect(page.getByRole("heading", { level: 1, name: "Entraînement" })).toBeVisible({ timeout: 30_000 });
 
   // À l'arrivée, le curseur entre par le contenu et non par la barre du haut.
   await expect(page.getByRole("navigation", { name: "Navigation du jeu" })).toBeVisible();
@@ -96,10 +96,15 @@ test("la croix descend dans le menu et A ouvre l'écran choisi", async ({ page }
 });
 
 test("une partie se joue entièrement à la manette", async ({ page }) => {
-  // Le chemin complet, celui qu'on n'avait jamais vérifié : le menu, l'écran
-  // de duel, le salon, une question et sa certitude. Chaque écran doit poser
-  // le curseur quelque part d'utile — sans quoi la première pression sur A
-  // ne fait rien, et la manette a l'air cassée.
+  // Le chemin complet : le menu, l'écran de configuration, le salon, une
+  // question et sa certitude. Chaque écran doit poser le curseur quelque part
+  // d'utile — sans quoi la première pression sur A ne fait rien, et la manette
+  // a l'air cassée.
+  //
+  // Joué sur le Multijoueur depuis que le Duel est sorti du menu. L'écart avec
+  // l'ancien parcours : le Multi n'a pas de porte « contre le bot » qui lance
+  // d'un geste, il faut asseoir des bots puis lancer depuis le salon — deux
+  // écrans de plus à vérifier, et la place du curseur sur chacun.
   test.setTimeout(120_000);
   await poserUneManette(page);
   await seConnecter(page);
@@ -117,22 +122,26 @@ test("une partie se joue entièrement à la manette", async ({ page }) => {
   await page.waitForURL("/jouer", { timeout: 30_000 });
 
   // L'écran Jouer pose lui aussi son curseur, sur le premier mode.
-  await expect(page.locator('a[href="/duel"]')).toBeFocused();
+  await expect(page.locator('a[href="/multi"]')).toBeFocused();
   await presser(page, A);
-  await page.waitForURL("/duel", { timeout: 30_000 });
+  await page.waitForURL("/multi", { timeout: 30_000 });
 
-  // L'écran de création pose le curseur sur le geste qu'on vient faire, et
-  // non sur son premier réglage.
-  await expect(page.getByRole("button", { name: "Créer un duel" })).toBeFocused();
-  // À droite, et non en bas : les deux boutons sont côte à côte, et la
-  // navigation à la manette suit la géométrie de l'écran, pas l'ordre du
-  // document.
-  await presser(page, DROITE);
-  await expect(page.getByRole("button", { name: /Contre le bot/ })).toBeFocused();
+  // L'écran de configuration pose le curseur sur le geste qu'on vient faire,
+  // et non sur son premier réglage. C'EST ICI QUE ÇA SE JOUE DEPUIS QUE L'AXE
+  // « Format » ouvre l'écran : quatre cartes avant la porte, et `principal`
+  // doit rester ce qui porte `data-gamepad-default`.
+  await expect(page.getByRole("button", { name: /Lancer la partie/ })).toBeFocused();
+
+  // Les bots s'asseyent à la souris : ce parcours vérifie où la manette pose
+  // son curseur et ce que A déclenche, pas la conduite d'un réglage à crans —
+  // que « le volume du menu de pause » couvre déjà.
+  await cran(page, "Bots à la table", "3").click();
+  await page.getByRole("button", { name: "Lancer la partie" }).focus();
   await presser(page, A);
   await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
 
-  await expect(page.getByRole("button", { name: "Je suis en place" })).toBeFocused();
+  // Le salon pose le curseur sur le départ, et non sur « Ajouter un bot ».
+  await expect(page.getByRole("button", { name: "Lancer la partie" })).toBeFocused();
   await presser(page, A);
 
   // En jeu : la première proposition, puis la certitude — le curseur passe de
@@ -160,7 +169,7 @@ test("la croix ne sort pas du menu de pause, et B le referme sur place", async (
   await poserUneManette(page);
   await seConnecter(page);
   await page.goto("/jouer");
-  await expect(page.locator('a[href="/duel"]')).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator('a[href="/multi"]')).toBeVisible({ timeout: 30_000 });
 
   await presser(page, START);
   await expect(page.getByRole("dialog")).toBeVisible();

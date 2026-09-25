@@ -91,8 +91,10 @@ export default async function MainMenuPage() {
               style={{ background: "color-mix(in srgb, var(--candy-magic) 28%, var(--card))" }}
             >
               <span className="candy-joker text-[7rem] leading-none">🃏</span>
+              {/* Le nom du jeu, et non celui d'un mode : « Duel » était resté
+                  là depuis que le duel occupait tout l'écran Jouer. */}
               <span className="candy-title text-4xl" style={{ color: "var(--candy-p2)" }}>
-                Duel
+                Tricky
               </span>
             </div>
           </div>
