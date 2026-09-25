@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { cran, seConnecter } from "./parcours";
+import { aller, cran, seConnecter } from "./parcours";
 
 /**
  * L'entraînement, du menu au bilan.
@@ -66,7 +66,7 @@ test("une séance se joue, se corrige et se conclut", async ({ page }) => {
    * base, et non un compte resté à zéro. Les cinq questions qu'on vient de
    * jouer doivent s'y retrouver.
    */
-  await page.goto("/solo");
+  await aller(page, "/solo");
   const resume = page.getByText(/Sur \d+ questions? rencontrées?/);
   await expect(resume).toBeVisible({ timeout: 20_000 });
   const vues = Number(/Sur (\d+)/.exec((await resume.textContent()) ?? "")?.[1]);
@@ -77,7 +77,7 @@ test("une séance n'est lisible que par qui la joue", async ({ page, browser }) 
   // Une adresse de séance se devine mal, mais se partage : la garde est sur le
   // compte, et une séance d'un autre est introuvable plutôt qu'interdite.
   await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/solo");
+  await aller(page, "/solo");
   await page.getByRole("button", { name: "Commencer" }).click();
   await page.waitForURL(/\/solo\/[0-9a-f-]+$/, { timeout: 60_000 });
   const adresse = page.url();

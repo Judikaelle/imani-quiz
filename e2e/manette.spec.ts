@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { duelContreLeBot, seConnecter } from "./parcours";
+import { aller, duelContreLeBot, seConnecter } from "./parcours";
 
 /**
  * La navigation à la manette, jouée avec une fausse manette.
@@ -235,7 +235,7 @@ test("au projecteur, A déroule la carte au lieu de la sauter", async ({ page })
   test.setTimeout(120_000);
   await poserUneManette(page);
   await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/debug?onglet=eprouver");
+  await aller(page, "/debug?onglet=eprouver");
   await page.getByRole("button", { name: "Ouvrir le reveal" }).click();
   await page.waitForURL(/\/duel\/[0-9a-f-]+$/, { timeout: 60_000 });
   await page.getByRole("button", { name: "Lancer le reveal" }).click();
