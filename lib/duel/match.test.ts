@@ -338,6 +338,44 @@ describe("l'arbitre du match", () => {
   });
 });
 
+describe("créer un Playoffs — des réglages bornés", () => {
+  it("ramène un format inconnu au BO3, et un chrono nul au plus court — la création est une adresse", async () => {
+    const { id } = await createDuelMatch(HOST, { maxRounds: 1000, roundQuestions: 500, timerSeconds: 0 });
+    const match = (await db.select().from(duelMatch).where(eq(duelMatch.id, id)).get())!;
+    assert.equal(match.maxRounds, 3);
+    assert.equal(match.roundQuestions, 20);
+    assert.equal(match.timerSeconds, 5);
+    assert.equal(match.themes.length, 3, "un thème par manche jouable, pas mille");
+  });
+});
+
+describe("les questions d'un Playoffs ne reviennent pas d'une manche à l'autre", () => {
+  it("même quand cinq parties jouées entre-temps ont fait sortir la manche 1 de la fenêtre", async () => {
+    // Huit questions, quatre par manche : sans exclusion, deux manches
+    // tirées au hasard ne sont disjointes qu'une fois sur soixante-dix.
+    await seedThemes([{ slug: "cg-petit", name: "Petit", questions: 8 }]);
+    const id = await startedMatch(3, { roundQuestions: 4, themeMode: "manual", themes: ["cg-petit", "cg-petit", "cg-petit"] });
+    // Cinq parties d'autres joueurs, plus récentes : la fenêtre des cinq
+    // dernières ne voit plus la manche 1. C'est la situation d'un BO7 à sa
+    // sixième manche, ou d'une soirée où d'autres jouent en parallèle.
+    for (let i = 0; i < 5; i++) {
+      await db
+        .insert(duelSession)
+        .values({ code: `aut${i}`, hostUsername: `autre${i}`, questionIds: ["ailleurs"], createdAt: new Date(Date.now() + 60_000 + i) })
+        .run();
+    }
+    await finishRound(id, 1, "host");
+    await refereeDuelMatch(id);
+
+    const manche = async (round: number) =>
+      (await db.select().from(duelSession).where(and(eq(duelSession.matchId, id), eq(duelSession.matchRound, round))).get())!;
+    const [une, deux] = [await manche(1), await manche(2)];
+    assert.ok(deux, "la manche 2 aurait dû être créée");
+    const communes = deux.questionIds.filter((q) => une.questionIds.includes(q));
+    assert.deepEqual(communes, [], "des questions de la manche 1 sont revenues en manche 2");
+  });
+});
+
 describe("rejoindre un Playoffs", () => {
   it("s'ouvre avec le code du match, et installe l'invité sur la manche 1", async () => {
     // Le code à partager est celui de duel_match. La salle affichait celui de

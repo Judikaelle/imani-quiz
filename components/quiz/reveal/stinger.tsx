@@ -1,15 +1,22 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect } from "react";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
-import { type PlacementBloc, stylePlacement } from "@/lib/reveal/reglage";
+import { Pelable } from "@/components/stickers/pelable";
 import { type ChoixDEntree, classeDEntree } from "@/lib/reveal/entrees";
 import { type Rarete, definitionDe } from "@/lib/reveal/rarete";
+import { REGLAGE_ACTIF, type PlacementBloc, stylePlacement } from "@/lib/reveal/reglage";
+import type { Vinyle } from "@/lib/reveal/vinyle";
+
+/** Le liseré du vinyle déborde de la carte : 0,45 rem (voir `.candy-sticker-peau`). */
+const MARGE_DU_LISERE_PX = 7.2;
 
 /**
  * The title card: rays turning slowly behind, a word extruded by a stack of
  * solid shadows, a ribbon slightly off-square. The joker rides along only on
  * the reversals — a claim that turned on the person who made it.
+ *
+ * Elle ne s'en va jamais que décollée — voir components/stickers/pelable.tsx.
  */
 export function Stinger({
   title,
@@ -26,14 +33,21 @@ export function Stinger({
   cote,
   entree,
   rarete = "commune",
+  vinyle = REGLAGE_ACTIF.stickers.vinyle,
+  persistant,
 }: {
   title: string;
   subtitle: string;
   tone: string;
   joker: boolean;
   playFx: (name: DuelSound, gain?: number) => void;
+  /** Une fois décollée et tombée : la retirer pour de bon. */
   onTear: () => void;
-  /** Décolle la carte tout seul après ce délai. Le reveal l'omet — là, c'est le joueur qui donne le rythme. */
+  /**
+   * Les annonces seulement (« Manche 2 ») : se décoller toute seule après ce
+   * délai. Un sticker de jeu, lui, reste collé jusqu'à ce qu'un joueur
+   * l'enlève.
+   */
   autoTearMs?: number;
   /**
    * La carte se laisse-t-elle décoller ?
@@ -49,27 +63,16 @@ export function Stinger({
   /**
    * Depuis combien de temps la carte est posée, dans le temps du SCÉNARIO.
    *
-   * Absent en partie : l'animation court alors sur l'horloge du navigateur,
-   * ce qui est exactement ce qu'il faut — elle raconte toute la vie de la
-   * carte, apparition, pause, effacement, et finit à opacité zéro.
-   *
-   * Au Banc, cette horloge-là est la mauvaise. On s'y arrête justement pour
-   * regarder, et la carte s'effaçait deux secondes et demie plus tard, frise
-   * immobile : on réglait un sticker qui n'était plus là. Donné, ce temps
+   * Absent en partie : l'animation d'arrivée court sur l'horloge du
+   * navigateur. Au Banc, on s'y arrête pour regarder : donné, ce temps
    * POSITIONNE l'animation au lieu de la déclencher — même principe que la
    * course des temps et le décompte, et même conséquence : une graduation
    * donne toujours la même image.
    */
   depuisMs?: number;
   /**
-   * La fenêtre que le scénario réservait au sticker vient de se refermer.
-   *
-   * Avant, `duel-reveal.tsx` démontait directement la carte à cet instant —
-   * en plein milieu de l'animation de sortie si la fenêtre était plus
-   * courte que celle-ci, ce qui la faisait sauter d'un coup au lieu de
-   * s'effacer. `expire` passe plutôt par le même chemin que le clic : la
-   * carte se déchire, joue son son, et ne disparaît vraiment que 600 ms
-   * plus tard.
+   * Les annonces seulement (« Dernière question ! ») : la fenêtre que le
+   * scénario leur réservait vient de se refermer, elles se décollent.
    */
   expire?: boolean;
   /**
@@ -85,9 +88,15 @@ export function Stinger({
    * légendaire sa dorure, son halo et ses étoiles.
    */
   rarete?: Rarete;
+  /** Blanc, ou transparent là où il était blanc — voir lib/reveal/vinyle.ts. Absent : celui du profil actif. */
+  vinyle?: Vinyle;
+  /**
+   * L'identifiant sous lequel la carte reste à l'écran si le projecteur
+   * disparaît alors qu'elle est encore collée — voir lib/stickers/planche.ts.
+   * Absent (Banc, annonces), elle disparaît avec lui.
+   */
+  persistant?: string;
 }) {
-  const [torn, setTorn] = useState(false);
-
   // Mounted only while the card is up, and keyed by title upstream — so
   // mounting is the cue, and it can't fire twice for the same card.
   useEffect(() => {
@@ -97,70 +106,94 @@ export function Stinger({
     if (rarete === "legendaire") playFx("sparkle");
   }, [playFx, rarete]);
 
-  // La mécanique commune au clic et à l'expiration naturelle : marquer la
-  // carte déchirée, jouer le son aussitôt, et n'appeler `onTear` — le vrai
-  // retrait — qu'une fois l'animation de déchirure terminée.
-  const retirer = useCallback(() => {
-    setTorn((deja) => {
-      if (deja) return deja;
-      playFx("tear");
-      window.setTimeout(onTear, 600);
-      return true;
-    });
-  }, [playFx, onTear]);
+  const carte = (avecEntree: boolean) => (
+    <CarteDeSticker
+      title={title}
+      subtitle={subtitle}
+      tone={tone}
+      joker={joker}
+      rarete={rarete}
+      vinyle={vinyle}
+      placement={placement}
+      entree={avecEntree ? entree : undefined}
+    />
+  );
 
-  const tear = useCallback(() => {
-    if (!decollable) return;
-    retirer();
-  }, [decollable, retirer]);
+  return (
+    // La bande entière est traversée par le pointeur : seule la carte le
+    // prend. Une carte restée collée ne doit pas rendre inerte, sur toute la
+    // largeur de l'écran, ce qui est sous sa bande.
+    <div className="pointer-events-none fixed inset-x-0 top-[18%] z-30 flex justify-center px-6">
+      <div
+        className={`flex w-full ${cote ? "max-w-5xl px-10" : ""} ${cote === "mien" ? "justify-start" : cote === "sien" ? "justify-end" : "justify-center"}`}
+      >
+        <Pelable
+          libelle={title}
+          // Le repère est sur le bouton, et non sur la carte : la carte est
+          // rendue plusieurs fois pendant un décollement (ce qui reste collé,
+          // le rabat), et un parcours qui visait le sticker tombait sur un
+          // choix de plusieurs éléments.
+          data-bloc="stickers"
+          className="duel-stinger"
+          // Un délai négatif place l'animation à l'instant voulu ; la mettre en
+          // pause l'y laisse. C'est ce couple qui transforme une animation qui
+          // court en une image qu'on choisit.
+          style={depuisMs === undefined ? undefined : { animationDelay: `-${Math.max(0, depuisMs)}ms`, animationPlayState: "paused" }}
+          dos={vinyle === "transparent" ? "envers" : "papier"}
+          marge={MARGE_DU_LISERE_PX}
+          decollable={decollable}
+          decollerApresMs={autoTearMs}
+          decollerMaintenant={expire}
+          onDecolle={() => playFx("tear")}
+          onParti={onTear}
+          persistant={persistant ? { id: persistant, rendu: carte(false) } : undefined}
+        >
+          {carte(true)}
+        </Pelable>
+      </div>
+    </div>
+  );
+}
 
-  // L'expiration est calculée par `duel-reveal.tsx` depuis `elapsedMs`, pas
-  // par un minuteur réel : elle reste donc correcte au Banc, à l'arrêt comme
-  // en lecture, au lieu de courir sur l'horloge du navigateur. Un délai nul
-  // suffit à sortir l'appel de l'effet lui-même — même schéma que le
-  // minuteur ci-dessous, pour ne pas modifier un état React en plein rendu.
-  const retirerRef = useRef(retirer);
-  useEffect(() => {
-    retirerRef.current = retirer;
-  }, [retirer]);
-  useEffect(() => {
-    if (!expire) return;
-    const id = window.setTimeout(() => retirerRef.current(), 0);
-    return () => window.clearTimeout(id);
-  }, [expire]);
-
-  // Un sticker qui sert de transition ne doit pas attendre un clic : il se
-  // décolle seul, et cliquer avant ne fait que l'accélérer.
-  //
-  // Le minuteur est armé une fois pour toutes, et appelle `tear` à travers
-  // une référence. Le faire dépendre de `tear` semblait plus honnête et ne
-  // marchait pas : `onTear` arrive de la salle de match sous forme de flèche
-  // recréée à chaque rendu, or celle-ci sonde le serveur chaque seconde. Le
-  // minuteur était donc désarmé et réarmé toutes les secondes sans jamais
-  // atteindre son terme, et la carte restait à l'écran — le joueur se
-  // croyait bloqué au début de la manche suivante.
-  const tearRef = useRef(tear);
-  useEffect(() => {
-    tearRef.current = tear;
-  }, [tear]);
-  useEffect(() => {
-    if (!autoTearMs) return;
-    const id = window.setTimeout(() => tearRef.current(), autoTearMs);
-    return () => window.clearTimeout(id);
-  }, [autoTearMs]);
-
-  const card = (
+/**
+ * Ce qu'on voit d'un sticker : la carte seule, sans sa place ni son geste.
+ *
+ * Séparée de Stinger pour pouvoir la reposer telle quelle sur la planche
+ * quand le projecteur disparaît — sans son entrée, puisqu'elle est déjà posée.
+ */
+export function CarteDeSticker({
+  title,
+  subtitle,
+  tone,
+  joker,
+  rarete,
+  vinyle,
+  placement,
+  entree,
+}: {
+  title: string;
+  subtitle: string;
+  tone: string;
+  joker: boolean;
+  rarete: Rarete;
+  vinyle: Vinyle;
+  placement?: PlacementBloc;
+  entree?: ChoixDEntree;
+}) {
+  return (
     <div
-      className={`candy-stinger candy-sticker-peau sticker--${rarete} ${classeDEntree(entree)} relative grid place-items-center rounded-[2rem] border-4 border-foreground/15 px-10 py-8 shadow-[0_10px_0_var(--candy-shadow)]`}
+      className={`candy-stinger candy-sticker-peau sticker--${rarete} sticker--vinyle-${vinyle} ${classeDEntree(entree)} relative grid place-items-center rounded-[2rem] border-4 border-foreground/15 px-10 py-8 shadow-[0_10px_0_var(--candy-shadow)]`}
       style={{
         ["--candy-tone" as string]: tone,
         // Du vinyle blanc, comme un autocollant : c'est sur lui que les
-        // reflets des raretés se lisent.
-        background: "#ffffff",
+        // reflets des raretés se lisent. Transparent, il n'y a plus de fond
+        // du tout — voir `.sticker--vinyle-transparent`.
+        background: vinyle === "transparent" ? "transparent" : "#ffffff",
         ...(placement ? stylePlacement(placement) : {}),
       }}
     >
       <div className="candy-rays" />
+      {vinyle === "transparent" && <div className="sticker-brillance" aria-hidden="true" />}
       {rarete !== "commune" && (
         <div className="sticker-reflet" aria-hidden="true">
           <div className="sticker-reflet__fx" />
@@ -180,42 +213,6 @@ export function Stinger({
           🃏
         </span>
       )}
-    </div>
-  );
-
-  return (
-    <div className="fixed inset-x-0 top-[18%] z-30 flex justify-center px-6">
-      <div
-        className={`flex w-full ${cote ? "max-w-5xl px-10" : ""} ${cote === "mien" ? "justify-start" : cote === "sien" ? "justify-end" : "justify-center"}`}
-      >
-      <button
-        type="button"
-        onClick={tear}
-        // Le repère est ICI, et non sur la carte : la carte est rendue trois
-        // fois — la visible, plus les deux moitiés en dents de scie — donc le
-        // repère y paraissait en trois exemplaires. Le Banc dessinait trois
-        // contours superposés, et un parcours qui visait le sticker tombait
-        // sur un choix de trois éléments, ce qui l'a déjà rendu vert sur du
-        // code faux.
-        data-bloc="stickers"
-        aria-label={`${title} — cliquer pour décoller`}
-        className={`duel-stinger candy-tear ${torn ? "is-torn" : ""}`}
-        // Un délai négatif place l'animation à l'instant voulu ; la mettre en
-        // pause l'y laisse. C'est ce couple qui transforme une animation qui
-        // court en une image qu'on choisit.
-        style={depuisMs === undefined ? undefined : { animationDelay: `-${Math.max(0, depuisMs)}ms`, animationPlayState: "paused" }}
-      >
-        {/* La carte est rendue trois fois : une pour la place qu'elle occupe,
-            deux copies découpées en dents de scie qui se séparent au clic. */}
-        <span className={torn ? "invisible" : "block"}>{card}</span>
-        <span className="candy-tear__half candy-tear__half--left" aria-hidden="true">
-          {card}
-        </span>
-        <span className="candy-tear__half candy-tear__half--right" aria-hidden="true">
-          {card}
-        </span>
-      </button>
-      </div>
     </div>
   );
 }

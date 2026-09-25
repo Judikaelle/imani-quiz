@@ -76,7 +76,7 @@ export function CodeCard({ code }: { code: string }) {
     "flex size-11 items-center justify-center rounded-xl border-[3px] border-border bg-card transition-colors hover:border-foreground/35";
 
   return (
-    <div className="duel-boing">
+    <div className="duel-pose">
       <p className="mb-2 text-sm text-muted-foreground">Partage ce code&nbsp;:</p>
       <div className="flex items-center justify-center gap-2">
         <p
@@ -282,7 +282,7 @@ export function DuelMenu({
           // se rabat alors sur le choix de figure, qui est le seul geste
           // disponible.
           data-gamepad-default=""
-          className="duel-boing candy-btn px-12 py-5 text-2xl text-white disabled:opacity-50"
+          className="duel-pose candy-btn px-12 py-5 text-2xl text-white disabled:opacity-50"
           style={{
             background: myReady ? "var(--candy-p1)" : "var(--candy-win)",
             borderColor: myReady ? "var(--candy-p1-deep)" : "var(--candy-win-deep)",

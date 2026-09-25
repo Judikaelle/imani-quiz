@@ -50,18 +50,36 @@ test("un BO3 à trois — deux joueurs et un bot — du salon au résumé, et l'
   await quitterChezTony.click();
   await quitterChezTony.click();
   await expect(invite.getByText("Tu as quitté cette partie.")).toBeVisible({ timeout: 20_000 });
+  // Et « Nouvelle partie » ramène aux Playoffs, pas à la partie rapide.
+  await expect(invite.getByRole("link", { name: "Nouvelle partie" })).toHaveAttribute("href", "/multi/match");
 
   // Trois manches au plus : deux suffisent à décider un BO3, la troisième
   // n'est alors jamais créée. Trois questions par manche : Tony parti, il
   // n'y a plus que l'hôte et le bot à faire tourner chaque question.
   for (let manche = 1; manche <= 3; manche++) {
-    for (let q = 1; q <= 3; q++) await repondreSansAttendre(hote);
+    for (let q = 1; q <= 3; q++) {
+      await repondreSansAttendre(hote);
+      // Attendre que la question tourne avant de répondre à la suivante.
+      // Sans ça, les appels suivants visaient encore la question déjà
+      // engagée : l'hôte ne répondait jamais aux deux dernières, qui se
+      // fermaient chacune au bout du chrono et de sa grâce — une minute
+      // pièce, et le parcours dépassait son temps une fois sur deux.
+      if (q < 3) await expect(hote.getByText(`Question ${q + 1}/3`).first()).toBeVisible({ timeout: 30_000 });
+    }
     // Le projecteur de la manche se saute : ce n'est pas lui qu'on vérifie ici.
     await hote.getByRole("button", { name: "Passer au classement" }).click();
 
     const resultat = hote.getByRole("button", { name: /Voir le résultat du match/ });
     const suivante = hote.getByRole("button", { name: /Manche suivante/ });
     await expect(resultat.or(suivante)).toBeVisible({ timeout: 30_000 });
+
+    // Entre deux manches, le match continue : partir par le menu demande
+    // toujours confirmation — la manche finie ne dit pas que le match l'est.
+    if (await suivante.isVisible()) {
+      await hote.getByRole("button", { name: "Aller au menu principal" }).click();
+      await expect(hote.getByText("Quitter la partie ?")).toBeVisible();
+      await hote.getByRole("button", { name: "Continuer à jouer" }).click();
+    }
 
     // Depuis la manche 2, Tony n'est plus du roster.
     if (manche >= 2) expect(await hote.locator('[data-joueur="tony"]').count()).toBe(0);

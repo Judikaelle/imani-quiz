@@ -136,7 +136,7 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
-    version: "0.46.0",
+    version: "0.47.0",
     date: "2026-09-25",
     heure: "19:30",
     pousseur: "Pierre",
@@ -157,6 +157,92 @@ export const CHANGELOG: Release[] = [
       {
         kind: "changement",
         text: "Outillage&nbsp;: **le parcours de la manette se joue désormais sur le Multijoueur** — menu, configuration, salon, une question et sa certitude — au lieu du duel, qui a quitté le menu. Il garde ce qu'il gardait&nbsp;: que chaque écran pose le curseur quelque part d'utile, ce qui vaut maintenant aussi pour le nouvel axe « Format ».",
+      },
+    ],
+  },
+  {
+    version: "0.46.0",
+    date: "2026-09-25",
+    heure: "15:05",
+    pousseur: "Tony",
+    title: "Les stickers se décollent, comme des vrais",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**On décolle un sticker à la souris, comme un autocollant.** On saisit la carte près d'un coin et on tire : le coin se replie par-dessus, montre son dos, et suit le geste. Lâchée soulevée à plus d'un tiers — ou arrachée d'un coup sec —, elle part ; sinon elle se recolle. Un simple clic la décolle aussi, depuis le coin le plus proche ; le clavier et la manette, depuis le coin corné.",
+      },
+      {
+        kind: "changement",
+        text: "**Un sticker ne s'en va plus que décollé.** Plus de déchirure en deux, plus de fondu au bout de deux secondes : il reste collé jusqu'à ce qu'on l'enlève, et les suivants s'empilent par-dessus. Décollé jusqu'au bout, on le lâche — il tombe en tournant. Seules les annonces, « Manche 2 » et « Dernière question ! », se décollent toutes seules : restées collées, elles cacheraient la question.",
+      },
+      {
+        kind: "changement",
+        text: "**Un sticker survit à ce sur quoi il est collé.** Quand le projecteur se termine, ou qu'une scène du projecteur à plusieurs passe, les stickers encore collés s'en détachent et restent à l'écran, à leur place — même sur l'écran suivant — jusqu'à ce qu'on les décolle. Les autocollants du multijoueur et les macarons du duel se décollent de la même façon.",
+      },
+      {
+        kind: "ajout",
+        text: "**Un vinyle transparent pour les stickers**, au choix dans le Banc (bloc Stickers, « Son vinyle ») et dans l'outil « Les pièces du reveal » : là où le sticker était blanc, on voit ce qu'il y a dessous, et son dos laisse voir l'impression à l'envers quand on le décolle.",
+      },
+      {
+        kind: "changement",
+        text: "**Le « boing » laisse sa place au « posé »** : les titres et les boutons arrivent un peu grands et penchés, puis se plaquent à leur place, comme un sticker pressé du pouce — sans rebond. Au Banc, l'entrée « rebond » et l'animation de macaron du même nom sont remplacées ; un profil qui les utilisait reçoit le posé.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage : **le profil servi aux joueurs coche « reste indéfiniment » et « s'empile »** — c'est la règle du jeu. Les deux cases et la durée du sticker restent au Banc pour essayer autre chose. La mécanique du décollement vit dans `components/stickers/pelable.tsx`, la planche des stickers détachés dans `lib/stickers/planche.ts`.",
+      },
+    ],
+  },
+  {
+    version: "0.45.2",
+    date: "2026-09-25",
+    heure: "14:02",
+    pousseur: "Tony",
+    title: "Une passe d'audit : ce qui trichait, ce qui comptait double, ce qui ne faisait rien",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Playoffs à plusieurs : la manche suivante ne démarre plus pendant le projecteur de la précédente.** Elle naissait déjà lancée à la dernière réponse, si bien qu'en regardant le projecteur on arrivait sur une première question expirée — perdue par tout le monde, à chaque manche après la première. Elle se lance maintenant depuis le classement : le bouton « Manche suivante » est chez qui mène, les autres le voient attendre et suivent d'eux-mêmes, et au bout de trente secondes chacun peut la lancer à sa place.",
+      },
+      {
+        kind: "correctif",
+        text: "**Entre deux manches de Playoffs, partir par le menu demande de nouveau confirmation** — et le serveur l'apprend. La manche finie se déclarait « plus en cours » alors que le match continuait : on s'en allait sans un mot, et sa place restait réservée aux manches suivantes.",
+      },
+      {
+        kind: "correctif",
+        text: "**Les statistiques de Hyphe ne comptent plus une partie à chaque fois qu'on la rouvre.** Revoir un duel depuis « Mes parties », ou recharger l'écran de fin, la renvoyait. C'est désormais le serveur qui relit les réponses corrigées et ne range la partie qu'une fois par personne — il écrivait jusqu'ici ce que le navigateur lui affirmait.",
+      },
+      {
+        kind: "correctif",
+        text: "**Les questions ne reviennent plus d'une partie à plusieurs à l'autre, ni d'une manche à l'autre d'un même Playoffs.** La mémoire des dernières questions posées ne regardait que les duels ; elle compte maintenant les parties à plusieurs, et un match écarte d'office les questions de ses manches précédentes.",
+      },
+      {
+        kind: "correctif",
+        text: "**Plus de neuvième place à une table de huit.** Deux arrivées au même instant, ou un bot ajouté pendant qu'une personne rejoignait, pouvaient toutes deux prendre la dernière chaise.",
+      },
+      {
+        kind: "correctif",
+        text: "**La confirmation « Quitter la partie ? » dit ce que le départ coûte vraiment** : l'hôte d'un salon apprend qu'il fermera pour tout le monde, le dernier adversaire que la partie s'arrêtera. Et après avoir quitté une manche de Playoffs, « Nouvelle partie » ramène aux Playoffs plutôt qu'à la partie rapide.",
+      },
+      {
+        kind: "correctif",
+        text: "**Mode debug : les parties fabriquées ne se mêlent plus aux vraies.** « Ouvrir le reveal », « Ouvrir le récapitulatif » et « Jouer cette question » ajoutaient chacun un duel à l'historique, une victoire ou une défaite au bilan, de fausses erreurs à rejouer et des points de calibration. Elles restent listées dans l'onglet Système, et nulle part ailleurs.",
+      },
+      {
+        kind: "correctif",
+        text: "**Mode debug : le brouilleur réseau atteint enfin une partie.** Il ne valait que pour la page du debug et se retirait en la quittant — il n'avait donc jamais rien brouillé. Il suit maintenant l'onglet de page en page, une bande le signale partout où il agit, et « Rétablir le réseau » le retire sur place.",
+      },
+      {
+        kind: "correctif",
+        text: "**Mode debug, le reste de la passe** : « erreurs différentes » donne bien deux mauvaises réponses différentes dans une partie fabriquée ; le simulateur de Playoffs s'arrête au verdict comme le serveur et sait montrer un match en cours ; les chiffres « Parties » de l'onglet Corpus ne comptent plus les manches, la démonstration ni les réponses des bots, et ajoutent Playoffs et multijoueur ; les boutons d'écriture des profils du Banc sont grisés en production, avec la raison.",
+      },
+      {
+        kind: "correctif",
+        text: "**Sécurité et robustesse côté serveur** : les réglages de création (chrono, nombre de questions, de manches, de bots) sont bornés quoi qu'on envoie — un chrono à zéro fermait chaque question à l'instant où elle s'ouvrait ; une certitude inconnue est refusée — elle rendait le score NaN ; et la connexion ne renvoie plus vers un autre site quand on lui passe `//adresse` comme page de retour.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage : **migration 0009, purement additive** — une table `stats_envoyees` et une colonne `debug` sur `duel_session`. À appliquer avec `npm run db:migrate` avant de déployer, avec les 0006 à 0008 si ce n'est pas déjà fait. `npm run purger` nettoie aussi les parties à plusieurs et les salons de Playoffs jamais joués, sans jamais toucher un match qui a une manche terminée.",
       },
     ],
   },

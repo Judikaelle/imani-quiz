@@ -439,12 +439,15 @@ test("le sticker suit la frise, et un clic ne le fait pas disparaître", async (
   await page.getByLabel("cas joué").selectOption({ label: "La dernière" });
 
   const piste = page.getByRole("slider", { name: "Position dans le reveal" });
-  // Un repère et un seul. La carte est rendue trois fois — celle qu'on voit,
-  // plus les deux moitiés en dents de scie — et le repère vivait DEDANS : le
-  // Banc dessinait trois contours superposés, et un parcours qui visait le
-  // sticker choisissait parmi trois éléments, ce qui l'a déjà rendu vert sur
-  // du code faux. Il est sur le bouton, qui n'existe qu'une fois.
-  const stickers = page.locator('[data-bloc="stickers"]');
+  // Un repère et un seul. La carte est rendue plusieurs fois pendant un
+  // décollement — ce qui reste collé, le rabat — et le repère vivait DEDANS :
+  // le Banc dessinait des contours superposés, et un parcours qui visait le
+  // sticker choisissait parmi plusieurs éléments, ce qui l'a déjà rendu vert
+  // sur du code faux. Il est sur le bouton, qui n'existe qu'une fois.
+  //
+  // L'annonce seule : le profil servi empile les stickers de jeu, qui restent
+  // à l'écran quand la frise avance — celui du verdict y serait encore.
+  const stickers = page.locator('[data-bloc="stickers"][aria-label^="Dernière question !"]');
 
   await piste.fill("0");
   await expect.poll(() => stickers.count(), { timeout: 15_000 }).toBe(1);
@@ -481,7 +484,9 @@ test("le temps de « Dernière question ! » réglé au banc décale la scène",
   await page.getByLabel("cas joué").selectOption({ label: "La dernière" });
 
   const piste = page.getByRole("slider", { name: "Position dans le reveal" });
-  const stickers = page.locator('[data-bloc="stickers"]');
+  // L'annonce seule — voir « le sticker suit la frise » : les stickers de jeu,
+  // empilés, restent à l'écran.
+  const stickers = page.locator('[data-bloc="stickers"][aria-label^="Dernière question !"]');
 
   await page.getByRole("button", { name: "Temps", exact: true }).click();
   const curseur = page.getByLabel("« Dernière question ! »", { exact: true });
@@ -959,4 +964,20 @@ test("le graphe nomme le dépassement et répond au survol", async ({ page }) =>
   const boite = (await courbe.locator("svg").boundingBox())!;
   await page.mouse.move(boite.x + boite.width * 0.45, boite.y + boite.height * 0.5);
   await expect(courbe.getByText(/^Question \d+$/)).toBeVisible({ timeout: 10_000 });
+});
+
+/**
+ * Les profils ne s'écrivent que sur un poste de développement.
+ *
+ * Le serveur refusait l'écriture en production, mais les boutons restaient
+ * cliquables, et Next masque en production le message d'une action qui lève :
+ * on lisait une erreur générique en anglais à la place de la raison. Les
+ * parcours tournent sur `next start` — donc en production, là où ça se voyait.
+ */
+test("en production, les boutons d'écriture des profils sont grisés, et le disent", async ({ page }) => {
+  await ouvrirLeBanc(page);
+  await page.getByRole("button", { name: "Profils", exact: true }).click();
+  await page.getByLabel("Nom du nouveau profil").fill("essai-du-parcours");
+  await expect(page.getByRole("button", { name: "Écrire", exact: true })).toBeDisabled();
+  await expect(page.getByText(/ne s'écrivent que sur un poste de développement/)).toBeVisible();
 });

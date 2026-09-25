@@ -20,6 +20,7 @@ import {
 import { CHAMPS_DU_BLOC, tempsDuBloc } from "@/lib/reveal/reglages-du-bloc";
 import { type ChoixDEntree, ENTREES } from "@/lib/reveal/entrees";
 import { type ChoixDeRarete, RARETES } from "@/lib/reveal/rarete";
+import { VINYLES } from "@/lib/reveal/vinyle";
 import {
   REGLAGE_DEFAUT,
   type BlocReglable,
@@ -174,6 +175,36 @@ export function PanneauDuBloc({
           <p className="text-[0.65rem] leading-snug text-muted-foreground">
             En partie, le hasard : {[...RARETES].reverse().map((r) => `${Math.round(r.chance * 100)} % ${r.nom}`).join(", ")}. Le tirage
             part de la question et du titre, donc les deux écrans voient la même.
+          </p>
+        </Groupe>
+      )}
+
+      {bloc === "stickers" && (
+        <Groupe titre="Son vinyle">
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Vinyle des stickers">
+            {VINYLES.map((v) => {
+              const choisi = reglage.stickers.vinyle === v.id;
+              return (
+                <button
+                  key={v.id}
+                  type="button"
+                  aria-pressed={choisi}
+                  onClick={() => onChange({ ...reglage, stickers: { ...reglage.stickers, vinyle: v.id } })}
+                  className="rounded-lg border-2 px-2 py-1 text-[0.7rem] font-bold"
+                  style={
+                    choisi
+                      ? { borderColor: "var(--candy-gold)", color: "var(--candy-gold)", background: "color-mix(in srgb, var(--candy-gold) 12%, transparent)" }
+                      : { borderColor: "var(--border)", color: "var(--muted-foreground)" }
+                  }
+                >
+                  {v.nom}
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-[0.65rem] leading-snug text-muted-foreground">
+            Transparent : là où le sticker était blanc, on voit ce qu&apos;il y a dessous. Vaut pour tous les stickers
+            du jeu une fois le profil rendu actif.
           </p>
         </Groupe>
       )}

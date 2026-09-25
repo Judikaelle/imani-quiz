@@ -1,0 +1,136 @@
+import { after, before, describe, it } from "node:test";
+import assert from "node:assert/strict";
+import { and, eq } from "drizzle-orm";
+import type { DrizzleDb } from "@/lib/db/client";
+import { partie, partieMatch, partieMatchJoueur } from "@/lib/db/schema";
+import { useTestDb } from "@/lib/test-support/db";
+import {
+  arbitrerPartieMatch,
+  creerPartieMatch,
+  lancerMancheSuivante,
+  lancerPartieMatch,
+  lirePartieMatch,
+  rejoindrePartieMatch,
+} from "./match";
+import { MULTI_MAX_JOUEURS } from "./regles";
+
+/**
+ * Les Playoffs à plusieurs, contre une vraie base.
+ *
+ * Comptes de démonstration : ils jouent sur le petit pool local, et ces
+ * règles — qui lance, quand une manche existe — ne regardent pas le contenu.
+ */
+const HOTE = "demo:Pierre|aaa111";
+const INVITE = "demo:Tony|bbb222";
+
+let db: DrizzleDb;
+let cleanup: () => void;
+before(async () => {
+  ({ db, cleanup } = await useTestDb());
+});
+after(() => cleanup());
+
+const mancheDe = (matchId: string, round: number) =>
+  db
+    .select()
+    .from(partie)
+    .where(and(eq(partie.matchId, matchId), eq(partie.matchRound, round)))
+    .get();
+
+/** Un BO3 à deux, lancé : la manche 1 existe et tourne. */
+async function matchLance() {
+  const { id, code } = await creerPartieMatch(HOTE, { maxRounds: 3, roundQuestions: 3 });
+  await rejoindrePartieMatch(code, INVITE);
+  await lancerPartieMatch(id, HOTE);
+  return id;
+}
+
+/**
+ * La manche jouée ET son projecteur passé — le classement est à l'écran,
+ * `depuisMs` millisecondes plus tôt.
+ */
+async function terminerLaManche(matchId: string, round: number, depuisMs = 0) {
+  const manche = (await mancheDe(matchId, round))!;
+  await db
+    .update(partie)
+    .set({
+      status: "finished",
+      revealIndex: manche.questionIds.length,
+      revealStartedAt: new Date(Date.now() - depuisMs),
+    })
+    .where(eq(partie.id, manche.id))
+    .run();
+}
+
+describe("créer des Playoffs à plusieurs — des réglages bornés", () => {
+  it("ramène un format inconnu au BO3, un chrono nul au plus court, et pas plus de sept bots", async () => {
+    const { id } = await creerPartieMatch(HOTE, { maxRounds: 1000, roundQuestions: 3, timerSeconds: 0, bots: 99 });
+    const match = (await db.select().from(partieMatch).where(eq(partieMatch.id, id)).get())!;
+    assert.equal(match.maxRounds, 3);
+    assert.equal(match.timerSeconds, 5);
+    assert.equal(match.themes.length, 3);
+    const assis = await db.select().from(partieMatchJoueur).where(eq(partieMatchJoueur.matchId, id)).all();
+    assert.equal(assis.length, MULTI_MAX_JOUEURS);
+  });
+});
+
+describe("la manche suivante n'existe que quand on la lance", () => {
+  it("l'arbitre ne la crée pas à la fin des questions — son chrono tournerait pendant le projecteur", async () => {
+    const id = await matchLance();
+    await terminerLaManche(id, 1);
+    await arbitrerPartieMatch(id, HOTE);
+    assert.equal(await mancheDe(id, 2), undefined);
+  });
+
+  it("le meneur la lance, et son chrono part de là, pas d'avant", async () => {
+    const id = await matchLance();
+    await terminerLaManche(id, 1);
+    const avant = Date.now();
+    await lancerMancheSuivante(id, HOTE);
+    const manche = await mancheDe(id, 2);
+    assert.ok(manche, "la manche 2 aurait dû être créée");
+    assert.equal(manche.status, "playing");
+    assert.ok(manche.questionStartedAt!.getTime() >= avant - 1_000, "le chrono ne doit pas être déjà entamé");
+    assert.equal((await lirePartieMatch(id))!.activeRound, 2);
+  });
+
+  it("un autre joueur attend le meneur, tant que le classement vient d'apparaître", async () => {
+    const id = await matchLance();
+    await terminerLaManche(id, 1);
+    await lancerMancheSuivante(id, INVITE);
+    assert.equal(await mancheDe(id, 2), undefined);
+  });
+
+  it("…mais prend la main si le meneur ne lance pas — un onglet oublié ne fige pas le match", async () => {
+    const id = await matchLance();
+    await terminerLaManche(id, 1, 60_000);
+    await lancerMancheSuivante(id, INVITE);
+    assert.ok(await mancheDe(id, 2));
+  });
+
+  it("personne ne lance tant que la manche se joue", async () => {
+    const id = await matchLance();
+    await lancerMancheSuivante(id, HOTE);
+    assert.equal(await mancheDe(id, 2), undefined);
+  });
+
+  it("un autre joueur ne lance pas pendant le projecteur, même après le délai", async () => {
+    const id = await matchLance();
+    const manche = (await mancheDe(id, 1))!;
+    await db
+      .update(partie)
+      .set({ status: "finished", revealIndex: 0, revealStartedAt: new Date(Date.now() - 60_000) })
+      .where(eq(partie.id, manche.id))
+      .run();
+    await lancerMancheSuivante(id, INVITE);
+    assert.equal(await mancheDe(id, 2), undefined);
+  });
+
+  it("ne crée qu'une manche quand deux lancements se croisent", async () => {
+    const id = await matchLance();
+    await terminerLaManche(id, 1, 60_000);
+    await Promise.all([lancerMancheSuivante(id, HOTE), lancerMancheSuivante(id, INVITE)]);
+    const manches = await db.select().from(partie).where(eq(partie.matchId, id)).all();
+    assert.equal(manches.length, 2);
+  });
+});

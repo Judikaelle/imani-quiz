@@ -29,7 +29,9 @@
   "stickers": {
     "fenetreMs": 5000,
     "frappeDebutMs": 600,
-    "frappeFenetreMs": 6000
+    "frappeFenetreMs": 6000,
+    "dureeIllimitee": true,
+    "empileALaQuestion": true
   },
   "apparence": {
     "macaronPx": 96,
@@ -74,7 +76,7 @@
       "apparition": {
         "groupe": 1,
         "delaiMs": 120,
-        "animation": "duel-boing"
+        "animation": "duel-pose"
       },
       "position": {
         "x": 5,

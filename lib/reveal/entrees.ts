@@ -24,7 +24,7 @@ export interface Entree {
 }
 
 export const ENTREES = [
-  { id: "rebond", nom: "rebond", quoi: "Le « boing » : il arrive un peu petit, dépasse à peine, et se pose." },
+  { id: "pose", nom: "posé", quoi: "Il arrive un peu grand et penché, et se plaque à sa place — comme un sticker pressé du pouce." },
   { id: "fondu", nom: "fondu", quoi: "Il apparaît sur place, sans bouger." },
   { id: "montee", nom: "montée", quoi: "Il monte de quelques centimètres en apparaissant." },
   { id: "chute", nom: "chute", quoi: "Il tombe d'en haut et rebondit une fois en touchant." },
@@ -48,6 +48,20 @@ const IDS = new Set<string>(ENTREES.map((e) => e.id));
 
 export function estUneEntree(valeur: unknown): valeur is IdEntree {
   return typeof valeur === "string" && IDS.has(valeur);
+}
+
+/**
+ * Les entrées sorties du catalogue, et celle qui les remplace.
+ *
+ * Un profil enregistré avant leur départ ne doit pas retomber en silence sur
+ * l'entrée d'origine du bloc : il reçoit celle qui a pris leur place.
+ */
+const REMPLACEES: Record<string, IdEntree> = { rebond: "pose" };
+
+/** Une entrée relue d'un profil : connue, remplacée, ou rien. */
+export function entreeRelue(valeur: unknown): IdEntree | null {
+  if (estUneEntree(valeur)) return valeur;
+  return typeof valeur === "string" ? (REMPLACEES[valeur] ?? null) : null;
 }
 
 /** La classe CSS d'une entrée — vide pour l'entrée d'origine. */

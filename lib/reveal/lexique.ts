@@ -52,6 +52,7 @@ export const MOT_DU_STICKER: Record<keyof ReglageStickers, Mot> = {
   dureeIllimitee: { nom: "reste indéfiniment", quoi: "Le sticker ne se décolle plus jamais tout seul." },
   empileALaQuestion: { nom: "s'empile d'une question à l'autre", quoi: "Les stickers non décollés s'accumulent au lieu d'être remplacés." },
   rarete: { nom: "sa rareté", quoi: "Commune, foil, holographique ou légendaire : tirée au hasard en partie, forcée ici pour la régler." },
+  vinyle: { nom: "son vinyle", quoi: "Blanc, ou transparent : là où le sticker était blanc, on voit ce qu'il y a dessous." },
 };
 
 /** Les rythmes internes : ce qui court à l'intérieur d'un bloc déjà posé. */

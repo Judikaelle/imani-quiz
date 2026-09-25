@@ -23,4 +23,5 @@ export {
   partieReponse,
   soloAnswer,
   soloSession,
+  statsEnvoyees,
 } from "./schema";
