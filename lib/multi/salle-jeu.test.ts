@@ -5,6 +5,7 @@ import type { DrizzleDb } from "@/lib/db/client";
 import { partie, partieJoueur, partieReponse } from "@/lib/db/schema";
 import { useTestDb } from "@/lib/test-support/db";
 import { DUEL_STAKE_GRACE_SECONDS } from "@/lib/duel/chrono";
+import { etatDePartiePourLecteur } from "./etat";
 import { arbitrerPartie, miserMulti, repondreMulti } from "./jeu";
 import { MULTI_MAX_JOUEURS } from "./regles";
 import { creerPartie, lancerPartie, rejoindrePartie } from "./salle";
@@ -154,5 +155,35 @@ describe("une partie royale", () => {
     const apres = await viesDe(id);
     assert.equal(apres.get(HOTE), 3, "les vies ne bougent pas hors royale");
     assert.equal(apres.get(INVITE), 3);
+  });
+});
+
+describe("un éliminé ne joue plus, mais reste à table", () => {
+  it("refuse la réponse d'un joueur éliminé, sans lever", async () => {
+    // Un onglet resté ouvert, ou une requête forgée : le serveur doit se taire
+    // et ne rien écrire. Lever ferait remonter une erreur à quelqu'un qui n'a
+    // rien fait de mal — il regarde, c'est tout.
+    const { id, questionId } = await royaleLancee(1);
+    await db
+      .update(partieJoueur)
+      .set({ vies: 0 })
+      .where(and(eq(partieJoueur.partieId, id), eq(partieJoueur.username, INVITE)))
+      .run();
+
+    await repondreMulti(id, INVITE, questionId, "peu importe");
+
+    assert.equal(await reponseDe(id, INVITE), undefined, "un éliminé n'écrit pas de réponse");
+  });
+
+  it("laisse un éliminé lire l'état de la partie", async () => {
+    // C'est la moitié du mode : on continue de regarder.
+    const { id } = await royaleLancee(1);
+    await db
+      .update(partieJoueur)
+      .set({ vies: 0 })
+      .where(and(eq(partieJoueur.partieId, id), eq(partieJoueur.username, INVITE)))
+      .run();
+    const vu = await etatDePartiePourLecteur(id, INVITE);
+    assert.notEqual(vu.quoi, "interdit", "l'éliminé garde le droit de regarder");
   });
 });

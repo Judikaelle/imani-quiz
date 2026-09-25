@@ -7,7 +7,7 @@ import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
 import { botsQuiRepondent, caractereDe, choixDuBot, estBot, planDuBot } from "@/lib/multi/bots";
 import { doitArbitrerMulti, joueursActifs, peutMenerLeReveal, questionCloseMulti } from "@/lib/multi/regles";
-import { perdentUneVie, royaleTerminee, survivants } from "@/lib/multi/royale";
+import { estElimine, perdentUneVie, royaleTerminee, survivants } from "@/lib/multi/royale";
 import { joueursDe, partiePourJoueur } from "@/lib/multi/salle";
 import { type Confidence, estConfiance } from "@/lib/quiz/confidence";
 import { answerMatches } from "@/lib/quiz/match";
@@ -33,7 +33,11 @@ export async function repondreMulti(
   const { partie: p, joueurs } = lue;
   if (p.status !== "playing" || !p.questionStartedAt) return;
   if (p.questionIds[p.currentIndex] !== questionId) return;
-  if (joueurs.find((j) => j.username === username)?.abandonne) return;
+  const moi = joueurs.find((j) => j.username === username);
+  // Parti ou éliminé : dans les deux cas on ne joue plus. La différence est
+  // ailleurs — l'éliminé, lui, continue de recevoir l'état et de regarder.
+  if (!moi || moi.abandonne) return;
+  if (p.modeDeJeu === "royale" && estElimine(moi)) return;
 
   const question = (await getQuestionsByIds([questionId])).get(questionId) ?? null;
   if (!question) return;
@@ -72,7 +76,11 @@ export async function miserMulti(
   if (p.status !== "playing") return;
   if (p.questionIds[p.currentIndex] !== questionId) return;
   // Même garde que repondreMulti : un joueur parti ne s'engage plus.
-  if (joueurs.find((j) => j.username === username)?.abandonne) return;
+  const moi = joueurs.find((j) => j.username === username);
+  // Parti ou éliminé : dans les deux cas on ne joue plus. La différence est
+  // ailleurs — l'éliminé, lui, continue de recevoir l'état et de regarder.
+  if (!moi || moi.abandonne) return;
+  if (p.modeDeJeu === "royale" && estElimine(moi)) return;
   const stakedAtMs = p.questionStartedAt ? tempsRetenu(annonceMs, Date.now() - p.questionStartedAt.getTime()) : null;
   await db
     .update(partieReponse)
