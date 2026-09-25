@@ -47,7 +47,7 @@ const EMOJIS = [
 /** Celles de globals.css qui posent quelque chose à l'écran plutôt que de l'agiter en boucle. */
 // Les animations d'origine, puis le catalogue des entrées des blocs — écrites,
 // elles, pour ne pas disputer au macaron sa position ni sa rotation.
-const ANIMATIONS = ["duel-pop", "duel-boing", "duel-drop", "duel-rise", "duel-slam", "duel-from-left", "duel-from-right", "duel-gain", "duel-curtain", ...CLASSES_DENTREE];
+const ANIMATIONS = ["duel-pop", "duel-pose", "duel-drop", "duel-rise", "duel-slam", "duel-from-left", "duel-from-right", "duel-gain", "duel-curtain", ...CLASSES_DENTREE];
 
 const CIBLES: [CibleMacaron, string][] = [
   ["les-deux", "les deux"],

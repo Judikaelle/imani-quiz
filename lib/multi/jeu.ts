@@ -8,7 +8,7 @@ import { questionTimerSeconds } from "@/lib/duel/scoring";
 import { botsQuiRepondent, caractereDe, choixDuBot, estBot, planDuBot } from "@/lib/multi/bots";
 import { doitArbitrerMulti, joueursActifs, peutMenerLeReveal, questionCloseMulti } from "@/lib/multi/regles";
 import { joueursDe, partiePourJoueur } from "@/lib/multi/salle";
-import type { Confidence } from "@/lib/quiz/confidence";
+import { type Confidence, estConfiance } from "@/lib/quiz/confidence";
 import { answerMatches } from "@/lib/quiz/match";
 
 /**
@@ -62,6 +62,8 @@ export async function miserMulti(
   confidence: Confidence,
   annonceMs?: number,
 ) {
+  // Voir estConfiance : une valeur inconnue rendrait le classement NaN.
+  if (!estConfiance(confidence)) return;
   const db = getDuelDb();
   const lue = await partiePourJoueur(db, partieId, username);
   if (!lue) return;

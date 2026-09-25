@@ -185,6 +185,22 @@ describe("submitDuelAnswer — la notation est faite par le serveur", () => {
     await submitDuelAnswer(id, HOST, questionId, "A");
     assert.equal((await answerOf(id, HOST))?.correct, false);
   });
+
+  it("refuse une certitude qui n'est pas l'un des cinq niveaux — le barème rendrait NaN", async () => {
+    const { id, questionId } = await playingDuel();
+    await submitDuelAnswer(id, HOST, questionId, "A");
+    await setDuelConfidence(id, HOST, questionId, "absolument" as never);
+    assert.equal((await answerOf(id, HOST))?.confidence, null);
+  });
+});
+
+describe("createDuel — des réglages bornés", () => {
+  it("ramène un chrono nul au plus court et un nombre de questions absurde au plus long", async () => {
+    const { id } = await createDuel(HOST, { count: 10_000, timerSeconds: 0 });
+    const session = (await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!;
+    assert.equal(session.timerSeconds, 5);
+    assert.ok(session.questionIds.length <= 30, `au plus 30 questions, obtenu ${session.questionIds.length}`);
+  });
 });
 
 describe("le départ d'une question survit au stockage", () => {

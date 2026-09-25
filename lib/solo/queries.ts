@@ -8,7 +8,7 @@ import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
 import { DUEL_TIMER_SECONDS, type PlayableQuestion, withoutSolution } from "@/lib/duel/queries";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
 import { type BilanSeance, scoreSeance } from "@/lib/solo/scoring";
-import type { Confidence } from "@/lib/quiz/confidence";
+import { type Confidence, estConfiance } from "@/lib/quiz/confidence";
 import { answerMatches } from "@/lib/quiz/match";
 import type { SessionQuestion } from "@/lib/quiz/queries";
 
@@ -217,6 +217,8 @@ export async function engagerSolo(
   confidence: Confidence,
   annonceMs?: number,
 ): Promise<void> {
+  // Voir estConfiance : la calibration compte sur l'un des cinq niveaux.
+  if (!estConfiance(confidence)) return;
   const db = getDuelDb();
   const seance = await seancePour(id, username);
   if (!seance || seance.finishedAt) return;

@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { titleFor } from "@/components/quiz/reveal/headline";
-import { apresDecollement, cleDeDecollement } from "./decollement";
+import { apresDecollement, cleDeDecollement, empiler } from "./decollement";
 
 describe("ce qui identifie un sticker décollé", () => {
   it("sépare deux questions dont le sticker porte le même titre", () => {
@@ -51,5 +51,20 @@ describe("apresDecollement — deux stickers, deux mémoires", () => {
   it("décoller deux fois la même carte ne l'ajoute qu'une fois", () => {
     const cle = cleDeDecollement("q3", "La chatte");
     assert.equal(apresDecollement(apresDecollement(new Set(), cle), cle).size, 1);
+  });
+});
+
+describe("empiler — la pile des stickers d'un tic à l'autre", () => {
+  const carte = { id: "q3 Même mise" };
+
+  it("ajoute une carte une seule fois, même à chaque tic", () => {
+    const une = empiler([], carte, new Set());
+    assert.deepEqual(empiler(une, carte, new Set()), [carte]);
+  });
+
+  it("ne remet pas une carte qu'on vient de décoller", () => {
+    // Décoller la retirait de la pile ; au tic suivant, l'effet la remettait,
+    // et le sticker revenait aussitôt.
+    assert.deepEqual(empiler([], carte, new Set([carte.id])), []);
   });
 });

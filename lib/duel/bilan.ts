@@ -95,6 +95,8 @@ export async function getDuelBilan(username: string): Promise<Bilan> {
       and(
         eq(duelSession.status, "finished"),
         isNull(duelSession.matchId),
+        // Les parties fabriquées par le mode debug ne sont pas jouées.
+        eq(duelSession.debug, false),
         or(eq(duelSession.hostUsername, username), eq(duelSession.guestUsername, username)),
       ),
     )

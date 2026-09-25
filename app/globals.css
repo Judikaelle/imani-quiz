@@ -362,6 +362,135 @@ button:not(:disabled),
 }
 
 /* ---------------------------------------------------------------------------
+   Le vinyle transparent — voir lib/reveal/vinyle.ts.
+   ---------------------------------------------------------------------------
+   Là où le vinyle blanc peignait du blanc, il n'y a plus rien : le fond de la
+   carte est vide (posé en ligne par Stinger), le liseré n'est plus qu'un bord
+   de plastique qui accroche la lumière, et l'ombre dure en « marche » — celle
+   d'un carton épais — laisse place à l'ombre légère d'une feuille fine.
+   L'encre, elle, reste : rayons, mot, bandeau.
+
+   Le reflet (`.sticker-brillance`) est ce qui dit qu'il y a une matière. Sans
+   lui, un sticker transparent ne se distingue plus d'un texte posé sur la
+   scène. */
+.candy-sticker-peau.sticker--vinyle-transparent {
+  outline-color: rgb(255 255 255 / 0.28);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.35),
+    0 6px 16px rgb(0 0 0 / 0.28);
+  border-color: rgb(255 255 255 / 0.12);
+}
+.candy-sticker-peau.sticker--vinyle-transparent::after {
+  background: linear-gradient(135deg, transparent 50%, rgb(255 255 255 / 0.28) 52%, rgb(255 255 255 / 0.5) 100%);
+  box-shadow: -2px -2px 5px rgb(0 0 0 / 0.18);
+}
+.sticker-brillance {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, rgb(255 255 255 / 0.3) 0%, rgb(255 255 255 / 0.08) 28%, transparent 42%),
+    linear-gradient(115deg, transparent 62%, rgb(255 255 255 / 0.12) 70%, transparent 78%);
+}
+/* Le blanc fait une part du travail des raretés (voir plus bas) : sans lui,
+   `multiply` assombrirait la scène au lieu de colorer le vinyle. Sur du
+   transparent, le reflet s'ajoute à la lumière plutôt que de la filtrer. */
+.sticker--vinyle-transparent .sticker-reflet__fx {
+  mix-blend-mode: screen;
+  opacity: 0.4;
+}
+/* Le petit autocollant du multijoueur écrit en encre sombre : sur le fond
+   sombre d'une tuile, transparent, il ne se lirait plus. Ses lettres passent
+   à l'encre blanche cernée — celle des vrais autocollants transparents. */
+.multi-autocollant.sticker--vinyle-transparent {
+  background: transparent;
+  color: #fff;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.35),
+    0 6px 12px rgb(0 0 0 / 0.3);
+}
+.multi-autocollant.sticker--vinyle-transparent .multi-autocollant__titre,
+.multi-autocollant.sticker--vinyle-transparent .multi-autocollant__sous {
+  color: #fff;
+  text-shadow:
+    0 0 2px var(--candy-ink),
+    0 1px 0 var(--candy-ink);
+}
+
+/* ---------------------------------------------------------------------------
+   Décoller un sticker à la souris — voir lib/reveal/pelage.ts.
+   ---------------------------------------------------------------------------
+   Pendant le geste, la carte est rendue en deux : ce qui reste collé, coupé
+   par le pli, et le rabat — le même morceau, retourné autour du pli par une
+   matrice. Les deux calques couvrent la boîte du bouton, origine en haut à
+   gauche : c'est le repère dans lequel le pli est calculé. */
+.candy-pelable {
+  /* Il reprend le pointeur même posé sur une couche qui le laisse passer —
+     la bande des stickers, la couche des macarons, la planche. */
+  pointer-events: auto;
+  cursor: grab;
+  /* Sans ça, tirer au doigt fait défiler la page au lieu de décoller. */
+  touch-action: none;
+}
+.candy-pelable[data-pelage="tenu"] {
+  cursor: grabbing;
+}
+.candy-pelage__reste,
+.candy-pelage__ombre,
+.candy-pelage__rabat,
+.candy-pelage__dos {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.candy-pelage__ombre {
+  filter: drop-shadow(-3px 6px 6px rgb(0 0 0 / 0.35));
+}
+.candy-pelage__rabat {
+  transform-origin: 0 0;
+}
+/* Décollé jusqu'au bout, on le lâche : il tombe en tournant, et sort de
+   l'écran. C'est la seule façon dont un sticker s'en va. */
+.candy-pelage--tombe {
+  animation: candy-tombe 0.75s cubic-bezier(0.55, 0, 0.9, 0.45) forwards;
+}
+@keyframes candy-tombe {
+  to {
+    transform: translate(-2.5rem, 75vh) rotate(38deg);
+    opacity: 0;
+  }
+}
+/* Le dos d'un vinyle blanc : la carte elle-même, pour garder sa forme, son
+   angle et son liseré — mais vidée de son encre, et teintée du papier nu. */
+.candy-pelage__papier .candy-sticker-peau,
+.candy-pelage__papier .macaron-peau {
+  background: linear-gradient(135deg, #f7f4fb 0%, #e6e0ef 55%, #d9d2e6 100%) !important;
+  box-shadow: none !important;
+  border-color: #e6e0ef !important;
+}
+.candy-pelage__papier .candy-sticker-peau > *,
+.candy-pelage__papier .macaron-peau > * {
+  visibility: hidden;
+}
+.candy-pelage__papier .candy-sticker-peau::after {
+  display: none;
+}
+/* Le dos d'un transparent laisse voir l'impression à travers, à l'envers —
+   la matrice du pli s'est déjà chargée du miroir. */
+.candy-pelage__envers {
+  display: block;
+  opacity: 0.6;
+}
+/* La face adhésive d'un transparent est légèrement laiteuse : sans ce voile,
+   le rabat se confondait avec la carte restée collée, et le pli ne se lisait
+   plus. */
+.candy-pelage__envers .candy-sticker-peau {
+  background: rgb(255 255 255 / 0.22) !important;
+  outline-color: rgb(255 255 255 / 0.5);
+}
+
+/* ---------------------------------------------------------------------------
    Le décor du duel — taches qui dérivent, joker, friandises.
    ---------------------------------------------------------------------------
    Tout est décoratif et hors du flux : rien ici ne doit décaler la mise en
@@ -430,93 +559,6 @@ button:not(:disabled),
   }
 }
 
-/* ---------------------------------------------------------------------------
-   Déchirer le sticker comme un autocollant
-   ---------------------------------------------------------------------------
-   Le sticker est rendu deux fois, superposé ; chaque copie est découpée par un
-   clip-path en dents de scie, l'un le complément de l'autre. Tant qu'elles
-   coïncident, on ne voit qu'une carte. Au clic, les deux moitiés partent
-   chacune de son côté en tournant — et la déchirure apparaît, parce qu'elle
-   était là depuis le début. */
-.candy-tear {
-  position: relative;
-  cursor: pointer;
-}
-
-.candy-tear__half {
-  position: absolute;
-  inset: 0;
-}
-
-.candy-tear__half--left {
-  clip-path: polygon(
-    0 0,
-    52% 0,
-    47% 9%,
-    53% 19%,
-    46% 31%,
-    52% 43%,
-    45% 55%,
-    51% 67%,
-    46% 79%,
-    52% 90%,
-    48% 100%,
-    0 100%
-  );
-}
-
-.candy-tear__half--right {
-  clip-path: polygon(
-    52% 0,
-    100% 0,
-    100% 100%,
-    48% 100%,
-    52% 90%,
-    46% 79%,
-    51% 67%,
-    45% 55%,
-    52% 43%,
-    46% 31%,
-    53% 19%,
-    47% 9%
-  );
-}
-
-.is-torn .candy-tear__half--left {
-  animation: candy-tear-left 0.6s cubic-bezier(0.36, 0, 0.66, -0.56) forwards;
-}
-
-.is-torn .candy-tear__half--right {
-  animation: candy-tear-right 0.6s cubic-bezier(0.36, 0, 0.66, -0.56) forwards;
-}
-
-@keyframes candy-tear-left {
-  0% {
-    transform: none;
-    opacity: 1;
-  }
-  15% {
-    transform: translate(-0.5rem, -0.3rem) rotate(-3deg);
-  }
-  100% {
-    transform: translate(-9rem, 7rem) rotate(-26deg);
-    opacity: 0;
-  }
-}
-
-@keyframes candy-tear-right {
-  0% {
-    transform: none;
-    opacity: 1;
-  }
-  15% {
-    transform: translate(0.5rem, -0.3rem) rotate(3deg);
-  }
-  100% {
-    transform: translate(9rem, 7.5rem) rotate(24deg);
-    opacity: 0;
-  }
-}
 
 /* Le joker : emblème des retournements. Il n'apparaît que là où une annonce
    se retourne contre son auteur. */
@@ -790,21 +832,17 @@ button:not(:disabled),
     filter: blur(16px);
     letter-spacing: 0.35em;
   }
-  16% {
+  /* Posé, il ne bouge plus : un sticker ne s'efface pas, il se décolle
+     (voir components/stickers/pelable.tsx). La carte finissait ici en fondu,
+     à opacité zéro — elle s'en allait toute seule au bout de deux secondes et
+     demie. Le palier garde sa part de la durée : le Banc positionne cette
+     animation au temps près, et ses graduations ne bougent pas. */
+  16%,
+  100% {
     opacity: 1;
     transform: scale(1);
     filter: blur(0);
     letter-spacing: normal;
-  }
-  70% {
-    opacity: 1;
-    transform: scale(1);
-    filter: blur(0);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.07);
-    filter: blur(4px);
   }
 }
 
@@ -870,23 +908,21 @@ button:not(:disabled),
   }
 }
 
-/* L'arrivée d'un titre ou d'un bouton.
-   Elle rebondissait quatre fois entre 0,3 et 1,22 : sur un menu entier, une
-   dizaine d'éléments sautaient ensemble et il fallait attendre que ça se
-   calme pour lire. Un seul dépassement, discret, et le mouvement part de
-   quelques pixels plus bas — assez pour qu'une chose ait l'air d'arriver,
-   pas assez pour qu'on la regarde arriver. */
-@keyframes duel-boing {
+/* L'arrivée d'un titre ou d'un bouton : « posé ».
+   Il arrive un peu grand et légèrement penché, puis se plaque à sa place —
+   comme un sticker qu'on presse du pouce. Il remplace le « boing », qui
+   rebondissait : sans dépassement, rien ne sautille, et un menu entier qui
+   arrive d'un coup se lit tout de suite. */
+@keyframes duel-pose {
   0% {
-    transform: scale(0.94) translateY(0.4rem);
+    transform: scale(1.07) rotate(-2deg) translateY(-3px);
     opacity: 0;
   }
-  60% {
-    transform: scale(1.015) translateY(0);
+  45% {
     opacity: 1;
   }
   100% {
-    transform: scale(1) translateY(0);
+    transform: none;
     opacity: 1;
   }
 }
@@ -926,8 +962,8 @@ button:not(:disabled),
   animation-composition: add;
 }
 
-.duel-boing {
-  animation: duel-boing 0.42s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+.duel-pose {
+  animation: duel-pose 0.36s cubic-bezier(0.2, 0.8, 0.3, 1) both;
 }
 
 .duel-wobble {
@@ -1310,15 +1346,13 @@ button:not(:disabled),
   .duel-crown,
   .candy-rays,
   .candy-joker,
-  .is-torn .candy-tear__half--left,
-  .is-torn .candy-tear__half--right,
   .candy-blob,
   .candy-mark,
   .candy-sprinkle,
   .duel-stinger,
   .duel-gain,
   .duel-drop,
-  .duel-boing,
+  .duel-pose,
   .duel-wash i,
   .duel-wash::after,
   .duel-wobble,
@@ -1498,10 +1532,10 @@ button:not(:disabled),
    cumulent avec lui. Placées en fin de feuille : à spécificité égale, elles
    l'emportent sur l'animation d'origine du bloc qu'elles remplacent (la
    capsule, par exemple). */
-@keyframes duel-entree-rebond {
-  0% { opacity: 0; scale: 0.9; translate: 0 0.6rem; }
-  60% { opacity: 1; scale: 1.04; translate: 0 0; }
-  100% { opacity: 1; scale: 1; translate: 0 0; }
+@keyframes duel-entree-pose {
+  0% { opacity: 0; scale: 1.07; rotate: -2deg; translate: 0 -3px; }
+  45% { opacity: 1; }
+  100% { opacity: 1; scale: 1; rotate: 0deg; translate: 0 0; }
 }
 @keyframes duel-entree-fondu {
   from { opacity: 0; }
@@ -1563,7 +1597,7 @@ button:not(:disabled),
   100% { opacity: 1; translate: 0 0; }
 }
 
-.duel-entree-rebond { animation: duel-entree-rebond 0.55s cubic-bezier(0.22, 0.9, 0.3, 1) both; }
+.duel-entree-pose { animation: duel-entree-pose 0.4s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
 .duel-entree-fondu { animation: duel-entree-fondu 0.6s ease-out both; }
 .duel-entree-montee { animation: duel-entree-montee 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .duel-entree-chute { animation: duel-entree-chute 0.75s cubic-bezier(0.3, 0.8, 0.4, 1) both; }
@@ -1578,7 +1612,7 @@ button:not(:disabled),
 .duel-entree-secousse { animation: duel-entree-secousse 0.6s ease-out both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .duel-entree-rebond,
+  .duel-entree-pose,
   .duel-entree-fondu,
   .duel-entree-montee,
   .duel-entree-chute,
@@ -1725,6 +1759,10 @@ button:not(:disabled),
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .candy-pelage--tombe {
+    animation: none;
+    opacity: 0;
+  }
   .sticker-reflet,
   .sticker-etoiles i {
     animation: none;
@@ -1772,9 +1810,17 @@ button:not(:disabled),
 /* Un petit autocollant, collé sur une carte, une tuile ou une ligne : le
    vinyle et les reflets du grand sticker (candy-sticker-peau, sticker--*),
    à la taille d'une étiquette. Déclaré après eux pour en ajuster le contour. */
-.multi-autocollant {
+/* La place de l'autocollant sur son support — son inclinaison, et son
+   arrivée. La peau (ci-dessous) est dans un bouton qui se décolle : les
+   séparer laisse le décollement travailler dans une boîte droite. */
+.multi-autocollant__place {
   position: absolute;
   z-index: 3;
+  transform: rotate(var(--penche, -6deg));
+  animation: multi-colle 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.multi-autocollant {
+  position: relative;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
@@ -1785,9 +1831,6 @@ button:not(:disabled),
   color: var(--candy-ink);
   outline-width: 0.3rem;
   box-shadow: 0 8px 14px rgb(0 0 0 / 0.4);
-  transform: rotate(var(--penche, -6deg));
-  pointer-events: none;
-  animation: multi-colle 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) both;
 }
 .multi-autocollant::after {
   width: 1rem;
@@ -1848,7 +1891,7 @@ button:not(:disabled),
 
 @media (prefers-reduced-motion: reduce) {
   .multi-jeton,
-  .multi-autocollant,
+  .multi-autocollant__place,
   .multi-vedette,
   .multi-gommette {
     animation: none;

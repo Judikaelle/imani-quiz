@@ -1,7 +1,14 @@
 "use client";
 
 import { useEffect, useState, useTransition } from "react";
-import { chargerProfil, enregistrerProfil, listerProfils, type ProfilListe, rendreActif } from "@/app/debug/banc-actions";
+import {
+  chargerProfil,
+  ecritureDesProfils,
+  enregistrerProfil,
+  listerProfils,
+  type ProfilListe,
+  rendreActif,
+} from "@/app/debug/banc-actions";
 import type { ReglageReveal } from "@/lib/reveal/reglage";
 
 const champ = "w-full rounded-lg border-[3px] border-border bg-card px-2 py-1.5 text-xs font-bold";
@@ -38,8 +45,14 @@ export function PanneauProfils({
   const [mot, setMot] = useState<string | null>(null);
   const [enCours, demarrer] = useTransition();
 
+  // Faux tant qu'on ne sait pas : un bouton grisé une seconde de trop vaut
+  // mieux qu'un bouton qui échoue.
+  const [ecriture, setEcriture] = useState(false);
   const rafraichir = () => void listerProfils().then(setProfils).catch(() => setProfils([]));
   useEffect(rafraichir, []);
+  useEffect(() => {
+    ecritureDesProfils().then(setEcriture).catch(() => setEcriture(false));
+  }, []);
 
   const dire = (m: string) => {
     setMot(m);
@@ -91,7 +104,7 @@ export function PanneauProfils({
         </button>
         <button
           type="button"
-          disabled={enCours || !sale}
+          disabled={enCours || !sale || !ecriture}
           onClick={() =>
             agir(async () => {
               const cible = choisi === "actif" ? reglage.meta.nom : choisi;
@@ -113,7 +126,7 @@ export function PanneauProfils({
           <input className={champ} value={nom} placeholder="reveal-plus-vif" onChange={(e) => setNom(e.target.value)} aria-label="Nom du nouveau profil" />
           <button
             type="button"
-            disabled={enCours || nom.trim() === ""}
+            disabled={enCours || nom.trim() === "" || !ecriture}
             onClick={() =>
               agir(async () => {
                 const { nom: ecrit } = await enregistrerProfil(nom, reglage);
@@ -133,7 +146,7 @@ export function PanneauProfils({
 
       <button
         type="button"
-        disabled={enCours || choisi === "actif"}
+        disabled={enCours || choisi === "actif" || !ecriture}
         onClick={() =>
           agir(async () => {
             await rendreActif(choisi);
@@ -156,8 +169,14 @@ export function PanneauProfils({
       <p className="text-[0.65rem] leading-relaxed text-muted-foreground">
         Les profils sont des fichiers de <span className="font-mono">profils-reveal/</span>, à committer comme le reste.
         <span className="font-mono"> actif.json</span> est le seul que le jeu lit, au chargement du module — d&apos;où le
-        rechargement après « Rendre actif ». L&apos;écriture ne marche qu&apos;en local : en production ces boutons refusent.
+        rechargement après « Rendre actif ».
       </p>
+      {!ecriture && (
+        <p className="text-[0.65rem] font-bold leading-relaxed text-muted-foreground">
+          Les profils ne s&apos;écrivent que sur un poste de développement : ici, on peut les charger et les regarder,
+          pas les enregistrer.
+        </p>
+      )}
     </div>
   );
 }

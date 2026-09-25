@@ -9,6 +9,7 @@ import {
   lancerPartieMatchAction,
   quitterPartieMatchAction,
   retirerBotMatchAction,
+  lancerMancheSuivanteAction,
 } from "@/app/multi/match/actions";
 import { MultiPlay } from "@/components/multi/multi-play";
 import { AvatarPicker, CodeCard } from "@/components/quiz/duel-menu";
@@ -23,7 +24,7 @@ import { rapporterErreur } from "@/lib/erreurs/rapport";
 import { caractereDe, estBot } from "@/lib/multi/bots";
 import type { PartieMatchRoundInfo, PartieMatchState } from "@/lib/multi/match";
 import { playoffLabel } from "@/lib/multi/match-format";
-import { MULTI_MAX_JOUEURS, MULTI_MIN_JOUEURS } from "@/lib/multi/regles";
+import { consequenceDuDepart, MULTI_MAX_JOUEURS, MULTI_MIN_JOUEURS, REPLI_DU_REVEAL_MS } from "@/lib/multi/regles";
 import { setPartieEnCours, statutEnJeu } from "@/lib/nav/partie";
 import { NAV_BACK } from "@/lib/nav/transition";
 import { libelleDesMatieres } from "@/lib/quiz/matieres";
@@ -116,7 +117,7 @@ function RoundIntro({
 }) {
   return (
     <div className="relative z-10 grid min-h-[60vh] place-items-center px-6 pb-16">
-      <Stinger title={`Manche ${round}`} subtitle={themeLabel} tone="var(--candy-magic)" joker={false} playFx={playFx} onTear={onDone} autoTearMs={1800} />
+      <Stinger title={`Manche ${round}`} subtitle={themeLabel} tone="var(--candy-magic)" joker={false} playFx={playFx} onTear={onDone} autoTearMs={1400} />
       <p className="absolute bottom-6 text-xs font-bold text-muted-foreground">
         Clique la carte pour enchaîner — sinon elle part toute seule.
       </p>
@@ -257,7 +258,7 @@ function MatchSalon({
               playFx("commit");
               envoyer(lancerPartieMatchAction(matchId), "lancer les Playoffs");
             }}
-            className="duel-boing candy-btn px-12 py-5 text-2xl text-white disabled:opacity-50"
+            className="duel-pose candy-btn px-12 py-5 text-2xl text-white disabled:opacity-50"
             style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
           >
             {assez ? "Lancer les Playoffs" : "En attente d'une deuxième personne…"}
@@ -301,6 +302,53 @@ function MatchSalon({
   );
 }
 
+/**
+ * Au pied du classement d'une manche : la lancer, ou attendre qu'on la lance.
+ *
+ * Le meneur a le bouton. Les autres voient qui l'attend — et, passé le délai
+ * de repli, un bouton à leur tour : un meneur parti chercher un verre ne fige
+ * pas le match (voir peutLancerMancheSuivante, qui en décide côté serveur).
+ * La nouvelle manche s'affiche d'elle-même sur tous les écrans au sondage
+ * suivant.
+ */
+function LancerLaSuite({ meneur, username, lancer }: { meneur: string | null; username: string; lancer: () => void }) {
+  const [envoye, setEnvoye] = useState(false);
+  const [repli, setRepli] = useState(false);
+  useEffect(() => {
+    const t = window.setTimeout(() => setRepli(true), REPLI_DU_REVEAL_MS + 1_000);
+    return () => window.clearTimeout(t);
+  }, []);
+
+  const bouton = (libelle: string) => (
+    <button
+      type="button"
+      disabled={envoye}
+      onClick={() => {
+        setEnvoye(true);
+        lancer();
+        // Si le serveur refuse (quelqu'un d'autre a lancé, ou il est trop
+        // tôt), le bouton redevient cliquable : rien n'est pire qu'un bouton
+        // grisé pour toujours.
+        window.setTimeout(() => setEnvoye(false), 3_000);
+      }}
+      className="candy-btn mt-8 px-6 py-3 text-base text-white disabled:opacity-60"
+      style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" }}
+    >
+      {libelle}
+    </button>
+  );
+
+  if (meneur === username) return bouton("Manche suivante ▶");
+  return (
+    <div className="flex flex-col items-center">
+      <p className="mt-8 text-sm text-muted-foreground">
+        {meneur ? `${playerName(meneur)} lance la manche suivante…` : "Préparation de la manche suivante…"}
+      </p>
+      {repli && bouton("Lancer sans attendre ▶")}
+    </div>
+  );
+}
+
 export function MultiMatchPlay({
   matchId,
   username,
@@ -312,7 +360,6 @@ export function MultiMatchPlay({
 }) {
   const themeNames = useMemo(() => new Map(Object.entries(themeNamesRecord)), [themeNamesRecord]);
   const [state, setState] = useState<PartieMatchState | null>(null);
-  const [viewRound, setViewRound] = useState<number | null>(null);
   const [showSummary, setShowSummary] = useState(false);
   const [revealedRounds, setRevealedRounds] = useState<Set<number>>(() => new Set());
   const markRevealed = useCallback(
@@ -328,8 +375,12 @@ export function MultiMatchPlay({
   const playFx = useEffetsDuJeu();
 
   const applyState = useCallback((data: PartieMatchState) => {
+    // Tout le monde suit la manche la plus récente : elle ne naît plus que
+    // lorsque quelqu'un la lance depuis le classement de la précédente, que
+    // tous regardent au même moment (le projecteur est partagé). Un
+    // rechargement retombe donc sur l'écran où en est le match, plutôt que
+    // de sauter le classement d'une manche qui vient de finir.
     setState(data);
-    setViewRound((prev) => prev ?? data.activeRound);
   }, []);
 
   const { horsLigne } = useSondage<PartieMatchState>(
@@ -355,10 +406,13 @@ export function MultiMatchPlay({
     [poll],
   );
 
+  // Le match entier : c'est lui qu'on quitte, pas la manche à l'écran.
+  const restantsSiJePars = (state?.joueurs ?? []).filter((j) => !j.abandonne && j.username !== username).map((j) => j.username);
+  const depart = state ? consequenceDuDepart(state.status, state.hostUsername === username, restantsSiJePars) : null;
   useEffect(() => {
-    setPartieEnCours(statutEnJeu(state?.status));
+    setPartieEnCours(statutEnJeu(state?.status), depart);
     return () => setPartieEnCours(false);
-  }, [state?.status]);
+  }, [state?.status, depart]);
 
   const enveloppe = (contenu: ReactNode) => (
     <>
@@ -388,12 +442,12 @@ export function MultiMatchPlay({
     return enveloppe(<MultiMatchSummary state={state} username={username} themeNames={themeNames} playFx={playFx} />);
   }
 
-  const round = state.rounds[(viewRound ?? state.activeRound) - 1];
+  const round = state.rounds[state.activeRound - 1];
 
   if (!round?.partieId) {
     return enveloppe(
       <>
-        <MatchTracker state={state} username={username} round={viewRound ?? state.activeRound} themeNames={themeNames} revealedRounds={revealedRounds} />
+        <MatchTracker state={state} username={username} round={state.activeRound} themeNames={themeNames} revealedRounds={revealedRounds} />
         <div className="relative z-10 mx-auto max-w-lg px-6 py-10 text-center text-sm text-muted-foreground">Préparation de la manche…</div>
       </>,
     );
@@ -405,9 +459,8 @@ export function MultiMatchPlay({
     round.winner === null ? (round.status === "finished" || round.status === "abandoned" ? "draw" : null) : round.winner === username ? "win" : "loss";
   const badge = roundOutcome && <RoundBadge outcome={roundOutcome} mesVictoires={mesVictoires} />;
 
-  const nextRoundInfo = state.rounds.find((r) => r.round === round.round + 1);
   const footer =
-    state.matchWinner !== null && !nextRoundInfo?.partieId ? (
+    state.matchWinner !== null ? (
       <button
         type="button"
         onClick={() => setShowSummary(true)}
@@ -416,17 +469,13 @@ export function MultiMatchPlay({
       >
         Voir le résultat du match 🏆
       </button>
-    ) : nextRoundInfo?.partieId ? (
-      <button
-        type="button"
-        onClick={() => setViewRound(round.round + 1)}
-        className="candy-btn mt-8 px-6 py-3 text-base text-white"
-        style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" }}
-      >
-        Manche suivante ▶
-      </button>
     ) : (
-      <p className="mt-8 text-sm text-muted-foreground">Préparation de la manche suivante…</p>
+      <LancerLaSuite
+        key={round.round}
+        meneur={state.meneur}
+        username={username}
+        lancer={() => envoyer(lancerMancheSuivanteAction(matchId), "lancer la manche suivante")}
+      />
     );
 
   const roundThemeLabel = round.theme ? libelleDesMatieres(round.theme, (s) => themeNames.get(s)) : "Culture générale";
@@ -444,6 +493,7 @@ export function MultiMatchPlay({
           resultsBadge={badge}
           resultsFooter={footer}
           abandonAction={() => quitterPartieMatchAction(matchId)}
+          lienNouvellePartie="/multi/match"
           onRevealDone={() => markRevealed(round.round)}
         />
       )}
@@ -506,7 +556,7 @@ function MultiMatchSummary({
       <p className="duel-rise mb-2 text-center text-xs font-black uppercase tracking-widest text-muted-foreground">
         {playoffLabel(state.maxRounds)}
       </p>
-      <h1 className="duel-boing candy-title mb-1 text-center text-5xl sm:text-6xl" style={{ color: jaiGagne ? "var(--candy-win)" : "var(--candy-p2)" }}>
+      <h1 className="duel-pose candy-title mb-1 text-center text-5xl sm:text-6xl" style={{ color: jaiGagne ? "var(--candy-win)" : "var(--candy-p2)" }}>
         {outcome}
       </h1>
       <p className="duel-rise mb-8 text-center text-xs text-muted-foreground" style={{ animationDelay: "120ms" }}>
