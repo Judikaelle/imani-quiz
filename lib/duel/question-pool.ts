@@ -5,7 +5,7 @@ import { document, duelSession, partie, quizQuestion } from "@/lib/db/schema";
 import { DEMO_QUESTIONS, isDemoQuestionId } from "@/lib/duel/demo-questions";
 import { getDuelDb } from "@/lib/duel/db";
 import { mettreEnCache, questionsEnCache } from "@/lib/duel/cache-questions";
-import { collectQuestionIdsWithTypes, matchesTheme, shuffled, type SessionQuestion } from "@/lib/quiz/queries";
+import { collectQuestionIdsWithTypes, matchesTheme, shuffled, type QuestionDuTirage, type SessionQuestion } from "@/lib/quiz/queries";
 
 /**
  * Combien de duels récents on s'interdit de repiocher. Cinq couvre une soirée
@@ -21,6 +21,20 @@ const DUEL_NO_REPEAT_SESSIONS = 5;
 
 /** De quoi retrouver cinq vrais duels même si des parties de démo se sont glissées devant. */
 const DUEL_NO_REPEAT_LOOKBACK = DUEL_NO_REPEAT_SESSIONS * 8;
+
+/**
+ * Le corpus d'où pickDuelQuestions et lotHorsPartie tirent tous deux, réduit
+ * au mode et au thème demandés.
+ *
+ * Existe pour que ces deux tirages ne divergent pas en silence : sans ce
+ * point unique, une évolution de cette règle de sélection — un mode de plus,
+ * un thème renommé — n'aurait été appliquée qu'à l'un des deux, et l'écart ne
+ * se serait vu qu'en pleine partie, pas au build.
+ */
+async function corpusPourLeTirage(mode: "qcm" | "libre", theme: string | null): Promise<QuestionDuTirage[]> {
+  const tout = await collectQuestionIdsWithTypes(getDb());
+  return tout.filter((q) => q.mode === mode && matchesTheme(q.types, theme ?? "culture-generale"));
+}
 
 /**
  * Picks the questions for a new duel, avoiding those the last few duels
@@ -58,8 +72,7 @@ export async function pickDuelQuestions(
   // Deux bases : le pool de questions appartient au contenu, la fenêtre de
   // non-répétition regarde les parties récentes.
   const db = getDuelDb();
-  const all = await collectQuestionIdsWithTypes(getDb());
-  const tout = all.filter((q) => q.mode === mode && matchesTheme(q.types, theme ?? "culture-generale"));
+  const tout = await corpusPourLeTirage(mode, theme);
   const exclues = new Set(exclure);
   const horsMatch = tout.filter((q) => !exclues.has(q.id));
   const pool = horsMatch.length >= count ? horsMatch : tout;
@@ -139,9 +152,7 @@ export async function lotHorsPartie(
       .slice(0, taille)
       .map((q) => q.id);
   }
-  const tout = (await collectQuestionIdsWithTypes(getDb())).filter(
-    (q) => q.mode === mode && matchesTheme(q.types, theme ?? "culture-generale"),
-  );
+  const tout = await corpusPourLeTirage(mode, theme);
   return shuffled(tout.filter((q) => !posees.has(q.id)))
     .slice(0, taille)
     .map((q) => q.id);
