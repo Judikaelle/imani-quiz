@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { migrate } from "drizzle-orm/libsql/migrator";
 import { getDb, getDuelDb, type DrizzleDb } from "@/lib/db/client";
 import { document, documentType, entityType, quizQuestion } from "@/lib/db/schema";
+import { viderLeCorpus } from "@/lib/quiz/cache-corpus";
 
 /**
  * Deux bases SQLite jetables pour un fichier de test — une par domaine, comme
@@ -94,4 +95,9 @@ export async function seedThemes(themes: SeededTheme[]): Promise<void> {
         .run();
     }
   }
+
+  // Un thème semé après un premier tirage resterait invisible une minute :
+  // le corpus est mémoïsé en mémoire de processus, et un fichier de test qui
+  // sème en deux temps verrait ses tests passer ou non selon leur ordre.
+  viderLeCorpus();
 }
