@@ -9,6 +9,31 @@ import { E2E_MOT_DE_PASSE } from "./env";
  * les classes casse à la moindre retouche de style, ce qui apprend à ne plus
  * toucher au style.
  */
+/**
+ * Ouvrir une page SANS attendre `load`, là où `load` ne tombe pas.
+ *
+ * Playwright l'attend par défaut. Sous Firefox, sur certaines pages de ce jeu,
+ * `load` reste ouvert bien après que tout est arrivé : mesuré à 17 811 ms
+ * quand `domContentLoaded` tombait à 41 et que la dernière ressource finissait
+ * à 436. Rien n'était en vol — ni requête, ni média, ni image, ni police. La
+ * page était affichée et cliquable ; c'est le compteur de Gecko qui ne se
+ * fermait pas, et ce qui le retient n'est toujours pas identifié.
+ *
+ * Sous trois travailleurs ce retard dépasse les 150 secondes : le parcours du
+ * mode debug coûtait cinq minutes en Firefox pour trois secondes et demie en
+ * Chromium, et le parcours solo mourait sur `/solo` depuis des jours.
+ *
+ * RÉSERVÉ AUX PAGES OÙ LE BLOCAGE A ÉTÉ MESURÉ — `/debug` et `/solo`. Passer
+ * toute la suite dessus a été essayé et retiré : `load` servait aussi de
+ * barrière d'hydratation, et sans elle un parcours du Multijoueur cliquait des
+ * boutons auxquels React n'était pas encore attaché. Attendre React à la place
+ * n'a pas suffi. Tant que cette course n'est pas comprise, on ne raccourcit
+ * que là où l'on sait ce qu'on gagne.
+ */
+export async function aller(page: Page, url: string): Promise<void> {
+  await page.goto(url, { waitUntil: "domcontentloaded" });
+}
+
 export async function seConnecter(page: Page, prenom = "Testeuse", identifiant = "demo"): Promise<void> {
   await page.addInitScript(() => {
     try {
