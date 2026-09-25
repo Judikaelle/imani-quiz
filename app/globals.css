@@ -927,6 +927,52 @@ button:not(:disabled),
   }
 }
 
+/* L'arrivée des titres, boutons et cartes — au choix dans Options (voir
+   lib/arrivee.ts). Une seule classe, `.ui-arrivee` ; l'attribut posé sur
+   <html> choisit l'animation. Toutes s'écrivent en `translate`, `scale` et
+   `rotate`, jamais en `transform` : un bloc du projecteur placé par le profil
+   garde sa place pendant qu'il arrive. Le rebond n'est plus au catalogue. */
+.ui-arrivee {
+  animation: var(--arrivee-nom, arrivee-pose) var(--arrivee-duree, 0.36s) var(--arrivee-courbe, cubic-bezier(0.2, 0.8, 0.3, 1)) both;
+}
+html[data-arrivee="pose"] { --arrivee-nom: arrivee-pose; }
+html[data-arrivee="fondu"] { --arrivee-nom: arrivee-fondu; --arrivee-duree: 0.3s; --arrivee-courbe: ease-out; }
+html[data-arrivee="glisse"] { --arrivee-nom: arrivee-glisse; --arrivee-duree: 0.34s; --arrivee-courbe: cubic-bezier(0.16, 1, 0.3, 1); }
+html[data-arrivee="zoom"] { --arrivee-nom: arrivee-zoom; --arrivee-duree: 0.32s; --arrivee-courbe: ease-out; }
+html[data-arrivee="tampon"] { --arrivee-nom: arrivee-tampon; --arrivee-duree: 0.3s; --arrivee-courbe: cubic-bezier(0.5, 0, 0.75, 0); }
+html[data-arrivee="bascule"] { --arrivee-nom: arrivee-bascule; --arrivee-duree: 0.38s; --arrivee-courbe: cubic-bezier(0.2, 0.8, 0.3, 1); }
+/* Pas `--arrivee-nom: none` : glissé dans le raccourci `animation`, « none »
+   se lit comme un mode de remplissage, et c'est « both » qui devient le nom. */
+html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
+
+@keyframes arrivee-pose {
+  0% { opacity: 0; scale: 1.07; rotate: -2deg; translate: 0 -3px; }
+  45% { opacity: 1; }
+  100% { opacity: 1; scale: 1; rotate: 0deg; translate: 0 0; }
+}
+@keyframes arrivee-fondu {
+  from { opacity: 0; translate: 0 6px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes arrivee-glisse {
+  from { opacity: 0; translate: -1.5rem 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes arrivee-zoom {
+  from { opacity: 0; scale: 0.92; }
+  to { opacity: 1; scale: 1; }
+}
+/* Pas de rebond au contact : il s'écrase à plat, et c'est fini. */
+@keyframes arrivee-tampon {
+  0% { opacity: 0; scale: 1.35; rotate: -6deg; }
+  60% { opacity: 1; }
+  100% { opacity: 1; scale: 1; rotate: 0deg; }
+}
+@keyframes arrivee-bascule {
+  0% { opacity: 0; rotate: -8deg; translate: -0.6rem 0.4rem; }
+  100% { opacity: 1; rotate: 0deg; translate: 0 0; }
+}
+
 /* Idle wobble for anything waiting to be pressed. */
 @keyframes duel-wobble {
   0%,
@@ -1353,6 +1399,7 @@ button:not(:disabled),
   .duel-gain,
   .duel-drop,
   .duel-pose,
+  .ui-arrivee,
   .duel-wash i,
   .duel-wash::after,
   .duel-wobble,

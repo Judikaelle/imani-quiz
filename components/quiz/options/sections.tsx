@@ -1,6 +1,7 @@
 "use client";
 
 import { logout } from "@/app/login/actions";
+import { ChoixDeLArrivee } from "@/components/quiz/choix-de-l-arrivee";
 import { ChoixDuRythme } from "@/components/quiz/choix-du-rythme";
 import { GamepadDiagnostic } from "@/components/quiz/gamepad-diagnostic";
 import { Slider, TableauDesTouches, Toggle } from "@/components/quiz/options/controles";
@@ -103,6 +104,8 @@ export function SectionAffichage() {
       />
 
       <ChoixDuRythme />
+
+      <ChoixDeLArrivee />
     </>
   );
 }
