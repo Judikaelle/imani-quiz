@@ -28,3 +28,26 @@ export function perdentUneVie(actifs: string[], reponses: ReponseDeTour[]): stri
     return !sienne || !sienne.correct;
   });
 }
+
+export interface JoueurRoyale {
+  username: string;
+  vies: number;
+  abandonne: boolean;
+}
+
+/**
+ * Éliminé, c'est-à-dire : plus de vie, mais toujours là.
+ *
+ * À ne pas confondre avec parti (`abandonne`), qui est presque l'inverse :
+ * l'éliminé continue de regarder la partie, le parti a fermé l'onglet. C'est
+ * la distinction qui rend le mode jouable à cinquante — on tombe tôt, et on
+ * reste.
+ */
+export function estElimine(j: JoueurRoyale): boolean {
+  return !j.abandonne && j.vies <= 0;
+}
+
+/** Qui est encore en lice : ni parti, ni à court de vies. */
+export function survivants(joueurs: JoueurRoyale[]): string[] {
+  return joueurs.filter((j) => !j.abandonne && j.vies > 0).map((j) => j.username);
+}

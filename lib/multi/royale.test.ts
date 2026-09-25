@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { perdentUneVie } from "./royale";
+import { estElimine, perdentUneVie, survivants } from "./royale";
 
 describe("qui perd une vie", () => {
   it("épargne qui a répondu juste", () => {
@@ -26,5 +26,27 @@ describe("qui perd une vie", () => {
   it("rend les perdants dans l'ordre des actifs, sans doublon", () => {
     const perdants = perdentUneVie(["a", "b", "c"], [{ username: "b", correct: true }]);
     assert.deepEqual(perdants, ["a", "c"]);
+  });
+});
+
+const j = (username: string, vies: number, abandonne = false) => ({ username, vies, abandonne });
+
+describe("qui est encore en lice", () => {
+  it("garde qui a au moins une vie", () => {
+    assert.deepEqual(survivants([j("a", 3), j("b", 1)]), ["a", "b"]);
+  });
+
+  it("écarte qui n'a plus de vie", () => {
+    assert.deepEqual(survivants([j("a", 3), j("b", 0)]), ["a"]);
+  });
+
+  it("écarte aussi qui est parti, même avec des vies en réserve", () => {
+    // Partir et être éliminé sont deux choses ; ni l'un ni l'autre ne survit.
+    assert.deepEqual(survivants([j("a", 3), j("b", 2, true)]), ["a"]);
+  });
+
+  it("distingue l'éliminé du parti", () => {
+    assert.equal(estElimine(j("b", 0)), true);
+    assert.equal(estElimine(j("b", 2, true)), false, "parti n'est pas éliminé — il ne regardera pas");
   });
 });
