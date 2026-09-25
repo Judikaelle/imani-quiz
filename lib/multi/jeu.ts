@@ -3,7 +3,7 @@ import { partie, partieJoueur, partieReponse } from "@/lib/db/schema";
 import { DUEL_STAKE_GRACE_SECONDS, nextWholeSecond, tempsRetenu } from "@/lib/duel/chrono";
 import { getDuelDb } from "@/lib/duel/db";
 import { lectureDe } from "@/lib/duel/lecture";
-import { getQuestionsByIds } from "@/lib/duel/question-pool";
+import { getQuestionsByIds, lotHorsPartie } from "@/lib/duel/question-pool";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
 import { botsQuiRepondent, caractereDe, choixDuBot, estBot, planDuBot } from "@/lib/multi/bots";
 import {
@@ -13,7 +13,7 @@ import {
   peutMenerLeReveal,
   questionCloseMulti,
 } from "@/lib/multi/regles";
-import { estElimine, perdentUneVie, royaleTerminee, survivants } from "@/lib/multi/royale";
+import { estElimine, fautRallonger, LOT_ROYALE, perdentUneVie, royaleTerminee, survivants } from "@/lib/multi/royale";
 import { joueursDe, partiePourJoueur } from "@/lib/multi/salle";
 import { type Confidence, estConfiance } from "@/lib/quiz/confidence";
 import { answerMatches } from "@/lib/quiz/match";
@@ -238,12 +238,31 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
   }
 
   const suivante = p.currentIndex + 1;
+  // LE TAMPON — royale seulement, et un lot d'avance.
+  //
+  // Tiré ici, puis posé dans le `set` de l'UPDATE juste en dessous : c'est sa
+  // garde — where(id, currentIndex lu, status 'playing') — qui rend cinquante
+  // tirages concurrents inoffensifs. `melange` étant aléatoire, cinquante
+  // arbitres tirent cinquante lots DIFFÉRENTS ; un seul atterrit, les autres
+  // sont jetés avec l'écriture qui les portait. Un UPDATE séparé perdrait la
+  // garde et appendrait mille questions.
+  //
+  // Pas quand la partie se termine par élimination : la liste est alors
+  // ramenée à ce qui a été joué, et lui ajouter un lot pour le retrancher
+  // aussitôt serait un tirage payé pour rien.
+  const lot =
+    p.modeDeJeu === "royale" && !finParElimination && fautRallonger(p.questionIds.length, suivante)
+      ? await lotHorsPartie(LOT_ROYALE, p.mode, p.theme, p.questionIds)
+      : [];
+  const questionIds = lot.length > 0 ? [...p.questionIds, ...lot] : p.questionIds;
   // En royale, la fin ne vient pas de l'épuisement des questions — il n'y en a
-  // pas de nombre fixé — mais du dernier debout.
-  const derniere = finParElimination || suivante >= p.questionIds.length;
+  // pas de nombre fixé — mais du dernier debout. Sauf quand le vivier est
+  // vraiment à sec : on finit alors sur cette question, plutôt que de rejouer
+  // une question déjà posée, ce qui casserait le tour au lieu de le répéter.
+  const derniere = finParElimination || suivante >= questionIds.length;
   const enonce = derniere
     ? ""
-    : ((await getQuestionsByIds([p.questionIds[suivante]])).get(p.questionIds[suivante])?.question ?? "");
+    : ((await getQuestionsByIds([questionIds[suivante]])).get(questionIds[suivante])?.question ?? "");
   await db
     .update(partie)
     .set(
@@ -263,7 +282,11 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
             // questions retirées n'ont jamais été montrées à personne.
             ...(finParElimination ? { questionIds: p.questionIds.slice(0, p.currentIndex + 1) } : {}),
           }
-        : { currentIndex: suivante, questionStartedAt: nextWholeSecond(Date.now() + lectureDe(enonce)) },
+        : {
+            currentIndex: suivante,
+            ...(lot.length > 0 ? { questionIds } : {}),
+            questionStartedAt: nextWholeSecond(Date.now() + lectureDe(enonce)),
+          },
     )
     .where(and(eq(partie.id, partieId), eq(partie.currentIndex, p.currentIndex), eq(partie.status, "playing")))
     .run();
