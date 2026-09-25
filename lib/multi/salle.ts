@@ -16,6 +16,7 @@ import { prendreUnePlace } from "@/lib/multi/place";
 import {
   deciderEntreeMulti,
   joueursActifs,
+  type ModeDePartie,
   MULTI_MAX_JOUEURS,
   MULTI_MIN_JOUEURS,
   partieSArreteApresDepart,
@@ -42,6 +43,10 @@ export interface CreerPartieOptions {
   theme?: string | null;
   /** Des bots à la table dès la création — pour jouer seul, ou voir le projecteur à huit. */
   bots?: number;
+  /** Le mode de jeu. `royale` distribue des vies et élimine ; `classique` est le défaut. */
+  mode?: ModeDePartie;
+  /** Les vies distribuées au départ d'une royale. Sans effet ailleurs. */
+  viesInitiales?: number;
 }
 
 /** La partie, et ses joueurs — mais seulement pour quelqu'un qui en fait partie. */
@@ -68,6 +73,10 @@ export async function creerPartie(hote: string, options: CreerPartieOptions = {}
   const count = borner(options.count ?? BORNES.questions.defaut, BORNES.questions);
   const timerSeconds = borner(options.timerSeconds ?? DUEL_TIMER_SECONDS, BORNES.chrono);
   const bots = borner(options.bots ?? 0, BORNES.bots);
+  const modeDeJeu = options.mode ?? "classique";
+  // Trois vies, comme annoncé aux joueurs. La colonne a le même défaut, mais
+  // on l'écrit quand même : c'est `viesInitiales` qui fait foi si elle change.
+  const vies = Math.max(1, options.viesInitiales ?? 3);
   // Les comptes de démonstration jouent sur leur petit lot de questions,
   // jamais sur le contenu — voir lib/duel/demo-questions.ts.
   const demo = isDemoUsername(hote);
@@ -80,14 +89,23 @@ export async function creerPartie(hote: string, options: CreerPartieOptions = {}
   );
   const ligne = await db
     .insert(partie)
-    .values({ code, hostUsername: hote, questionIds, mode: "qcm", timerSeconds, theme: demo ? null : theme })
+    .values({
+      code,
+      hostUsername: hote,
+      questionIds,
+      mode: "qcm",
+      timerSeconds,
+      theme: demo ? null : theme,
+      modeDeJeu,
+      viesInitiales: modeDeJeu === "royale" ? vies : null,
+    })
     .returning()
     .get();
   const maintenant = Date.now();
   await db
     .insert(partieJoueur)
     .values([
-      { partieId: ligne.id, username: hote, joinedAtMs: maintenant },
+      { partieId: ligne.id, username: hote, joinedAtMs: maintenant, vies },
       // Arrivés une milliseconde après l'hôte, chacun la sienne : l'ordre du
       // salon est celui des caractères.
       ...CARACTERES.slice(0, Math.max(0, Math.min(bots, MULTI_MAX_JOUEURS - 1))).map((c, i) => ({
@@ -95,6 +113,7 @@ export async function creerPartie(hote: string, options: CreerPartieOptions = {}
         username: usernameDuBot(c.id),
         avatar: c.avatar,
         joinedAtMs: maintenant + 1 + i,
+        vies,
       })),
     ])
     .run();
