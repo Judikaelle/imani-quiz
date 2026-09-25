@@ -83,3 +83,33 @@ export function vainqueursRoyale(joueurs: JoueurRoyale[], elimineAuTour: Map<str
   const dernier = Math.max(...elimines.map((u) => elimineAuTour.get(u) ?? -1));
   return elimines.filter((u) => (elimineAuTour.get(u) ?? -1) === dernier);
 }
+
+/**
+ * La taille d'un lot de rallongement.
+ *
+ * Vingt : assez gros pour qu'une partie médiane n'en tire qu'un seul, assez
+ * petit pour que la colonne question_ids reste sous deux kilo-octets dans
+ * presque toutes les parties. Sa taille n'est d'ailleurs pas le risque —
+ * deux cents questions font sept kilo-octets, trois ordres de grandeur sous
+ * les limites de SQLite ; ce qu'elle coûte, c'est d'être relue en entier à
+ * chaque lecture de la partie, et à trois requêtes par seconde c'est de
+ * l'ordre du rien.
+ */
+export const LOT_ROYALE = 20;
+
+/** Combien de questions d'avance on garde devant soi. */
+export const MARGE_ROYALE = 5;
+
+/**
+ * Faut-il aller chercher d'autres questions ?
+ *
+ * Un lot D'AVANCE, jamais à l'épuisement. À l'épuisement, le tirage se paie
+ * dans la requête de charnière — celle que quarante-neuf personnes attendent
+ * pour voir la question suivante, et qui a besoin de l'énoncé tout de suite
+ * pour dater son départ. Cinq questions d'avance, c'est soixante-quinze
+ * secondes à quinze secondes la question : de quoi absorber un tirage lent,
+ * et assez court pour qu'une partie qui s'arrête tôt n'ait pas tiré pour rien.
+ */
+export function fautRallonger(nbQuestions: number, suivante: number, marge = MARGE_ROYALE): boolean {
+  return nbQuestions - suivante <= marge;
+}
