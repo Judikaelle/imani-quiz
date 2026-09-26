@@ -13,7 +13,15 @@ import {
   peutMenerLeReveal,
   questionCloseMulti,
 } from "@/lib/multi/regles";
-import { estElimine, fautRallonger, LOT_ROYALE, perdentUneVie, royaleTerminee, survivants } from "@/lib/multi/royale";
+import {
+  estElimine,
+  fautRallonger,
+  LOT_ROYALE,
+  perdentUneVie,
+  questionCloseRoyale,
+  royaleTerminee,
+  survivants,
+} from "@/lib/multi/royale";
 import { joueursDe, partiePourJoueur } from "@/lib/multi/salle";
 import { type Confidence, estConfiance } from "@/lib/quiz/confidence";
 import { answerMatches } from "@/lib/quiz/match";
@@ -170,7 +178,13 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
   // On attend les humains encore là, et les bots qui comptent répondre — pas
   // celui qui laisse passer la question, qui ferait attendre la grâce.
   const attendus = enJeu.filter((u) => !estBot(u) || plans.get(u)?.repond);
-  if (!questionCloseMulti(attendus, reponses, elapsedMs, limitMs)) return;
+  // La royale ferme au chrono ; le classique au dernier engagement, ou à la
+  // grâce. Deux règles, et non un paramètre : voir questionCloseRoyale.
+  const close =
+    p.modeDeJeu === "royale"
+      ? questionCloseRoyale(elapsedMs, limitMs)
+      : questionCloseMulti(attendus, reponses, elapsedMs, limitMs);
+  if (!close) return;
 
   // Une réponse jamais engagée l'est de force, datée de la fin de la grâce —
   // la même convention que le duel, que scorePlayer suppose.

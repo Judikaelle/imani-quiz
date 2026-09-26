@@ -162,6 +162,10 @@ export const CHANGELOG: Release[] = [
         kind: "correctif",
         text: "Outillage&nbsp;: **un test du tampon de royale portait un nom qui ne disait plus ce qu'il vérifiait, et une assertion `>= 3` qui ne pouvait presque jamais rougir.** Le rallongement tombe dès la première charnière (trois questions, marge de cinq) et porte la liste à vingt-trois&nbsp;: l'épuisement du vivier que le titre prétendait garder n'était jamais atteint dans ce test — il l'est, mais ailleurs, dans `royale-tampon.test.ts`. Renommé pour dire ce qu'il vérifie vraiment, et l'assertion épingle désormais vingt-trois, le compte exact d'un lot plein sur le pool de démonstration. Un commentaire de `jeu.ts` et le plan du Battle Royale disaient encore qu'une royale ne s'arrête que sur une élimination&nbsp;: les deux corrigés pour dire aussi la fin par vivier à sec, et pourquoi une question ne se rejoue jamais dans la même partie — la clé unique sur les réponses le rend impossible, pas seulement indésirable.",
       },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **une question de royale se ferme désormais à son chrono, jamais avant ni après.** `questionCloseMulti` accorde une grâce de quarante-cinq secondes après l'échéance — faite pour laisser poser une certitude, que la royale ne mise jamais — et ferme plus tôt dès que tout le monde s'est engagé, ce qu'une table de bots fait toujours en écrivant leur certitude au même instant que leur réponse. Sans une règle propre à la royale, une question serait restée ouverte trois quarts de minute après l'heure visée, ou aurait fermé à un instant qu'aucun client ne peut prévoir&nbsp;: dans les deux cas, le futur sondage aux charnières — où le client ne reparle au serveur qu'à l'échéance qu'il vise — retomberait sur un sondage ordinaire. Première d'une dizaine d'étapes vers ce transport&nbsp;; rien d'encore jouable, et rien à migrer.",
+      },
     ],
   },
   {
