@@ -307,7 +307,26 @@ export async function quitterPartie(partieId: string, username: string) {
       .update(partie)
       .set(
         finit
-          ? { status: "finished" as const, revealIndex: 0, revealStartedAt: nextWholeSecond(Date.now() + DEPART_DU_REVEAL_MS) }
+          ? {
+              status: "finished" as const,
+              revealIndex: 0,
+              revealStartedAt: nextWholeSecond(Date.now() + DEPART_DU_REVEAL_MS),
+              // La même troncature qu'en fin par élimination (`arbitrerPartie`),
+              // et pour la même raison : sans elle le projecteur fait défiler
+              // les questions jamais posées et le classement les note, saignée
+              // comprise. Le tampon a élargi le trou — une queue de trois est
+              // devenue une queue de vingt-trois, et elle n'est plus jamais
+              // vide dès que la marge a joué.
+              //
+              // `+ 1` bien qu'ici, contrairement à `arbitrerPartie`, la
+              // question courante n'ait pas été fermée : elle a quand même été
+              // montrée, et des réponses sont déjà en base pour elle. Les
+              // retirer du classement punirait qui a répondu avant que l'autre
+              // ferme son onglet. Et à un départ sur la toute première
+              // question, trancher plus court laisserait une liste vide, donc
+              // un projecteur sans une seule diapositive.
+              questionIds: p.questionIds.slice(0, p.currentIndex + 1),
+            }
           : { status: "abandoned" as const },
       )
       .where(and(eq(partie.id, partieId), eq(partie.status, "playing")))

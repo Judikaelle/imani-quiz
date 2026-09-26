@@ -5,6 +5,8 @@ import type { DrizzleDb } from "@/lib/db/client";
 import { partie, partieJoueur, partieReponse } from "@/lib/db/schema";
 import { useTestDb } from "@/lib/test-support/db";
 import { DUEL_STAKE_GRACE_SECONDS } from "@/lib/duel/chrono";
+import { getQuestionsByIds } from "@/lib/duel/question-pool";
+import { questionTimerSeconds } from "@/lib/duel/scoring";
 import { etatDePartiePourLecteur } from "./etat";
 import { arbitrerPartie, miserMulti, repondreMulti } from "./jeu";
 import { MULTI_MAX_JOUEURS } from "./regles";
@@ -113,15 +115,31 @@ const poserUneReponse = (partieId: string, questionId: string, username: string,
     .values({ partieId, username, questionId, correct, choice: "x", answeredAtMs: 500, stakedAtMs: 600, confidence: "high" })
     .run();
 
-/** Recule l'horloge au-delà du chrono et de sa grâce, puis fait arbitrer l'hôte. */
-async function fermerLaQuestion(partieId: string) {
+/**
+ * Recule l'horloge au-delà du chrono de la question en cours et de sa grâce.
+ *
+ * Le chrono de BASE ne suffit pas : `questionCloseMulti` compare à
+ * `questionTimerSeconds`, qui allonge le chrono selon la longueur de l'énoncé
+ * — jusqu'à deux fois et demie. Sur une question longue tirée au hasard, un
+ * recul calculé sur `timerSeconds` laissait la question ouverte, aucune vie
+ * n'était retirée, et le fichier rougissait environ une fois sur cinq, sur
+ * trois tests à la fois. Un caprice dans la porte d'avant-poussée.
+ */
+async function reculerAuDelaDuChrono(partieId: string) {
   const p = (await db.select().from(partie).where(eq(partie.id, partieId)).get())!;
-  const recul = (p.timerSeconds + DUEL_STAKE_GRACE_SECONDS + 1) * 1_000;
+  const qid = p.questionIds[p.currentIndex];
+  const limiteSecondes = questionTimerSeconds((await getQuestionsByIds([qid])).get(qid) ?? null, p.timerSeconds);
+  const recul = (limiteSecondes + DUEL_STAKE_GRACE_SECONDS + 1) * 1_000;
   await db
     .update(partie)
     .set({ questionStartedAt: new Date(Date.now() - recul) })
     .where(eq(partie.id, partieId))
     .run();
+}
+
+/** Recule l'horloge au-delà du chrono et de sa grâce, puis fait arbitrer l'hôte. */
+async function fermerLaQuestion(partieId: string) {
+  await reculerAuDelaDuChrono(partieId);
   await arbitrerPartie(partieId, HOTE);
 }
 
@@ -199,13 +217,7 @@ describe("le décompte des vies ne s'applique qu'une fois par tour", () => {
     // sont idempotentes (onConflictDoNothing, where stakedAtMs is null) ; le
     // décompte doit l'être aussi, sinon trois arbitres coûtent trois vies.
     const { id } = await royaleLancee(3);
-    const p = (await db.select().from(partie).where(eq(partie.id, id)).get())!;
-    const recul = (p.timerSeconds + DUEL_STAKE_GRACE_SECONDS + 1) * 1_000;
-    await db
-      .update(partie)
-      .set({ questionStartedAt: new Date(Date.now() - recul) })
-      .where(eq(partie.id, id))
-      .run();
+    await reculerAuDelaDuChrono(id);
 
     // Personne n'a répondu : les deux perdent une vie, et une seule.
     await Promise.all([arbitrerPartie(id, HOTE), arbitrerPartie(id, INVITE), arbitrerPartie(id, HOTE)]);
@@ -352,6 +364,36 @@ describe("une royale finie tôt ne traîne pas les questions jamais posées", ()
     const p = (await db.select().from(partie).where(eq(partie.id, id)).get())!;
     assert.equal(p.status, "finished");
     assert.equal(p.questionIds.length, 1, "la partie porte encore des questions qui n'ont jamais été posées");
+  });
+
+  it("la ramène aussi quand la royale finit parce que l'adversaire est parti", async () => {
+    // Le tampon a élargi le trou : dix questions au départ, trente dès que la
+    // marge a joué, et un départ à la septième laissait vingt-trois
+    // diapositives vides au projecteur, « Question 8/30 » à l'écran et un
+    // classement compté sur trente.
+    const { id, code } = await creerPartie(HOTE, { count: 10, mode: "royale", viesInitiales: 3 });
+    await rejoindrePartie(code, INVITE);
+    await lancerPartie(id, HOTE);
+
+    // Six questions jouées juste par les deux : personne ne perd de vie, et le
+    // rallongement tombe au passage de la cinquième à la sixième.
+    for (let tour = 0; tour < 6; tour++) {
+      const enCours = await lirePartie(id);
+      const qid = enCours.questionIds[enCours.currentIndex];
+      await poserUneReponse(id, qid, HOTE, true);
+      await poserUneReponse(id, qid, INVITE, true);
+      await fermerLaQuestion(id);
+    }
+    const avant = await lirePartie(id);
+    assert.equal(avant.currentIndex, 6, "la partie n'est pas arrivée à sa septième question");
+    assert.equal(avant.questionIds.length, 30, "le tampon n'a pas rallongé la liste");
+
+    // La septième est à l'écran quand l'adversaire ferme son onglet.
+    await quitterPartie(id, INVITE);
+
+    const p = await lirePartie(id);
+    assert.equal(p.status, "finished");
+    assert.equal(p.questionIds.length, 7, "la partie porte encore des questions jamais posées");
   });
 
   it("ne touche pas à la liste quand ce sont les questions qui s'épuisent", async () => {
