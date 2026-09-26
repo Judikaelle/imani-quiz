@@ -136,6 +136,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.48.0",
+    date: "2026-09-26",
+    heure: "09:24",
+    pousseur: "Pierre",
+    title: "Une royale ne s'arrête plus au bout de sa liste",
+    entries: [
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **une partie de Battle Royale ne s'arrête plus au bout de sa liste de questions**. Elle se rallonge d'elle-même par lots de vingt, sans jamais reposer une question déjà posée, et ne se termine plus que sur le dernier debout — ou faute de vivier, ce qui reste un résultat et non une panne. Une royale n'est donc plus bornée à trente questions. Au passage, le corpus n'est plus relu en entier à chaque tirage&nbsp;: il est gardé une minute en mémoire, sans quoi cinquante tirages simultanés liraient cent soixante-quinze mille lignes en un instant. Rien n'est encore jouable&nbsp;: le transport puis l'écran suivent. Rien à migrer, cette étape ne touche pas au schéma.",
+      },
+      {
+        kind: "correctif",
+        text: "**Une royale que termine tôt le départ d'un adversaire ne traîne plus ses questions jamais posées.** Sans ce correctif, le projecteur aurait fait défiler jusqu'à vingt-trois diapositives vides, et le classement aurait compté trente questions pour une partie qui n'en avait joué que sept. Le défaut vivait dans un mécanisme sans écran ni route&nbsp;: rien ne s'en voit encore en jouant, mais c'est bien de jeu qu'il s'agit. Outillage, au passage&nbsp;: une aide de test reculait l'horloge sur le mauvais chrono et rendait trois tests capricieux — cinq échecs sur vingt-cinq exécutions avant, zéro sur cinquante après.",
+      },
+    ],
+  },
+  {
     version: "0.47.1",
     date: "2026-09-25",
     heure: "21:06",
