@@ -85,6 +85,27 @@ export function vainqueursRoyale(joueurs: JoueurRoyale[], elimineAuTour: Map<str
 }
 
 /**
+ * Une question de royale est-elle close ?
+ *
+ * Au chrono, et à rien d'autre. Ni la grâce de quarante-cinq secondes — elle
+ * est faite pour laisser poser une certitude, et la royale n'en mise pas — ni
+ * la fermeture anticipée quand tout le monde s'est engagé, même si les
+ * cinquante ont répondu en quatre secondes.
+ *
+ * Ce n'est pas une paresse : c'est la précondition du transport. Le client ne
+ * peut viser sa charnière — et donc se taire pendant quinze secondes — que si
+ * l'instant de résolution est connu d'avance. Une question qui pourrait se
+ * fermer plus tôt devrait être guettée, donc sondée, et il n'y aurait plus de
+ * silence à acheter.
+ *
+ * Le prix est l'air mort d'une question facile. Il se comble à l'écran, pas
+ * au réseau.
+ */
+export function questionCloseRoyale(elapsedMs: number, limitMs: number): boolean {
+  return elapsedMs >= limitMs;
+}
+
+/**
  * La taille d'un lot de rallongement.
  *
  * Vingt : assez gros pour qu'une partie médiane n'en tire qu'un seul, assez

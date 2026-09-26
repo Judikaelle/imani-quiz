@@ -1,6 +1,15 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { estElimine, fautRallonger, MARGE_ROYALE, perdentUneVie, royaleTerminee, survivants, vainqueursRoyale } from "./royale";
+import {
+  estElimine,
+  fautRallonger,
+  MARGE_ROYALE,
+  perdentUneVie,
+  questionCloseRoyale,
+  royaleTerminee,
+  survivants,
+  vainqueursRoyale,
+} from "./royale";
 
 describe("qui perd une vie", () => {
   it("épargne qui a répondu juste", () => {
@@ -83,6 +92,26 @@ describe("la fin d'un Battle Royale", () => {
   it("compte un départ comme une sortie, pas comme une élimination", () => {
     assert.equal(royaleTerminee([j("a", 3), j("b", 3, true)]), true);
     assert.deepEqual(vainqueursRoyale([j("a", 3), j("b", 3, true)], new Map()), ["a"]);
+  });
+});
+
+describe("la fermeture d'une question de royale", () => {
+  it("ferme à l'échéance, pas une milliseconde avant", () => {
+    assert.equal(questionCloseRoyale(14_999, 15_000), false);
+    assert.equal(questionCloseRoyale(15_000, 15_000), true);
+    assert.equal(questionCloseRoyale(15_001, 15_000), true);
+  });
+
+  it("ne regarde ni les réponses ni les certitudes", () => {
+    // Elle ne les prend même pas en paramètre, et c'est le point : l'instant
+    // de résolution doit être connu d'avance pour que le client puisse le
+    // viser sans rien demander.
+    assert.equal(questionCloseRoyale(1_000, 15_000), false);
+  });
+
+  it("tient sur un chrono allongé — questionTimerSeconds étire les questions longues", () => {
+    assert.equal(questionCloseRoyale(20_000, 37_000), false);
+    assert.equal(questionCloseRoyale(37_000, 37_000), true);
   });
 });
 
