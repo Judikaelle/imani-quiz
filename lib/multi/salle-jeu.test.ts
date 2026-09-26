@@ -154,6 +154,29 @@ const viesDe = async (partieId: string) =>
     ).map((r) => [r.username, r.vies] as const),
   );
 
+/** Recule le départ de la question en cours de `ms`, sans arbitrer. */
+async function reculer(partieId: string, ms: number) {
+  await db
+    .update(partie)
+    .set({ questionStartedAt: new Date(Date.now() - ms) })
+    .where(eq(partie.id, partieId))
+    .run();
+}
+
+/**
+ * Le chrono EFFECTIF de la question en cours.
+ *
+ * Pas `timerSeconds` : questionTimerSeconds l'allonge sur les questions
+ * longues, et le tirage change d'une exécution à l'autre. Un test qui
+ * supposerait quinze secondes passerait ou non selon la question tombée.
+ */
+async function limiteDe(partieId: string) {
+  const p = await lirePartie(partieId);
+  const qid = p.questionIds[p.currentIndex];
+  const q = (await getQuestionsByIds([qid])).get(qid) ?? null;
+  return questionTimerSeconds(q, p.timerSeconds) * 1000;
+}
+
 describe("une partie royale", () => {
   it("retire une vie à qui se trompe et à qui se tait, pas à qui a juste", async () => {
     const { id, questionId } = await royaleLancee(3);
@@ -175,6 +198,44 @@ describe("une partie royale", () => {
     const apres = await viesDe(id);
     assert.equal(apres.get(HOTE), 3, "les vies ne bougent pas hors royale");
     assert.equal(apres.get(INVITE), 3);
+  });
+});
+
+describe("le chrono d'une royale est fixe", () => {
+  it("ferme la question à l'échéance, sans attendre la grâce", async () => {
+    // Personne n'a posé de certitude — la royale n'en mise pas. questionCloseMulti
+    // attendrait donc limitMs + 45 s, et le client qui vise sa charnière à
+    // l'échéance trouverait la question ouverte trois quarts de minute.
+    const { id, questionId } = await royaleLancee(3);
+    await db
+      .insert(partieReponse)
+      .values({ partieId: id, username: HOTE, questionId, correct: true, choice: "x", answeredAtMs: 500, confidence: null })
+      .run();
+    await reculer(id, (await limiteDe(id)) + 1_000);
+    await arbitrerPartie(id, HOTE);
+
+    assert.equal((await lirePartie(id)).currentIndex, 1, "la question n'a pas tourné à son échéance");
+  });
+
+  it("ne ferme pas avant l'échéance, même quand tout le monde a répondu et engagé", async () => {
+    // Les bots posent bel et bien une certitude en écrivant : sans cette
+    // règle, une table de bots fermerait chaque question au quart du chrono,
+    // à un instant qu'aucun client ne peut prévoir.
+    const { id, questionId } = await royaleLancee(3);
+    await poserUneReponse(id, questionId, HOTE, true);
+    await poserUneReponse(id, questionId, INVITE, true);
+    await arbitrerPartie(id, HOTE);
+
+    assert.equal((await lirePartie(id)).currentIndex, 0, "la question a tourné avant son chrono");
+  });
+
+  it("laisse au Multijoueur classique sa fermeture au dernier engagement", async () => {
+    const { id, questionId } = await partieLancee();
+    await poserUneReponse(id, questionId, HOTE, true);
+    await poserUneReponse(id, questionId, INVITE, true);
+    await arbitrerPartie(id, HOTE);
+
+    assert.equal((await lirePartie(id)).currentIndex, 1, "le classique a perdu sa fermeture anticipée");
   });
 });
 
@@ -257,13 +318,17 @@ describe("un éliminé ne retient plus rien", () => {
       .where(and(eq(partieJoueur.partieId, id), eq(partieJoueur.username, TIERS)))
       .run();
 
-    // Les deux survivants ont répondu ET engagé : la question doit tourner.
+    // La clôture ne dépend plus des engagements : elle est au chrono, et
+    // l'éliminé n'y est pour rien dans un sens ni dans l'autre. Ce que ce
+    // test garde désormais, c'est qu'il ne bloque pas le tour et qu'il ne
+    // reperd pas de vie — il est sorti des survivants, il ne tombe pas deux fois.
     await poserUneReponse(id, questionId, HOTE, true);
     await poserUneReponse(id, questionId, INVITE, true);
+    await reculer(id, (await limiteDe(id)) + 1_000);
     await arbitrerPartie(id, HOTE);
 
-    const p = (await db.select().from(partie).where(eq(partie.id, id)).get())!;
-    assert.equal(p.currentIndex, 1, "la question n'a pas tourné alors que tous les survivants avaient engagé");
+    assert.equal((await lirePartie(id)).currentIndex, 1, "la question n'a pas tourné au chrono");
+    assert.equal((await viesDe(id)).get(TIERS), 0, "l'éliminé a reperdu une vie");
   });
 
   it("ne laisse pas un bot éliminé continuer à répondre", async () => {
