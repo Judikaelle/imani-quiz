@@ -150,6 +150,10 @@ export const CHANGELOG: Release[] = [
         kind: "correctif",
         text: "**Une royale que termine tôt le départ d'un adversaire ne traîne plus ses questions jamais posées.** Sans ce correctif, le projecteur aurait fait défiler jusqu'à vingt-trois diapositives vides, et le classement aurait compté trente questions pour une partie qui n'en avait joué que sept. Le défaut vivait dans un mécanisme sans écran ni route&nbsp;: rien ne s'en voit encore en jouant, mais c'est bien de jeu qu'il s'agit. Outillage, au passage&nbsp;: une aide de test reculait l'horloge sur le mauvais chrono et rendait trois tests capricieux — cinq échecs sur vingt-cinq exécutions avant, zéro sur cinquante après.",
       },
+      {
+        kind: "correctif",
+        text: "Outillage&nbsp;: **un test du tampon de royale portait un nom qui ne disait plus ce qu'il vérifiait, et une assertion `>= 3` qui ne pouvait presque jamais rougir.** Le rallongement tombe dès la première charnière (trois questions, marge de cinq) et porte la liste à vingt-trois&nbsp;: l'épuisement du vivier que le titre prétendait garder n'était jamais atteint dans ce test — il l'est, mais ailleurs, dans `royale-tampon.test.ts`. Renommé pour dire ce qu'il vérifie vraiment, et l'assertion épingle désormais vingt-trois, le compte exact d'un lot plein sur le pool de démonstration. Un commentaire de `jeu.ts` et le plan du Battle Royale disaient encore qu'une royale ne s'arrête que sur une élimination&nbsp;: les deux corrigés pour dire aussi la fin par vivier à sec, et pourquoi une question ne se rejoue jamais dans la même partie — la clé unique sur les réponses le rend impossible, pas seulement indésirable.",
+      },
     ],
   },
   {
