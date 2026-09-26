@@ -396,7 +396,7 @@ describe("une royale finie tôt ne traîne pas les questions jamais posées", ()
     assert.equal(p.questionIds.length, 7, "la partie porte encore des questions jamais posées");
   });
 
-  it("ne touche pas à la liste quand ce sont les questions qui s'épuisent", async () => {
+  it("une partie qui continue ne perd rien, et peut s'allonger", async () => {
     const { id, questionId } = await royaleLancee(3);
     const avant = (await lirePartie(id)).questionIds;
     await poserUneReponse(id, questionId, HOTE, true);
@@ -406,6 +406,10 @@ describe("une royale finie tôt ne traîne pas les questions jamais posées", ()
     // La troncature est réservée à la fin par élimination : une partie qui
     // continue ne doit rien perdre — elle a même le droit de s'allonger.
     assert.deepEqual(p.questionIds.slice(0, 3), avant, "une partie qui continue a perdu des questions");
-    assert.ok(p.questionIds.length >= 3);
+    // fautRallonger(3, 1) tombe dès cette première charnière (3 - 1 <= MARGE_ROYALE)
+    // et tire un lot plein : LOT_ROYALE (20) questions parmi les vingt-sept que
+    // le pool de démonstration (trente au total) laisse encore hors partie une
+    // fois les trois déjà tirées écartées. 3 + 20 = 23, pas juste « au moins 3 ».
+    assert.equal(p.questionIds.length, 23, "le rallongement n'a pas ajouté un lot plein");
   });
 });
