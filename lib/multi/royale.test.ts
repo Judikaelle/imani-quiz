@@ -109,7 +109,13 @@ describe("la fermeture d'une question de royale", () => {
     assert.equal(questionCloseRoyale(1_000, 15_000), false);
   });
 
-  it("tient sur un chrono allongé — questionTimerSeconds étire les questions longues", () => {
+  it("compare à la limite qu'on lui passe, sans supposer un chrono de quinze secondes", () => {
+    // Le titre d'avant annonçait qu'elle « tient sur un chrono allongé », et
+    // n'appelait jamais questionTimerSeconds : c'était le premier test avec
+    // d'autres nombres, et il laissait croire à une couverture qui n'existait
+    // pas. Que l'appelant lui passe bien le chrono ÉTIRÉ ne se voit pas
+    // d'ici — la règle ne reçoit qu'un nombre. C'est gardé sur une vraie
+    // partie, dans royale-tampon.test.ts.
     assert.equal(questionCloseRoyale(20_000, 37_000), false);
     assert.equal(questionCloseRoyale(37_000, 37_000), true);
   });
