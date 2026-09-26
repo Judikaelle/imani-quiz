@@ -143,6 +143,10 @@ export const CHANGELOG: Release[] = [
     title: "Une royale ne s'arrête plus au bout de sa liste",
     entries: [
       {
+        kind: "correctif",
+        text: "**Playoffs à plusieurs&nbsp;: plus de « Manche suivante » sur un match déjà joué.** Entre la fin d'une manche et la seconde où le match s'en aperçoit, le classement proposait de lancer la suivante alors que le match était décidé&nbsp;: le bouton se grisait trois secondes et rien n'arrivait — et passer par le menu principal à cet instant quittait la partie sans demander confirmation. Le pied du classement lisait un état venu d'un autre relevé que celui qui l'avait fait apparaître&nbsp;; il attend maintenant que le match ait compté la manche avant de proposer quoi que ce soit.",
+      },
+      {
         kind: "changement",
         text: "Outillage&nbsp;: **une partie de Battle Royale ne s'arrête plus au bout de sa liste de questions**. Elle se rallonge d'elle-même par lots de vingt, sans jamais reposer une question déjà posée, et ne se termine plus que sur le dernier debout — ou faute de vivier, ce qui reste un résultat et non une panne. Une royale n'est donc plus bornée à trente questions. Au passage, le corpus n'est plus relu en entier à chaque tirage&nbsp;: il est gardé une minute en mémoire, sans quoi cinquante tirages simultanés liraient cent soixante-quinze mille lignes en un instant. Rien n'est encore jouable&nbsp;: le transport puis l'écran suivent. Rien à migrer, cette étape ne touche pas au schéma.",
       },
