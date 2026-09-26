@@ -142,9 +142,13 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
   // seule écriture, pour ceux dont c'est le tour ; voir botsQuiRepondent.
   // Qui est encore en jeu. En royale un éliminé ne joue plus : il ne répond
   // pas — bot compris, puisque les bots écrivent sans passer par repondreMulti
-  // — et il ne retient pas la clôture, exactement comme un bot muet n'y entre
-  // pas. L'attendre figeait chaque question jusqu'à la grâce dès la première
-  // élimination, et faisait de tous les joueurs des arbitres à chaque tour.
+  // — et il ne repasse pas par le décompte des vies, où il retomberait à
+  // chaque tour et serait redaté à chacun.
+  //
+  // La clôture, elle, ne dépend plus de cette liste en royale : depuis
+  // questionCloseRoyale, `attendus` n'est plus consulté pour fermer. Ce que
+  // cette ligne évite encore, c'est un bot éliminé qui continue de répondre et
+  // un éliminé recompté parmi ceux qui perdent une vie.
   const enJeu = p.modeDeJeu === "royale" ? survivants(joueurs) : joueursActifs(joueurs);
 
   const bots = enJeu.flatMap((u) => {
@@ -176,7 +180,9 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
   }
 
   // On attend les humains encore là, et les bots qui comptent répondre — pas
-  // celui qui laisse passer la question, qui ferait attendre la grâce.
+  // celui qui laisse passer la question, qui ferait attendre la grâce. Sans
+  // objet en royale, qui ferme au chrono : laissé calculé plutôt que de
+  // découper le bloc, il est inoffensif.
   const attendus = enJeu.filter((u) => !estBot(u) || plans.get(u)?.repond);
   // La royale ferme au chrono ; le classique au dernier engagement, ou à la
   // grâce. Deux règles, et non un paramètre : voir questionCloseRoyale.
