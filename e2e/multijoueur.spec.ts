@@ -158,9 +158,21 @@ test("des bots à la création n'empêchent pas quelqu'un de rejoindre ensuite",
  */
 test("sept bots à la création, lancée depuis le salon : le projecteur à huit", async ({ page }) => {
   test.setTimeout(240_000);
+  // Le compte est nommé plutôt qu'écrit trois fois : les assertions en
+  // dépendent, et un nombre en dur ne dirait plus rien le jour où il change.
+  // CINQ, et pas moins : `QUESTION_COUNTS` d'une partie rapide vaut
+  // [5, 10, 15, 20] — un cran à 3 n'existe pas, et le viser silencieusement
+  // laissait la partie se jouer sur son défaut de dix questions.
+  const QUESTIONS = 5;
   await seConnecter(page, "Pierre", "pierre");
   await page.goto("/multi");
-  await cran(page, "Questions", "5").click();
+  await cran(page, "Questions", String(QUESTIONS)).click();
+  // Dix secondes plutôt que quinze : ce parcours passe l'essentiel de son
+  // temps à attendre le plus lent des bots, dont l'heure de réponse est tirée
+  // DANS le chrono. Le plus lent répond encore bien avant la fin, donc la
+  // grâce de quarante-cinq secondes reste hors d'atteinte — on raccourcit
+  // l'attente, pas la marge. Le libellé porte l'unité : « 10 s », pas « 10 ».
+  await cran(page, "Temps par question", "10 s").click();
   await cran(page, "Bots à la table", "7").click();
   await page.getByRole("button", { name: "Lancer la partie" }).click();
 
@@ -169,11 +181,13 @@ test("sept bots à la création, lancée depuis le salon : le projecteur à huit
   await expect(page.getByText("8/8 joueurs")).toBeVisible();
   await page.getByRole("button", { name: "Lancer la partie" }).click();
 
-  for (let tour = 1; tour <= 5; tour++) {
+  for (let tour = 1; tour <= QUESTIONS; tour++) {
     await repondreSansAttendre(page);
     // Le plus lent des bots répond avant la fin du chrono : on n'attend
     // jamais la grâce de quarante-cinq secondes.
-    if (tour < 5) await expect(page.getByText(`Question ${tour + 1}/5`)).toBeVisible({ timeout: 30_000 });
+    if (tour < QUESTIONS) {
+      await expect(page.getByText(`Question ${tour + 1}/${QUESTIONS}`)).toBeVisible({ timeout: 30_000 });
+    }
   }
 
   // Le projecteur à huit : les figures tombent sur les tuiles.
@@ -183,7 +197,8 @@ test("sept bots à la création, lancée depuis le salon : le projecteur à huit
 
   await page.getByRole("button", { name: "Passer au classement" }).click();
   await expect(page.locator("[data-classement]")).toHaveCount(8, { timeout: 20_000 });
-  await expect(page.locator("[data-case]")).toHaveCount(40);
+  // Une case par joueur et par question : le cahier de classe est plein.
+  await expect(page.locator("[data-case]")).toHaveCount(QUESTIONS * 8);
 });
 
 /**
