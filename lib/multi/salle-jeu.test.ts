@@ -115,26 +115,46 @@ const poserUneReponse = (partieId: string, questionId: string, username: string,
     .values({ partieId, username, questionId, correct, choice: "x", answeredAtMs: 500, stakedAtMs: 600, confidence: "high" })
     .run();
 
-/**
- * Recule l'horloge au-delà du chrono de la question en cours et de sa grâce.
- *
- * Le chrono de BASE ne suffit pas : `questionCloseMulti` compare à
- * `questionTimerSeconds`, qui allonge le chrono selon la longueur de l'énoncé
- * — jusqu'à deux fois et demie. Sur une question longue tirée au hasard, un
- * recul calculé sur `timerSeconds` laissait la question ouverte, aucune vie
- * n'était retirée, et le fichier rougissait environ une fois sur cinq, sur
- * trois tests à la fois. Un caprice dans la porte d'avant-poussée.
- */
-async function reculerAuDelaDuChrono(partieId: string) {
-  const p = (await db.select().from(partie).where(eq(partie.id, partieId)).get())!;
-  const qid = p.questionIds[p.currentIndex];
-  const limiteSecondes = questionTimerSeconds((await getQuestionsByIds([qid])).get(qid) ?? null, p.timerSeconds);
-  const recul = (limiteSecondes + DUEL_STAKE_GRACE_SECONDS + 1) * 1_000;
+/** Recule le départ de la question en cours de `ms`, sans arbitrer. */
+async function reculer(partieId: string, ms: number) {
   await db
     .update(partie)
-    .set({ questionStartedAt: new Date(Date.now() - recul) })
+    .set({ questionStartedAt: new Date(Date.now() - ms) })
     .where(eq(partie.id, partieId))
     .run();
+}
+
+/**
+ * Le chrono EFFECTIF de la question en cours.
+ *
+ * Pas `timerSeconds` : questionTimerSeconds l'allonge sur les questions
+ * longues, et le tirage change d'une exécution à l'autre. Un test qui
+ * supposerait quinze secondes passerait ou non selon la question tombée — le
+ * fichier rougissait environ une fois sur cinq, sur trois tests à la fois.
+ *
+ * Un seul endroit où ce calcul est écrit, et `reculerAuDelaDuChrono` en
+ * dépend : la même correction avait dû être portée deux fois, et la seconde
+ * copie avait été oubliée.
+ */
+async function limiteDe(partieId: string) {
+  const p = await lirePartie(partieId);
+  const qid = p.questionIds[p.currentIndex];
+  const q = (await getQuestionsByIds([qid])).get(qid) ?? null;
+  return questionTimerSeconds(q, p.timerSeconds) * 1000;
+}
+
+/**
+ * Recule l'horloge au-delà du chrono effectif de la question en cours ET de sa
+ * grâce.
+ *
+ * La grâce n'est plus la règle d'une royale — `questionCloseRoyale` ferme au
+ * chrono, sans rien attendre de plus. Elle reste indispensable ici parce que
+ * cette aide sert aussi le Multijoueur classique, où `questionCloseMulti`
+ * l'exige tant que tout le monde ne s'est pas engagé. Reculer plus que
+ * nécessaire ne dérange aucune royale ; reculer moins figerait le classique.
+ */
+async function reculerAuDelaDuChrono(partieId: string) {
+  await reculer(partieId, (await limiteDe(partieId)) + (DUEL_STAKE_GRACE_SECONDS + 1) * 1_000);
 }
 
 /** Recule l'horloge au-delà du chrono et de sa grâce, puis fait arbitrer l'hôte. */
@@ -154,28 +174,23 @@ const viesDe = async (partieId: string) =>
     ).map((r) => [r.username, r.vies] as const),
   );
 
-/** Recule le départ de la question en cours de `ms`, sans arbitrer. */
-async function reculer(partieId: string, ms: number) {
-  await db
-    .update(partie)
-    .set({ questionStartedAt: new Date(Date.now() - ms) })
-    .where(eq(partie.id, partieId))
-    .run();
-}
-
 /**
- * Le chrono EFFECTIF de la question en cours.
+ * Le tour où chacun a perdu une vie pour la dernière fois.
  *
- * Pas `timerSeconds` : questionTimerSeconds l'allonge sur les questions
- * longues, et le tirage change d'une exécution à l'autre. Un test qui
- * supposerait quinze secondes passerait ou non selon la question tombée.
+ * C'est la seule trace observable de qui a été COMPTÉ par le décompte : les
+ * vies, elles, sont plancherées à zéro (`max(0, vies - 1)`), si bien qu'un
+ * éliminé recompté à tort resterait à zéro et ne dirait rien.
  */
-async function limiteDe(partieId: string) {
-  const p = await lirePartie(partieId);
-  const qid = p.questionIds[p.currentIndex];
-  const q = (await getQuestionsByIds([qid])).get(qid) ?? null;
-  return questionTimerSeconds(q, p.timerSeconds) * 1000;
-}
+const toursPerdusDe = async (partieId: string) =>
+  new Map(
+    (
+      await db
+        .select({ username: partieJoueur.username, tour: partieJoueur.dernierTourPerdu })
+        .from(partieJoueur)
+        .where(eq(partieJoueur.partieId, partieId))
+        .all()
+    ).map((r) => [r.username, r.tour] as const),
+  );
 
 describe("une partie royale", () => {
   it("retire une vie à qui se trompe et à qui se tait, pas à qui a juste", async () => {
@@ -306,29 +321,49 @@ async function royaleATrois(vies = 3) {
   return { id, questionId: p.questionIds[0] };
 }
 
-describe("un éliminé ne retient plus rien", () => {
-  it("ne fait pas attendre la clôture d'une question", async () => {
-    // Il ne peut plus répondre depuis que repondreMulti le refuse : l'attendre
-    // fige la question jusqu'au chrono et sa grâce, à chaque tour, dès la
-    // première élimination.
+describe("un éliminé est sorti du tour", () => {
+  it("ne compte plus celui qui vient de tomber à zéro parmi ceux qui perdent une vie", async () => {
+    // La protection est `enJeu = survivants(joueurs)` dans arbitrerPartie :
+    // avec `joueursActifs`, un éliminé repasse dans perdentUneVie à chaque
+    // tour. Ses vies n'en diraient rien — l'écriture est `max(0, vies - 1)`,
+    // zéro reste zéro — mais il serait redaté, et un tour où personne d'autre
+    // ne se trompe déclencherait quand même le décompte. C'est ce que la
+    // version précédente de ce test prétendait garder en partant de zéro vie
+    // pour attendre zéro : elle ne pouvait pas rougir.
     const { id, questionId } = await royaleATrois(3);
+    // UNE vie au tiers joueur, trois aux autres : il faut qu'il tombe au
+    // premier tour, et qu'il reste deux survivants pour qu'il y en ait un
+    // second à observer.
     await db
       .update(partieJoueur)
-      .set({ vies: 0 })
+      .set({ vies: 1 })
       .where(and(eq(partieJoueur.partieId, id), eq(partieJoueur.username, TIERS)))
       .run();
 
-    // La clôture ne dépend plus des engagements : elle est au chrono, et
-    // l'éliminé n'y est pour rien dans un sens ni dans l'autre. Ce que ce
-    // test garde désormais, c'est qu'il ne bloque pas le tour et qu'il ne
-    // reperd pas de vie — il est sorti des survivants, il ne tombe pas deux fois.
+    // Tour 0 : les deux autres répondent juste, le tiers se tait et tombe.
     await poserUneReponse(id, questionId, HOTE, true);
     await poserUneReponse(id, questionId, INVITE, true);
     await reculer(id, (await limiteDe(id)) + 1_000);
     await arbitrerPartie(id, HOTE);
 
-    assert.equal((await lirePartie(id)).currentIndex, 1, "la question n'a pas tourné au chrono");
-    assert.equal((await viesDe(id)).get(TIERS), 0, "l'éliminé a reperdu une vie");
+    const apresTour0 = await lirePartie(id);
+    assert.equal(apresTour0.currentIndex, 1, "la question n'a pas tourné au chrono");
+    assert.equal((await viesDe(id)).get(TIERS), 0, "le silence n'a pas coûté sa dernière vie");
+    assert.equal((await toursPerdusDe(id)).get(TIERS), 0, "la vie perdue n'a pas été datée du tour 0");
+
+    // Tour 1 : l'éliminé se tait encore — repondreMulti le lui impose. L'invité
+    // se tait aussi, et c'est voulu : c'est lui qui déclenche le décompte du
+    // tour. Sans perdant, aucune écriture ne partirait et l'assertion suivante
+    // ne prouverait rien.
+    await poserUneReponse(id, apresTour0.questionIds[1], HOTE, true);
+    await reculer(id, (await limiteDe(id)) + 1_000);
+    await arbitrerPartie(id, HOTE);
+
+    const vies = await viesDe(id);
+    assert.equal((await lirePartie(id)).currentIndex, 2, "la question n'a pas tourné au chrono");
+    assert.equal(vies.get(INVITE), 2, "le décompte du tour 1 n'a pas eu lieu — le reste ne prouve rien");
+    assert.equal((await toursPerdusDe(id)).get(TIERS), 0, "l'éliminé a été recompté au tour 1");
+    assert.equal(vies.get(TIERS), 0, "l'éliminé est repassé par le décompte");
   });
 
   it("ne laisse pas un bot éliminé continuer à répondre", async () => {
