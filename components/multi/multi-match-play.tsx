@@ -24,7 +24,7 @@ import { rapporterErreur } from "@/lib/erreurs/rapport";
 import { caractereDe, estBot } from "@/lib/multi/bots";
 import type { PartieMatchRoundInfo, PartieMatchState } from "@/lib/multi/match";
 import { playoffLabel } from "@/lib/multi/match-format";
-import { consequenceDuDepart, MULTI_MAX_JOUEURS, MULTI_MIN_JOUEURS, REPLI_DU_REVEAL_MS } from "@/lib/multi/regles";
+import { consequenceDuDepart, MULTI_MAX_JOUEURS, MULTI_MIN_JOUEURS, piedDuClassement, REPLI_DU_REVEAL_MS } from "@/lib/multi/regles";
 import { setPartieEnCours, statutEnJeu } from "@/lib/nav/partie";
 import { NAV_BACK } from "@/lib/nav/transition";
 import { libelleDesMatieres } from "@/lib/quiz/matieres";
@@ -459,8 +459,12 @@ export function MultiMatchPlay({
     round.winner === null ? (round.status === "finished" || round.status === "abandoned" ? "draw" : null) : round.winner === username ? "win" : "loss";
   const badge = roundOutcome && <RoundBadge outcome={roundOutcome} mesVictoires={mesVictoires} />;
 
+  // Le pied du classement se lit sur le SEUL relevé du match, statut de la
+  // manche compris : voir piedDuClassement, et la fenêtre d'une seconde où le
+  // classement était déjà là sans que le match ne le sache.
+  const pied = piedDuClassement(state.matchWinner, round.status);
   const footer =
-    state.matchWinner !== null ? (
+    pied === "resume" ? (
       <button
         type="button"
         onClick={() => setShowSummary(true)}
@@ -469,13 +473,15 @@ export function MultiMatchPlay({
       >
         Voir le résultat du match 🏆
       </button>
-    ) : (
+    ) : pied === "suite" ? (
       <LancerLaSuite
         key={round.round}
         meneur={state.meneur}
         username={username}
         lancer={() => envoyer(lancerMancheSuivanteAction(matchId), "lancer la manche suivante")}
       />
+    ) : (
+      <p className="mt-8 text-sm text-muted-foreground">On compte les points de la manche…</p>
     );
 
   const roundThemeLabel = round.theme ? libelleDesMatieres(round.theme, (s) => themeNames.get(s)) : "Culture générale";

@@ -8,6 +8,7 @@ import {
   meneurDe,
   MULTI_MAX_JOUEURS,
   partieSArreteApresDepart,
+  piedDuClassement,
   plafondDe,
   peutLancerMancheSuivante,
   peutMenerLeReveal,
@@ -151,6 +152,27 @@ describe("lancer la manche suivante d'un Playoffs", () => {
     assert.equal(peutLancerMancheSuivante(classement, "hote", js(false), "b", REPLI_DU_REVEAL_MS + 1), true);
     assert.equal(peutLancerMancheSuivante(classement, "hote", js(true), "b", 1_000), true, "l'hôte parti, b mène");
     assert.equal(peutLancerMancheSuivante(classement, "hote", js(true), "hote", REPLI_DU_REVEAL_MS + 1), false);
+  });
+});
+
+describe("le pied du classement d'une manche", () => {
+  it("le résumé, dès que le match est décidé", () => {
+    assert.equal(piedDuClassement(["b"], "finished"), "resume");
+    assert.equal(piedDuClassement([], "finished"), "resume", "un tableau vide est une issue, pas une absence d'issue");
+  });
+
+  it("la manche suivante, quand le match a vu la manche finir sans être décidé", () => {
+    assert.equal(piedDuClassement(null, "finished"), "suite");
+    assert.equal(piedDuClassement(null, "abandoned"), "suite", "une manche abandonnée est jouée : elle compte et on enchaîne");
+  });
+
+  it("rien tant que le match n'a pas vu la manche finir", () => {
+    // Le cas qui refusait une poussée sur deux ou trois : le classement est à
+    // l'écran (la manche a son sondage) alors que le relevé du match la croit
+    // encore en cours, donc ne la compte pas — « Manche suivante » y était
+    // proposée sur un match déjà joué, et le serveur la refusait en silence.
+    assert.equal(piedDuClassement(null, "playing"), "attente");
+    assert.equal(piedDuClassement(null, null), "attente");
   });
 });
 

@@ -206,6 +206,46 @@ export function peutLancerMancheSuivante(
   return maintenantMs - manche.revealStartedAt.getTime() > REPLI_DU_REVEAL_MS;
 }
 
+/** Ce que le classement d'une manche propose en pied. */
+export type PiedDuClassement = "resume" | "suite" | "attente";
+
+/**
+ * Le pied du classement d'une manche de Playoffs : le résumé du match, le
+ * lancement de la manche suivante, ou ni l'un ni l'autre.
+ *
+ * Le troisième cas est toute la raison de cette fonction. Le classement
+ * s'affiche dès que LA MANCHE est finie — elle a son propre sondage —, tandis
+ * que « le match est-il joué » vient du sondage DU MATCH, jusqu'à une seconde
+ * plus tard. Dans cet intervalle le pied proposait « Manche suivante » sur un
+ * match déjà décidé : le serveur refuse sans un mot (voir lancerMancheSuivante,
+ * qui s'arrête sur l'issue du match), le bouton se grise trois secondes, et
+ * rien n'arrive. Le BO3 à trois du parcours cliquait dans cette fenêtre quatre
+ * fois sur dix — mesuré, dix exécutions seules —, puis attendait quarante
+ * secondes une manche qui ne viendrait jamais.
+ *
+ * Le même intervalle emportait la barre système : le match passé à `finished`,
+ * elle ne demande plus « Quitter la partie ? », si bien qu'« Aller au menu
+ * principal » quittait sans confirmation à côté d'un « Manche suivante » encore
+ * affiché. Une seule fenêtre, deux façons d'en tomber.
+ *
+ * `statutDeLaManche` est celui que porte l'état DU MATCH, pas celui de l'écran
+ * de la manche : tant que le match n'a pas vu la manche finir, il ne l'a pas
+ * comptée dans ses manches gagnées, et `vainqueurs` ne vaut donc rien. Les deux
+ * venant du même relevé, les lire ensemble suffit — aucun délai à régler, et
+ * aucun geste proposé qui soit déjà périmé.
+ *
+ * Les Playoffs du duel ont leurs trois branches depuis toujours (voir le pied
+ * de DuelMatchPlay, qui attend « Préparation de la manche suivante… ») : là-bas
+ * l'arbitre crée la manche d'avance et le bouton ne change que de vue, si bien
+ * que la question ne s'est jamais posée. Le mode à plusieurs, où la manche se
+ * lance, avait perdu la troisième.
+ */
+export function piedDuClassement(vainqueurs: string[] | null, statutDeLaManche: string | null): PiedDuClassement {
+  if (vainqueurs !== null) return "resume";
+  if (statutDeLaManche === "finished" || statutDeLaManche === "abandoned") return "suite";
+  return "attente";
+}
+
 /**
  * Le salon où « Rejoindre » sans code fait entrer : le plus récent où l'on a
  * sa place — qu'on y soit déjà, ou qu'il y reste une chaise.
