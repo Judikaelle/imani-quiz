@@ -274,12 +274,16 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
             status: "finished" as const,
             revealIndex: 0,
             revealStartedAt: nextWholeSecond(Date.now() + DEPART_DU_REVEAL_MS),
-            // Une royale s'arrête sur une élimination, pas sur la dernière
-            // question : la liste garde donc une queue jamais posée, que le
-            // projecteur ferait défiler à vide et que le classement noterait —
-            // saignée comprise, jusqu'à un podium à zéro partout. On la ramène
-            // à ce qui a été joué. Ce n'est pas réécrire l'historique : les
-            // questions retirées n'ont jamais été montrées à personne.
+            // Une royale s'arrête sur une élimination, ou sur la dernière
+            // question quand le vivier est à sec — les deux se distinguent
+            // par `finParElimination`. Seule la première laisse une queue
+            // jamais posée : la liste garde alors des questions qui suivaient
+            // le dernier tour joué, que le projecteur ferait défiler à vide et
+            // que le classement noterait — saignée comprise, jusqu'à un
+            // podium à zéro partout. On la ramène à ce qui a été joué ; ce
+            // n'est pas réécrire l'historique, ces questions n'ont jamais été
+            // montrées à personne. Sur un vivier à sec, `questionIds` s'arrête
+            // déjà à la dernière question jouée : rien à couper.
             ...(finParElimination ? { questionIds: p.questionIds.slice(0, p.currentIndex + 1) } : {}),
           }
         : {

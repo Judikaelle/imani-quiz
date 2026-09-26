@@ -32,7 +32,7 @@ de partie. Le Battle Royale se joue sur une seule question : es-tu encore là ?
 |---|---|---|
 | Le rythme | **Chrono fixe par question.** Qui n'a pas répondu à l'échéance est muet et perd une vie. | Attendre que tout le monde ait répondu : tenable à 4, intenable à 50 — un joueur distrait ferait attendre 49 personnes. |
 | Le transport | **Sondage aux charnières** (voir plus bas). | Le sondage continu à 1 Hz : 50 req/s et ~5 050 lignes lues par seconde. Le SSE : 50 connexions longues par partie sur l'offre gratuite, et toujours personne pour faire avancer le jeu. |
-| Le vivier épuisé | **On recharge en levant la fenêtre de non-répétition.** | Arrêter la partie sur une égalité : un Battle Royale sans dernier survivant. |
+| Le vivier épuisé | **On recharge en levant la fenêtre de non-répétition ENTRE parties**, et si le corpus du thème est entièrement posé dans la partie EN COURS, on arrête sur la question courante — à plusieurs survivants s'il le faut. | Rejouer une question déjà posée dans la même partie : la clé unique `partie_reponse(partie_id, username, question_id)` l'empêche structurellement — une deuxième réponse à la même question écraserait la première au lieu de s'y ajouter, ce qui fausserait le tour et non le répéterait. |
 | Les avatars | **Cinquante figures**, une par joueur. | Avatar + prénom (illisible à 36 px dans une colonne de 25) ; dix figures × cinq teintes (l'identité portée par la couleur seule). |
 | La résolution | **Un avatar après l'autre, cadence constante** (~0,25 s). | Une vague rapide avec arrêt sur les blessés. Coût assumé : ~12,5 s par question à 50 joueurs. |
 
@@ -150,10 +150,19 @@ doit répondre `finished` et non `abandoned` en royale : elle dit déjà « il n
 reste plus qu'une personne », c'est la bonne forme au mauvais verdict.
 
 **Le vivier borne « illimité » dans les faits** : ~2 900 questions toutes
-matières, 100 à 200 sur une seule. À l'épuisement on recharge en levant
-`DUEL_NO_REPEAT_SESSIONS` — à ce stade il reste une poignée de survivants qui ont
-vu ces questions il y a une heure, et une partie qui ne s'arrête jamais est pire
-qu'une question revue.
+matières, 100 à 200 sur une seule. `lotHorsPartie`
+([`lib/duel/question-pool.ts`](../../../lib/duel/question-pool.ts)) lève la
+fenêtre de non-répétition ENTRE parties — une poignée de survivants qui ont vu
+ces questions il y a une heure en reverra, ce qui reste moins grave qu'une
+partie qui ne s'arrête jamais — mais exclut toujours tout ce que la partie EN
+COURS porte déjà dans `question_ids`, posé ou pas encore : dans une même
+partie, rejouer casserait le tour plutôt que de le répéter, la clé unique
+`partie_reponse(partie_id, username, question_id)` ne laisse pas le choix.
+Quand le corpus du thème est ainsi entièrement épuisé dans la partie,
+`lotHorsPartie` rend un lot vide et la partie se termine sur la question en
+cours (`finParElimination || suivante >= questionIds.length` dans
+`arbitrerPartie`), éventuellement à plusieurs survivants : un Battle Royale
+sans dernier debout, préféré à une question rejouée dans le même tour.
 
 ## L'écran
 
