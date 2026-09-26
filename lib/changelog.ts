@@ -144,6 +144,10 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "correctif",
+        text: "**La liste des musiques qui n'arrive pas ne laisse plus de trace dans le journal des erreurs.** Ce composant vit dans la mise en page du menu, donc sa requête part à chaque connexion — et repart en vol quand on quitte l'écran. Sans filet, Firefox la rejetait&nbsp;: quatre-vingt-sept lignes de « NetworkError » à pile vide dans la table des erreurs, au point qu'une enquête sur une panne de l'Entraînement a pris ce bruit pour sa meilleure piste. Une garde de dépôt vérifie désormais que toute requête du navigateur dit quoi faire quand elle rate.",
+      },
+      {
+        kind: "correctif",
         text: "**Playoffs à plusieurs&nbsp;: plus de « Manche suivante » sur un match déjà joué.** Entre la fin d'une manche et la seconde où le match s'en aperçoit, le classement proposait de lancer la suivante alors que le match était décidé&nbsp;: le bouton se grisait trois secondes et rien n'arrivait — et passer par le menu principal à cet instant quittait la partie sans demander confirmation. Le pied du classement lisait un état venu d'un autre relevé que celui qui l'avait fait apparaître&nbsp;; il attend maintenant que le match ait compté la manche avant de proposer quoi que ce soit.",
       },
       {

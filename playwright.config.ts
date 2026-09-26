@@ -90,7 +90,15 @@ export default defineConfig({
   expect: { timeout: 15_000 },
   use: {
     baseURL: "http://127.0.0.1:3210",
-    trace: "retain-on-failure",
+    /*
+     * La chronologie d'un échec, pas son film.
+     *
+     * `retain-on-failure` ENREGISTRE pour les cent soixante-deux exécutions et
+     * ne jette qu'après coup : le screencast est donc payé sur chaque parcours
+     * vert. Les instantanés du DOM et le journal des actions restent — c'est
+     * ce dont les enquêtes de ce dépôt se sont servies, jamais des images.
+     */
+    trace: { mode: "retain-on-failure", screenshots: false },
     // La trace suffit à comprendre un échec, et elle est déjà gardée : une
     // vidéo par parcours raté coûterait des dizaines de mégaoctets sur le
     // poste, là où la CI les jetait après coup.

@@ -33,6 +33,14 @@ export function MenuMusic() {
       .then((data: { menu?: string[] }) => {
         const menu = data.menu ?? [];
         setMenuTrack(menu.length ? menu[Math.floor(Math.random() * menu.length)] : null);
+      })
+      .catch(() => {
+        // Pas de musique : le jeu se joue très bien sans. Et surtout, la
+        // requête est encore en vol quand on quitte l'écran — ce composant
+        // vit dans la mise en page du menu, donc à chaque connexion. Sans ce
+        // filet, Firefox rejetait, le rapporteur d'erreurs envoyait, et la
+        // table des erreurs accumulait quatre-vingt-sept « NetworkError » à
+        // pile vide qui masquaient les vraies pannes.
       });
   }, []);
 
