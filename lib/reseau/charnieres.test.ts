@@ -4,7 +4,13 @@ import { describe, it } from "node:test";
 import { BORNES } from "@/lib/duel/bornes";
 import { lectureDe } from "@/lib/duel/lecture";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
-import { AVANCE_DU_MENEUR_MS, GIGUE_DE_CHARNIERE_MS, dureeDuBalayage, prochainDelaiDeRoyale } from "@/lib/multi/royale";
+import {
+  AVANCE_DU_MENEUR_MS,
+  DUREE_DE_REVELATION_MS,
+  dureeDuBalayage,
+  GIGUE_DE_CHARNIERE_MS,
+  prochainDelaiDeRoyale,
+} from "@/lib/multi/royale";
 import { plafondDe } from "@/lib/multi/regles";
 import type { SessionQuestion } from "@/lib/quiz/queries";
 import { DELAI_MAX_MS, delaiApres } from "@/lib/reseau/sondage";
@@ -35,7 +41,10 @@ function pireDelaiLegitime(): number {
   const question = { question: "x".repeat(20_000), choices: [], image: null } as unknown as SessionQuestion;
 
   const limitMsPire = questionTimerSeconds(question, BASE_TIMER_MAX_S) * 1000;
-  const elapsedMsPire = -(dureeDuBalayage(plafondDe("royale")) + lectureDe(question.question));
+  // La révélation est réservée devant le balayage par jeu.ts : sans elle dans ce
+  // modèle, le pire écoulé serait sous-estimé de sa durée, et ce canari
+  // épinglerait un nombre que la production ne peut plus atteindre.
+  const elapsedMsPire = -(DUREE_DE_REVELATION_MS + dureeDuBalayage(plafondDe("royale")) + lectureDe(question.question));
   // floor(x * GIGUE_DE_CHARNIERE_MS) avec x < 1 atteint au plus GIGUE - 1.
   const gigueMsPire = AVANCE_DU_MENEUR_MS + GIGUE_DE_CHARNIERE_MS - 1;
 
@@ -90,7 +99,7 @@ describe("delaiDeCharniere", () => {
 
   it("garde le plafond au-dessus du pire délai que prochainDelaiDeRoyale puisse rendre", () => {
     // Recomposé à partir des vraies fonctions et constantes plutôt que codé
-    // en dur (165 199 ms aujourd'hui, voir la docstring de
+    // en dur (166 299 ms aujourd'hui, voir la docstring de
     // PLAFOND_DE_CHARNIERE_MS) : c'est le seul filet qui dirait quelque chose
     // si un chrono ou un effectif changeaient. Mais une INÉGALITÉ, avec plus
     // de soixante secondes de marge : elle ne dirait rien d'un pire cas qui
@@ -102,20 +111,19 @@ describe("delaiDeCharniere", () => {
     );
   });
 
-  it("canari — le pire délai légitime vaut exactement 165 199 ms aujourd'hui", () => {
+  it("canari — le pire délai légitime vaut exactement 166 299 ms aujourd'hui", () => {
     // Le test précédent ne peut rougir que si le pire cas DÉPASSE le plafond
     // (240 000 ms) : une marge de plus de soixante secondes, dans laquelle
-    // MAX_TIMER_FACTOR, plafondDe("royale"), PLAFOND_DU_BALAYAGE_MS ou les
-    // constantes de frappe peuvent bouger sans qu'aucun test ne le remarque —
-    // alors que le chiffre
-    // écrit dans la docstring de PLAFOND_DE_CHARNIERE_MS (165 199 ms) devient
-    // faux dès qu'une seule d'entre elles change. Cette égalité-ci est le
+    // MAX_TIMER_FACTOR, plafondDe("royale"), PLAFOND_DU_BALAYAGE_MS,
+    // DUREE_DE_REVELATION_MS ou les constantes de frappe peuvent bouger sans qu'aucun test ne le remarque —
+    // alors que le chiffre écrit dans la docstring de PLAFOND_DE_CHARNIERE_MS
+    // devient faux dès qu'une seule d'entre elles change. Cette égalité-ci est le
     // filet qui manquait : elle rougit sur le premier cran, et c'est ELLE
     // qu'il faut relire — pour recalculer et réécrire la docstring à la
     // main — plutôt que la docstring qu'il faudrait deviner périmée.
     assert.equal(
       pireDelaiLegitime(),
-      165_199,
+      166_299,
       "le pire délai légitime a changé : recalcule-le et mets à jour la docstring de PLAFOND_DE_CHARNIERE_MS",
     );
   });

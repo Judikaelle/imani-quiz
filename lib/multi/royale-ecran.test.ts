@@ -17,9 +17,11 @@ import {
   figuresDeRoyale,
   ligneDeGrilleRoyale,
   type LigneDeGrilleRoyale,
+  palierDeRoyale,
   prochainDelaiDeRoyalePourCharge,
   sondageDeRoyaleActif,
   tableDeRoyale,
+  tempsDeRoyale,
   tourDeRoyale,
   urlDeRoyale,
 } from "@/lib/multi/royale-ecran";
@@ -617,5 +619,68 @@ describe("figuresDeRoyale", () => {
         `à ${tombes} tombés, la grille ne garde plus son ordre d'arrivée`,
       );
     }
+  });
+});
+
+describe("le palier d'une royale", () => {
+  it("donne le portrait tant que la table tient dans une colonne", () => {
+    // Le palier suit LES SURVIVANTS et non le plafond : c'est ce qui fait
+    // grandir les figures à mesure que le champ se vide.
+    assert.equal(palierDeRoyale(2), "portrait");
+    assert.equal(palierDeRoyale(8), "portrait");
+    assert.equal(palierDeRoyale(12), "portrait");
+  });
+
+  it("passe à la carte de treize à vingt-huit", () => {
+    assert.equal(palierDeRoyale(13), "carte");
+    assert.equal(palierDeRoyale(22), "carte");
+    assert.equal(palierDeRoyale(28), "carte");
+  });
+
+  it("passe à la pastille au-delà, jusqu'au plafond", () => {
+    assert.equal(palierDeRoyale(29), "pastille");
+    assert.equal(palierDeRoyale(50), "pastille");
+  });
+
+  it("tient les effectifs qu'une partie finie ou vide peut rendre", () => {
+    // Zéro est réel : une royale peut finir sans personne debout, et l'écran
+    // se dessine quand même.
+    assert.equal(palierDeRoyale(0), "portrait");
+    assert.equal(palierDeRoyale(-4), "portrait");
+    // Au-delà du plafond, on ne casse pas : on reste au plus dense.
+    assert.equal(palierDeRoyale(500), "pastille");
+  });
+});
+
+describe("le temps d'une question de royale", () => {
+  // `balayageElapsedMs` NÉGATIF est la fenêtre de révélation : le serveur date
+  // la question suivante en réservant DUREE_DE_REVELATION_MS avant le balayage,
+  // donc ce champ part sous zéro et le franchit quand la grille commence.
+  it("montre la révélation avant que la grille ne balaie", () => {
+    assert.equal(tempsDeRoyale(-5_000, -900, 4_000), "revelation");
+    assert.equal(tempsDeRoyale(-5_000, -1, 4_000), "revelation");
+  });
+
+  it("montre la grille pendant tout le balayage", () => {
+    assert.equal(tempsDeRoyale(-4_000, 0, 4_000), "grille");
+    assert.equal(tempsDeRoyale(-2_000, 2_000, 4_000), "grille");
+    assert.equal(tempsDeRoyale(-1_000, 3_999, 4_000), "grille");
+  });
+
+  it("rend l'écran à la question dès le balayage fini", () => {
+    assert.equal(tempsDeRoyale(-800, 4_000, 4_000), "lecture");
+    assert.equal(tempsDeRoyale(-1, 4_500, 4_000), "lecture");
+  });
+
+  it("passe à la réponse quand le chrono part", () => {
+    assert.equal(tempsDeRoyale(0, 5_000, 4_000), "reponse");
+    assert.equal(tempsDeRoyale(9_000, 14_000, 4_000), "reponse");
+  });
+
+  it("ne montre ni révélation ni grille quand il n'y a rien à balayer", () => {
+    // L'état vivant : pas de résolution en main, donc aucun tour à rejouer.
+    // Sans cette garde, la première question s'ouvrirait sur une grille vide.
+    assert.equal(tempsDeRoyale(-2_000, -2_000, 0), "lecture");
+    assert.equal(tempsDeRoyale(3_000, 3_000, 0), "reponse");
   });
 });

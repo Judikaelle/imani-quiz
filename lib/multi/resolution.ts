@@ -11,6 +11,7 @@ import { DEPART_DU_REVEAL_MS, doitArbitrerMulti, meneurDe, plafondDe } from "@/l
 import {
   cadenceDuBalayage,
   classementRoyale,
+  DUREE_DE_REVELATION_MS,
   dureeDuBalayage,
   estElimine,
   gigueDeCharniere,
@@ -294,7 +295,13 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
     // pire balayage possible (cinquante joueurs) et la plus longue lecture
     // qu'un énoncé puisse jamais imposer — le temps que la charnière suivante
     // peut mettre à s'ouvrir avant que quiconque ne reparle au serveur.
-    const plafondDansMs = limitMs + MARGE_DE_CHARNIERE_MS + gigue + dureeDuBalayage(plafondDe("royale")) + LECTURE_MAX_MS;
+    const plafondDansMs =
+      limitMs +
+      MARGE_DE_CHARNIERE_MS +
+      gigue +
+      DUREE_DE_REVELATION_MS +
+      dureeDuBalayage(plafondDe("royale")) +
+      LECTURE_MAX_MS;
     return {
       quoi: "pas-encore",
       // DEUX BRANCHES, ET ELLES NE VISENT PAS LA MÊME CHOSE.

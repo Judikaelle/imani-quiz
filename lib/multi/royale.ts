@@ -273,6 +273,27 @@ export const CADENCE_DU_BALAYAGE_MS = 250;
 export const PLAFOND_DU_BALAYAGE_MS = 4_000;
 
 /**
+ * Le temps que la bonne réponse reste à l'écran, entre la fin d'une question et
+ * le balayage de la grille.
+ *
+ * LA ROYALE ÉTAIT LE SEUL MODE SANS RÉVÉLATION : l'Entraînement corrige sur
+ * place, le Duel et le Multijoueur ont leur projecteur, et ici le seul verdict
+ * était un cœur en moins. `solution` et `parChoix` voyageaient dans chaque
+ * charge de charnière sans qu'aucun composant ne les lise.
+ *
+ * Le serveur date la question suivante en réservant ce temps AVANT le balayage,
+ * et c'est tout ce qu'il a à faire : côté client, la fenêtre de révélation est
+ * exactement l'intervalle où `balayageElapsedMs` est négatif (voir
+ * `tempsDeRoyale`). Aucune constante n'est donc relue de l'autre côté, et les
+ * deux ne peuvent pas se désaccorder.
+ *
+ * Il s'ajoute à chaque entre-deux-questions : à deux joueurs la fenêtre passe
+ * de 0,5 à 1,6 s de balayage et de révélation, à cinquante elle tombe de 12,5 à
+ * 5,1 s — la borne du balayage rend bien plus qu'elle ne coûte dès la vingtaine.
+ */
+export const DUREE_DE_REVELATION_MS = 1_100;
+
+/**
  * Le pas du balayage pour cet effectif.
  *
  * 250 ms tant que le total tient sous la borne — soit jusqu'à seize figures,
