@@ -12,7 +12,7 @@ import { questionTimerSeconds } from "@/lib/duel/scoring";
 import { CARACTERES, caractereDe, estBot, usernameDuBot } from "./bots";
 import { etatDePartiePourLecteur } from "./etat";
 import { arbitrerPartie, miserMulti, repondreMulti } from "./jeu";
-import { type ModeDePartie, MULTI_MAX_JOUEURS, plafondDe } from "./regles";
+import { MULTI_MAX_JOUEURS, plafondDe } from "./regles";
 import { dureeDuBalayage, REPLI_D_ARBITRAGE_ROYALE_MS } from "./royale";
 import { creerPartie, lancerPartie, membreDe, quitterPartie, rejoindreDernierePartie, rejoindrePartie } from "./salle";
 
@@ -82,10 +82,25 @@ describe("creerPartie — des réglages bornés", () => {
 });
 
 /**
- * Les bots d'une royale, et c'est le verrou du mode : sans cinquante à table,
- * aucun parcours ne peut éprouver l'écran, et personne ne réunira cinquante
- * personnes pour vérifier un correctif.
+ * Un `mode` que le jeu ne connaît pas, à la création.
+ *
+ * Un seul test, et c'est délibéré : le repli de `plafondDe` protège déjà
+ * TOUT ce qui se compte (le plafond du salon, les bornes de bots, l'entrée),
+ * et son propre test unitaire l'épingle en l'appelant directement. Les tests
+ * d'entrée et de bots écrits ici passaient donc au vert sans ce correctif-ci
+ * — mesuré — et ont été retirés plutôt que de rassurer pour rien.
+ *
+ * Ce qu'il reste à garder est la VALEUR ÉCRITE, que rien d'autre ne couvre :
+ * sans normalisation à la création, le mot inventé s'installe dans la colonne
+ * pour la vie de la partie.
  */
+describe("creerPartie — un mode que le jeu ne connaît pas", () => {
+  it("l'écrit `classique` en base, pour que rien en aval n'ait à le rattraper", async () => {
+    const { id } = await creerPartie(HOTE, { count: 3, mode: "royale-bis" as never });
+    assert.equal((await lirePartie(id)).modeDeJeu, "classique");
+  });
+});
+
 describe("creerPartie — les exemplaires de bots d'une royale", () => {
   it("assoit cinquante joueurs, l'hôte et quarante-neuf bots", async () => {
     const { id } = await creerPartie(HOTE, { count: 3, mode: "royale", bots: 49 });
@@ -116,36 +131,6 @@ describe("creerPartie — les exemplaires de bots d'une royale", () => {
     const figures = assis.map((j) => j.avatar).filter((a): a is string => a !== null);
     assert.equal(figures.length, plafondDe("royale") - 1);
     assert.equal(new Set(figures).size, figures.length, `figures répétées : ${figures.join(", ")}`);
-  });
-});
-
-describe("un salon en mode inconnu n'ouvre pas un plafond illimité", () => {
-  it("n'accepte pas plus de joueurs que le classique — le cinquième trou, trouvé après le brief", async () => {
-    // creerPartieAction est une action serveur : rien ne l'empêche d'être
-    // appelée avec un `mode` que ModeDePartie ne prévoit pas. Avant le
-    // correctif, `plafondDe(mode)` rendait `undefined` et
-    // `joueurs.length >= undefined` ne fermait jamais la porte.
-    const modeInconnu = "n'importe-quoi" as unknown as ModeDePartie;
-    const { id, code } = await creerPartie(HOTE, { count: 3, mode: modeInconnu });
-    await Promise.all(Array.from({ length: 14 }, (_, i) => rejoindrePartie(code, `demo:M${i}|w${i}${i}${i}`)));
-    const assis = await db.select().from(partieJoueur).where(eq(partieJoueur.partieId, id)).all();
-    assert.equal(assis.length, plafondDe("classique"), "un mode inconnu a laissé asseoir plus que le classique");
-  });
-});
-
-describe("creerPartie — un mode inventé n'atterrit pas en base", () => {
-  it("retombe sur classique plutôt que d'écrire la chaîne reçue dans mode_de_jeu", async () => {
-    // Le trou voisin de celui du test ci-dessus, et pas le même : plafondDe
-    // ferme déjà le DÉGÂT (un plafond illimité) sans fermer l'ENTRÉE — rien
-    // n'empêchait encore la chaîne elle-même de s'écrire telle quelle dans la
-    // colonne mode_de_jeu. Une création est une action serveur, appelable
-    // avec n'importe quelle valeur (voir le commentaire de BORNES dans
-    // lib/duel/bornes.ts) ; même raisonnement que borner() pour les autres
-    // réglages de création.
-    const modeInconnu = "n'importe-quoi" as unknown as ModeDePartie;
-    const { id } = await creerPartie(HOTE, { count: 3, mode: modeInconnu });
-    const p = await lirePartie(id);
-    assert.equal(p.modeDeJeu, "classique", "un mode inventé a été écrit tel quel dans mode_de_jeu");
   });
 });
 
