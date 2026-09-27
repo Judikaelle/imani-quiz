@@ -1,0 +1,264 @@
+import assert from "node:assert/strict";
+import { after, before, describe, it } from "node:test";
+import { and, eq } from "drizzle-orm";
+import type { DrizzleDb } from "@/lib/db/client";
+import { partie, partieJoueur, partieReponse } from "@/lib/db/schema";
+import { getQuestionsByIds } from "@/lib/duel/question-pool";
+import { questionTimerSeconds } from "@/lib/duel/scoring";
+import { useTestDb } from "@/lib/test-support/db";
+import { lireResolution } from "./resolution";
+import {
+  AVANCE_DU_MENEUR_MS,
+  GIGUE_DE_CHARNIERE_MS,
+  MARGE_DE_CHARNIERE_MS,
+  REPLI_D_ARBITRAGE_ROYALE_MS,
+} from "./royale";
+import { creerPartie, lancerPartie, rejoindrePartie } from "./salle";
+
+const HOTE = "demo:Pierre|aaa111";
+const INVITE = "demo:Tony|bbb222";
+const TIERS = "demo:Zoe|ccc333";
+
+let db: DrizzleDb;
+let cleanup: () => void;
+before(async () => {
+  ({ db, cleanup } = await useTestDb());
+});
+after(() => cleanup());
+
+const lirePartie = async (id: string) => (await db.select().from(partie).where(eq(partie.id, id)).get())!;
+
+async function limiteDe(id: string) {
+  const p = await lirePartie(id);
+  const qid = p.questionIds[p.currentIndex];
+  return questionTimerSeconds((await getQuestionsByIds([qid])).get(qid) ?? null, p.timerSeconds) * 1000;
+}
+
+const reculer = (id: string, ms: number) =>
+  db.update(partie).set({ questionStartedAt: new Date(Date.now() - ms) }).where(eq(partie.id, id)).run();
+
+/** Une royale à trois, lancée, première question ouverte depuis une seconde. */
+async function royale(vies = 3) {
+  const { id, code } = await creerPartie(HOTE, { count: 6, mode: "royale", viesInitiales: vies });
+  await rejoindrePartie(code, INVITE);
+  await rejoindrePartie(code, TIERS);
+  await lancerPartie(id, HOTE);
+  await reculer(id, 1_000);
+  return { id, questionId: (await lirePartie(id)).questionIds[0] };
+}
+
+const repondre = (id: string, questionId: string, username: string, correct: boolean, choice: string) =>
+  db
+    .insert(partieReponse)
+    .values({ partieId: id, username, questionId, correct, choice, answeredAtMs: 500, confidence: null })
+    .run();
+
+/**
+ * Deux questions de démonstration choisies pour leur longueur, et c'est tout
+ * leur intérêt : `questionTimerSeconds` étire le chrono au-delà de quatre-vingt-dix
+ * caractères, et sept des trente questions du lot seulement dépassent la base.
+ * Sur le tirage au hasard de `royale()`, une assertion sur le chrono de la
+ * question suivante ne distinguerait donc le chrono étiré de celui du salon
+ * qu'une exécution sur quatre.
+ *
+ * `LONGUE` vaut 17 s pour une base de 15, `COURTE` reste à 15.
+ */
+const LONGUE = "demo-21";
+const COURTE = "demo-1";
+
+/** Fixe les deux premières questions, sans toucher à la queue tirée au hasard. */
+async function fixerLesDeuxPremieres(id: string) {
+  const queue = (await lirePartie(id)).questionIds.filter((q) => q !== COURTE && q !== LONGUE);
+  await db
+    .update(partie)
+    .set({ questionIds: [COURTE, LONGUE, ...queue] })
+    .where(eq(partie.id, id))
+    .run();
+}
+
+describe("la résolution d'un tour", () => {
+  it("rend le sort de tout le monde, l'ordre du balayage et la question suivante", async () => {
+    const { id } = await royale(3);
+    await fixerLesDeuxPremieres(id);
+    const questionId = COURTE;
+    await repondre(id, questionId, HOTE, true, "A");
+    await repondre(id, questionId, INVITE, false, "B");
+    // Zoé se tait : le silence coûte la même chose qu'une erreur.
+    await reculer(id, (await limiteDe(id)) + 1_000);
+
+    const lu = await lireResolution(id, HOTE, 0);
+    if (lu.quoi !== "resolution") return assert.fail(`attendu une résolution, reçu ${lu.quoi}`);
+    const r = lu.resolution;
+
+    assert.equal(r.tour, 0);
+    assert.equal(r.questionId, questionId);
+    assert.equal(r.meneur, HOTE, "la charge ne dit pas qui arbitrera la prochaine charnière");
+    assert.ok(r.solution.length > 0, "la solution n'est pas dite");
+    assert.deepEqual(r.parChoix, { A: 1, B: 1 });
+
+    const sort = (u: string) => r.sorts.find((s) => s.username === u)!;
+    assert.deepEqual(
+      { aRepondu: sort(HOTE).aRepondu, juste: sort(HOTE).juste, viesAvant: sort(HOTE).viesAvant, viesApres: sort(HOTE).viesApres },
+      { aRepondu: true, juste: true, viesAvant: 3, viesApres: 3 },
+    );
+    assert.deepEqual(
+      { aRepondu: sort(INVITE).aRepondu, juste: sort(INVITE).juste, viesAvant: sort(INVITE).viesAvant, viesApres: sort(INVITE).viesApres },
+      { aRepondu: true, juste: false, viesAvant: 3, viesApres: 2 },
+    );
+    assert.equal(sort(TIERS).aRepondu, false, "le silence doit se distinguer d'une erreur");
+    assert.equal(sort(TIERS).viesApres, 2);
+
+    assert.deepEqual(r.ordre, [HOTE, INVITE, TIERS], "l'ordre du balayage n'est pas celui de la salle");
+    assert.equal(r.cadenceMs, 250);
+    assert.ok(r.suite.quoi === "question" && r.suite.index === 1, "la question suivante ne voyage pas avec la résolution");
+    if (r.suite.quoi === "question") {
+      assert.ok(r.suite.elapsedMs < 0, "le chrono de la question suivante a déjà commencé");
+      assert.ok(!("answer" in r.suite.question), "la question suivante voyage avec sa solution");
+      // Le chrono ÉTIRÉ de CETTE question-là, recalculé depuis la base plutôt
+      // qu'écrit en dur : le tirage change d'une exécution à l'autre. Servir
+      // celui du salon ferait afficher, à chaque question de royale après la
+      // première, un décompte qui ne tombe pas sur sa fermeture.
+      const apres = await lirePartie(id);
+      const idSuivante = apres.questionIds[r.suite.index];
+      const suivante = (await getQuestionsByIds([idSuivante])).get(idSuivante)!;
+      assert.equal(
+        r.suite.timerSeconds,
+        Math.round(questionTimerSeconds(suivante, apres.timerSeconds)),
+        "le chrono servi n'est pas celui de la question suivante",
+      );
+      // Et il est bien ÉTIRÉ, pas recopié du salon. C'est LONGUE qui rend cette
+      // assertion possible à chaque exécution : sans elle, servir
+      // `partie.timerSeconds` passerait trois fois sur quatre.
+      assert.ok(
+        r.suite.timerSeconds > apres.timerSeconds,
+        `le chrono servi (${r.suite.timerSeconds} s) n'est pas étiré au-delà de celui du salon (${apres.timerSeconds} s)`,
+      );
+    }
+    // Négatif jusqu'à une seconde, et c'est la convention : le départ de la
+    // question suivante est arrondi à la seconde pleine par nextWholeSecond,
+    // et l'ancre du balayage est ce départ moins la lecture et le balayage.
+    // Le client attend donc ce reliquat au lieu de rattraper — mieux vaut un
+    // souffle immobile qu'une grille qui démarre en cours de route.
+    assert.ok(
+      r.balayageElapsedMs > -1_000 && r.balayageElapsedMs < 1_000,
+      `le balayage est daté à ${r.balayageElapsedMs} ms`,
+    );
+  });
+
+  it("met en scène qui vient de tomber, et laisse gris qui était déjà tombé", async () => {
+    const { id, questionId } = await royale(1);
+    await db
+      .update(partieJoueur)
+      .set({ vies: 0, elimineAuTour: -1 })
+      .where(and(eq(partieJoueur.partieId, id), eq(partieJoueur.username, TIERS)))
+      .run();
+    await repondre(id, questionId, HOTE, true, "A");
+    await reculer(id, (await limiteDe(id)) + 1_000);
+
+    const lu = await lireResolution(id, HOTE, 0);
+    if (lu.quoi !== "resolution") return assert.fail(`attendu une résolution, reçu ${lu.quoi}`);
+    const sort = (u: string) => lu.resolution.sorts.find((s) => s.username === u)!;
+    assert.equal(sort(INVITE).elimineIci, true, "celui qui vient de tomber n'est pas signalé");
+    assert.equal(sort(TIERS).spectateur, true, "celui qui regardait déjà est remis en scène");
+    assert.ok(!lu.resolution.ordre.includes(TIERS), "un éliminé d'avant est encore dans le balayage");
+    // INVITE tombe ici et TIERS était déjà tombé : Pierre reste seul debout, et
+    // la partie se termine sur cette question. C'est la fin du mode, et elle
+    // n'est asserie nulle part ailleurs.
+    assert.equal(lu.resolution.suite.quoi, "fin", "une royale close par élimination annonce encore une question");
+    if (lu.resolution.suite.quoi === "fin") {
+      assert.deepEqual(lu.resolution.suite.vainqueurs, [HOTE], "le dernier debout n'est pas dit vainqueur");
+    }
+  });
+
+  it("dit « pas encore » tant que la question n'est pas fermée, et quand redemander", async () => {
+    const { id } = await royale(3);
+    const lu = await lireResolution(id, HOTE, 0);
+    if (lu.quoi !== "pas-encore") return assert.fail(`attendu « pas encore », reçu ${lu.quoi}`);
+    assert.ok(
+      lu.dansMs >= MARGE_DE_CHARNIERE_MS &&
+        lu.dansMs <= REPLI_D_ARBITRAGE_ROYALE_MS + AVANCE_DU_MENEUR_MS + GIGUE_DE_CHARNIERE_MS,
+      `dansMs vaut ${lu.dansMs}`,
+    );
+
+    // La gigue du DEMANDEUR est dans le délai rendu, et c'est elle qui évite
+    // quarante-neuf demandes dans la même milliseconde. Vue sans tirage : au
+    // même instant, le meneur reçoit exactement le repli — sa gigue est nulle
+    // et le plafond du `min` l'y ramène — et un non-meneur reçoit strictement
+    // plus, sa gigue valant au moins AVANCE_DU_MENEUR_MS. Comparer deux
+    // non-meneurs entre eux serait capricieux : le `partieId` est tiré à chaque
+    // exécution, et deux gigues peuvent coïncider.
+    assert.equal(lu.dansMs, REPLI_D_ARBITRAGE_ROYALE_MS, "le meneur n'est pas renvoyé au repli d'arbitrage");
+    const suiveur = await lireResolution(id, INVITE, 0);
+    if (suiveur.quoi !== "pas-encore") return assert.fail(`attendu « pas encore », reçu ${suiveur.quoi}`);
+    assert.ok(
+      suiveur.dansMs > lu.dansMs,
+      `un non-meneur revient en même temps que le meneur (${suiveur.dansMs} ms contre ${lu.dansMs} ms)`,
+    );
+  });
+
+  it("n'arbitre pas pour un non-meneur avant le repli", async () => {
+    // Le meneur arbitre à la charnière, les quarante-neuf autres lisent :
+    // c'est tout le gain du mécanisme.
+    const { id } = await royale(3);
+    await reculer(id, (await limiteDe(id)) + 1_000);
+    const lu = await lireResolution(id, INVITE, 0);
+    assert.equal(lu.quoi, "pas-encore", "un non-meneur a arbitré à la charnière");
+    assert.equal((await lirePartie(id)).currentIndex, 0);
+  });
+
+  it("renvoie au direct un client trop en retard, sans balayage à rejouer", async () => {
+    // dernier_tour_perdu ne porte qu'un tour : un balayage manqué ne se
+    // reconstruit pas, et il ne doit pas s'essayer.
+    const { id, questionId } = await royale(3);
+    await repondre(id, questionId, HOTE, true, "A");
+    await reculer(id, (await limiteDe(id)) + 1_000);
+    await lireResolution(id, HOTE, 0);
+    await reculer(id, (await limiteDe(id)) + 1_000);
+    await lireResolution(id, HOTE, 1);
+
+    const lu = await lireResolution(id, HOTE, 0);
+    if (lu.quoi !== "trop-tard") return assert.fail(`attendu « trop tard », reçu ${lu.quoi}`);
+    assert.equal(lu.etat.currentIndex, 2, "l'état rendu n'est pas le direct");
+  });
+
+  it("refuse qui n'est pas de la salle, et ignore une partie classique", async () => {
+    const { id } = await royale(3);
+    assert.equal((await lireResolution(id, "demo:Inconnu|zzz999", 0)).quoi, "interdit");
+
+    const { id: classique, code } = await creerPartie(HOTE, { count: 3 });
+    await rejoindrePartie(code, INVITE);
+    await lancerPartie(classique, HOTE);
+    assert.equal((await lireResolution(classique, HOTE, 0)).quoi, "introuvable", "la route de la royale sert une partie classique");
+  });
+
+  it("refuse un tour qui n'est pas un rang de question", async () => {
+    // Sur une partie fraîche, `dernierFerme` vaut -1 : un tour de -1 tombait
+    // pile sur l'égalité, et `questionIds[-1]` menait `undefined` jusqu'à
+    // getQuestionsByIds, qui jette sur un startsWith — une 500 sur l'adresse
+    // qui appellera ça.
+    const { id } = await royale(3);
+    for (const tour of [-1, -2, 1.5, Number.NaN, Number.POSITIVE_INFINITY]) {
+      assert.equal((await lireResolution(id, HOTE, tour)).quoi, "introuvable", `le tour ${tour} n'est pas refusé`);
+    }
+  });
+
+  it("ne termine pas une partie en cours dont la question suivante est introuvable", async () => {
+    // La base de contenu appartient à Hyphe et se lit seulement : une ligne
+    // peut disparaître sous nos pieds. Le discriminant de `suite` étant la
+    // présence de l'énoncé suivant et non le statut, la charge annonçait alors
+    // une fin de partie — vainqueurs nommés — sur une partie encore en cours,
+    // et l'écran l'aurait terminée pour tout le monde.
+    const { id, questionId } = await royale(3);
+    await db
+      .update(partie)
+      .set({ questionIds: [questionId, "demo-jamais-ecrite"] })
+      .where(eq(partie.id, id))
+      .run();
+    await repondre(id, questionId, HOTE, true, "A");
+    await reculer(id, (await limiteDe(id)) + 1_000);
+
+    const lu = await lireResolution(id, HOTE, 0);
+    assert.equal((await lirePartie(id)).status, "playing", "la partie s'est arrêtée : ce n'est plus le cas visé");
+    assert.equal(lu.quoi, "introuvable", "une question suivante introuvable passe pour une fin de partie");
+  });
+});
