@@ -16,6 +16,7 @@ import { useEffetsDuJeu } from "@/components/quiz/duel-sounds";
 import { MusiqueDuDuel } from "@/components/quiz/musique-du-duel";
 import { TourDeQuestion } from "@/components/quiz/tour-de-question";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
+import { ColonnesDeRoyale } from "@/components/royale/colonnes-de-royale";
 import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
 import { LoadingScreen } from "@/components/ui/loading-screen";
 import { AVATAR_KEY, avatarEmoji } from "@/lib/duel/avatars";
@@ -25,12 +26,14 @@ import { caractereDe, estBot } from "@/lib/multi/bots";
 import type { EtatDePartie } from "@/lib/multi/etat";
 import { consequenceDuDepart, MULTI_MIN_JOUEURS, plafondDe } from "@/lib/multi/regles";
 import type { ChargeDeRoyale, ReponseDeRoyale, ResolutionDeTour } from "@/lib/multi/resolution";
-import { MARGE_DE_CHARNIERE_MS, type RangDeRoyale } from "@/lib/multi/royale";
+import { CADENCE_DU_BALAYAGE_MS, MARGE_DE_CHARNIERE_MS, type RangDeRoyale } from "@/lib/multi/royale";
 import {
   ancreDeRoyale,
+  avatarsTombes,
   type EcranDeRoyale,
   ecranDeRoyale,
   effetDeLaCharge,
+  figuresDeRoyale,
   type LigneDeGrilleRoyale,
   prochainDelaiDeRoyalePourCharge,
   sondageDeRoyaleActif,
@@ -110,10 +113,22 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   // constant près ; deux horloges seraient deux vérités qui dérivent.
   const { cle, ancreMs, decalageMs } = ancreDeRoyale(etat, resolution);
   const elapsedMs = useHorlogePartagee(ancreMs, cle, PERIODE_DE_ROYALE_MS);
-  // Gardé pour la tranche des colonnes, qui joue la grille sur cette valeur :
-  // `balayageElapsedMs = horloge + decalage`, l'inverse exact de la formule qui
-  // le date dans resolution.ts.
-  void decalageMs;
+
+  // La grille se joue sur CETTE horloge, jamais sur un compteur d'intervalles :
+  // au retour d'un onglet gelé, le premier claque sur le bon avatar, le second
+  // rejouerait douze secondes et demie en accéléré.
+  //
+  // `balayageElapsedMs = horloge + decalage` est l'inverse exact de la formule
+  // qui le date dans resolution.ts — d'où une seule ancre pour les deux temps.
+  // Sans résolution en main, `ordre` est vide : `avatarsTombes` rend zéro et
+  // `figuresDeRoyale` révèle tout le monde, ce qui est juste — il n'y a rien à
+  // révéler quand on n'a pas de tour à rejouer.
+  const tombes = avatarsTombes(
+    elapsedMs + decalageMs,
+    resolution?.ordre.length ?? 0,
+    resolution?.cadenceMs ?? CADENCE_DU_BALAYAGE_MS,
+  );
+  const figures = figuresDeRoyale(table.grille, resolution?.ordre ?? [], tombes);
 
   const tour = tourDeRoyale(etat, resolution);
   // Des flèches nues, et non des `useCallback` : le crochet les range dans une
@@ -196,72 +211,74 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
 
     case "question":
       return enveloppe(
-        <TourDeQuestion
-          question={ecran.question}
-          mode={etat?.mode ?? "qcm"}
-          timerSeconds={ecran.timerSeconds}
-          elapsedMs={elapsedMs}
-          horlogeConnue={ancreMs !== null}
-          currentIndex={ecran.index}
-          /* Pas de `totalQuestions` : le tampon rallonge la liste en cours de
-             partie, un « 4/50 » ferait reculer la barre sous les yeux du
-             joueur. La jauge du mode est le `statut` ci-dessous. */
-          myAnswered={false}
-          myStaked={false}
-          autresEngages={false}
-          /* PAS DE `.then(poll)` ICI, et c'est la moitié du trafic du mode : un
-             relevé après chaque réponse, c'est cinquante requêtes de plus par
-             question — exactement ce que les charnières viennent supprimer.
-             MAIS LA PROMESSE DOIT CONTINUER DE REJETER : `TourDeQuestion`
-             retire la tuile peinte sur un rejet, et sans ça l'écran
-             affirmerait une réponse que le serveur n'a pas reçue — dans ce mode,
-             une vie. C'est pour ça que l'action est rendue TELLE QUELLE, sans
-             `.catch` : le seul `catch` est celui de `TourDeQuestion`. */
-          repondre={(questionId, label, atMs) => repondreMultiAction(partieId, questionId, label, atMs)}
-          /* Jamais appelée : `sansCertitude` retire le panneau qui la
-             déclenche, et la royale ne mise pas de certitude. */
-          miser={() => {}}
-          playFx={playFx}
-          contexte="Battle Royale"
-          attente=""
-          sansCertitude
-          /* Les propositions se ferment un souffle AVANT l'échéance. Le serveur
-             ferme à `elapsedMs >= limitMs` et refuse tout écoulé au-delà : un
-             clic parti à l'heure mais arrivé en retard coûterait une vie. La
-             constante est celle de la charnière, et c'est l'écran qui la
-             connaît — `lib/duel/tour.ts` reste générique. */
-          margeDeFermetureMs={MARGE_DE_CHARNIERE_MS}
-          statut={<JaugeDeRoyale enLice={table.enLice} mesVies={table.mesVies} />}
-          sortie={
-            sortieDemandee ? (
-              <span className="flex items-center gap-2 text-xs">
-                <span className="font-black" style={{ color: "var(--candy-lose)" }}>
-                  Tu quittes ; la royale continue sans toi.
+        <ColonnesDeRoyale figures={figures} monUsername={username}>
+          <TourDeQuestion
+            question={ecran.question}
+            mode={etat?.mode ?? "qcm"}
+            timerSeconds={ecran.timerSeconds}
+            elapsedMs={elapsedMs}
+            horlogeConnue={ancreMs !== null}
+            currentIndex={ecran.index}
+            /* Pas de `totalQuestions` : le tampon rallonge la liste en cours de
+               partie, un « 4/50 » ferait reculer la barre sous les yeux du
+               joueur. La jauge du mode est le `statut` ci-dessous. */
+            myAnswered={false}
+            myStaked={false}
+            autresEngages={false}
+            /* PAS DE `.then(poll)` ICI, et c'est la moitié du trafic du mode : un
+               relevé après chaque réponse, c'est cinquante requêtes de plus par
+               question — exactement ce que les charnières viennent supprimer.
+               MAIS LA PROMESSE DOIT CONTINUER DE REJETER : `TourDeQuestion`
+               retire la tuile peinte sur un rejet, et sans ça l'écran
+               affirmerait une réponse que le serveur n'a pas reçue — dans ce mode,
+               une vie. C'est pour ça que l'action est rendue TELLE QUELLE, sans
+               `.catch` : le seul `catch` est celui de `TourDeQuestion`. */
+            repondre={(questionId, label, atMs) => repondreMultiAction(partieId, questionId, label, atMs)}
+            /* Jamais appelée : `sansCertitude` retire le panneau qui la
+               déclenche, et la royale ne mise pas de certitude. */
+            miser={() => {}}
+            playFx={playFx}
+            contexte="Battle Royale"
+            attente=""
+            sansCertitude
+            /* Les propositions se ferment un souffle AVANT l'échéance. Le serveur
+               ferme à `elapsedMs >= limitMs` et refuse tout écoulé au-delà : un
+               clic parti à l'heure mais arrivé en retard coûterait une vie. La
+               constante est celle de la charnière, et c'est l'écran qui la
+               connaît — `lib/duel/tour.ts` reste générique. */
+            margeDeFermetureMs={MARGE_DE_CHARNIERE_MS}
+            statut={<JaugeDeRoyale enLice={table.enLice} mesVies={table.mesVies} />}
+            sortie={
+              sortieDemandee ? (
+                <span className="flex items-center gap-2 text-xs">
+                  <span className="font-black" style={{ color: "var(--candy-lose)" }}>
+                    Tu quittes ; la royale continue sans toi.
+                  </span>
+                  <button
+                    type="button"
+                    onClick={quitter}
+                    className="candy-btn px-2.5 py-1 text-xs text-white"
+                    style={{ background: "var(--candy-lose)", borderColor: "rgba(0,0,0,0.25)" }}
+                  >
+                    Quitter
+                  </button>
+                  <button
+                    type="button"
+                    data-gamepad-default=""
+                    onClick={() => setSortieDemandee(false)}
+                    className="candy-btn bg-card px-2.5 py-1 text-xs"
+                  >
+                    Continuer
+                  </button>
                 </span>
-                <button
-                  type="button"
-                  onClick={quitter}
-                  className="candy-btn px-2.5 py-1 text-xs text-white"
-                  style={{ background: "var(--candy-lose)", borderColor: "rgba(0,0,0,0.25)" }}
-                >
+              ) : (
+                <button type="button" onClick={() => setSortieDemandee(true)} className="text-xs underline">
                   Quitter
                 </button>
-                <button
-                  type="button"
-                  data-gamepad-default=""
-                  onClick={() => setSortieDemandee(false)}
-                  className="candy-btn bg-card px-2.5 py-1 text-xs"
-                >
-                  Continuer
-                </button>
-              </span>
-            ) : (
-              <button type="button" onClick={() => setSortieDemandee(true)} className="text-xs underline">
-                Quitter
-              </button>
-            )
-          }
-        />,
+                )
+              }
+            />
+        </ColonnesDeRoyale>,
       );
   }
 }
