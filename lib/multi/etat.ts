@@ -7,6 +7,7 @@ import { questionTimerSeconds, tempsDeReponse } from "@/lib/duel/scoring";
 import { arbitrerPartie } from "@/lib/multi/jeu";
 import { meneurDe, vainqueurDeVitesse } from "@/lib/multi/regles";
 import type { QuestionAuProjecteur } from "@/lib/multi/reveal";
+import { estElimine } from "@/lib/multi/royale";
 import { joueursDe } from "@/lib/multi/salle";
 import { classer, type LigneDeClassement, scorePartie } from "@/lib/multi/scoring";
 import type { SessionQuestion } from "@/lib/quiz/queries";
@@ -27,6 +28,16 @@ export interface JoueurVu {
   aRepondu: boolean;
   /** S'est engagé — sa question est finie. */
   aMise: boolean;
+  /** Les vies qu'il lui reste. Trois hors royale, où la colonne ne sert à rien. */
+  vies: number;
+  /**
+   * Plus de vie, mais toujours là — voir estElimine.
+   *
+   * Toujours faux hors royale : la colonne existe partout et personne n'y
+   * touche ailleurs, donc la lire sans le mode dirait « éliminé » de quelqu'un
+   * qui joue une partie sans vies.
+   */
+  elimine: boolean;
 }
 
 /** Une question du récapitulatif : sa solution, et ce qu'en a fait chacun — de quoi la jouer au projecteur. */
@@ -51,6 +62,16 @@ export interface EtatDePartie {
   timerSeconds: number;
   myAnswered: boolean;
   myStaked: boolean;
+  /** Mes vies. Sans objet hors royale, où rien n'en retire. */
+  mesVies: number;
+  /**
+   * À zéro vie, et toujours à table.
+   *
+   * À ne surtout pas confondre avec `abandonne`, qui coupe le sondage et
+   * affiche « Tu as quitté cette partie. » : l'éliminé reste, et regarder est
+   * la moitié du mode.
+   */
+  jeSuisElimine: boolean;
   /** Tous les autres encore là se sont engagés : ma certitude fera tourner la question. */
   autresEngages: boolean;
   /** La question que montre le projecteur ; égale au total, il est fini. */
@@ -99,9 +120,18 @@ export async function lireEtatDePartie(
   const limitMs = questionTimerSeconds(question, p.timerSeconds) * 1000;
   const duTour = p.status === "playing" ? reponses.filter((r) => r.questionId === questionId) : [];
 
+  const royale = p.modeDeJeu === "royale";
   const vus: JoueurVu[] = joueurs.map((j) => {
     const r = duTour.find((x) => x.username === j.username);
-    return { username: j.username, avatar: j.avatar, abandonne: j.abandonne, aRepondu: !!r, aMise: r?.confidence != null };
+    return {
+      username: j.username,
+      avatar: j.avatar,
+      abandonne: j.abandonne,
+      aRepondu: !!r,
+      aMise: r?.confidence != null,
+      vies: j.vies,
+      elimine: royale && estElimine(j),
+    };
   });
   const moi = vus.find((j) => j.username === lecteur);
 
@@ -154,6 +184,8 @@ export async function lireEtatDePartie(
     timerSeconds: Math.round(limitMs / 1000),
     myAnswered: moi?.aRepondu ?? false,
     myStaked: moi?.aMise ?? false,
+    mesVies: joueurs.find((j) => j.username === lecteur)?.vies ?? 0,
+    jeSuisElimine: moi?.elimine ?? false,
     autresEngages: vus.filter((j) => j.username !== lecteur && !j.abandonne).every((j) => j.aMise),
     revealIndex: p.revealIndex,
     revealElapsedMs: p.revealStartedAt ? Date.now() - p.revealStartedAt.getTime() : null,
