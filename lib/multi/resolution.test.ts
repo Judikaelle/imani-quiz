@@ -3,10 +3,11 @@ import { after, before, describe, it } from "node:test";
 import { and, eq } from "drizzle-orm";
 import type { DrizzleDb } from "@/lib/db/client";
 import { partie, partieJoueur, partieReponse } from "@/lib/db/schema";
+import { LECTURE_MAX_MS } from "@/lib/duel/lecture";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
 import { useTestDb } from "@/lib/test-support/db";
-import { DEPART_DU_REVEAL_MS } from "./regles";
+import { DEPART_DU_REVEAL_MS, plafondDe } from "./regles";
 import { lireResolution, tourDemande } from "./resolution";
 import {
   AVANCE_DU_MENEUR_MS,
@@ -255,6 +256,38 @@ describe("la résolution d'un tour", () => {
     const lu = await lireResolution(id, INVITE, 0);
     assert.equal(lu.quoi, "pas-encore", "un non-meneur a arbitré à la charnière");
     assert.equal((await lirePartie(id)).currentIndex, 0);
+  });
+
+  it("plafonne dansMs même si questionStartedAt est corrompu, plutôt que de laisser un client attendre sans borne", async () => {
+    // Le cas même que cite la docstring de PLAFOND_DE_CHARNIERE_MS côté
+    // client (lib/reseau/charnieres.ts) : une confusion secondes/millisecondes,
+    // un champ écrit par erreur — daté ici dans le futur, ce qui rend
+    // `elapsedMs` très négatif côté serveur. SANS BORNE, la branche « en
+    // avance » (`limitMs + MARGE + gigue - elapsedMs`) grandirait d'autant :
+    // avec dix millions de millisecondes d'avance, dansMs vaudrait plus de dix
+    // mille secondes. Avec la borne, il retombe sur le plus long délai qu'un
+    // client puisse légitimement attendre, quel que soit l'`elapsedMs` reçu.
+    const { id } = await royale(3);
+    const limite = await limiteDe(id);
+    await db
+      .update(partie)
+      .set({ questionStartedAt: new Date(Date.now() + 10_000_000) })
+      .where(eq(partie.id, id))
+      .run();
+
+    // Un non-meneur : le meneur arbitrerait à chaque appel (voir
+    // doitArbitrerMulti), ce qui ajouterait un mécanisme à ce test sans rien
+    // changer à ce qu'il vérifie.
+    const lu = await lireResolution(id, INVITE, 0);
+    if (lu.quoi !== "pas-encore") return assert.fail(`attendu « pas encore », reçu ${lu.quoi}`);
+
+    const gigue = gigueDeCharniere(id, 0, INVITE, false);
+    const plafond = limite + MARGE_DE_CHARNIERE_MS + gigue + dureeDuBalayage(plafondDe("royale")) + LECTURE_MAX_MS;
+    assert.equal(
+      lu.dansMs,
+      plafond,
+      `dansMs vaut ${lu.dansMs} au lieu du plafond ${plafond} — un questionStartedAt corrompu n'est plus rattrapé`,
+    );
   });
 
   it("renvoie au direct un client trop en retard, sans balayage à rejouer", async () => {

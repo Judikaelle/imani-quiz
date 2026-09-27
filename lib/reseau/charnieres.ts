@@ -26,6 +26,16 @@ import { DELAI_MAX_MS, delaiApres, demarrerSondage, estHorsLigne, type Horloge }
  * charnieres.test.ts, recompose ce nombre à partir de ces mêmes fonctions et
  * constantes — `BORNES.chrono.max` comprise — plutôt que de le coder en dur.
  *
+ * CE CALCUL-CI, EN PROSE, NE L'EST PAS : cette inégalité tolère plus de
+ * soixante secondes de marge, donc un `MAX_TIMER_FACTOR`, un `plafondDe("royale")`
+ * ou des constantes de frappe qui bougent la laisseraient verte pendant que le
+ * chiffre écrit plus haut deviendrait faux, sans un mot — et une marge élargie
+ * rend cette dérive silencieuse plus probable, pas moins. Un second test,
+ * canari celui-là, épingle le même calcul à l'ÉGALITÉ (173 699 ms
+ * aujourd'hui) : lui seul rougit si l'une de ces constantes change, et c'est
+ * le signal qu'il faut réécrire cette docstring à la main plutôt qu'un
+ * défaut à corriger dans le code.
+ *
  * Quatre minutes laissent donc une marge d'une soixantaine de secondes, sans
  * s'approcher de 2^31 - 1 ms (~24,8 jours), au-delà duquel `setTimeout` part
  * immédiatement dans les moteurs réels. ÉLARGIR PLUTÔT QUE BORNER LE CHRONO
