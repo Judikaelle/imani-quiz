@@ -33,6 +33,7 @@ export function etatDuTour({
   lectureMs,
   premiere,
   engage,
+  margeDeFermetureMs,
 }: {
   elapsedMs: number;
   timerSeconds: number;
@@ -42,10 +43,24 @@ export function etatDuTour({
   premiere: boolean;
   /** La certitude est-elle posée ? C'est elle qui referme le tour. */
   engage: boolean;
+  /**
+   * Ferme les propositions cette avance sur l'échéance — jamais sur le
+   * chrono seul quand elle est omise, ce qui laisse la grâce d'aujourd'hui
+   * intacte pour qui ne la passe pas.
+   *
+   * Pensée pour la royale, qui ferme au chrono côté serveur
+   * (`questionCloseRoyale`) sans jamais laisser de grâce après coup : un
+   * client dont le clic part à l'heure mais arrive en retard doit fermer
+   * AVANT le serveur, pas après. `MARGE_DE_CHARNIERE_MS` (lib/multi/royale.ts)
+   * est la valeur que l'écran de la royale transmet ici — ce fichier reste
+   * générique, sans en dépendre.
+   */
+  margeDeFermetureMs?: number;
 }): EtatDuTour {
   const phase = phaseDeQuestion(elapsedMs, premiere, lectureMs);
   const limitMs = timerSeconds * 1000;
   const timeUp = elapsedMs >= limitMs;
+  const fermetureAnticipee = margeDeFermetureMs !== undefined && elapsedMs >= limitMs - margeDeFermetureMs;
   return {
     phase,
     decompte: chiffreDuDecompte(elapsedMs, premiere, lectureMs),
@@ -56,10 +71,13 @@ export function etatDuTour({
     reste: Math.min(1, Math.max(0, 1 - elapsedMs / limitMs)),
     secondesRestantes: Math.max(0, Math.ceil((limitMs - Math.max(0, elapsedMs)) / 1000)),
     saignee: engage ? 0 : saigneePour(Math.max(0, elapsedMs - limitMs)),
-    // `timeUp` ne verrouille pas : la saignée n'a de sens que si l'on peut
-    // encore répondre pendant qu'elle court. C'est la règle annoncée — « la
-    // question reste jouable, mais chaque hésitation coûte plus cher que la
-    // précédente » — et elle était contredite ici.
-    verrouille: engage || phase !== "reponse",
+    // `timeUp` ne verrouille pas de lui-même : la saignée n'a de sens que si
+    // l'on peut encore répondre pendant qu'elle court. C'est la règle
+    // annoncée — « la question reste jouable, mais chaque hésitation coûte
+    // plus cher que la précédente » — et elle était contredite ici.
+    // `fermetureAnticipee` est un verrou différent, demandé explicitement par
+    // l'appelant : il ferme AVANT l'échéance, jamais après, et n'existe que
+    // si `margeDeFermetureMs` est passé.
+    verrouille: engage || phase !== "reponse" || fermetureAnticipee,
   };
 }

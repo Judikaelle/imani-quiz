@@ -4,13 +4,17 @@ import { DUEL_LECTURE_MS } from "@/lib/duel/lecture";
 import { saigneePour } from "@/lib/duel/scoring";
 import { etatDuTour } from "./tour";
 
-const tour = (elapsedMs: number, extra: { premiere?: boolean; engage?: boolean; timerSeconds?: number } = {}) =>
+const tour = (
+  elapsedMs: number,
+  extra: { premiere?: boolean; engage?: boolean; timerSeconds?: number; margeDeFermetureMs?: number } = {},
+) =>
   etatDuTour({
     elapsedMs,
     timerSeconds: extra.timerSeconds ?? 15,
     lectureMs: DUEL_LECTURE_MS,
     premiere: extra.premiere ?? false,
     engage: extra.engage ?? false,
+    margeDeFermetureMs: extra.margeDeFermetureMs,
   });
 
 describe("l'état d'un tour", () => {
@@ -71,5 +75,17 @@ describe("l'état d'un tour", () => {
     assert.equal(longue.timeUp, false);
     assert.equal(longue.verrouille, false);
     assert.equal(longue.saignee, 0);
+  });
+
+  it("ferme les propositions une marge avant l'échéance, si on la demande — jamais sans", () => {
+    // limitMs = 15_000 ici. Sans marge (défaut d'aujourd'hui), le
+    // verrouillage attend `engage` ou la fin de la phase de réponse — jamais
+    // le chrono seul, comme le confirme le test précédent.
+    assert.equal(tour(14_700).verrouille, false, "sans marge demandée, le chrono seul ne verrouille jamais");
+    // Avec une marge de 300 ms, la fermeture arrive 300 ms avant l'échéance :
+    // à 14_700 (= 15_000 − 300) elle est déjà tombée, à 14_699 pas encore.
+    assert.equal(tour(14_699, { margeDeFermetureMs: 300 }).verrouille, false, "juste avant la marge, encore ouvert");
+    assert.equal(tour(14_700, { margeDeFermetureMs: 300 }).verrouille, true, "pile sur la marge, déjà fermé");
+    assert.equal(tour(15_000, { margeDeFermetureMs: 300 }).verrouille, true, "et bien sûr après l'échéance elle-même");
   });
 });

@@ -45,6 +45,8 @@ export function TourDeQuestion({
   attente,
   contexte,
   chronoDebug,
+  sansCertitude = false,
+  margeDeFermetureMs,
 }: {
   question: PlayableQuestion | null;
   mode: "qcm" | "libre";
@@ -54,7 +56,13 @@ export function TourDeQuestion({
   /** Faux tant que le serveur n'a pas daté le départ : le décompte ne parle pas avant. */
   horlogeConnue: boolean;
   currentIndex: number;
-  totalQuestions: number;
+  /**
+   * Omise, le compteur perd son « /M » : pensé pour la royale, où le tampon
+   * rallonge la liste en cours de partie — un total afficherait « 4/50 » et
+   * la barre reculerait sous les yeux du joueur. La jauge du mode, là, c'est
+   * `statut` (« N en lice »), pas ce compteur.
+   */
+  totalQuestions?: number;
   myAnswered: boolean;
   myStaked: boolean;
   /** Les autres se sont tous engagés : ma certitude fera tourner la question, inutile de rêvasser. */
@@ -74,6 +82,22 @@ export function TourDeQuestion({
   contexte: string;
   /** Le chrono de mise au point, s'il est demandé — il a besoin des instants des deux clics. */
   chronoDebug?: (clics: { reponseMs: number | null; certitudeMs: number | null }) => ReactNode;
+  /**
+   * La royale ne mise pas de certitude : ni le panneau qui la recueille, ni
+   * les deux phrases qui n'existent qu'à cause de lui — la saignée en points
+   * (la royale n'en a pas) et « la question reste ouverte » (elle ferme au
+   * chrono, voir `margeDeFermetureMs`). Sans certitude, ni l'une ni l'autre
+   * n'a de sens : les deux s'éteignent avec elle plutôt que d'ouvrir une
+   * quatrième prop pour dire deux fois la même chose.
+   */
+  sansCertitude?: boolean;
+  /**
+   * Ferme les propositions cette avance sur l'échéance — voir la docstring
+   * de `etatDuTour` (lib/duel/tour.ts), qui porte la même valeur. Omise, rien
+   * ne change : le verrou reste celui d'aujourd'hui, sur la certitude et la
+   * phase seules.
+   */
+  margeDeFermetureMs?: number;
 }) {
   const answeringRef = useRef(false);
   /**
@@ -215,6 +239,7 @@ export function TourDeQuestion({
     lectureMs,
     premiere: currentIndex === 0,
     engage,
+    margeDeFermetureMs,
   });
   // L'énoncé s'écrit pendant la lecture, comme au projecteur, et reste
   // entier ensuite : le chrono n'a pas à courir sur une phrase incomplète.
@@ -263,7 +288,8 @@ export function TourDeQuestion({
       })}
       <div className="mb-4 flex items-center justify-between gap-4 text-sm text-muted-foreground">
         <span>
-          Question {currentIndex + 1}/{totalQuestions}
+          Question {currentIndex + 1}
+          {totalQuestions !== undefined && <>/{totalQuestions}</>}
         </span>
         {/* Ni score, ni juste ou faux : tout est gardé pour la fin. On
             montre seulement où en sont les autres. */}
@@ -407,7 +433,7 @@ export function TourDeQuestion({
               laissait jusqu'à une seconde de vide entre le clic sur une
               proposition et l'apparition de la certitude — un temps mort
               pile au moment où le jeu demande d'agir vite. */}
-          {(myPick !== null || myAnswered) && (
+          {!sansCertitude && (myPick !== null || myAnswered) && (
             <div className="ui-arrivee candy-panel mb-4 p-4">
               <p className="mb-1 text-sm font-medium">
                 {engage ? "Certitude enregistrée." : timeUp ? "Le temps imparti est passé." : "Tu peux encore changer d'avis."}
@@ -471,15 +497,21 @@ export function TourDeQuestion({
               question finie, et on perdait des points sans rien en savoir.
 
               La question reste jouable : le dire, sinon l'écran contredit le
-              tuto et le journal. */}
-          {timeUp && !myAnswered && !engage ? (
+              tuto et le journal.
+
+              Rien de tout ça en royale (`sansCertitude`) : ni la saignée en
+              points (le mode n'en a pas) ni « la question reste ouverte »
+              (elle ferme au chrono côté serveur, voir `margeDeFermetureMs`
+              plus haut) ne sont vraies là-bas — la phrase se tairait sur un
+              mensonge plus discret, pas moins faux. */}
+          {!sansCertitude && timeUp && !myAnswered && !engage ? (
             <p className="mt-3 text-xs font-black" style={{ color: "var(--candy-lose)" }}>
               Temps écoulé, mais la question reste ouverte — chaque seconde coûte&nbsp;: −{saigneeEnCours} pt
               {saigneeEnCours > 1 ? "s" : ""} pour l&rsquo;instant.
             </p>
           ) : (
             <p className="mt-3 text-xs text-muted-foreground">
-              {engage ? attente : " "}
+              {!sansCertitude && engage ? attente : " "}
             </p>
           )}
         </div>
