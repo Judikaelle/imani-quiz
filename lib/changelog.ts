@@ -202,6 +202,18 @@ export const CHANGELOG: Release[] = [
         kind: "correctif",
         text: "**Le dromadaire laisse sa place au phoque, dans la galerie de figures.** Chameau et dromadaire ne sont, par construction Unicode, que le même animal à une bosse près, dans les mêmes teintes brunes&nbsp;: à quarante-quatre pixels dans une grille de cinquante, c'était la seule chose qui les distinguait, alors que repérer la sienne d'un coup d'œil est toute la raison d'être de cette liste. Loup/chien et souris/hamster restent&nbsp;: ils diffèrent par la couleur, ce qui se voit à cette taille.",
       },
+      {
+        kind: "ajout",
+        text: "En Battle Royale, **une table de cinquante se réunit sans réunir cinquante personnes**&nbsp;: quarante-neuf bots, soit sept exemplaires de chacun des sept caractères. Un exemplaire est un joueur entier&nbsp;— son nom («&nbsp;🤖&nbsp;Bip&nbsp;2&nbsp;»), sa figure, et son plan à lui&nbsp;: deux Bip d'une même partie ne répondent plus à la même milliseconde, avec le même verdict et la même certitude. Personne n'y porte la figure d'un autre, et c'est à cela que servaient les cinquante figures de cette même livraison. Le Multijoueur classique et les Playoffs restent à sept bots, un par caractère, avec exactement les mêmes noms et les mêmes figures qu'avant. Rien n'est encore jouable&nbsp;— le mode ne s'ouvre depuis aucun écran, et c'est la pièce qui manque pour que les parcours puissent enfin éprouver une royale&nbsp;— et rien à migrer&nbsp;: ces noms tiennent dans la colonne qui les portait déjà, et le premier exemplaire continue de s'appeler `bot:bip`.",
+      },
+      {
+        kind: "correctif",
+        text: "Outillage&nbsp;: **deux hasards d'un bot devaient devenir les siens, deux autres surtout pas.** Son plan&nbsp;— heure de réponse, verdict, certitude&nbsp;— et la mauvaise réponse qu'il choisit «&nbsp;à soi&nbsp;» se tirent désormais de l'exemplaire et non du caractère&nbsp;: sans ça les sept Bip d'une royale décidaient tous la même chose, et deux qui se trompaient chacun pour son compte cochaient la même proposition. La question-piège et la mauvaise réponse du troupeau, elles, ne portent toujours aucun identifiant de bot&nbsp;— c'est précisément ce qui fait qu'un piège attrape tout le monde d'un coup et que les moutons se retrouvent groupés. Les individualiser «&nbsp;par cohérence&nbsp;» aurait cassé les deux mécaniques&nbsp;; deux tests de longue date les gardent, et on a vérifié qu'ils rougissent bien quand on s'y essaie.",
+      },
+      {
+        kind: "correctif",
+        text: "Outillage&nbsp;: **trois verrous indépendants tenaient le Multijoueur à sept bots**, et il fallait les ouvrir tous les trois&nbsp;— la borne de création, la découpe de la liste des caractères, et le «&nbsp;plus personne à faire entrer&nbsp;» du bouton du salon, qui rendait la main au huitième. Ils dépendent maintenant du mode, comme le plafond de joueurs l'a fait avant eux&nbsp;: quarante-neuf en royale, sept ailleurs. Le nombre d'exemplaires est lui-même borné par les figures disponibles, et non l'inverse&nbsp;— ce qu'on ne saurait pas distinguer dans la grille ne s'assoit pas&nbsp;—, avec un test qui rougit le jour où le plafond d'une royale dépasserait la galerie.",
+      },
     ],
   },
   {

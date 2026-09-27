@@ -15,7 +15,7 @@ import type { MatchThemeMode } from "@/lib/duel/match-format";
 import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
 import type { SessionQuestion } from "@/lib/quiz/queries";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
-import { CARACTERES, estBot, prochainBot, usernameDuBot } from "@/lib/multi/bots";
+import { estBot, placesDeBots, prochainBot } from "@/lib/multi/bots";
 import { type MancheNoteeMulti, manchesEnCache, mettreEnCacheManche } from "@/lib/multi/cache-manches";
 import { deciderIssueDuMatchMulti, roundsToWin } from "@/lib/multi/match-format";
 import { prendreUnePlace } from "@/lib/multi/place";
@@ -131,11 +131,14 @@ export async function creerPartieMatch(hote: string, options: CreerPartieMatchOp
     .values([
       { matchId: ligne.id, username: hote, joinedAtMs: maintenant },
       // Arrivés une milliseconde après l'hôte, chacun la sienne — même
-      // convention que creerPartie côté partie rapide.
-      ...CARACTERES.slice(0, Math.max(0, Math.min(bots, MULTI_MAX_JOUEURS - 1))).map((c, i) => ({
+      // convention que creerPartie côté partie rapide. Les Playoffs sont un
+      // mode classique, et y restent : `BORNES.bots` les tient à sept, donc à
+      // un seul exemplaire par caractère, et `placesDeBots` leur rend alors
+      // exactement les sept mêmes noms et les sept mêmes figures qu'avant.
+      ...placesDeBots(bots).map((p, i) => ({
         matchId: ligne.id,
-        username: usernameDuBot(c.id),
-        avatar: c.avatar,
+        username: p.username,
+        avatar: p.avatar,
         joinedAtMs: maintenant + 1 + i,
       })),
     ])
@@ -219,9 +222,9 @@ export async function ajouterBotMatch(matchId: string, username: string) {
   const lue = await matchPourJoueur(db, matchId, username);
   if (!lue || lue.match.status !== "waiting" || lue.match.hostUsername !== username) return;
   if (lue.joueurs.length >= MULTI_MAX_JOUEURS) return;
-  const bot = prochainBot(lue.joueurs.map((j) => j.username));
+  const bot = prochainBot(lue.joueurs.map((j) => j.username), BORNES.bots.max);
   if (!bot) return;
-  await prendreUnePlace(db, PLACES, matchId, usernameDuBot(bot.id), bot.avatar, Date.now(), MULTI_MAX_JOUEURS);
+  await prendreUnePlace(db, PLACES, matchId, bot.username, bot.avatar, Date.now(), MULTI_MAX_JOUEURS);
 }
 
 export async function retirerBotMatch(matchId: string, username: string, bot: string) {

@@ -8,9 +8,10 @@ import { DUEL_STAKE_GRACE_SECONDS, nextWholeSecond } from "@/lib/duel/chrono";
 import { lectureDe } from "@/lib/duel/lecture";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
+import { CARACTERES, caractereDe, estBot, usernameDuBot } from "./bots";
 import { etatDePartiePourLecteur } from "./etat";
 import { arbitrerPartie, miserMulti, repondreMulti } from "./jeu";
-import { MULTI_MAX_JOUEURS } from "./regles";
+import { MULTI_MAX_JOUEURS, plafondDe } from "./regles";
 import { dureeDuBalayage, REPLI_D_ARBITRAGE_ROYALE_MS } from "./royale";
 import { creerPartie, lancerPartie, membreDe, quitterPartie, rejoindrePartie } from "./salle";
 
@@ -76,6 +77,44 @@ describe("creerPartie — des réglages bornés", () => {
     assert.equal(p.timerSeconds, 5);
     const assis = await db.select().from(partieJoueur).where(eq(partieJoueur.partieId, id)).all();
     assert.equal(assis.length, MULTI_MAX_JOUEURS);
+  });
+});
+
+/**
+ * Les bots d'une royale, et c'est le verrou du mode : sans cinquante à table,
+ * aucun parcours ne peut éprouver l'écran, et personne ne réunira cinquante
+ * personnes pour vérifier un correctif.
+ */
+describe("creerPartie — les exemplaires de bots d'une royale", () => {
+  it("assoit cinquante joueurs, l'hôte et quarante-neuf bots", async () => {
+    const { id } = await creerPartie(HOTE, { count: 3, mode: "royale", bots: 49 });
+    const assis = await db.select().from(partieJoueur).where(eq(partieJoueur.partieId, id)).all();
+    assert.equal(assis.length, plafondDe("royale"));
+    assert.equal(assis.filter((j) => estBot(j.username)).length, plafondDe("royale") - 1);
+  });
+
+  it("ne laisse pas passer le plafond du mode, quoi qu'on lui envoie", async () => {
+    const { id } = await creerPartie(HOTE, { count: 3, mode: "royale", bots: 999 });
+    const assis = await db.select().from(partieJoueur).where(eq(partieJoueur.partieId, id)).all();
+    assert.equal(assis.length, plafondDe("royale"));
+  });
+
+  it("donne à chaque exemplaire un nom que caractereDe reconnaît — sinon jeu.ts l'écarte en silence", async () => {
+    const { id } = await creerPartie(HOTE, { count: 3, mode: "royale", bots: 49 });
+    const assis = await db.select().from(partieJoueur).where(eq(partieJoueur.partieId, id)).all();
+    const bots = assis.filter((j) => estBot(j.username));
+    for (const b of bots) assert.ok(caractereDe(b.username), `${b.username} : caractereDe ne le reconnaît pas`);
+    assert.equal(new Set(bots.map((b) => b.username)).size, bots.length);
+  });
+
+  it("ne met pas deux joueurs sous la même figure : la grille sert à repérer la sienne d'un coup d'œil", async () => {
+    const { id } = await creerPartie(HOTE, { count: 3, mode: "royale", bots: 49 });
+    const assis = await db.select().from(partieJoueur).where(eq(partieJoueur.partieId, id)).all();
+    // L'hôte n'a pas encore choisi la sienne : sa ligne est nulle, et deux
+    // nulles ne sont pas un doublon.
+    const figures = assis.map((j) => j.avatar).filter((a): a is string => a !== null);
+    assert.equal(figures.length, plafondDe("royale") - 1);
+    assert.equal(new Set(figures).size, figures.length, `figures répétées : ${figures.join(", ")}`);
   });
 });
 
@@ -164,6 +203,41 @@ async function fermerLaQuestion(partieId: string) {
   await reculerAuDelaDuChrono(partieId);
   await arbitrerPartie(partieId, HOTE);
 }
+
+describe("arbitrerPartie — les exemplaires jouent chacun pour soi", () => {
+  it("ne fait pas répondre deux exemplaires d'un caractère à la même milliseconde", async () => {
+    // Le filet du CÂBLAGE : `planDuBot` sait distinguer les exemplaires, mais
+    // encore faut-il que jeu.ts lui passe le numéro qu'il vient de lire. Sans
+    // ce test, le rendre à `1` laisse toute l'unité au vert.
+    const { id, code } = await creerPartie(HOTE, { count: 3, mode: "royale", bots: 14 });
+    await rejoindrePartie(code, INVITE);
+    await lancerPartie(id, HOTE);
+    const questionId = (await lirePartie(id)).questionIds[0];
+    await reculer(id, (await limiteDe(id)) + 1_000);
+    await arbitrerPartie(id, HOTE);
+
+    const heures = new Map(
+      (
+        await db
+          .select({ username: partieReponse.username, answeredAtMs: partieReponse.answeredAtMs })
+          .from(partieReponse)
+          .where(and(eq(partieReponse.partieId, id), eq(partieReponse.questionId, questionId)))
+          .all()
+      ).map((r) => [r.username, r.answeredAtMs] as const),
+    );
+    let compares = 0;
+    for (const c of CARACTERES) {
+      // Rouille laisse passer des questions, et chaque exemplaire pour son
+      // compte : on ne compare que les paires qui ont toutes deux répondu.
+      const un = heures.get(usernameDuBot(c.id));
+      const deux = heures.get(usernameDuBot(c.id, 2));
+      if (un === undefined || deux === undefined) continue;
+      compares++;
+      assert.notEqual(un, deux, `${c.id} : ses deux exemplaires ont répondu à ${un} ms`);
+    }
+    assert.ok(compares >= CARACTERES.length - 1, `${compares} paires comparées : il en faut pour que ce test dise quelque chose`);
+  });
+});
 
 const viesDe = async (partieId: string) =>
   new Map(

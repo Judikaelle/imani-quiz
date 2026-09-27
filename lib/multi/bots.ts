@@ -1,4 +1,4 @@
-import type { AvatarId } from "@/lib/duel/avatars";
+import { AVATARS, type AvatarId } from "@/lib/duel/avatars";
 import type { Confidence } from "@/lib/quiz/confidence";
 import { tirage } from "@/lib/reveal/rarete";
 
@@ -11,12 +11,26 @@ import { tirage } from "@/lib/reveal/rarete";
  * photo-finish, jamais de pari perdu. Chacun a donc un caractère, choisi pour
  * provoquer une des histoires que lib/multi/reveal.ts sait raconter.
  *
+ * SEPT CARACTÈRES, MAIS PLUS DE SEPT BOTS. Un Battle Royale se joue à
+ * cinquante, et personne ne réunira cinquante personnes pour vérifier un
+ * correctif : il faut donc quarante-neuf bots, soit sept EXEMPLAIRES de chaque
+ * caractère. Un exemplaire est un joueur à part entière — son nom, sa figure,
+ * son plan —, et deux exemplaires d'un caractère ne décident jamais la même
+ * chose : la graine porte l'exemplaire, pas le caractère. Sans ça, cinquante
+ * bots donnaient sept blocs qui répondaient à la même milliseconde avec le
+ * même verdict et la même erreur.
+ *
+ * Deux graines, en revanche, n'en portent AUCUN, et c'est voulu : celle du
+ * piège, qui attrape tout le monde d'un coup, et celle du troupeau, qui pose
+ * tous les moutons sur la même mauvaise réponse. Les instancier « par
+ * cohérence » casserait les deux mécaniques — `bots.test.ts` les garde.
+ *
  * Comme le bot du duel, rien n'est tiré au hasard : l'arbitre les rejoue à
  * chaque sondage, et un tirage changerait d'avis toutes les secondes. Tout se
- * déduit de la partie, de la question et du bot (voir `tirage`).
+ * déduit de la partie, de la question et de l'exemplaire (voir `tirage`).
  *
- * Ce ne sont pas des comptes : `bot:<id>` n'existe que dans partie_joueur et
- * partie_reponse, jamais dans AUTH_USERS.
+ * Ce ne sont pas des comptes : `bot:<id>` et `bot:<id>#<n>` n'existent que
+ * dans partie_joueur et partie_reponse, jamais dans AUTH_USERS.
  */
 
 export const PREFIXE_BOT = "bot:";
@@ -46,18 +60,132 @@ export function estBot(username: string): boolean {
   return username.startsWith(PREFIXE_BOT);
 }
 
-export function usernameDuBot(id: CaractereId): string {
-  return `${PREFIXE_BOT}${id}`;
+/**
+ * Ce qui sépare un caractère du numéro de son exemplaire — `bot:bip#12`.
+ *
+ * Le premier exemplaire n'en porte pas : il s'écrit `bot:bip`, comme avant les
+ * exemplaires. Ce n'est pas une élégance, c'est ce qui évite une migration —
+ * la base de jeu porte l'historique des parties déjà jouées, où les bots
+ * s'appellent `bot:bip`, et rien ne migre au déploiement.
+ */
+const MARQUE_D_EXEMPLAIRE = "#";
+
+/**
+ * Un exemplaire d'un caractère : qui il est, et le combientième il est.
+ *
+ * `avatar` reste celle du CARACTÈRE, pas celle de cet exemplaire-là. La figure
+ * d'un exemplaire se décide au moment de l'asseoir, où l'on sait combien ils
+ * seront — voir `placesDeBots`.
+ */
+export interface ExemplaireDeBot extends Caractere {
+  /** 1 pour le premier, celui dont le nom ne porte pas de numéro. */
+  numero: number;
+  /** Son nom dans partie_joueur : `bot:bip`, puis `bot:bip#2`. */
+  username: string;
 }
 
-export function caractereDe(username: string): Caractere | null {
+export function usernameDuBot(id: CaractereId, numero = 1): string {
+  return numero <= 1 ? `${PREFIXE_BOT}${id}` : `${PREFIXE_BOT}${id}${MARQUE_D_EXEMPLAIRE}${numero}`;
+}
+
+/**
+ * Qui est ce bot, et le combientième exemplaire il est.
+ *
+ * Une seule écriture par exemplaire, et c'est la raison des refus ci-dessous :
+ * `bot:bip#1` et `bot:bip#01` désignent tous deux celui qui s'écrit `bot:bip`.
+ * Les accepter mettrait deux lignes de partie_joueur sur un seul bot, chacune
+ * avec ses vies et sa figure, et l'écran en montrerait deux.
+ *
+ * Un nom que cette fonction refuse est écarté en SILENCE par jeu.ts — il ne
+ * joue pas et on ne l'attend pas (`undefined?.repond` est faux). En royale il
+ * perdrait une vie par question et s'éliminerait en trois tours sans que rien
+ * ne le dise. D'où la sévérité ici : mieux vaut qu'aucun nom ambigu ne
+ * s'écrive que d'avoir à chercher ce silence dans le client.
+ */
+export function caractereDe(username: string): ExemplaireDeBot | null {
   if (!estBot(username)) return null;
-  return CARACTERES.find((c) => usernameDuBot(c.id) === username) ?? null;
+  const reste = username.slice(PREFIXE_BOT.length);
+  const marque = reste.indexOf(MARQUE_D_EXEMPLAIRE);
+  const caractere = CARACTERES.find((c) => c.id === (marque === -1 ? reste : reste.slice(0, marque)));
+  if (!caractere) return null;
+  if (marque === -1) return { ...caractere, numero: 1, username };
+  const chiffres = reste.slice(marque + MARQUE_D_EXEMPLAIRE.length);
+  // Ni zéro en tête, ni signe, ni second `#` : une seule écriture par numéro.
+  if (!/^[1-9][0-9]*$/.test(chiffres)) return null;
+  const numero = Number(chiffres);
+  if (!Number.isSafeInteger(numero) || numero < 2) return null;
+  return { ...caractere, numero, username };
 }
 
-/** Le prochain bot à faire entrer : le premier caractère qui n'est pas déjà à la table. */
-export function prochainBot(presents: string[]): Caractere | null {
-  return CARACTERES.find((c) => !presents.includes(usernameDuBot(c.id))) ?? null;
+/**
+ * Les figures des exemplaires, dans l'ordre où ils arrivent au salon.
+ *
+ * Les sept premiers gardent celle de leur caractère : une partie classique à
+ * sept bots ne change donc pas d'aspect. Les suivants prennent, dans l'ordre
+ * de la galerie, celles qu'aucun caractère ne porte. Deux joueurs d'une même
+ * partie ne portent jamais la même : à cinquante, la grille du Battle Royale
+ * promet de repérer la sienne d'un coup d'œil, et sept figures reprises sept
+ * fois annulent exactement ce qu'elle sert à distinguer.
+ *
+ * C'est la liste qui borne le nombre d'exemplaires — voir NOMBRE_MAX_DE_BOTS.
+ */
+const FIGURES_DES_EXEMPLAIRES: readonly AvatarId[] = [
+  ...CARACTERES.map((c) => c.avatar),
+  ...AVATARS.map((a) => a.id).filter((id) => !CARACTERES.some((c) => c.avatar === id)),
+];
+
+/**
+ * Combien d'exemplaires au plus, tous caractères confondus.
+ *
+ * Borné par les figures disponibles, et non l'inverse : ce qu'on ne peut pas
+ * distinguer à l'écran, on ne l'assoit pas. Arrondi au tour complet — autant
+ * d'exemplaires de chaque caractère, jamais un Bip de plus qu'un Rouille —
+ * quitte à laisser une figure inutilisée sur les cinquante.
+ *
+ * Quarante-neuf aujourd'hui, soit exactement une royale pleine moins l'hôte.
+ * C'est une coïncidence des deux nombres, pas une dérivation :
+ * `lib/multi/bots.test.ts` rougit le jour où ce compte passe sous le plafond
+ * du mode, sans quoi une royale asseoirait en silence moins de bots qu'on lui
+ * en demande.
+ */
+export const NOMBRE_MAX_DE_BOTS = Math.floor(FIGURES_DES_EXEMPLAIRES.length / CARACTERES.length) * CARACTERES.length;
+
+/** Une place de bot au salon : ce qu'on écrit dans partie_joueur, et rien de plus. */
+export interface PlaceDeBot {
+  id: CaractereId;
+  numero: number;
+  username: string;
+  /** La figure de CET exemplaire — pas celle de son caractère dès le second. */
+  avatar: AvatarId;
+}
+
+/**
+ * Les `combien` premières places de bots, dans l'ordre d'arrivée.
+ *
+ * Les sept caractères, puis leurs seconds exemplaires, et ainsi de suite :
+ * une royale à douze bots a ainsi cinq caractères en double plutôt que cinq
+ * Bip d'affilée, et le projecteur garde de quoi raconter chaque histoire.
+ */
+export function placesDeBots(combien: number): PlaceDeBot[] {
+  const places: PlaceDeBot[] = [];
+  for (let rang = 0; rang < Math.min(combien, NOMBRE_MAX_DE_BOTS); rang++) {
+    const caractere = CARACTERES[rang % CARACTERES.length];
+    const numero = Math.floor(rang / CARACTERES.length) + 1;
+    places.push({ id: caractere.id, numero, username: usernameDuBot(caractere.id, numero), avatar: FIGURES_DES_EXEMPLAIRES[rang] });
+  }
+  return places;
+}
+
+/**
+ * Le prochain bot à faire entrer : la première place qui n'est pas déjà prise.
+ *
+ * `combien` est le nombre d'exemplaires que le mode admet — les sept
+ * caractères en classique, quarante-neuf en royale. Sans ce paramètre la
+ * fonction rendait `null` au huitième, et c'était l'un des trois verrous
+ * indépendants qui tenaient le Multijoueur à sept bots.
+ */
+export function prochainBot(presents: string[], combien = CARACTERES.length): PlaceDeBot | null {
+  return placesDeBots(combien).find((p) => !presents.includes(p.username)) ?? null;
 }
 
 export interface PlanDuBot {
@@ -83,8 +211,14 @@ function parmi<T>(options: readonly T[], x: number): T {
  * Les temps sont bornés sous la fin du chrono : un bot ne paie jamais de
  * saignée — ce serait un défaut de réglage, pas un caractère.
  */
-export function planDuBot(id: CaractereId, partieId: string, questionId: string, limitMs: number): PlanDuBot {
-  const x = (cle: string) => tirage(`${partieId}:${questionId}:${id}:${cle}`);
+export function planDuBot(id: CaractereId, numero: number, partieId: string, questionId: string, limitMs: number): PlanDuBot {
+  // De l'EXEMPLAIRE, pas du caractère. Sur la graine du caractère seul, les
+  // sept Bip d'une royale répondaient à la même milliseconde, avec le même
+  // verdict et la même certitude : cinquante joueurs pour sept comportements.
+  const x = (cle: string) => tirage(`${partieId}:${questionId}:${usernameDuBot(id, numero)}:${cle}`);
+  // Le piège, lui, ne porte AUCUN identifiant de bot, et c'est ce qui fait
+  // qu'il attrape tout le monde d'un coup. L'instancier « par cohérence »
+  // casserait la mécanique.
   const piege = tirage(`${partieId}:${questionId}:piege`) < PART_DE_PIEGES;
   const borne = (ms: number) => Math.round(Math.max(800, Math.min(ms, limitMs * 0.85, limitMs - 300)));
 
@@ -102,7 +236,9 @@ export function planDuBot(id: CaractereId, partieId: string, questionId: string,
     case "pixel": {
       // Il suit Bip de moins d'une seconde : quand les deux ont juste, c'est
       // un photo-finish, et le point de vitesse se joue à la course.
-      const bip = planDuBot("bip", partieId, questionId, limitMs);
+      // Le Bip du MÊME exemplaire : Pixel 3 talonne Bip 3, et non le premier
+      // Bip — sinon les sept Pixel se collent tous au même instant.
+      const bip = planDuBot("bip", numero, partieId, questionId, limitMs);
       const correct = !piege && x("juste") < 0.75;
       return {
         repond: true,
@@ -157,18 +293,27 @@ export function planDuBot(id: CaractereId, partieId: string, questionId: string,
  * La proposition que le bot donne, d'après son plan.
  *
  * Le troupeau se retrouve sur la MÊME mauvaise réponse : elle se tire de la
- * question seule, pas du bot. Une erreur « à soi » se tire du bot.
+ * question seule, sans aucun identifiant de bot, et c'est ce qui les groupe.
+ *
+ * Une erreur « à soi » se tire de l'EXEMPLAIRE, et non du caractère : sur la
+ * graine du caractère seul, deux Bip qui se trompaient chacun de leur côté
+ * choisissaient la même mauvaise proposition — un troupeau qu'on n'avait pas
+ * demandé, au milieu de ceux qui sont censés se tromper séparément.
  */
 export function choixDuBot(
   plan: PlanDuBot,
   id: CaractereId,
+  numero: number,
   partieId: string,
   question: { id: string; answer: string; choices: string[] | null },
 ): string {
   if (plan.correct) return question.answer;
   const fausses = (question.choices ?? []).filter((c) => c !== question.answer);
   if (fausses.length === 0) return "";
-  const graine = plan.erreur === "troupeau" ? `${partieId}:${question.id}:troupeau` : `${partieId}:${question.id}:${id}:erreur-choix`;
+  const graine =
+    plan.erreur === "troupeau"
+      ? `${partieId}:${question.id}:troupeau`
+      : `${partieId}:${question.id}:${usernameDuBot(id, numero)}:erreur-choix`;
   return parmi(fausses, tirage(graine));
 }
 
