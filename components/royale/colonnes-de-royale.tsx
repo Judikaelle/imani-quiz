@@ -3,74 +3,108 @@
 import type { ReactNode } from "react";
 import { avatarEmoji } from "@/lib/duel/avatars";
 import { playerName } from "@/lib/duel/display";
-import type { FigureDeRoyale } from "@/lib/multi/royale-ecran";
+import type { FigureDeRoyale, PalierDeRoyale } from "@/lib/multi/royale-ecran";
 
 /**
  * Les deux colonnes de figures qui encadrent la question, et la bande qui les
  * remplace quand l'écran est trop étroit pour trois colonnes.
  *
- * SANS TOUCHER `TourDeQuestion` : sa racine est un `mx-auto max-w-5xl`, donc
- * elle se recentre d'elle-même dans la cellule du milieu. C'est ce qui permet
- * d'habiller la royale sans risquer quoi que ce soit pour le duel et le
- * Multijoueur, qui partagent ce composant.
+ * ---------------------------------------------------------------------------
+ * LA PLACE PERDUE, ET OÙ ELLE ÉTAIT
+ * ---------------------------------------------------------------------------
+ * La colonne faisait 8,5 rem, sa sous-grille deux ou trois colonnes FIXES quel
+ * que soit le monde restant : à six joueurs, six tuiles de 56 px flottaient
+ * dans 184 px, pour une figure de 18 px et un nom de 8 px illisible.
  *
- * TOUT CE QUI EST ICI EST UN ÉTAT TRANSITOIRE D'ANIMATION, donc rien ne s'y
- * teste : seule la normalisation qui CALCULE ces états est gardée
- * (`ligneDeGrilleRoyale`, `figuresDeRoyale`, `avatarsTombes` dans
- * lib/multi/royale-ecran.ts). Ce fichier choisit des classes à partir de
- * booléens déjà décidés ailleurs — ce qui reste à vérifier ici se regarde, et
- * c'est dit dans le rapport de la tranche plutôt que couvert en apparence.
+ * Deux choses changent. La colonne passe à 21 rem, financée par la question
+ * qu'un parent `max-w-3xl` ramène de 1024 à 768 px — `TourDeQuestion` garde son
+ * `mx-auto max-w-5xl`, donc le Duel et le Multijoueur qui le partagent ne
+ * risquent rien. Et la tuile change de FORME selon `palierDeRoyale` : portrait,
+ * carte ou pastille.
+ *
+ * ---------------------------------------------------------------------------
+ * LES COLONNES NE PORTENT QUE CELLES EN LICE
+ * ---------------------------------------------------------------------------
+ * C'est la condition pour que le palier grandisse : sans ça, cinquante tuiles
+ * restent à l'écran quand dix personnes jouent, et les figures ne grossissent
+ * jamais.
+ *
+ * MAIS PERSONNE NE DISPARAÎT DE L'ÉCRAN — `e2e/royale.spec.ts` le garde, et
+ * c'était déjà une décision prise. Les sorties descendent dans une bande dédiée
+ * en bas, à la taille d'une trace, leur nom dans `title` et `aria-label`. Ce qui
+ * change est l'endroit, pas la promesse.
+ *
+ * ---------------------------------------------------------------------------
+ * PLUS DE MARGE NÉGATIVE
+ * ---------------------------------------------------------------------------
+ * Le bloc de question portait `-mt-[max(5vh,4.5rem)]` pour rattraper le
+ * décalage que `TourDeQuestion` se donne. Sous 1024 px, où le conteneur n'est
+ * pas une grille, ce tirage s'appliquait en flux normal et le bloc RECOUVRAIT la
+ * bande : un clic destiné à une figure partait au milieu. Le tirage est retiré.
+ * Le prix est un peu de vide entre la bande et la question sur un téléphone, et
+ * c'est le bon sens du dépôt : « une figure recouverte est un défaut, un
+ * désalignement est cosmétique ».
+ *
+ * Tout ce fichier choisit des classes à partir de booléens décidés ailleurs
+ * (`figuresDeRoyale`, `palierDeRoyale`, purs et gardés). Ce qui reste à
+ * vérifier ici se regarde, et se dit.
  */
+
+/**
+ * Combien de tuiles par rangée dans une colonne, et à quelle taille.
+ *
+ * LES CLASSES SONT ÉCRITES EN ENTIER, jamais assemblées : Tailwind lit les
+ * sources au build et ne génère que ce qu'il y voit littéralement. Un
+ * `xl:${variable}` produirait une classe qui n'existe pas dans la feuille, et
+ * la colonne retomberait silencieusement sur une seule rangée.
+ */
+const MESURES: Record<PalierDeRoyale, { colonnes: string; figure: string; nom: string; coeur: number }> = {
+  portrait: { colonnes: "lg:grid-cols-1 xl:grid-cols-1", figure: "text-5xl", nom: "text-sm", coeur: 18 },
+  carte: { colonnes: "lg:grid-cols-2 xl:grid-cols-3", figure: "text-[2.6rem]", nom: "text-[0.7rem]", coeur: 12 },
+  pastille: { colonnes: "lg:grid-cols-3 xl:grid-cols-4", figure: "text-[2.1rem]", nom: "", coeur: 7 },
+};
+
 export function ColonnesDeRoyale({
   figures,
   monUsername,
+  palier,
   children,
 }: {
   figures: FigureDeRoyale[];
   monUsername: string;
+  palier: PalierDeRoyale;
   /** Le panneau de question, posé dans la cellule du milieu. */
   children: ReactNode;
 }) {
-  // Vingt-cinq par côté à table pleine, et la coupe suit l'ordre d'arrivée dans
-  // la salle : la place de sa figure ne bouge donc pas d'une question à l'autre,
-  // ce qui est la condition pour la retrouver d'un coup d'œil.
-  const milieu = Math.ceil(figures.length / 2);
-  const gauche = figures.slice(0, milieu);
-  const droite = figures.slice(milieu);
+  const enLice = figures.filter((f) => !f.ligne.abandonne && f.vies > 0);
+  const sorties = figures.filter((f) => f.ligne.abandonne || f.vies <= 0);
+
+  // La coupe suit l'ordre d'arrivée dans la salle : la place de sa figure ne
+  // bouge donc pas d'une question à l'autre, ce qui est la condition pour la
+  // retrouver d'un coup d'œil.
+  const milieu = Math.ceil(enLice.length / 2);
 
   return (
-    /*
-     * `items-start` : les colonnes se posent en haut de leur cellule au lieu de
-     * s'étirer sur la hauteur d'une question longue.
-     *
-     * LE DÉCOMPTE « 3, 2, 1 » DE `TourDeQuestion` EST UNE COUCHE
-     * `fixed inset-0 z-40` : il RECOUVRIRA ces colonnes pendant les trois
-     * premières secondes de la première question, et c'est accepté en
-     * connaissance de cause. Trois raisons : il n'apparaît qu'à la question 0,
-     * où les cinquante figures sont intactes et n'ont rien à raconter ; il est
-     * `pointer-events-none`, donc il ne vole aucun clic ; et les faire arriver
-     * après lui les ferait surgir d'un coup au moment exact où le chrono part.
-     */
-    <div className="lg:grid lg:grid-cols-[minmax(0,8.5rem)_minmax(0,1fr)_minmax(0,8.5rem)] lg:items-start lg:gap-1 xl:grid-cols-[minmax(0,11.5rem)_minmax(0,1fr)_minmax(0,11.5rem)] xl:gap-3">
-      {/*
-       * Sous `lg`, trois colonnes ne tiennent pas : une bande dense au-dessus de
-       * la question, sans nom ni cœur — l'emoji seul, à dix par rangée. Cinquante
-       * figures y prennent cinq rangées d'environ 2 rem au lieu des vingt-huit
-       * qu'une colonne verticale demanderait. Le balayage reste visible, et c'est
-       * tout ce qu'on lui demande sur un téléphone.
-       *
-       * `display: none` au-delà : l'élément sort alors de la grille et ne prend
-       * aucune cellule.
-       */}
-      <BandeDeRoyale figures={figures} monUsername={monUsername} />
-      <ColonneDeFigures figures={gauche} monUsername={monUsername} cote="gauche" />
-      {/* Sur un téléphone, la bande porte déjà le décalage qui passe sous la
-          barre système, et son bas est bien plus bas que ses 56 px : le
-          décalage propre de `TourDeQuestion` ferait alors 72 px de vide entre
-          les deux. On le reprend — et seulement là, la grille de `lg` remettant
-          chaque colonne dans sa cellule. */}
-      <div className="-mt-[max(5vh,4.5rem)] min-w-0 lg:mt-0">{children}</div>
-      <ColonneDeFigures figures={droite} monUsername={monUsername} cote="droite" />
+    <div className="flex flex-col gap-3">
+      <div className="lg:grid lg:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_minmax(0,13rem)] lg:items-start lg:gap-2 xl:grid-cols-[minmax(0,21rem)_minmax(0,1fr)_minmax(0,21rem)] xl:gap-4">
+        {/* Sous `lg`, trois colonnes ne tiennent pas : une bande dense au-dessus
+            de la question, l'emoji seul. `display: none` au-delà, donc l'élément
+            sort de la grille et ne prend aucune cellule. */}
+        <BandeDeRoyale figures={enLice} monUsername={monUsername} />
+
+        <ColonneDeFigures
+          figures={enLice.slice(0, milieu)}
+          monUsername={monUsername}
+          palier={palier}
+          cote="gauche"
+        />
+
+        <div className="mx-auto min-w-0 max-w-3xl">{children}</div>
+
+        <ColonneDeFigures figures={enLice.slice(milieu)} monUsername={monUsername} palier={palier} cote="droite" />
+      </div>
+
+      {sorties.length > 0 && <BandeDesSorties figures={sorties} />}
     </div>
   );
 }
@@ -84,68 +118,6 @@ function etatDeLaFigure(f: FigureDeRoyale): "parti" | "tombe" | "spectateur" | "
   return "en-jeu";
 }
 
-/** Les classes d'animation, et elles seules : le gris et l'opacité vivent dans la tuile. */
-const ANIMATION: Record<string, string> = { tombe: "royale-chute", blesse: "royale-blessure" };
-
-/**
- * Une figure : l'emoji, le nom, et ses cœurs.
- *
- * `hors` couvre les trois façons de ne plus être en lice — parti, sorti à
- * l'instant, spectateur d'un tour précédent — et c'est lui qui porte le gris.
- * L'animation ne le porte pas : voir la note de `royale-chute` dans
- * globals.css.
- */
-function Figure({
-  f,
-  monUsername,
-  compacte = false,
-}: {
-  f: FigureDeRoyale;
-  monUsername: string;
-  /** La bande des écrans étroits : l'emoji seul, sans nom ni cœur. */
-  compacte?: boolean;
-}) {
-  const etat = etatDeLaFigure(f);
-  const hors = etat === "parti" || etat === "tombe" || etat === "spectateur";
-  const moi = f.ligne.username === monUsername;
-
-  return (
-    <li
-      data-figure={f.ligne.username}
-      data-etat={etat}
-      /* Le nom ET l'état, parce qu'à cette taille la figure ne porte pas son
-         nom en clair sur la bande compacte, et que « ♥♥ » ne se lit pas. */
-      title={`${playerName(f.ligne.username)} — ${LIBELLE[etat]}`}
-      aria-label={`${playerName(f.ligne.username)} — ${LIBELLE[etat]}`}
-      className={`flex flex-col items-center justify-center rounded-lg border-2 ${
-        compacte ? "px-0 py-0.5" : "px-0.5 py-1"
-      } ${ANIMATION[etat] ?? ""}`}
-      style={{
-        borderColor: moi ? "var(--candy-gold)" : hors ? "transparent" : "var(--border)",
-        background: hors ? "transparent" : "color-mix(in srgb, var(--card) 70%, transparent)",
-        opacity: etat === "parti" ? 0.2 : hors ? 0.4 : 1,
-        filter: hors ? "grayscale(1)" : undefined,
-      }}
-    >
-      <span className={compacte ? "text-base leading-none" : "text-lg leading-none"}>
-        {avatarEmoji(f.ligne.avatar)}
-      </span>
-      {!compacte && (
-        <>
-          <span className="w-full truncate text-center text-[0.5rem] font-black leading-tight">
-            {playerName(f.ligne.username)}
-          </span>
-          {/* Les cœurs, et rien quand il n'y en a plus : une rangée vide dirait
-              « zéro vie » moins clairement que le gris de la tuile. */}
-          <span aria-hidden="true" className="text-[0.55rem] leading-none" style={{ color: "var(--candy-lose)" }}>
-            {"♥".repeat(f.vies)}
-          </span>
-        </>
-      )}
-    </li>
-  );
-}
-
 const LIBELLE: Record<string, string> = {
   parti: "a quitté",
   tombe: "sort du jeu",
@@ -154,51 +126,137 @@ const LIBELLE: Record<string, string> = {
   "en-jeu": "en lice",
 };
 
+function Coeur({ taille, plein }: { taille: number; plein: boolean }) {
+  return (
+    <svg width={taille} height={taille} viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M12 21S3 14.5 3 8.8C3 5.6 5.5 3.5 8.2 3.5c1.8 0 3.1 1 3.8 2 .7-1 2-2 3.8-2C18.5 3.5 21 5.6 21 8.8 21 14.5 12 21 12 21Z"
+        fill={plein ? "var(--candy-lose)" : "color-mix(in srgb, var(--foreground) 14%, transparent)"}
+        stroke="var(--candy-ink)"
+        strokeWidth="1.8"
+      />
+    </svg>
+  );
+}
+
+/**
+ * Une figure en lice : l'emoji, le nom, ses cœurs.
+ *
+ * AUCUNE ANIMATION ICI, et c'est un changement : la blessure et la chute se
+ * jouent désormais sur la grille, qui a son propre écran. Pendant une question,
+ * les colonnes montrent l'état posé du tour — c'est ce qu'on veut regarder du
+ * coin de l'œil en cherchant sa réponse.
+ */
+function Figure({
+  f,
+  monUsername,
+  palier,
+}: {
+  f: FigureDeRoyale;
+  monUsername: string;
+  palier: PalierDeRoyale;
+}) {
+  const etat = etatDeLaFigure(f);
+  const moi = f.ligne.username === monUsername;
+  const mesures = MESURES[palier];
+  const nom = playerName(f.ligne.username);
+  const auBord = f.vies === 1;
+
+  const commun = {
+    "data-figure": f.ligne.username,
+    "data-etat": etat,
+    title: `${nom} — ${LIBELLE[etat]}`,
+    "aria-label": `${nom} — ${LIBELLE[etat]}`,
+  };
+
+  const bordure = moi ? "var(--candy-gold)" : auBord ? "color-mix(in srgb, var(--candy-lose) 55%, transparent)" : "var(--border)";
+
+  const coeurs = (
+    <div className="flex gap-0.5" aria-hidden="true">
+      {Array.from({ length: Math.max(f.vies, 1) }, (_, i) => (
+        <Coeur key={i} taille={mesures.coeur} plein={i < f.vies} />
+      ))}
+    </div>
+  );
+
+  // Le portrait est une RANGÉE : la figure en grand à gauche, le nom et les
+  // cœurs à droite. C'est ce qui remplit la colonne sans vide quand la table
+  // s'est vidée, là où des tuiles carrées laisseraient la moitié de la hauteur.
+  if (palier === "portrait") {
+    return (
+      <li
+        {...commun}
+        className="flex items-center gap-3 rounded-[1.4rem] border-[3px] px-3 py-2.5"
+        style={{
+          borderColor: bordure,
+          background: "color-mix(in srgb, var(--card) 70%, transparent)",
+          boxShadow: moi ? "0 4px 0 color-mix(in srgb, var(--candy-gold) 35%, transparent)" : undefined,
+        }}
+      >
+        <span className={`${mesures.figure} shrink-0 leading-none`}>{avatarEmoji(f.ligne.avatar)}</span>
+        <div className="flex min-w-0 flex-grow flex-col gap-1.5">
+          <span
+            className={`${mesures.nom} truncate font-black leading-tight`}
+            style={{ color: moi ? "var(--candy-gold)" : "var(--foreground)" }}
+          >
+            {nom}
+          </span>
+          {coeurs}
+        </div>
+      </li>
+    );
+  }
+
+  return (
+    <li
+      {...commun}
+      className="flex flex-col items-center justify-center gap-1 rounded-2xl border-2 px-0.5 py-1.5"
+      style={{ borderColor: bordure, background: "color-mix(in srgb, var(--card) 70%, transparent)" }}
+    >
+      <span className={`${mesures.figure} leading-none`}>{avatarEmoji(f.ligne.avatar)}</span>
+      {mesures.nom !== "" && (
+        <span
+          className={`${mesures.nom} w-full truncate text-center font-black leading-tight`}
+          style={{ color: moi ? "var(--candy-gold)" : "var(--foreground)" }}
+        >
+          {nom}
+        </span>
+      )}
+      {coeurs}
+    </li>
+  );
+}
+
 function ColonneDeFigures({
   figures,
   monUsername,
+  palier,
   cote,
 }: {
   figures: FigureDeRoyale[];
   monUsername: string;
+  palier: PalierDeRoyale;
   cote: "gauche" | "droite";
 }) {
   return (
     <ul
       data-colonne={cote}
       aria-label={cote === "gauche" ? "Les figures, première moitié" : "Les figures, seconde moitié"}
-      /*
-       * LES DEUX COLONNES PRENNENT LE MÊME DÉCALAGE HAUT QUE LA COLONNE DE JEU.
-       *
-       * La décision portait d'abord sur la colonne DROITE seule : la barre
-       * système est fixe en haut à droite et descend jusqu'à 56 px ; à 1280 de
-       * large, le panneau des réglages occupe x 1080→1264, soit en plein dans
-       * cette colonne. Sans ce `pt-[max(5vh,4.5rem)]` — celui de
-       * `TourDeQuestion`, à la valeur près — ses premières figures sont
-       * recouvertes, et un clic destiné à l'une d'elles part au réglage du
-       * volume. C'est exactement le défaut déjà vécu ici pour « Quitter ».
-       *
-       * Le prix annoncé était un désalignement avec la colonne gauche, réputée
-       * libre. ELLE NE L'EST PAS, et c'est une mesure et non une intuition :
-       * la barre système a AUSSI un bloc fixe en haut à gauche — `fixed left-4
-       * top-4`, x 16→56, y 16→56 — et la première tuile de la colonne gauche
-       * occupe x 0→59, y 0→49. Le recouvrement est le même, du même ordre, par
-       * le bouton symétrique ; il a été vu à l'œil puis mesuré dans la page.
-       *
-       * Les deux colonnes s'écartent donc du haut, et le désalignement annoncé
-       * n'a plus lieu d'être : le raisonnement qui l'acceptait — une figure
-       * recouverte est un défaut, un désalignement est cosmétique — conduit
-       * ici à n'avoir ni l'un ni l'autre.
-       */
-      className="hidden grid-cols-2 gap-1 px-1 lg:grid lg:pt-[max(5vh,4.5rem)] xl:grid-cols-3"
+      /* LE MÊME DÉCALAGE HAUT QUE LA COLONNE DE JEU, DES DEUX CÔTÉS. La barre
+         système a un bloc fixe en haut à gauche ET à droite, et sans ce
+         décalage les premières figures sont recouvertes : un clic destiné à
+         l'une d'elles part au bouton d'accueil ou au réglage du volume. Mesuré,
+         pas supposé. */
+      className={`hidden gap-1.5 px-1 lg:grid lg:pt-[max(5vh,4.5rem)] ${MESURES[palier].colonnes}`}
     >
       {figures.map((f) => (
-        <Figure key={f.ligne.username} f={f} monUsername={monUsername} />
+        <Figure key={f.ligne.username} f={f} monUsername={monUsername} palier={palier} />
       ))}
     </ul>
   );
 }
 
+/** Les écrans étroits : l'emoji seul, dix par rangée, et mes cœurs nulle part — la jauge les porte. */
 function BandeDeRoyale({ figures, monUsername }: { figures: FigureDeRoyale[]; monUsername: string }) {
   return (
     <ul
@@ -206,9 +264,79 @@ function BandeDeRoyale({ figures, monUsername }: { figures: FigureDeRoyale[]; mo
       aria-label="Les figures"
       className="mx-auto grid w-full max-w-5xl grid-cols-10 gap-1 px-4 pt-[max(5vh,4.5rem)] lg:hidden"
     >
-      {figures.map((f) => (
-        <Figure key={f.ligne.username} f={f} monUsername={monUsername} compacte />
-      ))}
+      {figures.map((f) => {
+        const nom = playerName(f.ligne.username);
+        const etat = etatDeLaFigure(f);
+        return (
+          <li
+            key={f.ligne.username}
+            data-figure={f.ligne.username}
+            data-etat={etat}
+            title={`${nom} — ${LIBELLE[etat]}`}
+            aria-label={`${nom} — ${LIBELLE[etat]}`}
+            className="flex flex-col items-center justify-center gap-0.5 rounded-xl border-2 py-1"
+            style={{
+              borderColor:
+                f.ligne.username === monUsername
+                  ? "var(--candy-gold)"
+                  : f.vies === 1
+                    ? "color-mix(in srgb, var(--candy-lose) 55%, transparent)"
+                    : "var(--border)",
+              background: "color-mix(in srgb, var(--card) 70%, transparent)",
+            }}
+          >
+            <span className="text-xl leading-none">{avatarEmoji(f.ligne.avatar)}</span>
+            <div className="flex gap-0.5" aria-hidden="true">
+              {Array.from({ length: Math.max(f.vies, 1) }, (_, i) => (
+                <span
+                  key={i}
+                  className="size-1.5 rounded-full"
+                  style={{
+                    background:
+                      i < f.vies ? "var(--candy-lose)" : "color-mix(in srgb, var(--foreground) 14%, transparent)",
+                  }}
+                />
+              ))}
+            </div>
+          </li>
+        );
+      })}
     </ul>
+  );
+}
+
+/**
+ * Celles et ceux qui ont quitté le gradin : hors des colonnes, mais à l'écran.
+ *
+ * C'est ce qui permet aux colonnes de ne porter que les vivantes — donc au
+ * palier de grandir — sans rien retirer de l'écran. `data-figure` et
+ * `data-etat` sont les mêmes qu'ailleurs, à la taille d'une trace.
+ */
+function BandeDesSorties({ figures }: { figures: FigureDeRoyale[] }) {
+  return (
+    <div className="flex items-center gap-3 px-4" data-colonne="sorties">
+      <span className="shrink-0 text-[0.6rem] font-black uppercase tracking-widest text-muted-foreground">
+        Sorties
+      </span>
+      <ul aria-label="Les figures sorties du jeu" className="flex min-w-0 flex-grow flex-wrap items-center gap-1">
+        {figures.map((f) => {
+          const nom = playerName(f.ligne.username);
+          const etat = etatDeLaFigure(f);
+          return (
+            <li
+              key={f.ligne.username}
+              data-figure={f.ligne.username}
+              data-etat={etat}
+              title={`${nom} — ${LIBELLE[etat]}`}
+              aria-label={`${nom} — ${LIBELLE[etat]}`}
+              className="text-lg leading-none"
+              style={{ filter: "grayscale(1)", opacity: etat === "parti" ? 0.22 : 0.42 }}
+            >
+              {avatarEmoji(f.ligne.avatar)}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
