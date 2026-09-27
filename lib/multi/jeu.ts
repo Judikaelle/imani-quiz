@@ -14,6 +14,7 @@ import {
   questionCloseMulti,
 } from "@/lib/multi/regles";
 import {
+  DUREE_DE_REVELATION_MS,
   dureeDuBalayage,
   estElimine,
   fautRallonger,
@@ -362,12 +363,22 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
         : {
             currentIndex: suivante,
             ...(lot.length > 0 ? { questionIds } : {}),
-            // Le balayage de la grille se joue AVANT la question suivante, et
-            // le départ doit l'attendre : sinon son chrono de quinze secondes
-            // expire pendant que les figures tombent encore. `enJeu` est la
-            // liste d'avant le décompte — c'est bien celle qu'on balaie.
+            // La révélation de la bonne réponse PUIS le balayage de la grille se
+            // jouent AVANT la question suivante, et le départ doit les attendre
+            // tous les deux : sinon son chrono de quinze secondes expire pendant
+            // que les figures tombent encore. `enJeu` est la liste d'avant le
+            // décompte — c'est bien celle qu'on balaie.
+            //
+            // L'ORDRE DES DEUX TERMES EST CE QUI DÉFINIT LA FENÊTRE DE
+            // RÉVÉLATION CÔTÉ CLIENT. `ancreDeRoyale` ne décale l'horloge que du
+            // balayage et de la lecture, donc `balayageElapsedMs` part à
+            // -DUREE_DE_REVELATION_MS et franchit zéro quand la grille commence :
+            // c'est le SIGNE de ce nombre qui dit au client de révéler (voir
+            // `tempsDeRoyale`), et rien qu'il ait à relire ici.
             questionStartedAt: nextWholeSecond(
-              Date.now() + (royale ? dureeDuBalayage(enJeu.length) : 0) + lectureDe(enonce),
+              Date.now() +
+                (royale ? DUREE_DE_REVELATION_MS + dureeDuBalayage(enJeu.length) : 0) +
+                lectureDe(enonce),
             ),
           },
     )
