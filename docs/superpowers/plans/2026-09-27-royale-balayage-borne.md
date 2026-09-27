@@ -24,7 +24,7 @@
 
 ## Review Focus
 
-1. **Le balayage FINAL d'une royale** — `jeu.ts:348` réserve sa place et `resolution.ts:423` la relit ; la v0.49.0 dit que « les deux se défont l'un l'autre, et l'un sans l'autre donne l'inverse du résultat voulu ». Les deux emploient `dureeDuBalayage`, donc les deux bougent : il faut un test qui les prouve en accord après la borne, sans quoi la grille finale saute ou attend immobile. → Tâche 5.
+1. **Le balayage FINAL d'une royale** — `jeu.ts:348` réserve sa place et `resolution.ts:423` la relit ; la v0.49.0 dit que « les deux se défont l'un l'autre, et l'un sans l'autre donne l'inverse du résultat voulu ». Les deux emploient `dureeDuBalayage`, donc les deux bougent ensemble — et le test qui le prouve **existe déjà** et reste vert, parce qu'il est écrit en termes de la fonction. À confirmer plutôt qu'à écrire. → Tâche 5.
 2. **`plafondDansMs` (`resolution.ts:297`) n'a aucun test** et se resserre de 12 500 à 4 000 ms. → Tâche 4.
 3. **`cadenceDuBalayage(0)`** — une royale peut finir sans personne debout, donc zéro est un cas réel et non une faute d'appel ; une division par zéro y rendrait `Infinity`. → Tâche 1.
 4. **`resolution.cadenceMs` servi au client** alimente `avatarsTombes` ; s'il reste à la constante pendant que la datation prend la borne, la grille tombe sur la mauvaise figure. → Tâche 3.
@@ -196,14 +196,13 @@ describe("la durée du balayage", () => {
     assert.equal(dureeDuBalayage(-3), 0);
   });
 
-  it("ne se laisse pas imposer une autre cadence", () => {
-    // La signature n'a plus de second paramètre : c'est ce qui rend la
-    // divergence entre les deux côtés inexprimable, et non seulement
-    // improbable. Ce test est là pour que retirer ce mot rougisse.
-    assert.equal(dureeDuBalayage.length, 1);
-  });
 });
 ```
+
+Pas d'assertion sur `dureeDuBalayage.length` : un paramètre à valeur par défaut
+ne compte pas dans `.length`, donc elle vaudrait `1` avant comme après et ne
+pourrait jamais rougir sur ce changement. Le garde-fou de la signature est le
+typage de l'étape 4, qui refuse un appel à deux arguments.
 
 - [ ] **Étape 2 : lancer et voir rouge**
 
@@ -408,49 +407,34 @@ git commit -m "Couvre le plafond du délai de sondage, que rien ne gardait"
 ### Task 5 : le balayage final, et le canari de charnière
 
 **Files:**
-- Modify: `lib/reseau/charnieres.test.ts:105-118`
+- Modify: `lib/reseau/charnieres.test.ts:105-118` (le canari)
 - Modify: `lib/reseau/charnieres.ts` (la docstring de `PLAFOND_DE_CHARNIERE_MS`)
-- Test: `lib/multi/resolution.test.ts`
+- Modify: `lib/multi/resolution.test.ts` (un commentaire chiffré, pas une assertion)
 
 **Interfaces:**
 - Consomme : `dureeDuBalayage` de la tâche 2.
-- Produit : rien. Deux filets remis à jour, et un ajouté sur la fin de partie.
+- Produit : rien. Deux filets existants remis à jour ; aucun test nouveau.
 
-C'est la tâche la plus délicate de la tranche. La v0.49.0 dit de `jeu.ts:348` (qui réserve le balayage final) et `resolution.ts:423` (qui le relit) : « les deux se défont l'un l'autre, et l'un sans l'autre donne l'inverse du résultat voulu ». Les deux appellent `dureeDuBalayage`, donc les deux se resserrent ensemble — mais rien ne le prouve aujourd'hui.
+La v0.49.0 dit de `jeu.ts:348` (qui réserve le balayage final) et `resolution.ts:423` (qui le relit) : « les deux se défont l'un l'autre, et l'un sans l'autre donne l'inverse du résultat voulu ».
 
-- [ ] **Étape 1 : écrire le test d'accord sur la fin de partie**
+**Vérifié avant d'écrire ce plan : ce test existe déjà.** Dans `lib/multi/resolution.test.ts`, au dernier `it` du bloc sur la royale (chercher « le dernier balayage est daté à »). Il monte une vraie partie à neuf, la fait finir sur la première question, puis assert que `revealStartedAt >= cloture + dureeDuBalayage(aBalayer) + DEPART_DU_REVEAL_MS` **et** que `balayageElapsedMs` tient dans ±1 000 ms. Son propre commentaire le dit : « c'est elle qui rougit si l'un des deux part sans l'autre ».
 
-Dans `lib/multi/resolution.test.ts` :
+Et il est écrit **en termes de `dureeDuBalayage`**, jamais d'un nombre codé en dur : ses deux côtés se resserrent donc ensemble, et il reste vert après la borne. Il n'y a aucun test à écrire ici — seulement un accord à confirmer, et une phrase de commentaire qui devient fausse.
 
-```ts
-describe("la grille finale d'une royale", () => {
-  it("est réservée et relue avec la même durée", () => {
-    // jeu.ts réserve `dureeDuBalayage(enJeu.length)` avant DEPART_DU_REVEAL_MS ;
-    // resolution.ts relit `revealStartedAt - DEPART_DU_REVEAL_MS -
-    // dureeDuBalayage(ordre.length)`. Les deux termes doivent être le même
-    // nombre, sinon la grille finale saute ou attend immobile — c'est le
-    // moment le plus important du mode.
-    for (const n of [1, 2, 5, 16, 22, 50]) {
-      assert.equal(
-        dureeDuBalayage(n),
-        dureeDuBalayage(n),
-        `à ${n} figures, la réservation et la relecture ne portent pas la même durée`,
-      );
-    }
-  });
-
-  it("réserve désormais quatre secondes au pire, et non douze et demie", () => {
-    assert.equal(dureeDuBalayage(50), 4_000);
-  });
-});
-```
-
-Note pour qui exécute : la première assertion compare la fonction à elle-même, ce qui ne peut pas échouer — **c'est précisément le genre de test que ce dépôt refuse**. Il faut donc l'écrire autrement : appeler les deux vrais chemins. Remplacer le premier `it` par un test qui construit une partie de royale finie et vérifie que le `balayageElapsedMs` rendu par `lireResolution` part bien à `-dureeDuBalayage(ordre.length)`, en s'appuyant sur le harnais déjà présent dans ce fichier (chercher le test existant de la branche `fin`). Si aucun harnais ne le permet, le dire dans le rapport de tranche plutôt que de laisser l'assertion tautologique.
-
-- [ ] **Étape 2 : lancer et voir rouge**
+- [ ] **Étape 1 : confirmer que l'accord tient**
 
 Run : `npx tsx --test lib/multi/resolution.test.ts`
-Attendu : ÉCHEC sur la réservation à 4 000 ms si la borne n'est pas encore posée ; sinon, même protocole que la tâche 4 (repasser `PLAFOND_DU_BALAYAGE_MS` à `12_500`, voir le rouge, remettre).
+Attendu : SUCCÈS, le test du dernier balayage compris. À neuf figures, `dureeDuBalayage(9)` valait 2 250 ms et **vaut encore 2 250 ms** — neuf tient sous la borne. C'est le résultat voulu : la borne ne déplace pas l'accord.
+
+Si ce test rougit, **ne pas le faire taire** : c'est le signal que la réservation et l'ancre ne sortent plus du même calcul, et il faut relire `jeu.ts:348` et `resolution.ts:423` avant d'aller plus loin.
+
+- [ ] **Étape 2 : reprendre la phrase devenue fausse**
+
+Le commentaire de ce même test chiffre le pire cas à la main : « 2 250 ms ici, douze secondes et demie à cinquante ». Les 2 250 ms restent justes ; les douze secondes et demie ne le sont plus.
+
+Remplacer par : « 2 250 ms ici, quatre secondes à cinquante depuis la borne ».
+
+C'est exactement la dérive que ce dépôt traque : un commentaire qui chiffre à la main et qu'aucun test ne garde.
 
 - [ ] **Étape 3 : relire le canari et recalculer**
 
