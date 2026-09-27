@@ -69,6 +69,17 @@ export function lectureDe(texte: string): number {
  */
 export const DUEL_LECTURE_MS = lectureDe("x".repeat(60));
 
+/**
+ * Le plus long temps de lecture qu'un énoncé puisse jamais imposer.
+ *
+ * `frappeDe` plafonne à `FRAPPE_MAX_MS` passé cent vingt caractères à ce
+ * rythme (six mille millisecondes à vingt caractères par seconde) : mille
+ * suffisent largement à saturer ce plafond, quel que soit le texte réel.
+ * Sert de borne côté serveur (lib/multi/resolution.ts), là où aucun énoncé
+ * concret n'est encore en main pour appeler `lectureDe` directement.
+ */
+export const LECTURE_MAX_MS = lectureDe("x".repeat(1_000));
+
 export type PhaseQuestion = "decompte" | "lecture" | "reponse";
 
 /**
