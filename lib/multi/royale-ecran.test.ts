@@ -14,7 +14,9 @@ import {
   type EcranDeRoyale,
   ecranDeRoyale,
   effetDeLaCharge,
+  figuresDeRoyale,
   ligneDeGrilleRoyale,
+  type LigneDeGrilleRoyale,
   prochainDelaiDeRoyalePourCharge,
   sondageDeRoyaleActif,
   tableDeRoyale,
@@ -205,6 +207,10 @@ describe("ligneDeGrilleRoyale", () => {
       abandonne: false,
       spectateur: true,
       elimineIci: false,
+      vies: 0,
+      // Déjà à zéro en entrant dans le tour : il n'a rien perdu ici, donc rien
+      // à mettre en scène. `blesse` n'est pas « à court de vies ».
+      blesse: false,
     });
   });
 
@@ -224,6 +230,9 @@ describe("ligneDeGrilleRoyale", () => {
     const ligne = ligneDeGrilleRoyale(vientDeTomber);
     assert.equal(ligne.elimineIci, true);
     assert.equal(ligne.spectateur, false);
+    // Tomber, c'est aussi perdre une vie : la dernière.
+    assert.equal(ligne.blesse, true);
+    assert.equal(ligne.vies, 0);
   });
 
   it("normalise aussi une ligne venue de EtatDePartie.joueurs[] — l'écran du salon ou du retour au direct", () => {
@@ -242,9 +251,11 @@ describe("ligneDeGrilleRoyale", () => {
       avatar: "dromadaire",
       abandonne: false,
       spectateur: true,
-      // EtatDePartie ne sait pas dire QUAND l'élimination a eu lieu : jamais
-      // mise en scène depuis cette forme-là.
+      // EtatDePartie ne sait pas dire QUAND l'élimination a eu lieu ni d'où
+      // viennent ses vies : jamais mise en scène depuis cette forme-là.
       elimineIci: false,
+      vies: 0,
+      blesse: false,
     });
   });
 
@@ -539,3 +550,72 @@ describe("tableDeRoyale", () => {
   });
 });
 
+
+describe("figuresDeRoyale", () => {
+  /** Une ligne de grille, seuls les champs que le balayage regarde. */
+  const ligne = (username: string, o: Partial<LigneDeGrilleRoyale> = {}): LigneDeGrilleRoyale => ({
+    username,
+    avatar: null,
+    abandonne: false,
+    spectateur: false,
+    elimineIci: false,
+    vies: 3,
+    blesse: false,
+    ...o,
+  });
+
+  it("montre les vies d'AVANT tant que le balayage n'est pas passé", () => {
+    // Sans ça il n'y a plus de spectacle : les cinquante figures afficheraient
+    // leur résultat dès l'arrivée de la charge, et le balayage ne révélerait
+    // rien qui ne soit déjà à l'écran.
+    const grille = [ligne("a", { vies: 2, blesse: true }), ligne("b")];
+    const avant = figuresDeRoyale(grille, ["a", "b"], 0);
+    assert.deepEqual(
+      avant.map((f) => [f.ligne.username, f.vies, f.revelee]),
+      [
+        ["a", 3, false],
+        ["b", 3, false],
+      ],
+    );
+    const apres = figuresDeRoyale(grille, ["a", "b"], 1);
+    assert.deepEqual(
+      apres.map((f) => [f.ligne.username, f.vies, f.revelee]),
+      [
+        ["a", 2, true],
+        ["b", 3, false],
+      ],
+    );
+  });
+
+  it("révèle tout de suite qui n'est pas dans l'ordre du balayage", () => {
+    // `ordre` ne liste que les entrants du tour : spectateurs et partis n'y
+    // sont pas. Les attendre les laisserait invisibles — et un `indexOf` qui
+    // rend -1 les dirait « déjà tombés » avant même le départ du balayage, ce
+    // qui est le même défaut par l'autre bout.
+    const grille = [
+      ligne("enJeu"),
+      ligne("regarde", { vies: 0, spectateur: true }),
+      ligne("parti", { abandonne: true }),
+    ];
+    const figures = figuresDeRoyale(grille, ["enJeu"], 0);
+    assert.deepEqual(
+      figures.map((f) => [f.ligne.username, f.revelee]),
+      [
+        ["enJeu", false],
+        ["regarde", true],
+        ["parti", true],
+      ],
+    );
+  });
+
+  it("garde toute la grille, dans son ordre, quel que soit l'avancement", () => {
+    const grille = [ligne("a"), ligne("b"), ligne("c")];
+    for (const tombes of [0, 1, 3, 99]) {
+      assert.deepEqual(
+        figuresDeRoyale(grille, ["c", "a"], tombes).map((f) => f.ligne.username),
+        ["a", "b", "c"],
+        `à ${tombes} tombés, la grille ne garde plus son ordre d'arrivée`,
+      );
+    }
+  });
+});

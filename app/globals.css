@@ -1949,3 +1949,75 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
     transition: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Le Battle Royale : la blessure et la chute.
+
+   Les deux seules mises en scène du mode, et elles portent tout son enjeu — une
+   vie perdue, une figure qui sort. Écrites en `translate`, `rotate` et `scale`
+   et non en `transform`, comme le reste du fichier : une figure garde ainsi sa
+   place quand elle bouge.
+
+   NI L'UNE NI L'AUTRE NE PORTE LE GRIS NI L'OPACITÉ DE LA SORTIE, et c'est
+   voulu : ils vivent dans la classe de la tuile. Une animation qui les porterait
+   dans sa dernière image laisserait la figure d'un joueur éliminé en pleine
+   couleur sous `prefers-reduced-motion`, où l'animation est retirée — c'est-à-dire
+   exactement là où il faut que l'état final se lise sans mouvement.
+   --------------------------------------------------------------------------- */
+@keyframes royale-blessure {
+  0% {
+    translate: 0 0;
+    scale: 1;
+  }
+  20% {
+    translate: -0.2rem 0;
+    scale: 1.14;
+  }
+  45% {
+    translate: 0.2rem 0;
+    scale: 1.06;
+  }
+  70% {
+    translate: -0.1rem 0;
+    scale: 1.02;
+  }
+  100% {
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+.royale-blessure {
+  animation: royale-blessure 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+/* Elle se soulève d'un souffle, puis part de côté et reste tombée : l'arrêt sur
+   la dernière image (`both`) est ce qui distingue « vient de sortir » de
+   « clignote ». */
+@keyframes royale-chute {
+  0% {
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1;
+  }
+  30% {
+    translate: 0 -0.3rem;
+    scale: 1.14;
+  }
+  100% {
+    translate: 0 0.35rem;
+    rotate: -10deg;
+    scale: 0.9;
+  }
+}
+
+.royale-chute {
+  animation: royale-chute 0.55s cubic-bezier(0.4, 0, 0.7, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .royale-blessure,
+  .royale-chute {
+    animation: none;
+  }
+}
