@@ -5,6 +5,7 @@ import {
   AVANCE_DU_MENEUR_MS,
   CADENCE_DU_BALAYAGE_MS,
   CADENCE_DU_SALON_MS,
+  classementRoyale,
   dureeDuBalayage,
   estElimine,
   fautRallonger,
@@ -258,5 +259,117 @@ describe("dans combien de temps reparler au serveur", () => {
       assert.ok(delaiNonMeneur > phase.limitMs, `${u} doit aussi viser après l'échéance`);
       assert.ok(delaiMeneur < delaiNonMeneur, `${u} ne doit pas devancer le meneur`);
     }
+  });
+});
+
+describe("le classement de fin d'une royale", () => {
+  it("met le survivant en tête, puis les éliminés du plus tardif au plus tôt", () => {
+    const joueurs = [j("tot", 0), j("debout", 2), j("tard", 0)];
+    const tours = new Map([
+      ["tot", 1],
+      ["tard", 9],
+    ]);
+    assert.deepEqual(
+      classementRoyale(joueurs, tours).map((l) => [l.username, l.rang]),
+      [
+        ["debout", 1],
+        ["tard", 2],
+        ["tot", 3],
+      ],
+    );
+  });
+
+  it("partage un rang entre deux éliminés de la même question, et reprend le compte après", () => {
+    // Le classement sportif ordinaire : 1, 2, 2, 4 — et surtout pas 1, 2, 2, 3.
+    // Deux personnes tombées sur la même question ne se départagent pas : il
+    // n'y a rien dans ce mode pour le faire, ni points ni temps de réponse.
+    const joueurs = [j("a", 1), j("b", 0), j("c", 0), j("d", 0)];
+    const tours = new Map([
+      ["b", 5],
+      ["c", 5],
+      ["d", 2],
+    ]);
+    assert.deepEqual(
+      classementRoyale(joueurs, tours).map((l) => l.rang),
+      [1, 2, 2, 4],
+    );
+  });
+
+  it("s'accorde avec vainqueursRoyale sur le rang 1, avec ou sans survivant", () => {
+    // LE VRAI FILET DE CETTE FONCTION. Le critère d'ordre est le même que
+    // celui dont `vainqueursRoyale` se sert pour départager, et deux lectures
+    // du même critère dérivent en silence : l'écran de fin couronnerait alors
+    // quelqu'un que le serveur ne dit pas vainqueur, ou l'inverse.
+    const rangUn = (joueurs: Parameters<typeof classementRoyale>[0], tours: Map<string, number>) =>
+      classementRoyale(joueurs, tours)
+        .filter((l) => l.rang === 1)
+        .map((l) => l.username);
+
+    const avecSurvivant = [j("a", 0), j("b", 2), j("c", 0)];
+    const toursAvec = new Map([
+      ["a", 3],
+      ["c", 7],
+    ]);
+    assert.deepEqual(rangUn(avecSurvivant, toursAvec), vainqueursRoyale(avecSurvivant, toursAvec));
+
+    // Personne debout : les derniers tombés sont ex aequo, et ce sont eux.
+    const sansSurvivant = [j("a", 0), j("b", 0), j("c", 0)];
+    const toursSans = new Map([
+      ["a", 7],
+      ["b", 7],
+      ["c", 3],
+    ]);
+    assert.deepEqual(rangUn(sansSurvivant, toursSans), vainqueursRoyale(sansSurvivant, toursSans));
+    assert.deepEqual(rangUn(sansSurvivant, toursSans), ["a", "b"], "les deux derniers tombés doivent partager le rang 1");
+  });
+
+  it("renvoie en fin de classement qui a fermé son onglet, même avec toutes ses vies", () => {
+    // Le cas qui décide de la forme à trois groupes : `parti` avec trois vies
+    // n'est ni debout ni éliminé — `survivants` comme `estElimine` l'excluent.
+    // Le ranger avec les vivants ferait gagner la royale à qui est parti à la
+    // première question.
+    const joueurs = [j("parti", 3, true), j("tombe", 0), j("reste", 1)];
+    const classement = classementRoyale(joueurs, new Map([["tombe", 4]]));
+    assert.deepEqual(
+      classement.map((l) => [l.username, l.rang, l.sort]),
+      [
+        ["reste", 1, "debout"],
+        ["tombe", 2, "elimine"],
+        ["parti", 3, "parti"],
+      ],
+    );
+  });
+
+  it("range les partis tous ex aequo, quel que soit leur compte de vies", () => {
+    const joueurs = [j("p1", 3, true), j("p2", 0, true), j("reste", 2)];
+    assert.deepEqual(
+      classementRoyale(joueurs, new Map([["p2", 6]])).map((l) => l.rang),
+      [1, 2, 2],
+    );
+  });
+
+  it("ne laisse pas un tour d'élimination inconnu prendre la tête des éliminés", () => {
+    // `?? -1` aurait dit « tombé avant tout le monde », donc dernier du
+    // groupe ; mais un tri décroissant sur -1 le place en queue seulement si
+    // la comparaison le prévoit. Ici la colonne manque, et ce cas ne doit pas
+    // se glisser devant quelqu'un dont on SAIT qu'il a tenu jusqu'au tour 2.
+    const joueurs = [j("inconnu", 0), j("tour2", 0)];
+    assert.deepEqual(
+      classementRoyale(joueurs, new Map([["tour2", 2]])).map((l) => [l.username, l.rang]),
+      [
+        ["tour2", 1],
+        ["inconnu", 2],
+      ],
+    );
+  });
+
+  it("n'oublie personne et ne double personne, à cinquante", () => {
+    // La promesse de Pierre est « le classement des cinquante » : une ligne
+    // par joueur, exactement.
+    const joueurs = Array.from({ length: 50 }, (_, i) => j(`u${i}`, i === 0 ? 3 : 0, i % 7 === 3));
+    const tours = new Map(joueurs.filter((x) => x.vies === 0).map((x, i) => [x.username, i % 11]));
+    const classement = classementRoyale(joueurs, tours);
+    assert.equal(classement.length, 50);
+    assert.equal(new Set(classement.map((l) => l.username)).size, 50);
   });
 });

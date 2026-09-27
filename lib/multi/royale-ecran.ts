@@ -9,9 +9,17 @@
  * composant, que la mutation puisse mordre.
  */
 
-import type { JoueurVu } from "@/lib/multi/etat";
-import type { ChargeDeRoyale, SortDeJoueur } from "@/lib/multi/resolution";
-import { CADENCE_DU_SALON_MS, gigueDeCharniere, prochainDelaiDeRoyale } from "@/lib/multi/royale";
+import type { PlayableQuestion } from "@/lib/duel/etat";
+import { lectureDe } from "@/lib/duel/lecture";
+import type { EtatDePartie, JoueurVu } from "@/lib/multi/etat";
+import type { ChargeDeRoyale, ReponseDeRoyale, ResolutionDeTour, SortDeJoueur } from "@/lib/multi/resolution";
+import {
+  CADENCE_DU_SALON_MS,
+  dureeDuBalayage,
+  gigueDeCharniere,
+  prochainDelaiDeRoyale,
+  type RangDeRoyale,
+} from "@/lib/multi/royale";
 import { estHorsLigne } from "@/lib/reseau/sondage";
 
 /**
@@ -27,11 +35,18 @@ import { estHorsLigne } from "@/lib/reseau/sondage";
  * ce champ : `undefined - nombre` rend `NaN`, que `delaiDeCharniere`
  * convertit en `DELAI_MAX_MS` (8 s) sans un mot. RIEN NE PLANTERAIT — le
  * mode deviendrait juste trois fois plus bavard, à un rythme qui ressemble à
- * un fonctionnement normal. C'est exactement pour ça que chacune des six
+ * un fonctionnement normal. C'est exactement pour ça que chacune des sept
  * formes de `ChargeDeRoyale` (`null` compris) a ici sa propre réponse,
  * plutôt qu'une lecture qui suppose la forme la plus fréquente :
  *
  * - `null` : rien reçu encore, cadence du salon ;
+ * - `etat` : l'état vivant, la réponse de la route SANS `?tour` — le salon,
+ *   et le retour au direct que `urlDeRoyale` demande passé deux échecs. Cadence
+ *   du salon, et ça ne coûte qu'UNE requête de trop même en pleine question :
+ *   la suivante repart sur `?tour=n`, et le serveur y répond « pas-encore »
+ *   avec la charnière visée. Viser la charnière d'ici demanderait de refaire le
+ *   calcul du serveur sur un second jeu de champs, pour économiser cette
+ *   requête-là ;
  * - `pas-encore` : le serveur a DÉJÀ calculé ce délai — sa propre charnière,
  *   gigue comprise (voir la docstring de `dansMs`, resolution.ts) — le
  *   redemander ici serait le recalculer en double, avec le risque de
@@ -55,6 +70,7 @@ export function prochainDelaiDeRoyalePourCharge(charge: ChargeDeRoyale, partieId
       const gigueMs = gigueDeCharniere(partieId, prochainTour, monUsername, meneur === monUsername);
       return prochainDelaiDeRoyale({ quoi: "question", elapsedMs: suite.elapsedMs, limitMs: suite.timerSeconds * 1000 }, gigueMs);
     }
+    case "etat":
     case "trop-tard":
     case "introuvable":
     case "interdit":
@@ -160,5 +176,296 @@ export function ligneDeGrilleRoyale(joueur: SortDeJoueur | JoueurVu): LigneDeGri
     abandonne: joueur.abandonne,
     spectateur: joueur.elimine,
     elimineIci: false,
+  };
+}
+
+/**
+ * Ce que l'écran d'une royale montre, à l'exclusion de tout le reste.
+ *
+ * Une union, et non cinq conditions posées le long d'un rendu : un écran qui
+ * décide de sa forme au fil de ses `if` peut en afficher deux, ou aucune, et
+ * ce dépôt n'a aucun harnais de rendu React pour s'en apercevoir.
+ */
+export type EcranDeRoyale =
+  | { quoi: "chargement" }
+  | { quoi: "salon"; etat: EtatDePartie }
+  | {
+      quoi: "question";
+      /** Nulle seulement si le contenu manque — `TourDeQuestion` sait l'attendre. */
+      question: PlayableQuestion | null;
+      index: number;
+      timerSeconds: number;
+    }
+  | { quoi: "fin"; vainqueurs: string[]; classement: RangDeRoyale[] }
+  /** `parti` distingue « tu as quitté » de « la partie s'est arrêtée » : ce n'est pas le même texte. */
+  | { quoi: "sortie"; parti: boolean };
+
+/**
+ * L'aiguillage de l'écran : salon, tour en cours, fin, ou sortie.
+ *
+ * DEUX SOURCES POUR UN SEUL ÉCRAN, et c'est la difficulté : une résolution de
+ * tour (la charge des charnières) et l'état vivant (le salon, le retour au
+ * direct). La résolution l'emporte quand les deux sont là — elle est toujours
+ * la plus fraîche, puisqu'on ne redemande l'état vivant qu'après des échecs, et
+ * qu'un `trop-tard` (le seul cas où le serveur nous renvoie au direct en pleine
+ * partie) est appliqué en EFFAÇANT la résolution tenue (voir `effetDeLaCharge`).
+ *
+ * `jeSuisElimine` N'APPARAÎT PAS ICI, ET C'EST LE POINT. Éliminé et parti sont
+ * presque des contraires : le parti a fermé son onglet, l'éliminé reste et
+ * regarde — et regarder est la moitié de ce mode. Recoller les deux couperait
+ * le sondage de quarante-cinq spectateurs et leur afficherait « Tu as quitté
+ * cette partie. » au moment précis où le mode devient un spectacle. Cette
+ * fonction ne reçoit pas de quoi confondre les deux : l'élimination n'entre pas
+ * dans sa signature, et `sondageDeRoyaleActif` ne lit que son verdict.
+ *
+ * LES DEUX SEULES SORTIES VIENNENT D'UNE LECTURE RÉUSSIE DE L'ÉTAT. Aucun
+ * échec de sondage n'y mène, et c'est ce qui rend la tolérance au trou de
+ * contenu vraie par construction : un 404 sur `?tour=n` peut venir d'une ligne
+ * disparue chez Hyphe — la base de contenu ne nous appartient pas — et il n'y a
+ * aucun chemin d'ici qui transforme un échec en sortie de partie. Le crochet
+ * compte l'échec, `urlDeRoyale` retombe sur l'état vivant, et l'écran garde ce
+ * qu'il tenait.
+ *
+ * CHAQUE FORME PORTE CE QU'IL FAUT POUR LA DESSINER, et ce n'est pas du
+ * confort : un verdict nu obligerait l'écran à retrouver de lui-même l'état du
+ * salon ou la question du tour, donc à rajouter des `&& etat` le long de ses
+ * branches et un repli pour le cas où il se serait trompé. Le repli est
+ * précisément ce qu'il faut éviter — dans ce mode, c'est un écran de chargement
+ * qui ne part plus. Ici le `switch` de l'écran est total, et le compilateur le
+ * garde tel.
+ */
+export function ecranDeRoyale(
+  etat: EtatDePartie | null,
+  resolution: ResolutionDeTour | null,
+  monUsername: string,
+): EcranDeRoyale {
+  if (etat?.joueurs.some((j) => j.username === monUsername && j.abandonne)) return { quoi: "sortie", parti: true };
+  if (etat?.status === "abandoned") return { quoi: "sortie", parti: false };
+  if (resolution) {
+    const { suite } = resolution;
+    if (suite.quoi === "fin") return { quoi: "fin", vainqueurs: suite.vainqueurs, classement: suite.classement };
+    return { quoi: "question", question: suite.question, index: suite.index, timerSeconds: suite.timerSeconds };
+  }
+  if (!etat) return { quoi: "chargement" };
+  switch (etat.status) {
+    case "waiting":
+      return { quoi: "salon", etat };
+    case "playing":
+      return { quoi: "question", question: etat.question, index: etat.currentIndex, timerSeconds: etat.timerSeconds };
+    case "finished":
+      // Une partie finie dont on n'a pas encore la résolution finale : c'est
+      // elle, et elle seule, qui porte le classement des cinquante — l'état
+      // vivant ne connaît pas `elimine_au_tour`. `tourDeRoyale` demande donc
+      // `?tour=currentIndex`, à une cadence de salon, et la fin arrive au coup
+      // suivant. Afficher un demi-classement d'ici serait un second chemin vers
+      // le même écran, à tenir d'accord avec le premier pour toujours.
+      return { quoi: "chargement" };
+    // Pas de `case "abandoned"` : le test du dessus l'a déjà retiré du type, et
+    // l'écrire quand même est une erreur de compilation. Le retirer là-haut en
+    // est une aussi — ce `switch` n'a pas de `default`, donc il redeviendrait
+    // non exhaustif. Les deux se tiennent.
+  }
+}
+
+/**
+ * Faut-il encore parler au serveur ?
+ *
+ * Ne lit QUE la forme de l'écran, jamais l'élimination — voir `ecranDeRoyale`.
+ * Un éliminé sonde comme tout le monde : c'est ainsi qu'il voit les autres
+ * tomber.
+ *
+ * Deux formes coupent le sondage, et pour la même raison — plus rien ne peut
+ * changer : on est sorti de la partie, ou la partie est finie ET son classement
+ * est en main. Le `chargement` d'une partie finie sans sa résolution, lui,
+ * continue de sonder : c'est exactement le coup qui manque.
+ */
+export function sondageDeRoyaleActif(ecran: EcranDeRoyale): boolean {
+  return ecran.quoi !== "sortie" && ecran.quoi !== "fin";
+}
+
+/**
+ * La clé d'horloge du dernier balayage d'une royale.
+ *
+ * `useHorlogePartagee` réancre au changement de clé, et l'ancre de la fin ne
+ * mesure pas la même chose que celle d'une question (voir `ancreDeRoyale`) :
+ * réutiliser un index de question ferait courir la grille finale sur l'écoulé
+ * de la question précédente. Un nombre qu'aucun index n'atteindra — et
+ * POSITIF, parce que `useHorlogePartagee` ignore purement et simplement une
+ * clé négative (`if (ancre.current.cle < 0) return`), ce qui figerait la
+ * dernière élimination du mode.
+ */
+export const CLE_DE_FIN_DE_ROYALE = Number.MAX_SAFE_INTEGER;
+
+export interface AncreDeRoyale {
+  /** La clé de `useHorlogePartagee` : un tour, une ancre. */
+  cle: number;
+  /** L'écoulé servi par le serveur, à faire courir. Null : rien à faire courir. */
+  ancreMs: number | null;
+  /**
+   * Ce qui sépare l'horloge de l'avancement du balayage, constant sur tout le
+   * tour : `balayageElapsedMs = horloge + decalageMs`.
+   */
+  decalageMs: number;
+}
+
+/**
+ * L'UNIQUE ancre d'horloge du tour, et ce qui en dérive le balayage.
+ *
+ * DEUX HORLOGES SERAIENT DEUX VÉRITÉS. L'écran a deux temps à faire courir —
+ * l'écoulé de la question (le chrono, la barre, le verrou des propositions) et
+ * l'avancement du balayage (quelle figure est déjà tombée) — et ils ne
+ * diffèrent que d'une CONSTANTE, celle que `resolution.ts` ajoute pour dater le
+ * balayage : la durée du balayage plus le temps de lecture de l'énoncé suivant.
+ * Une seconde instance de `useHorlogePartagee` réancrerait de son côté, à son
+ * propre battement, et les deux dériveraient — la grille finirait de balayer
+ * après que le chrono est parti, ou l'inverse.
+ *
+ * LE DÉCALAGE EST CALCULÉ COMME LE SERVEUR L'A CALCULÉ, TERME POUR TERME
+ * (`dureeDuBalayage(ordre.length) + lectureDe(question)`, resolution.ts), avec
+ * la cadence PAR DÉFAUT et non `resolution.cadenceMs` : c'est celle que le
+ * serveur emploie dans cette formule, et lire l'autre champ ici les ferait
+ * diverger en silence le jour où ils ne coïncideraient plus.
+ *
+ * LA BRANCHE `fin` EST À PART, et c'est la seule exception. Il n'y a pas de
+ * question suivante pour servir d'ancre : le serveur a daté `balayageElapsedMs`
+ * sur `revealStartedAt − DEPART_DU_REVEAL_MS − dureeDuBalayage` (resolution.ts),
+ * donc ce champ EST déjà l'avancement du balayage. L'horloge court dessus
+ * directement, et le décalage constant ne s'applique plus — l'appliquer
+ * quand même ferait sauter la grille finale de douze secondes et demie, au
+ * moment le plus important du mode.
+ *
+ * LA GRILLE SE JOUE SUR CETTE HORLOGE, JAMAIS SUR UN COMPTEUR D'INTERVALLES.
+ * Un compteur qui incrémente « un avatar de plus » toutes les 250 ms rattrape
+ * son retard après un gel d'onglet en rejouant douze secondes et demie en
+ * accéléré ; une horloge ancrée sur une durée servie claque sur le bon avatar,
+ * parce qu'elle sait quelle heure il est et non combien de fois elle a compté.
+ */
+export function ancreDeRoyale(etat: EtatDePartie | null, resolution: ResolutionDeTour | null): AncreDeRoyale {
+  if (resolution) {
+    if (resolution.suite.quoi === "question") {
+      return {
+        cle: resolution.suite.index,
+        ancreMs: resolution.suite.elapsedMs,
+        decalageMs: dureeDuBalayage(resolution.ordre.length) + lectureDe(resolution.suite.question.question),
+      };
+    }
+    return { cle: CLE_DE_FIN_DE_ROYALE, ancreMs: resolution.balayageElapsedMs, decalageMs: 0 };
+  }
+  // L'état vivant ne porte aucun balayage : il n'y a pas de résolution en main,
+  // donc rien à révéler — la grille s'affiche posée, à sa place.
+  if (etat?.status === "playing") return { cle: etat.currentIndex, ancreMs: etat.questionElapsedMs, decalageMs: 0 };
+  // Salon, sortie, chargement : rien ne court. `ancreMs` nul empêche
+  // `useHorlogePartagee` de s'ancrer, donc la clé ne sert pas — et la première
+  // vraie ancre s'imposera, la clé interne du crochet valant -1 avant elle.
+  return { cle: 0, ancreMs: null, decalageMs: 0 };
+}
+
+/**
+ * Ce qu'une charge reçue change à l'écran — et le plus souvent, rien.
+ *
+ * Deux des six formes seulement portent de quoi redessiner : une résolution et
+ * un état. `pas-encore` est une réponse qui ne dit QUE « redemande dans tant de
+ * temps » ; la ranger comme état d'écran effacerait la question en cours, qu'elle
+ * ne porte pas. `introuvable` et `interdit` non plus ne remplacent rien : le
+ * premier peut n'être qu'une ligne de contenu disparue chez Hyphe, et ni l'un ni
+ * l'autre n'est une sortie de partie (voir `ecranDeRoyale`).
+ *
+ * `trop-tard` rend un état ET efface la résolution tenue : le serveur a dépassé
+ * ce tour, son balayage ne se rejoue pas, on reprend au direct. C'est ce que
+ * `{ quoi: "etat" }` veut dire ici.
+ *
+ * LA RÉSOLUTION EST REFUSÉE SI ELLE NE PARLE PAS DE LA QUESTION TENUE. Le
+ * `?tour=n` demandé et la question affichée peuvent se désaccorder — une reprise
+ * du crochet en vol, un tour sauté, une charge lente arrivée après une plus
+ * récente — et une résolution d'un autre tour repeindrait la grille avec le
+ * balayage de quelqu'un d'autre, puis enchaînerait sur une question que le
+ * joueur n'a pas vue. Dans un mode où rater un tour coûte une vie, c'est cher ;
+ * et `questionId` est là pour ça, la docstring de `ResolutionDeTour` le dit.
+ *
+ * La comparaison se fait contre L'ÉCRAN et non contre un identifiant que
+ * l'appelant retrouverait de son côté : « la question tenue » est celle qui est
+ * affichée, et l'écran est la seule chose qui sache laquelle. Deux lectures de
+ * cette question — une pour dessiner, une pour filtrer — finiraient par ne plus
+ * désigner la même.
+ *
+ * Les trois formes qui n'ont pas de question à l'écran — chargement, salon,
+ * sortie — acceptent donc la première résolution qui passe, et c'est juste :
+ * il n'y a rien à contredire.
+ */
+export type EffetDeCharge =
+  | { quoi: "ignorer" }
+  | { quoi: "resolution"; resolution: ResolutionDeTour }
+  | { quoi: "etat"; etat: EtatDePartie };
+
+export function effetDeLaCharge(recu: ReponseDeRoyale, ecran: EcranDeRoyale): EffetDeCharge {
+  const questionIdTenue = ecran.quoi === "question" ? (ecran.question?.id ?? null) : null;
+  switch (recu.quoi) {
+    case "resolution":
+      if (questionIdTenue !== null && recu.resolution.questionId !== questionIdTenue) return { quoi: "ignorer" };
+      return { quoi: "resolution", resolution: recu.resolution };
+    case "etat":
+    case "trop-tard":
+      return { quoi: "etat", etat: recu.etat };
+    case "pas-encore":
+    case "introuvable":
+    case "interdit":
+      return { quoi: "ignorer" };
+  }
+}
+
+/**
+ * Quel tour demander au serveur — celui de la question tenue, ou rien.
+ *
+ * Passé à `urlDeRoyale`, qui le laisse tomber de lui-même après deux échecs.
+ *
+ * `finished` demande `currentIndex` et ce n'est pas un détail : c'est par là
+ * qu'arrive le classement des cinquante, qui ne vit que sur la branche `fin`
+ * d'une résolution. Sans ça, une partie rejointe après sa fin — un onglet
+ * rouvert, un `trop-tard` sur une royale déjà close — resterait en chargement.
+ */
+export function tourDeRoyale(etat: EtatDePartie | null, resolution: ResolutionDeTour | null): number | null {
+  if (resolution) return resolution.suite.quoi === "question" ? resolution.suite.index : null;
+  if (etat?.status === "playing" || etat?.status === "finished") return etat.currentIndex;
+  return null;
+}
+
+/** Ce que l'écran d'une royale sait de la table, quelle que soit la source de ses lignes. */
+export interface TableDeRoyale {
+  /** Tout le monde, dans l'ordre d'arrivée dans la salle — spectateurs et partis compris. */
+  grille: LigneDeGrilleRoyale[];
+  /** Combien entrent dans la question affichée. */
+  enLice: number;
+  /** Mes vies, telles que la source les connaît. */
+  mesVies: number;
+}
+
+/**
+ * La table, normalisée une fois pour les deux sources.
+ *
+ * `sorts` et `joueurs` portent TOUS LES DEUX tout le monde (voir
+ * `ligneDeGrilleRoyale`) : c'est ce qui garde les figures grises à l'écran. Ni
+ * l'un ni l'autre n'est filtré ici, et surtout pas `ordre`, qui ne liste que
+ * les entrants du tour.
+ *
+ * `enLice` compte qui entre dans la question AFFICHÉE, donc après les
+ * éliminations du tour résolu. Pendant que la grille les révèle une par une, ce
+ * compteur affiche déjà le chiffre d'après : une anticipation d'une douzaine de
+ * secondes au plus, assumée — c'est une jauge de l'avancement du mode, pas une
+ * pièce du spectacle, et la faire suivre le balayage mettrait une seconde
+ * lecture d'horloge dans l'en-tête.
+ */
+export function tableDeRoyale(
+  etat: EtatDePartie | null,
+  resolution: ResolutionDeTour | null,
+  monUsername: string,
+): TableDeRoyale {
+  const grille = (resolution?.sorts ?? etat?.joueurs ?? []).map(ligneDeGrilleRoyale);
+  const mesVies = resolution
+    ? (resolution.sorts.find((s) => s.username === monUsername)?.viesApres ?? 0)
+    : (etat?.mesVies ?? 0);
+  return {
+    grille,
+    enLice: grille.filter((l) => !l.abandonne && !l.spectateur && !l.elimineIci).length,
+    mesVies,
   };
 }

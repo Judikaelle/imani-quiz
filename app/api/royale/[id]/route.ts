@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSessionUsername } from "@/lib/auth/session";
 import { etatDePartiePourLecteur } from "@/lib/multi/etat";
-import { lireResolution, tourDemande } from "@/lib/multi/resolution";
+import { lireResolution, type ReponseDeRoyale, tourDemande } from "@/lib/multi/resolution";
 
 /**
  * Le sondage d'un Battle Royale — aux charnières, pas chaque seconde.
@@ -34,10 +34,16 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     const lu = await etatDePartiePourLecteur(id, username);
     if (lu.quoi === "introuvable") return NextResponse.json({ error: "not_found" }, { status: 404 });
     if (lu.quoi === "interdit") return NextResponse.json({ error: "forbidden" }, { status: 403 });
-    return NextResponse.json({ quoi: "etat", etat: lu.etat });
+    // Annotée, et c'est le seul filet possible ici : une route ne se teste pas
+    // sans monter un serveur. `ReponseDeRoyale` est le type que l'écran reçoit
+    // — une forme rendue ici et absente de là-bas serait une branche qu'aucun
+    // `switch` ne traite, donc un délai de sondage `NaN` ramené à huit secondes
+    // en silence (voir prochainDelaiDeRoyalePourCharge).
+    const etat: ReponseDeRoyale = { quoi: "etat", etat: lu.etat };
+    return NextResponse.json(etat);
   }
 
-  const lu = await lireResolution(id, username, demande.tour);
+  const lu: ReponseDeRoyale = await lireResolution(id, username, demande.tour);
   if (lu.quoi === "introuvable") return NextResponse.json({ error: "not_found" }, { status: 404 });
   if (lu.quoi === "interdit") return NextResponse.json({ error: "forbidden" }, { status: 403 });
   return NextResponse.json(lu);

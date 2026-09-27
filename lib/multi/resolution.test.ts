@@ -171,6 +171,20 @@ describe("la résolution d'un tour", () => {
     assert.equal(lu.resolution.suite.quoi, "fin", "une royale close par élimination annonce encore une question");
     if (lu.resolution.suite.quoi === "fin") {
       assert.deepEqual(lu.resolution.suite.vainqueurs, [HOTE], "le dernier debout n'est pas dit vainqueur");
+      // Le classement des cinquante, décision de Pierre : la fin d'une royale
+      // le montre, et c'est la branche `fin` qui le porte — l'état vivant ne
+      // connaît pas `elimine_au_tour`, donc l'écran ne peut pas le recomposer.
+      // TIERS est tombé au tour -1 (posé plus haut), INVITE à ce tour-ci : le
+      // plus tardif passe devant.
+      assert.deepEqual(
+        lu.resolution.suite.classement.map((l) => [l.username, l.rang, l.sort, l.elimineAuTour]),
+        [
+          [HOTE, 1, "debout", null],
+          [INVITE, 2, "elimine", 0],
+          [TIERS, 3, "elimine", -1],
+        ],
+        "le classement de fin ne sort pas dans l'ordre des survivants puis des éliminés",
+      );
     }
   });
 
