@@ -24,6 +24,7 @@ import {
   partieSArreteApresDepart,
   salleOuverte,
 } from "@/lib/multi/regles";
+import { dureeDuBalayage, survivants } from "@/lib/multi/royale";
 
 /**
  * Le salon d'une partie à plusieurs : la créer, y entrer, choisir sa figure,
@@ -330,7 +331,26 @@ export async function quitterPartie(partieId: string, username: string) {
           ? {
               status: "finished" as const,
               revealIndex: 0,
-              revealStartedAt: nextWholeSecond(Date.now() + DEPART_DU_REVEAL_MS),
+              // La même réserve de balayage qu'en fin par élimination
+              // (`arbitrerPartie`), et elle n'est pas facultative : une royale
+              // que le dernier debout termine passe par la MÊME branche `fin`
+              // de `resolution.ts`, qui retranche une constante unique de cette
+              // date et ne peut pas distinguer les deux chemins. Corriger là-bas
+              // seulement laisserait le client de ce chemin-ci immobile le temps
+              // d'un balayage devant une résolution où personne n'a perdu de vie.
+              //
+              // Ce qu'on balaie ici est ce qui reste debout une fois le départ
+              // pris en compte, c'est-à-dire l'`ordre` que `resolution.ts`
+              // composera : `finit` n'est vrai qu'à un seul restant, si bien
+              // que la réserve vaut au plus une cadence — sous l'arrondi de
+              // `nextWholeSecond`, donc invisible et intestable. On l'écrit
+              // quand même pour que la date et son ancre restent des inverses
+              // exacts.
+              revealStartedAt: nextWholeSecond(
+                Date.now() +
+                  dureeDuBalayage(survivants(joueurs).filter((u) => u !== username).length) +
+                  DEPART_DU_REVEAL_MS,
+              ),
               // La même troncature qu'en fin par élimination (`arbitrerPartie`),
               // et pour la même raison : sans elle le projecteur fait défiler
               // les questions jamais posées et le classement les note, saignée

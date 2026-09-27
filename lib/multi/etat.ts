@@ -76,7 +76,20 @@ export interface EtatDePartie {
   autresEngages: boolean;
   /** La question que montre le projecteur ; égale au total, il est fini. */
   revealIndex: number;
-  /** Depuis quand elle est montrée, vu du serveur — une durée, négative avant le départ. */
+  /**
+   * Depuis quand elle est montrée, vu du serveur — une durée, négative avant le
+   * départ.
+   *
+   * CETTE PHASE NÉGATIVE S'EST ALLONGÉE EN ROYALE, et il valait mieux le dire
+   * que de le laisser découvrir : le projecteur d'une royale est daté en
+   * réservant le dernier balayage de la grille — jusqu'à douze secondes et
+   * demie à cinquante — en plus de DEPART_DU_REVEAL_MS. Ce n'est pas une
+   * dérive : c'est le temps que le mode passe à montrer sa dernière
+   * élimination, et l'écran de royale le remplira. Les écrans du Multijoueur,
+   * qui servent la royale en attendant le sien, y lisent simplement « pas
+   * encore commencé » — useHorlogePartagee rend la lecture du serveur telle
+   * quelle, et les sons du projecteur ne partent qu'à partir de zéro.
+   */
   revealElapsedMs: number | null;
   /** Qui fait avancer le projecteur. */
   meneur: string | null;
