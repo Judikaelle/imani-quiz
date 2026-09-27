@@ -189,6 +189,14 @@ describe("la gigue de charnière", () => {
     assert.notEqual(gigueDeCharniere("p1", 3, "tony", false), gigueDeCharniere("p1", 4, "tony", false));
     assert.notEqual(gigueDeCharniere("p1", 3, "tony", false), gigueDeCharniere("p1", 3, "pierre", false));
   });
+
+  it("garde une avance strictement positive — sans elle, un non-meneur chanceux pourrait devancer le meneur", () => {
+    // Le signe, pas la valeur : 700 est posé au jugé et attendra une latence
+    // mesurée. Mais à zéro, la bande des non-meneurs redevient [0, GIGUE) et
+    // peut chevaucher les zéro du meneur — exactement ce que cette constante
+    // existe pour empêcher.
+    assert.ok(AVANCE_DU_MENEUR_MS > 0);
+  });
 });
 
 describe("dans combien de temps reparler au serveur", () => {
@@ -226,5 +234,29 @@ describe("dans combien de temps reparler au serveur", () => {
     // que ce fichier-ci est lu par le serveur. Ce test est le seul lien entre
     // elles : sans lui, elles dériveraient en silence.
     assert.equal(CADENCE_DU_SALON_MS, DELAI_NORMAL_MS);
+  });
+
+  it("garde une marge strictement positive — sinon l'arbitre serait sollicité pile sur l'échéance", () => {
+    // Le signe, pas la valeur : 300 est posé au jugé, comme l'avance du
+    // meneur. Mais à zéro, un client viserait l'échéance elle-même, et
+    // `arbitrerPartie` (elapsedMs >= limitMs) pourrait trancher avant que la
+    // réponse la plus tardive n'ait fini d'écrire.
+    assert.ok(MARGE_DE_CHARNIERE_MS > 0);
+  });
+
+  it("le meneur part strictement avant chaque non-meneur, et tous visent au-delà de l'échéance", () => {
+    // Le second piège du brief : sans l'avance du meneur, quarante-neuf
+    // clients demanderaient avant que son écriture n'ait atterri. Ce test
+    // compose gigueDeCharniere et prochainDelaiDeRoyale plutôt que de les
+    // éprouver séparément, pour garder cet ORDRE — pas seulement la fenêtre de
+    // chacune.
+    const phase = { quoi: "question" as const, elapsedMs: 0, limitMs: 15_000 };
+    const delaiMeneur = prochainDelaiDeRoyale(phase, gigueDeCharniere("p1", 3, "pierre", true));
+    assert.ok(delaiMeneur > phase.limitMs, "le meneur lui-même doit viser après l'échéance");
+    for (const u of ["a", "b", "c", "tony", "demo:Zoe|ccc333"]) {
+      const delaiNonMeneur = prochainDelaiDeRoyale(phase, gigueDeCharniere("p1", 3, u, false));
+      assert.ok(delaiNonMeneur > phase.limitMs, `${u} doit aussi viser après l'échéance`);
+      assert.ok(delaiMeneur < delaiNonMeneur, `${u} ne doit pas devancer le meneur`);
+    }
   });
 });
