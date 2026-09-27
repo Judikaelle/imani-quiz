@@ -214,6 +214,10 @@ export const CHANGELOG: Release[] = [
         kind: "correctif",
         text: "Outillage&nbsp;: **trois verrous indépendants tenaient le Multijoueur à sept bots**, et il fallait les ouvrir tous les trois&nbsp;— la borne de création, la découpe de la liste des caractères, et le «&nbsp;plus personne à faire entrer&nbsp;» du bouton du salon, qui rendait la main au huitième. Ils dépendent maintenant du mode, comme le plafond de joueurs l'a fait avant eux&nbsp;: quarante-neuf en royale, sept ailleurs. Le nombre d'exemplaires est lui-même borné par les figures disponibles, et non l'inverse&nbsp;— ce qu'on ne saurait pas distinguer dans la grille ne s'assoit pas&nbsp;—, avec un test qui rougit le jour où le plafond d'une royale dépasserait la galerie.",
       },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **l'écran du Battle Royale a maintenant ses règles pures, hors React**&nbsp;— le prochain délai de sondage, l'adresse à interroger, l'avancement du balayage, et une ligne de grille commune aux spectateurs comme aux joueurs actifs. Ce dépôt n'a aucun harnais de rendu React&nbsp;: c'est le seul endroit de cet écran où un rouge sera jamais visible, d'où l'extraire avant le composant plutôt qu'après. Le défaut que ce chantier venait attraper&nbsp;: une charge «&nbsp;pas encore arbitré&nbsp;» ne porte aucun `elapsedMs`, et la confondre avec une résolution rend un délai `NaN`, que la garde des charnières convertit en son plafond de secours (8&nbsp;s) sans un mot&nbsp;— rien ne plante, le mode devient juste trois fois plus bavard, à un rythme qui ressemble à un fonctionnement normal. Rien d'encore jouable&nbsp;: le composant suit. Rien à migrer.",
+      },
     ],
   },
   {
