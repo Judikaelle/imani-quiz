@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  CADENCE_DU_BALAYAGE_MS,
+  dureeDuBalayage,
   estElimine,
   fautRallonger,
   MARGE_ROYALE,
@@ -136,5 +138,24 @@ describe("quand aller chercher d'autres questions", () => {
     // moment où le rallongement décide de la fin de la partie.
     assert.equal(fautRallonger(30, 30), true);
     assert.equal(fautRallonger(3, 7), true);
+  });
+});
+
+describe("la durée du balayage", () => {
+  it("compte un pas par avatar", () => {
+    assert.equal(dureeDuBalayage(50), 50 * CADENCE_DU_BALAYAGE_MS);
+    assert.equal(dureeDuBalayage(50), 12_500, "douze secondes et demie à cinquante, comme au spec");
+  });
+
+  it("raccourcit d'elle-même à mesure que le champ se vide", () => {
+    assert.ok(dureeDuBalayage(5) < dureeDuBalayage(50));
+    assert.equal(dureeDuBalayage(5), 1_250);
+  });
+
+  it("ne rend jamais de durée négative", () => {
+    // Le nombre vient d'une liste : une liste vide est un cas réel, pas une
+    // faute d'appel — une royale peut se finir sans personne debout.
+    assert.equal(dureeDuBalayage(0), 0);
+    assert.equal(dureeDuBalayage(-3), 0);
   });
 });
