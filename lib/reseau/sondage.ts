@@ -69,6 +69,17 @@ export function demarrerSondage(
   sonder: () => Promise<boolean>,
   surEchecs: (echecs: number) => void,
   horloge: Horloge,
+  /**
+   * Le temps jusqu'au prochain tour. Par défaut `delaiApres` : la période fixe
+   * d'hier, et aucun des quatre appelants à toucher.
+   *
+   * Le Battle Royale le remplace par le temps qui le sépare de sa charnière.
+   * Tout le reste de la boucle lui sert tel quel, et surtout le numéro de
+   * génération : une charnière ratée et un retour d'onglet se croisent
+   * exactement comme le faisaient deux sondages, et c'est lui qui empêche la
+   * chaîne de se dédoubler.
+   */
+  prochainDelai: (echecs: number) => number = delaiApres,
 ): { reprendre: () => void; arreter: () => void } {
   let vivant = true;
   let generation = 0;
@@ -81,7 +92,7 @@ export function demarrerSondage(
     if (!vivant || mien !== generation) return;
     echecs = ok ? 0 : echecs + 1;
     surEchecs(echecs);
-    minuteur = horloge.planifier(() => void tour(), delaiApres(echecs));
+    minuteur = horloge.planifier(() => void tour(), prochainDelai(echecs));
   };
 
   const oublierLeRendezVous = () => {
