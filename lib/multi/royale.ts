@@ -203,15 +203,19 @@ export function dureeDuBalayage(aBalayer: number, cadenceMs: number = CADENCE_DU
  * `repondreMulti` accepte à `elapsedMs <= limitMs` : sans écart entre les deux,
  * un client qui vise l'échéance pile atterrirait sur le bord où l'arbitre a
  * déjà tranché. Ces trois cents millisecondes garantissent que l'arbitre n'est
- * sollicité qu'après l'échéance, jamais dessus — une réponse cliquée dans les
- * toutes dernières millisecondes garde donc cette marge, plus le retard propre
- * du meneur, pour atterrir avant que quiconque n'arbitre.
+ * sollicité qu'après l'échéance, jamais dessus — une réponse acceptée au bord
+ * de la fenêtre, dont l'écriture est encore en cours au moment où le serveur a
+ * dit oui, garde donc cette marge, plus le retard propre du meneur, pour se
+ * terminer avant que quiconque n'arbitre. (Le clic au buzzer, lui, est perdu
+ * plus tôt et pour une autre raison : `repondreMulti` rejette déjà tout
+ * `elapsedMs > limitMs`, avant même qu'une course à l'arbitrage existe.)
  *
  * Ce que ça ne referme pas : l'insert qui atterrit après que l'arbitre a relu
- * les verdicts. Aucune marge côté serveur ne peut combler ce cas-là — l'élargir
- * chevaucherait la fenêtre d'arbitrage elle-même, et ferait perdre une vie à
- * quelqu'un qui se voit répondre juste. C'est l'écran de l'étape 3 qui devra
- * fermer les propositions un souffle avant l'heure, pas ce fichier.
+ * les verdicts. Aucune marge côté serveur ne peut combler ce cas-là : élargir
+ * la grâce d'acceptation de `repondreMulti` chevaucherait la fenêtre
+ * d'arbitrage elle-même, et ferait perdre une vie à quelqu'un qui se voit
+ * répondre juste. C'est l'écran de l'étape 3 qui devra fermer les propositions
+ * un souffle avant l'heure, pas ce fichier.
  */
 export const MARGE_DE_CHARNIERE_MS = 300;
 
