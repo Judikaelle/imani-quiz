@@ -60,6 +60,26 @@ export async function partiePourJoueur(db: DrizzleDb, partieId: string, username
   return { partie: ligne, joueurs };
 }
 
+/**
+ * La ligne de ce joueur dans cette partie, et rien d'autre.
+ *
+ * `partiePourJoueur` lit les N lignes de joueurs pour vérifier une
+ * appartenance. C'était sans conséquence à huit ; à cinquante, c'est le chemin
+ * d'écriture le plus chaud du Battle Royale — cinquante réponses postées dans
+ * la dernière seconde du chrono, deux mille six cents lignes lues en rafale —
+ * pour une question à laquelle une seule ligne répond. `abandonne` et `vies`
+ * y sont, c'est tout ce que regardent repondreMulti et miserMulti.
+ */
+export async function membreDe(db: DrizzleDb, partieId: string, username: string) {
+  return (
+    (await db
+      .select()
+      .from(partieJoueur)
+      .where(and(eq(partieJoueur.partieId, partieId), eq(partieJoueur.username, username)))
+      .get()) ?? null
+  );
+}
+
 export async function joueursDe(db: DrizzleDb, partieId: string) {
   return db
     .select()

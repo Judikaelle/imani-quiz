@@ -24,7 +24,7 @@ import {
   royaleTerminee,
   survivants,
 } from "@/lib/multi/royale";
-import { joueursDe, partiePourJoueur } from "@/lib/multi/salle";
+import { joueursDe, membreDe, partiePourJoueur } from "@/lib/multi/salle";
 import { type Confidence, estConfiance } from "@/lib/quiz/confidence";
 import { answerMatches } from "@/lib/quiz/match";
 
@@ -44,12 +44,13 @@ export async function repondreMulti(
   annonceMs?: number,
 ) {
   const db = getDuelDb();
-  const lue = await partiePourJoueur(db, partieId, username);
-  if (!lue) return;
-  const { partie: p, joueurs } = lue;
+  const p = await db.select().from(partie).where(eq(partie.id, partieId)).get();
+  if (!p) return;
   if (p.status !== "playing" || !p.questionStartedAt) return;
   if (p.questionIds[p.currentIndex] !== questionId) return;
-  const moi = joueurs.find((j) => j.username === username);
+  // Une ligne, pas cinquante : voir membreDe. L'ordre compte — les gardes qui
+  // ne coûtent rien passent avant celle qui lit la base.
+  const moi = await membreDe(db, partieId, username);
   // Parti ou éliminé : dans les deux cas on ne joue plus. La différence est
   // ailleurs — l'éliminé, lui, continue de recevoir l'état et de regarder.
   if (!moi || moi.abandonne) return;
@@ -86,15 +87,12 @@ export async function miserMulti(
   // Voir estConfiance : une valeur inconnue rendrait le classement NaN.
   if (!estConfiance(confidence)) return;
   const db = getDuelDb();
-  const lue = await partiePourJoueur(db, partieId, username);
-  if (!lue) return;
-  const { partie: p, joueurs } = lue;
+  const p = await db.select().from(partie).where(eq(partie.id, partieId)).get();
+  if (!p) return;
   if (p.status !== "playing") return;
   if (p.questionIds[p.currentIndex] !== questionId) return;
-  // Même garde que repondreMulti : un joueur parti ne s'engage plus.
-  const moi = joueurs.find((j) => j.username === username);
-  // Parti ou éliminé : dans les deux cas on ne joue plus. La différence est
-  // ailleurs — l'éliminé, lui, continue de recevoir l'état et de regarder.
+  const moi = await membreDe(db, partieId, username);
+  // Parti ou éliminé : dans les deux cas on ne joue plus.
   if (!moi || moi.abandonne) return;
   if (p.modeDeJeu === "royale" && estElimine(moi)) return;
   const stakedAtMs = p.questionStartedAt ? tempsRetenu(annonceMs, Date.now() - p.questionStartedAt.getTime()) : null;

@@ -12,7 +12,7 @@ import { etatDePartiePourLecteur } from "./etat";
 import { arbitrerPartie, miserMulti, repondreMulti } from "./jeu";
 import { MULTI_MAX_JOUEURS } from "./regles";
 import { dureeDuBalayage, REPLI_D_ARBITRAGE_ROYALE_MS } from "./royale";
-import { creerPartie, lancerPartie, quitterPartie, rejoindrePartie } from "./salle";
+import { creerPartie, lancerPartie, membreDe, quitterPartie, rejoindrePartie } from "./salle";
 
 /**
  * Le salon et le jeu d'une partie à plusieurs, contre une vraie base.
@@ -617,5 +617,47 @@ describe("le départ de la question suivante", () => {
       p.questionStartedAt!.getTime() <= nextWholeSecond(apres + lectureDe(enonce)).getTime(),
       "le classique a gagné une attente qui n'est pas la sienne",
     );
+  });
+});
+
+describe("l'appartenance à une partie", () => {
+  it("rend la ligne du joueur, avec ses vies et son départ", async () => {
+    const { id } = await royaleLancee(2);
+    const ligne = await membreDe(db, id, INVITE);
+    assert.equal(ligne?.username, INVITE);
+    assert.equal(ligne?.vies, 2, "la ligne ne porte pas les vies, dont repondreMulti a besoin");
+    assert.equal(ligne?.abandonne, false);
+  });
+
+  it("ne rend rien pour qui n'est pas de la salle", async () => {
+    const { id } = await royaleLancee(2);
+    assert.equal(await membreDe(db, id, "demo:Inconnu|zzz999"), null);
+  });
+});
+
+describe("une réponse arrivée après l'échéance", () => {
+  it("est refusée, et cette vie-là est perdue", async () => {
+    // Ce test ne va pas au rouge par retrait d'un correctif : il n'y en a pas,
+    // le comportement existe déjà. Il rougit pourtant sous mutation — retirer
+    // `if (elapsedMs > limitMs) return;` dans repondreMulti fait échouer sa
+    // première assertion. Il est là parce que la royale en change le PRIX —
+    // le silence et l'erreur coûtent la même chose, donc une réponse perdue
+    // en route coûte une vie.
+    //
+    // Le client est en retard de la latence descendante : il ancre l'écoulé
+    // servi sur son Date.now() à la réception, donc il croit toujours avoir
+    // un peu plus de temps qu'il n'en reste. Le cas est courant, pas
+    // marginal. On ne l'élargit pas côté serveur : toute marge accordée
+    // chevaucherait la fenêtre d'arbitrage, et la réponse arriverait après le
+    // décompte — le joueur se verrait répondre juste ET perdre une vie.
+    // C'est l'écran qui fermera les propositions un souffle avant l'heure.
+    const { id, questionId } = await royaleLancee(3);
+    await reculer(id, (await limiteDe(id)) + 500);
+
+    await repondreMulti(id, HOTE, questionId, "peu importe");
+    assert.equal(await reponseDe(id, HOTE), undefined, "une réponse en retard a été écrite");
+
+    await arbitrerPartie(id, HOTE);
+    assert.equal((await viesDe(id)).get(HOTE), 2, "le retard n'a pas coûté sa vie — ou en a coûté deux");
   });
 });
