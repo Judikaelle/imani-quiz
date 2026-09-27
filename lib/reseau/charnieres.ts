@@ -1,7 +1,95 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { delaiApres, demarrerSondage, estHorsLigne, type Horloge } from "@/lib/reseau/sondage";
+import { DELAI_MAX_MS, delaiApres, demarrerSondage, estHorsLigne, type Horloge } from "@/lib/reseau/sondage";
+
+/**
+ * Le plus long délai qu'une charnière légitime puisse demander.
+ *
+ * Le pire cas légitime de `prochainDelaiDeRoyale` (royale.ts) tient dans les
+ * quatre-vingt-dix-neuf secondes, pas la minute. `questionTimerSeconds` ÉTIRE
+ * le chrono jusqu'à `MAX_TIMER_FACTOR` (2,5) fois sa base sur les questions
+ * longues (lib/duel/scoring.ts), et c'est cette valeur étirée qui est servie
+ * — à 30 s de base, le plus long créneau proposé aux hôtes aujourd'hui
+ * (`TIMER_OPTIONS`, components/multi/*-create-join.tsx), le client en voit
+ * jusqu'à 75 s. Ajoutés la marge (300 ms), la gigue maximale (2 699 ms, soit
+ * `AVANCE_DU_MENEUR_MS` + `GIGUE_DE_CHARNIERE_MS` - 1) et l'écoulé le plus
+ * négatif possible pendant le balayage et la lecture de l'énoncé (environ
+ * -20 700 ms à cinquante joueurs — 12 500 ms de balayage, 8 200 ms de lecture
+ * plafonnée par `FRAPPE_MAX_MS`), le pire cas atteint environ 98 700 ms. Le
+ * test « garde le plafond au-dessus du pire délai légitime », dans
+ * charnieres.test.ts, recompose ce nombre à partir de ces mêmes fonctions et
+ * constantes plutôt que de le coder en dur, pour ne pas se périmer si un
+ * chrono ou un effectif changeaient.
+ *
+ * Deux minutes laissent donc une marge d'une vingtaine de secondes — pas
+ * d'une minute entière — sans s'approcher de 2^31 - 1 ms (~24,8 jours),
+ * au-delà duquel `setTimeout` part immédiatement dans les moteurs réels.
+ *
+ * Un plafond rogné en dessous du pire cas ne romprait rien brutalement : le
+ * client demanderait juste trop tôt. Le tour visé ne serait pas encore fermé,
+ * et la route de royale répondrait alors « pas-encore » — la branche du repli
+ * d'arbitrage, pas celle-ci — dont le `dansMs` est lui-même plafonné à
+ * `REPLI_D_ARBITRAGE_ROYALE_MS` + la gigue, environ 6,7 s au pire. Le client
+ * redemanderait donc toutes les six secondes et demie pour le reste de la
+ * question, à cinquante — pas le martèlement d'origine, mais le silence que
+ * ce fichier existe pour acheter serait rompu pour rien.
+ */
+export const PLAFOND_DE_CHARNIERE_MS = 120_000;
+
+/**
+ * Le plus court délai qu'on impose entre deux tours à charnières.
+ *
+ * PAS le plancher de `prochainDelaiDeRoyale` (`Math.max(1, …)`, dans
+ * royale.ts) : les deux ne répondent pas de la même question. Celui-là dit
+ * « le plus tôt possible » — une fonction pure, testée là-bas, qui ne sait
+ * rien de ce que coûte d'y répondre. Celui-ci dit ce que « le plus tôt »
+ * coûte une fois rejoué en boucle : à 1 ms, une charnière durablement en
+ * retard réussirait à CHAQUE tour — `echecs` resterait à 0, le repli
+ * exponentiel de sondage.ts n'entrerait donc jamais en jeu — et martèlerait
+ * indéfiniment, pour cinquante clients à la fois, une base Turso en offre
+ * gratuite au moment précis où le serveur est déjà en peine. Cent
+ * millisecondes restent inaperçues pour qui joue.
+ */
+export const PLANCHER_DE_CHARNIERE_MS = 100;
+
+/**
+ * Combien de temps avant de reparler au serveur, une fois la dernière réponse
+ * connue.
+ *
+ * Extrait du crochet pour rester testable : ce calcul ne dépend que de ces
+ * trois valeurs, rien de React n'y entre.
+ *
+ * Un échec réseau et une charnière ratée ne sont pas la même chose, et c'est
+ * ce qui permet de garder la boucle de sondage.ts telle quelle. Le premier
+ * (`echecs > 0`) veut le repli exponentiel : le serveur ne répond pas, le
+ * marteler n'aide personne, et l'appelant n'est pas consulté. La seconde est
+ * une RÉPONSE — « pas encore » — qui dit elle-même dans combien de temps
+ * redemander ; mais elle vient d'un appelant qui n'a pas encore d'écran, à
+ * partir d'une charge dont la forme varie selon l'état de la partie — une
+ * résolution porte un `elapsedMs`, un « pas encore » n'en porte pas — et une
+ * soustraction sur un champ absent rend `NaN`. Deux gardes, donc, sur cette
+ * seconde valeur :
+ *
+ * - **non fini** (`NaN`, `Infinity`, `-Infinity`) : la valeur ne se lit pas
+ *   comme un délai. On la remplace par `DELAI_MAX_MS`, une valeur
+ *   délibérément distinctive — ni celle du salon (`CADENCE_DU_SALON_MS`), ni
+ *   le rythme ordinaire (`DELAI_NORMAL_MS`) — pour qu'un appelant cassé se
+ *   VOIE plutôt que de se confondre avec un fonctionnement normal ;
+ * - **hors bornes** : en dessous de `PLANCHER_DE_CHARNIERE_MS` ou au-dessus de
+ *   `PLAFOND_DE_CHARNIERE_MS`, la valeur est ramenée à la borne la plus
+ *   proche plutôt que transmise telle quelle à `setTimeout`.
+ */
+export function delaiDeCharniere<T>(
+  echecs: number,
+  recu: T | null,
+  prochainDelaiMs: (recu: T | null, echecs: number) => number,
+): number {
+  if (echecs > 0) return delaiApres(echecs);
+  const propose = prochainDelaiMs(recu, echecs);
+  if (!Number.isFinite(propose)) return DELAI_MAX_MS;
+  return Math.min(PLAFOND_DE_CHARNIERE_MS, Math.max(PLANCHER_DE_CHARNIERE_MS, propose));
+}
 
 /**
  * Le sondage du Battle Royale : on ne parle au serveur qu'aux charnières.
@@ -45,16 +133,29 @@ export function useSondageAuxCharnieres<T>(
   useEffect(() => {
     if (!actif) return;
     let echecsCourants = 0;
+    // Le numéro de génération de demarrerSondage protège la PROGRAMMATION du
+    // prochain tour — il empêche une chaîne périmée de reprogrammer le sien —
+    // mais il vit dans tour(), pas dans sonder(). Or c'est sonder() qui
+    // applique la charge, PENDANT le await, avant que ce contrôle n'ait eu
+    // lieu : une requête plus lente qu'une reprise déclenchée entretemps
+    // écraserait donc l'écran avec un tour plus ancien après que le plus
+    // récent a déjà appliqué le sien — et à une requête par question, l'image
+    // fausse durerait une question entière, dans un mode où rater un tour
+    // élimine. Ce jeton local referme ce trou précis, à l'intérieur même de
+    // sonder().
+    let compteurDeSonde = 0;
     const horloge: Horloge = {
       planifier: (action, delaiMs) => window.setTimeout(action, delaiMs),
       annuler: (id) => window.clearTimeout(id),
     };
 
     const sonder = async (): Promise<boolean> => {
+      const mienne = ++compteurDeSonde;
       try {
         const res = await fetch(dernier.current.url(echecsCourants), { cache: "no-store" });
         if (!res.ok) return false;
         const data = (await res.json()) as T;
+        if (mienne !== compteurDeSonde) return true; // périmée : ni recu.current, ni appliquer()
         recu.current = data;
         dernier.current.appliquer(data);
         return true;
@@ -72,25 +173,7 @@ export function useSondageAuxCharnieres<T>(
         setEchecs(n);
       },
       horloge,
-      (n) => {
-        // Un échec de réseau et une charnière ratée ne sont pas la même
-        // chose, et c'est ce qui permet de garder cette boucle. Le premier
-        // veut le repli exponentiel : le serveur ne répond pas, le marteler
-        // n'aide personne. La seconde est une RÉPONSE — « pas encore » — qui
-        // dit elle-même dans combien de temps redemander.
-        if (n > 0) return delaiApres(n);
-        // L'appelant fournit ce délai à partir d'une charge dont la forme
-        // varie selon l'état de la partie — une résolution porte un
-        // `elapsedMs`, un « pas encore » n'en porte pas — et une soustraction
-        // sur un champ absent rend NaN. `setTimeout(NaN)` se déclenche
-        // immédiatement : un délai mal formé redéclenche donc le martèlement
-        // que cette boucle existe pour empêcher. Ce crochet n'ayant aucun
-        // test, un tel défaut vivrait sans rien pour le signaler ; on retombe
-        // ici sur le rythme ordinaire plutôt que de transmettre une valeur
-        // qui ne se lit pas comme un délai.
-        const propose = dernier.current.prochainDelaiMs(recu.current, n);
-        return Number.isFinite(propose) ? Math.max(1, propose) : delaiApres(0);
-      },
+      (n) => delaiDeCharniere(n, recu.current, dernier.current.prochainDelaiMs),
     );
     reprendre.current = () => boucle.reprendre();
 
