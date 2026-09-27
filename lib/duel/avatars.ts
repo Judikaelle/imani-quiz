@@ -6,9 +6,19 @@
  * comme par la validation côté serveur, et les deux doivent s'accorder sur la
  * même liste — même raison que lib/duel/match-format.ts.
  *
- * Dix silhouettes franchement différentes plutôt qu'une grande galerie : à la
- * taille d'une pastille, ce qui distingue deux joueurs est la forme et la
- * couleur, pas le détail. Le poulpe reprend celui de la carte joker du décor.
+ * Cinquante figures, pas dix : le Battle Royale aligne deux colonnes de
+ * vingt-cinq noms, et la promesse de cette grille est de repérer la sienne
+ * d'un coup d'œil. À dix figures, cinquante joueurs en portent cinq fois la
+ * même et la grille devient un mur de répétitions plutôt qu'un repère. C'est
+ * aussi ce qu'attendent les bots de la tranche suivante : les instancier avec
+ * sept figures reprises sept fois annulerait exactement ce que la liste sert
+ * à distinguer.
+ *
+ * Ce que ça ne change pas : `AvatarId`, `BY_ID`, `isAvatarId`, `avatarEmoji`
+ * et `avatarLabel` restent dérivés de cette liste — l'étendre ne touche rien
+ * d'autre. La validation côté serveur (`isAvatarId`) n'accepte toujours qu'un
+ * identifiant présent ici, la figure du bot (`BOT_AVATAR`) reste le manchot,
+ * et la clé de stockage (`AVATAR_KEY`) reste partagée avec les réglages.
  */
 export const AVATARS = [
   { id: "renard", emoji: "🦊", label: "Renard" },
@@ -21,6 +31,46 @@ export const AVATARS = [
   { id: "manchot", emoji: "🐧", label: "Manchot" },
   { id: "lion", emoji: "🦁", label: "Lion" },
   { id: "koala", emoji: "🐨", label: "Koala" },
+  { id: "loup", emoji: "🐺", label: "Loup" },
+  { id: "ours", emoji: "🐻", label: "Ours" },
+  { id: "chat", emoji: "🐱", label: "Chat" },
+  { id: "chien", emoji: "🐶", label: "Chien" },
+  { id: "lapin", emoji: "🐰", label: "Lapin" },
+  { id: "souris", emoji: "🐭", label: "Souris" },
+  { id: "hamster", emoji: "🐹", label: "Hamster" },
+  { id: "ecureuil", emoji: "🐿️", label: "Écureuil" },
+  { id: "herisson", emoji: "🦔", label: "Hérisson" },
+  { id: "chauvesouris", emoji: "🦇", label: "Chauve-souris" },
+  { id: "vache", emoji: "🐮", label: "Vache" },
+  { id: "cochon", emoji: "🐷", label: "Cochon" },
+  { id: "mouton", emoji: "🐑", label: "Mouton" },
+  { id: "chevre", emoji: "🐐", label: "Chèvre" },
+  { id: "cheval", emoji: "🐴", label: "Cheval" },
+  { id: "zebre", emoji: "🦓", label: "Zèbre" },
+  { id: "girafe", emoji: "🦒", label: "Girafe" },
+  { id: "elephant", emoji: "🐘", label: "Éléphant" },
+  { id: "rhinoceros", emoji: "🦏", label: "Rhinocéros" },
+  { id: "hippopotame", emoji: "🦛", label: "Hippopotame" },
+  { id: "singe", emoji: "🐵", label: "Singe" },
+  { id: "gorille", emoji: "🦍", label: "Gorille" },
+  { id: "kangourou", emoji: "🦘", label: "Kangourou" },
+  { id: "paresseux", emoji: "🦥", label: "Paresseux" },
+  { id: "loutre", emoji: "🦦", label: "Loutre" },
+  { id: "moufette", emoji: "🦨", label: "Moufette" },
+  { id: "ratonlaveur", emoji: "🦝", label: "Raton laveur" },
+  { id: "castor", emoji: "🦫", label: "Castor" },
+  { id: "cerf", emoji: "🦌", label: "Cerf" },
+  { id: "bison", emoji: "🦬", label: "Bison" },
+  { id: "chameau", emoji: "🐫", label: "Chameau" },
+  { id: "dromadaire", emoji: "🐪", label: "Dromadaire" },
+  { id: "lama", emoji: "🦙", label: "Lama" },
+  { id: "leopard", emoji: "🐆", label: "Léopard" },
+  { id: "crocodile", emoji: "🐊", label: "Crocodile" },
+  { id: "tortue", emoji: "🐢", label: "Tortue" },
+  { id: "lezard", emoji: "🦎", label: "Lézard" },
+  { id: "serpent", emoji: "🐍", label: "Serpent" },
+  { id: "dinosaure", emoji: "🦖", label: "Dinosaure" },
+  { id: "baleine", emoji: "🐋", label: "Baleine" },
 ] as const;
 
 export type AvatarId = (typeof AVATARS)[number]["id"];
