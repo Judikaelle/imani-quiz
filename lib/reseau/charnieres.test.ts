@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { BORNES } from "@/lib/duel/bornes";
 import { lectureDe } from "@/lib/duel/lecture";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
 import { AVANCE_DU_MENEUR_MS, GIGUE_DE_CHARNIERE_MS, dureeDuBalayage, prochainDelaiDeRoyale } from "@/lib/multi/royale";
@@ -57,19 +58,19 @@ describe("delaiDeCharniere", () => {
 
   it("garde le plafond au-dessus du pire délai que prochainDelaiDeRoyale puisse rendre", () => {
     // Recomposé à partir des vraies fonctions et constantes plutôt que codé
-    // en dur (98 700 ms aujourd'hui, voir la docstring de
+    // en dur (173 700 ms aujourd'hui, voir la docstring de
     // PLAFOND_DE_CHARNIERE_MS) : c'est le seul filet qui dirait quelque chose
-    // si un chrono ou un effectif changeaient — porter les crans à 45 s, par
-    // exemple, pousserait le pire cas au-delà du plafond actuel sans que rien
-    // d'autre ne le remarque.
+    // si un chrono ou un effectif changeaient.
 
-    // Le plus long créneau proposé aux hôtes aujourd'hui (TIMER_OPTIONS,
-    // components/multi/multi-create-join.tsx et multi-match-create-join.tsx).
-    // Rien dans lib/ ne centralise cette liste : ce nombre-ci ne suit donc
-    // PAS automatiquement un changement de l'UI, seulement un changement de
-    // MAX_TIMER_FACTOR ou d'effectif, qui eux sont lus depuis leurs vraies
-    // fonctions ci-dessous.
-    const BASE_TIMER_MAX_S = 30;
+    // Le chrono le plus long qu'une CRÉATION accepte, et non le plus long cran
+    // proposé aux hôtes. Une version de ce test s'ancrait sur les trente
+    // secondes de `TIMER_OPTIONS` en affirmant que rien dans lib/ ne
+    // centralisait cette liste ; c'était faux, et la constante manquée est
+    // celle-ci — écrite justement parce que « la création est une action
+    // serveur », donc une adresse qu'on peut appeler avec n'importe quelle
+    // valeur bornée. À trente secondes le pire cas passait de justesse ; dès
+    // trente-neuf il rognait, et un client rogné demande trop tôt.
+    const BASE_TIMER_MAX_S = BORNES.chrono.max;
 
     // Un texte assez long pour saturer à la fois questionTimerSeconds (le
     // facteur MAX_TIMER_FACTOR) et lectureDe (le plafond FRAPPE_MAX_MS) —

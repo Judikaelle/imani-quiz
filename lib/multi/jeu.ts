@@ -61,6 +61,22 @@ export async function repondreMulti(
   const limitMs = questionTimerSeconds(question, p.timerSeconds) * 1000;
   const elapsedMs = Date.now() - p.questionStartedAt.getTime();
   if (elapsedMs > limitMs) return;
+  // LA ROYALE REFUSE TOUT ÉCOULÉ NÉGATIF, et elle seule.
+  //
+  // Un écoulé négatif est une convention assumée du dépôt — voir
+  // submitDuelAnswer dans lib/duel/reponses.ts : un clic pendant le « 3, 2, 1 »
+  // est juste une réponse très rapide, parce que les propositions sont à
+  // l'écran pendant le décompte. En royale elles n'y sont pas : ce temps-là
+  // réserve le balayage de la grille (jusqu'à 12,5 s à cinquante) puis la
+  // lecture de l'énoncé, et la charge de résolution met cet énoncé entre les
+  // mains des cinquante clients dès le début de cette fenêtre. Il n'y a donc
+  // aucun clic légitime à protéger, et une requête forgée répondrait juste, à
+  // zéro milliseconde, à une question que personne ne voit encore — pour une
+  // vie.
+  //
+  // Sans tolérance de dérive d'horloge, et c'est volontaire : le temps retenu
+  // est celui du serveur (voir tempsRetenu), qui est l'autorité.
+  if (p.modeDeJeu === "royale" && elapsedMs < 0) return;
 
   const correct =
     question.mode === "qcm" ? choice === question.answer : answerMatches(choice, question.answer, question.acceptedAnswers);
@@ -95,7 +111,13 @@ export async function miserMulti(
   // Parti ou éliminé : dans les deux cas on ne joue plus.
   if (!moi || moi.abandonne) return;
   if (p.modeDeJeu === "royale" && estElimine(moi)) return;
-  const stakedAtMs = p.questionStartedAt ? tempsRetenu(annonceMs, Date.now() - p.questionStartedAt.getTime()) : null;
+  const elapsedMs = p.questionStartedAt ? Date.now() - p.questionStartedAt.getTime() : null;
+  // La même garde que repondreMulti, et pour la même raison : en royale, un
+  // geste daté d'avant l'affichage porte sur une question que personne ne voit.
+  // Le mode ne mise aucune certitude — c'est bien pourquoi ses questions ferment
+  // au chrono — mais cette adresse existe et s'appelle à la main.
+  if (p.modeDeJeu === "royale" && elapsedMs !== null && elapsedMs < 0) return;
+  const stakedAtMs = elapsedMs === null ? null : tempsRetenu(annonceMs, elapsedMs);
   await db
     .update(partieReponse)
     .set({ confidence, stakedAtMs })
@@ -307,7 +329,20 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
           {
             status: "finished" as const,
             revealIndex: 0,
-            revealStartedAt: nextWholeSecond(Date.now() + DEPART_DU_REVEAL_MS),
+            // Le DERNIER balayage a la même piste que les autres, et c'est le
+            // plus important du mode : la dernière élimination et le
+            // vainqueur. Sans cette réserve, à cinquante, il demandait douze
+            // secondes et demie et n'en recevait qu'une et demie — la grille
+            // tournait encore quand le projecteur partait. La même liste
+            // d'avant le décompte que la branche voisine, pour la même raison.
+            //
+            // `resolution.ts` DÉFAIT cette formule pour dater le balayage d'une
+            // fin de partie (`revealStartedAt` moins ces deux termes) : les
+            // deux ne se lisent qu'ensemble, et `salle.ts` date le même
+            // projecteur de la même façon quand le dernier debout termine.
+            revealStartedAt: nextWholeSecond(
+              Date.now() + (royale ? dureeDuBalayage(enJeu.length) : 0) + DEPART_DU_REVEAL_MS,
+            ),
             // Une royale s'arrête sur une élimination, ou sur la dernière
             // question quand le vivier est à sec — les deux se distinguent
             // par `finParElimination`. Seule la première laisse une queue

@@ -6,10 +6,13 @@ import { partie, partieJoueur, partieReponse } from "@/lib/db/schema";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
 import { useTestDb } from "@/lib/test-support/db";
+import { DEPART_DU_REVEAL_MS } from "./regles";
 import { lireResolution, tourDemande } from "./resolution";
 import {
   AVANCE_DU_MENEUR_MS,
+  dureeDuBalayage,
   GIGUE_DE_CHARNIERE_MS,
+  gigueDeCharniere,
   MARGE_DE_CHARNIERE_MS,
   REPLI_D_ARBITRAGE_ROYALE_MS,
 } from "./royale";
@@ -170,29 +173,77 @@ describe("la résolution d'un tour", () => {
     }
   });
 
-  it("dit « pas encore » tant que la question n'est pas fermée, et quand redemander", async () => {
+  it("dit « pas encore » tant que la question n'est pas fermée, et renvoie à l'échéance", async () => {
     const { id } = await royale(3);
+    const limite = await limiteDe(id);
+    const depart = (await lirePartie(id)).questionStartedAt!.getTime();
+
+    // L'écoulé qui sert le calcul est pris PENDANT l'appel : le délai rendu
+    // tient donc entre ces deux instants, et l'encadrement est exact plutôt
+    // qu'approché à la tolérance près.
+    const avant = Date.now();
     const lu = await lireResolution(id, HOTE, 0);
+    const apres = Date.now();
     if (lu.quoi !== "pas-encore") return assert.fail(`attendu « pas encore », reçu ${lu.quoi}`);
+
+    // LA CHARNIÈRE, ET NON LE REPLI, et c'est le fond de ce test. La question
+    // n'est pas encore due : le délai rendu doit viser son échéance — la
+    // valeur même que prochainDelaiDeRoyale calcule côté client — et non le
+    // repli d'arbitrage. Épingler le repli ici, ce qu'une version de ce test
+    // faisait, laissait passer un serveur qui répond « dans 4 s » à un client
+    // revenu d'un onglet caché avec douze secondes de question restante : il
+    // redemandait alors toutes les quatre secondes jusqu'à la fin de la
+    // question, et le silence acheté par les charnières tombait.
+    const viseLaCharniere = (gigueMs: number, elapsedMs: number) => limite + MARGE_DE_CHARNIERE_MS + gigueMs - elapsedMs;
+    // Le meneur n'a pas de gigue : c'est lui qui part en tête.
     assert.ok(
-      lu.dansMs >= MARGE_DE_CHARNIERE_MS &&
-        lu.dansMs <= REPLI_D_ARBITRAGE_ROYALE_MS + AVANCE_DU_MENEUR_MS + GIGUE_DE_CHARNIERE_MS,
-      `dansMs vaut ${lu.dansMs}`,
+      lu.dansMs <= viseLaCharniere(0, avant - depart) && lu.dansMs >= viseLaCharniere(0, apres - depart),
+      `le meneur est renvoyé dans ${lu.dansMs} ms au lieu de viser l'échéance (environ ${viseLaCharniere(0, avant - depart)} ms)`,
     );
 
     // La gigue du DEMANDEUR est dans le délai rendu, et c'est elle qui évite
     // quarante-neuf demandes dans la même milliseconde. Vue sans tirage : au
-    // même instant, le meneur reçoit exactement le repli — sa gigue est nulle
-    // et le plafond du `min` l'y ramène — et un non-meneur reçoit strictement
-    // plus, sa gigue valant au moins AVANCE_DU_MENEUR_MS. Comparer deux
-    // non-meneurs entre eux serait capricieux : le `partieId` est tiré à chaque
-    // exécution, et deux gigues peuvent coïncider.
-    assert.equal(lu.dansMs, REPLI_D_ARBITRAGE_ROYALE_MS, "le meneur n'est pas renvoyé au repli d'arbitrage");
+    // même instant, un non-meneur reçoit strictement plus que le meneur, sa
+    // gigue valant au moins AVANCE_DU_MENEUR_MS. Comparer deux non-meneurs
+    // entre eux serait capricieux : le `partieId` est tiré à chaque exécution,
+    // et deux gigues peuvent coïncider.
     const suiveur = await lireResolution(id, INVITE, 0);
     if (suiveur.quoi !== "pas-encore") return assert.fail(`attendu « pas encore », reçu ${suiveur.quoi}`);
     assert.ok(
       suiveur.dansMs > lu.dansMs,
       `un non-meneur revient en même temps que le meneur (${suiveur.dansMs} ms contre ${lu.dansMs} ms)`,
+    );
+    assert.ok(
+      suiveur.dansMs <= viseLaCharniere(AVANCE_DU_MENEUR_MS + GIGUE_DE_CHARNIERE_MS, avant - depart),
+      `la gigue d'un non-meneur dépasse sa fenêtre (${suiveur.dansMs} ms)`,
+    );
+  });
+
+  it("renvoie au repli d'arbitrage, et non à l'échéance, sur une question déjà dépassée", async () => {
+    // Le pendant du test précédent, et il ne s'en déduit pas : l'échéance
+    // passée, la viser rendrait un délai négatif que le plancher du client
+    // remonterait à cent millisecondes — cinquante clients qui martèlent le
+    // temps qu'un arbitrage atterrisse. C'est le repli qui vaut de ce côté, et
+    // c'est le `max` qui le rend. Sans ce cas-là, un correctif qui viserait
+    // TOUJOURS la charnière passerait aussi, et les deux branches ne seraient
+    // pas distinguées.
+    const { id } = await royale(3);
+    const limite = await limiteDe(id);
+    await reculer(id, limite + 1_000);
+    const depart = (await lirePartie(id)).questionStartedAt!.getTime();
+
+    // Un non-meneur : le meneur, lui, arbitrerait et fermerait la question.
+    // Avant le repli, celui-ci n'arbitre pas — d'où le « pas encore ».
+    const avant = Date.now();
+    const lu = await lireResolution(id, INVITE, 0);
+    const apres = Date.now();
+    if (lu.quoi !== "pas-encore") return assert.fail(`attendu « pas encore », reçu ${lu.quoi}`);
+
+    const gigue = gigueDeCharniere(id, 0, INVITE, false);
+    const auRepli = (elapsedMs: number) => limite + REPLI_D_ARBITRAGE_ROYALE_MS + gigue - elapsedMs;
+    assert.ok(
+      lu.dansMs <= auRepli(avant - depart) && lu.dansMs >= auRepli(apres - depart),
+      `dansMs vaut ${lu.dansMs} au lieu du repli d'arbitrage (environ ${auRepli(avant - depart)} ms)`,
     );
   });
 
@@ -260,6 +311,54 @@ describe("la résolution d'un tour", () => {
     const lu = await lireResolution(id, HOTE, 0);
     assert.equal((await lirePartie(id)).status, "playing", "la partie s'est arrêtée : ce n'est plus le cas visé");
     assert.equal(lu.quoi, "introuvable", "une question suivante introuvable passe pour une fin de partie");
+  });
+});
+
+describe("le dernier balayage d'une royale", () => {
+  it("reçoit sa piste : le projecteur attend la grille, et l'ancre du balayage suit", async () => {
+    // NEUF COMPTES, ET PAS DEUX. À deux, le balayage vaut cinq cents
+    // millisecondes que l'arrondi de nextWholeSecond absorbe : le test ne
+    // pourrait structurellement pas échouer, et c'est le piège qui a déjà
+    // obligé une tâche précédente à mettre huit joueurs à table. À neuf il
+    // vaut 2 250 ms, au-delà de l'arrondi. Des comptes de démonstration et non
+    // des bots : ce sont eux qu'on balaie, et leurs réponses se posent à la
+    // main — un bot en écrit une que son caractère décide, donc qui tombe et
+    // combien restent debout ne serait plus à nous.
+    const { id, code } = await creerPartie(HOTE, { count: 6, mode: "royale", viesInitiales: 1 });
+    await Promise.all(Array.from({ length: 8 }, (_, i) => rejoindrePartie(code, `demo:B${i}|b${i}${i}${i}`)));
+    await lancerPartie(id, HOTE);
+    const aBalayer = (await db.select().from(partieJoueur).where(eq(partieJoueur.partieId, id)).all()).length;
+    assert.equal(aBalayer, 9, "la table n'a pas le monde attendu");
+
+    const questionId = (await lirePartie(id)).questionIds[0];
+    // L'hôte a juste, les huit autres se taisent : à une vie, huit tombent
+    // ensemble et la royale s'arrête sur cette question. C'est le balayage le
+    // plus important du mode — la dernière élimination et le vainqueur.
+    await repondre(id, questionId, HOTE, true, "A");
+    await reculer(id, (await limiteDe(id)) + 1_000);
+
+    const cloture = Date.now();
+    const lu = await lireResolution(id, HOTE, 0);
+    if (lu.quoi !== "resolution") return assert.fail(`attendu une résolution, reçu ${lu.quoi}`);
+    assert.equal(lu.resolution.suite.quoi, "fin", "la royale ne s'est pas arrêtée sur cette question");
+    assert.equal(lu.resolution.ordre.length, 9, "le balayage ne porte pas les neuf");
+
+    const p = await lirePartie(id);
+    assert.ok(
+      p.revealStartedAt!.getTime() >= cloture + dureeDuBalayage(aBalayer) + DEPART_DU_REVEAL_MS,
+      `le projecteur part ${p.revealStartedAt!.getTime() - cloture} ms après la clôture, il en faut au moins ${dureeDuBalayage(aBalayer) + DEPART_DU_REVEAL_MS}`,
+    );
+
+    // Et l'ancre du balayage suit cette date, sinon elle rend son contraire :
+    // `revealStartedAt - DEPART_DU_REVEAL_MS` défait littéralement la formule
+    // de jeu.ts, donc la date repoussée sans l'ancre ferait attendre la durée
+    // d'un balayage immobile avant de balayer — 2 250 ms ici, douze secondes et
+    // demie à cinquante. Cette assertion-ci est verte aujourd'hui, et c'est
+    // elle qui rougit si l'un des deux part sans l'autre.
+    assert.ok(
+      lu.resolution.balayageElapsedMs > -1_000 && lu.resolution.balayageElapsedMs < 1_000,
+      `le dernier balayage est daté à ${lu.resolution.balayageElapsedMs} ms`,
+    );
   });
 });
 
