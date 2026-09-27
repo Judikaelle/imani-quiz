@@ -305,6 +305,41 @@ describe("un éliminé ne joue plus, mais reste à table", () => {
   });
 });
 
+describe("l'état dit les vies", () => {
+  it("dit à l'éliminé qu'il l'est, et donne les vies de chacun", async () => {
+    const { id } = await royaleLancee(2);
+    await db
+      .update(partieJoueur)
+      .set({ vies: 0 })
+      .where(and(eq(partieJoueur.partieId, id), eq(partieJoueur.username, INVITE)))
+      .run();
+
+    const lu = await etatDePartiePourLecteur(id, INVITE);
+    if (lu.quoi !== "etat") return assert.fail(`lecture refusée : ${lu.quoi}`);
+    assert.equal(lu.etat.jeSuisElimine, true, "l'éliminé ne le sait pas");
+    assert.equal(lu.etat.mesVies, 0);
+    assert.equal(lu.etat.joueurs.find((j) => j.username === HOTE)?.vies, 2);
+    assert.equal(lu.etat.joueurs.find((j) => j.username === HOTE)?.elimine, false);
+  });
+
+  it("ne dit éliminé de personne en Multijoueur classique", async () => {
+    // La colonne `vies` existe sur toutes les parties et personne n'y touche
+    // hors royale : sans la garde du mode, un joueur classique passerait pour
+    // éliminé sur une valeur qui ne veut rien dire chez lui.
+    const { id } = await partieLancee();
+    await db
+      .update(partieJoueur)
+      .set({ vies: 0 })
+      .where(and(eq(partieJoueur.partieId, id), eq(partieJoueur.username, INVITE)))
+      .run();
+
+    const lu = await etatDePartiePourLecteur(id, INVITE);
+    if (lu.quoi !== "etat") return assert.fail(`lecture refusée : ${lu.quoi}`);
+    assert.equal(lu.etat.jeSuisElimine, false);
+    assert.equal(lu.etat.joueurs.find((j) => j.username === INVITE)?.elimine, false);
+  });
+});
+
 describe("le décompte des vies ne s'applique qu'une fois par tour", () => {
   it("résiste à plusieurs arbitres qui se croisent", async () => {
     // `doitArbitrerMulti` rend vrai pour TOUT joueur actif passé le chrono et
