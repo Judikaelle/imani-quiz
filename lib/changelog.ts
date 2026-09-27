@@ -194,6 +194,14 @@ export const CHANGELOG: Release[] = [
         kind: "ajout",
         text: "En Battle Royale, **la galerie de figures passe de dix à cinquante**&nbsp;: de quoi repérer la sienne d'un coup d'œil dans la grille à cinquante joueurs, deux colonnes de vingt-cinq, sans que cinq silhouettes ne se répètent. Renard, panda, poulpe et les sept autres restent en tête de liste&nbsp;; quarante figures nouvelles couvrent le reste du monde animal, du hérisson au dinosaure. Rien ne bouge côté validation serveur, figure du bot ou clé de stockage partagée avec les réglages.",
       },
+      {
+        kind: "correctif",
+        text: "**Le sélecteur de figure défile désormais, plutôt que de pousser l'écran hors de portée.** À cinquante figures, sa grille gagnait environ 350&nbsp;px de haut sur un téléphone&nbsp;: de quoi repousser le bouton qui lance la partie sous la ligne de flottaison, dans le salon du Multijoueur comme dans celui du duel, et faire défiler Options › Compte alors que la page y tenait pile à l'écran. `AvatarPicker` — partagé par les deux salons — et sa copie dans Options reçoivent la même hauteur maximale, de l'ordre de quatre rangées, avec défilement&nbsp;: le clavier et la manette y atteignent toujours les figures du bas, le focus faisant défiler son conteneur comme ailleurs dans le jeu.",
+      },
+      {
+        kind: "correctif",
+        text: "**Le dromadaire laisse sa place au phoque, dans la galerie de figures.** Chameau et dromadaire ne sont, par construction Unicode, que le même animal à une bosse près, dans les mêmes teintes brunes&nbsp;: à quarante-quatre pixels dans une grille de cinquante, c'était la seule chose qui les distinguait, alors que repérer la sienne d'un coup d'œil est toute la raison d'être de cette liste. Loup/chien et souris/hamster restent&nbsp;: ils diffèrent par la couleur, ce qui se voit à cette taille.",
+      },
     ],
   },
   {

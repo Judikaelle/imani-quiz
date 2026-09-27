@@ -62,7 +62,7 @@ export const AVATARS = [
   { id: "cerf", emoji: "🦌", label: "Cerf" },
   { id: "bison", emoji: "🦬", label: "Bison" },
   { id: "chameau", emoji: "🐫", label: "Chameau" },
-  { id: "dromadaire", emoji: "🐪", label: "Dromadaire" },
+  { id: "phoque", emoji: "🦭", label: "Phoque" },
   { id: "lama", emoji: "🦙", label: "Lama" },
   { id: "leopard", emoji: "🐆", label: "Léopard" },
   { id: "crocodile", emoji: "🐊", label: "Crocodile" },
