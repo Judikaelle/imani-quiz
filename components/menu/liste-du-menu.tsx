@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { plafondDe } from "@/lib/multi/regles";
 import { NAV_FORWARD } from "@/lib/nav/transition";
 
 /**
@@ -80,10 +81,25 @@ export function ListeDuMenu({ entrees, etiquette }: { entrees: EntreeMenu[]; eti
  * `npm run e2e:duel` rejoue leurs parcours tels quels — mais rien n'y mène
  * plus depuis le jeu.
  *
+ * Le Battle Royale s'insère ENTRE le Multijoueur et l'Entraînement — pas en
+ * tête. `data-gamepad-default` va sur la première entrée (voir ci-dessous),
+ * et c'est elle que la manette éclaire en arrivant sur Jouer : y ajouter le
+ * Battle Royale en tête aurait déplacé ce curseur du Multijoueur vers un mode
+ * que personne n'a demandé d'éclairer en premier.
+ *
  * L'ORDRE EST PORTEUR : `data-gamepad-default` va sur la première entrée
  * (voir ListeDuMenu), et c'est elle que la manette éclaire en arrivant.
  */
 export const MODES_DE_JEU: EntreeMenu[] = [
   { href: "/multi", icon: "🎉", label: "Multijoueur", aside: "de 2 à 8", background: "var(--candy-p2)", border: "var(--candy-p2-deep)", teinte: true },
+  {
+    href: "/royale",
+    icon: "👑",
+    label: "Battle Royale",
+    aside: `jusqu’à ${plafondDe("royale")}`,
+    background: "var(--candy-lose)",
+    border: "color-mix(in srgb, var(--candy-lose) 65%, black)",
+    teinte: true,
+  },
   { href: "/solo", icon: "🎯", label: "Entraînement", aside: "seul, à ton rythme", background: "var(--candy-win)", border: "var(--candy-win-deep)", teinte: true },
 ];
