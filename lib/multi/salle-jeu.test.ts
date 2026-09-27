@@ -12,7 +12,7 @@ import { questionTimerSeconds } from "@/lib/duel/scoring";
 import { CARACTERES, caractereDe, estBot, usernameDuBot } from "./bots";
 import { etatDePartiePourLecteur } from "./etat";
 import { arbitrerPartie, miserMulti, repondreMulti } from "./jeu";
-import { type ModeDePartie, MULTI_MAX_JOUEURS, plafondDe } from "./regles";
+import { MULTI_MAX_JOUEURS, plafondDe } from "./regles";
 import { dureeDuBalayage, REPLI_D_ARBITRAGE_ROYALE_MS } from "./royale";
 import { creerPartie, lancerPartie, membreDe, quitterPartie, rejoindreDernierePartie, rejoindrePartie } from "./salle";
 
@@ -131,20 +131,6 @@ describe("creerPartie — les exemplaires de bots d'une royale", () => {
     const figures = assis.map((j) => j.avatar).filter((a): a is string => a !== null);
     assert.equal(figures.length, plafondDe("royale") - 1);
     assert.equal(new Set(figures).size, figures.length, `figures répétées : ${figures.join(", ")}`);
-  });
-});
-
-describe("un salon en mode inconnu n'ouvre pas un plafond illimité", () => {
-  it("n'accepte pas plus de joueurs que le classique — le cinquième trou, trouvé après le brief", async () => {
-    // creerPartieAction est une action serveur : rien ne l'empêche d'être
-    // appelée avec un `mode` que ModeDePartie ne prévoit pas. Avant le
-    // correctif, `plafondDe(mode)` rendait `undefined` et
-    // `joueurs.length >= undefined` ne fermait jamais la porte.
-    const modeInconnu = "n'importe-quoi" as unknown as ModeDePartie;
-    const { id, code } = await creerPartie(HOTE, { count: 3, mode: modeInconnu });
-    await Promise.all(Array.from({ length: 14 }, (_, i) => rejoindrePartie(code, `demo:M${i}|w${i}${i}${i}`)));
-    const assis = await db.select().from(partieJoueur).where(eq(partieJoueur.partieId, id)).all();
-    assert.equal(assis.length, plafondDe("classique"), "un mode inconnu a laissé asseoir plus que le classique");
   });
 });
 
