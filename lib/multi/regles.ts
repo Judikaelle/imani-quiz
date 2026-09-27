@@ -55,25 +55,47 @@ export function plafondDe(mode: ModeDePartie): number {
   return PLAFONDS[mode] ?? PLAFONDS.classique;
 }
 
-/** Les modes que `PLAFONDS` reconnaît — la même liste sert de repli à `modeValide`, pour ne pas la répéter à deux endroits qui pourraient diverger. */
-const MODES_CONNUS = Object.keys(PLAFONDS) as ModeDePartie[];
+/** Les modes du jeu, tirés de PLAFONDS : un mode sans plafond n'en est pas un. */
+const MODES = Object.keys(PLAFONDS) as ModeDePartie[];
 
 /**
- * Le mode, tel qu'on peut le confier à `creerPartie` — n'importe quelle
- * valeur qui n'est pas un des modes connus retombe sur `classique`.
+ * Ce mot est-il un mode que le jeu sait jouer ?
  *
- * `plafondDe` ferme déjà le DÉGÂT d'un mode inconnu : un plafond illimité,
- * parce que `PLAFONDS[mode]` rendait `undefined`. Cette fonction-ci ferme
- * l'ENTRÉE, ce qui n'est pas la même chose : sans elle, une chaîne inventée
- * passée à `creerPartie` — une action serveur, appelable avec n'importe
- * quelle valeur (voir le commentaire de `BORNES` dans lib/duel/bornes.ts) —
- * s'écrivait telle quelle dans la colonne `mode_de_jeu`, où `plafondDe` ne la
- * revoit jamais : il ne lit que la valeur qu'on lui passe à chaque appel, pas
- * ce qui a été enregistré. Même raisonnement que `borner()` pour les autres
- * réglages de création, et le même repli : le classique, jamais le royale.
+ * La création d'une partie est une action serveur : `mode` arrive du dehors
+ * comme `count` et `timerSeconds`, que lib/duel/bornes.ts borne pour cette
+ * raison.
+ *
+ * `plafondDe` a son repli juste au-dessus, et c'est lui qui tient la
+ * COMPARAISON. Celui-ci tient la VALEUR, qui est un autre problème : sans
+ * lui, un mot inventé passé à la création s'inscrit tel quel dans
+ * `partie.modeDeJeu` et y reste pour la vie de la partie. Chaque lecture
+ * ultérieure doit alors se rattraper seule, et celles qui comparent
+ * `=== "royale"` — jeu.ts, etat.ts, resolution.ts — n'ont pas même de quoi
+ * s'apercevoir qu'elles lisent autre chose qu'un mode.
+ *
+ * `includes` sur les clés, et non `valeur in PLAFONDS` : `in` remonte la
+ * chaîne des prototypes et aurait reconnu « constructor » comme un mode.
  */
-export function modeValide(mode: unknown): ModeDePartie {
-  return MODES_CONNUS.includes(mode as ModeDePartie) ? (mode as ModeDePartie) : "classique";
+export function estUnMode(valeur: unknown): valeur is ModeDePartie {
+  return MODES.includes(valeur as ModeDePartie);
+}
+
+/**
+ * Le mode d'une partie, et le seul endroit où on le lit.
+ *
+ * Trois lectures faisaient `(p.modeDeJeu ?? "classique") as ModeDePartie` :
+ * une assertion affirme, elle ne vérifie rien — la colonne est un `text`, et
+ * ce qu'on y a écrit en ressort tel quel. Pour une ligne écrite avant que la
+ * création ne borne le mode, ou retouchée à la main, c'est la seule barrière
+ * qui reste.
+ *
+ * Un repli plutôt qu'une levée, ici comme à la création : une partie qui
+ * existe se lit, et on ne peut pas refuser son mode à ceux qui y sont déjà
+ * assis.
+ */
+export function modeDeLaPartie(partie: { modeDeJeu?: string | null } | null | undefined): ModeDePartie {
+  const mode = partie?.modeDeJeu;
+  return estUnMode(mode) ? mode : "classique";
 }
 
 /** Le plafond du mode classique, conservé pour la douzaine d'appels qui le lisent encore. */
