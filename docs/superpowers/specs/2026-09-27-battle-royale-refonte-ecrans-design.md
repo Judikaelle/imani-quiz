@@ -72,6 +72,11 @@ les écrans. Écarté : ancrer les deux sur le serveur — un non-meneur, qui
 reçoit sa charge jusqu'à 2,7 s après l'échéance à cause de la gigue, verrait
 la révélation déjà finie.
 
+**La sortie quitte l'écran par le bas** — décidé par Pierre. Les colonnes de
+l'écran de question ne portent donc plus que celles en lice, et les sorties
+passent dans une bande dédiée. Écarté : la gouttière grise sous les terrasses,
+qui rangeait les sorties au lieu de les faire sortir.
+
 **Ex aequo quand plusieurs perdent en même temps, et seulement là** — décidé
 par Pierre, et ça change qui gagne certaines parties. Écarté : garder l'égalité
 générale entre tous les debout, qui fait finir trois vies à hauteur d'une.
@@ -143,8 +148,18 @@ et le devis ne le change pas.
 ### La grille, dans le détail
 
 Trois terrasses — 3 ♥ en haut au large, 2 ♥ entamée, 1 ♥ au bord avec sa
-lisière rouge — et le vide en dessous, sans sol, où les figures sorties
-restent grises et penchées.
+lisière rouge. **Et rien en dessous.**
+
+**Qui perd sa dernière vie quitte l'écran par le bas** — décidé par Pierre le
+2026-09-27. La figure encaisse là où elle est, se soulève d'un souffle, puis
+tombe hors du cadre en tournant, et laisse sa place vide (un cercle pointillé).
+Pas de rang « hors jeu » sous les terrasses : la grille ne porte que celles
+encore en lice. Écarté : la gouttière grise en bas d'écran, qui rangeait les
+sorties au lieu de les faire sortir.
+
+Son état d'arrivée est donc l'**absence**, écrite en clair (`opacity: 0`) : sous
+`prefers-reduced-motion`, la grille montre exactement les survivantes, et rien
+n'est figé à mi-course.
 
 Chaque figure est **dessinée sur la terrasse où elle finit**, et son animation
 n'a qu'une image de départ : sa terrasse d'avant. C'est la règle de la maison
@@ -157,7 +172,30 @@ jamais dans la dernière image d'une animation.
 - **heurtée** — éclair blanc, secousse latérale, le cœur perdu se brise, puis
   la descente d'un cran avec écrasement à l'atterrissage ;
 - **dernière vie** — le même encaissement, puis elle se soulève d'un souffle et
-  quitte le bord en tournant.
+  tombe hors du cadre par le bas, en tournant, jusqu'à disparaître.
+
+### Ce que la sortie hors cadre oblige ailleurs, et le parcours à réécrire
+
+Si la grille ne porte que celles en lice, les colonnes de l'écran de question
+doivent faire de même — c'est la condition pour que le palier grandisse, sans
+quoi cinquante tuiles restent à l'écran quand dix personnes jouent. Les sorties
+descendent donc dans une **bande dédiée** au bas de l'écran de question : figure
+à 19 px, grise, le nom dans `title` et `aria-label`. Voir la planche
+« Question — 8 en lice » : huit grands portraits, quarante-deux sorties en bas.
+
+**Un parcours garde aujourd'hui l'inverse, et il faut le savoir avant de
+coder.** `e2e/royale.spec.ts:230` affirme : « La table est toujours entière à
+l'écran — spectateurs compris : une grille bâtie sur les seuls entrants du tour
+les aurait fait disparaître », et compte les figures de la colonne gauche à la
+moitié de la table.
+
+Cette assertion porte sur l'**écran de question**, pas sur la grille, donc les
+deux tiennent ensemble : la promesse testée — personne ne disparaît de l'écran —
+est conservée, seul l'endroit change. Mais son **mécanisme** de comptage devient
+faux, et se réécrit : au lieu de « la moitié dans la colonne gauche », « la table
+entière entre les colonnes et la bande ». C'est un test qu'on modifie
+délibérément parce que la mise en page a changé, pas un test qu'on fait taire —
+et il faut le dire dans le rapport de la tranche qui le touche (tranche 3).
 
 ## Le balayage borné
 
