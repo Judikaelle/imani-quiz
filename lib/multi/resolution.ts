@@ -110,6 +110,24 @@ export type LectureDeResolution =
   | { quoi: "introuvable" }
   | { quoi: "interdit" };
 
+/** Ce que l'adresse demande : l'état vivant, ou la résolution d'un tour. */
+export type DemandeDeRoyale = { quoi: "etat" } | { quoi: "tour"; tour: number } | { quoi: "invalide" };
+
+/**
+ * Lit le paramètre `tour` d'une adresse de royale.
+ *
+ * Pur, donc testable sans monter de serveur — et il faut le tester : une
+ * route est une adresse qu'on peut appeler à la main, et un tour négatif, à
+ * virgule ou démesuré indexerait `questionIds` n'importe où.
+ */
+export function tourDemande(brut: string | null): DemandeDeRoyale {
+  if (brut === null) return { quoi: "etat" };
+  if (brut.trim() === "") return { quoi: "invalide" };
+  const tour = Number(brut);
+  if (!Number.isInteger(tour) || tour < 0 || tour > 10_000) return { quoi: "invalide" };
+  return { quoi: "tour", tour };
+}
+
 /** Le chrono effectif d'une question — questionTimerSeconds l'allonge sur les longues. */
 async function limiteDe(questionId: string, baseSeconds: number): Promise<number> {
   const q = (await getQuestionsByIds([questionId])).get(questionId) ?? null;

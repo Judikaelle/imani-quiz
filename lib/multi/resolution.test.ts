@@ -6,7 +6,7 @@ import { partie, partieJoueur, partieReponse } from "@/lib/db/schema";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
 import { useTestDb } from "@/lib/test-support/db";
-import { lireResolution } from "./resolution";
+import { lireResolution, tourDemande } from "./resolution";
 import {
   AVANCE_DU_MENEUR_MS,
   GIGUE_DE_CHARNIERE_MS,
@@ -260,5 +260,24 @@ describe("la résolution d'un tour", () => {
     const lu = await lireResolution(id, HOTE, 0);
     assert.equal((await lirePartie(id)).status, "playing", "la partie s'est arrêtée : ce n'est plus le cas visé");
     assert.equal(lu.quoi, "introuvable", "une question suivante introuvable passe pour une fin de partie");
+  });
+});
+
+describe("ce que l'adresse demande", () => {
+  it("sans `tour`, c'est l'état vivant — le salon, une reconnexion", () => {
+    assert.deepEqual(tourDemande(null), { quoi: "etat" });
+  });
+
+  it("avec un tour, c'est la résolution de ce tour", () => {
+    assert.deepEqual(tourDemande("0"), { quoi: "tour", tour: 0 });
+    assert.deepEqual(tourDemande("17"), { quoi: "tour", tour: 17 });
+  });
+
+  it("refuse ce qui n'est pas un index de question", () => {
+    // Une route est une adresse qu'on peut appeler à la main : ces quatre-là
+    // indexeraient questionIds n'importe où, ou pas du tout.
+    for (const brut of ["", " ", "-1", "1.5", "abc", "1e9"]) {
+      assert.deepEqual(tourDemande(brut), { quoi: "invalide" }, `« ${brut} » est passé`);
+    }
   });
 });
