@@ -20,21 +20,25 @@ import { DELAI_MAX_MS, delaiApres, demarrerSondage, estHorsLigne, type Horloge }
  * 150 000 ms. Ajoutés la marge (300 ms), la gigue maximale (2 699 ms, soit
  * `AVANCE_DU_MENEUR_MS` + `GIGUE_DE_CHARNIERE_MS` - 1) et l'écoulé le plus
  * négatif possible pendant le balayage et la lecture de l'énoncé (environ
- * -20 700 ms à cinquante joueurs — 12 500 ms de balayage, 8 200 ms de lecture
- * plafonnée par `FRAPPE_MAX_MS`), le pire cas atteint 173 699 ms. Le test
+ * -12 200 ms à cinquante joueurs — 4 000 ms de balayage, borné par
+ * `PLAFOND_DU_BALAYAGE_MS` depuis qu'il ne vaut plus 250 ms par figure sans
+ * plafond, et 8 200 ms de lecture plafonnée par `FRAPPE_MAX_MS`), le pire cas
+ * atteint 165 199 ms. Le test
  * « garde le plafond au-dessus du pire délai légitime », dans
  * charnieres.test.ts, recompose ce nombre à partir de ces mêmes fonctions et
  * constantes — `BORNES.chrono.max` comprise — plutôt que de le coder en dur.
  *
  * CE CALCUL-CI, EN PROSE, NE L'EST PAS : cette inégalité tolère plus de
- * soixante secondes de marge, donc un `MAX_TIMER_FACTOR`, un `plafondDe("royale")`
- * ou des constantes de frappe qui bougent la laisseraient verte pendant que le
- * chiffre écrit plus haut deviendrait faux, sans un mot — et une marge élargie
- * rend cette dérive silencieuse plus probable, pas moins. Un second test,
- * canari celui-là, épingle le même calcul à l'ÉGALITÉ (173 699 ms
- * aujourd'hui) : lui seul rougit si l'une de ces constantes change, et c'est
- * le signal qu'il faut réécrire cette docstring à la main plutôt qu'un
- * défaut à corriger dans le code.
+ * soixante secondes de marge, donc un `MAX_TIMER_FACTOR`, un `plafondDe("royale")`,
+ * un `PLAFOND_DU_BALAYAGE_MS` ou des constantes de frappe qui bougent la
+ * laisseraient verte pendant que le chiffre écrit plus haut deviendrait faux,
+ * sans un mot — et une marge élargie rend cette dérive silencieuse plus
+ * probable, pas moins. Un second test, canari celui-là, épingle le même calcul
+ * à l'ÉGALITÉ (165 199 ms aujourd'hui) : lui seul rougit si l'une de ces
+ * constantes change, et c'est le signal qu'il faut réécrire cette docstring à
+ * la main plutôt qu'un défaut à corriger dans le code. Il a fait son travail
+ * quand le balayage a été borné : il a rougi à 165 199 contre 173 699 attendus,
+ * et c'est ce qui a amené cette phrase-ci à être réécrite.
  *
  * Quatre minutes laissent donc une marge d'une soixantaine de secondes, sans
  * s'approcher de 2^31 - 1 ms (~24,8 jours), au-delà duquel `setTimeout` part

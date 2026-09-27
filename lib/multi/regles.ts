@@ -258,7 +258,8 @@ export function meneurDe(hostUsername: string, joueurs: JoueurDePartie[]): strin
  * Le filet se compte depuis `revealStartedAt`, donc depuis le départ RÉEL du
  * projecteur. En royale cette date réserve désormais le dernier balayage (voir
  * DEPART_DU_REVEAL_MS et son usage dans jeu.ts) : la fenêtre s'ouvre donc
- * jusqu'à douze secondes et demie plus tard à l'horloge du mur, ce qui est
+ * jusqu'à quatre secondes plus tard à l'horloge du mur (la borne de
+ * PLAFOND_DU_BALAYAGE_MS), ce qui est
  * exactement ce que « affichée depuis plus de trente secondes » veut dire.
  * Rien à corriger ici ; c'est dit parce que la lecture surprend.
  */

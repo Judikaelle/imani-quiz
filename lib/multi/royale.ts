@@ -263,17 +263,57 @@ export function fautRallonger(nbQuestions: number, suivante: number, marge = MAR
 export const CADENCE_DU_BALAYAGE_MS = 250;
 
 /**
+ * Ce que le balayage de la grille ne dépasse jamais, quel que soit l'effectif.
+ *
+ * À 250 ms par figure sans borne, cinquante joueurs demandaient douze secondes
+ * et demie — pendant lesquelles il n'y a plus rien à décider, et où le mode ne
+ * fait qu'attendre. Quatre secondes gardent le « et moi ? » d'une révélation
+ * une figure à la fois sans la longueur qui l'annulait.
+ */
+export const PLAFOND_DU_BALAYAGE_MS = 4_000;
+
+/**
+ * Le pas du balayage pour cet effectif.
+ *
+ * 250 ms tant que le total tient sous la borne — soit jusqu'à seize figures,
+ * donc la quasi-totalité des parties, qui gardent exactement le rythme
+ * d'avant. Au-delà, le pas se comprime juste assez : 181 ms à vingt-deux,
+ * 80 ms à cinquante.
+ *
+ * L'ARRONDI VA VERS LE BAS, et ce n'est pas une préférence : au-dessus, le
+ * produit repasserait la borne qu'on vient de poser (182 × 22 = 4 004).
+ *
+ * Un effectif nul ou négatif rend la cadence pleine plutôt qu'une division par
+ * zéro : zéro est un cas réel — une royale peut finir sans personne debout —
+ * et `dureeDuBalayage` multipliera de toute façon par zéro.
+ */
+export function cadenceDuBalayage(aBalayer: number): number {
+  const n = Math.trunc(aBalayer);
+  if (n <= 0) return CADENCE_DU_BALAYAGE_MS;
+  return Math.max(1, Math.min(CADENCE_DU_BALAYAGE_MS, Math.floor(PLAFOND_DU_BALAYAGE_MS / n)));
+}
+
+/**
  * Combien de temps la grille met à se révéler, pour ce nombre d'avatars.
  *
- * Douze secondes et demie à cinquante, et la durée raccourcit d'elle-même à
- * mesure que le champ se vide — c'est le spectacle qui s'accélère quand il ne
- * reste plus grand monde, sans rien à régler pour ça.
+ * Quatre secondes au plus, et la durée raccourcit d'elle-même à mesure que le
+ * champ se vide — c'est le spectacle qui s'accélère quand il ne reste plus
+ * grand monde, sans rien à régler pour ça.
  *
  * Même contrat que lectureDe : pure, appelée des deux côtés, les deux
  * tombent sur le même instant sans avoir à se parler.
+ *
+ * ELLE NE PREND PAS DE CADENCE, ET C'EST LE POINT. Elle appelle
+ * `cadenceDuBalayage` elle-même, de sorte qu'aucun appelant ne puisse en
+ * fournir une autre : le décalage d'horloge est recalculé de part et d'autre
+ * par cette fonction, terme pour terme (voir `ancreDeRoyale`), et une cadence
+ * passée d'un seul côté ferait partir le chrono pendant que les figures
+ * tombent encore. Le paramètre `cadenceMs` qu'elle portait rendait cette
+ * divergence exprimable ; le retirer la rend impossible.
  */
-export function dureeDuBalayage(aBalayer: number, cadenceMs: number = CADENCE_DU_BALAYAGE_MS): number {
-  return Math.max(0, Math.trunc(aBalayer)) * cadenceMs;
+export function dureeDuBalayage(aBalayer: number): number {
+  const n = Math.max(0, Math.trunc(aBalayer));
+  return n * cadenceDuBalayage(n);
 }
 
 /**

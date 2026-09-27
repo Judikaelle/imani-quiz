@@ -385,12 +385,12 @@ export interface AncreDeRoyale {
  * sur `revealStartedAt − DEPART_DU_REVEAL_MS − dureeDuBalayage` (resolution.ts),
  * donc ce champ EST déjà l'avancement du balayage. L'horloge court dessus
  * directement, et le décalage constant ne s'applique plus — l'appliquer
- * quand même ferait sauter la grille finale de douze secondes et demie, au
- * moment le plus important du mode.
+ * quand même ferait sauter la grille finale de toute sa durée — jusqu'à quatre
+ * secondes à cinquante —, au moment le plus important du mode.
  *
  * LA GRILLE SE JOUE SUR CETTE HORLOGE, JAMAIS SUR UN COMPTEUR D'INTERVALLES.
- * Un compteur qui incrémente « un avatar de plus » toutes les 250 ms rattrape
- * son retard après un gel d'onglet en rejouant douze secondes et demie en
+ * Un compteur qui incrémente « un avatar de plus » à chaque pas rattrape
+ * son retard après un gel d'onglet en rejouant tout le balayage en
  * accéléré ; une horloge ancrée sur une durée servie claque sur le bon avatar,
  * parce qu'elle sait quelle heure il est et non combien de fois elle a compté.
  */

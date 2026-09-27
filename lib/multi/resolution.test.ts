@@ -399,8 +399,8 @@ describe("le dernier balayage d'une royale", () => {
     // Et l'ancre du balayage suit cette date, sinon elle rend son contraire :
     // `revealStartedAt - DEPART_DU_REVEAL_MS` défait littéralement la formule
     // de jeu.ts, donc la date repoussée sans l'ancre ferait attendre la durée
-    // d'un balayage immobile avant de balayer — 2 250 ms ici, douze secondes et
-    // demie à cinquante. Cette assertion-ci est verte aujourd'hui, et c'est
+    // d'un balayage immobile avant de balayer — 2 250 ms ici, quatre secondes à
+    // cinquante depuis la borne. Cette assertion-ci est verte aujourd'hui, et c'est
     // elle qui rougit si l'un des deux part sans l'autre.
     assert.ok(
       lu.resolution.balayageElapsedMs > -1_000 && lu.resolution.balayageElapsedMs < 1_000,

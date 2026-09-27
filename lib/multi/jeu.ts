@@ -67,7 +67,7 @@ export async function repondreMulti(
   // submitDuelAnswer dans lib/duel/reponses.ts : un clic pendant le « 3, 2, 1 »
   // est juste une réponse très rapide, parce que les propositions sont à
   // l'écran pendant le décompte. En royale elles n'y sont pas : ce temps-là
-  // réserve le balayage de la grille (jusqu'à 12,5 s à cinquante) puis la
+  // réserve le balayage de la grille (jusqu'à 4 s à cinquante, borné) puis la
   // lecture de l'énoncé, et la charge de résolution met cet énoncé entre les
   // mains des cinquante clients dès le début de cette fenêtre. Il n'y a donc
   // aucun clic légitime à protéger, et une requête forgée répondrait juste, à
