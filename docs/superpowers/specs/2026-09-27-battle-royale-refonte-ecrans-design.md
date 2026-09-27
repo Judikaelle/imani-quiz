@@ -72,6 +72,10 @@ les écrans. Écarté : ancrer les deux sur le serveur — un non-meneur, qui
 reçoit sa charge jusqu'à 2,7 s après l'échéance à cause de la gigue, verrait
 la révélation déjà finie.
 
+**Ex aequo quand plusieurs perdent en même temps, et seulement là** — décidé
+par Pierre, et ça change qui gagne certaines parties. Écarté : garder l'égalité
+générale entre tous les debout, qui fait finir trois vies à hauteur d'une.
+
 **L'or devient la couleur du mode.** Aujourd'hui c'est `--candy-lose` — le
 jeton du *faux* — qui sert d'identité, jusqu'à peindre « Lancer la royale »
 comme « Quitter ». Le rouge est rendu au dégât. Tension connue et acceptée :
@@ -269,9 +273,28 @@ sont listés pour être pris ou refusés en connaissance de cause.
 - **Une fin par épuisement du vivier déclare tous les debout ex aequo**, sans
   départager par vies : trois cœurs finissent à égalité avec un. Et ce n'est pas
   un cas limite — c'est la forme de **toute** fin par épuisement, puisqu'une fin
-  par élimination laisse au plus un survivant par construction. → départager le
-  groupe `debout` par `vies` décroissantes dans `classementRoyale`, et ne
-  couronner dans `vainqueursRoyale` que les survivants au maximum de vies.
+  par élimination laisse au plus un survivant par construction.
+
+  **La règle, décidée par Pierre le 2026-09-27 : ex aequo quand plusieurs
+  perdent en même temps, et seulement là.** Le groupe `elimine` l'applique déjà
+  — sa clé d'ex aequo est `elimine:<tour>`, donc deux personnes tombées à la
+  même question partagent leur rang, et c'est juste. Le groupe `debout`, lui,
+  n'a aucun critère : sa clé vaut `debout:` pour tout le monde.
+
+  Des vies égales, c'est avoir perdu autant de fois — la règle s'étend donc
+  d'elle-même :
+
+  - `classementRoyale` trie le groupe `debout` par `vies` décroissantes, et sa
+    clé d'ex aequo y devient `debout:<vies>` ; l'ordre d'arrivée reste le
+    départage stable à vies égales, comme aujourd'hui ;
+  - `vainqueursRoyale` ne couronne, parmi les debout, que celles et ceux au
+    maximum de vies.
+
+  Le cas ordinaire — une dernière personne debout — ne bouge pas : seule, elle
+  est trivialement au maximum. Seule la fin par épuisement change. Le test qui
+  vérifie que le rang 1 de `classementRoyale` et `vainqueursRoyale` s'accordent
+  (`royale.test.ts:297`) doit continuer de passer, et c'est lui qui prouve que
+  les deux lectures du critère n'ont pas dérivé.
 - **Le dernier debout n'est pas couronné quand quelqu'un quitte** :
   `lib/multi/salle.ts:342` compte les `restants` avec `joueursActifs`, qui ne
   filtre que `abandonne` — un éliminé de royale reste donc compté, la garde de
