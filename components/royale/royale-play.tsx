@@ -17,6 +17,8 @@ import { MusiqueDuDuel } from "@/components/quiz/musique-du-duel";
 import { TourDeQuestion } from "@/components/quiz/tour-de-question";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { ColonnesDeRoyale } from "@/components/royale/colonnes-de-royale";
+import { GrilleDeRoyale } from "@/components/royale/grille-de-royale";
+import { RevelationDeRoyale } from "@/components/royale/revelation-de-royale";
 import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
 import { LoadingScreen } from "@/components/ui/loading-screen";
 import { AVATAR_KEY, avatarEmoji } from "@/lib/duel/avatars";
@@ -26,7 +28,12 @@ import { caractereDe, estBot } from "@/lib/multi/bots";
 import type { EtatDePartie } from "@/lib/multi/etat";
 import { consequenceDuDepart, MULTI_MIN_JOUEURS, plafondDe } from "@/lib/multi/regles";
 import type { ChargeDeRoyale, ReponseDeRoyale, ResolutionDeTour } from "@/lib/multi/resolution";
-import { CADENCE_DU_BALAYAGE_MS, MARGE_DE_CHARNIERE_MS, type RangDeRoyale } from "@/lib/multi/royale";
+import {
+  CADENCE_DU_BALAYAGE_MS,
+  dureeDuBalayage,
+  MARGE_DE_CHARNIERE_MS,
+  type RangDeRoyale,
+} from "@/lib/multi/royale";
 import {
   ancreDeRoyale,
   avatarsTombes,
@@ -35,9 +42,11 @@ import {
   effetDeLaCharge,
   figuresDeRoyale,
   type LigneDeGrilleRoyale,
+  palierDeRoyale,
   prochainDelaiDeRoyalePourCharge,
   sondageDeRoyaleActif,
   tableDeRoyale,
+  tempsDeRoyale,
   tourDeRoyale,
   urlDeRoyale,
 } from "@/lib/multi/royale-ecran";
@@ -130,6 +139,22 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   );
   const figures = figuresDeRoyale(table.grille, resolution?.ordre ?? [], tombes);
 
+  // LES QUATRE TEMPS D'UNE QUESTION, tirés de la même horloge que le chrono :
+  // la révélation de la bonne réponse, le balayage de la grille, la lecture de
+  // l'énoncé suivant, puis la réponse. La décision est pure et testée
+  // (`tempsDeRoyale`) ; ici on ne fait que la lire.
+  const balayageElapsedMs = elapsedMs + decalageMs;
+  const dureeBalayageMs = dureeDuBalayage(resolution?.ordre.length ?? 0);
+  const temps = tempsDeRoyale(elapsedMs, balayageElapsedMs, dureeBalayageMs);
+
+  // La forme des tuiles suit le nombre encore en lice, jamais le plafond : c'est
+  // ce qui fait grandir les figures à mesure que le champ se vide.
+  const palier = palierDeRoyale(table.enLice);
+
+  // Mon sort sur le tour qui vient de fermer : il porte mon choix, mon verdict,
+  // et s'il m'a sortie du jeu. C'est ce que la région vivante annonce.
+  const monSort = resolution?.sorts.find((sort) => sort.username === username) ?? null;
+
   const tour = tourDeRoyale(etat, resolution);
   // Des flèches nues, et non des `useCallback` : le crochet les range dans une
   // référence remise à jour à chaque rendu (voir charnieres.ts), précisément
@@ -168,10 +193,29 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
     envoyer(quitterPartieAction(partieId), "quitter");
   };
 
+  /**
+   * CE QUE PERDRE UNE VIE DISAIT À UN LECTEUR D'ÉCRAN : rien. Les cœurs de la
+   * jauge sont `aria-hidden`, la grille est décorative, et aucune région vivante
+   * n'existait sur ce trajet — on sortait du jeu sans qu'un mot soit prononcé.
+   *
+   * Le texte ne change qu'une fois par tour, donc la région n'annonce qu'une
+   * fois : c'est `monSort` qui le porte, pas le rendu.
+   */
+  const annonce = !monSort
+    ? ""
+    : monSort.elimineIci
+      ? "Tu sors du jeu. Tu peux rester regarder la suite."
+      : monSort.juste
+        ? `Bonne réponse. Il reste ${table.enLice} en lice.`
+        : `Tu perds une vie. Il t'en reste ${table.mesVies}.`;
+
   const enveloppe = (contenu: ReactNode) => (
     <div className="relative z-10">
       <MusiqueDuDuel auMenu={ecran.quoi === "salon"} />
       <BandeauHorsLigne visible={horsLigne} />
+      <p role="status" aria-live="polite" className="sr-only">
+        {annonce}
+      </p>
       {contenu}
     </div>
   );
@@ -209,9 +253,45 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
         <FinDeRoyale vainqueurs={ecran.vainqueurs} classement={ecran.classement} grille={table.grille} username={username} />,
       );
 
-    case "question":
+    case "question": {
+      /*
+       * TROIS ÉCRANS DANS UNE SEULE FORME, et non trois formes d'`EcranDeRoyale`.
+       *
+       * `ecranDeRoyale` reste une fonction de ce que le SERVEUR a dit, ce qui est
+       * ce qui la rend testable : elle ne reçoit pas d'horloge. Or le passage
+       * révélation → grille → question est une affaire de millisecondes, relue à
+       * chaque battement. Le découpage vit donc dans `tempsDeRoyale`, pur et
+       * testé lui aussi, et la branche ne fait que le lire — pas une suite de
+       * `if` qui pourrait rendre deux écrans ou aucun.
+       */
+      if (temps === "revelation" && resolution) {
+        return enveloppe(
+          <RevelationDeRoyale
+            solution={resolution.solution}
+            parChoix={resolution.parChoix}
+            monChoix={monSort?.choix ?? null}
+            repondants={resolution.sorts.filter((sort) => sort.aRepondu).length}
+          />,
+        );
+      }
+
+      if (temps === "grille" && resolution) {
+        return enveloppe(
+          <GrilleDeRoyale
+            figures={figures}
+            monUsername={username}
+            palier={palier}
+            solution={resolution.solution}
+            parChoix={resolution.parChoix}
+            repondants={resolution.sorts.filter((sort) => sort.aRepondu).length}
+            enLiceAvant={resolution.ordre.length}
+            enLiceApres={table.enLice}
+          />,
+        );
+      }
+
       return enveloppe(
-        <ColonnesDeRoyale figures={figures} monUsername={username}>
+        <ColonnesDeRoyale figures={figures} monUsername={username} palier={palier}>
           <TourDeQuestion
             question={ecran.question}
             mode={etat?.mode ?? "qcm"}
@@ -280,6 +360,7 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
             />
         </ColonnesDeRoyale>,
       );
+    }
   }
 }
 
@@ -480,8 +561,14 @@ function SalonDeRoyale({
               playFx("commit");
               envoyer(lancerPartieAction(partieId), "lancer la royale");
             }}
-            className="ui-arrivee candy-btn px-12 py-5 text-2xl text-white disabled:opacity-50"
-            style={{ background: "var(--candy-lose)", borderColor: "rgba(0,0,0,0.25)" }}
+            /* L'OR, ET PLUS `--candy-lose`. Le jeton du FAUX servait d'identité au
+               mode, jusqu'à peindre ce bouton exactement comme « Quitter » juste
+               à côté. Le rouge est rendu au dégât ; l'or est la couleur du
+               dernier debout, et la couronne du salon la porte déjà. L'encre
+               sombre plutôt que du blanc : du blanc sur cet or ne passe aucun
+               contraste. */
+            className="ui-arrivee candy-btn px-12 py-5 text-2xl disabled:opacity-50"
+            style={{ background: "var(--candy-gold)", color: "var(--candy-ink)", borderColor: "rgba(0,0,0,0.25)" }}
           >
             {assez ? "Lancer la royale" : "En attente d'une deuxième personne…"}
           </button>
@@ -527,7 +614,11 @@ function SalonDeRoyale({
 function issueDe(ligne: RangDeRoyale): string {
   if (ligne.sort === "parti") return "A quitté";
   if (ligne.sort === "debout") return "Debout";
-  return ligne.elimineAuTour === null ? "Éliminé" : `Question ${ligne.elimineAuTour + 1}`;
+  // « Hors jeu » plutôt qu'un participe accordé au masculin : l'interface
+  // s'adresse à qui joue sans lui supposer un genre, et `inclusive.test.ts`
+  // le garde désormais — sa liste ne nommait pas ce cas, et la royale est
+  // passée par le trou.
+  return ligne.elimineAuTour === null ? "Hors jeu" : `Question ${ligne.elimineAuTour + 1}`;
 }
 
 /**
@@ -571,8 +662,11 @@ function FinDeRoyale({
           ? "Personne ne reste debout."
           : vainqueurs.length === 1
             ? `${playerName(vainqueurs[0])} reste debout.`
-            : `${vainqueurs.length} ex aequo, sortis sur la même question.`}
-        {monRang !== undefined && ` Tu finis ${monRang}ᵉ sur ${classement.length}.`}
+            : `${vainqueurs.length} ex aequo, sortie à la même question.`}
+        {/* Le rang 1 à part : « 1ᵉ » n'est pas un ordinal français, et le
+            vainqueur passait par cette phrase comme tout le monde. */}
+        {monRang === 1 && ` Tu restes en tête sur ${classement.length}.`}
+        {monRang !== undefined && monRang > 1 && ` Tu finis ${monRang}ᵉ sur ${classement.length}.`}
       </p>
 
       {/* Les vainqueurs en grand, avant le tableau : c'est ce qu'on vient voir. */}

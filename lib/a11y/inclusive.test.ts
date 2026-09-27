@@ -20,8 +20,36 @@ const DOSSIERS = ["app", "components", "lib"];
 /** Le point médian sous toutes ses formes, et la parenthèse qui en tient lieu. */
 const MEDIAN = /·\p{Ll}|\p{Ll}+\(e\)/u;
 
-/** Des tournures genrées retirées, qu'on ne veut pas voir revenir. */
-const TOURNURES = [/\bprêts?\b/i, /\bsûre?s? de\b/i, /non connecté/i, /deux joueurs/i, /\bveinards?\b/i];
+/**
+ * Des tournures genrées retirées, qu'on ne veut pas voir revenir.
+ *
+ * LES PARTICIPES ACCORDÉS AU MASCULIN Y ONT ÉTÉ AJOUTÉS TARD, et le Battle
+ * Royale est passé par le trou : son classement affichait « Éliminé » et
+ * « sortis », que cette liste ne nommait pas. Un test d'écriture ne garde que
+ * ce qu'il énumère — c'est sa limite, et la seule façon de la réduire est de
+ * l'allonger quand on en trouve un.
+ *
+ * L'ACCENT FAIT LE TRI TOUT SEUL entre le texte affiché et le code : les
+ * identifiants du dépôt s'écrivent sans accent (`elimineIci`, `estElimine`,
+ * `elimineAuTour`), donc `éliminé` ne peut désigner qu'une phrase montrée à
+ * quelqu'un. C'est aussi pourquoi ces motifs-là se passent de `\b` — voir la
+ * note dans la liste.
+ */
+const TOURNURES = [
+  /\bprêts?\b/i,
+  /\bsûre?s? de\b/i,
+  /non connecté/i,
+  /deux joueurs/i,
+  /\bveinards?\b/i,
+  // PAS DE `\b` AUTOUR D'UN MOT ACCENTUÉ : ces motifs n'ont pas le drapeau `u`,
+  // donc `é` y compte comme un NON-mot et `\béliminé` ne trouve jamais
+  // « Éliminé » entre guillemets — deux non-mots côte à côte ne font pas de
+  // frontière. C'est exactement l'erreur qui a laissé passer le classement de la
+  // royale. Sans frontière, le motif reste sûr : aucun identifiant du dépôt ne
+  // porte d'accent.
+  /éliminée?s?/i,
+  /\bsortis\b/i,
+];
 
 function fichiers(dir: string): string[] {
   return readdirSync(dir).flatMap((nom) => {

@@ -82,8 +82,23 @@ const TEMPS = "10 s";
  */
 const figuresAGauche = (page: Page) => page.locator('[data-colonne="gauche"] [data-figure]');
 
-/** La figure de quelqu'un. Celle de l'hôte est à gauche : la coupe suit l'ordre d'arrivée, et il arrive premier. */
-const figureDe = (page: Page, username: string) => page.locator(`[data-colonne="gauche"] [data-figure="${username}"]`);
+/**
+ * Les trois endroits de l'écran large où une figure peut être, et jamais la
+ * bande étroite — `lg:hidden` la cache sans la retirer du DOM, donc un sélecteur
+ * non porté compterait double.
+ *
+ * LES COLONNES NE PORTENT PLUS QUE CELLES EN LICE, et les sorties descendent
+ * dans leur propre bande : c'est ce qui permet aux figures de grandir à mesure
+ * que le champ se vide (voir `palierDeRoyale`). La promesse « personne ne
+ * disparaît de l'écran » n'a pas bougé — seul l'endroit a changé, donc ce sont
+ * les trois qu'il faut regarder ensemble.
+ */
+const PORTEES = ["gauche", "droite", "sorties"] as const;
+const surLEcran = (suffixe: string) => PORTEES.map((c) => `[data-colonne="${c}"] ${suffixe}`).join(", ");
+const figuresALEcran = (page: Page) => page.locator(surLEcran("[data-figure]"));
+
+/** La figure de quelqu'un, où qu'elle soit posée — en lice ou sortie. */
+const figureDe = (page: Page, username: string) => page.locator(surLEcran(`[data-figure="${username}"]`));
 
 /** Le compteur de question, sans « /M » en royale : le tampon rallonge la liste en cours de partie. */
 const compteurDeQuestion = (page: Page, n: number) => page.getByText(new RegExp(`^Question ${n}$`));
@@ -219,9 +234,14 @@ test("à zéro vie, la joueuse éliminée reste à table et voit la suite", asyn
   await expect(page.getByText("Tu as quitté cette royale.")).toHaveCount(0);
   await expect(page.getByText("Cette royale s'est arrêtée.")).toHaveCount(0);
   await expect(figureDe(page, "pierre")).toHaveAttribute("data-etat", /tombe|spectateur/, { timeout: 40_000 });
-  // La table est toujours entière à l'écran — spectateurs compris : une grille
+  // LA TABLE EST TOUJOURS ENTIÈRE À L'ÉCRAN — spectateurs compris : une grille
   // bâtie sur les seuls entrants du tour les aurait fait disparaître.
-  await expect(figuresAGauche(page)).toHaveCount(Math.ceil(JOUEURS_SPECTATRICE / 2));
+  //
+  // Le comptage a changé de forme avec les paliers, pas de sens : les colonnes
+  // ne portent que celles en lice, et les sorties ont leur bande. C'est donc la
+  // somme des trois qu'on compte, et c'est même plus fort qu'avant — l'ancienne
+  // assertion ne regardait qu'une moitié.
+  await expect(figuresALEcran(page)).toHaveCount(JOUEURS_SPECTATRICE);
 
   // ET LE SONDAGE CONTINUE. Une question de plus arrive sans nous, en lice
   // strictement moins nombreux : c'est ça, regarder.

@@ -144,6 +144,51 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.50.0",
+    date: "2026-09-27",
+    heure: "23:19",
+    pousseur: "Pierre",
+    title: "Le Battle Royale se regarde enfin",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**La bonne réponse est enfin dite.** Le Battle Royale était le seul mode à ne jamais la montrer&nbsp;: on perdait une vie sans savoir sur quoi. Entre la fin d'une question et la grille, la bonne proposition s'inonde de vert, la coche se trace, et celle que tu avais prise tressaille avec sa croix si tu t'es trompé. Sous chacune, **la part de la table qui l'a choisie** — « 13 sur 25 ». Ça n'a rien coûté au réseau&nbsp;: la réponse et la répartition des choix voyageaient déjà dans chaque échange du mode, et personne ne les lisait.",
+      },
+      {
+        kind: "ajout",
+        text: "**L'entre-deux-questions est devenu un écran, et les rangs y sont les vies.** La grille se jouait par-dessus la question suivante — carte vide, chrono plein, compteur déjà avancé&nbsp;; le moment le plus fort du mode se déroulait sur autre chose. Il a maintenant sa place&nbsp;: un gradin de terrasses, une par vie restante, la plus basse au bord avec sa lisière rouge. **Perdre une vie, c'est descendre d'un cran** — un éclair blanc, une secousse, le cœur qui se brise, puis la chute avec l'écrasement à l'atterrissage. Perdre la dernière, c'est **quitter l'écran par le bas** et laisser sa place vide. Une terrasse que plus personne n'occupe disparaît&nbsp;: le gradin se resserre avec la partie.",
+      },
+      {
+        kind: "changement",
+        text: "**Les figures sont beaucoup plus grandes, et elles grandissent encore à mesure que le champ se vide.** Les colonnes mesuraient 8,5 rem et leur sous-grille comptait deux ou trois colonnes FIXES quel que soit le monde restant&nbsp;: à six joueurs, six tuiles de 56 px flottaient dans 184 px, pour une figure de 18 px et un nom de 8 px que personne ne pouvait lire. La colonne passe à 21 rem — la question descend de 1024 à 768 px pour la financer — et la tuile **change de forme** selon le nombre encore en lice&nbsp;: un portrait par rangée jusqu'à douze, trois cartes jusqu'à vingt-huit, quatre pastilles au-delà. La figure va de 36 px au plus dense à 72 px au plus large, contre 18 px partout avant. Le palier se recalcule entre deux questions&nbsp;: **les survivantes grossissent**, et ça se voit.",
+      },
+      {
+        kind: "changement",
+        text: "**La grille ne met plus jamais plus de quatre secondes à se révéler.** Elle tombait une figure toutes les 250 ms sans borne&nbsp;: douze secondes et demie à cinquante joueurs, pendant lesquelles il n'y a plus rien à décider. Le pas se comprime désormais juste assez pour tenir dans quatre secondes — 181 ms à vingt-deux, 80 ms à cinquante — et **les parties de seize joueurs et moins gardent exactement le rythme d'avant**. Le suspense d'une figure à la fois reste&nbsp;; c'est sa longueur qui part. En échange, la révélation ajoute 1,1 s à chaque entre-deux-questions&nbsp;: les petites tables y perdent un peu, les grandes y gagnent beaucoup, et l'équilibre se fait autour de vingt figures.",
+      },
+      {
+        kind: "correctif",
+        text: "**Perdre une vie ou sortir du jeu n'était annoncé à personne.** Aucune région vivante sur ce trajet, et les cœurs sont masqués aux lecteurs d'écran&nbsp;: qui joue sans voir l'écran ne pouvait pas connaître ses propres vies, ni apprendre qu'il venait de sortir. Le mode le dit maintenant à voix haute, une fois par question.",
+      },
+      {
+        kind: "correctif",
+        text: "**Sur un téléphone, le bloc de la question recouvrait la bande des figures.** Une marge négative tirait la question vers le haut pour rattraper son propre décalage&nbsp;; sous 1024 px, où la mise en page n'est plus une grille, elle passait par-dessus la bande — et un clic destiné à une figure partait au milieu. La marge est retirée&nbsp;; il reste un peu de vide entre les deux, ce qui vaut mieux qu'un clic volé.",
+      },
+      {
+        kind: "correctif",
+        text: "**Trois textes du mode ne s'adressaient pas à tout le monde.** Le classement affichait « Éliminé » et « ex aequo, sortis sur la même question », deux participes accordés au masculin&nbsp;; et le vainqueur lisait « Tu finis 1ᵉ sur 50 », qui n'est pas un ordinal français. Le test qui garde l'écriture épicène ne pouvait pas les voir — sa liste ne les nommait pas, et ses motifs, écrits sans le drapeau Unicode, ne trouvaient même pas « Éliminé » entre guillemets. La liste et les motifs sont repris, et le test a été **vu rouge** sur ces trois textes avant qu'ils ne changent.",
+      },
+      {
+        kind: "correctif",
+        text: "Outillage&nbsp;: **la cadence du balayage ne peut plus différer d'un côté à l'autre.** Le serveur date la question suivante et le navigateur joue la grille en recalculant la même formule, terme pour terme&nbsp;; une cadence qui dépend de l'effectif est exactement le cas qu'une docstring du mode redoutait. Plutôt que de la renseigner aux sept endroits qui l'appellent, on a **retiré son paramètre**&nbsp;: la fonction la calcule elle-même, et en passer une autre ne s'écrit plus. Le canari qui épingle le pire délai d'attente a rougi deux fois de suite comme il devait — 173 699 → 165 199 → 166 299 ms — et c'est sa consigne qui a été suivie à chaque fois. Le compte de trafic du mode monte de 3,2 à 4,3 requêtes par seconde à cinquante&nbsp;: c'est de l'arithmétique et non une régression, le même nombre de requêtes tenant dans un cycle plus court.",
+      },
+      {
+        kind: "correctif",
+        text: "Outillage&nbsp;: **le Battle Royale prenait le rouge du « faux » comme couleur d'identité**, jusqu'à peindre « Lancer la royale » exactement comme le bouton « Quitter » posé juste à côté. Le mode prend l'or — la couleur du dernier debout, que la couronne du salon portait déjà — et le rouge est rendu au dégât.",
+      },
+    ],
+  },
+  {
     version: "0.49.0",
     date: "2026-09-27",
     heure: "13:09",

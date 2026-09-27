@@ -1951,35 +1951,78 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 }
 
 /* ---------------------------------------------------------------------------
-   Le Battle Royale : la blessure et la chute.
+   Le Battle Royale : la grille, la révélation, et la sortie de l'écran.
+   ---------------------------------------------------------------------------
+   Écrites en `translate`, `rotate` et `scale` et non en `transform`, comme le
+   reste du fichier : une figure garde ainsi sa place quand elle bouge.
 
-   Les deux seules mises en scène du mode, et elles portent tout son enjeu — une
-   vie perdue, une figure qui sort. Écrites en `translate`, `rotate` et `scale`
-   et non en `transform`, comme le reste du fichier : une figure garde ainsi sa
-   place quand elle bouge.
+   LA RÈGLE QUI GOUVERNE TOUT CE BLOC : l'état d'arrivée est écrit en clair
+   dans le balisage, et chaque animation n'a qu'une image de DÉPART qu'elle
+   rejoint. Une figure qui sort est donc dessinée absente (`opacity: 0`), une
+   figure heurtée est dessinée sur la terrasse où elle FINIT, et la bonne
+   réponse est dessinée verte. Sous `prefers-reduced-motion`, où tout ce bloc
+   est retiré, la grille montre exactement le résultat du tour — pas un
+   instantané à mi-course.
 
-   NI L'UNE NI L'AUTRE NE PORTE LE GRIS NI L'OPACITÉ DE LA SORTIE, et c'est
-   voulu : ils vivent dans la classe de la tuile. Une animation qui les porterait
-   dans sa dernière image laisserait la figure d'un joueur éliminé en pleine
-   couleur sous `prefers-reduced-motion`, où l'animation est retirée — c'est-à-dire
-   exactement là où il faut que l'état final se lise sans mouvement.
+   Ni le gris ni l'opacité d'une sortie ne vivent dans une animation, pour la
+   même raison : ils sont dans le style de la figure.
    --------------------------------------------------------------------------- */
-@keyframes royale-blessure {
+
+/* Juste : un anneau vert éclot, et la figure fait un bond sur place. */
+@keyframes royale-anneau {
+  from {
+    scale: 0.5;
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+
+@keyframes royale-bond {
   0% {
     translate: 0 0;
+  }
+  42% {
+    translate: 0 -0.55rem;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+/* Heurtée : elle encaisse sur son ANCIENNE terrasse, puis descend d'un cran et
+   s'écrase à l'atterrissage. `--royale-saut` porte la hauteur d'une terrasse,
+   posée par le composant : elle change avec le palier, donc elle ne peut pas
+   être écrite ici. */
+@keyframes royale-heurt {
+  0% {
+    translate: 0 var(--royale-saut, -170px);
     scale: 1;
   }
-  20% {
-    translate: -0.2rem 0;
-    scale: 1.14;
+  10% {
+    translate: -0.6rem var(--royale-saut, -170px);
+    scale: 1.18;
   }
-  45% {
-    translate: 0.2rem 0;
+  22% {
+    translate: 0.5rem var(--royale-saut, -170px);
+    scale: 1.08;
+  }
+  33% {
+    translate: -0.26rem var(--royale-saut, -170px);
+    scale: 1.03;
+  }
+  44% {
+    translate: 0 var(--royale-saut, -170px);
+    scale: 1;
+  }
+  68% {
+    translate: 0 -2px;
     scale: 1.06;
   }
-  70% {
-    translate: -0.1rem 0;
-    scale: 1.02;
+  82% {
+    translate: 0 0;
+    scale: 0.94;
   }
   100% {
     translate: 0 0;
@@ -1987,37 +2030,220 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   }
 }
 
-.royale-blessure {
-  animation: royale-blessure 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both;
-}
-
-/* Elle se soulève d'un souffle, puis part de côté et reste tombée : l'arrêt sur
-   la dernière image (`both`) est ce qui distingue « vient de sortir » de
-   « clignote ». */
-@keyframes royale-chute {
+/* La dernière vie : elle encaisse là où elle est, se soulève d'un souffle, puis
+   QUITTE L'ÉCRAN PAR LE BAS. Elle ne se range nulle part — la grille ne porte
+   que celles encore en lice, et son état d'arrivée est l'absence. */
+@keyframes royale-sortie {
   0% {
     translate: 0 0;
     rotate: 0deg;
     scale: 1;
+    opacity: 1;
+  }
+  8% {
+    translate: -0.6rem 0;
+    scale: 1.18;
+    opacity: 1;
+  }
+  18% {
+    translate: 0.5rem 0;
+    scale: 1.08;
+    opacity: 1;
   }
   30% {
-    translate: 0 -0.3rem;
-    scale: 1.14;
+    translate: 0 -1.1rem;
+    scale: 1.16;
+    opacity: 1;
+  }
+  44% {
+    translate: 0 0.4rem;
+    scale: 0.98;
+    opacity: 1;
+  }
+  58% {
+    translate: 0 4rem;
+    rotate: -8deg;
+    scale: 0.95;
+    opacity: 1;
   }
   100% {
-    translate: 0 0.35rem;
-    rotate: -10deg;
-    scale: 0.9;
+    translate: 0 34rem;
+    rotate: -26deg;
+    scale: 0.78;
+    opacity: 0;
   }
 }
 
-.royale-chute {
-  animation: royale-chute 0.55s cubic-bezier(0.4, 0, 0.7, 1) both;
+/* Le cœur qu'on vient de perdre : il gonfle, puis se brise et s'en va. */
+@keyframes royale-brise {
+  0% {
+    scale: 1;
+  }
+  26% {
+    scale: 1.6;
+  }
+  100% {
+    scale: 0;
+    rotate: 44deg;
+    opacity: 0;
+  }
+}
+
+/* L'éclair blanc de l'encaissement. */
+@keyframes royale-eclair {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.9;
+  }
+  40% {
+    opacity: 0;
+  }
+}
+
+/* La place laissée vide, qui paraît quand la figure est partie. */
+@keyframes royale-trou {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+.royale-anneau {
+  animation: royale-anneau 0.34s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.royale-bond {
+  animation: royale-bond 0.42s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+.royale-heurt {
+  animation: royale-heurt 0.95s cubic-bezier(0.35, 1.25, 0.5, 1) both;
+}
+.royale-sortie {
+  animation: royale-sortie 1.4s cubic-bezier(0.45, 0, 0.75, 1) both;
+}
+.royale-brise {
+  animation: royale-brise 0.5s ease-out both;
+}
+.royale-eclair {
+  animation: royale-eclair 0.5s ease-out both;
+}
+.royale-trou {
+  animation: royale-trou 0.5s ease-out both;
+}
+
+/* ---------------------------------------------------------------------------
+   La révélation de la bonne réponse.
+   ---------------------------------------------------------------------------
+   Même règle : la tuile juste est dessinée verte, la coche dessinée tracée, les
+   parts dessinées à leur largeur. Sans mouvement, tout est déjà lisible.
+   --------------------------------------------------------------------------- */
+
+/* Le vert inonde la tuile de gauche à droite. */
+@keyframes royale-flot {
+  from {
+    scale: 0 1;
+  }
+}
+
+/* La tuile juste se soulève jusqu'à son échelle d'arrivée, écrite en clair. */
+@keyframes royale-leve {
+  from {
+    scale: 1;
+  }
+}
+
+/* La coche se trace, comme `duel-trace` trace la courbe des scores. */
+@keyframes royale-coche {
+  from {
+    stroke-dashoffset: 40;
+  }
+}
+
+/* Les tuiles fausses s'éteignent. */
+@keyframes royale-eteint {
+  from {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+/* Les parts de `parChoix` poussent depuis la gauche. */
+@keyframes royale-part {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes royale-parait {
+  from {
+    opacity: 0;
+    translate: 0 0.55rem;
+  }
+}
+
+/* Le choix faux de ce joueur tressaille. */
+@keyframes royale-tressaut {
+  0% {
+    translate: 0 0;
+  }
+  22% {
+    translate: -0.55rem 0;
+  }
+  44% {
+    translate: 0.45rem 0;
+  }
+  66% {
+    translate: -0.28rem 0;
+  }
+  84% {
+    translate: 0.14rem 0;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+.royale-flot {
+  transform-origin: left center;
+  animation: royale-flot 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) 0.15s both;
+}
+.royale-leve {
+  animation: royale-leve 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) 0.15s both;
+}
+.royale-coche {
+  animation: royale-coche 0.4s ease-out 0.38s both;
+}
+.royale-eteint {
+  animation: royale-eteint 0.25s ease-out both;
+}
+.royale-part {
+  transform-origin: left center;
+  animation: royale-part 0.5s cubic-bezier(0.3, 1.3, 0.5, 1) 0.58s both;
+}
+.royale-compte {
+  animation: royale-parait 0.4s ease-out 0.82s both;
+}
+.royale-tressaut {
+  animation: royale-tressaut 0.42s ease-out 0.3s both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .royale-blessure,
-  .royale-chute {
+  .royale-anneau,
+  .royale-bond,
+  .royale-heurt,
+  .royale-sortie,
+  .royale-brise,
+  .royale-eclair,
+  .royale-trou,
+  .royale-flot,
+  .royale-leve,
+  .royale-coche,
+  .royale-eteint,
+  .royale-part,
+  .royale-compte,
+  .royale-tressaut {
     animation: none;
   }
 }
