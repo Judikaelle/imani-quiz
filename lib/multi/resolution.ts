@@ -119,6 +119,18 @@ export type LectureDeResolution =
   | { quoi: "introuvable" }
   | { quoi: "interdit" };
 
+/**
+ * Ce que l'écran du Battle Royale garde en mémoire entre deux réponses du
+ * serveur — la dernière lecture reçue, ou rien avant la première.
+ *
+ * Un simple alias, posé ici pour que l'écran (lib/multi/royale-ecran.ts)
+ * n'ait pas à redire la forme de `LectureDeResolution` plus `null`. Aucun
+ * test ne peut le voir échouer : seul le typage de sa construction le tient
+ * droit — c'est le compilateur, pas `npm test`, qui gardera qu'un `null` non
+ * traité reste un cas de figure et non un oubli.
+ */
+export type ChargeDeRoyale = LectureDeResolution | null;
+
 /** Ce que l'adresse demande : l'état vivant, ou la résolution d'un tour. */
 export type DemandeDeRoyale = { quoi: "etat" } | { quoi: "tour"; tour: number } | { quoi: "invalide" };
 
