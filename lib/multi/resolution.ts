@@ -1,0 +1,298 @@
+import { and, eq } from "drizzle-orm";
+import { partie, partieReponse } from "@/lib/db/schema";
+import { getDuelDb } from "@/lib/duel/db";
+import { type PlayableQuestion, withoutSolution } from "@/lib/duel/etat";
+import { lectureDe } from "@/lib/duel/lecture";
+import { getQuestionsByIds } from "@/lib/duel/question-pool";
+import { questionTimerSeconds } from "@/lib/duel/scoring";
+import { type EtatDePartie, lireEtatDePartie } from "@/lib/multi/etat";
+import { arbitrerPartie } from "@/lib/multi/jeu";
+import { DEPART_DU_REVEAL_MS, doitArbitrerMulti, meneurDe } from "@/lib/multi/regles";
+import {
+  CADENCE_DU_BALAYAGE_MS,
+  dureeDuBalayage,
+  estElimine,
+  gigueDeCharniere,
+  MARGE_DE_CHARNIERE_MS,
+  REPLI_D_ARBITRAGE_ROYALE_MS,
+  vainqueursRoyale,
+} from "@/lib/multi/royale";
+import { joueursDe } from "@/lib/multi/salle";
+
+/**
+ * Ce qu'un joueur de Battle Royale demande à son serveur : une fois par
+ * question, à l'échéance, et rien entre-temps.
+ *
+ * La charge porte le balayage entier — qui a répondu, qui avait juste, les
+ * vies d'avant et d'après, qui tombe, dans quel ordre les figures se
+ * révèlent — ET la question suivante. C'est cette seconde moitié qui fait
+ * tomber le compte de quatre requêtes par question à deux : les « deux
+ * charnières » du spec n'en font qu'une.
+ *
+ * Ce qu'elle ne porte pas, délibérément : pas de score, pas de certitude, pas
+ * de classement — le mode n'en a pas — et pas de pastilles « untel a
+ * répondu » en direct. Les montrer coûterait exactement le sondage à une
+ * requête par seconde qu'on est venu supprimer.
+ */
+
+export interface SortDeJoueur {
+  username: string;
+  avatar: string | null;
+  /** Le silence n'est pas une erreur ; il coûte la même chose. La grille les distingue. */
+  aRepondu: boolean;
+  choix: string | null;
+  juste: boolean;
+  viesAvant: number;
+  viesApres: number;
+  /** Vient de tomber à zéro sur CE tour : c'est lui qu'on met en scène. */
+  elimineIci: boolean;
+  /** Était déjà éliminé en entrant dans ce tour : figure grise, aucune animation. */
+  spectateur: boolean;
+  /** A fermé l'onglet : ni blessé ni éliminé, absent. */
+  abandonne: boolean;
+}
+
+export type SuiteDeRoyale =
+  | {
+      quoi: "question";
+      index: number;
+      /** Sans la solution — withoutSolution, comme EtatDePartie.question. */
+      question: PlayableQuestion;
+      /** Une durée, négative pendant le balayage puis la lecture. La convention de questionElapsedMs. */
+      elapsedMs: number;
+      /** Le chrono de CETTE question : questionTimerSeconds l'allonge sur les longues. */
+      timerSeconds: number;
+    }
+  | { quoi: "fin"; vainqueurs: string[] };
+
+export interface ResolutionDeTour {
+  /** La question résolue. Le client refuse une charge qui n'est pas celle qu'il tient. */
+  tour: number;
+  questionId: string;
+  /**
+   * Qui arbitre la prochaine charnière.
+   *
+   * Dit ici parce qu'un client aux charnières ne relit plus l'état vivant : il
+   * n'apprendrait pas qu'il vient d'hériter du rôle. Or c'est le meneur qui
+   * part en tête (voir gigueDeCharniere) ; sans ce champ, un meneur qui s'en
+   * va laisse une table où personne ne prend l'avance, et les cinquante
+   * reçoivent « pas encore » à chaque question jusqu'à la fin.
+   */
+  meneur: string | null;
+  /** La solution, enfin dite. L'énoncé et les propositions, le client les a déjà. */
+  solution: string;
+  /** Combien ont choisi quoi — le seul agrégat du mode, et il fait la moitié du spectacle. */
+  parChoix: Record<string, number>;
+  /** Le sort de TOUT LE MONDE : la grille montre aussi les éliminés et les partis. */
+  sorts: SortDeJoueur[];
+  /** L'ordre du balayage — seulement ceux qui entraient en jeu sur ce tour. */
+  ordre: string[];
+  /** Le pas du balayage, dit ici pour qu'il ne soit défini qu'à un seul endroit. */
+  cadenceMs: number;
+  /**
+   * Depuis quand le balayage court, vu du serveur. Une durée, pas une date.
+   *
+   * **Négative jusqu'à une seconde**, et c'est voulu : nextWholeSecond arrondit
+   * le départ de la question suivante à la seconde pleine, et l'ancre est ce
+   * départ moins la lecture et le balayage. Le client attend ce reliquat —
+   * même convention que questionElapsedMs, qui est négatif pendant le décompte.
+   */
+  balayageElapsedMs: number;
+  suite: SuiteDeRoyale;
+}
+
+export type LectureDeResolution =
+  | { quoi: "resolution"; resolution: ResolutionDeTour }
+  /** Pas encore arbitré : le client redemande dans `dansMs`. */
+  | { quoi: "pas-encore"; dansMs: number }
+  /** Le serveur a dépassé ce tour : on saute le balayage et on reprend au direct. */
+  | { quoi: "trop-tard"; etat: EtatDePartie }
+  | { quoi: "introuvable" }
+  | { quoi: "interdit" };
+
+/** Le chrono effectif d'une question — questionTimerSeconds l'allonge sur les longues. */
+async function limiteDe(questionId: string, baseSeconds: number): Promise<number> {
+  const q = (await getQuestionsByIds([questionId])).get(questionId) ?? null;
+  return questionTimerSeconds(q, baseSeconds) * 1000;
+}
+
+/**
+ * Arbitre puis lit, comme etatDePartiePourLecteur — à une différence près, et
+ * c'est tout le gain du mode : on ne demande l'arbitrage que si CE lecteur y a
+ * droit à cet instant. Le meneur toujours, les autres passé le repli.
+ * etatDePartiePourLecteur appelle arbitrerPartie pour tout le monde, ce qui
+ * relirait la partie et ses cinquante joueurs une seconde fois pour
+ * quarante-neuf personnes qui n'arbitreront pas.
+ */
+export async function lireResolution(partieId: string, lecteur: string, tour: number): Promise<LectureDeResolution> {
+  // Un tour qui n'est pas un rang de question. Sur une partie fraîche
+  // `dernierFerme` vaut -1, si bien qu'un tour de -1 tombait pile sur
+  // l'égalité, menait `questionIds[-1]` — donc `undefined` — jusqu'à
+  // getQuestionsByIds, et jetait : une 500 sur l'adresse qui appelle ça.
+  //
+  // Gardé ici et pas seulement à l'entrée de la route : cette fonction est
+  // exportée, l'écran l'appellera par d'autres chemins, et dans ce dépôt la
+  // garde vit là où le dégât se produit.
+  if (!Number.isInteger(tour) || tour < 0) return { quoi: "introuvable" };
+  const db = getDuelDb();
+  let p = await db.select().from(partie).where(eq(partie.id, partieId)).get();
+  // Cette adresse ne sert que la royale : donner une résolution à une partie
+  // classique lui ouvrirait un second chemin d'arbitrage.
+  if (!p || p.modeDeJeu !== "royale") return { quoi: "introuvable" };
+  let joueurs = await joueursDe(db, partieId);
+  if (!joueurs.some((j) => j.username === lecteur)) return { quoi: "interdit" };
+
+  const limitMs = await limiteDe(p.questionIds[p.currentIndex], p.timerSeconds);
+  if (
+    p.status === "playing" &&
+    doitArbitrerMulti(p, joueurs, lecteur, Date.now(), { limitMs, repliMs: REPLI_D_ARBITRAGE_ROYALE_MS })
+  ) {
+    await arbitrerPartie(partieId, lecteur);
+    p = (await db.select().from(partie).where(eq(partie.id, partieId)).get()) ?? p;
+    joueurs = await joueursDe(db, partieId);
+  }
+
+  if (p.status !== "playing" && p.status !== "finished") {
+    const etat = await lireEtatDePartie(partieId, lecteur);
+    return etat ? { quoi: "trop-tard", etat } : { quoi: "introuvable" };
+  }
+
+  // Le dernier tour fermé. Deux fins possibles, et elles ne se ressemblent
+  // pas : une royale close par arbitrerPartie s'est arrêtée SUR sa question
+  // courante (la liste y est même ramenée quand c'est une élimination qui
+  // l'a close), tandis qu'une royale que `quitterPartie` termine — le dernier
+  // debout parce que les autres sont partis — n'a fermé AUCUNE question. Ce
+  // tour-là rend donc une résolution où personne ne perd de vie ; c'est
+  // exact, et `suite.quoi === "fin"` est ce que l'écran doit regarder.
+  const dernierFerme = p.status === "playing" ? p.currentIndex - 1 : p.currentIndex;
+
+  if (tour > dernierFerme) {
+    // Le meneur n'a pas encore écrit — ou son onglet est fermé et le repli
+    // n'est pas atteint. On dit quand redemander plutôt que de laisser le
+    // client deviner : sans ça, quarante-neuf replis exponentiels.
+    const elapsedMs = p.questionStartedAt ? Date.now() - p.questionStartedAt.getTime() : 0;
+    // La gigue du DEMANDEUR, remise ici : sans elle, « revenez dans
+    // limitMs + REPLI − elapsedMs » vise un instant ABSOLU, le même pour
+    // les cinquante — la gigue s'annulerait exactement au rattrapage, et le
+    // repli d'arbitrage recevrait quarante-neuf demandes dans la même
+    // milliseconde.
+    const gigue = gigueDeCharniere(partieId, tour, lecteur, lecteur === meneurDe(p.hostUsername, joueurs));
+    return {
+      quoi: "pas-encore",
+      dansMs: Math.min(
+        REPLI_D_ARBITRAGE_ROYALE_MS + gigue,
+        Math.max(MARGE_DE_CHARNIERE_MS, limitMs + REPLI_D_ARBITRAGE_ROYALE_MS + gigue - elapsedMs),
+      ),
+    };
+  }
+
+  if (tour < dernierFerme) {
+    // Seul le DERNIER tour fermé est reconstructible : `dernier_tour_perdu`
+    // n'en porte qu'un, et c'est lui qui donne les vies d'avant. Un client
+    // très en retard ne rejoue pas les balayages manqués — il reprend au
+    // direct, qui est la seule chose qui l'intéresse encore.
+    const etat = await lireEtatDePartie(partieId, lecteur);
+    return etat ? { quoi: "trop-tard", etat } : { quoi: "introuvable" };
+  }
+
+  const questionId = p.questionIds[tour];
+  const idSuivante = p.status === "playing" ? p.questionIds[p.currentIndex] : null;
+  const parId = await getQuestionsByIds([questionId, ...(idSuivante ? [idSuivante] : [])]);
+  const question = parId.get(questionId);
+  if (!question) return { quoi: "introuvable" };
+
+  const reponses = await db
+    .select({ username: partieReponse.username, choice: partieReponse.choice, correct: partieReponse.correct })
+    .from(partieReponse)
+    .where(and(eq(partieReponse.partieId, partieId), eq(partieReponse.questionId, questionId)))
+    .all();
+
+  const parChoix: Record<string, number> = {};
+  for (const r of reponses) if (r.choice !== null) parChoix[r.choice] = (parChoix[r.choice] ?? 0) + 1;
+
+  const sorts: SortDeJoueur[] = joueurs.map((j) => {
+    const r = reponses.find((x) => x.username === j.username);
+    // Les vies D'AVANT se reconstruisent : dernier_tour_perdu dit si cette
+    // ligne a payé CE tour-ci. C'est ce qui rend la charge relisible à
+    // l'identique — et aussi pourquoi seul le dernier tour l'est.
+    const viesApres = j.vies;
+    return {
+      username: j.username,
+      avatar: j.avatar,
+      aRepondu: !!r,
+      choix: r?.choice ?? null,
+      juste: r?.correct ?? false,
+      viesAvant: viesApres + (j.dernierTourPerdu === tour ? 1 : 0),
+      viesApres,
+      elimineIci: j.elimineAuTour === tour,
+      spectateur: estElimine(j) && j.elimineAuTour !== null && j.elimineAuTour < tour,
+      abandonne: j.abandonne,
+    };
+  });
+
+  // L'ordre du balayage, décidé par le SERVEUR — celui de l'arrivée dans la
+  // salle. Sans lui, cinquante écrans côte à côte balaient chacun dans le
+  // sien. Ne liste que ceux qui entraient en jeu sur ce tour : c'est ce qui
+  // fait raccourcir le balayage à mesure que le champ se vide.
+  const ordre = sorts.filter((s) => !s.abandonne && s.viesAvant > 0).map((s) => s.username);
+
+  const suivante = idSuivante ? parId.get(idSuivante) : null;
+  // Une partie ENCORE EN COURS dont la suite ne se compose pas n'est pas une
+  // fin de partie. Le discriminant de `suite`, juste en dessous, est la
+  // présence de l'énoncé suivant et non le statut : une ligne de contenu
+  // disparue — la base de contenu appartient à Hyphe et se lit seulement, donc
+  // elle change sous nos pieds — faisait annoncer une fin, vainqueurs nommés,
+  // sur une partie `playing`, et l'écran l'aurait terminée pour tout le monde.
+  //
+  // On répond ce que cette fonction répond déjà quand le contenu de la question
+  // RÉSOLUE manque, quelques lignes plus haut. Les voisins traitent le même cas
+  // autrement — `lireEtatDePartie` rend `question: null`, `arbitrerPartie` un
+  // énoncé vide — mais chacun dans sa propre convention, et celle-ci est la
+  // nôtre.
+  if (p.status === "playing" && !(suivante && p.questionStartedAt)) return { quoi: "introuvable" };
+  const suite: SuiteDeRoyale =
+    suivante && p.questionStartedAt
+      ? {
+          quoi: "question",
+          index: p.currentIndex,
+          question: withoutSolution(suivante),
+          elapsedMs: Date.now() - p.questionStartedAt.getTime(),
+          timerSeconds: Math.round(questionTimerSeconds(suivante, p.timerSeconds)),
+        }
+      : {
+          quoi: "fin",
+          vainqueurs: vainqueursRoyale(
+            joueurs,
+            new Map(joueurs.flatMap((j) => (j.elimineAuTour === null ? [] : [[j.username, j.elimineAuTour] as const]))),
+          ),
+        };
+
+  // Depuis quand le balayage court. Le départ de la question suivante a été
+  // daté en réservant le balayage PUIS la lecture : ce qui reste avant ce
+  // départ, moins la lecture, est ce qui reste de balayage. À la fin d'une
+  // partie il n'y a pas de question suivante pour servir d'ancre — mais la
+  // colonne qui date le projecteur donne l'instant de clôture, ce qui évite
+  // une colonne de plus.
+  const balayageElapsedMs =
+    suite.quoi === "question"
+      ? dureeDuBalayage(ordre.length) + lectureDe(suite.question.question) + suite.elapsedMs
+      : p.revealStartedAt
+        ? Date.now() - (p.revealStartedAt.getTime() - DEPART_DU_REVEAL_MS)
+        : 0;
+
+  return {
+    quoi: "resolution",
+    resolution: {
+      tour,
+      questionId,
+      meneur: meneurDe(p.hostUsername, joueurs),
+      solution: question.answer,
+      parChoix,
+      sorts,
+      ordre,
+      cadenceMs: CADENCE_DU_BALAYAGE_MS,
+      balayageElapsedMs,
+      suite,
+    },
+  };
+}
