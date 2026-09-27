@@ -144,6 +144,31 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.49.0",
+    date: "2026-09-27",
+    heure: "13:09",
+    pousseur: "Pierre",
+    title: "Le Battle Royale ne parle plus qu'aux charnières",
+    entries: [
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **le Battle Royale ne parle plus au serveur qu'aux charnières** — une fois par question au lieu d'une fois par seconde. Une seule charge porte tout ce qu'un tour a besoin de montrer, la question suivante comprise&nbsp;: le balayage de la grille se joue donc entièrement dans le navigateur, et la question d'après attend qu'il finisse avant de lancer son chrono — sans quoi elle expirait pendant que les figures tombaient encore, et personne ne la voyait. Le chrono fixe de la livraison précédente en est la clé de voûte&nbsp;: un client ne peut viser l'échéance que parce qu'elle ne bouge plus. Compté à cinquante joueurs, le mode passe de 53 à 3,2 requêtes par seconde et de 10 250 à 175 lignes lues — un compte, pas une mesure&nbsp;: il n'y aura pas de royale à cinquante à observer avant l'écran. Rien n'est encore jouable, et rien à migrer.",
+      },
+      {
+        kind: "changement",
+        text: "En Battle Royale, **une réponse partie trop tard coûte une vie**, comme un silence. Le serveur refuse ce qui arrive après l'échéance, et dans ce mode le silence comme l'erreur valent une vie&nbsp;: une réponse cliquée juste avant l'heure mais arrivée juste après est donc perdue, et elle coûte. On l'écrit ici plutôt que de laisser le découvrir en pleine partie&nbsp;; l'écran fermera les propositions un souffle avant l'heure, pour que la latence ne prenne la vie de personne.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **trois pièces internes que l'écran du Battle Royale trouvera posées.** L'état d'une partie dit maintenant les vies de chacun et qui est éliminé. Vérifier qu'un joueur est bien de la partie ne lit plus qu'une ligne au lieu de cinquante, sur le chemin le plus chaud du mode — cinquante réponses postées dans la dernière seconde du chrono. Et le repli qui laisse un autre joueur reprendre l'arbitrage passe de quarante-cinq secondes à quatre en royale&nbsp;: aux charnières le meneur est le seul à arbitrer, donc son onglet fermé figeait la salle entière.",
+      },
+      {
+        kind: "correctif",
+        text: "Outillage&nbsp;: **l'en-tête de ce journal affirmait le contraire de la règle qu'il applique.** Il disait encore que les refontes internes n'y figurent pas, alors que tout y va désormais, outillage compris — c'est ce journal que deux personnes à deux fuseaux d'écart lisent pour savoir ce que l'autre a fait. Le tri de ce qui ne regarde que le chantier se fera avant la sortie, d'un coup et en connaissance de cause.",
+      },
+    ],
+  },
+  {
     version: "0.48.0",
     date: "2026-09-26",
     heure: "09:24",
