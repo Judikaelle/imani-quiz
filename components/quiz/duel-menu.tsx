@@ -181,7 +181,25 @@ export function AvatarPicker({ chosen, onPick }: { chosen: string | null; onPick
   return (
     <div className="flex flex-col items-center gap-2">
       <p className="text-[0.65rem] font-black uppercase tracking-[0.25em] text-muted-foreground">Ta figure</p>
-      <div className="flex flex-wrap items-center justify-center gap-1.5">
+      {/*
+       * Hauteur bornée, défilement vertical. À cinquante figures cette grille
+       * reprend neuf lignes de boutons de 44 px sur un téléphone (mesuré à la
+       * tranche 2 : +350 px de haut) dans les deux écrans qui partagent ce
+       * composant — le salon du Multijoueur et celui du duel — assez pour
+       * repousser « Je suis en place » sous la ligne de flottaison alors que
+       * l'écran vise justement à tenir dedans (min-h-dvh ... justify-center).
+       *
+       * max-h-56 montre quatre rangées pleines plus un soupçon de la
+       * cinquième qui dépasse : assez pour qu'on VOIE qu'il y a plus en
+       * dessous, sans laisser le sélecteur manger l'écran — la convention
+       * déjà posée ailleurs dans ce dépôt pour une liste qui déborde (voir
+       * max-h-64 overflow-y-auto sur components/quiz/matieres-picker.tsx).
+       * Le clavier et la manette l'atteignent sans réglage de plus : poser le
+       * focus fait défiler son ancêtre le plus proche par défaut, et
+       * lib/gamepad/use-gamepad-navigation.ts ne passe jamais
+       * `preventScroll` à `.focus()`.
+       */}
+      <div className="flex max-h-56 flex-wrap items-center justify-center gap-1.5 overflow-y-auto">
         {AVATARS.map((a) => {
           const active = chosen === a.id;
           return (

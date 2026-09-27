@@ -187,7 +187,18 @@ export function SectionProfil({ playerName, isDemo }: { playerName: string; isDe
           renard écrit en dur, qui se faisait passer pour un vrai choix. */}
       <div>
         <p className="mb-2 text-xs text-muted-foreground">Figure proposée dans le salon</p>
-        <div className="flex flex-wrap gap-1.5">
+        {/*
+         * Même correctif que AvatarPicker (components/quiz/duel-menu.tsx),
+         * dont cet écran a sa PROPRE copie de markup plutôt que le composant
+         * partagé : à cinquante figures cette grille reprenait dix lignes de
+         * boutons de 40 px sur un téléphone (mesuré à la tranche 2 : de 86 à
+         * 454 px, soit +368 px), assez pour faire défiler une page qui tenait
+         * pile à l'écran avant (812 px). max-h-52 montre quatre rangées
+         * pleines plus un soupçon de la cinquième — voir le commentaire
+         * d'AvatarPicker pour le raisonnement complet et la convention
+         * suivie.
+         */}
+        <div className="flex max-h-52 flex-wrap gap-1.5 overflow-y-auto">
           {AVATARS.map((a) => (
             <button
               key={a.id}
