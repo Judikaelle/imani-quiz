@@ -47,9 +47,11 @@ describe("quand on le dit au joueur", () => {
 /** Un jeu de rendez-vous qu'on déclenche à la main, au lieu d'attendre. */
 function horlogeFactice() {
   const rdv = new Map<number, () => void>();
+  const delais: number[] = [];
   let suivant = 1;
   const horloge: Horloge = {
-    planifier(action) {
+    planifier(action, delaiMs) {
+      delais.push(delaiMs);
       const id = suivant++;
       rdv.set(id, action);
       return id;
@@ -60,6 +62,7 @@ function horlogeFactice() {
   };
   return {
     horloge,
+    delais,
     enAttente: () => rdv.size,
     declencher() {
       const [id, action] = [...rdv][0]!;
@@ -138,6 +141,46 @@ describe("la boucle ne se dédouble pas", () => {
     declencher();
     await sonde.repondre(false);
     assert.deepEqual(vus, [1, 2], "un échec par tour, et la chaîne périmée ne compte pas le sien");
+    boucle.arreter();
+  });
+});
+
+describe("le rendez-vous suivant", () => {
+  it("garde le rythme ordinaire quand on ne lui dit rien", async () => {
+    const { horloge, delais } = horlogeFactice();
+    const sonde = sondeFactice();
+    const boucle = demarrerSondage(sonde.sonder, () => {}, horloge);
+    await sonde.repondre(true);
+    assert.deepEqual(delais, [DELAI_NORMAL_MS]);
+    boucle.arreter();
+  });
+
+  it("suit le délai qu'on lui dicte — c'est ce qui fait une charnière", async () => {
+    const { horloge, delais } = horlogeFactice();
+    const sonde = sondeFactice();
+    const boucle = demarrerSondage(sonde.sonder, () => {}, horloge, () => 12_345);
+    await sonde.repondre(true);
+    assert.deepEqual(delais, [12_345], "le délai dicté a été ignoré");
+    boucle.arreter();
+  });
+
+  it("lui passe le nombre d'échecs, pour qu'il décide du repli lui-même", async () => {
+    const vus: number[] = [];
+    const { horloge, declencher } = horlogeFactice();
+    const sonde = sondeFactice();
+    const boucle = demarrerSondage(
+      sonde.sonder,
+      () => {},
+      horloge,
+      (n) => {
+        vus.push(n);
+        return 100;
+      },
+    );
+    await sonde.repondre(false);
+    declencher();
+    await sonde.repondre(true);
+    assert.deepEqual(vus, [1, 0], "le compte d'échecs n'arrive pas au décideur de délai");
     boucle.arreter();
   });
 });
