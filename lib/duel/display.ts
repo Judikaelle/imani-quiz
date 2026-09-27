@@ -12,9 +12,12 @@ import { caractereDe } from "@/lib/multi/bots";
 export function playerName(username: string | null | undefined): string {
   if (!username) return "Adversaire";
   if (username === "bot") return "🤖 Bot";
-  // Les bots du Multijoueur ont chacun un nom : à sept, « Bot » ne dirait plus qui a fait quoi.
+  // Les bots du Multijoueur ont chacun un nom : à sept, « Bot » ne dirait plus
+  // qui a fait quoi. Et le numéro de l'exemplaire dès le second : une royale à
+  // cinquante répète sept caractères sept fois, et sans lui la grille affiche
+  // sept fois « Bip » sans qu'on puisse suivre aucun d'eux.
   const bot = caractereDe(username);
-  if (bot) return `🤖 ${bot.nom}`;
+  if (bot) return bot.numero > 1 ? `🤖 ${bot.nom} ${bot.numero}` : `🤖 ${bot.nom}`;
   if (isDemoUsername(username)) return demoDisplayName(username) ?? "Invité";
   return username.charAt(0).toUpperCase() + username.slice(1);
 }

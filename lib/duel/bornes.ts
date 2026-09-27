@@ -20,6 +20,10 @@ export const BORNES = {
   questions: { min: 1, max: 30, defaut: 10 },
   chrono: { min: 5, max: 60, defaut: DUEL_TIMER_SECONDS },
   questionsParManche: { min: 1, max: 20, defaut: 5 },
+  // La borne du mode CLASSIQUE : sa table pleine moins l'hôte. Un Battle
+  // Royale en accepte quarante-neuf, et c'est `bornesDesBots` (lib/multi/
+  // regles.ts) qui élargit celle-ci par mode — là-bas plutôt qu'ici, où il
+  // faudrait importer le plafond des modes dans un module du duel.
   bots: { min: 0, max: 7, defaut: 0 },
 } as const;
 
