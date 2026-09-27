@@ -142,6 +142,19 @@ export interface LigneDeGrilleRoyale {
    * si elle vient d'arriver ou si elle date de plusieurs tours.
    */
   elimineIci: boolean;
+  /** Les vies APRÈS ce tour — les cœurs à dessiner une fois le balayage passé. */
+  vies: number;
+  /**
+   * A perdu une vie sur CE tour : c'est la blessure qu'on met en scène.
+   *
+   * Toujours faux pour une ligne venue de `EtatDePartie.joueurs[]`, pour la
+   * même raison qu'`elimineIci` : cette forme-là ne porte qu'un compte de
+   * vies, pas celui d'avant, donc rien ne dit si la vie vient d'être perdue ou
+   * si elle manquait depuis dix questions. `vies + (blesse ? 1 : 0)` redonne
+   * les vies d'AVANT le tour, ce que la figure montre tant que le balayage ne
+   * l'a pas atteinte.
+   */
+  blesse: boolean;
 }
 
 /**
@@ -168,6 +181,8 @@ export function ligneDeGrilleRoyale(joueur: SortDeJoueur | JoueurVu): LigneDeGri
       abandonne: joueur.abandonne,
       spectateur: joueur.spectateur,
       elimineIci: joueur.elimineIci,
+      vies: joueur.viesApres,
+      blesse: joueur.viesAvant > joueur.viesApres,
     };
   }
   return {
@@ -176,7 +191,46 @@ export function ligneDeGrilleRoyale(joueur: SortDeJoueur | JoueurVu): LigneDeGri
     abandonne: joueur.abandonne,
     spectateur: joueur.elimine,
     elimineIci: false,
+    vies: joueur.vies,
+    blesse: false,
   };
+}
+
+/** Ce qu'une figure de la grille montre à cet instant du balayage. */
+export interface FigureDeRoyale {
+  ligne: LigneDeGrilleRoyale;
+  /** Les cœurs à dessiner : ceux d'AVANT tant que le balayage ne l'a pas atteinte. */
+  vies: number;
+  /** Le balayage est passé sur elle : blessure et chute peuvent se jouer. */
+  revelee: boolean;
+}
+
+/**
+ * La grille à cet instant du balayage : qui a déjà été révélé, et avec combien
+ * de cœurs.
+ *
+ * TANT QUE LE BALAYAGE N'EST PAS PASSÉ, LA FIGURE MONTRE SON ÉTAT D'AVANT. Sans
+ * ça il n'y a plus de spectacle : les cinquante figures afficheraient leur
+ * résultat dès l'arrivée de la charge, et le balayage ne révélerait rien qui ne
+ * soit déjà à l'écran.
+ *
+ * QUI N'EST PAS DANS `ordre` EST RÉVÉLÉ TOUT DE SUITE, et c'est le cas qu'on
+ * rate facilement : `ordre` ne liste que ceux qui entraient en jeu ce tour
+ * (`!abandonne && viesAvant > 0`). Les attendre reviendrait à laisser les
+ * spectateurs et les partis invisibles — ou, pire, à les révéler dans l'ordre du
+ * tableau par la grâce d'un `indexOf` qui rend -1, donc tous « déjà tombés »
+ * avant que le balayage ne commence.
+ *
+ * `tombes` vient d'`avatarsTombes`, qui le tient de l'horloge et jamais d'un
+ * compteur d'intervalles.
+ */
+export function figuresDeRoyale(grille: LigneDeGrilleRoyale[], ordre: string[], tombes: number): FigureDeRoyale[] {
+  const rangs = new Map(ordre.map((u, rang) => [u, rang]));
+  return grille.map((ligne) => {
+    const rang = rangs.get(ligne.username);
+    const revelee = rang === undefined || rang < tombes;
+    return { ligne, revelee, vies: revelee ? ligne.vies : ligne.vies + (ligne.blesse ? 1 : 0) };
+  });
 }
 
 /**
