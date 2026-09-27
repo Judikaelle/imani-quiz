@@ -184,7 +184,7 @@ export async function lireEtatDePartie(
     timerSeconds: Math.round(limitMs / 1000),
     myAnswered: moi?.aRepondu ?? false,
     myStaked: moi?.aMise ?? false,
-    mesVies: joueurs.find((j) => j.username === lecteur)?.vies ?? 0,
+    mesVies: moi?.vies ?? 0,
     jeSuisElimine: moi?.elimine ?? false,
     autresEngages: vus.filter((j) => j.username !== lecteur && !j.abandonne).every((j) => j.aMise),
     revealIndex: p.revealIndex,
