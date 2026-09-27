@@ -55,6 +55,49 @@ export function plafondDe(mode: ModeDePartie): number {
   return PLAFONDS[mode] ?? PLAFONDS.classique;
 }
 
+/** Les modes du jeu, tirés de PLAFONDS : un mode sans plafond n'en est pas un. */
+const MODES = Object.keys(PLAFONDS) as ModeDePartie[];
+
+/**
+ * Ce mot est-il un mode que le jeu sait jouer ?
+ *
+ * La création d'une partie est une action serveur : `mode` arrive du dehors
+ * comme `count` et `timerSeconds`, que lib/duel/bornes.ts borne pour cette
+ * raison.
+ *
+ * `plafondDe` a son repli juste au-dessus, et c'est lui qui tient la
+ * COMPARAISON. Celui-ci tient la VALEUR, qui est un autre problème : sans
+ * lui, un mot inventé passé à la création s'inscrit tel quel dans
+ * `partie.modeDeJeu` et y reste pour la vie de la partie. Chaque lecture
+ * ultérieure doit alors se rattraper seule, et celles qui comparent
+ * `=== "royale"` — jeu.ts, etat.ts, resolution.ts — n'ont pas même de quoi
+ * s'apercevoir qu'elles lisent autre chose qu'un mode.
+ *
+ * `includes` sur les clés, et non `valeur in PLAFONDS` : `in` remonte la
+ * chaîne des prototypes et aurait reconnu « constructor » comme un mode.
+ */
+export function estUnMode(valeur: unknown): valeur is ModeDePartie {
+  return MODES.includes(valeur as ModeDePartie);
+}
+
+/**
+ * Le mode d'une partie, et le seul endroit où on le lit.
+ *
+ * Trois lectures faisaient `(p.modeDeJeu ?? "classique") as ModeDePartie` :
+ * une assertion affirme, elle ne vérifie rien — la colonne est un `text`, et
+ * ce qu'on y a écrit en ressort tel quel. Pour une ligne écrite avant que la
+ * création ne borne le mode, ou retouchée à la main, c'est la seule barrière
+ * qui reste.
+ *
+ * Un repli plutôt qu'une levée, ici comme à la création : une partie qui
+ * existe se lit, et on ne peut pas refuser son mode à ceux qui y sont déjà
+ * assis.
+ */
+export function modeDeLaPartie(partie: { modeDeJeu?: string | null } | null | undefined): ModeDePartie {
+  const mode = partie?.modeDeJeu;
+  return estUnMode(mode) ? mode : "classique";
+}
+
 /** Le plafond du mode classique, conservé pour la douzaine d'appels qui le lisent encore. */
 export const MULTI_MAX_JOUEURS = PLAFONDS.classique;
 /** Seul, ce serait l'entraînement. */
