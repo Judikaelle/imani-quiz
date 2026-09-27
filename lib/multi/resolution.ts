@@ -2,12 +2,12 @@ import { and, eq } from "drizzle-orm";
 import { partie, partieReponse } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
 import { type PlayableQuestion, withoutSolution } from "@/lib/duel/etat";
-import { lectureDe } from "@/lib/duel/lecture";
+import { LECTURE_MAX_MS, lectureDe } from "@/lib/duel/lecture";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
 import { type EtatDePartie, lireEtatDePartie } from "@/lib/multi/etat";
 import { arbitrerPartie } from "@/lib/multi/jeu";
-import { DEPART_DU_REVEAL_MS, doitArbitrerMulti, meneurDe } from "@/lib/multi/regles";
+import { DEPART_DU_REVEAL_MS, doitArbitrerMulti, meneurDe, plafondDe } from "@/lib/multi/regles";
 import {
   CADENCE_DU_BALAYAGE_MS,
   dureeDuBalayage,
@@ -96,6 +96,15 @@ export interface ResolutionDeTour {
    * le départ de la question suivante à la seconde pleine, et l'ancre est ce
    * départ moins la lecture et le balayage. Le client attend ce reliquat —
    * même convention que questionElapsedMs, qui est négatif pendant le décompte.
+   *
+   * Ce qu'elle NE PORTE PAS : le départ du projecteur lui-même. Un écran qui
+   * voudra l'afficher — le futur écran de royale — devra le recomposer :
+   * `balayageElapsedMs + dureeDuBalayage(ordre.length) + DEPART_DU_REVEAL_MS`
+   * (lib/multi/regles.ts), l'exact inverse de la formule qui date
+   * `revealStartedAt` dans jeu.ts et salle.ts. Ce n'est pas un défaut à
+   * corriger ici : c'est ce que cet écran devra faire, et rien d'autre ne le
+   * dit — sans cette ligne, il aurait fallu redécouvrir la formule en lisant
+   * jeu.ts plutôt qu'en la lisant sur la charge qu'on reçoit déjà.
    */
   balayageElapsedMs: number;
   suite: SuiteDeRoyale;
@@ -195,6 +204,24 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
     // repli d'arbitrage recevrait quarante-neuf demandes dans la même
     // milliseconde.
     const gigue = gigueDeCharniere(partieId, tour, lecteur, lecteur === meneurDe(p.hostUsername, joueurs));
+    // La borne haute qui manquait ENTIÈREMENT à cette réponse. Un
+    // `questionStartedAt` absurde — corrompu, daté dans le futur — rend
+    // `elapsedMs` très négatif, et la branche du dessous ferait alors
+    // patienter CE client d'autant : c'est exactement le cas que cite la
+    // docstring de PLAFOND_DE_CHARNIERE_MS (lib/reseau/charnieres.ts), et le
+    // filet qui l'attrapait jusqu'ici vivait tout entier côté navigateur — dix
+    // fois plus large (240 000 ms) parce qu'il doit aussi couvrir une
+    // confusion secondes/millisecondes, et muet pour l'appelant : la requête
+    // réussit, elle répond juste tard, donc aucun bandeau hors ligne ne le
+    // dirait. La garde doit vivre là où le dégât se produit ; le filet client
+    // ne suffit pas, il est dix fois trop large pour servir de première ligne.
+    //
+    // Le plus long délai qu'un client puisse LÉGITIMEMENT attendre : le
+    // chrono de cette question, la marge, la gigue de CE demandeur, plus le
+    // pire balayage possible (cinquante joueurs) et la plus longue lecture
+    // qu'un énoncé puisse jamais imposer — le temps que la charnière suivante
+    // peut mettre à s'ouvrir avant que quiconque ne reparle au serveur.
+    const plafondDansMs = limitMs + MARGE_DE_CHARNIERE_MS + gigue + dureeDuBalayage(plafondDe("royale")) + LECTURE_MAX_MS;
     return {
       quoi: "pas-encore",
       // DEUX BRANCHES, ET ELLES NE VISENT PAS LA MÊME CHOSE.
@@ -213,11 +240,16 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
       // plancher du client remonterait à cent millisecondes. C'est le repli
       // qu'on rend alors, décroissant à mesure qu'il approche — le `max` en
       // garde la marge comme plancher, et il n'y a pas de plafond à poser :
-      // sur cette branche, `limitMs - elapsedMs` est négatif ou nul.
-      dansMs:
+      // sur cette branche, `limitMs - elapsedMs` est négatif ou nul, et
+      // `plafondDansMs` ci-dessus — une garde différente, qui mord seulement
+      // si `elapsedMs` ou `limitMs` sont eux-mêmes corrompus — ne fait rien de
+      // plus ici.
+      dansMs: Math.min(
+        plafondDansMs,
         elapsedMs < limitMs
           ? limitMs + MARGE_DE_CHARNIERE_MS + gigue - elapsedMs
           : Math.max(MARGE_DE_CHARNIERE_MS, limitMs + REPLI_D_ARBITRAGE_ROYALE_MS + gigue - elapsedMs),
+      ),
     };
   }
 
