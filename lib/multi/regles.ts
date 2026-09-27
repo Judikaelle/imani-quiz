@@ -55,6 +55,27 @@ export function plafondDe(mode: ModeDePartie): number {
   return PLAFONDS[mode] ?? PLAFONDS.classique;
 }
 
+/** Les modes que `PLAFONDS` reconnaît — la même liste sert de repli à `modeValide`, pour ne pas la répéter à deux endroits qui pourraient diverger. */
+const MODES_CONNUS = Object.keys(PLAFONDS) as ModeDePartie[];
+
+/**
+ * Le mode, tel qu'on peut le confier à `creerPartie` — n'importe quelle
+ * valeur qui n'est pas un des modes connus retombe sur `classique`.
+ *
+ * `plafondDe` ferme déjà le DÉGÂT d'un mode inconnu : un plafond illimité,
+ * parce que `PLAFONDS[mode]` rendait `undefined`. Cette fonction-ci ferme
+ * l'ENTRÉE, ce qui n'est pas la même chose : sans elle, une chaîne inventée
+ * passée à `creerPartie` — une action serveur, appelable avec n'importe
+ * quelle valeur (voir le commentaire de `BORNES` dans lib/duel/bornes.ts) —
+ * s'écrivait telle quelle dans la colonne `mode_de_jeu`, où `plafondDe` ne la
+ * revoit jamais : il ne lit que la valeur qu'on lui passe à chaque appel, pas
+ * ce qui a été enregistré. Même raisonnement que `borner()` pour les autres
+ * réglages de création, et le même repli : le classique, jamais le royale.
+ */
+export function modeValide(mode: unknown): ModeDePartie {
+  return MODES_CONNUS.includes(mode as ModeDePartie) ? (mode as ModeDePartie) : "classique";
+}
+
 /** Le plafond du mode classique, conservé pour la douzaine d'appels qui le lisent encore. */
 export const MULTI_MAX_JOUEURS = PLAFONDS.classique;
 /** Seul, ce serait l'entraînement. */
