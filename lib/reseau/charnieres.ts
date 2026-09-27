@@ -7,35 +7,43 @@ import { DELAI_MAX_MS, delaiApres, demarrerSondage, estHorsLigne, type Horloge }
  * Le plus long délai qu'une charnière légitime puisse demander.
  *
  * Le pire cas légitime de `prochainDelaiDeRoyale` (royale.ts) tient dans les
- * quatre-vingt-dix-neuf secondes, pas la minute. `questionTimerSeconds` ÉTIRE
- * le chrono jusqu'à `MAX_TIMER_FACTOR` (2,5) fois sa base sur les questions
- * longues (lib/duel/scoring.ts), et c'est cette valeur étirée qui est servie
- * — à 30 s de base, le plus long créneau proposé aux hôtes aujourd'hui
- * (`TIMER_OPTIONS`, components/multi/*-create-join.tsx), le client en voit
- * jusqu'à 75 s. Ajoutés la marge (300 ms), la gigue maximale (2 699 ms, soit
+ * cent-soixante-quatorze secondes, et c'est bien plus que ce que les crans de
+ * l'interface laissent croire. Ce qui borne un chrono n'est pas
+ * `TIMER_OPTIONS` (30 s au plus long) mais `BORNES.chrono.max` — soixante
+ * secondes, écrites dans lib/duel/bornes.ts parce que « la création est une
+ * action serveur » : une adresse qu'on appelle à la main avec la valeur qu'on
+ * veut, ramenée dans les bornes et pas dans les crans.
+ *
+ * Le compte, depuis cette base : `questionTimerSeconds` ÉTIRE le chrono
+ * jusqu'à `MAX_TIMER_FACTOR` (2,5) fois sa base sur les questions longues
+ * (lib/duel/scoring.ts), et c'est la valeur étirée qui est servie — donc
+ * 150 000 ms. Ajoutés la marge (300 ms), la gigue maximale (2 699 ms, soit
  * `AVANCE_DU_MENEUR_MS` + `GIGUE_DE_CHARNIERE_MS` - 1) et l'écoulé le plus
  * négatif possible pendant le balayage et la lecture de l'énoncé (environ
  * -20 700 ms à cinquante joueurs — 12 500 ms de balayage, 8 200 ms de lecture
- * plafonnée par `FRAPPE_MAX_MS`), le pire cas atteint environ 98 700 ms. Le
- * test « garde le plafond au-dessus du pire délai légitime », dans
+ * plafonnée par `FRAPPE_MAX_MS`), le pire cas atteint 173 699 ms. Le test
+ * « garde le plafond au-dessus du pire délai légitime », dans
  * charnieres.test.ts, recompose ce nombre à partir de ces mêmes fonctions et
- * constantes plutôt que de le coder en dur, pour ne pas se périmer si un
- * chrono ou un effectif changeaient.
+ * constantes — `BORNES.chrono.max` comprise — plutôt que de le coder en dur.
  *
- * Deux minutes laissent donc une marge d'une vingtaine de secondes — pas
- * d'une minute entière — sans s'approcher de 2^31 - 1 ms (~24,8 jours),
- * au-delà duquel `setTimeout` part immédiatement dans les moteurs réels.
+ * Quatre minutes laissent donc une marge d'une soixantaine de secondes, sans
+ * s'approcher de 2^31 - 1 ms (~24,8 jours), au-delà duquel `setTimeout` part
+ * immédiatement dans les moteurs réels. ÉLARGIR PLUTÔT QUE BORNER LE CHRONO
+ * D'UNE ROYALE, et c'est un choix : borner le chrono serait une restriction de
+ * produit qu'on paierait pour toujours, alors que cette garde n'existe que
+ * pour attraper un délai absurde — une confusion secondes/millisecondes, un
+ * appelant cassé —, pas pour discipliner un réglage légitime.
  *
  * Un plafond rogné en dessous du pire cas ne romprait rien brutalement : le
  * client demanderait juste trop tôt. Le tour visé ne serait pas encore fermé,
- * et la route de royale répondrait alors « pas-encore » — la branche du repli
- * d'arbitrage, pas celle-ci — dont le `dansMs` est lui-même plafonné à
- * `REPLI_D_ARBITRAGE_ROYALE_MS` + la gigue, environ 6,7 s au pire. Le client
- * redemanderait donc toutes les six secondes et demie pour le reste de la
- * question, à cinquante — pas le martèlement d'origine, mais le silence que
- * ce fichier existe pour acheter serait rompu pour rien.
+ * et la route de royale répondrait alors « pas-encore » — dont le `dansMs`,
+ * sur une question pas encore due, rend la charnière visée : le client
+ * repartirait donc pour l'attente qu'on vient de lui rogner, et la demande de
+ * trop serait la seule perte. C'était plus cher avant que cette branche ne
+ * vise la charnière : le repli d'arbitrage lui répondait « dans quatre
+ * secondes », et il redemandait à ce rythme jusqu'à la fin de la question.
  */
-export const PLAFOND_DE_CHARNIERE_MS = 120_000;
+export const PLAFOND_DE_CHARNIERE_MS = 240_000;
 
 /**
  * Le plus court délai qu'on impose entre deux tours à charnières.

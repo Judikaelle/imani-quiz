@@ -661,3 +661,46 @@ describe("une réponse arrivée après l'échéance", () => {
     assert.equal((await viesDe(id)).get(HOTE), 2, "le retard n'a pas coûté sa vie — ou en a coûté deux");
   });
 });
+
+describe("une réponse posée avant le départ de la question", () => {
+  it("est refusée en royale, où l'énoncé voyage bien avant d'être montré", async () => {
+    // Un départ dans le futur est l'état ORDINAIRE d'une question de royale :
+    // il réserve le balayage de la grille — jusqu'à douze secondes et demie à
+    // cinquante — puis la lecture de l'énoncé, et la charge de résolution met
+    // cet énoncé entre les mains des cinquante clients dès le début de cette
+    // fenêtre. Sans garde, une requête forgée répond juste à une question que
+    // personne ne voit encore, avec un temps de zéro, et dans ce mode l'enjeu
+    // est une vie.
+    const { id, questionId } = await royaleLancee(3);
+    await reculer(id, -5_000);
+
+    await repondreMulti(id, HOTE, questionId, "peu importe");
+    assert.equal(await reponseDe(id, HOTE), undefined, "une réponse posée avant l'affichage a été écrite");
+
+    // La même garde sur la certitude. La royale n'en mise pas — c'est bien
+    // pourquoi ses questions ferment au chrono — mais l'adresse existe et
+    // s'appelle à la main, et une certitude datée d'avant l'affichage est le
+    // même mensonge sur le temps.
+    await db
+      .insert(partieReponse)
+      .values({ partieId: id, username: INVITE, questionId, correct: true, choice: "x", answeredAtMs: 500, confidence: null })
+      .run();
+    await miserMulti(id, INVITE, questionId, "high");
+    assert.equal((await reponseDe(id, INVITE))?.confidence, null, "une certitude posée avant l'affichage a été écrite");
+  });
+
+  it("reste acceptée en Multijoueur classique, où un clic pendant le « 3, 2, 1 » est une réponse très rapide", async () => {
+    // Le jumeau du précédent, et c'est LUI qui garde la convention partagée :
+    // accepter un écoulé négatif est assumé depuis le duel (voir
+    // submitDuelAnswer dans lib/duel/reponses.ts), parce que là-bas les
+    // propositions sont à l'écran pendant le décompte. La garde ci-dessus est
+    // propre à la royale, et doit le rester.
+    const { id, questionId } = await partieLancee();
+    await reculer(id, -5_000);
+
+    await repondreMulti(id, HOTE, questionId, "peu importe");
+    assert.notEqual(await reponseDe(id, HOTE), undefined, "un clic pendant le décompte a été refusé au classique");
+    await miserMulti(id, HOTE, questionId, "high");
+    assert.equal((await reponseDe(id, HOTE))?.confidence, "high", "une certitude du décompte a été refusée au classique");
+  });
+});

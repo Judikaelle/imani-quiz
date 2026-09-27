@@ -197,10 +197,27 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
     const gigue = gigueDeCharniere(partieId, tour, lecteur, lecteur === meneurDe(p.hostUsername, joueurs));
     return {
       quoi: "pas-encore",
-      dansMs: Math.min(
-        REPLI_D_ARBITRAGE_ROYALE_MS + gigue,
-        Math.max(MARGE_DE_CHARNIERE_MS, limitMs + REPLI_D_ARBITRAGE_ROYALE_MS + gigue - elapsedMs),
-      ),
+      // DEUX BRANCHES, ET ELLES NE VISENT PAS LA MÊME CHOSE.
+      //
+      // Tant que la question n'est pas due, ce n'est pas un arbitrage qui
+      // manque : il n'y a rien à arbitrer, et le demandeur est simplement en
+      // avance. On lui rend sa charnière — le calcul même de
+      // prochainDelaiDeRoyale, côté client — pour qu'il reparle une fois et
+      // pas trois. Le repli d'arbitrage ici répondait « dans quatre secondes »
+      // à qui avait douze secondes de question devant lui, et il redemandait
+      // toutes les quatre secondes jusqu'à la fin de la question : le crochet
+      // des charnières sonde immédiatement à chaque retour d'onglet visible et
+      // à chaque retour de réseau, donc le cas est ordinaire, pas théorique.
+      //
+      // Passé l'échéance, viser la charnière rendrait un délai négatif, que le
+      // plancher du client remonterait à cent millisecondes. C'est le repli
+      // qu'on rend alors, décroissant à mesure qu'il approche — le `max` en
+      // garde la marge comme plancher, et il n'y a pas de plafond à poser :
+      // sur cette branche, `limitMs - elapsedMs` est négatif ou nul.
+      dansMs:
+        elapsedMs < limitMs
+          ? limitMs + MARGE_DE_CHARNIERE_MS + gigue - elapsedMs
+          : Math.max(MARGE_DE_CHARNIERE_MS, limitMs + REPLI_D_ARBITRAGE_ROYALE_MS + gigue - elapsedMs),
     };
   }
 
@@ -291,11 +308,20 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
   // partie il n'y a pas de question suivante pour servir d'ancre — mais la
   // colonne qui date le projecteur donne l'instant de clôture, ce qui évite
   // une colonne de plus.
+  //
+  // CETTE SECONDE BRANCHE DÉFAIT LA FORMULE DE `jeu.ts`, TERME POUR TERME :
+  // le projecteur d'une royale est daté de la clôture plus le balayage plus
+  // DEPART_DU_REVEAL_MS, donc les deux se retranchent ici. Les retirer d'un
+  // seul côté fait basculer ce champ à ≈ -dureeDuBalayage — le client
+  // attendrait la durée du balayage immobile, puis balaierait, pour finir
+  // au-delà du départ du projecteur. `salle.ts` date le même projecteur de la
+  // même façon quand le dernier debout termine : une constante unique ne peut
+  // pas distinguer les deux chemins, donc les trois bougent ensemble.
   const balayageElapsedMs =
     suite.quoi === "question"
       ? dureeDuBalayage(ordre.length) + lectureDe(suite.question.question) + suite.elapsedMs
       : p.revealStartedAt
-        ? Date.now() - (p.revealStartedAt.getTime() - DEPART_DU_REVEAL_MS)
+        ? Date.now() - (p.revealStartedAt.getTime() - DEPART_DU_REVEAL_MS - dureeDuBalayage(ordre.length))
         : 0;
 
   return {

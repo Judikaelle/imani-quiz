@@ -164,6 +164,18 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "correctif",
+        text: "Outillage&nbsp;: **le sondage aux charnières du Battle Royale redemandait bien plus souvent qu'une fois par question.** Un client qui demandait la résolution d'une question pas encore due s'entendait répondre « reviens dans quatre secondes » au lieu de « reviens à ton échéance », et repartait à ce rythme jusqu'à la fin de la question — trois requêtes là où le mode en promet une, et c'est le cas ordinaire&nbsp;: le sondage repart tout de suite à chaque retour d'onglet et de réseau. Le serveur rend désormais la charnière visée tant que la question n'est pas due, et le repli d'arbitrage seulement au-delà. La garde qui borne ce délai côté navigateur raisonnait, elle, depuis les crans proposés aux hôtes — trente secondes — alors qu'une création en accepte soixante&nbsp;: elle rognait dès trente-neuf, et elle lit maintenant la borne elle-même plutôt qu'un nombre recopié.",
+      },
+      {
+        kind: "correctif",
+        text: "En Battle Royale, **une réponse ne peut plus arriver avant que la question soit à l'écran.** Le départ d'une question y est daté en avance du balayage de la grille et du temps de lecture — jusqu'à une vingtaine de secondes à cinquante — et l'énoncé suivant voyage déjà avec la résolution du tour précédent&nbsp;: une requête forgée pouvait donc répondre juste, en zéro milliseconde, à une question que personne ne voit encore, et l'enjeu y est une vie. Le mode refuse maintenant tout temps écoulé négatif, sans tolérance&nbsp;: ses propositions ne sont pas encore affichées, il n'y a donc aucun clic à protéger. Ailleurs rien ne bouge — dans le Multijoueur classique comme en duel, un clic pendant le décompte reste une réponse très rapide, parce que les propositions y sont déjà là.",
+      },
+      {
+        kind: "correctif",
+        text: "Outillage&nbsp;: **le dernier balayage d'une royale n'avait pas sa piste.** À cinquante, la grille finale demande douze secondes et demie pour se révéler et n'en recevait qu'une et demie&nbsp;: le projecteur serait parti pendant que les figures tombaient encore, au moment le plus important du mode — la dernière élimination et le vainqueur. La date du projecteur réserve maintenant ce balayage, aux deux endroits où elle s'écrit, et le champ qui dit au navigateur depuis quand la grille court la suit — les deux se défont l'un l'autre, et l'un sans l'autre donne l'inverse du résultat voulu. **Un déploiement en pleine partie coûtera un balayage**&nbsp;: une royale qui se termine pendant la bascule a été datée d'un côté et relue de l'autre, et sa grille finale part douze secondes et demie à côté — sautée, ou attendue immobile, selon le sens. Aucun ordre de livraison ne l'évite, et il n'y a rien à migrer.",
+      },
+      {
+        kind: "correctif",
         text: "Outillage&nbsp;: **l'en-tête de ce journal affirmait le contraire de la règle qu'il applique.** Il disait encore que les refontes internes n'y figurent pas, alors que tout y va désormais, outillage compris — c'est ce journal que deux personnes à deux fuseaux d'écart lisent pour savoir ce que l'autre a fait. Le tri de ce qui ne regarde que le chantier se fera avant la sortie, d'un coup et en connaissance de cause.",
       },
     ],
