@@ -242,6 +242,10 @@ export const CHANGELOG: Release[] = [
         kind: "ajout",
         text: "**Le Battle Royale a sa tuile, entre le Multijoueur et l'Entraînement.** Jusqu'ici, seul un lien direct y menait&nbsp;; c'est la première fois qu'on peut le trouver en jouant. Insérée entre les deux tuiles existantes plutôt qu'en tête&nbsp;: `data-gamepad-default` reste sur le Multijoueur, et la manette continue de s'y poser en arrivant sur Jouer plutôt que de glisser sur le mode qui vient de s'ajouter.",
       },
+      {
+        kind: "correctif",
+        text: "Outillage&nbsp;: **une création de partie ne peut plus écrire un mode inventé dans la colonne `mode_de_jeu`.** `creerPartie` acceptait `options.mode` tel quel&nbsp;— une action serveur s'appelle avec n'importe quelle valeur, et le mot de passe de démonstration circule chez les testeurs&nbsp;— et une chaîne qui n'est ni `classique` ni `royale` s'écrivait telle quelle en base. Un mode inconnu retombe désormais sur `classique`, comme `borner()` le fait déjà pour les autres réglages de création&nbsp;; le repli de `plafondDe` posé par une livraison précédente, qui fermait déjà le dégât d'un plafond illimité sur un mode inconnu, reste inchangé — l'un ferme l'entrée, l'autre le dégât, et ce n'est pas la même chose.",
+      },
     ],
   },
   {

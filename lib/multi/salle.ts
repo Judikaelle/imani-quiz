@@ -19,6 +19,7 @@ import {
   deciderEntreeMulti,
   joueursActifs,
   type ModeDePartie,
+  modeValide,
   plafondDe,
   MULTI_MIN_JOUEURS,
   partieSArreteApresDepart,
@@ -95,7 +96,10 @@ export async function creerPartie(hote: string, options: CreerPartieOptions = {}
   // Bornés ici, et non seulement par les crans de l'écran — voir lib/duel/bornes.ts.
   const count = borner(options.count ?? BORNES.questions.defaut, BORNES.questions);
   const timerSeconds = borner(options.timerSeconds ?? DUEL_TIMER_SECONDS, BORNES.chrono);
-  const modeDeJeu = options.mode ?? "classique";
+  // Validé, et non seulement plafonné : un mode inventé ne doit pas non plus
+  // atterrir tel quel dans la colonne mode_de_jeu — voir le commentaire de
+  // modeValide (lib/multi/regles.ts).
+  const modeDeJeu = modeValide(options.mode);
   // Le mode d'abord : c'est lui qui dit combien de bots la table accepte.
   const bots = borner(options.bots ?? 0, bornesDesBots(modeDeJeu));
   // Bornées comme count, timerSeconds et bots — voir lib/duel/bornes.ts :
