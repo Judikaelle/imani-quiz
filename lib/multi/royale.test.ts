@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { DELAI_NORMAL_MS } from "@/lib/reseau/sondage";
+import { plafondDe } from "./regles";
 import {
   AVANCE_DU_MENEUR_MS,
+  cadenceDuBalayage,
   CADENCE_DU_BALAYAGE_MS,
   CADENCE_DU_SALON_MS,
   classementRoyale,
@@ -14,6 +16,7 @@ import {
   MARGE_DE_CHARNIERE_MS,
   MARGE_ROYALE,
   perdentUneVie,
+  PLAFOND_DU_BALAYAGE_MS,
   prochainDelaiDeRoyale,
   questionCloseRoyale,
   royaleTerminee,
@@ -149,15 +152,56 @@ describe("quand aller chercher d'autres questions", () => {
   });
 });
 
+describe("la cadence du balayage", () => {
+  it("garde les 250 ms tant que le total tient sous la borne", () => {
+    // Seize figures à 250 ms font quatre secondes pile : c'est le dernier
+    // effectif qui n'a rien à comprimer, et la quasi-totalité des parties.
+    assert.equal(cadenceDuBalayage(1), CADENCE_DU_BALAYAGE_MS);
+    assert.equal(cadenceDuBalayage(8), CADENCE_DU_BALAYAGE_MS);
+    assert.equal(cadenceDuBalayage(16), CADENCE_DU_BALAYAGE_MS);
+  });
+
+  it("comprime au-delà, et l'arrondi va vers le bas", () => {
+    // 4000/22 = 181,81… : arrondi au-dessus, 182 × 22 = 4 004 dépasserait la
+    // borne qu'on vient de poser.
+    assert.equal(cadenceDuBalayage(22), 181);
+    assert.equal(cadenceDuBalayage(50), 80);
+  });
+
+  it("ne laisse jamais le balayage dépasser la borne, à aucun effectif", () => {
+    for (let n = 1; n <= plafondDe("royale"); n++) {
+      const total = cadenceDuBalayage(n) * n;
+      assert.ok(total <= PLAFOND_DU_BALAYAGE_MS, `${n} figures donnent ${total} ms`);
+    }
+  });
+
+  it("rend toujours une cadence utilisable, même sur les effectifs qui n'en demandent pas", () => {
+    // Zéro est un cas RÉEL : une royale peut finir sans personne debout. Une
+    // division par zéro rendrait Infinity, et une cadence nulle ferait tomber
+    // toutes les figures au même instant.
+    assert.equal(cadenceDuBalayage(0), CADENCE_DU_BALAYAGE_MS);
+    assert.equal(cadenceDuBalayage(-3), CADENCE_DU_BALAYAGE_MS);
+    assert.ok(cadenceDuBalayage(10_000) >= 1, "une cadence ne descend jamais sous la milliseconde");
+  });
+
+  it("tronque l'effectif au lieu de calculer la borne sur une fraction", () => {
+    assert.equal(cadenceDuBalayage(22.7), cadenceDuBalayage(22));
+  });
+});
+
 describe("la durée du balayage", () => {
-  it("compte un pas par avatar", () => {
-    assert.equal(dureeDuBalayage(50), 50 * CADENCE_DU_BALAYAGE_MS);
-    assert.equal(dureeDuBalayage(50), 12_500, "douze secondes et demie à cinquante, comme au spec");
+  it("compte un pas par avatar, à la cadence de cet effectif", () => {
+    assert.equal(dureeDuBalayage(50), 50 * cadenceDuBalayage(50));
+    assert.equal(dureeDuBalayage(50), 4_000, "quatre secondes à cinquante, contre douze et demie avant la borne");
+  });
+
+  it("garde le rythme d'avant sur les effectifs qui tiennent sous la borne", () => {
+    assert.equal(dureeDuBalayage(5), 1_250);
+    assert.equal(dureeDuBalayage(16), 4_000);
   });
 
   it("raccourcit d'elle-même à mesure que le champ se vide", () => {
     assert.ok(dureeDuBalayage(5) < dureeDuBalayage(50));
-    assert.equal(dureeDuBalayage(5), 1_250);
   });
 
   it("ne rend jamais de durée négative", () => {

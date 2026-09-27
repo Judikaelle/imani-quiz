@@ -116,7 +116,7 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
 
   // La grille se joue sur CETTE horloge, jamais sur un compteur d'intervalles :
   // au retour d'un onglet gelé, le premier claque sur le bon avatar, le second
-  // rejouerait douze secondes et demie en accéléré.
+  // rejouerait tout le balayage en accéléré.
   //
   // `balayageElapsedMs = horloge + decalage` est l'inverse exact de la formule
   // qui le date dans resolution.ts — d'où une seule ancre pour les deux temps.

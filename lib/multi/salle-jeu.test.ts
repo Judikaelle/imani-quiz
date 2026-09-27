@@ -813,8 +813,8 @@ describe("une réponse arrivée après l'échéance", () => {
 describe("une réponse posée avant le départ de la question", () => {
   it("est refusée en royale, où l'énoncé voyage bien avant d'être montré", async () => {
     // Un départ dans le futur est l'état ORDINAIRE d'une question de royale :
-    // il réserve le balayage de la grille — jusqu'à douze secondes et demie à
-    // cinquante — puis la lecture de l'énoncé, et la charge de résolution met
+    // il réserve le balayage de la grille — jusqu'à quatre secondes à
+    // cinquante depuis la borne — puis la lecture de l'énoncé, et la charge de résolution met
     // cet énoncé entre les mains des cinquante clients dès le début de cette
     // fenêtre. Sans garde, une requête forgée répond juste à une question que
     // personne ne voit encore, avec un temps de zéro, et dans ce mode l'enjeu

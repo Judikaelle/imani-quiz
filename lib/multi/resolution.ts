@@ -9,7 +9,7 @@ import { type EtatDePartie, lireEtatDePartie } from "@/lib/multi/etat";
 import { arbitrerPartie } from "@/lib/multi/jeu";
 import { DEPART_DU_REVEAL_MS, doitArbitrerMulti, meneurDe, plafondDe } from "@/lib/multi/regles";
 import {
-  CADENCE_DU_BALAYAGE_MS,
+  cadenceDuBalayage,
   classementRoyale,
   dureeDuBalayage,
   estElimine,
@@ -433,7 +433,11 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
       parChoix,
       sorts,
       ordre,
-      cadenceMs: CADENCE_DU_BALAYAGE_MS,
+      // La cadence de CET effectif, et non la constante : le client la divise
+      // dans `avatarsTombes` pour savoir quelle figure est tombée, pendant que
+      // le décalage d'horloge vient de `dureeDuBalayage`. Les deux doivent
+      // sortir du même calcul, sinon la grille tombe sur la mauvaise figure.
+      cadenceMs: cadenceDuBalayage(ordre.length),
       balayageElapsedMs,
       suite,
     },

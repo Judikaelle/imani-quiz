@@ -90,7 +90,7 @@ describe("delaiDeCharniere", () => {
 
   it("garde le plafond au-dessus du pire délai que prochainDelaiDeRoyale puisse rendre", () => {
     // Recomposé à partir des vraies fonctions et constantes plutôt que codé
-    // en dur (173 699 ms aujourd'hui, voir la docstring de
+    // en dur (165 199 ms aujourd'hui, voir la docstring de
     // PLAFOND_DE_CHARNIERE_MS) : c'est le seul filet qui dirait quelque chose
     // si un chrono ou un effectif changeaient. Mais une INÉGALITÉ, avec plus
     // de soixante secondes de marge : elle ne dirait rien d'un pire cas qui
@@ -102,19 +102,20 @@ describe("delaiDeCharniere", () => {
     );
   });
 
-  it("canari — le pire délai légitime vaut exactement 173 699 ms aujourd'hui", () => {
+  it("canari — le pire délai légitime vaut exactement 165 199 ms aujourd'hui", () => {
     // Le test précédent ne peut rougir que si le pire cas DÉPASSE le plafond
     // (240 000 ms) : une marge de plus de soixante secondes, dans laquelle
-    // MAX_TIMER_FACTOR, plafondDe("royale") ou les constantes de frappe
-    // peuvent bouger sans qu'aucun test ne le remarque — alors que le chiffre
-    // écrit dans la docstring de PLAFOND_DE_CHARNIERE_MS (173 699 ms) devient
+    // MAX_TIMER_FACTOR, plafondDe("royale"), PLAFOND_DU_BALAYAGE_MS ou les
+    // constantes de frappe peuvent bouger sans qu'aucun test ne le remarque —
+    // alors que le chiffre
+    // écrit dans la docstring de PLAFOND_DE_CHARNIERE_MS (165 199 ms) devient
     // faux dès qu'une seule d'entre elles change. Cette égalité-ci est le
     // filet qui manquait : elle rougit sur le premier cran, et c'est ELLE
     // qu'il faut relire — pour recalculer et réécrire la docstring à la
     // main — plutôt que la docstring qu'il faudrait deviner périmée.
     assert.equal(
       pireDelaiLegitime(),
-      173_699,
+      165_199,
       "le pire délai légitime a changé : recalcule-le et mets à jour la docstring de PLAFOND_DE_CHARNIERE_MS",
     );
   });
