@@ -26,9 +26,12 @@ manquent, et elles tiennent ensemble :
 On refait donc les trois écrans de jeu, et on en ajoute un.
 
 Le chantier est trop gros pour une tranche : le plan le découpera comme les
-trois précédents du mode — les règles pures et leurs tests d'abord, puis la
-grille, puis la révélation, puis les correctifs d'accessibilité et d'écriture.
-Chaque tranche se pousse et se déploie seule.
+trois précédents du mode, et **la cadence bornée passe en premier, seule** —
+c'est le seul morceau qui touche une formule que les deux côtés recalculent, et
+on ne veut pas le débusquer au milieu d'une refonte d'écran. Ensuite les règles
+pures qui restent (le palier, la forme `grille`), puis l'écran de grille, puis
+la révélation, puis les correctifs d'accessibilité, d'écriture et de fin de
+partie. Chaque tranche se pousse et se déploie seule.
 
 ### Ce qui n'en fait pas partie
 
@@ -168,13 +171,38 @@ Le balayage ne dépasse donc jamais 4 s, là où il demandait 12,5 s.
 182 ms donneraient 4 004 ms. C'est cet arrondi qui rend vraie l'invariante
 testée plus bas.
 
-**C'est un changement plus petit qu'il n'y paraît, et il faut le dire** :
-`cadenceMs` voyage déjà dans la charge de charnière, et le client joue la
-grille avec la valeur qu'on lui donne. Seul le calcul serveur change ; le
-client suit sans être touché. La cadence doit rester lue à un seul endroit —
-le serveur s'en sert pour dater la question suivante et le client pour jouer la
-grille, et deux valeurs qui divergeraient feraient partir le chrono pendant que
-les figures tombent encore.
+**Ce n'est pas un changement serveur, et c'est l'endroit le plus piégeux du
+chantier.** `resolution.cadenceMs` voyage bien dans la charge, mais il ne sert
+qu'à `avatarsTombes` (`royale-play.tsx:129`) — savoir quelle figure est déjà
+tombée. Le **décalage d'horloge**, lui, est calculé de part et d'autre par
+`dureeDuBalayage(...)` appelée avec sa **cadence par défaut**, à six endroits
+dont un sur le client : `resolution.ts:297`, `:421`, `:423`, `jeu.ts:348`,
+`:370`, `salle.ts:372`, et `royale-ecran.ts:403`.
+
+Et c'est délibéré : la docstring d'`ancreDeRoyale` dit que le client emploie la
+constante « et non `resolution.cadenceMs` […] lire l'autre champ ici les ferait
+diverger en silence le jour où ils ne coïncideraient plus ». Une cadence qui
+dépend du nombre de figures est exactement ce jour-là.
+
+**Donc la cadence ne se passe pas en argument — elle rentre dans la
+fonction :**
+
+```ts
+export function dureeDuBalayage(aBalayer: number): number; // plus de paramètre cadenceMs
+```
+
+`dureeDuBalayage` appelle `cadenceDuBalayage(aBalayer)` elle-même. Les sept
+appels existants prennent la borne sans qu'il y ait un site à oublier, et il
+devient impossible d'en passer une autre. `resolution.ts:436` sert alors
+`cadenceMs: cadenceDuBalayage(ordre.length)` pour qu'`avatarsTombes` reste au
+pas. Retirer le paramètre plutôt que l'ajouter partout est ce qui rend la
+divergence inexprimable, au lieu de seulement improbable.
+
+**Un appel demande un examen à part** : `resolution.ts:297` fait
+`dureeDuBalayage(plafondDe("royale"))`, c'est-à-dire le pire balayage possible,
+pour borner un délai de sondage. Il passerait de 12 500 à 4 000 ms — un plafond
+qui se resserre. C'est cohérent avec le balayage réel, mais ça touche une garde
+de transport et non du décor : à vérifier par son test avant de le changer.
 
 ## La révélation de la réponse
 
@@ -301,6 +329,13 @@ plutôt qu'elle n'en renomme. Un parcours gagnera la révélation et la forme
   c'est assumé.
 - **Un client en retard sur sa gigue empiète sur le balayage.** Comportement
   déjà existant, rendu un peu plus visible par la révélation qui le précède.
+- **La cadence bornée est le morceau risqué, pas la grille.** Elle entre dans
+  une formule que les deux côtés recalculent séparément, terme pour terme, et
+  dont la docstring dit qu'une divergence « ferait partir le chrono pendant que
+  les figures tombent encore ». La parade est de retirer le paramètre
+  `cadenceMs` de `dureeDuBalayage` au lieu de le renseigner partout : on ne
+  corrige pas sept appels, on rend l'erreur inexprimable. Cette tranche passe en
+  premier, seule, et se déploie seule.
 - **Le palier qui change au milieu d'une partie fait bouger la mise en page.**
   C'est voulu, et c'est cantonné à la grille — jamais pendant qu'une question
   court.
