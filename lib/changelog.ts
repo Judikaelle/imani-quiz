@@ -178,6 +178,10 @@ export const CHANGELOG: Release[] = [
         kind: "correctif",
         text: "Outillage&nbsp;: **l'en-tête de ce journal affirmait le contraire de la règle qu'il applique.** Il disait encore que les refontes internes n'y figurent pas, alors que tout y va désormais, outillage compris — c'est ce journal que deux personnes à deux fuseaux d'écart lisent pour savoir ce que l'autre a fait. Le tri de ce qui ne regarde que le chantier se fera avant la sortie, d'un coup et en connaissance de cause.",
       },
+      {
+        kind: "ajout",
+        text: "En Battle Royale, **la galerie de figures passe de dix à cinquante**&nbsp;: de quoi repérer la sienne d'un coup d'œil dans la grille à cinquante joueurs, deux colonnes de vingt-cinq, sans que cinq silhouettes ne se répètent. Renard, panda, poulpe et les sept autres restent en tête de liste&nbsp;; quarante figures nouvelles couvrent le reste du monde animal, du hérisson au dinosaure. Rien ne bouge côté validation serveur, figure du bot ou clé de stockage partagée avec les réglages.",
+      },
     ],
   },
   {

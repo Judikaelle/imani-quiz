@@ -4,8 +4,10 @@ import { SETTINGS_KEYS } from "@/lib/settings";
 import { AVATAR_KEY, AVATARS, avatarEmoji, avatarLabel, BOT_AVATAR, isAvatarId } from "./avatars";
 
 describe("la liste des figures", () => {
-  it("propose dix figures", () => {
-    assert.equal(AVATARS.length, 10);
+  it("propose cinquante figures", () => {
+    // Ne peut rougir que si on oublie de changer ce chiffre en même temps que
+    // la liste : le vrai filet est le test suivant, sur les doublons.
+    assert.equal(AVATARS.length, 50);
   });
 
   it("n'a ni identifiant ni emoji en double", () => {
