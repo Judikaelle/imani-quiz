@@ -1,0 +1,618 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { type ReactNode, useEffect, useState } from "react";
+import {
+  ajouterBotAction,
+  choisirAvatarMultiAction,
+  lancerPartieAction,
+  quitterPartieAction,
+  repondreMultiAction,
+  retirerBotAction,
+} from "@/app/multi/actions";
+import { AvatarPicker, CodeCard } from "@/components/quiz/duel-menu";
+import { useEffetsDuJeu } from "@/components/quiz/duel-sounds";
+import { MusiqueDuDuel } from "@/components/quiz/musique-du-duel";
+import { TourDeQuestion } from "@/components/quiz/tour-de-question";
+import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
+import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
+import { LoadingScreen } from "@/components/ui/loading-screen";
+import { AVATAR_KEY, avatarEmoji } from "@/lib/duel/avatars";
+import { playerName } from "@/lib/duel/display";
+import { rapporterErreur } from "@/lib/erreurs/rapport";
+import { caractereDe, estBot } from "@/lib/multi/bots";
+import type { EtatDePartie } from "@/lib/multi/etat";
+import { consequenceDuDepart, MULTI_MIN_JOUEURS, plafondDe } from "@/lib/multi/regles";
+import type { ChargeDeRoyale, ReponseDeRoyale, ResolutionDeTour } from "@/lib/multi/resolution";
+import { MARGE_DE_CHARNIERE_MS, type RangDeRoyale } from "@/lib/multi/royale";
+import {
+  ancreDeRoyale,
+  type EcranDeRoyale,
+  ecranDeRoyale,
+  effetDeLaCharge,
+  type LigneDeGrilleRoyale,
+  prochainDelaiDeRoyalePourCharge,
+  sondageDeRoyaleActif,
+  tableDeRoyale,
+  tourDeRoyale,
+  urlDeRoyale,
+} from "@/lib/multi/royale-ecran";
+import { setPartieEnCours } from "@/lib/nav/partie";
+import { NAV_BACK } from "@/lib/nav/transition";
+import { useSondageAuxCharnieres } from "@/lib/reseau/charnieres";
+
+/**
+ * Le battement de l'horloge de la royale.
+ *
+ * Plus fin que les 250 ms du Multijoueur, et pour une raison précise : la
+ * grille fait tomber un avatar toutes les 250 ms (`CADENCE_DU_BALAYAGE_MS`), et
+ * échantillonner au même pas ferait tomber les figures par paquets irréguliers
+ * selon la phase. Cent millisecondes laissent au pire un dixième de seconde
+ * d'écart sur chaque chute, ce qui ne se voit pas — et restent dix fois moins
+ * de rendus que le battement par défaut du crochet.
+ */
+const PERIODE_DE_ROYALE_MS = 100;
+
+/**
+ * LA SOURCE DE L'ÉCRAN : une résolution de tour, ou l'état vivant, JAMAIS LES
+ * DEUX.
+ *
+ * C'est exactement `EffetDeCharge` moins son `ignorer`, et ce n'est pas un
+ * hasard : `effetDeLaCharge` décide, et l'écran range son verdict tel quel. En
+ * tenir deux séparément demanderait de se souvenir d'effacer l'un en posant
+ * l'autre — et un état de salon oublié sous une partie en cours ferait, entre
+ * autres, rejouer la musique du menu pendant le jeu.
+ */
+type SourceDeRoyale = { quoi: "resolution"; resolution: ResolutionDeTour } | { quoi: "etat"; etat: EtatDePartie } | null;
+
+/**
+ * La salle d'un Battle Royale : le salon, les questions, la fin.
+ *
+ * Voisin de `MultiPlay` et non un mode de celui-ci : ce qui change n'est pas
+ * l'affichage d'une question — c'est le même `TourDeQuestion` — mais le
+ * TRANSPORT. Ici on ne parle au serveur qu'aux charnières, une fois par
+ * question, et la charge reçue porte le tour entier plus la question suivante.
+ * Tout ce qui décide vit dans `lib/multi/royale-ecran.ts`, où un test peut
+ * mordre ; ce fichier n'est que le dessin.
+ *
+ * UN SEUL CROCHET DE SONDAGE POUR LE SALON ET LA PARTIE. Deux qu'on
+ * démonterait au passage `waiting → playing` recréeraient exactement la course
+ * que le numéro de génération de `demarrerSondage` a été écrit pour tuer, et ce
+ * dépôt a déjà payé ce défaut une fois. Le crochet est donc monté
+ * inconditionnellement, et c'est son quatrième argument qui l'endort.
+ */
+export function RoyalePlay({ partieId, username }: { partieId: string; username: string }) {
+  const [source, setSource] = useState<SourceDeRoyale>(null);
+  const [sortieDemandee, setSortieDemandee] = useState(false);
+  /**
+   * Quitter, vu de cet onglet seulement.
+   *
+   * Le serveur marque bien `abandonne`, mais aux charnières on ne relit pas
+   * l'état vivant : la prochaine charge sera une résolution, qui ne dit pas
+   * « tu es parti » à l'écran (`ecranDeRoyale` lit cette sortie sur
+   * `etat.joueurs`, et il n'y aura pas d'état). Sans ce drapeau, on resterait
+   * sur la question qu'on vient de quitter jusqu'à la fin de la partie.
+   */
+  const [jaiQuitte, setJaiQuitte] = useState(false);
+  const playFx = useEffetsDuJeu();
+
+  const etat = source?.quoi === "etat" ? source.etat : null;
+  const resolution = source?.quoi === "resolution" ? source.resolution : null;
+
+  // Le drapeau local court-circuite l'aiguillage, et lui seul : `ecranDeRoyale`
+  // ne connaît que ce que le serveur a dit, ce qui est ce qui le rend testable.
+  const ecran: EcranDeRoyale = jaiQuitte ? { quoi: "sortie", parti: true } : ecranDeRoyale(etat, resolution, username);
+  const table = tableDeRoyale(etat, resolution, username);
+
+  // UNE SEULE ANCRE D'HORLOGE POUR LE TOUR — voir `ancreDeRoyale`. Le chrono de
+  // la question et l'avancement du balayage sont le même temps à un décalage
+  // constant près ; deux horloges seraient deux vérités qui dérivent.
+  const { cle, ancreMs, decalageMs } = ancreDeRoyale(etat, resolution);
+  const elapsedMs = useHorlogePartagee(ancreMs, cle, PERIODE_DE_ROYALE_MS);
+  // Gardé pour la tranche des colonnes, qui joue la grille sur cette valeur :
+  // `balayageElapsedMs = horloge + decalage`, l'inverse exact de la formule qui
+  // le date dans resolution.ts.
+  void decalageMs;
+
+  const tour = tourDeRoyale(etat, resolution);
+  // Des flèches nues, et non des `useCallback` : le crochet les range dans une
+  // référence remise à jour à chaque rendu (voir charnieres.ts), précisément
+  // pour ne pas redémarrer son sondage — et un sondage qui redémarre rate
+  // toutes ses charnières.
+  const { horsLigne } = useSondageAuxCharnieres<ReponseDeRoyale>(
+    (echecs) => urlDeRoyale(partieId, tour, echecs),
+    (recu) => {
+      const effet = effetDeLaCharge(recu, ecran);
+      if (effet.quoi !== "ignorer") setSource(effet);
+    },
+    (recu: ChargeDeRoyale) => prochainDelaiDeRoyalePourCharge(recu, partieId, username),
+    sondageDeRoyaleActif(ecran),
+  );
+
+  // Ce que partir coûterait, pour la confirmation de la barre système. Les
+  // restants se lisent sur la grille, qui vient indifféremment de la résolution
+  // ou de l'état — c'est tout l'intérêt de `tableDeRoyale`.
+  const hote = etat?.hostUsername === username;
+  const restantsSiJePars = table.grille.filter((l) => !l.abandonne && l.username !== username).map((l) => l.username);
+  const enJeu = ecran.quoi === "salon" || ecran.quoi === "question";
+  const depart = enJeu
+    ? consequenceDuDepart(ecran.quoi === "salon" ? "waiting" : "playing", hote, restantsSiJePars)
+    : null;
+  useEffect(() => {
+    setPartieEnCours(enJeu, depart);
+    return () => setPartieEnCours(false);
+  }, [enJeu, depart]);
+
+  const envoyer = (geste: Promise<unknown>, quoi: string) =>
+    geste.catch((e: unknown) => rapporterErreur(e, `Battle Royale — ${quoi}`));
+
+  const quitter = () => {
+    setSortieDemandee(false);
+    setJaiQuitte(true);
+    envoyer(quitterPartieAction(partieId), "quitter");
+  };
+
+  const enveloppe = (contenu: ReactNode) => (
+    <div className="relative z-10">
+      <MusiqueDuDuel auMenu={ecran.quoi === "salon"} />
+      <BandeauHorsLigne visible={horsLigne} />
+      {contenu}
+    </div>
+  );
+
+  switch (ecran.quoi) {
+    case "chargement":
+      return enveloppe(<LoadingScreen />);
+
+    case "sortie":
+      return enveloppe(
+        <div className="mx-auto max-w-md px-6 py-16 text-center">
+          <p className="mb-4 text-sm text-muted-foreground">
+            {ecran.parti ? "Tu as quitté cette royale." : "Cette royale s'est arrêtée."}
+          </p>
+          <Link href="/royale" transitionTypes={[NAV_BACK]} className="text-sm underline">
+            Nouvelle royale
+          </Link>
+        </div>,
+      );
+
+    case "salon":
+      return enveloppe(
+        <SalonDeRoyale
+          etat={ecran.etat}
+          username={username}
+          playFx={playFx}
+          envoyer={envoyer}
+          partieId={partieId}
+          onQuitter={() => setJaiQuitte(true)}
+        />,
+      );
+
+    case "fin":
+      return enveloppe(
+        <FinDeRoyale vainqueurs={ecran.vainqueurs} classement={ecran.classement} grille={table.grille} username={username} />,
+      );
+
+    case "question":
+      return enveloppe(
+        <TourDeQuestion
+          question={ecran.question}
+          mode={etat?.mode ?? "qcm"}
+          timerSeconds={ecran.timerSeconds}
+          elapsedMs={elapsedMs}
+          horlogeConnue={ancreMs !== null}
+          currentIndex={ecran.index}
+          /* Pas de `totalQuestions` : le tampon rallonge la liste en cours de
+             partie, un « 4/50 » ferait reculer la barre sous les yeux du
+             joueur. La jauge du mode est le `statut` ci-dessous. */
+          myAnswered={false}
+          myStaked={false}
+          autresEngages={false}
+          /* PAS DE `.then(poll)` ICI, et c'est la moitié du trafic du mode : un
+             relevé après chaque réponse, c'est cinquante requêtes de plus par
+             question — exactement ce que les charnières viennent supprimer.
+             MAIS LA PROMESSE DOIT CONTINUER DE REJETER : `TourDeQuestion`
+             retire la tuile peinte sur un rejet, et sans ça l'écran
+             affirmerait une réponse que le serveur n'a pas reçue — dans ce mode,
+             une vie. C'est pour ça que l'action est rendue TELLE QUELLE, sans
+             `.catch` : le seul `catch` est celui de `TourDeQuestion`. */
+          repondre={(questionId, label, atMs) => repondreMultiAction(partieId, questionId, label, atMs)}
+          /* Jamais appelée : `sansCertitude` retire le panneau qui la
+             déclenche, et la royale ne mise pas de certitude. */
+          miser={() => {}}
+          playFx={playFx}
+          contexte="Battle Royale"
+          attente=""
+          sansCertitude
+          /* Les propositions se ferment un souffle AVANT l'échéance. Le serveur
+             ferme à `elapsedMs >= limitMs` et refuse tout écoulé au-delà : un
+             clic parti à l'heure mais arrivé en retard coûterait une vie. La
+             constante est celle de la charnière, et c'est l'écran qui la
+             connaît — `lib/duel/tour.ts` reste générique. */
+          margeDeFermetureMs={MARGE_DE_CHARNIERE_MS}
+          statut={<JaugeDeRoyale enLice={table.enLice} mesVies={table.mesVies} />}
+          sortie={
+            sortieDemandee ? (
+              <span className="flex items-center gap-2 text-xs">
+                <span className="font-black" style={{ color: "var(--candy-lose)" }}>
+                  Tu quittes ; la royale continue sans toi.
+                </span>
+                <button
+                  type="button"
+                  onClick={quitter}
+                  className="candy-btn px-2.5 py-1 text-xs text-white"
+                  style={{ background: "var(--candy-lose)", borderColor: "rgba(0,0,0,0.25)" }}
+                >
+                  Quitter
+                </button>
+                <button
+                  type="button"
+                  data-gamepad-default=""
+                  onClick={() => setSortieDemandee(false)}
+                  className="candy-btn bg-card px-2.5 py-1 text-xs"
+                >
+                  Continuer
+                </button>
+              </span>
+            ) : (
+              <button type="button" onClick={() => setSortieDemandee(true)} className="text-xs underline">
+                Quitter
+              </button>
+            )
+          }
+        />,
+      );
+  }
+}
+
+/**
+ * La jauge du mode : combien entrent dans cette question, et ce qu'il me reste.
+ *
+ * Remplace le « /M » du compteur de questions, qui ne veut rien dire ici. Le
+ * nombre en lice est celui de la question AFFICHÉE — voir `tableDeRoyale` : il
+ * se pose sur son chiffre final pendant que la grille révèle encore qui vient
+ * de tomber, et c'est assumé.
+ */
+function JaugeDeRoyale({ enLice, mesVies }: { enLice: number; mesVies: number }) {
+  return (
+    <span className="flex items-center gap-3 text-xs font-black">
+      <span data-en-lice={enLice}>
+        {enLice} en lice
+      </span>
+      <span
+        aria-label={`Il te reste ${mesVies} vie${mesVies > 1 ? "s" : ""}`}
+        data-mes-vies={mesVies}
+        style={{ color: mesVies > 0 ? "var(--candy-lose)" : "var(--muted-foreground)" }}
+      >
+        {mesVies > 0 ? "♥".repeat(mesVies) : "spectacle"}
+      </span>
+    </span>
+  );
+}
+
+/**
+ * Le salon d'une royale — jusqu'à cinquante places.
+ *
+ * LA GRILLE NE MONTRE QUE LES PLACES PRISES, et c'est le point de cette
+ * refonte. Le salon du Multijoueur dessine une tuile par place, libres
+ * comprises : à huit c'est une promesse (« il reste de la place »), à cinquante
+ * ce sont quarante-sept cases vides qui poussent le bouton « Lancer » hors de
+ * l'écran. Une ligne de texte dit la même chose sans occuper dix rangées, et la
+ * grille grandit alors avec la table plutôt qu'avec le plafond.
+ *
+ * TUILES COMPACTES, ET PAS `text-5xl`. Cinq colonnes sur un téléphone, dix sur
+ * un grand écran : cinquante figures tiennent en cinq rangées au lieu de
+ * treize. L'écran défile par le haut au lieu de se centrer verticalement — un
+ * salon qui se centre suppose qu'il tient dans la hauteur, ce qu'une royale
+ * pleine ne fait pas.
+ */
+function SalonDeRoyale({
+  etat,
+  username,
+  playFx,
+  envoyer,
+  partieId,
+  onQuitter,
+}: {
+  etat: EtatDePartie;
+  username: string;
+  playFx: ReturnType<typeof useEffetsDuJeu>;
+  envoyer: (geste: Promise<unknown>, quoi: string) => Promise<unknown>;
+  partieId: string;
+  onQuitter: () => void;
+}) {
+  const router = useRouter();
+  const hote = etat.hostUsername === username;
+  const moi = etat.joueurs.find((j) => j.username === username);
+  const assez = etat.joueurs.length >= MULTI_MIN_JOUEURS;
+  const places = plafondDe("royale");
+  const restantes = places - etat.joueurs.length;
+  const [sortieDemandee, setSortieDemandee] = useState(false);
+
+  const choisirAvatar = (id: string) => {
+    try {
+      window.localStorage.setItem(AVATAR_KEY, id);
+    } catch {
+      /* stockage refusé : le choix vaut quand même pour cette partie */
+    }
+    envoyer(choisirAvatarMultiAction(partieId, id), "choisir sa figure");
+  };
+
+  // Sorti du salon, on n'en fait plus partie : la garde de la page renverrait
+  // au prochain chargement, et le sondage ne recevrait plus que des refus. On
+  // retourne donc d'où l'on vient, sans attendre.
+  const quitterLeSalon = () => {
+    onQuitter();
+    envoyer(quitterPartieAction(partieId), "quitter le salon").then(() =>
+      router.push("/royale", { transitionTypes: [NAV_BACK] }),
+    );
+  };
+
+  // La dernière figure choisie sur cet appareil, proposée d'emblée — comme
+  // ailleurs. Le tableau de dépendances suit `moi?.avatar` : une fois la figure
+  // posée, l'effet ne repart pas.
+  useEffect(() => {
+    if (moi?.avatar) return;
+    let retenue: string | null = null;
+    try {
+      retenue = window.localStorage.getItem(AVATAR_KEY);
+    } catch {
+      /* stockage refusé */
+    }
+    if (retenue) envoyer(choisirAvatarMultiAction(partieId, retenue), "choisir sa figure");
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `envoyer` est recréée à chaque rendu : la suivre relancerait cet effet en boucle
+  }, [moi?.avatar, partieId]);
+
+  return (
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 pb-16 pt-[max(5vh,4.5rem)] sm:px-10">
+      <div className="ui-arrivee flex flex-wrap items-baseline gap-x-6 gap-y-2">
+        <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-lose)" }}>
+          Salon
+        </h1>
+        <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+          <span className="rounded-full border-2 border-border px-3 py-1">{etat.timerSeconds} s de base</span>
+          <span className="rounded-full border-2 border-border px-3 py-1">
+            {etat.mesVies} vie{etat.mesVies > 1 ? "s" : ""} chacun
+          </span>
+          <span className="rounded-full border-2 border-border px-3 py-1">
+            {etat.joueurs.length}/{places} à table
+          </span>
+        </div>
+      </div>
+
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
+        <div className="flex flex-col gap-3">
+          <ul className="grid grid-cols-5 gap-2 sm:grid-cols-8 lg:grid-cols-10" aria-label="À table">
+            {etat.joueurs.map((j, i) => (
+              <li
+                key={j.username}
+                data-joueur={j.username}
+                title={`${playerName(j.username)}${estBot(j.username) ? ` — ${caractereDe(j.username)?.role ?? "bot"}` : ""}`}
+                className="ui-arrivee relative flex flex-col items-center gap-1 rounded-2xl border-[3px] px-1 py-2 text-center"
+                style={{
+                  // Plafonné : à cinquante, cinquante fois cinquante
+                  // millisecondes feraient deux secondes et demie d'arrivée.
+                  animationDelay: `${Math.min(i, 20) * 35}ms`,
+                  borderColor: j.username === username ? "var(--candy-gold)" : "var(--candy-p1)",
+                  background: "color-mix(in srgb, var(--candy-p1) 12%, var(--card))",
+                  boxShadow: "0 4px 0 var(--candy-shadow)",
+                }}
+              >
+                <span className="text-2xl leading-none">{avatarEmoji(j.avatar)}</span>
+                <span className="w-full truncate text-[0.6rem] font-black leading-tight">{playerName(j.username)}</span>
+                {j.username === etat.hostUsername && (
+                  <span
+                    className="text-[0.5rem] font-black uppercase tracking-widest"
+                    style={{ color: "var(--candy-gold)" }}
+                  >
+                    Hôte
+                  </span>
+                )}
+                {estBot(j.username) && hote && (
+                  // Une croix de 24 px et non un bouton de 44 : à cinquante
+                  // tuiles, un bouton à taille de doigt par bot reprendrait la
+                  // hauteur que cette grille vient d'économiser. C'est un geste
+                  // d'hôte à la souris, pas une action de jeu — et la cible
+                  // porte son nom pour le clavier et le lecteur d'écran.
+                  <button
+                    type="button"
+                    onClick={() => envoyer(retirerBotAction(partieId, j.username), "retirer un bot")}
+                    aria-label={`Retirer ${playerName(j.username)}`}
+                    className="absolute -right-1 -top-1 flex size-6 items-center justify-center rounded-full border-2 border-border bg-card text-[0.6rem] font-black"
+                  >
+                    ✕
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+          <p className="text-xs font-bold text-muted-foreground">
+            {restantes > 0
+              ? `Encore ${restantes} place${restantes > 1 ? "s" : ""} — le code les ouvre à qui tu veux.`
+              : "La table est pleine."}
+          </p>
+        </div>
+
+        <div className="flex flex-col items-center gap-6 text-center">
+          <CodeCard code={etat.code} />
+          {/* Des bots pour compléter la table — ou jouer seul. Quarante-neuf
+              tiennent à cette table, et c'est ce qui rend le mode éprouvable
+              sans réunir cinquante personnes. */}
+          {hote && restantes > 0 && (
+            <button
+              type="button"
+              onClick={() => envoyer(ajouterBotAction(partieId), "ajouter un bot")}
+              className="candy-btn bg-card px-4 py-2 text-sm"
+            >
+              🤖 Ajouter un bot
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div className="flex flex-col items-center gap-5 text-center">
+        <AvatarPicker chosen={moi?.avatar ?? null} onPick={choisirAvatar} />
+
+        {hote ? (
+          <button
+            type="button"
+            disabled={!assez}
+            data-gamepad-default=""
+            onClick={() => {
+              playFx("commit");
+              envoyer(lancerPartieAction(partieId), "lancer la royale");
+            }}
+            className="ui-arrivee candy-btn px-12 py-5 text-2xl text-white disabled:opacity-50"
+            style={{ background: "var(--candy-lose)", borderColor: "rgba(0,0,0,0.25)" }}
+          >
+            {assez ? "Lancer la royale" : "En attente d'une deuxième personne…"}
+          </button>
+        ) : (
+          <p className="duel-pulse text-lg font-black">
+            {playerName(etat.hostUsername)} lance la royale quand tout le monde est là…
+          </p>
+        )}
+
+        <p className="max-w-md text-xs text-muted-foreground">
+          Une erreur coûte une vie, le silence aussi. À zéro vie on reste à table&nbsp;: regarder la suite fait partie du
+          jeu.
+        </p>
+
+        {sortieDemandee ? (
+          <span className="flex items-center gap-2 text-xs">
+            <span className="font-black" style={{ color: "var(--candy-lose)" }}>
+              {hote ? "Le salon ferme pour tout le monde." : "Tu quittes le salon."}
+            </span>
+            <button
+              type="button"
+              onClick={quitterLeSalon}
+              className="candy-btn px-2.5 py-1 text-xs text-white"
+              style={{ background: "var(--candy-lose)", borderColor: "rgba(0,0,0,0.25)" }}
+            >
+              Quitter
+            </button>
+            <button type="button" onClick={() => setSortieDemandee(false)} className="candy-btn bg-card px-2.5 py-1 text-xs">
+              Rester
+            </button>
+          </span>
+        ) : (
+          <button type="button" onClick={() => setSortieDemandee(true)} className="text-xs underline">
+            Quitter le salon
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** Comment une royale s'est terminée pour quelqu'un, en toutes lettres. */
+function issueDe(ligne: RangDeRoyale): string {
+  if (ligne.sort === "parti") return "A quitté";
+  if (ligne.sort === "debout") return "Debout";
+  return ligne.elimineAuTour === null ? "Éliminé" : `Question ${ligne.elimineAuTour + 1}`;
+}
+
+/**
+ * La fin d'une royale : qui reste debout, puis le classement des cinquante.
+ *
+ * SANS PROJECTEUR, et c'est la décision de Pierre : c'est le projecteur qui
+ * remettrait cinquante onglets à une requête par seconde pendant des dizaines
+ * de questions, alors que le classement est une charge calculée une fois — elle
+ * voyage avec la dernière résolution, et le sondage s'arrête là
+ * (`sondageDeRoyaleActif`).
+ *
+ * L'ordre vient du serveur (`classementRoyale`) et n'est pas recalculé ici :
+ * l'écran ne ferait pas mieux, et il n'a pas `elimine_au_tour`.
+ */
+function FinDeRoyale({
+  vainqueurs,
+  classement,
+  grille,
+  username,
+}: {
+  vainqueurs: string[];
+  classement: RangDeRoyale[];
+  grille: LigneDeGrilleRoyale[];
+  username: string;
+}) {
+  const avatarDe = (u: string) => grille.find((l) => l.username === u)?.avatar ?? null;
+  const jaiGagne = vainqueurs.includes(username);
+  const monRang = classement.find((l) => l.username === username)?.rang;
+
+  return (
+    <div className="mx-auto w-full max-w-3xl px-6 pb-16 pt-[max(5vh,4.5rem)] sm:px-10">
+      <h1
+        className="ui-arrivee candy-title mb-2 text-center text-5xl sm:text-6xl"
+        style={{ color: jaiGagne ? "var(--candy-gold)" : "var(--candy-lose)" }}
+      >
+        {jaiGagne ? "Victoire !" : "Fin de la royale"}
+      </h1>
+
+      <p className="mb-8 text-center text-sm font-bold text-muted-foreground">
+        {vainqueurs.length === 0
+          ? "Personne ne reste debout."
+          : vainqueurs.length === 1
+            ? `${playerName(vainqueurs[0])} reste debout.`
+            : `${vainqueurs.length} ex aequo, sortis sur la même question.`}
+        {monRang !== undefined && ` Tu finis ${monRang}ᵉ sur ${classement.length}.`}
+      </p>
+
+      {/* Les vainqueurs en grand, avant le tableau : c'est ce qu'on vient voir. */}
+      <div className="mb-10 flex flex-wrap items-end justify-center gap-4">
+        {vainqueurs.map((u, i) => (
+          <div key={u} className="duel-rise flex w-28 flex-col items-center gap-2" style={{ animationDelay: `${i * 150}ms` }}>
+            <span className="text-6xl leading-none">{avatarEmoji(avatarDe(u))}</span>
+            <span className="w-full truncate text-center text-sm font-black">{playerName(u)}</span>
+            <span className="text-2xl leading-none" aria-hidden="true">
+              👑
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <table className="candy-card w-full overflow-hidden text-sm" aria-label="Classement de la royale">
+        <thead>
+          <tr className="text-left text-[0.65rem] font-black uppercase tracking-[0.16em] text-muted-foreground">
+            <th className="px-4 py-3">Rang</th>
+            <th className="px-4 py-3">Joueur</th>
+            <th className="px-4 py-3 text-right">Fin</th>
+          </tr>
+        </thead>
+        <tbody>
+          {classement.map((l) => (
+            <tr
+              key={l.username}
+              data-classement={l.username}
+              className="border-t-2 border-accent"
+              style={
+                l.username === username
+                  ? { background: "color-mix(in srgb, var(--candy-gold) 14%, transparent)" }
+                  : undefined
+              }
+            >
+              <td className="px-4 py-2.5 font-mono font-black">{l.rang}</td>
+              <td className="px-4 py-2.5 font-bold">
+                <span className="mr-2">{avatarEmoji(avatarDe(l.username))}</span>
+                {playerName(l.username)}
+              </td>
+              <td className="px-4 py-2.5 text-right font-mono text-muted-foreground">{issueDe(l)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div className="mt-10 flex justify-center">
+        <Link
+          href="/royale"
+          transitionTypes={[NAV_BACK]}
+          data-gamepad-default=""
+          className="candy-btn px-8 py-4 text-lg text-white"
+          style={{ background: "var(--candy-lose)", borderColor: "rgba(0,0,0,0.25)" }}
+        >
+          Nouvelle royale
+        </Link>
+      </div>
+    </div>
+  );
+}

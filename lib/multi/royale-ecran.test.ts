@@ -1,12 +1,26 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import type { PlayableQuestion } from "@/lib/duel/etat";
+import { lectureDe } from "@/lib/duel/lecture";
 import type { EtatDePartie, JoueurVu } from "@/lib/multi/etat";
-import type { ChargeDeRoyale, ResolutionDeTour, SortDeJoueur } from "@/lib/multi/resolution";
-import { CADENCE_DU_SALON_MS, gigueDeCharniere, prochainDelaiDeRoyale } from "@/lib/multi/royale";
+import type { ChargeDeRoyale, ReponseDeRoyale, ResolutionDeTour, SortDeJoueur } from "@/lib/multi/resolution";
+import { CADENCE_DU_SALON_MS, dureeDuBalayage, gigueDeCharniere, prochainDelaiDeRoyale } from "@/lib/multi/royale";
 import { delaiDeCharniere } from "@/lib/reseau/charnieres";
 import { DELAI_MAX_MS } from "@/lib/reseau/sondage";
-import { avatarsTombes, ligneDeGrilleRoyale, prochainDelaiDeRoyalePourCharge, urlDeRoyale } from "@/lib/multi/royale-ecran";
+import {
+  ancreDeRoyale,
+  avatarsTombes,
+  CLE_DE_FIN_DE_ROYALE,
+  type EcranDeRoyale,
+  ecranDeRoyale,
+  effetDeLaCharge,
+  ligneDeGrilleRoyale,
+  prochainDelaiDeRoyalePourCharge,
+  sondageDeRoyaleActif,
+  tableDeRoyale,
+  tourDeRoyale,
+  urlDeRoyale,
+} from "@/lib/multi/royale-ecran";
 
 /** Une question jouable minimale : son contenu n'importe à aucun test d'ici. */
 function questionFactice(): PlayableQuestion {
@@ -38,7 +52,7 @@ function resolutionMinimale(overrides: Partial<ResolutionDeTour> = {}): Resoluti
     ordre: [],
     cadenceMs: 250,
     balayageElapsedMs: 0,
-    suite: { quoi: "fin", vainqueurs: [] },
+    suite: { quoi: "fin", vainqueurs: [], classement: [] },
     ...overrides,
   };
 }
@@ -76,7 +90,7 @@ describe("prochainDelaiDeRoyalePourCharge", () => {
   it("rend la cadence du salon sur une résolution dont la suite est la fin — plus de charnière à viser", () => {
     const charge: ChargeDeRoyale = {
       quoi: "resolution",
-      resolution: resolutionMinimale({ suite: { quoi: "fin", vainqueurs: ["pierre"] } }),
+      resolution: resolutionMinimale({ suite: { quoi: "fin", vainqueurs: ["pierre"], classement: [] } }),
     };
     assert.equal(prochainDelaiDeRoyalePourCharge(charge, "p1", "pierre"), CADENCE_DU_SALON_MS);
   });
@@ -260,3 +274,268 @@ describe("ligneDeGrilleRoyale", () => {
     assert.equal(ligneDeGrilleRoyale(joueurActif).spectateur, false);
   });
 });
+
+/**
+ * Un état de partie minimal. Seuls `status`, `joueurs`, `currentIndex`,
+ * `question`, `questionElapsedMs` et `mesVies` importent aux tests d'ici.
+ */
+function etatMinimal(overrides: Partial<EtatDePartie> = {}): EtatDePartie {
+  return {
+    code: "ABCDE",
+    hostUsername: "pierre",
+    status: "playing",
+    mode: "qcm",
+    modeDeJeu: "royale",
+    theme: null,
+    joueurs: [],
+    currentIndex: 0,
+    totalQuestions: 20,
+    question: null,
+    questionElapsedMs: null,
+    timerSeconds: 15,
+    myAnswered: false,
+    myStaked: false,
+    mesVies: 3,
+    jeSuisElimine: false,
+    autresEngages: false,
+    revealIndex: 0,
+    revealElapsedMs: null,
+    meneur: "pierre",
+    classement: null,
+    recap: null,
+    ...overrides,
+  };
+}
+
+function joueurVu(overrides: Partial<JoueurVu> & { username: string }): JoueurVu {
+  return { avatar: null, abandonne: false, aRepondu: false, aMise: false, vies: 3, elimine: false, ...overrides };
+}
+
+function sort(overrides: Partial<SortDeJoueur> & { username: string }): SortDeJoueur {
+  return {
+    avatar: null,
+    aRepondu: false,
+    choix: null,
+    juste: false,
+    viesAvant: 3,
+    viesApres: 3,
+    elimineIci: false,
+    spectateur: false,
+    abandonne: false,
+    ...overrides,
+  };
+}
+
+describe("ecranDeRoyale", () => {
+  it("laisse un ÉLIMINÉ sur l'écran de question — il regarde, il n'est pas sorti", () => {
+    // LE défaut que ce test existe pour attraper. Éliminé et parti sont presque
+    // des contraires : recoller les deux couperait le sondage de quarante-cinq
+    // spectateurs et leur afficherait « Tu as quitté cette partie. » au moment
+    // précis où le mode devient un spectacle.
+    const etat = etatMinimal({
+      status: "playing",
+      jeSuisElimine: true,
+      mesVies: 0,
+      joueurs: [joueurVu({ username: "zoe", vies: 0, elimine: true })],
+    });
+    assert.equal(ecranDeRoyale(etat, null, "zoe").quoi, "question");
+    assert.equal(sondageDeRoyaleActif(ecranDeRoyale(etat, null, "zoe")), true, "un éliminé doit continuer de sonder");
+  });
+
+  it("sort qui a fermé son onglet, et le distingue d'une partie arrêtée", () => {
+    const parti = etatMinimal({ joueurs: [joueurVu({ username: "zoe", abandonne: true })] });
+    assert.deepEqual(ecranDeRoyale(parti, null, "zoe"), { quoi: "sortie", parti: true });
+    // Le même état, vu par quelqu'un d'autre : ce n'est pas SA sortie.
+    assert.equal(ecranDeRoyale(parti, null, "pierre").quoi, "question");
+    const arretee = etatMinimal({ status: "abandoned" });
+    assert.deepEqual(ecranDeRoyale(arretee, null, "zoe"), { quoi: "sortie", parti: false });
+  });
+
+  it("aiguille le salon, la question et la fin sur la bonne forme", () => {
+    assert.deepEqual(ecranDeRoyale(null, null, "zoe"), { quoi: "chargement" });
+    assert.equal(ecranDeRoyale(etatMinimal({ status: "waiting" }), null, "zoe").quoi, "salon");
+    const enQuestion = resolutionMinimale({
+      suite: { quoi: "question", index: 4, question: questionFactice(), elapsedMs: -800, timerSeconds: 15 },
+    });
+    // Le verdict porte de quoi le dessiner : l'écran n'a pas à retrouver la
+    // question de son côté, ni à se replier sur un chargement s'il la manque.
+    assert.deepEqual(ecranDeRoyale(null, enQuestion, "zoe"), {
+      quoi: "question",
+      question: questionFactice(),
+      index: 4,
+      timerSeconds: 15,
+    });
+    const fin = resolutionMinimale({
+      suite: { quoi: "fin", vainqueurs: ["zoe"], classement: [{ username: "zoe", rang: 1, sort: "debout", elimineAuTour: null }] },
+    });
+    assert.deepEqual(ecranDeRoyale(null, fin, "zoe"), {
+      quoi: "fin",
+      vainqueurs: ["zoe"],
+      classement: [{ username: "zoe", rang: 1, sort: "debout", elimineAuTour: null }],
+    });
+  });
+
+  it("attend la résolution finale plutôt que d'annoncer une fin sans classement", () => {
+    // L'état vivant dit `finished` mais ne connaît pas `elimine_au_tour` : le
+    // classement des cinquante n'y est pas. Annoncer la fin d'ici demanderait
+    // un second chemin vers le même écran, à tenir d'accord avec le premier.
+    const fini = etatMinimal({ status: "finished", currentIndex: 7 });
+    assert.deepEqual(ecranDeRoyale(fini, null, "zoe"), { quoi: "chargement" });
+    // Et il faut CONTINUER de sonder, sinon ce chargement est définitif.
+    assert.equal(sondageDeRoyaleActif(ecranDeRoyale(fini, null, "zoe")), true);
+    // Le tour à demander est celui qui porte cette résolution finale.
+    assert.equal(tourDeRoyale(fini, null), 7);
+  });
+
+  it("coupe le sondage sur une sortie et sur une fin, et seulement là", () => {
+    assert.equal(sondageDeRoyaleActif({ quoi: "sortie", parti: true }), false);
+    assert.equal(sondageDeRoyaleActif({ quoi: "sortie", parti: false }), false);
+    assert.equal(sondageDeRoyaleActif({ quoi: "fin", vainqueurs: [], classement: [] }), false);
+    assert.equal(sondageDeRoyaleActif({ quoi: "salon", etat: etatMinimal({ status: "waiting" }) }), true);
+    assert.equal(sondageDeRoyaleActif(ecranSurQuestion("q1")), true);
+    assert.equal(sondageDeRoyaleActif({ quoi: "chargement" }), true);
+  });
+
+  it("laisse la résolution l'emporter sur un état plus ancien", () => {
+    // L'état vivant n'est redemandé qu'après des échecs : quand les deux sont
+    // là, la résolution est la plus fraîche. Un `trop-tard` est le seul retour
+    // au direct, et il efface la résolution (voir effetDeLaCharge).
+    const vieuxSalon = etatMinimal({ status: "waiting" });
+    assert.equal(ecranDeRoyale(vieuxSalon, resolutionMinimale(), "zoe").quoi, "fin");
+  });
+});
+
+describe("ancreDeRoyale", () => {
+  it("dérive le balayage de l'horloge de la question par une constante — la formule du serveur, terme pour terme", () => {
+    // LE défaut que ce test attrape : deux horloges, ou un décalage recalculé
+    // autrement que ne le fait resolution.ts. `balayageElapsedMs` du serveur
+    // vaut `dureeDuBalayage(ordre.length) + lectureDe(question) + elapsedMs` ;
+    // l'écran doit retrouver exactement ce nombre en ajoutant son décalage à
+    // l'écoulé de la question, sans quoi la grille et le chrono racontent deux
+    // instants différents.
+    const question = questionFactice();
+    const elapsedMs = -9_000;
+    const ordre = ["a", "b", "c", "d"];
+    const balayageElapsedMs = dureeDuBalayage(ordre.length) + lectureDe(question.question) + elapsedMs;
+    const resolution = resolutionMinimale({
+      ordre,
+      balayageElapsedMs,
+      suite: { quoi: "question", index: 11, question, elapsedMs, timerSeconds: 15 },
+    });
+
+    const ancre = ancreDeRoyale(null, resolution);
+    assert.equal(ancre.cle, 11, "la clé d'horloge doit être l'index de la question jouée");
+    assert.equal(ancre.ancreMs, elapsedMs);
+    assert.equal(
+      ancre.ancreMs! + ancre.decalageMs,
+      balayageElapsedMs,
+      "l'horloge plus le décalage doit retomber sur le balayage daté par le serveur",
+    );
+  });
+
+  it("ancre la FIN sur le balayage servi, sans décalage", () => {
+    // La branche particulière : il n'y a pas de question suivante pour servir
+    // d'ancre, et le serveur a daté ce champ sur revealStartedAt −
+    // DEPART_DU_REVEAL_MS − dureeDuBalayage. Lui appliquer le décalage des
+    // questions ferait sauter la grille finale de la durée du balayage — douze
+    // secondes et demie à cinquante, au moment le plus important du mode.
+    const resolution = resolutionMinimale({ ordre: ["a", "b"], balayageElapsedMs: -400 });
+    const ancre = ancreDeRoyale(null, resolution);
+    assert.equal(ancre.ancreMs, -400);
+    assert.equal(ancre.decalageMs, 0);
+    assert.equal(ancre.cle, CLE_DE_FIN_DE_ROYALE);
+    // Positive, sinon useHorlogePartagee l'ignore purement et simplement
+    // (`if (ancre.current.cle < 0) return`) et la grille finale reste figée.
+    assert.ok(CLE_DE_FIN_DE_ROYALE >= 0);
+  });
+
+  it("ne confond pas la clé de la fin avec celle d'une question", () => {
+    const enQuestion = resolutionMinimale({
+      suite: { quoi: "question", index: 10_000, question: questionFactice(), elapsedMs: 0, timerSeconds: 15 },
+    });
+    assert.notEqual(ancreDeRoyale(null, enQuestion).cle, ancreDeRoyale(null, resolutionMinimale()).cle);
+  });
+
+  it("court sur l'état vivant quand aucune résolution n'est en main, sans balayage à jouer", () => {
+    const etat = etatMinimal({ status: "playing", currentIndex: 5, questionElapsedMs: 2_500 });
+    assert.deepEqual(ancreDeRoyale(etat, null), { cle: 5, ancreMs: 2_500, decalageMs: 0 });
+  });
+
+  it("ne fait courir rien du tout au salon", () => {
+    assert.equal(ancreDeRoyale(etatMinimal({ status: "waiting" }), null).ancreMs, null);
+    assert.equal(ancreDeRoyale(null, null).ancreMs, null);
+  });
+});
+
+/** Un écran de question qui tient l'énoncé d'identifiant `id`. */
+function ecranSurQuestion(id: string): EcranDeRoyale {
+  return { quoi: "question", question: { ...questionFactice(), id }, index: 2, timerSeconds: 15 };
+}
+
+describe("effetDeLaCharge", () => {
+  it("refuse une résolution qui ne parle pas de la question tenue", () => {
+    // Une charge lente arrivée après une plus récente, un tour sauté : la
+    // grille se repeindrait avec le balayage d'un autre tour, puis
+    // enchaînerait sur une question que le joueur n'a pas vue — et dans ce
+    // mode, rater un tour coûte une vie.
+    const charge: ReponseDeRoyale = { quoi: "resolution", resolution: resolutionMinimale({ questionId: "q9" }) };
+    assert.deepEqual(effetDeLaCharge(charge, ecranSurQuestion("q1")), { quoi: "ignorer" });
+    assert.equal(effetDeLaCharge(charge, ecranSurQuestion("q9")).quoi, "resolution");
+    // Aucune question à l'écran : la toute première charge a par définition raison.
+    assert.equal(effetDeLaCharge(charge, { quoi: "chargement" }).quoi, "resolution");
+  });
+
+  it("n'efface pas la question tenue avec un « pas encore », qui n'en porte aucune", () => {
+    assert.deepEqual(effetDeLaCharge({ quoi: "pas-encore", dansMs: 4_000 }, ecranSurQuestion("q1")), { quoi: "ignorer" });
+  });
+
+  it("ne sort personne sur un introuvable ni sur un interdit", () => {
+    // Un 404 sur `?tour=n` peut n'être qu'une ligne de contenu disparue chez
+    // Hyphe — la base de contenu ne nous appartient pas et se lit seulement.
+    // Ce n'est pas une sortie de partie, et il n'existe d'ici aucun chemin qui
+    // en fasse une.
+    assert.deepEqual(effetDeLaCharge({ quoi: "introuvable" }, ecranSurQuestion("q1")), { quoi: "ignorer" });
+    assert.deepEqual(effetDeLaCharge({ quoi: "interdit" }, ecranSurQuestion("q1")), { quoi: "ignorer" });
+  });
+
+  it("reprend au direct sur un trop-tard, comme sur un état", () => {
+    const etat = etatMinimal({ currentIndex: 3 });
+    assert.deepEqual(effetDeLaCharge({ quoi: "trop-tard", etat }, ecranSurQuestion("q1")), { quoi: "etat", etat });
+    assert.deepEqual(effetDeLaCharge({ quoi: "etat", etat }, ecranSurQuestion("q1")), { quoi: "etat", etat });
+  });
+});
+
+describe("tableDeRoyale", () => {
+  it("compte en lice sans les partis, les spectateurs ni ceux qui viennent de tomber", () => {
+    const resolution = resolutionMinimale({
+      sorts: [
+        sort({ username: "debout" }),
+        sort({ username: "tombe", viesAvant: 1, viesApres: 0, elimineIci: true }),
+        sort({ username: "regarde", viesAvant: 0, viesApres: 0, spectateur: true }),
+        sort({ username: "parti", abandonne: true }),
+      ],
+      suite: { quoi: "question", index: 2, question: questionFactice(), elapsedMs: -1_000, timerSeconds: 15 },
+    });
+    const table = tableDeRoyale(null, resolution, "debout");
+    assert.equal(table.enLice, 1);
+    // Mais la grille les garde TOUS : regarder est la moitié du mode.
+    assert.equal(table.grille.length, 4);
+    assert.equal(table.mesVies, 3);
+  });
+
+  it("lit la même table depuis l'état vivant, spectateurs compris", () => {
+    const etat = etatMinimal({
+      mesVies: 1,
+      joueurs: [
+        joueurVu({ username: "zoe", vies: 1 }),
+        joueurVu({ username: "regarde", vies: 0, elimine: true }),
+        joueurVu({ username: "parti", abandonne: true }),
+      ],
+    });
+    const table = tableDeRoyale(etat, null, "zoe");
+    assert.equal(table.grille.length, 3);
+    assert.equal(table.enLice, 1);
+    assert.equal(table.mesVies, 1);
+  });
+});
+

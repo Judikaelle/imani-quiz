@@ -10,10 +10,12 @@ import { arbitrerPartie } from "@/lib/multi/jeu";
 import { DEPART_DU_REVEAL_MS, doitArbitrerMulti, meneurDe, plafondDe } from "@/lib/multi/regles";
 import {
   CADENCE_DU_BALAYAGE_MS,
+  classementRoyale,
   dureeDuBalayage,
   estElimine,
   gigueDeCharniere,
   MARGE_DE_CHARNIERE_MS,
+  type RangDeRoyale,
   REPLI_D_ARBITRAGE_ROYALE_MS,
   vainqueursRoyale,
 } from "@/lib/multi/royale";
@@ -63,7 +65,27 @@ export type SuiteDeRoyale =
       /** Le chrono de CETTE question : questionTimerSeconds l'allonge sur les longues. */
       timerSeconds: number;
     }
-  | { quoi: "fin"; vainqueurs: string[] };
+  | {
+      quoi: "fin";
+      vainqueurs: string[];
+      /**
+       * Le classement des cinquante — la décision de Pierre sur la fin d'une
+       * royale : l'écran des vainqueurs AVEC le classement, mais sans le
+       * projecteur.
+       *
+       * Ici et non dans `EtatDePartie` : le critère d'ordre est
+       * `elimine_au_tour`, une colonne que `JoueurVu` ne porte pas et qui n'a
+       * de sens que dans ce mode. Le classement par points de `lireEtatDePartie`
+       * ne répondrait pas — une royale ne compte pas de points — et le
+       * recomposer côté navigateur demanderait d'exposer cette colonne à tous
+       * les écrans pour un seul.
+       *
+       * Une charge calculée UNE fois, et c'est ce qui sépare ce classement du
+       * projecteur : le projecteur remettrait cinquante onglets à une requête
+       * par seconde pendant des dizaines de questions.
+       */
+      classement: RangDeRoyale[];
+    };
 
 export interface ResolutionDeTour {
   /** La question résolue. Le client refuse une charge qui n'est pas celle qu'il tient. */
@@ -120,16 +142,35 @@ export type LectureDeResolution =
   | { quoi: "interdit" };
 
 /**
+ * Ce que la route `/api/royale/[id]` rend, TOUTES ses formes.
+ *
+ * `LectureDeResolution` n'en décrivait que cinq ; il en manquait une, et elle
+ * est celle du salon. Sans `?tour`, la route ne répond pas une lecture de
+ * résolution du tout — elle répond l'état vivant, sous la forme
+ * `{ quoi: "etat", etat }`, que `lireResolution` n'a aucune raison de
+ * connaître : il n'existe que sur l'autre branche de la route. Un écran typé
+ * sur `LectureDeResolution` seule aurait donc reçu, au tout premier montage et
+ * à chaque retour au direct (`urlDeRoyale` retombe sur l'état vivant passé deux
+ * échecs), une charge dont son `switch` n'a pas la branche — la forme même du
+ * défaut que la docstring de `prochainDelaiDeRoyalePourCharge` décrit.
+ *
+ * La route ANNOTE sa réponse avec ce type, et c'est le seul filet possible
+ * ici : une route ne se teste pas sans monter un serveur, donc c'est le
+ * compilateur, pas `npm test`, qui garde ces deux formes d'accord.
+ */
+export type ReponseDeRoyale = LectureDeResolution | { quoi: "etat"; etat: EtatDePartie };
+
+/**
  * Ce que l'écran du Battle Royale garde en mémoire entre deux réponses du
- * serveur — la dernière lecture reçue, ou rien avant la première.
+ * serveur — la dernière réponse reçue, ou rien avant la première.
  *
  * Un simple alias, posé ici pour que l'écran (lib/multi/royale-ecran.ts)
- * n'ait pas à redire la forme de `LectureDeResolution` plus `null`. Aucun
+ * n'ait pas à redire la forme de `ReponseDeRoyale` plus `null`. Aucun
  * test ne peut le voir échouer : seul le typage de sa construction le tient
  * droit — c'est le compilateur, pas `npm test`, qui gardera qu'un `null` non
  * traité reste un cas de figure et non un oubli.
  */
-export type ChargeDeRoyale = LectureDeResolution | null;
+export type ChargeDeRoyale = ReponseDeRoyale | null;
 
 /** Ce que l'adresse demande : l'état vivant, ou la résolution d'un tour. */
 export type DemandeDeRoyale = { quoi: "etat" } | { quoi: "tour"; tour: number } | { quoi: "invalide" };
@@ -147,6 +188,26 @@ export function tourDemande(brut: string | null): DemandeDeRoyale {
   const tour = Number(brut);
   if (!Number.isInteger(tour) || tour < 0 || tour > 10_000) return { quoi: "invalide" };
   return { quoi: "tour", tour };
+}
+
+/**
+ * La branche de fin, vainqueurs et classement tirés du MÊME relevé.
+ *
+ * Écrite une fois plutôt qu'aux deux appels : les deux valeurs se calculent sur
+ * la même carte de `elimine_au_tour`, et `classementRoyale` s'accorde avec
+ * `vainqueursRoyale` sur le rang 1 (un test de royale.test.ts le tient). Les
+ * composer séparément, à partir de deux cartes reconstruites, laisserait cette
+ * concordance à la vigilance de l'appelant.
+ */
+function finDeRoyale(joueurs: { username: string; vies: number; abandonne: boolean; elimineAuTour: number | null }[]) {
+  const tours = new Map(
+    joueurs.flatMap((j) => (j.elimineAuTour === null ? [] : [[j.username, j.elimineAuTour] as const])),
+  );
+  return {
+    quoi: "fin" as const,
+    vainqueurs: vainqueursRoyale(joueurs, tours),
+    classement: classementRoyale(joueurs, tours),
+  };
 }
 
 /** Le chrono effectif d'une question — questionTimerSeconds l'allonge sur les longues. */
@@ -338,13 +399,7 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
           elapsedMs: Date.now() - p.questionStartedAt.getTime(),
           timerSeconds: Math.round(questionTimerSeconds(suivante, p.timerSeconds)),
         }
-      : {
-          quoi: "fin",
-          vainqueurs: vainqueursRoyale(
-            joueurs,
-            new Map(joueurs.flatMap((j) => (j.elimineAuTour === null ? [] : [[j.username, j.elimineAuTour] as const]))),
-          ),
-        };
+      : finDeRoyale(joueurs);
 
   // Depuis quand le balayage court. Le départ de la question suivante a été
   // daté en réservant le balayage PUIS la lecture : ce qui reste avant ce
