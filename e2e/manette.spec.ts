@@ -80,6 +80,10 @@ test("la croix descend dans le menu et A ouvre l'écran choisi", async ({ page }
   await page.waitForURL("/jouer", { timeout: 30_000 });
   await expect(page.locator('a[href="/multi"]')).toBeFocused();
 
+  // Le Battle Royale s'est glissé entre les deux : il faut deux appuis, pas
+  // un, pour atteindre l'Entraînement depuis le Multijoueur.
+  await presser(page, BAS);
+  await expect(page.locator('a[href="/royale"]')).toBeFocused();
   await presser(page, BAS);
   await expect(page.locator('a[href="/solo"]')).toBeFocused();
   await presser(page, A);

@@ -200,24 +200,27 @@ test("les options se rangent par rubriques", async ({ page }) => {
 });
 
 /**
- * Jouer ne propose plus que deux modes.
+ * Jouer propose trois modes, dans cet ordre précis.
  *
  * Le Duel sort du menu : on joue à deux dans le Multijoueur, et les Playoffs
  * sont devenus un format de sa configuration plutôt qu'une tuile. Les deux
  * écrans restent servis et joignables par adresse directe — `npm run e2e:duel`
  * continue de les rejouer — mais rien n'y mène plus depuis le jeu.
  *
- * L'ordre compte autant que le nombre : `data-gamepad-default` est posé sur la
- * PREMIÈRE entrée de la liste, et c'est elle que la manette éclaire en
- * arrivant.
+ * Le Battle Royale s'est trouvé une tuile entre le Multijoueur et
+ * l'Entraînement — pas en tête. L'ordre compte autant que le nombre :
+ * `data-gamepad-default` est posé sur la PREMIÈRE entrée de la liste, et
+ * c'est elle que la manette éclaire en arrivant — poser le Royale en tête
+ * aurait déplacé ce curseur depuis le Multijoueur.
  */
-test("l'écran Jouer ne propose que le Multijoueur et l'Entraînement", async ({ page }) => {
+test("l'écran Jouer propose le Multijoueur, le Battle Royale et l'Entraînement", async ({ page }) => {
   await seConnecter(page);
   await page.goto("/jouer");
   const modes = page.getByRole("navigation", { name: "Modes de jeu" }).getByRole("link");
-  await expect(modes).toHaveCount(2);
+  await expect(modes).toHaveCount(3);
   await expect(modes.nth(0)).toHaveAttribute("href", "/multi");
-  await expect(modes.nth(1)).toHaveAttribute("href", "/solo");
+  await expect(modes.nth(1)).toHaveAttribute("href", "/royale");
+  await expect(modes.nth(2)).toHaveAttribute("href", "/solo");
   await expect(modes.nth(0)).toHaveAttribute("data-gamepad-default", "");
 });
 
