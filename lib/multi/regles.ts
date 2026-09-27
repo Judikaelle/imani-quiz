@@ -102,20 +102,28 @@ export function questionCloseMulti(
  * À huit, laisser chacun arbitrer ferait huit fois le même travail chaque
  * seconde. L'hôte suffit tant qu'il est là ; s'il a quitté la partie, c'est le
  * premier arrivé parmi ceux qui restent. Et comme en duel, passé le chrono et
- * sa grâce, n'importe quel joueur actif reprend la main : un hôte qui ferme
+ * son repli, n'importe quel joueur actif reprend la main : un hôte qui ferme
  * son onglet sans quitter ne doit pas figer la salle.
+ *
+ * `repli` laisse l'appelant dire deux choses que cette fonction ne peut pas
+ * savoir : le chrono EFFECTIF de la question — questionTimerSeconds l'allonge
+ * sur les longues, et `partie.timerSeconds` n'est que le réglage du salon — et
+ * le temps d'attente avant que le filet ne s'ouvre, qui n'est pas le même
+ * selon le mode. Sans rien, c'est le comportement d'hier, au caractère près.
  */
 export function doitArbitrerMulti(
   partie: { hostUsername: string; questionStartedAt: Date | null; timerSeconds: number },
   joueurs: JoueurDePartie[],
   arbitre: string,
   maintenantMs: number,
+  repli: { limitMs?: number; repliMs?: number } = {},
 ): boolean {
   if (!joueursActifs(joueurs).includes(arbitre)) return false;
   if (arbitre === meneurDe(partie.hostUsername, joueurs)) return true;
   if (!partie.questionStartedAt) return false;
-  const ecoule = maintenantMs - partie.questionStartedAt.getTime();
-  return ecoule > (partie.timerSeconds + DUEL_STAKE_GRACE_SECONDS) * 1000;
+  const limitMs = repli.limitMs ?? partie.timerSeconds * 1000;
+  const repliMs = repli.repliMs ?? DUEL_STAKE_GRACE_SECONDS * 1000;
+  return maintenantMs - partie.questionStartedAt.getTime() > limitMs + repliMs;
 }
 
 /**
