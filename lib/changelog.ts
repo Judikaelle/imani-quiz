@@ -6,9 +6,17 @@
  * les doigts. Un journal en base annoncerait des nouveautés pas encore
  * livrées, ou tairait celles qui le sont.
  *
- * Il ne raconte que ce qui se voit en jouant. Les refontes internes — moteur,
- * bases de données, tests — n'y figurent pas : elles comptent beaucoup pour le
- * projet et rien pour la partie en cours.
+ * Tout y figure, outillage compris — le Banc d'essai, l'intégration continue,
+ * une requête allégée. Ce n'était pas le cas : les refontes internes en étaient
+ * exclues, au motif qu'elles comptent pour le projet et rien pour la partie en
+ * cours. C'est vrai pour un joueur ; ça ne l'est pas pour les deux personnes
+ * qui poussent ici, à deux fuseaux d'écart, et qui lisent ce journal pour
+ * savoir ce que l'autre a fait.
+ *
+ * Le tri se fera avant la sortie : ce qui ne regarde que le chantier
+ * disparaîtra alors du journal, d'un coup et en connaissance de cause. D'ici
+ * là, mieux vaut y mettre trop que d'avoir à reconstituer une semaine de
+ * mémoire.
  */
 export type ChangeKind = "ajout" | "correctif" | "changement";
 
