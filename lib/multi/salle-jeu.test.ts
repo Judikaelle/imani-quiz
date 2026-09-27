@@ -133,6 +133,22 @@ describe("un salon en mode inconnu n'ouvre pas un plafond illimité", () => {
   });
 });
 
+describe("creerPartie — un mode inventé n'atterrit pas en base", () => {
+  it("retombe sur classique plutôt que d'écrire la chaîne reçue dans mode_de_jeu", async () => {
+    // Le trou voisin de celui du test ci-dessus, et pas le même : plafondDe
+    // ferme déjà le DÉGÂT (un plafond illimité) sans fermer l'ENTRÉE — rien
+    // n'empêchait encore la chaîne elle-même de s'écrire telle quelle dans la
+    // colonne mode_de_jeu. Une création est une action serveur, appelable
+    // avec n'importe quelle valeur (voir le commentaire de BORNES dans
+    // lib/duel/bornes.ts) ; même raisonnement que borner() pour les autres
+    // réglages de création.
+    const modeInconnu = "n'importe-quoi" as unknown as ModeDePartie;
+    const { id } = await creerPartie(HOTE, { count: 3, mode: modeInconnu });
+    const p = await lirePartie(id);
+    assert.equal(p.modeDeJeu, "classique", "un mode inventé a été écrit tel quel dans mode_de_jeu");
+  });
+});
+
 describe("creerPartie — viesInitiales bornées", () => {
   it("borne les vies distribuées comme count et bots — pas seulement au sol", async () => {
     // `Math.max(1, options.viesInitiales ?? 3)` laissait passer 9 999 tel
