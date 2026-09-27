@@ -188,9 +188,13 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
   // un éliminé recompté parmi ceux qui perdent une vie.
   const enJeu = royale ? survivants(joueurs) : joueursActifs(joueurs);
 
+  // `caractereDe` rend aussi le numéro de l'exemplaire, et les deux partent
+  // ensemble au plan : c'est lui qui distingue Bip 3 de Bip 4, sans quoi une
+  // royale à cinquante donne sept blocs de bots qui répondent à la même
+  // milliseconde, avec le même verdict et la même erreur.
   const bots = enJeu.flatMap((u) => {
     const c = caractereDe(u);
-    return c ? [{ username: u, id: c.id, plan: planDuBot(c.id, partieId, questionId, limitMs) }] : [];
+    return c ? [{ username: u, id: c.id, numero: c.numero, plan: planDuBot(c.id, c.numero, partieId, questionId, limitMs) }] : [];
   });
   const plans = new Map(bots.map((b) => [b.username, b.plan]));
   const aJouer = question ? botsQuiRepondent(bots, new Set(reponses.map((r) => r.username)), elapsedMs) : [];
@@ -200,12 +204,12 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
     await db
       .insert(partieReponse)
       .values(
-        aJouer.map(({ username, id, plan }) => ({
+        aJouer.map(({ username, id, numero, plan }) => ({
           partieId,
           username,
           questionId,
           correct: plan.correct,
-          choice: choixDuBot(plan, id, partieId, question!),
+          choice: choixDuBot(plan, id, numero, partieId, question!),
           answeredAtMs: plan.answeredAtMs,
           stakedAtMs: plan.answeredAtMs,
           confidence: plan.confidence,

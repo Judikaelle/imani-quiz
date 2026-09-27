@@ -11,15 +11,15 @@ import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
 import { codeNormalise } from "@/lib/duel/entree";
 import { lectureDe } from "@/lib/duel/lecture";
 import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
-import { CARACTERES, estBot, prochainBot, usernameDuBot } from "@/lib/multi/bots";
+import { estBot, placesDeBots, prochainBot } from "@/lib/multi/bots";
 import { prendreUnePlace } from "@/lib/multi/place";
 import {
+  bornesDesBots,
   DEPART_DU_REVEAL_MS,
   deciderEntreeMulti,
   joueursActifs,
   type ModeDePartie,
   plafondDe,
-  MULTI_MAX_JOUEURS,
   MULTI_MIN_JOUEURS,
   partieSArreteApresDepart,
   salleOuverte,
@@ -95,8 +95,9 @@ export async function creerPartie(hote: string, options: CreerPartieOptions = {}
   // Bornés ici, et non seulement par les crans de l'écran — voir lib/duel/bornes.ts.
   const count = borner(options.count ?? BORNES.questions.defaut, BORNES.questions);
   const timerSeconds = borner(options.timerSeconds ?? DUEL_TIMER_SECONDS, BORNES.chrono);
-  const bots = borner(options.bots ?? 0, BORNES.bots);
   const modeDeJeu = options.mode ?? "classique";
+  // Le mode d'abord : c'est lui qui dit combien de bots la table accepte.
+  const bots = borner(options.bots ?? 0, bornesDesBots(modeDeJeu));
   // Trois vies, comme annoncé aux joueurs. La colonne a le même défaut, mais
   // on l'écrit quand même : c'est `viesInitiales` qui fait foi si elle change.
   const vies = Math.max(1, options.viesInitiales ?? 3);
@@ -130,11 +131,13 @@ export async function creerPartie(hote: string, options: CreerPartieOptions = {}
     .values([
       { partieId: ligne.id, username: hote, joinedAtMs: maintenant, vies },
       // Arrivés une milliseconde après l'hôte, chacun la sienne : l'ordre du
-      // salon est celui des caractères.
-      ...CARACTERES.slice(0, Math.max(0, Math.min(bots, MULTI_MAX_JOUEURS - 1))).map((c, i) => ({
+      // salon est celui des exemplaires — les sept caractères, puis leurs
+      // copies. Le compte est déjà borné par le mode ; `placesDeBots` ne
+      // laisse de toute façon pas deux bots sous la même figure.
+      ...placesDeBots(bots).map((p, i) => ({
         partieId: ligne.id,
-        username: usernameDuBot(c.id),
-        avatar: c.avatar,
+        username: p.username,
+        avatar: p.avatar,
         joinedAtMs: maintenant + 1 + i,
         vies,
       })),
@@ -235,13 +238,13 @@ export async function ajouterBot(partieId: string, username: string) {
   if (!lue || lue.partie.status !== "waiting" || lue.partie.hostUsername !== username) return;
   const mode = (lue.partie.modeDeJeu ?? "classique") as ModeDePartie;
   if (lue.joueurs.length >= plafondDe(mode)) return;
-  const bot = prochainBot(lue.joueurs.map((j) => j.username));
+  const bot = prochainBot(lue.joueurs.map((j) => j.username), bornesDesBots(mode).max);
   if (!bot) return;
   await prendreUnePlace(
     db,
     PLACES,
     partieId,
-    usernameDuBot(bot.id),
+    bot.username,
     bot.avatar,
     Date.now(),
     plafondDe(mode),

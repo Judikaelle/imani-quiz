@@ -1,6 +1,7 @@
+import { BORNES } from "@/lib/duel/bornes";
 import { DUEL_STAKE_GRACE_SECONDS } from "@/lib/duel/chrono";
 import { tempsDeReponse } from "@/lib/duel/scoring";
-import { estBot } from "@/lib/multi/bots";
+import { estBot, NOMBRE_MAX_DE_BOTS } from "@/lib/multi/bots";
 
 /**
  * Les règles d'une partie à plusieurs, sans base ni horloge : ce qui décide
@@ -32,6 +33,19 @@ export function plafondDe(mode: ModeDePartie): number {
 export const MULTI_MAX_JOUEURS = PLAFONDS.classique;
 /** Seul, ce serait l'entraînement. */
 export const MULTI_MIN_JOUEURS = 2;
+
+/**
+ * Combien de bots ce mode accepte à la création : sa table pleine, moins
+ * l'hôte — et jamais plus d'exemplaires qu'on sait distinguer à l'écran.
+ *
+ * Par mode, et non plus sept pour tout le monde : le Battle Royale est
+ * intestable sans quarante-neuf bots, on ne réunira pas cinquante personnes
+ * pour vérifier un correctif. Le classique y reste à sept, côté serveur comme
+ * côté écran : c'est le mode où le bandeau des joueurs tient sur une ligne.
+ */
+export function bornesDesBots(mode: ModeDePartie) {
+  return { ...BORNES.bots, max: Math.min(plafondDe(mode) - 1, NOMBRE_MAX_DE_BOTS) };
+}
 
 /**
  * Le temps mort avant que le projecteur ne démarre de lui-même.
