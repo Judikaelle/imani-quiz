@@ -10,6 +10,7 @@ import { questionTimerSeconds } from "@/lib/duel/scoring";
 import { etatDePartiePourLecteur } from "./etat";
 import { arbitrerPartie, miserMulti, repondreMulti } from "./jeu";
 import { MULTI_MAX_JOUEURS } from "./regles";
+import { REPLI_D_ARBITRAGE_ROYALE_MS } from "./royale";
 import { creerPartie, lancerPartie, quitterPartie, rejoindrePartie } from "./salle";
 
 /**
@@ -254,6 +255,25 @@ describe("le chrono d'une royale est fixe", () => {
   });
 });
 
+describe("quand le meneur a fermé son onglet", () => {
+  it("laisse un autre joueur reprendre l'arbitrage passé le repli", async () => {
+    // Le pire cas du mécanisme : personne n'arbitre à la charnière, et les
+    // quarante-neuf autres reçoivent « pas encore ». meneurDe ne voit pas
+    // partir un onglet fermé — il ne filtre que `abandonne` — donc le repli
+    // est le seul filet.
+    const { id } = await royaleLancee(3);
+    const limite = await limiteDe(id);
+
+    await reculer(id, limite + 1_000);
+    await arbitrerPartie(id, INVITE);
+    assert.equal((await lirePartie(id)).currentIndex, 0, "l'invité a arbitré avant le repli");
+
+    await reculer(id, limite + REPLI_D_ARBITRAGE_ROYALE_MS + 1_000);
+    await arbitrerPartie(id, INVITE);
+    assert.equal((await lirePartie(id)).currentIndex, 1, "personne n'a repris la main après le repli");
+  });
+});
+
 describe("un éliminé ne joue plus, mais reste à table", () => {
   it("refuse la réponse d'un joueur éliminé, sans lever", async () => {
     // Un onglet resté ouvert, ou une requête forgée : le serveur doit se taire
@@ -287,11 +307,12 @@ describe("un éliminé ne joue plus, mais reste à table", () => {
 describe("le décompte des vies ne s'applique qu'une fois par tour", () => {
   it("résiste à plusieurs arbitres qui se croisent", async () => {
     // `doitArbitrerMulti` rend vrai pour TOUT joueur actif passé le chrono et
-    // sa grâce — et c'est le cas normal en royale, où la question expire
-    // presque toujours. Les sondages de la seconde de l'échéance arbitrent
-    // donc tous. Les autres écritures posées avant la garde de concurrence
-    // sont idempotentes (onConflictDoNothing, where stakedAtMs is null) ; le
-    // décompte doit l'être aussi, sinon trois arbitres coûtent trois vies.
+    // REPLI_D_ARBITRAGE_ROYALE_MS — et c'est le cas normal en royale, où la
+    // question expire presque toujours. Les sondages de la seconde de
+    // l'échéance arbitrent donc tous. Les autres écritures posées avant la
+    // garde de concurrence sont idempotentes (onConflictDoNothing, where
+    // stakedAtMs is null) ; le décompte doit l'être aussi, sinon trois
+    // arbitres coûtent trois vies.
     const { id } = await royaleLancee(3);
     await reculerAuDelaDuChrono(id);
 

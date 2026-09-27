@@ -19,6 +19,7 @@ import {
   LOT_ROYALE,
   perdentUneVie,
   questionCloseRoyale,
+  REPLI_D_ARBITRAGE_ROYALE_MS,
   royaleTerminee,
   survivants,
 } from "@/lib/multi/royale";
@@ -124,12 +125,27 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
   const p = await db.select().from(partie).where(eq(partie.id, partieId)).get();
   if (!p || p.status !== "playing" || !p.questionStartedAt) return;
   const joueurs = await joueursDe(db, partieId);
-  if (!doitArbitrerMulti(p, joueurs, arbitre, Date.now())) return;
-
   const questionId = p.questionIds[p.currentIndex];
   const question = (await getQuestionsByIds([questionId])).get(questionId) ?? null;
+  // Le chrono EFFECTIF de cette question, lu avant la garde parce qu'elle en
+  // a besoin. Une lecture de plus pour qui n'arbitrera pas, mais elle passe
+  // par le cache de lib/duel/cache-questions.ts : le contenu ne bouge pas.
   const limitMs = questionTimerSeconds(question, p.timerSeconds) * 1000;
   const elapsedMs = Date.now() - p.questionStartedAt.getTime();
+  const royale = p.modeDeJeu === "royale";
+  if (
+    !doitArbitrerMulti(p, joueurs, arbitre, Date.now(), {
+      // Le chrono effectif et le repli court sont propres à la royale. Le
+      // classique garde les siens : son repli est fait pour un meneur devenu
+      // muet sur une question DÉJÀ close, et le retarder n'allongerait que
+      // l'écran figé des autres. L'ouvrir trop tôt, en revanche, ne coûte
+      // rien — questionCloseMulti refuse de fermer.
+      limitMs: royale ? limitMs : undefined,
+      repliMs: royale ? REPLI_D_ARBITRAGE_ROYALE_MS : undefined,
+    })
+  ) {
+    return;
+  }
 
   const reponses = await db
     .select({ username: partieReponse.username, confidence: partieReponse.confidence })
@@ -149,7 +165,7 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
   // questionCloseRoyale, `attendus` n'est plus consulté pour fermer. Ce que
   // cette ligne évite encore, c'est un bot éliminé qui continue de répondre et
   // un éliminé recompté parmi ceux qui perdent une vie.
-  const enJeu = p.modeDeJeu === "royale" ? survivants(joueurs) : joueursActifs(joueurs);
+  const enJeu = royale ? survivants(joueurs) : joueursActifs(joueurs);
 
   const bots = enJeu.flatMap((u) => {
     const c = caractereDe(u);
@@ -186,10 +202,9 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
   const attendus = enJeu.filter((u) => !estBot(u) || plans.get(u)?.repond);
   // La royale ferme au chrono ; le classique au dernier engagement, ou à la
   // grâce. Deux règles, et non un paramètre : voir questionCloseRoyale.
-  const close =
-    p.modeDeJeu === "royale"
-      ? questionCloseRoyale(elapsedMs, limitMs)
-      : questionCloseMulti(attendus, reponses, elapsedMs, limitMs);
+  const close = royale
+    ? questionCloseRoyale(elapsedMs, limitMs)
+    : questionCloseMulti(attendus, reponses, elapsedMs, limitMs);
   if (!close) return;
 
   // Une réponse jamais engagée l'est de force, datée de la fin de la grâce —
@@ -213,7 +228,7 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
   // seul instant où l'on sait à la fois ce qui a été répondu et à quelle
   // question l'attribuer.
   let finParElimination = false;
-  if (p.modeDeJeu === "royale") {
+  if (royale) {
     const verdicts = await db
       .select({ username: partieReponse.username, correct: partieReponse.correct })
       .from(partieReponse)
@@ -271,7 +286,7 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
   // ramenée à ce qui a été joué, et lui ajouter un lot pour le retrancher
   // aussitôt serait un tirage payé pour rien.
   const lot =
-    p.modeDeJeu === "royale" && !finParElimination && fautRallonger(p.questionIds.length, suivante)
+    royale && !finParElimination && fautRallonger(p.questionIds.length, suivante)
       ? await lotHorsPartie(LOT_ROYALE, p.mode, p.theme, p.questionIds)
       : [];
   const questionIds = lot.length > 0 ? [...p.questionIds, ...lot] : p.questionIds;
