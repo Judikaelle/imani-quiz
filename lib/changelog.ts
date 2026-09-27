@@ -226,6 +226,10 @@ export const CHANGELOG: Release[] = [
         kind: "correctif",
         text: "**« Rejoindre » sans code ne peut plus t'asseoir dans une partie d'un autre mode.** La recherche de la dernière salle ouverte ne regardait pas le mode de jeu&nbsp;: avec un Battle Royale ouvert quelque part, quelqu'un qui demandait une partie à plusieurs pouvait tomber dedans, et l'inverse. Le défaut était déjà écrit&nbsp;; il dormait en attendant la première royale. Outillage, au passage&nbsp;: les vies initiales sont désormais bornées comme les autres réglages de création, et un mode de jeu inconnu ne peut plus ouvrir un salon sans plafond — une création est une adresse qu'on peut appeler avec n'importe quelle valeur.",
       },
+      {
+        kind: "correctif",
+        text: "Outillage&nbsp;: **un mode de jeu inconnu ne s'écrit plus du tout en base, et trois lectures cessent d'affirmer sans vérifier.** Le plafond du salon a son repli depuis la ligne ci-dessus, et il couvre tout ce qui se compte&nbsp;; ce qui manquait encore, c'est qu'un mot inventé passé à la création s'inscrivait tel quel dans la colonne du mode et y restait pour la vie de la partie, et que trois lectures le ressortaient par une assertion de type&nbsp;— `(p.modeDeJeu ?? \"classique\") as ModeDePartie` —, laquelle ne regarde pas la valeur. La création replie désormais sur le Multijoueur classique, une fonction de lecture unique remplace les trois assertions, et la liste des modes se tire du tableau des plafonds plutôt que d'une seconde énumération à tenir à jour. Repli et non refus des deux côtés&nbsp;: une partie qui existe se lit, et on ne peut pas refuser son mode à ceux qui y sont déjà assis. Deux notes de chantier&nbsp;: le défaut d'origine était pire que «&nbsp;un salon sans plafond&nbsp;» — l'écriture qui assoit un arrivant partait avec ce plafond vide et la base la refusait, donc personne n'entrait, dès le deuxième joueur&nbsp;; et quatre tests d'entrée écrits pour ce correctif ont été retirés après mesure, le repli de `plafondDe` les rendant verts sans lui. Ce qui reste tient à un test par garde, chacun vu rouge contre sa propre mutation.",
+      },
     ],
   },
   {

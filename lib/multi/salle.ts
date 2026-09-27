@@ -17,7 +17,9 @@ import {
   bornesDesBots,
   DEPART_DU_REVEAL_MS,
   deciderEntreeMulti,
+  estUnMode,
   joueursActifs,
+  modeDeLaPartie,
   type ModeDePartie,
   plafondDe,
   MULTI_MIN_JOUEURS,
@@ -95,7 +97,9 @@ export async function creerPartie(hote: string, options: CreerPartieOptions = {}
   // Bornés ici, et non seulement par les crans de l'écran — voir lib/duel/bornes.ts.
   const count = borner(options.count ?? BORNES.questions.defaut, BORNES.questions);
   const timerSeconds = borner(options.timerSeconds ?? DUEL_TIMER_SECONDS, BORNES.chrono);
-  const modeDeJeu = options.mode ?? "classique";
+  // Le mode aussi est borné — voir estUnMode : un mode inconnu rendait le
+  // plafond du salon indéfini, et le salon injoignable.
+  const modeDeJeu = estUnMode(options.mode) ? options.mode : "classique";
   // Le mode d'abord : c'est lui qui dit combien de bots la table accepte.
   const bots = borner(options.bots ?? 0, bornesDesBots(modeDeJeu));
   // Bornées comme count, timerSeconds et bots — voir lib/duel/bornes.ts :
@@ -150,7 +154,7 @@ export async function creerPartie(hote: string, options: CreerPartieOptions = {}
 
 async function entrer(db: DrizzleDb, salle: typeof partie.$inferSelect | undefined, arrivant: string): Promise<RejoindrePartieResult> {
   const joueurs = salle ? await joueursDe(db, salle.id) : [];
-  const mode = (salle?.modeDeJeu ?? "classique") as ModeDePartie;
+  const mode = modeDeLaPartie(salle);
   const entree = deciderEntreeMulti(salle, joueurs, arrivant, mode);
   if (entree.quoi === "introuvable") return { error: "not_found" };
   if (entree.quoi === "complet") return { error: "full" };
@@ -250,7 +254,7 @@ export async function ajouterBot(partieId: string, username: string) {
   const db = getDuelDb();
   const lue = await partiePourJoueur(db, partieId, username);
   if (!lue || lue.partie.status !== "waiting" || lue.partie.hostUsername !== username) return;
-  const mode = (lue.partie.modeDeJeu ?? "classique") as ModeDePartie;
+  const mode = modeDeLaPartie(lue.partie);
   if (lue.joueurs.length >= plafondDe(mode)) return;
   const bot = prochainBot(lue.joueurs.map((j) => j.username), bornesDesBots(mode).max);
   if (!bot) return;
@@ -340,7 +344,7 @@ export async function quitterPartie(partieId: string, username: string) {
     // En royale, il ne reste qu'une personne : c'est une victoire, pas une
     // partie qui s'arrête. Le même prédicat, le verdict opposé — `abandoned`
     // affiche « Cette partie s'est arrêtée. » au dernier debout.
-    const finit = ((p.modeDeJeu ?? "classique") as ModeDePartie) === "royale" && restants.length === 1;
+    const finit = modeDeLaPartie(p) === "royale" && restants.length === 1;
     await db
       .update(partie)
       .set(

@@ -5,6 +5,8 @@ import {
   consequenceDuDepart,
   deciderEntreeMulti,
   doitArbitrerMulti,
+  estUnMode,
+  modeDeLaPartie,
   meneurDe,
   type ModeDePartie,
   MULTI_MAX_JOUEURS,
@@ -259,6 +261,44 @@ describe("ce que la confirmation annonce en partant", () => {
     assert.match(consequenceDuDepart("playing", true, ["b", "c"]), /continue sans toi/);
     assert.match(consequenceDuDepart("playing", false, ["hote"]), /s'arrêtera/);
     assert.match(consequenceDuDepart("playing", false, ["hote", "bot:rita"]), /continue sans toi/);
+  });
+});
+
+/**
+ * Le seul point où un mode se décide. Tant qu'il n'existait pas, chaque
+ * lecture faisait `(p.modeDeJeu ?? "classique") as ModeDePartie` — une
+ * assertion qui affirme sans vérifier, et qui laissait donc passer jusqu'à
+ * `plafondDe` une valeur absente de PLAFONDS.
+ */
+describe("les modes que le jeu connaît", () => {
+  it("reconnaît les deux modes, et rien d'autre", () => {
+    assert.equal(estUnMode("classique"), true);
+    assert.equal(estUnMode("royale"), true);
+    assert.equal(estUnMode("royale-bis"), false);
+    assert.equal(estUnMode(""), false);
+    assert.equal(estUnMode(undefined), false);
+    assert.equal(estUnMode(null), false);
+  });
+
+  it("ne prend pas une propriété héritée d'Object pour un mode", () => {
+    // `valeur in PLAFONDS` aurait dit oui, et `plafondDe` aurait rendu une
+    // fonction là où le salon attend un nombre.
+    assert.equal(estUnMode("constructor"), false);
+    assert.equal(estUnMode("toString"), false);
+  });
+
+  it("rend de la partie lue un mode que plafondDe sait chiffrer", () => {
+    assert.equal(modeDeLaPartie({ modeDeJeu: "royale" }), "royale");
+    assert.equal(modeDeLaPartie({ modeDeJeu: "royale-bis" }), "classique");
+    assert.equal(modeDeLaPartie({ modeDeJeu: null }), "classique");
+    assert.equal(modeDeLaPartie(null), "classique");
+    assert.equal(modeDeLaPartie(undefined), "classique");
+  });
+
+  it("n'a plus de plafond indéfini à donner au salon", () => {
+    // Le défaut, dit en une ligne : c'est `undefined` ici qui rendait
+    // `joueurs.length >= plafondDe(mode)` faux pour toujours.
+    assert.equal(plafondDe(modeDeLaPartie({ modeDeJeu: "royale-bis" })), MULTI_MAX_JOUEURS);
   });
 });
 
