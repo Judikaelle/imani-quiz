@@ -85,6 +85,37 @@ describe("qui arbitre une partie à plusieurs", () => {
   });
 });
 
+describe("le repli d'arbitrage", () => {
+  const p = { hostUsername: "a", questionStartedAt: new Date(0), timerSeconds: 15 };
+  const table = [
+    { username: "a", abandonne: false },
+    { username: "b", abandonne: false },
+  ];
+
+  it("garde quarante-cinq secondes quand on ne lui dit rien", () => {
+    assert.equal(doitArbitrerMulti(p, table, "b", 59_000), false);
+    assert.equal(doitArbitrerMulti(p, table, "b", 61_000), true);
+  });
+
+  it("accepte un repli plus court — celui de la royale", () => {
+    // Quarante-cinq secondes d'écran figé dans une soirée à cinquante est
+    // intenable : à la charnière, le meneur est le seul à arbitrer.
+    assert.equal(doitArbitrerMulti(p, table, "b", 17_000, { repliMs: 3_000 }), false);
+    assert.equal(doitArbitrerMulti(p, table, "b", 19_000, { repliMs: 3_000 }), true);
+  });
+
+  it("compte sur le chrono effectif, et non sur le réglage du salon", () => {
+    // questionTimerSeconds étire le chrono d'une question longue : sans le
+    // lui dire, le repli s'ouvrait avant même la fin du chrono.
+    assert.equal(doitArbitrerMulti(p, table, "b", 61_000, { limitMs: 30_000 }), false);
+    assert.equal(doitArbitrerMulti(p, table, "b", 76_000, { limitMs: 30_000 }), true);
+  });
+
+  it("laisse le meneur arbitrer à tout instant, quel que soit le repli", () => {
+    assert.equal(doitArbitrerMulti(p, table, "a", 1, { repliMs: 3_000 }), true);
+  });
+});
+
 describe("le point de vitesse à plusieurs", () => {
   const r = (username: string, correct: boolean, ms: number) => ({ username, correct, answeredAtMs: ms, stakedAtMs: ms });
 

@@ -106,6 +106,36 @@ export function questionCloseRoyale(elapsedMs: number, limitMs: number): boolean
 }
 
 /**
+ * Au bout de combien de temps, en royale, n'importe qui reprend l'arbitrage.
+ *
+ * Quarante-cinq secondes en classique, et personne ne les voit passer : la
+ * question s'y ferme au dernier engagement, donc le filet ne sert jamais. En
+ * royale, le meneur est le seul à arbitrer à la charnière — c'est tout
+ * l'intérêt du mécanisme — donc son onglet fermé fige la salle entière.
+ *
+ * Quatre secondes : assez pour qu'un arbitrage normal (lire cinquante joueurs,
+ * cinquante réponses, deux écritures) ait atterri, assez peu pour qu'un écran
+ * figé ne se remarque pas. Combiné à la gigue, c'est UN client qui reprend la
+ * main, pas quarante-neuf.
+ *
+ * QUATRE ET NON TROIS, et c'est arithmétique : le non-meneur le plus
+ * malchanceux demande à MARGE_DE_CHARNIERE_MS (300) + AVANCE_DU_MENEUR_MS
+ * (700) + GIGUE_DE_CHARNIERE_MS (2 000) = 3 000 ms. À trois secondes il
+ * tombait pile sur l'ouverture du repli et arbitrait lui aussi — exactement ce
+ * que la gigue cherche à éviter. Quatre laisse une seconde pleine entre le
+ * dernier demandeur normal et le premier repreneur.
+ *
+ * Ce n'est pas une question de justesse : depuis que le décompte des vies
+ * porte sa propre garde (`dernier_tour_perdu`, étape 1), deux arbitrages
+ * concurrents ne comptent qu'une fois. C'est une question de gâchis — un
+ * arbitrage coûte 6N + 7 lignes lues.
+ *
+ * Chiffres posés au jugé : le bon repère serait la latence réelle d'un
+ * arbitrage à cinquante sur Turso depuis Vercel, qui ne se mesure pas d'ici.
+ */
+export const REPLI_D_ARBITRAGE_ROYALE_MS = 4_000;
+
+/**
  * La taille d'un lot de rallongement.
  *
  * Vingt : assez gros pour qu'une partie médiane n'en tire qu'un seul, assez
