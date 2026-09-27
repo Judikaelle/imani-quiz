@@ -25,6 +25,12 @@ export const BORNES = {
   // regles.ts) qui élargit celle-ci par mode — là-bas plutôt qu'ici, où il
   // faudrait importer le plafond des modes dans un module du duel.
   bots: { min: 0, max: 7, defaut: 0 },
+  // Les vies distribuées au départ d'une royale — trois, comme annoncé aux
+  // joueurs. Sans plafond, `viesInitiales: 9999` s'écrivait telle quelle en
+  // base (voir lib/multi/salle.ts) : une royale à 9 999 vies n'en est plus
+  // une, elle ne se termine jamais. Neuf en haut : de quoi encaisser quelques
+  // faux pas sans étirer la partie au point qu'elle ressemble au classique.
+  vies: { min: 1, max: 9, defaut: 3 },
 } as const;
 
 /** Un entier dans [min, max] ; ce qui n'est pas un nombre fini prend la valeur par défaut. */

@@ -25,8 +25,34 @@ export type ModeDePartie = "classique" | "royale";
  */
 const PLAFONDS: Record<ModeDePartie, number> = { classique: 8, royale: 50 };
 
+/**
+ * Le plafond de joueurs, par mode — et le mode vient d'une action serveur,
+ * donc d'une valeur qu'on ne contrôle pas (voir le commentaire de `BORNES`
+ * dans lib/duel/bornes.ts).
+ *
+ * `PLAFONDS[mode]` seul rend `undefined` pour un mode qu'il ne connaît pas —
+ * et c'est LE dégât : `joueurs.length >= plafondDe(mode)` devient
+ * `joueurs.length >= undefined`, qui est faux quel que soit l'effectif. La
+ * garde de `deciderEntreeMulti` (et celles d'`ajouterBot`, de
+ * `bornesDesBots`, qui lisent toutes ce plafond) ne garde alors plus rien :
+ * un salon créé avec un mode inventé s'ouvre à un nombre illimité de joueurs.
+ *
+ * Le filet est posé ICI plutôt que dans l'action de création
+ * (`creerPartie`/`creerPartieAction`) : ce plafond est lu par plusieurs
+ * fonctions, à plusieurs moments de la vie d'un salon (sa création, chaque
+ * entrée, chaque bot ajouté), et un mode qu'on ne reconnaît pas peut en
+ * théorie atteindre n'importe laquelle sans repasser par la création — une
+ * ligne modifiée à la main, un import qui a changé la valeur par défaut. Une
+ * garde à l'action ne couvrirait que ce seul chemin ; celle-ci couvre la
+ * comparaison elle-même, là où `undefined` a fait le dégât, pour tous les
+ * appelants présents et à venir — même principe que `borner()`, qui ne fait
+ * confiance à aucun appelant plutôt que de vérifier chacun d'eux.
+ *
+ * Le classique en repli, jamais le royale : le pire qu'un mode inconnu
+ * puisse faire est de se comporter comme le mode le plus contraint.
+ */
 export function plafondDe(mode: ModeDePartie): number {
-  return PLAFONDS[mode];
+  return PLAFONDS[mode] ?? PLAFONDS.classique;
 }
 
 /** Le plafond du mode classique, conservé pour la douzaine d'appels qui le lisent encore. */
@@ -285,10 +311,17 @@ export function piedDuClassement(vainqueurs: string[] | null, statutDeLaManche: 
  * en fermant l'onglet, au lieu de celui que des amis venaient d'ouvrir : c'est
  * la règle du duel (clauseDuDernierEnAttente), et elle vaut ici aussi.
  *
- * `salles` va du plus récent au plus ancien.
+ * `salles` va du plus récent au plus ancien. `mode` par défaut à `classique`
+ * pour les Playoffs (lib/multi/match.ts), qui n'ont pas d'autre mode — le
+ * salon d'une partie rapide passe le sien, depuis que `rejoindreDernierePartie`
+ * ne mélange plus royale et classique (voir son appel dans lib/multi/salle.ts).
  */
-export function salleOuverte(salles: { id: string; joueurs: string[] }[], arrivant: string): string | null {
-  return salles.find((s) => s.joueurs.includes(arrivant) || s.joueurs.length < MULTI_MAX_JOUEURS)?.id ?? null;
+export function salleOuverte(
+  salles: { id: string; joueurs: string[] }[],
+  arrivant: string,
+  mode: ModeDePartie = "classique",
+): string | null {
+  return salles.find((s) => s.joueurs.includes(arrivant) || s.joueurs.length < plafondDe(mode))?.id ?? null;
 }
 
 /**

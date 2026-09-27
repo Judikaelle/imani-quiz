@@ -5,7 +5,7 @@ import { type PlayableQuestion, withoutSolution } from "@/lib/duel/etat";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { questionTimerSeconds, tempsDeReponse } from "@/lib/duel/scoring";
 import { arbitrerPartie } from "@/lib/multi/jeu";
-import { meneurDe, vainqueurDeVitesse } from "@/lib/multi/regles";
+import { meneurDe, type ModeDePartie, vainqueurDeVitesse } from "@/lib/multi/regles";
 import type { QuestionAuProjecteur } from "@/lib/multi/reveal";
 import { estElimine } from "@/lib/multi/royale";
 import { joueursDe } from "@/lib/multi/salle";
@@ -52,6 +52,13 @@ export interface EtatDePartie {
   hostUsername: string;
   status: "waiting" | "playing" | "finished" | "abandoned";
   mode: "qcm" | "libre";
+  /**
+   * Le mode de JEU — classique ou royale — à ne pas confondre avec `mode`
+   * ci-dessus, qui est le type de QUESTION. Sans ce champ, aucun écran ne
+   * peut se comporter différemment en royale : il n'a nulle part où lire le
+   * mode de la partie qu'il affiche.
+   */
+  modeDeJeu: ModeDePartie;
   theme: string | null;
   joueurs: JoueurVu[];
   currentIndex: number;
@@ -188,6 +195,7 @@ export async function lireEtatDePartie(
     hostUsername: p.hostUsername,
     status: p.status,
     mode: p.mode,
+    modeDeJeu: (p.modeDeJeu ?? "classique") as ModeDePartie,
     theme: p.theme,
     joueurs: vus,
     currentIndex: p.currentIndex,

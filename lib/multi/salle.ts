@@ -98,9 +98,11 @@ export async function creerPartie(hote: string, options: CreerPartieOptions = {}
   const modeDeJeu = options.mode ?? "classique";
   // Le mode d'abord : c'est lui qui dit combien de bots la table accepte.
   const bots = borner(options.bots ?? 0, bornesDesBots(modeDeJeu));
-  // Trois vies, comme annoncé aux joueurs. La colonne a le même défaut, mais
-  // on l'écrit quand même : c'est `viesInitiales` qui fait foi si elle change.
-  const vies = Math.max(1, options.viesInitiales ?? 3);
+  // Bornées comme count, timerSeconds et bots — voir lib/duel/bornes.ts :
+  // c'est une action serveur, `viesInitiales: 9999` s'écrivait telle quelle.
+  // La colonne a le même défaut que BORNES.vies.defaut, mais on l'écrit quand
+  // même : c'est `viesInitiales` qui fait foi si elle change.
+  const vies = borner(options.viesInitiales ?? BORNES.vies.defaut, BORNES.vies);
   // Les comptes de démonstration jouent sur leur petit lot de questions,
   // jamais sur le contenu — voir lib/duel/demo-questions.ts.
   const demo = isDemoUsername(hote);
@@ -183,12 +185,22 @@ const AGE_MAX_D_UN_SALON_MS = 60 * 60 * 1000;
 const SALONS_REGARDES = 20;
 
 /**
- * Sans code : un salon récent qui attend encore — voir salleOuverte.
+ * Sans code : un salon récent qui attend encore, DU MÊME MODE — voir
+ * salleOuverte.
+ *
+ * Sans ce filtre, « Rejoindre » d'un champ vide pouvait asseoir quelqu'un
+ * dans une royale à cinquante en venant de l'écran du Multijoueur classique
+ * — et l'inverse. `mode` par défaut à `classique` : c'est le seul que sert
+ * l'écran actuel, la royale n'ayant pas encore le sien (voir la tranche qui
+ * l'ajoutera).
  *
  * Même cloison que le duel entre comptes de démonstration et comptes réels :
  * une démonstration ne tombe jamais dans la partie de vrais joueurs.
  */
-export async function rejoindreDernierePartie(arrivant: string): Promise<RejoindrePartieResult> {
+export async function rejoindreDernierePartie(
+  arrivant: string,
+  mode: ModeDePartie = "classique",
+): Promise<RejoindrePartieResult> {
   const db = getDuelDb();
   const motif = `${DEMO_USERNAME_PREFIX}%`;
   const salles = await db
@@ -197,6 +209,7 @@ export async function rejoindreDernierePartie(arrivant: string): Promise<Rejoind
     .where(
       and(
         eq(partie.status, "waiting"),
+        eq(partie.modeDeJeu, mode),
         gt(partie.createdAt, new Date(Date.now() - AGE_MAX_D_UN_SALON_MS)),
         isDemoUsername(arrivant) ? like(partie.hostUsername, motif) : notLike(partie.hostUsername, motif),
       ),
@@ -213,6 +226,7 @@ export async function rejoindreDernierePartie(arrivant: string): Promise<Rejoind
   const id = salleOuverte(
     salles.map((s) => ({ id: s.id, joueurs: inscrits.filter((i) => i.partieId === s.id).map((i) => i.username) })),
     arrivant,
+    mode,
   );
   // Tous pleins : on le dit, plutôt que « aucun salon ».
   if (!id) return { error: "full" };
