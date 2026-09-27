@@ -8,6 +8,8 @@
  * qu'une personne.
  */
 
+import { tirage } from "@/lib/reveal/rarete";
+
 export interface ReponseDeTour {
   username: string;
   correct: boolean;
@@ -186,4 +188,101 @@ export const CADENCE_DU_BALAYAGE_MS = 250;
  */
 export function dureeDuBalayage(aBalayer: number, cadenceMs: number = CADENCE_DU_BALAYAGE_MS): number {
   return Math.max(0, Math.trunc(aBalayer)) * cadenceMs;
+}
+
+/**
+ * Ce qu'on attend après l'échéance avant de demander la résolution.
+ *
+ * Le client est en retard de la latence descendante — il ancre l'écoulé servi
+ * sur son propre Date.now() à la réception — donc il demande déjà un peu trop
+ * tard, ce qui est le bon côté : le serveur a fermé. Ces trois cents
+ * millisecondes couvrent l'écriture du meneur, pas le voyage.
+ *
+ * Elles font aussi tenir les deux frontières à distance l'une de l'autre.
+ * Depuis l'étape 1, `arbitrerPartie` ferme à `elapsedMs >= limitMs` et
+ * `repondreMulti` accepte à `elapsedMs <= limitMs` : sans écart entre les deux,
+ * un client qui vise l'échéance pile atterrirait sur le bord où l'arbitre a
+ * déjà tranché. Ces trois cents millisecondes garantissent que l'arbitre n'est
+ * sollicité qu'après l'échéance, jamais dessus — une réponse cliquée dans les
+ * toutes dernières millisecondes garde donc cette marge, plus le retard propre
+ * du meneur, pour atterrir avant que quiconque n'arbitre.
+ *
+ * Ce que ça ne referme pas : l'insert qui atterrit après que l'arbitre a relu
+ * les verdicts. Aucune marge côté serveur ne peut combler ce cas-là — l'élargir
+ * chevaucherait la fenêtre d'arbitrage elle-même, et ferait perdre une vie à
+ * quelqu'un qui se voit répondre juste. C'est l'écran de l'étape 3 qui devra
+ * fermer les propositions un souffle avant l'heure, pas ce fichier.
+ */
+export const MARGE_DE_CHARNIERE_MS = 300;
+
+/** La fenêtre sur laquelle on étale les demandes des non-meneurs. */
+export const GIGUE_DE_CHARNIERE_MS = 2_000;
+
+/**
+ * L'avance que prend le meneur sur le premier des autres.
+ *
+ * Sans elle, la gigue ne protège de rien : étalée sur [0, GIGUE), elle place
+ * le premier des quarante-neuf à une quarantaine de millisecondes du meneur
+ * (espérance du minimum de 49 tirages), quand un arbitrage à cinquante sur
+ * Turso depuis Vercel en demande plusieurs centaines. Tout le monde repartait
+ * donc avec « pas encore ».
+ *
+ * Posée au jugé, comme le repli : le bon repère est la latence réelle d'un
+ * arbitrage à cinquante, qui ne se mesure pas d'ici.
+ */
+export const AVANCE_DU_MENEUR_MS = 700;
+
+/**
+ * La cadence du salon, où il n'y a pas de charnière à viser : rien ne date
+ * l'arrivée du trente-septième joueur ni le clic « Lancer » de l'hôte.
+ *
+ * Même valeur que DELAI_NORMAL_MS de lib/reseau/sondage.ts, redite ici parce
+ * que ce fichier est lu par le serveur et que celui-là est un module client.
+ * Un test les garde d'accord.
+ */
+export const CADENCE_DU_SALON_MS = 1_000;
+
+/**
+ * De combien ce client décale sa demande de résolution.
+ *
+ * Les cinquante partagent `questionStartedAt` à la milliseconde : sans gigue,
+ * ils tapent dans la même milliseconde et quarante-neuf repartent bredouilles.
+ * À 1 Hz, l'instant de montage de chaque onglet les étalait gratuitement sur
+ * la seconde — les charnières suppriment un étalement qu'on ne remarque que
+ * quand il n'est plus là.
+ *
+ * Zéro pour le meneur : c'est lui qui arbitre, il part premier et prend
+ * AVANCE_DU_MENEUR_MS sur le premier des autres. Déterministe pour tous les
+ * autres, pour que deux tentatives du même client ne se déplacent pas et qu'un
+ * test n'ait pas besoin d'horloge.
+ */
+export function gigueDeCharniere(partieId: string, tour: number, username: string, estMeneur: boolean): number {
+  if (estMeneur) return 0;
+  return AVANCE_DU_MENEUR_MS + Math.floor(tirage(`${partieId}:${tour}:${username}`) * GIGUE_DE_CHARNIERE_MS);
+}
+
+/**
+ * Où en est ce client, du seul point de vue du transport.
+ *
+ * Le balayage n'est pas une phase à part : la charge de résolution porte déjà
+ * la question suivante, dont l'écoulé est simplement négatif tant que la
+ * grille tourne et que l'énoncé se lit. C'est la convention de
+ * questionElapsedMs, et c'est ce qui ramène deux charnières à une.
+ */
+export type PhaseDeRoyale =
+  | { quoi: "salon" }
+  | { quoi: "question"; elapsedMs: number; limitMs: number }
+  | { quoi: "fin" };
+
+/**
+ * Dans combien de temps ce client doit-il reparler au serveur ?
+ *
+ * Jamais zéro, jamais négatif : un onglet qui revient d'un long gel
+ * martèlerait. Ne sait rien des échecs de réseau — ils relèvent du repli de
+ * lib/reseau/sondage.ts, et une charnière ratée n'est pas une panne : c'est
+ * une réponse qui dit elle-même quand redemander.
+ */
+export function prochainDelaiDeRoyale(phase: PhaseDeRoyale, gigueMs: number): number {
+  if (phase.quoi !== "question") return CADENCE_DU_SALON_MS;
+  return Math.max(1, phase.limitMs + MARGE_DE_CHARNIERE_MS + gigueMs - phase.elapsedMs);
 }

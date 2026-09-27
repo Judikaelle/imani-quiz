@@ -1,12 +1,19 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { DELAI_NORMAL_MS } from "@/lib/reseau/sondage";
 import {
+  AVANCE_DU_MENEUR_MS,
   CADENCE_DU_BALAYAGE_MS,
+  CADENCE_DU_SALON_MS,
   dureeDuBalayage,
   estElimine,
   fautRallonger,
+  gigueDeCharniere,
+  GIGUE_DE_CHARNIERE_MS,
+  MARGE_DE_CHARNIERE_MS,
   MARGE_ROYALE,
   perdentUneVie,
+  prochainDelaiDeRoyale,
   questionCloseRoyale,
   royaleTerminee,
   survivants,
@@ -157,5 +164,67 @@ describe("la durée du balayage", () => {
     // faute d'appel — une royale peut se finir sans personne debout.
     assert.equal(dureeDuBalayage(0), 0);
     assert.equal(dureeDuBalayage(-3), 0);
+  });
+});
+
+describe("la gigue de charnière", () => {
+  it("part à zéro pour le meneur — c'est lui qui arbitre, il prend une avance", () => {
+    assert.equal(gigueDeCharniere("p1", 3, "pierre", true), 0);
+  });
+
+  it("étale les autres après l'avance du meneur, sans dépasser la fenêtre", () => {
+    for (const u of ["a", "b", "c", "tony", "demo:Zoe|ccc333"]) {
+      const g = gigueDeCharniere("p1", 3, u, false);
+      assert.ok(g >= AVANCE_DU_MENEUR_MS && g < AVANCE_DU_MENEUR_MS + GIGUE_DE_CHARNIERE_MS, `${u} tombe à ${g}`);
+    }
+  });
+
+  it("rend toujours la même chose pour la même charnière", () => {
+    // Deux tentatives du même client ne doivent pas se déplacer, et un
+    // parcours ne doit pas devenir capricieux.
+    assert.equal(gigueDeCharniere("p1", 3, "tony", false), gigueDeCharniere("p1", 3, "tony", false));
+  });
+
+  it("déplace le monde d'un tour à l'autre, et d'une personne à l'autre", () => {
+    assert.notEqual(gigueDeCharniere("p1", 3, "tony", false), gigueDeCharniere("p1", 4, "tony", false));
+    assert.notEqual(gigueDeCharniere("p1", 3, "tony", false), gigueDeCharniere("p1", 3, "pierre", false));
+  });
+});
+
+describe("dans combien de temps reparler au serveur", () => {
+  it("garde la cadence ordinaire au salon — les gens arrivent, il faut les voir", () => {
+    assert.equal(prochainDelaiDeRoyale({ quoi: "salon" }, 0), CADENCE_DU_SALON_MS);
+  });
+
+  it("vise l'échéance de la question, plus la marge et la gigue", () => {
+    assert.equal(
+      prochainDelaiDeRoyale({ quoi: "question", elapsedMs: 5_000, limitMs: 15_000 }, 400),
+      10_000 + MARGE_DE_CHARNIERE_MS + 400,
+    );
+  });
+
+  it("compte aussi pendant le balayage, où le temps écoulé est négatif", () => {
+    // La convention de questionElapsedMs : le départ est daté en avance, donc
+    // l'écoulé est négatif tant que la grille tourne et que l'énoncé se lit.
+    assert.equal(
+      prochainDelaiDeRoyale({ quoi: "question", elapsedMs: -12_000, limitMs: 15_000 }, 0),
+      27_000 + MARGE_DE_CHARNIERE_MS,
+    );
+  });
+
+  it("ne rend jamais zéro ni de négatif, même sur une charnière déjà passée", () => {
+    // Un onglet gelé revient longtemps après : un délai nul ferait marteler.
+    assert.ok(prochainDelaiDeRoyale({ quoi: "question", elapsedMs: 900_000, limitMs: 15_000 }, 0) >= 1);
+  });
+
+  it("n'a plus rien d'urgent à demander une fois la partie finie", () => {
+    assert.equal(prochainDelaiDeRoyale({ quoi: "fin" }, 0), CADENCE_DU_SALON_MS);
+  });
+
+  it("garde la cadence du salon d'accord avec celle du sondage ordinaire", () => {
+    // Deux constantes, parce que lib/reseau/sondage.ts est un module client et
+    // que ce fichier-ci est lu par le serveur. Ce test est le seul lien entre
+    // elles : sans lui, elles dériveraient en silence.
+    assert.equal(CADENCE_DU_SALON_MS, DELAI_NORMAL_MS);
   });
 });
