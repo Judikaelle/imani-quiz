@@ -14,6 +14,7 @@ import {
   questionCloseMulti,
 } from "@/lib/multi/regles";
 import {
+  dureeDuBalayage,
   estElimine,
   fautRallonger,
   LOT_ROYALE,
@@ -324,7 +325,13 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
         : {
             currentIndex: suivante,
             ...(lot.length > 0 ? { questionIds } : {}),
-            questionStartedAt: nextWholeSecond(Date.now() + lectureDe(enonce)),
+            // Le balayage de la grille se joue AVANT la question suivante, et
+            // le départ doit l'attendre : sinon son chrono de quinze secondes
+            // expire pendant que les figures tombent encore. `enJeu` est la
+            // liste d'avant le décompte — c'est bien celle qu'on balaie.
+            questionStartedAt: nextWholeSecond(
+              Date.now() + (royale ? dureeDuBalayage(enJeu.length) : 0) + lectureDe(enonce),
+            ),
           },
     )
     .where(and(eq(partie.id, partieId), eq(partie.currentIndex, p.currentIndex), eq(partie.status, "playing")))

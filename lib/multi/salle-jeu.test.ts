@@ -4,13 +4,14 @@ import { and, eq } from "drizzle-orm";
 import type { DrizzleDb } from "@/lib/db/client";
 import { partie, partieJoueur, partieReponse } from "@/lib/db/schema";
 import { useTestDb } from "@/lib/test-support/db";
-import { DUEL_STAKE_GRACE_SECONDS } from "@/lib/duel/chrono";
+import { DUEL_STAKE_GRACE_SECONDS, nextWholeSecond } from "@/lib/duel/chrono";
+import { lectureDe } from "@/lib/duel/lecture";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
 import { etatDePartiePourLecteur } from "./etat";
 import { arbitrerPartie, miserMulti, repondreMulti } from "./jeu";
 import { MULTI_MAX_JOUEURS } from "./regles";
-import { REPLI_D_ARBITRAGE_ROYALE_MS } from "./royale";
+import { dureeDuBalayage, REPLI_D_ARBITRAGE_ROYALE_MS } from "./royale";
 import { creerPartie, lancerPartie, quitterPartie, rejoindrePartie } from "./salle";
 
 /**
@@ -532,5 +533,54 @@ describe("une royale finie tôt ne traîne pas les questions jamais posées", ()
     // le pool de démonstration (trente au total) laisse encore hors partie une
     // fois les trois déjà tirées écartées. 3 + 20 = 23, pas juste « au moins 3 ».
     assert.equal(p.questionIds.length, 23, "le rallongement n'a pas ajouté un lot plein");
+  });
+});
+
+describe("le départ de la question suivante", () => {
+  it("attend la fin du balayage, en plus du temps de lecture", async () => {
+    // Sans ça, le chrono de la question suivante part pendant que la grille
+    // tourne encore : personne ne la voit, tout le monde perd une vie, et on
+    // cherche le défaut dans le client.
+    const { id, code } = await creerPartie(HOTE, { count: 3, mode: "royale", bots: 7 });
+    await rejoindrePartie(code, INVITE);
+    await lancerPartie(id, HOTE);
+    const enJeu = (await db.select().from(partieJoueur).where(eq(partieJoueur.partieId, id)).all()).length;
+    assert.equal(enJeu, 9, "la table n'a pas le monde attendu");
+
+    await reculer(id, (await limiteDe(id)) + 1_000);
+    const avant = Date.now();
+    await arbitrerPartie(id, HOTE);
+
+    const p = await lirePartie(id);
+    const suivante = p.questionIds[1];
+    const enonce = (await getQuestionsByIds([suivante])).get(suivante)?.question ?? "";
+    assert.ok(
+      p.questionStartedAt!.getTime() >= avant + dureeDuBalayage(enJeu) + lectureDe(enonce),
+      `la question suivante part ${p.questionStartedAt!.getTime() - avant} ms après la clôture, il en faut au moins ${dureeDuBalayage(enJeu) + lectureDe(enonce)}`,
+    );
+  });
+
+  it("ne décale rien en Multijoueur classique", async () => {
+    // Huit à table : un balayage vaudrait deux secondes, que l'arrondi à la
+    // seconde pleine ne peut pas absorber. À deux, les cinq cents
+    // millisecondes du balayage se perdaient dans cet arrondi et le test ne
+    // distinguait plus rien.
+    const { id, code } = await creerPartie(HOTE, { count: 3, bots: 6 });
+    await rejoindrePartie(code, INVITE);
+    await lancerPartie(id, HOTE);
+    await reculer(id, (await limiteDe(id)) + DUEL_STAKE_GRACE_SECONDS * 1_000 + 1_000);
+    await arbitrerPartie(id, HOTE);
+    const apres = Date.now();
+
+    const p = await lirePartie(id);
+    const suivante = p.questionIds[1];
+    const enonce = (await getQuestionsByIds([suivante])).get(suivante)?.question ?? "";
+    // nextWholeSecond est monotone : le départ réel, daté d'un instant
+    // antérieur à `apres`, ne peut pas dépasser celui qu'on calcule ici. Deux
+    // secondes de balayage, elles, le dépasseraient.
+    assert.ok(
+      p.questionStartedAt!.getTime() <= nextWholeSecond(apres + lectureDe(enonce)).getTime(),
+      "le classique a gagné une attente qui n'est pas la sienne",
+    );
   });
 });
