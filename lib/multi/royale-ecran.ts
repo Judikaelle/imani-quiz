@@ -126,6 +126,72 @@ export function avatarsTombes(balayageElapsedMs: number, aBalayer: number, caden
   return Math.min(aBalayer, Math.max(0, tombes));
 }
 
+/**
+ * La forme des tuiles de figure, pour ce nombre de personnes ENCORE EN LICE.
+ *
+ * Elle suit les survivants et non le plafond, et c'est tout le propos : la
+ * sous-grille comptait deux ou trois colonnes FIXES quel que soit le monde
+ * restant, donc à six joueurs six tuiles de 56 px flottaient dans une colonne
+ * de 184 px, pour une figure de 18 px et un nom de 8 px. Ici le champ qui se
+ * vide fait grandir les figures, et le palier change de FORME plutôt que de
+ * seule taille — trois formes franches se dessinent et se testent, une
+ * interpolation ne se teste pas.
+ *
+ * - `portrait` — une par rangée, la figure en grand à côté de son nom et de ses
+ *   cœurs. Jusqu'à douze, c'est ce qui remplit la colonne sans vide.
+ * - `carte` — trois par rangée, nom et cœurs sous la figure.
+ * - `pastille` — quatre par rangée, la figure seule et trois pastilles de vie.
+ *   Le nom ne se lit plus à cette taille : il reste dans `title` et
+ *   `aria-label`, comme il le faisait déjà sur la bande des écrans étroits.
+ *
+ * Un effectif nul ou négatif rend `portrait` : zéro est un cas réel — une
+ * royale peut finir sans personne debout — et l'écran se dessine quand même.
+ *
+ * LE PALIER SE CALCULE AU DÉPART D'UNE QUESTION et ne bouge pas pendant
+ * qu'elle court : la promotion des survivantes se joue sur la grille, entre
+ * deux questions, là où le mouvement est attendu.
+ */
+export type PalierDeRoyale = "portrait" | "carte" | "pastille";
+
+export function palierDeRoyale(enLice: number): PalierDeRoyale {
+  const n = Math.max(0, Math.trunc(enLice));
+  if (n <= 12) return "portrait";
+  if (n <= 28) return "carte";
+  return "pastille";
+}
+
+/**
+ * Où en est une question de royale — et donc ce que l'écran montre.
+ *
+ * Quatre temps, dans cet ordre, tous dérivés de la MÊME horloge que le chrono
+ * (voir `ancreDeRoyale`) : deux temps tirés de deux horloges dériveraient, et
+ * la grille finirait de balayer après le départ du chrono.
+ *
+ * 1. `revelation` — la bonne réponse du tour qui vient de fermer. C'est la
+ *    fenêtre où `balayageElapsedMs` est NÉGATIF : le serveur date la question
+ *    suivante en réservant `DUREE_DE_REVELATION_MS` avant le balayage, donc ce
+ *    champ part sous zéro et le franchit quand la grille commence. Aucune
+ *    constante n'est relue ici — la fenêtre EST le signe du nombre, ce qui la
+ *    rend impossible à désaccorder du serveur.
+ * 2. `grille` — le balayage, une figure après l'autre.
+ * 3. `lecture` — l'énoncé suivant, posé, chrono pas encore parti.
+ * 4. `reponse` — les propositions sont jouables.
+ *
+ * `dureeBalayageMs` À ZÉRO COUPE LES DEUX PREMIERS, et ce n'est pas un cas
+ * limite : c'est l'état vivant, sans résolution en main, donc sans tour à
+ * rejouer. Sans cette garde, la première question d'une partie s'ouvrirait sur
+ * une grille vide et une révélation sans réponse à révéler.
+ */
+export type TempsDeRoyale = "revelation" | "grille" | "lecture" | "reponse";
+
+export function tempsDeRoyale(elapsedMs: number, balayageElapsedMs: number, dureeBalayageMs: number): TempsDeRoyale {
+  if (dureeBalayageMs > 0) {
+    if (balayageElapsedMs < 0) return "revelation";
+    if (balayageElapsedMs < dureeBalayageMs) return "grille";
+  }
+  return elapsedMs < 0 ? "lecture" : "reponse";
+}
+
 /** Une ligne de la grille d'avatars, qu'elle vienne d'une résolution ou de l'état vivant. */
 export interface LigneDeGrilleRoyale {
   username: string;

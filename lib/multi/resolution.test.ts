@@ -11,6 +11,7 @@ import { DEPART_DU_REVEAL_MS, plafondDe } from "./regles";
 import { lireResolution, tourDemande } from "./resolution";
 import {
   AVANCE_DU_MENEUR_MS,
+  DUREE_DE_REVELATION_MS,
   dureeDuBalayage,
   GIGUE_DE_CHARNIERE_MS,
   gigueDeCharniere,
@@ -138,14 +139,19 @@ describe("la résolution d'un tour", () => {
         `le chrono servi (${r.suite.timerSeconds} s) n'est pas étiré au-delà de celui du salon (${apres.timerSeconds} s)`,
       );
     }
-    // Négatif jusqu'à une seconde, et c'est la convention : le départ de la
-    // question suivante est arrondi à la seconde pleine par nextWholeSecond,
-    // et l'ancre du balayage est ce départ moins la lecture et le balayage.
-    // Le client attend donc ce reliquat au lieu de rattraper — mieux vaut un
-    // souffle immobile qu'une grille qui démarre en cours de route.
+    // NÉGATIF D'UNE RÉVÉLATION, et c'est le signal qui la déclenche : le départ
+    // de la question suivante réserve DUREE_DE_REVELATION_MS avant le balayage
+    // (jeu.ts), tandis que l'ancre du balayage est ce départ moins la lecture et
+    // le balayage seulement. Ce champ part donc à -DUREE_DE_REVELATION_MS et
+    // franchit zéro quand la grille commence — c'est son SIGNE que `tempsDeRoyale`
+    // lit pour montrer la bonne réponse, et rien qu'un client ait à relire.
+    //
+    // La seconde de marge en dessous est le reliquat d'arrondi de
+    // nextWholeSecond : le client attend ce souffle immobile au lieu de
+    // rattraper, plutôt qu'une grille qui démarre en cours de route.
     assert.ok(
-      r.balayageElapsedMs > -1_000 && r.balayageElapsedMs < 1_000,
-      `le balayage est daté à ${r.balayageElapsedMs} ms`,
+      r.balayageElapsedMs > -(DUREE_DE_REVELATION_MS + 1_000) && r.balayageElapsedMs <= -DUREE_DE_REVELATION_MS + 1,
+      `le balayage est daté à ${r.balayageElapsedMs} ms, hors de la fenêtre de révélation attendue`,
     );
   });
 
@@ -296,7 +302,13 @@ describe("la résolution d'un tour", () => {
     if (lu.quoi !== "pas-encore") return assert.fail(`attendu « pas encore », reçu ${lu.quoi}`);
 
     const gigue = gigueDeCharniere(id, 0, INVITE, false);
-    const plafond = limite + MARGE_DE_CHARNIERE_MS + gigue + dureeDuBalayage(plafondDe("royale")) + LECTURE_MAX_MS;
+    const plafond =
+      limite +
+      MARGE_DE_CHARNIERE_MS +
+      gigue +
+      DUREE_DE_REVELATION_MS +
+      dureeDuBalayage(plafondDe("royale")) +
+      LECTURE_MAX_MS;
     assert.equal(
       lu.dansMs,
       plafond,
