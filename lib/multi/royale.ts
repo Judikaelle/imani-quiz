@@ -164,3 +164,26 @@ export const MARGE_ROYALE = 5;
 export function fautRallonger(nbQuestions: number, suivante: number, marge = MARGE_ROYALE): boolean {
   return nbQuestions - suivante <= marge;
 }
+
+/**
+ * Le pas du balayage : un avatar toutes les 250 ms.
+ *
+ * Ici, et à un seul endroit. Le serveur s'en sert pour dater la question
+ * suivante, le client pour jouer la grille : deux valeurs qui divergeraient
+ * feraient partir le chrono pendant que les figures tombent encore.
+ */
+export const CADENCE_DU_BALAYAGE_MS = 250;
+
+/**
+ * Combien de temps la grille met à se révéler, pour ce nombre d'avatars.
+ *
+ * Douze secondes et demie à cinquante, et la durée raccourcit d'elle-même à
+ * mesure que le champ se vide — c'est le spectacle qui s'accélère quand il ne
+ * reste plus grand monde, sans rien à régler pour ça.
+ *
+ * Même contrat que lectureDe : pure, appelée des deux côtés, les deux
+ * tombent sur le même instant sans avoir à se parler.
+ */
+export function dureeDuBalayage(aBalayer: number, cadenceMs: number = CADENCE_DU_BALAYAGE_MS): number {
+  return Math.max(0, Math.trunc(aBalayer)) * cadenceMs;
+}
