@@ -222,6 +222,10 @@ export const CHANGELOG: Release[] = [
         kind: "changement",
         text: "Outillage&nbsp;: **le panneau de question partagé (`TourDeQuestion`) sait maintenant taire trois choses que la royale n'a pas**&nbsp;— un total de questions (le tampon rallonge la liste en cours de partie, un «&nbsp;4/50&nbsp;» ferait reculer la barre sous les yeux du joueur), la certitude (la royale n'en mise pas), et donc les deux phrases qui n'existent qu'à cause d'elle&nbsp;— une saignée en points, que la royale n'a pas, et «&nbsp;la question reste ouverte&nbsp;», qu'elle ferme au chrono. Le composant sait aussi fermer les propositions une avance choisie sur l'échéance plutôt qu'à la seule certitude&nbsp;: la marge que `lib/multi/royale.ts` réservait déjà à «&nbsp;l'écran, pas ce fichier&nbsp;» pour qu'une réponse partie à l'heure mais arrivée en retard ne coûte pas une vie. Les trois sont des props optionnelles&nbsp;: les deux écrans qui utilisent déjà ce panneau — duel et Multijoueur classique — ne les passent pas, et rien n'y change. Rien d'encore visible en jouant&nbsp;: aucun écran de royale ne les branche encore. Rien à migrer.",
       },
+      {
+        kind: "correctif",
+        text: "**« Rejoindre » sans code ne peut plus t'asseoir dans une partie d'un autre mode.** La recherche de la dernière salle ouverte ne regardait pas le mode de jeu&nbsp;: avec un Battle Royale ouvert quelque part, quelqu'un qui demandait une partie à plusieurs pouvait tomber dedans, et l'inverse. Le défaut était déjà écrit&nbsp;; il dormait en attendant la première royale. Outillage, au passage&nbsp;: les vies initiales sont désormais bornées comme les autres réglages de création, et un mode de jeu inconnu ne peut plus ouvrir un salon sans plafond — une création est une adresse qu'on peut appeler avec n'importe quelle valeur.",
+      },
     ],
   },
   {
