@@ -86,6 +86,92 @@ export function vainqueursRoyale(joueurs: JoueurRoyale[], elimineAuTour: Map<str
   return elimines.filter((u) => (elimineAuTour.get(u) ?? -1) === dernier);
 }
 
+/** Comment une royale s'est terminée pour quelqu'un. Trois issues, et pas deux. */
+export type SortFinalDeRoyale = "debout" | "elimine" | "parti";
+
+export interface RangDeRoyale {
+  username: string;
+  /**
+   * Le rang, à partir de 1, ex aequo partagés : deux éliminés de la même
+   * question portent le même rang, et le suivant reprend le compte là où
+   * l'effectif l'a laissé (1, 2, 2, 4). C'est le classement sportif ordinaire,
+   * et c'est ce que la fin d'une royale raconte — on ne départage pas deux
+   * personnes tombées sur la même question, il n'y a rien pour le faire.
+   */
+  rang: number;
+  sort: SortFinalDeRoyale;
+  /** L'index de la question qui l'a emporté. Null pour qui est debout, et pour qui est parti sans tomber. */
+  elimineAuTour: number | null;
+}
+
+/** L'ordre des trois groupes, et il n'est pas discutable : c'est le classement. */
+const ORDRE_DES_SORTS: Record<SortFinalDeRoyale, number> = { debout: 0, elimine: 1, parti: 2 };
+
+/**
+ * Le classement des cinquante, à la fin d'une royale.
+ *
+ * Un mode sans points a besoin d'un critère d'ordre, et il en existe un seul :
+ * **les survivants d'abord, puis les éliminés du plus tardif au plus tôt**
+ * (`elimineAuTour`) — exactement ce que `vainqueursRoyale` utilise déjà pour
+ * départager quand personne ne reste debout. Les deux fonctions doivent donc
+ * s'accorder sur le rang 1, dans les deux cas de figure : un test le vérifie
+ * plutôt que de laisser deux lectures du même critère dériver.
+ *
+ * TROIS GROUPES, ET LE TROISIÈME N'EST PAS UN OUBLI. Qui a fermé son onglet
+ * (`abandonne`) n'est ni debout ni éliminé : il est sorti de l'histoire.
+ * `survivants` comme `estElimine` l'excluent déjà tous les deux, donc le
+ * ranger avec l'un ou l'autre demanderait de contredire l'une de ces deux
+ * fonctions. Il passe en fin de classement, tous ex aequo : ce que ce
+ * classement mesure est le temps passé à table, et partir n'est pas un
+ * résultat. Le lire autrement ferait gagner une royale à qui a fermé son
+ * onglet à la première question avec ses trois vies intactes.
+ *
+ * `elimineAuTour` inconnu au sein des éliminés (une colonne restée nulle sur
+ * quelqu'un qui n'a plus de vie — la base porte l'historique, et ce cas ne
+ * devrait pas exister) se range en fin de groupe plutôt que de prendre la tête
+ * par la grâce d'un `?? -1` qui vaudrait « tombé avant tout le monde ». Le
+ * tri reste stable sur l'ordre d'arrivée dans la salle, celui de `joueurs`.
+ */
+export function classementRoyale(joueurs: JoueurRoyale[], elimineAuTour: Map<string, number>): RangDeRoyale[] {
+  const sortDe = (j: JoueurRoyale): SortFinalDeRoyale => (j.abandonne ? "parti" : estElimine(j) ? "elimine" : "debout");
+  const lignes = joueurs.map((j, arrivee) => {
+    const sort = sortDe(j);
+    return {
+      username: j.username,
+      sort,
+      // Debout, il n'y a pas de tour d'élimination à lire — et une colonne
+      // laissée derrière par une vie reprise puis rendue ne doit pas s'inviter.
+      elimineAuTour: sort === "debout" ? null : (elimineAuTour.get(j.username) ?? null),
+      arrivee,
+    };
+  });
+
+  lignes.sort((a, b) => {
+    if (a.sort !== b.sort) return ORDRE_DES_SORTS[a.sort] - ORDRE_DES_SORTS[b.sort];
+    if (a.sort === "elimine" && a.elimineAuTour !== b.elimineAuTour) {
+      if (a.elimineAuTour === null) return 1;
+      if (b.elimineAuTour === null) return -1;
+      return b.elimineAuTour - a.elimineAuTour;
+    }
+    return a.arrivee - b.arrivee;
+  });
+
+  // Les ex aequo : même groupe et même tour d'élimination, donc même rang.
+  // La clé est construite plutôt que comparée champ par champ pour qu'un
+  // quatrième sort ajouté un jour y entre sans rien casser.
+  const cleDExAequo = (l: (typeof lignes)[number]) => `${l.sort}:${l.sort === "elimine" ? l.elimineAuTour : ""}`;
+  let rang = 1;
+  let precedente: string | null = null;
+  return lignes.map((l, place) => {
+    const cle = cleDExAequo(l);
+    if (cle !== precedente) {
+      rang = place + 1;
+      precedente = cle;
+    }
+    return { username: l.username, rang, sort: l.sort, elimineAuTour: l.elimineAuTour };
+  });
+}
+
 /**
  * Une question de royale est-elle close ?
  *
