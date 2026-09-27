@@ -238,6 +238,10 @@ export const CHANGELOG: Release[] = [
         kind: "changement",
         text: "Outillage&nbsp;: **le gain annoncé du transport de la royale est mesuré, et il tient.** Le mode a enfin son parcours de bout en bout — une royale s'ouvre, s'assoit à dix, se lance, élimine et rend son classement&nbsp;; une autre vérifie qu'à zéro vie on reste bel et bien à table à regarder la suite&nbsp;; une troisième compte les requêtes au fil des questions, sur les deux rôles de la table, celui qui arbitre et celui qui ne fait que lire. Le compte annoncé — 3,2 requêtes par seconde à cinquante joueurs, là où le mode en demandait cinquante-trois — n'avait jamais été observé&nbsp;: refait à la main trois fois, jamais joué. Le voici mesuré à deux requêtes par joueur et par question, exactement ce qu'il supposait, soit 3,17 par seconde à cinquante. Un supplément apparaît, d'une requête par personne et par partie, au passage du salon à la première question&nbsp;: la charge du salon arrive une seconde trop tôt pour la charnière visée, et c'est écrit tel quel dans le code. Trois choses restent hors de portée d'un parcours et se regardent donc à l'œil&nbsp;: la synchronie du balayage d'un écran à l'autre, les onze secondes d'écran immobile quand chacun a répondu vite, et l'allure des animations — nos navigateurs de parcours n'ont pas les polices d'emoji et affichent des carrés. Rien à migrer.",
       },
+      {
+        kind: "ajout",
+        text: "**Le Battle Royale a sa tuile, entre le Multijoueur et l'Entraînement.** Jusqu'ici, seul un lien direct y menait&nbsp;; c'est la première fois qu'on peut le trouver en jouant. Insérée entre les deux tuiles existantes plutôt qu'en tête&nbsp;: `data-gamepad-default` reste sur le Multijoueur, et la manette continue de s'y poser en arrivant sur Jouer plutôt que de glisser sur le mode qui vient de s'ajouter.",
+      },
     ],
   },
   {
