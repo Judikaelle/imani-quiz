@@ -218,6 +218,10 @@ export const CHANGELOG: Release[] = [
         kind: "changement",
         text: "Outillage&nbsp;: **l'écran du Battle Royale a maintenant ses règles pures, hors React**&nbsp;— le prochain délai de sondage, l'adresse à interroger, l'avancement du balayage, et une ligne de grille commune aux spectateurs comme aux joueurs actifs. Ce dépôt n'a aucun harnais de rendu React&nbsp;: c'est le seul endroit de cet écran où un rouge sera jamais visible, d'où l'extraire avant le composant plutôt qu'après. Le défaut que ce chantier venait attraper&nbsp;: une charge «&nbsp;pas encore arbitré&nbsp;» ne porte aucun `elapsedMs`, et la confondre avec une résolution rend un délai `NaN`, que la garde des charnières convertit en son plafond de secours (8&nbsp;s) sans un mot&nbsp;— rien ne plante, le mode devient juste trois fois plus bavard, à un rythme qui ressemble à un fonctionnement normal. Rien d'encore jouable&nbsp;: le composant suit. Rien à migrer.",
       },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **le panneau de question partagé (`TourDeQuestion`) sait maintenant taire trois choses que la royale n'a pas**&nbsp;— un total de questions (le tampon rallonge la liste en cours de partie, un «&nbsp;4/50&nbsp;» ferait reculer la barre sous les yeux du joueur), la certitude (la royale n'en mise pas), et donc les deux phrases qui n'existent qu'à cause d'elle&nbsp;— une saignée en points, que la royale n'a pas, et «&nbsp;la question reste ouverte&nbsp;», qu'elle ferme au chrono. Le composant sait aussi fermer les propositions une avance choisie sur l'échéance plutôt qu'à la seule certitude&nbsp;: la marge que `lib/multi/royale.ts` réservait déjà à «&nbsp;l'écran, pas ce fichier&nbsp;» pour qu'une réponse partie à l'heure mais arrivée en retard ne coûte pas une vie. Les trois sont des props optionnelles&nbsp;: les deux écrans qui utilisent déjà ce panneau — duel et Multijoueur classique — ne les passent pas, et rien n'y change. Rien d'encore visible en jouant&nbsp;: aucun écran de royale ne les branche encore. Rien à migrer.",
+      },
     ],
   },
   {
