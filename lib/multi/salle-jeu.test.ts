@@ -82,10 +82,25 @@ describe("creerPartie — des réglages bornés", () => {
 });
 
 /**
- * Les bots d'une royale, et c'est le verrou du mode : sans cinquante à table,
- * aucun parcours ne peut éprouver l'écran, et personne ne réunira cinquante
- * personnes pour vérifier un correctif.
+ * Un `mode` que le jeu ne connaît pas, à la création.
+ *
+ * Un seul test, et c'est délibéré : le repli de `plafondDe` protège déjà
+ * TOUT ce qui se compte (le plafond du salon, les bornes de bots, l'entrée),
+ * et son propre test unitaire l'épingle en l'appelant directement. Les tests
+ * d'entrée et de bots écrits ici passaient donc au vert sans ce correctif-ci
+ * — mesuré — et ont été retirés plutôt que de rassurer pour rien.
+ *
+ * Ce qu'il reste à garder est la VALEUR ÉCRITE, que rien d'autre ne couvre :
+ * sans normalisation à la création, le mot inventé s'installe dans la colonne
+ * pour la vie de la partie.
  */
+describe("creerPartie — un mode que le jeu ne connaît pas", () => {
+  it("l'écrit `classique` en base, pour que rien en aval n'ait à le rattraper", async () => {
+    const { id } = await creerPartie(HOTE, { count: 3, mode: "royale-bis" as never });
+    assert.equal((await lirePartie(id)).modeDeJeu, "classique");
+  });
+});
+
 describe("creerPartie — les exemplaires de bots d'une royale", () => {
   it("assoit cinquante joueurs, l'hôte et quarante-neuf bots", async () => {
     const { id } = await creerPartie(HOTE, { count: 3, mode: "royale", bots: 49 });
