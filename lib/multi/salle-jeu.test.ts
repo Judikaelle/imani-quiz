@@ -4,6 +4,7 @@ import { and, eq } from "drizzle-orm";
 import type { DrizzleDb } from "@/lib/db/client";
 import { partie, partieJoueur, partieReponse } from "@/lib/db/schema";
 import { useTestDb } from "@/lib/test-support/db";
+import { BORNES } from "@/lib/duel/bornes";
 import { DUEL_STAKE_GRACE_SECONDS, nextWholeSecond } from "@/lib/duel/chrono";
 import { lectureDe } from "@/lib/duel/lecture";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
@@ -11,9 +12,9 @@ import { questionTimerSeconds } from "@/lib/duel/scoring";
 import { CARACTERES, caractereDe, estBot, usernameDuBot } from "./bots";
 import { etatDePartiePourLecteur } from "./etat";
 import { arbitrerPartie, miserMulti, repondreMulti } from "./jeu";
-import { MULTI_MAX_JOUEURS, plafondDe } from "./regles";
+import { type ModeDePartie, MULTI_MAX_JOUEURS, plafondDe } from "./regles";
 import { dureeDuBalayage, REPLI_D_ARBITRAGE_ROYALE_MS } from "./royale";
-import { creerPartie, lancerPartie, membreDe, quitterPartie, rejoindrePartie } from "./salle";
+import { creerPartie, lancerPartie, membreDe, quitterPartie, rejoindreDernierePartie, rejoindrePartie } from "./salle";
 
 /**
  * Le salon et le jeu d'une partie à plusieurs, contre une vraie base.
@@ -118,6 +119,37 @@ describe("creerPartie — les exemplaires de bots d'une royale", () => {
   });
 });
 
+describe("un salon en mode inconnu n'ouvre pas un plafond illimité", () => {
+  it("n'accepte pas plus de joueurs que le classique — le cinquième trou, trouvé après le brief", async () => {
+    // creerPartieAction est une action serveur : rien ne l'empêche d'être
+    // appelée avec un `mode` que ModeDePartie ne prévoit pas. Avant le
+    // correctif, `plafondDe(mode)` rendait `undefined` et
+    // `joueurs.length >= undefined` ne fermait jamais la porte.
+    const modeInconnu = "n'importe-quoi" as unknown as ModeDePartie;
+    const { id, code } = await creerPartie(HOTE, { count: 3, mode: modeInconnu });
+    await Promise.all(Array.from({ length: 14 }, (_, i) => rejoindrePartie(code, `demo:M${i}|w${i}${i}${i}`)));
+    const assis = await db.select().from(partieJoueur).where(eq(partieJoueur.partieId, id)).all();
+    assert.equal(assis.length, plafondDe("classique"), "un mode inconnu a laissé asseoir plus que le classique");
+  });
+});
+
+describe("creerPartie — viesInitiales bornées", () => {
+  it("borne les vies distribuées comme count et bots — pas seulement au sol", async () => {
+    // `Math.max(1, options.viesInitiales ?? 3)` laissait passer 9 999 tel
+    // quel : la création est une action serveur (voir le commentaire de
+    // BORNES dans lib/duel/bornes.ts), et une royale à 9 999 vies n'en est
+    // plus une.
+    const { id } = await creerPartie(HOTE, { count: 3, mode: "royale", viesInitiales: 9999 });
+    const p = (await db.select().from(partie).where(eq(partie.id, id)).get())!;
+    assert.equal(p.viesInitiales, BORNES.vies.max);
+    const assis = await db.select().from(partieJoueur).where(eq(partieJoueur.partieId, id)).all();
+    assert.ok(
+      assis.every((j) => j.vies === BORNES.vies.max),
+      `vies distribuées hors bornes : ${assis.map((j) => j.vies).join(", ")}`,
+    );
+  });
+});
+
 describe("le salon — huit places, pas une de plus", () => {
   it("ne laisse pas deux arrivées simultanées dépasser huit", async () => {
     const { id, code } = await creerPartie(HOTE, { count: 3, bots: MULTI_MAX_JOUEURS - 2 });
@@ -126,6 +158,30 @@ describe("le salon — huit places, pas une de plus", () => {
     await Promise.all(["demo:A|a1", "demo:B|b2", "demo:C|c3"].map((u) => rejoindrePartie(code, u)));
     const assis = await db.select().from(partieJoueur).where(eq(partieJoueur.partieId, id)).all();
     assert.equal(assis.length, MULTI_MAX_JOUEURS);
+  });
+});
+
+describe("rejoindreDernierePartie connaît le mode", () => {
+  it("range chacun dans le salon de son mode — une royale et une classique ouvertes en même temps", async () => {
+    // Le test qui prouve quelque chose : une seule partie ouverte ne
+    // distingue rien, puisque sans filtre elle serait de toute façon la
+    // seule candidate. Il en faut deux à la fois, une de chaque mode.
+    //
+    // D'autres tests de ce fichier laissent des salons `waiting` derrière eux
+    // (créés sans être lancés). `created_at` est à la seconde (`unixepoch()`),
+    // donc à égalité avec les deux salons d'ici — et rien ne garantit alors
+    // que `desc(created_at)` les place devant. On referme ce qui traîne pour
+    // que les deux salons de ce test soient les seuls candidats.
+    await db.update(partie).set({ status: "abandoned" as const }).where(eq(partie.status, "waiting")).run();
+
+    const { id: idRoyale } = await creerPartie(HOTE, { count: 3, mode: "royale" });
+    const { id: idClassique } = await creerPartie("demo:Louise|ddd444", { count: 3 });
+
+    const versLaRoyale = await rejoindreDernierePartie("demo:Zoe|eee555", "royale");
+    const versLaClassique = await rejoindreDernierePartie("demo:Theo|fff666", "classique");
+
+    assert.deepEqual(versLaRoyale, { id: idRoyale }, "un « Rejoindre » sans code, en royale, a atterri ailleurs");
+    assert.deepEqual(versLaClassique, { id: idClassique }, "un « Rejoindre » sans code, en classique, a atterri ailleurs");
   });
 });
 
@@ -411,6 +467,23 @@ describe("l'état dit les vies", () => {
     if (lu.quoi !== "etat") return assert.fail(`lecture refusée : ${lu.quoi}`);
     assert.equal(lu.etat.jeSuisElimine, false);
     assert.equal(lu.etat.joueurs.find((j) => j.username === INVITE)?.elimine, false);
+  });
+});
+
+describe("l'état dit le mode de JEU, pas seulement le type de question", () => {
+  it("dit royale pour une royale", async () => {
+    const { id } = await royaleLancee(2);
+    const lu = await etatDePartiePourLecteur(id, INVITE);
+    if (lu.quoi !== "etat") return assert.fail(`lecture refusée : ${lu.quoi}`);
+    assert.equal(lu.etat.modeDeJeu, "royale");
+  });
+
+  it("dit classique pour une partie rapide — et `mode` reste le type de question, sans rapport", async () => {
+    const { id } = await partieLancee();
+    const lu = await etatDePartiePourLecteur(id, INVITE);
+    if (lu.quoi !== "etat") return assert.fail(`lecture refusée : ${lu.quoi}`);
+    assert.equal(lu.etat.modeDeJeu, "classique");
+    assert.equal(lu.etat.mode, "qcm");
   });
 });
 

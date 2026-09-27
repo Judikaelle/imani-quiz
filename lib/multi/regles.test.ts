@@ -6,6 +6,7 @@ import {
   deciderEntreeMulti,
   doitArbitrerMulti,
   meneurDe,
+  type ModeDePartie,
   MULTI_MAX_JOUEURS,
   partieSArreteApresDepart,
   piedDuClassement,
@@ -278,5 +279,27 @@ describe("le plafond de joueurs", () => {
       quoi: "prendre-une-place",
     });
     assert.deepEqual(deciderEntreeMulti({ status: "waiting" }, table, "nouveau", "classique"), { quoi: "complet" });
+  });
+
+  it("rend le plafond du classique pour un mode qu'il ne connaît pas", () => {
+    // La création est une action serveur : un mode inventé y arrive aussi
+    // facilement qu'un chrono à zéro. Sans ce filet, `PLAFONDS[mode]` rend
+    // `undefined`, et `joueurs.length >= undefined` est faux quel que soit
+    // l'effectif — la garde de `deciderEntreeMulti` ne garde alors plus rien.
+    // Le classique est le repli : le pire qu'un mode inconnu puisse faire est
+    // de se comporter comme le mode le plus contraint, jamais l'inverse.
+    const inconnu = "n'importe-quoi" as unknown as ModeDePartie;
+    assert.equal(plafondDe(inconnu), plafondDe("classique"));
+  });
+});
+
+describe("rejoindre sans code, et le plafond du mode", () => {
+  it("salleOuverte respecte le plafond du mode, pas celui du classique", () => {
+    // Neuf joueurs : complet en classique (huit), encore ouvert en royale
+    // (cinquante). Sans le mode, `salleOuverte` gardait `MULTI_MAX_JOUEURS`
+    // écrit en dur, et une royale à neuf passait pour pleine.
+    const neuf = Array.from({ length: 9 }, (_, i) => `j${i}`);
+    assert.equal(salleOuverte([{ id: "royale", joueurs: neuf }], "moi", "royale"), "royale");
+    assert.equal(salleOuverte([{ id: "classique", joueurs: neuf }], "moi", "classique"), null);
   });
 });
