@@ -330,11 +330,15 @@ function BandeDeRoyale({ figures, monUsername }: { figures: FigureDeRoyale[]; mo
  */
 function BandeDesSorties({ figures }: { figures: FigureDeRoyale[] }) {
   return (
-    <div className="flex items-center gap-3 px-4" data-colonne="sorties">
-      <span className="shrink-0 text-[0.6rem] font-black uppercase tracking-widest text-muted-foreground">
-        Sorties
-      </span>
-      <ul aria-label="Les figures sorties du jeu" className="flex min-w-0 flex-grow flex-wrap items-center gap-1">
+    <div className="flex flex-col items-center gap-1.5 px-4 pt-2" data-colonne="sorties">
+      {/* TOUT EN BAS ET CENTRÉE. Elle était collée à gauche derrière son
+          étiquette, ce qui en faisait une ligne de plus à lire au lieu d'une
+          rangée qu'on embrasse d'un coup d'œil. */}
+      <span className="text-[0.6rem] font-black uppercase tracking-widest text-muted-foreground">Sorties</span>
+      <ul
+        aria-label="Les figures sorties du jeu"
+        className="flex max-w-full flex-wrap items-center justify-center gap-1"
+      >
         {figures.map((f) => {
           const nom = playerName(f.ligne.username);
           const etat = etatDeLaFigure(f);
