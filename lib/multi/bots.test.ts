@@ -11,8 +11,13 @@ import {
   placesDeBots,
   planDuBot,
   prochainBot,
+  USURE_MIN_DES_BOTS,
+  usureDesBots,
   usernameDuBot,
 } from "./bots";
+
+/** L'effectif d'une table pleine : l'usure n'y change rien, c'est le cas d'avant. */
+const PLEINE = 50;
 import { plafondDe } from "./regles";
 
 const LIMITE = 15_000;
@@ -25,7 +30,7 @@ const question = (id: string) => ({ id, answer: "Canberra", choices: ["Sydney", 
 
 describe("les bots du Multijoueur", () => {
   it("décident toujours la même chose pour la même question — l'arbitre les rejoue chaque seconde", () => {
-    for (const c of CARACTERES) assert.deepEqual(planDuBot(c.id, 1, "p1", "q7", LIMITE), planDuBot(c.id, 1, "p1", "q7", LIMITE));
+    for (const c of CARACTERES) assert.deepEqual(planDuBot(c.id, 1, "p1", "q7", LIMITE, PLEINE), planDuBot(c.id, 1, "p1", "q7", LIMITE, PLEINE));
   });
 
   it("ne dépassent jamais le chrono, même au plus court : un bot ne paie pas de saignée", () => {
@@ -33,7 +38,7 @@ describe("les bots du Multijoueur", () => {
     for (const limite of [10_000, LIMITE])
       for (const c of CARACTERES)
         for (const q of QUESTIONS) {
-          const p = planDuBot(c.id, 1, "p1", q, limite);
+          const p = planDuBot(c.id, 1, "p1", q, limite, PLEINE);
           assert.ok(p.answeredAtMs < limite, `${c.id} sur ${q} à ${limite} ms : ${p.answeredAtMs} ms`);
         }
   });
@@ -42,14 +47,14 @@ describe("les bots du Multijoueur", () => {
     const pieges = QUESTIONS.filter(estUnPiege);
     assert.ok(pieges.length > 10, "il faut des pièges pour le vérifier");
     for (const q of pieges)
-      for (const c of CARACTERES) assert.equal(planDuBot(c.id, 1, "p1", q, LIMITE).correct, c.id === "circuit", `${c.id} sur ${q}`);
+      for (const c of CARACTERES) assert.equal(planDuBot(c.id, 1, "p1", q, LIMITE, PLEINE).correct, c.id === "circuit", `${c.id} sur ${q}`);
   });
 
   it("les moutons qui se trompent se retrouvent sur la même mauvaise réponse", () => {
     let ensemble = 0;
     for (const q of QUESTIONS) {
-      const b = planDuBot("boulon", 1, "p1", q, LIMITE);
-      const o = planDuBot("octet", 1, "p1", q, LIMITE);
+      const b = planDuBot("boulon", 1, "p1", q, LIMITE, PLEINE);
+      const o = planDuBot("octet", 1, "p1", q, LIMITE, PLEINE);
       if (b.correct || o.correct) continue;
       assert.equal(choixDuBot(b, "boulon", 1, "p1", question(q)), choixDuBot(o, "octet", 1, "p1", question(q)));
       ensemble++;
@@ -60,14 +65,14 @@ describe("les bots du Multijoueur", () => {
   it("une erreur n'est jamais la bonne réponse", () => {
     for (const c of CARACTERES)
       for (const q of QUESTIONS) {
-        const p = planDuBot(c.id, 1, "p1", q, LIMITE);
+        const p = planDuBot(c.id, 1, "p1", q, LIMITE, PLEINE);
         if (!p.correct) assert.notEqual(choixDuBot(p, c.id, 1, "p1", question(q)), "Canberra");
       }
   });
 
   it("Pixel talonne Bip de moins d'une seconde : de quoi faire des photo-finish", () => {
     for (const q of QUESTIONS) {
-      const ecart = planDuBot("pixel", 1, "p1", q, LIMITE).answeredAtMs - planDuBot("bip", 1, "p1", q, LIMITE).answeredAtMs;
+      const ecart = planDuBot("pixel", 1, "p1", q, LIMITE, PLEINE).answeredAtMs - planDuBot("bip", 1, "p1", q, LIMITE, PLEINE).answeredAtMs;
       assert.ok(ecart > 0 && ecart < 1_000, `${q} : ${ecart} ms`);
     }
   });
@@ -78,7 +83,7 @@ describe("les bots du Multijoueur", () => {
     // avec le même verdict et la même certitude : sept comportements pour
     // cinquante joueurs, et le projecteur n'a plus rien à raconter.
     for (const c of CARACTERES) {
-      const heures = new Set(EXEMPLAIRES.map((n) => planDuBot(c.id, n, "p1", "q7", LIMITE).answeredAtMs));
+      const heures = new Set(EXEMPLAIRES.map((n) => planDuBot(c.id, n, "p1", "q7", LIMITE, PLEINE).answeredAtMs));
       assert.equal(heures.size, EXEMPLAIRES.length, `${c.id} : ${[...heures].join(", ")}`);
     }
   });
@@ -86,7 +91,7 @@ describe("les bots du Multijoueur", () => {
   it("chaque exemplaire garde son caractère : Pixel 3 talonne Bip 3, pas le premier Bip", () => {
     for (const n of EXEMPLAIRES)
       for (const q of QUESTIONS) {
-        const ecart = planDuBot("pixel", n, "p1", q, LIMITE).answeredAtMs - planDuBot("bip", n, "p1", q, LIMITE).answeredAtMs;
+        const ecart = planDuBot("pixel", n, "p1", q, LIMITE, PLEINE).answeredAtMs - planDuBot("bip", n, "p1", q, LIMITE, PLEINE).answeredAtMs;
         assert.ok(ecart > 0 && ecart < 1_000, `Pixel ${n} sur ${q} : ${ecart} ms`);
       }
   });
@@ -97,8 +102,8 @@ describe("les bots du Multijoueur", () => {
     let ensemble = 0;
     let distincts = 0;
     for (const q of QUESTIONS) {
-      const un = planDuBot("bip", 1, "p1", q, LIMITE);
-      const deux = planDuBot("bip", 2, "p1", q, LIMITE);
+      const un = planDuBot("bip", 1, "p1", q, LIMITE, PLEINE);
+      const deux = planDuBot("bip", 2, "p1", q, LIMITE, PLEINE);
       if (un.correct || deux.correct) continue;
       ensemble++;
       if (choixDuBot(un, "bip", 1, "p1", question(q)) !== choixDuBot(deux, "bip", 2, "p1", question(q))) distincts++;
@@ -111,8 +116,8 @@ describe("les bots du Multijoueur", () => {
   });
 
   it("Watt parie toujours à fond, et Rouille est le seul à laisser passer des questions", () => {
-    for (const q of QUESTIONS) assert.equal(planDuBot("watt", 1, "p1", q, LIMITE).confidence, "certain");
-    const silences = (id: (typeof CARACTERES)[number]["id"]) => QUESTIONS.filter((q) => !planDuBot(id, 1, "p1", q, LIMITE).repond).length;
+    for (const q of QUESTIONS) assert.equal(planDuBot("watt", 1, "p1", q, LIMITE, PLEINE).confidence, "certain");
+    const silences = (id: (typeof CARACTERES)[number]["id"]) => QUESTIONS.filter((q) => !planDuBot(id, 1, "p1", q, LIMITE, PLEINE).repond).length;
     assert.ok(silences("rouille") > 20);
     for (const c of CARACTERES) if (c.id !== "rouille") assert.equal(silences(c.id), 0, c.id);
   });
@@ -206,5 +211,57 @@ describe("les bots, sur le sondage de l'arbitre", () => {
 
   it("personne, quand tous ceux dont c'est l'heure ont répondu", () => {
     assert.deepEqual(botsQuiRepondent(bots, new Set(["bot:bip", "bot:watt"]), 5_000), []);
+  });
+});
+
+describe("l'usure des bots quand le champ se vide", () => {
+  it("ne change rien tant que la table est fournie", () => {
+    // Une royale à cinquante se joue exactement comme avant : l'usure n'est pas
+    // un rééquilibrage des caractères, c'est une pression de fin de partie.
+    assert.equal(usureDesBots(50), 1);
+    assert.equal(usureDesBots(12), 1);
+  });
+
+  it("monte à mesure qu'il reste peu de monde", () => {
+    assert.ok(usureDesBots(8) < 1);
+    assert.ok(usureDesBots(4) < usureDesBots(8));
+    assert.ok(usureDesBots(2) < usureDesBots(4));
+  });
+
+  it("ne descend jamais sous son plancher, ni au-dessus de un", () => {
+    for (const n of [-5, 0, 1, 2, 3, 7, 13, 50, 500]) {
+      const u = usureDesBots(n);
+      assert.ok(u >= USURE_MIN_DES_BOTS && u <= 1, `${n} en lice donne ${u}`);
+    }
+  });
+
+  it("fait douter même celui qui ne tombe pas dans les pièges", () => {
+    // LE POINT DE TOUT CECI. Circuit réussit 88 % des questions et les pièges
+    // l'AIDENT : à trois bots dont lui, neuf vies mettaient six questions à
+    // brûler, et on regardait. L'usure le touche comme les autres.
+    const q = (enLice: number) =>
+      planDuBot("circuit", 1, "p", "q-circuit-usure", 15_000, enLice);
+    const aTablePleine = q(50);
+    const aTroisEnLice = q(3);
+    assert.equal(aTablePleine.repond, aTroisEnLice.repond, "il répond toujours : c'est son caractère");
+    // Le tirage est le même — seule la barre a bougé.
+    assert.ok(
+      aTablePleine.correct || !aTroisEnLice.correct,
+      "l'usure ne peut que rendre une réponse fausse, jamais juste",
+    );
+  });
+
+  it("ne rend jamais juste une réponse qui était fausse, quel que soit le caractère", () => {
+    // L'invariante qui dit que l'usure est bien une usure : elle abaisse une
+    // barre, elle ne redistribue rien.
+    for (const id of ["bip", "pixel", "boulon", "octet", "watt", "circuit", "rouille"] as const) {
+      for (let q = 0; q < 40; q++) {
+        const plein = planDuBot(id, 1, "p", `q${q}`, 15_000, 50);
+        const rare = planDuBot(id, 1, "p", `q${q}`, 15_000, 2);
+        if (!plein.correct) {
+          assert.equal(rare.correct, false, `${id} sur q${q} : faux à cinquante, juste à deux`);
+        }
+      }
+    }
   });
 });

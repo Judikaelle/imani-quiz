@@ -201,6 +201,39 @@ export interface PlanDuBot {
 /** Une question sur cinq est un piège : tous les bots tombent dans le panneau, sauf le prudent. */
 const PART_DE_PIEGES = 0.2;
 
+/** Ce que l'usure ne dépasse jamais : à ce point, un bot se trompe deux fois sur trois. */
+export const USURE_MIN_DES_BOTS = 0.45;
+
+/** Au-dessus de cet effectif, l'usure ne joue pas : la royale se joue comme avant. */
+const EFFECTIF_SANS_USURE = 12;
+
+/**
+ * Ce qui reste de l'assurance d'un bot quand il ne reste plus grand monde.
+ *
+ * LA FIN DE PARTIE TRAÎNAIT, et c'est de l'arithmétique plutôt qu'un défaut :
+ * trois bots avec jusqu'à trois vies font neuf vies à brûler, et les
+ * caractères réussissent de 30 % (Boulon) à 88 % (Circuit, que les pièges
+ * AIDENT). À une vie et demie perdue par question, il fallait six questions
+ * pour finir — six questions qu'on regarde sans pouvoir rien y faire quand on
+ * est soi-même sorti.
+ *
+ * L'usure abaisse la barre de réussite de chacun à mesure que le champ se
+ * vide : pleine au-dessus de douze en lice, elle descend jusqu'à
+ * `USURE_MIN_DES_BOTS` à deux. Ce n'est pas un rééquilibrage des caractères —
+ * une royale à cinquante se joue exactement comme avant — c'est une pression
+ * de fin de partie, celle que le cercle qui se referme joue ailleurs.
+ *
+ * ELLE NE PEUT QUE RENDRE UNE RÉPONSE FAUSSE, JAMAIS JUSTE : elle multiplie un
+ * seuil, elle ne redistribue pas un tirage. Un test l'épingle sur les sept
+ * caractères.
+ */
+export function usureDesBots(enLice: number): number {
+  const n = Math.max(0, Math.trunc(enLice));
+  if (n >= EFFECTIF_SANS_USURE) return 1;
+  const part = Math.max(0, n - 2) / (EFFECTIF_SANS_USURE - 2);
+  return USURE_MIN_DES_BOTS + part * (1 - USURE_MIN_DES_BOTS);
+}
+
 function parmi<T>(options: readonly T[], x: number): T {
   return options[Math.min(options.length - 1, Math.floor(x * options.length))];
 }
@@ -211,7 +244,15 @@ function parmi<T>(options: readonly T[], x: number): T {
  * Les temps sont bornés sous la fin du chrono : un bot ne paie jamais de
  * saignée — ce serait un défaut de réglage, pas un caractère.
  */
-export function planDuBot(id: CaractereId, numero: number, partieId: string, questionId: string, limitMs: number): PlanDuBot {
+export function planDuBot(
+  id: CaractereId,
+  numero: number,
+  partieId: string,
+  questionId: string,
+  limitMs: number,
+  /** Combien sont encore en lice : c'est ce qui use les bots en fin de partie. */
+  enLice: number,
+): PlanDuBot {
   // De l'EXEMPLAIRE, pas du caractère. Sur la graine du caractère seul, les
   // sept Bip d'une royale répondaient à la même milliseconde, avec le même
   // verdict et la même certitude : cinquante joueurs pour sept comportements.
@@ -221,10 +262,12 @@ export function planDuBot(id: CaractereId, numero: number, partieId: string, que
   // casserait la mécanique.
   const piege = tirage(`${partieId}:${questionId}:piege`) < PART_DE_PIEGES;
   const borne = (ms: number) => Math.round(Math.max(800, Math.min(ms, limitMs * 0.85, limitMs - 300)));
+  // La barre de réussite, abaissée par l'usure de fin de partie.
+  const barre = (seuil: number) => seuil * usureDesBots(enLice);
 
   switch (id) {
     case "bip": {
-      const correct = !piege && x("juste") < 0.8;
+      const correct = !piege && x("juste") < barre(0.8);
       return {
         repond: true,
         correct,
@@ -238,8 +281,8 @@ export function planDuBot(id: CaractereId, numero: number, partieId: string, que
       // un photo-finish, et le point de vitesse se joue à la course.
       // Le Bip du MÊME exemplaire : Pixel 3 talonne Bip 3, et non le premier
       // Bip — sinon les sept Pixel se collent tous au même instant.
-      const bip = planDuBot("bip", numero, partieId, questionId, limitMs);
-      const correct = !piege && x("juste") < 0.75;
+      const bip = planDuBot("bip", numero, partieId, questionId, limitMs, enLice);
+      const correct = !piege && x("juste") < barre(0.75);
       return {
         repond: true,
         correct,
@@ -252,14 +295,14 @@ export function planDuBot(id: CaractereId, numero: number, partieId: string, que
     case "octet":
       return {
         repond: true,
-        correct: !piege && x("juste") < 0.3,
+        correct: !piege && x("juste") < barre(0.3),
         erreur: "troupeau",
         answeredAtMs: borne(4_000 + x("temps") * 4_000),
         confidence: parmi(["unsure", "medium"] as const, x("certitude")),
       };
     case "watt": {
       // Toujours « certain » : quand il se trompe, c'est un pari perdu.
-      const correct = !piege && x("juste") < 0.45;
+      const correct = !piege && x("juste") < barre(0.45);
       return {
         repond: true,
         correct,
@@ -273,7 +316,7 @@ export function planDuBot(id: CaractereId, numero: number, partieId: string, que
       // trompé autour de lui, il est envers et contre tous.
       return {
         repond: true,
-        correct: piege || x("juste") < 0.85,
+        correct: piege || x("juste") < barre(0.85),
         erreur: "sienne",
         answeredAtMs: borne(7_000 + x("temps") * 4_000),
         confidence: parmi(["low", "unsure", "medium"] as const, x("certitude")),
@@ -281,7 +324,7 @@ export function planDuBot(id: CaractereId, numero: number, partieId: string, que
     case "rouille":
       return {
         repond: x("silence") >= 0.3,
-        correct: !piege && x("juste") < 0.5,
+        correct: !piege && x("juste") < barre(0.5),
         erreur: x("erreur") < 0.5 ? "troupeau" : "sienne",
         answeredAtMs: borne(8_000 + x("temps") * 5_000),
         confidence: parmi(["low", "unsure", "medium", "high", "certain"] as const, x("certitude")),

@@ -271,10 +271,13 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
         <div
           aria-hidden="true"
           className="royale-voile"
-          style={{ animationDelay: `-${Math.round(courseDuVoile * DEMI_VOILE_MS * 2)}ms` }}
+          style={{
+            animationDuration: `${DEMI_VOILE_MS * 2}ms`,
+            animationDelay: `-${Math.round(courseDuVoile * DEMI_VOILE_MS * 2)}ms`,
+          }}
         >
           <span className="candy-title text-5xl" style={{ color: "var(--candy-ink)" }}>
-            Tricky
+            Royale
           </span>
         </div>
       )}
