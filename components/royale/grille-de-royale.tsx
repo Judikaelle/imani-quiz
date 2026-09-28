@@ -306,29 +306,51 @@ function Figure({
         />
       )}
       <div
-        className={`flex flex-col items-center gap-1 ${mouvement}`}
+        className={`flex w-full flex-col items-center gap-1 ${mouvement}`}
         /* L'arrivée d'une sortie est l'ABSENCE, écrite en clair : sans
            mouvement, la grille montre exactement les survivantes. */
         style={{ opacity: sort ? 0 : 1, ["--royale-saut" as string]: `-${sautPx}px` } as CSSProperties}
       >
-        <span className="relative flex items-center justify-center">
+        {/*
+          UNE BOÎTE DE TAILLE FIXE, ET C'EST LA MOITIÉ DU CORRECTIF. L'anneau
+          vert était posé en `-inset-2` sur une boîte qui épousait l'emoji : il
+          débordait donc de huit pixels dans toutes les directions, par-dessus
+          le nom et les cœurs juste en dessous. Ici il ne peut plus sortir de
+          son cadre, par construction.
+
+          Et ce n'est plus un cerceau : un disque plein et tendre DERRIÈRE la
+          figure, qui la pose sur un fond vert au lieu de l'encercler. La figure
+          passe devant — c'est elle qu'on regarde, pas la décoration.
+        */}
+        <span
+          className="royale-grandit relative flex items-center justify-center"
+          style={{ width: `${Math.round(mesures.figure * 1.22)}px`, height: `${Math.round(mesures.figure * 1.22)}px` }}
+        >
           {juste && (
             <span
-              className="royale-anneau absolute -inset-2 rounded-full border-[3px]"
-              style={{ borderColor: "var(--candy-win)" }}
+              className="royale-anneau absolute inset-0 rounded-full border-2"
+              style={{
+                background: "color-mix(in srgb, var(--candy-win) 24%, transparent)",
+                borderColor: "color-mix(in srgb, var(--candy-win) 70%, transparent)",
+              }}
             />
           )}
-          <span className="royale-grandit" style={{ fontSize: `${mesures.figure}px`, lineHeight: 1 }}>
+          {/* L'éclair de l'encaissement passe DERRIÈRE la figure, et tient dans
+              sa boîte. Devant et débordant, il blanchissait la figure, son nom
+              et ses cœurs au moment précis où l'on veut voir qui prend le
+              coup. */}
+          {(sort || heurtee) && <span className="royale-eclair absolute inset-0 rounded-full bg-white opacity-0" />}
+          <span className="royale-grandit relative" style={{ fontSize: `${mesures.figure}px`, lineHeight: 1 }}>
             {avatarEmoji(f.ligne.avatar)}
           </span>
-          {(sort || heurtee) && (
-            <span className="royale-eclair absolute -inset-2.5 rounded-full bg-white opacity-0" />
-          )}
         </span>
 
         {mesures.nom > 0 && (
           <span
-            className="max-w-full truncate font-black leading-tight"
+            /* `w-full` ET `truncate` : sans la largeur, le nom élargissait la
+               colonne qui le contient, et « Circuit 3 » passait par-dessus son
+               voisin au lieu d'être coupé. */
+            className="w-full truncate px-0.5 text-center font-black leading-tight"
             style={{ fontSize: `${mesures.nom}px`, color: moi ? "var(--candy-gold)" : "var(--foreground)" }}
           >
             {nom}

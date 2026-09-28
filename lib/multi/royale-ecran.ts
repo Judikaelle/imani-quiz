@@ -258,39 +258,61 @@ export function palierDuBalayage(
  * La moitié d'un voile : le temps qu'il met à se fermer, et celui qu'il met à
  * s'ouvrir.
  *
- * Une seconde de chaque côté, soit deux secondes en tout. Sa moitié qui FERME
- * tient dans le repos que `REPOS_APRES_BALAYAGE_MS` laisse déjà après la
- * dernière chute (1,4 s) ; sa moitié qui OUVRE déborde sur la lecture de
- * l'énoncé suivant, où il n'y a de toute façon rien à lire encore. Le voile ne
- * coûte donc pas une seconde de plus : il occupe un temps qui existait.
- *
- * Il était à 700 ms et ça claquait encore. Une transition douce se mesure :
- * en dessous d'une seconde par moitié, l'œil lit une coupure habillée plutôt
- * qu'un passage.
+ * Mille quatre cents millisecondes de chaque côté, soit 2,8 s en tout. Il a
+ * commencé à 700, puis 1 000, et ça allait encore trop vite : un passage se
+ * mesure, et en dessous d'une seconde et demie par moitié l'œil lit une coupure
+ * habillée plutôt qu'un changement de lieu.
  */
-export const DEMI_VOILE_MS = 1_000;
+export const DEMI_VOILE_MS = 1_400;
 
 /**
- * Où en est le voile qui couvre le passage de la grille à la question suivante.
+ * Où en est le voile qui couvre un passage d'écran.
  *
- * Rend −1 hors de sa fenêtre, sinon sa course de 0 (grand ouvert, avant) à 1
- * (grand ouvert, après), en passant par 0,5 — fermé — à l'instant EXACT du
- * changement d'écran.
+ * Rend −1 hors de toute fenêtre, sinon sa course de 0 (grand ouvert, avant) à
+ * 1 (grand ouvert, après), en passant par 0,5 — fermé — à l'instant EXACT du
+ * changement.
  *
- * POURQUOI UNE FONCTION DU TEMPS, ET PAS UN EFFET SUR LE CHANGEMENT. Un voile
- * déclenché au moment où l'écran change arriverait après la coupe : il
- * couvrirait l'arrivée du nouvel écran, pas le départ de l'ancien. Or l'instant
- * du passage est CONNU — c'est la fin du balayage —, donc le voile peut partir
- * avant et le recouvrir vraiment. C'est la seule façon qu'une coupe ne se voie
- * jamais.
+ * DEUX PASSAGES, ET LE PREMIER N'AVAIT RIEN DU TOUT :
  *
- * Sans grille (l'état vivant, la première question), il n'y a rien à couvrir.
+ * 1. **La fin de la question.** Le chrono tombe, et il ne se passe plus rien
+ *    pendant 300 à 2 700 ms — le temps que la charge de charnière arrive —
+ *    puis le résultat apparaît d'un coup. C'était le passage le plus sec du
+ *    mode, et le seul que personne ne couvrait.
+ * 2. **La fin de la grille**, vers la question suivante.
+ *
+ * POURQUOI DES FONCTIONS DU TEMPS, ET PAS DES EFFETS SUR LE CHANGEMENT. Un
+ * voile déclenché au moment où l'écran change arriverait après la coupe : il
+ * couvrirait l'arrivée du nouvel écran, pas le départ de l'ancien. Les deux
+ * instants sont CONNUS — la fin du chrono, la fin du balayage —, donc les deux
+ * voiles partent avant et recouvrent vraiment.
  */
-export function voileDeRoyale(balayageElapsedMs: number, dureeBalayageMs: number): number {
-  if (dureeBalayageMs <= 0) return -1;
-  const depuis = balayageElapsedMs - (dureeBalayageMs - DEMI_VOILE_MS);
-  if (depuis < 0 || depuis >= DEMI_VOILE_MS * 2) return -1;
-  return depuis / (DEMI_VOILE_MS * 2);
+export function voileDeRoyale({
+  elapsedMs,
+  limitMs,
+  balayageElapsedMs,
+  dureeBalayageMs,
+}: {
+  elapsedMs: number;
+  /** Le chrono de la question affichée. Zéro quand il n'y en a pas encore. */
+  limitMs: number;
+  balayageElapsedMs: number;
+  dureeBalayageMs: number;
+}): number {
+  const course = (depuisLInstant: number) => {
+    const depuis = depuisLInstant + DEMI_VOILE_MS;
+    if (depuis < 0 || depuis >= DEMI_VOILE_MS * 2) return -1;
+    return depuis / (DEMI_VOILE_MS * 2);
+  };
+
+  if (limitMs > 0) {
+    const finDeQuestion = course(elapsedMs - limitMs);
+    if (finDeQuestion >= 0) return finDeQuestion;
+  }
+  if (dureeBalayageMs > 0) {
+    const finDeGrille = course(balayageElapsedMs - dureeBalayageMs);
+    if (finDeGrille >= 0) return finDeGrille;
+  }
+  return -1;
 }
 
 /** Une ligne de la grille d'avatars, qu'elle vienne d'une résolution ou de l'état vivant. */
