@@ -78,8 +78,16 @@ export function royaleTerminee(joueurs: JoueurRoyale[]): boolean {
  * emporté — la colonne `partie_joueur.elimine_au_tour`.
  */
 export function vainqueursRoyale(joueurs: JoueurRoyale[], elimineAuTour: Map<string, number>): string[] {
-  const debout = survivants(joueurs);
-  if (debout.length > 0) return debout;
+  const debout = joueurs.filter((j) => !j.abandonne && j.vies > 0);
+  if (debout.length > 0) {
+    // PLUSIEURS DEBOUT, C'EST UNE FIN PAR ÉPUISEMENT DU VIVIER, et il faut les
+    // départager : une fin par élimination laisse au plus un survivant par
+    // construction (`royaleTerminee`), donc dès qu'il y en a deux, les
+    // questions ont manqué. Les couronner tous, sans regarder leurs vies,
+    // faisait finir trois cœurs à hauteur d'un.
+    const maximum = Math.max(...debout.map((j) => j.vies));
+    return debout.filter((j) => j.vies === maximum).map((j) => j.username);
+  }
   const elimines = joueurs.filter(estElimine).map((j) => j.username);
   if (elimines.length === 0) return [];
   const dernier = Math.max(...elimines.map((u) => elimineAuTour.get(u) ?? -1));
@@ -142,6 +150,7 @@ export function classementRoyale(joueurs: JoueurRoyale[], elimineAuTour: Map<str
       // Debout, il n'y a pas de tour d'élimination à lire — et une colonne
       // laissée derrière par une vie reprise puis rendue ne doit pas s'inviter.
       elimineAuTour: sort === "debout" ? null : (elimineAuTour.get(j.username) ?? null),
+      vies: j.vies,
       arrivee,
     };
   });
@@ -153,13 +162,31 @@ export function classementRoyale(joueurs: JoueurRoyale[], elimineAuTour: Map<str
       if (b.elimineAuTour === null) return -1;
       return b.elimineAuTour - a.elimineAuTour;
     }
+    // Debout, ce sont les VIES qui départagent, de la plus fournie à la plus
+    // entamée : des vies égales veulent dire avoir perdu autant de fois.
+    if (a.sort === "debout" && a.vies !== b.vies) return b.vies - a.vies;
     return a.arrivee - b.arrivee;
   });
 
-  // Les ex aequo : même groupe et même tour d'élimination, donc même rang.
-  // La clé est construite plutôt que comparée champ par champ pour qu'un
-  // quatrième sort ajouté un jour y entre sans rien casser.
-  const cleDExAequo = (l: (typeof lignes)[number]) => `${l.sort}:${l.sort === "elimine" ? l.elimineAuTour : ""}`;
+  /*
+   * Les ex aequo, et la règle qui les gouverne : PLUSIEURS QUI PERDENT EN MÊME
+   * TEMPS, ET LÀ SEULEMENT (décidé par Pierre le 2026-09-27).
+   *
+   * - `elimine` : même tour d'élimination. On ne départage pas deux personnes
+   *   tombées sur la même question, il n'y a rien dans ce mode pour le faire.
+   * - `debout` : mêmes vies. C'est la même règle étendue — des vies égales,
+   *   c'est avoir perdu autant de fois. Ce groupe n'avait AUCUN critère, et
+   *   toute fin par épuisement du vivier y mettait donc tout le monde à
+   *   égalité.
+   * - `parti` : tous ensemble, et c'est délibéré (voir plus haut) — ce
+   *   classement mesure le temps passé à table, et partir n'est pas un
+   *   résultat.
+   *
+   * La clé est construite plutôt que comparée champ par champ pour qu'un
+   * quatrième sort ajouté un jour y entre sans rien casser.
+   */
+  const cleDExAequo = (l: (typeof lignes)[number]) =>
+    `${l.sort}:${l.sort === "elimine" ? l.elimineAuTour : l.sort === "debout" ? l.vies : ""}`;
   let rang = 1;
   let precedente: string | null = null;
   return lignes.map((l, place) => {
