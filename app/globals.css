@@ -2400,3 +2400,49 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
     display: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   LE CHIFFRE QUI DÉCOMPTE, ET LES FIGURES QUI GRANDISSENT.
+   ---------------------------------------------------------------------------
+   Deux promesses que le mode faisait sans les tenir.
+
+   Le compteur « en lice » sautait de cinquante à trente-huit sans qu'on voie la
+   différence — alors que c'est l'information que le mode raconte. Il suit
+   maintenant le balayage, et chaque changement RECLAQUE : le composant lui
+   donne le nombre pour `key`, donc React le remonte et l'animation repart.
+
+   Et la promotion des survivantes était promise dans un commentaire du dépôt
+   sans qu'aucun mouvement ne soit écrit : les figures changeaient de taille
+   d'un seul repaint. Elles glissent désormais, dans le repos qui suit le
+   dernier pas du balayage.
+   --------------------------------------------------------------------------- */
+.royale-chiffre {
+  display: inline-block;
+  animation: royale-chiffre 420ms var(--royale-ressort) both;
+}
+
+@keyframes royale-chiffre {
+  from {
+    scale: 1.45;
+  }
+}
+
+/* `width` et `font-size` se transitionnent ; les attributs d'un SVG, non — les
+   cœurs changent donc de taille d'un coup, et c'est assumé : ils sont trop
+   petits pour qu'on le voie, et les animer demanderait de les redessiner en
+   CSS. */
+.royale-grandit {
+  transition:
+    width 550ms var(--royale-ressort),
+    min-height 550ms var(--royale-ressort),
+    font-size 550ms var(--royale-ressort);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .royale-chiffre {
+    animation: none;
+  }
+  .royale-grandit {
+    transition: none;
+  }
+}

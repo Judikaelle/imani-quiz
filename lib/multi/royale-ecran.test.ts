@@ -15,9 +15,11 @@ import {
   ecranDeRoyale,
   effetDeLaCharge,
   figuresDeRoyale,
+  enLiceAuFilDuBalayage,
   ligneDeGrilleRoyale,
   type LigneDeGrilleRoyale,
   palierDeRoyale,
+  palierDuBalayage,
   prochainDelaiDeRoyalePourCharge,
   sondageDeRoyaleActif,
   DEMI_VOILE_MS,
@@ -749,5 +751,60 @@ describe("le chargement dit ce qu'il attend", () => {
 
   it("reste un chargement ordinaire quand on ne sait encore rien", () => {
     assert.deepEqual(ecranDeRoyale(null, null, "pierre"), { quoi: "chargement", fin: false });
+  });
+});
+
+describe("ce que la grille compte et grandit pendant qu'elle balaie", () => {
+  const ligne = (username: string, o: Partial<LigneDeGrilleRoyale> = {}): LigneDeGrilleRoyale => ({
+    username,
+    avatar: null,
+    abandonne: false,
+    spectateur: false,
+    elimineIci: false,
+    vies: 3,
+    blesse: false,
+    ...o,
+  });
+
+  /** Trois en lice, dont deux qui sortent sur ce tour. */
+  const grille = [
+    ligne("tient"),
+    ligne("sort", { vies: 0, elimineIci: true, blesse: true }),
+    ligne("sort2", { vies: 0, elimineIci: true, blesse: true }),
+  ];
+  const ordre = ["tient", "sort", "sort2"];
+
+  it("décompte au fil du balayage, et pas d'un seul saut", () => {
+    // LE COMPTEUR SAUTAIT DE 50 À 38 SANS QU'ON VOIE LA DIFFÉRENCE, alors que
+    // c'est l'information que le mode raconte. Il suit maintenant le balayage :
+    // chaque figure qui tombe en retire une, au moment où elle tombe.
+    assert.equal(enLiceAuFilDuBalayage(figuresDeRoyale(grille, ordre, 0), 3), 3);
+    assert.equal(enLiceAuFilDuBalayage(figuresDeRoyale(grille, ordre, 1), 3), 3, "la première tient : rien à retirer");
+    assert.equal(enLiceAuFilDuBalayage(figuresDeRoyale(grille, ordre, 2), 3), 2);
+    assert.equal(enLiceAuFilDuBalayage(figuresDeRoyale(grille, ordre, 3), 3), 1);
+  });
+
+  it("ne compte pas deux fois qui était déjà sorti avant ce tour", () => {
+    const avecSpectateur = [ligne("tient"), ligne("regarde", { vies: 0, spectateur: true })];
+    // `regarde` n'est pas dans l'ordre du balayage : il est révélé d'emblée, et
+    // il ne sort pas ICI — il était déjà dehors en entrant.
+    assert.equal(enLiceAuFilDuBalayage(figuresDeRoyale(avecSpectateur, ["tient"], 0), 1), 1);
+  });
+
+  it("garde le palier d'avant tant que le balayage court, et promeut à la fin", () => {
+    // LA PROMOTION ÉTAIT PROMISE DANS UN COMMENTAIRE DU DÉPÔT et n'était écrite
+    // nulle part : les figures changeaient de taille d'un seul repaint, au
+    // moment où la grille apparaissait. Elle se joue maintenant dans le repos
+    // qui suit le dernier pas — le temps mort existait déjà, il porte enfin
+    // quelque chose.
+    const enCours = figuresDeRoyale(grille, ordre, 1);
+    const fini = figuresDeRoyale(grille, ordre, 3);
+    assert.equal(palierDuBalayage(enCours, 30, 12), "pastille", "pendant le balayage, on reste à trente");
+    assert.equal(palierDuBalayage(fini, 30, 12), "portrait", "une fois fini, on est douze");
+  });
+
+  it("ne promeut pas quand le palier ne change pas", () => {
+    const fini = figuresDeRoyale(grille, ordre, 3);
+    assert.equal(palierDuBalayage(fini, 20, 18), palierDeRoyale(18));
   });
 });
