@@ -20,8 +20,10 @@ import {
   palierDeRoyale,
   prochainDelaiDeRoyalePourCharge,
   sondageDeRoyaleActif,
+  DEMI_VOILE_MS,
   tableDeRoyale,
   tempsDeRoyale,
+  voileDeRoyale,
   tourDeRoyale,
   urlDeRoyale,
 } from "@/lib/multi/royale-ecran";
@@ -365,7 +367,7 @@ describe("ecranDeRoyale", () => {
   });
 
   it("aiguille le salon, la question et la fin sur la bonne forme", () => {
-    assert.deepEqual(ecranDeRoyale(null, null, "zoe"), { quoi: "chargement" });
+    assert.deepEqual(ecranDeRoyale(null, null, "zoe"), { quoi: "chargement", fin: false });
     assert.equal(ecranDeRoyale(etatMinimal({ status: "waiting" }), null, "zoe").quoi, "salon");
     const enQuestion = resolutionMinimale({
       suite: { quoi: "question", index: 4, question: questionFactice(), elapsedMs: -800, timerSeconds: 15 },
@@ -393,7 +395,7 @@ describe("ecranDeRoyale", () => {
     // classement des cinquante n'y est pas. Annoncer la fin d'ici demanderait
     // un second chemin vers le même écran, à tenir d'accord avec le premier.
     const fini = etatMinimal({ status: "finished", currentIndex: 7 });
-    assert.deepEqual(ecranDeRoyale(fini, null, "zoe"), { quoi: "chargement" });
+    assert.deepEqual(ecranDeRoyale(fini, null, "zoe"), { quoi: "chargement", fin: true });
     // Et il faut CONTINUER de sonder, sinon ce chargement est définitif.
     assert.equal(sondageDeRoyaleActif(ecranDeRoyale(fini, null, "zoe")), true);
     // Le tour à demander est celui qui porte cette résolution finale.
@@ -406,7 +408,7 @@ describe("ecranDeRoyale", () => {
     assert.equal(sondageDeRoyaleActif({ quoi: "fin", vainqueurs: [], classement: [] }), false);
     assert.equal(sondageDeRoyaleActif({ quoi: "salon", etat: etatMinimal({ status: "waiting" }) }), true);
     assert.equal(sondageDeRoyaleActif(ecranSurQuestion("q1")), true);
-    assert.equal(sondageDeRoyaleActif({ quoi: "chargement" }), true);
+    assert.equal(sondageDeRoyaleActif({ quoi: "chargement", fin: true }), true);
   });
 
   it("laisse la résolution l'emporter sur un état plus ancien", () => {
@@ -495,7 +497,7 @@ describe("effetDeLaCharge", () => {
     assert.deepEqual(effetDeLaCharge(charge, ecranSurQuestion("q1")), { quoi: "ignorer" });
     assert.equal(effetDeLaCharge(charge, ecranSurQuestion("q9")).quoi, "resolution");
     // Aucune question à l'écran : la toute première charge a par définition raison.
-    assert.equal(effetDeLaCharge(charge, { quoi: "chargement" }).quoi, "resolution");
+    assert.equal(effetDeLaCharge(charge, { quoi: "chargement", fin: true }).quoi, "resolution");
   });
 
   it("n'efface pas la question tenue avec un « pas encore », qui n'en porte aucune", () => {
@@ -653,34 +655,99 @@ describe("le palier d'une royale", () => {
 });
 
 describe("le temps d'une question de royale", () => {
-  // `balayageElapsedMs` NÉGATIF est la fenêtre de révélation : le serveur date
-  // la question suivante en réservant DUREE_DE_REVELATION_MS avant le balayage,
-  // donc ce champ part sous zéro et le franchit quand la grille commence.
-  it("montre la révélation avant que la grille ne balaie", () => {
-    assert.equal(tempsDeRoyale(-5_000, -900, 4_000), "revelation");
-    assert.equal(tempsDeRoyale(-5_000, -1, 4_000), "revelation");
+  const t = (p: Partial<Parameters<typeof tempsDeRoyale>[0]>) =>
+    tempsDeRoyale({
+      elapsedMs: -5_000,
+      balayageElapsedMs: 0,
+      dureeBalayageMs: 4_000,
+      lectureMs: 2_200,
+      revelationEnCours: false,
+      ...p,
+    });
+
+  it("montre la révélation tant que le client la tient, et elle seule décide", () => {
+    // LA FENÊTRE EST CÔTÉ CLIENT, et c'est le correctif : ancrée sur l'horloge
+    // du serveur, elle durait 1 100 ms quand un non-meneur reçoit sa charge
+    // avec 700 à 2 700 ms de retard — deux joueurs sur trois ne la voyaient
+    // jamais. Le balayage peut donc déjà courir dessous : c'est le prix, et il
+    // vaut mieux que de ne rien montrer du tout.
+    assert.equal(t({ revelationEnCours: true }), "revelation");
+    assert.equal(t({ revelationEnCours: true, balayageElapsedMs: 3_000 }), "revelation");
   });
 
   it("montre la grille pendant tout le balayage", () => {
-    assert.equal(tempsDeRoyale(-4_000, 0, 4_000), "grille");
-    assert.equal(tempsDeRoyale(-2_000, 2_000, 4_000), "grille");
-    assert.equal(tempsDeRoyale(-1_000, 3_999, 4_000), "grille");
+    assert.equal(t({ balayageElapsedMs: 0 }), "grille");
+    assert.equal(t({ balayageElapsedMs: -900 }), "grille");
+    assert.equal(t({ balayageElapsedMs: 3_999 }), "grille");
   });
 
-  it("rend l'écran à la question dès le balayage fini", () => {
-    assert.equal(tempsDeRoyale(-800, 4_000, 4_000), "lecture");
-    assert.equal(tempsDeRoyale(-1, 4_500, 4_000), "lecture");
+  it("rend l'écran à la question dès la grille finie", () => {
+    assert.equal(t({ elapsedMs: -800, balayageElapsedMs: 4_000 }), "lecture");
+    assert.equal(t({ elapsedMs: -1, balayageElapsedMs: 4_500 }), "lecture");
   });
 
   it("passe à la réponse quand le chrono part", () => {
-    assert.equal(tempsDeRoyale(0, 5_000, 4_000), "reponse");
-    assert.equal(tempsDeRoyale(9_000, 14_000, 4_000), "reponse");
+    assert.equal(t({ elapsedMs: 0, balayageElapsedMs: 5_000 }), "reponse");
+    assert.equal(t({ elapsedMs: 9_000, balayageElapsedMs: 14_000 }), "reponse");
+  });
+
+  it("compte trois, deux, un avant la toute première question", () => {
+    // LE DÉCOMPTE EXISTAIT DANS LA DATE ET PAS À L'ÉCRAN. Le serveur réserve
+    // trois secondes devant la première question (`salle.ts`), mais la royale
+    // n'avait aucune phase pour les montrer : huit secondes s'écoulaient entre
+    // le clic « Lancer » et le premier geste jouable, sans rien qui compte.
+    //
+    // La première question est la seule sans résolution en main, donc la seule
+    // où il n'y a rien à balayer : c'est ce qui la distingue, sans drapeau.
+    assert.equal(t({ dureeBalayageMs: 0, elapsedMs: -5_000, lectureMs: 2_200 }), "decompte");
+    assert.equal(t({ dureeBalayageMs: 0, elapsedMs: -2_201, lectureMs: 2_200 }), "decompte");
+    assert.equal(t({ dureeBalayageMs: 0, elapsedMs: -2_200, lectureMs: 2_200 }), "lecture");
   });
 
   it("ne montre ni révélation ni grille quand il n'y a rien à balayer", () => {
     // L'état vivant : pas de résolution en main, donc aucun tour à rejouer.
-    // Sans cette garde, la première question s'ouvrirait sur une grille vide.
-    assert.equal(tempsDeRoyale(-2_000, -2_000, 0), "lecture");
-    assert.equal(tempsDeRoyale(3_000, 3_000, 0), "reponse");
+    // Sans cette garde, une question s'ouvrirait sur une grille vide.
+    assert.equal(t({ dureeBalayageMs: 0, elapsedMs: -4_000, balayageElapsedMs: -4_000, lectureMs: 2_200 }), "decompte");
+    assert.equal(t({ dureeBalayageMs: 0, elapsedMs: 3_000, balayageElapsedMs: 3_000 }), "reponse");
+    // Et une révélation sans tour à révéler n'existe pas non plus.
+    assert.equal(t({ dureeBalayageMs: 0, elapsedMs: 3_000, revelationEnCours: true }), "reponse");
+  });
+});
+
+describe("le voile qui couvre le passage de la grille à la question", () => {
+  it("se ferme avant le passage et s'ouvre après, centré dessus", () => {
+    // LE POINT : un voile déclenché AU changement arriverait après la coupe. Le
+    // passage grille → question est connu de l'horloge (c'est la fin du
+    // balayage), donc le voile part AVANT et le couvre.
+    assert.equal(voileDeRoyale(8_400 - DEMI_VOILE_MS, 8_400), 0);
+    assert.equal(voileDeRoyale(8_400, 8_400), 0.5, "à mi-course, le voile est fermé : c'est là que l'écran change");
+    assert.ok(voileDeRoyale(8_400 + DEMI_VOILE_MS - 1, 8_400) > 0.99);
+  });
+
+  it("n'existe pas hors de sa fenêtre", () => {
+    assert.equal(voileDeRoyale(0, 8_400), -1);
+    assert.equal(voileDeRoyale(8_400 - DEMI_VOILE_MS - 1, 8_400), -1);
+    assert.equal(voileDeRoyale(8_400 + DEMI_VOILE_MS, 8_400), -1);
+  });
+
+  it("n'existe pas du tout quand il n'y a pas de grille", () => {
+    // L'état vivant, et la première question : rien à couvrir.
+    assert.equal(voileDeRoyale(0, 0), -1);
+    assert.equal(voileDeRoyale(-3_000, 0), -1);
+  });
+});
+
+describe("le chargement dit ce qu'il attend", () => {
+  it("annonce la fin quand la partie est finie et que le classement arrive", () => {
+    // LE MOMENT LE PLUS IMPORTANT DU MODE PASSAIT PAR UN ÉCRAN DE NON-JEU.
+    // Une partie finie dont la résolution finale n'est pas encore en main rend
+    // « chargement » — et l'écran y montrait la roue générique du cadriciel,
+    // entre la dernière élimination et le couronnement.
+    const ecran = ecranDeRoyale(etatMinimal({ status: "finished" }), null, "pierre");
+    assert.deepEqual(ecran, { quoi: "chargement", fin: true });
+  });
+
+  it("reste un chargement ordinaire quand on ne sait encore rien", () => {
+    assert.deepEqual(ecranDeRoyale(null, null, "pierre"), { quoi: "chargement", fin: false });
   });
 });

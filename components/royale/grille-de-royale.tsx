@@ -268,9 +268,27 @@ function Figure({
       data-etat={etat}
       title={`${nom} — ${mot}`}
       aria-label={`${nom} — ${mot}`}
-      className="flex shrink-0 items-end justify-center"
+      className="relative flex shrink-0 items-end justify-center"
       style={{ width: `${mesures.largeur}px` }}
     >
+      {/* LA PLACE LAISSÉE VIDE. Elle paraît sous la figure qui vient de tomber,
+          et c'est elle qui dit qu'il y avait quelqu'un là — sans elle, une
+          sortie est un trou qu'on ne remarque pas. `royale-trou` était écrite
+          et commentée dans la feuille de style, et référencée nulle part : son
+          intention était morte dans le CSS. */}
+      {sort && (
+        <span
+          aria-hidden="true"
+          className="royale-trou absolute bottom-1 rounded-full border-2 border-dashed"
+          style={{
+            width: `${Math.round(mesures.figure * 0.9)}px`,
+            height: `${Math.round(mesures.figure * 0.9)}px`,
+            borderColor: "color-mix(in srgb, var(--foreground) 16%, transparent)",
+            /* Après la chute, pas pendant : le trou dit ce qui vient de partir. */
+            animationDelay: "900ms",
+          }}
+        />
+      )}
       <div
         className={`flex flex-col items-center gap-1 ${mouvement}`}
         /* L'arrivée d'une sortie est l'ABSENCE, écrite en clair : sans

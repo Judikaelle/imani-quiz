@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { avatarEmoji } from "@/lib/duel/avatars";
 import { playerName } from "@/lib/duel/display";
 import type { FigureDeRoyale, PalierDeRoyale } from "@/lib/multi/royale-ecran";
@@ -151,10 +151,13 @@ function Figure({
   f,
   monUsername,
   palier,
+  rang,
 }: {
   f: FigureDeRoyale;
   monUsername: string;
   palier: PalierDeRoyale;
+  /** Sa place dans la colonne : c'est elle qui décale son arrivée. */
+  rang: number;
 }) {
   const etat = etatDeLaFigure(f);
   const moi = f.ligne.username === monUsername;
@@ -168,6 +171,17 @@ function Figure({
     title: `${nom} — ${LIBELLE[etat]}`,
     "aria-label": `${nom} — ${LIBELLE[etat]}`,
   };
+
+  /*
+   * LA CASCADE EST L'INFORMATION. Quarante-cinq millisecondes entre deux
+   * voisines : à vingt-cinq figures, la colonne se remplit en un peu plus
+   * d'une seconde au lieu d'apparaître d'un bloc — et on compte les gens en
+   * les regardant se poser, au lieu de lire un nombre.
+   *
+   * Ce fichier n'avait AUCUNE animation, dans trois cent trente lignes ; c'est
+   * la moitié de l'écran pendant une question.
+   */
+  const arrivee = { "--royale-rang": rang } as CSSProperties;
 
   const bordure = moi ? "var(--candy-gold)" : auBord ? "color-mix(in srgb, var(--candy-lose) 55%, transparent)" : "var(--border)";
 
@@ -186,8 +200,9 @@ function Figure({
     return (
       <li
         {...commun}
-        className="flex items-center gap-3 rounded-[1.4rem] border-[3px] px-3 py-2.5"
+        className="royale-pose-figure flex items-center gap-3 rounded-[1.4rem] border-[3px] px-3 py-2.5"
         style={{
+          ...arrivee,
           borderColor: bordure,
           background: "color-mix(in srgb, var(--card) 70%, transparent)",
           boxShadow: moi ? "0 4px 0 color-mix(in srgb, var(--candy-gold) 35%, transparent)" : undefined,
@@ -210,8 +225,8 @@ function Figure({
   return (
     <li
       {...commun}
-      className="flex flex-col items-center justify-center gap-1 rounded-2xl border-2 px-0.5 py-1.5"
-      style={{ borderColor: bordure, background: "color-mix(in srgb, var(--card) 70%, transparent)" }}
+      className="royale-pose-figure flex flex-col items-center justify-center gap-1 rounded-2xl border-2 px-0.5 py-1.5"
+      style={{ ...arrivee, borderColor: bordure, background: "color-mix(in srgb, var(--card) 70%, transparent)" }}
     >
       <span className={`${mesures.figure} leading-none`}>{avatarEmoji(f.ligne.avatar)}</span>
       {mesures.nom !== "" && (
@@ -249,8 +264,8 @@ function ColonneDeFigures({
          pas supposé. */
       className={`hidden gap-1.5 px-1 lg:grid lg:pt-[max(5vh,4.5rem)] ${MESURES[palier].colonnes}`}
     >
-      {figures.map((f) => (
-        <Figure key={f.ligne.username} f={f} monUsername={monUsername} palier={palier} />
+      {figures.map((f, rang) => (
+        <Figure key={f.ligne.username} f={f} monUsername={monUsername} palier={palier} rang={rang} />
       ))}
     </ul>
   );
@@ -264,7 +279,7 @@ function BandeDeRoyale({ figures, monUsername }: { figures: FigureDeRoyale[]; mo
       aria-label="Les figures"
       className="mx-auto grid w-full max-w-5xl grid-cols-10 gap-1 px-4 pt-[max(5vh,4.5rem)] lg:hidden"
     >
-      {figures.map((f) => {
+      {figures.map((f, rang) => {
         const nom = playerName(f.ligne.username);
         const etat = etatDeLaFigure(f);
         return (
@@ -274,8 +289,9 @@ function BandeDeRoyale({ figures, monUsername }: { figures: FigureDeRoyale[]; mo
             data-etat={etat}
             title={`${nom} — ${LIBELLE[etat]}`}
             aria-label={`${nom} — ${LIBELLE[etat]}`}
-            className="flex flex-col items-center justify-center gap-0.5 rounded-xl border-2 py-1"
+            className="royale-pose-figure flex flex-col items-center justify-center gap-0.5 rounded-xl border-2 py-1"
             style={{
+              ["--royale-rang" as string]: rang,
               borderColor:
                 f.ligne.username === monUsername
                   ? "var(--candy-gold)"

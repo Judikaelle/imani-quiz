@@ -2247,3 +2247,156 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
     animation: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   LE MOUVEMENT DU BATTLE ROYALE — les jetons, puis les scènes.
+   ---------------------------------------------------------------------------
+   Une direction tient en six règles, et la première est qu'il n'y en ait
+   qu'une : un seul ressort pour tout le mode. Les courbes de Bézier ne servent
+   plus qu'aux fondus et aux chutes ; tout ce qui arrive, rebondit ou se pose
+   passe par `--royale-ressort`.
+
+   Ce ressort est un VRAI ressort, résolu une fois — raideur 170, amortissement
+   16, masse 1,3 — et figé ici en `linear()`. Il dépasse de 13 % puis revient :
+   c'est ce dépassement qu'on reconnaît d'un écran à l'autre. Le regénérer
+   demande le même solveur ; le recopier à la main ne marcherait pas.
+
+   Les durées sont nommées pour que « laisser respirer » soit un réglage et non
+   un réflexe : on les lit, on les discute, on ne les redécouvre pas éparpillées
+   dans douze fichiers.
+   --------------------------------------------------------------------------- */
+:root {
+  --royale-ressort: linear(
+    0, 0.05, 0.174, 0.338, 0.514, 0.683, 0.83, 0.949, 1.036, 1.093, 1.124, 1.134, 1.129, 1.113, 1.091, 1.067, 1.044,
+    1.024, 1.008, 0.996, 0.988, 0.983, 0.982, 0.983, 0.985, 0.987, 0.991, 0.994, 0.997, 0.999, 1, 1.002, 1.002, 1.002,
+    1.002
+  );
+  /* Ce qui tombe accélère ; c'est la seule famille qui ne freine pas. */
+  --royale-chute: cubic-bezier(0.55, 0.06, 0.9, 0.44);
+  /* Ce qui se pose sans rebondir — la courbe déjà dominante du dépôt. */
+  --royale-pose: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --royale-arrivee-ms: 620ms;
+  --royale-decalage-ms: 45ms;
+  --royale-voile-ms: 1400ms;
+}
+
+/* ---------------------------------------------------------------------------
+   LE VOILE — jamais de coupe franche.
+
+   Il ne se déclenche pas AU changement d'écran : il serait alors en retard
+   d'une image et couvrirait l'arrivée du suivant au lieu du départ de
+   l'ancien. Sa fenêtre est calculée par `voileDeRoyale`, qui la centre sur
+   l'instant du passage ; le composant le monte avec un `animation-delay`
+   NÉGATIF pour le remettre à l'heure au milliseconde près.
+
+   Trois temps : il monte, il tient fermé, il part. Le palier tenu est le
+   point — pendant 280 ms il n'y a rien à lire, et c'est ce vide qui fait que
+   l'écran suivant arrive au lieu d'apparaître.
+   --------------------------------------------------------------------------- */
+.royale-voile {
+  position: fixed;
+  inset: -6% -4%;
+  z-index: 45;
+  pointer-events: none;
+  border-radius: 3rem;
+  background: var(--candy-gold);
+  display: grid;
+  place-items: center;
+  animation: royale-voile var(--royale-voile-ms) var(--royale-pose) both;
+}
+
+@keyframes royale-voile {
+  0% {
+    translate: 0 108%;
+    rotate: -5deg;
+  }
+  40% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  60% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  100% {
+    translate: 0 -108%;
+    rotate: 4deg;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   LE DÉCOMPTE — il existait dans la date, pas à l'écran.
+
+   Le serveur réserve trois secondes devant la première question, mais la
+   royale n'avait aucune phase pour les montrer : huit secondes s'écoulaient
+   entre le clic « Lancer » et le premier geste jouable, sans rien qui compte.
+   --------------------------------------------------------------------------- */
+.royale-compte {
+  animation: royale-compte 900ms var(--royale-pose) both;
+}
+
+@keyframes royale-compte {
+  0% {
+    scale: 2.4;
+    opacity: 0;
+  }
+  26% {
+    scale: 1;
+    opacity: 1;
+  }
+  74% {
+    scale: 1;
+    opacity: 1;
+  }
+  100% {
+    scale: 0.72;
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   LES COLONNES — elles n'avaient AUCUNE animation, dans trois cent trente
+   lignes. C'est la moitié de l'écran pendant une question.
+
+   Les figures arrivent en cascade plutôt qu'en bloc : 45 ms entre deux
+   voisines. La cascade est l'information — on compte les gens en les regardant
+   se poser, au lieu de lire un nombre.
+   --------------------------------------------------------------------------- */
+.royale-pose-figure {
+  animation: royale-pose-figure var(--royale-arrivee-ms) var(--royale-ressort) both;
+  animation-delay: calc(var(--royale-rang, 0) * var(--royale-decalage-ms));
+}
+
+@keyframes royale-pose-figure {
+  from {
+    scale: 0.72;
+    opacity: 0;
+  }
+}
+
+/* La place laissée vide par une figure partie. Elle paraît APRÈS la chute :
+   c'est elle qui dit qu'il y avait quelqu'un là. */
+.royale-trou {
+  animation: royale-trou 500ms ease-out both;
+}
+
+@keyframes royale-trou {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .royale-voile,
+  .royale-compte,
+  .royale-pose-figure,
+  .royale-trou {
+    animation: none;
+  }
+  /* Sans mouvement, un voile qui ne bouge pas masquerait l'écran pour toujours. */
+  .royale-voile {
+    display: none;
+  }
+}

@@ -288,80 +288,112 @@ export function fautRallonger(nbQuestions: number, suivante: number, marge = MAR
  * feraient partir le chrono pendant que les figures tombent encore.
  */
 export const CADENCE_DU_BALAYAGE_MS = 250;
+/**
+ * Le pas le plus court auquel une figure reste SUIVABLE.
+ *
+ * Sans plancher, le budget seul donnait 120 ms à cinquante : douze figures par
+ * seconde, où l'œil ne lit plus une suite mais une vague. Le balayage déborde
+ * donc de son budget plutôt que de devenir illisible — à cinquante, c'est le
+ * moment où il y a le plus à regarder.
+ */
+export const CADENCE_MIN_DU_BALAYAGE_MS = 140;
 
 /**
- * Ce que le balayage de la grille ne dépasse jamais, quel que soit l'effectif.
+ * Ce que le balayage VISE, avant que le plancher ne s'en mêle.
  *
- * À 250 ms par figure sans borne, cinquante joueurs demandaient douze secondes
- * et demie — pendant lesquelles il n'y a plus rien à décider, et où le mode ne
- * fait qu'attendre. Quatre secondes gardent le « et moi ? » d'une révélation
- * une figure à la fois sans la longueur qui l'annulait.
+ * Ce n'est pas un plafond : c'est la durée qu'on cherche à tenir en comprimant
+ * le pas. Passé l'effectif où le pas toucherait le plancher (quarante-trois
+ * figures), le balayage s'allonge au-delà.
  */
-export const PLAFOND_DU_BALAYAGE_MS = 4_000;
+export const BUDGET_DU_BALAYAGE_MS = 6_000;
+
+/**
+ * Ce que le balayage lui-même ne dépasse jamais, plancher compris.
+ *
+ * C'est le produit au pire effectif — cinquante figures au plancher de 140 ms.
+ * Un test l'épingle pour tous les effectifs de 1 à 50.
+ */
+export const PLAFOND_DU_BALAYAGE_MS = 7_000;
+
+/**
+ * Le temps qu'on laisse APRÈS le dernier pas du balayage.
+ *
+ * DEUX RAISONS, ET LA PREMIÈRE EST UN DÉFAUT RÉPARÉ. La chute d'une figure qui
+ * sort dure bien plus longtemps que sa case dans le balayage — 1 400 ms contre
+ * 140 à cinquante : la grille était démontée au milieu du mouvement qu'elle
+ * venait elle-même de déclencher, et la dernière figure éliminée partait sans
+ * finir de tomber.
+ *
+ * La seconde est voulue : un temps où il ne se passe plus rien, juste après le
+ * moment fort. Le vide est un temps, pas un trou — c'est lui qui fait qu'on a
+ * VU ce qui vient de se passer, au lieu d'enchaîner dessus.
+ */
+export const REPOS_APRES_BALAYAGE_MS = 1_400;
 
 /**
  * Le temps que la bonne réponse reste à l'écran, entre la fin d'une question et
- * le balayage de la grille.
+ * la grille.
  *
  * LA ROYALE ÉTAIT LE SEUL MODE SANS RÉVÉLATION : l'Entraînement corrige sur
  * place, le Duel et le Multijoueur ont leur projecteur, et ici le seul verdict
  * était un cœur en moins. `solution` et `parChoix` voyageaient dans chaque
  * charge de charnière sans qu'aucun composant ne les lise.
  *
- * Le serveur date la question suivante en réservant ce temps AVANT le balayage,
- * et c'est tout ce qu'il a à faire : côté client, la fenêtre de révélation est
- * exactement l'intervalle où `balayageElapsedMs` est négatif (voir
- * `tempsDeRoyale`). Aucune constante n'est donc relue de l'autre côté, et les
- * deux ne peuvent pas se désaccorder.
+ * DEUX SECONDES SIX, ET PAS UNE DE MOINS. À 1 100 ms, cette fenêtre était plus
+ * courte que le décalage avec lequel un non-meneur reçoit sa charge — 700 à
+ * 2 700 ms, voir `gigueDeCharniere` : deux joueurs sur trois ne voyaient donc
+ * JAMAIS la révélation, et arrivaient directement au milieu du balayage.
  *
- * Il s'ajoute à chaque entre-deux-questions : à deux joueurs la fenêtre passe
- * de 0,5 à 1,6 s de balayage et de révélation, à cinquante elle tombe de 12,5 à
- * 5,1 s — la borne du balayage rend bien plus qu'elle ne coûte dès la vingtaine.
+ * C'est ce qui l'a fait passer CÔTÉ CLIENT : elle part à l'arrivée de la charge
+ * chez chacun, et non sur l'horloge du serveur. Ce que le serveur réserve ici
+ * n'est donc plus une fenêtre mais un BUDGET — la place pour qu'elle tienne
+ * sans mordre sur la grille de qui la reçoit à l'heure.
  */
-export const DUREE_DE_REVELATION_MS = 1_100;
+export const DUREE_DE_REVELATION_MS = 2_600;
 
 /**
  * Le pas du balayage pour cet effectif.
  *
- * 250 ms tant que le total tient sous la borne — soit jusqu'à seize figures,
- * donc la quasi-totalité des parties, qui gardent exactement le rythme
- * d'avant. Au-delà, le pas se comprime juste assez : 181 ms à vingt-deux,
- * 80 ms à cinquante.
+ * 250 ms tant que le budget le permet — soit jusqu'à vingt-quatre figures, donc
+ * la quasi-totalité des parties, qui gardent exactement le rythme d'avant.
+ * Au-delà, le pas se comprime pour tenir le budget, jusqu'au plancher de
+ * lisibilité qu'il ne franchit pas : 240 ms à vingt-cinq, 140 ms à cinquante.
  *
  * L'ARRONDI VA VERS LE BAS, et ce n'est pas une préférence : au-dessus, le
- * produit repasserait la borne qu'on vient de poser (182 × 22 = 4 004).
+ * produit repasserait le budget qu'on vient de poser.
  *
  * Un effectif nul ou négatif rend la cadence pleine plutôt qu'une division par
- * zéro : zéro est un cas réel — une royale peut finir sans personne debout —
- * et `dureeDuBalayage` multipliera de toute façon par zéro.
+ * zéro : zéro est un cas réel — une royale peut finir sans personne debout — et
+ * `dureeDuBalayage` rendra de toute façon zéro.
  */
 export function cadenceDuBalayage(aBalayer: number): number {
   const n = Math.trunc(aBalayer);
   if (n <= 0) return CADENCE_DU_BALAYAGE_MS;
-  return Math.max(1, Math.min(CADENCE_DU_BALAYAGE_MS, Math.floor(PLAFOND_DU_BALAYAGE_MS / n)));
+  const vise = Math.floor(BUDGET_DU_BALAYAGE_MS / n);
+  return Math.min(CADENCE_DU_BALAYAGE_MS, Math.max(CADENCE_MIN_DU_BALAYAGE_MS, vise));
 }
 
 /**
- * Combien de temps la grille met à se révéler, pour ce nombre d'avatars.
+ * Combien de temps la grille occupe l'écran, pour ce nombre d'avatars.
  *
- * Quatre secondes au plus, et la durée raccourcit d'elle-même à mesure que le
- * champ se vide — c'est le spectacle qui s'accélère quand il ne reste plus
- * grand monde, sans rien à régler pour ça.
+ * Le balayage lui-même, PLUS le repos qui laisse la dernière chute finir (voir
+ * `REPOS_APRES_BALAYAGE_MS`). Sans figure à balayer, il n'y a ni l'un ni
+ * l'autre : rien à montrer, rien à laisser finir.
  *
- * Même contrat que lectureDe : pure, appelée des deux côtés, les deux
- * tombent sur le même instant sans avoir à se parler.
+ * Même contrat que lectureDe : pure, appelée des deux côtés, les deux tombent
+ * sur le même instant sans avoir à se parler.
  *
  * ELLE NE PREND PAS DE CADENCE, ET C'EST LE POINT. Elle appelle
  * `cadenceDuBalayage` elle-même, de sorte qu'aucun appelant ne puisse en
  * fournir une autre : le décalage d'horloge est recalculé de part et d'autre
  * par cette fonction, terme pour terme (voir `ancreDeRoyale`), et une cadence
- * passée d'un seul côté ferait partir le chrono pendant que les figures
- * tombent encore. Le paramètre `cadenceMs` qu'elle portait rendait cette
- * divergence exprimable ; le retirer la rend impossible.
+ * passée d'un seul côté ferait partir le chrono pendant que les figures tombent
+ * encore.
  */
 export function dureeDuBalayage(aBalayer: number): number {
   const n = Math.max(0, Math.trunc(aBalayer));
-  return n * cadenceDuBalayage(n);
+  if (n === 0) return 0;
+  return n * cadenceDuBalayage(n) + REPOS_APRES_BALAYAGE_MS;
 }
 
 /**
