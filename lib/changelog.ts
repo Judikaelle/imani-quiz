@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.51.1",
+    date: "2026-09-28",
+    heure: "10:48",
+    pousseur: "Pierre",
+    title: "Le compte se voit, et les survivantes grandissent",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Le compteur « en lice » sautait de cinquante à trente-huit sans qu\u2019on voie la différence** — alors que c\u2019est exactement l\u2019information que le Battle Royale raconte. Il suit désormais le balayage&nbsp;: chaque figure qui tombe en retire une, **au moment où elle tombe**, et le chiffre claque à chaque changement. On regarde la table se vider au lieu de lire le résultat.",
+      },
+      {
+        kind: "correctif",
+        text: "**Les figures grandissent enfin quand la table se vide.** Leur taille suit le nombre encore en lice — portrait, carte ou pastille — et le dépôt promettait en commentaire que « la promotion des survivantes se joue sur la grille, entre deux questions, là où le mouvement est attendu »&nbsp;: aucun mouvement n\u2019était écrit, et les tailles changeaient d\u2019un seul repaint au moment où la grille apparaissait. La grille garde maintenant le palier d\u2019AVANT tant qu\u2019elle balaie — sinon les figures auraient grandi avant que quiconque ne tombe — et promeut une fois le dernier pas passé, dans le temps de repos qui le suit. Les tailles y glissent au lieu de sauter.",
+      },
+    ],
+  },
+  {
     version: "0.51.0",
     date: "2026-09-28",
     heure: "10:06",

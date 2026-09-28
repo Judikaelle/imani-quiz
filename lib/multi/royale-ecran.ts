@@ -215,6 +215,46 @@ export function tempsDeRoyale({
 }
 
 /**
+ * Combien de personnes sont encore en lice À CET INSTANT du balayage.
+ *
+ * Le compteur d'en-tête sautait de cinquante à trente-huit sans qu'on voie la
+ * différence — alors que c'est exactement l'information que le mode raconte.
+ * Il suit maintenant le balayage : chaque figure qui tombe en retire une, au
+ * moment où elle tombe.
+ *
+ * Seules comptent les sorties DE CE TOUR (`elimineIci`) et déjà révélées : qui
+ * regardait déjà en entrant n'est pas dans le compte de départ, et le retirer
+ * une seconde fois ferait descendre le nombre sous la vérité.
+ */
+export function enLiceAuFilDuBalayage(figures: FigureDeRoyale[], enLiceAvant: number): number {
+  const tombees = figures.filter((f) => f.revelee && f.ligne.elimineIci).length;
+  return Math.max(0, enLiceAvant - tombees);
+}
+
+/**
+ * La forme des tuiles PENDANT la grille — et la promotion, enfin jouée.
+ *
+ * Le dépôt promettait en commentaire que « la promotion des survivantes se joue
+ * sur la grille, entre deux questions, là où le mouvement est attendu », et
+ * aucun mouvement n'était écrit : les figures changeaient de taille d'un seul
+ * repaint, au moment où la grille apparaissait.
+ *
+ * La grille garde donc le palier d'AVANT tant qu'elle balaie — sans quoi les
+ * figures auraient déjà grandi avant que qui que ce soit ne tombe —, et prend
+ * celui d'APRÈS une fois le dernier pas passé. Le changement tombe dans le
+ * repos (`REPOS_APRES_BALAYAGE_MS`), ce temps mort qui existait déjà : il porte
+ * enfin quelque chose.
+ */
+export function palierDuBalayage(
+  figures: FigureDeRoyale[],
+  enLiceAvant: number,
+  enLiceApres: number,
+): PalierDeRoyale {
+  const fini = figures.every((f) => f.revelee);
+  return palierDeRoyale(fini ? enLiceApres : enLiceAvant);
+}
+
+/**
  * La moitié d'un voile : le temps qu'il met à se fermer, et celui qu'il met à
  * s'ouvrir.
  *
