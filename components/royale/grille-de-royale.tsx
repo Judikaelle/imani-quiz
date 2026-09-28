@@ -3,7 +3,12 @@
 import type { CSSProperties } from "react";
 import { avatarEmoji } from "@/lib/duel/avatars";
 import { playerName } from "@/lib/duel/display";
-import type { FigureDeRoyale, PalierDeRoyale } from "@/lib/multi/royale-ecran";
+import {
+  enLiceAuFilDuBalayage,
+  type FigureDeRoyale,
+  type PalierDeRoyale,
+  palierDuBalayage,
+} from "@/lib/multi/royale-ecran";
 
 /**
  * L'entre-deux-questions du Battle Royale : un gradin, et les rangs sont les vies.
@@ -84,7 +89,6 @@ function rangDe(f: FigureDeRoyale): number {
 export function GrilleDeRoyale({
   figures,
   monUsername,
-  palier,
   solution,
   parChoix,
   repondants,
@@ -93,7 +97,6 @@ export function GrilleDeRoyale({
 }: {
   figures: FigureDeRoyale[];
   monUsername: string;
-  palier: PalierDeRoyale;
   /** La bonne réponse du tour qui vient de fermer, rappelée au-dessus du gradin. */
   solution: string;
   parChoix: Record<string, number>;
@@ -102,7 +105,15 @@ export function GrilleDeRoyale({
   enLiceAvant: number;
   enLiceApres: number;
 }) {
-  const mesures = MESURES[palier];
+  /*
+   * LE PALIER DE LA GRILLE N'EST PAS CELUI DE LA QUESTION. Tant qu'elle balaie,
+   * elle garde celui d'AVANT — sinon les figures auraient déjà grandi avant que
+   * qui que ce soit ne tombe. La promotion se joue une fois le dernier pas
+   * passé, dans le repos qui le suit, et les tailles y glissent au lieu de
+   * sauter (voir `.royale-grandit`).
+   */
+  const palierDuMoment = palierDuBalayage(figures, enLiceAvant, enLiceApres);
+  const mesures = MESURES[palierDuMoment];
   const surLeGradin = figures.filter((f) => rangDe(f) > 0);
   const rangMax = Math.max(1, ...surLeGradin.map(rangDe));
   const rangs: number[] = [];
@@ -110,6 +121,9 @@ export function GrilleDeRoyale({
 
   const trouvee = parChoix[solution] ?? 0;
   const sorties = enLiceAvant - enLiceApres;
+  // Le compte suit le balayage plutôt que de sauter à l'arrivée : chaque figure
+  // qui tombe en retire une, au moment où elle tombe.
+  const enLiceMaintenant = enLiceAuFilDuBalayage(figures, enLiceAvant);
 
   return (
     <div data-royale-grille="" className="flex flex-col gap-4 pt-[max(5vh,4.5rem)]">
@@ -139,13 +153,15 @@ export function GrilleDeRoyale({
         </div>
 
         <div className="candy-panel flex items-center gap-3 px-4 py-2">
-          {sorties > 0 && (
-            <span className="text-base font-black line-through" style={{ color: "var(--muted-foreground)" }}>
-              {enLiceAvant}
-            </span>
-          )}
-          <span className="candy-title text-3xl leading-none" style={{ color: "var(--candy-gold)" }}>
-            {enLiceApres}
+          {/* La `key` est le nombre lui-même : React remonte le chiffre à chaque
+              changement, et son animation repart de son premier temps. C'est ce
+              qui fait qu'un décompte se VOIT au lieu de se lire. */}
+          <span
+            key={enLiceMaintenant}
+            className="royale-chiffre candy-title text-3xl leading-none"
+            style={{ color: "var(--candy-gold)" }}
+          >
+            {enLiceMaintenant}
           </span>
           <span className="text-[0.7rem] font-black uppercase tracking-widest text-muted-foreground">en lice</span>
           {sorties > 0 && (
@@ -170,7 +186,7 @@ export function GrilleDeRoyale({
                  noms qui se chevauchaient. La terrasse grandit alors, et
                  `--royale-saut` garde sa valeur nominale — l'écart de quelques
                  dizaines de pixels sur la descente ne se voit pas. */
-              className="flex items-end gap-3 px-3"
+              className="royale-grandit flex items-end gap-3 px-3"
               style={{ minHeight: `${mesures.terrasse}px` }}
             >
               <div className="flex w-14 shrink-0 flex-col items-center gap-1.5 pb-7 sm:w-20">
@@ -268,7 +284,7 @@ function Figure({
       data-etat={etat}
       title={`${nom} — ${mot}`}
       aria-label={`${nom} — ${mot}`}
-      className="relative flex shrink-0 items-end justify-center"
+      className="royale-grandit relative flex shrink-0 items-end justify-center"
       style={{ width: `${mesures.largeur}px` }}
     >
       {/* LA PLACE LAISSÉE VIDE. Elle paraît sous la figure qui vient de tomber,
@@ -302,7 +318,9 @@ function Figure({
               style={{ borderColor: "var(--candy-win)" }}
             />
           )}
-          <span style={{ fontSize: `${mesures.figure}px`, lineHeight: 1 }}>{avatarEmoji(f.ligne.avatar)}</span>
+          <span className="royale-grandit" style={{ fontSize: `${mesures.figure}px`, lineHeight: 1 }}>
+            {avatarEmoji(f.ligne.avatar)}
+          </span>
           {(sort || heurtee) && (
             <span className="royale-eclair absolute -inset-2.5 rounded-full bg-white opacity-0" />
           )}

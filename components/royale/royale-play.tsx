@@ -390,7 +390,6 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
           <GrilleDeRoyale
             figures={figures}
             monUsername={username}
-            palier={palier}
             solution={resolution.solution}
             parChoix={resolution.parChoix}
             repondants={resolution.sorts.filter((sort) => sort.aRepondu).length}
