@@ -258,11 +258,17 @@ export function palierDuBalayage(
  * La moitié d'un voile : le temps qu'il met à se fermer, et celui qu'il met à
  * s'ouvrir.
  *
- * Sept cents millisecondes de chaque côté, soit 1,4 s en tout — la durée du
- * repos que `REPOS_APRES_BALAYAGE_MS` laisse déjà après la dernière chute. Le
- * voile ne coûte donc pas une seconde de plus : il occupe un temps qui existait.
+ * Une seconde de chaque côté, soit deux secondes en tout. Sa moitié qui FERME
+ * tient dans le repos que `REPOS_APRES_BALAYAGE_MS` laisse déjà après la
+ * dernière chute (1,4 s) ; sa moitié qui OUVRE déborde sur la lecture de
+ * l'énoncé suivant, où il n'y a de toute façon rien à lire encore. Le voile ne
+ * coûte donc pas une seconde de plus : il occupe un temps qui existait.
+ *
+ * Il était à 700 ms et ça claquait encore. Une transition douce se mesure :
+ * en dessous d'une seconde par moitié, l'œil lit une coupure habillée plutôt
+ * qu'un passage.
  */
-export const DEMI_VOILE_MS = 700;
+export const DEMI_VOILE_MS = 1_000;
 
 /**
  * Où en est le voile qui couvre le passage de la grille à la question suivante.

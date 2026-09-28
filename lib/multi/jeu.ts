@@ -195,7 +195,13 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
   // milliseconde, avec le même verdict et la même erreur.
   const bots = enJeu.flatMap((u) => {
     const c = caractereDe(u);
-    return c ? [{ username: u, id: c.id, numero: c.numero, plan: planDuBot(c.id, c.numero, partieId, questionId, limitMs) }] : [];
+    if (!c) return [];
+    // `enJeu.length` est l'effectif ENCORE EN LICE au moment de cette question,
+    // et c'est lui qui use les bots quand le champ se vide (`usureDesBots`) :
+    // sans cette pression, trois bots à trois vies demandaient six questions
+    // pour se départager, qu'on regardait sans pouvoir rien y faire.
+    const plan = planDuBot(c.id, c.numero, partieId, questionId, limitMs, enJeu.length);
+    return [{ username: u, id: c.id, numero: c.numero, plan }];
   });
   const plans = new Map(bots.map((b) => [b.username, b.plan]));
   const aJouer = question ? botsQuiRepondent(bots, new Set(reponses.map((r) => r.username)), elapsedMs) : [];
