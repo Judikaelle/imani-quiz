@@ -144,6 +144,51 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.51.0",
+    date: "2026-09-28",
+    heure: "10:06",
+    pousseur: "Pierre",
+    title: "Le Battle Royale apprend à respirer",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Le mode ne coupe plus jamais net.** Une partie de Battle Royale tient dans une seule adresse&nbsp;: ses changements d\u2019écran n\u2019étaient donc pas des navigations, et le glissement que le jeu joue entre deux pages ne s\u2019y déclenchait jamais. L\u2019écran précédent disparaissait sur une image, le suivant apparaissait sur la suivante — et rien, nulle part dans le mode, ne portait d\u2019animation de sortie. Un **voile** couvre maintenant le passage de la grille à la question&nbsp;: il monte, **tient fermé 280 ms pendant lesquelles il n\u2019y a rien à lire**, puis s\u2019en va. Il ne part pas au moment du changement — il serait en retard d\u2019une image — mais avant&nbsp;: l\u2019instant du passage est connu de l\u2019horloge, donc le voile le recouvre vraiment.",
+      },
+      {
+        kind: "ajout",
+        text: "**Trois, deux, un.** Le décompte existait dans la date et pas à l\u2019écran&nbsp;: le serveur réservait bien ses trois secondes devant la première question, mais la royale n\u2019avait aucune phase pour les montrer. Huit secondes s\u2019écoulaient entre le clic « Lancer » et le premier geste jouable, sans rien qui compte à rebours. Elles se voient maintenant.",
+      },
+      {
+        kind: "correctif",
+        text: "**Deux joueurs sur trois ne voyaient jamais la bonne réponse.** La révélation durait 1 100 ms et partait sur l\u2019horloge du serveur — or un joueur qui n\u2019est pas meneur reçoit sa charge avec 700 à 2 700 ms de décalage&nbsp;: passé la fenêtre, il arrivait directement au milieu du balayage. Elle part désormais **à l\u2019arrivée de la charge chez chacun**, et dure **2,6 s** au lieu de 1,1&nbsp;: le temps de lire la solution ET la répartition des choix, ce qu\u2019une seconde ne permettait pas.",
+      },
+      {
+        kind: "correctif",
+        text: "**Les figures qui sortaient n\u2019avaient pas le temps de tomber.** Leur chute dure 1,4 s, quand leur case dans le balayage en valait 80 ms à cinquante — et la grille était démontée dès le dernier pas&nbsp;: la dernière éliminée partait au milieu de son mouvement. Le balayage garde maintenant **un temps de repos après son dernier pas**, assez long pour que la chute finisse. C\u2019est aussi un vide assumé&nbsp;: un moment où il ne se passe plus rien, juste après le moment fort, qui fait qu\u2019on a VU ce qui vient d\u2019arriver au lieu d\u2019enchaîner dessus.",
+      },
+      {
+        kind: "changement",
+        text: "**Le balayage redevient lisible à table pleine.** Le pas se comprimait jusqu\u2019à 80 ms à cinquante pour tenir dans quatre secondes&nbsp;: douze figures par seconde, où l\u2019œil ne lit plus une suite mais une vague. Il ne descend plus sous **140 ms**, et le balayage déborde de son budget plutôt que de devenir illisible — à cinquante, c\u2019est le moment où il y a le plus à regarder. Jusqu\u2019à vingt-quatre figures, le rythme ne change pas d\u2019un pouce.",
+      },
+      {
+        kind: "correctif",
+        text: "**Les deux colonnes de figures n\u2019avaient aucune animation**, dans trois cent trente lignes — et c\u2019est la moitié de l\u2019écran pendant une question. Elles arrivent maintenant **en cascade**, quarante-cinq millisecondes entre deux voisines&nbsp;: à vingt-cinq, la colonne se remplit en une seconde au lieu d\u2019apparaître d\u2019un bloc. La cascade est l\u2019information — on compte les gens en les regardant se poser.",
+      },
+      {
+        kind: "correctif",
+        text: "**On traversait un écran « Chargement » juste avant le couronnement.** Une partie finie dont le classement n\u2019est pas encore arrivé passe par un temps d\u2019attente&nbsp;; on y voyait la roue générique du cadriciel, la même qu\u2019au chargement d\u2019une page, au moment le plus important du mode. L\u2019attente n\u2019a pas changé de durée — ce qu\u2019elle montre, si. **Et la place laissée vide par une figure qui vient de tomber se voit enfin**&nbsp;: elle était écrite dans la feuille de style, commentée, et branchée nulle part.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **un seul ressort pour tout le mode.** Les durées et les courbes du Battle Royale étaient éparpillées&nbsp;; elles sont désormais nommées au même endroit, et tout ce qui arrive, rebondit ou se pose passe par un vrai ressort — raideur 170, amortissement 16, masse 1,3 — résolu une fois et figé en courbe. Il dépasse de 13 % puis revient&nbsp;: c\u2019est ce dépassement qu\u2019on reconnaît d\u2019un écran à l\u2019autre. Les courbes de Bézier ne servent plus qu\u2019aux fondus et aux chutes.",
+      },
+      {
+        kind: "changement",
+        text: "**Ce que tout ça coûte, et il vaut mieux le lire ici&nbsp;:** une question dure plus longtemps. Le cycle complet passe de 22,1 à **25,0 s à deux joueurs**, de 25,6 à **30,5 s à vingt-cinq**, et de 25,6 à **31,5 s à cinquante** — soit une à deux minutes de plus sur une partie de vingt questions. C\u2019est le prix de la respiration, et il est demandé&nbsp;: le mode allait trop vite et coupait sec. Le temps de lecture de l\u2019énoncé, lui, n\u2019a pas bougé d\u2019une milliseconde&nbsp;: il est partagé avec le Duel, le Multijoueur et l\u2019Entraînement, et le raccourcir aurait changé le rythme des quatre modes.",
+      },
+    ],
+  },
+  {
     version: "0.50.1",
     date: "2026-09-28",
     heure: "05:14",

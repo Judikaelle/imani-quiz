@@ -163,33 +163,88 @@ export function palierDeRoyale(enLice: number): PalierDeRoyale {
 /**
  * Où en est une question de royale — et donc ce que l'écran montre.
  *
- * Quatre temps, dans cet ordre, tous dérivés de la MÊME horloge que le chrono
+ * Cinq temps, dans cet ordre, tous dérivés de la MÊME horloge que le chrono
  * (voir `ancreDeRoyale`) : deux temps tirés de deux horloges dériveraient, et
  * la grille finirait de balayer après le départ du chrono.
  *
- * 1. `revelation` — la bonne réponse du tour qui vient de fermer. C'est la
- *    fenêtre où `balayageElapsedMs` est NÉGATIF : le serveur date la question
- *    suivante en réservant `DUREE_DE_REVELATION_MS` avant le balayage, donc ce
- *    champ part sous zéro et le franchit quand la grille commence. Aucune
- *    constante n'est relue ici — la fenêtre EST le signe du nombre, ce qui la
- *    rend impossible à désaccorder du serveur.
- * 2. `grille` — le balayage, une figure après l'autre.
- * 3. `lecture` — l'énoncé suivant, posé, chrono pas encore parti.
- * 4. `reponse` — les propositions sont jouables.
+ * 1. `decompte` — « 3, 2, 1 », avant la toute première question.
+ * 2. `revelation` — la bonne réponse du tour qui vient de fermer.
+ * 3. `grille` — le balayage, une figure après l'autre, puis son repos.
+ * 4. `lecture` — l'énoncé suivant, posé, chrono pas encore parti.
+ * 5. `reponse` — les propositions sont jouables.
  *
- * `dureeBalayageMs` À ZÉRO COUPE LES DEUX PREMIERS, et ce n'est pas un cas
- * limite : c'est l'état vivant, sans résolution en main, donc sans tour à
- * rejouer. Sans cette garde, la première question d'une partie s'ouvrirait sur
- * une grille vide et une révélation sans réponse à révéler.
+ * LA RÉVÉLATION EST LE SEUL TEMPS QUI NE VIENT PAS DE L'HORLOGE, et c'est un
+ * correctif. Ancrée sur le serveur, elle tenait dans la fenêtre où
+ * `balayageElapsedMs` est négatif — 1 100 ms — alors qu'un non-meneur reçoit sa
+ * charge avec 700 à 2 700 ms de retard (`gigueDeCharniere`) : deux joueurs sur
+ * trois arrivaient après la fenêtre et ne voyaient JAMAIS la réponse. Elle part
+ * donc à l'arrivée de la charge chez chacun, et l'appelant en tient le compte à
+ * rebours ; le balayage peut déjà courir dessous, et c'est le prix — mieux vaut
+ * une grille rejointe en route qu'une réponse jamais montrée.
+ *
+ * `dureeBalayageMs` À ZÉRO COUPE LA RÉVÉLATION ET LA GRILLE, et ce n'est pas un
+ * cas limite : c'est l'état vivant, sans résolution en main, donc sans tour à
+ * rejouer. C'est aussi ce qui distingue la PREMIÈRE question — la seule sans
+ * rien à balayer — et lui donne son décompte, sans qu'un drapeau de plus ait à
+ * le dire.
  */
-export type TempsDeRoyale = "revelation" | "grille" | "lecture" | "reponse";
+export type TempsDeRoyale = "decompte" | "revelation" | "grille" | "lecture" | "reponse";
 
-export function tempsDeRoyale(elapsedMs: number, balayageElapsedMs: number, dureeBalayageMs: number): TempsDeRoyale {
+export function tempsDeRoyale({
+  elapsedMs,
+  balayageElapsedMs,
+  dureeBalayageMs,
+  lectureMs,
+  revelationEnCours,
+}: {
+  elapsedMs: number;
+  balayageElapsedMs: number;
+  dureeBalayageMs: number;
+  /** Ce que `lectureDe` rend pour l'énoncé affiché : ce qui reste après le décompte. */
+  lectureMs: number;
+  /** Le client tient-il encore sa révélation ? Lui seul le sait. */
+  revelationEnCours: boolean;
+}): TempsDeRoyale {
   if (dureeBalayageMs > 0) {
-    if (balayageElapsedMs < 0) return "revelation";
+    if (revelationEnCours) return "revelation";
     if (balayageElapsedMs < dureeBalayageMs) return "grille";
+  } else if (elapsedMs < -lectureMs) {
+    return "decompte";
   }
   return elapsedMs < 0 ? "lecture" : "reponse";
+}
+
+/**
+ * La moitié d'un voile : le temps qu'il met à se fermer, et celui qu'il met à
+ * s'ouvrir.
+ *
+ * Sept cents millisecondes de chaque côté, soit 1,4 s en tout — la durée du
+ * repos que `REPOS_APRES_BALAYAGE_MS` laisse déjà après la dernière chute. Le
+ * voile ne coûte donc pas une seconde de plus : il occupe un temps qui existait.
+ */
+export const DEMI_VOILE_MS = 700;
+
+/**
+ * Où en est le voile qui couvre le passage de la grille à la question suivante.
+ *
+ * Rend −1 hors de sa fenêtre, sinon sa course de 0 (grand ouvert, avant) à 1
+ * (grand ouvert, après), en passant par 0,5 — fermé — à l'instant EXACT du
+ * changement d'écran.
+ *
+ * POURQUOI UNE FONCTION DU TEMPS, ET PAS UN EFFET SUR LE CHANGEMENT. Un voile
+ * déclenché au moment où l'écran change arriverait après la coupe : il
+ * couvrirait l'arrivée du nouvel écran, pas le départ de l'ancien. Or l'instant
+ * du passage est CONNU — c'est la fin du balayage —, donc le voile peut partir
+ * avant et le recouvrir vraiment. C'est la seule façon qu'une coupe ne se voie
+ * jamais.
+ *
+ * Sans grille (l'état vivant, la première question), il n'y a rien à couvrir.
+ */
+export function voileDeRoyale(balayageElapsedMs: number, dureeBalayageMs: number): number {
+  if (dureeBalayageMs <= 0) return -1;
+  const depuis = balayageElapsedMs - (dureeBalayageMs - DEMI_VOILE_MS);
+  if (depuis < 0 || depuis >= DEMI_VOILE_MS * 2) return -1;
+  return depuis / (DEMI_VOILE_MS * 2);
 }
 
 /** Une ligne de la grille d'avatars, qu'elle vienne d'une résolution ou de l'état vivant. */
@@ -307,7 +362,16 @@ export function figuresDeRoyale(grille: LigneDeGrilleRoyale[], ordre: string[], 
  * ce dépôt n'a aucun harnais de rendu React pour s'en apercevoir.
  */
 export type EcranDeRoyale =
-  | { quoi: "chargement" }
+  /**
+   * On ne sait pas encore quoi montrer — et `fin` dit ce qu'on attend.
+   *
+   * La différence n'est pas cosmétique : une partie FINIE dont la résolution
+   * finale n'est pas en main traverse cet écran juste avant le couronnement,
+   * c'est-à-dire au moment le plus important du mode. Y montrer la roue
+   * générique du cadriciel, la même qu'au chargement d'une page, était un
+   * écran de non-jeu posé exactement là où il ne fallait pas.
+   */
+  | { quoi: "chargement"; fin: boolean }
   | { quoi: "salon"; etat: EtatDePartie }
   | {
       quoi: "question";
@@ -366,7 +430,7 @@ export function ecranDeRoyale(
     if (suite.quoi === "fin") return { quoi: "fin", vainqueurs: suite.vainqueurs, classement: suite.classement };
     return { quoi: "question", question: suite.question, index: suite.index, timerSeconds: suite.timerSeconds };
   }
-  if (!etat) return { quoi: "chargement" };
+  if (!etat) return { quoi: "chargement", fin: false };
   switch (etat.status) {
     case "waiting":
       return { quoi: "salon", etat };
@@ -379,7 +443,7 @@ export function ecranDeRoyale(
       // `?tour=currentIndex`, à une cadence de salon, et la fin arrive au coup
       // suivant. Afficher un demi-classement d'ici serait un second chemin vers
       // le même écran, à tenir d'accord avec le premier pour toujours.
-      return { quoi: "chargement" };
+      return { quoi: "chargement", fin: true };
     // Pas de `case "abandoned"` : le test du dessus l'a déjà retiré du type, et
     // l'écrire quand même est une erreur de compilation. Le retirer là-haut en
     // est une aussi — ce `switch` n'a pas de `default`, donc il redeviendrait

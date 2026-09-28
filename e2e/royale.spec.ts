@@ -29,8 +29,8 @@ import { cran, seConnecter } from "./parcours";
  *   que l'animation devrait raconter, jamais l'animation.
  * - **Une vraie table de cinquante.** Ces parcours en asseyent dix et
  *   vingt-cinq : c'est ce qui les fait tenir en une minute au lieu de cinq. Le
- *   balayage à cinquante (4 s depuis la borne) et deux colonnes de vingt-cinq
- *   restent donc
+ *   balayage à cinquante (7 s au plancher de lisibilité) et deux colonnes de
+ *   vingt-cinq restent donc
  *   non joués.
  * - **Le dernier balayage.** `ancreDeRoyale` en calcule l'ancre sur la branche
  *   `fin`, mais l'écran y rend `FinDeRoyale` — le classement, pas la grille :
@@ -257,7 +257,7 @@ test("à zéro vie, la joueuse éliminée reste à table et voit la suite", asyn
  * LA MESURE QUE PERSONNE N'AVAIT FAITE : combien de requêtes une royale coûte
  * par joueur et par question. Et, au passage, la garde d'appartenance.
  *
- * Le gain annoncé du transport — 53 → 4,3 requêtes par seconde à cinquante
+ * Le gain annoncé du transport — 53 → 3,3 requêtes par seconde à cinquante
  * joueurs — est un compte fait à la main, recalculé trois fois, jamais observé.
  * Ce qui le porte est une affirmation observable d'ici : **un joueur fait UNE
  * requête de charnière et UN envoi de réponse par question**, soit deux. Le
@@ -395,20 +395,21 @@ test("aux charnières, une royale coûte deux requêtes par joueur et par questi
    * CE QUE LA MESURE DIT DU COMPTE ANNONCÉ.
    *
    * Le compte est « 1 GET de charnière + 1 POST de réponse par joueur et par
-   * cycle », rapporté à un cycle de 23 s à cinquante joueurs (balayage 4 s
-   * depuis PLAFOND_DU_BALAYAGE_MS + lecture ~4 s + chrono 15 s) :
-   * 50 × 2 ÷ 23 = 4,3 requêtes par seconde. Le chiffre a MONTÉ depuis la borne,
-   * et c'est arithmétique et non une régression : le même nombre de requêtes
-   * tient dans un cycle plus court.
+   * cycle », rapporté à un cycle de 30 s à cinquante joueurs (révélation 2,6 s
+   * + grille 8,4 s — sept secondes de balayage au plancher de lisibilité, plus
+   * le repos qui laisse la dernière chute finir — + lecture ~4 s + chrono 15 s) :
+   * 50 × 2 ÷ 30 = 3,3 requêtes par seconde. Ce chiffre bouge à chaque fois que
+   * le mode change de rythme, et c'est de l'arithmétique, jamais une
+   * régression : le numérateur, lui, ne bouge pas.
    * Ce qui s'observe d'ici est le NUMÉRATEUR — la seule moitié qui dépende du
    * code plutôt que d'un choix de question et d'un nombre de joueurs.
    */
   const [meneurEnRegime, suiveuseEnRegime] = enRegime;
-  const CYCLE_ANNONCE_S = 23;
+  const CYCLE_ANNONCE_S = 30;
   const parCycleA50 = 49 * suiveuseEnRegime + meneurEnRegime;
   lignesDuRapport.push(
     `en régime établi : ${meneurEnRegime.toFixed(2)} (meneur) et ${suiveuseEnRegime.toFixed(2)} (suiveuse) par cycle`,
-    `porté à 50 joueurs sur le cycle annoncé de ${CYCLE_ANNONCE_S} s : ${parCycleA50} requêtes par cycle, soit ${(parCycleA50 / CYCLE_ANNONCE_S).toFixed(2)} req/s — le compte annonce 4,3`,
+    `porté à 50 joueurs sur le cycle annoncé de ${CYCLE_ANNONCE_S} s : ${parCycleA50} requêtes par cycle, soit ${(parCycleA50 / CYCLE_ANNONCE_S).toFixed(2)} req/s — le compte annonce 3,3`,
   );
 
   const rapport = lignesDuRapport.join("\n");

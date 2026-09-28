@@ -15,8 +15,11 @@ import {
   GIGUE_DE_CHARNIERE_MS,
   MARGE_DE_CHARNIERE_MS,
   MARGE_ROYALE,
+  BUDGET_DU_BALAYAGE_MS,
+  CADENCE_MIN_DU_BALAYAGE_MS,
   perdentUneVie,
   PLAFOND_DU_BALAYAGE_MS,
+  REPOS_APRES_BALAYAGE_MS,
   prochainDelaiDeRoyale,
   questionCloseRoyale,
   royaleTerminee,
@@ -162,13 +165,20 @@ describe("la cadence du balayage", () => {
   });
 
   it("comprime au-delà, et l'arrondi va vers le bas", () => {
-    // 4000/22 = 181,81… : arrondi au-dessus, 182 × 22 = 4 004 dépasserait la
-    // borne qu'on vient de poser.
-    assert.equal(cadenceDuBalayage(22), 181);
-    assert.equal(cadenceDuBalayage(50), 80);
+    // 6000/25 = 240 : arrondi au-dessus, le produit repasserait le budget.
+    assert.equal(cadenceDuBalayage(25), 240);
   });
 
-  it("ne laisse jamais le balayage dépasser la borne, à aucun effectif", () => {
+  it("ne descend jamais sous le plancher de lisibilité", () => {
+    // À cinquante, le budget seul donnerait 120 ms — douze figures par seconde,
+    // où l'on ne voit plus qu'une vague. Le plancher rend la figure suivable et
+    // le balayage deborde du budget plutôt que de devenir illisible.
+    assert.equal(cadenceDuBalayage(50), CADENCE_MIN_DU_BALAYAGE_MS);
+    assert.equal(cadenceDuBalayage(43), CADENCE_MIN_DU_BALAYAGE_MS);
+    assert.ok(cadenceDuBalayage(50) > Math.floor(BUDGET_DU_BALAYAGE_MS / 50));
+  });
+
+  it("ne laisse jamais le balayage dépasser son plafond, à aucun effectif", () => {
     for (let n = 1; n <= plafondDe("royale"); n++) {
       const total = cadenceDuBalayage(n) * n;
       assert.ok(total <= PLAFOND_DU_BALAYAGE_MS, `${n} figures donnent ${total} ms`);
@@ -190,25 +200,41 @@ describe("la cadence du balayage", () => {
 });
 
 describe("la durée du balayage", () => {
-  it("compte un pas par avatar, à la cadence de cet effectif", () => {
-    assert.equal(dureeDuBalayage(50), 50 * cadenceDuBalayage(50));
-    assert.equal(dureeDuBalayage(50), 4_000, "quatre secondes à cinquante, contre douze et demie avant la borne");
+  it("compte un pas par avatar, plus le repos qui laisse finir la dernière chute", () => {
+    // LA CHUTE D'UNE FIGURE DURE PLUS LONGTEMPS QUE SA CASE. À cinquante, sa
+    // case valait 80 ms pour une chute de 1 400 ms : la grille était démontée
+    // au milieu du mouvement qu'elle venait de déclencher.
+    assert.equal(dureeDuBalayage(50), 50 * cadenceDuBalayage(50) + REPOS_APRES_BALAYAGE_MS);
+    assert.equal(dureeDuBalayage(50), 8_400);
   });
 
-  it("garde le rythme d'avant sur les effectifs qui tiennent sous la borne", () => {
-    assert.equal(dureeDuBalayage(5), 1_250);
-    assert.equal(dureeDuBalayage(16), 4_000);
+  it("garde le pas d'avant sur les effectifs qui tiennent sous le budget", () => {
+    assert.equal(cadenceDuBalayage(5), CADENCE_DU_BALAYAGE_MS);
+    assert.equal(cadenceDuBalayage(16), CADENCE_DU_BALAYAGE_MS);
+    assert.equal(dureeDuBalayage(5), 1_250 + REPOS_APRES_BALAYAGE_MS);
   });
 
   it("raccourcit d'elle-même à mesure que le champ se vide", () => {
     assert.ok(dureeDuBalayage(5) < dureeDuBalayage(50));
   });
 
-  it("ne rend jamais de durée négative", () => {
+  it("ne rend jamais de durée négative, ni de repos sans personne à balayer", () => {
     // Le nombre vient d'une liste : une liste vide est un cas réel, pas une
-    // faute d'appel — une royale peut se finir sans personne debout.
+    // faute d'appel — une royale peut se finir sans personne debout. Et sans
+    // figure, il n'y a aucune chute à laisser finir : pas de repos non plus.
     assert.equal(dureeDuBalayage(0), 0);
     assert.equal(dureeDuBalayage(-3), 0);
+  });
+
+  it("laisse toujours de quoi finir la plus longue sortie", () => {
+    // L'invariante qui repare le defaut : quelle que soit la taille de la
+    // table, il reste au moins la duree d'une chute apres le dernier pas.
+    for (const n of [1, 2, 5, 16, 25, 50]) {
+      assert.ok(
+        dureeDuBalayage(n) - n * cadenceDuBalayage(n) >= REPOS_APRES_BALAYAGE_MS,
+        `a ${n} figures, la derniere chute serait coupee`,
+      );
+    }
   });
 });
 
