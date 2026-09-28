@@ -23,6 +23,7 @@ import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
 import { LoadingScreen } from "@/components/ui/loading-screen";
 import { AVATAR_KEY, avatarEmoji } from "@/lib/duel/avatars";
 import { playerName } from "@/lib/duel/display";
+import { lectureDe } from "@/lib/duel/lecture";
 import { rapporterErreur } from "@/lib/erreurs/rapport";
 import { caractereDe, estBot } from "@/lib/multi/bots";
 import type { EtatDePartie } from "@/lib/multi/etat";
@@ -30,6 +31,7 @@ import { consequenceDuDepart, MULTI_MIN_JOUEURS, plafondDe } from "@/lib/multi/r
 import type { ChargeDeRoyale, ReponseDeRoyale, ResolutionDeTour } from "@/lib/multi/resolution";
 import {
   CADENCE_DU_BALAYAGE_MS,
+  DUREE_DE_REVELATION_MS,
   dureeDuBalayage,
   MARGE_DE_CHARNIERE_MS,
   type RangDeRoyale,
@@ -41,12 +43,14 @@ import {
   ecranDeRoyale,
   effetDeLaCharge,
   figuresDeRoyale,
+  DEMI_VOILE_MS,
   type LigneDeGrilleRoyale,
   palierDeRoyale,
   prochainDelaiDeRoyalePourCharge,
   sondageDeRoyaleActif,
   tableDeRoyale,
   tempsDeRoyale,
+  voileDeRoyale,
   tourDeRoyale,
   urlDeRoyale,
 } from "@/lib/multi/royale-ecran";
@@ -107,6 +111,16 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
    * sur la question qu'on vient de quitter jusqu'à la fin de la partie.
    */
   const [jaiQuitte, setJaiQuitte] = useState(false);
+  /**
+   * Le tour dont la révélation est EN COURS, ou null.
+   *
+   * Posé à l'arrivée de la charge — donc chez chacun à son heure, et non sur
+   * l'horloge du serveur —, puis éteint par un minuteur. Pas d'horloge murale
+   * lue au rendu : `Date.now()` y est impur, et le compte à rebours d'une
+   * fenêtre n'a pas besoin de savoir quelle heure il est, seulement combien de
+   * temps il lui reste.
+   */
+  const [revelationDuTour, setRevelationDuTour] = useState<number | null>(null);
   const playFx = useEffetsDuJeu();
 
   const etat = source?.quoi === "etat" ? source.etat : null;
@@ -139,13 +153,31 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   );
   const figures = figuresDeRoyale(table.grille, resolution?.ordre ?? [], tombes);
 
-  // LES QUATRE TEMPS D'UNE QUESTION, tirés de la même horloge que le chrono :
-  // la révélation de la bonne réponse, le balayage de la grille, la lecture de
-  // l'énoncé suivant, puis la réponse. La décision est pure et testée
-  // (`tempsDeRoyale`) ; ici on ne fait que la lire.
+  /*
+   * LES CINQ TEMPS D'UNE QUESTION : le décompte, la révélation, la grille, la
+   * lecture, la réponse. La décision est pure et testée (`tempsDeRoyale`) ; ici
+   * on ne fait que la lire.
+   *
+   * LA RÉVÉLATION EST LA SEULE À NE PAS VENIR DE L'HORLOGE PARTAGÉE, et c'est
+   * un correctif : ancrée sur le serveur, elle durait 1 100 ms alors qu'un
+   * non-meneur reçoit sa charge avec 700 à 2 700 ms de retard — deux joueurs
+   * sur trois ne la voyaient jamais. Son échéance est donc posée à l'ARRIVÉE de
+   * la charge, dans le crochet de sondage ci-dessous, et relue ici à chaque
+   * battement de l'horloge, qui suffit à la faire expirer.
+   */
   const balayageElapsedMs = elapsedMs + decalageMs;
   const dureeBalayageMs = dureeDuBalayage(resolution?.ordre.length ?? 0);
-  const temps = tempsDeRoyale(elapsedMs, balayageElapsedMs, dureeBalayageMs);
+  const temps = tempsDeRoyale({
+    elapsedMs,
+    balayageElapsedMs,
+    dureeBalayageMs,
+    lectureMs: lectureDe(ecran.quoi === "question" ? (ecran.question?.question ?? "") : ""),
+    revelationEnCours: revelationDuTour !== null,
+  });
+
+  // Le voile qui couvre le passage de la grille à la question. Sa course vient
+  // de l'horloge, pas d'un effet sur le changement : voir `voileDeRoyale`.
+  const courseDuVoile = voileDeRoyale(balayageElapsedMs, dureeBalayageMs);
 
   // La forme des tuiles suit le nombre encore en lice, jamais le plafond : c'est
   // ce qui fait grandir les figures à mesure que le champ se vide.
@@ -154,6 +186,15 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   // Mon sort sur le tour qui vient de fermer : il porte mon choix, mon verdict,
   // et s'il m'a sortie du jeu. C'est ce que la région vivante annonce.
   const monSort = resolution?.sorts.find((sort) => sort.username === username) ?? null;
+
+  // Le minuteur qui referme la révélation. Il se relance à chaque tour et se
+  // nettoie tout seul : c'est aussi ce qui évite qu'une fenêtre reste ouverte
+  // derrière un écran démonté.
+  useEffect(() => {
+    if (revelationDuTour === null) return;
+    const minuteur = setTimeout(() => setRevelationDuTour(null), DUREE_DE_REVELATION_MS);
+    return () => clearTimeout(minuteur);
+  }, [revelationDuTour]);
 
   const tour = tourDeRoyale(etat, resolution);
   // Des flèches nues, et non des `useCallback` : le crochet les range dans une
@@ -164,7 +205,13 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
     (echecs) => urlDeRoyale(partieId, tour, echecs),
     (recu) => {
       const effet = effetDeLaCharge(recu, ecran);
-      if (effet.quoi !== "ignorer") setSource(effet);
+      if (effet.quoi === "ignorer") return;
+      setSource(effet);
+      // C'est ICI que la révélation commence : à l'arrivée de la charge chez
+      // CE joueur, et non sur l'horloge du serveur. Le crochet appelle cette
+      // flèche depuis sa boucle de sondage, donc poser un état y est un
+      // événement, pas un effet.
+      if (effet.quoi === "resolution") setRevelationDuTour(effet.resolution.tour);
     },
     (recu: ChargeDeRoyale) => prochainDelaiDeRoyalePourCharge(recu, partieId, username),
     sondageDeRoyaleActif(ecran),
@@ -217,12 +264,49 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
         {annonce}
       </p>
       {contenu}
+      {courseDuVoile >= 0 && (
+        /* Le retard NÉGATIF est ce qui remet le voile à l'heure : l'horloge ne
+           bat que toutes les cent millisecondes, mais l'animation, elle, part
+           là où elle devrait déjà en être. */
+        <div
+          aria-hidden="true"
+          className="royale-voile"
+          style={{ animationDelay: `-${Math.round(courseDuVoile * DEMI_VOILE_MS * 2)}ms` }}
+        >
+          <span className="candy-title text-5xl" style={{ color: "var(--candy-ink)" }}>
+            Tricky
+          </span>
+        </div>
+      )}
     </div>
   );
 
   switch (ecran.quoi) {
     case "chargement":
-      return enveloppe(<LoadingScreen />);
+      /*
+       * LA ROUE GÉNÉRIQUE AU MOMENT LE PLUS IMPORTANT DU MODE. Une partie finie
+       * dont la résolution finale n'est pas en main traverse cet écran juste
+       * avant le couronnement : on y voyait la même roue qu'au chargement d'une
+       * page, c'est-à-dire un écran de non-jeu posé exactement là où il ne
+       * fallait pas. Le temps d'attente n'a pas changé — ce qu'on y montre, si.
+       */
+      return enveloppe(
+        ecran.fin ? (
+          <div className="flex min-h-[60vh] flex-col items-center justify-center gap-5 text-center">
+            <span
+              className="royale-compte candy-title leading-none"
+              style={{ fontSize: "clamp(2.4rem, 9vw, 5rem)", color: "var(--candy-gold)" }}
+            >
+              C&apos;est fini
+            </span>
+            <p className="text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
+              On compte les survivantes…
+            </p>
+          </div>
+        ) : (
+          <LoadingScreen />
+        ),
+      );
 
     case "sortie":
       return enveloppe(
@@ -264,6 +348,32 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
        * testé lui aussi, et la branche ne fait que le lire — pas une suite de
        * `if` qui pourrait rendre deux écrans ou aucun.
        */
+      if (temps === "decompte") {
+        /*
+         * TROIS SECONDES QUI EXISTAIENT DANS LA DATE ET PAS À L'ÉCRAN. Le
+         * serveur les réserve devant la première question (`salle.ts`), mais
+         * la royale n'avait aucune phase pour les montrer : huit secondes
+         * s'écoulaient entre le clic « Lancer » et le premier geste jouable,
+         * sans rien qui compte.
+         */
+        const lectureMs = lectureDe(ecran.question?.question ?? "");
+        const reste = Math.max(1, Math.ceil((-elapsedMs - lectureMs) / 1_000));
+        return enveloppe(
+          <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4">
+            <span
+              key={reste}
+              className="royale-compte candy-title leading-none"
+              style={{ fontSize: "clamp(5rem, 22vw, 11rem)", color: "var(--candy-gold)" }}
+            >
+              {reste}
+            </span>
+            <p className="text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
+              {table.enLice} en lice
+            </p>
+          </div>,
+        );
+      }
+
       if (temps === "revelation" && resolution) {
         return enveloppe(
           <RevelationDeRoyale
