@@ -7,7 +7,7 @@ import { DELAI_MAX_MS, delaiApres, demarrerSondage, estHorsLigne, type Horloge }
  * Le plus long délai qu'une charnière légitime puisse demander.
  *
  * Le pire cas légitime de `prochainDelaiDeRoyale` (royale.ts) tient dans les
- * cent-soixante-treize secondes, et c'est bien plus que ce que les crans de
+ * cent-soixante-quatorze secondes, et c'est bien plus que ce que les crans de
  * l'interface laissent croire. Ce qui borne un chrono n'est pas
  * `TIMER_OPTIONS` (30 s au plus long) mais `BORNES.chrono.max` — soixante
  * secondes, écrites dans lib/duel/bornes.ts parce que « la création est une
@@ -20,11 +20,11 @@ import { DELAI_MAX_MS, delaiApres, demarrerSondage, estHorsLigne, type Horloge }
  * 150 000 ms. Ajoutés la marge (300 ms), la gigue maximale (2 699 ms, soit
  * `AVANCE_DU_MENEUR_MS` + `GIGUE_DE_CHARNIERE_MS` - 1) et l'écoulé le plus
  * négatif possible pendant le balayage et la lecture de l'énoncé (environ
- * -19 200 ms à cinquante joueurs — 2 600 ms de révélation de la bonne réponse
- * (`DUREE_DE_REVELATION_MS`), 8 400 ms de grille (7 000 ms de balayage au
+ * -20 400 ms à cinquante joueurs — 3 200 ms de révélation de la bonne réponse
+ * (`DUREE_DE_REVELATION_MS`), 9 000 ms de grille (7 000 ms de balayage au
  * plancher de lisibilité, plus `REPOS_APRES_BALAYAGE_MS` qui laisse la dernière
  * chute finir), et 8 200 ms de lecture plafonnée par `FRAPPE_MAX_MS`), le pire
- * cas atteint 172 199 ms. Le test
+ * cas atteint 173 399 ms. Le test
  * « garde le plafond au-dessus du pire délai légitime », dans
  * charnieres.test.ts, recompose ce nombre à partir de ces mêmes fonctions et
  * constantes — `BORNES.chrono.max` comprise — plutôt que de le coder en dur.
@@ -35,13 +35,14 @@ import { DELAI_MAX_MS, delaiApres, demarrerSondage, estHorsLigne, type Horloge }
  * ou des constantes de frappe qui bougent la laisseraient verte pendant que le
  * chiffre écrit plus haut deviendrait faux, sans un mot — et une marge élargie
  * rend cette dérive silencieuse plus probable, pas moins. Un second test, canari
- * celui-là, épingle le même calcul à l'ÉGALITÉ (172 199 ms aujourd'hui) : lui
+ * celui-là, épingle le même calcul à l'ÉGALITÉ (173 399 ms aujourd'hui) : lui
  * seul rougit si l'une de ces constantes change, et c'est le signal qu'il faut
  * réécrire cette docstring à la main plutôt qu'un défaut à corriger dans le
  * code. Il a fait son travail trois fois de suite sur la refonte de la royale :
  * 165 199 quand le balayage a été borné, 166 299 quand la révélation a été
- * réservée devant lui, 172 199 quand le mode a appris à respirer — et c'est
- * chaque fois cette phrase-ci qu'il a fallu réécrire.
+ * réservée devant lui, 172 199 quand le mode a appris à respirer, 173 399 quand
+ * on l'a encore ralenti — et c'est chaque fois cette phrase-ci qu'il a fallu
+ * réécrire.
  *
  * Quatre minutes laissent donc une marge d'une soixantaine de secondes, sans
  * s'approcher de 2^31 - 1 ms (~24,8 jours), au-delà duquel `setTimeout` part

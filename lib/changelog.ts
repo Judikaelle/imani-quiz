@@ -144,6 +144,31 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.51.3",
+    date: "2026-09-28",
+    heure: "13:01",
+    pousseur: "Pierre",
+    title: "La sortie tombe pour de bon, et le vert ne cache plus les cœurs",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Les passages d\u2019écran sont bien plus longs, et il y en a un de plus.** Le voile passe de 2 à 2,8 secondes, et la révélation de la bonne réponse de 2,6 à 3,2 s. Surtout, **la fin d\u2019une question n\u2019avait aucun voile du tout**&nbsp;: le chrono tombait, il ne se passait plus rien pendant une à trois secondes — le temps que le serveur réponde — puis le résultat apparaissait d\u2019un coup. C\u2019était le passage le plus sec du mode. Il est maintenant couvert comme les autres.",
+      },
+      {
+        kind: "correctif",
+        text: "**Un joueur éliminé ne s\u2019efface plus&nbsp;: il tombe et sort de l\u2019écran.** Sa figure s\u2019estompait pendant sa chute, ce qui revenait à la faire disparaître plutôt que tomber — le mouvement ne racontait plus rien. Elle garde maintenant toute sa couleur sur tout le trajet et ne s\u2019éteint qu\u2019une fois hors du cadre, là où personne ne peut la voir changer. La chute dure 1,9 s au lieu de 1,4, et la grille attend qu\u2019elle soit finie.",
+      },
+      {
+        kind: "correctif",
+        text: "**Le rond vert de la bonne réponse masquait les cœurs.** Il débordait de huit pixels dans toutes les directions, par-dessus le nom et les vies juste en dessous. Ce n\u2019est plus un cerceau mais **un disque tendre posé derrière la figure**, enfermé dans une boîte de taille fixe&nbsp;: il ne peut plus en sortir. L\u2019éclair blanc de l\u2019encaissement est passé derrière lui aussi — devant, il blanchissait la figure au moment précis où l\u2019on veut voir qui prend le coup.",
+      },
+      {
+        kind: "correctif",
+        text: "**La liste des personnes sorties est en bas et centrée**, au lieu d\u2019être collée à gauche derrière son étiquette. Et les noms trop longs ne débordent plus de leur case sur la grille&nbsp;: « Circuit 3 » passait par-dessus son voisin au lieu d\u2019être coupé.",
+      },
+    ],
+  },
+  {
     version: "0.51.2",
     date: "2026-09-28",
     heure: "12:32",

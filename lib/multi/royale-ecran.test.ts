@@ -716,26 +716,36 @@ describe("le temps d'une question de royale", () => {
   });
 });
 
-describe("le voile qui couvre le passage de la grille à la question", () => {
-  it("se ferme avant le passage et s'ouvre après, centré dessus", () => {
-    // LE POINT : un voile déclenché AU changement arriverait après la coupe. Le
-    // passage grille → question est connu de l'horloge (c'est la fin du
-    // balayage), donc le voile part AVANT et le couvre.
-    assert.equal(voileDeRoyale(8_400 - DEMI_VOILE_MS, 8_400), 0);
-    assert.equal(voileDeRoyale(8_400, 8_400), 0.5, "à mi-course, le voile est fermé : c'est là que l'écran change");
-    assert.ok(voileDeRoyale(8_400 + DEMI_VOILE_MS - 1, 8_400) > 0.99);
+describe("les voiles qui couvrent les passages", () => {
+  const v = (p: Partial<Parameters<typeof voileDeRoyale>[0]>) =>
+    voileDeRoyale({ elapsedMs: -9_000, limitMs: 15_000, balayageElapsedMs: 0, dureeBalayageMs: 8_400, ...p });
+
+  it("couvre la fin de la question, là où il n'y avait rien du tout", () => {
+    // LE PASSAGE LE PLUS SEC DU MODE : le chrono tombe, et il ne se passe plus
+    // rien pendant 300 à 2 700 ms — le temps que la charge arrive — puis le
+    // résultat apparaît d'un coup. L'instant où le chrono tombe est connu,
+    // donc le voile part avant et couvre les deux.
+    assert.equal(v({ elapsedMs: 15_000 - DEMI_VOILE_MS }), 0);
+    assert.equal(v({ elapsedMs: 15_000 }), 0.5, "fermé pile quand le chrono tombe");
+    assert.ok(v({ elapsedMs: 15_000 + DEMI_VOILE_MS - 1 }) > 0.99);
   });
 
-  it("n'existe pas hors de sa fenêtre", () => {
-    assert.equal(voileDeRoyale(0, 8_400), -1);
-    assert.equal(voileDeRoyale(8_400 - DEMI_VOILE_MS - 1, 8_400), -1);
-    assert.equal(voileDeRoyale(8_400 + DEMI_VOILE_MS, 8_400), -1);
+  it("couvre le passage de la grille à la question suivante", () => {
+    assert.equal(v({ balayageElapsedMs: 8_400 - DEMI_VOILE_MS }), 0);
+    assert.equal(v({ balayageElapsedMs: 8_400 }), 0.5, "fermé pile au changement d'écran");
+    assert.ok(v({ balayageElapsedMs: 8_400 + DEMI_VOILE_MS - 1 }) > 0.99);
   });
 
-  it("n'existe pas du tout quand il n'y a pas de grille", () => {
-    // L'état vivant, et la première question : rien à couvrir.
-    assert.equal(voileDeRoyale(0, 0), -1);
-    assert.equal(voileDeRoyale(-3_000, 0), -1);
+  it("n'existe pas entre les deux", () => {
+    assert.equal(v({ elapsedMs: 5_000, balayageElapsedMs: 3_000 }), -1);
+    assert.equal(v({ elapsedMs: -9_000, balayageElapsedMs: 0 }), -1);
+  });
+
+  it("ne couvre pas une grille qui n'existe pas, ni un chrono qui n'a pas commencé", () => {
+    // L'état vivant : pas de résolution en main, donc rien à balayer. Et la
+    // toute première question, où le chrono n'est pas encore tombé.
+    assert.equal(v({ dureeBalayageMs: 0, balayageElapsedMs: -4_000, elapsedMs: -4_000 }), -1);
+    assert.equal(v({ dureeBalayageMs: 0, limitMs: 0, elapsedMs: 0 }), -1);
   });
 });
 

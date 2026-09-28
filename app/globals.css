@@ -2031,8 +2031,21 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 }
 
 /* La dernière vie : elle encaisse là où elle est, se soulève d'un souffle, puis
-   QUITTE L'ÉCRAN PAR LE BAS. Elle ne se range nulle part — la grille ne porte
-   que celles encore en lice, et son état d'arrivée est l'absence. */
+   QUITTE L'ÉCRAN PAR LE BAS.
+   ---------------------------------------------------------------------------
+   AUCUN FONDU. Une figure qui s'efface pendant qu'elle tombe ne tombe pas :
+   elle disparaît, et le mouvement ne raconte plus rien. L'opacité tient donc à
+   1 sur tout le trajet et ne passe à 0 qu'à la toute dernière image — à
+   118 vh, c'est-à-dire déjà hors du cadre, là où personne ne peut la voir
+   changer.
+
+   Ce dernier cran existe pour une seule raison : l'état d'arrivée d'une sortie
+   est l'ABSENCE, écrite en clair dans le balisage, et c'est ce que
+   `prefers-reduced-motion` doit montrer. Sans lui, l'animation retirée
+   laisserait la figure en place, bien visible.
+
+   La distance est en `vh` et non en `rem` : une figure de la terrasse du haut
+   sur un grand écran n'avait pas assez de course pour sortir du cadre. */
 @keyframes royale-sortie {
   0% {
     translate: 0 0;
@@ -2040,36 +2053,42 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
     scale: 1;
     opacity: 1;
   }
-  8% {
+  7% {
     translate: -0.6rem 0;
     scale: 1.18;
     opacity: 1;
   }
-  18% {
+  16% {
     translate: 0.5rem 0;
     scale: 1.08;
     opacity: 1;
   }
-  30% {
-    translate: 0 -1.1rem;
+  27% {
+    translate: 0 -1.2rem;
     scale: 1.16;
     opacity: 1;
   }
-  44% {
+  40% {
     translate: 0 0.4rem;
     scale: 0.98;
     opacity: 1;
   }
-  58% {
-    translate: 0 4rem;
-    rotate: -8deg;
-    scale: 0.95;
+  55% {
+    translate: 0 6rem;
+    rotate: -9deg;
+    scale: 0.98;
+    opacity: 1;
+  }
+  99% {
+    translate: 0 118vh;
+    rotate: -22deg;
+    scale: 0.92;
     opacity: 1;
   }
   100% {
-    translate: 0 34rem;
-    rotate: -26deg;
-    scale: 0.78;
+    translate: 0 120vh;
+    rotate: -22deg;
+    scale: 0.92;
     opacity: 0;
   }
 }
@@ -2090,13 +2109,14 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 }
 
 /* L'éclair blanc de l'encaissement. */
+/* Un éclat, pas un projecteur : à 0,9 il effaçait la figure qu'il désigne. */
 @keyframes royale-eclair {
   0%,
   100% {
     opacity: 0;
   }
   16% {
-    opacity: 0.9;
+    opacity: 0.5;
   }
   40% {
     opacity: 0;
@@ -2121,7 +2141,9 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   animation: royale-heurt 0.95s cubic-bezier(0.35, 1.25, 0.5, 1) both;
 }
 .royale-sortie {
-  animation: royale-sortie 1.4s cubic-bezier(0.45, 0, 0.75, 1) both;
+  /* Plus lente qu'avant, et bornée par `REPOS_APRES_BALAYAGE_MS` : la grille
+     ne se démonte pas avant que la dernière chute soit finie. */
+  animation: royale-sortie 1.9s cubic-bezier(0.45, 0, 0.75, 1) both;
 }
 .royale-brise {
   animation: royale-brise 0.5s ease-out both;

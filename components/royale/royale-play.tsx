@@ -175,9 +175,15 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
     revelationEnCours: revelationDuTour !== null,
   });
 
-  // Le voile qui couvre le passage de la grille à la question. Sa course vient
-  // de l'horloge, pas d'un effet sur le changement : voir `voileDeRoyale`.
-  const courseDuVoile = voileDeRoyale(balayageElapsedMs, dureeBalayageMs);
+  // Les deux voiles qui couvrent les passages d'écran — la fin de la question
+  // et la fin de la grille. Leur course vient de l'horloge, pas d'un effet sur
+  // le changement : voir `voileDeRoyale`.
+  const courseDuVoile = voileDeRoyale({
+    elapsedMs,
+    limitMs: ecran.quoi === "question" ? ecran.timerSeconds * 1_000 : 0,
+    balayageElapsedMs,
+    dureeBalayageMs,
+  });
 
   // La forme des tuiles suit le nombre encore en lice, jamais le plafond : c'est
   // ce qui fait grandir les figures à mesure que le champ se vide.

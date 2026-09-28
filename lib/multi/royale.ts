@@ -319,7 +319,7 @@ export const PLAFOND_DU_BALAYAGE_MS = 7_000;
  * Le temps qu'on laisse APRÈS le dernier pas du balayage.
  *
  * DEUX RAISONS, ET LA PREMIÈRE EST UN DÉFAUT RÉPARÉ. La chute d'une figure qui
- * sort dure bien plus longtemps que sa case dans le balayage — 1 400 ms contre
+ * sort dure bien plus longtemps que sa case dans le balayage — 1 900 ms contre
  * 140 à cinquante : la grille était démontée au milieu du mouvement qu'elle
  * venait elle-même de déclencher, et la dernière figure éliminée partait sans
  * finir de tomber.
@@ -328,7 +328,7 @@ export const PLAFOND_DU_BALAYAGE_MS = 7_000;
  * moment fort. Le vide est un temps, pas un trou — c'est lui qui fait qu'on a
  * VU ce qui vient de se passer, au lieu d'enchaîner dessus.
  */
-export const REPOS_APRES_BALAYAGE_MS = 1_400;
+export const REPOS_APRES_BALAYAGE_MS = 2_000;
 
 /**
  * Le temps que la bonne réponse reste à l'écran, entre la fin d'une question et
@@ -349,7 +349,7 @@ export const REPOS_APRES_BALAYAGE_MS = 1_400;
  * n'est donc plus une fenêtre mais un BUDGET — la place pour qu'elle tienne
  * sans mordre sur la grille de qui la reçoit à l'heure.
  */
-export const DUREE_DE_REVELATION_MS = 2_600;
+export const DUREE_DE_REVELATION_MS = 3_200;
 
 /**
  * Le pas du balayage pour cet effectif.

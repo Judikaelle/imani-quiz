@@ -205,7 +205,7 @@ describe("la durée du balayage", () => {
     // case valait 80 ms pour une chute de 1 400 ms : la grille était démontée
     // au milieu du mouvement qu'elle venait de déclencher.
     assert.equal(dureeDuBalayage(50), 50 * cadenceDuBalayage(50) + REPOS_APRES_BALAYAGE_MS);
-    assert.equal(dureeDuBalayage(50), 8_400);
+    assert.equal(dureeDuBalayage(50), 9_000);
   });
 
   it("garde le pas d'avant sur les effectifs qui tiennent sous le budget", () => {
