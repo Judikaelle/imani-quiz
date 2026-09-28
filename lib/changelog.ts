@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.50.1",
+    date: "2026-09-28",
+    heure: "05:14",
+    pousseur: "Pierre",
+    title: "Deux fins de royale qui ne tombaient pas juste",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Quand une royale s'arrêtait faute de questions, tout le monde encore debout était déclaré ex aequo** — trois cœurs finissaient à hauteur d'un. Et ce n'était pas un cas rare&nbsp;: c'était la forme de TOUTE fin par épuisement du vivier, puisqu'une fin par élimination ne laisse qu'une personne debout. Les survivants se départagent désormais par leurs vies, et **l'ex aequo est réservé à celles et ceux qui ont perdu autant de fois** — comme il l'était déjà, à l'autre bout du classement, pour deux personnes tombées sur la même question. Une seule personne debout reste évidemment seule vainqueur&nbsp;: rien ne change pour la fin ordinaire.",
+      },
+      {
+        kind: "correctif",
+        text: "**Une royale ne se terminait pas quand un départ ne laissait qu'une personne debout**, s'il restait des éliminés assis à la table. Le décompte des « restants » ne retirait que les personnes parties, jamais celles à court de vies — or un éliminé reste et regarde, c'est la promesse du mode. À trois joueurs dont un éliminé, l'écran du dernier debout continuait donc d'attendre une question qui ne viendrait plus. Le mode compte maintenant les survivants, et le piège ne se voyait pas à deux&nbsp;: il a fallu une table de trois pour le démasquer, et c'est à trois que son test le garde.",
+      },
+    ],
+  },
+  {
     version: "0.50.0",
     date: "2026-09-27",
     heure: "23:19",

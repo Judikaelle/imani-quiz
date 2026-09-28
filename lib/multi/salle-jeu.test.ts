@@ -649,6 +649,48 @@ describe("la fin d'une royale quand quelqu'un s'en va", () => {
     const p = (await db.select().from(partie).where(eq(partie.id, id)).get())!;
     assert.equal(p.status, "abandoned");
   });
+
+  /**
+   * LE PIÈGE, à trois et pas à deux : un éliminé de royale RESTE À TABLE —
+   * `abandonne` est faux, c'est toute la promesse du mode. Or `joueursActifs`
+   * ne filtre que `abandonne`, donc il le compte encore parmi les restants, la
+   * porte de `partieSArreteApresDepart` ne s'ouvre jamais, et la partie reste
+   * `playing` alors qu'une seule personne tient debout.
+   *
+   * Le test au-dessus ne pouvait pas le voir : à deux, le départ laisse un
+   * restant, donc la porte s'ouvre même en comptant mal.
+   */
+  async function royaleATrois() {
+    const { id, code } = await creerPartie(HOTE, { count: 3, mode: "royale", viesInitiales: 3, bots: 1 });
+    await rejoindrePartie(code, INVITE);
+    await lancerPartie(id, HOTE);
+    const lignes = await db.select().from(partieJoueur).where(eq(partieJoueur.partieId, id)).all();
+    const bot = lignes.map((l) => l.username).find((u) => u !== HOTE && u !== INVITE)!;
+    return { id, bot };
+  }
+
+  it("couronne le dernier debout même quand un éliminé reste assis", async () => {
+    const { id, bot } = await royaleATrois();
+    await db
+      .update(partieJoueur)
+      .set({ vies: 0 })
+      .where(and(eq(partieJoueur.partieId, id), eq(partieJoueur.username, bot)))
+      .run();
+
+    await quitterPartie(id, INVITE);
+
+    const p = (await db.select().from(partie).where(eq(partie.id, id)).get())!;
+    assert.equal(p.status, "finished", "une seule personne tient debout : c'est une victoire, pas une partie qui continue");
+  });
+
+  it("ne coupe pas une royale où deux personnes tiennent encore", async () => {
+    // Le contre-exemple, sans quoi le test du dessus passerait aussi sur un
+    // code qui arrêterait la partie à chaque départ.
+    const { id } = await royaleATrois();
+    await quitterPartie(id, INVITE);
+    const p = (await db.select().from(partie).where(eq(partie.id, id)).get())!;
+    assert.equal(p.status, "playing", "l'hôte et le bot tiennent encore : la royale continue");
+  });
 });
 
 describe("une royale finie tôt ne traîne pas les questions jamais posées", () => {

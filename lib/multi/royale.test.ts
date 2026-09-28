@@ -307,6 +307,50 @@ describe("dans combien de temps reparler au serveur", () => {
 });
 
 describe("le classement de fin d'une royale", () => {
+  it("départage les debout par leurs vies, et ne met ex aequo que ceux qui en ont autant", () => {
+    // LA RÈGLE, DÉCIDÉE PAR PIERRE : ex aequo quand plusieurs perdent en même
+    // temps, et seulement là. Des vies égales, c'est avoir perdu autant de
+    // fois ; trois cœurs et un cœur ne se valent pas.
+    //
+    // Ce n'est pas un cas limite mais la forme de TOUTE fin par épuisement du
+    // vivier : une fin par élimination laisse au plus un survivant par
+    // construction, donc plusieurs debout à l'arrivée veut toujours dire que
+    // les questions ont manqué.
+    const joueurs = [j("entamee", 1), j("intacte", 3), j("autre-intacte", 3), j("moyenne", 2)];
+    assert.deepEqual(
+      classementRoyale(joueurs, new Map()).map((l) => [l.username, l.rang]),
+      [
+        ["intacte", 1],
+        ["autre-intacte", 1],
+        ["moyenne", 3],
+        ["entamee", 4],
+      ],
+    );
+  });
+
+  it("ne couronne, parmi les debout, que celles et ceux au maximum de vies", () => {
+    const joueurs = [j("entamee", 1), j("intacte", 3), j("autre-intacte", 3)];
+    assert.deepEqual(vainqueursRoyale(joueurs, new Map()).sort(), ["autre-intacte", "intacte"]);
+  });
+
+  it("laisse le dernier debout seul vainqueur, quel que soit le nombre de vies qui lui reste", () => {
+    // Le cas ORDINAIRE, celui d'une fin par élimination : une seule personne
+    // debout est trivialement au maximum, et rien ne change pour elle.
+    assert.deepEqual(vainqueursRoyale([j("seule", 1), j("tombee", 0)], new Map([["tombee", 4]])), ["seule"]);
+  });
+
+  it("garde le rang 1 et les vainqueurs d'accord même à vies inégales", () => {
+    // Les deux fonctions lisent le même critère ; ce test est ce qui empêche
+    // les deux lectures de dériver, et il couvre désormais aussi le départage
+    // par les vies.
+    const joueurs = [j("entamee", 1), j("intacte", 3), j("autre-intacte", 3)];
+    const rang1 = classementRoyale(joueurs, new Map())
+      .filter((l) => l.rang === 1)
+      .map((l) => l.username)
+      .sort();
+    assert.deepEqual(rang1, vainqueursRoyale(joueurs, new Map()).sort());
+  });
+
   it("met le survivant en tête, puis les éliminés du plus tardif au plus tôt", () => {
     const joueurs = [j("tot", 0), j("debout", 2), j("tard", 0)];
     const tours = new Map([

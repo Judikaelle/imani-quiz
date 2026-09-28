@@ -340,11 +340,30 @@ export async function quitterPartie(partieId: string, username: string) {
     .where(and(eq(partieJoueur.partieId, partieId), eq(partieJoueur.username, username)))
     .run();
   const restants = joueursActifs(joueurs).filter((u) => u !== username);
-  if (partieSArreteApresDepart(restants)) {
-    // En royale, il ne reste qu'une personne : c'est une victoire, pas une
-    // partie qui s'arrête. Le même prédicat, le verdict opposé — `abandoned`
-    // affiche « Cette partie s'est arrêtée. » au dernier debout.
-    const finit = modeDeLaPartie(p) === "royale" && restants.length === 1;
+  const royale = modeDeLaPartie(p) === "royale";
+
+  /*
+   * EN ROYALE, CE SONT LES SURVIVANTS QUI DÉCIDENT, PAS LES PRÉSENTS.
+   *
+   * `joueursActifs` ne filtre que `abandonne` — et un éliminé de royale reste
+   * à table, c'est toute la promesse du mode. Il était donc compté parmi les
+   * restants : à trois joueurs dont un éliminé, un départ laissait « deux
+   * restants », la porte de `partieSArreteApresDepart` ne s'ouvrait pas, et la
+   * partie restait `playing` alors qu'une seule personne tenait debout.
+   *
+   * Le cas ne se voyait pas à deux, où le départ laisse un restant et ouvre la
+   * porte même en comptant mal. Il faut une table de trois pour le démasquer,
+   * et c'est ce que fait son test.
+   */
+  const deboutApres = survivants(joueurs).filter((u) => u !== username);
+  const sArrete = royale ? deboutApres.length <= 1 : partieSArreteApresDepart(restants);
+
+  if (sArrete) {
+    // En royale, il reste une personne debout : c'est une victoire, pas une
+    // partie qui s'arrête. Le verdict opposé — `abandoned` affiche « Cette
+    // partie s'est arrêtée. » au dernier debout. À zéro debout, en revanche,
+    // il n'y a personne à couronner et `abandoned` reste juste.
+    const finit = royale && deboutApres.length === 1;
     await db
       .update(partie)
       .set(
