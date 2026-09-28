@@ -144,6 +144,31 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.51.2",
+    date: "2026-09-28",
+    heure: "12:32",
+    pousseur: "Pierre",
+    title: "Un voile plus lent, et des bots qui fatiguent",
+    entries: [
+      {
+        kind: "changement",
+        text: "**La transition entre deux questions est plus lente et plus douce.** Le voile prend deux secondes au lieu d\u2019une et demie, et sa courbe est devenue symétrique&nbsp;: celle d\u2019avant freinait fort à l\u2019arrivée — parfaite pour un objet qui se pose, mais elle donnait à un voile l\u2019allure d\u2019un volet qui claque. Il porte maintenant le nom du mode, **Royale**, et non celui du jeu. Le décompte « 3, 2, 1 » a reçu le même traitement&nbsp;: il enfle et se pose au lieu de sursauter.",
+      },
+      {
+        kind: "correctif",
+        text: "**Le réglage du temps dit enfin que c\u2019est une base.** Une question longue s\u2019allonge d\u2019une seconde par quinze caractères au-delà de quatre-vingt-dix — énoncé et propositions comptés —, jusqu\u2019à deux fois et demie le réglage. À dix secondes choisies, une question dense en dure dix-huit&nbsp;: c\u2019était voulu, pour qu\u2019un énoncé dense ne devienne pas une épreuve de lecture rapide, mais rien ne le disait et ça ressemblait à un réglage ignoré. L\u2019écran de création l\u2019annonce maintenant, avec le maximum que ton réglage peut donner.",
+      },
+      {
+        kind: "changement",
+        text: "**Les bots fatiguent quand il ne reste plus grand monde.** La fin d\u2019une royale traînait, et c\u2019était de l\u2019arithmétique&nbsp;: trois bots avec trois vies font neuf vies à brûler, et les caractères réussissent de 30 % à 88 % — Circuit étant même **aidé** par les questions pièges. Il fallait six questions pour les départager, six questions qu\u2019on regarde sans pouvoir rien y faire quand on est déjà sorti. Leur assurance s\u2019effrite désormais à mesure que le champ se vide, Circuit compris. **Une royale à table pleine se joue exactement comme avant**&nbsp;: ce n\u2019est pas un rééquilibrage des caractères, c\u2019est une pression de fin de partie.",
+      },
+      {
+        kind: "correctif",
+        text: "**Le bouton « Ouvrir une royale » portait encore le rouge du « faux »** comme couleur, alors que le mode a pris l\u2019or. Il l\u2019a maintenant aussi.",
+      },
+    ],
+  },
+  {
     version: "0.51.1",
     date: "2026-09-28",
     heure: "10:48",

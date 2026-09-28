@@ -94,7 +94,7 @@ function RoyaleCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
   return (
     <div className="flex flex-col gap-4">
       <RangeeDeReglages titre="Réglages de la royale">
-        <Reglage nom="Temps" enveloppe="div">
+        <Reglage nom="Temps de base" enveloppe="div">
           <Crans
             value={timerSeconds}
             options={TIMER_OPTIONS}
@@ -114,13 +114,27 @@ function RoyaleCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
         </Reglage>
       </RangeeDeReglages>
 
+      {/* CE RÉGLAGE EST UNE BASE, PAS UNE DURÉE, et rien ne le disait : une
+          question longue s'allonge d'une seconde par quinze caractères au-delà
+          de quatre-vingt-dix (énoncé et propositions comptés), jusqu'à deux
+          fois et demie la base. À dix secondes réglées, une question dense en
+          dure dix-huit — ce qui se découvrait en jouant, et ressemblait à un
+          réglage ignoré. Le calcul est celui de `questionTimerSeconds`, partagé
+          par tous les modes. */}
+      <p className="px-1 text-xs text-muted-foreground">
+        Le temps s&apos;allonge sur les questions longues — jusqu&apos;à {Math.round(timerSeconds * 2.5)} s pour{" "}
+        {timerSeconds} s de base — pour qu&apos;un énoncé dense ne devienne pas une épreuve de lecture rapide.
+      </p>
+
       <PorteDeJeu
         titre="Ouvrir une royale"
         note={note}
         resume={resume}
-        teinte="var(--candy-lose)"
+        /* L'or, comme le reste du mode : `--candy-lose` est le jeton du FAUX,
+           et le mode le prenait pour identité jusque sur sa porte. */
+        teinte="var(--candy-gold)"
         bordure="rgba(0,0,0,0.25)"
-        encre="#2a0008"
+        encre="var(--candy-ink)"
         principal
         enCours={pending}
         onClick={lancer}
