@@ -133,6 +133,19 @@ test("le debug ouvre aussi le récapitulatif, sans traverser le projecteur", asy
   // Le pendant du parcours ci-dessous : l'écran de fin se regarde souvent, et
   // le traverser à chaque essai coûtait une minute pour trois secondes.
   await seConnecter(page, "Pierre", "pierre");
+
+  // La première demande des résultats échoue, et c'est voulu. Un duel ouvert
+  // directement sur son récapitulatif n'a plus rien à sonder : le sondage
+  // s'arrêtait aussitôt, et c'est lui qui relance une demande échouée — une
+  // seule erreur passagère laissait l'écran en chargement pour toujours. Il
+  // attend maintenant les résultats avant de s'arrêter, comme au Multijoueur.
+  let premiere = true;
+  await page.route(/\/api\/duel\/[^/?]+\?resultats=1$/, async (route) => {
+    if (!premiere) return route.continue();
+    premiere = false;
+    await route.fulfill({ status: 500, body: "" });
+  });
+
   await aller(page, "/debug?onglet=eprouver");
   await page.getByRole("button", { name: "Ouvrir le récapitulatif" }).click();
   await page.waitForURL(/\/duel\/[0-9a-f-]+\?recap=1$/, { timeout: 60_000 });

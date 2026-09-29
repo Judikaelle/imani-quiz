@@ -179,6 +179,17 @@ test("sept bots à la création, lancée depuis le salon : le projecteur à huit
   // La table est pleine, mais rien ne commence sans l'hôte.
   await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText("8/8 joueurs")).toBeVisible();
+
+  // Le classement et le récapitulatif arrivent trois secondes en retard, et
+  // c'est voulu : ils sont demandés une fois la partie finie, et une réponse
+  // de plus d'une seconde était jetée au tour de sondage suivant, puis
+  // redemandée, puis jetée encore — le projecteur et le classement restaient
+  // en chargement pour toujours. Voir components/quiz/use-resultats-de-fin.ts.
+  await page.route(/\/api\/multi\/[^/?]+\?resultats=1$/, async (route) => {
+    await new Promise((r) => setTimeout(r, 3_000));
+    await route.continue();
+  });
+
   await page.getByRole("button", { name: "Lancer la partie" }).click();
 
   for (let tour = 1; tour <= QUESTIONS; tour++) {

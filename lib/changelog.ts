@@ -175,6 +175,22 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "correctif",
+        text: "**L’écran de fin ne reste plus en chargement sur une connexion lente**, en Duel comme en Multijoueur. Les résultats sont demandés une fois la partie finie — c’est la partie lourde de l’état — et une réponse arrivée plus d’une seconde après sa demande était jetée au tour de sondage suivant, puis redemandée, puis jetée encore&nbsp;: le projecteur, le récapitulatif ou le classement n’arrivaient jamais. Ils arrivent maintenant quand ils arrivent. Et **un duel rouvert sur son récapitulatif** — depuis l’historique, une fois son projecteur fini — ne reste plus figé après une seule erreur passagère&nbsp;: le jeu cessait alors de sonder, et c’est le sondage qui relance une demande échouée. Il attend maintenant les résultats avant de s’arrêter, comme au Multijoueur.",
+      },
+      {
+        kind: "correctif",
+        text: "Outillage&nbsp;: **le parcours «&nbsp;on se trompe aussi sur la question la plus longue&nbsp;» regarde là où l’erreur s’écrit.** Il la cherchait dans «&nbsp;Mes erreurs&nbsp;», qui écarte à dessein, depuis la 0.45.2, une question jouée depuis le debug&nbsp;: il ne passait que si une autre partie avait raté pour de vrai une question longue de même énoncé — joué seul sur une base de parcours neuve, il échouait à coup sûr. Il lit maintenant le verdict de Pierre sur le récapitulatif du duel qu’il vient de jouer, par le raccourci «&nbsp;Aller directement au récapitulatif&nbsp;», qu’aucun parcours n’exerçait. Et il retarde les résultats de trois secondes, comme le parcours à huit du Multijoueur, pour garder le correctif juste au-dessus.",
+      },
+      {
+        kind: "correctif",
+        text: "Outillage&nbsp;: **les gestes «&nbsp;répondre&nbsp;» des parcours ne restent plus suspendus sur l’écran de chargement de fin de duel.** Ils attendaient que la question tourne en relisant le compteur «&nbsp;Question x/y&nbsp;» d’une lecture qui attend l’élément&nbsp;; un tour de sondage tombé pendant ce chargement, où le compteur n’existe plus, attendait jusqu’à l’échéance, et le parcours concluait qu’une question n’avait pas tourné d’un duel fini. Le compteur se lit maintenant sans attendre&nbsp;: ce qui est là, ou rien. Le parcours du récapitulatif direct fait en outre échouer la première demande de résultats, pour garder le correctif du duel rouvert.",
+      },
+      {
+        kind: "correctif",
+        text: "Outillage&nbsp;: **un test des bots rougissait une fois sur trois cents sans défaut dans le jeu.** Il exigeait que deux exemplaires d’un même caractère ne répondent JAMAIS à la même milliseconde&nbsp;; or leurs instants sont tirés au hasard dans une fenêtre d’une seconde et demie, et la coïncidence arrive — mesurée sur vingt mille parties. Il en tolère une, et attrape toujours le câblage cassé, où toutes les paires coïncident.",
+      },
+      {
+        kind: "correctif",
         text: "**Le score de l\u2019Entraînement ne tombe plus à zéro à chaque nouvelle question.** L\u2019en-tête comptait la question en cours comme un silence de quarante-cinq secondes dès qu\u2019elle paraissait, et ne remontait qu\u2019à la certitude posée.",
       },
     ],

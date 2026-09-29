@@ -50,6 +50,15 @@ test("une erreur se décrit, puis se rejoue", async ({ page }) => {
  *
  * On ne laisse donc plus le hasard décider : cette question-ci s'ouvre par le
  * mode debug, et le geste doit marcher sur elle comme sur les autres.
+ *
+ * L'erreur se lit sur le récapitulatif de CE duel, pas dans « Mes erreurs » :
+ * une question jouée depuis le debug en est tenue à l'écart depuis la 0.45.2
+ * (lib/debug/parties-debug.test.ts). Le parcours l'y cherchait, et ne passait
+ * que si une autre partie avait déjà raté pour de vrai une question longue de
+ * même énoncé : joué seul sur une base de parcours neuve, il échouait à coup
+ * sûr ; avec le reste du fichier, selon le tirage du parcours d'avant.
+ * Ne pas y affirmer non plus son ABSENCE : la base des parcours est partagée,
+ * et d'autres parcours ratent ces questions-là au hasard.
  */
 test("on se trompe aussi sur la question la plus longue", async ({ page }) => {
   test.setTimeout(120_000);
@@ -59,14 +68,43 @@ test("on se trompe aussi sur la question la plus longue", async ({ page }) => {
   await page.getByPlaceholder(/Chercher dans l'énoncé/).press("Enter");
   await page.waitForURL(/q=hom/, { timeout: 20_000 });
 
+  // La liste filtrée avant de cliquer, comme dans les jumeaux de duel.spec.ts :
+  // l'adresse change avant que la liste ne se redessine, et la première fiche
+  // venue serait une question courte — où « B » existe aussi.
   const fiche = page.locator("details").first();
+  await expect(fiche).toContainText("homéotherme", { timeout: 20_000 });
   await fiche.click();
   await fiche.getByRole("button", { name: "Jouer cette question" }).click();
   await page.waitForURL(/\/duel\/[0-9a-f-]+/, { timeout: 60_000 });
   await page.getByRole("button", { name: "Je suis en place" }).click();
 
+  // Les résultats arrivent trois secondes en retard, et c'est voulu. La
+  // dernière question d'un duel laisse place à un écran de chargement, où le
+  // compteur « Question 1/1 » n'existe plus, le temps que ces résultats
+  // viennent ; le sondage de repondreFaux relisait ce compteur sans borne, et
+  // un tour tombé là attendait jusqu'à l'échéance — une question « qui n'a pas
+  // tourné » alors que le duel était fini. Élargir la fenêtre rend la course
+  // certaine : sans la borne, ce parcours rougit à tous les coups.
+  await page.route(/\/api\/duel\/[^/?]+\?resultats=1$/, async (route) => {
+    await new Promise((r) => setTimeout(r, 3_000));
+    await route.continue();
+  });
+
   await repondreFaux(page);
 
-  await page.goto("/duel/erreurs");
-  await expect(page.getByText("homéotherme").first()).toBeVisible({ timeout: 20_000 });
+  // Une seule question : le duel est fini, et la porte du projecteur propose
+  // son raccourci — après l'écran de chargement, que repondreFaux laisse
+  // derrière lui. (Si la porte change un jour : `?recap=1`, comme
+  // navigation.spec.ts, au prix d'un chargement complet.)
+  const versRecap = page.getByRole("button", { name: "Aller directement au récapitulatif" });
+  await expect(versRecap).toBeVisible({ timeout: 45_000 });
+  await versRecap.click();
+
+  // La ligne de la question longue — « poïkilotherme (ectotherme) » n'est que
+  // dans l'énoncé ; « homéotherme » seul ne prouverait rien, la bonne réponse
+  // affichée sur la même ligne le contient aussi. Puis le verdict de Pierre :
+  // « ✗ », et non « ✓ +N » ni « pas répondu ».
+  const ligne = page.getByRole("listitem").filter({ hasText: "poïkilotherme (ectotherme)" });
+  await expect(ligne).toHaveCount(1, { timeout: 20_000 });
+  await expect(ligne.locator("span").filter({ hasText: /^Pierre :/ })).toHaveText("Pierre : ✗");
 });
