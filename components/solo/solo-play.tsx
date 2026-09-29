@@ -6,13 +6,17 @@ import { useRouter } from "next/navigation";
 import {
   abandonnerSoloAction,
   engagerSoloAction,
+  relireSeanceAction,
   repondreSoloAction,
   suivanteSoloAction,
 } from "@/app/solo/actions";
 import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { type DuelSound, useEffetsDuJeu } from "@/components/quiz/duel-sounds";
 import { TimeAnnouncer } from "@/components/quiz/time-announcer";
+import { BoutonSignaler } from "@/components/signalement/bouton-signaler";
+import { propositionRecevable } from "@/lib/duel/chrono";
 import { chiffreDuDecompte, depuisDebutDeLecture, lectureDe, phaseDeQuestion } from "@/lib/duel/lecture";
+import { saigneePour } from "@/lib/duel/scoring";
 import { setPartieEnCours } from "@/lib/nav/partie";
 import { NAV_FORWARD } from "@/lib/nav/transition";
 import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
@@ -122,7 +126,33 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
   const restant = Math.max(0, Math.ceil((limitMs - Math.max(0, ecoule)) / 1000));
   const part = Math.min(1, Math.max(0, 1 - ecoule / limitMs));
   const corrige = etat.corrige;
-  const verrouille = corrige !== null || tempsEcoule || phase !== "reponse";
+  /*
+   * Passé le chrono, la question reste ouverte et la saignée court — la règle
+   * du duel, que l'entraînement contredisait. Les propositions se
+   * verrouillaient au chrono : qui n'avait rien choisi à temps restait devant
+   * un écran figé, sans rien à cliquer et rien pour le fermer, puisqu'il n'y
+   * a pas d'arbitre ici. Elles restent maintenant cliquables jusqu'au bout de
+   * la grâce, et la question se corrige ensuite d'elle-même.
+   */
+  const horsGrace = depart !== null && !propositionRecevable(ecoule, limitMs);
+  const saignee = tempsEcoule && !corrige ? saigneePour(ecoule - limitMs) : 0;
+  const verrouille = corrige !== null || horsGrace || phase !== "reponse";
+
+  // La grâce écoulée, le serveur rend le corrigé de lui-même : on va le
+  // chercher. Une fois par seconde tant qu'il ne vient pas — l'horloge de ce
+  // navigateur peut devancer la sienne de quelques centaines de millisecondes.
+  const relire = useRef(false);
+  useEffect(() => {
+    if (!horsGrace || corrige) return;
+    const id = setInterval(() => {
+      if (relire.current) return;
+      relire.current = true;
+      void agir(() => relireSeanceAction(etat.id)).finally(() => {
+        relire.current = false;
+      });
+    }, 1000);
+    return () => clearInterval(id);
+  }, [horsGrace, corrige, agir, etat.id]);
 
   // Le temps que la redirection se fasse : rien à montrer d'une séance close.
   if (etat.finie) return null;
@@ -144,8 +174,13 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
       {!corrige && phase === "reponse" && <TimeAnnouncer secondsLeft={restant} />}
 
       <div className="mb-4 flex items-center justify-between gap-4 text-sm text-muted-foreground">
-        <span>
-          Question {etat.currentIndex + 1}/{etat.total}
+        <span className="flex items-center gap-2.5">
+          <span>
+            Question {etat.currentIndex + 1}/{etat.total}
+          </span>
+          {etat.question && phase !== "decompte" && (
+            <BoutonSignaler questionId={etat.question.id} mode="solo" partieId={etat.id} />
+          )}
         </span>
         <span className="flex items-center gap-3">
           <span>
@@ -213,7 +248,9 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
                 // Après correction, la bonne réponse se montre en vert et le
                 // mauvais choix en rouge : c'est là que ça s'apprend.
                 const bonne = corrige?.bonneReponse === choix;
-                const mauvais = corrige != null && choisi && !corrige.correct;
+                // La proposition ENGAGÉE, et non la dernière cliquée : hors
+                // délai, un choix jamais validé n'a pas été compté.
+                const mauvais = corrige != null && corrige.choix === choix && !corrige.correct;
                 return (
                   <button
                     key={choix}
@@ -255,14 +292,21 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
             </div>
           )}
 
-          {monPick !== null && !corrige && (
+          {monPick !== null && !corrige && !horsGrace && (
             <div className="ui-arrivee candy-panel mb-4 p-4">
               <p className="mb-1 text-sm font-medium">
                 {tempsEcoule ? "Le temps imparti est passé." : "Tu peux encore changer d'avis."}
               </p>
-              <p className="mb-3 text-xs text-muted-foreground">
-                Quelle confiance donnes-tu à ta réponse ? C’est ce choix qui la valide — et qui déclenche la
-                correction.
+              {/* La saignée chiffrée pendant qu'elle court, comme en duel :
+                  découverte à la correction, elle arrivait trop tard pour en
+                  faire quoi que ce soit. */}
+              <p
+                className={`mb-3 text-xs ${tempsEcoule ? "font-black" : "text-muted-foreground"}`}
+                style={tempsEcoule ? { color: "var(--candy-lose)" } : undefined}
+              >
+                {tempsEcoule
+                  ? `Chaque seconde coûte maintenant : −${saignee} pt${saignee > 1 ? "s" : ""} pour l'instant.`
+                  : "Quelle confiance donnes-tu à ta réponse ? C’est ce choix qui la valide — et qui déclenche la correction."}
               </p>
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
                 {CONFIDENCE_OPTIONS.map((opt, i) => (
@@ -295,6 +339,14 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
                 ))}
               </div>
             </div>
+          )}
+
+          {tempsEcoule && monPick === null && !corrige && (
+            <p className="mb-4 text-xs font-black" style={{ color: "var(--candy-lose)" }}>
+              {horsGrace
+                ? "Temps écoulé — la question se referme."
+                : `Temps écoulé, mais la question reste ouverte — chaque seconde coûte : −${saignee} pt${saignee > 1 ? "s" : ""} pour l'instant.`}
+            </p>
           )}
 
           {corrige && <Corrige corrige={corrige} etat={etat} agir={agir} />}
@@ -331,7 +383,7 @@ function Corrige({
           className="candy-title text-3xl"
           style={{ color: corrige.correct ? "var(--candy-win)" : "var(--candy-lose)" }}
         >
-          {corrige.correct ? "Juste" : "Raté"}
+          {corrige.correct ? "Juste" : corrige.horsDelai ? "Trop tard" : "Raté"}
         </p>
         <p className="text-lg font-black tabular-nums" style={{ color: "var(--candy-gold)" }}>
           {gagne >= 0 ? "+" : "−"}

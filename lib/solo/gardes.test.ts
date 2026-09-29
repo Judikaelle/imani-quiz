@@ -78,3 +78,82 @@ describe("engagerSolo — la certitude s'annonce avant le verdict", () => {
     assert.equal((await ligne(id, questionIds[0]))?.confidence, null);
   });
 });
+
+/**
+ * Passé le chrono, la question reste ouverte — et elle finit par se fermer.
+ *
+ * L'entraînement se figeait : le chrono tombé, les propositions se
+ * verrouillaient à l'écran, le serveur refusait toute réponse, et rien ne
+ * fermait la question puisqu'il n'y a pas d'arbitre. Sans proposition choisie
+ * avant l'heure, il ne restait qu'« Arrêter ». La règle est celle du duel : la
+ * saignée court pendant la grâce, puis la question se corrige d'elle-même,
+ * comptée muette.
+ */
+describe("la saignée à l'entraînement", () => {
+  /** Le chrono EFFECTIF : questionTimerSeconds l'allonge sur les questions longues. */
+  async function limiteDe(questionId: string) {
+    const { getQuestionsByIds } = await import("@/lib/duel/question-pool");
+    const { DUEL_TIMER_SECONDS } = await import("@/lib/duel/chrono");
+    const { questionTimerSeconds } = await import("@/lib/duel/scoring");
+    const q = (await getQuestionsByIds([questionId])).get(questionId) ?? null;
+    return questionTimerSeconds(q, DUEL_TIMER_SECONDS) * 1000;
+  }
+
+  const reculer = (id: string, ms: number) =>
+    db.update(soloSession).set({ questionStartedAt: new Date(Date.now() - ms) }).where(eq(soloSession.id, id)).run();
+
+  it("reçoit une réponse donnée pendant la saignée", async () => {
+    const { repondreSolo } = await import("./queries");
+    const { id, questionIds } = await seanceLancee();
+    await reculer(id, (await limiteDe(questionIds[0])) + 5_000);
+
+    await repondreSolo(id, JOUEUR, questionIds[0], "peu importe");
+    assert.ok(await ligne(id, questionIds[0]), "la réponse donnée pendant la saignée s'est perdue");
+  });
+
+  it("se corrige d'elle-même au bout de la grâce, sans réponse", async () => {
+    const { lireSeance } = await import("./queries");
+    const { DUEL_STAKE_GRACE_SECONDS } = await import("@/lib/duel/chrono");
+    const { id, questionIds } = await seanceLancee();
+    await reculer(id, (await limiteDe(questionIds[0])) + (DUEL_STAKE_GRACE_SECONDS + 1) * 1000);
+
+    const etat = (await lireSeance(id, JOUEUR))!;
+    assert.ok(etat.corrige, "la question expirée ne se corrige pas : l'écran reste figé");
+    assert.equal(etat.corrige.horsDelai, true);
+    assert.equal(etat.corrige.choix, null);
+  });
+
+  it("ne donne pas le corrigé d'une question encore ouverte", async () => {
+    const { lireSeance } = await import("./queries");
+    const { id, questionIds } = await seanceLancee();
+    await reculer(id, (await limiteDe(questionIds[0])) + 5_000);
+
+    assert.equal((await lireSeance(id, JOUEUR))!.corrige, null, "la bonne réponse est partie avant l'heure");
+  });
+
+  it("refuse une certitude posée après la grâce", async () => {
+    const { engagerSolo, repondreSolo } = await import("./queries");
+    const { DUEL_STAKE_GRACE_SECONDS } = await import("@/lib/duel/chrono");
+    const { id, questionIds } = await seanceLancee();
+    await repondreSolo(id, JOUEUR, questionIds[0], "peu importe");
+    await reculer(id, (await limiteDe(questionIds[0])) + (DUEL_STAKE_GRACE_SECONDS + 1) * 1000);
+
+    await engagerSolo(id, JOUEUR, questionIds[0], "certain");
+    assert.equal((await ligne(id, questionIds[0]))?.confidence, null, "une annonce d'après la fermeture a compté");
+  });
+
+  it("ne fait pas payer d'avance la question qu'on est en train de jouer", async () => {
+    // Le score de l'en-tête comptait la question en cours comme un silence
+    // de quarante-cinq secondes dès qu'elle paraissait : il tombait à zéro à
+    // chaque nouvelle question, et remontait à la certitude posée.
+    const { engagerSolo, lireSeance, repondreSolo, suivanteSolo } = await import("./queries");
+    const { id, questionIds } = await seanceLancee();
+    await repondreSolo(id, JOUEUR, questionIds[0], "peu importe");
+    await engagerSolo(id, JOUEUR, questionIds[0], "low");
+    const acquis = (await lireSeance(id, JOUEUR))!.points;
+    assert.ok(acquis > 0, "le cas n'éprouve rien si la première question ne rapporte rien");
+
+    await suivanteSolo(id, JOUEUR);
+    assert.equal((await lireSeance(id, JOUEUR))!.points, acquis);
+  });
+});

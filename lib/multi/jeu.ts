@@ -1,6 +1,6 @@
 import { and, eq, inArray, isNull, lt, or, sql } from "drizzle-orm";
 import { partie, partieJoueur, partieReponse } from "@/lib/db/schema";
-import { DUEL_STAKE_GRACE_SECONDS, nextWholeSecond, tempsRetenu } from "@/lib/duel/chrono";
+import { DUEL_STAKE_GRACE_SECONDS, nextWholeSecond, propositionRecevable, tempsRetenu } from "@/lib/duel/chrono";
 import { getDuelDb } from "@/lib/duel/db";
 import { lectureDe } from "@/lib/duel/lecture";
 import { getQuestionsByIds, lotHorsPartie } from "@/lib/duel/question-pool";
@@ -61,7 +61,9 @@ export async function repondreMulti(
   if (!question) return;
   const limitMs = questionTimerSeconds(question, p.timerSeconds) * 1000;
   const elapsedMs = Date.now() - p.questionStartedAt.getTime();
-  if (elapsedMs > limitMs) return;
+  // La royale ferme au chrono ; le classique reste jouable pendant la saignée,
+  // jusqu'au bout de la grâce — voir propositionRecevable.
+  if (p.modeDeJeu === "royale" ? elapsedMs > limitMs : !propositionRecevable(elapsedMs, limitMs)) return;
   // LA ROYALE REFUSE TOUT ÉCOULÉ NÉGATIF, et elle seule.
   //
   // Un écoulé négatif est une convention assumée du dépôt — voir

@@ -1,6 +1,6 @@
 import { and, eq, isNull } from "drizzle-orm";
 import { duelAnswer } from "@/lib/db/schema";
-import { tempsRetenu } from "@/lib/duel/chrono";
+import { propositionRecevable, tempsRetenu } from "@/lib/duel/chrono";
 import { getDuelDb } from "@/lib/duel/db";
 import { duelForParticipant } from "@/lib/duel/participation";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
@@ -51,7 +51,9 @@ export async function submitDuelAnswer(
   // deliberately in the future — floored below rather than rejected, since a
   // pick made on the "3, 2, 1" is just a very fast one.
   const elapsedMs = Date.now() - session.questionStartedAt.getTime();
-  if (elapsedMs > limitMs) return;
+  // Passé le chrono, la saignée court et la question reste jouable — voir
+  // propositionRecevable.
+  if (!propositionRecevable(elapsedMs, limitMs)) return;
 
   // Graded here rather than trusted from the caller. `correct` and the
   // elapsed time used to be computed in the browser and sent along, which

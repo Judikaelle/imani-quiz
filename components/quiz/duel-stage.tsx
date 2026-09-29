@@ -1,3 +1,5 @@
+import { DECORS } from "@/lib/apparence";
+
 /**
  * Le décor du duel : formes gonflées, friandises et jouets en fond, le joker
  * emblème de la maison. Tout est fixe, derrière, et sans prise au clic —
@@ -5,10 +7,9 @@
  * prefers-reduced-motion, les animations s'arrêtent (feuille de style) et
  * les formes restent — c'est le mouvement qui gêne, pas la couleur.
  *
- * Contrairement à Hyphe (dont ce composant est extrait), Tricky Quiz n'a
- * qu'un seul thème visuel — "bonbon" est posé en dur dans globals.css, il
- * n'y a donc pas de sélecteur de thème à surveiller ni de thème à restaurer
- * en sortie.
+ * Les figures du fond et l'emblème suivent le décor choisi dans Options, et
+ * les taches les couleurs du fond et de la touche : tout passe par les
+ * attributs que lib/apparence.ts pose sur <html>, rien n'est à surveiller ici.
  */
 const BLOBS = [
   { size: "34rem", color: "var(--candy-p2)", top: "-12rem", right: "-10rem", delay: "0s" },
@@ -17,16 +18,20 @@ const BLOBS = [
   { size: "18rem", color: "var(--candy-magic)", bottom: "22%", right: "12%", delay: "-4s" },
 ];
 
-/** Friandises et jouets, en fond très léger — le vocabulaire de l'univers, pas un décor de fête foraine. */
-const SPRINKLES = [
-  { emoji: "🍬", left: "8%", size: "2.4rem", delay: "0s", duration: "31s" },
-  { emoji: "🎲", left: "24%", size: "2rem", delay: "-9s", duration: "26s" },
-  { emoji: "🍭", left: "41%", size: "2.6rem", delay: "-17s", duration: "34s" },
-  { emoji: "🎈", left: "58%", size: "2.2rem", delay: "-5s", duration: "29s" },
-  { emoji: "🧁", left: "74%", size: "2rem", delay: "-21s", duration: "37s" },
-  { emoji: "⭐", left: "89%", size: "1.8rem", delay: "-13s", duration: "24s" },
-  { emoji: "🍌", left: "16%", size: "2.2rem", delay: "-12s", duration: "33s" },
-  { emoji: "🍌", left: "82%", size: "1.9rem", delay: "-3s", duration: "28s" },
+/**
+ * Les couloirs du semis : où chaque figure monte, à quelle taille et à quel
+ * rythme. Le décor choisi (lib/apparence.ts) n'apporte que les figures —
+ * friandises, savoirs, espace… — et prend ces huit places dans l'ordre.
+ */
+const COULOIRS = [
+  { left: "8%", size: "2.4rem", delay: "0s", duration: "31s" },
+  { left: "24%", size: "2rem", delay: "-9s", duration: "26s" },
+  { left: "41%", size: "2.6rem", delay: "-17s", duration: "34s" },
+  { left: "58%", size: "2.2rem", delay: "-5s", duration: "29s" },
+  { left: "74%", size: "2rem", delay: "-21s", duration: "37s" },
+  { left: "89%", size: "1.8rem", delay: "-13s", duration: "24s" },
+  { left: "16%", size: "2.2rem", delay: "-12s", duration: "33s" },
+  { left: "82%", size: "1.9rem", delay: "-3s", duration: "28s" },
 ];
 
 export function DuelStage() {
@@ -49,20 +54,33 @@ export function DuelStage() {
         />
       ))}
 
-      {SPRINKLES.map((s) => (
-        <span
-          key={`${s.emoji}-${s.left}`}
-          className="candy-sprinkle"
-          style={{ left: s.left, bottom: "-8rem", fontSize: s.size, animationDelay: s.delay, animationDuration: s.duration }}
-        >
-          {s.emoji}
+      {/* Tous les décors sont rendus ; la feuille d'apparence n'en montre
+          qu'un, celui posé sur <html> avant la première image. Choisir ici,
+          au rendu, demanderait de lire le stockage — que le serveur ne voit
+          pas — et ferait basculer le décor après l'hydratation. */}
+      {DECORS.map((d) => (
+        <span key={d.id} data-decor-jeu={d.id}>
+          {d.semis.map((emoji, i) => {
+            const c = COULOIRS[i % COULOIRS.length];
+            return (
+              <span
+                key={`${emoji}-${c.left}`}
+                className="candy-sprinkle"
+                style={{ left: c.left, bottom: "-8rem", fontSize: c.size, animationDelay: c.delay, animationDuration: c.duration }}
+              >
+                {emoji}
+              </span>
+            );
+          })}
+
+          {/* L'emblème, posé en grand sur le flanc gauche. */}
+          {d.embleme && (
+            <span className="candy-mark" style={{ left: "-4rem", top: "22%", fontSize: "20rem" }}>
+              {d.embleme}
+            </span>
+          )}
         </span>
       ))}
-
-      {/* Le joker, emblème de la maison, posé en grand sur le flanc gauche. */}
-      <span className="candy-mark" style={{ left: "-4rem", top: "22%", fontSize: "20rem" }}>
-        🃏
-      </span>
     </div>
   );
 }

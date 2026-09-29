@@ -858,3 +858,42 @@ export const statsEnvoyees = sqliteTable(
   },
   (t) => [uniqueIndex("stats_envoyees_unique").on(t.genre, t.partieId, t.username)],
 );
+
+/**
+ * Les questions signalées par les joueurs : une réponse fausse, un énoncé
+ * ambigu, une faute.
+ *
+ * Le contenu appartient à Hyphe et Tricky Quiz ne l'écrit jamais (voir
+ * lib/db/duel-schema.ts) : le signalement ne peut donc pas poser le
+ * `fact_check = 'flagged'` de la question elle-même. Il vit ici, dans la base
+ * de jeu, et se lit dans le mode debug, onglet Signalements — d'où l'on
+ * corrige dans Hyphe.
+ *
+ * Une ligne par joueur, question et partie : signaler deux fois la même
+ * question dans la même partie ne fait qu'une ligne, que la raison vient
+ * compléter en fin de partie. Pas de clé étrangère vers la partie : elle peut
+ * être un duel, une partie à plusieurs ou une séance d'entraînement, et
+ * aucune de leurs purges ne doit emporter un signalement.
+ */
+export const questionSignalement = sqliteTable(
+  "question_signalement",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    username: text("username").notNull(),
+    questionId: text("question_id").notNull(),
+    /** Le mode où elle a été vue — voir MODES_DE_SIGNALEMENT dans lib/signalements/regles.ts. */
+    mode: text("mode").notNull(),
+    partieId: text("partie_id").notNull(),
+    /** Ce que le joueur en dit, écrit en fin de partie. Vide tant qu'il n'a rien dit. */
+    raison: text("raison"),
+    /** Quand l'équipe l'a réglé ; vide tant qu'il reste à lire. */
+    traiteLe: integer("traite_le", { mode: "timestamp" }),
+    createdAt: integer("created_at", { mode: "timestamp" })
+      .notNull()
+      .default(sql`(unixepoch())`),
+  },
+  (t) => [
+    uniqueIndex("question_signalement_unique").on(t.username, t.questionId, t.partieId),
+    index("question_signalement_recent").on(t.createdAt),
+  ],
+);
