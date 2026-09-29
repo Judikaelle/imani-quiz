@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import {
   ajouterBotAction,
   choisirAvatarMultiAction,
@@ -20,16 +20,21 @@ import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { ColonnesDeRoyale } from "@/components/royale/colonnes-de-royale";
 import { GrilleDeRoyale } from "@/components/royale/grille-de-royale";
 import { RevelationDeRoyale } from "@/components/royale/revelation-de-royale";
+import { aLHeure, retard } from "@/components/royale/a-l-heure";
+import { PassageDeRoyale } from "@/components/royale/passage";
 import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
 import { LoadingScreen } from "@/components/ui/loading-screen";
+import { PASSAGE_PAR_DEFAUT } from "@/lib/animations";
 import { AVATAR_KEY, avatarEmoji } from "@/lib/duel/avatars";
 import { playerName } from "@/lib/duel/display";
+import type { PlayableQuestion } from "@/lib/duel/etat";
 import { lectureDe } from "@/lib/duel/lecture";
 import { rapporterErreur } from "@/lib/erreurs/rapport";
 import { caractereDe, estBot } from "@/lib/multi/bots";
 import type { EtatDePartie } from "@/lib/multi/etat";
 import { consequenceDuDepart, MULTI_MIN_JOUEURS, plafondDe } from "@/lib/multi/regles";
 import type { ChargeDeRoyale, ReponseDeRoyale, ResolutionDeTour } from "@/lib/multi/resolution";
+import { passageDEntree, passageDeSortie, PROFILS_DE_PASSAGE, revelationEnCours } from "@/lib/multi/passages";
 import {
   CADENCE_DU_BALAYAGE_MS,
   DUREE_DE_REVELATION_MS,
@@ -39,25 +44,27 @@ import {
 } from "@/lib/multi/royale";
 import {
   ancreDeRoyale,
-  avatarsTombes,
   type EcranDeRoyale,
   ecranDeRoyale,
   effetDeLaCharge,
+  type FigureDeRoyale,
   figuresDeRoyale,
-  DEMI_VOILE_MS,
   type LigneDeGrilleRoyale,
+  type PalierDeRoyale,
   palierDeRoyale,
   prochainDelaiDeRoyalePourCharge,
   sondageDeRoyaleActif,
   tableDeRoyale,
   tempsDeRoyale,
-  voileDeRoyale,
   tourDeRoyale,
   urlDeRoyale,
 } from "@/lib/multi/royale-ecran";
+import { poursuite } from "@/lib/multi/royale-scene";
 import { setPartieEnCours } from "@/lib/nav/partie";
 import { NAV_BACK } from "@/lib/nav/transition";
 import { useSondageAuxCharnieres } from "@/lib/reseau/charnieres";
+import { readPassage } from "@/lib/settings";
+import { useReglage } from "@/lib/use-reglage";
 
 /**
  * Le battement de l'horloge de la royale.
@@ -84,14 +91,89 @@ const PERIODE_DE_ROYALE_MS = 100;
 type SourceDeRoyale = { quoi: "resolution"; resolution: ResolutionDeTour } | { quoi: "etat"; etat: EtatDePartie } | null;
 
 /**
+ * Ce que l'écran garde de la question au moment où sa résolution arrive.
+ *
+ * Le passage d'entrée tient fermé jusqu'à sa bascule, et pendant qu'il se
+ * ferme on voit encore la question qui vient de finir — or la charge qui
+ * arrive porte déjà la question SUIVANTE. Sans ce gel, l'écran sous le rideau
+ * sauterait à la grille avant qu'il soit fermé. Figé à l'arrivée, rendu sous
+ * la même clé que la question vivante : React garde l'instance, la tuile
+ * choisie reste peinte.
+ */
+interface GelDeQuestion {
+  question: PlayableQuestion | null;
+  index: number;
+  timerSeconds: number;
+  figures: FigureDeRoyale[];
+  palier: PalierDeRoyale;
+  enLice: number;
+  mesVies: number;
+  elapsedMs: number;
+}
+
+/** L'arrivée d'une résolution, telle que ce joueur l'a vécue. */
+interface EntreeDeRoyale {
+  /** Le tour résolu. */
+  tour: number;
+  /** Depuis la fin du chrono, à l'arrivée — le repère du passage d'entrée. */
+  arriveeMs: number;
+  /** L'ancre de l'horloge une fois la charge reçue : de quoi continuer à compter. */
+  ancreMs: number;
+  gel: GelDeQuestion | null;
+  /** L'ordre dans lequel CET écran a montré les propositions, s'il est connu. */
+  ordre: string[] | null;
+}
+
+/**
+ * Une charge reçue hors d'une question — au retour d'un onglet, après le salon :
+ * pas de chrono dont elle suivrait la fin, donc pas de passage. Assez grand
+ * pour tomber au-delà de toute tenue (`passageDEntree` bascule alors sans
+ * rien fermer), assez petit pour rester un entier sûr une fois additionné.
+ */
+const ARRIVEE_HORS_QUESTION = 1_000_000_000;
+
+/** Une couche de la scène : un écran, et s'il part ou arrive au travelling. */
+interface Couche {
+  cle: string;
+  contenu: ReactNode;
+  role?: "part" | "arrive";
+  depuisMs?: number;
+}
+
+/**
+ * Les écrans de la royale, chacun sous sa clé.
+ *
+ * LA CLÉ EST CE QUI GARDE UN ÉCRAN VIVANT d'un rendu à l'autre, et c'est tout
+ * l'intérêt : la question figée sous le passage garde son instance, et au
+ * travelling deux écrans cohabitent le temps d'un fondu — celui qui part posé
+ * en absolu par-dessus celui qui arrive.
+ */
+function ScenesDeRoyale({ couches }: { couches: Couche[] }) {
+  return (
+    <div className="royale-scenes">
+      {couches.map((c) => (
+        <div
+          key={c.cle}
+          ref={aLHeure(c.role ?? "", retard(c.depuisMs ?? 0))}
+          data-scene={c.cle}
+          className={c.role === "part" ? "royale-scenes__part" : c.role === "arrive" ? "royale-scenes__arrive" : undefined}
+        >
+          {c.contenu}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/**
  * La salle d'un Battle Royale : le salon, les questions, la fin.
  *
  * Voisin de `MultiPlay` et non un mode de celui-ci : ce qui change n'est pas
  * l'affichage d'une question — c'est le même `TourDeQuestion` — mais le
  * TRANSPORT. Ici on ne parle au serveur qu'aux charnières, une fois par
  * question, et la charge reçue porte le tour entier plus la question suivante.
- * Tout ce qui décide vit dans `lib/multi/royale-ecran.ts`, où un test peut
- * mordre ; ce fichier n'est que le dessin.
+ * Tout ce qui décide vit dans `lib/multi/royale-ecran.ts`, `passages.ts` et
+ * `royale-scene.ts`, où un test peut mordre ; ce fichier n'est que le dessin.
  *
  * UN SEUL CROCHET DE SONDAGE POUR LE SALON ET LA PARTIE. Deux qu'on
  * démonterait au passage `waiting → playing` recréeraient exactement la course
@@ -113,15 +195,18 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
    */
   const [jaiQuitte, setJaiQuitte] = useState(false);
   /**
-   * Le tour dont la révélation est EN COURS, ou null.
+   * La dernière résolution arrivée, et ce qu'on a vu à son arrivée.
    *
-   * Posé à l'arrivée de la charge — donc chez chacun à son heure, et non sur
-   * l'horloge du serveur —, puis éteint par un minuteur. Pas d'horloge murale
-   * lue au rendu : `Date.now()` y est impur, et le compte à rebours d'une
-   * fenêtre n'a pas besoin de savoir quelle heure il est, seulement combien de
-   * temps il lui reste.
+   * Posée par le crochet de sondage — un événement, pas un effet. C'est d'elle
+   * que partent le passage d'entrée et la révélation : chez chacun à son
+   * heure, et non sur l'horloge du serveur, parce qu'un non-meneur reçoit sa
+   * charge avec 700 à 2 700 ms de retard.
    */
-  const [revelationDuTour, setRevelationDuTour] = useState<number | null>(null);
+  const [entree, setEntree] = useState<EntreeDeRoyale | null>(null);
+  /** L'ordre dans lequel chaque question a été montrée ici — relu à l'arrivée de sa résolution. */
+  const ordres = useRef(new Map<string, string[]>());
+  const passageId = useReglage(readPassage, PASSAGE_PAR_DEFAUT);
+  const profil = PROFILS_DE_PASSAGE[passageId];
   const playFx = useEffetsDuJeu();
 
   const etat = source?.quoi === "etat" ? source.etat : null;
@@ -144,46 +229,57 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   //
   // `balayageElapsedMs = horloge + decalage` est l'inverse exact de la formule
   // qui le date dans resolution.ts — d'où une seule ancre pour les deux temps.
-  // Sans résolution en main, `ordre` est vide : `avatarsTombes` rend zéro et
-  // `figuresDeRoyale` révèle tout le monde, ce qui est juste — il n'y a rien à
-  // révéler quand on n'a pas de tour à rejouer.
-  const tombes = avatarsTombes(
-    elapsedMs + decalageMs,
-    resolution?.ordre.length ?? 0,
-    resolution?.cadenceMs ?? CADENCE_DU_BALAYAGE_MS,
-  );
-  const figures = figuresDeRoyale(table.grille, resolution?.ordre ?? [], tombes);
+  // Une figure se résout quand le projecteur de la poursuite la touche
+  // (`poursuite`) ; sans résolution en main, `ordre` est vide et tout le monde
+  // est révélé, ce qui est juste — il n'y a rien à révéler.
+  const balayageElapsedMs = elapsedMs + decalageMs;
+  const ordre = resolution?.ordre ?? [];
+  const cadenceMs = resolution?.cadenceMs ?? CADENCE_DU_BALAYAGE_MS;
+  const figures = figuresDeRoyale(table.grille, ordre, poursuite(balayageElapsedMs, ordre.length, cadenceMs).resolues);
+  const dureeBalayageMs = dureeDuBalayage(ordre.length);
+
+  /*
+   * LE PASSAGE D'ENTRÉE — de la fin du chrono vers la bonne réponse.
+   *
+   * Deux sources pour son horloge, qui ne se chevauchent pas : tant que la
+   * question affichée a passé son chrono sans résolution en main, on compte
+   * depuis cette fin ; une fois la résolution arrivée, on continue sur
+   * l'horloge de la charge, à partir de l'instant d'arrivée. La révélation
+   * part à la bascule — à la réouverture, pas à l'arrivée.
+   */
+  const limiteMs = ecran.quoi === "question" ? ecran.timerSeconds * 1_000 : 0;
+  const depuisFinCourante = ecran.quoi === "question" && ancreMs !== null ? elapsedMs - limiteMs : null;
+  const chronoTombe = depuisFinCourante !== null && depuisFinCourante >= 0;
+  const entreeEnMain = entree !== null && resolution !== null && resolution.tour === entree.tour ? entree : null;
+  const tEntree = chronoTombe
+    ? depuisFinCourante
+    : entreeEnMain
+      ? entreeEnMain.arriveeMs + (elapsedMs - entreeEnMain.ancreMs)
+      : null;
+  const passageEntree =
+    tEntree === null ? null : passageDEntree(profil, tEntree, chronoTombe || !entreeEnMain ? null : entreeEnMain.arriveeMs);
+  const laRevelationCourt =
+    passageEntree !== null && tEntree !== null && revelationEnCours(passageEntree, tEntree, DUREE_DE_REVELATION_MS);
+  const gel = !chronoTombe && entreeEnMain?.gel && passageEntree && !passageEntree.basculee ? entreeEnMain.gel : null;
+
+  // LE PASSAGE DE SORTIE — de la grille vers la question suivante, centré sur
+  // l'instant connu où la grille finit.
+  const passageSortie =
+    resolution?.suite.quoi === "question" && dureeBalayageMs > 0
+      ? passageDeSortie(profil, balayageElapsedMs - dureeBalayageMs)
+      : null;
 
   /*
    * LES CINQ TEMPS D'UNE QUESTION : le décompte, la révélation, la grille, la
    * lecture, la réponse. La décision est pure et testée (`tempsDeRoyale`) ; ici
    * on ne fait que la lire.
-   *
-   * LA RÉVÉLATION EST LA SEULE À NE PAS VENIR DE L'HORLOGE PARTAGÉE, et c'est
-   * un correctif : ancrée sur le serveur, elle durait 1 100 ms alors qu'un
-   * non-meneur reçoit sa charge avec 700 à 2 700 ms de retard — deux joueurs
-   * sur trois ne la voyaient jamais. Son échéance est donc posée à l'ARRIVÉE de
-   * la charge, dans le crochet de sondage ci-dessous, et relue ici à chaque
-   * battement de l'horloge, qui suffit à la faire expirer.
    */
-  const balayageElapsedMs = elapsedMs + decalageMs;
-  const dureeBalayageMs = dureeDuBalayage(resolution?.ordre.length ?? 0);
   const temps = tempsDeRoyale({
     elapsedMs,
     balayageElapsedMs,
     dureeBalayageMs,
     lectureMs: lectureDe(ecran.quoi === "question" ? (ecran.question?.question ?? "") : ""),
-    revelationEnCours: revelationDuTour !== null,
-  });
-
-  // Les deux voiles qui couvrent les passages d'écran — la fin de la question
-  // et la fin de la grille. Leur course vient de l'horloge, pas d'un effet sur
-  // le changement : voir `voileDeRoyale`.
-  const courseDuVoile = voileDeRoyale({
-    elapsedMs,
-    limitMs: ecran.quoi === "question" ? ecran.timerSeconds * 1_000 : 0,
-    balayageElapsedMs,
-    dureeBalayageMs,
+    revelationEnCours: laRevelationCourt,
   });
 
   // La forme des tuiles suit le nombre encore en lice, jamais le plafond : c'est
@@ -193,15 +289,6 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   // Mon sort sur le tour qui vient de fermer : il porte mon choix, mon verdict,
   // et s'il m'a sortie du jeu. C'est ce que la région vivante annonce.
   const monSort = resolution?.sorts.find((sort) => sort.username === username) ?? null;
-
-  // Le minuteur qui referme la révélation. Il se relance à chaque tour et se
-  // nettoie tout seul : c'est aussi ce qui évite qu'une fenêtre reste ouverte
-  // derrière un écran démonté.
-  useEffect(() => {
-    if (revelationDuTour === null) return;
-    const minuteur = setTimeout(() => setRevelationDuTour(null), DUREE_DE_REVELATION_MS);
-    return () => clearTimeout(minuteur);
-  }, [revelationDuTour]);
 
   const tour = tourDeRoyale(etat, resolution);
   // Des flèches nues, et non des `useCallback` : le crochet les range dans une
@@ -213,12 +300,33 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
     (recu) => {
       const effet = effetDeLaCharge(recu, ecran);
       if (effet.quoi === "ignorer") return;
+      // C'est ICI que commence le passage vers la réponse : à l'arrivée de la
+      // charge chez CE joueur. Le crochet appelle cette flèche depuis sa
+      // boucle de sondage, donc poser un état y est un événement, pas un effet.
+      if (effet.quoi === "resolution") {
+        const r = effet.resolution;
+        const enQuestion = ecran.quoi === "question" && ancreMs !== null;
+        setEntree({
+          tour: r.tour,
+          arriveeMs: enQuestion ? elapsedMs - limiteMs : ARRIVEE_HORS_QUESTION,
+          ancreMs: ancreDeRoyale(null, r).ancreMs ?? 0,
+          gel:
+            enQuestion && ecran.quoi === "question"
+              ? {
+                  question: ecran.question,
+                  index: ecran.index,
+                  timerSeconds: ecran.timerSeconds,
+                  figures,
+                  palier,
+                  enLice: table.enLice,
+                  mesVies: table.mesVies,
+                  elapsedMs,
+                }
+              : null,
+          ordre: ordres.current.get(r.questionId) ?? null,
+        });
+      }
       setSource(effet);
-      // C'est ICI que la révélation commence : à l'arrivée de la charge chez
-      // CE joueur, et non sur l'horloge du serveur. Le crochet appelle cette
-      // flèche depuis sa boucle de sondage, donc poser un état y est un
-      // événement, pas un effet.
-      if (effet.quoi === "resolution") setRevelationDuTour(effet.resolution.tour);
     },
     (recu: ChargeDeRoyale) => prochainDelaiDeRoyalePourCharge(recu, partieId, username),
     sondageDeRoyaleActif(ecran),
@@ -263,231 +371,317 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
         ? `Bonne réponse. Il reste ${table.enLice} en lice.`
         : `Tu perds une vie. Il t'en reste ${table.mesVies}.`;
 
-  const enveloppe = (contenu: ReactNode) => (
+  // Le passage à peindre par-dessus, et, pour l'iris, sur quoi se refermer.
+  const moiSelecteur = `[data-figure="${username.replace(/["\\]/g, "\\$&")}"]`;
+  const passageAPeindre =
+    passageEntree?.phase != null
+      ? {
+          etat: passageEntree,
+          cible:
+            passageEntree.phase === "ouvre"
+              ? ["[data-proposition-revelee][data-mien]", "[data-titre-revelation]"]
+              : [`[data-colonne] ${moiSelecteur} [data-boite]`, `[data-colonne] ${moiSelecteur}`],
+        }
+      : passageSortie?.phase != null
+        ? {
+            etat: passageSortie,
+            cible:
+              passageSortie.phase === "ouvre"
+                ? [`[data-colonne] ${moiSelecteur} [data-boite]`, `[data-colonne] ${moiSelecteur}`]
+                : [`[data-royale-grille] ${moiSelecteur} [data-boite]`],
+          }
+        : null;
+
+  const enveloppe = (couches: Couche[]) => (
     <div className="relative z-10">
       <MusiqueDuDuel auMenu={ecran.quoi === "salon"} />
       <BandeauHorsLigne visible={horsLigne} />
       <p role="status" aria-live="polite" className="sr-only">
         {annonce}
       </p>
-      {contenu}
-      {courseDuVoile >= 0 && (
-        /* Le retard NÉGATIF est ce qui remet le voile à l'heure : l'horloge ne
-           bat que toutes les cent millisecondes, mais l'animation, elle, part
-           là où elle devrait déjà en être. */
-        <div
-          aria-hidden="true"
-          className="royale-voile"
-          style={{
-            animationDuration: `${DEMI_VOILE_MS * 2}ms`,
-            animationDelay: `-${Math.round(courseDuVoile * DEMI_VOILE_MS * 2)}ms`,
-          }}
-        >
-          <span className="candy-title text-5xl" style={{ color: "var(--candy-ink)" }}>
-            Royale
-          </span>
-        </div>
-      )}
+      <ScenesDeRoyale couches={couches} />
+      {passageAPeindre && <PassageDeRoyale id={passageId} etat={passageAPeindre.etat} cible={passageAPeindre.cible} />}
     </div>
   );
 
-  switch (ecran.quoi) {
-    case "chargement":
-      /*
-       * LA ROUE GÉNÉRIQUE AU MOMENT LE PLUS IMPORTANT DU MODE. Une partie finie
-       * dont la résolution finale n'est pas en main traverse cet écran juste
-       * avant le couronnement : on y voyait la même roue qu'au chargement d'une
-       * page, c'est-à-dire un écran de non-jeu posé exactement là où il ne
-       * fallait pas. Le temps d'attente n'a pas changé — ce qu'on y montre, si.
-       */
-      return enveloppe(
-        ecran.fin ? (
-          <div className="flex min-h-[60vh] flex-col items-center justify-center gap-5 text-center">
-            <span
-              className="royale-compte candy-title leading-none"
-              style={{ fontSize: "clamp(2.4rem, 9vw, 5rem)", color: "var(--candy-gold)" }}
-            >
-              C&apos;est fini
-            </span>
-            <p className="text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
-              On compte les survivantes…
-            </p>
-          </div>
-        ) : (
-          <LoadingScreen />
-        ),
-      );
-
-    case "sortie":
-      return enveloppe(
-        <div className="mx-auto max-w-md px-6 py-16 text-center">
-          <p className="mb-4 text-sm text-muted-foreground">
-            {ecran.parti ? "Tu as quitté cette royale." : "Cette royale s'est arrêtée."}
-          </p>
-          <Link href="/royale" transitionTypes={[NAV_BACK]} className="text-sm underline">
-            Nouvelle royale
-          </Link>
-        </div>,
-      );
-
-    case "salon":
-      return enveloppe(
-        <SalonDeRoyale
-          etat={ecran.etat}
-          username={username}
+  /** Une question à l'écran — vivante, ou figée sous le passage. */
+  const sceneDeQuestion = (d: {
+    question: PlayableQuestion | null;
+    index: number;
+    timerSeconds: number;
+    figures: FigureDeRoyale[];
+    palier: PalierDeRoyale;
+    enLice: number;
+    mesVies: number;
+    elapsedMs: number;
+  }): Couche => ({
+    cle: `q-${d.index}`,
+    contenu: (
+      <ColonnesDeRoyale figures={d.figures} monUsername={username} palier={d.palier}>
+        <TourDeQuestion
+          question={d.question}
+          mode={etat?.mode ?? "qcm"}
+          timerSeconds={d.timerSeconds}
+          elapsedMs={d.elapsedMs}
+          horlogeConnue={ancreMs !== null}
+          currentIndex={d.index}
+          /* Pas de `totalQuestions` : le tampon rallonge la liste en cours de
+             partie, un « 4/50 » ferait reculer la barre sous les yeux du
+             joueur. La jauge du mode est le `statut` ci-dessous. */
+          myAnswered={false}
+          myStaked={false}
+          autresEngages={false}
+          /* PAS DE `.then(poll)` ICI, et c'est la moitié du trafic du mode : un
+             relevé après chaque réponse, c'est cinquante requêtes de plus par
+             question — exactement ce que les charnières viennent supprimer.
+             MAIS LA PROMESSE DOIT CONTINUER DE REJETER : `TourDeQuestion`
+             retire la tuile peinte sur un rejet, et sans ça l'écran
+             affirmerait une réponse que le serveur n'a pas reçue — dans ce mode,
+             une vie. C'est pour ça que l'action est rendue TELLE QUELLE, sans
+             `.catch` : le seul `catch` est celui de `TourDeQuestion`. */
+          repondre={(questionId, label, atMs) => repondreMultiAction(partieId, questionId, label, atMs)}
+          /* Jamais appelée : `sansCertitude` retire le panneau qui la
+             déclenche, et la royale ne mise pas de certitude. */
+          miser={() => {}}
           playFx={playFx}
-          envoyer={envoyer}
-          partieId={partieId}
-          onQuitter={() => setJaiQuitte(true)}
-        />,
-      );
-
-    case "fin":
-      return enveloppe(
-        <FinDeRoyale
-          vainqueurs={ecran.vainqueurs}
-          classement={ecran.classement}
-          grille={table.grille}
-          username={username}
-          partieId={partieId}
-        />,
-      );
-
-    case "question": {
-      /*
-       * TROIS ÉCRANS DANS UNE SEULE FORME, et non trois formes d'`EcranDeRoyale`.
-       *
-       * `ecranDeRoyale` reste une fonction de ce que le SERVEUR a dit, ce qui est
-       * ce qui la rend testable : elle ne reçoit pas d'horloge. Or le passage
-       * révélation → grille → question est une affaire de millisecondes, relue à
-       * chaque battement. Le découpage vit donc dans `tempsDeRoyale`, pur et
-       * testé lui aussi, et la branche ne fait que le lire — pas une suite de
-       * `if` qui pourrait rendre deux écrans ou aucun.
-       */
-      if (temps === "decompte") {
-        /*
-         * TROIS SECONDES QUI EXISTAIENT DANS LA DATE ET PAS À L'ÉCRAN. Le
-         * serveur les réserve devant la première question (`salle.ts`), mais
-         * la royale n'avait aucune phase pour les montrer : huit secondes
-         * s'écoulaient entre le clic « Lancer » et le premier geste jouable,
-         * sans rien qui compte.
-         */
-        const lectureMs = lectureDe(ecran.question?.question ?? "");
-        const reste = Math.max(1, Math.ceil((-elapsedMs - lectureMs) / 1_000));
-        return enveloppe(
-          <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4">
-            <span
-              key={reste}
-              className="royale-compte candy-title leading-none"
-              style={{ fontSize: "clamp(5rem, 22vw, 11rem)", color: "var(--candy-gold)" }}
-            >
-              {reste}
-            </span>
-            <p className="text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
-              {table.enLice} en lice
-            </p>
-          </div>,
-        );
-      }
-
-      if (temps === "revelation" && resolution) {
-        return enveloppe(
-          <RevelationDeRoyale
-            solution={resolution.solution}
-            parChoix={resolution.parChoix}
-            monChoix={monSort?.choix ?? null}
-            repondants={resolution.sorts.filter((sort) => sort.aRepondu).length}
-          />,
-        );
-      }
-
-      if (temps === "grille" && resolution) {
-        return enveloppe(
-          <GrilleDeRoyale
-            figures={figures}
-            monUsername={username}
-            solution={resolution.solution}
-            parChoix={resolution.parChoix}
-            repondants={resolution.sorts.filter((sort) => sort.aRepondu).length}
-            enLiceAvant={resolution.ordre.length}
-            enLiceApres={table.enLice}
-          />,
-        );
-      }
-
-      return enveloppe(
-        <ColonnesDeRoyale figures={figures} monUsername={username} palier={palier}>
-          <TourDeQuestion
-            question={ecran.question}
-            mode={etat?.mode ?? "qcm"}
-            timerSeconds={ecran.timerSeconds}
-            elapsedMs={elapsedMs}
-            horlogeConnue={ancreMs !== null}
-            currentIndex={ecran.index}
-            /* Pas de `totalQuestions` : le tampon rallonge la liste en cours de
-               partie, un « 4/50 » ferait reculer la barre sous les yeux du
-               joueur. La jauge du mode est le `statut` ci-dessous. */
-            myAnswered={false}
-            myStaked={false}
-            autresEngages={false}
-            /* PAS DE `.then(poll)` ICI, et c'est la moitié du trafic du mode : un
-               relevé après chaque réponse, c'est cinquante requêtes de plus par
-               question — exactement ce que les charnières viennent supprimer.
-               MAIS LA PROMESSE DOIT CONTINUER DE REJETER : `TourDeQuestion`
-               retire la tuile peinte sur un rejet, et sans ça l'écran
-               affirmerait une réponse que le serveur n'a pas reçue — dans ce mode,
-               une vie. C'est pour ça que l'action est rendue TELLE QUELLE, sans
-               `.catch` : le seul `catch` est celui de `TourDeQuestion`. */
-            repondre={(questionId, label, atMs) => repondreMultiAction(partieId, questionId, label, atMs)}
-            /* Jamais appelée : `sansCertitude` retire le panneau qui la
-               déclenche, et la royale ne mise pas de certitude. */
-            miser={() => {}}
-            playFx={playFx}
-            contexte="Battle Royale"
-            signalement={{ mode: "royale", partieId }}
-            attente=""
-            sansCertitude
-            /* Les propositions se ferment un souffle AVANT l'échéance. Le serveur
-               ferme à `elapsedMs >= limitMs` et refuse tout écoulé au-delà : un
-               clic parti à l'heure mais arrivé en retard coûterait une vie. La
-               constante est celle de la charnière, et c'est l'écran qui la
-               connaît — `lib/duel/tour.ts` reste générique. */
-            margeDeFermetureMs={MARGE_DE_CHARNIERE_MS}
-            statut={<JaugeDeRoyale enLice={table.enLice} mesVies={table.mesVies} />}
-            sortie={
-              sortieDemandee ? (
-                <span className="flex items-center gap-2 text-xs">
-                  <span className="font-black" style={{ color: "var(--candy-lose)" }}>
-                    Tu quittes ; la royale continue sans toi.
-                  </span>
-                  <button
-                    type="button"
-                    onClick={quitter}
-                    className="candy-btn px-2.5 py-1 text-xs text-white"
-                    style={{ background: "var(--candy-lose)", borderColor: "rgba(0,0,0,0.25)" }}
-                  >
-                    Quitter
-                  </button>
-                  <button
-                    type="button"
-                    data-gamepad-default=""
-                    onClick={() => setSortieDemandee(false)}
-                    className="candy-btn bg-card px-2.5 py-1 text-xs"
-                  >
-                    Continuer
-                  </button>
+          contexte="Battle Royale"
+          signalement={{ mode: "royale", partieId }}
+          attente=""
+          sansCertitude
+          /* Les propositions se ferment un souffle AVANT l'échéance. Le serveur
+             ferme à `elapsedMs >= limitMs` et refuse tout écoulé au-delà : un
+             clic parti à l'heure mais arrivé en retard coûterait une vie. La
+             constante est celle de la charnière, et c'est l'écran qui la
+             connaît — `lib/duel/tour.ts` reste générique. */
+          margeDeFermetureMs={MARGE_DE_CHARNIERE_MS}
+          surOrdreDesChoix={(questionId, ordreMontre) => {
+            ordres.current.set(questionId, ordreMontre);
+          }}
+          statut={<JaugeDeRoyale enLice={d.enLice} mesVies={d.mesVies} />}
+          sortie={
+            sortieDemandee ? (
+              <span className="flex items-center gap-2 text-xs">
+                <span className="font-black" style={{ color: "var(--candy-lose)" }}>
+                  Tu quittes ; la royale continue sans toi.
                 </span>
-              ) : (
-                <button type="button" onClick={() => setSortieDemandee(true)} className="text-xs underline">
+                <button
+                  type="button"
+                  onClick={quitter}
+                  className="candy-btn px-2.5 py-1 text-xs text-white"
+                  style={{ background: "var(--candy-lose)", borderColor: "rgba(0,0,0,0.25)" }}
+                >
                   Quitter
                 </button>
-                )
-              }
+                <button
+                  type="button"
+                  data-gamepad-default=""
+                  onClick={() => setSortieDemandee(false)}
+                  className="candy-btn bg-card px-2.5 py-1 text-xs"
+                >
+                  Continuer
+                </button>
+              </span>
+            ) : (
+              <button type="button" onClick={() => setSortieDemandee(true)} className="text-xs underline">
+                Quitter
+              </button>
+            )
+          }
+        />
+      </ColonnesDeRoyale>
+    ),
+  });
+
+  const sceneDeRevelation = (r: ResolutionDeTour): Couche => ({
+    cle: `rev-${r.tour}`,
+    contenu: (
+      <RevelationDeRoyale
+        solution={r.solution}
+        parChoix={r.parChoix}
+        monChoix={monSort?.choix ?? null}
+        repondants={r.sorts.filter((sort) => sort.aRepondu).length}
+        ordreAffiche={entreeEnMain?.ordre ?? null}
+      />
+    ),
+  });
+
+  const sceneDeGrille = (r: ResolutionDeTour): Couche => ({
+    cle: `grille-${r.tour}`,
+    contenu: (
+      <GrilleDeRoyale
+        figures={figures}
+        monUsername={username}
+        solution={r.solution}
+        parChoix={r.parChoix}
+        repondants={r.sorts.filter((sort) => sort.aRepondu).length}
+        enLiceAvant={r.ordre.length}
+        enLiceApres={table.enLice}
+        ordre={r.ordre}
+        balayageElapsedMs={balayageElapsedMs}
+        cadenceMs={cadenceMs}
+      />
+    ),
+  });
+
+  /** L'écran du moment, selon ce que le serveur a dit et où en est l'horloge. */
+  const sceneCourante = (): Couche => {
+    switch (ecran.quoi) {
+      case "chargement":
+        /*
+         * LA ROUE GÉNÉRIQUE AU MOMENT LE PLUS IMPORTANT DU MODE. Une partie finie
+         * dont la résolution finale n'est pas en main traverse cet écran juste
+         * avant le couronnement : on y voyait la même roue qu'au chargement d'une
+         * page, c'est-à-dire un écran de non-jeu posé exactement là où il ne
+         * fallait pas. Le temps d'attente n'a pas changé — ce qu'on y montre, si.
+         */
+        return {
+          cle: ecran.fin ? "chargement-fin" : "chargement",
+          contenu: ecran.fin ? (
+            <div className="flex min-h-[60vh] flex-col items-center justify-center gap-5 text-center">
+              <span
+                className="royale-compte candy-title leading-none"
+                style={{ fontSize: "clamp(2.4rem, 9vw, 5rem)", color: "var(--candy-gold)" }}
+              >
+                C&apos;est fini
+              </span>
+              <p className="text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
+                On compte les survivantes…
+              </p>
+            </div>
+          ) : (
+            <LoadingScreen />
+          ),
+        };
+
+      case "sortie":
+        return {
+          cle: "sortie",
+          contenu: (
+            <div className="mx-auto max-w-md px-6 py-16 text-center">
+              <p className="mb-4 text-sm text-muted-foreground">
+                {ecran.parti ? "Tu as quitté cette royale." : "Cette royale s'est arrêtée."}
+              </p>
+              <Link href="/royale" transitionTypes={[NAV_BACK]} className="text-sm underline">
+                Nouvelle royale
+              </Link>
+            </div>
+          ),
+        };
+
+      case "salon":
+        return {
+          cle: "salon",
+          contenu: (
+            <SalonDeRoyale
+              etat={ecran.etat}
+              username={username}
+              playFx={playFx}
+              envoyer={envoyer}
+              partieId={partieId}
+              onQuitter={() => setJaiQuitte(true)}
             />
-        </ColonnesDeRoyale>,
-      );
+          ),
+        };
+
+      case "fin":
+        // La bonne réponse de la dernière question se dit aussi, avant le
+        // classement : c'est souvent elle qui a décidé de tout.
+        if (laRevelationCourt && resolution) return sceneDeRevelation(resolution);
+        return {
+          cle: "fin",
+          contenu: (
+            <FinDeRoyale
+              vainqueurs={ecran.vainqueurs}
+              classement={ecran.classement}
+              grille={table.grille}
+              username={username}
+              partieId={partieId}
+            />
+          ),
+        };
+
+      case "question": {
+        /*
+         * TROIS ÉCRANS DANS UNE SEULE FORME, et non trois formes d'`EcranDeRoyale`.
+         *
+         * `ecranDeRoyale` reste une fonction de ce que le SERVEUR a dit, ce qui est
+         * ce qui la rend testable : elle ne reçoit pas d'horloge. Or le passage
+         * révélation → grille → question est une affaire de millisecondes, relue à
+         * chaque battement. Le découpage vit donc dans `tempsDeRoyale`, pur et
+         * testé lui aussi, et la branche ne fait que le lire.
+         */
+        if (temps === "decompte") {
+          /*
+           * TROIS SECONDES QUI EXISTAIENT DANS LA DATE ET PAS À L'ÉCRAN. Le
+           * serveur les réserve devant la première question (`salle.ts`), mais
+           * la royale n'avait aucune phase pour les montrer : huit secondes
+           * s'écoulaient entre le clic « Lancer » et le premier geste jouable,
+           * sans rien qui compte.
+           */
+          const lectureMs = lectureDe(ecran.question?.question ?? "");
+          const reste = Math.max(1, Math.ceil((-elapsedMs - lectureMs) / 1_000));
+          return {
+            cle: "decompte",
+            contenu: (
+              <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4">
+                <span
+                  key={reste}
+                  className="royale-compte candy-title leading-none"
+                  style={{ fontSize: "clamp(5rem, 22vw, 11rem)", color: "var(--candy-gold)" }}
+                >
+                  {reste}
+                </span>
+                <p className="text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
+                  {table.enLice} en lice
+                </p>
+              </div>
+            ),
+          };
+        }
+        if (temps === "revelation" && resolution) return sceneDeRevelation(resolution);
+        if (temps === "grille" && resolution) return sceneDeGrille(resolution);
+        return sceneDeQuestion({
+          question: ecran.question,
+          index: ecran.index,
+          timerSeconds: ecran.timerSeconds,
+          figures,
+          palier,
+          enLice: table.enLice,
+          mesVies: table.mesVies,
+          elapsedMs,
+        });
+      }
     }
-  }
+  };
+
+  /*
+   * LES COUCHES : l'écran du moment, sauf sous le passage d'entrée tant qu'il
+   * n'a pas basculé — on y garde la question qui vient de finir —, et au
+   * travelling, où l'écran qui part fond dans celui qui arrive.
+   */
+  const couches = (): Couche[] => {
+    if (gel) return [sceneDeQuestion(gel)];
+    const courante = sceneCourante();
+    if (passageId === "travelling") {
+      if (passageEntree?.phase === "ouvre" && passageEntree.basculee && entreeEnMain?.gel) {
+        const d = passageEntree.depuisPhaseMs;
+        return [
+          { ...sceneDeQuestion(entreeEnMain.gel), role: "part", depuisMs: d },
+          { ...courante, role: "arrive", depuisMs: d },
+        ];
+      }
+      if (passageSortie?.phase === "ouvre" && resolution) {
+        const d = passageSortie.depuisPhaseMs;
+        return [
+          { ...sceneDeGrille(resolution), role: "part", depuisMs: d },
+          { ...courante, role: "arrive", depuisMs: d },
+        ];
+      }
+    }
+    return [courante];
+  };
+
+  return enveloppe(couches());
 }
 
 /**

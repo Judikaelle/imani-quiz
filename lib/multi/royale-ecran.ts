@@ -99,34 +99,6 @@ export function urlDeRoyale(partieId: string, tour: number | null, echecs: numbe
 }
 
 /**
- * Combien d'avatars ont déjà chuté, ce nombre de millisecondes après le
- * départ du balayage.
- *
- * `balayageElapsedMs` NÉGATIF est le cas NORMAL, pas un cas limite : la
- * grille n'a pas commencé à balayer tant que la lecture de l'énoncé
- * précédent n'est pas finie (voir la docstring de `balayageElapsedMs`,
- * resolution.ts), et ce champ passe le plus clair de son temps sous zéro.
- *
- * `Math.min(aBalayer, …)` couvre l'onglet qui revient d'un long gel : un
- * écoulé énorme ne doit pas rendre plus que ce qu'il y a à balayer.
- *
- * PAS de plancher codé en dur sur `balayageElapsedMs` (pas de « au plus
- * -1000 ms ») : l'ancre serveur compte les joueurs encore `enJeu` AVANT le
- * décompte des vies, tandis qu'`ordre` (le nombre à balayer, ici
- * `aBalayer`) ne garde que les présents à la LECTURE de la résolution — un
- * joueur qui ferme son onglet PENDANT le balayage retire une tête d'`ordre`
- * sans changer l'ancre, et creuse l'écart de `cadenceMs` par départ, sans
- * plafond connaissable d'ici. La seule garantie qu'on peut écrire est que le
- * résultat ne descend jamais sous zéro, quelle que soit l'ampleur de cet
- * écart.
- */
-export function avatarsTombes(balayageElapsedMs: number, aBalayer: number, cadenceMs: number): number {
-  if (aBalayer <= 0) return 0;
-  const tombes = Math.floor(balayageElapsedMs / cadenceMs);
-  return Math.min(aBalayer, Math.max(0, tombes));
-}
-
-/**
  * La forme des tuiles de figure, pour ce nombre de personnes ENCORE EN LICE.
  *
  * Elle suit les survivants et non le plafond, et c'est tout le propos : la
@@ -231,90 +203,6 @@ export function enLiceAuFilDuBalayage(figures: FigureDeRoyale[], enLiceAvant: nu
   return Math.max(0, enLiceAvant - tombees);
 }
 
-/**
- * La forme des tuiles PENDANT la grille — et la promotion, enfin jouée.
- *
- * Le dépôt promettait en commentaire que « la promotion des survivantes se joue
- * sur la grille, entre deux questions, là où le mouvement est attendu », et
- * aucun mouvement n'était écrit : les figures changeaient de taille d'un seul
- * repaint, au moment où la grille apparaissait.
- *
- * La grille garde donc le palier d'AVANT tant qu'elle balaie — sans quoi les
- * figures auraient déjà grandi avant que qui que ce soit ne tombe —, et prend
- * celui d'APRÈS une fois le dernier pas passé. Le changement tombe dans le
- * repos (`REPOS_APRES_BALAYAGE_MS`), ce temps mort qui existait déjà : il porte
- * enfin quelque chose.
- */
-export function palierDuBalayage(
-  figures: FigureDeRoyale[],
-  enLiceAvant: number,
-  enLiceApres: number,
-): PalierDeRoyale {
-  const fini = figures.every((f) => f.revelee);
-  return palierDeRoyale(fini ? enLiceApres : enLiceAvant);
-}
-
-/**
- * La moitié d'un voile : le temps qu'il met à se fermer, et celui qu'il met à
- * s'ouvrir.
- *
- * Mille quatre cents millisecondes de chaque côté, soit 2,8 s en tout. Il a
- * commencé à 700, puis 1 000, et ça allait encore trop vite : un passage se
- * mesure, et en dessous d'une seconde et demie par moitié l'œil lit une coupure
- * habillée plutôt qu'un changement de lieu.
- */
-export const DEMI_VOILE_MS = 1_400;
-
-/**
- * Où en est le voile qui couvre un passage d'écran.
- *
- * Rend −1 hors de toute fenêtre, sinon sa course de 0 (grand ouvert, avant) à
- * 1 (grand ouvert, après), en passant par 0,5 — fermé — à l'instant EXACT du
- * changement.
- *
- * DEUX PASSAGES, ET LE PREMIER N'AVAIT RIEN DU TOUT :
- *
- * 1. **La fin de la question.** Le chrono tombe, et il ne se passe plus rien
- *    pendant 300 à 2 700 ms — le temps que la charge de charnière arrive —
- *    puis le résultat apparaît d'un coup. C'était le passage le plus sec du
- *    mode, et le seul que personne ne couvrait.
- * 2. **La fin de la grille**, vers la question suivante.
- *
- * POURQUOI DES FONCTIONS DU TEMPS, ET PAS DES EFFETS SUR LE CHANGEMENT. Un
- * voile déclenché au moment où l'écran change arriverait après la coupe : il
- * couvrirait l'arrivée du nouvel écran, pas le départ de l'ancien. Les deux
- * instants sont CONNUS — la fin du chrono, la fin du balayage —, donc les deux
- * voiles partent avant et recouvrent vraiment.
- */
-export function voileDeRoyale({
-  elapsedMs,
-  limitMs,
-  balayageElapsedMs,
-  dureeBalayageMs,
-}: {
-  elapsedMs: number;
-  /** Le chrono de la question affichée. Zéro quand il n'y en a pas encore. */
-  limitMs: number;
-  balayageElapsedMs: number;
-  dureeBalayageMs: number;
-}): number {
-  const course = (depuisLInstant: number) => {
-    const depuis = depuisLInstant + DEMI_VOILE_MS;
-    if (depuis < 0 || depuis >= DEMI_VOILE_MS * 2) return -1;
-    return depuis / (DEMI_VOILE_MS * 2);
-  };
-
-  if (limitMs > 0) {
-    const finDeQuestion = course(elapsedMs - limitMs);
-    if (finDeQuestion >= 0) return finDeQuestion;
-  }
-  if (dureeBalayageMs > 0) {
-    const finDeGrille = course(balayageElapsedMs - dureeBalayageMs);
-    if (finDeGrille >= 0) return finDeGrille;
-  }
-  return -1;
-}
-
 /** Une ligne de la grille d'avatars, qu'elle vienne d'une résolution ou de l'état vivant. */
 export interface LigneDeGrilleRoyale {
   username: string;
@@ -410,7 +298,7 @@ export interface FigureDeRoyale {
  * tableau par la grâce d'un `indexOf` qui rend -1, donc tous « déjà tombés »
  * avant que le balayage ne commence.
  *
- * `tombes` vient d'`avatarsTombes`, qui le tient de l'horloge et jamais d'un
+ * `tombes` vient de `poursuite` (royale-scene.ts), qui le tient de l'horloge et jamais d'un
  * compteur d'intervalles.
  */
 export function figuresDeRoyale(grille: LigneDeGrilleRoyale[], ordre: string[], tombes: number): FigureDeRoyale[] {
@@ -607,9 +495,17 @@ export function ancreDeRoyale(etat: EtatDePartie | null, resolution: ResolutionD
   // donc rien à révéler — la grille s'affiche posée, à sa place.
   if (etat?.status === "playing") return { cle: etat.currentIndex, ancreMs: etat.questionElapsedMs, decalageMs: 0 };
   // Salon, sortie, chargement : rien ne court. `ancreMs` nul empêche
-  // `useHorlogePartagee` de s'ancrer, donc la clé ne sert pas — et la première
-  // vraie ancre s'imposera, la clé interne du crochet valant -1 avant elle.
-  return { cle: 0, ancreMs: null, decalageMs: 0 };
+  // `useHorlogePartagee` de s'ancrer.
+  //
+  // LA CLÉ SERT QUAND MÊME, et c'était un défaut : elle valait 0, comme la
+  // première question. Au lancement, le crochet rendait alors son dernier
+  // écoulé du salon — zéro, « le chrono est parti » — tant qu'il n'avait pas
+  // battu sur la nouvelle ancre, et la première question s'affichait en
+  // entier, propositions comprises, avant le décompte. Une clé qu'aucun tour
+  // n'atteint fait rendre au crochet la lecture du serveur dès le premier
+  // rendu de la question. Négative, elle ne s'ancre jamais — ce qui tombe bien,
+  // il n'y a rien à ancrer.
+  return { cle: -1, ancreMs: null, decalageMs: 0 };
 }
 
 /**

@@ -13,6 +13,11 @@ import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
 import { melange } from "@/lib/quiz/melange";
 import { tailleDEnonce, tailleDeProposition } from "@/lib/quiz/typo";
 import type { ModeDeSignalement } from "@/lib/signalements/regles";
+import { BadgeDeSaignee, SangDeLaBarre, VignetteDeSaignee } from "@/components/quiz/saignee";
+import { couchesDeSaignee, SAIGNEE_PAR_DEFAUT } from "@/lib/animations";
+import { etatDeSaignee } from "@/lib/duel/saignee-ecran";
+import { readSaignee } from "@/lib/settings";
+import { useReglage } from "@/lib/use-reglage";
 
 /** Une note par proposition, dans l'ordre où elles s'affichent : parcourir les réponses joue une gamme. */
 const PICK_TONES: DuelSound[] = ["pick", "pick2", "pick3", "pick4"];
@@ -50,6 +55,7 @@ export function TourDeQuestion({
   sansCertitude = false,
   margeDeFermetureMs,
   signalement,
+  surOrdreDesChoix,
 }: {
   question: PlayableQuestion | null;
   mode: "qcm" | "libre";
@@ -107,6 +113,12 @@ export function TourDeQuestion({
    * composant hors de toute partie.
    */
   signalement?: { mode: ModeDeSignalement; partieId: string };
+  /**
+   * Reçoit l'ordre dans lequel CET écran a mélangé les propositions. La
+   * révélation de la royale le reprend : la roulette tourne dans l'ordre que
+   * le joueur a encore en tête, et le mélange est propre à chaque appareil.
+   */
+  surOrdreDesChoix?: (questionId: string, ordre: string[]) => void;
 }) {
   const answeringRef = useRef(false);
   /**
@@ -135,6 +147,13 @@ export function TourDeQuestion({
     if (!question?.choices) return null;
     return melange(question.choices);
   }, [question?.id]); // eslint-disable-line react-hooks/exhaustive-deps -- reshuffle only when the question itself changes, not on every poll
+
+  useEffect(() => {
+    if (question && shuffledChoices) surOrdreDesChoix?.(question.id, shuffledChoices);
+    // L'ordre ne change qu'avec la question ; la flèche, elle, est recréée à
+    // chaque rendu de l'appelant.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [question?.id, shuffledChoices]);
 
   const [freeText, setFreeText] = useState("");
 
@@ -250,6 +269,17 @@ export function TourDeQuestion({
     engage,
     margeDeFermetureMs,
   });
+  /*
+   * LA SAIGNÉE, MONTRÉE QUI COULE. Passé le chrono sans certitude, le score
+   * saigne ; la phrase qui le chiffre reste, et le réglage choisit ce qui la
+   * montre en plus — le compteur, la vignette, la barre (lib/animations.ts).
+   * Le score est caché jusqu'à la fin en Duel comme en Multijoueur : pas de
+   * pièces ici. Rien de tout ça en royale, qui ferme au chrono.
+   */
+  const choixDeSaignee = useReglage(readSaignee, SAIGNEE_PAR_DEFAUT);
+  const couches = couchesDeSaignee(choixDeSaignee, false);
+  const saigneeVisible = !sansCertitude && timeUp && !engage ? etatDeSaignee(elapsedMs - timerSeconds * 1000) : null;
+
   // L'énoncé s'écrit pendant la lecture, comme au projecteur, et reste
   // entier ensuite : le chrono n'a pas à courir sur une phrase incomplète.
   const enonce = question?.question ?? "";
@@ -308,39 +338,46 @@ export function TourDeQuestion({
           )}
         </span>
         {/* Ni score, ni juste ou faux : tout est gardé pour la fin. On
-            montre seulement où en sont les autres. */}
-        {statut}
+            montre seulement où en sont les autres — sauf pendant la saignée,
+            où le compteur prend leur place : c'est lui qu'on regarde. */}
+        {saigneeVisible && couches.badge ? <BadgeDeSaignee etat={saigneeVisible} /> : statut}
         {sortie}
       </div>
       {/* No figure: a countdown in seconds turns the question into a maths
           problem you also have to read. The bar alone says how much is
           left, and turns red when it stops being comfortable. */}
-      <div
-        role="progressbar"
-        aria-label="Temps restant"
-        data-fige={engage ? "" : undefined}
-        aria-valuemin={0}
-        aria-valuemax={timerSeconds}
-        aria-valuenow={secondesRestantes}
-        aria-valuetext={`${secondesRestantes} seconde${secondesRestantes > 1 ? "s" : ""}`}
-        className="mb-4 h-4 w-full overflow-hidden rounded-full border-[3px] border-foreground/15"
-        style={{ background: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
-      >
+      {saigneeVisible && couches.vignette && <VignetteDeSaignee etat={saigneeVisible} />}
+      {/* Un parent `relative` : la barre qui saigne pose son sang par-dessus,
+          et sa goutte déborde dessous. */}
+      <div className="relative mb-4">
         <div
-          className={`h-full rounded-full transition-all duration-200 ease-linear ${running < 0.25 && !engage ? "duel-pulse" : ""}`}
-          style={{
-            // Une fois la certitude posée, la barre se fige pleine et verte :
-            // le chrono ne court plus pour ce joueur, et une barre qui
-            // continue de descendre lui ferait croire le contraire.
-            width: `${(engage ? 1 : running) * 100}%`,
-            background: engage
-              ? "var(--candy-win)"
-              : running < 0.25
-                ? "var(--candy-lose)"
-                : "var(--candy-p1)",
-            opacity: engage ? 0.45 : 1,
-          }}
-        />
+          role="progressbar"
+          aria-label="Temps restant"
+          data-fige={engage ? "" : undefined}
+          aria-valuemin={0}
+          aria-valuemax={timerSeconds}
+          aria-valuenow={secondesRestantes}
+          aria-valuetext={`${secondesRestantes} seconde${secondesRestantes > 1 ? "s" : ""}`}
+          className="h-4 w-full overflow-hidden rounded-full border-[3px] border-foreground/15"
+          style={{ background: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
+        >
+          <div
+            className={`h-full rounded-full transition-all duration-200 ease-linear ${running < 0.25 && !engage ? "duel-pulse" : ""}`}
+            style={{
+              // Une fois la certitude posée, la barre se fige pleine et verte :
+              // le chrono ne court plus pour ce joueur, et une barre qui
+              // continue de descendre lui ferait croire le contraire.
+              width: `${(engage ? 1 : running) * 100}%`,
+              background: engage
+                ? "var(--candy-win)"
+                : running < 0.25
+                  ? "var(--candy-lose)"
+                  : "var(--candy-p1)",
+              opacity: engage ? 0.45 : 1,
+            }}
+          />
+        </div>
+        {saigneeVisible && couches.barre && <SangDeLaBarre etat={saigneeVisible} />}
       </div>
       {question && phase !== "decompte" && (
         <div key={question.id} className="duel-rise">

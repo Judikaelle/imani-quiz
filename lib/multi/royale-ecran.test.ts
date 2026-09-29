@@ -9,7 +9,6 @@ import { delaiDeCharniere } from "@/lib/reseau/charnieres";
 import { DELAI_MAX_MS } from "@/lib/reseau/sondage";
 import {
   ancreDeRoyale,
-  avatarsTombes,
   CLE_DE_FIN_DE_ROYALE,
   type EcranDeRoyale,
   ecranDeRoyale,
@@ -19,13 +18,10 @@ import {
   ligneDeGrilleRoyale,
   type LigneDeGrilleRoyale,
   palierDeRoyale,
-  palierDuBalayage,
   prochainDelaiDeRoyalePourCharge,
   sondageDeRoyaleActif,
-  DEMI_VOILE_MS,
   tableDeRoyale,
   tempsDeRoyale,
-  voileDeRoyale,
   tourDeRoyale,
   urlDeRoyale,
 } from "@/lib/multi/royale-ecran";
@@ -153,38 +149,6 @@ describe("urlDeRoyale", () => {
 
   it("demande l'état vivant quand il n'y a pas encore de tour connu", () => {
     assert.equal(urlDeRoyale("p1", null, 0), "/api/royale/p1");
-  });
-});
-
-describe("avatarsTombes", () => {
-  it("ne fait tomber personne tant que l'écoulé est négatif — le cas NORMAL, pas un cas limite", () => {
-    // balayageElapsedMs passe le plus clair de son temps sous zéro : la
-    // grille n'a pas commencé à balayer tant que la lecture de l'énoncé
-    // précédent n'est pas finie.
-    assert.equal(avatarsTombes(-5_000, 12, 250), 0);
-    assert.equal(avatarsTombes(-1, 12, 250), 0);
-  });
-
-  it("ne fait pas tomber le DERNIER avatar avant que son tour n'arrive", () => {
-    // À cinq avatars et 250 ms de cadence, à 1 000 ms (4 * 250) les quatre
-    // premiers sont tombés et le cinquième chute EN CE MOMENT — pas avant.
-    assert.equal(avatarsTombes(1_000, 5, 250), 4);
-    assert.equal(avatarsTombes(1_249, 5, 250), 4);
-    assert.equal(avatarsTombes(1_250, 5, 250), 5);
-  });
-
-  it("ne rend jamais plus que ce qu'il y a à balayer — un onglet gelé revient avec un écoulé énorme", () => {
-    assert.equal(avatarsTombes(999_999_999, 12, 250), 12);
-  });
-
-  it("ne descend jamais sous zéro — pas d'hypothèse sur le plancher de l'écoulé", () => {
-    // Un joueur qui ferme son onglet PENDANT le balayage retire une tête
-    // d'`ordre` (les présents à la lecture) sans changer l'ancre serveur
-    // (`enJeu`, comptée avant le décompte des vies) : l'écart entre les deux
-    // peut donc creuser de `cadenceMs` par départ, bien au-delà d'un seul
-    // avatar. La seule garantie qu'on peut écrire est celle-ci, pas un « au
-    // plus -1000 ms ».
-    assert.equal(avatarsTombes(-999_999, 12, 250), 0);
   });
 });
 
@@ -482,6 +446,18 @@ describe("ancreDeRoyale", () => {
     assert.equal(ancreDeRoyale(etatMinimal({ status: "waiting" }), null).ancreMs, null);
     assert.equal(ancreDeRoyale(null, null).ancreMs, null);
   });
+
+  it("ne partage pas sa clé avec la première question — sans quoi celle-ci s'affichait avant le décompte", () => {
+    // Le salon et la question 0 avaient la même clé : au lancement, l'horloge
+    // partagée rendait son dernier écoulé du salon — zéro — tant qu'elle
+    // n'avait pas battu sur la nouvelle ancre. Zéro, c'est « le chrono est
+    // parti » : pendant un battement, la première question s'affichait en
+    // entier, propositions comprises, avant le « 3, 2, 1 ».
+    const salon = ancreDeRoyale(etatMinimal({ status: "waiting" }), null);
+    const premiere = ancreDeRoyale(etatMinimal({ status: "playing", currentIndex: 0, questionElapsedMs: -8_000 }), null);
+    assert.notEqual(salon.cle, premiere.cle);
+    assert.notEqual(ancreDeRoyale(null, null).cle, premiere.cle);
+  });
 });
 
 /** Un écran de question qui tient l'énoncé d'identifiant `id`. */
@@ -716,39 +692,6 @@ describe("le temps d'une question de royale", () => {
   });
 });
 
-describe("les voiles qui couvrent les passages", () => {
-  const v = (p: Partial<Parameters<typeof voileDeRoyale>[0]>) =>
-    voileDeRoyale({ elapsedMs: -9_000, limitMs: 15_000, balayageElapsedMs: 0, dureeBalayageMs: 8_400, ...p });
-
-  it("couvre la fin de la question, là où il n'y avait rien du tout", () => {
-    // LE PASSAGE LE PLUS SEC DU MODE : le chrono tombe, et il ne se passe plus
-    // rien pendant 300 à 2 700 ms — le temps que la charge arrive — puis le
-    // résultat apparaît d'un coup. L'instant où le chrono tombe est connu,
-    // donc le voile part avant et couvre les deux.
-    assert.equal(v({ elapsedMs: 15_000 - DEMI_VOILE_MS }), 0);
-    assert.equal(v({ elapsedMs: 15_000 }), 0.5, "fermé pile quand le chrono tombe");
-    assert.ok(v({ elapsedMs: 15_000 + DEMI_VOILE_MS - 1 }) > 0.99);
-  });
-
-  it("couvre le passage de la grille à la question suivante", () => {
-    assert.equal(v({ balayageElapsedMs: 8_400 - DEMI_VOILE_MS }), 0);
-    assert.equal(v({ balayageElapsedMs: 8_400 }), 0.5, "fermé pile au changement d'écran");
-    assert.ok(v({ balayageElapsedMs: 8_400 + DEMI_VOILE_MS - 1 }) > 0.99);
-  });
-
-  it("n'existe pas entre les deux", () => {
-    assert.equal(v({ elapsedMs: 5_000, balayageElapsedMs: 3_000 }), -1);
-    assert.equal(v({ elapsedMs: -9_000, balayageElapsedMs: 0 }), -1);
-  });
-
-  it("ne couvre pas une grille qui n'existe pas, ni un chrono qui n'a pas commencé", () => {
-    // L'état vivant : pas de résolution en main, donc rien à balayer. Et la
-    // toute première question, où le chrono n'est pas encore tombé.
-    assert.equal(v({ dureeBalayageMs: 0, balayageElapsedMs: -4_000, elapsedMs: -4_000 }), -1);
-    assert.equal(v({ dureeBalayageMs: 0, limitMs: 0, elapsedMs: 0 }), -1);
-  });
-});
-
 describe("le chargement dit ce qu'il attend", () => {
   it("annonce la fin quand la partie est finie et que le classement arrive", () => {
     // LE MOMENT LE PLUS IMPORTANT DU MODE PASSAIT PAR UN ÉCRAN DE NON-JEU.
@@ -799,22 +742,5 @@ describe("ce que la grille compte et grandit pendant qu'elle balaie", () => {
     // `regarde` n'est pas dans l'ordre du balayage : il est révélé d'emblée, et
     // il ne sort pas ICI — il était déjà dehors en entrant.
     assert.equal(enLiceAuFilDuBalayage(figuresDeRoyale(avecSpectateur, ["tient"], 0), 1), 1);
-  });
-
-  it("garde le palier d'avant tant que le balayage court, et promeut à la fin", () => {
-    // LA PROMOTION ÉTAIT PROMISE DANS UN COMMENTAIRE DU DÉPÔT et n'était écrite
-    // nulle part : les figures changeaient de taille d'un seul repaint, au
-    // moment où la grille apparaissait. Elle se joue maintenant dans le repos
-    // qui suit le dernier pas — le temps mort existait déjà, il porte enfin
-    // quelque chose.
-    const enCours = figuresDeRoyale(grille, ordre, 1);
-    const fini = figuresDeRoyale(grille, ordre, 3);
-    assert.equal(palierDuBalayage(enCours, 30, 12), "pastille", "pendant le balayage, on reste à trente");
-    assert.equal(palierDuBalayage(fini, 30, 12), "portrait", "une fois fini, on est douze");
-  });
-
-  it("ne promeut pas quand le palier ne change pas", () => {
-    const fini = figuresDeRoyale(grille, ordre, 3);
-    assert.equal(palierDuBalayage(fini, 20, 18), palierDeRoyale(18));
   });
 });

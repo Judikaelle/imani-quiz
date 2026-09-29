@@ -16,6 +16,7 @@ import {
   GIGUE_DE_CHARNIERE_MS,
   gigueDeCharniere,
   MARGE_DE_CHARNIERE_MS,
+  PASSAGE_D_ENTREE_MS,
   REPLI_D_ARBITRAGE_ROYALE_MS,
 } from "./royale";
 import { creerPartie, lancerPartie, rejoindrePartie } from "./salle";
@@ -114,7 +115,7 @@ describe("la résolution d'un tour", () => {
     assert.equal(sort(TIERS).viesApres, 2);
 
     assert.deepEqual(r.ordre, [HOTE, INVITE, TIERS], "l'ordre du balayage n'est pas celui de la salle");
-    assert.equal(r.cadenceMs, 250);
+    assert.equal(r.cadenceMs, 420);
     assert.ok(r.suite.quoi === "question" && r.suite.index === 1, "la question suivante ne voyage pas avec la résolution");
     if (r.suite.quoi === "question") {
       assert.ok(r.suite.elapsedMs < 0, "le chrono de la question suivante a déjà commencé");
@@ -139,18 +140,20 @@ describe("la résolution d'un tour", () => {
         `le chrono servi (${r.suite.timerSeconds} s) n'est pas étiré au-delà de celui du salon (${apres.timerSeconds} s)`,
       );
     }
-    // NÉGATIF D'UNE RÉVÉLATION, et c'est le signal qui la déclenche : le départ
-    // de la question suivante réserve DUREE_DE_REVELATION_MS avant le balayage
-    // (jeu.ts), tandis que l'ancre du balayage est ce départ moins la lecture et
-    // le balayage seulement. Ce champ part donc à -DUREE_DE_REVELATION_MS et
-    // franchit zéro quand la grille commence — c'est son SIGNE que `tempsDeRoyale`
-    // lit pour montrer la bonne réponse, et rien qu'un client ait à relire.
+    // NÉGATIF D'UN PASSAGE ET D'UNE RÉVÉLATION : le départ de la question
+    // suivante réserve PASSAGE_D_ENTREE_MS puis DUREE_DE_REVELATION_MS avant le
+    // balayage (jeu.ts), tandis que l'ancre du balayage est ce départ moins la
+    // lecture et le balayage seulement. Ce champ part donc à -(passage +
+    // révélation) et franchit zéro quand la grille commence. Sans la réserve du
+    // passage, la révélation — qui ne part qu'à la réouverture du rideau —
+    // mordait d'autant sur la grille.
     //
     // La seconde de marge en dessous est le reliquat d'arrondi de
     // nextWholeSecond : le client attend ce souffle immobile au lieu de
     // rattraper, plutôt qu'une grille qui démarre en cours de route.
+    const avantLaGrille = PASSAGE_D_ENTREE_MS + DUREE_DE_REVELATION_MS;
     assert.ok(
-      r.balayageElapsedMs > -(DUREE_DE_REVELATION_MS + 1_000) && r.balayageElapsedMs <= -DUREE_DE_REVELATION_MS + 1,
+      r.balayageElapsedMs > -(avantLaGrille + 1_000) && r.balayageElapsedMs <= -avantLaGrille + 1,
       `le balayage est daté à ${r.balayageElapsedMs} ms, hors de la fenêtre de révélation attendue`,
     );
   });
@@ -306,6 +309,7 @@ describe("la résolution d'un tour", () => {
       limite +
       MARGE_DE_CHARNIERE_MS +
       gigue +
+      PASSAGE_D_ENTREE_MS +
       DUREE_DE_REVELATION_MS +
       dureeDuBalayage(plafondDe("royale")) +
       LECTURE_MAX_MS;
