@@ -156,26 +156,30 @@ describe("quand aller chercher d'autres questions", () => {
 });
 
 describe("la cadence du balayage", () => {
-  it("garde les 250 ms tant que le total tient sous la borne", () => {
-    // Seize figures à 250 ms font quatre secondes pile : c'est le dernier
-    // effectif qui n'a rien à comprimer, et la quasi-totalité des parties.
+  it("garde les 420 ms tant que le total tient sous la borne", () => {
+    // Dix-neuf figures à 420 ms font 7,98 s : c'est le dernier effectif qui
+    // n'a rien à comprimer. Le projecteur de la poursuite a besoin de ce pas
+    // pour arriver sur chacune, s'y poser et geler une sortie.
+    assert.equal(CADENCE_DU_BALAYAGE_MS, 420);
     assert.equal(cadenceDuBalayage(1), CADENCE_DU_BALAYAGE_MS);
-    assert.equal(cadenceDuBalayage(8), CADENCE_DU_BALAYAGE_MS);
-    assert.equal(cadenceDuBalayage(16), CADENCE_DU_BALAYAGE_MS);
+    assert.equal(cadenceDuBalayage(12), CADENCE_DU_BALAYAGE_MS);
+    assert.equal(cadenceDuBalayage(19), CADENCE_DU_BALAYAGE_MS);
   });
 
   it("comprime au-delà, et l'arrondi va vers le bas", () => {
-    // 6000/25 = 240 : arrondi au-dessus, le produit repasserait le budget.
-    assert.equal(cadenceDuBalayage(25), 240);
+    // 8000/25 = 320 ; 8000/21 = 380,95… : arrondi au-dessus, le produit
+    // repasserait le budget.
+    assert.equal(cadenceDuBalayage(25), 320);
+    assert.equal(cadenceDuBalayage(21), 380);
   });
 
   it("ne descend jamais sous le plancher de lisibilité", () => {
-    // À cinquante, le budget seul donnerait 120 ms — douze figures par seconde,
-    // où l'on ne voit plus qu'une vague. Le plancher rend la figure suivable et
-    // le balayage deborde du budget plutôt que de devenir illisible.
+    // À cinquante, le budget de huit secondes tombe pile sur le plancher ;
+    // au-delà — un effectif qu'on ne sert pas, mais que la fonction accepte —
+    // le plancher tient et le balayage déborde plutôt que de devenir illisible.
     assert.equal(cadenceDuBalayage(50), CADENCE_MIN_DU_BALAYAGE_MS);
-    assert.equal(cadenceDuBalayage(43), CADENCE_MIN_DU_BALAYAGE_MS);
-    assert.ok(cadenceDuBalayage(50) > Math.floor(BUDGET_DU_BALAYAGE_MS / 50));
+    assert.equal(cadenceDuBalayage(100), CADENCE_MIN_DU_BALAYAGE_MS);
+    assert.ok(cadenceDuBalayage(100) > Math.floor(BUDGET_DU_BALAYAGE_MS / 100));
   });
 
   it("ne laisse jamais le balayage dépasser son plafond, à aucun effectif", () => {
@@ -205,13 +209,13 @@ describe("la durée du balayage", () => {
     // case valait 80 ms pour une chute de 1 400 ms : la grille était démontée
     // au milieu du mouvement qu'elle venait de déclencher.
     assert.equal(dureeDuBalayage(50), 50 * cadenceDuBalayage(50) + REPOS_APRES_BALAYAGE_MS);
-    assert.equal(dureeDuBalayage(50), 9_000);
+    assert.equal(dureeDuBalayage(50), 12_800);
   });
 
   it("garde le pas d'avant sur les effectifs qui tiennent sous le budget", () => {
     assert.equal(cadenceDuBalayage(5), CADENCE_DU_BALAYAGE_MS);
     assert.equal(cadenceDuBalayage(16), CADENCE_DU_BALAYAGE_MS);
-    assert.equal(dureeDuBalayage(5), 1_250 + REPOS_APRES_BALAYAGE_MS);
+    assert.equal(dureeDuBalayage(5), 2_100 + REPOS_APRES_BALAYAGE_MS);
   });
 
   it("raccourcit d'elle-même à mesure que le champ se vide", () => {

@@ -2306,18 +2306,22 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 }
 
 /* ---------------------------------------------------------------------------
-   LE VOILE — jamais de coupe franche.
+   LES PASSAGES — jamais de coupe franche.
 
-   Il ne se déclenche pas AU changement d'écran : il serait alors en retard
-   d'une image et couvrirait l'arrivée du suivant au lieu du départ de
-   l'ancien. Sa fenêtre est calculée par `voileDeRoyale`, qui la centre sur
-   l'instant du passage ; le composant le monte avec un `animation-delay`
-   NÉGATIF pour le remettre à l'heure au milliseconde près.
+   Quatre habits au choix (lib/animations.ts) : le voile, le rideau, l'iris et
+   le travelling. Leur phase — il se ferme, il tient, il se rouvre — vient de
+   lib/multi/passages.ts, et le composant monte chaque animation avec un
+   `animation-delay` NÉGATIF pour la remettre à l'heure au milliseconde près.
+   Les DURÉES viennent aussi du composant, qui les tient de
+   `PROFILS_DE_PASSAGE` : deux valeurs ici et là-bas dériveraient.
 
-   Trois temps : il monte, il tient fermé, il part. Le palier tenu est le
-   point — pendant 280 ms il n'y a rien à lire, et c'est ce vide qui fait que
-   l'écran suivant arrive au lieu d'apparaître.
+   Aucun habit ne décide de l'instant où l'écran change : la bascule tombe au
+   même moment pour toute la table, quel que soit ce que chacun a choisi.
    --------------------------------------------------------------------------- */
+
+/* LE VOILE. Une courbe SYMÉTRIQUE, et c'est ce qui fait la douceur :
+   `--royale-pose` freine fort à l'arrivée, ce qui va bien à un objet qui se
+   pose, mais donne à un voile l'allure d'un volet qui claque. */
 .royale-voile {
   position: fixed;
   inset: -6% -4%;
@@ -2327,31 +2331,287 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   background: var(--candy-gold);
   display: grid;
   place-items: center;
-  /* La DURÉE vient du composant, qui la tient de `DEMI_VOILE_MS` : deux valeurs
-     ici et là-bas dériveraient, et le voile se fermerait à côté du passage. */
-  animation: royale-voile 2s var(--royale-doux) both;
+  animation-timing-function: var(--royale-doux);
+  animation-fill-mode: both;
 }
-
-/* Une courbe SYMÉTRIQUE, et c'est ce qui fait la douceur : `--royale-pose`
-   freine fort à l'arrivée, ce qui va bien à un objet qui se pose, mais donne à
-   un voile l'allure d'un volet qui claque. Celle-ci part et s'arrête aussi
-   doucement l'une que l'autre. */
-@keyframes royale-voile {
-  0% {
+.royale-voile[data-phase="ferme"] {
+  animation-name: royale-voile-ferme;
+}
+.royale-voile[data-phase="ouvre"] {
+  animation-name: royale-voile-ouvre;
+}
+@keyframes royale-voile-ferme {
+  from {
     translate: 0 106%;
     rotate: -2deg;
   }
-  40% {
+  to {
     translate: 0 0;
     rotate: 0deg;
   }
-  60% {
+}
+@keyframes royale-voile-ouvre {
+  from {
     translate: 0 0;
     rotate: 0deg;
   }
-  100% {
+  to {
     translate: 0 -106%;
     rotate: 2deg;
+  }
+}
+
+/* LE RIDEAU. Deux pans de velours se ferment depuis les côtés sous leur
+   lambrequin, tiennent sur un médaillon « Royale », puis se rouvrent. Fermé
+   est l'état écrit en clair : les animations n'en décrivent que l'aller et le
+   retour. */
+.royale-rideau {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.royale-rideau__pan {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 51%;
+  background: repeating-linear-gradient(
+    90deg,
+    #4a0a20 0 0.9cqw,
+    #7d1537 0.9cqw 3cqw,
+    #a52a55 3cqw 3.8cqw,
+    #7d1537 3.8cqw 5.8cqw
+  );
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  animation-fill-mode: both;
+}
+.royale-rideau__pan::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.6cqw;
+  background: var(--candy-gold);
+  box-shadow: 0 -3px 0 var(--candy-ink);
+}
+.royale-rideau__pan--g {
+  left: 0;
+  border-right: clamp(4px, 0.7cqw, 8px) solid var(--candy-gold);
+  box-shadow: 3px 0 0 var(--candy-ink);
+}
+.royale-rideau__pan--d {
+  right: 0;
+  border-left: clamp(4px, 0.7cqw, 8px) solid var(--candy-gold);
+  box-shadow: -3px 0 0 var(--candy-ink);
+}
+.royale-rideau__lambrequin {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 7cqw;
+  z-index: 2;
+  background: #4a0a20;
+  border-bottom: 3px solid var(--candy-ink);
+  animation-duration: 600ms;
+  animation-timing-function: var(--royale-pose);
+  animation-fill-mode: both;
+}
+.royale-rideau__lambrequin::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 2.2cqw;
+  background: radial-gradient(
+      circle at 50% 0,
+      var(--candy-gold) 0 1.5cqw,
+      var(--candy-ink) 1.5cqw 1.85cqw,
+      transparent 1.85cqw
+    )
+    0 0 / 4cqw 2.2cqw repeat-x;
+}
+.royale-rideau__medaillon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  z-index: 3;
+  padding: 1.4cqw 4cqw;
+  border-radius: 999px;
+  background: var(--candy-ink);
+  border: 4px solid var(--candy-gold);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+  animation-timing-function: var(--royale-ressort);
+  animation-fill-mode: both;
+}
+.royale-rideau__medaillon span {
+  display: block;
+  font-size: clamp(28px, 6.6cqw, 68px);
+  line-height: 1;
+  color: var(--candy-gold);
+  text-transform: uppercase;
+}
+@keyframes rideau-ferme-g {
+  from {
+    translate: -102% 0;
+  }
+}
+@keyframes rideau-ferme-d {
+  from {
+    translate: 102% 0;
+  }
+}
+@keyframes rideau-ouvre-g {
+  to {
+    translate: -102% 0;
+  }
+}
+@keyframes rideau-ouvre-d {
+  to {
+    translate: 102% 0;
+  }
+}
+@keyframes rideau-lambrequin-tombe {
+  from {
+    translate: 0 -140%;
+  }
+}
+@keyframes rideau-lambrequin-monte {
+  to {
+    translate: 0 -140%;
+  }
+}
+@keyframes rideau-medaillon-eclot {
+  from {
+    scale: 0.4;
+    opacity: 0;
+  }
+}
+@keyframes rideau-medaillon-part {
+  to {
+    scale: 0.85;
+    opacity: 0;
+  }
+}
+
+/* L'IRIS. Un cercle se referme sur ta figure — la position et les deux rayons
+   sont mesurés par le composant et écrits dans les variables —, s'y attarde,
+   puis se rouvre sur l'écran suivant, centré sur ta nouvelle place. Le rayon
+   est une propriété ENREGISTRÉE : c'est ce qui permet de l'animer. */
+@property --iris-r {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+.royale-iris {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--iris-x, 50%) var(--iris-y, 50%),
+    transparent var(--iris-r),
+    var(--candy-ink) calc(var(--iris-r) + 0.5px)
+  );
+  animation-fill-mode: both;
+}
+.royale-iris__anneau {
+  position: absolute;
+  left: var(--iris-x, 50%);
+  top: var(--iris-y, 50%);
+  width: calc(var(--iris-r) * 2);
+  height: calc(var(--iris-r) * 2);
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 6px solid var(--candy-gold);
+  box-shadow:
+    0 0 0 3px var(--candy-ink),
+    inset 0 0 0 3px var(--candy-ink);
+}
+@keyframes iris-ferme {
+  0% {
+    --iris-r: var(--iris-grand, 100vmax);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  66.67% {
+    --iris-r: var(--iris-petit, 40px);
+    animation-timing-function: linear;
+  }
+  86.67% {
+    --iris-r: var(--iris-petit, 40px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.4);
+  }
+  100% {
+    --iris-r: 0px;
+  }
+}
+@keyframes iris-ouvre {
+  0% {
+    --iris-r: 0px;
+    animation-timing-function: cubic-bezier(0.1, 0.6, 0.4, 1);
+  }
+  20% {
+    --iris-r: var(--iris-petit, 40px);
+    animation-timing-function: linear;
+  }
+  35% {
+    --iris-r: var(--iris-petit, 40px);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  100% {
+    --iris-r: var(--iris-grand, 100vmax);
+  }
+}
+
+/* LE TRAVELLING. Pas de rideau : l'écran qui part recule et se brouille
+   pendant que celui qui arrive avance et se précise. Le seul des quatre qui
+   ne cache jamais tout l'écran. L'écran qui part est posé par-dessus, en
+   absolu, le temps de s'effacer. */
+.royale-scenes {
+  position: relative;
+}
+.royale-scenes__part {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 1;
+  pointer-events: none;
+  animation: royale-travelling-part 1400ms var(--royale-doux) both;
+}
+.royale-scenes__arrive {
+  animation: royale-travelling-arrive 1400ms var(--royale-doux) both;
+}
+@keyframes royale-travelling-part {
+  to {
+    scale: 0.92;
+    filter: blur(8px);
+    opacity: 0;
+  }
+}
+@keyframes royale-travelling-arrive {
+  from {
+    scale: 1.06;
+    filter: blur(8px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Sans mouvement, un passage qui ne bouge pas masquerait l'écran pour
+     toujours : il disparaît, et l'écran change d'un coup. */
+  .royale-voile,
+  .royale-rideau,
+  .royale-iris,
+  .royale-scenes__part {
+    display: none;
+  }
+  .royale-scenes__arrive {
+    animation: none;
   }
 }
 
@@ -2421,15 +2681,10 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .royale-voile,
   .royale-compte,
   .royale-pose-figure,
   .royale-trou {
     animation: none;
-  }
-  /* Sans mouvement, un voile qui ne bouge pas masquerait l'écran pour toujours. */
-  .royale-voile {
-    display: none;
   }
 }
 
@@ -2475,6 +2730,814 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
     animation: none;
   }
   .royale-grandit {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   LA ROULETTE — la bonne réponse, avec du suspense.
+   ---------------------------------------------------------------------------
+   Les tuiles partent toutes pareilles ; un halo d'or passe de l'une à l'autre
+   (le composant le déplace, au rythme de `PAS_DE_LA_ROULETTE_MS`) et s'arrête
+   sur la bonne, qui bat une fois. Puis le vert monte comme un liquide, avec
+   une petite vague, la coche prend sa place en poussant le mot et se trace, et
+   les barres poussent. L'état d'arrivée reste écrit en clair : sans
+   mouvement, la tuile juste est verte, cochée, sa barre à sa largeur.
+   --------------------------------------------------------------------------- */
+.royale-roulette-tuile {
+  transition:
+    border-color 500ms var(--royale-pose),
+    box-shadow 500ms var(--royale-pose),
+    opacity 450ms var(--royale-doux),
+    filter 450ms var(--royale-doux);
+}
+.royale-roulette-tuile--gagne {
+  scale: 1.03;
+  z-index: 1;
+  animation: royale-roulette-gagne 700ms var(--royale-ressort) both;
+}
+@keyframes royale-roulette-gagne {
+  from {
+    scale: 1;
+  }
+}
+.royale-roulette-halo {
+  pointer-events: none;
+  box-shadow: inset 0 0 0 4px var(--candy-gold);
+  background: color-mix(in srgb, var(--candy-gold) 16%, transparent);
+  transition: opacity 60ms linear;
+}
+.royale-roulette-halo--arret {
+  animation: royale-roulette-arret 300ms var(--royale-pose);
+}
+@keyframes royale-roulette-arret {
+  35% {
+    scale: 1.05;
+  }
+}
+.royale-roulette-liquide {
+  animation: royale-roulette-monte 750ms var(--royale-doux) both;
+}
+@keyframes royale-roulette-monte {
+  from {
+    translate: 0 118%;
+  }
+}
+.royale-roulette-vague {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 200%;
+  height: 12px;
+  transform-origin: bottom;
+  animation:
+    royale-roulette-vague 520ms linear 2,
+    royale-roulette-aplanit 380ms var(--royale-doux) 520ms forwards;
+}
+@keyframes royale-roulette-vague {
+  to {
+    translate: -50% 0;
+  }
+}
+@keyframes royale-roulette-aplanit {
+  to {
+    scale: 1 0.2;
+  }
+}
+.royale-roulette-marque {
+  animation: royale-roulette-marque 320ms var(--royale-pose) both;
+}
+@keyframes royale-roulette-marque {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+}
+.royale-roulette-coche {
+  animation: royale-coche 420ms ease-out 550ms both;
+}
+.royale-roulette-part {
+  transform-origin: left center;
+  animation: royale-part 700ms var(--royale-pose) both;
+}
+.royale-roulette-titre {
+  display: inline-block;
+  animation: royale-roulette-bond 420ms var(--royale-ressort) both;
+}
+@keyframes royale-roulette-bond {
+  from {
+    scale: 1.18;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   LA POURSUITE — le balayage sous un projecteur.
+   ---------------------------------------------------------------------------
+   La salle s'éteint : un voile sombre derrière le gradin, devant le décor,
+   les sols et les étiquettes qui baissent, et les figures que la lumière n'a
+   pas encore touchées qui restent dans l'ombre. Le projecteur passe de figure
+   en figure (déplacé par le composant, sur la mise en page réelle).
+   --------------------------------------------------------------------------- */
+.royale-salle {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: rgba(8, 3, 18, 0.62);
+  transition: opacity 450ms var(--royale-doux);
+}
+.royale-decor {
+  transition: filter 450ms var(--royale-doux);
+}
+.royale-grille[data-nuit] .royale-decor {
+  filter: brightness(0.42);
+}
+.royale-corps {
+  transition: filter 220ms linear;
+}
+.royale-corps--ombre {
+  filter: brightness(0.34) saturate(0.4);
+}
+.royale-projecteur {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 244, 214, 0.55),
+    rgba(255, 198, 61, 0.3) 45%,
+    rgba(255, 198, 61, 0.1) 72%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+  transition: opacity 450ms var(--royale-doux);
+}
+.royale-anneau-moi {
+  border: 3px solid var(--candy-gold);
+  pointer-events: none;
+}
+
+/* Juste : l'anneau éclot sur le ressort, et la figure bondit puis s'écrase un
+   peu en retombant. Le retard NÉGATIF vient du composant. */
+.royale-anneau-lent {
+  animation: royale-anneau 560ms var(--royale-ressort) both;
+}
+@keyframes royale-bond-lent {
+  0% {
+    translate: 0 0;
+    scale: 1 1;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  40% {
+    translate: 0 -0.8rem;
+    scale: 1 1;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
+  }
+  80% {
+    translate: 0 0;
+    scale: 1.06 0.92;
+  }
+  100% {
+    translate: 0 0;
+    scale: 1 1;
+  }
+}
+.royale-figure [data-corps] {
+  animation-fill-mode: both;
+}
+
+/* La dernière vie : l'impact, le GEL, puis la chute au ralenti. Le gel fait
+   un dixième de la durée (250 ms sur 2 550) ; la figure grossit, l'image
+   s'arrête, puis elle se soulève et tombe en tournant, hors du cadre. */
+@keyframes royale-sortie-lente {
+  0% {
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1;
+    opacity: 1;
+  }
+  2.4% {
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1.22;
+    animation-timing-function: linear;
+  }
+  9.8% {
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1.22;
+    animation-timing-function: var(--royale-pose);
+  }
+  22.4% {
+    translate: 0 -1.3rem;
+    rotate: -6deg;
+    scale: 1.1;
+    animation-timing-function: cubic-bezier(0.42, 0.02, 0.8, 0.55);
+  }
+  99% {
+    translate: 0 118vh;
+    rotate: -38deg;
+    scale: 0.92;
+    opacity: 1;
+  }
+  100% {
+    translate: 0 120vh;
+    rotate: -38deg;
+    scale: 0.92;
+    opacity: 0;
+  }
+}
+/* La traînée : les mêmes images, décalées, invisibles pendant le gel. */
+.royale-fantome {
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  pointer-events: none;
+  animation-name: royale-fantome;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+@keyframes royale-fantome {
+  0%,
+  9.7% {
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1.22;
+    opacity: 0;
+  }
+  9.8% {
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1.22;
+    opacity: var(--fantome, 0.3);
+    animation-timing-function: var(--royale-pose);
+  }
+  22.4% {
+    translate: 0 -1.3rem;
+    rotate: -6deg;
+    scale: 1.1;
+    animation-timing-function: cubic-bezier(0.42, 0.02, 0.8, 0.55);
+  }
+  99% {
+    translate: 0 118vh;
+    rotate: -38deg;
+    scale: 0.92;
+    opacity: var(--fantome, 0.3);
+  }
+  100% {
+    translate: 0 120vh;
+    rotate: -38deg;
+    scale: 0.92;
+    opacity: 0;
+  }
+}
+/* La secousse de l'impact, pendant le gel. */
+.royale-secousse {
+  animation: royale-secousse 250ms linear both;
+}
+@keyframes royale-secousse {
+  20% {
+    translate: 2px 0;
+  }
+  40% {
+    translate: -2px 0;
+  }
+  60% {
+    translate: 2px 0;
+  }
+  80% {
+    translate: -1px 0;
+  }
+}
+/* L'éclair blanc qui tient pendant le gel. */
+.royale-eclair-gel {
+  animation: royale-eclair-gel 420ms linear both;
+}
+@keyframes royale-eclair-gel {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  10%,
+  62% {
+    opacity: 0.7;
+  }
+}
+/* Les éclats du dernier cœur, en éventail. */
+.royale-eclat {
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: var(--candy-lose);
+  clip-path: polygon(50% 0, 100% 100%, 0 70%);
+  pointer-events: none;
+  animation: royale-eclat 820ms var(--royale-pose) both;
+}
+@keyframes royale-eclat {
+  0% {
+    translate: -50% 50%;
+    rotate: 0deg;
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  45% {
+    translate: calc(-50% + var(--eclat-dx)) calc(50% + var(--eclat-dy));
+    rotate: var(--eclat-tour);
+    opacity: 1;
+  }
+  100% {
+    translate: calc(-50% + var(--eclat-dx) * 1.3) calc(50% + var(--eclat-dy) + 46px);
+    rotate: calc(var(--eclat-tour) + 80deg);
+    opacity: 0;
+  }
+}
+.royale-brise {
+  animation-duration: 0.7s;
+}
+
+/* Ton moment : un bandeau qui dit ton sort, au-dessus de ta figure. */
+.royale-bandeau {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  z-index: 8;
+  translate: -50% -10px;
+  rotate: -2deg;
+  white-space: nowrap;
+  padding: 0.45em 1em;
+  border-radius: 12px;
+  background: var(--candy-ink);
+  border: 3px solid var(--candy-win);
+  color: #ffeaf6;
+  font-weight: 900;
+  font-size: clamp(0.85rem, 1.6vw, 1.25rem);
+  line-height: 1;
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--candy-win) 45%, transparent);
+  pointer-events: none;
+  animation:
+    royale-bandeau-vient 560ms var(--royale-ressort) both,
+    royale-bandeau-part 320ms var(--royale-doux) forwards;
+}
+.royale-bandeau--perd {
+  border-color: var(--candy-lose);
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--candy-lose) 45%, transparent);
+}
+@keyframes royale-bandeau-vient {
+  from {
+    translate: -50% 20%;
+    scale: 0.4;
+    opacity: 0;
+  }
+}
+@keyframes royale-bandeau-part {
+  to {
+    translate: -50% -60%;
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   LE SALUT — le repos salue celles qui restent.
+   --------------------------------------------------------------------------- */
+@keyframes royale-salut {
+  0% {
+    translate: 0 0;
+    scale: 1 1;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  38% {
+    translate: 0 -0.9rem;
+    scale: 0.96 1.05;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.85, 0.45);
+  }
+  72% {
+    translate: 0 0;
+    scale: 1.1 0.86;
+    animation-timing-function: var(--royale-ressort);
+  }
+  100% {
+    translate: 0 0;
+    scale: 1 1;
+  }
+}
+.royale-annonce {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+.royale-annonce__rayons {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 140vmax;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 198, 61, 0.3) 0deg 7deg, transparent 7deg 14deg);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 14%, transparent 42%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 14%, transparent 42%);
+  animation:
+    royale-rayons-viennent 500ms var(--royale-pose) both,
+    royale-rayons-tournent 26s linear infinite;
+}
+@keyframes royale-rayons-viennent {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes royale-rayons-tournent {
+  to {
+    rotate: 360deg;
+  }
+}
+.royale-annonce__bloc {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  animation: royale-annonce-vient 650ms var(--royale-ressort) both;
+}
+@keyframes royale-annonce-vient {
+  from {
+    scale: 0.35;
+    opacity: 0;
+  }
+}
+.royale-annonce__chiffre {
+  font-size: clamp(90px, 20vw, 220px);
+  line-height: 0.9;
+  color: var(--candy-gold);
+  -webkit-text-stroke: 5px var(--candy-ink);
+  paint-order: stroke fill;
+  text-shadow:
+    0 3px 0 var(--candy-ink),
+    0 6px 0 var(--candy-ink),
+    0 9px 0 var(--candy-ink),
+    0 13px 0 rgba(255, 234, 246, 0.22);
+  rotate: -2.5deg;
+}
+.royale-annonce__ruban {
+  rotate: -1.5deg;
+  background: var(--candy-ink);
+  color: #ffeaf6;
+  border-radius: 8px;
+  padding: 0.3rem 1rem;
+  font-weight: 900;
+  font-size: clamp(0.9rem, 2.4vw, 1.6rem);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+/* La promotion : les places laissées vides se replient pendant que les
+   figures grandissent. */
+.royale-figure--repliee {
+  width: 0 !important;
+  opacity: 0;
+  transition:
+    width 500ms var(--royale-pose),
+    opacity 250ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .royale-roulette-tuile,
+  .royale-roulette-tuile--gagne,
+  .royale-roulette-halo--arret,
+  .royale-roulette-liquide,
+  .royale-roulette-vague,
+  .royale-roulette-marque,
+  .royale-roulette-coche,
+  .royale-roulette-part,
+  .royale-roulette-titre,
+  .royale-anneau-lent,
+  .royale-fantome,
+  .royale-secousse,
+  .royale-eclair-gel,
+  .royale-eclat,
+  .royale-bandeau,
+  .royale-annonce__rayons,
+  .royale-annonce__bloc {
+    animation: none;
+  }
+  /* Posées en ligne par le composant, d'où la priorité : sans elle, le style
+     de l'élément l'emporterait sur la préférence. */
+  .royale-figure [data-corps],
+  .royale-fantome,
+  .royale-eclat,
+  .royale-voile,
+  .royale-rideau *,
+  .royale-iris,
+  .royale-scenes__part,
+  .royale-scenes__arrive {
+    animation: none !important;
+  }
+  .royale-fantome,
+  .royale-eclat,
+  .royale-annonce,
+  .royale-projecteur {
+    display: none;
+  }
+  .royale-salle,
+  .royale-decor,
+  .royale-corps,
+  .royale-figure--repliee {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   LA SAIGNÉE — montrer que ça coule, pas que ça bloque.
+   ---------------------------------------------------------------------------
+   Passé le chrono, la question reste ouverte et le score saigne : un tic
+   toutes les trois secondes. Chaque geste d'un tic est un élément dont la clé
+   est le numéro du tic (components/quiz/saignee.tsx) : il se remonte, et son
+   animation repart. L'anneau du compteur, lui, court sur trois secondes avec
+   un retard NÉGATIF — le temps déjà passé dans le tic —, ce qui le garde à
+   l'heure quel que soit le battement de l'écran.
+   --------------------------------------------------------------------------- */
+.saignee-badge {
+  animation: saignee-badge-vient 500ms var(--royale-ressort) both;
+}
+@keyframes saignee-badge-vient {
+  from {
+    scale: 0.6;
+    opacity: 0;
+  }
+}
+.saignee-badge__rond {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  aspect-ratio: 1;
+  flex: none;
+}
+.saignee-badge__rond--tic {
+  animation: saignee-tic 560ms ease-out;
+}
+@keyframes saignee-tic {
+  0% {
+    scale: 1.4;
+    translate: 0 0;
+  }
+  25% {
+    scale: 1.08;
+    translate: -5px 0;
+  }
+  45% {
+    translate: 4px 0;
+  }
+  65% {
+    translate: -2px 0;
+  }
+  100% {
+    scale: 1;
+    translate: 0 0;
+  }
+}
+.saignee-badge__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  rotate: -90deg;
+  overflow: visible;
+}
+.saignee-badge__piste {
+  fill: none;
+  stroke: color-mix(in srgb, var(--candy-lose) 22%, transparent);
+  stroke-width: 6;
+}
+.saignee-badge__arc {
+  fill: none;
+  stroke: var(--candy-lose);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation-name: saignee-anneau;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+@keyframes saignee-anneau {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.saignee-badge__disque {
+  position: absolute;
+  inset: 15%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--candy-lose);
+  border: 3px solid var(--candy-ink);
+  box-shadow: 0 3px 0 var(--candy-ink);
+}
+.saignee-badge__chiffre {
+  font-weight: 900;
+  font-size: 1rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  -webkit-text-stroke: 3px var(--candy-ink);
+  paint-order: stroke fill;
+}
+
+/* La vignette : les bords rougissent et se resserrent avec la perte (`--p`,
+   de 0 à 1 sur la grâce), et battent à chaque tic. */
+.saignee-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 74% 70% at 50% 48%,
+    transparent calc((0.82 - var(--p, 0) * 0.42) * 100%),
+    rgba(255, 90, 99, calc(0.1 + var(--p, 0) * 0.5)) 100%
+  );
+}
+.saignee-vignette--contenue {
+  position: absolute;
+  z-index: 2;
+  border-radius: inherit;
+}
+.saignee-vignette--pouls {
+  background: radial-gradient(
+    ellipse 74% 70% at 50% 48%,
+    transparent calc((0.7 - var(--p, 0) * 0.38) * 100%),
+    rgba(255, 90, 99, 0.62) 100%
+  );
+  animation: saignee-pouls 760ms ease-out both;
+}
+@keyframes saignee-pouls {
+  0% {
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  34% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* La barre qui saigne : du rouge sombre depuis la droite, et une goutte par tic. */
+.saignee-sang {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  right: 3px;
+  border-radius: 999px;
+  background: #8e1f2e;
+  box-shadow: inset 3px 0 0 var(--candy-lose);
+  pointer-events: none;
+  transition: width 200ms linear;
+}
+.saignee-goutte {
+  position: absolute;
+  top: 100%;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  pointer-events: none;
+  animation: saignee-goutte 1500ms both;
+}
+.saignee-goutte i {
+  display: block;
+  width: 18px;
+  aspect-ratio: 1;
+  background: #8e1f2e;
+  border: 2px solid var(--candy-ink);
+  border-radius: 0 50% 50% 50%;
+  rotate: 45deg;
+  box-shadow: inset 2px 2px 0 var(--candy-lose);
+}
+.saignee-goutte b {
+  font-weight: 900;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--candy-lose);
+  -webkit-text-stroke: 3px var(--candy-ink);
+  paint-order: stroke fill;
+}
+@keyframes saignee-goutte {
+  0% {
+    translate: 0 -40%;
+    scale: 0.2;
+    opacity: 1;
+    animation-timing-function: var(--royale-pose);
+  }
+  22% {
+    translate: 0 0;
+    scale: 1;
+    animation-timing-function: var(--royale-chute);
+  }
+  90% {
+    translate: 0 38vh;
+    scale: 1;
+    opacity: 1;
+  }
+  100% {
+    translate: 0 40vh;
+    scale: 1.4 0.4;
+    opacity: 0;
+  }
+}
+
+/* Les pièces qui s'envolent du score, à l'Entraînement. */
+.saignee-piece {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 20;
+  width: 20px;
+  aspect-ratio: 1;
+  pointer-events: none;
+  animation: saignee-piece 1200ms both;
+}
+.saignee-piece i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--candy-gold);
+  border: 2.5px solid var(--candy-ink);
+  box-shadow: inset 0 0 0 3px #e0a51f;
+  animation: saignee-piece-tourne 0.36s linear infinite;
+}
+@keyframes saignee-piece-tourne {
+  50% {
+    scale: 0.18 1;
+  }
+}
+@keyframes saignee-piece {
+  0% {
+    translate: -50% -50%;
+    scale: 0.5;
+    rotate: 0deg;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.4, 1);
+  }
+  1% {
+    opacity: 1;
+  }
+  24% {
+    translate: calc(-50% + var(--piece-dx, 20) * 0.6px) calc(-50% - 38px);
+    scale: 1;
+    rotate: calc(var(--piece-dx, 20) * 2deg);
+    animation-timing-function: var(--royale-chute);
+  }
+  100% {
+    translate: calc(-50% + var(--piece-dx, 20) * 1.6px) 100vh;
+    scale: 1;
+    rotate: calc(var(--piece-dx, 20) * 9deg);
+    opacity: 1;
+  }
+}
+.saignee-score--tic {
+  display: inline-block;
+  animation: saignee-score-tic 200ms var(--royale-pose);
+}
+@keyframes saignee-score-tic {
+  from {
+    scale: 1.08;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saignee-badge,
+  .saignee-badge__rond--tic,
+  .saignee-vignette--pouls,
+  .saignee-score--tic {
+    animation: none;
+  }
+  .saignee-badge__arc {
+    animation: none !important;
+  }
+  .saignee-goutte,
+  .saignee-piece,
+  .saignee-vignette--pouls {
+    display: none;
+  }
+  .saignee-sang {
     transition: none;
   }
 }

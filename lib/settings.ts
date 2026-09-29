@@ -23,8 +23,10 @@ import {
   TOUCHE_PAR_DEFAUT,
   type ToucheId,
 } from "@/lib/apparence";
+import { estPassage, estSaignee, PASSAGE_PAR_DEFAUT, SAIGNEE_PAR_DEFAUT, type SaigneeId } from "@/lib/animations";
 import { ARRIVEE_PAR_DEFAUT, type Arrivee, estArrivee } from "@/lib/arrivee";
 import { AVATAR_KEY } from "@/lib/duel/avatars";
+import type { PassageId } from "@/lib/multi/passages";
 
 export const SETTINGS_KEYS = {
   musicVolume: "duel-music-volume-full",
@@ -42,6 +44,10 @@ export const SETTINGS_KEYS = {
   revealAuto: "duel-reveal-auto",
   /** Comment les éléments arrivent à l'écran — voir lib/arrivee.ts. */
   arrivee: "duel-arrivee",
+  /** Le passage d'écran du Battle Royale — voir lib/animations.ts. */
+  passage: "duel-passage",
+  /** Comment la saignée se montre — voir lib/animations.ts. */
+  saignee: "duel-saignee",
   /** Le fond, la touche de couleur et le décor — voir lib/apparence.ts, d'où viennent les clés. */
   ...CLES_D_APPARENCE,
 } as const;
@@ -239,3 +245,19 @@ export const readDecor = (): DecorId => {
   return estDecor(raw) ? raw : DECOR_PAR_DEFAUT;
 };
 export const writeDecor = (id: DecorId) => write(SETTINGS_KEYS.decor, id);
+
+/**
+ * Le passage du Battle Royale et l'habit de la saignée, choisis dans Options —
+ * voir lib/animations.ts. Une valeur inconnue rend le défaut recommandé.
+ */
+export const readPassage = (): PassageId => {
+  const raw = stored(SETTINGS_KEYS.passage);
+  return estPassage(raw) ? raw : PASSAGE_PAR_DEFAUT;
+};
+export const writePassage = (id: PassageId) => write(SETTINGS_KEYS.passage, id);
+
+export const readSaignee = (): SaigneeId => {
+  const raw = stored(SETTINGS_KEYS.saignee);
+  return estSaignee(raw) ? raw : SAIGNEE_PAR_DEFAUT;
+};
+export const writeSaignee = (id: SaigneeId) => write(SETTINGS_KEYS.saignee, id);

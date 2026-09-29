@@ -19,6 +19,7 @@ import {
   estElimine,
   fautRallonger,
   LOT_ROYALE,
+  PASSAGE_D_ENTREE_MS,
   perdentUneVie,
   questionCloseRoyale,
   REPLI_D_ARBITRAGE_ROYALE_MS,
@@ -371,21 +372,22 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
         : {
             currentIndex: suivante,
             ...(lot.length > 0 ? { questionIds } : {}),
-            // La révélation de la bonne réponse PUIS le balayage de la grille se
-            // jouent AVANT la question suivante, et le départ doit les attendre
-            // tous les deux : sinon son chrono de quinze secondes expire pendant
-            // que les figures tombent encore. `enJeu` est la liste d'avant le
-            // décompte — c'est bien celle qu'on balaie.
+            // Le passage, la révélation de la bonne réponse PUIS le balayage de
+            // la grille se jouent AVANT la question suivante, et le départ doit
+            // les attendre tous : sinon son chrono de quinze secondes expire
+            // pendant que les figures tombent encore. `enJeu` est la liste
+            // d'avant le décompte — c'est bien celle qu'on balaie.
             //
-            // L'ORDRE DES DEUX TERMES EST CE QUI DÉFINIT LA FENÊTRE DE
-            // RÉVÉLATION CÔTÉ CLIENT. `ancreDeRoyale` ne décale l'horloge que du
-            // balayage et de la lecture, donc `balayageElapsedMs` part à
-            // -DUREE_DE_REVELATION_MS et franchit zéro quand la grille commence :
-            // c'est le SIGNE de ce nombre qui dit au client de révéler (voir
-            // `tempsDeRoyale`), et rien qu'il ait à relire ici.
+            // L'ORDRE DES TERMES EST CE QUI DÉFINIT LA FENÊTRE DE RÉVÉLATION
+            // CÔTÉ CLIENT. `ancreDeRoyale` ne décale l'horloge que du balayage
+            // et de la lecture, donc `balayageElapsedMs` part à -(passage +
+            // révélation) et franchit zéro quand la grille commence. Le passage
+            // d'entrée tient fermé jusqu'à l'arrivée de la charge, et la
+            // révélation ne part qu'à sa réouverture (`passageDEntree`) : sans
+            // sa réserve, elle mordrait sur la grille.
             questionStartedAt: nextWholeSecond(
               Date.now() +
-                (royale ? DUREE_DE_REVELATION_MS + dureeDuBalayage(enJeu.length) : 0) +
+                (royale ? PASSAGE_D_ENTREE_MS + DUREE_DE_REVELATION_MS + dureeDuBalayage(enJeu.length) : 0) +
                 lectureDe(enonce),
             ),
           },
