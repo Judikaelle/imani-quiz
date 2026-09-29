@@ -70,6 +70,16 @@ describe("une partie fabriquée par le debug", () => {
     );
   });
 
+  it("ne compte pas dans « Ce que tu retiens »", async () => {
+    // Le panneau de l'Entraînement lisait duel_answer sans la jointure sur la
+    // partie : chaque essai au debug y faisait des questions « vues », et des
+    // erreurs fabriquées y « résistaient » — celles-là mêmes que « Mes
+    // erreurs » écarte. Ce sont des essais, pas des souvenirs.
+    await partieFabriquee();
+    const { lireRetenues, RETENUES_VIDES } = await import("@/lib/solo/retenues");
+    assert.deepEqual(await lireRetenues(MOI), RETENUES_VIDES);
+  });
+
   it("n'occupe pas la fenêtre de non-répétition", async () => {
     await partieFabriquee();
     // Une partie fabriquée a pris la moitié basse du thème : un vrai tirage

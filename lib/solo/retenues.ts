@@ -1,5 +1,5 @@
-import { desc, eq } from "drizzle-orm";
-import { duelAnswer, soloAnswer, soloSession } from "@/lib/db/schema";
+import { and, desc, eq } from "drizzle-orm";
+import { duelAnswer, duelSession, soloAnswer, soloSession } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
 
 /**
@@ -94,10 +94,15 @@ export async function lireRetenues(username: string): Promise<Retenues> {
 
   // Trié sur la clé auto-incrémentée et non sur createdAt, pour la raison
   // dite plus haut : à la seconde près, la date ne départage rien.
+  //
+  // Sans les parties du debug, comme « Mes erreurs » (lib/duel/history.ts) :
+  // ce sont des essais, pas des souvenirs. Sans la jointure, chaque question
+  // jouée au debug comptait comme vue, et une erreur fabriquée « résistait ».
   const enDuel = await db
     .select({ questionId: duelAnswer.questionId, correct: duelAnswer.correct, quand: duelAnswer.createdAt })
     .from(duelAnswer)
-    .where(eq(duelAnswer.username, username))
+    .innerJoin(duelSession, eq(duelSession.id, duelAnswer.duelSessionId))
+    .where(and(eq(duelAnswer.username, username), eq(duelSession.debug, false)))
     .orderBy(desc(duelAnswer.id))
     .all();
 
