@@ -22,6 +22,7 @@ import { DuelMenu } from "@/components/quiz/duel-menu";
 import { LoadingScreen } from "@/components/ui/loading-screen";
 import { MusiqueDuDuel } from "@/components/quiz/musique-du-duel";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
+import { useResultatsDeFin } from "@/components/quiz/use-resultats-de-fin";
 import { DuelResults } from "@/components/quiz/duel-results";
 import { DuelReveal } from "@/components/quiz/duel-reveal";
 import { useEffetsDuJeu } from "@/components/quiz/duel-sounds";
@@ -81,11 +82,40 @@ export function DuelPlay({
   const [sortieDemandee, setSortieDemandee] = useState(false);
   const statsSubmittedRef = useRef(false);
 
+  /*
+   * Le détail de fin de partie, réclamé UNE fois.
+   *
+   * Il pèse 91 % de l'état — les questions avec leur solution, le barème, le
+   * détail par question — et ne change plus une fois la partie finie. Le
+   * sondage ne le porte donc plus : on le demande au moment où le duel se
+   * termine, et on le garde. Deux mégaoctets d'octets identiques par
+   * projecteur et par joueur en moins.
+   */
+  const fini = state?.status === "finished";
+  // Gardé même s'il arrive lentement : voir useResultatsDeFin, qui dit ce que
+  // coûtait de le jeter au tour de sondage suivant. `state` rythme les
+  // reprises après un échec — d'où le sondage qui les attend, juste en dessous.
+  const resultats = useResultatsDeFin<Pick<DuelState, "results" | "summary">>(
+    `/api/duel/${duelId}?resultats=1`,
+    fini,
+    state,
+    (recu) => {
+      // On ne retient que ce qui en porte vraiment : une réponse vide
+      // fermerait la porte sur un détail qui ne viendrait jamais.
+      const r = recu as DuelState;
+      return r.results ? { results: r.results, summary: r.summary } : null;
+    },
+  );
+
   // The reveal is shared, so polling has to outlive the duel itself — it's
   // how one player's "question suivante" reaches the other's screen. It stops
   // once there is nothing left that either side can change.
   const revealDone = state?.status === "finished" && (revealWatched || state.revealIndex >= state.totalQuestions);
-  const idle = state?.status === "abandoned" || revealDone;
+  // … ET une fois les résultats reçus, comme au Multijoueur. C'est le sondage
+  // qui relance une demande de résultats échouée : arrêté dès le projecteur
+  // fini — un duel rouvert depuis l'historique, ou par `?recap=1` —, il
+  // laissait une seule erreur passagère figer l'écran en chargement.
+  const idle = state?.status === "abandoned" || (revealDone && resultats !== null);
 
   // Ce que la barre système ne peut pas deviner de l'adresse : la partie
   // tourne-t-elle encore ? Déclaré ici seulement quand ce duel se joue seul —
@@ -139,46 +169,6 @@ export function DuelPlay({
       geste.then(poll).catch((e: unknown) => rapporterErreur(e, `salle de duel — ${quoi}`)),
     [poll],
   );
-
-  /*
-   * Le détail de fin de partie, réclamé UNE fois.
-   *
-   * Il pèse 91 % de l'état — les questions avec leur solution, le barème, le
-   * détail par question — et ne change plus une fois la partie finie. Le
-   * sondage ne le porte donc plus : on le demande au moment où le duel se
-   * termine, et on le garde. Deux mégaoctets d'octets identiques par
-   * projecteur et par joueur en moins.
-   */
-  const [resultats, setResultats] = useState<Pick<DuelState, "results" | "summary"> | null>(null);
-  const fini = state?.status === "finished";
-  /** Une demande à la fois : le sondage relance l'effet chaque seconde. */
-  const demandeRef = useRef(false);
-  useEffect(() => {
-    if (!fini || resultats || demandeRef.current) return;
-    demandeRef.current = true;
-    let vivant = true;
-    // `no-store` : cette réponse dépend de l'instant, et une réponse gardée
-    // d'avant la fin de partie ne porterait aucun résultat.
-    fetch(`/api/duel/${duelId}?resultats=1`, { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((recu: DuelState | null) => {
-        // On ne retient que ce qui en porte vraiment. Retenir une réponse
-        // vide fermerait la porte : l'état serait « demandé », et l'écran
-        // attendrait un détail qui ne viendrait jamais.
-        if (vivant && recu?.results) setResultats({ results: recu.results, summary: recu.summary });
-      })
-      .catch(() => {
-        // Le sondage continue ; le prochain tour redemandera.
-      })
-      .finally(() => {
-        demandeRef.current = false;
-      });
-    return () => {
-      vivant = false;
-    };
-    // `state` en dépendance : c'est le sondage qui rythme les reprises, une
-    // par seconde au plus, et elles s'arrêtent dès que le détail est là.
-  }, [fini, resultats, duelId, state]);
 
   /** L'état complet, tel que les écrans de fin l'attendent. */
   const etat = useMemo(() => (state && resultats ? { ...state, ...resultats } : state), [state, resultats]);

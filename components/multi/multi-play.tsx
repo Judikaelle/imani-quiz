@@ -24,6 +24,7 @@ import { useMesSignalements } from "@/components/signalement/use-mes-signalement
 import { TourDeQuestion } from "@/components/quiz/tour-de-question";
 import { TutoDesPoints } from "@/components/quiz/tuto-des-points";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
+import { useResultatsDeFin } from "@/components/quiz/use-resultats-de-fin";
 import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
 import { LoadingScreen } from "@/components/ui/loading-screen";
 import { AVATAR_KEY, avatarEmoji } from "@/lib/duel/avatars";
@@ -79,28 +80,19 @@ export function MultiPlay({
    * duel : ils ne changent plus une fois la partie finie, et le sondage, qui
    * continue pendant le projecteur, n'a pas à les porter chaque seconde.
    */
-  const [resultats, setResultats] = useState<Pick<EtatDePartie, "classement" | "recap"> | null>(null);
   const fini = etat?.status === "finished";
-  const demandeRef = useRef(false);
-  useEffect(() => {
-    if (!fini || resultats || demandeRef.current) return;
-    demandeRef.current = true;
-    let vivant = true;
-    fetch(`/api/multi/${partieId}?resultats=1`, { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((recu: EtatDePartie | null) => {
-        if (vivant && recu?.recap && recu.classement) setResultats({ classement: recu.classement, recap: recu.recap });
-      })
-      .catch(() => {
-        // Le sondage continue ; le prochain tour redemandera.
-      })
-      .finally(() => {
-        demandeRef.current = false;
-      });
-    return () => {
-      vivant = false;
-    };
-  }, [fini, resultats, partieId, etat]);
+  // Gardés même s'ils arrivent lentement — voir useResultatsDeFin : un
+  // classement arrivé plus d'une seconde après sa demande était jeté, et
+  // l'écran de fin restait en chargement.
+  const resultats = useResultatsDeFin<Pick<EtatDePartie, "classement" | "recap">>(
+    `/api/multi/${partieId}?resultats=1`,
+    fini,
+    etat,
+    (recu) => {
+      const r = recu as EtatDePartie;
+      return r.recap && r.classement ? { classement: r.classement, recap: r.recap } : null;
+    },
+  );
 
   const moiDansLaPartie = etat?.joueurs.find((j) => j.username === username);
   const projecteurFini = !!etat && (etat.revealIndex >= etat.totalQuestions || projecteurQuitte);
