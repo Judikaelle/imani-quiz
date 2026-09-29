@@ -16,6 +16,7 @@ import {
   estElimine,
   gigueDeCharniere,
   MARGE_DE_CHARNIERE_MS,
+  PASSAGE_D_ENTREE_MS,
   type RangDeRoyale,
   REPLI_D_ARBITRAGE_ROYALE_MS,
   vainqueursRoyale,
@@ -299,6 +300,7 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
       limitMs +
       MARGE_DE_CHARNIERE_MS +
       gigue +
+      PASSAGE_D_ENTREE_MS +
       DUREE_DE_REVELATION_MS +
       dureeDuBalayage(plafondDe("royale")) +
       LECTURE_MAX_MS;
@@ -441,7 +443,7 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
       sorts,
       ordre,
       // La cadence de CET effectif, et non la constante : le client la divise
-      // dans `avatarsTombes` pour savoir quelle figure est tombée, pendant que
+      // dans `poursuite` pour savoir quelle figure est tombée, pendant que
       // le décalage d'horloge vient de `dureeDuBalayage`. Les deux doivent
       // sortir du même calcul, sinon la grille tombe sur la mauvaise figure.
       cadenceMs: cadenceDuBalayage(ordre.length),

@@ -208,7 +208,9 @@ function Figure({
           boxShadow: moi ? "0 4px 0 color-mix(in srgb, var(--candy-gold) 35%, transparent)" : undefined,
         }}
       >
-        <span className={`${mesures.figure} shrink-0 leading-none`}>{avatarEmoji(f.ligne.avatar)}</span>
+        <span data-boite="" className={`${mesures.figure} shrink-0 leading-none`}>
+          {avatarEmoji(f.ligne.avatar)}
+        </span>
         <div className="flex min-w-0 flex-grow flex-col gap-1.5">
           <span
             className={`${mesures.nom} truncate font-black leading-tight`}
@@ -228,7 +230,9 @@ function Figure({
       className="royale-pose-figure flex flex-col items-center justify-center gap-1 rounded-2xl border-2 px-0.5 py-1.5"
       style={{ ...arrivee, borderColor: bordure, background: "color-mix(in srgb, var(--card) 70%, transparent)" }}
     >
-      <span className={`${mesures.figure} leading-none`}>{avatarEmoji(f.ligne.avatar)}</span>
+      <span data-boite="" className={`${mesures.figure} leading-none`}>
+        {avatarEmoji(f.ligne.avatar)}
+      </span>
       {mesures.nom !== "" && (
         <span
           className={`${mesures.nom} w-full truncate text-center font-black leading-tight`}

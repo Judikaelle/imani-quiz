@@ -89,8 +89,8 @@ export interface EtatDePartie {
    *
    * CETTE PHASE NÉGATIVE S'EST ALLONGÉE EN ROYALE, et il valait mieux le dire
    * que de le laisser découvrir : le projecteur d'une royale est daté en
-   * réservant le dernier balayage de la grille — jusqu'à quatre secondes à
-   * cinquante, borne de PLAFOND_DU_BALAYAGE_MS — en plus de
+   * réservant le dernier balayage de la grille — jusqu'à treize secondes à
+   * cinquante, huit de balayage (PLAFOND_DU_BALAYAGE_MS) et le repos — en plus de
    * DEPART_DU_REVEAL_MS. Ce n'est pas une
    * dérive : c'est le temps que le mode passe à montrer sa dernière
    * élimination, et l'écran de royale le remplira. Les écrans du Multijoueur,

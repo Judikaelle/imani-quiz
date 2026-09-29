@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { SectionApparence } from "@/components/quiz/options/apparence";
+import { SectionAnimations } from "@/components/quiz/options/animations";
 import {
   SectionAffichage,
   SectionAudio,
@@ -73,6 +74,7 @@ export function OptionsPanel({ playerName, isDemo }: { playerName: string; isDem
       <div role="region" aria-label={rubrique.label} className="flex flex-col gap-6">
         {ouverte === "audio" && <SectionAudio />}
         {ouverte === "apparence" && <SectionApparence />}
+        {ouverte === "animations" && <SectionAnimations />}
         {ouverte === "affichage" && <SectionAffichage />}
         {ouverte === "manette" && <SectionManette />}
         {ouverte === "clavier" && <SectionClavier />}

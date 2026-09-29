@@ -17,8 +17,13 @@ import { BoutonSignaler } from "@/components/signalement/bouton-signaler";
 import { propositionRecevable } from "@/lib/duel/chrono";
 import { chiffreDuDecompte, depuisDebutDeLecture, lectureDe, phaseDeQuestion } from "@/lib/duel/lecture";
 import { saigneePour } from "@/lib/duel/scoring";
+import { etatDeSaignee } from "@/lib/duel/saignee-ecran";
+import { couchesDeSaignee, SAIGNEE_PAR_DEFAUT } from "@/lib/animations";
+import { BadgeDeSaignee, SangDeLaBarre, ScoreQuiSaigne, VignetteDeSaignee } from "@/components/quiz/saignee";
 import { setPartieEnCours } from "@/lib/nav/partie";
 import { NAV_FORWARD } from "@/lib/nav/transition";
+import { readSaignee } from "@/lib/settings";
+import { useReglage } from "@/lib/use-reglage";
 import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
 import { ExplicationSaillante } from "@/components/quiz/explication-saillante";
 import { explicationCourte } from "@/lib/quiz/explication";
@@ -136,6 +141,13 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
    */
   const horsGrace = depart !== null && !propositionRecevable(ecoule, limitMs);
   const saignee = tempsEcoule && !corrige ? saigneePour(ecoule - limitMs) : 0;
+  /*
+   * LA SAIGNÉE, MONTRÉE QUI COULE — et ici le score est à l'écran : par
+   * défaut, les points s'en envolent pièce par pièce (lib/animations.ts).
+   */
+  const choixDeSaignee = useReglage(readSaignee, SAIGNEE_PAR_DEFAUT);
+  const couches = couchesDeSaignee(choixDeSaignee, true);
+  const saigneeVisible = tempsEcoule && !corrige && !horsGrace ? etatDeSaignee(ecoule - limitMs) : null;
   const verrouille = corrige !== null || horsGrace || phase !== "reponse";
 
   // La grâce écoulée, le serveur rend le corrigé de lui-même : on va le
@@ -187,36 +199,45 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
             <span className="font-black text-foreground">{etat.justes}</span> juste
             {etat.justes > 1 ? "s" : ""}
           </span>
-          <span>
-            <span className="font-black" style={{ color: "var(--candy-gold)" }}>
-              {etat.points}
-            </span>{" "}
-            pts
-          </span>
+          {couches.pieces ? (
+            <ScoreQuiSaigne points={etat.points} etat={saigneeVisible} />
+          ) : (
+            <span>
+              <span className="font-black" style={{ color: "var(--candy-gold)" }}>
+                {etat.points}
+              </span>{" "}
+              pts
+            </span>
+          )}
+          {saigneeVisible && couches.badge && <BadgeDeSaignee etat={saigneeVisible} />}
         </span>
         <button type="button" onClick={() => abandonnerSoloAction(etat.id)} className="text-xs underline">
           Arrêter
         </button>
       </div>
 
+      {saigneeVisible && couches.vignette && <VignetteDeSaignee etat={saigneeVisible} />}
       {/* La barre s'arrête à la correction : le temps ne décide plus de rien. */}
-      <div
-        role="progressbar"
-        aria-label="Temps restant"
-        aria-valuemin={0}
-        aria-valuemax={etat.timerSeconds}
-        aria-valuenow={restant}
-        className="mb-4 h-4 w-full overflow-hidden rounded-full border-[3px] border-foreground/15"
-        style={{ background: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
-      >
+      <div className="relative mb-4">
         <div
-          className={`h-full rounded-full transition-all duration-200 ease-linear ${part < 0.25 && !corrige ? "duel-pulse" : ""}`}
-          style={{
-            width: `${(corrige ? 1 : part) * 100}%`,
-            background: corrige ? "var(--candy-win)" : part < 0.25 ? "var(--candy-lose)" : "var(--candy-p1)",
-            opacity: corrige ? 0.45 : 1,
-          }}
-        />
+          role="progressbar"
+          aria-label="Temps restant"
+          aria-valuemin={0}
+          aria-valuemax={etat.timerSeconds}
+          aria-valuenow={restant}
+          className="h-4 w-full overflow-hidden rounded-full border-[3px] border-foreground/15"
+          style={{ background: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
+        >
+          <div
+            className={`h-full rounded-full transition-all duration-200 ease-linear ${part < 0.25 && !corrige ? "duel-pulse" : ""}`}
+            style={{
+              width: `${(corrige ? 1 : part) * 100}%`,
+              background: corrige ? "var(--candy-win)" : part < 0.25 ? "var(--candy-lose)" : "var(--candy-p1)",
+              opacity: corrige ? 0.45 : 1,
+            }}
+          />
+        </div>
+        {saigneeVisible && couches.barre && <SangDeLaBarre etat={saigneeVisible} />}
       </div>
 
       {etat.question && phase !== "decompte" && (

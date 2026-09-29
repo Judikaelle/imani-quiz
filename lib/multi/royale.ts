@@ -281,58 +281,74 @@ export function fautRallonger(nbQuestions: number, suivante: number, marge = MAR
 }
 
 /**
- * Le pas du balayage : un avatar toutes les 250 ms.
+ * Le pas du balayage : un avatar toutes les 420 ms.
+ *
+ * Il valait 250 ms, et le moment fort du mode passait comme une vague : on
+ * voyait des figures tomber, pas des gens. À 420 ms, le projecteur de la
+ * poursuite a le temps d'arriver sur chacune (170 ms), de s'y poser, et de
+ * geler l'image sur une sortie (250 ms) avant de repartir à l'heure.
  *
  * Ici, et à un seul endroit. Le serveur s'en sert pour dater la question
  * suivante, le client pour jouer la grille : deux valeurs qui divergeraient
  * feraient partir le chrono pendant que les figures tombent encore.
  */
-export const CADENCE_DU_BALAYAGE_MS = 250;
+export const CADENCE_DU_BALAYAGE_MS = 420;
 /**
  * Le pas le plus court auquel une figure reste SUIVABLE.
  *
- * Sans plancher, le budget seul donnait 120 ms à cinquante : douze figures par
- * seconde, où l'œil ne lit plus une suite mais une vague. Le balayage déborde
- * donc de son budget plutôt que de devenir illisible — à cinquante, c'est le
- * moment où il y a le plus à regarder.
+ * Sans plancher, un budget serré donnait 120 ms à cinquante : huit figures par
+ * seconde, où l'œil ne lit plus une suite mais une vague. Au budget de huit
+ * secondes, cinquante figures tombent pile sur ce plancher : le balayage le
+ * plus chargé reste suivable sans déborder.
  */
-export const CADENCE_MIN_DU_BALAYAGE_MS = 140;
+export const CADENCE_MIN_DU_BALAYAGE_MS = 160;
 
 /**
  * Ce que le balayage VISE, avant que le plancher ne s'en mêle.
  *
- * Ce n'est pas un plafond : c'est la durée qu'on cherche à tenir en comprimant
- * le pas. Passé l'effectif où le pas toucherait le plancher (quarante-trois
- * figures), le balayage s'allonge au-delà.
+ * C'est la durée qu'on cherche à tenir en comprimant le pas : jusqu'à
+ * dix-neuf figures, le pas plein y tient ; au-delà, il se comprime — 400 ms à
+ * vingt, 160 ms à cinquante, où il touche le plancher.
  */
-export const BUDGET_DU_BALAYAGE_MS = 6_000;
+export const BUDGET_DU_BALAYAGE_MS = 8_000;
 
 /**
  * Ce que le balayage lui-même ne dépasse jamais, plancher compris.
  *
- * C'est le produit au pire effectif — cinquante figures au plancher de 140 ms.
- * Un test l'épingle pour tous les effectifs de 1 à 50.
+ * C'est le produit au pire effectif — cinquante figures au plancher de 160 ms,
+ * qui tombe juste sur le budget. Un test l'épingle pour tous les effectifs de
+ * 1 à 50.
  */
-export const PLAFOND_DU_BALAYAGE_MS = 7_000;
+export const PLAFOND_DU_BALAYAGE_MS = 8_000;
 
 /**
  * Le temps qu'on laisse APRÈS le dernier pas du balayage.
  *
- * DEUX RAISONS, ET LA PREMIÈRE EST UN DÉFAUT RÉPARÉ. La chute d'une figure qui
- * sort dure bien plus longtemps que sa case dans le balayage — 1 900 ms contre
- * 140 à cinquante : la grille était démontée au milieu du mouvement qu'elle
- * venait elle-même de déclencher, et la dernière figure éliminée partait sans
- * finir de tomber.
+ * TROIS RAISONS, ET LA PREMIÈRE EST UN DÉFAUT RÉPARÉ. La chute d'une figure qui
+ * sort dure bien plus longtemps que sa case dans le balayage — 2 550 ms, gel
+ * compris, contre 160 à cinquante : la grille était démontée au milieu du
+ * mouvement qu'elle venait elle-même de déclencher, et la dernière figure
+ * éliminée partait sans finir de tomber.
  *
- * La seconde est voulue : un temps où il ne se passe plus rien, juste après le
- * moment fort. Le vide est un temps, pas un trou — c'est lui qui fait qu'on a
- * VU ce qui vient de se passer, au lieu d'enchaîner dessus.
+ * La deuxième : le salut des survivantes (`SALUT_MS`, royale-ecran.ts) — un
+ * saut en cascade, le compte en grand, puis la promotion. Le repos d'avant
+ * était un temps mort de deux secondes ; il salue maintenant celles qui
+ * restent.
+ *
+ * La troisième : le passage vers la question suivante se ferme AVANT la fin de
+ * la grille, centré sur elle (voir `passageDeSortie`). Il lui faut jusqu'à
+ * 1,8 s après le salut, sans quoi il couvrirait la promotion.
  */
-export const REPOS_APRES_BALAYAGE_MS = 2_000;
+export const REPOS_APRES_BALAYAGE_MS = 4_800;
 
 /**
  * Le temps que la bonne réponse reste à l'écran, entre la fin d'une question et
  * la grille.
+ *
+ * QUATRE SECONDES SIX depuis la roulette : 1,2 s de suspense, pendant lequel
+ * les tuiles s'allument tour à tour, puis la vague verte, puis les barres et
+ * leurs compteurs, et le temps de lire la répartition. À 3,2 s, tout était dit
+ * dès l'arrivée et le reste était de la lecture.
  *
  * LA ROYALE ÉTAIT LE SEUL MODE SANS RÉVÉLATION : l'Entraînement corrige sur
  * place, le Duel et le Multijoueur ont leur projecteur, et ici le seul verdict
@@ -349,15 +365,30 @@ export const REPOS_APRES_BALAYAGE_MS = 2_000;
  * n'est donc plus une fenêtre mais un BUDGET — la place pour qu'elle tienne
  * sans mordre sur la grille de qui la reçoit à l'heure.
  */
-export const DUREE_DE_REVELATION_MS = 3_200;
+export const DUREE_DE_REVELATION_MS = 4_600;
+
+/**
+ * Ce que le serveur réserve, EN PLUS de la révélation, pour le passage qui
+ * mène de la question à la réponse.
+ *
+ * Le passage part au chrono et tient fermé jusqu'à l'arrivée de la charge
+ * (`passageDEntree`, royale-ecran.ts) : la révélation ne commence qu'à sa
+ * réouverture. Sans cette réserve, elle mordrait d'autant sur la grille, qui
+ * part à l'heure du serveur — et c'est le balayage qu'on rejoindrait en
+ * route, soit précisément le moment qu'on ralentit pour qu'il se voie.
+ *
+ * C'est la plus longue fermeture des quatre passages : le voile, 1 440 ms pour
+ * monter et 720 ms tenu, arrondis.
+ */
+export const PASSAGE_D_ENTREE_MS = 2_200;
 
 /**
  * Le pas du balayage pour cet effectif.
  *
- * 250 ms tant que le budget le permet — soit jusqu'à vingt-quatre figures, donc
- * la quasi-totalité des parties, qui gardent exactement le rythme d'avant.
- * Au-delà, le pas se comprime pour tenir le budget, jusqu'au plancher de
- * lisibilité qu'il ne franchit pas : 240 ms à vingt-cinq, 140 ms à cinquante.
+ * 420 ms tant que le budget le permet — soit jusqu'à dix-neuf figures, donc
+ * la plupart des parties. Au-delà, le pas se comprime pour tenir le budget,
+ * jusqu'au plancher de lisibilité qu'il ne franchit pas : 400 ms à vingt,
+ * 160 ms à cinquante.
  *
  * L'ARRONDI VA VERS LE BAS, et ce n'est pas une préférence : au-dessus, le
  * produit repasserait le budget qu'on vient de poser.

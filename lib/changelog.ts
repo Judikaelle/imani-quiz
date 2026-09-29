@@ -147,8 +147,44 @@ export const CHANGELOG: Release[] = [
     version: "0.52.0",
     date: "2026-09-29",
     pousseur: "Pierre",
-    title: "Le jeu à ses couleurs, les questions qu\u2019on signale, et la saignée qui ne bloque plus",
+    title: "Un Battle Royale qui prend son temps, le jeu à ses couleurs, et la saignée qui coule au lieu de bloquer",
     entries: [
+      {
+        kind: "ajout",
+        text: "**Le Battle Royale prend son temps.** Les passages allaient trop vite pour qu’on en profite&nbsp;: la bonne réponse reste maintenant 4,6&nbsp;s au lieu de 3,2, le balayage passe une figure toutes les 420&nbsp;ms au lieu de 250, et le repos qui le suit dure 4,8&nbsp;s. Une question dure ainsi quelques secondes de plus, sans toucher au chrono&nbsp;: c’est l’entre-deux qui respire. Au-delà de dix-neuf joueuses et joueurs, le pas se comprime pour que le balayage tienne en huit secondes.",
+      },
+      {
+        kind: "ajout",
+        text: "**Quatre passages au choix**, dans la nouvelle rubrique **Animations** des Options&nbsp;: le **rideau** de théâtre (par défaut), le **voile** doré, l’**iris** qui se referme sur ta figure puis se rouvre sur ta nouvelle place, et le **travelling**, un fondu enchaîné. Le passage vers la réponse part maintenant au chrono et tient fermé jusqu’à l’arrivée du résultat, au lieu de couvrir la fin de la question puis de laisser la réponse tomber d’un coup. Chacun choisit le sien&nbsp;: l’écran change au même instant pour toute la table.",
+      },
+      {
+        kind: "ajout",
+        text: "**La bonne réponse, en roulette.** Les tuiles gardent l’ordre dans lequel la question t’a été montrée — la bonne n’est plus rangée en premier, ce qui la trahissait —, s’allument tour à tour de plus en plus lentement, et la roue s’arrête sur la bonne. Le vert monte alors comme un liquide, la coche se trace, et les barres poussent avec des compteurs qui défilent.",
+      },
+      {
+        kind: "ajout",
+        text: "**La poursuite.** Pendant le balayage, la salle s’éteint et un projecteur passe de figure en figure&nbsp;; chacune se résout quand la lumière la touche. Sur une élimination, l’image gèle, puis la figure tombe au ralenti avec une traînée et des éclats de cœur. Quand la lumière arrive sur toi, la grille se rapproche et un bandeau dit ton sort — «&nbsp;sauve&nbsp;», «&nbsp;−1&nbsp;♥&nbsp;» ou «&nbsp;hors jeu&nbsp;». Une figure qui perd une vie encaisse à sa place avant de descendre d’une terrasse, et ses voisines glissent ensuite au lieu de sauter.",
+      },
+      {
+        kind: "ajout",
+        text: "**Le salut des survivantes.** Le repos après le balayage n’est plus un temps mort&nbsp;: celles et ceux qui restent sautent en cascade, le compte s’affiche en grand au milieu des rayons, file se ranger dans l’en-tête, puis les places laissées vides se replient et les figures grandissent.",
+      },
+      {
+        kind: "ajout",
+        text: "**La saignée se voit couler.** Passé le chrono, l’écran avait l’air figé&nbsp;: il montre maintenant la perte qui court. En Duel et en Multijoueur, un **compteur** rouge dit combien on a perdu et quand tombe le prochain tic, et les **bords de l’écran** rougissent à mesure. À l’Entraînement, où le score est affiché, les **points s’envolent pièce par pièce**. Une **barre qui saigne** et le texte seul restent au choix, dans Options › Animations, avec un aperçu de chacun.",
+      },
+      {
+        kind: "correctif",
+        text: "**Les animations du Battle Royale ne courent plus deux fois trop vite.** Le voile était remis à l’heure à chaque battement de l’horloge, et chaque correction s’ajoutait au temps déjà écoulé&nbsp;: il faisait son trajet en deux fois moins de temps que prévu. C’est en partie pour ça qu’il «&nbsp;allait trop vite&nbsp;». Chaque animation est maintenant remise à l’heure une seule fois, au moment où elle part.",
+      },
+      {
+        kind: "correctif",
+        text: "**La première question d’une royale ne s’affiche plus avant le «&nbsp;3, 2, 1&nbsp;».** Le salon et la première question partageaient la même clé d’horloge&nbsp;: au lancement, l’écran croyait un instant le chrono déjà parti, et montrait la question entière, propositions comprises.",
+      },
+      {
+        kind: "correctif",
+        text: "**Les comptes de la bonne réponse restent à l’écran.** Deux animations portaient le même nom&nbsp;: celle du décompte l’emportait, et «&nbsp;7 sur 9&nbsp;» s’effaçait au bout d’une seconde.",
+      },
       {
         kind: "ajout",
         text: "**Le jeu se met à tes couleurs.** Nouvelle rubrique **Apparence** dans Options&nbsp;: dix fonds — sept sombres (Bonbon nuit, Minuit, Réglisse, Forêt, Cacao, Ardoise, Framboise) et trois clairs (Guimauve, Papier, Ciel) —, sept touches de couleur, et six décors d\u2019arrière-plan (Friandises, Savoirs, Espace, Jardin, Salle de jeux, Océan), ou aucun. Chaque choix s\u2019applique à l\u2019instant et reste sur l\u2019appareil. Les couleurs des joueurs et du verdict, elles, ne bougent pas&nbsp;: elles doivent dire la même chose sur tous les écrans.",
