@@ -3,6 +3,7 @@
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { type DuelSound } from "@/components/quiz/duel-sounds";
 import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
+import { BoutonSignaler } from "@/components/signalement/bouton-signaler";
 import { TimeAnnouncer } from "@/components/quiz/time-announcer";
 import type { PlayableQuestion } from "@/lib/duel/etat";
 import { caracteresTapes, chiffreDuDecompte, depuisDebutDeLecture, lectureDe } from "@/lib/duel/lecture";
@@ -11,6 +12,7 @@ import { rapporterErreur } from "@/lib/erreurs/rapport";
 import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
 import { melange } from "@/lib/quiz/melange";
 import { tailleDEnonce, tailleDeProposition } from "@/lib/quiz/typo";
+import type { ModeDeSignalement } from "@/lib/signalements/regles";
 
 /** Une note par proposition, dans l'ordre où elles s'affichent : parcourir les réponses joue une gamme. */
 const PICK_TONES: DuelSound[] = ["pick", "pick2", "pick3", "pick4"];
@@ -47,6 +49,7 @@ export function TourDeQuestion({
   chronoDebug,
   sansCertitude = false,
   margeDeFermetureMs,
+  signalement,
 }: {
   question: PlayableQuestion | null;
   mode: "qcm" | "libre";
@@ -98,6 +101,12 @@ export function TourDeQuestion({
    * phase seules.
    */
   margeDeFermetureMs?: number;
+  /**
+   * De quoi signaler la question à l'écran : le mode et la partie qui
+   * rangeront le signalement. Omis, pas de drapeau — le debug monte ce
+   * composant hors de toute partie.
+   */
+  signalement?: { mode: ModeDeSignalement; partieId: string };
 }) {
   const answeringRef = useRef(false);
   /**
@@ -287,9 +296,16 @@ export function TourDeQuestion({
         certitudeMs: stake && stake.questionId === question?.id ? stake.atMs : null,
       })}
       <div className="mb-4 flex items-center justify-between gap-4 text-sm text-muted-foreground">
-        <span>
-          Question {currentIndex + 1}
-          {totalQuestions !== undefined && <>/{totalQuestions}</>}
+        <span className="flex items-center gap-2.5">
+          <span>
+            Question {currentIndex + 1}
+            {totalQuestions !== undefined && <>/{totalQuestions}</>}
+          </span>
+          {/* Le drapeau, un clic et rien à écrire : la raison se donne à la
+              fin de la partie, quand plus rien ne presse. */}
+          {signalement && question && phase !== "decompte" && (
+            <BoutonSignaler questionId={question.id} mode={signalement.mode} partieId={signalement.partieId} />
+          )}
         </span>
         {/* Ni score, ni juste ou faux : tout est gardé pour la fin. On
             montre seulement où en sont les autres. */}

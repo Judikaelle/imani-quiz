@@ -1,0 +1,209 @@
+/**
+ * L'apparence du jeu — trois réglages d'appareil : le fond, la touche de
+ * couleur, et le décor d'arrière-plan.
+ *
+ * Tricky Quiz n'avait qu'un thème, « bonbon nuit », posé en dur sur :root.
+ * Il reste le fond par défaut, et toutes ses valeurs restent là-bas : ce
+ * fichier ne décrit que ce qui s'en écarte.
+ *
+ * TOUT VIENT D'ICI, ET DE NULLE PART AILLEURS. Les couleurs de chaque fond et
+ * de chaque touche vivent dans les tableaux ci-dessous ; la feuille de style
+ * qui les applique (`feuilleDApparence`) et le script qui pose le choix avant
+ * la première image (`scriptDApparence`) en sont DÉRIVÉS. Écrire les palettes
+ * une fois en CSS et une fois ici pour les aperçus de l'écran Options aurait
+ * fait deux exemplaires, et le second finit toujours par mentir.
+ *
+ * CE QUI NE CHANGE PAS avec la touche : les couleurs des joueurs (`--candy-p1`,
+ * `--candy-p2`) et celles du verdict (`--candy-win`, `--candy-lose`). Les
+ * premières servent à distinguer deux personnes qui se parlent — « je suis le
+ * bleu » doit rester vrai sur les deux écrans, alors que chacun règle le sien —
+ * et les secondes disent juste ou faux. La touche remplace l'or et le violet :
+ * les titres, l'anneau de focus, les choix allumés, le décor.
+ *
+ * Pur, sans DOM : l'écran Options, la mise en page racine et les tests lisent
+ * les mêmes listes.
+ */
+
+export interface Fond {
+  id: string;
+  nom: string;
+  /** Un fond clair demande des touches plus soutenues — voir `Touche.clair`. */
+  clair: boolean;
+  fond: string;
+  texte: string;
+  discret: string;
+  bordure: string;
+  carte: string;
+  accent: string;
+}
+
+/**
+ * Les fonds, sombres d'abord.
+ *
+ * Chaque palette tient deux contrastes, vérifiés par lib/apparence.test.ts :
+ * le texte discret à 4,5:1 sur le fond ET sur la carte — c'est lui qui porte
+ * les consignes — et chaque touche à 3:1 sur le fond, puisqu'elle dessine
+ * l'anneau de focus.
+ */
+export const FONDS = [
+  { id: "bonbon", nom: "Bonbon nuit", clair: false, fond: "#1a0e2e", texte: "#ffeaf6", discret: "#b795d8", bordure: "#3d2560", carte: "#291645", accent: "#241340" },
+  { id: "minuit", nom: "Minuit", clair: false, fond: "#0e1630", texte: "#eaf2ff", discret: "#93a7d6", bordure: "#243463", carte: "#17234a", accent: "#131d3d" },
+  { id: "reglisse", nom: "Réglisse", clair: false, fond: "#121214", texte: "#f2f0ee", discret: "#a3a09c", bordure: "#2e2d31", carte: "#1d1c20", accent: "#18171b" },
+  { id: "foret", nom: "Forêt", clair: false, fond: "#0d1f1a", texte: "#eafaf2", discret: "#8fc4ad", bordure: "#20443a", carte: "#143029", accent: "#102822" },
+  { id: "cacao", nom: "Cacao", clair: false, fond: "#1e1410", texte: "#fbeee4", discret: "#c9a58f", bordure: "#45302a", carte: "#2c1e18", accent: "#251913" },
+  { id: "ardoise", nom: "Ardoise", clair: false, fond: "#1f2533", texte: "#eceff4", discret: "#a3b0c6", bordure: "#3b4458", carte: "#2a3142", accent: "#252b3a" },
+  { id: "framboise", nom: "Framboise", clair: false, fond: "#2a0f1f", texte: "#ffe9f1", discret: "#d596b3", bordure: "#54223d", carte: "#3a1529", accent: "#321226" },
+  { id: "guimauve", nom: "Guimauve", clair: true, fond: "#fdf0f5", texte: "#2d1236", discret: "#76566f", bordure: "#e9c9d9", carte: "#ffffff", accent: "#f7e1ec" },
+  { id: "papier", nom: "Papier", clair: true, fond: "#f6f0e4", texte: "#2b2118", discret: "#6a5b4a", bordure: "#e0d3bd", carte: "#fffdf8", accent: "#efe6d4" },
+  { id: "ciel", nom: "Ciel", clair: true, fond: "#eef5fc", texte: "#152238", discret: "#51627b", bordure: "#cadcf0", carte: "#ffffff", accent: "#e1edf9" },
+] as const satisfies readonly Fond[];
+
+export type FondId = (typeof FONDS)[number]["id"];
+export const FOND_PAR_DEFAUT: FondId = "bonbon";
+
+export interface Touche {
+  id: string;
+  nom: string;
+  /** Sur un fond sombre : [la principale, qui remplace l'or ; la seconde, qui remplace le violet]. */
+  sombre: readonly [string, string];
+  /**
+   * Sur un fond clair, les mêmes, en plus soutenu.
+   *
+   * L'or de la maison tombe à 1,6:1 sur un fond de guimauve : l'anneau de
+   * focus disparaîtrait. Pas trop soutenu non plus — un bouton allumé écrit en
+   * encre sombre sur la principale, et doit rester lisible à 4,5:1.
+   */
+  clair: readonly [string, string];
+}
+
+export const TOUCHES = [
+  { id: "bonbon", nom: "Or et violet", sombre: ["#ffc63d", "#a46bff"], clair: ["#b17e1b", "#9c6fe8"] },
+  { id: "agrume", nom: "Agrume", sombre: ["#ff9f43", "#2ec4b6"], clair: ["#c37429", "#39958e"] },
+  { id: "fraise", nom: "Fraise et ciel", sombre: ["#ff7eb6", "#4cc3ff"], clair: ["#ca6791", "#408ebb"] },
+  { id: "menthe", nom: "Menthe et citron", sombre: ["#4ee0a8", "#e8d44d"], clair: ["#3b9677", "#97872f"] },
+  { id: "lagon", nom: "Lagon", sombre: ["#6ec6ff", "#e9c46a"], clair: ["#478ebc", "#9e8537"] },
+  { id: "lilas", nom: "Lilas et pêche", sombre: ["#c3a3ff", "#ffb38a"], clair: ["#9573e1", "#bf754b"] },
+  { id: "corail", nom: "Corail et jade", sombre: ["#ff8577", "#35c9a0"], clair: ["#ca6c62", "#3f957f"] },
+] as const satisfies readonly Touche[];
+
+export type ToucheId = (typeof TOUCHES)[number]["id"];
+export const TOUCHE_PAR_DEFAUT: ToucheId = "bonbon";
+
+export interface Decor {
+  id: string;
+  nom: string;
+  /** La grande figure posée sur le flanc gauche. */
+  embleme: string | null;
+  /** Ce qui monte lentement en fond — huit, un par couloir du décor. */
+  semis: readonly string[];
+}
+
+export const DECORS = [
+  { id: "friandises", nom: "Friandises", embleme: "🃏", semis: ["🍬", "🎲", "🍭", "🎈", "🧁", "⭐", "🍌", "🍌"] },
+  { id: "savoirs", nom: "Savoirs", embleme: "🧠", semis: ["📚", "💡", "🔭", "🧪", "🌍", "✏️", "❓", "🎓"] },
+  { id: "espace", nom: "Espace", embleme: "🪐", semis: ["🚀", "⭐", "🌙", "☄️", "🛸", "✨", "🌟", "🌍"] },
+  { id: "jardin", nom: "Jardin", embleme: "🌻", semis: ["🍃", "🌸", "🐝", "🍄", "🌼", "🦋", "🐞", "🌿"] },
+  { id: "jeux", nom: "Salle de jeux", embleme: "🎲", semis: ["🎮", "🕹️", "🧩", "♟️", "🎯", "🃏", "🎳", "🏆"] },
+  { id: "ocean", nom: "Océan", embleme: "🐙", semis: ["🐠", "🐚", "🫧", "🐳", "🦀", "🌊", "🐟", "🫧"] },
+  { id: "aucun", nom: "Aucun", embleme: null, semis: [] },
+] as const satisfies readonly Decor[];
+
+export type DecorId = (typeof DECORS)[number]["id"];
+export const DECOR_PAR_DEFAUT: DecorId = "friandises";
+
+export const estFond = (v: unknown): v is FondId => typeof v === "string" && FONDS.some((f) => f.id === v);
+export const estTouche = (v: unknown): v is ToucheId => typeof v === "string" && TOUCHES.some((t) => t.id === v);
+export const estDecor = (v: unknown): v is DecorId => typeof v === "string" && DECORS.some((d) => d.id === v);
+
+export const fondDe = (id: FondId): Fond => FONDS.find((f) => f.id === id) ?? FONDS[0];
+export const toucheDe = (id: ToucheId): Touche => TOUCHES.find((t) => t.id === id) ?? TOUCHES[0];
+
+/** Les couleurs qu'une touche prend sur un fond donné — celles que l'aperçu doit montrer. */
+export const couleursDeTouche = (touche: ToucheId, fond: FondId): readonly [string, string] =>
+  fondDe(fond).clair ? toucheDe(touche).clair : toucheDe(touche).sombre;
+
+/** Les attributs posés sur <html>. La feuille de style les lit, rien d'autre. */
+export const ATTRIBUTS = {
+  fond: "data-fond",
+  /** « clair » ou « sombre », déduit du fond : c'est lui qui choisit la variante d'une touche. */
+  ton: "data-ton",
+  touche: "data-touche",
+  decor: "data-decor",
+} as const;
+
+/**
+ * La feuille de style de l'apparence, dérivée des tableaux ci-dessus.
+ *
+ * Rendue une fois par la mise en page racine. Trois familles de règles :
+ *
+ * - un bloc par fond, sur `html[data-fond]` — le même élément que :root, donc
+ *   `--candy-shadow`, qui se calcule sur `--foreground`, suit tout seul ;
+ * - un bloc par touche, puis sa variante claire sur `[data-ton][data-touche]`
+ *   — plus spécifique, elle l'emporte sur un fond clair quel que soit l'ordre ;
+ * - un décor affiché, les autres absents : tous sont rendus par la scène,
+ *   c'est la feuille qui choisit, avant la première image et sans attendre
+ *   l'hydratation.
+ */
+export function feuilleDApparence(): string {
+  const regles: string[] = [];
+  const { fond: aFond, ton: aTon, touche: aTouche, decor: aDecor } = ATTRIBUTS;
+
+  for (const f of FONDS) {
+    if (f.id === FOND_PAR_DEFAUT) continue;
+    regles.push(
+      `html[${aFond}="${f.id}"]{--background:${f.fond};--foreground:${f.texte};--muted-foreground:${f.discret};--border:${f.bordure};--card:${f.carte};--accent:${f.accent};color-scheme:${f.clair ? "light" : "dark"}}`,
+    );
+  }
+
+  const couleurs = ([or, magie]: readonly [string, string]) => `--candy-gold:${or};--candy-magic:${magie}`;
+  const defaut = toucheDe(TOUCHE_PAR_DEFAUT);
+  regles.push(`html[${aTon}="clair"]{${couleurs(defaut.clair)}}`);
+  for (const t of TOUCHES) {
+    if (t.id === TOUCHE_PAR_DEFAUT) continue;
+    regles.push(`html[${aTouche}="${t.id}"]{${couleurs(t.sombre)}}`);
+    regles.push(`html[${aTon}="clair"][${aTouche}="${t.id}"]{${couleurs(t.clair)}}`);
+  }
+
+  // Un titre sans couleur à lui prend celle du texte — sombre sur un fond
+  // clair, sous un contour d'encre tout aussi sombre : les lettres se
+  // bouchaient. Il prend alors celle des cartes, clair sous l'encre, comme sur
+  // un fond sombre. Une couleur posée par le titre lui-même l'emporte.
+  regles.push(`html[${aTon}="clair"] .candy-title{color:var(--card)}`);
+
+  regles.push(`[data-decor-jeu]{display:none}`);
+  regles.push(`html:not([${aDecor}]) [data-decor-jeu="${DECOR_PAR_DEFAUT}"]{display:contents}`);
+  for (const d of DECORS) regles.push(`html[${aDecor}="${d.id}"] [data-decor-jeu="${d.id}"]{display:contents}`);
+
+  return regles.join("\n");
+}
+
+/** Les clés de stockage, que lib/settings.ts réexporte. */
+export const CLES_D_APPARENCE = { fond: "duel-fond", touche: "duel-touche", decor: "duel-decor" } as const;
+
+/**
+ * Le script d'avant hydratation : pose les trois choix sur <html> avant la
+ * première image.
+ *
+ * Sans lui, la page s'afficherait en bonbon nuit puis basculerait au fond
+ * choisi une fois React réveillé — un éclair violet à chaque chargement sur un
+ * fond clair. Même principe que l'animation d'arrivée (app/layout.tsx).
+ *
+ * Une valeur inconnue — ancienne, ou écrite à la main — est ignorée : on
+ * retombe sur le défaut plutôt que sur un attribut qu'aucune règle ne lit.
+ */
+export function scriptDApparence(): string {
+  const tons = Object.fromEntries(FONDS.map((f) => [f.id, f.clair ? "clair" : "sombre"]));
+  const touches = TOUCHES.map((t) => t.id);
+  const decors = DECORS.map((d) => d.id);
+  return [
+    "try{",
+    "var h=document.documentElement,s=localStorage;",
+    `var t=${JSON.stringify(tons)},f=s.getItem(${JSON.stringify(CLES_D_APPARENCE.fond)});`,
+    `if(t.hasOwnProperty(f)){h.setAttribute(${JSON.stringify(ATTRIBUTS.fond)},f);h.setAttribute(${JSON.stringify(ATTRIBUTS.ton)},t[f])}`,
+    `var c=s.getItem(${JSON.stringify(CLES_D_APPARENCE.touche)});`,
+    `if(${JSON.stringify(touches)}.indexOf(c)>=0)h.setAttribute(${JSON.stringify(ATTRIBUTS.touche)},c);`,
+    `var d=s.getItem(${JSON.stringify(CLES_D_APPARENCE.decor)});`,
+    `if(${JSON.stringify(decors)}.indexOf(d)>=0)h.setAttribute(${JSON.stringify(ATTRIBUTS.decor)},d);`,
+    "}catch{}",
+  ].join("");
+}

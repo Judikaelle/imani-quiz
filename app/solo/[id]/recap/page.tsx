@@ -2,11 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { DuelStage } from "@/components/quiz/duel-stage";
+import { BoutonSignaler } from "@/components/signalement/bouton-signaler";
+import { ExpliquerSignalements } from "@/components/signalement/expliquer-signalements";
 import { getSessionUsername } from "@/lib/auth/session";
 import { navTransition, NAV_FORWARD } from "@/lib/nav/transition";
 import { CONFIDENCE_BY_VALUE } from "@/lib/quiz/confidence";
 import { libelleDesMatieres } from "@/lib/quiz/matieres";
 import { listQuizThemes } from "@/lib/quiz/queries";
+import { mesSignalements } from "@/lib/signalements/queries";
 import { recapSeance } from "@/lib/solo/queries";
 
 /**
@@ -24,7 +27,10 @@ export default async function RecapPage({ params }: { params: Promise<{ id: stri
 
   const recap = await recapSeance(id, username);
   if (!recap) notFound();
-  const themes = await listQuizThemes();
+  const [themes, signalees] = await Promise.all([
+    listQuizThemes(),
+    mesSignalements(username, id).then((l) => new Set(l.map((s) => s.questionId))),
+  ]);
   const noms = new Map(themes.map((t) => [t.slug, t.name]));
 
   const chiffres = [
@@ -86,10 +92,21 @@ export default async function RecapPage({ params }: { params: Promise<{ id: stri
                     {l.points >= 0 ? "+" : "−"}
                     {Math.abs(l.points)}
                   </span>
+                  <span className="shrink-0 self-center">
+                    <BoutonSignaler
+                      questionId={l.question.id}
+                      mode="solo"
+                      partieId={id}
+                      initialement={signalees.has(l.question.id)}
+                      compact
+                    />
+                  </span>
                 </li>
               ))}
             </ul>
           </div>
+
+          <ExpliquerSignalements partieId={id} />
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link

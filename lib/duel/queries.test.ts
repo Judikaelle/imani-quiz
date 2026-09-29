@@ -158,11 +158,25 @@ describe("submitDuelAnswer — la notation est faite par le serveur", () => {
     assert.equal((await answerOf(id, HOST))?.answeredAtMs, 0);
   });
 
-  it("refuse une réponse arrivée après le chrono", async () => {
+  it("refuse une réponse arrivée après le chrono ET sa grâce", async () => {
     const { id, questionId } = await playingDuel({ timerSeconds: 10 });
     await backdate(id, 120_000);
     await submitDuelAnswer(id, HOST, questionId, "A");
     assert.equal(await answerOf(id, HOST), undefined);
+  });
+
+  it("reçoit une réponse arrivée pendant la saignée, passé le chrono", async () => {
+    // L'écran le promet — « Temps écoulé, mais la question reste ouverte » —
+    // et laisse cliquer. Le serveur, lui, refermait la porte au chrono : la
+    // proposition se perdait sans un mot, la certitude posée dessus ne
+    // notait rien, et le joueur regardait « En attente… » jusqu'au bout des
+    // quarante-cinq secondes de grâce, pour finir compté muet.
+    const { id, questionId } = await playingDuel({ timerSeconds: 10 });
+    await backdate(id, 20_000);
+    await submitDuelAnswer(id, HOST, questionId, "A");
+    const ligne = await answerOf(id, HOST);
+    assert.ok(ligne, "la réponse donnée pendant la saignée s'est perdue");
+    assert.equal(ligne.correct, true);
   });
 
   it("ignore une réponse portant sur une autre question que celle en cours", async () => {

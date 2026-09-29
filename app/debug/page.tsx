@@ -10,6 +10,7 @@ import { PartieReglable } from "@/components/debug/partie-reglable";
 import { MatchSimulator } from "@/components/debug/match-simulator";
 import { QuestionsTable } from "@/components/debug/questions-table";
 import { ScoreSimulator } from "@/components/debug/score-simulator";
+import { Signalements } from "@/components/debug/signalements";
 import { GamepadDiagnostic } from "@/components/quiz/gamepad-diagnostic";
 import { DuelStage } from "@/components/quiz/duel-stage";
 import { getSessionUsername } from "@/lib/auth/session";
@@ -23,6 +24,7 @@ import { playerName } from "@/lib/duel/display";
 import { listDuelHistory } from "@/lib/duel/history";
 import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
 import { listQuizThemes } from "@/lib/quiz/queries";
+import { compterQuestionsATraiter, listerQuestionsSignalees } from "@/lib/signalements/queries";
 
 /**
  * Le mode debug, réservé aux comptes nommés.
@@ -52,7 +54,7 @@ function Chiffre({ valeur, quoi, ton }: { valeur: number | string; quoi: string;
 export default async function DebugPage({
   searchParams,
 }: {
-  searchParams: Promise<{ onglet?: string; outil?: string; statut?: string; theme?: string; q?: string; page?: string }>;
+  searchParams: Promise<{ onglet?: string; outil?: string; statut?: string; theme?: string; q?: string; page?: string; vue?: string }>;
 }) {
   const username = await getSessionUsername();
   if (!peutDebugger(username)) notFound();
@@ -86,6 +88,14 @@ export default async function DebugPage({
     systeme ? listDuelHistory(username!, { avecDebug: true }).then((h) => h.slice(0, 8)) : [],
     systeme ? listerErreurs(40) : [],
     systeme ? compterErreurs() : { total: 0, derniere: null },
+  ]);
+
+  const vueSignalements = params.vue === "traitees" ? "traitees" : "a-traiter";
+  const [signalees, aTraiter] = await Promise.all([
+    onglet === "signalements" ? listerQuestionsSignalees({ traitees: vueSignalements === "traitees" }) : [],
+    // Le compte, lui, part sur tous les onglets : c'est la pastille qui dit
+    // qu'il y a quelque chose à lire, sans avoir à venir voir.
+    compterQuestionsATraiter(),
   ]);
 
   return (
@@ -130,6 +140,15 @@ export default async function DebugPage({
                 }
               >
                 {o.label}
+                {o.id === "signalements" && aTraiter > 0 && (
+                  <span
+                    className="ml-2 rounded-full px-1.5 text-xs text-white"
+                    style={{ background: "var(--candy-lose)" }}
+                    aria-label={`${aTraiter} à traiter`}
+                  >
+                    {aTraiter}
+                  </span>
+                )}
               </Link>
             ))}
           </nav>
@@ -256,6 +275,8 @@ export default async function DebugPage({
           {/* Le Banc : le profil du reveal, réglé en le regardant tourner.
               C'est la porte qu'on vient ouvrir. */}
           {onglet === "regler" && <Banc />}
+
+          {onglet === "signalements" && <Signalements questions={signalees} vue={vueSignalements} />}
 
           {onglet === "systeme" && (
             <div className="flex flex-col gap-8">

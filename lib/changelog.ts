@@ -144,6 +144,42 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.52.0",
+    date: "2026-09-29",
+    pousseur: "Pierre",
+    title: "Le jeu à ses couleurs, les questions qu\u2019on signale, et la saignée qui ne bloque plus",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Le jeu se met à tes couleurs.** Nouvelle rubrique **Apparence** dans Options&nbsp;: dix fonds — sept sombres (Bonbon nuit, Minuit, Réglisse, Forêt, Cacao, Ardoise, Framboise) et trois clairs (Guimauve, Papier, Ciel) —, sept touches de couleur, et six décors d\u2019arrière-plan (Friandises, Savoirs, Espace, Jardin, Salle de jeux, Océan), ou aucun. Chaque choix s\u2019applique à l\u2019instant et reste sur l\u2019appareil. Les couleurs des joueurs et du verdict, elles, ne bougent pas&nbsp;: elles doivent dire la même chose sur tous les écrans.",
+      },
+      {
+        kind: "ajout",
+        text: "**Signaler une question.** Un drapeau ⚑ dans l\u2019en-tête de chaque question, en Multijoueur, en Battle Royale et à l\u2019Entraînement&nbsp;: un clic la signale, un second la retire. Rien à écrire pendant la partie — c\u2019est l\u2019écran de fin qui demande pourquoi, avec quelques motifs en un clic («&nbsp;La réponse est fausse&nbsp;», «&nbsp;Il y a une faute&nbsp;»…). Le récapitulatif de fin porte aussi le drapeau, là où l\u2019on découvre la bonne réponse — donc là où l\u2019on s\u2019aperçoit qu\u2019elle est fausse.",
+      },
+      {
+        kind: "ajout",
+        text: "**Un écran «&nbsp;À propos&nbsp;»** au menu&nbsp;: Tricky Quiz est un projet open source, fait pour s\u2019amuser et pour apprendre. Et un bouton **Soutenir le projet**, qui mènera à une page Patreon dès qu\u2019elle existera.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **l\u2019onglet Signalements du mode debug** regroupe les questions signalées — une carte par question, les raisons de chacun, «&nbsp;Marquer traitée&nbsp;», et un lien qui prépare un ticket GitHub sans rien envoyer. Une question traitée puis signalée à nouveau revient dans la liste&nbsp;: la correction n\u2019a pas suffi. **Une table de plus dans la base de jeu, `question_signalement`&nbsp;: à migrer sur la production avant de déployer.**",
+      },
+      {
+        kind: "correctif",
+        text: "**Passé le chrono, répondre compte vraiment.** L\u2019écran le disait — «&nbsp;la question reste ouverte, chaque seconde coûte&nbsp;» — et laissait cliquer, mais le serveur refusait toute réponse arrivée après le chrono, en Duel comme en Multijoueur. La proposition se perdait sans un mot, la certitude posée dessus ne notait rien, et l\u2019on restait devant «&nbsp;En attente…&nbsp;» jusqu\u2019au bout des quarante-cinq secondes de grâce, pour finir compté sans réponse — la table entière attendant avec soi. C\u2019était l\u2019écran qui semblait bloqué. Les réponses sont maintenant reçues jusqu\u2019à la fin de la grâce, et la saignée prend ce qu\u2019elle a eu le temps de prendre. La Battle Royale, qui n\u2019a pas de saignée, ferme toujours au chrono.",
+      },
+      {
+        kind: "correctif",
+        text: "**L\u2019Entraînement ne se fige plus au chrono.** Sans proposition choisie à temps, les réponses se verrouillaient, rien ne fermait la question, et il ne restait qu\u2019«&nbsp;Arrêter&nbsp;». La question reste jouable pendant la saignée, qui se chiffre maintenant à l\u2019écran comme en duel, puis se corrige d\u2019elle-même au bout de la grâce&nbsp;: «&nbsp;Trop tard&nbsp;», la bonne réponse, et la question suivante.",
+      },
+      {
+        kind: "correctif",
+        text: "**Le score de l\u2019Entraînement ne tombe plus à zéro à chaque nouvelle question.** L\u2019en-tête comptait la question en cours comme un silence de quarante-cinq secondes dès qu\u2019elle paraissait, et ne remontait qu\u2019à la certitude posée.",
+      },
+    ],
+  },
+  {
     version: "0.51.3",
     date: "2026-09-28",
     heure: "13:01",

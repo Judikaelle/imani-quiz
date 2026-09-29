@@ -14,6 +14,7 @@ import {
 import { AvatarPicker, CodeCard } from "@/components/quiz/duel-menu";
 import { useEffetsDuJeu } from "@/components/quiz/duel-sounds";
 import { MusiqueDuDuel } from "@/components/quiz/musique-du-duel";
+import { ExpliquerSignalements } from "@/components/signalement/expliquer-signalements";
 import { TourDeQuestion } from "@/components/quiz/tour-de-question";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { ColonnesDeRoyale } from "@/components/royale/colonnes-de-royale";
@@ -343,7 +344,13 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
 
     case "fin":
       return enveloppe(
-        <FinDeRoyale vainqueurs={ecran.vainqueurs} classement={ecran.classement} grille={table.grille} username={username} />,
+        <FinDeRoyale
+          vainqueurs={ecran.vainqueurs}
+          classement={ecran.classement}
+          grille={table.grille}
+          username={username}
+          partieId={partieId}
+        />,
       );
 
     case "question": {
@@ -437,6 +444,7 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
             miser={() => {}}
             playFx={playFx}
             contexte="Battle Royale"
+            signalement={{ mode: "royale", partieId }}
             attente=""
             sansCertitude
             /* Les propositions se ferment un souffle AVANT l'échéance. Le serveur
@@ -756,11 +764,13 @@ function FinDeRoyale({
   classement,
   grille,
   username,
+  partieId,
 }: {
   vainqueurs: string[];
   classement: RangDeRoyale[];
   grille: LigneDeGrilleRoyale[];
   username: string;
+  partieId: string;
 }) {
   const avatarDe = (u: string) => grille.find((l) => l.username === u)?.avatar ?? null;
   const jaiGagne = vainqueurs.includes(username);
@@ -830,6 +840,8 @@ function FinDeRoyale({
           ))}
         </tbody>
       </table>
+
+      <ExpliquerSignalements partieId={partieId} />
 
       <div className="mt-10 flex justify-center">
         <Link

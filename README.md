@@ -241,6 +241,25 @@ prélève sur le score acquis un tic toutes les trois secondes, de plus en plus
 cher. Tout est dans [`lib/duel/scoring.ts`](lib/duel/scoring.ts), les barèmes
 en constantes commentées en tête de fichier.
 
+La saignée, chiffrée (`saigneePour`) — le tic vaut 1 point, puis 2 à partir du
+quatrième, 3 à partir du septième :
+
+| Retard sur le chrono | 3 s | 6 s | 9 s | 12 s | 18 s | 27 s | 36 s | 45 s |
+|---|---|---|---|---|---|---|---|---|
+| Coût cumulé | −1 | −2 | −3 | −5 | −9 | −18 | −30 | −45 |
+
+- Elle court tant que la réponse **et** la certitude ne sont pas posées : c'est
+  la certitude qui engage, et qui arrête le compteur.
+- On peut encore choisir une réponse pendant qu'elle court, jusqu'à la fin de
+  la grâce (`DUEL_STAKE_GRACE_SECONDS`, 45 s) — même règle en Duel, en
+  Multijoueur et à l'Entraînement (`propositionRecevable` dans
+  [`lib/duel/chrono.ts`](lib/duel/chrono.ts)).
+- Elle ne prend que ce qui existe : le score ne descend jamais sous zéro.
+- La grâce écoulée, la question se ferme, comptée sans réponse : pas de base,
+  série brisée, et la saignée des 45 s entières.
+- La Battle Royale n'a ni certitude ni saignée : elle ferme au chrono, et une
+  réponse manquée coûte une vie.
+
 ## Base de données
 
 Le schéma est piloté par Drizzle depuis [`lib/db/schema.ts`](lib/db/schema.ts) :

@@ -9,7 +9,7 @@ test("parentOf : le menu et la connexion n'ont pas de parent", () => {
 });
 
 test("parentOf : les écrans du menu remontent au menu", () => {
-  for (const chemin of ["/jouer", "/duel/stats", "/duel/erreurs", "/options", "/nouveautes"]) {
+  for (const chemin of ["/jouer", "/duel/stats", "/duel/erreurs", "/options", "/nouveautes", "/a-propos"]) {
     assert.deepEqual(parentOf(chemin), { href: "/", label: "Menu" }, chemin);
   }
 });

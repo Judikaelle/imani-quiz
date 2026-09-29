@@ -111,6 +111,7 @@ const TITRES: Record<string, string> = {
   "/solo": "Entraînement",
   "/options": "Options",
   "/nouveautes": "Nouveautés",
+  "/a-propos": "À propos",
   "/debug": "Debug",
   "/login": "Connexion",
 };

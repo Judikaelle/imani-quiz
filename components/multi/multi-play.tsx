@@ -18,6 +18,9 @@ import { RevealMulti } from "@/components/multi/reveal-multi";
 import { AvatarPicker, CodeCard } from "@/components/quiz/duel-menu";
 import { useEffetsDuJeu } from "@/components/quiz/duel-sounds";
 import { MusiqueDuDuel } from "@/components/quiz/musique-du-duel";
+import { BoutonSignaler } from "@/components/signalement/bouton-signaler";
+import { ExpliquerSignalements } from "@/components/signalement/expliquer-signalements";
+import { useMesSignalements } from "@/components/signalement/use-mes-signalements";
 import { TourDeQuestion } from "@/components/quiz/tour-de-question";
 import { TutoDesPoints } from "@/components/quiz/tuto-des-points";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
@@ -233,7 +236,13 @@ export function MultiPlay({
       );
     }
     return enveloppe(
-      <Classement etat={{ ...etat, ...resultats }} username={username} badge={resultsBadge} footer={resultsFooter} />,
+      <Classement
+        etat={{ ...etat, ...resultats }}
+        partieId={partieId}
+        username={username}
+        badge={resultsBadge}
+        footer={resultsFooter}
+      />,
     );
   }
 
@@ -256,6 +265,7 @@ export function MultiPlay({
       miser={miser}
       playFx={playFx}
       contexte="partie à plusieurs"
+      signalement={{ mode: "multi", partieId }}
       attente={
         attendus.length === 0
           ? "Tout le monde a terminé…"
@@ -506,11 +516,13 @@ const MEDAILLES = ["🥇", "🥈", "🥉"];
 
 function Classement({
   etat,
+  partieId,
   username,
   badge,
   footer,
 }: {
   etat: EtatDePartie;
+  partieId: string;
   username: string;
   badge?: ReactNode;
   footer?: ReactNode;
@@ -519,6 +531,7 @@ function Classement({
   const avatarDe = (u: string) => etat.joueurs.find((j) => j.username === u)?.avatar ?? null;
   const partis = new Set(etat.joueurs.filter((j) => j.abandonne).map((j) => j.username));
   const monRang = classement.find((l) => l.username === username)?.rang;
+  const signalees = new Set((useMesSignalements(partieId) ?? []).map((s) => s.questionId));
 
   return (
     <div className="mx-auto w-full max-w-4xl px-10 pb-16 pt-[max(5vh,4.5rem)]">
@@ -597,7 +610,19 @@ function Classement({
             const trouve = classement.filter((l) => ligne.reponses[l.username]?.correct);
             return (
               <li key={ligne.question.id} className="candy-panel p-4">
-                <p className="mb-1 text-xs font-black text-muted-foreground">Question {i + 1}</p>
+                <div className="mb-1 flex items-center justify-between gap-3">
+                  <p className="text-xs font-black text-muted-foreground">Question {i + 1}</p>
+                  {/* C'est ici qu'on voit la bonne réponse — donc ici qu'on
+                      s'aperçoit qu'elle est fausse. La clé suit l'état lu au
+                      serveur : une relecture remonte le bouton à jour. */}
+                  <BoutonSignaler
+                    key={`${ligne.question.id}-${signalees.has(ligne.question.id)}`}
+                    questionId={ligne.question.id}
+                    mode={etat.modeDeJeu === "royale" ? "royale" : "multi"}
+                    partieId={partieId}
+                    initialement={signalees.has(ligne.question.id)}
+                  />
+                </div>
                 <p className="mb-2 font-bold">{ligne.question.question}</p>
                 <p className="mb-2 text-sm">
                   Réponse&nbsp;: <span className="font-black" style={{ color: "var(--candy-win)" }}>{ligne.question.answer}</span>
@@ -612,6 +637,8 @@ function Classement({
           })}
         </ol>
       )}
+
+      <ExpliquerSignalements partieId={partieId} />
 
       <div className="mt-10 flex justify-center">
         {footer ?? (

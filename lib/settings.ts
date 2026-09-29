@@ -11,6 +11,18 @@
  * montage et qu'on écrit à la volée, et localStorage est déjà la source de
  * vérité entre deux visites.
  */
+import {
+  CLES_D_APPARENCE,
+  DECOR_PAR_DEFAUT,
+  type DecorId,
+  estDecor,
+  estFond,
+  estTouche,
+  FOND_PAR_DEFAUT,
+  type FondId,
+  TOUCHE_PAR_DEFAUT,
+  type ToucheId,
+} from "@/lib/apparence";
 import { ARRIVEE_PAR_DEFAUT, type Arrivee, estArrivee } from "@/lib/arrivee";
 import { AVATAR_KEY } from "@/lib/duel/avatars";
 
@@ -30,6 +42,8 @@ export const SETTINGS_KEYS = {
   revealAuto: "duel-reveal-auto",
   /** Comment les éléments arrivent à l'écran — voir lib/arrivee.ts. */
   arrivee: "duel-arrivee",
+  /** Le fond, la touche de couleur et le décor — voir lib/apparence.ts, d'où viennent les clés. */
+  ...CLES_D_APPARENCE,
 } as const;
 
 /** Les bruitages sont plus forts que la musique par défaut : des ponctuations brèves, pas un fond continu. */
@@ -202,3 +216,26 @@ export const readArrivee = (): Arrivee => {
   return estArrivee(raw) ? raw : ARRIVEE_PAR_DEFAUT;
 };
 export const writeArrivee = (id: Arrivee) => write(SETTINGS_KEYS.arrivee, id);
+
+/**
+ * L'apparence choisie dans Options — voir lib/apparence.ts. Une valeur
+ * inconnue, ou une clé absente, rend le défaut : bonbon nuit, or et violet,
+ * friandises.
+ */
+export const readFond = (): FondId => {
+  const raw = stored(SETTINGS_KEYS.fond);
+  return estFond(raw) ? raw : FOND_PAR_DEFAUT;
+};
+export const writeFond = (id: FondId) => write(SETTINGS_KEYS.fond, id);
+
+export const readTouche = (): ToucheId => {
+  const raw = stored(SETTINGS_KEYS.touche);
+  return estTouche(raw) ? raw : TOUCHE_PAR_DEFAUT;
+};
+export const writeTouche = (id: ToucheId) => write(SETTINGS_KEYS.touche, id);
+
+export const readDecor = (): DecorId => {
+  const raw = stored(SETTINGS_KEYS.decor);
+  return estDecor(raw) ? raw : DECOR_PAR_DEFAUT;
+};
+export const writeDecor = (id: DecorId) => write(SETTINGS_KEYS.decor, id);
