@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import { E2E_MOT_DE_PASSE } from "./env";
 
 /**
@@ -110,6 +110,29 @@ export async function duelContreLeBot(page: Page): Promise<void> {
 export const porteDuProjecteur = (page: Page) => page.getByRole("button", { name: "Lancer le reveal" });
 
 /**
+ * La question a-t-elle tourné depuis la mise ?
+ *
+ * Oui si la porte du projecteur est là, ou si le compteur a changé — ou
+ * disparu : après la dernière question, un écran de chargement le remplace le
+ * temps que les résultats arrivent, avant la porte.
+ *
+ * Le compteur se lit SANS ATTENDRE, et c'est tout le point. `textContent`
+ * attend sans fin un élément absent — la configuration ne fixe aucun
+ * `actionTimeout` —, si bien qu'un tour de sondage tombé sur ce chargement
+ * restait suspendu jusqu'à l'échéance : le parcours concluait « la question
+ * n'a pas tourné » d'un duel fini. Une borne de temps aurait fait pire dans
+ * l'autre sens, en prenant un compteur lent à lire pour un compteur disparu ;
+ * `allTextContents` rend ce qui est là, ou rien, tout de suite. Le parcours de
+ * la question longue (erreurs.spec.ts) retarde les résultats pour rendre la
+ * course certaine.
+ */
+async function aTourne(porte: Locator, compteur: Locator, avant: string | null): Promise<boolean> {
+  if (await porte.isVisible()) return true;
+  const [texte] = await compteur.allTextContents();
+  return (texte ?? null) !== avant;
+}
+
+/**
  * Répond à la question en cours : une proposition, puis la certitude qui
  * l'engage — et attend que la question ait tourné avant de rendre la main.
  *
@@ -134,7 +157,7 @@ export async function repondre(page: Page): Promise<void> {
   const porte = porteDuProjecteur(page);
   await expect
     .poll(
-      async () => (await porte.isVisible()) || (await compteur.textContent().catch(() => null)) !== avant,
+      () => aTourne(porte, compteur, avant),
       { timeout: 45_000, message: "la question n'a pas tourné après la mise" },
     )
     .toBe(true);
@@ -168,7 +191,7 @@ export async function repondreFaux(page: Page): Promise<void> {
   const porte = porteDuProjecteur(page);
   await expect
     .poll(
-      async () => (await porte.isVisible()) || (await compteur.textContent().catch(() => null)) !== avant,
+      () => aTourne(porte, compteur, avant),
       { timeout: 45_000, message: "la question n'a pas tourné après la mise" },
     )
     .toBe(true);

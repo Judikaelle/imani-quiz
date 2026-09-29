@@ -283,6 +283,7 @@ describe("arbitrerPartie — les exemplaires jouent chacun pour soi", () => {
       ).map((r) => [r.username, r.answeredAtMs] as const),
     );
     let compares = 0;
+    const ensemble: string[] = [];
     for (const c of CARACTERES) {
       // Rouille laisse passer des questions, et chaque exemplaire pour son
       // compte : on ne compare que les paires qui ont toutes deux répondu.
@@ -290,9 +291,17 @@ describe("arbitrerPartie — les exemplaires jouent chacun pour soi", () => {
       const deux = heures.get(usernameDuBot(c.id, 2));
       if (un === undefined || deux === undefined) continue;
       compares++;
-      assert.notEqual(un, deux, `${c.id} : ses deux exemplaires ont répondu à ${un} ms`);
+      if (un === deux) ensemble.push(`${c.id} à ${un} ms`);
     }
     assert.ok(compares >= CARACTERES.length - 1, `${compares} paires comparées : il en faut pour que ce test dise quelque chose`);
+    // UNE coïncidence est permise, et c'est du hasard : les instants sont des
+    // millisecondes entières tirées dans une fenêtre d'une seconde et demie,
+    // si bien que deux exemplaires tombent sur la même environ une partie sur
+    // trois cents (mesuré sur vingt mille parties). L'assertion d'avant,
+    // « jamais », faisait rougir la suite unitaire à ce rythme, sans défaut
+    // dans le jeu. Le câblage cassé, lui, ne laisse aucun doute : sans le
+    // numéro d'exemplaire, TOUTES les paires répondent ensemble.
+    assert.ok(ensemble.length <= 1, `exemplaires qui répondent ensemble : ${ensemble.join(", ")}`);
   });
 });
 

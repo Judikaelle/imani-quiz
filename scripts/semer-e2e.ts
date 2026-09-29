@@ -33,7 +33,8 @@ async function main() {
     for (let i = 0; i < 8; i++) {
       // La dernière de chaque thème est volontairement interminable : le
       // corpus en contient, et c'est le genre de question qui poussait la
-      // mise en page hors de l'écran. Un parcours la joue (voir duel.spec.ts).
+      // mise en page hors de l'écran. Trois parcours la jouent exprès : deux
+      // dans duel.spec.ts, hors de la porte, et un dans erreurs.spec.ts.
       const longue = i === 7;
       const fiche = {
           id: `${theme.slug}-q${i}`,
