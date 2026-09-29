@@ -175,6 +175,10 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "correctif",
+        text: "**«&nbsp;Ce que tu retiens&nbsp;» ne compte plus les essais du mode debug.** Le panneau de l’Entraînement lisait toutes les réponses de duel, y compris celles des parties fabriquées ou jouées depuis le debug&nbsp;: chaque essai y ajoutait des questions «&nbsp;vues&nbsp;», et une erreur fabriquée y «&nbsp;résistait&nbsp;» — alors que «&nbsp;Mes erreurs&nbsp;» les écarte déjà. Ce sont des tests, pas des souvenirs.",
+      },
+      {
+        kind: "correctif",
         text: "**L’écran de fin ne reste plus en chargement sur une connexion lente**, en Duel comme en Multijoueur. Les résultats sont demandés une fois la partie finie — c’est la partie lourde de l’état — et une réponse arrivée plus d’une seconde après sa demande était jetée au tour de sondage suivant, puis redemandée, puis jetée encore&nbsp;: le projecteur, le récapitulatif ou le classement n’arrivaient jamais. Ils arrivent maintenant quand ils arrivent. Et **un duel rouvert sur son récapitulatif** — depuis l’historique, une fois son projecteur fini — ne reste plus figé après une seule erreur passagère&nbsp;: le jeu cessait alors de sonder, et c’est le sondage qui relance une demande échouée. Il attend maintenant les résultats avant de s’arrêter, comme au Multijoueur.",
       },
       {
