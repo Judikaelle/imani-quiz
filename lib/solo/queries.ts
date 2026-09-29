@@ -1,6 +1,7 @@
 import { and, desc, eq, inArray, isNull } from "drizzle-orm";
 import { soloAnswer, soloSession } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
+import { propositionRecevable } from "@/lib/duel/chrono";
 import { lectureDe } from "@/lib/duel/lecture";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
@@ -41,6 +42,12 @@ export interface CorrigeSolo {
   choix: string | null;
   points: number;
   saignee: number;
+  /**
+   * La grâce s'est écoulée sans certitude posée : la question s'est fermée
+   * d'elle-même, comptée muette. C'est ce qui la débloque — sans arbitre ni
+   * adversaire, rien d'autre ne la fermerait.
+   */
+  horsDelai: boolean;
 }
 
 export interface EtatSolo {
@@ -51,7 +58,7 @@ export interface EtatSolo {
   timerSeconds: number;
   question: PlayableQuestion | null;
   questionStartedAtMs: number | null;
-  /** Posée dès que la certitude est engagée, et jamais avant. */
+  /** Posée dès que la certitude est engagée, ou la grâce écoulée — jamais avant. */
   corrige: CorrigeSolo | null;
   /** Points acquis jusqu'ici, corrigé compris. */
   points: number;
@@ -170,7 +177,9 @@ export async function repondreSolo(
   if (!question || !seance.questionStartedAt) return;
   const limitMs = questionTimerSeconds(question, seance.timerSeconds) * 1000;
   const serveurMs = Date.now() - seance.questionStartedAt.getTime();
-  if (serveurMs > limitMs) return;
+  // Passé le chrono, la saignée court et la question reste jouable, comme en
+  // duel : la refuser ici figeait l'écran de qui n'avait rien choisi à temps.
+  if (!propositionRecevable(serveurMs, limitMs)) return;
 
   const correct =
     question.mode === "qcm"
@@ -223,9 +232,15 @@ export async function engagerSolo(
   const seance = await seancePour(id, username);
   if (!seance || seance.finishedAt) return;
   if (seance.questionIds[seance.currentIndex] !== questionId) return;
-  const stakedAtMs = seance.questionStartedAt
-    ? borne(annonceMs, Date.now() - seance.questionStartedAt.getTime())
-    : null;
+  const serveurMs = seance.questionStartedAt ? Date.now() - seance.questionStartedAt.getTime() : null;
+  // Une fois la grâce passée, la question s'est corrigée d'elle-même (voir
+  // lireSeance) : une annonce arrivée après serait posée en connaissant le
+  // verdict.
+  if (serveurMs !== null) {
+    const question = (await getQuestionsByIds([questionId])).get(questionId) ?? null;
+    if (!propositionRecevable(serveurMs, questionTimerSeconds(question, seance.timerSeconds) * 1000)) return;
+  }
+  const stakedAtMs = serveurMs !== null ? borne(annonceMs, serveurMs) : null;
 
   await db
     .update(soloAnswer)
@@ -280,6 +295,7 @@ function corrigeDe(
   reponse: { correct: boolean; choice: string | null } | undefined,
   points: number,
   saignee: number,
+  horsDelai: boolean,
 ): CorrigeSolo {
   const notes = question.choiceNotes as Record<string, string> | null | undefined;
   return {
@@ -291,6 +307,7 @@ function corrigeDe(
     choix: reponse?.choice ?? null,
     points,
     saignee,
+    horsDelai,
   };
 }
 
@@ -300,18 +317,29 @@ export async function lireSeance(id: string, username: string): Promise<EtatSolo
 
   const reponses = await getDuelDb().select().from(soloAnswer).where(eq(soloAnswer.soloSessionId, id)).all();
   const questions = await getQuestionsByIds(seance.questionIds);
-  const bilan = scoreSeance(
-    // Seules les questions déjà passées comptent : celles à venir n'ont pas à
-    // peser comme des silences dans le score en cours.
-    seance.questionIds.slice(0, seance.currentIndex + 1),
-    reponses.filter((r) => r.confidence !== null),
-    (qid) => questionTimerSeconds(questions.get(qid) ?? null, seance.timerSeconds) * 1000,
-  );
+  const limitMsDe = (qid: string) => questionTimerSeconds(questions.get(qid) ?? null, seance.timerSeconds) * 1000;
 
   const questionId = seance.questionIds[seance.currentIndex];
   const question = questions.get(questionId) ?? null;
   const mienne = reponses.find((r) => r.questionId === questionId);
   const engagee = mienne?.confidence != null;
+  // Sans arbitre, c'est la lecture qui constate la fermeture : la grâce
+  // écoulée, la question est réglée, certitude posée ou non.
+  const horsDelai =
+    !engagee &&
+    seance.questionStartedAt !== null &&
+    !propositionRecevable(Date.now() - seance.questionStartedAt.getTime(), limitMsDe(questionId));
+  const reglee = engagee || horsDelai;
+
+  const bilan = scoreSeance(
+    // Seules les questions réglées comptent. Celles à venir n'ont pas à peser
+    // comme des silences dans le score en cours — et celle qu'on est en train
+    // de jouer non plus : comptée d'avance comme une grâce entière, elle
+    // faisait tomber l'en-tête à zéro à chaque nouvelle question.
+    seance.questionIds.slice(0, seance.currentIndex + (reglee ? 1 : 0)),
+    reponses.filter((r) => r.confidence !== null),
+    limitMsDe,
+  );
   const detail = bilan.detail.get(questionId);
 
   return {
@@ -322,7 +350,13 @@ export async function lireSeance(id: string, username: string): Promise<EtatSolo
     timerSeconds: questionTimerSeconds(question, seance.timerSeconds),
     question: question ? withoutSolution(question) : null,
     questionStartedAtMs: seance.questionStartedAt?.getTime() ?? null,
-    corrige: engagee && question ? corrigeDe(question, mienne, detail?.points ?? 0, detail?.saignee ?? 0) : null,
+    corrige:
+      reglee && question
+        ? // Hors délai, une proposition choisie mais jamais engagée ne compte
+          // pas : c'est la certitude qui engage, et le barème l'a déjà comptée
+          // muette.
+          corrigeDe(question, engagee ? mienne : undefined, detail?.points ?? 0, detail?.saignee ?? 0, horsDelai)
+        : null,
     points: bilan.points,
     justes: bilan.justes,
     finie: seance.finishedAt !== null,

@@ -1,5 +1,5 @@
 /**
- * Les quatre sections du mode debug, et les adresses qui y menaient avant.
+ * Les sections du mode debug, et les adresses qui y menaient avant.
  *
  * Il y avait neuf onglets, et trois se recouvraient. La coupure est maintenant
  * celle du geste : régler le reveal, éprouver une situation, fouiller le
@@ -15,6 +15,8 @@ export const ONGLETS = [
   { id: "eprouver", label: "Éprouver" },
   { id: "corpus", label: "Corpus" },
   { id: "systeme", label: "Système" },
+  /** Les questions que les joueurs ont signalées — la liste que l'équipe relit. */
+  { id: "signalements", label: "Signalements" },
 ] as const;
 
 export type Onglet = (typeof ONGLETS)[number]["id"];

@@ -852,6 +852,28 @@ describe("une réponse arrivée après l'échéance", () => {
   });
 });
 
+describe("une réponse arrivée pendant la saignée, en classique", () => {
+  it("est reçue : le chrono ouvre la saignée, il ne ferme pas la question", async () => {
+    // Le pendant classique du cas au-dessus, et la règle inverse : sans vie à
+    // perdre, le retard se paie en points, et l'écran invite à répondre
+    // encore. La porte fermée au chrono laissait la table entière attendre la
+    // grâce pour une réponse que le serveur avait jetée.
+    const { id, questionId } = await partieLancee();
+    await reculer(id, (await limiteDe(id)) + 5_000);
+
+    await repondreMulti(id, HOTE, questionId, "peu importe");
+    assert.ok(await reponseDe(id, HOTE), "la réponse donnée pendant la saignée s'est perdue");
+  });
+
+  it("est refusée une fois la grâce passée", async () => {
+    const { id, questionId } = await partieLancee();
+    await reculerAuDelaDuChrono(id);
+
+    await repondreMulti(id, HOTE, questionId, "peu importe");
+    assert.equal(await reponseDe(id, HOTE), undefined);
+  });
+});
+
 describe("une réponse posée avant le départ de la question", () => {
   it("est refusée en royale, où l'énoncé voyage bien avant d'être montré", async () => {
     // Un départ dans le futur est l'état ORDINAIRE d'une question de royale :

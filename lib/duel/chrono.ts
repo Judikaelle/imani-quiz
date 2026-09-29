@@ -20,6 +20,25 @@ export const DUEL_TIMER_SECONDS = 15;
 export const DUEL_STAKE_GRACE_SECONDS = 45;
 
 /**
+ * Une proposition est-elle encore recevable, à cet écoulé ?
+ *
+ * Jusqu'au bout de la grâce, et pas seulement du chrono : le chrono ouvre la
+ * saignée, il ne ferme pas la question. Les trois modes à saignée refusaient
+ * pourtant toute réponse passé le chrono, chacun par sa propre ligne
+ * `elapsedMs > limitMs` — pendant que l'écran disait « la question reste
+ * ouverte » et laissait cliquer. La proposition se perdait en silence, la
+ * certitude posée dessus ne notait rien, et l'on attendait la fin de la grâce
+ * pour être compté muet. Une seule règle, ici, pour que les trois ne puissent
+ * plus diverger.
+ *
+ * Pas la royale : elle n'a pas de saignée et ferme au chrono (voir
+ * `questionCloseRoyale`).
+ */
+export function propositionRecevable(elapsedMs: number, limitMs: number): boolean {
+  return elapsedMs <= limitMs + DUEL_STAKE_GRACE_SECONDS * 1000;
+}
+
+/**
  * Trois, deux, un.
  *
  * Le départ est daté *en avance* : questionStartedAt est posé quelques

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { SectionApparence } from "@/components/quiz/options/apparence";
 import {
   SectionAffichage,
   SectionAudio,
@@ -71,6 +72,7 @@ export function OptionsPanel({ playerName, isDemo }: { playerName: string; isDem
           en-tête ferait une carte dans une carte. */}
       <div role="region" aria-label={rubrique.label} className="flex flex-col gap-6">
         {ouverte === "audio" && <SectionAudio />}
+        {ouverte === "apparence" && <SectionApparence />}
         {ouverte === "affichage" && <SectionAffichage />}
         {ouverte === "manette" && <SectionManette />}
         {ouverte === "clavier" && <SectionClavier />}

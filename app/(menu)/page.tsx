@@ -3,9 +3,11 @@ import { type EntreeMenu, ListeDuMenu } from "@/components/menu/liste-du-menu";
 import { getSessionUsername } from "@/lib/auth/session";
 import { playerName } from "@/lib/duel/display";
 import { PastilleNouveautes } from "@/components/menu/pastille-nouveautes";
+import Link from "next/link";
+import { destinationDuSoutien } from "@/lib/a-propos";
 import { VERSION } from "@/lib/changelog";
 import { peutDebugger } from "@/lib/debug/acces";
-import { navTransition } from "@/lib/nav/transition";
+import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
 
 /**
  * Le menu principal, en grammaire de jeu PC : une liste verticale à gauche,
@@ -45,6 +47,7 @@ const ENTRIES: EntreeMenu[] = [
   { href: "/duel/stats", icon: "📊", label: "Statistiques", background: "var(--card)", border: "var(--border)" },
   { href: "/duel/erreurs", icon: "💡", label: "Mes erreurs", background: "var(--card)", border: "var(--border)" },
   { href: "/nouveautes", icon: "✨", label: "Nouveautés", aside: `v${VERSION}`, background: "var(--card)", border: "var(--border)", marque: <PastilleNouveautes /> },
+  { href: "/a-propos", icon: "💬", label: "À propos", background: "var(--card)", border: "var(--border)" },
 ];
 
 /** Réservée aux comptes nommés — voir lib/debug/acces.ts, qui porte la garde. */
@@ -77,6 +80,11 @@ export default async function MainMenuPage() {
             entrees={[...ENTRIES, ...(peutDebugger(username) ? [DEBUG] : [])]}
             etiquette="Menu principal"
           />
+
+          {/* Sous la liste, et plus petit qu'une entrée : soutenir n'est pas
+              ce qu'on vient faire ici, et une tuile de plus le mettrait au
+              rang de Jouer. */}
+          <BoutonSoutien />
         </div>
 
         {/* Un paquet de cartes plutôt qu'une illustration : le jeu n'en a pas,
@@ -101,5 +109,30 @@ export default async function MainMenuPage() {
         </div>
       </div>
     </ViewTransition>
+  );
+}
+
+/** Le petit bouton « Soutenir », vers la page de soutien ou la carte qui l'annonce — voir lib/a-propos.ts. */
+function BoutonSoutien() {
+  const { href, externe } = destinationDuSoutien();
+  const classe = "ui-arrivee candy-btn self-start px-5 py-2.5 text-sm";
+  const style = {
+    background: "color-mix(in srgb, var(--candy-gold) 14%, var(--card))",
+    borderColor: "color-mix(in srgb, var(--candy-gold) 55%, var(--border))",
+    animationDelay: "700ms",
+  };
+  const contenu = (
+    <>
+      <span aria-hidden="true">💛</span> Soutenir le projet
+    </>
+  );
+  return externe ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={classe} style={style}>
+      {contenu}
+    </a>
+  ) : (
+    <Link href={href} transitionTypes={[NAV_FORWARD]} className={classe} style={style}>
+      {contenu}
+    </Link>
   );
 }

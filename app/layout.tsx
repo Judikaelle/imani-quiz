@@ -4,7 +4,9 @@ import { Geist, Geist_Mono, Modak } from "next/font/google";
 import { BrouilleurReseau } from "@/components/debug/brouilleur-reseau";
 import { PlancheDeStickers } from "@/components/stickers/planche";
 import { GamepadNavigator } from "@/components/gamepad/gamepad-navigator";
+import { AppliqueApparence } from "@/components/ui/applique-apparence";
 import { AppliqueArrivee } from "@/components/ui/applique-arrivee";
+import { feuilleDApparence, scriptDApparence } from "@/lib/apparence";
 import { ARRIVEES, ATTRIBUT_ARRIVEE } from "@/lib/arrivee";
 import { SETTINGS_KEYS } from "@/lib/settings";
 import { PauseMenu } from "@/components/ui/pause-menu";
@@ -56,7 +58,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Script id="arrivee" strategy="beforeInteractive">
           {`try{var a=localStorage.getItem(${JSON.stringify(SETTINGS_KEYS.arrivee)});if(${JSON.stringify(ARRIVEES.map((x) => x.id))}.indexOf(a)>=0)document.documentElement.setAttribute(${JSON.stringify(ATTRIBUT_ARRIVEE)},a)}catch{}`}
         </Script>
+        {/* Le fond, la touche de couleur et le décor choisis dans Options
+            (lib/apparence.ts) : les palettes, puis le choix, posé avant la
+            première image — sans quoi un fond clair s'ouvrirait sur un éclair
+            violet. */}
+        <style dangerouslySetInnerHTML={{ __html: feuilleDApparence() }} />
+        <Script id="apparence" strategy="beforeInteractive">
+          {scriptDApparence()}
+        </Script>
         <AppliqueArrivee />
+        <AppliqueApparence />
         <GamepadNavigator />
         <SystemBar />
         <Signature />

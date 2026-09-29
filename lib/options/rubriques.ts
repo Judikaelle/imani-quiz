@@ -21,6 +21,7 @@ export interface Rubrique {
 
 export const RUBRIQUES = [
   { id: "audio", label: "Audio", icone: "🔊", quoi: "musique · bruitages" },
+  { id: "apparence", label: "Apparence", icone: "🎨", quoi: "fond · couleurs · décor" },
   { id: "affichage", label: "Affichage", icone: "🖥️", quoi: "plein écran · rythme" },
   { id: "manette", label: "Manette", icone: "🎮", quoi: "boutons · diagnostic" },
   { id: "clavier", label: "Clavier", icone: "⌨️", quoi: "raccourcis" },
