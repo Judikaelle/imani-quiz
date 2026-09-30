@@ -672,6 +672,15 @@ describe("le temps d'une question de royale", () => {
     assert.equal(t({ elapsedMs: -2_800, balayageElapsedMs: 3_400, grilleCedeAvantMs: 600 }), "lecture");
   });
 
+  it("ne laisse pas une révélation en retard cacher la question suivante", () => {
+    // La révélation court à partir de l'arrivée de la charge CHEZ CE JOUEUR :
+    // un onglet gelé, rendu pendant la question suivante, la lançait par-dessus
+    // son chrono — la question restait cachée, et le silence coûte une vie.
+    // Elle ne l'emporte que tant que la grille n'a pas rendu l'écran.
+    assert.equal(t({ revelationEnCours: true, elapsedMs: 500, balayageElapsedMs: 6_700 }), "reponse");
+    assert.equal(t({ revelationEnCours: true, elapsedMs: -900, balayageElapsedMs: 3_500, grilleCedeAvantMs: 600 }), "lecture");
+  });
+
   it("passe à la réponse quand le chrono part", () => {
     assert.equal(t({ elapsedMs: 0, balayageElapsedMs: 5_000 }), "reponse");
     assert.equal(t({ elapsedMs: 9_000, balayageElapsedMs: 14_000 }), "reponse");

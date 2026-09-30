@@ -186,8 +186,12 @@ export function tempsDeRoyale({
   grilleCedeAvantMs?: number;
 }): TempsDeRoyale {
   if (dureeBalayageMs > 0) {
-    if (revelationEnCours) return "revelation";
-    if (balayageElapsedMs < dureeBalayageMs - grilleCedeAvantMs) return "grille";
+    // La révélation l'emporte sur la grille, JAMAIS sur la question suivante :
+    // lancée à l'arrivée d'une charge en retard — un onglet gelé puis rendu —,
+    // elle cachait la question dont le chrono courait déjà.
+    const grilleCedee = balayageElapsedMs >= dureeBalayageMs - grilleCedeAvantMs;
+    if (revelationEnCours && !grilleCedee) return "revelation";
+    if (!grilleCedee) return "grille";
   } else if (elapsedMs < -lectureMs) {
     return "decompte";
   }

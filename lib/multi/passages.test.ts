@@ -139,6 +139,13 @@ describe("la révélation, lancée une fois l'écran découvert", () => {
     assert.equal(departDeRevelation(passageDEntree(RIDEAU, 2_700, 2_700)), 2_700 + RIDEAU.ouvreMs);
   });
 
+  it("attend la fin de la réouverture quand la charge tombe pendant qu'il se rouvre de lui-même", () => {
+    // Passé l'abandon, le passage se rouvre sur la question figée ; une charge
+    // qui tombe pendant cette réouverture lançait la roue sous lui.
+    const abandon = RIDEAU.fermeMs + RIDEAU.tientMs + TENUE_MAX_MS;
+    assert.equal(departDeRevelation(passageDEntree(RIDEAU, abandon + 10, abandon + 10)), abandon + RIDEAU.ouvreMs);
+  });
+
   it("part aussitôt quand il n'y a plus de passage à attendre", () => {
     const abandon = RIDEAU.fermeMs + RIDEAU.tientMs + TENUE_MAX_MS;
     const tard = abandon + RIDEAU.ouvreMs + 5_000;

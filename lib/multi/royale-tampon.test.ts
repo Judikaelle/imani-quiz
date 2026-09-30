@@ -113,6 +113,42 @@ describe("le tampon de questions", () => {
 });
 
 describe("le chrono d'une royale est celui qu'on a réglé, même sur une question longue", () => {
+  it("garde à une royale d'avant son chrono étiré, jusqu'au bout", async () => {
+    // Toutes les parties présentes au déploiement ont `chrono_version` à NULL.
+    // Une royale en cours ce jour-là doit fermer ses questions longues à
+    // l'heure qu'elle a toujours eue — pas au chrono réglé, plus court, que
+    // l'arbitre appliquerait s'il oubliait la version de la partie.
+    const { id, code } = await creerPartie(HOTE, { count: 3, theme: "cg-longue", mode: "royale", viesInitiales: 3 });
+    await rejoindrePartie(code, INVITE);
+    await lancerPartie(id, HOTE);
+    await db.update(partie).set({ chronoVersion: null }).where(eq(partie.id, id)).run();
+    const p = await lirePartie(id);
+    const regle = p.timerSeconds * 1_000;
+    const limite = await limiteDe(p.questionIds[p.currentIndex], p);
+    assert.ok(limite > regle + 1_000, `la question n'est pas assez longue pour que ce test morde (${limite} ms)`);
+
+    // Une seconde après le chrono réglé : une partie d'avant tient encore.
+    await reculer(id, regle + 1_000);
+    await arbitrerPartie(id, HOTE);
+    assert.equal((await lirePartie(id)).currentIndex, 0, "une royale d'avant a été fermée au chrono réglé");
+
+    // Et qui demande sa charnière entre-temps s'entend dire de revenir à la
+    // fin de CE chrono-là, pas tout de suite : la route de royale lit elle
+    // aussi la version de la partie.
+    const { lireResolution } = await import("./resolution");
+    const lu = await lireResolution(id, INVITE, 0);
+    if (lu.quoi !== "pas-encore") return assert.fail(`attendu « pas encore », reçu ${lu.quoi}`);
+    assert.ok(
+      lu.dansMs >= limite - (regle + 1_000),
+      `revenir dans ${lu.dansMs} ms, avant la fin du chrono étiré (dans ${limite - (regle + 1_000)} ms)`,
+    );
+
+    // Passé son chrono étiré, elle tourne.
+    await reculer(id, limite + 1_000);
+    await arbitrerPartie(id, HOTE);
+    assert.equal((await lirePartie(id)).currentIndex, 1, "une royale d'avant ne s'est pas fermée à son chrono");
+  });
+
   it("ferme une question longue au chrono réglé, et pas avant", async () => {
     // Le chrono s'étirait sur les questions longues — jusqu'à deux fois et
     // demie la base —, et `arbitrerPartie` fermait donc une question longue
