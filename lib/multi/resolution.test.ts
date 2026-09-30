@@ -37,7 +37,7 @@ const lirePartie = async (id: string) => (await db.select().from(partie).where(e
 async function limiteDe(id: string) {
   const p = await lirePartie(id);
   const qid = p.questionIds[p.currentIndex];
-  return questionTimerSeconds((await getQuestionsByIds([qid])).get(qid) ?? null, p.timerSeconds) * 1000;
+  return questionTimerSeconds((await getQuestionsByIds([qid])).get(qid) ?? null, p) * 1000;
 }
 
 const reculer = (id: string, ms: number) =>

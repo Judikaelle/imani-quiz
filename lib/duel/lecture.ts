@@ -22,9 +22,10 @@
  * DONNE la durée, et une question deux fois plus longue reste deux fois plus
  * longtemps à l'écran.
  *
- * Le chrono de la réponse, lui, s'allonge de son côté selon la même idée —
- * voir questionTimerSeconds dans lib/duel/scoring.ts, qui compte quinze
- * caractères par seconde pour une relecture.
+ * Le chrono de la réponse, lui, ne s'allonge plus : c'est le temps réglé
+ * (questionTimerSeconds, lib/duel/scoring.ts). Il s'allongeait de quinze
+ * caractères par seconde, et le fait encore pour les parties d'avant le
+ * 30 septembre 2026, relues avec le chrono qu'elles ont eu.
  */
 export const LECTURE_CARACTERES_PAR_SECONDE = 20;
 const MS_PAR_CARACTERE = 1000 / LECTURE_CARACTERES_PAR_SECONDE;

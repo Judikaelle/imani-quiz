@@ -90,13 +90,13 @@ describe("engagerSolo — la certitude s'annonce avant le verdict", () => {
  * comptée muette.
  */
 describe("la saignée à l'entraînement", () => {
-  /** Le chrono EFFECTIF : questionTimerSeconds l'allonge sur les questions longues. */
+  /** Le chrono EFFECTIF d'une séance d'aujourd'hui — voir questionTimerSeconds. */
   async function limiteDe(questionId: string) {
     const { getQuestionsByIds } = await import("@/lib/duel/question-pool");
-    const { DUEL_TIMER_SECONDS } = await import("@/lib/duel/chrono");
+    const { CHRONO_ACTUEL, DUEL_TIMER_SECONDS } = await import("@/lib/duel/chrono");
     const { questionTimerSeconds } = await import("@/lib/duel/scoring");
     const q = (await getQuestionsByIds([questionId])).get(questionId) ?? null;
-    return questionTimerSeconds(q, DUEL_TIMER_SECONDS) * 1000;
+    return questionTimerSeconds(q, { timerSeconds: DUEL_TIMER_SECONDS, chronoVersion: CHRONO_ACTUEL }) * 1000;
   }
 
   const reculer = (id: string, ms: number) =>

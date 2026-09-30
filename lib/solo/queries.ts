@@ -175,7 +175,7 @@ export async function repondreSolo(
 
   const question = (await getQuestionsByIds([questionId])).get(questionId);
   if (!question || !seance.questionStartedAt) return;
-  const limitMs = questionTimerSeconds(question, seance.timerSeconds) * 1000;
+  const limitMs = questionTimerSeconds(question, seance) * 1000;
   const serveurMs = Date.now() - seance.questionStartedAt.getTime();
   // Passé le chrono, la saignée court et la question reste jouable, comme en
   // duel : la refuser ici figeait l'écran de qui n'avait rien choisi à temps.
@@ -238,7 +238,7 @@ export async function engagerSolo(
   // verdict.
   if (serveurMs !== null) {
     const question = (await getQuestionsByIds([questionId])).get(questionId) ?? null;
-    if (!propositionRecevable(serveurMs, questionTimerSeconds(question, seance.timerSeconds) * 1000)) return;
+    if (!propositionRecevable(serveurMs, questionTimerSeconds(question, seance) * 1000)) return;
   }
   const stakedAtMs = serveurMs !== null ? borne(annonceMs, serveurMs) : null;
 
@@ -317,7 +317,7 @@ export async function lireSeance(id: string, username: string): Promise<EtatSolo
 
   const reponses = await getDuelDb().select().from(soloAnswer).where(eq(soloAnswer.soloSessionId, id)).all();
   const questions = await getQuestionsByIds(seance.questionIds);
-  const limitMsDe = (qid: string) => questionTimerSeconds(questions.get(qid) ?? null, seance.timerSeconds) * 1000;
+  const limitMsDe = (qid: string) => questionTimerSeconds(questions.get(qid) ?? null, seance) * 1000;
 
   const questionId = seance.questionIds[seance.currentIndex];
   const question = questions.get(questionId) ?? null;
@@ -347,7 +347,7 @@ export async function lireSeance(id: string, username: string): Promise<EtatSolo
     total: seance.questionIds.length,
     currentIndex: seance.currentIndex,
     theme: seance.theme,
-    timerSeconds: questionTimerSeconds(question, seance.timerSeconds),
+    timerSeconds: questionTimerSeconds(question, seance),
     question: question ? withoutSolution(question) : null,
     questionStartedAtMs: seance.questionStartedAt?.getTime() ?? null,
     corrige:
@@ -378,7 +378,7 @@ export async function recapSeance(id: string, username: string): Promise<RecapSo
   const bilan = scoreSeance(
     seance.questionIds,
     reponses.filter((r) => r.confidence !== null),
-    (qid) => questionTimerSeconds(questions.get(qid) ?? null, seance.timerSeconds) * 1000,
+    (qid) => questionTimerSeconds(questions.get(qid) ?? null, seance) * 1000,
   );
 
   return {

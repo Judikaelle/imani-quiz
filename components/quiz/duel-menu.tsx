@@ -270,7 +270,7 @@ export function DuelMenu({
         <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
           <span className="rounded-full border-2 border-border px-3 py-1">{totalQuestions} questions</span>
           <span className="rounded-full border-2 border-border px-3 py-1">{mode === "qcm" ? "QCM" : "Texte libre"}</span>
-          <span className="rounded-full border-2 border-border px-3 py-1">{timerSeconds} s de base</span>
+          <span className="rounded-full border-2 border-border px-3 py-1">{timerSeconds} s par question</span>
         </div>
       </div>
 

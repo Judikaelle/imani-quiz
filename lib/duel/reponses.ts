@@ -46,7 +46,7 @@ export async function submitDuelAnswer(
 
   const question = (await getQuestionsByIds([questionId])).get(questionId) ?? null;
   if (!question) return;
-  const limitMs = questionTimerSeconds(question, session.timerSeconds) * 1000;
+  const limitMs = questionTimerSeconds(question, session) * 1000;
   // Negative during the pre-question countdown, when questionStartedAt is
   // deliberately in the future — floored below rather than rejected, since a
   // pick made on the "3, 2, 1" is just a very fast one.

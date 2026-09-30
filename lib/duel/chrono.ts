@@ -10,6 +10,17 @@
 export const DUEL_TIMER_SECONDS = 15;
 
 /**
+ * La version du chrono des parties créées aujourd'hui — voir
+ * `questionTimerSeconds` (lib/duel/scoring.ts).
+ *
+ * 1 (ou rien, sur les parties d'avant le 30 septembre 2026) : le chrono
+ * s'étirait avec la longueur de la question. 2 : c'est le temps réglé, ni plus
+ * ni moins. Chaque partie garde la sienne, et c'est avec elle qu'on la relit :
+ * aucun score n'est enregistré, tous se recalculent à la lecture.
+ */
+export const CHRONO_ACTUEL = 2;
+
+/**
  * How long past the clock a player may still be rating their own certainty
  * before the duel gives up waiting and moves on without it.
  *

@@ -430,8 +430,9 @@ async function scoreMatchRounds(
   const reponsesParManche = new Map<string, (typeof partieReponse.$inferSelect)[]>();
   // Les vraies questions, pour la même limite que celle qui a fermé chaque
   // question pendant la manche (questionTimerSeconds allonge le temps sur un
-  // énoncé long ou une image — la passer à null y renonce silencieusement,
-  // et désaccorde le classement de ce qu'a vécu la manche).
+  // énoncé long ou une image dans les parties d'avant le 30 septembre 2026 —
+  // la passer à null y renonce silencieusement, et désaccorde le classement de
+  // ce qu'a vécu la manche).
   const byId: Map<string, SessionQuestion> = aNoter.length
     ? await getQuestionsByIds([...new Set(aNoter.flatMap((r) => r.questionIds))])
     : new Map();
@@ -477,7 +478,7 @@ async function scoreMatchRounds(
           rosterParManche.get(p.id) ?? [],
           p.questionIds,
           reponsesParManche.get(p.id) ?? [],
-          (qid) => questionTimerSeconds(byId.get(qid) ?? null, p.timerSeconds) * 1000,
+          (qid) => questionTimerSeconds(byId.get(qid) ?? null, p) * 1000,
         );
       winner = note.winner;
       classement = note.classement;

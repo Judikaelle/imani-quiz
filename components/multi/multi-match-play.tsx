@@ -18,6 +18,7 @@ import { Stinger } from "@/components/quiz/reveal/stinger";
 import { TutoDesPoints } from "@/components/quiz/tuto-des-points";
 import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
 import { LoadingScreen } from "@/components/ui/loading-screen";
+import { useFinDeChargement } from "@/components/ui/attente";
 import { AVATAR_KEY, avatarEmoji } from "@/lib/duel/avatars";
 import { playerName } from "@/lib/duel/display";
 import { rapporterErreur } from "@/lib/erreurs/rapport";
@@ -191,7 +192,7 @@ function MatchSalon({
         <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
           <span className="rounded-full border-2 border-border px-3 py-1">{playoffLabel(state.maxRounds)}</span>
           <span className="rounded-full border-2 border-border px-3 py-1">{state.roundQuestions} questions/manche</span>
-          <span className="rounded-full border-2 border-border px-3 py-1">{state.timerSeconds} s de base</span>
+          <span className="rounded-full border-2 border-border px-3 py-1">{state.timerSeconds} s par question</span>
           <span className="rounded-full border-2 border-border px-3 py-1">
             {state.joueurs.length}/{MULTI_MAX_JOUEURS} joueurs
           </span>
@@ -414,6 +415,10 @@ export function MultiMatchPlay({
     return () => setPartieEnCours(false);
   }, [state?.status, depart]);
 
+  // Les données arrivées, on sort de l'attente — sous le voile si elle s'est
+  // vue (components/ui/attente.ts).
+  const chargementFini = useFinDeChargement(!!state);
+
   const enveloppe = (contenu: ReactNode) => (
     <>
       <BandeauHorsLigne visible={horsLigne} />
@@ -421,7 +426,7 @@ export function MultiMatchPlay({
     </>
   );
 
-  if (!state) return enveloppe(<LoadingScreen />);
+  if (!state || !chargementFini) return enveloppe(<LoadingScreen />);
 
   if (state.status === "abandoned") {
     return enveloppe(

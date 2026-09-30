@@ -24,6 +24,7 @@ import { aLHeure, retard } from "@/components/royale/a-l-heure";
 import { PassageDeRoyale } from "@/components/royale/passage";
 import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
 import { LoadingScreen } from "@/components/ui/loading-screen";
+import { useFinDeChargement } from "@/components/ui/attente";
 import { PASSAGE_PAR_DEFAUT } from "@/lib/animations";
 import { AVATAR_KEY, avatarEmoji } from "@/lib/duel/avatars";
 import { playerName } from "@/lib/duel/display";
@@ -34,7 +35,13 @@ import { caractereDe, estBot } from "@/lib/multi/bots";
 import type { EtatDePartie } from "@/lib/multi/etat";
 import { consequenceDuDepart, MULTI_MIN_JOUEURS, plafondDe } from "@/lib/multi/regles";
 import type { ChargeDeRoyale, ReponseDeRoyale, ResolutionDeTour } from "@/lib/multi/resolution";
-import { passageDEntree, passageDeSortie, PROFILS_DE_PASSAGE, revelationEnCours } from "@/lib/multi/passages";
+import {
+  departDeRevelation,
+  passageDEntree,
+  passageDeSortie,
+  PROFILS_DE_PASSAGE,
+  revelationEnCours,
+} from "@/lib/multi/passages";
 import {
   CADENCE_DU_BALAYAGE_MS,
   DUREE_DE_REVELATION_MS,
@@ -138,6 +145,8 @@ interface Couche {
   contenu: ReactNode;
   role?: "part" | "arrive";
   depuisMs?: number;
+  /** La durée du fondu, au travelling : celle de son profil, jamais écrite deux fois. */
+  dureeMs?: number;
 }
 
 /**
@@ -157,6 +166,7 @@ function ScenesDeRoyale({ couches }: { couches: Couche[] }) {
           ref={aLHeure(c.role ?? "", retard(c.depuisMs ?? 0))}
           data-scene={c.cle}
           className={c.role === "part" ? "royale-scenes__part" : c.role === "arrive" ? "royale-scenes__arrive" : undefined}
+          style={c.role && c.dureeMs !== undefined ? { animationDuration: `${c.dureeMs}ms` } : undefined}
         >
           {c.contenu}
         </div>
@@ -216,6 +226,8 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   // ne connaît que ce que le serveur a dit, ce qui est ce qui le rend testable.
   const ecran: EcranDeRoyale = jaiQuitte ? { quoi: "sortie", parti: true } : ecranDeRoyale(etat, resolution, username);
   const table = tableDeRoyale(etat, resolution, username);
+  // On sort du chargement sous le voile, s'il s'est vu (components/ui/attente.ts).
+  const chargementFini = useFinDeChargement(!(ecran.quoi === "chargement" && !ecran.fin));
 
   // UNE SEULE ANCRE D'HORLOGE POUR LE TOUR — voir `ancreDeRoyale`. Le chrono de
   // la question et l'avancement du balayage sont le même temps à un décalage
@@ -245,7 +257,8 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
    * question affichée a passé son chrono sans résolution en main, on compte
    * depuis cette fin ; une fois la résolution arrivée, on continue sur
    * l'horloge de la charge, à partir de l'instant d'arrivée. La révélation
-   * part à la bascule — à la réouverture, pas à l'arrivée.
+   * est posée à la bascule, sous le passage qui se rouvre, et ne part qu'une
+   * fois celui-ci entièrement rouvert.
    */
   const limiteMs = ecran.quoi === "question" ? ecran.timerSeconds * 1_000 : 0;
   const depuisFinCourante = ecran.quoi === "question" && ancreMs !== null ? elapsedMs - limiteMs : null;
@@ -261,9 +274,12 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   const laRevelationCourt =
     passageEntree !== null && tEntree !== null && revelationEnCours(passageEntree, tEntree, DUREE_DE_REVELATION_MS);
   const gel = !chronoTombe && entreeEnMain?.gel && passageEntree && !passageEntree.basculee ? entreeEnMain.gel : null;
+  const departDeLaRevelation = passageEntree ? departDeRevelation(passageEntree) : null;
+  const revelationDansMs = departDeLaRevelation !== null && tEntree !== null ? departDeLaRevelation - tEntree : 0;
 
-  // LE PASSAGE DE SORTIE — de la grille vers la question suivante, centré sur
-  // l'instant connu où la grille finit.
+  // LE PASSAGE DE SORTIE — de la grille vers la question suivante, joué entier
+  // avant l'instant connu où la grille finit : il a fini de se rouvrir quand la
+  // lecture de la question commence.
   const passageSortie =
     resolution?.suite.quoi === "question" && dureeBalayageMs > 0
       ? passageDeSortie(profil, balayageElapsedMs - dureeBalayageMs)
@@ -280,6 +296,9 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
     dureeBalayageMs,
     lectureMs: lectureDe(ecran.quoi === "question" ? (ecran.question?.question ?? "") : ""),
     revelationEnCours: laRevelationCourt,
+    // La question se pose sous le passage à sa bascule, et attend d'être
+    // découverte pour commencer.
+    grilleCedeAvantMs: passageSortie?.basculeMs != null ? -passageSortie.basculeMs : 0,
   });
 
   // La forme des tuiles suit le nombre encore en lice, jamais le plafond : c'est
@@ -454,6 +473,10 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
              constante est celle de la charnière, et c'est l'écran qui la
              connaît — `lib/duel/tour.ts` reste générique. */
           margeDeFermetureMs={MARGE_DE_CHARNIERE_MS}
+          /* Plus de vie : on regarde, on ne répond plus. Le serveur refusait
+             déjà la réponse (`repondreMulti`), mais en silence — la tuile se
+             peignait, et rien ne disait qu'elle ne comptait pas. */
+          horsJeu={d.mesVies <= 0}
           surOrdreDesChoix={(questionId, ordreMontre) => {
             ordres.current.set(questionId, ordreMontre);
           }}
@@ -501,6 +524,7 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
         monChoix={monSort?.choix ?? null}
         repondants={r.sorts.filter((sort) => sort.aRepondu).length}
         ordreAffiche={entreeEnMain?.ordre ?? null}
+        departDansMs={revelationDansMs}
       />
     ),
   });
@@ -660,21 +684,22 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
    * travelling, où l'écran qui part fond dans celui qui arrive.
    */
   const couches = (): Couche[] => {
+    if (!chargementFini) return [{ cle: "chargement", contenu: <LoadingScreen /> }];
     if (gel) return [sceneDeQuestion(gel)];
     const courante = sceneCourante();
     if (passageId === "travelling") {
       if (passageEntree?.phase === "ouvre" && passageEntree.basculee && entreeEnMain?.gel) {
         const d = passageEntree.depuisPhaseMs;
         return [
-          { ...sceneDeQuestion(entreeEnMain.gel), role: "part", depuisMs: d },
-          { ...courante, role: "arrive", depuisMs: d },
+          { ...sceneDeQuestion(entreeEnMain.gel), role: "part", depuisMs: d, dureeMs: profil.ouvreMs },
+          { ...courante, role: "arrive", depuisMs: d, dureeMs: profil.ouvreMs },
         ];
       }
       if (passageSortie?.phase === "ouvre" && resolution) {
         const d = passageSortie.depuisPhaseMs;
         return [
-          { ...sceneDeGrille(resolution), role: "part", depuisMs: d },
-          { ...courante, role: "arrive", depuisMs: d },
+          { ...sceneDeGrille(resolution), role: "part", depuisMs: d, dureeMs: profil.ouvreMs },
+          { ...courante, role: "arrive", depuisMs: d, dureeMs: profil.ouvreMs },
         ];
       }
     }
@@ -789,7 +814,7 @@ function SalonDeRoyale({
           Salon
         </h1>
         <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-          <span className="rounded-full border-2 border-border px-3 py-1">{etat.timerSeconds} s de base</span>
+          <span className="rounded-full border-2 border-border px-3 py-1">{etat.timerSeconds} s par question</span>
           <span className="rounded-full border-2 border-border px-3 py-1">
             {etat.mesVies} vie{etat.mesVies > 1 ? "s" : ""} chacun
           </span>

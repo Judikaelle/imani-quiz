@@ -138,7 +138,7 @@ export async function lireEtatDePartie(
   const questionId = p.questionIds[p.currentIndex];
   const question: SessionQuestion | null =
     p.status === "playing" ? ((await getQuestionsByIds([questionId])).get(questionId) ?? null) : null;
-  const limitMs = questionTimerSeconds(question, p.timerSeconds) * 1000;
+  const limitMs = questionTimerSeconds(question, p) * 1000;
   const duTour = p.status === "playing" ? reponses.filter((r) => r.questionId === questionId) : [];
 
   const royale = p.modeDeJeu === "royale";
@@ -160,7 +160,7 @@ export async function lireEtatDePartie(
   let recap: LigneDeRecap[] | null = null;
   if (p.status === "finished" && options.avecResultats) {
     const byId = await getQuestionsByIds(p.questionIds);
-    const limitFor = (qid: string) => questionTimerSeconds(byId.get(qid) ?? null, p.timerSeconds) * 1000;
+    const limitFor = (qid: string) => questionTimerSeconds(byId.get(qid) ?? null, p) * 1000;
     const usernames = joueurs.map((j) => j.username);
     const scores = scorePartie(p.questionIds, usernames, reponses, limitFor);
     classement = classer(scores);

@@ -54,6 +54,7 @@ export function TourDeQuestion({
   chronoDebug,
   sansCertitude = false,
   margeDeFermetureMs,
+  horsJeu = false,
   signalement,
   surOrdreDesChoix,
 }: {
@@ -107,6 +108,12 @@ export function TourDeQuestion({
    * phase seules.
    */
   margeDeFermetureMs?: number;
+  /**
+   * Plus de vie en royale : la question se regarde, elle ne se joue plus.
+   * Les propositions restent à l'écran — on suit la partie — mais fermées,
+   * et une phrase dit pourquoi. Voir `horsJeu` dans lib/duel/tour.ts.
+   */
+  horsJeu?: boolean;
   /**
    * De quoi signaler la question à l'écran : le mode et la partie qui
    * rangeront le signalement. Omis, pas de drapeau — le debug monte ce
@@ -268,6 +275,7 @@ export function TourDeQuestion({
     premiere: currentIndex === 0,
     engage,
     margeDeFermetureMs,
+    horsJeu,
   });
   /*
    * LA SAIGNÉE, MONTRÉE QUI COULE. Passé le chrono sans certitude, le score
@@ -561,6 +569,10 @@ export function TourDeQuestion({
             <p className="mt-3 text-xs font-black" style={{ color: "var(--candy-lose)" }}>
               Temps écoulé, mais la question reste ouverte — chaque seconde coûte&nbsp;: −{saigneeEnCours} pt
               {saigneeEnCours > 1 ? "s" : ""} pour l&rsquo;instant.
+            </p>
+          ) : horsJeu && phase === "reponse" ? (
+            <p className="mt-3 text-xs font-black uppercase tracking-widest text-muted-foreground" data-hors-jeu="">
+              Tu es hors jeu : tu regardes la suite, sans y répondre.
             </p>
           ) : (
             <p className="mt-3 text-xs text-muted-foreground">
