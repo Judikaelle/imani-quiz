@@ -35,10 +35,10 @@ import { PLAFOND_DE_CHARNIERE_MS, PLANCHER_DE_CHARNIERE_MS, delaiDeCharniere } f
 function pireDelaiLegitime(): number {
   const BASE_TIMER_MAX_S = BORNES.chrono.max;
 
-  // Un texte assez long pour saturer à la fois questionTimerSeconds (le
-  // facteur MAX_TIMER_FACTOR) et lectureDe (le plafond FRAPPE_MAX_MS) — peu
-  // importe la valeur exacte de ces plafonds : ce texte est plus long que ce
-  // qu'ils peuvent jamais lire sans saturer.
+  // Un texte assez long pour saturer lectureDe (le plafond FRAPPE_MAX_MS) —
+  // et questionTimerSeconds, s'il recommençait à étirer le chrono sur la
+  // longueur : peu importe la valeur exacte de ces plafonds, ce texte est plus
+  // long que ce qu'ils peuvent jamais lire sans saturer.
   const question = { question: "x".repeat(20_000), choices: [], image: null } as unknown as SessionQuestion;
 
   const limitMsPire = questionTimerSeconds(question, BASE_TIMER_MAX_S) * 1000;
@@ -117,10 +117,10 @@ describe("delaiDeCharniere", () => {
     );
   });
 
-  it("canari — le pire délai légitime vaut exactement 180 799 ms aujourd'hui", () => {
+  it("canari — le pire délai légitime vaut exactement 90 799 ms aujourd'hui", () => {
     // Le test précédent ne peut rougir que si le pire cas DÉPASSE le plafond
     // (240 000 ms) : une marge de plus de soixante secondes, dans laquelle
-    // MAX_TIMER_FACTOR, plafondDe("royale"), le budget ou le plancher du
+    // questionTimerSeconds, plafondDe("royale"), le budget ou le plancher du
     // balayage, son repos, DUREE_DE_REVELATION_MS, PASSAGE_D_ENTREE_MS ou les constantes de frappe
     // peuvent bouger sans qu'aucun test ne le remarque — alors que le chiffre
     // écrit dans la docstring de PLAFOND_DE_CHARNIERE_MS devient faux dès
@@ -130,7 +130,7 @@ describe("delaiDeCharniere", () => {
     // main — plutôt que la docstring qu'il faudrait deviner périmée.
     assert.equal(
       pireDelaiLegitime(),
-      180_799,
+      90_799,
       "le pire délai légitime a changé : recalcule-le et mets à jour la docstring de PLAFOND_DE_CHARNIERE_MS",
     );
   });

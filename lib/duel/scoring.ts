@@ -3,37 +3,26 @@ import type { Confidence } from "@/lib/quiz/confidence";
 import type { SessionQuestion } from "@/lib/quiz/queries";
 
 /**
- * Reading speed used to stretch the clock on long questions, in characters
- * per second — a comfortable scan, not a maximum reading speed.
- */
-const READ_CHARS_PER_SECOND = 15;
-/**
- * Characters the base timer is assumed to already cover. Below this a
- * question keeps exactly the session's timer, so short questions are no
- * easier or harder than they were.
- */
-const FREE_CHARS = 90;
-/** An illustration has to be looked at, not just read. */
-const IMAGE_SECONDS = 3;
-/** However long a question is, it can't take more than this much of the base. */
-const MAX_TIMER_FACTOR = 2.5;
-
-/**
- * How long a question stays open, in seconds.
+ * Combien de temps une question reste ouverte, en secondes : le temps réglé,
+ * ni plus ni moins.
  *
- * A one-line question with four one-word choices and a three-line question
- * with four clause-long choices are not the same amount of reading, and a
- * single fixed timer turns the second into a speed-reading test rather than
- * a knowledge one. Reading time is therefore *added* to the session's timer
- * rather than replacing it: short questions are left exactly as they were,
- * only long ones get more room.
+ * LE CHRONO S'ÉTIRAIT, ET RIEN NE LE DISAIT. Une seconde de plus par quinze
+ * caractères au-delà de quatre-vingt-dix — énoncé et propositions comptés —,
+ * trois pour une image, jusqu'à deux fois et demie la base : réglé à 10 s, un
+ * chrono en durait 15 ou 25 sur les questions un peu longues, c'est-à-dire la
+ * plupart de celles du corpus. On réglait une durée et on en jouait une autre.
+ *
+ * La lecture n'y perd pas : l'énoncé a sa propre phase AVANT le chrono, qui
+ * suit sa longueur (`lectureDe`, lib/duel/lecture.ts). Le temps réglé est
+ * celui de la réponse, et il vaut pour toutes les questions.
+ *
+ * La fonction reste, et la question en paramètre avec elle : c'est l'unique
+ * endroit où se décide le chrono d'une question — client et serveur
+ * l'appellent tous deux —, et le jour où une question devrait en avoir un
+ * autre, c'est ici que ça se dira.
  */
-export function questionTimerSeconds(question: SessionQuestion | null, baseSeconds: number): number {
-  if (!question) return baseSeconds;
-  const chars = question.question.length + (question.choices ?? []).reduce((n, c) => n + c.length, 0);
-  const reading = Math.max(0, Math.ceil((chars - FREE_CHARS) / READ_CHARS_PER_SECOND));
-  const extra = reading + (question.image ? IMAGE_SECONDS : 0);
-  return Math.min(baseSeconds + extra, Math.round(baseSeconds * MAX_TIMER_FACTOR));
+export function questionTimerSeconds(_question: SessionQuestion | null, baseSeconds: number): number {
+  return baseSeconds;
 }
 
 /**

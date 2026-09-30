@@ -7,17 +7,16 @@ import { DELAI_MAX_MS, delaiApres, demarrerSondage, estHorsLigne, type Horloge }
  * Le plus long délai qu'une charnière légitime puisse demander.
  *
  * Le pire cas légitime de `prochainDelaiDeRoyale` (royale.ts) tient dans les
- * cent-soixante-quatorze secondes, et c'est bien plus que ce que les crans de
+ * quatre-vingt-onze secondes, et c'est bien plus que ce que les crans de
  * l'interface laissent croire. Ce qui borne un chrono n'est pas
  * `TIMER_OPTIONS` (30 s au plus long) mais `BORNES.chrono.max` — soixante
  * secondes, écrites dans lib/duel/bornes.ts parce que « la création est une
  * action serveur » : une adresse qu'on appelle à la main avec la valeur qu'on
  * veut, ramenée dans les bornes et pas dans les crans.
  *
- * Le compte, depuis cette base : `questionTimerSeconds` ÉTIRE le chrono
- * jusqu'à `MAX_TIMER_FACTOR` (2,5) fois sa base sur les questions longues
- * (lib/duel/scoring.ts), et c'est la valeur étirée qui est servie — donc
- * 150 000 ms. Ajoutés la marge (300 ms), la gigue maximale (2 699 ms, soit
+ * Le compte, depuis cette base : `questionTimerSeconds` sert le chrono réglé,
+ * sans l'étirer — il le faisait jusqu'à deux fois et demie sur les questions
+ * longues (lib/duel/scoring.ts) —, donc 60 000 ms. Ajoutés la marge (300 ms), la gigue maximale (2 699 ms, soit
  * `AVANCE_DU_MENEUR_MS` + `GIGUE_DE_CHARNIERE_MS` - 1) et l'écoulé le plus
  * négatif possible pendant le balayage et la lecture de l'énoncé (environ
  * -27 800 ms à cinquante joueurs — 2 200 ms de passage (`PASSAGE_D_ENTREE_MS`),
@@ -25,28 +24,28 @@ import { DELAI_MAX_MS, delaiApres, demarrerSondage, estHorsLigne, type Horloge }
  * 12 800 ms de grille (8 000 ms de balayage au plancher de lisibilité, plus
  * `REPOS_APRES_BALAYAGE_MS` qui laisse la dernière chute finir et salue les
  * survivantes), et 8 200 ms de lecture plafonnée par `FRAPPE_MAX_MS`), le pire
- * cas atteint 180 799 ms. Le test
+ * cas atteint 90 799 ms. Le test
  * « garde le plafond au-dessus du pire délai légitime », dans
  * charnieres.test.ts, recompose ce nombre à partir de ces mêmes fonctions et
  * constantes — `BORNES.chrono.max` comprise — plutôt que de le coder en dur.
  *
  * CE CALCUL-CI, EN PROSE, NE L'EST PAS : cette inégalité tolère plus de
- * soixante secondes de marge, donc un `MAX_TIMER_FACTOR`, un `plafondDe("royale")`,
+ * soixante secondes de marge, donc un `questionTimerSeconds`, un `plafondDe("royale")`,
  * le budget ou le plancher du balayage, son repos, un `DUREE_DE_REVELATION_MS`,
  * un `PASSAGE_D_ENTREE_MS` ou des constantes de frappe qui bougent la laisseraient verte pendant que le
  * chiffre écrit plus haut deviendrait faux, sans un mot — et une marge élargie
  * rend cette dérive silencieuse plus probable, pas moins. Un second test, canari
- * celui-là, épingle le même calcul à l'ÉGALITÉ (180 799 ms aujourd'hui) : lui
+ * celui-là, épingle le même calcul à l'ÉGALITÉ (90 799 ms aujourd'hui) : lui
  * seul rougit si l'une de ces constantes change, et c'est le signal qu'il faut
  * réécrire cette docstring à la main plutôt qu'un défaut à corriger dans le
  * code. Il a fait son travail trois fois de suite sur la refonte de la royale :
  * 165 199 quand le balayage a été borné, 166 299 quand la révélation a été
  * réservée devant lui, 172 199 quand le mode a appris à respirer, 173 399 quand
  * on l'a encore ralenti, 180 799 quand la roulette, la poursuite, le salut et
- * les passages ont pris leur temps — et c'est chaque fois cette phrase-ci qu'il
- * a fallu réécrire.
+ * les passages ont pris leur temps, 90 799 quand le chrono a cessé de s'étirer
+ * — et c'est chaque fois cette phrase-ci qu'il a fallu réécrire.
  *
- * Quatre minutes laissent donc une marge d'une soixantaine de secondes, sans
+ * Quatre minutes laissent donc une marge de deux minutes et demie, sans
  * s'approcher de 2^31 - 1 ms (~24,8 jours), au-delà duquel `setTimeout` part
  * immédiatement dans les moteurs réels. ÉLARGIR PLUTÔT QUE BORNER LE CHRONO
  * D'UNE ROYALE, et c'est un choix : borner le chrono serait une restriction de
