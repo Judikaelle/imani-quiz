@@ -67,7 +67,7 @@ export async function listDuelHistory(
       s.hostUsername,
       s.guestUsername,
       answers.filter((a) => a.duelSessionId === s.id),
-      (qid) => questionTimerSeconds(byId.get(qid) ?? null, s.timerSeconds) * 1000,
+      (qid) => questionTimerSeconds(byId.get(qid) ?? null, s) * 1000,
     );
     return {
       id: s.id,

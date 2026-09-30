@@ -190,7 +190,8 @@ export function questionCloseMulti(
  *
  * `repli` laisse l'appelant dire deux choses que cette fonction ne peut pas
  * savoir : le chrono EFFECTIF de la question — questionTimerSeconds l'allonge
- * sur les longues, et `partie.timerSeconds` n'est que le réglage du salon — et
+ * sur les longues dans les parties d'avant le 30 septembre 2026, et
+ * `partie.timerSeconds` n'est que le réglage du salon — et
  * le temps d'attente avant que le filet ne s'ouvre, qui n'est pas le même
  * selon le mode. Sans rien, c'est le comportement d'hier, au caractère près.
  */

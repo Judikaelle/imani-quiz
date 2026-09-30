@@ -15,7 +15,7 @@ export interface EtatDuTour {
   phase: PhaseQuestion;
   /** Le chiffre du « 3, 2, 1 », ou zéro quand on n'y est plus. */
   decompte: number;
-  /** Le chrono de CETTE question, allongé pour sa longueur — voir questionTimerSeconds. */
+  /** Le chrono de CETTE question — celui de la version de la partie, voir questionTimerSeconds. */
   limitMs: number;
   timeUp: boolean;
   /** La part de chrono qui reste, entre 0 et 1 : c'est la barre. */
@@ -34,6 +34,7 @@ export function etatDuTour({
   premiere,
   engage,
   margeDeFermetureMs,
+  horsJeu,
 }: {
   elapsedMs: number;
   timerSeconds: number;
@@ -56,6 +57,14 @@ export function etatDuTour({
    * générique, sans en dépendre.
    */
   margeDeFermetureMs?: number;
+  /**
+   * La joueuse n'a plus de vie : elle regarde la suite, elle n'y répond plus.
+   *
+   * Le serveur refusait déjà sa réponse (`repondreMulti`), mais en silence :
+   * les propositions restaient cliquables, le clic prenait, et rien ne disait
+   * qu'il ne comptait pas.
+   */
+  horsJeu?: boolean;
 }): EtatDuTour {
   const phase = phaseDeQuestion(elapsedMs, premiere, lectureMs);
   const limitMs = timerSeconds * 1000;
@@ -78,6 +87,6 @@ export function etatDuTour({
     // `fermetureAnticipee` est un verrou différent, demandé explicitement par
     // l'appelant : il ferme AVANT l'échéance, jamais après, et n'existe que
     // si `margeDeFermetureMs` est passé.
-    verrouille: engage || phase !== "reponse" || fermetureAnticipee,
+    verrouille: engage || phase !== "reponse" || fermetureAnticipee || horsJeu === true,
   };
 }

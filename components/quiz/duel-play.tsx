@@ -20,6 +20,7 @@ import {
 } from "@/app/duel/actions";
 import { DuelMenu } from "@/components/quiz/duel-menu";
 import { LoadingScreen } from "@/components/ui/loading-screen";
+import { useFinDeChargement } from "@/components/ui/attente";
 import { MusiqueDuDuel } from "@/components/quiz/musique-du-duel";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { useResultatsDeFin } from "@/components/quiz/use-resultats-de-fin";
@@ -259,6 +260,10 @@ export function DuelPlay({
     [duelId, envoyer],
   );
 
+  // Les données arrivées, on sort de l'attente — sous le voile si elle s'est
+  // vue (components/ui/attente.ts).
+  const chargementFini = useFinDeChargement(!!etat && !(etat.status === "finished" && !etat.results));
+
   // Ce qu'on rend dans tous les cas : la musique, la bannière de coupure, et
   // le corps du moment. L'écran de chargement sortait ici en court-circuit, et
   // la bannière était montée plus bas — donc jamais tant que le premier
@@ -282,7 +287,7 @@ export function DuelPlay({
     </div>
   );
 
-  if (!etat || (etat.status === "finished" && !etat.results)) return enveloppe(<LoadingScreen />);
+  if (!etat || (etat.status === "finished" && !etat.results) || !chargementFini) return enveloppe(<LoadingScreen />);
 
   const isHost = username === etat.hostUsername;
   const opponentUsername = isHost ? etat.guestUsername : etat.hostUsername;

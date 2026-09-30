@@ -13,8 +13,15 @@
  *    se rouvrait sur une question figée, puis la réponse tombait d'un coup
  *    quand la charge arrivait.
  * 2. **La sortie** — la fin de la grille, vers la question suivante. Son
- *    instant est CONNU (la même horloge date le balayage) : le passage est
- *    centré dessus, fermé à l'instant exact du changement.
+ *    instant est CONNU (la même horloge date le balayage) : le passage se
+ *    joue entier AVANT lui, et finit de se rouvrir à l'instant exact où la
+ *    lecture de la question commence.
+ *
+ * DANS LES DEUX SENS, L'ÉCRAN QUI ARRIVE NE DÉMARRE QU'UNE FOIS DÉCOUVERT. Il
+ * est posé sous le passage à la bascule, immobile, et ne part — la roulette,
+ * l'énoncé qui s'écrit — qu'à la fin de la réouverture (`ouvertMs`). Il
+ * partait à la bascule : la roulette tournait sous le voile qui remontait,
+ * l'énoncé s'écrivait dessous, et on en ratait la première seconde.
  *
  * Quatre façons de passer, au choix du joueur (lib/animations.ts). Ce ne sont
  * que des habits : la bascule tombe au même instant quel que soit le
@@ -37,22 +44,33 @@ export interface ProfilDePassage {
 }
 
 /**
- * Les durées des quatre passages, reprises des maquettes du 29 septembre 2026.
+ * Les durées des quatre passages.
  *
- * - Le **voile** : 3,6 s — il monte en 40 %, tient 20 %, repart en 40 %.
- * - Le **rideau** : 3,4 s — les pans se ferment en 1,4 s, tiennent 400 ms sur
- *   le médaillon, se rouvrent en 1,6 s.
- * - L'**iris** : 2,6 s — il se referme sur ta figure en une seconde, s'y
- *   attarde 300 ms, se ferme en 200 ms, reste noir 100 ms, puis se rouvre en
- *   une seconde.
- * - Le **travelling** : un fondu enchaîné de 1,4 s, sans rien qui ferme.
+ * PLUS COURTES DE DEUX SECONDES QUE LES MAQUETTES, et c'est une demande : le
+ * voile des maquettes du 29 septembre 2026 durait 3,6 s, et il se joue deux
+ * fois par question. Il tient maintenant en 1,6 s — les mêmes proportions,
+ * 40 % pour monter, 20 % tenu, 40 % pour repartir. Aucun autre ne le dépasse :
+ * la réserve du serveur est commune à la table (`PASSAGE_D_ENTREE_MS`), et un
+ * seul passage plus long allongerait chaque question pour tout le monde.
+ *
+ * - Le **voile** : 1,6 s — il monte en 640 ms, tient 320 ms, repart en 640 ms.
+ * - Le **rideau** : 1,6 s — les pans se ferment en 620 ms, tiennent 280 ms sur
+ *   le médaillon, se rouvrent en 700 ms.
+ * - L'**iris** : 1,6 s — il se referme sur ta figure en 640 ms, s'y attarde,
+ *   se ferme, reste noir 80 ms, puis se rouvre en 560 ms.
+ * - Le **travelling** : un fondu enchaîné d'une seconde, sans rien qui ferme.
  */
 export const PROFILS_DE_PASSAGE: Record<PassageId, ProfilDePassage> = {
-  voile: { fermeMs: 1_440, tientMs: 720, ouvreMs: 1_440 },
-  rideau: { fermeMs: 1_400, tientMs: 400, ouvreMs: 1_600 },
-  iris: { fermeMs: 1_500, tientMs: 100, ouvreMs: 1_000 },
-  travelling: { fermeMs: 0, tientMs: 0, ouvreMs: 1_400 },
+  voile: { fermeMs: 640, tientMs: 320, ouvreMs: 640 },
+  rideau: { fermeMs: 620, tientMs: 280, ouvreMs: 700 },
+  iris: { fermeMs: 960, tientMs: 80, ouvreMs: 560 },
+  travelling: { fermeMs: 0, tientMs: 0, ouvreMs: 1_000 },
 };
+
+/** La durée entière d'un passage : fermé, tenu, rouvert. */
+export function dureeDuPassage(profil: ProfilDePassage): number {
+  return profil.fermeMs + profil.tientMs + profil.ouvreMs;
+}
 
 /**
  * Combien de temps un passage d'entrée attend une charge qui n'arrive pas.
@@ -75,9 +93,15 @@ export interface EtatDePassage {
   basculee: boolean;
   /** L'instant de la bascule, sur le même repère que le temps donné — null tant qu'il n'est pas connu. */
   basculeMs: number | null;
+  /**
+   * L'instant où le passage a fini de se rouvrir : le nouvel écran est
+   * entièrement découvert, et c'est là qu'il démarre. Même repère, null tant
+   * qu'il n'est pas connu.
+   */
+  ouvertMs: number | null;
 }
 
-const RIEN: EtatDePassage = { phase: null, depuisPhaseMs: 0, basculee: false, basculeMs: null };
+const RIEN: EtatDePassage = { phase: null, depuisPhaseMs: 0, basculee: false, basculeMs: null, ouvertMs: null };
 
 /** Les trois phases posées bout à bout, et où `t` tombe dedans. */
 function phaseEntre(t: number, debut: number, finFerme: number, finTenue: number, finOuvre: number) {
@@ -104,8 +128,10 @@ export function passageDEntree(profil: ProfilDePassage, t: number, arriveeMs: nu
   const abandon = profil.fermeMs + profil.tientMs + TENUE_MAX_MS;
 
   if (arriveeMs !== null && arriveeMs >= abandon) {
+    // Plus rien à rouvrir : l'écran change là où la charge tombe, et démarre
+    // aussitôt.
     const { phase, depuisPhaseMs } = phaseEntre(t, 0, finFerme, abandon, abandon + profil.ouvreMs);
-    return { phase, depuisPhaseMs, basculee: t >= arriveeMs, basculeMs: arriveeMs };
+    return { phase, depuisPhaseMs, basculee: t >= arriveeMs, basculeMs: arriveeMs, ouvertMs: arriveeMs };
   }
 
   const finTenue = arriveeMs === null ? abandon : Math.max(profil.fermeMs + profil.tientMs, arriveeMs);
@@ -116,15 +142,17 @@ export function passageDEntree(profil: ProfilDePassage, t: number, arriveeMs: nu
     depuisPhaseMs,
     basculee: arriveeMs !== null && t >= finTenue,
     basculeMs: arriveeMs !== null ? finTenue : null,
+    ouvertMs: arriveeMs !== null ? finTenue + profil.ouvreMs : null,
   };
 }
 
 /**
  * Combien de temps avant la fin de la grille le passage de sortie commence à
- * se fermer : sa fermeture, plus la moitié de son temps tenu.
+ * se fermer : sa durée entière, puisqu'il doit avoir fini de se rouvrir quand
+ * la question commence.
  */
 export function avanceDeSortie(profil: ProfilDePassage): number {
-  return profil.fermeMs + profil.tientMs / 2;
+  return dureeDuPassage(profil);
 }
 
 /** La plus grande avance des quatre : ce que le repos après le salut doit laisser. */
@@ -136,23 +164,38 @@ export const AVANCE_DE_SORTIE_MAX_MS = Math.max(
  * Le passage de la fin de la grille vers la question suivante.
  *
  * `t` se compte depuis la fin de la grille (`balayageElapsedMs -
- * dureeBalayageMs`) : zéro est l'instant où l'écran change, et le passage est
- * fermé à cet instant-là, au milieu de son temps tenu. Le travelling, qui ne
- * ferme rien, fond d'un écran dans l'autre à partir de zéro.
+ * dureeBalayageMs`) : zéro est l'instant où la lecture de la question commence,
+ * et le passage a fini de se rouvrir à cet instant-là. L'écran bascule sous le
+ * passage fermé, au début de la réouverture (`basculeMs`, négatif) : la
+ * question y est posée, muette, le temps qu'on la découvre.
+ *
+ * IL ÉTAIT CENTRÉ SUR ZÉRO, fermé à l'instant du changement : la lecture
+ * partait sous le voile, et l'énoncé s'écrivait pendant la seconde et demie où
+ * il remontait encore. Le travelling, qui ne ferme rien, fond d'un écran dans
+ * l'autre pendant la seconde qui précède.
  */
 export function passageDeSortie(profil: ProfilDePassage, t: number): EtatDePassage {
-  const debut = -avanceDeSortie(profil);
-  const finTenue = profil.tientMs / 2;
-  const { phase, depuisPhaseMs } = phaseEntre(t, debut, debut + profil.fermeMs, finTenue, finTenue + profil.ouvreMs);
-  return { phase, depuisPhaseMs, basculee: t >= 0, basculeMs: 0 };
+  const debut = -dureeDuPassage(profil);
+  const bascule = -profil.ouvreMs;
+  const { phase, depuisPhaseMs } = phaseEntre(t, debut, debut + profil.fermeMs, bascule, 0);
+  return { phase, depuisPhaseMs, basculee: t >= bascule, basculeMs: bascule, ouvertMs: 0 };
 }
 
 /**
- * La révélation court-elle ?
+ * L'instant où la révélation démarre : une fois le passage d'entrée
+ * entièrement rouvert — ni à l'arrivée de la charge, ni à la bascule.
+ */
+export function departDeRevelation(passage: EtatDePassage): number | null {
+  return passage.ouvertMs;
+}
+
+/**
+ * La révélation est-elle à l'écran ?
  *
- * Elle part à la bascule du passage d'entrée — à la réouverture, pas à
- * l'arrivée de la charge — et dure `dureeMs`.
+ * Posée dès la bascule, sous le passage qui se rouvre — immobile, elle attend
+ * d'être découverte —, elle dure ensuite `dureeMs` à partir de son départ.
  */
 export function revelationEnCours(passage: EtatDePassage, t: number, dureeMs: number): boolean {
-  return passage.basculeMs !== null && t >= passage.basculeMs && t < passage.basculeMs + dureeMs;
+  const depart = departDeRevelation(passage);
+  return passage.basculeMs !== null && depart !== null && t >= passage.basculeMs && t < depart + dureeMs;
 }

@@ -664,6 +664,14 @@ describe("le temps d'une question de royale", () => {
     assert.equal(t({ elapsedMs: -1, balayageElapsedMs: 4_500 }), "lecture");
   });
 
+  it("rend l'écran à la question SOUS le passage de sortie, avant la fin de la grille", () => {
+    // Le passage se rouvre sur la question : elle doit être là dessous, posée
+    // et encore muette, pour que sa lecture ne parte qu'une fois l'écran
+    // découvert. La grille cède donc la place à la bascule du passage.
+    assert.equal(t({ elapsedMs: -3_000, balayageElapsedMs: 3_399, grilleCedeAvantMs: 600 }), "grille");
+    assert.equal(t({ elapsedMs: -2_800, balayageElapsedMs: 3_400, grilleCedeAvantMs: 600 }), "lecture");
+  });
+
   it("passe à la réponse quand le chrono part", () => {
     assert.equal(t({ elapsedMs: 0, balayageElapsedMs: 5_000 }), "reponse");
     assert.equal(t({ elapsedMs: 9_000, balayageElapsedMs: 14_000 }), "reponse");

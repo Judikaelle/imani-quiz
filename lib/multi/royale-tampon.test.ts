@@ -4,7 +4,7 @@ import { eq } from "drizzle-orm";
 import type { DrizzleDb } from "@/lib/db/client";
 import { partie } from "@/lib/db/schema";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
-import { questionTimerSeconds } from "@/lib/duel/scoring";
+import { questionTimerSeconds, type ReglageDuChrono } from "@/lib/duel/scoring";
 import { seedThemes, useTestDb } from "@/lib/test-support/db";
 import { arbitrerPartie } from "./jeu";
 import { creerPartie, lancerPartie, rejoindrePartie } from "./salle";
@@ -48,8 +48,8 @@ const lirePartie = async (id: string) => (await db.select().from(partie).where(e
  * longues, et c'est cette valeur-là — la seule — qu'`arbitrerPartie` compare
  * à l'écoulé.
  */
-async function limiteDe(qid: string, baseSecondes: number) {
-  return questionTimerSeconds((await getQuestionsByIds([qid])).get(qid) ?? null, baseSecondes) * 1_000;
+async function limiteDe(qid: string, partie: ReglageDuChrono) {
+  return questionTimerSeconds((await getQuestionsByIds([qid])).get(qid) ?? null, partie) * 1_000;
 }
 
 /** Recule le départ de la question en cours de `ms`, sans arbitrer. */
@@ -72,7 +72,7 @@ async function royaleAuBout(theme: string, count: number) {
   // arbitrerPartie ne poserait jamais son UPDATE. Une royale ferme à ce
   // chrono et à rien d'autre — questionCloseRoyale n'exige pas la grâce de
   // l'annonce, que questionCloseMulti réclamait encore ici.
-  const recul = (await limiteDe(p.questionIds[count - 1], p.timerSeconds)) + 1_000;
+  const recul = (await limiteDe(p.questionIds[count - 1], p)) + 1_000;
   await db
     .update(partie)
     .set({ currentIndex: count - 1, questionStartedAt: new Date(Date.now() - recul) })
@@ -125,7 +125,7 @@ describe("le chrono d'une royale est celui qu'on a réglé, même sur une questi
     await lancerPartie(id, HOTE);
     const p = await lirePartie(id);
     const regle = p.timerSeconds * 1_000;
-    assert.equal(await limiteDe(p.questionIds[p.currentIndex], p.timerSeconds), regle);
+    assert.equal(await limiteDe(p.questionIds[p.currentIndex], p), regle);
 
     // Juste avant le chrono réglé : la question tient.
     await reculer(id, regle - 1_000);

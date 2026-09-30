@@ -238,7 +238,7 @@ async function limiteDe(partieId: string) {
   const p = await lirePartie(partieId);
   const qid = p.questionIds[p.currentIndex];
   const q = (await getQuestionsByIds([qid])).get(qid) ?? null;
-  return questionTimerSeconds(q, p.timerSeconds) * 1000;
+  return questionTimerSeconds(q, p) * 1000;
 }
 
 /**

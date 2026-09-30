@@ -138,7 +138,7 @@ export async function getDuelBilan(username: string): Promise<Bilan> {
       s.hostUsername,
       s.guestUsername,
       answers.filter((a) => a.duelSessionId === s.id),
-      (qid) => questionTimerSeconds(byId.get(qid) ?? null, s.timerSeconds) * 1000,
+      (qid) => questionTimerSeconds(byId.get(qid) ?? null, s) * 1000,
     );
     const mien = s.hostUsername === username ? scored.host : scored.guest;
     const matiere = matiereDe(s.theme);

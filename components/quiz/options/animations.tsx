@@ -75,15 +75,15 @@ function ChoixDuPassage() {
   const [lancement, setLancement] = useState(0);
   const enCours = lancement > 0;
   const ecoule = useChrono(enCours);
-  // Le passage de sortie, centré sur la bascule : on commence par la fermeture.
+  // Le passage de sortie, qui finit de se rouvrir à zéro : on commence par la
+  // fermeture, une durée entière plus tôt.
   const t = ecoule - avanceDeSortie(profil);
   const etat = passageDeSortie(profil, enCours ? t : -1e9);
-  const fin = profil.tientMs / 2 + profil.ouvreMs;
   useEffect(() => {
-    if (!enCours || t < fin + 200) return;
+    if (!enCours || t < 200) return;
     const id = window.setTimeout(() => setLancement(0), 0);
     return () => window.clearTimeout(id);
-  }, [enCours, t, fin]);
+  }, [enCours, t]);
   const basculee = enCours && etat.basculee;
 
   return (

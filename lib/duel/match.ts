@@ -281,7 +281,7 @@ function noterLaManche(
   byId: Map<string, SessionQuestion>,
   answers: (typeof duelAnswer.$inferSelect)[],
 ): MancheNotee {
-  const limitFor = (qid: string) => questionTimerSeconds(byId.get(qid) ?? null, session.timerSeconds) * 1000;
+  const limitFor = (qid: string) => questionTimerSeconds(byId.get(qid) ?? null, session) * 1000;
   const scored = scoreDuel(
     session.questionIds,
     session.hostUsername,

@@ -43,6 +43,15 @@ import {
  * lib/multi/royale-scene.ts, où un test garde leur ordre.
  *
  * ---------------------------------------------------------------------------
+ * ELLE ATTEND D'ÊTRE DÉCOUVERTE
+ * ---------------------------------------------------------------------------
+ * L'écran est posé sous le passage dès la bascule, et la roue ne part qu'une
+ * fois le passage entièrement rouvert (`departDansMs`, qui vient de
+ * `departDeRevelation`). Elle partait au montage, au début de la réouverture :
+ * la roue tournait sous le voile qui remontait, et on ratait son premier
+ * tiers.
+ *
+ * ---------------------------------------------------------------------------
  * CE QUI NE SE TESTE PAS ICI
  * ---------------------------------------------------------------------------
  * Le mouvement lui-même : un état transitoire d'animation, qui se regarde. Ce
@@ -56,6 +65,7 @@ export function RevelationDeRoyale({
   monChoix,
   repondants,
   ordreAffiche,
+  departDansMs = 0,
 }: {
   solution: string;
   parChoix: Record<string, number>;
@@ -64,6 +74,12 @@ export function RevelationDeRoyale({
   repondants: number;
   /** L'ordre dans lequel la question a été montrée sur cet écran, s'il est connu. */
   ordreAffiche: readonly string[] | null;
+  /**
+   * Dans combien de temps le passage aura fini de se rouvrir : la roue attend
+   * jusque-là. Lu une fois, au montage — l'horloge de la révélation est la
+   * sienne, pas celle de l'écran.
+   */
+  departDansMs?: number;
 }) {
   const tuiles = ordreDesTuiles(ordreAffiche, solution, parChoix);
   const pas = pasDeLaRoulette(tuiles.length, tuiles.indexOf(solution));
@@ -75,10 +91,13 @@ export function RevelationDeRoyale({
    * le battement de cent de l'écran, et elle ne court que sur cet écran.
    */
   const [instant, setInstant] = useState(() => (reducedMotion() ? Number.POSITIVE_INFINITY : -1));
+  const [attenteMs] = useState(() => Math.max(0, Math.round(departDansMs)));
   useEffect(() => {
     if (reducedMotion()) return;
     const jalons = [...new Set([...pas.map((p) => p.ms), TITRE_DE_VERDICT_MS, EXTINCTION_MS, VAGUE_MS])];
-    const minuteurs = jalons.map((ms) => window.setTimeout(() => setInstant((avant) => Math.max(avant, ms)), ms));
+    const minuteurs = jalons.map((ms) =>
+      window.setTimeout(() => setInstant((avant) => Math.max(avant, ms)), ms + attenteMs),
+    );
     return () => minuteurs.forEach((m) => window.clearTimeout(m));
     // Monté une fois par tour : la clé de la scène change avec lui.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -123,7 +142,7 @@ export function RevelationDeRoyale({
               eteinte={eteintes && choix !== solution}
               gagne={gagne && choix === solution}
               reduit={reduit}
-              departBarreMs={BARRES_MS + barres.indexOf(choix) * ECART_DES_BARRES_MS}
+              departBarreMs={attenteMs + BARRES_MS + barres.indexOf(choix) * ECART_DES_BARRES_MS}
             />
           ))}
         </div>

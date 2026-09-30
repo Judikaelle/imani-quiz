@@ -6,7 +6,7 @@ import { etatDuTour } from "./tour";
 
 const tour = (
   elapsedMs: number,
-  extra: { premiere?: boolean; engage?: boolean; timerSeconds?: number; margeDeFermetureMs?: number } = {},
+  extra: { premiere?: boolean; engage?: boolean; timerSeconds?: number; margeDeFermetureMs?: number; horsJeu?: boolean } = {},
 ) =>
   etatDuTour({
     elapsedMs,
@@ -15,6 +15,7 @@ const tour = (
     premiere: extra.premiere ?? false,
     engage: extra.engage ?? false,
     margeDeFermetureMs: extra.margeDeFermetureMs,
+    horsJeu: extra.horsJeu,
   });
 
 describe("l'état d'un tour", () => {
@@ -87,5 +88,16 @@ describe("l'état d'un tour", () => {
     assert.equal(tour(14_699, { margeDeFermetureMs: 300 }).verrouille, false, "juste avant la marge, encore ouvert");
     assert.equal(tour(14_700, { margeDeFermetureMs: 300 }).verrouille, true, "pile sur la marge, déjà fermé");
     assert.equal(tour(15_000, { margeDeFermetureMs: 300 }).verrouille, true, "et bien sûr après l'échéance elle-même");
+  });
+
+  it("ferme les propositions à qui est hors jeu, du début à la fin de la question", () => {
+    // En royale, une joueuse éliminée reste à table et regarde : la question
+    // s'affiche, mais le serveur refuse sa réponse — en silence. Les
+    // propositions restaient cliquables, et la tuile choisie se peignait
+    // comme si la réponse était partie.
+    for (const t of [0, 5_000, 14_000]) {
+      assert.equal(tour(t, { horsJeu: true }).verrouille, true, `à ${t} ms, une joueuse hors jeu pouvait répondre`);
+    }
+    assert.equal(tour(5_000).verrouille, false, "sans hors-jeu, rien ne change");
   });
 });

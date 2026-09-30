@@ -4,7 +4,7 @@ import { getDuelDb } from "@/lib/duel/db";
 import { type PlayableQuestion, withoutSolution } from "@/lib/duel/etat";
 import { LECTURE_MAX_MS, lectureDe } from "@/lib/duel/lecture";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
-import { questionTimerSeconds } from "@/lib/duel/scoring";
+import { questionTimerSeconds, type ReglageDuChrono } from "@/lib/duel/scoring";
 import { type EtatDePartie, lireEtatDePartie } from "@/lib/multi/etat";
 import { arbitrerPartie } from "@/lib/multi/jeu";
 import { DEPART_DU_REVEAL_MS, doitArbitrerMulti, meneurDe, plafondDe } from "@/lib/multi/regles";
@@ -64,7 +64,7 @@ export type SuiteDeRoyale =
       question: PlayableQuestion;
       /** Une durée, négative pendant le balayage puis la lecture. La convention de questionElapsedMs. */
       elapsedMs: number;
-      /** Le chrono de CETTE question : questionTimerSeconds l'allonge sur les longues. */
+      /** Le chrono de CETTE question, selon la version de la partie — voir questionTimerSeconds. */
       timerSeconds: number;
     }
   | {
@@ -212,10 +212,10 @@ function finDeRoyale(joueurs: { username: string; vies: number; abandonne: boole
   };
 }
 
-/** Le chrono effectif d'une question — questionTimerSeconds l'allonge sur les longues. */
-async function limiteDe(questionId: string, baseSeconds: number): Promise<number> {
+/** Le chrono effectif d'une question — celui de la version de la partie, voir questionTimerSeconds. */
+async function limiteDe(questionId: string, partie: ReglageDuChrono): Promise<number> {
   const q = (await getQuestionsByIds([questionId])).get(questionId) ?? null;
-  return questionTimerSeconds(q, baseSeconds) * 1000;
+  return questionTimerSeconds(q, partie) * 1000;
 }
 
 /**
@@ -244,7 +244,7 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
   let joueurs = await joueursDe(db, partieId);
   if (!joueurs.some((j) => j.username === lecteur)) return { quoi: "interdit" };
 
-  const limitMs = await limiteDe(p.questionIds[p.currentIndex], p.timerSeconds);
+  const limitMs = await limiteDe(p.questionIds[p.currentIndex], p);
   if (
     p.status === "playing" &&
     doitArbitrerMulti(p, joueurs, lecteur, Date.now(), { limitMs, repliMs: REPLI_D_ARBITRAGE_ROYALE_MS })
@@ -406,7 +406,7 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
           index: p.currentIndex,
           question: withoutSolution(suivante),
           elapsedMs: Date.now() - p.questionStartedAt.getTime(),
-          timerSeconds: Math.round(questionTimerSeconds(suivante, p.timerSeconds)),
+          timerSeconds: Math.round(questionTimerSeconds(suivante, p)),
         }
       : finDeRoyale(joueurs);
 

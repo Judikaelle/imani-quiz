@@ -1,3 +1,7 @@
+"use client";
+
+import { useLayoutEffect, useRef } from "react";
+import { alignerLeDecor } from "@/components/ui/attente";
 import { DECORS } from "@/lib/apparence";
 
 /**
@@ -10,6 +14,13 @@ import { DECORS } from "@/lib/apparence";
  * Les figures du fond et l'emblème suivent le décor choisi dans Options, et
  * les taches les couleurs du fond et de la touche : tout passe par les
  * attributs que lib/apparence.ts pose sur <html>, rien n'est à surveiller ici.
+ *
+ * UN SEUL DÉCOR POUR TOUTE LA VISITE, même monté par chaque écran. Le menu a le
+ * sien dans son gabarit, chaque salle le sien, le chargement de la route aussi :
+ * d'une route à l'autre, un nouveau décor remplaçait l'ancien et ses taches
+ * repartaient de leur place de départ — elles sautaient. Chaque décor se cale
+ * sur l'horloge du premier (`alignerLeDecor`, components/ui/attente.ts), et le
+ * relais ne se voit plus.
  */
 const BLOBS = [
   { size: "34rem", color: "var(--candy-p2)", top: "-12rem", right: "-10rem", delay: "0s" },
@@ -35,8 +46,12 @@ const COULOIRS = [
 ];
 
 export function DuelStage() {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (ref.current) alignerLeDecor(ref.current);
+  }, []);
   return (
-    <div className="candy-stage" aria-hidden="true">
+    <div ref={ref} className="candy-stage" aria-hidden="true">
       {BLOBS.map((b) => (
         <span
           key={`${b.top ?? b.bottom}-${b.left ?? b.right}`}
