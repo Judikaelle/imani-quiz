@@ -7,13 +7,15 @@ import { MatieresPicker } from "@/components/quiz/matieres-picker";
 import { RangeeDeReglages, Reglage } from "@/components/quiz/reglages-en-rangee";
 import { libelleDesMatieres } from "@/lib/quiz/matieres";
 import type { ThemeWithCount } from "@/lib/quiz/queries";
+import { DUEL_TIMER_SECONDS } from "@/lib/duel/chrono";
 import { SOLO_QUESTION_COUNTS } from "@/lib/solo/queries";
 
 /**
  * Deux réglages, et on part.
  *
- * Le temps par question n'est pas proposé : il vient du chrono ordinaire, et
- * s'allonge tout seul pour les questions longues (voir questionTimerSeconds).
+ * Le temps par question n'est pas proposé : c'est le chrono ordinaire
+ * (`DUEL_TIMER_SECONDS`), le même pour toutes les questions — la lecture de
+ * l'énoncé a sa propre phase, avant qu'il ne parte.
  * Un réglage de plus sur un écran qu'on ouvre pour réviser dix minutes, c'est
  * un réglage qu'on subit.
  *
@@ -55,7 +57,7 @@ export function SoloCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
       {/* Sous les réglages et au-dessus de la dalle : c'est un réglage absent
           qu'on explique, pas une note de bas de page. */}
       <p className="text-xs text-muted-foreground">
-        Pas de chrono à régler : il s&apos;allonge tout seul sur les questions longues.
+        Pas de chrono à régler : chaque question te laisse {DUEL_TIMER_SECONDS} secondes, une fois l&apos;énoncé lu.
       </p>
 
       <button

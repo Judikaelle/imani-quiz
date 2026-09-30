@@ -1,4 +1,5 @@
 import { sql } from "drizzle-orm";
+import { CHRONO_ACTUEL } from "@/lib/duel/chrono";
 import {
   index,
   integer,
@@ -313,6 +314,14 @@ export const duelSession = sqliteTable(
   // Chosen by the host at creation — see lib/duel/queries.ts's createDuel.
   mode: text("mode", { enum: ["qcm", "libre"] }).notNull().default("qcm"),
   timerSeconds: integer("timer_seconds").notNull().default(15),
+  /**
+   * La version du chrono de cette partie — voir `questionTimerSeconds`.
+   * Nulle sur toutes celles d'avant le 30 septembre 2026, qui se sont jouées —
+   * et se relisent — au chrono étiré. Posée par drizzle sur chaque nouvelle
+   * partie, et PAS par la base : un DEFAULT SQL l'aurait écrite aussi sur les
+   * anciennes, dont les scores auraient changé du jour au lendemain.
+   */
+  chronoVersion: integer("chrono_version").$defaultFn(() => CHRONO_ACTUEL),
   // null = every cg-* subject mixed ("culture-generale" aggregate, see
   // matchesTheme in lib/quiz/queries.ts) — same convention as quizSession.theme.
   theme: text("theme"),
@@ -613,6 +622,14 @@ export const soloSession = sqliteTable(
     /** Même convention que duelSession.theme : null pour tout le corpus, plusieurs matières séparées par des virgules. */
     theme: text("theme"),
     timerSeconds: integer("timer_seconds").notNull().default(15),
+    /**
+     * La version du chrono de cette partie — voir `questionTimerSeconds`.
+     * Nulle sur toutes celles d'avant le 30 septembre 2026, qui se sont jouées —
+     * et se relisent — au chrono étiré. Posée par drizzle sur chaque nouvelle
+     * partie, et PAS par la base : un DEFAULT SQL l'aurait écrite aussi sur les
+     * anciennes, dont les scores auraient changé du jour au lendemain.
+     */
+    chronoVersion: integer("chrono_version").$defaultFn(() => CHRONO_ACTUEL),
     currentIndex: integer("current_index").notNull().default(0),
     /** Le départ de la question en cours, daté par le serveur — voir DUEL_LECTURE_MS. */
     questionStartedAt: integer("question_started_at", { mode: "timestamp" }),
@@ -674,6 +691,14 @@ export const partie = sqliteTable(
   questionIds: text("question_ids", { mode: "json" }).notNull().$type<string[]>(),
   mode: text("mode", { enum: ["qcm", "libre"] }).notNull().default("qcm"),
   timerSeconds: integer("timer_seconds").notNull().default(15),
+  /**
+   * La version du chrono de cette partie — voir `questionTimerSeconds`.
+   * Nulle sur toutes celles d'avant le 30 septembre 2026, qui se sont jouées —
+   * et se relisent — au chrono étiré. Posée par drizzle sur chaque nouvelle
+   * partie, et PAS par la base : un DEFAULT SQL l'aurait écrite aussi sur les
+   * anciennes, dont les scores auraient changé du jour au lendemain.
+   */
+  chronoVersion: integer("chrono_version").$defaultFn(() => CHRONO_ACTUEL),
   theme: text("theme"),
   /**
    * Le mode de jeu. `classique` couvre la partie rapide et les Playoffs, qui

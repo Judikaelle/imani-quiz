@@ -4,6 +4,7 @@ import { SALUT_MS } from "@/lib/multi/royale-scene";
 import { DUREE_DE_REVELATION_MS, PASSAGE_D_ENTREE_MS, REPOS_APRES_BALAYAGE_MS } from "@/lib/multi/royale";
 import {
   AVANCE_DE_SORTIE_MAX_MS,
+  departDeRevelation,
   type PassageId,
   passageDEntree,
   passageDeSortie,
@@ -15,25 +16,31 @@ import {
 const RIDEAU = PROFILS_DE_PASSAGE.rideau;
 const TOUS = Object.keys(PROFILS_DE_PASSAGE) as PassageId[];
 
-describe("les durées des passages, reprises des maquettes", () => {
-  it("donne au voile 3,6 s, au rideau 3,4 s, à l'iris 2,6 s et au travelling 1,4 s", () => {
-    const total = (id: PassageId) => {
-      const p = PROFILS_DE_PASSAGE[id];
-      return p.fermeMs + p.tientMs + p.ouvreMs;
-    };
-    assert.equal(total("voile"), 3_600);
-    assert.equal(total("rideau"), 3_400);
-    assert.equal(total("iris"), 2_600);
-    assert.equal(total("travelling"), 1_400);
+const total = (id: PassageId) => {
+  const p = PROFILS_DE_PASSAGE[id];
+  return p.fermeMs + p.tientMs + p.ouvreMs;
+};
+
+describe("les durées des passages", () => {
+  it("raccourcit le voile de deux secondes : 1,6 s au lieu de 3,6 s", () => {
+    // Demandé le 30 septembre 2026 : le voile des maquettes durait 3,6 s, et
+    // il se jouait deux fois par question.
+    assert.equal(total("voile"), 1_600);
   });
 
-  it("tient dans la réserve du serveur, quel que soit le passage choisi", () => {
+  it("ne laisse aucun autre passage plus long que le voile", () => {
+    // La réserve du serveur est commune à la table : un seul passage plus long
+    // allongerait chaque question pour tout le monde, voile compris.
+    for (const id of TOUS) assert.ok(total(id) <= total("voile"), `${id} dure ${total(id)} ms`);
+  });
+
+  it("tient ENTIER dans la réserve du serveur, quel que soit le passage choisi", () => {
     // La réserve est commune à toute la table, le passage est choisi par
-    // appareil : la plus longue fermeture doit y tenir, sans quoi la
-    // révélation de qui l'a choisie mordrait sur la grille.
+    // appareil. La révélation ne part qu'une fois le passage entièrement
+    // rouvert : c'est donc sa durée entière — fermeture, tenue ET réouverture —
+    // qui doit y tenir, sans quoi la révélation mordrait sur la grille.
     for (const id of TOUS) {
-      const p = PROFILS_DE_PASSAGE[id];
-      assert.ok(p.fermeMs + p.tientMs <= PASSAGE_D_ENTREE_MS, `${id} ne tient pas dans la réserve`);
+      assert.ok(total(id) <= PASSAGE_D_ENTREE_MS, `${id} ne tient pas dans la réserve`);
     }
   });
 });
@@ -60,13 +67,15 @@ describe("le passage d'entrée — du chrono vers la bonne réponse", () => {
 
   it("bascule à la fin du temps tenu quand la charge est déjà là", () => {
     // La charge arrive à 500 ms, pendant la fermeture : on attend que le
-    // rideau soit fermé et ait tenu ses 400 ms.
-    const avant = passageDEntree(RIDEAU, 1_799, 500);
+    // rideau soit fermé et ait tenu son temps.
+    const bascule = RIDEAU.fermeMs + RIDEAU.tientMs;
+    assert.ok(bascule > 500, "la charge doit arriver pendant la fermeture");
+    const avant = passageDEntree(RIDEAU, bascule - 1, 500);
     assert.equal(avant.basculee, false);
-    const apres = passageDEntree(RIDEAU, 1_800, 500);
+    const apres = passageDEntree(RIDEAU, bascule, 500);
     assert.equal(apres.basculee, true);
     assert.equal(apres.phase, "ouvre");
-    assert.equal(apres.basculeMs, 1_800);
+    assert.equal(apres.basculeMs, bascule);
   });
 
   it("bascule à l'arrivée quand la charge arrive après la fermeture", () => {
@@ -78,7 +87,8 @@ describe("le passage d'entrée — du chrono vers la bonne réponse", () => {
   });
 
   it("disparaît une fois rouvert", () => {
-    assert.equal(passageDEntree(RIDEAU, 1_800 + RIDEAU.ouvreMs, 500).phase, null);
+    assert.equal(passageDEntree(RIDEAU, total("rideau"), 500).phase, null);
+    assert.equal(passageDEntree(RIDEAU, total("rideau") - 1, 500).phase, "ouvre");
   });
 
   it("se rouvre sur la question figée plutôt que de cacher l'écran pour de bon", () => {
@@ -105,16 +115,38 @@ describe("le passage d'entrée — du chrono vers la bonne réponse", () => {
   });
 });
 
-describe("la révélation, lancée par la réouverture", () => {
-  it("part à la bascule et non à l'arrivée de la charge", () => {
-    const e = passageDEntree(RIDEAU, 1_000, 500);
-    assert.equal(revelationEnCours(e, 1_000, DUREE_DE_REVELATION_MS), false, "révélée sous le rideau fermé");
-    const f = passageDEntree(RIDEAU, 1_800, 500);
-    assert.equal(revelationEnCours(f, 1_800, DUREE_DE_REVELATION_MS), true);
+describe("la révélation, lancée une fois l'écran découvert", () => {
+  const BASCULE = RIDEAU.fermeMs + RIDEAU.tientMs;
+  const OUVERT = BASCULE + RIDEAU.ouvreMs;
+
+  it("se montre sous le passage qui se rouvre, et pas avant", () => {
+    const e = passageDEntree(RIDEAU, BASCULE - 1, 500);
+    assert.equal(revelationEnCours(e, BASCULE - 1, DUREE_DE_REVELATION_MS), false, "révélée sous le rideau fermé");
+    const f = passageDEntree(RIDEAU, BASCULE, 500);
+    assert.equal(revelationEnCours(f, BASCULE, DUREE_DE_REVELATION_MS), true);
   });
 
-  it("dure DUREE_DE_REVELATION_MS après la bascule", () => {
-    const fin = 1_800 + DUREE_DE_REVELATION_MS;
+  it("ne DÉMARRE qu'une fois le passage entièrement rouvert", () => {
+    // Elle partait à la bascule, au début de la réouverture : la roulette
+    // tournait déjà sous le voile qui remontait, et on en ratait le début —
+    // « il commence une seconde avant la fin du voile ».
+    assert.equal(departDeRevelation(passageDEntree(RIDEAU, BASCULE, 500)), OUVERT);
+    assert.equal(passageDEntree(RIDEAU, OUVERT - 1, 500).phase, "ouvre", "le passage court encore");
+    assert.equal(passageDEntree(RIDEAU, OUVERT, 500).phase, null, "le passage est fini au départ");
+  });
+
+  it("attend l'arrivée d'une charge en retard, puis la réouverture", () => {
+    assert.equal(departDeRevelation(passageDEntree(RIDEAU, 2_700, 2_700)), 2_700 + RIDEAU.ouvreMs);
+  });
+
+  it("part aussitôt quand il n'y a plus de passage à attendre", () => {
+    const abandon = RIDEAU.fermeMs + RIDEAU.tientMs + TENUE_MAX_MS;
+    const tard = abandon + RIDEAU.ouvreMs + 5_000;
+    assert.equal(departDeRevelation(passageDEntree(RIDEAU, tard, tard)), tard);
+  });
+
+  it("dure DUREE_DE_REVELATION_MS après son départ", () => {
+    const fin = OUVERT + DUREE_DE_REVELATION_MS;
     assert.equal(revelationEnCours(passageDEntree(RIDEAU, fin - 1, 500), fin - 1, DUREE_DE_REVELATION_MS), true);
     assert.equal(revelationEnCours(passageDEntree(RIDEAU, fin, 500), fin, DUREE_DE_REVELATION_MS), false);
   });
@@ -125,30 +157,43 @@ describe("la révélation, lancée par la réouverture", () => {
 });
 
 describe("le passage de sortie — de la grille vers la question suivante", () => {
-  it("est fermé à l'instant exact du changement d'écran", () => {
-    for (const id of TOUS.filter((i) => i !== "travelling")) {
-      const e = passageDeSortie(PROFILS_DE_PASSAGE[id], 0);
-      assert.equal(e.phase, "tient", `${id} n'est pas fermé au changement`);
-      assert.equal(e.basculee, true);
+  it("est ENTIÈREMENT rouvert quand la question commence", () => {
+    // Il était centré sur la fin de la grille : la question arrivait sous le
+    // voile, et sa lecture — l'énoncé qui s'écrit — courait pendant la
+    // seconde et demie où le voile remontait encore.
+    for (const id of TOUS) {
+      const p = PROFILS_DE_PASSAGE[id];
+      assert.equal(passageDeSortie(p, 0).phase, null, `${id} court encore quand la question commence`);
+      assert.equal(passageDeSortie(p, -1).phase, "ouvre", `${id} n'est pas en train de se rouvrir juste avant`);
+      assert.equal(passageDeSortie(p, 0).ouvertMs, 0);
     }
   });
 
-  it("commence à se fermer avant la fin de la grille, et se rouvre après", () => {
-    assert.equal(passageDeSortie(RIDEAU, -1_601).phase, null);
-    assert.equal(passageDeSortie(RIDEAU, -1_600).phase, "ferme");
-    assert.equal(passageDeSortie(RIDEAU, 200).phase, "ouvre");
-    assert.equal(passageDeSortie(RIDEAU, 1_800).phase, null);
+  it("bascule sous le passage fermé, au début de sa réouverture", () => {
+    for (const id of TOUS.filter((i) => i !== "travelling")) {
+      const p = PROFILS_DE_PASSAGE[id];
+      const e = passageDeSortie(p, -p.ouvreMs - 1);
+      assert.equal(e.phase, "tient", `${id} n'est pas fermé à la bascule`);
+      assert.equal(e.basculee, false);
+      assert.equal(passageDeSortie(p, -p.ouvreMs).basculee, true);
+      assert.equal(passageDeSortie(p, -p.ouvreMs).basculeMs, -p.ouvreMs);
+    }
   });
 
-  it("fond au travelling à partir du changement", () => {
+  it("commence à se fermer une durée entière avant la fin de la grille", () => {
+    assert.equal(passageDeSortie(RIDEAU, -total("rideau") - 1).phase, null);
+    assert.equal(passageDeSortie(RIDEAU, -total("rideau")).phase, "ferme");
+  });
+
+  it("fond au travelling juste avant la question", () => {
     const t = PROFILS_DE_PASSAGE.travelling;
-    assert.equal(passageDeSortie(t, -1).phase, null);
-    assert.equal(passageDeSortie(t, 0).phase, "ouvre");
-    assert.equal(passageDeSortie(t, 1_399).phase, "ouvre");
+    assert.equal(passageDeSortie(t, -t.ouvreMs - 1).phase, null);
+    assert.equal(passageDeSortie(t, -t.ouvreMs).phase, "ouvre");
+    assert.equal(passageDeSortie(t, -1).phase, "ouvre");
   });
 
   it("laisse le salut des survivantes finir avant de fermer", () => {
-    // Le repos porte le salut puis l'avance du passage : sans cette marge, le
+    // Le repos porte le salut puis le passage entier : sans cette marge, le
     // rideau tomberait sur la promotion des figures.
     assert.ok(
       REPOS_APRES_BALAYAGE_MS >= SALUT_MS + AVANCE_DE_SORTIE_MAX_MS,

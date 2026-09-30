@@ -60,7 +60,7 @@ export async function repondreMulti(
 
   const question = (await getQuestionsByIds([questionId])).get(questionId) ?? null;
   if (!question) return;
-  const limitMs = questionTimerSeconds(question, p.timerSeconds) * 1000;
+  const limitMs = questionTimerSeconds(question, p) * 1000;
   const elapsedMs = Date.now() - p.questionStartedAt.getTime();
   // La royale ferme au chrono ; le classique reste jouable pendant la saignée,
   // jusqu'au bout de la grâce — voir propositionRecevable.
@@ -155,7 +155,7 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
   // Le chrono EFFECTIF de cette question, lu avant la garde parce qu'elle en
   // a besoin. Une lecture de plus pour qui n'arbitrera pas, mais elle passe
   // par le cache de lib/duel/cache-questions.ts : le contenu ne bouge pas.
-  const limitMs = questionTimerSeconds(question, p.timerSeconds) * 1000;
+  const limitMs = questionTimerSeconds(question, p) * 1000;
   const elapsedMs = Date.now() - p.questionStartedAt.getTime();
   const royale = p.modeDeJeu === "royale";
   if (

@@ -335,11 +335,12 @@ export const PLAFOND_DU_BALAYAGE_MS = 8_000;
  * était un temps mort de deux secondes ; il salue maintenant celles qui
  * restent.
  *
- * La troisième : le passage vers la question suivante se ferme AVANT la fin de
- * la grille, centré sur elle (voir `passageDeSortie`). Il lui faut jusqu'à
- * 1,8 s après le salut, sans quoi il couvrirait la promotion.
+ * La troisième : le passage vers la question suivante se joue entier AVANT la
+ * fin de la grille, pour avoir fini de se rouvrir quand la question commence
+ * (voir `passageDeSortie`). Il lui faut 1,6 s après le salut, sans quoi il
+ * couvrirait la promotion — d'où 3 000 + 1 600, sans temps mort entre les deux.
  */
-export const REPOS_APRES_BALAYAGE_MS = 4_800;
+export const REPOS_APRES_BALAYAGE_MS = 4_600;
 
 /**
  * Le temps que la bonne réponse reste à l'écran, entre la fin d'une question et
@@ -372,15 +373,19 @@ export const DUREE_DE_REVELATION_MS = 4_600;
  * mène de la question à la réponse.
  *
  * Le passage part au chrono et tient fermé jusqu'à l'arrivée de la charge
- * (`passageDEntree`, royale-ecran.ts) : la révélation ne commence qu'à sa
- * réouverture. Sans cette réserve, elle mordrait d'autant sur la grille, qui
- * part à l'heure du serveur — et c'est le balayage qu'on rejoindrait en
- * route, soit précisément le moment qu'on ralentit pour qu'il se voie.
+ * (`passageDEntree`, passages.ts) : la révélation ne commence qu'une fois le
+ * passage entièrement rouvert. Sans cette réserve, elle mordrait d'autant sur
+ * la grille, qui part à l'heure du serveur — et c'est le balayage qu'on
+ * rejoindrait en route, soit précisément le moment qu'on ralentit pour qu'il
+ * se voie.
  *
- * C'est la plus longue fermeture des quatre passages : le voile, 1 440 ms pour
- * monter et 720 ms tenu, arrondis.
+ * C'est la durée ENTIÈRE du plus long des quatre passages — fermeture, tenue
+ * et réouverture, 1,6 s —, et non plus sa seule fermeture : la révélation
+ * partait au début de la réouverture et tournait sous le voile. Réservée
+ * entière, elle coûte pourtant 600 ms de moins qu'avant, le voile ayant perdu
+ * deux secondes.
  */
-export const PASSAGE_D_ENTREE_MS = 2_200;
+export const PASSAGE_D_ENTREE_MS = 1_600;
 
 /**
  * Le pas du balayage pour cet effectif.

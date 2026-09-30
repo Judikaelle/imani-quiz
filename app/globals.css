@@ -1488,6 +1488,26 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   }
 }
 
+/* LE VOILE DE SORTIE — une attente qui s'est vue finit dessous (components/
+   ui/attente.ts). Il couvre l'écran par la gauche, l'écran change sous lui, et
+   il repart par la droite. Penché, pour qu'on lise un mouvement et non un
+   volet ; sous la barre système (z-50), qui reste à portée de main. Le
+   mouvement lui-même est écrit par le composant, depuis VOILE_DE_SORTIE
+   (lib/chargement.ts) : deux durées ici et là-bas dériveraient. */
+.voile-de-sortie {
+  position: fixed;
+  inset: -6% -14%;
+  z-index: 45;
+  pointer-events: none;
+  translate: -112% 0;
+  transform: skewX(-9deg);
+  background: var(--candy-gold);
+  border-inline: 10px solid var(--candy-ink);
+  box-shadow:
+    inset 18px 0 0 color-mix(in srgb, var(--candy-gold) 70%, white),
+    inset -18px 0 0 color-mix(in srgb, var(--candy-gold) 70%, black);
+}
+
 /* ---------------------------------------------------------------------------
    LE BANC D'ESSAI — outil de développement, jamais servi à un joueur.
 
@@ -2581,10 +2601,10 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   inset: 0 0 auto 0;
   z-index: 1;
   pointer-events: none;
-  animation: royale-travelling-part 1400ms var(--royale-doux) both;
+  animation: royale-travelling-part 1000ms var(--royale-doux) both;
 }
 .royale-scenes__arrive {
-  animation: royale-travelling-arrive 1400ms var(--royale-doux) both;
+  animation: royale-travelling-arrive 1000ms var(--royale-doux) both;
 }
 @keyframes royale-travelling-part {
   to {

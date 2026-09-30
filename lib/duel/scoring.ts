@@ -2,9 +2,16 @@ import { DUEL_STAKE_GRACE_SECONDS } from "@/lib/duel/chrono";
 import type { Confidence } from "@/lib/quiz/confidence";
 import type { SessionQuestion } from "@/lib/quiz/queries";
 
+/** Ce qu'il faut savoir d'une partie pour connaître le chrono de ses questions. */
+export interface ReglageDuChrono {
+  timerSeconds: number;
+  /** La version du chrono (`CHRONO_ACTUEL`), nulle sur les parties d'avant le 30 septembre 2026. */
+  chronoVersion: number | null;
+}
+
 /**
  * Combien de temps une question reste ouverte, en secondes : le temps réglé,
- * ni plus ni moins.
+ * ni plus ni moins — sur les parties d'aujourd'hui.
  *
  * LE CHRONO S'ÉTIRAIT, ET RIEN NE LE DISAIT. Une seconde de plus par quinze
  * caractères au-delà de quatre-vingt-dix — énoncé et propositions comptés —,
@@ -16,13 +23,32 @@ import type { SessionQuestion } from "@/lib/quiz/queries";
  * suit sa longueur (`lectureDe`, lib/duel/lecture.ts). Le temps réglé est
  * celui de la réponse, et il vaut pour toutes les questions.
  *
- * La fonction reste, et la question en paramètre avec elle : c'est l'unique
- * endroit où se décide le chrono d'une question — client et serveur
- * l'appellent tous deux —, et le jour où une question devrait en avoir un
- * autre, c'est ici que ça se dira.
+ * LES PARTIES D'AVANT GARDENT LEUR CHRONO ÉTIRÉ, ET C'EST UNE AFFAIRE DE
+ * SCORES. Aucun score n'est enregistré : l'historique, le bilan et les
+ * Playoffs rejouent le barème à la lecture, avec ce chrono — et la saignée en
+ * dépend. Changer la formule pour toutes aurait réécrit, sans trace, les
+ * scores de toutes les parties déjà jouées, et jusqu'au vainqueur d'une
+ * manche de Playoffs en cours. Chaque partie porte donc sa version
+ * (`chrono_version`), et c'est la partie ENTIÈRE qu'on passe ici, pour
+ * qu'aucun appel ne puisse l'oublier.
  */
-export function questionTimerSeconds(_question: SessionQuestion | null, baseSeconds: number): number {
-  return baseSeconds;
+export function questionTimerSeconds(question: SessionQuestion | null, partie: ReglageDuChrono): number {
+  if (partie.chronoVersion !== null && partie.chronoVersion >= 2) return partie.timerSeconds;
+  return chronoEtire(question, partie.timerSeconds);
+}
+
+/**
+ * Le chrono des parties d'avant le 30 septembre 2026 : allongé d'une seconde
+ * tous les quinze caractères au-delà de quatre-vingt-dix, de trois pour une
+ * image, jusqu'à deux fois et demie la base. Figé : ces parties se relisent
+ * avec lui, pour toujours.
+ */
+function chronoEtire(question: SessionQuestion | null, baseSeconds: number): number {
+  if (!question) return baseSeconds;
+  const chars = question.question.length + (question.choices ?? []).reduce((n, c) => n + c.length, 0);
+  const lecture = Math.max(0, Math.ceil((chars - 90) / 15));
+  const extra = lecture + (question.image ? 3 : 0);
+  return Math.min(baseSeconds + extra, Math.round(baseSeconds * 2.5));
 }
 
 /**

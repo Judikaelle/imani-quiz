@@ -196,7 +196,7 @@ export async function readDuelState(
           session.questionIds[session.currentIndex],
         ) ?? null)
       : null;
-  const limitMs = questionTimerSeconds(question, session.timerSeconds) * 1000;
+  const limitMs = questionTimerSeconds(question, session) * 1000;
 
   const allAnswers = await db.select().from(duelAnswer).where(eq(duelAnswer.duelSessionId, duelId)).all();
   const isHost = session.hostUsername === viewerUsername;
@@ -243,7 +243,7 @@ export async function readDuelState(
      * au moment où la partie se termine, et les garde.
      */
     const byId = await getQuestionsByIds(session.questionIds);
-    const limitFor = (qid: string) => questionTimerSeconds(byId.get(qid) ?? null, session!.timerSeconds) * 1000;
+    const limitFor = (qid: string) => questionTimerSeconds(byId.get(qid) ?? null, session!) * 1000;
     scored = scoreDuel(session.questionIds, session.hostUsername, session.guestUsername, allAnswers, limitFor);
 
     results = session.questionIds.map((qid) => {

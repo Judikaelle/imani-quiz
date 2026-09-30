@@ -148,7 +148,7 @@ export async function refereeDuel(duelId: string, arbitre?: string): Promise<voi
           session.questionIds[session.currentIndex],
         ) ?? null)
       : null;
-  let limitMs = questionTimerSeconds(question, session.timerSeconds) * 1000;
+  let limitMs = questionTimerSeconds(question, session) * 1000;
 
   // Le bot joue ici, avant l'arbitrage : sa réponse doit être en base au
   // moment où l'on décide si la question est réglée, faute de quoi elle
@@ -217,7 +217,7 @@ export async function refereeDuel(duelId: string, arbitre?: string): Promise<voi
               session.questionIds[session.currentIndex],
             ) ?? null)
           : null;
-      limitMs = questionTimerSeconds(question, session.timerSeconds) * 1000;
+      limitMs = questionTimerSeconds(question, session) * 1000;
     }
   }
 }

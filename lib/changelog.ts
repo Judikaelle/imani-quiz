@@ -144,8 +144,42 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.53.1",
+    date: "2026-09-30",
+    heure: "14:11",
+    pousseur: "Pierre",
+    title: "Un chrono qui tient parole, des passages plus courts, et un chargement sans accroc",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Le chrono dure ce qu\u2019on a réglé.** «&nbsp;10 secondes&nbsp;» duraient davantage sur les questions longues ou illustrées&nbsp;: le chrono s\u2019allongeait d\u2019une seconde tous les quinze caractères au-delà de quatre-vingt-dix, et de trois secondes pour une image, jusqu\u2019à deux fois et demie le réglage — sans rien en dire. Il dure maintenant exactement ce que la partie a réglé, dans tous les modes, et les écrans le disent — «&nbsp;10&nbsp;s par question&nbsp;» là où ils annonçaient «&nbsp;jusqu\u2019à 25&nbsp;s pour 10&nbsp;s de base&nbsp;». L\u2019énoncé garde son temps de lecture, avant que le chrono ne parte. **Les parties déjà jouées gardent le chrono qu\u2019elles ont eu**&nbsp;: les scores se recalculent à chaque lecture, et sans cette précaution tout l\u2019historique aurait changé — jusqu\u2019au vainqueur d\u2019une manche de Playoffs.",
+      },
+      {
+        kind: "changement",
+        text: "**Les passages du Battle Royale durent deux secondes de moins.** Le voile passe en 1,6&nbsp;s au lieu de 3,6&nbsp;; le rideau et l\u2019iris tiennent eux aussi en 1,6&nbsp;s, le travelling en une seconde.",
+      },
+      {
+        kind: "correctif",
+        text: "**L\u2019écran suivant attend d\u2019être découvert.** La roulette de la bonne réponse partait dès que le voile commençait à remonter, et la question suivante s\u2019écrivait sous le voile&nbsp;: on en ratait la première seconde. L\u2019une et l\u2019autre démarrent maintenant quand le passage est entièrement rouvert.",
+      },
+      {
+        kind: "correctif",
+        text: "**Sans plus de vie, on ne répond plus.** En Battle Royale, on pouvait encore choisir une proposition une fois hors jeu&nbsp;: la tuile se colorait, et la réponse était refusée en silence. Les propositions restent à l\u2019écran — on suit la partie —, mais fermées, et une phrase dit pourquoi.",
+      },
+      {
+        kind: "correctif",
+        text: "**«&nbsp;Chargement&nbsp;» ne repart plus de zéro à mi-chemin.** En ouvrant une partie, le chargement de la page prenait le relais de celui de l\u2019écran précédent, et ses lettres retombaient une seconde fois&nbsp;; le décor, lui, sautait d\u2019un écran à l\u2019autre. Le mot reprend maintenant où il en était, le décor ne bouge plus, et l\u2019attente se termine sous un voile doré qui passe de gauche à droite.",
+      },
+      {
+        kind: "changement",
+        text: "**«&nbsp;Soutenir le projet&nbsp;»** ne vit plus que dans l\u2019écran À propos&nbsp;: le bouton quitte le menu principal, qui ne garde que le jeu et ses écrans de service.",
+      },
+    ],
+  },
+  {
     version: "0.53.0",
     date: "2026-09-30",
+    heure: "09:11",
     pousseur: "Pierre",
     title: "Un Battle Royale qui prend son temps, et une saignée qui se voit couler",
     entries: [

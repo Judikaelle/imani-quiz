@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { BORNES } from "@/lib/duel/bornes";
+import { CHRONO_ACTUEL } from "@/lib/duel/chrono";
 import { lectureDe } from "@/lib/duel/lecture";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
 import {
@@ -41,7 +42,14 @@ function pireDelaiLegitime(): number {
   // long que ce qu'ils peuvent jamais lire sans saturer.
   const question = { question: "x".repeat(20_000), choices: [], image: null } as unknown as SessionQuestion;
 
-  const limitMsPire = questionTimerSeconds(question, BASE_TIMER_MAX_S) * 1000;
+  // Les deux chronos, et le plus long des deux : une royale créée avant le
+  // déploiement se joue jusqu'au bout avec son chrono étiré, jusqu'à deux fois
+  // et demie la base (voir questionTimerSeconds).
+  const limitMsPire =
+    Math.max(
+      questionTimerSeconds(question, { timerSeconds: BASE_TIMER_MAX_S, chronoVersion: null }),
+      questionTimerSeconds(question, { timerSeconds: BASE_TIMER_MAX_S, chronoVersion: CHRONO_ACTUEL }),
+    ) * 1000;
   // La révélation est réservée devant le balayage par jeu.ts : sans elle dans ce
   // modèle, le pire écoulé serait sous-estimé de sa durée, et ce canari
   // épinglerait un nombre que la production ne peut plus atteindre.
@@ -117,7 +125,7 @@ describe("delaiDeCharniere", () => {
     );
   });
 
-  it("canari — le pire délai légitime vaut exactement 90 799 ms aujourd'hui", () => {
+  it("canari — le pire délai légitime vaut exactement 179 999 ms aujourd'hui", () => {
     // Le test précédent ne peut rougir que si le pire cas DÉPASSE le plafond
     // (240 000 ms) : une marge de plus de soixante secondes, dans laquelle
     // questionTimerSeconds, plafondDe("royale"), le budget ou le plancher du
@@ -130,7 +138,7 @@ describe("delaiDeCharniere", () => {
     // main — plutôt que la docstring qu'il faudrait deviner périmée.
     assert.equal(
       pireDelaiLegitime(),
-      90_799,
+      179_999,
       "le pire délai légitime a changé : recalcule-le et mets à jour la docstring de PLAFOND_DE_CHARNIERE_MS",
     );
   });

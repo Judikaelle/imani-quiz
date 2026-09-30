@@ -248,6 +248,21 @@ test("à zéro vie, la joueuse éliminée reste à table et voit la suite", asyn
   await expect(compteurDeQuestion(page, VIES + 2)).toBeVisible({ timeout: 90_000 });
   await expect(page.locator('[data-mes-vies="0"]')).toBeVisible();
   await expect(figureDe(page, "pierre")).toHaveAttribute("data-etat", "spectateur");
+
+  // MAIS ELLE NE RÉPOND PLUS. Les propositions arrivent — on suit la partie —
+  // fermées, et une phrase dit pourquoi. Le serveur refusait déjà la réponse,
+  // en silence : la tuile se laissait peindre, et rien ne disait qu'elle ne
+  // comptait pas.
+  //
+  // Un relevé instantané, et non une attente : `toHaveCount(0)` sur les
+  // propositions ouvertes finirait toujours par passer, le jour où la
+  // question s'en va — ce test-là ne pourrait pas échouer.
+  await expect(page.getByTestId("proposition").first()).toBeVisible({ timeout: 60_000 });
+  expect(
+    await page.locator('[data-testid="proposition"]:enabled').count(),
+    "une joueuse hors jeu pouvait encore choisir une proposition",
+  ).toBe(0);
+  await expect(page.locator("[data-hors-jeu]")).toBeVisible();
   const enLice = Number(await page.locator("[data-en-lice]").getAttribute("data-en-lice"));
   expect(enLice, "la table se vide à mesure que les questions passent").toBeLessThan(JOUEURS_SPECTATRICE);
   expect(enLice, "il reste de quoi regarder : la royale n'est pas finie").toBeGreaterThanOrEqual(2);

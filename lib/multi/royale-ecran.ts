@@ -168,6 +168,7 @@ export function tempsDeRoyale({
   dureeBalayageMs,
   lectureMs,
   revelationEnCours,
+  grilleCedeAvantMs = 0,
 }: {
   elapsedMs: number;
   balayageElapsedMs: number;
@@ -176,10 +177,17 @@ export function tempsDeRoyale({
   lectureMs: number;
   /** Le client tient-il encore sa révélation ? Lui seul le sait. */
   revelationEnCours: boolean;
+  /**
+   * La grille rend l'écran à la question CE TEMPS AVANT sa fin : la bascule du
+   * passage de sortie, qui se rouvre sur une question posée et muette — sa
+   * lecture ne part qu'à la fin de la grille, une fois l'écran découvert
+   * (`passageDeSortie`, passages.ts).
+   */
+  grilleCedeAvantMs?: number;
 }): TempsDeRoyale {
   if (dureeBalayageMs > 0) {
     if (revelationEnCours) return "revelation";
-    if (balayageElapsedMs < dureeBalayageMs) return "grille";
+    if (balayageElapsedMs < dureeBalayageMs - grilleCedeAvantMs) return "grille";
   } else if (elapsedMs < -lectureMs) {
     return "decompte";
   }

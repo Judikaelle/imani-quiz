@@ -66,10 +66,16 @@ function Voile({ etat }: { etat: EtatDePassage }) {
  * Le rideau de théâtre : deux pans de velours sous leur lambrequin, un
  * médaillon « Royale » au milieu pendant qu'il tient fermé.
  *
- * Le médaillon éclot 1 330 ms après le début de la fermeture et tient tant que
- * le rideau tient : son horloge court par-dessus la frontière des deux
- * phases, d'où `depuisDebut`.
+ * Le médaillon éclot juste avant que les pans ne se rejoignent et tient tant
+ * que le rideau tient : son horloge court par-dessus la frontière des deux
+ * phases, d'où `depuisDebut`. Ses instants se déduisent du profil — écrits en
+ * dur, ils étaient ceux du rideau de 3,4 s, et le médaillon aurait éclos
+ * après la réouverture du rideau raccourci.
  */
+/** Le temps que met le médaillon à éclore, et le lambrequin à tomber ou remonter. */
+const ECLOSION_MS = 300;
+const LAMBREQUIN_MS = 400;
+
 function Rideau({ etat, depuisDebut }: { etat: EtatDePassage; depuisDebut: number | null }) {
   const { fermeMs, ouvreMs } = PROFILS_DE_PASSAGE.rideau;
   const ouvre = etat.phase === "ouvre";
@@ -80,7 +86,9 @@ function Rideau({ etat, depuisDebut }: { etat: EtatDePassage; depuisDebut: numbe
   const lambrequin: CSSProperties = { animationName: ouvre ? "rideau-lambrequin-monte" : "rideau-lambrequin-tombe" };
   const medaillon: CSSProperties = ouvre
     ? { animationName: "rideau-medaillon-part", animationDuration: "220ms" }
-    : { animationName: "rideau-medaillon-eclot", animationDuration: "440ms" };
+    : { animationName: "rideau-medaillon-eclot", animationDuration: `${ECLOSION_MS}ms` };
+  // Le lambrequin remonte en dernier, quand les pans ont presque fini de s'ouvrir.
+  const remonteApresMs = Math.max(0, ouvreMs - LAMBREQUIN_MS);
 
   return (
     <div aria-hidden="true" data-passage="rideau" data-phase={etat.phase} className="royale-rideau">
@@ -95,12 +103,15 @@ function Rideau({ etat, depuisDebut }: { etat: EtatDePassage; depuisDebut: numbe
         style={pan("d")}
       />
       <div
-        ref={aLHeure(ouvre ? "monte" : "tombe", ouvre ? retard(etat.depuisPhaseMs, 700) : retard(depuisDebut ?? 0))}
+        ref={aLHeure(ouvre ? "monte" : "tombe", ouvre ? retard(etat.depuisPhaseMs, remonteApresMs) : retard(depuisDebut ?? 0))}
         className="royale-rideau__lambrequin"
-        style={lambrequin}
+        style={{ ...lambrequin, animationDuration: `${LAMBREQUIN_MS}ms` }}
       />
       <div
-        ref={aLHeure(ouvre ? "part" : "eclot", ouvre ? retard(etat.depuisPhaseMs) : retard(depuisDebut ?? 0, 1_330))}
+        ref={aLHeure(
+          ouvre ? "part" : "eclot",
+          ouvre ? retard(etat.depuisPhaseMs) : retard(depuisDebut ?? 0, Math.max(0, fermeMs - ECLOSION_MS / 2)),
+        )}
         className="royale-rideau__medaillon"
         style={medaillon}
       >
@@ -150,11 +161,13 @@ function Iris({ etat, cible }: { etat: EtatDePassage; cible?: readonly string[] 
     el.style.setProperty("--iris-y", `${y}px`);
     el.style.setProperty("--iris-petit", `${petit}px`);
     el.style.setProperty("--iris-grand", `${grand}px`);
-    // La figure visée grossit un instant quand le cercle s'arrête sur elle.
-    if (phase === "ferme" && vise && depuis < 1_000 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // La figure visée grossit un instant quand le cercle s'arrête sur elle —
+    // aux deux tiers de la fermeture, là où `iris-ferme` pose son petit rayon.
+    const arretMs = Math.round((PROFILS_DE_PASSAGE.iris.fermeMs * 2) / 3);
+    if (phase === "ferme" && vise && depuis < arretMs && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       vise.animate([{ scale: 1 }, { scale: 1.3 }, { scale: 1 }], {
-        duration: 300,
-        delay: 1_000 - depuis,
+        duration: 240,
+        delay: arretMs - depuis,
         easing: "cubic-bezier(0.16, 1, 0.3, 1)",
       });
     }

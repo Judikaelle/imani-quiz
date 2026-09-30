@@ -94,7 +94,7 @@ function RoyaleCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
   return (
     <div className="flex flex-col gap-4">
       <RangeeDeReglages titre="Réglages de la royale">
-        <Reglage nom="Temps de base" enveloppe="div">
+        <Reglage nom="Temps par question" enveloppe="div">
           <Crans
             value={timerSeconds}
             options={TIMER_OPTIONS}
@@ -114,16 +114,14 @@ function RoyaleCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
         </Reglage>
       </RangeeDeReglages>
 
-      {/* CE RÉGLAGE EST UNE BASE, PAS UNE DURÉE, et rien ne le disait : une
-          question longue s'allonge d'une seconde par quinze caractères au-delà
-          de quatre-vingt-dix (énoncé et propositions comptés), jusqu'à deux
-          fois et demie la base. À dix secondes réglées, une question dense en
-          dure dix-huit — ce qui se découvrait en jouant, et ressemblait à un
-          réglage ignoré. Le calcul est celui de `questionTimerSeconds`, partagé
-          par tous les modes. */}
+      {/* CE RÉGLAGE EST UNE DURÉE, et il l'est redevenu : une question longue
+          s'allongeait d'une seconde par quinze caractères, jusqu'à deux fois
+          et demie le réglage, et cette phrase l'annonçait. Le chrono dure
+          maintenant le temps réglé (`questionTimerSeconds`) ; la lecture de
+          l'énoncé a sa propre phase, avant qu'il ne parte. */}
       <p className="px-1 text-xs text-muted-foreground">
-        Le temps s&apos;allonge sur les questions longues — jusqu&apos;à {Math.round(timerSeconds * 2.5)} s pour{" "}
-        {timerSeconds} s de base — pour qu&apos;un énoncé dense ne devienne pas une épreuve de lecture rapide.
+        Chaque question dure exactement {timerSeconds} s. L&apos;énoncé a son propre temps de lecture, avant que le
+        chrono ne parte.
       </p>
 
       <PorteDeJeu

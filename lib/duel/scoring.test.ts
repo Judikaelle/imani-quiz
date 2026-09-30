@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import type { Confidence } from "@/lib/quiz/confidence";
-import { DUEL_STAKE_GRACE_SECONDS } from "./chrono";
+import { CHRONO_ACTUEL, DUEL_STAKE_GRACE_SECONDS } from "./chrono";
 import {
   comboBonus,
   DUEL_COMBO_MAX_BONUS,
@@ -320,9 +320,13 @@ describe("le duel entier", () => {
 describe("questionTimerSeconds", () => {
   const question = (texte: string, choix: string[] = [], image: string | null = null) =>
     ({ question: texte, choices: choix, image }) as never;
+  const propositions = ["Une proposition qui prend son temps", "Une autre, tout aussi bavarde", "Une troisième", "La dernière"];
+  const aujourdhui = (timerSeconds: number) => ({ timerSeconds, chronoVersion: CHRONO_ACTUEL });
+  const davant = (timerSeconds: number) => ({ timerSeconds, chronoVersion: null });
 
   it("laisse le chrono réglé à une question courte", () => {
-    assert.equal(questionTimerSeconds(question("Capitale ?"), 15), 15);
+    assert.equal(questionTimerSeconds(question("Capitale ?"), aujourdhui(15)), 15);
+    assert.equal(questionTimerSeconds(question("Capitale ?"), davant(15)), 15);
   });
 
   it("garde le chrono réglé sur une question longue ou illustrée — c'est celui qu'on a choisi", () => {
@@ -330,12 +334,29 @@ describe("questionTimerSeconds", () => {
     // quatre-vingt-dix, et de trois secondes pour une image, jusqu'à deux fois
     // et demie la base : réglé à 10 s, il en durait 15 ou 25 sans que rien ne
     // le dise. La lecture a sa propre phase, avant le chrono.
-    const propositions = ["Une proposition qui prend son temps", "Une autre, tout aussi bavarde", "Une troisième", "La dernière"];
-    assert.equal(questionTimerSeconds(question("x".repeat(2_000), propositions), 10), 10);
-    assert.equal(questionTimerSeconds(question("Que voit-on ?", [], "https://exemple.org/image.png"), 10), 10);
+    assert.equal(questionTimerSeconds(question("x".repeat(2_000), propositions), aujourdhui(10)), 10);
+    assert.equal(questionTimerSeconds(question("Que voit-on ?", [], "https://exemple.org/image.png"), aujourdhui(10)), 10);
   });
 
   it("rend le chrono réglé sans question en main", () => {
-    assert.equal(questionTimerSeconds(null, 20), 20);
+    assert.equal(questionTimerSeconds(null, aujourdhui(20)), 20);
+    assert.equal(questionTimerSeconds(null, davant(20)), 20);
+  });
+
+  it("relit une partie d'avant avec le chrono étiré qu'elle a eu", () => {
+    // AUCUN SCORE N'EST ENREGISTRÉ : l'historique, le bilan et les Playoffs
+    // rejouent le barème à la lecture, et la saignée dépend de ce chrono.
+    // Relue au chrono réglé, une partie d'avant aurait changé de score — et
+    // une manche de Playoffs, de vainqueur.
+    const texte = "x".repeat(200);
+    assert.equal(questionTimerSeconds(question(texte), davant(15)), 15 + Math.ceil((200 - 90) / 15));
+    assert.equal(questionTimerSeconds(question("Que voit-on ?", [], "https://exemple.org/image.png"), davant(10)), 13);
+    // Plafonné à deux fois et demie la base.
+    assert.equal(questionTimerSeconds(question("x".repeat(2_000), propositions), davant(10)), 25);
+  });
+
+  it("n'étire que les parties sans version, et plus aucune depuis", () => {
+    assert.equal(questionTimerSeconds(question("x".repeat(200)), { timerSeconds: 15, chronoVersion: 1 }), 23);
+    assert.equal(questionTimerSeconds(question("x".repeat(200)), { timerSeconds: 15, chronoVersion: 2 }), 15);
   });
 });

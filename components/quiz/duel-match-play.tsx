@@ -8,6 +8,7 @@ import { useSondage } from "@/lib/reseau/sondage";
 import { DuelPlay } from "@/components/quiz/duel-play";
 import { DuelMatchSummary } from "@/components/quiz/duel-match-summary";
 import { LoadingScreen } from "@/components/ui/loading-screen";
+import { useFinDeChargement } from "@/components/ui/attente";
 import { type DuelSound, useEffetsDuJeu } from "@/components/quiz/duel-sounds";
 import { Stinger } from "@/components/quiz/reveal/stinger";
 import { knownRounds, playoffLabel, scoreOf } from "@/lib/duel/match-format";
@@ -252,6 +253,10 @@ export function DuelMatchPlay({
    * un chargement muet, pour toujours. La salle de duel avait reçu ce
    * correctif la veille ; sa jumelle, non.
    */
+  // Les données arrivées, on sort de l'attente — sous le voile si elle s'est
+  // vue (components/ui/attente.ts).
+  const chargementFini = useFinDeChargement(!!state);
+
   const enveloppe = (contenu: ReactNode) => (
     <>
       {/* Le match sonde pour son compte : c'est lui qui prévient quand la
@@ -262,7 +267,7 @@ export function DuelMatchPlay({
     </>
   );
 
-  if (!state) return enveloppe(<LoadingScreen />);
+  if (!state || !chargementFini) return enveloppe(<LoadingScreen />);
 
   const isHost = username === state.hostUsername;
   const opponentUsername = isHost ? state.guestUsername : state.hostUsername;

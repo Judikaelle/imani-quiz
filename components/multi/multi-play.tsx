@@ -27,6 +27,7 @@ import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { useResultatsDeFin } from "@/components/quiz/use-resultats-de-fin";
 import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
 import { LoadingScreen } from "@/components/ui/loading-screen";
+import { useFinDeChargement } from "@/components/ui/attente";
 import { AVATAR_KEY, avatarEmoji } from "@/lib/duel/avatars";
 import { playerName } from "@/lib/duel/display";
 import { rapporterErreur } from "@/lib/erreurs/rapport";
@@ -178,6 +179,12 @@ export function MultiPlay({
     enregistrerMesStatsAction("partie", partieId).catch(() => {});
   }, [resultats, partieId]);
 
+  // Les données arrivées, on sort de l'attente — sous le voile si elle s'est
+  // vue (components/ui/attente.ts).
+  const chargementFini = useFinDeChargement(
+    etat !== null && !(etat.status === "finished" && (!resultats?.recap || !resultats.classement)),
+  );
+
   const enveloppe = (contenu: ReactNode) => (
     <div className="relative z-10">
       <MusiqueDuDuel auMenu={etat?.status === "waiting"} />
@@ -186,7 +193,7 @@ export function MultiPlay({
     </div>
   );
 
-  if (!etat) return enveloppe(<LoadingScreen />);
+  if (!etat || !chargementFini) return enveloppe(<LoadingScreen />);
 
   const quitter = () => {
     setSortieDemandee(false);
@@ -382,7 +389,7 @@ function Salon({
         </h1>
         <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
           <span className="rounded-full border-2 border-border px-3 py-1">{etat.totalQuestions} questions</span>
-          <span className="rounded-full border-2 border-border px-3 py-1">{etat.timerSeconds} s de base</span>
+          <span className="rounded-full border-2 border-border px-3 py-1">{etat.timerSeconds} s par question</span>
           <span className="rounded-full border-2 border-border px-3 py-1">
             {etat.joueurs.length}/{MULTI_MAX_JOUEURS} joueurs
           </span>
