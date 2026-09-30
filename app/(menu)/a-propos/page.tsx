@@ -8,9 +8,8 @@ import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
  * Ce qu'est ce jeu, et comment le soutenir.
  *
  * Trois cartes pour dire pourquoi il existe — s'amuser, apprendre, et le
- * faire en code ouvert — puis celle du soutien, qui porte une ancre : le
- * bouton « Soutenir » du menu y mène tant que la page de soutien n'existe pas
- * (voir lib/a-propos.ts).
+ * faire en code ouvert — puis celle du soutien, la seule place du jeu où il
+ * est demandé (voir lib/a-propos.ts).
  */
 const RAISONS = [
   {
