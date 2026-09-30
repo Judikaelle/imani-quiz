@@ -318,18 +318,24 @@ describe("le duel entier", () => {
 });
 
 describe("questionTimerSeconds", () => {
-  const question = (texte: string, choix: string[] = []) =>
-    ({ question: texte, choices: choix, image: null }) as never;
+  const question = (texte: string, choix: string[] = [], image: string | null = null) =>
+    ({ question: texte, choices: choix, image }) as never;
 
-  it("laisse le chrono de base à une question courte", () => {
+  it("laisse le chrono réglé à une question courte", () => {
     assert.equal(questionTimerSeconds(question("Capitale ?"), 15), 15);
   });
 
-  it("allonge pour une question longue, sans dépasser son plafond", () => {
-    const longue = questionTimerSeconds(question("x".repeat(2_000)), 15);
-    assert.ok(longue > 15);
-    // Le plafond vaut deux fois et demie le chrono de base : une question
-    // très longue ne doit pas se transformer en question sans limite.
-    assert.ok(longue <= Math.round(15 * 2.5));
+  it("garde le chrono réglé sur une question longue ou illustrée — c'est celui qu'on a choisi", () => {
+    // Le chrono s'étirait d'une seconde par quinze caractères au-delà de
+    // quatre-vingt-dix, et de trois secondes pour une image, jusqu'à deux fois
+    // et demie la base : réglé à 10 s, il en durait 15 ou 25 sans que rien ne
+    // le dise. La lecture a sa propre phase, avant le chrono.
+    const propositions = ["Une proposition qui prend son temps", "Une autre, tout aussi bavarde", "Une troisième", "La dernière"];
+    assert.equal(questionTimerSeconds(question("x".repeat(2_000), propositions), 10), 10);
+    assert.equal(questionTimerSeconds(question("Que voit-on ?", [], "https://exemple.org/image.png"), 10), 10);
+  });
+
+  it("rend le chrono réglé sans question en main", () => {
+    assert.equal(questionTimerSeconds(null, 20), 20);
   });
 });

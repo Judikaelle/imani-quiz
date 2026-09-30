@@ -108,8 +108,9 @@ describe("le repli d'arbitrage", () => {
   });
 
   it("compte sur le chrono effectif, et non sur le réglage du salon", () => {
-    // questionTimerSeconds étire le chrono d'une question longue : sans le
-    // lui dire, le repli s'ouvrait avant même la fin du chrono.
+    // Le chrono d'une question est celui que l'appelant lui passe : sans le
+    // lui dire, le repli se comptait sur un chrono supposé, et s'ouvrait
+    // avant même la fin du vrai.
     assert.equal(doitArbitrerMulti(p, table, "b", 61_000, { limitMs: 30_000 }), false);
     assert.equal(doitArbitrerMulti(p, table, "b", 76_000, { limitMs: 30_000 }), true);
   });
