@@ -17,13 +17,11 @@ let cleanup: () => void;
 /**
  * Une proposition délibérément longue — 181 caractères.
  *
- * C'est elle qui étire le chrono : `questionTimerSeconds` compte l'énoncé ET
- * les propositions, laisse quatre-vingt-dix caractères gratuits puis ajoute
- * une seconde par quinze, jusqu'à deux fois et demie le chrono de base. Avec
- * l'énoncé semé (21 caractères) et les trois autres propositions, la question
- * pèse 205 caractères : huit secondes de lecture, donc 23 s là où la base en
- * donne 15. Le compte exact importe peu ; ce qui compte est que l'étirement
- * soit franc, et le test le vérifie avant de s'en servir.
+ * Elle étirait le chrono : l'ancien `questionTimerSeconds` comptait l'énoncé
+ * ET les propositions, laissait quatre-vingt-dix caractères gratuits puis
+ * ajoutait une seconde par quinze — 23 s là où la base en donne 15. Le chrono
+ * ne s'étire plus ; elle reste, pour que le test du chrono réglé mordrait si
+ * l'étirement revenait.
  */
 const PROPOSITION_LONGUE =
   "Une proposition délibérément longue, écrite pour que le chrono de cette question s’allonge : questionTimerSeconds compte les caractères des propositions autant que ceux de l’énoncé.";
@@ -114,35 +112,30 @@ describe("le tampon de questions", () => {
   });
 });
 
-describe("le chrono d'une royale est celui de la question, étirement compris", () => {
-  it("ne ferme pas une question longue au chrono de base", async () => {
-    // `questionCloseRoyale` ne reçoit qu'un écoulé et une limite : c'est
-    // l'appelant — arbitrerPartie — qui doit lui passer le chrono ÉTIRÉ. Rien
-    // ne le gardait : remplacer `questionTimerSeconds(question, p.timerSeconds)`
-    // par `p.timerSeconds` laissait toute la suite verte, et une question
-    // longue de royale se fermait jusqu'à huit secondes avant son heure —
-    // vingt-trois au plafond de l'étirement.
+describe("le chrono d'une royale est celui qu'on a réglé, même sur une question longue", () => {
+  it("ferme une question longue au chrono réglé, et pas avant", async () => {
+    // Le chrono s'étirait sur les questions longues — jusqu'à deux fois et
+    // demie la base —, et `arbitrerPartie` fermait donc une question longue
+    // bien après l'heure réglée : 10 s affichées au salon, 25 s en jeu. Le
+    // thème semé ici porte des propositions assez longues pour que
+    // l'étirement, s'il revenait, repousse la fermeture au-delà du chrono
+    // réglé : c'est ce qui fait mordre ce test.
     const { id, code } = await creerPartie(HOTE, { count: 3, theme: "cg-longue", mode: "royale", viesInitiales: 3 });
     await rejoindrePartie(code, INVITE);
     await lancerPartie(id, HOTE);
     const p = await lirePartie(id);
-    const base = p.timerSeconds * 1_000;
-    const limite = await limiteDe(p.questionIds[p.currentIndex], p.timerSeconds);
+    const regle = p.timerSeconds * 1_000;
+    assert.equal(await limiteDe(p.questionIds[p.currentIndex], p.timerSeconds), regle);
 
-    // La garde du test lui-même : sur une question qui ne s'étirerait pas, le
-    // recul ci-dessous dépasserait la limite, la question se fermerait pour la
-    // bonne raison, et l'assertion suivante ne garderait plus rien.
-    assert.ok(limite > base + 1_000, `la question ne s'étire pas — chrono effectif ${limite} ms pour une base de ${base} ms`);
-
-    // Au-delà du chrono de base, en deçà du chrono étiré.
-    await reculer(id, base + 1_000);
+    // Juste avant le chrono réglé : la question tient.
+    await reculer(id, regle - 1_000);
     await arbitrerPartie(id, HOTE);
-    assert.equal((await lirePartie(id)).currentIndex, 0, "la question s'est fermée au chrono de base, pas au chrono étiré");
+    assert.equal((await lirePartie(id)).currentIndex, 0, "la question s'est fermée avant son chrono");
 
-    // Et elle se ferme bien à son heure : sans cette moitié, un test qui ne
-    // ferme jamais rien passerait aussi.
-    await reculer(id, limite + 1_000);
+    // Une seconde après : elle a tourné — et pas des secondes plus tard.
+    await reculer(id, regle + 1_000);
     await arbitrerPartie(id, HOTE);
-    assert.equal((await lirePartie(id)).currentIndex, 1, "la question n'a pas tourné à son chrono étiré");
+    assert.equal((await lirePartie(id)).currentIndex, 1, "la question longue ne s'est pas fermée au chrono réglé");
   });
 });
+

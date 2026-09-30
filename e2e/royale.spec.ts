@@ -363,7 +363,7 @@ test("aux charnières, une royale coûte deux requêtes par joueur et par questi
   const lignesDuRapport = [
     `${JOUEURS + 1} joueurs (dont ${BOTS} bots), chrono ${TEMPS}, ${CYCLES} cycles mesurés`,
     `cycle moyen : ${Math.round(cycleMoyenMs)} ms — détail : ${durees.join(", ")} ms`,
-    "(un cycle long est une question longue : questionTimerSeconds étire le chrono jusqu'à 2,5 fois sa base)",
+    "(un cycle long est un énoncé long : sa lecture précède le chrono, qui reste celui du salon)",
   ];
   /** Le régime établi : sans le premier cycle, qui paie le passage du salon à la question. */
   const enRegime: number[] = [];

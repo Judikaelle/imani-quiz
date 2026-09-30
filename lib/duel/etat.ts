@@ -129,7 +129,7 @@ export interface DuelState {
    * départ daté en avance.
    */
   questionElapsedMs: number | null;
-  /** This question's own clock, stretched for its length — see questionTimerSeconds. */
+  /** This question's clock: the one set for the session — see questionTimerSeconds. */
   timerSeconds: number;
   myAnswered: boolean;
   /** Certainty rated — which is what commits the answer, so answered-but-unrated is a state of its own. */

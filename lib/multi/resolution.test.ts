@@ -61,13 +61,10 @@ const repondre = (id: string, questionId: string, username: string, correct: boo
 
 /**
  * Deux questions de démonstration choisies pour leur longueur, et c'est tout
- * leur intérêt : `questionTimerSeconds` étire le chrono au-delà de quatre-vingt-dix
- * caractères, et sept des trente questions du lot seulement dépassent la base.
- * Sur le tirage au hasard de `royale()`, une assertion sur le chrono de la
- * question suivante ne distinguerait donc le chrono étiré de celui du salon
- * qu'une exécution sur quatre.
- *
- * `LONGUE` vaut 17 s pour une base de 15, `COURTE` reste à 15.
+ * leur intérêt : l'ancien `questionTimerSeconds` étirait le chrono au-delà de
+ * quatre-vingt-dix caractères — `LONGUE` valait 17 s pour une base de 15. Le
+ * chrono ne s'étire plus, et c'est sur `LONGUE` qu'on le vérifie : une
+ * question courte garderait la base de toute façon.
  */
 const LONGUE = "demo-21";
 const COURTE = "demo-1";
@@ -120,24 +117,16 @@ describe("la résolution d'un tour", () => {
     if (r.suite.quoi === "question") {
       assert.ok(r.suite.elapsedMs < 0, "le chrono de la question suivante a déjà commencé");
       assert.ok(!("answer" in r.suite.question), "la question suivante voyage avec sa solution");
-      // Le chrono ÉTIRÉ de CETTE question-là, recalculé depuis la base plutôt
-      // qu'écrit en dur : le tirage change d'une exécution à l'autre. Servir
-      // celui du salon ferait afficher, à chaque question de royale après la
-      // première, un décompte qui ne tombe pas sur sa fermeture.
+      // Le chrono servi est celui du salon, même sur LONGUE : il s'étirait
+      // jusqu'à deux fois et demie sur les questions longues, et 10 s réglées
+      // en duraient 25 en jeu. C'est LONGUE qui fait mordre cette assertion —
+      // une question courte aurait gardé la base de toute façon.
       const apres = await lirePartie(id);
-      const idSuivante = apres.questionIds[r.suite.index];
-      const suivante = (await getQuestionsByIds([idSuivante])).get(idSuivante)!;
+      assert.equal(r.suite.question.id, LONGUE, "la question suivante n'est pas la longue");
       assert.equal(
         r.suite.timerSeconds,
-        Math.round(questionTimerSeconds(suivante, apres.timerSeconds)),
-        "le chrono servi n'est pas celui de la question suivante",
-      );
-      // Et il est bien ÉTIRÉ, pas recopié du salon. C'est LONGUE qui rend cette
-      // assertion possible à chaque exécution : sans elle, servir
-      // `partie.timerSeconds` passerait trois fois sur quatre.
-      assert.ok(
-        r.suite.timerSeconds > apres.timerSeconds,
-        `le chrono servi (${r.suite.timerSeconds} s) n'est pas étiré au-delà de celui du salon (${apres.timerSeconds} s)`,
+        apres.timerSeconds,
+        `le chrono servi (${r.suite.timerSeconds} s) n'est pas celui réglé au salon (${apres.timerSeconds} s)`,
       );
     }
     // NÉGATIF D'UN PASSAGE ET D'UNE RÉVÉLATION : le départ de la question
