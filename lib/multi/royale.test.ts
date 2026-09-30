@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { DELAI_NORMAL_MS } from "@/lib/reseau/sondage";
+import { AVANCE_DE_SORTIE_MAX_MS } from "./passages";
 import { plafondDe } from "./regles";
+import { CHUTE_LENTE_MS, gelDeSortie, instantDeResolution } from "./royale-scene";
 import {
   AVANCE_DU_MENEUR_MS,
   cadenceDuBalayage,
@@ -230,14 +232,19 @@ describe("la durée du balayage", () => {
     assert.equal(dureeDuBalayage(-3), 0);
   });
 
-  it("laisse toujours de quoi finir la plus longue sortie", () => {
-    // L'invariante qui repare le defaut : quelle que soit la taille de la
-    // table, il reste au moins la duree d'une chute apres le dernier pas.
-    for (const n of [1, 2, 5, 16, 25, 50]) {
-      assert.ok(
-        dureeDuBalayage(n) - n * cadenceDuBalayage(n) >= REPOS_APRES_BALAYAGE_MS,
-        `a ${n} figures, la derniere chute serait coupee`,
-      );
+  it("laisse toujours la dernière chute finir avant que le passage ne ferme la grille", () => {
+    // L'invariante qui répare le défaut : la dernière figure touchée gèle,
+    // puis tombe au ralenti (CHUTE_LENTE_MS) ; le passage de sortie se ferme
+    // une durée entière avant la fin de la grille. La chute doit finir avant.
+    //
+    // Ce test comparait `dureeDuBalayage(n) - n * cadence` à
+    // REPOS_APRES_BALAYAGE_MS, c'est-à-dire le repos à lui-même : il ne
+    // pouvait pas échouer, et une chute allongée aurait été coupée en silence.
+    for (let n = 1; n <= plafondDe("royale"); n++) {
+      const c = cadenceDuBalayage(n);
+      const finDeLaChute = instantDeResolution(n - 1, c) + gelDeSortie(c) + CHUTE_LENTE_MS;
+      const passageFerme = dureeDuBalayage(n) - AVANCE_DE_SORTIE_MAX_MS;
+      assert.ok(finDeLaChute <= passageFerme, `à ${n} figures, la dernière chute finit à ${finDeLaChute} ms, le passage ferme à ${passageFerme} ms`);
     }
   });
 });

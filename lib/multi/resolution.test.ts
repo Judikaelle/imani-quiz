@@ -80,6 +80,26 @@ async function fixerLesDeuxPremieres(id: string) {
 }
 
 describe("la résolution d'un tour", () => {
+  it("sert à une royale d'avant le chrono étiré qu'elle a toujours eu", async () => {
+    // Une royale lancée avant le déploiement se joue jusqu'au bout avec son
+    // chrono étiré : la servir au chrono réglé la ferait tourner, en pleine
+    // partie, plus tôt que ce que l'écran annonçait. Toutes les parties
+    // présentes au déploiement ont `chrono_version` à NULL — et c'est ici un
+    // vrai chemin du serveur qui la lit, pas la fonction du barème seule.
+    const { id } = await royale(3);
+    await fixerLesDeuxPremieres(id);
+    await db.update(partie).set({ chronoVersion: null }).where(eq(partie.id, id)).run();
+    await reculer(id, (await limiteDe(id)) + 1_000);
+
+    const lu = await lireResolution(id, HOTE, 0);
+    if (lu.quoi !== "resolution") return assert.fail(`attendu une résolution, reçu ${lu.quoi}`);
+    const r = lu.resolution;
+    assert.ok(r.suite.quoi === "question" && r.suite.question.id === LONGUE, "la question suivante n'est pas la longue");
+    if (r.suite.quoi === "question") {
+      assert.equal(r.suite.timerSeconds, 17, "une royale d'avant a perdu son chrono étiré en pleine partie");
+    }
+  });
+
   it("rend le sort de tout le monde, l'ordre du balayage et la question suivante", async () => {
     const { id } = await royale(3);
     await fixerLesDeuxPremieres(id);

@@ -688,11 +688,16 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
     if (gel) return [sceneDeQuestion(gel)];
     const courante = sceneCourante();
     if (passageId === "travelling") {
-      if (passageEntree?.phase === "ouvre" && passageEntree.basculee && entreeEnMain?.gel) {
-        const d = passageEntree.depuisPhaseMs;
+      if (passageEntree?.phase === "ouvre" && passageEntree.basculee && entreeEnMain?.gel && tEntree !== null) {
+        // Le fondu part de la bascule et finit à la réouverture — et non du
+        // début de la phase : une charge tombée pendant que le passage se
+        // rouvrait de lui-même aurait sauté au milieu du fondu.
+        const bascule = passageEntree.basculeMs ?? tEntree;
+        const d = tEntree - bascule;
+        const duree = Math.max(1, (passageEntree.ouvertMs ?? bascule + profil.ouvreMs) - bascule);
         return [
-          { ...sceneDeQuestion(entreeEnMain.gel), role: "part", depuisMs: d, dureeMs: profil.ouvreMs },
-          { ...courante, role: "arrive", depuisMs: d, dureeMs: profil.ouvreMs },
+          { ...sceneDeQuestion(entreeEnMain.gel), role: "part", depuisMs: d, dureeMs: duree },
+          { ...courante, role: "arrive", depuisMs: d, dureeMs: duree },
         ];
       }
       if (passageSortie?.phase === "ouvre" && resolution) {

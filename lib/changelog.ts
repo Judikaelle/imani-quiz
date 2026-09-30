@@ -146,7 +146,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.53.1",
     date: "2026-09-30",
-    heure: "14:11",
+    heure: "14:45",
     pousseur: "Pierre",
     title: "Un chrono qui tient parole, des passages plus courts, et un chargement sans accroc",
     entries: [

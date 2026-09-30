@@ -2,7 +2,7 @@ import { after, before, describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { eq, sql } from "drizzle-orm";
 import type { DrizzleDb } from "@/lib/db/client";
-import { duelSession, partie, soloSession } from "@/lib/db/schema";
+import { duelAnswer, duelSession, partie, soloSession } from "@/lib/db/schema";
 import { useTestDb } from "@/lib/test-support/db";
 import { CHRONO_ACTUEL } from "./chrono";
 
@@ -40,6 +40,55 @@ describe("la version du chrono de chaque partie", () => {
       partie: (await db.select().from(partie).where(eq(partie.id, salle.id)).get())?.chronoVersion,
     };
     assert.deepEqual(versionDe, { seance: CHRONO_ACTUEL, duel: CHRONO_ACTUEL, partie: CHRONO_ACTUEL });
+  });
+
+  it("relit un duel d'avant avec le chrono qu'il a eu : son score ne bouge pas", async () => {
+    // Ce que la version protège. Un duel joué avant le déploiement : une
+    // question courte bien jouée — la saignée ne prend que ce qui est déjà
+    // acquis —, puis une question longue (17 s pour une base de 15) dont la
+    // certitude est posée à 18 s : une seconde après SON chrono, trois après
+    // le chrono réglé. Relu au chrono réglé, il perdrait un point de saignée
+    // qu'il n'a jamais perdu — dans l'historique comme dans le bilan.
+    const { createDuel } = await import("./creation");
+    const { listDuelHistory } = await import("./history");
+    const { getDuelBilan } = await import("./bilan");
+    const { questionTimerSeconds, scoreDuel } = await import("./scoring");
+    const { getQuestionsByIds } = await import("./question-pool");
+    const HOTE = "demo:Relu|ddd444";
+    const INVITE = "demo:Tony|bbb222";
+    const LONGUE = "demo-21";
+    const COURTE = "demo-1";
+
+    const { id } = await createDuel(HOTE);
+    await db
+      .update(duelSession)
+      .set({ status: "finished", guestUsername: INVITE, questionIds: [COURTE, LONGUE], chronoVersion: null })
+      .where(eq(duelSession.id, id))
+      .run();
+    await db
+      .insert(duelAnswer)
+      .values([
+        { duelSessionId: id, username: HOTE, questionId: COURTE, correct: true, choice: "A", confidence: "certain", answeredAtMs: 4_000, stakedAtMs: 5_000 },
+        { duelSessionId: id, username: HOTE, questionId: LONGUE, correct: true, choice: "A", confidence: "certain", answeredAtMs: 8_000, stakedAtMs: 18_000 },
+      ])
+      .run();
+
+    const ligne = (await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!;
+    const reponses = await db.select().from(duelAnswer).where(eq(duelAnswer.duelSessionId, id)).all();
+    const questions = await getQuestionsByIds([COURTE, LONGUE]);
+    const scoreAvec = (limitFor: (qid: string) => number) =>
+      scoreDuel(ligne.questionIds, HOTE, INVITE, reponses, limitFor).host;
+    const joue = scoreAvec((qid) => questionTimerSeconds(questions.get(qid) ?? null, ligne) * 1000);
+    const regle = scoreAvec(() => ligne.timerSeconds * 1000);
+    assert.notEqual(joue.points, regle.points, "prémisse : la question n'est pas assez longue pour que ce test morde");
+    const saigneeJouee = [...joue.perQuestion.values()].reduce((n, q) => n + q.saignee, 0);
+    const saigneeRelue = [...regle.perQuestion.values()].reduce((n, q) => n + q.saignee, 0);
+    assert.notEqual(saigneeJouee, saigneeRelue, "prémisse : les deux chronos donnent la même saignée");
+
+    const [historique] = await listDuelHistory(HOTE);
+    assert.equal(historique?.myScore, joue.points, "l'historique a relu un duel d'avant au chrono réglé");
+    const bilan = await getDuelBilan(HOTE);
+    assert.equal(Math.abs(bilan.ventilation.saignee), saigneeJouee, "le bilan a relu un duel d'avant au chrono réglé");
   });
 
   it("reste nulle sur les parties d'avant : la base ne l'écrit pas d'elle-même", async () => {
