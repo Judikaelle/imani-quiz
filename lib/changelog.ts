@@ -144,10 +144,10 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
-    version: "0.52.0",
-    date: "2026-09-29",
+    version: "0.53.0",
+    date: "2026-09-30",
     pousseur: "Pierre",
-    title: "Un Battle Royale qui prend son temps, le jeu à ses couleurs, et la saignée qui coule au lieu de bloquer",
+    title: "Un Battle Royale qui prend son temps, et une saignée qui se voit couler",
     entries: [
       {
         kind: "ajout",
@@ -185,6 +185,14 @@ export const CHANGELOG: Release[] = [
         kind: "correctif",
         text: "**Les comptes de la bonne réponse restent à l’écran.** Deux animations portaient le même nom&nbsp;: celle du décompte l’emportait, et «&nbsp;7 sur 9&nbsp;» s’effaçait au bout d’une seconde.",
       },
+    ],
+  },
+  {
+    version: "0.52.0",
+    date: "2026-09-29",
+    pousseur: "Pierre",
+    title: "Le jeu à ses couleurs, les questions qu\u2019on signale, et la saignée qui ne bloque plus",
+    entries: [
       {
         kind: "ajout",
         text: "**Le jeu se met à tes couleurs.** Nouvelle rubrique **Apparence** dans Options&nbsp;: dix fonds — sept sombres (Bonbon nuit, Minuit, Réglisse, Forêt, Cacao, Ardoise, Framboise) et trois clairs (Guimauve, Papier, Ciel) —, sept touches de couleur, et six décors d\u2019arrière-plan (Friandises, Savoirs, Espace, Jardin, Salle de jeux, Océan), ou aucun. Chaque choix s\u2019applique à l\u2019instant et reste sur l\u2019appareil. Les couleurs des joueurs et du verdict, elles, ne bougent pas&nbsp;: elles doivent dire la même chose sur tous les écrans.",
