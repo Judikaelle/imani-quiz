@@ -128,10 +128,17 @@ export function passageDEntree(profil: ProfilDePassage, t: number, arriveeMs: nu
   const abandon = profil.fermeMs + profil.tientMs + TENUE_MAX_MS;
 
   if (arriveeMs !== null && arriveeMs >= abandon) {
-    // Plus rien à rouvrir : l'écran change là où la charge tombe, et démarre
-    // aussitôt.
+    // Le passage s'est rouvert de lui-même sur la question figée : l'écran
+    // change là où la charge tombe, et démarre aussitôt — ou, si elle tombe
+    // pendant cette réouverture, une fois celle-ci finie.
     const { phase, depuisPhaseMs } = phaseEntre(t, 0, finFerme, abandon, abandon + profil.ouvreMs);
-    return { phase, depuisPhaseMs, basculee: t >= arriveeMs, basculeMs: arriveeMs, ouvertMs: arriveeMs };
+    return {
+      phase,
+      depuisPhaseMs,
+      basculee: t >= arriveeMs,
+      basculeMs: arriveeMs,
+      ouvertMs: Math.max(arriveeMs, abandon + profil.ouvreMs),
+    };
   }
 
   const finTenue = arriveeMs === null ? abandon : Math.max(profil.fermeMs + profil.tientMs, arriveeMs);

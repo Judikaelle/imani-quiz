@@ -243,6 +243,17 @@ export function DuelMatchPlay({
   }, [state?.status]);
 
 
+  /*
+   * Les données arrivées, on sort de l'attente — sous le voile si elle s'est
+   * vue (components/ui/attente.ts). SAUF QUAND L'ÉCRAN SUIVANT EST UNE MANCHE :
+   * `DuelPlay` y attend encore son premier relevé, reprend l'attente dans le
+   * même rendu et la ferme de son propre voile. Deux voiles se suivaient, avec
+   * « Chargement » visible entre les deux et la manche retardée d'autant.
+   */
+  const rondeAffichee = state?.rounds[(viewRound ?? state.activeRound) - 1];
+  const versUneManche = !!state && !showSummary && !!rondeAffichee?.sessionId && introRound !== rondeAffichee.round;
+  const chargementFini = useFinDeChargement(!!state && !versUneManche);
+
   /**
    * Ce qu'on rend dans tous les cas : la bannière de coupure, puis l'écran du
    * moment.
@@ -253,10 +264,6 @@ export function DuelMatchPlay({
    * un chargement muet, pour toujours. La salle de duel avait reçu ce
    * correctif la veille ; sa jumelle, non.
    */
-  // Les données arrivées, on sort de l'attente — sous le voile si elle s'est
-  // vue (components/ui/attente.ts).
-  const chargementFini = useFinDeChargement(!!state);
-
   const enveloppe = (contenu: ReactNode) => (
     <>
       {/* Le match sonde pour son compte : c'est lui qui prévient quand la
@@ -267,7 +274,7 @@ export function DuelMatchPlay({
     </>
   );
 
-  if (!state || !chargementFini) return enveloppe(<LoadingScreen />);
+  if (!state || (!chargementFini && !versUneManche)) return enveloppe(<LoadingScreen />);
 
   const isHost = username === state.hostUsername;
   const opponentUsername = isHost ? state.guestUsername : state.hostUsername;

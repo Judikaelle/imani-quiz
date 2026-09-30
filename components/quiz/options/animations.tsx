@@ -50,21 +50,24 @@ function Pastille({ actif, onClick, children }: { actif: boolean; onClick: () =>
 }
 
 /**
- * Une horloge locale pour les aperçus : le temps écoulé depuis `depart`, relu
- * toutes les cinquante millisecondes tant qu'il y a quelque chose à jouer.
+ * Une horloge locale pour les aperçus : le temps écoulé depuis le lancement
+ * `relance`, relu toutes les cinquante millisecondes tant qu'il y a quelque
+ * chose à jouer.
+ *
+ * LA MESURE PORTE LE NUMÉRO DE SON LANCEMENT. Relancer pendant qu'un aperçu
+ * joue gardait l'horloge en marche : l'aperçu repartait du milieu, et un autre
+ * habit apparaissait déjà à moitié fermé. Une mesure d'un autre lancement vaut
+ * zéro, dès le rendu qui monte le nouvel aperçu.
  */
-function useChrono(actif: boolean, periodeMs = 50): number {
-  const [ecoule, setEcoule] = useState(0);
+function useChrono(actif: boolean, relance: number, periodeMs = 50): number {
+  const [mesure, setMesure] = useState({ relance, ecoule: 0 });
   useEffect(() => {
     if (!actif) return;
     const debut = performance.now();
-    const id = window.setInterval(() => setEcoule(performance.now() - debut), periodeMs);
-    return () => {
-      window.clearInterval(id);
-      setEcoule(0);
-    };
-  }, [actif, periodeMs]);
-  return ecoule;
+    const id = window.setInterval(() => setMesure({ relance, ecoule: performance.now() - debut }), periodeMs);
+    return () => window.clearInterval(id);
+  }, [actif, periodeMs, relance]);
+  return actif && mesure.relance === relance ? mesure.ecoule : 0;
 }
 
 function ChoixDuPassage() {
@@ -74,7 +77,7 @@ function ChoixDuPassage() {
   // Chaque lancement a son numéro : relancer pendant qu'un aperçu joue le reprend du début.
   const [lancement, setLancement] = useState(0);
   const enCours = lancement > 0;
-  const ecoule = useChrono(enCours);
+  const ecoule = useChrono(enCours, lancement);
   // Le passage de sortie, qui finit de se rouvrir à zéro : on commence par la
   // fermeture, une durée entière plus tôt.
   const t = ecoule - avanceDeSortie(profil);
@@ -171,7 +174,7 @@ function ChoixDeLaSaignee() {
   const saignee = useReglage(readSaignee, SAIGNEE_PAR_DEFAUT);
   const choisie = SAIGNEES.find((s) => s.id === saignee) ?? SAIGNEES[0];
   const [immobile] = useState(() => reducedMotion());
-  const ecoule = useChrono(!immobile, 100);
+  const ecoule = useChrono(!immobile, 0, 100);
   const boucle = CHRONO_D_APERCU_MS + GRACE_MS / VITESSE_D_APERCU + 1_500;
   const dans = immobile ? CHRONO_D_APERCU_MS + 13_500 / VITESSE_D_APERCU : ecoule % boucle;
   const retardMs = (dans - CHRONO_D_APERCU_MS) * VITESSE_D_APERCU;
