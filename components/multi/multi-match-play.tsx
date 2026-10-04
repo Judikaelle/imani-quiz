@@ -12,24 +12,20 @@ import {
   lancerMancheSuivanteAction,
 } from "@/app/multi/match/actions";
 import { MultiPlay } from "@/components/multi/multi-play";
-import { AvatarPicker, CodeCard } from "@/components/quiz/duel-menu";
+import { SalonDePartie } from "@/components/multi/salon-de-partie";
+import { useEnvoyer } from "@/components/multi/use-envoyer";
 import { type DuelSound, useEffetsDuJeu } from "@/components/quiz/duel-sounds";
 import { Stinger } from "@/components/quiz/reveal/stinger";
-import { TutoDesPoints } from "@/components/quiz/tuto-des-points";
 import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
 import { LoadingScreen } from "@/components/ui/loading-screen";
 import { useFinDeChargement } from "@/components/ui/attente";
-import { AVATAR_KEY, avatarEmoji } from "@/lib/duel/avatars";
 import { playerName } from "@/lib/duel/display";
-import { rapporterErreur } from "@/lib/erreurs/rapport";
-import { caractereDe, estBot } from "@/lib/multi/bots";
 import type { PartieMatchRoundInfo, PartieMatchState } from "@/lib/multi/match";
 import { playoffLabel } from "@/lib/multi/match-format";
 import {
   cadenceDuMatch,
   consequenceDuDepart,
   MULTI_MAX_JOUEURS,
-  MULTI_MIN_JOUEURS,
   piedDuClassement,
   REPLI_DU_REVEAL_MS,
 } from "@/lib/multi/regles";
@@ -141,175 +137,6 @@ function RoundIntro({
  * Recopié plutôt que factorisé avec Salon : elle n'est pas exportée et est
  * couplée à EtatDePartie. Une vraie factorisation est un chantier à part.
  */
-function MatchSalon({
-  matchId,
-  state,
-  username,
-  playFx,
-  envoyer,
-}: {
-  matchId: string;
-  state: PartieMatchState;
-  username: string;
-  playFx: ReturnType<typeof useEffetsDuJeu>;
-  /** Celui de MultiMatchPlay : relance un sondage tout de suite après le geste. */
-  envoyer: (geste: Promise<unknown>, quoi: string) => Promise<unknown>;
-}) {
-  const router = useRouter();
-  const hote = state.hostUsername === username;
-  const moi = state.joueurs.find((j) => j.username === username);
-  const assez = state.joueurs.length >= MULTI_MIN_JOUEURS;
-  const [sortieDemandee, setSortieDemandee] = useState(false);
-
-  const quitterLeSalon = () =>
-    envoyer(quitterPartieMatchAction(matchId), "quitter le salon").then(() =>
-      router.push("/multi/match", { transitionTypes: [NAV_BACK] }),
-    );
-
-  useEffect(() => {
-    if (moi?.avatar) return;
-    let retenue: string | null = null;
-    try {
-      retenue = window.localStorage.getItem(AVATAR_KEY);
-    } catch {
-      /* stockage refusé */
-    }
-    if (retenue) envoyer(choisirAvatarMatchAction(matchId, retenue), "choisir sa figure");
-    // Une fois, à l'arrivée — pas à chaque rendu.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [moi?.avatar]);
-
-  const choisirAvatar = (id: string) => {
-    try {
-      window.localStorage.setItem(AVATAR_KEY, id);
-    } catch {
-      /* stockage refusé : le choix vaut quand même pour ce match */
-    }
-    envoyer(choisirAvatarMatchAction(matchId, id), "choisir sa figure");
-  };
-
-  const places = Array.from({ length: MULTI_MAX_JOUEURS }, (_, i) => state.joueurs[i] ?? null);
-
-  return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-6xl flex-col justify-center gap-8 px-10 py-8">
-      <div className="ui-arrivee flex flex-wrap items-baseline gap-x-6 gap-y-2">
-        <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-magic)" }}>
-          Salon des Playoffs
-        </h1>
-        <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-          <span className="rounded-full border-2 border-border px-3 py-1">{playoffLabel(state.maxRounds)}</span>
-          <span className="rounded-full border-2 border-border px-3 py-1">{state.roundQuestions} questions/manche</span>
-          <span className="rounded-full border-2 border-border px-3 py-1">{state.timerSeconds} s par question</span>
-          <span className="rounded-full border-2 border-border px-3 py-1">
-            {state.joueurs.length}/{MULTI_MAX_JOUEURS} joueurs
-          </span>
-        </div>
-      </div>
-
-      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Places du salon">
-          {places.map((j, i) => (
-            <li
-              key={j?.username ?? `libre-${i}`}
-              className="ui-arrivee flex flex-col items-center gap-2 rounded-3xl border-[3px] px-3 py-5 text-center"
-              style={{
-                animationDelay: `${i * 50}ms`,
-                borderColor: j ? (j.username === username ? "var(--candy-gold)" : "var(--candy-magic)") : "var(--border)",
-                background: j ? "color-mix(in srgb, var(--candy-magic) 12%, var(--card))" : "color-mix(in srgb, var(--card) 45%, transparent)",
-                boxShadow: "0 6px 0 var(--candy-shadow)",
-              }}
-            >
-              <span className="text-5xl leading-none">{j ? avatarEmoji(j.avatar) : "❓"}</span>
-              <span className="w-full truncate text-sm font-black" style={{ color: j ? undefined : "var(--muted-foreground)" }}>
-                {j ? playerName(j.username) : "Libre"}
-              </span>
-              {j && estBot(j.username) && (
-                <span className="text-[0.65rem] leading-tight text-muted-foreground">{caractereDe(j.username)?.role}</span>
-              )}
-              {j && estBot(j.username) && hote && (
-                <button
-                  type="button"
-                  onClick={() => envoyer(retirerBotMatchAction(matchId, j.username), "retirer un bot")}
-                  aria-label={`Retirer ${playerName(j.username)}`}
-                  className="text-[0.65rem] font-bold underline"
-                >
-                  Retirer
-                </button>
-              )}
-              {j?.username === state.hostUsername && (
-                <span className="rounded-full border-2 px-2 py-0.5 text-[0.6rem] font-black uppercase tracking-widest" style={{ borderColor: "var(--candy-gold)", color: "var(--candy-gold)" }}>
-                  Hôte
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
-        <div className="flex flex-col items-center gap-6 text-center">
-          <CodeCard code={state.code} />
-          {hote && state.joueurs.length < MULTI_MAX_JOUEURS && (
-            <button type="button" onClick={() => envoyer(ajouterBotMatchAction(matchId), "ajouter un bot")} className="candy-btn bg-card px-4 py-2 text-sm">
-              🤖 Ajouter un bot
-            </button>
-          )}
-        </div>
-      </div>
-
-      <div className="flex flex-col items-center gap-5 text-center">
-        <AvatarPicker chosen={moi?.avatar ?? null} onPick={choisirAvatar} />
-
-        {hote ? (
-          <button
-            type="button"
-            disabled={!assez}
-            data-gamepad-default=""
-            onClick={() => {
-              playFx("commit");
-              envoyer(lancerPartieMatchAction(matchId), "lancer les Playoffs");
-            }}
-            className="ui-arrivee candy-btn px-12 py-5 text-2xl text-white disabled:opacity-50"
-            style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
-          >
-            {assez ? "Lancer les Playoffs" : "En attente d'une deuxième personne…"}
-          </button>
-        ) : (
-          <p className="duel-pulse text-lg font-black">
-            {playerName(state.hostUsername)} lance les Playoffs quand tout le monde est là…
-          </p>
-        )}
-
-        <p className="max-w-md text-xs text-muted-foreground">
-          Le roster de la manche 1 vaut pour tout le match&nbsp;: qui rejoint après, ce sera pour la prochaine fois.
-        </p>
-
-        {sortieDemandee ? (
-          <span className="flex items-center gap-2 text-xs">
-            <span className="font-black" style={{ color: "var(--candy-lose)" }}>
-              {hote ? "Le salon ferme pour tout le monde." : "Tu quittes le salon."}
-            </span>
-            <button
-              type="button"
-              onClick={quitterLeSalon}
-              className="candy-btn px-2.5 py-1 text-xs text-white"
-              style={{ background: "var(--candy-lose)", borderColor: "rgba(0,0,0,0.25)" }}
-            >
-              Quitter
-            </button>
-            <button type="button" onClick={() => setSortieDemandee(false)} className="candy-btn bg-card px-2.5 py-1 text-xs">
-              Rester
-            </button>
-          </span>
-        ) : (
-          <button type="button" onClick={() => setSortieDemandee(true)} className="text-xs underline">
-            Quitter le salon
-          </button>
-        )}
-
-        <TutoDesPoints />
-      </div>
-    </div>
-  );
-}
-
 /**
  * Au pied du classement d'une manche : la lancer, ou attendre qu'on la lance.
  *
@@ -401,13 +228,10 @@ export function MultiMatchPlay({
 
   // Une relance à la demande, après un geste du salon — même raison que dans
   // MultiPlay : on n'attend pas la seconde suivante pour voir son clic pris
-  // en compte. Par le sondage lui-même : voir gardeDeFraicheur.
+  // en compte. Par le sondage lui-même : voir useEnvoyer.
   const poll = rafraichir;
-  const envoyer = useCallback(
-    (geste: Promise<unknown>, quoi: string) =>
-      geste.then(poll).catch((e: unknown) => rapporterErreur(e, `salon des Playoffs — ${quoi}`)),
-    [poll],
-  );
+  const envoyer = useEnvoyer("salon des Playoffs", poll);
+  const router = useRouter();
 
   // Le match entier : c'est lui qu'on quitte, pas la manche à l'écran.
   const restantsSiJePars = (state?.joueurs ?? []).filter((j) => !j.abandonne && j.username !== username).map((j) => j.username);
@@ -442,7 +266,41 @@ export function MultiMatchPlay({
   }
 
   if (state.status === "waiting") {
-    return enveloppe(<MatchSalon matchId={matchId} state={state} username={username} playFx={playFx} envoyer={envoyer} />);
+    return enveloppe(
+      <SalonDePartie
+        titre="Salon des Playoffs"
+        teinte="var(--candy-magic)"
+        teinteDesPlaces="var(--candy-magic)"
+        puces={[
+          playoffLabel(state.maxRounds),
+          `${state.roundQuestions} questions/manche`,
+          `${state.timerSeconds} s par question`,
+          `${state.joueurs.length}/${MULTI_MAX_JOUEURS} joueurs`,
+        ]}
+        joueurs={state.joueurs}
+        hostUsername={state.hostUsername}
+        username={username}
+        code={state.code}
+        plafond={MULTI_MAX_JOUEURS}
+        ajouterBot={() => envoyer(ajouterBotMatchAction(matchId), "ajouter un bot")}
+        retirerBot={(bot) => envoyer(retirerBotMatchAction(matchId, bot), "retirer un bot")}
+        choisirFigure={(id) => envoyer(choisirAvatarMatchAction(matchId, id), "choisir sa figure")}
+        playFx={playFx}
+        lancement={{
+          libelle: "Lancer les Playoffs",
+          quoi: "les Playoffs",
+          teinte: "victoire",
+          onLancer: () => envoyer(lancerPartieMatchAction(matchId), "lancer les Playoffs"),
+        }}
+        aide={<>Le roster de la manche 1 vaut pour tout le match&nbsp;: qui rejoint après, ce sera pour la prochaine fois.</>}
+        onQuitter={() =>
+          envoyer(quitterPartieMatchAction(matchId), "quitter le salon").then(() =>
+            router.push("/multi/match", { transitionTypes: [NAV_BACK] }),
+          )
+        }
+        tuto
+      />,
+    );
   }
 
   if (showSummary) {
