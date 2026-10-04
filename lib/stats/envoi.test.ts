@@ -2,10 +2,10 @@ import { after, before, describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { eq } from "drizzle-orm";
 import type { DrizzleDb } from "@/lib/db/client";
-import { duelAnswer, duelSession, partie, partieReponse, quizAttempt, quizSession } from "@/lib/db/schema";
-import { createDuel, joinDuel } from "@/lib/duel/queries";
+import { partie, partieReponse, quizAttempt, quizSession } from "@/lib/db/schema";
 import { creerPartie, rejoindrePartie } from "@/lib/multi/salle";
 import { seedThemes, useTestDb } from "@/lib/test-support/db";
+import { poserPartie } from "@/lib/test-support/parties";
 import { ecrireSeanceHyphe, envoyerMesStats } from "./envoi";
 
 const HOST = "pierre";
@@ -24,34 +24,38 @@ after(() => cleanup());
 
 const seances = async () => (await contenu.select().from(quizSession).all()).length;
 
-/** Un duel fini, où l'hôte a répondu juste à la première question seulement. */
-async function duelFini(options: { debug?: boolean } = {}) {
-  const { id } = await createDuel(HOST, { count: 3, theme: "cg-histoire" });
-  await joinDuel((await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!.code, GUEST);
-  const session = (await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!;
-  await db
-    .insert(duelAnswer)
-    .values({ duelSessionId: id, username: HOST, questionId: session.questionIds[0], correct: true, choice: "A", answeredAtMs: 800, confidence: "high" })
-    .run();
-  await db.update(duelSession).set({ status: "finished", debug: options.debug ?? false }).where(eq(duelSession.id, id)).run();
-  return id;
+/**
+ * Une partie à deux, finie, où Pierre n'a répondu juste qu'à la première
+ * question — et rien aux deux autres. C'était un duel, jusqu'à son retrait.
+ */
+let n = 0;
+async function partieFinie(options: { status?: "finished" | "playing"; joueurs?: string[] } = {}) {
+  const questionIds = [0, 1, 2].map((i) => `cg-histoire-q${(n * 3 + i) % 12}`);
+  n++;
+  return poserPartie(db, {
+    joueurs: (options.joueurs ?? [HOST, GUEST]).map((username) => ({ username })),
+    questionIds,
+    reponses: [{ username: HOST, questionId: questionIds[0], correct: true, confidence: "high" }],
+    status: options.status,
+    theme: "cg-histoire",
+  });
 }
 
 describe("envoyerMesStats — une partie, une séance chez Hyphe", () => {
   it("n'envoie qu'une fois, même quand l'écran de fin est rouvert", async () => {
-    // Rouvrir un duel depuis « Mes parties », ou recharger sa page, renvoyait
-    // la séance : Hyphe comptait la même partie autant de fois.
-    const id = await duelFini();
+    // Rouvrir une partie finie, ou recharger sa page, renvoyait la séance :
+    // Hyphe comptait la même partie autant de fois.
+    const id = await partieFinie();
     const avant = await seances();
-    await envoyerMesStats("duel", id, HOST);
-    await envoyerMesStats("duel", id, HOST);
-    await Promise.all([envoyerMesStats("duel", id, HOST), envoyerMesStats("duel", id, HOST)]);
+    await envoyerMesStats(id, HOST);
+    await envoyerMesStats(id, HOST);
+    await Promise.all([envoyerMesStats(id, HOST), envoyerMesStats(id, HOST)]);
     assert.equal(await seances(), avant + 1);
   });
 
   it("relit les réponses corrigées par le serveur — une par question, fausse si elle manque", async () => {
-    const id = await duelFini();
-    const envoi = await envoyerMesStats("duel", id, HOST);
+    const id = await partieFinie();
+    const envoi = await envoyerMesStats(id, HOST);
     assert.ok(envoi);
     assert.equal(envoi.total, 3);
     assert.equal(envoi.score, 1);
@@ -62,29 +66,21 @@ describe("envoyerMesStats — une partie, une séance chez Hyphe", () => {
   it("n'envoie que les parties de Pierre : celles de Tony restent dans le jeu", async () => {
     // La base de contenu est celle de Pierre, et quiz_session ne dit pas qui
     // a répondu : la séance de Tony y entrait comme si Pierre l'avait jouée.
-    const id = await duelFini();
+    const id = await partieFinie();
     const avant = await seances();
-    assert.equal(await envoyerMesStats("duel", id, GUEST), null);
-    await envoyerMesStats("duel", id, HOST);
+    assert.equal(await envoyerMesStats(id, GUEST), null);
+    await envoyerMesStats(id, HOST);
     assert.equal(await seances(), avant + 1);
   });
 
   it("n'envoie rien pour une partie en cours, ni pour celle d'un autre", async () => {
-    const { id } = await createDuel(HOST, { count: 3, theme: "cg-histoire" });
     const avant = await seances();
-    assert.equal(await envoyerMesStats("duel", id, HOST), null, "pas encore finie");
-    assert.equal(await envoyerMesStats("duel", await duelFini(), "mallory"), null, "pas la sienne");
+    assert.equal(await envoyerMesStats(await partieFinie({ status: "playing" }), HOST), null, "pas encore finie");
+    assert.equal(await envoyerMesStats(await partieFinie({ joueurs: [GUEST, "mallory"] }), HOST), null, "pas la sienne");
     assert.equal(await seances(), avant);
   });
 
-  it("n'envoie rien pour une partie fabriquée par le mode debug", async () => {
-    const id = await duelFini({ debug: true });
-    const avant = await seances();
-    assert.equal(await envoyerMesStats("duel", id, HOST), null);
-    assert.equal(await seances(), avant);
-  });
-
-  it("vaut aussi pour une partie à plusieurs", async () => {
+  it("lit une partie telle que le salon la crée", async () => {
     const { id, code } = await creerPartie(GUEST, { count: 3, theme: "cg-histoire" });
     await rejoindrePartie(code, HOST);
     const p = (await db.select().from(partie).where(eq(partie.id, id)).get())!;
@@ -95,9 +91,9 @@ describe("envoyerMesStats — une partie, une séance chez Hyphe", () => {
     await db.update(partie).set({ status: "finished" }).where(eq(partie.id, id)).run();
 
     const avant = await seances();
-    const envoi = await envoyerMesStats("partie", id, HOST);
-    await envoyerMesStats("partie", id, HOST);
-    assert.equal(await envoyerMesStats("partie", id, GUEST), null, "l'hôte n'envoie pas pour autant");
+    const envoi = await envoyerMesStats(id, HOST);
+    await envoyerMesStats(id, HOST);
+    assert.equal(await envoyerMesStats(id, GUEST), null, "l'hôte n'envoie pas pour autant");
     assert.equal(await seances(), avant + 1);
     assert.equal(envoi?.score, 1);
   });
@@ -119,7 +115,7 @@ describe("envoyerMesStats — une partie, une séance chez Hyphe", () => {
     await db.update(partie).set({ status: "finished" }).where(eq(partie.id, id)).run();
 
     const avant = await seances();
-    assert.equal(await envoyerMesStats("partie", id, demo), null);
+    assert.equal(await envoyerMesStats(id, demo), null);
     assert.equal(await seances(), avant);
   });
 });

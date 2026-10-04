@@ -9,8 +9,8 @@
  * qu'elle va lancer — on n'a pas à relire les réglages d'à côté pour savoir ce
  * qu'on déclenche.
  *
- * Duel et Playoffs ont les mêmes deux portes ; seule la couleur change, et
- * c'est elle qui dit dans quel mode on est.
+ * Les modes ont la même porte ; seule la couleur change, et c'est elle qui
+ * dit dans quel mode on est.
  */
 export function PorteDeJeu({
   titre,
@@ -62,61 +62,7 @@ export function PorteDeJeu({
   );
 }
 
-/** La même porte, mais celle du bot — même dessin partout, donc écrite une fois. */
-export function PorteContreLeBot({
-  titre = "Contre le bot",
-  note,
-  enCours,
-  onClick,
-}: {
-  titre?: string;
-  note: string;
-  enCours: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <PorteDeJeu
-      titre={titre}
-      note={note}
-      teinte="var(--card)"
-      bordure="var(--border)"
-      encre="var(--foreground)"
-      enCours={enCours}
-      onClick={onClick}
-    >
-      <svg
-        width="26"
-        height="26"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="var(--muted-foreground)"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <rect x="4" y="7" width="16" height="13" rx="3" />
-        <path d="M9 3v4M15 3v4" />
-        <circle cx="9.5" cy="13" r="1.2" fill="var(--muted-foreground)" />
-        <circle cx="14.5" cy="13" r="1.2" fill="var(--muted-foreground)" />
-        <path d="M9.5 17h5" />
-      </svg>
-    </PorteDeJeu>
-  );
-}
-
-/** Les épées croisées du duel, et le trophée des Playoffs — dessinées, jamais en emoji. */
-export function IconeDuel() {
-  return (
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#06232c" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M14.5 17.5 3 6V3h3l11.5 11.5" />
-      <path d="m13 19 6-6 3 3-6 6z" />
-      <path d="m16 16 4-4" />
-      <path d="M19 3h2v2l-9.5 9.5" />
-    </svg>
-  );
-}
-
+/** Le trophée des Playoffs — dessiné, jamais en emoji. */
 export function IconePlayoffs() {
   return (
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#150a2c" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

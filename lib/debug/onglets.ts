@@ -55,7 +55,10 @@ export function lienDOnglet(id: Onglet): string {
 /**
  * Les outils d'« Éprouver », et celui qu'on ouvre.
  *
- * Quatre outils dans une section, mais un seul monté à la fois. Les mettre
+ * Deux outils dans une section, un seul monté à la fois. Ils étaient quatre :
+ * « Une partie fabriquée » ouvrait le reveal d'un duel, et « Un match en
+ * Playoffs » le résumé d'un match de duel — partis avec lui, le 4 octobre
+ * 2026. Les mettre
  * tous à l'écran coûtait une page entière à hydrater — le panneau des pièces
  * monte à lui seul le décompte, la course, le tableau et la frappe — et les
  * parcours qui passent par là s'en sont plaints avant nous : deux d'entre eux
@@ -64,23 +67,21 @@ export function lienDOnglet(id: Onglet): string {
  * Dans l'adresse, comme les sections : un outil se partage d'un lien.
  */
 export const OUTILS = [
-  { id: "partie", label: "Une partie fabriquée" },
   { id: "pieces", label: "Les pièces du reveal" },
-  { id: "playoffs", label: "Un match en Playoffs" },
   { id: "bareme", label: "Le barème" },
 ] as const;
 
 export type Outil = (typeof OUTILS)[number]["id"];
 
-/** Celui qu'on ouvre par défaut : fabriquer une partie est ce qu'on vient faire. */
-export const OUTIL_PAR_DEFAUT: Outil = "partie";
+/** Celui qu'on ouvre par défaut, le premier. */
+export const OUTIL_PAR_DEFAUT: Outil = "pieces";
 
-/** Les anciens onglets d'où l'on vient, et l'outil qu'ils désignaient. */
+/**
+ * Les anciens onglets d'où l'on vient, et l'outil qu'ils désignaient — ceux
+ * des outils retirés avec le duel retombent sur le défaut.
+ */
 const ANCIENS_OUTILS: Record<string, Outil> = {
-  projecteur: "partie",
-  recap: "partie",
   animations: "pieces",
-  playoffs: "playoffs",
   bareme: "bareme",
 };
 
@@ -88,8 +89,8 @@ const ANCIENS_OUTILS: Record<string, Outil> = {
  * L'outil que cette adresse demande.
  *
  * `onglet` compte autant que `outil` : une adresse gardée sur
- * `?onglet=playoffs` doit rouvrir le simulateur de match, et non le formulaire
- * de partie sous prétexte que le paramètre a changé de nom.
+ * `?onglet=bareme` doit rouvrir le barème, et non l'outil par défaut sous
+ * prétexte que le paramètre a changé de nom.
  */
 export function outilDemande(outil: string | undefined, onglet: string | undefined): Outil {
   if (outil && OUTILS.some((o) => o.id === outil)) return outil as Outil;

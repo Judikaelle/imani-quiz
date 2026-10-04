@@ -5,11 +5,11 @@ import { abandonTargetOf, boutonsDeNavigation, demandeConfirmation, isInGame, pa
 test("parentOf : le menu et la connexion n'ont pas de parent", () => {
   assert.equal(parentOf("/"), null);
   assert.equal(parentOf("/login"), null);
-  assert.equal(parentOf("/login?next=%2Fduel"), null);
+  assert.equal(parentOf("/login?next=%2Fmulti"), null);
 });
 
 test("parentOf : les écrans du menu remontent au menu", () => {
-  for (const chemin of ["/jouer", "/duel/stats", "/duel/erreurs", "/options", "/nouveautes", "/a-propos"]) {
+  for (const chemin of ["/jouer", "/statistiques", "/erreurs", "/options", "/nouveautes", "/a-propos"]) {
     assert.deepEqual(parentOf(chemin), { href: "/", label: "Menu" }, chemin);
   }
 });
@@ -17,25 +17,26 @@ test("parentOf : les écrans du menu remontent au menu", () => {
 test("parentOf : un mode de jeu remonte à Jouer, pas au menu", () => {
   // Sans quoi le retour sauterait l'écran qu'on vient d'utiliser pour venir,
   // et changer d'avis entre deux modes demanderait de traverser le menu.
-  for (const chemin of ["/duel", "/duel/match", "/solo"]) {
+  for (const chemin of ["/multi", "/royale", "/solo"]) {
     assert.deepEqual(parentOf(chemin), { href: "/jouer", label: "Jouer" }, chemin);
   }
 });
 
 test("parentOf : une salle remonte à son écran de création, pas au menu", () => {
-  assert.deepEqual(parentOf("/duel/AB12CD"), { href: "/duel", label: "Duel" });
-  assert.deepEqual(parentOf("/duel/match/AB12CD"), { href: "/duel/match", label: "Playoffs" });
+  assert.deepEqual(parentOf("/multi/AB12CD"), { href: "/multi", label: "Multijoueur" });
+  assert.deepEqual(parentOf("/multi/match/AB12CD"), { href: "/multi/match", label: "Playoffs à plusieurs" });
 });
 
 test("isInGame : seules les salles comptent comme une partie en cours", () => {
-  assert.equal(isInGame("/duel/AB12CD"), true);
-  assert.equal(isInGame("/duel/match/AB12CD"), true);
-  // Sinon quitter les Playoffs depuis leur écran de création, ou l'historique,
-  // demanderait de confirmer l'abandon d'une partie qui n'existe pas.
-  assert.equal(isInGame("/duel"), false);
-  assert.equal(isInGame("/duel/match"), false);
-  assert.equal(isInGame("/duel/stats"), false);
-  assert.equal(isInGame("/duel/erreurs"), false);
+  assert.equal(isInGame("/multi/AB12CD"), true);
+  assert.equal(isInGame("/multi/match/AB12CD"), true);
+  // Sinon quitter les Playoffs depuis leur écran de création, ou les
+  // statistiques, demanderait de confirmer l'abandon d'une partie qui
+  // n'existe pas.
+  assert.equal(isInGame("/multi"), false);
+  assert.equal(isInGame("/multi/match"), false);
+  assert.equal(isInGame("/statistiques"), false);
+  assert.equal(isInGame("/erreurs"), false);
   assert.equal(isInGame("/"), false);
 });
 
@@ -43,52 +44,52 @@ test("titleOf : chaque écran a un nom à annoncer", () => {
   assert.equal(titleOf("/"), "Menu principal");
   assert.equal(titleOf("/jouer"), "Jouer");
   assert.equal(titleOf("/options"), "Options");
-  assert.equal(titleOf("/duel/stats"), "Statistiques");
-  assert.equal(titleOf("/duel/erreurs"), "Mes erreurs");
+  assert.equal(titleOf("/statistiques"), "Statistiques");
+  assert.equal(titleOf("/erreurs"), "Mes erreurs");
   // Une salle n'est pas dans la table : elle est reconnue à sa forme.
-  assert.equal(titleOf("/duel/AB12CD"), "Salon du duel");
-  assert.equal(titleOf("/duel/match/AB12CD"), "Salon des Playoffs");
+  assert.equal(titleOf("/multi/AB12CD"), "Partie à plusieurs");
+  assert.equal(titleOf("/multi/match/AB12CD"), "Salon des Playoffs à plusieurs");
   // Un chemin inconnu ne doit pas annoncer un nom faux.
   assert.equal(titleOf("/quelque-chose"), "Tricky Quiz");
 });
 
 test("abandonTargetOf : seule une salle abandonne quelque chose", () => {
-  assert.deepEqual(abandonTargetOf("/duel/AB12CD"), { kind: "duel", id: "AB12CD" });
-  assert.deepEqual(abandonTargetOf("/duel/match/AB12CD"), { kind: "match", id: "AB12CD" });
-  // Ces trois-là ont la forme d'une salle sans en être une : les abandonner
+  assert.deepEqual(abandonTargetOf("/multi/AB12CD"), { kind: "multi", id: "AB12CD" });
+  assert.deepEqual(abandonTargetOf("/multi/match/AB12CD"), { kind: "multi-match", id: "AB12CD" });
+  // /multi/match a la forme d'une salle sans en être une : l'abandonner
   // enverrait au serveur un identifiant qui n'existe pas.
-  assert.equal(abandonTargetOf("/duel/match"), null);
-  assert.equal(abandonTargetOf("/duel/stats"), null);
-  assert.equal(abandonTargetOf("/duel/erreurs"), null);
+  assert.equal(abandonTargetOf("/multi/match"), null);
+  assert.equal(abandonTargetOf("/statistiques"), null);
+  assert.equal(abandonTargetOf("/erreurs"), null);
   assert.equal(abandonTargetOf("/"), null);
   assert.equal(abandonTargetOf("/options"), null);
 });
 
 test("demandeConfirmation : une partie terminée ne s'abandonne pas", () => {
-  // Le tableau des résultats vit à la même adresse que la question qui vient
-  // d'être posée : sans l'état, on demandait de confirmer l'abandon d'un duel
-  // déjà fini.
-  assert.equal(demandeConfirmation("/duel/AB12CD", true), true);
-  assert.equal(demandeConfirmation("/duel/AB12CD", false), false);
-  assert.equal(demandeConfirmation("/duel/match/AB12CD", true), true);
-  assert.equal(demandeConfirmation("/duel/match/AB12CD", false), false);
+  // Le classement vit à la même adresse que la question qui vient d'être
+  // posée : sans l'état, on demandait de confirmer l'abandon d'une partie
+  // déjà finie.
+  assert.equal(demandeConfirmation("/multi/AB12CD", true), true);
+  assert.equal(demandeConfirmation("/multi/AB12CD", false), false);
+  assert.equal(demandeConfirmation("/multi/match/AB12CD", true), true);
+  assert.equal(demandeConfirmation("/multi/match/AB12CD", false), false);
   // Hors d'une salle, l'état n'y change rien : il n'y a jamais rien à quitter.
-  for (const chemin of ["/", "/duel", "/duel/match", "/duel/stats", "/duel/erreurs", "/options"]) {
+  for (const chemin of ["/", "/multi", "/multi/match", "/statistiques", "/erreurs", "/options"]) {
     assert.equal(demandeConfirmation(chemin, true), false, chemin);
   }
 });
 
 test("boutonsDeNavigation : le menu reste pendant une partie, le retour non", () => {
-  // On ne recule pas d'un clic distrait au milieu d'un duel, mais il faut
-  // toujours une sortie visible — celle-ci demande confirmation.
-  const enJeu = boutonsDeNavigation("/duel/AB12CD", true);
+  // On ne recule pas d'un clic distrait au milieu d'une question, mais il
+  // faut toujours une sortie visible — celle-ci demande confirmation.
+  const enJeu = boutonsDeNavigation("/multi/AB12CD", true);
   assert.equal(enJeu?.retour, null, "le retour disparaît pendant une partie");
   assert.equal(enJeu?.menu, true, "le menu, lui, doit rester atteignable");
 
-  // La partie terminée, tout revient : le tableau des résultats a la même
-  // adresse que la question précédente.
-  const apres = boutonsDeNavigation("/duel/AB12CD", false);
-  assert.deepEqual(apres?.retour, { href: "/duel", label: "Duel" });
+  // La partie terminée, tout revient : le classement a la même adresse que
+  // la question précédente.
+  const apres = boutonsDeNavigation("/multi/AB12CD", false);
+  assert.deepEqual(apres?.retour, { href: "/multi", label: "Multijoueur" });
   assert.equal(apres?.menu, true);
 });
 
@@ -99,9 +100,9 @@ test("boutonsDeNavigation : le menu partout, le retour au deuxième cran", () =>
   assert.equal(options?.menu, true, "le menu est le point de repère, il est partout");
   assert.equal(options?.retour, null, "revenir depuis un écran de menu, c'est rentrer");
 
-  const salle = boutonsDeNavigation("/duel/match/AB12CD", false);
+  const salle = boutonsDeNavigation("/multi/match/AB12CD", false);
   assert.equal(salle?.menu, true);
-  assert.deepEqual(salle?.retour, { href: "/duel/match", label: "Playoffs" });
+  assert.deepEqual(salle?.retour, { href: "/multi/match", label: "Playoffs à plusieurs" });
 });
 
 test("boutonsDeNavigation : le menu s'affiche jusque sur le menu", () => {
@@ -113,7 +114,7 @@ test("boutonsDeNavigation : le menu s'affiche jusque sur le menu", () => {
 
   // La connexion fait exception : on n'y est pas encore chez soi.
   assert.equal(boutonsDeNavigation("/login", false), null);
-  assert.equal(boutonsDeNavigation("/login?next=%2Fduel", false), null);
+  assert.equal(boutonsDeNavigation("/login?next=%2Fmulti", false), null);
 });
 
 test("la partie à plusieurs : sa salle remonte à son écran, et la quitter se confirme", () => {

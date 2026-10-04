@@ -25,21 +25,19 @@ before(async () => {
 after(() => cleanup());
 
 describe("la version du chrono de chaque partie", () => {
-  it("est posée sur toute partie créée aujourd'hui, dans les trois modes", async () => {
+  it("est posée sur toute partie créée aujourd'hui, dans les deux modes", async () => {
+    // Trois modes jusqu'au retrait du duel, le 4 octobre 2026.
     const { creerSeance } = await import("@/lib/solo/queries");
-    const { createDuel } = await import("./creation");
     const { creerPartie } = await import("@/lib/multi/salle");
 
     const seance = await creerSeance(JOUEUR, { count: 3, theme: null });
-    const duel = await createDuel(JOUEUR);
     const salle = await creerPartie(JOUEUR);
 
     const versionDe = {
       seance: (await db.select().from(soloSession).where(eq(soloSession.id, seance.id)).get())?.chronoVersion,
-      duel: (await db.select().from(duelSession).where(eq(duelSession.id, duel.id)).get())?.chronoVersion,
       partie: (await db.select().from(partie).where(eq(partie.id, salle.id)).get())?.chronoVersion,
     };
-    assert.deepEqual(versionDe, { seance: CHRONO_ACTUEL, duel: CHRONO_ACTUEL, partie: CHRONO_ACTUEL });
+    assert.deepEqual(versionDe, { seance: CHRONO_ACTUEL, partie: CHRONO_ACTUEL });
   });
 
   it("relit un duel d'avant avec le chrono qu'il a eu : son score ne bouge pas", async () => {
@@ -49,7 +47,6 @@ describe("la version du chrono de chaque partie", () => {
     // certitude est posée à 18 s : une seconde après SON chrono, trois après
     // le chrono réglé. Relu au chrono réglé, il perdrait un point de saignée
     // qu'il n'a jamais perdu — dans l'historique comme dans le bilan.
-    const { createDuel } = await import("./creation");
     const { listDuelHistory } = await import("./history");
     const { getDuelBilan } = await import("./bilan");
     const { questionTimerSeconds, scoreDuel } = await import("./scoring");
@@ -59,11 +56,12 @@ describe("la version du chrono de chaque partie", () => {
     const LONGUE = "demo-21";
     const COURTE = "demo-1";
 
-    const { id } = await createDuel(HOTE);
+    // Posé tel qu'il est resté en base : le duel ne se crée plus depuis son
+    // retrait, mais ceux d'avant se relisent toujours.
+    const id = "duel-relu";
     await db
-      .update(duelSession)
-      .set({ status: "finished", guestUsername: INVITE, questionIds: [COURTE, LONGUE], chronoVersion: null })
-      .where(eq(duelSession.id, id))
+      .insert(duelSession)
+      .values({ id, code: "RELU1", hostUsername: HOTE, status: "finished", guestUsername: INVITE, questionIds: [COURTE, LONGUE], chronoVersion: null })
       .run();
     await db
       .insert(duelAnswer)

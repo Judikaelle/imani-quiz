@@ -17,8 +17,8 @@
  * Ce que ça ne change pas : `AvatarId`, `BY_ID`, `isAvatarId`, `avatarEmoji`
  * et `avatarLabel` restent dérivés de cette liste — l'étendre ne touche rien
  * d'autre. La validation côté serveur (`isAvatarId`) n'accepte toujours qu'un
- * identifiant présent ici, la figure du bot (`BOT_AVATAR`) reste le manchot,
- * et la clé de stockage (`AVATAR_KEY`) reste partagée avec les réglages.
+ * identifiant présent ici, et la clé de stockage (`AVATAR_KEY`) reste
+ * partagée avec les réglages.
  */
 export const AVATARS = [
   { id: "renard", emoji: "🦊", label: "Renard" },
@@ -75,10 +75,7 @@ export const AVATARS = [
 
 export type AvatarId = (typeof AVATARS)[number]["id"];
 
-/** La figure du bot, posée à la création : il ne passera jamais par le salon la choisir. */
-export const BOT_AVATAR = "manchot";
-
-/** Retenu d'une partie à l'autre : on ne rechoisit pas sa figure à chaque duel. */
+/** Retenu d'une partie à l'autre : on ne rechoisit pas sa figure à chaque partie. */
 export const AVATAR_KEY = "duel-avatar";
 
 const BY_ID = new Map(AVATARS.map((a) => [a.id as string, a]));

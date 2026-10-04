@@ -8,7 +8,8 @@
  * au moins QUELLE question a gêné.
  */
 
-export const MODES_DE_SIGNALEMENT = ["duel", "multi", "royale", "solo"] as const;
+/** Le duel en était, jusqu'à son retrait le 4 octobre 2026 : ses signalements restent en base. */
+export const MODES_DE_SIGNALEMENT = ["multi", "royale", "solo"] as const;
 export type ModeDeSignalement = (typeof MODES_DE_SIGNALEMENT)[number];
 
 export const estModeDeSignalement = (v: unknown): v is ModeDeSignalement =>

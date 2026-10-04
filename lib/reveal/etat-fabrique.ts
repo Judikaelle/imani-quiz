@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 import type { DuelReveal } from "@/components/quiz/duel-reveal";
-import type { DuelResultRow } from "@/lib/duel/queries";
+import type { DuelResultRow } from "@/lib/duel/etat";
 import type { QuestionDuBanc } from "@/lib/reveal/partie-fabriquee";
 import type { SessionQuestion } from "@/lib/quiz/queries";
 

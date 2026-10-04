@@ -113,7 +113,7 @@ export function CeQueTuRetiens({ retenues }: { retenues: Retenues }) {
 
       {resistent > 0 && (
         <Link
-          href="/duel/erreurs"
+          href="/erreurs"
           transitionTypes={[NAV_FORWARD]}
           className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold transition hover:opacity-80"
           style={{ color: "var(--candy-lose)" }}

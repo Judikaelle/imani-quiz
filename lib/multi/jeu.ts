@@ -34,7 +34,7 @@ import { answerMatches } from "@/lib/quiz/match";
 /**
  * Pendant la partie : répondre, s'engager, et faire tourner les questions.
  *
- * Les deux gestes sont ceux du duel (lib/duel/reponses.ts), gardes comprises :
+ * Les deux gestes sont ceux du duel, retiré depuis le 4 octobre 2026, gardes comprises :
  * corrigé et chronométré ici, jamais par le navigateur ; une réponse engagée
  * ne se réécrit plus ; un geste arrivé après la question ne compte pas.
  */
@@ -91,8 +91,8 @@ export async function repondreMulti(
   }
   // LA ROYALE REFUSE TOUT ÉCOULÉ NÉGATIF, et elle seule.
   //
-  // Un écoulé négatif est une convention assumée du dépôt — voir
-  // submitDuelAnswer dans lib/duel/reponses.ts : un clic pendant le « 3, 2, 1 »
+  // Un écoulé négatif est une convention assumée du dépôt, héritée du duel :
+  // un clic pendant le « 3, 2, 1 »
   // est juste une réponse très rapide, parce que les propositions sont à
   // l'écran pendant le décompte. En royale elles n'y sont pas : ce temps-là
   // réserve le balayage de la grille (jusqu'à 4 s à cinquante, borné) puis la
@@ -167,7 +167,7 @@ export async function miserMulti(
  * Fait tourner la question quand elle est close — sur le sondage de celui
  * qui arbitre (voir doitArbitrerMulti).
  *
- * Même garde que refereeDuel : la mise à jour exige le currentIndex lu, si
+ * Même garde que l'arbitre du duel : la mise à jour exige le currentIndex lu, si
  * bien que deux arbitres qui se croisent n'avancent la partie qu'une fois.
  */
 export async function arbitrerPartie(
@@ -242,8 +242,11 @@ export async function arbitrerPartie(
   const plans = new Map(bots.map((b) => [b.username, b.plan]));
   const aJouer = question ? botsQuiRepondent(bots, new Set(reponses.map((r) => r.username)), elapsedMs) : [];
   if (aJouer.length > 0) {
-    // Réponse et certitude d'un seul tenant, datées du même instant : voir
-    // playBotTurn dans lib/duel/bot.ts, et ce que coûtait de l'oublier.
+    // Réponse et certitude d'un seul tenant, datées du même instant. Le bot
+    // du duel l'a appris à ses dépens : sans `stakedAtMs`, l'engagement forcé
+    // juste en dessous estampillait sa ligne `chrono + 45 s` — quarante-cinq
+    // points de saignée par question, jamais le point de vitesse, et un
+    // projecteur qui l'annonçait à quatre-vingt-trois secondes.
     await db
       .insert(partieReponse)
       .values(

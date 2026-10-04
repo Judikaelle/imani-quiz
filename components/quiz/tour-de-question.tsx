@@ -136,7 +136,7 @@ export function TourDeQuestion({
    * Le temps de lecture de CETTE question, déduit de son énoncé.
    *
    * La même fonction pure tourne côté serveur pour dater le départ (voir
-   * setDuelReady et refereeDuel) : les deux tombent donc sur le même instant
+   * lancerPartie et arbitrerPartie, lib/multi) : les deux tombent donc sur le même instant
    * sans avoir à se le dire, et le chrono part quand l'énoncé a fini d'être
    * lu — pas trois secondes après son apparition, quelle que soit sa longueur.
    */
@@ -178,8 +178,8 @@ export function TourDeQuestion({
   const myPick = mine?.label ?? null;
 
   // Same reasoning as `pick` above: the server only ever confirms *that*
-  // I've staked (myStaked, a bare boolean — see DuelState in
-  // lib/duel/queries.ts) never *what*, so the value itself has to be
+  // I've staked (a bare boolean in the state each game serves — see
+  // lib/multi/etat.ts) never *what*, so the value itself has to be
   // remembered locally to keep showing it once committed.
   const [stake, setStake] = useState<{ questionId: string; value: Confidence; atMs: number } | null>(null);
   const myStake = stake && stake.questionId === question?.id ? stake.value : null;
@@ -210,7 +210,7 @@ export function TourDeQuestion({
       if (!question || answeringRef.current) return;
       answeringRef.current = true;
       // Le temps est mesuré ici, à l'instant du clic, et annoncé au serveur
-      // qui le borne (voir tempsRetenu dans lib/duel/queries.ts). Chronométré
+      // qui le borne (voir tempsRetenu dans lib/duel/chrono.ts). Chronométré
       // à la réception, il faisait payer sa latence à chaque joueur. Le
       // navigateur ne sait toujours pas si la réponse est bonne — et n'a
       // aucune raison de le savoir avant le reveal.

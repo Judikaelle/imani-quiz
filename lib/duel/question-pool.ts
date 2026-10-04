@@ -1,25 +1,25 @@
 import { desc, eq, inArray } from "drizzle-orm";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { getDb } from "@/lib/db/client";
-import { document, duelSession, partie, quizQuestion } from "@/lib/db/schema";
+import { document, partie, quizQuestion } from "@/lib/db/schema";
 import { DEMO_QUESTIONS, isDemoQuestionId } from "@/lib/duel/demo-questions";
 import { getDuelDb } from "@/lib/duel/db";
 import { mettreEnCache, questionsEnCache } from "@/lib/duel/cache-questions";
 import { collectQuestionIdsWithTypes, matchesTheme, shuffled, type QuestionDuTirage, type SessionQuestion } from "@/lib/quiz/queries";
 
 /**
- * Combien de duels récents on s'interdit de repiocher. Cinq couvre une soirée
+ * Combien de parties récentes on s'interdit de repiocher. Cinq couvre une soirée
  * de jeu, qui est le moment où une répétition se remarque — « on a eu la même
  * question dans les deux ».
  *
- * La fenêtre est **commune, pas personnelle** : ce sont les cinq derniers
- * duels du serveur, toutes personnes confondues, manches de Playoffs
+ * La fenêtre est **commune, pas personnelle** : ce sont les cinq dernières
+ * parties du serveur, toutes personnes confondues, manches de Playoffs
  * comprises. À deux, c'est ce qu'on veut — on ne retombe pas sur la question
  * que l'autre vient d'avoir. À cent, il faudra la rendre personnelle.
  */
 const DUEL_NO_REPEAT_SESSIONS = 5;
 
-/** De quoi retrouver cinq vrais duels même si des parties de démo se sont glissées devant. */
+/** De quoi retrouver cinq vraies parties même si des parties de démo se sont glissées devant. */
 const DUEL_NO_REPEAT_LOOKBACK = DUEL_NO_REPEAT_SESSIONS * 8;
 
 /**
@@ -51,7 +51,8 @@ async function corpusPourLeTirage(mode: "qcm" | "libre", theme: string | null): 
  * unconstrained draw.
  */
 /**
- * Exported for lib/duel/match.ts, which draws each match round's questions the same way createDuel does.
+ * Le tirage de toutes les parties à plusieurs — manches de Playoffs comprises —
+ * et de l'Entraînement.
  *
  * Deux protections, de force inégale :
  *
@@ -59,9 +60,9 @@ async function corpusPourLeTirage(mode: "qcm" | "libre", theme: string | null): 
  *   Playoffs. Une question revue d'une manche à l'autre saute aux yeux ; elle
  *   n'est reprise que si le thème n'a vraiment plus de quoi remplir la manche.
  * - la fenêtre des dernières parties, qui se resserre plutôt que de rendre
- *   une manche incomplète. Elle regarde les duels ET les parties à plusieurs :
- *   ne regarder que les duels laissait une soirée de multijoueur retomber sur
- *   ses propres questions d'une partie à l'autre.
+ *   une manche incomplète. Elle regardait les duels ET les parties à
+ *   plusieurs ; depuis le retrait du duel (4 octobre 2026), plus aucun ne
+ *   s'écrit, et elle ne lit plus que les parties.
  */
 export async function pickDuelQuestions(
   count: number,
@@ -80,27 +81,14 @@ export async function pickDuelQuestions(
   // Les parties de démo tirent dans leur propre pool (lib/duel/demo-questions.ts),
   // donc leurs identifiants n'excluent jamais rien — mais elles occupaient les
   // cinq places de la fenêtre, et cinq d'affilée la vidaient entièrement : le
-  // tirage suivant reprenait les questions du duel d'avant.
-  const [duels, parties] = await Promise.all([
-    db
-      .select({ questionIds: duelSession.questionIds, hostUsername: duelSession.hostUsername, createdAt: duelSession.createdAt })
-      .from(duelSession)
-      // Deux essais au Banc n'ont pas à appauvrir la soirée suivante.
-      .where(eq(duelSession.debug, false))
-      .orderBy(desc(duelSession.createdAt))
-      .limit(DUEL_NO_REPEAT_LOOKBACK)
-      .all(),
-    db
-      .select({ questionIds: partie.questionIds, hostUsername: partie.hostUsername, createdAt: partie.createdAt })
-      .from(partie)
-      .orderBy(desc(partie.createdAt))
-      .limit(DUEL_NO_REPEAT_LOOKBACK)
-      .all(),
-  ]);
-  const recent = [...duels, ...parties]
-    .filter((r) => !isDemoUsername(r.hostUsername))
-    .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
-    .slice(0, DUEL_NO_REPEAT_SESSIONS);
+  // tirage suivant reprenait les questions de la partie d'avant.
+  const parties = await db
+    .select({ questionIds: partie.questionIds, hostUsername: partie.hostUsername, createdAt: partie.createdAt })
+    .from(partie)
+    .orderBy(desc(partie.createdAt))
+    .limit(DUEL_NO_REPEAT_LOOKBACK)
+    .all();
+  const recent = parties.filter((r) => !isDemoUsername(r.hostUsername)).slice(0, DUEL_NO_REPEAT_SESSIONS);
 
   for (let keep = recent.length; keep > 0; keep--) {
     const used = new Set(recent.slice(0, keep).flatMap((r) => r.questionIds));
@@ -160,13 +148,13 @@ export async function lotHorsPartie(
 
 /**
  * Raw (unshuffled — choices keep their authored order) question rows by id,
- * for the duel's live state. Exported for lib/duel/match.ts.
+ * for every game's live state.
  *
  * Single point of resolution for both pools: ids from the demo set
  * (lib/duel/demo-questions.ts) are answered locally, everything else goes
  * through the usual quiz_question/document join. Every caller downstream —
- * getDuelState, listDuelHistory, scoreMatchRounds — inherits demo support
- * for free from this one function.
+ * the game states, the history readers, the Playoffs scoring — inherits demo
+ * support for free from this one function.
  */
 export async function getQuestionsByIds(ids: string[]): Promise<Map<string, SessionQuestion>> {
   if (ids.length === 0) return new Map();

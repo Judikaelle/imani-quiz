@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AVATAR_KEY, AVATARS, avatarEmoji, avatarLabel } from "@/lib/duel/avatars";
-import { TutoDesPoints } from "@/components/quiz/tuto-des-points";
+import { AVATARS } from "@/lib/duel/avatars";
 import { readHideCode, writeHideCode } from "@/lib/settings";
 
 /** 20px, tracé, currentColor — lisibles à cette taille là où un emoji ne le serait pas. */
@@ -43,8 +42,8 @@ function IconEye({ off }: { off: boolean }) {
  * pour le recopier.
  */
 export function CodeCard({ code }: { code: string }) {
-  // Initialiseur gardé pour le SSR, même forme que le curseur de volume de
-  // duel-play.tsx, qui s'exécute lui aussi au rendu serveur.
+  // Initialiseur gardé pour le SSR : ce composant s'exécute aussi au rendu
+  // serveur, où le réglage de l'appareil n'existe pas.
   // Même réglage que celui de l'écran Options — une seule clé, lue ici au montage.
   const [hidden, setHidden] = useState(readHideCode);
   const [copied, setCopied] = useState(false);
@@ -116,66 +115,12 @@ export function CodeCard({ code }: { code: string }) {
 }
 
 /**
- * L'écran de menu, avant les questions.
- *
- * Il remplace la salle d'attente, qui disait « Salle d'attente » puis
- * proposait un bouton : correct, mais c'était un formulaire, pas l'entrée d'un
- * jeu. Ici les deux joueurs ont leur emplacement, aux couleurs qu'ils garderont
- * toute la partie, et l'emplacement vide attend visiblement quelqu'un.
- *
- * Le code n'apparaît que tant qu'il sert — une fois l'adversaire arrivé, il
- * n'a plus rien à faire là.
- */
-function Slot({
-  name,
-  ready,
-  color,
-  side,
-  avatar,
-}: {
-  name: string | null;
-  ready: boolean;
-  color: string;
-  side: "left" | "right";
-  avatar: string | null;
-}) {
-  return (
-    <div
-      className={`${side === "left" ? "duel-from-left" : "duel-from-right"} flex flex-col items-center gap-3 rounded-3xl border-[3px] px-6 py-10 text-center transition-colors duration-500`}
-      style={{
-        borderColor: name ? color : "var(--border)",
-        background: name ? `color-mix(in srgb, ${color} 14%, var(--card))` : "color-mix(in srgb, var(--card) 45%, transparent)",
-        boxShadow: "0 6px 0 var(--candy-shadow)",
-      }}
-    >
-      <span className="text-7xl leading-none" title={name ? avatarLabel(avatar) : undefined}>
-        {name ? avatarEmoji(avatar) : "❓"}
-      </span>
-      <span className="text-2xl font-black leading-tight" style={{ color: name ? color : "var(--muted-foreground)" }}>
-        {name ?? "En attente"}
-      </span>
-      <span
-        className={`rounded-full border-2 px-2.5 py-0.5 text-[0.7rem] font-black uppercase tracking-widest ${
-          name && !ready ? "duel-pulse" : ""
-        }`}
-        style={{
-          borderColor: ready ? "var(--candy-win)" : "var(--border)",
-          color: ready ? "var(--candy-win)" : "var(--muted-foreground)",
-        }}
-      >
-        {name ? (ready ? "En place" : "Pas encore") : "Libre"}
-      </span>
-    </div>
-  );
-}
-
-/**
  * Le choix de la figure, dans le salon.
  *
  * Par partie et non par compte — il n'existe pas de table d'utilisateurs ici,
  * et c'est de toute façon dans le salon qu'on veut choisir. Le dernier choix
  * est retenu sur l'appareil et proposé d'emblée, pour que ce soit un geste
- * facultatif plutôt qu'une case à remplir avant chaque duel.
+ * facultatif plutôt qu'une case à remplir avant chaque partie.
  */
 export function AvatarPicker({ chosen, onPick }: { chosen: string | null; onPick: (id: string) => void }) {
   return (
@@ -185,8 +130,8 @@ export function AvatarPicker({ chosen, onPick }: { chosen: string | null; onPick
        * Hauteur bornée, défilement vertical. À cinquante figures cette grille
        * reprend neuf lignes de boutons de 44 px sur un téléphone (mesuré à la
        * tranche 2 : +350 px de haut) dans les deux écrans qui partagent ce
-       * composant — le salon du Multijoueur et celui du duel — assez pour
-       * repousser « Je suis en place » sous la ligne de flottaison alors que
+       * composant — à l'époque le salon du Multijoueur et celui du duel —
+       * assez pour repousser le bouton du salon sous la ligne de flottaison alors que
        * l'écran vise justement à tenir dedans (min-h-dvh ... justify-center).
        *
        * max-h-56 montre quatre rangées pleines plus un soupçon de la
@@ -220,105 +165,6 @@ export function AvatarPicker({ chosen, onPick }: { chosen: string | null; onPick
             </button>
           );
         })}
-      </div>
-    </div>
-  );
-}
-
-export function DuelMenu({
-  code,
-  me,
-  them,
-  myReady,
-  theirReady,
-  totalQuestions,
-  mode,
-  timerSeconds,
-  onReady,
-  myAvatar,
-  theirAvatar,
-  onPickAvatar,
-}: {
-  code: string;
-  me: string;
-  them: string | null;
-  myReady: boolean;
-  theirReady: boolean;
-  totalQuestions: number;
-  mode: "qcm" | "libre";
-  timerSeconds: number;
-  onReady: () => void;
-  myAvatar: string | null;
-  theirAvatar: string | null;
-  onPickAvatar: (id: string) => void;
-}) {
-  // Le choix retenu sur l'appareil sert de proposition : on n'impose pas de
-  // choisir, on rappelle simplement le dernier.
-  useEffect(() => {
-    if (myAvatar) return;
-    const remembered = typeof window === "undefined" ? null : window.localStorage.getItem(AVATAR_KEY);
-    if (remembered) onPickAvatar(remembered);
-  }, [myAvatar, onPickAvatar]);
-  return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-6xl flex-col justify-center gap-10 px-10 py-8">
-      <div className="ui-arrivee flex flex-wrap items-baseline gap-x-6 gap-y-2">
-        <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-gold)" }}>
-          Salon
-        </h1>
-        {/* Les règles de la manche, en une ligne — c'est ce qu'on veut vérifier
-            juste avant de s'engager. */}
-        <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-          <span className="rounded-full border-2 border-border px-3 py-1">{totalQuestions} questions</span>
-          <span className="rounded-full border-2 border-border px-3 py-1">{mode === "qcm" ? "QCM" : "Texte libre"}</span>
-          <span className="rounded-full border-2 border-border px-3 py-1">{timerSeconds} s par question</span>
-        </div>
-      </div>
-
-      {/* Les deux joueurs se font face, le code et le VS entre eux : la
-          largeur sert à donner à chacun sa place plutôt qu'à empiler. */}
-      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)_minmax(0,1fr)]">
-        <Slot name={me} ready={myReady} color="var(--candy-p1)" side="left" avatar={myAvatar} />
-
-        <div className="flex flex-col items-center gap-6 text-center">
-          {!them && <CodeCard code={code} />}
-          <span className="duel-slam candy-title text-4xl" style={{ color: "var(--candy-p2)" }}>
-            VS
-          </span>
-        </div>
-
-        <Slot name={them} ready={theirReady} color="var(--candy-p2)" side="right" avatar={theirAvatar} />
-      </div>
-
-      <div className="flex flex-col items-center gap-5 text-center">
-        {!myReady && <AvatarPicker chosen={myAvatar} onPick={onPickAvatar} />}
-
-        <button
-          type="button"
-          disabled={!them || myReady}
-          onClick={onReady}
-          // Tant que personne n'a rejoint, ce bouton est désactivé : le curseur
-          // se rabat alors sur le choix de figure, qui est le seul geste
-          // disponible.
-          data-gamepad-default=""
-          className="ui-arrivee candy-btn px-12 py-5 text-2xl text-white disabled:opacity-50"
-          style={{
-            background: myReady ? "var(--candy-p1)" : "var(--candy-win)",
-            borderColor: myReady ? "var(--candy-p1-deep)" : "var(--candy-win-deep)",
-            animationDelay: "260ms",
-          }}
-        >
-          {!them ? "En attente d'un adversaire…" : myReady ? "En place — on attend l'autre…" : "Je suis en place"}
-        </button>
-
-        <p className="max-w-md text-xs text-muted-foreground">
-          Questions muettes&nbsp;: ni bonne réponse, ni score. Tout se dévoile à la fin.
-        </p>
-
-        {/* Le tuto est ici et pas ailleurs : c'est le seul temps mort du jeu —
-            on attend l'autre, on ne fait rien — et c'est juste avant que ça
-            compte. Pendant la partie il n'y a pas de place pour lire ; après,
-            le projecteur montre le résultat sans expliquer la règle. */}
-        <TutoDesPoints />
       </div>
     </div>
   );

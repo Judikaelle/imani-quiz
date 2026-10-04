@@ -596,7 +596,8 @@ button:not(:disabled),
   }
 }
 
-/* Duel de quiz (components/quiz/duel-play.tsx). Plain CSS keyframes rather
+/* Les animations « duel-* », nées avec le duel — retiré le 4 octobre 2026 — et
+   reprises par toutes les parties. Plain CSS keyframes rather
    than an animation library — the whole feature needs half a dozen one-shot
    entrances and two loops, which doesn't justify shipping one.
 
@@ -646,16 +647,6 @@ button:not(:disabled),
   }
   50% {
     opacity: 0.45;
-  }
-}
-
-/* Bars on the results screen grow from nothing to the width set inline. */
-@keyframes duel-bar {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
   }
 }
 
@@ -1069,11 +1060,6 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   animation: duel-pulse var(--duel-pulse-duree, 1.4s) var(--duel-pulse-courbe, ease-in-out) infinite;
 }
 
-.duel-bar {
-  transform-origin: left;
-  animation: duel-bar 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
 
 /* ---------------------------------------------------------------------------
    La capsule de réponse — au projecteur, ce qu'un joueur a répondu.
@@ -1215,7 +1201,6 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   .duel-pop,
   .duel-shake,
   .duel-pulse,
-  .duel-bar,
   .duel-sweep::after,
   .duel-curtain,
   .duel-from-left,

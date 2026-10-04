@@ -1,0 +1,1 @@
+ALTER TABLE `solo_session` ADD `debug` integer DEFAULT false NOT NULL;

@@ -81,7 +81,6 @@ export async function seConnecter(page: Page, prenom = "Testeuse", identifiant =
   await expect(page.getByRole("link", { name: /Jouer/ }).first()).toBeVisible({ timeout: 30_000 });
 }
 
-/** Lance un duel contre le bot, en cinq questions pour que le parcours reste court. */
 /**
  * Choisit une valeur dans un réglage à crans.
  *
@@ -97,37 +96,47 @@ export function cran(page: Page, reglage: string, valeur: string) {
   return page.getByRole("radiogroup", { name: reglage }).getByRole("radio", { name: valeur, exact: true });
 }
 
-export async function duelContreLeBot(page: Page): Promise<void> {
-  await page.goto("/duel");
-  // Le plus petit format proposé : un parcours n'a rien à gagner à jouer dix
-  // questions là où cinq prouvent la même chose.
+/**
+ * Une partie de Multijoueur contre un bot, au salon — ou lancée.
+ *
+ * Le plus court chemin vers une vraie question, depuis le retrait du duel
+ * (4 octobre 2026) : c'était `duelContreLeBot`, puis « Je suis en place ».
+ * Le plus petit format et le chrono le plus court : un parcours n'a rien à
+ * gagner à jouer dix questions là où cinq prouvent la même chose, ni à
+ * attendre un bot qui tire son heure de réponse dans un chrono de quinze
+ * secondes.
+ */
+export async function partieContreUnBot(page: Page, options: { lancer?: boolean } = {}): Promise<void> {
+  await page.goto("/multi");
   await cran(page, "Questions", "5").click();
-  await page.getByRole("button", { name: "Contre le bot" }).click();
+  await cran(page, "Temps par question", "10 s").click();
+  await cran(page, "Bots à la table", "1").click();
+  await page.getByRole("button", { name: /Lancer la partie/ }).click();
   await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+  if (options.lancer === false) return;
+  await page.getByRole("button", { name: "Lancer la partie" }).click();
 }
 
-/** Le bouton qui ouvre le projecteur : la fin d'un duel, et donc la fin d'une boucle. */
-export const porteDuProjecteur = (page: Page) => page.getByRole("button", { name: "Lancer le reveal" });
+/** Le projecteur, qui s'allume de lui-même : la fin d'une partie, et donc la fin d'une boucle. */
+export const finDePartie = (page: Page) => page.locator("[data-reveal-multi]");
 
 /**
  * La question a-t-elle tourné depuis la mise ?
  *
- * Oui si la porte du projecteur est là, ou si le compteur a changé — ou
- * disparu : après la dernière question, un écran de chargement le remplace le
- * temps que les résultats arrivent, avant la porte.
+ * Oui si le projecteur est là, ou si le compteur a changé — ou disparu :
+ * après la dernière question, un écran de chargement le remplace le temps que
+ * les résultats arrivent, avant le projecteur.
  *
  * Le compteur se lit SANS ATTENDRE, et c'est tout le point. `textContent`
  * attend sans fin un élément absent — la configuration ne fixe aucun
  * `actionTimeout` —, si bien qu'un tour de sondage tombé sur ce chargement
  * restait suspendu jusqu'à l'échéance : le parcours concluait « la question
- * n'a pas tourné » d'un duel fini. Une borne de temps aurait fait pire dans
+ * n'a pas tourné » d'une partie finie. Une borne de temps aurait fait pire dans
  * l'autre sens, en prenant un compteur lent à lire pour un compteur disparu ;
- * `allTextContents` rend ce qui est là, ou rien, tout de suite. Le parcours de
- * la question longue (erreurs.spec.ts) retarde les résultats pour rendre la
- * course certaine.
+ * `allTextContents` rend ce qui est là, ou rien, tout de suite.
  */
-async function aTourne(porte: Locator, compteur: Locator, avant: string | null): Promise<boolean> {
-  if (await porte.isVisible()) return true;
+async function aTourne(fin: Locator, compteur: Locator, avant: string | null): Promise<boolean> {
+  if (await fin.isVisible()) return true;
   const [texte] = await compteur.allTextContents();
   return (texte ?? null) !== avant;
 }
@@ -154,10 +163,10 @@ export async function repondre(page: Page): Promise<void> {
   await expect(certitude).toBeEnabled({ timeout: 20_000 });
   await certitude.click();
 
-  const porte = porteDuProjecteur(page);
+  const fin = finDePartie(page);
   await expect
     .poll(
-      () => aTourne(porte, compteur, avant),
+      () => aTourne(fin, compteur, avant),
       { timeout: 45_000, message: "la question n'a pas tourné après la mise" },
     )
     .toBe(true);
@@ -188,10 +197,10 @@ export async function repondreFaux(page: Page): Promise<void> {
   await expect(assuree).toBeEnabled({ timeout: 20_000 });
   await assuree.click();
 
-  const porte = porteDuProjecteur(page);
+  const fin = finDePartie(page);
   await expect
     .poll(
-      () => aTourne(porte, compteur, avant),
+      () => aTourne(fin, compteur, avant),
       { timeout: 45_000, message: "la question n'a pas tourné après la mise" },
     )
     .toBe(true);
@@ -213,35 +222,17 @@ export async function repondreSansAttendre(page: Page): Promise<void> {
   await certitude.click();
 }
 
-/**
- * Déroule la carte du projecteur, une étape par pression sur l'espace.
- *
- * Rend le nombre de pressions qu'il a fallu : c'est lui qui dit que l'espace
- * avance d'un temps et non de tous d'un coup.
- */
-export async function deroulerLaCarte(page: Page): Promise<number> {
-  const scene = page.locator("[data-reveal]");
-  for (let n = 0; n < 12; n++) {
-    await expect(scene).toBeVisible({ timeout: 30_000 });
-    if ((await scene.getAttribute("data-reveal")) === "fini") return n;
-    await page.keyboard.press("Space");
-    // Le temps que l'avance fasse l'aller-retour et revienne par le sondage.
-    await page.waitForTimeout(1100);
-  }
-  throw new Error("la carte ne s'est jamais déroulée");
-}
-
-/** Joue toutes les questions jusqu'à ce que le projecteur soit proposé. */
+/** Joue toutes les questions jusqu'à ce que le projecteur s'allume. */
 export async function jouerJusquAuProjecteur(page: Page, questions = 5): Promise<void> {
-  const porte = porteDuProjecteur(page);
+  const fin = finDePartie(page);
   const proposition = page.getByTestId("proposition").first();
   // Une marge sur le nombre de tours : une question close par le chrono ne
   // demande pas de réponse, et le parcours ne doit pas s'arrêter pour ça.
   for (let i = 0; i < questions + 3; i++) {
-    // Le premier des deux : une question à répondre, ou la fin du duel.
-    await expect(proposition.or(porte).first()).toBeVisible({ timeout: 45_000 });
-    if (await porte.isVisible()) return;
+    // Le premier des deux : une question à répondre, ou la fin de la partie.
+    await expect(proposition.or(fin).first()).toBeVisible({ timeout: 45_000 });
+    if (await fin.isVisible()) return;
     await repondre(page);
   }
-  await expect(porte).toBeVisible({ timeout: 45_000 });
+  await expect(fin).toBeVisible({ timeout: 45_000 });
 }

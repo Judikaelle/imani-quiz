@@ -12,7 +12,7 @@ import { seConnecter } from "./parcours";
 
 test("les crans se manœuvrent au clavier", async ({ page }) => {
   await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/duel");
+  await page.goto("/multi");
 
   // Le groupe est l'unique cible : ses crans sortent de la tabulation pour que
   // la manette ne voie qu'une chose à viser. Le clavier doit donc tout faire
@@ -37,10 +37,10 @@ test("les crans se manœuvrent au clavier", async ({ page }) => {
 
 test("la fenêtre de pause garde le focus, et le rend en partant", async ({ page }) => {
   await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/duel");
+  await page.goto("/multi");
 
   // On part d'un élément identifiable, pour vérifier qu'on y revient.
-  const creer = page.getByRole("button", { name: "Créer un duel" });
+  const creer = page.getByRole("button", { name: /Lancer la partie/ });
   await creer.focus();
 
   await page.keyboard.press("Escape");
@@ -61,7 +61,7 @@ test("la fenêtre de pause garde le focus, et le rend en partant", async ({ page
 
 test("le menu des matières rend le focus à son bouton", async ({ page }) => {
   await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/duel");
+  await page.goto("/multi");
 
   const declencheur = page.getByRole("button", { name: /Matières/ }).first();
   await declencheur.click();
@@ -72,22 +72,29 @@ test("le menu des matières rend le focus à son bouton", async ({ page }) => {
   await expect(declencheur).toBeFocused();
 });
 
-test("un duel se crée sans jamais toucher la souris", async ({ page }) => {
+test("une partie se crée et se lance sans jamais toucher la souris", async ({ page }) => {
   await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/duel");
+  await page.goto("/multi");
+
+  // Un bot à la table, réglé au clavier : sans adversaire, le salon ne
+  // laisse pas lancer.
+  const bots = page.getByRole("radiogroup", { name: "Bots à la table" });
+  await bots.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(bots.getByRole("radio", { checked: true })).toHaveText("1");
 
   // On atteint le bouton par tabulations seules, puis on l'active à Entrée.
-  const contreLeBot = page.getByRole("button", { name: /Contre le bot/ });
-  for (let i = 0; i < 30 && !(await contreLeBot.evaluate((el) => el === document.activeElement)); i++) {
+  const lancer = page.getByRole("button", { name: /Lancer la partie/ });
+  for (let i = 0; i < 30 && !(await lancer.evaluate((el) => el === document.activeElement)); i++) {
     await page.keyboard.press("Tab");
   }
-  await expect(contreLeBot).toBeFocused();
+  await expect(lancer).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
 
   // Et la partie se lance de la même façon.
-  const enPlace = page.getByRole("button", { name: "Je suis en place" });
-  await enPlace.focus();
+  const depart = page.getByRole("button", { name: "Lancer la partie" });
+  await depart.focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("progressbar", { name: "Temps restant" })).toBeVisible({ timeout: 40_000 });
 });

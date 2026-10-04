@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { duelContreLeBot, jouerJusquAuProjecteur, seConnecter } from "./parcours";
+import { jouerJusquAuProjecteur, partieContreUnBot, seConnecter } from "./parcours";
 
 /**
  * L'écran de statistiques, une fois qu'il y a de quoi le remplir.
@@ -12,11 +12,12 @@ import { duelContreLeBot, jouerJusquAuProjecteur, seConnecter } from "./parcours
 test("le bilan montre d'où viennent les points", async ({ page }) => {
   test.setTimeout(180_000);
   await seConnecter(page, "Pierre", "pierre");
-  await duelContreLeBot(page);
-  await page.getByRole("button", { name: "Je suis en place" }).click();
+  await partieContreUnBot(page);
   await jouerJusquAuProjecteur(page);
 
+  // Par l'ancienne adresse, celle du duel : un marque-page doit y mener encore.
   await page.goto("/duel/stats");
+  await page.waitForURL("/statistiques", { timeout: 20_000 });
   await expect(page.getByText("Points par question")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("heading", { name: /D'où viennent tes points/ })).toBeVisible();
 

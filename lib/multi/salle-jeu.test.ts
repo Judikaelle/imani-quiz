@@ -1047,9 +1047,9 @@ describe("une réponse posée avant le départ de la question", () => {
 
   it("reste acceptée en Multijoueur classique, où un clic pendant le « 3, 2, 1 » est une réponse très rapide", async () => {
     // Le jumeau du précédent, et c'est LUI qui garde la convention partagée :
-    // accepter un écoulé négatif est assumé depuis le duel (voir
-    // submitDuelAnswer dans lib/duel/reponses.ts), parce que là-bas les
-    // propositions sont à l'écran pendant le décompte. La garde ci-dessus est
+    // accepter un écoulé négatif est assumé depuis le duel, parce que les
+    // propositions y étaient à l'écran pendant le décompte — comme en
+    // Multijoueur classique. La garde ci-dessus est
     // propre à la royale, et doit le rester.
     const { id, questionId } = await partieLancee();
     await reculer(id, -5_000);

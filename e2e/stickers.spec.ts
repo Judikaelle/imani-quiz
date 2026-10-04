@@ -2,8 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { seConnecter } from "./parcours";
 
 /**
- * Les stickers se décollent à la souris, comme un autocollant — et se
- * posent, au choix, sur du vinyle blanc ou transparent.
+ * Les stickers se décollent à la souris, comme un autocollant.
  *
  * L'outil « Les pièces du reveal » du debug monte un vrai sticker, décollable,
  * hors de toute partie : c'est là qu'on tire dessus.
@@ -67,66 +66,4 @@ test("un clic le décolle depuis le coin le plus proche, et il tombe", async ({ 
   // Plus de déchirure : il se replie, puis tombe.
   await expect(page.locator(".candy-pelage__rabat")).toHaveCount(1);
   await expect(sticker).toHaveAttribute("data-pelage", "parti", { timeout: 5_000 });
-});
-
-test("resté collé quand le projecteur s'en va, il reste à l'écran — jusqu'à ce qu'on le décolle", async ({ page }) => {
-  // La partie fabriquée : trois questions justes des deux côtés, sur la même
-  // certitude — « Même mise » s'y colle à coup sûr.
-  await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/debug?onglet=eprouver");
-  await page.getByRole("button", { name: "Ouvrir le reveal" }).click();
-  await page.waitForURL(/\/duel\/[0-9a-f-]+$/, { timeout: 60_000 });
-  await page.getByRole("button", { name: "Lancer le reveal" }).click();
-  const sticker = page.getByRole("button", { name: /^Même mise — cliquer pour décoller$/ }).first();
-  await expect(sticker).toBeVisible({ timeout: 40_000 });
-
-  // Bien au-delà de sa fenêtre d'autrefois (cinq secondes) : il est encore là.
-  await page.waitForTimeout(6_000);
-  await expect(sticker).toBeVisible();
-
-  // On quitte le projecteur : il se détache, et reste posé sur l'écran suivant.
-  await page.getByRole("button", { name: "Aller au menu principal" }).click();
-  await page.waitForURL((url) => url.pathname === "/", { timeout: 20_000 });
-  const surLaPlanche = page.locator("[data-planche]").getByRole("button", { name: /Même mise/ }).first();
-  await expect(surLaPlanche).toBeVisible({ timeout: 10_000 });
-
-  // Et il se décolle comme n'importe quel sticker.
-  const avant = await page.locator("[data-planche]").getByRole("button").count();
-  await surLaPlanche.click();
-  await expect.poll(() => page.locator("[data-planche]").getByRole("button").count(), { timeout: 5_000 }).toBe(avant - 1);
-});
-
-test("décollé de la pile du projecteur, un sticker ne revient pas", async ({ page }) => {
-  // La pile le remettait au tic d'horloge suivant : on le décollait, il
-  // reparaissait aussitôt.
-  await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/debug?onglet=eprouver");
-  await page.getByRole("button", { name: "Ouvrir le reveal" }).click();
-  await page.waitForURL(/\/duel\/[0-9a-f-]+$/, { timeout: 60_000 });
-  await page.getByRole("button", { name: "Lancer le reveal" }).click();
-  const memeMise = page.locator('[data-bloc="stickers"][aria-label^="Même mise"]');
-  await expect(memeMise).toHaveCount(1, { timeout: 40_000 });
-  await memeMise.click();
-  await expect(memeMise).toHaveCount(0, { timeout: 5_000 });
-  // Plusieurs secondes d'horloge : il ne se recolle pas tout seul.
-  await page.waitForTimeout(2_500);
-  await expect(memeMise).toHaveCount(0);
-});
-
-test("le Banc pose les stickers sur du vinyle transparent", async ({ page }) => {
-  await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/debug?onglet=regler");
-  await expect(page.getByText("La bonne réponse", { exact: true })).toBeVisible({ timeout: 20_000 });
-  // « Dernière question ! » y est posée dès le début de la frise.
-  await page.getByLabel("cas joué").selectOption({ label: "La dernière" });
-  const piste = page.getByRole("slider", { name: "Position dans le reveal" });
-  const sticker = page.locator('[data-bloc="stickers"]');
-  await piste.fill("0");
-  await expect.poll(() => sticker.count(), { timeout: 15_000 }).toBe(1);
-
-  // Cliquer le bloc ouvre ses réglages ; le vinyle y est à côté de la rareté.
-  await sticker.click({ force: true });
-  await page.getByRole("button", { name: "vinyle transparent" }).click();
-  await expect(sticker.locator(".sticker--vinyle-transparent").first()).toBeAttached();
-  await expect(sticker.locator(".sticker-brillance").first()).toBeAttached();
 });
