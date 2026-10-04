@@ -13,7 +13,7 @@
     "db:migrate": "tsx lib/db/migrate-duel.ts",
     "db:migrate:content": "tsx lib/db/migrate.ts",
     "identite": "tsx scripts/verifier-identite.ts",
-    "predeployer": "tsx scripts/verifier-deploiement.ts",
+    "predeployer": "tsx --env-file=.env.secrets.local scripts/verifier-deploiement.ts",
     "deployer": "npx --yes vercel@59 deploy --prod --yes",
     "sauvegarde": "tsx --env-file=.env.secrets.local scripts/sauvegarde.ts",
     "purger": "tsx --env-file=.env.secrets.local scripts/purger.ts",
