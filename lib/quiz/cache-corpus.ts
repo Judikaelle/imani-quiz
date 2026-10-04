@@ -1,4 +1,4 @@
-import type { QuestionDuTirage } from "@/lib/quiz/queries";
+import type { QuestionDuTirage, ThemeWithCount } from "@/lib/quiz/queries";
 
 /**
  * Le corpus réduit, en mémoire de processus.
@@ -35,7 +35,30 @@ export function mettreLeCorpusEnCache(corpus: QuestionDuTirage[], maintenant = D
   entree = { corpus, jusqua: maintenant + DUREE_CACHE_CORPUS_MS };
 }
 
+/**
+ * La liste des matières et leurs comptes, même durée et même raison.
+ *
+ * L'agrégat parcourait tout le contenu à chaque ouverture d'un écran de
+ * configuration — Multijoueur, Royale, Entraînement, salle des Playoffs,
+ * bilan de séance —, sur la base de Hyphe, pour une liste qui ne bouge
+ * qu'avec ce que Hyphe écrit.
+ */
+let themes: { liste: ThemeWithCount[]; jusqua: number } | null = null;
+
+export function themesEnCache(maintenant = Date.now()): ThemeWithCount[] | null {
+  if (!themes || themes.jusqua <= maintenant) {
+    themes = null;
+    return null;
+  }
+  return themes.liste;
+}
+
+export function mettreLesThemesEnCache(liste: ThemeWithCount[], maintenant = Date.now()): void {
+  themes = { liste, jusqua: maintenant + DUREE_CACHE_CORPUS_MS };
+}
+
 /** Pour les tests, et pour le jour où l'on voudra forcer une relecture. */
 export function viderLeCorpus(): void {
   entree = null;
+  themes = null;
 }

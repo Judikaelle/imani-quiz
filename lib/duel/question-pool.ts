@@ -126,9 +126,9 @@ export async function pickDuelQuestions(
  * - **elle ne consulte pas la fenêtre de non-répétition.** C'est cela, lever
  *   la fenêtre : à ce stade il reste une poignée de survivants qui ont vu ces
  *   questions dans une partie PRÉCÉDENTE, il y a une heure, et une partie qui
- *   ne s'arrête jamais est pire qu'une question revue. Deux balayages de
- *   table en moins au passage — ni duel_session ni partie n'ont d'index sur
- *   created_at, et les royales font grossir leur blob question_ids.
+ *   ne s'arrête jamais est pire qu'une question revue. Deux lectures de
+ *   moins au passage — par index depuis la migration 0014, mais les royales
+ *   font grossir leur blob question_ids.
  * - **elle ne retombe jamais sur le vivier entier.** Le `pool = horsMatch >= count ? … : tout`
  *   de pickDuelQuestions rendrait vingt identifiants quand il en reste quinze
  *   de frais, rejeux compris. Dans une même partie, un rejeu n'est pas une

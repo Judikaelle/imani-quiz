@@ -21,7 +21,7 @@ import { useEffect, useRef, useState } from "react";
  *
  * `cle` sépare deux tours : question ou carte, un nouveau numéro réancre.
  */
-export function useHorlogePartagee(serveurMs: number | null, cle: number, periodeMs = 60): number {
+export function useHorlogePartagee(serveurMs: number | null, cle: number, periodeMs: number | null = 60): number {
   const [progres, setProgres] = useState(() => ({ cle, elapsed: serveurMs ?? 0 }));
   const ancre = useRef({ serveur: 0, local: 0, cle: -1 });
 
@@ -36,7 +36,10 @@ export function useHorlogePartagee(serveurMs: number | null, cle: number, period
     }
   }, [serveurMs, cle]);
 
+  // Une période nulle arrête l'horloge : rien de ce qui est à l'écran ne
+  // dépend plus du temps, et chaque battement redessinait l'écran pour rien.
   useEffect(() => {
+    if (periodeMs === null) return;
     const id = setInterval(() => {
       if (ancre.current.cle < 0) return;
       setProgres({ cle: ancre.current.cle, elapsed: ancre.current.serveur + (Date.now() - ancre.current.local) });

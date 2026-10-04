@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import {
   ajouterBotAction,
   choisirAvatarMultiAction,
@@ -86,6 +86,9 @@ import { useReglage } from "@/lib/use-reglage";
  * de rendus que le battement par défaut du crochet.
  */
 const PERIODE_DE_ROYALE_MS = 100;
+
+/** Sans résolution en main : la même liste vide d'un rendu à l'autre, pour la mémoïsation. */
+const AUCUN_ORDRE: string[] = [];
 
 /**
  * LA SOURCE DE L'ÉCRAN : une résolution de tour, ou l'état vivant, JAMAIS LES
@@ -227,7 +230,10 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   // Le drapeau local court-circuite l'aiguillage, et lui seul : `ecranDeRoyale`
   // ne connaît que ce que le serveur a dit, ce qui est ce qui le rend testable.
   const ecran: EcranDeRoyale = jaiQuitte ? { quoi: "sortie", parti: true } : ecranDeRoyale(etat, resolution, username);
-  const table = tableDeRoyale(etat, resolution, username);
+  // Mémoïsées : l'horloge redessine cet écran dix fois par seconde, et ni la
+  // table ni les figures ne changent entre deux relevés — sinon à la grille,
+  // par `resolues`. Voir ColonnesDeRoyale.
+  const table = useMemo(() => tableDeRoyale(etat, resolution, username), [etat, resolution, username]);
   // On sort du chargement sous le voile, s'il s'est vu (components/ui/attente.ts).
   const chargementFini = useFinDeChargement(!(ecran.quoi === "chargement" && !ecran.fin));
 
@@ -235,7 +241,12 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   // la question et l'avancement du balayage sont le même temps à un décalage
   // constant près ; deux horloges seraient deux vérités qui dérivent.
   const { cle, ancreMs, decalageMs } = ancreDeRoyale(etat, resolution);
-  const elapsedMs = useHorlogePartagee(ancreMs, cle, PERIODE_DE_ROYALE_MS);
+  // L'horloge s'arrête une fois le classement final à l'écran : plus rien n'y
+  // dépend du temps, et elle battait sans fin — cinquante lignes redessinées
+  // dix fois par seconde, aussi longtemps qu'on restait sur l'écran de fin.
+  // Posé au rendu d'après celui qui découvre le classement (plus bas).
+  const [classementPose, setClassementPose] = useState(false);
+  const elapsedMs = useHorlogePartagee(ancreMs, cle, classementPose ? null : PERIODE_DE_ROYALE_MS);
 
   // La grille se joue sur CETTE horloge, jamais sur un compteur d'intervalles :
   // au retour d'un onglet gelé, le premier claque sur le bon avatar, le second
@@ -247,9 +258,10 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   // (`poursuite`) ; sans résolution en main, `ordre` est vide et tout le monde
   // est révélé, ce qui est juste — il n'y a rien à révéler.
   const balayageElapsedMs = elapsedMs + decalageMs;
-  const ordre = resolution?.ordre ?? [];
+  const ordre = resolution?.ordre ?? AUCUN_ORDRE;
   const cadenceMs = resolution?.cadenceMs ?? CADENCE_DU_BALAYAGE_MS;
-  const figures = figuresDeRoyale(table.grille, ordre, poursuite(balayageElapsedMs, ordre.length, cadenceMs).resolues);
+  const resolues = poursuite(balayageElapsedMs, ordre.length, cadenceMs).resolues;
+  const figures = useMemo(() => figuresDeRoyale(table.grille, ordre, resolues), [table.grille, ordre, resolues]);
   const dureeBalayageMs = dureeDuBalayage(ordre.length);
 
   /*
@@ -302,6 +314,14 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
     // découverte pour commencer.
     grilleCedeAvantMs: passageSortie?.basculeMs != null ? -passageSortie.basculeMs : 0,
   });
+
+  // Le classement final posé, l'horloge peut s'arrêter : voir classementPose.
+  // Ajusté pendant le rendu, comme le veut React pour un état dérivé d'un
+  // autre ; il ne repasse à faux que si un relevé rouvre la partie.
+  const classementAffiche =
+    ecran.quoi === "fin" &&
+    tempsDeFinDeRoyale({ balayageElapsedMs, dureeBalayageMs, revelationEnCours: laRevelationCourt }) === "classement";
+  if (classementAffiche !== classementPose) setClassementPose(classementAffiche);
 
   // La forme des tuiles suit le nombre encore en lice, jamais le plafond : c'est
   // ce qui fait grandir les figures à mesure que le champ se vide.

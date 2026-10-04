@@ -8,6 +8,7 @@ import {
   DELAI_NORMAL_MS,
   type Horloge,
   delaiApres,
+  delaiACadence,
   demarrerSondage,
   estHorsLigne,
   estUnePanneDuServeur,
@@ -246,5 +247,19 @@ describe("les écrans de jeu", () => {
       .flatMap(fichiers)
       .filter((chemin) => /fetch\(`\/api\/(duel|multi)\/(match\/)?\$\{/.test(readFileSync(chemin, "utf8")));
     assert.deepEqual(aCote, [], `un relevé à côté du sondage : ${aCote.join(", ")}`);
+  });
+});
+
+describe("une cadence plus lente", () => {
+  it("espace les relevés quand tout va bien", () => {
+    assert.equal(delaiACadence(0, 5_000), 5_000);
+    assert.equal(delaiACadence(0), DELAI_NORMAL_MS);
+  });
+
+  it("n'est jamais raccourcie par un échec", () => {
+    // Après un échec, le sondage ordinaire ralentit à deux secondes : une
+    // cadence de cinq ne doit pas s'accélérer pour autant.
+    assert.equal(delaiACadence(1, 5_000), 5_000);
+    assert.equal(delaiACadence(4, 5_000), DELAI_MAX_MS);
   });
 });
