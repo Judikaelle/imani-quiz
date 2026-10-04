@@ -146,6 +146,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.53.2",
     date: "2026-10-04",
+    heure: "12:13",
     pousseur: "Pierre",
     title: "Un Battle Royale plus juste, qu’on ne quitte plus par mégarde",
     entries: [
