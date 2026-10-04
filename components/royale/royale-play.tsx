@@ -315,7 +315,7 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   // référence remise à jour à chaque rendu (voir charnieres.ts), précisément
   // pour ne pas redémarrer son sondage — et un sondage qui redémarre rate
   // toutes ses charnières.
-  const { horsLigne } = useSondageAuxCharnieres<ReponseDeRoyale>(
+  const { horsLigne, panneServeur } = useSondageAuxCharnieres<ReponseDeRoyale>(
     (echecs) => urlDeRoyale(partieId, tour, echecs),
     (recu) => {
       const effet = effetDeLaCharge(recu, ecran);
@@ -419,7 +419,7 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   const enveloppe = (couches: Couche[]) => (
     <div className="relative z-10">
       <MusiqueDuDuel auMenu={ecran.quoi === "salon"} />
-      <BandeauHorsLigne visible={horsLigne} />
+      <BandeauHorsLigne visible={horsLigne} panneServeur={panneServeur} />
       <p role="status" aria-live="polite" className="sr-only">
         {annonce}
       </p>

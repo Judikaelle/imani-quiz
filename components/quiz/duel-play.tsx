@@ -150,7 +150,7 @@ export function DuelPlay({
     }
   }, [duelId]);
 
-  const { horsLigne } = useSondage<DuelState>(`/api/duel/${duelId}`, setState, !idle);
+  const { horsLigne, panneServeur } = useSondage<DuelState>(`/api/duel/${duelId}`, setState, !idle);
 
   /**
    * Un geste envoyé au serveur, et ce qu'on fait s'il n'arrive pas.
@@ -282,7 +282,7 @@ export function DuelPlay({
           <audio> démonté s'arrête, et la musique se coupait à la dernière
           réponse — précisément quand le projecteur commence. */}
       <MusiqueDuDuel auMenu={inMenu} />
-      <BandeauHorsLigne visible={horsLigne} />
+      <BandeauHorsLigne visible={horsLigne} panneServeur={panneServeur} />
       {contenu}
     </div>
   );

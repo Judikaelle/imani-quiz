@@ -384,7 +384,7 @@ export function MultiMatchPlay({
     setState(data);
   }, []);
 
-  const { horsLigne } = useSondage<PartieMatchState>(
+  const { horsLigne, panneServeur } = useSondage<PartieMatchState>(
     `/api/multi/match/${matchId}`,
     applyState,
     state?.status !== "finished" && state?.status !== "abandoned",
@@ -421,7 +421,7 @@ export function MultiMatchPlay({
 
   const enveloppe = (contenu: ReactNode) => (
     <>
-      <BandeauHorsLigne visible={horsLigne} />
+      <BandeauHorsLigne visible={horsLigne} panneServeur={panneServeur} />
       {contenu}
     </>
   );

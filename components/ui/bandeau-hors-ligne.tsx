@@ -10,8 +10,12 @@
  *
  * En haut et étroite : elle informe, elle ne prend pas la main sur une partie
  * qui peut reprendre à la seconde suivante.
+ *
+ * Elle dit d'où vient la panne quand elle le sait : « Connexion perdue »
+ * envoyait chacun vérifier son réseau quand c'était le serveur qui répondait
+ * en erreur — voir estUnePanneDuServeur.
  */
-export function BandeauHorsLigne({ visible }: { visible: boolean }) {
+export function BandeauHorsLigne({ visible, panneServeur = false }: { visible: boolean; panneServeur?: boolean }) {
   if (!visible) return null;
 
   return (
@@ -29,7 +33,7 @@ export function BandeauHorsLigne({ visible }: { visible: boolean }) {
         }}
       >
         <span className="duel-pulse inline-block size-2 rounded-full bg-white" />
-        Connexion perdue — on réessaie…
+        {panneServeur ? "Le serveur a un souci — on réessaie…" : "Connexion perdue — on réessaie…"}
       </p>
     </div>
   );
