@@ -285,7 +285,16 @@ export const duelSession = sqliteTable(
   // rounds, never the matchId=null "partie rapide" sessions, and is what
   // makes creating "the next round" from a concurrent poll race-safe (see
   // getDuelMatchState in lib/duel/match.ts).
-  (t) => [uniqueIndex("duel_session_match_round").on(t.matchId, t.matchRound)],
+  (t) => [
+    uniqueIndex("duel_session_match_round").on(t.matchId, t.matchRound),
+    // Le tirage lit les quarante derniers duels à chaque création de partie
+    // (lib/duel/question-pool.ts) : sans index, toute la table, blobs compris.
+    index("duel_session_recente").on(t.createdAt),
+    // Statistiques et l'historique cherchent « hôte OU invité » : SQLite unit
+    // deux index pour un OR, pas un seul index à deux colonnes.
+    index("duel_session_hote").on(t.hostUsername),
+    index("duel_session_invite").on(t.guestUsername),
+  ],
 );
 
 export const duelAnswer = sqliteTable(
@@ -331,6 +340,9 @@ export const duelAnswer = sqliteTable(
   (t) => [
     index("duel_answer_session").on(t.duelSessionId),
     uniqueIndex("duel_answer_unique").on(t.duelSessionId, t.username, t.questionId),
+    // Mes erreurs, la calibration et ce qu'on retient lisent les réponses
+    // d'une personne : la table entière à chaque visite, sans lui.
+    index("duel_answer_joueur").on(t.username),
   ],
 );
 
@@ -543,7 +555,15 @@ export const partie = sqliteTable(
   // (chaque partie rapide a matchId NULL), donc seules les vraies manches
   // sont contraintes — et c'est ce qui rend sûre la création concurrente
   // de « la manche suivante » par l'arbitre du match.
-  (t) => [uniqueIndex("partie_match_round").on(t.matchId, t.matchRound)],
+  (t) => [
+    uniqueIndex("partie_match_round").on(t.matchId, t.matchRound),
+    // Le tirage lit les quarante dernières parties à chaque création : sans
+    // index, toute la table, blobs de questions compris — et les parties
+    // finies ne se purgent pas, elle ne fait que grossir.
+    index("partie_recente").on(t.createdAt),
+    // « Rejoindre » sans code : le salon ouvert le plus récent de ce mode.
+    index("partie_salon_ouvert").on(t.status, t.modeDeJeu, t.createdAt),
+  ],
 );
 
 export const partieJoueur = sqliteTable(
@@ -608,6 +628,11 @@ export const partieReponse = sqliteTable(
   (t) => [
     index("partie_reponse_partie").on(t.partieId),
     uniqueIndex("partie_reponse_unique").on(t.partieId, t.username, t.questionId),
+    // Les réponses DU TOUR, lues une fois par joueur et par charnière. L'index
+    // unique range le joueur entre la partie et la question : sans ANALYZE,
+    // SQLite ne saute pas par-dessus, et lisait toutes les réponses de la
+    // partie — un coût qui croissait avec le carré de sa longueur.
+    index("partie_reponse_question").on(t.partieId, t.questionId),
   ],
 );
 
@@ -730,4 +755,24 @@ export const questionSignalement = sqliteTable(
     uniqueIndex("question_signalement_unique").on(t.username, t.questionId, t.partieId),
     index("question_signalement_recent").on(t.createdAt),
   ],
+);
+
+/**
+ * Les tentatives qu'on limite : connexions ratées, créations de salons,
+ * rapports d'erreur.
+ *
+ * Une ligne par tentative. La clé dit de quoi et de qui —
+ * « connexion:ip:203.0.113.7 », « connexion:id:pierre » — et l'instant est en
+ * millisecondes. On compte sur une fenêtre glissante, on élague à
+ * l'écriture : la table ne garde que la dernière fenêtre de chaque clé.
+ * Rien n'y est jamais relu au-delà, et rien ne s'y met à jour.
+ */
+export const tentative = sqliteTable(
+  "tentative",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    cle: text("cle").notNull(),
+    quandMs: integer("quand_ms").notNull(),
+  },
+  (t) => [index("tentative_cle_quand").on(t.cle, t.quandMs), index("tentative_quand").on(t.quandMs)],
 );

@@ -166,11 +166,19 @@ export async function miserMulti(
  * Même garde que refereeDuel : la mise à jour exige le currentIndex lu, si
  * bien que deux arbitres qui se croisent n'avancent la partie qu'une fois.
  */
-export async function arbitrerPartie(partieId: string, arbitre: string): Promise<void> {
+export async function arbitrerPartie(
+  partieId: string,
+  arbitre: string,
+  /**
+   * La partie et ses joueurs, quand l'appelant vient de les lire : le relevé
+   * les relisait trois fois chacun (voir etatDePartiePourLecteur).
+   */
+  deja?: { partie: typeof partie.$inferSelect; joueurs: (typeof partieJoueur.$inferSelect)[] },
+): Promise<boolean> {
   const db = getDuelDb();
-  const p = await db.select().from(partie).where(eq(partie.id, partieId)).get();
-  if (!p || p.status !== "playing" || !p.questionStartedAt) return;
-  const joueurs = await joueursDe(db, partieId);
+  const p = deja?.partie ?? (await db.select().from(partie).where(eq(partie.id, partieId)).get());
+  if (!p || p.status !== "playing" || !p.questionStartedAt) return false;
+  const joueurs = deja?.joueurs ?? (await joueursDe(db, partieId));
   const questionId = p.questionIds[p.currentIndex];
   const question = (await getQuestionsByIds([questionId])).get(questionId) ?? null;
   // Le chrono EFFECTIF de cette question, lu avant la garde parce qu'elle en
@@ -190,7 +198,7 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
       repliMs: royale ? REPLI_D_ARBITRAGE_ROYALE_MS : undefined,
     })
   ) {
-    return;
+    return false;
   }
 
   const reponses = await db
@@ -261,7 +269,7 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
   const close = royale
     ? questionCloseRoyale(elapsedMs, limitMs)
     : questionCloseMulti(attendus, reponses, elapsedMs, limitMs);
-  if (!close) return;
+  if (!close) return aJouer.length > 0;
 
   // Une réponse jamais engagée l'est de force, datée de la fin de la grâce —
   // la même convention que le duel, que scorePlayer suppose.
@@ -428,6 +436,7 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
     )
     .where(and(eq(partie.id, partieId), eq(partie.currentIndex, p.currentIndex), eq(partie.status, "playing")))
     .run();
+  return true;
 }
 
 /**

@@ -558,12 +558,19 @@ export interface PartieMatchState {
  * question expirait avant d'avoir été vue. C'est maintenant un geste — voir
  * lancerMancheSuivante.
  */
-export async function arbitrerPartieMatch(matchId: string, arbitre?: string): Promise<void> {
+/** Ce que l'arbitre du match a lu, quand il n'a rien écrit : la lecture de l'état s'en sert. */
+export interface LuDuMatch {
+  match: typeof partieMatch.$inferSelect;
+  joueurs: Awaited<ReturnType<typeof joueursDuMatch>>;
+  rounds: (typeof partie.$inferSelect)[];
+}
+
+export async function arbitrerPartieMatch(matchId: string, arbitre?: string): Promise<LuDuMatch | null> {
   const db = getDuelDb();
   const match = await db.select().from(partieMatch).where(eq(partieMatch.id, matchId)).get();
-  if (!match || match.status === "abandoned" || match.status === "waiting") return;
+  if (!match || match.status === "abandoned" || match.status === "waiting") return null;
   const joueurs = await joueursDuMatch(db, matchId);
-  if (!estDuMatchMulti(joueurs, arbitre)) return;
+  if (!estDuMatchMulti(joueurs, arbitre)) return null;
 
   const rounds = await db.select().from(partie).where(eq(partie.matchId, matchId)).all();
   const { wins, playedRounds } = await scoreMatchRounds(db, match, rounds);
@@ -580,7 +587,9 @@ export async function arbitrerPartieMatch(matchId: string, arbitre?: string): Pr
       .set({ status })
       .where(and(eq(partieMatch.id, matchId), eq(partieMatch.status, match.status)))
       .run();
+    return null;
   }
+  return { match, joueurs, rounds };
 }
 
 /**
@@ -623,13 +632,13 @@ export async function lancerMancheSuivante(matchId: string, username: string): P
 }
 
 /** Lit l'état du match pour la salle. N'écrit rien, jamais. */
-export async function lirePartieMatch(matchId: string): Promise<PartieMatchState | null> {
+export async function lirePartieMatch(matchId: string, deja?: LuDuMatch | null): Promise<PartieMatchState | null> {
   const db = getDuelDb();
-  const match = await db.select().from(partieMatch).where(eq(partieMatch.id, matchId)).get();
+  const match = deja?.match ?? (await db.select().from(partieMatch).where(eq(partieMatch.id, matchId)).get());
   if (!match) return null;
 
-  const joueurs = await joueursDuMatch(db, matchId);
-  const rounds = await db.select().from(partie).where(eq(partie.matchId, matchId)).all();
+  const joueurs = deja?.joueurs ?? (await joueursDuMatch(db, matchId));
+  const rounds = deja?.rounds ?? (await db.select().from(partie).where(eq(partie.matchId, matchId)).all());
   const { rounds: roundInfos, wins, playedRounds } = await scoreMatchRounds(db, match, rounds);
 
   const roster = joueurs.map((j) => j.username);
@@ -682,8 +691,12 @@ export async function etatPartieMatchPourLecteur(matchId: string, username: stri
   return etat ? { quoi: "etat", etat } : { quoi: "introuvable" };
 }
 
-/** Arbitre puis lit — ce que la route de sondage veut toujours. */
+/**
+ * Arbitre puis lit — ce que la route de sondage veut toujours.
+ *
+ * La lecture reprend ce que l'arbitre vient de lire, sauf s'il a écrit : le
+ * match, ses joueurs et ses manches se relisaient sinon deux fois par relevé.
+ */
 export async function getPartieMatchState(matchId: string, arbitre?: string): Promise<PartieMatchState | null> {
-  await arbitrerPartieMatch(matchId, arbitre);
-  return lirePartieMatch(matchId);
+  return lirePartieMatch(matchId, await arbitrerPartieMatch(matchId, arbitre));
 }

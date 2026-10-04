@@ -144,6 +144,31 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.53.6",
+    date: "2026-10-04",
+    heure: "14:55",
+    pousseur: "Pierre",
+    title: "Moins de requêtes, et un écran de Royale plus sobre",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Les parties à plusieurs demandent moins à la base.** Chaque relevé du Multijoueur relisait la partie et ses joueurs trois fois — sept allers-retours en série par seconde et par joueur, trois suffisent. Les réponses d’une question se trouvent maintenant par un index&nbsp;: elles se cherchaient parmi toutes celles de la partie, si bien qu’une longue Battle Royale coûtait de plus en plus cher à chaque question. Pendant une manche de Playoffs, le match ne se relève plus que toutes les cinq secondes&nbsp;: l’écran de la manche le fait déjà. Et la liste des matières se garde une minute au lieu d’être recomptée sur tout le contenu à chaque écran de réglages.",
+      },
+      {
+        kind: "changement",
+        text: "**L’écran du Battle Royale se redessine moins.** Ses figures, dessinées deux fois, se recalculaient dix fois par seconde pendant chaque question alors que seul le chrono bougeait&nbsp;: elles ne le font plus qu’à la grille. Et une fois le classement final affiché, l’écran ne se redessine plus du tout&nbsp;: il le faisait dix fois par seconde, sans fin.",
+      },
+      {
+        kind: "changement",
+        text: "**Tes statistiques partent chez Hyphe en un seul envoi.** L’envoi ouvrait une transaction qui faisait un aller-retour par question et tenait la base de Hyphe verrouillée pendant tout ce temps — à toute la table en même temps, dès la fin d’une partie.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **la migration 0014 ajoute neuf index et la table des tentatives.** Les index servent les requêtes les plus fréquentes — les réponses d’un tour, les dernières parties pour le tirage, le salon ouvert de «&nbsp;Rejoindre&nbsp;» sans code, les duels et les réponses d’une personne —, et un test lit le plan de SQLite pour vérifier qu’ils sont bien pris. La table des tentatives servira à limiter les essais de connexion. **À appliquer en production avant de servir cette version.**",
+      },
+    ],
+  },
+  {
     version: "0.53.5",
     date: "2026-10-04",
     heure: "14:25",

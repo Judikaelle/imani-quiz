@@ -5,7 +5,7 @@ import { getDb } from "@/lib/db/client";
 import { quizQuestion } from "@/lib/db/schema";
 import { seedThemes, useTestDb } from "@/lib/test-support/db";
 import { corpusEnCache, DUREE_CACHE_CORPUS_MS, mettreLeCorpusEnCache, viderLeCorpus } from "./cache-corpus";
-import { collectQuestionIdsWithTypes } from "./queries";
+import { collectQuestionIdsWithTypes, listQuizThemes } from "./queries";
 
 let cleanup: () => void;
 const THEME = "cg-silex";
@@ -59,6 +59,28 @@ describe("le corpus ne se relit pas à chaque tirage", () => {
     assert.equal(troisieme.length, 5, "le cache vidé n'a pas rendu la main à la base");
 
     await getDb().delete(quizQuestion).where(eq(quizQuestion.id, "intruse")).run();
+    viderLeCorpus();
+  });
+});
+
+describe("la liste des matières ne se relit pas à chaque écran", () => {
+  it("sert les mêmes comptes sans retourner en base", async () => {
+    // L'agrégat parcourait tout le contenu de Hyphe à chaque ouverture d'un
+    // écran de configuration — et le bilan de chaque séance d'entraînement.
+    viderLeCorpus();
+    const compte = async () => (await listQuizThemes()).find((t) => t.slug === THEME)?.count;
+    assert.equal(await compte(), 4);
+
+    await getDb()
+      .insert(quizQuestion)
+      .values({ id: "intruse-2", documentId: `doc-${THEME}`, mode: "qcm", question: "Ajoutée après coup ?", choices: ["A", "B"], answer: "A" })
+      .run();
+    assert.equal(await compte(), 4, "la liste a été relue alors qu'elle venait de l'être");
+
+    viderLeCorpus();
+    assert.equal(await compte(), 5, "le cache vidé n'a pas rendu la main à la base");
+
+    await getDb().delete(quizQuestion).where(eq(quizQuestion.id, "intruse-2")).run();
     viderLeCorpus();
   });
 });

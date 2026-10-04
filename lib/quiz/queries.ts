@@ -2,7 +2,7 @@ import { desc, eq, sql } from "drizzle-orm";
 import { cache } from "react";
 import { getDb, type DrizzleDb } from "@/lib/db/client";
 import { document, documentType, entityType, quizQuestion } from "@/lib/db/schema";
-import { corpusEnCache, mettreLeCorpusEnCache } from "@/lib/quiz/cache-corpus";
+import { corpusEnCache, mettreLeCorpusEnCache, mettreLesThemesEnCache, themesEnCache } from "@/lib/quiz/cache-corpus";
 import { melange } from "@/lib/quiz/melange";
 import { slugsDeMatieres } from "@/lib/quiz/matieres";
 
@@ -121,8 +121,22 @@ export interface ThemeWithCount {
   count: number;
 }
 
-/** Themes (entity types) that have at least one quiz question, most questions first — feeds the duel's theme picker. */
+/**
+ * Themes (entity types) that have at least one quiz question, most questions
+ * first — feeds the theme pickers.
+ *
+ * En mémoire de processus une minute, comme le corpus : voir
+ * lib/quiz/cache-corpus.ts.
+ */
 export async function listQuizThemes(): Promise<ThemeWithCount[]> {
+  const enCache = themesEnCache();
+  if (enCache) return enCache;
+  const themes = await lireLesThemes();
+  mettreLesThemesEnCache(themes);
+  return themes;
+}
+
+async function lireLesThemes(): Promise<ThemeWithCount[]> {
   const db = getDb();
   return db
     .select({ slug: entityType.slug, name: entityType.name, count: sql<number>`count(distinct ${quizQuestion.id})`.as("count") })

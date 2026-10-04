@@ -129,10 +129,24 @@ export function demarrerSondage(
   };
 }
 
+/**
+ * Le rendez-vous suivant quand tout va bien, à une cadence choisie — et le
+ * ralentissement après un échec, qui ne la raccourcit jamais.
+ */
+export function delaiACadence(echecs: number, cadenceMs: number = DELAI_NORMAL_MS): number {
+  return Math.max(cadenceMs, delaiApres(echecs));
+}
+
 export function useSondage<T>(
   url: string,
   appliquer: (data: T) => void,
   actif: boolean,
+  /**
+   * Le temps entre deux relevés quand tout va bien. Lu à chaque rendez-vous,
+   * pas au démarrage : la changer ne relance pas la boucle — voir
+   * demarrerSondage, et ce que coûtait de la relancer.
+   */
+  cadenceMs: number = DELAI_NORMAL_MS,
 ): { horsLigne: boolean; panneServeur: boolean; rafraichir: () => Promise<void> } {
   const [echecs, setEchecs] = useState(0);
   // Une seule garde pour le sondage régulier et les relevés demandés après un
@@ -143,8 +157,10 @@ export function useSondage<T>(
   // `appliquer` est souvent une flèche recréée à chaque rendu : la garder dans
   // une référence évite de redémarrer le sondage à chaque fois.
   const dernier = useRef(appliquer);
+  const cadence = useRef(cadenceMs);
   useEffect(() => {
     dernier.current = appliquer;
+    cadence.current = cadenceMs;
   });
 
   const sonder = useCallback(async (): Promise<boolean> => {
@@ -172,7 +188,7 @@ export function useSondage<T>(
       planifier: (action, delaiMs) => window.setTimeout(action, delaiMs),
       annuler: (id) => window.clearTimeout(id),
     };
-    const boucle = demarrerSondage(sonder, setEchecs, horloge);
+    const boucle = demarrerSondage(sonder, setEchecs, horloge, (echecs) => delaiACadence(echecs, cadence.current));
 
     // Le navigateur sait avant nous que la connexion est revenue, et le retour
     // sur l'onglet est le moment où l'on regarde : dans les deux cas on

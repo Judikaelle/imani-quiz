@@ -1039,3 +1039,56 @@ describe("creerPartie — la salle et son effectif d'un seul tenant", () => {
     assert.deepEqual(await db.select().from(partie).where(eq(partie.hostUsername, hote)).all(), [], "une salle sans hôte est restée");
   });
 });
+
+/**
+ * Les tables lues pendant `faire`, une entrée par lecture.
+ *
+ * Le client de libsql est celui qu'utilise le code : `db` est la connexion de
+ * getDuelDb(), mise en cache par adresse. On compte donc ses vrais allers-retours.
+ */
+async function tablesLues(faire: () => Promise<unknown>): Promise<string[]> {
+  const client = (db as unknown as { $client: { execute: (...args: unknown[]) => Promise<unknown> } }).$client;
+  const execute = client.execute;
+  const lues: string[] = [];
+  client.execute = (...args: unknown[]) => {
+    const instruction = args[0] as string | { sql?: string };
+    const texte = typeof instruction === "string" ? instruction : (instruction.sql ?? "");
+    const table = /^select [\s\S]*? from "(\w+)"/.exec(texte)?.[1];
+    if (table) lues.push(table);
+    return execute.apply(client, args);
+  };
+  try {
+    await faire();
+  } finally {
+    client.execute = execute;
+  }
+  return lues;
+}
+
+describe("le relevé d'une partie", () => {
+  it("lit la partie et ses joueurs une fois, pour qui ne fait que regarder", async () => {
+    // Chaque seconde et chez chaque joueur. L'appartenance, l'arbitre et la
+    // lecture de l'état relisaient chacun la partie et ses joueurs : sept
+    // allers-retours en série, dont quatre relisaient ce qu'on venait de lire.
+    const { id } = await partieLancee();
+    const lues = await tablesLues(() => etatDePartiePourLecteur(id, INVITE));
+    const fois = (table: string) => lues.filter((t) => t === table).length;
+    assert.equal(fois("partie"), 1, `lectures : ${lues.join(", ")}`);
+    assert.equal(fois("partie_joueur"), 1, `lectures : ${lues.join(", ")}`);
+    assert.equal(fois("partie_reponse"), 1, `lectures : ${lues.join(", ")}`);
+  });
+
+  it("relit après l'arbitre, quand il a écrit", async () => {
+    // L'hôte arbitre : une question expirée se ferme sous ses yeux, et ce
+    // qu'il lit ensuite doit être la question suivante, pas celle d'avant.
+    const { id } = await partieLancee();
+    await db
+      .update(partie)
+      .set({ questionStartedAt: new Date(Date.now() - 600_000) })
+      .where(eq(partie.id, id))
+      .run();
+    const lu = await etatDePartiePourLecteur(id, HOTE);
+    assert.equal(lu.quoi, "etat");
+    if (lu.quoi === "etat") assert.equal(lu.etat.currentIndex, 1, "l'état lu est celui d'avant l'arbitrage");
+  });
+});

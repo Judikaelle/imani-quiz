@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties, ReactNode } from "react";
+import { type CSSProperties, memo, type ReactNode, useMemo } from "react";
 import { avatarEmoji } from "@/lib/duel/avatars";
 import { playerName } from "@/lib/duel/display";
 import type { FigureDeRoyale, PalierDeRoyale } from "@/lib/multi/royale-ecran";
@@ -76,13 +76,25 @@ export function ColonnesDeRoyale({
   /** Le panneau de question, posé dans la cellule du milieu. */
   children: ReactNode;
 }) {
-  const enLice = figures.filter((f) => !f.ligne.abandonne && f.vies > 0);
-  const sorties = figures.filter((f) => f.ligne.abandonne || f.vies <= 0);
-
   // La coupe suit l'ordre d'arrivée dans la salle : la place de sa figure ne
   // bouge donc pas d'une question à l'autre, ce qui est la condition pour la
   // retrouver d'un coup d'œil.
-  const milieu = Math.ceil(enLice.length / 2);
+  //
+  // Mémoïsée, comme les colonnes plus bas : ce composant se redessine à
+  // chaque battement de l'horloge de la question — dix par seconde —, mais
+  // les figures ne changent qu'à la grille. Sans ça, les cinquante figures,
+  // dessinées deux fois (bande et colonnes), se réconciliaient à chaque
+  // battement pour un chrono qui seul bougeait.
+  const { enLice, sorties, gauche, droite } = useMemo(() => {
+    const enLice = figures.filter((f) => !f.ligne.abandonne && f.vies > 0);
+    const milieu = Math.ceil(enLice.length / 2);
+    return {
+      enLice,
+      sorties: figures.filter((f) => f.ligne.abandonne || f.vies <= 0),
+      gauche: enLice.slice(0, milieu),
+      droite: enLice.slice(milieu),
+    };
+  }, [figures]);
 
   return (
     <div className="flex flex-col gap-3">
@@ -92,16 +104,11 @@ export function ColonnesDeRoyale({
             sort de la grille et ne prend aucune cellule. */}
         <BandeDeRoyale figures={enLice} monUsername={monUsername} />
 
-        <ColonneDeFigures
-          figures={enLice.slice(0, milieu)}
-          monUsername={monUsername}
-          palier={palier}
-          cote="gauche"
-        />
+        <ColonneDeFigures figures={gauche} monUsername={monUsername} palier={palier} cote="gauche" />
 
         <div className="mx-auto min-w-0 max-w-3xl">{children}</div>
 
-        <ColonneDeFigures figures={enLice.slice(milieu)} monUsername={monUsername} palier={palier} cote="droite" />
+        <ColonneDeFigures figures={droite} monUsername={monUsername} palier={palier} cote="droite" />
       </div>
 
       {sorties.length > 0 && <BandeDesSorties figures={sorties} />}
@@ -246,7 +253,7 @@ function Figure({
   );
 }
 
-function ColonneDeFigures({
+const ColonneDeFigures = memo(function ColonneDeFigures({
   figures,
   monUsername,
   palier,
@@ -273,10 +280,10 @@ function ColonneDeFigures({
       ))}
     </ul>
   );
-}
+});
 
 /** Les écrans étroits : l'emoji seul, dix par rangée, et mes cœurs nulle part — la jauge les porte. */
-function BandeDeRoyale({ figures, monUsername }: { figures: FigureDeRoyale[]; monUsername: string }) {
+const BandeDeRoyale = memo(function BandeDeRoyale({ figures, monUsername }: { figures: FigureDeRoyale[]; monUsername: string }) {
   return (
     <ul
       data-colonne="bande"
@@ -323,7 +330,7 @@ function BandeDeRoyale({ figures, monUsername }: { figures: FigureDeRoyale[]; mo
       })}
     </ul>
   );
-}
+});
 
 /**
  * Celles et ceux qui ont quitté le gradin : hors des colonnes, mais à l'écran.
@@ -332,7 +339,7 @@ function BandeDeRoyale({ figures, monUsername }: { figures: FigureDeRoyale[]; mo
  * palier de grandir — sans rien retirer de l'écran. `data-figure` et
  * `data-etat` sont les mêmes qu'ailleurs, à la taille d'une trace.
  */
-function BandeDesSorties({ figures }: { figures: FigureDeRoyale[] }) {
+const BandeDesSorties = memo(function BandeDesSorties({ figures }: { figures: FigureDeRoyale[] }) {
   return (
     <div className="flex flex-col items-center gap-1.5 px-4 pt-2" data-colonne="sorties">
       {/* TOUT EN BAS ET CENTRÉE. Elle était collée à gauche derrière son
@@ -363,4 +370,4 @@ function BandeDesSorties({ figures }: { figures: FigureDeRoyale[] }) {
       </ul>
     </div>
   );
-}
+});
