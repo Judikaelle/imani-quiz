@@ -12,9 +12,12 @@ import { rapporterErreur } from "@/lib/erreurs/rapport";
  * ligne : tout ce qui viendrait d'ailleurs pourrait être précisément ce qui a
  * cassé.
  *
- * Il ne se voit presque jamais. C'est quand il se voit qu'il compte.
+ * Il ne se voit presque jamais. C'est quand il se voit qu'il compte. Son
+ * bouton appelle `retry()`, qui redemande la mise en page au serveur — pas
+ * `reset()`, qui rejouait ce qui venait de casser (voir
+ * lib/erreurs/reessayer.test.ts).
  */
-export default function ErreurGlobale({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+export default function ErreurGlobale({ error, retry }: { error: Error & { digest?: string }; retry: () => void }) {
   useEffect(() => {
     rapporterErreur(error, "mise en page racine", error.digest);
   }, [error]);
@@ -41,7 +44,7 @@ export default function ErreurGlobale({ error, reset }: { error: Error & { diges
           </p>
           <button
             type="button"
-            onClick={reset}
+            onClick={retry}
             style={{
               background: "#37d399",
               color: "#12102a",

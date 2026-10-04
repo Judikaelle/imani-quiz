@@ -74,12 +74,15 @@ function getFocusableElements(): HTMLElement[] {
  * cible d'entrée par `data-gamepad-default`.
  */
 function entreeParDefaut(): HTMLElement | null {
+  // Ce qui porte `data-gamepad-pas-d-entree` — le drapeau « Signaler » — n'est
+  // jamais le point d'entrée : voir choisirEntree.
+  const pasDEntree = (el: HTMLElement) => el.hasAttribute("data-gamepad-pas-d-entree");
   // Une fenêtre ouverte est tout l'écran : on entre par elle, et par sa cible
   // déclarée s'il y en a une.
   const modale = modaleOuverte();
   if (modale) {
     const declaree = focalisablesDans(modale).find((el) => el.hasAttribute("data-gamepad-default")) ?? null;
-    return choisirEntree(declaree, focalisablesDans(modale));
+    return choisirEntree(declaree, focalisablesDans(modale), pasDEntree);
   }
   // Plusieurs cibles peuvent coexister sur un écran dont les phases se
   // succèdent — les propositions puis la certitude, par exemple. On retient la
@@ -94,7 +97,7 @@ function entreeParDefaut(): HTMLElement | null {
   const dansLeContenu = contenu
     ? Array.from(contenu.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(isVisible)
     : [];
-  return choisirEntree(declaree, dansLeContenu);
+  return choisirEntree(declaree, dansLeContenu, pasDEntree);
 }
 
 

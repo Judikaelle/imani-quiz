@@ -59,6 +59,10 @@ export function BoutonSignaler({
       aria-label={signalee ? "Question signalée — cliquer pour retirer" : "Signaler cette question"}
       title={signalee ? "Signalée : tu pourras dire pourquoi à la fin de la partie." : "Signaler cette question — une erreur, une ambiguïté, une faute"}
       data-signaler=""
+      // Jamais le point d'entrée de la manette : seul élément de l'écran
+      // pendant la lecture, il recevait le curseur d'office, et A signalait la
+      // question. Il reste atteignable à la croix — voir choisirEntree.
+      data-gamepad-pas-d-entree=""
       className="inline-flex items-center gap-1.5 rounded-full border-2 px-2.5 py-1 text-xs font-bold transition-colors"
       style={
         signalee

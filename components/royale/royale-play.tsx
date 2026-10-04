@@ -568,7 +568,7 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
           contenu: ecran.fin ? (
             <div className="flex min-h-[60vh] flex-col items-center justify-center gap-5 text-center">
               <span
-                className="royale-compte candy-title leading-none"
+                className="royale-fini candy-title leading-none"
                 style={{ fontSize: "clamp(2.4rem, 9vw, 5rem)", color: "var(--candy-gold)" }}
               >
                 C&apos;est fini
