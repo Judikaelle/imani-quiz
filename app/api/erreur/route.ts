@@ -1,5 +1,7 @@
 import { getSessionUsername } from "@/lib/auth/session";
+import { getDuelDb } from "@/lib/duel/db";
 import { enregistrerErreur } from "@/lib/erreurs/journal";
+import { adresseDe, compterUnEssai, ERREURS_PAR_ADRESSE, limiteAtteinte } from "@/lib/securite/limites";
 
 /**
  * Le point de chute des erreurs du navigateur.
@@ -16,6 +18,16 @@ import { enregistrerErreur } from "@/lib/erreurs/journal";
 export async function POST(request: Request) {
   const username = await getSessionUsername();
   if (!username) return new Response(null, { status: 401 });
+
+  // Un navigateur pris dans une boucle d'erreurs — ou un script — coûtait
+  // trois requêtes en base par appel, sans fin. Au-delà de la limite, on se
+  // tait : le journal en a déjà assez pour comprendre.
+  const adresse = adresseDe(request.headers);
+  if (adresse) {
+    const cle = `erreur:ip:${adresse}`;
+    if (await limiteAtteinte(getDuelDb(), cle, ERREURS_PAR_ADRESSE)) return new Response(null, { status: 429 });
+    await compterUnEssai(getDuelDb(), cle, ERREURS_PAR_ADRESSE);
+  }
 
   let corps: unknown;
   try {

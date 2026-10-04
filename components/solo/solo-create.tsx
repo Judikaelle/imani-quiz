@@ -33,7 +33,10 @@ export function SoloCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
     demarrer(async () => {
       setErreur(null);
       try {
-        await creerSeanceAction({ count, theme });
+        const refuse = await creerSeanceAction({ count, theme });
+        // Le quota des comptes de démonstration (lib/securite/quota.ts) : un
+        // refus qui se dit, pas une panne.
+        if (refuse) setErreur(refuse.refus);
       } catch (e) {
         // `redirect()` lève pour naviguer : ce n'est pas une panne.
         if (e instanceof Error && e.message.includes("NEXT_REDIRECT")) throw e;

@@ -1,26 +1,47 @@
 import { after, before, describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { useTestDb } from "@/lib/test-support/db";
+import { eq } from "drizzle-orm";
+import type { DrizzleDb } from "@/lib/db/client";
+import { partie, questionSignalement, soloSession } from "@/lib/db/schema";
 import { DEMO_QUESTIONS } from "@/lib/duel/demo-questions";
-import { avecMotif, lienDeTicket, normaliserRaison, RAISON_MAX } from "./regles";
+import { creerPartie, rejoindrePartie } from "@/lib/multi/salle";
+import { creerSeance } from "@/lib/solo/queries";
+import { useTestDb } from "@/lib/test-support/db";
+import { avecMotif, lienDeTicket, normaliserRaison, RAISON_MAX, SIGNALEMENTS_PAR_JOUR } from "./regles";
 
 /**
  * Signaler une question : un geste pendant la partie, une raison à la fin, et
  * une liste que seule l'équipe lit.
  *
  * Le pool de démonstration suffit : ses questions existent sans base de
- * contenu, et c'est tout ce que le signalement vérifie d'elles.
+ * contenu. Mais les parties, elles, sont vraies : un signalement ne se pose
+ * que sur une question posée dans une partie de qui signale.
  */
 const MOI = "demo:Lea|aaa111";
 const AUTRE = "demo:Noe|bbb222";
-const Q1 = DEMO_QUESTIONS[0].id;
-const Q2 = DEMO_QUESTIONS[1].id;
+const TIERS = "demo:Ana|ccc333";
 
-before(async () => {
-  ({ cleanup } = await useTestDb());
-});
+let db: DrizzleDb;
 let cleanup: () => void;
+before(async () => {
+  ({ db, cleanup } = await useTestDb());
+});
 after(() => cleanup());
+
+/** Une partie à deux, MOI hôte et AUTRE invitée, et ses questions. */
+async function partieADeux(mode: "classique" | "royale" = "classique") {
+  const { id, code } = await creerPartie(MOI, { count: 3, mode });
+  await rejoindrePartie(code, AUTRE);
+  const p = (await db.select().from(partie).where(eq(partie.id, id)).get())!;
+  return { id, q: p.questionIds, code };
+}
+
+/** Une séance d'entraînement, et ses questions. */
+async function seanceDe(username: string) {
+  const { id } = await creerSeance(username, { count: 5, theme: null });
+  const s = (await db.select().from(soloSession).where(eq(soloSession.id, id)).get())!;
+  return { id, q: s.questionIds };
+}
 
 describe("la raison", () => {
   it("se garde sans blancs superflus, bornée, et vide ramenée à rien", () => {
@@ -53,62 +74,114 @@ describe("le ticket pré-rempli", () => {
 describe("un signalement", () => {
   it("se pose une fois par question et par partie, quel que soit le nombre de clics", async () => {
     const { signalerQuestion, mesSignalements } = await import("./queries");
-    assert.equal(await signalerQuestion(MOI, Q1, "multi", "partie-1"), true);
-    await signalerQuestion(MOI, Q1, "multi", "partie-1");
-    assert.equal((await mesSignalements(MOI, "partie-1")).length, 1);
+    const { id, q } = await partieADeux();
+    assert.equal(await signalerQuestion(MOI, q[0], "multi", id), true);
+    await signalerQuestion(MOI, q[0], "multi", id);
+    assert.equal((await mesSignalements(MOI, id)).length, 1);
   });
 
   it("refuse une question qui n'existe pas, un mode inventé, une partie vide", async () => {
     const { signalerQuestion, mesSignalements } = await import("./queries");
-    assert.equal(await signalerQuestion(MOI, "n-existe-pas", "multi", "partie-2"), false);
-    assert.equal(await signalerQuestion(MOI, Q1, "tournoi", "partie-2"), false);
-    assert.equal(await signalerQuestion(MOI, Q1, "multi", ""), false);
-    assert.deepEqual(await mesSignalements(MOI, "partie-2"), []);
+    const { id, q } = await partieADeux();
+    assert.equal(await signalerQuestion(MOI, "n-existe-pas", "multi", id), false);
+    assert.equal(await signalerQuestion(MOI, q[0], "tournoi", id), false);
+    assert.equal(await signalerQuestion(MOI, q[0], "multi", ""), false);
+    assert.deepEqual(await mesSignalements(MOI, id), []);
+  });
+
+  it("refuse une partie qu'on n'a pas jouée", async () => {
+    // Un identifiant de partie au bon format suffisait : chaque identifiant
+    // inventé faisait une ligne de plus, et deux mille signalements fabriqués
+    // faisaient sortir les vrais de la liste de l'équipe.
+    const { signalerQuestion } = await import("./queries");
+    const { id, q } = await partieADeux();
+    assert.equal(await signalerQuestion(TIERS, q[0], "multi", id), false);
+    assert.equal(await signalerQuestion(TIERS, q[0], "multi", "partie-inventee"), false);
+    const lignes = await db.select().from(questionSignalement).where(eq(questionSignalement.username, TIERS)).all();
+    assert.deepEqual(lignes, []);
+  });
+
+  it("refuse une question qui n'a pas été posée dans la partie", async () => {
+    const { signalerQuestion } = await import("./queries");
+    const { id, q } = await partieADeux();
+    const ailleurs = DEMO_QUESTIONS.find((d) => !q.includes(d.id))!.id;
+    assert.equal(await signalerQuestion(MOI, ailleurs, "multi", id), false);
+  });
+
+  it("vaut pour chaque mode : la royale, l'entraînement", async () => {
+    const { signalerQuestion } = await import("./queries");
+    const royale = await partieADeux("royale");
+    assert.equal(await signalerQuestion(AUTRE, royale.q[0], "royale", royale.id), true);
+    const seance = await seanceDe(MOI);
+    assert.equal(await signalerQuestion(MOI, seance.q[0], "solo", seance.id), true);
+    assert.equal(await signalerQuestion(AUTRE, seance.q[0], "solo", seance.id), false, "la séance d'une autre");
+  });
+
+  it("a un plafond par jour", async () => {
+    const { signalerQuestion } = await import("./queries");
+    const { id, q } = await partieADeux();
+    await db
+      .insert(questionSignalement)
+      .values(
+        Array.from({ length: SIGNALEMENTS_PAR_JOUR }, (_, i) => ({ username: AUTRE, questionId: `q-${i}`, mode: "multi" as const, partieId: `p-${i}` })),
+      )
+      .run();
+    assert.equal(await signalerQuestion(AUTRE, q[0], "multi", id), false);
+    await db.delete(questionSignalement).where(eq(questionSignalement.username, AUTRE)).run();
   });
 
   it("se retire, pendant la partie", async () => {
     const { signalerQuestion, retirerSignalement, mesSignalements } = await import("./queries");
-    await signalerQuestion(MOI, Q1, "solo", "partie-3");
-    await retirerSignalement(MOI, Q1, "partie-3");
-    assert.deepEqual(await mesSignalements(MOI, "partie-3"), []);
+    const { id, q } = await seanceDe(MOI);
+    await signalerQuestion(MOI, q[0], "solo", id);
+    await retirerSignalement(MOI, q[0], id);
+    assert.deepEqual(await mesSignalements(MOI, id), []);
   });
 
   it("reçoit sa raison en fin de partie, et seulement les siens", async () => {
     const { signalerQuestion, expliquerSignalements, mesSignalements } = await import("./queries");
-    await signalerQuestion(MOI, Q1, "multi", "partie-4");
-    await signalerQuestion(AUTRE, Q1, "multi", "partie-4");
+    const { id, q } = await partieADeux();
+    await signalerQuestion(MOI, q[0], "multi", id);
+    await signalerQuestion(AUTRE, q[0], "multi", id);
 
-    await expliquerSignalements(MOI, "partie-4", [
-      { questionId: Q1, raison: "  La réponse est fausse. " },
+    await expliquerSignalements(MOI, id, [
+      { questionId: q[0], raison: "  La réponse est fausse. " },
       // Une raison sur une question jamais signalée ne signale rien.
-      { questionId: Q2, raison: "et celle-ci" },
+      { questionId: q[1], raison: "et celle-ci" },
     ]);
 
-    const miens = await mesSignalements(MOI, "partie-4");
+    const miens = await mesSignalements(MOI, id);
     assert.deepEqual(
       miens.map((s) => [s.questionId, s.raison]),
-      [[Q1, "La réponse est fausse."]],
+      [[q[0], "La réponse est fausse."]],
     );
-    assert.equal((await mesSignalements(AUTRE, "partie-4"))[0].raison, null, "la raison de l'une a été écrite chez l'autre");
+    assert.equal((await mesSignalements(AUTRE, id))[0].raison, null, "la raison de l'une a été écrite chez l'autre");
   });
 });
 
 describe("la liste de l'équipe", () => {
   it("regroupe par question, et la range traitée quand on le dit — jusqu'au prochain signalement", async () => {
     const { signalerQuestion, listerQuestionsSignalees, marquerQuestionTraitee, compterQuestionsATraiter } = await import("./queries");
-    await signalerQuestion(MOI, Q2, "royale", "partie-5");
-    await signalerQuestion(AUTRE, Q2, "royale", "partie-5");
+    // Une table vide d'abord : le pool de démonstration est petit, et la
+    // question visée a pu être signalée par un test d'avant — le compte du
+    // regroupement dépendait alors du tirage.
+    await db.delete(questionSignalement).run();
+    const { id, q, code } = await partieADeux("royale");
+    const visee = q[1];
+    await signalerQuestion(MOI, visee, "royale", id);
+    await signalerQuestion(AUTRE, visee, "royale", id);
 
-    const q2 = (await listerQuestionsSignalees({ traitees: false })).find((q) => q.questionId === Q2);
-    assert.equal(q2?.signalements.length, 2);
+    const signalee = (await listerQuestionsSignalees({ traitees: false })).find((x) => x.questionId === visee);
+    assert.equal(signalee?.signalements.length, 2);
     const avant = await compterQuestionsATraiter();
 
-    await marquerQuestionTraitee(Q2, true);
+    await marquerQuestionTraitee(visee, true);
     assert.equal(await compterQuestionsATraiter(), avant - 1);
-    assert.ok((await listerQuestionsSignalees({ traitees: true })).some((q) => q.questionId === Q2));
+    assert.ok((await listerQuestionsSignalees({ traitees: true })).some((x) => x.questionId === visee));
 
     // Un nouveau signalement après correction la rouvre : la correction n'a pas suffi.
-    await signalerQuestion(MOI, Q2, "solo", "partie-6");
-    assert.ok((await listerQuestionsSignalees({ traitees: false })).some((q) => q.questionId === Q2));
+    await rejoindrePartie(code, TIERS);
+    assert.equal(await signalerQuestion(TIERS, visee, "royale", id), true);
+    assert.ok((await listerQuestionsSignalees({ traitees: false })).some((x) => x.questionId === visee));
   });
 });

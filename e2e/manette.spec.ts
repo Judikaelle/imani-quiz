@@ -214,7 +214,7 @@ test("le volume du menu de pause se règle à la manette", async ({ page }) => {
 test("au salon, B referme le tuto puis annule l'abandon", async ({ page }) => {
   test.setTimeout(90_000);
   await poserUneManette(page);
-  await seConnecter(page, "Pierre");
+  await seConnecter(page, "Pia");
   await duelContreLeBot(page);
   const salon = page.url();
 

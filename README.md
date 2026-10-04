@@ -91,7 +91,7 @@ accès si elle manque. Voir [`.env.example`](.env.example) pour le détail.
 | `TURSO_DUEL_DATABASE_URL` | Base de **jeu** (duel_*), écrite et migrée par Tricky Quiz. Vide = repli sur la base de contenu, si c'est un fichier local ; refusé sinon. |
 | `TURSO_DUEL_AUTH_TOKEN` | Jeton Turso du jeu. À défaut, celui du contenu est réutilisé. |
 | `AUTH_SECRET` | Clé HMAC signant le cookie de session. La changer déconnecte tout le monde. |
-| `AUTH_USERS` | Roster fixe en JSON — il n'y a pas d'inscription. |
+| `AUTH_USERS` | Roster fixe en JSON — il n'y a pas d'inscription. Retirer un compte coupe ses sessions ; monter son champ facultatif `version` les coupe aussi, et seulement les siennes. |
 
 ## Scripts
 

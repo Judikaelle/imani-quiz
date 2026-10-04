@@ -47,3 +47,25 @@ export function demoDisplayName(identity: string | null | undefined): string | n
   const lastPipe = rest.lastIndexOf("|");
   return lastPipe === -1 ? rest : rest.slice(0, lastPipe);
 }
+
+/** Sans accents, sans casse, sans blancs de bord : la forme sous laquelle deux prénoms se confondent à l'écran. */
+function aplati(nom: string): string {
+  return nom.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+}
+
+/**
+ * Pourquoi ce prénom d'invité est refusé — null s'il est permis.
+ *
+ * Un invité pouvait s'appeler « Pierre » : la grille et le classement
+ * montraient alors deux Pierre, sans moyen de savoir lequel fait le jeu. Ou
+ * « 🤖 Bip », et il passait pour un bot. `roster` est la liste des
+ * identifiants du jeu ; « demo » lui-même n'y compte pas.
+ */
+export function prenomDeDemoRefuse(prenom: string, roster: readonly string[]): string | null {
+  if (prenom.includes("🤖")) return "Ce prénom imite un bot — choisis-en un autre.";
+  const cherche = aplati(prenom.replace(/[|:]/g, ""));
+  if (roster.some((u) => u !== DEMO_LOGIN_USERNAME && aplati(u) === cherche)) {
+    return "Ce prénom est celui d'un compte du jeu — choisis-en un autre.";
+  }
+  return null;
+}

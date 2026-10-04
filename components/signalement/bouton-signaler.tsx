@@ -43,7 +43,13 @@ export function BoutonSignaler({
       });
     poser(suivant);
     (suivant ? signalerQuestionAction(questionId, mode, partieId) : retirerSignalementAction(questionId, partieId))
-      .then(() => window.dispatchEvent(new Event(EVENEMENT_SIGNALEMENTS)))
+      .then((accepte) => {
+        // Refusé par le serveur — plafond du jour, partie qui n'est pas la
+        // sienne : le drapeau ne reste pas levé sur un signalement qui
+        // n'existe pas.
+        if (suivant && accepte === false) poser(false);
+        window.dispatchEvent(new Event(EVENEMENT_SIGNALEMENTS));
+      })
       .catch((e: unknown) => {
         poser(!suivant);
         rapporterErreur(e, "signaler une question");

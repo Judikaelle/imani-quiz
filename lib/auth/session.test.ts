@@ -46,3 +46,63 @@ describe("findUser", () => {
     assert.equal(findUser(""), undefined);
   });
 });
+
+describe("une session", () => {
+  const roster = (comptes: { username: string; version?: number }[]) => {
+    process.env.AUTH_USERS = JSON.stringify(comptes.map((c) => ({ passwordHash: "aa:bb", dbUrl: "", dbToken: "", ...c })));
+  };
+
+  before(() => {
+    process.env.AUTH_SECRET = "secret-de-test-des-sessions";
+  });
+
+  it("tombe quand son compte quitte le roster", async () => {
+    // Seules la signature et l'échéance comptaient : retirer un compte laissait
+    // ses cookies valables quatre-vingt-dix jours.
+    const { createSessionToken, verifySessionToken } = await import("./session");
+    roster([{ username: "pierre" }, { username: "tony" }]);
+    const jeton = createSessionToken("tony");
+    assert.equal(verifySessionToken(jeton)?.username, "tony");
+    roster([{ username: "pierre" }]);
+    assert.equal(verifySessionToken(jeton), null);
+  });
+
+  it("tombe quand la version de son compte monte — et seulement la sienne", async () => {
+    const { createSessionToken, verifySessionToken } = await import("./session");
+    roster([{ username: "pierre" }, { username: "tony" }]);
+    const pierre = createSessionToken("pierre");
+    const tony = createSessionToken("tony");
+    roster([{ username: "pierre" }, { username: "tony", version: 1 }]);
+    assert.equal(verifySessionToken(tony), null);
+    assert.equal(verifySessionToken(pierre)?.username, "pierre");
+  });
+
+  it("d'invité dépend du compte de démonstration", async () => {
+    const { createSessionToken, verifySessionToken } = await import("./session");
+    roster([{ username: "pierre" }, { username: "demo" }]);
+    const invite = createSessionToken("demo:Lea|aaa111");
+    assert.equal(verifySessionToken(invite)?.username, "demo:Lea|aaa111");
+    roster([{ username: "pierre" }]);
+    assert.equal(verifySessionToken(invite), null, "retirer « demo » ne coupait pas les invités déjà entrés");
+  });
+
+  it("d'invité dure une semaine, pas trois mois", async () => {
+    const { createSessionToken, verifySessionToken } = await import("./session");
+    roster([{ username: "pierre" }, { username: "demo" }]);
+    const avant = Date.now();
+    const exp = verifySessionToken(createSessionToken("demo:Lea|aaa111"))!.exp;
+    assert.ok(exp - avant <= 7 * 24 * 3600_000 + 1_000, "une session d'invité vit plus d'une semaine");
+    assert.ok(verifySessionToken(createSessionToken("pierre"))!.exp - avant > 80 * 24 * 3600_000);
+  });
+
+  it("émise avant les versions reste bonne", async () => {
+    // Les cookies déjà posés n'ont pas de version : ils valent 0, comme un
+    // compte qui n'en déclare pas. Personne n'est déconnecté par la mise à jour.
+    const { verifySessionToken } = await import("./session");
+    roster([{ username: "pierre" }]);
+    const { createHmac } = await import("node:crypto");
+    const corps = Buffer.from(JSON.stringify({ username: "pierre", exp: Date.now() + 3600_000 })).toString("base64url");
+    const signature = createHmac("sha256", process.env.AUTH_SECRET!).update(corps).digest("hex");
+    assert.equal(verifySessionToken(`${corps}.${signature}`)?.username, "pierre");
+  });
+});

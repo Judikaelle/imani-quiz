@@ -1,0 +1,34 @@
+import { isDemoUsername } from "@/lib/auth/demo";
+import { getDuelDb } from "@/lib/duel/db";
+import { compterUnEssai, CREATIONS_PAR_ADRESSE, CREATIONS_PAR_IDENTITE, limiteAtteinte } from "@/lib/securite/limites";
+
+/**
+ * Le quota de créations d'un compte de démonstration.
+ *
+ * Le mot de passe de démonstration est confié à qui teste, et suffisait à
+ * créer des royales à quarante-neuf bots en boucle : cinquante et une lignes
+ * par appel, sans limite, de quoi épuiser le quota de la base de jeu en une
+ * journée — et arrêter le jeu pour tout le monde. Par identité, et surtout
+ * par adresse : une identité de démonstration naît à chaque connexion, et
+ * une limite par nom se contournait en se reconnectant.
+ *
+ * Les comptes nommés n'en ont pas : ce sont les deux personnes qui font le
+ * jeu, et les parcours créent des dizaines de parties à la minute sous leur
+ * nom.
+ */
+export const TROP_DE_CREATIONS = "Beaucoup de parties ont été créées d'ici en peu de temps — réessaie dans une heure.";
+
+/** Le refus à opposer à cette création, ou null — et la création est alors comptée. */
+export async function refusDeCreation(username: string, adresse: string | null, maintenant = Date.now()): Promise<string | null> {
+  if (!isDemoUsername(username)) return null;
+  const db = getDuelDb();
+  const cles = [
+    adresse ? { cle: `creation:ip:${adresse}`, limite: CREATIONS_PAR_ADRESSE } : null,
+    { cle: `creation:id:${username}`, limite: CREATIONS_PAR_IDENTITE },
+  ].filter((c) => c !== null);
+  for (const { cle, limite } of cles) {
+    if (await limiteAtteinte(db, cle, limite, maintenant)) return TROP_DE_CREATIONS;
+  }
+  for (const { cle, limite } of cles) await compterUnEssai(db, cle, limite, maintenant);
+  return null;
+}

@@ -1,7 +1,10 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
 import { getSessionUsername } from "@/lib/auth/session";
+import { adresseDe } from "@/lib/securite/limites";
+import { refusDeCreation } from "@/lib/securite/quota";
 import { listDuelMistakes } from "@/lib/duel/history";
 import type { Confidence } from "@/lib/quiz/confidence";
 import {
@@ -27,8 +30,12 @@ async function joueur(): Promise<string> {
   return username;
 }
 
-export async function creerSeanceAction(options: { count: number; theme: string | null }) {
-  const { id } = await creerSeance(await joueur(), options);
+export async function creerSeanceAction(options: { count: number; theme: string | null }): Promise<{ refus: string } | undefined> {
+  const username = await joueur();
+  // Voir lib/securite/quota.ts : un refus que l'écran affiche tel quel.
+  const refus = await refusDeCreation(username, adresseDe(await headers()));
+  if (refus) return { refus };
+  const { id } = await creerSeance(username, options);
   redirect(`/solo/${id}`);
 }
 
