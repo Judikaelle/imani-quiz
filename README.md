@@ -136,12 +136,23 @@ Rien n'est automatique — la sauvegarde se lance à la main, et vaut ce que vau
 la dernière fois qu'on y a pensé.
 
 ```sh
-set -a; . ./.env.secrets.local; set +a
-npm run sauvegarde              # → data/sauvegardes/duel-AAAA-MM-JJ.sql
+npm run sauvegarde                      # → data/sauvegardes/
 npm run sauvegarde -- --vers /ailleurs
 ```
 
-Le fichier contient les `CREATE` puis un `INSERT` par ligne : il se rejoue avec
+**Les secrets ne s'exportent pas dans le shell.** `npm run sauvegarde` et
+`npm run purger` lisent eux-mêmes `.env.secrets.local` : ils ne servent qu'à
+la base hébergée. Les charger dans le shell (`set -a`, puis `.`), comme le
+disait ce README, laissait les identifiants de production exportés pour toute
+la session — or une variable du shell l'emporte sur un fichier, et la commande
+« locale » suivante, une migration ou `npm run dev`, visait la production.
+
+Le script annonce **LOCALE** ou **DISTANTE** avant de lire. Le fichier porte la
+base lue et l'instant de la sauvegarde
+(`duel-<base>-AAAA-MM-JJTHH-MM-SSZ.sql`), et n'en remplace jamais un autre :
+relancer la sauvegarde après une opération ratée garde la copie d'avant.
+
+Il contient les `CREATE` puis un `INSERT` par ligne : il se rejoue avec
 `sqlite3 nouvelle.db < fichier.sql`, et se relit à l'œil. `data/` n'est pas
 versionné — la sauvegarde contient de vraies parties.
 

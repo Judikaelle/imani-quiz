@@ -153,6 +153,18 @@ export const CHANGELOG: Release[] = [
         kind: "correctif",
         text: "**Un faux geste ne fait plus quitter un Battle Royale.** Un appui sur B, un stick de manette qui dérive, l’icône du menu ou «&nbsp;Retour au menu&nbsp;» faisaient sortir de la partie sans rien demander et sans prévenir le serveur&nbsp;: on restait en lice à perdre ses vies en silence, et si l’hôte quittait ainsi le salon, tout le monde y attendait un lancement qui ne viendrait plus. Ces gestes demandent maintenant «&nbsp;Quitter la partie&nbsp;?&nbsp;», comme dans les autres modes, et quitter prévient la partie. La confirmation compte les personnes encore debout, pas celles qui regardent depuis la table&nbsp;: à deux debout, elle annonce que partir arrête la partie. Depuis l’écran du Battle Royale, le retour ramène à Jouer, et la signature du coin s’efface pendant la partie, comme dans les autres modes.",
       },
+      {
+        kind: "correctif",
+        text: "**Les comptes de démonstration n’écrivent plus dans les statistiques de Hyphe.** Seules les questions de démo étaient écartées&nbsp;: entré par code dans une vraie partie, un compte de démo y envoyait sa séance, et comme ces séances ne portent pas d’auteur, rien ne permettait de l’en retirer ensuite. Une partie jouée avec un compte de démo ne laisse plus rien chez Hyphe.",
+      },
+      {
+        kind: "correctif",
+        text: "Outillage&nbsp;: **une sauvegarde n’en écrase plus une autre.** Le fichier ne portait que le jour&nbsp;: relancer la sauvegarde après une opération ratée remplaçait la seule copie saine. Il porte maintenant la base lue et l’instant à la seconde, refuse de remplacer un fichier existant, et le script annonce LOCALE ou DISTANTE avant de lire. Une sauvegarde a été rejouée dans une base vierge&nbsp;: mêmes lignes, mêmes index, aucune clé étrangère orpheline.",
+      },
+      {
+        kind: "correctif",
+        text: "Outillage&nbsp;: **les secrets de production ne s’exportent plus dans le shell.** `npm run sauvegarde` et `npm run purger` lisent eux-mêmes `.env.secrets.local`. La consigne d’avant les exportait pour toute la session, et une variable du shell l’emportant sur un fichier, la commande «&nbsp;locale&nbsp;» suivante — une migration, `npm run dev` — visait la production. La purge annonce elle aussi la base qu’elle va toucher.",
+      },
     ],
   },
   {
