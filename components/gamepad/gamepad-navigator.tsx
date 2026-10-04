@@ -69,13 +69,17 @@ export function GamepadNavigator() {
       )}
 
       {active && (
+        // La légende écrit dans la couleur du texte, pas en blanc : sur les
+        // fonds clairs, la carte est blanche, et « Valider » et « Retour »
+        // disparaissaient. Les ronds A et B gardent leur blanc, sur leur
+        // couleur vive.
         <div className="pointer-events-none fixed right-4 bottom-4 z-40 flex items-center gap-2">
           <span
-            className="flex items-center gap-1.5 rounded-full border-[3px] px-3 py-1.5 text-xs font-bold text-white"
+            className="flex items-center gap-1.5 rounded-full border-[3px] px-3 py-1.5 text-xs font-bold text-foreground"
             style={{ background: "color-mix(in srgb, var(--card) 80%, transparent)", borderColor: "var(--border)" }}
           >
             <span
-              className="flex size-5 items-center justify-center rounded-full border-2 border-black/20 text-[0.65rem] font-black"
+              className="flex size-5 items-center justify-center rounded-full border-2 border-black/20 text-[0.65rem] font-black text-white"
               style={{ background: "var(--candy-win)" }}
               aria-hidden="true"
             >
@@ -84,11 +88,11 @@ export function GamepadNavigator() {
             Valider
           </span>
           <span
-            className="flex items-center gap-1.5 rounded-full border-[3px] px-3 py-1.5 text-xs font-bold text-white"
+            className="flex items-center gap-1.5 rounded-full border-[3px] px-3 py-1.5 text-xs font-bold text-foreground"
             style={{ background: "color-mix(in srgb, var(--card) 80%, transparent)", borderColor: "var(--border)" }}
           >
             <span
-              className="flex size-5 items-center justify-center rounded-full border-2 border-black/20 text-[0.65rem] font-black"
+              className="flex size-5 items-center justify-center rounded-full border-2 border-black/20 text-[0.65rem] font-black text-white"
               style={{ background: "var(--candy-lose)" }}
               aria-hidden="true"
             >

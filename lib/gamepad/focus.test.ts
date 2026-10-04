@@ -57,3 +57,17 @@ test("les écrans de menu déclarent où la manette se pose", () => {
   }
   assert.match(lire("lib", "gamepad", "use-gamepad-navigation.ts"), /\[data-gamepad-default\]/);
 });
+
+test("le drapeau « Signaler » n'est jamais le point d'entrée de la manette", () => {
+  // Pendant la lecture, il était le seul élément du contenu : la manette s'y
+  // posait d'office, et un appui sur A signalait la question. Il porte la
+  // marque, et l'entrée la respecte — dans l'écran comme dans une fenêtre.
+  assert.match(lire("components", "signalement", "bouton-signaler.tsx"), /data-gamepad-pas-d-entree=""/);
+  const navigation = lire("lib", "gamepad", "use-gamepad-navigation.ts");
+  assert.equal(
+    navigation.match(/choisirEntree\([^;\n]*pasDEntree\);/g)?.length,
+    2,
+    "les deux appels de choisirEntree doivent écarter les éléments marqués",
+  );
+  assert.match(navigation, /hasAttribute\("data-gamepad-pas-d-entree"\)/);
+});
