@@ -69,6 +69,12 @@ que ce soit, et son message d'échec donne ces deux lignes. Le lire.
 déploiement**, et lui seul le rend sûr : on tire, on sauvegarde, on migre la
 production, et seulement ensuite on sert.
 
+**`npm run deployer` le vérifie désormais** : il lit les migrations qu'a
+reçues la base de jeu de production, et refuse de servir un code dont une
+migration lui manque. Découvert le 4 octobre 2026 : la 0.53.1 avait été servie
+sans sa migration 0013, et toute page de partie affichait « Ça a cassé » —
+rien d'autre ne l'avait dit.
+
 Ajouter une table ou une colonne facultative est sans danger. **Supprimer,
 renommer ou réécrire une colonne demande l'accord explicite de Pierre** : la
 base de jeu porte l'historique des parties, et Turso n'en garde aucune copie
@@ -251,8 +257,9 @@ silence.
 **`npm run deployer` le vérifie avant de téléverser** (`predeployer`, voir
 [`lib/depot/deploiement.ts`](lib/depot/deploiement.ts)) : un dossier qui n'est
 pas exactement `origin/main` — retouche non commitée, commit non poussé ou non
-tiré — ou une tête que Vercel refuserait, et rien ne part. Le refus dit quoi
-faire ; `--ignore-scripts` passe outre, et ça se dit.
+tiré —, une tête que Vercel refuserait, ou une base de production à qui manque
+une migration, et rien ne part. Le refus dit quoi faire ; `--ignore-scripts`
+passe outre, et ça se dit.
 
 **Seul le propriétaire du compte Vercel peut le lancer.** Vercel refuse de
 construire un commit dont l'auteur n'est pas membre de l'équipe, et l'offre

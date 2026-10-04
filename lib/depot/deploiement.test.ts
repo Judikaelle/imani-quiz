@@ -2,13 +2,15 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { type EtatAvantDeploiement, refusDuDeploiement } from "@/lib/depot/deploiement";
+import { ecartDeMigrations, type EtatAvantDeploiement, refusDuDeploiement } from "@/lib/depot/deploiement";
 
-/** Le dossier tel qu'il doit être pour servir : main, à jour, signé de Pierre. */
+/** Le dossier tel qu'il doit être pour servir : main, à jour, signé de Pierre, et une production migrée. */
 const PRET: EtatAvantDeploiement = {
   nonCommites: [],
   ecart: { enAvance: 0, enRetard: 0 },
   auteurDeTete: "pierre.gicquel@protonmail.ch\n",
+  baseDeJeu: "libsql://jeu-pierre.turso.io",
+  migrations: { aAppliquer: [], sautees: [] },
 };
 
 describe("ce que `npm run deployer` vérifie avant de téléverser", () => {
@@ -58,11 +60,43 @@ describe("ce que `npm run deployer` vérifie avant de téléverser", () => {
 
   it("dit tout ce qui ne va pas d'un coup, plutôt qu'un refus à la fois", () => {
     const refus = refusDuDeploiement({
+      ...PRET,
       nonCommites: ["?? note.md"],
       ecart: { enAvance: 1, enRetard: 3 },
       auteurDeTete: "tony.corlay@gmail.com",
     });
     assert.equal(refus.length, 4);
+  });
+
+  it("refuse de servir un code dont la production n'a pas reçu les migrations, et dit quoi lancer", () => {
+    // Découvert le 4 octobre : la 0.53.1 tournait en production sans sa
+    // migration 0013, et toute page de partie tombait sur une colonne absente.
+    const refus = refusDuDeploiement({ ...PRET, migrations: { aAppliquer: ["0013_version-du-chrono"], sautees: [] } });
+    assert.equal(refus.length, 1);
+    assert.match(refus[0], /0013_version-du-chrono/);
+    assert.match(refus[0], /migrate-duel\.ts/);
+    assert.match(refus[0], /sauvegarde/);
+  });
+
+  it("refuse une migration que le migrateur sauterait, et dit pourquoi migrer n'y suffit pas", () => {
+    const refus = refusDuDeploiement({ ...PRET, migrations: { aAppliquer: [], sautees: ["0012_signalements"] } });
+    assert.equal(refus.length, 1);
+    assert.match(refus[0], /0012_signalements/);
+    assert.match(refus[0], /renuméroter/i);
+  });
+
+  it("refuse quand la base de production n'a pas pu être lue", () => {
+    assert.equal(refusDuDeploiement({ ...PRET, migrations: null }).length, 1);
+  });
+
+  it("refuse quand aucune base de jeu n'est déclarée, d'un seul motif", () => {
+    assert.equal(refusDuDeploiement({ ...PRET, baseDeJeu: null, migrations: null }).length, 1);
+  });
+
+  it("refuse une base de jeu locale : une variable du shell a pris le pas sur le fichier", () => {
+    const refus = refusDuDeploiement({ ...PRET, baseDeJeu: "file:./data/duel.db" });
+    assert.equal(refus.length, 1);
+    assert.match(refus[0], /locale/);
   });
 
   it("passe avant chaque `npm run deployer`, par le script que npm lance de lui-même", () => {
@@ -72,5 +106,33 @@ describe("ce que `npm run deployer` vérifie avant de téléverser", () => {
       scripts: Record<string, string>;
     };
     assert.match(scripts.predeployer ?? "", /scripts\/verifier-deploiement\.ts/);
+  });
+});
+
+describe("ce que la production a reçu des migrations du dépôt", () => {
+  const DEPOT = [
+    { tag: "0011_fancy_eddie_brock", when: 1_000 },
+    { tag: "0012_signalements", when: 2_000 },
+    { tag: "0013_version-du-chrono", when: 3_000 },
+  ];
+
+  it("ne trouve rien à redire à une base qui a tout reçu", () => {
+    assert.deepEqual(ecartDeMigrations(DEPOT, [1_000, 2_000, 3_000]), { aAppliquer: [], sautees: [] });
+  });
+
+  it("nomme la migration que la production n'a pas reçue", () => {
+    // Le cas du 4 octobre : treize migrations sur quatorze.
+    assert.deepEqual(ecartDeMigrations(DEPOT, [1_000, 2_000]), { aAppliquer: ["0013_version-du-chrono"], sautees: [] });
+  });
+
+  it("met à part celle qui est plus ancienne que la dernière appliquée : le migrateur la sauterait", () => {
+    // drizzle n'applique que ce qui suit sa dernière ligne. Une migration
+    // renumérotée en dessous ne partirait jamais, et `migrate-duel.ts`
+    // répondrait pourtant « Migrations de jeu appliquées ».
+    assert.deepEqual(ecartDeMigrations(DEPOT, [1_000, 3_000]), { aAppliquer: [], sautees: ["0012_signalements"] });
+  });
+
+  it("compare ce que drizzle écrit : la date du journal, rendue par la base en texte ou en nombre", () => {
+    assert.deepEqual(ecartDeMigrations(DEPOT, ["1000", BigInt(2_000), 3_000]), { aAppliquer: [], sautees: [] });
   });
 });

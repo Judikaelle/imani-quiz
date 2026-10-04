@@ -1,17 +1,26 @@
 /**
  * Le dossier qu'on s'apprête à servir est-il exactement main, signé de qui
- * peut déployer ?
+ * peut déployer, et la production a-t-elle reçu ses migrations ?
  *
- * Lancé par npm avant `npm run deployer` (le script `predeployer`) : un refus
- * arrête la commande avant que Vercel ne reçoive quoi que ce soit. Les règles,
- * et pourquoi chacune : voir lib/depot/deploiement.ts.
+ * Lancé par npm avant `npm run deployer` (le script `predeployer`, qui charge
+ * .env.secrets.local) : un refus arrête la commande avant que Vercel ne
+ * reçoive quoi que ce soit. Les règles, et pourquoi chacune : voir
+ * lib/depot/deploiement.ts.
  *
  * origin/main est relu d'abord, et non pris tel qu'on l'avait vu en poussant :
  * un commit de Tony arrivé depuis serait retiré de la production par ce
- * déploiement.
+ * déploiement. La base de jeu, elle, n'est que lue : la liste des migrations
+ * qu'elle a reçues, rien d'autre.
  */
 import { execFileSync } from "node:child_process";
-import { type EtatAvantDeploiement, refusDuDeploiement } from "@/lib/depot/deploiement";
+import { readFileSync } from "node:fs";
+import { createClient } from "@libsql/client";
+import {
+  ecartDeMigrations,
+  type EtatAvantDeploiement,
+  type MigrationDuDepot,
+  refusDuDeploiement,
+} from "@/lib/depot/deploiement";
 
 function git(...args: string[]): string {
   return execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
@@ -30,22 +39,47 @@ function ecart(): EtatAvantDeploiement["ecart"] {
   }
 }
 
-const refus = refusDuDeploiement({
-  nonCommites: git("status", "--porcelain").split("\n").filter((ligne) => ligne.trim() !== ""),
-  ecart: ecart(),
-  auteurDeTete: git("log", "-1", "--format=%ae"),
-});
-
-if (refus.length > 0) {
-  console.error(
-    [
-      "Déploiement refusé : rien n'a été envoyé à Vercel.",
-      "",
-      ...refus.flatMap((r) => [r, ""]),
-      "Passer outre reste possible, en le disant : npm run deployer --ignore-scripts",
-    ].join("\n"),
-  );
-  process.exit(1);
+async function migrations(url: string): Promise<EtatAvantDeploiement["migrations"]> {
+  try {
+    const journal = JSON.parse(readFileSync("lib/db/duel-migrations/meta/_journal.json", "utf8")) as {
+      entries: MigrationDuDepot[];
+    };
+    const db = createClient({ url, authToken: process.env.TURSO_DUEL_AUTH_TOKEN });
+    const lignes = await db.execute("select created_at from __drizzle_migrations");
+    return ecartDeMigrations(
+      journal.entries,
+      lignes.rows.map((r) => r.created_at as number | string | bigint),
+    );
+  } catch {
+    return null;
+  }
 }
 
-console.log(`Déploiement possible : ${git("log", "-1", "--format=%h %s").trim()} — c'est origin/main, signé du compte.`);
+async function main() {
+  const url = process.env.TURSO_DUEL_DATABASE_URL;
+  const refus = refusDuDeploiement({
+    nonCommites: git("status", "--porcelain").split("\n").filter((ligne) => ligne.trim() !== ""),
+    ecart: ecart(),
+    auteurDeTete: git("log", "-1", "--format=%ae"),
+    baseDeJeu: url ? url.split("?")[0] : null,
+    migrations: url ? await migrations(url) : null,
+  });
+
+  if (refus.length > 0) {
+    console.error(
+      [
+        "Déploiement refusé : rien n'a été envoyé à Vercel.",
+        "",
+        ...refus.flatMap((r) => [r, ""]),
+        "Passer outre reste possible, en le disant : npm run deployer --ignore-scripts",
+      ].join("\n"),
+    );
+    process.exit(1);
+  }
+
+  console.log(
+    `Déploiement possible : ${git("log", "-1", "--format=%h %s").trim()} — c'est origin/main, signé du compte, et la base de jeu a reçu toutes ses migrations.`,
+  );
+}
+
+main();

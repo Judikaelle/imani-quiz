@@ -349,8 +349,11 @@ heure, sans une ligne d'erreur ailleurs que sur le tableau de bord.
 **`npm run deployer` vérifie donc d'abord** (le script `predeployer`,
 [`scripts/verifier-deploiement.ts`](scripts/verifier-deploiement.ts)) que le
 dossier est exactement `origin/main` — rien de non commité, rien de non poussé,
-rien de non tiré — et que le commit de tête est signé de Pierre. Sinon il
-refuse avant que Vercel ne reçoive quoi que ce soit, et dit quoi faire.
+rien de non tiré —, que le commit de tête est signé de Pierre, et que la base
+de jeu de production a reçu toutes les migrations du dépôt (il charge
+`.env.secrets.local` pour la lire, sans rien y écrire). Sinon il refuse avant
+que Vercel ne reçoive quoi que ce soit, et dit quoi faire — le 4 octobre, la
+0.53.1 tournait sans sa migration 0013, et toute page de partie tombait.
 `npm run deployer --ignore-scripts` passe outre : c'est un choix qu'on assume
 et qu'on dit.
 

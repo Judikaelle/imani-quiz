@@ -167,7 +167,11 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "ajout",
-        text: "Outillage&nbsp;: **`npm run deployer` vérifie ce qu’il s’apprête à servir.** Il téléversait le dossier tel quel&nbsp;: une retouche jamais commitée partait en production sans que main la porte, un dossier en retard sur main en retirait ce qu’on n’avait pas tiré, et une tête signée de Tony bloquait la construction en silence, comme le 19 septembre. Il refuse maintenant un dossier qui n’est pas exactement origin/main, ou dont le commit de tête n’est pas de Pierre, avant que Vercel ne reçoive quoi que ce soit — et dit quoi faire.",
+        text: "Outillage&nbsp;: **`npm run deployer` vérifie ce qu’il s’apprête à servir.** Il téléversait le dossier tel quel&nbsp;: une retouche jamais commitée partait en production sans que main la porte, un dossier en retard sur main en retirait ce qu’on n’avait pas tiré, et une tête signée de Tony bloquait la construction en silence, comme le 19 septembre. Il refuse maintenant un dossier qui n’est pas exactement origin/main, dont le commit de tête n’est pas de Pierre, ou dont la base de production n’a pas reçu toutes les migrations — ce qui a manqué à la 0.53.1 —, avant que Vercel ne reçoive quoi que ce soit, et dit quoi faire.",
+      },
+      {
+        kind: "correctif",
+        text: "**Les parties s’ouvrent de nouveau.** La 0.53.1 a été servie avant que sa base de données ne soit prête&nbsp;: une colonne lui manquait, et toute page de partie affichait «&nbsp;Ça a cassé&nbsp;» jusqu’au 4 octobre, où la base l’a reçue. Rien de ce qui avait été joué n’est perdu.",
       },
       {
         kind: "correctif",
