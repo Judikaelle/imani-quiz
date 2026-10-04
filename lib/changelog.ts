@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.54.1",
+    date: "2026-10-04",
+    heure: "18:29",
+    pousseur: "Pierre",
+    title: "Un seul salon",
+    entries: [
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **un seul salon pour le Multijoueur, la Battle Royale et les Playoffs.** Les trois étaient recopiés aux trois quarts — les places, la figure retenue, les bots, le lancement, la sortie —, chaque retouche se faisait trois fois, et une copie oubliée avait fini par mentir, au bouton «&nbsp;Quitter&nbsp;». Il n’y en a plus qu’un, réglé par mode, et la sortie en pleine partie est commune elle aussi. Rien ne change à l’écran.",
+      },
+    ],
+  },
+  {
     version: "0.54.0",
     date: "2026-10-04",
     heure: "18:12",
