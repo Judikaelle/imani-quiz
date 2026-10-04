@@ -219,12 +219,15 @@ export async function joinDuelMatch(code: string, guestUsername: string): Promis
 
 /** La manche 1 a été créée sans adversaire — on la complète maintenant qu'il y en a un. */
 async function attachGuest(db: DrizzleDb, matchId: string, guestUsername: string): Promise<void> {
-  await db.update(duelMatch).set({ guestUsername }).where(eq(duelMatch.id, matchId)).run();
-  await db
-    .update(duelSession)
-    .set({ guestUsername })
-    .where(and(eq(duelSession.matchId, matchId), eq(duelSession.matchRound, 1)))
-    .run();
+  // D'un seul tenant : en deux écritures, deux arrivées entrelacées pouvaient
+  // laisser au match un invité et à sa manche 1 un autre, sans issue.
+  await db.batch([
+    db.update(duelMatch).set({ guestUsername }).where(eq(duelMatch.id, matchId)),
+    db
+      .update(duelSession)
+      .set({ guestUsername })
+      .where(and(eq(duelSession.matchId, matchId), eq(duelSession.matchRound, 1))),
+  ]);
 }
 
 /**

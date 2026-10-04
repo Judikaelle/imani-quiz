@@ -4,7 +4,7 @@ import type { DrizzleDb } from "@/lib/db/client";
 import { partie, partieJoueur, partieMatch, partieMatchJoueur, partieReponse } from "@/lib/db/schema";
 import { isAvatarId } from "@/lib/duel/avatars";
 import { BORNES, borner, formatDeMatch } from "@/lib/duel/bornes";
-import { DUEL_COUNTDOWN_SECONDS, DUEL_TIMER_SECONDS } from "@/lib/duel/chrono";
+import { DUEL_COUNTDOWN_SECONDS, DUEL_TIMER_SECONDS, nextWholeSecond } from "@/lib/duel/chrono";
 import { codeUnique } from "@/lib/duel/code";
 import { getDuelDb } from "@/lib/duel/db";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
@@ -276,33 +276,46 @@ async function creerMancheDuMatch(
   const premiere = questionIds[0];
   const enonce = (await getQuestionsByIds([premiere])).get(premiere)?.question ?? "";
 
-  const ligne = await db
-    .insert(partie)
-    .values({
-      code,
-      hostUsername: match.hostUsername,
-      questionIds,
-      mode: match.mode,
-      timerSeconds: match.timerSeconds,
-      theme: isDemo ? null : theme,
-      status: "playing" as const,
-      questionStartedAt: new Date(Date.now() + DUEL_COUNTDOWN_SECONDS * 1000 + lectureDe(enonce)),
-      matchId: match.id,
-      matchRound: round,
-    })
-    // Deux sondages peuvent décider tous deux « la manche N manque » : l'index
-    // unique fait que seul le premier commit ; l'autre relit l'état à jour au
-    // tour suivant, sans que sa propre tentative ait rien écrit.
-    .onConflictDoNothing({ target: [partie.matchId, partie.matchRound] })
-    .returning()
-    .get();
-  if (!ligne) return;
-
+  // D'un seul tenant, la manche et son effectif : en deux écritures, une
+  // coupure entre les deux laissait une manche sans joueurs, que tout le monde
+  // se voyait refuser et que personne ne pouvait plus recréer — le match
+  // restait figé pour toute la table.
+  const id = crypto.randomUUID();
   const maintenant = Date.now();
-  await db
-    .insert(partieJoueur)
-    .values(roster.map((j, i) => ({ partieId: ligne.id, username: j.username, avatar: j.avatar, joinedAtMs: maintenant + i })))
-    .run();
+  try {
+    await db.batch([
+      db.insert(partie).values({
+        id,
+        code,
+        hostUsername: match.hostUsername,
+        questionIds,
+        mode: match.mode,
+        timerSeconds: match.timerSeconds,
+        theme: isDemo ? null : theme,
+        status: "playing" as const,
+        questionStartedAt: nextWholeSecond(Date.now() + DUEL_COUNTDOWN_SECONDS * 1000 + lectureDe(enonce)),
+        matchId: match.id,
+        matchRound: round,
+      }),
+      db
+        .insert(partieJoueur)
+        .values(roster.map((j, i) => ({ partieId: id, username: j.username, avatar: j.avatar, joinedAtMs: maintenant + i }))),
+    ]);
+  } catch (erreur) {
+    // Deux sondages peuvent décider tous deux « la manche N manque » : l'index
+    // unique fait que seul le premier commit. Le second échoue d'un bloc, sans
+    // rien avoir écrit, et relit l'état à jour au tour suivant.
+    if (mancheDejaCreee(erreur)) return;
+    throw erreur;
+  }
+}
+
+/** L'index unique (match, manche) a refusé l'insertion : un autre sondage a créé la manche. */
+function mancheDejaCreee(erreur: unknown): boolean {
+  for (let e: unknown = erreur, i = 0; e instanceof Error && i < 5; e = e.cause, i++) {
+    if (/UNIQUE constraint failed: partie\.match_id, partie\.match_round/.test(e.message)) return true;
+  }
+  return false;
 }
 
 /**

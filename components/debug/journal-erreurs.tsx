@@ -1,5 +1,6 @@
 "use client";
 
+import { DateLocale } from "@/components/ui/date-locale";
 import { useTransition } from "react";
 import { viderErreursAction } from "@/app/debug/actions";
 import type { ErreurJournalisee } from "@/lib/erreurs/journal";
@@ -53,7 +54,7 @@ export function JournalErreurs({ erreurs, total }: { erreurs: ErreurJournalisee[
                   </span>
                   <span className="min-w-0 flex-1 truncate">{e.message}</span>
                   <span className="font-mono text-[0.7rem] text-muted-foreground">
-                    {e.username} · {e.createdAt.toLocaleString("fr-FR")}
+                    {e.username} · <DateLocale ms={e.createdAt.getTime()} options={{ dateStyle: "short", timeStyle: "medium" }} />
                   </span>
                 </span>
               </summary>

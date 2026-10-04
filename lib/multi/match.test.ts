@@ -1,8 +1,8 @@
 import { after, before, describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import type { DrizzleDb } from "@/lib/db/client";
-import { partie, partieMatch, partieMatchJoueur } from "@/lib/db/schema";
+import { partie, partieJoueur, partieMatch, partieMatchJoueur } from "@/lib/db/schema";
 import { useTestDb } from "@/lib/test-support/db";
 import {
   arbitrerPartieMatch,
@@ -132,5 +132,39 @@ describe("la manche suivante n'existe que quand on la lance", () => {
     await Promise.all([lancerMancheSuivante(id, HOTE), lancerMancheSuivante(id, INVITE)]);
     const manches = await db.select().from(partie).where(eq(partie.matchId, id)).all();
     assert.equal(manches.length, 2);
+  });
+});
+
+/** La coupure simulée, où qu'elle soit dans la chaîne des causes : drizzle enveloppe l'erreur de SQLite. */
+function estLaCoupure(erreur: unknown): boolean {
+  for (let e: unknown = erreur; e instanceof Error; e = e.cause) if (/coupure simulée/.test(e.message)) return true;
+  return false;
+}
+
+describe("une manche s'écrit d'un seul tenant", () => {
+  it("une manche dont l'effectif ne s'écrit pas n'existe pas, et se relance", async () => {
+    // Une coupure simulée entre la manche et ses joueurs. En deux écritures,
+    // la manche restait sans personne : chacun s'y voyait refuser, et comme
+    // elle « se jouait », personne ne pouvait plus en lancer une autre — le
+    // match restait figé pour toute la table.
+    const id = await matchLance();
+    await terminerLaManche(id, 1, 60_000);
+    await db.run(
+      sql.raw(
+        "CREATE TRIGGER coupure_manche BEFORE INSERT ON partie_joueur WHEN (SELECT match_round FROM partie WHERE id = NEW.partie_id) = 2 BEGIN SELECT RAISE(ABORT, 'coupure simulée'); END",
+      ),
+    );
+    try {
+      await assert.rejects(lancerMancheSuivante(id, HOTE), estLaCoupure);
+    } finally {
+      await db.run(sql.raw("DROP TRIGGER coupure_manche"));
+    }
+    assert.equal(await mancheDe(id, 2), undefined, "une manche sans joueurs est restée");
+
+    await lancerMancheSuivante(id, HOTE);
+    const manche = await mancheDe(id, 2);
+    assert.ok(manche, "la manche 2 aurait dû se créer au lancement suivant");
+    const assis = await db.select().from(partieJoueur).where(eq(partieJoueur.partieId, manche.id)).all();
+    assert.equal(assis.length, 2);
   });
 });

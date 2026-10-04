@@ -32,10 +32,12 @@ import { cran, seConnecter } from "./parcours";
  *   balayage à cinquante (7 s au plancher de lisibilité) et deux colonnes de
  *   vingt-cinq restent donc
  *   non joués.
- * - **Le dernier balayage.** `ancreDeRoyale` en calcule l'ancre sur la branche
- *   `fin`, mais l'écran y rend `FinDeRoyale` — le classement, pas la grille :
- *   il n'y a aucune figure à regarder tomber sur cet écran, donc rien à voir
- *   rougir ici.
+ * - **Le dernier balayage.** L'écran le sautait — il rendait le classement dès
+ *   la fin — et le joue depuis la 0.53.4 : la bonne réponse, la grille, puis
+ *   `FinDeRoyale` (`tempsDeFinDeRoyale`, lib/multi/royale-ecran.ts). L'ordre
+ *   est tenu par les tests de fonction ; la grille elle-même, regardée à l'œil
+ *   le 4 octobre 2026, ne l'est par rien ici : une grille de fin et une grille
+ *   de milieu de partie se lisent pareil dans le DOM.
  */
 
 /**

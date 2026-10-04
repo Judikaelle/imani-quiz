@@ -144,6 +144,59 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.53.4",
+    date: "2026-10-04",
+    heure: "13:59",
+    pousseur: "Pierre",
+    title: "La dernière grille, et des écrans qui ne reculent plus",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**La dernière question d’un Battle Royale a sa grille.** L’écran passait au classement dès la fin, et l’on ne voyait jamais tomber les dernières figures ni le vainqueur rester debout — le moment même qui décide de la partie. La fin se joue maintenant comme les autres questions&nbsp;: la bonne réponse, la grille, puis le classement. C’est aussi le cas quand la partie s’arrête parce que l’avant-dernière personne debout la quitte.",
+      },
+      {
+        kind: "correctif",
+        text: "**L’horloge de l’Entraînement ne dépend plus de celle de l’appareil.** L’écran comparait l’heure du serveur à celle de l’appareil&nbsp;: une pendule en avance d’une minute rendait chaque question «&nbsp;hors délai&nbsp;» dès son arrivée. Le serveur envoie maintenant le temps écoulé, comme dans les autres modes.",
+      },
+      {
+        kind: "correctif",
+        text: "**Les départs ne sont plus avancés d’une fraction de seconde.** Le départ d’une question s’écrivait en base sans sa fraction de seconde, donc jusqu’à une seconde trop tôt&nbsp;: le «&nbsp;3, 2, 1&nbsp;» et la lecture de l’énoncé raccourcis d’autant, la carte du projecteur entamée avant d’être montrée. Sept écritures sont arrondies à la seconde suivante, comme les autres l’étaient déjà, et un test refuse toute nouvelle écriture qui ne le serait pas.",
+      },
+      {
+        kind: "correctif",
+        text: "**Un écran de partie ne revient plus en arrière.** Le relevé lancé après un geste et le relevé régulier partaient chacun de leur côté&nbsp;: le premier parti pouvait revenir le dernier, et l’écran retrouvait un instant l’état d’avant — une question déjà passée, un salon dépassé. Une réponse plus ancienne que la dernière affichée est maintenant ignorée, dans le duel, le Multijoueur et les Playoffs à plusieurs.",
+      },
+      {
+        kind: "correctif",
+        text: "**La salle d’une partie à plusieurs renvoie qui n’y a pas sa place.** Ouvrir l’adresse d’une partie dont on ne fait pas partie laissait un écran de chargement tourner sans fin, et un code de Battle Royale tapé dans le Multijoueur dessinait le Multijoueur par-dessus. La salle renvoie maintenant vers l’accueil du mode, ou vers le bon écran, comme le faisait déjà celle du Battle Royale.",
+      },
+      {
+        kind: "correctif",
+        text: "**Les dates de l’historique sont à l’heure de qui les lit.** Elles étaient écrites dans le fuseau du serveur&nbsp;: une séance lancée le 1er octobre à 0&nbsp;h&nbsp;30, heure de Paris, s’affichait au 30 septembre. Statistiques, historiques, Mes erreurs et l’écran Debug les écrivent maintenant dans le fuseau de l’appareil.",
+      },
+      {
+        kind: "correctif",
+        text: "**Les figures tombées ne restent plus sous la page.** À la fin de leur chute, les figures du Battle Royale et les pièces perdues par le chrono restaient en place, très bas sous l’écran&nbsp;: la page s’allongeait pendant la grille, et les pièces attendaient en bas qu’on fasse défiler. Elles disparaissent maintenant à la fin de leur chute.",
+      },
+      {
+        kind: "correctif",
+        text: "**En mouvement réduit, le réglage à la manette ne clignote plus.** Le halo d’un curseur qu’on règle à la manette pulsait sans fin, même quand le système demande de réduire les animations&nbsp;; l’anneau seul suffit à montrer le réglage en cours. Un test vérifie désormais que chaque animation sans fin s’arrête en mouvement réduit.",
+      },
+      {
+        kind: "correctif",
+        text: "**Deux personnes qui rejoignent le même duel en même temps ne se bousculent plus.** Les deux voyaient la place libre, et la seconde arrivée effaçait la première, qui ne recevait plus ensuite que des refus. La place se prend maintenant d’un seul geste. De même, un abandon qui croisait la fin du duel ne la transforme plus en abandon, ce qui rendait le projecteur et le récapitulatif inaccessibles.",
+      },
+      {
+        kind: "correctif",
+        text: "**Créer une partie à plusieurs ou une manche de Playoffs se fait en un seul geste.** La salle et ses joueurs s’écrivaient l’un après l’autre&nbsp;: une coupure entre les deux laissait une salle vide, que «&nbsp;Rejoindre&nbsp;» sans code proposait ensuite, ou une manche sans personne, qui figeait le match pour toute la table. Les deux écritures passent maintenant ensemble, ou pas du tout.",
+      },
+      {
+        kind: "correctif",
+        text: "**Le vote du projecteur n’accepte plus que ses deux réponses.** Un appel fabriqué pouvait y écrire n’importe quel texte, renvoyé ensuite chez l’adversaire à chaque relevé.",
+      },
+    ],
+  },
+  {
     version: "0.53.3",
     date: "2026-10-04",
     heure: "13:11",

@@ -1,5 +1,6 @@
 "use client";
 
+import { DateLocale } from "@/components/ui/date-locale";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { rejouerErreursAction } from "@/app/solo/actions";
@@ -214,7 +215,7 @@ export function DuelMistakes({ mistakes }: { mistakes: DuelMistake[] }) {
 
             <p className="mt-4 text-xs text-muted-foreground">
               {m.documentTitle} · ratée le{" "}
-              {m.lastMissedAt.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}
+              <DateLocale ms={m.lastMissedAt.getTime()} options={{ day: "numeric", month: "long" }} />
             </p>
           </li>
         ))}

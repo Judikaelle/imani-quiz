@@ -106,6 +106,21 @@ const backdate = (duelId: string, ms: number) =>
     .where(eq(duelSession.id, duelId))
     .run();
 
+describe("joinDuel — deux arrivées sur le même code", () => {
+  it("n'inscrit qu'un invité quand deux le tapent au même moment", async () => {
+    // Chacun lisait la place libre, puis l'écrivait : les deux recevaient le
+    // salon, et le second effaçait le premier, qui ne recevait plus ensuite
+    // que des refus.
+    const { code } = await createDuel(HOST, { count: 3, theme: "cg-qcm" });
+    const [a, b] = await Promise.all([joinDuel(code, GUEST), joinDuel(code, INTRUS)]);
+    const admis = [a, b].filter((r) => "id" in r);
+    assert.equal(admis.length, 1, "deux invités se sont crus admis");
+    const id = (admis[0] as { id: string }).id;
+    const inscrit = (await db.select().from(duelSession).where(eq(duelSession.id, id)).get())!.guestUsername;
+    assert.equal(inscrit, "id" in a ? GUEST : INTRUS, "l'admis n'est pas celui qui est inscrit");
+  });
+});
+
 describe("submitDuelAnswer — la notation est faite par le serveur", () => {
   it("marque fausse une mauvaise proposition, quoi qu'en dise l'appelant", async () => {
     const { id, questionId } = await playingDuel();
@@ -715,6 +730,14 @@ describe("le projecteur suit le rythme de l'hôte, et coupe court à deux", () =
     const id = await projecteurLance();
     await voteDuelReveal(id, HOST, "suite");
     assert.equal((await relire(id)).revealIndex, 1, "l'hôte n'a personne à attendre");
+  });
+
+  it("n'écrit qu'un vote que le projecteur connaît", async () => {
+    // L'énumération de drizzle n'est pas vérifiée par SQLite : tout autre texte
+    // s'écrivait, et repartait chez l'adversaire à chaque relevé d'une seconde.
+    const id = await projecteurLance();
+    await voteDuelReveal(id, GUEST, "Abonnez-vous à ma chaîne" as never);
+    assert.equal((await relire(id)).guestRevealVote, null);
   });
 
   it("oublie les votes une fois la carte passée, pour ne pas enchaîner sur un vote périmé", async () => {

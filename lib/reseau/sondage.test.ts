@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { describe, it } from "node:test";
 
 import {
@@ -9,6 +11,7 @@ import {
   demarrerSondage,
   estHorsLigne,
   estUnePanneDuServeur,
+  gardeDeFraicheur,
 } from "@/lib/reseau/sondage";
 
 describe("le rythme du sondage", () => {
@@ -201,5 +204,47 @@ describe("le rendez-vous suivant", () => {
     await sonde.repondre(true);
     assert.deepEqual(vus, [1, 0], "le compte d'échecs n'arrive pas au décideur de délai");
     boucle.arreter();
+  });
+});
+
+describe("une réponse plus ancienne n'écrase pas une plus récente", () => {
+  it("ignore la réponse lente d'une requête partie avant la dernière appliquée", () => {
+    // Le relevé lancé après un geste et le sondage régulier couraient chacun
+    // de leur côté : le premier parti pouvait revenir le dernier, et ramener
+    // l'écran à un état dépassé — une question déjà tournée, un salon d'avant.
+    const garde = gardeDeFraicheur();
+    const vieille = garde.partir();
+    const neuve = garde.partir();
+    assert.equal(garde.peutAppliquer(neuve), true);
+    assert.equal(garde.peutAppliquer(vieille), false, "la réponse lente a écrasé la plus récente");
+  });
+
+  it("applique dans l'ordre quand l'ordre est respecté", () => {
+    const garde = gardeDeFraicheur();
+    const une = garde.partir();
+    const deux = garde.partir();
+    assert.equal(garde.peutAppliquer(une), true);
+    assert.equal(garde.peutAppliquer(deux), true);
+  });
+});
+
+describe("les écrans de jeu", () => {
+  function fichiers(dossier: string): string[] {
+    return readdirSync(dossier).flatMap((nom) => {
+      const chemin = join(dossier, nom);
+      if (statSync(chemin).isDirectory()) return fichiers(chemin);
+      return /\.tsx?$/.test(nom) && !nom.endsWith(".test.ts") ? [chemin] : [];
+    });
+  }
+
+  it("ne relèvent leur état que par leur sondage", () => {
+    // La garde de fraîcheur ne vaut que pour les requêtes qui passent par
+    // elle. Le duel, le Multijoueur et les Playoffs à plusieurs relevaient
+    // chacun leur état après un geste par un fetch à eux : la course que la
+    // garde ferme restait ouverte à côté d'elle.
+    const aCote = ["components", "app"]
+      .flatMap(fichiers)
+      .filter((chemin) => /fetch\(`\/api\/(duel|multi)\/(match\/)?\$\{/.test(readFileSync(chemin, "utf8")));
+    assert.deepEqual(aCote, [], `un relevé à côté du sondage : ${aCote.join(", ")}`);
   });
 });

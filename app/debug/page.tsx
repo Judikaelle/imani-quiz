@@ -1,3 +1,4 @@
+import { DateLocale } from "@/components/ui/date-locale";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
@@ -295,7 +296,7 @@ export default async function DebugPage({
                         >
                           <span>contre {d.opponent ?? "?"}</span>
                           <span className="font-mono text-xs text-muted-foreground">
-                            {d.createdAt.toLocaleString("fr-FR")} · {d.id.slice(0, 8)}
+                            <DateLocale ms={d.createdAt.getTime()} options={{ dateStyle: "short", timeStyle: "medium" }} /> · {d.id.slice(0, 8)}
                           </span>
                         </Link>
                       </li>

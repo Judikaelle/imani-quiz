@@ -102,7 +102,7 @@ export function MultiPlay({
   // c'est ainsi que la question suivante arrive chez tout le monde.
   const idle =
     etat?.status === "abandoned" || !!moiDansLaPartie?.abandonne || (fini && projecteurFini && resultats !== null);
-  const { horsLigne, panneServeur } = useSondage<EtatDePartie>(`/api/multi/${partieId}`, setEtat, !idle);
+  const { horsLigne, panneServeur, rafraichir } = useSondage<EtatDePartie>(`/api/multi/${partieId}`, setEtat, !idle);
 
   // Re-signale à chaque rendu tant que le projecteur est fini ; l'appelant
   // (les Playoffs, qui accumulent une Map par manche jouée) est idempotent —
@@ -125,14 +125,10 @@ export function MultiPlay({
     return () => setPartieEnCours(false);
   }, [autonome, etat?.status, depart]);
 
-  const poll = useCallback(async () => {
-    try {
-      const res = await fetch(`/api/multi/${partieId}`);
-      if (res.ok) setEtat(await res.json());
-    } catch {
-      // Le sondage régulier s'occupe de la coupure.
-    }
-  }, [partieId]);
+  // Une relance après un geste, par le sondage lui-même et non une requête à
+  // part : la réponse lente de l'une écrasait la plus récente de l'autre (voir
+  // gardeDeFraicheur).
+  const poll = rafraichir;
 
   const envoyer = useCallback(
     (geste: Promise<unknown>, quoi: string) =>

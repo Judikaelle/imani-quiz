@@ -1,11 +1,11 @@
 import { after, before, describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import type { DrizzleDb } from "@/lib/db/client";
 import { partie, partieJoueur, partieReponse } from "@/lib/db/schema";
 import { useTestDb } from "@/lib/test-support/db";
 import { BORNES } from "@/lib/duel/bornes";
-import { DUEL_STAKE_GRACE_SECONDS, nextWholeSecond } from "@/lib/duel/chrono";
+import { DUEL_COUNTDOWN_SECONDS, DUEL_STAKE_GRACE_SECONDS, nextWholeSecond } from "@/lib/duel/chrono";
 import { lectureDe } from "@/lib/duel/lecture";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
@@ -78,6 +78,21 @@ describe("miserMulti — la certitude", () => {
     await repondreMulti(id, HOTE, questionId, await unChoix(questionId));
     await miserMulti(id, HOTE, questionId, "high");
     assert.equal((await reponseDe(id, HOTE))?.confidence, "high");
+  });
+});
+
+describe("lancerPartie — le départ de la première question", () => {
+  it("n'est pas antidaté par la troncature de la colonne", async () => {
+    // La colonne est à la seconde : écrit avec new Date(…), le départ relu
+    // perdait jusqu'à 999 ms, pris sur le « 3, 2, 1 » et la lecture.
+    const { id, code } = await creerPartie(HOTE, { count: 3 });
+    await rejoindrePartie(code, INVITE);
+    const avant = Date.now();
+    await lancerPartie(id, HOTE);
+    const p = await lirePartie(id);
+    const enonce = (await getQuestionsByIds([p.questionIds[0]])).get(p.questionIds[0])!.question;
+    const prevu = avant + DUEL_COUNTDOWN_SECONDS * 1000 + lectureDe(enonce);
+    assert.ok(p.questionStartedAt!.getTime() >= prevu, `départ relu ${prevu - p.questionStartedAt!.getTime()} ms trop tôt`);
   });
 });
 
@@ -996,5 +1011,31 @@ describe("une réponse posée avant le départ de la question", () => {
     assert.notEqual(await reponseDe(id, HOTE), undefined, "un clic pendant le décompte a été refusé au classique");
     await miserMulti(id, HOTE, questionId, "high");
     assert.equal((await reponseDe(id, HOTE))?.confidence, "high", "une certitude du décompte a été refusée au classique");
+  });
+});
+
+/** La coupure simulée, où qu'elle soit dans la chaîne des causes : drizzle enveloppe l'erreur de SQLite. */
+function estLaCoupure(erreur: unknown): boolean {
+  for (let e: unknown = erreur; e instanceof Error; e = e.cause) if (/coupure simulée/.test(e.message)) return true;
+  return false;
+}
+
+describe("creerPartie — la salle et son effectif d'un seul tenant", () => {
+  it("n'écrit pas la salle si son effectif ne s'écrit pas", async () => {
+    // Une coupure simulée entre les deux écritures : la base refuse l'effectif
+    // de cet hôte-là. En deux écritures, la salle restait, sans personne
+    // dedans — et « Rejoindre » sans code la proposait ensuite.
+    const hote = "demo:Coupure|ccc333";
+    await db.run(
+      sql.raw(
+        `CREATE TRIGGER coupure_salle BEFORE INSERT ON partie_joueur WHEN NEW.username = '${hote}' BEGIN SELECT RAISE(ABORT, 'coupure simulée'); END`,
+      ),
+    );
+    try {
+      await assert.rejects(creerPartie(hote, { count: 3 }), estLaCoupure);
+    } finally {
+      await db.run(sql.raw("DROP TRIGGER coupure_salle"));
+    }
+    assert.deepEqual(await db.select().from(partie).where(eq(partie.hostUsername, hote)).all(), [], "une salle sans hôte est restée");
   });
 });

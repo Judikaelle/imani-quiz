@@ -1,3 +1,4 @@
+import { DateLocale } from "@/components/ui/date-locale";
 import { ViewTransition } from "react";
 import Link from "next/link";
 import {
@@ -161,7 +162,7 @@ export default async function DuelStatsPage() {
                             {h.opponent ?? "Adversaire inconnu"}
                           </span>
                           <span className="tabular-nums text-muted-foreground">
-                            {h.myScore}–{h.opponentScore} · {new Date(h.createdAt).toLocaleDateString("fr-FR")}
+                            {h.myScore}–{h.opponentScore} · <DateLocale ms={new Date(h.createdAt).getTime()} options={{ day: "2-digit", month: "2-digit", year: "numeric" }} />
                           </span>
                         </Link>
                       </li>
