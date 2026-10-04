@@ -51,22 +51,6 @@ export function IconVolume({ level, size = 18 }: { level: number; size?: number 
   );
 }
 
-export function IconPause({ size = 18 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} {...base}>
-      <path d="M9.5 5.5v13M14.5 5.5v13" />
-    </svg>
-  );
-}
-
-export function IconPlay({ size = 18 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} {...base}>
-      <path d="M7.5 5.5 18.5 12l-11 6.5V5.5Z" fill="currentColor" />
-    </svg>
-  );
-}
-
 export function IconExpand({ size = 18 }: { size?: number }) {
   return (
     <svg width={size} height={size} {...base}>

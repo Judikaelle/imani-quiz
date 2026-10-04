@@ -10,7 +10,12 @@ import { aller, cran, seConnecter } from "./parcours";
  */
 test("une séance se joue, se corrige et se conclut", async ({ page }) => {
   test.setTimeout(120_000);
-  await seConnecter(page, "Pierre", "pierre");
+  // Le compte de démonstration, et non « pierre » : il naît à chaque
+  // connexion, donc ce qu'il retient à la fin ne vient que de cette séance.
+  // Sous « pierre », le compte de la dernière assertion était rempli par les
+  // duels des autres parcours et des poussées d'avant : le parcours restait
+  // vert même si l'Entraînement n'écrivait plus rien.
+  await seConnecter(page);
 
   await page.goto("/");
   await page.getByRole("link", { name: /Jouer/ }).click();
@@ -64,13 +69,13 @@ test("une séance se joue, se corrige et se conclut", async ({ page }) => {
    * ailleurs, sur des rencontres écrites à la main ; ce qui ne se teste que
    * d'ici est le BRANCHEMENT — qu'il lise les vraies réponses de la vraie
    * base, et non un compte resté à zéro. Les cinq questions qu'on vient de
-   * jouer doivent s'y retrouver.
+   * jouer doivent s'y retrouver — et elles seules : le compte est neuf.
    */
   await aller(page, "/solo");
   const resume = page.getByText(/Sur \d+ questions? rencontrées?/);
   await expect(resume).toBeVisible({ timeout: 20_000 });
   const vues = Number(/Sur (\d+)/.exec((await resume.textContent()) ?? "")?.[1]);
-  expect(vues).toBeGreaterThanOrEqual(5);
+  expect(vues).toBe(5);
 });
 
 test("une séance n'est lisible que par qui la joue", async ({ page, browser }) => {

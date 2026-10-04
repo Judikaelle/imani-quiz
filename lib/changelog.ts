@@ -144,6 +144,47 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.53.5",
+    date: "2026-10-04",
+    heure: "14:25",
+    pousseur: "Pierre",
+    title: "Une porte qui vérifie ce qui part",
+    entries: [
+      {
+        kind: "changement",
+        text: "**L’Entraînement se charge plus léger.** Ses deux écrans importaient une valeur d’un module qui parle à la base, et le navigateur recevait avec elle toute la couche de base de données — 63&nbsp;Ko de code jamais exécuté, plan des tables compris. Un test suit maintenant les imports de chaque écran et échoue si l’un d’eux tire la base.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le hook refuse de pousser ce qu’il n’a pas vérifié.** Il lit le disque, et ce qui part, ce sont les commits&nbsp;: un fichier oublié dans `git add` laissait passer au vert une poussée qui ne construisait pas chez l’autre. Il refuse maintenant tant que des fichiers vérifiés ne sont pas commités (`PORTE_ARBRE_SALE=1` pour passer outre, et le dire).",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **les parcours du hook passent sous une porte** (`npm run e2e:porte`). Un serveur déjà levé sur le port est refusé au lieu d’être joué — le hook validait sinon la poussée sur le code de quelqu’un d’autre&nbsp;; la construction du hook est reprise au lieu d’être refaite&nbsp;; un `.only` oublié échoue&nbsp;; dix échecs arrêtent tout, et une action sans cible abandonne après 30&nbsp;secondes au lieu d’attendre la limite du parcours.",
+      },
+      {
+        kind: "correctif",
+        text: "Outillage&nbsp;: **la base des parcours repart de zéro à chaque serveur.** Elle cumulait les parties de chaque poussée, et trois parcours passaient sur cet historique plutôt que sur ce qu’ils venaient de jouer — celui de l’Entraînement restait vert même si l’Entraînement n’écrivait plus rien. Il se joue maintenant avec un compte de démonstration neuf, et le premier parcours du Multijoueur rejoint avec le code au lieu de prendre le dernier salon ouvert, qui pouvait être celui de l’autre navigateur.",
+      },
+      {
+        kind: "correctif",
+        text: "Outillage&nbsp;: **la base de Hyphe ne peut plus recevoir les parties par erreur.** Sans base de jeu déclarée, le jeu retombait sur la base de contenu, même distante&nbsp;: il y aurait écrit ses parties, et la migration de jeu y aurait appliqué ses migrations. Ce repli ne vaut plus que pour un fichier local, et lève sinon une erreur qui dit quoi faire. La migration et le semis de la base de contenu refusent eux aussi toute base distante, et la configuration drizzle du contenu ne s’appelle plus du nom que drizzle-kit prend par défaut.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **le déploiement n’envoie plus que ce qui sert.** `.vercelignore` est devenu une liste blanche&nbsp;: les copies du dépôt faites par les agents, les captures et les notes de travail partaient chez Vercel à chaque déploiement. La version de la CLI Vercel est épinglée.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **le code mort s’en va, et ne revient plus en silence.** Vingt classes et seize animations sans utilisateur dans la feuille de style (380&nbsp;lignes), neuf tables de Hyphe que le jeu ne lit jamais et quatre exports sans appelant. Un test exige désormais un utilisateur pour chaque classe et chaque animation.",
+      },
+      {
+        kind: "correctif",
+        text: "Outillage&nbsp;: **les textes de l’outillage disent la porte qui existe.** Le hook parlait encore d’une intégration continue disparue et de 42&nbsp;parcours, AGENTS.md de 108, le refus d’identité d’un «&nbsp;job deployer&nbsp;». Le nombre de parcours n’est plus écrit nulle part&nbsp;: Playwright l’annonce en partant. Et le schéma ne prête plus à `partie.match_id` une cascade que la base n’a pas&nbsp;: un test lit les vraies clés étrangères.",
+      },
+    ],
+  },
+  {
     version: "0.53.4",
     date: "2026-10-04",
     heure: "13:59",

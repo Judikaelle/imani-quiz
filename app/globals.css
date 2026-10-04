@@ -714,16 +714,6 @@ button:not(:disabled),
   }
 }
 
-/* A rule drawn under a heading rather than appearing whole. */
-@keyframes duel-draw {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
 .duel-curtain {
   animation: duel-curtain 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -748,44 +738,6 @@ button:not(:disabled),
   animation: duel-slam var(--duel-slam-duree, 0.7s) var(--duel-slam-courbe, cubic-bezier(0.16, 1, 0.3, 1)) both;
 }
 
-.duel-draw {
-  transform-origin: left;
-  animation: duel-draw 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* Reveal — a speech bubble landing, with the overshoot that makes it read as
-   dropped into place rather than faded in. */
-@keyframes duel-bubble {
-  0% {
-    opacity: 0;
-    transform: translateY(1.25rem) scale(0.9);
-  }
-  60% {
-    opacity: 1;
-    transform: translateY(-0.15rem) scale(1.02);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* The certainty badges, which arrive before anything else is known. */
-@keyframes duel-stake {
-  0% {
-    opacity: 0;
-    transform: scale(0.7) rotate(-4deg);
-  }
-  70% {
-    opacity: 1;
-    transform: scale(1.08) rotate(1deg);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 /* Sweep of light across the correct answer as it lands. */
 @keyframes duel-sweep {
   from {
@@ -793,40 +745,6 @@ button:not(:disabled),
   }
   to {
     background-position: 250% 0;
-  }
-}
-
-/* A short ring pushed outward from the winning answer. */
-@keyframes duel-halo {
-  from {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--duel-halo, #10b981) 55%, transparent);
-  }
-  to {
-    box-shadow: 0 0 0 1.1rem transparent;
-  }
-}
-
-/* Light travelling along a filled track, so a lane reads as live rather than
-   as a static measurement. */
-@keyframes duel-track-shine {
-  from {
-    background-position: -60% 0;
-  }
-  to {
-    background-position: 160% 0;
-  }
-}
-
-/* The lane marker, breathing so it reads as alive without pointing anywhere —
-   the running-figure emoji faces left in most fonts, which had both players
-   sprinting backwards down their own track. */
-@keyframes duel-marker {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--duel-lane, var(--foreground)) 55%, transparent);
-  }
-  60% {
-    box-shadow: 0 0 0 0.4rem transparent;
   }
 }
 
@@ -992,20 +910,6 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   }
 }
 
-/* Slow drift, for the blobs in the background. */
-@keyframes duel-drift {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  33% {
-    transform: translate(1.5rem, -1rem) scale(1.06);
-  }
-  66% {
-    transform: translate(-1rem, 1.25rem) scale(0.96);
-  }
-}
-
 .duel-drop {
   animation: duel-drop var(--duel-drop-duree, 0.7s) var(--duel-drop-courbe, cubic-bezier(0.34, 1.3, 0.5, 1)) both;
   /* Les images de cette animation posent une `transform`, et `both` fige la
@@ -1022,50 +926,6 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 
 .duel-wobble {
   animation: duel-wobble var(--duel-wobble-duree, 2.4s) var(--duel-wobble-courbe, ease-in-out) infinite;
-}
-
-.duel-drift {
-  animation: duel-drift 18s ease-in-out infinite;
-}
-
-/* A caret blinking at the end of the text being typed out. */
-@keyframes duel-caret {
-  0%,
-  45% {
-    opacity: 1;
-  }
-  55%,
-  100% {
-    opacity: 0;
-  }
-}
-
-/* Breathing glow on whoever is ahead. */
-@keyframes duel-crown {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-8deg);
-  }
-  50% {
-    transform: translateY(-0.15rem) rotate(-8deg);
-  }
-}
-
-.duel-track-fill {
-  background-image: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--duel-lane, var(--foreground)) 65%, transparent) 0%,
-    var(--duel-lane, var(--foreground)) 45%,
-    color-mix(in srgb, white 55%, var(--duel-lane, var(--foreground))) 55%,
-    var(--duel-lane, var(--foreground)) 65%,
-    color-mix(in srgb, var(--duel-lane, var(--foreground)) 65%, transparent) 100%
-  );
-  background-size: 220% 100%;
-  animation: duel-track-shine 2.6s linear infinite;
-}
-
-.duel-marker {
-  animation: duel-marker 1.8s ease-out infinite;
 }
 
 /* La tête de lecture de la machine à écrire : un trait plein qui suit la
@@ -1164,42 +1024,6 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   animation: duel-arrivee 420ms cubic-bezier(0.2, 1.5, 0.35, 1) both;
 }
 
-
-/* La course des marqueurs sur la frise des temps : ils partent de zéro et
-   glissent jusqu'à leur arrivée, portée par --arrivee. L'élément porte déjà
-   ce `left` en propre, si bien que sans animation il est simplement posé au
-   bon endroit. */
-@keyframes duel-course {
-  from {
-    left: -0.75rem;
-  }
-  to {
-    left: var(--arrivee, 0);
-  }
-}
-.duel-course {
-  animation: duel-course 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.duel-caret {
-  animation: duel-caret 0.9s step-end infinite;
-}
-
-.duel-crown {
-  animation: duel-crown 1.6s ease-in-out infinite;
-}
-
-.duel-bubble {
-  animation: duel-bubble 0.5s cubic-bezier(0.22, 1.2, 0.36, 1) both;
-}
-
-.duel-stake {
-  animation: duel-stake 0.55s cubic-bezier(0.22, 1.4, 0.36, 1) both;
-}
-
-.duel-halo {
-  animation: duel-halo 0.85s ease-out;
-}
 
 /* Overlaid on the correct answer, so the sweep doesn't tint the text. */
 .duel-sweep::after {
@@ -1381,23 +1205,14 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   .duel-shake,
   .duel-pulse,
   .duel-bar,
-  .duel-bubble,
-  .duel-stake,
-  .duel-halo,
   .duel-sweep::after,
   .duel-curtain,
   .duel-from-left,
   .duel-from-right,
   .duel-slam,
-  .duel-draw,
-  .duel-track-fill,
-  .duel-marker,
-  .duel-course,
   .duel-foulee,
   .duel-arrivee,
   .duel-tete--posee,
-  .duel-caret,
-  .duel-crown,
   .candy-rays,
   .candy-joker,
   .candy-blob,
@@ -1411,7 +1226,6 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   .duel-wash i,
   .duel-wash::after,
   .duel-wobble,
-  .duel-drift,
   .duel-flash,
   .duel-capsule {
     animation: none;
@@ -1545,17 +1359,6 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   50% {
     box-shadow: 0 0 0 11px color-mix(in srgb, var(--candy-magic) 9%, transparent);
   }
-}
-
-/* Le bloc qu'on a CLIQUÉ, et dont le panneau montre tous les réglages.
-   Doré et continu, là où la visée au survol est magenta et respire : l'un dit
-   « voilà ce que ce curseur touche » et passe avec le curseur, l'autre dit
-   « c'est ça que tu règles » et reste. Les confondre ferait douter de ce qu'on
-   a sous la main. */
-.banc-choisi {
-  outline: 3px dashed var(--candy-gold);
-  outline-offset: 5px;
-  border-radius: 14px;
 }
 
 /* Le segment de piste que le curseur survolé allonge ou raccourcit. */
@@ -2007,127 +1810,6 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   }
 }
 
-@keyframes royale-bond {
-  0% {
-    translate: 0 0;
-  }
-  42% {
-    translate: 0 -0.55rem;
-  }
-  100% {
-    translate: 0 0;
-  }
-}
-
-/* Heurtée : elle encaisse sur son ANCIENNE terrasse, puis descend d'un cran et
-   s'écrase à l'atterrissage. `--royale-saut` porte la hauteur d'une terrasse,
-   posée par le composant : elle change avec le palier, donc elle ne peut pas
-   être écrite ici. */
-@keyframes royale-heurt {
-  0% {
-    translate: 0 var(--royale-saut, -170px);
-    scale: 1;
-  }
-  10% {
-    translate: -0.6rem var(--royale-saut, -170px);
-    scale: 1.18;
-  }
-  22% {
-    translate: 0.5rem var(--royale-saut, -170px);
-    scale: 1.08;
-  }
-  33% {
-    translate: -0.26rem var(--royale-saut, -170px);
-    scale: 1.03;
-  }
-  44% {
-    translate: 0 var(--royale-saut, -170px);
-    scale: 1;
-  }
-  68% {
-    translate: 0 -2px;
-    scale: 1.06;
-  }
-  82% {
-    translate: 0 0;
-    scale: 0.94;
-  }
-  100% {
-    translate: 0 0;
-    scale: 1;
-  }
-}
-
-/* La dernière vie : elle encaisse là où elle est, se soulève d'un souffle, puis
-   QUITTE L'ÉCRAN PAR LE BAS.
-   ---------------------------------------------------------------------------
-   AUCUN FONDU. Une figure qui s'efface pendant qu'elle tombe ne tombe pas :
-   elle disparaît, et le mouvement ne raconte plus rien. L'opacité tient donc à
-   1 sur tout le trajet et ne passe à 0 qu'à la toute dernière image — à
-   118 vh, c'est-à-dire déjà hors du cadre, là où personne ne peut la voir
-   changer.
-
-   Ce dernier cran existe pour une seule raison : l'état d'arrivée d'une sortie
-   est l'ABSENCE, écrite en clair dans le balisage, et c'est ce que
-   `prefers-reduced-motion` doit montrer. Sans lui, l'animation retirée
-   laisserait la figure en place, bien visible.
-
-   La distance est en `vh` et non en `rem` : une figure de la terrasse du haut
-   sur un grand écran n'avait pas assez de course pour sortir du cadre. */
-@keyframes royale-sortie {
-  0% {
-    translate: 0 0;
-    rotate: 0deg;
-    scale: 1;
-    opacity: 1;
-  }
-  7% {
-    translate: -0.6rem 0;
-    scale: 1.18;
-    opacity: 1;
-  }
-  16% {
-    translate: 0.5rem 0;
-    scale: 1.08;
-    opacity: 1;
-  }
-  27% {
-    translate: 0 -1.2rem;
-    scale: 1.16;
-    opacity: 1;
-  }
-  40% {
-    translate: 0 0.4rem;
-    scale: 0.98;
-    opacity: 1;
-  }
-  55% {
-    translate: 0 6rem;
-    rotate: -9deg;
-    scale: 0.98;
-    opacity: 1;
-  }
-  99% {
-    translate: 0 118vh;
-    rotate: -22deg;
-    scale: 0.92;
-    opacity: 1;
-  }
-  99.9% {
-    translate: 0 120vh;
-    rotate: -22deg;
-    scale: 0.92;
-    opacity: 0;
-  }
-  /* Absente, et revenue à sa place : voir lib/chutes.test.ts. */
-  100% {
-    translate: 0 0;
-    rotate: 0deg;
-    scale: 1;
-    opacity: 0;
-  }
-}
-
 /* Le cœur qu'on vient de perdre : il gonfle, puis se brise et s'en va. */
 @keyframes royale-brise {
   0% {
@@ -2158,20 +1840,6 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   }
 }
 
-.royale-anneau {
-  animation: royale-anneau 0.34s cubic-bezier(0.3, 1.6, 0.5, 1) both;
-}
-.royale-bond {
-  animation: royale-bond 0.42s cubic-bezier(0.3, 1.5, 0.5, 1) both;
-}
-.royale-heurt {
-  animation: royale-heurt 0.95s cubic-bezier(0.35, 1.25, 0.5, 1) both;
-}
-.royale-sortie {
-  /* Plus lente qu'avant, et bornée par `REPOS_APRES_BALAYAGE_MS` : la grille
-     ne se démonte pas avant que la dernière chute soit finie. */
-  animation: royale-sortie 1.9s cubic-bezier(0.45, 0, 0.75, 1) both;
-}
 /* 0,7 s et non 0,5 : une règle plus bas l'allongeait en silence, et c'est elle
    qu'on voyait. La place laissée vide, `.royale-trou`, vit avec les colonnes. */
 .royale-brise {
@@ -2184,36 +1852,16 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 /* ---------------------------------------------------------------------------
    La révélation de la bonne réponse.
    ---------------------------------------------------------------------------
-   Même règle : la tuile juste est dessinée verte, la coche dessinée tracée, les
-   parts dessinées à leur largeur. Sans mouvement, tout est déjà lisible.
+   Même règle : la coche dessinée tracée, les parts dessinées à leur largeur.
+   Sans mouvement, tout est déjà lisible. Les tuiles qui s'inondaient de vert,
+   se levaient et s'éteignaient appartenaient à la révélation d'avant la 0.53,
+   et sont parties avec elle.
    --------------------------------------------------------------------------- */
-
-/* Le vert inonde la tuile de gauche à droite. */
-@keyframes royale-flot {
-  from {
-    scale: 0 1;
-  }
-}
-
-/* La tuile juste se soulève jusqu'à son échelle d'arrivée, écrite en clair. */
-@keyframes royale-leve {
-  from {
-    scale: 1;
-  }
-}
 
 /* La coche se trace, comme `duel-trace` trace la courbe des scores. */
 @keyframes royale-coche {
   from {
     stroke-dashoffset: 40;
-  }
-}
-
-/* Les tuiles fausses s'éteignent. */
-@keyframes royale-eteint {
-  from {
-    opacity: 1;
-    filter: none;
   }
 }
 
@@ -2246,39 +1894,13 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   }
 }
 
-.royale-flot {
-  transform-origin: left center;
-  animation: royale-flot 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) 0.15s both;
-}
-.royale-leve {
-  animation: royale-leve 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) 0.15s both;
-}
-.royale-coche {
-  animation: royale-coche 0.4s ease-out 0.38s both;
-}
-.royale-eteint {
-  animation: royale-eteint 0.25s ease-out both;
-}
-.royale-part {
-  transform-origin: left center;
-  animation: royale-part 0.5s cubic-bezier(0.3, 1.3, 0.5, 1) 0.58s both;
-}
 .royale-tressaut {
   animation: royale-tressaut 0.42s ease-out 0.3s both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .royale-anneau,
-  .royale-bond,
-  .royale-heurt,
-  .royale-sortie,
   .royale-brise,
   .royale-eclair,
-  .royale-flot,
-  .royale-leve,
-  .royale-coche,
-  .royale-eteint,
-  .royale-part,
   .royale-tressaut {
     animation: none;
   }

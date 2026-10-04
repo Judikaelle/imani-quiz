@@ -30,7 +30,7 @@ import { ExplicationSaillante } from "@/components/quiz/explication-saillante";
 import { explicationCourte } from "@/lib/quiz/explication";
 import { tailleDEnonce, tailleDeProposition } from "@/lib/quiz/typo";
 import type { EtatSolo } from "@/lib/solo/queries";
-import { shuffled } from "@/lib/quiz/queries";
+import { melange } from "@/lib/quiz/melange";
 
 /**
  * Une séance d'entraînement.
@@ -80,7 +80,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
   // Mélangées par question : l'ordre du corpus place souvent la bonne réponse
   // en tête, et une séance entière la donnerait au premier bouton.
   const propositions = useMemo(
-    () => (etat.question?.choices ? shuffled(etat.question.choices) : []),
+    () => (etat.question?.choices ? melange(etat.question.choices) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- remélanger sur la question, pas sur chaque rendu
     [questionId],
   );

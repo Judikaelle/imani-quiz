@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 /**
@@ -23,7 +23,8 @@ import { join } from "node:path";
  * la production était revenue en arrière toute seule. Un déploiement demandé à
  * la main, une fois, ne court contre personne.
  */
-const HOOK = readFileSync(join(import.meta.dirname, "..", "..", ".githooks", "pre-push"), "utf8");
+const RACINE = join(import.meta.dirname, "..", "..");
+const HOOK = readFileSync(join(RACINE, ".githooks", "pre-push"), "utf8");
 
 /**
  * Ce que le script FAIT, sans ce qu'il raconte.
@@ -38,11 +39,15 @@ const EXECUTE = HOOK.split("\n")
 
 /** Ce qui doit tourner avant qu'une poussée ne parte, et la commande qui le fait. */
 const ETAPES: [string, RegExp][] = [
+  // Ce que les étapes suivantes lisent est le disque ; ce qui part, les
+  // commits. Sans elle, un fichier oublié dans `git add` passait au vert.
+  ["l'arbre de travail", /git status --porcelain/],
   ["l'identité des commits", /run identite/],
   ["le lint", /run lint/],
   ["les tests unitaires", /executer test/],
   ["la construction et le typage", /run build/],
-  ["les parcours de bout en bout", /run e2e/],
+  // `e2e:porte` et non `e2e` : voir PORTE dans playwright.config.ts.
+  ["les parcours de bout en bout, sous la porte", /run e2e:porte\b/],
 ];
 
 describe("le garde d'avant poussée", () => {
@@ -65,5 +70,45 @@ describe("le garde d'avant poussée", () => {
     // Une invocation commence la ligne ; le message de fin, lui, nomme la
     // commande pour qui vient de pousser — c'est le bon endroit pour la dire.
     assert.doesNotMatch(EXECUTE, /^\s*(executer run deployer|npm run deployer|npx .*vercel|vercel deploy)/m);
+  });
+});
+
+describe("la porte des parcours", () => {
+  const PAQUET = JSON.parse(readFileSync(join(RACINE, "package.json"), "utf8")) as { scripts: Record<string, string> };
+  const CONFIG = readFileSync(join(RACINE, "playwright.config.ts"), "utf8");
+
+  it("pose PORTE, que la configuration lit", () => {
+    assert.match(PAQUET.scripts["e2e:porte"] ?? "", /\bPORTE=1 playwright test\b/);
+    assert.match(CONFIG, /const PORTE = !!process\.env\.PORTE;/);
+  });
+
+  it("refuse un serveur déjà levé au lieu de jouer contre lui", () => {
+    // Le hook validait sinon la poussée sur le code de quelqu'un d'autre :
+    // celui d'un agent dans son propre arbre, ou une construction d'hier.
+    assert.match(CONFIG, /reuseExistingServer: !PORTE,/);
+  });
+
+  it("refuse un .only, et s'arrête avant d'avoir tout attendu", () => {
+    assert.match(CONFIG, /forbidOnly: PORTE,/);
+    assert.match(CONFIG, /maxFailures: PORTE \? \d+ : 0,/);
+    assert.match(CONFIG, /actionTimeout: [\d_]+,/);
+  });
+
+  it("aucun parcours ne garde de .only", () => {
+    // Un `.only` commité réduisait la porte à un parcours, affiché en vert.
+    // `forbidOnly` le refuse sous la porte ; ce test le dit dès `npm test`.
+    const dossier = join(RACINE, "e2e");
+    const fautifs = readdirSync(dossier)
+      .filter((nom) => nom.endsWith(".ts"))
+      .flatMap((nom) =>
+        readFileSync(join(dossier, nom), "utf8")
+          .split("\n")
+          .flatMap((ligne, i) => (/\b(test|describe)(\.\w+)*\.only\(/.test(ligne) ? [`e2e/${nom}:${i + 1}`] : [])),
+      );
+    assert.deepEqual(fautifs, []);
+  });
+
+  it("reprend la construction du hook au lieu d'en refaire une", () => {
+    assert.match(PAQUET.scripts["e2e:serveur"] ?? "", /^\(test -n "\$PORTE" \|\| next build\) && next start\b/);
   });
 });

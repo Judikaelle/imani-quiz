@@ -35,7 +35,6 @@ function derniereImage(nom: string): string {
 }
 
 const CHUTES: Record<string, RegExp> = {
-  "royale-sortie": /translate:\s*0 0;/,
   "royale-sortie-lente": /translate:\s*0 0;/,
   "royale-fantome": /translate:\s*0 0;/,
   "saignee-goutte": /translate:\s*0 0;/,

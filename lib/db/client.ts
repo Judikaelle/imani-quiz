@@ -1,11 +1,13 @@
 import { createClient } from "@libsql/client";
 import { drizzle } from "drizzle-orm/libsql";
+import { adresseDeLaBaseDeJeu } from "./cible";
 import * as schema from "./schema";
 
 export type DrizzleDb = ReturnType<typeof drizzle<typeof schema>>;
 
 // Tricky Quiz has no multi-tenant story like Hyphe (its sibling app, whose
-// schema.ts this is a verbatim copy of): every duel is arbitrated on the
+// schema.ts this one started as a copy of — reduced since to the content
+// tables Tricky Quiz reads or writes): every duel is arbitrated on the
 // same single Turso database — the one Hyphe's own getDuelDb() already
 // hardcodes to Pierre's account — regardless of which of the two players is
 // making the request. So unlike Hyphe's per-user connection pool
@@ -52,13 +54,16 @@ export function getDb(): DrizzleDb {
  * étrangère ne traverse — c'est ce qui permet deux connexions sans réécrire
  * une seule requête.
  *
- * Sans TURSO_DUEL_DATABASE_URL, on retombe sur la base de contenu, c'est-à-dire
- * exactement le comportement d'avant le découpage. La couture peut donc être
- * livrée avant que les données ne bougent, et le basculement se fait en posant
- * une variable d'environnement plutôt qu'en déployant.
+ * Sans TURSO_DUEL_DATABASE_URL, on retombe sur la base de contenu — mais pour
+ * un fichier local seulement : c'est le démarrage rapide du README, qui n'en
+ * déclare qu'une. Sur une base de contenu distante, le repli écrivait les
+ * parties dans la base de Hyphe, sans rien dire ; il lève maintenant une
+ * erreur qui dit quoi faire (lib/db/cible.ts).
  */
 export function getDuelDb(): DrizzleDb {
-  const url = process.env.TURSO_DUEL_DATABASE_URL;
-  if (!url) return getDb();
+  const url = adresseDeLaBaseDeJeu(process.env);
+  // Le repli, local par construction : adresseDeLaBaseDeJeu a levé sinon. Ni
+  // l'une ni l'autre déclarée : getDb() dit laquelle manque.
+  if (!url || !process.env.TURSO_DUEL_DATABASE_URL) return getDb();
   return connect(url, process.env.TURSO_DUEL_AUTH_TOKEN ?? process.env.TURSO_AUTH_TOKEN);
 }

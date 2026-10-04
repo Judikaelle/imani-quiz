@@ -9,6 +9,7 @@
  *
  * Idempotent : relancé, il ne duplique rien.
  */
+import { exigerUneBaseLocale } from "@/lib/db/cible";
 import { getDb } from "@/lib/db/client";
 import { document, documentType, entityType, quizQuestion } from "@/lib/db/schema";
 
@@ -19,6 +20,8 @@ const THEMES = [
 ];
 
 async function main() {
+  // Des questions fabriquées n'ont rien à faire dans la base de Hyphe.
+  exigerUneBaseLocale(process.env.TURSO_DATABASE_URL, "Semis des parcours");
   const db = getDb();
   for (const theme of THEMES) {
     const typeId = `type-${theme.slug}`;

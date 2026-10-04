@@ -94,3 +94,25 @@ describe("purgerVieillesParties", () => {
     assert.ok(await existe.partie(recent.id), "un salon de moins de trente jours reste");
   });
 });
+
+describe("les clés étrangères réelles de la base de jeu", () => {
+  it("partie.match_id n'a pas la cascade que le schéma déclare", async () => {
+    // Venue par ALTER TABLE … REFERENCES, sans ON DELETE (migration 0008) : la
+    // base est en NO ACTION, quoi que dise schema.ts — et drizzle-kit, qui
+    // croit la cascade en place, ne produira jamais de correctif. La rétablir
+    // demande de reconstruire la table, donc l'accord de Pierre. D'ici là, un
+    // match ne s'efface qu'après ses manches, comme le fait la purge.
+    const base = client();
+    const cles = await base.execute("pragma foreign_key_list(partie)");
+    base.close();
+    assert.equal(cles.rows.find((r) => r.from === "match_id")?.on_delete, "NO ACTION");
+  });
+
+  it("sont appliquées par un client libsql neuf", async () => {
+    // Le commentaire de purge.ts affirmait l'inverse.
+    const base = client();
+    const r = await base.execute("pragma foreign_keys");
+    base.close();
+    assert.equal(Number(r.rows[0].foreign_keys), 1);
+  });
+});

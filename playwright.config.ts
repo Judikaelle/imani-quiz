@@ -2,6 +2,30 @@ import { defineConfig, devices } from "@playwright/test";
 import { E2E_ENV } from "./e2e/env";
 
 /**
+ * La porte : `npm run e2e:porte`, que lance le hook d'avant poussée.
+ *
+ * Ce qui change sous elle, et seulement sous elle — pendant qu'on travaille,
+ * garder un serveur levé, viser un fichier ou glisser un `.only` restent
+ * permis :
+ *
+ * - **un serveur déjà levé sur le port est refusé** au lieu d'être réutilisé.
+ *   Le hook jouait sinon ses parcours contre le code de quelqu'un d'autre :
+ *   celui d'un agent qui travaille dans son propre arbre, ou la construction
+ *   d'hier restée ouverte — et validait la poussée sur ce code-là ;
+ * - **la construction est celle du hook**, faite à l'étape d'avant : le
+ *   serveur des parcours en refaisait une seconde (voir `e2e:serveur`). Aucune
+ *   page n'est précalculée à partir d'une base, donc construire avec ou sans
+ *   l'environnement des parcours rend le même résultat ;
+ * - **un `.only` oublié échoue**, au lieu de réduire la porte à un parcours
+ *   affiché en vert ;
+ * - **dix échecs arrêtent tout** : une régression large — un libellé de
+ *   connexion changé — faisait attendre chaque parcours jusqu'à sa limite, et
+ *   bloquait la poussée des heures pour une erreur visible dès la première
+ *   minute.
+ */
+const PORTE = !!process.env.PORTE;
+
+/**
  * Les parcours de bout en bout.
  *
  * Les tests unitaires vérifient des décisions ; ceux-ci vérifient qu'on peut
@@ -60,13 +84,20 @@ export default defineConfig({
    * fait autre chose en même temps. C'est ce qui justifie la reprise
    * ci-dessous.
    *
+   * « Aucun parcours ne rejoint une partie sans code » n'était plus vrai : le
+   * premier du Multijoueur le faisait, et pouvait atterrir dans le salon que
+   * l'autre moteur ouvrait au même moment sous le même hôte. Il rejoint
+   * maintenant avec le code ; le chemin sans code se vérifie contre une vraie
+   * base, dans lib/multi/salle-jeu.test.ts.
+   *
    * `fullyParallel` reste faux : le parallélisme est au fichier, et les
    * parcours d'un même fichier gardent leur ordre — plusieurs racontent une
    * suite, jouer puis relire ce qu'on a joué.
    */
   workers: 3,
   fullyParallel: false,
-  forbidOnly: false,
+  forbidOnly: PORTE,
+  maxFailures: PORTE ? 10 : 0,
   /**
    * Une reprise, comme l'intégration continue en accordait.
    *
@@ -93,8 +124,8 @@ export default defineConfig({
     /*
      * La chronologie d'un échec, pas son film.
      *
-     * `retain-on-failure` ENREGISTRE pour les cent soixante-deux exécutions et
-     * ne jette qu'après coup : le screencast est donc payé sur chaque parcours
+     * `retain-on-failure` ENREGISTRE pour chaque exécution et ne jette
+     * qu'après coup : le screencast est donc payé sur chaque parcours
      * vert. Les instantanés du DOM et le journal des actions restent — c'est
      * ce dont les enquêtes de ce dépôt se sont servies, jamais des images.
      */
@@ -103,6 +134,13 @@ export default defineConfig({
     // vidéo par parcours raté coûterait des dizaines de mégaoctets sur le
     // poste, là où la CI les jetait après coup.
     video: "off",
+    /*
+     * Une action sur un élément absent attendait la limite du test — deux
+     * minutes et demie, davantage pour les parcours qui la relèvent. Les
+     * attentes longues voulues ont leur propre délai (`toBeVisible({ timeout
+     * })`, `expect.poll`) : ce plafond ne vise que l'action qui ne trouve rien.
+     */
+    actionTimeout: 30_000,
   },
   /**
    * Les deux moteurs, et pas seulement celui qui arrange.
@@ -140,11 +178,16 @@ export default defineConfig({
     // un schéma qui vient de changer donnait un serveur tout neuf devant une
     // base d'hier — et chaque parcours attendait son écran deux minutes et
     // demie avant de renoncer, sans que rien ne dise pourquoi.
-    command: "npm run e2e:migrer && npm run e2e:serveur",
+    //
+    // Et la base repart de zéro d'abord (voir lib/depot/vider-e2e.ts) : elle
+    // cumulait les parties de chaque poussée, et trois parcours passaient sur
+    // cet historique plutôt que sur ce qu'ils venaient de jouer.
+    command: "npm run e2e:vider && npm run e2e:migrer && npm run e2e:serveur",
     url: "http://127.0.0.1:3210",
-    // On réutilise un serveur déjà debout : pendant qu'on travaille, en
-    // relancer un à chaque essai coûterait une construction complète.
-    reuseExistingServer: true,
+    // On réutilise un serveur déjà debout pendant qu'on travaille : en relancer
+    // un à chaque essai coûterait une construction complète. Jamais sous la
+    // porte — voir PORTE en tête de fichier.
+    reuseExistingServer: !PORTE,
     timeout: 180_000,
     env: { ...E2E_ENV, PORT: "3210" },
   },
