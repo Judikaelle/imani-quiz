@@ -74,7 +74,14 @@ function RoyaleCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
     setError(null);
     startTransition(async () => {
       try {
-        const { id } = await creerPartieAction({ timerSeconds, theme, bots, mode: "royale", viesInitiales: vies });
+        const cree = await creerPartieAction({ timerSeconds, theme, bots, mode: "royale", viesInitiales: vies });
+        if ("refus" in cree) {
+          // Le quota des comptes de démonstration (lib/securite/quota.ts) :
+          // un refus qui se dit, pas une panne.
+          setError(cree.refus);
+          return;
+        }
+        const { id } = cree;
         router.push(`/royale/${id}`, { transitionTypes: [NAV_FORWARD] });
       } catch {
         setError("Aucune question disponible pour ce thème — essaie un autre réglage.");

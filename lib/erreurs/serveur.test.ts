@@ -14,6 +14,9 @@ import { useTestDb } from "@/lib/test-support/db";
  * La cause, « no such column », n'était écrite nulle part où l'on regarde.
  */
 process.env.AUTH_SECRET = "secret-des-tests-du-journal";
+// Une session n'est valable que tant que son compte figure au roster
+// (lib/auth/session.ts) : celui de « pierre » doit donc exister ici.
+process.env.AUTH_USERS = JSON.stringify([{ username: "pierre", passwordHash: "aa:bb", dbUrl: "", dbToken: "" }]);
 
 const REQUETE: RequeteEnErreur = {
   path: "/api/royale/abc-123?tour=4",

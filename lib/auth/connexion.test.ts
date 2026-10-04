@@ -1,0 +1,107 @@
+import assert from "node:assert/strict";
+import { after, before, describe, it } from "node:test";
+import type { DrizzleDb } from "@/lib/db/client";
+import { tentative } from "@/lib/db/schema";
+import { useTestDb } from "@/lib/test-support/db";
+import { IDENTIFIANTS_INCORRECTS, TROP_D_ESSAIS, verifierConnexion } from "./connexion";
+import { hashPassword } from "./session";
+
+/**
+ * La connexion, avant le cookie : qui passe, et à partir de quand on refuse.
+ *
+ * Elle vérifiait un mot de passe à chaque appel, sans compteur ni délai, sur
+ * la seule adresse ouverte sans session — et les noms des comptes s'affichent
+ * en jeu. Un dictionnaire ne coûtait qu'un scrypt par essai.
+ */
+const BON = "le-bon-mot-de-passe";
+let db: DrizzleDb;
+let cleanup: () => void;
+before(async () => {
+  ({ db, cleanup } = await useTestDb());
+  process.env.AUTH_USERS = JSON.stringify([
+    { username: "pierre", passwordHash: hashPassword(BON), dbUrl: "", dbToken: "" },
+    { username: "tony", passwordHash: hashPassword(BON), dbUrl: "", dbToken: "" },
+    { username: "demo", passwordHash: hashPassword(BON), dbUrl: "", dbToken: "" },
+  ]);
+});
+after(() => cleanup());
+
+const viderLesTentatives = () => db.delete(tentative).run();
+
+describe("verifierConnexion", () => {
+  it("laisse passer le bon mot de passe", async () => {
+    await viderLesTentatives();
+    const v = await verifierConnexion({ identifiant: "pierre", motDePasse: BON, adresse: "203.0.113.7" });
+    assert.equal(v.ok, true);
+  });
+
+  it("refuse le onzième essai d'une adresse, même avec le bon mot de passe", async () => {
+    await viderLesTentatives();
+    const adresse = "203.0.113.8";
+    for (let i = 0; i < 10; i++) {
+      const v = await verifierConnexion({ identifiant: "tony", motDePasse: `essai-${i}`, adresse });
+      assert.deepEqual(v, { ok: false, erreur: IDENTIFIANTS_INCORRECTS });
+    }
+    assert.deepEqual(await verifierConnexion({ identifiant: "tony", motDePasse: BON, adresse }), { ok: false, erreur: TROP_D_ESSAIS });
+    // Une autre adresse n'est pas concernée.
+    assert.equal((await verifierConnexion({ identifiant: "tony", motDePasse: BON, adresse: "198.51.100.1" })).ok, true);
+  });
+
+  it("compte aussi les essais sur un identifiant qui n'existe pas", async () => {
+    // Sans quoi on essaierait les noms à volonté, puis les mots de passe.
+    await viderLesTentatives();
+    const adresse = "203.0.113.9";
+    for (let i = 0; i < 10; i++) await verifierConnexion({ identifiant: `inconnu-${i}`, motDePasse: "x", adresse });
+    assert.deepEqual(await verifierConnexion({ identifiant: "pierre", motDePasse: BON, adresse }), { ok: false, erreur: TROP_D_ESSAIS });
+  });
+
+  it("bloque un compte nommé visé depuis beaucoup d'adresses", async () => {
+    await viderLesTentatives();
+    for (let i = 0; i < 30; i++) {
+      await verifierConnexion({ identifiant: "pierre", motDePasse: `essai-${i}`, adresse: `192.0.2.${i}` });
+    }
+    assert.deepEqual(await verifierConnexion({ identifiant: "pierre", motDePasse: BON, adresse: "192.0.2.200" }), {
+      ok: false,
+      erreur: TROP_D_ESSAIS,
+    });
+  });
+
+  it("ne bloque pas le compte de démonstration pour tous à cause d'un seul", async () => {
+    // Il est partagé : seule l'adresse qui se trompe est retenue.
+    await viderLesTentatives();
+    for (let i = 0; i < 30; i++) {
+      await verifierConnexion({ identifiant: "demo", motDePasse: `essai-${i}`, adresse: `192.0.2.${i}`, prenom: "Léa" });
+    }
+    const v = await verifierConnexion({ identifiant: "demo", motDePasse: BON, adresse: "198.51.100.2", prenom: "Noé" });
+    assert.equal(v.ok, true);
+  });
+
+  it("ne compte rien quand l'adresse est inconnue et le compte de démonstration", async () => {
+    // Le poste de développement et les parcours : aucune adresse, des dizaines
+    // de connexions à la minute.
+    await viderLesTentatives();
+    for (let i = 0; i < 12; i++) await verifierConnexion({ identifiant: "demo", motDePasse: "faux", adresse: null, prenom: "Léa" });
+    assert.equal((await verifierConnexion({ identifiant: "demo", motDePasse: BON, adresse: null, prenom: "Léa" })).ok, true);
+  });
+});
+
+describe("le prénom d'un compte de démonstration", () => {
+  it("ne peut pas être celui d'un compte du jeu, quelle que soit sa graphie", async () => {
+    // La grille et le classement montraient deux « Pierre », sans moyen de
+    // savoir lequel était le développeur.
+    await viderLesTentatives();
+    for (const prenom of ["PIERRE", "Piérre", " tony "]) {
+      const v = await verifierConnexion({ identifiant: "demo", motDePasse: BON, adresse: null, prenom });
+      assert.equal(v.ok, false, `« ${prenom} » est passé`);
+    }
+  });
+
+  it("ne peut pas imiter un bot", async () => {
+    const v = await verifierConnexion({ identifiant: "demo", motDePasse: BON, adresse: null, prenom: "🤖 Bip" });
+    assert.equal(v.ok, false);
+  });
+
+  it("reste libre sinon", async () => {
+    assert.equal((await verifierConnexion({ identifiant: "demo", motDePasse: BON, adresse: null, prenom: "Pierrette" })).ok, true);
+  });
+});

@@ -65,7 +65,7 @@ export function DuelMatchCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
     setError(null);
     startTransition(async () => {
       try {
-        const { id } = await createDuelMatchAction({
+        const cree = await createDuelMatchAction({
           maxRounds,
           roundQuestions,
           mode,
@@ -74,6 +74,13 @@ export function DuelMatchCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
           themeMode,
           themes: Array.from({ length: maxRounds }, (_, i) => roundThemes[i] ?? RANDOM_THEME),
         });
+        if ("refus" in cree) {
+          // Le quota des comptes de démonstration (lib/securite/quota.ts) :
+          // un refus qui se dit, pas une panne.
+          setError(cree.refus);
+          return;
+        }
+        const { id } = cree;
         router.push(`/duel/match/${id}`, { transitionTypes: [NAV_FORWARD] });
       } catch {
         setError("Aucune question disponible — essaie un autre réglage.");

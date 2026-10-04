@@ -9,7 +9,7 @@ import { deroulerLaCarte, duelContreLeBot, jouerJusquAuProjecteur, porteDuProjec
  * suite au vert — c'est arrivé, et ça ne s'est vu qu'en jouant.
  */
 test("un duel contre le bot se joue jusqu'au tableau des résultats", async ({ page }) => {
-  await seConnecter(page, "Pierre");
+  await seConnecter(page, "Pia");
   await duelContreLeBot(page);
 
   // Le salon. Pas de code à partager ici : contre le bot il n'y a personne à
@@ -36,7 +36,7 @@ test("un duel contre le bot se joue jusqu'au tableau des résultats", async ({ p
 });
 
 test("l'énoncé s'installe avant que les propositions arrivent", async ({ page }) => {
-  await seConnecter(page, "Pierre");
+  await seConnecter(page, "Pia");
   await duelContreLeBot(page);
   await page.getByRole("button", { name: "Je suis en place" }).click();
 
@@ -74,7 +74,7 @@ test("les matières se cochent dans une liste, plusieurs à la fois", async ({ p
 });
 
 test("l'espace fait avancer le projecteur, sans viser de bouton", async ({ page }) => {
-  await seConnecter(page, "Pierre");
+  await seConnecter(page, "Pia");
   await duelContreLeBot(page);
   await page.getByRole("button", { name: "Je suis en place" }).click();
   await jouerJusquAuProjecteur(page);
@@ -231,7 +231,7 @@ test("le journal des erreurs se rend, vide ou rempli", async ({ page }) => {
   // Volontairement indépendant du duel précédent : un parcours qui dépend de
   // ce qu'un autre a laissé derrière lui échoue pour la mauvaise raison dès
   // qu'on le joue seul.
-  await seConnecter(page, "Pierre");
+  await seConnecter(page, "Pia");
   await page.goto("/duel/erreurs");
   await expect(page.getByRole("heading", { name: "Mes erreurs" })).toBeVisible();
   const filtres = page.getByRole("button", { name: /^Toutes/ });
@@ -241,7 +241,7 @@ test("le journal des erreurs se rend, vide ou rempli", async ({ page }) => {
 
 test("passé le chrono, la question reste ouverte et la saignée court", async ({ page }) => {
   test.slow();
-  await seConnecter(page, "Pierre");
+  await seConnecter(page, "Pia");
   await duelContreLeBot(page);
   await page.getByRole("button", { name: "Je suis en place" }).click();
 
@@ -277,7 +277,7 @@ test("passé le chrono, la question reste ouverte et la saignée court", async (
  * certitude sur une réponse qui n'existait pas en base.
  */
 test("une réponse perdue en route ne verrouille pas les suivantes", async ({ page }) => {
-  await seConnecter(page, "Pierre");
+  await seConnecter(page, "Pia");
   await duelContreLeBot(page);
   await page.getByRole("button", { name: "Je suis en place" }).click();
   const proposition = page.getByTestId("proposition").first();
@@ -322,7 +322,7 @@ test("une réponse perdue en route ne verrouille pas les suivantes", async ({ pa
  * pour nommer.
  */
 test("une salle qui n'arrive pas le dit, au lieu de charger dans le vide", async ({ page }) => {
-  await seConnecter(page, "Pierre");
+  await seConnecter(page, "Pia");
   await duelContreLeBot(page);
 
   // On coupe le sondage, puis on rouvre la salle : l'état repart de zéro et
@@ -342,7 +342,7 @@ test("une salle qui n'arrive pas le dit, au lieu de charger dans le vide", async
  * tenté de faire. Le nom du geste vaut mieux que la trace d'un chunk minifié.
  */
 test("un geste qui n'arrive pas est nommé dans le journal", async ({ page }) => {
-  await seConnecter(page, "Pierre");
+  await seConnecter(page, "Pia");
   await duelContreLeBot(page);
 
   const signalements: string[] = [];
@@ -375,7 +375,7 @@ test("un geste qui n'arrive pas est nommé dans le journal", async ({ page }) =>
  * d'autre.
  */
 test("quitter demande confirmation avant d'emporter la partie", async ({ page }) => {
-  await seConnecter(page, "Pierre");
+  await seConnecter(page, "Pia");
   await duelContreLeBot(page);
   await page.getByRole("button", { name: "Je suis en place" }).click();
   await expect(page.getByTestId("proposition").first()).toBeEnabled({ timeout: 40_000 });
@@ -405,7 +405,7 @@ test("quitter demande confirmation avant d'emporter la partie", async ({ page })
  * dans le jeu ne le disait.
  */
 test("le salon explique comment on marque des points", async ({ page }) => {
-  await seConnecter(page, "Pierre");
+  await seConnecter(page, "Pia");
   await duelContreLeBot(page);
 
   await page.getByRole("button", { name: /Comment on marque des points/ }).click();
@@ -454,7 +454,7 @@ test("le projecteur enchaîne ses cartes quand on le lui demande", async ({ page
       /* stockage refusé : le parcours joue au rythme normal, et prend son temps */
     }
   });
-  await seConnecter(page, "Pierre");
+  await seConnecter(page, "Pia");
   await duelContreLeBot(page);
   await page.getByRole("button", { name: "Je suis en place" }).click();
   await jouerJusquAuProjecteur(page, 5);
@@ -490,7 +490,7 @@ test("le projecteur enchaîne ses cartes quand on le lui demande", async ({ page
  * il garde maintenant son contraire.
  */
 test("les fenêtres se ferment par une croix, et le jeu commence en haut", async ({ page }) => {
-  await seConnecter(page, "Pierre");
+  await seConnecter(page, "Pia");
   await duelContreLeBot(page);
 
   await page.getByRole("button", { name: /Comment on marque des points/ }).click();

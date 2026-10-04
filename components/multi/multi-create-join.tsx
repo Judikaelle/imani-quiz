@@ -140,7 +140,14 @@ export function MultiCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
     setError(null);
     startTransition(async () => {
       try {
-        const { id } = await creerPartieAction({ count, timerSeconds, theme, bots });
+        const cree = await creerPartieAction({ count, timerSeconds, theme, bots });
+        if ("refus" in cree) {
+          // Le quota des comptes de démonstration (lib/securite/quota.ts) :
+          // un refus qui se dit, pas une panne.
+          setError(cree.refus);
+          return;
+        }
+        const { id } = cree;
         router.push(`/multi/${id}`, { transitionTypes: [NAV_FORWARD] });
       } catch {
         setError("Aucune question disponible pour ce thème — essaie un autre réglage.");

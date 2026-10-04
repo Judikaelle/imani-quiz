@@ -1,29 +1,31 @@
 "use server";
 
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { verifierConnexion } from "@/lib/auth/connexion";
 import { DEMO_LOGIN_USERNAME, makeDemoIdentity } from "@/lib/auth/demo";
 import { cheminDeRetour } from "@/lib/auth/retour";
-import { createSessionToken, findUser, SESSION_COOKIE_NAME, verifyPassword } from "@/lib/auth/session";
-
-const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 90; // matches SESSION_TTL_MS in lib/auth/session.ts
+import { createSessionToken, dureeDeSessionMs, SESSION_COOKIE_NAME } from "@/lib/auth/session";
+import { adresseDe } from "@/lib/securite/limites";
 
 export async function login(username: string, password: string, next: string, displayName?: string) {
-  const user = findUser(username);
-  if (!user || !verifyPassword(password, user.passwordHash)) {
-    return { error: "Identifiant ou mot de passe incorrect." };
-  }
+  // Le mot de passe, la limite d'essais et le prénom d'invité se décident
+  // dans lib/auth/connexion.ts, où un test peut les éprouver ; ici, on ne fait
+  // que poser le cookie.
+  const verdict = await verifierConnexion({
+    identifiant: username,
+    motDePasse: password,
+    adresse: adresseDe(await headers()),
+    prenom: displayName,
+  });
+  if (!verdict.ok) return { error: verdict.erreur };
 
   // "demo" is one password shared by everyone testing the app, but the duel
   // engine identifies players by their exact username — so this mints a
   // unique per-session identity from the chosen display name instead of
   // using "demo" literally. See lib/auth/demo.ts.
-  let sessionUsername = user.username;
-  if (user.username === DEMO_LOGIN_USERNAME) {
-    const name = (displayName ?? "").trim();
-    if (!name) return { error: "Choisis un prénom à afficher." };
-    sessionUsername = makeDemoIdentity(name);
-  }
+  const sessionUsername =
+    verdict.compte.username === DEMO_LOGIN_USERNAME ? makeDemoIdentity((displayName ?? "").trim()) : verdict.compte.username;
 
   const jar = await cookies();
   jar.set(SESSION_COOKIE_NAME, createSessionToken(sessionUsername), {
@@ -31,7 +33,8 @@ export async function login(username: string, password: string, next: string, di
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
-    maxAge: SESSION_MAX_AGE_SECONDS,
+    // Le cookie vit ce que vit la session : une semaine pour un invité.
+    maxAge: Math.floor(dureeDeSessionMs(sessionUsername) / 1000),
   });
 
   redirect(cheminDeRetour(next));

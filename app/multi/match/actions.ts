@@ -1,6 +1,9 @@
 "use server";
 
+import { headers } from "next/headers";
 import { getSessionUsername } from "@/lib/auth/session";
+import { adresseDe } from "@/lib/securite/limites";
+import { refusDeCreation } from "@/lib/securite/quota";
 import {
   ajouterBotMatch,
   choisirAvatarMatch,
@@ -22,7 +25,11 @@ async function requireUsername(): Promise<string> {
 }
 
 export async function creerPartieMatchAction(options: CreerPartieMatchOptions) {
-  return creerPartieMatch(await requireUsername(), options);
+  const username = await requireUsername();
+  // Voir lib/securite/quota.ts : un refus que l'écran affiche tel quel.
+  const refus = await refusDeCreation(username, adresseDe(await headers()));
+  if (refus) return { refus };
+  return creerPartieMatch(username, options);
 }
 
 /** Avec un code, ce match-là ; sans, le dernier salon de Playoffs qui attend. */

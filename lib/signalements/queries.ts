@@ -1,8 +1,16 @@
-import { and, desc, eq, isNull } from "drizzle-orm";
-import { questionSignalement } from "@/lib/db/schema";
+import { and, count, desc, eq, gt, isNull } from "drizzle-orm";
+import { questionSignalement, soloSession } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
+import { duelForParticipant } from "@/lib/duel/participation";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
-import { estIdentifiant, estModeDeSignalement, normaliserRaison } from "@/lib/signalements/regles";
+import { partiePourJoueur } from "@/lib/multi/salle";
+import {
+  estIdentifiant,
+  estModeDeSignalement,
+  type ModeDeSignalement,
+  normaliserRaison,
+  SIGNALEMENTS_PAR_JOUR,
+} from "@/lib/signalements/regles";
 
 /**
  * Les signalements, côté serveur.
@@ -14,11 +22,40 @@ import { estIdentifiant, estModeDeSignalement, normaliserRaison } from "@/lib/si
  */
 
 /**
+ * La partie est-elle à cette personne, et la question y a-t-elle été posée ?
+ *
+ * Sans cette garde, un signalement ne demandait qu'un identifiant de partie au
+ * bon format et une question qui existe : chaque identifiant inventé faisait
+ * une ligne de plus, et deux mille signalements fabriqués suffisaient à faire
+ * sortir les vrais de la liste de l'équipe, qui n'en lit que les deux mille
+ * derniers.
+ */
+async function questionDeSaPartie(
+  username: string,
+  mode: ModeDeSignalement,
+  partieId: string,
+  questionId: string,
+): Promise<boolean> {
+  const db = getDuelDb();
+  if (mode === "duel") return (await duelForParticipant(db, partieId, username))?.questionIds.includes(questionId) ?? false;
+  if (mode === "solo") {
+    const seance = await db
+      .select({ questionIds: soloSession.questionIds })
+      .from(soloSession)
+      .where(and(eq(soloSession.id, partieId), eq(soloSession.username, username)))
+      .get();
+    return seance?.questionIds.includes(questionId) ?? false;
+  }
+  return (await partiePourJoueur(db, partieId, username))?.partie.questionIds.includes(questionId) ?? false;
+}
+
+/**
  * Signale une question. Idempotent : un second signalement de la même
  * question dans la même partie ne fait rien de plus.
  *
  * La question doit exister — sans quoi n'importe quelle chaîne ferait une
- * ligne au journal de l'équipe.
+ * ligne au journal de l'équipe —, avoir été posée dans une partie de cette
+ * personne, et la journée a un plafond.
  */
 export async function signalerQuestion(
   username: string,
@@ -28,6 +65,13 @@ export async function signalerQuestion(
 ): Promise<boolean> {
   if (!estIdentifiant(questionId) || !estIdentifiant(partieId) || !estModeDeSignalement(mode)) return false;
   if (!(await getQuestionsByIds([questionId])).has(questionId)) return false;
+  if (!(await questionDeSaPartie(username, mode, partieId, questionId))) return false;
+  const duJour = await getDuelDb()
+    .select({ n: count() })
+    .from(questionSignalement)
+    .where(and(eq(questionSignalement.username, username), gt(questionSignalement.createdAt, new Date(Date.now() - 24 * 3600_000))))
+    .get();
+  if ((duJour?.n ?? 0) >= SIGNALEMENTS_PAR_JOUR) return false;
   await getDuelDb()
     .insert(questionSignalement)
     .values({ username, questionId, mode, partieId })
