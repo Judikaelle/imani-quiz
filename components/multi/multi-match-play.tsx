@@ -384,7 +384,7 @@ export function MultiMatchPlay({
     setState(data);
   }, []);
 
-  const { horsLigne, panneServeur } = useSondage<PartieMatchState>(
+  const { horsLigne, panneServeur, rafraichir } = useSondage<PartieMatchState>(
     `/api/multi/match/${matchId}`,
     applyState,
     state?.status !== "finished" && state?.status !== "abandoned",
@@ -392,15 +392,8 @@ export function MultiMatchPlay({
 
   // Une relance à la demande, après un geste du salon — même raison que dans
   // MultiPlay : on n'attend pas la seconde suivante pour voir son clic pris
-  // en compte.
-  const poll = useCallback(async () => {
-    try {
-      const res = await fetch(`/api/multi/match/${matchId}`);
-      if (res.ok) applyState(await res.json());
-    } catch {
-      // Le sondage régulier s'occupe de la coupure.
-    }
-  }, [matchId, applyState]);
+  // en compte. Par le sondage lui-même : voir gardeDeFraicheur.
+  const poll = rafraichir;
   const envoyer = useCallback(
     (geste: Promise<unknown>, quoi: string) =>
       geste.then(poll).catch((e: unknown) => rapporterErreur(e, `salon des Playoffs — ${quoi}`)),

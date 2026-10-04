@@ -1,7 +1,7 @@
 import { and, desc, eq, inArray, isNull } from "drizzle-orm";
 import { soloAnswer, soloSession } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
-import { propositionRecevable } from "@/lib/duel/chrono";
+import { nextWholeSecond, propositionRecevable } from "@/lib/duel/chrono";
 import { lectureDe } from "@/lib/duel/lecture";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
@@ -58,7 +58,14 @@ export interface EtatSolo {
   theme: string | null;
   timerSeconds: number;
   question: PlayableQuestion | null;
-  questionStartedAtMs: number | null;
+  /**
+   * Depuis combien de temps la question est ouverte, vu du serveur — une
+   * durée, et non une date, comme dans les autres modes (voir
+   * useHorlogePartagee). L'écran comparait une date du serveur à l'horloge du
+   * navigateur : une pendule en avance d'une minute rendait chaque question
+   * « hors délai » dès son arrivée. Négative pendant la lecture.
+   */
+  questionElapsedMs: number | null;
   /** Posée dès que la certitude est engagée, ou la grâce écoulée — jamais avant. */
   corrige: CorrigeSolo | null;
   /** Points acquis jusqu'ici, corrigé compris. */
@@ -98,7 +105,7 @@ export async function creerSeanceSurQuestions(
       questionIds: retenues,
       theme: null,
       timerSeconds: options.timerSeconds ?? DUEL_TIMER_SECONDS,
-      questionStartedAt: new Date(Date.now() + (await lectureDeLaQuestion(retenues[0]))),
+      questionStartedAt: nextWholeSecond(Date.now() + (await lectureDeLaQuestion(retenues[0]))),
     })
     .returning()
     .get();
@@ -141,7 +148,7 @@ export async function creerSeance(
       timerSeconds: options.timerSeconds ?? DUEL_TIMER_SECONDS,
       // Le départ est daté en avance, comme en duel : l'énoncé s'écrit
       // pendant ce temps, les propositions arrivent à zéro avec le chrono.
-      questionStartedAt: new Date(Date.now() + (await lectureDeLaQuestion(questionIds[0]))),
+      questionStartedAt: nextWholeSecond(Date.now() + (await lectureDeLaQuestion(questionIds[0]))),
     })
     .returning()
     .get();
@@ -274,7 +281,7 @@ export async function suivanteSolo(id: string, username: string): Promise<void> 
     .update(soloSession)
     .set({
       currentIndex: suivant,
-      questionStartedAt: new Date(Date.now() + (await lectureDeLaQuestion(seance.questionIds[suivant]))),
+      questionStartedAt: nextWholeSecond(Date.now() + (await lectureDeLaQuestion(seance.questionIds[suivant]))),
     })
     .where(and(eq(soloSession.id, id), eq(soloSession.currentIndex, seance.currentIndex)))
     .run();
@@ -353,7 +360,7 @@ export async function lireSeance(id: string, username: string): Promise<EtatSolo
     theme: seance.theme,
     timerSeconds: questionTimerSeconds(question, seance),
     question: question ? withoutSolution(question) : null,
-    questionStartedAtMs: seance.questionStartedAt?.getTime() ?? null,
+    questionElapsedMs: seance.questionStartedAt ? Date.now() - seance.questionStartedAt.getTime() : null,
     corrige:
       reglee && question
         ? // Hors délai, une proposition choisie mais jamais engagée ne compte

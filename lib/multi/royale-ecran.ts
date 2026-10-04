@@ -643,3 +643,34 @@ export function tableDeRoyale(
 export function deboutSiJePars(grille: LigneDeGrilleRoyale[], username: string): string[] {
   return grille.filter((l) => !l.abandonne && l.vies > 0 && l.username !== username).map((l) => l.username);
 }
+
+/**
+ * Ce que montre la fin d'une royale : la révélation, le dernier balayage, puis
+ * le classement.
+ *
+ * Le dernier balayage — la dernière élimination, le vainqueur qui reste debout
+ * — était préparé par le serveur et jamais joué : l'écran passait de la
+ * révélation au classement. Le serveur le date après le passage et la
+ * révélation, comme devant toute question (`arbitrerPartie`), et l'écran le
+ * joue entre les deux.
+ *
+ * La révélation garde la main tant qu'elle court : c'est souvent la dernière
+ * réponse qui a tout décidé, et chacun la reçoit à l'arrivée de sa propre
+ * charge. Finie avant que le balayage parte, elle laisse la grille attendre,
+ * figures encore debout, plutôt que le classement passer devant.
+ */
+export type TempsDeFinDeRoyale = "revelation" | "grille" | "classement";
+
+export function tempsDeFinDeRoyale({
+  balayageElapsedMs,
+  dureeBalayageMs,
+  revelationEnCours,
+}: {
+  balayageElapsedMs: number;
+  dureeBalayageMs: number;
+  revelationEnCours: boolean;
+}): TempsDeFinDeRoyale {
+  if (revelationEnCours) return "revelation";
+  if (dureeBalayageMs > 0 && balayageElapsedMs < dureeBalayageMs) return "grille";
+  return "classement";
+}

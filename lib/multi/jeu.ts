@@ -378,11 +378,18 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
             // d'avant le décompte que la branche voisine, pour la même raison.
             //
             // `resolution.ts` DÉFAIT cette formule pour dater le balayage d'une
-            // fin de partie (`revealStartedAt` moins ces deux termes) : les
-            // deux ne se lisent qu'ensemble, et `salle.ts` date le même
+            // fin de partie (`revealStartedAt` moins le balayage et le départ) :
+            // les deux ne se lisent qu'ensemble, et `salle.ts` date le même
             // projecteur de la même façon quand le dernier debout termine.
+            //
+            // LE PASSAGE ET LA RÉVÉLATION PASSENT AVANT, comme devant toute
+            // question : sans leur réserve, le dernier balayage partait à la
+            // clôture et finissait sous la révélation — l'écran sautait au
+            // classement sans qu'on voie tomber les dernières figures.
             revealStartedAt: nextWholeSecond(
-              Date.now() + (royale ? dureeDuBalayage(enJeu.length) : 0) + DEPART_DU_REVEAL_MS,
+              Date.now() +
+                (royale ? PASSAGE_D_ENTREE_MS + DUREE_DE_REVELATION_MS + dureeDuBalayage(enJeu.length) : 0) +
+                DEPART_DU_REVEAL_MS,
             ),
             // Une royale s'arrête sur une élimination, ou sur la dernière
             // question quand le vivier est à sec — les deux se distinguent
@@ -440,7 +447,7 @@ export async function avancerReveal(partieId: string, username: string, depuis: 
   if (!peutMenerLeReveal(p, joueurs, username, Date.now())) return;
   await db
     .update(partie)
-    .set({ revealIndex: depuis + 1, revealStartedAt: new Date() })
+    .set({ revealIndex: depuis + 1, revealStartedAt: nextWholeSecond() })
     .where(and(eq(partie.id, partieId), eq(partie.revealIndex, depuis)))
     .run();
 }

@@ -63,6 +63,7 @@ import {
   prochainDelaiDeRoyalePourCharge,
   sondageDeRoyaleActif,
   tableDeRoyale,
+  tempsDeFinDeRoyale,
   tempsDeRoyale,
   tourDeRoyale,
   urlDeRoyale,
@@ -612,10 +613,14 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
           ),
         };
 
-      case "fin":
+      case "fin": {
         // La bonne réponse de la dernière question se dit aussi, avant le
-        // classement : c'est souvent elle qui a décidé de tout.
-        if (laRevelationCourt && resolution) return sceneDeRevelation(resolution);
+        // classement : c'est souvent elle qui a décidé de tout. Puis le
+        // dernier balayage — la dernière élimination, le vainqueur debout —,
+        // que le serveur prépare et que l'écran sautait (`tempsDeFinDeRoyale`).
+        const tempsDeFin = tempsDeFinDeRoyale({ balayageElapsedMs, dureeBalayageMs, revelationEnCours: laRevelationCourt });
+        if (tempsDeFin === "revelation" && resolution) return sceneDeRevelation(resolution);
+        if (tempsDeFin === "grille" && resolution) return sceneDeGrille(resolution);
         return {
           cle: "fin",
           contenu: (
@@ -628,6 +633,7 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
             />
           ),
         };
+      }
 
       case "question": {
         /*

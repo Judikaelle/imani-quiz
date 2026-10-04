@@ -1,5 +1,6 @@
 "use client";
 
+import { DateLocale } from "@/components/ui/date-locale";
 import Link from "next/link";
 import { useTransition } from "react";
 import { marquerTraiteeAction } from "@/app/signalements/actions";
@@ -78,7 +79,7 @@ function CarteDeQuestion({ q }: { q: QuestionSignalee }) {
           <li key={s.id} className="text-sm">
             <span className="font-bold">{playerName(s.username)}</span>
             <span className="ml-2 text-xs text-muted-foreground">
-              {MODES[s.mode] ?? s.mode} · {s.createdAt.toLocaleString("fr-FR")}
+              {MODES[s.mode] ?? s.mode} · <DateLocale ms={s.createdAt.getTime()} options={{ dateStyle: "short", timeStyle: "medium" }} />
             </span>
             <p className={s.raison ? "" : "italic text-muted-foreground"}>{s.raison ?? "Sans raison donnée."}</p>
           </li>

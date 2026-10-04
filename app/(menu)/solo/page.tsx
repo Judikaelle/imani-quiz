@@ -1,3 +1,4 @@
+import { DateLocale } from "@/components/ui/date-locale";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import { DuelStage } from "@/components/quiz/duel-stage";
@@ -106,7 +107,7 @@ export default async function SoloConfigPage() {
                           </span>
                         </span>
                         <span className="ml-auto shrink-0 font-mono text-xs text-muted-foreground">
-                          {s.createdAt.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" })}
+                          <DateLocale ms={s.createdAt.getTime()} options={{ day: "2-digit", month: "2-digit" }} />
                         </span>
                       </Link>
                     </li>

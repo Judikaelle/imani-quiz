@@ -137,20 +137,13 @@ export function DuelPlay({
   // Le menu a sa propre musique ; les deux ne doivent jamais se chevaucher.
   const inMenu = state?.status === "waiting";
 
+  const { horsLigne, panneServeur, rafraichir } = useSondage<DuelState>(`/api/duel/${duelId}`, setState, !idle);
   // Une relance à la demande, après une action : le sondage a son propre
   // rythme, mais on n'attend pas la seconde suivante pour voir son geste
-  // pris en compte.
-  const poll = useCallback(async () => {
-    try {
-      const res = await fetch(`/api/duel/${duelId}`);
-      if (res.ok) setState(await res.json());
-    } catch {
-      // Le sondage régulier s'occupe de la coupure et le dit à l'écran ;
-      // ici, il n'y a rien à faire de plus que de ne pas casser.
-    }
-  }, [duelId]);
-
-  const { horsLigne, panneServeur } = useSondage<DuelState>(`/api/duel/${duelId}`, setState, !idle);
+  // pris en compte. Par le sondage lui-même, et non une requête à part : la
+  // réponse lente de l'une écrasait la plus récente de l'autre (voir
+  // gardeDeFraicheur).
+  const poll = rafraichir;
 
   /**
    * Un geste envoyé au serveur, et ce qu'on fait s'il n'arrive pas.

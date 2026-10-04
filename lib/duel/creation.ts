@@ -5,7 +5,7 @@ import { isDemoUsername } from "@/lib/auth/demo";
 import { BOT_AVATAR } from "@/lib/duel/avatars";
 import { BORNES, borner } from "@/lib/duel/bornes";
 import { DUEL_BOT_USERNAME } from "@/lib/duel/bot";
-import { DUEL_TIMER_SECONDS } from "@/lib/duel/chrono";
+import { DUEL_TIMER_SECONDS, nextWholeSecond } from "@/lib/duel/chrono";
 import { codeUnique } from "@/lib/duel/code";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
 import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
@@ -144,7 +144,7 @@ export async function creerDuelTermine(
       // Fabriqué, pas joué : voir la colonne dans lib/db/schema.ts.
       debug: true,
       currentIndex: reglages.length - 1,
-      questionStartedAt: new Date(),
+      questionStartedAt: nextWholeSecond(),
     })
     .returning()
     .get();

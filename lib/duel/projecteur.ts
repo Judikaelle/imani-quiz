@@ -54,6 +54,9 @@ export type RevealVote = "suite" | "recap";
  * partie n'attend personne, et la fenêtre d'attente n'apparaît pas.
  */
 export async function voteDuelReveal(duelId: string, username: string, vote: RevealVote) {
+  // L'énumération de drizzle n'est pas vérifiée par SQLite : tout autre texte
+  // s'écrivait, et repartait chez l'adversaire à chaque relevé.
+  if (vote !== "suite" && vote !== "recap") return;
   const db = getDuelDb();
   const session = await duelForParticipant(db, duelId, username);
   if (!session || session.status !== "finished") return;

@@ -4,6 +4,7 @@ import { DuelStage } from "@/components/quiz/duel-stage";
 import { RoyalePlay } from "@/components/royale/royale-play";
 import { getSessionUsername } from "@/lib/auth/session";
 import { getDuelDb } from "@/lib/duel/db";
+import { redirectionDeSalle } from "@/lib/multi/garde-salle";
 import { partiePourJoueur } from "@/lib/multi/salle";
 import { navTransition } from "@/lib/nav/transition";
 
@@ -18,9 +19,9 @@ import { navTransition } from "@/lib/nav/transition";
  * pas 2xx sans le lire (`if (!res.ok) return false`), donc un 403 se compte
  * comme un échec réseau — l'état resterait nul, et le composant afficherait un
  * écran de chargement avec le bandeau hors ligne, indéfiniment. C'est
- * exactement ce que fait `app/multi/[id]/page.tsx`, qui ne vérifie rien : un
- * compte étranger à la salle qui ouvre l'adresse y tourne pour toujours. Ici il
- * est renvoyé.
+ * ce que faisait `app/multi/[id]/page.tsx`, qui ne vérifiait rien : un compte
+ * étranger à la salle qui ouvrait l'adresse y tournait pour toujours. Les deux
+ * pages passent désormais par la même règle, lib/multi/garde-salle.ts.
  *
  * `partiePourJoueur` rend `null` dans les deux cas qui doivent renvoyer — la
  * partie n'existe pas, ou ce compte n'en fait pas partie — et c'est voulu :
@@ -37,9 +38,8 @@ export default async function RoyaleRoomPage({ params }: { params: Promise<{ id:
   const { id } = await params;
   const username = await getSessionUsername();
   if (!username) return null; // proxy.ts garantit déjà une session
-  const lue = await partiePourJoueur(getDuelDb(), id, username);
-  if (!lue) redirect("/royale");
-  if (lue.partie.modeDeJeu !== "royale") redirect(`/multi/${id}`);
+  const ailleurs = redirectionDeSalle(await partiePourJoueur(getDuelDb(), id, username), "royale", id);
+  if (ailleurs) redirect(ailleurs);
 
   return (
     <>

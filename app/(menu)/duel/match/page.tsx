@@ -1,3 +1,4 @@
+import { DateLocale } from "@/components/ui/date-locale";
 import { ViewTransition } from "react";
 import Link from "next/link";
 import { DuelMatchCreatePanel, DuelMatchJoinPanel } from "@/components/quiz/duel-match-create-join";
@@ -78,7 +79,7 @@ export default async function DuelMatchConfigPage() {
                             {m.myWins}–{m.opponentWins}
                           </span>
                           <span className="shrink-0 font-mono text-xs text-muted-foreground">
-                            {new Date(m.createdAt).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" })}
+                            <DateLocale ms={new Date(m.createdAt).getTime()} options={{ day: "2-digit", month: "2-digit" }} />
                           </span>
                         </Link>
                       </li>
