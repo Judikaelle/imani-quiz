@@ -16,14 +16,18 @@
  * désignent. Une base de jeu restaurée sans sa base de contenu retrouve toutes
  * les parties et tous les scores, mais plus les énoncés.
  *
- * Usage :
- *   set -a; . ./.env.secrets.local; set +a
- *   npm run sauvegarde            # dans data/sauvegardes/
+ * Chaque sauvegarde porte la base lue et l'instant, et n'en remplace jamais
+ * une autre — voir lib/depot/sauvegarde.ts.
+ *
+ * Usage — `npm run sauvegarde` lit lui-même .env.secrets.local : les secrets
+ * ne s'exportent pas dans le shell (voir lib/depot/garde-secrets.test.ts).
+ *   npm run sauvegarde                      # dans data/sauvegardes/
  *   npm run sauvegarde -- --vers /ailleurs
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { createClient } from "@libsql/client";
+import { ecrireSauvegarde, nomDeSauvegarde } from "@/lib/depot/sauvegarde";
 
 /**
  * Ce qu'on laisse dehors.
@@ -50,7 +54,14 @@ function citer(valeur: unknown): string {
 async function main() {
   const url = process.env.TURSO_DUEL_DATABASE_URL;
   if (!url) throw new Error("TURSO_DUEL_DATABASE_URL manquante");
+  // Annoncée avant de lire, comme le fait la migration : c'est le fichier
+  // d'environnement qui choisit la base, et rien d'autre ne le dit. Sans sa
+  // chaîne de requête, qui peut porter un jeton : la ligne part aussi dans le
+  // fichier.
+  const base = `${url.startsWith("file:") ? "Base de jeu LOCALE :" : "Base de jeu DISTANTE :"} ${url.split("?")[0]}`;
+  console.log(base);
   const db = createClient({ url, authToken: process.env.TURSO_DUEL_AUTH_TOKEN });
+  const debut = new Date();
 
   const dossier = process.argv.includes("--vers")
     ? process.argv[process.argv.indexOf("--vers") + 1]
@@ -63,7 +74,8 @@ async function main() {
 
   const morceaux: string[] = [
     `-- Sauvegarde de la base de jeu de Tricky Quiz`,
-    `-- ${new Date().toISOString()}`,
+    `-- ${debut.toISOString()}`,
+    `-- ${base}`,
     "PRAGMA foreign_keys = OFF;",
     "BEGIN TRANSACTION;",
     "",
@@ -94,9 +106,8 @@ async function main() {
   }
 
   morceaux.push("COMMIT;", "PRAGMA foreign_keys = ON;", "");
-  const jour = new Date().toISOString().slice(0, 10);
-  const chemin = join(dossier, `duel-${jour}.sql`);
-  writeFileSync(chemin, morceaux.join("\n"), "utf8");
+  const chemin = join(dossier, nomDeSauvegarde(url, debut));
+  ecrireSauvegarde(chemin, morceaux.join("\n"));
   console.log(`\n${total} ligne(s) au total → ${chemin}`);
 }
 
