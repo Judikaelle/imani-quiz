@@ -23,6 +23,7 @@ import {
   prochainDelaiDeRoyalePourCharge,
   sondageDeRoyaleActif,
   tableDeRoyale,
+  tempsDeFinDeRoyale,
   tempsDeRoyale,
   tourDeRoyale,
   urlDeRoyale,
@@ -788,5 +789,29 @@ describe("ce que la grille compte et grandit pendant qu'elle balaie", () => {
     // `regarde` n'est pas dans l'ordre du balayage : il est révélé d'emblée, et
     // il ne sort pas ICI — il était déjà dehors en entrant.
     assert.equal(enLiceAuFilDuBalayage(figuresDeRoyale(avecSpectateur, ["tient"], 0), 1), 1);
+  });
+});
+
+describe("la fin d'une royale, à l'écran", () => {
+  // Le dernier balayage — la dernière élimination et le vainqueur — était
+  // préparé par le serveur et jamais joué : l'écran passait de la révélation
+  // au classement.
+  const duree = dureeDuBalayage(3);
+
+  it("joue la révélation, puis le dernier balayage, puis le classement", () => {
+    assert.equal(tempsDeFinDeRoyale({ balayageElapsedMs: -2_000, dureeBalayageMs: duree, revelationEnCours: true }), "revelation");
+    assert.equal(tempsDeFinDeRoyale({ balayageElapsedMs: 500, dureeBalayageMs: duree, revelationEnCours: false }), "grille");
+    assert.equal(tempsDeFinDeRoyale({ balayageElapsedMs: duree, dureeBalayageMs: duree, revelationEnCours: false }), "classement");
+  });
+
+  it("tient la grille entre la fin de la révélation et le départ du balayage", () => {
+    // La révélation de chacun part à l'arrivée de sa charge : elle peut finir
+    // un peu avant le balayage daté par le serveur. La grille attend alors,
+    // figures encore debout, plutôt que de laisser passer le classement.
+    assert.equal(tempsDeFinDeRoyale({ balayageElapsedMs: -300, dureeBalayageMs: duree, revelationEnCours: false }), "grille");
+  });
+
+  it("sans rien à balayer, va de la révélation au classement", () => {
+    assert.equal(tempsDeFinDeRoyale({ balayageElapsedMs: 0, dureeBalayageMs: 0, revelationEnCours: false }), "classement");
   });
 });

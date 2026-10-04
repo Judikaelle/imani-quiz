@@ -1,7 +1,7 @@
-import { and, desc, eq, isNull } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull } from "drizzle-orm";
 import { duelSession } from "@/lib/db/schema";
 import { isAvatarId } from "@/lib/duel/avatars";
-import { DUEL_COUNTDOWN_SECONDS } from "@/lib/duel/chrono";
+import { DUEL_COUNTDOWN_SECONDS, nextWholeSecond } from "@/lib/duel/chrono";
 import { getDuelDb } from "@/lib/duel/db";
 import { clauseDuDernierEnAttente, codeNormalise, deciderEntree } from "@/lib/duel/entree";
 import { lectureDe } from "@/lib/duel/lecture";
@@ -36,7 +36,16 @@ export async function joinDuel(code: string, guestUsername: string): Promise<Joi
   if (entree.quoi === "introuvable") return { error: "not_found" };
   if (entree.quoi === "complet") return { error: "full" };
   if (entree.quoi === "prendre-la-place") {
-    await db.update(duelSession).set({ guestUsername }).where(eq(duelSession.id, session!.id)).run();
+    // La place se prend dans la requête, pas entre une lecture et une
+    // écriture : deux arrivées sur le même code lisaient toutes deux la place
+    // libre, et la seconde effaçait la première, qui ne recevait plus ensuite
+    // que des refus. La forme de prendreUnePlace, côté Multijoueur.
+    const pris = await db
+      .update(duelSession)
+      .set({ guestUsername })
+      .where(and(eq(duelSession.id, session!.id), isNull(duelSession.guestUsername), eq(duelSession.status, "waiting")))
+      .run();
+    if (pris.rowsAffected === 0) return { error: "full" };
   }
   return { id: session!.id };
 }
@@ -74,7 +83,13 @@ export async function joinLatestDuel(guestUsername: string): Promise<JoinDuelRes
     .get();
   if (!session) return { error: "not_found" };
   if (!session.guestUsername) {
-    await db.update(duelSession).set({ guestUsername }).where(eq(duelSession.id, session.id)).run();
+    // Même garde que joinDuel : la place se prend dans la requête.
+    const pris = await db
+      .update(duelSession)
+      .set({ guestUsername })
+      .where(and(eq(duelSession.id, session.id), isNull(duelSession.guestUsername), eq(duelSession.status, "waiting")))
+      .run();
+    if (pris.rowsAffected === 0) return { error: "not_found" };
   }
   return { id: session.id };
 }
@@ -113,7 +128,7 @@ export async function setDuelReady(duelId: string, username: string) {
         status: "playing" as const,
         // Le décompte, puis le temps de lecture de l'énoncé : le chrono de la
         // première question ne part qu'au bout des deux.
-        questionStartedAt: new Date(Date.now() + DUEL_COUNTDOWN_SECONDS * 1000 + lectureDe(enonce)),
+        questionStartedAt: nextWholeSecond(Date.now() + DUEL_COUNTDOWN_SECONDS * 1000 + lectureDe(enonce)),
       })
       .where(and(eq(duelSession.id, duelId), eq(duelSession.status, "waiting")))
       .run();
@@ -151,6 +166,13 @@ export async function abandonDuel(duelId: string, username: string) {
   const session = await duelForParticipant(db, duelId, username);
   if (!session) return;
   if (session.status !== "waiting" && session.status !== "playing") return;
-  await db.update(duelSession).set({ status: "abandoned" as const }).where(eq(duelSession.id, duelId)).run();
+  // Le statut se revérifie dans la requête : un duel que l'arbitre termine
+  // entre la lecture et l'écriture passait à « abandoned », et son projecteur
+  // comme son récapitulatif devenaient inaccessibles (voir etat.ts).
+  await db
+    .update(duelSession)
+    .set({ status: "abandoned" as const })
+    .where(and(eq(duelSession.id, duelId), inArray(duelSession.status, ["waiting", "playing"])))
+    .run();
 }
 

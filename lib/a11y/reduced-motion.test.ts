@@ -67,3 +67,53 @@ test("mouvement réduit : animation et transition sont coupées ensemble", () =>
     "les transitions de la capsule doivent être coupées aussi",
   );
 });
+
+/** Les blocs de premier niveau d'une feuille : prélude, corps. Commentaires blanchis. */
+function blocsDePremierNiveau(source: string): { prelude: string; corps: string }[] {
+  const css = source.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " "));
+  const blocs: { prelude: string; corps: string }[] = [];
+  let debut = 0;
+  let profondeur = 0;
+  let ouvre = 0;
+  for (let i = 0; i < css.length; i++) {
+    const c = css[i];
+    if (c === "{") {
+      if (profondeur === 0) ouvre = i;
+      profondeur++;
+    } else if (c === "}") {
+      profondeur--;
+      if (profondeur === 0) {
+        blocs.push({ prelude: css.slice(debut, ouvre).trim().replace(/\s+/g, " "), corps: css.slice(ouvre + 1, i) });
+        debut = i + 1;
+      }
+    } else if (c === ";" && profondeur === 0) {
+      debut = i + 1;
+    }
+  }
+  return blocs;
+}
+
+test("mouvement réduit : toute animation infinie a son pendant", () => {
+  // Une animation qui ne s'arrête jamais est la première que le système
+  // demande de couper. Le réglage à la manette pulsait pourtant encore : son
+  // anneau de cinq pixels suffit à dire qu'on est entré dans le contrôle.
+  // Un sélecteur est couvert s'il figure dans un bloc de mouvement réduit, ou
+  // si l'un de ses ancêtres y est masqué — `.saignee-piece i` l'est par
+  // `.saignee-piece`.
+  const blocs = blocsDePremierNiveau(CSS);
+  const coupes = new Set(
+    blocs
+      .filter((b) => b.prelude.startsWith("@media") && b.prelude.includes("prefers-reduced-motion: reduce"))
+      .flatMap((b) => blocsDePremierNiveau(b.corps))
+      .flatMap((b) => b.prelude.split(",").map((s) => s.trim())),
+  );
+  const couvert = (selecteur: string) => {
+    const morceaux = selecteur.split(" ");
+    return morceaux.some((_, i) => coupes.has(morceaux.slice(0, i + 1).join(" ")));
+  };
+  const nonCoupees = blocs
+    .filter((b) => !b.prelude.startsWith("@") && /\binfinite\b/.test(b.corps))
+    .flatMap((b) => b.prelude.split(",").map((s) => s.trim()))
+    .filter((s) => !couvert(s));
+  assert.deepEqual(nonCoupees, []);
+});

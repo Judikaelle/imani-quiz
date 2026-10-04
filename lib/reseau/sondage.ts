@@ -133,8 +133,11 @@ export function useSondage<T>(
   url: string,
   appliquer: (data: T) => void,
   actif: boolean,
-): { horsLigne: boolean; panneServeur: boolean } {
+): { horsLigne: boolean; panneServeur: boolean; rafraichir: () => Promise<void> } {
   const [echecs, setEchecs] = useState(0);
+  // Une seule garde pour le sondage régulier et les relevés demandés après un
+  // geste : voir gardeDeFraicheur.
+  const garde = useRef(gardeDeFraicheur());
   // La cause du dernier échec, pour le mot du bandeau — voir estUnePanneDuServeur.
   const [panne, setPanne] = useState(false);
   // `appliquer` est souvent une flèche recréée à chaque rendu : la garder dans
@@ -145,13 +148,15 @@ export function useSondage<T>(
   });
 
   const sonder = useCallback(async (): Promise<boolean> => {
+    const numero = garde.current.partir();
     try {
       const res = await fetch(url);
       if (!res.ok) {
         setPanne(estUnePanneDuServeur(res.status));
         return false;
       }
-      dernier.current((await res.json()) as T);
+      const data = (await res.json()) as T;
+      if (garde.current.peutAppliquer(numero)) dernier.current(data);
       return true;
     } catch {
       // Hors ligne, serveur injoignable, réponse illisible : trois façons de
@@ -186,5 +191,33 @@ export function useSondage<T>(
     };
   }, [actif, sonder]);
 
-  return { horsLigne: estHorsLigne(echecs), panneServeur: estHorsLigne(echecs) && panne };
+  // Un relevé tout de suite, après un geste — par la même garde que le sondage
+  // régulier, pour qu'aucune des deux suites n'écrase l'autre.
+  const rafraichir = useCallback(async () => {
+    await sonder();
+  }, [sonder]);
+
+  return { horsLigne: estHorsLigne(echecs), panneServeur: estHorsLigne(echecs) && panne, rafraichir };
+}
+
+/**
+ * Une réponse ne s'applique que si sa requête est partie après celle de la
+ * dernière réponse appliquée.
+ *
+ * Le relevé lancé après un geste et le sondage régulier couraient chacun de
+ * leur côté : le premier parti pouvait revenir le dernier, et ramener l'écran
+ * à un état dépassé. `partir` numérote la requête au départ, `peutAppliquer`
+ * dit à l'arrivée si elle est encore la plus fraîche.
+ */
+export function gardeDeFraicheur(): { partir: () => number; peutAppliquer: (numero: number) => boolean } {
+  let envoyees = 0;
+  let appliquee = 0;
+  return {
+    partir: () => ++envoyees,
+    peutAppliquer: (numero) => {
+      if (numero <= appliquee) return false;
+      appliquee = numero;
+      return true;
+    },
+  };
 }

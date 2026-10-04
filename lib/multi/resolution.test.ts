@@ -19,7 +19,7 @@ import {
   PASSAGE_D_ENTREE_MS,
   REPLI_D_ARBITRAGE_ROYALE_MS,
 } from "./royale";
-import { creerPartie, lancerPartie, rejoindrePartie } from "./salle";
+import { creerPartie, lancerPartie, quitterPartie, rejoindrePartie } from "./salle";
 
 const HOTE = "demo:Pierre|aaa111";
 const INVITE = "demo:Tony|bbb222";
@@ -415,10 +415,14 @@ describe("le dernier balayage d'une royale", () => {
     assert.equal(lu.resolution.suite.quoi, "fin", "la royale ne s'est pas arrêtée sur cette question");
     assert.equal(lu.resolution.ordre.length, 9, "le balayage ne porte pas les neuf");
 
+    // Le passage d'entrée et la révélation se jouent AVANT le dernier balayage,
+    // comme avant tous les autres : sans leur réserve, la grille finale était
+    // finie quand la révélation s'achevait, et l'écran sautait au classement.
+    const avantGrille = PASSAGE_D_ENTREE_MS + DUREE_DE_REVELATION_MS;
     const p = await lirePartie(id);
     assert.ok(
-      p.revealStartedAt!.getTime() >= cloture + dureeDuBalayage(aBalayer) + DEPART_DU_REVEAL_MS,
-      `le projecteur part ${p.revealStartedAt!.getTime() - cloture} ms après la clôture, il en faut au moins ${dureeDuBalayage(aBalayer) + DEPART_DU_REVEAL_MS}`,
+      p.revealStartedAt!.getTime() >= cloture + avantGrille + dureeDuBalayage(aBalayer) + DEPART_DU_REVEAL_MS,
+      `le projecteur part ${p.revealStartedAt!.getTime() - cloture} ms après la clôture, il en faut au moins ${avantGrille + dureeDuBalayage(aBalayer) + DEPART_DU_REVEAL_MS}`,
     );
 
     // Et l'ancre du balayage suit cette date, sinon elle rend son contraire :
@@ -428,8 +432,27 @@ describe("le dernier balayage d'une royale", () => {
     // cinquante depuis la borne. Cette assertion-ci est verte aujourd'hui, et c'est
     // elle qui rougit si l'un des deux part sans l'autre.
     assert.ok(
-      lu.resolution.balayageElapsedMs > -1_000 && lu.resolution.balayageElapsedMs < 1_000,
-      `le dernier balayage est daté à ${lu.resolution.balayageElapsedMs} ms`,
+      Math.abs(lu.resolution.balayageElapsedMs + avantGrille) < 1_000,
+      `le dernier balayage est daté à ${lu.resolution.balayageElapsedMs} ms, il devait partir à ${-avantGrille}`,
+    );
+  });
+
+  it("réserve aussi le passage et la révélation quand le dernier adversaire s'en va", async () => {
+    // L'autre chemin vers la fin, par quitterPartie. resolution.ts date les
+    // deux d'une même formule, qui ne peut pas les distinguer : ils bougent
+    // ensemble, sinon ce chemin-ci balaierait sous la révélation.
+    const { id } = await royale(3);
+    await quitterPartie(id, INVITE);
+    await quitterPartie(id, TIERS);
+    assert.equal((await lirePartie(id)).status, "finished", "la royale ne s'est pas terminée au dernier debout");
+
+    const lu = await lireResolution(id, HOTE, 0);
+    if (lu.quoi !== "resolution") return assert.fail(`attendu une résolution, reçu ${lu.quoi}`);
+    assert.equal(lu.resolution.suite.quoi, "fin");
+    const avantGrille = PASSAGE_D_ENTREE_MS + DUREE_DE_REVELATION_MS;
+    assert.ok(
+      Math.abs(lu.resolution.balayageElapsedMs + avantGrille) < 1_000,
+      `le dernier balayage est daté à ${lu.resolution.balayageElapsedMs} ms, il devait partir à ${-avantGrille}`,
     );
   });
 });

@@ -26,7 +26,7 @@ import {
   partieSArreteApresDepart,
   salleOuverte,
 } from "@/lib/multi/regles";
-import { dureeDuBalayage, survivants } from "@/lib/multi/royale";
+import { DUREE_DE_REVELATION_MS, dureeDuBalayage, PASSAGE_D_ENTREE_MS, survivants } from "@/lib/multi/royale";
 
 /**
  * Le salon d'une partie à plusieurs : la créer, y entrer, choisir sa figure,
@@ -117,9 +117,14 @@ export async function creerPartie(hote: string, options: CreerPartieOptions = {}
     async (c) => !!(await db.select({ id: partie.id }).from(partie).where(eq(partie.code, c)).get()),
     "partie",
   );
-  const ligne = await db
-    .insert(partie)
-    .values({
+  // D'un seul tenant, la salle et son effectif : en deux écritures, une
+  // coupure entre les deux laissait une salle sans hôte, que « Rejoindre »
+  // sans code proposait ensuite. L'identifiant est donc tiré ici.
+  const id = crypto.randomUUID();
+  const maintenant = Date.now();
+  await db.batch([
+    db.insert(partie).values({
+      id,
       code,
       hostUsername: hote,
       questionIds,
@@ -128,28 +133,23 @@ export async function creerPartie(hote: string, options: CreerPartieOptions = {}
       theme: demo ? null : theme,
       modeDeJeu,
       viesInitiales: modeDeJeu === "royale" ? vies : null,
-    })
-    .returning()
-    .get();
-  const maintenant = Date.now();
-  await db
-    .insert(partieJoueur)
-    .values([
-      { partieId: ligne.id, username: hote, joinedAtMs: maintenant, vies },
+    }),
+    db.insert(partieJoueur).values([
+      { partieId: id, username: hote, joinedAtMs: maintenant, vies },
       // Arrivés une milliseconde après l'hôte, chacun la sienne : l'ordre du
       // salon est celui des exemplaires — les sept caractères, puis leurs
       // copies. Le compte est déjà borné par le mode ; `placesDeBots` ne
       // laisse de toute façon pas deux bots sous la même figure.
       ...placesDeBots(bots).map((p, i) => ({
-        partieId: ligne.id,
+        partieId: id,
         username: p.username,
         avatar: p.avatar,
         joinedAtMs: maintenant + 1 + i,
         vies,
       })),
-    ])
-    .run();
-  return { id: ligne.id, code: ligne.code };
+    ]),
+  ]);
+  return { id, code };
 }
 
 async function entrer(db: DrizzleDb, salle: typeof partie.$inferSelect | undefined, arrivant: string): Promise<RejoindrePartieResult> {
@@ -300,7 +300,7 @@ export async function lancerPartie(partieId: string, username: string) {
     .update(partie)
     .set({
       status: "playing" as const,
-      questionStartedAt: new Date(Date.now() + DUEL_COUNTDOWN_SECONDS * 1000 + lectureDe(enonce)),
+      questionStartedAt: nextWholeSecond(Date.now() + DUEL_COUNTDOWN_SECONDS * 1000 + lectureDe(enonce)),
     })
     .where(and(eq(partie.id, partieId), eq(partie.status, "waiting")))
     .run();
@@ -386,8 +386,12 @@ export async function quitterPartie(partieId: string, username: string) {
               // `nextWholeSecond`, donc invisible et intestable. On l'écrit
               // quand même pour que la date et son ancre restent des inverses
               // exacts.
+              // Le passage et la révélation passent avant, comme en fin par
+              // élimination : la formule est unique, voir `arbitrerPartie`.
               revealStartedAt: nextWholeSecond(
                 Date.now() +
+                  PASSAGE_D_ENTREE_MS +
+                  DUREE_DE_REVELATION_MS +
                   dureeDuBalayage(survivants(joueurs).filter((u) => u !== username).length) +
                   DEPART_DU_REVEAL_MS,
               ),

@@ -13,6 +13,7 @@ import {
 import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { type DuelSound, useEffetsDuJeu } from "@/components/quiz/duel-sounds";
 import { TimeAnnouncer } from "@/components/quiz/time-announcer";
+import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { BoutonSignaler } from "@/components/signalement/bouton-signaler";
 import { propositionRecevable } from "@/lib/duel/chrono";
 import { chiffreDuDecompte, depuisDebutDeLecture, lectureDe, phaseDeQuestion } from "@/lib/duel/lecture";
@@ -47,7 +48,6 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
   const router = useRouter();
   const [etat, setEtat] = useState(initial);
   const [monPick, setMonPick] = useState<string | null>(null);
-  const [now, setNow] = useState(() => Date.now());
   const file = useRef<Promise<void>>(Promise.resolve());
 
   const playFx = useEffetsDuJeu();
@@ -65,14 +65,6 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
   useEffect(() => {
     if (etat.finie) router.replace(`/solo/${etat.id}/recap`);
   }, [etat.finie, etat.id, router]);
-
-  // L'horloge locale, pour la barre de temps et la frappe de l'énoncé. Elle
-  // s'arrête dès que la question est corrigée : plus rien n'en dépend.
-  useEffect(() => {
-    if (etat.corrige) return;
-    const id = setInterval(() => setNow(Date.now()), 100);
-    return () => clearInterval(id);
-  }, [etat.corrige]);
 
   // La question a tourné : on oublie la proposition choisie. Ajusté pendant le
   // rendu et non dans un effet — c'est le motif que React prévoit pour dériver
@@ -118,8 +110,13 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
   );
 
 
-  const depart = etat.questionStartedAtMs;
-  const ecoule = depart ? now - depart : 0;
+  // LE TEMPS EST UNE DURÉE SERVIE, que l'horloge partagée fait courir. L'écran
+  // comparait une date du serveur à l'horloge du navigateur — calculée dès le
+  // rendu serveur, d'où une hydratation fausse : une pendule en avance d'une
+  // minute rendait chaque question « hors délai » dès son arrivée. Elle
+  // ralentit une fois la question corrigée : plus rien n'en dépend.
+  const servi = etat.questionElapsedMs;
+  const ecoule = useHorlogePartagee(servi, etat.currentIndex, etat.corrige ? 1_000 : 100);
   // Le décompte n'a lieu que sur la première question, comme en duel.
   // Le temps de lecture suit la longueur de l'énoncé, comme en duel : c'est la
   // même fonction, et c'est elle qui date le départ côté serveur.
@@ -139,7 +136,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
    * a pas d'arbitre ici. Elles restent maintenant cliquables jusqu'au bout de
    * la grâce, et la question se corrige ensuite d'elle-même.
    */
-  const horsGrace = depart !== null && !propositionRecevable(ecoule, limitMs);
+  const horsGrace = servi !== null && !propositionRecevable(ecoule, limitMs);
   const saignee = tempsEcoule && !corrige ? saigneePour(ecoule - limitMs) : 0;
   /*
    * LA SAIGNÉE, MONTRÉE QUI COULE — et ici le score est à l'écran : par
@@ -287,7 +284,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
                             etat.id,
                             etat.question!.id,
                             choix,
-                            depart ? Date.now() - depart : 0,
+                            servi !== null ? ecoule : 0,
                           ),
                         "pick",
                       );
@@ -343,7 +340,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
                             etat.id,
                             etat.question!.id,
                             opt.value as Confidence,
-                            depart ? Date.now() - depart : 0,
+                            servi !== null ? ecoule : 0,
                           ),
                         "commit",
                       )

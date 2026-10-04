@@ -176,3 +176,24 @@ describe("la saignée à l'entraînement", () => {
     assert.equal((await lireSeance(id, JOUEUR))!.points, acquis);
   });
 });
+
+describe("lireSeance — le temps se sert en durée", () => {
+  it("rend depuis combien de temps la question est ouverte, et non une date", async () => {
+    // L'écran comparait une date du serveur à l'horloge du navigateur : une
+    // pendule en avance d'une minute rendait chaque question « hors délai »
+    // dès son arrivée, une pendule en retard faussait la saignée. Les autres
+    // modes servent une durée depuis longtemps (voir useHorlogePartagee).
+    const { lireSeance } = await import("./queries");
+    const { id } = await seanceLancee();
+    await db
+      .update(soloSession)
+      .set({ questionStartedAt: new Date(Date.now() - 5_000) })
+      .where(eq(soloSession.id, id))
+      .run();
+    const etat = (await lireSeance(id, JOUEUR))!;
+    assert.ok(!("questionStartedAtMs" in etat), "une date absolue est encore servie à l'écran");
+    const servi = (etat as { questionElapsedMs?: number | null }).questionElapsedMs;
+    // La colonne est à la seconde : relue, elle peut avoir perdu jusqu'à 999 ms.
+    assert.ok(typeof servi === "number" && servi >= 5_000 && servi < 6_500, `durée servie : ${servi}`);
+  });
+});
