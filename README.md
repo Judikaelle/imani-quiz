@@ -335,10 +335,24 @@ plus tard « Deployment was blocked ».
 npm run deployer
 ```
 
-C'est `vercel deploy --prod --yes` : la commande téléverse les sources et
-laisse Vercel construire. Il n'y a plus de commit à attribuer, donc plus
-d'auteur à refuser. La première fois, `npx vercel login` ouvre la session ;
-elle est ensuite gardée sur le poste, et rien ne circule dans le dépôt.
+C'est `vercel deploy --prod --yes` : la commande téléverse le dossier et
+laisse Vercel construire. La première fois, `npx vercel login` ouvre la
+session ; elle est ensuite gardée sur le poste, et rien ne circule dans le
+dépôt.
+
+**Le commit de tête compte quand même.** On l'a cru sans auteur à refuser, et
+c'est faux : la commande joint les métadonnées git du dossier, et Vercel
+bloque un auteur de tête qu'il ne relie pas au compte. Le 19 septembre, un
+`git pull` qui ramenait un commit de Tony a laissé « Building… » tourner une
+heure, sans une ligne d'erreur ailleurs que sur le tableau de bord.
+
+**`npm run deployer` vérifie donc d'abord** (le script `predeployer`,
+[`scripts/verifier-deploiement.ts`](scripts/verifier-deploiement.ts)) que le
+dossier est exactement `origin/main` — rien de non commité, rien de non poussé,
+rien de non tiré — et que le commit de tête est signé de Pierre. Sinon il
+refuse avant que Vercel ne reçoive quoi que ce soit, et dit quoi faire.
+`npm run deployer --ignore-scripts` passe outre : c'est un choix qu'on assume
+et qu'on dit.
 
 **Conséquence à connaître :** une poussée de l'autre personne ne part pas en
 production toute seule. Elle attend que le propriétaire du compte déploie, et

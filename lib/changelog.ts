@@ -165,6 +165,10 @@ export const CHANGELOG: Release[] = [
         kind: "correctif",
         text: "Outillage&nbsp;: **les secrets de production ne s’exportent plus dans le shell.** `npm run sauvegarde` et `npm run purger` lisent eux-mêmes `.env.secrets.local`. La consigne d’avant les exportait pour toute la session, et une variable du shell l’emportant sur un fichier, la commande «&nbsp;locale&nbsp;» suivante — une migration, `npm run dev` — visait la production. La purge annonce elle aussi la base qu’elle va toucher.",
       },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **`npm run deployer` vérifie ce qu’il s’apprête à servir.** Il téléversait le dossier tel quel&nbsp;: une retouche jamais commitée partait en production sans que main la porte, un dossier en retard sur main en retirait ce qu’on n’avait pas tiré, et une tête signée de Tony bloquait la construction en silence, comme le 19 septembre. Il refuse maintenant un dossier qui n’est pas exactement origin/main, ou dont le commit de tête n’est pas de Pierre, avant que Vercel ne reçoive quoi que ce soit — et dit quoi faire.",
+      },
     ],
   },
   {

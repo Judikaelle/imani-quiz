@@ -248,6 +248,12 @@ comptent : voir « L'identité qui signe un commit » — un dernier commit sign
 quelqu'un que Vercel ne relie à aucun compte GitHub bloque la construction, en
 silence.
 
+**`npm run deployer` le vérifie avant de téléverser** (`predeployer`, voir
+[`lib/depot/deploiement.ts`](lib/depot/deploiement.ts)) : un dossier qui n'est
+pas exactement `origin/main` — retouche non commitée, commit non poussé ou non
+tiré — ou une tête que Vercel refuserait, et rien ne part. Le refus dit quoi
+faire ; `--ignore-scripts` passe outre, et ça se dit.
+
 **Seul le propriétaire du compte Vercel peut le lancer.** Vercel refuse de
 construire un commit dont l'auteur n'est pas membre de l'équipe, et l'offre
 gratuite n'admet personne d'autre — voir « Qui peut déclencher un déploiement »

@@ -20,6 +20,18 @@
 export const ADRESSES_CONNUES = ["pierre.gicquel@protonmail.ch", "tony.corlay@gmail.com"] as const;
 
 /**
+ * Les adresses que Vercel relie au compte qui déploie : celles qui peuvent
+ * signer le commit de tête d'un déploiement.
+ *
+ * Plus étroite qu'ADRESSES_CONNUES, et c'est la forme du compte, pas un
+ * réglage : l'offre gratuite n'admet qu'une personne. Un commit de Tony est
+ * bon pour le dépôt, et bloque le déploiement s'il est en tête — voir
+ * AGENTS.md, « L'identité qui signe un commit », et l'incident du
+ * 19 septembre.
+ */
+export const ADRESSES_DU_DEPLOIEMENT = ["pierre.gicquel@protonmail.ch"] as const;
+
+/**
  * Les adresses d'auteur qu'aucun compte GitHub ne porte, parmi celles-ci.
  *
  * Rend les adresses et non les commits : c'est l'adresse qu'il faut corriger,
