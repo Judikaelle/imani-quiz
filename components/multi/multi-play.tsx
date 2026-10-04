@@ -279,9 +279,12 @@ export function MultiPlay({
       sortie={
         sortieDemandee ? (
           <span className="flex items-center gap-2 text-xs">
-            {/* Ce que ça coûte : à soi, pas aux autres — la partie continue. */}
-            <span className="font-black" style={{ color: "var(--candy-lose)" }}>
-              Tu quittes ; la partie continue sans toi.
+            {/* Ce que ça coûte, dit comme la barre système le dit : la même
+                règle, `consequenceDuDepart`. Le texte était écrit en dur — « la
+                partie continue sans toi » — alors qu'à deux, ou seul face à des
+                bots, elle s'arrête. */}
+            <span className="font-black" style={{ color: "var(--candy-lose-texte)" }}>
+              {depart ?? "Tu la quittes ; elle continue sans toi."}
             </span>
             <button
               type="button"

@@ -4,9 +4,9 @@
 // drizzle-orm and the whole schema to the browser — same reason `melange`
 // lives in lib/quiz/melange.ts. lib/depot/garde-client.test.ts keeps it so.
 
-/** Odd only — an even round count could end in a tie with no way to decide it. */
 /**
- * Trois formats, et pas dix.
+ * Trois formats, et pas dix — tous impairs : un nombre pair de manches peut
+ * finir à égalité, sans rien pour départager.
  *
  * Les formats longs promettaient ce que le corpus ne peut pas tenir : un BO21
  * de 20 questions en demande 420, quand un thème en compte une centaine. On
@@ -53,14 +53,10 @@ export function roundsToWin(maxRounds: number): number {
 }
 
 /**
- * Comment les thèmes des manches sont décidés à la création.
+ * Deux façons de fixer les thèmes des manches à la création, et non trois.
  *
- * Dans les trois cas le thème reste caché jusqu'au début de sa manche (voir
- * scoreMatchRounds) : même celui qui les a choisis ne les annonce pas à
- * l'adversaire à l'avance.
- */
-/**
- * Deux façons de fixer les thèmes, et non trois.
+ * Dans les deux cas, le thème reste caché jusqu'au début de sa manche (voir
+ * scoreMatchRounds) : même qui les a choisis ne les annonce pas à l'avance.
  *
  * « Un seul thème, aléatoire » a été retiré : il tirait un thème imposé pour
  * tout le match, ce que personne ne choisissait — qui veut un thème unique le

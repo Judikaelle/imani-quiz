@@ -3,6 +3,9 @@ import { ListeDuMenu, MODES_DE_JEU } from "@/components/menu/liste-du-menu";
 import { getSessionUsername } from "@/lib/auth/session";
 import { navTransition } from "@/lib/nav/transition";
 
+/** Le compte s'écrit d'après la liste : « Deux modes » restait affiché au-dessus de trois tuiles. */
+const NOMBRE_EN_LETTRES: Record<number, string> = { 2: "Deux", 3: "Trois", 4: "Quatre", 5: "Cinq", 6: "Six" };
+
 /**
  * Le choix du mode de jeu.
  *
@@ -44,7 +47,7 @@ export default async function JouerPage() {
             >
               <span className="candy-joker text-[7rem] leading-none">🎲</span>
               <span className="candy-title text-4xl" style={{ color: "var(--candy-p2)" }}>
-                Deux modes
+                {NOMBRE_EN_LETTRES[MODES_DE_JEU.length] ?? MODES_DE_JEU.length} modes
               </span>
             </div>
           </div>

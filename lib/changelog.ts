@@ -144,6 +144,35 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.53.9",
+    date: "2026-10-04",
+    heure: "15:53",
+    pousseur: "Pierre",
+    title: "Des statistiques pour toutes les parties",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Les Statistiques comptent toutes tes parties.** Elles ne lisaient que le duel, sorti du menu&nbsp;: dix parties de Multijoueur et trois Battle Royale y donnaient «&nbsp;Aucun duel terminé pour l’instant&nbsp;». Une partie à plusieurs se gagne maintenant au premier rang — partagé, c’est un nul —, une Battle Royale en restant debout. Le rendement par question compte les parties classiques, et «&nbsp;Toutes les parties&nbsp;» liste chacune avec son rang.",
+      },
+      {
+        kind: "correctif",
+        text: "**«&nbsp;Mes erreurs&nbsp;», la calibration et «&nbsp;Ce que tu retiens&nbsp;» comptent les parties à plusieurs.** Une erreur faite en Multijoueur ou en Battle Royale n’apparaissait nulle part. Seules les parties terminées comptent&nbsp;: le verdict d’une réponse ne se montre qu’au projecteur.",
+      },
+      {
+        kind: "correctif",
+        text: "**La série en cours s’arrête au premier résultat qui la casse.** Victoire, défaite, victoire s’affichait comme deux victoires d’affilée.",
+      },
+      {
+        kind: "correctif",
+        text: "**Quitter en pleine partie dit ce qui va vraiment se passer.** Le bouton annonçait toujours «&nbsp;la partie continue sans toi&nbsp;», même quand partir l’arrêtait — à deux, ou seul face à des bots —, et disait l’inverse du menu pour le même geste. Il dit maintenant la même chose que lui.",
+      },
+      {
+        kind: "correctif",
+        text: "**L’écran Jouer annonce trois modes**, et non deux, au-dessus de ses trois tuiles. Outillage&nbsp;: la documentation dit enfin ce que fait le code — le jeu écrit ses statistiques de séance dans la base de Hyphe, la base de jeu compte une quinzaine de tables, le README présente le Multijoueur, le Battle Royale et l’Entraînement — et quelques commentaires orphelins ont retrouvé leur fonction.",
+      },
+    ],
+  },
+  {
     version: "0.53.8",
     date: "2026-10-04",
     heure: "15:34",
