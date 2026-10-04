@@ -77,7 +77,11 @@ export function TourDeQuestion({
   myStaked: boolean;
   /** Les autres se sont tous engagés : ma certitude fera tourner la question, inutile de rêvasser. */
   autresEngages: boolean;
-  /** Envoie la proposition. Un rejet retire la tuile peinte : le serveur n'a rien reçu. */
+  /**
+   * Envoie la proposition. Un rejet retire la tuile peinte : le serveur n'a
+   * rien reçu. Une résolution à `false` aussi : il l'a reçue et ne l'a pas
+   * retenue — voir repondreMulti.
+   */
   repondre: (questionId: string, label: string, atMs: number) => Promise<unknown>;
   /** Envoie la certitude. L'appelant s'occupe de son échec. */
   miser: (questionId: string, value: Confidence, atMs: number) => void;
@@ -213,13 +217,21 @@ export function TourDeQuestion({
       const answeredAtMs = Math.max(0, Math.round(elapsedMs));
       playFx(tone);
       setPick({ questionId: question.id, label, atMs: answeredAtMs });
+      // Retirer la tuile peinte plutôt que de laisser l'écran affirmer une
+      // réponse que le serveur n'a pas — la certitude se poserait dessus et ne
+      // noterait rien.
+      const retirer = () =>
+        setPick((prec) => (prec?.questionId === question.id && prec.label === label ? null : prec));
       repondre(question.id, label, answeredAtMs)
+        .then((retenue) => {
+          // Le serveur a répondu qu'il ne retenait pas ce clic — trop tard, le
+          // plus souvent, dans la dernière demi-seconde. Ce n'est pas une
+          // panne : rien à rapporter, seulement à ne pas mentir.
+          if (retenue === false) retirer();
+        })
         .catch((e: unknown) => {
-          // L'envoi n'est pas arrivé : le serveur n'a rien de ce clic. Retirer
-          // la tuile peinte plutôt que de laisser l'écran affirmer une réponse
-          // qui n'existe pas — la certitude se poserait dessus et ne noterait
-          // rien.
-          setPick((prec) => (prec?.questionId === question.id && prec.label === label ? null : prec));
+          // L'envoi n'est pas arrivé : le serveur n'a rien de ce clic.
+          retirer();
           rapporterErreur(e, `${contexte} — répondre`);
         })
         // Le verrou se relevait dans le `.then`, et un rejet le sautait : il

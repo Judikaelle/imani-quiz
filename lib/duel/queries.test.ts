@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { and, eq } from "drizzle-orm";
 import type { DrizzleDb } from "@/lib/db/client";
 import { duelAnswer, duelSession } from "@/lib/db/schema";
+import { LONGUEUR_MAX_D_UNE_REPONSE } from "@/lib/quiz/choix";
 import { seedThemes, useTestDb } from "@/lib/test-support/db";
 import { listDuelHistory } from "./history";
 import { DUEL_BOT_USERNAME } from "./bot";
@@ -128,6 +129,18 @@ describe("submitDuelAnswer — la notation est faite par le serveur", () => {
     const { id, questionId } = await playingDuel({ mode: "libre" });
     await submitDuelAnswer(id, HOST, questionId, "Toulouse");
     assert.equal((await answerOf(id, HOST))?.correct, false);
+  });
+
+  it("n'écrit pas un choix qu'aucune proposition ne porte, ni un texte libre démesuré", async () => {
+    // Le choix de chacun revient à l'autre au projecteur : un texte inventé,
+    // envoyé à la main, s'y affichait tel quel — et rien ne bornait sa longueur.
+    const qcm = await playingDuel();
+    await submitDuelAnswer(qcm.id, HOST, qcm.questionId, "Abonnez-vous à ma chaîne");
+    assert.equal(await answerOf(qcm.id, HOST), undefined);
+
+    const libre = await playingDuel({ mode: "libre" });
+    await submitDuelAnswer(libre.id, HOST, libre.questionId, "x".repeat(LONGUEUR_MAX_D_UNE_REPONSE + 1));
+    assert.equal(await answerOf(libre.id, HOST), undefined);
   });
 
   it("date la réponse sur l'horloge du serveur, pas sur celle du client", async () => {

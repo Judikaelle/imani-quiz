@@ -27,6 +27,7 @@ import {
   survivants,
 } from "@/lib/multi/royale";
 import { joueursDe, membreDe, partiePourJoueur } from "@/lib/multi/salle";
+import { choixRecevable } from "@/lib/quiz/choix";
 import { type Confidence, estConfiance } from "@/lib/quiz/confidence";
 import { answerMatches } from "@/lib/quiz/match";
 
@@ -38,33 +39,52 @@ import { answerMatches } from "@/lib/quiz/match";
  * ne se réécrit plus ; un geste arrivé après la question ne compte pas.
  */
 
+/**
+ * Répond à la question en cours, et dit si la réponse est retenue.
+ *
+ * `false` quand elle ne l'est pas — trop tard, hors jeu, ou un choix
+ * qu'aucune proposition ne porte. Le refus était muet : l'action se résolvait
+ * comme une réussite, et l'écran gardait la tuile allumée sur une réponse que
+ * le serveur avait jetée ; en royale, elle coûtait une vie à la charnière sans
+ * que rien ne l'ait annoncé.
+ */
 export async function repondreMulti(
   partieId: string,
   username: string,
   questionId: string,
   choice: string,
   annonceMs?: number,
-) {
+): Promise<boolean> {
+  // L'HEURE D'ARRIVÉE, AVANT TOUTE LECTURE. Lue après la partie, le membre et
+  // le contenu — qui va à la base sur une instance froide —, elle comptait ces
+  // allers-retours contre la joueuse : un clic arrivé dans les temps pouvait
+  // être jugé en retard, et coûter une vie en royale. Le démarrage à froid de
+  // la fonction, lui, précède cette ligne et reste compté.
+  const recuMs = Date.now();
   const db = getDuelDb();
   const p = await db.select().from(partie).where(eq(partie.id, partieId)).get();
-  if (!p) return;
-  if (p.status !== "playing" || !p.questionStartedAt) return;
-  if (p.questionIds[p.currentIndex] !== questionId) return;
+  if (!p) return false;
+  if (p.status !== "playing" || !p.questionStartedAt) return false;
+  if (p.questionIds[p.currentIndex] !== questionId) return false;
   // Une ligne, pas cinquante : voir membreDe. L'ordre compte — les gardes qui
   // ne coûtent rien passent avant celle qui lit la base.
   const moi = await membreDe(db, partieId, username);
   // Parti ou éliminé : dans les deux cas on ne joue plus. La différence est
   // ailleurs — l'éliminé, lui, continue de recevoir l'état et de regarder.
-  if (!moi || moi.abandonne) return;
-  if (p.modeDeJeu === "royale" && estElimine(moi)) return;
+  if (!moi || moi.abandonne) return false;
+  if (p.modeDeJeu === "royale" && estElimine(moi)) return false;
 
   const question = (await getQuestionsByIds([questionId])).get(questionId) ?? null;
-  if (!question) return;
+  if (!question) return false;
+  // Le choix revient aux autres — une tuile par choix distinct à la révélation
+  // d'une royale, au projecteur du Multijoueur : n'importe quel texte envoyé à
+  // la main s'y affichait. Voir choixRecevable.
+  if (!choixRecevable(question, choice)) return false;
   const limitMs = questionTimerSeconds(question, p) * 1000;
-  const elapsedMs = Date.now() - p.questionStartedAt.getTime();
+  const elapsedMs = recuMs - p.questionStartedAt.getTime();
   // La royale ferme au chrono ; le classique reste jouable pendant la saignée,
   // jusqu'au bout de la grâce — voir propositionRecevable.
-  if (p.modeDeJeu === "royale" ? elapsedMs > limitMs : !propositionRecevable(elapsedMs, limitMs)) return;
+  if (p.modeDeJeu === "royale" ? elapsedMs > limitMs : !propositionRecevable(elapsedMs, limitMs)) return false;
   // LA ROYALE REFUSE TOUT ÉCOULÉ NÉGATIF, et elle seule.
   //
   // Un écoulé négatif est une convention assumée du dépôt — voir
@@ -80,7 +100,7 @@ export async function repondreMulti(
   //
   // Sans tolérance de dérive d'horloge, et c'est volontaire : le temps retenu
   // est celui du serveur (voir tempsRetenu), qui est l'autorité.
-  if (p.modeDeJeu === "royale" && elapsedMs < 0) return;
+  if (p.modeDeJeu === "royale" && elapsedMs < 0) return false;
 
   const correct =
     question.mode === "qcm" ? choice === question.answer : answerMatches(choice, question.answer, question.acceptedAnswers);
@@ -95,6 +115,7 @@ export async function repondreMulti(
       setWhere: isNull(partieReponse.confidence),
     })
     .run();
+  return true;
 }
 
 export async function miserMulti(
@@ -271,7 +292,13 @@ export async function arbitrerPartie(partieId: string, arbitre: string): Promise
       .all();
     // On ne prend de vie qu'à ceux qui en ont encore : un éliminé ne tombe pas
     // deux fois, et un parti ne tombe pas du tout.
-    const perdants = perdentUneVie(enJeu, verdicts);
+    //
+    // ET PERSONNE NE TOMBE SUR UNE QUESTION DONT LE CONTENU A DISPARU. Hyphe
+    // peut la retirer en cours de partie : plus personne ne peut y répondre —
+    // repondreMulti la refuse, les bots se taisent —, et ce silence comptait
+    // comme une erreur pour toute la table, jusqu'à l'élimination générale.
+    // Le tour passe, neutre.
+    const perdants = question ? perdentUneVie(enJeu, verdicts) : [];
     if (perdants.length > 0) {
       // Une seule instruction, et elle porte sa propre garde : `arbitrerPartie`
       // écrit ici AVANT la garde de concurrence, et à chaque question expirée
