@@ -161,6 +161,11 @@ base lue et l'instant de la sauvegarde
 (`duel-<base>-AAAA-MM-JJTHH-MM-SSZ.sql`), et n'en remplace jamais un autre :
 relancer la sauvegarde après une opération ratée garde la copie d'avant.
 
+Toute la base se lit **d'un seul lot de lecture**, donc à un seul instant : une
+partie jouée pendant la sauvegarde y est entière ou absente, jamais à moitié.
+Elle se lisait table après table, et pouvait garder des réponses sans leur
+partie.
+
 Il contient les `CREATE` puis un `INSERT` par ligne : il se rejoue avec
 `sqlite3 nouvelle.db < fichier.sql`, et se relit à l'œil. `data/` n'est pas
 versionné — la sauvegarde contient de vraies parties.

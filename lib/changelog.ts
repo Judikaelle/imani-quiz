@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.54.2",
+    date: "2026-10-04",
+    heure: "18:52",
+    pousseur: "Pierre",
+    title: "Une sauvegarde d’un seul instant",
+    entries: [
+      {
+        kind: "correctif",
+        text: "Outillage&nbsp;: **la sauvegarde lit toute la base d’un seul lot.** Elle lisait les tables l’une après l’autre, une quarantaine de requêtes sur quelques secondes&nbsp;: une partie jouée pendant ce temps pouvait s’y retrouver à moitié, des réponses sans leur partie. Tout se lit maintenant dans une seule transaction en lecture — la base à un seul instant, et un aller-retour au lieu d’une quarantaine. Le fichier produit est le même, ligne pour ligne.",
+      },
+    ],
+  },
+  {
     version: "0.54.1",
     date: "2026-10-04",
     heure: "18:29",
