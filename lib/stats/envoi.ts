@@ -1,8 +1,7 @@
 import { and, eq } from "drizzle-orm";
 import { getDb, getDuelDb } from "@/lib/db/client";
-import { duelAnswer, partieReponse, quizAttempt, quizSession, statsEnvoyees } from "@/lib/db/schema";
+import { partieReponse, quizAttempt, quizSession, statsEnvoyees } from "@/lib/db/schema";
 import { isDemoQuestionId } from "@/lib/duel/demo-questions";
-import { duelForParticipant } from "@/lib/duel/participation";
 import { partiePourJoueur } from "@/lib/multi/salle";
 import type { Confidence } from "@/lib/quiz/confidence";
 import { slugsDeMatieres } from "@/lib/quiz/matieres";
@@ -54,10 +53,11 @@ export interface ReponseDeStats {
 export async function ecrireSeanceHyphe(theme: string | null, answers: ReponseDeStats[]) {
   // Une manche jouée sur le pool de démonstration ne laisse rien ici : ses
   // questionId ne correspondent à aucune ligne quiz_question, et la clé
-  // étrangère de quiz_attempt les refuse — chaque duel de démo terminait donc
-  // sur une erreur. Les enregistrer si elle ne les refusait pas serait pire :
-  // ce sont les statistiques de quiz de Hyphe, pas celles d'un bac à sable. Le
-  // duel lui-même reste intégralement conservé dans les tables duel_*.
+  // étrangère de quiz_attempt les refuse — chaque partie de démo terminait
+  // donc sur une erreur. Les enregistrer si elle ne les refusait pas serait
+  // pire : ce sont les statistiques de quiz de Hyphe, pas celles d'un bac à
+  // sable. La partie elle-même reste intégralement conservée dans la base de
+  // jeu.
   if (answers.length === 0 || answers.some((a) => isDemoQuestionId(a.questionId))) return null;
 
   // Un seul aller-retour, atomique. C'était une transaction interactive : un
@@ -77,47 +77,28 @@ export async function ecrireSeanceHyphe(theme: string | null, answers: ReponseDe
   return { id, score, total: answers.length };
 }
 
-export type GenreDePartie = "duel" | "partie";
-
 /**
  * Les réponses de ce joueur à cette partie, telles que le serveur les a
  * corrigées — une par question, fausse quand elle n'a pas été donnée, comme
  * l'écran de fin les comptait.
  *
- * Null si la partie n'est pas finie, n'est pas la sienne, ou a été fabriquée
- * par le mode debug.
+ * Null si la partie n'est pas finie, ou n'est pas la sienne. Le duel envoyait
+ * aussi les siennes, jusqu'à son retrait le 4 octobre 2026 : stats_envoyees
+ * garde sa colonne `genre`, et les lignes « duel » d'alors.
  */
 async function mesReponses(
-  genre: GenreDePartie,
   partieId: string,
   username: string,
 ): Promise<{ theme: string | null; reponses: ReponseDeStats[] } | null> {
   const db = getDuelDb();
-  let questionIds: string[];
-  let theme: string | null;
-  let lignes: { questionId: string; correct: boolean; confidence: Confidence | null }[];
-
-  if (genre === "duel") {
-    const session = await duelForParticipant(db, partieId, username);
-    if (!session || session.status !== "finished" || session.debug) return null;
-    questionIds = session.questionIds;
-    theme = session.theme;
-    lignes = await db
-      .select({ questionId: duelAnswer.questionId, correct: duelAnswer.correct, confidence: duelAnswer.confidence })
-      .from(duelAnswer)
-      .where(and(eq(duelAnswer.duelSessionId, partieId), eq(duelAnswer.username, username)))
-      .all();
-  } else {
-    const lue = await partiePourJoueur(db, partieId, username);
-    if (!lue || lue.partie.status !== "finished") return null;
-    questionIds = lue.partie.questionIds;
-    theme = lue.partie.theme;
-    lignes = await db
-      .select({ questionId: partieReponse.questionId, correct: partieReponse.correct, confidence: partieReponse.confidence })
-      .from(partieReponse)
-      .where(and(eq(partieReponse.partieId, partieId), eq(partieReponse.username, username)))
-      .all();
-  }
+  const lue = await partiePourJoueur(db, partieId, username);
+  if (!lue || lue.partie.status !== "finished") return null;
+  const { questionIds, theme } = lue.partie;
+  const lignes: { questionId: string; correct: boolean; confidence: Confidence | null }[] = await db
+    .select({ questionId: partieReponse.questionId, correct: partieReponse.correct, confidence: partieReponse.confidence })
+    .from(partieReponse)
+    .where(and(eq(partieReponse.partieId, partieId), eq(partieReponse.username, username)))
+    .all();
 
   const parQuestion = new Map(lignes.map((l) => [l.questionId, l]));
   const reponses = questionIds.map((questionId) => {
@@ -138,17 +119,17 @@ async function mesReponses(
  * l'écriture échoue ensuite (base de contenu injoignable), la réservation est
  * rendue, et la prochaine ouverture de l'écran réessaiera.
  */
-export async function envoyerMesStats(genre: GenreDePartie, partieId: string, username: string) {
+export async function envoyerMesStats(partieId: string, username: string) {
   // Avant toute lecture : les autres comptes n'ont rien à envoyer, et rien à
   // relire. Voir COMPTE_DE_HYPHE.
   if (!envoieAHyphe(username)) return null;
-  const lu = await mesReponses(genre, partieId, username);
+  const lu = await mesReponses(partieId, username);
   if (!lu || lu.reponses.some((r) => isDemoQuestionId(r.questionId))) return null;
 
   const db = getDuelDb();
   const reservee = await db
     .insert(statsEnvoyees)
-    .values({ genre, partieId, username })
+    .values({ genre: "partie", partieId, username })
     .onConflictDoNothing()
     .returning({ id: statsEnvoyees.id })
     .get();

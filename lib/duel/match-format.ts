@@ -1,4 +1,4 @@
-// Pure constants, deliberately with no import of lib/db or lib/duel/match.ts:
+// Pure constants, deliberately with no import of lib/db:
 // this file is imported from client components (the Playoffs creation form,
 // the match tracker header), and anything that pulls in the DB layer ships
 // drizzle-orm and the whole schema to the browser — same reason `melange`
@@ -25,23 +25,12 @@ export const MATCH_ROUND_QUESTION_COUNTS = [3, 5, 7, 10, 15, 20];
  * l'instant où elle est scorée — ce qui va plus vite que le reveal censé
  * l'annoncer. Tout affichage de score passe donc par ici, faute de quoi deux
  * compteurs à l'écran finissent par raconter deux histoires différentes.
- *
- * Le type vient de lib/duel/match.ts, en import de type seulement : il
- * s'efface à la compilation et n'entraîne pas la couche base dans le bundle
- * client (voir l'entête de ce fichier).
  */
 export function knownRounds<T extends RoundOutcome>(rounds: T[], viewing: number, revealed: Set<number>): T[] {
   return rounds.filter((r) => r.winner !== null && (r.round < viewing || revealed.has(r.round)));
 }
 
-export function scoreOf(rounds: RoundOutcome[], me: "host" | "guest"): { mine: number; theirs: number } {
-  return {
-    mine: rounds.filter((r) => r.winner === me).length,
-    theirs: rounds.filter((r) => r.winner !== "draw" && r.winner !== me).length,
-  };
-}
-
-/** Ce que knownRounds/scoreOf ont besoin de savoir d'une manche — DuelMatchRoundInfo en est un sur-ensemble. */
+/** Ce que knownRounds a besoin de savoir d'une manche. */
 export interface RoundOutcome {
   round: number;
   winner: "host" | "guest" | "draw" | null;

@@ -28,7 +28,7 @@ const OUTCOMES = [
 /** La pastille d'une ligne d'historique. */
 const TEINTE = { victoire: "var(--candy-win)", defaite: "var(--candy-lose)", nul: "var(--candy-gold)" } as const;
 
-export default async function DuelStatsPage() {
+export default async function StatistiquesPage() {
   const username = await getSessionUsername();
   if (!username) return null; // proxy.ts already guarantees a session for every route
 
@@ -53,7 +53,7 @@ export default async function DuelStatsPage() {
             <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-gold)" }}>
               Statistiques
             </h1>
-            <p className="text-sm text-muted-foreground">Toutes les parties terminées : Multijoueur, Battle Royale et duel.</p>
+            <p className="text-sm text-muted-foreground">Toutes les parties terminées : Multijoueur, Battle Royale, et les anciens duels.</p>
           </div>
 
           {total === 0 ? (
@@ -146,13 +146,9 @@ export default async function DuelStatsPage() {
               <div className="candy-card mt-6 p-7">
                 <h2 className="mb-5 text-lg font-black">Toutes les parties</h2>
                 <ul className="divide-y divide-border">
-                  {resultats.map((r) => (
-                    <li key={`${r.genre}-${r.id}`}>
-                      <Link
-                        href={r.lien}
-                        transitionTypes={[NAV_FORWARD]}
-                        className="flex items-center justify-between gap-4 py-2.5 text-sm hover:opacity-70"
-                      >
+                  {resultats.map((r) => {
+                    const ligne = (
+                      <>
                         <span className="flex items-center gap-2.5">
                           <span className="size-2.5 shrink-0 rounded-full" style={{ background: TEINTE[r.issue] }} />
                           {r.contre}
@@ -160,9 +156,25 @@ export default async function DuelStatsPage() {
                         <span className="tabular-nums text-muted-foreground">
                           {r.bilan} · <DateLocale ms={r.quand.getTime()} options={{ day: "2-digit", month: "2-digit", year: "numeric" }} />
                         </span>
-                      </Link>
-                    </li>
-                  ))}
+                      </>
+                    );
+                    return (
+                      <li key={`${r.genre}-${r.id}`}>
+                        {/* Un duel se lit sans s'ouvrir : son écran est parti avec lui. */}
+                        {r.lien ? (
+                          <Link
+                            href={r.lien}
+                            transitionTypes={[NAV_FORWARD]}
+                            className="flex items-center justify-between gap-4 py-2.5 text-sm hover:opacity-70"
+                          >
+                            {ligne}
+                          </Link>
+                        ) : (
+                          <div className="flex items-center justify-between gap-4 py-2.5 text-sm">{ligne}</div>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             </>

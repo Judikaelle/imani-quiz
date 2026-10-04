@@ -1,12 +1,12 @@
 import { and, desc, eq, inArray, isNull } from "drizzle-orm";
 import { soloAnswer, soloSession } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
-import { nextWholeSecond, propositionRecevable } from "@/lib/duel/chrono";
+import { DUEL_TIMER_SECONDS, nextWholeSecond, propositionRecevable } from "@/lib/duel/chrono";
+import { type PlayableQuestion, withoutSolution } from "@/lib/duel/etat";
 import { lectureDe } from "@/lib/duel/lecture";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
 import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
-import { DUEL_TIMER_SECONDS, type PlayableQuestion, withoutSolution } from "@/lib/duel/queries";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
 import { type BilanSeance, scoreSeance } from "@/lib/solo/scoring";
 import { choixRecevable } from "@/lib/quiz/choix";
@@ -85,11 +85,14 @@ export const SOLO_RATTRAPAGE_MAX = 20;
  * Les identifiants viennent de l'appelant et ne sont pas retirés au hasard :
  * on garde donc l'ordre reçu, et on borne pour qu'une longue liste d'erreurs
  * ne fasse pas une séance interminable — le reste attendra la prochaine.
+ *
+ * Le mode debug s'en sert aussi, pour jouer une question précise : `debug`
+ * tient alors la séance hors des statistiques et de la liste des séances.
  */
 export async function creerSeanceSurQuestions(
   username: string,
   questionIds: string[],
-  options: { timerSeconds?: number } = {},
+  options: { timerSeconds?: number; debug?: boolean } = {},
 ): Promise<{ id: string }> {
   const retenues = questionIds.slice(0, SOLO_RATTRAPAGE_MAX);
   if (retenues.length === 0) throw new Error("Aucune erreur à rejouer.");
@@ -103,6 +106,7 @@ export async function creerSeanceSurQuestions(
       theme: null,
       timerSeconds: options.timerSeconds ?? DUEL_TIMER_SECONDS,
       questionStartedAt: nextWholeSecond(Date.now() + (await lectureDeLaQuestion(retenues[0]))),
+      debug: options.debug ?? false,
     })
     .returning()
     .get();
@@ -439,7 +443,8 @@ export async function listerSeances(username: string, limite = 6): Promise<Seanc
   const seances = await db
     .select()
     .from(soloSession)
-    .where(eq(soloSession.username, username))
+    // Une question jouée depuis le debug n'est pas une séance qu'on a faite.
+    .where(and(eq(soloSession.username, username), eq(soloSession.debug, false)))
     .orderBy(desc(soloSession.createdAt))
     .limit(limite)
     .all();

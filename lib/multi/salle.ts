@@ -32,7 +32,7 @@ import { DUREE_DE_REVELATION_MS, dureeDuBalayage, PASSAGE_D_ENTREE_MS, survivant
  * Le salon d'une partie à plusieurs : la créer, y entrer, choisir sa figure,
  * la lancer, la quitter.
  *
- * Mêmes précautions que le salon du duel (lib/duel/salle.ts), et pour les
+ * Mêmes précautions que le salon du duel avait, et pour les
  * mêmes raisons : chaque fonction est une action serveur, donc une adresse
  * qu'on peut appeler à la main, et vérifie elle-même qui la demande.
  */

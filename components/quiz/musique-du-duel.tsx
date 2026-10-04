@@ -48,7 +48,7 @@ export function MusiqueDuDuel({ auMenu }: { auMenu: boolean }) {
   }, [niveau]);
 
   useEffect(() => {
-    fetch("/api/duel/tracks")
+    fetch("/api/musique")
       .then((res) => (res.ok ? res.json() : { tracks: [] }))
       .then((data: { tracks?: string[]; menu?: string[] }) => {
         setPistes(data.tracks ?? []);

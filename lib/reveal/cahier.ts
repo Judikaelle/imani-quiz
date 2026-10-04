@@ -24,7 +24,7 @@
  * réglée — avant, elle ne porte que son numéro.
  */
 import { activeGroup, type RevealShown } from "@/lib/duel/reveal-script";
-import type { DuelResultRow } from "@/lib/duel/queries";
+import type { DuelResultRow } from "@/lib/duel/etat";
 import { CONFIDENCE_BY_VALUE } from "@/lib/quiz/confidence";
 import { contextesDuProjecteur } from "@/lib/reveal/contexte";
 import { type CoteMacaron, macaronsRendus } from "@/lib/reveal/macarons";

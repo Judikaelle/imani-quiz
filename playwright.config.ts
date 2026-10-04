@@ -40,23 +40,18 @@ const PORTE = !!process.env.PORTE;
 export default defineConfig({
   testDir: "./e2e",
   /*
-   * LE DUEL N'EST PLUS DANS LA PORTE.
+   * Ni duel ni Banc d'essai, depuis le 4 octobre 2026.
    *
-   * Il pesait 42 % des quarante-sept minutes de travail d'une poussée — à lui
-   * seul plus que tout le reste réuni — pour un mode qui sort du menu : on
-   * joue désormais à deux dans le Multijoueur, et le duel ne reste joignable
-   * que par un lien direct.
+   * Le duel, sorti de la porte quand il pesait 42 % du travail d'une
+   * poussée, est retiré avec ses parcours : on joue à deux dans le
+   * Multijoueur, que multijoueur.spec.ts et playoffs-multi.spec.ts couvrent.
+   * Ceux qui passaient par un duel pour vérifier autre chose — le clavier, la
+   * manette, Mes erreurs, les Statistiques, la coupure réseau — jouent
+   * désormais une partie contre un bot (partieContreUnBot).
    *
-   * Ignorés, pas supprimés : ces parcours savent des choses qu'aucun autre ne
-   * sait, et le jour où le duel revient ou qu'on veut vérifier ce qu'il est
-   * devenu, `npm run e2e:duel` les rejoue tels quels. Un fichier effacé, lui,
-   * ne se rejoue pas.
-   *
-   * Ce qui les remplace dans la porte : multijoueur.spec.ts et
-   * playoffs-multi.spec.ts, qui couvrent le même terrain à deux joueurs et
-   * au-delà.
+   * Le Banc d'essai reste, mais rien ne le vérifie plus : c'est le choix de
+   * Pierre, pour un outil qui ne sert plus guère.
    */
-  testIgnore: ["duel.spec.ts", "deux-joueurs.spec.ts", "playoffs.spec.ts"],
   /**
    * Six travailleurs, et non un.
    *
@@ -101,8 +96,8 @@ export default defineConfig({
   /**
    * Une reprise, comme l'intégration continue en accordait.
    *
-   * Les plus longs de ces parcours courent contre de vraies horloges : un duel
-   * complet, deux navigateurs, un projecteur qui s'écoule au rythme réel. Trois
+   * Les plus longs de ces parcours courent contre de vraies horloges : une
+   * partie complète, deux navigateurs, un projecteur qui s'écoule au rythme réel. Trois
    * travailleurs sur un poste qui fait autre chose en même temps, et l'un
    * d'eux rate son échéance — deux fois de suite le 2026-09-15, sur un
    * parcours différent à chaque fois, et chacun vert joué seul.
@@ -115,8 +110,8 @@ export default defineConfig({
    */
   retries: 1,
   reporter: [["list"]],
-  // Un duel complet de cinq questions tient largement dedans ; la marge sert
-  // aux tours où le bot prend son temps.
+  // Une partie complète de cinq questions tient largement dedans ; la marge
+  // sert aux tours où le bot prend son temps.
   timeout: 150_000,
   expect: { timeout: 15_000 },
   use: {

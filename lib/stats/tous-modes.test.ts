@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { DrizzleDb } from "@/lib/db/client";
-import { partie, partieJoueur, partieReponse } from "@/lib/db/schema";
+import { duelAnswer, duelSession } from "@/lib/db/schema";
 import { getDuelBilan } from "@/lib/duel/bilan";
 import { getDuelCalibration, listDuelMistakes } from "@/lib/duel/history";
-import type { Confidence } from "@/lib/quiz/confidence";
 import { lireRetenues } from "@/lib/solo/retenues";
 import { seedThemes, useTestDb } from "@/lib/test-support/db";
+import { poserPartie } from "@/lib/test-support/parties";
 import { reponsesDe } from "./reponses";
 import { listerResultats, palmaresDe, type Resultat } from "./resultats";
 
@@ -30,66 +30,8 @@ before(async () => {
 });
 after(() => cleanup());
 
-let n = 0;
-interface Reponse {
-  username: string;
-  questionId: string;
-  correct: boolean;
-  confidence?: Confidence;
-}
-
-/** Une partie à plusieurs écrite telle que le jeu la laisse en base. */
-async function partieJouee(options: {
-  joueurs: { username: string; vies?: number; elimineAuTour?: number | null }[];
-  reponses: Reponse[];
-  questionIds: string[];
-  status?: "finished" | "playing";
-  mode?: "classique" | "royale";
-}) {
-  const id = `partie-tous-modes-${n++}`;
-  await db
-    .insert(partie)
-    .values({
-      id,
-      code: `TM${n}`,
-      hostUsername: options.joueurs[0].username,
-      questionIds: options.questionIds,
-      status: options.status ?? "finished",
-      modeDeJeu: options.mode ?? "classique",
-      theme: THEME,
-    })
-    .run();
-  await db
-    .insert(partieJoueur)
-    .values(
-      options.joueurs.map((j, i) => ({
-        partieId: id,
-        username: j.username,
-        joinedAtMs: i,
-        vies: j.vies ?? 3,
-        elimineAuTour: j.elimineAuTour ?? null,
-      })),
-    )
-    .run();
-  if (options.reponses.length) {
-    await db
-      .insert(partieReponse)
-      .values(
-        options.reponses.map((r, i) => ({
-          partieId: id,
-          username: r.username,
-          questionId: r.questionId,
-          correct: r.correct,
-          choice: r.correct ? "A" : "B",
-          confidence: r.confidence ?? "medium",
-          answeredAtMs: 1_000 + i,
-          stakedAtMs: 1_500 + i,
-        })),
-      )
-      .run();
-  }
-  return id;
-}
+/** Une partie à plusieurs, finie par défaut, sur le thème du fichier. */
+const partieJouee = (options: Omit<Parameters<typeof poserPartie>[1], "theme">) => poserPartie(db, { ...options, theme: THEME });
 
 describe("les réponses d'une personne", () => {
   it("comptent celles des parties à plusieurs terminées, pas celles en cours", async () => {
@@ -187,6 +129,25 @@ describe("les résultats", () => {
     const [perdu] = await listerResultats(tombe);
     assert.deepEqual([gagne.genre, gagne.issue], ["royale", "victoire"]);
     assert.deepEqual([perdu.issue, perdu.bilan], ["defaite", "2e sur 2"]);
+  });
+});
+
+describe("les anciens duels", () => {
+  it("restent comptés, sans lien : leur écran est parti avec eux", async () => {
+    // Le duel est retiré depuis le 4 octobre 2026 ; ses parties restent en
+    // base, et dans les statistiques de qui les a jouées. Leur ligne menait à
+    // /duel/<id>, qui n'existe plus.
+    const moi = "lecteur-6";
+    await db
+      .insert(duelSession)
+      .values({ id: "duel-ancien", code: "ANCIEN", hostUsername: moi, guestUsername: "autre-6", questionIds: [Q(0)], status: "finished", theme: THEME })
+      .run();
+    await db
+      .insert(duelAnswer)
+      .values({ duelSessionId: "duel-ancien", username: moi, questionId: Q(0), correct: true, choice: "A", answeredAtMs: 900, stakedAtMs: 1_000, confidence: "high" })
+      .run();
+    const [r] = await listerResultats(moi);
+    assert.deepEqual([r.genre, r.issue, r.lien], ["duel", "victoire", null]);
   });
 });
 

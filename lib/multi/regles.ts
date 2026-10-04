@@ -8,9 +8,9 @@ import { estBot, NOMBRE_MAX_DE_BOTS } from "@/lib/multi/bots";
  * qui entre, qui arbitre, quand une question se ferme et qui prend le point
  * de vitesse.
  *
- * Le duel a les siennes, écrites pour deux (voir lib/duel/entree.ts et
- * lib/duel/arbitre.ts). Ici tout se compte sur une liste de joueurs, et c'est
- * la seule différence de fond : le reste du déroulé est celui du duel.
+ * Le duel avait les siennes, écrites pour deux — il est retiré depuis le
+ * 4 octobre 2026. Ici tout se compte sur une liste de joueurs, et c'est la
+ * seule différence de fond : le reste du déroulé est celui du duel.
  */
 
 /** Les modes qu'une partie peut prendre. `classique` couvre aussi les Playoffs, qui n'en changent pas les règles d'effectif. */
@@ -334,8 +334,8 @@ export type PiedDuClassement = "resume" | "suite" | "attente";
  * venant du même relevé, les lire ensemble suffit — aucun délai à régler, et
  * aucun geste proposé qui soit déjà périmé.
  *
- * Les Playoffs du duel ont leurs trois branches depuis toujours (voir le pied
- * de DuelMatchPlay, qui attend « Préparation de la manche suivante… ») : là-bas
+ * Les Playoffs du duel avaient leurs trois branches depuis toujours (le pied
+ * de leur écran attendait « Préparation de la manche suivante… ») : là-bas
  * l'arbitre crée la manche d'avance et le bouton ne change que de vue, si bien
  * que la question ne s'est jamais posée. Le mode à plusieurs, où la manche se
  * lance, avait perdu la troisième.
@@ -375,7 +375,7 @@ export function cadenceDuMatch(
  * alors qu'un autre salon attendait juste derrière. Et préférer, quel que soit
  * son âge, celui dont on fait déjà partie renvoyait dans un vieux salon quitté
  * en fermant l'onglet, au lieu de celui que des amis venaient d'ouvrir : c'est
- * la règle du duel (clauseDuDernierEnAttente), et elle vaut ici aussi.
+ * la règle qu'avait le duel, et elle vaut ici aussi.
  *
  * `salles` va du plus récent au plus ancien. `mode` par défaut à `classique`
  * pour les Playoffs (lib/multi/match.ts), qui n'ont pas d'autre mode — le

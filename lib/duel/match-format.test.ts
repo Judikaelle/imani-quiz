@@ -7,7 +7,6 @@ import {
   MATCH_ROUND_QUESTION_COUNTS,
   playoffLabel,
   roundsToWin,
-  scoreOf,
   type RoundOutcome,
 } from "./match-format";
 
@@ -106,28 +105,6 @@ describe("knownRounds — ce qu'un joueur a le droit de savoir", () => {
       knownRounds(rounds, 5, new Set([5])).some((r) => r.round === 5),
       false,
     );
-  });
-});
-
-describe("scoreOf", () => {
-  const rounds: RoundOutcome[] = [
-    { round: 1, winner: "host" },
-    { round: 2, winner: "guest" },
-    { round: 3, winner: "host" },
-    { round: 4, winner: "draw" },
-  ];
-
-  it("compte du point de vue de l'hôte", () => {
-    assert.deepEqual(scoreOf(rounds, "host"), { mine: 2, theirs: 1 });
-  });
-
-  it("s'inverse du point de vue de l'invité", () => {
-    assert.deepEqual(scoreOf(rounds, "guest"), { mine: 1, theirs: 2 });
-  });
-
-  it("ne crédite personne d'une manche nulle", () => {
-    const h = scoreOf(rounds, "host");
-    assert.equal(h.mine + h.theirs, 3, "les 4 manches jouées dont une nulle donnent 3 victoires");
   });
 });
 

@@ -6,16 +6,17 @@ import type { Confidence } from "@/lib/quiz/confidence";
 /**
  * Les réponses d'une personne, tous modes confondus — la plus récente en tête.
  *
- * Il y a deux moteurs de partie, le duel et la partie à plusieurs, plus
- * l'entraînement. « Mes erreurs », la calibration et « Ce que tu retiens »
- * ne lisaient que le premier et le troisième : le duel est sorti du menu, et
+ * Trois sources : la partie à plusieurs, l'entraînement, et le duel — retiré
+ * le 4 octobre 2026, dont l'historique reste. « Mes erreurs », la calibration
+ * et « Ce que tu retiens » ne lisaient que le duel et l'entraînement, et
  * quarante mauvaises réponses en Multijoueur ou en Battle Royale
  * n'apparaissaient nulle part. Un seul lecteur, pour que le prochain mode ne
  * s'oublie pas trois fois.
  *
  * Ce qui en est écarté, et pourquoi :
  *
- * - **les parties fabriquées par le mode debug** (duel) : des essais, pas des
+ * - **ce que le mode debug a fabriqué ou fait jouer** — les duels fabriqués,
+ *   les questions jouées depuis l'onglet Corpus : des essais, pas des
  *   souvenirs ;
  * - **les parties à plusieurs pas encore finies** : le verdict d'une réponse
  *   n'y est montré qu'au projecteur, et « Mes erreurs » ouvert dans un autre
@@ -74,7 +75,7 @@ export async function reponsesDe(db: DrizzleDb, username: string): Promise<Repon
       })
       .from(soloAnswer)
       .innerJoin(soloSession, eq(soloSession.id, soloAnswer.soloSessionId))
-      .where(eq(soloSession.username, username))
+      .where(and(eq(soloSession.username, username), eq(soloSession.debug, false)))
       .orderBy(desc(soloAnswer.id))
       .all(),
   ]);

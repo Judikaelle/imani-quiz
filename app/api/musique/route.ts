@@ -11,6 +11,10 @@ const AUDIO_EXTENSIONS = new Set([".mp3", ".ogg", ".m4a", ".wav", ".webm"]);
  *   public/audio/duel-menu/  les thèmes du menu, bouclés
  *
  * Aucun manifeste à tenir à jour — ce qui est dans le dossier est joué.
+ *
+ * Servie sous /api/duel/tracks tant que le duel existait, et pour tous les
+ * modes déjà : seule l'adresse a changé avec lui. Les dossiers gardent leur
+ * nom, comme les réglages « duel-* » des joueurs.
  */
 async function listIn(folder: string): Promise<string[]> {
   const dir = path.join(process.cwd(), "public", "audio", folder);

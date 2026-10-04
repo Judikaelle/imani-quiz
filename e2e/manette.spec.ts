@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { aller, cran, duelContreLeBot, seConnecter } from "./parcours";
+import { cran, partieContreUnBot, seConnecter } from "./parcours";
 
 /**
  * La navigation à la manette, jouée avec une fausse manette.
@@ -215,7 +215,7 @@ test("au salon, B referme le tuto puis annule l'abandon", async ({ page }) => {
   test.setTimeout(90_000);
   await poserUneManette(page);
   await seConnecter(page, "Pia");
-  await duelContreLeBot(page);
+  await partieContreUnBot(page, { lancer: false });
   const salon = page.url();
 
   await page.getByRole("button", { name: /Comment on marque des points/ }).focus();
@@ -233,46 +233,6 @@ test("au salon, B referme le tuto puis annule l'abandon", async ({ page }) => {
   await presser(page, B);
   await expect(page.getByRole("alertdialog")).toHaveCount(0);
   expect(page.url(), "B a quitté la partie au lieu d'annuler").toBe(salon);
-});
-
-/**
- * Au projecteur, A déroule la carte temps par temps, comme l'espace.
- *
- * Le curseur s'y pose d'office sur « Question suivante », la cible d'entrée
- * de l'écran : A cliquait donc ce bouton, qui coupe tout ce qui reste à voir.
- * L'hôte sautait chaque carte d'un seul appui — et perdait précisément ce que
- * le projecteur raconte — pendant que l'invité, qui n'a pas ce bouton, la
- * déroulait normalement.
- */
-test("au projecteur, A déroule la carte au lieu de la sauter", async ({ page }) => {
-  test.setTimeout(120_000);
-  await poserUneManette(page);
-  await seConnecter(page, "Pierre", "pierre");
-  await aller(page, "/debug?onglet=eprouver");
-  await page.getByRole("button", { name: "Ouvrir le reveal" }).click();
-  await page.waitForURL(/\/duel\/[0-9a-f-]+$/, { timeout: 60_000 });
-  await page.getByRole("button", { name: "Lancer le reveal" }).click();
-
-  const scene = page.locator("[data-reveal]");
-  const compteur = page.getByTestId("compteur-cartes");
-  await expect(compteur).toHaveText("1/3", { timeout: 30_000 });
-
-  await presser(page, START);
-  await page.keyboard.press("Escape");
-  await expect(page.locator("html")).toHaveAttribute("data-gamepad", "on");
-
-  await presser(page, A);
-  await page.waitForTimeout(1500);
-  await expect(compteur, "A a sauté la carte entière").toHaveText("1/3");
-
-  // Et A déroule vraiment : quelques appuis mènent la carte à son terme. Le
-  // passage à la carte suivante, une fois au bout, suit le même geste que
-  // l'espace — voir duel.spec.ts.
-  for (let n = 0; n < 12 && (await scene.getAttribute("data-reveal")) !== "fini"; n++) {
-    await presser(page, A);
-    await page.waitForTimeout(900);
-  }
-  await expect(scene).toHaveAttribute("data-reveal", "fini");
 });
 
 /**

@@ -13,7 +13,7 @@ import {
   lectureDe,
   phaseDeQuestion,
 } from "@/lib/duel/lecture";
-import { DUEL_COUNTDOWN_SECONDS } from "@/lib/duel/queries";
+import { DUEL_COUNTDOWN_SECONDS } from "@/lib/duel/chrono";
 
 /** L'avance que le serveur pose sur la première question. */
 const AVANCE_PREMIERE = -(DUEL_COUNTDOWN_SECONDS * 1000 + DUEL_LECTURE_MS);

@@ -22,7 +22,7 @@ import { remDEnonce, styleDeBonneReponse } from "@/lib/quiz/typo";
 import { rythmeDuProjecteur } from "@/lib/duel/rythme";
 import { facteurDeTempo, readRevealAuto, readTempo, writeRevealAuto } from "@/lib/settings";
 import { caracteresTapes } from "@/lib/duel/lecture";
-import type { DuelResultRow, DuelState, RevealVote } from "@/lib/duel/queries";
+import type { DuelResultRow, DuelState, RevealVote } from "@/lib/duel/etat";
 import { activeGroup, debutDe, revealScript, shownAt, stepAt, stepBoundaries } from "@/lib/duel/reveal-script";
 import { justesRevelees } from "@/lib/reveal/comptes";
 import { contextesDuProjecteur } from "@/lib/reveal/contexte";
@@ -577,7 +577,7 @@ export function DuelReveal({
         className="pointer-events-none fixed inset-0 z-[1] transition-colors duration-700"
         style={{ background: teinteDeLaScene(script.mood, shown.answer) }}
       />
-      {/* Pas de `relative z-10` ici : l'enveloppe de duel-play en pose déjà un,
+      {/* Pas de `relative z-10` ici : l'enveloppe de l'écran du duel en posait déjà un,
           et un second contexte d'empilement plein écran fait composer sa boîte
           à part — sous Firefox, un voile gris d'environ 11 % apparaît sur elle
           seule, avec une arête nette à la limite de la colonne. */}

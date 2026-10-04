@@ -27,26 +27,17 @@ const ACCUEIL: Destination = { href: "/", label: "Menu" };
 const JOUER: Destination = { href: "/jouer", label: "Jouer" };
 
 /** Les écrans que porte /jouer, et qui y retournent plutôt qu'au menu. */
-const ECRANS_JEU = new Set(["/duel", "/duel/match", "/multi", "/royale", "/solo"]);
+const ECRANS_JEU = new Set(["/multi", "/royale", "/solo"]);
 
 /**
- * Une salle de duel : /duel/<id>, mais ni /duel/match ni /duel/stats, qui sont
- * des écrans du menu portés par la même forme d'URL.
- *
- * Écrit une seule fois, parce que les deux fonctions ci-dessous avaient chacune
- * leur liste d'exceptions et qu'une seule des deux était complète : quitter
- * l'écran des Playoffs demandait de confirmer l'abandon d'une partie qui
- * n'avait pas commencé.
- */
-const ECRANS_MENU = new Set(["/duel/match", "/duel/stats", "/duel/erreurs", "/multi/match"]);
-export const estSalleDuel = (pathname: string) => /^\/duel\/[^/]+$/.test(pathname) && !ECRANS_MENU.has(pathname);
-const estSalleMatch = (pathname: string) => /^\/duel\/match\/[^/]+$/.test(pathname);
-/**
  * Une salle de partie à plusieurs : /multi/<id>, mais pas /multi/match, qui
- * a la même forme sans en être une — même exception que /duel/match pour
- * estSalleDuel, voir ECRANS_MENU.
+ * a la même forme sans en être une — c'est l'écran de création des Playoffs.
+ *
+ * L'exception est écrite une seule fois : quand le duel avait la même, deux
+ * fonctions en tenaient chacune leur liste, et quitter l'écran des Playoffs
+ * demandait de confirmer l'abandon d'une partie qui n'avait pas commencé.
  */
-export const estSalleMulti = (pathname: string) => /^\/multi\/[^/]+$/.test(pathname) && !ECRANS_MENU.has(pathname);
+export const estSalleMulti = (pathname: string) => /^\/multi\/[^/]+$/.test(pathname) && pathname !== "/multi/match";
 /** Une salle de Playoffs à plusieurs : /multi/match/<id>. */
 export const estSalleMatchMulti = (pathname: string) => /^\/multi\/match\/[^/]+$/.test(pathname);
 /**
@@ -68,12 +59,10 @@ export const estSeanceSolo = (pathname: string) => /^\/solo\/[^/]+$/.test(pathna
  * Le parent d'un chemin, ou null si l'on est déjà à la racine.
  *
  * Les identifiants de partie sont reconnus par leur forme plutôt qu'énumérés :
- * la salle d'un duel remonte vers l'écran qui l'a créée, pas vers le menu.
+ * la salle d'une partie remonte vers l'écran qui l'a créée, pas vers le menu.
  */
 export function parentOf(pathname: string): Destination | null {
   if (pathname === "/" || pathname.startsWith("/login")) return null;
-  if (estSalleMatch(pathname)) return { href: "/duel/match", label: "Playoffs" };
-  if (estSalleDuel(pathname)) return { href: "/duel", label: "Duel" };
   if (estSalleMatchMulti(pathname)) return { href: "/multi/match", label: "Playoffs à plusieurs" };
   if (estSalleMulti(pathname)) return { href: "/multi", label: "Multijoueur" };
   if (pathname === "/multi/match") return { href: "/multi", label: "Multijoueur" };
@@ -88,13 +77,11 @@ export function parentOf(pathname: string): Destination | null {
 /**
  * Quitter cet écran signifie-t-il abandonner une partie ?
  *
- * Les salles de duel et de match, et elles seules : ailleurs, revenir n'a
+ * Les salles de partie et de match, et elles seules : ailleurs, revenir n'a
  * aucune conséquence et demander confirmation serait une friction gratuite.
  */
 export function isInGame(pathname: string): boolean {
   return (
-    estSalleMatch(pathname) ||
-    estSalleDuel(pathname) ||
     estSalleMatchMulti(pathname) ||
     estSalleMulti(pathname) ||
     estSalleRoyale(pathname) ||
@@ -113,13 +100,11 @@ export function isInGame(pathname: string): boolean {
 const TITRES: Record<string, string> = {
   "/": "Menu principal",
   "/jouer": "Jouer",
-  "/duel": "Duel",
-  "/duel/match": "Playoffs",
   "/multi": "Multijoueur",
   "/multi/match": "Playoffs à plusieurs",
   "/royale": "Battle Royale",
-  "/duel/stats": "Statistiques",
-  "/duel/erreurs": "Mes erreurs",
+  "/statistiques": "Statistiques",
+  "/erreurs": "Mes erreurs",
   "/solo": "Entraînement",
   "/options": "Options",
   "/nouveautes": "Nouveautés",
@@ -131,8 +116,6 @@ const TITRES: Record<string, string> = {
 export function titleOf(pathname: string): string {
   const connu = TITRES[pathname];
   if (connu) return connu;
-  if (estSalleMatch(pathname)) return "Salon des Playoffs";
-  if (estSalleDuel(pathname)) return "Salon du duel";
   if (estSalleMatchMulti(pathname)) return "Salon des Playoffs à plusieurs";
   if (estSalleMulti(pathname)) return "Partie à plusieurs";
   if (estSalleRoyale(pathname)) return "Partie de Battle Royale";
@@ -144,18 +127,14 @@ export function titleOf(pathname: string): string {
 /**
  * La partie à abandonner en quittant cet écran, s'il y en a une.
  *
- * La barre système est globale et ne connaît ni le duel ni le match qu'elle
+ * La barre système est globale et ne connaît ni la partie ni le match qu'elle
  * a sous les yeux : elle les lit dans l'adresse. Déduire ici plutôt que dans
- * le composant permet de vérifier qu'un écran du menu — /duel/match, qui a
+ * le composant permet de vérifier qu'un écran du menu — /multi/match, qui a
  * la forme d'une salle sans en être une — n'abandonne rien du tout.
  */
-export type AbandonTarget = { kind: "duel" | "match" | "multi" | "multi-match"; id: string };
+export type AbandonTarget = { kind: "multi" | "multi-match"; id: string };
 
 export function abandonTargetOf(pathname: string): AbandonTarget | null {
-  const match = /^\/duel\/match\/([^/]+)$/.exec(pathname);
-  if (match) return { kind: "match", id: match[1] };
-  const duel = /^\/duel\/([^/]+)$/.exec(pathname);
-  if (duel && estSalleDuel(pathname)) return { kind: "duel", id: duel[1] };
   const matchMulti = /^\/multi\/match\/([^/]+)$/.exec(pathname);
   if (matchMulti) return { kind: "multi-match", id: matchMulti[1] };
   const multi = /^\/multi\/([^/]+)$/.exec(pathname);
@@ -190,7 +169,7 @@ export interface BoutonsNav {
  * Ce que la barre système montre en haut à gauche.
  *
  * Pendant une partie, le retour disparaît — on ne recule pas d'un clic distrait
- * au milieu d'un duel — mais le menu reste : il faut toujours une sortie
+ * au milieu d'une question — mais le menu reste : il faut toujours une sortie
  * visible, et celle-ci demande confirmation. Rendre null quand il n'y a rien à
  * montrer évite une barre vide sur l'accueil et la connexion.
  */

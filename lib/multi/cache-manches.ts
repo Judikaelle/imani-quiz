@@ -2,8 +2,9 @@ import type { LigneDeClassement } from "@/lib/multi/scoring";
 
 /**
  * La note d'une manche de Playoffs à plusieurs, gardée en mémoire de
- * processus — même raisonnement que lib/duel/cache-manches.ts, sous une
- * forme différente : un classement à N lignes plutôt que deux scores.
+ * processus — même raisonnement que celle des Playoffs du duel (retirés le
+ * 4 octobre 2026), sous une forme différente : un classement à N lignes
+ * plutôt que deux scores.
  *
  * La justification tient mot pour mot : la salle d'un match sonde l'état
  * chaque seconde, et sans ce cache chaque sondage rejouerait le barème de

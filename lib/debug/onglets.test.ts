@@ -38,26 +38,33 @@ describe("les sections du debug", () => {
 });
 
 describe("les outils d'Éprouver", () => {
-  it("reconnaît les quatre", () => {
+  it("reconnaît les deux", () => {
     for (const { id } of OUTILS) assert.equal(outilDemande(id, undefined), id);
   });
 
   it("rouvre l'outil que désignait l'ancien onglet", () => {
-    // Une adresse gardée sur « playoffs » doit rouvrir le simulateur de
-    // match, et non le formulaire de partie parce que le paramètre a changé
-    // de nom entre-temps.
-    assert.equal(outilDemande(undefined, "playoffs"), "playoffs");
+    // Une adresse gardée sur « bareme » doit rouvrir le barème, et non
+    // l'outil par défaut parce que le paramètre a changé de nom entre-temps.
     assert.equal(outilDemande(undefined, "bareme"), "bareme");
     assert.equal(outilDemande(undefined, "animations"), "pieces");
-    assert.equal(outilDemande(undefined, "projecteur"), "partie");
-    assert.equal(outilDemande(undefined, "recap"), "partie");
+  });
+
+  it("rouvre le défaut pour les outils partis avec le duel", () => {
+    // La partie fabriquée et le simulateur de Playoffs ouvraient des écrans
+    // du duel : une adresse gardée sur eux ne doit pas mener à une page vide.
+    for (const ancien of ["playoffs", "projecteur", "recap"]) {
+      assert.equal(outilDemande(undefined, ancien), OUTIL_PAR_DEFAUT, ancien);
+    }
+    for (const ancien of ["partie", "playoffs"]) {
+      assert.equal(outilDemande(ancien, undefined), OUTIL_PAR_DEFAUT, ancien);
+    }
   });
 
   it("laisse l'outil demandé l'emporter sur l'ancien onglet", () => {
-    assert.equal(outilDemande("bareme", "playoffs"), "bareme");
+    assert.equal(outilDemande("bareme", "animations"), "bareme");
   });
 
-  it("retombe sur la partie fabriquée", () => {
+  it("retombe sur le premier outil", () => {
     assert.equal(outilDemande(undefined, undefined), OUTIL_PAR_DEFAUT);
     assert.equal(outilDemande("nimporte-quoi", "eprouver"), OUTIL_PAR_DEFAUT);
   });
