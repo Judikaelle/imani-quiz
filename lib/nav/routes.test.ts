@@ -126,6 +126,33 @@ test("la partie à plusieurs : sa salle remonte à son écran, et la quitter se 
   assert.equal(titleOf("/multi"), "Multijoueur");
 });
 
+test("le Battle Royale : sa salle remonte à son écran, et la quitter se confirme", () => {
+  // Absente de ces règles, une royale se quittait sans confirmation et sans
+  // prévenir le serveur : un appui sur B, un stick qui dérive ou l'icône du
+  // menu sortaient d'une partie à cinquante, la personne restait en lice et
+  // perdait ses vies en silence — et un hôte parti du salon y laissait les
+  // autres attendre un lancement qui ne viendrait plus.
+  assert.equal(isInGame("/royale/abc-123"), true);
+  assert.equal(demandeConfirmation("/royale/abc-123", true), true);
+  assert.equal(demandeConfirmation("/royale/abc-123", false), false);
+  // Une royale est une partie : elle se quitte par le même geste que le
+  // Multijoueur, quitterPartieAction.
+  assert.deepEqual(abandonTargetOf("/royale/abc-123"), { kind: "multi", id: "abc-123" });
+  assert.deepEqual(parentOf("/royale/abc-123"), { href: "/royale", label: "Battle Royale" });
+  assert.equal(titleOf("/royale/abc-123"), "Partie de Battle Royale");
+
+  // Son écran de configuration n'est pas une salle, et vit sous Jouer.
+  assert.equal(isInGame("/royale"), false);
+  assert.equal(abandonTargetOf("/royale"), null);
+  assert.deepEqual(parentOf("/royale"), { href: "/jouer", label: "Jouer" });
+  assert.equal(titleOf("/royale"), "Battle Royale");
+
+  // Pendant la partie, pas de retour d'un clic distrait ; le classement
+  // affiché, il ramène à l'écran de la royale.
+  assert.equal(boutonsDeNavigation("/royale/abc-123", true)?.retour, null);
+  assert.deepEqual(boutonsDeNavigation("/royale/abc-123", false)?.retour, { href: "/royale", label: "Battle Royale" });
+});
+
 test("les Playoffs à plusieurs : /multi/match n'est pas une salle, sa salle si", () => {
   // /multi/match a la forme d'une salle de partie rapide (/multi/<id>) sans
   // en être une : c'est l'écran de création des Playoffs.

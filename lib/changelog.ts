@@ -144,6 +144,18 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.53.2",
+    date: "2026-10-04",
+    pousseur: "Pierre",
+    title: "Un Battle Royale qu’on ne quitte plus par mégarde",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Un faux geste ne fait plus quitter un Battle Royale.** Un appui sur B, un stick de manette qui dérive, l’icône du menu ou «&nbsp;Retour au menu&nbsp;» faisaient sortir de la partie sans rien demander et sans prévenir le serveur&nbsp;: on restait en lice à perdre ses vies en silence, et si l’hôte quittait ainsi le salon, tout le monde y attendait un lancement qui ne viendrait plus. Ces gestes demandent maintenant «&nbsp;Quitter la partie&nbsp;?&nbsp;», comme dans les autres modes, et quitter prévient la partie. La confirmation compte les personnes encore debout, pas celles qui regardent depuis la table&nbsp;: à deux debout, elle annonce que partir arrête la partie. Depuis l’écran du Battle Royale, le retour ramène à Jouer, et la signature du coin s’efface pendant la partie, comme dans les autres modes.",
+      },
+    ],
+  },
+  {
     version: "0.53.1",
     date: "2026-09-30",
     heure: "14:45",

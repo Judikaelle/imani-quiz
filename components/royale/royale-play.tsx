@@ -51,6 +51,7 @@ import {
 } from "@/lib/multi/royale";
 import {
   ancreDeRoyale,
+  deboutSiJePars,
   type EcranDeRoyale,
   ecranDeRoyale,
   effetDeLaCharge,
@@ -352,13 +353,17 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   );
 
   // Ce que partir coûterait, pour la confirmation de la barre système. Les
-  // restants se lisent sur la grille, qui vient indifféremment de la résolution
-  // ou de l'état — c'est tout l'intérêt de `tableDeRoyale`.
+  // survivants se lisent sur la grille, qui vient indifféremment de la
+  // résolution ou de l'état — c'est tout l'intérêt de `tableDeRoyale`.
   const hote = etat?.hostUsername === username;
-  const restantsSiJePars = table.grille.filter((l) => !l.abandonne && l.username !== username).map((l) => l.username);
   const enJeu = ecran.quoi === "salon" || ecran.quoi === "question";
   const depart = enJeu
-    ? consequenceDuDepart(ecran.quoi === "salon" ? "waiting" : "playing", hote, restantsSiJePars)
+    ? consequenceDuDepart(
+        ecran.quoi === "salon" ? "waiting" : "playing",
+        hote,
+        deboutSiJePars(table.grille, username),
+        "royale",
+      )
     : null;
   useEffect(() => {
     setPartieEnCours(enJeu, depart);
