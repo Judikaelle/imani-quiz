@@ -59,12 +59,14 @@ describe("envoyerMesStats — une partie, une séance chez Hyphe", () => {
     assert.equal(tentatives.filter((t) => t.confidence === "high").length, 1);
   });
 
-  it("chaque joueur a la sienne", async () => {
+  it("n'envoie que les parties de Pierre : celles de Tony restent dans le jeu", async () => {
+    // La base de contenu est celle de Pierre, et quiz_session ne dit pas qui
+    // a répondu : la séance de Tony y entrait comme si Pierre l'avait jouée.
     const id = await duelFini();
     const avant = await seances();
+    assert.equal(await envoyerMesStats("duel", id, GUEST), null);
     await envoyerMesStats("duel", id, HOST);
-    await envoyerMesStats("duel", id, GUEST);
-    assert.equal(await seances(), avant + 2);
+    assert.equal(await seances(), avant + 1);
   });
 
   it("n'envoie rien pour une partie en cours, ni pour celle d'un autre", async () => {
@@ -83,18 +85,19 @@ describe("envoyerMesStats — une partie, une séance chez Hyphe", () => {
   });
 
   it("vaut aussi pour une partie à plusieurs", async () => {
-    const { id, code } = await creerPartie(HOST, { count: 3, theme: "cg-histoire" });
-    await rejoindrePartie(code, GUEST);
+    const { id, code } = await creerPartie(GUEST, { count: 3, theme: "cg-histoire" });
+    await rejoindrePartie(code, HOST);
     const p = (await db.select().from(partie).where(eq(partie.id, id)).get())!;
     await db
       .insert(partieReponse)
-      .values({ partieId: id, username: GUEST, questionId: p.questionIds[1], correct: true, choice: "A", answeredAtMs: 900 })
+      .values({ partieId: id, username: HOST, questionId: p.questionIds[1], correct: true, choice: "A", answeredAtMs: 900 })
       .run();
     await db.update(partie).set({ status: "finished" }).where(eq(partie.id, id)).run();
 
     const avant = await seances();
-    const envoi = await envoyerMesStats("partie", id, GUEST);
-    await envoyerMesStats("partie", id, GUEST);
+    const envoi = await envoyerMesStats("partie", id, HOST);
+    await envoyerMesStats("partie", id, HOST);
+    assert.equal(await envoyerMesStats("partie", id, GUEST), null, "l'hôte n'envoie pas pour autant");
     assert.equal(await seances(), avant + 1);
     assert.equal(envoi?.score, 1);
   });
@@ -104,8 +107,8 @@ describe("envoyerMesStats — une partie, une séance chez Hyphe", () => {
     // réelle suffit à y entrer : seules les questions de démo étaient
     // filtrées, et la séance d'un inconnu partait dans les statistiques de
     // Hyphe. quiz_session ne porte pas d'auteur — rien ne permet de l'en
-    // retirer ensuite.
-    const demo = "demo:Léa|a3f21c";
+    // retirer ensuite. Même son prénom d'affichage ne lui ouvre pas la porte.
+    const demo = "demo:Pierre|a3f21c";
     const { id, code } = await creerPartie(HOST, { count: 3, theme: "cg-histoire" });
     await rejoindrePartie(code, demo);
     const p = (await db.select().from(partie).where(eq(partie.id, id)).get())!;

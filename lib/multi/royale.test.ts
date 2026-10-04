@@ -26,6 +26,7 @@ import {
   questionCloseRoyale,
   royaleTerminee,
   survivants,
+  TOLERANCE_D_ARRIVEE_MS,
   vainqueursRoyale,
 } from "./royale";
 
@@ -114,10 +115,15 @@ describe("la fin d'un Battle Royale", () => {
 });
 
 describe("la fermeture d'une question de royale", () => {
-  it("ferme à l'échéance, pas une milliseconde avant", () => {
+  it("ferme passé l'échéance et sa tolérance d'arrivée, pas une milliseconde avant", () => {
+    // Une réponse arrivée dans les cent millisecondes qui suivent le chrono
+    // compte encore (décidé le 4 octobre 2026) : la question ne peut pas se
+    // fermer avant, sans quoi l'arbitre relirait les verdicts pendant qu'une
+    // réponse acceptée s'écrit — une vie perdue sur une réponse juste.
     assert.equal(questionCloseRoyale(14_999, 15_000), false);
-    assert.equal(questionCloseRoyale(15_000, 15_000), true);
-    assert.equal(questionCloseRoyale(15_001, 15_000), true);
+    assert.equal(questionCloseRoyale(15_000, 15_000), false);
+    assert.equal(questionCloseRoyale(15_000 + TOLERANCE_D_ARRIVEE_MS, 15_000), false);
+    assert.equal(questionCloseRoyale(15_001 + TOLERANCE_D_ARRIVEE_MS, 15_000), true);
   });
 
   it("ne regarde ni les réponses ni les certitudes", () => {
@@ -135,7 +141,7 @@ describe("la fermeture d'une question de royale", () => {
     // pas d'ici — la règle ne reçoit qu'un nombre. C'est gardé sur une vraie
     // partie, dans royale-tampon.test.ts.
     assert.equal(questionCloseRoyale(20_000, 37_000), false);
-    assert.equal(questionCloseRoyale(37_000, 37_000), true);
+    assert.equal(questionCloseRoyale(37_001 + TOLERANCE_D_ARRIVEE_MS, 37_000), true);
   });
 });
 
@@ -318,12 +324,12 @@ describe("dans combien de temps reparler au serveur", () => {
     assert.equal(CADENCE_DU_SALON_MS, DELAI_NORMAL_MS);
   });
 
-  it("garde une marge strictement positive — sinon l'arbitre serait sollicité pile sur l'échéance", () => {
-    // Le signe, pas la valeur : 300 est posé au jugé, comme l'avance du
-    // meneur. Mais à zéro, un client viserait l'échéance elle-même, et
-    // `arbitrerPartie` (elapsedMs >= limitMs) pourrait trancher avant que la
-    // réponse la plus tardive n'ait fini d'écrire.
-    assert.ok(MARGE_DE_CHARNIERE_MS > 0);
+  it("garde la charnière au-delà de la tolérance d'arrivée — sinon l'arbitre serait sollicité pendant qu'on répond", () => {
+    // L'écart, pas les valeurs : 300 est posé au jugé, comme l'avance du
+    // meneur, et 100 est une décision de règle. Mais une charnière dans la
+    // tolérance enverrait le meneur demander une question encore ouverte, et
+    // la réponse la plus tardive n'aurait pas fini d'écrire.
+    assert.ok(MARGE_DE_CHARNIERE_MS > TOLERANCE_D_ARRIVEE_MS);
   });
 
   it("le meneur part strictement avant chaque non-meneur, et tous visent au-delà de l'échéance", () => {
@@ -334,10 +340,13 @@ describe("dans combien de temps reparler au serveur", () => {
     // chacune.
     const phase = { quoi: "question" as const, elapsedMs: 0, limitMs: 15_000 };
     const delaiMeneur = prochainDelaiDeRoyale(phase, gigueDeCharniere("p1", 3, "pierre", true));
-    assert.ok(delaiMeneur > phase.limitMs, "le meneur lui-même doit viser après l'échéance");
+    // Après l'échéance ET sa tolérance : c'est là que la question devient
+    // close (questionCloseRoyale), et pas avant.
+    const close = phase.limitMs + TOLERANCE_D_ARRIVEE_MS;
+    assert.ok(delaiMeneur > close, "le meneur lui-même doit viser après la tolérance d'arrivée");
     for (const u of ["a", "b", "c", "tony", "demo:Zoe|ccc333"]) {
       const delaiNonMeneur = prochainDelaiDeRoyale(phase, gigueDeCharniere("p1", 3, u, false));
-      assert.ok(delaiNonMeneur > phase.limitMs, `${u} doit aussi viser après l'échéance`);
+      assert.ok(delaiNonMeneur > close, `${u} doit aussi viser après la tolérance d'arrivée`);
       assert.ok(delaiMeneur < delaiNonMeneur, `${u} ne doit pas devancer le meneur`);
     }
   });

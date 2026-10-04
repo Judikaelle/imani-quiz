@@ -18,6 +18,7 @@ import {
   MARGE_DE_CHARNIERE_MS,
   PASSAGE_D_ENTREE_MS,
   REPLI_D_ARBITRAGE_ROYALE_MS,
+  TOLERANCE_D_ARRIVEE_MS,
 } from "./royale";
 import { creerPartie, lancerPartie, quitterPartie, rejoindrePartie } from "./salle";
 
@@ -278,6 +279,21 @@ describe("la résolution d'un tour", () => {
       lu.dansMs <= auRepli(avant - depart) && lu.dansMs >= auRepli(apres - depart),
       `dansMs vaut ${lu.dansMs} au lieu du repli d'arbitrage (environ ${auRepli(avant - depart)} ms)`,
     );
+  });
+
+  it("renvoie à la charnière, et non au repli, un demandeur arrivé pendant la tolérance d'arrivée", async (t) => {
+    // La question n'est close qu'une fois la tolérance passée : arrivé
+    // dedans, le meneur n'a encore rien à arbitrer, et la branche « échéance
+    // dépassée » le renvoyait au repli — quatre secondes d'écran figé pour
+    // toute la salle, au lieu de deux cents millisecondes.
+    const { id } = await royale(3);
+    const limite = await limiteDe(id);
+    const depart = (await lirePartie(id)).questionStartedAt!.getTime();
+    t.mock.method(Date, "now", () => depart + limite + TOLERANCE_D_ARRIVEE_MS / 2);
+    const lu = await lireResolution(id, HOTE, 0);
+    t.mock.restoreAll();
+    if (lu.quoi !== "pas-encore") return assert.fail(`attendu « pas encore », reçu ${lu.quoi}`);
+    assert.equal(lu.dansMs, MARGE_DE_CHARNIERE_MS - TOLERANCE_D_ARRIVEE_MS / 2);
   });
 
   it("n'arbitre pas pour un non-meneur avant le repli", async () => {

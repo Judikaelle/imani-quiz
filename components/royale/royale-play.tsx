@@ -494,10 +494,11 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
           attente=""
           sansCertitude
           /* Les propositions se ferment un souffle AVANT l'échéance. Le serveur
-             ferme à `elapsedMs >= limitMs` et refuse tout écoulé au-delà : un
-             clic parti à l'heure mais arrivé en retard coûterait une vie. La
-             constante est celle de la charnière, et c'est l'écran qui la
-             connaît — `lib/duel/tour.ts` reste générique. */
+             ne tolère que cent millisecondes de retard (TOLERANCE_D_ARRIVEE_MS)
+             et refuse tout écoulé au-delà : un clic parti à l'heure mais
+             arrivé plus tard coûterait une vie. La constante est celle de la
+             charnière, et c'est l'écran qui la connaît — `lib/duel/tour.ts`
+             reste générique. */
           margeDeFermetureMs={MARGE_DE_CHARNIERE_MS}
           /* Plus de vie : on regarde, on ne répond plus. Le serveur refusait
              déjà la réponse (`repondreMulti`), mais en silence — la tuile se

@@ -13,7 +13,7 @@ import { CARACTERES, caractereDe, estBot, usernameDuBot } from "./bots";
 import { etatDePartiePourLecteur } from "./etat";
 import { arbitrerPartie, miserMulti, repondreMulti } from "./jeu";
 import { MULTI_MAX_JOUEURS, plafondDe } from "./regles";
-import { dureeDuBalayage, REPLI_D_ARBITRAGE_ROYALE_MS } from "./royale";
+import { dureeDuBalayage, REPLI_D_ARBITRAGE_ROYALE_MS, TOLERANCE_D_ARRIVEE_MS } from "./royale";
 import { creerPartie, lancerPartie, membreDe, quitterPartie, rejoindreDernierePartie, rejoindrePartie } from "./salle";
 
 /**
@@ -435,6 +435,51 @@ describe("repondreMulti — ce que le serveur retient, et quand", () => {
 
     assert.equal(retenue, true, "une réponse arrivée dans les temps a été refusée");
     assert.ok(await reponseDe(id, HOTE));
+  });
+
+  it("garde une réponse arrivée dans le dixième de seconde qui suit le chrono", async (t) => {
+    // L'écran suit le chrono du serveur en retard de la latence descendante :
+    // un clic donné dans les temps, à l'écran, arrivait après l'échéance, et
+    // ce trajet coûtait une vie. Cent millisecondes de tolérance, décidées le
+    // 4 octobre 2026 — et pas une de plus.
+    const { id, questionId } = await royaleLancee(3);
+    const choix = await unChoix(questionId);
+    const echeance = (await lirePartie(id)).questionStartedAt!.getTime() + (await limiteDe(id));
+
+    t.mock.method(Date, "now", () => echeance + TOLERANCE_D_ARRIVEE_MS);
+    assert.equal(await repondreMulti(id, HOTE, questionId, choix), true, "une réponse arrivée dans la tolérance a été refusée");
+    t.mock.restoreAll();
+    t.mock.method(Date, "now", () => echeance + TOLERANCE_D_ARRIVEE_MS + 1);
+    assert.equal(await repondreMulti(id, INVITE, questionId, choix), false, "la tolérance ne s'arrête pas");
+    t.mock.restoreAll();
+
+    // Le temps retenu ne dépasse pas le chrono : la tolérance rattrape le
+    // trajet, elle n'allonge pas la question.
+    assert.equal((await reponseDe(id, HOTE))?.answeredAtMs, await limiteDe(id));
+  });
+
+  it("ne ferme pas la question tant qu'une réponse peut encore y entrer", async (t) => {
+    // Le meneur fermait dès l'échéance. Une réponse acceptée dans la
+    // tolérance se serait écrite après le décompte des vies : la joueuse se
+    // voyait répondre juste, et perdait une vie quand même.
+    const { id, questionId } = await royaleLancee(3);
+    const juste = (await getQuestionsByIds([questionId])).get(questionId)!.answer;
+    const echeance = (await lirePartie(id)).questionStartedAt!.getTime() + (await limiteDe(id));
+
+    // Le meneur passe pendant la tolérance, une réponse juste arrive juste après.
+    t.mock.method(Date, "now", () => echeance + TOLERANCE_D_ARRIVEE_MS / 2);
+    await arbitrerPartie(id, HOTE);
+    assert.equal(await repondreMulti(id, HOTE, questionId, juste), true, "la question s'est fermée pendant la tolérance");
+    t.mock.restoreAll();
+
+    // Il repasse une fois la tolérance écoulée : la réponse compte.
+    t.mock.method(Date, "now", () => echeance + TOLERANCE_D_ARRIVEE_MS + 1);
+    await arbitrerPartie(id, HOTE);
+    t.mock.restoreAll();
+    assert.equal((await lirePartie(id)).currentIndex, 1, "la question ne s'est pas fermée après la tolérance");
+    const vies = await viesDe(id);
+    assert.equal(vies.get(HOTE), 3, "une réponse juste, acceptée, a coûté une vie");
+    assert.equal(vies.get(INVITE), 2, "le silence n'a pas coûté sa vie");
   });
 
   it("refuse un choix qui n'est pas une proposition de la question", async () => {
@@ -926,7 +971,7 @@ describe("une réponse arrivée après l'échéance", () => {
   it("est refusée, et cette vie-là est perdue", async () => {
     // Ce test ne va pas au rouge par retrait d'un correctif : il n'y en a pas,
     // le comportement existe déjà. Il rougit pourtant sous mutation — retirer
-    // `if (elapsedMs > limitMs) return;` dans repondreMulti fait échouer sa
+    // le refus de repondreMulti sur une question close fait échouer sa
     // première assertion. Il est là parce que la royale en change le PRIX —
     // le silence et l'erreur coûtent la même chose, donc une réponse perdue
     // en route coûte une vie.
@@ -934,10 +979,12 @@ describe("une réponse arrivée après l'échéance", () => {
     // Le client est en retard de la latence descendante : il ancre l'écoulé
     // servi sur son Date.now() à la réception, donc il croit toujours avoir
     // un peu plus de temps qu'il n'en reste. Le cas est courant, pas
-    // marginal. On ne l'élargit pas côté serveur : toute marge accordée
-    // chevaucherait la fenêtre d'arbitrage, et la réponse arriverait après le
-    // décompte — le joueur se verrait répondre juste ET perdre une vie.
-    // C'est l'écran qui fermera les propositions un souffle avant l'heure.
+    // marginal. Le serveur n'en rattrape que cent millisecondes
+    // (TOLERANCE_D_ARRIVEE_MS) : une marge plus large chevaucherait la
+    // fenêtre d'arbitrage, et la réponse arriverait après le décompte — le
+    // joueur se verrait répondre juste ET perdre une vie. Le reste, c'est
+    // l'écran qui le couvre, en fermant les propositions un souffle avant
+    // l'heure.
     const { id, questionId } = await royaleLancee(3);
     await reculer(id, (await limiteDe(id)) + 500);
 
