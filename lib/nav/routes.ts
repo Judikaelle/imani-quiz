@@ -27,7 +27,7 @@ const ACCUEIL: Destination = { href: "/", label: "Menu" };
 const JOUER: Destination = { href: "/jouer", label: "Jouer" };
 
 /** Les écrans que porte /jouer, et qui y retournent plutôt qu'au menu. */
-const ECRANS_JEU = new Set(["/duel", "/duel/match", "/multi", "/solo"]);
+const ECRANS_JEU = new Set(["/duel", "/duel/match", "/multi", "/royale", "/solo"]);
 
 /**
  * Une salle de duel : /duel/<id>, mais ni /duel/match ni /duel/stats, qui sont
@@ -53,6 +53,15 @@ const estSalleMatch = (pathname: string) => /^\/duel\/match\/[^/]+$/.test(pathna
 export const estSalleMulti = (pathname: string) => /^\/multi\/[^/]+$/.test(pathname) && !ECRANS_MENU.has(pathname);
 /** Une salle de Playoffs à plusieurs : /multi/match/<id>. */
 export const estSalleMatchMulti = (pathname: string) => /^\/multi\/match\/[^/]+$/.test(pathname);
+/**
+ * Une salle de Battle Royale : /royale/<id>.
+ *
+ * Arrivée la dernière, et oubliée ici : sans elle, une royale se quittait sans
+ * confirmation et sans prévenir le serveur — un appui sur B suffisait à sortir
+ * d'une partie à cinquante. Un mode doit être déclaré dans chacune des
+ * fonctions qui suivent, et rien d'autre ne le rappelle que routes.test.ts.
+ */
+export const estSalleRoyale = (pathname: string) => /^\/royale\/[^/]+$/.test(pathname);
 export const estSeanceSolo = (pathname: string) => /^\/solo\/[^/]+$/.test(pathname);
 
 /**
@@ -68,6 +77,7 @@ export function parentOf(pathname: string): Destination | null {
   if (estSalleMatchMulti(pathname)) return { href: "/multi/match", label: "Playoffs à plusieurs" };
   if (estSalleMulti(pathname)) return { href: "/multi", label: "Multijoueur" };
   if (pathname === "/multi/match") return { href: "/multi", label: "Multijoueur" };
+  if (estSalleRoyale(pathname)) return { href: "/royale", label: "Battle Royale" };
   if (pathname.startsWith("/solo/")) return { href: "/solo", label: "Entraînement" };
   // Les trois modes vivent sous Jouer : y revenir rend le choix qu'on vient
   // de faire, et non le menu d'où l'on était parti deux écrans plus tôt.
@@ -87,6 +97,7 @@ export function isInGame(pathname: string): boolean {
     estSalleDuel(pathname) ||
     estSalleMatchMulti(pathname) ||
     estSalleMulti(pathname) ||
+    estSalleRoyale(pathname) ||
     estSeanceSolo(pathname)
   );
 }
@@ -106,6 +117,7 @@ const TITRES: Record<string, string> = {
   "/duel/match": "Playoffs",
   "/multi": "Multijoueur",
   "/multi/match": "Playoffs à plusieurs",
+  "/royale": "Battle Royale",
   "/duel/stats": "Statistiques",
   "/duel/erreurs": "Mes erreurs",
   "/solo": "Entraînement",
@@ -123,6 +135,7 @@ export function titleOf(pathname: string): string {
   if (estSalleDuel(pathname)) return "Salon du duel";
   if (estSalleMatchMulti(pathname)) return "Salon des Playoffs à plusieurs";
   if (estSalleMulti(pathname)) return "Partie à plusieurs";
+  if (estSalleRoyale(pathname)) return "Partie de Battle Royale";
   if (estSeanceSolo(pathname)) return "Séance d'entraînement";
   if (pathname.endsWith("/recap")) return "Bilan de la séance";
   return "Tricky Quiz";
@@ -147,6 +160,10 @@ export function abandonTargetOf(pathname: string): AbandonTarget | null {
   if (matchMulti) return { kind: "multi-match", id: matchMulti[1] };
   const multi = /^\/multi\/([^/]+)$/.exec(pathname);
   if (multi && estSalleMulti(pathname)) return { kind: "multi", id: multi[1] };
+  // Une royale est une partie comme une autre pour le serveur : elle se quitte
+  // par quitterPartieAction, celui que RoyalePlay appelle lui-même.
+  const royale = /^\/royale\/([^/]+)$/.exec(pathname);
+  if (royale) return { kind: "multi", id: royale[1] };
   return null;
 }
 

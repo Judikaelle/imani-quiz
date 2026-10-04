@@ -374,8 +374,16 @@ export function salleOuverte(
  *
  * Oui s'il ne reste qu'une personne, qui n'aurait plus personne à affronter —
  * ou s'il ne reste que des bots, qui ne jouent pas pour une salle vide.
+ *
+ * En royale, `restants` sont les SURVIVANTS — un éliminé reste à table pour
+ * regarder, sans tenir la partie — et seul leur nombre compte, bots compris :
+ * des bots encore debout ne l'arrêtent pas. Une seule personne debout, c'est
+ * une victoire, que quitterPartie prononce. La règle est écrite ici une fois,
+ * pour le serveur et pour la confirmation de départ, qui doit dire ce que le
+ * serveur fera.
  */
-export function partieSArreteApresDepart(restants: string[]): boolean {
+export function partieSArreteApresDepart(restants: string[], mode: ModeDePartie = "classique"): boolean {
+  if (mode === "royale") return restants.length <= 1;
   return restants.length < MULTI_MIN_JOUEURS || restants.every(estBot);
 }
 
@@ -387,12 +395,18 @@ export function partieSArreteApresDepart(restants: string[]): boolean {
  * au dernier adversaire d'une partie, qui s'arrête avec lui. Une confirmation
  * qui décrit mal ce qu'elle confirme ne protège de rien.
  *
- * `restants` : les joueurs encore là une fois qu'on serait parti.
+ * `restants` : les joueurs encore là une fois qu'on serait parti — en royale,
+ * ceux encore debout (voir partieSArreteApresDepart).
  */
-export function consequenceDuDepart(statut: string, hote: boolean, restants: string[]): string {
+export function consequenceDuDepart(
+  statut: string,
+  hote: boolean,
+  restants: string[],
+  mode: ModeDePartie = "classique",
+): string {
   if (statut === "waiting") {
     return hote ? "Le salon fermera : personne d'autre ne peut lancer la partie." : "Tu quittes le salon ; les autres t'y attendaient.";
   }
-  if (partieSArreteApresDepart(restants)) return "La partie s'arrêtera : il ne restera personne à affronter.";
+  if (partieSArreteApresDepart(restants, mode)) return "La partie s'arrêtera : il ne restera personne à affronter.";
   return "Tu la quittes ; elle continue sans toi.";
 }

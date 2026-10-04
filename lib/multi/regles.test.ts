@@ -263,6 +263,15 @@ describe("ce que la confirmation annonce en partant", () => {
     assert.match(consequenceDuDepart("playing", false, ["hote"]), /s'arrêtera/);
     assert.match(consequenceDuDepart("playing", false, ["hote", "bot:rita"]), /continue sans toi/);
   });
+
+  it("en royale, la confirmation suit la règle de quitterPartie : le dernier debout, bots compris", () => {
+    // Le serveur n'arrête une royale qu'au dernier debout, et des bots debout
+    // y tiennent la partie : la règle du classique, qui l'arrête devant des
+    // bots seuls, annonçait la fin d'une partie qui continuait.
+    assert.match(consequenceDuDepart("playing", false, ["bot:bip", "bot:watt"], "royale"), /continue sans toi/);
+    assert.match(consequenceDuDepart("playing", false, ["tony"], "royale"), /s'arrêtera/);
+    assert.match(consequenceDuDepart("playing", false, ["tony", "bot:bip"], "royale"), /continue sans toi/);
+  });
 });
 
 /**

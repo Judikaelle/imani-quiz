@@ -629,3 +629,17 @@ export function tableDeRoyale(
     mesVies,
   };
 }
+
+/**
+ * Qui resterait debout si je partais : ce que la confirmation de départ doit
+ * compter, parce que c'est ce que compte quitterPartie.
+ *
+ * Pas les présents. Un éliminé reste à table pour regarder, mais ne tient plus
+ * la partie : compté parmi les restants, il faisait annoncer « elle continue
+ * sans toi » à l'une des deux dernières personnes debout — dont le départ
+ * couronne l'autre. `vies` est le compte d'après le tour, donc qui vient de
+ * tomber n'est déjà plus debout, comme pour le serveur.
+ */
+export function deboutSiJePars(grille: LigneDeGrilleRoyale[], username: string): string[] {
+  return grille.filter((l) => !l.abandonne && l.vies > 0 && l.username !== username).map((l) => l.username);
+}

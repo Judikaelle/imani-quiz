@@ -356,7 +356,7 @@ export async function quitterPartie(partieId: string, username: string) {
    * et c'est ce que fait son test.
    */
   const deboutApres = survivants(joueurs).filter((u) => u !== username);
-  const sArrete = royale ? deboutApres.length <= 1 : partieSArreteApresDepart(restants);
+  const sArrete = royale ? partieSArreteApresDepart(deboutApres, "royale") : partieSArreteApresDepart(restants);
 
   if (sArrete) {
     // En royale, il reste une personne debout : c'est une victoire, pas une
