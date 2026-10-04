@@ -42,18 +42,21 @@ export async function ecrireSeanceHyphe(theme: string | null, answers: ReponseDe
   // duel lui-même reste intégralement conservé dans les tables duel_*.
   if (answers.length === 0 || answers.some((a) => isDemoQuestionId(a.questionId))) return null;
 
+  // Un seul aller-retour, atomique. C'était une transaction interactive : un
+  // aller-retour par question, verrou d'écriture de la base de Hyphe tenu
+  // d'un bout à l'autre — et toute la table l'ouvrait au même instant, dès
+  // que le récapitulatif arrivait. L'identifiant est donc tiré ici, comme le
+  // ferait la valeur par défaut de la colonne.
   const db = getDb();
-  return db.transaction(async (tx) => {
-    const score = answers.filter((a) => a.correct).length;
-    const session = await tx.insert(quizSession).values({ theme, score, total: answers.length }).returning().get();
-    for (const a of answers) {
-      await tx
-        .insert(quizAttempt)
-        .values({ sessionId: session.id, questionId: a.questionId, correct: a.correct, confidence: a.confidence })
-        .run();
-    }
-    return { id: session.id, score, total: answers.length };
-  });
+  const id = crypto.randomUUID();
+  const score = answers.filter((a) => a.correct).length;
+  await db.batch([
+    db.insert(quizSession).values({ id, theme, score, total: answers.length }),
+    db
+      .insert(quizAttempt)
+      .values(answers.map((a) => ({ sessionId: id, questionId: a.questionId, correct: a.correct, confidence: a.confidence }))),
+  ]);
+  return { id, score, total: answers.length };
 }
 
 export type GenreDePartie = "duel" | "partie";

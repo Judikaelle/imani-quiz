@@ -7,6 +7,7 @@ import { useTestDb } from "@/lib/test-support/db";
 import {
   arbitrerPartieMatch,
   creerPartieMatch,
+  etatPartieMatchPourLecteur,
   lancerMancheSuivante,
   lancerPartieMatch,
   lirePartieMatch,
@@ -166,5 +167,53 @@ describe("une manche s'écrit d'un seul tenant", () => {
     assert.ok(manche, "la manche 2 aurait dû se créer au lancement suivant");
     const assis = await db.select().from(partieJoueur).where(eq(partieJoueur.partieId, manche.id)).all();
     assert.equal(assis.length, 2);
+  });
+});
+
+/** Les tables lues pendant `faire`, une entrée par lecture — même instrument que lib/multi/salle-jeu.test.ts. */
+async function tablesLues(faire: () => Promise<unknown>): Promise<string[]> {
+  const client = (db as unknown as { $client: { execute: (...args: unknown[]) => Promise<unknown> } }).$client;
+  const execute = client.execute;
+  const lues: string[] = [];
+  client.execute = (...args: unknown[]) => {
+    const instruction = args[0] as string | { sql?: string };
+    const texte = typeof instruction === "string" ? instruction : (instruction.sql ?? "");
+    const table = /^select [\s\S]*? from "(\w+)"/.exec(texte)?.[1];
+    if (table) lues.push(table);
+    return execute.apply(client, args);
+  };
+  try {
+    await faire();
+  } finally {
+    client.execute = execute;
+  }
+  return lues;
+}
+
+describe("le relevé du match", () => {
+  it("ne relit pas le match, ses joueurs ni ses manches après l'arbitre", async () => {
+    // L'arbitre du match et la lecture de son état lisaient chacun les trois :
+    // sept allers-retours en série par relevé, chez chaque joueur.
+    const id = await matchLance();
+    const lues = await tablesLues(() => etatPartieMatchPourLecteur(id, INVITE));
+    const fois = (table: string) => lues.filter((t) => t === table).length;
+    assert.equal(fois("partie_match"), 1, `lectures : ${lues.join(", ")}`);
+    assert.equal(fois("partie"), 1, `lectures : ${lues.join(", ")}`);
+    // Une pour l'appartenance, une pour l'effectif.
+    assert.equal(fois("partie_match_joueur"), 2, `lectures : ${lues.join(", ")}`);
+  });
+
+  it("relit après l'arbitre, quand il a écrit", async () => {
+    // Tout le monde est parti sauf un : l'arbitre arrête le match, et l'état
+    // lu ensuite doit le dire.
+    const id = await matchLance();
+    await db
+      .update(partieMatchJoueur)
+      .set({ abandonne: true })
+      .where(and(eq(partieMatchJoueur.matchId, id), eq(partieMatchJoueur.username, INVITE)))
+      .run();
+    const lu = await etatPartieMatchPourLecteur(id, HOTE);
+    assert.equal(lu.quoi, "etat");
+    if (lu.quoi === "etat") assert.equal(lu.etat.status, "abandoned", "l'état lu est celui d'avant l'arbitrage");
   });
 });

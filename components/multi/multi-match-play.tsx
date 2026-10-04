@@ -25,7 +25,14 @@ import { rapporterErreur } from "@/lib/erreurs/rapport";
 import { caractereDe, estBot } from "@/lib/multi/bots";
 import type { PartieMatchRoundInfo, PartieMatchState } from "@/lib/multi/match";
 import { playoffLabel } from "@/lib/multi/match-format";
-import { consequenceDuDepart, MULTI_MAX_JOUEURS, MULTI_MIN_JOUEURS, piedDuClassement, REPLI_DU_REVEAL_MS } from "@/lib/multi/regles";
+import {
+  cadenceDuMatch,
+  consequenceDuDepart,
+  MULTI_MAX_JOUEURS,
+  MULTI_MIN_JOUEURS,
+  piedDuClassement,
+  REPLI_DU_REVEAL_MS,
+} from "@/lib/multi/regles";
 import { setPartieEnCours, statutEnJeu } from "@/lib/nav/partie";
 import { NAV_BACK } from "@/lib/nav/transition";
 import { libelleDesMatieres } from "@/lib/quiz/matieres";
@@ -388,6 +395,8 @@ export function MultiMatchPlay({
     `/api/multi/match/${matchId}`,
     applyState,
     state?.status !== "finished" && state?.status !== "abandoned",
+    // Plus lent pendant qu'une manche se joue : son propre écran la sonde déjà.
+    cadenceDuMatch(state) ?? undefined,
   );
 
   // Une relance à la demande, après un geste du salon — même raison que dans
@@ -498,7 +507,13 @@ export function MultiMatchPlay({
           resultsFooter={footer}
           abandonAction={() => quitterPartieMatchAction(matchId)}
           lienNouvellePartie="/multi/match"
-          onRevealDone={() => markRevealed(round.round)}
+          onRevealDone={() => {
+            markRevealed(round.round);
+            // Le match a pu ne pas encore voir la manche finir, à sa cadence
+            // lente : on le relève tout de suite, pour que le pied du
+            // classement propose la suite sans attendre.
+            void rafraichir();
+          }}
         />
       )}
     </>,

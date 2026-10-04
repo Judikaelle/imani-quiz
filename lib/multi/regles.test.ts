@@ -12,6 +12,8 @@ import {
   MULTI_MAX_JOUEURS,
   partieSArreteApresDepart,
   piedDuClassement,
+  cadenceDuMatch,
+  CADENCE_DU_MATCH_PENDANT_LA_MANCHE_MS,
   plafondDe,
   peutLancerMancheSuivante,
   peutMenerLeReveal,
@@ -351,5 +353,29 @@ describe("rejoindre sans code, et le plafond du mode", () => {
     const neuf = Array.from({ length: 9 }, (_, i) => `j${i}`);
     assert.equal(salleOuverte([{ id: "royale", joueurs: neuf }], "moi", "royale"), "royale");
     assert.equal(salleOuverte([{ id: "classique", joueurs: neuf }], "moi", "classique"), null);
+  });
+});
+
+describe("cadenceDuMatch", () => {
+  const match = (status: string, ...manches: (string | null)[]) => ({
+    status,
+    activeRound: manches.length,
+    rounds: manches.map((m) => ({ status: m })),
+  });
+
+  it("espace le relevé du match pendant qu'une manche se joue", () => {
+    // L'écran de la manche sonde déjà sa partie chaque seconde.
+    assert.equal(cadenceDuMatch(match("playing", "finished", "playing")), CADENCE_DU_MATCH_PENDANT_LA_MANCHE_MS);
+  });
+
+  it("garde la cadence ordinaire partout ailleurs", () => {
+    // Au salon, entre deux manches — où l'on attend que le meneur lance la
+    // suivante —, à la fin : l'état du match est alors ce qui bouge.
+    assert.equal(cadenceDuMatch(match("waiting")), null);
+    assert.equal(cadenceDuMatch(match("playing", "finished")), null);
+    assert.equal(cadenceDuMatch(match("playing", "abandoned")), null);
+    assert.equal(cadenceDuMatch(match("playing", null)), null, "la manche n'est pas encore créée");
+    assert.equal(cadenceDuMatch(match("finished", "finished")), null);
+    assert.equal(cadenceDuMatch(null), null);
   });
 });

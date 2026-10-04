@@ -25,4 +25,5 @@ export {
   soloAnswer,
   soloSession,
   statsEnvoyees,
+  tentative,
 } from "./schema";

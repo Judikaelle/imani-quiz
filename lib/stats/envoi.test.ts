@@ -148,6 +148,46 @@ describe("ecrireSeanceHyphe — l'historique de quiz partagé avec Hyphe", () =>
     assert.equal(await seances(), avant, "aucune session ne doit être créée");
   });
 
+  it("part en un seul aller-retour, sans transaction interactive", async () => {
+    // Une transaction interactive tenait le verrou d'écriture de la base de
+    // Hyphe pendant un aller-retour par question, et toute la table l'ouvrait
+    // au même instant, dès le récapitulatif.
+    const client = (contenu as unknown as { $client: Record<"batch" | "transaction" | "execute", (...args: unknown[]) => unknown> })
+      .$client;
+    const originaux = { batch: client.batch, transaction: client.transaction, execute: client.execute };
+    const appels: string[] = [];
+    for (const nom of ["batch", "transaction", "execute"] as const) {
+      client[nom] = (...args: unknown[]) => {
+        appels.push(nom);
+        return originaux[nom].apply(client, args);
+      };
+    }
+    try {
+      const result = await ecrireSeanceHyphe("cg-histoire", [
+        { questionId: "cg-histoire-q3", correct: true },
+        { questionId: "cg-histoire-q4", correct: false },
+        { questionId: "cg-histoire-q5", correct: true, confidence: "low" },
+      ]);
+      assert.ok(result);
+    } finally {
+      Object.assign(client, originaux);
+    }
+    assert.deepEqual(appels, ["batch"]);
+  });
+
+  it("n'écrit rien du tout si une réponse est refusée", async () => {
+    // Le lot est atomique, comme l'était la transaction : une séance sans ses
+    // réponses fausserait les statistiques de Hyphe.
+    const avant = await seances();
+    await assert.rejects(
+      ecrireSeanceHyphe("cg-histoire", [
+        { questionId: "cg-histoire-q6", correct: true },
+        { questionId: "question-inconnue", correct: true },
+      ]),
+    );
+    assert.equal(await seances(), avant, "une séance est restée sans ses réponses");
+  });
+
   it("écarte une manche mêlant démo et vraies questions plutôt que d'en garder la moitié", async () => {
     const result = await ecrireSeanceHyphe("cg-histoire", [
       { questionId: "cg-histoire-q2", correct: true },

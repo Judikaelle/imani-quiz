@@ -347,6 +347,27 @@ export function piedDuClassement(vainqueurs: string[] | null, statutDeLaManche: 
 }
 
 /**
+ * Le temps entre deux relevés DU MATCH pendant qu'une de ses manches se joue.
+ *
+ * L'écran de la manche sonde déjà sa partie chaque seconde, et l'état du
+ * match ne change qu'aux bornes d'une manche : le sonder au même rythme
+ * doublait les requêtes de chaque joueur pour rien — sept allers-retours en
+ * série par relevé du match. On le garde, plus lent, pour ce que lui seul voit
+ * en pleine manche : un match qui s'arrête parce que les autres sont partis.
+ * La fin de la manche, elle, se rattrape au bout du projecteur, qui relance un
+ * relevé (voir MultiMatchPlay).
+ */
+export const CADENCE_DU_MATCH_PENDANT_LA_MANCHE_MS = 5_000;
+
+/** null : la cadence ordinaire du sondage. */
+export function cadenceDuMatch(
+  etat: { status: string; activeRound: number; rounds: readonly { status: string | null }[] } | null,
+): number | null {
+  if (etat?.status !== "playing") return null;
+  return etat.rounds[etat.activeRound - 1]?.status === "playing" ? CADENCE_DU_MATCH_PENDANT_LA_MANCHE_MS : null;
+}
+
+/**
  * Le salon où « Rejoindre » sans code fait entrer : le plus récent où l'on a
  * sa place — qu'on y soit déjà, ou qu'il y reste une chaise.
  *

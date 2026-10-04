@@ -1,5 +1,5 @@
 import { and, eq } from "drizzle-orm";
-import { partie, partieReponse } from "@/lib/db/schema";
+import { partie, partieJoueur, partieReponse } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
 import { type PlayableQuestion, withoutSolution } from "@/lib/duel/etat";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
@@ -116,11 +116,13 @@ export async function lireEtatDePartie(
   partieId: string,
   lecteur: string,
   options: { avecResultats?: boolean } = {},
+  /** Ce que l'appelant vient de lire, et que personne n'a réécrit depuis. */
+  deja?: { partie: typeof partie.$inferSelect; joueurs: (typeof partieJoueur.$inferSelect)[] },
 ): Promise<EtatDePartie | null> {
   const db = getDuelDb();
-  const p = await db.select().from(partie).where(eq(partie.id, partieId)).get();
+  const p = deja?.partie ?? (await db.select().from(partie).where(eq(partie.id, partieId)).get());
   if (!p) return null;
-  const joueurs = await joueursDe(db, partieId);
+  const joueurs = deja?.joueurs ?? (await joueursDe(db, partieId));
   // Toutes les réponses de la partie ne servent qu'au barème : pendant le jeu,
   // celles de la question en cours suffisent, et pendant le projecteur aucune
   // — c'est le sondage de huit joueurs, chaque seconde.
@@ -229,11 +231,18 @@ export async function etatDePartiePourLecteur(
   options: { avecResultats?: boolean } = {},
 ): Promise<LectureDePartie> {
   const db = getDuelDb();
-  const p = await db.select({ id: partie.id }).from(partie).where(eq(partie.id, partieId)).get();
+  // UNE lecture de la partie et de ses joueurs, passée à l'arbitre puis à la
+  // lecture de l'état : chacun relisait les siennes, et le relevé de qui ne
+  // fait que regarder coûtait sept allers-retours en série, dont quatre
+  // relisaient ce qu'on venait de lire. Trois suffisent. Si l'arbitre a pu
+  // écrire, la lecture repart de la base — c'est le seul cas où ce qu'on
+  // tient a pu vieillir.
+  const p = await db.select().from(partie).where(eq(partie.id, partieId)).get();
   if (!p) return { quoi: "introuvable" };
   const joueurs = await joueursDe(db, partieId);
   if (!joueurs.some((j) => j.username === username)) return { quoi: "interdit" };
-  await arbitrerPartie(partieId, username);
-  const etat = await lireEtatDePartie(partieId, username, options);
+  const deja = { partie: p, joueurs };
+  const aEcrit = await arbitrerPartie(partieId, username, deja);
+  const etat = await lireEtatDePartie(partieId, username, options, aEcrit ? undefined : deja);
   return etat ? { quoi: "etat", etat } : { quoi: "introuvable" };
 }
