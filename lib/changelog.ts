@@ -169,6 +169,10 @@ export const CHANGELOG: Release[] = [
         kind: "ajout",
         text: "Outillage&nbsp;: **`npm run deployer` vérifie ce qu’il s’apprête à servir.** Il téléversait le dossier tel quel&nbsp;: une retouche jamais commitée partait en production sans que main la porte, un dossier en retard sur main en retirait ce qu’on n’avait pas tiré, et une tête signée de Tony bloquait la construction en silence, comme le 19 septembre. Il refuse maintenant un dossier qui n’est pas exactement origin/main, ou dont le commit de tête n’est pas de Pierre, avant que Vercel ne reçoive quoi que ce soit — et dit quoi faire.",
       },
+      {
+        kind: "correctif",
+        text: "**Ce journal ne montre plus de code au milieu des phrases.** Les espaces insécables, devant les deux-points et dans les guillemets, s’affichaient sous la forme de leur code HTML, en toutes lettres — plus de trois cents fois. Ce sont maintenant de vraies espaces.",
+      },
     ],
   },
   {
