@@ -98,6 +98,27 @@ describe("envoyerMesStats — une partie, une séance chez Hyphe", () => {
     assert.equal(await seances(), avant + 1);
     assert.equal(envoi?.score, 1);
   });
+
+  it("n'envoie rien pour un compte de démonstration, même entré par code dans une vraie partie", async () => {
+    // Le mot de passe démo circule chez les testeurs, et le code d'une partie
+    // réelle suffit à y entrer : seules les questions de démo étaient
+    // filtrées, et la séance d'un inconnu partait dans les statistiques de
+    // Hyphe. quiz_session ne porte pas d'auteur — rien ne permet de l'en
+    // retirer ensuite.
+    const demo = "demo:Léa|a3f21c";
+    const { id, code } = await creerPartie(HOST, { count: 3, theme: "cg-histoire" });
+    await rejoindrePartie(code, demo);
+    const p = (await db.select().from(partie).where(eq(partie.id, id)).get())!;
+    await db
+      .insert(partieReponse)
+      .values({ partieId: id, username: demo, questionId: p.questionIds[0], correct: true, choice: "A", answeredAtMs: 900 })
+      .run();
+    await db.update(partie).set({ status: "finished" }).where(eq(partie.id, id)).run();
+
+    const avant = await seances();
+    assert.equal(await envoyerMesStats("partie", id, demo), null);
+    assert.equal(await seances(), avant);
+  });
 });
 
 describe("ecrireSeanceHyphe — l'historique de quiz partagé avec Hyphe", () => {

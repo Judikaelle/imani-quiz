@@ -1,4 +1,5 @@
 import { and, eq } from "drizzle-orm";
+import { isDemoUsername } from "@/lib/auth/demo";
 import { getDb, getDuelDb } from "@/lib/db/client";
 import { duelAnswer, partieReponse, quizAttempt, quizSession, statsEnvoyees } from "@/lib/db/schema";
 import { isDemoQuestionId } from "@/lib/duel/demo-questions";
@@ -117,6 +118,12 @@ async function mesReponses(
  * rendue, et la prochaine ouverture de l'écran réessaiera.
  */
 export async function envoyerMesStats(genre: GenreDePartie, partieId: string, username: string) {
+  // Un compte de démonstration n'écrit rien chez Hyphe, quelle que soit la
+  // partie : son mot de passe circule, et un code suffit pour entrer dans une
+  // partie réelle — dont les questions passent le filtre de démo ci-dessous.
+  // quiz_session ne porte pas d'auteur : une séance d'inconnu ne s'en retire
+  // plus.
+  if (isDemoUsername(username)) return null;
   const lu = await mesReponses(genre, partieId, username);
   if (!lu || lu.reponses.some((r) => isDemoQuestionId(r.questionId))) return null;
 
