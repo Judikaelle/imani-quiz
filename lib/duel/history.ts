@@ -1,10 +1,11 @@
 import { and, desc, eq, inArray, isNull, or } from "drizzle-orm";
-import { duelAnswer, duelSession, soloAnswer, soloSession } from "@/lib/db/schema";
+import { duelAnswer, duelSession } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
 import { playerName } from "@/lib/duel/display";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { questionTimerSeconds, scoreDuel } from "@/lib/duel/scoring";
 import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
+import { reponsesDe } from "@/lib/stats/reponses";
 
 export interface DuelHistoryRow {
   id: string;
@@ -85,78 +86,6 @@ export async function listDuelHistory(
   });
 }
 
-export interface DuelThemeStat {
-  theme: string;
-  wins: number;
-  losses: number;
-  draws: number;
-}
-
-export interface DuelStats {
-  wins: number;
-  losses: number;
-  draws: number;
-  /** Consecutive wins/losses counting back from the most recent duel — null holder means the streak-breaking draw is the most recent result. */
-  currentStreak: { result: "wins" | "losses"; length: number } | null;
-  longestWinStreak: number;
-  byTheme: DuelThemeStat[];
-}
-
-/** Win/loss record, streaks, and per-theme breakdown against the opponent — history is already sorted most-recent-first, reused here rather than re-querying. */
-export async function getDuelStats(username: string): Promise<DuelStats> {
-  const history = await listDuelHistory(username);
-
-  let wins = 0;
-  let losses = 0;
-  let draws = 0;
-  // history is most-recent-first — extending stops (freezes) at the first
-  // entry that breaks the run, which is exactly "streak counting back from
-  // today" and needs no explicit reset once broken.
-  let currentStreak: DuelStats["currentStreak"] = null;
-  let longestWinStreak = 0;
-  const byThemeMap = new Map<string, DuelThemeStat>();
-
-  history.forEach((h, i) => {
-    const result: "wins" | "losses" | "draws" =
-      h.myScore > h.opponentScore ? "wins" : h.myScore < h.opponentScore ? "losses" : "draws";
-    if (result === "wins") wins++;
-    else if (result === "losses") losses++;
-    else draws++;
-
-    if (i === 0) {
-      currentStreak = result === "draws" ? null : { result, length: 1 };
-    } else if (currentStreak && result === currentStreak.result) {
-      currentStreak.length++;
-    }
-
-    const themeSlug = h.theme ?? "culture-generale";
-    const stat = byThemeMap.get(themeSlug) ?? { theme: themeSlug, wins: 0, losses: 0, draws: 0 };
-    stat[result]++;
-    byThemeMap.set(themeSlug, stat);
-  });
-
-  // Longest win streak needs chronological (oldest-first) order, unlike
-  // everything above.
-  let runningWinStreak = 0;
-  for (const h of [...history].reverse()) {
-    if (h.myScore > h.opponentScore) {
-      runningWinStreak++;
-      longestWinStreak = Math.max(longestWinStreak, runningWinStreak);
-    } else {
-      runningWinStreak = 0;
-    }
-  }
-
-  return {
-    wins,
-    losses,
-    draws,
-    currentStreak,
-    longestWinStreak,
-    byTheme: [...byThemeMap.values()].sort((a, b) => b.wins + b.losses + b.draws - (a.wins + a.losses + a.draws)),
-  };
-}
-
 export interface DuelCalibrationBucket {
   confidence: Confidence;
   total: number;
@@ -168,26 +97,11 @@ const MIN_DUEL_CALIBRATION_SAMPLE = 5;
 
 /** Same "confidence vs. actual accuracy" read as getCalibration in lib/quiz/queries.ts, scoped to duel answers — real-time pressure makes overconfidence a different (often worse) failure mode than solo quiz. */
 export async function getDuelCalibration(username: string): Promise<DuelCalibrationBucket[]> {
-  const db = getDuelDb();
-  // Duels et entraînement confondus : la calibration mesure une connaissance
-  // de soi, pas une performance contre quelqu'un. Une annonce tenue seul vaut
-  // exactement celle tenue face à un adversaire.
-  const rows = [
-    ...(await db
-      .select({ confidence: duelAnswer.confidence, correct: duelAnswer.correct })
-      .from(duelAnswer)
-      // Une annonce fabriquée par le mode debug ne dit rien de soi.
-      .innerJoin(duelSession, eq(duelSession.id, duelAnswer.duelSessionId))
-      .where(and(eq(duelAnswer.username, username), eq(duelSession.debug, false)))
-      .all()),
-    ...(await db
-      .select({ confidence: soloAnswer.confidence, correct: soloAnswer.correct })
-      .from(soloAnswer)
-      .innerJoin(soloSession, eq(soloSession.id, soloAnswer.soloSessionId))
-      .where(eq(soloSession.username, username))
-      .all()),
-  ];
-  const withConfidence = rows.filter((r): r is { confidence: Confidence; correct: boolean } => r.confidence !== null);
+  // Tous modes confondus : la calibration mesure une connaissance de soi, pas
+  // une performance contre quelqu'un. Une annonce tenue seul vaut exactement
+  // celle tenue face à un adversaire — ou à quarante-neuf. Voir reponsesDe.
+  const rows = await reponsesDe(getDuelDb(), username);
+  const withConfidence = rows.filter((r): r is typeof r & { confidence: Confidence } => r.confidence !== null);
 
   return CONFIDENCE_OPTIONS.map(({ value: confidence }) => {
     const subset = withConfidence.filter((r) => r.confidence === confidence);
@@ -248,53 +162,10 @@ export interface DuelMistake {
 
 /** Toutes les questions ratées par ce joueur, la plus récemment ratée en tête. */
 export async function listDuelMistakes(username: string): Promise<DuelMistake[]> {
-  const db = getDuelDb();
   // Toutes les réponses, pas seulement les fausses : c'est la dernière
-  // rencontre qui dit si l'erreur a été corrigée depuis.
-  //
-  // Trié sur la clé auto-incrémentée et non sur createdAt : Drizzle stocke
-  // les horodatages à la seconde, et deux réponses de la même seconde ne
-  // s'ordonnent donc pas entre elles. La clé, elle, ne ment pas.
-  const enDuel = await db
-    .select({
-      id: duelAnswer.id,
-      questionId: duelAnswer.questionId,
-      correct: duelAnswer.correct,
-      choice: duelAnswer.choice,
-      confidence: duelAnswer.confidence,
-      createdAt: duelAnswer.createdAt,
-    })
-    .from(duelAnswer)
-    // Pas d'erreurs à rejouer tirées d'une partie fabriquée par le debug.
-    .innerJoin(duelSession, eq(duelSession.id, duelAnswer.duelSessionId))
-    .where(and(eq(duelAnswer.username, username), eq(duelSession.debug, false)))
-    .orderBy(desc(duelAnswer.id))
-    .all();
-
-  // Les séances d'entraînement comptent autant : une question ratée seul est
-  // une question ratée. La table solo_answer ne porte pas le compte — il est
-  // sur la séance — d'où la jointure.
-  const enSolo = await db
-    .select({
-      id: soloAnswer.id,
-      questionId: soloAnswer.questionId,
-      correct: soloAnswer.correct,
-      choice: soloAnswer.choice,
-      confidence: soloAnswer.confidence,
-      createdAt: soloAnswer.createdAt,
-    })
-    .from(soloAnswer)
-    .innerJoin(soloSession, eq(soloSession.id, soloAnswer.soloSessionId))
-    .where(eq(soloSession.username, username))
-    .orderBy(desc(soloAnswer.id))
-    .all();
-
-  // Les deux clés auto-incrémentées viennent de tables différentes et ne se
-  // comparent pas entre elles : on retombe sur l'horodatage pour fusionner,
-  // en gardant l'ordre par clé à l'intérieur de chaque source. Deux réponses
-  // de la même seconde dans les deux tables supposeraient de jouer un duel et
-  // une séance en même temps.
-  const rows = [...enDuel, ...enSolo].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+  // rencontre qui dit si l'erreur a été corrigée depuis. Tous modes
+  // confondus, la plus récente en tête — voir reponsesDe.
+  const rows = await reponsesDe(getDuelDb(), username);
 
   interface Suivi {
     times: number;
@@ -312,7 +183,7 @@ export async function listDuelMistakes(username: string): Promise<DuelMistake[]>
     if (!suivi) {
       suivi = {
         times: 0,
-        lastMissedAt: row.createdAt,
+        lastMissedAt: row.quand,
         choice: null,
         confidence: null,
         recovered: row.correct,
@@ -323,9 +194,9 @@ export async function listDuelMistakes(username: string): Promise<DuelMistake[]>
     if (row.correct) continue;
     suivi.times += 1;
     if (!suivi.erreurVue) {
-      suivi.lastMissedAt = row.createdAt;
+      suivi.lastMissedAt = row.quand;
       suivi.choice = row.choice;
-      suivi.confidence = (row.confidence as Confidence | null) ?? null;
+      suivi.confidence = row.confidence;
       suivi.erreurVue = true;
     }
   }

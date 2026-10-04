@@ -5,6 +5,7 @@ import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { questionTimerSeconds, scoreDuel } from "@/lib/duel/scoring";
 import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
 import { slugsDeMatieres } from "@/lib/quiz/matieres";
+import { lirePartiesJouees } from "@/lib/stats/parties-jouees";
 
 /**
  * Le bilan d'un joueur, celui que la page de statistiques ne montrait pas.
@@ -111,19 +112,46 @@ export async function getDuelBilan(username: string): Promise<Bilan> {
     matieres: [],
     calibration: [],
   };
-  if (sessions.length === 0) return vide;
+  // Les parties classiques à plusieurs comptent aussi : leur barème est celui
+  // du duel, et le duel est sorti du menu — sans elles, le rendement par
+  // question ne disait rien des parties qu'on joue. Pas la royale, qui ne se
+  // joue pas aux points.
+  const aPlusieurs = (await lirePartiesJouees(username)).filter((p) => p.genre === "partie");
+  if (sessions.length === 0 && aPlusieurs.length === 0) return vide;
 
-  const answers = await db
-    .select()
-    .from(duelAnswer)
-    .where(
-      inArray(
-        duelAnswer.duelSessionId,
-        sessions.map((s) => s.id),
-      ),
-    )
-    .all();
+  const answers = sessions.length
+    ? await db
+        .select()
+        .from(duelAnswer)
+        .where(
+          inArray(
+            duelAnswer.duelSessionId,
+            sessions.map((s) => s.id),
+          ),
+        )
+        .all()
+    : [];
   const byId = await getQuestionsByIds([...new Set(sessions.flatMap((s) => s.questionIds))]);
+
+  /** Chaque partie, ce qu'elle a donné à cette personne — la plus récente en tête. */
+  const jouees = [
+    ...sessions.map((s) => {
+      const scored = scoreDuel(
+        s.questionIds,
+        s.hostUsername,
+        s.guestUsername,
+        answers.filter((a) => a.duelSessionId === s.id),
+        (qid) => questionTimerSeconds(byId.get(qid) ?? null, s) * 1000,
+      );
+      return {
+        quand: s.createdAt,
+        theme: s.theme,
+        questionIds: s.questionIds,
+        mien: s.hostUsername === username ? scored.host : scored.guest,
+      };
+    }),
+    ...aPlusieurs.map((p) => ({ quand: p.quand, theme: p.theme, questionIds: p.questionIds, mien: p.mien })),
+  ].sort((a, b) => b.quand.getTime() - a.quand.getTime());
 
   const ventilation = ventilationVide();
   const parMatiere = new Map<string, BilanMatiere>();
@@ -132,15 +160,8 @@ export async function getDuelBilan(username: string): Promise<Bilan> {
   const pointsParPartie: { points: number; questions: number }[] = [];
   let questions = 0;
 
-  for (const s of sessions) {
-    const scored = scoreDuel(
-      s.questionIds,
-      s.hostUsername,
-      s.guestUsername,
-      answers.filter((a) => a.duelSessionId === s.id),
-      (qid) => questionTimerSeconds(byId.get(qid) ?? null, s) * 1000,
-    );
-    const mien = s.hostUsername === username ? scored.host : scored.guest;
+  for (const s of jouees) {
+    const { mien } = s;
     const matiere = matiereDe(s.theme);
     const stat = parMatiere.get(matiere) ?? {
       theme: matiere,

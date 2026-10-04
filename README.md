@@ -1,8 +1,14 @@
 # Tricky Quiz
 
-Un quiz en duel, à deux joueurs, en temps réel : chacun répond à la même
-question sur son écran, mise sur sa propre certitude, et la manche se termine
-par un « projecteur » commun qui rejoue les questions une à une.
+Un quiz à plusieurs, en temps réel : chacun répond à la même question sur son
+écran, mise sur sa propre certitude, et la partie se termine par un
+« projecteur » commun qui rejoue les questions une à une.
+
+Trois portes au menu : le **Multijoueur** (jusqu'à huit, bots compris, en
+partie rapide ou en Playoffs par manches), le **Battle Royale** (jusqu'à
+cinquante, une vie perdue par erreur) et l'**Entraînement**, seul et corrigé
+au fil de l'eau. Le **duel** à deux, d'où le jeu est parti, est sorti du menu
+et reste joignable par un lien direct.
 
 Extrait de **Hyphe**, une application sœur avec laquelle il partage encore sa
 base de données et son schéma (voir [Couplage à Hyphe](#couplage-à-hyphe)).
@@ -86,7 +92,7 @@ accès si elle manque. Voir [`.env.example`](.env.example) pour le détail.
 
 | Variable | Rôle |
 |---|---|
-| `TURSO_DATABASE_URL` | Base de **contenu** (questions, documents) — lue seulement. |
+| `TURSO_DATABASE_URL` | Base de **contenu** (questions, documents) — lue, et Tricky Quiz n'y écrit que les statistiques de séance (`quiz_session`, `quiz_attempt`). |
 | `TURSO_AUTH_TOKEN` | Jeton Turso du contenu. Vide pour un fichier local. |
 | `TURSO_DUEL_DATABASE_URL` | Base de **jeu** (duel_*), écrite et migrée par Tricky Quiz. Vide = repli sur la base de contenu, si c'est un fichier local ; refusé sinon. |
 | `TURSO_DUEL_AUTH_TOKEN` | Jeton Turso du jeu. À défaut, celui du contenu est réutilisé. |
@@ -286,8 +292,8 @@ d'écrire** :
 
 | Base | Tables | Régime |
 |---|---|---|
-| Jeu | `duel_session`, `duel_answer`, `duel_match`, `solo_session`, `solo_answer`, `app_error` | écrite et migrée par Tricky Quiz seul |
-| Contenu | `quiz_question`, `document`, `document_type`, `entity_type` | appartient à Hyphe — lue seulement, jamais migrée d'ici |
+| Jeu | celles de [`lib/db/duel-schema.ts`](lib/db/duel-schema.ts) : `duel_*`, `partie*`, `solo_*`, `app_error`, `stats_envoyees`, `question_signalement`, `tentative` | écrite et migrée par Tricky Quiz seul |
+| Contenu | `quiz_question`, `document`, `document_type`, `entity_type` | appartient à Hyphe — lue, jamais migrée d'ici ; Tricky Quiz y écrit `quiz_session` et `quiz_attempt`, rien d'autre |
 
 Ce découpage est possible parce qu'**aucune jointure ne traverse les deux
 domaines** (les trois du code partent toutes de `quiz_question`) et qu'aucune

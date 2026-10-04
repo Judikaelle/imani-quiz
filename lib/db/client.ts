@@ -35,9 +35,11 @@ function connect(url: string, authToken: string | undefined): DrizzleDb {
 /**
  * La base de contenu : les questions, les documents et leurs types.
  *
- * Elle appartient à Hyphe, qui les rédige. Tricky Quiz n'y écrit pas et ne la
- * migre pas — il en lit quatre tables, et seulement les colonnes dont il a
- * besoin.
+ * Elle appartient à Hyphe, qui les rédige, et Tricky Quiz ne la migre pas. Il
+ * en lit quatre tables, seulement les colonnes dont il a besoin, et y écrit les
+ * statistiques de séance — `quiz_session` et `quiz_attempt`, rien d'autre
+ * (lib/stats/envoi.ts). Un jeton en lecture seule couperait cet envoi sans un
+ * mot.
  */
 export function getDb(): DrizzleDb {
   const url = process.env.TURSO_DATABASE_URL;
@@ -46,7 +48,8 @@ export function getDb(): DrizzleDb {
 }
 
 /**
- * La base de jeu : duel_session, duel_answer, duel_match.
+ * La base de jeu : toutes les tables de lib/db/duel-schema.ts — duels, parties
+ * à plusieurs, entraînement, journal d'erreurs, signalements, tentatives.
  *
  * Elle appartient à Tricky Quiz, qui est seul à l'écrire et à la migrer. Ce
  * partage suit le droit d'écriture, pas l'emplacement des données : aucune

@@ -109,14 +109,6 @@ export function doitArbitrer(
 }
 
 /**
- * The single endpoint the client polls (every 1s) while a duel is in
- * progress — it both reports state AND acts as the referee: once the current
- * question is settled and its reveal has been shown, it advances the duel
- * before responding. The `currentIndex` WHERE guard on the UPDATE makes this
- * safe if both players' polls happen to race — whichever commits first wins,
- * the other's update matches zero rows and just re-reads the fresh state.
- */
-/**
  * Fait avancer la partie : le bot joue s'il doit jouer, et la question tourne
  * si elle est réglée. C'est la seule fonction qui écrit pour faire progresser
  * un duel.

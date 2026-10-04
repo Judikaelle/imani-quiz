@@ -510,8 +510,11 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
           sortie={
             sortieDemandee ? (
               <span className="flex items-center gap-2 text-xs">
-                <span className="font-black" style={{ color: "var(--candy-lose)" }}>
-                  Tu quittes ; la royale continue sans toi.
+                {/* La même règle que la barre système (`consequenceDuDepart`) :
+                    le texte en dur promettait que la royale continue, même
+                    quand partir la terminait. */}
+                <span className="font-black" style={{ color: "var(--candy-lose-texte)" }}>
+                  {depart ?? "Tu la quittes ; elle continue sans toi."}
                 </span>
                 <button
                   type="button"

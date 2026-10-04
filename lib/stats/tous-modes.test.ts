@@ -1,0 +1,217 @@
+import assert from "node:assert/strict";
+import { after, before, describe, it } from "node:test";
+import type { DrizzleDb } from "@/lib/db/client";
+import { partie, partieJoueur, partieReponse } from "@/lib/db/schema";
+import { getDuelBilan } from "@/lib/duel/bilan";
+import { getDuelCalibration, listDuelMistakes } from "@/lib/duel/history";
+import type { Confidence } from "@/lib/quiz/confidence";
+import { lireRetenues } from "@/lib/solo/retenues";
+import { seedThemes, useTestDb } from "@/lib/test-support/db";
+import { reponsesDe } from "./reponses";
+import { listerResultats, palmaresDe, type Resultat } from "./resultats";
+
+/**
+ * Les parties à plusieurs comptent, partout où l'on parle de soi.
+ *
+ * Statistiques, « Mes erreurs », la calibration et « Ce que tu retiens » ne
+ * lisaient que le duel et l'entraînement. Le duel est sorti du menu : dix
+ * parties de Multijoueur et trois Battle Royale y donnaient « Aucun duel
+ * terminé pour l'instant », et quarante mauvaises réponses n'apparaissaient
+ * nulle part.
+ */
+const THEME = "cg-tous";
+const Q = (i: number) => `${THEME}-q${i}`;
+
+let db: DrizzleDb;
+let cleanup: () => void;
+before(async () => {
+  ({ db, cleanup } = await useTestDb());
+  await seedThemes([{ slug: THEME, name: "Tous modes", questions: 8 }]);
+});
+after(() => cleanup());
+
+let n = 0;
+interface Reponse {
+  username: string;
+  questionId: string;
+  correct: boolean;
+  confidence?: Confidence;
+}
+
+/** Une partie à plusieurs écrite telle que le jeu la laisse en base. */
+async function partieJouee(options: {
+  joueurs: { username: string; vies?: number; elimineAuTour?: number | null }[];
+  reponses: Reponse[];
+  questionIds: string[];
+  status?: "finished" | "playing";
+  mode?: "classique" | "royale";
+}) {
+  const id = `partie-tous-modes-${n++}`;
+  await db
+    .insert(partie)
+    .values({
+      id,
+      code: `TM${n}`,
+      hostUsername: options.joueurs[0].username,
+      questionIds: options.questionIds,
+      status: options.status ?? "finished",
+      modeDeJeu: options.mode ?? "classique",
+      theme: THEME,
+    })
+    .run();
+  await db
+    .insert(partieJoueur)
+    .values(
+      options.joueurs.map((j, i) => ({
+        partieId: id,
+        username: j.username,
+        joinedAtMs: i,
+        vies: j.vies ?? 3,
+        elimineAuTour: j.elimineAuTour ?? null,
+      })),
+    )
+    .run();
+  if (options.reponses.length) {
+    await db
+      .insert(partieReponse)
+      .values(
+        options.reponses.map((r, i) => ({
+          partieId: id,
+          username: r.username,
+          questionId: r.questionId,
+          correct: r.correct,
+          choice: r.correct ? "A" : "B",
+          confidence: r.confidence ?? "medium",
+          answeredAtMs: 1_000 + i,
+          stakedAtMs: 1_500 + i,
+        })),
+      )
+      .run();
+  }
+  return id;
+}
+
+describe("les réponses d'une personne", () => {
+  it("comptent celles des parties à plusieurs terminées, pas celles en cours", async () => {
+    // En cours, le verdict n'est montré qu'au projecteur : « Mes erreurs »,
+    // ouvert dans un autre onglet, l'aurait donné pendant le jeu.
+    const moi = "lecteur-1";
+    await partieJouee({
+      joueurs: [{ username: moi }, { username: "autre-1" }],
+      questionIds: [Q(0), Q(1)],
+      reponses: [
+        { username: moi, questionId: Q(0), correct: false },
+        { username: "autre-1", questionId: Q(0), correct: true },
+      ],
+    });
+    await partieJouee({
+      status: "playing",
+      joueurs: [{ username: moi }, { username: "autre-1" }],
+      questionIds: [Q(2)],
+      reponses: [{ username: moi, questionId: Q(2), correct: false }],
+    });
+    const lues = await reponsesDe(db, moi);
+    assert.deepEqual(
+      lues.map((r) => [r.questionId, r.correct]),
+      [[Q(0), false]],
+    );
+  });
+});
+
+describe("Mes erreurs, la calibration et ce qu'on retient", () => {
+  const moi = "lecteur-2";
+  before(async () => {
+    await partieJouee({
+      joueurs: [{ username: moi }, { username: "autre-2" }, { username: "autre-3" }],
+      questionIds: [Q(3), Q(4)],
+      reponses: [
+        { username: moi, questionId: Q(3), correct: false, confidence: "certain" },
+        { username: moi, questionId: Q(4), correct: true, confidence: "certain" },
+        { username: "autre-2", questionId: Q(3), correct: true },
+      ],
+    });
+  });
+
+  it("Mes erreurs montre une erreur faite en partie à plusieurs", async () => {
+    const erreurs = await listDuelMistakes(moi);
+    assert.deepEqual(
+      erreurs.map((e) => [e.questionId, e.confidence]),
+      [[Q(3), "certain"]],
+    );
+  });
+
+  it("la calibration compte les annonces faites à plusieurs", async () => {
+    const certain = (await getDuelCalibration(moi)).find((b) => b.confidence === "certain");
+    assert.deepEqual([certain?.total, certain?.correct], [2, 1]);
+  });
+
+  it("ce qu'on retient compte les questions vues à plusieurs", async () => {
+    const retenues = await lireRetenues(moi);
+    assert.deepEqual([retenues.vues, retenues.resistent, retenues.sues], [2, 1, 1]);
+  });
+
+  it("le rendement par question compte les parties classiques", async () => {
+    const bilan = await getDuelBilan(moi);
+    assert.equal(bilan.questions, 2);
+  });
+});
+
+describe("les résultats", () => {
+  it("une partie à plusieurs se gagne au premier rang", async () => {
+    const moi = "lecteur-3";
+    await partieJouee({
+      joueurs: [{ username: moi }, { username: "autre-4" }],
+      questionIds: [Q(5)],
+      reponses: [
+        { username: moi, questionId: Q(5), correct: true, confidence: "high" },
+        { username: "autre-4", questionId: Q(5), correct: false },
+      ],
+    });
+    const [r] = await listerResultats(moi);
+    assert.deepEqual([r.genre, r.issue, r.bilan], ["partie", "victoire", "1er sur 2"]);
+  });
+
+  it("une royale se gagne debout, et se perd tombé", async () => {
+    const debout = "lecteur-4";
+    const tombe = "lecteur-5";
+    await partieJouee({
+      mode: "royale",
+      joueurs: [
+        { username: debout, vies: 2 },
+        { username: tombe, vies: 0, elimineAuTour: 1 },
+      ],
+      questionIds: [Q(6), Q(7)],
+      reponses: [],
+    });
+    const [gagne] = await listerResultats(debout);
+    const [perdu] = await listerResultats(tombe);
+    assert.deepEqual([gagne.genre, gagne.issue], ["royale", "victoire"]);
+    assert.deepEqual([perdu.issue, perdu.bilan], ["defaite", "2e sur 2"]);
+  });
+});
+
+describe("le palmarès", () => {
+  const r = (issue: Resultat["issue"], i: number): Resultat => ({
+    id: `r${i}`,
+    genre: "partie",
+    quand: new Date(10_000 - i),
+    theme: null,
+    issue,
+    contre: "",
+    bilan: "",
+    lien: "",
+  });
+
+  it("arrête la série en cours au premier résultat qui la casse", () => {
+    // La plus récente en tête : V, D, V. La série en cours est d'une
+    // victoire ; elle en comptait deux, la plus ancienne comprise.
+    const p = palmaresDe([r("victoire", 0), r("defaite", 1), r("victoire", 2)]);
+    assert.deepEqual(p.serieEnCours, { issue: "victoire", longueur: 1 });
+  });
+
+  it("compte les issues, la meilleure série et les matières", () => {
+    const p = palmaresDe([r("victoire", 0), r("victoire", 1), r("nul", 2), r("defaite", 3), r("victoire", 4)]);
+    assert.deepEqual([p.victoires, p.defaites, p.nuls, p.meilleureSerie], [3, 1, 1, 2]);
+    assert.deepEqual(p.parTheme, [{ theme: "culture-generale", victoires: 3, defaites: 1, nuls: 1 }]);
+  });
+});
