@@ -4,18 +4,17 @@ import { useEffect, useRef, useState } from "react";
 import { amplitudeFor, useMasterVolume, useMusicVolume } from "@/lib/audio";
 
 /**
- * Menu ambience for the three pre-game screens (main menu, Duel config,
- * Best of X config) — the same `menu[]` pool `duel-play.tsx` already uses
- * for its waiting room, extracted so it can loop on a screen that isn't
- * tied to an active duel session at all.
+ * Menu ambience for the pre-game screens (main menu, Jouer, each mode's
+ * setup) — the same `menu[]` pool MusiqueDuDuel plays in a waiting room,
+ * extracted so it can loop on a screen that isn't tied to a game at all.
  *
  * Mounted once, in app/(menu)/layout.tsx, which is what makes this persist
  * across navigation between those three screens instead of restarting: a
  * layout doesn't unmount when moving between routes that share it, so the
  * same <audio> element (and its playback position) survives. It only
- * actually stops once a duel/match room is entered — those routes sit
- * outside the (menu) route group, so this component genuinely unmounts
- * there and duel-play.tsx's own gameplay music takes over.
+ * actually stops once a game room is entered — those routes sit outside the
+ * (menu) route group, so this component genuinely unmounts there and the
+ * game's own music (MusiqueDuDuel) takes over.
  *
  * Sans interface : le curseur qu'il portait en haut de l'écran doublait
  * désormais le volume principal de la barre système et celui des Options.
@@ -28,7 +27,7 @@ export function MenuMusic() {
   const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
-    fetch("/api/duel/tracks")
+    fetch("/api/musique")
       .then((res) => (res.ok ? res.json() : { menu: [] }))
       .then((data: { menu?: string[] }) => {
         const menu = data.menu ?? [];

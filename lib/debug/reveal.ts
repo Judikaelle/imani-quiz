@@ -79,24 +79,6 @@ export function reglageParDefaut(limitMs: number): ReglageQuestion {
   return { moi: joueur(Math.round(limitMs * 0.4)), lui: joueur(Math.round(limitMs * 0.6)), memeErreur: false };
 }
 
-/**
- * Ramène un réglage venu du navigateur dans ce que la base accepte.
- *
- * L'action serveur est une adresse comme une autre : ce qu'elle reçoit n'a pas
- * forcément traversé le formulaire. Un temps négatif ou hors chrono passerait
- * jusqu'au barème, qui compterait une saignée sur une question jamais jouée.
- */
-export function assainirReglages(reglages: ReglageQuestion[], limitMs: number): ReglageQuestion[] {
-  const joueur = (j: ReglageJoueur): ReglageJoueur => ({
-    juste: !!j.juste && j.ms !== null,
-    confiance: CONFIANCES.includes(j.confiance) ? j.confiance : "medium",
-    ms: j.ms === null || !Number.isFinite(j.ms) ? null : Math.min(limitMs, Math.max(0, Math.round(j.ms))),
-  });
-  return reglages
-    .slice(0, DEBUG_REVEAL_MAX)
-    .map((r) => ({ moi: joueur(r.moi), lui: joueur(r.lui), memeErreur: !!r.memeErreur }));
-}
-
 /** Les formats que le formulaire propose. Sept questions suffisent à voir un reveal complet. */
 export const COMBIEN_DE_QUESTIONS = [1, 3, 5, 7];
 

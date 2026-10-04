@@ -20,10 +20,11 @@ after(() => cleanup());
 
 const idsDuTheme = Array.from({ length: 10 }, (_, i) => `${THEME}-q${i}`);
 
-async function poserDuel(hostUsername: string, questionIds: string[], createdAt: Date) {
+/** Une partie à plusieurs déjà jouée. */
+async function poserPartie(hostUsername: string, questionIds: string[], createdAt: Date) {
   await db
-    .insert(duelSession)
-    .values({ code: `c${Math.random().toString(36).slice(2, 8)}`, hostUsername, questionIds, createdAt })
+    .insert(partie)
+    .values({ code: `p${Math.random().toString(36).slice(2, 8)}`, hostUsername, questionIds, createdAt })
     .run();
 }
 
@@ -34,9 +35,9 @@ describe("la fenêtre de non-répétition", () => {
     // occupaient pourtant les cinq places de la fenêtre, si bien que cinq
     // parties de démo d'affilée rendaient au tirage suivant les questions de
     // la partie d'avant.
-    await poserDuel("pierre", idsDuTheme.slice(0, 5), new Date(1_000));
+    await poserPartie("pierre", idsDuTheme.slice(0, 5), new Date(1_000));
     for (let i = 0; i < 5; i++) {
-      await poserDuel(`demo:Léa|${i}`, ["demo-1", "demo-2", "demo-3"], new Date(2_000 + i));
+      await poserPartie(`demo:Léa|${i}`, ["demo-1", "demo-2", "demo-3"], new Date(2_000 + i));
     }
 
     // Le tirage est aléatoire : on le rejoue, faute de quoi il pourrait
@@ -52,31 +53,37 @@ describe("la fenêtre de non-répétition", () => {
   });
 });
 
-/** Une partie à plusieurs déjà jouée — même table de questions, autre moteur. */
-async function poserPartie(hostUsername: string, questionIds: string[], createdAt: Date) {
-  await db
-    .insert(partie)
-    .values({ code: `p${Math.random().toString(36).slice(2, 8)}`, hostUsername, questionIds, createdAt })
-    .run();
-}
-
-describe("la fenêtre de non-répétition, à plusieurs aussi", () => {
-  it("compte les parties à plusieurs : on ne retombe pas sur les questions de la dernière, quel que soit le mode", async () => {
-    // La moitié du thème vient d'être jouée à plusieurs, l'autre en duel
-    // avant elle : le tirage doit éviter la plus récente.
+describe("la fenêtre de non-répétition, partie après partie", () => {
+  it("évite d'abord les questions de la dernière partie", async () => {
+    // La moitié du thème vient d'être jouée, l'autre dans une partie d'avant
+    // elle : le tirage doit éviter la plus récente.
     await poserPartie("tony", idsDuTheme.slice(5), new Date(10_000));
     for (let essai = 0; essai < 20; essai++) {
       const tire = await pickDuelQuestions(5, "qcm", THEME);
-      assert.deepEqual([...tire].sort(), idsDuTheme.slice(0, 5), `essai ${essai} : la partie à plusieurs a été ignorée`);
+      assert.deepEqual([...tire].sort(), idsDuTheme.slice(0, 5), `essai ${essai} : la dernière partie a été ignorée`);
+    }
+  });
+
+  it("ne lit plus les duels : retirés, leur table ne bouge plus", async () => {
+    // Le duel est retiré depuis le 4 octobre 2026. Sa table gardait une
+    // lecture à chaque tirage ; un duel posé après toutes les parties ne
+    // doit plus rien retenir.
+    await db
+      .insert(duelSession)
+      .values({ code: "DUEL1", hostUsername: "pierre", questionIds: idsDuTheme.slice(0, 5), createdAt: new Date(15_000) })
+      .run();
+    for (let essai = 0; essai < 20; essai++) {
+      const tire = await pickDuelQuestions(5, "qcm", THEME);
+      assert.deepEqual([...tire].sort(), idsDuTheme.slice(0, 5), `essai ${essai} : le duel a encore compté`);
     }
   });
 
   it("exclut d'abord ce qu'on lui demande d'exclure — les manches précédentes du même Playoffs", async () => {
-    // Le dernier duel a joué la moitié basse : la fenêtre, seule, tirerait la
+    // La dernière partie a joué la moitié basse : la fenêtre, seule, tirerait la
     // moitié haute. Mais les manches précédentes du match ont joué cette
     // moitié haute. Le match l'emporte : une question revue d'une manche à
     // l'autre se remarque bien plus qu'entre deux soirées.
-    await poserDuel("pierre", idsDuTheme.slice(0, 5), new Date(20_000));
+    await poserPartie("pierre", idsDuTheme.slice(0, 5), new Date(20_000));
     for (let essai = 0; essai < 20; essai++) {
       const tire = await pickDuelQuestions(5, "qcm", THEME, idsDuTheme.slice(5));
       assert.deepEqual([...tire].sort(), idsDuTheme.slice(0, 5), `essai ${essai} : une question d'une manche précédente est revenue`);

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { aller, duelContreLeBot, seConnecter } from "./parcours";
+import { aller, partieContreUnBot, seConnecter } from "./parcours";
 
 /**
  * La barre système, écran par écran.
@@ -29,7 +29,7 @@ test("un écran de menu montre le menu, et lui seul", async ({ page }) => {
 
 test("une salle montre les deux, le menu d'abord", async ({ page }) => {
   await seConnecter(page);
-  await duelContreLeBot(page);
+  await partieContreUnBot(page, { lancer: false });
   // La partie n'a pas commencé, mais le salon compte déjà comme une partie :
   // le quitter l'abandonne. Seul le menu s'affiche donc.
   await expect(barre(page).getByRole("button", { name: "Aller au menu principal" })).toBeVisible();
@@ -37,7 +37,7 @@ test("une salle montre les deux, le menu d'abord", async ({ page }) => {
 
 test("pendant une partie, le retour disparaît et le menu demande confirmation", async ({ page }) => {
   await seConnecter(page);
-  await duelContreLeBot(page);
+  await partieContreUnBot(page, { lancer: false });
 
   await expect(barre(page).getByRole("button", { name: /^Retour vers/ })).toHaveCount(0);
   const menu = barre(page).getByRole("button", { name: "Aller au menu principal" });
@@ -72,9 +72,8 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
   await seConnecter(page, "Pierre", "pierre");
   await page.locator('a[href="/debug"]').click();
   await expect(page.getByRole("heading", { level: 1, name: "Debug" })).toBeVisible();
-  // L'onglet d'accueil, c'est le banc d'essai : c'est là qu'on passe ses
-  // soirées, et le corpus ne paie ses requêtes que si on l'ouvre.
-  await expect(page.getByRole("button", { name: "Blocs" })).toBeVisible();
+  // L'onglet d'accueil est le Banc d'essai — qu'aucun parcours ne vérifie
+  // plus, depuis le 4 octobre 2026 : il est gardé, sans être éprouvé.
 
   const sections = page.getByRole("navigation", { name: "Sections du debug" });
 
@@ -90,11 +89,9 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
   await page.getByRole("link", { name: "Vérifiées sans astuce" }).click();
   await expect(page).toHaveURL(/statut=sans-astuce/);
 
-  // Le contrôle élément par élément vit dans « Éprouver », avec le reste de
-  // ce qu'on monte pour regarder : une partie fabriquée, un match, un barème.
+  // Le contrôle élément par élément vit dans « Éprouver », avec le barème.
   await sections.getByRole("link", { name: "Éprouver" }).click();
-  // Un outil à la fois : la section s'ouvre sur la partie fabriquée, et les
-  // pièces se demandent.
+  // Un outil à la fois : la section s'ouvre sur les pièces du reveal.
   await page.getByRole("link", { name: "Les pièces du reveal" }).click();
   await expect(page.getByRole("button", { name: "la-chatte" })).toBeVisible();
   await page.getByRole("button", { name: "double-faute" }).click();
@@ -108,67 +105,15 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
   const fiche = page.locator("details").first();
   await fiche.click();
   await fiche.getByRole("button", { name: "Jouer cette question" }).click();
-  // `?debug=1` : jouer une question depuis le debug allume le chrono de mise
-  // au point, puisque c'est pour l'observer qu'on vient d'ici.
-  await expect(page).toHaveURL(/\/duel\/[0-9a-f-]{36}\?debug=1$/);
-  await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
-  // Le chrono n'apparaît qu'une fois la question à l'écran — il n'a rien à
-  // chronométrer dans le salon.
-  await page.getByRole("button", { name: "Je suis en place" }).click();
-  await expect(page.getByText(/chrono · debug/)).toBeVisible({ timeout: 40_000 });
-  await expect(page.getByText("clic proposition")).toBeVisible();
-
-  await aller(page, "/debug?onglet=eprouver&outil=playoffs");
-  // Le vrai résumé de match, dont on décide l'issue manche par manche.
-  await expect(page.getByRole("button", { name: /^Manche 1/ })).toBeVisible();
-  await expect(page.getByText(/verdict : /)).toBeVisible();
+  // En Entraînement depuis le retrait du duel : la question s'ouvre seule,
+  // hors des statistiques.
+  await expect(page).toHaveURL(/\/solo\/[0-9a-f-]{36}$/, { timeout: 60_000 });
+  await expect(page.locator('[data-testid="proposition"]:enabled').first()).toBeVisible({ timeout: 40_000 });
 
   // Le barème est un outil de la même section : il calcule avec la vraie
   // fonction du jeu, et une réponse instantanée en série vaut plus que zéro.
-  await page.getByRole("link", { name: "Le barème" }).click();
+  await aller(page, "/debug?onglet=eprouver&outil=bareme");
   await expect(page.getByText("points pour cette réponse")).toBeVisible();
-});
-
-test("le debug ouvre aussi le récapitulatif, sans traverser le projecteur", async ({ page }) => {
-  // Le pendant du parcours ci-dessous : l'écran de fin se regarde souvent, et
-  // le traverser à chaque essai coûtait une minute pour trois secondes.
-  await seConnecter(page, "Pierre", "pierre");
-
-  // La première demande des résultats échoue, et c'est voulu. Un duel ouvert
-  // directement sur son récapitulatif n'a plus rien à sonder : le sondage
-  // s'arrêtait aussitôt, et c'est lui qui relance une demande échouée — une
-  // seule erreur passagère laissait l'écran en chargement pour toujours. Il
-  // attend maintenant les résultats avant de s'arrêter, comme au Multijoueur.
-  let premiere = true;
-  await page.route(/\/api\/duel\/[^/?]+\?resultats=1$/, async (route) => {
-    if (!premiere) return route.continue();
-    premiere = false;
-    await route.fulfill({ status: 500, body: "" });
-  });
-
-  await aller(page, "/debug?onglet=eprouver");
-  await page.getByRole("button", { name: "Ouvrir le récapitulatif" }).click();
-  await page.waitForURL(/\/duel\/[0-9a-f-]+\?recap=1$/, { timeout: 60_000 });
-  await expect(page.getByRole("heading", { name: /Victoire|Défaite|Égalité/ })).toBeVisible({ timeout: 30_000 });
-  // Le projecteur n'a pas été proposé : c'est tout l'objet du raccourci.
-  await expect(page.getByRole("button", { name: "Lancer le reveal" })).toHaveCount(0);
-});
-
-test("le debug fabrique une partie et ouvre son vrai reveal", async ({ page }) => {
-  // La promesse du panneau est qu'on tombe sur le *vrai* écran, pas sur une
-  // maquette. Ce parcours la vérifie en suivant la redirection : une partie
-  // écrite dans les mêmes tables qu'une vraie doit s'ouvrir sur /duel/…, et
-  // son projecteur doit se lancer comme celui d'une partie jouée.
-  await seConnecter(page, "Pierre", "pierre");
-  await aller(page, "/debug?onglet=eprouver");
-  await expect(page.getByRole("heading", { name: "Une partie fabriquée" })).toBeVisible();
-
-  await page.getByRole("button", { name: "🎲 Randomiser" }).click();
-  await page.getByRole("button", { name: "Ouvrir le reveal" }).click();
-
-  await page.waitForURL(/\/duel\/[0-9a-f-]+$/, { timeout: 60_000 });
-  await page.getByRole("button", { name: "Lancer le reveal" }).click();
-  await expect(page.getByText("La bonne réponse")).toBeVisible({ timeout: 40_000 });
 });
 
 test("le rythme du reveal se règle et se retient", async ({ page }) => {
@@ -215,10 +160,10 @@ test("les options se rangent par rubriques", async ({ page }) => {
 /**
  * Jouer propose trois modes, dans cet ordre précis.
  *
- * Le Duel sort du menu : on joue à deux dans le Multijoueur, et les Playoffs
- * sont devenus un format de sa configuration plutôt qu'une tuile. Les deux
- * écrans restent servis et joignables par adresse directe — `npm run e2e:duel`
- * continue de les rejouer — mais rien n'y mène plus depuis le jeu.
+ * Le Duel est sorti du menu, puis a été retiré le 4 octobre 2026 : on joue à
+ * deux dans le Multijoueur, et les Playoffs sont devenus un format de sa
+ * configuration plutôt qu'une tuile. Ses anciennes adresses mènent au
+ * Multijoueur.
  *
  * Le Battle Royale s'est trouvé une tuile entre le Multijoueur et
  * l'Entraînement — pas en tête. L'ordre compte autant que le nombre :

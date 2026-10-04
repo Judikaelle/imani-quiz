@@ -2,8 +2,6 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { abandonDuelAction } from "@/app/duel/actions";
-import { abandonDuelMatchAction } from "@/app/duel/match/actions";
 import { quitterPartieAction } from "@/app/multi/actions";
 import { quitterPartieMatchAction } from "@/app/multi/match/actions";
 import { IconBack, IconCompress, IconExpand, IconHome, IconVolume } from "@/components/ui/icons";
@@ -68,17 +66,15 @@ export function SystemBar() {
   /**
    * L'abandon effectif, déduit de l'adresse.
    *
-   * La confirmation annonce que la partie sera abandonnée et l'adversaire
-   * averti : il faut donc que ce soit vrai. Partir sans le dire au serveur
-   * laissait l'autre attendre devant un salon que plus personne ne regardait.
+   * La confirmation annonce ce que le départ coûte aux autres : il faut donc
+   * que le serveur le sache. Partir sans le lui dire laissait les autres
+   * attendre devant un salon que plus personne ne regardait.
    */
   const abandonner = useCallback(async (): Promise<void> => {
     const cible = abandonTargetOf(pathname);
     if (!cible) return;
-    if (cible.kind === "match") await abandonDuelMatchAction(cible.id);
-    else if (cible.kind === "multi-match") await quitterPartieMatchAction(cible.id);
-    else if (cible.kind === "multi") await quitterPartieAction(cible.id);
-    else await abandonDuelAction(cible.id);
+    if (cible.kind === "multi-match") await quitterPartieMatchAction(cible.id);
+    else await quitterPartieAction(cible.id);
   }, [pathname]);
 
   // Quitter une salle, c'est abandonner la partie. Ailleurs, demander
@@ -202,10 +198,7 @@ export function SystemBar() {
               {/* L'écran de jeu sait mieux que l'adresse ce que coûte le
                   départ — un hôte qui ferme son salon, un dernier adversaire
                   qui arrête la partie. À défaut, ce que l'adresse en dit. */}
-              {consequence ??
-                (abandonTargetOf(pathname)?.kind === "multi" || abandonTargetOf(pathname)?.kind === "multi-match"
-                  ? "Tu la quittes ; elle continue sans toi."
-                  : "Elle sera abandonnée, et ton adversaire en sera averti.")}
+              {consequence ?? "Tu la quittes ; elle continue sans toi."}
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <button

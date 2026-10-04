@@ -1,32 +1,23 @@
-import { eq } from "drizzle-orm";
-import { duelAnswer, duelSession } from "@/lib/db/schema";
-import { refereeDuel } from "@/lib/duel/arbitre";
-import { DUEL_BOT_USERNAME } from "@/lib/duel/bot";
-import { getDuelDb } from "@/lib/duel/db";
-import type { RevealVote } from "@/lib/duel/projecteur";
-import { getQuestionsByIds } from "@/lib/duel/question-pool";
-import {
-  type DuelPlayerSummary,
-  type DuelPointsBreakdown,
-  type DuelSummaryPayload,
-  questionTimerSeconds,
-  scoreDuel,
-  tempsDeReponse,
-  toPayload,
-} from "@/lib/duel/scoring";
+import type { DuelPointsBreakdown, DuelSummaryPayload } from "@/lib/duel/scoring";
 import type { Confidence } from "@/lib/quiz/confidence";
 import type { SessionQuestion } from "@/lib/quiz/queries";
 
 /**
- * L'état d'un duel, tel que la salle le lit — et rien de plus.
+ * Les formes de l'état d'un duel, et la question telle qu'on la joue.
  *
- * Ce module ne décide de rien : il rassemble ce qui est déjà en base, en
- * retirant ce que le navigateur n'a pas le droit de savoir tant que la partie
- * court. Ce qui fait avancer le jeu est chez l'arbitre.
+ * Le duel est retiré depuis le 4 octobre 2026 : on joue à deux dans le
+ * Multijoueur. Ce qui le lisait en base, l'arbitre et les écrans sont partis
+ * avec lui. Restent ici deux choses qui lui survivent :
+ *
+ * - `PlayableQuestion` et `withoutSolution`, que toutes les parties
+ *   emploient pour ne pas envoyer la réponse avant l'heure ;
+ * - les types de l'état et du projecteur, que lit le projecteur du duel
+ *   (components/quiz/duel-reveal.tsx) — gardé pour le Banc d'essai, qui le
+ *   règle sur des parties fabriquées.
  */
 
-/** Ce qu'une question a fait bouger : ses points moins ce que le temps a pris. */
-const net = (d: { points: number; saignee: number } | undefined) => (d ? d.points - d.saignee : 0);
+/** Ce que chacun a demandé pour la suite du projecteur. */
+export type RevealVote = "suite" | "recap";
 
 export interface DuelResultRow {
   question: SessionQuestion;
@@ -172,211 +163,3 @@ export interface DuelState {
   summary: { host: DuelSummaryPayload; guest: DuelSummaryPayload } | null;
   results: DuelResultRow[] | null;
 }
-
-
-/**
- * Lit l'état d'un duel pour un joueur. N'écrit rien, jamais.
- *
- * Un test le vérifie plutôt que de s'en remettre à la relecture : appelée
- * cent fois sur une question réglée, elle ne doit pas faire tourner le duel
- * d'un cran.
- */
-export async function readDuelState(
-  duelId: string,
-  viewerUsername: string,
-  options: { avecResultats?: boolean } = {},
-): Promise<DuelState | null> {
-  const db = getDuelDb();
-  const session = await db.select().from(duelSession).where(eq(duelSession.id, duelId)).get();
-  if (!session) return null;
-
-  const question: SessionQuestion | null =
-    session.status === "playing"
-      ? ((await getQuestionsByIds([session.questionIds[session.currentIndex]])).get(
-          session.questionIds[session.currentIndex],
-        ) ?? null)
-      : null;
-  const limitMs = questionTimerSeconds(question, session) * 1000;
-
-  const allAnswers = await db.select().from(duelAnswer).where(eq(duelAnswer.duelSessionId, duelId)).all();
-  const isHost = session.hostUsername === viewerUsername;
-
-  let myAnswered = false;
-  let myStaked = false;
-  let myAnsweredAtMs: number | null = null;
-  let myStakedAtMs: number | null = null;
-  let opponentAnswered = false;
-  let opponentStaked = false;
-  let results: DuelResultRow[] | null = null;
-  let scored: { host: DuelPlayerSummary; guest: DuelPlayerSummary } | null = null;
-
-  if (session.status === "playing") {
-    const currentAnswers = allAnswers.filter((a) => a.questionId === session!.questionIds[session!.currentIndex]);
-    const mine = currentAnswers.find((a) => a.username === viewerUsername);
-    const theirs = currentAnswers.find((a) => a.username !== viewerUsername);
-    myAnswered = !!mine;
-    myStaked = mine?.confidence != null;
-    // Mes propres horodatages, tels que le serveur les a retenus. Ce n'est pas
-    // une fuite : savoir en combien de temps j'ai répondu ne dit rien de la
-    // bonne réponse. Ils servent au chrono du mode debug, qui compare ce que
-    // le navigateur a vu à ce que le serveur a écrit.
-    myAnsweredAtMs = mine?.answeredAtMs ?? null;
-    myStakedAtMs = mine?.stakedAtMs ?? null;
-    opponentAnswered = !!theirs;
-    opponentStaked = theirs?.confidence != null;
-  } else if (session.status === "finished" && options.avecResultats) {
-    /*
-     * Une seule fois, et sur demande.
-     *
-     * Ce bloc recompose tout le duel : les dix questions avec leur réponse et
-     * leur explication, le barème de chaque joueur, le détail de chaque
-     * question. Mesuré sur une partie de cinq questions, il pèse 6,5 Ko des
-     * 7,1 Ko de l'état — 91 %.
-     *
-     * Il partait à CHAQUE sondage, une fois par seconde et par joueur,
-     * pendant tout le projecteur. Or il ne change plus : la partie est finie.
-     * Sur dix questions et deux minutes et demie de projecteur, cela faisait
-     * près de deux mégaoctets par joueur, dont 99 % d'octets identiques — et
-     * autant de passages dans scoreDuel.
-     *
-     * Le sondage demande donc l'état léger ; la salle réclame les résultats
-     * au moment où la partie se termine, et les garde.
-     */
-    const byId = await getQuestionsByIds(session.questionIds);
-    const limitFor = (qid: string) => questionTimerSeconds(byId.get(qid) ?? null, session!) * 1000;
-    scored = scoreDuel(session.questionIds, session.hostUsername, session.guestUsername, allAnswers, limitFor);
-
-    results = session.questionIds.map((qid) => {
-      const hostAnswer = allAnswers.find((a) => a.username === session!.hostUsername && a.questionId === qid);
-      const guestAnswer = session!.guestUsername
-        ? allAnswers.find((a) => a.username === session!.guestUsername && a.questionId === qid)
-        : undefined;
-      return {
-        question: byId.get(qid)!,
-        hostCorrect: hostAnswer?.correct ?? null,
-        guestCorrect: guestAnswer?.correct ?? null,
-        // Le temps du tour — l'engagement, pas le premier clic. Voir
-        // tempsDeReponse dans lib/duel/scoring.ts.
-        hostMs: hostAnswer ? tempsDeReponse(hostAnswer) : null,
-        guestMs: guestAnswer ? tempsDeReponse(guestAnswer) : null,
-        // Net, et non brut : voir DuelResultRow.hostPoints.
-        hostPoints: net(scored!.host.perQuestion.get(qid)),
-        guestPoints: net(scored!.guest.perQuestion.get(qid)),
-        hostTotal: scored!.host.perQuestion.get(qid)?.cumul ?? 0,
-        guestTotal: scored!.guest.perQuestion.get(qid)?.cumul ?? 0,
-        hostBreakdown: scored!.host.perQuestion.get(qid) ?? null,
-        guestBreakdown: scored!.guest.perQuestion.get(qid) ?? null,
-        hostConfidence: hostAnswer?.confidence ?? null,
-        guestConfidence: guestAnswer?.confidence ?? null,
-        hostChoice: hostAnswer?.choice ?? null,
-        guestChoice: guestAnswer?.choice ?? null,
-      };
-    });
-  }
-
-  return {
-    code: session.code,
-    hostUsername: session.hostUsername,
-    guestUsername: session.guestUsername,
-    hostAvatar: session.hostAvatar,
-    guestAvatar: session.guestAvatar,
-    status: session.status,
-    mode: session.mode,
-    theme: session.theme,
-    hostReady: session.hostReady,
-    guestReady: session.guestReady,
-    currentIndex: session.currentIndex,
-    totalQuestions: session.questionIds.length,
-    // Amputée de sa solution : voir PlayableQuestion.
-    question: question ? withoutSolution(question) : null,
-    questionStartedAtMs: session.questionStartedAt?.getTime() ?? null,
-    questionElapsedMs: session.questionStartedAt ? Date.now() - session.questionStartedAt.getTime() : null,
-    timerSeconds: Math.round(limitMs / 1000),
-    myAnswered,
-    myStaked,
-    myAnsweredAtMs,
-    myStakedAtMs,
-    opponentAnswered,
-    opponentStaked,
-    revealIndex: session.revealIndex,
-    revealElapsedMs: session.revealStartedAt ? Date.now() - session.revealStartedAt.getTime() : null,
-    revealTempo: session.revealTempo,
-    myRevealVote: (isHost ? session.hostRevealVote : session.guestRevealVote) ?? null,
-    // Le bot suit toujours : l'annoncer en attente ferait apparaître une
-    // fenêtre pour une décision qui est déjà prise.
-    opponentRevealVote:
-      session.guestUsername === DUEL_BOT_USERNAME
-        ? ((isHost ? session.hostRevealVote : session.guestRevealVote) ?? null)
-        : ((isHost ? session.guestRevealVote : session.hostRevealVote) ?? null),
-    summary: scored ? { host: toPayload(scored.host), guest: toPayload(scored.guest) } : null,
-    results,
-  };
-}
-
-/**
- * Ce qu'une lecture de salle peut donner.
- *
- * Trois cas, et l'appelant n'a qu'à les traduire en codes de réponse : la
- * route ne décide de rien, elle rapporte.
- */
-export type LectureDeSalle =
-  | { quoi: "introuvable" }
-  | { quoi: "interdit" }
-  | { quoi: "etat"; etat: DuelState };
-
-/**
- * L'état d'une salle, pour qui a le droit de la voir — et le droit se vérifie
- * D'ABORD.
- *
- * La route calculait l'état entier, puis rendait le 403 : un connecté étranger
- * au duel faisait charger les questions des autres et, avec `?resultats=1`,
- * rejouer tout leur barème, à chaque appel. Mesuré à 0,70 ms par appel en
- * SQLite local — mais c'est surtout deux allers-retours Turso en production,
- * offerts à n'importe quel compte connecté qui tape un identifiant.
- *
- * L'arbitre avait reçu cette garde et son commentaire le dit (`doitArbitrer`
- * dans lib/duel/arbitre.ts) ; la lecture, elle, était restée derrière.
- */
-export async function etatPourLecteur(
-  duelId: string,
-  username: string,
-  options: { avecResultats?: boolean } = {},
-): Promise<LectureDeSalle> {
-  const db = getDuelDb();
-  // Une seule colonne de plus que l'identité : c'est tout ce qu'il faut pour
-  // savoir si l'on continue.
-  const qui = await db
-    .select({ hostUsername: duelSession.hostUsername, guestUsername: duelSession.guestUsername })
-    .from(duelSession)
-    .where(eq(duelSession.id, duelId))
-    .get();
-  if (!qui) return { quoi: "introuvable" };
-  if (qui.hostUsername !== username && qui.guestUsername !== username) return { quoi: "interdit" };
-
-  const etat = await getDuelState(duelId, username, options);
-  return etat ? { quoi: "etat", etat } : { quoi: "introuvable" };
-}
-
-/**
- * Arbitre puis lit — ce que faisait l'ancienne fonction unique, et ce que la
- * route de sondage veut toujours. Conservée pour que les appelants n'aient
- * pas à connaître la séparation.
- */
-export async function getDuelState(
-  duelId: string,
-  viewerUsername: string,
-  options: { avecResultats?: boolean } = {},
-): Promise<DuelState | null> {
-  await refereeDuel(duelId, viewerUsername);
-  return readDuelState(duelId, viewerUsername, options);
-}
-
-/**
- * Quitte le duel, et le ferme pour les deux.
- *
- * Seulement tant qu'il se joue. Le projecteur et le récapitulatif se lisent
- * sur un duel « finished » : le passer à « abandoned » les rendait
- * inaccessibles aux deux joueurs, et sans retour possible. Le bouton n'est pas
- * à l'écran à ce moment-là — mais une action serveur est une adresse comme une
- * autre, et c'est le raisonnement que ce fichier tient partout ailleurs.
- */

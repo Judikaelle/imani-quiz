@@ -310,8 +310,9 @@ export function scorePlayer(
         combo: 0,
         speedBonus: false,
         answeredAtMs: null,
-        // L'arbitre date l'engagement d'une question muette à la fin de la
-        // grâce, voir lib/duel/arbitre.ts. On compte pareil, sans quoi le
+        // L'arbitre datait l'engagement d'une question muette à la fin de la
+        // grâce — celui des parties le fait toujours (arbitrerPartie,
+        // lib/multi/jeu.ts). On compte pareil, sans quoi le
         // score d'une partie dépendrait de qui l'a calculé.
         stakedAtMs: limitMs + DUEL_STAKE_GRACE_SECONDS * 1000,
         limitMs,
@@ -354,7 +355,11 @@ export function scorePlayer(
   return summary;
 }
 
-/** Exported for lib/duel/match.ts, which scores each finished round the same way a finished solo duel is scored. */
+/**
+ * Le score d'un duel, relu pour l'historique — le duel est retiré depuis le
+ * 4 octobre 2026, mais ses parties se comptent encore dans les Statistiques
+ * et le bilan.
+ */
 export function scoreDuel(
   questionIds: string[],
   hostUsername: string,
@@ -406,14 +411,3 @@ export function scoreDuel(
 
 /** Same shape as DuelPlayerSummary minus perQuestion, which is a Map and doesn't survive the JSON the client polls. */
 export type DuelSummaryPayload = Omit<DuelPlayerSummary, "perQuestion">;
-
-export function toPayload(s: DuelPlayerSummary): DuelSummaryPayload {
-  return {
-    points: s.points,
-    correct: s.correct,
-    answered: s.answered,
-    bestCombo: s.bestCombo,
-    averageMs: s.averageMs,
-    fastest: s.fastest,
-  };
-}

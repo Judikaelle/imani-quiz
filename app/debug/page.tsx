@@ -1,14 +1,10 @@
-import { DateLocale } from "@/components/ui/date-locale";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
-import { ouvrirRecapDeDebug, ouvrirRevealDeDebug } from "@/app/debug/actions";
 import { AnimationsPanel } from "@/components/debug/animations-panel";
 import { Banc } from "@/components/debug/banc/banc";
 import { JournalErreurs } from "@/components/debug/journal-erreurs";
 import { ReseauPanel } from "@/components/debug/reseau-panel";
-import { PartieReglable } from "@/components/debug/partie-reglable";
-import { MatchSimulator } from "@/components/debug/match-simulator";
 import { QuestionsTable } from "@/components/debug/questions-table";
 import { ScoreSimulator } from "@/components/debug/score-simulator";
 import { Signalements } from "@/components/debug/signalements";
@@ -22,8 +18,7 @@ import { ONGLETS, OUTILS, lienDOnglet, ongletDemande, outilDemande } from "@/lib
 import { chercherQuestions, STATUTS, type Statut } from "@/lib/debug/questions";
 import { getCorpusStats, getJeuStats } from "@/lib/debug/stats";
 import { playerName } from "@/lib/duel/display";
-import { listDuelHistory } from "@/lib/duel/history";
-import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
+import { navTransition } from "@/lib/nav/transition";
 import { listQuizThemes } from "@/lib/quiz/queries";
 import { compterQuestionsATraiter, listerQuestionsSignalees } from "@/lib/signalements/queries";
 
@@ -84,9 +79,7 @@ export default async function DebugPage({
     corpusOuvert ? listQuizThemes() : [],
     corpusOuvert ? chercherQuestions(statut, theme, texte, page) : null,
   ]);
-  const [duels, erreurs, compteErreurs] = await Promise.all([
-    // Parties fabriquées comprises : c'est ici qu'on vient les retrouver.
-    systeme ? listDuelHistory(username!, { avecDebug: true }).then((h) => h.slice(0, 8)) : [],
+  const [erreurs, compteErreurs] = await Promise.all([
     systeme ? listerErreurs(40) : [],
     systeme ? compterErreurs() : { total: 0, derniere: null },
   ]);
@@ -178,9 +171,11 @@ export default async function DebugPage({
                   Vrais comptes seulement : ni démonstration, ni parties fabriquées ici, ni réponses des bots.
                 </p>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                  <Chiffre valeur={jeu.duels} quoi="duels créés" />
-                  <Chiffre valeur={jeu.duelsTermines} quoi="terminés" />
-                  <Chiffre valeur={jeu.playoffs} quoi="Playoffs" />
+                  {/* Le duel est retiré depuis le 4 octobre 2026 : ses trois
+                      chiffres ne bougent plus, ils disent ce qui a été joué. */}
+                  <Chiffre valeur={jeu.duels} quoi="duels (retirés)" />
+                  <Chiffre valeur={jeu.duelsTermines} quoi="duels terminés" />
+                  <Chiffre valeur={jeu.playoffs} quoi="Playoffs en duel" />
                   <Chiffre valeur={jeu.multi} quoi="parties à plusieurs" />
                   <Chiffre valeur={jeu.reponses} quoi="réponses des joueurs" />
                   <Chiffre
@@ -234,7 +229,7 @@ export default async function DebugPage({
           {onglet === "eprouver" && (
             <div className="flex flex-col gap-6">
               {/* Un outil à la fois, choisi dans l'adresse.
-                  Les quatre montés ensemble faisaient une page entière à
+                  Les quatre d'alors, montés ensemble, faisaient une page entière à
                   hydrater — le panneau des pièces monte à lui seul le
                   décompte, la course, le tableau et la frappe — et deux
                   parcours sont tombés en dépassement de temps le jour où la
@@ -257,18 +252,7 @@ export default async function DebugPage({
                 ))}
               </nav>
 
-              {outil === "partie" && (
-                <PartieReglable
-                  titre="Une partie fabriquée"
-                  quoi="Sur de vraies questions, déjà jouée : pose le déroulé, puis ouvre son reveal — ou son écran de fin, sans le traverser."
-                  libelleBouton="Ouvrir le reveal"
-                  ouvrir={ouvrirRevealDeDebug}
-                  libelleSecond="Ouvrir le récapitulatif"
-                  ouvrirSecond={ouvrirRecapDeDebug}
-                />
-              )}
               {outil === "pieces" && <AnimationsPanel />}
-              {outil === "playoffs" && <MatchSimulator />}
               {outil === "bareme" && <ScoreSimulator />}
             </div>
           )}
@@ -281,30 +265,6 @@ export default async function DebugPage({
 
           {onglet === "systeme" && (
             <div className="flex flex-col gap-8">
-              <section>
-                <h2 className="mb-3 text-xl font-black">Derniers duels</h2>
-                {duels.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">Aucun duel joué depuis ce compte.</p>
-                ) : (
-                  <ul className="flex flex-col gap-1.5">
-                    {duels.map((d) => (
-                      <li key={d.id}>
-                        <Link
-                          href={`/duel/${d.id}`}
-                          transitionTypes={[NAV_FORWARD]}
-                          className="flex items-baseline justify-between rounded-lg px-3 py-2 text-sm hover:bg-card"
-                        >
-                          <span>contre {d.opponent ?? "?"}</span>
-                          <span className="font-mono text-xs text-muted-foreground">
-                            <DateLocale ms={d.createdAt.getTime()} options={{ dateStyle: "short", timeStyle: "medium" }} /> · {d.id.slice(0, 8)}
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </section>
-
               {/* Les erreurs d'abord : c'est la question qu'on se pose en
                   arrivant ici, et la seule dont la réponse peut être « oui,
                   hier soir, chez l'autre ». */}

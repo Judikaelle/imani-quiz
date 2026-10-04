@@ -171,8 +171,9 @@ export function QuestionsTable({
 
                 {/* Le seul chemin qui montre une question rendue en jeu : sa
                     longueur dans la carte, ses propositions dans la grille,
-                    son explication au projecteur. Attendre qu'elle tombe au
-                    tirage est hors de question sur trois mille. */}
+                    son explication au corrigé — en Entraînement, hors des
+                    statistiques. Attendre qu'elle tombe au tirage est hors de
+                    question sur trois mille. */}
                 <form action={jouerCetteQuestion.bind(null, q.id)}>
                   <button type="submit" className="candy-btn px-4 py-2 text-xs" style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)", color: "#fff" }}>
                     Jouer cette question

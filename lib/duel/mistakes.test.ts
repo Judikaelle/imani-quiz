@@ -1,12 +1,10 @@
 import { after, before, describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { eq } from "drizzle-orm";
 import type { DrizzleDb } from "@/lib/db/client";
-import { duelSession } from "@/lib/db/schema";
 import { seedThemes, useTestDb } from "@/lib/test-support/db";
+import { poserPartie } from "@/lib/test-support/parties";
 import type { Confidence } from "@/lib/quiz/confidence";
 import { listDuelMistakes } from "./history";
-import { createDuel, joinDuel, refereeDuel, setDuelConfidence, setDuelReady, submitDuelAnswer } from "./queries";
 
 const MOI = "pierre";
 const AUTRE = "tony";
@@ -31,31 +29,28 @@ before(async () => {
 after(() => cleanup());
 
 /**
- * Un duel joué jusqu'au bout, où `MOI` répond ce qu'on lui dit et `AUTRE`
- * répond juste. Rend les identifiants des questions, dans l'ordre joué.
+ * Une partie à deux, finie, où `MOI` répond juste ou faux question par
+ * question, et `AUTRE` juste partout. C'était un duel joué de bout en bout,
+ * jusqu'au retrait du duel : « Mes erreurs » lit toutes les parties.
  */
-async function duelJoue(reponses: string[], mise: Confidence = "medium"): Promise<string[]> {
-  const { id, code } = await createDuel(MOI, { count: reponses.length, theme: "cg-qcm" });
-  await joinDuel(code, AUTRE);
-  await setDuelReady(id, MOI);
-  await setDuelReady(id, AUTRE);
-  const [session] = await db.select({ questionIds: duelSession.questionIds }).from(duelSession).where(eq(duelSession.id, id)).all();
-  for (const [i, questionId] of session.questionIds.entries()) {
-    await submitDuelAnswer(id, MOI, questionId, reponses[i]);
-    await setDuelConfidence(id, MOI, questionId, mise);
-    await submitDuelAnswer(id, AUTRE, questionId, "A");
-    await setDuelConfidence(id, AUTRE, questionId, "medium");
-    // Depuis que l'arbitre est sorti de la lecture, c'est lui qui fait
-    // tourner la question — sans cet appel, le duel reste sur la première.
-    await refereeDuel(id);
-  }
-  return session.questionIds;
+let suivante = 0;
+async function partieJouee(justes: boolean[], mise: Confidence = "medium", theme = "cg-qcm"): Promise<string[]> {
+  const questionIds = justes.map(() => `${theme}-q${suivante++}`);
+  await poserPartie(db, {
+    joueurs: [{ username: MOI }, { username: AUTRE }],
+    questionIds,
+    reponses: questionIds.flatMap((questionId, i) => [
+      { username: MOI, questionId, correct: justes[i], confidence: mise },
+      { username: AUTRE, questionId, correct: true },
+    ]),
+  });
+  return questionIds;
 }
 
 describe("le journal des erreurs", () => {
   it("ne retient que les questions ratées, avec de quoi les retenir", async () => {
-    // "A" est la bonne réponse du thème semé ; "B" est donc une erreur.
-    await duelJoue(["B", "A", "B"]);
+    // "A" est la bonne réponse du thème semé ; une erreur répond "B".
+    await partieJouee([false, true, false]);
 
     const erreurs = await listDuelMistakes(MOI);
     assert.equal(erreurs.length, 2, "deux réponses fausses, deux entrées");
@@ -74,7 +69,7 @@ describe("le journal des erreurs", () => {
     // coûteuse : on ne la remet pas en question, donc elle ne se corrige pas
     // toute seule. Une erreur au hasard n'est qu'un trou. L'écran ne peut pas
     // les traiter différemment s'il ne les distingue pas.
-    await duelJoue(["B"], "certain");
+    await partieJouee([false], "certain");
 
     const erreurs = await listDuelMistakes(MOI);
     assert.equal(erreurs[0].confidence, "certain");
@@ -86,37 +81,24 @@ describe("le journal des erreurs", () => {
   });
 
   it("compte les rechutes et éteint les erreurs corrigées", async () => {
-    // Un thème à part, pour que le compte ne dépende pas des duels ci-dessus.
+    // Un thème à part, pour que le compte ne dépende pas des parties ci-dessus.
     await seedThemes([{ slug: "cg-bis", name: "Bis", questions: 2 }]);
+    const [rechute, corrigee] = ["cg-bis-q0", "cg-bis-q1"];
+    const deuxQuestions = (moi: [boolean, boolean], mise: Confidence) =>
+      poserPartie(db, {
+        joueurs: [{ username: MOI }, { username: AUTRE }],
+        questionIds: [rechute, corrigee],
+        reponses: [
+          { username: MOI, questionId: rechute, correct: moi[0], confidence: mise },
+          { username: MOI, questionId: corrigee, correct: moi[1], confidence: mise },
+          { username: AUTRE, questionId: rechute, correct: true },
+          { username: AUTRE, questionId: corrigee, correct: true },
+        ],
+      });
 
-    const premier = await createDuel(MOI, { count: 2, theme: "cg-bis" });
-    await joinDuel(premier.code, AUTRE);
-    await setDuelReady(premier.id, MOI);
-    await setDuelReady(premier.id, AUTRE);
-    const [s1] = await db.select({ questionIds: duelSession.questionIds }).from(duelSession).where(eq(duelSession.id, premier.id)).all();
-    const [rechute, corrigee] = s1.questionIds;
-    for (const q of s1.questionIds) {
-      await submitDuelAnswer(premier.id, MOI, q, "B");
-      await setDuelConfidence(premier.id, MOI, q, "low");
-      await submitDuelAnswer(premier.id, AUTRE, q, "A");
-      await setDuelConfidence(premier.id, AUTRE, q, "medium");
-      await refereeDuel(premier.id);
-    }
-
+    await deuxQuestions([false, false], "low");
     // Deuxième rencontre : on retombe sur la première, on rattrape la seconde.
-    const second = await createDuel(MOI, { count: 2, theme: "cg-bis" });
-    await joinDuel(second.code, AUTRE);
-    await setDuelReady(second.id, MOI);
-    await setDuelReady(second.id, AUTRE);
-    const [s2] = await db.select({ questionIds: duelSession.questionIds }).from(duelSession).where(eq(duelSession.id, second.id)).all();
-    for (const q of s2.questionIds) {
-      // On retombe sur la première, on rattrape la seconde.
-      await submitDuelAnswer(second.id, MOI, q, q === rechute ? "B" : "A");
-      await setDuelConfidence(second.id, MOI, q, "medium");
-      await submitDuelAnswer(second.id, AUTRE, q, "A");
-      await setDuelConfidence(second.id, AUTRE, q, "medium");
-      await refereeDuel(second.id);
-    }
+    await deuxQuestions([false, true], "medium");
 
     const erreurs = await listDuelMistakes(MOI);
     const parId = new Map(erreurs.map((e) => [e.questionId, e]));

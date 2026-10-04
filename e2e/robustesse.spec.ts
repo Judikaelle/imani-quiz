@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { cran, duelContreLeBot, seConnecter } from "./parcours";
+import { cran, partieContreUnBot, seConnecter } from "./parcours";
 
 /**
  * Ce que fait le jeu quand ça se passe mal.
@@ -20,19 +20,18 @@ test("une adresse inconnue rend un écran du jeu, pas celui du cadriciel", async
 
 test("la connexion perdue se voit, et la reprise se fait toute seule", async ({ page }) => {
   await seConnecter(page);
-  await duelContreLeBot(page);
-  await page.getByRole("button", { name: "Je suis en place" }).click();
+  await partieContreUnBot(page);
   await expect(page.getByRole("progressbar", { name: "Temps restant" })).toBeVisible({ timeout: 40_000 });
 
   // On coupe le sondage, et lui seul : la page reste montée, comme lors d'une
   // vraie coupure.
-  await page.route("**/api/duel/**", (route) => route.abort());
+  await page.route("**/api/multi/**", (route) => route.abort());
   const bandeau = page.getByText(/Connexion perdue/);
   await expect(bandeau).toBeVisible({ timeout: 30_000 });
 
   // Et on rebranche : la bande disparaît sans que le joueur ait à faire quoi
   // que ce soit — c'est tout l'objet du sondage qui ralentit sans renoncer.
-  await page.unroute("**/api/duel/**");
+  await page.unroute("**/api/multi/**");
   await expect(bandeau).toHaveCount(0, { timeout: 30_000 });
 });
 
@@ -52,10 +51,11 @@ test("le brouilleur du debug suit la navigation jusqu'à la partie, et se retire
   // Une vraie navigation — la page de la partie se charge de zéro. La
   // création passe (c'est une action serveur, pas un appel à /api/), mais le
   // salon, lui, attend son sondage : il ne s'affiche pas, la bande si.
-  await page.goto("/duel");
+  await page.goto("/multi");
   await cran(page, "Questions", "5").click();
-  await page.getByRole("button", { name: "Contre le bot" }).click();
-  await page.waitForURL(/\/duel\/[0-9a-f-]{36}/, { timeout: 30_000 });
+  await cran(page, "Bots à la table", "1").click();
+  await page.getByRole("button", { name: /Lancer la partie/ }).click();
+  await page.waitForURL(/\/multi\/[0-9a-f-]{36}/, { timeout: 30_000 });
   await expect(page.getByText(/Réseau brouillé/)).toBeVisible({ timeout: 20_000 });
   await expect(page.getByText(/Connexion perdue/)).toBeVisible({ timeout: 30_000 });
 

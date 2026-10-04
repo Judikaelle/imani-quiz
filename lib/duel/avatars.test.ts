@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { SETTINGS_KEYS } from "@/lib/settings";
-import { AVATAR_KEY, AVATARS, avatarEmoji, avatarLabel, BOT_AVATAR, isAvatarId } from "./avatars";
+import { AVATAR_KEY, AVATARS, avatarEmoji, avatarLabel, isAvatarId } from "./avatars";
 
 describe("la liste des figures", () => {
   it("propose cinquante figures", () => {
@@ -14,10 +14,6 @@ describe("la liste des figures", () => {
     // Deux joueurs doivent toujours pouvoir se distinguer d'un coup d'œil.
     assert.equal(new Set(AVATARS.map((a) => a.id)).size, AVATARS.length, "identifiants en double");
     assert.equal(new Set(AVATARS.map((a) => a.emoji)).size, AVATARS.length, "emojis en double");
-  });
-
-  it("donne une figure au bot qui existe bien dans la liste", () => {
-    assert.equal(isAvatarId(BOT_AVATAR), true);
   });
 
   it("partage sa clé de stockage avec les réglages", () => {

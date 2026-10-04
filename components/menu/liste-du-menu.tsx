@@ -72,14 +72,10 @@ export function ListeDuMenu({ entrees, etiquette }: { entrees: EntreeMenu[]; eti
 /**
  * Les modes de jeu, tels que l'écran Jouer les propose.
  *
- * Le Duel en est sorti : on joue à deux dans le Multijoueur, et ses Playoffs
- * sont devenus un format de sa configuration plutôt qu'une tuile de plus.
- * Quatre entrées pour deux façons de jouer se lisaient comme quatre choix à
- * peser, là où deux d'entre eux n'étaient qu'un réglage de l'autre.
- *
- * `/duel` et `/duel/match` restent servis et joignables par adresse directe —
- * `npm run e2e:duel` rejoue leurs parcours tels quels — mais rien n'y mène
- * plus depuis le jeu.
+ * Le Duel en est sorti, puis a été retiré le 4 octobre 2026 : on joue à deux
+ * dans le Multijoueur, et ses Playoffs sont devenus un format de sa
+ * configuration plutôt qu'une tuile de plus. Ses anciennes adresses mènent
+ * au Multijoueur (next.config.ts).
  *
  * Le Battle Royale s'insère ENTRE le Multijoueur et l'Entraînement — pas en
  * tête. `data-gamepad-default` va sur la première entrée (voir ci-dessous),

@@ -111,8 +111,8 @@ export function MultiPlay({
     if (fini && projecteurFini) onRevealDone?.();
   }, [fini, projecteurFini, onRevealDone]);
 
-  // Déclaré ici seulement quand la partie se joue seule — même règle que
-  // DuelPlay. Dans des Playoffs, la manche finie ne dit rien du match, qui
+  // Déclaré ici seulement quand la partie se joue seule — la règle qu'avait
+  // l'écran du duel. Dans des Playoffs, la manche finie ne dit rien du match, qui
   // continue : la déclarer « plus en cours » laissait quitter le match entre
   // deux manches sans confirmation, et sans que le serveur l'apprenne.
   const autonome = abandonAction === undefined;
@@ -179,7 +179,7 @@ export function MultiPlay({
   useEffect(() => {
     if (!resultats?.recap || statsEnvoyeesRef.current) return;
     statsEnvoyeesRef.current = true;
-    enregistrerMesStatsAction("partie", partieId).catch(() => {});
+    enregistrerMesStatsAction(partieId).catch(() => {});
   }, [resultats, partieId]);
 
   // Les données arrivées, on sort de l'attente — sous le voile si elle s'est

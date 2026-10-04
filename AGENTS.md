@@ -201,7 +201,9 @@ Il lance, du moins cher au plus cher, pour que le rouge tombe vite :
 2. **l'identité des commits** — instantanée, voir plus haut ;
 3. **le lint** ;
 4. **les tests unitaires** ;
-5. **la construction**, qui fait aussi le typage ;
+5. **la construction**, qui fait aussi le typage — après avoir retiré les
+   types de routes qu'un ancien `next dev` a laissés (`prebuild`) : Next les
+   lit, et une route supprimée depuis faisait échouer le hook ;
 6. **les parcours**, sur deux moteurs et sous la porte (`npm run e2e:porte`) :
    un serveur déjà levé sur le port est refusé au lieu d'être joué, la
    construction de l'étape 5 est reprise, un `.only` échoue, et dix échecs
@@ -214,12 +216,18 @@ et il n'y a plus d'autre filet derrière.
 `--no-verify` existe, et une retouche de journal n'a pas besoin de cinq minutes
 de navigateurs — mais c'est alors un choix qu'on assume et qu'on dit.
 
-**Le duel n'est plus dans la porte.** Ses parcours pesaient 42 % du travail
-d'une poussée — plus que tout le reste réuni — pour un mode qui sort du menu :
-on joue à deux dans le Multijoueur, et le duel ne reste joignable que par un
-lien direct. `playwright.config.ts` les ignore ; ils ne sont pas supprimés, et
-`npm run e2e:duel` les rejoue tels quels le jour où il faut savoir ce que le
-duel est devenu.
+**Le duel est retiré, et ses parcours avec lui.** Ils pesaient 42 % du
+travail d'une poussée pour un mode sorti du menu, et en avaient été écartés ;
+le 4 octobre 2026, Pierre a retiré le duel : on joue à deux dans le
+Multijoueur. Ses tables restent — c'est de l'historique de joueurs, que les
+Statistiques lisent encore —, son code et ses écrans sont partis. Ce qui
+passait par un duel pour vérifier autre chose joue désormais une partie
+contre un bot (`partieContreUnBot`, `e2e/parcours.ts`).
+
+**Le Banc d'essai reste, sans être vérifié.** Ni test ni parcours ne
+l'éprouvent plus, par choix de Pierre : l'outil ne sert plus guère. Le
+projecteur du duel ne vit plus que pour lui ; ce qui le fait tourner n'a donc
+plus de filet.
 
 **Mesurer avant de couper.** Le journal d'une poussée porte la durée de chaque
 parcours : c'est en les additionnant par fichier qu'on a vu que le duel pesait
@@ -251,7 +259,7 @@ l'application) : aucun ne suffit seul.
 
 Ils tournent désormais à chaque poussée, dans le hook. Pendant qu'on travaille,
 en viser une part reste la bonne façon de s'en servir —
-`npm run e2e -- e2e/duel.spec.ts --project=chromium` — pour avoir l'échec tout
+`npm run e2e -- e2e/multijoueur.spec.ts --project=chromium` — pour avoir l'échec tout
 de suite, avec ses traces et ses captures, plutôt qu'au moment de pousser.
 
 ## Déployer suit la poussée, quand tout est vert

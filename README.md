@@ -7,8 +7,9 @@ Un quiz à plusieurs, en temps réel : chacun répond à la même question sur s
 Trois portes au menu : le **Multijoueur** (jusqu'à huit, bots compris, en
 partie rapide ou en Playoffs par manches), le **Battle Royale** (jusqu'à
 cinquante, une vie perdue par erreur) et l'**Entraînement**, seul et corrigé
-au fil de l'eau. Le **duel** à deux, d'où le jeu est parti, est sorti du menu
-et reste joignable par un lien direct.
+au fil de l'eau. Le **duel** à deux, d'où le jeu est parti, a été retiré le
+4 octobre 2026 : on joue à deux dans le Multijoueur, et les duels déjà joués
+restent comptés dans les Statistiques.
 
 Extrait de **Hyphe**, une application sœur avec laquelle il partage encore sa
 base de données et son schéma (voir [Couplage à Hyphe](#couplage-à-hyphe)).
@@ -23,7 +24,7 @@ phase gameplay — rien de tout cela n'est implémenté.
 | Framework | Next.js 16 (App Router, Turbopack, React 19) |
 | Base | SQLite / [Turso](https://turso.tech) via `@libsql/client` + Drizzle ORM |
 | Style | Tailwind CSS 4 |
-| Tests | `node:test` via `tsx` — logique pure, plus le moteur de duel sur une base SQLite jetable |
+| Tests | `node:test` via `tsx` — logique pure, plus le moteur des parties sur une base SQLite jetable |
 | Hébergement | Vercel |
 
 Node 24, comme la production : `package.json` le déclare (`engines`), `.nvmrc`
@@ -81,8 +82,8 @@ la migration retombe au même endroit que l'application.
 Se connecter avec `demo` et le mot de passe choisi. La connexion demande un
 prénom d'affichage : il sert à distinguer deux testeurs qui partagent le même
 identifiant (voir [`lib/auth/demo.ts`](lib/auth/demo.ts)). Ouvrir la seconde
-fenêtre en navigation privée pour jouer contre soi-même, ou choisir
-l'adversaire « bot ».
+fenêtre en navigation privée pour jouer contre soi-même, ou asseoir des bots
+à la table du Multijoueur.
 
 Les questions viennent alors de [`lib/duel/demo-questions.ts`](lib/duel/demo-questions.ts),
 écrites en dur — la table `quiz_question` vide n'a aucune importance.
@@ -131,7 +132,7 @@ npm run e2e -- e2e/solo.spec.ts --project=chromium   # un seul parcours
 ```
 
 **Une seule exécution à la fois.** Le port 3210 et les bases de parcours sont
-partagés : deux `npm run e2e` lancés côte à côte mélangent leurs duels et
+partagés : deux `npm run e2e` lancés côte à côte mélangent leurs parties et
 rapportent des échecs qui n'existent pas. À l'intérieur d'une exécution, en
 revanche, trois travailleurs se partagent les fichiers — c'est prévu, et
 mesuré.
@@ -208,20 +209,27 @@ les assistants de code lisent aussi.
 
 ```
 app/
-  (menu)/          menu principal et écrans de configuration
-  duel/[id]/       la salle de duel
-  duel/match/[id]/ un Best of 3/5/7 (plusieurs duels enchaînés)
-  api/duel/…       état du duel, interrogé une fois par seconde
-  *//actions.ts    server actions — seule voie d'écriture
-components/quiz/   l'interface de jeu, dont reveal/ pour le projecteur final
-lib/duel/          moteur : tirage, arbitrage, score, script du reveal
+  (menu)/           menu principal et écrans de configuration
+  multi/[id]/       la salle d'une partie à plusieurs
+  multi/match/[id]/ des Playoffs : plusieurs parties enchaînées en manches
+  royale/[id]/      une Battle Royale
+  solo/[id]/        une séance d'Entraînement
+  statistiques/, erreurs/   ce que les parties ont donné
+  api/multi/…, api/royale/… l'état d'une partie, sondé par sa salle
+  *//actions.ts     server actions — seule voie d'écriture
+components/        l'interface de jeu — multi/, royale/, solo/, quiz/ (commun)
+lib/multi/         parties à plusieurs et Battle Royale : salle, arbitre, barème
+lib/duel/          le noyau commun, sous le nom du mode d'où il vient : tirage,
+                   chrono, barème, figures — et les lecteurs de l'historique
+                   des duels, retirés le 4 octobre 2026
+lib/solo/          l'Entraînement
 lib/quiz/          notation d'une réponse, échelle de certitude
 lib/db/            schéma Drizzle et migrations
 proxy.ts           garde d'authentification sur toutes les routes
 ```
 
 **La logique pure vit dans `lib/`** et c'est elle qui porte l'essentiel des
-583 tests : score, format des manches, script du reveal, tolérance
+tests : score, format des manches, règles de la Battle Royale, tolérance
 orthographique. Les composants n'en font que l'affichage.
 
 Ce qui ne peut pas être testé purement — l'arbitrage — l'est sur une base
@@ -230,30 +238,34 @@ même client libsql qu'en production, mêmes contraintes d'intégrité, migratio
 comprises. C'est ce qui couvre la notation côté serveur, les gardes de
 participation et l'enchaînement des manches d'un Playoffs.
 
-### Le déroulé d'un duel
+### Le déroulé d'une partie
 
-Il n'y a **pas de websocket**. Chaque client interroge `/api/duel/[id]` une
-fois par seconde, et la route fait deux choses à la suite : `refereeDuel`
-regarde si la question courante est réglée — les deux joueurs ont répondu et
-noté leur certitude, ou la grâce a expiré — et fait avancer la partie si oui,
-puis `readDuelState` rend l'état. **Lire n'écrit rien** : la séparation est
-récente, et un test le vérifie plutôt que de s'en remettre à la relecture.
+Il n'y a **pas de websocket**. Chaque client interroge `/api/multi/[id]` une
+fois par seconde, et la route fait deux choses à la suite
+(`etatDePartiePourLecteur`) : `arbitrerPartie` regarde si la question
+courante est réglée — tout le monde a répondu et noté sa certitude, ou la
+grâce a expiré — et fait avancer la partie si oui, puis `lireEtatDePartie`
+rend l'état, sans rien écrire.
 
-`doitArbitrer` réserve l'arbitrage à l'hôte, l'invité ne reprenant la main que
-si une question reste ouverte au-delà de sa grâce — sans quoi deux sondages
-refaisaient chaque seconde le même travail. Le statut suit
-`waiting → playing → finished`, plus `abandoned`.
+`doitArbitrerMulti` réserve l'arbitrage au meneur — l'hôte, ou le premier
+humain resté —, les autres ne reprenant la main que si une question reste
+ouverte au-delà de sa grâce : sans quoi huit sondages referaient chaque
+seconde le même travail. Le statut suit `waiting → playing → finished`, plus
+`abandoned`. La Battle Royale, elle, ne sonde pas : chaque client revient à
+l'échéance de la question (`/api/royale/[id]`, voir `lib/multi/resolution.ts`).
 
 L'horloge fait autorité côté serveur. Le client n'envoie que **ce qu'il a
-répondu** ; `submitDuelAnswer` corrige lui-même la réponse et mesure lui-même
+répondu** ; `repondreMulti` corrige lui-même la réponse et mesure lui-même
 le temps écoulé.
+
+C'était, à deux joueurs près, le déroulé du duel, d'où viennent ces règles.
 
 ### Le score
 
 Des entiers, et rien que des entiers : un joueur doit pouvoir suivre son
 propre score de tête. Toute question rapporte une base ; une bonne réponse
-ajoute autant ; le plus rapide des deux gagne un point, à condition que les
-deux aient juste ; la série en ajoute jusqu'à quatre. La certitude annoncée
+ajoute autant ; le plus rapide gagne un point, à condition qu'au moins deux
+joueurs aient juste ; la série en ajoute jusqu'à quatre. La certitude annoncée
 ajoute ou retire, et la punition croît plus vite que la récompense — se
 tromper les yeux fermés efface la base entière.
 
@@ -272,13 +284,14 @@ quatrième, 3 à partir du septième :
 - Elle court tant que la réponse **et** la certitude ne sont pas posées : c'est
   la certitude qui engage, et qui arrête le compteur.
 - On peut encore choisir une réponse pendant qu'elle court, jusqu'à la fin de
-  la grâce (`DUEL_STAKE_GRACE_SECONDS`, 45 s) — même règle en Duel, en
-  Multijoueur et à l'Entraînement (`propositionRecevable` dans
+  la grâce (`DUEL_STAKE_GRACE_SECONDS`, 45 s) — même règle en Multijoueur
+  et à l'Entraînement (`propositionRecevable` dans
   [`lib/duel/chrono.ts`](lib/duel/chrono.ts)).
 - Elle ne prend que ce qui existe : le score ne descend jamais sous zéro.
 - La grâce écoulée, la question se ferme, comptée sans réponse : pas de base,
   série brisée, et la saignée des 45 s entières.
-- La Battle Royale n'a ni certitude ni saignée : elle ferme au chrono, et une
+- La Battle Royale n'a ni certitude ni saignée : elle ferme au chrono — avec
+  un dixième de seconde de tolérance pour le trajet de la réponse —, et une
   réponse manquée coûte une vie.
 
 ## Base de données
@@ -399,17 +412,18 @@ antérieures :
   `verifySessionToken` d'utiliser `node:crypto` directement — y déclarer un
   `runtime` lèverait une erreur.
 - Les fichiers de `public/audio/` sont lus au runtime par
-  `/api/duel/tracks` (`readdir`). Le file tracing de Next les embarque bien
+  `/api/musique` (`readdir`). Le file tracing de Next les embarque bien
   dans la fonction serverless, mais ils en alourdissent le bundle à mesure
   que la playlist grandit.
 
 ## Limites connues
 
-- **Sondage à 1 s.** Deux joueurs consomment ~2 requêtes/s pendant toute la
-  partie, chacune déclenchant plusieurs lectures Turso. Tenable à deux, à
-  revoir avant toute montée en charge.
+- **Sondage à 1 s.** Chaque joueur d'une partie à plusieurs envoie une
+  requête par seconde pendant toute la partie, chacune déclenchant quelques
+  lectures Turso. Tenable à huit, à revoir avant toute montée en charge ; la
+  Battle Royale, elle, ne revient qu'à l'échéance de chaque question.
 - **`collectQuestionIdsWithTypes` charge le pool entier en mémoire** à chaque
-  création de duel, pour en tirer les questions. Il n'en lit plus que
+  création de partie, pour en tirer les questions. Il n'en lit plus que
   l'identifiant, le mode et les types — trois colonnes au lieu de treize — mais
   c'est toujours une ligne par question du corpus.
 - **Pas d'inscription ni de récupération de mot de passe** : le roster est une

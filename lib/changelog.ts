@@ -144,6 +144,35 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.54.0",
+    date: "2026-10-04",
+    heure: "18:12",
+    pousseur: "Pierre",
+    title: "Le duel s’en va",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Le duel est retiré.** On joue à deux dans le Multijoueur, qui l’avait déjà remplacé au menu&nbsp;: ses écrans, ses Playoffs et leur code sont partis. Les duels déjà joués restent comptés dans les Statistiques, Mes erreurs et la calibration — sans lien vers un écran qui n’existe plus — et ses anciennes adresses mènent au Multijoueur.",
+      },
+      {
+        kind: "changement",
+        text: "**Statistiques et Mes erreurs changent d’adresse**&nbsp;: `/statistiques` et `/erreurs`, au lieu de vivre sous `/duel`. Un marque-page sur l’ancienne y mène encore.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **«&nbsp;Jouer cette question&nbsp;», dans le mode debug, ouvre une séance d’Entraînement** au lieu d’un duel contre le bot — tenue comme lui hors des statistiques et de la liste des séances (migration 0015, à appliquer en production avant de servir cette version). La partie fabriquée et le simulateur de Playoffs, qui ouvraient des écrans du duel, sont partis avec lui. Le Banc d’essai reste.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **les parcours et les tests du duel et du Banc d’essai sont retirés.** Ceux qui jouaient un duel pour vérifier autre chose — le clavier, la manette, Mes erreurs, les Statistiques, la coupure réseau — jouent une partie de Multijoueur contre un bot. Le Banc d’essai reste sans test ni parcours, et c’est voulu. Le tirage des questions ne relit plus la table des duels à chaque partie.",
+      },
+      {
+        kind: "correctif",
+        text: "Outillage&nbsp;: **la construction retire les types de routes qu’un ancien `next dev` a laissés.** Next 16.3 dit les écarter et les lit quand même&nbsp;: les neuf routes du duel retirées faisaient échouer le hook sur un fichier que personne n’avait touché, chez quiconque avait lancé `next dev` avant de tirer.",
+      },
+    ],
+  },
+  {
     version: "0.53.10",
     date: "2026-10-04",
     heure: "17:31",

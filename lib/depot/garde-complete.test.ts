@@ -109,6 +109,8 @@ describe("la porte des parcours", () => {
   });
 
   it("reprend la construction du hook au lieu d'en refaire une", () => {
-    assert.match(PAQUET.scripts["e2e:serveur"] ?? "", /^\(test -n "\$PORTE" \|\| next build\) && next start\b/);
+    // Hors de la porte, il construit par `npm run build`, qui passe par
+    // `prebuild` : voir lib/depot/types-de-dev.test.ts.
+    assert.match(PAQUET.scripts["e2e:serveur"] ?? "", /^\(test -n "\$PORTE" \|\| npm run build\) && next start\b/);
   });
 });

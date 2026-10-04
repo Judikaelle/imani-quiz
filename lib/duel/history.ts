@@ -17,11 +17,14 @@ export interface DuelHistoryRow {
   createdAt: Date;
 }
 
-/** Past finished duels this user played, most recent first — each row links to /quiz/duel/[id], which already renders the full results screen for a finished duel. */
-export async function listDuelHistory(
-  username: string,
-  { avecDebug = false }: { avecDebug?: boolean } = {},
-): Promise<DuelHistoryRow[]> {
+/**
+ * Les duels terminés de cette personne, le plus récent en tête.
+ *
+ * Le duel est retiré depuis le 4 octobre 2026 : plus aucun ne s'écrit, et
+ * leur écran est parti avec lui. Ceux qui ont été joués restent comptés dans
+ * les Statistiques (lib/stats/resultats.ts), sans lien.
+ */
+export async function listDuelHistory(username: string): Promise<DuelHistoryRow[]> {
   const db = getDuelDb();
   const sessions = await db
     .select()
@@ -35,9 +38,8 @@ export async function listDuelHistory(
         // chaque ligne menait vers /duel/[id] — la manche détachée de son
         // match. Les matchs ont leur propre historique (listDuelMatchHistory).
         isNull(duelSession.matchId),
-        // Les parties fabriquées par le mode debug n'y figurent pas — sauf
-        // pour la liste du Système, qui est là pour les retrouver.
-        avecDebug ? undefined : eq(duelSession.debug, false),
+        // Les parties fabriquées par le mode debug n'y figurent pas.
+        eq(duelSession.debug, false),
         or(eq(duelSession.hostUsername, username), eq(duelSession.guestUsername, username)),
       ),
     )

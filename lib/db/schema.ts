@@ -178,6 +178,15 @@ export const quizAttempt = sqliteTable(
   (t) => [index("quiz_attempt_question").on(t.questionId), index("quiz_attempt_session").on(t.sessionId)],
 );
 
+// LES TABLES DU DUEL — duel_session, duel_answer, duel_match — sont des
+// archives depuis le 4 octobre 2026 : le duel est retiré, on joue à deux dans
+// le Multijoueur. Plus rien ne les écrit ; elles portent l'historique des
+// parties jouées, que les Statistiques, Mes erreurs et la calibration lisent
+// encore (lib/duel/history.ts, lib/stats/). Les commentaires qui suivent
+// décrivent le code d'alors — lib/duel/queries.ts, lib/duel/match.ts —,
+// retiré avec lui. Ne pas les supprimer sans l'accord de Pierre : c'est de
+// l'historique de joueurs.
+//
 // Live state for a 1v1 quiz duel — deliberately separate from
 // quizSession/quizAttempt, which stay untouched: each player's own personal
 // history is written normally (via the existing submitSession) once the
@@ -451,6 +460,13 @@ export const soloSession = sqliteTable(
     /** Le départ de la question en cours, daté par le serveur — voir DUEL_LECTURE_MS. */
     questionStartedAt: integer("question_started_at", { mode: "timestamp" }),
     finishedAt: integer("finished_at", { mode: "timestamp" }),
+    /**
+     * Ouverte par « Jouer cette question », dans le mode debug : on la joue
+     * pour voir une question rendue, pas pour apprendre. Tenue hors des
+     * statistiques et de la liste des séances, comme l'était le duel de
+     * debug qu'elle remplace (duelSession.debug).
+     */
+    debug: integer("debug", { mode: "boolean" }).notNull().default(false),
     createdAt: integer("created_at", { mode: "timestamp" })
       .notNull()
       .default(sql`(unixepoch())`),

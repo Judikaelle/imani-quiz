@@ -10,7 +10,6 @@ import { getDuelDb } from "@/lib/duel/db";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
 import { codeNormalise } from "@/lib/duel/entree";
 import { lectureDe } from "@/lib/duel/lecture";
-import { resolveThemes } from "@/lib/duel/match";
 import type { MatchThemeMode } from "@/lib/duel/match-format";
 import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
 import type { SessionQuestion } from "@/lib/quiz/queries";
@@ -31,11 +30,12 @@ import {
 } from "@/lib/multi/regles";
 import { quitterPartie } from "@/lib/multi/salle";
 import { classer, type LigneDeClassement, scorePartie } from "@/lib/multi/scoring";
+import { resolveThemes } from "@/lib/multi/themes-du-match";
 
 /**
  * Les Playoffs à plusieurs : un match n'est pas un moteur de jeu à part,
  * c'est une suite de `partie` ordinaires reliées par ce qui dépasse une
- * seule manche — calque de lib/duel/match.ts, à un écart de fond près (voir
+ * seule manche — calque des Playoffs du duel, retirés depuis, à un écart de fond près (voir
  * creerMancheDuMatch plus bas).
  */
 

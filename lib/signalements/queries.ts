@@ -1,7 +1,6 @@
 import { and, count, desc, eq, gt, isNull } from "drizzle-orm";
 import { questionSignalement, soloSession } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
-import { duelForParticipant } from "@/lib/duel/participation";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { partiePourJoueur } from "@/lib/multi/salle";
 import {
@@ -37,7 +36,6 @@ async function questionDeSaPartie(
   questionId: string,
 ): Promise<boolean> {
   const db = getDuelDb();
-  if (mode === "duel") return (await duelForParticipant(db, partieId, username))?.questionIds.includes(questionId) ?? false;
   if (mode === "solo") {
     const seance = await db
       .select({ questionIds: soloSession.questionIds })

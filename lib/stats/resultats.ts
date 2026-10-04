@@ -23,7 +23,11 @@ export interface Resultat {
   contre: string;
   /** À droite : le score du duel, ou le rang. */
   bilan: string;
-  lien: string;
+  /**
+   * L'écran de la partie, ou null pour un duel : retiré le 4 octobre 2026, il
+   * reste compté ici, mais son écran n'existe plus.
+   */
+  lien: string | null;
 }
 
 /** « 1er », « 2e » : le rang comme il se dit. */
@@ -79,7 +83,7 @@ export async function listerResultats(username: string): Promise<Resultat[]> {
     issue: d.myScore > d.opponentScore ? "victoire" : d.myScore < d.opponentScore ? "defaite" : "nul",
     contre: d.opponent ?? "Adversaire inconnu",
     bilan: `${d.myScore}–${d.opponentScore}`,
-    lien: `/duel/${d.id}`,
+    lien: null,
   }));
   const aPlusieurs = parties.flatMap((p) => resultatDePartie(p, username) ?? []);
   return [...enDuel, ...aPlusieurs].sort((a, b) => b.quand.getTime() - a.quand.getTime());

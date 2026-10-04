@@ -1,7 +1,7 @@
 "use server";
 
 import { getSessionUsername } from "@/lib/auth/session";
-import { envoyerMesStats, type GenreDePartie } from "@/lib/stats/envoi";
+import { envoyerMesStats } from "@/lib/stats/envoi";
 
 /**
  * Range la partie finie dans les statistiques de quiz de Hyphe.
@@ -12,8 +12,8 @@ import { envoyerMesStats, type GenreDePartie } from "@/lib/stats/envoi";
  * C'est maintenant le serveur qui relit les réponses corrigées, une seule
  * fois par joueur et par partie. Voir lib/stats/envoi.ts.
  */
-export async function enregistrerMesStatsAction(genre: GenreDePartie, partieId: string) {
+export async function enregistrerMesStatsAction(partieId: string) {
   const username = await getSessionUsername();
-  if (!username || (genre !== "duel" && genre !== "partie")) return null;
-  return envoyerMesStats(genre, partieId, username);
+  if (!username || typeof partieId !== "string") return null;
+  return envoyerMesStats(partieId, username);
 }
