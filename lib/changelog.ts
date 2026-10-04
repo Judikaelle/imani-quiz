@@ -146,7 +146,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.53.3",
     date: "2026-10-04",
-    heure: "13:07",
+    heure: "13:11",
     pousseur: "Pierre",
     title: "Des pannes qu\u2019on voit, et qu\u2019on nomme",
     entries: [
