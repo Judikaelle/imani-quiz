@@ -147,7 +147,7 @@ export const CHANGELOG: Release[] = [
     version: "0.53.2",
     date: "2026-10-04",
     pousseur: "Pierre",
-    title: "Un Battle Royale qu’on ne quitte plus par mégarde",
+    title: "Un Battle Royale plus juste, qu’on ne quitte plus par mégarde",
     entries: [
       {
         kind: "correctif",
@@ -172,6 +172,18 @@ export const CHANGELOG: Release[] = [
       {
         kind: "correctif",
         text: "**Ce journal ne montre plus de code au milieu des phrases.** Les espaces insécables, devant les deux-points et dans les guillemets, s’affichaient sous la forme de leur code HTML, en toutes lettres — plus de trois cents fois. Ce sont maintenant de vraies espaces.",
+      },
+      {
+        kind: "correctif",
+        text: "**Une question retirée en pleine partie ne coûte plus de vie.** Le contenu des questions vit dans Hyphe, et une question peut y être retirée pendant un Battle Royale&nbsp;: plus personne ne pouvait alors y répondre, et ce silence comptait comme une erreur pour toute la table — jusqu’à une élimination générale. Le tour passe maintenant sans rien coûter.",
+      },
+      {
+        kind: "correctif",
+        text: "**Un clic donné dans les temps compte, même dans la dernière demi-seconde.** Le serveur lisait l’heure après avoir relu la partie et la question&nbsp;: sur une instance qui démarrait, ces lectures suffisaient à faire juger en retard un clic arrivé à temps, refusé sans un mot — et en Battle Royale, il coûtait une vie. L’heure retenue est maintenant celle de l’arrivée, et quand le serveur refuse vraiment une réponse, la tuile s’éteint au lieu de rester allumée.",
+      },
+      {
+        kind: "correctif",
+        text: "**Seules les propositions de la question peuvent s’afficher.** Rien ne vérifiait la réponse envoyée&nbsp;: un texte inventé, envoyé à la main, s’affichait comme une proposition sur les écrans de toute la table — cinquante en Battle Royale. Le serveur n’accepte plus qu’une proposition de la question, ou une réponse libre de deux cents caractères au plus, dans tous les modes.",
       },
     ],
   },

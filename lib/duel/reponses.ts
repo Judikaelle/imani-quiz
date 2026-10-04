@@ -5,6 +5,7 @@ import { getDuelDb } from "@/lib/duel/db";
 import { duelForParticipant } from "@/lib/duel/participation";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
+import { choixRecevable } from "@/lib/quiz/choix";
 import { type Confidence, estConfiance } from "@/lib/quiz/confidence";
 import { answerMatches } from "@/lib/quiz/match";
 
@@ -46,6 +47,8 @@ export async function submitDuelAnswer(
 
   const question = (await getQuestionsByIds([questionId])).get(questionId) ?? null;
   if (!question) return;
+  // Le choix revient à l'adversaire au projecteur : voir choixRecevable.
+  if (!choixRecevable(question, choice)) return;
   const limitMs = questionTimerSeconds(question, session) * 1000;
   // Negative during the pre-question countdown, when questionStartedAt is
   // deliberately in the future — floored below rather than rejected, since a

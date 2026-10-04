@@ -9,6 +9,7 @@ import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
 import { DUEL_TIMER_SECONDS, type PlayableQuestion, withoutSolution } from "@/lib/duel/queries";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
 import { type BilanSeance, scoreSeance } from "@/lib/solo/scoring";
+import { choixRecevable } from "@/lib/quiz/choix";
 import { type Confidence, estConfiance } from "@/lib/quiz/confidence";
 import { answerMatches } from "@/lib/quiz/match";
 import type { SessionQuestion } from "@/lib/quiz/queries";
@@ -175,6 +176,9 @@ export async function repondreSolo(
 
   const question = (await getQuestionsByIds([questionId])).get(questionId);
   if (!question || !seance.questionStartedAt) return;
+  // Personne en face ici, mais la ligne part en base et dans chaque
+  // sauvegarde : voir choixRecevable.
+  if (!choixRecevable(question, choice)) return;
   const limitMs = questionTimerSeconds(question, seance) * 1000;
   const serveurMs = Date.now() - seance.questionStartedAt.getTime();
   // Passé le chrono, la saignée court et la question reste jouable, comme en

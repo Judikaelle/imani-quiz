@@ -44,9 +44,15 @@ export async function quitterPartieAction(partieId: string) {
   await quitterPartie(partieId, await requireUsername());
 }
 
-// Seul le choix passe : le serveur corrige et chronomètre (voir repondreMulti).
-export async function repondreMultiAction(partieId: string, questionId: string, choice: string, annonceMs?: number) {
-  await repondreMulti(partieId, await requireUsername(), questionId, choice, annonceMs);
+// Seul le choix passe : le serveur corrige et chronomètre (voir repondreMulti),
+// et dit s'il a retenu la réponse — l'écran retire la tuile sinon.
+export async function repondreMultiAction(
+  partieId: string,
+  questionId: string,
+  choice: string,
+  annonceMs?: number,
+): Promise<boolean> {
+  return repondreMulti(partieId, await requireUsername(), questionId, choice, annonceMs);
 }
 
 export async function miserMultiAction(partieId: string, questionId: string, confidence: Confidence, annonceMs?: number) {
