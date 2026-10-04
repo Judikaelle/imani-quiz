@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.53.3",
+    date: "2026-10-04",
+    heure: "13:07",
+    pousseur: "Pierre",
+    title: "Des pannes qu\u2019on voit, et qu\u2019on nomme",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Le bandeau dit quand c\u2019est le serveur qui ne va pas.** «&nbsp;Connexion perdue&nbsp;» s\u2019affichait aussi quand le serveur répondait en erreur, et chacun allait vérifier son réseau pour rien. Le bandeau dit maintenant «&nbsp;Le serveur a un souci — on réessaie…&nbsp;» quand c\u2019est le cas&nbsp;; on réessaie de la même façon.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **les pannes du serveur s\u2019écrivent au journal du jeu, avec leur cause.** Le journal ne gardait que ce que les navigateurs renvoyaient&nbsp;: en production, le message masqué de Next. Chaque erreur attrapée par le serveur y est maintenant écrite, cause la plus profonde en tête, avec la page touchée et le joueur, et la «&nbsp;réf.&nbsp;» de l\u2019écran «&nbsp;Ça a cassé&nbsp;» la retrouve. C\u2019est ce qui a manqué pour la panne de la 0.53.1&nbsp;: sa cause n\u2019était écrite nulle part où l\u2019on regarde. Une même panne ne s\u2019écrit qu\u2019une fois par minute.",
+      },
+    ],
+  },
+  {
     version: "0.53.2",
     date: "2026-10-04",
     heure: "12:13",

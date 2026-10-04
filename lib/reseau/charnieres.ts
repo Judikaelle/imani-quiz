@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { DELAI_MAX_MS, delaiApres, demarrerSondage, estHorsLigne, type Horloge } from "@/lib/reseau/sondage";
+import { DELAI_MAX_MS, delaiApres, demarrerSondage, estHorsLigne, estUnePanneDuServeur, type Horloge } from "@/lib/reseau/sondage";
 
 /**
  * Le plus long délai qu'une charnière légitime puisse demander.
@@ -148,8 +148,10 @@ export function useSondageAuxCharnieres<T>(
   /** Relu après chaque réponse. Jamais négatif, jamais nul. */
   prochainDelaiMs: (recu: T | null, echecs: number) => number,
   actif: boolean,
-): { horsLigne: boolean; rafraichir: () => void } {
+): { horsLigne: boolean; panneServeur: boolean; rafraichir: () => void } {
   const [echecs, setEchecs] = useState(0);
+  // La cause du dernier échec, pour le mot du bandeau — voir estUnePanneDuServeur.
+  const [panne, setPanne] = useState(false);
   // Ces trois-là sont des flèches recréées à chaque rendu : les garder dans
   // une référence évite de redémarrer le sondage à chaque fois — et un
   // sondage qui redémarre à chaque rendu rate toutes ses charnières.
@@ -184,7 +186,10 @@ export function useSondageAuxCharnieres<T>(
       const mienne = ++compteurDeSonde;
       try {
         const res = await fetch(dernier.current.url(echecsCourants), { cache: "no-store" });
-        if (!res.ok) return false;
+        if (!res.ok) {
+          setPanne(estUnePanneDuServeur(res.status));
+          return false;
+        }
         const data = (await res.json()) as T;
         if (mienne !== compteurDeSonde) return true; // périmée : ni recu.current, ni appliquer()
         recu.current = data;
@@ -193,6 +198,7 @@ export function useSondageAuxCharnieres<T>(
       } catch {
         // Hors ligne, serveur injoignable, réponse illisible : trois façons de
         // ne pas savoir, une seule conduite à tenir.
+        setPanne(false);
         return false;
       }
     };
@@ -228,5 +234,5 @@ export function useSondageAuxCharnieres<T>(
   }, [actif]);
 
   const rafraichir = useCallback(() => reprendre.current(), []);
-  return { horsLigne: estHorsLigne(echecs), rafraichir };
+  return { horsLigne: estHorsLigne(echecs), panneServeur: estHorsLigne(echecs) && panne, rafraichir };
 }

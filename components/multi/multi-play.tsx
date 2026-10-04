@@ -102,7 +102,7 @@ export function MultiPlay({
   // c'est ainsi que la question suivante arrive chez tout le monde.
   const idle =
     etat?.status === "abandoned" || !!moiDansLaPartie?.abandonne || (fini && projecteurFini && resultats !== null);
-  const { horsLigne } = useSondage<EtatDePartie>(`/api/multi/${partieId}`, setEtat, !idle);
+  const { horsLigne, panneServeur } = useSondage<EtatDePartie>(`/api/multi/${partieId}`, setEtat, !idle);
 
   // Re-signale à chaque rendu tant que le projecteur est fini ; l'appelant
   // (les Playoffs, qui accumulent une Map par manche jouée) est idempotent —
@@ -195,7 +195,7 @@ export function MultiPlay({
   const enveloppe = (contenu: ReactNode) => (
     <div className="relative z-10">
       <MusiqueDuDuel auMenu={etat?.status === "waiting"} />
-      <BandeauHorsLigne visible={horsLigne} />
+      <BandeauHorsLigne visible={horsLigne} panneServeur={panneServeur} />
       {contenu}
     </div>
   );
