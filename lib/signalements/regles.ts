@@ -17,6 +17,12 @@ export const estModeDeSignalement = (v: unknown): v is ModeDeSignalement =>
 /** Assez pour trois phrases et une source ; au-delà, c'est un courrier. */
 export const RAISON_MAX = 500;
 
+/**
+ * Le plafond d'une journée, par personne. Une soirée de parties en produit
+ * quelques-uns ; au-delà, ce n'est plus un signalement, c'est un script.
+ */
+export const SIGNALEMENTS_PAR_JOUR = 50;
+
 /** Un identifiant de partie ou de question : court, et rien d'autre qu'une chaîne. */
 const IDENTIFIANT_MAX = 128;
 export const estIdentifiant = (v: unknown): v is string => typeof v === "string" && v.length > 0 && v.length <= IDENTIFIANT_MAX;

@@ -144,6 +144,39 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.53.7",
+    date: "2026-10-04",
+    heure: "15:16",
+    pousseur: "Pierre",
+    title: "Des limites aux essais, et des sessions qu’on peut couper",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**La connexion limite les essais.** Elle vérifiait un mot de passe à chaque appel, sans compteur ni délai, alors que les noms des comptes s’affichent en jeu&nbsp;: un dictionnaire ne coûtait rien. Dix essais ratés en un quart d’heure bloquent maintenant une adresse, et trente un compte nommé, d’où qu’ils viennent. Un identifiant inconnu prend aussi longtemps à refuser qu’un connu&nbsp;: le temps de réponse ne dit plus lequel existe.",
+      },
+      {
+        kind: "correctif",
+        text: "**Une session se coupe quand on retire le compte.** Seules la signature et l’échéance comptaient&nbsp;: retirer un compte, ou changer le mot de passe de démonstration, laissait les cookies déjà émis valables trois mois, et il fallait déconnecter tout le monde pour en couper un. Une session tombe maintenant avec son compte, et un champ `version` dans `AUTH_USERS` coupe celles d’un seul compte. Une session d’invité dure une semaine.",
+      },
+      {
+        kind: "correctif",
+        text: "**Un invité ne peut plus prendre le prénom d’un compte du jeu, ni imiter un bot.** La grille montrait deux «&nbsp;Pierre&nbsp;» sans moyen de savoir lequel fait le jeu, et «&nbsp;🤖 Bip&nbsp;» passait pour un bot.",
+      },
+      {
+        kind: "correctif",
+        text: "**Un signalement vient de qui a joué la question.** Il suffisait d’un identifiant de partie au bon format&nbsp;: des signalements fabriqués en nombre auraient fait sortir les vrais de la liste de l’équipe. La question doit maintenant avoir été posée dans une partie de qui signale, et une personne en pose au plus cinquante par jour. Si le serveur refuse, le drapeau «&nbsp;Signalée&nbsp;» retombe au lieu de rester levé.",
+      },
+      {
+        kind: "correctif",
+        text: "**Les comptes de démonstration ont un quota de créations.** Leur mot de passe, confié à qui teste, suffisait à créer en boucle des Battle Royale à quarante-neuf bots — de quoi épuiser la base de jeu en une journée. Une identité d’invité crée maintenant au plus dix parties par heure, et une adresse quarante&nbsp;; au-delà, l’écran le dit. Les comptes nommés n’ont pas de quota.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **les rapports d’erreur d’un navigateur sont limités** à soixante en dix minutes par adresse. Et toutes ces limites cèdent si la base ne répond pas&nbsp;: refuser toutes les connexions parce qu’un compteur est muet fermerait le jeu à tout le monde.",
+      },
+    ],
+  },
+  {
     version: "0.53.6",
     date: "2026-10-04",
     heure: "14:55",

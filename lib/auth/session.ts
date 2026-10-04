@@ -1,5 +1,6 @@
 import { randomBytes, scryptSync, timingSafeEqual, createHmac } from "node:crypto";
 import { cookies } from "next/headers";
+import { DEMO_LOGIN_USERNAME, isDemoUsername } from "@/lib/auth/demo";
 
 /**
  * Fixed roster of accounts (2 people, no signup flow) — configured entirely
@@ -13,16 +14,22 @@ export interface AuthUser {
   passwordHash: string;
   dbUrl: string;
   dbToken: string;
+  /**
+   * Monter ce nombre déconnecte ce compte, et lui seul : il est signé dans le
+   * cookie, et un cookie d'une autre version est refusé. Absent, il vaut 0 —
+   * les cookies émis avant qu'il n'existe restent donc bons.
+   */
+  version?: number;
 }
 
-let cachedUsers: AuthUser[] | null = null;
+/** Relu quand la variable change : un test, ou un roster réglé sans redémarrer. */
+let cachedUsers: { brut: string; comptes: AuthUser[] } | null = null;
 
 export function getAuthUsers(): AuthUser[] {
-  if (cachedUsers) return cachedUsers;
   const raw = process.env.AUTH_USERS;
   if (!raw) throw new Error("AUTH_USERS env var is not set");
-  cachedUsers = JSON.parse(raw) as AuthUser[];
-  return cachedUsers;
+  if (cachedUsers?.brut !== raw) cachedUsers = { brut: raw, comptes: JSON.parse(raw) as AuthUser[] };
+  return cachedUsers.comptes;
 }
 
 /**
@@ -69,10 +76,28 @@ export function verifyPassword(password: string, stored: string): boolean {
 
 export const SESSION_COOKIE_NAME = "session";
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 90; // 90 days — 2 known people, not worth re-logging-in often
+/**
+ * Une semaine pour une identité de démonstration : elle naît à la connexion
+ * et ne sert qu'à essayer le jeu. Quatre-vingt-dix jours, c'était un cookie
+ * qui survivait trois mois à un mot de passe changé.
+ */
+const SESSION_DEMO_TTL_MS = 1000 * 60 * 60 * 24 * 7;
+
+/** Combien de temps vit une session ouverte sous ce nom — le cookie suit. */
+export function dureeDeSessionMs(username: string): number {
+  return isDemoUsername(username) ? SESSION_DEMO_TTL_MS : SESSION_TTL_MS;
+}
+
+/** L'entrée du roster dont une session dépend : « demo » pour toutes les identités de démonstration. */
+function compteDeSession(username: string): AuthUser | undefined {
+  return findUser(isDemoUsername(username) ? DEMO_LOGIN_USERNAME : username);
+}
 
 interface SessionPayload {
   username: string;
   exp: number;
+  /** La version du compte à l'émission — voir AuthUser.version. */
+  v?: number;
 }
 
 function sign(payload: string): string {
@@ -82,7 +107,11 @@ function sign(payload: string): string {
 }
 
 export function createSessionToken(username: string): string {
-  const payload: SessionPayload = { username, exp: Date.now() + SESSION_TTL_MS };
+  const payload: SessionPayload = {
+    username,
+    exp: Date.now() + dureeDeSessionMs(username),
+    v: compteDeSession(username)?.version ?? 0,
+  };
   const encoded = Buffer.from(JSON.stringify(payload)).toString("base64url");
   return `${encoded}.${sign(encoded)}`;
 }
@@ -100,6 +129,13 @@ export function verifySessionToken(token: string | undefined): SessionPayload | 
   try {
     const payload = JSON.parse(Buffer.from(encoded, "base64url").toString()) as SessionPayload;
     if (typeof payload.username !== "string" || payload.exp < Date.now()) return null;
+    // Le compte doit être encore là, à la même version. Seuls la signature et
+    // l'échéance comptaient : retirer « demo » du roster, ou changer son mot
+    // de passe, laissait les cookies déjà émis valables quatre-vingt-dix
+    // jours, et il fallait changer AUTH_SECRET — déconnecter tout le monde —
+    // pour en couper un.
+    const compte = compteDeSession(payload.username);
+    if (!compte || (payload.v ?? 0) !== (compte.version ?? 0)) return null;
     return payload;
   } catch {
     return null;

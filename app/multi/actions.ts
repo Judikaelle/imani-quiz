@@ -1,5 +1,6 @@
 "use server";
 
+import { headers } from "next/headers";
 import { getSessionUsername } from "@/lib/auth/session";
 import { avancerReveal, miserMulti, repondreMulti } from "@/lib/multi/jeu";
 import {
@@ -15,6 +16,8 @@ import {
   retirerBot,
 } from "@/lib/multi/salle";
 import type { Confidence } from "@/lib/quiz/confidence";
+import { adresseDe } from "@/lib/securite/limites";
+import { refusDeCreation } from "@/lib/securite/quota";
 
 async function requireUsername(): Promise<string> {
   const username = await getSessionUsername();
@@ -22,8 +25,12 @@ async function requireUsername(): Promise<string> {
   return username;
 }
 
-export async function creerPartieAction(options?: CreerPartieOptions) {
-  return creerPartie(await requireUsername(), options);
+/** Un refus du quota de création, que l'écran affiche tel quel — voir lib/securite/quota.ts. */
+export async function creerPartieAction(options?: CreerPartieOptions): Promise<{ id: string; code: string } | { refus: string }> {
+  const username = await requireUsername();
+  const refus = await refusDeCreation(username, adresseDe(await headers()));
+  if (refus) return { refus };
+  return creerPartie(username, options);
 }
 
 /** Avec un code, cette salle-là ; sans, le dernier salon qui attend. */

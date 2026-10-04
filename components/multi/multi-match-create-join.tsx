@@ -68,7 +68,7 @@ export function MultiMatchCreatePanel({ themes, format }: { themes: ThemeWithCou
     setError(null);
     startTransition(async () => {
       try {
-        const { id } = await creerPartieMatchAction({
+        const cree = await creerPartieMatchAction({
           maxRounds,
           roundQuestions,
           timerSeconds,
@@ -76,6 +76,13 @@ export function MultiMatchCreatePanel({ themes, format }: { themes: ThemeWithCou
           themeMode,
           themes: Array.from({ length: maxRounds }, (_, i) => roundThemes[i] ?? RANDOM_THEME),
         });
+        if ("refus" in cree) {
+          // Le quota des comptes de démonstration (lib/securite/quota.ts) :
+          // un refus qui se dit, pas une panne.
+          setError(cree.refus);
+          return;
+        }
+        const { id } = cree;
         router.push(`/multi/match/${id}`, { transitionTypes: [NAV_FORWARD] });
       } catch {
         setError("Aucune question disponible pour la manche 1 — essaie un autre réglage.");

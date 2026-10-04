@@ -1,6 +1,9 @@
 "use server";
 
+import { headers } from "next/headers";
 import { getSessionUsername } from "@/lib/auth/session";
+import { adresseDe } from "@/lib/securite/limites";
+import { refusDeCreation } from "@/lib/securite/quota";
 import {
   abandonDuelMatch,
   createDuelMatch,
@@ -18,6 +21,9 @@ async function requireUsername(): Promise<string> {
 
 export async function createDuelMatchAction(options: CreateDuelMatchOptions) {
   const username = await requireUsername();
+  // Voir lib/securite/quota.ts : un refus que l'écran affiche tel quel.
+  const refus = await refusDeCreation(username, adresseDe(await headers()));
+  if (refus) return { refus };
   return createDuelMatch(username, options);
 }
 
