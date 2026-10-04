@@ -82,9 +82,13 @@ export async function repondreMulti(
   if (!choixRecevable(question, choice)) return false;
   const limitMs = questionTimerSeconds(question, p) * 1000;
   const elapsedMs = recuMs - p.questionStartedAt.getTime();
-  // La royale ferme au chrono ; le classique reste jouable pendant la saignée,
-  // jusqu'au bout de la grâce — voir propositionRecevable.
-  if (p.modeDeJeu === "royale" ? elapsedMs > limitMs : !propositionRecevable(elapsedMs, limitMs)) return false;
+  // La royale ferme au chrono, tolérance d'arrivée comprise, et sur la règle
+  // même qui ferme la question : rien n'est accepté sur une question close,
+  // rien n'est refusé tant qu'elle ne l'est pas. Le classique reste jouable
+  // pendant la saignée, jusqu'au bout de la grâce — voir propositionRecevable.
+  if (p.modeDeJeu === "royale" ? questionCloseRoyale(elapsedMs, limitMs) : !propositionRecevable(elapsedMs, limitMs)) {
+    return false;
+  }
   // LA ROYALE REFUSE TOUT ÉCOULÉ NÉGATIF, et elle seule.
   //
   // Un écoulé négatif est une convention assumée du dépôt — voir

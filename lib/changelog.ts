@@ -144,6 +144,27 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.53.10",
+    date: "2026-10-04",
+    heure: "17:31",
+    pousseur: "Pierre",
+    title: "Un dixième de seconde de tolérance en Battle Royale",
+    entries: [
+      {
+        kind: "changement",
+        text: "**En Battle Royale, une réponse arrivée jusqu’à un dixième de seconde après la fin du chrono compte encore.** L’écran suit le chrono du serveur avec le retard du réseau, si bien qu’un clic donné dans les temps pouvait arriver trop tard&nbsp;: refusé, et une vie perdue. La question ne se ferme qu’une fois ce dixième passé, pour qu’une réponse acceptée ne puisse plus coûter de vie. Le temps retenu, lui, ne dépasse jamais le chrono.",
+      },
+      {
+        kind: "changement",
+        text: "**Seules les parties de Pierre partent dans les statistiques de Hyphe.** La base de Hyphe est la sienne, et ses tables ne disent pas qui a répondu&nbsp;: les parties de Tony y comptaient comme si Pierre les avait jouées. Les autres comptes n’y envoient plus rien&nbsp;; leurs parties restent entières dans le jeu, Statistiques comprises.",
+      },
+      {
+        kind: "correctif",
+        text: "Outillage&nbsp;: **la version de Node est écrite.** C’est la 24, celle que sert Vercel&nbsp;: `package.json` la déclare, `.nvmrc` la donne aux postes, et les types de Node la décrivent — ils décrivaient la 20. Un test les garde d’accord.",
+      },
+    ],
+  },
+  {
     version: "0.53.9",
     date: "2026-10-04",
     heure: "15:53",

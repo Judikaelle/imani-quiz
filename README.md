@@ -26,7 +26,9 @@ phase gameplay — rien de tout cela n'est implémenté.
 | Tests | `node:test` via `tsx` — logique pure, plus le moteur de duel sur une base SQLite jetable |
 | Hébergement | Vercel |
 
-Node ≥ 20.9 requis par Next 16.
+Node 24, comme la production : `package.json` le déclare (`engines`), `.nvmrc`
+le donne à nvm ou fnm. Vercel lit ce champ avant son propre réglage — le
+changer change la version servie.
 
 ## Démarrage rapide
 
@@ -92,7 +94,7 @@ accès si elle manque. Voir [`.env.example`](.env.example) pour le détail.
 
 | Variable | Rôle |
 |---|---|
-| `TURSO_DATABASE_URL` | Base de **contenu** (questions, documents) — lue, et Tricky Quiz n'y écrit que les statistiques de séance (`quiz_session`, `quiz_attempt`). |
+| `TURSO_DATABASE_URL` | Base de **contenu** (questions, documents) — lue, et Tricky Quiz n'y écrit que les statistiques de séance de Pierre (`quiz_session`, `quiz_attempt`) : la base est la sienne, et ces tables ne disent pas qui a répondu. |
 | `TURSO_AUTH_TOKEN` | Jeton Turso du contenu. Vide pour un fichier local. |
 | `TURSO_DUEL_DATABASE_URL` | Base de **jeu** (duel_*), écrite et migrée par Tricky Quiz. Vide = repli sur la base de contenu, si c'est un fichier local ; refusé sinon. |
 | `TURSO_DUEL_AUTH_TOKEN` | Jeton Turso du jeu. À défaut, celui du contenu est réutilisé. |
@@ -293,7 +295,7 @@ d'écrire** :
 | Base | Tables | Régime |
 |---|---|---|
 | Jeu | celles de [`lib/db/duel-schema.ts`](lib/db/duel-schema.ts) : `duel_*`, `partie*`, `solo_*`, `app_error`, `stats_envoyees`, `question_signalement`, `tentative` | écrite et migrée par Tricky Quiz seul |
-| Contenu | `quiz_question`, `document`, `document_type`, `entity_type` | appartient à Hyphe — lue, jamais migrée d'ici ; Tricky Quiz y écrit `quiz_session` et `quiz_attempt`, rien d'autre |
+| Contenu | `quiz_question`, `document`, `document_type`, `entity_type` | appartient à Hyphe — lue, jamais migrée d'ici ; Tricky Quiz y écrit `quiz_session` et `quiz_attempt` pour les parties de Pierre, rien d'autre |
 
 Ce découpage est possible parce qu'**aucune jointure ne traverse les deux
 domaines** (les trois du code partent toutes de `quiz_question`) et qu'aucune

@@ -17,6 +17,7 @@ import {
   gigueDeCharniere,
   MARGE_DE_CHARNIERE_MS,
   PASSAGE_D_ENTREE_MS,
+  questionCloseRoyale,
   type RangDeRoyale,
   REPLI_D_ARBITRAGE_ROYALE_MS,
   vainqueursRoyale,
@@ -318,6 +319,11 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
       // des charnières sonde immédiatement à chaque retour d'onglet visible et
       // à chaque retour de réseau, donc le cas est ordinaire, pas théorique.
       //
+      // « Due » se lit sur la règle qui ferme la question, tolérance d'arrivée
+      // comprise : un demandeur arrivé dans ce dixième de seconde n'a rien à
+      // arbitrer non plus, et le repli l'aurait renvoyé quatre secondes plus
+      // tard au lieu de deux cents millisecondes.
+      //
       // Passé l'échéance, viser la charnière rendrait un délai négatif, que le
       // plancher du client remonterait à cent millisecondes. C'est le repli
       // qu'on rend alors, décroissant à mesure qu'il approche — le `max` en
@@ -328,7 +334,7 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
       // plus ici.
       dansMs: Math.min(
         plafondDansMs,
-        elapsedMs < limitMs
+        !questionCloseRoyale(elapsedMs, limitMs)
           ? limitMs + MARGE_DE_CHARNIERE_MS + gigue - elapsedMs
           : Math.max(MARGE_DE_CHARNIERE_MS, limitMs + REPLI_D_ARBITRAGE_ROYALE_MS + gigue - elapsedMs),
       ),

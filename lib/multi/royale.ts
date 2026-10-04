@@ -200,7 +200,35 @@ export function classementRoyale(joueurs: JoueurRoyale[], elimineAuTour: Map<str
 }
 
 /**
+ * Ce qu'une réponse de royale peut arriver en retard sur le chrono, et
+ * compter encore.
+ *
+ * Le chrono est celui du serveur, et l'écran le suit en retard de la latence
+ * descendante : il ancre l'écoulé servi sur l'heure où la charge lui arrive.
+ * Un clic donné dans les temps, à l'écran, voyage ensuite jusqu'au serveur —
+ * et la fin de ce trajet suffisait à le faire refuser. En royale, ce refus
+ * coûte une vie.
+ *
+ * Cent millisecondes, et pas davantage : la question ne se ferme qu'une fois
+ * cette fenêtre passée (questionCloseRoyale), et le meneur ne vient la fermer
+ * qu'à sa charnière, MARGE_DE_CHARNIERE_MS après l'échéance. Il reste donc
+ * deux cents millisecondes, plus son propre trajet et ses lectures, pour
+ * qu'une réponse acceptée au bord de la fenêtre finisse de s'écrire avant le
+ * décompte des vies. Élargir rognerait cette marge-là — et ferait perdre une
+ * vie à quelqu'un qui se voit répondre juste.
+ *
+ * Décidé le 4 octobre 2026. Le temps retenu, lui, ne dépasse jamais le
+ * chrono : la tolérance rattrape le trajet, elle n'allonge pas la question.
+ */
+export const TOLERANCE_D_ARRIVEE_MS = 100;
+
+/**
  * Une question de royale est-elle close ?
+ *
+ * Quand plus aucune réponse ne peut y être acceptée : passé le chrono et la
+ * tolérance d'arrivée. `repondreMulti` refuse sur cette même règle, si bien
+ * qu'aucune réponse n'est acceptée sur une question close, et qu'aucune
+ * question ne se ferme pendant qu'une réponse peut encore y entrer.
  *
  * Au chrono, et à rien d'autre. Ni la grâce de quarante-cinq secondes — elle
  * est faite pour laisser poser une certitude, et la royale n'en mise pas — ni
@@ -217,7 +245,7 @@ export function classementRoyale(joueurs: JoueurRoyale[], elimineAuTour: Map<str
  * au réseau.
  */
 export function questionCloseRoyale(elapsedMs: number, limitMs: number): boolean {
-  return elapsedMs >= limitMs;
+  return elapsedMs > limitMs + TOLERANCE_D_ARRIVEE_MS;
 }
 
 /**
@@ -441,23 +469,20 @@ export function dureeDuBalayage(aBalayer: number): number {
  * millisecondes couvrent l'écriture du meneur, pas le voyage.
  *
  * Elles font aussi tenir les deux frontières à distance l'une de l'autre.
- * Depuis l'étape 1, `arbitrerPartie` ferme à `elapsedMs >= limitMs` et
- * `repondreMulti` accepte à `elapsedMs <= limitMs` : sans écart entre les deux,
- * un client qui vise l'échéance pile atterrirait sur le bord où l'arbitre a
- * déjà tranché. Ces trois cents millisecondes garantissent que l'arbitre n'est
- * sollicité qu'après l'échéance, jamais dessus — une réponse acceptée au bord
- * de la fenêtre, dont l'écriture est encore en cours au moment où le serveur a
- * dit oui, garde donc cette marge, plus le retard propre du meneur, pour se
- * terminer avant que quiconque n'arbitre. (Le clic au buzzer, lui, est perdu
- * plus tôt et pour une autre raison : `repondreMulti` rejette déjà tout
- * `elapsedMs > limitMs`, avant même qu'une course à l'arbitrage existe.)
+ * `repondreMulti` accepte et `arbitrerPartie` ferme sur la même règle,
+ * questionCloseRoyale — l'échéance plus TOLERANCE_D_ARRIVEE_MS : sans écart
+ * entre cette frontière et la charnière, un client qui la viserait pile
+ * atterrirait sur le bord où l'arbitre tranche. La charnière tombe donc
+ * deux cents millisecondes après la fin de la tolérance — une réponse
+ * acceptée au bord de la fenêtre, dont l'écriture est encore en cours au
+ * moment où le serveur a dit oui, garde cette marge, plus le retard propre du
+ * meneur, pour se terminer avant que quiconque n'arbitre. Un test garde la
+ * charnière au-delà de la tolérance.
  *
  * Ce que ça ne referme pas : l'insert qui atterrit après que l'arbitre a relu
- * les verdicts. Aucune marge côté serveur ne peut combler ce cas-là : élargir
- * la grâce d'acceptation de `repondreMulti` chevaucherait la fenêtre
- * d'arbitrage elle-même, et ferait perdre une vie à quelqu'un qui se voit
- * répondre juste. C'est l'écran de l'étape 3 qui devra fermer les propositions
- * un souffle avant l'heure, pas ce fichier.
+ * les verdicts. Aucune marge côté serveur ne le comble entièrement — c'est
+ * pourquoi la tolérance reste courte, et pourquoi l'écran ferme aussi les
+ * propositions un souffle avant l'heure.
  */
 export const MARGE_DE_CHARNIERE_MS = 300;
 

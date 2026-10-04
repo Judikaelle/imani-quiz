@@ -88,9 +88,11 @@ sur l'offre gratuite (`npm run sauvegarde` avant toute opération risquée).
 
 Tricky Quiz ne migre **que** la base de jeu. La base de contenu appartient à
 Hyphe, l'application sœur : Tricky Quiz la lit, et n'y écrit que les
-statistiques de séance (`quiz_session`, `quiz_attempt`, voir
-[`lib/stats/envoi.ts`](lib/stats/envoi.ts)). Un jeton en lecture seule
-couperait cet envoi, sans un mot.
+statistiques de séance de Pierre (`quiz_session`, `quiz_attempt`, voir
+[`lib/stats/envoi.ts`](lib/stats/envoi.ts)). La base est la sienne et ces
+tables ne disent pas qui a répondu : les parties des autres comptes n'y
+partent pas, depuis le 4 octobre 2026. Un jeton en lecture seule couperait
+cet envoi, sans un mot.
 
 **La base des parcours se migre toute seule, et c'est récent.** Elle est
 jetable, donc personne ne pense à elle : on change le schéma, on lance les
