@@ -226,7 +226,7 @@ export function DuelMatchCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
         </PorteDeJeu>
         <PorteContreLeBot note="Tout de suite, sans attendre personne." enCours={pending} onClick={() => create(true)} />
       </div>
-      {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
+      {error && <p className="mt-2 text-xs" style={{ color: "var(--candy-lose-texte)" }}>{error}</p>}
     </div>
   );
 }
@@ -284,7 +284,7 @@ export function DuelMatchJoinPanel() {
       {/* Sans code, on rejoint les derniers Playoffs en attente — dit ici
           plutôt qu'en titre, puisque c'est le repli et non le geste. */}
       <p className="mt-2 text-xs text-muted-foreground">Sans code, tu rejoins les derniers Playoffs en attente.</p>
-      {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
+      {error && <p className="mt-2 text-xs" style={{ color: "var(--candy-lose-texte)" }}>{error}</p>}
     </div>
   );
 }

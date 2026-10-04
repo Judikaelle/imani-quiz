@@ -7,6 +7,7 @@ import { abandonDuelMatchAction } from "@/app/duel/match/actions";
 import { quitterPartieAction } from "@/app/multi/actions";
 import { quitterPartieMatchAction } from "@/app/multi/match/actions";
 import { IconBack, IconCompress, IconExpand, IconHome, IconVolume } from "@/components/ui/icons";
+import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
 import { readMaster, useMasterVolume, writeMaster } from "@/lib/audio";
 import { registerAdjustable } from "@/lib/gamepad/adjustable-registry";
 import { useConsequenceDuDepart, usePartieEnCours } from "@/lib/nav/partie";
@@ -50,6 +51,12 @@ export function SystemBar() {
   const master = useMasterVolume();
   const fullscreen = useIsFullscreen();
   const [aConfirmer, setAConfirmer] = useState<string | null>(null);
+  // La confirmation promet, par `aria-modal`, que rien n'existe derrière elle :
+  // un Tab en sortait pourtant vers les propositions de la question, qu'on ne
+  // voit pas, et la refermer laissait le focus sur <body>. Même piège que le
+  // menu de pause.
+  const confirmation = useRef<HTMLDivElement>(null);
+  usePiegeAFocus(confirmation, aConfirmer !== null);
   const adjustId = useId();
   // Le niveau d'avant la coupure, pour que rétablir le son rende celui qu'on
   // avait choisi et non une valeur arbitraire.
@@ -182,7 +189,13 @@ export function SystemBar() {
       </div>
 
       {aConfirmer && (
-        <div role="alertdialog" aria-modal="true" aria-labelledby="titre-abandon" className="fixed inset-0 z-[60] grid place-items-center bg-black/70 px-6">
+        <div
+          ref={confirmation}
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="titre-abandon"
+          className="fixed inset-0 z-[60] grid place-items-center bg-black/70 px-6"
+        >
           <div className="candy-card max-w-md p-8 text-center">
             <p id="titre-abandon" className="candy-title mb-2 text-3xl">Quitter la partie ?</p>
             <p className="mb-7 text-sm text-muted-foreground">

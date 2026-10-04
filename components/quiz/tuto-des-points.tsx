@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
 import { DUEL_POINTS_BASE, SAIGNEE_INTERVAL_MS } from "@/lib/duel/scoring";
 import { CroixDeFermeture } from "@/components/ui/croix-de-fermeture";
 import { echelleDeCertitude, paliersDeSaignee, questionRatee, termesDuBareme } from "@/lib/duel/tuto";
@@ -161,6 +163,10 @@ const PAGES = [
 export function TutoDesPoints() {
   const [ouvert, setOuvert] = useState(false);
   const [page, setPage] = useState(0);
+  // `aria-modal` promet que rien n'existe derrière : la tabulation ressortait
+  // pourtant vers « Lancer la partie », caché sous le voile.
+  const boite = useRef<HTMLDivElement>(null);
+  usePiegeAFocus(boite, ouvert);
 
   // Échap referme, comme toute fenêtre du jeu.
   useEffect(() => {
@@ -200,55 +206,66 @@ export function TutoDesPoints() {
         Comment on marque des points
       </button>
 
-      {ouvert && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="titre-tuto"
-          className="fixed inset-0 z-[60] grid place-items-center bg-black/70 px-4 py-6"
-        >
-          <div className="candy-card flex max-h-full w-full max-w-xl flex-col overflow-y-auto p-6 text-left">
-            <div className="mb-1 flex items-start justify-between gap-4">
-              <p className="text-[0.6rem] font-black uppercase tracking-widest text-muted-foreground">
-                Comment on marque des points — {page + 1} sur {PAGES.length}
-              </p>
-              <CroixDeFermeture onFermer={() => setOuvert(false)} />
-            </div>
-            <h2 id="titre-tuto" className="candy-title mb-3 text-4xl" style={{ color: "var(--candy-gold)" }}>
-              {PAGES[page].titre}
-            </h2>
-
-            <Corps />
-
-            <div className="mt-6 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-1.5" aria-hidden="true">
-                {PAGES.map((p, i) => (
-                  <span
-                    key={p.titre}
-                    className={`h-1.5 rounded-full transition-all ${i === page ? "w-5 bg-foreground" : "w-2 bg-border"}`}
-                  />
-                ))}
+      {/* RENDUE DANS <body>, ET NON SUR PLACE. Le bouton vit dans des écrans
+          posés en `relative z-10` — le salon, le menu du duel —, et ce
+          conteneur bornait la fenêtre : son z-60 n'y valait qu'à l'intérieur,
+          si bien que la barre système, les stickers et la légende de la
+          manette passaient par-dessus le voile, et restaient cliquables. */}
+      {ouvert &&
+        createPortal(
+          <div
+            ref={boite}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titre-tuto"
+            className="fixed inset-0 z-[60] grid place-items-center bg-black/70 px-4 py-6"
+          >
+            <div className="candy-card flex max-h-full w-full max-w-xl flex-col overflow-y-auto p-6 text-left">
+              <div className="mb-1 flex items-start justify-between gap-4">
+                <p className="text-[0.6rem] font-black uppercase tracking-widest text-muted-foreground">
+                  Comment on marque des points — {page + 1} sur {PAGES.length}
+                </p>
+                <CroixDeFermeture onFermer={() => setOuvert(false)} />
               </div>
-              <div className="flex gap-2">
-                {page > 0 && (
-                  <button type="button" onClick={() => setPage(page - 1)} className="candy-btn bg-card px-4 py-2 text-xs">
-                    ‹ Retour
+              <h2 id="titre-tuto" className="candy-title mb-3 text-4xl" style={{ color: "var(--candy-gold)" }}>
+                {PAGES[page].titre}
+              </h2>
+
+              <Corps />
+
+              <div className="mt-6 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  {PAGES.map((p, i) => (
+                    <span
+                      key={p.titre}
+                      className={`h-1.5 rounded-full transition-all ${i === page ? "w-5 bg-foreground" : "w-2 bg-border"}`}
+                    />
+                  ))}
+                </div>
+                <div className="flex gap-2">
+                  {page > 0 && (
+                    <button type="button" onClick={() => setPage(page - 1)} className="candy-btn bg-card px-4 py-2 text-xs">
+                      ‹ Retour
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    data-gamepad-default=""
+                    // Le focus entre dans la fenêtre à l'ouverture : il restait
+                    // sur le bouton qui l'avait ouverte, derrière le voile.
+                    autoFocus
+                    onClick={() => (page === PAGES.length - 1 ? setOuvert(false) : setPage(page + 1))}
+                    className="candy-btn px-5 py-2 text-xs text-white"
+                    style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
+                  >
+                    {page === PAGES.length - 1 ? "J'ai compris" : "Suivant ›"}
                   </button>
-                )}
-                <button
-                  type="button"
-                  data-gamepad-default=""
-                  onClick={() => (page === PAGES.length - 1 ? setOuvert(false) : setPage(page + 1))}
-                  className="candy-btn px-5 py-2 text-xs text-white"
-                  style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
-                >
-                  {page === PAGES.length - 1 ? "J'ai compris" : "Suivant ›"}
-                </button>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </>
   );
 }

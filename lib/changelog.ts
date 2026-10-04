@@ -144,6 +144,27 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.53.8",
+    date: "2026-10-04",
+    heure: "15:34",
+    pousseur: "Pierre",
+    title: "Des fenêtres qui gardent le clavier, et des fonds clairs lisibles",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Les fenêtres retiennent le focus au clavier.** La confirmation «&nbsp;Quitter la partie&nbsp;?&nbsp;» et le tuto «&nbsp;Comment on marque des points&nbsp;» laissaient la tabulation ressortir vers la page cachée derrière — des propositions qu’on ne voit pas, un «&nbsp;Lancer la partie&nbsp;» sous le voile. La tabulation boucle maintenant dans la fenêtre, et le focus revient d’où il venait à la fermeture. Le tuto pose aussi son focus à l’ouverture&nbsp;: il restait sur le bouton qui l’avait ouvert.",
+      },
+      {
+        kind: "correctif",
+        text: "**Le tuto des points passe au-dessus de tout.** Il était dessiné à l’intérieur de l’écran qui l’ouvrait, si bien que la barre système, les stickers et la légende de la manette passaient par-dessus son voile, et restaient cliquables&nbsp;: un clic sur Menu quittait l’écran, le tuto encore ouvert.",
+      },
+      {
+        kind: "correctif",
+        text: "**Sur les fonds clairs, les petits textes rouges et verts se lisent.** Les messages d’erreur des écrans de création, «&nbsp;prochain&nbsp;: −3&nbsp;» et «&nbsp;2 sorties&nbsp;» tombaient sous 3:1 sur Guimauve, Papier et Ciel&nbsp;; ils passent à au moins 4,5:1. Et les couleurs prévues pour un fond sombre ne s’appliquent plus sur un fond clair&nbsp;: le jeu les posait partout, le vert d’un «&nbsp;juste&nbsp;» à 1,9:1 sur une carte blanche.",
+      },
+    ],
+  },
+  {
     version: "0.53.7",
     date: "2026-10-04",
     heure: "15:16",
