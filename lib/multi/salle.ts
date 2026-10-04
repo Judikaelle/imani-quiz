@@ -194,9 +194,8 @@ const SALONS_REGARDES = 20;
  *
  * Sans ce filtre, « Rejoindre » d'un champ vide pouvait asseoir quelqu'un
  * dans une royale à cinquante en venant de l'écran du Multijoueur classique
- * — et l'inverse. `mode` par défaut à `classique` : c'est le seul que sert
- * l'écran actuel, la royale n'ayant pas encore le sien (voir la tranche qui
- * l'ajoutera).
+ * — et l'inverse. `mode` par défaut à `classique` : c'est celui de l'écran du
+ * Multijoueur ; celui de la royale passe le sien.
  *
  * Même cloison que le duel entre comptes de démonstration et comptes réels :
  * une démonstration ne tombe jamais dans la partie de vrais joueurs.

@@ -1,6 +1,5 @@
-import { and, desc, eq } from "drizzle-orm";
-import { duelAnswer, duelSession, soloAnswer, soloSession } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
+import { reponsesDe } from "@/lib/stats/reponses";
 
 /**
  * Ce qui tient, et ce qui ne tient pas encore.
@@ -88,33 +87,13 @@ export function compterRetenues(enDuel: readonly Rencontre[], enSolo: readonly R
   return compte;
 }
 
-/** Ce que ce joueur retient, duel et entraînement confondus. */
+/**
+ * Ce que ce joueur retient, tous modes confondus — duel, parties à plusieurs
+ * et entraînement : c'est la personne qui apprend, pas le mode de jeu. Les
+ * parties à plusieurs n'y comptaient pas, alors que le menu ne propose plus
+ * qu'elles. Voir reponsesDe.
+ */
 export async function lireRetenues(username: string): Promise<Retenues> {
-  const db = getDuelDb();
-
-  // Trié sur la clé auto-incrémentée et non sur createdAt, pour la raison
-  // dite plus haut : à la seconde près, la date ne départage rien.
-  //
-  // Sans les parties du debug, comme « Mes erreurs » (lib/duel/history.ts) :
-  // ce sont des essais, pas des souvenirs. Sans la jointure, chaque question
-  // jouée au debug comptait comme vue, et une erreur fabriquée « résistait ».
-  const enDuel = await db
-    .select({ questionId: duelAnswer.questionId, correct: duelAnswer.correct, quand: duelAnswer.createdAt })
-    .from(duelAnswer)
-    .innerJoin(duelSession, eq(duelSession.id, duelAnswer.duelSessionId))
-    .where(and(eq(duelAnswer.username, username), eq(duelSession.debug, false)))
-    .orderBy(desc(duelAnswer.id))
-    .all();
-
-  // La table des réponses d'entraînement ne porte pas le nom du joueur — il
-  // est sur la séance — d'où la jointure.
-  const enSolo = await db
-    .select({ questionId: soloAnswer.questionId, correct: soloAnswer.correct, quand: soloAnswer.createdAt })
-    .from(soloAnswer)
-    .innerJoin(soloSession, eq(soloSession.id, soloAnswer.soloSessionId))
-    .where(eq(soloSession.username, username))
-    .orderBy(desc(soloAnswer.id))
-    .all();
-
-  return compterRetenues(enDuel, enSolo);
+  const rencontres = (await reponsesDe(getDuelDb(), username)).map(({ questionId, correct, quand }) => ({ questionId, correct, quand }));
+  return compterRetenues(rencontres, []);
 }

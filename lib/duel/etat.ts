@@ -314,11 +314,6 @@ export async function readDuelState(
 }
 
 /**
- * Arbitre puis lit — ce que faisait l'ancienne fonction unique, et ce que la
- * route de sondage veut toujours. Conservée pour que les appelants n'aient
- * pas à connaître la séparation.
- */
-/**
  * Ce qu'une lecture de salle peut donner.
  *
  * Trois cas, et l'appelant n'a qu'à les traduire en codes de réponse : la
@@ -362,6 +357,11 @@ export async function etatPourLecteur(
   return etat ? { quoi: "etat", etat } : { quoi: "introuvable" };
 }
 
+/**
+ * Arbitre puis lit — ce que faisait l'ancienne fonction unique, et ce que la
+ * route de sondage veut toujours. Conservée pour que les appelants n'aient
+ * pas à connaître la séparation.
+ */
 export async function getDuelState(
   duelId: string,
   viewerUsername: string,

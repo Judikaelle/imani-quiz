@@ -42,10 +42,6 @@ const ECRANS_MENU = new Set(["/duel/match", "/duel/stats", "/duel/erreurs", "/mu
 export const estSalleDuel = (pathname: string) => /^\/duel\/[^/]+$/.test(pathname) && !ECRANS_MENU.has(pathname);
 const estSalleMatch = (pathname: string) => /^\/duel\/match\/[^/]+$/.test(pathname);
 /**
- * Une séance d'entraînement : /solo/<id>, mais pas son bilan, qui vit une
- * adresse plus loin et ne s'abandonne pas — il n'y a plus rien à quitter.
- */
-/**
  * Une salle de partie à plusieurs : /multi/<id>, mais pas /multi/match, qui
  * a la même forme sans en être une — même exception que /duel/match pour
  * estSalleDuel, voir ECRANS_MENU.
@@ -62,6 +58,10 @@ export const estSalleMatchMulti = (pathname: string) => /^\/multi\/match\/[^/]+$
  * fonctions qui suivent, et rien d'autre ne le rappelle que routes.test.ts.
  */
 export const estSalleRoyale = (pathname: string) => /^\/royale\/[^/]+$/.test(pathname);
+/**
+ * Une séance d'entraînement : /solo/<id>, mais pas son bilan, qui vit une
+ * adresse plus loin et ne s'abandonne pas — il n'y a plus rien à quitter.
+ */
 export const estSeanceSolo = (pathname: string) => /^\/solo\/[^/]+$/.test(pathname);
 
 /**
