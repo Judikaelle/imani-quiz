@@ -7,9 +7,11 @@ import type { ChargeDeRoyale, ReponseDeRoyale, ResolutionDeTour, SortDeJoueur } 
 import { CADENCE_DU_SALON_MS, dureeDuBalayage, gigueDeCharniere, prochainDelaiDeRoyale } from "@/lib/multi/royale";
 import { delaiDeCharniere } from "@/lib/reseau/charnieres";
 import { DELAI_MAX_MS } from "@/lib/reseau/sondage";
+import { consequenceDuDepart } from "@/lib/multi/regles";
 import {
   ancreDeRoyale,
   CLE_DE_FIN_DE_ROYALE,
+  deboutSiJePars,
   type EcranDeRoyale,
   ecranDeRoyale,
   effetDeLaCharge,
@@ -529,6 +531,33 @@ describe("tableDeRoyale", () => {
     assert.equal(table.grille.length, 3);
     assert.equal(table.enLice, 1);
     assert.equal(table.mesVies, 1);
+  });
+});
+
+describe("deboutSiJePars", () => {
+  it("ne compte que les survivants : une éliminée regarde, elle ne tient pas la partie", () => {
+    // Le défaut que la confirmation de départ aurait montré en s'allumant : à
+    // trois dont une éliminée, partir laisse UNE personne debout, et
+    // quitterPartie la couronne. Compter les présents annonçait « elle continue
+    // sans toi ».
+    const etat = etatMinimal({
+      joueurs: [
+        joueurVu({ username: "zoe" }),
+        joueurVu({ username: "tony", vies: 1 }),
+        joueurVu({ username: "regarde", vies: 0, elimine: true }),
+        joueurVu({ username: "parti", abandonne: true }),
+      ],
+    });
+    const debout = deboutSiJePars(tableDeRoyale(etat, null, "zoe").grille, "zoe");
+    assert.deepEqual(debout, ["tony"]);
+    assert.match(consequenceDuDepart("playing", false, debout, "royale"), /s'arrêtera/);
+  });
+
+  it("lit les vies d'après le tour : qui vient de tomber ne tient plus debout", () => {
+    const resolution = resolutionMinimale({
+      sorts: [sort({ username: "zoe" }), sort({ username: "tombe", viesAvant: 1, viesApres: 0, elimineIci: true })],
+    });
+    assert.deepEqual(deboutSiJePars(tableDeRoyale(null, resolution, "zoe").grille, "zoe"), []);
   });
 });
 
