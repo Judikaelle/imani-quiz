@@ -55,17 +55,27 @@ const reponseDe = (partieId: string, username: string) =>
     .where(and(eq(partieReponse.partieId, partieId), eq(partieReponse.username, username)))
     .get();
 
+/**
+ * Une proposition de la question, telle que l'écran l'afficherait.
+ *
+ * Pas « peu importe » : repondreMulti refuse un choix qui n'est pas une
+ * proposition, et les tests qui vérifient un REFUS — d'un éliminé, d'un
+ * retard — passeraient alors pour une autre raison que la leur, sans plus
+ * pouvoir échouer.
+ */
+const unChoix = async (questionId: string) => (await getQuestionsByIds([questionId])).get(questionId)!.choices![0];
+
 describe("miserMulti — la certitude", () => {
   it("refuse une certitude qui n'est pas l'un des cinq niveaux — le barème rendrait NaN", async () => {
     const { id, questionId } = await partieLancee();
-    await repondreMulti(id, HOTE, questionId, "peu importe");
+    await repondreMulti(id, HOTE, questionId, await unChoix(questionId));
     await miserMulti(id, HOTE, questionId, "absolument" as never);
     assert.equal((await reponseDe(id, HOTE))?.confidence, null);
   });
 
   it("accepte l'un des cinq niveaux", async () => {
     const { id, questionId } = await partieLancee();
-    await repondreMulti(id, HOTE, questionId, "peu importe");
+    await repondreMulti(id, HOTE, questionId, await unChoix(questionId));
     await miserMulti(id, HOTE, questionId, "high");
     assert.equal((await reponseDe(id, HOTE))?.confidence, "high");
   });
@@ -356,6 +366,69 @@ describe("une partie royale", () => {
     assert.equal(apres.get(HOTE), 3, "les vies ne bougent pas hors royale");
     assert.equal(apres.get(INVITE), 3);
   });
+
+  it("ne coûte de vie à personne sur une question dont le contenu a disparu", async () => {
+    // Hyphe peut retirer une question pendant la partie. Plus personne ne peut
+    // alors y répondre — repondreMulti la refuse, les bots se taisent — et le
+    // décompte comptait ce silence : toute la table perdait une vie, jusqu'à
+    // l'élimination générale, sur une question que personne n'avait vue.
+    const { id } = await royaleLancee(3);
+    const p = await lirePartie(id);
+    await db
+      .update(partie)
+      .set({ questionIds: p.questionIds.map((q, i) => (i === p.currentIndex ? "retiree-chez-hyphe" : q)) })
+      .where(eq(partie.id, id))
+      .run();
+    await fermerLaQuestion(id);
+
+    const apres = await viesDe(id);
+    assert.equal(apres.get(HOTE), 3, "une question disparue a coûté une vie");
+    assert.equal(apres.get(INVITE), 3, "une question disparue a coûté une vie");
+    assert.equal((await lirePartie(id)).currentIndex, 1, "la partie ne passe pas à la question suivante");
+  });
+});
+
+describe("repondreMulti — ce que le serveur retient, et quand", () => {
+  it("dit si la réponse est retenue : oui dans les temps, non trop tard", async () => {
+    // Le refus était muet : l'action se résolvait comme une réussite, et
+    // l'écran gardait la tuile allumée sur une réponse que le serveur avait
+    // jetée.
+    const { id, questionId } = await royaleLancee(3);
+    assert.equal(await repondreMulti(id, HOTE, questionId, await unChoix(questionId)), true);
+    await reculer(id, (await limiteDe(id)) + 500);
+    assert.equal(await repondreMulti(id, INVITE, questionId, await unChoix(questionId)), false);
+  });
+
+  it("date la réponse à son arrivée, pas après les lectures de la base", async (t) => {
+    // L'heure n'était lue qu'après trois lectures — la partie, le membre, le
+    // contenu, qui va à la base sur une instance froide. Un clic arrivé dans
+    // les temps pouvait être jugé en retard, refusé sans un mot, et coûter une
+    // vie.
+    const { id, questionId } = await royaleLancee(3);
+    const choix = await unChoix(questionId);
+    const arrivee = (await lirePartie(id)).questionStartedAt!.getTime() + (await limiteDe(id)) - 100;
+    // Une fonction asynchrone s'exécute d'un trait jusqu'à son premier
+    // `await` : l'heure qu'elle lit avant de toucher à la base est celle de
+    // l'arrivée, 100 ms avant la limite. Le temps passe ensuite pendant ses
+    // lectures — une demi-seconde, et la limite est franchie.
+    let maintenant = arrivee;
+    t.mock.method(Date, "now", () => maintenant);
+    const enCours = repondreMulti(id, HOTE, questionId, choix);
+    maintenant = arrivee + 500;
+    const retenue = await enCours;
+    t.mock.restoreAll();
+
+    assert.equal(retenue, true, "une réponse arrivée dans les temps a été refusée");
+    assert.ok(await reponseDe(id, HOTE));
+  });
+
+  it("refuse un choix qui n'est pas une proposition de la question", async () => {
+    // La révélation d'une royale fait une tuile par choix distinct : un texte
+    // inventé, envoyé à la main, s'affichait sur les cinquante écrans.
+    const { id, questionId } = await royaleLancee(3);
+    assert.equal(await repondreMulti(id, HOTE, questionId, "Abonnez-vous à ma chaîne"), false);
+    assert.equal(await reponseDe(id, HOTE), undefined, "un texte inventé a été écrit en base");
+  });
 });
 
 describe("le chrono d'une royale est fixe", () => {
@@ -427,7 +500,7 @@ describe("un éliminé ne joue plus, mais reste à table", () => {
       .where(and(eq(partieJoueur.partieId, id), eq(partieJoueur.username, INVITE)))
       .run();
 
-    await repondreMulti(id, INVITE, questionId, "peu importe");
+    await repondreMulti(id, INVITE, questionId, await unChoix(questionId));
 
     assert.equal(await reponseDe(id, INVITE), undefined, "un éliminé n'écrit pas de réponse");
   });
@@ -853,7 +926,7 @@ describe("une réponse arrivée après l'échéance", () => {
     const { id, questionId } = await royaleLancee(3);
     await reculer(id, (await limiteDe(id)) + 500);
 
-    await repondreMulti(id, HOTE, questionId, "peu importe");
+    await repondreMulti(id, HOTE, questionId, await unChoix(questionId));
     assert.equal(await reponseDe(id, HOTE), undefined, "une réponse en retard a été écrite");
 
     await arbitrerPartie(id, HOTE);
@@ -870,7 +943,7 @@ describe("une réponse arrivée pendant la saignée, en classique", () => {
     const { id, questionId } = await partieLancee();
     await reculer(id, (await limiteDe(id)) + 5_000);
 
-    await repondreMulti(id, HOTE, questionId, "peu importe");
+    await repondreMulti(id, HOTE, questionId, await unChoix(questionId));
     assert.ok(await reponseDe(id, HOTE), "la réponse donnée pendant la saignée s'est perdue");
   });
 
@@ -878,7 +951,7 @@ describe("une réponse arrivée pendant la saignée, en classique", () => {
     const { id, questionId } = await partieLancee();
     await reculerAuDelaDuChrono(id);
 
-    await repondreMulti(id, HOTE, questionId, "peu importe");
+    await repondreMulti(id, HOTE, questionId, await unChoix(questionId));
     assert.equal(await reponseDe(id, HOTE), undefined);
   });
 });
@@ -895,7 +968,7 @@ describe("une réponse posée avant le départ de la question", () => {
     const { id, questionId } = await royaleLancee(3);
     await reculer(id, -5_000);
 
-    await repondreMulti(id, HOTE, questionId, "peu importe");
+    await repondreMulti(id, HOTE, questionId, await unChoix(questionId));
     assert.equal(await reponseDe(id, HOTE), undefined, "une réponse posée avant l'affichage a été écrite");
 
     // La même garde sur la certitude. La royale n'en mise pas — c'est bien
@@ -919,7 +992,7 @@ describe("une réponse posée avant le départ de la question", () => {
     const { id, questionId } = await partieLancee();
     await reculer(id, -5_000);
 
-    await repondreMulti(id, HOTE, questionId, "peu importe");
+    await repondreMulti(id, HOTE, questionId, await unChoix(questionId));
     assert.notEqual(await reponseDe(id, HOTE), undefined, "un clic pendant le décompte a été refusé au classique");
     await miserMulti(id, HOTE, questionId, "high");
     assert.equal((await reponseDe(id, HOTE))?.confidence, "high", "une certitude du décompte a été refusée au classique");

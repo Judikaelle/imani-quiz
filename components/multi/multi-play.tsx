@@ -155,8 +155,15 @@ export function MultiPlay({
     [partieId, envoyer],
   );
 
+  // Le verdict du serveur traverse le relevé : `.then(poll)` le remplaçait par
+  // le résultat du relevé, et TourDeQuestion ne pouvait plus retirer la tuile
+  // d'une réponse refusée.
   const repondre = useCallback(
-    (questionId: string, label: string, atMs: number) => repondreMultiAction(partieId, questionId, label, atMs).then(poll),
+    (questionId: string, label: string, atMs: number) =>
+      repondreMultiAction(partieId, questionId, label, atMs).then(async (retenue) => {
+        await poll();
+        return retenue;
+      }),
     [partieId, poll],
   );
   const miser = useCallback(

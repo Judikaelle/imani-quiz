@@ -38,11 +38,30 @@ async function seanceLancee(count = 3) {
   return { id, questionIds: seance.questionIds };
 }
 
+/**
+ * Une proposition de la question, telle que l'écran l'afficherait — pas
+ * « peu importe », que repondreSolo refuse désormais : un test qui vérifie une
+ * garde passerait alors pour une autre raison que la sienne.
+ */
+const unChoix = async (questionId: string) => {
+  const { getQuestionsByIds } = await import("@/lib/duel/question-pool");
+  return (await getQuestionsByIds([questionId])).get(questionId)!.choices![0];
+};
+
+describe("repondreSolo — un choix qu'on a pu faire à l'écran", () => {
+  it("n'écrit pas un texte qu'aucune proposition ne porte", async () => {
+    const { repondreSolo } = await import("./queries");
+    const { id, questionIds } = await seanceLancee();
+    await repondreSolo(id, JOUEUR, questionIds[0], "Abonnez-vous à ma chaîne");
+    assert.equal(await ligne(id, questionIds[0]), undefined);
+  });
+});
+
 describe("engagerSolo — la certitude s'annonce avant le verdict", () => {
   it("refuse une certitude posée sur une question déjà passée", async () => {
     const { engagerSolo, repondreSolo, suivanteSolo } = await import("./queries");
     const { id, questionIds } = await seanceLancee();
-    await repondreSolo(id, JOUEUR, questionIds[0], "peu importe");
+    await repondreSolo(id, JOUEUR, questionIds[0], await unChoix(questionIds[0]));
     await suivanteSolo(id, JOUEUR);
 
     await engagerSolo(id, JOUEUR, questionIds[0], "certain");
@@ -52,7 +71,7 @@ describe("engagerSolo — la certitude s'annonce avant le verdict", () => {
   it("ne laisse pas réviser une annonce déjà faite", async () => {
     const { engagerSolo, repondreSolo } = await import("./queries");
     const { id, questionIds } = await seanceLancee();
-    await repondreSolo(id, JOUEUR, questionIds[0], "peu importe");
+    await repondreSolo(id, JOUEUR, questionIds[0], await unChoix(questionIds[0]));
     await engagerSolo(id, JOUEUR, questionIds[0], "unsure");
     await engagerSolo(id, JOUEUR, questionIds[0], "certain");
 
@@ -62,7 +81,7 @@ describe("engagerSolo — la certitude s'annonce avant le verdict", () => {
   it("refuse toute annonce une fois la séance close", async () => {
     const { abandonnerSolo, engagerSolo, repondreSolo } = await import("./queries");
     const { id, questionIds } = await seanceLancee();
-    await repondreSolo(id, JOUEUR, questionIds[0], "peu importe");
+    await repondreSolo(id, JOUEUR, questionIds[0], await unChoix(questionIds[0]));
     await abandonnerSolo(id, JOUEUR);
 
     await engagerSolo(id, JOUEUR, questionIds[0], "certain");
@@ -72,7 +91,7 @@ describe("engagerSolo — la certitude s'annonce avant le verdict", () => {
   it("refuse une certitude qui n'est pas l'un des cinq niveaux", async () => {
     const { engagerSolo, repondreSolo } = await import("./queries");
     const { id, questionIds } = await seanceLancee();
-    await repondreSolo(id, JOUEUR, questionIds[0], "peu importe");
+    await repondreSolo(id, JOUEUR, questionIds[0], await unChoix(questionIds[0]));
     // Une requête fabriquée : le type ne protège de rien à l'exécution.
     await engagerSolo(id, JOUEUR, questionIds[0], "absolument" as never);
     assert.equal((await ligne(id, questionIds[0]))?.confidence, null);
@@ -107,7 +126,7 @@ describe("la saignée à l'entraînement", () => {
     const { id, questionIds } = await seanceLancee();
     await reculer(id, (await limiteDe(questionIds[0])) + 5_000);
 
-    await repondreSolo(id, JOUEUR, questionIds[0], "peu importe");
+    await repondreSolo(id, JOUEUR, questionIds[0], await unChoix(questionIds[0]));
     assert.ok(await ligne(id, questionIds[0]), "la réponse donnée pendant la saignée s'est perdue");
   });
 
@@ -135,7 +154,7 @@ describe("la saignée à l'entraînement", () => {
     const { engagerSolo, repondreSolo } = await import("./queries");
     const { DUEL_STAKE_GRACE_SECONDS } = await import("@/lib/duel/chrono");
     const { id, questionIds } = await seanceLancee();
-    await repondreSolo(id, JOUEUR, questionIds[0], "peu importe");
+    await repondreSolo(id, JOUEUR, questionIds[0], await unChoix(questionIds[0]));
     await reculer(id, (await limiteDe(questionIds[0])) + (DUEL_STAKE_GRACE_SECONDS + 1) * 1000);
 
     await engagerSolo(id, JOUEUR, questionIds[0], "certain");
@@ -148,7 +167,7 @@ describe("la saignée à l'entraînement", () => {
     // chaque nouvelle question, et remontait à la certitude posée.
     const { engagerSolo, lireSeance, repondreSolo, suivanteSolo } = await import("./queries");
     const { id, questionIds } = await seanceLancee();
-    await repondreSolo(id, JOUEUR, questionIds[0], "peu importe");
+    await repondreSolo(id, JOUEUR, questionIds[0], await unChoix(questionIds[0]));
     await engagerSolo(id, JOUEUR, questionIds[0], "low");
     const acquis = (await lireSeance(id, JOUEUR))!.points;
     assert.ok(acquis > 0, "le cas n'éprouve rien si la première question ne rapporte rien");
