@@ -15,25 +15,23 @@ import {
   retirerBotAction,
 } from "@/app/multi/actions";
 import { RevealMulti } from "@/components/multi/reveal-multi";
-import { AvatarPicker, CodeCard } from "@/components/quiz/duel-menu";
+import { SalonDePartie, SortieDePartie } from "@/components/multi/salon-de-partie";
+import { useEnvoyer } from "@/components/multi/use-envoyer";
 import { useEffetsDuJeu } from "@/components/quiz/duel-sounds";
 import { MusiqueDuDuel } from "@/components/quiz/musique-du-duel";
 import { BoutonSignaler } from "@/components/signalement/bouton-signaler";
 import { ExpliquerSignalements } from "@/components/signalement/expliquer-signalements";
 import { useMesSignalements } from "@/components/signalement/use-mes-signalements";
 import { TourDeQuestion } from "@/components/quiz/tour-de-question";
-import { TutoDesPoints } from "@/components/quiz/tuto-des-points";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { useResultatsDeFin } from "@/components/quiz/use-resultats-de-fin";
 import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
 import { LoadingScreen } from "@/components/ui/loading-screen";
 import { useFinDeChargement } from "@/components/ui/attente";
-import { AVATAR_KEY, avatarEmoji } from "@/lib/duel/avatars";
+import { avatarEmoji } from "@/lib/duel/avatars";
 import { playerName } from "@/lib/duel/display";
-import { rapporterErreur } from "@/lib/erreurs/rapport";
-import { caractereDe, estBot } from "@/lib/multi/bots";
 import type { EtatDePartie, JoueurVu } from "@/lib/multi/etat";
-import { MULTI_MAX_JOUEURS, MULTI_MIN_JOUEURS } from "@/lib/multi/regles";
+import { MULTI_MAX_JOUEURS } from "@/lib/multi/regles";
 import { setPartieEnCours, statutEnJeu } from "@/lib/nav/partie";
 import { consequenceDuDepart } from "@/lib/multi/regles";
 import { NAV_BACK } from "@/lib/nav/transition";
@@ -71,7 +69,6 @@ export function MultiPlay({
   lienNouvellePartie?: string;
 }) {
   const [etat, setEtat] = useState<EtatDePartie | null>(null);
-  const [sortieDemandee, setSortieDemandee] = useState(false);
   /** Le projecteur quitté pour soi seul : les autres le regardent encore. */
   const [projecteurQuitte, setProjecteurQuitte] = useState(false);
   const statsEnvoyeesRef = useRef(false);
@@ -125,31 +122,13 @@ export function MultiPlay({
     return () => setPartieEnCours(false);
   }, [autonome, etat?.status, depart]);
 
-  // Une relance après un geste, par le sondage lui-même et non une requête à
-  // part : la réponse lente de l'une écrasait la plus récente de l'autre (voir
-  // gardeDeFraicheur).
+  // Une relance après un geste, par le sondage lui-même : voir useEnvoyer.
   const poll = rafraichir;
-
-  const envoyer = useCallback(
-    (geste: Promise<unknown>, quoi: string) =>
-      geste.then(poll).catch((e: unknown) => rapporterErreur(e, `partie à plusieurs — ${quoi}`)),
-    [poll],
-  );
+  const envoyer = useEnvoyer("partie à plusieurs", poll);
+  const router = useRouter();
 
   const playFx = useEffetsDuJeu();
   const elapsedMs = useHorlogePartagee(etat?.questionElapsedMs ?? null, etat?.currentIndex ?? 0, 250);
-
-  const choisirAvatar = useCallback(
-    (id: string) => {
-      try {
-        window.localStorage.setItem(AVATAR_KEY, id);
-      } catch {
-        /* stockage refusé : le choix vaut quand même pour cette partie */
-      }
-      envoyer(choisirAvatarMultiAction(partieId, id), "choisir sa figure");
-    },
-    [partieId, envoyer],
-  );
 
   // Le verdict du serveur traverse le relevé : `.then(poll)` le remplaçait par
   // le résultat du relevé, et TourDeQuestion ne pouvait plus retirer la tuile
@@ -198,10 +177,7 @@ export function MultiPlay({
 
   if (!etat || !chargementFini) return enveloppe(<LoadingScreen />);
 
-  const quitter = () => {
-    setSortieDemandee(false);
-    envoyer(Promise.resolve((abandonAction ?? quitterPartieAction)(partieId)), "quitter");
-  };
+  const quitter = () => envoyer(Promise.resolve((abandonAction ?? quitterPartieAction)(partieId)), "quitter");
   const moi = etat.joueurs.find((j) => j.username === username);
 
   if (etat.status === "abandoned" || moi?.abandonne) {
@@ -219,7 +195,36 @@ export function MultiPlay({
 
   if (etat.status === "waiting") {
     return enveloppe(
-      <Salon etat={etat} username={username} onPickAvatar={choisirAvatar} playFx={playFx} envoyer={envoyer} partieId={partieId} />,
+      <SalonDePartie
+        titre="Salon"
+        teinte="var(--candy-gold)"
+        puces={[`${etat.totalQuestions} questions`, `${etat.timerSeconds} s par question`, `${etat.joueurs.length}/${MULTI_MAX_JOUEURS} joueurs`]}
+        joueurs={etat.joueurs}
+        hostUsername={etat.hostUsername}
+        username={username}
+        code={etat.code}
+        plafond={MULTI_MAX_JOUEURS}
+        ajouterBot={() => envoyer(ajouterBotAction(partieId), "ajouter un bot")}
+        retirerBot={(bot) => envoyer(retirerBotAction(partieId, bot), "retirer un bot")}
+        choisirFigure={(id) => envoyer(choisirAvatarMultiAction(partieId, id), "choisir sa figure")}
+        playFx={playFx}
+        lancement={{
+          libelle: "Lancer la partie",
+          quoi: "la partie",
+          teinte: "victoire",
+          onLancer: () => envoyer(lancerPartieAction(partieId), "lancer la partie"),
+        }}
+        aide={<>Questions muettes&nbsp;: ni bonne réponse, ni score. Tout se dévoile au classement.</>}
+        // Sorti du salon, on n'en fait plus partie : la salle répondrait
+        // « interdit » à chaque sondage, et l'écran afficherait une coupure qui
+        // n'en est pas une. On retourne donc à l'écran d'où l'on vient.
+        onQuitter={() =>
+          envoyer(quitterPartieAction(partieId), "quitter le salon").then(() =>
+            router.push("/multi", { transitionTypes: [NAV_BACK] }),
+          )
+        }
+        tuto
+      />,
     );
   }
 
@@ -276,34 +281,7 @@ export function MultiPlay({
             : `En attente des ${attendus.length} autres…`
       }
       statut={<BandeauDesJoueurs joueurs={etat.joueurs} username={username} />}
-      sortie={
-        sortieDemandee ? (
-          <span className="flex items-center gap-2 text-xs">
-            {/* Ce que ça coûte, dit comme la barre système le dit : la même
-                règle, `consequenceDuDepart`. Le texte était écrit en dur — « la
-                partie continue sans toi » — alors qu'à deux, ou seul face à des
-                bots, elle s'arrête. */}
-            <span className="font-black" style={{ color: "var(--candy-lose-texte)" }}>
-              {depart ?? "Tu la quittes ; elle continue sans toi."}
-            </span>
-            <button
-              type="button"
-              onClick={quitter}
-              className="candy-btn px-2.5 py-1 text-xs text-white"
-              style={{ background: "var(--candy-lose)", borderColor: "rgba(0,0,0,0.25)" }}
-            >
-              Quitter
-            </button>
-            <button type="button" data-gamepad-default="" onClick={() => setSortieDemandee(false)} className="candy-btn bg-card px-2.5 py-1 text-xs">
-              Continuer
-            </button>
-          </span>
-        ) : (
-          <button type="button" onClick={() => setSortieDemandee(true)} className="text-xs underline">
-            Quitter
-          </button>
-        )
-      }
+      sortie={<SortieDePartie consequence={depart} onQuitter={quitter} />}
     />,
   );
 }
@@ -342,172 +320,6 @@ function BandeauDesJoueurs({ joueurs, username }: { joueurs: JoueurVu[]; usernam
         );
       })}
     </ul>
-  );
-}
-
-function Salon({
-  etat,
-  username,
-  onPickAvatar,
-  playFx,
-  envoyer,
-  partieId,
-}: {
-  etat: EtatDePartie;
-  username: string;
-  onPickAvatar: (id: string) => void;
-  playFx: ReturnType<typeof useEffetsDuJeu>;
-  envoyer: (geste: Promise<unknown>, quoi: string) => Promise<unknown>;
-  partieId: string;
-}) {
-  const router = useRouter();
-  const hote = etat.hostUsername === username;
-  const moi = etat.joueurs.find((j) => j.username === username);
-  const assez = etat.joueurs.length >= MULTI_MIN_JOUEURS;
-  const [sortieDemandee, setSortieDemandee] = useState(false);
-  // Sorti du salon, on n'en fait plus partie : la salle répondrait « interdit »
-  // à chaque sondage, et l'écran afficherait une coupure qui n'en est pas une.
-  // On retourne donc à l'écran d'où l'on vient.
-  const quitterLeSalon = () =>
-    envoyer(quitterPartieAction(partieId), "quitter le salon").then(() =>
-      router.push("/multi", { transitionTypes: [NAV_BACK] }),
-    );
-
-  // La dernière figure choisie sur cet appareil, proposée d'emblée — comme au duel.
-  useEffect(() => {
-    if (moi?.avatar) return;
-    let retenue: string | null = null;
-    try {
-      retenue = window.localStorage.getItem(AVATAR_KEY);
-    } catch {
-      /* stockage refusé */
-    }
-    if (retenue) onPickAvatar(retenue);
-  }, [moi?.avatar, onPickAvatar]);
-
-  const places = Array.from({ length: MULTI_MAX_JOUEURS }, (_, i) => etat.joueurs[i] ?? null);
-
-  return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-6xl flex-col justify-center gap-8 px-10 py-8">
-      <div className="ui-arrivee flex flex-wrap items-baseline gap-x-6 gap-y-2">
-        <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-gold)" }}>
-          Salon
-        </h1>
-        <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-          <span className="rounded-full border-2 border-border px-3 py-1">{etat.totalQuestions} questions</span>
-          <span className="rounded-full border-2 border-border px-3 py-1">{etat.timerSeconds} s par question</span>
-          <span className="rounded-full border-2 border-border px-3 py-1">
-            {etat.joueurs.length}/{MULTI_MAX_JOUEURS} joueurs
-          </span>
-        </div>
-      </div>
-
-      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Places du salon">
-          {places.map((j, i) => (
-            <li
-              key={j?.username ?? `libre-${i}`}
-              className="ui-arrivee flex flex-col items-center gap-2 rounded-3xl border-[3px] px-3 py-5 text-center"
-              style={{
-                animationDelay: `${i * 50}ms`,
-                borderColor: j ? (j.username === username ? "var(--candy-gold)" : "var(--candy-p1)") : "var(--border)",
-                background: j ? "color-mix(in srgb, var(--candy-p1) 12%, var(--card))" : "color-mix(in srgb, var(--card) 45%, transparent)",
-                boxShadow: "0 6px 0 var(--candy-shadow)",
-              }}
-            >
-              <span className="text-5xl leading-none">{j ? avatarEmoji(j.avatar) : "❓"}</span>
-              <span className="w-full truncate text-sm font-black" style={{ color: j ? undefined : "var(--muted-foreground)" }}>
-                {j ? playerName(j.username) : "Libre"}
-              </span>
-              {j && estBot(j.username) && (
-                <span className="text-[0.65rem] leading-tight text-muted-foreground">{caractereDe(j.username)?.role}</span>
-              )}
-              {j && estBot(j.username) && hote && (
-                <button
-                  type="button"
-                  onClick={() => envoyer(retirerBotAction(partieId, j.username), "retirer un bot")}
-                  aria-label={`Retirer ${playerName(j.username)}`}
-                  className="text-[0.65rem] font-bold underline"
-                >
-                  Retirer
-                </button>
-              )}
-              {j?.username === etat.hostUsername && (
-                <span className="rounded-full border-2 px-2 py-0.5 text-[0.6rem] font-black uppercase tracking-widest" style={{ borderColor: "var(--candy-gold)", color: "var(--candy-gold)" }}>
-                  Hôte
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
-        <div className="flex flex-col items-center gap-6 text-center">
-          <CodeCard code={etat.code} />
-          {/* Des bots pour compléter la table — ou jouer seul. */}
-          {hote && etat.joueurs.length < MULTI_MAX_JOUEURS && (
-            <button
-              type="button"
-              onClick={() => envoyer(ajouterBotAction(partieId), "ajouter un bot")}
-              className="candy-btn bg-card px-4 py-2 text-sm"
-            >
-              🤖 Ajouter un bot
-            </button>
-          )}
-        </div>
-      </div>
-
-      <div className="flex flex-col items-center gap-5 text-center">
-        <AvatarPicker chosen={moi?.avatar ?? null} onPick={onPickAvatar} />
-
-        {hote ? (
-          <button
-            type="button"
-            disabled={!assez}
-            data-gamepad-default=""
-            onClick={() => {
-              playFx("commit");
-              envoyer(lancerPartieAction(partieId), "lancer la partie");
-            }}
-            className="ui-arrivee candy-btn px-12 py-5 text-2xl text-white disabled:opacity-50"
-            style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
-          >
-            {assez ? "Lancer la partie" : "En attente d'une deuxième personne…"}
-          </button>
-        ) : (
-          <p className="duel-pulse text-lg font-black">
-            {playerName(etat.hostUsername)} lance la partie quand tout le monde est là…
-          </p>
-        )}
-
-        <p className="max-w-md text-xs text-muted-foreground">
-          Questions muettes&nbsp;: ni bonne réponse, ni score. Tout se dévoile au classement.
-        </p>
-
-        {sortieDemandee ? (
-          <span className="flex items-center gap-2 text-xs">
-            <span className="font-black" style={{ color: "var(--candy-lose)" }}>
-              {hote ? "Le salon ferme pour tout le monde." : "Tu quittes le salon."}
-            </span>
-            <button
-              type="button"
-              onClick={quitterLeSalon}
-              className="candy-btn px-2.5 py-1 text-xs text-white"
-              style={{ background: "var(--candy-lose)", borderColor: "rgba(0,0,0,0.25)" }}
-            >
-              Quitter
-            </button>
-            <button type="button" onClick={() => setSortieDemandee(false)} className="candy-btn bg-card px-2.5 py-1 text-xs">
-              Rester
-            </button>
-          </span>
-        ) : (
-          <button type="button" onClick={() => setSortieDemandee(true)} className="text-xs underline">
-            Quitter le salon
-          </button>
-        )}
-
-        <TutoDesPoints />
-      </div>
-    </div>
   );
 }
 
