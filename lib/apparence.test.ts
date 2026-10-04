@@ -13,6 +13,7 @@ import {
   FONDS,
   scriptDApparence,
   TOUCHES,
+  TEXTE_SUR_FOND_CLAIR,
 } from "./apparence";
 
 /** Luminance relative et contraste, tels que les WCAG les définissent. */
@@ -136,5 +137,29 @@ describe("le script d'avant hydratation", () => {
         document: { documentElement: { setAttribute: () => {} } },
       }),
     );
+  });
+});
+
+describe("le rouge et le vert d'un petit texte", () => {
+  // Une erreur de code, « prochain : −3 », « 2 sorties » : en douze pixels, le
+  // rouge et le vert vifs tombaient à 2,7:1 et 1,9:1 sur Papier.
+  for (const f of FONDS.filter((fond) => fond.clair)) {
+    it(`tiennent 4,5:1 sur ${f.nom}, sur le fond comme sur une carte`, () => {
+      for (const [quoi, couleur] of Object.entries(TEXTE_SUR_FOND_CLAIR)) {
+        for (const [sur, fond] of [
+          ["le fond", f.fond],
+          ["une carte", f.carte],
+          ["l'accent", f.accent],
+        ]) {
+          const c = contraste(couleur, fond);
+          assert.ok(c >= 4.5, `${quoi} sur ${sur} : ${c.toFixed(2)}:1`);
+        }
+      }
+    });
+  }
+
+  it("prennent le relais sur un fond clair, dans la feuille", () => {
+    const feuille = feuilleDApparence();
+    assert.match(feuille, new RegExp(`html\\[data-ton="clair"\\]\\{--candy-lose-texte:${TEXTE_SUR_FOND_CLAIR.perdu};--candy-win-texte:${TEXTE_SUR_FOND_CLAIR.gagne}\\}`));
   });
 });

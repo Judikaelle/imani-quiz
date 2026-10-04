@@ -204,7 +204,7 @@ export function MultiMatchCreatePanel({ themes, format }: { themes: ThemeWithCou
       >
         <IconePlayoffs />
       </PorteDeJeu>
-      {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
+      {error && <p className="mt-2 text-xs" style={{ color: "var(--candy-lose-texte)" }}>{error}</p>}
     </div>
   );
 }
@@ -258,7 +258,7 @@ export function MultiMatchJoinPanel() {
         </button>
       </div>
       <p className="mt-2 text-xs text-muted-foreground">Sans code, tu rejoins les derniers Playoffs en attente.</p>
-      {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
+      {error && <p className="mt-2 text-xs" style={{ color: "var(--candy-lose-texte)" }}>{error}</p>}
     </div>
   );
 }

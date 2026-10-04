@@ -122,6 +122,17 @@ export const toucheDe = (id: ToucheId): Touche => TOUCHES.find((t) => t.id === i
 export const couleursDeTouche = (touche: ToucheId, fond: FondId): readonly [string, string] =>
   fondDe(fond).clair ? toucheDe(touche).clair : toucheDe(touche).sombre;
 
+/**
+ * Le rouge et le vert d'un petit texte sur un fond clair.
+ *
+ * `--candy-lose` et `--candy-win` sont figés d'un thème à l'autre — ils
+ * distinguent un résultat, une personne — et c'est juste pour un aplat. Mais
+ * ils écrivent aussi des messages en douze pixels : sur Papier, une erreur de
+ * code tombait à 2,7:1, un « juste » à 1,9:1. Ces deux-là tiennent au moins
+ * 4,5:1 sur tous les fonds et cartes clairs — lib/apparence.test.ts le vérifie.
+ */
+export const TEXTE_SUR_FOND_CLAIR = { perdu: "#b3262f", gagne: "#177045" } as const;
+
 /** Les attributs posés sur <html>. La feuille de style les lit, rien d'autre. */
 export const ATTRIBUTS = {
   fond: "data-fond",
@@ -163,6 +174,10 @@ export function feuilleDApparence(): string {
     regles.push(`html[${aTouche}="${t.id}"]{${couleurs(t.sombre)}}`);
     regles.push(`html[${aTon}="clair"][${aTouche}="${t.id}"]{${couleurs(t.clair)}}`);
   }
+
+  // Le rouge et le vert d'un petit texte, foncés sur un fond clair : voir
+  // TEXTE_SUR_FOND_CLAIR.
+  regles.push(`html[${aTon}="clair"]{--candy-lose-texte:${TEXTE_SUR_FOND_CLAIR.perdu};--candy-win-texte:${TEXTE_SUR_FOND_CLAIR.gagne}}`);
 
   // Un titre sans couleur à lui prend celle du texte — sombre sur un fond
   // clair, sous un contour d'encre tout aussi sombre : les lettres se

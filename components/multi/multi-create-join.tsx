@@ -198,7 +198,7 @@ export function MultiCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
         <IconeMulti />
       </PorteDeJeu>
 
-      {error && <p className="text-xs text-red-400">{error}</p>}
+      {error && <p className="text-xs" style={{ color: "var(--candy-lose-texte)" }}>{error}</p>}
     </div>
   );
 }
@@ -253,7 +253,7 @@ export function MultiJoinPanel() {
           Rejoindre
         </button>
       </div>
-      {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
+      {error && <p className="mt-2 text-xs" style={{ color: "var(--candy-lose-texte)" }}>{error}</p>}
     </div>
   );
 }

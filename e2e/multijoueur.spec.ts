@@ -317,3 +317,29 @@ test("le format choisi sur l'écran Multijoueur décide de la partie créée", a
   await expect(page).toHaveURL(/\/multi\/match\/[^/]+$/, { timeout: 30_000 });
   await expect(page.getByRole("heading", { name: "Salon des Playoffs" })).toBeVisible({ timeout: 30_000 });
 });
+
+test("le tuto des points passe au-dessus de la barre système", async ({ page }) => {
+  // Rendu dans le salon, en `relative z-10`, le tuto laissait la barre système
+  // (z-50) et les stickers passer par-dessus son voile — et rester
+  // cliquables : un clic sur Menu quittait l'écran, la fenêtre encore ouverte.
+  test.setTimeout(90_000);
+  await seConnecter(page);
+  await page.goto("/multi");
+  await cran(page, "Questions", "5").click();
+  await page.getByRole("button", { name: "Lancer la partie" }).click();
+  await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+
+  await page.getByRole("button", { name: /Comment on marque des points/ }).click();
+  await expect(page.getByRole("dialog", { name: "Le barème" })).toBeVisible();
+  const sousLeVoile = await page.evaluate(() => {
+    const menu = document.querySelector('[aria-label="Aller au menu principal"]');
+    if (!menu) return "pas de bouton Menu";
+    const r = menu.getBoundingClientRect();
+    const dessus = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+    return dessus?.closest('[aria-modal="true"]') ? "sous le voile" : `au-dessus : ${dessus?.outerHTML.slice(0, 80)}`;
+  });
+  expect(sousLeVoile).toBe("sous le voile");
+
+  // Et le focus est entré dans la fenêtre, au lieu de rester derrière.
+  await expect(page.getByRole("button", { name: "Suivant ›" })).toBeFocused();
+});
