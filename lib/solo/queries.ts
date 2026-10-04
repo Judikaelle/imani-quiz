@@ -30,9 +30,6 @@ import type { SessionQuestion } from "@/lib/quiz/queries";
  * avant : voir `corrigeDe`.
  */
 
-/** Bornes du formulaire — au-delà, ce n'est plus une séance, c'est une soirée. */
-export const SOLO_QUESTION_COUNTS = [5, 10, 15, 20, 30] as const;
-
 export interface CorrigeSolo {
   bonneReponse: string;
   explication: string | null;

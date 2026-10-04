@@ -36,3 +36,29 @@ describe("npm run db:migrate sans base de jeu séparée", () => {
     }
   });
 });
+
+/**
+ * Les deux scripts de migration, lancés contre une base distante qu'ils ne
+ * doivent pas toucher.
+ *
+ * `.invalid` ne se résout jamais : sans la garde, le script part migrer, et
+ * échoue sur le réseau avec un autre message — c'est ce qui rend ce test
+ * capable d'échouer.
+ */
+describe("une migration vers la base de Hyphe", () => {
+  const lancer = (script: string, env: Record<string, string>) =>
+    spawnSync(process.execPath, ["--import", "tsx", script], { encoding: "utf8", env: { ...process.env, ...env } });
+
+  it("npm run db:migrate refuse de retomber sur une base de contenu distante", () => {
+    const r = lancer("lib/db/migrate-duel.ts", { TURSO_DATABASE_URL: "libsql://contenu.invalid", TURSO_DUEL_DATABASE_URL: "" });
+    assert.notEqual(r.status, 0);
+    assert.match(r.stderr, /TURSO_DUEL_DATABASE_URL n'est pas déclarée, et la base de contenu est distante/);
+    assert.doesNotMatch(r.stdout, /DISTANTE/, "le script a annoncé sa cible : il était parti migrer");
+  });
+
+  it("npm run db:migrate:content refuse toute base distante", () => {
+    const r = lancer("lib/db/migrate.ts", { TURSO_DATABASE_URL: "libsql://contenu.invalid" });
+    assert.notEqual(r.status, 0);
+    assert.match(r.stderr, /refusé sur une base distante/);
+  });
+});

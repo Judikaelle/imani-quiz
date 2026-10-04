@@ -1,8 +1,8 @@
 // Pure constants, deliberately with no import of lib/db or lib/duel/match.ts:
 // this file is imported from client components (the Playoffs creation form,
-// the match tracker header), and anything that pulls in the DB layer breaks
-// the client bundle — same reason duel-play.tsx duplicates `shuffle` rather
-// than importing it from lib/quiz/queries.ts.
+// the match tracker header), and anything that pulls in the DB layer ships
+// drizzle-orm and the whole schema to the browser — same reason `melange`
+// lives in lib/quiz/melange.ts. lib/depot/garde-client.test.ts keeps it so.
 
 /** Odd only — an even round count could end in a tie with no way to decide it. */
 /**

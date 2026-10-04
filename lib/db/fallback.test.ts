@@ -26,6 +26,19 @@ describe("sans base de jeu déclarée", () => {
     assert.equal(getDuelDb(), getDb(), "les deux domaines devraient partager la connexion");
   });
 
+  it("…mais pas sur une base de contenu distante, qui est celle de Hyphe", () => {
+    // Le repli écrivait sinon les parties dans la base d'une autre application,
+    // sans rien dire — il suffisait d'une variable oubliée sur Vercel, ou d'un
+    // .env.local tiré du tableau de bord.
+    const url = process.env.TURSO_DATABASE_URL;
+    process.env.TURSO_DATABASE_URL = "libsql://contenu.invalid";
+    try {
+      assert.throws(() => getDuelDb(), /TURSO_DUEL_DATABASE_URL n'est pas déclarée/);
+    } finally {
+      process.env.TURSO_DATABASE_URL = url;
+    }
+  });
+
   it("réclame quand même une base de contenu", () => {
     const url = process.env.TURSO_DATABASE_URL;
     delete process.env.TURSO_DATABASE_URL;

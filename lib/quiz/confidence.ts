@@ -23,10 +23,6 @@ export const CONFIDENCE_BY_VALUE = Object.fromEntries(CONFIDENCE_OPTIONS.map((o)
   (typeof CONFIDENCE_OPTIONS)[number]
 >;
 
-export const CONFIDENCE_LABEL = Object.fromEntries(
-  CONFIDENCE_OPTIONS.map((o) => [o.value, `${o.emoji} ${o.label}`]),
-) as Record<Confidence, string>;
-
 /**
  * Vrai si la valeur est l'un des cinq niveaux.
  *

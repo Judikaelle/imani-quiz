@@ -1,21 +1,19 @@
 #!/bin/sh
 # Ce qui doit être vert avant que `git push` ne parte.
 #
-# Il n'y a pas de branche ni de relecture ici : on pousse sur main. Le
-# déploiement, lui, attend que l'intégration continue soit verte — donc ce
-# hook n'est plus la dernière porte avant les joueurs, mais il reste la
-# première : une poussée rouge laisse main cassé pour l'autre personne.
-#
-# Il lance TOUT ce qui décide de quelque chose. Il n'y a plus d'intégration
-# continue : elle coûtait vingt-quatre minutes de runner privé par poussée —
-# dont vingt-deux pour les parcours, joués deux fois, une par moteur — et le
-# quota a fini par lâcher un soir de sept livraisons. Ce qu'elle vérifiait se
-# vérifie ici, gratuitement, et plus tôt.
+# Il n'y a ni branche ni relecture ici : on pousse sur main, et il n'y a plus
+# d'intégration continue derrière. Elle coûtait vingt-quatre minutes de runner
+# privé par poussée — dont vingt-deux pour les parcours, joués deux fois, une
+# par moteur — et le quota a fini par lâcher un soir de sept livraisons. Ce
+# qu'elle vérifiait se vérifie ici, gratuitement, et plus tôt : ce hook est la
+# seule porte avant main, et une poussée rouge laisse main cassé pour l'autre.
 #
 # L'ordre va du moins cher au plus cher, pour que le rouge tombe vite :
-# l'identité des commits (instantanée), le lint, les tests unitaires, la
-# construction — qui fait aussi le typage — puis les 42 parcours sur deux
-# moteurs, cinq minutes et demie.
+# l'arbre de travail et l'identité des commits (instantanés), le lint, les
+# tests unitaires, la construction — qui fait aussi le typage — puis les
+# parcours sur deux moteurs. Playwright annonce leur nombre en partant : il
+# n'est écrit nulle part ailleurs, pour qu'un compte faux ne serve pas de
+# repère.
 #
 # Le déploiement, lui, ne part pas d'ici : il se demande, `npm run deployer`.
 # Pousser et servir aux joueurs sont deux décisions, et les coudre ensemble
@@ -41,7 +39,31 @@ executer() {
   fi
 }
 
-# L'identité d'abord : c'est la vérification la moins chère, et celle dont
+# Ce qui part, c'est ce qui est commité ; ce que les étapes suivantes lisent,
+# c'est le disque. Un fichier créé mais pas ajouté faisait passer au vert une
+# poussée dont le commit ne construisait pas — et le `git pull` de l'autre
+# cassait. Une correction pas encore commitée, à l'inverse, faisait passer un
+# commit rouge. On refuse donc tant que ce que le hook vérifie diffère de ce
+# qui part.
+echo "→ Arbre de travail"
+sale=$(git status --porcelain --untracked-files=all -- \
+  app components lib e2e scripts public profils-reveal .githooks \
+  package.json package-lock.json tsconfig.json next.config.ts playwright.config.ts \
+  eslint.config.mjs postcss.config.mjs proxy.ts instrumentation.ts)
+if [ -n "$sale" ]; then
+  if [ -n "$PORTE_ARBRE_SALE" ]; then
+    echo "  PORTE_ARBRE_SALE : on vérifie le disque, pas les commits — à dire en poussant."
+  else
+    echo "Poussée refusée : ce que le hook vérifierait n'est pas ce qui part." >&2
+    echo "$sale" | sed 's/^/  /' >&2
+    echo "" >&2
+    echo "Commiter ces fichiers, ou les mettre de côté : git stash --include-untracked" >&2
+    echo "Pour passer outre en connaissance de cause : PORTE_ARBRE_SALE=1 git push" >&2
+    exit 1
+  fi
+fi
+
+# L'identité ensuite : c'est la vérification la moins chère, et celle dont
 # l'oubli se paye le plus tard. Un commit signé d'une adresse qu'aucun compte
 # GitHub ne porte laisse tout passer au vert, puis reste bloqué chez Vercel.
 echo "→ Identité des commits"
@@ -53,6 +75,10 @@ echo "→ Tests unitaires"
 executer test
 echo "→ Construction et typage"
 executer run build
-echo "→ Parcours (42, deux moteurs — cinq bonnes minutes)"
-executer run e2e
+# `e2e:porte` et non `e2e` : sous la porte, Playwright refuse un serveur déjà
+# levé sur le port au lieu de jouer contre lui, reprend la construction
+# ci-dessus au lieu d'en refaire une, refuse un `.only` oublié et s'arrête au
+# dixième échec — voir playwright.config.ts.
+echo "→ Parcours, deux moteurs"
+executer run e2e:porte
 echo "✓ Vert, du lint aux parcours. Pour servir aux joueurs : npm run deployer"

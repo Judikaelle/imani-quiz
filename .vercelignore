@@ -1,14 +1,28 @@
-# Ce qui n'a rien à monter chez Vercel.
+# Ce qui part chez Vercel au déploiement : une LISTE BLANCHE.
 #
-# Sans ce fichier, une trace Playwright de 126 Mo — laissée dans
-# test-results/ par un parcours tombé — a fait refuser un déploiement avec
-# « File size limit exceeded (100 MB) ». Le message ne nomme pas le fichier,
-# et `.gitignore` ne suffit pas : c'est ce fichier-ci que la CLI regarde.
+# La CLI envoie le dossier de travail filtré par ce fichier seul — `.gitignore`
+# ne compte pas. Une liste noire laissait partir tout ce qu'elle ne nommait
+# pas : les copies du dépôt que les agents font dans .claude/worktrees, les
+# captures de .visuel, des notes de travail. Une trace Playwright de 126 Mo a
+# déjà fait refuser un déploiement (« File size limit exceeded (100 MB) »,
+# sans nommer le fichier).
 #
-# Tout est reconstruit ou jetable : rien ici n'est nécessaire à la
-# construction, qui se fait chez eux à partir des sources.
-test-results
-playwright-report
-data
-coverage
-.next
+# Tout est donc ignoré, sauf ce que la construction et le serveur lisent. Un
+# dossier ajouté à la racine ne part pas tant qu'on ne l'ajoute pas ici —
+# lib/depot/vercelignore.test.ts vérifie que les dossiers lus à l'exécution y
+# sont.
+/*
+!/app
+!/components
+!/lib
+!/public
+!/profils-reveal
+!/proxy.ts
+!/instrumentation.ts
+!/next.config.ts
+!/next-env.d.ts
+!/tsconfig.json
+!/postcss.config.mjs
+!/package.json
+!/package-lock.json
+!/vercel.json
