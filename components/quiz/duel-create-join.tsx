@@ -121,7 +121,7 @@ export function DuelCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
         <PorteContreLeBot note="Tout de suite, sans attendre personne." enCours={pending} onClick={() => create(true)} />
       </div>
 
-      {error && <p className="text-xs text-red-400">{error}</p>}
+      {error && <p className="text-xs" style={{ color: "var(--candy-lose-texte)" }}>{error}</p>}
     </div>
   );
 }
@@ -182,7 +182,7 @@ export function DuelJoinPanel() {
           Rejoindre
         </button>
       </div>
-      {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
+      {error && <p className="mt-2 text-xs" style={{ color: "var(--candy-lose-texte)" }}>{error}</p>}
     </div>
   );
 }

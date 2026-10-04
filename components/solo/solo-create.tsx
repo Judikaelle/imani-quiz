@@ -88,7 +88,7 @@ export function SoloCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
         </span>
       </button>
 
-      {erreur && <p className="text-xs text-red-400">{erreur}</p>}
+      {erreur && <p className="text-xs" style={{ color: "var(--candy-lose-texte)" }}>{erreur}</p>}
     </div>
   );
 }

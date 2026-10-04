@@ -383,7 +383,7 @@ export function GrilleDeRoyale({
           </span>
           <span className="text-[0.7rem] font-black uppercase tracking-widest text-muted-foreground">en lice</span>
           {sorties > 0 && (
-            <span className="text-xs font-black" style={{ color: "var(--candy-lose)" }}>
+            <span className="text-xs font-black" style={{ color: "var(--candy-lose-texte)" }}>
               {sorties} {sorties > 1 ? "sorties" : "sortie"}
             </span>
           )}

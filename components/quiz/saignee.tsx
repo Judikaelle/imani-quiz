@@ -47,7 +47,7 @@ export function BadgeDeSaignee({ etat }: { etat: EtatDeSaignee }) {
     <span className="saignee-badge flex items-center gap-2" data-saignee-badge="" role="status" aria-live="off">
       <span className="grid gap-0.5 text-right leading-tight">
         <span className="text-[0.6rem] font-black uppercase tracking-widest text-muted-foreground">Question ouverte</span>
-        <span className="whitespace-nowrap text-xs font-black tabular-nums" style={{ color: "var(--candy-lose)" }}>
+        <span className="whitespace-nowrap text-xs font-black tabular-nums" style={{ color: "var(--candy-lose-texte)" }}>
           {etat.prochain === null ? "question fermée" : `prochain : −${etat.prochain}`}
         </span>
       </span>
