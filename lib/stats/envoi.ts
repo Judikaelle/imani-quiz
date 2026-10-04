@@ -1,5 +1,4 @@
 import { and, eq } from "drizzle-orm";
-import { isDemoUsername } from "@/lib/auth/demo";
 import { getDb, getDuelDb } from "@/lib/db/client";
 import { duelAnswer, partieReponse, quizAttempt, quizSession, statsEnvoyees } from "@/lib/db/schema";
 import { isDemoQuestionId } from "@/lib/duel/demo-questions";
@@ -21,6 +20,25 @@ import { slugsDeMatieres } from "@/lib/quiz/matieres";
  * serveur relit lui-même les réponses corrigées, et ne les écrit qu'une fois
  * par joueur et par partie (table stats_envoyees).
  */
+
+/**
+ * Le seul compte dont les parties partent chez Hyphe.
+ *
+ * La base de contenu est celle de Pierre — son Hyphe, son historique de
+ * maîtrise —, et quiz_session ne dit pas qui a répondu : les parties de Tony y
+ * arrivaient comme si Pierre les avait jouées, et rien ne permettait de les en
+ * retirer ensuite. Décidé le 4 octobre 2026 : seules les siennes partent.
+ *
+ * Écrit ici plutôt que dans un réglage : une variable oubliée en production
+ * couperait l'envoi sans un mot. Les comptes de démonstration, qui
+ * écrivaient eux aussi jusqu'à la 0.53.2, en sont exclus du même coup.
+ */
+export const COMPTE_DE_HYPHE = "pierre";
+
+/** Comparé comme le fait findUser : sans la casse ni les espaces de bord. */
+export function envoieAHyphe(username: string): boolean {
+  return username.trim().toLowerCase() === COMPTE_DE_HYPHE;
+}
 
 export interface ReponseDeStats {
   questionId: string;
@@ -121,12 +139,9 @@ async function mesReponses(
  * rendue, et la prochaine ouverture de l'écran réessaiera.
  */
 export async function envoyerMesStats(genre: GenreDePartie, partieId: string, username: string) {
-  // Un compte de démonstration n'écrit rien chez Hyphe, quelle que soit la
-  // partie : son mot de passe circule, et un code suffit pour entrer dans une
-  // partie réelle — dont les questions passent le filtre de démo ci-dessous.
-  // quiz_session ne porte pas d'auteur : une séance d'inconnu ne s'en retire
-  // plus.
-  if (isDemoUsername(username)) return null;
+  // Avant toute lecture : les autres comptes n'ont rien à envoyer, et rien à
+  // relire. Voir COMPTE_DE_HYPHE.
+  if (!envoieAHyphe(username)) return null;
   const lu = await mesReponses(genre, partieId, username);
   if (!lu || lu.reponses.some((r) => isDemoQuestionId(r.questionId))) return null;
 
