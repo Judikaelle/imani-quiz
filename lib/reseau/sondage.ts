@@ -41,6 +41,20 @@ export function estHorsLigne(echecs: number): boolean {
 }
 
 /**
+ * L'échec vient-il du serveur ? Une réponse 5xx : il a répondu, et c'est lui
+ * qui ne va pas.
+ *
+ * La conduite ne change pas — on réessaie de la même façon, quelle que soit la
+ * cause. Le mot, si : le bandeau disait « Connexion perdue » à chaque échec,
+ * et le 4 octobre, une base sans sa migration renvoyait des 500 pendant que
+ * chacun allait vérifier son réseau. Un refus ou une salle introuvable (4xx)
+ * gardent le mot d'avant.
+ */
+export function estUnePanneDuServeur(statut: number): boolean {
+  return statut >= 500 && statut <= 599;
+}
+
+/**
  * De quoi poser et annuler un rendez-vous. `window` en fournit un ; un test
  * en fournit un autre, qu'il fait avancer à la main.
  */
@@ -115,8 +129,14 @@ export function demarrerSondage(
   };
 }
 
-export function useSondage<T>(url: string, appliquer: (data: T) => void, actif: boolean): { horsLigne: boolean } {
+export function useSondage<T>(
+  url: string,
+  appliquer: (data: T) => void,
+  actif: boolean,
+): { horsLigne: boolean; panneServeur: boolean } {
   const [echecs, setEchecs] = useState(0);
+  // La cause du dernier échec, pour le mot du bandeau — voir estUnePanneDuServeur.
+  const [panne, setPanne] = useState(false);
   // `appliquer` est souvent une flèche recréée à chaque rendu : la garder dans
   // une référence évite de redémarrer le sondage à chaque fois.
   const dernier = useRef(appliquer);
@@ -127,12 +147,16 @@ export function useSondage<T>(url: string, appliquer: (data: T) => void, actif: 
   const sonder = useCallback(async (): Promise<boolean> => {
     try {
       const res = await fetch(url);
-      if (!res.ok) return false;
+      if (!res.ok) {
+        setPanne(estUnePanneDuServeur(res.status));
+        return false;
+      }
       dernier.current((await res.json()) as T);
       return true;
     } catch {
       // Hors ligne, serveur injoignable, réponse illisible : trois façons de
       // ne pas savoir, une seule conduite à tenir.
+      setPanne(false);
       return false;
     }
   }, [url]);
@@ -162,5 +186,5 @@ export function useSondage<T>(url: string, appliquer: (data: T) => void, actif: 
     };
   }, [actif, sonder]);
 
-  return { horsLigne: estHorsLigne(echecs) };
+  return { horsLigne: estHorsLigne(echecs), panneServeur: estHorsLigne(echecs) && panne };
 }

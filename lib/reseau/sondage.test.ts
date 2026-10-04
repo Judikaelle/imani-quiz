@@ -8,6 +8,7 @@ import {
   delaiApres,
   demarrerSondage,
   estHorsLigne,
+  estUnePanneDuServeur,
 } from "@/lib/reseau/sondage";
 
 describe("le rythme du sondage", () => {
@@ -27,6 +28,24 @@ describe("le rythme du sondage", () => {
 
   it("traite un compte négatif comme un succès", () => {
     assert.equal(delaiApres(-3), DELAI_NORMAL_MS);
+  });
+});
+
+describe("ce qu'on dit de la cause", () => {
+  it("une réponse 5xx est une panne du serveur, pas une coupure", () => {
+    // Le bandeau disait « Connexion perdue » à chaque échec : le 4 octobre,
+    // une base sans sa migration renvoyait des 500, et chacun allait vérifier
+    // son wifi. Le serveur avait répondu — c'est lui qui n'allait pas.
+    assert.equal(estUnePanneDuServeur(500), true);
+    assert.equal(estUnePanneDuServeur(503), true);
+  });
+
+  it("le reste garde le mot d'avant", () => {
+    // Un refus (403), une salle introuvable (404) : ni coupure ni panne, mais
+    // rien ne change pour eux ici.
+    assert.equal(estUnePanneDuServeur(403), false);
+    assert.equal(estUnePanneDuServeur(404), false);
+    assert.equal(estUnePanneDuServeur(200), false);
   });
 });
 

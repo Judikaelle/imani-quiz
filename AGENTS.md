@@ -267,6 +267,21 @@ gratuite n'admet personne d'autre — voir « Qui peut déclencher un déploieme
 dans le README. Une poussée de l'autre personne attend donc que Pierre
 déploie, et rien ne le signale : ça se dit.
 
+## Quand la production casse
+
+**La cause est dans l'onglet Système du mode debug.** Chaque erreur que le
+serveur attrape — page, route, action — y est écrite par
+[`instrumentation.ts`](instrumentation.ts), avec sa cause la plus profonde en
+tête, la page touchée et le joueur. L'écran « Ça a cassé » affiche une
+« réf. » : c'est l'empreinte de la ligne correspondante. Une capture envoyée
+par un joueur se retrouve donc sans fouiller le tableau de bord de Vercel.
+
+Ce n'était pas le cas jusqu'au 4 octobre 2026 : la 0.53.1 a tourné des jours
+sans sa migration, toute page de partie tombait, et le journal ne gardait que
+le message masqué que Next laisse au navigateur. Une même panne, sur une même
+route, ne s'écrit qu'une fois par minute : les routes sondées ne noient pas
+le journal.
+
 ## L'écriture
 
 L'interface est en français, et le code aussi côté métier : les noms de

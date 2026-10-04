@@ -229,7 +229,7 @@ export function DuelMatchPlay({
   // qu'elle est réglée) : c'est lui qui laisse l'arbitre créer la manche
   // suivante pendant qu'un joueur regarde encore le projecteur de la
   // précédente.
-  const { horsLigne } = useSondage<DuelMatchState>(
+  const { horsLigne, panneServeur } = useSondage<DuelMatchState>(
     `/api/duel/match/${matchId}`,
     applyState,
     state?.status !== "finished" && state?.status !== "abandoned",
@@ -269,7 +269,7 @@ export function DuelMatchPlay({
       {/* Le match sonde pour son compte : c'est lui qui prévient quand la
           connexion lâche entre deux manches, là où la salle de duel s'est
           arrêtée de sonder. */}
-      <BandeauHorsLigne visible={horsLigne} />
+      <BandeauHorsLigne visible={horsLigne} panneServeur={panneServeur} />
       {contenu}
     </>
   );
