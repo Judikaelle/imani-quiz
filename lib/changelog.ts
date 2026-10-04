@@ -189,6 +189,26 @@ export const CHANGELOG: Release[] = [
         kind: "correctif",
         text: "**Seules les propositions de la question peuvent s’afficher.** Rien ne vérifiait la réponse envoyée&nbsp;: un texte inventé, envoyé à la main, s’affichait comme une proposition sur les écrans de toute la table — cinquante en Battle Royale. Le serveur n’accepte plus qu’une proposition de la question, ou une réponse libre de deux cents caractères au plus, dans tous les modes.",
       },
+      {
+        kind: "correctif",
+        text: "**«&nbsp;C’est fini&nbsp;» reste à l’écran.** À la fin d’un Battle Royale, le titre de l’attente s’effaçait au bout d’une seconde&nbsp;: il partageait l’animation du décompte, faite pour disparaître. Il arrive maintenant comme un chiffre du décompte, et il reste.",
+      },
+      {
+        kind: "correctif",
+        text: "**La légende de la manette se lit sur les fonds clairs.** «&nbsp;Valider&nbsp;» et «&nbsp;Retour&nbsp;» s’écrivaient en blanc sur une carte blanche avec Guimauve, Ciel et Papier. Ils prennent maintenant la couleur du texte&nbsp;; les ronds A et B gardent la leur.",
+      },
+      {
+        kind: "correctif",
+        text: "**À la manette, A ne signale plus la question pendant la lecture.** Avant les propositions, le drapeau «&nbsp;Signaler&nbsp;» était le seul bouton de l’écran&nbsp;: la manette s’y posait d’office, et un appui sur A signalait la question. Elle attend maintenant les propositions&nbsp;; le drapeau reste atteignable à la croix.",
+      },
+      {
+        kind: "correctif",
+        text: "**«&nbsp;Réessayer&nbsp;» réessaie vraiment.** Sur l’écran «&nbsp;Ça a cassé&nbsp;», le bouton refaisait l’affichage sans rien redemander au serveur&nbsp;: seul un rechargement de la page tirait d’affaire.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **une règle de style ne peut plus en réécrire une autre en silence.** Trois sélecteurs du Battle Royale étaient écrits deux fois, la seconde l’emportant sans le dire — d’où «&nbsp;C’est fini&nbsp;» —, et des images-clés aussi. Ils sont réunis, et un test relit la feuille de style pour que le cas ne revienne pas.",
+      },
     ],
   },
   {

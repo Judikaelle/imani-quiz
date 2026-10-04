@@ -62,12 +62,22 @@ export function choisirManette(pads: ManetteLue[], dernier: number | null): numb
  * pour de bon — au point d'atterrir sur « Quitter » pendant une question. En
  * ne choisissant rien, on laisse la reprise réessayer à l'image suivante.
  *
+ * Un élément marqué n'est jamais l'entrée, même seul à l'écran : pendant la
+ * lecture, le drapeau « Signaler » était le seul élément du contenu, la
+ * manette s'y posait d'office, et un appui sur A signalait la question. Il
+ * reste atteignable à la croix ; on ne fait que ne plus y entrer.
+ *
  * @param declaree      la cible que l'écran désigne, s'il en désigne une
  * @param dansLeContenu les éléments focalisables du repère principal, dans l'ordre
+ * @param pasDEntree    vrai pour un élément qui ne doit jamais recevoir l'entrée
  */
-export function choisirEntree<T>(declaree: T | null, dansLeContenu: T[]): T | null {
+export function choisirEntree<T>(
+  declaree: T | null,
+  dansLeContenu: T[],
+  pasDEntree: (el: T) => boolean = () => false,
+): T | null {
   if (declaree) return declaree;
-  return dansLeContenu[0] ?? null;
+  return dansLeContenu.find((el) => !pasDEntree(el)) ?? null;
 }
 
 /**

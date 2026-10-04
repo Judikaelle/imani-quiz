@@ -59,6 +59,15 @@ test("choisirEntree : une cible déclarée l'emporte sur l'ordre du document", (
   assert.equal(choisirEntree("playoffs", ["duel", "playoffs"]), "playoffs");
 });
 
+test("choisirEntree : un élément marqué n'est jamais l'entrée, même seul à l'écran", () => {
+  // Pendant la lecture, le drapeau « Signaler » était le seul élément du
+  // contenu : la manette s'y posait d'office, et un appui sur A — au moment le
+  // plus tendu de la partie — signalait la question.
+  const pasDEntree = (el: string) => el === "signaler";
+  assert.equal(choisirEntree(null, ["signaler"], pasDEntree), null);
+  assert.equal(choisirEntree(null, ["signaler", "proposition"], pasDEntree), "proposition");
+});
+
 test("choisirEntree : sans cible dans le contenu, on ne choisit rien", () => {
   // Un écran qui vient d'être demandé n'a pas encore rendu ses boutons. Se
   // rabattre sur la barre système y plantait le curseur pour de bon — il a

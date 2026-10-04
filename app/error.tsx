@@ -12,11 +12,12 @@ import { rapporterErreur } from "@/lib/erreurs/rapport";
  * sans un mot en français, sans issue, et sans que personne n'en soit averti.
  *
  * Trois choses ici : on le dit, on remonte l'erreur, et on laisse deux sorties
- * — réessayer sur place, ou rentrer au menu. `reset()` refait le rendu du
- * segment sans recharger la page : sur une erreur passagère, c'est tout ce
- * qu'il faut.
+ * — réessayer sur place, ou rentrer au menu. `retry()` redemande le segment au
+ * serveur, puis le rend, sans recharger la page. `reset()`, qu'on appelait,
+ * se contente de refaire le rendu de ce qu'il a déjà : sur une panne du
+ * serveur, il rejouait la réponse cassée (voir lib/erreurs/reessayer.test.ts).
  */
-export default function Erreur({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+export default function Erreur({ error, retry }: { error: Error & { digest?: string }; retry: () => void }) {
   useEffect(() => {
     rapporterErreur(error, "limite de rendu", error.digest);
   }, [error]);
@@ -34,7 +35,7 @@ export default function Erreur({ error, reset }: { error: Error & { digest?: str
       <div className="flex flex-wrap items-center justify-center gap-3">
         <button
           type="button"
-          onClick={reset}
+          onClick={retry}
           data-gamepad-default=""
           className="candy-btn px-8 py-3 text-lg text-white"
           style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
