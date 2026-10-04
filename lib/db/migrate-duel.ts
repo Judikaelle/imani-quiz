@@ -1,4 +1,5 @@
 import { migrate } from "drizzle-orm/libsql/migrator";
+import { adresseDeLaBaseDeJeu } from "./cible";
 import { getDuelDb } from "./client";
 
 // La base de jeu, la seule que Tricky Quiz migre. Le contenu appartient à
@@ -12,7 +13,12 @@ async function main() {
   // la variable ici cassait la première commande du démarrage rapide, qui n'en
   // déclare qu'une — et l'app, elle, démarrait quand même, sur des tables de
   // duel qui n'existaient nulle part.
-  const url = process.env.TURSO_DUEL_DATABASE_URL || process.env.TURSO_DATABASE_URL;
+  //
+  // Pour un fichier local seulement : sur une base de contenu distante, ce
+  // repli appliquait les migrations de jeu dans la table de suivi de Hyphe,
+  // qui aurait ensuite sauté ses propres migrations plus anciennes.
+  // adresseDeLaBaseDeJeu lève alors, avant d'avoir rien touché.
+  const url = adresseDeLaBaseDeJeu(process.env);
   if (!url) {
     // Dire COMMENT, et pas seulement QUOI. `npm run db:migrate` ne charge
     // aucun fichier d'environnement : il faut le nommer, et le choix du
@@ -25,7 +31,7 @@ async function main() {
         "Aucune base de jeu déclarée : ni TURSO_DUEL_DATABASE_URL ni TURSO_DATABASE_URL.",
         "",
         "Ce script ne charge aucun fichier d'environnement — nommer celui qu'on vise :",
-        "  npx tsx --env-file=.env.local        lib/db/migrate-duel.ts   # la base locale",
+        "  npx tsx --env-file=.env.local        lib/db/migrate-duel.ts   # la base locale (TURSO_DUEL_DATABASE_URL=file:…)",
         "  npx tsx --env-file=.env.secrets.local lib/db/migrate-duel.ts  # la base de production",
         "",
         "Et sur la production, une sauvegarde d'abord : npm run sauvegarde.",

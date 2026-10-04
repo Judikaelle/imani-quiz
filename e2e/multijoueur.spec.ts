@@ -37,8 +37,13 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
   const code = (await a.locator(".duel-wobble").textContent())?.trim() ?? "";
   expect(code).toMatch(/^[A-Z0-9]{5}$/);
 
-  // Sans code : le dernier salon qui attend.
+  // Avec le code, comme la troisième. Sans code, Tony prenait « le dernier
+  // salon qui attend » — et l'autre moteur, qui joue ce fichier au même
+  // moment sous le même hôte, en ouvre : il pouvait atterrir chez lui. Le
+  // chemin sans code se vérifie contre une vraie base, dans
+  // lib/multi/salle-jeu.test.ts.
   await b.goto("/multi");
+  await b.getByLabel("Code de la partie").fill(code);
   await b.getByRole("button", { name: "Rejoindre" }).click();
   await expect(b.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
   // Avec le code.

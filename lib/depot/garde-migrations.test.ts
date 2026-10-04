@@ -30,6 +30,13 @@ describe("la base des parcours", () => {
     assert.match(commande, /e2e:serveur/, "le serveur des parcours ne démarre plus");
   });
 
+  it("repart d'une base vide avant de migrer", () => {
+    // Elle cumulait les parties de chaque poussée : trois parcours passaient
+    // sur l'historique plutôt que sur ce qu'ils venaient de jouer.
+    const commande = /command:\s*"([^"]+)"/.exec(CONFIG)?.[1] ?? "";
+    assert.match(commande, /e2e:vider.*e2e:migrer/, "le serveur des parcours démarre sur la base d'hier");
+  });
+
   it("reçoit l'environnement des bases jetables", () => {
     // Sans lui, la migration irait sur la base de développement.
     assert.match(CONFIG, /env:\s*\{\s*\.\.\.E2E_ENV/, "le serveur des parcours ne reçoit plus E2E_ENV");

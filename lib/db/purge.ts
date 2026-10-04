@@ -17,8 +17,10 @@ import type { Client } from "@libsql/client";
  * statistiques en dépendent. Un match abandonné en cours de route peut avoir
  * des manches jouées : il est alors gardé entier.
  *
- * Les suppressions sont explicites, table par table : libsql n'applique les
- * clés étrangères que si on le lui demande, et la cascade ne se présume pas.
+ * Les suppressions sont explicites, table par table : la cascade ne se présume
+ * pas. Un client libsql neuf applique les clés étrangères, et `partie.match_id`
+ * n'a pas celle que schema.ts lui prête — la base est en NO ACTION, si bien
+ * qu'un match ne s'efface qu'après ses manches (voir purge.test.ts).
  */
 export interface Categorie {
   quoi: string;

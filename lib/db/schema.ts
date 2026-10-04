@@ -3,7 +3,6 @@ import { CHRONO_ACTUEL } from "@/lib/duel/chrono";
 import {
   index,
   integer,
-  real,
   sqliteTable,
   text,
   uniqueIndex,
@@ -77,111 +76,6 @@ export const documentType = sqliteTable(
     index("document_type_type_id").on(t.typeId),
   ],
 );
-
-export const block = sqliteTable(
-  "block",
-  {
-    id: text("id").primaryKey(), // stable id generated in the editor
-    documentId: text("document_id")
-      .notNull()
-      .references(() => document.id, { onDelete: "cascade" }),
-    position: integer("position").notNull(),
-    text: text("text").notNull().default(""),
-    checksum: text("checksum").notNull(),
-  },
-  (t) => [index("block_doc_position").on(t.documentId, t.position)],
-);
-
-export const link = sqliteTable(
-  "link",
-  {
-    id: text("id")
-      .primaryKey()
-      .$defaultFn(() => crypto.randomUUID()),
-    sourceDocId: text("source_doc_id")
-      .notNull()
-      .references(() => document.id, { onDelete: "cascade" }),
-    sourceBlockId: text("source_block_id").references(() => block.id, {
-      onDelete: "set null",
-    }),
-    targetDocId: text("target_doc_id")
-      .notNull()
-      .references(() => document.id, { onDelete: "cascade" }),
-    kind: text("kind", {
-      enum: [
-        "reference",
-        "defines",
-        "example_of",
-        "contradicts",
-        "supports",
-        "prerequisite_of",
-        "traduction",
-      ],
-    })
-      .notNull()
-      .default("reference"),
-    origin: text("origin", { enum: ["human", "ai"] })
-      .notNull()
-      .default("human"),
-    createdAt: integer("created_at", { mode: "timestamp" })
-      .notNull()
-      .default(sql`(unixepoch())`),
-  },
-  (t) => [
-    index("link_target").on(t.targetDocId),
-    index("link_source").on(t.sourceDocId),
-  ],
-);
-
-export const card = sqliteTable("card", {
-  id: text("id")
-    .primaryKey()
-    .$defaultFn(() => crypto.randomUUID()),
-  documentId: text("document_id")
-    .notNull()
-    .references(() => document.id, { onDelete: "cascade" }),
-  blockId: text("block_id").references(() => block.id, {
-    onDelete: "set null",
-  }),
-  // Set only for a card born from promoteQuestionToCard (lib/quiz/queries.ts)
-  // — distinguishes a chronically-missed quiz question's card from an
-  // ordinary Apprentissage word/rule card, which otherwise share this same
-  // table and have no other reliable way to tell them apart.
-  sourceQuestionId: text("source_question_id").references(() => quizQuestion.id, {
-    onDelete: "set null",
-  }),
-  front: text("front").notNull(),
-  back: text("back").notNull(),
-  state: text("state", {
-    enum: ["new", "learning", "review", "relearning"],
-  })
-    .notNull()
-    .default("new"),
-  due: integer("due", { mode: "timestamp" }),
-  stability: real("stability"),
-  difficulty: real("difficulty"),
-  reps: integer("reps").notNull().default(0),
-  lapses: integer("lapses").notNull().default(0),
-  // ts-fsrs's Card.learning_steps/scheduled_days — needed to resume
-  // scheduling correctly for cards mid-(re)learning, not just cosmetic.
-  learningSteps: integer("learning_steps").notNull().default(0),
-  scheduledDays: real("scheduled_days").notNull().default(0),
-  lastReview: integer("last_review", { mode: "timestamp" }),
-});
-
-export const reviewLog = sqliteTable("review_log", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
-  cardId: text("card_id")
-    .notNull()
-    .references(() => card.id, { onDelete: "cascade" }),
-  rating: integer("rating").notNull(),
-  state: text("state").notNull(),
-  stability: real("stability"),
-  difficulty: real("difficulty"),
-  reviewedAt: integer("reviewed_at", { mode: "timestamp" })
-    .notNull()
-    .default(sql`(unixepoch())`),
-});
 
 export const quizQuestion = sqliteTable(
   "quiz_question",
@@ -475,95 +369,6 @@ export const duelMatch = sqliteTable("duel_match", {
     .default(sql`(unixepoch())`),
 });
 
-// "Steelman" prompt (Home page) — surfaces a fiche you're presumably
-// confident about and asks for the strongest counter-argument, purely as a
-// writing exercise (nothing here changes the fiche's own content). History
-// kept rather than one-per-document, since revisiting the same fiche later
-// with a different counter-argument is exactly the kind of thing worth
-// being able to compare.
-export const steelmanEntry = sqliteTable("steelman_entry", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
-  documentId: text("document_id")
-    .notNull()
-    .references(() => document.id, { onDelete: "cascade" }),
-  counterArgument: text("counter_argument").notNull(),
-  createdAt: integer("created_at", { mode: "timestamp" })
-    .notNull()
-    .default(sql`(unixepoch())`),
-});
-
-// Tracking state for a film/série/livre/jeu vidéo — one row per document,
-// separate from `infobox` (descriptive facts: réalisateur, genre...)
-// because status/rating/completedAt need to be filterable and sortable
-// (the wishlist view is just `status = 'a-voir'`), which a free-form
-// label/value list can't support.
-export const oeuvre = sqliteTable("oeuvre", {
-  documentId: text("document_id")
-    .primaryKey()
-    .references(() => document.id, { onDelete: "cascade" }),
-  medium: text("medium", { enum: ["film", "serie", "livre", "jeu-video"] }).notNull(),
-  status: text("status", { enum: ["a-voir", "en-cours", "termine", "arrete"] }).notNull(),
-  rating: integer("rating"), // 0-10, null = pas noté
-  completedAt: integer("completed_at", { mode: "timestamp" }),
-});
-
-// A named, persisted filter combo on top of `listOeuvres` (medium/status/
-// rating/sort) — the "vue sauvegardée" idea (Anytype Sets, Vikunja saved
-// filters): revisit "jeux vidéo terminés notés ≥8" without re-picking
-// filters every time. Null fields mean "tous" for that dimension.
-export const oeuvreCollection = sqliteTable("oeuvre_collection", {
-  id: text("id")
-    .primaryKey()
-    .$defaultFn(() => crypto.randomUUID()),
-  name: text("name").notNull(),
-  medium: text("medium", { enum: ["film", "serie", "livre", "jeu-video"] }),
-  status: text("status", { enum: ["a-voir", "en-cours", "termine", "arrete"] }),
-  ratingMin: integer("rating_min"),
-  sort: text("sort", { enum: ["completed", "added", "rating", "title"] })
-    .notNull()
-    .default("completed"),
-  createdAt: integer("created_at", { mode: "timestamp" })
-    .notNull()
-    .default(sql`(unixepoch())`),
-});
-
-// Human-readable log of shipped features/fixes, written by whoever (me, in a
-// Claude Code session) makes a user-visible change — so "what did that last
-// change actually do" has an answer inside the app itself, not just buried
-// in chat history. Plain insert-only log, ordered by id (insertion order).
-export const changelogEntry = sqliteTable("changelog_entry", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
-  title: text("title").notNull(),
-  description: text("description").notNull(),
-  createdAt: integer("created_at", { mode: "timestamp" })
-    .notNull()
-    .default(sql`(unixepoch())`),
-});
-
-// Snapshot of a document's content right before it gets overwritten —
-// written by updateDocument, throttled (see SNAPSHOT_THROTTLE_MS) so a
-// single editing session or script run collapses into one entry instead of
-// one per 500ms autosave tick. Read-only after insertion, insert-only log
-// like changelogEntry.
-export const documentVersion = sqliteTable(
-  "document_version",
-  {
-    id: text("id")
-      .primaryKey()
-      .$defaultFn(() => crypto.randomUUID()),
-    documentId: text("document_id")
-      .notNull()
-      .references(() => document.id, { onDelete: "cascade" }),
-    title: text("title").notNull(),
-    contentJson: text("content_json", { mode: "json" }).notNull(),
-    contentText: text("content_text").notNull().default(""),
-    createdAt: integer("created_at", { mode: "timestamp" })
-      .notNull()
-      .default(sql`(unixepoch())`),
-  },
-  (t) => [index("document_version_document").on(t.documentId, t.createdAt)],
-);
-
 /**
  * Les erreurs remontées par les navigateurs.
  *
@@ -571,7 +376,7 @@ export const documentVersion = sqliteTable(
  * consulter — donc de savoir qu'il s'est passé quelque chose. Ici, elles sont
  * sous les yeux dans l'onglet Système du mode debug, à côté du reste.
  *
- * Table à écriture seule, comme changelogEntry : rien ne la met à jour, on y
+ * Table à écriture seule, comme un journal : rien ne la met à jour, on y
  * ajoute et on élague. L'élagage est fait à l'insertion (voir enregistrerErreur
  * dans lib/erreurs/journal.ts) — sans lui, une boucle de rendu chez un joueur
  * remplirait la base en une soirée.
@@ -724,6 +529,10 @@ export const partie = sqliteTable(
   // Posée quand cette partie est une manche de Playoffs à plusieurs plutôt
   // qu'une partie rapide — même convention que duel_session.matchId/matchRound.
   // Voir lib/multi/match.ts.
+  // La cascade est déclarée ici, PAS dans la base : la colonne est venue par
+  // ALTER TABLE … REFERENCES, sans ON DELETE (migration 0008), et SQLite ne
+  // modifie pas une clé existante. La base est en NO ACTION — voir
+  // lib/db/purge.test.ts, qui le vérifie. Ne pas compter sur la cascade.
   matchId: text("match_id").references(() => partieMatch.id, { onDelete: "cascade" }),
   matchRound: integer("match_round"),
   createdAt: integer("created_at", { mode: "timestamp" })

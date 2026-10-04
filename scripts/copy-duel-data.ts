@@ -3,9 +3,12 @@
  *
  * À passer une seule fois, au moment du découpage : les tables duel_* vivaient
  * dans la base partagée avec Hyphe, elles vivent désormais dans la base propre
- * à Tricky Quiz. Les originaux ne sont pas supprimés — ils resteront là,
- * inutilisés, ce qui laisse un retour en arrière possible en retirant
- * simplement TURSO_DUEL_DATABASE_URL.
+ * à Tricky Quiz. Les originaux ne sont pas supprimés, mais ils ne sont plus un
+ * retour en arrière : la base de Hyphe n'a que duel_session, duel_answer et
+ * duel_match, dans leur forme d'avant le découpage, et aucune des tables
+ * venues depuis. Retirer TURSO_DUEL_DATABASE_URL ne retombe d'ailleurs plus
+ * sur elle : getDuelDb() refuse ce repli vers une base distante
+ * (lib/db/cible.ts).
  *
  * Usage :
  *   TURSO_DATABASE_URL=… TURSO_AUTH_TOKEN=… \

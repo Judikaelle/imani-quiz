@@ -62,6 +62,12 @@ npx tsx --env-file=.env.local         lib/db/migrate-duel.ts  # le fichier local
 npx tsx --env-file=.env.secrets.local lib/db/migrate-duel.ts  # la production
 ```
 
+La première ligne suppose que `.env.local` déclare
+`TURSO_DUEL_DATABASE_URL=file:./data/duel.db`. Sans elle, le script retombait
+sur la base de contenu — celle de Hyphe, distante — et y appliquait les
+migrations de jeu ; il refuse désormais, comme `getDuelDb()`
+([`lib/db/cible.ts`](lib/db/cible.ts)).
+
 Le script annonce désormais **LOCALE** ou **DISTANTE** avant de toucher à quoi
 que ce soit, et son message d'échec donne ces deux lignes. Le lire.
 
@@ -183,11 +189,18 @@ vérifiait est redescendu dans le hook `pre-push`
 
 Il lance, du moins cher au plus cher, pour que le rouge tombe vite :
 
-1. **l'identité des commits** — instantanée, voir plus haut ;
-2. **le lint** ;
-3. **les tests unitaires** ;
-4. **la construction**, qui fait aussi le typage ;
-5. **les parcours**, sur deux moteurs.
+1. **l'arbre de travail** — ce qui part est ce qui est commité, mais ce que
+   les étapes suivantes lisent est le disque : un fichier oublié dans
+   `git add`, une correction pas encore commitée font refuser la poussée
+   (`PORTE_ARBRE_SALE=1` pour passer outre, et le dire) ;
+2. **l'identité des commits** — instantanée, voir plus haut ;
+3. **le lint** ;
+4. **les tests unitaires** ;
+5. **la construction**, qui fait aussi le typage ;
+6. **les parcours**, sur deux moteurs et sous la porte (`npm run e2e:porte`) :
+   un serveur déjà levé sur le port est refusé au lieu d'être joué, la
+   construction de l'étape 5 est reprise, un `.only` échoue, et dix échecs
+   arrêtent tout.
 
 [`lib/depot/garde-complete.test.ts`](lib/depot/garde-complete.test.ts) tient
 cette liste : un hook est un script, on en retire une étape en trois secondes,
@@ -221,7 +234,11 @@ le plus long des parcours et en Firefox seulement — qui n'attend pas un geste
 de l'utilisateur pour exposer les manettes. `e2e/manette.spec.ts` garde la
 sienne : elle pose `window.__pad`, que le masque respecte.
 
-Une seule exécution à la fois — port 3210 et bases partagés. Dedans, trois
+Une seule exécution à la fois — port 3210 et bases partagés. Sous la porte,
+c'est vérifié : un port occupé fait échouer la suite au lieu de la jouer
+contre le serveur de quelqu'un d'autre. Et chaque serveur levé repart d'une
+base vide (`npm run e2e:vider`) : elle cumulait les parties de chaque
+poussée, et des parcours passaient sur cet historique. Dedans, trois
 travailleurs : la suite entière tient en cinq minutes et demie, contre treize
 à un seul. Monter plus haut la rend capricieuse. Le son se coupe aux trois
 niveaux (argument Chromium, préférence Firefox en **chaîne**, réglage de
@@ -237,8 +254,8 @@ de suite, avec ses traces et ses captures, plutôt qu'au moment de pousser.
 `npm run deployer` — et **systématiquement** : dès que le hook a laissé passer
 une poussée, la version part en production. C'est le choix de Pierre du
 14 septembre 2026, et il se tient depuis que la porte est le hook lui-même :
-ce qui a franchi l'identité, le lint, les tests, la construction et les 108
-parcours n'a pas de raison d'attendre.
+ce qui a franchi l'arbre de travail, l'identité, le lint, les tests, la
+construction et les parcours n'a pas de raison d'attendre.
 
 Le geste reste séparé de `git push`, et ce n'est pas une nuance : une poussée
 refusée ne doit rien déployer, et il arrive qu'on pousse sans vouloir servir —

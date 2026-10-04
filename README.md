@@ -88,7 +88,7 @@ accès si elle manque. Voir [`.env.example`](.env.example) pour le détail.
 |---|---|
 | `TURSO_DATABASE_URL` | Base de **contenu** (questions, documents) — lue seulement. |
 | `TURSO_AUTH_TOKEN` | Jeton Turso du contenu. Vide pour un fichier local. |
-| `TURSO_DUEL_DATABASE_URL` | Base de **jeu** (duel_*), écrite et migrée par Tricky Quiz. Vide = repli sur la base de contenu. |
+| `TURSO_DUEL_DATABASE_URL` | Base de **jeu** (duel_*), écrite et migrée par Tricky Quiz. Vide = repli sur la base de contenu, si c'est un fichier local ; refusé sinon. |
 | `TURSO_DUEL_AUTH_TOKEN` | Jeton Turso du jeu. À défaut, celui du contenu est réutilisé. |
 | `AUTH_SECRET` | Clé HMAC signant le cookie de session. La changer déconnecte tout le monde. |
 | `AUTH_USERS` | Roster fixe en JSON — il n'y a pas d'inscription. |
@@ -168,10 +168,12 @@ pour développer, jouer et lancer toute la suite. Les identifiants Turso ne
 servent qu'aux bases hébergées, et personne n'en a besoin pour contribuer.
 
 On pousse **directement sur `main`**, et **tout se vérifie avant** : le hook
-`pre-push` ([`.githooks/pre-push`](.githooks/pre-push)) lance l'identité des
-commits, le lint, les tests unitaires, la construction — qui fait aussi le
-typage — puis les **42 parcours** sur deux moteurs. Environ six minutes, dans
-cet ordre pour que le rouge tombe vite, et il refuse la poussée au premier.
+`pre-push` ([`.githooks/pre-push`](.githooks/pre-push)) vérifie que l'arbre de
+travail est commité, puis lance l'identité des commits, le lint, les tests
+unitaires, la construction — qui fait aussi le typage — et enfin **les
+parcours** sur deux moteurs, dont Playwright annonce le nombre en partant.
+Une douzaine de minutes, dans cet ordre pour que le rouge tombe vite, et il
+refuse la poussée au premier.
 
 **Il faut avoir lancé `npm install` au moins une fois depuis ce dépôt** : c'est
 son script `prepare` qui branche le hook, et ce branchement est local à chaque

@@ -8,7 +8,7 @@ import { RangeeDeReglages, Reglage } from "@/components/quiz/reglages-en-rangee"
 import { libelleDesMatieres } from "@/lib/quiz/matieres";
 import type { ThemeWithCount } from "@/lib/quiz/queries";
 import { DUEL_TIMER_SECONDS } from "@/lib/duel/chrono";
-import { SOLO_QUESTION_COUNTS } from "@/lib/solo/queries";
+import { SOLO_QUESTION_COUNTS } from "@/lib/solo/format";
 
 /**
  * Deux réglages, et on part.
