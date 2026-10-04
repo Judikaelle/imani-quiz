@@ -17,7 +17,9 @@
  * les parties et tous les scores, mais plus les énoncés.
  *
  * Chaque sauvegarde porte la base lue et l'instant, et n'en remplace jamais
- * une autre — voir lib/depot/sauvegarde.ts.
+ * une autre. Elle lit toute la base d'un seul lot de lecture, donc à un seul
+ * instant : une partie jouée pendant la sauvegarde y est entière ou absente,
+ * jamais à moitié — voir lib/depot/sauvegarde.ts.
  *
  * Usage — `npm run sauvegarde` lit lui-même .env.secrets.local : les secrets
  * ne s'exportent pas dans le shell (voir lib/depot/garde-secrets.test.ts).
@@ -27,29 +29,7 @@
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { createClient } from "@libsql/client";
-import { ecrireSauvegarde, nomDeSauvegarde } from "@/lib/depot/sauvegarde";
-
-/**
- * Ce qu'on laisse dehors.
- *
- * `sqlite_%` est exclu par la requête : ce sont les tables internes du moteur,
- * que SQLite reconstruit tout seul. `__drizzle_migrations`, en revanche, est
- * sauvegardée — sans elle, une base restaurée ne sait plus quelles migrations
- * elle a déjà reçues, et `db:migrate` les rejouerait toutes pour échouer sur
- * la première table déjà existante.
- */
-const IGNOREES = new Set(["_litestream_seq", "_litestream_lock"]);
-
-function citer(valeur: unknown): string {
-  if (valeur === null || valeur === undefined) return "NULL";
-  if (typeof valeur === "number") return String(valeur);
-  if (typeof valeur === "bigint") return valeur.toString();
-  if (valeur instanceof ArrayBuffer || ArrayBuffer.isView(valeur)) {
-    const octets = new Uint8Array(valeur instanceof ArrayBuffer ? valeur : valeur.buffer);
-    return `X'${Array.from(octets, (o) => o.toString(16).padStart(2, "0")).join("")}'`;
-  }
-  return `'${String(valeur).replace(/'/g, "''")}'`;
-}
+import { ecrireSauvegarde, exporterLaBase, nomDeSauvegarde } from "@/lib/depot/sauvegarde";
 
 async function main() {
   const url = process.env.TURSO_DUEL_DATABASE_URL;
@@ -68,46 +48,19 @@ async function main() {
     : join("data", "sauvegardes");
   mkdirSync(dossier, { recursive: true });
 
-  const tables = (
-    await db.execute("select name, sql from sqlite_master where type = 'table' and name not like 'sqlite_%'")
-  ).rows.filter((r) => !IGNOREES.has(String(r.name)));
-
-  const morceaux: string[] = [
+  const { sql, tables } = await exporterLaBase(db, [
     `-- Sauvegarde de la base de jeu de Tricky Quiz`,
     `-- ${debut.toISOString()}`,
     `-- ${base}`,
-    "PRAGMA foreign_keys = OFF;",
-    "BEGIN TRANSACTION;",
-    "",
-  ];
+  ]);
   let total = 0;
-
   for (const table of tables) {
-    const nom = String(table.name);
-    morceaux.push(`DROP TABLE IF EXISTS \`${nom}\`;`, `${table.sql};`);
-    const lignes = await db.execute(`select * from \`${nom}\``);
-    for (const ligne of lignes.rows) {
-      const colonnes = lignes.columns.map((c) => `\`${c}\``).join(", ");
-      const valeurs = lignes.columns.map((c) => citer((ligne as Record<string, unknown>)[c])).join(", ");
-      morceaux.push(`INSERT INTO \`${nom}\` (${colonnes}) VALUES (${valeurs});`);
-    }
-    // Les index sont recréés après les données : les poser avant ferait
-    // indexer chaque insertion, pour rien.
-    const index = (
-      await db.execute({
-        sql: "select sql from sqlite_master where type = 'index' and tbl_name = ? and sql is not null",
-        args: [nom],
-      })
-    ).rows;
-    for (const i of index) morceaux.push(`${i.sql};`);
-    morceaux.push("");
-    total += lignes.rows.length;
-    console.log(`${nom} : ${lignes.rows.length} ligne(s)`);
+    console.log(`${table.nom} : ${table.lignes} ligne(s)`);
+    total += table.lignes;
   }
 
-  morceaux.push("COMMIT;", "PRAGMA foreign_keys = ON;", "");
   const chemin = join(dossier, nomDeSauvegarde(url, debut));
-  ecrireSauvegarde(chemin, morceaux.join("\n"));
+  ecrireSauvegarde(chemin, sql);
   console.log(`\n${total} ligne(s) au total → ${chemin}`);
 }
 
