@@ -13,8 +13,8 @@ const MODES: Record<string, string> = { duel: "Duel", multi: "Multijoueur", roya
 /**
  * Les questions signalées par les joueurs, une carte par question.
  *
- * On lit, on corrige dans Hyphe — Tricky Quiz n'écrit pas le contenu — puis
- * on range la question dans « Traitées ». Le ticket GitHub est un lien
+ * On lit, on corrige — dans Debug › Corpus, où mène « Retoucher », ou dans
+ * Hyphe — puis on range la question dans « Traitées ». Le ticket GitHub est un lien
  * pré-rempli, pour ce qui demande d'en parler avant de corriger : rien ne part
  * sans un clic sur la page de GitHub.
  */
@@ -100,6 +100,9 @@ function CarteDeQuestion({ q }: { q: QuestionSignalee }) {
         >
           {enCours ? "…" : q.traitee ? "Rouvrir" : "Marquer traitée"}
         </button>
+        <Link href={`/debug?onglet=corpus&q=${encodeURIComponent(q.questionId)}`} className="text-xs font-bold underline">
+          Retoucher
+        </Link>
         <a
           href={lienDeTicket({ enonce: q.enonce, reponse: q.reponse, questionId: q.questionId, raisons: q.signalements.map((s) => s.raison) })}
           target="_blank"

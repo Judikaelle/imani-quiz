@@ -15,7 +15,9 @@ import { VERSION } from "@/lib/changelog";
 import { compterErreurs, listerErreurs } from "@/lib/erreurs/journal";
 import { peutDebugger } from "@/lib/debug/acces";
 import { ONGLETS, OUTILS, lienDOnglet, ongletDemande, outilDemande } from "@/lib/debug/onglets";
-import { chercherQuestions, STATUTS, type Statut } from "@/lib/debug/questions";
+import { lotDemande } from "@/lib/debug/lots";
+import { chercherQuestions, FILTRES_DE_NIVEAU, type FiltreDeNiveau, STATUTS, type Statut } from "@/lib/debug/questions";
+import { dernieresRetouches } from "@/lib/debug/retouche";
 import { getCorpusStats, getJeuStats } from "@/lib/debug/stats";
 import { playerName } from "@/lib/duel/display";
 import { navTransition } from "@/lib/nav/transition";
@@ -50,7 +52,17 @@ function Chiffre({ valeur, quoi, ton }: { valeur: number | string; quoi: string;
 export default async function DebugPage({
   searchParams,
 }: {
-  searchParams: Promise<{ onglet?: string; outil?: string; statut?: string; theme?: string; q?: string; page?: string; vue?: string }>;
+  searchParams: Promise<{
+    onglet?: string;
+    outil?: string;
+    statut?: string;
+    theme?: string;
+    q?: string;
+    niveau?: string;
+    lot?: string;
+    page?: string;
+    vue?: string;
+  }>;
 }) {
   const username = await getSessionUsername();
   if (!peutDebugger(username)) notFound();
@@ -61,6 +73,9 @@ export default async function DebugPage({
   const statut = (STATUTS.includes(params.statut as Statut) ? params.statut : "toutes") as Statut;
   const theme = params.theme || null;
   const texte = params.q?.trim() || null;
+  const niveau = FILTRES_DE_NIVEAU.includes(params.niveau as FiltreDeNiveau) ? (params.niveau as FiltreDeNiveau) : null;
+  // Un lot inconnu de lib/debug/lots.ts ne filtre rien, plutôt que de tout vider.
+  const lot = lotDemande(params.lot);
   const page = Math.max(1, Number(params.page) || 1);
 
   /*
@@ -77,8 +92,11 @@ export default async function DebugPage({
     corpusOuvert ? getCorpusStats() : null,
     corpusOuvert ? getJeuStats() : null,
     corpusOuvert ? listQuizThemes() : [],
-    corpusOuvert ? chercherQuestions(statut, theme, texte, page) : null,
+    corpusOuvert ? chercherQuestions(statut, theme, texte, page, { niveau, ids: lot?.questions ?? null }) : null,
   ]);
+  // Les retouches des seules questions de la page : une requête sur la base de
+  // jeu, vingt identifiants au plus.
+  const retouches = trouvees ? await dernieresRetouches(trouvees.questions.map((q) => q.id)) : new Map();
   const [erreurs, compteErreurs] = await Promise.all([
     systeme ? listerErreurs(40) : [],
     systeme ? compterErreurs() : { total: 0, derniere: null },
@@ -218,8 +236,11 @@ export default async function DebugPage({
                     statut={statut}
                     theme={theme}
                     texte={texte}
+                    niveau={niveau}
+                    lot={lot?.id ?? null}
                     page={page}
                     themes={themes}
+                    retouches={retouches}
                   />
                 </section>
               )}

@@ -120,6 +120,15 @@ export const quizQuestion = sqliteTable(
     // Only meaningful when factCheck = "flagged" — what the source actually
     // says, for human review on the Vérification page.
     factCheckNote: text("fact_check_note"),
+    // Ce que la question exige de qui y répond. Posé par la passe de
+    // vérification de Hyphe, à qui la colonne appartient, et retouchable
+    // depuis Debug › Corpus. « expert » est ce que le jeu appelle
+    // « Difficile ». Nul tant que la question n'a pas été reprise.
+    difficulty: text("difficulty", { enum: ["facile", "moyen", "expert"] }),
+    // D'autres façons de poser la même question, que Hyphe tire au hasard à
+    // chaque séance. Tricky Quiz ne les joue pas ; le Debug les montre et les
+    // retouche, parce qu'un fait corrigé dans l'énoncé doit l'être aussi là.
+    variantes: text("variantes", { mode: "json" }).$type<string[] | null>(),
     // A question missed often enough (see CHRONIC_MISS_THRESHOLD in
     // lib/quiz/queries.ts) can be turned into its own FSRS card for
     // individualized spaced repetition, on top of staying in the normal
@@ -791,4 +800,31 @@ export const tentative = sqliteTable(
     quandMs: integer("quand_ms").notNull(),
   },
   (t) => [index("tentative_cle_quand").on(t.cle, t.quandMs), index("tentative_quand").on(t.quandMs)],
+);
+
+/**
+ * Les retouches faites à une question depuis Debug › Corpus.
+ *
+ * La question vit dans la base de Hyphe, qui n'en garde aucun historique. La
+ * retouche, elle, est un geste de l'équipe de Tricky Quiz, et c'est ici
+ * qu'elle se consigne : qui, quand, et chaque champ avant et après. De quoi
+ * relire ce qui a changé, et revenir en arrière à la main.
+ *
+ * Une ligne par enregistrement, avec les seuls champs qui ont changé.
+ */
+export const questionRetouche = sqliteTable(
+  "question_retouche",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    questionId: text("question_id").notNull(),
+    username: text("username").notNull(),
+    /** `{ champ: { avant, apres } }`, champ au nom du schéma (`mnemonic`, `difficulty`…). */
+    changements: text("changements", { mode: "json" })
+      .$type<Record<string, { avant: unknown; apres: unknown }>>()
+      .notNull(),
+    createdAt: integer("created_at", { mode: "timestamp" })
+      .notNull()
+      .default(sql`(unixepoch())`),
+  },
+  (t) => [index("question_retouche_question").on(t.questionId, t.createdAt)],
 );

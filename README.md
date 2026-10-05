@@ -95,7 +95,7 @@ accès si elle manque. Voir [`.env.example`](.env.example) pour le détail.
 
 | Variable | Rôle |
 |---|---|
-| `TURSO_DATABASE_URL` | Base de **contenu** (questions, documents) — lue, et Tricky Quiz n'y écrit que les statistiques de séance de Pierre (`quiz_session`, `quiz_attempt`) : la base est la sienne, et ces tables ne disent pas qui a répondu. |
+| `TURSO_DATABASE_URL` | Base de **contenu** (questions, documents) — lue, et Tricky Quiz n'y écrit que les statistiques de séance de Pierre (`quiz_session`, `quiz_attempt`), et les retouches de questions faites dans Debug › Corpus, consignées dans la base de jeu (`question_retouche`). |
 | `TURSO_AUTH_TOKEN` | Jeton Turso du contenu. Vide pour un fichier local. |
 | `TURSO_DUEL_DATABASE_URL` | Base de **jeu** (duel_*), écrite et migrée par Tricky Quiz. Vide = repli sur la base de contenu, si c'est un fichier local ; refusé sinon. |
 | `TURSO_DUEL_AUTH_TOKEN` | Jeton Turso du jeu. À défaut, celui du contenu est réutilisé. |

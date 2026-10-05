@@ -1,12 +1,17 @@
 import { after, before, describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { eq } from "drizzle-orm";
+import type { DrizzleDb } from "@/lib/db/client";
+import { quizQuestion } from "@/lib/db/schema";
 import { seedThemes, useTestDb } from "@/lib/test-support/db";
+import { LOTS, lotDemande } from "./lots";
 import { chercherQuestions, nombreDePages, PAR_PAGE } from "./questions";
 
 let cleanup: () => void;
+let contentDb: DrizzleDb;
 
 before(async () => {
-  ({ cleanup } = await useTestDb());
+  ({ cleanup, contentDb } = await useTestDb());
   await seedThemes([
     { slug: "cg-histoire", name: "Histoire", questions: 3, mnemonic: "Un crochet." },
     { slug: "cg-sciences", name: "Sciences", questions: 2 },
@@ -38,6 +43,14 @@ describe("la fouille du corpus", () => {
     assert.ok(parReponse.total >= 5, "la réponse « A » est partagée par tout le corpus semé");
   });
 
+  it("retrouve une question par son identifiant entier", async () => {
+    // C'est ce que porte une fiche de signalement : le lien qui mène à la
+    // retouche cherche la question par là.
+    const { total, questions } = await chercherQuestions("toutes", null, "cg-sciences-q1", 1);
+    assert.equal(total, 1);
+    assert.equal(questions[0].id, "cg-sciences-q1");
+  });
+
   it("isole les vérifiées auxquelles il manque une astuce", async () => {
     // Rien n'est vérifié dans le corpus semé : le filtre ne doit rien inventer.
     const { total } = await chercherQuestions("sans-astuce", null, null, 1);
@@ -58,5 +71,34 @@ describe("la fouille du corpus", () => {
     assert.equal(nombreDePages(0), 1);
     assert.equal(nombreDePages(PAR_PAGE), 1);
     assert.equal(nombreDePages(PAR_PAGE + 1), 2);
+  });
+
+  it("filtre par niveau, et isole les questions qui n'en ont pas", async () => {
+    await contentDb.update(quizQuestion).set({ difficulty: "expert" }).where(eq(quizQuestion.id, "cg-histoire-q0")).run();
+    const difficiles = await chercherQuestions("toutes", null, null, 1, { niveau: "expert" });
+    assert.deepEqual(
+      difficiles.questions.map((q) => [q.id, q.difficulty]),
+      [["cg-histoire-q0", "expert"]],
+    );
+    const sansNiveau = await chercherQuestions("toutes", null, null, 1, { niveau: "sans" });
+    assert.equal(sansNiveau.total, 4);
+  });
+
+  it("se restreint aux questions d'un lot, même quand certaines manquent", async () => {
+    // Un lot porte des identifiants de la base de Hyphe : une question retirée
+    // depuis ne doit ni faire échouer la fouille, ni compter.
+    const { total, questions } = await chercherQuestions("toutes", null, null, 1, {
+      ids: ["cg-sciences-q1", "cg-histoire-q2", "retiree-depuis"],
+    });
+    assert.equal(total, 2);
+    assert.deepEqual(questions.map((q) => q.id).sort(), ["cg-histoire-q2", "cg-sciences-q1"]);
+  });
+});
+
+describe("les lots de vérification", () => {
+  it("portent chacun des questions distinctes", () => {
+    for (const lot of LOTS) assert.equal(new Set(lot.questions).size, lot.questions.length, lot.id);
+    assert.equal(lotDemande("lot-1")?.questions.length, 50);
+    assert.equal(lotDemande("lot-inconnu"), null);
   });
 });

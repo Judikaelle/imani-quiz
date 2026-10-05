@@ -116,6 +116,39 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
   await expect(page.getByText("points pour cette réponse")).toBeVisible();
 });
 
+/**
+ * Retoucher une question depuis le corpus, et n'écrire que ce qui change.
+ *
+ * Le navigateur et la base ne voient pas un texte de la même façon : un
+ * formulaire envoie ses zones de texte en CRLF, la base les garde en LF. Au
+ * premier essai à la main, changer le seul niveau enregistrait aussi
+ * l'explication — qui porte deux paragraphes, comme dans le vrai corpus. Le
+ * parcours change donc le niveau, et rien que lui, et lit ce qui s'est écrit.
+ *
+ * Une question par navigateur : les deux projets jouent sur le même serveur
+ * et la même base, et le second trouverait sinon la retouche déjà faite. Le
+ * niveau visé dépend de celui qui est là, pour qu'un serveur réutilisé ou un
+ * second essai retouche encore quelque chose.
+ */
+test("une question se retouche depuis le corpus, et seul ce qui change s'écrit", async ({ page }, testInfo) => {
+  test.setTimeout(90_000);
+  const id = testInfo.project.name === "firefox" ? "cg-sciences-q3" : "cg-histoire-q3";
+  await seConnecter(page, "Pierre", "pierre");
+  await aller(page, `/debug?onglet=corpus&q=${id}`);
+
+  const fiche = page.locator("details").first();
+  await expect(fiche).toContainText("question 4", { timeout: 20_000 });
+  const visee = (await fiche.locator("summary").innerText()).includes("Difficile") ? "Moyen" : "Difficile";
+  await fiche.click();
+  await fiche.getByRole("button", { name: "Retoucher" }).click();
+  await fiche.getByLabel("Niveau").selectOption({ label: visee });
+  await fiche.getByRole("button", { name: "Enregistrer" }).click();
+
+  await expect(fiche.getByRole("status")).toHaveText("Retouche enregistrée : niveau.", { timeout: 20_000 });
+  await expect(fiche.locator("summary")).toContainText(visee);
+  await expect(fiche.getByText(/Retouche de Pierre/).first()).toBeVisible();
+});
+
 test("le rythme du reveal se règle et se retient", async ({ page }) => {
   // Réglage d'appareil, comme le son : il doit survivre au rechargement,
   // sinon il faudrait le reposer à chaque partie.
