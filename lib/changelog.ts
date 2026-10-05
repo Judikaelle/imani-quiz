@@ -156,11 +156,27 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "ajout",
-        text: "Outillage&nbsp;: **le niveau et les lots de vérification dans Debug › Corpus.** Chaque fiche dit son niveau — Facile, Moyen ou Difficile —, un filtre retrouve un niveau ou ce qui n’en a pas encore, un autre le lot 1 entier. Une fiche de signalement mène droit à la retouche de sa question.",
+        text: "Outillage&nbsp;: **le niveau et les lots de vérification dans Debug › Corpus.** Chaque fiche dit son niveau — Facile, Moyen ou Difficile —, un filtre retrouve un niveau ou ce qui n’en a pas encore, un autre un lot vérifié entier. Une fiche de signalement mène droit à la retouche de sa question.",
       },
       {
         kind: "changement",
         text: "**50 questions de culture générale vérifiées sur pièces**, chacune sur Wikipédia et, pour tout fait daté ou chiffré, sur une seconde source, puis dotée d’une astuce et d’un niveau. Aucune bonne réponse n’était fausse, mais 22 questions portaient une erreur autour&nbsp;: l’astuce de Canberra la disait bâtie «&nbsp;pile entre&nbsp;» Sydney et Melbourne, l’hélium était vu dans la couronne solaire, Verstappen n’avait jamais perdu. Ces corrections vivent dans la base, et sont en ligne depuis le 5 octobre.",
+      },
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 2**, de la même façon. Aucune bonne réponse n’était fausse, mais 14 portaient une erreur de fond&nbsp;: Ang Lee n’est pas américain, «&nbsp;l’Enfer du Nord&nbsp;» doit son nom au Nord dévasté de 1919 et non aux pavés, et le record des nominations aux Oscars est à Walt Disney, pas à Meryl Streep. Huit énoncés soufflaient aussi la réponse, comme «&nbsp;l’expression des émotions&nbsp;» pour l’expressionnisme. En ligne depuis le 5 octobre, comme le lot 1.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **les signalements de Hyphe se relisent dans Debug › Signalements.** Une troisième vue, «&nbsp;À relire (Hyphe)&nbsp;», rassemble les questions dont la relecture automatique de Hyphe n’a pas retrouvé la réponse dans la source citée — souvent un synonyme ou un tableau, parfois une vraie erreur. Chacune mène à sa retouche, ou retourne d’un bouton à la file des «&nbsp;à vérifier&nbsp;» quand c’était un faux positif&nbsp;; le geste s’inscrit dans l’historique de la question.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **Debug › Corpus ne montre plus que la culture générale**, la seule que le jeu tire&nbsp;: les fiches de Hyphe gonflaient les compteurs et prêtaient au Corpus des thèmes qu’aucune partie ne joue. Les compteurs disent combien de questions ont un niveau, la liste des thèmes qui doublait les filtres est partie, les chiffres des parties sont rangés dans Système, et deux filtres s’ajoutent&nbsp;: «&nbsp;Avec niveau&nbsp;», et l’origine d’une vérification — un lot vérifié à la main, Wikidata, ou une autre passe.",
+      },
+      {
+        kind: "correctif",
+        text: "Outillage&nbsp;: dans Debug › Corpus, **l’adresse d’une source ne déborde plus de sa fiche** et l’explication garde ses paragraphes. Les filtres ouvrent une adresse au nom de l’onglet, «&nbsp;corpus&nbsp;», et non plus à l’ancien «&nbsp;questions&nbsp;».",
       },
     ],
   },

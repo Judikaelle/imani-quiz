@@ -1,6 +1,7 @@
-import { and, eq, inArray, isNull, like, or, sql, type SQL } from "drizzle-orm";
+import { and, eq, inArray, isNotNull, isNull, like, ne, not, or, sql, type SQL } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import { document, documentType, entityType, quizQuestion } from "@/lib/db/schema";
+import { LOTS } from "./lots";
 import { NIVEAUX, type Niveau } from "./retouche-regles";
 
 /**
@@ -25,14 +26,59 @@ export const STATUT_LABELS: Record<Statut, string> = {
 
 export const PAR_PAGE = 20;
 
-/** Les niveaux qu'on filtre, plus « sans » : ce qui n'en a pas encore reçu. */
-export const FILTRES_DE_NIVEAU = [...NIVEAUX, "sans"] as const;
+/**
+ * Les niveaux qu'on filtre, encadrés de « avec » — tout ce qui en a reçu un,
+ * d'un seul filtre plutôt que trois — et de « sans », ce qui n'en a pas encore.
+ */
+export const FILTRES_DE_NIVEAU = ["avec", ...NIVEAUX, "sans"] as const;
 export type FiltreDeNiveau = (typeof FILTRES_DE_NIVEAU)[number];
+
+/**
+ * D'où vient une vérification.
+ *
+ * Toutes ne se valent pas, et le chiffre « vérifiées » les mêlait :
+ * - `lots` — reprises à la main, par lots, sur pièces (lib/debug/lots.ts) ;
+ * - `wikidata` — questions générées depuis Wikidata, la réponse lue telle
+ *   quelle dans l'entité, et marquées vérifiées à leur création ;
+ * - `autre` — vérifiées ou signalées par une autre passe, dont la relecture
+ *   automatique de Hyphe qui signale une réponse absente de son article.
+ */
+export const ORIGINES = ["lots", "wikidata", "autre"] as const;
+export type Origine = (typeof ORIGINES)[number];
+
+export const ORIGINE_LABELS: Record<Origine, string> = {
+  lots: "Lots vérifiés à la main",
+  wikidata: "Générées depuis Wikidata",
+  autre: "Autres passes",
+};
+
+/** Ce que la passe Wikidata écrit en tête de sa note, et qui la reconnaît. */
+const NOTE_WIKIDATA = "Générée depuis l'entité Wikidata%";
+
+/**
+ * La culture générale : les types `cg-*`, seul corpus que le jeu tire.
+ *
+ * La base de Hyphe porte aussi les questions de ses fiches — 768 le 5 octobre
+ * 2026 —, qu'aucune partie ne joue : Multijoueur, Royale et Entraînement ne
+ * proposent que les thèmes `cg-*`. Le debug les comptait pourtant, et prêtait
+ * au jeu des thèmes qu'il n'a pas (« concept », « mot-anglais »…).
+ */
+export const CULTURE_GENERALE = sql`exists (
+  select 1 from ${documentType}
+  join ${entityType} on ${entityType.id} = ${documentType.typeId}
+  where ${documentType.documentId} = ${quizQuestion.documentId} and ${entityType.slug} like 'cg-%'
+)`;
+
+/** Toutes les questions des lots, pour reconnaître ce qui a été repris à la main. */
+const IDS_DES_LOTS: readonly string[] = LOTS.flatMap((l) => l.questions);
 
 export interface OptionsDeFouille {
   niveau?: FiltreDeNiveau | null;
   /** Les questions d'un lot de vérification (lib/debug/lots.ts). */
   ids?: readonly string[] | null;
+  origine?: Origine | null;
+  /** Les questions des lots, toutes ; celles de lib/debug/lots.ts par défaut. */
+  lotsConnus?: readonly string[];
 }
 
 export interface QuestionTrouvee {
@@ -53,10 +99,26 @@ export interface QuestionTrouvee {
   themes: string;
 }
 
+/** Une question des lots, générée depuis Wikidata, ou vérifiée — ou signalée — autrement. */
+function conditionDOrigine(origine: Origine, lots: readonly string[]): SQL | undefined {
+  const dansUnLot = lots.length ? inArray(quizQuestion.id, [...lots]) : sql`0`;
+  const deWikidata = like(quizQuestion.factCheckNote, NOTE_WIKIDATA);
+  if (origine === "lots") return dansUnLot;
+  if (origine === "wikidata") return deWikidata;
+  // Une note vide n'est pas de Wikidata : `not like` sur NULL ne rendrait rien.
+  return and(
+    ne(quizQuestion.factCheck, "unverified"),
+    not(dansUnLot),
+    or(isNull(quizQuestion.factCheckNote), not(deWikidata)),
+  );
+}
+
 function condition(statut: Statut, theme: string | null, texte: string | null, options: OptionsDeFouille): SQL | undefined {
-  const morceaux: (SQL | undefined)[] = [];
+  const morceaux: (SQL | undefined)[] = [CULTURE_GENERALE];
   if (options.niveau === "sans") morceaux.push(isNull(quizQuestion.difficulty));
+  else if (options.niveau === "avec") morceaux.push(isNotNull(quizQuestion.difficulty));
   else if (options.niveau) morceaux.push(eq(quizQuestion.difficulty, options.niveau));
+  if (options.origine) morceaux.push(conditionDOrigine(options.origine, options.lotsConnus ?? IDS_DES_LOTS));
   // Un lot vide ne rend rien, plutôt que tout le corpus.
   if (options.ids) morceaux.push(options.ids.length ? inArray(quizQuestion.id, [...options.ids]) : sql`0`);
   if (statut === "verifiees") morceaux.push(eq(quizQuestion.factCheck, "verified"));

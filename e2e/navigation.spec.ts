@@ -81,7 +81,10 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
   await sections.getByRole("link", { name: "Corpus" }).click();
   await expect(page).toHaveURL(/onglet=corpus/);
   await expect(page.getByRole("heading", { name: "Corpus" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Parties" })).toBeVisible();
+  // Les chiffres des parties ont quitté le Corpus pour Système le 5 octobre
+  // 2026 : la page ne garde que le corpus et sa fouille.
+  await expect(page.getByRole("heading", { name: "Les questions" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Parties" })).toHaveCount(0);
 
   // La fouille vit sous les chiffres, dans la même section : on lit « douze
   // vérifiées sans astuce », et on veut les douze sans changer d'écran.

@@ -1,9 +1,18 @@
-import { desc, eq, inArray } from "drizzle-orm";
+import { and, desc, eq, inArray } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import { questionRetouche, quizQuestion } from "@/lib/db/schema";
 import { viderCacheQuestions } from "@/lib/duel/cache-questions";
 import { getDuelDb } from "@/lib/duel/db";
-import { type Champ, changementsEntre, type EtatQuestion, type ResultatRetouche, type Saisie, valider, versionDe } from "./retouche-regles";
+import {
+  type Champ,
+  changementsEntre,
+  type EtatQuestion,
+  resumerRetouche,
+  type ResultatRetouche,
+  type Saisie,
+  valider,
+  versionDe,
+} from "./retouche-regles";
 
 export type { ResultatRetouche } from "./retouche-regles";
 
@@ -82,10 +91,52 @@ export async function retoucherQuestion(
   return { ok: true, champs };
 }
 
+/**
+ * Rend à la file des « à vérifier » une question que Hyphe avait signalée à
+ * tort.
+ *
+ * La relecture automatique de Hyphe signale une question dont la réponse ne
+ * se retrouve pas dans l'article cité : souvent un synonyme ou un tableau, un
+ * faux positif. La lever ne la dit pas vérifiée — rien ne l'a été —, elle la
+ * remet dans la file, où le prochain lot la reprendra sur pièces. La note
+ * part avec le signalement, et le journal garde les deux.
+ */
+export async function leverSignalement(username: string, id: string): Promise<{ ok: true } | { ok: false; erreurs: string[] }> {
+  const ligne = await getDb()
+    .select({ factCheck: quizQuestion.factCheck, factCheckNote: quizQuestion.factCheckNote })
+    .from(quizQuestion)
+    .where(eq(quizQuestion.id, id))
+    .get();
+  if (!ligne) return { ok: false, erreurs: ["Cette question n'existe plus dans la base."] };
+  if (ligne.factCheck !== "flagged") {
+    return { ok: false, erreurs: ["Cette question n'est plus signalée : quelqu'un l'a déjà traitée."] };
+  }
+  await getDb()
+    .update(quizQuestion)
+    .set({ factCheck: "unverified", factCheckNote: null })
+    .where(and(eq(quizQuestion.id, id), eq(quizQuestion.factCheck, "flagged")))
+    .run();
+  await getDuelDb()
+    .insert(questionRetouche)
+    .values({
+      questionId: id,
+      username,
+      changements: {
+        factCheck: { avant: "flagged", apres: "unverified" },
+        factCheckNote: { avant: ligne.factCheckNote, apres: null },
+      },
+    })
+    .run();
+  return { ok: true };
+}
+
 export interface RetoucheResumee {
   username: string;
   createdAt: Date;
+  /** Les colonnes écrites, par leur nom de schéma. */
   champs: string[];
+  /** Les mêmes, telles que l'écran les dit — voir resumerRetouche. */
+  quoi: string[];
 }
 
 /** Les dernières retouches de chaque question demandée, la plus récente d'abord. */
@@ -105,7 +156,12 @@ export async function dernieresRetouches(ids: string[], parQuestion = 3): Promis
     .all();
   for (const l of lignes) {
     const liste = parId.get(l.questionId) ?? [];
-    if (liste.length < parQuestion) liste.push({ username: l.username, createdAt: l.createdAt, champs: Object.keys(l.changements) });
+    if (liste.length < parQuestion) liste.push({
+        username: l.username,
+        createdAt: l.createdAt,
+        champs: Object.keys(l.changements),
+        quoi: resumerRetouche(l.changements),
+      });
     parId.set(l.questionId, liste);
   }
   return parId;

@@ -7,6 +7,9 @@ import {
   FILTRES_DE_NIVEAU,
   type FiltreDeNiveau,
   nombreDePages,
+  ORIGINE_LABELS,
+  ORIGINES,
+  type Origine,
   PAR_PAGE,
   type QuestionTrouvee,
   STATUT_LABELS,
@@ -14,7 +17,7 @@ import {
   type Statut,
 } from "@/lib/debug/questions";
 import type { RetoucheResumee } from "@/lib/debug/retouche";
-import { CHAMP_LABELS, type Champ, type EtatQuestion, NIVEAU_LABELS, versionDe } from "@/lib/debug/retouche-regles";
+import { type EtatQuestion, NIVEAU_LABELS, versionDe } from "@/lib/debug/retouche-regles";
 import { playerName } from "@/lib/duel/display";
 
 /**
@@ -41,10 +44,19 @@ const ETAT_LABEL: Record<QuestionTrouvee["factCheck"], string> = {
   unverified: "à vérifier",
 };
 
-const NIVEAU_FILTRE_LABEL: Record<FiltreDeNiveau, string> = { ...NIVEAU_LABELS, sans: "Sans niveau" };
+const NIVEAU_FILTRE_LABEL: Record<FiltreDeNiveau, string> = { ...NIVEAU_LABELS, avec: "Avec niveau", sans: "Sans niveau" };
+
+/** La passe qui a vérifié la question, quand on la connaît : son lot, ou Wikidata. */
+function origineDe(q: QuestionTrouvee): string | null {
+  const lot = LOTS.find((l) => l.questions.includes(q.id));
+  if (lot) return lot.label;
+  return q.factCheckNote?.startsWith("Générée depuis l'entité Wikidata") ? "Wikidata" : null;
+}
 
 function lien(base: Record<string, string | undefined>, sauf?: string) {
-  const p = new URLSearchParams({ onglet: "questions" });
+  // Le nom de l'onglet, et non l'ancien « questions » : il y mène encore,
+  // mais une adresse partagée depuis un filtre doit dire où elle ouvre.
+  const p = new URLSearchParams({ onglet: "corpus" });
   for (const [k, v] of Object.entries(base)) if (v && k !== sauf) p.set(k, v);
   return `/debug?${p.toString()}`;
 }
@@ -73,6 +85,7 @@ export function QuestionsTable({
   texte,
   niveau,
   lot,
+  origine,
   page,
   themes,
   retouches,
@@ -84,6 +97,7 @@ export function QuestionsTable({
   texte: string | null;
   niveau: FiltreDeNiveau | null;
   lot: string | null;
+  origine: Origine | null;
   page: number;
   themes: { slug: string; name: string; count: number }[];
   retouches: Map<string, RetoucheResumee[]>;
@@ -95,6 +109,7 @@ export function QuestionsTable({
     q: texte ?? undefined,
     niveau: niveau ?? undefined,
     lot: lot ?? undefined,
+    origine: origine ?? undefined,
   };
   const pages = nombreDePages(total);
   const puce = "candy-btn px-3 py-1.5 text-xs";
@@ -104,11 +119,12 @@ export function QuestionsTable({
   return (
     <div className="flex flex-col gap-5">
       <form action="/debug" className="flex flex-wrap items-center gap-2">
-        <input type="hidden" name="onglet" value="questions" />
+        <input type="hidden" name="onglet" value="corpus" />
         {filtres.statut && <input type="hidden" name="statut" value={filtres.statut} />}
         {filtres.theme && <input type="hidden" name="theme" value={filtres.theme} />}
         {filtres.niveau && <input type="hidden" name="niveau" value={filtres.niveau} />}
         {filtres.lot && <input type="hidden" name="lot" value={filtres.lot} />}
+        {filtres.origine && <input type="hidden" name="origine" value={filtres.origine} />}
         <input
           name="q"
           defaultValue={texte ?? ""}
@@ -126,7 +142,10 @@ export function QuestionsTable({
       </form>
 
       <div className="flex flex-wrap gap-2">
-        {STATUTS.map((s) => (
+        {/* « Signalées » n'est plus ici : ce sont les « à relire » de la
+            relecture automatique de Hyphe, qui se lisent dans l'onglet
+            Signalements, à côté de ceux des joueurs. */}
+        {STATUTS.filter((s) => s !== "signalees").map((s) => (
           <Link
             key={s}
             href={lien({ ...filtres, statut: s === "toutes" ? undefined : s })}
@@ -165,11 +184,23 @@ export function QuestionsTable({
         ))}
       </div>
 
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="mr-1 text-xs text-muted-foreground">Origine de la vérification</span>
+        <Link href={lien(filtres, "origine")} className={puce} style={origine ? inactif : actif}>
+          toutes
+        </Link>
+        {ORIGINES.map((o) => (
+          <Link key={o} href={lien({ ...filtres, origine: o })} className={puce} style={origine === o ? actif : inactif}>
+            {ORIGINE_LABELS[o]}
+          </Link>
+        ))}
+      </div>
+
       <div className="flex flex-wrap gap-1.5">
         <Link href={lien(filtres, "theme")} className={puce} style={theme ? inactif : actif}>
           tous les thèmes
         </Link>
-        {themes.slice(0, 14).map((t) => (
+        {themes.map((t) => (
           <Link
             key={t.slug}
             href={lien({ ...filtres, theme: t.slug })}
@@ -201,6 +232,11 @@ export function QuestionsTable({
                   {q.difficulty && (
                     <span className="mr-2 text-[0.65rem] font-black uppercase tracking-wider" style={{ color: "var(--candy-magic)" }}>
                       {NIVEAU_LABELS[q.difficulty]}
+                    </span>
+                  )}
+                  {origineDe(q) && (
+                    <span className="mr-2 text-[0.65rem] font-black uppercase tracking-wider text-muted-foreground">
+                      {origineDe(q)}
                     </span>
                   )}
                   {!q.mnemonic && q.factCheck === "verified" && (
@@ -240,12 +276,14 @@ export function QuestionsTable({
                       Pas d&apos;astuce.
                     </p>
                   )}
-                  {q.explanation && <p className="text-muted-foreground">{q.explanation}</p>}
+                  {/* Les paragraphes de l'explication, et l'adresse de sa source coupée
+                      au bord de la carte plutôt que de déborder. */}
+                  {q.explanation && <p className="whitespace-pre-line break-words text-muted-foreground">{q.explanation}</p>}
                   {q.variantes && q.variantes.length > 0 && (
                     <p className="text-xs text-muted-foreground">Variantes de l&apos;énoncé : {q.variantes.join(" · ")}</p>
                   )}
                   {q.factCheckNote && (
-                    <p className="text-xs text-muted-foreground">Note de vérification : {q.factCheckNote}</p>
+                    <p className="whitespace-pre-line break-words text-xs text-muted-foreground">Note de vérification : {q.factCheckNote}</p>
                   )}
                   <p className="font-mono text-[0.7rem] text-muted-foreground">
                     {q.documentTitle} · {q.themes ?? "sans thème"} · {q.mode} · {q.id}
@@ -256,7 +294,7 @@ export function QuestionsTable({
                         <li key={`${r.createdAt.getTime()}-${i}`}>
                           Retouche de {playerName(r.username)},{" "}
                           <DateLocale ms={r.createdAt.getTime()} options={{ dateStyle: "short", timeStyle: "short" }} /> :{" "}
-                          {r.champs.map((c) => CHAMP_LABELS[c as Champ] ?? c).join(", ")}
+                          {r.quoi.join(", ")}
                         </li>
                       ))}
                     </ul>
