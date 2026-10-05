@@ -1,0 +1,130 @@
+import { after, before, beforeEach, describe, it } from "node:test";
+import assert from "node:assert/strict";
+import { eq } from "drizzle-orm";
+import { questionRetouche, quizQuestion } from "@/lib/db/schema";
+import type { DrizzleDb } from "@/lib/db/client";
+import { getQuestionsByIds } from "@/lib/duel/question-pool";
+import { seedThemes, useTestDb } from "@/lib/test-support/db";
+import type { EtatQuestion, Saisie } from "./retouche-regles";
+import { dernieresRetouches, lireEtat, retoucherQuestion } from "./retouche";
+
+let cleanup: () => void;
+let db: DrizzleDb;
+let contentDb: DrizzleDb;
+
+const ID = "cg-geo-q0";
+
+before(async () => {
+  ({ cleanup, db, contentDb } = await useTestDb());
+  await seedThemes([{ slug: "cg-geo", name: "Géographie", questions: 1, mnemonic: "Ancienne astuce." }]);
+});
+
+after(() => cleanup());
+
+beforeEach(async () => {
+  await db.delete(questionRetouche).run();
+});
+
+/** La saisie qui reproduit l'état, avec une retouche par-dessus. */
+function saisieDe(etat: EtatQuestion, retouche: Partial<Saisie> = {}): Saisie {
+  const choix = etat.choices ?? [];
+  return {
+    question: etat.question,
+    propositions: [...choix],
+    bonne: choix.indexOf(etat.answer),
+    notes: choix.map((c) => etat.choiceNotes?.[c] ?? ""),
+    reponse: "",
+    acceptees: [],
+    explication: etat.explanation ?? "",
+    astuce: etat.mnemonic ?? "",
+    niveau: etat.difficulty ?? "",
+    variantes: etat.variantes ?? [],
+    ...retouche,
+  };
+}
+
+async function etatActuel() {
+  const lu = await lireEtat(ID);
+  assert.ok(lu, "la question semée est introuvable");
+  return lu;
+}
+
+describe("retoucher une question depuis le debug", () => {
+  it("écrit la question dans la base de contenu, et la retouche dans celle du jeu", async () => {
+    const { etat, version } = await etatActuel();
+    const r = await retoucherQuestion("pierre", ID, version, saisieDe(etat, { astuce: "Nouvelle astuce.", niveau: "moyen" }));
+    assert.deepEqual(r, { ok: true, champs: ["mnemonic", "difficulty"] });
+
+    const ligne = await contentDb.select().from(quizQuestion).where(eq(quizQuestion.id, ID)).get();
+    assert.equal(ligne?.mnemonic, "Nouvelle astuce.");
+    assert.equal(ligne?.difficulty, "moyen");
+
+    const journal = await db.select().from(questionRetouche).all();
+    assert.equal(journal.length, 1);
+    assert.equal(journal[0].username, "pierre");
+    assert.deepEqual(journal[0].changements, {
+      mnemonic: { avant: "Ancienne astuce.", apres: "Nouvelle astuce." },
+      difficulty: { avant: null, apres: "moyen" },
+    });
+  });
+
+  it("refuse d'écraser une retouche faite entre-temps", async () => {
+    // Deux personnes ouvrent la même question ; la première enregistre.
+    const { etat, version } = await etatActuel();
+    const premiere = await retoucherQuestion("tony", ID, version, saisieDe(etat, { astuce: "Celle de Tony." }));
+    assert.equal(premiere.ok, true);
+
+    const seconde = await retoucherQuestion("pierre", ID, version, saisieDe(etat, { astuce: "Celle de Pierre." }));
+    assert.equal(seconde.ok, false);
+    const ligne = await contentDb.select().from(quizQuestion).where(eq(quizQuestion.id, ID)).get();
+    assert.equal(ligne?.mnemonic, "Celle de Tony.");
+    assert.equal((await db.select().from(questionRetouche).all()).length, 1);
+  });
+
+  it("n'écrit rien quand rien n'a changé", async () => {
+    const { etat, version } = await etatActuel();
+    const r = await retoucherQuestion("pierre", ID, version, saisieDe(etat));
+    assert.deepEqual(r, { ok: true, champs: [] });
+    assert.equal((await db.select().from(questionRetouche).all()).length, 0);
+  });
+
+  it("n'écrit rien d'une saisie refusée", async () => {
+    const { etat, version } = await etatActuel();
+    const r = await retoucherQuestion("pierre", ID, version, saisieDe(etat, { question: "  " }));
+    assert.equal(r.ok, false);
+    const ligne = await contentDb.select().from(quizQuestion).where(eq(quizQuestion.id, ID)).get();
+    assert.equal(ligne?.question, etat.question);
+  });
+
+  it("refuse une question qui n'existe pas", async () => {
+    const { etat, version } = await etatActuel();
+    const r = await retoucherQuestion("pierre", "inconnue", version, saisieDe(etat));
+    assert.equal(r.ok, false);
+  });
+
+  it("sert le nouveau texte à la partie suivante, sans attendre le cache", async () => {
+    // Une partie lit la question et la garde une minute en mémoire.
+    await getQuestionsByIds([ID]);
+    const { etat, version } = await etatActuel();
+    await retoucherQuestion("pierre", ID, version, saisieDe(etat, { question: "Énoncé retouché ?" }));
+    const relue = (await getQuestionsByIds([ID])).get(ID);
+    assert.equal(relue?.question, "Énoncé retouché ?");
+  });
+
+  it("rend les dernières retouches de chaque question, la plus récente d'abord", async () => {
+    const { etat, version } = await etatActuel();
+    await retoucherQuestion("tony", ID, version, saisieDe(etat, { niveau: "facile" }));
+    const suivante = await etatActuel();
+    await retoucherQuestion("pierre", ID, suivante.version, saisieDe(suivante.etat, { astuce: "Encore mieux." }));
+
+    const parQuestion = await dernieresRetouches([ID, "sans-retouche"]);
+    assert.deepEqual(
+      parQuestion.get(ID)?.map((r) => [r.username, r.champs]),
+      [
+        ["pierre", ["mnemonic"]],
+        ["tony", ["difficulty"]],
+      ],
+    );
+    assert.equal(parQuestion.has("sans-retouche"), false);
+  });
+});

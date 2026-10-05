@@ -1,6 +1,7 @@
-import { and, eq, like, or, sql, type SQL } from "drizzle-orm";
+import { and, eq, inArray, isNull, like, or, sql, type SQL } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import { document, documentType, entityType, quizQuestion } from "@/lib/db/schema";
+import { NIVEAUX, type Niveau } from "./retouche-regles";
 
 /**
  * Fouiller le corpus depuis le jeu.
@@ -24,6 +25,16 @@ export const STATUT_LABELS: Record<Statut, string> = {
 
 export const PAR_PAGE = 20;
 
+/** Les niveaux qu'on filtre, plus « sans » : ce qui n'en a pas encore reçu. */
+export const FILTRES_DE_NIVEAU = [...NIVEAUX, "sans"] as const;
+export type FiltreDeNiveau = (typeof FILTRES_DE_NIVEAU)[number];
+
+export interface OptionsDeFouille {
+  niveau?: FiltreDeNiveau | null;
+  /** Les questions d'un lot de vérification (lib/debug/lots.ts). */
+  ids?: readonly string[] | null;
+}
+
 export interface QuestionTrouvee {
   id: string;
   mode: "qcm" | "libre";
@@ -33,14 +44,21 @@ export interface QuestionTrouvee {
   explanation: string | null;
   mnemonic: string | null;
   choiceNotes: Record<string, string> | null;
+  acceptedAnswers: string[] | null;
+  difficulty: Niveau | null;
+  variantes: string[] | null;
   factCheck: "unverified" | "verified" | "flagged";
   factCheckNote: string | null;
   documentTitle: string;
   themes: string;
 }
 
-function condition(statut: Statut, theme: string | null, texte: string | null): SQL | undefined {
+function condition(statut: Statut, theme: string | null, texte: string | null, options: OptionsDeFouille): SQL | undefined {
   const morceaux: (SQL | undefined)[] = [];
+  if (options.niveau === "sans") morceaux.push(isNull(quizQuestion.difficulty));
+  else if (options.niveau) morceaux.push(eq(quizQuestion.difficulty, options.niveau));
+  // Un lot vide ne rend rien, plutôt que tout le corpus.
+  if (options.ids) morceaux.push(options.ids.length ? inArray(quizQuestion.id, [...options.ids]) : sql`0`);
   if (statut === "verifiees") morceaux.push(eq(quizQuestion.factCheck, "verified"));
   if (statut === "non-verifiees") morceaux.push(eq(quizQuestion.factCheck, "unverified"));
   if (statut === "signalees") morceaux.push(eq(quizQuestion.factCheck, "flagged"));
@@ -59,7 +77,9 @@ function condition(statut: Statut, theme: string | null, texte: string | null): 
   }
   if (texte) {
     const motif = `%${texte}%`;
-    morceaux.push(or(like(quizQuestion.question, motif), like(quizQuestion.answer, motif)));
+    // L'identifiant aussi, en entier : c'est ce que donne une fiche de
+    // signalement, et ce qui mène à une question sans ambiguïté.
+    morceaux.push(or(like(quizQuestion.question, motif), like(quizQuestion.answer, motif), eq(quizQuestion.id, texte)));
   }
   return morceaux.length ? and(...morceaux) : undefined;
 }
@@ -69,9 +89,10 @@ export async function chercherQuestions(
   theme: string | null,
   texte: string | null,
   page: number,
+  options: OptionsDeFouille = {},
 ): Promise<{ total: number; questions: QuestionTrouvee[] }> {
   const db = getDb();
-  const ou = condition(statut, theme, texte);
+  const ou = condition(statut, theme, texte, options);
 
   const [compte] = await db
     .select({ n: sql<number>`count(*)` })
@@ -89,6 +110,9 @@ export async function chercherQuestions(
       explanation: quizQuestion.explanation,
       mnemonic: quizQuestion.mnemonic,
       choiceNotes: quizQuestion.choiceNotes,
+      acceptedAnswers: quizQuestion.acceptedAnswers,
+      difficulty: quizQuestion.difficulty,
+      variantes: quizQuestion.variantes,
       factCheck: quizQuestion.factCheck,
       factCheckNote: quizQuestion.factCheckNote,
       documentTitle: document.title,

@@ -144,6 +144,27 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.54.3",
+    date: "2026-10-05",
+    heure: "12:20",
+    pousseur: "Pierre",
+    title: "Des questions vérifiées, et retouchées depuis le Debug",
+    entries: [
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **une question se retouche dans Debug › Corpus.** Énoncé, propositions et bonne réponse, notes, explication, astuce, niveau et variantes s’y corrigent, pour Pierre comme pour Tony. La question s’écrit dans la base de Hyphe, qui la joue aussi, et chaque retouche se consigne dans la base de jeu&nbsp;: qui, quand, avant, après. Si quelqu’un l’a retouchée entre-temps, l’enregistrement est refusé plutôt que d’écraser son travail.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le niveau et les lots de vérification dans Debug › Corpus.** Chaque fiche dit son niveau — Facile, Moyen ou Difficile —, un filtre retrouve un niveau ou ce qui n’en a pas encore, un autre le lot 1 entier. Une fiche de signalement mène droit à la retouche de sa question.",
+      },
+      {
+        kind: "changement",
+        text: "**50 questions de culture générale vérifiées sur pièces**, chacune sur Wikipédia et, pour tout fait daté ou chiffré, sur une seconde source, puis dotée d’une astuce et d’un niveau. Aucune bonne réponse n’était fausse, mais 22 questions portaient une erreur autour&nbsp;: l’astuce de Canberra la disait bâtie «&nbsp;pile entre&nbsp;» Sydney et Melbourne, l’hélium était vu dans la couronne solaire, Verstappen n’avait jamais perdu. Ces corrections vivent dans la base, et sont en ligne depuis le 5 octobre.",
+      },
+    ],
+  },
+  {
     version: "0.54.2",
     date: "2026-10-04",
     heure: "18:52",
