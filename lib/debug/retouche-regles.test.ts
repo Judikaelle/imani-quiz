@@ -5,6 +5,7 @@ import {
   type EtatQuestion,
   LONGUEUR_MAX_ASTUCE,
   lireSaisie,
+  resumerRetouche,
   type Saisie,
   valider,
   versionDe,
@@ -173,5 +174,26 @@ describe("la version d'une question", () => {
     const a = { ...QCM, choiceNotes: { Sydney: "x", Perth: "y" } };
     const b = { ...QCM, choiceNotes: { Perth: "y", Sydney: "x" } };
     assert.equal(versionDe(a), versionDe(b));
+  });
+});
+
+describe("l'historique d'une fiche", () => {
+  it("dit les champs par leur nom d'écran", () => {
+    assert.deepEqual(
+      resumerRetouche({ question: { avant: "a", apres: "b" }, mnemonic: { avant: null, apres: "Un crochet." } }),
+      ["énoncé", "astuce"],
+    );
+  });
+
+  it("dit la levée d'un signalement d'un mot, et non par les colonnes qu'elle écrit", () => {
+    // C'est ce que leverSignalement consigne : deux colonnes hors du
+    // formulaire, qui s'affichaient « factCheck, factCheckNote ».
+    assert.deepEqual(
+      resumerRetouche({
+        factCheck: { avant: "flagged", apres: "unverified" },
+        factCheckNote: { avant: "À relire : …", apres: null },
+      }),
+      ["signalement de Hyphe levé"],
+    );
   });
 });
