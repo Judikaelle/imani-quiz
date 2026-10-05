@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.54.4",
+    date: "2026-10-05",
+    heure: "17:23",
+    pousseur: "Pierre",
+    title: "Le lot 3 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 3**, toujours sur pièces. Aucune bonne réponse n’était fausse, mais 21 portaient une erreur de fond&nbsp;: les «&nbsp;Feuillets d’Hypnos&nbsp;» de René Char datent de 1946 et non de 1948, le Boléro fait revenir deux mélodies et non une seule dix-huit fois, et un piège de la question sur le 500&nbsp;m en patinage nommait un patineur qui n’a jamais existé. En ligne depuis le 5 octobre, comme les lots 1 et 2.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 3 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher.",
+      },
+    ],
+  },
+  {
     version: "0.54.3",
     date: "2026-10-05",
     heure: "12:20",
