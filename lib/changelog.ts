@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.54.5",
+    date: "2026-10-05",
+    heure: "21:38",
+    pousseur: "Pierre",
+    title: "Le lot 4 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 4.** Aucune bonne réponse n’était fausse, mais 16 portaient une erreur de fond&nbsp;: Gustave Eiffel n’a pas conçu sa tour, ce sont deux ingénieurs de son entreprise&nbsp;; le saut célèbre de Nijinski clôt «&nbsp;Le Spectre de la rose&nbsp;», pas «&nbsp;L’Après-midi d’un faune&nbsp;»&nbsp;; et le plus grand archipel du monde est l’archipel malais, que l’Indonésie partage. En ligne depuis le 5 octobre, comme les lots précédents.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 4 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher.",
+      },
+    ],
+  },
+  {
     version: "0.54.4",
     date: "2026-10-05",
     heure: "17:23",
