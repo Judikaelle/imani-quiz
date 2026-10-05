@@ -2,6 +2,7 @@ import { eq, sql } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import { quizQuestion } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
+import { CULTURE_GENERALE } from "./questions";
 import { duelAnswer, duelMatch, duelSession, partie, partieReponse } from "@/lib/db/schema";
 import { DUEL_BOT_USERNAME } from "@/lib/duel/bot";
 import { PREFIXE_BOT } from "@/lib/multi/bots";
@@ -14,9 +15,11 @@ import { PREFIXE_BOT } from "@/lib/multi/bots";
  * Les avoir sous les yeux évite d'ouvrir une console pour les recompter.
  */
 export interface CorpusStats {
+  /** La culture générale seulement : le seul corpus que le jeu tire. */
   questions: number;
   verifiees: number;
-  signalees: number;
+  /** Celles qui ont reçu un niveau — ce dont la Royale aura besoin. */
+  avecNiveau: number;
   avecAstuce: number;
   avecExplication: number;
   /** Questions vérifiées auxquelles il manque encore une astuce — le travail restant. */
@@ -47,7 +50,7 @@ export async function getCorpusStats(): Promise<CorpusStats> {
     .select({
       questions: compte(),
       verifiees: compte(sql`${quizQuestion.factCheck} = 'verified'`),
-      signalees: compte(sql`${quizQuestion.factCheck} = 'flagged'`),
+      avecNiveau: compte(sql`${quizQuestion.difficulty} is not null`),
       avecAstuce: compte(sql`${quizQuestion.mnemonic} is not null and trim(${quizQuestion.mnemonic}) <> ''`),
       avecExplication: compte(sql`${quizQuestion.explanation} is not null and trim(${quizQuestion.explanation}) <> ''`),
       verifieesSansAstuce: compte(
@@ -55,8 +58,26 @@ export async function getCorpusStats(): Promise<CorpusStats> {
       ),
     })
     .from(quizQuestion)
+    .where(CULTURE_GENERALE)
     .all();
-  return row ?? { questions: 0, verifiees: 0, signalees: 0, avecAstuce: 0, avecExplication: 0, verifieesSansAstuce: 0 };
+  return row ?? { questions: 0, verifiees: 0, avecNiveau: 0, avecAstuce: 0, avecExplication: 0, verifieesSansAstuce: 0 };
+}
+
+/**
+ * Les questions de culture générale que Hyphe a signalées « à relire ».
+ *
+ * Ce ne sont pas des signalements de joueurs : la relecture automatique de
+ * Hyphe marque ainsi une question dont la réponse ne se retrouve pas dans
+ * l'article cité — un synonyme, un tableau, ou une vraie erreur. Elles se
+ * relisent dans l'onglet Signalements, à côté de celles des joueurs.
+ */
+export async function compterARelire(): Promise<number> {
+  const [row] = await getDb()
+    .select({ n: compte(sql`${quizQuestion.factCheck} = 'flagged'`) })
+    .from(quizQuestion)
+    .where(CULTURE_GENERALE)
+    .all();
+  return row?.n ?? 0;
 }
 
 /**

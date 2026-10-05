@@ -6,7 +6,8 @@ import { duelAnswer, duelMatch, duelSession, partie, partieReponse } from "@/lib
 import { DUEL_BOT_USERNAME } from "@/lib/duel/bot";
 import { creerPartie } from "@/lib/multi/salle";
 import { seedThemes, useTestDb } from "@/lib/test-support/db";
-import { getJeuStats } from "./stats";
+import { quizQuestion } from "@/lib/db/schema";
+import { getCorpusStats, getJeuStats } from "./stats";
 
 /**
  * Les chiffres « Parties » de l'onglet Corpus mesurent ce qu'ils annoncent.
@@ -20,10 +21,14 @@ import { getJeuStats } from "./stats";
  * duels posés à la main, tels qu'ils y sont.
  */
 let db: DrizzleDb;
+let contentDb: DrizzleDb;
 let cleanup: () => void;
 before(async () => {
-  ({ db, cleanup } = await useTestDb());
-  await seedThemes([{ slug: "cg-histoire", name: "Histoire", questions: 20 }]);
+  ({ db, contentDb, cleanup } = await useTestDb());
+  await seedThemes([
+    { slug: "cg-histoire", name: "Histoire", questions: 20 },
+    { slug: "concept", name: "Concept", questions: 3 },
+  ]);
 });
 after(() => cleanup());
 
@@ -88,5 +93,16 @@ describe("getJeuStats", () => {
     assert.equal(apres.multi, avant.multi + 1);
     assert.equal(apres.reponses - avant.reponses, 1);
     assert.equal(apres.bonnesReponses - avant.bonnesReponses, 1);
+  });
+});
+
+describe("getCorpusStats", () => {
+  it("compte la culture générale, la seule que le jeu tire, et ce qui a un niveau", async () => {
+    await contentDb.update(quizQuestion).set({ difficulty: "moyen" }).where(eq(quizQuestion.id, "cg-histoire-q0")).run();
+    // Une question de fiche avec un niveau ne compte pas plus qu'une autre.
+    await contentDb.update(quizQuestion).set({ difficulty: "facile" }).where(eq(quizQuestion.id, "concept-q0")).run();
+    const corpus = await getCorpusStats();
+    assert.equal(corpus.questions, 20);
+    assert.equal(corpus.avecNiveau, 1);
   });
 });

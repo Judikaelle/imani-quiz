@@ -16,9 +16,18 @@ import { compterErreurs, listerErreurs } from "@/lib/erreurs/journal";
 import { peutDebugger } from "@/lib/debug/acces";
 import { ONGLETS, OUTILS, lienDOnglet, ongletDemande, outilDemande } from "@/lib/debug/onglets";
 import { lotDemande } from "@/lib/debug/lots";
-import { chercherQuestions, FILTRES_DE_NIVEAU, type FiltreDeNiveau, STATUTS, type Statut } from "@/lib/debug/questions";
+import {
+  chercherQuestions,
+  FILTRES_DE_NIVEAU,
+  type FiltreDeNiveau,
+  nombreDePages,
+  ORIGINES,
+  type Origine,
+  STATUTS,
+  type Statut,
+} from "@/lib/debug/questions";
 import { dernieresRetouches } from "@/lib/debug/retouche";
-import { getCorpusStats, getJeuStats } from "@/lib/debug/stats";
+import { compterARelire, getCorpusStats, getJeuStats } from "@/lib/debug/stats";
 import { playerName } from "@/lib/duel/display";
 import { navTransition } from "@/lib/nav/transition";
 import { listQuizThemes } from "@/lib/quiz/queries";
@@ -60,6 +69,7 @@ export default async function DebugPage({
     q?: string;
     niveau?: string;
     lot?: string;
+    origine?: string;
     page?: string;
     vue?: string;
   }>;
@@ -76,6 +86,7 @@ export default async function DebugPage({
   const niveau = FILTRES_DE_NIVEAU.includes(params.niveau as FiltreDeNiveau) ? (params.niveau as FiltreDeNiveau) : null;
   // Un lot inconnu de lib/debug/lots.ts ne filtre rien, plutôt que de tout vider.
   const lot = lotDemande(params.lot);
+  const origine = ORIGINES.includes(params.origine as Origine) ? (params.origine as Origine) : null;
   const page = Math.max(1, Number(params.page) || 1);
 
   /*
@@ -88,12 +99,17 @@ export default async function DebugPage({
    */
   const corpusOuvert = onglet === "corpus";
   const systeme = onglet === "systeme";
-  const [corpus, jeu, themes, trouvees] = await Promise.all([
+  const [corpus, jeu, tousLesThemes, trouvees] = await Promise.all([
     corpusOuvert ? getCorpusStats() : null,
-    corpusOuvert ? getJeuStats() : null,
+    // Les chiffres des parties de tous les comptes : l'écran Statistiques ne
+    // montre que celles de qui le regarde. Ils vivent dans Système.
+    systeme ? getJeuStats() : null,
     corpusOuvert ? listQuizThemes() : [],
-    corpusOuvert ? chercherQuestions(statut, theme, texte, page, { niveau, ids: lot?.questions ?? null }) : null,
+    corpusOuvert ? chercherQuestions(statut, theme, texte, page, { niveau, ids: lot?.questions ?? null, origine }) : null,
   ]);
+  // Les thèmes que le jeu propose, et eux seuls : les types des fiches de
+  // Hyphe (« concept », « mot-anglais »…) ne sont joués nulle part.
+  const themes = tousLesThemes.filter((t) => t.slug.startsWith("cg-"));
   // Les retouches des seules questions de la page : une requête sur la base de
   // jeu, vingt identifiants au plus.
   const retouches = trouvees ? await dernieresRetouches(trouvees.questions.map((q) => q.id)) : new Map();
@@ -102,9 +118,15 @@ export default async function DebugPage({
     systeme ? compterErreurs() : { total: 0, derniere: null },
   ]);
 
-  const vueSignalements = params.vue === "traitees" ? "traitees" : "a-traiter";
-  const [signalees, aTraiter] = await Promise.all([
-    onglet === "signalements" ? listerQuestionsSignalees({ traitees: vueSignalements === "traitees" }) : [],
+  const vueSignalements = params.vue === "traitees" ? "traitees" : params.vue === "a-relire" ? "a-relire" : "a-traiter";
+  const signalementsOuverts = onglet === "signalements";
+  const [signalees, aRelire, compteARelire, aTraiter] = await Promise.all([
+    signalementsOuverts && vueSignalements !== "a-relire"
+      ? listerQuestionsSignalees({ traitees: vueSignalements === "traitees" })
+      : [],
+    // Les « à relire » de Hyphe : sa relecture automatique, pas des joueurs.
+    signalementsOuverts && vueSignalements === "a-relire" ? chercherQuestions("signalees", null, null, page) : null,
+    signalementsOuverts ? compterARelire() : 0,
     // Le compte, lui, part sur tous les onglets : c'est la pastille qui dit
     // qu'il y a quelque chose à lire, sans avoir à venir voir.
     compterQuestionsATraiter(),
@@ -165,14 +187,14 @@ export default async function DebugPage({
             ))}
           </nav>
 
-          {onglet === "corpus" && corpus && jeu && (
+          {onglet === "corpus" && corpus && (
             <div className="flex flex-col gap-8">
               <section>
                 <h2 className="mb-3 text-xl font-black">Corpus</h2>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
                   <Chiffre valeur={corpus.questions} quoi="questions" />
                   <Chiffre valeur={corpus.verifiees} quoi="vérifiées" ton="var(--candy-win)" />
-                  <Chiffre valeur={corpus.signalees} quoi="signalées" ton="var(--candy-lose)" />
+                  <Chiffre valeur={corpus.avecNiveau} quoi="avec niveau" ton="var(--candy-magic)" />
                   <Chiffre valeur={corpus.avecAstuce} quoi="avec astuce" ton="var(--candy-gold)" />
                   <Chiffre valeur={corpus.avecExplication} quoi="avec explication" />
                   <Chiffre
@@ -183,50 +205,6 @@ export default async function DebugPage({
                 </div>
               </section>
 
-              <section>
-                <h2 className="mb-1 text-xl font-black">Parties</h2>
-                <p className="mb-3 text-xs text-muted-foreground">
-                  Vrais comptes seulement : ni démonstration, ni parties fabriquées ici, ni réponses des bots.
-                </p>
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                  {/* Le duel est retiré depuis le 4 octobre 2026 : ses trois
-                      chiffres ne bougent plus, ils disent ce qui a été joué. */}
-                  <Chiffre valeur={jeu.duels} quoi="duels (retirés)" />
-                  <Chiffre valeur={jeu.duelsTermines} quoi="duels terminés" />
-                  <Chiffre valeur={jeu.playoffs} quoi="Playoffs en duel" />
-                  <Chiffre valeur={jeu.multi} quoi="parties à plusieurs" />
-                  <Chiffre valeur={jeu.reponses} quoi="réponses des joueurs" />
-                  <Chiffre
-                    valeur={jeu.reponses ? `${Math.round((jeu.bonnesReponses / jeu.reponses) * 100)} %` : "—"}
-                    quoi="de réussite"
-                  />
-                </div>
-              </section>
-
-              {/* La fouille sous les chiffres, et non dans son propre onglet :
-                  on lit « douze vérifiées sans astuce », on veut les douze. Le
-                  lien des thèmes, lui, ne mène plus ailleurs — il filtre la
-                  table qui est juste en dessous. */}
-              <section>
-                <h2 className="mb-3 text-xl font-black">Thèmes</h2>
-                {themes.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">Aucun thème dans cette base.</p>
-                ) : (
-                  <ul className="flex flex-wrap gap-2">
-                    {themes.map((t) => (
-                      <li key={t.slug}>
-                        <Link
-                          href={`/debug?onglet=corpus&theme=${encodeURIComponent(t.slug)}`}
-                          className="candy-panel flex items-baseline gap-2 px-3 py-1.5 text-xs hover:opacity-80"
-                        >
-                          <span className="font-bold">{t.name}</span>
-                          <span className="tabular-nums text-muted-foreground">{t.count}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </section>
               {trouvees && (
                 <section>
                   <h2 className="mb-3 text-xl font-black">Les questions</h2>
@@ -238,6 +216,7 @@ export default async function DebugPage({
                     texte={texte}
                     niveau={niveau}
                     lot={lot?.id ?? null}
+                    origine={origine}
                     page={page}
                     themes={themes}
                     retouches={retouches}
@@ -282,7 +261,15 @@ export default async function DebugPage({
               C'est la porte qu'on vient ouvrir. */}
           {onglet === "regler" && <Banc />}
 
-          {onglet === "signalements" && <Signalements questions={signalees} vue={vueSignalements} />}
+          {onglet === "signalements" && (
+            <Signalements
+              questions={signalees}
+              vue={vueSignalements}
+              aRelire={aRelire && { ...aRelire, pages: nombreDePages(aRelire.total) }}
+              compteARelire={compteARelire}
+              page={page}
+            />
+          )}
 
           {onglet === "systeme" && (
             <div className="flex flex-col gap-8">
@@ -293,6 +280,31 @@ export default async function DebugPage({
                 <h2 className="mb-3 text-xl font-black">Erreurs remontées</h2>
                 <JournalErreurs erreurs={erreurs} total={compteErreurs.total} />
               </section>
+
+              {/* Les parties de tous les comptes, venues du Corpus le 5 octobre
+                  2026 : les Statistiques ne montrent que celles de qui les
+                  regarde. */}
+              {jeu && (
+                <section>
+                  <h2 className="mb-1 text-xl font-black">Parties</h2>
+                  <p className="mb-3 text-xs text-muted-foreground">
+                    Vrais comptes seulement : ni démonstration, ni parties fabriquées ici, ni réponses des bots.
+                  </p>
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+                    {/* Le duel est retiré depuis le 4 octobre 2026 : ses trois
+                        chiffres ne bougent plus, ils disent ce qui a été joué. */}
+                    <Chiffre valeur={jeu.duels} quoi="duels (retirés)" />
+                    <Chiffre valeur={jeu.duelsTermines} quoi="duels terminés" />
+                    <Chiffre valeur={jeu.playoffs} quoi="Playoffs en duel" />
+                    <Chiffre valeur={jeu.multi} quoi="parties à plusieurs" />
+                    <Chiffre valeur={jeu.reponses} quoi="réponses des joueurs" />
+                    <Chiffre
+                      valeur={jeu.reponses ? `${Math.round((jeu.bonnesReponses / jeu.reponses) * 100)} %` : "—"}
+                      quoi="de réussite"
+                    />
+                  </div>
+                </section>
+              )}
 
               {/* Le brouilleur : on a écrit un sondage qui ralentit et une
                   bande qui prévient sans jamais pouvoir les regarder

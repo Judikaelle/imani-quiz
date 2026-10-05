@@ -6,7 +6,7 @@ import type { DrizzleDb } from "@/lib/db/client";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { seedThemes, useTestDb } from "@/lib/test-support/db";
 import type { EtatQuestion, Saisie } from "./retouche-regles";
-import { dernieresRetouches, lireEtat, retoucherQuestion } from "./retouche";
+import { dernieresRetouches, leverSignalement, lireEtat, retoucherQuestion } from "./retouche";
 
 let cleanup: () => void;
 let db: DrizzleDb;
@@ -126,5 +126,39 @@ describe("retoucher une question depuis le debug", () => {
       ],
     );
     assert.equal(parQuestion.has("sans-retouche"), false);
+  });
+});
+
+describe("lever un signalement qui n'en était pas un", () => {
+  const SIGNALEE = "cg-geo-q0";
+  const NOTE = "À relire : les mots de la réponse « A » ne se retrouvent pas dans l'article « Géographie » (fr) cité en source.";
+
+  it("rend la question à la file des « à vérifier », et le consigne", async () => {
+    await contentDb.update(quizQuestion).set({ factCheck: "flagged", factCheckNote: NOTE }).where(eq(quizQuestion.id, SIGNALEE)).run();
+    const r = await leverSignalement("tony", SIGNALEE);
+    assert.deepEqual(r, { ok: true });
+
+    const ligne = await contentDb.select().from(quizQuestion).where(eq(quizQuestion.id, SIGNALEE)).get();
+    assert.equal(ligne?.factCheck, "unverified");
+    assert.equal(ligne?.factCheckNote, null);
+
+    const journal = await db.select().from(questionRetouche).all();
+    assert.equal(journal.length, 1);
+    assert.equal(journal[0].username, "tony");
+    assert.deepEqual(journal[0].changements, {
+      factCheck: { avant: "flagged", apres: "unverified" },
+      factCheckNote: { avant: NOTE, apres: null },
+    });
+    // Et l'historique de la fiche le dit en mots d'écran.
+    assert.deepEqual((await dernieresRetouches([SIGNALEE])).get(SIGNALEE)?.map((r) => r.quoi), [["signalement de Hyphe levé"]]);
+  });
+
+  it("ne touche pas une question qui n'est pas signalée", async () => {
+    await contentDb.update(quizQuestion).set({ factCheck: "verified", factCheckNote: "Vérifiée.\nSource : https://fr.wikipedia.org/" }).where(eq(quizQuestion.id, SIGNALEE)).run();
+    const r = await leverSignalement("pierre", SIGNALEE);
+    assert.equal(r.ok, false);
+    const ligne = await contentDb.select().from(quizQuestion).where(eq(quizQuestion.id, SIGNALEE)).get();
+    assert.equal(ligne?.factCheck, "verified");
+    assert.equal((await db.select().from(questionRetouche).all()).length, 0);
   });
 });

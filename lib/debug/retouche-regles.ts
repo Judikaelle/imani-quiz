@@ -69,6 +69,26 @@ export const CHAMP_LABELS: Record<Champ, string> = {
   variantes: "variantes",
 };
 
+/**
+ * Ce que l'historique d'une fiche dit d'une retouche, en mots d'écran.
+ *
+ * La levée d'un signalement écrit deux colonnes qui ne sont pas des champs du
+ * formulaire, le statut et la note de vérification : elle se dit d'un mot, et
+ * non par les noms du schéma — « factCheck, factCheckNote » ne parlait qu'à
+ * qui avait lu le code.
+ */
+export function resumerRetouche(changements: Record<string, { avant: unknown; apres: unknown }>): string[] {
+  const statut = changements.factCheck;
+  return Object.keys(changements)
+    .filter((nom) => !(nom === "factCheckNote" && statut))
+    .map((nom) => {
+      if (nom !== "factCheck") return CHAMP_LABELS[nom as Champ] ?? nom;
+      return statut.avant === "flagged" && statut.apres === "unverified"
+        ? "signalement de Hyphe levé"
+        : `statut de vérification (${String(statut.avant)} → ${String(statut.apres)})`;
+    });
+}
+
 const CHAMPS: Champ[] = [
   "question",
   "answer",

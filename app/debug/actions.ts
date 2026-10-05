@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getSessionUsername } from "@/lib/auth/session";
 import { peutDebugger } from "@/lib/debug/acces";
-import { retoucherQuestion } from "@/lib/debug/retouche";
+import { leverSignalement, retoucherQuestion } from "@/lib/debug/retouche";
 import { lireSaisie, type ResultatRetouche } from "@/lib/debug/retouche-regles";
 import { viderErreurs } from "@/lib/erreurs/journal";
 import { creerSeanceSurQuestions } from "@/lib/solo/queries";
@@ -50,6 +50,19 @@ export async function retoucherQuestionAction(
     lireSaisie(formulaire),
   );
   if (resultat.ok && resultat.champs.length > 0) revalidatePath("/debug");
+  return resultat;
+}
+
+/**
+ * Rend à la file des « à vérifier » une question que Hyphe avait signalée à
+ * tort — voir leverSignalement. Même garde, et la trace part au journal des
+ * retouches.
+ */
+export async function leverSignalementAction(questionId: string): Promise<{ ok: true } | { ok: false; erreurs: string[] }> {
+  const username = await getSessionUsername();
+  if (!peutDebugger(username)) throw new Error("Réservé au mode debug.");
+  const resultat = await leverSignalement(username!, questionId);
+  if (resultat.ok) revalidatePath("/debug");
   return resultat;
 }
 

@@ -15,16 +15,23 @@ before(async () => {
   await seedThemes([
     { slug: "cg-histoire", name: "Histoire", questions: 3, mnemonic: "Un crochet." },
     { slug: "cg-sciences", name: "Sciences", questions: 2 },
+    // Un type de fiche de Hyphe, que le jeu ne tire jamais : la fouille du
+    // debug ne doit pas le voir.
+    { slug: "concept", name: "Concept", questions: 2 },
   ]);
 });
 
 after(() => cleanup());
 
 describe("la fouille du corpus", () => {
-  it("rend tout par défaut", async () => {
+  it("rend toute la culture générale par défaut, et elle seule", async () => {
+    // Le jeu ne tire que les types cg-* : les questions des fiches de Hyphe
+    // gonflaient les chiffres et prêtaient au debug des thèmes qu'aucune
+    // partie ne joue (« concept », « mot-anglais »…).
     const { total, questions } = await chercherQuestions("toutes", null, null, 1);
     assert.equal(total, 5);
     assert.equal(questions.length, 5);
+    assert.ok(questions.every((q) => !q.id.startsWith("concept")));
   });
 
   it("filtre par thème sans dédoubler", async () => {
@@ -82,6 +89,26 @@ describe("la fouille du corpus", () => {
     );
     const sansNiveau = await chercherQuestions("toutes", null, null, 1, { niveau: "sans" });
     assert.equal(sansNiveau.total, 4);
+    // Toutes celles qui en ont un, d'un seul filtre plutôt que trois.
+    await contentDb.update(quizQuestion).set({ difficulty: "facile" }).where(eq(quizQuestion.id, "cg-sciences-q0")).run();
+    const avecNiveau = await chercherQuestions("toutes", null, null, 1, { niveau: "avec" });
+    assert.deepEqual(avecNiveau.questions.map((q) => q.id).sort(), ["cg-histoire-q0", "cg-sciences-q0"]);
+  });
+
+  it("dit d'où vient une vérification : un lot, Wikidata, ou une autre passe", async () => {
+    const verifier = (id: string, note: string) =>
+      contentDb.update(quizQuestion).set({ factCheck: "verified", factCheckNote: note }).where(eq(quizQuestion.id, id)).run();
+    await verifier("cg-histoire-q1", "Générée depuis l'entité Wikidata Q408, dont la réponse est lue directement.\nSource : https://www.wikidata.org/wiki/Q408");
+    await verifier("cg-histoire-q2", "Confirmée sur l'article.\nSource : https://fr.wikipedia.org/wiki/Canberra");
+    await verifier("cg-sciences-q1", "Confirmée par la NASA.\nSource : https://science.nasa.gov/");
+    const lots = ["cg-histoire-q2"];
+    const ids = async (origine: "lots" | "wikidata" | "autre") =>
+      (await chercherQuestions("toutes", null, null, 1, { origine, lotsConnus: lots })).questions.map((q) => q.id).sort();
+
+    assert.deepEqual(await ids("wikidata"), ["cg-histoire-q1"]);
+    assert.deepEqual(await ids("lots"), ["cg-histoire-q2"]);
+    // Ni Wikidata ni un lot, et jamais une question encore à vérifier.
+    assert.deepEqual(await ids("autre"), ["cg-sciences-q1"]);
   });
 
   it("se restreint aux questions d'un lot, même quand certaines manquent", async () => {
@@ -99,6 +126,15 @@ describe("les lots de vérification", () => {
   it("portent chacun des questions distinctes", () => {
     for (const lot of LOTS) assert.equal(new Set(lot.questions).size, lot.questions.length, lot.id);
     assert.equal(lotDemande("lot-1")?.questions.length, 50);
+    assert.equal(lotDemande("lot-2")?.questions.length, 50);
     assert.equal(lotDemande("lot-inconnu"), null);
+  });
+
+  it("ne reprennent jamais une question d'un lot précédent", () => {
+    // Un lot ne se modifie plus une fois écrit, et la fiche affiche le premier
+    // lot qui contient la question : une question recopiée dans le suivant y
+    // serait relue pour rien, et sa fiche n'en dirait rien.
+    const toutes = LOTS.flatMap((l) => l.questions);
+    assert.equal(new Set(toutes).size, toutes.length);
   });
 });
