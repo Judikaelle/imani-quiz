@@ -66,8 +66,11 @@ async function main() {
           // revenir à la ligne. L'adresse débordait de la carte au projecteur ;
           // la grandeur est ce que les écrans mettent en gras, et sans elle
           // aucun parcours ne pourrait vérifier qu'ils le font.
+          // En deux paragraphes, la source à part, comme le corpus de Hyphe :
+          // c'est ce retour à la ligne que le formulaire de retouche du debug
+          // renvoyait en CRLF, et qu'un parcours garde maintenant.
           explanation:
-            "Une explication de contrôle, assez longue pour tenir sur deux lignes dans la carte, et qui porte une grandeur : 90 % des cas s'y rangent. Source : https://fr.wikipedia.org/wiki/Jeux_olympiques_d%27%C3%A9t%C3%A9_de_1896",
+            "Une explication de contrôle, assez longue pour tenir sur deux lignes dans la carte, et qui porte une grandeur : 90 % des cas s'y rangent.\n\nSource : https://fr.wikipedia.org/wiki/Jeux_olympiques_d%27%C3%A9t%C3%A9_de_1896",
       };
       await db
         .insert(quizQuestion)

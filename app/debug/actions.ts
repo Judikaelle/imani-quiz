@@ -4,6 +4,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getSessionUsername } from "@/lib/auth/session";
 import { peutDebugger } from "@/lib/debug/acces";
+import { retoucherQuestion } from "@/lib/debug/retouche";
+import { lireSaisie, type ResultatRetouche } from "@/lib/debug/retouche-regles";
 import { viderErreurs } from "@/lib/erreurs/journal";
 import { creerSeanceSurQuestions } from "@/lib/solo/queries";
 
@@ -24,6 +26,31 @@ export async function jouerCetteQuestion(questionId: string) {
   if (!peutDebugger(username)) throw new Error("Réservé au mode debug.");
   const { id } = await creerSeanceSurQuestions(username!, [questionId], { debug: true });
   redirect(`/solo/${id}`);
+}
+
+/**
+ * Retouche une question du corpus : énoncé, propositions, explication,
+ * astuce, niveau, variantes.
+ *
+ * Ouvert aux comptes du mode debug, Pierre et Tony. La question s'écrit dans
+ * la base de Hyphe, que les deux applications partagent, et la retouche se
+ * consigne dans la base de jeu (lib/debug/retouche.ts). La garde est refaite
+ * ici pour la même raison que plus haut : une action se rejoint sans l'écran.
+ */
+export async function retoucherQuestionAction(
+  _precedent: ResultatRetouche | null,
+  formulaire: FormData,
+): Promise<ResultatRetouche> {
+  const username = await getSessionUsername();
+  if (!peutDebugger(username)) throw new Error("Réservé au mode debug.");
+  const resultat = await retoucherQuestion(
+    username!,
+    String(formulaire.get("id") ?? ""),
+    String(formulaire.get("version") ?? ""),
+    lireSaisie(formulaire),
+  );
+  if (resultat.ok && resultat.champs.length > 0) revalidatePath("/debug");
+  return resultat;
 }
 
 /** Vide le journal des erreurs. Même garde que le reste du mode debug. */

@@ -36,10 +36,12 @@ function connect(url: string, authToken: string | undefined): DrizzleDb {
  * La base de contenu : les questions, les documents et leurs types.
  *
  * Elle appartient à Hyphe, qui les rédige, et Tricky Quiz ne la migre pas. Il
- * en lit quatre tables, seulement les colonnes dont il a besoin, et y écrit les
- * statistiques de séance de Pierre, à qui elle appartient — `quiz_session` et
- * `quiz_attempt`, rien d'autre, et pour aucun autre compte (lib/stats/envoi.ts).
- * Un jeton en lecture seule couperait cet envoi sans un mot.
+ * en lit quatre tables, seulement les colonnes dont il a besoin, et y écrit
+ * deux choses : les statistiques de séance de Pierre, à qui elle appartient —
+ * `quiz_session` et `quiz_attempt`, pour aucun autre compte
+ * (lib/stats/envoi.ts) —, et les retouches de questions faites depuis
+ * Debug › Corpus (lib/debug/retouche.ts). Rien d'autre. Un jeton en lecture
+ * seule couperait ces deux écritures sans un mot.
  */
 export function getDb(): DrizzleDb {
   const url = process.env.TURSO_DATABASE_URL;

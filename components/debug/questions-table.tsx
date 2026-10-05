@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { jouerCetteQuestion } from "@/app/debug/actions";
+import { RetoucheQuestion } from "@/components/debug/retouche-question";
+import { DateLocale } from "@/components/ui/date-locale";
+import { LOTS } from "@/lib/debug/lots";
 import {
+  FILTRES_DE_NIVEAU,
+  type FiltreDeNiveau,
   nombreDePages,
   PAR_PAGE,
   type QuestionTrouvee,
@@ -8,6 +13,9 @@ import {
   STATUTS,
   type Statut,
 } from "@/lib/debug/questions";
+import type { RetoucheResumee } from "@/lib/debug/retouche";
+import { CHAMP_LABELS, type Champ, type EtatQuestion, NIVEAU_LABELS, versionDe } from "@/lib/debug/retouche-regles";
+import { playerName } from "@/lib/duel/display";
 
 /**
  * La fouille du corpus, rendue côté serveur.
@@ -17,6 +25,9 @@ import {
  * l'historique, et survit à un rechargement. Le détail d'une question s'ouvre
  * avec <details>, qui ne demande pas une ligne de JavaScript et reste
  * atteignable au clavier comme à la manette.
+ *
+ * Depuis le 5 octobre 2026, une question s'y retouche aussi — voir
+ * RetoucheQuestion — et les lots de vérification s'y retrouvent entiers.
  */
 const ETAT_TON: Record<QuestionTrouvee["factCheck"], string> = {
   verified: "var(--candy-win)",
@@ -30,10 +41,28 @@ const ETAT_LABEL: Record<QuestionTrouvee["factCheck"], string> = {
   unverified: "à vérifier",
 };
 
+const NIVEAU_FILTRE_LABEL: Record<FiltreDeNiveau, string> = { ...NIVEAU_LABELS, sans: "Sans niveau" };
+
 function lien(base: Record<string, string | undefined>, sauf?: string) {
   const p = new URLSearchParams({ onglet: "questions" });
   for (const [k, v] of Object.entries(base)) if (v && k !== sauf) p.set(k, v);
   return `/debug?${p.toString()}`;
+}
+
+/** Ce que le formulaire de retouche relit d'une fiche — les mêmes noms que le schéma. */
+function etatDe(q: QuestionTrouvee): EtatQuestion {
+  return {
+    mode: q.mode,
+    question: q.question,
+    answer: q.answer,
+    choices: q.choices,
+    choiceNotes: q.choiceNotes,
+    acceptedAnswers: q.acceptedAnswers,
+    explanation: q.explanation,
+    mnemonic: q.mnemonic,
+    difficulty: q.difficulty,
+    variantes: q.variantes,
+  };
 }
 
 export function QuestionsTable({
@@ -42,18 +71,31 @@ export function QuestionsTable({
   statut,
   theme,
   texte,
+  niveau,
+  lot,
   page,
   themes,
+  retouches,
 }: {
   questions: QuestionTrouvee[];
   total: number;
   statut: Statut;
   theme: string | null;
   texte: string | null;
+  niveau: FiltreDeNiveau | null;
+  lot: string | null;
   page: number;
   themes: { slug: string; name: string; count: number }[];
+  retouches: Map<string, RetoucheResumee[]>;
 }) {
-  const commun = { theme: theme ?? undefined, q: texte ?? undefined };
+  // Tous les filtres, tels qu'ils sont : chaque lien n'en change qu'un.
+  const filtres = {
+    statut: statut === "toutes" ? undefined : statut,
+    theme: theme ?? undefined,
+    q: texte ?? undefined,
+    niveau: niveau ?? undefined,
+    lot: lot ?? undefined,
+  };
   const pages = nombreDePages(total);
   const puce = "candy-btn px-3 py-1.5 text-xs";
   const actif = { background: "var(--candy-gold)", borderColor: "var(--candy-p1-deep)", color: "var(--candy-ink)" };
@@ -63,8 +105,10 @@ export function QuestionsTable({
     <div className="flex flex-col gap-5">
       <form action="/debug" className="flex flex-wrap items-center gap-2">
         <input type="hidden" name="onglet" value="questions" />
-        {statut !== "toutes" && <input type="hidden" name="statut" value={statut} />}
-        {theme && <input type="hidden" name="theme" value={theme} />}
+        {filtres.statut && <input type="hidden" name="statut" value={filtres.statut} />}
+        {filtres.theme && <input type="hidden" name="theme" value={filtres.theme} />}
+        {filtres.niveau && <input type="hidden" name="niveau" value={filtres.niveau} />}
+        {filtres.lot && <input type="hidden" name="lot" value={filtres.lot} />}
         <input
           name="q"
           defaultValue={texte ?? ""}
@@ -75,7 +119,7 @@ export function QuestionsTable({
           Chercher
         </button>
         {texte && (
-          <Link href={lien(commun, "q")} className={puce} style={inactif}>
+          <Link href={lien(filtres, "q")} className={puce} style={inactif}>
             effacer
           </Link>
         )}
@@ -85,7 +129,7 @@ export function QuestionsTable({
         {STATUTS.map((s) => (
           <Link
             key={s}
-            href={lien({ ...commun, statut: s === "toutes" ? undefined : s })}
+            href={lien({ ...filtres, statut: s === "toutes" ? undefined : s })}
             className={puce}
             style={statut === s ? actif : inactif}
           >
@@ -94,14 +138,41 @@ export function QuestionsTable({
         ))}
       </div>
 
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="mr-1 text-xs text-muted-foreground">Niveau</span>
+        <Link href={lien(filtres, "niveau")} className={puce} style={niveau ? inactif : actif}>
+          tous
+        </Link>
+        {FILTRES_DE_NIVEAU.map((n) => (
+          <Link key={n} href={lien({ ...filtres, niveau: n })} className={puce} style={niveau === n ? actif : inactif}>
+            {NIVEAU_FILTRE_LABEL[n]}
+          </Link>
+        ))}
+        <span className="ml-4 mr-1 text-xs text-muted-foreground">Lot vérifié</span>
+        <Link href={lien(filtres, "lot")} className={puce} style={lot ? inactif : actif}>
+          tous
+        </Link>
+        {LOTS.map((l) => (
+          <Link
+            key={l.id}
+            href={lien({ ...filtres, lot: l.id })}
+            className={puce}
+            style={lot === l.id ? actif : inactif}
+            title={`${l.questions.length} questions, écrites le ${l.date}`}
+          >
+            {l.label}
+          </Link>
+        ))}
+      </div>
+
       <div className="flex flex-wrap gap-1.5">
-        <Link href={lien({ q: texte ?? undefined, statut: statut === "toutes" ? undefined : statut })} className={puce} style={theme ? inactif : actif}>
+        <Link href={lien(filtres, "theme")} className={puce} style={theme ? inactif : actif}>
           tous les thèmes
         </Link>
         {themes.slice(0, 14).map((t) => (
           <Link
             key={t.slug}
-            href={lien({ q: texte ?? undefined, statut: statut === "toutes" ? undefined : statut, theme: t.slug })}
+            href={lien({ ...filtres, theme: t.slug })}
             className={puce}
             style={theme === t.slug ? actif : inactif}
             title={`${t.count} questions`}
@@ -117,83 +188,113 @@ export function QuestionsTable({
       </p>
 
       <ul className="flex flex-col gap-2">
-        {questions.map((q) => (
-          <li key={q.id}>
-            <details className="candy-panel px-4 py-3">
-              <summary className="cursor-pointer list-none">
-                <span className="mr-2 text-[0.65rem] font-black uppercase tracking-wider" style={{ color: ETAT_TON[q.factCheck] }}>
-                  {ETAT_LABEL[q.factCheck]}
-                </span>
-                {!q.mnemonic && q.factCheck === "verified" && (
-                  <span className="mr-2 text-[0.65rem] font-black uppercase tracking-wider" style={{ color: "var(--candy-lose)" }}>
-                    sans astuce
+        {questions.map((q) => {
+          const etat = etatDe(q);
+          const sesRetouches = retouches.get(q.id) ?? [];
+          return (
+            <li key={q.id}>
+              <details className="candy-panel px-4 py-3">
+                <summary className="cursor-pointer list-none">
+                  <span className="mr-2 text-[0.65rem] font-black uppercase tracking-wider" style={{ color: ETAT_TON[q.factCheck] }}>
+                    {ETAT_LABEL[q.factCheck]}
                   </span>
-                )}
-                <span className="text-sm font-bold">{q.question}</span>
-              </summary>
+                  {q.difficulty && (
+                    <span className="mr-2 text-[0.65rem] font-black uppercase tracking-wider" style={{ color: "var(--candy-magic)" }}>
+                      {NIVEAU_LABELS[q.difficulty]}
+                    </span>
+                  )}
+                  {!q.mnemonic && q.factCheck === "verified" && (
+                    <span className="mr-2 text-[0.65rem] font-black uppercase tracking-wider" style={{ color: "var(--candy-lose)" }}>
+                      sans astuce
+                    </span>
+                  )}
+                  <span className="text-sm font-bold">{q.question}</span>
+                </summary>
 
-              <div className="mt-3 flex flex-col gap-2 text-sm">
-                <p>
-                  <span className="text-xs uppercase tracking-widest text-muted-foreground">Réponse</span>{" "}
-                  <span className="font-black" style={{ color: "var(--candy-win)" }}>
-                    {q.answer}
-                  </span>
-                </p>
-                {q.choices && (
-                  <p className="text-muted-foreground">
-                    {q.choices.map((c) => (
-                      <span key={c} className="mr-3">
-                        {c === q.answer ? "✔" : "·"} {c}
-                        {q.choiceNotes?.[c] ? ` — ${q.choiceNotes[c]}` : ""}
-                      </span>
-                    ))}
+                <div className="mt-3 flex flex-col gap-2 text-sm">
+                  <p>
+                    <span className="text-xs uppercase tracking-widest text-muted-foreground">Réponse</span>{" "}
+                    <span className="font-black" style={{ color: "var(--candy-win)" }}>
+                      {q.answer}
+                    </span>
                   </p>
-                )}
-                {q.mnemonic ? (
-                  <p
-                    className="rounded-xl border-[3px] px-4 py-2 font-bold"
-                    style={{ borderColor: "var(--candy-gold)", background: "color-mix(in srgb, var(--candy-gold) 10%, transparent)" }}
-                  >
-                    💡 {q.mnemonic}
+                  {q.choices && (
+                    <p className="text-muted-foreground">
+                      {q.choices.map((c) => (
+                        <span key={c} className="mr-3">
+                          {c === q.answer ? "✔" : "·"} {c}
+                          {q.choiceNotes?.[c] ? ` — ${q.choiceNotes[c]}` : ""}
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                  {q.mnemonic ? (
+                    <p
+                      className="rounded-xl border-[3px] px-4 py-2 font-bold"
+                      style={{ borderColor: "var(--candy-gold)", background: "color-mix(in srgb, var(--candy-gold) 10%, transparent)" }}
+                    >
+                      💡 {q.mnemonic}
+                    </p>
+                  ) : (
+                    <p className="text-xs" style={{ color: "var(--candy-lose)" }}>
+                      Pas d&apos;astuce.
+                    </p>
+                  )}
+                  {q.explanation && <p className="text-muted-foreground">{q.explanation}</p>}
+                  {q.variantes && q.variantes.length > 0 && (
+                    <p className="text-xs text-muted-foreground">Variantes de l&apos;énoncé : {q.variantes.join(" · ")}</p>
+                  )}
+                  {q.factCheckNote && (
+                    <p className="text-xs text-muted-foreground">Note de vérification : {q.factCheckNote}</p>
+                  )}
+                  <p className="font-mono text-[0.7rem] text-muted-foreground">
+                    {q.documentTitle} · {q.themes ?? "sans thème"} · {q.mode} · {q.id}
                   </p>
-                ) : (
-                  <p className="text-xs" style={{ color: "var(--candy-lose)" }}>
-                    Pas d&apos;astuce.
-                  </p>
-                )}
-                {q.explanation && <p className="text-muted-foreground">{q.explanation}</p>}
-                {q.factCheckNote && (
-                  <p className="text-xs text-muted-foreground">Note de vérification : {q.factCheckNote}</p>
-                )}
-                <p className="font-mono text-[0.7rem] text-muted-foreground">
-                  {q.documentTitle} · {q.themes ?? "sans thème"} · {q.mode} · {q.id}
-                </p>
+                  {sesRetouches.length > 0 && (
+                    <ul className="flex flex-col gap-0.5 text-xs text-muted-foreground">
+                      {sesRetouches.map((r, i) => (
+                        <li key={`${r.createdAt.getTime()}-${i}`}>
+                          Retouche de {playerName(r.username)},{" "}
+                          <DateLocale ms={r.createdAt.getTime()} options={{ dateStyle: "short", timeStyle: "short" }} /> :{" "}
+                          {r.champs.map((c) => CHAMP_LABELS[c as Champ] ?? c).join(", ")}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
 
-                {/* Le seul chemin qui montre une question rendue en jeu : sa
-                    longueur dans la carte, ses propositions dans la grille,
-                    son explication au corrigé — en Entraînement, hors des
-                    statistiques. Attendre qu'elle tombe au tirage est hors de
-                    question sur trois mille. */}
-                <form action={jouerCetteQuestion.bind(null, q.id)}>
-                  <button type="submit" className="candy-btn px-4 py-2 text-xs" style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)", color: "#fff" }}>
-                    Jouer cette question
-                  </button>
-                </form>
-              </div>
-            </details>
-          </li>
-        ))}
+                  <div className="flex flex-wrap items-start gap-3">
+                    {/* Le seul chemin qui montre une question rendue en jeu : sa
+                        longueur dans la carte, ses propositions dans la grille,
+                        son explication au corrigé — en Entraînement, hors des
+                        statistiques. Attendre qu'elle tombe au tirage est hors de
+                        question sur trois mille. */}
+                    <form action={jouerCetteQuestion.bind(null, q.id)}>
+                      <button
+                        type="submit"
+                        className="candy-btn px-4 py-2 text-xs"
+                        style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)", color: "#fff" }}
+                      >
+                        Jouer cette question
+                      </button>
+                    </form>
+                  </div>
+                  <RetoucheQuestion id={q.id} version={versionDe(etat)} etat={etat} />
+                </div>
+              </details>
+            </li>
+          );
+        })}
       </ul>
 
       {pages > 1 && (
         <div className="flex items-center gap-2">
           {page > 1 && (
-            <Link href={lien({ ...commun, statut: statut === "toutes" ? undefined : statut, page: String(page - 1) })} className={puce} style={inactif}>
+            <Link href={lien({ ...filtres, page: String(page - 1) })} className={puce} style={inactif}>
               ‹ précédente
             </Link>
           )}
           {page < pages && (
-            <Link href={lien({ ...commun, statut: statut === "toutes" ? undefined : statut, page: String(page + 1) })} className={puce} style={inactif}>
+            <Link href={lien({ ...filtres, page: String(page + 1) })} className={puce} style={inactif}>
               suivante ›
             </Link>
           )}
