@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.54.6",
+    date: "2026-10-05",
+    heure: "23:31",
+    pousseur: "Pierre",
+    title: "Le lot 5 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 5.** Aucune bonne réponse n’était fausse, mais 16 portaient une erreur de fond&nbsp;: une question d’Oscars demandait «&nbsp;quel réalisateur&nbsp;» quand la réponse en nommait deux&nbsp;; l’enquête de Paul Willis sur les «&nbsp;lads&nbsp;» ne s’est pas faite à Birmingham&nbsp;; et une astuce faisait naître la FIFA à Zurich, quand elle a été fondée à Paris. En ligne depuis le 5 octobre, comme les lots précédents.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 5 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher.",
+      },
+    ],
+  },
+  {
     version: "0.54.5",
     date: "2026-10-05",
     heure: "21:38",
