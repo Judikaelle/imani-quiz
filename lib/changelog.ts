@@ -146,9 +146,9 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.54.13",
     date: "2026-10-06",
-    heure: "18:20",
+    heure: "19:20",
     pousseur: "Pierre",
-    title: "Le lot 12 de questions vérifiées",
+    title: "Le lot 12, et les questions pas sûres",
     entries: [
       {
         kind: "changement",
@@ -157,6 +157,10 @@ export const CHANGELOG: Release[] = [
       {
         kind: "ajout",
         text: "Outillage&nbsp;: **le lot 12 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **les questions pas sûres dans Debug › Corpus.** Ce que les lots laissent ouvert y porte désormais une marque et son motif&nbsp;: une décision «&nbsp;à trancher&nbsp;» (question refaite, doublon, pièges inventés, choix de forme) ou un fait «&nbsp;daté&nbsp;» qui vieillira (record, palmarès, compte arrêté au jour de la vérification). Un filtre les rassemble, «&nbsp;Après vérification&nbsp;»&nbsp;: 96 questions des lots 1 à 12, pour 44 décisions et 58 faits datés. Les lots suivants y ajouteront les leurs.",
       },
     ],
   },

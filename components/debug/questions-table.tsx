@@ -2,6 +2,16 @@ import Link from "next/link";
 import { jouerCetteQuestion } from "@/app/debug/actions";
 import { RetoucheQuestion } from "@/components/debug/retouche-question";
 import { DateLocale } from "@/components/ui/date-locale";
+import {
+  CATEGORIE_LABELS,
+  type CategorieDeDoute,
+  doutesDe,
+  FILTRE_DE_DOUTE_LABELS,
+  FILTRES_DE_DOUTE,
+  type FiltreDeDoute,
+  placeDansSonLot,
+  questionsEnDoute,
+} from "@/lib/debug/doutes";
 import { LOTS } from "@/lib/debug/lots";
 import {
   FILTRES_DE_NIVEAU,
@@ -46,6 +56,12 @@ const ETAT_LABEL: Record<QuestionTrouvee["factCheck"], string> = {
 
 const NIVEAU_FILTRE_LABEL: Record<FiltreDeNiveau, string> = { ...NIVEAU_LABELS, avec: "Avec niveau", sans: "Sans niveau" };
 
+/** Les teintes profondes : en petites capitales, les claires ne se lisent pas. */
+const DOUTE_TON: Record<CategorieDeDoute, string> = {
+  "a-trancher": "var(--candy-p2-deep)",
+  date: "var(--candy-p1-deep)",
+};
+
 /** La passe qui a vérifié la question, quand on la connaît : son lot, ou Wikidata. */
 function origineDe(q: QuestionTrouvee): string | null {
   const lot = LOTS.find((l) => l.questions.includes(q.id));
@@ -85,6 +101,7 @@ export function QuestionsTable({
   texte,
   niveau,
   lot,
+  doute,
   origine,
   page,
   themes,
@@ -97,6 +114,7 @@ export function QuestionsTable({
   texte: string | null;
   niveau: FiltreDeNiveau | null;
   lot: string | null;
+  doute: FiltreDeDoute | null;
   origine: Origine | null;
   page: number;
   themes: { slug: string; name: string; count: number }[];
@@ -109,6 +127,7 @@ export function QuestionsTable({
     q: texte ?? undefined,
     niveau: niveau ?? undefined,
     lot: lot ?? undefined,
+    doute: doute ?? undefined,
     origine: origine ?? undefined,
   };
   const pages = nombreDePages(total);
@@ -124,6 +143,7 @@ export function QuestionsTable({
         {filtres.theme && <input type="hidden" name="theme" value={filtres.theme} />}
         {filtres.niveau && <input type="hidden" name="niveau" value={filtres.niveau} />}
         {filtres.lot && <input type="hidden" name="lot" value={filtres.lot} />}
+        {filtres.doute && <input type="hidden" name="doute" value={filtres.doute} />}
         {filtres.origine && <input type="hidden" name="origine" value={filtres.origine} />}
         <input
           name="q"
@@ -196,6 +216,21 @@ export function QuestionsTable({
         ))}
       </div>
 
+      {/* Ce que les lots laissent ouvert : une décision à prendre, ou un fait
+          qui vieillira (lib/debug/doutes.ts). Le compte est celui de la liste,
+          sans les autres filtres. */}
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="mr-1 text-xs text-muted-foreground">Après vérification</span>
+        <Link href={lien(filtres, "doute")} className={puce} style={doute ? inactif : actif}>
+          toutes
+        </Link>
+        {FILTRES_DE_DOUTE.map((f) => (
+          <Link key={f} href={lien({ ...filtres, doute: f })} className={puce} style={doute === f ? actif : inactif}>
+            {FILTRE_DE_DOUTE_LABELS[f]} · {questionsEnDoute(f).length}
+          </Link>
+        ))}
+      </div>
+
       <div className="flex flex-wrap gap-1.5">
         <Link href={lien(filtres, "theme")} className={puce} style={theme ? inactif : actif}>
           tous les thèmes
@@ -222,6 +257,8 @@ export function QuestionsTable({
         {questions.map((q) => {
           const etat = etatDe(q);
           const sesRetouches = retouches.get(q.id) ?? [];
+          const sesDoutes = doutesDe(q.id);
+          const place = sesDoutes.length > 0 ? placeDansSonLot(q.id) : null;
           return (
             <li key={q.id}>
               <details className="candy-panel px-4 py-3">
@@ -244,10 +281,40 @@ export function QuestionsTable({
                       sans astuce
                     </span>
                   )}
+                  {sesDoutes.map((d) => (
+                    <span
+                      key={d.categorie}
+                      className="mr-2 text-[0.65rem] font-black uppercase tracking-wider"
+                      style={{ color: DOUTE_TON[d.categorie] }}
+                    >
+                      {CATEGORIE_LABELS[d.categorie]}
+                    </span>
+                  ))}
                   <span className="text-sm font-bold">{q.question}</span>
                 </summary>
 
                 <div className="mt-3 flex flex-col gap-2 text-sm">
+                  {/* Le doute en tête : c'est pour lui qu'on a ouvert la fiche. */}
+                  {sesDoutes.length > 0 && (
+                    <div
+                      className="rounded-xl border-[3px] px-4 py-2 text-xs"
+                      style={{ borderColor: DOUTE_TON[sesDoutes[0].categorie] }}
+                    >
+                      <p className="font-black">
+                        Pas sûre après vérification{place ? ` · ${place.lot}, n° ${place.n} du rapport` : ""}
+                      </p>
+                      <ul className="mt-1 flex flex-col gap-1">
+                        {sesDoutes.map((d) => (
+                          <li key={d.categorie}>
+                            <span className="font-black uppercase tracking-wider" style={{ color: DOUTE_TON[d.categorie] }}>
+                              {CATEGORIE_LABELS[d.categorie]}
+                            </span>{" "}
+                            — {d.motif}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                   <p>
                     <span className="text-xs uppercase tracking-widest text-muted-foreground">Réponse</span>{" "}
                     <span className="font-black" style={{ color: "var(--candy-win)" }}>

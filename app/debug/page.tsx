@@ -15,6 +15,7 @@ import { VERSION } from "@/lib/changelog";
 import { compterErreurs, listerErreurs } from "@/lib/erreurs/journal";
 import { peutDebugger } from "@/lib/debug/acces";
 import { ONGLETS, OUTILS, lienDOnglet, ongletDemande, outilDemande } from "@/lib/debug/onglets";
+import { filtreDeDouteDemande, questionsEnDoute } from "@/lib/debug/doutes";
 import { lotDemande } from "@/lib/debug/lots";
 import {
   chercherQuestions,
@@ -69,6 +70,7 @@ export default async function DebugPage({
     q?: string;
     niveau?: string;
     lot?: string;
+    doute?: string;
     origine?: string;
     page?: string;
     vue?: string;
@@ -86,6 +88,7 @@ export default async function DebugPage({
   const niveau = FILTRES_DE_NIVEAU.includes(params.niveau as FiltreDeNiveau) ? (params.niveau as FiltreDeNiveau) : null;
   // Un lot inconnu de lib/debug/lots.ts ne filtre rien, plutôt que de tout vider.
   const lot = lotDemande(params.lot);
+  const doute = filtreDeDouteDemande(params.doute);
   const origine = ORIGINES.includes(params.origine as Origine) ? (params.origine as Origine) : null;
   const page = Math.max(1, Number(params.page) || 1);
 
@@ -105,7 +108,14 @@ export default async function DebugPage({
     // montre que celles de qui le regarde. Ils vivent dans Système.
     systeme ? getJeuStats() : null,
     corpusOuvert ? listQuizThemes() : [],
-    corpusOuvert ? chercherQuestions(statut, theme, texte, page, { niveau, ids: lot?.questions ?? null, origine }) : null,
+    corpusOuvert
+      ? chercherQuestions(statut, theme, texte, page, {
+          niveau,
+          ids: lot?.questions ?? null,
+          doutes: doute ? questionsEnDoute(doute) : null,
+          origine,
+        })
+      : null,
   ]);
   // Les thèmes que le jeu propose, et eux seuls : les types des fiches de
   // Hyphe (« concept », « mot-anglais »…) ne sont joués nulle part.
@@ -216,6 +226,7 @@ export default async function DebugPage({
                     texte={texte}
                     niveau={niveau}
                     lot={lot?.id ?? null}
+                    doute={doute}
                     origine={origine}
                     page={page}
                     themes={themes}

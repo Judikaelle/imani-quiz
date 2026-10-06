@@ -76,6 +76,8 @@ export interface OptionsDeFouille {
   niveau?: FiltreDeNiveau | null;
   /** Les questions d'un lot de vérification (lib/debug/lots.ts). */
   ids?: readonly string[] | null;
+  /** Les questions restées pas sûres après vérification (lib/debug/doutes.ts). */
+  doutes?: readonly string[] | null;
   origine?: Origine | null;
   /** Les questions des lots, toutes ; celles de lib/debug/lots.ts par défaut. */
   lotsConnus?: readonly string[];
@@ -121,6 +123,8 @@ function condition(statut: Statut, theme: string | null, texte: string | null, o
   if (options.origine) morceaux.push(conditionDOrigine(options.origine, options.lotsConnus ?? IDS_DES_LOTS));
   // Un lot vide ne rend rien, plutôt que tout le corpus.
   if (options.ids) morceaux.push(options.ids.length ? inArray(quizQuestion.id, [...options.ids]) : sql`0`);
+  // De même pour les doutes ; avec un lot, les deux se croisent.
+  if (options.doutes) morceaux.push(options.doutes.length ? inArray(quizQuestion.id, [...options.doutes]) : sql`0`);
   if (statut === "verifiees") morceaux.push(eq(quizQuestion.factCheck, "verified"));
   if (statut === "non-verifiees") morceaux.push(eq(quizQuestion.factCheck, "unverified"));
   if (statut === "signalees") morceaux.push(eq(quizQuestion.factCheck, "flagged"));
