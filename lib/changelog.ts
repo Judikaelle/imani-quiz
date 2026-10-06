@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.54.8",
+    date: "2026-10-06",
+    heure: "12:42",
+    pousseur: "Pierre",
+    title: "Le lot 7 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 7.** Aucune bonne réponse n’était fausse, mais 17 portaient une erreur de fond&nbsp;: «&nbsp;Les Quatre Cents Coups&nbsp;» n’ont pas ouvert le Festival de Cannes 1959, ils y concouraient&nbsp;; le rachat de Zynga valait 12,7 milliards de dollars à l’annonce, pas à la clôture&nbsp;; et une astuce ne comptait qu’un siècle entre 1789 et 1989. En ligne depuis le 6 octobre, comme les lots précédents.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 7 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher.",
+      },
+    ],
+  },
+  {
     version: "0.54.7",
     date: "2026-10-06",
     heure: "11:11",
