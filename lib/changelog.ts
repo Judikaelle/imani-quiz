@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.54.7",
+    date: "2026-10-06",
+    heure: "11:11",
+    pousseur: "Pierre",
+    title: "Le lot 6 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 6.** Aucune bonne réponse n’était fausse, mais 17 portaient une erreur de fond&nbsp;: le Brésil ne monte pas jusqu’au tropique du Cancer, il s’arrête vers 5°&nbsp;nord&nbsp;; «&nbsp;Les Parapluies de Cherbourg&nbsp;» ont reçu en 1964 le Grand Prix, nom que portait alors la récompense suprême de Cannes&nbsp;; et «&nbsp;bande-annonce&nbsp;» ne vient pas de la bobine projetée «&nbsp;à la traîne&nbsp;», c’est l’histoire de l’anglais «&nbsp;trailer&nbsp;». En ligne depuis le 6 octobre, comme les lots précédents.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 6 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher.",
+      },
+    ],
+  },
+  {
     version: "0.54.6",
     date: "2026-10-05",
     heure: "23:31",
