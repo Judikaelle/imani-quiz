@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.54.11",
+    date: "2026-10-06",
+    heure: "14:50",
+    pousseur: "Pierre",
+    title: "Le lot 10 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 10.** Vingt portaient une erreur de fond&nbsp;: les Springboks ne sont pas les premiers à avoir conservé la Coupe du monde de rugby, la Nouvelle-Zélande l’avait fait en 2011 et 2015&nbsp;; le nylon est la première fibre entièrement synthétique, mais la bakélite l’avait précédé comme plastique&nbsp;; et Saint-Marin est un micro-État, pas une «&nbsp;micro-nation&nbsp;». En ligne depuis le 6 octobre, comme les lots précédents.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 10 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher.",
+      },
+    ],
+  },
+  {
     version: "0.54.10",
     date: "2026-10-06",
     heure: "14:22",
