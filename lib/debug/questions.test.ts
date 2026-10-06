@@ -120,6 +120,23 @@ describe("la fouille du corpus", () => {
     assert.equal(total, 2);
     assert.deepEqual(questions.map((q) => q.id).sort(), ["cg-histoire-q2", "cg-sciences-q1"]);
   });
+
+  it("se restreint aux questions restées pas sûres, et les croise avec un lot", async () => {
+    // Les doutes portent eux aussi des identifiants de Hyphe. Avec un lot, ne
+    // restent que ses questions pas sûres ; une liste vide ne rend rien,
+    // plutôt que tout le corpus.
+    const pasSures = await chercherQuestions("toutes", null, null, 1, { doutes: ["cg-histoire-q0", "cg-sciences-q0"] });
+    assert.deepEqual(pasSures.questions.map((q) => q.id).sort(), ["cg-histoire-q0", "cg-sciences-q0"]);
+    const croisees = await chercherQuestions("toutes", null, null, 1, {
+      ids: ["cg-histoire-q0", "cg-histoire-q1"],
+      doutes: ["cg-histoire-q0", "cg-sciences-q0"],
+    });
+    assert.deepEqual(
+      croisees.questions.map((q) => q.id),
+      ["cg-histoire-q0"],
+    );
+    assert.equal((await chercherQuestions("toutes", null, null, 1, { doutes: [] })).total, 0);
+  });
 });
 
 describe("les lots de vérification", () => {

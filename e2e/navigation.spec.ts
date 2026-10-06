@@ -89,6 +89,14 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
   // La fouille vit sous les chiffres, dans la même section : on lit « douze
   // vérifiées sans astuce », et on veut les douze sans changer d'écran.
   await expect(page.getByPlaceholder(/Chercher dans l'énoncé/)).toBeVisible();
+
+  // Ce que les lots laissent pas sûr a son filtre. Le corpus semé des parcours
+  // ne porte aucune question des lots : branché, le filtre n'en montre
+  // aucune ; perdu en route, il montrerait tout le corpus.
+  await page.getByRole("link", { name: /^pas sûres/ }).click();
+  await expect(page).toHaveURL(/doute=pas-sures/);
+  await expect(page.getByText("0 question", { exact: true })).toBeVisible();
+
   await page.getByRole("link", { name: "Vérifiées sans astuce" }).click();
   await expect(page).toHaveURL(/statut=sans-astuce/);
 

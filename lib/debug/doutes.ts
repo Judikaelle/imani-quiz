@@ -1,0 +1,593 @@
+import { LOTS } from "./lots";
+
+/**
+ * Ce qui reste pas sûr après vérification.
+ *
+ * Un lot vérifie chaque question, mais il ne tranche pas tout. Certaines en
+ * sortent avec une décision ouverte — refaite de fond en comble, doublon d'une
+ * autre, pièges inventés par nature, choix de forme laissé à Pierre — et
+ * d'autres reposent sur un fait qui vieillira : un record, un palmarès, un
+ * compte arrêté au jour de la vérification. Le rapport de chaque lot le dit,
+ * mais c'est dans le jeu qu'on relit les questions : la liste vit donc ici, à
+ * côté des lots, et Debug › Corpus la filtre.
+ *
+ * Contrairement à un lot, un doute se lève : la décision prise, ou le fait
+ * revérifié, son entrée quitte la liste.
+ */
+export const CATEGORIES_DE_DOUTE = ["a-trancher", "date"] as const;
+export type CategorieDeDoute = (typeof CATEGORIES_DE_DOUTE)[number];
+
+export const CATEGORIE_LABELS: Record<CategorieDeDoute, string> = {
+  "a-trancher": "à trancher",
+  date: "datée",
+};
+
+export interface Doute {
+  /** L'identifiant de la question, dans la base de Hyphe. */
+  question: string;
+  categorie: CategorieDeDoute;
+  /** Ce qui reste en suspens, en une phrase qui se lit sans le rapport. */
+  motif: string;
+}
+
+export const DOUTES: readonly Doute[] = [
+  // Lot 1
+  {
+    question: "e738beb6-bd2f-4770-8079-24ebd749dc2e", // n° 2
+    categorie: "date",
+    motif: "Sydney devance Melbourne en aire métropolitaine (5 638 830 contre 5 435 590 au 30 juin 2025), mais le Grand Melbourne grandit plus vite et devrait passer devant : à revoir vers 2031.",
+  },
+  {
+    question: "0028d695-6238-48ab-937d-1cfe2db106cc", // n° 4
+    categorie: "a-trancher",
+    motif: "Énoncé réécrit plutôt qu'ajusté : trois nouvelles propositions (rétrogaming, let's play, ludification), les anciennes étant de vrais synonymes de l'esport. À garder ou à revoir.",
+  },
+  {
+    question: "02e7773a-2d0f-4915-927e-cc26123fd0f3", // n° 32
+    categorie: "date",
+    motif: "Population de Chongqing : 31,87 millions fin 2025 (32,05 au recensement de 2020) ; l'énoncé dit « près de 32 millions » et les notes chiffrent Shanghai, Pékin et Canton : à revérifier.",
+  },
+  {
+    question: "03993bf4-33e7-4a69-9252-c2bb5494ac46", // n° 41
+    categorie: "a-trancher",
+    motif: "Énoncé réécrit plutôt qu'ajusté : le rugby à XIII se désigne désormais par la cause de la scission de 1895, et non plus par « treize », qui donnait la réponse. À garder ou à revoir.",
+  },
+  {
+    question: "0441cf8b-3597-4ee2-b054-a3f2ed3b6234", // n° 48
+    categorie: "a-trancher",
+    motif: "Énoncé réécrit plutôt qu'ajusté : on ne demande plus que l'année (1843), le Broom Bridge passe dans l'énoncé ; réponse et propositions changées. À garder ou à revoir.",
+  },
+  // Lot 2
+  {
+    question: "0611625b-a1bc-4089-975b-9adb293f98ac", // n° 13
+    categorie: "date",
+    motif: "Conjecture de Syracuse sans démonstration reconnue au 5 octobre 2026 (seules circulent des prépublications) ; l'énoncé la dit « non résolue » : à revérifier.",
+  },
+  {
+    question: "061c7fc6-bd2a-4931-b238-036f40d7cc11", // n° 14
+    categorie: "a-trancher",
+    motif: "Énoncé réécrit plutôt qu'ajusté : le Krubera se désigne par le premier passage sous les 2 000 m (2004), plutôt que par un record de profondeur contesté. À garder ou à revoir.",
+  },
+  {
+    question: "061c7fc6-bd2a-4931-b238-036f40d7cc11", // n° 14
+    categorie: "date",
+    motif: "Record de profondeur disputé : Krubera remesuré à 2 224 m en 2024, mais la liste NSS Geo2 du 3 octobre 2026 met encore le Veryovkina en tête ; l'explication le dit : à revérifier.",
+  },
+  {
+    question: "06b2d698-11da-4cf3-984f-4eb021d539cc", // n° 23
+    categorie: "date",
+    motif: "Record du monde de Ja'Kobe Tharp (12 s 75, 10 juin 2026), homologué le 3 septembre 2026 et toujours en tête au 5 octobre : à revérifier après chaque saison.",
+  },
+  {
+    question: "0783095e-b96f-4d4e-8122-f8df68dd58fb", // n° 27
+    categorie: "date",
+    motif: "Sélections de Cristiano Ronaldo : 234 au 5 octobre 2026 (la dernière le 24 septembre), record masculin, pour « plus de 230 » dans l'énoncé : à revérifier.",
+  },
+  {
+    question: "07c2ab2c-d16b-46ec-974e-ea3489e29fa1", // n° 31
+    categorie: "date",
+    motif: "Record de 35 victoires d'étapes du Tour (Cavendish), toujours debout au 5 octobre 2026 : Merckx 34, Hinault 28, Pogačar 26. À revérifier après chaque Tour.",
+  },
+  {
+    question: "0802d130-aca3-4759-bfff-b7d17fe38c36", // n° 34
+    categorie: "a-trancher",
+    motif: "L'adresse de l'image contient « La Balsa de la Medusa », le peintre et le musée : elle donne la réponse à qui l'ouvre. Parade proposée : servir les images depuis le jeu, sous un nom neutre.",
+  },
+  {
+    question: "08c2c7d0-a42b-4bad-b6cb-46a96f9626e2", // n° 38
+    categorie: "a-trancher",
+    motif: "Énoncé réécrit plutôt qu'ajusté : « Paix » remplace une proposition que l'énoncé écartait d'office. À garder ou à revoir.",
+  },
+  {
+    question: "090cb023-714a-48e9-b787-32e4724412c9", // n° 42
+    categorie: "a-trancher",
+    motif: "Énoncé réécrit plutôt qu'ajusté : Red Dead Redemption 2 remplace Tetris, défendable en additionnant ses versions (520 millions). À garder ou à revoir.",
+  },
+  {
+    question: "090cb023-714a-48e9-b787-32e4724412c9", // n° 42
+    categorie: "date",
+    motif: "Ventes de Minecraft : 425 millions fin septembre 2026 (Xbox) pour « plus de 400 millions » dans l'énoncé ; GTA V suit avec 230 millions : chiffres à revérifier.",
+  },
+  {
+    question: "09572de7-0c9b-4073-b3eb-5878b8ebd762", // n° 44
+    categorie: "a-trancher",
+    motif: "Énoncé réécrit plutôt qu'ajusté : « Environ 1,414 » remplace « Exactement 2 », et « depuis l'Antiquité » est retiré de l'énoncé. À garder ou à revoir.",
+  },
+  // Lot 3
+  {
+    question: "09b0f188-9acb-428f-9b9a-b1eea553938c", // n° 2
+    categorie: "date",
+    motif: "Population de Lagos selon le périmètre : 12,8 millions pour l'ONU (agglomération, 2025), 16,5 selon Wikipédia ; l'énoncé dit « plus de 10 millions » : à revérifier.",
+  },
+  {
+    question: "0a482718-02dd-49e2-8a5e-aeede43d3e8e", // n° 6
+    categorie: "date",
+    motif: "Record de neuf titres olympiques en water-polo masculin pour la Hongrie, toujours valable au 5 octobre 2026 (Serbie : trois) : à revérifier après chaque olympiade.",
+  },
+  {
+    question: "0a9e12e3-e397-4d54-8566-a4987f76cf41", // n° 8
+    categorie: "date",
+    motif: "Record de 16 nominations de « Sinners » aux Oscars 2026, devant les 14 d'« Ève », « Titanic » et « La La Land » ; l'explication le dit « record absolu » : à revérifier.",
+  },
+  {
+    question: "0b55c2f3-4ab5-44c3-baa9-8cd81293cb6d", // n° 22
+    categorie: "date",
+    motif: "Record du monde du 500 m de Pavel Koulijnikov (33 s 61, 2019), toujours valable au 6 mai 2026 selon l'ISU : à revérifier si le record tombe.",
+  },
+  {
+    question: "0d0610c9-4b90-4efd-854d-69c7d4085425", // n° 38
+    categorie: "date",
+    motif: "Record de Lara (400*, 2004) debout, le 367* de Mulder (2025) en deçà ; la note fait de Tendulkar le meilleur marqueur en Test (15 921), Root à 14 278 au 14 juillet 2026 : à revérifier.",
+  },
+  // Lot 4
+  {
+    question: "0e1b5458-c4e3-4f83-aa87-dbcffb0c518a", // n° 4
+    categorie: "a-trancher",
+    motif: "L'adresse de l'image contient « The Garden of Earthly Delights by Bosch » : elle donne la réponse à qui l'ouvre. Parade proposée : servir les images depuis le jeu, sous un nom neutre.",
+  },
+  {
+    question: "0e37bccf-a491-4478-b920-854136ca5e2f", // n° 5
+    categorie: "date",
+    motif: "La version 1.0 de Valheim est sortie le 9 septembre 2026 ; cette date sert de piège et figure dans l'explication : fait très récent, à revérifier.",
+  },
+  {
+    question: "0f4d4432-a029-42c3-8f59-4e34f6bf5528", // n° 19
+    categorie: "a-trancher",
+    motif: "Énoncé réécrit plutôt qu'ajusté : « l'une des plus longues sagas », sans le superlatif contesté (le Guinness donne la plus longue franchise à Godzilla). À garder ou à revoir.",
+  },
+  {
+    question: "0f65a49e-566d-43d2-8a55-1895a25a4032", // n° 23
+    categorie: "a-trancher",
+    motif: "Les types de la fiche (« niveau-a1 », « mot-anglais ») paraissent erronés pour une question d'escrime : à regarder côté Hyphe.",
+  },
+  {
+    question: "0f65a49e-566d-43d2-8a55-1895a25a4032", // n° 23
+    categorie: "date",
+    motif: "Record féminin de six titres olympiques en escrime (Vezzali), en tête à fin 2024 selon Olympedia, devant Trillini et Belova (quatre) : à revérifier après chaque olympiade.",
+  },
+  {
+    question: "0ffcd138-1710-4f93-9f9a-395828dac401", // n° 32
+    categorie: "a-trancher",
+    motif: "Énoncé réécrit plutôt qu'ajusté : il porte désormais l'inégalité de Lipschitz au lieu du mot « lipschitzienne », qui soufflait la réponse. Lisible sous chrono ?",
+  },
+  {
+    question: "10b388f8-3588-4355-9090-6b9a54edf66e", // n° 43
+    categorie: "date",
+    motif: "La Sagrada Família reste un chantier : intérieur de la tour de Jésus-Christ en 2027-2028, façade de la Gloire pour une dizaine d'années ; l'énoncé dit « toujours inachevée » : à revérifier.",
+  },
+  {
+    question: "11365f9b-7894-4503-ac2e-9d70299bb1df", // n° 47
+    categorie: "date",
+    motif: "Audience des Game Awards : record de 171 millions de flux en 2025, cité dans l'explication : à revérifier après chaque édition.",
+  },
+  {
+    question: "11838b49-ba99-4e1a-80a7-94b585d0c4d7", // n° 49
+    categorie: "a-trancher",
+    motif: "Énoncé réécrit plutôt qu'ajusté : Eiffel « a construit avec son entreprise » la tour, conçue par Koechlin et Nouguier, ses ingénieurs. À garder ou à revoir.",
+  },
+  // Lot 5
+  {
+    question: "11e755c0-20fa-4349-8f55-6e0ff8e76212", // n° 10
+    categorie: "a-trancher",
+    motif: "Doublon : la n° 10 du lot 8 reprend cette question à un mot près. Les deux sont justes : laquelle garder ? Une suppression demande l'accord de Pierre.",
+  },
+  {
+    question: "1354faf6-1dd1-487a-aeb6-1dc0509a2759", // n° 24
+    categorie: "a-trancher",
+    motif: "Énoncé long, depuis qu'il nomme le titre original et sa traduction : lisible sous chrono ?",
+  },
+  {
+    question: "13a82bf8-a9a8-4e1f-b2d5-12bee685c8c5", // n° 29
+    categorie: "a-trancher",
+    motif: "Énoncé réécrit plutôt qu'ajusté : au pluriel, avec quatre paires de réalisateurs. Autre voie : ne demander que « Gravity » (Alfonso Cuarón).",
+  },
+  {
+    question: "142c9101-a326-40b5-bc2e-d37fa6409003", // n° 33
+    categorie: "a-trancher",
+    motif: "Énoncé réécrit plutôt qu'ajusté : il porte sur la sortie européenne de 1999, l'ancien contenait la réponse. À garder ou à revoir.",
+  },
+  {
+    question: "142c9101-a326-40b5-bc2e-d37fa6409003", // n° 33
+    categorie: "date",
+    motif: "L'explication fait de Pokémon la franchise média la plus rentable de tous les temps, devant Mickey, Winnie l'ourson et Star Wars, vrai en 2026 : à revérifier.",
+  },
+  {
+    question: "14322db0-9fed-463b-be5a-6dd9a8ac40ff", // n° 34
+    categorie: "a-trancher",
+    motif: "Énoncé réécrit plutôt qu'ajusté : la question porte sur le studio fondé en 2019. Autre voie : demander qui a développé Celeste, réponse « Maddy Makes Games ».",
+  },
+  {
+    question: "14649f3c-894c-48e0-85ca-4cc0b8dc4366", // n° 36
+    categorie: "date",
+    motif: "Cagnotte de The International 2021 (40 millions de dollars), toujours la plus grosse d'un tournoi d'esport au 5 octobre 2026 selon Esports Earnings : à revérifier.",
+  },
+  {
+    question: "1495ce76-dc75-42c3-88dd-7f6d90bfbf94", // n° 40
+    categorie: "a-trancher",
+    motif: "Énoncé long, plus de 250 caractères : lisible sous chrono ?",
+  },
+  // Lot 6
+  {
+    question: "167214bb-94af-40e7-8f60-a2de645c3555", // n° 6
+    categorie: "a-trancher",
+    motif: "Énoncé réécrit plutôt qu'ajusté : Dirichlet n'y est plus nommé, et la réponse devient « Le théorème de Dirichlet ». À garder ou à revoir.",
+  },
+  {
+    question: "1750d42c-6fbe-42bc-a4a8-5f3abcfb1f06", // n° 17
+    categorie: "a-trancher",
+    motif: "Énoncé réécrit plutôt qu'ajusté : daté de mai 2026, en valeurs « environ », car trois propositions en « plus de » étaient vraies à la fois. À garder ou à revoir.",
+  },
+  {
+    question: "1750d42c-6fbe-42bc-a4a8-5f3abcfb1f06", // n° 17
+    categorie: "date",
+    motif: "Ventes de Terraria : 70 millions annoncés par Re-Logic le 16 mai 2026, aucun chiffre plus récent : à revérifier à la prochaine annonce.",
+  },
+  {
+    question: "1765d0b5-fa52-4d04-90d0-0fcdd6326bb2", // n° 18
+    categorie: "a-trancher",
+    motif: "« Le pont », défendable, remplacé par « Le post-refrain », ce qui rend la question facile. Autre voie : garder le pont avec une explication.",
+  },
+  {
+    question: "179d91d8-a6be-49cf-8132-cbf81b7260f6", // n° 21
+    categorie: "date",
+    motif: "Le Nobel de littérature 2026 s'annonce en octobre 2026 : l'énoncé (« le premier » Australien) tient quelle que soit la personne primée, mais les notes de Keneally et Carey disent « jamais prix Nobel ».",
+  },
+  {
+    question: "189b143e-b997-42c0-85e3-bf023237393a", // n° 25
+    categorie: "date",
+    motif: "Conjecture non démontrée au 6 octobre 2026 ; la borne de 246 (Polymath, 2014) a été abaissée en 2026 par des prépublications : à revérifier.",
+  },
+  {
+    question: "1978d5f5-2d0a-4774-b38a-840a49cbc69c", // n° 31
+    categorie: "date",
+    motif: "Record de 45 titres en division suprême (Hakuhō) : personne n'en approche au 6 octobre 2026 (Chiyonofuji 31, Asashōryū 25). À revérifier un jour.",
+  },
+  {
+    question: "1a828407-3cb1-4ccc-86bd-60d0b4b64ca4", // n° 43
+    categorie: "a-trancher",
+    motif: "Énoncé réécrit plutôt qu'ajusté : seule la denture définitive, réponse « 32 ». Autre voie : garder la paire 32 dents définitives et 20 dents de lait.",
+  },
+  // Lot 7
+  {
+    question: "1b8fa01c-dbb4-4af5-afab-4bb208628f1c", // n° 4
+    categorie: "date",
+    motif: "Au 6 octobre 2026 : Ferrari 16 titres constructeurs, McLaren 10, Williams 9, Mercedes 8 ; la saison 2026, en cours, peut changer ces comptes (l'astuce dit « seize »).",
+  },
+  {
+    question: "1c77e98c-48d9-4ced-9856-b79940c22664", // n° 15
+    categorie: "date",
+    motif: "Record des décimales de π cité dans l'explication : 314 000 milliards, calcul achevé en 2025 : à revérifier.",
+  },
+  {
+    question: "1cbf7082-8782-44cc-bfd6-f969c52d53ed", // n° 18
+    categorie: "date",
+    motif: "Identité de Banksy officiellement non confirmée au 6 octobre 2026 (enquête de Reuters de mars 2026, que l'artiste n'a pas confirmée) ; l'énoncé le dit : à revérifier.",
+  },
+  {
+    question: "1e1eb020-5179-4daa-90c3-22bf8732715a", // n° 31
+    categorie: "a-trancher",
+    motif: "Date changée : le cyclotron « imaginé en 1929 » (Fondation Nobel), et non « inventé en 1930 », année des premiers modèles ; le piège devient 1929. À valider.",
+  },
+  {
+    question: "1e7daa36-fde0-4316-bfcf-8cacab447b32", // n° 37
+    categorie: "a-trancher",
+    motif: "Énoncé réécrit plutôt qu'ajusté : l'Académie Goncourt se désigne par Drouant et ses dix membres, et deux pièges qui n'existaient pas sont remplacés. À garder ou à revoir.",
+  },
+  {
+    question: "1f1f063c-dd22-40da-8da3-d6edb8bfe871", // n° 44
+    categorie: "a-trancher",
+    motif: "Énoncé réécrit plutôt qu'ajusté : il porte sur le prix annoncé en janvier 2022, avec trois vrais rachats pour pièges. À garder ou à revoir.",
+  },
+  {
+    question: "1fc5f15d-9f54-4af6-b497-135fe3c39557", // n° 49
+    categorie: "a-trancher",
+    motif: "Énoncé réécrit plutôt qu'ajusté : le roman se désigne par la lettre de l'empereur au jeune Marc Aurèle, sans « mémoires » ni « Hadrien ». À garder ou à revoir.",
+  },
+  {
+    question: "1fd24c59-ec5a-4329-9c56-c4b5acdb3365", // n° 50
+    categorie: "date",
+    motif: "Record du monde de Duplantis (6,31 m, 12 mars 2026), toujours debout au 6 octobre 2026 : à revérifier après chaque saison.",
+  },
+  // Lot 8
+  {
+    question: "206f2438-bb45-491f-a68b-7e1b4ff98025", // n° 8
+    categorie: "date",
+    motif: "L'explication dit qu'Ernst Fehr dirige depuis 2012 le centre UBS de l'université de Zurich, vrai au 6 octobre 2026 : à revérifier.",
+  },
+  {
+    question: "208a8a78-bfd8-4578-bf62-4c7f61c6ab52", // n° 10
+    categorie: "a-trancher",
+    motif: "Doublon : reprend à un mot près la n° 10 du lot 5 (id 11e755c0). Les deux sont justes : laquelle garder ? Une suppression demande l'accord de Pierre.",
+  },
+  {
+    question: "20e93a9f-3bb9-4575-8f1f-841645f7f91d", // n° 15
+    categorie: "date",
+    motif: "Record du monde du 400 m de van Niekerk (43 s 03, Rio 2016), toujours debout au 6 octobre 2026 : à revérifier après chaque saison.",
+  },
+  {
+    question: "215120d5-3a49-46c3-87d9-3fce601a04d7", // n° 19
+    categorie: "a-trancher",
+    motif: "D'Alembert reste un piège, faux depuis que l'énoncé dit « jusqu'à son achèvement, en 1772 ». Autre voie : Montesquieu à sa place, pour un énoncé qu'aucun résumé ne conteste.",
+  },
+  {
+    question: "21787ce4-81c4-4532-a930-bf7a1b857e4d", // n° 22
+    categorie: "a-trancher",
+    motif: "Réponse changée : « 1807 » au lieu de « 1807 et 1808 » (sodium et potassium isolés tous deux en 1807), avec 1774, 1898 et 1932 pour pièges. À relire.",
+  },
+  {
+    question: "2237c6ad-555a-4f7d-97f7-baf5b07aad83", // n° 34
+    categorie: "date",
+    motif: "L'explication fait de Lawrence Bragg, primé à 25 ans, le plus jeune lauréat d'un Nobel scientifique, vrai au 6 octobre 2026 : à revérifier après chaque série de Nobel.",
+  },
+  {
+    question: "23132890-de9d-44f5-a8fc-93c52c64107c", // n° 42
+    categorie: "date",
+    motif: "Le tampon épisodique a été rebaptisé « awareness buffer » par ses auteurs en 2026 ; l'explication le dit : fait récent, à revérifier.",
+  },
+  {
+    question: "231b170f-f5e4-44ad-8cd3-291c7d632091", // n° 43
+    categorie: "date",
+    motif: "Cinq titres olympiques en plongeon, record que personne n'a dépassé, Paris 2024 compris ; l'énoncé le dit « toujours en vigueur » : à revérifier après chaque olympiade.",
+  },
+  {
+    question: "231f45ac-d515-4915-8b34-f1b4343924f0", // n° 44
+    categorie: "date",
+    motif: "Nigeria : plus de 235 millions d'habitants en 2025, et projections de l'ONU de 2024, toujours les dernières (révision reportée à 2027) : à revérifier.",
+  },
+  {
+    question: "2347dd4e-27b4-4d65-866d-2e754a506b82", // n° 46
+    categorie: "date",
+    motif: "Avengers: Endgame a repris à Avatar la première place du box-office mondial le 4 octobre 2026 ; sans effet sur l'énoncé, mais classement mouvant : à revérifier.",
+  },
+  {
+    question: "23e18cad-9d4f-4ff1-93ec-20fc4b092097", // n° 50
+    categorie: "date",
+    motif: "Records du monde de Ledecky au 800 m (8 min 4 s 12, 2025) et au 1 500 m (2018), toujours à elle au 6 octobre 2026 selon World Aquatics : à revérifier.",
+  },
+  // Lot 9
+  {
+    question: "24ce2730-521f-4cf9-b408-01a5c5544e69", // n° 6
+    categorie: "date",
+    motif: "Nombre d'îles : Suède 267 570 (décompte de 2013), Finlande environ 198 000 (décompte de 2022) : chiffres de recensements datés, à revérifier.",
+  },
+  {
+    question: "256700b6-3576-4669-b7aa-9fa51cb179b0", // n° 15
+    categorie: "date",
+    motif: "Fait fragile : le rôle de M-Two dans le remake de Resident Evil 4 ne repose que sur des sources anonymes de Video Games Chronicle : à revérifier.",
+  },
+  {
+    question: "258fadfe-3e91-4639-852e-795f1133d040", // n° 17
+    categorie: "a-trancher",
+    motif: "Doublon partiel : la n° 39 du lot 10 pose le même fait dans l'autre sens (qui a écrit « Dette : 5000 ans d'histoire » ?). Les deux sont justes : laquelle garder ?",
+  },
+  {
+    question: "25ba63d0-d651-4c43-816f-2f7348f3ecc5", // n° 19
+    categorie: "a-trancher",
+    motif: "Énoncé réécrit plutôt qu'ajusté : Atget vendait ses tirages de son vivant à la Bibliothèque nationale, qui n'a pas racheté ses négatifs à sa mort. À garder ou à revoir.",
+  },
+  {
+    question: "263105d8-c9f6-413a-b913-49f7e096d43c", // n° 26
+    categorie: "date",
+    motif: "Fait fragile : la solidité de la menace du stéréotype est discutée (des méta-analyses jugent l'effet faible) ; l'explication le dit : à revérifier.",
+  },
+  {
+    question: "266825a5-8247-4111-be70-8db38ab183de", // n° 28
+    categorie: "a-trancher",
+    motif: "Classée en psychologie, la question relève du design industriel ; aucune catégorie « design » n'existe, l'art est la plus proche. Catégorie à revoir.",
+  },
+  {
+    question: "274ceea8-f399-45ee-9a9b-f160ca1f7d8e", // n° 39
+    categorie: "a-trancher",
+    motif: "Énoncé réécrit plutôt qu'ajusté : un nombre décimal entre 1 et 10 et non plus « un chiffre », et « la notation polonaise » remplace un piège qui n'existait pas. À garder ou à revoir.",
+  },
+  {
+    question: "278768da-bdec-4117-81af-96c0ce6a49f6", // n° 42
+    categorie: "a-trancher",
+    motif: "Énoncé réécrit plutôt qu'ajusté : la série se désigne par l'horloge de la console et l'île de 2020, sans « développé par Nintendo », qui donnait la réponse. À garder ou à revoir.",
+  },
+  {
+    question: "27cbb525-240b-491a-807e-e794b0177b89", // n° 46
+    categorie: "a-trancher",
+    motif: "Énoncé réécrit plutôt qu'ajusté : l'ouvrage de Métraux se désigne par ses enquêtes à Port-au-Prince, sans le titre dans l'énoncé. À garder ou à revoir.",
+  },
+  {
+    question: "2879abce-9c21-4bff-9245-1205e0fbbee3", // n° 50
+    categorie: "a-trancher",
+    motif: "Énoncé réécrit plutôt qu'ajusté : l'Ironman n'est plus « la version la plus longue » du triathlon, l'Ultraman, proposé, l'étant davantage. À garder ou à revoir.",
+  },
+  // Lot 10
+  {
+    question: "288fd905-adaa-4778-a25d-ae7e680045b8", // n° 4
+    categorie: "a-trancher",
+    motif: "Question refaite : datée de l'été 2026, en valeurs « environ », car trois propositions sur quatre étaient vraies. À garder ou à revoir.",
+  },
+  {
+    question: "288fd905-adaa-4778-a25d-ae7e680045b8", // n° 4
+    categorie: "date",
+    motif: "Ventes de Cyberpunk 2077 : 40 millions franchis le 3 juillet 2026, aucun chiffre plus récent au 6 octobre 2026 : à revérifier à la prochaine annonce.",
+  },
+  {
+    question: "29e241f6-70b1-470c-ba64-dbc2b19e0a16", // n° 13
+    categorie: "date",
+    motif: "Record de 56,7 °C (1913) toujours retenu par l'OMM, mais une étude de 2026 le juge trop haut d'environ 8 °C : à revérifier si l'OMM le révoque.",
+  },
+  {
+    question: "2b7fd485-6bf2-4224-afd0-d2532784f800", // n° 29
+    categorie: "a-trancher",
+    motif: "Question refaite sur les plus de 10 millions en trois jours que confirme Game Science. Autre voie : le total de plus de 30 millions, attribué au rapport chinois de juin 2026.",
+  },
+  {
+    question: "2b9d301f-f806-4eb9-8df3-b9269d5c6929", // n° 32
+    categorie: "date",
+    motif: "Huit Ballons d'or de Messi ; celui de 2026 est remis le 26 octobre à Londres, Messi en lice : à revérifier après la cérémonie.",
+  },
+  {
+    question: "2bd203ea-1aee-486e-b6f5-f8f2259df9b6", // n° 39
+    categorie: "a-trancher",
+    motif: "Doublon partiel : la n° 17 du lot 9 pose le même fait dans l'autre sens (quel livre de Graeber conteste le mythe du troc ?). Les deux sont justes : laquelle garder ?",
+  },
+  {
+    question: "2bd263fc-ceb9-4fa9-8ba2-99a967482f0f", // n° 40
+    categorie: "date",
+    motif: "Quatre titres mondiaux pour l'Afrique du Sud (1995, 2007, 2019, 2023), trois pour la Nouvelle-Zélande ; prochaine Coupe du monde en 2027 : à revérifier après.",
+  },
+  {
+    question: "2c18b9ea-23a4-4a39-b355-986a527dfca2", // n° 45
+    categorie: "date",
+    motif: "Le Louvre, musée le plus visité au monde : 9 millions de visiteurs en 2025 (record de 10,2 millions en 2018) : chiffres à revérifier chaque année.",
+  },
+  {
+    question: "2ca45bc8-d8f9-476c-bea1-247819f0098d", // n° 50
+    categorie: "date",
+    motif: "Record de 36 titres mondiaux masculins de curling pour le Canada au 6 octobre 2026, championnat d'avril 2026 compris : à revérifier après chaque championnat.",
+  },
+  // Lot 11
+  {
+    question: "2d0b29b2-c922-4cc3-a858-7a4be065894c", // n° 6
+    categorie: "a-trancher",
+    motif: "Pièges inventés par nature : pour un nom de naissance, les mauvaises propositions sont des noms qui n'existent pas (même longueur, une erreur chacune). À garder, ou question à retirer ?",
+  },
+  {
+    question: "2d8bdaa1-1261-4a6a-878e-5def0cd1098f", // n° 17
+    categorie: "date",
+    motif: "Depuis février 2026, « Overwatch » désigne aussi sa suite, rebaptisée ; « sorti en 2016 » lève le doute : fait récent, à revérifier.",
+  },
+  {
+    question: "2e282f13-2158-4439-aaf9-65fef1fba961", // n° 22
+    categorie: "date",
+    motif: "Pelé, seul à avoir remporté trois Coupes du monde : toujours vrai après celle de 2026, gagnée par l'Espagne ; à revérifier après la prochaine.",
+  },
+  {
+    question: "2e5109b6-ced0-4d67-a200-72e151a7b688", // n° 25
+    categorie: "date",
+    motif: "Oscar de Jessie Buckley le 15 mars 2026, fait récent ; l'astuce compte trois candidatures de Saoirse Ronan sans succès, une note dit Emma Stone double oscarisée : à revérifier.",
+  },
+  {
+    question: "2e6e0ec9-3258-4ed9-9eb9-d5b86c564550", // n° 26
+    categorie: "a-trancher",
+    motif: "Question refaite : on demande désormais la notion, « Les jeux de langage » ; l'ancienne réponse se trouvait sans rien savoir. À garder ou à revoir.",
+  },
+  {
+    question: "2f8bb2e1-6c9d-49bf-83bf-c409680ffc2d", // n° 33
+    categorie: "a-trancher",
+    motif: "Question refaite : les quatre lois sont nommées d'après leurs auteurs (Smoot-Hawley, Glass-Steagall, Wagner, Volstead) ; « Tariff » désignait la réponse. À garder ou à revoir.",
+  },
+  {
+    question: "305bdd46-0414-472d-b132-d55c4e4aabae", // n° 40
+    categorie: "date",
+    motif: "Une quatrième paire de glandes salivaires, les glandes tubaires, proposée en 2020, n'était toujours pas admise au 6 octobre 2026 : à revérifier.",
+  },
+  {
+    question: "30a541aa-7084-4336-814e-58bd46f06314", // n° 45
+    categorie: "date",
+    motif: "La Russie compte 11 fuseaux, dont 10 d'un seul tenant, toujours le record en 2026 (le Canada n'en a plus que 5) : à revérifier si les fuseaux changent.",
+  },
+  {
+    question: "30ab4a41-abe1-47a3-b180-64871820a46f", // n° 46
+    categorie: "date",
+    motif: "Tendulkar reste seul à 100 centuries internationales ; Virat Kohli, deuxième, en compte 86 au 1er octobre 2026 (sa note dit « plus de 80 ») : à revérifier.",
+  },
+  {
+    question: "31201e47-2e23-444a-b68c-037545e7768f", // n° 50
+    categorie: "date",
+    motif: "Record de 24 Coupes Stanley des Canadiens de Montréal, intact au 6 octobre 2026 (Carolina a gagné en juin 2026) ; les notes chiffrent aussi Toronto, Detroit et Boston.",
+  },
+  // Lot 12
+  {
+    question: "31287254-6553-443e-945d-78ad4baf03d3", // n° 1
+    categorie: "date",
+    motif: "Record du monde de Simon Billy (255,5 km/h, 2023), toujours debout au 6 octobre 2026 : à revérifier après chaque saison de Vars.",
+  },
+  {
+    question: "31d34edb-163d-486e-8207-eb7b1d906afd", // n° 10
+    categorie: "date",
+    motif: "Record de huit gros globes de Hirscher ; en mars 2026, Odermatt en comptait cinq et Shiffrin six, la saison 2026-2027 pas encore commencée : à revérifier chaque printemps.",
+  },
+  {
+    question: "32a59885-8d60-4e4c-8880-35fdbb5c52ef", // n° 22
+    categorie: "date",
+    motif: "Huit planètes depuis 2006 ; la NASA (page mise à jour le 30 septembre 2026) dit qu'aucune preuve directe d'une autre planète n'a été trouvée : à revérifier.",
+  },
+  {
+    question: "32b13a63-6758-4d5c-acf2-db0ba6dd37ab", // n° 24
+    categorie: "a-trancher",
+    motif: "Port Elizabeth ou Gqeberha : le piège garde « Port Elizabeth », le nom que l'on reconnaît et que Wikipédia titre encore ; autre voie, afficher Gqeberha, nom officiel depuis 2021.",
+  },
+  {
+    question: "32ba96a2-debf-4ff6-9eaf-40c28116e593", // n° 26
+    categorie: "date",
+    motif: "Record de 11 défenses consécutives d'un titre à l'UFC (Demetrious Johnson, 2013-2017), toujours debout au 6 octobre 2026 : à revérifier.",
+  },
+  {
+    question: "3303dada-15d7-4625-8b19-40011f7f120a", // n° 30
+    categorie: "date",
+    motif: "Record du monde du décathlon de Kevin Mayer (9 126 points, 2018), toujours debout après le Décastar 2026 : à revérifier après chaque saison.",
+  },
+  {
+    question: "333b5524-3a9f-4954-946b-8b2b98852bae", // n° 32
+    categorie: "date",
+    motif: "Quinze Ligues des champions du Real Madrid, la dernière en 2024 (le PSG a gagné en 2025 et 2026) : compte à revérifier après chaque finale.",
+  },
+  {
+    question: "336020fe-9ac2-42e2-9dca-d2b8d649a319", // n° 33
+    categorie: "date",
+    motif: "L'explication dit Marie Curie seule personne primée dans deux sciences différentes, vrai au 6 octobre 2026 : à revérifier après chaque série de Nobel.",
+  },
+];
+
+/** Le filtre du Corpus : toutes les questions pas sûres, ou une seule catégorie. */
+export const FILTRES_DE_DOUTE = ["pas-sures", ...CATEGORIES_DE_DOUTE] as const;
+export type FiltreDeDoute = (typeof FILTRES_DE_DOUTE)[number];
+
+export const FILTRE_DE_DOUTE_LABELS: Record<FiltreDeDoute, string> = {
+  "pas-sures": "pas sûres",
+  "a-trancher": "à trancher",
+  date: "datées",
+};
+
+/** Un filtre inconnu ne filtre rien, plutôt que de vider la liste. */
+export function filtreDeDouteDemande(valeur: string | null | undefined): FiltreDeDoute | null {
+  return FILTRES_DE_DOUTE.includes(valeur as FiltreDeDoute) ? (valeur as FiltreDeDoute) : null;
+}
+
+/** Les questions que vise le filtre, chacune une fois, même avec deux doutes. */
+export function questionsEnDoute(filtre: FiltreDeDoute, doutes: readonly Doute[] = DOUTES): string[] {
+  return [...new Set(doutes.filter((d) => filtre === "pas-sures" || d.categorie === filtre).map((d) => d.question))];
+}
+
+/** Les doutes d'une question, dans l'ordre de la liste. */
+export function doutesDe(id: string, doutes: readonly Doute[] = DOUTES): Doute[] {
+  return doutes.filter((d) => d.question === id);
+}
+
+/**
+ * Où relire une question dans les rapports : son lot, et son numéro dans le
+ * rapport — l'ordre de la liste du lot, celui de l'onglet « Les 50 questions ».
+ */
+export function placeDansSonLot(id: string): { lot: string; n: number } | null {
+  for (const lot of LOTS) {
+    const i = lot.questions.indexOf(id);
+    if (i >= 0) return { lot: lot.label, n: i + 1 };
+  }
+  return null;
+}
