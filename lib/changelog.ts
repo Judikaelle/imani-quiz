@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.54.9",
+    date: "2026-10-06",
+    heure: "14:13",
+    pousseur: "Pierre",
+    title: "Le lot 8 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 8.** Une bonne réponse était fausse&nbsp;: Humphry Davy a isolé le sodium et le potassium tous deux en 1807, pas «&nbsp;en 1807 et 1808&nbsp;». Seize autres portaient une erreur de fond ou un fait périmé&nbsp;: le capitaine des Bleus en 1998 était Didier Deschamps, pas Zinédine Zidane&nbsp;; Périclès n’était pas philosophe&nbsp;; et Van Gogh a vendu de son vivant une poignée d’œuvres, pas un seul tableau. En ligne depuis le 6 octobre, comme les lots précédents.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 8 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher.",
+      },
+    ],
+  },
+  {
     version: "0.54.8",
     date: "2026-10-06",
     heure: "12:42",
