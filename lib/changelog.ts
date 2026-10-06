@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.54.12",
+    date: "2026-10-06",
+    heure: "18:05",
+    pousseur: "Pierre",
+    title: "Le lot 11 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 11.** Neuf portaient une erreur de fond&nbsp;: Budapest est née en 1873 de la fusion de trois villes, Óbuda comprise, pas de deux&nbsp;; d’un seul tenant, la Russie compte dix fuseaux horaires, l’exclave de Kaliningrad ajoutant le onzième&nbsp;; et le jury du prix Femina compte douze femmes, non vingt-deux. Deux questions qu’on réussissait sans rien savoir sont refaites, sur Wittgenstein et sur la loi Smoot-Hawley. En ligne depuis le 6 octobre, comme les lots précédents.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 11 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher.",
+      },
+    ],
+  },
+  {
     version: "0.54.11",
     date: "2026-10-06",
     heure: "14:50",
