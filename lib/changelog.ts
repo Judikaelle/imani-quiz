@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.54.10",
+    date: "2026-10-06",
+    heure: "14:22",
+    pousseur: "Pierre",
+    title: "Le lot 9 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 9.** Aucune bonne réponse n’était fausse, mais 17 portaient une erreur de fond&nbsp;: dans le mythe, c’est Pélée qui est mortel, pas Thétis&nbsp;; la Bibliothèque nationale achetait les tirages d’Atget de son vivant, elle n’a rien racheté à sa mort&nbsp;; et l’Ironman n’est pas le plus long des triathlons, l’Ultraman le dépasse. Onze énoncés écartaient d’eux-mêmes leurs pièges, comme un Chomsky «&nbsp;américain&nbsp;» face à trois Européens&nbsp;: ils sont réécrits. En ligne depuis le 6 octobre, comme les lots précédents.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 9 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher.",
+      },
+    ],
+  },
+  {
     version: "0.54.9",
     date: "2026-10-06",
     heure: "14:13",
