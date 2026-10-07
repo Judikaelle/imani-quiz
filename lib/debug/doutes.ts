@@ -702,6 +702,62 @@ export const DOUTES: readonly Doute[] = [
     categorie: "date",
     motif: "Six Super Bowls chacun pour les Steelers et les Patriots au 7 octobre 2026 (Seattle a battu les Patriots au Super Bowl LX) : à revérifier après chaque Super Bowl.",
   },
+  // Lot 17
+  {
+    question: "486b0e8b-c09f-43f7-89eb-4414e2241da4", // n° 17
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (c76a74d2…) s'ouvre sur « Depuis la redéfinition du Système international d'unités du 20 mai 2019 » : elle donne la réponse de celle-ci. Reformuler cet énoncé-là ?",
+  },
+  {
+    question: "493730e5-78d5-4988-a1ad-5e68768fc5ae", // n° 27
+    categorie: "date",
+    motif: "Nobel de littérature 2026 annoncé le 8 octobre, Adonis parmi les prétendants : l'énoncé, rendu intemporel (« le premier »), reste juste ; l'explication serait à compléter si un auteur de langue arabe l'emportait.",
+  },
+  {
+    question: "499ebd40-0b3d-48fd-9459-cd275c9400ed", // n° 31
+    categorie: "date",
+    motif: "Record de 100 points de Chamberlain debout au 7 octobre 2026 ; l'explication et la note de Kobe Bryant classent Bam Adebayo deuxième (83 points, 10 mars 2026) : à revérifier après chaque saison.",
+  },
+  {
+    question: "4a0030e9-7dbf-41c3-bad1-8f732d052174", // n° 34
+    categorie: "date",
+    motif: "Record de neuf titres en simple à Wimbledon (Navratilova), intact au 7 octobre 2026 (Federer huit, Djokovic sept) ; l'explication le dit jamais égalé : à revérifier après chaque édition.",
+  },
+  {
+    question: "4a947a9f-f443-4260-b2be-1189fa878e28", // n° 36
+    categorie: "a-trancher",
+    motif: "Doublons partiels : e4979886, encore à vérifier (quelle sculpture de Michel-Ange à Florence ?), et la n° 48 du lot 8 (où est exposé son David ?) nomment Michel-Ange, réponse de celle-ci. Que garder ?",
+  },
+  {
+    question: "4a9713c8-7183-486b-82a3-e5074212976c", // n° 37
+    categorie: "date",
+    motif: "Record du monde du 100 m papillon de Dressel (49 s 45, 2021), toujours debout au 7 octobre 2026 ; Milák à 49 s 48 en août 2026, cité dans sa note : à revérifier après chaque saison.",
+  },
+  {
+    question: "4a9dce16-3923-4bd4-bc4b-c379b8aed760", // n° 38
+    categorie: "a-trancher",
+    motif: "Doublon partiel : la n° 15 du lot 13 pose le même fait dans l'autre sens (quel sociologue a théorisé le « fait social » ?). Durkheim n'est plus nommé ici. Les deux sont justes : laquelle garder ?",
+  },
+  {
+    question: "4af71451-7b92-4ef7-92f5-ff2b55d22938", // n° 39
+    categorie: "a-trancher",
+    motif: "Doublon partiel : la n° 31 du lot 9 pose le même fait dans l'autre sens (qui a écrit « The Gender of the Gift » ?). Strathern n'est plus nommée ici. Les deux sont justes : laquelle garder ?",
+  },
+  {
+    question: "4b3b5a13-d693-4a2d-a4d8-b690968edc1b", // n° 42
+    categorie: "a-trancher",
+    motif: "Doublon partiel : la n° 41 du lot 10 (quel dieu manie Mjöllnir ?) et 2296e53c, signalée (les nains qui l'ont forgé), nomment Mjöllnir, réponse de celle-ci. Thor n'est plus nommé ici. Que garder ?",
+  },
+  {
+    question: "4b5d935d-9066-4d72-b8cc-4ffd4b52a033", // n° 44
+    categorie: "a-trancher",
+    motif: "Doublon partiel avec 83cd1b91, encore à vérifier (qui a publié les livres II et III du « Capital » ?). Et d74751f7 nomme Engels et lui fait à tort coécrire « Le Capital ». Que garder ?",
+  },
+  {
+    question: "4b8f44fe-885e-432e-a0e1-8f8b9f28fd3c", // n° 47
+    categorie: "date",
+    motif: "Ne Zha 2, film d'animation et film non anglophone les plus rentables au 7 octobre 2026 (Zootopie 2 deuxième, 1,87 milliard) ; l'énoncé, au passé, reste juste, l'explication serait à revoir.",
+  },
 ];
 
 /** Le filtre du Corpus : toutes les questions pas sûres, ou une seule catégorie. */
