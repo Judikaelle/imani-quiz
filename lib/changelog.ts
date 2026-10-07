@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.54.16",
+    date: "2026-10-07",
+    heure: "13:00",
+    pousseur: "Pierre",
+    title: "Le lot 15 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 15.** Aucune bonne réponse n’était fausse, mais quinze portaient une erreur de fond&nbsp;: le surf était décrit «&nbsp;tiré par un bateau&nbsp;», ce qui est le wakeboard, proposé en piège&nbsp;; une note faisait partager à Tversky, mort en 1996, le Nobel de Kahneman&nbsp;; et un record d’escalade de vitesse, dit tenu «&nbsp;depuis mai 2025&nbsp;», était tombé le soir même. Vingt-sept questions écartaient d’elles-mêmes leurs pièges ou désignaient leur réponse&nbsp;: elles sont réécrites. En ligne depuis le 7 octobre, comme les lots précédents.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 15 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher&nbsp;; six d’entre elles y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
+      },
+    ],
+  },
+  {
     version: "0.54.15",
     date: "2026-10-07",
     heure: "12:40",
@@ -152,7 +169,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "changement",
-        text: "**50 autres questions vérifiées, le lot 14.** Aucune bonne réponse n’était fausse, mais quinze portaient une erreur de fond&nbsp;: Shiffrin a battu le record de Stenmark en mars 2023 à Åre, pas en 2025&nbsp;; Kovalevskaïa n’a pas été la première professeure d’Europe, Laura Bassi l’avait précédée à Bologne&nbsp;; et Montaigne ne critique pas le relativisme culturel, il dénonce l’ethnocentrisme. Vingt-cinq énoncés écartaient d’eux-mêmes leurs pièges ou donnaient leur réponse&nbsp;: ils sont réécrits. En ligne depuis le 7 octobre, comme les lots précédents.",
+        text: "**50 autres questions vérifiées, le lot 14.** Aucune bonne réponse n’était fausse, mais quinze portaient une erreur de fond&nbsp;: Shiffrin a battu le record de Stenmark en mars 2023 à Åre, pas en 2025&nbsp;; Kovalevskaïa n’a pas été la première professeure d’Europe, Laura Bassi l’avait précédée à Bologne&nbsp;; et Montaigne ne critique pas le relativisme culturel, il dénonce l’ethnocentrisme. Vingt-cinq questions écartaient d’elles-mêmes leurs pièges ou désignaient leur réponse&nbsp;: elles sont réécrites. En ligne depuis le 7 octobre, comme les lots précédents.",
       },
       {
         kind: "ajout",
