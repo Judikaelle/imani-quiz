@@ -599,6 +599,42 @@ export const DOUTES: readonly Doute[] = [
     categorie: "a-trancher",
     motif: "Question refaite autour de Versailles pour ne plus doubler la n° 26 du lot 1 (le Roi-Soleil, 72 ans de règne) ; la réponse reste Louis XIV. À garder ou à revoir.",
   },
+  // Lot 14
+  {
+    question: "39acafb0-bbad-4a82-b5fb-dfd66e153611", // n° 3
+    categorie: "a-trancher",
+    motif: "Doublon : une question encore à vérifier (e15045a4…) pose la même, la dynastie qui a construit l'essentiel de la Grande Muraille visible aujourd'hui. Laquelle garder ?",
+  },
+  {
+    question: "3b601c0f-e939-4c26-b6a6-b06b0c1d8326", // n° 24
+    categorie: "date",
+    motif: "L'explication compte 110 victoires en Coupe du monde au terme de la saison 2025-2026 ; Shiffrin court encore : à mettre à jour après chaque saison.",
+  },
+  {
+    question: "3b7962ca-b543-4ea6-ae64-cd4530191d3e", // n° 27
+    categorie: "date",
+    motif: "24 titres du Grand Chelem en simple au 7 octobre 2026 ; Djokovic joue encore (finaliste à l'Open d'Australie 2026) : à revérifier après chaque tournoi majeur.",
+  },
+  {
+    question: "3baea461-636f-4479-bf6f-fe6b96da6bce", // n° 31
+    categorie: "a-trancher",
+    motif: "Doublon partiel : une question encore à vérifier (4e44bb79…) demande l'explorateur arrivé aux Amériques en 1492 ; chacune donne la réponse de l'autre. Laquelle garder ?",
+  },
+  {
+    question: "3c395a3d-0f1d-42ac-a176-740e388546a8", // n° 34
+    categorie: "date",
+    motif: "Kejelcha a repris le record le 23 août 2026 (56 min 51 s, homologation en attente) : la question, sur Lisbonne en mars 2026, reste juste ; l'explication est à revoir à l'homologation.",
+  },
+  {
+    question: "3c9b8dfb-832d-4138-9b9e-043693bfb829", // n° 37
+    categorie: "a-trancher",
+    motif: "Doublon partiel : une question signalée par Hyphe (7323f983…, « Le paradoxe de Simpson décrit une situation où : ») pose le même fait dans l'autre sens. Laquelle garder ?",
+  },
+  {
+    question: "3dd4c568-6748-4912-8c8e-541274395037", // n° 50
+    categorie: "a-trancher",
+    motif: "Énoncé refait (il contenait la réponse et donnait 1989, réponse de la n° 30 du lot 7) ; une question encore à vérifier (5e498943…) pose la même. Laquelle garder ?",
+  },
 ];
 
 /** Le filtre du Corpus : toutes les questions pas sûres, ou une seule catégorie. */

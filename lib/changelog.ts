@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.54.15",
+    date: "2026-10-07",
+    heure: "12:40",
+    pousseur: "Pierre",
+    title: "Le lot 14 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 14.** Aucune bonne réponse n’était fausse, mais quinze portaient une erreur de fond&nbsp;: Shiffrin a battu le record de Stenmark en mars 2023 à Åre, pas en 2025&nbsp;; Kovalevskaïa n’a pas été la première professeure d’Europe, Laura Bassi l’avait précédée à Bologne&nbsp;; et Montaigne ne critique pas le relativisme culturel, il dénonce l’ethnocentrisme. Vingt-cinq énoncés écartaient d’eux-mêmes leurs pièges ou donnaient leur réponse&nbsp;: ils sont réécrits. En ligne depuis le 7 octobre, comme les lots précédents.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 14 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher&nbsp;; sept d’entre elles y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
+      },
+    ],
+  },
+  {
     version: "0.54.14",
     date: "2026-10-07",
     heure: "10:25",
