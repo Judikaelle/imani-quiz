@@ -635,6 +635,37 @@ export const DOUTES: readonly Doute[] = [
     categorie: "a-trancher",
     motif: "Énoncé refait (il contenait la réponse et donnait 1989, réponse de la n° 30 du lot 7) ; une question encore à vérifier (5e498943…) pose la même. Laquelle garder ?",
   },
+  // Lot 15
+  {
+    question: "3e88cc0d-840f-4f8a-bb5f-46a2a141e8b3", // n° 9
+    categorie: "date",
+    motif: "Kimi Antonelli, né en 2006, mène le championnat 2026 : s'il est titré, il prendra le record de Vettel. L'énoncé, au passé, reste juste ; l'explication et l'astuce seraient alors à revoir.",
+  },
+  {
+    question: "3f38a648-de4e-492d-b27f-ba880071434c", // n° 14
+    categorie: "date",
+    motif: "Record du monde de Mike Powell (8,95 m, 1991), toujours en tête au 7 octobre 2026 : à revérifier après chaque saison.",
+  },
+  {
+    question: "3f7cd695-68f9-4f7f-b08f-fcf2a440977a", // n° 16
+    categorie: "a-trancher",
+    motif: "Question refaite sur l'exploit daté de Watson (deux records à Bali en mai 2025) : le record a changé huit fois depuis 2024, trop souvent pour demander son détenteur. À garder ou à revoir.",
+  },
+  {
+    question: "3ff11dd4-fe4d-4870-b9b5-ac74a874ed80", // n° 21
+    categorie: "a-trancher",
+    motif: "Doublon partiel : une question encore à vérifier (63b7ebcd…) demande le roman de Jane Austen où paraissent Elizabeth Bennet et M. Darcy ; chacune donne la réponse de l'autre. Laquelle garder ?",
+  },
+  {
+    question: "408d1a1c-29a7-4610-a66d-d14ecf2d4df9", // n° 29
+    categorie: "a-trancher",
+    motif: "Doublon partiel : une question encore à vérifier (8ebf3b75…) demande en quelle année Robert Boyle publie sa loi des gaz, et son énoncé donne la réponse de celle-ci. Laquelle garder ?",
+  },
+  {
+    question: "40cf7d57-15d1-46a6-a5b0-97f9b6ec73c7", // n° 33
+    categorie: "date",
+    motif: "Record du monde de Jonathan Edwards (18,29 m, 1995), toujours en tête au 7 octobre 2026 : à revérifier après chaque saison.",
+  },
 ];
 
 /** Le filtre du Corpus : toutes les questions pas sûres, ou une seule catégorie. */
