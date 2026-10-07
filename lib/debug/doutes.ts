@@ -809,6 +809,77 @@ export const DOUTES: readonly Doute[] = [
     categorie: "a-trancher",
     motif: "Doublon : une question encore à vérifier (650f6129…) demande qui a découvert la radioactivité naturelle en 1896. Laquelle garder ?",
   },
+  // Lot 19
+  {
+    question: "51078eb3-d03e-4fc9-a666-02311e1143fc", // n° 2
+    categorie: "date",
+    motif: "Record de quatre titres olympiques en volley-ball féminin (URSS), toujours valable après Paris 2024 ; Chine et Cuba en comptent trois : à revérifier après chaque olympiade.",
+  },
+  {
+    question: "5120e078-5ab2-4b41-af09-8e1efa72b068", // n° 4
+    categorie: "a-trancher",
+    motif: "Doublon partiel : une question encore à vérifier (6794be2c…) demande le pilote britannique à sept titres et nomme Schumacher. Hamilton n'est plus nommé ici. Laquelle garder ?",
+  },
+  {
+    question: "528c31cb-e6f2-49ae-a1e9-ae0bbfb74949", // n° 16
+    categorie: "date",
+    motif: "Record de 73 home runs sur une saison (Bonds, 2001), intact au 7 octobre 2026, saison régulière achevée ; la note du piège « 76 » le dit toujours en vigueur : à revérifier après chaque saison.",
+  },
+  {
+    question: "52b272ab-d1b7-4531-becd-a4fad2bf4378", // n° 18
+    categorie: "date",
+    motif: "Glaciers du Puncak Jaya : l'agence météorologique indonésienne annonçait en 2026 leur disparition d'ici 2027. L'explication les dit encore là : à revoir alors.",
+  },
+  {
+    question: "52fb0ddd-2155-4789-8119-6df073dc6946", // n° 25
+    categorie: "date",
+    motif: "Quatorze titres olympiques en taekwondo pour la Corée du Sud après Paris 2024, sept pour la Chine : l'énoncé donne ce total, à revérifier après chaque olympiade.",
+  },
+  {
+    question: "530b7dc7-7d86-4df8-a4d9-4435f45e8821", // n° 26
+    categorie: "a-trancher",
+    motif: "Doublon partiel : une question encore à vérifier (55ae7b65…) demande l'entreprise qui a créé Sonic, et le nomme. Sega et Mario ne sont plus nommés ici. Laquelle garder ?",
+  },
+  {
+    question: "533f53d2-3801-41b1-9eee-679a995390a1", // n° 28
+    categorie: "a-trancher",
+    motif: "Doublon partiel : une question encore à vérifier (9d1bd308…) nomme l'atomisme, réponse de celle-ci, pour demander qui l'a fondé avec Démocrite. Laquelle garder ?",
+  },
+  {
+    question: "5384dfe0-1f4c-4d8d-b506-3cfe28fe7513", // n° 29
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (e4d148c6…, une formule d'aire due à Brahmagupta) le nomme « mathématicien indien (VIIe siècle) » : elle donne la réponse de celle-ci. La reformuler ?",
+  },
+  {
+    question: "5418532e-4ec6-41ba-b946-fe6ccc934e32", // n° 37
+    categorie: "a-trancher",
+    motif: "Doublon partiel : la n° 50 du lot 8 demande la même nageuse, plusieurs fois recordwoman du monde du 800 m et du 1 500 m nage libre. Les deux sont justes : laquelle garder ?",
+  },
+  {
+    question: "5418532e-4ec6-41ba-b946-fe6ccc934e32", // n° 37
+    categorie: "date",
+    motif: "Record du monde du 800 m de Ledecky (8 min 4 s 12, mai 2025), toujours debout au 7 octobre 2026 malgré sa défaite aux Pan-Pacifiques d'août : à revérifier après chaque saison.",
+  },
+  {
+    question: "5462fb1f-932a-4582-842b-7994827b3540", // n° 40
+    categorie: "a-trancher",
+    motif: "Doublon partiel : la n° 12 du lot 13 demande le créateur de « Civilization » et nomme la série, réponse de celle-ci. Sid Meier n'est plus nommé ici. Les deux sont justes : laquelle garder ?",
+  },
+  {
+    question: "547679d4-a1e6-47a1-b221-bb7cf0877b40", // n° 41
+    categorie: "date",
+    motif: "Record de 800 wickets en Test (Muralitharan, 2010), intact au 7 octobre 2026 ; Warne (708) et Anderson (704) ont pris leur retraite : à revérifier de loin en loin.",
+  },
+  {
+    question: "54cdf5cb-f58a-4b10-9083-b0ab478ad016", // n° 47
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (5cd98c44…) demande le studio de « God of War Ragnarök » : elle nomme la série, réponse de celle-ci. La reformuler ?",
+  },
+  {
+    question: "54d1c983-d686-4593-bdc5-bb3cf47cd4d0", // n° 48
+    categorie: "date",
+    motif: "Ormuz presque fermé depuis la guerre déclenchée le 28 février 2026 : l'énoncé s'appuie sur 2024, mais l'explication dit la fermeture, à revoir à la réouverture du détroit.",
+  },
 ];
 
 /** Le filtre du Corpus : toutes les questions pas sûres, ou une seule catégorie. */
