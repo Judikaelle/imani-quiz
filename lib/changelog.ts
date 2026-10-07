@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.54.18",
+    date: "2026-10-07",
+    heure: "16:59",
+    pousseur: "Pierre",
+    title: "Le lot 17 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 17, chacune avec deux sources.** Quatorze portaient une erreur de fond&nbsp;: Engels y était coauteur du «&nbsp;Capital&nbsp;», que Marx a écrit seul&nbsp;; James Cameron, un «&nbsp;réalisateur américain&nbsp;», quand il est canadien&nbsp;; et un symbole chimique proposé, «&nbsp;Fn&nbsp;», n’existe pas. Une bonne réponse ne tenait pas&nbsp;: les «&nbsp;plus de 4 milliards de dollars&nbsp;» de Genshin Impact, qu’aucune mesure ne confirme. Dix-neuf questions écartaient d’elles-mêmes leurs pièges ou désignaient leur réponse&nbsp;: elles sont réécrites. En ligne depuis le 7 octobre, comme les lots précédents.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 17 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher&nbsp;; onze d’entre elles y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
+      },
+    ],
+  },
+  {
     version: "0.54.17",
     date: "2026-10-07",
     heure: "16:45",
