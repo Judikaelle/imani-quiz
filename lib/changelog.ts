@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.54.14",
+    date: "2026-10-07",
+    heure: "10:25",
+    pousseur: "Pierre",
+    title: "Le lot 13 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 13.** Aucune bonne réponse n’était fausse, mais dix-huit portaient une erreur de fond&nbsp;: Dada n’a pas été lancé par Duchamp, il naît à Zurich en 1916&nbsp;; L’Aurore était dirigée par Ernest Vaughan, Clemenceau en signait les éditoriaux&nbsp;; et Böhm-Bawerk fut ministre des Finances d’Autriche, pas de tout l’Empire austro-hongrois. Seize énoncés écartaient d’eux-mêmes leurs pièges&nbsp;: ils sont réécrits. En ligne depuis le 7 octobre, comme les lots précédents.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 13 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher&nbsp;; neuf d’entre elles y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
+      },
+    ],
+  },
+  {
     version: "0.54.13",
     date: "2026-10-06",
     heure: "19:20",

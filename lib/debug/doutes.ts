@@ -553,6 +553,52 @@ export const DOUTES: readonly Doute[] = [
     categorie: "date",
     motif: "L'explication dit Marie Curie seule personne primée dans deux sciences différentes, vrai au 6 octobre 2026 : à revérifier après chaque série de Nobel.",
   },
+  // Lot 13
+  {
+    question: "35d5f8f1-f801-4843-afe1-cb8dbaa44726", // n° 3
+    categorie: "a-trancher",
+    motif: "Énoncé et pièges refaits : la cérémonie n'est plus nommée, pour ne pas donner la réponse de la n° 47 du lot 4 (les Game Awards), et deux rédactions laissent place à des journalistes. À garder ou à revoir.",
+  },
+  {
+    question: "362ff75f-9c93-47d1-8a22-909dea061453", // n° 9
+    categorie: "date",
+    motif: "23 titres du Grand Chelem en simple au 7 octobre 2026 ; Serena Williams est revenue sur le circuit en 2026 (au Queen's en double, à Wimbledon en simple) : à revérifier.",
+  },
+  {
+    question: "3667a822-170a-40a2-a2d3-4e8bdf428180", // n° 10
+    categorie: "date",
+    motif: "Les notes disent Houellebecq et Quignard « jamais lauréat du Nobel » : vrai au 7 octobre 2026, à revérifier après l'annonce du Nobel de littérature 2026.",
+  },
+  {
+    question: "36ba2be6-c77d-42b8-84de-2b300daaa8f4", // n° 19
+    categorie: "date",
+    motif: "11 titres mondiaux individuels de Teddy Riner (2007-2023), et l'énoncé dit « avec 11 sacres » ; forfait aux Mondiaux d'octobre 2026, il peut encore en gagner : à revérifier après les Mondiaux 2027.",
+  },
+  {
+    question: "37a63642-474f-4cb9-a98d-99ec6166a229", // n° 29
+    categorie: "a-trancher",
+    motif: "Question refaite : l'œuvre citée devient le « Chariot de foin », pour ne plus donner la réponse de la n° 4 du lot 4 (« Le Jardin des délices ») ; plus difficile. À garder ou à revoir.",
+  },
+  {
+    question: "37e79af5-e5d6-4a97-8b00-f05bf10a1841", // n° 31
+    categorie: "a-trancher",
+    motif: "Doublon partiel : la n° 48 du lot 4 pose le même fait dans l'autre sens (quel portrait a peint Léonard de Vinci ?). Les deux sont justes : laquelle garder ?",
+  },
+  {
+    question: "384bbb9e-bc91-4706-98f0-91ff846507b9", // n° 35
+    categorie: "date",
+    motif: "Record du monde de Ryan Crouser (23,56 m, 2023), toujours en tête au 7 octobre 2026 : à revérifier après chaque saison.",
+  },
+  {
+    question: "3871e1f9-e6b3-415c-a15a-e51052d7fcdc", // n° 37
+    categorie: "date",
+    motif: "41 médailles mondiales et olympiques à l'issue de Paris 2024, record de la gymnastique : à revérifier si Simone Biles reprend la compétition.",
+  },
+  {
+    question: "39933c30-4499-462d-9686-c0b254343925", // n° 50
+    categorie: "a-trancher",
+    motif: "Question refaite autour de Versailles pour ne plus doubler la n° 26 du lot 1 (le Roi-Soleil, 72 ans de règne) ; la réponse reste Louis XIV. À garder ou à revoir.",
+  },
 ];
 
 /** Le filtre du Corpus : toutes les questions pas sûres, ou une seule catégorie. */
