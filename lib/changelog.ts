@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.54.19",
+    date: "2026-10-07",
+    heure: "18:20",
+    pousseur: "Pierre",
+    title: "Le lot 18 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 18, chacune avec deux sources.** Quatorze portaient une erreur de fond&nbsp;: les «&nbsp;Pensées&nbsp;» de Marc Aurèle y étaient un «&nbsp;texte fondateur du stoïcisme&nbsp;», école née quatre siècles plus tôt&nbsp;; Emily Dickinson, une «&nbsp;romancière&nbsp;» «&nbsp;recluse toute sa vie&nbsp;»&nbsp;; et un piège, la «&nbsp;révolution de Kronstadt&nbsp;», n’existe pas sous ce nom. Vingt-cinq questions écartaient d’elles-mêmes leurs pièges ou désignaient leur réponse&nbsp;: elles sont réécrites. En ligne depuis le 7 octobre, comme les lots précédents.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 18 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher&nbsp;; dix d’entre elles y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
+      },
+    ],
+  },
+  {
     version: "0.54.18",
     date: "2026-10-07",
     heure: "16:59",
