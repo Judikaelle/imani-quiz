@@ -666,6 +666,42 @@ export const DOUTES: readonly Doute[] = [
     categorie: "date",
     motif: "Record du monde de Jonathan Edwards (18,29 m, 1995), toujours en tête au 7 octobre 2026 : à revérifier après chaque saison.",
   },
+  // Lot 16
+  {
+    question: "427196dd-d07d-4de3-928b-e92fa9a56d8d", // n° 8
+    categorie: "date",
+    motif: "Record de huit titres en simple messieurs à Wimbledon (Federer), intact au 7 octobre 2026 ; la note de Djokovic lui en donne sept, le dernier en 2022 : à revérifier après chaque édition.",
+  },
+  {
+    question: "436e37c0-52bc-4825-8ce3-facfab00a234", // n° 16
+    categorie: "a-trancher",
+    motif: "Doublon partiel : la n° 1 du lot 4 nomme « la série Metal Gear Solid » pour faire trouver Kojima, et donne donc la réponse de celle-ci. Kojima n'est plus nommé ici. Les deux sont justes : laquelle garder ?",
+  },
+  {
+    question: "43f068dd-bc3e-4756-804c-2dc29e3cf38f", // n° 23
+    categorie: "a-trancher",
+    motif: "Doublon partiel avec la n°48 de ce lot : même film, Grand Prix 2025 et Oscar 2026. Les énoncés ne se soufflent plus, mais l'explication de chacune donne la réponse de l'autre. Garder les deux ?",
+  },
+  {
+    question: "44c4a629-5d21-45d5-91b7-7abd82107556", // n° 34
+    categorie: "a-trancher",
+    motif: "Doublon : une question encore à vérifier (c4c3f761…) pose exactement la même, la substance qui accélère une réaction sans être consommée. Laquelle garder ?",
+  },
+  {
+    question: "44d8dd57-2a38-4652-9a18-2235cb51ce4c", // n° 36
+    categorie: "date",
+    motif: "Record du monde de Sotomayor (2,45 m, 1993), toujours debout au 7 octobre 2026 selon World Athletics ; l'explication le dit « encore en vigueur » : à revérifier après chaque saison.",
+  },
+  {
+    question: "45030209-abcb-47c9-9793-cee1ecc6b735", // n° 39
+    categorie: "a-trancher",
+    motif: "Deux questions nomment Colin Turnbull et donnent la réponse de celle-ci : ba7ca0b4, encore à vérifier, doublon partiel (son livre sur les Mbuti), et ff3256d8 (« The Mountain People »). Que garder ?",
+  },
+  {
+    question: "454e7108-b702-4cdb-b509-63e420366e7c", // n° 41
+    categorie: "date",
+    motif: "Six Super Bowls chacun pour les Steelers et les Patriots au 7 octobre 2026 (Seattle a battu les Patriots au Super Bowl LX) : à revérifier après chaque Super Bowl.",
+  },
 ];
 
 /** Le filtre du Corpus : toutes les questions pas sûres, ou une seule catégorie. */
