@@ -618,7 +618,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "3baea461-636f-4479-bf6f-fe6b96da6bce", // n° 31
     categorie: "a-trancher",
-    motif: "Doublon partiel : une question encore à vérifier (4e44bb79…) demande l'explorateur arrivé aux Amériques en 1492 ; chacune donne la réponse de l'autre. Laquelle garder ?",
+    motif: "Doublon partiel : la n° 27 du lot 18 demande le navigateur des trois caravelles, et cet énoncé nomme sa réponse, Colomb ; elle ne donne plus 1492. Laquelle garder ?",
   },
   {
     question: "3c395a3d-0f1d-42ac-a176-740e388546a8", // n° 34
@@ -757,6 +757,57 @@ export const DOUTES: readonly Doute[] = [
     question: "4b8f44fe-885e-432e-a0e1-8f8b9f28fd3c", // n° 47
     categorie: "date",
     motif: "Ne Zha 2, film d'animation et film non anglophone les plus rentables au 7 octobre 2026 (Zootopie 2 deuxième, 1,87 milliard) ; l'énoncé, au passé, reste juste, l'explication serait à revoir.",
+  },
+  // Lot 18
+  {
+    question: "4c745c3b-9421-45df-8083-4ac8ca9f6bb7", // n° 5
+    categorie: "a-trancher",
+    motif: "L'énoncé nomme « Le Radeau de la Méduse », réponse de la n° 34 du lot 2 (question à image) : impossible à retirer d'ici sans changer la question. Garder les deux ?",
+  },
+  {
+    question: "4d454a1b-57aa-47cd-b34d-264ae83bd4f3", // n° 9
+    categorie: "a-trancher",
+    motif: "Doublon partiel : une question encore à vérifier (94852123…) demande « Le Voyage dans la Lune » et nomme Méliès. Le film n'est plus nommé ici. Laquelle garder ?",
+  },
+  {
+    question: "4d60cd7e-a85b-4545-bcf4-b24468f458e9", // n° 11
+    categorie: "a-trancher",
+    motif: "Deux questions encore à vérifier nomment Kahneman, réponse de celle-ci : 608c86ce… (Vernon Smith, colauréat du Nobel 2002) et eed6331b… (Tversky, coauteur de la théorie des perspectives). Les reformuler ?",
+  },
+  {
+    question: "4d9afbf0-84cc-4cc9-a1e8-1d76302fc24f", // n° 15
+    categorie: "a-trancher",
+    motif: "Doublon partiel : une question encore à vérifier (7777e0d7…) demande quel héros affronta la Chimère, et la nomme. Bellérophon n'est plus nommé ici. Laquelle garder ?",
+  },
+  {
+    question: "4e44bb79-2d98-4909-8ae1-5be2ad56017b", // n° 27
+    categorie: "a-trancher",
+    motif: "Doublon partiel : la n° 31 du lot 14 nomme Colomb pour faire trouver 1492 ; l'année ne figure plus ici, désignée désormais par ses trois navires. Les deux sont justes : laquelle garder ?",
+  },
+  {
+    question: "4f78bfe7-5094-49de-97dd-bdd8bb7f7d8f", // n° 34
+    categorie: "a-trancher",
+    motif: "Doublon : une question encore à vérifier (6d28e13e…) pose presque mot pour mot la même, le premier Européen à atteindre l'Inde par la mer en 1498. Laquelle garder ?",
+  },
+  {
+    question: "4fe7654f-3dde-4d61-b30e-cd4a9592958d", // n° 36
+    categorie: "a-trancher",
+    motif: "Doublon partiel : une question encore à vérifier (de611f48…) demande le studio de « Doom » et « Quake », et nomme Carmack. id Software n'est plus nommé ici. Laquelle garder ?",
+  },
+  {
+    question: "5019459c-e637-4921-bcf7-6fe139e37fbb", // n° 39
+    categorie: "a-trancher",
+    motif: "Doublon partiel : la n° 10 du lot 11 (date de sortie d'Elden Ring) et f022bf4c…, encore à vérifier (le studio FromSoftware), nomment Elden Ring, réponse de celle-ci. Que garder ?",
+  },
+  {
+    question: "509facf0-c19a-4caf-aeb9-44ccef002997", // n° 45
+    categorie: "date",
+    motif: "Activision Blizzard, plus grosse acquisition du jeu vidéo au 7 octobre 2026 : le rachat d'Electronic Arts, finalisé en août 2026 pour 55 milliards, reste en dessous. À revérifier à chaque grosse opération.",
+  },
+  {
+    question: "50ec6bd4-e051-44cb-9766-e35e6a40db41", // n° 50
+    categorie: "a-trancher",
+    motif: "Doublon : une question encore à vérifier (650f6129…) demande qui a découvert la radioactivité naturelle en 1896. Laquelle garder ?",
   },
 ];
 
