@@ -144,6 +144,27 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.54.17",
+    date: "2026-10-07",
+    heure: "16:45",
+    pousseur: "Pierre",
+    title: "Le lot 16 de questions vérifiées, à deux sources",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 16.** Quatorze portaient une erreur de fond, dont une bonne réponse&nbsp;: les notes d’un accord n’y sont pas «&nbsp;les degrés 1, 3, 5 et 7 de la gamme&nbsp;». Deux pièges n’existaient pas, une «&nbsp;Marie-Sophie Corradi&nbsp;» et un «&nbsp;paradoxe de la corbeille&nbsp;»&nbsp;; et le livre de Turnbull sur les Mbuti n’a jamais paru sous le titre «&nbsp;La Forêt sacrée&nbsp;». Vingt et une questions écartaient d’elles-mêmes leurs pièges ou désignaient leur réponse&nbsp;: elles sont réécrites. En ligne depuis le 7 octobre, comme les lots précédents.",
+      },
+      {
+        kind: "changement",
+        text: "**Une question n’est plus «&nbsp;vérifiée&nbsp;» sans deux sources distinctes**, Wikipédia ne comptant que pour une, en quelque langue qu’on la lise. Faute d’une seconde, elle part «&nbsp;à trancher&nbsp;», avec la raison. Les huit questions des lots 1 à 15 qui n’en avaient qu’une en ont reçu une seconde, et restent vérifiées.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 16 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher&nbsp;; sept d’entre elles y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
+      },
+    ],
+  },
+  {
     version: "0.54.16",
     date: "2026-10-07",
     heure: "13:00",
