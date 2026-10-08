@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.54.21",
+    date: "2026-10-08",
+    heure: "11:04",
+    pousseur: "Pierre",
+    title: "Le lot 20 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 20, chacune avec deux sources.** Dix portaient une erreur de fond&nbsp;: Berne y était la «&nbsp;capitale officielle&nbsp;» de la Suisse, qui n’en désigne aucune&nbsp;; Truffaut aurait sacrifié «&nbsp;tous les films de la Nouvelle Vague&nbsp;» pour «&nbsp;Les Enfants du paradis&nbsp;», quand il parlait des siens&nbsp;; Kipchoge n’aurait «&nbsp;jamais détenu&nbsp;» le record du monde du marathon, qu’il a battu deux fois. Deux faits avaient vieilli&nbsp;: Sébastien Ogier a rejoint Loeb à neuf titres en 2025, et la collision d’Andromède avec la Voie lactée n’est plus attendue dans 4,5 milliards d’années. Vingt-six questions écartaient d’elles-mêmes leurs pièges ou soufflaient une réponse&nbsp;: elles sont réécrites. En ligne depuis le 8 octobre, comme les lots précédents.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 20 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher&nbsp;; sept d’entre elles y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. Celle de la question sur Sonic, au lot 19, est levée&nbsp;: la question sur Sega ne le nomme plus.",
+      },
+    ],
+  },
+  {
     version: "0.54.20",
     date: "2026-10-07",
     heure: "18:38",
