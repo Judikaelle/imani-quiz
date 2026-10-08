@@ -250,7 +250,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "179d91d8-a6be-49cf-8132-cbf81b7260f6", // n° 21
     categorie: "date",
-    motif: "Le Nobel de littérature 2026 s'annonce en octobre 2026 : l'énoncé (« le premier » Australien) tient quelle que soit la personne primée, mais les notes de Keneally et Carey disent « jamais prix Nobel ».",
+    motif: "Les notes de Keneally et Carey disent « jamais prix Nobel » : vrai après le Nobel de littérature 2026, allé le 8 octobre à la Canadienne Anne Carson ; à revérifier après chaque annonce.",
   },
   {
     question: "189b143e-b997-42c0-85e3-bf023237393a", // n° 25
@@ -567,7 +567,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "3667a822-170a-40a2-a2d3-4e8bdf428180", // n° 10
     categorie: "date",
-    motif: "Les notes disent Houellebecq et Quignard « jamais lauréat du Nobel » : vrai au 7 octobre 2026, à revérifier après l'annonce du Nobel de littérature 2026.",
+    motif: "Les notes disent Houellebecq et Quignard « jamais lauréat du Nobel » : vrai après le Nobel de littérature 2026, allé le 8 octobre à Anne Carson ; à revérifier après chaque annonce.",
   },
   {
     question: "36ba2be6-c77d-42b8-84de-2b300daaa8f4", // n° 19
@@ -707,11 +707,6 @@ export const DOUTES: readonly Doute[] = [
     question: "486b0e8b-c09f-43f7-89eb-4414e2241da4", // n° 17
     categorie: "a-trancher",
     motif: "Une question encore à vérifier (c76a74d2…) s'ouvre sur « Depuis la redéfinition du Système international d'unités du 20 mai 2019 » : elle donne la réponse de celle-ci. Reformuler cet énoncé-là ?",
-  },
-  {
-    question: "493730e5-78d5-4988-a1ad-5e68768fc5ae", // n° 27
-    categorie: "date",
-    motif: "Nobel de littérature 2026 annoncé le 8 octobre, Adonis parmi les prétendants : l'énoncé, rendu intemporel (« le premier »), reste juste ; l'explication serait à compléter si un auteur de langue arabe l'emportait.",
   },
   {
     question: "499ebd40-0b3d-48fd-9459-cd275c9400ed", // n° 31
@@ -866,11 +861,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Record de 800 wickets en Test (Muralitharan, 2010), intact au 7 octobre 2026 ; Warne (708) et Anderson (704) ont pris leur retraite : à revérifier de loin en loin.",
   },
   {
-    question: "54cdf5cb-f58a-4b10-9083-b0ab478ad016", // n° 47
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (5cd98c44…) demande le studio de « God of War Ragnarök » : elle nomme la série, réponse de celle-ci. La reformuler ?",
-  },
-  {
     question: "54d1c983-d686-4593-bdc5-bb3cf47cd4d0", // n° 48
     categorie: "date",
     motif: "Ormuz presque fermé depuis la guerre déclenchée le 28 février 2026 : l'énoncé s'appuie sur 2024, mais l'explication dit la fermeture, à revoir à la réouverture du détroit.",
@@ -915,7 +905,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "595a519a-d198-44f2-998c-c49af02c82ee", // n° 8
     categorie: "a-trancher",
-    motif: "Doublon : la n° 5 du lot 1 demande le physicien du modèle atomique à noyau de 1911, Rutherford ; 5f7e9830…, encore à vérifier, cite aussi ce modèle. Laquelle garder ?",
+    motif: "Doublon : la n° 5 du lot 1 demande le physicien du modèle atomique à noyau de 1911, Rutherford. Laquelle garder ?",
   },
   {
     question: "5988fa9d-ce7e-4500-99d9-2bf888b67ca6", // n° 10
@@ -961,6 +951,62 @@ export const DOUTES: readonly Doute[] = [
     question: "5c6c988b-e541-4aee-8fcf-5169568790b3", // n° 50
     categorie: "a-trancher",
     motif: "Une question encore à vérifier (f495f66c…, Pigou, « élève et successeur d'Alfred Marshall ») nomme la réponse de celle-ci. La reformuler ?",
+  },
+  // Lot 22
+  {
+    question: "5c873d73-2231-49d5-ad3c-415b9028a7f5", // n° 3
+    categorie: "date",
+    motif: "Record d'un concert dans le jeu (plus de 14 millions de joueurs, 30 novembre 2024) : aucun événement plus suivi trouvé au 8 octobre 2026, mais le compteur de Fortnite.GG n'a pas pu être consulté.",
+  },
+  {
+    question: "5cfff49d-e2e6-4519-9929-c0a3fa8c2684", // n° 7
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (aaf397d0…, le K2) s'ouvre sur « Après l'Everest » : elle donne la réponse de celle-ci. La reformuler ?",
+  },
+  {
+    question: "5dd84d06-34e8-415c-b856-a395c979fb59", // n° 20
+    categorie: "a-trancher",
+    motif: "Chez la plupart des Grecs, la barque de Charon passe l'Achéron, un des pièges, et la n° 3 du lot 9 a déjà le bain d'Achille : la question porte sur le serment des dieux, réponse inchangée. À valider.",
+  },
+  {
+    question: "5dfc33a1-050e-48c4-a3d2-16dc2b2b9133", // n° 22
+    categorie: "a-trancher",
+    motif: "Doublon : la n° 41 du lot 5 (14deb24e…) a la même réponse, l'effet de halo, et presque la même définition. Laquelle garder ?",
+  },
+  {
+    question: "5e498943-c207-4507-a5c5-7a94a6084d0e", // n° 26
+    categorie: "a-trancher",
+    motif: "Doublon : la n° 50 du lot 14 (3dd4c568…) demande aussi le mur de Berlin, avec deux pièges communs (rideau de fer, ligne Maginot) ; la n° 30 du lot 7 le nomme. Laquelle garder ?",
+  },
+  {
+    question: "5eced887-fac1-4743-9e50-d1dc65f3a82a", // n° 32
+    categorie: "a-trancher",
+    motif: "Doublon : ff0ee031…, encore à vérifier, demande aussi le plasma par son surnom de « quatrième état ». Laquelle garder ?",
+  },
+  {
+    question: "5ed8f272-079c-4d93-b85f-af212ba1c2f4", // n° 33
+    categorie: "a-trancher",
+    motif: "Doublon : f948aca3…, encore à vérifier, demande aussi Pavlov et ses chiens, avec la « cloche » contestée qu'on a retirée ici. Laquelle garder ?",
+  },
+  {
+    question: "5f27f84a-1dde-490d-bebd-394226229e4f", // n° 37
+    categorie: "a-trancher",
+    motif: "Doublon : 796cba74…, encore à vérifier, demande aussi Konrad Lorenz, l'éthologue autrichien du Nobel de médecine 1973. Laquelle garder ?",
+  },
+  {
+    question: "5f34823e-5a64-4338-82f3-43486aa8c681", // n° 38
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (bf12b809…) demande Orphée, le musicien qui perd Eurydice : le titre de l'opéra, « Orphée et Eurydice », la donne. La reformuler ?",
+  },
+  {
+    question: "5fc86b77-beb2-418b-aea5-226a2aa49934", // n° 46
+    categorie: "a-trancher",
+    motif: "Doublon : a007d017… (« Tachkent est la capitale de quel pays ? »), déjà vérifiée, demande le même fait. En faire une variante de l'une ou de l'autre ?",
+  },
+  {
+    question: "5ffe32c3-03b8-45b9-b3fc-e2c6c4bbf8fd", // n° 48
+    categorie: "a-trancher",
+    motif: "a2aa298f…, encore à vérifier, demande Richard Thaler en nommant Cass Sunstein, son coauteur de « Nudge » : elle donne la réponse de celle-ci. La reformuler ?",
   },
 ];
 

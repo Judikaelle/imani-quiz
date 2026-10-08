@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.54.23",
+    date: "2026-10-08",
+    heure: "17:21",
+    pousseur: "Pierre",
+    title: "Le lot 22 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 22, chacune avec deux sources.** Quinze portaient une erreur de fond&nbsp;: le baseball y était surnommé «&nbsp;roi des sports&nbsp;», quand le surnom attesté est «&nbsp;passe-temps national&nbsp;»&nbsp;; les cinquante Danaïdes y avaient toutes tué leur mari, alors qu’Hypermnestre épargna le sien&nbsp;; le théorème de Stone-Weierstrass y était faux, faute d’une hypothèse&nbsp;; Keira Knightley y devenait la doublure de Natalie Portman, dont elle jouait le leurre. Trente-cinq énoncés sont réécrits, parce qu’ils écartaient d’eux-mêmes leurs pièges, soufflaient une réponse ou se prêtaient à deux lectures&nbsp;; celui du Styx porte désormais sur le serment des dieux, la barque de Charon passant l’Achéron chez la plupart des auteurs grecs. En ligne depuis le 8 octobre, comme les lots précédents.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 22 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher&nbsp;; onze d’entre elles y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. Les doutes qu’ouvrait le Nobel de littérature 2026, allé à Anne Carson, sont relus&nbsp;: celui de Mahfouz est levé, ceux de Patrick White et de Houellebecq sont mis à jour, et celui de God of War (lot 19) tombe avec la question du studio, reformulée.",
+      },
+    ],
+  },
+  {
     version: "0.54.22",
     date: "2026-10-08",
     heure: "12:57",
