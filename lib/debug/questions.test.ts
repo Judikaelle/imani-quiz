@@ -164,6 +164,7 @@ describe("les lots de vérification", () => {
     assert.equal(lotDemande("lot-20")?.questions.length, 50);
     assert.equal(lotDemande("lot-21")?.questions.length, 50);
     assert.equal(lotDemande("lot-22")?.questions.length, 50);
+    assert.equal(lotDemande("lot-23")?.questions.length, 50);
     assert.equal(lotDemande("lot-inconnu"), null);
   });
 
