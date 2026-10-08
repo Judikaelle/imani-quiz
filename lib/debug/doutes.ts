@@ -836,11 +836,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Quatorze titres olympiques en taekwondo pour la Corée du Sud après Paris 2024, sept pour la Chine : l'énoncé donne ce total, à revérifier après chaque olympiade.",
   },
   {
-    question: "530b7dc7-7d86-4df8-a4d9-4435f45e8821", // n° 26
-    categorie: "a-trancher",
-    motif: "Doublon partiel : une question encore à vérifier (55ae7b65…) demande l'entreprise qui a créé Sonic, et le nomme. Sega et Mario ne sont plus nommés ici. Laquelle garder ?",
-  },
-  {
     question: "533f53d2-3801-41b1-9eee-679a995390a1", // n° 28
     categorie: "a-trancher",
     motif: "Doublon partiel : une question encore à vérifier (9d1bd308…) nomme l'atomisme, réponse de celle-ci, pour demander qui l'a fondé avec Démocrite. Laquelle garder ?",
@@ -879,6 +874,42 @@ export const DOUTES: readonly Doute[] = [
     question: "54d1c983-d686-4593-bdc5-bb3cf47cd4d0", // n° 48
     categorie: "date",
     motif: "Ormuz presque fermé depuis la guerre déclenchée le 28 février 2026 : l'énoncé s'appuie sur 2024, mais l'explication dit la fermeture, à revoir à la réouverture du détroit.",
+  },
+  // Lot 20
+  {
+    question: "5520392f-5b36-4a51-813d-d0074c69cd5a", // n° 3
+    categorie: "date",
+    motif: "Neuf titres pour Loeb et pour Ogier au 8 octobre 2026 (saison 2026 à Evans) : la question porte sur la série consécutive de Loeb ; les notes et l'astuce sont à revoir si Ogier gagne un dixième titre.",
+  },
+  {
+    question: "5556c7db-22b1-4a00-a91a-38f3a8a1a9c5", // n° 5
+    categorie: "a-trancher",
+    motif: "La n° 50 de ce lot demande la date de sortie de « Street Fighter 6 » : elle nomme la série, réponse de celle-ci. Garder les deux ?",
+  },
+  {
+    question: "55cf61e6-4c3e-4050-8546-fdbb6dfa2c00", // n° 13
+    categorie: "a-trancher",
+    motif: "Doublons partiels : la n° 25 du lot 10 (le peintre espagnol qui fonda le cubisme avec Braque) et dd589117…, encore à vérifier (le mouvement de Picasso et Braque), nomment la réponse de celle-ci. Que garder ?",
+  },
+  {
+    question: "57dd5252-6068-461d-825d-25783b1d66c2", // n° 40
+    categorie: "a-trancher",
+    motif: "Doublon partiel : la n° 24 du lot 12 demande la capitale législative de l'Afrique du Sud et nomme les deux autres : elle donne le fait et la réponse de celle-ci. Laquelle garder ?",
+  },
+  {
+    question: "5806fe20-ea8c-4c73-9630-66765a53b96a", // n° 43
+    categorie: "a-trancher",
+    motif: "Doublon : une question encore à vérifier (a38cf7a5…) pose la même, le degré de la gamme qui porte l'accord de dominante. Laquelle garder ?",
+  },
+  {
+    question: "582d42d8-1ad2-4a80-8ac4-b098c1bb35f4", // n° 44
+    categorie: "a-trancher",
+    motif: "Doublon : une question vérifiée (0e1ab68b…, « Quelle est la capitale de la Suisse ? ») pose la même, et 61741fed… demande le pays de Berne. Corrigée ici (Berne, « ville fédérale ») : laquelle garder ?",
+  },
+  {
+    question: "58907e8d-4d54-4f91-9e09-c7059c5c78f6", // n° 48
+    categorie: "date",
+    motif: "Record de précocité de Hendry (21 ans, 1990), intact au 8 octobre 2026 (Wu Yize, champion 2026 à 22 ans) ; la note d'O'Sullivan lui donne sept titres : à revérifier après chaque championnat du monde.",
   },
 ];
 
