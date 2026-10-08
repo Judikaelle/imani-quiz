@@ -654,7 +654,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "3ff11dd4-fe4d-4870-b9b5-ac74a874ed80", // n° 21
     categorie: "a-trancher",
-    motif: "Doublon partiel : une question encore à vérifier (63b7ebcd…) demande le roman de Jane Austen où paraissent Elizabeth Bennet et M. Darcy ; chacune donne la réponse de l'autre. Laquelle garder ?",
+    motif: "Doublon partiel : la n° 48 du lot 23 (63b7ebcd…) demande le roman d'Elizabeth Bennet et de M. Darcy, que celle-ci nomme ; elle ne nomme plus Jane Austen. Laquelle garder ?",
   },
   {
     question: "408d1a1c-29a7-4610-a66d-d14ecf2d4df9", // n° 29
@@ -767,7 +767,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "4d60cd7e-a85b-4545-bcf4-b24468f458e9", // n° 11
     categorie: "a-trancher",
-    motif: "Deux questions encore à vérifier nomment Kahneman, réponse de celle-ci : 608c86ce… (Vernon Smith, colauréat du Nobel 2002) et eed6331b… (Tversky, coauteur de la théorie des perspectives). Les reformuler ?",
+    motif: "Une question encore à vérifier nomme Kahneman, réponse de celle-ci : eed6331b… (Tversky, coauteur de la théorie des perspectives). La reformuler ? Celle sur Vernon Smith, vérifiée au lot 23, ne le nomme plus.",
   },
   {
     question: "4d9afbf0-84cc-4cc9-a1e8-1d76302fc24f", // n° 15
@@ -1007,6 +1007,32 @@ export const DOUTES: readonly Doute[] = [
     question: "5ffe32c3-03b8-45b9-b3fc-e2c6c4bbf8fd", // n° 48
     categorie: "a-trancher",
     motif: "a2aa298f…, encore à vérifier, demande Richard Thaler en nommant Cass Sunstein, son coauteur de « Nudge » : elle donne la réponse de celle-ci. La reformuler ?",
+  },
+  // Lot 23
+  {
+    question: "60b1f581-f8db-41b7-89e1-5a23254dbc20", // n° 7
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (73ce51f9…) demande le nom de la saga de Miyamoto, « The Legend of Zelda », que celle-ci nomme forcément. Garder les deux ?",
+  },
+  {
+    question: "61f64901-bd3c-4268-a4d8-6558ab3297f7", // n° 26
+    categorie: "a-trancher",
+    motif: "Doublon partiel : e4a68c33… (encore à vérifier) demande le titre de l'ethnographie de Chagnon sur les Yanomami et le nomme ; 8a5cbbff… (« Darkness in El Dorado ») le nomme aussi. Lesquelles garder ?",
+  },
+  {
+    question: "627eb4c9-18ab-4729-8743-5addd54b4de1", // n° 35
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (7a64b136…, la géante Angrboda) nomme « le serpent Jörmungand » : elle donne la réponse de celle-ci. La reformuler ?",
+  },
+  {
+    question: "62b5b541-d64a-4f13-9e48-f982f7d11c3e", // n° 38
+    categorie: "a-trancher",
+    motif: "Doublon partiel : la n° 2 du lot 12 (3129a259…) demande la formule du méthane, « principal composant du gaz naturel » : son énoncé donne la réponse de celle-ci. Laquelle garder ?",
+  },
+  {
+    question: "63b7ebcd-3e64-499b-843b-84006f2a5cff", // n° 48
+    categorie: "a-trancher",
+    motif: "Doublon partiel : la n° 21 du lot 15 (3ff11dd4…) demande l'autrice d'« Orgueil et Préjugés » : son énoncé donne la réponse de celle-ci. Laquelle garder ?",
   },
 ];
 

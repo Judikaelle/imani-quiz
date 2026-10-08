@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.54.24",
+    date: "2026-10-08",
+    heure: "17:36",
+    pousseur: "Pierre",
+    title: "Le lot 23 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 23, chacune avec deux sources.** Dix-neuf portaient une erreur de fond&nbsp;: les arthropodes y formaient un «&nbsp;règne&nbsp;» du vivant, quand ils sont un embranchement du règne animal&nbsp;; les plaquettes y étaient des cellules, quand ce sont des fragments de cellules&nbsp;; Nadar y «&nbsp;prêtait&nbsp;» aux impressionnistes l’atelier qu’ils lui ont loué&nbsp;; le Mont-Saint-Michel y redevenait une île à chaque marée haute, quand seules les grandes marées l’encerclent. Trente-quatre énoncés sont réécrits, parce qu’ils écartaient d’eux-mêmes leurs pièges ou soufflaient une réponse. En ligne depuis le 8 octobre, comme les lots précédents.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 23 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher&nbsp;; cinq d’entre elles y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. Deux doutes anciens s’allègent&nbsp;: la question sur Vernon Smith ne nomme plus Daniel Kahneman (lot 18), ni celle d’Orgueil et Préjugés Jane Austen (lot 15).",
+      },
+    ],
+  },
+  {
     version: "0.54.23",
     date: "2026-10-08",
     heure: "17:21",
