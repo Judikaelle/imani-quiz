@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.54.22",
+    date: "2026-10-08",
+    heure: "12:57",
+    pousseur: "Pierre",
+    title: "Le lot 21 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 21, chacune avec deux sources.** Six portaient une erreur de fond&nbsp;: le badminton s’y jouait «&nbsp;avec une crosse&nbsp;» et un volant «&nbsp;appelé plumet&nbsp;»&nbsp;; un piège, le «&nbsp;triangle de Fermat&nbsp;», n’existe pas, et un autre, le «&nbsp;triangle de Tartaglia&nbsp;», est le triangle de Pascal sous son nom italien&nbsp;; une astuce traduisait Witcher par «&nbsp;chasseur de sorts&nbsp;». Frank Gehry, mort en décembre 2025, y était encore vivant. Vingt-sept questions écartaient d’elles-mêmes leurs pièges ou soufflaient une réponse&nbsp;: elles sont réécrites. En ligne depuis le 8 octobre, comme les lots précédents.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 21 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher&nbsp;; dix d’entre elles y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
+      },
+    ],
+  },
+  {
     version: "0.54.21",
     date: "2026-10-08",
     heure: "11:04",

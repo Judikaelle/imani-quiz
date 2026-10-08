@@ -911,6 +911,57 @@ export const DOUTES: readonly Doute[] = [
     categorie: "date",
     motif: "Record de précocité de Hendry (21 ans, 1990), intact au 8 octobre 2026 (Wu Yize, champion 2026 à 22 ans) ; la note d'O'Sullivan lui donne sept titres : à revérifier après chaque championnat du monde.",
   },
+  // Lot 21
+  {
+    question: "595a519a-d198-44f2-998c-c49af02c82ee", // n° 8
+    categorie: "a-trancher",
+    motif: "Doublon : la n° 5 du lot 1 demande le physicien du modèle atomique à noyau de 1911, Rutherford ; 5f7e9830…, encore à vérifier, cite aussi ce modèle. Laquelle garder ?",
+  },
+  {
+    question: "5988fa9d-ce7e-4500-99d9-2bf888b67ca6", // n° 10
+    categorie: "a-trancher",
+    motif: "Doublon : une question encore à vérifier (cb73fc0b…) demande la reine d'Égypte liée à César puis à Marc Antoine, réponse « Cléopâtre ». Laquelle garder ?",
+  },
+  {
+    question: "59e98652-19ae-47dc-b55b-edcb60321813", // n° 17
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (b3241162…, Oscar Lewis) dit qu'il s'opposait « aux conclusions de Robert Redfield » : elle nomme la réponse de celle-ci. La reformuler ?",
+  },
+  {
+    question: "5a531890-2ba6-4f90-8dc2-fdc12f46eb08", // n° 22
+    categorie: "date",
+    motif: "Record de 104 pole positions (Hamilton) au 8 octobre 2026, saison en cours : l'énoncé dit « plus de cent » ; l'explication et la note de Verstappen (49) sont à revoir en fin de saison.",
+  },
+  {
+    question: "5aa7d952-7ac2-47ae-886f-15d21a41a08c", // n° 26
+    categorie: "a-trancher",
+    motif: "Doublon partiel : une question encore à vérifier (861d7d88…) demande comment Durkheim nomme ce dérèglement, l'anomie ; chacune donne la réponse de l'autre, et 56545d56… (suicide anomique) aussi. Que garder ?",
+  },
+  {
+    question: "5b212b6f-fed7-4bc3-bd60-1df378074a9f", // n° 34
+    categorie: "a-trancher",
+    motif: "Doublon partiel : la n° 20 du lot 8 demande le pays de Rovio, « créateur d'Angry Birds », et nomme la réponse de celle-ci. « Finlandais » n'est plus dit ici. Laquelle garder ?",
+  },
+  {
+    question: "5b58125d-2c1f-471f-96c0-f5ef02fa4b2b", // n° 37
+    categorie: "a-trancher",
+    motif: "Deux questions encore à vérifier nomment Jupiter, réponse de celle-ci : 9bd0cfe6… (Junon, « épouse de Jupiter ») et df7e4167… (le plus grand satellite de Jupiter). Les reformuler ?",
+  },
+  {
+    question: "5b8d88f0-86d6-490f-8913-feb55e926bd1", // n° 39
+    categorie: "date",
+    motif: "Record de sept gros globes de cristal (Fourcade, 2012-2018), intact au 8 octobre 2026 (Lægreid en 2025, Perrot en 2026) : à revérifier après chaque saison.",
+  },
+  {
+    question: "5b8e9777-5956-4ac9-8131-75dfb997e017", // n° 40
+    categorie: "a-trancher",
+    motif: "La n° 28 du lot 14 (les atomes de carbone du benzène, « dont Kekulé propose la structure cyclique en 1865 ») nomme la réponse de celle-ci. La reformuler ?",
+  },
+  {
+    question: "5c6c988b-e541-4aee-8fcf-5169568790b3", // n° 50
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (f495f66c…, Pigou, « élève et successeur d'Alfred Marshall ») nomme la réponse de celle-ci. La reformuler ?",
+  },
 ];
 
 /** Le filtre du Corpus : toutes les questions pas sûres, ou une seule catégorie. */
