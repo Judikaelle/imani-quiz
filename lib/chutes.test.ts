@@ -6,9 +6,9 @@ import { describe, it } from "node:test";
 /**
  * Une chute finit absente, et à sa place.
  *
- * Les figures qui tombent de la grille, leur traînée, la goutte et les pièces
- * de la saignée finissaient à 40, 100 ou 120 vh sous leur place — et y
- * restaient, `animation-fill-mode: both` oblige. La page s'allongeait pendant
+ * La goutte et les pièces de la saignée finissaient à 40, 100 ou 120 vh sous
+ * leur place, comme les figures qui tombaient de la grille avant la trappe
+ * d'octobre 2026 — et y restaient, `animation-fill-mode: both` oblige. La page s'allongeait pendant
  * toute la grille, et les pièces de la saignée, restées opaques, attendaient
  * en bas qu'on fasse défiler. La dernière image les rend maintenant
  * transparentes et les ramène à leur origine : absentes, sans rien déborder.
@@ -35,8 +35,6 @@ function derniereImage(nom: string): string {
 }
 
 const CHUTES: Record<string, RegExp> = {
-  "royale-sortie-lente": /translate:\s*0 0;/,
-  "royale-fantome": /translate:\s*0 0;/,
   "saignee-goutte": /translate:\s*0 0;/,
   "saignee-piece": /translate:\s*-50% -50%;/,
 };

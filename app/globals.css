@@ -1822,32 +1822,13 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 }
 
 /* L'éclair blanc de l'encaissement. */
-/* Un éclat, pas un projecteur : à 0,9 il effaçait la figure qu'il désigne. */
-@keyframes royale-eclair {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  16% {
-    opacity: 0.5;
-  }
-  40% {
-    opacity: 0;
-  }
-}
-
 /* 0,7 s et non 0,5 : une règle plus bas l'allongeait en silence, et c'est elle
-   qu'on voyait. La place laissée vide, `.royale-trou`, vit avec les colonnes. */
+   qu'on voyait. */
 .royale-brise {
   animation: royale-brise 0.7s ease-out both;
 }
-.royale-eclair {
-  animation: royale-eclair 0.5s ease-out both;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .royale-brise,
-  .royale-eclair {
+  .royale-brise {
     animation: none;
   }
 }
@@ -2264,24 +2245,10 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   }
 }
 
-/* La place laissée vide par une figure partie. Elle paraît APRÈS la chute :
-   c'est elle qui dit qu'il y avait quelqu'un là. */
-.royale-trou {
-  animation: royale-trou 500ms ease-out both;
-}
-
-@keyframes royale-trou {
-  from {
-    opacity: 0;
-    scale: 0.6;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .royale-compte,
   .royale-fini,
-  .royale-pose-figure,
-  .royale-trou {
+  .royale-pose-figure {
     animation: none;
   }
 }
@@ -2769,51 +2736,11 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 }
 
 /* ---------------------------------------------------------------------------
-   LA POURSUITE — le balayage sous un projecteur.
+   LE GRADIN — les figures de la grille, entre deux questions.
    ---------------------------------------------------------------------------
-   La salle s'éteint : un voile sombre derrière le gradin, devant le décor,
-   les sols et les étiquettes qui baissent, et les figures que la lumière n'a
-   pas encore touchées qui restent dans l'ombre. Le projecteur passe de figure
-   en figure (déplacé par le composant, sur la mise en page réelle).
+   Il s'ouvre résolu : la trappe a déjà montré qui tombe. Ma figure porte son
+   anneau d'or, une réponse juste son anneau vert, qui éclot à l'ouverture.
    --------------------------------------------------------------------------- */
-.royale-salle {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: rgba(8, 3, 18, 0.62);
-  transition: opacity 450ms var(--royale-doux);
-}
-.royale-decor {
-  transition: filter 450ms var(--royale-doux);
-}
-.royale-grille[data-nuit] .royale-decor {
-  filter: brightness(0.42);
-}
-.royale-corps {
-  transition: filter 220ms linear;
-}
-.royale-corps--ombre {
-  filter: brightness(0.34) saturate(0.4);
-}
-.royale-projecteur {
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 5;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    rgba(255, 244, 214, 0.55),
-    rgba(255, 198, 61, 0.3) 45%,
-    rgba(255, 198, 61, 0.1) 72%,
-    transparent 100%
-  );
-  mix-blend-mode: screen;
-  pointer-events: none;
-  transition: opacity 450ms var(--royale-doux);
-}
 .royale-anneau-moi {
   border: 3px solid var(--candy-gold);
   pointer-events: none;
@@ -2824,231 +2751,8 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 .royale-anneau-lent {
   animation: royale-anneau 560ms var(--royale-ressort) both;
 }
-@keyframes royale-bond-lent {
-  0% {
-    translate: 0 0;
-    scale: 1 1;
-    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
-  }
-  40% {
-    translate: 0 -0.8rem;
-    scale: 1 1;
-    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
-  }
-  80% {
-    translate: 0 0;
-    scale: 1.06 0.92;
-  }
-  100% {
-    translate: 0 0;
-    scale: 1 1;
-  }
-}
 .royale-figure [data-corps] {
   animation-fill-mode: both;
-}
-
-/* La dernière vie : l'impact, le GEL, puis la chute au ralenti. Le gel fait
-   un dixième de la durée (250 ms sur 2 550) ; la figure grossit, l'image
-   s'arrête, puis elle se soulève et tombe en tournant, hors du cadre. */
-@keyframes royale-sortie-lente {
-  0% {
-    translate: 0 0;
-    rotate: 0deg;
-    scale: 1;
-    opacity: 1;
-  }
-  2.4% {
-    translate: 0 0;
-    rotate: 0deg;
-    scale: 1.22;
-    animation-timing-function: linear;
-  }
-  9.8% {
-    translate: 0 0;
-    rotate: 0deg;
-    scale: 1.22;
-    animation-timing-function: var(--royale-pose);
-  }
-  22.4% {
-    translate: 0 -1.3rem;
-    rotate: -6deg;
-    scale: 1.1;
-    animation-timing-function: cubic-bezier(0.42, 0.02, 0.8, 0.55);
-  }
-  99% {
-    translate: 0 118vh;
-    rotate: -38deg;
-    scale: 0.92;
-    opacity: 1;
-  }
-  99.9% {
-    translate: 0 120vh;
-    rotate: -38deg;
-    scale: 0.92;
-    opacity: 0;
-  }
-  /* Absente, et revenue à sa place : voir lib/chutes.test.ts. */
-  100% {
-    translate: 0 0;
-    rotate: 0deg;
-    scale: 1;
-    opacity: 0;
-  }
-}
-/* La traînée : les mêmes images, décalées, invisibles pendant le gel. */
-.royale-fantome {
-  display: grid;
-  place-items: center;
-  line-height: 1;
-  pointer-events: none;
-  animation-name: royale-fantome;
-  animation-timing-function: linear;
-  animation-fill-mode: both;
-}
-@keyframes royale-fantome {
-  0%,
-  9.7% {
-    translate: 0 0;
-    rotate: 0deg;
-    scale: 1.22;
-    opacity: 0;
-  }
-  9.8% {
-    translate: 0 0;
-    rotate: 0deg;
-    scale: 1.22;
-    opacity: var(--fantome, 0.3);
-    animation-timing-function: var(--royale-pose);
-  }
-  22.4% {
-    translate: 0 -1.3rem;
-    rotate: -6deg;
-    scale: 1.1;
-    animation-timing-function: cubic-bezier(0.42, 0.02, 0.8, 0.55);
-  }
-  99% {
-    translate: 0 118vh;
-    rotate: -38deg;
-    scale: 0.92;
-    opacity: var(--fantome, 0.3);
-  }
-  99.9% {
-    translate: 0 120vh;
-    rotate: -38deg;
-    scale: 0.92;
-    opacity: 0;
-  }
-  /* Absente, et revenue à sa place : voir lib/chutes.test.ts. */
-  100% {
-    translate: 0 0;
-    rotate: 0deg;
-    scale: 1;
-    opacity: 0;
-  }
-}
-/* La secousse de l'impact, pendant le gel. */
-.royale-secousse {
-  animation: royale-secousse 250ms linear both;
-}
-@keyframes royale-secousse {
-  20% {
-    translate: 2px 0;
-  }
-  40% {
-    translate: -2px 0;
-  }
-  60% {
-    translate: 2px 0;
-  }
-  80% {
-    translate: -1px 0;
-  }
-}
-/* L'éclair blanc qui tient pendant le gel. */
-.royale-eclair-gel {
-  animation: royale-eclair-gel 420ms linear both;
-}
-@keyframes royale-eclair-gel {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  10%,
-  62% {
-    opacity: 0.7;
-  }
-}
-/* Les éclats du dernier cœur, en éventail. */
-.royale-eclat {
-  left: 50%;
-  width: 8px;
-  height: 8px;
-  background: var(--candy-lose);
-  clip-path: polygon(50% 0, 100% 100%, 0 70%);
-  pointer-events: none;
-  animation: royale-eclat 820ms var(--royale-pose) both;
-}
-@keyframes royale-eclat {
-  0% {
-    translate: -50% 50%;
-    rotate: 0deg;
-    opacity: 0;
-  }
-  2% {
-    opacity: 1;
-  }
-  45% {
-    translate: calc(-50% + var(--eclat-dx)) calc(50% + var(--eclat-dy));
-    rotate: var(--eclat-tour);
-    opacity: 1;
-  }
-  100% {
-    translate: calc(-50% + var(--eclat-dx) * 1.3) calc(50% + var(--eclat-dy) + 46px);
-    rotate: calc(var(--eclat-tour) + 80deg);
-    opacity: 0;
-  }
-}
-
-/* Ton moment : un bandeau qui dit ton sort, au-dessus de ta figure. */
-.royale-bandeau {
-  position: absolute;
-  left: 50%;
-  bottom: 100%;
-  z-index: 8;
-  translate: -50% -10px;
-  rotate: -2deg;
-  white-space: nowrap;
-  padding: 0.45em 1em;
-  border-radius: 12px;
-  background: var(--candy-ink);
-  border: 3px solid var(--candy-win);
-  color: #ffeaf6;
-  font-weight: 900;
-  font-size: clamp(0.85rem, 1.6vw, 1.25rem);
-  line-height: 1;
-  box-shadow: 0 5px 0 color-mix(in srgb, var(--candy-win) 45%, transparent);
-  pointer-events: none;
-  animation:
-    royale-bandeau-vient 560ms var(--royale-ressort) both,
-    royale-bandeau-part 320ms var(--royale-doux) forwards;
-}
-.royale-bandeau--perd {
-  border-color: var(--candy-lose);
-  box-shadow: 0 5px 0 color-mix(in srgb, var(--candy-lose) 45%, transparent);
-}
-@keyframes royale-bandeau-vient {
-  from {
-    translate: -50% 20%;
-    scale: 0.4;
-    opacity: 0;
-  }
-}
-@keyframes royale-bandeau-part {
-  to {
-    translate: -50% -60%;
-    opacity: 0;
-  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -3145,23 +2849,8 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
-/* La promotion : les places laissées vides se replient pendant que les
-   figures grandissent. */
-.royale-figure--repliee {
-  width: 0 !important;
-  opacity: 0;
-  transition:
-    width 500ms var(--royale-pose),
-    opacity 250ms linear;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .royale-anneau-lent,
-  .royale-fantome,
-  .royale-secousse,
-  .royale-eclair-gel,
-  .royale-eclat,
-  .royale-bandeau,
   .royale-annonce__rayons,
   .royale-annonce__bloc {
     animation: none;
@@ -3169,8 +2858,6 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   /* Posées en ligne par le composant, d'où la priorité : sans elle, le style
      de l'élément l'emporterait sur la préférence. */
   .royale-figure [data-corps],
-  .royale-fantome,
-  .royale-eclat,
   .royale-voile,
   .royale-rideau *,
   .royale-iris,
@@ -3178,17 +2865,8 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   .royale-scenes__arrive {
     animation: none !important;
   }
-  .royale-fantome,
-  .royale-eclat,
-  .royale-annonce,
-  .royale-projecteur {
+  .royale-annonce {
     display: none;
-  }
-  .royale-salle,
-  .royale-decor,
-  .royale-corps,
-  .royale-figure--repliee {
-    transition: none;
   }
 }
 

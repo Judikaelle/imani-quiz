@@ -134,7 +134,6 @@ describe("la résolution d'un tour", () => {
     assert.equal(sort(TIERS).viesApres, 2);
 
     assert.deepEqual(r.ordre, [HOTE, INVITE, TIERS], "l'ordre du balayage n'est pas celui de la salle");
-    assert.equal(r.cadenceMs, 420);
     assert.ok(r.suite.quoi === "question" && r.suite.index === 1, "la question suivante ne voyage pas avec la résolution");
     if (r.suite.quoi === "question") {
       assert.ok(r.suite.elapsedMs < 0, "le chrono de la question suivante a déjà commencé");

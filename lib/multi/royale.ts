@@ -309,64 +309,19 @@ export function fautRallonger(nbQuestions: number, suivante: number, marge = MAR
 }
 
 /**
- * Le pas du balayage : un avatar toutes les 420 ms.
+ * Le temps de la grille, entre la trappe et la question suivante.
  *
- * Il valait 250 ms, et le moment fort du mode passait comme une vague : on
- * voyait des figures tomber, pas des gens. À 420 ms, le projecteur de la
- * poursuite a le temps d'arriver sur chacune (170 ms), de s'y poser, et de
- * geler l'image sur une sortie (250 ms) avant de repartir à l'heure.
+ * LE GRADIN S'OUVRE RÉSOLU (octobre 2026). Il balayait les figures une par une
+ * sous un projecteur — 420 ms chacune, jusqu'à huit secondes à cinquante —
+ * pour révéler qui perdait une vie et qui sortait. La trappe le montre
+ * maintenant, chute par chute (lib/multi/trappe.ts) : la grille ne fait plus
+ * que dire où chacune en est, et saluer celles qui restent.
  *
- * Ici, et à un seul endroit. Le serveur s'en sert pour dater la question
- * suivante, le client pour jouer la grille : deux valeurs qui divergeraient
- * feraient partir le chrono pendant que les figures tombent encore.
- */
-export const CADENCE_DU_BALAYAGE_MS = 420;
-/**
- * Le pas le plus court auquel une figure reste SUIVABLE.
- *
- * Sans plancher, un budget serré donnait 120 ms à cinquante : huit figures par
- * seconde, où l'œil ne lit plus une suite mais une vague. Au budget de huit
- * secondes, cinquante figures tombent pile sur ce plancher : le balayage le
- * plus chargé reste suivable sans déborder.
- */
-export const CADENCE_MIN_DU_BALAYAGE_MS = 160;
-
-/**
- * Ce que le balayage VISE, avant que le plancher ne s'en mêle.
- *
- * C'est la durée qu'on cherche à tenir en comprimant le pas : jusqu'à
- * dix-neuf figures, le pas plein y tient ; au-delà, il se comprime — 400 ms à
- * vingt, 160 ms à cinquante, où il touche le plancher.
- */
-export const BUDGET_DU_BALAYAGE_MS = 8_000;
-
-/**
- * Ce que le balayage lui-même ne dépasse jamais, plancher compris.
- *
- * C'est le produit au pire effectif — cinquante figures au plancher de 160 ms,
- * qui tombe juste sur le budget. Un test l'épingle pour tous les effectifs de
- * 1 à 50.
- */
-export const PLAFOND_DU_BALAYAGE_MS = 8_000;
-
-/**
- * Le temps qu'on laisse APRÈS le dernier pas du balayage.
- *
- * TROIS RAISONS, ET LA PREMIÈRE EST UN DÉFAUT RÉPARÉ. La chute d'une figure qui
- * sort dure bien plus longtemps que sa case dans le balayage — 2 550 ms, gel
- * compris, contre 160 à cinquante : la grille était démontée au milieu du
- * mouvement qu'elle venait elle-même de déclencher, et la dernière figure
- * éliminée partait sans finir de tomber.
- *
- * La deuxième : le salut des survivantes (`SALUT_MS`, royale-ecran.ts) — un
- * saut en cascade, le compte en grand, puis la promotion. Le repos d'avant
- * était un temps mort de deux secondes ; il salue maintenant celles qui
- * restent.
- *
- * La troisième : le passage vers la question suivante se joue entier AVANT la
- * fin de la grille, pour avoir fini de se rouvrir quand la question commence
- * (voir `passageDeSortie`). Il lui faut 1,6 s après le salut, sans quoi il
- * couvrirait la promotion — d'où 3 000 + 1 600, sans temps mort entre les deux.
+ * Deux temps, sans temps mort entre eux : le salut des survivantes
+ * (`SALUT_MS`, royale-scene.ts) — un saut en cascade, le compte en grand, puis
+ * la promotion —, puis le passage vers la question suivante, qui se joue entier
+ * AVANT la fin de la grille pour avoir fini de se rouvrir quand la question
+ * commence (voir `passageDeSortie`). D'où 3 000 + 1 600.
  */
 export const REPOS_APRES_BALAYAGE_MS = 4_600;
 
@@ -420,48 +375,16 @@ export const DUREE_DE_REVELATION_MS = 15_000;
 export const PASSAGE_D_ENTREE_MS = 1_600;
 
 /**
- * Le pas du balayage pour cet effectif.
+ * Combien de temps la grille occupe l'écran, pour ce nombre de figures en jeu.
  *
- * 420 ms tant que le budget le permet — soit jusqu'à dix-neuf figures, donc
- * la plupart des parties. Au-delà, le pas se comprime pour tenir le budget,
- * jusqu'au plancher de lisibilité qu'il ne franchit pas : 400 ms à vingt,
- * 160 ms à cinquante.
- *
- * L'ARRONDI VA VERS LE BAS, et ce n'est pas une préférence : au-dessus, le
- * produit repasserait le budget qu'on vient de poser.
- *
- * Un effectif nul ou négatif rend la cadence pleine plutôt qu'une division par
- * zéro : zéro est un cas réel — une royale peut finir sans personne debout — et
- * `dureeDuBalayage` rendra de toute façon zéro.
- */
-export function cadenceDuBalayage(aBalayer: number): number {
-  const n = Math.trunc(aBalayer);
-  if (n <= 0) return CADENCE_DU_BALAYAGE_MS;
-  const vise = Math.floor(BUDGET_DU_BALAYAGE_MS / n);
-  return Math.min(CADENCE_DU_BALAYAGE_MS, Math.max(CADENCE_MIN_DU_BALAYAGE_MS, vise));
-}
-
-/**
- * Combien de temps la grille occupe l'écran, pour ce nombre d'avatars.
- *
- * Le balayage lui-même, PLUS le repos qui laisse la dernière chute finir (voir
- * `REPOS_APRES_BALAYAGE_MS`). Sans figure à balayer, il n'y a ni l'un ni
- * l'autre : rien à montrer, rien à laisser finir.
- *
- * Même contrat que lectureDe : pure, appelée des deux côtés, les deux tombent
- * sur le même instant sans avoir à se parler.
- *
- * ELLE NE PREND PAS DE CADENCE, ET C'EST LE POINT. Elle appelle
- * `cadenceDuBalayage` elle-même, de sorte qu'aucun appelant ne puisse en
- * fournir une autre : le décalage d'horloge est recalculé de part et d'autre
- * par cette fonction, terme pour terme (voir `ancreDeRoyale`), et une cadence
- * passée d'un seul côté ferait partir le chrono pendant que les figures tombent
- * encore.
+ * Le salut, quel que soit l'effectif — voir `REPOS_APRES_BALAYAGE_MS`. Sans
+ * figure, rien à montrer : zéro. Le nom est resté de l'époque où la grille
+ * balayait ; il est lu des deux côtés, le serveur pour dater la question
+ * suivante, l'écran pour savoir où en est la grille, et les deux tombent sur
+ * le même instant sans avoir à se parler.
  */
 export function dureeDuBalayage(aBalayer: number): number {
-  const n = Math.max(0, Math.trunc(aBalayer));
-  if (n === 0) return 0;
-  return n * cadenceDuBalayage(n) + REPOS_APRES_BALAYAGE_MS;
+  return Math.trunc(aBalayer) > 0 ? REPOS_APRES_BALAYAGE_MS : 0;
 }
 
 /**

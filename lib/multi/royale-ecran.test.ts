@@ -16,7 +16,6 @@ import {
   ecranDeRoyale,
   effetDeLaCharge,
   figuresDeRoyale,
-  enLiceAuFilDuBalayage,
   ligneDeGrilleRoyale,
   type LigneDeGrilleRoyale,
   palierDeRoyale,
@@ -61,7 +60,6 @@ function resolutionMinimale(overrides: Partial<ResolutionDeTour> = {}): Resoluti
     parChoix: {},
     sorts: [],
     ordre: [],
-    cadenceMs: 250,
     balayageElapsedMs: 0,
     suite: { quoi: "fin", vainqueurs: [], classement: [] },
     ...overrides,
@@ -759,44 +757,6 @@ describe("le chargement dit ce qu'il attend", () => {
 
   it("reste un chargement ordinaire quand on ne sait encore rien", () => {
     assert.deepEqual(ecranDeRoyale(null, null, "pierre"), { quoi: "chargement", fin: false });
-  });
-});
-
-describe("ce que la grille compte et grandit pendant qu'elle balaie", () => {
-  const ligne = (username: string, o: Partial<LigneDeGrilleRoyale> = {}): LigneDeGrilleRoyale => ({
-    username,
-    avatar: null,
-    abandonne: false,
-    spectateur: false,
-    elimineIci: false,
-    vies: 3,
-    blesse: false,
-    ...o,
-  });
-
-  /** Trois en lice, dont deux qui sortent sur ce tour. */
-  const grille = [
-    ligne("tient"),
-    ligne("sort", { vies: 0, elimineIci: true, blesse: true }),
-    ligne("sort2", { vies: 0, elimineIci: true, blesse: true }),
-  ];
-  const ordre = ["tient", "sort", "sort2"];
-
-  it("décompte au fil du balayage, et pas d'un seul saut", () => {
-    // LE COMPTEUR SAUTAIT DE 50 À 38 SANS QU'ON VOIE LA DIFFÉRENCE, alors que
-    // c'est l'information que le mode raconte. Il suit maintenant le balayage :
-    // chaque figure qui tombe en retire une, au moment où elle tombe.
-    assert.equal(enLiceAuFilDuBalayage(figuresDeRoyale(grille, ordre, 0), 3), 3);
-    assert.equal(enLiceAuFilDuBalayage(figuresDeRoyale(grille, ordre, 1), 3), 3, "la première tient : rien à retirer");
-    assert.equal(enLiceAuFilDuBalayage(figuresDeRoyale(grille, ordre, 2), 3), 2);
-    assert.equal(enLiceAuFilDuBalayage(figuresDeRoyale(grille, ordre, 3), 3), 1);
-  });
-
-  it("ne compte pas deux fois qui était déjà sorti avant ce tour", () => {
-    const avecSpectateur = [ligne("tient"), ligne("regarde", { vies: 0, spectateur: true })];
-    // `regarde` n'est pas dans l'ordre du balayage : il est révélé d'emblée, et
-    // il ne sort pas ICI — il était déjà dehors en entrant.
-    assert.equal(enLiceAuFilDuBalayage(figuresDeRoyale(avecSpectateur, ["tient"], 0), 1), 1);
   });
 });
 

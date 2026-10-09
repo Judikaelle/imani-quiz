@@ -9,7 +9,6 @@ import { type EtatDePartie, lireEtatDePartie } from "@/lib/multi/etat";
 import { arbitrerPartie } from "@/lib/multi/jeu";
 import { DEPART_DU_REVEAL_MS, doitArbitrerMulti, meneurDe, plafondDe } from "@/lib/multi/regles";
 import {
-  cadenceDuBalayage,
   classementRoyale,
   DUREE_DE_REVELATION_MS,
   dureeDuBalayage,
@@ -131,10 +130,8 @@ export interface ResolutionDeTour {
   parChoix: Record<string, number>;
   /** Le sort de TOUT LE MONDE : la grille montre aussi les éliminés et les partis. */
   sorts: SortDeJoueur[];
-  /** L'ordre du balayage — seulement ceux qui entraient en jeu sur ce tour. */
+  /** Ceux qui entraient en jeu sur ce tour, dans l'ordre d'arrivée dans la salle : la trappe les met en scène. */
   ordre: string[];
-  /** Le pas du balayage, dit ici pour qu'il ne soit défini qu'à un seul endroit. */
-  cadenceMs: number;
   /**
    * Depuis quand le balayage court, vu du serveur. Une durée, pas une date.
    *
@@ -413,10 +410,9 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
     };
   });
 
-  // L'ordre du balayage, décidé par le SERVEUR — celui de l'arrivée dans la
-  // salle. Sans lui, cinquante écrans côte à côte balaient chacun dans le
-  // sien. Ne liste que ceux qui entraient en jeu sur ce tour : c'est ce qui
-  // fait raccourcir le balayage à mesure que le champ se vide.
+  // Qui entrait en jeu sur ce tour, dans l'ordre d'arrivée dans la salle,
+  // décidé par le SERVEUR : la trappe met ceux-là en scène, dans les mêmes
+  // colonnes sur les cinquante écrans.
   const ordre = sorts.filter((s) => !s.abandonne && s.viesAvant > 0).map((s) => s.username);
 
   const suivante = idSuivante ? parId.get(idSuivante) : null;
@@ -480,11 +476,6 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
       parChoix,
       sorts,
       ordre,
-      // La cadence de CET effectif, et non la constante : le client la divise
-      // dans `poursuite` pour savoir quelle figure est tombée, pendant que
-      // le décalage d'horloge vient de `dureeDuBalayage`. Les deux doivent
-      // sortir du même calcul, sinon la grille tombe sur la mauvaise figure.
-      cadenceMs: cadenceDuBalayage(ordre.length),
       balayageElapsedMs,
       suite,
     },
