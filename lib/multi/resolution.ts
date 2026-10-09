@@ -23,6 +23,8 @@ import {
   vainqueursRoyale,
 } from "@/lib/multi/royale";
 import { joueursDe } from "@/lib/multi/salle";
+import { type PasDeTrajet, trajetDeSort } from "@/lib/multi/trajet";
+import { type MotDeLaFin, motDeLaFin } from "@/lib/multi/trappe";
 
 /**
  * Ce qu'un joueur de Battle Royale demande à son serveur : une fois par
@@ -55,6 +57,11 @@ export interface SortDeJoueur {
   spectateur: boolean;
   /** A fermé l'onglet : ni blessé ni éliminé, absent. */
   abandonne: boolean;
+  /**
+   * Les cases choisies l'une après l'autre, que la trappe rejoue
+   * (lib/multi/trajet.ts) ; vide pour le silence. Finit toujours sur `choix`.
+   */
+  trajet: PasDeTrajet[];
 }
 
 export type SuiteDeRoyale =
@@ -104,8 +111,22 @@ export interface ResolutionDeTour {
    * reçoivent « pas encore » à chaque question jusqu'à la fin.
    */
   meneur: string | null;
-  /** La solution, enfin dite. L'énoncé et les propositions, le client les a déjà. */
+  /** La solution, enfin dite. */
   solution: string;
+  /**
+   * L'énoncé et les propositions de la question résolue. Le client les a eus
+   * à l'écran — mais pas celui qui arrive en route, et la trappe dessine une
+   * case par proposition, choisie ou non.
+   */
+  enonce: string;
+  propositions: string[];
+  /** Le chrono de la question résolue : la trappe y ramène chaque trajet. */
+  chronoMs: number;
+  /**
+   * Ce qu'une personne qui a eu juste dit à la fin de la trappe : l'astuce de
+   * la question, ou à défaut son information complémentaire (lib/multi/trappe.ts).
+   */
+  motDeLaFin: MotDeLaFin | null;
   /** Combien ont choisi quoi — le seul agrégat du mode, et il fait la moitié du spectacle. */
   parChoix: Record<string, number>;
   /** Le sort de TOUT LE MONDE : la grille montre aussi les éliminés et les partis. */
@@ -357,7 +378,13 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
   if (!question) return { quoi: "introuvable" };
 
   const reponses = await db
-    .select({ username: partieReponse.username, choice: partieReponse.choice, correct: partieReponse.correct })
+    .select({
+      username: partieReponse.username,
+      choice: partieReponse.choice,
+      correct: partieReponse.correct,
+      answeredAtMs: partieReponse.answeredAtMs,
+      trajet: partieReponse.trajet,
+    })
     .from(partieReponse)
     .where(and(eq(partieReponse.partieId, partieId), eq(partieReponse.questionId, questionId)))
     .all();
@@ -382,6 +409,7 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
       elimineIci: j.elimineAuTour === tour,
       spectateur: estElimine(j) && j.elimineAuTour !== null && j.elimineAuTour < tour,
       abandonne: j.abandonne,
+      trajet: trajetDeSort(r?.trajet ?? null, r?.choice != null ? { choix: r.choice, ms: r.answeredAtMs } : null),
     };
   });
 
@@ -445,6 +473,10 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
       questionId,
       meneur: meneurDe(p.hostUsername, joueurs),
       solution: question.answer,
+      enonce: question.question,
+      propositions: question.choices ?? [],
+      chronoMs: questionTimerSeconds(question, p) * 1000,
+      motDeLaFin: motDeLaFin(question),
       parChoix,
       sorts,
       ordre,

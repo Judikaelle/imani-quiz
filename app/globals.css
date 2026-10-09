@@ -1845,59 +1845,9 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   animation: royale-eclair 0.5s ease-out both;
 }
 
-/* ---------------------------------------------------------------------------
-   La révélation de la bonne réponse.
-   ---------------------------------------------------------------------------
-   Même règle : la coche dessinée tracée, les parts dessinées à leur largeur.
-   Sans mouvement, tout est déjà lisible. Les tuiles qui s'inondaient de vert,
-   se levaient et s'éteignaient appartenaient à la révélation d'avant la 0.53,
-   et sont parties avec elle.
-   --------------------------------------------------------------------------- */
-
-/* La coche se trace, comme `duel-trace` trace la courbe des scores. */
-@keyframes royale-coche {
-  from {
-    stroke-dashoffset: 40;
-  }
-}
-
-/* Les parts de `parChoix` poussent depuis la gauche. */
-@keyframes royale-part {
-  from {
-    scale: 0 1;
-  }
-}
-
-/* Le choix faux de ce joueur tressaille. */
-@keyframes royale-tressaut {
-  0% {
-    translate: 0 0;
-  }
-  22% {
-    translate: -0.55rem 0;
-  }
-  44% {
-    translate: 0.45rem 0;
-  }
-  66% {
-    translate: -0.28rem 0;
-  }
-  84% {
-    translate: 0.14rem 0;
-  }
-  100% {
-    translate: 0 0;
-  }
-}
-
-.royale-tressaut {
-  animation: royale-tressaut 0.42s ease-out 0.3s both;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .royale-brise,
-  .royale-eclair,
-  .royale-tressaut {
+  .royale-eclair {
     animation: none;
   }
 }
@@ -2383,98 +2333,438 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 }
 
 /* ---------------------------------------------------------------------------
-   LA ROULETTE — la bonne réponse, avec du suspense.
+   LA TRAPPE — la bonne réponse d'une question de royale.
    ---------------------------------------------------------------------------
-   Les tuiles partent toutes pareilles ; un halo d'or passe de l'une à l'autre
-   (le composant le déplace, au rythme de `PAS_DE_LA_ROULETTE_MS`) et s'arrête
-   sur la bonne, qui bat une fois. Puis le vert monte comme un liquide, avec
-   une petite vague, la coche prend sa place en poussant le mot et se trace, et
-   les barres poussent. L'état d'arrivée reste écrit en clair : sans
-   mouvement, la tuile juste est verte, cochée, sa barre à sa largeur.
+   D'après la maquette « Le Fantôme à la trappe ». La scène fait 16 sur 11 et
+   sert de conteneur : tout s'y mesure en `cqw`. Le composant écrit à chaque
+   image les positions des figures et ces attributs : `data-ouverte` (la trappe
+   à double battant s'ouvre, deux vantaux depuis le milieu), `data-verte` (la
+   bonne case), `data-tremble`, `data-clac`, `data-survol`, `data-focus`,
+   `data-choisie` (ma sélection rejouée), et sur les tuiles `data-etat`.
    --------------------------------------------------------------------------- */
-.royale-roulette-tuile {
-  transition:
-    border-color 500ms var(--royale-pose),
-    box-shadow 500ms var(--royale-pose),
-    opacity 450ms var(--royale-doux),
-    filter 450ms var(--royale-doux);
+.trappe-scene {
+  position: relative;
+  /* Toute la scène à l'écran : le mot de la fin se dit en bas, et une scène
+     plus haute que la fenêtre le coupait. */
+  width: min(100%, calc((100dvh - 6.5rem) * 16 / 11));
+  margin-inline: auto;
+  aspect-ratio: 16 / 11;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+  background: radial-gradient(ellipse at 50% -10%, color-mix(in srgb, var(--candy-magic) 22%, var(--card)), var(--background) 72%);
+  user-select: none;
+  -webkit-user-select: none;
 }
-.royale-roulette-tuile--gagne {
-  scale: 1.03;
-  z-index: 1;
-  animation: royale-roulette-gagne 700ms var(--royale-ressort) both;
-}
-@keyframes royale-roulette-gagne {
-  from {
-    scale: 1;
-  }
-}
-.royale-roulette-halo {
-  pointer-events: none;
-  box-shadow: inset 0 0 0 4px var(--candy-gold);
-  background: color-mix(in srgb, var(--candy-gold) 16%, transparent);
-  transition: opacity 60ms linear;
-}
-.royale-roulette-halo--arret {
-  animation: royale-roulette-arret 300ms var(--royale-pose);
-}
-@keyframes royale-roulette-arret {
-  35% {
-    scale: 1.05;
-  }
-}
-.royale-roulette-liquide {
-  animation: royale-roulette-monte 750ms var(--royale-doux) both;
-}
-@keyframes royale-roulette-monte {
-  from {
-    translate: 0 118%;
-  }
-}
-.royale-roulette-vague {
+.trappe-haut {
   position: absolute;
-  left: 0;
-  bottom: calc(100% - 1px);
-  width: 200%;
-  height: 12px;
-  transform-origin: bottom;
-  animation:
-    royale-roulette-vague 520ms linear 2,
-    royale-roulette-aplanit 380ms var(--royale-doux) 520ms forwards;
+  top: 2.4%;
+  left: 2%;
+  right: 2%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.15cqw;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
 }
-@keyframes royale-roulette-vague {
-  to {
-    translate: -50% 0;
-  }
+.trappe-haut b {
+  color: var(--foreground);
+  letter-spacing: 0.04em;
 }
-@keyframes royale-roulette-aplanit {
-  to {
-    scale: 1 0.2;
-  }
+.trappe-enonce {
+  position: absolute;
+  top: 5.8%;
+  left: 21%;
+  right: 21%;
+  margin: 0;
+  text-align: center;
+  font-size: 1.7cqw;
+  font-weight: 800;
+  line-height: 1.2;
+  text-wrap: balance;
+  color: var(--foreground);
 }
-.royale-roulette-marque {
-  animation: royale-roulette-marque 320ms var(--royale-pose) both;
+.trappe-titre {
+  position: absolute;
+  top: 13.2%;
+  left: 21%;
+  right: 21%;
+  margin: 0;
+  text-align: center;
+  font-size: 1.25cqw;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--candy-gold);
 }
-@keyframes royale-roulette-marque {
-  from {
-    width: 0;
-    opacity: 0;
-  }
+.trappe-titre[data-etape="verdict"] {
+  color: var(--candy-win);
+  letter-spacing: 0.06em;
+  font-size: 1.45cqw;
+  animation: trappe-bond 420ms var(--royale-ressort) both;
 }
-.royale-roulette-coche {
-  animation: royale-coche 420ms ease-out 550ms both;
-}
-.royale-roulette-part {
-  transform-origin: left center;
-  animation: royale-part 700ms var(--royale-pose) both;
-}
-.royale-roulette-titre {
-  display: inline-block;
-  animation: royale-roulette-bond 420ms var(--royale-ressort) both;
-}
-@keyframes royale-roulette-bond {
+@keyframes trappe-bond {
   from {
     scale: 1.18;
+  }
+}
+.trappe-annonce {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 46%;
+  translate: -50% -50%;
+  font-size: 5.2cqw;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--candy-gold);
+  opacity: 0;
+  scale: 0.85;
+  pointer-events: none;
+  transition:
+    opacity 220ms var(--royale-doux),
+    scale 380ms var(--royale-ressort);
+}
+.trappe-annonce[data-visible] {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Une dalle : le trou dessous, deux vantaux, et la porte — la case de la question. */
+.trappe-dalle {
+  position: absolute;
+  perspective: 560px;
+}
+.trappe-dalle[data-tremble] {
+  animation: trappe-tremble 90ms linear infinite;
+}
+@keyframes trappe-tremble {
+  25% {
+    translate: -1.5px 0.5px;
+  }
+  50% {
+    translate: 1px -1px;
+  }
+  75% {
+    translate: 1.5px 1px;
+  }
+}
+.trappe-trou {
+  position: absolute;
+  inset: 4%;
+  border-radius: 12px;
+  background: radial-gradient(#000, #0a0414 75%);
+  box-shadow:
+    inset 0 -10px 18px #000,
+    inset 0 6px 10px #000;
+}
+.trappe-trou span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 7%;
+  text-align: center;
+  font-size: 1.3cqw;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--foreground) 70%, transparent);
+}
+.trappe-porte,
+.trappe-vantail {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--candy-magic) 30%, var(--card)), var(--card));
+  border: 2px solid color-mix(in srgb, var(--foreground) 16%, transparent);
+}
+.trappe-porte {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6em;
+  padding: 0.55em 0.75em;
+  overflow: hidden;
+  border-radius: 14px;
+  font-size: 1.75cqw;
+  font-weight: 800;
+  line-height: 1.1;
+  transition:
+    background 350ms,
+    border-color 350ms,
+    box-shadow 350ms;
+}
+/* La bande de la réponse, plus sombre que la dalle : la foule n'y monte pas. */
+.trappe-porte::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 73% 0;
+  background: linear-gradient(rgba(10, 4, 20, 0.55), rgba(10, 4, 20, 0.25));
+  pointer-events: none;
+}
+.trappe-porte__texte,
+.trappe-porte__compte {
+  position: relative;
+  z-index: 1;
+}
+.trappe-porte__texte {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--foreground);
+}
+.trappe-porte__compte {
+  margin-left: auto;
+  font-style: normal;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.78em;
+  color: var(--muted-foreground);
+  padding: 0.12em 0.5em;
+  border-radius: 99px;
+  background: rgba(20, 10, 36, 0.6);
+}
+.trappe-dalle[data-survol] .trappe-porte {
+  border-color: var(--candy-p2);
+  box-shadow: 0 0 0 2px var(--candy-p2);
+}
+.trappe-dalle[data-focus] .trappe-porte {
+  outline: 4px solid var(--candy-gold);
+  outline-offset: 3px;
+}
+.trappe-dalle[data-choisie] .trappe-porte {
+  background: linear-gradient(160deg, var(--candy-p1), var(--candy-p1-deep));
+}
+.trappe-dalle[data-verte] .trappe-porte {
+  background: linear-gradient(160deg, var(--candy-win), var(--candy-win-deep));
+  border-color: var(--candy-win-deep);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--candy-win) 45%, transparent);
+}
+.trappe-dalle[data-verte] .trappe-porte__texte {
+  color: #ffffff;
+}
+/* Double battant : deux vantaux depuis le milieu, chacun sur sa charnière de côté. */
+.trappe-vantail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  display: none;
+}
+.trappe-vantail--g {
+  left: 0;
+  border-radius: 14px 0 0 14px;
+  transform-origin: 0 50%;
+}
+.trappe-vantail--d {
+  right: 0;
+  border-radius: 0 14px 14px 0;
+  transform-origin: 100% 50%;
+}
+.trappe-dalle[data-ouverte] .trappe-vantail {
+  display: block;
+  filter: brightness(0.45);
+  animation: trappe-battant 650ms cubic-bezier(0.55, 0, 0.7, 1.3) both;
+}
+.trappe-dalle[data-ouverte] .trappe-vantail--g {
+  transform: rotateY(80deg);
+}
+.trappe-dalle[data-ouverte] .trappe-vantail--d {
+  transform: rotateY(-80deg);
+}
+@keyframes trappe-battant {
+  from {
+    transform: rotateY(0deg);
+    filter: brightness(1);
+  }
+}
+.trappe-dalle[data-ouverte] .trappe-porte {
+  opacity: 0;
+}
+.trappe-clac {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  font-size: 3cqw;
+  color: var(--foreground);
+  opacity: 0;
+  scale: 0.6;
+  pointer-events: none;
+  transition:
+    opacity 160ms,
+    scale 260ms var(--royale-ressort);
+}
+.trappe-dalle[data-clac] .trappe-clac {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Les colonnes : une tuile par figure en lice, comme à la question. */
+.trappe-tuile {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.2cqw;
+  padding-top: 0.4cqw;
+  border-radius: 10px;
+  transition:
+    opacity 300ms,
+    filter 300ms;
+}
+.trappe-tuile[data-moi] {
+  box-shadow: inset 0 0 0 2px var(--candy-gold);
+}
+.trappe-tuile__figure {
+  line-height: 1;
+  transition: opacity 250ms;
+}
+.trappe-tuile[data-etat="vide"] .trappe-tuile__figure {
+  opacity: 0.22;
+}
+.trappe-tuile[data-etat="hors-jeu"] {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+.trappe-tuile__nom {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.95cqw;
+  font-weight: 800;
+  color: var(--muted-foreground);
+}
+.trappe-tuile__coeurs {
+  font-size: 0.9cqw;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  color: var(--candy-lose);
+}
+
+/* Les figures qui sortent des colonnes : un rond, et l'emoji de chacun dedans. */
+.trappe-boule {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  top: 0;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--foreground) 22%, var(--card)), var(--card));
+  border: 2px solid color-mix(in srgb, var(--foreground) 30%, transparent);
+  box-shadow: 0 0.25cqw 0.6cqw rgba(0, 0, 0, 0.45);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.trappe-boule[data-manette] {
+  border-color: var(--candy-gold);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--candy-gold) 45%, transparent),
+    0 0.25cqw 0.6cqw rgba(0, 0, 0, 0.45);
+}
+.trappe-boule[data-moi] {
+  z-index: 5;
+  border-color: #ffffff;
+  box-shadow:
+    0 0 0 3px #ffffff,
+    0 0 1.2cqw color-mix(in srgb, var(--candy-gold) 60%, transparent);
+}
+.trappe-boule[data-eteinte] {
+  filter: grayscale(1) brightness(0.7);
+}
+.trappe-boule[data-peur] .trappe-boule__figure {
+  animation: trappe-cligne 380ms steps(2) infinite;
+}
+@keyframes trappe-cligne {
+  50% {
+    filter: brightness(1.5) saturate(0.6);
+  }
+}
+.trappe-boule__figure {
+  line-height: 1;
+}
+.trappe-boule__onde {
+  position: absolute;
+  inset: -8%;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  opacity: 0;
+}
+
+/* Ce que disent les figures. */
+.trappe-bulle {
+  position: absolute;
+  z-index: 7;
+  left: 0;
+  top: 0;
+  padding: 0.25cqw 0.7cqw;
+  border-radius: 99px;
+  background: var(--foreground);
+  color: var(--candy-ink);
+  font-size: 1cqw;
+  font-weight: 900;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms;
+}
+.trappe-bulle[data-visible] {
+  opacity: 1;
+}
+
+/* Le mot de la fin, dit par une personne qui a eu juste. */
+.trappe-mot {
+  position: absolute;
+  z-index: 6;
+  top: 80%;
+  right: 4%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3cqw;
+  padding: 0.9cqw 1.3cqw;
+  border-radius: 16px;
+  background: var(--card);
+  border: 2px solid var(--candy-gold);
+  box-shadow: 0 0.5cqw 1.6cqw rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  translate: 0 1cqw;
+  transition:
+    opacity 300ms var(--royale-doux),
+    translate 420ms var(--royale-ressort);
+}
+.trappe-mot[data-visible] {
+  opacity: 1;
+  translate: 0 0;
+}
+.trappe-mot b {
+  font-size: 0.95cqw;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--candy-gold);
+}
+.trappe-mot span {
+  font-size: 1.45cqw;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--foreground);
+}
+@media (prefers-reduced-motion: reduce) {
+  .trappe-dalle[data-tremble],
+  .trappe-boule[data-peur] .trappe-boule__figure,
+  .trappe-dalle[data-ouverte] .trappe-vantail,
+  .trappe-titre[data-etape="verdict"] {
+    animation: none;
+  }
+  .trappe-annonce,
+  .trappe-clac,
+  .trappe-mot {
+    transition: none;
   }
 }
 
@@ -2866,15 +3156,6 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .royale-roulette-tuile,
-  .royale-roulette-tuile--gagne,
-  .royale-roulette-halo--arret,
-  .royale-roulette-liquide,
-  .royale-roulette-vague,
-  .royale-roulette-marque,
-  .royale-roulette-coche,
-  .royale-roulette-part,
-  .royale-roulette-titre,
   .royale-anneau-lent,
   .royale-fantome,
   .royale-secousse,

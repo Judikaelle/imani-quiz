@@ -20,7 +20,7 @@ import { TourDeQuestion } from "@/components/quiz/tour-de-question";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { ColonnesDeRoyale } from "@/components/royale/colonnes-de-royale";
 import { GrilleDeRoyale } from "@/components/royale/grille-de-royale";
-import { RevelationDeRoyale } from "@/components/royale/revelation-de-royale";
+import { TrappeDeRoyale } from "@/components/royale/trappe-de-royale";
 import { aLHeure, retard } from "@/components/royale/a-l-heure";
 import { PassageDeRoyale } from "@/components/royale/passage";
 import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
@@ -481,7 +481,7 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
              affirmerait une réponse que le serveur n'a pas reçue — dans ce mode,
              une vie. C'est pour ça que l'action est rendue TELLE QUELLE, sans
              `.catch` : le seul `catch` est celui de `TourDeQuestion`. */
-          repondre={(questionId, label, atMs) => repondreMultiAction(partieId, questionId, label, atMs)}
+          repondre={(questionId, label, atMs, entree) => repondreMultiAction(partieId, questionId, label, atMs, entree)}
           /* Jamais appelée : `sansCertitude` retire le panneau qui la
              déclenche, et la royale ne mise pas de certitude. */
           miser={() => {}}
@@ -514,11 +514,9 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   const sceneDeRevelation = (r: ResolutionDeTour): Couche => ({
     cle: `rev-${r.tour}`,
     contenu: (
-      <RevelationDeRoyale
-        solution={r.solution}
-        parChoix={r.parChoix}
-        monChoix={monSort?.choix ?? null}
-        repondants={r.sorts.filter((sort) => sort.aRepondu).length}
+      <TrappeDeRoyale
+        resolution={r}
+        monUsername={username}
         ordreAffiche={entreeEnMain?.ordre ?? null}
         departDansMs={revelationDansMs}
       />

@@ -1,77 +1,18 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { CADENCE_DU_BALAYAGE_MS, cadenceDuBalayage, DUREE_DE_REVELATION_MS } from "@/lib/multi/royale";
+import { CADENCE_DU_BALAYAGE_MS, cadenceDuBalayage } from "@/lib/multi/royale";
 import {
   ANNONCE_DEPART_MS,
   ANNONCE_MS,
   arriveeDuProjecteur,
-  BARRES_MS,
-  cycleDeRoulette,
-  ECART_DES_BARRES_MS,
   ecartDuSaut,
   gelDeSortie,
   instantDeResolution,
-  ordreDesBarres,
-  ordreDesTuiles,
-  PAS_DE_LA_ROULETTE_MS,
-  pasDeLaRoulette,
   poursuite,
   PROMOTION_MS,
-  ROULETTE_MS,
   SALUT_MS,
   salut,
 } from "./royale-scene";
-
-describe("la roulette", () => {
-  it("garde l'ordre de la question tel qu'il a été montré, et non la bonne réponse en tête", () => {
-    const tuiles = ordreDesTuiles(["Sahara", "Antarctique", "Gobi", "Arctique"], "Antarctique", { Antarctique: 7, Sahara: 3 });
-    assert.deepEqual(tuiles, ["Sahara", "Antarctique", "Gobi", "Arctique"]);
-  });
-
-  it("range par ordre alphabétique quand l'ordre montré manque, pour ne rien trahir", () => {
-    const tuiles = ordreDesTuiles(null, "Antarctique", { Sahara: 3, Antarctique: 7, Gobi: 1 });
-    assert.deepEqual(tuiles, ["Antarctique", "Gobi", "Sahara"]);
-    assert.deepEqual(ordreDesTuiles(null, "Zèbre", { Âne: 1 }), ["Âne", "Zèbre"]);
-  });
-
-  it("n'oublie ni la bonne réponse ni une proposition choisie absente de l'ordre montré", () => {
-    const tuiles = ordreDesTuiles(["A", "B"], "C", { D: 2 });
-    assert.deepEqual(tuiles, ["A", "B", "C", "D"]);
-  });
-
-  it("tourne dans le sens des aiguilles d'une montre sur deux colonnes", () => {
-    assert.deepEqual(cycleDeRoulette(4), [0, 1, 3, 2]);
-    assert.deepEqual(cycleDeRoulette(3), [0, 1, 2]);
-    assert.deepEqual(cycleDeRoulette(2), [0, 1]);
-    assert.deepEqual(cycleDeRoulette(6), [0, 1, 3, 5, 4, 2]);
-    assert.deepEqual(cycleDeRoulette(0), []);
-  });
-
-  it("s'arrête TOUJOURS sur la bonne réponse, où qu'elle soit", () => {
-    for (const n of [2, 3, 4, 5, 6]) {
-      for (let sol = 0; sol < n; sol++) {
-        const pas = pasDeLaRoulette(n, sol);
-        assert.equal(pas.at(-1)!.tuile, sol, `${n} tuiles, bonne réponse en ${sol}`);
-        assert.equal(pas.length, PAS_DE_LA_ROULETTE_MS.length);
-      }
-    }
-  });
-
-  it("ralentit comme une roue qui freine, et tient dans son 1,2 s", () => {
-    const ecarts = PAS_DE_LA_ROULETTE_MS.slice(1).map((ms, k) => ms - PAS_DE_LA_ROULETTE_MS[k]);
-    for (let k = 1; k < ecarts.length; k++) assert.ok(ecarts[k] >= ecarts[k - 1], "la roue accélère");
-    assert.equal(PAS_DE_LA_ROULETTE_MS.at(-1), ROULETTE_MS);
-  });
-
-  it("fait pousser la barre de la bonne réponse d'abord, puis les autres par nombre de voix", () => {
-    assert.deepEqual(ordreDesBarres(["S", "A", "G", "R"], "A", { A: 7, S: 3, R: 1, G: 0 }), ["A", "S", "R", "G"]);
-  });
-
-  it("laisse les barres finir avant la fin de la révélation", () => {
-    // Quatre tuiles, 700 ms de pousse chacune après leur départ décalé.
-    assert.ok(BARRES_MS + 3 * ECART_DES_BARRES_MS + 700 < DUREE_DE_REVELATION_MS);
-  });
-});
 
 describe("la poursuite", () => {
   const c = CADENCE_DU_BALAYAGE_MS;

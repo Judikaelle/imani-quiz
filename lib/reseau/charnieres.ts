@@ -21,12 +21,12 @@ import { DELAI_MAX_MS, delaiApres, demarrerSondage, estHorsLigne, estUnePanneDuS
  * pire, le plus long des deux. Ajoutés la marge (300 ms), la gigue maximale (2 699 ms, soit
  * `AVANCE_DU_MENEUR_MS` + `GIGUE_DE_CHARNIERE_MS` - 1) et l'écoulé le plus
  * négatif possible pendant le balayage et la lecture de l'énoncé (environ
- * -27 000 ms à cinquante joueurs — 1 600 ms de passage (`PASSAGE_D_ENTREE_MS`),
- * 4 600 ms de révélation de la bonne réponse (`DUREE_DE_REVELATION_MS`),
+ * -37 400 ms à cinquante joueurs — 1 600 ms de passage (`PASSAGE_D_ENTREE_MS`),
+ * 15 000 ms de révélation de la bonne réponse (`DUREE_DE_REVELATION_MS`, la trappe),
  * 12 600 ms de grille (8 000 ms de balayage au plancher de lisibilité, plus
  * `REPOS_APRES_BALAYAGE_MS` qui laisse la dernière chute finir et salue les
  * survivantes), et 8 200 ms de lecture plafonnée par `FRAPPE_MAX_MS`), le pire
- * cas atteint 179 999 ms. Le test
+ * cas atteint 190 399 ms. Le test
  * « garde le plafond au-dessus du pire délai légitime », dans
  * charnieres.test.ts, recompose ce nombre à partir de ces mêmes fonctions et
  * constantes — `BORNES.chrono.max` comprise — plutôt que de le coder en dur.
@@ -37,7 +37,7 @@ import { DELAI_MAX_MS, delaiApres, demarrerSondage, estHorsLigne, estUnePanneDuS
  * un `PASSAGE_D_ENTREE_MS` ou des constantes de frappe qui bougent la laisseraient verte pendant que le
  * chiffre écrit plus haut deviendrait faux, sans un mot — et une marge élargie
  * rend cette dérive silencieuse plus probable, pas moins. Un second test, canari
- * celui-là, épingle le même calcul à l'ÉGALITÉ (179 999 ms aujourd'hui) : lui
+ * celui-là, épingle le même calcul à l'ÉGALITÉ (190 399 ms aujourd'hui) : lui
  * seul rougit si l'une de ces constantes change, et c'est le signal qu'il faut
  * réécrire cette docstring à la main plutôt qu'un défaut à corriger dans le
  * code. Il a fait son travail trois fois de suite sur la refonte de la royale :
@@ -46,8 +46,9 @@ import { DELAI_MAX_MS, delaiApres, demarrerSondage, estHorsLigne, estUnePanneDuS
  * on l'a encore ralenti, 180 799 quand la roulette, la poursuite, le salut et
  * les passages ont pris leur temps, 90 799 quand le chrono a cessé de s'étirer,
  * 89 999 quand les passages ont perdu deux secondes et attendu d'être rouverts,
- * 179 999 quand les parties d'avant ont gardé leur chrono étiré — et c'est
- * chaque fois cette phrase-ci qu'il a fallu réécrire.
+ * 179 999 quand les parties d'avant ont gardé leur chrono étiré, 190 399 quand
+ * la trappe a remplacé la roulette — et c'est chaque fois cette phrase-ci qu'il
+ * a fallu réécrire.
  *
  * Quatre minutes laissent donc une marge d'une minute, sans
  * s'approcher de 2^31 - 1 ms (~24,8 jours), au-delà duquel `setTimeout` part
