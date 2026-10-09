@@ -198,23 +198,6 @@ export function tempsDeRoyale({
   return elapsedMs < 0 ? "lecture" : "reponse";
 }
 
-/**
- * Combien de personnes sont encore en lice À CET INSTANT du balayage.
- *
- * Le compteur d'en-tête sautait de cinquante à trente-huit sans qu'on voie la
- * différence — alors que c'est exactement l'information que le mode raconte.
- * Il suit maintenant le balayage : chaque figure qui tombe en retire une, au
- * moment où elle tombe.
- *
- * Seules comptent les sorties DE CE TOUR (`elimineIci`) et déjà révélées : qui
- * regardait déjà en entrant n'est pas dans le compte de départ, et le retirer
- * une seconde fois ferait descendre le nombre sous la vérité.
- */
-export function enLiceAuFilDuBalayage(figures: FigureDeRoyale[], enLiceAvant: number): number {
-  const tombees = figures.filter((f) => f.revelee && f.ligne.elimineIci).length;
-  return Math.max(0, enLiceAvant - tombees);
-}
-
 /** Une ligne de la grille d'avatars, qu'elle vienne d'une résolution ou de l'état vivant. */
 export interface LigneDeGrilleRoyale {
   username: string;
@@ -310,8 +293,9 @@ export interface FigureDeRoyale {
  * tableau par la grâce d'un `indexOf` qui rend -1, donc tous « déjà tombés »
  * avant que le balayage ne commence.
  *
- * `tombes` vient de `poursuite` (royale-scene.ts), qui le tient de l'horloge et jamais d'un
- * compteur d'intervalles.
+ * `tombes` vaut tout `ordre` dès que la résolution est en main : la trappe a
+ * ses propres données, et tout ce qui vient après montre l'état d'après
+ * (royale-play.tsx).
  */
 export function figuresDeRoyale(grille: LigneDeGrilleRoyale[], ordre: string[], tombes: number): FigureDeRoyale[] {
   const rangs = new Map(ordre.map((u, rang) => [u, rang]));
@@ -473,10 +457,9 @@ export interface AncreDeRoyale {
  * après que le chrono est parti, ou l'inverse.
  *
  * LE DÉCALAGE EST CALCULÉ COMME LE SERVEUR L'A CALCULÉ, TERME POUR TERME
- * (`dureeDuBalayage(ordre.length) + lectureDe(question)`, resolution.ts), avec
- * la cadence PAR DÉFAUT et non `resolution.cadenceMs` : c'est celle que le
- * serveur emploie dans cette formule, et lire l'autre champ ici les ferait
- * diverger en silence le jour où ils ne coïncideraient plus.
+ * (`dureeDuBalayage(ordre.length) + lectureDe(question)`, resolution.ts) :
+ * deux formules écrites chacune de son côté divergeraient en silence le jour
+ * où l'une bougerait.
  *
  * LA BRANCHE `fin` EST À PART, et c'est la seule exception. Il n'y a pas de
  * question suivante pour servir d'ancre : le serveur a daté `balayageElapsedMs`

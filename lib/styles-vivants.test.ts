@@ -12,9 +12,9 @@ import { describe, it } from "node:test";
  * comme du CSS vivant : retoucher `@keyframes royale-sortie` pour ralentir une
  * chute ne changeait rien à l'écran, la grille jouait `royale-sortie-lente`.
  *
- * Une animation se juge à ses utilisateurs et non à son nom : `royale-coche`
- * survit à la classe `.royale-coche`, parce que `.royale-roulette-coche` la
- * joue encore.
+ * Une animation se juge à ses utilisateurs et non à son nom : des
+ * `@keyframes` survivent à la classe qui portait leur nom tant qu'une autre
+ * classe les joue encore.
  */
 const RACINE = join(import.meta.dirname, "..");
 const CSS = readFileSync(join(RACINE, "app", "globals.css"), "utf8");

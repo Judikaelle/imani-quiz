@@ -41,13 +41,7 @@ import {
   PROFILS_DE_PASSAGE,
   revelationEnCours,
 } from "@/lib/multi/passages";
-import {
-  CADENCE_DU_BALAYAGE_MS,
-  DUREE_DE_REVELATION_MS,
-  dureeDuBalayage,
-  MARGE_DE_CHARNIERE_MS,
-  type RangDeRoyale,
-} from "@/lib/multi/royale";
+import { DUREE_DE_REVELATION_MS, dureeDuBalayage, MARGE_DE_CHARNIERE_MS, type RangDeRoyale } from "@/lib/multi/royale";
 import {
   ancreDeRoyale,
   deboutSiJePars,
@@ -67,7 +61,6 @@ import {
   tourDeRoyale,
   urlDeRoyale,
 } from "@/lib/multi/royale-ecran";
-import { poursuite } from "@/lib/multi/royale-scene";
 import { setPartieEnCours } from "@/lib/nav/partie";
 import { NAV_BACK } from "@/lib/nav/transition";
 import { useSondageAuxCharnieres } from "@/lib/reseau/charnieres";
@@ -77,12 +70,12 @@ import { useReglage } from "@/lib/use-reglage";
 /**
  * Le battement de l'horloge de la royale.
  *
- * Plus fin que les 250 ms du Multijoueur, et pour une raison précise : la
- * grille fait tomber un avatar toutes les 250 ms (`CADENCE_DU_BALAYAGE_MS`), et
- * échantillonner au même pas ferait tomber les figures par paquets irréguliers
- * selon la phase. Cent millisecondes laissent au pire un dixième de seconde
- * d'écart sur chaque chute, ce qui ne se voit pas — et restent dix fois moins
- * de rendus que le battement par défaut du crochet.
+ * Plus fin que les 250 ms du Multijoueur : les passages et les temps de la
+ * question (`tempsDeRoyale`) se lisent sur cette horloge, et un quart de
+ * seconde d'écart s'y verrait — un rideau qui s'ouvre en retard sur la
+ * question. Cent millisecondes laissent au pire un dixième de seconde, ce qui
+ * ne se voit pas, et restent dix fois moins de rendus que le battement par
+ * défaut du crochet. La trappe, elle, a sa propre boucle d'animation.
  */
 const PERIODE_DE_ROYALE_MS = 100;
 
@@ -246,19 +239,21 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   const [classementPose, setClassementPose] = useState(false);
   const elapsedMs = useHorlogePartagee(ancreMs, cle, classementPose ? null : PERIODE_DE_ROYALE_MS);
 
-  // La grille se joue sur CETTE horloge, jamais sur un compteur d'intervalles :
-  // au retour d'un onglet gelé, le premier claque sur le bon avatar, le second
-  // rejouerait tout le balayage en accéléré.
+  // La grille se joue sur CETTE horloge, jamais sur un compteur d'intervalles.
   //
   // `balayageElapsedMs = horloge + decalage` est l'inverse exact de la formule
   // qui le date dans resolution.ts — d'où une seule ancre pour les deux temps.
-  // Une figure se résout quand le projecteur de la poursuite la touche
-  // (`poursuite`) ; sans résolution en main, `ordre` est vide et tout le monde
-  // est révélé, ce qui est juste — il n'y a rien à révéler.
+  //
+  // TOUTES LES FIGURES SONT RÉSOLUES DÈS QUE LA RÉSOLUTION EST EN MAIN : la
+  // trappe montre qui tombe, avec ses propres données, et tout ce qui vient
+  // après — la grille, les colonnes de la question suivante — montre l'état
+  // d'après. Résoudre à l'ouverture de la grille ne suffisait pas : chez qui
+  // reçoit sa charge tôt, la trappe finit avant que l'horloge du serveur
+  // n'ouvre la grille, et le gradin montrait alors les éliminées, qui
+  // disparaissaient d'un coup à l'ouverture.
   const balayageElapsedMs = elapsedMs + decalageMs;
   const ordre = resolution?.ordre ?? AUCUN_ORDRE;
-  const cadenceMs = resolution?.cadenceMs ?? CADENCE_DU_BALAYAGE_MS;
-  const resolues = poursuite(balayageElapsedMs, ordre.length, cadenceMs).resolues;
+  const resolues = ordre.length;
   const figures = useMemo(() => figuresDeRoyale(table.grille, ordre, resolues), [table.grille, ordre, resolues]);
   const dureeBalayageMs = dureeDuBalayage(ordre.length);
 
@@ -534,9 +529,7 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
         repondants={r.sorts.filter((sort) => sort.aRepondu).length}
         enLiceAvant={r.ordre.length}
         enLiceApres={table.enLice}
-        ordre={r.ordre}
         balayageElapsedMs={balayageElapsedMs}
-        cadenceMs={cadenceMs}
       />
     ),
   });

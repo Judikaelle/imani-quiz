@@ -130,7 +130,7 @@ export function TourDeQuestion({
   signalement?: { mode: ModeDeSignalement; partieId: string };
   /**
    * Reçoit l'ordre dans lequel CET écran a mélangé les propositions. La
-   * révélation de la royale le reprend : la roulette tourne dans l'ordre que
+   * trappe de la royale le reprend : ses cases sont rangées dans l'ordre que
    * le joueur a encore en tête, et le mélange est propre à chaque appareil.
    */
   surOrdreDesChoix?: (questionId: string, ordre: string[]) => void;
