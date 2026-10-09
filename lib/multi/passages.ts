@@ -18,9 +18,9 @@
  *    lecture de la question commence.
  *
  * DANS LES DEUX SENS, L'ÉCRAN QUI ARRIVE NE DÉMARRE QU'UNE FOIS DÉCOUVERT. Il
- * est posé sous le passage à la bascule, immobile, et ne part — la roulette,
+ * est posé sous le passage à la bascule, immobile, et ne part — la trappe,
  * l'énoncé qui s'écrit — qu'à la fin de la réouverture (`ouvertMs`). Il
- * partait à la bascule : la roulette tournait sous le voile qui remontait,
+ * partait à la bascule : la roulette d'alors tournait sous le voile qui remontait,
  * l'énoncé s'écrivait dessous, et on en ratait la première seconde.
  *
  * Quatre façons de passer, au choix du joueur (lib/animations.ts). Ce ne sont

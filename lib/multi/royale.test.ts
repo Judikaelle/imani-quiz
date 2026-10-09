@@ -3,11 +3,9 @@ import { describe, it } from "node:test";
 import { DELAI_NORMAL_MS } from "@/lib/reseau/sondage";
 import { AVANCE_DE_SORTIE_MAX_MS } from "./passages";
 import { plafondDe } from "./regles";
-import { CHUTE_LENTE_MS, gelDeSortie, instantDeResolution } from "./royale-scene";
+import { SALUT_MS } from "./royale-scene";
 import {
   AVANCE_DU_MENEUR_MS,
-  cadenceDuBalayage,
-  CADENCE_DU_BALAYAGE_MS,
   CADENCE_DU_SALON_MS,
   classementRoyale,
   dureeDuBalayage,
@@ -17,10 +15,7 @@ import {
   GIGUE_DE_CHARNIERE_MS,
   MARGE_DE_CHARNIERE_MS,
   MARGE_ROYALE,
-  BUDGET_DU_BALAYAGE_MS,
-  CADENCE_MIN_DU_BALAYAGE_MS,
   perdentUneVie,
-  PLAFOND_DU_BALAYAGE_MS,
   REPOS_APRES_BALAYAGE_MS,
   prochainDelaiDeRoyale,
   questionCloseRoyale,
@@ -163,94 +158,28 @@ describe("quand aller chercher d'autres questions", () => {
   });
 });
 
-describe("la cadence du balayage", () => {
-  it("garde les 420 ms tant que le total tient sous la borne", () => {
-    // Dix-neuf figures à 420 ms font 7,98 s : c'est le dernier effectif qui
-    // n'a rien à comprimer. Le projecteur de la poursuite a besoin de ce pas
-    // pour arriver sur chacune, s'y poser et geler une sortie.
-    assert.equal(CADENCE_DU_BALAYAGE_MS, 420);
-    assert.equal(cadenceDuBalayage(1), CADENCE_DU_BALAYAGE_MS);
-    assert.equal(cadenceDuBalayage(12), CADENCE_DU_BALAYAGE_MS);
-    assert.equal(cadenceDuBalayage(19), CADENCE_DU_BALAYAGE_MS);
+describe("la durée de la grille", () => {
+  it("ne dure que le salut des survivantes : la trappe a déjà montré qui tombe", () => {
+    // La grille balayait les figures une par une sous un projecteur, jusqu'à
+    // huit secondes à cinquante, pour révéler des chutes que la trappe venait
+    // de montrer. Le gradin s'ouvre maintenant résolu, quel que soit l'effectif.
+    for (const n of [1, 5, 19, 20, 50]) assert.equal(dureeDuBalayage(n), REPOS_APRES_BALAYAGE_MS, `${n} figures`);
+    assert.equal(dureeDuBalayage(50), 4_600);
   });
 
-  it("comprime au-delà, et l'arrondi va vers le bas", () => {
-    // 8000/25 = 320 ; 8000/21 = 380,95… : arrondi au-dessus, le produit
-    // repasserait le budget.
-    assert.equal(cadenceDuBalayage(25), 320);
-    assert.equal(cadenceDuBalayage(21), 380);
-  });
-
-  it("ne descend jamais sous le plancher de lisibilité", () => {
-    // À cinquante, le budget de huit secondes tombe pile sur le plancher ;
-    // au-delà — un effectif qu'on ne sert pas, mais que la fonction accepte —
-    // le plancher tient et le balayage déborde plutôt que de devenir illisible.
-    assert.equal(cadenceDuBalayage(50), CADENCE_MIN_DU_BALAYAGE_MS);
-    assert.equal(cadenceDuBalayage(100), CADENCE_MIN_DU_BALAYAGE_MS);
-    assert.ok(cadenceDuBalayage(100) > Math.floor(BUDGET_DU_BALAYAGE_MS / 100));
-  });
-
-  it("ne laisse jamais le balayage dépasser son plafond, à aucun effectif", () => {
-    for (let n = 1; n <= plafondDe("royale"); n++) {
-      const total = cadenceDuBalayage(n) * n;
-      assert.ok(total <= PLAFOND_DU_BALAYAGE_MS, `${n} figures donnent ${total} ms`);
-    }
-  });
-
-  it("rend toujours une cadence utilisable, même sur les effectifs qui n'en demandent pas", () => {
-    // Zéro est un cas RÉEL : une royale peut finir sans personne debout. Une
-    // division par zéro rendrait Infinity, et une cadence nulle ferait tomber
-    // toutes les figures au même instant.
-    assert.equal(cadenceDuBalayage(0), CADENCE_DU_BALAYAGE_MS);
-    assert.equal(cadenceDuBalayage(-3), CADENCE_DU_BALAYAGE_MS);
-    assert.ok(cadenceDuBalayage(10_000) >= 1, "une cadence ne descend jamais sous la milliseconde");
-  });
-
-  it("tronque l'effectif au lieu de calculer la borne sur une fraction", () => {
-    assert.equal(cadenceDuBalayage(22.7), cadenceDuBalayage(22));
-  });
-});
-
-describe("la durée du balayage", () => {
-  it("compte un pas par avatar, plus le repos qui laisse finir la dernière chute", () => {
-    // LA CHUTE D'UNE FIGURE DURE PLUS LONGTEMPS QUE SA CASE. À cinquante, sa
-    // case valait 80 ms pour une chute de 1 400 ms : la grille était démontée
-    // au milieu du mouvement qu'elle venait de déclencher.
-    assert.equal(dureeDuBalayage(50), 50 * cadenceDuBalayage(50) + REPOS_APRES_BALAYAGE_MS);
-    assert.equal(dureeDuBalayage(50), 12_600);
-  });
-
-  it("garde le pas d'avant sur les effectifs qui tiennent sous le budget", () => {
-    assert.equal(cadenceDuBalayage(5), CADENCE_DU_BALAYAGE_MS);
-    assert.equal(cadenceDuBalayage(16), CADENCE_DU_BALAYAGE_MS);
-    assert.equal(dureeDuBalayage(5), 2_100 + REPOS_APRES_BALAYAGE_MS);
-  });
-
-  it("raccourcit d'elle-même à mesure que le champ se vide", () => {
-    assert.ok(dureeDuBalayage(5) < dureeDuBalayage(50));
-  });
-
-  it("ne rend jamais de durée négative, ni de repos sans personne à balayer", () => {
+  it("ne rend jamais de durée négative, ni de grille sans personne à y montrer", () => {
     // Le nombre vient d'une liste : une liste vide est un cas réel, pas une
-    // faute d'appel — une royale peut se finir sans personne debout. Et sans
-    // figure, il n'y a aucune chute à laisser finir : pas de repos non plus.
+    // faute d'appel — une royale peut se finir sans personne debout.
     assert.equal(dureeDuBalayage(0), 0);
     assert.equal(dureeDuBalayage(-3), 0);
   });
 
-  it("laisse toujours la dernière chute finir avant que le passage ne ferme la grille", () => {
-    // L'invariante qui répare le défaut : la dernière figure touchée gèle,
-    // puis tombe au ralenti (CHUTE_LENTE_MS) ; le passage de sortie se ferme
-    // une durée entière avant la fin de la grille. La chute doit finir avant.
-    //
-    // Ce test comparait `dureeDuBalayage(n) - n * cadence` à
-    // REPOS_APRES_BALAYAGE_MS, c'est-à-dire le repos à lui-même : il ne
-    // pouvait pas échouer, et une chute allongée aurait été coupée en silence.
+  it("laisse le salut finir avant que le passage ne ferme la grille", () => {
+    // Le passage de sortie se ferme une durée entière avant la fin de la
+    // grille : la promotion des survivantes doit être jouée avant.
     for (let n = 1; n <= plafondDe("royale"); n++) {
-      const c = cadenceDuBalayage(n);
-      const finDeLaChute = instantDeResolution(n - 1, c) + gelDeSortie(c) + CHUTE_LENTE_MS;
       const passageFerme = dureeDuBalayage(n) - AVANCE_DE_SORTIE_MAX_MS;
-      assert.ok(finDeLaChute <= passageFerme, `à ${n} figures, la dernière chute finit à ${finDeLaChute} ms, le passage ferme à ${passageFerme} ms`);
+      assert.ok(SALUT_MS <= passageFerme, `à ${n} figures, le salut finit à ${SALUT_MS} ms, le passage ferme à ${passageFerme} ms`);
     }
   });
 });

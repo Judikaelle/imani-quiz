@@ -146,7 +146,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.55.0",
     date: "2026-10-09",
-    heure: "20:49",
+    heure: "21:21",
     pousseur: "Pierre",
     title: "La trappe du Battle Royale",
     entries: [
@@ -156,7 +156,7 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "changement",
-        text: "La scène remplace la roulette de la bonne réponse, **et dure quinze secondes au lieu de quatre et demie**&nbsp;: une partie de royale s’allonge d’autant à chaque question.",
+        text: "La scène remplace la roulette de la bonne réponse, **et la grille d’après ne rejoue plus les chutes une par une**&nbsp;: le gradin s’ouvre déjà résolu, le cœur qu’on vient de perdre s’y brise, et il salue les survivantes. Entre deux questions, il faut maintenant vingt et une secondes quel que soit le nombre de joueurs&nbsp;: six de plus qu’avant à dix, deux de plus à cinquante.",
       },
       {
         kind: "ajout",
