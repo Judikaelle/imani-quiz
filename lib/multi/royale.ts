@@ -374,27 +374,31 @@ export const REPOS_APRES_BALAYAGE_MS = 4_600;
  * Le temps que la bonne réponse reste à l'écran, entre la fin d'une question et
  * la grille.
  *
- * QUATRE SECONDES SIX depuis la roulette : 1,2 s de suspense, pendant lequel
- * les tuiles s'allument tour à tour, puis la vague verte, puis les barres et
- * leurs compteurs, et le temps de lire la répartition. À 3,2 s, tout était dit
- * dès l'arrivée et le reste était de la lecture.
+ * QUINZE SECONDES, CELLES DE LA TRAPPE (lib/multi/trappe.ts, octobre 2026) :
+ * chaque figure sort de sa colonne et rejoue sa sélection (3,6 s pour la
+ * question entière), l'annonce, les trappes des mauvaises réponses qui
+ * s'ouvrent l'une après l'autre et les chutes, le vert, puis le mot de la fin
+ * dit par une personne qui a eu juste (4,6 s pour le lire), et le retour dans
+ * les colonnes. Un test de trappe.test.ts garde que la plus longue des scènes —
+ * cinquante figures, quatre propositions, toutes les cases pleines, un mot —
+ * tient dans cette durée.
+ *
+ * Elle remplace la roulette du 29 septembre 2026 (4,6 s) : les tuiles qui
+ * s'allumaient tour à tour, la vague verte, les barres.
  *
  * LA ROYALE ÉTAIT LE SEUL MODE SANS RÉVÉLATION : l'Entraînement corrige sur
  * place, le Duel et le Multijoueur ont leur projecteur, et ici le seul verdict
  * était un cœur en moins. `solution` et `parChoix` voyageaient dans chaque
  * charge de charnière sans qu'aucun composant ne les lise.
  *
- * DEUX SECONDES SIX, ET PAS UNE DE MOINS. À 1 100 ms, cette fenêtre était plus
- * courte que le décalage avec lequel un non-meneur reçoit sa charge — 700 à
- * 2 700 ms, voir `gigueDeCharniere` : deux joueurs sur trois ne voyaient donc
- * JAMAIS la révélation, et arrivaient directement au milieu du balayage.
- *
- * C'est ce qui l'a fait passer CÔTÉ CLIENT : elle part à l'arrivée de la charge
- * chez chacun, et non sur l'horloge du serveur. Ce que le serveur réserve ici
- * n'est donc plus une fenêtre mais un BUDGET — la place pour qu'elle tienne
- * sans mordre sur la grille de qui la reçoit à l'heure.
+ * ELLE PART CÔTÉ CLIENT, à l'arrivée de la charge chez chacun, et non sur
+ * l'horloge du serveur : à 1 100 ms, la fenêtre d'alors était plus courte que
+ * le décalage avec lequel un non-meneur reçoit sa charge — 700 à 2 700 ms, voir
+ * `gigueDeCharniere` —, et deux joueurs sur trois ne la voyaient JAMAIS. Ce que
+ * le serveur réserve ici n'est donc pas une fenêtre mais un BUDGET — la place
+ * pour qu'elle tienne sans mordre sur la grille de qui la reçoit à l'heure.
  */
-export const DUREE_DE_REVELATION_MS = 4_600;
+export const DUREE_DE_REVELATION_MS = 15_000;
 
 /**
  * Ce que le serveur réserve, EN PLUS de la révélation, pour le passage qui

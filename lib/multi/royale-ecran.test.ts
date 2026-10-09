@@ -54,6 +54,10 @@ function resolutionMinimale(overrides: Partial<ResolutionDeTour> = {}): Resoluti
     questionId: "q1",
     meneur: "pierre",
     solution: "Paris",
+    enonce: "Quelle est la capitale de la France ?",
+    propositions: ["Paris", "Lyon", "Marseille", "Lille"],
+    chronoMs: 15_000,
+    motDeLaFin: null,
     parChoix: {},
     sorts: [],
     ordre: [],
@@ -172,6 +176,7 @@ describe("ligneDeGrilleRoyale", () => {
       elimineIci: false,
       spectateur: true,
       abandonne: false,
+      trajet: [],
     };
     const ligne = ligneDeGrilleRoyale(spectateur);
     assert.deepEqual(ligne, {
@@ -199,6 +204,7 @@ describe("ligneDeGrilleRoyale", () => {
       elimineIci: true,
       spectateur: false,
       abandonne: false,
+      trajet: [],
     };
     const ligne = ligneDeGrilleRoyale(vientDeTomber);
     assert.equal(ligne.elimineIci, true);
@@ -244,6 +250,7 @@ describe("ligneDeGrilleRoyale", () => {
       elimineIci: false,
       spectateur: false,
       abandonne: false,
+      trajet: [],
     };
     const joueurActif: JoueurVu = {
       username: "b",
@@ -306,6 +313,7 @@ function sort(overrides: Partial<SortDeJoueur> & { username: string }): SortDeJo
     elimineIci: false,
     spectateur: false,
     abandonne: false,
+    trajet: [],
     ...overrides,
   };
 }

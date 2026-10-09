@@ -16,6 +16,7 @@ import type { ModeDeSignalement } from "@/lib/signalements/regles";
 import { BadgeDeSaignee, SangDeLaBarre, VignetteDeSaignee } from "@/components/quiz/saignee";
 import { couchesDeSaignee, SAIGNEE_PAR_DEFAUT } from "@/lib/animations";
 import { etatDeSaignee } from "@/lib/duel/saignee-ecran";
+import { type EntreeDeSaisie, entreeDuClic } from "@/lib/multi/trajet";
 import { readSaignee } from "@/lib/settings";
 import { useReglage } from "@/lib/use-reglage";
 
@@ -81,8 +82,11 @@ export function TourDeQuestion({
    * Envoie la proposition. Un rejet retire la tuile peinte : le serveur n'a
    * rien reçu. Une résolution à `false` aussi : il l'a reçue et ne l'a pas
    * retenue — voir repondreMulti.
+   *
+   * `entree` dit ce qui a choisi : souris, doigt, clavier ou manette. Seule la
+   * royale s'en sert, pour rejouer le trajet de chacun à la révélation.
    */
-  repondre: (questionId: string, label: string, atMs: number) => Promise<unknown>;
+  repondre: (questionId: string, label: string, atMs: number, entree: EntreeDeSaisie) => Promise<unknown>;
   /** Envoie la certitude. L'appelant s'occupe de son échec. */
   miser: (questionId: string, value: Confidence, atMs: number) => void;
   playFx: (sound: DuelSound, volume?: number) => void;
@@ -206,7 +210,7 @@ export function TourDeQuestion({
   // your mind costs speed rather than being free — the timestamp sent with
   // each change is the one that counts.
   const recordAnswer = useCallback(
-    (label: string, tone: DuelSound = "pick") => {
+    (label: string, tone: DuelSound = "pick", entree: EntreeDeSaisie = "clavier") => {
       if (!question || answeringRef.current) return;
       answeringRef.current = true;
       // Le temps est mesuré ici, à l'instant du clic, et annoncé au serveur
@@ -222,7 +226,7 @@ export function TourDeQuestion({
       // noterait rien.
       const retirer = () =>
         setPick((prec) => (prec?.questionId === question.id && prec.label === label ? null : prec));
-      repondre(question.id, label, answeredAtMs)
+      repondre(question.id, label, answeredAtMs, entree)
         .then((retenue) => {
           // Le serveur a répondu qu'il ne retenait pas ce clic — trop tard, le
           // plus souvent, dans la dernière demi-seconde. Ce n'est pas une
@@ -261,7 +265,8 @@ export function TourDeQuestion({
   );
 
   const handleAnswer = useCallback(
-    (choice: string, index: number) => recordAnswer(choice, PICK_TONES[index % PICK_TONES.length]),
+    (choice: string, index: number, entree: EntreeDeSaisie) =>
+      recordAnswer(choice, PICK_TONES[index % PICK_TONES.length], entree),
     [recordAnswer],
   );
   const handleFreeAnswer = useCallback(() => {
@@ -462,7 +467,9 @@ export function TourDeQuestion({
                   key={choice}
                   type="button"
                   disabled={locked}
-                  onClick={() => handleAnswer(choice, i)}
+                  onClick={(e) =>
+                    handleAnswer(choice, i, entreeDuClic({ isTrusted: e.isTrusted, detail: e.detail, pointerType: (e.nativeEvent as PointerEvent).pointerType }))
+                  }
                   // Points d'accroche des parcours de bout en bout : le
                   // libellé d'une proposition change à chaque question, et
                   // s'accrocher aux classes ferait casser les tests à la

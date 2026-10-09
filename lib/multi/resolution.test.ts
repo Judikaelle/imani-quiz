@@ -21,6 +21,7 @@ import {
   TOLERANCE_D_ARRIVEE_MS,
 } from "./royale";
 import { creerPartie, lancerPartie, quitterPartie, rejoindrePartie } from "./salle";
+import { motDeLaFin } from "./trappe";
 
 const HOTE = "demo:Pierre|aaa111";
 const INVITE = "demo:Tony|bbb222";
@@ -166,6 +167,51 @@ describe("la résolution d'un tour", () => {
       r.balayageElapsedMs > -(avantLaGrille + 1_000) && r.balayageElapsedMs <= -avantLaGrille + 1,
       `le balayage est daté à ${r.balayageElapsedMs} ms, hors de la fenêtre de révélation attendue`,
     );
+  });
+
+  it("porte de quoi jouer la trappe : les trajets, les propositions, l'énoncé, le chrono et le mot de la fin", async () => {
+    // La scène rejoue la sélection de chacun puis fait dire le mot de la fin :
+    // sans ces champs, elle ne saurait que la réponse finale, et ni le texte
+    // des cases ni l'astuce ne seraient à l'écran d'un joueur arrivé en route.
+    const { id } = await royale(3);
+    await fixerLesDeuxPremieres(id);
+    const q = (await getQuestionsByIds([COURTE])).get(COURTE)!;
+    // Un trajet écrit par repondreMulti : deux pas à la manette.
+    await db
+      .insert(partieReponse)
+      .values({
+        partieId: id,
+        username: HOTE,
+        questionId: COURTE,
+        correct: false,
+        choice: "Sydney",
+        answeredAtMs: 2_000,
+        confidence: null,
+        trajet: [
+          { choix: "Melbourne", ms: 800, entree: "manette" },
+          { choix: "Sydney", ms: 2_000, entree: "manette" },
+        ],
+      })
+      .run();
+    // Une ligne sans trajet — un bot, une réponse d'avant la colonne.
+    await repondre(id, COURTE, INVITE, true, "Canberra");
+    await reculer(id, (await limiteDe(id)) + 1_000);
+
+    const lu = await lireResolution(id, HOTE, 0);
+    if (lu.quoi !== "resolution") return assert.fail(`attendu une résolution, reçu ${lu.quoi}`);
+    const r = lu.resolution;
+    const sort = (u: string) => r.sorts.find((s) => s.username === u)!;
+    assert.deepEqual(sort(HOTE).trajet, [
+      { choix: "Melbourne", ms: 800, entree: "manette" },
+      { choix: "Sydney", ms: 2_000, entree: "manette" },
+    ]);
+    assert.deepEqual(sort(INVITE).trajet, [{ choix: "Canberra", ms: 500, entree: "souris" }]);
+    assert.deepEqual(sort(TIERS).trajet, [], "le silence a un trajet");
+    assert.deepEqual(r.propositions, q.choices);
+    assert.equal(r.enonce, q.question);
+    assert.equal(r.chronoMs, (await lirePartie(id)).timerSeconds * 1000);
+    assert.ok(r.motDeLaFin, "la question de démonstration a une explication : le mot de la fin manque");
+    assert.deepEqual(r.motDeLaFin, motDeLaFin(q));
   });
 
   it("met en scène qui vient de tomber, et laisse gris qui était déjà tombé", async () => {

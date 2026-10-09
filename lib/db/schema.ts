@@ -646,6 +646,16 @@ export const partieReponse = sqliteTable(
     confidence: text("confidence", { enum: ["low", "unsure", "medium", "high", "certain"] }),
     answeredAtMs: integer("answered_at_ms").notNull(),
     stakedAtMs: integer("staked_at_ms"),
+    /**
+     * Royale seulement : chaque case choisie, avec son instant et ce qui l'a
+     * choisie — souris, doigt, clavier, manette (lib/multi/trajet.ts). La
+     * scène de la trappe le rejoue au moment de dire la bonne réponse.
+     *
+     * Facultative, et lue par `trajetDeSort`, qui retombe sur la réponse
+     * retenue quand elle manque : les lignes d'avant la colonne, celles des
+     * bots, qui écrivent sans passer par `repondreMulti`.
+     */
+    trajet: text("trajet", { mode: "json" }).$type<unknown>(),
     createdAt: integer("created_at", { mode: "timestamp" })
       .notNull()
       .default(sql`(unixepoch())`),

@@ -27,6 +27,7 @@ import {
   survivants,
 } from "@/lib/multi/royale";
 import { joueursDe, membreDe, partiePourJoueur } from "@/lib/multi/salle";
+import { estEntreeDeSaisie, MAX_PAS_DE_TRAJET, type PasDeTrajet } from "@/lib/multi/trajet";
 import { choixRecevable } from "@/lib/quiz/choix";
 import { type Confidence, estConfiance } from "@/lib/quiz/confidence";
 import { answerMatches } from "@/lib/quiz/match";
@@ -54,6 +55,8 @@ export async function repondreMulti(
   questionId: string,
   choice: string,
   annonceMs?: number,
+  /** Ce qui a choisi la case, pour le trajet d'une royale (lib/multi/trajet.ts). */
+  entree?: unknown,
 ): Promise<boolean> {
   // L'HEURE D'ARRIVÉE, AVANT TOUTE LECTURE. Lue après la partie, le membre et
   // le contenu — qui va à la base sur une instance froide —, elle comptait ces
@@ -110,12 +113,27 @@ export async function repondreMulti(
     question.mode === "qcm" ? choice === question.answer : answerMatches(choice, question.answer, question.acceptedAnswers);
   const answeredAtMs = Math.min(tempsRetenu(annonceMs, elapsedMs), limitMs);
 
+  // LE TRAJET, ROYALE SEULEMENT : chaque case choisie s'ajoute au bout, avec
+  // son instant — celui qu'on retient pour la réponse — et ce qui l'a choisie.
+  // La scène de la trappe le rejoue au moment de dire la bonne réponse.
+  //
+  // Ajouté par SQLite dans la même écriture, et non relu puis réécrit : deux
+  // clics rapprochés se croiseraient, et l'un effacerait l'autre. Passé la
+  // borne, le trajet ne s'allonge plus ; la réponse, elle, se met toujours à
+  // jour — c'est elle qui compte.
+  const royale = p.modeDeJeu === "royale";
+  const pas: PasDeTrajet = { choix: choice, ms: answeredAtMs, entree: estEntreeDeSaisie(entree) ? entree : "souris" };
+  const pasEnJson = JSON.stringify(pas);
+  const trajetAllonge = sql`case when json_array_length(coalesce(${partieReponse.trajet}, '[]')) >= ${MAX_PAS_DE_TRAJET}
+    then ${partieReponse.trajet}
+    else json_insert(coalesce(${partieReponse.trajet}, '[]'), '$[#]', json(${pasEnJson})) end`;
+
   await db
     .insert(partieReponse)
-    .values({ partieId, username, questionId, correct, choice, answeredAtMs, confidence: null })
+    .values({ partieId, username, questionId, correct, choice, answeredAtMs, confidence: null, trajet: royale ? [pas] : null })
     .onConflictDoUpdate({
       target: [partieReponse.partieId, partieReponse.username, partieReponse.questionId],
-      set: { correct, choice, answeredAtMs },
+      set: royale ? { correct, choice, answeredAtMs, trajet: trajetAllonge } : { correct, choice, answeredAtMs },
       setWhere: isNull(partieReponse.confidence),
     })
     .run();

@@ -1,0 +1,1 @@
+ALTER TABLE `partie_reponse` ADD `trajet` text;
