@@ -1,7 +1,7 @@
 /**
- * Les trois scènes du Battle Royale entre deux questions, hors React : la
- * roulette de la bonne réponse, la poursuite du balayage, le salut des
- * survivantes.
+ * Les scènes du Battle Royale entre deux questions, hors React : la poursuite
+ * du balayage, le salut des survivantes. La bonne réponse, elle, se dit par la
+ * trappe (lib/multi/trappe.ts), qui a remplacé la roulette en octobre 2026.
  *
  * Toutes jouées sur des horloges qu'on sait déjà lire — le départ de la
  * révélation, l'avancement du balayage servi par le serveur —, jamais sur un
@@ -11,84 +11,6 @@
  *
  * Les durées viennent des maquettes du 29 septembre 2026.
  */
-
-/* ---------------------------------------------------------------------------
-   LA ROULETTE
-   --------------------------------------------------------------------------- */
-
-/** Le suspense : les tuiles s'allument tour à tour, de plus en plus lentement. */
-export const ROULETTE_MS = 1_200;
-/** Les instants où la lumière change de tuile — une roue qui freine. Le dernier tombe sur la bonne. */
-export const PAS_DE_LA_ROULETTE_MS = [0, 70, 145, 230, 330, 450, 590, 750, 940, 1_200] as const;
-/** Le titre passe de « Et la bonne réponse est… » à « La bonne réponse ». */
-export const TITRE_DE_VERDICT_MS = 1_250;
-/** Les fausses s'éteignent. */
-export const EXTINCTION_MS = 1_300;
-/** La bonne passe au vert : la vague monte, la coche se trace. */
-export const VAGUE_MS = 1_350;
-/** Les barres poussent, une par tuile, et leurs compteurs défilent. */
-export const BARRES_MS = 2_100;
-export const ECART_DES_BARRES_MS = 120;
-
-/**
- * L'ordre des tuiles de la révélation.
- *
- * CELUI DE LA QUESTION, que les joueuses et joueurs ont encore en tête — tel
- * que CET écran l'a montré, mélange compris. L'ordre d'avant rangeait la bonne
- * réponse en premier : il la trahirait avant que la roulette ne s'arrête.
- *
- * Quand l'ordre affiché n'est pas connu — une partie rejointe en route, une
- * question à réponse libre —, l'ordre alphabétique : il ne dit rien de la
- * bonne réponse, et il est le même pour tout le monde.
- *
- * La bonne réponse et toute proposition choisie par quelqu'un y figurent
- * toujours, même absentes de l'ordre affiché.
- */
-export function ordreDesTuiles(affiche: readonly string[] | null, solution: string, parChoix: Record<string, number>): string[] {
-  const connues = affiche && affiche.length > 0 ? [...affiche] : [];
-  const manquantes = [solution, ...Object.keys(parChoix)].filter((c) => !connues.includes(c));
-  if (connues.length === 0) return [...new Set(manquantes)].sort((a, b) => a.localeCompare(b, "fr"));
-  return [...connues, ...new Set(manquantes)];
-}
-
-/**
- * Le tour que fait la lumière sur une grille de deux colonnes : dans le sens
- * des aiguilles d'une montre, par le bord.
- *
- * La rangée du haut de gauche à droite, la colonne de droite en descendant,
- * puis la colonne de gauche en remontant. À quatre tuiles : 0, 1, 3, 2.
- */
-export function cycleDeRoulette(n: number): number[] {
-  if (n <= 0) return [];
-  const droite: number[] = [];
-  const gauche: number[] = [];
-  for (let i = 1; i < n; i++) (i % 2 === 1 ? droite : gauche).push(i);
-  return [0, ...droite, ...gauche.reverse()];
-}
-
-/**
- * Quelle tuile est allumée à chaque pas de la roulette.
- *
- * Le départ est calculé pour que le DERNIER pas tombe sur la bonne réponse :
- * la roue a l'air de chercher, mais elle sait où elle s'arrête.
- */
-export function pasDeLaRoulette(n: number, indexSolution: number): { ms: number; tuile: number }[] {
-  const cycle = cycleDeRoulette(n);
-  if (cycle.length === 0) return [];
-  const derniere = PAS_DE_LA_ROULETTE_MS.length - 1;
-  const position = Math.max(0, cycle.indexOf(indexSolution));
-  const depart = (((position - derniere) % cycle.length) + cycle.length) % cycle.length;
-  return PAS_DE_LA_ROULETTE_MS.map((ms, k) => ({ ms, tuile: cycle[(depart + k) % cycle.length] }));
-}
-
-/**
- * L'ordre dans lequel les barres poussent : la bonne d'abord, puis les autres
- * de la plus choisie à la moins choisie.
- */
-export function ordreDesBarres(tuiles: readonly string[], solution: string, parChoix: Record<string, number>): string[] {
-  const autres = tuiles.filter((t) => t !== solution).sort((a, b) => (parChoix[b] ?? 0) - (parChoix[a] ?? 0));
-  return tuiles.includes(solution) ? [solution, ...autres] : autres;
-}
 
 /* ---------------------------------------------------------------------------
    LA POURSUITE

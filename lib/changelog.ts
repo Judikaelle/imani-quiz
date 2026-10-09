@@ -144,6 +144,27 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.55.0",
+    date: "2026-10-09",
+    heure: "20:49",
+    pousseur: "Pierre",
+    title: "La trappe du Battle Royale",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Au Battle Royale, la bonne réponse se dit maintenant par la trappe.** Chaque figure sort de sa colonne et rejoue sa sélection comme elle s’est faite&nbsp;: en courbe et en clics à la souris, en sauts de case en case à la manette, changements d’avis compris. Puis «&nbsp;Et la bonne réponse est…&nbsp;», et les trappes des mauvaises réponses s’ouvrent l’une après l’autre, deux vantaux depuis le milieu, la case la plus pleine en dernier&nbsp;: qui s’y tenait tombe, et son cœur se vide dans sa colonne. Au vert, les figures sur leur dernière vie soufflent. Enfin une personne qui a eu juste s’avance et dit l’astuce de la question, ou à défaut son information complémentaire.",
+      },
+      {
+        kind: "changement",
+        text: "La scène remplace la roulette de la bonne réponse, **et dure quinze secondes au lieu de quatre et demie**&nbsp;: une partie de royale s’allonge d’autant à chaque question.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **chaque réponse de royale garde son trajet** — les cases choisies, leur instant, et ce qui les a choisies (souris, doigt, clavier ou manette). Une colonne de plus dans la base de jeu, à migrer avant de servir.",
+      },
+    ],
+  },
+  {
     version: "0.54.24",
     date: "2026-10-08",
     heure: "17:36",

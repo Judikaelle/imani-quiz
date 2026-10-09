@@ -14,6 +14,7 @@ import { etatDePartiePourLecteur } from "./etat";
 import { arbitrerPartie, miserMulti, repondreMulti } from "./jeu";
 import { MULTI_MAX_JOUEURS, plafondDe } from "./regles";
 import { dureeDuBalayage, REPLI_D_ARBITRAGE_ROYALE_MS, TOLERANCE_D_ARRIVEE_MS } from "./royale";
+import { MAX_PAS_DE_TRAJET } from "./trajet";
 import { creerPartie, lancerPartie, membreDe, quitterPartie, rejoindreDernierePartie, rejoindrePartie } from "./salle";
 
 /**
@@ -488,6 +489,59 @@ describe("repondreMulti — ce que le serveur retient, et quand", () => {
     const { id, questionId } = await royaleLancee(3);
     assert.equal(await repondreMulti(id, HOTE, questionId, "Abonnez-vous à ma chaîne"), false);
     assert.equal(await reponseDe(id, HOTE), undefined, "un texte inventé a été écrit en base");
+  });
+});
+
+describe("repondreMulti — le trajet d'une réponse de royale", () => {
+  const propositions = async (questionId: string) => (await getQuestionsByIds([questionId])).get(questionId)!.choices!;
+
+  it("garde chaque case choisie, dans l'ordre, avec ce qui l'a choisie", async () => {
+    // La scène de la trappe rejoue la sélection de chacun : sans ces pas, elle
+    // ne saurait que la réponse finale, et un changement d'avis ne se verrait
+    // pas.
+    const { id, questionId } = await royaleLancee(3);
+    const [a, b] = await propositions(questionId);
+    await repondreMulti(id, HOTE, questionId, a, 400, "souris");
+    await repondreMulti(id, HOTE, questionId, b, 700, "manette");
+    const ligne = await reponseDe(id, HOTE);
+    assert.equal(ligne?.choice, b);
+    assert.deepEqual(
+      (ligne?.trajet as { choix: string; entree: string }[]).map((p) => [p.choix, p.entree]),
+      [
+        [a, "souris"],
+        [b, "manette"],
+      ],
+    );
+  });
+
+  it("date chaque pas comme la réponse : le temps retenu, pas celui qu'annonce l'écran", async () => {
+    const { id, questionId } = await royaleLancee(3);
+    const [a] = await propositions(questionId);
+    await repondreMulti(id, HOTE, questionId, a, 400, "clavier");
+    const ligne = await reponseDe(id, HOTE);
+    assert.deepEqual(ligne?.trajet, [{ choix: a, ms: ligne?.answeredAtMs, entree: "clavier" }]);
+  });
+
+  it("une entrée inconnue est écrite comme une souris — le trajet ne garde que ce que la scène sait rejouer", async () => {
+    const { id, questionId } = await royaleLancee(3);
+    const [a] = await propositions(questionId);
+    await repondreMulti(id, HOTE, questionId, a, 400, "<script>");
+    assert.equal((await reponseDe(id, HOTE))?.trajet && ((await reponseDe(id, HOTE))!.trajet as { entree: string }[])[0].entree, "souris");
+  });
+
+  it("cesse d'allonger le trajet passé la borne, mais met toujours la réponse à jour", async () => {
+    const { id, questionId } = await royaleLancee(3);
+    const [a, b] = await propositions(questionId);
+    for (let i = 0; i < MAX_PAS_DE_TRAJET + 3; i++) await repondreMulti(id, HOTE, questionId, i % 2 ? b : a, 100 + i, "souris");
+    const ligne = await reponseDe(id, HOTE);
+    assert.equal((ligne?.trajet as unknown[]).length, MAX_PAS_DE_TRAJET);
+    assert.equal(ligne?.choice, (MAX_PAS_DE_TRAJET + 2) % 2 ? b : a);
+  });
+
+  it("n'écrit pas de trajet hors royale : seule sa scène le rejoue", async () => {
+    const { id, questionId } = await partieLancee();
+    await repondreMulti(id, HOTE, questionId, await unChoix(questionId), 400, "souris");
+    assert.equal((await reponseDe(id, HOTE))?.trajet ?? null, null);
   });
 });
 

@@ -58,8 +58,11 @@ export async function repondreMultiAction(
   questionId: string,
   choice: string,
   annonceMs?: number,
+  // Souris, doigt, clavier ou manette : le trajet d'une royale le garde. Le
+  // serveur écrit « souris » pour tout ce qu'il ne reconnaît pas.
+  entree?: string,
 ): Promise<boolean> {
-  return repondreMulti(partieId, await requireUsername(), questionId, choice, annonceMs);
+  return repondreMulti(partieId, await requireUsername(), questionId, choice, annonceMs, entree);
 }
 
 export async function miserMultiAction(partieId: string, questionId: string, confidence: Confidence, annonceMs?: number) {

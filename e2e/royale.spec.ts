@@ -188,6 +188,15 @@ test("une royale s'ouvre, s'assoit à dix, se lance et rend son classement", asy
   // ne la doit pas au tirage.
   await repondreEnRoyale(page, "B");
 
+  // LA BONNE RÉPONSE SE DIT PAR LA TRAPPE. Notre figure sort de sa colonne et
+  // rejoue notre sélection, puis les trappes des mauvaises réponses s'ouvrent
+  // — la nôtre comprise, puisque « B » est faux.
+  const trappe = page.locator("[data-trappe-scene]");
+  await expect(trappe).toBeVisible({ timeout: 60_000 });
+  await expect(trappe.locator('[data-trappe-boule="pierre"]')).toBeAttached();
+  await expect(trappe.locator("[data-trappe-dalle][data-mien]")).toHaveAttribute("data-ouverte", "", { timeout: 20_000 });
+  await expect(trappe.locator("[data-trappe-dalle][data-juste]")).toHaveAttribute("data-verte", "", { timeout: 10_000 });
+
   // La royale va au bout sans nous. Le classement porte les dix, et notre sortie
   // est datée de la question où elle a eu lieu.
   await expect(page.getByRole("heading", { name: /Fin de la royale|Victoire/ })).toBeVisible({ timeout: 180_000 });
