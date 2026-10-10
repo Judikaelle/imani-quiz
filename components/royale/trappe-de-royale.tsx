@@ -43,9 +43,9 @@ import {
  * depuis le milieu : « Clac ! ». Qui s'y tenait tombe, et son cœur se vide
  * dans sa colonne. Au vert, la bonne case s'allume, les figures sur leur
  * dernière vie soufflent. Une personne qui a eu juste vient se tenir en bas,
- * sous les propositions, et dit le mot de la fin — l'astuce, ou l'information
- * complémentaire — pendant que la question reste à l'écran ; puis chacune
- * rentre dans sa colonne.
+ * sous les propositions, et dit le mot de la fin — l'information
+ * complémentaire, puis l'astuce — pendant que la question reste à l'écran ;
+ * puis chacune rentre dans sa colonne.
  *
  * ELLE AVAIT SA SCÈNE À ELLE, de 16 sur 11, plus petite que la question et
  * dessinée autrement ; Pierre a demandé le 10 octobre 2026 que la réponse ait
@@ -286,9 +286,21 @@ export function TrappeDeRoyale({
               <span className="trappe-mot__tribune" data-trappe-tribune="" aria-hidden="true">
                 💡
               </span>
+              {/* L'information d'abord, puis l'astuce la rejoint, comme dans
+                  la maquette : l'une dit pourquoi, l'autre fait retenir. */}
               <div className="trappe-mot__bulle candy-card">
-                <b>{resolution.motDeLaFin.quoi === "astuce" ? "Pour s'en souvenir" : "Le savais-tu ?"}</b>
-                <span>{resolution.motDeLaFin.texte}</span>
+                {resolution.motDeLaFin.info && (
+                  <p className="trappe-mot__part">
+                    <b>Le savais-tu ?</b>
+                    <span>{resolution.motDeLaFin.info}</span>
+                  </p>
+                )}
+                {resolution.motDeLaFin.astuce && (
+                  <p className="trappe-mot__part trappe-mot__astuce" data-trappe-astuce="">
+                    <b>Pour s&apos;en souvenir</b>
+                    <span>{resolution.motDeLaFin.astuce}</span>
+                  </p>
+                )}
               </div>
             </div>
           )}
@@ -385,6 +397,7 @@ function peintreDe(racine: HTMLElement, plan: PlanDeTrappe): (t: number) => void
   const titre = racine.querySelector<HTMLElement>("[data-titre-revelation]");
   const annonce = racine.querySelector<HTMLElement>(".trappe-annonce");
   const mot = racine.querySelector<HTMLElement>("[data-trappe-mot]");
+  const astuce = racine.querySelector<HTMLElement>("[data-trappe-astuce]");
   const ecrire = (el: HTMLElement | Element | null | undefined, cle: string, valeur: string | null) => {
     if (!el) return;
     if (valeur === null) {
@@ -463,5 +476,6 @@ function peintreDe(racine: HTMLElement, plan: PlanDeTrappe): (t: number) => void
     texte(titre, etape === "verdict" ? "La bonne réponse" : etape === "annonce" ? "Et la bonne réponse est…" : "Qui a choisi quoi ?");
     ecrire(annonce, "data-visible", t >= tAnnonce && t < tAnnonce + ANNONCE_MS ? "" : null);
     ecrire(mot, "data-visible", tMot && t >= tMot.de && t < tMot.a + 300 ? "" : null);
+    ecrire(astuce, "data-visible", tMot?.astuce != null && t >= tMot.astuce ? "" : null);
   };
 }

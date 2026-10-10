@@ -144,6 +144,27 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.55.3",
+    date: "2026-10-10",
+    heure: "17:13",
+    pousseur: "Pierre",
+    title: "Le savais-tu, puis l’astuce",
+    entries: [
+      {
+        kind: "changement",
+        text: "**À la fin de la trappe, la figure qui a eu juste dit l’explication, puis l’astuce**, comme dans la maquette&nbsp;: «&nbsp;Le savais-tu&nbsp;?&nbsp;» d’abord, puis «&nbsp;Pour s’en souvenir&nbsp;» la rejoint dans la même bulle, en doré. Elle ne disait que l’astuce, et l’explication seulement à défaut. La trappe dure trois secondes de plus pour les lire&nbsp;: vingt et une secondes entre deux questions.",
+      },
+      {
+        kind: "changement",
+        text: "**Les astuces des 1&nbsp;150 questions vérifiées ont été revues**, lots 1 à 23&nbsp;: une astuce doit faire retrouver la réponse — un son, une étymologie, un nombre, une image —, pas redire l’explication. 570 restent, ramenées à leur crochet («&nbsp;BES se cache dans béBÉS&nbsp;», «&nbsp;Pavlov, ça bave&nbsp;»)&nbsp;; 580 qui n’étaient qu’une explication sont retirées, et 321 explications reprennent le fait qu’elles portaient. En ligne depuis le 10 octobre.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **Debug › Corpus ne compte plus une question vérifiée sans astuce comme un défaut**. C’est désormais un choix, quand il n’existe pas de vraie astuce&nbsp;; le filtre reste là pour les retrouver.",
+      },
+    ],
+  },
+  {
     version: "0.55.2",
     date: "2026-10-10",
     heure: "12:39",

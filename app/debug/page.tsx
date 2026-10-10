@@ -207,11 +207,9 @@ export default async function DebugPage({
                   <Chiffre valeur={corpus.avecNiveau} quoi="avec niveau" ton="var(--candy-magic)" />
                   <Chiffre valeur={corpus.avecAstuce} quoi="avec astuce" ton="var(--candy-gold)" />
                   <Chiffre valeur={corpus.avecExplication} quoi="avec explication" />
-                  <Chiffre
-                    valeur={corpus.verifieesSansAstuce}
-                    quoi="vérifiées sans astuce"
-                    ton={corpus.verifieesSansAstuce > 0 ? "var(--candy-lose)" : "var(--candy-win)"}
-                  />
+                  {/* Sans couleur d'alerte : une astuce vide est voulue quand il
+                      n'existe pas de vraie astuce (passe du 10 octobre 2026). */}
+                  <Chiffre valeur={corpus.verifieesSansAstuce} quoi="vérifiées sans astuce" />
                 </div>
               </section>
 
