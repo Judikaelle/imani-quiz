@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { reducedMotion } from "@/components/quiz/use-count-up";
 import { ColonnesDeRoyale } from "@/components/royale/colonnes-de-royale";
 import { JaugeDeRoyale } from "@/components/royale/jauge-de-royale";
@@ -12,11 +12,13 @@ import {
   ANNONCE_MS,
   capaciteDeTrappe,
   comptesA,
+  diametreDeFoule,
   type EntreeDeTrappe,
   FIN_DU_REJEU_MS,
   type GeometrieDeTrappe,
   maSelectionA,
   type PlanDeTrappe,
+  placesDeFoule,
   planDeTrappe,
   poseA,
   SORTIE_MS,
@@ -40,16 +42,19 @@ import {
  * plancher des mauvaises réponses s'ouvre l'une après l'autre, deux vantaux
  * depuis le milieu : « Clac ! ». Qui s'y tenait tombe, et son cœur se vide
  * dans sa colonne. Au vert, la bonne case s'allume, les figures sur leur
- * dernière vie soufflent. Une personne qui a eu juste vient dire le mot de la
- * fin — l'astuce, ou l'information complémentaire —, puis chacune rentre dans
- * sa colonne.
+ * dernière vie soufflent. Une personne qui a eu juste vient se tenir en bas,
+ * sous les propositions, et dit le mot de la fin — l'astuce, ou l'information
+ * complémentaire — pendant que la question reste à l'écran ; puis chacune
+ * rentre dans sa colonne.
  *
  * ELLE AVAIT SA SCÈNE À ELLE, de 16 sur 11, plus petite que la question et
  * dessinée autrement ; Pierre a demandé le 10 octobre 2026 que la réponse ait
  * le même dessin et la même taille que la question. Les classes de la carte,
  * de la grille et des propositions sont donc celles de `TourDeQuestion`, et
- * chaque proposition gagne seulement, sous son texte, le plancher où la foule
- * se tient — c'est lui qui s'ouvre.
+ * chaque proposition gagne, sous son texte, le plancher où la foule se tient
+ * — c'est lui qui s'ouvre. Les cases gardent la hauteur de la trappe d'avant,
+ * que Pierre a redemandée le même jour : la foule y tient sur plusieurs
+ * rangées, à la taille de figure d'alors (`diametreDeFoule`).
  *
  * ---------------------------------------------------------------------------
  * COMMENT C'EST PEINT
@@ -207,7 +212,6 @@ export function TrappeDeRoyale({
       data-royale-revelation=""
       data-trappe-scene=""
       className="trappe-scene relative"
-      style={{ "--trappe-d": diametreDesFigures(capacite), "--trappe-rangs": rangsDeLaFoule(capacite) } as CSSProperties}
     >
       <ColonnesDeRoyale figures={figures} monUsername={monUsername} palier={palier}>
         {/* Les classes de `TourDeQuestion`, une à une : la réponse a le dessin
@@ -235,39 +239,23 @@ export function TrappeDeRoyale({
               <div data-trappe-chrono="" className="h-full rounded-full" style={{ width: "100%", background: "var(--candy-p1)" }} />
             </div>
           </div>
-          {/* Le mot de la fin se pose SUR la carte, à la fin : sous les
-              propositions, il tombait hors de l'écran dès que la question
-              était longue. */}
-          <div className="relative mb-5">
-            <div className="candy-card px-8 py-7">
-              {resolution.image && (
-                // eslint-disable-next-line @next/next/no-img-element -- remote illustration (Wikimedia), not an optimizable local asset
-                <img
-                  src={resolution.image}
-                  alt=""
-                  className="mb-3 max-h-48 w-auto rounded-xl border-[3px] border-foreground/15 object-contain"
-                />
-              )}
-              <p className={`break-words font-extrabold leading-snug ${tailleDEnonce(enonce)}`}>{enonce}</p>
-            </div>
-            {resolution.motDeLaFin && (
-              <div className="trappe-mot candy-card" data-trappe-mot="">
-                <span className="trappe-mot__tribune" data-trappe-tribune="" aria-hidden="true">
-                  💡
-                </span>
-                <div className="flex min-w-0 flex-col gap-1">
-                  <b>{resolution.motDeLaFin.quoi === "astuce" ? "Pour s'en souvenir" : "Le savais-tu ?"}</b>
-                  <span>{resolution.motDeLaFin.texte}</span>
-                </div>
-              </div>
+          <div className="candy-card mb-5 px-8 py-7">
+            {resolution.image && (
+              // eslint-disable-next-line @next/next/no-img-element -- remote illustration (Wikimedia), not an optimizable local asset
+              <img
+                src={resolution.image}
+                alt=""
+                className="mb-3 max-h-48 w-auto rounded-xl border-[3px] border-foreground/15 object-contain"
+              />
             )}
+            <p className={`break-words font-extrabold leading-snug ${tailleDEnonce(enonce)}`}>{enonce}</p>
           </div>
 
           <div className="relative mb-5 grid gap-3 sm:grid-cols-2">
             {entree.propositions.map((label, i) => (
               <div
                 key={label}
-                className={`trappe-dalle candy-btn block w-full break-words bg-card px-6 pb-2.5 pt-5 text-left ${tailleDeProposition(label)}`}
+                className={`trappe-dalle candy-btn flex w-full flex-col break-words bg-card px-6 pb-4 pt-5 text-left ${tailleDeProposition(label)}`}
                 data-trappe-dalle={i}
                 data-proposition-revelee={label}
                 data-juste={label === solution ? "" : undefined}
@@ -281,8 +269,6 @@ export function TrappeDeRoyale({
                   <div className="trappe-trou" />
                   <div className="trappe-vantail trappe-vantail--g" />
                   <div className="trappe-vantail trappe-vantail--d" />
-                  {/* Invisible : de quoi lire, en pixels, le diamètre des figures. */}
-                  <span className="trappe-place" data-trappe-place="" />
                   <span className="trappe-clac candy-title">Clac !</span>
                 </div>
               </div>
@@ -292,6 +278,20 @@ export function TrappeDeRoyale({
             </span>
           </div>
 
+          {/* Le mot de la fin, EN BAS, dans l'espace que laissent les
+              propositions : la question reste à l'écran au-dessus. La place
+              est tenue dès le départ — rien ne saute quand il arrive. */}
+          {resolution.motDeLaFin && (
+            <div className="trappe-mot" data-trappe-mot="">
+              <span className="trappe-mot__tribune" data-trappe-tribune="" aria-hidden="true">
+                💡
+              </span>
+              <div className="trappe-mot__bulle candy-card">
+                <b>{resolution.motDeLaFin.quoi === "astuce" ? "Pour s'en souvenir" : "Le savais-tu ?"}</b>
+                <span>{resolution.motDeLaFin.texte}</span>
+              </div>
+            </div>
+          )}
           <span className="sr-only">La bonne réponse est {solution}.</span>
         </div>
       </ColonnesDeRoyale>
@@ -323,45 +323,15 @@ export function TrappeDeRoyale({
 }
 
 /**
- * Le diamètre des figures sur les cases, selon la case la plus pleine : trois
- * figures se voient de loin, trente tiennent encore sous leur proposition.
+ * Le plus grand diamètre d'une figure sur les cases, en rem : celui de la
+ * trappe d'avant quand elles sont peu, plus petit à mesure que la case la plus
+ * pleine se remplit. La mesure peut le réduire encore (`diametreDeFoule`).
  */
-function diametreDesFigures(capacite: number): string {
-  if (capacite <= 6) return "2.2rem";
-  if (capacite <= 16) return "1.9rem";
-  return "1.6rem";
-}
-
-/**
- * La foule tient sur UNE rangée, qui se serre : chaque rangée de plus allonge
- * toutes les propositions, et l'écran de la question n'a pas cette hauteur à
- * donner. Deux au-delà de douze figures sur une case, sans quoi elles ne
- * seraient plus qu'une tache.
- */
-function rangsDeLaFoule(capacite: number): number {
-  return capacite > 12 ? 2 : 1;
-}
-
-/**
- * Les places d'un plancher, la première arrivée à gauche : côte à côte tant
- * qu'elles tiennent, puis serrées jusqu'à se chevaucher — une foule. Centrées,
- * pour qu'une figure seule soit au milieu de sa case.
- */
-function placesDuPlancher(plancher: { x: number; y: number; w: number; h: number }, capacite: number, d: number, rangs: number) {
-  const parRangee = Math.max(1, Math.ceil(capacite / rangs));
-  const marge = d * 0.2;
-  const libre = Math.max(0, plancher.w - 2 * marge - d);
-  const pas = parRangee > 1 ? Math.min(d * 1.12, libre / (parRangee - 1)) : 0;
-  const largeur = d + pas * (parRangee - 1);
-  const x0 = plancher.x + (plancher.w - largeur) / 2 + d / 2;
-  const hauteurDesRangs = rangs > 1 ? (plancher.h - 2 * marge - d) / (rangs - 1) : 0;
-  return Array.from({ length: capacite }, (_, k) => {
-    const rang = Math.floor(k / parRangee);
-    return {
-      x: x0 + (k % parRangee) * pas,
-      y: rangs > 1 ? plancher.y + marge + d / 2 + rang * hauteurDesRangs : plancher.y + plancher.h / 2,
-    };
-  });
+function plafondDesFigures(capacite: number): number {
+  if (capacite <= 4) return 3.2;
+  if (capacite <= 8) return 2.8;
+  if (capacite <= 14) return 2.4;
+  return 2;
 }
 
 /**
@@ -375,13 +345,12 @@ function mesurer(racine: HTMLElement, capacite: number): GeometrieDeTrappe {
   const o = racine.getBoundingClientRect();
   const rect = (r: DOMRect) => ({ x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height });
   const centre = (r: DOMRect) => ({ x: r.left - o.left + r.width / 2, y: r.top - o.top + r.height / 2 });
-  const unePlace = racine.querySelector<HTMLElement>("[data-trappe-place]")?.getBoundingClientRect();
-  const diametre = unePlace && unePlace.width > 0 ? unePlace.width : 34;
-  const rangs = rangsDeLaFoule(capacite);
-  const cases = Array.from(racine.querySelectorAll<HTMLElement>("[data-trappe-plancher]")).map((el) => {
-    const plancher = rect(el.getBoundingClientRect());
-    return { plancher, places: placesDuPlancher(plancher, capacite, diametre, rangs) };
-  });
+  const planchers = Array.from(racine.querySelectorAll<HTMLElement>("[data-trappe-plancher]")).map((el) =>
+    rect(el.getBoundingClientRect()),
+  );
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const diametre = diametreDeFoule(planchers, capacite, plafondDesFigures(capacite) * rem);
+  const cases = planchers.map((plancher) => ({ plancher, places: placesDeFoule(plancher, capacite, diametre) }));
   const maisons: GeometrieDeTrappe["maisons"] = {};
   for (const el of racine.querySelectorAll<HTMLElement>("[data-figure]")) {
     const nom = el.dataset.figure;
@@ -426,6 +395,7 @@ function peintreDe(racine: HTMLElement, plan: PlanDeTrappe): (t: number) => void
     if (el && el.textContent !== valeur) el.textContent = valeur;
   };
   const D = plan.diametre;
+  racine.style.setProperty("--trappe-d", `${D}px`);
   for (const boule of boules.values()) boule.style.width = `${D}px`;
 
   return (t) => {

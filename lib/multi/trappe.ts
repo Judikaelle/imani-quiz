@@ -160,6 +160,44 @@ export interface GeometrieDeTrappe {
 
 const centreDe = (r: Rect): Point => ({ x: r.x + r.w / 2, y: r.y + r.h / 2 });
 
+/** Le quadrillage qui donne la plus grande case à `capacite` figures dans ce plancher. */
+function grilleDeFoule(plancher: Rect, capacite: number): { colonnes: number; rangees: number; cote: number } {
+  const c = Math.max(1, Math.trunc(capacite));
+  let meilleur = { colonnes: 1, rangees: c, cote: 0 };
+  for (let colonnes = 1; colonnes <= c; colonnes++) {
+    const rangees = Math.ceil(c / colonnes);
+    const cote = Math.min(plancher.w / colonnes, plancher.h / rangees);
+    if (cote > meilleur.cote) meilleur = { colonnes, rangees, cote };
+  }
+  return meilleur;
+}
+
+/**
+ * Le diamètre des figures sur les cases : le plus grand qui fasse tenir la
+ * case la plus pleine dans le plus petit des planchers, sans que deux figures
+ * se recouvrent, et jamais plus que `plafond` — trois figures n'ont pas à
+ * remplir leur case.
+ */
+export function diametreDeFoule(planchers: readonly Rect[], capacite: number, plafond: number): number {
+  const cotes = planchers.map((r) => grilleDeFoule(r, capacite).cote * 0.9);
+  return Math.max(1, Math.min(plafond, ...cotes));
+}
+
+/**
+ * Les places d'un plancher, rangée par rangée depuis le haut — les premiers
+ * arrivés devant —, serrées autour du centre plutôt qu'étalées aux bords.
+ */
+export function placesDeFoule(plancher: Rect, capacite: number, diametre: number): Point[] {
+  const { colonnes, rangees, cote } = grilleDeFoule(plancher, capacite);
+  const cellule = Math.max(diametre, Math.min(cote, diametre * 1.18));
+  const x0 = plancher.x + (plancher.w - colonnes * cellule) / 2;
+  const y0 = plancher.y + (plancher.h - rangees * cellule) / 2;
+  return Array.from({ length: Math.max(1, Math.trunc(capacite)) }, (_, k) => ({
+    x: x0 + ((k % colonnes) + 0.5) * cellule,
+    y: y0 + (Math.floor(k / colonnes) + 0.5) * cellule,
+  }));
+}
+
 /**
  * Deux cases voisines pour la croix directionnelle : côte à côte sur une même
  * rangée, ou l'une au-dessus de l'autre dans une même colonne, sans case entre

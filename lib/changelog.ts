@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.55.2",
+    date: "2026-10-10",
+    heure: "12:39",
+    pousseur: "Pierre",
+    title: "Les cases de la trappe à leur taille",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Au Battle Royale, les cases de la trappe retrouvent leur taille**, celle de la trappe d’avant&nbsp;: la foule s’y tient sur plusieurs rangées, et les figures sont aussi grosses qu’alors. Le reste de l’écran garde le dessin et la taille de la question.",
+      },
+      {
+        kind: "changement",
+        text: "**Le mot de la fin se dit en bas**, sous les propositions&nbsp;: la figure qui a eu juste vient s’y tenir, l’astuce sort d’elle dans une bulle, et la question reste à l’écran au-dessus.",
+      },
+    ],
+  },
+  {
     version: "0.55.1",
     date: "2026-10-10",
     heure: "11:31",
