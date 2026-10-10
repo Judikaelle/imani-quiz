@@ -2183,6 +2183,9 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
    plus, on regarde. */
 .trappe-dalle {
   position: relative;
+  /* La taille des cases de la trappe d'avant, qui suivait la hauteur de
+     l'écran : la foule a de quoi s'y tenir, et la chute de quoi se voir. */
+  min-height: clamp(9.5rem, 22vh, 13rem);
   cursor: default;
   transition:
     background-color 350ms,
@@ -2265,10 +2268,9 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
    foule — autant que la case la plus pleine en demande. */
 .trappe-plancher {
   position: relative;
-  margin-top: 0.4rem;
-  /* Une rangée de figures, deux au-delà de douze sur une case : chaque
-     rangée de plus allonge toutes les propositions. */
-  height: calc(var(--trappe-d) * (0.3 + 0.75 * var(--trappe-rangs, 1)) + 0.5rem);
+  flex: 1;
+  min-height: 3.5rem;
+  margin-top: 0.6rem;
   border-radius: 1.1rem;
   perspective: 600px;
 }
@@ -2327,16 +2329,6 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
     transform: rotateY(0deg);
     filter: brightness(1);
   }
-}
-/* Invisible : ce que le composant lit pour connaître, en pixels, le diamètre
-   des figures. Les places se calculent sur le plancher mesuré. */
-.trappe-place {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: var(--trappe-d);
-  aspect-ratio: 1;
-  visibility: hidden;
 }
 .trappe-clac {
   position: absolute;
@@ -2413,50 +2405,66 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   }
 }
 
-/* Le mot de la fin, dit par une personne qui a eu juste : il se pose SUR la
-   carte de l'énoncé — sous les propositions, il tombait hors de l'écran dès
-   que la question était longue —, et elle vient se tenir sur la tribune, à
-   gauche de son texte. Sans personne qui ait eu juste, une ampoule l'y
-   remplace. */
+/* Le mot de la fin, dit par une personne qui a eu juste : en bas, dans
+   l'espace que laissent les propositions — la question reste à l'écran —, elle
+   vient se tenir sur la tribune, et son texte sort d'elle comme une bulle.
+   Sans personne qui ait eu juste, une ampoule l'y remplace. La place est tenue
+   dès le départ : rien ne saute quand il arrive. */
 .trappe-mot {
-  position: absolute;
-  /* Sous le calque des figures : l'orateur vient se tenir dessus. */
-  z-index: 10;
-  inset: 0 0 auto 0;
-  min-height: 100%;
   display: flex;
   align-items: center;
   gap: 1.1rem;
-  padding: 1.2rem 1.6rem;
-  border-color: var(--candy-gold);
   opacity: 0;
-  scale: 0.97;
-  pointer-events: none;
+  translate: 0 0.75rem;
   transition:
     opacity 300ms var(--royale-doux),
-    scale 420ms var(--royale-ressort);
+    translate 420ms var(--royale-ressort);
 }
 .trappe-mot[data-visible] {
   opacity: 1;
-  scale: 1;
+  translate: 0 0;
 }
 .trappe-mot__tribune {
   flex: none;
   display: grid;
   place-items: center;
-  width: 3.6rem;
+  width: 4.4rem;
   aspect-ratio: 1;
-  font-size: 2rem;
+  font-size: 2.4rem;
   line-height: 1;
 }
-.trappe-mot b {
+.trappe-mot__bulle {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.9rem 1.3rem;
+  border-color: var(--candy-gold);
+}
+/* La pointe de la bulle, vers celle qui parle. */
+.trappe-mot__bulle::before {
+  content: "";
+  position: absolute;
+  left: -0.7rem;
+  top: 50%;
+  width: 1.1rem;
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  rotate: 45deg;
+  background: var(--card);
+  border-left: 3px solid var(--candy-gold);
+  border-bottom: 3px solid var(--candy-gold);
+}
+.trappe-mot__bulle b {
   font-size: 0.7rem;
   font-weight: 900;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--candy-gold);
 }
-.trappe-mot span {
+.trappe-mot__bulle span {
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.35;
