@@ -5,11 +5,13 @@ import type { SortDeJoueur } from "./resolution";
 import {
   capaciteDeTrappe,
   casesVoisines,
+  diametreDeFoule,
   type EntreeDeTrappe,
   FIN_DU_REJEU_MS,
   type GeometrieDeTrappe,
   motDeLaFin,
   planDeTrappe as planSur,
+  placesDeFoule,
   poseA,
   type Rect,
   tuileA,
@@ -311,6 +313,39 @@ describe("la géométrie mesurée", () => {
     assert.equal(casesVoisines(2, 1, telephone), true);
     assert.equal(casesVoisines(0, 2, telephone), false);
     assert.equal(casesVoisines(0, 0, telephone), false);
+  });
+
+  it("range une case pleine dans son plancher sans que deux figures se recouvrent", () => {
+    const planchers = [
+      { x: 0, y: 0, w: 260, h: 110 },
+      { x: 300, y: 0, w: 260, h: 140 },
+    ];
+    for (const capacite of [1, 3, 7, 23, 48]) {
+      const d = diametreDeFoule(planchers, capacite, 52);
+      assert.ok(d <= 52, `capacité ${capacite} : le plafond n'est pas tenu`);
+      for (const plancher of planchers) {
+        const places = placesDeFoule(plancher, capacite, d);
+        assert.equal(places.length, capacite);
+        for (const p of places) {
+          const dedans =
+            p.x - d / 2 >= plancher.x - 0.01 &&
+            p.x + d / 2 <= plancher.x + plancher.w + 0.01 &&
+            p.y - d / 2 >= plancher.y - 0.01 &&
+            p.y + d / 2 <= plancher.y + plancher.h + 0.01;
+          assert.ok(dedans, `capacité ${capacite} : une figure déborde de son plancher`);
+        }
+        for (let i = 0; i < places.length; i++)
+          for (let j = i + 1; j < places.length; j++)
+            assert.ok(Math.hypot(places[i].x - places[j].x, places[i].y - places[j].y) >= d - 0.01, `capacité ${capacite} : ${i} et ${j} se recouvrent`);
+      }
+    }
+  });
+
+  it("donne aux figures la taille de la trappe d'avant quand elles sont peu, sans dépasser le plafond", () => {
+    // Trois figures dans une case de 300 sur 120 : elles se voient de loin.
+    assert.equal(diametreDeFoule([{ x: 0, y: 0, w: 300, h: 120 }], 3, 50), 50);
+    // Quarante : elles rapetissent pour tenir.
+    assert.ok(diametreDeFoule([{ x: 0, y: 0, w: 300, h: 120 }], 40, 50) < 30);
   });
 
   it("ne réserve que ce que la case la plus pleine demande, parmi celles en jeu", () => {
