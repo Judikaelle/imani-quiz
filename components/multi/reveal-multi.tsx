@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, useEffect, useMemo, useRef } from "react";
+import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { avatarEmoji } from "@/lib/duel/avatars";
@@ -17,6 +17,7 @@ import {
 } from "@/lib/multi/reveal";
 import { CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
 import { REGLAGE_ACTIF } from "@/lib/reveal/reglage";
+import { readRevealMultiAuto, writeRevealMultiAuto } from "@/lib/settings";
 import { Pelable } from "@/components/stickers/pelable";
 import { useConnu } from "@/components/stickers/planche";
 
@@ -90,20 +91,23 @@ export function RevealMulti({
     }
   });
 
-  // Le meneur enchaîne tout seul après une pause ; les autres ne prennent la
-  // main que si le meneur ne le fait plus (voir peutMenerLeReveal).
+  // Le meneur enchaîne tout seul après une pause — sauf s'il a coupé « Auto »,
+  // et c'est alors son clic qui avance ; les autres ne prennent la main que si
+  // le meneur ne le fait plus (voir peutMenerLeReveal).
   const jeMene = etat.meneur === username;
+  const [auto, setAuto] = useState(readRevealMultiAuto);
   const demande = useRef(-1);
   useEffect(() => {
     // Une question absente du récapitulatif — retirée du contenu depuis —
     // n'a rien à montrer : on passe, plutôt que de laisser un écran vide que
     // personne ne ferait avancer.
+    if (frise && jeMene && !auto) return;
     const seuil = !frise ? 0 : jeMene ? frise.fin + PAUSE_APRES_LA_QUESTION_MS : REPLI_DU_REVEAL_MS + 1_000;
     if (!frise && !jeMene) return;
     if (elapsed < seuil || demande.current === index) return;
     demande.current = index;
     onAvancer(index);
-  }, [elapsed, frise, jeMene, index, onAvancer]);
+  }, [elapsed, frise, jeMene, auto, index, onAvancer]);
 
   if (!ligne || !histoire || !frise || !mouvements) return null;
 
@@ -185,15 +189,43 @@ export function RevealMulti({
 
       <div className="mt-8 flex flex-col items-center gap-2 text-center">
         {jeMene ? (
-          <button
-            type="button"
-            data-gamepad-default=""
-            onClick={() => onAvancer(index)}
-            className="candy-btn px-8 py-3 text-lg text-white"
-            style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" }}
-          >
-            {derniere ? "Voir le classement" : "Question suivante"}
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              data-gamepad-default=""
+              onClick={() => onAvancer(index)}
+              className="candy-btn px-8 py-3 text-lg text-white"
+              style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" }}
+            >
+              {derniere ? "Voir le classement" : "Question suivante"}
+            </button>
+            {/* La bascule contre le bouton qu'elle remplace, comme au projecteur
+                du duel : c'est là qu'on se dit « encore un clic ». */}
+            <button
+              type="button"
+              aria-pressed={auto}
+              data-reveal-auto=""
+              onClick={() => {
+                const suite = !auto;
+                setAuto(suite);
+                writeRevealMultiAuto(suite);
+              }}
+              title={auto ? "Le projecteur enchaîne tout seul" : "Enchaîner les questions sans cliquer"}
+              className="candy-btn flex items-center gap-1.5 px-3 py-3 text-xs"
+              style={
+                auto
+                  ? { background: "var(--candy-gold)", borderColor: "var(--candy-p1-deep)", color: "var(--candy-ink)" }
+                  : { background: "var(--card)" }
+              }
+            >
+              <span
+                aria-hidden="true"
+                className={`inline-block size-2 rounded-full ${auto ? "duel-pulse" : ""}`}
+                style={{ background: auto ? "var(--candy-ink)" : "var(--muted-foreground)" }}
+              />
+              Auto
+            </button>
+          </div>
         ) : (
           <p className="text-xs font-bold text-muted-foreground">
             {etat.meneur ? `${playerName(etat.meneur)} mène le projecteur.` : "Le projecteur avance tout seul."}

@@ -1,44 +1,38 @@
 /**
  * Les passages d'écran du Battle Royale, hors React.
  *
- * Deux instants changent d'écran à chaque question, et un passage couvre
+ * Deux instants changent d'écran à chaque question, et un volet jaune couvre
  * chacun :
  *
- * 1. **L'entrée** — la fin du chrono, vers la bonne réponse. Son instant
- *    n'est PAS connu d'avance : l'écran change à l'arrivée de la charge de
- *    charnière, 300 à 2 700 ms après le chrono selon la gigue du joueur. Le
- *    passage part donc au chrono, TIENT FERMÉ jusqu'à l'arrivée, et c'est sa
- *    réouverture qui lance la révélation. Le voile d'avant était centré sur
- *    la fin du chrono : il couvrait la dernière seconde et demie de question,
- *    se rouvrait sur une question figée, puis la réponse tombait d'un coup
- *    quand la charge arrivait.
- * 2. **La sortie** — la fin de la trappe, vers la question suivante. Son
- *    instant est CONNU (la même horloge date la question suivante) : le
- *    passage se joue entier AVANT lui, et finit de se rouvrir à l'instant
- *    exact où la lecture de la question commence. Il se jouait à la fin d'une
- *    grille, retirée le 10 octobre 2026 (`TEMPS_DE_SORTIE_MS`, royale.ts).
+ * 1. **L'entrée** — la fin du chrono, vers la bonne réponse : le volet
+ *    VERTICAL. Son instant n'est pas connu au milliseconde : l'écran change à
+ *    l'arrivée de la charge de charnière. Le volet se ferme, TIENT FERMÉ
+ *    jusqu'à l'arrivée, et c'est sa réouverture qui lance la révélation.
+ * 2. **La sortie** — la fin de la trappe, vers la question suivante : le
+ *    volet HORIZONTAL. Son instant est CONNU (la même horloge date la question
+ *    suivante) : le volet se joue entier AVANT lui, et finit de se rouvrir à
+ *    l'instant exact où la lecture de la question commence.
  *
  * DANS LES DEUX SENS, L'ÉCRAN QUI ARRIVE NE DÉMARRE QU'UNE FOIS DÉCOUVERT. Il
- * est posé sous le passage à la bascule, immobile, et ne part — la trappe,
- * l'énoncé qui s'écrit — qu'à la fin de la réouverture (`ouvertMs`). Il
- * partait à la bascule : la roulette d'alors tournait sous le voile qui remontait,
- * l'énoncé s'écrivait dessous, et on en ratait la première seconde.
+ * est posé sous le volet à la bascule, immobile, et ne part — la trappe,
+ * l'énoncé qui s'écrit — qu'à la fin de la réouverture (`ouvertMs`).
  *
- * Trois façons de passer, au choix du joueur (lib/animations.ts). Ce ne sont
- * que des habits : la bascule tombe au même instant quel que soit le
- * passage, c'est ce qui permet de les laisser choisir par appareil sans rien
- * désaccorder entre les joueurs.
+ * DEUX VOLETS JAUNES, SANS MOT, ET PLUS DE CHOIX (10 octobre 2026, demande de
+ * Pierre). Les Options proposaient un voile, un rideau, un travelling — et un
+ * iris, retiré le matin même — habillés du mot « Royale ». Il reste le volet
+ * vertical vers la réponse et l'horizontal vers la question suivante : on
+ * sait, au sens du volet, où l'on va.
  *
- * IL Y EN AVAIT QUATRE. L'iris — un cercle qui se refermait sur sa figure —
- * a été retiré le 10 octobre 2026 à la demande de Pierre, et le voile doré,
- * le passage d'origine, est devenu celui par défaut. Un appareil qui avait
- * choisi l'iris retombe sur le voile (`readPassage`, lib/settings.ts).
+ * PLUS COURTS AUSSI : une seconde chacun, contre 1,6 s. Et le volet d'entrée
+ * ne part plus au chrono pour tenir fermé jusqu'à la charge — jusqu'à 2,7 s
+ * chez qui la demande en dernier — : chaque écran sait quand il la demandera
+ * (`gigueDeCharniere`), et le volet part juste à temps pour être fermé à
+ * cet instant-là (`departDuVoletDEntree`). Il ne tient plus fermé que le
+ * temps du réseau ; la question, figée, reste à l'écran jusque-là.
  *
  * Tout ce qui décide vit ici et se teste ; le composant ne fait que peindre
  * la phase qu'on lui donne.
  */
-
-export type PassageId = "rideau" | "voile" | "travelling";
 
 export interface ProfilDePassage {
   /** Le temps qu'il met à se fermer. */
@@ -49,26 +43,11 @@ export interface ProfilDePassage {
   ouvreMs: number;
 }
 
-/**
- * Les durées des trois passages.
- *
- * PLUS COURTES DE DEUX SECONDES QUE LES MAQUETTES, et c'est une demande : le
- * voile des maquettes du 29 septembre 2026 durait 3,6 s, et il se joue deux
- * fois par question. Il tient maintenant en 1,6 s — les mêmes proportions,
- * 40 % pour monter, 20 % tenu, 40 % pour repartir. Aucun autre ne le dépasse :
- * la réserve du serveur est commune à la table (`PASSAGE_D_ENTREE_MS`), et un
- * seul passage plus long allongerait chaque question pour tout le monde.
- *
- * - Le **voile** : 1,6 s — il monte en 640 ms, tient 320 ms, repart en 640 ms.
- * - Le **rideau** : 1,6 s — les pans se ferment en 620 ms, tiennent 280 ms sur
- *   le médaillon, se rouvrent en 700 ms.
- * - Le **travelling** : un fondu enchaîné d'une seconde, sans rien qui ferme.
- */
-export const PROFILS_DE_PASSAGE: Record<PassageId, ProfilDePassage> = {
-  voile: { fermeMs: 640, tientMs: 320, ouvreMs: 640 },
-  rideau: { fermeMs: 620, tientMs: 280, ouvreMs: 700 },
-  travelling: { fermeMs: 0, tientMs: 0, ouvreMs: 1_000 },
-};
+/** Le volet vertical, vers la bonne réponse : il monte du bas, tient, repart par le haut. */
+export const VOLET_D_ENTREE: ProfilDePassage = { fermeMs: 380, tientMs: 200, ouvreMs: 420 };
+
+/** Le volet horizontal, vers la question suivante : il entre par la gauche, tient, sort par la droite. */
+export const VOLET_DE_SORTIE: ProfilDePassage = { fermeMs: 380, tientMs: 200, ouvreMs: 420 };
 
 /** La durée entière d'un passage : fermé, tenu, rouvert. */
 export function dureeDuPassage(profil: ProfilDePassage): number {
@@ -78,7 +57,7 @@ export function dureeDuPassage(profil: ProfilDePassage): number {
 /**
  * Combien de temps un passage d'entrée attend une charge qui n'arrive pas.
  *
- * Un rideau fermé qui attend un réseau tombé cacherait l'écran pour de bon :
+ * Un volet fermé qui attend un réseau tombé cacherait l'écran pour de bon :
  * passé ce délai, il se rouvre sur la question figée, et le bandeau hors ligne
  * dit le reste. La charge, si elle finit par arriver, change l'écran sans
  * passage.
@@ -115,10 +94,22 @@ function phaseEntre(t: number, debut: number, finFerme: number, finTenue: number
 }
 
 /**
+ * Quand le volet d'entrée doit partir pour être fermé — et avoir tenu son
+ * temps — à l'instant où ce joueur demandera la charge : `attenteMs` après la
+ * fin du chrono (la marge de charnière plus sa gigue). Zéro pour qui la
+ * demande tout de suite, le meneur.
+ */
+export function departDuVoletDEntree(profil: ProfilDePassage, attenteMs: number): number {
+  return Math.max(0, Math.round(attenteMs) - profil.fermeMs - profil.tientMs);
+}
+
+/**
  * Le passage de la fin du chrono vers la bonne réponse.
  *
  * `t` se compte depuis la fin du chrono, sur l'horloge de ce joueur.
- * `arriveeMs` est le `t` auquel la charge est arrivée, null avant.
+ * `arriveeMs` est le `t` auquel la charge est arrivée, null avant. `departMs`
+ * est l'instant où le volet part (`departDuVoletDEntree`) ; une charge
+ * arrivée plus tôt que prévu le fait partir aussitôt.
  *
  * LA BASCULE ATTEND LES DEUX : la fermeture complète (plus son temps tenu) ET
  * la charge. Tant que la charge manque, le passage tient fermé ; passé
@@ -126,7 +117,19 @@ function phaseEntre(t: number, debut: number, finFerme: number, finTenue: number
  * l'écran pour de bon — et une charge encore plus tardive bascule alors sans
  * passage, là où elle tombe.
  */
-export function passageDEntree(profil: ProfilDePassage, t: number, arriveeMs: number | null): EtatDePassage {
+export function passageDEntree(profil: ProfilDePassage, t: number, arriveeMs: number | null, departMs = 0): EtatDePassage {
+  const depart = Math.max(0, arriveeMs !== null ? Math.min(departMs, arriveeMs) : departMs);
+  const e = passageDepuisSonDepart(profil, t - depart, arriveeMs === null ? null : arriveeMs - depart);
+  if (depart === 0) return e;
+  return {
+    ...e,
+    basculeMs: e.basculeMs === null ? null : e.basculeMs + depart,
+    ouvertMs: e.ouvertMs === null ? null : e.ouvertMs + depart,
+  };
+}
+
+/** Le passage d'entrée, `t` et l'arrivée comptés depuis le départ du volet. */
+function passageDepuisSonDepart(profil: ProfilDePassage, t: number, arriveeMs: number | null): EtatDePassage {
   const finFerme = profil.fermeMs;
   const abandon = profil.fermeMs + profil.tientMs + TENUE_MAX_MS;
 
@@ -165,10 +168,8 @@ export function avanceDeSortie(profil: ProfilDePassage): number {
   return dureeDuPassage(profil);
 }
 
-/** La plus grande avance des trois : ce que le temps de sortie doit laisser. */
-export const AVANCE_DE_SORTIE_MAX_MS = Math.max(
-  ...Object.values(PROFILS_DE_PASSAGE).map((profil) => avanceDeSortie(profil)),
-);
+/** L'avance du volet de sortie : ce que le temps de sortie doit laisser. */
+export const AVANCE_DE_SORTIE_MAX_MS = avanceDeSortie(VOLET_DE_SORTIE);
 
 /**
  * Le passage de la fin de la trappe vers la question suivante.
@@ -181,8 +182,7 @@ export const AVANCE_DE_SORTIE_MAX_MS = Math.max(
  *
  * IL ÉTAIT CENTRÉ SUR ZÉRO, fermé à l'instant du changement : la lecture
  * partait sous le voile, et l'énoncé s'écrivait pendant la seconde et demie où
- * il remontait encore. Le travelling, qui ne ferme rien, fond d'un écran dans
- * l'autre pendant la seconde qui précède.
+ * il remontait encore.
  */
 export function passageDeSortie(profil: ProfilDePassage, t: number): EtatDePassage {
   const debut = -dureeDuPassage(profil);

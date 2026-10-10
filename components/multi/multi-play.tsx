@@ -15,7 +15,7 @@ import {
   retirerBotAction,
 } from "@/app/multi/actions";
 import { RevealMulti } from "@/components/multi/reveal-multi";
-import { SalonDePartie, SortieDePartie } from "@/components/multi/salon-de-partie";
+import { SalonDePartie } from "@/components/multi/salon-de-partie";
 import { useEnvoyer } from "@/components/multi/use-envoyer";
 import { useEffetsDuJeu } from "@/components/quiz/duel-sounds";
 import { MusiqueDuDuel } from "@/components/quiz/musique-du-duel";
@@ -177,7 +177,6 @@ export function MultiPlay({
 
   if (!etat || !chargementFini) return enveloppe(<LoadingScreen />);
 
-  const quitter = () => envoyer(Promise.resolve((abandonAction ?? quitterPartieAction)(partieId)), "quitter");
   const moi = etat.joueurs.find((j) => j.username === username);
 
   if (etat.status === "abandoned" || moi?.abandonne) {
@@ -281,7 +280,6 @@ export function MultiPlay({
             : `En attente des ${attendus.length} autres…`
       }
       statut={<BandeauDesJoueurs joueurs={etat.joueurs} username={username} />}
-      sortie={<SortieDePartie consequence={depart} onQuitter={quitter} />}
     />,
   );
 }

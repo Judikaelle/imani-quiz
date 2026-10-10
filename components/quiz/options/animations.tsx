@@ -3,29 +3,24 @@
 import { useEffect, useState } from "react";
 import { BadgeDeSaignee, SangDeLaBarre, ScoreQuiSaigne, VignetteDeSaignee } from "@/components/quiz/saignee";
 import { reducedMotion } from "@/components/quiz/use-count-up";
-import { aLHeure, retard } from "@/components/royale/a-l-heure";
-import { PassageDeRoyale } from "@/components/royale/passage";
-import { couchesDeSaignee, PASSAGE_PAR_DEFAUT, PASSAGES, SAIGNEE_PAR_DEFAUT, SAIGNEES } from "@/lib/animations";
+import { couchesDeSaignee, SAIGNEE_PAR_DEFAUT, SAIGNEES } from "@/lib/animations";
 import { etatDeSaignee, GRACE_MS } from "@/lib/duel/saignee-ecran";
-import { avanceDeSortie, passageDeSortie, PROFILS_DE_PASSAGE } from "@/lib/multi/passages";
-import { readPassage, readSaignee, writePassage, writeSaignee } from "@/lib/settings";
+import { readSaignee, writeSaignee } from "@/lib/settings";
 import { useReglage } from "@/lib/use-reglage";
 
 /**
- * La rubrique Animations : le passage du Battle Royale, et l'habit de la
- * saignée.
+ * La rubrique Animations : l'habit de la saignée.
  *
  * Une animation se choisit en la regardant, pas en lisant son nom : chaque
- * choix a son aperçu. Le passage se joue en vrai, par-dessus l'écran entier,
- * avec le composant du jeu ; la saignée coule en boucle, trois fois plus vite
- * qu'en partie, dans un cadre qui imite une question.
+ * choix a son aperçu. La saignée coule en boucle, trois fois plus vite qu'en
+ * partie, dans un cadre qui imite une question. Le passage du Battle Royale se
+ * choisissait ici aussi, jusqu'au 10 octobre 2026 : ce sont désormais deux
+ * volets jaunes, les mêmes pour tout le monde (lib/multi/passages.ts).
  */
 export function SectionAnimations() {
   return (
     <section className="candy-card flex flex-col gap-6 p-6">
       <h2 className="text-lg font-black">Animations</h2>
-      <ChoixDuPassage />
-      <hr className="border-t-2 border-border" />
       <ChoixDeLaSaignee />
     </section>
   );
@@ -68,98 +63,6 @@ function useChrono(actif: boolean, relance: number, periodeMs = 50): number {
     return () => window.clearInterval(id);
   }, [actif, periodeMs, relance]);
   return actif && mesure.relance === relance ? mesure.ecoule : 0;
-}
-
-function ChoixDuPassage() {
-  const passage = useReglage(readPassage, PASSAGE_PAR_DEFAUT);
-  const choisi = PASSAGES.find((p) => p.id === passage) ?? PASSAGES[0];
-  const profil = PROFILS_DE_PASSAGE[passage];
-  // Chaque lancement a son numéro : relancer pendant qu'un aperçu joue le reprend du début.
-  const [lancement, setLancement] = useState(0);
-  const enCours = lancement > 0;
-  const ecoule = useChrono(enCours, lancement);
-  // Le passage de sortie, qui finit de se rouvrir à zéro : on commence par la
-  // fermeture, une durée entière plus tôt.
-  const t = ecoule - avanceDeSortie(profil);
-  const etat = passageDeSortie(profil, enCours ? t : -1e9);
-  useEffect(() => {
-    if (!enCours || t < 200) return;
-    const id = window.setTimeout(() => setLancement(0), 0);
-    return () => window.clearTimeout(id);
-  }, [enCours, t]);
-  const basculee = enCours && etat.basculee;
-
-  return (
-    <div className="flex flex-col gap-3">
-      <p className="text-sm font-black">Passage du Battle Royale</p>
-      <p className="-mt-2 text-xs text-muted-foreground">
-        Ce qui couvre le changement d&apos;écran : de la question vers la réponse, puis de la réponse vers la question
-        suivante. Il bascule au même instant pour toute la table, quel que soit l&apos;habit choisi.
-      </p>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Passage du Battle Royale">
-        {PASSAGES.map((p) => (
-          <Pastille
-            key={p.id}
-            actif={passage === p.id}
-            onClick={() => {
-              writePassage(p.id);
-              if (!reducedMotion()) setLancement((n) => n + 1);
-            }}
-          >
-            {p.nom}
-          </Pastille>
-        ))}
-      </div>
-      <div className="flex flex-wrap items-center gap-4">
-        {/* Le cadre de l'aperçu : une question qui cède la place à sa réponse. */}
-        <div
-          className="candy-panel relative grid h-24 w-44 place-items-center overflow-hidden"
-          data-apercu-passage=""
-          aria-hidden="true"
-        >
-          {passage === "travelling" && enCours && etat.phase === "ouvre" ? (
-            <div className="royale-scenes size-full">
-              <div className="royale-scenes__part size-full" ref={aLHeure("part", retard(etat.depuisPhaseMs))}>
-                <MiniEcran quoi="question" />
-              </div>
-              <div className="royale-scenes__arrive size-full" ref={aLHeure("arrive", retard(etat.depuisPhaseMs))}>
-                <MiniEcran quoi="reponse" />
-              </div>
-            </div>
-          ) : (
-            <MiniEcran quoi={basculee ? "reponse" : "question"} />
-          )}
-        </div>
-        <div className="flex max-w-sm flex-col gap-1">
-          <p className="text-xs text-muted-foreground">{choisi.quoi}</p>
-          <button type="button" onClick={() => setLancement((n) => n + 1)} className="self-start text-xs underline">
-            Voir le passage
-          </button>
-        </div>
-      </div>
-      {enCours && <PassageDeRoyale key={lancement} id={passage} etat={etat} />}
-    </div>
-  );
-}
-
-function MiniEcran({ quoi }: { quoi: "question" | "reponse" }) {
-  // La réponse comme la trappe la dit : la bonne case au vert, les mauvaises
-  // ouvertes sur le noir.
-  const teinte = (i: number) =>
-    quoi === "question"
-      ? undefined
-      : { background: i === 1 ? "var(--candy-win)" : "color-mix(in srgb, var(--candy-ink) 75%, transparent)" };
-  return (
-    <div className="flex size-full flex-col justify-center gap-1.5 p-3">
-      <span className="h-2 w-3/4 rounded-full bg-foreground/25" />
-      <span className="grid grid-cols-2 gap-1">
-        {[0, 1, 2, 3].map((i) => (
-          <span key={i} className="h-3 rounded-full bg-foreground/15" style={teinte(i)} />
-        ))}
-      </span>
-      <span className="self-end text-lg leading-none">{quoi === "question" ? "🐸" : "🐸🦊"}</span>
-    </div>
-  );
 }
 
 /** L'aperçu de la saignée : trois fois plus vite qu'en partie, en boucle — 2,4 s de chrono, puis 15 s de grâce. */

@@ -5,13 +5,14 @@ import {
   MUSIC_VOLUME_EVENT,
   readFxVolume,
   readMusicVolume,
-  readPassage,
   readRevealAuto,
+  readRevealMultiAuto,
   readTempo,
   SETTINGS_DEFAULTS,
   TEMPOS,
   writeMusicVolume,
   writeRevealAuto,
+  writeRevealMultiAuto,
   writeTempo,
 } from "./settings";
 
@@ -62,25 +63,6 @@ test("régler la musique prévient le lecteur en cours", () => {
   assert.deepEqual(ecoutes, [MUSIC_VOLUME_EVENT]);
 });
 
-describe("le passage du Battle Royale", () => {
-  it("est le voile doré tant que rien n'a été choisi", () => {
-    store.clear();
-    assert.equal(readPassage(), "voile");
-  });
-
-  it("retombe sur le voile chez qui avait choisi l'iris, retiré le 10 octobre 2026", () => {
-    store.set("duel-passage", "iris");
-    assert.equal(readPassage(), "voile");
-  });
-
-  it("garde le rideau et le travelling à qui les a choisis", () => {
-    for (const choisi of ["rideau", "travelling"]) {
-      store.set("duel-passage", choisi);
-      assert.equal(readPassage(), choisi);
-    }
-  });
-});
-
 describe("le rythme du projecteur", () => {
   it("laisse le déroulé intact au réglage normal", () => {
     assert.equal(facteurDeTempo("normal"), 1);
@@ -109,6 +91,20 @@ describe("le rythme du projecteur", () => {
     assert.equal(readTempo(), "rapide");
     store.set("duel-tempo", "turbo");
     assert.equal(readTempo(), "normal", "une valeur inconnue ne doit pas passer");
+  });
+});
+
+describe("l'enchaînement automatique du projecteur du Multijoueur", () => {
+  it("est allumé par défaut : il l'a toujours été, le bouton sert à le couper", () => {
+    store.delete("multi-reveal-auto");
+    assert.equal(readRevealMultiAuto(), true);
+  });
+
+  it("retient qu'on l'a coupé, puis rallumé", () => {
+    writeRevealMultiAuto(false);
+    assert.equal(readRevealMultiAuto(), false);
+    writeRevealMultiAuto(true);
+    assert.equal(readRevealMultiAuto(), true);
   });
 });
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { jouerCetteQuestion } from "@/app/debug/actions";
+import { jouerCetteQuestion, verifierALaMainAction } from "@/app/debug/actions";
 import { RetoucheQuestion } from "@/components/debug/retouche-question";
 import { DateLocale } from "@/components/ui/date-locale";
 import {
@@ -27,7 +27,7 @@ import {
   type Statut,
 } from "@/lib/debug/questions";
 import type { RetoucheResumee } from "@/lib/debug/retouche";
-import { type EtatQuestion, NIVEAU_LABELS, versionDe } from "@/lib/debug/retouche-regles";
+import { type EtatQuestion, estVerifieeALaMain, NIVEAU_LABELS, versionDe } from "@/lib/debug/retouche-regles";
 import { playerName } from "@/lib/duel/display";
 
 /**
@@ -271,6 +271,15 @@ export function QuestionsTable({
                       {NIVEAU_LABELS[q.difficulty]}
                     </span>
                   )}
+                  {estVerifieeALaMain(q.factCheckNote) && (
+                    <span
+                      className="mr-2 text-[0.65rem] font-black uppercase tracking-wider"
+                      style={{ color: "var(--candy-win-texte)" }}
+                      data-a-la-main=""
+                    >
+                      ✋ à la main
+                    </span>
+                  )}
                   {origineDe(q) && (
                     <span className="mr-2 text-[0.65rem] font-black uppercase tracking-wider text-muted-foreground">
                       {origineDe(q)}
@@ -343,9 +352,7 @@ export function QuestionsTable({
                       💡 {q.mnemonic}
                     </p>
                   ) : (
-                    <p className="text-xs" style={{ color: "var(--candy-lose)" }}>
-                      Pas d&apos;astuce.
-                    </p>
+                    <p className="text-xs text-muted-foreground">Pas d&apos;astuce.</p>
                   )}
                   {/* Les paragraphes de l'explication, et l'adresse de sa source coupée
                       au bord de la carte plutôt que de déborder. */}
@@ -384,6 +391,18 @@ export function QuestionsTable({
                         style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)", color: "#fff" }}
                       >
                         Jouer cette question
+                      </button>
+                    </form>
+                    {/* Un humain l'a relue, et elle est juste : elle passe
+                        « vérifiée », et sa note dit qui et quand. Enregistrer
+                        une retouche fait la même chose. */}
+                    <form action={verifierALaMainAction.bind(null, q.id)}>
+                      <button
+                        type="submit"
+                        className="candy-btn px-4 py-2 text-xs"
+                        style={{ background: "var(--card)", borderColor: "var(--candy-win-deep)" }}
+                      >
+                        {estVerifieeALaMain(q.factCheckNote) ? "Vérifiée à la main — redire aujourd'hui" : "Vérifiée à la main"}
                       </button>
                     </form>
                   </div>

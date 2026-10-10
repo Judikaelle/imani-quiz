@@ -11,7 +11,7 @@ import {
   repondreMultiAction,
   retirerBotAction,
 } from "@/app/multi/actions";
-import { SalonDePartie, SortieDePartie } from "@/components/multi/salon-de-partie";
+import { SalonDePartie } from "@/components/multi/salon-de-partie";
 import { useEnvoyer } from "@/components/multi/use-envoyer";
 import { useEffetsDuJeu } from "@/components/quiz/duel-sounds";
 import { MusiqueDuDuel } from "@/components/quiz/musique-du-duel";
@@ -21,12 +21,10 @@ import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { ColonnesDeRoyale } from "@/components/royale/colonnes-de-royale";
 import { JaugeDeRoyale } from "@/components/royale/jauge-de-royale";
 import { TrappeDeRoyale } from "@/components/royale/trappe-de-royale";
-import { aLHeure, retard } from "@/components/royale/a-l-heure";
-import { PassageDeRoyale } from "@/components/royale/passage";
+import { VoletDeRoyale } from "@/components/royale/passage";
 import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
-import { LoadingScreen } from "@/components/ui/loading-screen";
 import { useFinDeChargement } from "@/components/ui/attente";
-import { PASSAGE_PAR_DEFAUT } from "@/lib/animations";
+import { LoadingScreen } from "@/components/ui/loading-screen";
 import { avatarEmoji } from "@/lib/duel/avatars";
 import { playerName } from "@/lib/duel/display";
 import type { PlayableQuestion } from "@/lib/duel/etat";
@@ -36,12 +34,20 @@ import { consequenceDuDepart, plafondDe } from "@/lib/multi/regles";
 import type { ChargeDeRoyale, ReponseDeRoyale, ResolutionDeTour } from "@/lib/multi/resolution";
 import {
   departDeRevelation,
+  departDuVoletDEntree,
   passageDEntree,
   passageDeSortie,
-  PROFILS_DE_PASSAGE,
   revelationEnCours,
+  VOLET_D_ENTREE,
+  VOLET_DE_SORTIE,
 } from "@/lib/multi/passages";
-import { DUREE_DE_REVELATION_MS, dureeDuBalayage, MARGE_DE_CHARNIERE_MS, type RangDeRoyale } from "@/lib/multi/royale";
+import {
+  DUREE_DE_REVELATION_MS,
+  dureeDuBalayage,
+  gigueDeCharniere,
+  MARGE_DE_CHARNIERE_MS,
+  type RangDeRoyale,
+} from "@/lib/multi/royale";
 import {
   ancreDeRoyale,
   deboutSiJePars,
@@ -64,8 +70,6 @@ import {
 import { setPartieEnCours } from "@/lib/nav/partie";
 import { NAV_BACK } from "@/lib/nav/transition";
 import { useSondageAuxCharnieres } from "@/lib/reseau/charnieres";
-import { readPassage } from "@/lib/settings";
-import { useReglage } from "@/lib/use-reglage";
 
 /**
  * Le battement de l'horloge de la royale.
@@ -121,6 +125,11 @@ interface EntreeDeRoyale {
   tour: number;
   /** Depuis la fin du chrono, à l'arrivée — le repère du passage d'entrée. */
   arriveeMs: number;
+  /**
+   * Quand le volet d'entrée est parti, depuis la fin du chrono — calculé
+   * AVANT l'arrivée, sur la résolution d'alors (`departDuVoletDEntree`).
+   */
+  departMs: number;
   /** L'ancre de l'horloge une fois la charge reçue : de quoi continuer à compter. */
   ancreMs: number;
   gel: GelDeQuestion | null;
@@ -136,35 +145,24 @@ interface EntreeDeRoyale {
  */
 const ARRIVEE_HORS_QUESTION = 1_000_000_000;
 
-/** Une couche de la scène : un écran, et s'il part ou arrive au travelling. */
+/** Une couche de la scène : un écran, sous sa clé. */
 interface Couche {
   cle: string;
   contenu: ReactNode;
-  role?: "part" | "arrive";
-  depuisMs?: number;
-  /** La durée du fondu, au travelling : celle de son profil, jamais écrite deux fois. */
-  dureeMs?: number;
 }
 
 /**
  * Les écrans de la royale, chacun sous sa clé.
  *
  * LA CLÉ EST CE QUI GARDE UN ÉCRAN VIVANT d'un rendu à l'autre, et c'est tout
- * l'intérêt : la question figée sous le passage garde son instance, et au
- * travelling deux écrans cohabitent le temps d'un fondu — celui qui part posé
- * en absolu par-dessus celui qui arrive.
+ * l'intérêt : la question figée sous le volet garde son instance, et la
+ * trappe finie reste la même jusqu'au volet de sortie.
  */
 function ScenesDeRoyale({ couches }: { couches: Couche[] }) {
   return (
     <div className="royale-scenes">
       {couches.map((c) => (
-        <div
-          key={c.cle}
-          ref={aLHeure(c.role ?? "", retard(c.depuisMs ?? 0))}
-          data-scene={c.cle}
-          className={c.role === "part" ? "royale-scenes__part" : c.role === "arrive" ? "royale-scenes__arrive" : undefined}
-          style={c.role && c.dureeMs !== undefined ? { animationDuration: `${c.dureeMs}ms` } : undefined}
-        >
+        <div key={c.cle} data-scene={c.cle}>
           {c.contenu}
         </div>
       ))}
@@ -211,8 +209,6 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   const [entree, setEntree] = useState<EntreeDeRoyale | null>(null);
   /** L'ordre dans lequel chaque question a été montrée ici — relu à l'arrivée de sa résolution. */
   const ordres = useRef(new Map<string, string[]>());
-  const passageId = useReglage(readPassage, PASSAGE_PAR_DEFAUT);
-  const profil = PROFILS_DE_PASSAGE[passageId];
   const playFx = useEffetsDuJeu();
 
   const etat = source?.quoi === "etat" ? source.etat : null;
@@ -272,8 +268,23 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
     : entreeEnMain
       ? entreeEnMain.arriveeMs + (elapsedMs - entreeEnMain.ancreMs)
       : null;
+  // QUAND CE JOUEUR DEMANDERA LA CHARGE de la question en cours : la marge de
+  // charnière plus sa gigue, connue d'avance — tirée du tour et de son nom,
+  // comme le sondage la tire (`prochainDelaiDeRoyalePourCharge`). Le volet
+  // part juste à temps pour être fermé à cet instant, au lieu de partir au
+  // chrono et de tenir fermé jusqu'à 2,7 s. Sans résolution en main — la
+  // première question —, la demande n'est pas datée : il part au chrono.
+  const attenteDeLaCharge =
+    resolution?.suite.quoi === "question"
+      ? MARGE_DE_CHARNIERE_MS + gigueDeCharniere(partieId, resolution.tour + 1, username, resolution.meneur === username)
+      : 0;
+  const departDuVolet = departDuVoletDEntree(VOLET_D_ENTREE, attenteDeLaCharge);
   const passageEntree =
-    tEntree === null ? null : passageDEntree(profil, tEntree, chronoTombe || !entreeEnMain ? null : entreeEnMain.arriveeMs);
+    tEntree === null
+      ? null
+      : chronoTombe || !entreeEnMain
+        ? passageDEntree(VOLET_D_ENTREE, tEntree, null, departDuVolet)
+        : passageDEntree(VOLET_D_ENTREE, tEntree, entreeEnMain.arriveeMs, entreeEnMain.departMs);
   const laRevelationCourt =
     passageEntree !== null && tEntree !== null && revelationEnCours(passageEntree, tEntree, DUREE_DE_REVELATION_MS);
   const gel = !chronoTombe && entreeEnMain?.gel && passageEntree && !passageEntree.basculee ? entreeEnMain.gel : null;
@@ -285,7 +296,7 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   // lecture de la question commence.
   const passageSortie =
     resolution?.suite.quoi === "question" && dureeBalayageMs > 0
-      ? passageDeSortie(profil, balayageElapsedMs - dureeBalayageMs)
+      ? passageDeSortie(VOLET_DE_SORTIE, balayageElapsedMs - dureeBalayageMs)
       : null;
 
   /*
@@ -338,6 +349,7 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
         setEntree({
           tour: r.tour,
           arriveeMs: enQuestion ? elapsedMs - limiteMs : ARRIVEE_HORS_QUESTION,
+          departMs: enQuestion ? departDuVolet : 0,
           ancreMs: ancreDeRoyale(null, r).ancreMs ?? 0,
           gel:
             enQuestion && ecran.quoi === "question"
@@ -382,11 +394,6 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   const envoyer = useEnvoyer("Battle Royale");
   const router = useRouter();
 
-  const quitter = () => {
-    setJaiQuitte(true);
-    envoyer(quitterPartieAction(partieId), "quitter");
-  };
-
   /**
    * CE QUE PERDRE UNE VIE DISAIT À UN LECTEUR D'ÉCRAN : rien. Les cœurs de la
    * jauge sont `aria-hidden`, la grille est décorative, et aucune région vivante
@@ -403,8 +410,6 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
         ? `Bonne réponse. Il reste ${table.enLice} en lice.`
         : `Tu perds une vie. Il t'en reste ${table.mesVies}.`;
 
-  // Le passage à peindre par-dessus : celui d'entrée, ou celui de sortie.
-  const passageAPeindre = passageEntree?.phase != null ? passageEntree : passageSortie?.phase != null ? passageSortie : null;
 
   const enveloppe = (couches: Couche[]) => (
     <div className="relative z-10">
@@ -414,7 +419,12 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
         {annonce}
       </p>
       <ScenesDeRoyale couches={couches} />
-      {passageAPeindre && <PassageDeRoyale id={passageId} etat={passageAPeindre} />}
+      {/* Le volet vertical vers la réponse, l'horizontal vers la question suivante. */}
+      {passageEntree?.phase != null ? (
+        <VoletDeRoyale sens="vertical" profil={VOLET_D_ENTREE} etat={passageEntree} />
+      ) : passageSortie?.phase != null ? (
+        <VoletDeRoyale sens="horizontal" profil={VOLET_DE_SORTIE} etat={passageSortie} />
+      ) : null}
     </div>
   );
 
@@ -477,7 +487,6 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
             ordres.current.set(questionId, ordreMontre);
           }}
           statut={<JaugeDeRoyale enLice={d.enLice} mesVies={d.mesVies} />}
-          sortie={<SortieDePartie consequence={depart} onQuitter={quitter} />}
         />
       </ColonnesDeRoyale>
     ),
@@ -501,7 +510,6 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
         departDansMs={revelationDansMs}
         figures={entreeEnMain?.gel?.figures ?? figuresAvant}
         palier={entreeEnMain?.gel?.palier ?? palierDeRoyale(r.ordre.length)}
-        sortie={<SortieDePartie consequence={depart} onQuitter={quitter} />}
       />
     ),
   });
@@ -672,36 +680,17 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   };
 
   /*
-   * LES COUCHES : l'écran du moment, sauf sous le passage d'entrée tant qu'il
-   * n'a pas basculé — on y garde la question qui vient de finir —, et au
-   * travelling, où l'écran qui part fond dans celui qui arrive.
+   * LES COUCHES : l'écran du moment, sauf sous le volet d'entrée tant qu'il
+   * n'a pas basculé — on y garde la question qui vient de finir.
+   *
+   * L'attente du premier relevé ne dit plus « Chargement » (LoadingScreen) :
+   * le décor seul, et le volet de `useFinDeChargement` découvre la partie
+   * quand elle arrive.
    */
   const couches = (): Couche[] => {
     if (!chargementFini) return [{ cle: "chargement", contenu: <LoadingScreen /> }];
     if (gel) return [sceneDeQuestion(gel)];
-    const courante = sceneCourante();
-    if (passageId === "travelling") {
-      if (passageEntree?.phase === "ouvre" && passageEntree.basculee && entreeEnMain?.gel && tEntree !== null) {
-        // Le fondu part de la bascule et finit à la réouverture — et non du
-        // début de la phase : une charge tombée pendant que le passage se
-        // rouvrait de lui-même aurait sauté au milieu du fondu.
-        const bascule = passageEntree.basculeMs ?? tEntree;
-        const d = tEntree - bascule;
-        const duree = Math.max(1, (passageEntree.ouvertMs ?? bascule + profil.ouvreMs) - bascule);
-        return [
-          { ...sceneDeQuestion(entreeEnMain.gel), role: "part", depuisMs: d, dureeMs: duree },
-          { ...courante, role: "arrive", depuisMs: d, dureeMs: duree },
-        ];
-      }
-      if (passageSortie?.phase === "ouvre" && resolution) {
-        const d = passageSortie.depuisPhaseMs;
-        return [
-          { ...sceneDeRevelation(resolution), role: "part", depuisMs: d, dureeMs: profil.ouvreMs },
-          { ...courante, role: "arrive", depuisMs: d, dureeMs: profil.ouvreMs },
-        ];
-      }
-    }
-    return [courante];
+    return [sceneCourante()];
   };
 
   return enveloppe(couches());

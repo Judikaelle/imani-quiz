@@ -6,13 +6,15 @@ import type { DrizzleDb } from "@/lib/db/client";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { seedThemes, useTestDb } from "@/lib/test-support/db";
 import type { EtatQuestion, Saisie } from "./retouche-regles";
-import { dernieresRetouches, leverSignalement, lireEtat, retoucherQuestion } from "./retouche";
+import { dernieresRetouches, leverSignalement, lireEtat, retoucherQuestion, verifierALaMain } from "./retouche";
 
 let cleanup: () => void;
 let db: DrizzleDb;
 let contentDb: DrizzleDb;
 
 const ID = "cg-geo-q0";
+const LE_10 = new Date("2026-10-10T12:00:00Z");
+const NOTE_DU_10 = "Vérifiée à la main par Pierre, le 10 octobre 2026, dans Debug › Corpus.";
 
 before(async () => {
   ({ cleanup, db, contentDb } = await useTestDb());
@@ -52,7 +54,8 @@ async function etatActuel() {
 describe("retoucher une question depuis le debug", () => {
   it("écrit la question dans la base de contenu, et la retouche dans celle du jeu", async () => {
     const { etat, version } = await etatActuel();
-    const r = await retoucherQuestion("pierre", ID, version, saisieDe(etat, { astuce: "Nouvelle astuce.", niveau: "moyen" }));
+    await contentDb.update(quizQuestion).set({ factCheck: "unverified", factCheckNote: null }).where(eq(quizQuestion.id, ID)).run();
+    const r = await retoucherQuestion("pierre", ID, version, saisieDe(etat, { astuce: "Nouvelle astuce.", niveau: "moyen" }), LE_10);
     assert.deepEqual(r, { ok: true, champs: ["mnemonic", "difficulty"] });
 
     const ligne = await contentDb.select().from(quizQuestion).where(eq(quizQuestion.id, ID)).get();
@@ -65,7 +68,21 @@ describe("retoucher une question depuis le debug", () => {
     assert.deepEqual(journal[0].changements, {
       mnemonic: { avant: "Ancienne astuce.", apres: "Nouvelle astuce." },
       difficulty: { avant: null, apres: "moyen" },
+      verifieeALaMain: { avant: null, apres: true },
+      factCheck: { avant: "unverified", apres: "verified" },
+      factCheckNote: { avant: null, apres: NOTE_DU_10 },
     });
+  });
+
+  it("marque vérifiée à la main la question qu'on retouche : qui l'a retouchée l'a lue", async () => {
+    // Demandé le 10 octobre 2026 : une retouche enregistrée ne disait nulle
+    // part qu'un humain avait regardé la question.
+    await contentDb.update(quizQuestion).set({ factCheck: "unverified", factCheckNote: null }).where(eq(quizQuestion.id, ID)).run();
+    const { etat, version } = await etatActuel();
+    await retoucherQuestion("pierre", ID, version, saisieDe(etat, { astuce: "Une autre astuce." }), LE_10);
+    const ligne = await contentDb.select().from(quizQuestion).where(eq(quizQuestion.id, ID)).get();
+    assert.equal(ligne?.factCheck, "verified");
+    assert.equal(ligne?.factCheckNote, NOTE_DU_10);
   });
 
   it("refuse d'écraser une retouche faite entre-temps", async () => {
@@ -119,13 +136,37 @@ describe("retoucher une question depuis le debug", () => {
 
     const parQuestion = await dernieresRetouches([ID, "sans-retouche"]);
     assert.deepEqual(
-      parQuestion.get(ID)?.map((r) => [r.username, r.champs]),
+      parQuestion.get(ID)?.map((r) => [r.username, r.quoi]),
       [
-        ["pierre", ["mnemonic"]],
-        ["tony", ["difficulty"]],
+        ["pierre", ["astuce", "vérifiée à la main"]],
+        ["tony", ["niveau", "vérifiée à la main"]],
       ],
     );
     assert.equal(parQuestion.has("sans-retouche"), false);
+  });
+});
+
+describe("vérifier une question à la main, sans la retoucher", () => {
+  it("la passe vérifiée, dit qui et quand en tête de sa note, et le consigne", async () => {
+    const SOURCE = "Confirmée sur l'article.\nSource : https://fr.wikipedia.org/wiki/Géographie";
+    await contentDb.update(quizQuestion).set({ factCheck: "unverified", factCheckNote: SOURCE }).where(eq(quizQuestion.id, ID)).run();
+    assert.deepEqual(await verifierALaMain("tony", ID, LE_10), { ok: true });
+
+    const ligne = await contentDb.select().from(quizQuestion).where(eq(quizQuestion.id, ID)).get();
+    assert.equal(ligne?.factCheck, "verified");
+    assert.equal(ligne?.factCheckNote, `Vérifiée à la main par Tony, le 10 octobre 2026, dans Debug › Corpus.\n\n${SOURCE}`);
+    // Le reste de la question ne bouge pas.
+    assert.equal(ligne?.mnemonic, (await etatActuel()).etat.mnemonic);
+
+    const journal = await db.select().from(questionRetouche).all();
+    assert.equal(journal.length, 1);
+    assert.equal(journal[0].username, "tony");
+    assert.deepEqual((await dernieresRetouches([ID])).get(ID)?.map((r) => r.quoi), [["vérifiée à la main"]]);
+  });
+
+  it("refuse une question qui n'existe pas", async () => {
+    assert.equal((await verifierALaMain("pierre", "retiree-depuis", LE_10)).ok, false);
+    assert.equal((await db.select().from(questionRetouche).all()).length, 0);
   });
 });
 

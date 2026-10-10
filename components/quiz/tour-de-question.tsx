@@ -31,8 +31,12 @@ const PICK_TONES: DuelSound[] = ["pick", "pick2", "pick3", "pick4"];
  * jouent la question exactement de la même façon, et deux copies de ces trois
  * cents lignes auraient fini par diverger — une barre qui se fige ici et pas
  * là, une saignée annoncée dans un mode seulement. Ce qui diffère entre les
- * deux se passe en props : ce qu'on dit des autres joueurs, la sortie, et à
- * qui s'envoient les gestes.
+ * deux se passe en props : ce qu'on dit des autres joueurs, et à qui
+ * s'envoient les gestes.
+ *
+ * PLUS DE BOUTON « QUITTER » DANS L'EN-TÊTE (10 octobre 2026, Pierre) : on
+ * quitte par le bouton d'accueil ou le menu de pause (Échap, Start), qui
+ * demandent confirmation et préviennent le serveur (components/ui/system-bar.tsx).
  */
 export function TourDeQuestion({
   question,
@@ -49,7 +53,6 @@ export function TourDeQuestion({
   miser,
   playFx,
   statut,
-  sortie,
   attente,
   contexte,
   chronoDebug,
@@ -92,8 +95,6 @@ export function TourDeQuestion({
   playFx: (sound: DuelSound, volume?: number) => void;
   /** Ce qu'on dit des autres joueurs, dans l'en-tête. */
   statut: ReactNode;
-  /** Le geste pour quitter, et sa confirmation. */
-  sortie: ReactNode;
   /** Ce qu'on attend une fois engagé : « En attente de Pierre… ». */
   attente: string;
   /** Le nom de la salle dans le journal d'erreurs. */
@@ -366,7 +367,6 @@ export function TourDeQuestion({
             montre seulement où en sont les autres — sauf pendant la saignée,
             où le compteur prend leur place : c'est lui qu'on regarde. */}
         {saigneeVisible && couches.badge ? <BadgeDeSaignee etat={saigneeVisible} /> : statut}
-        {sortie}
       </div>
       {/* No figure: a countdown in seconds turns the question into a maths
           problem you also have to read. The bar alone says how much is

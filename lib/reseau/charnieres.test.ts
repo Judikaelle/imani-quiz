@@ -125,7 +125,7 @@ describe("delaiDeCharniere", () => {
     );
   });
 
-  it("canari — le pire délai légitime vaut exactement 182 399 ms aujourd'hui", () => {
+  it("canari — le pire délai légitime vaut exactement 181 199 ms aujourd'hui", () => {
     // Le test précédent ne peut rougir que si le pire cas DÉPASSE le plafond
     // (240 000 ms) : une marge de plus de soixante secondes, dans laquelle
     // questionTimerSeconds, plafondDe("royale"), la durée de la grille,
@@ -138,7 +138,7 @@ describe("delaiDeCharniere", () => {
     // main — plutôt que la docstring qu'il faudrait deviner périmée.
     assert.equal(
       pireDelaiLegitime(),
-      182_399,
+      181_199,
       "le pire délai légitime a changé : recalcule-le et mets à jour la docstring de PLAFOND_DE_CHARNIERE_MS",
     );
   });
