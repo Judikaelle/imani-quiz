@@ -113,43 +113,27 @@ button:not(:disabled),
 
 
 /* ---------------------------------------------------------------------------
-   Page transitions — React's <ViewTransition>, wired per-page (see each
-   page.tsx and lib/duel/transition-types.ts), not this file's concern beyond
-   the animation recipe itself. Recipe is the one from Next's own view-
-   transitions guide (node_modules/next/dist/docs/01-app/02-guides/
-   view-transitions.md): asymmetric timing — old content leaves fast so it
-   doesn't linger, new content arrives a beat later so there's no mid-air
-   crossover.
+   LES TRANSITIONS DE PAGE — un fondu enchaîné.
+   ---------------------------------------------------------------------------
+   React's <ViewTransition>, posé sur chaque page (voir les page.tsx et
+   lib/nav/transition.ts). L'écran qui part s'efface pendant que le suivant
+   apparaît, en trois dixièmes de seconde, dans les deux sens et pour toute
+   navigation — c'est le choix de Pierre du 10 octobre 2026, avec la fin des
+   écrans « Chargement » des menus : sans loading.tsx, la navigation garde
+   l'écran actuel jusqu'à ce que le suivant soit prêt, puis fond de l'un dans
+   l'autre. Il y avait un glissement latéral, sur les seules navigations
+   typées.
    --------------------------------------------------------------------------- */
 ::view-transition {
-  /* Without this the transition overlay eats clicks for its whole duration. */
+  /* Sans ça, le calque de la transition mange les clics pendant toute sa durée. */
   pointer-events: none;
 }
 
-::view-transition-old(.nav-forward) {
-  --slide-offset: -60px;
-  animation:
-    150ms ease-in both duel-vt-fade reverse,
-    400ms ease-in-out both duel-vt-slide reverse;
+::view-transition-old(.nav-fondu) {
+  animation: 300ms ease-in-out both duel-vt-fade reverse;
 }
-::view-transition-new(.nav-forward) {
-  --slide-offset: 60px;
-  animation:
-    210ms ease-out 150ms both duel-vt-fade,
-    400ms ease-in-out both duel-vt-slide;
-}
-
-::view-transition-old(.nav-back) {
-  --slide-offset: 60px;
-  animation:
-    150ms ease-in both duel-vt-fade reverse,
-    400ms ease-in-out both duel-vt-slide reverse;
-}
-::view-transition-new(.nav-back) {
-  --slide-offset: -60px;
-  animation:
-    210ms ease-out 150ms both duel-vt-fade,
-    400ms ease-in-out both duel-vt-slide;
+::view-transition-new(.nav-fondu) {
+  animation: 300ms ease-in-out both duel-vt-fade;
 }
 
 @keyframes duel-vt-fade {
@@ -158,14 +142,6 @@ button:not(:disabled),
   }
   to {
     opacity: 1;
-  }
-}
-@keyframes duel-vt-slide {
-  from {
-    translate: var(--slide-offset);
-  }
-  to {
-    translate: 0;
   }
 }
 
@@ -1245,12 +1221,11 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 /* ---------------------------------------------------------------------------
    L'écran de chargement.
 
-   Le fond reste — DuelStage vit dans le gabarit et n'est pas remplacé. Seul le
-   mot arrive, lettre après lettre, puis respire sur place tant qu'on attend.
-
-   Le voile n'apparaît qu'au bout d'un quart de seconde : un chargement rapide
-   ne doit pas produire un éclair de « Chargement » aussitôt disparu, ce qui se
-   remarque bien plus qu'une attente franche.
+   Le fond reste — DuelStage vit dans le gabarit et n'est pas remplacé —, et il
+   n'y a plus de mot par-dessus depuis le 10 octobre 2026 : l'attente ne se
+   voit qu'à son volet de sortie. L'animation d'apparition reste, parce que
+   l'attente se mesure sur elle (components/ui/attente.ts) et que son quart de
+   seconde est celui que `APPARITION_MS` garde (lib/chargement.ts).
    --------------------------------------------------------------------------- */
 .duel-load {
   animation: duel-load-appear 0.35s ease-out 0.25s backwards;
@@ -1265,43 +1240,8 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   }
 }
 
-/* Deux temps sur la même lettre : la chute, puis l'ondulation qui prend le
-   relais une fois posée. Le décalage par lettre fait courir la vague. */
-.duel-load-letter {
-  display: inline-block;
-  animation:
-    duel-load-drop 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) backwards,
-    duel-load-wave 1.7s ease-in-out infinite;
-}
-
-@keyframes duel-load-drop {
-  0% {
-    opacity: 0;
-    transform: translateY(-70%) rotate(-10deg) scale(0.8);
-  }
-  70% {
-    opacity: 1;
-    transform: translateY(8%) rotate(3deg) scale(1.05);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes duel-load-wave {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-16%);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .duel-load,
-  .duel-load-letter {
+  .duel-load {
     animation: none;
   }
 }
@@ -1815,247 +1755,76 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 /* ---------------------------------------------------------------------------
    LES PASSAGES — jamais de coupe franche.
 
-   Trois habits au choix (lib/animations.ts) : le voile, le rideau et le
-   travelling. Leur phase — il se ferme, il tient, il se rouvre — vient de
+   Deux volets jaunes, sans mot (10 octobre 2026) : le VERTICAL vers la bonne
+   réponse — il monte du bas, tient, repart par le haut — et l'HORIZONTAL vers
+   la question suivante — il entre par la gauche, tient, sort par la droite.
+   Leur phase — il se ferme, il tient, il se rouvre — vient de
    lib/multi/passages.ts, et le composant monte chaque animation avec un
    `animation-delay` NÉGATIF pour la remettre à l'heure au milliseconde près.
    Les DURÉES viennent aussi du composant, qui les tient de
-   `PROFILS_DE_PASSAGE` : deux valeurs ici et là-bas dériveraient.
+   `VOLET_D_ENTREE` et `VOLET_DE_SORTIE` : deux valeurs ici et là-bas
+   dériveraient. Fermé est l'état écrit en clair ; les animations n'en
+   décrivent que l'aller et le retour.
 
-   Aucun habit ne décide de l'instant où l'écran change : la bascule tombe au
-   même moment pour toute la table, quel que soit ce que chacun a choisi.
+   Une courbe SYMÉTRIQUE, et c'est ce qui fait la douceur : `--royale-pose`
+   freine fort à l'arrivée, ce qui va bien à un objet qui se pose, mais donne
+   à un volet l'allure de quelque chose qui claque.
    --------------------------------------------------------------------------- */
-
-/* LE VOILE. Une courbe SYMÉTRIQUE, et c'est ce qui fait la douceur :
-   `--royale-pose` freine fort à l'arrivée, ce qui va bien à un objet qui se
-   pose, mais donne à un voile l'allure d'un volet qui claque. */
-.royale-voile {
+.royale-volet {
   position: fixed;
   inset: -6% -4%;
   z-index: 45;
   pointer-events: none;
   border-radius: 3rem;
   background: var(--candy-gold);
-  display: grid;
-  place-items: center;
+  box-shadow:
+    inset 0 0 0 10px color-mix(in srgb, var(--candy-gold) 70%, white),
+    inset 0 0 0 20px color-mix(in srgb, var(--candy-gold) 85%, black);
   animation-timing-function: var(--royale-doux);
   animation-fill-mode: both;
 }
-.royale-voile[data-phase="ferme"] {
-  animation-name: royale-voile-ferme;
+.royale-volet[data-passage="vertical"][data-phase="ferme"] {
+  animation-name: royale-volet-monte;
 }
-.royale-voile[data-phase="ouvre"] {
-  animation-name: royale-voile-ouvre;
+.royale-volet[data-passage="vertical"][data-phase="ouvre"] {
+  animation-name: royale-volet-repart-en-haut;
 }
-@keyframes royale-voile-ferme {
+.royale-volet[data-passage="horizontal"][data-phase="ferme"] {
+  animation-name: royale-volet-entre;
+}
+.royale-volet[data-passage="horizontal"][data-phase="ouvre"] {
+  animation-name: royale-volet-sort-a-droite;
+}
+@keyframes royale-volet-monte {
   from {
     translate: 0 106%;
-    rotate: -2deg;
-  }
-  to {
-    translate: 0 0;
-    rotate: 0deg;
   }
 }
-@keyframes royale-voile-ouvre {
-  from {
-    translate: 0 0;
-    rotate: 0deg;
-  }
+@keyframes royale-volet-repart-en-haut {
   to {
     translate: 0 -106%;
-    rotate: 2deg;
   }
 }
-
-/* LE RIDEAU. Deux pans de velours se ferment depuis les côtés sous leur
-   lambrequin, tiennent sur un médaillon « Royale », puis se rouvrent. Fermé
-   est l'état écrit en clair : les animations n'en décrivent que l'aller et le
-   retour. */
-.royale-rideau {
-  position: fixed;
-  inset: 0;
-  z-index: 45;
-  pointer-events: none;
-  overflow: hidden;
-  container-type: inline-size;
-}
-.royale-rideau__pan {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 51%;
-  background: repeating-linear-gradient(
-    90deg,
-    #4a0a20 0 0.9cqw,
-    #7d1537 0.9cqw 3cqw,
-    #a52a55 3cqw 3.8cqw,
-    #7d1537 3.8cqw 5.8cqw
-  );
-  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
-  animation-fill-mode: both;
-}
-.royale-rideau__pan::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2.6cqw;
-  background: var(--candy-gold);
-  box-shadow: 0 -3px 0 var(--candy-ink);
-}
-.royale-rideau__pan--g {
-  left: 0;
-  border-right: clamp(4px, 0.7cqw, 8px) solid var(--candy-gold);
-  box-shadow: 3px 0 0 var(--candy-ink);
-}
-.royale-rideau__pan--d {
-  right: 0;
-  border-left: clamp(4px, 0.7cqw, 8px) solid var(--candy-gold);
-  box-shadow: -3px 0 0 var(--candy-ink);
-}
-.royale-rideau__lambrequin {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 7cqw;
-  z-index: 2;
-  background: #4a0a20;
-  border-bottom: 3px solid var(--candy-ink);
-  animation-duration: 600ms;
-  animation-timing-function: var(--royale-pose);
-  animation-fill-mode: both;
-}
-.royale-rideau__lambrequin::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 100%;
-  height: 2.2cqw;
-  background: radial-gradient(
-      circle at 50% 0,
-      var(--candy-gold) 0 1.5cqw,
-      var(--candy-ink) 1.5cqw 1.85cqw,
-      transparent 1.85cqw
-    )
-    0 0 / 4cqw 2.2cqw repeat-x;
-}
-.royale-rideau__medaillon {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
-  z-index: 3;
-  padding: 1.4cqw 4cqw;
-  border-radius: 999px;
-  background: var(--candy-ink);
-  border: 4px solid var(--candy-gold);
-  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
-  animation-timing-function: var(--royale-ressort);
-  animation-fill-mode: both;
-}
-.royale-rideau__medaillon span {
-  display: block;
-  font-size: clamp(28px, 6.6cqw, 68px);
-  line-height: 1;
-  color: var(--candy-gold);
-  text-transform: uppercase;
-}
-@keyframes rideau-ferme-g {
+@keyframes royale-volet-entre {
   from {
-    translate: -102% 0;
+    translate: -106% 0;
   }
 }
-@keyframes rideau-ferme-d {
-  from {
-    translate: 102% 0;
-  }
-}
-@keyframes rideau-ouvre-g {
+@keyframes royale-volet-sort-a-droite {
   to {
-    translate: -102% 0;
+    translate: 106% 0;
   }
 }
-@keyframes rideau-ouvre-d {
-  to {
-    translate: 102% 0;
-  }
-}
-@keyframes rideau-lambrequin-tombe {
-  from {
-    translate: 0 -140%;
-  }
-}
-@keyframes rideau-lambrequin-monte {
-  to {
-    translate: 0 -140%;
-  }
-}
-@keyframes rideau-medaillon-eclot {
-  from {
-    scale: 0.4;
-    opacity: 0;
-  }
-}
-@keyframes rideau-medaillon-part {
-  to {
-    scale: 0.85;
-    opacity: 0;
-  }
-}
-
-/* LE TRAVELLING. Pas de rideau : l'écran qui part recule et se brouille
-   pendant que celui qui arrive avance et se précise. Le seul des trois qui
-   ne cache jamais tout l'écran. L'écran qui part est posé par-dessus, en
-   absolu, le temps de s'effacer. */
 .royale-scenes {
   position: relative;
 }
-.royale-scenes__part {
-  position: absolute;
-  inset: 0 0 auto 0;
-  z-index: 1;
-  pointer-events: none;
-  animation: royale-travelling-part 1000ms var(--royale-doux) both;
-}
-.royale-scenes__arrive {
-  animation: royale-travelling-arrive 1000ms var(--royale-doux) both;
-}
-@keyframes royale-travelling-part {
-  to {
-    scale: 0.92;
-    filter: blur(8px);
-    opacity: 0;
-  }
-}
-@keyframes royale-travelling-arrive {
-  from {
-    scale: 1.06;
-    filter: blur(8px);
-    opacity: 0;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
-  /* Sans mouvement, un passage qui ne bouge pas masquerait l'écran pour
-     toujours : il disparaît, et l'écran change d'un coup. */
-  .royale-voile,
-  .royale-rideau,
-  .royale-scenes__part {
+  /* Sans mouvement, un volet qui ne bouge pas masquerait l'écran pour
+     toujours : il disparaît, et l'écran change d'un coup. Le style en ligne
+     du composant porte la durée, d'où la priorité. */
+  .royale-volet {
     display: none;
-  }
-  .royale-scenes__arrive {
-    animation: none;
-  }
-  /* Posées en ligne par le composant, d'où la priorité : sans elle, le style
-     de l'élément l'emporterait sur la préférence. */
-  .royale-voile,
-  .royale-rideau *,
-  .royale-scenes__part,
-  .royale-scenes__arrive {
     animation: none !important;
   }
 }
@@ -2433,65 +2202,81 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   font-size: 2.4rem;
   line-height: 1;
 }
-.trappe-mot__bulle {
-  position: relative;
-  display: flex;
+/* Les deux bulles, posées l'une sur l'autre dans la même cellule : elles
+   tiennent la place de la plus haute, et une seule se montre à la fois. Une
+   vraie bulle de bande dessinée, comme dans la maquette : blanche, cerclée
+   d'encre, sa pointe vers qui parle. */
+.trappe-mot__bulles {
+  display: grid;
   flex: 1;
   min-width: 0;
-  flex-direction: column;
-  gap: 0.6rem;
-  padding: 0.85rem 1.3rem;
-  border-color: var(--candy-gold);
 }
-.trappe-mot__part {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  margin: 0;
+.trappe-mot__bulle {
+  grid-area: 1 / 1;
+  position: relative;
+  align-self: center;
+  padding: 0.75rem 1.15rem 0.85rem;
+  border-radius: 18px;
+  background: #ffffff;
+  color: var(--candy-ink);
+  border: 3px solid var(--candy-ink);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+  visibility: hidden;
+  transform-origin: 0 50%;
 }
-/* L'astuce rejoint l'information une fois celle-ci lue : sa place est tenue,
-   elle apparaît dessous. */
-.trappe-mot__astuce {
-  padding-top: 0.55rem;
-  border-top: 2px dashed color-mix(in srgb, var(--candy-gold) 45%, transparent);
-  opacity: 0;
-  translate: 0 0.4rem;
-  transition:
-    opacity 300ms var(--royale-doux),
-    translate 420ms var(--royale-ressort);
+.trappe-mot__bulle[data-visible] {
+  visibility: visible;
+  animation: trappe-bulle-pop 350ms var(--royale-ressort) both;
 }
-.trappe-mot__astuce[data-visible] {
-  opacity: 1;
-  translate: 0 0;
+@keyframes trappe-bulle-pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
 }
-/* La pointe de la bulle, vers celle qui parle. */
-.trappe-mot__bulle::before {
+/* La pointe, vers la gauche : l'encre dessous, le blanc par-dessus. */
+.trappe-mot__bulle::before,
+.trappe-mot__bulle::after {
   content: "";
   position: absolute;
-  left: -0.7rem;
   top: 50%;
-  width: 1.1rem;
-  aspect-ratio: 1;
   translate: 0 -50%;
-  rotate: 45deg;
-  background: var(--card);
-  border-left: 3px solid var(--candy-gold);
-  border-bottom: 3px solid var(--candy-gold);
+  border-style: solid;
+  border-color: transparent;
 }
-.trappe-mot__part b {
-  font-size: 0.7rem;
-  font-weight: 900;
-  letter-spacing: 0.16em;
+.trappe-mot__bulle::before {
+  left: -16px;
+  border-width: 11px 14px 11px 0;
+  border-right-color: var(--candy-ink);
+}
+.trappe-mot__bulle::after {
+  left: -9px;
+  z-index: 1;
+  border-width: 8px 10px 8px 0;
+  border-right-color: #ffffff;
+}
+.trappe-mot__bulle small {
+  display: block;
+  margin-bottom: 0.25em;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--candy-gold);
+  color: #8a4fd0;
 }
-.trappe-mot__part span {
-  font-size: 0.95rem;
-  font-weight: 700;
+.trappe-mot__bulle p {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 600;
   line-height: 1.35;
+  text-wrap: pretty;
 }
-.trappe-mot__astuce span {
-  color: var(--candy-gold);
+
+/* Le crochet d'une astuce — ses capitales —, en gras de couleur
+   (components/quiz/astuce-en-valeur.tsx). */
+.astuce-fort {
+  font-weight: 900;
+  color: var(--candy-p2);
 }
 
 /* Par-dessus tout l'écran, colonnes comprises. */
@@ -2580,10 +2365,12 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   .trappe-annonce,
   .trappe-clac,
   .trappe-mot,
-  .trappe-mot__astuce,
   .trappe-dalle,
   .trappe-etape {
     transition: none;
+  }
+  .trappe-mot__bulle[data-visible] {
+    animation: none;
   }
 }
 

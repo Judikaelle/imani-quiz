@@ -1,43 +1,17 @@
-import type { PassageId } from "@/lib/multi/passages";
-
 /**
- * Les animations au choix : le passage du Battle Royale et la saignée.
+ * Les animations au choix : l'habit de la saignée.
  *
- * Deux réglages d'APPAREIL, comme le volume : aucun ne change ce qui se passe
- * dans la partie, seulement ce qu'on en voit. Le passage bascule au même
- * instant quel que soit son habit (lib/multi/passages.ts), et la saignée
- * coûte les mêmes points quelle que soit la façon de la montrer.
+ * Un réglage d'APPAREIL, comme le volume : il ne change pas ce qui se passe
+ * dans la partie, seulement ce qu'on en voit — la saignée coûte les mêmes
+ * points quelle que soit la façon de la montrer. Le défaut est celui des
+ * maquettes : le compteur et la vignette en Duel et en Multijoueur, les pièces
+ * à l'Entraînement, où le score est à l'écran.
  *
- * Le voile doré est le passage par défaut depuis le 10 octobre 2026, à la
- * demande de Pierre : c'est le passage d'origine, et le rideau que
- * recommandaient les maquettes du 29 septembre 2026 reste au choix. Pour la
- * saignée, le défaut est celui des maquettes : le compteur et la vignette en
- * Duel et en Multijoueur, les pièces à l'Entraînement, où le score est à
- * l'écran.
+ * Le passage du Battle Royale se choisissait ici aussi — voile, rideau,
+ * travelling, iris. Depuis le 10 octobre 2026, ce sont deux volets jaunes
+ * sans mot, le vertical vers la réponse et l'horizontal vers la question
+ * suivante, pour tout le monde (lib/multi/passages.ts).
  */
-
-export const PASSAGES: readonly { id: PassageId; nom: string; quoi: string }[] = [
-  {
-    id: "voile",
-    nom: "Le voile",
-    quoi: "Un pan doré monte du bas, tient fermé sur « Royale », repart par le haut.",
-  },
-  {
-    id: "rideau",
-    nom: "Le rideau",
-    quoi: "Deux pans de velours se ferment sur « Royale », puis se rouvrent. Le plus théâtral.",
-  },
-  {
-    id: "travelling",
-    nom: "Le travelling",
-    quoi: "Un fondu enchaîné : l’écran recule et se brouille pendant que le suivant se précise.",
-  },
-];
-
-export const PASSAGE_PAR_DEFAUT: PassageId = "voile";
-
-export const estPassage = (valeur: unknown): valeur is PassageId =>
-  typeof valeur === "string" && PASSAGES.some((p) => p.id === valeur);
 
 export const SAIGNEES = [
   {

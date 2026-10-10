@@ -23,10 +23,9 @@ import {
   TOUCHE_PAR_DEFAUT,
   type ToucheId,
 } from "@/lib/apparence";
-import { estPassage, estSaignee, PASSAGE_PAR_DEFAUT, SAIGNEE_PAR_DEFAUT, type SaigneeId } from "@/lib/animations";
+import { estSaignee, SAIGNEE_PAR_DEFAUT, type SaigneeId } from "@/lib/animations";
 import { ARRIVEE_PAR_DEFAUT, type Arrivee, estArrivee } from "@/lib/arrivee";
 import { AVATAR_KEY } from "@/lib/duel/avatars";
-import type { PassageId } from "@/lib/multi/passages";
 
 export const SETTINGS_KEYS = {
   musicVolume: "duel-music-volume-full",
@@ -42,10 +41,10 @@ export const SETTINGS_KEYS = {
   journalVu: "duel-journal-vu",
   /** Le projecteur enchaîne ses cartes tout seul, sans qu'on ait à les relancer. */
   revealAuto: "duel-reveal-auto",
+  /** L'enchaînement du projecteur du Multijoueur — voir readRevealMultiAuto. */
+  revealMultiAuto: "multi-reveal-auto",
   /** Comment les éléments arrivent à l'écran — voir lib/arrivee.ts. */
   arrivee: "duel-arrivee",
-  /** Le passage d'écran du Battle Royale — voir lib/animations.ts. */
-  passage: "duel-passage",
   /** Comment la saignée se montre — voir lib/animations.ts. */
   saignee: "duel-saignee",
   /** Le fond, la touche de couleur et le décor — voir lib/apparence.ts, d'où viennent les clés. */
@@ -160,6 +159,17 @@ export const readRevealAuto = () => stored(SETTINGS_KEYS.revealAuto) === "1";
 export const writeRevealAuto = (auto: boolean) => write(SETTINGS_KEYS.revealAuto, auto ? "1" : "0");
 
 /**
+ * Le projecteur du Multijoueur enchaîne-t-il tout seul chez son meneur ?
+ *
+ * OUI PAR DÉFAUT, à l'inverse du duel : il l'a toujours fait, sans bouton pour
+ * l'arrêter, et le bouton « Auto » que Pierre a demandé le 10 octobre 2026 sert
+ * à le couper — pas à changer ce que voit qui n'y touche pas. Une clé à part
+ * pour la même raison.
+ */
+export const readRevealMultiAuto = () => stored(SETTINGS_KEYS.revealMultiAuto) !== "0";
+export const writeRevealMultiAuto = (auto: boolean) => write(SETTINGS_KEYS.revealMultiAuto, auto ? "1" : "0");
+
+/**
  * Le rythme du projecteur.
  *
  * Cinq temps d'environ deux secondes par question, c'est une minute et demie
@@ -247,15 +257,11 @@ export const readDecor = (): DecorId => {
 export const writeDecor = (id: DecorId) => write(SETTINGS_KEYS.decor, id);
 
 /**
- * Le passage du Battle Royale et l'habit de la saignée, choisis dans Options —
- * voir lib/animations.ts. Une valeur inconnue rend le défaut recommandé.
+ * L'habit de la saignée, choisi dans Options — voir lib/animations.ts. Une
+ * valeur inconnue rend le défaut recommandé. (Le passage du Battle Royale se
+ * choisissait ici aussi, jusqu'au 10 octobre 2026 : sa clé, « duel-passage »,
+ * n'est plus lue.)
  */
-export const readPassage = (): PassageId => {
-  const raw = stored(SETTINGS_KEYS.passage);
-  return estPassage(raw) ? raw : PASSAGE_PAR_DEFAUT;
-};
-export const writePassage = (id: PassageId) => write(SETTINGS_KEYS.passage, id);
-
 export const readSaignee = (): SaigneeId => {
   const raw = stored(SETTINGS_KEYS.saignee);
   return estSaignee(raw) ? raw : SAIGNEE_PAR_DEFAUT;

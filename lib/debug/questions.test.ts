@@ -95,19 +95,21 @@ describe("la fouille du corpus", () => {
     assert.deepEqual(avecNiveau.questions.map((q) => q.id).sort(), ["cg-histoire-q0", "cg-sciences-q0"]);
   });
 
-  it("dit d'où vient une vérification : un lot, Wikidata, ou une autre passe", async () => {
+  it("dit d'où vient une vérification : une main, un lot, Wikidata, ou une autre passe", async () => {
     const verifier = (id: string, note: string) =>
       contentDb.update(quizQuestion).set({ factCheck: "verified", factCheckNote: note }).where(eq(quizQuestion.id, id)).run();
     await verifier("cg-histoire-q1", "Générée depuis l'entité Wikidata Q408, dont la réponse est lue directement.\nSource : https://www.wikidata.org/wiki/Q408");
     await verifier("cg-histoire-q2", "Confirmée sur l'article.\nSource : https://fr.wikipedia.org/wiki/Canberra");
     await verifier("cg-sciences-q1", "Confirmée par la NASA.\nSource : https://science.nasa.gov/");
+    await verifier("cg-sciences-q0", "Vérifiée à la main par Pierre, le 10 octobre 2026, dans Debug › Corpus.");
     const lots = ["cg-histoire-q2"];
-    const ids = async (origine: "lots" | "wikidata" | "autre") =>
+    const ids = async (origine: "main" | "lots" | "wikidata" | "autre") =>
       (await chercherQuestions("toutes", null, null, 1, { origine, lotsConnus: lots })).questions.map((q) => q.id).sort();
 
+    assert.deepEqual(await ids("main"), ["cg-sciences-q0"]);
     assert.deepEqual(await ids("wikidata"), ["cg-histoire-q1"]);
     assert.deepEqual(await ids("lots"), ["cg-histoire-q2"]);
-    // Ni Wikidata ni un lot, et jamais une question encore à vérifier.
+    // Ni une main, ni Wikidata, ni un lot, et jamais une question encore à vérifier.
     assert.deepEqual(await ids("autre"), ["cg-sciences-q1"]);
   });
 

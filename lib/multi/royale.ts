@@ -319,10 +319,11 @@ export function fautRallonger(nbQuestions: number, suivante: number, marge = MAR
  * faisait une seconde révélation. La trappe reste à l'écran, arrêtée sur sa
  * dernière image, le temps que le passage de sortie se ferme dessus et se
  * rouvre sur la question — joué entier AVANT elle, pour avoir fini quand la
- * lecture commence (voir `passageDeSortie`). D'où la durée du plus long des
- * passages, que `royale.test.ts` garde égale à `AVANCE_DE_SORTIE_MAX_MS`.
+ * lecture commence (voir `passageDeSortie`). D'où la durée du volet de
+ * sortie, que `royale.test.ts` garde égale à `AVANCE_DE_SORTIE_MAX_MS` : une
+ * seconde depuis le 10 octobre 2026, contre 1,6 s.
  */
-export const TEMPS_DE_SORTIE_MS = 1_600;
+export const TEMPS_DE_SORTIE_MS = 1_000;
 
 /**
  * Le temps que la bonne réponse reste à l'écran, entre la fin d'une question et
@@ -365,13 +366,12 @@ export const DUREE_DE_REVELATION_MS = 18_000;
  * le passage de sortie, qui part à l'heure du serveur, et la trappe serait
  * couverte avant sa fin.
  *
- * C'est la durée ENTIÈRE du plus long des passages — fermeture, tenue
- * et réouverture, 1,6 s —, et non plus sa seule fermeture : la révélation
- * partait au début de la réouverture et tournait sous le voile. Réservée
- * entière, elle coûte pourtant 600 ms de moins qu'avant, le voile ayant perdu
- * deux secondes.
+ * C'est la durée ENTIÈRE du volet d'entrée — fermeture, tenue et
+ * réouverture —, et non sa seule fermeture : la révélation partait au début
+ * de la réouverture et tournait sous le voile. Une seconde depuis le
+ * 10 octobre 2026, contre 1,6 s : Pierre trouvait la transition trop longue.
  */
-export const PASSAGE_D_ENTREE_MS = 1_600;
+export const PASSAGE_D_ENTREE_MS = 1_000;
 
 /**
  * Combien de temps sépare la fin de la trappe de la question suivante, pour ce

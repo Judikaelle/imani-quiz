@@ -163,7 +163,7 @@ describe("le temps entre la trappe et la question suivante", () => {
     // survivantes : une seconde révélation après la trappe, que Pierre a
     // retirée le 10 octobre 2026. Il ne reste que le passage vers la question.
     for (const n of [1, 5, 19, 20, 50]) assert.equal(dureeDuBalayage(n), TEMPS_DE_SORTIE_MS, `${n} figures`);
-    assert.equal(dureeDuBalayage(50), 1_600);
+    assert.equal(dureeDuBalayage(50), 1_000);
   });
 
   it("ne rend jamais de durée négative, ni de temps sans personne à révéler", () => {

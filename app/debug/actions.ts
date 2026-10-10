@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getSessionUsername } from "@/lib/auth/session";
 import { peutDebugger } from "@/lib/debug/acces";
-import { leverSignalement, retoucherQuestion } from "@/lib/debug/retouche";
+import { leverSignalement, retoucherQuestion, verifierALaMain } from "@/lib/debug/retouche";
 import { lireSaisie, type ResultatRetouche } from "@/lib/debug/retouche-regles";
 import { viderErreurs } from "@/lib/erreurs/journal";
 import { creerSeanceSurQuestions } from "@/lib/solo/queries";
@@ -64,6 +64,18 @@ export async function leverSignalementAction(questionId: string): Promise<{ ok: 
   const resultat = await leverSignalement(username!, questionId);
   if (resultat.ok) revalidatePath("/debug");
   return resultat;
+}
+
+/**
+ * Marque une question vérifiée à la main — voir verifierALaMain. Même garde,
+ * et la trace part au journal des retouches. Une action de formulaire : rien
+ * à rendre, la page se relit.
+ */
+export async function verifierALaMainAction(questionId: string): Promise<void> {
+  const username = await getSessionUsername();
+  if (!peutDebugger(username)) throw new Error("Réservé au mode debug.");
+  const resultat = await verifierALaMain(username!, questionId);
+  if (resultat.ok) revalidatePath("/debug");
 }
 
 /** Vide le journal des erreurs. Même garde que le reste du mode debug. */

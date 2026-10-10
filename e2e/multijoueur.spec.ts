@@ -62,9 +62,15 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
   await Promise.all([repondreSansAttendre(a), repondreSansAttendre(b), repondreSansAttendre(c)]);
   await expect(a.getByText("Question 2/5")).toBeVisible({ timeout: 45_000 });
 
-  // Le troisième s'en va. Les deux autres ne l'attendent plus.
-  await c.getByRole("button", { name: "Quitter" }).click();
-  await c.getByRole("button", { name: "Quitter" }).click();
+  // Le troisième s'en va — par le bouton d'accueil et sa confirmation : il
+  // n'y a plus de « Quitter » dans l'en-tête de la question depuis le
+  // 10 octobre 2026. Les deux autres ne l'attendent plus.
+  const salleDeC = c.url();
+  await c.getByRole("button", { name: "Aller au menu principal" }).click();
+  await expect(c.getByText("Quitter la partie ?")).toBeVisible();
+  await c.getByRole("button", { name: "Quitter", exact: true }).click();
+  await expect(c).toHaveURL(/\/$/, { timeout: 20_000 });
+  await c.goto(salleDeC);
   await expect(c.getByText("Tu as quitté cette partie.")).toBeVisible({ timeout: 20_000 });
 
   for (let tour = 2; tour <= 5; tour++) {
@@ -84,6 +90,10 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
   // L'invité ne mène pas : il le voit dit, sans bouton pour avancer.
   await expect(b.getByText(/Pierre mène le projecteur/)).toBeVisible();
   await expect(b.getByRole("button", { name: "Question suivante" })).toHaveCount(0);
+  await expect(b.locator("[data-reveal-auto]")).toHaveCount(0);
+  // L'hôte a sa bascule « Auto » contre « Question suivante », allumée par
+  // défaut : le projecteur enchaînait déjà tout seul, elle sert à le couper.
+  await expect(a.getByRole("button", { name: "Auto" })).toHaveAttribute("aria-pressed", "true");
 
   // L'hôte avance, et les deux écrans suivent.
   await a.getByRole("button", { name: "Question suivante" }).click();

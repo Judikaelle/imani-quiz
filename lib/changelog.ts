@@ -144,6 +144,43 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.55.4",
+    date: "2026-10-10",
+    heure: "18:45",
+    pousseur: "Pierre",
+    title: "Des volets, et plus de chargement",
+    entries: [
+      {
+        kind: "changement",
+        text: "**En partie, les passages sont des volets jaunes, sans un mot dessus**&nbsp;: un volet vertical vers la bonne réponse, un volet horizontal vers la question suivante. «&nbsp;Royale&nbsp;» n’est plus écrit sur le voile, et le choix du passage — voile, rideau ou travelling — quitte les Options.",
+      },
+      {
+        kind: "changement",
+        text: "**Au Battle Royale, le passage vers la trappe est plus court**&nbsp;: chaque volet dure une seconde au lieu de 1,6, et celui d’entrée ne se ferme qu’au dernier moment, quand la trappe est prête — la question reste à l’écran pendant ce temps, au lieu d’un écran jaune. Vingt secondes entre deux questions au lieu de vingt et une.",
+      },
+      {
+        kind: "changement",
+        text: "**Le mot de la fin se dit en deux bulles, l’une après l’autre**, comme dans la maquette&nbsp;: «&nbsp;Le savais-tu&nbsp;?&nbsp;» d’abord, puis «&nbsp;Pour s’en souvenir&nbsp;» à sa place. **Le crochet de l’astuce passe en gras rose** — «&nbsp;**SATUR**ne est **SATUR**ée de lunes&nbsp;» —, là comme dans la correction de l’Entraînement et dans Mes erreurs.",
+      },
+      {
+        kind: "changement",
+        text: "**Plus d’écran «&nbsp;Chargement&nbsp;» entre les menus**&nbsp;: l’écran d’avant reste affiché jusqu’à ce que le suivant soit prêt, puis passe la main en fondu, en trois dixièmes de seconde. L’attente d’une partie qui démarre n’affiche plus de mot non plus.",
+      },
+      {
+        kind: "changement",
+        text: "**Le bouton «&nbsp;Quitter&nbsp;» disparaît de l’en-tête de la question**&nbsp;: on quitte par le bouton d’accueil en haut à gauche, ou par Échap et Start, et c’est la confirmation qui dit ce que le départ coûte.",
+      },
+      {
+        kind: "correctif",
+        text: "**Le bouton «&nbsp;Auto&nbsp;» revient à côté de «&nbsp;Question suivante&nbsp;»** dans le projecteur du Multijoueur, pour la personne qui mène&nbsp;: allumé, la question suivante part seule à la fin du projecteur. L’appareil s’en souvient.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **Debug › Corpus marque une question vérifiée à la main**, par un bouton ou dès qu’une retouche est enregistrée&nbsp;: elle passe «&nbsp;vérifiée&nbsp;», sa note dit qui l’a relue et quand, en tête de l’ancienne, et un badge «&nbsp;✋ à la main&nbsp;» la signale. Le filtre d’origine les retrouve. Comme les retouches, ça s’écrit dans la base de Hyphe et se consigne dans le journal des retouches.",
+      },
+    ],
+  },
+  {
     version: "0.55.3",
     date: "2026-10-10",
     heure: "17:13",

@@ -96,7 +96,11 @@ retouches de questions faites dans Debug › Corpus** par Pierre ou Tony
 (énoncé, propositions, explication, astuce, niveau, variantes — voir
 [`lib/debug/retouche.ts`](lib/debug/retouche.ts)) : Hyphe joue les mêmes
 questions et voit la retouche aussitôt, et chacune se consigne dans la base
-de jeu (`question_retouche`), puisque Hyphe ne garde pas d'historique. Rien
+de jeu (`question_retouche`), puisque Hyphe ne garde pas d'historique.
+Depuis le 10 octobre 2026, une retouche enregistrée — ou le bouton
+« Vérifiée à la main » — écrit aussi la vérification : statut `verified`, et
+une note qui commence par « Vérifiée à la main par … », la note d'avant
+gardée dessous. Rien
 d'autre ne s'écrit dans le contenu depuis Tricky Quiz. Un jeton en lecture
 seule couperait ces deux écritures, sans un mot.
 

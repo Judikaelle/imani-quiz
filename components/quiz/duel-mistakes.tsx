@@ -1,5 +1,6 @@
 "use client";
 
+import { AstuceEnValeur } from "@/components/quiz/astuce-en-valeur";
 import { DateLocale } from "@/components/ui/date-locale";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
@@ -202,7 +203,7 @@ export function DuelMistakes({ mistakes }: { mistakes: DuelMistake[] }) {
                 <span className="mr-2" aria-hidden="true">
                   💡
                 </span>
-                {m.mnemonic}
+                <AstuceEnValeur texte={m.mnemonic} />
               </p>
             )}
 
