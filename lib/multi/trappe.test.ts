@@ -3,15 +3,16 @@ import { describe, it } from "node:test";
 import { DUREE_DE_REVELATION_MS } from "./royale";
 import type { SortDeJoueur } from "./resolution";
 import {
+  capaciteDeTrappe,
   casesVoisines,
-  dispositionDesCases,
   type EntreeDeTrappe,
   FIN_DU_REJEU_MS,
+  type GeometrieDeTrappe,
   motDeLaFin,
-  placeDansLaCase,
-  planDeTrappe,
+  planDeTrappe as planSur,
   poseA,
-  tuileDeColonne,
+  type Rect,
+  tuileA,
   viesA,
 } from "./trappe";
 
@@ -36,6 +37,39 @@ function sort(username: string, choix: string | null, vies = 2, extra: Partial<S
     ...extra,
   };
 }
+
+/** Le diamètre des figures sur les cases, dans la géométrie de ces tests. */
+const D = 30;
+
+/**
+ * Une géométrie comme l'écran la mesurerait : les propositions en deux colonnes
+ * — ou en une seule, comme sur un téléphone —, chaque plancher avec autant de
+ * places que la case la plus pleine, huit par rangée, et les figures des
+ * colonnes de part et d'autre.
+ */
+function geometrie(e: EntreeDeTrappe, colonnes = 2): GeometrieDeTrappe {
+  const capacite = capaciteDeTrappe(e);
+  const rangees = Math.ceil(capacite / 8);
+  const cases = e.propositions.map((_, i) => {
+    const plancher = {
+      x: 300 + (i % colonnes) * 340,
+      y: 200 + Math.floor(i / colonnes) * (rangees * (D + 4) + 80),
+      w: 300,
+      h: rangees * (D + 4) + 4,
+    };
+    const places = Array.from({ length: capacite }, (_, k) => ({
+      x: plancher.x + 4 + D / 2 + (k % 8) * (D + 4),
+      y: plancher.y + 4 + D / 2 + Math.floor(k / 8) * (D + 4),
+    }));
+    return { plancher, places };
+  });
+  const maisons = Object.fromEntries(
+    e.sorts.map((s, i) => [s.username, { x: i % 2 ? 1_100 : 100, y: 150 + Math.floor(i / 2) * 50, taille: 40 }]),
+  );
+  return { cases, diametre: D, maisons, orateur: { x: 330, y: 700, taille: 48 } };
+}
+
+const planDeTrappe = (e: EntreeDeTrappe, colonnes = 2) => planSur(e, geometrie(e, colonnes));
 
 function entree(sorts: SortDeJoueur[], extra: Partial<EntreeDeTrappe> = {}): EntreeDeTrappe {
   return {
@@ -184,14 +218,17 @@ describe("planDeTrappe — le trajet rejoué", () => {
         { choix: "Neptune", ms: 9_000, entree: "manette" },
       ],
     });
-    const f = planDeTrappe(entree([s])).figures[0];
-    const cases = f.etapes.flatMap((e) => (e.cible.quoi === "case" ? [e.cible.case] : []));
-    assert.equal(cases[0], 0, "le focus ne naît pas sur la première proposition");
-    for (let i = 1; i < cases.length; i++) {
-      if (cases[i] === cases[i - 1]) continue;
-      assert.ok(casesVoisines(cases[i - 1], cases[i], PROPS.length), `saut de ${cases[i - 1]} à ${cases[i]}`);
+    for (const colonnes of [2, 1]) {
+      const plan = planDeTrappe(entree([s]), colonnes);
+      const planchers = plan.geometrie.cases.map((c) => c.plancher);
+      const cases = plan.figures[0].etapes.flatMap((e) => (e.cible.quoi === "case" ? [e.cible.case] : []));
+      assert.equal(cases[0], 0, "le focus ne naît pas sur la première proposition");
+      for (let i = 1; i < cases.length; i++) {
+        if (cases[i] === cases[i - 1]) continue;
+        assert.ok(casesVoisines(cases[i - 1], cases[i], planchers), `${colonnes} colonne(s) : saut de ${cases[i - 1]} à ${cases[i]}`);
+      }
+      assert.equal(cases.at(-1), 3);
     }
-    assert.equal(cases.at(-1), 3);
   });
 
   it("le même pour deux écrans qui n'ont pas montré les propositions dans le même ordre", () => {
@@ -251,66 +288,68 @@ describe("planDeTrappe — la scène tient dans le temps que le serveur réserve
   });
 });
 
-describe("la géométrie de la scène", () => {
-  const dedans = (p: { x: number; y: number }, r: { x: number; y: number; w: number; h: number }) =>
-    p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h;
+describe("la géométrie mesurée", () => {
+  const grille = (colonnes: number, n: number): Rect[] =>
+    Array.from({ length: n }, (_, i) => ({ x: (i % colonnes) * 320, y: Math.floor(i / colonnes) * 100, w: 300, h: 80 }));
 
-  it("dispose deux à cinq cases sans les faire se chevaucher", () => {
-    for (const n of [2, 3, 4, 5]) {
-      const cases = dispositionDesCases(n);
-      assert.equal(cases.length, n);
-      for (let i = 0; i < n; i++)
-        for (let j = i + 1; j < n; j++) {
-          const a = cases[i];
-          const b = cases[j];
-          const separees = a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y;
-          assert.ok(separees, `${n} cases : ${i} et ${j} se chevauchent`);
-        }
-    }
+  it("lit les voisines sur la grille de deux colonnes : jamais en diagonale", () => {
+    const quatre = grille(2, 4);
+    assert.equal(casesVoisines(0, 1, quatre), true);
+    assert.equal(casesVoisines(0, 2, quatre), true);
+    assert.equal(casesVoisines(1, 3, quatre), true);
+    assert.equal(casesVoisines(0, 3, quatre), false);
+    assert.equal(casesVoisines(1, 2, quatre), false);
+    // La dernière d'un nombre impair se range sous la première, pas au milieu.
+    const trois = grille(2, 3);
+    assert.equal(casesVoisines(2, 0, trois), true);
+    assert.equal(casesVoisines(2, 1, trois), false);
   });
 
-  it("range une case pleine sans que deux figures se recouvrent", () => {
-    const rect = dispositionDesCases(4)[0];
-    for (const capacite of [1, 7, 23, 48]) {
-      const places = Array.from({ length: capacite }, (_, k) => placeDansLaCase(k, capacite, rect));
-      for (const p of places) assert.ok(dedans(p, rect), `capacité ${capacite} : une place sort de la case`);
-      const d = places[0].diametre;
-      for (let i = 0; i < places.length; i++)
-        for (let j = i + 1; j < places.length; j++) {
-          // En unités réelles : la scène fait 16 sur 11.
-          const dist = Math.hypot((places[i].x - places[j].x) * 16, (places[i].y - places[j].y) * 11);
-          assert.ok(dist >= d * 16 * 0.99, `capacité ${capacite} : ${i} et ${j} se recouvrent`);
-        }
-    }
+  it("lit les voisines sur une seule colonne : sans sauter de case", () => {
+    const telephone = grille(1, 4);
+    assert.equal(casesVoisines(0, 1, telephone), true);
+    assert.equal(casesVoisines(2, 1, telephone), true);
+    assert.equal(casesVoisines(0, 2, telephone), false);
+    assert.equal(casesVoisines(0, 0, telephone), false);
   });
 
-  it("met la moitié de la table à gauche, l'autre à droite, sans tuile hors de sa colonne", () => {
-    for (const n of [2, 9, 25, 50]) {
-      const tuiles = Array.from({ length: n }, (_, i) => tuileDeColonne(i, n));
-      assert.equal(tuiles.filter((t) => t.cote === "gauche").length, Math.ceil(n / 2));
-      for (const t of tuiles) {
-        assert.ok(t.cote === "gauche" ? t.x + t.w <= 0.2 : t.x >= 0.8, `n=${n} : une tuile déborde`);
-        assert.ok(t.y >= 0 && t.y + t.h <= 1, `n=${n} : une tuile sort de la scène`);
-      }
-    }
+  it("ne réserve que ce que la case la plus pleine demande, parmi celles en jeu", () => {
+    const sorts = [
+      sort("a1", "Jupiter"),
+      sort("a2", "Jupiter"),
+      sort("a3", "Jupiter"),
+      sort("b1", "Saturne"),
+      sort("parti", "Saturne", 2, { abandonne: true }),
+    ];
+    assert.equal(capaciteDeTrappe(entree(sorts)), 3);
+    assert.equal(capaciteDeTrappe(entree([sort("muet", null)])), 1);
   });
 });
 
 describe("poseA — où est une figure à l'instant t", () => {
-  const sorts = [sort("a1", "Jupiter", 2), sort("moi", "Saturne", 2)];
+  const sorts = [sort("a1", "Jupiter", 2), sort("moi", "Saturne", 2), sort("b1", "Saturne", 2)];
   const plan = planDeTrappe(entree(sorts));
   const fig = (u: string) => plan.figures.find((f) => f.username === u)!;
+  const proche = (a: { x: number; y: number }, b: { x: number; y: number }, ecart = 2) =>
+    Math.abs(a.x - b.x) <= ecart && Math.abs(a.y - b.y) <= ecart;
 
-  it("invisible avant de sortir de sa colonne", () => {
-    assert.equal(poseA(fig("moi"), 0, plan).a, 0);
+  it("part de sa figure dans la colonne, à sa taille, invisible tant qu'elle n'en sort pas", () => {
+    const f = fig("moi");
+    const pose = poseA(f, 0, plan);
+    assert.equal(pose.a, 0);
+    assert.ok(proche(pose, plan.geometrie.maisons.moi), "elle ne part pas de sa colonne");
+    assert.equal(pose.s, 40 / D);
   });
 
-  it("posée à sa place quand elle valide", () => {
-    const f = fig("moi");
-    const pose = poseA(f, f.etapes.at(-1)!.t + 1, plan);
-    const place = placeDansLaCase(f.place, plan.capacite, plan.geometrie.cases[f.caseFinale!]);
-    assert.ok(Math.abs(pose.x - place.x) < 0.02 && Math.abs(pose.y - place.y) < 0.03);
-    assert.equal(pose.a, 1);
+  it("se pose sur la place mesurée de sa case quand elle valide", () => {
+    for (const u of ["moi", "b1"]) {
+      const f = fig(u);
+      const pose = poseA(f, f.etapes.at(-1)!.t + 1, plan);
+      const place = plan.geometrie.cases[f.caseFinale!].places[f.place];
+      assert.ok(proche(pose, place), `${u} n'est pas à sa place : ${pose.x}, ${pose.y}`);
+      assert.equal(pose.a, 1);
+    }
+    assert.notEqual(fig("moi").place, fig("b1").place, "deux figures d'une même case prennent la même place");
   });
 
   it("disparue après sa chute", () => {
@@ -318,8 +357,19 @@ describe("poseA — où est une figure à l'instant t", () => {
     assert.equal(poseA(f, f.tChute! + 5_000, plan).a, 0);
   });
 
-  it("rentrée dans sa colonne à la fin", () => {
+  it("dit le mot de la fin à la place mesurée de l'orateur, à sa taille", () => {
+    const f = plan.figures.find((x) => x.orateur)!;
+    const pose = poseA(f, plan.temps.mot!.de + 100, plan);
+    assert.ok(proche(pose, plan.geometrie.orateur), "l'orateur n'est pas à sa place");
+    assert.equal(pose.s, 48 / D);
+  });
+
+  it("rentrée dans sa colonne à la fin, et la tuile rallumée", () => {
     const f = fig("moi");
-    assert.equal(poseA(f, plan.temps.fin, plan).a, 0);
+    const pose = poseA(f, plan.temps.fin, plan);
+    assert.equal(pose.a, 0);
+    assert.ok(proche(pose, plan.geometrie.maisons.moi));
+    assert.equal(tuileA(f, plan.temps.fin), "pleine");
+    assert.equal(tuileA(f, f.tSortie + 1), "vide");
   });
 });

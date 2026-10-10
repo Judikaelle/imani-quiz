@@ -98,8 +98,8 @@ export async function repondreMulti(
   // un clic pendant le « 3, 2, 1 »
   // est juste une réponse très rapide, parce que les propositions sont à
   // l'écran pendant le décompte. En royale elles n'y sont pas : ce temps-là
-  // réserve le balayage de la grille (jusqu'à 4 s à cinquante, borné) puis la
-  // lecture de l'énoncé, et la charge de résolution met cet énoncé entre les
+  // réserve le passage vers la question suivante (1,6 s) puis la lecture de
+  // l'énoncé, et la charge de résolution met cet énoncé entre les
   // mains des cinquante clients dès le début de cette fenêtre. Il n'y a donc
   // aucun clic légitime à protéger, et une requête forgée répondrait juste, à
   // zéro milliseconde, à une question que personne ne voit encore — pour une
@@ -403,12 +403,12 @@ export async function arbitrerPartie(
           {
             status: "finished" as const,
             revealIndex: 0,
-            // Le DERNIER balayage a la même piste que les autres, et c'est le
-            // plus important du mode : la dernière élimination et le
-            // vainqueur. Sans cette réserve, à cinquante, il demandait douze
-            // secondes et demie et n'en recevait qu'une et demie — la grille
-            // tournait encore quand le projecteur partait. La même liste
-            // d'avant le décompte que la branche voisine, pour la même raison.
+            // La DERNIÈRE révélation a la même piste que les autres, et c'est
+            // la plus importante du mode : la dernière élimination et le
+            // vainqueur. Une grille la suivait, qui tournait encore quand le
+            // projecteur partait faute de réserve ; il ne reste que le temps
+            // de sortie (`dureeDuBalayage`). La même liste d'avant le décompte
+            // que la branche voisine, pour la même raison.
             //
             // `resolution.ts` DÉFAIT cette formule pour dater le balayage d'une
             // fin de partie (`revealStartedAt` moins le balayage et le départ) :
@@ -416,9 +416,8 @@ export async function arbitrerPartie(
             // projecteur de la même façon quand le dernier debout termine.
             //
             // LE PASSAGE ET LA RÉVÉLATION PASSENT AVANT, comme devant toute
-            // question : sans leur réserve, le dernier balayage partait à la
-            // clôture et finissait sous la révélation — l'écran sautait au
-            // classement sans qu'on voie tomber les dernières figures.
+            // question : sans leur réserve, l'écran sautait au classement sans
+            // qu'on voie tomber les dernières figures.
             revealStartedAt: nextWholeSecond(
               Date.now() +
                 (royale ? PASSAGE_D_ENTREE_MS + DUREE_DE_REVELATION_MS + dureeDuBalayage(enJeu.length) : 0) +
@@ -439,19 +438,20 @@ export async function arbitrerPartie(
         : {
             currentIndex: suivante,
             ...(lot.length > 0 ? { questionIds } : {}),
-            // Le passage, la révélation de la bonne réponse PUIS le balayage de
-            // la grille se jouent AVANT la question suivante, et le départ doit
+            // Le passage, la révélation de la bonne réponse PUIS le passage de
+            // sortie se jouent AVANT la question suivante, et le départ doit
             // les attendre tous : sinon son chrono de quinze secondes expire
             // pendant que les figures tombent encore. `enJeu` est la liste
-            // d'avant le décompte — c'est bien celle qu'on balaie.
+            // d'avant le décompte — c'est bien celle que la trappe met en scène.
             //
             // L'ORDRE DES TERMES EST CE QUI DÉFINIT LA FENÊTRE DE RÉVÉLATION
-            // CÔTÉ CLIENT. `ancreDeRoyale` ne décale l'horloge que du balayage
-            // et de la lecture, donc `balayageElapsedMs` part à -(passage +
-            // révélation) et franchit zéro quand la grille commence. Le passage
-            // d'entrée tient fermé jusqu'à l'arrivée de la charge, et la
-            // révélation ne part qu'à sa réouverture (`passageDEntree`) : sans
-            // sa réserve, elle mordrait sur la grille.
+            // CÔTÉ CLIENT. `ancreDeRoyale` ne décale l'horloge que du temps de
+            // sortie et de la lecture, donc `balayageElapsedMs` part à
+            // -(passage + révélation) et franchit zéro quand le passage de
+            // sortie commence. Le passage d'entrée tient fermé jusqu'à
+            // l'arrivée de la charge, et la révélation ne part qu'à sa
+            // réouverture (`passageDEntree`) : sans sa réserve, le passage de
+            // sortie se fermerait sur la trappe en cours.
             questionStartedAt: nextWholeSecond(
               Date.now() +
                 (royale ? PASSAGE_D_ENTREE_MS + DUREE_DE_REVELATION_MS + dureeDuBalayage(enJeu.length) : 0) +

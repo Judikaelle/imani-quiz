@@ -144,6 +144,27 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.55.1",
+    date: "2026-10-10",
+    heure: "11:31",
+    pousseur: "Pierre",
+    title: "La trappe sur l’écran de la question",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Au Battle Royale, la trappe se joue désormais sur l’écran même de la question**, à sa taille et avec son dessin&nbsp;: les mêmes colonnes, la même carte, les mêmes propositions. Chacune garde sa gélule et gagne, sous son texte, le plancher où la foule se tient — c’est lui qui s’ouvre à double battant. Le chrono se rejoue avec les trajets, les cœurs se vident dans les colonnes de la question, et l’astuce se dit dans une carte sous les propositions.",
+      },
+      {
+        kind: "changement",
+        text: "**Plus de grille après la trappe**&nbsp;: elle faisait une seconde révélation. La trappe reste à l’écran jusqu’au passage vers la question suivante, et il faut dix-huit secondes entre deux questions au lieu de vingt et une.",
+      },
+      {
+        kind: "changement",
+        text: "**Le voile doré redevient le passage du Battle Royale**, et l’iris — le cercle qui se refermait sur sa figure — quitte les Options&nbsp;: un appareil qui l’avait choisi passe au voile. Le rideau et le travelling restent au choix.",
+      },
+    ],
+  },
+  {
     version: "0.55.0",
     date: "2026-10-09",
     heure: "21:21",

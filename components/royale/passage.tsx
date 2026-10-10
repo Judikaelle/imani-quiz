@@ -1,11 +1,11 @@
 "use client";
 
-import { type CSSProperties, useLayoutEffect, useRef } from "react";
+import type { CSSProperties } from "react";
 import { aLHeure, retard } from "@/components/royale/a-l-heure";
 import { type EtatDePassage, type PassageId, PROFILS_DE_PASSAGE } from "@/lib/multi/passages";
 
 /**
- * Le passage d'écran du Battle Royale : le voile, le rideau ou l'iris. Le
+ * Le passage d'écran du Battle Royale : le voile ou le rideau. Le
  * travelling n'a rien à peindre par-dessus — il fond un écran dans l'autre,
  * et c'est `ScenesDeRoyale` qui s'en charge.
  *
@@ -14,22 +14,8 @@ import { type EtatDePassage, type PassageId, PROFILS_DE_PASSAGE } from "@/lib/mu
  * chaque battement de l'horloge. Chaque animation est montée avec un retard
  * NÉGATIF — le temps déjà passé dans sa phase —, posé UNE fois (`aLHeure`) :
  * réécrit à chaque battement, il la faisait courir deux fois trop vite.
- *
- * `cible` désigne, pour l'iris, l'élément sur lequel se refermer puis se
- * rouvrir : la figure du joueur, sa tuile — une liste de sélecteurs, par
- * ordre de préférence, dont on prend le premier élément VISIBLE (une figure
- * existe deux fois, dans la bande étroite et dans les colonnes, et l'une des
- * deux est cachée). Introuvable, l'iris se referme sur le centre de l'écran.
  */
-export function PassageDeRoyale({
-  id,
-  etat,
-  cible,
-}: {
-  id: PassageId;
-  etat: EtatDePassage;
-  cible?: readonly string[];
-}) {
+export function PassageDeRoyale({ id, etat }: { id: PassageId; etat: EtatDePassage }) {
   if (etat.phase === null || id === "travelling") return null;
   const profil = PROFILS_DE_PASSAGE[id];
   // Le temps depuis le début de la fermeture, pour ce qui court d'une phase à
@@ -38,8 +24,7 @@ export function PassageDeRoyale({
     etat.phase === "ferme" ? etat.depuisPhaseMs : etat.phase === "tient" ? profil.fermeMs + etat.depuisPhaseMs : null;
 
   if (id === "voile") return <Voile etat={etat} />;
-  if (id === "rideau") return <Rideau etat={etat} depuisDebut={depuisDebut} />;
-  return <Iris etat={etat} cible={cible} />;
+  return <Rideau etat={etat} depuisDebut={depuisDebut} />;
 }
 
 function Voile({ etat }: { etat: EtatDePassage }) {
@@ -117,87 +102,6 @@ function Rideau({ etat, depuisDebut }: { etat: EtatDePassage; depuisDebut: numbe
       >
         <span className="candy-title">Royale</span>
       </div>
-    </div>
-  );
-}
-
-/**
- * L'iris : un cercle qui se referme sur ta figure, comme une caméra qui te
- * cherche dans la salle, puis se rouvre sur l'écran suivant.
- *
- * LA POSITION SE MESURE, ELLE NE SE CALCULE PAS : la figure est là où la mise
- * en page l'a posée. On la lit au début de chaque phase qui bouge — la
- * fermeture sur l'écran qui part, la réouverture sur celui qui arrive —, et on
- * l'écrit directement dans les variables CSS de l'iris : aucun état React à
- * tenir, aucun rendu de plus.
- */
-function premierVisible(selecteurs: readonly string[]): HTMLElement | null {
-  for (const selecteur of selecteurs) {
-    for (const el of document.querySelectorAll<HTMLElement>(selecteur)) {
-      const r = el.getBoundingClientRect();
-      if (r.width > 0 && r.height > 0) return el;
-    }
-  }
-  return null;
-}
-
-function Iris({ etat, cible }: { etat: EtatDePassage; cible?: readonly string[] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const phase = etat.phase;
-  const depuis = etat.depuisPhaseMs;
-
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el || phase === "tient") return;
-    const W = window.innerWidth;
-    const H = window.innerHeight;
-    const vise = cible ? premierVisible(cible) : null;
-    const r = vise?.getBoundingClientRect();
-    const x = r && r.width > 0 ? r.left + r.width / 2 : W / 2;
-    const y = r && r.height > 0 ? r.top + r.height / 2 : H / 2;
-    const petit = Math.max(28, Math.max(r?.width ?? 0, r?.height ?? 0) * 0.95);
-    const grand = Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) + 8;
-    el.style.setProperty("--iris-x", `${x}px`);
-    el.style.setProperty("--iris-y", `${y}px`);
-    el.style.setProperty("--iris-petit", `${petit}px`);
-    el.style.setProperty("--iris-grand", `${grand}px`);
-    // La figure visée grossit un instant quand le cercle s'arrête sur elle —
-    // aux deux tiers de la fermeture, là où `iris-ferme` pose son petit rayon.
-    const arretMs = Math.round((PROFILS_DE_PASSAGE.iris.fermeMs * 2) / 3);
-    if (phase === "ferme" && vise && depuis < arretMs && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      vise.animate([{ scale: 1 }, { scale: 1.3 }, { scale: 1 }], {
-        duration: 240,
-        delay: arretMs - depuis,
-        easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-      });
-    }
-    // Mesuré une fois par phase : la figure ne bouge pas pendant qu'on la vise,
-    // et relire la mise en page à chaque battement ne servirait à rien.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase, cible?.join(",")]);
-
-  const { fermeMs, ouvreMs } = PROFILS_DE_PASSAGE.iris;
-  const style: CSSProperties =
-    phase === "tient"
-      ? {}
-      : {
-          animationName: phase === "ferme" ? "iris-ferme" : "iris-ouvre",
-          animationDuration: `${phase === "ferme" ? fermeMs : ouvreMs}ms`,
-        };
-  const alHeure = aLHeure(phase ?? "", retard(depuis));
-  return (
-    <div
-      ref={(el) => {
-        ref.current = el;
-        alHeure(el);
-      }}
-      aria-hidden="true"
-      data-passage="iris"
-      data-phase={phase}
-      className="royale-iris"
-      style={style}
-    >
-      <span className="royale-iris__anneau" />
     </div>
   );
 }

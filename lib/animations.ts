@@ -8,27 +8,24 @@ import type { PassageId } from "@/lib/multi/passages";
  * instant quel que soit son habit (lib/multi/passages.ts), et la saignée
  * coûte les mêmes points quelle que soit la façon de la montrer.
  *
- * Les défauts sont ceux que recommandaient les maquettes du 29 septembre
- * 2026 : le rideau pour le passage — le plus théâtral, là où il se passe
- * quelque chose —, et pour la saignée le compteur et la vignette en Duel et en
- * Multijoueur, les pièces à l'Entraînement, où le score est à l'écran.
+ * Le voile doré est le passage par défaut depuis le 10 octobre 2026, à la
+ * demande de Pierre : c'est le passage d'origine, et le rideau que
+ * recommandaient les maquettes du 29 septembre 2026 reste au choix. Pour la
+ * saignée, le défaut est celui des maquettes : le compteur et la vignette en
+ * Duel et en Multijoueur, les pièces à l'Entraînement, où le score est à
+ * l'écran.
  */
 
 export const PASSAGES: readonly { id: PassageId; nom: string; quoi: string }[] = [
-  {
-    id: "rideau",
-    nom: "Le rideau",
-    quoi: "Deux pans de velours se ferment sur « Royale », puis se rouvrent. Le plus théâtral.",
-  },
   {
     id: "voile",
     nom: "Le voile",
     quoi: "Un pan doré monte du bas, tient fermé sur « Royale », repart par le haut.",
   },
   {
-    id: "iris",
-    nom: "L’iris",
-    quoi: "Un cercle se referme sur ta figure, puis se rouvre sur l’écran suivant.",
+    id: "rideau",
+    nom: "Le rideau",
+    quoi: "Deux pans de velours se ferment sur « Royale », puis se rouvrent. Le plus théâtral.",
   },
   {
     id: "travelling",
@@ -37,7 +34,7 @@ export const PASSAGES: readonly { id: PassageId; nom: string; quoi: string }[] =
   },
 ];
 
-export const PASSAGE_PAR_DEFAUT: PassageId = "rideau";
+export const PASSAGE_PAR_DEFAUT: PassageId = "voile";
 
 export const estPassage = (valeur: unknown): valeur is PassageId =>
   typeof valeur === "string" && PASSAGES.some((p) => p.id === valeur);

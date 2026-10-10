@@ -93,7 +93,7 @@ function ChoixDuPassage() {
     <div className="flex flex-col gap-3">
       <p className="text-sm font-black">Passage du Battle Royale</p>
       <p className="-mt-2 text-xs text-muted-foreground">
-        Ce qui couvre le changement d&apos;écran : de la question vers la réponse, puis de la grille vers la question
+        Ce qui couvre le changement d&apos;écran : de la question vers la réponse, puis de la réponse vers la question
         suivante. Il bascule au même instant pour toute la table, quel que soit l&apos;habit choisi.
       </p>
       <div className="flex flex-wrap gap-2" role="group" aria-label="Passage du Battle Royale">
@@ -111,7 +111,7 @@ function ChoixDuPassage() {
         ))}
       </div>
       <div className="flex flex-wrap items-center gap-4">
-        {/* Le cadre de l'aperçu : une question qui cède la place à la grille. */}
+        {/* Le cadre de l'aperçu : une question qui cède la place à sa réponse. */}
         <div
           className="candy-panel relative grid h-24 w-44 place-items-center overflow-hidden"
           data-apercu-passage=""
@@ -123,11 +123,11 @@ function ChoixDuPassage() {
                 <MiniEcran quoi="question" />
               </div>
               <div className="royale-scenes__arrive size-full" ref={aLHeure("arrive", retard(etat.depuisPhaseMs))}>
-                <MiniEcran quoi="grille" />
+                <MiniEcran quoi="reponse" />
               </div>
             </div>
           ) : (
-            <MiniEcran quoi={basculee ? "grille" : "question"} />
+            <MiniEcran quoi={basculee ? "reponse" : "question"} />
           )}
         </div>
         <div className="flex max-w-sm flex-col gap-1">
@@ -137,31 +137,27 @@ function ChoixDuPassage() {
           </button>
         </div>
       </div>
-      {enCours && <PassageDeRoyale key={lancement} id={passage} etat={etat} cible={["[data-apercu-moi]"]} />}
+      {enCours && <PassageDeRoyale key={lancement} id={passage} etat={etat} />}
     </div>
   );
 }
 
-function MiniEcran({ quoi }: { quoi: "question" | "grille" }) {
-  return quoi === "question" ? (
+function MiniEcran({ quoi }: { quoi: "question" | "reponse" }) {
+  // La réponse comme la trappe la dit : la bonne case au vert, les mauvaises
+  // ouvertes sur le noir.
+  const teinte = (i: number) =>
+    quoi === "question"
+      ? undefined
+      : { background: i === 1 ? "var(--candy-win)" : "color-mix(in srgb, var(--candy-ink) 75%, transparent)" };
+  return (
     <div className="flex size-full flex-col justify-center gap-1.5 p-3">
       <span className="h-2 w-3/4 rounded-full bg-foreground/25" />
       <span className="grid grid-cols-2 gap-1">
         {[0, 1, 2, 3].map((i) => (
-          <span key={i} className="h-3 rounded-full bg-foreground/15" />
+          <span key={i} className="h-3 rounded-full bg-foreground/15" style={teinte(i)} />
         ))}
       </span>
-      <span className="self-end text-lg leading-none" data-apercu-moi="">
-        🐸
-      </span>
-    </div>
-  ) : (
-    <div className="flex size-full flex-wrap content-center items-end justify-center gap-1 p-2 text-lg leading-none">
-      {["🦊", "🐙", "🐸", "🐼", "🦁", "🐨"].map((e) => (
-        <span key={e} data-apercu-moi={e === "🐸" ? "" : undefined}>
-          {e}
-        </span>
-      ))}
+      <span className="self-end text-lg leading-none">{quoi === "question" ? "🐸" : "🐸🦊"}</span>
     </div>
   );
 }

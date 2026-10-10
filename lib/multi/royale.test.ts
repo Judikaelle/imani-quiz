@@ -3,7 +3,6 @@ import { describe, it } from "node:test";
 import { DELAI_NORMAL_MS } from "@/lib/reseau/sondage";
 import { AVANCE_DE_SORTIE_MAX_MS } from "./passages";
 import { plafondDe } from "./regles";
-import { SALUT_MS } from "./royale-scene";
 import {
   AVANCE_DU_MENEUR_MS,
   CADENCE_DU_SALON_MS,
@@ -16,7 +15,7 @@ import {
   MARGE_DE_CHARNIERE_MS,
   MARGE_ROYALE,
   perdentUneVie,
-  REPOS_APRES_BALAYAGE_MS,
+  TEMPS_DE_SORTIE_MS,
   prochainDelaiDeRoyale,
   questionCloseRoyale,
   royaleTerminee,
@@ -158,29 +157,27 @@ describe("quand aller chercher d'autres questions", () => {
   });
 });
 
-describe("la durée de la grille", () => {
-  it("ne dure que le salut des survivantes : la trappe a déjà montré qui tombe", () => {
-    // La grille balayait les figures une par une sous un projecteur, jusqu'à
-    // huit secondes à cinquante, pour révéler des chutes que la trappe venait
-    // de montrer. Le gradin s'ouvre maintenant résolu, quel que soit l'effectif.
-    for (const n of [1, 5, 19, 20, 50]) assert.equal(dureeDuBalayage(n), REPOS_APRES_BALAYAGE_MS, `${n} figures`);
-    assert.equal(dureeDuBalayage(50), 4_600);
+describe("le temps entre la trappe et la question suivante", () => {
+  it("ne dure que le passage de sortie : il n'y a plus de grille", () => {
+    // La grille balayait les figures une par une, puis saluait les
+    // survivantes : une seconde révélation après la trappe, que Pierre a
+    // retirée le 10 octobre 2026. Il ne reste que le passage vers la question.
+    for (const n of [1, 5, 19, 20, 50]) assert.equal(dureeDuBalayage(n), TEMPS_DE_SORTIE_MS, `${n} figures`);
+    assert.equal(dureeDuBalayage(50), 1_600);
   });
 
-  it("ne rend jamais de durée négative, ni de grille sans personne à y montrer", () => {
+  it("ne rend jamais de durée négative, ni de temps sans personne à révéler", () => {
     // Le nombre vient d'une liste : une liste vide est un cas réel, pas une
     // faute d'appel — une royale peut se finir sans personne debout.
     assert.equal(dureeDuBalayage(0), 0);
     assert.equal(dureeDuBalayage(-3), 0);
   });
 
-  it("laisse le salut finir avant que le passage ne ferme la grille", () => {
-    // Le passage de sortie se ferme une durée entière avant la fin de la
-    // grille : la promotion des survivantes doit être jouée avant.
-    for (let n = 1; n <= plafondDe("royale"); n++) {
-      const passageFerme = dureeDuBalayage(n) - AVANCE_DE_SORTIE_MAX_MS;
-      assert.ok(SALUT_MS <= passageFerme, `à ${n} figures, le salut finit à ${SALUT_MS} ms, le passage ferme à ${passageFerme} ms`);
-    }
+  it("tient le passage de sortie entier, sans un temps mort autour", () => {
+    // Plus court, le passage se fermerait sur la trappe encore en cours chez
+    // qui la reçoit à l'heure ; plus long, la trappe finie resterait figée à
+    // l'écran avant que le passage ne parte.
+    for (let n = 1; n <= plafondDe("royale"); n++) assert.equal(dureeDuBalayage(n), AVANCE_DE_SORTIE_MAX_MS, `${n} figures`);
   });
 });
 

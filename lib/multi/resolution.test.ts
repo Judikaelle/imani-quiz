@@ -168,7 +168,7 @@ describe("la résolution d'un tour", () => {
     );
   });
 
-  it("porte de quoi jouer la trappe : les trajets, les propositions, l'énoncé, le chrono et le mot de la fin", async () => {
+  it("porte de quoi jouer la trappe : les trajets, les propositions, l'énoncé et son image, le chrono et le mot de la fin", async () => {
     // La scène rejoue la sélection de chacun puis fait dire le mot de la fin :
     // sans ces champs, elle ne saurait que la réponse finale, et ni le texte
     // des cases ni l'astuce ne seraient à l'écran d'un joueur arrivé en route.
@@ -208,6 +208,7 @@ describe("la résolution d'un tour", () => {
     assert.deepEqual(sort(TIERS).trajet, [], "le silence a un trajet");
     assert.deepEqual(r.propositions, q.choices);
     assert.equal(r.enonce, q.question);
+    assert.equal(r.image, q.image);
     assert.equal(r.chronoMs, (await lirePartie(id)).timerSeconds * 1000);
     assert.ok(r.motDeLaFin, "la question de démonstration a une explication : le mot de la fin manque");
     assert.deepEqual(r.motDeLaFin, motDeLaFin(q));

@@ -120,8 +120,8 @@ export function urlDeRoyale(partieId: string, tour: number | null, echecs: numbe
  * royale peut finir sans personne debout — et l'écran se dessine quand même.
  *
  * LE PALIER SE CALCULE AU DÉPART D'UNE QUESTION et ne bouge pas pendant
- * qu'elle court : la promotion des survivantes se joue sur la grille, entre
- * deux questions, là où le mouvement est attendu.
+ * qu'elle court : les colonnes changent de forme sous le passage, entre deux
+ * questions, là où l'écran change de toute façon.
  */
 export type PalierDeRoyale = "portrait" | "carte" | "pastille";
 
@@ -135,63 +135,60 @@ export function palierDeRoyale(enLice: number): PalierDeRoyale {
 /**
  * Où en est une question de royale — et donc ce que l'écran montre.
  *
- * Cinq temps, dans cet ordre, tous dérivés de la MÊME horloge que le chrono
+ * Quatre temps, dans cet ordre, tous dérivés de la MÊME horloge que le chrono
  * (voir `ancreDeRoyale`) : deux temps tirés de deux horloges dériveraient, et
- * la grille finirait de balayer après le départ du chrono.
+ * la réponse resterait à l'écran après le départ du chrono.
  *
  * 1. `decompte` — « 3, 2, 1 », avant la toute première question.
- * 2. `revelation` — la bonne réponse du tour qui vient de fermer.
- * 3. `grille` — le balayage, une figure après l'autre, puis son repos.
- * 4. `lecture` — l'énoncé suivant, posé, chrono pas encore parti.
- * 5. `reponse` — les propositions sont jouables.
+ * 2. `revelation` — la bonne réponse du tour qui vient de fermer, dite par la
+ *    trappe, puis arrêtée sur sa dernière image jusqu'au passage de sortie.
+ * 3. `lecture` — l'énoncé suivant, posé, chrono pas encore parti.
+ * 4. `reponse` — les propositions sont jouables.
  *
- * LA RÉVÉLATION EST LE SEUL TEMPS QUI NE VIENT PAS DE L'HORLOGE, et c'est un
- * correctif. Ancrée sur le serveur, elle tenait dans la fenêtre où
- * `balayageElapsedMs` est négatif — 1 100 ms — alors qu'un non-meneur reçoit sa
- * charge avec 700 à 2 700 ms de retard (`gigueDeCharniere`) : deux joueurs sur
- * trois arrivaient après la fenêtre et ne voyaient JAMAIS la réponse. Elle part
- * donc à l'arrivée de la charge chez chacun, et l'appelant en tient le compte à
- * rebours ; le balayage peut déjà courir dessous, et c'est le prix — mieux vaut
- * une grille rejointe en route qu'une réponse jamais montrée.
+ * IL Y AVAIT UNE GRILLE ENTRE LA RÉVÉLATION ET LA LECTURE, retirée le
+ * 10 octobre 2026 : elle balayait les figures, puis saluait les survivantes,
+ * soit une seconde révélation après la trappe. Ce qui reste du temps entre
+ * deux questions n'est plus que celui du passage de sortie
+ * (`TEMPS_DE_SORTIE_MS`, royale.ts), et la trappe y garde l'écran.
  *
- * `dureeBalayageMs` À ZÉRO COUPE LA RÉVÉLATION ET LA GRILLE, et ce n'est pas un
- * cas limite : c'est l'état vivant, sans résolution en main, donc sans tour à
- * rejouer. C'est aussi ce qui distingue la PREMIÈRE question — la seule sans
- * rien à balayer — et lui donne son décompte, sans qu'un drapeau de plus ait à
- * le dire.
+ * LA RÉVÉLATION PART À L'ARRIVÉE DE LA CHARGE CHEZ CHACUN, pas sur l'horloge du
+ * serveur : un non-meneur la reçoit avec 700 à 2 700 ms de retard
+ * (`gigueDeCharniere`), et une fenêtre ancrée sur le serveur était plus courte
+ * que ce retard — deux joueurs sur trois ne voyaient jamais la réponse. Mais
+ * elle NE GARDE L'ÉCRAN QUE JUSQU'À L'HEURE DU SERVEUR : lancée à l'arrivée
+ * d'une charge en retard — un onglet gelé puis rendu —, elle cachait la
+ * question dont le chrono courait déjà.
+ *
+ * `dureeBalayageMs` À ZÉRO COUPE LA RÉVÉLATION, et ce n'est pas un cas limite :
+ * c'est l'état vivant, sans résolution en main, donc sans tour à rejouer. C'est
+ * aussi ce qui distingue la PREMIÈRE question — la seule sans rien à révéler —
+ * et lui donne son décompte, sans qu'un drapeau de plus ait à le dire.
  */
-export type TempsDeRoyale = "decompte" | "revelation" | "grille" | "lecture" | "reponse";
+export type TempsDeRoyale = "decompte" | "revelation" | "lecture" | "reponse";
 
 export function tempsDeRoyale({
   elapsedMs,
   balayageElapsedMs,
   dureeBalayageMs,
   lectureMs,
-  revelationEnCours,
-  grilleCedeAvantMs = 0,
+  cedeAvantMs = 0,
 }: {
   elapsedMs: number;
+  /** L'avancement du temps de sortie, daté par le serveur ; négatif tant qu'il n'a pas commencé. */
   balayageElapsedMs: number;
   dureeBalayageMs: number;
   /** Ce que `lectureDe` rend pour l'énoncé affiché : ce qui reste après le décompte. */
   lectureMs: number;
-  /** Le client tient-il encore sa révélation ? Lui seul le sait. */
-  revelationEnCours: boolean;
   /**
-   * La grille rend l'écran à la question CE TEMPS AVANT sa fin : la bascule du
-   * passage de sortie, qui se rouvre sur une question posée et muette — sa
-   * lecture ne part qu'à la fin de la grille, une fois l'écran découvert
+   * La révélation rend l'écran à la question CE TEMPS AVANT la fin du temps de
+   * sortie : la bascule du passage de sortie, qui se rouvre sur une question
+   * posée et muette — sa lecture ne part qu'une fois l'écran découvert
    * (`passageDeSortie`, passages.ts).
    */
-  grilleCedeAvantMs?: number;
+  cedeAvantMs?: number;
 }): TempsDeRoyale {
   if (dureeBalayageMs > 0) {
-    // La révélation l'emporte sur la grille, JAMAIS sur la question suivante :
-    // lancée à l'arrivée d'une charge en retard — un onglet gelé puis rendu —,
-    // elle cachait la question dont le chrono courait déjà.
-    const grilleCedee = balayageElapsedMs >= dureeBalayageMs - grilleCedeAvantMs;
-    if (revelationEnCours && !grilleCedee) return "revelation";
-    if (!grilleCedee) return "grille";
+    if (balayageElapsedMs < dureeBalayageMs - cedeAvantMs) return "revelation";
   } else if (elapsedMs < -lectureMs) {
     return "decompte";
   }
@@ -591,11 +588,9 @@ export interface TableDeRoyale {
  * les entrants du tour.
  *
  * `enLice` compte qui entre dans la question AFFICHÉE, donc après les
- * éliminations du tour résolu. Pendant que la grille les révèle une par une, ce
- * compteur affiche déjà le chiffre d'après : une anticipation d'une douzaine de
- * secondes au plus, assumée — c'est une jauge de l'avancement du mode, pas une
- * pièce du spectacle, et la faire suivre le balayage mettrait une seconde
- * lecture d'horloge dans l'en-tête.
+ * éliminations du tour résolu. La trappe, qui les montre une par une, ne le
+ * lit pas : elle tient ses propres comptes, d'avant puis d'après
+ * (components/royale/trappe-de-royale.tsx).
  */
 export function tableDeRoyale(
   etat: EtatDePartie | null,
@@ -628,21 +623,18 @@ export function deboutSiJePars(grille: LigneDeGrilleRoyale[], username: string):
 }
 
 /**
- * Ce que montre la fin d'une royale : la révélation, le dernier balayage, puis
- * le classement.
+ * Ce que montre la fin d'une royale : la révélation, puis le classement.
  *
- * Le dernier balayage — la dernière élimination, le vainqueur qui reste debout
- * — était préparé par le serveur et jamais joué : l'écran passait de la
- * révélation au classement. Le serveur le date après le passage et la
- * révélation, comme devant toute question (`arbitrerPartie`), et l'écran le
- * joue entre les deux.
+ * La bonne réponse de la dernière question se dit avant le classement : c'est
+ * souvent elle qui a tout décidé. La trappe garde l'écran tant qu'elle court —
+ * chacun la reçoit à l'arrivée de sa propre charge —, puis, arrêtée sur sa
+ * dernière image, jusqu'à l'heure que le serveur a datée pour la fin du tour.
  *
- * La révélation garde la main tant qu'elle court : c'est souvent la dernière
- * réponse qui a tout décidé, et chacun la reçoit à l'arrivée de sa propre
- * charge. Finie avant que le balayage parte, elle laisse la grille attendre,
- * figures encore debout, plutôt que le classement passer devant.
+ * Il y avait entre les deux un dernier balayage de la grille — la dernière
+ * élimination, le vainqueur debout —, retiré avec la grille le 10 octobre
+ * 2026 : la trappe venait de le montrer.
  */
-export type TempsDeFinDeRoyale = "revelation" | "grille" | "classement";
+export type TempsDeFinDeRoyale = "revelation" | "classement";
 
 export function tempsDeFinDeRoyale({
   balayageElapsedMs,
@@ -654,6 +646,6 @@ export function tempsDeFinDeRoyale({
   revelationEnCours: boolean;
 }): TempsDeFinDeRoyale {
   if (revelationEnCours) return "revelation";
-  if (dureeBalayageMs > 0 && balayageElapsedMs < dureeBalayageMs) return "grille";
+  if (dureeBalayageMs > 0 && balayageElapsedMs < dureeBalayageMs) return "revelation";
   return "classement";
 }

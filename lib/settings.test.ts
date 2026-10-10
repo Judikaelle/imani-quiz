@@ -5,6 +5,7 @@ import {
   MUSIC_VOLUME_EVENT,
   readFxVolume,
   readMusicVolume,
+  readPassage,
   readRevealAuto,
   readTempo,
   SETTINGS_DEFAULTS,
@@ -59,6 +60,25 @@ test("régler la musique prévient le lecteur en cours", () => {
   ecoutes.length = 0;
   writeMusicVolume(0.4);
   assert.deepEqual(ecoutes, [MUSIC_VOLUME_EVENT]);
+});
+
+describe("le passage du Battle Royale", () => {
+  it("est le voile doré tant que rien n'a été choisi", () => {
+    store.clear();
+    assert.equal(readPassage(), "voile");
+  });
+
+  it("retombe sur le voile chez qui avait choisi l'iris, retiré le 10 octobre 2026", () => {
+    store.set("duel-passage", "iris");
+    assert.equal(readPassage(), "voile");
+  });
+
+  it("garde le rideau et le travelling à qui les a choisis", () => {
+    for (const choisi of ["rideau", "travelling"]) {
+      store.set("duel-passage", choisi);
+      assert.equal(readPassage(), choisi);
+    }
+  });
 });
 
 describe("le rythme du projecteur", () => {

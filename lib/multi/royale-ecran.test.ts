@@ -54,6 +54,7 @@ function resolutionMinimale(overrides: Partial<ResolutionDeTour> = {}): Resoluti
     meneur: "pierre",
     solution: "Paris",
     enonce: "Quelle est la capitale de la France ?",
+    image: null,
     propositions: ["Paris", "Lyon", "Marseille", "Lille"],
     chronoMs: 15_000,
     motDeLaFin: null,
@@ -673,53 +674,53 @@ describe("le temps d'une question de royale", () => {
     tempsDeRoyale({
       elapsedMs: -5_000,
       balayageElapsedMs: 0,
-      dureeBalayageMs: 4_000,
+      dureeBalayageMs: 1_600,
       lectureMs: 2_200,
-      revelationEnCours: false,
       ...p,
     });
 
-  it("montre la révélation tant que le client la tient, et elle seule décide", () => {
-    // LA FENÊTRE EST CÔTÉ CLIENT, et c'est le correctif : ancrée sur l'horloge
-    // du serveur, elle durait 1 100 ms quand un non-meneur reçoit sa charge
-    // avec 700 à 2 700 ms de retard — deux joueurs sur trois ne la voyaient
-    // jamais. Le balayage peut donc déjà courir dessous : c'est le prix, et il
-    // vaut mieux que de ne rien montrer du tout.
-    assert.equal(t({ revelationEnCours: true }), "revelation");
-    assert.equal(t({ revelationEnCours: true, balayageElapsedMs: 3_000 }), "revelation");
+  it("montre la révélation dès que la résolution est en main, avant le temps de sortie", () => {
+    // LA RÉVÉLATION PART CÔTÉ CLIENT, à l'arrivée de la charge : elle court
+    // donc pendant que l'horloge du serveur n'a pas encore ouvert le temps de
+    // sortie — `balayageElapsedMs` négatif.
+    assert.equal(t({ balayageElapsedMs: -12_000 }), "revelation");
+    assert.equal(t({ balayageElapsedMs: -1 }), "revelation");
   });
 
-  it("montre la grille pendant tout le balayage", () => {
-    assert.equal(t({ balayageElapsedMs: 0 }), "grille");
-    assert.equal(t({ balayageElapsedMs: -900 }), "grille");
-    assert.equal(t({ balayageElapsedMs: 3_999 }), "grille");
+  it("garde la trappe à l'écran pendant le temps de sortie : il n'y a plus de grille", () => {
+    // La grille venait ici — un balayage des figures, puis le salut des
+    // survivantes —, et faisait une seconde révélation après la trappe.
+    // Retirée le 10 octobre 2026 : la trappe, finie, reste sur sa dernière
+    // image jusqu'au passage.
+    assert.equal(t({ balayageElapsedMs: 0 }), "revelation");
+    assert.equal(t({ balayageElapsedMs: 1_599 }), "revelation");
   });
 
-  it("rend l'écran à la question dès la grille finie", () => {
-    assert.equal(t({ elapsedMs: -800, balayageElapsedMs: 4_000 }), "lecture");
-    assert.equal(t({ elapsedMs: -1, balayageElapsedMs: 4_500 }), "lecture");
+  it("rend l'écran à la question dès le temps de sortie fini", () => {
+    assert.equal(t({ elapsedMs: -800, balayageElapsedMs: 1_600 }), "lecture");
+    assert.equal(t({ elapsedMs: -1, balayageElapsedMs: 2_400 }), "lecture");
   });
 
-  it("rend l'écran à la question SOUS le passage de sortie, avant la fin de la grille", () => {
+  it("rend l'écran à la question SOUS le passage de sortie, avant la fin du temps de sortie", () => {
     // Le passage se rouvre sur la question : elle doit être là dessous, posée
     // et encore muette, pour que sa lecture ne parte qu'une fois l'écran
-    // découvert. La grille cède donc la place à la bascule du passage.
-    assert.equal(t({ elapsedMs: -3_000, balayageElapsedMs: 3_399, grilleCedeAvantMs: 600 }), "grille");
-    assert.equal(t({ elapsedMs: -2_800, balayageElapsedMs: 3_400, grilleCedeAvantMs: 600 }), "lecture");
+    // découvert. La trappe cède donc la place à la bascule du passage.
+    assert.equal(t({ elapsedMs: -3_000, balayageElapsedMs: 999, cedeAvantMs: 600 }), "revelation");
+    assert.equal(t({ elapsedMs: -2_800, balayageElapsedMs: 1_000, cedeAvantMs: 600 }), "lecture");
   });
 
   it("ne laisse pas une révélation en retard cacher la question suivante", () => {
     // La révélation court à partir de l'arrivée de la charge CHEZ CE JOUEUR :
     // un onglet gelé, rendu pendant la question suivante, la lançait par-dessus
     // son chrono — la question restait cachée, et le silence coûte une vie.
-    // Elle ne l'emporte que tant que la grille n'a pas rendu l'écran.
-    assert.equal(t({ revelationEnCours: true, elapsedMs: 500, balayageElapsedMs: 6_700 }), "reponse");
-    assert.equal(t({ revelationEnCours: true, elapsedMs: -900, balayageElapsedMs: 3_500, grilleCedeAvantMs: 600 }), "lecture");
+    // L'heure du serveur seule décide quand elle rend l'écran.
+    assert.equal(t({ elapsedMs: 500, balayageElapsedMs: 4_300 }), "reponse");
+    assert.equal(t({ elapsedMs: -900, balayageElapsedMs: 1_100, cedeAvantMs: 600 }), "lecture");
   });
 
   it("passe à la réponse quand le chrono part", () => {
-    assert.equal(t({ elapsedMs: 0, balayageElapsedMs: 5_000 }), "reponse");
-    assert.equal(t({ elapsedMs: 9_000, balayageElapsedMs: 14_000 }), "reponse");
+    assert.equal(t({ elapsedMs: 0, balayageElapsedMs: 3_800 }), "reponse");
+    assert.equal(t({ elapsedMs: 9_000, balayageElapsedMs: 12_800 }), "reponse");
   });
 
   it("compte trois, deux, un avant la toute première question", () => {
@@ -729,19 +730,17 @@ describe("le temps d'une question de royale", () => {
     // le clic « Lancer » et le premier geste jouable, sans rien qui compte.
     //
     // La première question est la seule sans résolution en main, donc la seule
-    // où il n'y a rien à balayer : c'est ce qui la distingue, sans drapeau.
+    // où il n'y a rien à révéler : c'est ce qui la distingue, sans drapeau.
     assert.equal(t({ dureeBalayageMs: 0, elapsedMs: -5_000, lectureMs: 2_200 }), "decompte");
     assert.equal(t({ dureeBalayageMs: 0, elapsedMs: -2_201, lectureMs: 2_200 }), "decompte");
     assert.equal(t({ dureeBalayageMs: 0, elapsedMs: -2_200, lectureMs: 2_200 }), "lecture");
   });
 
-  it("ne montre ni révélation ni grille quand il n'y a rien à balayer", () => {
+  it("ne montre pas de révélation quand il n'y a rien à révéler", () => {
     // L'état vivant : pas de résolution en main, donc aucun tour à rejouer.
-    // Sans cette garde, une question s'ouvrirait sur une grille vide.
+    // Sans cette garde, une question s'ouvrirait sur une trappe vide.
     assert.equal(t({ dureeBalayageMs: 0, elapsedMs: -4_000, balayageElapsedMs: -4_000, lectureMs: 2_200 }), "decompte");
     assert.equal(t({ dureeBalayageMs: 0, elapsedMs: 3_000, balayageElapsedMs: 3_000 }), "reponse");
-    // Et une révélation sans tour à révéler n'existe pas non plus.
-    assert.equal(t({ dureeBalayageMs: 0, elapsedMs: 3_000, revelationEnCours: true }), "reponse");
   });
 });
 
@@ -761,25 +760,31 @@ describe("le chargement dit ce qu'il attend", () => {
 });
 
 describe("la fin d'une royale, à l'écran", () => {
-  // Le dernier balayage — la dernière élimination et le vainqueur — était
-  // préparé par le serveur et jamais joué : l'écran passait de la révélation
-  // au classement.
+  // La bonne réponse de la dernière question se dit avant le classement : c'est
+  // souvent elle qui a tout décidé.
   const duree = dureeDuBalayage(3);
 
-  it("joue la révélation, puis le dernier balayage, puis le classement", () => {
+  it("joue la révélation, puis le classement — sans dernière grille", () => {
     assert.equal(tempsDeFinDeRoyale({ balayageElapsedMs: -2_000, dureeBalayageMs: duree, revelationEnCours: true }), "revelation");
-    assert.equal(tempsDeFinDeRoyale({ balayageElapsedMs: 500, dureeBalayageMs: duree, revelationEnCours: false }), "grille");
+    // La grille finale venait ici : retirée le 10 octobre 2026, la trappe garde
+    // l'écran, arrêtée sur sa dernière image.
+    assert.equal(tempsDeFinDeRoyale({ balayageElapsedMs: 500, dureeBalayageMs: duree, revelationEnCours: false }), "revelation");
     assert.equal(tempsDeFinDeRoyale({ balayageElapsedMs: duree, dureeBalayageMs: duree, revelationEnCours: false }), "classement");
   });
 
-  it("tient la grille entre la fin de la révélation et le départ du balayage", () => {
+  it("garde la trappe finie à l'écran jusqu'à l'heure du serveur", () => {
     // La révélation de chacun part à l'arrivée de sa charge : elle peut finir
-    // un peu avant le balayage daté par le serveur. La grille attend alors,
-    // figures encore debout, plutôt que de laisser passer le classement.
-    assert.equal(tempsDeFinDeRoyale({ balayageElapsedMs: -300, dureeBalayageMs: duree, revelationEnCours: false }), "grille");
+    // un peu avant la fin du tour datée par le serveur. Elle attend alors,
+    // plutôt que de laisser passer le classement plus tôt chez l'un que chez
+    // l'autre.
+    assert.equal(tempsDeFinDeRoyale({ balayageElapsedMs: -300, dureeBalayageMs: duree, revelationEnCours: false }), "revelation");
   });
 
-  it("sans rien à balayer, va de la révélation au classement", () => {
+  it("laisse une révélation en retard finir avant le classement", () => {
+    assert.equal(tempsDeFinDeRoyale({ balayageElapsedMs: duree + 900, dureeBalayageMs: duree, revelationEnCours: true }), "revelation");
+  });
+
+  it("sans rien à révéler, va droit au classement", () => {
     assert.equal(tempsDeFinDeRoyale({ balayageElapsedMs: 0, dureeBalayageMs: 0, revelationEnCours: false }), "classement");
   });
 });
