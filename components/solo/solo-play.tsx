@@ -10,6 +10,7 @@ import {
   repondreSoloAction,
   suivanteSoloAction,
 } from "@/app/solo/actions";
+import { AstuceEnValeur } from "@/components/quiz/astuce-en-valeur";
 import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { type DuelSound, useEffetsDuJeu } from "@/components/quiz/duel-sounds";
 import { TimeAnnouncer } from "@/components/quiz/time-announcer";
@@ -422,7 +423,9 @@ function Corrige({
           <p className="mb-1 text-[0.65rem] font-black uppercase tracking-[0.2em]" style={{ color: "var(--candy-gold)" }}>
             Pour t&apos;en souvenir
           </p>
-          <p className="text-sm leading-relaxed">{corrige.astuce}</p>
+          <p className="text-sm leading-relaxed">
+            <AstuceEnValeur texte={corrige.astuce} />
+          </p>
         </div>
       )}
 

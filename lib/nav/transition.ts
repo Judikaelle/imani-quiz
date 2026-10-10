@@ -7,9 +7,17 @@
 export const NAV_FORWARD = "nav-forward";
 export const NAV_BACK = "nav-back";
 
-/** Spread onto a page's <ViewTransition> — maps the transition type a Link/router.push carried to the matching CSS animation class (see app/globals.css). Untyped navigations (browser back/forward, a plain click) get no directional animation. */
+/** La classe du fondu enchaîné (app/globals.css). */
+export const NAV_FONDU = "nav-fondu";
+
+/**
+ * À étaler sur le <ViewTransition> d'une page. Toute navigation — en avant, en
+ * arrière, ou sans type (un clic simple, le retour du navigateur) — fond d'un
+ * écran dans l'autre : c'est le choix de Pierre du 10 octobre 2026. Les types
+ * restent portés par les liens : ils pourront redonner un sens au mouvement.
+ */
 export const navTransition = {
-  enter: { [NAV_FORWARD]: NAV_FORWARD, [NAV_BACK]: NAV_BACK, default: "none" },
-  exit: { [NAV_FORWARD]: NAV_FORWARD, [NAV_BACK]: NAV_BACK, default: "none" },
-  default: "none",
+  enter: { [NAV_FORWARD]: NAV_FONDU, [NAV_BACK]: NAV_FONDU, default: NAV_FONDU },
+  exit: { [NAV_FORWARD]: NAV_FONDU, [NAV_BACK]: NAV_FONDU, default: NAV_FONDU },
+  default: NAV_FONDU,
 } as const;

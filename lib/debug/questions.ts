@@ -2,7 +2,7 @@ import { and, eq, inArray, isNotNull, isNull, like, ne, not, or, sql, type SQL }
 import { getDb } from "@/lib/db/client";
 import { document, documentType, entityType, quizQuestion } from "@/lib/db/schema";
 import { LOTS } from "./lots";
-import { NIVEAUX, type Niveau } from "./retouche-regles";
+import { EN_TETE_A_LA_MAIN, NIVEAUX, type Niveau } from "./retouche-regles";
 
 /**
  * Fouiller le corpus depuis le jeu.
@@ -37,23 +37,29 @@ export type FiltreDeNiveau = (typeof FILTRES_DE_NIVEAU)[number];
  * D'où vient une vérification.
  *
  * Toutes ne se valent pas, et le chiffre « vérifiées » les mêlait :
- * - `lots` — reprises à la main, par lots, sur pièces (lib/debug/lots.ts) ;
+ * - `main` — vérifiées par un humain, Pierre ou Tony, dans Debug › Corpus :
+ *   leur note commence par « Vérifiée à la main » (lib/debug/retouche.ts) ;
+ * - `lots` — reprises par lots, sur pièces (lib/debug/lots.ts) ;
  * - `wikidata` — questions générées depuis Wikidata, la réponse lue telle
  *   quelle dans l'entité, et marquées vérifiées à leur création ;
  * - `autre` — vérifiées ou signalées par une autre passe, dont la relecture
  *   automatique de Hyphe qui signale une réponse absente de son article.
  */
-export const ORIGINES = ["lots", "wikidata", "autre"] as const;
+export const ORIGINES = ["main", "lots", "wikidata", "autre"] as const;
 export type Origine = (typeof ORIGINES)[number];
 
 export const ORIGINE_LABELS: Record<Origine, string> = {
-  lots: "Lots vérifiés à la main",
+  main: "Vérifiées à la main",
+  lots: "Lots de vérification",
   wikidata: "Générées depuis Wikidata",
   autre: "Autres passes",
 };
 
 /** Ce que la passe Wikidata écrit en tête de sa note, et qui la reconnaît. */
 const NOTE_WIKIDATA = "Générée depuis l'entité Wikidata%";
+
+/** Ce qu'une vérification à la main écrit en tête de sa note (retouche-regles.ts). */
+const NOTE_A_LA_MAIN = `${EN_TETE_A_LA_MAIN}%`;
 
 /**
  * La culture générale : les types `cg-*`, seul corpus que le jeu tire.
@@ -105,13 +111,16 @@ export interface QuestionTrouvee {
 function conditionDOrigine(origine: Origine, lots: readonly string[]): SQL | undefined {
   const dansUnLot = lots.length ? inArray(quizQuestion.id, [...lots]) : sql`0`;
   const deWikidata = like(quizQuestion.factCheckNote, NOTE_WIKIDATA);
+  const aLaMain = like(quizQuestion.factCheckNote, NOTE_A_LA_MAIN);
+  if (origine === "main") return aLaMain;
   if (origine === "lots") return dansUnLot;
   if (origine === "wikidata") return deWikidata;
-  // Une note vide n'est pas de Wikidata : `not like` sur NULL ne rendrait rien.
+  // Une note vide n'est ni de Wikidata ni d'une main : `not like` sur NULL ne
+  // rendrait rien.
   return and(
     ne(quizQuestion.factCheck, "unverified"),
     not(dansUnLot),
-    or(isNull(quizQuestion.factCheckNote), not(deWikidata)),
+    or(isNull(quizQuestion.factCheckNote), and(not(deWikidata), not(aLaMain))),
   );
 }
 

@@ -42,13 +42,17 @@ test("un BO3 à trois — deux joueurs et un bot — du salon au résumé, et l'
   // Tony quitte tout de suite — avant même de répondre. Le match continue
   // (hôte + bot, deux actifs), et c'est la manche 2 qui doit montrer son
   // absence. On attend d'abord que SON écran ait quitté le salon pour la
-  // manche : sans ça, « Quitter » désignerait « Quitter le salon » — même
-  // sous-chaîne — et on quitterait le salon plutôt que la manche.
+  // manche, puis il part par le bouton d'accueil et sa confirmation : il n'y
+  // a plus de « Quitter » dans l'en-tête de la question depuis le
+  // 10 octobre 2026.
   await expect(invite.getByText("Playoffs BO3")).toBeVisible({ timeout: 30_000 });
-  const quitterChezTony = invite.getByRole("button", { name: "Quitter", exact: true });
-  await expect(quitterChezTony).toBeVisible({ timeout: 20_000 });
-  await quitterChezTony.click();
-  await quitterChezTony.click();
+  await expect(invite.getByTestId("proposition").first()).toBeVisible({ timeout: 30_000 });
+  const salleDeTony = invite.url();
+  await invite.getByRole("button", { name: "Aller au menu principal" }).click();
+  await expect(invite.getByText("Quitter la partie ?")).toBeVisible();
+  await invite.getByRole("button", { name: "Quitter", exact: true }).click();
+  await expect(invite).toHaveURL(/\/$/, { timeout: 20_000 });
+  await invite.goto(salleDeTony);
   await expect(invite.getByText("Tu as quitté cette partie.")).toBeVisible({ timeout: 20_000 });
   // Et « Nouvelle partie » ramène aux Playoffs, pas à la partie rapide.
   await expect(invite.getByRole("link", { name: "Nouvelle partie" })).toHaveAttribute("href", "/multi/match");

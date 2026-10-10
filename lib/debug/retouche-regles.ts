@@ -12,6 +12,8 @@
  * proposition est FAUSSE, elle ne s'attache donc pas à la bonne.
  */
 
+import { playerName } from "@/lib/duel/display";
+
 export const NIVEAUX = ["facile", "moyen", "expert"] as const;
 export type Niveau = (typeof NIVEAUX)[number];
 
@@ -70,18 +72,51 @@ export const CHAMP_LABELS: Record<Champ, string> = {
 };
 
 /**
+ * L'en-tête d'une note de vérification faite à la main : c'est elle qui la
+ * reconnaît, dans le tableau comme dans le filtre.
+ */
+export const EN_TETE_A_LA_MAIN = "Vérifiée à la main";
+
+/**
+ * La note d'une question vérifiée à la main, depuis Debug › Corpus : qui et
+ * quand, puis la note d'avant — ses sources, son constat —, gardée telle
+ * quelle. Une nouvelle vérification remplace l'en-tête de la précédente au lieu
+ * de s'empiler dessus.
+ *
+ * C'est la demande de Pierre du 10 octobre 2026 : une question retouchée et
+ * enregistrée ne disait nulle part qu'un humain l'avait regardée.
+ */
+export function noteALaMain(username: string, quand: Date, ancienne: string | null): string {
+  const date = quand.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" });
+  const tete = `${EN_TETE_A_LA_MAIN} par ${playerName(username)}, le ${date}, dans Debug › Corpus.`;
+  let reste = (ancienne ?? "").trim();
+  if (reste.startsWith(EN_TETE_A_LA_MAIN)) {
+    const fin = reste.indexOf("\n\n");
+    reste = fin === -1 ? "" : reste.slice(fin + 2).trim();
+  }
+  return reste ? `${tete}\n\n${reste}` : tete;
+}
+
+/** Une note de vérification écrite à la main ? */
+export function estVerifieeALaMain(note: string | null | undefined): boolean {
+  return (note ?? "").startsWith(EN_TETE_A_LA_MAIN);
+}
+
+/**
  * Ce que l'historique d'une fiche dit d'une retouche, en mots d'écran.
  *
  * La levée d'un signalement écrit deux colonnes qui ne sont pas des champs du
  * formulaire, le statut et la note de vérification : elle se dit d'un mot, et
  * non par les noms du schéma — « factCheck, factCheckNote » ne parlait qu'à
- * qui avait lu le code.
+ * qui avait lu le code. La vérification à la main aussi.
  */
 export function resumerRetouche(changements: Record<string, { avant: unknown; apres: unknown }>): string[] {
   const statut = changements.factCheck;
+  const aLaMain = "verifieeALaMain" in changements;
   return Object.keys(changements)
-    .filter((nom) => !(nom === "factCheckNote" && statut))
+    .filter((nom) => !(nom === "factCheckNote" && (statut || aLaMain)) && !(nom === "factCheck" && aLaMain))
     .map((nom) => {
+      if (nom === "verifieeALaMain") return "vérifiée à la main";
       if (nom !== "factCheck") return CHAMP_LABELS[nom as Champ] ?? nom;
       return statut.avant === "flagged" && statut.apres === "unverified"
         ? "signalement de Hyphe levé"

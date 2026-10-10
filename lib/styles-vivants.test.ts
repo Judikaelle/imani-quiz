@@ -24,7 +24,7 @@ const CSS = readFileSync(join(RACINE, "app", "globals.css"), "utf8");
  * réellement fabriqué quelque part — voir le dernier test — pour qu'une
  * tolérance ne survive pas à son usage.
  */
-const PREFIXES_FABRIQUES = ["duel-entree-", "sticker--", "rideau-"];
+const PREFIXES_FABRIQUES = ["duel-entree-", "sticker--"];
 
 function sources(dossier: string): string[] {
   return readdirSync(dossier).flatMap((nom) => {

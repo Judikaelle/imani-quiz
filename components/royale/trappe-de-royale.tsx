@@ -1,7 +1,8 @@
 "use client";
 
-import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { reducedMotion } from "@/components/quiz/use-count-up";
+import { AstuceEnValeur } from "@/components/quiz/astuce-en-valeur";
 import { ColonnesDeRoyale } from "@/components/royale/colonnes-de-royale";
 import { JaugeDeRoyale } from "@/components/royale/jauge-de-royale";
 import { avatarEmoji } from "@/lib/duel/avatars";
@@ -93,7 +94,6 @@ export function TrappeDeRoyale({
   departDansMs = 0,
   figures,
   palier,
-  sortie,
 }: {
   resolution: ResolutionDeTour;
   monUsername: string;
@@ -104,8 +104,6 @@ export function TrappeDeRoyale({
   /** Les figures des colonnes, telles que la question les montrait : d'avant le tour. */
   figures: FigureDeRoyale[];
   palier: PalierDeRoyale;
-  /** Le bouton « Quitter » de l'en-tête, comme à la question. */
-  sortie?: ReactNode;
 }) {
   const entree = useMemo((): EntreeDeTrappe => {
     const toutes = resolution.propositions.length > 0 ? resolution.propositions : [resolution.solution];
@@ -226,7 +224,6 @@ export function TrappeDeRoyale({
               </span>
             </span>
             <JaugeDeRoyale enLice={jauge.enLice} mesVies={jauge.mesVies} />
-            {sortie}
           </div>
           {/* Le chrono, rejoué avec la question : plein au départ, vide à la
               fin du rejeu. */}
@@ -286,20 +283,24 @@ export function TrappeDeRoyale({
               <span className="trappe-mot__tribune" data-trappe-tribune="" aria-hidden="true">
                 💡
               </span>
-              {/* L'information d'abord, puis l'astuce la rejoint, comme dans
-                  la maquette : l'une dit pourquoi, l'autre fait retenir. */}
-              <div className="trappe-mot__bulle candy-card">
+              {/* DEUX BULLES, L'UNE APRÈS L'AUTRE, comme dans la maquette :
+                  l'information d'abord, puis l'astuce à sa place — deux
+                  textes, pas un seul qui s'allonge. Posées l'une sur l'autre,
+                  elles tiennent la place de la plus haute : rien ne saute. */}
+              <div className="trappe-mot__bulles">
                 {resolution.motDeLaFin.info && (
-                  <p className="trappe-mot__part">
-                    <b>Le savais-tu ?</b>
-                    <span>{resolution.motDeLaFin.info}</span>
-                  </p>
+                  <div className="trappe-mot__bulle" data-trappe-bulle-mot="info">
+                    <small>Le savais-tu ?</small>
+                    <p>{resolution.motDeLaFin.info}</p>
+                  </div>
                 )}
                 {resolution.motDeLaFin.astuce && (
-                  <p className="trappe-mot__part trappe-mot__astuce" data-trappe-astuce="">
-                    <b>Pour s&apos;en souvenir</b>
-                    <span>{resolution.motDeLaFin.astuce}</span>
-                  </p>
+                  <div className="trappe-mot__bulle" data-trappe-bulle-mot="astuce">
+                    <small>Pour s&apos;en souvenir</small>
+                    <p>
+                      <AstuceEnValeur texte={resolution.motDeLaFin.astuce} />
+                    </p>
+                  </div>
                 )}
               </div>
             </div>
@@ -397,7 +398,8 @@ function peintreDe(racine: HTMLElement, plan: PlanDeTrappe): (t: number) => void
   const titre = racine.querySelector<HTMLElement>("[data-titre-revelation]");
   const annonce = racine.querySelector<HTMLElement>(".trappe-annonce");
   const mot = racine.querySelector<HTMLElement>("[data-trappe-mot]");
-  const astuce = racine.querySelector<HTMLElement>("[data-trappe-astuce]");
+  const bulleInfo = racine.querySelector<HTMLElement>('[data-trappe-bulle-mot="info"]');
+  const bulleAstuce = racine.querySelector<HTMLElement>('[data-trappe-bulle-mot="astuce"]');
   const ecrire = (el: HTMLElement | Element | null | undefined, cle: string, valeur: string | null) => {
     if (!el) return;
     if (valeur === null) {
@@ -476,6 +478,10 @@ function peintreDe(racine: HTMLElement, plan: PlanDeTrappe): (t: number) => void
     texte(titre, etape === "verdict" ? "La bonne réponse" : etape === "annonce" ? "Et la bonne réponse est…" : "Qui a choisi quoi ?");
     ecrire(annonce, "data-visible", t >= tAnnonce && t < tAnnonce + ANNONCE_MS ? "" : null);
     ecrire(mot, "data-visible", tMot && t >= tMot.de && t < tMot.a + 300 ? "" : null);
-    ecrire(astuce, "data-visible", tMot?.astuce != null && t >= tMot.astuce ? "" : null);
+    // L'information, puis l'astuce à sa place.
+    const motEnCours = tMot !== null && t >= tMot.de && t < tMot.a + 300;
+    const astuceDite = motEnCours && tMot.astuce !== null && t >= tMot.astuce;
+    ecrire(bulleInfo, "data-visible", motEnCours && !astuceDite ? "" : null);
+    ecrire(bulleAstuce, "data-visible", astuceDite ? "" : null);
   };
 }

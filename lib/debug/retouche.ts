@@ -7,6 +7,7 @@ import {
   type Champ,
   changementsEntre,
   type EtatQuestion,
+  noteALaMain,
   resumerRetouche,
   type ResultatRetouche,
   type Saisie,
@@ -64,6 +65,7 @@ export async function retoucherQuestion(
   id: string,
   version: string,
   saisie: Saisie,
+  quand = new Date(),
 ): Promise<ResultatRetouche> {
   const lu = await lireEtat(id);
   if (!lu) return { ok: false, erreurs: ["Cette question n'existe plus dans la base."] };
@@ -81,14 +83,67 @@ export async function retoucherQuestion(
   const champs = Object.keys(changements) as Champ[];
   if (champs.length === 0) return { ok: true, champs };
 
+  // UNE RETOUCHE ENREGISTRÉE EST UNE VÉRIFICATION À LA MAIN (10 octobre 2026,
+  // Pierre) : qui l'a faite l'a lue. Elle se dit dans la note, en tête, et le
+  // statut passe à « vérifiée ».
   const valeurs = Object.fromEntries(champs.map((c) => [c, jugee.etat[c]]));
-  await getDb().update(quizQuestion).set(valeurs).where(eq(quizQuestion.id, id)).run();
-  await getDuelDb().insert(questionRetouche).values({ questionId: id, username, changements }).run();
+  const verification = await verificationALaMain(username, id, quand);
+  await getDb()
+    .update(quizQuestion)
+    .set({ ...valeurs, ...verification.valeurs })
+    .where(eq(quizQuestion.id, id))
+    .run();
+  await getDuelDb()
+    .insert(questionRetouche)
+    .values({ questionId: id, username, changements: { ...changements, ...verification.changements } })
+    .run();
 
   // Les parties gardent leurs questions une minute en mémoire : la suivante
   // doit lire la retouche, pas l'ancien texte.
   viderCacheQuestions();
   return { ok: true, champs };
+}
+
+/**
+ * Ce que marquer une question vérifiée à la main écrit : le statut et la note,
+ * et leur trace pour le journal des retouches.
+ */
+async function verificationALaMain(username: string, id: string, quand: Date) {
+  const ligne = await getDb()
+    .select({ factCheck: quizQuestion.factCheck, factCheckNote: quizQuestion.factCheckNote })
+    .from(quizQuestion)
+    .where(eq(quizQuestion.id, id))
+    .get();
+  const avant = ligne ?? { factCheck: "unverified", factCheckNote: null };
+  const note = noteALaMain(username, quand, avant.factCheckNote);
+  return {
+    valeurs: { factCheck: "verified" as const, factCheckNote: note },
+    changements: {
+      verifieeALaMain: { avant: null, apres: true },
+      ...(avant.factCheck !== "verified" ? { factCheck: { avant: avant.factCheck, apres: "verified" } } : {}),
+      factCheckNote: { avant: avant.factCheckNote, apres: note },
+    },
+  };
+}
+
+/**
+ * Marque une question vérifiée à la main, depuis Debug › Corpus, sans rien y
+ * retoucher : Pierre ou Tony l'a relue, et elle est juste.
+ *
+ * Elle passe « vérifiée », et sa note dit qui et quand, en tête de la note
+ * d'avant, gardée avec ses sources. Le geste se consigne comme une retouche.
+ */
+export async function verifierALaMain(
+  username: string,
+  id: string,
+  quand = new Date(),
+): Promise<{ ok: true } | { ok: false; erreurs: string[] }> {
+  const existe = await getDb().select({ id: quizQuestion.id }).from(quizQuestion).where(eq(quizQuestion.id, id)).get();
+  if (!existe) return { ok: false, erreurs: ["Cette question n'existe plus dans la base."] };
+  const verification = await verificationALaMain(username, id, quand);
+  await getDb().update(quizQuestion).set(verification.valeurs).where(eq(quizQuestion.id, id)).run();
+  await getDuelDb().insert(questionRetouche).values({ questionId: id, username, changements: verification.changements }).run();
+  return { ok: true };
 }
 
 /**

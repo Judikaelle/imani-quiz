@@ -2,9 +2,11 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
   changementsEntre,
+  estVerifieeALaMain,
   type EtatQuestion,
   LONGUEUR_MAX_ASTUCE,
   lireSaisie,
+  noteALaMain,
   resumerRetouche,
   type Saisie,
   valider,
@@ -195,5 +197,42 @@ describe("l'historique d'une fiche", () => {
       }),
       ["signalement de Hyphe levé"],
     );
+  });
+
+  it("dit une vérification à la main d'un mot, et les champs retouchés avec", () => {
+    assert.deepEqual(
+      resumerRetouche({
+        mnemonic: { avant: "a", apres: "b" },
+        verifieeALaMain: { avant: null, apres: true },
+        factCheck: { avant: "unverified", apres: "verified" },
+        factCheckNote: { avant: null, apres: "Vérifiée à la main par Pierre…" },
+      }),
+      ["astuce", "vérifiée à la main"],
+    );
+  });
+});
+
+describe("la note d'une vérification à la main", () => {
+  const LE_10 = new Date("2026-10-10T12:00:00Z");
+
+  it("dit qui et quand, en tête, et garde la note d'avant avec ses sources", () => {
+    const note = noteALaMain("pierre", LE_10, "Confirmée sur l'article.\nSource : https://fr.wikipedia.org/wiki/Canberra");
+    assert.equal(
+      note,
+      "Vérifiée à la main par Pierre, le 10 octobre 2026, dans Debug › Corpus.\n\nConfirmée sur l'article.\nSource : https://fr.wikipedia.org/wiki/Canberra",
+    );
+    assert.equal(estVerifieeALaMain(note), true);
+    assert.equal(estVerifieeALaMain("Confirmée sur l'article."), false);
+    assert.equal(estVerifieeALaMain(null), false);
+  });
+
+  it("remplace l'en-tête d'une vérification précédente au lieu de s'empiler", () => {
+    const premiere = noteALaMain("tony", new Date("2026-10-08T12:00:00Z"), "Source : https://exemple.org");
+    const seconde = noteALaMain("pierre", LE_10, premiere);
+    assert.equal(seconde, "Vérifiée à la main par Pierre, le 10 octobre 2026, dans Debug › Corpus.\n\nSource : https://exemple.org");
+  });
+
+  it("tient seule quand il n'y avait pas de note", () => {
+    assert.equal(noteALaMain("pierre", LE_10, null), "Vérifiée à la main par Pierre, le 10 octobre 2026, dans Debug › Corpus.");
   });
 });
