@@ -43,21 +43,26 @@ import { explicationCourte } from "@/lib/quiz/explication";
    --------------------------------------------------------------------------- */
 
 export interface MotDeLaFin {
-  /** L'astuce de la question, ou son information complémentaire. */
-  quoi: "astuce" | "info";
-  texte: string;
+  /** L'information complémentaire — « Le savais-tu ? » —, ou rien. */
+  info: string | null;
+  /** L'astuce mnémotechnique — « Pour s'en souvenir » —, ou rien. */
+  astuce: string | null;
 }
 
 /**
- * Ce qu'un avatar dit à la fin : l'astuce d'abord — c'est elle qui fait
- * retenir —, sinon l'information complémentaire, sans son adresse de source et
- * coupée à une longueur qui se lit dans le temps de la scène.
+ * Ce qu'un avatar dit à la fin : l'information complémentaire, PUIS l'astuce,
+ * comme dans la maquette (« Saturne compte 274 lunes… », puis « SATURne est
+ * SATURée de lunes »). Les deux quand la question les a : c'est la demande de
+ * Pierre du 10 octobre 2026 — l'une dit pourquoi, l'autre fait retenir. Elle
+ * ne disait que l'astuce, et l'explication seulement à défaut.
+ *
+ * L'information perd son adresse de source et se coupe à une longueur qui se
+ * lit dans le temps de la scène. Ni l'une ni l'autre : rien à dire.
  */
 export function motDeLaFin(question: { mnemonic: string | null; explanation: string | null }): MotDeLaFin | null {
-  const astuce = question.mnemonic?.trim() ?? "";
-  if (astuce) return { quoi: "astuce", texte: astuce };
-  const info = explicationCourte(question.explanation).trim();
-  return info ? { quoi: "info", texte: info } : null;
+  const astuce = question.mnemonic?.trim() || null;
+  const info = explicationCourte(question.explanation).trim() || null;
+  return info || astuce ? { info, astuce } : null;
 }
 
 /* ---------------------------------------------------------------------------
@@ -77,9 +82,14 @@ export const PAS_DE_TRAPPE_MS = 900;
 export const CHUTE_MS = 650;
 /** De la dernière trappe au vert. */
 export const VERDICT_APRES_MS = 800;
-/** Du vert au mot de la fin, puis le temps de le lire. */
-export const MOT_APRES_MS = 900;
-export const MOT_MS = 4_600;
+/** Du vert au mot de la fin. */
+export const MOT_APRES_MS = 700;
+/** Le temps de lire l'information seule, avant que l'astuce ne la rejoigne. */
+export const INFO_MS = 4_300;
+/** Le temps de lire l'astuce, l'information restant à l'écran. */
+export const ASTUCE_MS = 3_400;
+/** Un mot seul — l'une sans l'autre — ne se dit pas en moins de temps. */
+export const MOT_SEUL_MS = 4_600;
 /** Le vol de retour vers la colonne. */
 export const RETOUR_MS = 700;
 
@@ -338,7 +348,8 @@ export interface TempsDeTrappe {
   annonce: number;
   trappes: number;
   verdict: number;
-  mot: { de: number; a: number } | null;
+  /** `astuce` : l'instant où l'astuce rejoint l'information — `de` s'il n'y a qu'elle, null sans astuce. */
+  mot: { de: number; a: number; astuce: number | null } | null;
   retour: number;
   fin: number;
 }
@@ -357,6 +368,13 @@ export interface PlanDeTrappe {
   /** En lice avant, et après ce tour. */
   enLiceAvant: number;
   enLiceApres: number;
+}
+
+/** Les temps du mot de la fin, à partir de son début : l'information, puis l'astuce. */
+function tempsDuMot(mot: MotDeLaFin, de: number): { de: number; a: number; astuce: number | null } {
+  const astuce = mot.astuce ? (mot.info ? de + INFO_MS : de) : null;
+  const duree = (mot.info ? INFO_MS : 0) + (mot.astuce ? ASTUCE_MS : 0);
+  return { de, a: de + Math.max(MOT_SEUL_MS, duree), astuce };
 }
 
 const tDuRejeu = (ms: number, chronoMs: number) =>
@@ -433,7 +451,7 @@ export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTra
   pleines.forEach((c, k) => ouvertures.set(c.i, trappes + (pas + k) * pasMs));
   const derniere = pleines.length > 0 ? trappes + (pas + pleines.length - 1) * pasMs : trappes;
   const verdict = derniere + VERDICT_APRES_MS;
-  const mot = e.mot ? { de: verdict + MOT_APRES_MS, a: verdict + MOT_APRES_MS + MOT_MS } : null;
+  const mot = e.mot ? tempsDuMot(e.mot, verdict + MOT_APRES_MS) : null;
   const retour = mot ? mot.a + 150 : verdict + 1_500;
 
   // L'orateur : une personne qui a eu juste, tirée sur son nom — pas moi tant

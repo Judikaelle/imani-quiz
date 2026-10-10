@@ -276,8 +276,12 @@ export function QuestionsTable({
                       {origineDe(q)}
                     </span>
                   )}
+                  {/* Neutre, et non plus rouge : depuis la passe du 10 octobre 2026,
+                      une question vérifiée sans astuce est un choix — il
+                      n'existait pas de vraie astuce mnémotechnique — et non
+                      un manque. */}
                   {!q.mnemonic && q.factCheck === "verified" && (
-                    <span className="mr-2 text-[0.65rem] font-black uppercase tracking-wider" style={{ color: "var(--candy-lose)" }}>
+                    <span className="mr-2 text-[0.65rem] font-black uppercase tracking-wider text-muted-foreground">
                       sans astuce
                     </span>
                   )}

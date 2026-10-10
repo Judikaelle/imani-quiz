@@ -328,14 +328,15 @@ export const TEMPS_DE_SORTIE_MS = 1_600;
  * Le temps que la bonne réponse reste à l'écran, entre la fin d'une question et
  * la suivante.
  *
- * QUINZE SECONDES, CELLES DE LA TRAPPE (lib/multi/trappe.ts, octobre 2026) :
+ * DIX-HUIT SECONDES, CELLES DE LA TRAPPE (lib/multi/trappe.ts, octobre 2026) :
  * chaque figure sort de sa colonne et rejoue sa sélection (3,6 s pour la
  * question entière), l'annonce, les trappes des mauvaises réponses qui
  * s'ouvrent l'une après l'autre et les chutes, le vert, puis le mot de la fin
- * dit par une personne qui a eu juste (4,6 s pour le lire), et le retour dans
- * les colonnes. Un test de trappe.test.ts garde que la plus longue des scènes —
- * cinquante figures, quatre propositions, toutes les cases pleines, un mot —
- * tient dans cette durée.
+ * dit par une personne qui a eu juste — l'information complémentaire (4,3 s),
+ * puis l'astuce (3,4 s) —, et le retour dans les colonnes. Un test de
+ * trappe.test.ts garde que la plus longue des scènes — cinquante figures,
+ * quatre propositions, toutes les cases pleines, les deux mots — tient dans
+ * cette durée. Elle en faisait quinze tant que la fin ne disait qu'un mot.
  *
  * Elle remplace la roulette du 29 septembre 2026 (4,6 s) : les tuiles qui
  * s'allumaient tour à tour, la vague verte, les barres.
@@ -352,7 +353,7 @@ export const TEMPS_DE_SORTIE_MS = 1_600;
  * le serveur réserve ici n'est donc pas une fenêtre mais un BUDGET — la place
  * pour qu'elle tienne entière chez qui la reçoit à l'heure.
  */
-export const DUREE_DE_REVELATION_MS = 15_000;
+export const DUREE_DE_REVELATION_MS = 18_000;
 
 /**
  * Ce que le serveur réserve, EN PLUS de la révélation, pour le passage qui

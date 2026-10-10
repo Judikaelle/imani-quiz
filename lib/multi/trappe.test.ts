@@ -3,12 +3,15 @@ import { describe, it } from "node:test";
 import { DUREE_DE_REVELATION_MS } from "./royale";
 import type { SortDeJoueur } from "./resolution";
 import {
+  ASTUCE_MS,
   capaciteDeTrappe,
   casesVoisines,
   diametreDeFoule,
   type EntreeDeTrappe,
   FIN_DU_REJEU_MS,
   type GeometrieDeTrappe,
+  INFO_MS,
+  MOT_SEUL_MS,
   motDeLaFin,
   planDeTrappe as planSur,
   placesDeFoule,
@@ -83,24 +86,34 @@ function entree(sorts: SortDeJoueur[], extra: Partial<EntreeDeTrappe> = {}): Ent
     sorts,
     ordre: sorts.filter((s) => !s.abandonne && s.viesAvant > 0).map((s) => s.username),
     monUsername: "moi",
-    mot: { quoi: "astuce", texte: "Saturne est saturée de lunes." },
+    mot: {
+      info: "Saturne compte 274 lunes confirmées : presque deux fois plus que toutes les autres planètes réunies.",
+      astuce: "SATURne est SATURée de lunes.",
+    },
     ...extra,
   };
 }
 
 describe("motDeLaFin — ce qu'un avatar dit à la fin", () => {
-  it("l'astuce d'abord", () => {
-    assert.deepEqual(motDeLaFin({ mnemonic: "  Satur-née de lunes. ", explanation: "Saturne compte 274 lunes." }), {
-      quoi: "astuce",
-      texte: "Satur-née de lunes.",
-    });
+  it("l'information complémentaire, puis l'astuce : les deux", () => {
+    assert.deepEqual(
+      motDeLaFin({
+        mnemonic: "  SATURne est SATURée de lunes. ",
+        explanation: "Saturne compte 274 lunes confirmées.\n\nSource : https://fr.wikipedia.org/wiki/Saturne_(plan%C3%A8te)",
+      }),
+      { info: "Saturne compte 274 lunes confirmées.", astuce: "SATURne est SATURée de lunes." },
+    );
   });
 
-  it("sans astuce, l'information complémentaire, sans son adresse de source", () => {
-    assert.deepEqual(
-      motDeLaFin({ mnemonic: "  ", explanation: "Saturne compte 274 lunes.\n\nSource : https://fr.wikipedia.org/wiki/Saturne" }),
-      { quoi: "info", texte: "Saturne compte 274 lunes." },
-    );
+  it("l'une sans l'autre quand la question n'a qu'elle", () => {
+    assert.deepEqual(motDeLaFin({ mnemonic: "  ", explanation: "Saturne compte 274 lunes." }), {
+      info: "Saturne compte 274 lunes.",
+      astuce: null,
+    });
+    assert.deepEqual(motDeLaFin({ mnemonic: "SATURne est SATURée de lunes.", explanation: null }), {
+      info: null,
+      astuce: "SATURne est SATURée de lunes.",
+    });
   });
 
   it("ni l'une ni l'autre : rien à dire", () => {
@@ -259,6 +272,18 @@ describe("planDeTrappe — le mot de la fin", () => {
     }
   });
 
+  it("dit l'information d'abord, puis l'astuce la rejoint", () => {
+    const plan = planDeTrappe(entree(sorts));
+    const mot = plan.temps.mot!;
+    assert.equal(mot.astuce, mot.de + INFO_MS, "l'astuce ne vient pas après l'information");
+    assert.ok(mot.a >= mot.astuce! + ASTUCE_MS, "l'astuce n'a pas le temps d'être lue");
+    const astuceSeule = planDeTrappe(entree(sorts, { mot: { info: null, astuce: "SATURne est SATURée de lunes." } })).temps.mot!;
+    assert.equal(astuceSeule.astuce, astuceSeule.de);
+    const infoSeule = planDeTrappe(entree(sorts, { mot: { info: "Saturne compte 274 lunes.", astuce: null } })).temps.mot!;
+    assert.equal(infoSeule.astuce, null);
+    assert.equal(infoSeule.a - infoSeule.de, MOT_SEUL_MS);
+  });
+
   it("sans mot, personne ne s'avance", () => {
     const plan = planDeTrappe(entree(sorts, { mot: null }));
     assert.equal(plan.figures.some((f) => f.orateur), false);
@@ -273,7 +298,7 @@ describe("planDeTrappe — le mot de la fin", () => {
 });
 
 describe("planDeTrappe — la scène tient dans le temps que le serveur réserve", () => {
-  it("à cinquante, quatre propositions, toutes les cases pleines et un mot", () => {
+  it("à cinquante, quatre propositions, toutes les cases pleines et les deux mots", () => {
     const sorts = Array.from({ length: 50 }, (_, i) =>
       sort(`j${i}`, PROPS[i % 4], 1 + (i % 3), {
         trajet: [
