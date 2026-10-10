@@ -119,6 +119,11 @@ export interface ResolutionDeTour {
    */
   enonce: string;
   propositions: string[];
+  /**
+   * Son illustration, s'il y en a une : la trappe se joue sur l'écran même de
+   * la question, et sa carte d'énoncé doit avoir la hauteur qu'elle avait.
+   */
+  image: string | null;
   /** Le chrono de la question résolue : la trappe y ramène chaque trajet. */
   chronoMs: number;
   /**
@@ -471,6 +476,7 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
       solution: question.answer,
       enonce: question.question,
       propositions: question.choices ?? [],
+      image: question.image ?? null,
       chronoMs: questionTimerSeconds(question, p) * 1000,
       motDeLaFin: motDeLaFin(question),
       parChoix,

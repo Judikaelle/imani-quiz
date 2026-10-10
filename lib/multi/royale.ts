@@ -309,25 +309,24 @@ export function fautRallonger(nbQuestions: number, suivante: number, marge = MAR
 }
 
 /**
- * Le temps de la grille, entre la trappe et la question suivante.
+ * Le temps entre la fin de la trappe et la question suivante : celui du
+ * passage qui y mène, et rien d'autre.
  *
- * LE GRADIN S'OUVRE RÉSOLU (octobre 2026). Il balayait les figures une par une
- * sous un projecteur — 420 ms chacune, jusqu'à huit secondes à cinquante —
- * pour révéler qui perdait une vie et qui sortait. La trappe le montre
- * maintenant, chute par chute (lib/multi/trappe.ts) : la grille ne fait plus
- * que dire où chacune en est, et saluer celles qui restent.
- *
- * Deux temps, sans temps mort entre eux : le salut des survivantes
- * (`SALUT_MS`, royale-scene.ts) — un saut en cascade, le compte en grand, puis
- * la promotion —, puis le passage vers la question suivante, qui se joue entier
- * AVANT la fin de la grille pour avoir fini de se rouvrir quand la question
- * commence (voir `passageDeSortie`). D'où 3 000 + 1 600.
+ * IL N'Y A PLUS DE GRILLE (10 octobre 2026). Le gradin balayait d'abord les
+ * figures une par une sous un projecteur, jusqu'à huit secondes à cinquante ;
+ * la 0.55.0 l'avait réduit à un salut des survivantes de trois secondes, puis
+ * Pierre l'a retiré : la trappe venait de montrer qui tombait, et la grille
+ * faisait une seconde révélation. La trappe reste à l'écran, arrêtée sur sa
+ * dernière image, le temps que le passage de sortie se ferme dessus et se
+ * rouvre sur la question — joué entier AVANT elle, pour avoir fini quand la
+ * lecture commence (voir `passageDeSortie`). D'où la durée du plus long des
+ * passages, que `royale.test.ts` garde égale à `AVANCE_DE_SORTIE_MAX_MS`.
  */
-export const REPOS_APRES_BALAYAGE_MS = 4_600;
+export const TEMPS_DE_SORTIE_MS = 1_600;
 
 /**
  * Le temps que la bonne réponse reste à l'écran, entre la fin d'une question et
- * la grille.
+ * la suivante.
  *
  * QUINZE SECONDES, CELLES DE LA TRAPPE (lib/multi/trappe.ts, octobre 2026) :
  * chaque figure sort de sa colonne et rejoue sa sélection (3,6 s pour la
@@ -351,7 +350,7 @@ export const REPOS_APRES_BALAYAGE_MS = 4_600;
  * le décalage avec lequel un non-meneur reçoit sa charge — 700 à 2 700 ms, voir
  * `gigueDeCharniere` —, et deux joueurs sur trois ne la voyaient JAMAIS. Ce que
  * le serveur réserve ici n'est donc pas une fenêtre mais un BUDGET — la place
- * pour qu'elle tienne sans mordre sur la grille de qui la reçoit à l'heure.
+ * pour qu'elle tienne entière chez qui la reçoit à l'heure.
  */
 export const DUREE_DE_REVELATION_MS = 15_000;
 
@@ -362,11 +361,10 @@ export const DUREE_DE_REVELATION_MS = 15_000;
  * Le passage part au chrono et tient fermé jusqu'à l'arrivée de la charge
  * (`passageDEntree`, passages.ts) : la révélation ne commence qu'une fois le
  * passage entièrement rouvert. Sans cette réserve, elle mordrait d'autant sur
- * la grille, qui part à l'heure du serveur — et c'est le balayage qu'on
- * rejoindrait en route, soit précisément le moment qu'on ralentit pour qu'il
- * se voie.
+ * le passage de sortie, qui part à l'heure du serveur, et la trappe serait
+ * couverte avant sa fin.
  *
- * C'est la durée ENTIÈRE du plus long des quatre passages — fermeture, tenue
+ * C'est la durée ENTIÈRE du plus long des passages — fermeture, tenue
  * et réouverture, 1,6 s —, et non plus sa seule fermeture : la révélation
  * partait au début de la réouverture et tournait sous le voile. Réservée
  * entière, elle coûte pourtant 600 ms de moins qu'avant, le voile ayant perdu
@@ -375,16 +373,17 @@ export const DUREE_DE_REVELATION_MS = 15_000;
 export const PASSAGE_D_ENTREE_MS = 1_600;
 
 /**
- * Combien de temps la grille occupe l'écran, pour ce nombre de figures en jeu.
+ * Combien de temps sépare la fin de la trappe de la question suivante, pour ce
+ * nombre de figures en jeu.
  *
- * Le salut, quel que soit l'effectif — voir `REPOS_APRES_BALAYAGE_MS`. Sans
- * figure, rien à montrer : zéro. Le nom est resté de l'époque où la grille
- * balayait ; il est lu des deux côtés, le serveur pour dater la question
- * suivante, l'écran pour savoir où en est la grille, et les deux tombent sur
- * le même instant sans avoir à se parler.
+ * Le passage de sortie, quel que soit l'effectif — voir `TEMPS_DE_SORTIE_MS`.
+ * Sans figure, rien à révéler : zéro. Le nom est resté de l'époque où une
+ * grille balayait les figures ; il est lu des deux côtés, le serveur pour
+ * dater la question suivante, l'écran pour savoir où en est le tour, et les
+ * deux tombent sur le même instant sans avoir à se parler.
  */
 export function dureeDuBalayage(aBalayer: number): number {
-  return Math.trunc(aBalayer) > 0 ? REPOS_APRES_BALAYAGE_MS : 0;
+  return Math.trunc(aBalayer) > 0 ? TEMPS_DE_SORTIE_MS : 0;
 }
 
 /**
@@ -462,9 +461,9 @@ export function gigueDeCharniere(partieId: string, tour: number, username: strin
 /**
  * Où en est ce client, du seul point de vue du transport.
  *
- * Le balayage n'est pas une phase à part : la charge de résolution porte déjà
+ * La révélation n'est pas une phase à part : la charge de résolution porte déjà
  * la question suivante, dont l'écoulé est simplement négatif tant que la
- * grille tourne et que l'énoncé se lit. C'est la convention de
+ * trappe se joue et que l'énoncé se lit. C'est la convention de
  * questionElapsedMs, et c'est ce qui ramène deux charnières à une.
  */
 export type PhaseDeRoyale =

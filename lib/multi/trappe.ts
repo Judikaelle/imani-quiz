@@ -20,9 +20,17 @@
  * d'arrivée, l'ordre des trappes leur effectif. Le composant
  * (components/royale/trappe-de-royale.tsx) ne fait que peindre `poseA`.
  *
- * LA GÉOMÉTRIE EST EN FRACTIONS D'UNE SCÈNE DE 16 SUR 11, comme la maquette :
- * `x` en largeur, `y` en hauteur. Les distances qui doivent rester rondes se
- * comptent en unités réelles (×16, ×11).
+ * LA GÉOMÉTRIE EST MESURÉE, EN PIXELS. La scène se joue sur l'écran même de la
+ * question — ses colonnes, sa carte, ses propositions, à leur taille —, et
+ * c'est la mise en page qui sait où tout est : le composant mesure les cases,
+ * leurs places et les figures des colonnes (`GeometrieDeTrappe`), et le plan
+ * en part. Elle se jouait dans une scène à elle, de 16 sur 11, plus petite que
+ * la question et dessinée autrement ; Pierre a demandé le 10 octobre 2026 que
+ * la réponse ait le même dessin et la même taille que la question.
+ *
+ * Les mouvements qui ne viennent pas d'une mesure — un bond, une chute, un
+ * souffle — se comptent en diamètres de figure : ils restent à l'échelle,
+ * qu'il y ait trois figures par case ou trente.
  */
 
 import { DUREE_DE_REVELATION_MS } from "@/lib/multi/royale";
@@ -111,6 +119,11 @@ function tirage(graine: number): () => number {
    LA GÉOMÉTRIE
    --------------------------------------------------------------------------- */
 
+export interface Point {
+  x: number;
+  y: number;
+}
+
 export interface Rect {
   x: number;
   y: number;
@@ -118,138 +131,68 @@ export interface Rect {
   h: number;
 }
 
-const LARGEUR = 16;
-const HAUTEUR = 11;
-
-/** Où se tiennent les cases : entre les deux colonnes, sous l'énoncé, au-dessus du mot de la fin. */
-export const ZONE_DES_CASES: Rect = { x: 0.215, y: 0.19, w: 0.57, h: 0.58 };
-/** La bande du haut de chaque case, réservée à la réponse : la foule n'y entre pas. */
-export const ZONE_DE_REPONSE = 0.27;
-/** Où l'orateur se tient pour dire le mot de la fin. */
-export const PLACE_DE_L_ORATEUR = { x: 0.3, y: 0.885 };
-
-/**
- * Deux à cinq cases, deux par rangée — la grille de la question —, la dernière
- * centrée quand elle est seule sur la sienne.
- */
-export function dispositionDesCases(n: number): Rect[] {
-  const A = ZONE_DES_CASES;
-  const colonnes = n <= 1 ? 1 : 2;
-  const rangees = Math.max(1, Math.ceil(n / colonnes));
-  const ecartX = 0.03;
-  const ecartY = 0.05;
-  const w = (A.w - ecartX * (colonnes - 1)) / colonnes;
-  const h = (A.h - ecartY * (rangees - 1)) / rangees;
-  return Array.from({ length: n }, (_, i) => {
-    const rangee = Math.floor(i / colonnes);
-    const seule = colonnes === 2 && i === n - 1 && n % 2 === 1;
-    const x = seule ? A.x + (A.w - w) / 2 : A.x + (i % colonnes) * (w + ecartX);
-    return { x, y: A.y + rangee * (h + ecartY), w, h };
-  });
-}
-
-/** Là où la foule se tient dans une case : sous la bande de la réponse. */
-export function aireDeLaFoule(r: Rect): Rect {
-  return { x: r.x + 0.05 * r.w, y: r.y + ZONE_DE_REPONSE * r.h, w: 0.9 * r.w, h: (0.96 - ZONE_DE_REPONSE) * r.h };
-}
-
-/** Le plus grand diamètre d'une figure dans une case, en fraction de largeur. */
-const DIAMETRE_MAX = 0.05;
-
-/**
- * La place `k` d'une case qui doit pouvoir en tenir `capacite` : la plus grande
- * taille qui fait tenir la case la plus pleine, sans que deux figures se
- * recouvrent. Un quadrillage, rempli rangée par rangée depuis le haut — les
- * premiers arrivés devant.
- */
-export function placeDansLaCase(k: number, capacite: number, r: Rect): { x: number; y: number; diametre: number } {
-  const aire = aireDeLaFoule(r);
-  const aw = aire.w * LARGEUR;
-  const ah = aire.h * HAUTEUR;
-  const c = Math.max(1, capacite);
-  let meilleur = { colonnes: 1, rangees: c, cote: 0 };
-  for (let colonnes = 1; colonnes <= c; colonnes++) {
-    const rangees = Math.ceil(c / colonnes);
-    const cote = Math.min(aw / colonnes, ah / rangees);
-    if (cote > meilleur.cote) meilleur = { colonnes, rangees, cote };
-  }
-  const { colonnes, rangees, cote } = meilleur;
-  const diametreReel = Math.min(cote * 0.92, DIAMETRE_MAX * LARGEUR);
-  const ox = aire.x * LARGEUR + (aw - colonnes * cote) / 2;
-  const oy = aire.y * HAUTEUR + (ah - rangees * cote) / 2;
-  const i = Math.max(0, Math.min(c - 1, k));
-  return {
-    x: (ox + ((i % colonnes) + 0.5) * cote) / LARGEUR,
-    y: (oy + (Math.floor(i / colonnes) + 0.5) * cote) / HAUTEUR,
-    diametre: diametreReel / LARGEUR,
-  };
-}
-
-export interface TuileDeColonne extends Rect {
-  cote: "gauche" | "droite";
-  /** Le centre de la figure dans la tuile : d'où la boule s'élève, où elle revient. */
-  ancre: { x: number; y: number };
-  /** Le diamètre de la figure dans la tuile, en fraction de largeur. */
+/** Une figure posée quelque part, et le diamètre qu'elle y a. */
+export interface Ancre extends Point {
   taille: number;
-  /** Combien de tuiles par rangée dans cette colonne : le nom ne se lit plus à trois. */
-  parRangee: number;
-}
-
-const COLONNES = { gauche: { x: 0.012 }, droite: { x: 0.822 } } as const;
-const COLONNE_W = 0.166;
-const COLONNE_Y = 0.13;
-const COLONNE_H = 0.84;
-
-/**
- * La tuile de la `i`-ème figure d'une table de `n`, dans l'ordre d'arrivée : la
- * première moitié à gauche, le reste à droite, comme les colonnes de la
- * question (colonnes-de-royale.tsx). Une, deux ou trois tuiles par rangée selon
- * le monde, pour que cinquante tiennent.
- */
-export function tuileDeColonne(i: number, n: number): TuileDeColonne {
-  const aGauche = Math.ceil(n / 2);
-  const cote = i < aGauche ? "gauche" : "droite";
-  const rang = cote === "gauche" ? i : i - aGauche;
-  const nombre = cote === "gauche" ? aGauche : n - aGauche;
-  const parRangee = nombre <= 8 ? 1 : nombre <= 18 ? 2 : 3;
-  const rangees = Math.max(1, Math.ceil(nombre / parRangee));
-  const w = COLONNE_W / parRangee;
-  const h = Math.min(COLONNE_H / rangees, parRangee === 1 ? 0.1 : 0.12);
-  const x = COLONNES[cote].x + (rang % parRangee) * w;
-  const y = COLONNE_Y + Math.floor(rang / parRangee) * h;
-  const taille = Math.min(w * LARGEUR * 0.46, h * HAUTEUR * 0.5) / LARGEUR;
-  return { cote, x, y, w, h, parRangee, taille, ancre: { x: x + w / 2, y: y + h * 0.38 } };
-}
-
-/** Les rangée et colonne d'une case dans la grille de deux colonnes ; la dernière, seule et centrée, à « 0,5 ». */
-function caseEnGrille(i: number, n: number): { rangee: number; colonne: number } {
-  const seule = i === n - 1 && n % 2 === 1 && n > 1;
-  return { rangee: Math.floor(i / 2), colonne: seule ? 0.5 : i % 2 };
 }
 
 /**
- * Deux cases voisines pour la croix directionnelle : côte à côte, ou l'une
- * au-dessus de l'autre. La dernière, seule et centrée, touche les deux cases du
- * dessus.
+ * Ce que l'écran a mesuré, en pixels depuis le coin de la scène.
+ *
+ * Mesuré et non calculé : la scène est l'écran de la question, et seule la
+ * mise en page sait où elle a posé une proposition de deux lignes, ou une
+ * colonne de vingt-cinq figures.
  */
-export function casesVoisines(a: number, b: number, n: number): boolean {
-  if (a === b) return false;
-  const A = caseEnGrille(a, n);
-  const B = caseEnGrille(b, n);
-  if (A.rangee === B.rangee) return Math.abs(A.colonne - B.colonne) === 1;
-  return Math.abs(A.rangee - B.rangee) === 1 && Math.abs(A.colonne - B.colonne) <= 0.5;
+export interface GeometrieDeTrappe {
+  /**
+   * Chaque proposition, dans l'ordre où cet écran les montre : son plancher —
+   * là où la foule se tient, et ce qui s'ouvre — et ses places, la première
+   * arrivée devant.
+   */
+  cases: { plancher: Rect; places: Point[] }[];
+  /** Le diamètre d'une figure posée sur une case. */
+  diametre: number;
+  /** La figure de chacun dans sa colonne : d'où elle s'élève, où elle revient. */
+  maisons: Record<string, Ancre>;
+  /** Où l'orateur se tient pour dire le mot de la fin, et à quelle taille. */
+  orateur: Ancre;
+}
+
+const centreDe = (r: Rect): Point => ({ x: r.x + r.w / 2, y: r.y + r.h / 2 });
+
+/**
+ * Deux cases voisines pour la croix directionnelle : côte à côte sur une même
+ * rangée, ou l'une au-dessus de l'autre dans une même colonne, sans case entre
+ * elles. Lu sur les cases MESURÉES : deux colonnes sur un écran large, une
+ * seule sur un téléphone, et la dernière d'un nombre impair sous la première.
+ */
+export function casesVoisines(a: number, b: number, cases: readonly Rect[]): boolean {
+  if (a === b || !cases[a] || !cases[b]) return false;
+  const A = centreDe(cases[a]);
+  const B = centreDe(cases[b]);
+  const memeRangee = (r: Rect, c: Point) => Math.abs(centreDe(r).y - c.y) < r.h / 2;
+  const memeColonne = (r: Rect, c: Point) => Math.abs(centreDe(r).x - c.x) < r.w / 2;
+  const entre = (v: number, u: number, w: number) => v > Math.min(u, w) && v < Math.max(u, w);
+  if (memeRangee(cases[b], A)) {
+    return !cases.some((r, k) => k !== a && k !== b && memeRangee(r, A) && entre(centreDe(r).x, A.x, B.x));
+  }
+  if (memeColonne(cases[b], A)) {
+    return !cases.some((r, k) => k !== a && k !== b && memeColonne(r, A) && entre(centreDe(r).y, A.y, B.y));
+  }
+  return false;
 }
 
 /** Le plus court chemin de case voisine en case voisine, `a` exclu, `b` compris. */
-function cheminDeCases(a: number, b: number, n: number, hasard: () => number): number[] {
+function cheminDeCases(a: number, b: number, cases: readonly Rect[], hasard: () => number): number[] {
   if (a === b) return [];
+  const n = cases.length;
   const precedent = new Map<number, number>([[a, -1]]);
   const file = [a];
   while (file.length > 0) {
     const ici = file.shift()!;
     if (ici === b) break;
     // L'ordre des voisines est tiré : deux chemins aussi courts se valent.
-    const voisines = Array.from({ length: n }, (_, k) => k).filter((k) => casesVoisines(ici, k, n) && !precedent.has(k));
+    const voisines = Array.from({ length: n }, (_, k) => k).filter((k) => casesVoisines(ici, k, cases) && !precedent.has(k));
     voisines.sort(() => hasard() - 0.5);
     for (const v of voisines) {
       precedent.set(v, ici);
@@ -309,7 +252,10 @@ export interface FigureDeTrappe {
   moi: boolean;
   /** Ce qui a choisi la dernière case : la boule à anneau doré est une manette. */
   entree: EntreeDeSaisie;
-  tuile: TuileDeColonne;
+  /** Sa figure dans la colonne : d'où elle s'élève, où elle revient. */
+  maison: Ancre;
+  /** De quel côté des cases est sa colonne : c'est vers elles qu'elle s'envole. */
+  cote: 1 | -1;
   caseFinale: number | null;
   juste: boolean;
   viesAvant: number;
@@ -364,11 +310,11 @@ export interface PlanDeTrappe {
   figures: FigureDeTrappe[];
   temps: TempsDeTrappe;
   mot: MotDeLaFin | null;
-  /** La case la plus pleine : c'est elle qui fixe la taille des figures. */
+  /** La case la plus pleine : c'est elle qui fixe le nombre de places de chaque case. */
   capacite: number;
-  /** Le diamètre d'une figure dans les cases, en fraction de largeur. */
+  /** Le diamètre d'une figure sur les cases, en pixels : l'unité des mouvements. */
   diametre: number;
-  geometrie: { cases: Rect[] };
+  geometrie: GeometrieDeTrappe;
   bulles: Bulle[];
   /** En lice avant, et après ce tour. */
   enLiceAvant: number;
@@ -378,16 +324,42 @@ export interface PlanDeTrappe {
 const tDuRejeu = (ms: number, chronoMs: number) =>
   SORTIE_MS + Math.max(0, Math.min(1, chronoMs > 0 ? ms / chronoMs : 1)) * REJEU_MS;
 
+/** Ceux qui entrent en scène, dans l'ordre d'arrivée dans la salle. */
+const enScene = ({ sorts, ordre }: Pick<EntreeDeTrappe, "sorts" | "ordre">) => {
+  const enJeu = new Set(ordre);
+  return sorts.filter((s) => enJeu.has(s.username));
+};
+
 /**
- * Tout ce que la scène va jouer, décidé d'un coup.
+ * Combien se tiennent sur chaque case à la fin du rejeu, dans l'ordre des
+ * propositions. Sans géométrie : l'écran en a besoin AVANT de mesurer, pour
+ * réserver à chaque case les places de la plus pleine.
  */
-export function planDeTrappe(e: EntreeDeTrappe): PlanDeTrappe {
+export function effectifsDeTrappe(e: EntreeDeTrappe): number[] {
+  const indexDe = new Map(e.propositions.map((p, i) => [p, i]));
+  const effectifs = e.propositions.map(() => 0);
+  for (const s of enScene({ sorts: e.sorts, ordre: e.ordre })) {
+    if (s.choix !== null && indexDe.has(s.choix)) effectifs[indexDe.get(s.choix)!]++;
+  }
+  return effectifs;
+}
+
+/** La case la plus pleine, une au moins : chaque case en réserve autant de places. */
+export function capaciteDeTrappe(entree: EntreeDeTrappe): number {
+  return Math.max(1, ...effectifsDeTrappe(entree));
+}
+
+/**
+ * Tout ce que la scène va jouer, décidé d'un coup, sur la géométrie mesurée.
+ */
+export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTrappe {
   const n = e.propositions.length;
   const indexDe = new Map(e.propositions.map((p, i) => [p, i]));
-  const enJeu = new Set(e.ordre);
   // L'ordre d'arrivée dans la salle : celui des sorts, comme les colonnes de la question.
-  const sorts = e.sorts.filter((s) => enJeu.has(s.username));
-  const rects = dispositionDesCases(n);
+  const sorts = enScene({ sorts: e.sorts, ordre: e.ordre });
+  const D = Math.max(1, g.diametre);
+  const planchers = e.propositions.map((_, i) => g.cases[i]?.plancher ?? { x: 0, y: 0, w: D, h: D });
+  const centreDesCases = planchers.reduce((somme, r) => somme + r.x + r.w / 2, 0) / Math.max(1, n);
 
   // Les arrivées dans chaque case, dans l'ordre de leur pose : les places en découlent.
   const caseDe = (s: SortDeJoueur) => (s.choix !== null && indexDe.has(s.choix) ? indexDe.get(s.choix)! : null);
@@ -399,7 +371,10 @@ export function planDeTrappe(e: EntreeDeTrappe): PlanDeTrappe {
     .sort((a, b) => poseMs(a) - poseMs(b) || a.username.localeCompare(b.username))
     .forEach((s) => places.set(s.username, effectifs[caseDe(s)!]++));
   const capacite = Math.max(1, ...effectifs);
-  const diametre = placeDansLaCase(0, capacite, rects[0] ?? ZONE_DES_CASES).diametre;
+  const placeDe = (c: number, k: number): Point => {
+    const mesurees = g.cases[c]?.places ?? [];
+    return mesurees[Math.min(k, mesurees.length - 1)] ?? centreDe(planchers[c]);
+  };
 
   // L'ORDRE DES TRAPPES, LE SUSPENSE. Les cases vides d'abord, ensemble : il
   // n'y a personne à y voir tomber. Puis de la moins à la plus pleine — le
@@ -433,12 +408,15 @@ export function planDeTrappe(e: EntreeDeTrappe): PlanDeTrappe {
       )[0]?.username ?? null)
     : null;
 
-  const figures: FigureDeTrappe[] = sorts.map((s, rang) => {
+  const figures: FigureDeTrappe[] = sorts.map((s) => {
     const r = tirage(hacher(`${e.questionId}|${e.tour}|${s.username}`));
     const delai = r();
     const phase = r() * Math.PI * 2;
     const sens: 1 | -1 = r() < 0.5 ? -1 : 1;
-    const tuile = tuileDeColonne(rang, sorts.length);
+    // Introuvable à l'écran — une colonne pas encore posée —, elle part du haut
+    // de la scène, au-dessus des cases.
+    const maison: Ancre = g.maisons[s.username] ?? { x: centreDesCases, y: -D, taille: D };
+    const cote: 1 | -1 = maison.x <= centreDesCases ? 1 : -1;
     const caseFinale = caseDe(s);
     const juste = caseFinale !== null && e.propositions[caseFinale] === e.solution;
     const place = places.get(s.username) ?? 0;
@@ -450,14 +428,14 @@ export function planDeTrappe(e: EntreeDeTrappe): PlanDeTrappe {
     const entree: EntreeDeSaisie = trajet.at(-1)?.entree ?? "souris";
     const etapes: Etape[] = [];
     const clics: Clic[] = [];
-    const finale = caseFinale !== null ? placeDansLaCase(place, capacite, rects[caseFinale]) : null;
+    const finale = caseFinale !== null ? placeDe(caseFinale, place) : null;
     const pointDans = (c: number) => {
-      const a = aireDeLaFoule(rects[c]);
-      return { x: a.x + (0.2 + r() * 0.6) * a.w, y: a.y + (0.25 + r() * 0.5) * a.h };
+      const a = planchers[c];
+      return { x: a.x + (0.15 + r() * 0.7) * a.w, y: a.y + (0.2 + r() * 0.6) * a.h };
     };
     let dernierT = pret;
     let ici: number | null = null;
-    const aller = (c: number, t: number, mv: number, bond: boolean, courbe: number, point?: { x: number; y: number }) => {
+    const aller = (c: number, t: number, mv: number, bond: boolean, courbe: number, point?: Point) => {
       const tt = Math.max(t, dernierT + mv);
       const p = point ?? pointDans(c);
       etapes.push({ t: tt, mv, x: p.x, y: p.y, cible: { quoi: "case", case: c }, courbe, bond });
@@ -475,7 +453,7 @@ export function planDeTrappe(e: EntreeDeTrappe): PlanDeTrappe {
         if (ici === null) aller(0, pret + 150, 320, true, 0, c === 0 ? point : undefined);
         const chemin =
           pasDeTrajet.entree === "manette"
-            ? cheminDeCases(ici!, c, n, r)
+            ? cheminDeCases(ici!, c, planchers, r)
             : Array.from({ length: Math.abs(c - ici!) }, (_, j) => (c > ici! ? ici! + j + 1 : ici! - j - 1));
         chemin.forEach((v, j) => {
           const restant = chemin.length - 1 - j;
@@ -496,8 +474,8 @@ export function planDeTrappe(e: EntreeDeTrappe): PlanDeTrappe {
         etapes.push({
           t,
           mv: 700,
-          x: tuile.ancre.x + (tuile.cote === "gauche" ? 1 : -1) * (0.02 + r() * 0.05),
-          y: tuile.ancre.y - 0.03 - r() * 0.05,
+          x: maison.x + cote * (0.5 + r() * 1) * D,
+          y: maison.y - (0.6 + r() * 1) * D,
           cible: { quoi: "flotte" },
           courbe: 0,
           bond: false,
@@ -511,9 +489,9 @@ export function planDeTrappe(e: EntreeDeTrappe): PlanDeTrappe {
     let tChute: number | null = null;
     if (caseFinale === null) tChute = FIN_DU_REJEU_MS + 150 + delai * 260;
     else if (!juste) {
-      const rect = rects[caseFinale];
-      const u = finale ? (finale.x - rect.x) / rect.w : 0.5;
-      tChute = ouvertures.get(caseFinale)! + 160 + Math.abs(u - 0.5) * 2 * 380 + delai * 60;
+      const rect = planchers[caseFinale];
+      const u = finale && rect.w > 0 ? (finale.x - rect.x) / rect.w : 0.5;
+      tChute = ouvertures.get(caseFinale)! + 160 + Math.min(1, Math.abs(u - 0.5) * 2) * 380 + delai * 60;
     }
     const tRetour = tChute === null ? retour + delai * ETALEMENT_DU_RETOUR_MS : null;
     const sort = s.viesApres <= 0;
@@ -522,7 +500,8 @@ export function planDeTrappe(e: EntreeDeTrappe): PlanDeTrappe {
       avatar: s.avatar,
       moi: s.username === e.monUsername,
       entree,
-      tuile,
+      maison,
+      cote,
       caseFinale,
       juste,
       viesAvant: s.viesAvant,
@@ -578,8 +557,8 @@ export function planDeTrappe(e: EntreeDeTrappe): PlanDeTrappe {
     temps: { annonce, trappes, verdict, mot, retour, fin: Math.min(fin, DUREE_DE_REVELATION_MS) },
     mot: e.mot,
     capacite,
-    diametre,
-    geometrie: { cases: rects },
+    diametre: D,
+    geometrie: g,
     bulles,
     enLiceAvant: sorts.length,
     enLiceApres: sorts.filter((s) => s.viesApres > 0).length,
@@ -606,7 +585,7 @@ export function tuileA(f: FigureDeTrappe, t: number): "pleine" | "vide" | "hors-
 export interface Pose {
   x: number;
   y: number;
-  /** L'échelle, par rapport au diamètre des figures dans les cases. */
+  /** L'échelle, par rapport au diamètre des figures sur les cases. */
   s: number;
   /** L'opacité. */
   a: number;
@@ -621,30 +600,29 @@ export interface Pose {
 const doux = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2);
 const accelere = (p: number) => p * p;
 
-function versLeLong(a: { x: number; y: number }, b: { x: number; y: number }, p: number, courbe: number) {
+function versLeLong(a: Point, b: Point, p: number, courbe: number): Point {
   const e = doux(p);
   const x = a.x + (b.x - a.x) * e;
   const y = a.y + (b.y - a.y) * e;
   if (courbe === 0) return { x, y };
-  // Le pas de côté, perpendiculaire au trajet, en unités réelles.
-  const dx = (b.x - a.x) * LARGEUR;
-  const dy = (b.y - a.y) * HAUTEUR;
+  // Le pas de côté, perpendiculaire au trajet.
   const decale = Math.sin(Math.PI * p) * courbe;
-  return { x: x + (-dy * decale) / LARGEUR, y: y + (dx * decale) / HAUTEUR };
+  return { x: x - (b.y - a.y) * decale, y: y + (b.x - a.x) * decale };
 }
 
 /** Où la figure va librement — sortie, trajet, attente —, sans chute ni retour. */
-function positionLibre(f: FigureDeTrappe, t: number, plan: PlanDeTrappe): { x: number; y: number; s: number } {
-  const maison = f.tuile.ancre;
-  const echelleMaison = f.tuile.taille / plan.diametre;
-  const envol = { x: maison.x + (f.tuile.cote === "gauche" ? 0.025 : -0.025), y: maison.y - 0.05 };
+function positionLibre(f: FigureDeTrappe, t: number, plan: PlanDeTrappe): Point & { s: number } {
+  const D = plan.diametre;
+  const maison = f.maison;
+  const echelleMaison = maison.taille / D;
+  const envol = { x: maison.x + f.cote * 0.5 * D, y: maison.y - 0.8 * D };
   const pret = f.tSortie + ENVOL_MS;
   if (t < pret) {
     const p = Math.max(0, (t - f.tSortie) / ENVOL_MS);
     const pos = versLeLong(maison, envol, p, 0);
     return { ...pos, s: echelleMaison + (1 - echelleMaison) * doux(p) };
   }
-  let depuis = envol;
+  let depuis: Point = envol;
   for (const e of f.etapes) {
     const t0 = e.t - e.mv;
     if (t < t0) return { ...depuis, s: 1 };
@@ -652,7 +630,7 @@ function positionLibre(f: FigureDeTrappe, t: number, plan: PlanDeTrappe): { x: n
       const p = (t - t0) / e.mv;
       const pos = versLeLong(depuis, e, p, e.courbe);
       // Un bond : la figure monte un peu au milieu du saut.
-      return { x: pos.x, y: e.bond ? pos.y - Math.sin(Math.PI * p) * 0.025 : pos.y, s: 1 };
+      return { x: pos.x, y: e.bond ? pos.y - Math.sin(Math.PI * p) * 0.5 * D : pos.y, s: 1 };
     }
     depuis = e;
   }
@@ -665,8 +643,9 @@ function positionLibre(f: FigureDeTrappe, t: number, plan: PlanDeTrappe): { x: n
  * claque sur la bonne image.
  */
 export function poseA(f: FigureDeTrappe, t: number, plan: PlanDeTrappe): Pose {
-  const maison = f.tuile.ancre;
-  const echelleMaison = f.tuile.taille / plan.diametre;
+  const D = plan.diametre;
+  const maison = f.maison;
+  const echelleMaison = maison.taille / D;
   const cache: Pose = { x: maison.x, y: maison.y, s: echelleMaison, a: 0, rot: 0, eteinte: false, onde: null };
   if (t < f.tSortie) return cache;
 
@@ -681,13 +660,13 @@ export function poseA(f: FigureDeTrappe, t: number, plan: PlanDeTrappe): Pose {
     const depart = positionLibre(f, f.tChute, plan);
     const ep = accelere(p);
     if (f.caseFinale === null) {
-      return { x: depart.x, y: depart.y + 0.08 * ep, s: 1 - 0.5 * ep, a: 1 - p, rot: 0, eteinte, onde: null };
+      return { x: depart.x, y: depart.y + 1.5 * D * ep, s: 1 - 0.5 * ep, a: 1 - p, rot: 0, eteinte, onde: null };
     }
-    const rect = plan.geometrie.cases[f.caseFinale];
-    const centre = rect.x + rect.w / 2;
+    const rect = plan.geometrie.cases[f.caseFinale]?.plancher;
+    const centre = rect ? rect.x + rect.w / 2 : depart.x;
     return {
       x: depart.x + (centre - depart.x) * 0.55 * ep,
-      y: depart.y + plan.diametre * (LARGEUR / HAUTEUR) * 0.3 * ep,
+      y: depart.y + 0.35 * D * ep,
       s: 1 - 0.94 * ep,
       a: 1 - 0.9 * p,
       rot: p * 3 * f.sens * (180 / Math.PI),
@@ -696,11 +675,14 @@ export function poseA(f: FigureDeTrappe, t: number, plan: PlanDeTrappe): Pose {
     };
   }
 
+  const tribune = plan.geometrie.orateur;
+  const echelleTribune = tribune.taille / D;
+
   // Le retour vers la colonne.
   if (f.tRetour !== null && t >= f.tRetour) {
     const p = (t - f.tRetour) / RETOUR_MS;
     if (p >= 1) return cache;
-    const depart = f.orateur ? { ...PLACE_DE_L_ORATEUR, s: 1.6 } : positionLibre(f, f.tRetour, plan);
+    const depart = f.orateur ? { x: tribune.x, y: tribune.y, s: echelleTribune } : positionLibre(f, f.tRetour, plan);
     const pos = versLeLong(depart, maison, p, 0.15 * f.sens);
     return { ...pos, s: depart.s + (echelleMaison - depart.s) * doux(p), a: 1, rot: 0, eteinte: false, onde: null };
   }
@@ -709,22 +691,22 @@ export function poseA(f: FigureDeTrappe, t: number, plan: PlanDeTrappe): Pose {
   let { x, y } = ici;
   let s = ici.s;
 
-  // L'orateur s'avance au milieu, grandit, et parle.
+  // L'orateur va à sa place, dans la carte du mot de la fin, grandit, et parle.
   if (f.orateur && plan.temps.mot && t >= plan.temps.mot.de - 600) {
     const p = Math.min(1, (t - (plan.temps.mot.de - 600)) / 600);
-    const pos = versLeLong(ici, PLACE_DE_L_ORATEUR, p, 0);
-    return { ...pos, s: 1 + 0.6 * doux(p), a: 1, rot: 0, eteinte: false, onde: null };
+    const pos = versLeLong(ici, tribune, p, 0);
+    return { ...pos, s: 1 + (echelleTribune - 1) * doux(p), a: 1, rot: 0, eteinte: false, onde: null };
   }
 
   // La peur : dernière vie, de l'annonce au vert — ou à la chute.
-  if (f.stress && t >= plan.temps.annonce && t < plan.temps.verdict) x += 0.0018 * Math.sin(t / 22 + f.phase);
+  if (f.stress && t >= plan.temps.annonce && t < plan.temps.verdict) x += 0.06 * D * Math.sin(t / 22 + f.phase);
   // Le saut de joie, au vert.
   if (f.juste) {
     const saut = plan.temps.verdict + f.delai * 160;
-    if (t >= saut && t < saut + 420) y -= 0.03 * Math.sin((Math.PI * (t - saut)) / 420);
+    if (t >= saut && t < saut + 420) y -= 0.6 * D * Math.sin((Math.PI * (t - saut)) / 420);
   }
   // Une figure posée respire un peu ; celle qui attend sa case aussi.
-  y += 0.0025 * Math.sin(t / 380 + f.phase);
+  y += 0.05 * D * Math.sin(t / 380 + f.phase);
   if (eteinte) s *= 0.92;
 
   return { x, y, s, a: eteinte ? 0.55 : 1, rot: 0, eteinte, onde };

@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { SALUT_MS } from "@/lib/multi/royale-scene";
-import { DUREE_DE_REVELATION_MS, PASSAGE_D_ENTREE_MS, REPOS_APRES_BALAYAGE_MS } from "@/lib/multi/royale";
+import { DUREE_DE_REVELATION_MS, PASSAGE_D_ENTREE_MS, TEMPS_DE_SORTIE_MS } from "@/lib/multi/royale";
 import {
   AVANCE_DE_SORTIE_MAX_MS,
   departDeRevelation,
@@ -38,7 +37,7 @@ describe("les durées des passages", () => {
     // La réserve est commune à toute la table, le passage est choisi par
     // appareil. La révélation ne part qu'une fois le passage entièrement
     // rouvert : c'est donc sa durée entière — fermeture, tenue ET réouverture —
-    // qui doit y tenir, sans quoi la révélation mordrait sur la grille.
+    // qui doit y tenir, sans quoi la révélation mordrait sur le passage de sortie.
     for (const id of TOUS) {
       assert.ok(total(id) <= PASSAGE_D_ENTREE_MS, `${id} ne tient pas dans la réserve`);
     }
@@ -163,9 +162,9 @@ describe("la révélation, lancée une fois l'écran découvert", () => {
   });
 });
 
-describe("le passage de sortie — de la grille vers la question suivante", () => {
+describe("le passage de sortie — de la trappe vers la question suivante", () => {
   it("est ENTIÈREMENT rouvert quand la question commence", () => {
-    // Il était centré sur la fin de la grille : la question arrivait sous le
+    // Il était centré sur la fin de la grille d'alors : la question arrivait sous le
     // voile, et sa lecture — l'énoncé qui s'écrit — courait pendant la
     // seconde et demie où le voile remontait encore.
     for (const id of TOUS) {
@@ -187,7 +186,7 @@ describe("le passage de sortie — de la grille vers la question suivante", () =
     }
   });
 
-  it("commence à se fermer une durée entière avant la fin de la grille", () => {
+  it("commence à se fermer une durée entière avant la question", () => {
     assert.equal(passageDeSortie(RIDEAU, -total("rideau") - 1).phase, null);
     assert.equal(passageDeSortie(RIDEAU, -total("rideau")).phase, "ferme");
   });
@@ -199,12 +198,12 @@ describe("le passage de sortie — de la grille vers la question suivante", () =
     assert.equal(passageDeSortie(t, -1).phase, "ouvre");
   });
 
-  it("laisse le salut des survivantes finir avant de fermer", () => {
-    // Le repos porte le salut puis le passage entier : sans cette marge, le
-    // rideau tomberait sur la promotion des figures.
+  it("tient entier dans le temps que le serveur laisse après la trappe", () => {
+    // Sans cette marge, le passage partirait avant la fin de la trappe chez
+    // qui la reçoit à l'heure.
     assert.ok(
-      REPOS_APRES_BALAYAGE_MS >= SALUT_MS + AVANCE_DE_SORTIE_MAX_MS,
-      `repos ${REPOS_APRES_BALAYAGE_MS} < salut ${SALUT_MS} + avance ${AVANCE_DE_SORTIE_MAX_MS}`,
+      TEMPS_DE_SORTIE_MS >= AVANCE_DE_SORTIE_MAX_MS,
+      `sortie ${TEMPS_DE_SORTIE_MS} < avance ${AVANCE_DE_SORTIE_MAX_MS}`,
     );
   });
 });
