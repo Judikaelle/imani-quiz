@@ -28,16 +28,14 @@ import { cran, seConnecter } from "./parcours";
  *   d'emoji, ils affichent des carrés. Le parcours lit `data-etat`, qui dit ce
  *   que l'animation devrait raconter, jamais l'animation.
  * - **Une vraie table de cinquante.** Ces parcours en asseyent dix et
- *   vingt-cinq : c'est ce qui les fait tenir en une minute au lieu de cinq. Le
- *   balayage à cinquante (7 s au plancher de lisibilité) et deux colonnes de
- *   vingt-cinq restent donc
- *   non joués.
- * - **Le dernier balayage.** L'écran le sautait — il rendait le classement dès
- *   la fin — et le joue depuis la 0.53.4 : la bonne réponse, la grille, puis
- *   `FinDeRoyale` (`tempsDeFinDeRoyale`, lib/multi/royale-ecran.ts). L'ordre
- *   est tenu par les tests de fonction ; la grille elle-même, regardée à l'œil
- *   le 4 octobre 2026, ne l'est par rien ici : une grille de fin et une grille
- *   de milieu de partie se lisent pareil dans le DOM.
+ *   vingt-cinq : c'est ce qui les fait tenir en une minute au lieu de cinq. La
+ *   trappe à cinquante — deux rangées de foule par case — et deux colonnes de
+ *   vingt-cinq restent donc non jouées.
+ * - **La dernière réponse.** La trappe de la dernière question se joue avant
+ *   `FinDeRoyale` (`tempsDeFinDeRoyale`, lib/multi/royale-ecran.ts) ; l'ordre
+ *   est tenu par les tests de fonction, et le mouvement de la trappe, regardé
+ *   à l'œil le 10 octobre 2026 sur des captures de ce parcours, ne l'est par
+ *   rien ici. Il n'y a plus de grille entre les deux.
  */
 
 /**
@@ -193,6 +191,9 @@ test("une royale s'ouvre, s'assoit à dix, se lance et rend son classement", asy
   // — la nôtre comprise, puisque « B » est faux.
   const trappe = page.locator("[data-trappe-scene]");
   await expect(trappe).toBeVisible({ timeout: 60_000 });
+  // Sur l'écran de la question, à sa taille : ses colonnes, avec les dix
+  // figures d'avant le tour.
+  await expect(trappe.locator('[data-colonne="gauche"] [data-figure]')).toHaveCount(Math.ceil(JOUEURS / 2));
   await expect(trappe.locator('[data-trappe-boule="pierre"]')).toBeAttached();
   await expect(trappe.locator("[data-trappe-dalle][data-mien]")).toHaveAttribute("data-ouverte", "", { timeout: 20_000 });
   await expect(trappe.locator("[data-trappe-dalle][data-juste]")).toHaveAttribute("data-verte", "", { timeout: 10_000 });

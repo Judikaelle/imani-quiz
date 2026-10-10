@@ -1778,62 +1778,6 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 }
 
 /* ---------------------------------------------------------------------------
-   Le Battle Royale : la grille, la révélation, et la sortie de l'écran.
-   ---------------------------------------------------------------------------
-   Écrites en `translate`, `rotate` et `scale` et non en `transform`, comme le
-   reste du fichier : une figure garde ainsi sa place quand elle bouge.
-
-   LA RÈGLE QUI GOUVERNE TOUT CE BLOC : l'état d'arrivée est écrit en clair
-   dans le balisage, et chaque animation n'a qu'une image de DÉPART qu'elle
-   rejoint. Une figure qui sort est donc dessinée absente (`opacity: 0`), une
-   figure heurtée est dessinée sur la terrasse où elle FINIT, et la bonne
-   réponse est dessinée verte. Sous `prefers-reduced-motion`, où tout ce bloc
-   est retiré, la grille montre exactement le résultat du tour — pas un
-   instantané à mi-course.
-
-   Ni le gris ni l'opacité d'une sortie ne vivent dans une animation, pour la
-   même raison : ils sont dans le style de la figure.
-   --------------------------------------------------------------------------- */
-
-/* Juste : un anneau vert éclot, et la figure fait un bond sur place. */
-@keyframes royale-anneau {
-  from {
-    scale: 0.5;
-    opacity: 0;
-  }
-  60% {
-    opacity: 1;
-  }
-}
-
-/* Le cœur qu'on vient de perdre : il gonfle, puis se brise et s'en va. */
-@keyframes royale-brise {
-  0% {
-    scale: 1;
-  }
-  26% {
-    scale: 1.6;
-  }
-  100% {
-    scale: 0;
-    rotate: 44deg;
-    opacity: 0;
-  }
-}
-
-/* L'éclair blanc de l'encaissement. */
-/* 0,7 s et non 0,5 : une règle plus bas l'allongeait en silence, et c'est elle
-   qu'on voyait. */
-.royale-brise {
-  animation: royale-brise 0.7s ease-out both;
-}
-@media (prefers-reduced-motion: reduce) {
-  .royale-brise {
-    animation: none;
-  }
-}
-
-/* ---------------------------------------------------------------------------
    LE MOUVEMENT DU BATTLE ROYALE — les jetons, puis les scènes.
    ---------------------------------------------------------------------------
    Une direction tient en six règles, et la première est qu'il n'y en ait
@@ -1871,8 +1815,8 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 /* ---------------------------------------------------------------------------
    LES PASSAGES — jamais de coupe franche.
 
-   Quatre habits au choix (lib/animations.ts) : le voile, le rideau, l'iris et
-   le travelling. Leur phase — il se ferme, il tient, il se rouvre — vient de
+   Trois habits au choix (lib/animations.ts) : le voile, le rideau et le
+   travelling. Leur phase — il se ferme, il tient, il se rouvre — vient de
    lib/multi/passages.ts, et le composant monte chaque animation avec un
    `animation-delay` NÉGATIF pour la remettre à l'heure au milliseconde près.
    Les DURÉES viennent aussi du composant, qui les tient de
@@ -2063,77 +2007,8 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   }
 }
 
-/* L'IRIS. Un cercle se referme sur ta figure — la position et les deux rayons
-   sont mesurés par le composant et écrits dans les variables —, s'y attarde,
-   puis se rouvre sur l'écran suivant, centré sur ta nouvelle place. Le rayon
-   est une propriété ENREGISTRÉE : c'est ce qui permet de l'animer. */
-@property --iris-r {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
-.royale-iris {
-  position: fixed;
-  inset: 0;
-  z-index: 45;
-  pointer-events: none;
-  background: radial-gradient(
-    circle at var(--iris-x, 50%) var(--iris-y, 50%),
-    transparent var(--iris-r),
-    var(--candy-ink) calc(var(--iris-r) + 0.5px)
-  );
-  animation-fill-mode: both;
-}
-.royale-iris__anneau {
-  position: absolute;
-  left: var(--iris-x, 50%);
-  top: var(--iris-y, 50%);
-  width: calc(var(--iris-r) * 2);
-  height: calc(var(--iris-r) * 2);
-  translate: -50% -50%;
-  border-radius: 50%;
-  border: 6px solid var(--candy-gold);
-  box-shadow:
-    0 0 0 3px var(--candy-ink),
-    inset 0 0 0 3px var(--candy-ink);
-}
-@keyframes iris-ferme {
-  0% {
-    --iris-r: var(--iris-grand, 100vmax);
-    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  66.67% {
-    --iris-r: var(--iris-petit, 40px);
-    animation-timing-function: linear;
-  }
-  86.67% {
-    --iris-r: var(--iris-petit, 40px);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.4);
-  }
-  100% {
-    --iris-r: 0px;
-  }
-}
-@keyframes iris-ouvre {
-  0% {
-    --iris-r: 0px;
-    animation-timing-function: cubic-bezier(0.1, 0.6, 0.4, 1);
-  }
-  20% {
-    --iris-r: var(--iris-petit, 40px);
-    animation-timing-function: linear;
-  }
-  35% {
-    --iris-r: var(--iris-petit, 40px);
-    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  100% {
-    --iris-r: var(--iris-grand, 100vmax);
-  }
-}
-
 /* LE TRAVELLING. Pas de rideau : l'écran qui part recule et se brouille
-   pendant que celui qui arrive avance et se précise. Le seul des quatre qui
+   pendant que celui qui arrive avance et se précise. Le seul des trois qui
    ne cache jamais tout l'écran. L'écran qui part est posé par-dessus, en
    absolu, le temps de s'effacer. */
 .royale-scenes {
@@ -2169,12 +2044,19 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
      toujours : il disparaît, et l'écran change d'un coup. */
   .royale-voile,
   .royale-rideau,
-  .royale-iris,
   .royale-scenes__part {
     display: none;
   }
   .royale-scenes__arrive {
     animation: none;
+  }
+  /* Posées en ligne par le composant, d'où la priorité : sans elle, le style
+     de l'élément l'emporterait sur la préférence. */
+  .royale-voile,
+  .royale-rideau *,
+  .royale-scenes__part,
+  .royale-scenes__arrive {
+    animation: none !important;
   }
 }
 
@@ -2254,156 +2136,115 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 }
 
 /* ---------------------------------------------------------------------------
-   LE CHIFFRE QUI DÉCOMPTE, ET LES FIGURES QUI GRANDISSENT.
-   ---------------------------------------------------------------------------
-   Deux promesses que le mode faisait sans les tenir.
-
-   Le compteur « en lice » sautait de cinquante à trente-huit sans qu'on voie la
-   différence — alors que c'est l'information que le mode raconte. Il suit
-   maintenant le balayage, et chaque changement RECLAQUE : le composant lui
-   donne le nombre pour `key`, donc React le remonte et l'animation repart.
-
-   Et la promotion des survivantes était promise dans un commentaire du dépôt
-   sans qu'aucun mouvement ne soit écrit : les figures changeaient de taille
-   d'un seul repaint. Elles glissent désormais, dans le repos qui suit le
-   dernier pas du balayage.
-   --------------------------------------------------------------------------- */
-.royale-chiffre {
-  display: inline-block;
-  animation: royale-chiffre 420ms var(--royale-ressort) both;
-}
-
-@keyframes royale-chiffre {
-  from {
-    scale: 1.45;
-  }
-}
-
-/* `width` et `font-size` se transitionnent ; les attributs d'un SVG, non — les
-   cœurs changent donc de taille d'un coup, et c'est assumé : ils sont trop
-   petits pour qu'on le voie, et les animer demanderait de les redessiner en
-   CSS. */
-.royale-grandit {
-  transition:
-    width 550ms var(--royale-ressort),
-    min-height 550ms var(--royale-ressort),
-    font-size 550ms var(--royale-ressort);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .royale-chiffre {
-    animation: none;
-  }
-  .royale-grandit {
-    transition: none;
-  }
-}
-
-/* ---------------------------------------------------------------------------
    LA TRAPPE — la bonne réponse d'une question de royale.
    ---------------------------------------------------------------------------
-   D'après la maquette « Le Fantôme à la trappe ». La scène fait 16 sur 11 et
-   sert de conteneur : tout s'y mesure en `cqw`. Le composant écrit à chaque
-   image les positions des figures et ces attributs : `data-ouverte` (la trappe
-   à double battant s'ouvre, deux vantaux depuis le milieu), `data-verte` (la
+   D'après la maquette « Le Fantôme à la trappe », jouée sur l'écran même de la
+   question : ses colonnes, sa carte et ses propositions, à leur taille. Chaque
+   proposition garde sa gélule et gagne, sous son texte, un plancher — là où
+   la foule se tient, et ce qui s'ouvre à double battant. Le composant mesure
+   ces planchers et le diamètre des figures (`--trappe-d`), puis écrit à
+   chaque image la position des figures et ces attributs : `data-ouverte`, `data-verte` (la
    bonne case), `data-tremble`, `data-clac`, `data-survol`, `data-focus`,
-   `data-choisie` (ma sélection rejouée), et sur les tuiles `data-etat`.
+   `data-choisie` (ma sélection rejouée), et dans les colonnes
+   `data-trappe-tuile` et, sur un cœur, `data-vide`.
    --------------------------------------------------------------------------- */
 .trappe-scene {
-  position: relative;
-  /* Toute la scène à l'écran : le mot de la fin se dit en bas, et une scène
-     plus haute que la fenêtre le coupait. */
-  width: min(100%, calc((100dvh - 6.5rem) * 16 / 11));
-  margin-inline: auto;
-  aspect-ratio: 16 / 11;
-  container-type: inline-size;
-  overflow: hidden;
-  border-radius: 18px;
-  border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
-  background: radial-gradient(ellipse at 50% -10%, color-mix(in srgb, var(--candy-magic) 22%, var(--card)), var(--background) 72%);
   user-select: none;
   -webkit-user-select: none;
 }
-.trappe-haut {
-  position: absolute;
-  top: 2.4%;
-  left: 2%;
-  right: 2%;
-  display: flex;
-  justify-content: space-between;
-  font-size: 1.15cqw;
-  font-weight: 900;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted-foreground);
+
+/* Les colonnes de la question, posées d'un coup : on ne change pas d'écran, on
+   le rejoue — la cascade d'arrivée des figures n'a rien à dire ici. */
+.trappe-scene .royale-pose-figure {
+  animation: none;
 }
-.trappe-haut b {
-  color: var(--foreground);
-  letter-spacing: 0.04em;
+.trappe-scene [data-figure] [data-boite] {
+  transition: opacity 250ms;
 }
-.trappe-enonce {
-  position: absolute;
-  top: 5.8%;
-  left: 21%;
-  right: 21%;
-  margin: 0;
-  text-align: center;
-  font-size: 1.7cqw;
-  font-weight: 800;
-  line-height: 1.2;
-  text-wrap: balance;
-  color: var(--foreground);
+.trappe-scene [data-figure][data-trappe-tuile="vide"] [data-boite] {
+  opacity: 0.18;
 }
-.trappe-titre {
-  position: absolute;
-  top: 13.2%;
-  left: 21%;
-  right: 21%;
-  margin: 0;
-  text-align: center;
-  font-size: 1.25cqw;
-  font-weight: 900;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--candy-gold);
-}
-.trappe-titre[data-etape="verdict"] {
-  color: var(--candy-win);
-  letter-spacing: 0.06em;
-  font-size: 1.45cqw;
-  animation: trappe-bond 420ms var(--royale-ressort) both;
-}
-@keyframes trappe-bond {
-  from {
-    scale: 1.18;
-  }
-}
-.trappe-annonce {
-  position: absolute;
-  z-index: 6;
-  left: 50%;
-  top: 46%;
-  translate: -50% -50%;
-  font-size: 5.2cqw;
-  line-height: 1;
-  white-space: nowrap;
-  color: var(--candy-gold);
-  opacity: 0;
-  scale: 0.85;
-  pointer-events: none;
+.trappe-scene [data-figure][data-trappe-tuile="hors-jeu"] {
+  opacity: 0.4;
+  filter: grayscale(1);
   transition:
-    opacity 220ms var(--royale-doux),
-    scale 380ms var(--royale-ressort);
+    opacity 300ms,
+    filter 300ms;
 }
-.trappe-annonce[data-visible] {
-  opacity: 1;
-  scale: 1;
+.trappe-scene svg[data-coeur][data-vide] path {
+  fill: color-mix(in srgb, var(--foreground) 14%, transparent);
+}
+/* Le point de la bande étroite porte sa couleur en ligne, d'où la priorité. */
+.trappe-scene span[data-coeur][data-vide] {
+  background: color-mix(in srgb, var(--foreground) 14%, transparent) !important;
 }
 
-/* Une dalle : le trou dessous, deux vantaux, et la porte — la case de la question. */
+/* Une proposition : la gélule de la question, sans son survol — on ne clique
+   plus, on regarde. */
 .trappe-dalle {
+  position: relative;
+  cursor: default;
+  transition:
+    background-color 350ms,
+    border-color 350ms,
+    color 350ms,
+    box-shadow 350ms,
+    translate 120ms;
+}
+.trappe-dalle.candy-btn:hover:not(:disabled),
+.trappe-dalle.candy-btn:active:not(:disabled) {
+  transform: none;
+  box-shadow: 0 5px 0 var(--candy-shadow);
+}
+.trappe-dalle__texte {
+  display: block;
+  padding-right: 2.6rem;
+  transition: opacity 300ms;
+}
+.trappe-compte {
   position: absolute;
-  perspective: 560px;
+  top: 1rem;
+  right: 1.1rem;
+  font-style: normal;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.4;
+  padding: 0 0.55em;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--foreground) 12%, transparent);
+  color: var(--muted-foreground);
+}
+/* Ma sélection rejouée : le survol de la souris, l'anneau de la manette, puis
+   la case choisie — comme je les ai vus pendant la question. */
+.trappe-dalle[data-survol] {
+  translate: 0 -2px;
+  box-shadow: 0 7px 0 var(--candy-shadow);
+}
+.trappe-dalle[data-focus] {
+  outline: 4px solid var(--candy-gold);
+  outline-offset: 3px;
+}
+.trappe-dalle[data-choisie] {
+  background: var(--candy-p1);
+  border-color: var(--candy-p1-deep);
+  color: #ffffff;
+}
+.trappe-dalle[data-verte] {
+  background: var(--candy-win);
+  border-color: var(--candy-win-deep);
+  color: #ffffff;
+  box-shadow:
+    0 5px 0 var(--candy-shadow),
+    0 0 0 4px color-mix(in srgb, var(--candy-win) 40%, transparent);
+}
+.trappe-dalle[data-choisie] .trappe-compte,
+.trappe-dalle[data-verte] .trappe-compte {
+  background: rgba(10, 4, 20, 0.28);
+  color: #ffffff;
+}
+.trappe-dalle[data-ouverte] .trappe-dalle__texte {
+  opacity: 0.45;
 }
 .trappe-dalle[data-tremble] {
   animation: trappe-tremble 90ms linear infinite;
@@ -2419,117 +2260,59 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
     translate: 1.5px 1px;
   }
 }
+
+/* Le plancher : le trou dessous, deux vantaux par-dessus, et les places de la
+   foule — autant que la case la plus pleine en demande. */
+.trappe-plancher {
+  position: relative;
+  margin-top: 0.4rem;
+  /* Une rangée de figures, deux au-delà de douze sur une case : chaque
+     rangée de plus allonge toutes les propositions. */
+  height: calc(var(--trappe-d) * (0.3 + 0.75 * var(--trappe-rangs, 1)) + 0.5rem);
+  border-radius: 1.1rem;
+  perspective: 600px;
+}
 .trappe-trou {
   position: absolute;
-  inset: 4%;
-  border-radius: 12px;
+  inset: 0;
+  border-radius: inherit;
   background: radial-gradient(#000, #0a0414 75%);
   box-shadow:
-    inset 0 -10px 18px #000,
-    inset 0 6px 10px #000;
+    inset 0 -8px 14px #000,
+    inset 0 5px 8px #000;
+  opacity: 0;
 }
-.trappe-trou span {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 7%;
-  text-align: center;
-  font-size: 1.3cqw;
-  font-weight: 700;
-  color: color-mix(in srgb, var(--foreground) 70%, transparent);
-}
-.trappe-porte,
-.trappe-vantail {
-  background: linear-gradient(160deg, color-mix(in srgb, var(--candy-magic) 30%, var(--card)), var(--card));
-  border: 2px solid color-mix(in srgb, var(--foreground) 16%, transparent);
-}
-.trappe-porte {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  display: flex;
-  align-items: flex-start;
-  gap: 0.6em;
-  padding: 0.55em 0.75em;
-  overflow: hidden;
-  border-radius: 14px;
-  font-size: 1.75cqw;
-  font-weight: 800;
-  line-height: 1.1;
-  transition:
-    background 350ms,
-    border-color 350ms,
-    box-shadow 350ms;
-}
-/* La bande de la réponse, plus sombre que la dalle : la foule n'y monte pas. */
-.trappe-porte::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 73% 0;
-  background: linear-gradient(rgba(10, 4, 20, 0.55), rgba(10, 4, 20, 0.25));
-  pointer-events: none;
-}
-.trappe-porte__texte,
-.trappe-porte__compte {
-  position: relative;
-  z-index: 1;
-}
-.trappe-porte__texte {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--foreground);
-}
-.trappe-porte__compte {
-  margin-left: auto;
-  font-style: normal;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.78em;
-  color: var(--muted-foreground);
-  padding: 0.12em 0.5em;
-  border-radius: 99px;
-  background: rgba(20, 10, 36, 0.6);
-}
-.trappe-dalle[data-survol] .trappe-porte {
-  border-color: var(--candy-p2);
-  box-shadow: 0 0 0 2px var(--candy-p2);
-}
-.trappe-dalle[data-focus] .trappe-porte {
-  outline: 4px solid var(--candy-gold);
-  outline-offset: 3px;
-}
-.trappe-dalle[data-choisie] .trappe-porte {
-  background: linear-gradient(160deg, var(--candy-p1), var(--candy-p1-deep));
-}
-.trappe-dalle[data-verte] .trappe-porte {
-  background: linear-gradient(160deg, var(--candy-win), var(--candy-win-deep));
-  border-color: var(--candy-win-deep);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--candy-win) 45%, transparent);
-}
-.trappe-dalle[data-verte] .trappe-porte__texte {
-  color: #ffffff;
-}
-/* Double battant : deux vantaux depuis le milieu, chacun sur sa charnière de côté. */
 .trappe-vantail {
   position: absolute;
   top: 0;
   bottom: 0;
   width: 50%;
-  display: none;
+  background: color-mix(in srgb, var(--foreground) 8%, var(--card));
+  box-shadow: inset 0 2px 5px rgba(10, 4, 20, 0.3);
+  transition: background-color 350ms;
 }
 .trappe-vantail--g {
   left: 0;
-  border-radius: 14px 0 0 14px;
+  border-radius: 1.1rem 0 0 1.1rem;
   transform-origin: 0 50%;
+  border-right: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent);
 }
 .trappe-vantail--d {
   right: 0;
-  border-radius: 0 14px 14px 0;
+  border-radius: 0 1.1rem 1.1rem 0;
   transform-origin: 100% 50%;
 }
+.trappe-dalle[data-choisie] .trappe-vantail {
+  background: color-mix(in srgb, #0a0414 22%, var(--candy-p1));
+}
+.trappe-dalle[data-verte] .trappe-vantail {
+  background: color-mix(in srgb, #0a0414 18%, var(--candy-win));
+}
+/* Double battant : deux vantaux depuis le milieu, chacun sur sa charnière de côté. */
+.trappe-dalle[data-ouverte] .trappe-trou {
+  opacity: 1;
+}
 .trappe-dalle[data-ouverte] .trappe-vantail {
-  display: block;
   filter: brightness(0.45);
   animation: trappe-battant 650ms cubic-bezier(0.55, 0, 0.7, 1.3) both;
 }
@@ -2545,17 +2328,24 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
     filter: brightness(1);
   }
 }
-.trappe-dalle[data-ouverte] .trappe-porte {
-  opacity: 0;
+/* Invisible : ce que le composant lit pour connaître, en pixels, le diamètre
+   des figures. Les places se calculent sur le plancher mesuré. */
+.trappe-place {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--trappe-d);
+  aspect-ratio: 1;
+  visibility: hidden;
 }
 .trappe-clac {
   position: absolute;
-  z-index: 5;
+  z-index: 2;
   left: 50%;
   top: 50%;
   translate: -50% -50%;
-  font-size: 3cqw;
-  color: var(--foreground);
+  font-size: 1.6rem;
+  color: #ffffff;
   opacity: 0;
   scale: 0.6;
   pointer-events: none;
@@ -2568,54 +2358,120 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   scale: 1;
 }
 
-/* Les colonnes : une tuile par figure en lice, comme à la question. */
-.trappe-tuile {
+/* « Et la bonne réponse est… », en grand sur les propositions. */
+.trappe-annonce {
   position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 0.2cqw;
-  padding-top: 0.4cqw;
-  border-radius: 10px;
-  transition:
-    opacity 300ms,
-    filter 300ms;
-}
-.trappe-tuile[data-moi] {
-  box-shadow: inset 0 0 0 2px var(--candy-gold);
-}
-.trappe-tuile__figure {
+  z-index: 30;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  font-size: clamp(1.8rem, 4.6vw, 3.4rem);
   line-height: 1;
-  transition: opacity 250ms;
-}
-.trappe-tuile[data-etat="vide"] .trappe-tuile__figure {
-  opacity: 0.22;
-}
-.trappe-tuile[data-etat="hors-jeu"] {
-  opacity: 0.4;
-  filter: grayscale(1);
-}
-.trappe-tuile__nom {
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 0.95cqw;
-  font-weight: 800;
-  color: var(--muted-foreground);
+  color: var(--candy-gold);
+  opacity: 0;
+  scale: 0.85;
+  pointer-events: none;
+  transition:
+    opacity 220ms var(--royale-doux),
+    scale 380ms var(--royale-ressort);
 }
-.trappe-tuile__coeurs {
-  font-size: 0.9cqw;
-  line-height: 1;
-  letter-spacing: 0.1em;
-  color: var(--candy-lose);
+.trappe-annonce[data-visible] {
+  opacity: 1;
+  scale: 1;
 }
 
+/* L'étape de la scène, en pastille dans l'en-tête — là où la question porte
+   son drapeau. */
+.trappe-etape {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 99px;
+  border: 2px solid color-mix(in srgb, var(--foreground) 16%, transparent);
+  padding: 0.1rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 900;
+  color: var(--muted-foreground);
+  transition:
+    color 250ms,
+    border-color 250ms,
+    background-color 250ms;
+}
+.trappe-etape[data-etape="annonce"] {
+  color: var(--candy-gold);
+  border-color: color-mix(in srgb, var(--candy-gold) 55%, transparent);
+}
+.trappe-etape[data-etape="verdict"] {
+  color: #ffffff;
+  border-color: var(--candy-win-deep);
+  background: var(--candy-win);
+  animation: trappe-bond 420ms var(--royale-ressort) both;
+}
+@keyframes trappe-bond {
+  from {
+    scale: 1.18;
+  }
+}
+
+/* Le mot de la fin, dit par une personne qui a eu juste : il se pose SUR la
+   carte de l'énoncé — sous les propositions, il tombait hors de l'écran dès
+   que la question était longue —, et elle vient se tenir sur la tribune, à
+   gauche de son texte. Sans personne qui ait eu juste, une ampoule l'y
+   remplace. */
+.trappe-mot {
+  position: absolute;
+  /* Sous le calque des figures : l'orateur vient se tenir dessus. */
+  z-index: 10;
+  inset: 0 0 auto 0;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1.2rem 1.6rem;
+  border-color: var(--candy-gold);
+  opacity: 0;
+  scale: 0.97;
+  pointer-events: none;
+  transition:
+    opacity 300ms var(--royale-doux),
+    scale 420ms var(--royale-ressort);
+}
+.trappe-mot[data-visible] {
+  opacity: 1;
+  scale: 1;
+}
+.trappe-mot__tribune {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  aspect-ratio: 1;
+  font-size: 2rem;
+  line-height: 1;
+}
+.trappe-mot b {
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--candy-gold);
+}
+.trappe-mot span {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Par-dessus tout l'écran, colonnes comprises. */
+.trappe-calque {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
 /* Les figures qui sortent des colonnes : un rond, et l'emoji de chacun dedans. */
 .trappe-boule {
   position: absolute;
-  z-index: 4;
   left: 0;
   top: 0;
   aspect-ratio: 1;
@@ -2624,22 +2480,21 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--foreground) 22%, var(--card)), var(--card));
   border: 2px solid color-mix(in srgb, var(--foreground) 30%, transparent);
-  box-shadow: 0 0.25cqw 0.6cqw rgba(0, 0, 0, 0.45);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
   will-change: transform, opacity;
-  pointer-events: none;
 }
 .trappe-boule[data-manette] {
   border-color: var(--candy-gold);
   box-shadow:
     0 0 0 2px color-mix(in srgb, var(--candy-gold) 45%, transparent),
-    0 0.25cqw 0.6cqw rgba(0, 0, 0, 0.45);
+    0 3px 8px rgba(0, 0, 0, 0.45);
 }
 .trappe-boule[data-moi] {
-  z-index: 5;
+  z-index: 1;
   border-color: #ffffff;
   box-shadow:
     0 0 0 3px #ffffff,
-    0 0 1.2cqw color-mix(in srgb, var(--candy-gold) 60%, transparent);
+    0 0 14px color-mix(in srgb, var(--candy-gold) 60%, transparent);
 }
 .trappe-boule[data-eteinte] {
   filter: grayscale(1) brightness(0.7);
@@ -2653,6 +2508,7 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   }
 }
 .trappe-boule__figure {
+  font-size: calc(var(--trappe-d) * 0.62);
   line-height: 1;
 }
 .trappe-boule__onde {
@@ -2666,207 +2522,35 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 /* Ce que disent les figures. */
 .trappe-bulle {
   position: absolute;
-  z-index: 7;
+  z-index: 2;
   left: 0;
   top: 0;
-  padding: 0.25cqw 0.7cqw;
+  padding: 0.2rem 0.65rem;
   border-radius: 99px;
   background: var(--foreground);
   color: var(--candy-ink);
-  font-size: 1cqw;
+  font-size: 0.8rem;
   font-weight: 900;
   white-space: nowrap;
   opacity: 0;
-  pointer-events: none;
   transition: opacity 160ms;
 }
 .trappe-bulle[data-visible] {
   opacity: 1;
 }
-
-/* Le mot de la fin, dit par une personne qui a eu juste. */
-.trappe-mot {
-  position: absolute;
-  z-index: 6;
-  top: 80%;
-  right: 4%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.3cqw;
-  padding: 0.9cqw 1.3cqw;
-  border-radius: 16px;
-  background: var(--card);
-  border: 2px solid var(--candy-gold);
-  box-shadow: 0 0.5cqw 1.6cqw rgba(0, 0, 0, 0.5);
-  opacity: 0;
-  translate: 0 1cqw;
-  transition:
-    opacity 300ms var(--royale-doux),
-    translate 420ms var(--royale-ressort);
-}
-.trappe-mot[data-visible] {
-  opacity: 1;
-  translate: 0 0;
-}
-.trappe-mot b {
-  font-size: 0.95cqw;
-  font-weight: 900;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--candy-gold);
-}
-.trappe-mot span {
-  font-size: 1.45cqw;
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--foreground);
-}
 @media (prefers-reduced-motion: reduce) {
   .trappe-dalle[data-tremble],
   .trappe-boule[data-peur] .trappe-boule__figure,
   .trappe-dalle[data-ouverte] .trappe-vantail,
-  .trappe-titre[data-etape="verdict"] {
+  .trappe-etape[data-etape="verdict"] {
     animation: none;
   }
   .trappe-annonce,
   .trappe-clac,
-  .trappe-mot {
+  .trappe-mot,
+  .trappe-dalle,
+  .trappe-etape {
     transition: none;
-  }
-}
-
-/* ---------------------------------------------------------------------------
-   LE GRADIN — les figures de la grille, entre deux questions.
-   ---------------------------------------------------------------------------
-   Il s'ouvre résolu : la trappe a déjà montré qui tombe. Ma figure porte son
-   anneau d'or, une réponse juste son anneau vert, qui éclot à l'ouverture.
-   --------------------------------------------------------------------------- */
-.royale-anneau-moi {
-  border: 3px solid var(--candy-gold);
-  pointer-events: none;
-}
-
-/* Juste : l'anneau éclot sur le ressort, et la figure bondit puis s'écrase un
-   peu en retombant. Le retard NÉGATIF vient du composant. */
-.royale-anneau-lent {
-  animation: royale-anneau 560ms var(--royale-ressort) both;
-}
-.royale-figure [data-corps] {
-  animation-fill-mode: both;
-}
-
-/* ---------------------------------------------------------------------------
-   LE SALUT — le repos salue celles qui restent.
-   --------------------------------------------------------------------------- */
-@keyframes royale-salut {
-  0% {
-    translate: 0 0;
-    scale: 1 1;
-    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
-  }
-  38% {
-    translate: 0 -0.9rem;
-    scale: 0.96 1.05;
-    animation-timing-function: cubic-bezier(0.5, 0, 0.85, 0.45);
-  }
-  72% {
-    translate: 0 0;
-    scale: 1.1 0.86;
-    animation-timing-function: var(--royale-ressort);
-  }
-  100% {
-    translate: 0 0;
-    scale: 1 1;
-  }
-}
-.royale-annonce {
-  position: absolute;
-  inset: 0;
-  z-index: 9;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-  overflow: hidden;
-}
-.royale-annonce__rayons {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 140vmax;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  background: repeating-conic-gradient(from 0deg, rgba(255, 198, 61, 0.3) 0deg 7deg, transparent 7deg 14deg);
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 14%, transparent 42%);
-  mask-image: radial-gradient(circle at 50% 50%, #000 14%, transparent 42%);
-  animation:
-    royale-rayons-viennent 500ms var(--royale-pose) both,
-    royale-rayons-tournent 26s linear infinite;
-}
-@keyframes royale-rayons-viennent {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes royale-rayons-tournent {
-  to {
-    rotate: 360deg;
-  }
-}
-.royale-annonce__bloc {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 0.5rem;
-  animation: royale-annonce-vient 650ms var(--royale-ressort) both;
-}
-@keyframes royale-annonce-vient {
-  from {
-    scale: 0.35;
-    opacity: 0;
-  }
-}
-.royale-annonce__chiffre {
-  font-size: clamp(90px, 20vw, 220px);
-  line-height: 0.9;
-  color: var(--candy-gold);
-  -webkit-text-stroke: 5px var(--candy-ink);
-  paint-order: stroke fill;
-  text-shadow:
-    0 3px 0 var(--candy-ink),
-    0 6px 0 var(--candy-ink),
-    0 9px 0 var(--candy-ink),
-    0 13px 0 rgba(255, 234, 246, 0.22);
-  rotate: -2.5deg;
-}
-.royale-annonce__ruban {
-  rotate: -1.5deg;
-  background: var(--candy-ink);
-  color: #ffeaf6;
-  border-radius: 8px;
-  padding: 0.3rem 1rem;
-  font-weight: 900;
-  font-size: clamp(0.9rem, 2.4vw, 1.6rem);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-@media (prefers-reduced-motion: reduce) {
-  .royale-anneau-lent,
-  .royale-annonce__rayons,
-  .royale-annonce__bloc {
-    animation: none;
-  }
-  /* Posées en ligne par le composant, d'où la priorité : sans elle, le style
-     de l'élément l'emporterait sur la préférence. */
-  .royale-figure [data-corps],
-  .royale-voile,
-  .royale-rideau *,
-  .royale-iris,
-  .royale-scenes__part,
-  .royale-scenes__arrive {
-    animation: none !important;
-  }
-  .royale-annonce {
-    display: none;
   }
 }
 

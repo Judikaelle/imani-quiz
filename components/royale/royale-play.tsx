@@ -19,7 +19,7 @@ import { ExpliquerSignalements } from "@/components/signalement/expliquer-signal
 import { TourDeQuestion } from "@/components/quiz/tour-de-question";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { ColonnesDeRoyale } from "@/components/royale/colonnes-de-royale";
-import { GrilleDeRoyale } from "@/components/royale/grille-de-royale";
+import { JaugeDeRoyale } from "@/components/royale/jauge-de-royale";
 import { TrappeDeRoyale } from "@/components/royale/trappe-de-royale";
 import { aLHeure, retard } from "@/components/royale/a-l-heure";
 import { PassageDeRoyale } from "@/components/royale/passage";
@@ -100,7 +100,7 @@ type SourceDeRoyale = { quoi: "resolution"; resolution: ResolutionDeTour } | { q
  * Le passage d'entrée tient fermé jusqu'à sa bascule, et pendant qu'il se
  * ferme on voit encore la question qui vient de finir — or la charge qui
  * arrive porte déjà la question SUIVANTE. Sans ce gel, l'écran sous le rideau
- * sauterait à la grille avant qu'il soit fermé. Figé à l'arrivée, rendu sous
+ * sauterait à la réponse avant qu'il soit fermé. Figé à l'arrivée, rendu sous
  * la même clé que la question vivante : React garde l'instance, la tuile
  * choisie reste peinte.
  */
@@ -222,8 +222,7 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   // ne connaît que ce que le serveur a dit, ce qui est ce qui le rend testable.
   const ecran: EcranDeRoyale = jaiQuitte ? { quoi: "sortie", parti: true } : ecranDeRoyale(etat, resolution, username);
   // Mémoïsées : l'horloge redessine cet écran dix fois par seconde, et ni la
-  // table ni les figures ne changent entre deux relevés — sinon à la grille,
-  // par `resolues`. Voir ColonnesDeRoyale.
+  // table ni les figures ne changent entre deux relevés. Voir ColonnesDeRoyale.
   const table = useMemo(() => tableDeRoyale(etat, resolution, username), [etat, resolution, username]);
   // On sort du chargement sous le voile, s'il s'est vu (components/ui/attente.ts).
   const chargementFini = useFinDeChargement(!(ecran.quoi === "chargement" && !ecran.fin));
@@ -239,22 +238,19 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   const [classementPose, setClassementPose] = useState(false);
   const elapsedMs = useHorlogePartagee(ancreMs, cle, classementPose ? null : PERIODE_DE_ROYALE_MS);
 
-  // La grille se joue sur CETTE horloge, jamais sur un compteur d'intervalles.
+  // La fin du tour se lit sur CETTE horloge, jamais sur un compteur
+  // d'intervalles. `balayageElapsedMs = horloge + decalage` est l'inverse exact
+  // de la formule qui le date dans resolution.ts — d'où une seule ancre pour
+  // les deux temps.
   //
-  // `balayageElapsedMs = horloge + decalage` est l'inverse exact de la formule
-  // qui le date dans resolution.ts — d'où une seule ancre pour les deux temps.
-  //
-  // TOUTES LES FIGURES SONT RÉSOLUES DÈS QUE LA RÉSOLUTION EST EN MAIN : la
-  // trappe montre qui tombe, avec ses propres données, et tout ce qui vient
-  // après — la grille, les colonnes de la question suivante — montre l'état
-  // d'après. Résoudre à l'ouverture de la grille ne suffisait pas : chez qui
-  // reçoit sa charge tôt, la trappe finit avant que l'horloge du serveur
-  // n'ouvre la grille, et le gradin montrait alors les éliminées, qui
-  // disparaissaient d'un coup à l'ouverture.
+  // DEUX ÉTATS DES FIGURES, D'AVANT ET D'APRÈS LE TOUR. La trappe part de
+  // celui d'avant — les colonnes de la question qu'on vient de jouer — et
+  // montre elle-même qui perd une vie et qui tombe ; la question suivante
+  // montre celui d'après.
   const balayageElapsedMs = elapsedMs + decalageMs;
   const ordre = resolution?.ordre ?? AUCUN_ORDRE;
-  const resolues = ordre.length;
-  const figures = useMemo(() => figuresDeRoyale(table.grille, ordre, resolues), [table.grille, ordre, resolues]);
+  const figures = useMemo(() => figuresDeRoyale(table.grille, ordre, ordre.length), [table.grille, ordre]);
+  const figuresAvant = useMemo(() => figuresDeRoyale(table.grille, ordre, 0), [table.grille, ordre]);
   const dureeBalayageMs = dureeDuBalayage(ordre.length);
 
   /*
@@ -284,8 +280,8 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   const departDeLaRevelation = passageEntree ? departDeRevelation(passageEntree) : null;
   const revelationDansMs = departDeLaRevelation !== null && tEntree !== null ? departDeLaRevelation - tEntree : 0;
 
-  // LE PASSAGE DE SORTIE — de la grille vers la question suivante, joué entier
-  // avant l'instant connu où la grille finit : il a fini de se rouvrir quand la
+  // LE PASSAGE DE SORTIE — de la trappe vers la question suivante, joué entier
+  // avant l'instant connu où le tour finit : il a fini de se rouvrir quand la
   // lecture de la question commence.
   const passageSortie =
     resolution?.suite.quoi === "question" && dureeBalayageMs > 0
@@ -293,19 +289,18 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
       : null;
 
   /*
-   * LES CINQ TEMPS D'UNE QUESTION : le décompte, la révélation, la grille, la
-   * lecture, la réponse. La décision est pure et testée (`tempsDeRoyale`) ; ici
-   * on ne fait que la lire.
+   * LES QUATRE TEMPS D'UNE QUESTION : le décompte, la révélation, la lecture,
+   * la réponse. La décision est pure et testée (`tempsDeRoyale`) ; ici on ne
+   * fait que la lire.
    */
   const temps = tempsDeRoyale({
     elapsedMs,
     balayageElapsedMs,
     dureeBalayageMs,
     lectureMs: lectureDe(ecran.quoi === "question" ? (ecran.question?.question ?? "") : ""),
-    revelationEnCours: laRevelationCourt,
     // La question se pose sous le passage à sa bascule, et attend d'être
     // découverte pour commencer.
-    grilleCedeAvantMs: passageSortie?.basculeMs != null ? -passageSortie.basculeMs : 0,
+    cedeAvantMs: passageSortie?.basculeMs != null ? -passageSortie.basculeMs : 0,
   });
 
   // Le classement final posé, l'horloge peut s'arrêter : voir classementPose.
@@ -408,26 +403,8 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
         ? `Bonne réponse. Il reste ${table.enLice} en lice.`
         : `Tu perds une vie. Il t'en reste ${table.mesVies}.`;
 
-  // Le passage à peindre par-dessus, et, pour l'iris, sur quoi se refermer.
-  const moiSelecteur = `[data-figure="${username.replace(/["\\]/g, "\\$&")}"]`;
-  const passageAPeindre =
-    passageEntree?.phase != null
-      ? {
-          etat: passageEntree,
-          cible:
-            passageEntree.phase === "ouvre"
-              ? ["[data-proposition-revelee][data-mien]", "[data-titre-revelation]"]
-              : [`[data-colonne] ${moiSelecteur} [data-boite]`, `[data-colonne] ${moiSelecteur}`],
-        }
-      : passageSortie?.phase != null
-        ? {
-            etat: passageSortie,
-            cible:
-              passageSortie.phase === "ouvre"
-                ? [`[data-colonne] ${moiSelecteur} [data-boite]`, `[data-colonne] ${moiSelecteur}`]
-                : [`[data-royale-grille] ${moiSelecteur} [data-boite]`],
-          }
-        : null;
+  // Le passage à peindre par-dessus : celui d'entrée, ou celui de sortie.
+  const passageAPeindre = passageEntree?.phase != null ? passageEntree : passageSortie?.phase != null ? passageSortie : null;
 
   const enveloppe = (couches: Couche[]) => (
     <div className="relative z-10">
@@ -437,7 +414,7 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
         {annonce}
       </p>
       <ScenesDeRoyale couches={couches} />
-      {passageAPeindre && <PassageDeRoyale id={passageId} etat={passageAPeindre.etat} cible={passageAPeindre.cible} />}
+      {passageAPeindre && <PassageDeRoyale id={passageId} etat={passageAPeindre} />}
     </div>
   );
 
@@ -506,6 +483,14 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
     ),
   });
 
+  /*
+   * LA RÉPONSE SUR L'ÉCRAN DE LA QUESTION. La trappe pose les mêmes colonnes,
+   * à la même forme (`palier` de la question jouée), la même carte et les
+   * mêmes propositions, et joue dessus : c'est la demande de Pierre du
+   * 10 octobre 2026 — même dessin, même taille. Les figures sont celles
+   * d'AVANT le tour, comme à la question ; la trappe montre elle-même qui perd
+   * une vie et qui tombe.
+   */
   const sceneDeRevelation = (r: ResolutionDeTour): Couche => ({
     cle: `rev-${r.tour}`,
     contenu: (
@@ -514,22 +499,9 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
         monUsername={username}
         ordreAffiche={entreeEnMain?.ordre ?? null}
         departDansMs={revelationDansMs}
-      />
-    ),
-  });
-
-  const sceneDeGrille = (r: ResolutionDeTour): Couche => ({
-    cle: `grille-${r.tour}`,
-    contenu: (
-      <GrilleDeRoyale
-        figures={figures}
-        monUsername={username}
-        solution={r.solution}
-        parChoix={r.parChoix}
-        repondants={r.sorts.filter((sort) => sort.aRepondu).length}
-        enLiceAvant={r.ordre.length}
-        enLiceApres={table.enLice}
-        balayageElapsedMs={balayageElapsedMs}
+        figures={entreeEnMain?.gel?.figures ?? figuresAvant}
+        palier={entreeEnMain?.gel?.palier ?? palierDeRoyale(r.ordre.length)}
+        sortie={<SortieDePartie consequence={depart} onQuitter={quitter} />}
       />
     ),
   });
@@ -628,12 +600,10 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
 
       case "fin": {
         // La bonne réponse de la dernière question se dit aussi, avant le
-        // classement : c'est souvent elle qui a décidé de tout. Puis le
-        // dernier balayage — la dernière élimination, le vainqueur debout —,
-        // que le serveur prépare et que l'écran sautait (`tempsDeFinDeRoyale`).
+        // classement : c'est souvent elle qui a décidé de tout
+        // (`tempsDeFinDeRoyale`).
         const tempsDeFin = tempsDeFinDeRoyale({ balayageElapsedMs, dureeBalayageMs, revelationEnCours: laRevelationCourt });
         if (tempsDeFin === "revelation" && resolution) return sceneDeRevelation(resolution);
-        if (tempsDeFin === "grille" && resolution) return sceneDeGrille(resolution);
         return {
           cle: "fin",
           contenu: (
@@ -650,11 +620,11 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
 
       case "question": {
         /*
-         * TROIS ÉCRANS DANS UNE SEULE FORME, et non trois formes d'`EcranDeRoyale`.
+         * PLUSIEURS ÉCRANS DANS UNE SEULE FORME, et non autant de formes d'`EcranDeRoyale`.
          *
          * `ecranDeRoyale` reste une fonction de ce que le SERVEUR a dit, ce qui est
          * ce qui la rend testable : elle ne reçoit pas d'horloge. Or le passage
-         * révélation → grille → question est une affaire de millisecondes, relue à
+         * révélation → question est une affaire de millisecondes, relue à
          * chaque battement. Le découpage vit donc dans `tempsDeRoyale`, pur et
          * testé lui aussi, et la branche ne fait que le lire.
          */
@@ -687,7 +657,6 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
           };
         }
         if (temps === "revelation" && resolution) return sceneDeRevelation(resolution);
-        if (temps === "grille" && resolution) return sceneDeGrille(resolution);
         return sceneDeQuestion({
           question: ecran.question,
           index: ecran.index,
@@ -727,7 +696,7 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
       if (passageSortie?.phase === "ouvre" && resolution) {
         const d = passageSortie.depuisPhaseMs;
         return [
-          { ...sceneDeGrille(resolution), role: "part", depuisMs: d, dureeMs: profil.ouvreMs },
+          { ...sceneDeRevelation(resolution), role: "part", depuisMs: d, dureeMs: profil.ouvreMs },
           { ...courante, role: "arrive", depuisMs: d, dureeMs: profil.ouvreMs },
         ];
       }
@@ -736,31 +705,6 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   };
 
   return enveloppe(couches());
-}
-
-/**
- * La jauge du mode : combien entrent dans cette question, et ce qu'il me reste.
- *
- * Remplace le « /M » du compteur de questions, qui ne veut rien dire ici. Le
- * nombre en lice est celui de la question AFFICHÉE — voir `tableDeRoyale` : il
- * se pose sur son chiffre final pendant que la grille révèle encore qui vient
- * de tomber, et c'est assumé.
- */
-function JaugeDeRoyale({ enLice, mesVies }: { enLice: number; mesVies: number }) {
-  return (
-    <span className="flex items-center gap-3 text-xs font-black">
-      <span data-en-lice={enLice}>
-        {enLice} en lice
-      </span>
-      <span
-        aria-label={`Il te reste ${mesVies} vie${mesVies > 1 ? "s" : ""}`}
-        data-mes-vies={mesVies}
-        style={{ color: mesVies > 0 ? "var(--candy-lose)" : "var(--muted-foreground)" }}
-      >
-        {mesVies > 0 ? "♥".repeat(mesVies) : "spectacle"}
-      </span>
-    </span>
-  );
 }
 
 /**

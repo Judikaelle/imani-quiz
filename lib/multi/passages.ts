@@ -12,10 +12,11 @@
  *    la fin du chrono : il couvrait la dernière seconde et demie de question,
  *    se rouvrait sur une question figée, puis la réponse tombait d'un coup
  *    quand la charge arrivait.
- * 2. **La sortie** — la fin de la grille, vers la question suivante. Son
- *    instant est CONNU (la même horloge date le balayage) : le passage se
- *    joue entier AVANT lui, et finit de se rouvrir à l'instant exact où la
- *    lecture de la question commence.
+ * 2. **La sortie** — la fin de la trappe, vers la question suivante. Son
+ *    instant est CONNU (la même horloge date la question suivante) : le
+ *    passage se joue entier AVANT lui, et finit de se rouvrir à l'instant
+ *    exact où la lecture de la question commence. Il se jouait à la fin d'une
+ *    grille, retirée le 10 octobre 2026 (`TEMPS_DE_SORTIE_MS`, royale.ts).
  *
  * DANS LES DEUX SENS, L'ÉCRAN QUI ARRIVE NE DÉMARRE QU'UNE FOIS DÉCOUVERT. Il
  * est posé sous le passage à la bascule, immobile, et ne part — la trappe,
@@ -23,16 +24,21 @@
  * partait à la bascule : la roulette d'alors tournait sous le voile qui remontait,
  * l'énoncé s'écrivait dessous, et on en ratait la première seconde.
  *
- * Quatre façons de passer, au choix du joueur (lib/animations.ts). Ce ne sont
+ * Trois façons de passer, au choix du joueur (lib/animations.ts). Ce ne sont
  * que des habits : la bascule tombe au même instant quel que soit le
  * passage, c'est ce qui permet de les laisser choisir par appareil sans rien
  * désaccorder entre les joueurs.
+ *
+ * IL Y EN AVAIT QUATRE. L'iris — un cercle qui se refermait sur sa figure —
+ * a été retiré le 10 octobre 2026 à la demande de Pierre, et le voile doré,
+ * le passage d'origine, est devenu celui par défaut. Un appareil qui avait
+ * choisi l'iris retombe sur le voile (`readPassage`, lib/settings.ts).
  *
  * Tout ce qui décide vit ici et se teste ; le composant ne fait que peindre
  * la phase qu'on lui donne.
  */
 
-export type PassageId = "rideau" | "voile" | "iris" | "travelling";
+export type PassageId = "rideau" | "voile" | "travelling";
 
 export interface ProfilDePassage {
   /** Le temps qu'il met à se fermer. */
@@ -44,7 +50,7 @@ export interface ProfilDePassage {
 }
 
 /**
- * Les durées des quatre passages.
+ * Les durées des trois passages.
  *
  * PLUS COURTES DE DEUX SECONDES QUE LES MAQUETTES, et c'est une demande : le
  * voile des maquettes du 29 septembre 2026 durait 3,6 s, et il se joue deux
@@ -56,14 +62,11 @@ export interface ProfilDePassage {
  * - Le **voile** : 1,6 s — il monte en 640 ms, tient 320 ms, repart en 640 ms.
  * - Le **rideau** : 1,6 s — les pans se ferment en 620 ms, tiennent 280 ms sur
  *   le médaillon, se rouvrent en 700 ms.
- * - L'**iris** : 1,6 s — il se referme sur ta figure en 640 ms, s'y attarde,
- *   se ferme, reste noir 80 ms, puis se rouvre en 560 ms.
  * - Le **travelling** : un fondu enchaîné d'une seconde, sans rien qui ferme.
  */
 export const PROFILS_DE_PASSAGE: Record<PassageId, ProfilDePassage> = {
   voile: { fermeMs: 640, tientMs: 320, ouvreMs: 640 },
   rideau: { fermeMs: 620, tientMs: 280, ouvreMs: 700 },
-  iris: { fermeMs: 960, tientMs: 80, ouvreMs: 560 },
   travelling: { fermeMs: 0, tientMs: 0, ouvreMs: 1_000 },
 };
 
@@ -154,7 +157,7 @@ export function passageDEntree(profil: ProfilDePassage, t: number, arriveeMs: nu
 }
 
 /**
- * Combien de temps avant la fin de la grille le passage de sortie commence à
+ * Combien de temps avant la question suivante le passage de sortie commence à
  * se fermer : sa durée entière, puisqu'il doit avoir fini de se rouvrir quand
  * la question commence.
  */
@@ -162,15 +165,15 @@ export function avanceDeSortie(profil: ProfilDePassage): number {
   return dureeDuPassage(profil);
 }
 
-/** La plus grande avance des quatre : ce que le repos après le salut doit laisser. */
+/** La plus grande avance des trois : ce que le temps de sortie doit laisser. */
 export const AVANCE_DE_SORTIE_MAX_MS = Math.max(
   ...Object.values(PROFILS_DE_PASSAGE).map((profil) => avanceDeSortie(profil)),
 );
 
 /**
- * Le passage de la fin de la grille vers la question suivante.
+ * Le passage de la fin de la trappe vers la question suivante.
  *
- * `t` se compte depuis la fin de la grille (`balayageElapsedMs -
+ * `t` se compte depuis la fin du temps de sortie (`balayageElapsedMs -
  * dureeBalayageMs`) : zéro est l'instant où la lecture de la question commence,
  * et le passage a fini de se rouvrir à cet instant-là. L'écran bascule sous le
  * passage fermé, au début de la réouverture (`basculeMs`, négatif) : la

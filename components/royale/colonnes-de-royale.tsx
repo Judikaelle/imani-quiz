@@ -82,7 +82,7 @@ export function ColonnesDeRoyale({
   //
   // Mémoïsée, comme les colonnes plus bas : ce composant se redessine à
   // chaque battement de l'horloge de la question — dix par seconde —, mais
-  // les figures ne changent qu'à la grille. Sans ça, les cinquante figures,
+  // les figures ne changent qu'entre deux questions. Sans ça, les cinquante figures,
   // dessinées deux fois (bande et colonnes), se réconciliaient à chaque
   // battement pour un chrono qui seul bougeait.
   const { enLice, sorties, gauche, droite } = useMemo(() => {
@@ -135,7 +135,7 @@ const LIBELLE: Record<string, string> = {
 
 function Coeur({ taille, plein }: { taille: number; plein: boolean }) {
   return (
-    <svg width={taille} height={taille} viewBox="0 0 24 24" aria-hidden="true">
+    <svg data-coeur="" width={taille} height={taille} viewBox="0 0 24 24" aria-hidden="true">
       <path
         d="M12 21S3 14.5 3 8.8C3 5.6 5.5 3.5 8.2 3.5c1.8 0 3.1 1 3.8 2 .7-1 2-2 3.8-2C18.5 3.5 21 5.6 21 8.8 21 14.5 12 21 12 21Z"
         fill={plein ? "var(--candy-lose)" : "color-mix(in srgb, var(--foreground) 14%, transparent)"}
@@ -149,10 +149,12 @@ function Coeur({ taille, plein }: { taille: number; plein: boolean }) {
 /**
  * Une figure en lice : l'emoji, le nom, ses cœurs.
  *
- * AUCUNE ANIMATION ICI, et c'est un changement : la blessure et la chute se
- * jouent désormais sur la grille, qui a son propre écran. Pendant une question,
- * les colonnes montrent l'état posé du tour — c'est ce qu'on veut regarder du
- * coin de l'œil en cherchant sa réponse.
+ * AUCUNE ANIMATION ICI : la blessure et la chute se jouent dans la trappe, qui
+ * pose ces mêmes colonnes et y écrit elle-même — `data-trappe-tuile` sur la
+ * figure, `data-vide` sur un cœur (`data-coeur`), qu'elle retrouve par
+ * `data-figure` et `data-boite`. Pendant une question, les colonnes montrent
+ * l'état posé du tour — c'est ce qu'on veut regarder du coin de l'œil en
+ * cherchant sa réponse.
  */
 function Figure({
   f,
@@ -312,11 +314,14 @@ const BandeDeRoyale = memo(function BandeDeRoyale({ figures, monUsername }: { fi
               background: "color-mix(in srgb, var(--card) 70%, transparent)",
             }}
           >
-            <span className="text-xl leading-none">{avatarEmoji(f.ligne.avatar)}</span>
+            <span data-boite="" className="text-xl leading-none">
+              {avatarEmoji(f.ligne.avatar)}
+            </span>
             <div className="flex gap-0.5" aria-hidden="true">
               {Array.from({ length: Math.max(f.vies, 1) }, (_, i) => (
                 <span
                   key={i}
+                  data-coeur=""
                   className="size-1.5 rounded-full"
                   style={{
                     background:
@@ -333,7 +338,7 @@ const BandeDeRoyale = memo(function BandeDeRoyale({ figures, monUsername }: { fi
 });
 
 /**
- * Celles et ceux qui ont quitté le gradin : hors des colonnes, mais à l'écran.
+ * Celles et ceux qui ont quitté la partie : hors des colonnes, mais à l'écran.
  *
  * C'est ce qui permet aux colonnes de ne porter que les vivantes — donc au
  * palier de grandir — sans rien retirer de l'écran. `data-figure` et
