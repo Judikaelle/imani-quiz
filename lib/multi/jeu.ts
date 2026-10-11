@@ -14,7 +14,7 @@ import {
   questionCloseMulti,
 } from "@/lib/multi/regles";
 import {
-  DUREE_DE_REVELATION_MS,
+  dureeDeRevelation,
   dureeDuBalayage,
   estElimine,
   fautRallonger,
@@ -420,7 +420,7 @@ export async function arbitrerPartie(
             // qu'on voie tomber les dernières figures.
             revealStartedAt: nextWholeSecond(
               Date.now() +
-                (royale ? PASSAGE_D_ENTREE_MS + DUREE_DE_REVELATION_MS + dureeDuBalayage(enJeu.length) : 0) +
+                (royale ? PASSAGE_D_ENTREE_MS + dureeDeRevelation(p.currentIndex) + dureeDuBalayage(enJeu.length) : 0) +
                 DEPART_DU_REVEAL_MS,
             ),
             // Une royale s'arrête sur une élimination, ou sur la dernière
@@ -454,7 +454,7 @@ export async function arbitrerPartie(
             // sortie se fermerait sur la trappe en cours.
             questionStartedAt: nextWholeSecond(
               Date.now() +
-                (royale ? PASSAGE_D_ENTREE_MS + DUREE_DE_REVELATION_MS + dureeDuBalayage(enJeu.length) : 0) +
+                (royale ? PASSAGE_D_ENTREE_MS + dureeDeRevelation(p.currentIndex) + dureeDuBalayage(enJeu.length) : 0) +
                 lectureDe(enonce),
             ),
           },

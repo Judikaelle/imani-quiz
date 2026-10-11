@@ -2,38 +2,46 @@
  * La trappe : la scène qui dit la bonne réponse d'une question de royale, hors
  * React.
  *
- * D'après la maquette « Le Fantôme à la trappe » (octobre 2026), réduite à son
- * cœur et à la trappe « Double battant ». Au moment de dire la bonne réponse,
- * une figure sort de chaque colonne et REJOUE SA SÉLECTION comme elle s'est
- * faite — en courbe et en clics à la souris, en sauts de case en case à la
- * manette (lib/multi/trajet.ts). Puis l'annonce, et les trappes des mauvaises
- * réponses s'ouvrent l'une après l'autre : deux vantaux depuis le milieu.
- * Celles et ceux qui s'y tenaient tombent, et leur cœur se vide dans la
- * colonne. Au vert, les figures sur leur dernière vie soufflent. Enfin une
- * personne qui a eu juste s'avance au milieu et dit le mot de la fin :
- * l'astuce de la question, ou à défaut son information complémentaire.
+ * D'après la maquette « Le Fantôme à la trappe » (octobre 2026), avec la
+ * trappe « Double battant ». Au moment de dire la bonne réponse, une figure
+ * sort de chaque colonne et REJOUE SA SÉLECTION comme elle s'est faite — en
+ * courbe et en clics à la souris, en sauts de case en case à la manette
+ * (lib/multi/trajet.ts). Puis l'annonce, parfois une feinte, et les trappes
+ * des mauvaises réponses s'ouvrent l'une après l'autre : deux vantaux depuis
+ * le milieu. Celles et ceux qui s'y tenaient tombent, et leur cœur se vide
+ * dans la colonne. Parfois, avant la dernière, des condamnées se faufilent
+ * dans la bonne case, qui les renvoie au vert : « Pas ta case ! ». Le bilan
+ * se colle, puis une personne qui a eu juste s'avance au milieu et dit le mot
+ * de la fin — l'information complémentaire, puis l'astuce —, la salle tournée
+ * vers elle.
+ *
+ * Ce que Pierre a demandé le 11 octobre 2026, d'après la maquette : les
+ * feintes, la ruée et la bousculade, les yeux qui regardent qui parle, les
+ * traînées et les gouttes de sueur, l'étiquette « toi », le ruban du bilan,
+ * la pilule de l'annonce, l'en-tête « debout · sortent », la bulle au-dessus
+ * de l'orateur au milieu de l'écran assombri, et une question signalée qui
+ * garde son « Le savais-tu ? » pour elle.
  *
  * TOUT EST DÉCIDÉ ICI, ET RIEN NE DÉPEND DE L'ÉCRAN. La scène se rejoue sur
  * cinquante écrans qui n'ont pas montré les propositions dans le même ordre :
  * chaque tirage vient d'une graine faite de la question, du tour et du joueur,
  * jamais d'un rang à l'écran. Les places dans une case suivent l'ordre
  * d'arrivée, l'ordre des trappes leur effectif. Le composant
- * (components/royale/trappe-de-royale.tsx) ne fait que peindre `poseA`.
+ * (components/royale/trappe-de-royale.tsx) ne fait que peindre.
  *
  * LA GÉOMÉTRIE EST MESURÉE, EN PIXELS. La scène se joue sur l'écran même de la
  * question — ses colonnes, sa carte, ses propositions, à leur taille —, et
  * c'est la mise en page qui sait où tout est : le composant mesure les cases,
  * leurs places et les figures des colonnes (`GeometrieDeTrappe`), et le plan
- * en part. Elle se jouait dans une scène à elle, de 16 sur 11, plus petite que
- * la question et dessinée autrement ; Pierre a demandé le 10 octobre 2026 que
- * la réponse ait le même dessin et la même taille que la question.
+ * en part.
  *
  * Les mouvements qui ne viennent pas d'une mesure — un bond, une chute, un
  * souffle — se comptent en diamètres de figure : ils restent à l'échelle,
  * qu'il y ait trois figures par case ou trente.
  */
 
-import { DUREE_DE_REVELATION_MS } from "@/lib/multi/royale";
+import { figureDe } from "@/lib/figure/figure";
+import { DUREE_DE_LA_FEINTE_MS, dureeDeRevelation, type Feinte, feinteDuTour, rueeAuTour } from "@/lib/multi/royale";
 import type { SortDeJoueur } from "@/lib/multi/resolution";
 import type { EntreeDeSaisie, PasDeTrajet } from "@/lib/multi/trajet";
 import { explicationCourte } from "@/lib/quiz/explication";
@@ -53,15 +61,19 @@ export interface MotDeLaFin {
  * Ce qu'un avatar dit à la fin : l'information complémentaire, PUIS l'astuce,
  * comme dans la maquette (« Saturne compte 274 lunes… », puis « SATURne est
  * SATURée de lunes »). Les deux quand la question les a : c'est la demande de
- * Pierre du 10 octobre 2026 — l'une dit pourquoi, l'autre fait retenir. Elle
- * ne disait que l'astuce, et l'explication seulement à défaut.
+ * Pierre du 10 octobre 2026 — l'une dit pourquoi, l'autre fait retenir.
+ *
+ * UNE QUESTION SIGNALÉE GARDE SON « LE SAVAIS-TU ? » POUR ELLE (11 octobre
+ * 2026, d'après la maquette) : Hyphe la marque `flagged` quand la réponse ne
+ * se retrouve pas dans sa source, et le fait qu'on y lirait est alors le
+ * moins sûr de tous. L'astuce, elle, se dit encore.
  *
  * L'information perd son adresse de source et se coupe à une longueur qui se
  * lit dans le temps de la scène. Ni l'une ni l'autre : rien à dire.
  */
-export function motDeLaFin(question: { mnemonic: string | null; explanation: string | null }): MotDeLaFin | null {
+export function motDeLaFin(question: { mnemonic: string | null; explanation: string | null; factCheck?: string | null }): MotDeLaFin | null {
   const astuce = question.mnemonic?.trim() || null;
-  const info = explicationCourte(question.explanation).trim() || null;
+  const info = question.factCheck === "flagged" ? null : explicationCourte(question.explanation).trim() || null;
   return info || astuce ? { info, astuce } : null;
 }
 
@@ -76,18 +88,27 @@ export const REJEU_MS = 3_600;
 export const FIN_DU_REJEU_MS = SORTIE_MS + REJEU_MS;
 /** « Et la bonne réponse est… » */
 export const ANNONCE_MS = 1_000;
+/** Une feinte, quand la question en a une — voir `feinteDuTour`. */
+export const FEINTE_MS = DUREE_DE_LA_FEINTE_MS;
 /** D'une trappe à la suivante. Comprimé quand il y en a beaucoup — voir `planDeTrappe`. */
 export const PAS_DE_TRAPPE_MS = 900;
 /** La chute par une trappe à double battant (la maquette : 650 ms). */
 export const CHUTE_MS = 650;
 /** De la dernière trappe au vert. */
 export const VERDICT_APRES_MS = 800;
-/** Du vert au mot de la fin. */
-export const MOT_APRES_MS = 700;
-/** Le temps de lire l'information seule, avant que l'astuce ne la rejoigne. */
-export const INFO_MS = 4_300;
-/** Le temps de lire l'astuce, l'information restant à l'écran. */
-export const ASTUCE_MS = 3_400;
+/** La ruée, avant la dernière trappe — voir `rueeAuTour`. */
+export const RUEE_MS = 1_700;
+/** Du vert au renvoi des resquilleurs. */
+export const EJECTION_APRES_MS = 650;
+/** Du vert au bilan : un instant, ou le temps du renvoi quand il y a eu une ruée. */
+export const BILAN_APRES_MS = 350;
+export const BILAN_APRES_RUEE_MS = 1_500;
+/** Du bilan au mot de la fin : le temps de le lire. */
+export const MOT_APRES_BILAN_MS = 1_050;
+/** Le temps de lire l'information seule, avant que l'astuce ne prenne sa place. */
+export const INFO_MS = 4_000;
+/** Le temps de lire l'astuce. */
+export const ASTUCE_MS = 3_200;
 /** Un mot seul — l'une sans l'autre — ne se dit pas en moins de temps. */
 export const MOT_SEUL_MS = 4_600;
 /** Le vol de retour vers la colonne. */
@@ -98,7 +119,9 @@ const ETENDUE_DES_TRAPPES_MS = 2 * PAS_DE_TRAPPE_MS;
 /** La plus longue attente de départ d'une figure, en plus du départ commun. */
 const SORTIE_ETALEE_MS = 350;
 const ENVOL_MS = 500;
-const ETALEMENT_DU_RETOUR_MS = 400;
+const ETALEMENT_DU_RETOUR_MS = 300;
+/** La part de la dernière case condamnée qui tente sa chance, au plus. */
+const PART_DES_RESQUILLEURS = 0.3;
 
 /* ---------------------------------------------------------------------------
    LE HASARD, TIRÉ D'UNE GRAINE
@@ -164,7 +187,7 @@ export interface GeometrieDeTrappe {
   diametre: number;
   /** La figure de chacun dans sa colonne : d'où elle s'élève, où elle revient. */
   maisons: Record<string, Ancre>;
-  /** Où l'orateur se tient pour dire le mot de la fin, et à quelle taille. */
+  /** Où l'orateur se tient pour dire le mot de la fin — au milieu des propositions —, et à quelle taille. */
   orateur: Ancre;
 }
 
@@ -320,9 +343,11 @@ export interface FigureDeTrappe {
   tRetour: number | null;
   /** La tuile se rallume : au retour du vol, ou au retour de la trappe pour qui garde une vie. */
   tRallume: number | null;
-  /** Sur sa dernière vie : tremble dès l'annonce, jusqu'au vert ou à la chute. */
+  /** Sur sa dernière vie : transpire, et tremble de l'annonce au vert ou à la chute. */
   stress: boolean;
   orateur: boolean;
+  /** S'est faufilée dans la bonne case pendant la ruée, et en sera renvoyée. */
+  resquille: boolean;
   delai: number;
   phase: number;
   sens: 1 | -1;
@@ -346,12 +371,37 @@ export interface Bulle {
 
 export interface TempsDeTrappe {
   annonce: number;
+  /** La feinte, quand la question en a une : de la fin de l'annonce au départ des trappes. */
+  feinte: { de: number; a: number } | null;
   trappes: number;
+  /** La ruée, quand la question en a une : de son départ au renvoi. */
+  ruee: { de: number; a: number; ejection: number } | null;
   verdict: number;
-  /** `astuce` : l'instant où l'astuce rejoint l'information — `de` s'il n'y a qu'elle, null sans astuce. */
+  /** Le ruban du bilan se colle. */
+  bilan: number;
+  /** `astuce` : l'instant où l'astuce prend la place de l'information — `de` s'il n'y a qu'elle, null sans astuce. */
   mot: { de: number; a: number; astuce: number | null } | null;
   retour: number;
   fin: number;
+}
+
+/**
+ * Ce qui s'affiche par-dessus la scène, le temps d'un moment : les étiquettes
+ * des feintes et de la ruée, le ruban du bilan. Une liste et non du code
+ * d'écran : le composant les pose une fois, et ne fait qu'allumer celles de
+ * l'instant.
+ */
+export interface Moment {
+  cle: string;
+  genre: "sticker" | "geant" | "geant-fort" | "pub" | "enveloppe" | "attente" | "piece" | "generique" | "panne";
+  texte: string;
+  de: number;
+  a: number;
+  /** Au milieu des propositions, ou sur une case — à cette hauteur de son plancher. */
+  ou: "centre" | { case: number; fy: number };
+  /** Inclinaison, en degrés. */
+  rotation: number;
+  fond: "or" | "juste" | "faux" | "encre" | "rose";
 }
 
 export interface PlanDeTrappe {
@@ -359,18 +409,25 @@ export interface PlanDeTrappe {
   figures: FigureDeTrappe[];
   temps: TempsDeTrappe;
   mot: MotDeLaFin | null;
+  /** La feinte de cette question, sa case visée et sa mauvaise enveloppe. */
+  feinte: { quoi: Feinte; cible: number | null; mauvaise: string | null } | null;
   /** La case la plus pleine : c'est elle qui fixe le nombre de places de chaque case. */
   capacite: number;
   /** Le diamètre d'une figure sur les cases, en pixels : l'unité des mouvements. */
   diametre: number;
   geometrie: GeometrieDeTrappe;
   bulles: Bulle[];
+  moments: Moment[];
   /** En lice avant, et après ce tour. */
   enLiceAvant: number;
   enLiceApres: number;
+  /** Sur la bonne case ; tombées à la trappe ; hors jeu après ce tour. */
+  debout: number;
+  tombes: number;
+  sortent: number;
 }
 
-/** Les temps du mot de la fin, à partir de son début : l'information, puis l'astuce. */
+/** Les temps du mot de la fin, à partir de son début : l'information, puis l'astuce à sa place. */
 function tempsDuMot(mot: MotDeLaFin, de: number): { de: number; a: number; astuce: number | null } {
   const astuce = mot.astuce ? (mot.info ? de + INFO_MS : de) : null;
   const duree = (mot.info ? INFO_MS : 0) + (mot.astuce ? ASTUCE_MS : 0);
@@ -405,6 +462,102 @@ export function capaciteDeTrappe(entree: EntreeDeTrappe): number {
   return Math.max(1, ...effectifsDeTrappe(entree));
 }
 
+/** Un mot pour dire combien, au singulier comme au pluriel. */
+const combien = (n: number, un: string, plusieurs: string) => `${n} ${n > 1 ? plusieurs : un}`;
+
+/** L'en-tête de la scène : « 50 en lice », puis, au vert, « 33 debout · 2 sortent ». */
+export function enteteA(plan: PlanDeTrappe, t: number): string {
+  if (t < plan.temps.verdict) return `${plan.enLiceAvant} en lice`;
+  const sortent = plan.sortent === 0 ? "personne ne sort" : combien(plan.sortent, "sort", "sortent");
+  return `${plan.debout} debout · ${sortent}`;
+}
+
+/** Le ruban du bilan : « 33 debout · 17 à la trappe ». */
+function texteDuBilan(debout: number, tombes: number): string {
+  if (tombes === 0) return "Tout le monde debout";
+  if (debout === 0) return `${tombes} à la trappe`;
+  return `${debout} debout · ${tombes} à la trappe`;
+}
+
+/**
+ * Les étiquettes d'une feinte, d'après la maquette : ce qu'elle montre, quand,
+ * et où. `F` est son départ, `fin` celui des trappes.
+ */
+function momentsDeFeinte(
+  feinte: Feinte,
+  F: number,
+  fin: number,
+  cible: number | null,
+  bonne: number | null,
+  mauvaise: string | null,
+): Moment[] {
+  const m = (cle: string, genre: Moment["genre"], texte: string, de: number, a: number, ou: Moment["ou"] = "centre", rotation = 0, fond: Moment["fond"] = "encre"): Moment => ({
+    cle,
+    genre,
+    texte,
+    de,
+    a,
+    ou,
+    rotation,
+    fond,
+  });
+  const sur = (i: number | null, fy = 0.62): Moment["ou"] => (i === null ? "centre" : { case: i, fy });
+  switch (feinte) {
+    case "faux-vert":
+      return [
+        m("bravo", "sticker", "Bravo !", F + 150, F + 1_300, sur(cible), -6, "juste"),
+        m("non", "sticker", "…non.", F + 1_300, fin + 400, sur(cible), 5, "faux"),
+      ];
+    case "hesite":
+      return [
+        m("oups", "sticker", "Oups.", F + 450, F + 1_500, sur(bonne), 6, "or"),
+        m("pascelle", "sticker", "…pas celle-là.", F + 1_550, fin + 300, sur(bonne), -4, "encre"),
+      ];
+    case "coupure":
+      return [
+        m("panne", "panne", "", F + 100, F + 2_400),
+        m("plombs", "sticker", "Désolé, les plombs.", F + 2_400, fin + 700, "centre", -3, "or"),
+      ];
+    case "pub":
+      return [
+        m("pub", "pub", "Publicité", F + 150, F + 2_350),
+        m("reprend", "sticker", "…on reprend.", F + 2_350, fin + 300, "centre", 4, "encre"),
+      ];
+    case "begaie":
+      return [
+        ...["3", "2", "2…", "2,5", "1", "0,5", "0,25", "0,1"].map((mot, k) => m(`begaie${k}`, "geant", mot, F + 100 + k * 300, F + 100 + (k + 1) * 300)),
+        m("bon", "geant", "Bon.", F + 100 + 8 * 300, fin + 300),
+      ];
+    case "eternue":
+      return [
+        m("atch0", "geant", "a…", F + 100, F + 600),
+        m("atch1", "geant", "a… a…", F + 600, F + 1_100),
+        m("atch2", "geant-fort", "ATCHOUM !", F + 1_100, F + 1_900),
+        m("pardon", "sticker", "Pardon.", F + 1_900, fin + 300, "centre", -4, "encre"),
+      ];
+    case "enveloppe":
+      return [
+        m("enveloppe", "enveloppe", mauvaise ?? "Paris", F + 100, F + 2_000),
+        m("mauvaise", "sticker", "Mauvaise enveloppe. Pardon.", F + 2_000, fin + 300, "centre", 3, "or"),
+      ];
+    case "attente":
+      return [
+        m("attente", "attente", "Veuillez patienter…", F + 100, F + 2_700),
+        m("patience", "sticker", "Merci de votre patience.", F + 2_700, fin + 300, "centre", -3, "encre"),
+      ];
+    case "pile":
+      return [
+        m("piece", "piece", "", F + 100, F + 2_400),
+        m("face", "sticker", "Face : on fait durer.", F + 2_000, fin + 300, "centre", 4, "or"),
+      ];
+    case "generique":
+      return [
+        m("generique", "generique", "", F + 100, F + 2_400),
+        m("ilreste", "sticker", "…ah non, il reste la réponse.", F + 2_400, fin + 300, "centre", -3, "encre"),
+      ];
+  }
+}
+
 /**
  * Tout ce que la scène va jouer, décidé d'un coup, sur la géométrie mesurée.
  */
@@ -416,6 +569,7 @@ export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTra
   const D = Math.max(1, g.diametre);
   const planchers = e.propositions.map((_, i) => g.cases[i]?.plancher ?? { x: 0, y: 0, w: D, h: D });
   const centreDesCases = planchers.reduce((somme, r) => somme + r.x + r.w / 2, 0) / Math.max(1, n);
+  const bonne = indexDe.get(e.solution) ?? null;
 
   // Les arrivées dans chaque case, dans l'ordre de leur pose : les places en découlent.
   const caseDe = (s: SortDeJoueur) => (s.choix !== null && indexDe.has(s.choix) ? indexDe.get(s.choix)! : null);
@@ -436,33 +590,60 @@ export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTra
   // n'y a personne à y voir tomber. Puis de la moins à la plus pleine — le
   // piège où la moitié de la salle s'est jetée s'ouvre en dernier. À effectif
   // égal, un tirage sur le libellé, le même sur tous les écrans.
-  const annonce = FIN_DU_REJEU_MS + 300;
-  const trappes = annonce + ANNONCE_MS + 150;
   const fausses = e.propositions.map((label, i) => ({ label, i })).filter((c) => c.label !== e.solution);
   const vides = fausses.filter((c) => effectifs[c.i] === 0);
   const pleines = fausses
     .filter((c) => effectifs[c.i] > 0)
     .sort((a, b) => effectifs[a.i] - effectifs[b.i] || hacher(`${e.questionId}|${a.label}`) - hacher(`${e.questionId}|${b.label}`));
+
+  // LA FEINTE ET LA RUÉE, décidées par le rang de la question : le serveur a
+  // réservé leur temps sans connaître les réponses.
+  const quelleFeinte = feinteDuTour(e.tour);
+  const ruee = rueeAuTour(e.tour);
+  const annonce = FIN_DU_REJEU_MS + 300;
+  const finAnnonce = annonce + ANNONCE_MS;
+  const trappes = finAnnonce + (quelleFeinte ? FEINTE_MS : 0) + 150;
   const pas = vides.length > 0 ? 1 : 0;
   const crans = pas + pleines.length;
   const pasMs = crans > 1 ? Math.min(PAS_DE_TRAPPE_MS, ETENDUE_DES_TRAPPES_MS / (crans - 1)) : 0;
+  // La ruée se glisse avant la DERNIÈRE trappe, qui s'ouvre d'autant plus tard.
+  const debutRuee = trappes + Math.max(0, crans - 1) * pasMs;
   const ouvertures = new Map<number, number>();
-  for (const c of vides) ouvertures.set(c.i, trappes);
-  pleines.forEach((c, k) => ouvertures.set(c.i, trappes + (pas + k) * pasMs));
-  const derniere = pleines.length > 0 ? trappes + (pas + pleines.length - 1) * pasMs : trappes;
+  const ouvertureDuCran = (k: number) => trappes + k * pasMs + (ruee && k === crans - 1 ? RUEE_MS : 0);
+  for (const c of vides) ouvertures.set(c.i, ouvertureDuCran(0));
+  pleines.forEach((c, k) => ouvertures.set(c.i, ouvertureDuCran(pas + k)));
+  const derniere = crans > 0 ? ouvertureDuCran(crans - 1) : trappes + (ruee ? RUEE_MS : 0);
   const verdict = derniere + VERDICT_APRES_MS;
-  const mot = e.mot ? tempsDuMot(e.mot, verdict + MOT_APRES_MS) : null;
-  const retour = mot ? mot.a + 150 : verdict + 1_500;
+  const ejection = verdict + EJECTION_APRES_MS;
+  const bilan = verdict + (ruee ? BILAN_APRES_RUEE_MS : BILAN_APRES_MS);
+  const mot = e.mot ? tempsDuMot(e.mot, bilan + MOT_APRES_BILAN_MS) : null;
+  const retour = mot ? mot.a + 150 : bilan + MOT_APRES_BILAN_MS + 1_500;
 
-  // L'orateur : une personne qui a eu juste, tirée sur son nom — pas moi tant
-  // que d'autres l'ont eue, comme dans la maquette.
+  // L'orateur : une personne qui a eu juste, tirée sur son nom — de
+  // préférence à lunettes, comme dans la maquette —, et pas moi tant que
+  // d'autres l'ont eue.
   const justes = sorts.filter((s) => caseDe(s) !== null && e.propositions[caseDe(s)!] === e.solution);
   const candidats = justes.filter((s) => s.username !== e.monUsername);
+  const tri = (s: SortDeJoueur) => hacher(`${e.questionId}|${e.tour}|${s.username}|orateur`);
+  const aLunettes = (s: SortDeJoueur) => figureDe(s.avatar, s.username).accessoire === "lunettes";
   const orateur = e.mot
-    ? ([...candidats].sort(
-        (a, b) => hacher(`${e.questionId}|${e.tour}|${a.username}|orateur`) - hacher(`${e.questionId}|${e.tour}|${b.username}|orateur`),
-      )[0]?.username ?? null)
+    ? ([...candidats].sort((a, b) => Number(aLunettes(b)) - Number(aLunettes(a)) || tri(a) - tri(b))[0]?.username ?? null)
     : null;
+
+  // LES RESQUILLEURS : une part de la dernière case condamnée, jamais moi.
+  const caseRuee = ruee && pleines.length > 0 ? pleines[pleines.length - 1].i : null;
+  const resquilleurs =
+    caseRuee === null || bonne === null
+      ? []
+      : (() => {
+          const sur = sorts.filter((s) => caseDe(s) === caseRuee && s.username !== e.monUsername);
+          if (sur.length === 0) return [];
+          const nombre = Math.max(1, Math.round(sur.length * PART_DES_RESQUILLEURS));
+          return [...sur]
+            .sort((a, b) => hacher(`${e.questionId}|${e.tour}|${a.username}|ruee`) - hacher(`${e.questionId}|${e.tour}|${b.username}|ruee`))
+            .slice(0, nombre)
+            .map((s) => s.username);
+        })();
 
   const figures: FigureDeTrappe[] = sorts.map((s) => {
     const r = tirage(hacher(`${e.questionId}|${e.tour}|${s.username}`));
@@ -541,10 +722,36 @@ export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTra
 
     // La chute : les mauvaises réponses par leur trappe — les vantaux s'ouvrent
     // depuis le milieu, donc celles du milieu partent d'abord ; le silence à la
-    // fin du rejeu, sur place.
+    // fin du rejeu, sur place ; les resquilleurs une fois renvoyés.
+    const resquille = resquilleurs.includes(s.username);
     let tChute: number | null = null;
     if (caseFinale === null) tChute = FIN_DU_REJEU_MS + 150 + delai * 260;
-    else if (!juste) {
+    else if (resquille && bonne !== null) {
+      const k = resquilleurs.indexOf(s.username);
+      // La ruée : on se faufile dans la bonne case…
+      const dans = planchers[bonne];
+      etapes.push({
+        t: debutRuee + 250 + k * 160 + 520,
+        mv: 520,
+        x: dans.x + (0.15 + r() * 0.7) * dans.w,
+        y: dans.y + (0.35 + r() * 0.45) * dans.h,
+        cible: { quoi: "case", case: bonne },
+        courbe: (r() - 0.5) * 0.5,
+        bond: false,
+      });
+      // … et le vert vous renvoie dans votre trou.
+      const chez = planchers[caseFinale];
+      etapes.push({
+        t: ejection + k * 110 + 560,
+        mv: 560,
+        x: chez.x + (0.3 + r() * 0.4) * chez.w,
+        y: chez.y + (0.45 + r() * 0.3) * chez.h,
+        cible: { quoi: "case", case: caseFinale },
+        courbe: 0.2,
+        bond: true,
+      });
+      tChute = ejection + k * 110 + 620;
+    } else if (!juste) {
       const rect = planchers[caseFinale];
       const u = finale && rect.w > 0 ? (finale.x - rect.x) / rect.w : 0.5;
       tChute = ouvertures.get(caseFinale)! + 160 + Math.min(1, Math.abs(u - 0.5) * 2) * 380 + delai * 60;
@@ -572,33 +779,108 @@ export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTra
       tRallume: tRetour !== null ? Math.round(tRetour + RETOUR_MS) : sort ? null : retour,
       stress: s.viesAvant === 1,
       orateur: s.username === orateur,
+      resquille,
       delai,
       phase,
       sens,
     };
   });
 
+  // LA FEINTE : sa case visée — la première pleine à s'ouvrir, la plus
+  // cruelle pour un faux vert — et, pour la mauvaise enveloppe, une mauvaise
+  // réponse plutôt qu'un nom au hasard qui pourrait être la bonne.
+  const cible = pleines[0]?.i ?? fausses[0]?.i ?? null;
+  const mauvaise = cible !== null ? e.propositions[cible] : null;
+  const feinte = quelleFeinte ? { quoi: quelleFeinte, cible, mauvaise } : null;
+
   // Ce que disent les figures : peu de mots, aux bons moments.
   const bulles: Bulle[] = [];
-  const surCase = (i: number) =>
-    figures.filter((f) => f.caseFinale === i).sort((a, b) => a.place - b.place);
+  const dire = (f: FigureDeTrappe | undefined, de: number, a: number, texte: string) => {
+    if (f) bulles.push({ username: f.username, texte, de, a });
+  };
+  const surCase = (i: number | null) =>
+    i === null ? [] : figures.filter((f) => f.caseFinale === i && !f.resquille).sort((a, b) => a.place - b.place);
+  const F = finAnnonce;
+  const finFeinte = trappes - 150;
+  if (feinte) {
+    const visee = surCase(cible);
+    const justesIci = surCase(bonne).filter((f) => !f.orateur);
+    switch (feinte.quoi) {
+      case "faux-vert":
+        dire(visee[0], F + 200, F + 1_250, "Ouiii !");
+        dire(visee[0], F + 1_450, finFeinte + 300, "…hein ?");
+        break;
+      case "hesite":
+        dire(justesIci[0], F + 300, F + 1_450, "Non non non");
+        dire(justesIci[1], F + 1_650, finFeinte + 200, "Ouf.");
+        break;
+      case "coupure":
+        dire(justesIci[0], F + 500, F + 1_800, "Qui a éteint ?");
+        break;
+      case "pub":
+        dire(visee[0] ?? justesIci[0], F + 900, F + 2_300, "Encore une pub…");
+        break;
+      case "begaie":
+        dire(justesIci[0], F + 1_400, F + 2_500, "Allez !");
+        break;
+      case "eternue":
+        dire(justesIci[1] ?? justesIci[0], F + 1_500, finFeinte + 200, "À tes souhaits !");
+        break;
+      case "enveloppe":
+        dire(justesIci[0], F + 700, F + 1_900, "Hein ??");
+        dire(visee[0] ?? justesIci[1], F + 1_200, F + 2_200, "C'est pas ça !");
+        break;
+      case "attente":
+        dire(justesIci[0], F + 1_100, F + 2_500, "J'adore ce morceau.");
+        break;
+      case "pile":
+        dire(visee[0] ?? justesIci[0], F + 2_100, finFeinte + 150, "Triche !");
+        break;
+      case "generique":
+        dire(justesIci[0], F + 500, F + 1_500, "Déjà ?!");
+        dire(visee[0] ?? justesIci[1], F + 1_300, F + 2_300, "Et la réponse ?");
+        break;
+    }
+  }
+  const lesResquilleurs = figures.filter((f) => f.resquille);
+  if (lesResquilleurs.length > 0) {
+    dire(lesResquilleurs[0], debutRuee + 350, debutRuee + 1_450, "pardon… pardon…");
+    const gardienne = surCase(bonne).filter((f) => !f.orateur);
+    dire(gardienne[2] ?? gardienne[0], debutRuee + 800, debutRuee + 1_700, "Eh, ho !");
+    dire(lesResquilleurs[0], ejection, ejection + 700, "Aïe !");
+  }
   const premiere = pleines[0];
-  if (premiere) {
+  if (premiere && feinte?.quoi !== "faux-vert") {
     const tombeur = surCase(premiere.i).at(-1);
-    if (tombeur?.tChute != null) bulles.push({ username: tombeur.username, texte: "Nooon", de: tombeur.tChute - 250, a: tombeur.tChute + 500 });
+    if (tombeur?.tChute != null) dire(tombeur, tombeur.tChute - 250, tombeur.tChute + 500, "Nooon");
   }
   const seconde = pleines[1];
   if (seconde) {
     const condamnee = surCase(seconde.i).find((f) => f.stress);
-    if (condamnee?.tChute != null)
-      bulles.push({ username: condamnee.username, texte: "Pas ma dernière vie !", de: condamnee.tChute - 650, a: condamnee.tChute + 150 });
+    if (condamnee?.tChute != null) dire(condamnee, condamnee.tChute - 650, condamnee.tChute + 150, "Pas ma dernière vie !");
   }
   const soulagee = figures.find((f) => f.juste && f.stress && !f.orateur);
-  if (soulagee) bulles.push({ username: soulagee.username, texte: "Ouf…", de: verdict + 250, a: verdict + 1_400 });
+  if (soulagee) dire(soulagee, verdict + 250, verdict + 1_400, "Ouf…");
+
+  // Les étiquettes par-dessus la scène : la feinte, la ruée, le bilan.
+  const debout = effectifs[bonne ?? -1] ?? 0;
+  const tombes = sorts.length - debout;
+  const sortent = figures.filter((f) => f.sort).length;
+  const moments: Moment[] = [];
+  if (feinte) moments.push(...momentsDeFeinte(feinte.quoi, F, trappes, cible, bonne, mauvaise));
+  if (lesResquilleurs.length > 0 && bonne !== null) {
+    moments.push({ cle: "pasta", genre: "sticker", texte: "Pas ta case !", de: ejection, a: ejection + 1_400, ou: { case: bonne, fy: 0.58 }, rotation: 7, fond: "faux" });
+  }
+  const finDeScene = Math.max(retour + RETOUR_MS, ...figures.map((f) => (f.tRetour !== null ? f.tRetour + RETOUR_MS : 0)));
+  // Le ruban se décolle le temps du mot de la fin, qui prend le milieu, puis revient.
+  const ruban = (de: number, a: number, cle: string): Moment => ({ cle, genre: "sticker", texte: texteDuBilan(debout, tombes), de, a, ou: "centre", rotation: -4, fond: "or" });
+  if (mot) {
+    moments.push(ruban(bilan, mot.de, "bilan"));
+    moments.push(ruban(mot.a + 200, finDeScene, "bilan-apres"));
+  } else moments.push(ruban(bilan, finDeScene, "bilan"));
 
   const fin = Math.max(
-    retour + RETOUR_MS,
-    ...figures.map((f) => (f.tRetour !== null ? f.tRetour + RETOUR_MS : 0)),
+    finDeScene,
     ...figures.map((f) => (f.tChute !== null ? f.tChute + CHUTE_MS : 0)),
   );
 
@@ -610,14 +892,29 @@ export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTra
       ouverture: ouvertures.get(i) ?? null,
     })),
     figures,
-    temps: { annonce, trappes, verdict, mot, retour, fin: Math.min(fin, DUREE_DE_REVELATION_MS) },
+    temps: {
+      annonce,
+      feinte: feinte ? { de: F, a: finFeinte } : null,
+      trappes,
+      ruee: ruee ? { de: debutRuee, a: debutRuee + RUEE_MS, ejection } : null,
+      verdict,
+      bilan,
+      mot,
+      retour,
+      fin: Math.min(fin, dureeDeRevelation(e.tour)),
+    },
     mot: e.mot,
+    feinte,
     capacite,
     diametre: D,
     geometrie: g,
     bulles,
+    moments,
     enLiceAvant: sorts.length,
     enLiceApres: sorts.filter((s) => s.viesApres > 0).length,
+    debout,
+    tombes,
+    sortent,
   };
 }
 
@@ -636,6 +933,67 @@ export function tuileA(f: FigureDeTrappe, t: number): "pleine" | "vide" | "hors-
   if (f.tChute !== null && t >= f.tChute + CHUTE_MS && f.sort) return "hors-jeu";
   if (f.tRallume !== null && t >= f.tRallume) return "pleine";
   return "vide";
+}
+
+/**
+ * Transpire-t-elle ? Sur sa dernière vie, sortie de sa colonne, tant que le
+ * vert ne l'a pas sauvée et qu'elle n'est pas tombée — une goutte qui glisse
+ * sur la tempe, et recommence.
+ */
+export function sueurA(f: FigureDeTrappe, t: number, plan: PlanDeTrappe): boolean {
+  if (viesA(f, t) !== 1 || t < f.tSortie) return false;
+  if (f.juste && t >= plan.temps.verdict) return false;
+  if (f.tChute !== null && t >= f.tChute) return false;
+  if (f.tRetour !== null && t >= f.tRetour) return false;
+  return !(f.orateur && plan.temps.mot && t >= plan.temps.mot.de - 600);
+}
+
+/** L'étiquette « toi », au-dessus de ma boule : tant qu'elle est sur scène, et pas pendant sa chute. */
+export function toiA(f: FigureDeTrappe, t: number): boolean {
+  if (!f.moi || t < f.tSortie + 200) return false;
+  if (f.tChute !== null && t >= f.tChute + CHUTE_MS * 0.25) return false;
+  return f.tRetour === null || t < f.tRetour;
+}
+
+/** Ce que montre chaque case à l'instant t : sa trappe, et ce que les feintes et la ruée lui font. */
+export interface EtatDeCase {
+  ouverte: boolean;
+  tremble: boolean;
+  verte: boolean;
+  clac: boolean;
+  fauxVert: boolean;
+  demasque: boolean;
+  hesite: boolean;
+  serre: boolean;
+}
+
+export function casesA(plan: PlanDeTrappe, t: number): EtatDeCase[] {
+  const { trappes, verdict, feinte: tf, ruee } = plan.temps;
+  const F = tf?.de ?? 0;
+  const quoi = plan.feinte?.quoi;
+  return plan.cases.map((c, i) => {
+    const o = c.ouverture;
+    const enRuee = ruee !== null && o !== null && t >= ruee.de && t < o;
+    return {
+      ouverte: o !== null && t >= o,
+      tremble: !c.juste && o !== null && t < o && (t >= o - 500 || (t >= trappes - 600 && !enRuee) || enRuee),
+      verte: c.juste && t >= verdict,
+      clac: o !== null && c.effectif > 0 && t >= o + 60 && t < o + 760,
+      fauxVert: quoi === "faux-vert" && plan.feinte?.cible === i && t >= F + 100 && t < F + 1_300,
+      demasque: quoi === "faux-vert" && plan.feinte?.cible === i && t >= F + 1_300 && t < F + 1_800,
+      hesite: quoi === "hesite" && c.juste && t >= F + 200 && t < F + 1_500,
+      serre: c.juste && ruee !== null && plan.figures.some((f) => f.resquille) && t >= ruee.de + 300 && t < verdict,
+    };
+  });
+}
+
+/** La scène secouée : le faux vert démasqué, l'éternuement. */
+export function secousseA(plan: PlanDeTrappe, t: number): boolean {
+  const tf = plan.temps.feinte;
+  if (!tf || !plan.feinte) return false;
+  if (plan.feinte.quoi === "faux-vert") return t >= tf.de + 1_300 && t < tf.de + 1_650;
+  if (plan.feinte.quoi === "eternue") return t >= tf.de + 1_100 && t < tf.de + 1_450;
+  return false;
 }
 
 export interface Pose {
@@ -694,11 +1052,101 @@ function positionLibre(f: FigureDeTrappe, t: number, plan: PlanDeTrappe): Point 
 }
 
 /**
+ * Où la figure VEUT être : sa position libre, et ce que la scène lui fait —
+ * la foule qui serre les rangs pendant la ruée, qui glisse vers la charnière
+ * quand la bonne trappe hésite. C'est la cible du ressort de la bousculade.
+ */
+function voulue(f: FigureDeTrappe, t: number, plan: PlanDeTrappe): Point & { s: number } {
+  const ici = positionLibre(f, t, plan);
+  if (f.caseFinale === null || !f.juste || f.resquille) return ici;
+  const rect = plan.geometrie.cases[f.caseFinale]?.plancher;
+  if (!rect) return ici;
+  const tf = plan.temps.feinte;
+  if (plan.feinte?.quoi === "hesite" && tf && t >= tf.de + 250 && t < tf.de + 1_500) {
+    return { ...ici, y: rect.y + rect.h - plan.diametre * 0.55 };
+  }
+  const ruee = plan.temps.ruee;
+  if (ruee && plan.figures.some((x) => x.resquille) && t >= ruee.de && t < ruee.ejection + 500) {
+    const c = centreDe(rect);
+    return { ...ici, x: ici.x + (c.x - ici.x) * 0.35, y: ici.y + (c.y + rect.h * 0.12 - ici.y) * 0.35 };
+  }
+  return ici;
+}
+
+/**
+ * La peur du moment, pour tous : sa trappe va s'ouvrir, la ruée la menace, la
+ * bonne case hésite, le faux vert est démasqué, la lumière s'éteint, on
+ * éternue. La figure tremble un peu.
+ */
+function panique(f: FigureDeTrappe, t: number, plan: PlanDeTrappe): boolean {
+  if (f.caseFinale === null || (f.tChute !== null && t >= f.tChute)) return false;
+  const o = plan.cases[f.caseFinale]?.ouverture;
+  if (!f.juste && !f.resquille && o != null && t >= o - 500 && t < o) return true;
+  const ruee = plan.temps.ruee;
+  if (ruee && !f.juste && !f.resquille && o != null && t >= ruee.de && t < o) return true;
+  const tf = plan.temps.feinte;
+  if (!tf || !plan.feinte) return false;
+  const F = tf.de;
+  switch (plan.feinte.quoi) {
+    case "hesite":
+      return f.juste && t >= F + 200 && t < F + 1_500;
+    case "faux-vert":
+      return f.caseFinale === plan.feinte.cible && t >= F + 1_300 && t < tf.a + 150;
+    case "coupure":
+      return t >= F + 150 && t < F + 2_400;
+    case "eternue":
+      return t >= F + 1_100 && t < F + 1_700;
+    default:
+      return false;
+  }
+}
+
+/** Les petits mouvements par-dessus la position : la joie, la danse, la peur, le souffle. */
+function agitation(f: FigureDeTrappe, t: number, plan: PlanDeTrappe): { dx: number; dy: number } {
+  const D = plan.diametre;
+  let dx = 0;
+  let dy = 0;
+  // La peur : dernière vie, de l'annonce au vert — ou à la chute.
+  if (f.stress && t >= plan.temps.annonce && t < plan.temps.verdict) dx += 0.06 * D * Math.sin(t / 22 + f.phase);
+  if (panique(f, t, plan)) {
+    dx += Math.sin(t * 0.09 + f.phase * 7) * D * 0.07;
+    dy += Math.cos(t * 0.13 + f.phase * 5) * D * 0.05;
+  }
+  // Le saut de joie, au vert — et au faux vert, pour rien.
+  if (f.juste && !f.resquille) {
+    const saut = plan.temps.verdict + f.delai * 160;
+    if (t >= saut && t < saut + 420) dy -= 0.6 * D * Math.sin((Math.PI * (t - saut)) / 420);
+  }
+  const tf = plan.temps.feinte;
+  if (tf && plan.feinte) {
+    const F = tf.de;
+    if (plan.feinte.quoi === "faux-vert" && f.caseFinale === plan.feinte.cible) {
+      const saut = F + 150 + f.delai * 150;
+      const p = (t - saut) / 380;
+      if (p >= 0 && p < 3 && t < F + 1_300) dy -= 0.6 * D * Math.abs(Math.sin(Math.PI * p)) * (1 - p / 3.4);
+    }
+    // La musique d'attente : toute la salle se dandine, en rythme.
+    if (plan.feinte.quoi === "attente" && f.caseFinale !== null && t >= F + 100 && t < F + 2_700) {
+      const b = Math.sin((t - F) * 0.0075);
+      dx += b * D * 0.22;
+      dy -= Math.abs(b) * D * 0.11;
+    }
+  }
+  // Une figure posée respire un peu ; celle qui attend sa case aussi.
+  dy += 0.05 * D * Math.sin(t / 380 + f.phase);
+  return { dx, dy };
+}
+
+/**
  * Où est la figure à l'instant t, et sous quelle forme. Pur : la scène se
  * redessine depuis n'importe quel instant, et un onglet qui revient d'un gel
  * claque sur la bonne image.
+ *
+ * `foule` : la bousculade calculée d'avance (`simulerFoule`). Sans elle, les
+ * figures vont droit à leur place, ce qui suffit aux tests et au mouvement
+ * réduit.
  */
-export function poseA(f: FigureDeTrappe, t: number, plan: PlanDeTrappe): Pose {
+export function poseA(f: FigureDeTrappe, t: number, plan: PlanDeTrappe, foule?: Foule): Pose {
   const D = plan.diametre;
   const maison = f.maison;
   const echelleMaison = maison.taille / D;
@@ -708,12 +1156,17 @@ export function poseA(f: FigureDeTrappe, t: number, plan: PlanDeTrappe): Pose {
   const dernierClic = [...f.clics].reverse().find((c) => c.t <= t);
   const onde = dernierClic && t - dernierClic.t < 420 ? (t - dernierClic.t) / 420 : null;
   const eteinte = f.caseFinale === null && t >= FIN_DU_REJEU_MS;
+  const libre = (u: number) => {
+    const v = voulue(f, u, plan);
+    const p = foule ? dansLaFoule(foule, f.username, u) : null;
+    return p ? { ...p, s: v.s } : v;
+  };
 
   // La chute.
   if (f.tChute !== null && t >= f.tChute) {
     const p = Math.min(1, (t - f.tChute) / CHUTE_MS);
     if (p >= 1) return { ...cache, eteinte };
-    const depart = positionLibre(f, f.tChute, plan);
+    const depart = libre(f.tChute);
     const ep = accelere(p);
     if (f.caseFinale === null) {
       return { x: depart.x, y: depart.y + 1.5 * D * ep, s: 1 - 0.5 * ep, a: 1 - p, rot: 0, eteinte, onde: null };
@@ -738,31 +1191,28 @@ export function poseA(f: FigureDeTrappe, t: number, plan: PlanDeTrappe): Pose {
   if (f.tRetour !== null && t >= f.tRetour) {
     const p = (t - f.tRetour) / RETOUR_MS;
     if (p >= 1) return cache;
-    const depart = f.orateur ? { x: tribune.x, y: tribune.y, s: echelleTribune } : positionLibre(f, f.tRetour, plan);
+    const depart = f.orateur ? { x: tribune.x, y: tribune.y, s: echelleTribune } : libre(f.tRetour);
     const pos = versLeLong(depart, maison, p, 0.15 * f.sens);
     return { ...pos, s: depart.s + (echelleMaison - depart.s) * doux(p), a: 1, rot: 0, eteinte: false, onde: null };
   }
 
-  const ici = positionLibre(f, t, plan);
+  const ici = libre(t);
   let { x, y } = ici;
   let s = ici.s;
 
-  // L'orateur va à sa place, dans la carte du mot de la fin, grandit, et parle.
+  // L'orateur va au milieu, grandit, et parle — en sautillant un peu.
   if (f.orateur && plan.temps.mot && t >= plan.temps.mot.de - 600) {
     const p = Math.min(1, (t - (plan.temps.mot.de - 600)) / 600);
     const pos = versLeLong(ici, tribune, p, 0);
-    return { ...pos, s: 1 + (echelleTribune - 1) * doux(p), a: 1, rot: 0, eteinte: false, onde: null };
+    const parle = p >= 1 ? Math.abs(Math.sin(t * 0.018)) * D * 0.12 : 0;
+    return { x: pos.x, y: pos.y - parle, s: 1 + (echelleTribune - 1) * doux(p), a: 1, rot: 0, eteinte: false, onde: null };
   }
 
-  // La peur : dernière vie, de l'annonce au vert — ou à la chute.
-  if (f.stress && t >= plan.temps.annonce && t < plan.temps.verdict) x += 0.06 * D * Math.sin(t / 22 + f.phase);
-  // Le saut de joie, au vert.
-  if (f.juste) {
-    const saut = plan.temps.verdict + f.delai * 160;
-    if (t >= saut && t < saut + 420) y -= 0.6 * D * Math.sin((Math.PI * (t - saut)) / 420);
-  }
-  // Une figure posée respire un peu ; celle qui attend sa case aussi.
-  y += 0.05 * D * Math.sin(t / 380 + f.phase);
+  const { dx, dy } = agitation(f, t, plan);
+  x += dx;
+  y += dy;
+  // Le clic (ou Ⓐ) : la boule s'écrase une fraction de seconde.
+  if (dernierClic && t - dernierClic.t < 160) s *= 1 - 0.18 * Math.sin((Math.PI * (t - dernierClic.t)) / 160);
   if (eteinte) s *= 0.92;
 
   return { x, y, s, a: eteinte ? 0.55 : 1, rot: 0, eteinte, onde };
@@ -796,4 +1246,242 @@ export function maSelectionA(plan: PlanDeTrappe, t: number): { survol: number | 
     return { survol: null, focus, choisie };
   }
   return { survol: visee, focus: null, choisie };
+}
+
+/* ---------------------------------------------------------------------------
+   LE REGARD — les yeux suivent ce qui se passe
+   --------------------------------------------------------------------------- */
+
+/** Le centre des propositions : là où l'annonce et les feintes se jouent. */
+function centreDeLaScene(plan: PlanDeTrappe): Point {
+  const cases = plan.geometrie.cases.map((c) => c.plancher);
+  if (cases.length === 0) return { x: 0, y: 0 };
+  const x0 = Math.min(...cases.map((r) => r.x));
+  const x1 = Math.max(...cases.map((r) => r.x + r.w));
+  const y0 = Math.min(...cases.map((r) => r.y));
+  const y1 = Math.max(...cases.map((r) => r.y + r.h));
+  return { x: (x0 + x1) / 2, y: (y0 + y1) / 2 };
+}
+
+/**
+ * Où regarde la figure, en direction unitaire : pendant le mot de la fin,
+ * vers qui parle — qui parle regarde la salle ; au vert, vers la bonne case ;
+ * pendant la ruée, vers ce qui se joue ; pendant l'annonce et les feintes, au
+ * milieu ; en courant, devant elle ; sinon, un peu partout.
+ */
+export function regardA(f: FigureDeTrappe, t: number, plan: PlanDeTrappe, ici: Point, avant: Point): Point {
+  const vers = (c: Point) => {
+    const dx = c.x - ici.x;
+    const dy = c.y - ici.y;
+    const d = Math.hypot(dx, dy) || 1;
+    return { x: dx / d, y: dy / d };
+  };
+  if (f.tChute !== null && t >= f.tChute) return { x: 0, y: -1 };
+  const vx = ici.x - avant.x;
+  const vy = ici.y - avant.y;
+  const vite = Math.hypot(vx, vy);
+  if (vite > plan.diametre * 0.08) return { x: vx / vite, y: vy / vite };
+  const mot = plan.temps.mot;
+  const orateur = plan.figures.find((x) => x.orateur);
+  if (mot && orateur && t >= mot.de - 300 && t < mot.a) {
+    return f.orateur ? { x: 0, y: 0.3 } : vers(plan.geometrie.orateur);
+  }
+  const bonne = plan.cases.findIndex((c) => c.juste);
+  const centreBonne = bonne >= 0 && plan.geometrie.cases[bonne] ? centreDe(plan.geometrie.cases[bonne].plancher) : centreDeLaScene(plan);
+  if (t >= plan.temps.verdict) return f.juste && !f.resquille ? { x: 0, y: 0.3 } : vers(centreBonne);
+  const ruee = plan.temps.ruee;
+  if (ruee && t >= ruee.de && f.caseFinale !== null && plan.figures.some((x) => x.resquille)) {
+    const caseRuee = plan.figures.find((x) => x.resquille)?.caseFinale ?? null;
+    const autre = f.juste && caseRuee !== null && plan.geometrie.cases[caseRuee] ? centreDe(plan.geometrie.cases[caseRuee].plancher) : centreBonne;
+    return vers(autre);
+  }
+  const tf = plan.temps.feinte;
+  if (tf && plan.feinte && t >= tf.de && t < tf.a) {
+    if (plan.feinte.quoi === "faux-vert" && plan.feinte.cible !== null && plan.geometrie.cases[plan.feinte.cible]) {
+      return vers(centreDe(plan.geometrie.cases[plan.feinte.cible].plancher));
+    }
+    if (plan.feinte.quoi === "hesite") return vers(centreBonne);
+    if (plan.feinte.quoi === "generique") return { x: 0, y: -1 };
+    if (plan.feinte.quoi === "coupure") return vers(torcheA(plan, t));
+    return vers(centreDeLaScene(plan));
+  }
+  if (t >= plan.temps.annonce && t < plan.temps.trappes) return vers(centreDeLaScene(plan));
+  const angle = f.phase * 3 + Math.floor(t / 1_400 + f.phase) * 2.4;
+  return { x: Math.cos(angle) * 0.7, y: Math.sin(angle) * 0.5 };
+}
+
+/**
+ * La lampe torche de la coupure de courant : elle cherche de case en case, et
+ * finit sur la case visée.
+ */
+export function torcheA(plan: PlanDeTrappe, t: number): Point {
+  const cases = plan.geometrie.cases.map((c) => centreDe(c.plancher));
+  if (cases.length === 0) return { x: 0, y: 0 };
+  const cible = plan.feinte?.cible ?? 0;
+  const etapes = [cases[0], cases[cases.length - 1], cases[Math.min(2, cases.length - 1)], cases[cible] ?? cases[0]];
+  const F = plan.temps.feinte?.de ?? 0;
+  const k = (t - F - 300) / 450;
+  if (k <= 0) return etapes[0];
+  if (k >= etapes.length - 1) return etapes[etapes.length - 1];
+  const i = Math.floor(k);
+  const p = doux(k - i);
+  return { x: etapes[i].x + (etapes[i + 1].x - etapes[i].x) * p, y: etapes[i].y + (etapes[i + 1].y - etapes[i].y) * p };
+}
+
+/* ---------------------------------------------------------------------------
+   LA BOUSCULADE — une petite simulation, calculée d'avance
+   --------------------------------------------------------------------------- */
+
+/**
+ * Les positions de chaque figure, image par image, d'un bout à l'autre de la
+ * scène : un ressort vers là où elle veut être, des chocs entre figures d'une
+ * même case, les murs du plancher, et des coups d'épaule au hasard quand on
+ * est serré.
+ *
+ * CALCULÉE D'AVANCE, À PAS FIXE, DEPUIS LA GRAINE : la scène reste pure — on
+ * la redessine depuis n'importe quel instant —, et tous les écrans voient la
+ * même cohue, à leur échelle.
+ */
+export interface Foule {
+  /** Le pas, en millisecondes. */
+  pasMs: number;
+  images: number;
+  /** x puis y de chaque figure, image après image. */
+  positions: Float32Array;
+  rang: Map<string, number>;
+}
+
+const PAS_DE_FOULE_MS = 1_000 / 60;
+
+export function simulerFoule(plan: PlanDeTrappe): Foule {
+  const n = plan.figures.length;
+  const D = plan.diametre;
+  const images = Math.ceil(plan.temps.fin / PAS_DE_FOULE_MS) + 2;
+  const positions = new Float32Array(images * n * 2);
+  const rang = new Map(plan.figures.map((f, i) => [f.username, i]));
+  const X = new Float32Array(n);
+  const Y = new Float32Array(n);
+  const VX = new Float32Array(n);
+  const VY = new Float32Array(n);
+  const AX = new Float32Array(n);
+  const AY = new Float32Array(n);
+  const serre = new Uint8Array(n);
+  const actif = new Uint8Array(n);
+  const h = 1 / 60;
+  const raideur = 260;
+  const amorti = 29;
+  const contact = D * 0.92;
+  const coup = D / 20;
+  const r = tirage(hacher(`${plan.cases.map((c) => c.label).sort().join("|")}|foule`));
+  plan.figures.forEach((f, i) => {
+    X[i] = f.maison.x;
+    Y[i] = f.maison.y;
+  });
+  const tf = plan.temps.feinte;
+  const eternue = plan.feinte?.quoi === "eternue" && tf ? tf.de + 1_100 : null;
+  const centre = centreDeLaScene(plan);
+  const parCase: number[][] = plan.cases.map(() => []);
+
+  for (let k = 0; k < images; k++) {
+    const t = k * PAS_DE_FOULE_MS;
+    for (const g of parCase) g.length = 0;
+    plan.figures.forEach((f, i) => {
+      actif[i] = 0;
+      if (f.tChute !== null && t >= f.tChute) return;
+      const v = voulue(f, t, plan);
+      AX[i] = X[i];
+      AY[i] = Y[i];
+      VX[i] += (raideur * (v.x - X[i]) - amorti * VX[i]) * h;
+      VY[i] += (raideur * (v.y - Y[i]) - amorti * VY[i]) * h;
+      X[i] += VX[i] * h;
+      Y[i] += VY[i] * h;
+      actif[i] = 1;
+      // Dans sa case : posée, ou presque arrivée, et pas encore repartie.
+      const etape = [...f.etapes].reverse().find((e) => e.t - e.mv * 0.45 <= t);
+      const dansSaCase = etape?.cible.quoi === "case" && (f.tRetour === null || t < f.tRetour) && !(f.orateur && plan.temps.mot && t >= plan.temps.mot.de - 600);
+      if (dansSaCase && etape.cible.quoi === "case") parCase[etape.cible.case]?.push(i);
+    });
+    parCase.forEach((g, c) => {
+      const m = g.length;
+      if (m === 0) return;
+      const rect = plan.geometrie.cases[c]?.plancher;
+      for (let passe = 0; passe < 3; passe++) {
+        for (let a = 0; a < m; a++) {
+          const ia = g[a];
+          for (let b = a + 1; b < m; b++) {
+            const ib = g[b];
+            let dx = X[ib] - X[ia];
+            let dy = Y[ib] - Y[ia];
+            let d2 = dx * dx + dy * dy;
+            if (d2 >= contact * contact) continue;
+            if (d2 < 1e-6) {
+              dx = r() - 0.5;
+              dy = r() - 0.5;
+              d2 = dx * dx + dy * dy;
+            }
+            const d = Math.sqrt(d2);
+            const o = (contact - d) / 2;
+            const nx = dx / d;
+            const ny = dy / d;
+            X[ia] -= nx * o;
+            Y[ia] -= ny * o;
+            X[ib] += nx * o;
+            Y[ib] += ny * o;
+            if (passe === 0) {
+              serre[ia] = 1;
+              serre[ib] = 1;
+            }
+          }
+        }
+        if (rect) {
+          const rayon = D / 2;
+          for (const i of g) {
+            X[i] = Math.max(rect.x + rayon, Math.min(rect.x + rect.w - rayon, X[i]));
+            Y[i] = Math.max(rect.y + rayon, Math.min(rect.y + rect.h - rayon, Y[i]));
+          }
+        }
+      }
+    });
+    for (let i = 0; i < n; i++) {
+      if (actif[i]) {
+        VX[i] = ((X[i] - AX[i]) / h) * 0.96;
+        VY[i] = ((Y[i] - AY[i]) / h) * 0.96;
+        // Un coup d'épaule, de temps en temps, quand on est serré.
+        if (serre[i] && r() < 0.04) {
+          const angle = r() * Math.PI * 2;
+          const force = (80 + r() * 160) * coup;
+          VX[i] += Math.cos(angle) * force;
+          VY[i] += Math.sin(angle) * force;
+        }
+        // L'éternuement souffle toute la salle vers les murs.
+        if (eternue !== null && t >= eternue && t < eternue + PAS_DE_FOULE_MS) {
+          const dx = X[i] - centre.x;
+          const dy = Y[i] - centre.y;
+          const d = Math.hypot(dx, dy) || 1;
+          VX[i] += (dx / d) * 1_100 * coup;
+          VY[i] += (dy / d) * 700 * coup;
+        }
+      }
+      serre[i] = 0;
+      positions[(k * n + i) * 2] = X[i];
+      positions[(k * n + i) * 2 + 1] = Y[i];
+    }
+  }
+  return { pasMs: PAS_DE_FOULE_MS, images, positions, rang };
+}
+
+/** La position d'une figure dans la foule à l'instant t, entre deux images. */
+export function dansLaFoule(foule: Foule, username: string, t: number): Point | null {
+  const i = foule.rang.get(username);
+  if (i === undefined) return null;
+  const n = foule.rang.size;
+  const f = Math.max(0, Math.min(foule.images - 1.001, t / foule.pasMs));
+  const a = Math.floor(f);
+  const k = f - a;
+  const o = (a * n + i) * 2;
+  const o2 = o + n * 2;
+  return {
+    x: foule.positions[o] + (foule.positions[o2] - foule.positions[o]) * k,
+    y: foule.positions[o + 1] + (foule.positions[o2 + 1] - foule.positions[o + 1]) * k,
+  };
 }

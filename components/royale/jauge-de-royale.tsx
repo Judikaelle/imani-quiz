@@ -8,11 +8,12 @@
  * trappe la porte aussi, à la même place, avec ses comptes d'avant puis
  * d'après le tour.
  */
-export function JaugeDeRoyale({ enLice, mesVies }: { enLice: number; mesVies: number }) {
+export function JaugeDeRoyale({ enLice, mesVies, texte }: { enLice: number; mesVies: number; texte?: string }) {
   return (
     <span className="flex items-center gap-3 text-xs font-black">
-      <span data-en-lice={enLice}>
-        {enLice} en lice
+      {/* La trappe y écrit, au vert, qui reste debout et qui sort. */}
+      <span data-en-lice={enLice} data-entete-de-trappe={texte ? "" : undefined}>
+        {texte ?? `${enLice} en lice`}
       </span>
       <span
         aria-label={`Il te reste ${mesVies} vie${mesVies > 1 ? "s" : ""}`}
