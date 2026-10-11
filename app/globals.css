@@ -1624,13 +1624,26 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 /* Un petit autocollant, collé sur une carte, une tuile ou une ligne : le
    vinyle et les reflets du grand sticker (candy-sticker-peau, sticker--*),
    à la taille d'une étiquette. Déclaré après eux pour en ajuster le contour. */
-/* La place de l'autocollant sur son support — son inclinaison, et son
-   arrivée. La peau (ci-dessous) est dans un bouton qui se décolle : les
-   séparer laisse le décollement travailler dans une boîte droite. */
+/* La place de l'autocollant sur son support — son inclinaison, sa taille et
+   son arrivée. La peau (ci-dessous) est dans un bouton qui se décolle : les
+   séparer laisse le décollement travailler dans une boîte droite.
+
+   ELLE EST CENTRÉE DANS UN CRÉNEAU que sa carte lui réserve, et ne déborde
+   plus sur ce qu'il y a autour (11 octobre 2026, Pierre : « les stickers
+   cachent beaucoup trop d'information ») : le compte d'une tuile, la ligne
+   du dessus, le haut des propositions. Le créneau tient la place dès que la
+   carte sait qu'elle aura un autocollant — rien ne saute quand il arrive. */
+.multi-autocollant__creneau {
+  position: relative;
+  flex-shrink: 0;
+  align-self: stretch;
+}
 .multi-autocollant__place {
   position: absolute;
+  left: 50%;
+  top: 50%;
   z-index: 3;
-  transform: rotate(var(--penche, -6deg));
+  transform: translate(-50%, -50%) rotate(var(--penche, -6deg)) scale(var(--echelle, 1));
   animation: multi-colle 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) both;
 }
 .multi-autocollant {
@@ -1657,7 +1670,7 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 }
 @keyframes multi-colle {
   from {
-    transform: rotate(-20deg) scale(1.8);
+    transform: translate(-50%, -50%) rotate(-20deg) scale(calc(var(--echelle, 1) * 1.8));
     opacity: 0;
   }
 }

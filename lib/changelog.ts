@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.55.5",
+    date: "2026-10-11",
+    heure: "09:40",
+    pousseur: "Pierre",
+    title: "Les autocollants ne cachent plus rien",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Au projecteur du Multijoueur, les autocollants se rangent en pile en haut de l’écran** quand leur carte s’en va, entre les boutons des coins. Ils restaient à l’endroit où leur carte les avait laissés, et se posaient sur l’écran suivant — le podium, l’en-tête du classement, la colonne des points. Ils restent jusqu’à ce qu’on les décolle, le dernier sur le dessus, avec leur nombre à côté.",
+      },
+      {
+        kind: "correctif",
+        text: "**Collé sur sa carte, un autocollant a désormais sa place à lui**, à côté de ce qu’elle dit&nbsp;: à droite de l’énoncé, au bout des figures d’une tuile, à côté du nom d’une vedette, dans la ligne du classement. Il couvrait le compte d’une tuile, le haut des propositions ou la ligne du dessus.",
+      },
+    ],
+  },
+  {
     version: "0.55.4",
     date: "2026-10-10",
     heure: "18:45",
