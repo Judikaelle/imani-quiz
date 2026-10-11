@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { avatarEmoji } from "@/lib/duel/avatars";
@@ -135,10 +135,14 @@ export function RevealMulti({
         </button>
       </div>
 
-      <div className="candy-card relative mb-6 px-8 py-6">
-        <p className="break-words text-xl font-extrabold leading-snug sm:text-2xl">{ligne.question.question}</p>
-        {histoire.surEnonce && elapsed >= frise.verdict + 500 && (
-          <Autocollant id={`${ligne.question.id}:enonce:${histoire.surEnonce.titre}`} a={histoire.surEnonce} style={{ right: "-0.5rem", bottom: "-1.4rem", ["--penche" as string]: "5deg" }} />
+      <div className="candy-card relative mb-6 flex items-center gap-4 px-8 py-6">
+        <p className="min-w-0 flex-1 break-words text-xl font-extrabold leading-snug sm:text-2xl">{ligne.question.question}</p>
+        {histoire.surEnonce && (
+          <Creneau largeur="9.5rem">
+            {elapsed >= frise.verdict + 500 && (
+              <Autocollant id={`${ligne.question.id}:enonce:${histoire.surEnonce.titre}`} a={histoire.surEnonce} penche="5deg" echelle={0.8} />
+            )}
+          </Creneau>
         )}
       </div>
 
@@ -241,13 +245,17 @@ export function RevealMulti({
  *
  * Il se décolle à la souris, et ne s'en va que comme ça : quand ce sur quoi
  * il est collé quitte l'écran (la scène change, la question passe), il s'en
- * détache et reste posé à sa place, sur la planche (lib/stickers/planche.ts).
+ * détache et va se ranger dans la pile, en haut de l'écran
+ * (lib/stickers/planche.ts).
+ *
+ * Il se pose au centre du créneau que sa carte lui réserve (voir Creneau),
+ * à la taille `echelle` : il ne recouvre plus rien d'autre.
  *
  * `id` le suit de scène en scène : décollé ou détaché, il n'est plus repeint
  * ici — sans quoi un écran qui redessine la scène le ressusciterait, ou le
  * doublerait.
  */
-function Autocollant({ id, a, style }: { id: string; a: DonneesDAutocollant; style?: CSSProperties }) {
+function Autocollant({ id, a, penche, echelle }: { id: string; a: DonneesDAutocollant; penche: string; echelle: number }) {
   const parti = useConnu(id);
   if (parti) return null;
   const vinyle = REGLAGE_ACTIF.stickers.vinyle;
@@ -268,9 +276,8 @@ function Autocollant({ id, a, style }: { id: string; a: DonneesDAutocollant; sty
     </span>
   );
   // Détaché, il garde son inclinaison : c'est la place, et non la peau, qui la portait.
-  const penche = (style as Record<string, string> | undefined)?.["--penche"] ?? "-6deg";
   return (
-    <span className="multi-autocollant__place" style={style}>
+    <span className="multi-autocollant__place" style={{ ["--penche" as string]: penche, ["--echelle" as string]: echelle }}>
       <Pelable
         libelle={a.titre}
         dos={vinyle === "transparent" ? "envers" : "papier"}
@@ -279,6 +286,19 @@ function Autocollant({ id, a, style }: { id: string; a: DonneesDAutocollant; sty
       >
         {peau}
       </Pelable>
+    </span>
+  );
+}
+
+/**
+ * La place qu'une carte réserve à son autocollant, à côté de ce qu'elle dit
+ * et non par-dessus. Posée dès que la carte sait qu'elle en aura un : il y
+ * arrive plus tard, et rien ne bouge quand il arrive.
+ */
+function Creneau({ largeur, children }: { largeur: string; children: ReactNode }) {
+  return (
+    <span className="multi-autocollant__creneau" style={{ width: largeur }} data-creneau="">
+      {children}
     </span>
   );
 }
@@ -352,7 +372,8 @@ function SceneTuiles({
                 <span className="break-words text-lg font-black">{tuile}</span>
                 <span className="font-mono text-xs text-muted-foreground">{elapsed >= debut + ordre.length * CHUTE_PAR_FIGURE_MS ? ici.length : ""}</span>
               </div>
-              <div className="mt-3 flex min-h-12 flex-wrap gap-3">
+              <div className="mt-3 flex gap-3">
+              <div className="flex min-h-12 min-w-0 flex-1 flex-wrap gap-3">
                 {ici.map((u) =>
                   elapsed >= debut + ordre.indexOf(u) * CHUTE_PAR_FIGURE_MS ? (
                     <span key={u} className="multi-jeton flex flex-col items-center gap-1" data-joueur={u}>
@@ -367,9 +388,14 @@ function SceneTuiles({
                   ) : null,
                 )}
               </div>
-              {troupeau?.choice === tuile && elapsed >= verdict + 500 && (
-                <Autocollant id={`${ligne.question.id}:troupeau:${troupeau.sticker.titre}`} a={troupeau.sticker} style={{ right: "-0.4rem", top: "-1rem", ["--penche" as string]: "7deg" }} />
+              {troupeau?.choice === tuile && (
+                <Creneau largeur="9rem">
+                  {elapsed >= verdict + 500 && (
+                    <Autocollant id={`${ligne.question.id}:troupeau:${troupeau.sticker.titre}`} a={troupeau.sticker} penche="7deg" echelle={0.75} />
+                  )}
+                </Creneau>
               )}
+              </div>
             </div>
           );
         })}
@@ -425,7 +451,12 @@ function SceneVedettes({
             >
               <div className="flex items-center gap-3">
                 <Figure avatar={avatarDe(v.username)} taille="size-14 text-3xl" />
-                <span className="text-xl font-black">{playerName(v.username)}</span>
+                <span className="min-w-0 flex-1 truncate text-xl font-black">{playerName(v.username)}</span>
+                <Creneau largeur="10.5rem">
+                  {elapsed >= t + 600 && (
+                    <Autocollant id={`${ligne.question.id}:vedette-${k}:${v.sticker.titre}`} a={v.sticker} penche={k % 2 ? "-6deg" : "7deg"} echelle={0.7} />
+                  )}
+                </Creneau>
               </div>
               <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-foreground/5 px-4 py-2.5 font-bold">
                 <span className="break-words">
@@ -443,9 +474,6 @@ function SceneVedettes({
                 {signe(ligne.points[v.username] ?? 0)}
                 {ligne.vitesse === v.username ? " ⚡" : ""}
               </p>
-              {elapsed >= t + 600 && (
-                <Autocollant id={`${ligne.question.id}:vedette-${k}:${v.sticker.titre}`} a={v.sticker} style={{ right: "-0.6rem", top: "-1.1rem", ["--penche" as string]: k % 2 ? "-6deg" : "7deg" }} />
-              )}
             </div>
           );
         })}
@@ -585,12 +613,23 @@ function SceneTableau({
             >
               <span className="font-mono font-black text-muted-foreground">{rang}</span>
               <Figure avatar={avatarDe(l.username)} taille="size-9 text-lg" />
-              <span className="truncate font-black">
-                {playerName(l.username)}
-                {partis.includes(l.username) && <span className="ml-2 text-xs font-normal text-muted-foreground">(a quitté)</span>}
-                {apres && bouge !== 0 && (
-                  <span className="ml-2 text-xs" style={{ color: bouge > 0 ? "var(--candy-win)" : "var(--candy-lose)" }}>
-                    {bouge > 0 ? `▲${bouge}` : `▼${-bouge}`}
+              <span className="flex min-w-0 items-center gap-2 self-stretch">
+                <span className="min-w-0 truncate font-black">
+                  {playerName(l.username)}
+                  {partis.includes(l.username) && <span className="ml-2 text-xs font-normal text-muted-foreground">(a quitté)</span>}
+                  {apres && bouge !== 0 && (
+                    <span className="ml-2 text-xs" style={{ color: bouge > 0 ? "var(--candy-win)" : "var(--candy-lose)" }}>
+                      {bouge > 0 ? `▲${bouge}` : `▼${-bouge}`}
+                    </span>
+                  )}
+                </span>
+                {mouvements.sticker?.username === l.username && (
+                  <span className="ml-auto flex self-stretch">
+                    <Creneau largeur="8rem">
+                      {elapsed >= stickerDuTableau && (
+                        <Autocollant id={`${questionId}:tableau:${mouvements.sticker.titre}`} a={mouvements.sticker} penche="-5deg" echelle={0.55} />
+                      )}
+                    </Creneau>
                   </span>
                 )}
               </span>
@@ -604,9 +643,6 @@ function SceneTableau({
                 {signe(gain)}
               </span>
               <span className="text-right font-mono text-lg font-black">{apres ? l.apres : l.avant}</span>
-              {mouvements.sticker?.username === l.username && elapsed >= stickerDuTableau && (
-                <Autocollant id={`${questionId}:tableau:${mouvements.sticker.titre}`} a={mouvements.sticker} style={{ left: "min(45%, 18rem)", top: "-0.9rem", ["--penche" as string]: "-5deg" }} />
-              )}
             </li>
           );
         })}
