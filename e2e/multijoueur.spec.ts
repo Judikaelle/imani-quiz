@@ -95,10 +95,28 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
   // défaut : le projecteur enchaînait déjà tout seul, elle sert à le couper.
   await expect(a.getByRole("button", { name: "Auto" })).toHaveAttribute("aria-pressed", "true");
 
+  // La première question a toujours son sticker : une hécatombe, un carton
+  // plein ou un éclair. Il colle à sa carte, dans la place qu'elle lui garde.
+  await expect(a.locator("[data-reveal-multi] [data-creneau] [data-sticker]").first()).toBeVisible({ timeout: 20_000 });
+
   // L'hôte avance, et les deux écrans suivent.
   await a.getByRole("button", { name: "Question suivante" }).click();
   await expect(a.getByText("Question 2/5")).toBeVisible({ timeout: 20_000 });
   await expect(b.getByText("Question 2/5")).toBeVisible({ timeout: 20_000 });
+
+  // Sa carte partie, il reste — mais rangé en pile dans la barre du haut, où
+  // il ne cache rien. Il restait à sa place et se posait sur l'écran suivant :
+  // le podium, l'en-tête du classement, la colonne des points (11 octobre
+  // 2026). La barre et ses boutons tiennent dans les 64 premiers pixels.
+  const pile = a.locator("[data-planche] [data-sticker]");
+  await expect(pile.first()).toBeAttached({ timeout: 10_000 });
+  await expect(async () => {
+    for (const sticker of await pile.all()) {
+      const boite = (await sticker.boundingBox())!;
+      expect(boite.y).toBeGreaterThanOrEqual(0);
+      expect(boite.y + boite.height).toBeLessThanOrEqual(64);
+    }
+  }).toPass({ timeout: 5_000 });
 
   // Passer au classement ne vaut que pour soi : l'hôte reste au projecteur.
   await b.getByRole("button", { name: "Passer au classement" }).click();

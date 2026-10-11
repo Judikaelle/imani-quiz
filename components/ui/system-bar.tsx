@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { quitterPartieAction } from "@/app/multi/actions";
 import { quitterPartieMatchAction } from "@/app/multi/match/actions";
@@ -23,6 +23,11 @@ import { toggleFullscreen, useIsFullscreen } from "@/lib/fullscreen";
  *
  * Le retour remplace les liens « ← Menu » que chaque page posait à sa façon,
  * avec un libellé et une position qui changeaient d'un écran à l'autre.
+ *
+ * Entre les deux coins du haut, la bande libre accueille la pile des
+ * stickers détachés (components/stickers/planche.tsx) : la barre la mesure
+ * et la publie sur la racine, `--barre-gauche` et `--barre-droite`, en
+ * pixels depuis chaque bord.
  */
 const BOUTON =
   "flex size-10 items-center justify-center rounded-xl border-[3px] border-border bg-card text-muted-foreground transition-colors hover:border-foreground/35 hover:text-foreground";
@@ -56,6 +61,8 @@ export function SystemBar() {
   const confirmation = useRef<HTMLDivElement>(null);
   usePiegeAFocus(confirmation, aConfirmer !== null);
   const adjustId = useId();
+  const coinGauche = useRef<HTMLElement>(null);
+  const coinDroit = useRef<HTMLDivElement>(null);
   // Le niveau d'avant la coupure, pour que rétablir le son rende celui qu'on
   // avait choisi et non une valeur arbitraire.
   const avantCoupure = useRef(master > 0 ? master : 0.7);
@@ -118,6 +125,31 @@ export function SystemBar() {
     [adjustId],
   );
 
+  // La bande libre entre les deux coins, pour la pile des stickers. Remesurée
+  // quand un coin change de largeur — le retour qui apparaît, un bouton de
+  // plus — et quand la fenêtre change.
+  const avecRetour = retour !== null;
+  const avecMenu = boutons?.menu ?? false;
+  useLayoutEffect(() => {
+    const racine = document.documentElement;
+    const mesurer = () => {
+      const largeur = racine.clientWidth;
+      const gauche = coinGauche.current?.getBoundingClientRect();
+      const droite = coinDroit.current?.getBoundingClientRect();
+      racine.style.setProperty("--barre-gauche", `${Math.round((gauche ? gauche.right : 16) + 8)}px`);
+      racine.style.setProperty("--barre-droite", `${Math.round((droite ? largeur - droite.left : 16) + 8)}px`);
+    };
+    mesurer();
+    const observateur = new ResizeObserver(mesurer);
+    if (coinGauche.current) observateur.observe(coinGauche.current);
+    if (coinDroit.current) observateur.observe(coinDroit.current);
+    window.addEventListener("resize", mesurer);
+    return () => {
+      observateur.disconnect();
+      window.removeEventListener("resize", mesurer);
+    };
+  }, [avecMenu, avecRetour]);
+
   return (
     <>
       {/* Le menu d'abord, le retour à sa droite : le premier est le point de
@@ -125,7 +157,7 @@ export function SystemBar() {
           retour disparaît — on ne recule pas d'un clic distrait — mais le menu
           reste, et demande confirmation. */}
       {boutons && (
-        <nav aria-label="Navigation du jeu" className="fixed left-4 top-4 z-50 flex gap-2">
+        <nav ref={coinGauche} aria-label="Navigation du jeu" className="fixed left-4 top-4 z-50 flex gap-2">
           {boutons.menu && (
             <button type="button" onClick={() => aller("/")} className={BOUTON} title="Menu principal" aria-label="Aller au menu principal">
               <IconHome />
@@ -145,7 +177,7 @@ export function SystemBar() {
         </nav>
       )}
 
-      <div role="group" aria-label="Réglages" className="fixed right-4 top-4 z-50 flex items-center gap-2">
+      <div ref={coinDroit} role="group" aria-label="Réglages" className="fixed right-4 top-4 z-50 flex items-center gap-2">
         <div className="flex items-center gap-2 rounded-xl border-[3px] border-border bg-card px-3 py-1.5">
           <button
             type="button"
