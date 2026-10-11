@@ -1,7 +1,7 @@
 "use client";
 
 import { type CSSProperties, memo, type ReactNode, useMemo } from "react";
-import { avatarEmoji } from "@/lib/duel/avatars";
+import { FigureDuJoueur } from "@/components/figure/figure";
 import { playerName } from "@/lib/duel/display";
 import type { FigureDeRoyale, PalierDeRoyale } from "@/lib/multi/royale-ecran";
 
@@ -218,7 +218,7 @@ function Figure({
         }}
       >
         <span data-boite="" className={`${mesures.figure} shrink-0 leading-none`}>
-          {avatarEmoji(f.ligne.avatar)}
+          <FigureDuJoueur avatar={f.ligne.avatar} joueur={f.ligne.username} className="block size-[1.2em]" />
         </span>
         <div className="flex min-w-0 flex-grow flex-col gap-1.5">
           <span
@@ -240,7 +240,7 @@ function Figure({
       style={{ ...arrivee, borderColor: bordure, background: "color-mix(in srgb, var(--card) 70%, transparent)" }}
     >
       <span data-boite="" className={`${mesures.figure} leading-none`}>
-        {avatarEmoji(f.ligne.avatar)}
+        <FigureDuJoueur avatar={f.ligne.avatar} joueur={f.ligne.username} className="block size-[1.2em]" />
       </span>
       {mesures.nom !== "" && (
         <span
@@ -315,7 +315,7 @@ const BandeDeRoyale = memo(function BandeDeRoyale({ figures, monUsername }: { fi
             }}
           >
             <span data-boite="" className="text-xl leading-none">
-              {avatarEmoji(f.ligne.avatar)}
+              <FigureDuJoueur avatar={f.ligne.avatar} joueur={f.ligne.username} className="block size-[1.2em]" />
             </span>
             <div className="flex gap-0.5" aria-hidden="true">
               {Array.from({ length: Math.max(f.vies, 1) }, (_, i) => (
@@ -368,7 +368,7 @@ const BandeDesSorties = memo(function BandeDesSorties({ figures }: { figures: Fi
               className="text-lg leading-none"
               style={{ filter: "grayscale(1)", opacity: etat === "parti" ? 0.22 : 0.42 }}
             >
-              {avatarEmoji(f.ligne.avatar)}
+              <FigureDuJoueur avatar={f.ligne.avatar} joueur={f.ligne.username} className="inline-block size-[1.2em] align-[-0.25em]" />
             </li>
           );
         })}

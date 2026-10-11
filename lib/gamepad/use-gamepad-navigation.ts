@@ -358,11 +358,15 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
       // autre jeu se liraient au retour comme une manette débranchée.
       lastSeenAtRef.current = now;
 
-      // Mapping standard : 9 est Start (Options sur PlayStation, Menu sur Xbox).
+      // Mapping standard : 9 est Start (Options sur PlayStation, Menu sur Xbox),
+      // 3 est Y (Triangle), 4 et 5 sont les gâchettes hautes LB et RB.
       const appuis = {
         a: !!gp.buttons[0]?.pressed,
         b: !!gp.buttons[1]?.pressed,
         start: !!gp.buttons[9]?.pressed,
+        y: !!gp.buttons[3]?.pressed,
+        lb: !!gp.buttons[4]?.pressed,
+        rb: !!gp.buttons[5]?.pressed,
       };
       const fronts = frontsMontants(appuisPrecedentsRef.current, appuis, agit);
       // Le repère suit dans tous les cas : une touche tenue pendant l'absence
@@ -473,11 +477,19 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
       }
 
       // Start ouvre le menu de pause, comme dans n'importe quel jeu : options,
-      // son et sortie sans avoir à retrouver le bouton propre à l'écran.
+      // son et sortie sans avoir à retrouver le bouton propre à l'écran. Une
+      // fenêtre peut le prendre pour elle (`data-gamepad-start`) : dans
+      // l'atelier des figures, Start garde la figure.
       if (fronts.start) {
         if (engagedRef.current) disengage();
-        window.dispatchEvent(new Event("duel:pause"));
+        window.dispatchEvent(new Event(modaleOuverte()?.hasAttribute("data-gamepad-start") ? "duel:garder" : "duel:pause"));
       }
+
+      // Y, LB et RB ne font rien d'eux-mêmes : ils s'annoncent, et l'écran
+      // qui en a l'usage les écoute — l'atelier des figures.
+      if (fronts.y) window.dispatchEvent(new Event("duel:y"));
+      if (fronts.lb) window.dispatchEvent(new Event("duel:lb"));
+      if (fronts.rb) window.dispatchEvent(new Event("duel:rb"));
     }
 
     function loop() {

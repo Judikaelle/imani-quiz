@@ -2338,8 +2338,9 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   }
 }
 .trappe-boule__figure {
-  font-size: calc(var(--trappe-d) * 0.62);
-  line-height: 1;
+  display: block;
+  width: 92%;
+  height: 92%;
 }
 .trappe-boule__onde {
   position: absolute;
@@ -2692,6 +2693,294 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
     display: none;
   }
   .saignee-sang {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Les figures — lib/figure/dessin.ts, components/figure/figure.tsx
+   ---------------------------------------------------------------------------
+   Une figure prend la taille de sa boîte. Vivante — l'aperçu de l'atelier —,
+   elle cligne, flotte, et son hélice tourne. Son regard se déplace par
+   `--regard-x` et `--regard-y`, en unités du dessin : la trappe s'en sert pour
+   que la salle regarde qui parle. */
+.figure {
+  display: inline-block;
+  flex-shrink: 0;
+}
+.figure > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.figure-regard {
+  transform: translate(var(--regard-x, 0px), var(--regard-y, 0px));
+  transition: transform 0.25s ease-out;
+}
+.figure-svg--vivante .figure-yeux,
+.figure[data-cligne] .figure-yeux {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: figure-cligne 4.6s infinite;
+}
+.figure-svg--vivante .figure-bouge {
+  animation: figure-flotte 2.8s ease-in-out infinite;
+}
+.figure-svg--vivante .figure-sol {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: figure-sol 2.8s ease-in-out infinite;
+}
+.figure-svg--vivante .figure-pales {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: figure-helice 0.45s linear infinite;
+}
+@keyframes figure-cligne {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes figure-flotte {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes figure-sol {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scaleX(0.86);
+    opacity: 0.7;
+  }
+}
+@keyframes figure-helice {
+  50% {
+    transform: scaleX(-1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .figure-svg--vivante .figure-yeux,
+  .figure-svg--vivante .figure-bouge,
+  .figure-svg--vivante .figure-sol,
+  .figure-svg--vivante .figure-pales,
+  .figure[data-cligne] .figure-yeux {
+    animation: none;
+  }
+  .figure-regard {
+    transition: none;
+  }
+}
+
+/* L'atelier des figures — components/figure/atelier.tsx. La scène de
+   l'aperçu (des rayons qui tournent doucement), les onglets dorés, la grille
+   des options et les pastilles des touches de la manette, comme dans la
+   maquette du 11 octobre 2026. */
+.atelier-scene {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.1rem 1rem 1rem;
+  border-radius: 1.25rem;
+  border: 3px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+  background:
+    radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--candy-magic) 30%, transparent), transparent 62%),
+    var(--background);
+}
+.atelier-rayons {
+  position: absolute;
+  inset: -25%;
+  pointer-events: none;
+  background: repeating-conic-gradient(
+    from 0deg,
+    color-mix(in srgb, var(--candy-gold) 14%, transparent) 0deg 8deg,
+    transparent 8deg 20deg
+  );
+  mask: radial-gradient(circle, #000 18%, transparent 62%);
+  animation: atelier-rayons 70s linear infinite;
+}
+@keyframes atelier-rayons {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.atelier-apercu {
+  position: relative;
+  width: min(100%, 14.5rem);
+  aspect-ratio: 1;
+}
+.atelier-plaque {
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0.15rem 1rem;
+  border-radius: 999px;
+  border: 3px solid var(--candy-gold);
+  background: var(--card);
+  font-weight: 900;
+}
+.atelier-onglet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 3px solid var(--border);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+.atelier-onglet:hover {
+  border-color: color-mix(in srgb, var(--foreground) 30%, transparent);
+}
+.atelier-onglet[aria-selected="true"] {
+  background: var(--candy-gold);
+  border-color: var(--candy-gold);
+  color: var(--candy-ink);
+}
+.atelier-point {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  border: 2px solid var(--candy-ink);
+}
+.atelier-grille {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.atelier-grille[data-categorie="couleur"] {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  max-width: 32rem;
+}
+@media (min-width: 900px) {
+  .atelier-grille:not([data-categorie="couleur"]) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+.atelier-option {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.3rem 0.2rem 0.45rem;
+  border-radius: 1rem;
+  border: 3px solid var(--border);
+  background: color-mix(in srgb, var(--background) 60%, transparent);
+  transition:
+    translate 0.08s ease-out,
+    border-color 0.12s;
+}
+.atelier-option:hover {
+  translate: 0 -2px;
+  border-color: color-mix(in srgb, var(--foreground) 30%, transparent);
+}
+.atelier-option[aria-pressed="true"],
+.atelier-teinte[aria-pressed="true"] {
+  border-color: var(--candy-gold);
+}
+.atelier-option[aria-pressed="true"]::after,
+.atelier-teinte[aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  top: -0.55rem;
+  right: -0.55rem;
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  border: 2px solid var(--card);
+  background: var(--candy-gold);
+  color: var(--candy-ink);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+.atelier-vignette {
+  width: 100%;
+  aspect-ratio: 1;
+}
+.atelier-nom {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.atelier-teinte {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0.25rem;
+  border-radius: 50%;
+  border: 3px solid transparent;
+}
+.atelier-bille {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid var(--candy-ink);
+  background:
+    radial-gradient(circle at 33% 30%, rgb(255 255 255 / 0.62) 0 12%, transparent 13%),
+    radial-gradient(
+      circle at 40% 36%,
+      color-mix(in srgb, var(--teinte) 58%, white),
+      var(--teinte) 52%,
+      color-mix(in srgb, var(--teinte) 70%, black)
+    );
+}
+.atelier-touche {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding-inline: 0.3rem;
+  border-radius: 999px;
+  border: 2px solid color-mix(in srgb, var(--candy-ink) 35%, transparent);
+  background: color-mix(in srgb, var(--foreground) 55%, transparent);
+  color: var(--candy-ink);
+  font: 900 0.62rem/1 var(--font-sans), system-ui, sans-serif;
+}
+.atelier-touche--a {
+  background: var(--candy-win);
+}
+.atelier-touche--b {
+  background: var(--candy-lose);
+}
+.atelier-touche--y {
+  background: var(--candy-gold);
+}
+.atelier-touche--epaule {
+  border-radius: 0.45rem;
+  border-color: transparent;
+  background: var(--border);
+  color: var(--foreground);
+}
+@media (prefers-reduced-motion: reduce) {
+  .atelier-rayons {
+    animation: none;
+  }
+  .atelier-option {
     transition: none;
   }
 }

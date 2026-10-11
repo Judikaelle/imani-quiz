@@ -28,7 +28,7 @@ import { useResultatsDeFin } from "@/components/quiz/use-resultats-de-fin";
 import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
 import { LoadingScreen } from "@/components/ui/loading-screen";
 import { useFinDeChargement } from "@/components/ui/attente";
-import { avatarEmoji } from "@/lib/duel/avatars";
+import { FigureDuJoueur } from "@/components/figure/figure";
 import { playerName } from "@/lib/duel/display";
 import type { EtatDePartie, JoueurVu } from "@/lib/multi/etat";
 import { MULTI_MAX_JOUEURS } from "@/lib/multi/regles";
@@ -305,7 +305,7 @@ function BandeauDesJoueurs({ joueurs, username }: { joueurs: JoueurVu[]; usernam
             }`}
             style={{ borderColor: j.username === username ? "var(--candy-gold)" : "var(--border)" }}
           >
-            {avatarEmoji(j.avatar)}
+            <FigureDuJoueur avatar={j.avatar} joueur={j.username} className="size-[1.4em]" />
             {!j.abandonne && (
               <span
                 aria-hidden="true"
@@ -366,7 +366,9 @@ function Classement({
           if (!l) return null;
           return (
             <div key={l.username} className="duel-rise flex w-28 flex-col items-center gap-2" style={{ animationDelay: `${place * 150}ms` }}>
-              <span className="text-5xl leading-none">{avatarEmoji(avatarDe(l.username))}</span>
+              <span className="text-5xl leading-none">
+                <FigureDuJoueur avatar={avatarDe(l.username)} joueur={l.username} className="block size-[1.2em]" />
+              </span>
               <span className="w-full truncate text-center text-sm font-black">{playerName(l.username)}</span>
               <div
                 className={`candy-card flex w-full ${hauteur} flex-col items-center justify-center`}
@@ -400,7 +402,9 @@ function Classement({
             >
               <td className="px-4 py-2.5 font-mono font-black">{l.rang}</td>
               <td className="px-4 py-2.5 font-bold">
-                <span className="mr-2">{avatarEmoji(avatarDe(l.username))}</span>
+                <span className="mr-2">
+                  <FigureDuJoueur avatar={avatarDe(l.username)} joueur={l.username} className="inline-block size-[1.2em] align-[-0.25em]" />
+                </span>
                 {playerName(l.username)}
                 {partis.has(l.username) && <span className="ml-2 text-xs text-muted-foreground">(a quitté)</span>}
               </td>
@@ -504,7 +508,9 @@ function CahierDeClasse({
           {classement.map((j, ligne) => (
             <tr key={j.username}>
               <th scope="row" className="whitespace-nowrap pr-3 text-left text-sm font-bold">
-                <span className="mr-1.5">{avatarEmoji(avatarDe(j.username))}</span>
+                <span className="mr-1.5">
+                  <FigureDuJoueur avatar={avatarDe(j.username)} joueur={j.username} className="inline-block size-[1.2em] align-[-0.25em]" />
+                </span>
                 {playerName(j.username)}
               </th>
               {recap.map((l, colonne) => {

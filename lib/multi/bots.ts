@@ -1,4 +1,4 @@
-import { AVATARS, type AvatarId } from "@/lib/duel/avatars";
+import { encoderFigure, figureDe, figureDeBot, paireDe } from "@/lib/figure/figure";
 import type { Confidence } from "@/lib/quiz/confidence";
 import { tirage } from "@/lib/reveal/rarete";
 
@@ -42,18 +42,24 @@ export interface Caractere {
   nom: string;
   /** Ce qu'on en dit dans le salon, pour savoir qui provoque quoi. */
   role: string;
-  avatar: AvatarId;
 }
 
-/** Dans l'ordre où ils arrivent au salon : les premiers suffisent à faire vivre une petite table. */
+/**
+ * Dans l'ordre où ils arrivent au salon : les premiers suffisent à faire vivre
+ * une petite table.
+ *
+ * Un caractère n'a plus de figure à lui : chaque exemplaire tire la sienne de
+ * son nom (`figureDeBot`), depuis que les figures dessinées ont remplacé les
+ * emoji, le 11 octobre 2026.
+ */
 export const CARACTERES: readonly Caractere[] = [
-  { id: "bip", nom: "Bip", role: "rapide, et ne doute de rien", avatar: "tigre" },
-  { id: "boulon", nom: "Boulon", role: "suit le troupeau", avatar: "panda" },
-  { id: "pixel", nom: "Pixel", role: "talonne Bip", avatar: "renard" },
-  { id: "watt", nom: "Watt", role: "parie toujours à fond", avatar: "lion" },
-  { id: "octet", nom: "Octet", role: "suit le troupeau aussi", avatar: "koala" },
-  { id: "circuit", nom: "Circuit", role: "lent, mais trouve souvent", avatar: "hibou" },
-  { id: "rouille", nom: "Rouille", role: "oublie parfois de répondre", avatar: "poulpe" },
+  { id: "bip", nom: "Bip", role: "rapide, et ne doute de rien" },
+  { id: "boulon", nom: "Boulon", role: "suit le troupeau" },
+  { id: "pixel", nom: "Pixel", role: "talonne Bip" },
+  { id: "watt", nom: "Watt", role: "parie toujours à fond" },
+  { id: "octet", nom: "Octet", role: "suit le troupeau aussi" },
+  { id: "circuit", nom: "Circuit", role: "lent, mais trouve souvent" },
+  { id: "rouille", nom: "Rouille", role: "oublie parfois de répondre" },
 ];
 
 export function estBot(username: string): boolean {
@@ -70,13 +76,7 @@ export function estBot(username: string): boolean {
  */
 const MARQUE_D_EXEMPLAIRE = "#";
 
-/**
- * Un exemplaire d'un caractère : qui il est, et le combientième il est.
- *
- * `avatar` reste celle du CARACTÈRE, pas celle de cet exemplaire-là. La figure
- * d'un exemplaire se décide au moment de l'asseoir, où l'on sait combien ils
- * seront — voir `placesDeBots`.
- */
+/** Un exemplaire d'un caractère : qui il est, et le combientième il est. */
 export interface ExemplaireDeBot extends Caractere {
   /** 1 pour le premier, celui dont le nom ne porte pas de numéro. */
   numero: number;
@@ -118,45 +118,24 @@ export function caractereDe(username: string): ExemplaireDeBot | null {
 }
 
 /**
- * Les figures des exemplaires, dans l'ordre où ils arrivent au salon.
+ * Combien d'exemplaires au plus, tous caractères confondus : sept de chacun,
+ * soit exactement une royale pleine moins l'hôte.
  *
- * Les sept premiers gardent celle de leur caractère : une partie classique à
- * sept bots ne change donc pas d'aspect. Les suivants prennent, dans l'ordre
- * de la galerie, celles qu'aucun caractère ne porte. Deux joueurs d'une même
- * partie ne portent jamais la même : à cinquante, la grille du Battle Royale
- * promet de repérer la sienne d'un coup d'œil, et sept figures reprises sept
- * fois annulent exactement ce qu'elle sert à distinguer.
- *
- * C'est la liste qui borne le nombre d'exemplaires — voir NOMBRE_MAX_DE_BOTS.
+ * C'est un choix et non une dérivation. Le compte était borné par les
+ * cinquante emoji, une figure par exemplaire ; les figures dessinées offrent
+ * cent douze silhouettes, assez pour tout le monde. `lib/multi/bots.test.ts`
+ * rougit le jour où ce compte passe sous le plafond du mode, sans quoi une
+ * royale asseoirait en silence moins de bots qu'on lui en demande.
  */
-const FIGURES_DES_EXEMPLAIRES: readonly AvatarId[] = [
-  ...CARACTERES.map((c) => c.avatar),
-  ...AVATARS.map((a) => a.id).filter((id) => !CARACTERES.some((c) => c.avatar === id)),
-];
-
-/**
- * Combien d'exemplaires au plus, tous caractères confondus.
- *
- * Borné par les figures disponibles, et non l'inverse : ce qu'on ne peut pas
- * distinguer à l'écran, on ne l'assoit pas. Arrondi au tour complet — autant
- * d'exemplaires de chaque caractère, jamais un Bip de plus qu'un Rouille —
- * quitte à laisser une figure inutilisée sur les cinquante.
- *
- * Quarante-neuf aujourd'hui, soit exactement une royale pleine moins l'hôte.
- * C'est une coïncidence des deux nombres, pas une dérivation :
- * `lib/multi/bots.test.ts` rougit le jour où ce compte passe sous le plafond
- * du mode, sans quoi une royale asseoirait en silence moins de bots qu'on lui
- * en demande.
- */
-export const NOMBRE_MAX_DE_BOTS = Math.floor(FIGURES_DES_EXEMPLAIRES.length / CARACTERES.length) * CARACTERES.length;
+export const NOMBRE_MAX_DE_BOTS = 7 * CARACTERES.length;
 
 /** Une place de bot au salon : ce qu'on écrit dans partie_joueur, et rien de plus. */
 export interface PlaceDeBot {
   id: CaractereId;
   numero: number;
   username: string;
-  /** La figure de CET exemplaire — pas celle de son caractère dès le second. */
-  avatar: AvatarId;
+  /** Sa figure, encodée — voir `figureDeBot`. */
+  avatar: string;
 }
 
 /**
@@ -165,13 +144,21 @@ export interface PlaceDeBot {
  * Les sept caractères, puis leurs seconds exemplaires, et ainsi de suite :
  * une royale à douze bots a ainsi cinq caractères en double plutôt que cinq
  * Bip d'affilée, et le projecteur garde de quoi raconter chaque histoire.
+ *
+ * Chacun sous une silhouette — couleur et forme — que personne d'autre ne
+ * porte : ni les personnes déjà assises (`prises`), ni les bots assis avant
+ * lui.
  */
-export function placesDeBots(combien: number): PlaceDeBot[] {
+export function placesDeBots(combien: number, prises: ReadonlySet<string> = new Set()): PlaceDeBot[] {
   const places: PlaceDeBot[] = [];
+  const dejaPrises = new Set(prises);
   for (let rang = 0; rang < Math.min(combien, NOMBRE_MAX_DE_BOTS); rang++) {
     const caractere = CARACTERES[rang % CARACTERES.length];
     const numero = Math.floor(rang / CARACTERES.length) + 1;
-    places.push({ id: caractere.id, numero, username: usernameDuBot(caractere.id, numero), avatar: FIGURES_DES_EXEMPLAIRES[rang] });
+    const username = usernameDuBot(caractere.id, numero);
+    const figure = figureDeBot(username, dejaPrises);
+    dejaPrises.add(paireDe(figure));
+    places.push({ id: caractere.id, numero, username, avatar: encoderFigure(figure) });
   }
   return places;
 }
@@ -183,9 +170,40 @@ export function placesDeBots(combien: number): PlaceDeBot[] {
  * caractères en classique, quarante-neuf en royale. Sans ce paramètre la
  * fonction rendait `null` au huitième, et c'était l'un des trois verrous
  * indépendants qui tenaient le Multijoueur à sept bots.
+ *
+ * Sa figure évite les silhouettes déjà assises (`prises`) : celles des
+ * personnes, et celles des autres bots.
  */
-export function prochainBot(presents: string[], combien = CARACTERES.length): PlaceDeBot | null {
-  return placesDeBots(combien).find((p) => !presents.includes(p.username)) ?? null;
+export function prochainBot(presents: string[], combien = CARACTERES.length, prises: ReadonlySet<string> = new Set()): PlaceDeBot | null {
+  const place = placesDeBots(combien).find((p) => !presents.includes(p.username));
+  return place ? { ...place, avatar: encoderFigure(figureDeBot(place.username, prises)) } : null;
+}
+
+/**
+ * Les bots à rhabiller, quand une personne arrive ou change de figure au
+ * salon : ceux dont la silhouette — couleur et forme — est désormais la sienne,
+ * ou celle d'un bot assis avant eux. Chacun garde ses yeux, sa bouche et sa
+ * coiffe ; seule sa paire change.
+ *
+ * Les personnes passent toujours d'abord : deux personnes peuvent se
+ * ressembler, un bot ne ressemble jamais à personne.
+ */
+export function figuresDesBotsAReprendre(joueurs: readonly { username: string; avatar: string | null }[]): { username: string; avatar: string }[] {
+  const prises = new Set(joueurs.filter((j) => !estBot(j.username)).map((j) => paireDe(figureDe(j.avatar, j.username))));
+  // D'abord, tout ce qui reste en place : un bot rhabillé ne doit pas prendre
+  // la silhouette d'un bot assis plus loin, qui devrait alors se rhabiller à
+  // son tour.
+  const aReprendre: string[] = [];
+  for (const j of joueurs.filter((x) => estBot(x.username))) {
+    const paire = paireDe(figureDe(j.avatar, j.username));
+    if (prises.has(paire)) aReprendre.push(j.username);
+    else prises.add(paire);
+  }
+  return aReprendre.map((username) => {
+    const figure = figureDeBot(username, prises);
+    prises.add(paireDe(figure));
+    return { username, avatar: encoderFigure(figure) };
+  });
 }
 
 export interface PlanDuBot {

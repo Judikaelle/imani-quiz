@@ -1,7 +1,8 @@
 /**
  * Ce que Tricky Quiz possède : les tables du jeu — duels, entraînement —, son
- * journal d'erreurs, les questions signalées par les joueurs, et le journal
- * des retouches que l'équipe fait aux questions depuis le Debug.
+ * journal d'erreurs, les questions signalées par les joueurs, le journal des
+ * retouches que l'équipe fait aux questions depuis le Debug, et la figure de
+ * chaque compte.
  *
  * Séparé de schema.ts, qui décrit le contenu appartenant à Hyphe. C'est ce
  * fichier — et lui seul — que drizzle-kit lit pour produire les migrations de
@@ -17,6 +18,7 @@ export {
   duelAnswer,
   duelMatch,
   duelSession,
+  figureJoueur,
   partie,
   partieJoueur,
   partieMatch,

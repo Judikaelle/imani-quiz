@@ -1,11 +1,14 @@
 "use client";
 
-import { type ReactNode, useEffect, useRef, useState } from "react";
-import { AvatarPicker, CodeCard } from "@/components/quiz/duel-menu";
+import { type ReactNode, useState } from "react";
+import { AtelierDeFigure } from "@/components/figure/atelier";
+import { FigureDuJoueur, FigureSvg } from "@/components/figure/figure";
+import { garderMaFigure } from "@/components/figure/ma-figure";
+import { CodeCard } from "@/components/quiz/duel-menu";
 import type { useEffetsDuJeu } from "@/components/quiz/duel-sounds";
 import { TutoDesPoints } from "@/components/quiz/tuto-des-points";
-import { AVATAR_KEY, avatarEmoji } from "@/lib/duel/avatars";
 import { playerName } from "@/lib/duel/display";
+import { decrireFigure, encoderFigure, type Figure, figureAuHasard, figureDe } from "@/lib/figure/figure";
 import { caractereDe, estBot } from "@/lib/multi/bots";
 import { MULTI_MIN_JOUEURS } from "@/lib/multi/regles";
 
@@ -86,8 +89,8 @@ export function SalonDePartie({
   tablee?: boolean;
   ajouterBot: () => void;
   retirerBot: (bot: string) => void;
-  /** Envoie la figure au serveur ; le salon la retient lui-même sur l'appareil. */
-  choisirFigure: (id: string) => void;
+  /** Envoie la figure, encodée, à la partie — l'atelier l'a déjà gardée sur le compte. */
+  choisirFigure: (figure: string) => void;
   playFx: ReturnType<typeof useEffetsDuJeu>;
   lancement: LancementDuSalon;
   aide: ReactNode;
@@ -101,15 +104,6 @@ export function SalonDePartie({
   const assez = joueurs.length >= MULTI_MIN_JOUEURS;
   const restantes = plafond - joueurs.length;
 
-  const choisir = (id: string) => {
-    try {
-      window.localStorage.setItem(AVATAR_KEY, id);
-    } catch {
-      /* stockage refusé : le choix vaut quand même pour cette partie */
-    }
-    choisirFigure(id);
-  };
-  useFigureRetenue(moi?.avatar ?? null, choisir);
 
   return (
     <div
@@ -166,7 +160,7 @@ export function SalonDePartie({
       </div>
 
       <div className="flex flex-col items-center gap-5 text-center">
-        <AvatarPicker chosen={moi?.avatar ?? null} onPick={choisir} />
+        <TaFigure avatar={moi?.avatar ?? null} username={username} choisirFigure={choisirFigure} />
 
         {hote ? (
           <button
@@ -230,7 +224,13 @@ function Places({
             boxShadow: "0 6px 0 var(--candy-shadow)",
           }}
         >
-          <span className="text-5xl leading-none">{j ? avatarEmoji(j.avatar) : "❓"}</span>
+          {j ? (
+            <FigureDuJoueur avatar={j.avatar} joueur={j.username} className="size-12" label />
+          ) : (
+            <span className="grid size-12 place-items-center font-black text-muted-foreground candy-title text-4xl" aria-hidden="true">
+              ?
+            </span>
+          )}
           <span className="w-full truncate text-sm font-black" style={{ color: j ? undefined : "var(--muted-foreground)" }}>
             {j ? playerName(j.username) : "Libre"}
           </span>
@@ -295,7 +295,7 @@ function Tablee({
               boxShadow: "0 4px 0 var(--candy-shadow)",
             }}
           >
-            <span className="text-2xl leading-none">{avatarEmoji(j.avatar)}</span>
+            <FigureDuJoueur avatar={j.avatar} joueur={j.username} className="size-8" />
             <span className="w-full truncate text-[0.6rem] font-black leading-tight">{playerName(j.username)}</span>
             {j.username === hostUsername && (
               <span className="text-[0.5rem] font-black uppercase tracking-widest" style={{ color: "var(--candy-gold)" }}>
@@ -328,29 +328,54 @@ function Tablee({
 }
 
 /**
- * La dernière figure choisie sur cet appareil, proposée d'emblée : on ne
- * rechoisit pas sa figure à chaque partie.
+ * Ma figure au salon : là où l'on choisissait parmi cinquante emoji, une
+ * grille qu'il avait fallu borner pour garder le bouton de lancement à
+ * l'écran. On la retouche désormais dans l'atelier — l'emplacement B de la
+ * maquette —, ou on en tire une au hasard d'un geste.
  *
- * Une fois par arrivée, et non à chaque rendu : l'effet ne suit que la figure
- * du joueur, et lit le geste d'envoi par une référence. Deux des trois
- * salons d'avant suivaient le geste lui-même — recréé à chaque rendu, il
- * relançait l'effet en boucle —, et le taisaient par un `eslint-disable`.
+ * Gardée, elle va au compte (pour les prochaines parties, sur tous les
+ * appareils) et à cette partie-ci.
  */
-function useFigureRetenue(figure: string | null, choisir: (id: string) => void) {
-  const choisirRef = useRef(choisir);
-  useEffect(() => {
-    choisirRef.current = choisir;
-  });
-  useEffect(() => {
-    if (figure) return;
-    let retenue: string | null = null;
-    try {
-      retenue = window.localStorage.getItem(AVATAR_KEY);
-    } catch {
-      /* stockage refusé */
-    }
-    if (retenue) choisirRef.current(retenue);
-  }, [figure]);
+function TaFigure({
+  avatar,
+  username,
+  choisirFigure,
+}: {
+  avatar: string | null;
+  username: string;
+  choisirFigure: (figure: string) => void;
+}) {
+  const [ouvert, setOuvert] = useState(false);
+  const figure = figureDe(avatar, username);
+  const garder = async (f: Figure) => {
+    const texte = encoderFigure(f);
+    choisirFigure(texte);
+    return garderMaFigure(texte);
+  };
+  return (
+    <div className="flex flex-col items-center gap-3" data-ta-figure="">
+      <p className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground">Ta figure</p>
+      <div className="flex flex-wrap items-center justify-center gap-4">
+        <FigureSvg
+          figure={figure}
+          cadrage="entier"
+          label={`Ta figure : ${decrireFigure(figure)}`}
+          className="size-20 rounded-[1.4rem] border-[3px] border-[color:var(--candy-gold)] bg-card p-1"
+        />
+        <div className="flex flex-col items-stretch gap-2">
+          <button type="button" onClick={() => setOuvert(true)} className="candy-btn bg-card px-4 py-2 text-sm">
+            Modifier ma figure
+          </button>
+          <button type="button" onClick={() => void garder(figureAuHasard(figure))} className="candy-btn bg-card px-4 py-2 text-sm">
+            Au hasard
+          </button>
+        </div>
+      </div>
+      {ouvert && (
+        <AtelierDeFigure depart={figure} nom={playerName(username)} onGarder={garder} onFermer={() => setOuvert(false)} />
+      )}
+    </div>
+  );
 }
 
 /** « Quitter le salon », confirmé d'un second geste — l'hôte apprend que le salon ferme pour tout le monde. */
