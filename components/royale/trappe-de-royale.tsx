@@ -3,26 +3,38 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { reducedMotion } from "@/components/quiz/use-count-up";
 import { AstuceEnValeur } from "@/components/quiz/astuce-en-valeur";
+import { FigureDuJoueur } from "@/components/figure/figure";
 import { ColonnesDeRoyale } from "@/components/royale/colonnes-de-royale";
 import { JaugeDeRoyale } from "@/components/royale/jauge-de-royale";
-import { FigureDuJoueur } from "@/components/figure/figure";
+import { figureDe } from "@/lib/figure/figure";
 import { tailleDEnonce, tailleDeProposition } from "@/lib/quiz/typo";
 import type { ResolutionDeTour } from "@/lib/multi/resolution";
 import type { FigureDeRoyale, PalierDeRoyale } from "@/lib/multi/royale-ecran";
+import { LETTRES_DES_PROPOSITIONS } from "@/lib/quiz/lettres";
 import {
   ANNONCE_MS,
   capaciteDeTrappe,
+  casesA,
   comptesA,
   diametreDeFoule,
+  enteteA,
   type EntreeDeTrappe,
   FIN_DU_REJEU_MS,
+  type Foule,
   type GeometrieDeTrappe,
   maSelectionA,
+  type Moment,
   type PlanDeTrappe,
   placesDeFoule,
   planDeTrappe,
   poseA,
+  regardA,
+  secousseA,
+  simulerFoule,
   SORTIE_MS,
+  sueurA,
+  toiA,
+  torcheA,
   tuileA,
   viesA,
 } from "@/lib/multi/trappe";
@@ -34,44 +46,38 @@ import {
  * CE QU'ON VOIT
  * ---------------------------------------------------------------------------
  * D'après la maquette « Le Fantôme à la trappe ». L'écran est celui de la
- * question — ses colonnes, sa carte, ses propositions, à leur taille —, et la
- * scène se joue dessus. Une figure sort de chaque colonne et rejoue sa
- * sélection comme elle s'est faite : en courbe et en clics à la souris, en
- * sauts de case en case à la manette — les boules à anneau doré sont des
- * manettes, la mienne est bordée de blanc, et mon écran montre ma sélection
- * comme je l'ai vue, survol ou focus puis case choisie. Puis l'annonce, et le
- * plancher des mauvaises réponses s'ouvre l'une après l'autre, deux vantaux
- * depuis le milieu : « Clac ! ». Qui s'y tenait tombe, et son cœur se vide
- * dans sa colonne. Au vert, la bonne case s'allume, les figures sur leur
- * dernière vie soufflent. Une personne qui a eu juste vient se tenir en bas,
- * sous les propositions, et dit le mot de la fin — l'information
- * complémentaire, puis l'astuce — pendant que la question reste à l'écran ;
- * puis chacune rentre dans sa colonne.
- *
- * ELLE AVAIT SA SCÈNE À ELLE, de 16 sur 11, plus petite que la question et
- * dessinée autrement ; Pierre a demandé le 10 octobre 2026 que la réponse ait
- * le même dessin et la même taille que la question. Les classes de la carte,
- * de la grille et des propositions sont donc celles de `TourDeQuestion`, et
- * chaque proposition gagne, sous son texte, le plancher où la foule se tient
- * — c'est lui qui s'ouvre. Les cases gardent la hauteur de la trappe d'avant,
- * que Pierre a redemandée le même jour : la foule y tient sur plusieurs
- * rangées, à la taille de figure d'alors (`diametreDeFoule`).
+ * question — ses colonnes, sa carte, ses propositions et leurs lettres de
+ * couleur, à leur taille —, et la scène se joue dessus. Une figure sort de
+ * chaque colonne et rejoue sa sélection comme elle s'est faite : en courbe et
+ * en clics à la souris, en sauts de case en case à la manette — les boules à
+ * anneau doré sont des manettes, la mienne est cerclée de blanc et porte
+ * « toi ». Elles laissent une traînée, transpirent sur leur dernière vie,
+ * regardent ce qui se passe, et se bousculent dans leur case. Puis la pilule
+ * de l'annonce, parfois une feinte, et le plancher des mauvaises réponses
+ * s'ouvre l'une après l'autre, deux vantaux depuis le milieu : « Clac ! ».
+ * Qui s'y tenait tombe, la case reste noire avec son libellé, et le cœur se
+ * vide dans la colonne. Parfois une ruée avant la dernière : « Pas ta case ! ».
+ * Au vert, la bonne case s'allume, l'en-tête dit qui reste debout, le ruban
+ * du bilan se colle ; puis une personne qui a eu juste s'avance au milieu,
+ * l'écran s'assombrit autour d'elle, et une bulle au-dessus d'elle dit le mot
+ * de la fin — l'information complémentaire, puis l'astuce.
  *
  * ---------------------------------------------------------------------------
  * COMMENT C'EST PEINT
  * ---------------------------------------------------------------------------
- * Tout se décide dans lib/multi/trappe.ts, pur et testé : `planDeTrappe` une
- * fois, puis `poseA` à chaque image. React pose l'écran ; on MESURE ensuite où
- * la mise en page a mis les planchers, leurs places, les figures des colonnes
- * et la place de l'orateur (`mesurer`), et une boucle d'animation écrit les
- * positions directement dans le DOM. Cinquante figures redessinées par React
- * soixante fois par seconde, c'est cinquante réconciliations par image pour
- * des nombres qui changent seuls. Un écran qui change de taille est remesuré,
- * et la scène reprend à la même heure.
+ * Tout se décide dans lib/multi/trappe.ts, pur et testé : `planDeTrappe` et la
+ * bousculade (`simulerFoule`) une fois, puis `poseA` à chaque image. React
+ * pose l'écran ; on MESURE ensuite où la mise en page a mis les planchers,
+ * leurs places, les figures des colonnes et le milieu des propositions
+ * (`mesurer`), et une boucle d'animation écrit les positions directement dans
+ * le DOM — et les traînées sur une toile. Cinquante figures redessinées par
+ * React soixante fois par seconde, c'est cinquante réconciliations par image
+ * pour des nombres qui changent seuls. Un écran qui change de taille est
+ * remesuré, et la scène reprend à la même heure.
  *
  * Les colonnes sont celles de la question (`ColonnesDeRoyale`), et la trappe y
  * écrit : `data-trappe-tuile` sur la figure partie ou sortie, `data-vide` sur
- * le cœur perdu.
+ * le cœur perdu, `data-derniere-vie` sur qui n'en a plus qu'une.
  *
  * ---------------------------------------------------------------------------
  * ELLE ATTEND D'ÊTRE DÉCOUVERTE
@@ -85,7 +91,7 @@ import {
  * ---------------------------------------------------------------------------
  * Le mouvement lui-même, un état transitoire, qui se regarde. Sous
  * `prefers-reduced-motion`, la scène arrive arrêtée sur le verdict et le mot
- * de la fin, lisible.
+ * de la fin, lisible, sans traînées ni bousculade.
  */
 export function TrappeDeRoyale({
   resolution,
@@ -134,10 +140,10 @@ export function TrappeDeRoyale({
   const [geometrie, setGeometrie] = useState<GeometrieDeTrappe | null>(null);
   const plan = useMemo(() => (geometrie ? planDeTrappe(entree, geometrie) : null), [entree, geometrie]);
 
-  // La jauge de l'en-tête : en lice et mes vies, d'avant puis d'après le tour.
+  // La jauge de l'en-tête : en lice et mes vies, puis, au vert, qui reste debout et qui sort.
   const enLiceAvant = enScene.length;
   const mesViesAvant = monSort ? monSort.viesAvant : 0;
-  const [jauge, setJauge] = useState({ enLice: enLiceAvant, mesVies: mesViesAvant });
+  const [jauge, setJauge] = useState({ texte: `${enLiceAvant} en lice`, mesVies: mesViesAvant });
 
   const capaciteRef = useRef(capacite);
   /**
@@ -161,8 +167,6 @@ export function TrappeDeRoyale({
     setGeometrie(mesurer(el, capaciteRef.current));
     const observateur = new ResizeObserver(remesurer);
     observateur.observe(el);
-    // Les polices d'emoji arrivent parfois après le premier rendu, et changent
-    // la taille des figures dans les colonnes.
     document.fonts?.ready.then(remesurer).catch(() => {});
     return () => {
       observateur.disconnect();
@@ -173,20 +177,24 @@ export function TrappeDeRoyale({
   useEffect(() => {
     const el = racine.current;
     if (!el || !plan) return;
-    const peintre = peintreDe(el, plan);
+    const reduit = reducedMotion();
+    // La bousculade, calculée une fois pour toute la scène — pas sous
+    // mouvement réduit, où rien ne bouge.
+    const foule = reduit ? undefined : simulerFoule(plan);
+    const peintre = peintreDe(el, plan, foule, !reduit);
     const moi = plan.figures.find((f) => f.moi);
-    const derniere = { enLice: -1, mesVies: -1 };
+    const derniere = { texte: "", mesVies: -1 };
     const peindre = (t: number) => {
       peintre(t);
-      const enLice = t >= plan.temps.verdict + 700 ? plan.enLiceApres : plan.enLiceAvant;
+      const texte = enteteA(plan, t);
       const mesVies = moi ? viesA(moi, t) : mesViesAvant;
-      if (enLice !== derniere.enLice || mesVies !== derniere.mesVies) {
-        derniere.enLice = enLice;
+      if (texte !== derniere.texte || mesVies !== derniere.mesVies) {
+        derniere.texte = texte;
         derniere.mesVies = mesVies;
-        setJauge({ enLice, mesVies });
+        setJauge({ texte, mesVies });
       }
     };
-    if (reducedMotion()) {
+    if (reduit) {
       peindre(plan.temps.mot ? plan.temps.mot.de + 1 : plan.temps.verdict + 1);
       return;
     }
@@ -205,12 +213,7 @@ export function TrappeDeRoyale({
   const enonce = resolution.enonce;
 
   return (
-    <div
-      ref={racine}
-      data-royale-revelation=""
-      data-trappe-scene=""
-      className="trappe-scene relative"
-    >
+    <div ref={racine} data-royale-revelation="" data-trappe-scene="" className="trappe-scene relative">
       <ColonnesDeRoyale figures={figures} monUsername={monUsername} palier={palier}>
         {/* Les classes de `TourDeQuestion`, une à une : la réponse a le dessin
             et la taille de la question. */}
@@ -223,7 +226,7 @@ export function TrappeDeRoyale({
                 Qui a choisi quoi ?
               </span>
             </span>
-            <JaugeDeRoyale enLice={jauge.enLice} mesVies={jauge.mesVies} />
+            <JaugeDeRoyale enLice={enLiceAvant} mesVies={jauge.mesVies} texte={jauge.texte} />
           </div>
           {/* Le chrono, rejoué avec la question : plein au départ, vide à la
               fin du rejeu. */}
@@ -248,70 +251,62 @@ export function TrappeDeRoyale({
             <p className={`break-words font-extrabold leading-snug ${tailleDEnonce(enonce)}`}>{enonce}</p>
           </div>
 
-          <div className="relative mb-5 grid gap-3 sm:grid-cols-2">
-            {entree.propositions.map((label, i) => (
-              <div
-                key={label}
-                className={`trappe-dalle candy-btn flex w-full flex-col break-words bg-card px-6 pb-4 pt-5 text-left ${tailleDeProposition(label)}`}
-                data-trappe-dalle={i}
-                data-proposition-revelee={label}
-                data-juste={label === solution ? "" : undefined}
-                data-mien={monSort?.choix === label ? "" : undefined}
-              >
-                <span className="trappe-dalle__texte">{label}</span>
-                <i className="trappe-compte" data-trappe-compte={i} aria-hidden="true">
-                  0
-                </i>
-                <div className="trappe-plancher" data-trappe-plancher={i} aria-hidden="true">
-                  <div className="trappe-trou" />
-                  <div className="trappe-vantail trappe-vantail--g" />
-                  <div className="trappe-vantail trappe-vantail--d" />
-                  <span className="trappe-clac candy-title">Clac !</span>
+          <div className="relative mb-5 grid gap-3 sm:grid-cols-2" data-trappe-grille="">
+            {entree.propositions.map((label, i) => {
+              const lettre = LETTRES_DES_PROPOSITIONS[i];
+              return (
+                <div
+                  key={label}
+                  className={`trappe-dalle candy-btn flex w-full flex-col break-words bg-card px-6 pb-4 pt-5 text-left ${tailleDeProposition(label)}`}
+                  data-trappe-dalle={i}
+                  data-proposition-revelee={label}
+                  data-juste={label === solution ? "" : undefined}
+                  data-mien={monSort?.choix === label ? "" : undefined}
+                  style={lettre ? { ["--lettre" as string]: lettre.teinte } : undefined}
+                >
+                  <span className="trappe-dalle__texte">
+                    <span className={lettre ? "proposition-lettre" : undefined} data-lettre={lettre?.lettre}>
+                      {label}
+                    </span>
+                  </span>
+                  <i className="trappe-compte" data-trappe-compte={i} aria-hidden="true">
+                    0
+                  </i>
+                  {/* Ce qu'il en reste une fois la trappe ouverte : le noir, et son libellé. */}
+                  <span className="trappe-dalle__trou" aria-hidden="true">
+                    {lettre ? `${lettre.lettre} · ` : ""}
+                    {label}
+                  </span>
+                  <div className="trappe-plancher" data-trappe-plancher={i} aria-hidden="true">
+                    <div className="trappe-trou" />
+                    <div className="trappe-vantail trappe-vantail--g" />
+                    <div className="trappe-vantail trappe-vantail--d" />
+                    <span className="trappe-clac candy-title">Clac !</span>
+                  </div>
                 </div>
-              </div>
-            ))}
-            <span className="trappe-annonce candy-title" aria-hidden="true">
+              );
+            })}
+            {/* Le milieu des propositions : là où l'orateur vient parler. */}
+            <span className="trappe-tribune" data-trappe-tribune="" aria-hidden="true" />
+            <span className="trappe-annonce" aria-hidden="true">
               Et la bonne réponse est…
             </span>
           </div>
-
-          {/* Le mot de la fin, EN BAS, dans l'espace que laissent les
-              propositions : la question reste à l'écran au-dessus. La place
-              est tenue dès le départ — rien ne saute quand il arrive. */}
-          {resolution.motDeLaFin && (
-            <div className="trappe-mot" data-trappe-mot="">
-              <span className="trappe-mot__tribune" data-trappe-tribune="" aria-hidden="true">
-                💡
-              </span>
-              {/* DEUX BULLES, L'UNE APRÈS L'AUTRE, comme dans la maquette :
-                  l'information d'abord, puis l'astuce à sa place — deux
-                  textes, pas un seul qui s'allonge. Posées l'une sur l'autre,
-                  elles tiennent la place de la plus haute : rien ne saute. */}
-              <div className="trappe-mot__bulles">
-                {resolution.motDeLaFin.info && (
-                  <div className="trappe-mot__bulle" data-trappe-bulle-mot="info">
-                    <small>Le savais-tu ?</small>
-                    <p>{resolution.motDeLaFin.info}</p>
-                  </div>
-                )}
-                {resolution.motDeLaFin.astuce && (
-                  <div className="trappe-mot__bulle" data-trappe-bulle-mot="astuce">
-                    <small>Pour s&apos;en souvenir</small>
-                    <p>
-                      <AstuceEnValeur texte={resolution.motDeLaFin.astuce} />
-                    </p>
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
           <span className="sr-only">La bonne réponse est {solution}.</span>
+          {resolution.motDeLaFin?.info && <span className="sr-only">Le savais-tu ? {resolution.motDeLaFin.info}</span>}
+          {resolution.motDeLaFin?.astuce && <span className="sr-only">Pour s&apos;en souvenir : {resolution.motDeLaFin.astuce}</span>}
         </div>
       </ColonnesDeRoyale>
 
       {/* Par-dessus tout l'écran, colonnes comprises : les figures en sortent
           et y reviennent. */}
       <div className="trappe-calque" aria-hidden="true">
+        <canvas className="trappe-trainees" data-trappe-trainees="" />
+        {plan?.moments
+          .filter((m) => m.genre === "panne")
+          .map((m) => (
+            <div key={m.cle} className="trappe-panne" data-moment={m.cle} />
+          ))}
         {enScene.map((s) => (
           <div
             key={s.username}
@@ -323,16 +318,120 @@ export function TrappeDeRoyale({
           >
             <span className="trappe-boule__onde" />
             <FigureDuJoueur avatar={s.avatar} joueur={s.username} className="trappe-boule__figure" />
+            <span className="trappe-boule__sueur" />
+            {s.username === monUsername && <span className="trappe-boule__toi">toi</span>}
           </div>
         ))}
+        {plan?.moments
+          .filter((m) => m.genre !== "panne")
+          .map((m) => (
+            <MomentDeLaScene key={m.cle} moment={m} slogan={sloganDe(resolution.questionId)} />
+          ))}
         {plan?.bulles.map((b, i) => (
           <span key={i} className="trappe-bulle" data-trappe-bulle={i}>
             {b.texte}
           </span>
         ))}
+        <div className="trappe-voile" data-trappe-voile="" />
+        {/* LE MOT DE LA FIN, AU-DESSUS DE QUI PARLE, au milieu de l'écran
+            assombri (Pierre, 11 octobre 2026) : l'information d'abord, puis
+            l'astuce à sa place — deux bulles, pas un texte qui s'allonge. */}
+        {resolution.motDeLaFin?.info && (
+          <div className="trappe-mot__bulle" data-trappe-bulle-mot="info">
+            <small>Le savais-tu ?</small>
+            <p>{resolution.motDeLaFin.info}</p>
+          </div>
+        )}
+        {resolution.motDeLaFin?.astuce && (
+          <div className="trappe-mot__bulle" data-trappe-bulle-mot="astuce">
+            <small>Pour s&apos;en souvenir</small>
+            <p>
+              <AstuceEnValeur texte={resolution.motDeLaFin.astuce} />
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );
+}
+
+const SLOGANS = [
+  "Le soda qui hésite entre deux bulles.",
+  "À boire avec certitude.",
+  "Ne contient aucune bonne réponse.",
+  "Rafraîchit même après la trappe.",
+];
+const sloganDe = (questionId: string) => SLOGANS[[...questionId].reduce((s, c) => s + c.charCodeAt(0), 0) % SLOGANS.length];
+
+/** Une étiquette de la scène — une feinte, la ruée, le bilan —, posée une fois et allumée par le peintre. */
+function MomentDeLaScene({ moment: m, slogan }: { moment: Moment; slogan: string }) {
+  const commun = { "data-moment": m.cle, style: { ["--r" as string]: `${m.rotation}deg` } };
+  switch (m.genre) {
+    case "sticker":
+      return (
+        <div className="trappe-sticker" data-fond={m.fond} {...commun}>
+          {m.texte}
+        </div>
+      );
+    case "geant":
+    case "geant-fort":
+      return (
+        <div className={`trappe-geant candy-title ${m.genre === "geant-fort" ? "trappe-geant--fort" : ""}`} {...commun}>
+          {m.texte}
+        </div>
+      );
+    case "pub":
+      return (
+        <div className="trappe-pub" {...commun}>
+          <small>Publicité</small>
+          <b className="candy-title">Tricky Cola</b>
+          <span>{slogan}</span>
+        </div>
+      );
+    case "enveloppe":
+      return (
+        <div className="trappe-enveloppe" {...commun}>
+          <small>La bonne réponse est</small>
+          <b className="candy-title">{m.texte}</b>
+          <i>✉</i>
+        </div>
+      );
+    case "attente":
+      return (
+        <div className="trappe-attente" {...commun}>
+          <b>{m.texte}</b>
+          {["♪", "♫", "♪", "♬"].map((note, k) => (
+            <span key={k} className="trappe-attente__note" style={{ left: `${4 + k * 30}%`, animationDelay: `${k * 350}ms` }}>
+              {note}
+            </span>
+          ))}
+        </div>
+      );
+    case "piece":
+      return (
+        <div className="trappe-piece" {...commun}>
+          <div className="trappe-piece__dedans">
+            <i className="candy-title">PILE</i>
+            <i className="trappe-piece__face candy-title">FACE</i>
+          </div>
+        </div>
+      );
+    case "generique":
+      return (
+        <div className="trappe-generique" {...commun}>
+          <div>
+            <b className="candy-title">Tricky Quiz</b>
+            <span>Une partie de Pierre et Tony</span>
+            <span>Questions : Hyphe</span>
+            <span>Trappes : bois véritable</span>
+            <span>Aucune boule n&apos;a été blessée pendant le tournage</span>
+            <b className="candy-title">Fin</b>
+          </div>
+        </div>
+      );
+    default:
+      return null;
+  }
 }
 
 /**
@@ -346,6 +445,9 @@ function plafondDesFigures(capacite: number): number {
   if (capacite <= 14) return 2.4;
   return 2;
 }
+
+/** L'orateur grandit de près de deux fois, comme dans la maquette. */
+const ECHELLE_DE_L_ORATEUR = 1.9;
 
 /**
  * Où la mise en page a posé ce que la scène traverse, en pixels depuis le coin
@@ -373,11 +475,28 @@ function mesurer(racine: HTMLElement, capacite: number): GeometrieDeTrappe {
     maisons[nom] = { ...centre(boite), taille: Math.min(boite.width, boite.height) };
   }
   const tribune = racine.querySelector<HTMLElement>("[data-trappe-tribune]")?.getBoundingClientRect();
-  const orateur =
-    tribune && tribune.width > 0
-      ? { ...centre(tribune), taille: tribune.width }
-      : { x: o.width / 2, y: o.height - diametre, taille: diametre * 1.4 };
+  const taille = diametre * ECHELLE_DE_L_ORATEUR;
+  const orateur = tribune ? { ...centre(tribune), taille } : { x: o.width / 2, y: o.height / 2, taille };
   return { cases, diametre, maisons, orateur };
+}
+
+/** Une lueur, dessinée une fois par couleur : la traînée en pose des copies. */
+function lueurDe(cache: Map<string, HTMLCanvasElement>, couleur: string, taille: number): HTMLCanvasElement {
+  const cle = `${couleur}|${taille}`;
+  const deja = cache.get(cle);
+  if (deja) return deja;
+  const toile = document.createElement("canvas");
+  toile.width = toile.height = Math.max(4, Math.ceil(taille));
+  const r = toile.width / 2;
+  const g = toile.getContext("2d")!;
+  const degrade = g.createRadialGradient(r, r, 0, r, r, r);
+  degrade.addColorStop(0, `${couleur}bf`);
+  degrade.addColorStop(0.36, `${couleur}61`);
+  degrade.addColorStop(1, `${couleur}00`);
+  g.fillStyle = degrade;
+  g.fillRect(0, 0, toile.width, toile.height);
+  cache.set(cle, toile);
+  return toile;
 }
 
 /**
@@ -385,7 +504,7 @@ function mesurer(racine: HTMLElement, capacite: number): GeometrieDeTrappe {
  * puis seuls changent leurs styles et leurs attributs. Rien n'est écrit qui
  * n'ait changé — les cœurs, les comptes, les textes.
  */
-function peintreDe(racine: HTMLElement, plan: PlanDeTrappe): (t: number) => void {
+function peintreDe(racine: HTMLElement, plan: PlanDeTrappe, foule: Foule | undefined, trainees: boolean): (t: number) => void {
   const tous = (selecteur: string) => Array.from(racine.querySelectorAll<HTMLElement>(selecteur));
   const boules = new Map(tous("[data-trappe-boule]").map((el) => [el.dataset.trappeBoule!, el]));
   // Les figures des colonnes : deux par personne, la bande étroite et la colonne.
@@ -394,12 +513,14 @@ function peintreDe(racine: HTMLElement, plan: PlanDeTrappe): (t: number) => void
   const dalles = tous("[data-trappe-dalle]");
   const comptes = tous("[data-trappe-compte]");
   const bulles = tous("[data-trappe-bulle]");
+  const moments = new Map(tous("[data-moment]").map((el) => [el.dataset.moment!, el]));
   const chrono = racine.querySelector<HTMLElement>("[data-trappe-chrono]");
   const titre = racine.querySelector<HTMLElement>("[data-titre-revelation]");
   const annonce = racine.querySelector<HTMLElement>(".trappe-annonce");
-  const mot = racine.querySelector<HTMLElement>("[data-trappe-mot]");
+  const voile = racine.querySelector<HTMLElement>("[data-trappe-voile]");
   const bulleInfo = racine.querySelector<HTMLElement>('[data-trappe-bulle-mot="info"]');
   const bulleAstuce = racine.querySelector<HTMLElement>('[data-trappe-bulle-mot="astuce"]');
+  const toile = racine.querySelector<HTMLCanvasElement>("[data-trappe-trainees]");
   const ecrire = (el: HTMLElement | Element | null | undefined, cle: string, valeur: string | null) => {
     if (!el) return;
     if (valeur === null) {
@@ -412,28 +533,98 @@ function peintreDe(racine: HTMLElement, plan: PlanDeTrappe): (t: number) => void
   const D = plan.diametre;
   racine.style.setProperty("--trappe-d", `${D}px`);
   for (const boule of boules.values()) boule.style.width = `${D}px`;
+  // Chacune cligne à son heure : la salle ne ferme pas les yeux d'un même geste.
+  for (const f of plan.figures) boules.get(f.username)?.style.setProperty("--cligne-delai", `-${Math.round((f.phase / (Math.PI * 2)) * 4_600)}ms`);
+  const o = racine.getBoundingClientRect();
+
+  // Les étiquettes : au milieu des propositions, ou sur une case.
+  const rectDe = (el: HTMLElement) => {
+    const r = el.getBoundingClientRect();
+    return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height };
+  };
+  const grille = racine.querySelector<HTMLElement>("[data-trappe-grille]");
+  const zone = grille ? rectDe(grille) : { x: 0, y: 0, w: o.width, h: o.height };
+  const milieu = { x: zone.x + zone.w / 2, y: zone.y + zone.h / 2 };
+  for (const m of plan.moments) {
+    const el = moments.get(m.cle);
+    if (!el || m.genre === "panne") continue;
+    let p = milieu;
+    if (m.ou !== "centre" && dalles[m.ou.case]) {
+      const r = rectDe(dalles[m.ou.case]);
+      p = { x: r.x + r.w / 2, y: r.y + r.h * m.ou.fy };
+    }
+    el.style.left = `${p.x}px`;
+    el.style.top = `${p.y}px`;
+  }
+
+  // La toile des traînées, à la taille de la scène.
+  const ctx = toile?.getContext("2d") ?? null;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (toile && ctx) {
+    toile.width = Math.round(o.width * dpr);
+    toile.height = Math.round(o.height * dpr);
+    toile.style.width = `${o.width}px`;
+    toile.style.height = `${o.height}px`;
+  }
+  const lueurs = new Map<string, HTMLCanvasElement>();
+  const couleurs = new Map(plan.figures.map((f) => [f.username, `#${figureDe(f.avatar, f.username).couleur}`]));
+  const regards = new Map<string, string>();
 
   return (t) => {
     const { annonce: tAnnonce, verdict, mot: tMot } = plan.temps;
+    const motEnCours = tMot !== null && t >= tMot.de && t < tMot.a + 300;
 
+    if (ctx && toile) ctx.clearRect(0, 0, toile.width, toile.height);
     for (const f of plan.figures) {
       const boule = boules.get(f.username);
+      const p = poseA(f, t, plan, foule);
       if (boule) {
-        const p = poseA(f, t, plan);
         boule.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -50%) scale(${p.s}) rotate(${p.rot}deg)`;
         boule.style.opacity = String(p.a);
         ecrire(boule, "data-eteinte", p.eteinte ? "" : null);
         ecrire(boule, "data-peur", f.stress && t >= tAnnonce && t < verdict && (f.tChute === null || t < f.tChute) ? "" : null);
+        ecrire(boule, "data-sueur", sueurA(f, t, plan) ? "" : null);
+        ecrire(boule, "data-toi", toiA(f, t) ? "" : null);
+        ecrire(boule, "data-parle", f.orateur && motEnCours ? "" : null);
+        ecrire(boule, "data-resquille", f.resquille && plan.temps.ruee && t >= plan.temps.ruee.ejection - 80 && f.tChute !== null && t < f.tChute ? "" : null);
         const onde = boule.firstElementChild as HTMLElement | null;
         if (onde) {
           onde.style.opacity = p.onde === null ? "0" : String(0.8 * (1 - p.onde));
           onde.style.transform = `scale(${p.onde === null ? 1 : 1 + 1.4 * p.onde})`;
         }
+        // Le regard : les pupilles glissent vers ce qui se passe.
+        if (p.a > 0) {
+          const avant = poseA(f, Math.max(0, t - 40), plan, foule);
+          const r = regardA(f, t, plan, p, avant);
+          const x = `${(r.x * 2.4).toFixed(1)}px`;
+          const y = `${(r.y * 2).toFixed(1)}px`;
+          if (regards.get(f.username) !== x + y) {
+            regards.set(f.username, x + y);
+            boule.style.setProperty("--regard-x", x);
+            boule.style.setProperty("--regard-y", y);
+          }
+        }
+      }
+      // La traînée : quelques copies pâles là où la figure était, quand elle file.
+      if (trainees && ctx && p.a > 0.02 && (f.tChute === null || t < f.tChute)) {
+        const n = f.moi ? 10 : 5;
+        const couleur = couleurs.get(f.username) ?? "#ffffff";
+        const sprite = lueurDe(lueurs, couleur, Math.round(D * 3.3 * dpr));
+        for (let k = n; k >= 1; k--) {
+          const e = poseA(f, t - k * 34, plan, foule);
+          if (e.a <= 0.02 || Math.hypot(e.x - p.x, e.y - p.y) < D * 0.5) continue;
+          const part = 1 - k / (n + 1);
+          ctx.globalAlpha = (f.moi ? 0.5 : 0.14) * part * e.a;
+          const taille = D * 3.3 * e.s * (0.42 + 0.5 * part) * dpr;
+          ctx.drawImage(sprite, e.x * dpr - taille / 2, e.y * dpr - taille / 2, taille, taille);
+        }
+        ctx.globalAlpha = 1;
       }
       const etat = tuileA(f, t);
       const vies = viesA(f, t);
       for (const tuile of tuiles.get(f.username) ?? []) {
         ecrire(tuile, "data-trappe-tuile", etat === "pleine" ? null : etat);
+        ecrire(tuile, "data-derniere-vie", vies === 1 && etat !== "hors-jeu" && !f.moi ? "" : null);
         tuile.querySelectorAll("[data-coeur]").forEach((coeur, i) => ecrire(coeur, "data-vide", i >= vies ? "" : null));
       }
     }
@@ -448,17 +639,22 @@ function peintreDe(racine: HTMLElement, plan: PlanDeTrappe): (t: number) => void
     }
 
     const ma = maSelectionA(plan, t);
-    plan.cases.forEach((c, i) => {
+    casesA(plan, t).forEach((c, i) => {
       const dalle = dalles[i];
-      ecrire(dalle, "data-ouverte", c.ouverture !== null && t >= c.ouverture ? "" : null);
-      ecrire(dalle, "data-tremble", !c.juste && t >= tAnnonce + ANNONCE_MS * 0.5 && (c.ouverture === null || t < c.ouverture) ? "" : null);
-      ecrire(dalle, "data-verte", c.juste && t >= verdict ? "" : null);
-      ecrire(dalle, "data-clac", c.ouverture !== null && c.effectif > 0 && t >= c.ouverture + 60 && t < c.ouverture + 760 ? "" : null);
+      ecrire(dalle, "data-ouverte", c.ouverte ? "" : null);
+      ecrire(dalle, "data-tremble", c.tremble ? "" : null);
+      ecrire(dalle, "data-verte", c.verte ? "" : null);
+      ecrire(dalle, "data-clac", c.clac ? "" : null);
+      ecrire(dalle, "data-faux-vert", c.fauxVert ? "" : null);
+      ecrire(dalle, "data-demasque", c.demasque ? "" : null);
+      ecrire(dalle, "data-hesite", c.hesite ? "" : null);
+      ecrire(dalle, "data-serre", c.serre ? "" : null);
       ecrire(dalle, "data-survol", ma.survol === i ? "" : null);
       ecrire(dalle, "data-focus", ma.focus === i ? "" : null);
       ecrire(dalle, "data-choisie", ma.choisie === i ? "" : null);
     });
     comptesA(plan, t).forEach((n, i) => texte(comptes[i], String(n)));
+    ecrire(racine, "data-secousse", secousseA(plan, t) ? "" : null);
 
     plan.bulles.forEach((b, i) => {
       const bulle = bulles[i];
@@ -467,21 +663,42 @@ function peintreDe(racine: HTMLElement, plan: PlanDeTrappe): (t: number) => void
       const visible = t >= b.de && t < b.a;
       ecrire(bulle, "data-visible", visible ? "" : null);
       if (visible) {
-        const p = poseA(f, t, plan);
+        const p = poseA(f, t, plan, foule);
         bulle.style.transform = `translate(${p.x}px, ${p.y - D * 0.65 * p.s}px) translate(-50%, -100%)`;
       }
     });
+
+    for (const m of plan.moments) {
+      const el = moments.get(m.cle);
+      if (!el) continue;
+      ecrire(el, "data-visible", t >= m.de && t < m.a ? "" : null);
+      if (m.genre === "panne" && t >= m.de && t < m.a) {
+        // Le noir couvre tout l'écran : la lampe se place dans la fenêtre.
+        const p = torcheA(plan, t);
+        const ici = racine.getBoundingClientRect();
+        el.style.setProperty("--lx", `${p.x + ici.left}px`);
+        el.style.setProperty("--ly", `${p.y + ici.top}px`);
+      }
+    }
 
     const etape = t >= verdict ? "verdict" : t >= tAnnonce ? "annonce" : "rejeu";
     ecrire(titre, "data-titre-revelation", etape === "verdict" ? "verdict" : "suspense");
     ecrire(titre, "data-etape", etape);
     texte(titre, etape === "verdict" ? "La bonne réponse" : etape === "annonce" ? "Et la bonne réponse est…" : "Qui a choisi quoi ?");
     ecrire(annonce, "data-visible", t >= tAnnonce && t < tAnnonce + ANNONCE_MS ? "" : null);
-    ecrire(mot, "data-visible", tMot && t >= tMot.de && t < tMot.a + 300 ? "" : null);
-    // L'information, puis l'astuce à sa place.
-    const motEnCours = tMot !== null && t >= tMot.de && t < tMot.a + 300;
+
+    // Le mot de la fin : l'écran s'assombrit, et la bulle se tient au-dessus
+    // de qui parle — ou au milieu, quand personne n'a eu juste.
+    ecrire(voile, "data-visible", motEnCours ? "" : null);
     const astuceDite = motEnCours && tMot.astuce !== null && t >= tMot.astuce;
     ecrire(bulleInfo, "data-visible", motEnCours && !astuceDite ? "" : null);
     ecrire(bulleAstuce, "data-visible", astuceDite ? "" : null);
+    if (motEnCours) {
+      const orateur = plan.figures.find((f) => f.orateur);
+      const p = orateur ? poseA(orateur, t, plan, foule) : { ...plan.geometrie.orateur, s: 0 };
+      const x = Math.max(o.width * 0.27, Math.min(o.width * 0.73, p.x));
+      const y = p.y - (D * p.s) / 2 - 16;
+      for (const bulle of [bulleInfo, bulleAstuce]) if (bulle) bulle.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
+    }
   };
 }

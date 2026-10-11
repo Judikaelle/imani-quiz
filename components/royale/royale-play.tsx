@@ -42,7 +42,7 @@ import {
   VOLET_DE_SORTIE,
 } from "@/lib/multi/passages";
 import {
-  DUREE_DE_REVELATION_MS,
+  dureeDeRevelation,
   dureeDuBalayage,
   gigueDeCharniere,
   MARGE_DE_CHARNIERE_MS,
@@ -286,7 +286,10 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
         ? passageDEntree(VOLET_D_ENTREE, tEntree, null, departDuVolet)
         : passageDEntree(VOLET_D_ENTREE, tEntree, entreeEnMain.arriveeMs, entreeEnMain.departMs);
   const laRevelationCourt =
-    passageEntree !== null && tEntree !== null && revelationEnCours(passageEntree, tEntree, DUREE_DE_REVELATION_MS);
+    passageEntree !== null &&
+    tEntree !== null &&
+    // La révélation de CETTE question : avec sa feinte ou sa ruée, elle dure plus.
+    revelationEnCours(passageEntree, tEntree, dureeDeRevelation(entreeEnMain?.tour ?? resolution?.tour ?? 0));
   const gel = !chronoTombe && entreeEnMain?.gel && passageEntree && !passageEntree.basculee ? entreeEnMain.gel : null;
   const departDeLaRevelation = passageEntree ? departDeRevelation(passageEntree) : null;
   const revelationDansMs = departDeLaRevelation !== null && tEntree !== null ? departDeLaRevelation - tEntree : 0;
@@ -455,6 +458,7 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
           myAnswered={false}
           myStaked={false}
           autresEngages={false}
+          lettres
           /* PAS DE `.then(poll)` ICI, et c'est la moitié du trafic du mode : un
              relevé après chaque réponse, c'est cinquante requêtes de plus par
              question — exactement ce que les charnières viennent supprimer.

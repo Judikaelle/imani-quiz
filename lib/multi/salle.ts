@@ -27,7 +27,7 @@ import {
   partieSArreteApresDepart,
   salleOuverte,
 } from "@/lib/multi/regles";
-import { DUREE_DE_REVELATION_MS, dureeDuBalayage, PASSAGE_D_ENTREE_MS, survivants } from "@/lib/multi/royale";
+import { dureeDeRevelation, dureeDuBalayage, PASSAGE_D_ENTREE_MS, survivants } from "@/lib/multi/royale";
 
 /**
  * Le salon d'une partie à plusieurs : la créer, y entrer, choisir sa figure,
@@ -416,7 +416,7 @@ export async function quitterPartie(partieId: string, username: string) {
               revealStartedAt: nextWholeSecond(
                 Date.now() +
                   PASSAGE_D_ENTREE_MS +
-                  DUREE_DE_REVELATION_MS +
+                  dureeDeRevelation(p.currentIndex) +
                   dureeDuBalayage(survivants(joueurs).filter((u) => u !== username).length) +
                   DEPART_DU_REVEAL_MS,
               ),

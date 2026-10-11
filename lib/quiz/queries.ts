@@ -21,6 +21,12 @@ export interface SessionQuestion {
   image: string | null;
   mnemonic: string | null;
   choiceNotes: Record<string, string> | null;
+  /**
+   * Le statut de vérification de Hyphe. Une question `flagged` garde son
+   * « Le savais-tu ? » pour elle à la fin de la trappe (`motDeLaFin`).
+   * Facultatif : les questions de démonstration n'en ont pas.
+   */
+  factCheck?: string | null;
   documentId: string;
   documentTitle: string;
   documentSlug: string;

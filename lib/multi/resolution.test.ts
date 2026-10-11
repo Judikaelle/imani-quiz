@@ -11,7 +11,8 @@ import { DEPART_DU_REVEAL_MS, plafondDe } from "./regles";
 import { lireResolution, tourDemande } from "./resolution";
 import {
   AVANCE_DU_MENEUR_MS,
-  DUREE_DE_REVELATION_MS,
+  DUREE_MAX_DE_REVELATION_MS,
+  dureeDeRevelation,
   dureeDuBalayage,
   GIGUE_DE_CHARNIERE_MS,
   gigueDeCharniere,
@@ -151,7 +152,8 @@ describe("la résolution d'un tour", () => {
       );
     }
     // NÉGATIF D'UN PASSAGE ET D'UNE RÉVÉLATION : le départ de la question
-    // suivante réserve PASSAGE_D_ENTREE_MS puis DUREE_DE_REVELATION_MS avant le
+    // suivante réserve PASSAGE_D_ENTREE_MS puis la révélation de la question
+    // — `dureeDeRevelation`, la première a sa feinte — avant le
     // balayage (jeu.ts), tandis que l'ancre du balayage est ce départ moins la
     // lecture et le balayage seulement. Ce champ part donc à -(passage +
     // révélation) et franchit zéro quand la grille commence. Sans la réserve du
@@ -161,7 +163,7 @@ describe("la résolution d'un tour", () => {
     // La seconde de marge en dessous est le reliquat d'arrondi de
     // nextWholeSecond : le client attend ce souffle immobile au lieu de
     // rattraper, plutôt qu'une grille qui démarre en cours de route.
-    const avantLaGrille = PASSAGE_D_ENTREE_MS + DUREE_DE_REVELATION_MS;
+    const avantLaGrille = PASSAGE_D_ENTREE_MS + dureeDeRevelation(0);
     assert.ok(
       r.balayageElapsedMs > -(avantLaGrille + 1_000) && r.balayageElapsedMs <= -avantLaGrille + 1,
       `le balayage est daté à ${r.balayageElapsedMs} ms, hors de la fenêtre de révélation attendue`,
@@ -381,7 +383,7 @@ describe("la résolution d'un tour", () => {
       MARGE_DE_CHARNIERE_MS +
       gigue +
       PASSAGE_D_ENTREE_MS +
-      DUREE_DE_REVELATION_MS +
+      DUREE_MAX_DE_REVELATION_MS +
       dureeDuBalayage(plafondDe("royale")) +
       LECTURE_MAX_MS;
     assert.equal(
@@ -480,7 +482,7 @@ describe("le dernier balayage d'une royale", () => {
     // Le passage d'entrée et la révélation se jouent AVANT le dernier balayage,
     // comme avant tous les autres : sans leur réserve, la grille finale était
     // finie quand la révélation s'achevait, et l'écran sautait au classement.
-    const avantGrille = PASSAGE_D_ENTREE_MS + DUREE_DE_REVELATION_MS;
+    const avantGrille = PASSAGE_D_ENTREE_MS + dureeDeRevelation(0);
     const p = await lirePartie(id);
     assert.ok(
       p.revealStartedAt!.getTime() >= cloture + avantGrille + dureeDuBalayage(aBalayer) + DEPART_DU_REVEAL_MS,
@@ -511,7 +513,7 @@ describe("le dernier balayage d'une royale", () => {
     const lu = await lireResolution(id, HOTE, 0);
     if (lu.quoi !== "resolution") return assert.fail(`attendu une résolution, reçu ${lu.quoi}`);
     assert.equal(lu.resolution.suite.quoi, "fin");
-    const avantGrille = PASSAGE_D_ENTREE_MS + DUREE_DE_REVELATION_MS;
+    const avantGrille = PASSAGE_D_ENTREE_MS + dureeDeRevelation(0);
     assert.ok(
       Math.abs(lu.resolution.balayageElapsedMs + avantGrille) < 1_000,
       `le dernier balayage est daté à ${lu.resolution.balayageElapsedMs} ms, il devait partir à ${-avantGrille}`,
