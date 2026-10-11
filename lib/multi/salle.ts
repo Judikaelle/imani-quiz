@@ -2,7 +2,6 @@ import { and, desc, eq, gt, inArray, like, notLike } from "drizzle-orm";
 import { DEMO_USERNAME_PREFIX, isDemoUsername } from "@/lib/auth/demo";
 import type { DrizzleDb } from "@/lib/db/client";
 import { partie, partieJoueur } from "@/lib/db/schema";
-import { isAvatarId } from "@/lib/duel/avatars";
 import { BORNES, borner } from "@/lib/duel/bornes";
 import { DUEL_COUNTDOWN_SECONDS, DUEL_TIMER_SECONDS, nextWholeSecond } from "@/lib/duel/chrono";
 import { codeUnique } from "@/lib/duel/code";
@@ -11,7 +10,9 @@ import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
 import { codeNormalise } from "@/lib/duel/entree";
 import { lectureDe } from "@/lib/duel/lecture";
 import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
-import { estBot, placesDeBots, prochainBot } from "@/lib/multi/bots";
+import { figureDuCompte } from "@/lib/figure/compte";
+import { estFigure, figureDe, paireDe } from "@/lib/figure/figure";
+import { estBot, figuresDesBotsAReprendre, placesDeBots, prochainBot } from "@/lib/multi/bots";
 import { prendreUnePlace } from "@/lib/multi/place";
 import {
   bornesDesBots,
@@ -122,6 +123,10 @@ export async function creerPartie(hote: string, options: CreerPartieOptions = {}
   // sans code proposait ensuite. L'identifiant est donc tiré ici.
   const id = crypto.randomUUID();
   const maintenant = Date.now();
+  // La figure de l'hôte vient de son compte ; aucun bot ne prendra sa
+  // silhouette.
+  const figureDeLHote = await figureDuCompte(db, hote);
+  const silhouettes = new Set([paireDe(figureDe(figureDeLHote, hote))]);
   await db.batch([
     db.insert(partie).values({
       id,
@@ -135,12 +140,12 @@ export async function creerPartie(hote: string, options: CreerPartieOptions = {}
       viesInitiales: modeDeJeu === "royale" ? vies : null,
     }),
     db.insert(partieJoueur).values([
-      { partieId: id, username: hote, joinedAtMs: maintenant, vies },
+      { partieId: id, username: hote, avatar: figureDeLHote, joinedAtMs: maintenant, vies },
       // Arrivés une milliseconde après l'hôte, chacun la sienne : l'ordre du
       // salon est celui des exemplaires — les sept caractères, puis leurs
       // copies. Le compte est déjà borné par le mode ; `placesDeBots` ne
-      // laisse de toute façon pas deux bots sous la même figure.
-      ...placesDeBots(bots).map((p, i) => ({
+      // laisse de toute façon pas deux bots sous la même silhouette.
+      ...placesDeBots(bots, silhouettes).map((p, i) => ({
         partieId: id,
         username: p.username,
         avatar: p.avatar,
@@ -162,17 +167,19 @@ async function entrer(db: DrizzleDb, salle: typeof partie.$inferSelect | undefin
     // Compter et s'asseoir d'une seule écriture : voir prendreUnePlace. Si
     // quelqu'un a pris la dernière place entre-temps, on le dit plutôt que
     // d'ouvrir une salle où l'on n'est pas.
+    // Avec la figure de son compte : plus rien à choisir en arrivant.
     const assis = await prendreUnePlace(
       db,
       PLACES,
       salle!.id,
       arrivant,
-      null,
+      await figureDuCompte(db, arrivant),
       Date.now(),
       plafondDe(mode),
       salle!.viesInitiales,
     );
     if (!assis && !(await joueursDe(db, salle!.id)).some((j) => j.username === arrivant)) return { error: "full" };
+    if (assis) await rhabillerLesBots(db, salle!.id);
   }
   return { id: salle!.id };
 }
@@ -236,16 +243,34 @@ export async function rejoindreDernierePartie(
   return entrer(db, salles.find((s) => s.id === id), arrivant);
 }
 
-export async function choisirAvatarMulti(partieId: string, username: string, avatarId: string) {
-  if (!isAvatarId(avatarId)) return;
+/**
+ * Une figure changée au salon — celle que l'atelier vient de garder. Seule une
+ * figure du catalogue s'écrit (`estFigure`), et les bots qui portaient
+ * désormais la même silhouette se rhabillent.
+ */
+export async function choisirAvatarMulti(partieId: string, username: string, figure: string) {
+  if (!estFigure(figure)) return;
   const db = getDuelDb();
   const lue = await partiePourJoueur(db, partieId, username);
   if (!lue || lue.partie.status !== "waiting") return;
   await db
     .update(partieJoueur)
-    .set({ avatar: avatarId })
+    .set({ avatar: figure })
     .where(and(eq(partieJoueur.partieId, partieId), eq(partieJoueur.username, username)))
     .run();
+  await rhabillerLesBots(db, partieId);
+}
+
+/** Les bots sous la silhouette d'une personne en changent — voir `figuresDesBotsAReprendre`. */
+async function rhabillerLesBots(db: DrizzleDb, partieId: string) {
+  const joueurs = await joueursDe(db, partieId);
+  for (const r of figuresDesBotsAReprendre(joueurs)) {
+    await db
+      .update(partieJoueur)
+      .set({ avatar: r.avatar })
+      .where(and(eq(partieJoueur.partieId, partieId), eq(partieJoueur.username, r.username)))
+      .run();
+  }
 }
 
 /** L'hôte fait entrer un bot de plus, tant que le salon a de la place. */
@@ -255,7 +280,8 @@ export async function ajouterBot(partieId: string, username: string) {
   if (!lue || lue.partie.status !== "waiting" || lue.partie.hostUsername !== username) return;
   const mode = modeDeLaPartie(lue.partie);
   if (lue.joueurs.length >= plafondDe(mode)) return;
-  const bot = prochainBot(lue.joueurs.map((j) => j.username), bornesDesBots(mode).max);
+  const silhouettes = new Set(lue.joueurs.map((j) => paireDe(figureDe(j.avatar, j.username))));
+  const bot = prochainBot(lue.joueurs.map((j) => j.username), bornesDesBots(mode).max, silhouettes);
   if (!bot) return;
   await prendreUnePlace(
     db,

@@ -2,7 +2,8 @@ import { and, desc, eq, gt, inArray, like, notLike } from "drizzle-orm";
 import { DEMO_USERNAME_PREFIX, isDemoUsername } from "@/lib/auth/demo";
 import type { DrizzleDb } from "@/lib/db/client";
 import { partie, partieJoueur, partieMatch, partieMatchJoueur, partieReponse } from "@/lib/db/schema";
-import { isAvatarId } from "@/lib/duel/avatars";
+import { figureDuCompte } from "@/lib/figure/compte";
+import { estFigure, figureDe, paireDe } from "@/lib/figure/figure";
 import { BORNES, borner, formatDeMatch } from "@/lib/duel/bornes";
 import { DUEL_COUNTDOWN_SECONDS, DUEL_TIMER_SECONDS, nextWholeSecond } from "@/lib/duel/chrono";
 import { codeUnique } from "@/lib/duel/code";
@@ -14,7 +15,7 @@ import type { MatchThemeMode } from "@/lib/duel/match-format";
 import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
 import type { SessionQuestion } from "@/lib/quiz/queries";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
-import { estBot, placesDeBots, prochainBot } from "@/lib/multi/bots";
+import { estBot, figuresDesBotsAReprendre, placesDeBots, prochainBot } from "@/lib/multi/bots";
 import { type MancheNoteeMulti, manchesEnCache, mettreEnCacheManche } from "@/lib/multi/cache-manches";
 import { deciderIssueDuMatchMulti, roundsToWin } from "@/lib/multi/match-format";
 import { prendreUnePlace } from "@/lib/multi/place";
@@ -126,16 +127,16 @@ export async function creerPartieMatch(hote: string, options: CreerPartieMatchOp
     .get();
 
   const maintenant = Date.now();
+  const figureDeLHote = await figureDuCompte(db, hote);
   await db
     .insert(partieMatchJoueur)
     .values([
-      { matchId: ligne.id, username: hote, joinedAtMs: maintenant },
+      { matchId: ligne.id, username: hote, avatar: figureDeLHote, joinedAtMs: maintenant },
       // Arrivés une milliseconde après l'hôte, chacun la sienne — même
       // convention que creerPartie côté partie rapide. Les Playoffs sont un
       // mode classique, et y restent : `BORNES.bots` les tient à sept, donc à
-      // un seul exemplaire par caractère, et `placesDeBots` leur rend alors
-      // exactement les sept mêmes noms et les sept mêmes figures qu'avant.
-      ...placesDeBots(bots).map((p, i) => ({
+      // un seul exemplaire par caractère. Aucun ne prend la silhouette de l'hôte.
+      ...placesDeBots(bots, new Set([paireDe(figureDe(figureDeLHote, hote))])).map((p, i) => ({
         matchId: ligne.id,
         username: p.username,
         avatar: p.avatar,
@@ -159,8 +160,9 @@ async function entrerMatch(
   if (entree.quoi === "complet") return { error: "full" };
   if (entree.quoi === "prendre-une-place") {
     // Même écriture d'un seul tenant que le salon d'une partie rapide.
-    const assis = await prendreUnePlace(db, PLACES, salle!.id, arrivant, null, Date.now(), MULTI_MAX_JOUEURS);
+    const assis = await prendreUnePlace(db, PLACES, salle!.id, arrivant, await figureDuCompte(db, arrivant), Date.now(), MULTI_MAX_JOUEURS);
     if (!assis && !(await joueursDuMatch(db, salle!.id)).some((j) => j.username === arrivant)) return { error: "full" };
+    if (assis) await rhabillerLesBotsDuMatch(db, salle!.id);
   }
   return { id: salle!.id };
 }
@@ -205,16 +207,29 @@ export async function rejoindreDernierPartieMatch(arrivant: string): Promise<Rej
   return entrerMatch(db, salles.find((s) => s.id === id), arrivant);
 }
 
-export async function choisirAvatarMatch(matchId: string, username: string, avatarId: string) {
-  if (!isAvatarId(avatarId)) return;
+/** Même chose que `choisirAvatarMulti`, pour un salon de Playoffs. */
+export async function choisirAvatarMatch(matchId: string, username: string, figure: string) {
+  if (!estFigure(figure)) return;
   const db = getDuelDb();
   const lue = await matchPourJoueur(db, matchId, username);
   if (!lue || lue.match.status !== "waiting") return;
   await db
     .update(partieMatchJoueur)
-    .set({ avatar: avatarId })
+    .set({ avatar: figure })
     .where(and(eq(partieMatchJoueur.matchId, matchId), eq(partieMatchJoueur.username, username)))
     .run();
+  await rhabillerLesBotsDuMatch(db, matchId);
+}
+
+async function rhabillerLesBotsDuMatch(db: DrizzleDb, matchId: string) {
+  const joueurs = await joueursDuMatch(db, matchId);
+  for (const r of figuresDesBotsAReprendre(joueurs)) {
+    await db
+      .update(partieMatchJoueur)
+      .set({ avatar: r.avatar })
+      .where(and(eq(partieMatchJoueur.matchId, matchId), eq(partieMatchJoueur.username, r.username)))
+      .run();
+  }
 }
 
 export async function ajouterBotMatch(matchId: string, username: string) {
@@ -222,7 +237,8 @@ export async function ajouterBotMatch(matchId: string, username: string) {
   const lue = await matchPourJoueur(db, matchId, username);
   if (!lue || lue.match.status !== "waiting" || lue.match.hostUsername !== username) return;
   if (lue.joueurs.length >= MULTI_MAX_JOUEURS) return;
-  const bot = prochainBot(lue.joueurs.map((j) => j.username), BORNES.bots.max);
+  const silhouettes = new Set(lue.joueurs.map((j) => paireDe(figureDe(j.avatar, j.username))));
+  const bot = prochainBot(lue.joueurs.map((j) => j.username), BORNES.bots.max, silhouettes);
   if (!bot) return;
   await prendreUnePlace(db, PLACES, matchId, bot.username, bot.avatar, Date.now(), MULTI_MAX_JOUEURS);
 }

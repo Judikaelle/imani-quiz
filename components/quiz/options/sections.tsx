@@ -1,20 +1,22 @@
 "use client";
 
+import { useState } from "react";
 import { logout } from "@/app/login/actions";
 import { ChoixDeLArrivee } from "@/components/quiz/choix-de-l-arrivee";
 import { ChoixDuRythme } from "@/components/quiz/choix-du-rythme";
 import { GamepadDiagnostic } from "@/components/quiz/gamepad-diagnostic";
 import { Slider, TableauDesTouches, Toggle } from "@/components/quiz/options/controles";
-import { AVATARS, avatarEmoji } from "@/lib/duel/avatars";
+import { AtelierDeFigure } from "@/components/figure/atelier";
+import { FigureDuJoueur } from "@/components/figure/figure";
+import { garderMaFigure, useMaFigure } from "@/components/figure/ma-figure";
+import { encoderFigure, figureDe } from "@/lib/figure/figure";
 import { toggleFullscreen, useIsFullscreen } from "@/lib/fullscreen";
 import {
-  readAvatar,
   readFxEnabled,
   readFxVolume,
   readHideCode,
   readMusicVolume,
   SETTINGS_DEFAULTS,
-  writeAvatar,
   writeFxEnabled,
   writeFxVolume,
   writeHideCode,
@@ -166,13 +168,14 @@ export function SectionClavier() {
 }
 
 export function SectionProfil({ playerName, isDemo }: { playerName: string; isDemo: boolean }) {
-  const avatar = useReglage(readAvatar, null);
+  const ma = useMaFigure();
+  const [atelier, setAtelier] = useState(false);
 
   return (
     <Bloc titre="Compte">
-      <div className="flex items-center gap-4">
-        <span className="flex size-14 items-center justify-center rounded-full text-2xl" style={{ background: "var(--candy-p1)" }}>
-          {avatarEmoji(avatar)}
+      <div className="flex flex-wrap items-center gap-4">
+        <span className="grid size-16 place-items-center rounded-[1.2rem] border-[3px] bg-card" style={{ borderColor: "var(--candy-gold)" }}>
+          {ma && <FigureDuJoueur avatar={ma.figure} joueur={ma.joueur} className="size-14" label={`Ta figure`} />}
         </span>
         <span>
           <span className="block text-lg font-black">{playerName}</span>
@@ -180,44 +183,23 @@ export function SectionProfil({ playerName, isDemo }: { playerName: string; isDe
             {isDemo ? "Compte de démonstration" : "Compte personnel"}
           </span>
         </span>
+        {/* La figure suit le compte, d'un appareil à l'autre, et part dans
+            chaque partie où l'on s'assoit. Elle se compose dans l'atelier,
+            comme depuis la barre système ou le salon. */}
+        {ma && (
+          <button type="button" onClick={() => setAtelier(true)} className="candy-btn ml-auto bg-card px-4 py-2 text-sm">
+            Modifier ma figure
+          </button>
+        )}
       </div>
-
-      {/* La figure vit par partie, choisie dans le salon : ceci n'est que
-          celle qu'on y proposera d'emblée. L'écran affichait jusqu'ici un
-          renard écrit en dur, qui se faisait passer pour un vrai choix. */}
-      <div>
-        <p className="mb-2 text-xs text-muted-foreground">Figure proposée dans le salon</p>
-        {/*
-         * Même correctif que AvatarPicker (components/quiz/duel-menu.tsx),
-         * dont cet écran a sa PROPRE copie de markup plutôt que le composant
-         * partagé : à cinquante figures cette grille reprenait dix lignes de
-         * boutons de 40 px sur un téléphone (mesuré à la tranche 2 : de 86 à
-         * 454 px, soit +368 px), assez pour faire défiler une page qui tenait
-         * pile à l'écran avant (812 px). max-h-52 montre quatre rangées
-         * pleines plus un soupçon de la cinquième — voir le commentaire
-         * d'AvatarPicker pour le raisonnement complet et la convention
-         * suivie.
-         */}
-        <div className="flex max-h-52 flex-wrap gap-1.5 overflow-y-auto">
-          {AVATARS.map((a) => (
-            <button
-              key={a.id}
-              type="button"
-              onClick={() => writeAvatar(a.id)}
-              aria-pressed={avatar === a.id}
-              aria-label={a.label}
-              title={a.label}
-              className="flex size-10 items-center justify-center rounded-xl border-[3px] text-xl transition-transform hover:-translate-y-0.5"
-              style={{
-                borderColor: avatar === a.id ? "var(--candy-gold)" : "var(--border)",
-                background: avatar === a.id ? "var(--card)" : "transparent",
-              }}
-            >
-              {a.emoji}
-            </button>
-          ))}
-        </div>
-      </div>
+      {atelier && ma && (
+        <AtelierDeFigure
+          depart={figureDe(ma.figure, ma.joueur)}
+          nom={playerName}
+          onGarder={(f) => garderMaFigure(encoderFigure(f))}
+          onFermer={() => setAtelier(false)}
+        />
+      )}
 
       <button
         type="button"

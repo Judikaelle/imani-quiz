@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AVATARS } from "@/lib/duel/avatars";
 import { readHideCode, writeHideCode } from "@/lib/settings";
 
 /** 20px, tracé, currentColor — lisibles à cette taille là où un emoji ne le serait pas. */
@@ -110,62 +109,6 @@ export function CodeCard({ code }: { code: string }) {
       <p className="mt-2 text-xs text-muted-foreground" aria-live="polite">
         {copied ? "Copié !" : hidden ? "Masqué pour le stream — le bouton copier fonctionne toujours." : "En stream ? Masque-le avec l'œil."}
       </p>
-    </div>
-  );
-}
-
-/**
- * Le choix de la figure, dans le salon.
- *
- * Par partie et non par compte — il n'existe pas de table d'utilisateurs ici,
- * et c'est de toute façon dans le salon qu'on veut choisir. Le dernier choix
- * est retenu sur l'appareil et proposé d'emblée, pour que ce soit un geste
- * facultatif plutôt qu'une case à remplir avant chaque partie.
- */
-export function AvatarPicker({ chosen, onPick }: { chosen: string | null; onPick: (id: string) => void }) {
-  return (
-    <div className="flex flex-col items-center gap-2">
-      <p className="text-[0.65rem] font-black uppercase tracking-[0.25em] text-muted-foreground">Ta figure</p>
-      {/*
-       * Hauteur bornée, défilement vertical. À cinquante figures cette grille
-       * reprend neuf lignes de boutons de 44 px sur un téléphone (mesuré à la
-       * tranche 2 : +350 px de haut) dans les deux écrans qui partagent ce
-       * composant — à l'époque le salon du Multijoueur et celui du duel —
-       * assez pour repousser le bouton du salon sous la ligne de flottaison alors que
-       * l'écran vise justement à tenir dedans (min-h-dvh ... justify-center).
-       *
-       * max-h-56 montre quatre rangées pleines plus un soupçon de la
-       * cinquième qui dépasse : assez pour qu'on VOIE qu'il y a plus en
-       * dessous, sans laisser le sélecteur manger l'écran — la convention
-       * déjà posée ailleurs dans ce dépôt pour une liste qui déborde (voir
-       * max-h-64 overflow-y-auto sur components/quiz/matieres-picker.tsx).
-       * Le clavier et la manette l'atteignent sans réglage de plus : poser le
-       * focus fait défiler son ancêtre le plus proche par défaut, et
-       * lib/gamepad/use-gamepad-navigation.ts ne passe jamais
-       * `preventScroll` à `.focus()`.
-       */}
-      <div className="flex max-h-56 flex-wrap items-center justify-center gap-1.5 overflow-y-auto">
-        {AVATARS.map((a) => {
-          const active = chosen === a.id;
-          return (
-            <button
-              key={a.id}
-              type="button"
-              onClick={() => onPick(a.id)}
-              aria-pressed={active}
-              aria-label={a.label}
-              title={a.label}
-              className="flex size-11 items-center justify-center rounded-xl border-[3px] text-2xl transition-transform hover:-translate-y-0.5"
-              style={{
-                borderColor: active ? "var(--candy-gold)" : "var(--border)",
-                background: active ? "var(--card)" : "transparent",
-              }}
-            >
-              {a.emoji}
-            </button>
-          );
-        })}
-      </div>
     </div>
   );
 }

@@ -26,9 +26,16 @@ function useLargeur(ref: RefObject<HTMLElement | null>): number {
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const observateur = new ResizeObserver(([e]) => setLargeur(e.contentRect.width));
+    let image = 0;
+    const observateur = new ResizeObserver(([e]) => {
+      cancelAnimationFrame(image);
+      image = requestAnimationFrame(() => setLargeur(e.contentRect.width));
+    });
     observateur.observe(el);
-    return () => observateur.disconnect();
+    return () => {
+      cancelAnimationFrame(image);
+      observateur.disconnect();
+    };
   }, [ref]);
   return largeur;
 }

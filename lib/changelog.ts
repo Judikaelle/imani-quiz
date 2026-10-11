@@ -144,6 +144,35 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.56.0",
+    date: "2026-10-11",
+    heure: "10:05",
+    pousseur: "Pierre",
+    title: "L’atelier des figures",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Les figures dessinées remplacent les cinquante emoji.** Chacun compose la sienne dans l’atelier&nbsp;: quatorze couleurs, huit formes, huit paires d’yeux, huit bouches, sept coiffes et sept accessoires. On l’ouvre depuis sa figure, en haut à droite de l’écran à côté du volume, depuis le salon (« Modifier ma figure », ou « Au hasard ») et depuis Options › Compte. Une option se choisit en appuyant dessus&nbsp;; à la manette, LB et RB changent de catégorie, Y tire au hasard, B annule et Start garde — au clavier, Q et E, R, Échap et Entrée.",
+      },
+      {
+        kind: "changement",
+        text: "**La figure suit le compte, d’un appareil à l’autre**, et l’on s’assoit avec elle dans chaque partie&nbsp;: plus rien à choisir au salon, plus de grille de cinquante emoji à faire défiler. La retoucher au salon l’écrit pour la partie en cours et pour les suivantes.",
+      },
+      {
+        kind: "changement",
+        text: "**Les bots tirent leur figure au hasard, sans jamais prendre la silhouette d’une personne présente** — sa couleur et sa forme, ce à quoi on se repère dans une colonne de vingt-cinq. Si quelqu’un arrive ou se rhabille sous la silhouette d’un bot, c’est le bot qui en change.",
+      },
+      {
+        kind: "changement",
+        text: "**Partout, la figure a pris la place de l’emoji**&nbsp;: les colonnes du Battle Royale, les boules de la trappe, le projecteur et le classement du Multijoueur, le cahier de classe, Options. En petit, elle est cadrée serré, le corps plus gros d’un cinquième. Les parties d’avant gardent un visage&nbsp;: chaque ancien emoji devient une figure tirée de lui, toujours la même.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **une table `figure_joueur` dans la base de jeu**, migration 0018, à appliquer en production avant de servir cette version.",
+      },
+    ],
+  },
+  {
     version: "0.55.5",
     date: "2026-10-11",
     heure: "09:40",

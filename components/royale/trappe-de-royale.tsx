@@ -5,7 +5,7 @@ import { reducedMotion } from "@/components/quiz/use-count-up";
 import { AstuceEnValeur } from "@/components/quiz/astuce-en-valeur";
 import { ColonnesDeRoyale } from "@/components/royale/colonnes-de-royale";
 import { JaugeDeRoyale } from "@/components/royale/jauge-de-royale";
-import { avatarEmoji } from "@/lib/duel/avatars";
+import { FigureDuJoueur } from "@/components/figure/figure";
 import { tailleDEnonce, tailleDeProposition } from "@/lib/quiz/typo";
 import type { ResolutionDeTour } from "@/lib/multi/resolution";
 import type { FigureDeRoyale, PalierDeRoyale } from "@/lib/multi/royale-ecran";
@@ -322,7 +322,7 @@ export function TrappeDeRoyale({
             style={{ opacity: 0 }}
           >
             <span className="trappe-boule__onde" />
-            <span className="trappe-boule__figure">{avatarEmoji(s.avatar)}</span>
+            <FigureDuJoueur avatar={s.avatar} joueur={s.username} className="trappe-boule__figure" />
           </div>
         ))}
         {plan?.bulles.map((b, i) => (

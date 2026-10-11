@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from
 import { usePathname, useRouter } from "next/navigation";
 import { quitterPartieAction } from "@/app/multi/actions";
 import { quitterPartieMatchAction } from "@/app/multi/match/actions";
+import { BoutonDeFigure } from "@/components/figure/bouton-de-figure";
 import { IconBack, IconCompress, IconExpand, IconHome, IconVolume } from "@/components/ui/icons";
 import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
 import { readMaster, useMasterVolume, writeMaster } from "@/lib/audio";
@@ -140,13 +141,22 @@ export function SystemBar() {
       racine.style.setProperty("--barre-droite", `${Math.round((droite ? largeur - droite.left : 16) + 8)}px`);
     };
     mesurer();
-    const observateur = new ResizeObserver(mesurer);
+    // À l'image suivante : la pile observe la bande que cette mesure redimensionne,
+    // et deux observateurs qui se relancent dans la même image font lever au
+    // navigateur une « ResizeObserver loop » — que le journal des erreurs recueille.
+    let image = 0;
+    const plusTard = () => {
+      cancelAnimationFrame(image);
+      image = requestAnimationFrame(mesurer);
+    };
+    const observateur = new ResizeObserver(plusTard);
     if (coinGauche.current) observateur.observe(coinGauche.current);
     if (coinDroit.current) observateur.observe(coinDroit.current);
-    window.addEventListener("resize", mesurer);
+    window.addEventListener("resize", plusTard);
     return () => {
+      cancelAnimationFrame(image);
       observateur.disconnect();
-      window.removeEventListener("resize", mesurer);
+      window.removeEventListener("resize", plusTard);
     };
   }, [avecMenu, avecRetour]);
 
@@ -178,6 +188,9 @@ export function SystemBar() {
       )}
 
       <div ref={coinDroit} role="group" aria-label="Réglages" className="fixed right-4 top-4 z-50 flex items-center gap-2">
+        {/* Ma figure, qui ouvre l'atelier — hors partie et hors salon, qui a
+            son propre bouton. */}
+        <BoutonDeFigure className={BOUTON} visible={!enPartie} />
         <div className="flex items-center gap-2 rounded-xl border-[3px] border-border bg-card px-3 py-1.5">
           <button
             type="button"

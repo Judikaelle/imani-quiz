@@ -2,7 +2,7 @@
 
 import { PointsBreakdown } from "@/components/quiz/reveal/points-breakdown";
 import { type ChoixDEntree, classeDEntree } from "@/lib/reveal/entrees";
-import { avatarEmoji } from "@/lib/duel/avatars";
+import { FigureDuJoueur } from "@/components/figure/figure";
 import type { DuelPointsBreakdown } from "@/lib/duel/scoring";
 import { REGLAGE_ACTIF, stylePlacement, type PlacementBloc, type ReglageApparence, type ReglageRythmes } from "@/lib/reveal/reglage";
 
@@ -86,7 +86,7 @@ export function Decompte({
               style={{ background: tone }}
               aria-hidden="true"
             >
-              {avatarEmoji(avatar)}
+              <FigureDuJoueur avatar={avatar} joueur={who} className="size-[1.6em]" />
             </span>
             <span className="w-20 shrink-0 truncate text-sm font-black">{who}</span>
             <span className="min-w-0 flex-1">

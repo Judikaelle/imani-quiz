@@ -1,3 +1,4 @@
+import { lireFigure, paireDe } from "@/lib/figure/figure";
 import { after, before, describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { and, eq, sql } from "drizzle-orm";
@@ -149,14 +150,15 @@ describe("creerPartie — les exemplaires de bots d'une royale", () => {
     assert.equal(new Set(bots.map((b) => b.username)).size, bots.length);
   });
 
-  it("ne met pas deux joueurs sous la même figure : la grille sert à repérer la sienne d'un coup d'œil", async () => {
+  it("ne met pas deux joueurs sous la même silhouette : la grille sert à repérer la sienne d'un coup d'œil", async () => {
     const { id } = await creerPartie(HOTE, { count: 3, mode: "royale", bots: 49 });
     const assis = await db.select().from(partieJoueur).where(eq(partieJoueur.partieId, id)).all();
-    // L'hôte n'a pas encore choisi la sienne : sa ligne est nulle, et deux
-    // nulles ne sont pas un doublon.
-    const figures = assis.map((j) => j.avatar).filter((a): a is string => a !== null);
-    assert.equal(figures.length, plafondDe("royale") - 1);
-    assert.equal(new Set(figures).size, figures.length, `figures répétées : ${figures.join(", ")}`);
+    // Tout le monde arrive avec sa figure, l'hôte compris : celle de son
+    // compte. Couleur et forme ne se répètent pas.
+    const figures = assis.map((j) => lireFigure(j.avatar));
+    assert.ok(figures.every((f) => f !== null), `figures illisibles : ${assis.map((j) => j.avatar).join(", ")}`);
+    const silhouettes = figures.map((f) => paireDe(f!));
+    assert.equal(new Set(silhouettes).size, plafondDe("royale"), `silhouettes répétées : ${silhouettes.join(", ")}`);
   });
 });
 

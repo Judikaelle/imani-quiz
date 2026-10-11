@@ -96,7 +96,7 @@ export interface DuelState {
   code: string;
   hostUsername: string;
   guestUsername: string | null;
-  /** Identifiants de lib/duel/avatars.ts, null tant que le joueur n'a pas choisi (ou pour un duel antérieur aux figures). */
+  /** Identifiants de l'ancienne galerie d'emoji, ou une figure encodée (lib/figure/figure.ts) ; null pour un duel antérieur aux figures. */
   hostAvatar: string | null;
   guestAvatar: string | null;
   status: "waiting" | "playing" | "finished" | "abandoned";

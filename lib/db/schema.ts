@@ -247,7 +247,7 @@ export const duelSession = sqliteTable(
   questionStartedAt: integer("question_started_at", { mode: "timestamp" }),
   hostReady: integer("host_ready", { mode: "boolean" }).notNull().default(false),
   guestReady: integer("guest_ready", { mode: "boolean" }).notNull().default(false),
-  // La figure choisie dans le salon (voir lib/duel/avatars.ts), par partie et
+  // La figure choisie dans le salon (l'ancien lib/duel/avatars.ts), par partie et
   // non par compte : il n'existe pas de table d'utilisateurs ici, et c'est de
   // toute façon dans le salon qu'on veut la choisir. Nullable, donc sans
   // effet sur les duels déjà joués ni sur le code hérité de knowledge-base,
@@ -838,3 +838,23 @@ export const questionRetouche = sqliteTable(
   },
   (t) => [index("question_retouche_question").on(t.questionId, t.createdAt)],
 );
+
+/**
+ * La figure de chaque compte, composée dans l'atelier (lib/figure/figure.ts).
+ *
+ * Une ligne par compte, réécrite à chaque « Garder » : la figure suit le
+ * compte d'un appareil à l'autre — décidé par Pierre le 11 octobre 2026. Elle
+ * part de là dans chaque partie où l'on s'assoit, encodée dans la colonne
+ * `avatar` de la partie : changer de figure ensuite ne réécrit pas
+ * l'historique.
+ *
+ * Sans ligne, le compte a la figure tirée de son nom (`figureDe`).
+ */
+export const figureJoueur = sqliteTable("figure_joueur", {
+  username: text("username").primaryKey(),
+  /** `fig:ff5fa8.rond.tarte.sourire.couronne.aucun` — voir `encoderFigure`. */
+  figure: text("figure").notNull(),
+  updatedAt: integer("updated_at", { mode: "timestamp" })
+    .notNull()
+    .default(sql`(unixepoch())`),
+});

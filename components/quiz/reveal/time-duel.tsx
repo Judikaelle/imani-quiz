@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { formatSeconds } from "@/components/quiz/reveal/format";
 import { type Allure, allureDe, avancementSelon } from "@/lib/duel/allure";
 import { REGLAGE_ACTIF, type ReglageApparence, type ReglageRythmes } from "@/lib/reveal/reglage";
-import { avatarEmoji } from "@/lib/duel/avatars";
+import { FigureDuJoueur } from "@/components/figure/figure";
 
 /**
  * La course des temps de réponse.
@@ -106,7 +106,7 @@ function Couloir({
           title={who}
           aria-hidden="true"
         >
-          {avatarEmoji(avatar)}
+          <FigureDuJoueur avatar={avatar} joueur={who} className="size-[1.5em]" />
         </span>
         {/* Le chrono monte avec le coureur : c'est lui qui dit à quel moment
             de la question on est, et son arrêt est ce qu'on guette. */}
