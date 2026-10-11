@@ -144,6 +144,35 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.57.0",
+    date: "2026-10-11",
+    heure: "11:50",
+    pousseur: "Pierre",
+    title: "La trappe, comme dans la maquette",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Les feintes de l’annonce**, une question sur quatre à partir de la première, jamais deux fois la même d’affilée&nbsp;: le faux vert, la trappe qui hésite, la coupure de courant, la pub Tricky Cola, le compte qui bégaie, l’éternuement, la mauvaise enveloppe, la musique d’attente, pile ou face et le générique de fin. Chacune ajoute trois secondes à sa question.",
+      },
+      {
+        kind: "ajout",
+        text: "**La ruée**, une question sur quatre entre deux feintes&nbsp;: avant la dernière trappe, une partie de ses figures se faufile dans la bonne case — « pardon… pardon… » —, la case serre les rangs en clignotant d’or, puis le vert les renvoie dans leur trou&nbsp;: «&nbsp;Pas ta case&nbsp;!&nbsp;». Jamais ta figure.",
+      },
+      {
+        kind: "changement",
+        text: "**Les boules de la trappe sont vivantes**&nbsp;: c’est la figure de chacun, qui se bouscule dans sa case, laisse une traînée en filant, cligne des yeux et regarde ce qui se passe — la case qui s’ouvre, la bonne réponse, puis qui parle. Sur sa dernière vie, une goutte de sueur lui glisse sur la tempe. Ta boule, cerclée de blanc, porte «&nbsp;toi&nbsp;».",
+      },
+      {
+        kind: "changement",
+        text: "**Le mot de la fin se dit au milieu**&nbsp;: la personne qui a eu juste s’avance entre les propositions, l’écran s’assombrit autour d’elle, et sa bulle se tient au-dessus d’elle — «&nbsp;Le savais-tu&nbsp;?&nbsp;», puis «&nbsp;Pour s’en souvenir&nbsp;». De préférence une figure à lunettes. **Une question signalée garde son «&nbsp;Le savais-tu&nbsp;?&nbsp;» pour elle**&nbsp;: seule l’astuce se dit.",
+      },
+      {
+        kind: "changement",
+        text: "**Le reste de la maquette**&nbsp;: «&nbsp;Et la bonne réponse est…&nbsp;» dans une pilule blanche, les lettres A, B, C, D en couleur devant les propositions (à la question comme à la trappe), une case tombée reste noire avec son libellé — «&nbsp;B · Jupiter&nbsp;» —, l’en-tête dit au vert «&nbsp;33 debout · 2 sortent&nbsp;», le ruban du bilan «&nbsp;33 debout · 17 à la trappe&nbsp;» se colle avant le mot de la fin, et les tuiles de dernière vie clignotent en rouge dans les colonnes.",
+      },
+    ],
+  },
+  {
     version: "0.56.0",
     date: "2026-10-11",
     heure: "10:05",
@@ -466,7 +495,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.54.15",
     date: "2026-10-07",
-    heure: "12:40",
+    heure: "11:50",
     pousseur: "Pierre",
     title: "Le lot 14 de questions vérifiées",
     entries: [

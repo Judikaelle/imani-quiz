@@ -177,6 +177,8 @@ function Figure({
   const commun = {
     "data-figure": f.ligne.username,
     "data-etat": etat,
+    // Sur sa dernière vie, la tuile clignote en rouge — la mienne garde son or.
+    "data-derniere-vie": auBord && !moi && etat !== "tombe" ? "" : undefined,
     title: `${nom} — ${LIBELLE[etat]}`,
     "aria-label": `${nom} — ${LIBELLE[etat]}`,
   };
@@ -300,6 +302,7 @@ const BandeDeRoyale = memo(function BandeDeRoyale({ figures, monUsername }: { fi
             key={f.ligne.username}
             data-figure={f.ligne.username}
             data-etat={etat}
+            data-derniere-vie={f.vies === 1 && f.ligne.username !== monUsername && etat !== "tombe" ? "" : undefined}
             title={`${nom} — ${LIBELLE[etat]}`}
             aria-label={`${nom} — ${LIBELLE[etat]}`}
             className="royale-pose-figure flex flex-col items-center justify-center gap-0.5 rounded-xl border-2 py-1"

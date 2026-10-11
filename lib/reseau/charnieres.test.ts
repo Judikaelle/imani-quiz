@@ -7,7 +7,7 @@ import { lectureDe } from "@/lib/duel/lecture";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
 import {
   AVANCE_DU_MENEUR_MS,
-  DUREE_DE_REVELATION_MS,
+  DUREE_MAX_DE_REVELATION_MS,
   dureeDuBalayage,
   GIGUE_DE_CHARNIERE_MS,
   PASSAGE_D_ENTREE_MS,
@@ -55,7 +55,7 @@ function pireDelaiLegitime(): number {
   // épinglerait un nombre que la production ne peut plus atteindre.
   const elapsedMsPire = -(
     PASSAGE_D_ENTREE_MS +
-    DUREE_DE_REVELATION_MS +
+    DUREE_MAX_DE_REVELATION_MS +
     dureeDuBalayage(plafondDe("royale")) +
     lectureDe(question.question)
   );
@@ -125,11 +125,11 @@ describe("delaiDeCharniere", () => {
     );
   });
 
-  it("canari — le pire délai légitime vaut exactement 181 199 ms aujourd'hui", () => {
+  it("canari — le pire délai légitime vaut exactement 184 199 ms aujourd'hui", () => {
     // Le test précédent ne peut rougir que si le pire cas DÉPASSE le plafond
     // (240 000 ms) : une marge de plus de soixante secondes, dans laquelle
     // questionTimerSeconds, plafondDe("royale"), la durée de la grille,
-    // DUREE_DE_REVELATION_MS, PASSAGE_D_ENTREE_MS ou les constantes de frappe
+    // DUREE_MAX_DE_REVELATION_MS, PASSAGE_D_ENTREE_MS ou les constantes de frappe
     // peuvent bouger sans qu'aucun test ne le remarque — alors que le chiffre
     // écrit dans la docstring de PLAFOND_DE_CHARNIERE_MS devient faux dès
     // qu'une seule d'entre elles change. Cette égalité-ci est le
@@ -138,7 +138,7 @@ describe("delaiDeCharniere", () => {
     // main — plutôt que la docstring qu'il faudrait deviner périmée.
     assert.equal(
       pireDelaiLegitime(),
-      181_199,
+      184_199,
       "le pire délai légitime a changé : recalcule-le et mets à jour la docstring de PLAFOND_DE_CHARNIERE_MS",
     );
   });

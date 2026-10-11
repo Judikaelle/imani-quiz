@@ -10,7 +10,7 @@ import { arbitrerPartie } from "@/lib/multi/jeu";
 import { DEPART_DU_REVEAL_MS, doitArbitrerMulti, meneurDe, plafondDe } from "@/lib/multi/regles";
 import {
   classementRoyale,
-  DUREE_DE_REVELATION_MS,
+  DUREE_MAX_DE_REVELATION_MS,
   dureeDuBalayage,
   estElimine,
   gigueDeCharniere,
@@ -325,7 +325,7 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
       MARGE_DE_CHARNIERE_MS +
       gigue +
       PASSAGE_D_ENTREE_MS +
-      DUREE_DE_REVELATION_MS +
+      DUREE_MAX_DE_REVELATION_MS +
       dureeDuBalayage(plafondDe("royale")) +
       LECTURE_MAX_MS;
     return {

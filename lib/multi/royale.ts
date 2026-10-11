@@ -333,8 +333,10 @@ export const TEMPS_DE_SORTIE_MS = 1_000;
  * chaque figure sort de sa colonne et rejoue sa sélection (3,6 s pour la
  * question entière), l'annonce, les trappes des mauvaises réponses qui
  * s'ouvrent l'une après l'autre et les chutes, le vert, puis le mot de la fin
- * dit par une personne qui a eu juste — l'information complémentaire (4,3 s),
- * puis l'astuce (3,4 s) —, et le retour dans les colonnes. Un test de
+ * dit par une personne qui a eu juste — l'information complémentaire (4 s),
+ * puis l'astuce (3,2 s) —, et le retour dans les colonnes. C'est la durée
+ * d'une question sans feinte ni ruée : `dureeDeRevelation` y ajoute la
+ * leur. Un test de
  * trappe.test.ts garde que la plus longue des scènes — cinquante figures,
  * quatre propositions, toutes les cases pleines, les deux mots — tient dans
  * cette durée. Elle en faisait quinze tant que la fin ne disait qu'un mot.
@@ -355,6 +357,67 @@ export const TEMPS_DE_SORTIE_MS = 1_000;
  * pour qu'elle tienne entière chez qui la reçoit à l'heure.
  */
 export const DUREE_DE_REVELATION_MS = 18_000;
+
+/**
+ * Les feintes de l'annonce : « Et la bonne réponse est… », puis le jeu fait
+ * durer — d'après la maquette « Le Fantôme à la trappe », retenues par Pierre
+ * le 11 octobre 2026. Dix, dans l'ordre où elles tournent.
+ */
+export const FEINTES = [
+  "eternue",
+  "enveloppe",
+  "attente",
+  "pile",
+  "generique",
+  "faux-vert",
+  "hesite",
+  "coupure",
+  "pub",
+  "begaie",
+] as const;
+export type Feinte = (typeof FEINTES)[number];
+
+/**
+ * Une question sur quatre a sa feinte, à partir de la première, et ce n'est
+ * jamais la même deux fois de suite : elles tournent. Une feinte à chaque
+ * question lasserait — la maquette en proposait une toutes les cinq pour une
+ * longue partie —, et la première en a une pour surprendre.
+ *
+ * Décidé par le seul rang de la question : le serveur, qui réserve son
+ * temps, et chaque écran, qui la joue, tombent d'accord sans se parler.
+ */
+export function feinteDuTour(tour: number): Feinte | null {
+  const t = Math.trunc(tour);
+  return t >= 0 && t % 4 === 0 ? FEINTES[(t / 4) % FEINTES.length] : null;
+}
+
+/**
+ * La ruée : avant la dernière trappe, des figures condamnées se faufilent dans
+ * la bonne case, qui les renvoie au vert — « Pas ta case ! ». Une question sur
+ * quatre, entre deux feintes, jamais en même temps qu'elles.
+ */
+export function rueeAuTour(tour: number): boolean {
+  const t = Math.trunc(tour);
+  return t >= 0 && t % 4 === 2;
+}
+
+/** Le temps qu'une feinte ajoute à la révélation : la plus longue des dix. */
+export const DUREE_DE_LA_FEINTE_MS = 3_000;
+
+/**
+ * Le temps qu'une ruée ajoute : 1,7 s avant la dernière trappe, puis le
+ * renvoi des resquilleurs après le vert. Réservé même quand personne n'a de
+ * quoi resquiller — la dernière trappe tremble alors plus longtemps.
+ */
+export const DUREE_DE_LA_RUEE_MS = 2_900;
+
+/** La révélation de CETTE question : la trappe, et sa feinte ou sa ruée. */
+export function dureeDeRevelation(tour: number): number {
+  return DUREE_DE_REVELATION_MS + (feinteDuTour(tour) ? DUREE_DE_LA_FEINTE_MS : 0) + (rueeAuTour(tour) ? DUREE_DE_LA_RUEE_MS : 0);
+}
+
+/** La plus longue des révélations — ce qu'un plafond doit couvrir sans connaître la question. */
+export const DUREE_MAX_DE_REVELATION_MS = DUREE_DE_REVELATION_MS + Math.max(DUREE_DE_LA_FEINTE_MS, DUREE_DE_LA_RUEE_MS);
 
 /**
  * Ce que le serveur réserve, EN PLUS de la révélation, pour le passage qui

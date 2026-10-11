@@ -2028,8 +2028,92 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   background: rgba(10, 4, 20, 0.28);
   color: #ffffff;
 }
-.trappe-dalle[data-ouverte] .trappe-dalle__texte {
-  opacity: 0.45;
+/* Une case tombée reste noire, son libellé en haut — « A · Jupiter » —,
+   comme dans la maquette : on voit où le sol a cédé, et sur quoi. */
+.trappe-dalle__trou {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: 0.9rem;
+  padding-inline: 1rem;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: clamp(0.85rem, 1.6vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(255, 234, 246, 0.85);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms 250ms;
+}
+.trappe-dalle[data-ouverte] {
+  background: radial-gradient(#000, #0a0414 75%);
+  border-color: color-mix(in srgb, var(--foreground) 10%, transparent);
+  box-shadow:
+    inset 0 -10px 18px #000,
+    inset 0 6px 10px #000;
+}
+.trappe-dalle[data-ouverte] .trappe-dalle__texte,
+.trappe-dalle[data-ouverte] .trappe-compte {
+  opacity: 0;
+}
+.trappe-dalle[data-ouverte] .trappe-dalle__trou {
+  opacity: 1;
+}
+/* Les feintes sur les cases : le faux vert, démasqué ; la bonne case qui
+   hésite ; la bonne case qui serre les rangs pendant la ruée. */
+.trappe-dalle[data-faux-vert] {
+  background: linear-gradient(160deg, #1f6b4a, #155238);
+  border-color: var(--candy-win);
+  color: #ffffff;
+  box-shadow:
+    0 0 0 3px var(--candy-win),
+    0 0 34px rgba(46, 204, 126, 0.45);
+}
+.trappe-dalle[data-demasque] {
+  background: linear-gradient(160deg, #7a1d2a, #4d1220);
+  border-color: var(--candy-lose);
+  color: #ffffff;
+  box-shadow: 0 0 0 3px var(--candy-lose);
+  animation: trappe-demasque 120ms steps(2) 4;
+}
+@keyframes trappe-demasque {
+  50% {
+    opacity: 0.35;
+  }
+}
+.trappe-dalle[data-hesite] {
+  transform-origin: 50% 100%;
+  transform: perspective(560px) rotateX(24deg);
+  transition: transform 500ms cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.trappe-dalle[data-serre] {
+  animation: trappe-serre 450ms ease-in-out infinite;
+}
+@keyframes trappe-serre {
+  50% {
+    box-shadow:
+      0 0 0 4px var(--candy-gold),
+      0 0 26px rgba(255, 198, 61, 0.5);
+  }
+}
+/* La lettre de couleur d'une proposition — A bleu, B or, C violet, D
+   orange —, à la question comme sur sa trappe (lib/quiz/lettres.ts). En
+   contenu de style : le libellé reste le texte de la proposition. */
+.proposition-lettre::before {
+  content: attr(data-lettre);
+  margin-right: 0.35em;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1.5em;
+  font-weight: 400;
+  line-height: 0.7;
+  color: var(--lettre);
+  text-shadow: 2px 2px 0 var(--candy-ink);
+  vertical-align: -0.06em;
 }
 .trappe-dalle[data-tremble] {
   animation: trappe-tremble 90ms linear infinite;
@@ -2132,17 +2216,23 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   scale: 1;
 }
 
-/* « Et la bonne réponse est… », en grand sur les propositions. */
+/* « Et la bonne réponse est… » : une pilule blanche au milieu des
+   propositions, comme dans la maquette — elle était en grandes lettres d'or. */
 .trappe-annonce {
   position: absolute;
   z-index: 30;
   left: 50%;
   top: 50%;
   translate: -50% -50%;
-  font-size: clamp(1.8rem, 4.6vw, 3.4rem);
-  line-height: 1;
+  padding: 0.4em 1.15em;
+  border-radius: 99px;
+  background: #fff6fb;
+  color: var(--candy-ink);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1.2;
   white-space: nowrap;
-  color: var(--candy-gold);
   opacity: 0;
   scale: 0.85;
   pointer-events: none;
@@ -2153,6 +2243,15 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 .trappe-annonce[data-visible] {
   opacity: 1;
   scale: 1;
+}
+/* Le milieu des propositions : l'orateur s'y tient. Un point, mesuré. */
+.trappe-tribune {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
 }
 
 /* L'étape de la scène, en pastille dans l'en-tête — là où la question porte
@@ -2187,144 +2286,81 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   }
 }
 
-/* Le mot de la fin, dit par une personne qui a eu juste : en bas, dans
-   l'espace que laissent les propositions — la question reste à l'écran —, elle
-   vient se tenir sur la tribune, et son texte sort d'elle comme une bulle.
-   Sans personne qui ait eu juste, une ampoule l'y remplace. La place est tenue
-   dès le départ : rien ne saute quand il arrive. */
-.trappe-mot {
-  display: flex;
-  align-items: center;
-  gap: 1.1rem;
-  opacity: 0;
-  translate: 0 0.75rem;
-  transition:
-    opacity 300ms var(--royale-doux),
-    translate 420ms var(--royale-ressort);
+/* La scène secouée : le faux vert démasqué, l'éternuement. */
+.trappe-scene[data-secousse] {
+  animation: trappe-secousse 350ms;
 }
-.trappe-mot[data-visible] {
-  opacity: 1;
-  translate: 0 0;
-}
-.trappe-mot__tribune {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 4.4rem;
-  aspect-ratio: 1;
-  font-size: 2.4rem;
-  line-height: 1;
-}
-/* Les deux bulles, posées l'une sur l'autre dans la même cellule : elles
-   tiennent la place de la plus haute, et une seule se montre à la fois. Une
-   vraie bulle de bande dessinée, comme dans la maquette : blanche, cerclée
-   d'encre, sa pointe vers qui parle. */
-.trappe-mot__bulles {
-  display: grid;
-  flex: 1;
-  min-width: 0;
-}
-.trappe-mot__bulle {
-  grid-area: 1 / 1;
-  position: relative;
-  align-self: center;
-  padding: 0.75rem 1.15rem 0.85rem;
-  border-radius: 18px;
-  background: #ffffff;
-  color: var(--candy-ink);
-  border: 3px solid var(--candy-ink);
-  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
-  visibility: hidden;
-  transform-origin: 0 50%;
-}
-.trappe-mot__bulle[data-visible] {
-  visibility: visible;
-  animation: trappe-bulle-pop 350ms var(--royale-ressort) both;
-}
-@keyframes trappe-bulle-pop {
-  from {
-    transform: scale(0.4);
-    opacity: 0;
+@keyframes trappe-secousse {
+  20% {
+    translate: -7px 2px;
+  }
+  40% {
+    translate: 6px -3px;
+  }
+  60% {
+    translate: -3px 1px;
+  }
+  80% {
+    translate: 2px 0;
   }
 }
-/* La pointe, vers la gauche : l'encre dessous, le blanc par-dessus. */
-.trappe-mot__bulle::before,
-.trappe-mot__bulle::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  translate: 0 -50%;
-  border-style: solid;
-  border-color: transparent;
-}
-.trappe-mot__bulle::before {
-  left: -16px;
-  border-width: 11px 14px 11px 0;
-  border-right-color: var(--candy-ink);
-}
-.trappe-mot__bulle::after {
-  left: -9px;
-  z-index: 1;
-  border-width: 8px 10px 8px 0;
-  border-right-color: #ffffff;
-}
-.trappe-mot__bulle small {
-  display: block;
-  margin-bottom: 0.25em;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #8a4fd0;
-}
-.trappe-mot__bulle p {
-  margin: 0;
-  font-size: 1.02rem;
-  font-weight: 600;
-  line-height: 1.35;
-  text-wrap: pretty;
-}
 
-/* Le crochet d'une astuce — ses capitales —, en gras de couleur
-   (components/quiz/astuce-en-valeur.tsx). */
-.astuce-fort {
-  font-weight: 900;
-  color: var(--candy-p2);
-}
-
-/* Par-dessus tout l'écran, colonnes comprises. */
+/* Par-dessus tout l'écran, colonnes comprises. De bas en haut : les traînées,
+   la coupure de courant, les figures, les étiquettes, le voile du mot de la
+   fin, puis qui parle et sa bulle. */
 .trappe-calque {
   position: absolute;
   inset: 0;
   z-index: 20;
   pointer-events: none;
 }
-/* Les figures qui sortent des colonnes : un rond, et l'emoji de chacun dedans. */
+.trappe-trainees {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+}
+
+/* Les figures qui sortent des colonnes : la figure de chacun, en boule. La
+   mienne cerclée de blanc, celles des manettes d'or. */
 .trappe-boule {
   position: absolute;
+  z-index: 3;
   left: 0;
   top: 0;
   aspect-ratio: 1;
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--foreground) 22%, var(--card)), var(--card));
-  border: 2px solid color-mix(in srgb, var(--foreground) 30%, transparent);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
   will-change: transform, opacity;
 }
-.trappe-boule[data-manette] {
-  border-color: var(--candy-gold);
-  box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--candy-gold) 45%, transparent),
-    0 3px 8px rgba(0, 0, 0, 0.45);
-}
 .trappe-boule[data-moi] {
-  z-index: 1;
-  border-color: #ffffff;
-  box-shadow:
-    0 0 0 3px #ffffff,
-    0 0 14px color-mix(in srgb, var(--candy-gold) 60%, transparent);
+  z-index: 4;
+}
+.trappe-boule[data-moi]::before,
+.trappe-boule[data-manette]::after,
+.trappe-boule[data-resquille]::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.trappe-boule[data-moi]::before {
+  inset: -16%;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--candy-gold) 60%, transparent);
+}
+.trappe-boule[data-manette]::after {
+  inset: -7%;
+  border: 2px solid color-mix(in srgb, var(--candy-gold) 55%, transparent);
+}
+/* Les resquilleurs, au moment d'être renvoyés : cerclés de rouge. */
+.trappe-boule[data-resquille]::after {
+  inset: -12%;
+  border: 3px solid var(--candy-lose);
+}
+.trappe-boule[data-parle] {
+  z-index: 6;
 }
 .trappe-boule[data-eteinte] {
   filter: grayscale(1) brightness(0.7);
@@ -2339,8 +2375,17 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 }
 .trappe-boule__figure {
   display: block;
-  width: 92%;
-  height: 92%;
+  width: 100%;
+  height: 100%;
+}
+/* Les yeux clignent, chacun à son heure ; vite, sur sa dernière vie. */
+.trappe-boule .figure-yeux {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: figure-cligne 4.6s var(--cligne-delai, 0s) infinite;
+}
+.trappe-boule[data-sueur] .figure-yeux {
+  animation-duration: 1.1s;
 }
 .trappe-boule__onde {
   position: absolute;
@@ -2349,19 +2394,70 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   border: 2px solid #ffffff;
   opacity: 0;
 }
+/* La dernière vie se voit : une goutte de sueur glisse sur la tempe, et
+   recommence. */
+.trappe-boule__sueur {
+  position: absolute;
+  right: -6%;
+  top: 6%;
+  width: 26%;
+  aspect-ratio: 1;
+  border-radius: 0 50% 50% 50%;
+  rotate: 45deg;
+  background: radial-gradient(circle at 35% 40%, #ffffff 0 18%, #8fdcff 20%);
+  border: 1px solid var(--candy-ink);
+  opacity: 0;
+}
+.trappe-boule[data-sueur] .trappe-boule__sueur {
+  animation: trappe-sueur 1.1s ease-in infinite;
+}
+@keyframes trappe-sueur {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 calc(var(--trappe-d, 2rem) * 0.55);
+  }
+}
+/* « toi », au-dessus de ma boule. */
+.trappe-boule__toi {
+  position: absolute;
+  bottom: 122%;
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.05rem 0.45rem;
+  border-radius: 99px;
+  background: #ffeaf6;
+  color: var(--candy-ink);
+  font-size: clamp(0.6rem, calc(var(--trappe-d, 2rem) * 0.32), 0.85rem);
+  font-weight: 700;
+  line-height: 1.35;
+  opacity: 0;
+  transition: opacity 200ms;
+}
+.trappe-boule[data-toi] .trappe-boule__toi {
+  opacity: 1;
+}
 
 /* Ce que disent les figures. */
 .trappe-bulle {
   position: absolute;
-  z-index: 2;
+  z-index: 5;
   left: 0;
   top: 0;
   padding: 0.2rem 0.65rem;
   border-radius: 99px;
-  background: var(--foreground);
+  border: 2px solid var(--candy-ink);
+  background: #ffffff;
   color: var(--candy-ink);
   font-size: 0.8rem;
-  font-weight: 900;
+  font-weight: 800;
   white-space: nowrap;
   opacity: 0;
   transition: opacity 160ms;
@@ -2369,17 +2465,428 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 .trappe-bulle[data-visible] {
   opacity: 1;
 }
+
+/* Le mot de la fin : l'écran s'assombrit, qui parle passe devant, et sa
+   bulle se tient au-dessus d'elle — une vraie bulle de bande dessinée,
+   blanche, cerclée d'encre, sa pointe vers le bas. */
+.trappe-voile {
+  /* Tout l'écran, et pas seulement la hauteur de la scène. */
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: rgba(8, 3, 18, 0.55);
+  opacity: 0;
+  transition: opacity 350ms var(--royale-doux);
+}
+.trappe-voile[data-visible] {
+  opacity: 1;
+}
+.trappe-mot__bulle {
+  position: absolute;
+  z-index: 7;
+  left: 0;
+  top: 0;
+  width: max-content;
+  max-width: min(46%, 30rem);
+  padding: 0.7em 1em 0.8em;
+  border-radius: 18px;
+  background: #ffffff;
+  color: var(--candy-ink);
+  border: 3px solid var(--candy-ink);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  line-height: 1.3;
+  visibility: hidden;
+  transform-origin: 50% 100%;
+}
+.trappe-mot__bulle[data-visible] {
+  visibility: visible;
+  animation: trappe-bulle-pop 350ms var(--royale-ressort) both;
+}
+@keyframes trappe-bulle-pop {
+  from {
+    scale: 0.4;
+    opacity: 0;
+  }
+}
+.trappe-mot__bulle::before,
+.trappe-mot__bulle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  border-style: solid;
+  border-color: transparent;
+}
+.trappe-mot__bulle::before {
+  bottom: -16px;
+  border-width: 13px 11px 0;
+  border-top-color: var(--candy-ink);
+}
+.trappe-mot__bulle::after {
+  bottom: -9px;
+  z-index: 1;
+  border-width: 10px 8px 0;
+  border-top-color: #ffffff;
+}
+.trappe-mot__bulle small {
+  display: block;
+  margin-bottom: 0.25em;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.7em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a4fd0;
+}
+.trappe-mot__bulle p {
+  margin: 0;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+/* Le crochet d'une astuce — ses capitales —, en gras de couleur
+   (components/quiz/astuce-en-valeur.tsx). */
+.astuce-fort {
+  font-weight: 900;
+  color: var(--candy-p2);
+}
+
+/* LES ÉTIQUETTES DE LA SCÈNE — les feintes, la ruée, le ruban du bilan
+   (`plan.moments`) : posées une fois au milieu des propositions ou sur une
+   case, et allumées le temps de leur moment. */
+.trappe-calque [data-moment] {
+  position: absolute;
+  z-index: 8;
+  translate: -50% -50%;
+  visibility: hidden;
+  pointer-events: none;
+}
+.trappe-calque [data-moment][data-visible] {
+  visibility: visible;
+  animation: trappe-colle 380ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+@keyframes trappe-colle {
+  from {
+    transform: rotate(var(--r, 0deg)) scale(1.9);
+    opacity: 0;
+  }
+}
+.trappe-sticker {
+  padding: 0.3em 0.75em;
+  border: 3px solid #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35);
+  background: var(--candy-gold);
+  color: var(--candy-ink);
+  font-size: clamp(0.95rem, 2vw, 1.35rem);
+  font-weight: 800;
+  white-space: nowrap;
+  transform: rotate(var(--r, 0deg));
+}
+.trappe-sticker[data-fond="juste"] {
+  background: var(--candy-win);
+}
+.trappe-sticker[data-fond="faux"] {
+  background: var(--candy-lose);
+  color: #ffffff;
+}
+.trappe-sticker[data-fond="encre"] {
+  background: #ffeaf6;
+}
+.trappe-sticker[data-fond="rose"] {
+  background: var(--candy-p2);
+}
+.trappe-geant {
+  font-size: clamp(2.8rem, 9vw, 7rem);
+  line-height: 0.8;
+  color: var(--candy-gold);
+  text-shadow: 4px 5px 0 var(--candy-ink);
+  white-space: nowrap;
+}
+.trappe-geant--fort {
+  font-size: clamp(3.4rem, 11vw, 8.5rem);
+  color: var(--candy-lose);
+}
+.trappe-pub {
+  display: grid;
+  gap: 0.4rem;
+  width: min(44vw, 27rem);
+  padding: 1rem 1.4rem 1.2rem;
+  border: 4px solid #ffffff;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fff1bf, #ffc63d 60%, #ff9a3d);
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.4);
+  color: var(--candy-ink);
+  text-align: center;
+  transform: rotate(-3deg);
+}
+.trappe-pub small,
+.trappe-enveloppe small {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.trappe-pub b {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 0.85;
+  color: var(--candy-p2);
+  text-shadow: 3px 4px 0 var(--candy-ink);
+}
+.trappe-pub span {
+  font-weight: 700;
+}
+.trappe-enveloppe {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  width: min(40vw, 24rem);
+  padding: 1rem 1.4rem 1.2rem;
+  border: 3px solid #ffffff;
+  border-radius: 10px;
+  background: #fff6e8;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.4);
+  color: var(--candy-ink);
+  text-align: center;
+}
+.trappe-enveloppe b {
+  overflow-wrap: anywhere;
+  font-size: clamp(1.8rem, 4.5vw, 3.6rem);
+  font-weight: 400;
+  line-height: 0.9;
+  color: var(--candy-p2);
+  text-shadow: 3px 3px 0 var(--candy-ink);
+}
+.trappe-enveloppe i {
+  position: absolute;
+  right: -0.4em;
+  top: -0.6em;
+  font-size: 2.2rem;
+  font-style: normal;
+  rotate: 14deg;
+}
+.trappe-attente {
+  padding: 0.45em 1.2em;
+  border-radius: 99px;
+  background: #ffeaf6;
+  color: var(--candy-ink);
+  font-size: clamp(1rem, 2.2vw, 1.4rem);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.trappe-attente__note {
+  position: absolute;
+  top: -0.2em;
+  font-size: 1.4em;
+  color: var(--candy-gold);
+  text-shadow: 2px 2px 0 var(--candy-ink);
+  animation: trappe-note 1.4s ease-out infinite;
+}
+@keyframes trappe-note {
+  from {
+    transform: translateY(0) rotate(-10deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-3.2em) rotate(15deg);
+    opacity: 0;
+  }
+}
+/* Pile ou face : la pièce monte en tournant, retombe… sur face. */
+.trappe-piece {
+  width: clamp(4rem, 9vw, 7rem);
+  aspect-ratio: 1;
+  perspective: 700px;
+}
+.trappe-piece[data-visible] {
+  animation:
+    trappe-colle 380ms cubic-bezier(0.2, 1.6, 0.4, 1) both,
+    trappe-piece-arc 1.9s cubic-bezier(0.3, 0.6, 0.4, 1) both;
+}
+@keyframes trappe-piece-arc {
+  0% {
+    translate: -50% 10%;
+  }
+  45% {
+    translate: -50% -130%;
+  }
+  100% {
+    translate: -50% -50%;
+  }
+}
+.trappe-piece__dedans {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.trappe-piece[data-visible] .trappe-piece__dedans {
+  animation: trappe-pile-face 1.9s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+@keyframes trappe-pile-face {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(2340deg);
+  }
+}
+.trappe-piece i {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 4px solid #a86a00;
+  background: radial-gradient(circle at 35% 30%, #fff1bf, #ffc63d 55%, #c98a0c);
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.35);
+  color: #7a4a00;
+  font-size: 1.3rem;
+  font-style: normal;
+  backface-visibility: hidden;
+}
+.trappe-piece__face {
+  transform: rotateY(180deg);
+}
+/* Le générique de fin : sous les figures, qui le regardent passer. */
+.trappe-calque .trappe-generique {
+  z-index: 2;
+  overflow: hidden;
+  width: min(70vw, 40rem);
+  height: min(60vh, 22rem);
+  border-radius: 18px;
+  background: linear-gradient(rgba(5, 2, 12, 0.92), rgba(5, 2, 12, 0.78) 30%, rgba(5, 2, 12, 0.78) 70%, rgba(5, 2, 12, 0.92));
+}
+.trappe-generique div {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  text-align: center;
+}
+.trappe-generique[data-visible] div {
+  animation: trappe-defile 2.3s linear both;
+}
+@keyframes trappe-defile {
+  from {
+    transform: translateY(min(60vh, 22rem));
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+.trappe-generique b {
+  font-size: clamp(1.6rem, 4vw, 3rem);
+  font-weight: 400;
+  line-height: 0.9;
+  color: var(--candy-gold);
+}
+.trappe-generique span {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: clamp(0.7rem, 1.3vw, 0.95rem);
+  letter-spacing: 0.08em;
+  color: #ffeaf6;
+}
+/* La coupure de courant : le noir, une lampe torche qui cherche ; seules les
+   boules brillent, par-dessus. */
+.trappe-panne {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  visibility: hidden;
+  background: radial-gradient(
+    circle at var(--lx, 50%) var(--ly, 50%),
+    rgba(5, 2, 12, 0) 0,
+    rgba(5, 2, 12, 0) 4.5rem,
+    rgba(5, 2, 12, 0.94) 8rem
+  );
+}
+/* Elle couvre la scène entière : ni le centrage ni l'arrivée des autres
+   étiquettes. */
+.trappe-calque .trappe-panne {
+  position: fixed;
+  z-index: 2;
+  translate: none;
+}
+.trappe-calque .trappe-panne[data-visible] {
+  visibility: visible;
+  animation: trappe-panne 500ms steps(1) both;
+}
+@keyframes trappe-panne {
+  0% {
+    opacity: 1;
+  }
+  15% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.2;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+
+/* Les tuiles de dernière vie clignotent en rouge, dans les colonnes de la
+   question comme dans celles de la trappe. */
+[data-derniere-vie] {
+  animation: royale-derniere-vie 1.1s steps(2, jump-none) infinite;
+}
+.royale-pose-figure[data-derniere-vie] {
+  animation:
+    royale-pose-figure var(--royale-arrivee-ms) var(--royale-ressort) both,
+    royale-derniere-vie 1.1s steps(2, jump-none) infinite;
+}
+.trappe-scene .royale-pose-figure[data-derniere-vie] {
+  animation: royale-derniere-vie 1.1s steps(2, jump-none) infinite;
+}
+@keyframes royale-derniere-vie {
+  from {
+    border-color: var(--candy-lose);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--candy-lose) 30%, transparent);
+  }
+  to {
+    border-color: color-mix(in srgb, var(--candy-lose) 30%, transparent);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .trappe-dalle[data-tremble],
+  .trappe-dalle[data-serre],
+  .trappe-dalle[data-demasque],
   .trappe-boule[data-peur] .trappe-boule__figure,
+  .trappe-boule .figure-yeux,
+  .trappe-boule[data-sueur] .trappe-boule__sueur,
   .trappe-dalle[data-ouverte] .trappe-vantail,
-  .trappe-etape[data-etape="verdict"] {
+  .trappe-etape[data-etape="verdict"],
+  .trappe-scene[data-secousse],
+  .trappe-calque [data-moment][data-visible],
+  .trappe-attente__note,
+  .trappe-piece[data-visible],
+  .trappe-piece[data-visible] .trappe-piece__dedans,
+  .trappe-generique[data-visible] div,
+  .trappe-calque .trappe-panne[data-visible],
+  [data-derniere-vie],
+  .royale-pose-figure[data-derniere-vie],
+  .trappe-scene .royale-pose-figure[data-derniere-vie] {
     animation: none;
   }
   .trappe-annonce,
   .trappe-clac,
-  .trappe-mot,
+  .trappe-voile,
   .trappe-dalle,
+  .trappe-dalle__trou,
+  .trappe-boule__toi,
   .trappe-etape {
     transition: none;
   }
@@ -2717,8 +3224,7 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   transform: translate(var(--regard-x, 0px), var(--regard-y, 0px));
   transition: transform 0.25s ease-out;
 }
-.figure-svg--vivante .figure-yeux,
-.figure[data-cligne] .figure-yeux {
+.figure-svg--vivante .figure-yeux {
   transform-box: fill-box;
   transform-origin: center;
   animation: figure-cligne 4.6s infinite;
@@ -2775,8 +3281,7 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   .figure-svg--vivante .figure-yeux,
   .figure-svg--vivante .figure-bouge,
   .figure-svg--vivante .figure-sol,
-  .figure-svg--vivante .figure-pales,
-  .figure[data-cligne] .figure-yeux {
+  .figure-svg--vivante .figure-pales {
     animation: none;
   }
   .figure-regard {

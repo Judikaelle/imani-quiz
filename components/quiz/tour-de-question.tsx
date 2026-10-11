@@ -11,6 +11,7 @@ import { etatDuTour } from "@/lib/duel/tour";
 import { rapporterErreur } from "@/lib/erreurs/rapport";
 import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
 import { melange } from "@/lib/quiz/melange";
+import { LETTRES_DES_PROPOSITIONS } from "@/lib/quiz/lettres";
 import { tailleDEnonce, tailleDeProposition } from "@/lib/quiz/typo";
 import type { ModeDeSignalement } from "@/lib/signalements/regles";
 import { BadgeDeSaignee, SangDeLaBarre, VignetteDeSaignee } from "@/components/quiz/saignee";
@@ -57,6 +58,7 @@ export function TourDeQuestion({
   contexte,
   chronoDebug,
   sansCertitude = false,
+  lettres = false,
   margeDeFermetureMs,
   horsJeu = false,
   signalement,
@@ -110,6 +112,11 @@ export function TourDeQuestion({
    * quatrième prop pour dire deux fois la même chose.
    */
   sansCertitude?: boolean;
+  /**
+   * Une lettre de couleur devant chaque proposition — A, B, C, D —, comme sur
+   * les cases de la trappe qui la suit : le Battle Royale (11 octobre 2026).
+   */
+  lettres?: boolean;
   /**
    * Ferme les propositions cette avance sur l'échéance — voir la docstring
    * de `etatDuTour` (lib/duel/tour.ts), qui porte la même valeur. Omise, rien
@@ -491,10 +498,16 @@ export function TourDeQuestion({
                   }`}
                   style={{
                     animationDelay: `${i * 70}ms`,
+                    ...(lettres && LETTRES_DES_PROPOSITIONS[i] ? { ["--lettre" as string]: LETTRES_DES_PROPOSITIONS[i].teinte } : {}),
                     ...(choice === myPick ? { background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" } : {}),
                   }}
                 >
-                  {choice}
+                  {/* La lettre est un contenu de style, hors du texte : le libellé
+                      de la proposition reste ce qu'il est, pour les lecteurs
+                      d'écran comme pour les parcours qui le lisent. */}
+                  <span className={lettres ? "proposition-lettre" : undefined} data-lettre={lettres ? LETTRES_DES_PROPOSITIONS[i]?.lettre : undefined}>
+                    {choice}
+                  </span>
                 </button>
               ))}
             </div>

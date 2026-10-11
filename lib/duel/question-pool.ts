@@ -186,6 +186,7 @@ export async function getQuestionsByIds(ids: string[]): Promise<Map<string, Sess
         image: quizQuestion.image,
         mnemonic: quizQuestion.mnemonic,
         choiceNotes: quizQuestion.choiceNotes,
+        factCheck: quizQuestion.factCheck,
         documentId: document.id,
         documentTitle: document.title,
         documentSlug: document.slug,
