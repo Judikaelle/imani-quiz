@@ -3,7 +3,7 @@
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
-import { avatarEmoji } from "@/lib/duel/avatars";
+import { FigureDuJoueur } from "@/components/figure/figure";
 import { playerName } from "@/lib/duel/display";
 import type { EtatDePartie, LigneDeRecap } from "@/lib/multi/etat";
 import { REPLI_DU_REVEAL_MS } from "@/lib/multi/regles";
@@ -303,10 +303,10 @@ function Creneau({ largeur, children }: { largeur: string; children: ReactNode }
   );
 }
 
-function Figure({ avatar, taille = "size-10 text-xl" }: { avatar: string | null; taille?: string }) {
+function Figure({ avatar, joueur, taille = "size-10 text-xl" }: { avatar: string | null; joueur: string; taille?: string }) {
   return (
     <span className={`multi-jeton__fig inline-grid shrink-0 place-items-center rounded-full border-[3px] border-foreground/15 bg-card ${taille}`}>
-      {avatarEmoji(avatar)}
+      <FigureDuJoueur avatar={avatar} joueur={joueur} className="size-[1.3em]" />
     </span>
   );
 }
@@ -378,7 +378,7 @@ function SceneTuiles({
                   elapsed >= debut + ordre.indexOf(u) * CHUTE_PAR_FIGURE_MS ? (
                     <span key={u} className="multi-jeton flex flex-col items-center gap-1" data-joueur={u}>
                       <span className="relative">
-                        <Figure avatar={avatarDe(u)} />
+                        <Figure avatar={avatarDe(u)} joueur={u} />
                         <span className="absolute -bottom-1.5 -right-2 text-sm" title={libelleDe(ligne.reponses[u]!.confidence)}>
                           {emojiDe(ligne.reponses[u]!.confidence)}
                         </span>
@@ -405,7 +405,7 @@ function SceneTuiles({
           Sans réponse&nbsp;:
           {muets.map((u) => (
             <span key={u} className="flex items-center gap-1 font-bold" style={{ opacity: partis.includes(u) ? 0.55 : 1 }}>
-              <Figure avatar={avatarDe(u)} taille="size-7 text-sm" />
+              <Figure avatar={avatarDe(u)} joueur={u} taille="size-7 text-sm" />
               {playerName(u)}
               {partis.includes(u) && <span className="font-normal">(a quitté)</span>}
             </span>
@@ -450,7 +450,7 @@ function SceneVedettes({
               style={{ borderColor: r?.correct ? "var(--candy-win)" : "var(--candy-lose)" }}
             >
               <div className="flex items-center gap-3">
-                <Figure avatar={avatarDe(v.username)} taille="size-14 text-3xl" />
+                <Figure avatar={avatarDe(v.username)} joueur={v.username} taille="size-14 text-3xl" />
                 <span className="min-w-0 flex-1 truncate text-xl font-black">{playerName(v.username)}</span>
                 <Creneau largeur="10.5rem">
                   {elapsed >= t + 600 && (
@@ -485,7 +485,7 @@ function SceneVedettes({
             const r = ligne.reponses[u];
             return (
               <span key={u} className="flex items-center gap-1.5 font-bold" style={{ opacity: r && !partis.includes(u) ? 1 : 0.55 }}>
-                <Figure avatar={avatarDe(u)} taille="size-7 text-sm" />
+                <Figure avatar={avatarDe(u)} joueur={u} taille="size-7 text-sm" />
                 {playerName(u)}
                 {partis.includes(u) && <span className="font-normal">(a quitté)</span>}
                 <span style={{ color: r?.correct ? "var(--candy-win)" : "var(--candy-lose)" }}>{r ? (r.correct ? "✓" : "✗") : "—"}</span>
@@ -524,7 +524,7 @@ function SceneCourse({
           return (
             <div key={u} className="grid grid-cols-[8.5rem_1fr_4.5rem] items-center gap-3" data-couloir={u}>
               <span className="flex min-w-0 items-center gap-2 text-sm font-bold">
-                <Figure avatar={avatarDe(u)} taille="size-8 text-base" />
+                <Figure avatar={avatarDe(u)} joueur={u} taille="size-8 text-base" />
                 <span className="truncate">{playerName(u)}</span>
               </span>
               <span className="relative h-5 overflow-hidden rounded-full bg-foreground/10">
@@ -612,7 +612,7 @@ function SceneTableau({
               }}
             >
               <span className="font-mono font-black text-muted-foreground">{rang}</span>
-              <Figure avatar={avatarDe(l.username)} taille="size-9 text-lg" />
+              <Figure avatar={avatarDe(l.username)} joueur={l.username} taille="size-9 text-lg" />
               <span className="flex min-w-0 items-center gap-2 self-stretch">
                 <span className="min-w-0 truncate font-black">
                   {playerName(l.username)}

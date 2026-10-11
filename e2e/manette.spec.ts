@@ -43,6 +43,9 @@ const GAUCHE = 14;
 const DROITE = 15;
 const A = 0;
 const B = 1;
+const Y = 3;
+const LB = 4;
+const RB = 5;
 const START = 9;
 
 /** Le curseur est-il dans la fenêtre ouverte, et non sur l'écran caché derrière ? */
@@ -260,4 +263,36 @@ test("la croix fait défiler une longue page qui n'a plus de bouton plus bas", a
   await expect.poll(defilement, { message: "la page ne remonte pas" }).toBeLessThan(bas - 500);
   // Et pas d'un coup jusqu'en haut : on remonte en lisant.
   expect(await defilement()).toBeGreaterThan(0);
+});
+
+/**
+ * L'atelier des figures prend trois gestes de plus que les autres fenêtres :
+ * LB et RB changent de catégorie, Y tire au hasard — et Start y garde la
+ * figure au lieu d'ouvrir le menu de pause par-dessus.
+ */
+test("l'atelier des figures se pilote à la manette : LB et RB, Y, Start qui garde, B qui annule", async ({ page }) => {
+  await poserUneManette(page);
+  await seConnecter(page, "Manettière");
+  await page.getByRole("button", { name: "Ta figure : ouvrir l'atelier" }).click();
+  const atelier = page.getByRole("dialog", { name: "Ta figure" });
+  await expect(atelier.getByRole("tab", { name: "Forme" })).toHaveAttribute("aria-selected", "true");
+
+  await presser(page, RB);
+  await expect(atelier.getByRole("tab", { name: "Yeux" })).toHaveAttribute("aria-selected", "true");
+  await presser(page, LB);
+  await presser(page, LB);
+  await expect(atelier.getByRole("tab", { name: "Couleur" })).toHaveAttribute("aria-selected", "true");
+
+  await presser(page, Y);
+  await expect(atelier.getByText("Nouvelle figure tirée au hasard.")).toBeVisible();
+
+  // Start garde, et referme — sans ouvrir la pause.
+  await presser(page, START);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // B annule.
+  await page.getByRole("button", { name: "Ta figure : ouvrir l'atelier" }).click();
+  await expect(atelier).toBeVisible();
+  await presser(page, B);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });

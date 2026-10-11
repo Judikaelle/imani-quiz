@@ -1,6 +1,6 @@
 "use client";
 
-import { avatarEmoji, avatarLabel } from "@/lib/duel/avatars";
+import { FigureDuJoueur } from "@/components/figure/figure";
 import { type ChoixDEntree, classeDEntree } from "@/lib/reveal/entrees";
 import { CONFIDENCE_BY_VALUE, type Confidence } from "@/lib/quiz/confidence";
 import { tailleDeCapsule } from "@/lib/quiz/typo";
@@ -95,10 +95,9 @@ export function PlayerColumn({
         <span
           className="flex size-10 shrink-0 items-center justify-center rounded-full text-[1.25em] leading-[1.4]"
           style={{ background: tone }}
-          title={avatarLabel(avatar)}
           aria-hidden="true"
         >
-          {avatarEmoji(avatar)}
+          <FigureDuJoueur avatar={avatar} joueur={who} className="size-[1.45em]" />
         </span>
         <span className="truncate text-[1.125em] font-black leading-[1.5556]">{who}</span>
         {/* Le macaron de série ne vit plus ici : un autocollant se colle et

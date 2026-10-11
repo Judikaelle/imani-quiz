@@ -25,7 +25,7 @@ import { VoletDeRoyale } from "@/components/royale/passage";
 import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
 import { useFinDeChargement } from "@/components/ui/attente";
 import { LoadingScreen } from "@/components/ui/loading-screen";
-import { avatarEmoji } from "@/lib/duel/avatars";
+import { FigureDuJoueur } from "@/components/figure/figure";
 import { playerName } from "@/lib/duel/display";
 import type { PlayableQuestion } from "@/lib/duel/etat";
 import { lectureDe } from "@/lib/duel/lecture";
@@ -777,7 +777,9 @@ function FinDeRoyale({
       <div className="mb-10 flex flex-wrap items-end justify-center gap-4">
         {vainqueurs.map((u, i) => (
           <div key={u} className="duel-rise flex w-28 flex-col items-center gap-2" style={{ animationDelay: `${i * 150}ms` }}>
-            <span className="text-6xl leading-none">{avatarEmoji(avatarDe(u))}</span>
+            <span className="text-6xl leading-none">
+              <FigureDuJoueur avatar={avatarDe(u)} joueur={u} className="block size-[1.2em]" />
+            </span>
             <span className="w-full truncate text-center text-sm font-black">{playerName(u)}</span>
             <span className="text-2xl leading-none" aria-hidden="true">
               👑
@@ -808,7 +810,9 @@ function FinDeRoyale({
             >
               <td className="px-4 py-2.5 font-mono font-black">{l.rang}</td>
               <td className="px-4 py-2.5 font-bold">
-                <span className="mr-2">{avatarEmoji(avatarDe(l.username))}</span>
+                <span className="mr-2">
+                  <FigureDuJoueur avatar={avatarDe(l.username)} joueur={l.username} className="inline-block size-[1.2em] align-[-0.25em]" />
+                </span>
                 {playerName(l.username)}
               </td>
               <td className="px-4 py-2.5 text-right font-mono text-muted-foreground">{issueDe(l)}</td>

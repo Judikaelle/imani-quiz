@@ -13,9 +13,13 @@ export interface Appuis {
   a: boolean;
   b: boolean;
   start: boolean;
+  /** Y, LB et RB : l'atelier des figures s'en sert — le hasard, puis les catégories. */
+  y: boolean;
+  lb: boolean;
+  rb: boolean;
 }
 
-export const AUCUN_APPUI: Appuis = { a: false, b: false, start: false };
+export const AUCUN_APPUI: Appuis = { a: false, b: false, start: false, y: false, lb: false, rb: false };
 
 /**
  * Cette page a-t-elle la main ?
@@ -48,5 +52,8 @@ export function frontsMontants(precedent: Appuis, courant: Appuis, agit: boolean
     a: courant.a && !precedent.a,
     b: courant.b && !precedent.b,
     start: courant.start && !precedent.start,
+    y: courant.y && !precedent.y,
+    lb: courant.lb && !precedent.lb,
+    rb: courant.rb && !precedent.rb,
   };
 }

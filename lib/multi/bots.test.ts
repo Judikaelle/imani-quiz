@@ -1,12 +1,14 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { tirage } from "@/lib/reveal/rarete";
+import { encoderFigure, figureDe, lireFigure, paireDe } from "@/lib/figure/figure";
 import {
   botsQuiRepondent,
   CARACTERES,
   caractereDe,
   choixDuBot,
   estBot,
+  figuresDesBotsAReprendre,
   NOMBRE_MAX_DE_BOTS,
   placesDeBots,
   planDuBot,
@@ -156,17 +158,41 @@ describe("les bots au salon", () => {
     assert.equal(prochainBot([...sept, "bot:bip#2"], 49)?.username, "bot:boulon#2");
   });
 
-  it("assoient quarante-neuf exemplaires distincts, chacun sous sa propre figure", () => {
+  it("assoient quarante-neuf exemplaires distincts, chacun sous sa propre silhouette", () => {
     const places = placesDeBots(49);
     assert.equal(places.length, 49);
     assert.equal(new Set(places.map((p) => p.username)).size, 49);
-    assert.equal(new Set(places.map((p) => p.avatar)).size, 49);
-    // Les sept premiers gardent la figure de leur caractère : une partie
-    // classique à sept bots ne change pas d'aspect.
-    for (const [i, c] of CARACTERES.entries()) {
-      assert.equal(places[i].username, usernameDuBot(c.id));
-      assert.equal(places[i].avatar, c.avatar);
+    for (const [i, c] of CARACTERES.entries()) assert.equal(places[i].username, usernameDuBot(c.id));
+    // Couleur et forme : ce à quoi on se repère d'un coup d'œil, dans une
+    // colonne de vingt-cinq.
+    assert.equal(new Set(places.map((p) => paireDe(lireFigure(p.avatar)!))).size, 49);
+  });
+
+  it("ne prennent jamais la silhouette d'une personne présente (Pierre, 11 octobre 2026)", () => {
+    const toutes = placesDeBots(49).map((p) => paireDe(lireFigure(p.avatar)!));
+    // La personne a pris la silhouette du premier bot, puis celle du vingtième.
+    for (const prise of [toutes[0], toutes[19]]) {
+      const places = placesDeBots(49, new Set([prise]));
+      assert.ok(places.every((p) => paireDe(lireFigure(p.avatar)!) !== prise), prise);
+      assert.equal(new Set(places.map((p) => paireDe(lireFigure(p.avatar)!))).size, 49);
     }
+    const premier = prochainBot([], CARACTERES.length)!;
+    const sienne = paireDe(lireFigure(premier.avatar)!);
+    assert.notEqual(paireDe(lireFigure(prochainBot([], CARACTERES.length, new Set([sienne]))!.avatar)!), sienne);
+  });
+
+  it("se rhabillent quand une personne arrive sous la silhouette de l'un d'eux", () => {
+    // Assis à côté de Pierre, comme au salon : aucun ne lui ressemble.
+    const places = placesDeBots(7, new Set([paireDe(figureDe(null, "pierre"))]));
+    const prise = lireFigure(places[2].avatar)!;
+    // Tony arrive avec la couleur et la forme de Pixel, mais ses yeux à lui.
+    const tony = encoderFigure({ ...prise, yeux: prise.yeux === "ronds" ? "points" : "ronds" });
+    const joueurs = [{ username: "pierre", avatar: null }, ...places.map((p) => ({ username: p.username, avatar: p.avatar })), { username: "tony", avatar: tony }];
+    const reprises = figuresDesBotsAReprendre(joueurs);
+    assert.deepEqual(reprises.map((r) => r.username), [places[2].username]);
+    assert.notEqual(paireDe(lireFigure(reprises[0].avatar)!), paireDe(prise));
+    // Personne d'autre ne bouge, et rien ne bouge quand personne ne se ressemble.
+    assert.deepEqual(figuresDesBotsAReprendre(joueurs.filter((j) => j.username !== "tony")), []);
   });
 
   it("ont de quoi remplir la plus grande royale : autant d'exemplaires que de places, moins l'hôte", () => {
@@ -174,7 +200,7 @@ describe("les bots au salon", () => {
     // sinon la royale asseoit moins de bots qu'on lui en demande, en silence.
     assert.ok(
       NOMBRE_MAX_DE_BOTS >= plafondDe("royale") - 1,
-      `${NOMBRE_MAX_DE_BOTS} exemplaires pour ${plafondDe("royale") - 1} places de bots : il manque des figures dans lib/duel/avatars.ts`,
+      `${NOMBRE_MAX_DE_BOTS} exemplaires pour ${plafondDe("royale") - 1} places de bots : NOMBRE_MAX_DE_BOTS est à relever`,
     );
   });
 
