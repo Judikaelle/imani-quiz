@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.57.3",
+    date: "2026-10-12",
+    heure: "12:35",
+    pousseur: "Pierre",
+    title: "Le lot 26 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 26, chacune avec deux sources.** Douze portaient une erreur de fond&nbsp;: John Glenn y revérifiait les calculs de Katherine Johnson, quand c’est lui qui exigea qu’elle refasse ceux de l’ordinateur&nbsp;; Anselme y était archevêque de Cantorbéry en écrivant le Proslogion, quinze ans trop tôt&nbsp;; Hermès y portait un casque, quand c’est un chapeau&nbsp;; un match de tennis s’y jouait «&nbsp;en cinq sets gagnants&nbsp;». Deux faits avaient vieilli&nbsp;: selon l’ONU, la plus grande agglomération du monde est désormais Jakarta, et la Nouvelle-Zélande ne compte plus que quatre moutons par habitant. Vingt-trois énoncés sont réécrits, dont celui qui donnait sa réponse («&nbsp;la loi des 10&nbsp;%&nbsp;»). Les astuces restent des crochets&nbsp;: «&nbsp;Duel de STONE aux Oscars 2024&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 26 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; huit y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. Deux questions déjà vérifiées ne soufflent plus de réponse&nbsp;: celle sur Balor ne nomme plus Lug (lot 6), celle sur les ventes de Terraria plus son studio.",
+      },
+    ],
+  },
+  {
     version: "0.57.2",
     date: "2026-10-12",
     heure: "11:25",

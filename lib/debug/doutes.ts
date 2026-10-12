@@ -1096,6 +1096,47 @@ export const DOUTES: readonly Doute[] = [
     categorie: "date",
     motif: "Plus haut pont du monde au 12 octobre 2026 : le pont du canyon de Huajiang (625 m, ouvert le 28 septembre 2025). D'autres ponts records se construisent au Guizhou : à revoir.",
   },
+  // Lot 26
+  {
+    question: "6dbca250-f7f4-4e23-b72c-89560a0144c4", // n° 2
+    categorie: "a-trancher",
+    motif: "Doublon inverse : une question vérifiée (2e6a684e…, « Berlin est la capitale de quel pays ? ») donne la réponse de celle-ci, et inversement. Garder les deux ?",
+  },
+  {
+    question: "6dd5fccb-1c11-463a-9846-274da60e21b2", // n° 4
+    categorie: "a-trancher",
+    motif: "Doublon inverse : une question encore à vérifier (d107a343…, le pays aux cinq Coupes du monde) donne la réponse de celle-ci, et inversement. Laquelle garder ?",
+  },
+  {
+    question: "6e0bed8c-594a-4b8d-be75-a185bdf3fcb6", // n° 7
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (91bd01b8…, « 1917 » de Sam Mendes, « l'illusion d'un unique plan-séquence ») contient la réponse de celle-ci. La reformuler à son tour ?",
+  },
+  {
+    question: "6e8804ca-36ea-4a79-8fcb-e5f71f7493b4", // n° 11
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (9f39e2be…, Kartikeya, « fils de Shiva et Parvati ») nomme Parvati et souffle la réponse de celle-ci. Kartikeya n'est plus nommé ici. La reformuler à son tour ?",
+  },
+  {
+    question: "6eca9808-0ef5-426e-bc90-3e95ac67fb63", // n° 18
+    categorie: "a-trancher",
+    motif: "Doublon partiel : la n° 37 du lot 1 (« Quel dieu romain… messager des dieux, est l'équivalent du grec Hermès ? ») donne la réponse de celle-ci. Laquelle garder ?",
+  },
+  {
+    question: "700114bb-d8fd-4fa8-9b1f-c95e0d5f91c5", // n° 31
+    categorie: "date",
+    motif: "Plus grande agglomération du monde selon l'ONU (rapport de novembre 2025, méthode harmonisée) : Jakarta, devant Dacca et Tokyo. Classement à revoir au prochain rapport.",
+  },
+  {
+    question: "7173937b-8788-46b1-beb6-c3ddb549ada1", // n° 40
+    categorie: "a-trancher",
+    motif: "Doublon inverse : une question encore à vérifier (bb209b12…, la saga « adaptée des romans de J. K. Rowling ») donne la réponse de celle-ci, et inversement. Laquelle garder ?",
+  },
+  {
+    question: "71b126a2-b675-47f2-9c82-79f10c99256c", // n° 47
+    categorie: "date",
+    motif: "Environ 4,4 moutons par habitant au 30 juin 2025 (Stats NZ : 23,3 millions pour 5,32 millions) ; le ratio baisse chaque année : à revoir.",
+  },
 ];
 
 /** Le filtre du Corpus : toutes les questions pas sûres, ou une seule catégorie. */
