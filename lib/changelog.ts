@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.57.1",
+    date: "2026-10-12",
+    heure: "09:55",
+    pousseur: "Pierre",
+    title: "Le lot 24 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 24, chacune avec deux sources.** Huit portaient une erreur de fond&nbsp;: Jørn Utzon n’aurait pas été invité à l’inauguration de son Opéra de Sydney, quand les archives gardent l’invitation et son refus&nbsp;; la grippe espagnole aurait «&nbsp;suivi&nbsp;» la Grande Guerre, quand elle frappe dès 1918&nbsp;; le rocher de Sisyphe redescendait une fois au sommet, quand il retombe juste avant&nbsp;; un studio proposé pour Metroid Dread n’existait pas. Vingt-huit énoncés sont réécrits&nbsp;: certains contenaient leur propre réponse (l’esprit de sel, les quatre carrés de Lagrange), d’autres écartaient leurs pièges ou soufflaient la réponse d’une autre question. Les astuces suivent la règle du 10 octobre&nbsp;: un crochet pour s’en souvenir (MAIman a tiré le premier laser en MAI), sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 24 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; cinq y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. Le doute du lot 19 sur Schumacher et Hamilton est levé&nbsp;: la question sur Hamilton ne nomme plus Schumacher.",
+      },
+    ],
+  },
+  {
     version: "0.57.0",
     date: "2026-10-11",
     heure: "11:50",

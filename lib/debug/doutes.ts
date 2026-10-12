@@ -811,11 +811,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Record de quatre titres olympiques en volley-ball féminin (URSS), toujours valable après Paris 2024 ; Chine et Cuba en comptent trois : à revérifier après chaque olympiade.",
   },
   {
-    question: "5120e078-5ab2-4b41-af09-8e1efa72b068", // n° 4
-    categorie: "a-trancher",
-    motif: "Doublon partiel : une question encore à vérifier (6794be2c…) demande le pilote britannique à sept titres et nomme Schumacher. Hamilton n'est plus nommé ici. Laquelle garder ?",
-  },
-  {
     question: "528c31cb-e6f2-49ae-a1e9-ae0bbfb74949", // n° 16
     categorie: "date",
     motif: "Record de 73 home runs sur une saison (Bonds, 2001), intact au 7 octobre 2026, saison régulière achevée ; la note du piège « 76 » le dit toujours en vigueur : à revérifier après chaque saison.",
@@ -1033,6 +1028,32 @@ export const DOUTES: readonly Doute[] = [
     question: "63b7ebcd-3e64-499b-843b-84006f2a5cff", // n° 48
     categorie: "a-trancher",
     motif: "Doublon partiel : la n° 21 du lot 15 (3ff11dd4…) demande l'autrice d'« Orgueil et Préjugés » : son énoncé donne la réponse de celle-ci. Laquelle garder ?",
+  },
+  // Lot 24
+  {
+    question: "6541d357-e79a-4c43-8e6f-1ce4318ee86c", // n° 19
+    categorie: "a-trancher",
+    motif: "Question refaite : l'ancienne se donnait dans l'énoncé, et « Le crash Atari » s'y défendait (« Atari shock » au Japon). Valider la nouvelle. Une question à vérifier (872979d4…, E.T.) nomme Atari.",
+  },
+  {
+    question: "658b8e0b-5383-4512-9bcf-7d9e76f8a594", // n° 23
+    categorie: "date",
+    motif: "Record de trois titres olympiques en halfpipe, toujours seul après Milan-Cortina 2026 (or à Yūto Totsuka, argent à Chloe Kim, double championne) : à revoir après les Jeux de 2030.",
+  },
+  {
+    question: "662289b4-a256-494a-9ae1-7a54a87fd99d", // n° 27
+    categorie: "a-trancher",
+    motif: "Doublon : une question encore à vérifier (bddab259…) demande le même fait, l'épidémie qui tua un tiers des Européens au XIVe siècle. Garder l'une des deux.",
+  },
+  {
+    question: "66e57de8-89a2-4968-a04d-f1c9cecb8197", // n° 34
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (b70a0fbc…, l'Oscar de Mikey Madison) nomme « Anora » avec son Oscar 2025, et souffle donc la réponse de celle-ci. La reformuler à son tour ?",
+  },
+  {
+    question: "6794be2c-9352-4f4a-94b7-396f136445dc", // n° 44
+    categorie: "date",
+    motif: "Sept titres, à égalité avec Schumacher, au 12 octobre 2026 : saison 2026 en cours (fin le 6 décembre), Hamilton 3e. À revoir si un pilote atteint huit titres.",
   },
 ];
 
