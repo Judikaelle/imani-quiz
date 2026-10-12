@@ -1137,6 +1137,42 @@ export const DOUTES: readonly Doute[] = [
     categorie: "date",
     motif: "Environ 4,4 moutons par habitant au 30 juin 2025 (Stats NZ : 23,3 millions pour 5,32 millions) ; le ratio baisse chaque année : à revoir.",
   },
+  // Lot 27
+  {
+    question: "74966868-2e5b-4728-8734-21f7ebc8a0e8", // n° 23
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (822eb42e…, Breton et le « Manifeste du surréalisme » de 1924) nomme le surréalisme avec son manifeste : l'une souffle l'autre.",
+  },
+  {
+    question: "74b0e7dd-87d7-40e0-a5ef-1e833ca7e0a8", // n° 24
+    categorie: "date",
+    motif: "Record de l'heure de Ganna (56,792 km, 2022), toujours en vigueur au 12 octobre 2026 : à revoir à la prochaine tentative homologuée.",
+  },
+  {
+    question: "751617d4-5047-4c94-a8ba-14aa4b43ebb3", // n° 27
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (2112cbe5…, « Selon Hobbes… guerre de tous contre tous ») donne la réponse de celle-ci avec le même trait.",
+  },
+  {
+    question: "75341591-cb77-44c6-9b9e-b6826e9aac11", // n° 31
+    categorie: "a-trancher",
+    motif: "Déplacée sur la condensation solide (gaz → solide) pour ne plus doubler 860abab1, encore à vérifier, qui demande la sublimation : à garder ou à rendre.",
+  },
+  {
+    question: "755188bc-6e9a-476d-8029-79445246a10f", // n° 33
+    categorie: "date",
+    motif: "Palmarès de l'IPL à jour de l'édition 2026 (Mumbai Indians et Chennai Super Kings à cinq titres) : à revoir après chaque saison.",
+  },
+  {
+    question: "764b8c9c-3d79-45dc-88a5-822ce003f742", // n° 41
+    categorie: "a-trancher",
+    motif: "Mise au passé, Klose ayant détenu le record de 2014 à 2026 ; une question au présent porterait sur Mbappé, 22 buts depuis juillet 2026.",
+  },
+  {
+    question: "76c2bfb4-7f14-47a6-ac7c-3c600e4afcd5", // n° 47
+    categorie: "a-trancher",
+    motif: "Doublon inverse avec une question vérifiée (f234e731…, « Tokyo est la capitale de quel pays ? ») : chacune donne la réponse de l'autre.",
+  },
 ];
 
 /** Le filtre du Corpus : toutes les questions pas sûres, ou une seule catégorie. */

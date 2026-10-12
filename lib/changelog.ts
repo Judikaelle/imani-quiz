@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.57.4",
+    date: "2026-10-12",
+    heure: "16:15",
+    pousseur: "Pierre",
+    title: "Le lot 27 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 27, chacune avec deux sources.** Douze portaient une erreur de fond&nbsp;: Epic Games y serait né «&nbsp;Epic MegaGames&nbsp;», quand Tim Sweeney publiait d’abord sous le nom de Potomac Computer Systems&nbsp;; Ganna y prenait le record de l’heure à Campenaerts, quand il le prit à Dan Bigham&nbsp;; l’abeille y pollinisait seule un tiers des cultures&nbsp;; Marco Bellocchio y était dit mort, quand il est vivant. Deux faits avaient vieilli&nbsp;: Klose n’a plus le record de buts en Coupe du monde depuis le Mondial 2026, et Tokyo n’est plus la plus grande agglomération du monde. Trente-deux énoncés sont réécrits, dont celui qui donnait sa réponse («&nbsp;de mai 1968&nbsp;» pour Mai 68). Les astuces restent des crochets&nbsp;: «&nbsp;il y a de l’EAU dans ThorEAU&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 27 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; sept y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. Une question déjà vérifiée ne souffle plus de réponse&nbsp;: celle sur le Nobel des Joliot-Curie ne donne plus l’année (lot 2). La question sur la sublimation, en double, demande désormais la condensation solide.",
+      },
+    ],
+  },
+  {
     version: "0.57.3",
     date: "2026-10-12",
     heure: "12:35",
