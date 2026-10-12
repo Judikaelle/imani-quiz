@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.57.2",
+    date: "2026-10-12",
+    heure: "11:25",
+    pousseur: "Pierre",
+    title: "Le lot 25 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 25, chacune avec deux sources.** Onze portaient une erreur de fond&nbsp;: Atlas y était un géant, quand c’est un Titan, et l’atlas des cartes lui devait son nom, quand Mercator honorait un roi de Maurétanie&nbsp;; le lac Toba y couvrait 1&nbsp;741&nbsp;km², quand l’UNESCO en compte 1&nbsp;100&nbsp;; le langage «&nbsp;client&nbsp;» y décrivait l’affichage et le «&nbsp;serveur&nbsp;» le comportement, quand ils se distinguent par l’endroit où ils s’exécutent. Deux faits avaient vieilli&nbsp;: le plus haut pont du monde est désormais celui du canyon de Huajiang, ouvert en 2025, et «&nbsp;Des chiffres et des lettres&nbsp;» a quitté l’antenne en 2024. Vingt-quatre énoncés sont réécrits, dont trois doublons déplacés sur un autre fait (le plus petit nombre premier, les Lusiades de Vasco de Gama, les périodes bleue et rose de Picasso). Les astuces restent des crochets&nbsp;: «&nbsp;WATTEAU rime avec BATEAU&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 25 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; sept y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
+      },
+    ],
+  },
+  {
     version: "0.57.1",
     date: "2026-10-12",
     heure: "09:55",
