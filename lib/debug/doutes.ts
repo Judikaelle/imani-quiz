@@ -1055,6 +1055,47 @@ export const DOUTES: readonly Doute[] = [
     categorie: "date",
     motif: "Sept titres, à égalité avec Schumacher, au 12 octobre 2026 : saison 2026 en cours (fin le 6 décembre), Hamilton 3e. À revoir si un pilote atteint huit titres.",
   },
+  // Lot 25
+  {
+    question: "6a559923-76cc-49ec-a644-237ec3bafed9", // n° 16
+    categorie: "a-trancher",
+    motif: "Doublon partiel : une question encore à vérifier (e01bac20…, le sociologue de l'« habitus » et du « capital culturel ») donne la réponse de celle-ci. Bourdieu n'est plus nommé ici. Laquelle garder ?",
+  },
+  {
+    question: "6ab9acce-c744-4aa4-b053-af6e07f8356a", // n° 23
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (8de4fa44…, « Barbenheimer ») nomme « Barbie » de Greta Gerwig, et souffle donc la réponse de celle-ci. La reformuler à son tour ?",
+  },
+  {
+    question: "6ab9acce-c744-4aa4-b053-af6e07f8356a", // n° 23
+    categorie: "date",
+    motif: "« Barbie » reste au 12 octobre 2026 le plus gros succès d'un film réalisé par une femme seule (1,45 milliard de dollars) : à revoir à chaque grand succès signé d'une réalisatrice.",
+  },
+  {
+    question: "6bcc2be4-eafb-43e8-bfc0-c0423ce79f94", // n° 35
+    categorie: "a-trancher",
+    motif: "Doublon partiel : une question encore à vérifier (a531ee7c…, le nom fictif « Cornerville ») nomme Whyte et Street Corner Society. « Cornerville » n'est plus nommé ici. Laquelle garder ?",
+  },
+  {
+    question: "6c50943d-b440-49bb-8949-49ab136af3a3", // n° 38
+    categorie: "a-trancher",
+    motif: "Fait voisin d'une question vérifiée (bd9c36fb…, « Quelle est l'île la plus vaste d'Océanie ? »), même réponse. Garder les deux ?",
+  },
+  {
+    question: "6c7dd773-69d6-4a1e-97f8-f8f34b974b27", // n° 41
+    categorie: "a-trancher",
+    motif: "Doublon partiel : la n° 29 du lot 3 (la formule de l'ammoniac « via le procédé Haber-Bosch ») donne la réponse de celle-ci. La déplacer sur Fritz Haber tomberait sur la n° 6 du lot 2. Laquelle garder ?",
+  },
+  {
+    question: "6c9c813d-70be-4315-8be7-85f9d1e712b9", // n° 42
+    categorie: "a-trancher",
+    motif: "Deux questions encore à vérifier (a4431dce…, Xerxès « vaincu à Salamine » ; 7d42dcb3…, les Thermopyles) portent « 480 av. J.-C. » dans leur énoncé et soufflent la réponse de celle-ci.",
+  },
+  {
+    question: "6d7c69c8-6c09-4574-8655-8ad51c04507f", // n° 50
+    categorie: "date",
+    motif: "Plus haut pont du monde au 12 octobre 2026 : le pont du canyon de Huajiang (625 m, ouvert le 28 septembre 2025). D'autres ponts records se construisent au Guizhou : à revoir.",
+  },
 ];
 
 /** Le filtre du Corpus : toutes les questions pas sûres, ou une seule catégorie. */
