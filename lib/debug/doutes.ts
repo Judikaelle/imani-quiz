@@ -1258,6 +1258,11 @@ export const DOUTES: readonly Doute[] = [
     motif: "Presque identique à une question encore à vérifier (e6fa09b1…, le romantisme littéraire porté par Victor Hugo) : l'une des deux est à différencier.",
   },
   {
+    question: "83cd1b91-e918-4e4e-ae37-04bbfda910d9", // n° 19
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (d74751f7…, « Quel philosophe allemand, avec Friedrich Engels, … écrit « Le Capital » ? ») nomme Engels, réponse de celle-ci : l'une des deux est à différencier.",
+  },
+  {
     question: "84cb77e9-6e8a-4c69-9811-409c26097949", // n° 33
     categorie: "date",
     motif: "Quinze titres européens du Real Madrid, toujours le record après les finales 2025 et 2026 (gagnées par le PSG) : à revoir après chaque saison.",
