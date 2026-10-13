@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.57.13",
+    date: "2026-10-13",
+    heure: "19:48",
+    pousseur: "Pierre",
+    title: "Le lot 36 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 36, chacune avec deux sources.** Dix portaient une erreur de fond&nbsp;: Yves Klein y avait «&nbsp;fait breveter&nbsp;» son bleu, quand il n’en a déposé que la formule, sous enveloppe Soleau&nbsp;; les cinq étapes du design thinking y étaient celles d’IDEO, quand elles viennent de l’école de design de Stanford&nbsp;; un piège sur Andreï Makine était un roman qui n’existe pas&nbsp;; et l’antihydrogène y naissait «&nbsp;par l’expérience LEAR&nbsp;», qui est un anneau. Trois questions en double changent de sujet&nbsp;: Mendeleïev laisse la place à Lothar Meyer, le football à Didier Deschamps, la guerre du Péloponnèse à Thucydide. Vingt-sept énoncés sont réécrits. Les astuces restent des crochets&nbsp;: «&nbsp;ZéNON dit NON au mouvement&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 36 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; onze y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
+      },
+    ],
+  },
+  {
     version: "0.57.12",
     date: "2026-10-13",
     heure: "16:40",
