@@ -1425,6 +1425,42 @@ export const DOUTES: readonly Doute[] = [
     categorie: "a-trancher",
     motif: "Une question encore à vérifier (c8f6dbc8…, le chimiste suédois Nobel 1903) a pour réponse Svante Arrhenius, que l'énoncé d'ici nomme avec son équation.",
   },
+  // Lot 35
+  {
+    question: "95c870c9-0259-46e6-84ff-532e805692fb", // n° 12
+    categorie: "a-trancher",
+    motif: "Reformulée : Austfonna n'est pas le plus grand glacier d'Europe (la calotte de Severny, en Nouvelle-Zemble, est bien plus étendue) ; la question demande la plus vaste calotte de Norvège.",
+  },
+  {
+    question: "9615a2c3-c49c-4f50-a4d9-fb9bead1aa08", // n° 13
+    categorie: "a-trancher",
+    motif: "Déplacée sur le méthane pour ne plus doubler la n° 4 du lot 32 (le CO2) ; même réponse que la n° 38 du lot 23 (le gaz naturel), sur un autre fait. À garder ou à rendre ?",
+  },
+  {
+    question: "968d22ab-f836-4a84-ab21-83b7052d8ddb", // n° 16
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (e16bb975…, Seurat, « chef de file du mouvement pointilliste ») nomme la réponse de celle-ci.",
+  },
+  {
+    question: "9790a93f-bfa5-4e04-bff4-687a21003146", // n° 29
+    categorie: "date",
+    motif: "Record de 18 tournois majeurs (Jack Nicklaus), toujours debout en octobre 2026 face aux 15 de Tiger Woods, en activité : à revoir après chaque saison.",
+  },
+  {
+    question: "97d411f4-d0c1-49e1-a97c-497add6aac14", // n° 30
+    categorie: "a-trancher",
+    motif: "Une question signalée (9607ca7f…, les studios de Super Smash Bros. Ultimate) nomme la réponse de celle-ci.",
+  },
+  {
+    question: "984ca2cc-d1f4-46a3-8bc3-3c1851ef1942", // n° 35
+    categorie: "date",
+    motif: "Ventes de Red Dead Redemption II (environ 87 millions à l'été 2026, selon Take-Two) : chiffre à revoir à chaque rapport de l'éditeur.",
+  },
+  {
+    question: "985cfd80-3db6-47bc-ada3-09090a8c656c", // n° 39
+    categorie: "a-trancher",
+    motif: "Déplacée sur l'Oscar 2024 du « Garçon et le Héron » pour ne plus doubler à l'envers la n° 8 du lot 9 (le studio Ghibli) : à garder ou à rendre.",
+  },
 ];
 
 /** Le filtre du Corpus : toutes les questions pas sûres, ou une seule catégorie. */
