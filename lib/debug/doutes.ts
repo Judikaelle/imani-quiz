@@ -1461,6 +1461,62 @@ export const DOUTES: readonly Doute[] = [
     categorie: "a-trancher",
     motif: "Déplacée sur l'Oscar 2024 du « Garçon et le Héron » pour ne plus doubler à l'envers la n° 8 du lot 9 (le studio Ghibli) : à garder ou à rendre.",
   },
+  // Lot 36
+  {
+    question: "99322cb8-5b99-4e25-b8c2-f7f0784947c7", // n° 2
+    categorie: "date",
+    motif: "Record du monde du marathon féminin (2 h 09 min 56 s, Chicago 2024), toujours homologué en octobre 2026 malgré la suspension de Chepngetich en 2025 : à revoir à chaque saison.",
+  },
+  {
+    question: "998e0a2e-b0df-442f-b688-203e8fe769c5", // n° 3
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (f1c2633e…, la loi du contraste simultané « du chimiste Eugène Chevreul ») nomme la réponse de celle-ci ; le nom de la loi est retiré d'ici.",
+  },
+  {
+    question: "99a36d7a-d96a-4a8e-b114-77ba60ea9315", // n° 6
+    categorie: "a-trancher",
+    motif: "Déplacée sur Didier Deschamps pour ne plus doubler la n° 4 du lot 26 (le football, par la Coupe du monde) : à garder ou à rendre.",
+  },
+  {
+    question: "99d5caf6-8425-4dc0-afc0-b4149f0bb255", // n° 7
+    categorie: "a-trancher",
+    motif: "Doublon exact d'une question encore à vérifier (717e166e…, les cinq étapes « selon IDEO »), qui porte la même erreur d'attribution.",
+  },
+  {
+    question: "9aeca0af-34be-4d1f-9968-f63b979e793f", // n° 16
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (ffd92f30…, « Quel roman de Léon Tolstoï… ») nomme la réponse de celle-ci ; « Anna Karénine » est retiré d'ici.",
+  },
+  {
+    question: "9b27e318-035a-4f75-a29a-0295020b7f7b", // n° 18
+    categorie: "a-trancher",
+    motif: "Déplacée sur Lothar Meyer pour ne plus doubler la n° 26 du lot 32 (Mendeleïev, 1869) : à garder ou à rendre.",
+  },
+  {
+    question: "9c417abf-b8db-4793-a102-ec6b091171d2", // n° 31
+    categorie: "a-trancher",
+    motif: "Quasi-doublon d'une question encore à vérifier (cc54e4ae…, Zénon d'Élée par ses paradoxes défendant Parménide).",
+  },
+  {
+    question: "9c76b241-bb36-4c19-b16e-afe4e0d1e400", // n° 33
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (cbf891f6…, Asgard, « reliée au monde des hommes par le pont arc-en-ciel Bifröst ») nomme la réponse de celle-ci.",
+  },
+  {
+    question: "9d7952fa-277e-441d-99c6-343dc0537b7e", // n° 42
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (d59b6c21…, Matrix) nomme « l'hypothèse solipsiste », réponse de celle-ci.",
+  },
+  {
+    question: "9d96bffe-7f7e-452f-afcc-901e737e02cf", // n° 45
+    categorie: "date",
+    motif: "Seule Palme d'or chinoise « à ce jour », vrai après Cannes 2026 (Palme à « Fjord ») : à revoir après chaque festival.",
+  },
+  {
+    question: "9dfaf76d-3fdc-4d5e-90c1-0891bf78a398", // n° 50
+    categorie: "a-trancher",
+    motif: "Déplacée sur Thucydide pour ne plus doubler une question encore à vérifier (f2d8c665…, la guerre entre Athènes et Sparte de 431 à 404) : à garder ou à rendre.",
+  },
 ];
 
 /** Le filtre du Corpus : toutes les questions pas sûres, ou une seule catégorie. */
