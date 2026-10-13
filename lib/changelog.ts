@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.57.5",
+    date: "2026-10-13",
+    heure: "11:55",
+    pousseur: "Pierre",
+    title: "Le lot 28 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 28, chacune avec deux sources.** Quatorze portaient une erreur de fond&nbsp;: Crozier y fondait la sociologie des organisations en 1977, quatorze ans trop tard&nbsp;; Jonathan Milan y était le premier sous les quatre minutes en poursuite, quand il est le quatrième&nbsp;; L’Oiseau dans l’espace de Brâncuși y comptait vingt-huit versions, quand il en a seize&nbsp;; l’énoncé sur Ceva donnait deux fois sa réponse. Un record est tombé&nbsp;: depuis sa ressortie, Avengers: Endgame a repris à Avatar la tête du box-office mondial, début octobre 2026. Vingt-six énoncés sont réécrits. Les astuces restent des crochets&nbsp;: «&nbsp;WEDNESday, le jour d’Odin, précède THURSday, celui de Thor&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 28 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; six y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. Deux questions en double changent de sujet (le mouvement contraire, Niko Tinbergen), et deux questions déjà vérifiées ne soufflent plus de réponse&nbsp;: celles sur Hel (lot 8) et sur David (lot 6) ne nomment plus Angrboda ni le Serment des Horaces.",
+      },
+    ],
+  },
+  {
     version: "0.57.4",
     date: "2026-10-12",
     heure: "16:15",
