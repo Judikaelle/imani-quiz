@@ -146,7 +146,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.57.8",
     date: "2026-10-13",
-    heure: "12:35",
+    heure: "13:30",
     pousseur: "Pierre",
     title: "Le lot 31 de questions vérifiées",
     entries: [
@@ -156,14 +156,14 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "ajout",
-        text: "Outillage&nbsp;: **le lot 31 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; sept y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. La question sur André Breton, désormais tirée de «&nbsp;Nadja&nbsp;», ne nomme plus le surréalisme&nbsp;: une question du lot 27 perd ainsi sa marque.",
+        text: "Outillage&nbsp;: **le lot 31 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; huit y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. La question sur André Breton, désormais tirée de «&nbsp;Nadja&nbsp;», ne nomme plus le surréalisme&nbsp;: une question du lot 27 perd ainsi sa marque.",
       },
     ],
   },
   {
     version: "0.57.7",
     date: "2026-10-13",
-    heure: "12:25",
+    heure: "13:25",
     pousseur: "Pierre",
     title: "Le lot 30 de questions vérifiées",
     entries: [
