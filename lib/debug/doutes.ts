@@ -1230,6 +1230,27 @@ export const DOUTES: readonly Doute[] = [
     categorie: "a-trancher",
     motif: "Déplacée sur Marie-Antoinette, guillotinée en octobre 1793, pour ne plus doubler la n° 24 du lot 8 (Louis XVI) : à garder ou à rendre.",
   },
+  // Lot 30
+  {
+    question: "800a4836-5d3c-4cf7-9a12-e799f0d568ad", // n° 20
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (be149c47…, « Otto Hahn et Fritz Strassmann observent… la fission. Qui en fournit l'interprétation ? ») nomme Otto Hahn, réponse de celle-ci : l'une des deux est à différencier.",
+  },
+  {
+    question: "80a59838-2a11-44b1-a9b8-bf7159424929", // n° 28
+    categorie: "a-trancher",
+    motif: "Déplacée sur la candela (intensité lumineuse) pour ne plus doubler la n° 35 du lot 1 (la mole, quantité de matière) : à garder ou à rendre.",
+  },
+  {
+    question: "8105b3ce-f4ef-4c03-a92d-944f20fa152d", // n° 35
+    categorie: "a-trancher",
+    motif: "Sa réponse et son explication désignent Le Mythe de Sisyphe, que demande une question encore à vérifier (7f376026…, l'essai qui s'ouvre sur « un problème philosophique vraiment sérieux »).",
+  },
+  {
+    question: "81e93ed2-7253-45e1-bc13-a8430c7670bb", // n° 46
+    categorie: "a-trancher",
+    motif: "Cinq questions du corpus portent sur Tajfel et les groupes minimaux, dont une encore à vérifier qui en est le doublon inverse (233a94f2…, le paradigme du biais pro-endogroupe) : à différencier.",
+  },
 ];
 
 /** Le filtre du Corpus : toutes les questions pas sûres, ou une seule catégorie. */
