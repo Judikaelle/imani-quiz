@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.57.8",
+    date: "2026-10-13",
+    heure: "12:35",
+    pousseur: "Pierre",
+    title: "Le lot 31 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 31, chacune avec deux sources.** Dix portaient une erreur de fond&nbsp;: Grothendieck y naissait apatride, quand il l’est devenu en 1940&nbsp;; Serre y recevait la première médaille Fields, quand il en est le plus jeune lauréat&nbsp;; Simone Biles y était la gymnaste la plus décorée de l’histoire olympique, quand Larissa Latynina compte dix-huit médailles&nbsp;; le blé y avait un génome de 32 milliards de paires de bases, quand c’est celui de l’axolotl&nbsp;; un piège citait «&nbsp;Ragazzi de vie&nbsp;», un titre qui n’existe pas. Deux questions en double changent de sujet&nbsp;: la fusion nucléaire devient le fer, l’anomie de Durkheim le suicide altruiste. Le Real Madrid reste à quinze Coupes d’Europe&nbsp;: le PSG a gagné les finales 2025 et 2026. Vingt-six énoncés sont réécrits. Les astuces restent des crochets&nbsp;: «&nbsp;Un XV de rugby aligne 15 joueurs&nbsp;: un par Coupe d’Europe du Real Madrid&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 31 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; sept y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. La question sur André Breton, désormais tirée de «&nbsp;Nadja&nbsp;», ne nomme plus le surréalisme&nbsp;: une question du lot 27 perd ainsi sa marque.",
+      },
+    ],
+  },
+  {
     version: "0.57.7",
     date: "2026-10-13",
     heure: "12:25",

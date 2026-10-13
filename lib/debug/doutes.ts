@@ -1139,11 +1139,6 @@ export const DOUTES: readonly Doute[] = [
   },
   // Lot 27
   {
-    question: "74966868-2e5b-4728-8734-21f7ebc8a0e8", // n° 23
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (822eb42e…, Breton et le « Manifeste du surréalisme » de 1924) nomme le surréalisme avec son manifeste : l'une souffle l'autre.",
-  },
-  {
     question: "74b0e7dd-87d7-40e0-a5ef-1e833ca7e0a8", // n° 24
     categorie: "date",
     motif: "Record de l'heure de Ganna (56,792 km, 2022), toujours en vigueur au 12 octobre 2026 : à revoir à la prochaine tentative homologuée.",
@@ -1250,6 +1245,42 @@ export const DOUTES: readonly Doute[] = [
     question: "81e93ed2-7253-45e1-bc13-a8430c7670bb", // n° 46
     categorie: "a-trancher",
     motif: "Cinq questions du corpus portent sur Tajfel et les groupes minimaux, dont une encore à vérifier qui en est le doublon inverse (233a94f2…, le paradigme du biais pro-endogroupe) : à différencier.",
+  },
+  // Lot 31
+  {
+    question: "82af06e4-62ed-4e5e-b1cd-873d4be367b6", // n° 5
+    categorie: "a-trancher",
+    motif: "Déplacée sur le fer, où s'arrête la chaîne des fusions, pour ne plus doubler la n° 1 du lot 3 (la fusion nucléaire) : à garder ou à rendre.",
+  },
+  {
+    question: "82c7c01a-0770-458f-a982-505e3d6bd8bf", // n° 9
+    categorie: "a-trancher",
+    motif: "Presque identique à une question encore à vérifier (e6fa09b1…, le romantisme littéraire porté par Victor Hugo) : l'une des deux est à différencier.",
+  },
+  {
+    question: "84cb77e9-6e8a-4c69-9811-409c26097949", // n° 33
+    categorie: "date",
+    motif: "Quinze titres européens du Real Madrid, toujours le record après les finales 2025 et 2026 (gagnées par le PSG) : à revoir après chaque saison.",
+  },
+  {
+    question: "85ac1734-4363-4cc7-83f1-08b6fdfe59a5", // n° 42
+    categorie: "date",
+    motif: "Record de quatre Oscars de la meilleure actrice (Katharine Hepburn), inégalé après la cérémonie de 2026 : à revoir chaque année.",
+  },
+  {
+    question: "85ee515a-112d-4b9c-ab16-2599ec28436a", // n° 44
+    categorie: "a-trancher",
+    motif: "La n° 39 du lot 1 (vérifiée : Renzo Piano, « le Centre Pompidou à Paris, inauguré en 1977 ») nomme la réponse de celle-ci avec sa date.",
+  },
+  {
+    question: "861d7d88-cf06-42dc-9893-dc980b417904", // n° 46
+    categorie: "a-trancher",
+    motif: "Déplacée sur le suicide altruiste pour ne plus doubler la n° 26 du lot 21 (Durkheim et l'anomie) : à garder ou à rendre.",
+  },
+  {
+    question: "867077b9-7a09-48b2-9b2b-5c222b1b494a", // n° 50
+    categorie: "date",
+    motif: "Record de 14 médailles olympiques en équitation (Isabell Werth, après Paris 2024) : à revoir après Los Angeles 2028.",
   },
 ];
 
