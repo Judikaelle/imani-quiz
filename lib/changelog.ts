@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.57.12",
+    date: "2026-10-13",
+    heure: "16:40",
+    pousseur: "Pierre",
+    title: "Le lot 35 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 35, chacune avec deux sources.** Onze portaient une erreur de fond&nbsp;: Dwarf Fortress y était suédois, quand il est américain&nbsp;; Austfonna y était le plus grand glacier d’Europe, quand la calotte de Nouvelle-Zemble est plus de deux fois plus étendue&nbsp;; la parodie de «&nbsp;Paméla&nbsp;» par Fielding y était «&nbsp;Tom Jones&nbsp;», quand c’est «&nbsp;Shamela&nbsp;»&nbsp;; et trois astuces apprenaient faux, comme un Concorde «&nbsp;à 680 m/s&nbsp;». Deux questions en double changent de sujet&nbsp;: le dioxyde de carbone devient le méthane, et Miyazaki se demande par son Oscar de 2024. Vingt-quatre énoncés sont réécrits. Les astuces restent des crochets&nbsp;: «&nbsp;Dans l’ARN, le T de la Thymine cède sa place à la lettre suivante&nbsp;: U, l’Uracile&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 35 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; sept y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
+      },
+    ],
+  },
+  {
     version: "0.57.11",
     date: "2026-10-13",
     heure: "16:38",
