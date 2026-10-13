@@ -1287,6 +1287,87 @@ export const DOUTES: readonly Doute[] = [
     categorie: "date",
     motif: "Record de 14 médailles olympiques en équitation (Isabell Werth, après Paris 2024) : à revoir après Los Angeles 2028.",
   },
+  // Lot 32
+  {
+    question: "86b7cd59-03ca-464a-a266-4d4de329db1a", // n° 3
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (fcc937b3…, Williamson, prix Nobel d'économie 2009 « conjointement avec Elinor Ostrom ») nomme la réponse de celle-ci avec son prix.",
+  },
+  {
+    question: "86d3ca36-e3db-41b3-ab9b-c671e31042dc", // n° 4
+    categorie: "a-trancher",
+    motif: "Presque identique à une question encore à vérifier (9615a2c3…, « Après la vapeur d'eau, quel gaz est le principal contributeur à l'effet de serre ? ») : l'une des deux est à différencier.",
+  },
+  {
+    question: "86f97e24-069d-4bb7-8ba2-6433b93356c9", // n° 6
+    categorie: "a-trancher",
+    motif: "Déplacée sur la loi des proportions multiples : elle demandait la théorie atomique en nommant Dalton, réponse de la n° 3 du lot 30. À garder ou à rendre.",
+  },
+  {
+    question: "8737c4f8-01a3-4a57-a52a-f5e8692ed5f4", // n° 12
+    categorie: "a-trancher",
+    motif: "Deux questions encore à vérifier nomment Homère avec l'Iliade (c6b0dfd2…, la langue d'Homère ; ac9c1e82…, l'« Omeros » de Walcott) : l'une ou l'autre est à reformuler.",
+  },
+  {
+    question: "87920f23-ab8d-42cf-92b1-44687dca0e22", // n° 18
+    categorie: "a-trancher",
+    motif: "Doublon inverse avec une question encore à vérifier (a2a2c7c3…, la grandeur qui mesure l'énergie électrique par unité de temps) : l'énoncé d'ici nomme sa réponse.",
+  },
+  {
+    question: "87d88c46-aecc-4537-bf4a-ab806ca0ff65", // n° 21
+    categorie: "a-trancher",
+    motif: "Déplacée sur Jurassic Park, record des recettes jusqu'en 1998, pour ne plus doubler la n° 46 du lot 8 (Titanic) ; même réponse que la n° 3 du lot 7, sur un autre fait. À garder ou à rendre ?",
+  },
+  {
+    question: "88321eba-147f-4d2a-9465-3de3f297e6d4", // n° 26
+    categorie: "a-trancher",
+    motif: "Presque identique à une question encore à vérifier (9b27e318…, le chimiste russe du tableau périodique prédictif de 1869) : l'une des deux est à différencier.",
+  },
+  {
+    question: "8850c6cc-2f85-4fc7-9cc9-0a550567e8b1", // n° 29
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (b0e875c7…, le Rub al-Khali « situé dans la péninsule Arabique ») nomme la réponse de celle-ci : l'une des deux est à reformuler.",
+  },
+  {
+    question: "887b09e9-5cee-4a1a-85c0-da470cdfdcce", // n° 30
+    categorie: "a-trancher",
+    motif: "Doublon inverse avec une question encore à vérifier (a54f5c95…, Dionysos) : l'énoncé d'ici nomme sa réponse comme équivalent grec de Bacchus.",
+  },
+  {
+    question: "8887ddcb-24cb-40ad-9776-fea106b22d53", // n° 32
+    categorie: "a-trancher",
+    motif: "Déplacée sur l'Académie royale des sciences de Suède : elle demandait le prix Nobel, nommé par près de 180 énoncés du corpus. À garder ou à rendre.",
+  },
+  {
+    question: "88ce0b79-31e1-4abe-9cd1-06201f649f08", // n° 35
+    categorie: "date",
+    motif: "Record du monde du 400 m haies (50 s 37, Paris 2024), toujours debout en octobre 2026 : à revoir à chaque saison.",
+  },
+  {
+    question: "88e380ad-bee6-44fb-9200-ef034218e736", // n° 36
+    categorie: "a-trancher",
+    motif: "Presque identique à une question encore à vérifier (c66d0e46…, la guerre civile américaine de 1861-1865) : l'une des deux est à retirer ou à différencier.",
+  },
+  {
+    question: "8956bdc4-b09d-4178-8f29-576f25211360", // n° 39
+    categorie: "a-trancher",
+    motif: "Doublon inverse avec une question encore à vérifier (c2295c9a…, l'auteur des « Misérables » et de « Notre-Dame de Paris ») : elle nomme la réponse de celle-ci.",
+  },
+  {
+    question: "89a497a3-ee63-4e7c-8c51-91be88d35f78", // n° 43
+    categorie: "a-trancher",
+    motif: "Doublon inverse avec une question encore à vérifier (c902090c…, Newton, qui développa le calcul « en parallèle de Leibniz ») : chacune nomme la réponse de l'autre.",
+  },
+  {
+    question: "89efb94e-f71a-485b-aad7-b74f10ef3dc1", // n° 46
+    categorie: "a-trancher",
+    motif: "Presque identique à une question encore à vérifier (a224639f…, la famille royale de 1589 à 1792 puis de 1814 à 1830) : l'une des deux est à retirer.",
+  },
+  {
+    question: "89f4b53d-9e9b-411f-8bb0-594c75bf93a4", // n° 47
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (de611f48…, le studio « à l'origine des jeux Doom et Quake ») nomme la réponse de celle-ci : l'une des deux est à reformuler.",
+  },
 ];
 
 /** Le filtre du Corpus : toutes les questions pas sûres, ou une seule catégorie. */
