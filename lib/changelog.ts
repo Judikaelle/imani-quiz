@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.57.10",
+    date: "2026-10-13",
+    heure: "15:30",
+    pousseur: "Pierre",
+    title: "Le lot 33 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 33, chacune avec deux sources.** Quinze portaient une erreur de fond&nbsp;: Maria Callas y était «&nbsp;grecque d’origine américaine&nbsp;», quand elle est née à New York de parents grecs&nbsp;; Guillermo del Toro y était américain, quand il est mexicain&nbsp;; le Nouveau réalisme y comptait César et Niki de Saint Phalle parmi les signataires de 1960, quand ni l’un ni l’autre n’a signé&nbsp;; Nanook y chassait à l’arc, quand le film le montre au harpon. Quatre autres laissaient deux bonnes réponses ou dataient&nbsp;: un piège des reptiles désignait le même groupe, le Caucase sépare lui aussi l’Europe de l’Asie, et le pentathlon moderne a perdu l’équitation en 2025. Vingt-neuf énoncés sont réécrits. Les astuces restent des crochets&nbsp;: «&nbsp;Les grands-parents maternels d’Al PACINO venaient de CORLEONE&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 33 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; quatre y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. Deux questions déjà vérifiées ne soufflent plus de réponse&nbsp;: celle sur Mario (lot 8) ne nomme plus Donkey Kong, celle sur Blizzard (lot 12) ne cite plus StarCraft.",
+      },
+    ],
+  },
+  {
     version: "0.57.9",
     date: "2026-10-13",
     heure: "15:10",
