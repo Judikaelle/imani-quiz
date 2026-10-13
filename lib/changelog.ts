@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.57.7",
+    date: "2026-10-13",
+    heure: "12:25",
+    pousseur: "Pierre",
+    title: "Le lot 30 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 30, chacune avec deux sources.** Onze portaient une erreur de fond&nbsp;: la loi de Raoult y datait de 1882, quand elle date de 1887&nbsp;; Michel-Ange y peignait la Sixtine allongé sur un échafaudage, quand il travaillait debout, la tête renversée&nbsp;; le traité de Tordesillas y était arbitré par le pape, quand les deux couronnes l’ont négocié seules&nbsp;; les insectes y faisaient plus des trois quarts des espèces animales, quand ils en font deux tiers. Une question en double change de sujet&nbsp;: la mole devient la candela. Vingt-cinq énoncés sont réécrits. Les astuces restent des crochets&nbsp;: «&nbsp;Thorgal, le héros de BD, s’appelle ÆGIRsson&nbsp;: le fils d’Ægir, le géant de la mer&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 30 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; quatre y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. La question vérifiée sur Enkidu (lot 9) ne nomme plus Gilgamesh, réponse d’une question du lot.",
+      },
+    ],
+  },
+  {
     version: "0.57.6",
     date: "2026-10-13",
     heure: "12:10",
