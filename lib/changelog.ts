@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.57.11",
+    date: "2026-10-13",
+    heure: "16:38",
+    pousseur: "Pierre",
+    title: "Le lot 34 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 34, chacune avec deux sources.** Quinze portaient une erreur de fond&nbsp;: deux nations seulement y partageaient le record olympique du volley-ball masculin, quand les États-Unis comptent aussi trois titres&nbsp;; le Nobel n’y était «&nbsp;jamais décerné à titre posthume&nbsp;», quand Karlfeldt et Hammarskjöld l’ont reçu après leur mort&nbsp;; l’argent y conduisait le mieux la chaleur «&nbsp;de tous les éléments&nbsp;», quand le diamant fait mieux&nbsp;; Skadi y fuyait «&nbsp;le bruit des vagues&nbsp;», quand ce sont les cris des mouettes. Quatre autres laissaient deux bonnes réponses ou avaient vieilli, dont «&nbsp;Yesterday&nbsp;», qui n’est pas en AABA, et la Caspienne, qui a rétréci. Une question en double change de sujet&nbsp;: La Divine Comédie se demande désormais par ses 100 chants. Vingt énoncés sont réécrits. Les astuces restent des crochets&nbsp;: «&nbsp;Loi de buveurs&nbsp;: elle porte le nom de BEER, «&nbsp;bière&nbsp;» en anglais&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 34 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; sept y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. La question vérifiée sur Elvis Presley (lot 33) ne nomme plus le rock and roll, réponse d’une question du lot.",
+      },
+    ],
+  },
+  {
     version: "0.57.10",
     date: "2026-10-13",
     heure: "15:30",
