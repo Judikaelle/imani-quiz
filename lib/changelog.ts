@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.57.6",
+    date: "2026-10-13",
+    heure: "12:10",
+    pousseur: "Pierre",
+    title: "Le lot 29 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 29, chacune avec deux sources.** Quatorze portaient une erreur de fond&nbsp;: le Vatican y faisait 0,49&nbsp;km², quand il en fait 0,44&nbsp;; l’Eurêka d’Archimède y saluait la poussée qui porte son nom, quand il saluait la couronne de Hiéron&nbsp;; le premier transistor y était «&nbsp;bipolaire&nbsp;», quand il était à contact ponctuel&nbsp;; Golding y recevait le Nobel pour Sa Majesté des Mouches, quand le prix couronne l’ensemble de ses romans. Deux questions en double changent de sujet&nbsp;: Louis XVI devient Marie-Antoinette, l’acide du vinaigre la fermentation acétique. Trente-deux énoncés sont réécrits. Les astuces restent des crochets&nbsp;: «&nbsp;Dans la Théorie générale, le multiplicateur se note k&nbsp;: un K comme KAHN&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 29 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; cinq y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. La question vérifiée sur Thétis (lot 9) ne nomme plus Achille, réponse d’une question du lot.",
+      },
+    ],
+  },
+  {
     version: "0.57.5",
     date: "2026-10-13",
     heure: "11:55",
