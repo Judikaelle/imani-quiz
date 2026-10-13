@@ -1517,6 +1517,52 @@ export const DOUTES: readonly Doute[] = [
     categorie: "a-trancher",
     motif: "Déplacée sur Thucydide pour ne plus doubler une question encore à vérifier (f2d8c665…, la guerre entre Athènes et Sparte de 431 à 404) : à garder ou à rendre.",
   },
+  // Lot 37
+  {
+    question: "9e9ac74f-20bb-4600-8481-e823e55261f8", // n° 3
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (e5e22324…, « Quel volcan italien a détruit Pompéi en 79 ? ») donne la réponse de celle-ci ; le Vésuve est retiré d'ici.",
+  },
+  {
+    question: "9f149f83-2934-4840-9d34-339f8126eadb", // n° 10
+    categorie: "a-trancher",
+    motif: "Déplacée sur Assurbanipal : elle se disait à tort « la plus ancienne œuvre littéraire » et recoupait la n° 29 du lot 30 (Gilgamesh). À garder ou à rendre ?",
+  },
+  {
+    question: "9f642002-7f13-4456-a595-e797510976bb", // n° 13
+    categorie: "a-trancher",
+    motif: "Déplacée sur Tristram : elle demandait Diablo, doublon inverse de la n° 25 du lot 12 (Blizzard) et nommé par deux autres vérifiées. À garder ou à rendre ?",
+  },
+  {
+    question: "a07b1ff6-2330-4583-80ff-4a12fdcf35dd", // n° 27
+    categorie: "a-trancher",
+    motif: "Déplacée sur Runnymede pour ne plus doubler la n° 36 du lot 1 (Jean sans Terre et la Magna Carta) : à garder ou à rendre.",
+  },
+  {
+    question: "a09fb0db-7568-4ebb-aaa9-255438b4a16b", // n° 29
+    categorie: "date",
+    motif: "Record de quatre Oscars du meilleur réalisateur (John Ford), toujours debout après la 98e cérémonie (mars 2026) : à revoir chaque année.",
+  },
+  {
+    question: "a0ac5bbc-9e58-4ded-8e62-957b76a43721", // n° 30
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (f9a61ea5…, le relativisme culturel « défendu notamment par Franz Boas ») nomme la réponse de celle-ci.",
+  },
+  {
+    question: "a224639f-1ffb-4ca4-9606-dc3b0df3801a", // n° 46
+    categorie: "a-trancher",
+    motif: "Déplacée sur la maison d'Orléans pour ne plus doubler la n° 46 du lot 32 (les Bourbons) : à garder ou à rendre.",
+  },
+  {
+    question: "a23a94b0-9544-4aeb-842d-ff613c40a5a2", // n° 47
+    categorie: "a-trancher",
+    motif: "Deux questions encore à vérifier (e9526801…, Ravana ; c49136d4…, Sita) nomment Rama, réponse de celle-ci.",
+  },
+  {
+    question: "a2763615-5e34-4466-bfd0-25956f96e024", // n° 48
+    categorie: "a-trancher",
+    motif: "Déplacée sur « Les Maîtres fous » pour ne plus doubler la n° 23 du lot 5 (Jean Rouch, le cinéma-vérité) : à garder ou à rendre.",
+  },
 ];
 
 /** Le filtre du Corpus : toutes les questions pas sûres, ou une seule catégorie. */

@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.57.14",
+    date: "2026-10-13",
+    heure: "20:01",
+    pousseur: "Pierre",
+    title: "Le lot 37 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 37, chacune avec deux sources.** Quinze portaient une erreur de fond&nbsp;: le J y était «&nbsp;la seule lettre&nbsp;» absente du tableau périodique, quand le Q l’est aussi&nbsp;; l’Épopée de Gilgamesh y était «&nbsp;la plus ancienne œuvre littéraire connue&nbsp;», quand des textes sumériens la précèdent&nbsp;; le roi Jean y «&nbsp;signait&nbsp;» la Magna Carta, qu’il a scellée&nbsp;; le livre de Sennett y portait un titre français qu’il n’a jamais eu&nbsp;; et trois astuces apprenaient faux. Cinq questions en double ou trop proches d’une autre changent de sujet&nbsp;: Assurbanipal, Tristram, Runnymede, la maison d’Orléans et «&nbsp;Les Maîtres fous&nbsp;». Trente-quatre énoncés sont réécrits. Les astuces restent des crochets&nbsp;: «&nbsp;TUESday, c’est le jour de TYR&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 37 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; neuf y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
+      },
+    ],
+  },
+  {
     version: "0.57.13",
     date: "2026-10-13",
     heure: "19:48",
