@@ -1204,6 +1204,32 @@ export const DOUTES: readonly Doute[] = [
     categorie: "a-trancher",
     motif: "Une question encore à vérifier (88e7b2e0…, Dian Cécht et « un bras d'argent pour le roi Nuada ») donne la réponse de celle-ci avec son trait.",
   },
+  // Lot 29
+  {
+    question: "7ba6b711-04c9-4706-85ee-51c5a0ee391b", // n° 12
+    categorie: "a-trancher",
+    motif: "Doublon exact : une question encore à vérifier (38038cca…) porte mot pour mot le même énoncé sur la série des Cathédrales de Rouen ; l'une des deux est à retirer.",
+  },
+  {
+    question: "7c381cbe-e2a8-434e-9e82-8707ad92918c", // n° 18
+    categorie: "a-trancher",
+    motif: "Déplacée sur la fermentation acétique pour ne plus doubler ea9e2d5f, encore à vérifier, qui demande l'acide du vinaigre : à garder ou à rendre.",
+  },
+  {
+    question: "7de8256a-6b17-4369-8339-e40fbae48c9c", // n° 41
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (8e30f463…, Donkey Kong « créé par Shigeru Miyamoto ») donne la réponse de celle-ci.",
+  },
+  {
+    question: "7def26c8-2e2a-4fe1-98b2-391eaf768693", // n° 42
+    categorie: "date",
+    motif: "Record du monde du 100 m de Bolt (9 s 58, Berlin 2009), toujours en vigueur au 13 octobre 2026 : à revoir s'il tombe.",
+  },
+  {
+    question: "7e24ade3-db93-40df-b479-d3b421386c27", // n° 43
+    categorie: "a-trancher",
+    motif: "Déplacée sur Marie-Antoinette, guillotinée en octobre 1793, pour ne plus doubler la n° 24 du lot 8 (Louis XVI) : à garder ou à rendre.",
+  },
 ];
 
 /** Le filtre du Corpus : toutes les questions pas sûres, ou une seule catégorie. */
