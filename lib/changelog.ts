@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.57.9",
+    date: "2026-10-13",
+    heure: "15:10",
+    pousseur: "Pierre",
+    title: "Le lot 32 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 32, chacune avec deux sources.** Vingt et une portaient une erreur de fond&nbsp;: Elinor Ostrom y était la «&nbsp;seule&nbsp;» femme Nobel d’économie, quand Esther Duflo et Claudia Goldin l’ont suivie&nbsp;; Freud y était psychiatre, quand il était neurologue&nbsp;; la Coupe du monde de Fortnite y distribuait 100 millions de dollars, quand elle en distribuait 30&nbsp;; le Nobel de chimie y couronnait la structure de l’ADN, qui relève de celui de médecine&nbsp;; et neuf astuces apprenaient faux, de l’«&nbsp;Eurêka&nbsp;» d’Archimède à la «&nbsp;fin du monde&nbsp;» de Doom. Trois questions changent de sujet&nbsp;: la théorie atomique de Dalton devient la loi des proportions multiples, Titanic devient Jurassic Park, le prix Nobel devient l’Académie qui le décerne. Vingt-neuf énoncés sont réécrits. Les astuces restent des crochets&nbsp;: «&nbsp;Deux au CUBE font 8&nbsp;: autant que les sommets d’un CUBE&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 32 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; seize y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. La question vérifiée sur Mircea Eliade (lot 10) ne cite plus «&nbsp;Le Sacré et le Profane&nbsp;», réponse d’une question du lot.",
+      },
+    ],
+  },
+  {
     version: "0.57.8",
     date: "2026-10-13",
     heure: "13:30",
