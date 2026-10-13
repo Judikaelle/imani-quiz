@@ -1389,6 +1389,42 @@ export const DOUTES: readonly Doute[] = [
     categorie: "a-trancher",
     motif: "Une question encore à vérifier (a7345b8e…, la date de sortie de StarCraft II: Wings of Liberty) nomme la réponse de celle-ci.",
   },
+  // Lot 34
+  {
+    question: "90f34058-6aa9-41e3-8e6a-45b3045a12a5", // n° 4
+    categorie: "a-trancher",
+    motif: "Déplacée sur le nombre de chants de La Divine Comédie : elle demandait l'œuvre de Dante, réponse à l'envers de la n° 30 du lot 6. À garder ou à rendre ?",
+  },
+  {
+    question: "90fe7e9c-a0fe-4159-bb5a-0d3342c40f60", // n° 5
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (dc37498e…, Skadi, qui choisit son époux en ne regardant que ses pieds) nomme la réponse de celle-ci.",
+  },
+  {
+    question: "9170d82a-6248-4341-adf8-f43cbb640249", // n° 10
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (f022bf4c…, le studio japonais de « Dark Souls » et « Elden Ring ») nomme la réponse de celle-ci.",
+  },
+  {
+    question: "91d4c58d-ee4b-4336-b94b-a9f9a72cc488", // n° 14
+    categorie: "date",
+    motif: "Le tunnel de Lærdal reste le plus long tunnel routier du monde en octobre 2026 ; le tunnel de Rogfast (26,7 km), attendu vers 2033, le dépassera.",
+  },
+  {
+    question: "92192753-7529-4fc5-a2b2-4b8fc911075c", // n° 20
+    categorie: "date",
+    motif: "Record de trois titres olympiques en volley-ball masculin, partagé par le Brésil, l'URSS et les États-Unis : à revoir après Los Angeles 2028.",
+  },
+  {
+    question: "924a0863-452a-4da1-9ef8-dc9790a34496", // n° 24
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (df176284…, Minerve, « l'équivalent de la grecque Athéna », déesse de la sagesse et de la guerre) nomme la réponse avec son trait.",
+  },
+  {
+    question: "9293d743-cf34-41d2-a854-f6d86cc4fa9a", // n° 30
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (c8f6dbc8…, le chimiste suédois Nobel 1903) a pour réponse Svante Arrhenius, que l'énoncé d'ici nomme avec son équation.",
+  },
 ];
 
 /** Le filtre du Corpus : toutes les questions pas sûres, ou une seule catégorie. */
