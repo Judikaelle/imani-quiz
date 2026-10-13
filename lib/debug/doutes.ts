@@ -1368,6 +1368,27 @@ export const DOUTES: readonly Doute[] = [
     categorie: "a-trancher",
     motif: "Une question encore à vérifier (de611f48…, le studio « à l'origine des jeux Doom et Quake ») nomme la réponse de celle-ci : l'une des deux est à reformuler.",
   },
+  // Lot 33
+  {
+    question: "8a8bfbab-1f03-435c-b73e-729b683d53f4", // n° 2
+    categorie: "a-trancher",
+    motif: "Une question signalée (3c75c26a…, les trois phases « par lesquelles Arnold van Gennep » définit les rites de passage) nomme la réponse de celle-ci : l'une des deux est à reformuler.",
+  },
+  {
+    question: "8b0a68f1-4a19-4a52-9093-d586e368481e", // n° 6
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (e4d148c6…, Brahmagupta, qui « généralise la formule de Héron ») nomme la réponse de celle-ci : l'une des deux est à reformuler.",
+  },
+  {
+    question: "8e30f463-6da2-4217-a31a-9783b5e9f285", // n° 28
+    categorie: "a-trancher",
+    motif: "Déplacée sur l'origine de Donkey Kong (Popeye) : elle doublait à l'envers la n° 40 du lot 8 (Mario), retouchée sans le titre. À garder ou à rendre ?",
+  },
+  {
+    question: "8e878a51-924e-4ad2-851e-3d7b0cb55b24", // n° 30
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (a7345b8e…, la date de sortie de StarCraft II: Wings of Liberty) nomme la réponse de celle-ci.",
+  },
 ];
 
 /** Le filtre du Corpus : toutes les questions pas sûres, ou une seule catégorie. */
