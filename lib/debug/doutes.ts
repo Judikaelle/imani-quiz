@@ -1173,6 +1173,37 @@ export const DOUTES: readonly Doute[] = [
     categorie: "a-trancher",
     motif: "Doublon inverse avec une question vérifiée (f234e731…, « Tokyo est la capitale de quel pays ? ») : chacune donne la réponse de l'autre.",
   },
+  // Lot 28
+  {
+    question: "77949daa-831c-4865-93f3-d2c3d38d2e2e", // n° 13
+    categorie: "date",
+    motif: "Record du box-office repris par Endgame début octobre 2026, à quelques millions de dollars près ; ddc4d526 (encore à vérifier) dit toujours Avatar. À revoir à la prochaine ressortie.",
+  },
+  {
+    question: "77fc9609-6c67-4795-88b2-38297657834b", // n° 16
+    categorie: "date",
+    motif: "Justify, dernier vainqueur de la Triple Couronne (2018), toujours au 13 octobre 2026 : à revoir après chaque saison de courses.",
+  },
+  {
+    question: "787f4a1a-08fd-4b28-a5bc-0972e8a9c843", // n° 20
+    categorie: "a-trancher",
+    motif: "Déplacée sur le mouvement contraire pour ne plus doubler la n° 18 du lot 2 (le mouvement oblique) : à garder ou à rendre.",
+  },
+  {
+    question: "78b57b02-2fc8-4b1c-b863-fa6784ade334", // n° 24
+    categorie: "a-trancher",
+    motif: "Doublon partiel avec une question encore à vérifier (9c20f315…, le second Nobel de Marie Curie en 1911, « après celui de physique obtenu en 1903 ») : chacune donne la réponse de l'autre.",
+  },
+  {
+    question: "796cba74-27d6-44e3-aa87-03663443ce53", // n° 32
+    categorie: "a-trancher",
+    motif: "Déplacée sur Niko Tinbergen pour ne plus doubler la n° 37 du lot 22 (Lorenz et l'empreinte) : à garder ou à rendre.",
+  },
+  {
+    question: "79c7d4da-f507-4241-bf9e-3b11086933b5", // n° 35
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (88e7b2e0…, Dian Cécht et « un bras d'argent pour le roi Nuada ») donne la réponse de celle-ci avec son trait.",
+  },
 ];
 
 /** Le filtre du Corpus : toutes les questions pas sûres, ou une seule catégorie. */
