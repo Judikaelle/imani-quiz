@@ -268,7 +268,7 @@ test("sans bot, le salon attend — et garde ses boutons pour compléter la tabl
   await expect(page.getByRole("button", { name: /Ajouter un bot/ })).toHaveCount(0);
 
   // Un bot de moins, puis un de plus.
-  await page.getByRole("button", { name: "Retirer 🤖 Rouille" }).click();
+  await page.getByRole("button", { name: "Retirer 👾 Rouille" }).click();
   await expect(page.getByText("7/8 joueurs")).toBeVisible({ timeout: 20_000 });
   await page.getByRole("button", { name: /Ajouter un bot/ }).click();
   await expect(page.getByText("8/8 joueurs")).toBeVisible({ timeout: 20_000 });

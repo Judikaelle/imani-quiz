@@ -19,7 +19,7 @@ const RAISONS = [
     ton: "var(--candy-p2)",
   },
   {
-    icone: "🧪",
+    icone: "🔬",
     titre: "Pour apprendre",
     texte: "Chaque écran est un prétexte pour apprendre quelque chose : le temps réel, l'animation, l'accessibilité, les tests. Et chaque question, un prétexte pour retenir.",
     ton: "var(--candy-p1)",
@@ -104,6 +104,18 @@ export default function AProposPage() {
               Lire le code
             </a>
           )}
+        </p>
+        {/* La licence des emojis demande de citer leur auteur (CC BY 4.0). */}
+        <p className="mt-2 text-xs text-muted-foreground">
+          Emojis :{" "}
+          <a href="https://github.com/mozilla/fxemoji" target="_blank" rel="noopener noreferrer" className="underline">
+            Firefox OS Emoji
+          </a>
+          , © Mozilla,{" "}
+          <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener noreferrer" className="underline">
+            CC BY 4.0
+          </a>
+          .
         </p>
       </div>
     </ViewTransition>

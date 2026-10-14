@@ -22,18 +22,18 @@ describe("playerName", () => {
   });
 
   it("nomme le bot du duel, qui n'a pas de caractère", () => {
-    assert.equal(playerName("bot"), "🤖 Bot");
+    assert.equal(playerName("bot"), "👾 Bot");
   });
 
   it("nomme chaque caractère du Multijoueur", () => {
-    assert.equal(playerName("bot:bip"), "🤖 Bip");
-    assert.equal(playerName("bot:rouille"), "🤖 Rouille");
+    assert.equal(playerName("bot:bip"), "👾 Bip");
+    assert.equal(playerName("bot:rouille"), "👾 Rouille");
   });
 
   it("distingue les exemplaires d'un même caractère — sinon la grille d'une royale répète sept noms", () => {
-    assert.equal(playerName("bot:bip#2"), "🤖 Bip 2");
-    assert.equal(playerName("bot:bip#12"), "🤖 Bip 12");
-    assert.equal(playerName("bot:rouille#7"), "🤖 Rouille 7");
+    assert.equal(playerName("bot:bip#2"), "👾 Bip 2");
+    assert.equal(playerName("bot:bip#12"), "👾 Bip 12");
+    assert.equal(playerName("bot:rouille#7"), "👾 Rouille 7");
   });
 
   it("capitalise ce qui ressemble à un bot sans en être un, plutôt que d'inventer un nom", () => {

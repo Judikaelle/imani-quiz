@@ -1,0 +1,7 @@
+Firefox OS Emoji — © Mozilla Foundation
+https://github.com/mozilla/fxemoji
+
+Les dessins (et la police firefox-emoji.woff2, convertie depuis
+dist/FirefoxEmoji/FirefoxEmoji.ttf sans retouche des glyphes) sont sous
+licence Creative Commons Attribution 4.0 International (CC BY 4.0) :
+https://creativecommons.org/licenses/by/4.0/
