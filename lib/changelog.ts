@@ -144,6 +144,35 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.59.1",
+    date: "2026-10-14",
+    heure: "16:37",
+    pousseur: "Tony",
+    title: "La trappe se referme",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Les trappes se referment** quand les figures regagnent leurs colonnes&nbsp;: les deux battants remontent sur leurs charnières au-dessus du trou encore sombre, et l’écran est prêt pour la question suivante.",
+      },
+      {
+        kind: "changement",
+        text: "**Un contour lumineux autour de ta figure**, à la place du cercle blanc&nbsp;: un halo doré épouse sa silhouette et pulse doucement sur le terrain, et s’éteint si elle tombe. Le cercle doré des manettes disparaît aussi&nbsp;: elles se reconnaissent à leurs sauts de case en case.",
+      },
+      {
+        kind: "changement",
+        text: "**La narration parle d’une seule voix**&nbsp;: «&nbsp;Et la bonne réponse est…&nbsp;», «&nbsp;Clac&nbsp;!&nbsp;», les étiquettes des feintes et le ruban du bilan prennent la police du titre du jeu, l’or et le violet de ton Apparence, et le même contour d’encre.",
+      },
+      {
+        kind: "ajout",
+        text: "**«&nbsp;Tchao les losers&nbsp;!&nbsp;»**&nbsp;: quand une trappe emporte plusieurs figures, la bonne case les chambre — «&nbsp;Bon débarras&nbsp;!&nbsp;», «&nbsp;Hop, tous à la trappe&nbsp;!&nbsp;».",
+      },
+      {
+        kind: "correctif",
+        text: "**Qui n’a pas répondu ne perd plus sa vie avant la bonne réponse**&nbsp;: il reste dans sa case, et c’est quand la bonne réponse s’allume qu’il est aspiré vers le haut, retombe du ciel et perd sa vie au choc. Il la perdait dès le début de la trappe, avant que rien ne soit dit.",
+      },
+    ],
+  },
+  {
     version: "0.59.0",
     date: "2026-10-14",
     heure: "14:45",

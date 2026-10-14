@@ -190,17 +190,19 @@ describe("planDeTrappe — qui tombe, et quand", () => {
     }
   });
 
-  it("le silence reste dans sa case pendant le rejeu, et perd sa vie à l'annonce de la bonne réponse", () => {
+  it("le silence reste dans sa case, et ne perd sa vie qu'au moment où la bonne réponse s'allume", () => {
     // Il flottait près de sa colonne pendant tout le rejeu, puis tombait avec
-    // une trappe. Il reste maintenant dans sa case ; à « Et la bonne réponse
-    // est… », il est aspiré vers le haut, retombe du ciel et perd sa vie au
-    // choc — avant que les trappes s'ouvrent (Tony, 14 octobre 2026).
+    // une trappe. Il reste maintenant dans sa case ; quand la bonne réponse
+    // s'allume en vert, il est aspiré vers le haut, retombe du ciel et perd sa
+    // vie au choc (Tony, 14 octobre 2026 — pas avant : « bien attendre le
+    // reveal de la bonne réponse »).
     const f = fig("muet");
     const maison = plan.geometrie.maisons.muet;
     assert.equal(f.caseFinale, null);
     assert.equal(tuileA(f, 2_500), "pleine", "il quitte sa case pendant le rejeu");
-    assert.equal(tuileA(f, plan.temps.annonce - 1), "pleine");
-    assert.ok(f.tAtterrit !== null && f.tAtterrit > plan.temps.annonce && f.tAtterrit < plan.temps.trappes, `puni à ${f.tAtterrit}, hors de l'annonce (${plan.temps.annonce} → ${plan.temps.trappes})`);
+    assert.equal(tuileA(f, plan.temps.verdict - 1), "pleine", "il quitte sa case avant que la bonne réponse s'allume");
+    assert.equal(viesA(f, plan.temps.verdict), 2, "il perd sa vie avant la bonne réponse");
+    assert.ok(f.tAtterrit !== null && f.tAtterrit > plan.temps.verdict && f.tAtterrit < plan.temps.verdict + 1_500, `puni à ${f.tAtterrit}, pas au vert (${plan.temps.verdict})`);
     assert.equal(viesA(f, f.tAtterrit! - 1), 2);
     assert.equal(viesA(f, f.tAtterrit!), 1);
     const aspire = poseA(f, f.tAtterrit! - RETOMBEE_MS - 80, plan);
