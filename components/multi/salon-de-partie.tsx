@@ -12,6 +12,7 @@ import { TutoDesPoints } from "@/components/quiz/tuto-des-points";
 import { CroixDeFermeture } from "@/components/ui/croix-de-fermeture";
 import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
 import { playerName } from "@/lib/duel/display";
+import { EMOJI_BOT } from "@/lib/emoji/firefox";
 import { encoderFigure, type Figure, figureDe } from "@/lib/figure/figure";
 import { caractereDe, estBot } from "@/lib/multi/bots";
 import { cransAvec, type ReglageDuSalon } from "@/lib/multi/reglages-du-salon";
@@ -214,7 +215,7 @@ export function SalonDePartie({
               éprouvable sans réunir cinquante personnes. */}
           {hote && restantes > 0 && (
             <button type="button" onClick={ajouterBot} className="candy-btn bg-card px-4 py-2 text-sm">
-              🤖 Ajouter un bot
+              {EMOJI_BOT} Ajouter un bot
             </button>
           )}
         </div>

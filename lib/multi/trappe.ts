@@ -46,6 +46,7 @@ import type { SortDeJoueur } from "@/lib/multi/resolution";
 import type { EntreeDeSaisie, PasDeTrajet } from "@/lib/multi/trajet";
 import { explicationCourte } from "@/lib/quiz/explication";
 import { playerName } from "@/lib/duel/display";
+import { EMOJI_BOT } from "@/lib/emoji/firefox";
 
 /* ---------------------------------------------------------------------------
    LE MOT DE LA FIN
@@ -138,8 +139,10 @@ const PAUSE_AVANT_RETOMBEE_MS = 250;
 export const RETOMBEE_MS = 550;
 /** Les battants qui reviennent, en fin de scène. */
 export const FERMETURE_MS = 450;
-/** Quand le silence commence à retomber du ciel, au début de la scène. */
-const PUNITION_DU_SILENCE_MS = 250;
+/** Quand le silence est aspiré hors de sa case, après que la bonne réponse s'est allumée. */
+const PUNITION_DU_SILENCE_MS = 50;
+/** Le silence aspiré vers le haut, hors de sa case, avant de retomber. */
+const ASPIRATION_MS = 250;
 /** L'écrasement sur la case, avant que la tuile ne reprenne la figure. */
 const REBOND_MS = 320;
 /** L'éclat au pointillé, autour de la case. */
@@ -867,14 +870,15 @@ export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTra
       tChute = ouvertures.get(caseFinale)! + 160 + Math.min(1, Math.abs(u - 0.5) * 2) * 380 + delai * 60;
     }
     const tRetour = tChute === null && caseFinale !== null ? retour + delai * ETALEMENT_DU_RETOUR_MS : null;
-    // LE SILENCE EST PUNI D'ENTRÉE (Tony, 14 octobre 2026). Il flottait près
-    // de sa colonne pendant tout le rejeu puis tombait avec une trappe, et on
-    // ne comprenait pas ce qui lui arrivait. Dès le début de la scène, il
-    // retombe du ciel sur sa case et perd sa vie au choc ; puis il regarde,
-    // dans sa case, sans jouer le rejeu.
+    // LE SILENCE EST PUNI QUAND LA BONNE RÉPONSE S'ALLUME (Tony, 14 octobre
+    // 2026). Il flottait près de sa colonne pendant tout le rejeu puis tombait
+    // avec une trappe, et on ne comprenait pas ce qui lui arrivait. Il reste
+    // dans sa case ; au vert, il est aspiré vers le haut, retombe du ciel sur
+    // sa case et perd sa vie au choc. Pas avant : rien ne doit tomber tant que
+    // la bonne réponse n'est pas dite.
     const tAtterrit =
       caseFinale === null
-        ? Math.round(PUNITION_DU_SILENCE_MS + delai * 200) + RETOMBEE_MS
+        ? Math.round(verdict + PUNITION_DU_SILENCE_MS + delai * 150) + ASPIRATION_MS + RETOMBEE_MS
         : tChute === null
           ? null
           : Math.round(tChute) + CHUTE_MS + PAUSE_AVANT_RETOMBEE_MS + RETOMBEE_MS;
@@ -894,7 +898,8 @@ export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTra
       etapes,
       clics,
       place,
-      tSortie,
+      // Le silence ne sort de sa case que pour être aspiré, juste avant de retomber.
+      tSortie: caseFinale === null && tAtterrit !== null ? tAtterrit - RETOMBEE_MS - ASPIRATION_MS : tSortie,
       tChute: tChute === null ? null : Math.round(tChute),
       tRetour: tRetour === null ? null : Math.round(tRetour),
       tAtterrit,
@@ -1053,10 +1058,11 @@ const TAQUINERIES = {
   foule: ["On est beaucoup ici…", "Tout le monde a suivi ?", "Ça se bouscule !"],
   tard: ["Juste à temps !", "Ouf, in extremis !"],
   chute: ["Bon voyage, {nom} !", "À plus, {nom} !", "Adieu, {nom} !"],
+  chuteDeGroupe: ["Tchao les losers !", "Bon débarras !", "Bye bye la compagnie !", "Hop, tous à la trappe !", "Ciao ciao !"],
 } as const;
 
 /** Le nom à l'écran, sans l'emoji des bots : il s'écrit dans une phrase. */
-const nomCourt = (username: string) => playerName(username).replace(/^🤖\s*/u, "");
+const nomCourt = (username: string) => playerName(username).replace(new RegExp(`^${EMOJI_BOT}\\s*`, "u"), "");
 
 /**
  * Les petites phrases qui réagissent à la question jouée (Tony, 14 octobre
@@ -1125,6 +1131,15 @@ function taquineries(
   // Après : la bonne case salue deux chutes.
   const bonnes = t.bonne === null ? [] : figures.filter((f) => f.caseFinale === t.bonne && !f.orateur);
   const tombees = figures.filter((f) => f.tChute !== null && !f.resquille && f.caseFinale !== null).sort((a, b) => a.tChute! - b.tChute!);
+  // Une trappe qui emporte du monde se fait chambrer depuis la bonne case :
+  // « Tchao les losers ! » (Tony, 14 octobre 2026) — deux au plus.
+  const parTrappe = new Map<number, FigureDeTrappe[]>();
+  for (const f of tombees) parTrappe.set(f.caseFinale!, [...(parTrappe.get(f.caseFinale!) ?? []), f]);
+  let chambrees = 0;
+  for (const groupe of [...parTrappe.values()].filter((l) => l.length >= 2).sort((a, b) => a[0].tChute! - b[0].tChute!)) {
+    if (chambrees >= 2) break;
+    if (parler(melanger(bonnes), groupe[0].tChute! + 60, choisir(TAQUINERIES.chuteDeGroupe), 1_300)) chambrees++;
+  }
   // Espacés : deux saluts dits ensemble se recouvraient à l'écran.
   let apres = 0;
   for (const f of tombees.slice(0, 2)) {
@@ -1144,12 +1159,13 @@ export function viesA(f: FigureDeTrappe, t: number): number {
 }
 
 /**
- * Le projecteur sur MA figure, de 0 à 1 : il remplace le cercle blanc pour la
- * retrouver dans la foule (Tony, 14 octobre 2026). Il s'allume quand elle
- * quitte sa colonne, la suit sur le terrain, s'éteint quand elle tombe, et
- * s'estompe quand elle rentre.
+ * Le contour lumineux de MA figure, de 0 à 1 : il remplace le cercle blanc
+ * pour la retrouver dans la foule (Tony, 14 octobre 2026 — le projecteur
+ * essayé avant ne lui plaisait pas). Il s'allume quand elle quitte sa
+ * colonne, la suit sur le terrain, s'éteint quand elle tombe, et s'estompe
+ * quand elle rentre.
  */
-export function projecteurA(f: FigureDeTrappe, t: number): number {
+export function contourA(f: FigureDeTrappe, t: number): number {
   if (!f.moi || t < f.tSortie) return 0;
   if (f.tChute !== null && t >= f.tChute) return 0;
   const allume = Math.min(1, (t - f.tSortie) / 400);
@@ -1434,8 +1450,12 @@ export function poseA(f: FigureDeTrappe, t: number, plan: PlanDeTrappe, foule?: 
 
   // La retombée du ciel, sur sa case : l'ombre qui l'annonce, la descente,
   // l'écrasement — et l'éclat, qui dure un peu plus que la figure.
-  // Le silence ne sort pas de sa colonne : il attend, caché, d'y retomber.
-  if (f.caseFinale === null && f.tAtterrit !== null && t < f.tAtterrit - RETOMBEE_MS) return cache;
+  // Le silence est aspiré vers le haut, hors de l'écran, avant de retomber.
+  if (f.caseFinale === null && f.tAtterrit !== null && t < f.tAtterrit - RETOMBEE_MS) {
+    if (t < f.tSortie) return cache;
+    const u = accelere(Math.min(1, (t - f.tSortie) / ASPIRATION_MS));
+    return { ...cache, y: maison.y - u * (maison.y + D), a: 1, s: echelleMaison * (1 - 0.2 * u) };
+  }
   if (f.tAtterrit !== null && t >= f.tAtterrit - RETOMBEE_MS) {
     const impact = t >= f.tAtterrit && t < f.tAtterrit + IMPACT_MS ? (t - f.tAtterrit) / IMPACT_MS : null;
     if (t < f.tAtterrit) {
