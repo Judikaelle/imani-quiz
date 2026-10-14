@@ -15,8 +15,8 @@ import {
   type Ancre,
   ANNONCE_MS,
   capaciteDeTrappe,
+  contourA,
   casesA,
-  comptesA,
   diametreDeFoule,
   enteteA,
   type EntreeDeTrappe,
@@ -28,7 +28,6 @@ import {
   type PlanDeTrappe,
   perteDeVieA,
   placesDeFoule,
-  projecteurA,
   type Pose,
   planDeTrappe,
   poseA,
@@ -266,9 +265,6 @@ export function TrappeDeRoyale({
                 data-mien={monSort?.choix === label ? "" : undefined}
               >
                 <span className="trappe-dalle__texte">{label}</span>
-                <i className="trappe-compte" data-trappe-compte={i} aria-hidden="true">
-                  0
-                </i>
                 {/* Ce qu'il en reste une fois la trappe ouverte : le fond sombre, et son libellé. */}
                 <span className="trappe-dalle__trou" aria-hidden="true">
                   {label}
@@ -522,36 +518,6 @@ function peindreRetombee(ctx: CanvasRenderingContext2D, pose: Pose, maison: Ancr
 }
 
 /**
- * Le projecteur sur ma figure : un faisceau chaud tombe d'au-dessus d'elle, et
- * une flaque de lumière respire à ses pieds. Il remplace le cercle blanc
- * (Tony, 14 octobre 2026). Peint sous les figures, sur la toile des traînées.
- */
-function peindreProjecteur(ctx: CanvasRenderingContext2D, pose: Pose, D: number, intensite: number, t: number, dpr: number): void {
-  const x = pose.x * dpr;
-  const r = (D * pose.s * dpr) / 2;
-  const pieds = pose.y * dpr + r * 0.9;
-  const haut = pieds - r * 7;
-  const souffle = 0.85 + 0.15 * Math.sin(t / 400);
-  const faisceau = ctx.createLinearGradient(x, haut, x, pieds);
-  faisceau.addColorStop(0, "rgba(255, 240, 190, 0)");
-  faisceau.addColorStop(1, `rgba(255, 240, 190, ${0.4 * intensite * souffle})`);
-  ctx.fillStyle = faisceau;
-  ctx.beginPath();
-  ctx.moveTo(x - r * 0.45, haut);
-  ctx.lineTo(x + r * 0.45, haut);
-  ctx.lineTo(x + r * 1.9, pieds);
-  ctx.lineTo(x - r * 1.9, pieds);
-  ctx.closePath();
-  ctx.fill();
-  ctx.globalAlpha = 0.5 * intensite * souffle;
-  ctx.fillStyle = "rgb(255, 240, 190)";
-  ctx.beginPath();
-  ctx.ellipse(x, pieds, r * 1.8, r * 0.5, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.globalAlpha = 1;
-}
-
-/**
  * La vie perdue, en grand : un cœur jaillit au-dessus de la case, tremble, se
  * fend et part en grains, avec un « −1 » — la variante « Le cœur éclate » du
  * labo de la trappe (Tony, 14 octobre 2026). `x`, `y` : le centre de la case ;
@@ -666,7 +632,6 @@ function peintreDe(racine: HTMLElement, plan: PlanDeTrappe, foule: Foule | undef
   const tuiles = new Map<string, HTMLElement[]>();
   for (const el of tous("[data-figure]")) tuiles.set(el.dataset.figure!, [...(tuiles.get(el.dataset.figure!) ?? []), el]);
   const dalles = tous("[data-trappe-dalle]");
-  const comptes = tous("[data-trappe-compte]");
   const bulles = tous("[data-trappe-bulle]");
   const moments = new Map(tous("[data-moment]").map((el) => [el.dataset.moment!, el]));
   const chrono = racine.querySelector<HTMLElement>("[data-trappe-chrono]");
@@ -741,12 +706,11 @@ function peintreDe(racine: HTMLElement, plan: PlanDeTrappe, foule: Foule | undef
     for (const f of plan.figures) {
       const boule = boules.get(f.username);
       const p = poseA(f, t, plan, foule);
-      const lumiere = projecteurA(f, t);
-      if (ctx && lumiere > 0 && p.a > 0) peindreProjecteur(ctx, p, D, lumiere, t, dpr);
       if (boule) {
         boule.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -50%) scale(${p.s}) rotate(${p.rot}deg)`;
         boule.style.opacity = String(p.a);
         ecrire(boule, "data-eteinte", p.eteinte ? "" : null);
+        ecrire(boule, "data-contour", contourA(f, t) > 0.05 ? "" : null);
         ecrire(boule, "data-sonnee", p.sonnee != null ? "" : null);
         const gris = (p.gris ?? 0).toFixed(2);
         if (boule.style.getPropertyValue("--gris") !== gris) boule.style.setProperty("--gris", gris);
@@ -826,7 +790,6 @@ function peintreDe(racine: HTMLElement, plan: PlanDeTrappe, foule: Foule | undef
       ecrire(dalle, "data-focus", ma.focus === i ? "" : null);
       ecrire(dalle, "data-choisie", ma.choisie === i ? "" : null);
     });
-    comptesA(plan, t).forEach((n, i) => texte(comptes[i], String(n)));
     ecrire(racine, "data-secousse", secousseA(plan, t) ? "" : null);
 
     plan.bulles.forEach((b, i) => {

@@ -50,10 +50,26 @@
  * déclarée en `--font-sans` et référencée par personne. Elle sert maintenant,
  * et le jeu s'affiche pareil partout.
  */
+/*
+ * Les emojis sont ceux de Firefox OS (Mozilla, CC BY 4.0) et non ceux du
+ * système de chaque joueur : un même 😂 n'avait pas la même tête sous
+ * Windows, sur Mac et sous Linux (Tony, 14 octobre 2026). Une police couleur
+ * (COLR, que Chrome, Firefox et Safari lisent), limitée aux plages d'emojis :
+ * placée EN TÊTE de chaque pile, elle ne prend que les emojis qu'elle
+ * connaît — lettres, chiffres, flèches et coches passent à la suivante. Voir
+ * lib/emoji/firefox.ts pour ce qu'elle sait dessiner.
+ */
+@font-face {
+  font-family: "Firefox Emoji";
+  src: url("/fonts/firefox-emoji.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+1F000-1FAFF, U+2600-26FF, U+2700-27BF, U+2B50, U+2B55, U+231A-231B, U+23E9-23FA, U+FE0F, U+200D;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  font-family: "Firefox Emoji", var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
 /* Tailwind's Preflight resets buttons to the browser default (cursor:
@@ -261,7 +277,7 @@ button:not(:disabled),
 
 /* Titles with a rim, the way arcade lettering is drawn. */
 .candy-title {
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: "Firefox Emoji", var(--font-display), system-ui, sans-serif;
   font-weight: 400;
   letter-spacing: 0.01em;
   -webkit-text-stroke: 3px var(--candy-ink);
@@ -301,7 +317,7 @@ button:not(:disabled),
 }
 
 .candy-word {
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: "Firefox Emoji", var(--font-display), system-ui, sans-serif;
   font-weight: 400;
   text-transform: uppercase;
   line-height: 0.92;
@@ -1675,7 +1691,7 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   }
 }
 .multi-autocollant__titre {
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: "Firefox Emoji", var(--font-display), system-ui, sans-serif;
   font-size: 1.4rem;
   line-height: 1;
   letter-spacing: 0.01em;
@@ -1783,64 +1799,10 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
    freine fort à l'arrivée, ce qui va bien à un objet qui se pose, mais donne
    à un volet l'allure de quelque chose qui claque.
    --------------------------------------------------------------------------- */
-.royale-volet {
-  position: fixed;
-  inset: -6% -4%;
-  z-index: 45;
-  pointer-events: none;
-  border-radius: 3rem;
-  background: var(--candy-gold);
-  box-shadow:
-    inset 0 0 0 10px color-mix(in srgb, var(--candy-gold) 70%, white),
-    inset 0 0 0 20px color-mix(in srgb, var(--candy-gold) 85%, black);
-  animation-timing-function: var(--royale-doux);
-  animation-fill-mode: both;
-}
-.royale-volet[data-passage="vertical"][data-phase="ferme"] {
-  animation-name: royale-volet-monte;
-}
-.royale-volet[data-passage="vertical"][data-phase="ouvre"] {
-  animation-name: royale-volet-repart-en-haut;
-}
-.royale-volet[data-passage="horizontal"][data-phase="ferme"] {
-  animation-name: royale-volet-entre;
-}
-.royale-volet[data-passage="horizontal"][data-phase="ouvre"] {
-  animation-name: royale-volet-sort-a-droite;
-}
-@keyframes royale-volet-monte {
-  from {
-    translate: 0 106%;
-  }
-}
-@keyframes royale-volet-repart-en-haut {
-  to {
-    translate: 0 -106%;
-  }
-}
-@keyframes royale-volet-entre {
-  from {
-    translate: -106% 0;
-  }
-}
-@keyframes royale-volet-sort-a-droite {
-  to {
-    translate: 106% 0;
-  }
-}
 .royale-scenes {
   position: relative;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  /* Sans mouvement, un volet qui ne bouge pas masquerait l'écran pour
-     toujours : il disparaît, et l'écran change d'un coup. Le style en ligne
-     du composant porte la durée, d'où la priorité. */
-  .royale-volet {
-    display: none;
-    animation: none !important;
-  }
-}
 
 /* ---------------------------------------------------------------------------
    LE DÉCOMPTE — il existait dans la date, pas à l'écran.
@@ -1983,22 +1945,7 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 }
 .trappe-dalle__texte {
   display: block;
-  padding-right: 2.6rem;
   transition: opacity 300ms;
-}
-.trappe-compte {
-  position: absolute;
-  top: 1rem;
-  right: 1.1rem;
-  font-style: normal;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.75rem;
-  font-weight: 800;
-  line-height: 1.4;
-  padding: 0 0.55em;
-  border-radius: 99px;
-  background: color-mix(in srgb, var(--foreground) 12%, transparent);
-  color: var(--muted-foreground);
 }
 /* Ma sélection rejouée : le survol de la souris, l'anneau de la manette, puis
    la case choisie — comme je les ai vus pendant la question. */
@@ -2022,11 +1969,6 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   box-shadow:
     0 5px 0 var(--candy-shadow),
     0 0 0 4px color-mix(in srgb, var(--candy-win) 40%, transparent);
-}
-.trappe-dalle[data-choisie] .trappe-compte,
-.trappe-dalle[data-verte] .trappe-compte {
-  background: rgba(10, 4, 20, 0.28);
-  color: #ffffff;
 }
 /* Une case tombée reste noire, son libellé en haut — « A · Jupiter » —,
    comme dans la maquette : on voit où le sol a cédé, et sur quoi. */
@@ -2060,8 +2002,7 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
     inset 0 -10px 18px color-mix(in srgb, var(--card) 45%, #000),
     inset 0 6px 10px color-mix(in srgb, var(--card) 45%, #000);
 }
-.trappe-dalle[data-ouverte] .trappe-dalle__texte,
-.trappe-dalle[data-ouverte] .trappe-compte {
+.trappe-dalle[data-ouverte] .trappe-dalle__texte {
   opacity: 0;
 }
 .trappe-dalle[data-ouverte] .trappe-dalle__trou {
@@ -2110,7 +2051,7 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 .proposition-lettre::before {
   content: attr(data-lettre);
   margin-right: 0.35em;
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: "Firefox Emoji", var(--font-display), system-ui, sans-serif;
   font-size: 1.5em;
   font-weight: 400;
   line-height: 0.7;
@@ -2193,8 +2134,16 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 .trappe-dalle[data-ouverte] .trappe-vantail--d {
   transform: rotateY(-80deg);
 }
-/* En fin de scène, les battants reviennent : la trappe se referme pour la
-   question suivante. */
+/* En fin de scène, les battants reviennent sur leurs charnières : la trappe
+   se referme pour la question suivante. Le fond sombre reste visible jusqu'à
+   ce qu'ils se rejoignent — sans lui, ils se rabattaient sur une case déjà
+   pleine, et on ne voyait rien se fermer. */
+.trappe-dalle[data-refermee] {
+  background: radial-gradient(color-mix(in srgb, var(--card) 62%, #000), color-mix(in srgb, var(--card) 76%, #000) 75%);
+}
+.trappe-dalle[data-refermee] .trappe-trou {
+  opacity: 1;
+}
 .trappe-dalle[data-refermee] .trappe-vantail--g {
   animation: trappe-referme-g 450ms cubic-bezier(0.3, 0, 0.3, 1) both;
 }
@@ -2233,8 +2182,10 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   left: 50%;
   top: 50%;
   translate: -50% -50%;
-  font-size: 1.6rem;
-  color: #ffffff;
+  font-size: 2.1rem;
+  color: var(--candy-gold);
+  -webkit-text-stroke: 6px var(--candy-ink);
+  rotate: -6deg;
   opacity: 0;
   scale: 0.6;
   pointer-events: none;
@@ -2249,20 +2200,26 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 
 /* « Et la bonne réponse est… » : une pilule blanche au milieu des
    propositions, comme dans la maquette — elle était en grandes lettres d'or. */
+/* LA NARRATION — l'annonce, les étiquettes, « Clac ! », le ruban du bilan —
+   parle d'une seule voix (Tony, 14 octobre 2026, direction A) : la police du
+   titre du jeu, trois couleurs (l'or et le violet de l'Apparence, la crème),
+   et le même contour d'encre partout. Elles étaient chacune dessinées à part :
+   pilule blanche, étiquette dorée, texte en police de corps. */
 .trappe-annonce {
   position: absolute;
   z-index: 30;
   left: 50%;
   top: 50%;
   translate: -50% -50%;
-  padding: 0.4em 1.15em;
-  border-radius: 99px;
-  background: #fff6fb;
-  color: var(--candy-ink);
-  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
-  font-size: clamp(1rem, 2.2vw, 1.35rem);
-  font-weight: 800;
-  line-height: 1.2;
+  color: #fff6fb;
+  font-family: "Firefox Emoji", var(--font-display), system-ui, sans-serif;
+  font-size: clamp(1.9rem, 4.2vw, 3rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  -webkit-text-stroke: 7px var(--candy-ink);
+  paint-order: stroke fill;
+  text-shadow: 0 5px 0 var(--candy-ink);
+  line-height: 1.1;
   white-space: nowrap;
   opacity: 0;
   scale: 0.85;
@@ -2291,11 +2248,13 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   display: inline-flex;
   align-items: center;
   border-radius: 99px;
-  border: 2px solid color-mix(in srgb, var(--foreground) 16%, transparent);
-  padding: 0.1rem 0.6rem;
-  font-size: 0.75rem;
+  border: 2px solid color-mix(in srgb, var(--candy-magic) 70%, transparent);
+  padding: 0.1rem 0.65rem;
+  font-size: 0.68rem;
   font-weight: 900;
-  color: var(--muted-foreground);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--candy-magic);
   transition:
     color 250ms,
     border-color 250ms,
@@ -2303,7 +2262,7 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 }
 .trappe-etape[data-etape="annonce"] {
   color: var(--candy-gold);
-  border-color: color-mix(in srgb, var(--candy-gold) 55%, transparent);
+  border-color: var(--candy-gold);
 }
 .trappe-etape[data-etape="verdict"] {
   color: #ffffff;
@@ -2375,8 +2334,43 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   pointer-events: none;
 }
 /* Plus de cercle autour de ma figure ni de celles des manettes (Tony,
-   14 octobre 2026) : ma figure a un projecteur, peint sur la toile, et la
-   manette se lit à ses sauts de case en case. */
+   14 octobre 2026). Ma figure a un CONTOUR LUMINEUX qui épouse sa silhouette
+   et pulse doucement ; la manette se lit à ses sauts de case en case. */
+.trappe-boule[data-contour] .trappe-boule__figure {
+  animation: trappe-contour 1.6s ease-in-out infinite;
+}
+/* Le halo, derrière ma figure : une lumière dorée qui respire, bien visible
+   même au milieu d'une case pleine (Tony, 14 octobre 2026). */
+.trappe-boule[data-contour]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -55%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--candy-gold) 75%, transparent) 0%, color-mix(in srgb, var(--candy-gold) 30%, transparent) 40%, transparent 70%);
+  animation: trappe-halo 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes trappe-halo {
+  0%,
+  100% {
+    opacity: 0.75;
+    scale: 0.92;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.08;
+  }
+}
+@keyframes trappe-contour {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 3px var(--candy-gold)) drop-shadow(0 0 9px var(--candy-gold));
+  }
+  50% {
+    filter: drop-shadow(0 0 4px var(--candy-gold)) drop-shadow(0 0 16px var(--candy-gold));
+  }
+}
 /* Les resquilleurs, au moment d'être renvoyés : cerclés de rouge. */
 .trappe-boule[data-resquille]::after {
   inset: -12%;
@@ -2384,6 +2378,31 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 }
 .trappe-boule[data-parle] {
   z-index: 6;
+}
+/* L'orateur s'anime en parlant — sans sauter : il se gonfle et se tasse au
+   rythme des mots, et se balance un peu (Tony, 14 octobre 2026). */
+.trappe-boule[data-parle] .trappe-boule__figure {
+  transform-origin: 50% 90%;
+  animation:
+    trappe-parle 0.36s ease-in-out infinite alternate,
+    trappe-orateur-balance 1.9s ease-in-out infinite;
+}
+@keyframes trappe-parle {
+  from {
+    scale: 1 1;
+  }
+  to {
+    scale: 1.05 0.93;
+  }
+}
+@keyframes trappe-orateur-balance {
+  0%,
+  100% {
+    rotate: -4deg;
+  }
+  50% {
+    rotate: 4deg;
+  }
 }
 .trappe-boule[data-eteinte] {
   filter: grayscale(1) brightness(0.7);
@@ -2659,14 +2678,15 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   }
 }
 .trappe-sticker {
-  padding: 0.3em 0.75em;
-  border: 3px solid #ffffff;
-  border-radius: 10px;
-  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35);
+  padding: 0.25em 0.8em 0.35em;
+  border-radius: 14px;
+  box-shadow: 0 5px 0 var(--candy-ink);
   background: var(--candy-gold);
   color: var(--candy-ink);
-  font-size: clamp(0.95rem, 2vw, 1.35rem);
-  font-weight: 800;
+  font-family: "Firefox Emoji", var(--font-display), system-ui, sans-serif;
+  font-size: clamp(1.15rem, 2.4vw, 1.7rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
   white-space: nowrap;
   transform: rotate(var(--r, 0deg));
 }
@@ -2678,10 +2698,11 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   color: #ffffff;
 }
 .trappe-sticker[data-fond="encre"] {
-  background: #ffeaf6;
+  background: #fff6fb;
 }
 .trappe-sticker[data-fond="rose"] {
-  background: var(--candy-p2);
+  background: var(--candy-magic);
+  color: #fff6fb;
 }
 .trappe-geant {
   font-size: clamp(2.8rem, 9vw, 7rem);
@@ -2951,6 +2972,17 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   .trappe-generique[data-visible] div,
   .trappe-calque .trappe-panne[data-visible] {
     animation: none;
+  }
+  /* Le contour de ma figure reste lumineux, sans pulser, et le halo aussi. */
+  .trappe-boule[data-contour]::before {
+    animation: none;
+  }
+  .trappe-boule[data-parle] .trappe-boule__figure {
+    animation: none;
+  }
+  .trappe-boule[data-contour] .trappe-boule__figure {
+    animation: none;
+    filter: drop-shadow(0 0 3px var(--candy-gold)) drop-shadow(0 0 8px color-mix(in srgb, var(--candy-gold) 70%, transparent));
   }
   .trappe-annonce,
   .trappe-clac,

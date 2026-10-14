@@ -20,7 +20,6 @@ import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { ColonnesDeRoyale } from "@/components/royale/colonnes-de-royale";
 import { JaugeDeRoyale } from "@/components/royale/jauge-de-royale";
 import { TrappeDeRoyale } from "@/components/royale/trappe-de-royale";
-import { VoletDeRoyale } from "@/components/royale/passage";
 import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
 import { useFinDeChargement } from "@/components/ui/attente";
 import { LoadingScreen } from "@/components/ui/loading-screen";
@@ -413,13 +412,12 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
         {annonce}
       </p>
       <ScenesDeRoyale couches={couches} />
-      {/* Le volet horizontal vers la question suivante. Le vertical, vers la
-          réponse, est retiré depuis le 14 octobre 2026 (voir passages.ts) :
-          la question reste figée jusqu'à la charge, et la trappe part à son
-          arrivée — `passageEntree` ne sert plus qu'à ce départ. */}
-      {passageSortie?.phase != null ? (
-        <VoletDeRoyale sens="horizontal" profil={VOLET_DE_SORTIE} etat={passageSortie} />
-      ) : null}
+      {/* Plus aucun volet jaune en royale (14 octobre 2026). Le vertical, vers
+          la réponse, est parti à la demande de Pierre : la question reste
+          figée jusqu'à la charge, et la trappe part à son arrivée. Le
+          horizontal, vers la question suivante, à la demande de Tony : l'écran
+          change d'un coup, comme il le faisait déjà sous mouvement réduit. Les
+          temps du passage restent réservés (voir passages.ts). */}
     </div>
   );
 
