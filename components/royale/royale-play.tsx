@@ -1,13 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import {
   ajouterBotAction,
   choisirAvatarMultiAction,
   lancerPartieAction,
-  quitterPartieAction,
+  modifierReglagesAction,
   repondreMultiAction,
   retirerBotAction,
 } from "@/app/multi/actions";
@@ -30,6 +29,7 @@ import { playerName } from "@/lib/duel/display";
 import type { PlayableQuestion } from "@/lib/duel/etat";
 import { lectureDe } from "@/lib/duel/lecture";
 import type { EtatDePartie } from "@/lib/multi/etat";
+import { reglagesDeRoyale } from "@/lib/multi/reglages-du-salon";
 import { consequenceDuDepart, plafondDe } from "@/lib/multi/regles";
 import type { ChargeDeRoyale, ReponseDeRoyale, ResolutionDeTour } from "@/lib/multi/resolution";
 import {
@@ -189,16 +189,6 @@ function ScenesDeRoyale({ couches }: { couches: Couche[] }) {
 export function RoyalePlay({ partieId, username }: { partieId: string; username: string }) {
   const [source, setSource] = useState<SourceDeRoyale>(null);
   /**
-   * Quitter, vu de cet onglet seulement.
-   *
-   * Le serveur marque bien `abandonne`, mais aux charnières on ne relit pas
-   * l'état vivant : la prochaine charge sera une résolution, qui ne dit pas
-   * « tu es parti » à l'écran (`ecranDeRoyale` lit cette sortie sur
-   * `etat.joueurs`, et il n'y aura pas d'état). Sans ce drapeau, on resterait
-   * sur la question qu'on vient de quitter jusqu'à la fin de la partie.
-   */
-  const [jaiQuitte, setJaiQuitte] = useState(false);
-  /**
    * La dernière résolution arrivée, et ce qu'on a vu à son arrivée.
    *
    * Posée par le crochet de sondage — un événement, pas un effet. C'est d'elle
@@ -214,9 +204,11 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   const etat = source?.quoi === "etat" ? source.etat : null;
   const resolution = source?.quoi === "resolution" ? source.resolution : null;
 
-  // Le drapeau local court-circuite l'aiguillage, et lui seul : `ecranDeRoyale`
-  // ne connaît que ce que le serveur a dit, ce qui est ce qui le rend testable.
-  const ecran: EcranDeRoyale = jaiQuitte ? { quoi: "sortie", parti: true } : ecranDeRoyale(etat, resolution, username);
+  // `ecranDeRoyale` ne connaît que ce que le serveur a dit, ce qui est ce qui
+  // le rend testable. Le drapeau local « j'ai quitté » qui le court-circuitait
+  // ne servait qu'au « Quitter le salon », retiré le 14 octobre 2026 : on part
+  // désormais par la barre système, qui change d'écran sitôt l'abandon écrit.
+  const ecran: EcranDeRoyale = ecranDeRoyale(etat, resolution, username);
   // Mémoïsées : l'horloge redessine cet écran dix fois par seconde, et ni la
   // table ni les figures ne changent entre deux relevés. Voir ColonnesDeRoyale.
   const table = useMemo(() => tableDeRoyale(etat, resolution, username), [etat, resolution, username]);
@@ -395,7 +387,6 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
   }, [enJeu, depart]);
 
   const envoyer = useEnvoyer("Battle Royale");
-  const router = useRouter();
 
   /**
    * CE QUE PERDRE UNE VIE DISAIT À UN LECTEUR D'ÉCRAN : rien. Les cœurs de la
@@ -590,20 +581,17 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
                 teinte: "or",
                 onLancer: () => envoyer(lancerPartieAction(partieId), "lancer la royale"),
               }}
-              aide={
+              regle={
                 <>
                   Une erreur coûte une vie, le silence aussi. À zéro vie on reste à table&nbsp;: regarder la suite fait partie du
                   jeu.
                 </>
               }
-              // Sorti du salon, on n'en fait plus partie : la garde de la page
-              // renverrait au prochain chargement, et le sondage ne recevrait
-              // plus que des refus. On retourne donc d'où l'on vient, sans attendre.
-              onQuitter={() => {
-                setJaiQuitte(true);
-                envoyer(quitterPartieAction(partieId), "quitter le salon").then(() =>
-                  router.push("/royale", { transitionTypes: [NAV_BACK] }),
-                );
+              reglages={{
+                champs: reglagesDeRoyale({ temps: ecran.etat.timerSeconds, vies: ecran.etat.mesVies }),
+                // Sans `envoyer`, qui avalerait le refus : la fenêtre le dit.
+                // Le sondage du salon rapporte le reste à sa cadence.
+                enregistrer: (v) => modifierReglagesAction(partieId, { timerSeconds: v.temps, viesInitiales: v.vies }),
               }}
             />
           ),

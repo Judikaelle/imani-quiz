@@ -144,7 +144,7 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
-    version: "0.58.0",
+    version: "0.59.0",
     date: "2026-10-14",
     heure: "14:45",
     pousseur: "Tony",
@@ -160,7 +160,7 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "ajout",
-        text: "**Les taquineries**&nbsp;: les figures se parlent pendant la trappe, d’après la question jouée — «&nbsp;Plus qu’une vie, Bip&nbsp;!&nbsp;», «&nbsp;Décide-toi&nbsp;!&nbsp;» à qui a changé d’avis trois fois, «&nbsp;Personne avec toi&nbsp;?&nbsp;», «&nbsp;Juste à temps&nbsp;!&nbsp;», puis «&nbsp;Bon voyage&nbsp;!&nbsp;» depuis la bonne case — et «&nbsp;Tchao les losers&nbsp;!&nbsp;» quand une trappe emporte du monde. Avant les trappes, on chambre le danger, jamais l’erreur&nbsp;; ta figure ne parle jamais à ta place.",
+        text: "**Les taquineries**&nbsp;: les figures se parlent pendant la trappe, d’après la question jouée — «&nbsp;Plus qu’une vie, Bip&nbsp;!&nbsp;», «&nbsp;Décide-toi&nbsp;!&nbsp;» à qui a changé d’avis trois fois, «&nbsp;Personne avec toi&nbsp;?&nbsp;», «&nbsp;Juste à temps&nbsp;!&nbsp;», puis «&nbsp;Bon voyage&nbsp;!&nbsp;» depuis la bonne case. Avant les trappes, on chambre le danger, jamais l’erreur&nbsp;; ta figure ne parle jamais à ta place.",
       },
       {
         kind: "changement",
@@ -172,15 +172,48 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "changement",
-        text: "**La trappe s’allège**&nbsp;: plus de lettres A, B, C, D devant les propositions, une trappe ouverte prend la couleur des cases en plus sombre au lieu du noir, et l’orateur du mot de la fin ne sautille plus pendant qu’il parle. **Les trappes se referment** quand les figures regagnent leurs colonnes, prêtes pour la question suivante.",
-      },
-      {
-        kind: "changement",
-        text: "**Un contour lumineux autour de ta figure**, à la place du cercle blanc&nbsp;: un halo doré épouse sa silhouette et pulse doucement sur le terrain, et s’éteint si elle tombe. Le cercle doré des manettes disparaît aussi&nbsp;: elles se reconnaissent à leurs sauts de case en case.",
+        text: "**La trappe s’allège**&nbsp;: plus de lettres A, B, C, D devant les propositions, une trappe ouverte prend la couleur des cases en plus sombre au lieu du noir, et l’orateur du mot de la fin ne sautille plus pendant qu’il parle.",
       },
       {
         kind: "correctif",
-        text: "**Qui n’a pas répondu est puni à l’annonce**&nbsp;: il reste dans sa case pendant le rejeu, puis, à «&nbsp;Et la bonne réponse est…&nbsp;», il est aspiré vers le haut, retombe du ciel et perd sa vie au choc, avant les trappes. Il flottait près de sa colonne pendant tout le rejeu, puis tombait au milieu des trappes sans qu’on comprenne pourquoi.",
+        text: "**Qui n’a pas répondu est puni d’entrée**&nbsp;: dès le début de la trappe, il retombe du ciel sur sa case et perd sa vie au choc, puis regarde la suite depuis sa colonne. Il flottait près d’elle pendant tout le rejeu, puis tombait au milieu des trappes sans qu’on comprenne pourquoi.",
+      },
+    ],
+  },
+  {
+    version: "0.58.0",
+    date: "2026-10-14",
+    heure: "16:30",
+    pousseur: "Pierre",
+    title: "Les options en pause, les réglages au salon",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Le menu de pause garde la partie à l’écran.** «&nbsp;Options&nbsp;» s’ouvre dans la fenêtre même, au lieu de quitter l’écran — et donc la partie&nbsp;; Échap ou B y reviennent au menu. Le volume, déjà dans la barre, et les Nouveautés, au menu principal, en sont partis&nbsp;; «&nbsp;Quitter la partie&nbsp;» passe au rouge.",
+      },
+      {
+        kind: "ajout",
+        text: "**L’hôte retouche les réglages au salon.** «&nbsp;Modifier&nbsp;», à côté des puces, rouvre les crans de la création&nbsp;: questions et temps d’une partie rapide, temps et vies d’une royale, format, questions par manche et temps des Playoffs. Plus besoin de fermer le salon pour le recréer sous un autre code.",
+      },
+      {
+        kind: "changement",
+        text: "**Au salon, ta figure se retouche depuis ta propre place**, et non plus dans un bloc à part. «&nbsp;Quitter le salon&nbsp;» est parti&nbsp;: on part par le menu de pause ou par la barre, dont la confirmation dit déjà ce que le départ coûte. Le texte d’aide aussi, sauf en royale, où il dit la règle du mode.",
+      },
+      {
+        kind: "changement",
+        text: "**En Entraînement, «&nbsp;Arrêter là&nbsp;» devient «&nbsp;Pause&nbsp;».** La séance revient à l’Entraînement, «&nbsp;à reprendre&nbsp;»&nbsp;; le lien ouvrait un bilan «&nbsp;Séance terminée&nbsp;» qui dévoilait les réponses des questions pas encore jouées, alors que la séance restait ouverte. Le «&nbsp;Arrêter&nbsp;» de l’en-tête est parti.",
+      },
+      {
+        kind: "ajout",
+        text: "**La correction de l’Entraînement cite sa source**, comme «&nbsp;Mes erreurs&nbsp;»&nbsp;: un nom de site sur lequel appuyer, là où la coupe de l’explication l’emportait.",
+      },
+      {
+        kind: "correctif",
+        text: "**Quitter une séance ne dit plus «&nbsp;elle continue sans toi&nbsp;».** La confirmation dit qu’elle reste à reprendre, et que la question en cours comptera sans réponse. En Battle Royale, elle dit ce que partir coûte vraiment&nbsp;: la fin du classement, derrière qui a perdu toutes ses vies.",
+      },
+      {
+        kind: "correctif",
+        text: "**Le menu de pause, ouvert au salon, ne dit plus que le chrono tourne.** Rien ne tourne avant le lancement&nbsp;: il dit à l’hôte que la partie attend son lancement, et aux autres qu’elle commence quand l’hôte la lance.",
       },
     ],
   },

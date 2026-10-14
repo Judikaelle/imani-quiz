@@ -1,0 +1,18 @@
+/**
+ * La ligne sous le titre du menu de pause.
+ *
+ * « Le chrono continue de tourner » est vrai pendant une question, et faux au
+ * salon, où rien ne tourne encore : le menu de pause le disait pourtant à
+ * qui l'ouvrait en attendant le lancement (signalé par Pierre le 14 octobre
+ * 2026). Le salon le déclare donc (`setSalon`, lib/nav/partie.ts), avec la
+ * place de qui regarde : l'hôte lance, les autres attendent qu'on lance.
+ *
+ * Pur, sans écran : importable d'un test.
+ */
+export type PlaceAuSalon = "hote" | "invite";
+
+export function legendeDePause(enPartie: boolean, salon: PlaceAuSalon | null): string {
+  if (salon === "hote") return "Au salon, rien ne tourne : la partie attend que tu la lances.";
+  if (salon === "invite") return "Au salon, rien ne tourne encore : la partie commence quand l'hôte la lance.";
+  return enPartie ? "Le chrono continue de tourner — l'arbitrage est côté serveur." : "Start ou Échap pour refermer.";
+}

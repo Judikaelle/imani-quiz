@@ -17,7 +17,7 @@ export default async function OptionsPage() {
           <p className="text-sm text-muted-foreground">Réglages gardés sur cet appareil.</p>
         </div>
 
-        <OptionsPanel playerName={playerName(username)} isDemo={isDemoUsername(username)} />
+        <OptionsPanel profil={{ playerName: playerName(username), isDemo: isDemoUsername(username) }} />
       </div>
     </ViewTransition>
   );
