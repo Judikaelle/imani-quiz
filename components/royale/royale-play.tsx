@@ -449,7 +449,6 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
           myAnswered={false}
           myStaked={false}
           autresEngages={false}
-          lettres
           /* PAS DE `.then(poll)` ICI, et c'est la moitié du trafic du mode : un
              relevé après chaque réponse, c'est cinquante requêtes de plus par
              question — exactement ce que les charnières viennent supprimer.

@@ -166,6 +166,16 @@ export function decrireFigure(f: Figure): string {
    --------------------------------------------------------------------------- */
 
 /** FNV-1a sur 32 bits. */
+/**
+ * Le décalage, en secondes, des animations d'une figure vivante : chacune
+ * cligne, respire et regarde ailleurs à son heure, et une table de cinquante
+ * ne bat pas des paupières d'un même geste. Tiré du nom, donc le même sur
+ * tous les écrans.
+ */
+export function decalageDeVie(joueur: string): number {
+  return (hacher(`vie:${joueur}`) % 6000) / 1000;
+}
+
 function hacher(texte: string): number {
   let h = 0x811c9dc5;
   for (let i = 0; i < texte.length; i++) {
