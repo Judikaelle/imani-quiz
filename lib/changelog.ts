@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.57.19",
+    date: "2026-10-14",
+    heure: "13:59",
+    pousseur: "Pierre",
+    title: "Le lot 42 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 questions de culture générale passent en vérifiées, le lot 42, chacune avec deux sources.** Dix-huit portaient une erreur de fond&nbsp;: la question du snowboard décrivait le monoski, l’un de ses pièges&nbsp;; le record de précocité de Max Verstappen y était «&nbsp;impossible à battre&nbsp;», quand la FIA peut de nouveau accorder la superlicence dès 17&nbsp;ans&nbsp;; les Andes y étaient la plus longue chaîne du monde, titre de la dorsale océanique&nbsp;; Persée y pétrifiait le monstre marin avec la tête de Méduse, quand il le tue à l’épée&nbsp;; et trois astuces apprenaient faux. Quatre questions en double changent de sujet&nbsp;: l’effet Veblen, la constante des gaz parfaits, l’empoisonnement de Litvinenko, Burt Lancaster dans «&nbsp;Le Guépard&nbsp;». Les astuces restent des crochets&nbsp;: «&nbsp;Tenir en équilibre sur un VÉLO, c’est l’affaire du cerVELet&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 42 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; huit y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. Quatre doutes des lots 32 à 41 se lèvent ou se resserrent, la question qui les causait étant réécrite.",
+      },
+    ],
+  },
+  {
     version: "0.57.18",
     date: "2026-10-14",
     heure: "12:46",
