@@ -124,7 +124,7 @@ const PAUSE_AVANT_RETOMBEE_MS = 250;
 export const RETOMBEE_MS = 550;
 /** Les battants qui reviennent, en fin de scène. */
 export const FERMETURE_MS = 450;
-/** Quand le silence est aspiré hors de sa case, après le début de l'annonce. */
+/** Quand le silence est aspiré hors de sa case, après que la bonne réponse s'est allumée. */
 const PUNITION_DU_SILENCE_MS = 50;
 /** Le silence aspiré vers le haut, hors de sa case, avant de retomber. */
 const ASPIRATION_MS = 250;
@@ -855,14 +855,15 @@ export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTra
       tChute = ouvertures.get(caseFinale)! + 160 + Math.min(1, Math.abs(u - 0.5) * 2) * 380 + delai * 60;
     }
     const tRetour = tChute === null && caseFinale !== null ? retour + delai * ETALEMENT_DU_RETOUR_MS : null;
-    // LE SILENCE EST PUNI À L'ANNONCE (Tony, 14 octobre 2026). Il flottait
-    // près de sa colonne pendant tout le rejeu puis tombait avec une trappe, et
-    // on ne comprenait pas ce qui lui arrivait. Il reste dans sa case pendant
-    // le rejeu ; à « Et la bonne réponse est… », il est aspiré vers le haut,
-    // retombe du ciel sur sa case et perd sa vie au choc — avant les trappes.
+    // LE SILENCE EST PUNI QUAND LA BONNE RÉPONSE S'ALLUME (Tony, 14 octobre
+    // 2026). Il flottait près de sa colonne pendant tout le rejeu puis tombait
+    // avec une trappe, et on ne comprenait pas ce qui lui arrivait. Il reste
+    // dans sa case ; au vert, il est aspiré vers le haut, retombe du ciel sur
+    // sa case et perd sa vie au choc. Pas avant : rien ne doit tomber tant que
+    // la bonne réponse n'est pas dite.
     const tAtterrit =
       caseFinale === null
-        ? Math.round(annonce + PUNITION_DU_SILENCE_MS + delai * 150) + ASPIRATION_MS + RETOMBEE_MS
+        ? Math.round(verdict + PUNITION_DU_SILENCE_MS + delai * 150) + ASPIRATION_MS + RETOMBEE_MS
         : tChute === null
           ? null
           : Math.round(tChute) + CHUTE_MS + PAUSE_AVANT_RETOMBEE_MS + RETOMBEE_MS;
