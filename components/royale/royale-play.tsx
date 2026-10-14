@@ -582,6 +582,12 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
                 teinte: "or",
                 onLancer: () => envoyer(lancerPartieAction(partieId), "lancer la royale"),
               }}
+              regle={
+                <>
+                  Une erreur coûte une vie, le silence aussi. À zéro vie on reste à table&nbsp;: regarder la suite fait partie du
+                  jeu.
+                </>
+              }
               reglages={{
                 champs: reglagesDeRoyale({ temps: ecran.etat.timerSeconds, vies: ecran.etat.mesVies }),
                 // Sans `envoyer`, qui avalerait le refus : la fenêtre le dit.
