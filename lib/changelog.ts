@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.57.20",
+    date: "2026-10-14",
+    heure: "14:00",
+    pousseur: "Pierre",
+    title: "Le lot 43 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 questions de culture générale passent en vérifiées, le lot 43, chacune avec deux sources.** Vingt et une portaient une erreur de fond&nbsp;: le record du monde du 400&nbsp;m haies de Karsten Warholm est tombé le 27&nbsp;août 2026, et sa question porte désormais sur le premier homme sous les 46&nbsp;secondes&nbsp;; la pièce de 20&nbsp;centimes d’euro y passait pour un heptagone, quand elle est ronde&nbsp;; «&nbsp;l’osselet temporal&nbsp;» et «&nbsp;le millénarisme mau-mau&nbsp;», deux pièges, n’existent pas&nbsp;; et cinq astuces apprenaient faux. Deux questions en double changent de sujet&nbsp;: Moctezuma II, Rangoun. Les astuces restent des crochets&nbsp;: «&nbsp;3&nbsp;404&nbsp;m, comme une erreur 404&nbsp;: le toit des Pyrénées est introuvable en France, l’Aneto est en Espagne&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 43 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; sept y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. Un doute du lot 21 se lève, la question qui le causait étant réécrite.",
+      },
+    ],
+  },
+  {
     version: "0.57.19",
     date: "2026-10-14",
     heure: "13:59",
