@@ -392,6 +392,8 @@ export function svgDeFigure(figure: Figure, o: OptionsDeDessin): string {
   s += `<g transform="translate(0 ${fy}) scale(${fs})">`;
   if (yeux.joues) s += joues(c);
   s += `<g class="figure-regard"><g class="figure-yeux">${yeux.d(c)}</g></g>`;
+  // Les yeux en croix de la figure sonnée (sa dernière vie perdue en royale) : cachés tant qu'on ne les demande pas.
+  s += `<g class="figure-ko">${xs.map((x) => `<path class="figure-ko-croix" d="M${x - 6},-6L${x + 6},6M${x + 6},-6L${x - 6},6" stroke="${E}" stroke-width="4" stroke-linecap="round"/>`).join("")}</g>`;
   s += BOUCHES[figure.bouche]?.() ?? BOUCHES.sourire();
   if (acc.visage) s += acc.visage(c, xs);
   s += `</g>`;

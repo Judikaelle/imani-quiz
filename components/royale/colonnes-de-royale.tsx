@@ -19,8 +19,8 @@ import type { FigureDeRoyale, PalierDeRoyale } from "@/lib/multi/royale-ecran";
  * Deux choses changent. La colonne passe à 21 rem, financée par la question
  * qu'un parent `max-w-3xl` ramène de 1024 à 768 px — `TourDeQuestion` garde son
  * `mx-auto max-w-5xl`, donc le Duel et le Multijoueur qui le partagent ne
- * risquent rien. Et la tuile change de FORME selon `palierDeRoyale` : portrait,
- * carte ou pastille.
+ * risquent rien. Et la tuile change de TAILLE selon `palierDeRoyale` : portrait,
+ * carte ou pastille — carrée dans les trois (Tony, 14 octobre 2026).
  *
  * ---------------------------------------------------------------------------
  * LES COLONNES NE PORTENT QUE CELLES EN LICE
@@ -59,9 +59,10 @@ import type { FigureDeRoyale, PalierDeRoyale } from "@/lib/multi/royale-ecran";
  * la colonne retomberait silencieusement sur une seule rangée.
  */
 const MESURES: Record<PalierDeRoyale, { colonnes: string; figure: string; nom: string; coeur: number }> = {
-  portrait: { colonnes: "lg:grid-cols-1 xl:grid-cols-1", figure: "text-5xl", nom: "text-sm", coeur: 18 },
-  carte: { colonnes: "lg:grid-cols-2 xl:grid-cols-3", figure: "text-[2.6rem]", nom: "text-[0.7rem]", coeur: 12 },
-  pastille: { colonnes: "lg:grid-cols-3 xl:grid-cols-4", figure: "text-[2.1rem]", nom: "", coeur: 7 },
+  // Les cœurs, plus gros : on voyait mal une vie partir (Tony, 14 octobre 2026).
+  portrait: { colonnes: "lg:grid-cols-2 xl:grid-cols-2", figure: "text-[4.2rem]", nom: "text-sm", coeur: 22 },
+  carte: { colonnes: "lg:grid-cols-2 xl:grid-cols-3", figure: "text-[2.6rem]", nom: "text-[0.7rem]", coeur: 16 },
+  pastille: { colonnes: "lg:grid-cols-3 xl:grid-cols-4", figure: "text-[2.1rem]", nom: "", coeur: 10 },
 };
 
 export function ColonnesDeRoyale({
@@ -204,45 +205,24 @@ function Figure({
     </div>
   );
 
-  // Le portrait est une RANGÉE : la figure en grand à gauche, le nom et les
-  // cœurs à droite. C'est ce qui remplit la colonne sans vide quand la table
-  // s'est vidée, là où des tuiles carrées laisseraient la moitié de la hauteur.
-  if (palier === "portrait") {
-    return (
-      <li
-        {...commun}
-        className="royale-pose-figure flex items-center gap-3 rounded-[1.4rem] border-[3px] px-3 py-2.5"
-        style={{
-          ...arrivee,
-          borderColor: bordure,
-          background: "color-mix(in srgb, var(--card) 70%, transparent)",
-          boxShadow: moi ? "0 4px 0 color-mix(in srgb, var(--candy-gold) 35%, transparent)" : undefined,
-        }}
-      >
-        <span data-boite="" className={`${mesures.figure} shrink-0 leading-none`}>
-          <FigureDuJoueur avatar={f.ligne.avatar} joueur={f.ligne.username} className="block size-[1.2em]" />
-        </span>
-        <div className="flex min-w-0 flex-grow flex-col gap-1.5">
-          <span
-            className={`${mesures.nom} truncate font-black leading-tight`}
-            style={{ color: moi ? "var(--candy-gold)" : "var(--foreground)" }}
-          >
-            {nom}
-          </span>
-          {coeurs}
-        </div>
-      </li>
-    );
-  }
-
+  // Toutes les tuiles sont CARRÉES, quel que soit le palier : la figure en
+  // haut, le nom puis les cœurs dessous. Le portrait était une rangée — la
+  // figure à gauche, le nom à droite — pour remplir la colonne quand la table
+  // s'est vidée ; le carré se lit mieux et c'est plus joli (Tony, 14 octobre
+  // 2026), et le portrait passe à deux tuiles par rangée pour garder la place.
   return (
     <li
       {...commun}
-      className="royale-pose-figure flex flex-col items-center justify-center gap-1 rounded-2xl border-2 px-0.5 py-1.5"
-      style={{ ...arrivee, borderColor: bordure, background: "color-mix(in srgb, var(--card) 70%, transparent)" }}
+      className={`royale-pose-figure flex aspect-square flex-col items-center justify-center gap-1 px-1 py-1.5 ${palier === "portrait" ? "rounded-[1.4rem] border-[3px]" : "rounded-2xl border-2"}`}
+      style={{
+        ...arrivee,
+        borderColor: bordure,
+        background: "color-mix(in srgb, var(--card) 70%, transparent)",
+        boxShadow: moi && palier === "portrait" ? "0 4px 0 color-mix(in srgb, var(--candy-gold) 35%, transparent)" : undefined,
+      }}
     >
       <span data-boite="" className={`${mesures.figure} leading-none`}>
-        <FigureDuJoueur avatar={f.ligne.avatar} joueur={f.ligne.username} className="block size-[1.2em]" />
+        <FigureDuJoueur avatar={f.ligne.avatar} joueur={f.ligne.username} className="block size-[1.2em]" vivante={etat === "en-jeu" || etat === "blesse"} />
       </span>
       {mesures.nom !== "" && (
         <span
@@ -305,7 +285,7 @@ const BandeDeRoyale = memo(function BandeDeRoyale({ figures, monUsername }: { fi
             data-derniere-vie={f.vies === 1 && f.ligne.username !== monUsername && etat !== "tombe" ? "" : undefined}
             title={`${nom} — ${LIBELLE[etat]}`}
             aria-label={`${nom} — ${LIBELLE[etat]}`}
-            className="royale-pose-figure flex flex-col items-center justify-center gap-0.5 rounded-xl border-2 py-1"
+            className="royale-pose-figure flex aspect-square flex-col items-center justify-center gap-0.5 rounded-xl border-2 py-1"
             style={{
               ["--royale-rang" as string]: rang,
               borderColor:
@@ -318,7 +298,7 @@ const BandeDeRoyale = memo(function BandeDeRoyale({ figures, monUsername }: { fi
             }}
           >
             <span data-boite="" className="text-xl leading-none">
-              <FigureDuJoueur avatar={f.ligne.avatar} joueur={f.ligne.username} className="block size-[1.2em]" />
+              <FigureDuJoueur avatar={f.ligne.avatar} joueur={f.ligne.username} className="block size-[1.2em]" vivante={etat === "en-jeu" || etat === "blesse"} />
             </span>
             <div className="flex gap-0.5" aria-hidden="true">
               {Array.from({ length: Math.max(f.vies, 1) }, (_, i) => (
