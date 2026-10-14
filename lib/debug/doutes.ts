@@ -903,11 +903,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Doublon : une question encore à vérifier (cb73fc0b…) demande la reine d'Égypte liée à César puis à Marc Antoine, réponse « Cléopâtre ». Laquelle garder ?",
   },
   {
-    question: "59e98652-19ae-47dc-b55b-edcb60321813", // n° 17
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (b3241162…, Oscar Lewis) dit qu'il s'opposait « aux conclusions de Robert Redfield » : elle nomme la réponse de celle-ci. La reformuler ?",
-  },
-  {
     question: "5a531890-2ba6-4f90-8dc2-fdc12f46eb08", // n° 22
     categorie: "date",
     motif: "Record de 104 pole positions (Hamilton) au 8 octobre 2026, saison en cours : l'énoncé dit « plus de cent » ; l'explication et la note de Verstappen (49) sont à revoir en fin de saison.",
@@ -1742,6 +1737,42 @@ export const DOUTES: readonly Doute[] = [
     question: "b0cc5116-6ebb-442c-93ed-4bce30841c9a", // n° 49
     categorie: "a-trancher",
     motif: "Déplacée sur Burt Lancaster : elle doublait en partie la n° 31 du lot 31 (le roman « Le Guépard »). À garder ou à rendre ?",
+  },
+  // Lot 43
+  {
+    question: "b11cb451-fae7-4dda-9331-180323a6a4c1", // n° 2
+    categorie: "a-trancher",
+    motif: "Déplacée sur Moctezuma II : elle doublait une question encore à vérifier (f7e14b87…, l'empire conquis par Cortés en 1521). À garder ou à rendre ?",
+  },
+  {
+    question: "b2675bfe-76ca-4eef-b3c7-85f5a364c9d0", // n° 13
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (f485af39…, Gabe Newell, dirigeant de Valve et créateur de la plateforme Steam) donne la réponse de celle-ci.",
+  },
+  {
+    question: "b2b89205-f735-46e7-9a0f-076c6611c561", // n° 18
+    categorie: "date",
+    motif: "Record du monde du lancer du disque de Mykolas Alekna (75,56 m, avril 2025), toujours debout le 25 juillet 2026 selon World Athletics.",
+  },
+  {
+    question: "b2dfa547-81d8-4672-8a56-3c0d5b96a426", // n° 20
+    categorie: "date",
+    motif: "Seule actrice oscarisée pour un rôle en français : encore vrai après la cérémonie de 2026, remportée par Jessie Buckley.",
+  },
+  {
+    question: "b3e13aed-e89f-491b-b0c5-6d2fb049f4af", // n° 36
+    categorie: "a-trancher",
+    motif: "Déplacée sur Rangoun : elle doublait à l'envers une question vérifiée (f5e8af91…, « Naypyidaw est la capitale de quel pays ? »). À garder ou à rendre ?",
+  },
+  {
+    question: "b434de22-a01a-4904-9555-a3dbc39f20c2", // n° 38
+    categorie: "a-trancher",
+    motif: "Corrigée : le record de Warholm (45 s 94) est tombé le 27 août 2026 (Alison dos Santos, 45 s 80) ; elle porte désormais sur le premier homme sous 46 s. À garder ?",
+  },
+  {
+    question: "b5565590-0c36-4ceb-8a54-66728453e52f", // n° 50
+    categorie: "date",
+    motif: "Record de 14 Thomas Cup pour l'Indonésie, toujours vrai au 14 octobre 2026 ; la Chine, titrée en 2026, en compte 12.",
   },
 ];
 
