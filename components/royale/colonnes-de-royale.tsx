@@ -23,16 +23,19 @@ import type { FigureDeRoyale, PalierDeRoyale } from "@/lib/multi/royale-ecran";
  * carte ou pastille — carrée dans les trois (Tony, 14 octobre 2026).
  *
  * ---------------------------------------------------------------------------
- * LES COLONNES NE PORTENT QUE CELLES EN LICE
+ * UNE PERSONNE ÉLIMINÉE RESTE À SA PLACE
  * ---------------------------------------------------------------------------
- * C'est la condition pour que le palier grandisse : sans ça, cinquante tuiles
- * restent à l'écran quand dix personnes jouent, et les figures ne grossissent
- * jamais.
+ * Les colonnes ne portaient que celles en lice, et les éliminées descendaient
+ * dans la bande des sorties : c'était la condition pour que le palier
+ * grandisse à mesure que le champ se vide. Depuis le 14 octobre 2026, à la
+ * demande de Pierre, une éliminée reste sur SA case, grise, ses accessoires
+ * abîmés (`abimee`, lib/figure/dessin.ts) — on la retrouve où on l'a toujours
+ * vue, et la retombée de la trappe y aboutit. Le palier suit donc qui est à
+ * table (`aTable`, lib/multi/royale-ecran.ts), et non plus qui est en lice.
  *
- * MAIS PERSONNE NE DISPARAÎT DE L'ÉCRAN — `e2e/royale.spec.ts` le garde, et
- * c'était déjà une décision prise. Les sorties descendent dans une bande dédiée
- * en bas, à la taille d'une trace, leur nom dans `title` et `aria-label`. Ce qui
- * change est l'endroit, pas la promesse.
+ * PERSONNE NE DISPARAÎT DE L'ÉCRAN — `e2e/royale.spec.ts` le garde. La bande
+ * des sorties ne porte plus que qui a QUITTÉ la partie, à la taille d'une
+ * trace, son nom dans `title` et `aria-label`.
  *
  * ---------------------------------------------------------------------------
  * PLUS DE MARGE NÉGATIVE
@@ -86,14 +89,16 @@ export function ColonnesDeRoyale({
   // les figures ne changent qu'entre deux questions. Sans ça, les cinquante figures,
   // dessinées deux fois (bande et colonnes), se réconciliaient à chaque
   // battement pour un chrono qui seul bougeait.
-  const { enLice, sorties, gauche, droite } = useMemo(() => {
-    const enLice = figures.filter((f) => !f.ligne.abandonne && f.vies > 0);
-    const milieu = Math.ceil(enLice.length / 2);
+  const { aTable, sorties, gauche, droite } = useMemo(() => {
+    // À table : en lice ET éliminées, qui gardent leur case. Seul un départ
+    // en sort.
+    const aTable = figures.filter((f) => !f.ligne.abandonne);
+    const milieu = Math.ceil(aTable.length / 2);
     return {
-      enLice,
-      sorties: figures.filter((f) => f.ligne.abandonne || f.vies <= 0),
-      gauche: enLice.slice(0, milieu),
-      droite: enLice.slice(milieu),
+      aTable,
+      sorties: figures.filter((f) => f.ligne.abandonne),
+      gauche: aTable.slice(0, milieu),
+      droite: aTable.slice(milieu),
     };
   }, [figures]);
 
@@ -103,7 +108,7 @@ export function ColonnesDeRoyale({
         {/* Sous `lg`, trois colonnes ne tiennent pas : une bande dense au-dessus
             de la question, l'emoji seul. `display: none` au-delà, donc l'élément
             sort de la grille et ne prend aucune cellule. */}
-        <BandeDeRoyale figures={enLice} monUsername={monUsername} />
+        <BandeDeRoyale figures={aTable} monUsername={monUsername} />
 
         <ColonneDeFigures figures={gauche} monUsername={monUsername} palier={palier} cote="gauche" />
 
@@ -125,6 +130,14 @@ function etatDeLaFigure(f: FigureDeRoyale): "parti" | "tombe" | "spectateur" | "
   if (f.ligne.blesse && f.revelee) return "blesse";
   return "en-jeu";
 }
+
+/** Éliminée, mais toujours à table : sur sa case, grise, ses accessoires abîmés. */
+function estEliminee(etat: ReturnType<typeof etatDeLaFigure>): boolean {
+  return etat === "tombe" || etat === "spectateur";
+}
+
+/** Le gris d'une éliminée — celui que la retombée de la trappe fait monter. */
+const GRISE: CSSProperties = { filter: "grayscale(1)", opacity: 0.6 };
 
 const LIBELLE: Record<string, string> = {
   parti: "a quitté",
@@ -174,10 +187,12 @@ function Figure({
   const mesures = MESURES[palier];
   const nom = playerName(f.ligne.username);
   const auBord = f.vies === 1;
+  const eliminee = estEliminee(etat);
 
   const commun = {
     "data-figure": f.ligne.username,
     "data-etat": etat,
+    "data-abimee": eliminee ? "" : undefined,
     // Sur sa dernière vie, la tuile clignote en rouge — la mienne garde son or.
     "data-derniere-vie": auBord && !moi && etat !== "tombe" ? "" : undefined,
     title: `${nom} — ${LIBELLE[etat]}`,
@@ -221,13 +236,19 @@ function Figure({
         boxShadow: moi && palier === "portrait" ? "0 4px 0 color-mix(in srgb, var(--candy-gold) 35%, transparent)" : undefined,
       }}
     >
-      <span data-boite="" className={`${mesures.figure} leading-none`}>
-        <FigureDuJoueur avatar={f.ligne.avatar} joueur={f.ligne.username} className="block size-[1.2em]" vivante={etat === "en-jeu" || etat === "blesse"} />
+      <span data-boite="" className={`${mesures.figure} leading-none`} style={eliminee ? GRISE : undefined}>
+        <FigureDuJoueur
+          avatar={f.ligne.avatar}
+          joueur={f.ligne.username}
+          className="block size-[1.2em]"
+          vivante={etat === "en-jeu" || etat === "blesse"}
+          abimee={eliminee}
+        />
       </span>
       {mesures.nom !== "" && (
         <span
           className={`${mesures.nom} w-full truncate text-center font-black leading-tight`}
-          style={{ color: moi ? "var(--candy-gold)" : "var(--foreground)" }}
+          style={{ color: moi ? "var(--candy-gold)" : eliminee ? "var(--muted-foreground)" : "var(--foreground)" }}
         >
           {nom}
         </span>
@@ -277,11 +298,13 @@ const BandeDeRoyale = memo(function BandeDeRoyale({ figures, monUsername }: { fi
       {figures.map((f, rang) => {
         const nom = playerName(f.ligne.username);
         const etat = etatDeLaFigure(f);
+        const eliminee = estEliminee(etat);
         return (
           <li
             key={f.ligne.username}
             data-figure={f.ligne.username}
             data-etat={etat}
+            data-abimee={eliminee ? "" : undefined}
             data-derniere-vie={f.vies === 1 && f.ligne.username !== monUsername && etat !== "tombe" ? "" : undefined}
             title={`${nom} — ${LIBELLE[etat]}`}
             aria-label={`${nom} — ${LIBELLE[etat]}`}
@@ -297,8 +320,14 @@ const BandeDeRoyale = memo(function BandeDeRoyale({ figures, monUsername }: { fi
               background: "color-mix(in srgb, var(--card) 70%, transparent)",
             }}
           >
-            <span data-boite="" className="text-xl leading-none">
-              <FigureDuJoueur avatar={f.ligne.avatar} joueur={f.ligne.username} className="block size-[1.2em]" vivante={etat === "en-jeu" || etat === "blesse"} />
+            <span data-boite="" className="text-xl leading-none" style={eliminee ? GRISE : undefined}>
+              <FigureDuJoueur
+                avatar={f.ligne.avatar}
+                joueur={f.ligne.username}
+                className="block size-[1.2em]"
+                vivante={etat === "en-jeu" || etat === "blesse"}
+                abimee={eliminee}
+              />
             </span>
             <div className="flex gap-0.5" aria-hidden="true">
               {Array.from({ length: Math.max(f.vies, 1) }, (_, i) => (
@@ -323,9 +352,10 @@ const BandeDeRoyale = memo(function BandeDeRoyale({ figures, monUsername }: { fi
 /**
  * Celles et ceux qui ont quitté la partie : hors des colonnes, mais à l'écran.
  *
- * C'est ce qui permet aux colonnes de ne porter que les vivantes — donc au
- * palier de grandir — sans rien retirer de l'écran. `data-figure` et
- * `data-etat` sont les mêmes qu'ailleurs, à la taille d'une trace.
+ * Plus les éliminées depuis le 14 octobre 2026 : elles gardent leur case
+ * (voir en tête). Qui part, en revanche, n'a plus de place à tenir.
+ * `data-figure` et `data-etat` sont les mêmes qu'ailleurs, à la taille d'une
+ * trace.
  */
 const BandeDesSorties = memo(function BandeDesSorties({ figures }: { figures: FigureDeRoyale[] }) {
   return (
