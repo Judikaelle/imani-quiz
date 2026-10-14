@@ -25,7 +25,7 @@ export const RUBRIQUES = [
   { id: "animations", label: "Animations", icone: "✨", quoi: "passages · saignée" },
   { id: "affichage", label: "Affichage", icone: "🖥️", quoi: "plein écran · rythme" },
   { id: "manette", label: "Manette", icone: "🎮", quoi: "boutons · diagnostic" },
-  { id: "clavier", label: "Clavier", icone: "⌨️", quoi: "raccourcis" },
+  { id: "clavier", label: "Clavier", icone: "💻", quoi: "raccourcis" },
   { id: "profil", label: "Profil", icone: "🙂", quoi: "figure · compte" },
 ] as const satisfies readonly Rubrique[];
 

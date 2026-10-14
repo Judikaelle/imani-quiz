@@ -144,6 +144,39 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.61.0",
+    date: "2026-10-14",
+    heure: "16:55",
+    pousseur: "Tony",
+    title: "Les emojis de Firefox",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Les emojis du jeu sont ceux de Firefox OS**, dessinés par Mozilla, au lieu de ceux du système&nbsp;: un même emoji a maintenant la même tête sous Windows, sur Mac et sous Linux. Ceux qui n’existent pas dans cette collection changent pour un voisin — les bots passent de 🤖 à 👾, «&nbsp;Pas trop&nbsp;» et «&nbsp;Moyen&nbsp;» prennent 😕 et 😐, le podium 🏆 🏅 🎖️. La licence est citée dans À propos.",
+      },
+      {
+        kind: "changement",
+        text: "**Un halo de lumière autour de ta figure**, à la place du projecteur&nbsp;: une lumière dorée respire derrière elle et un contour épouse sa silhouette sur le terrain, et tout s’éteint si elle tombe. Le cercle doré des manettes disparaît aussi&nbsp;: elles se reconnaissent à leurs sauts de case en case.",
+      },
+      {
+        kind: "changement",
+        text: "**Plus aucun écran jaune en royale**&nbsp;: après le volet vers la trappe, celui vers la question suivante part aussi, et l’écran change d’un coup. **Plus de compteur** dans les cases de la trappe&nbsp;: la foule se voit, elle ne se compte plus.",
+      },
+      {
+        kind: "changement",
+        text: "**La narration parle d’une seule voix**&nbsp;: «&nbsp;Et la bonne réponse est…&nbsp;», «&nbsp;Clac&nbsp;!&nbsp;», les étiquettes des feintes et le ruban du bilan prennent la police du titre du jeu, l’or et le violet de ton Apparence, et le même contour d’encre. **L’orateur s’anime** en disant le mot de la fin&nbsp;: il se gonfle et se tasse au rythme des mots et se balance, sans sauter.",
+      },
+      {
+        kind: "ajout",
+        text: "**«&nbsp;Tchao les losers&nbsp;!&nbsp;»**&nbsp;: quand une trappe emporte plusieurs figures, la bonne case les chambre — «&nbsp;Bon débarras&nbsp;!&nbsp;», «&nbsp;Hop, tous à la trappe&nbsp;!&nbsp;».",
+      },
+      {
+        kind: "correctif",
+        text: "**Qui n’a pas répondu ne perd plus sa vie avant la bonne réponse**&nbsp;: il reste dans sa case, et c’est quand la bonne réponse s’allume qu’il est aspiré vers le haut, retombe du ciel et perd sa vie au choc. Il la perdait dès le début de la trappe, avant que rien ne soit dit.",
+      },
+    ],
+  },
+  {
     version: "0.60.1",
     date: "2026-10-14",
     heure: "15:03",
