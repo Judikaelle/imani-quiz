@@ -81,6 +81,22 @@ export function detacherSource(texte: string | null | undefined): { texte: strin
   };
 }
 
+/**
+ * L'explication raccourcie, ET sa source.
+ *
+ * L'Entraînement coupait l'explication à 400 caractères par `explicationCourte`,
+ * qui jette la source avec l'adresse : on y révise, et on ne pouvait pas aller
+ * vérifier ce qu'on venait d'apprendre. La coupe porte sur le texte seul ; la
+ * source, elle, se détache d'abord et survit à la coupe.
+ */
+export function explicationSourcee(
+  texte: string | null | undefined,
+  maxCaracteres?: number,
+): { texte: string; source: SourceCitee | null } {
+  const { texte: corps, source } = detacherSource(texte);
+  return { texte: maxCaracteres === undefined ? corps : explicationCourte(texte, maxCaracteres), source };
+}
+
 export function explicationCourte(texte: string | null | undefined, maxCaracteres = 220): string {
   if (!texte) return "";
   const court = sansLaSource(texte);

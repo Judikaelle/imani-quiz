@@ -11,6 +11,8 @@ import {
   lancerMancheSuivante,
   lancerPartieMatch,
   lirePartieMatch,
+  modifierReglagesMatch,
+  programmeAuFormat,
   rejoindrePartieMatch,
 } from "./match";
 import { MULTI_MAX_JOUEURS } from "./regles";
@@ -215,5 +217,61 @@ describe("le relevé du match", () => {
     const lu = await etatPartieMatchPourLecteur(id, HOTE);
     assert.equal(lu.quoi, "etat");
     if (lu.quoi === "etat") assert.equal(lu.etat.status, "abandoned", "l'état lu est celui d'avant l'arbitrage");
+  });
+});
+
+/**
+ * L'hôte retouche les réglages au salon des Playoffs (14 octobre 2026) : le
+ * format, les questions par manche et le temps, sans recréer le salon.
+ */
+describe("modifierReglagesMatch — les réglages retouchés au salon", () => {
+  const lireMatch = async (id: string) => (await db.select().from(partieMatch).where(eq(partieMatch.id, id)).get())!;
+
+  it("change le format, les questions par manche et le temps — et le programme suit", async () => {
+    const { id } = await creerPartieMatch(HOTE, { maxRounds: 3, roundQuestions: 3, timerSeconds: 15 });
+    await modifierReglagesMatch(id, HOTE, { maxRounds: 5, roundQuestions: 7, timerSeconds: 20 });
+    const m = await lireMatch(id);
+    assert.equal(m.maxRounds, 5);
+    assert.equal(m.roundQuestions, 7);
+    assert.equal(m.timerSeconds, 20);
+    assert.equal(m.themes.length, 5, "le programme n'a pas suivi le format");
+  });
+
+  it("ramène un format inconnu au plus court, comme la création", async () => {
+    const { id } = await creerPartieMatch(HOTE, { maxRounds: 5, roundQuestions: 3 });
+    await modifierReglagesMatch(id, HOTE, { maxRounds: 1000 });
+    const m = await lireMatch(id);
+    assert.equal(m.maxRounds, 3);
+    assert.equal(m.themes.length, 3);
+  });
+
+  it("n'écoute que l'hôte, et seulement avant la manche 1", async () => {
+    const { id, code } = await creerPartieMatch(HOTE, { maxRounds: 3, roundQuestions: 3, timerSeconds: 15 });
+    await rejoindrePartieMatch(code, INVITE);
+    await modifierReglagesMatch(id, INVITE, { timerSeconds: 30 });
+    assert.equal((await lireMatch(id)).timerSeconds, 15);
+
+    await lancerPartieMatch(id, HOTE);
+    await modifierReglagesMatch(id, HOTE, { timerSeconds: 30, maxRounds: 5 });
+    const m = await lireMatch(id);
+    assert.equal(m.timerSeconds, 15);
+    assert.equal(m.maxRounds, 3);
+  });
+});
+
+describe("programmeAuFormat — le programme des matières suit le format", () => {
+  it("garde les manches déjà décidées, et ne tire que celles en plus", () => {
+    const tirees: number[] = [];
+    const tirer = (n: number) => {
+      tirees.push(n);
+      return Array.from({ length: n }, () => "cg-tiree");
+    };
+    assert.deepEqual(programmeAuFormat(["cg-a", null, "cg-c"], 5, tirer), ["cg-a", null, "cg-c", "cg-tiree", "cg-tiree"]);
+    assert.deepEqual(tirees, [2]);
+  });
+
+  it("coupe ce qui dépasse, sans rien tirer", () => {
+    const tirer = () => assert.fail("rien ne devait se tirer");
+    assert.deepEqual(programmeAuFormat(["cg-a", "cg-b", "cg-c", "cg-d", "cg-e"], 3, tirer), ["cg-a", "cg-b", "cg-c"]);
   });
 });

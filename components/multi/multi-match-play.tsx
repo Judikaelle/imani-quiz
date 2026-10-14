@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import {
   ajouterBotMatchAction,
   choisirAvatarMatchAction,
   lancerPartieMatchAction,
+  modifierReglagesMatchAction,
   quitterPartieMatchAction,
   retirerBotMatchAction,
   lancerMancheSuivanteAction,
@@ -22,6 +22,7 @@ import { useFinDeChargement } from "@/components/ui/attente";
 import { playerName } from "@/lib/duel/display";
 import type { PartieMatchRoundInfo, PartieMatchState } from "@/lib/multi/match";
 import { playoffLabel } from "@/lib/multi/match-format";
+import { reglagesDesPlayoffs } from "@/lib/multi/reglages-du-salon";
 import {
   cadenceDuMatch,
   consequenceDuDepart,
@@ -231,7 +232,6 @@ export function MultiMatchPlay({
   // en compte. Par le sondage lui-même : voir useEnvoyer.
   const poll = rafraichir;
   const envoyer = useEnvoyer("salon des Playoffs", poll);
-  const router = useRouter();
 
   // Le match entier : c'est lui qu'on quitte, pas la manche à l'écran.
   const restantsSiJePars = (state?.joueurs ?? []).filter((j) => !j.abandonne && j.username !== username).map((j) => j.username);
@@ -292,12 +292,12 @@ export function MultiMatchPlay({
           teinte: "victoire",
           onLancer: () => envoyer(lancerPartieMatchAction(matchId), "lancer les Playoffs"),
         }}
-        aide={<>Le roster de la manche 1 vaut pour tout le match&nbsp;: qui rejoint après, ce sera pour la prochaine fois.</>}
-        onQuitter={() =>
-          envoyer(quitterPartieMatchAction(matchId), "quitter le salon").then(() =>
-            router.push("/multi/match", { transitionTypes: [NAV_BACK] }),
-          )
-        }
+        reglages={{
+          champs: reglagesDesPlayoffs({ manches: state.maxRounds, questions: state.roundQuestions, temps: state.timerSeconds }),
+          // Sans `envoyer`, qui avalerait le refus : la fenêtre le dit.
+          enregistrer: (v) =>
+            modifierReglagesMatchAction(matchId, { maxRounds: v.manches, roundQuestions: v.questions, timerSeconds: v.temps }).then(poll),
+        }}
         tuto
       />,
     );

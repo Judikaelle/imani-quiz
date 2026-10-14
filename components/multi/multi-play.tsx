@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { enregistrerMesStatsAction } from "@/app/actions";
 import {
@@ -10,7 +9,7 @@ import {
   choisirAvatarMultiAction,
   lancerPartieAction,
   miserMultiAction,
-  quitterPartieAction,
+  modifierReglagesAction,
   repondreMultiAction,
   retirerBotAction,
 } from "@/app/multi/actions";
@@ -31,6 +30,7 @@ import { useFinDeChargement } from "@/components/ui/attente";
 import { FigureDuJoueur } from "@/components/figure/figure";
 import { playerName } from "@/lib/duel/display";
 import type { EtatDePartie, JoueurVu } from "@/lib/multi/etat";
+import { reglagesDePartieRapide } from "@/lib/multi/reglages-du-salon";
 import { MULTI_MAX_JOUEURS } from "@/lib/multi/regles";
 import { setPartieEnCours, statutEnJeu } from "@/lib/nav/partie";
 import { consequenceDuDepart } from "@/lib/multi/regles";
@@ -125,7 +125,6 @@ export function MultiPlay({
   // Une relance après un geste, par le sondage lui-même : voir useEnvoyer.
   const poll = rafraichir;
   const envoyer = useEnvoyer("partie à plusieurs", poll);
-  const router = useRouter();
 
   const playFx = useEffetsDuJeu();
   const elapsedMs = useHorlogePartagee(etat?.questionElapsedMs ?? null, etat?.currentIndex ?? 0, 250);
@@ -213,15 +212,12 @@ export function MultiPlay({
           teinte: "victoire",
           onLancer: () => envoyer(lancerPartieAction(partieId), "lancer la partie"),
         }}
-        aide={<>Questions muettes&nbsp;: ni bonne réponse, ni score. Tout se dévoile au classement.</>}
-        // Sorti du salon, on n'en fait plus partie : la salle répondrait
-        // « interdit » à chaque sondage, et l'écran afficherait une coupure qui
-        // n'en est pas une. On retourne donc à l'écran d'où l'on vient.
-        onQuitter={() =>
-          envoyer(quitterPartieAction(partieId), "quitter le salon").then(() =>
-            router.push("/multi", { transitionTypes: [NAV_BACK] }),
-          )
-        }
+        reglages={{
+          champs: reglagesDePartieRapide({ questions: etat.totalQuestions, temps: etat.timerSeconds }),
+          // Sans `envoyer`, qui avalerait le refus : la fenêtre le dit.
+          enregistrer: (v) =>
+            modifierReglagesAction(partieId, { count: v.questions, timerSeconds: v.temps }).then(poll),
+        }}
         tuto
       />,
     );

@@ -29,10 +29,16 @@ import { RUBRIQUE_PAR_DEFAUT, RUBRIQUES, type RubriqueId } from "@/lib/options/r
  * Rien n'est à câbler pour la manette : son déplacement est géométrique et
  * suit les éléments focalisables, donc ◀ passe dans la colonne et ▶ revient
  * au panneau (voir lib/gamepad/use-gamepad-navigation.ts).
+ *
+ * Sans `profil`, la rubrique du compte disparaît : c'est le panneau que le
+ * menu de pause ouvre en fenêtre, par-dessus une partie. Se déconnecter n'y a
+ * pas sa place, et la figure s'y garderait sur le compte sans aller à la
+ * partie en cours — au salon, on la retouche depuis sa place.
  */
-export function OptionsPanel({ playerName, isDemo }: { playerName: string; isDemo: boolean }) {
+export function OptionsPanel({ profil }: { profil?: { playerName: string; isDemo: boolean } }) {
+  const rubriques = profil ? RUBRIQUES : RUBRIQUES.filter((r) => r.id !== "profil");
   const [ouverte, setOuverte] = useState<RubriqueId>(RUBRIQUE_PAR_DEFAUT);
-  const rubrique = RUBRIQUES.find((r) => r.id === ouverte) ?? RUBRIQUES[0];
+  const rubrique = rubriques.find((r) => r.id === ouverte) ?? rubriques[0];
 
   return (
     <div className="grid gap-8 lg:grid-cols-[12rem_minmax(0,1fr)]">
@@ -43,7 +49,7 @@ export function OptionsPanel({ playerName, isDemo }: { playerName: string; isDem
         // colonne resterait plus haute que large sur un écran étroit.
         className="flex gap-1 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0"
       >
-        {RUBRIQUES.map((r, i) => {
+        {rubriques.map((r, i) => {
           const actif = r.id === ouverte;
           return (
             <button
@@ -78,7 +84,7 @@ export function OptionsPanel({ playerName, isDemo }: { playerName: string; isDem
         {ouverte === "affichage" && <SectionAffichage />}
         {ouverte === "manette" && <SectionManette />}
         {ouverte === "clavier" && <SectionClavier />}
-        {ouverte === "profil" && <SectionProfil playerName={playerName} isDemo={isDemo} />}
+        {ouverte === "profil" && profil && <SectionProfil playerName={profil.playerName} isDemo={profil.isDemo} />}
       </div>
     </div>
   );

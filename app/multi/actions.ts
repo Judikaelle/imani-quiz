@@ -9,9 +9,11 @@ import {
   creerPartie,
   type CreerPartieOptions,
   lancerPartie,
+  modifierReglagesPartie,
   quitterPartie,
   rejoindreDernierePartie,
   rejoindrePartie,
+  type ReglagesDePartie,
   type RejoindrePartieResult,
   retirerBot,
 } from "@/lib/multi/salle";
@@ -79,4 +81,9 @@ export async function ajouterBotAction(partieId: string) {
 
 export async function retirerBotAction(partieId: string, bot: string) {
   await retirerBot(partieId, await requireUsername(), bot);
+}
+
+/** L'hôte retouche questions, temps ou vies au salon — voir modifierReglagesPartie. */
+export async function modifierReglagesAction(partieId: string, reglages: ReglagesDePartie) {
+  await modifierReglagesPartie(partieId, await requireUsername(), reglages);
 }

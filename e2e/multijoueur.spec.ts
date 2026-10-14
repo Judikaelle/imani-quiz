@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { cran, repondreSansAttendre, seConnecter } from "./parcours";
+import { cran, partieContreUnBot, repondreSansAttendre, seConnecter } from "./parcours";
 
 /**
  * Une partie à trois, du salon au classement.
@@ -370,4 +370,38 @@ test("le tuto des points passe au-dessus de la barre système", async ({ page })
 
   // Et le focus est entré dans la fenêtre, au lieu de rester derrière.
   await expect(page.getByRole("button", { name: "Suivant ›" })).toBeFocused();
+});
+
+/**
+ * L'hôte retouche les réglages au salon, et tout le monde le voit.
+ *
+ * Changer d'avis sur le nombre de questions ou le temps demandait de fermer le
+ * salon et d'en recréer un sous un autre code. Depuis le 14 octobre 2026,
+ * « Modifier » ouvre les mêmes crans qu'à la création ; les puces suivent.
+ * Et le salon n'a plus de « Quitter le salon » : on part par le menu de pause
+ * ou la barre système.
+ */
+test("l'hôte retouche les réglages au salon, et les puces suivent", async ({ page }) => {
+  test.setTimeout(90_000);
+  await seConnecter(page);
+  await partieContreUnBot(page, { lancer: false });
+  await expect(page.getByText("5 questions", { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Quitter le salon" })).toHaveCount(0);
+
+  // Le menu de pause, ouvert au salon, ne parle plus d'un chrono qui tourne.
+  await page.keyboard.press("Escape");
+  const pause = page.getByRole("dialog");
+  await expect(pause.getByText(/Au salon, rien ne tourne/)).toBeVisible();
+  await expect(pause.getByText(/chrono continue/)).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(pause).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Modifier les réglages" }).click();
+  const fenetre = page.getByRole("dialog", { name: "Réglages" });
+  await cran(page, "Questions", "10").click();
+  await cran(page, "Temps par question", "20 s").click();
+  await fenetre.getByRole("button", { name: "Enregistrer" }).click();
+  await expect(fenetre).toHaveCount(0);
+  await expect(page.getByText("10 questions", { exact: true })).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText("20 s par question", { exact: true })).toBeVisible();
 });
