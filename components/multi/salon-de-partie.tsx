@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, type ReactNode, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AtelierDeFigure } from "@/components/figure/atelier";
 import { FigureDuJoueur } from "@/components/figure/figure";
@@ -34,8 +34,10 @@ import { setSalon } from "@/lib/nav/partie";
  * s'affichent que les présents et où le reste se compte.
  *
  * Retouché le 14 octobre 2026, à la demande de Pierre : plus de « Quitter le
- * salon » ni de texte d'aide sous le lancement — on part par le menu de pause
- * ou la barre système, dont la confirmation dit déjà ce que le départ coûte ;
+ * salon » — on part par le menu de pause ou la barre système, dont la
+ * confirmation dit déjà ce que le départ coûte — ni de texte d'aide sous le
+ * lancement, sauf en royale, où il est la règle du mode et n'est écrit nulle
+ * part ailleurs avant de jouer ;
  * la figure se retouche depuis sa propre place, et non plus dans un bloc à
  * part ; l'hôte modifie les réglages de la partie sans la recréer.
  */
@@ -89,6 +91,7 @@ export function SalonDePartie({
   playFx,
   lancement,
   reglages,
+  regle,
   tuto = false,
 }: {
   titre: string;
@@ -113,6 +116,12 @@ export function SalonDePartie({
   lancement: LancementDuSalon;
   /** Les réglages que l'hôte peut retoucher avant de lancer. */
   reglages?: ReglagesDuSalon;
+  /**
+   * La règle du mode, sous le lancement — la royale seule : ses vies et son
+   * élimination ne s'écrivent nulle part ailleurs avant de jouer. Les autres
+   * modes ont perdu leur texte d'aide le 14 octobre 2026.
+   */
+  regle?: ReactNode;
   /** Le tuto des points — le seul temps mort du jeu, juste avant que ça compte. */
   tuto?: boolean;
 }) {
@@ -231,6 +240,8 @@ export function SalonDePartie({
             {playerName(hostUsername)} lance {lancement.quoi} quand tout le monde est là…
           </p>
         )}
+
+        {regle && <p className="max-w-md text-xs text-muted-foreground">{regle}</p>}
 
         {tuto && <TutoDesPoints />}
       </div>
