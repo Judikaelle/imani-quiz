@@ -12,9 +12,13 @@ import {
   enteteA,
   diametreDeFoule,
   type EntreeDeTrappe,
+  CHUTE_MS,
   FIN_DU_REJEU_MS,
   type GeometrieDeTrappe,
+  IMPACT_MS,
   INFO_MS,
+  PERTE_DE_VIE_MS,
+  perteDeVieA,
   MOT_SEUL_MS,
   motDeLaFin,
   planDeTrappe as planSur,
@@ -22,7 +26,9 @@ import {
   poseA,
   type Rect,
   regardA,
+  RETOMBEE_MS,
   simulerFoule,
+  SONNEE_MS,
   sueurA,
   toiA,
   tuileA,
@@ -183,10 +189,27 @@ describe("planDeTrappe — qui tombe, et quand", () => {
     }
   });
 
-  it("le silence s'éteint à la fin du rejeu et tombe avant les trappes", () => {
+  it("le silence perd sa vie dès le début de la scène, et reste dans sa case", () => {
+    // Il flottait près de sa colonne pendant tout le rejeu, puis tombait avec
+    // une trappe : on ne comprenait pas ce qui lui arrivait. Il est puni
+    // d'entrée — il retombe du ciel sur sa case et perd sa vie au choc — et
+    // ne joue pas le rejeu (Tony, 14 octobre 2026).
     const f = fig("muet");
     assert.equal(f.caseFinale, null);
-    assert.ok(f.tChute !== null && f.tChute >= FIN_DU_REJEU_MS && f.tChute < plan.temps.trappes);
+    assert.ok(f.tAtterrit !== null && f.tAtterrit < 1_500, `le silence est puni à ${f.tAtterrit}, pas au début`);
+    assert.equal(viesA(f, f.tAtterrit! - 1), 2);
+    assert.equal(viesA(f, f.tAtterrit!), 1);
+    assert.equal(poseA(f, f.tAtterrit! - 600, plan).a, 0, "il s'envole avant d'être puni");
+    assert.equal(tuileA(f, 2_500), "pleine", "il ne reste pas dans sa case pendant le rejeu");
+    assert.equal(poseA(f, 2_500, plan).a, 0);
+    assert.equal(f.tRetour, null);
+  });
+
+  it("qui a répondu ne retombe pas sur sa case avant que la première trappe s'ouvre", () => {
+    const premiere = Math.min(...plan.cases.filter((c) => c.ouverture !== null).map((c) => c.ouverture!));
+    for (const f of plan.figures.filter((x) => x.caseFinale !== null)) {
+      if (f.tAtterrit !== null) assert.ok(f.tAtterrit > premiere, `${f.username} atterrit à ${f.tAtterrit}, avant la première trappe (${premiere})`);
+    }
   });
 
   it("les cœurs se vident à l'atterrissage, pas avant", () => {
@@ -212,6 +235,16 @@ describe("planDeTrappe — qui tombe, et quand", () => {
 });
 
 describe("planDeTrappe — le trajet rejoué", () => {
+  it("chacune quitte sa colonne à son rythme : qui choisit tard sort tard", () => {
+    const tot = sort("tot", "Saturne", 2, { trajet: [{ choix: "Saturne", ms: 1_000, entree: "souris" }] });
+    const tard = sort("tard", "Saturne", 2, { trajet: [{ choix: "Saturne", ms: 12_000, entree: "souris" }] });
+    const plan = planDeTrappe(entree([tot, tard]));
+    const f = (u: string) => plan.figures.find((x) => x.username === u)!;
+    assert.ok(f("tard").tSortie > f("tot").tSortie + 1_500, `départs trop proches : ${f("tot").tSortie} et ${f("tard").tSortie}`);
+    // Elle arrive quand même à l'heure de son choix, rejoué.
+    assert.ok(f("tard").etapes.at(-1)!.t - f("tard").tSortie < 2_000, "elle sort bien avant de choisir");
+  });
+
   it("chaque pas devient une étape, dans la fenêtre du rejeu, et la dernière est la réponse", () => {
     const s = sort("hesitant", "Saturne", 2, {
       trajet: [
@@ -509,6 +542,133 @@ describe("le bilan, l'en-tête et le mot de la fin au milieu", () => {
   });
 });
 
+/**
+ * La retombée du ciel — la demande de Tony du 14 octobre 2026.
+ *
+ * Qui tombe par la trappe ne réapparaît plus d'un coup dans sa colonne : il
+ * retombe du ciel sur SA case, une ombre l'annonce, et c'est le choc qui lui
+ * prend le cœur — l'éclat au pointillé. Sur la dernière vie, l'impact le grise.
+ */
+describe("la retombée du ciel", () => {
+  const sorts = [sort("a1", "Jupiter", 1), sort("a2", "Jupiter", 3), sort("moi", "Saturne", 2)];
+  const plan = planDeTrappe(entree(sorts));
+  const fig = (u: string) => plan.figures.find((f) => f.username === u)!;
+
+  it("le cœur part à l'impact sur sa case, pas au fond de la trappe", () => {
+    const f = fig("a2");
+    assert.ok(f.tAtterrit !== null && f.tAtterrit > f.tChute! + CHUTE_MS, "pas d'atterrissage après la chute");
+    assert.equal(viesA(f, f.tChute! + CHUTE_MS + 1), 3, "le cœur part encore au fond de la trappe");
+    assert.equal(viesA(f, f.tAtterrit! - 1), 3);
+    assert.equal(viesA(f, f.tAtterrit!), 2);
+  });
+
+  it("retombe du ciel au-dessus de sa case, puis s'y pose", () => {
+    const f = fig("a2");
+    const maison = plan.geometrie.maisons.a2;
+    assert.equal(poseA(f, f.tChute! + CHUTE_MS + 1, plan).a, 0, "visible entre la trappe et le ciel");
+    const milieu = poseA(f, f.tAtterrit! - RETOMBEE_MS / 2, plan);
+    const presque = poseA(f, f.tAtterrit! - 20, plan);
+    assert.equal(milieu.a, 1);
+    assert.ok(Math.abs(milieu.x - maison.x) < 1, "elle ne tombe pas à l'aplomb de sa case");
+    assert.ok(milieu.y < presque.y && presque.y <= maison.y, "elle ne descend pas vers sa case");
+    assert.ok(milieu.ombre !== null && milieu.ombre! > 0 && milieu.ombre! < 1, "pas d'ombre qui l'annonce");
+    assert.equal(tuileA(f, f.tAtterrit! - 1), "vide");
+    assert.equal(tuileA(f, f.tAtterrit! + IMPACT_MS), "pleine");
+  });
+
+  it("l'éclat au pointillé dure le temps de l'impact, et seulement lui", () => {
+    const f = fig("a2");
+    assert.equal(poseA(f, f.tAtterrit! - 1, plan).impact ?? null, null);
+    const p = poseA(f, f.tAtterrit! + IMPACT_MS / 2, plan).impact;
+    assert.ok(p !== null && p !== undefined && p > 0 && p < 1, `éclat absent : ${p}`);
+    assert.equal(poseA(f, f.tAtterrit! + IMPACT_MS + 1, plan).impact ?? null, null);
+  });
+
+  it("sur sa dernière vie : sonnée au choc, les yeux en croix, puis grisée", () => {
+    const f = fig("a1");
+    assert.equal(f.sort, true);
+    assert.equal(viesA(f, f.tAtterrit!), 0, "le dernier cœur ne part pas au choc");
+    const debut = poseA(f, f.tAtterrit! + 10, plan);
+    assert.ok(debut.sonnee != null && debut.sonnee > 0 && debut.sonnee < 1, `pas sonnée au choc : ${debut.sonnee}`);
+    assert.equal(debut.a, 1, "la figure sonnée doit rester visible");
+    assert.equal(debut.eteinte, false, "grisée dès le choc, sans être sonnée d'abord");
+    const tot = poseA(f, f.tAtterrit! + SONNEE_MS * 0.2, plan).gris ?? 0;
+    const tard = poseA(f, f.tAtterrit! + SONNEE_MS * 0.95, plan).gris ?? 0;
+    assert.ok(tot < 0.05 && tard > 0.5, `le gris ne vient pas à la fin : ${tot} puis ${tard}`);
+    assert.equal(tuileA(f, f.tAtterrit! + SONNEE_MS - 1), "vide");
+    assert.equal(tuileA(f, f.tAtterrit! + SONNEE_MS), "hors-jeu");
+    assert.equal(poseA(f, f.tAtterrit! + SONNEE_MS + 1, plan).a, 0);
+  });
+
+  it("qui garde une vie n'est pas sonnée", () => {
+    const f = fig("a2");
+    assert.equal(poseA(f, f.tAtterrit! + 10, plan).sonnee ?? null, null);
+  });
+
+  it("montre la vie perdue en grand, le temps d'un cœur qui éclate, à partir du choc", () => {
+    const f = fig("a2");
+    assert.equal(perteDeVieA(f, f.tAtterrit! - 1), null);
+    const milieu = perteDeVieA(f, f.tAtterrit! + PERTE_DE_VIE_MS / 2);
+    assert.ok(milieu !== null && milieu > 0.4 && milieu < 0.6, `pas de cœur qui éclate : ${milieu}`);
+    assert.equal(perteDeVieA(f, f.tAtterrit! + PERTE_DE_VIE_MS + 1), null);
+    assert.equal(perteDeVieA(fig("moi"), 100_000), null);
+  });
+
+  it("une réponse juste ne retombe pas", () => {
+    assert.equal(fig("moi").tAtterrit, null);
+  });
+
+  it("la scène dure jusqu'au dernier éclat", () => {
+    const dernier = Math.max(...plan.figures.map((f) => (f.tAtterrit ?? 0) + Math.max(f.sort ? SONNEE_MS : IMPACT_MS, PERTE_DE_VIE_MS)));
+    assert.ok(plan.temps.fin >= dernier, `la scène s'arrête à ${plan.temps.fin}, avant l'éclat de ${dernier}`);
+  });
+});
+
+describe("les taquineries", () => {
+  // Des petites phrases qui réagissent à la question jouée (Tony, 14 octobre
+  // 2026) : « Plus qu'une vie ! », « Décide-toi ! », « Bon voyage ! ».
+  const sorts = [
+    sort("a1", "Jupiter", 1),
+    sort("a2", "Jupiter", 3, { trajet: ["Uranus", "Saturne", "Neptune", "Jupiter"].map((choix, k) => ({ choix, ms: 2_000 + k * 1_500, entree: "souris" as const })) }),
+    sort("b1", "Saturne", 2),
+    sort("b2", "Saturne", 2),
+    sort("moi", "Saturne", 1),
+  ];
+  const plan = planDeTrappe(entree(sorts));
+  const avantLesTrappes = (b: { de: number }) => b.de >= FIN_DU_REJEU_MS && b.de < plan.temps.trappes;
+
+  it("chambre qui joue sa dernière vie, avant que les trappes s'ouvrent — par la bouche d'une autre", () => {
+    const visees = plan.bulles.filter((b) => avantLesTrappes(b) && /vie/i.test(b.texte));
+    assert.ok(visees.length >= 1, `personne ne parle de dernière vie : ${JSON.stringify(plan.bulles.map((b) => b.texte))}`);
+    assert.ok(visees.some((b) => b.username !== "a1" && b.username !== "moi"), "seules les figures en danger en parlent");
+  });
+
+  it("presse qui a changé d'avis encore et encore", () => {
+    assert.ok(plan.bulles.some((b) => /Décide-toi|laquelle/i.test(b.texte)), `pas de « Décide-toi » : ${JSON.stringify(plan.bulles.map((b) => b.texte))}`);
+  });
+
+  it("salue qui tombe, depuis la bonne case", () => {
+    const salut = plan.bulles.find((b) => /Bon voyage|À plus|Adieu/i.test(b.texte));
+    assert.ok(salut, "personne ne salue les chutes");
+    assert.equal(plan.figures.find((f) => f.username === salut!.username)!.juste, true);
+  });
+
+  it("deux saluts ne se disent pas en même temps", () => {
+    const deux = planDeTrappe(entree([sort("x1", "Jupiter", 2), sort("x2", "Jupiter", 2), sort("x3", "Uranus", 2), sort("j1", "Saturne", 2), sort("j2", "Saturne", 2), sort("j3", "Saturne", 2)]));
+    const saluts = deux.bulles.filter((b) => /Bon voyage|À plus|Adieu/.test(b.texte)).sort((a, b) => a.de - b.de);
+    for (let i = 1; i < saluts.length; i++) assert.ok(saluts[i].de >= saluts[i - 1].a, "deux saluts se recouvrent");
+  });
+
+  it("une figure ne dit jamais deux choses à la fois", () => {
+    const parQui = new Map<string, { de: number; a: number }[]>();
+    for (const b of plan.bulles) parQui.set(b.username, [...(parQui.get(b.username) ?? []), b]);
+    for (const [qui, l] of parQui) {
+      const tri = [...l].sort((x, y) => x.de - y.de);
+      for (let i = 1; i < tri.length; i++) assert.ok(tri[i].de >= tri[i - 1].a, `${qui} parle deux fois en même temps`);
+    }
+  });
+});
+
 describe("une question signalée garde son « Le savais-tu ? » pour elle", () => {
   it("l'astuce se dit encore ; l'information, non", () => {
     assert.deepEqual(
@@ -539,7 +699,7 @@ describe("la bousculade", () => {
       }
       for (let a = 0; a < pos.length; a++)
         for (let b = a + 1; b < pos.length; b++) {
-          assert.ok(Math.hypot(pos[a].x - pos[b].x, pos[a].y - pos[b].y) >= plan.diametre * 0.8, `case ${c} : deux figures l'une sur l'autre`);
+          assert.ok(Math.hypot(pos[a].x - pos[b].x, pos[a].y - pos[b].y) >= plan.diametre * 0.8, `case ${c} : deux figures l'une sur l'autre (${(Math.hypot(pos[a].x - pos[b].x, pos[a].y - pos[b].y) / plan.diametre).toFixed(3)} D, ${ici[a].username} et ${ici[b].username})`);
         }
     });
   });
@@ -603,6 +763,36 @@ describe("la géométrie mesurée", () => {
     }
   });
 
+  it("éparpille une petite foule dans toute sa case, au lieu de la blottir au milieu", () => {
+    // Quatre figures serrées en losange au centre d'une grande case avaient
+    // l'air rangées (Tony, 14 octobre 2026).
+    const plancher = { x: 0, y: 0, w: 300, h: 150 };
+    const places = placesDeFoule(plancher, 4, 30);
+    const xs = places.map((p) => p.x);
+    assert.ok(Math.max(...xs) - Math.min(...xs) >= plancher.w * 0.5, `blotties : de ${Math.min(...xs).toFixed(0)} à ${Math.max(...xs).toFixed(0)}`);
+  });
+
+  it("fait une foule, pas des rangées : aucune bande vide entre deux groupes", () => {
+    // Le quinconce gardait des rangées bien visibles (Tony, 14 octobre 2026) :
+    // triées de haut en bas, deux figures voisines ne laissent jamais entre
+    // elles une bande vide de la hauteur d'une figure — la signature des
+    // rangées, et d'une foule repoussée vers les bords.
+    const plancher = { x: 0, y: 0, w: 300, h: 150 };
+    const places = placesDeFoule(plancher, 12, 30);
+    const ys = places.map((p) => p.y).sort((a, b) => a - b);
+    const ecart = Math.max(...ys.slice(1).map((y, i) => y - ys[i]));
+    assert.ok(ecart < 30, `des rangées : un vide de ${ecart.toFixed(1)} px entre deux groupes`);
+  });
+
+  it("ne range pas la foule en rangs d'oignon : chacune à sa hauteur, quand il y a la place", () => {
+    // Une grille stricte alignait les figures en rangées, comme à l'école
+    // (Tony, 14 octobre 2026).
+    const plancher = { x: 0, y: 0, w: 300, h: 120 };
+    const places = placesDeFoule(plancher, 5, 40);
+    const hauteurs = new Set(places.map((p) => p.y.toFixed(1)));
+    assert.ok(hauteurs.size >= 4, `trop alignées : ${places.map((p) => p.y.toFixed(1)).join(", ")}`);
+  });
+
   it("donne aux figures la taille de la trappe d'avant quand elles sont peu, sans dépasser le plafond", () => {
     // Trois figures dans une case de 300 sur 120 : elles se voient de loin.
     assert.equal(diametreDeFoule([{ x: 0, y: 0, w: 300, h: 120 }], 3, 50), 50);
@@ -654,11 +844,32 @@ describe("poseA — où est une figure à l'instant t", () => {
     assert.equal(poseA(f, f.tChute! + 5_000, plan).a, 0);
   });
 
+  it("l'orateur se tient immobile pendant qu'il parle : il ne sautille pas", () => {
+    const f = plan.figures.find((x) => x.orateur)!;
+    const { de, a } = plan.temps.mot!;
+    for (let t = de; t < a; t += 37) {
+      const pose = poseA(f, t, plan);
+      assert.ok(Math.abs(pose.y - plan.geometrie.orateur.y) < 0.01, `l'orateur bouge à ${t} ms : ${pose.y}`);
+    }
+  });
+
   it("dit le mot de la fin à la place mesurée de l'orateur, à sa taille", () => {
     const f = plan.figures.find((x) => x.orateur)!;
     const pose = poseA(f, plan.temps.mot!.de + 100, plan);
     assert.ok(proche(pose, plan.geometrie.orateur), "l'orateur n'est pas à sa place");
     assert.equal(pose.s, 48 / D);
+  });
+
+  it("une fois posée, elle déambule dans sa case et penche à sa façon", () => {
+    const tot = sort("tot", "Saturne", 2, { trajet: [{ choix: "Saturne", ms: 1_000, entree: "souris" }] });
+    const autre = sort("autre", "Saturne", 2, { trajet: [{ choix: "Saturne", ms: 1_200, entree: "souris" }] });
+    const p = planDeTrappe(entree([tot, autre, sort("x", "Jupiter", 2)]));
+    const f = p.figures.find((x) => x.username === "tot")!;
+    const g = p.figures.find((x) => x.username === "autre")!;
+    const a1 = poseA(f, 2_000, p);
+    const a2 = poseA(f, 3_200, p);
+    assert.ok(Math.hypot(a1.x - a2.x, a1.y - a2.y) > 2, "figée à sa place");
+    assert.ok(Math.abs(a1.rot) > 0.5 && Math.abs(a1.rot - poseA(g, 2_000, p).rot) > 0.5, `pas d'inclinaison propre : ${a1.rot}`);
   });
 
   it("rentrée dans sa colonne à la fin, et la tuile rallumée", () => {
