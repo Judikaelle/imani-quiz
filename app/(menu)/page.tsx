@@ -41,7 +41,7 @@ import { navTransition } from "@/lib/nav/transition";
  */
 const ENTRIES: EntreeMenu[] = [
   { href: "/jouer", icon: "🎮", label: "Jouer", background: "var(--candy-p1)", border: "var(--candy-p1-deep)", teinte: true },
-  { href: "/options", icon: "⚙️", label: "Options", background: "var(--card)", border: "var(--border)" },
+  { href: "/options", icon: "🔧", label: "Options", background: "var(--card)", border: "var(--border)" },
   { href: "/statistiques", icon: "📊", label: "Statistiques", background: "var(--card)", border: "var(--border)" },
   { href: "/erreurs", icon: "💡", label: "Mes erreurs", background: "var(--card)", border: "var(--border)" },
   { href: "/nouveautes", icon: "✨", label: "Nouveautés", aside: `v${VERSION}`, background: "var(--card)", border: "var(--border)", marque: <PastilleNouveautes /> },

@@ -46,6 +46,7 @@ import type { SortDeJoueur } from "@/lib/multi/resolution";
 import type { EntreeDeSaisie, PasDeTrajet } from "@/lib/multi/trajet";
 import { explicationCourte } from "@/lib/quiz/explication";
 import { playerName } from "@/lib/duel/display";
+import { EMOJI_BOT } from "@/lib/emoji/firefox";
 
 /* ---------------------------------------------------------------------------
    LE MOT DE LA FIN
@@ -1047,7 +1048,7 @@ const TAQUINERIES = {
 } as const;
 
 /** Le nom à l'écran, sans l'emoji des bots : il s'écrit dans une phrase. */
-const nomCourt = (username: string) => playerName(username).replace(/^🤖\s*/u, "");
+const nomCourt = (username: string) => playerName(username).replace(new RegExp(`^${EMOJI_BOT}\\s*`, "u"), "");
 
 /**
  * Les petites phrases qui réagissent à la question jouée (Tony, 14 octobre

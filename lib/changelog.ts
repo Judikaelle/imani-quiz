@@ -144,19 +144,31 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
-    version: "0.59.1",
+    version: "0.60.0",
     date: "2026-10-14",
     heure: "16:37",
     pousseur: "Tony",
-    title: "La trappe se referme",
+    title: "Les emojis de Firefox",
     entries: [
+      {
+        kind: "changement",
+        text: "**Les emojis du jeu sont ceux de Firefox OS**, dessinés par Mozilla, au lieu de ceux du système&nbsp;: un même emoji a maintenant la même tête sous Windows, sur Mac et sous Linux. Ceux qui n’existent pas dans cette collection changent pour un voisin — les bots passent de 🤖 à 👾, «&nbsp;Pas trop&nbsp;» et «&nbsp;Moyen&nbsp;» prennent 😕 et 😐, le podium 🏆 🏅 🎖️. La licence est citée dans À propos.",
+      },
+      {
+        kind: "changement",
+        text: "**Plus d’écran jaune** entre la question et la trappe de la royale&nbsp;: l’écran change d’un coup. **Plus de compteur** dans les cases de la trappe&nbsp;: la foule se voit, elle ne se compte plus.",
+      },
+      {
+        kind: "changement",
+        text: "**L’orateur s’anime** en disant le mot de la fin&nbsp;: il se gonfle et se tasse au rythme des mots et se balance, sans sauter.",
+      },
       {
         kind: "changement",
         text: "**Les trappes se referment** quand les figures regagnent leurs colonnes&nbsp;: les deux battants remontent sur leurs charnières au-dessus du trou encore sombre, et l’écran est prêt pour la question suivante.",
       },
       {
         kind: "changement",
-        text: "**Un contour lumineux autour de ta figure**, à la place du cercle blanc&nbsp;: un halo doré épouse sa silhouette et pulse doucement sur le terrain, et s’éteint si elle tombe. Le cercle doré des manettes disparaît aussi&nbsp;: elles se reconnaissent à leurs sauts de case en case.",
+        text: "**Un halo de lumière autour de ta figure**, à la place du cercle blanc&nbsp;: une lumière dorée respire derrière elle et un contour épouse sa silhouette sur le terrain, et tout s’éteint si elle tombe. Le cercle doré des manettes disparaît aussi&nbsp;: elles se reconnaissent à leurs sauts de case en case.",
       },
       {
         kind: "changement",

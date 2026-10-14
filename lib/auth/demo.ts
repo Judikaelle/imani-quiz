@@ -1,3 +1,5 @@
+import { EMOJI_BOT } from "@/lib/emoji/firefox";
+
 // Identity helpers for the shared "demo" account — pure, no DB import, so
 // this is safe to import from both client components (login form, home
 // page) and server code (login action, duel engine).
@@ -62,7 +64,8 @@ function aplati(nom: string): string {
  * identifiants du jeu ; « demo » lui-même n'y compte pas.
  */
 export function prenomDeDemoRefuse(prenom: string, roster: readonly string[]): string | null {
-  if (prenom.includes("🤖")) return "Ce prénom imite un bot — choisis-en un autre.";
+  // 🤖 était l'emoji des bots avant 👾 : les deux imitent un bot.
+  if (prenom.includes("🤖") || prenom.includes(EMOJI_BOT)) return "Ce prénom imite un bot — choisis-en un autre.";
   const cherche = aplati(prenom.replace(/[|:]/g, ""));
   if (roster.some((u) => u !== DEMO_LOGIN_USERNAME && aplati(u) === cherche)) {
     return "Ce prénom est celui d'un compte du jeu — choisis-en un autre.";
