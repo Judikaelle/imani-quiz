@@ -144,6 +144,43 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.58.0",
+    date: "2026-10-14",
+    heure: "16:30",
+    pousseur: "Pierre",
+    title: "Les options en pause, les réglages au salon",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Le menu de pause garde la partie à l’écran.** «&nbsp;Options&nbsp;» s’ouvre dans la fenêtre même, au lieu de quitter l’écran — et donc la partie&nbsp;; Échap ou B y reviennent au menu. Le volume, déjà dans la barre, et les Nouveautés, au menu principal, en sont partis&nbsp;; «&nbsp;Quitter la partie&nbsp;» passe au rouge.",
+      },
+      {
+        kind: "ajout",
+        text: "**L’hôte retouche les réglages au salon.** «&nbsp;Modifier&nbsp;», à côté des puces, rouvre les crans de la création&nbsp;: questions et temps d’une partie rapide, temps et vies d’une royale, format, questions par manche et temps des Playoffs. Plus besoin de fermer le salon pour le recréer sous un autre code.",
+      },
+      {
+        kind: "changement",
+        text: "**Au salon, ta figure se retouche depuis ta propre place**, et non plus dans un bloc à part. «&nbsp;Quitter le salon&nbsp;» et le texte d’aide sont partis&nbsp;: on part par le menu de pause ou par la barre, dont la confirmation dit déjà ce que le départ coûte.",
+      },
+      {
+        kind: "changement",
+        text: "**En Entraînement, «&nbsp;Arrêter là&nbsp;» devient «&nbsp;Pause&nbsp;».** La séance revient à l’Entraînement, «&nbsp;à reprendre&nbsp;»&nbsp;; le lien ouvrait un bilan «&nbsp;Séance terminée&nbsp;» qui dévoilait les réponses des questions pas encore jouées, alors que la séance restait ouverte. Le «&nbsp;Arrêter&nbsp;» de l’en-tête est parti.",
+      },
+      {
+        kind: "ajout",
+        text: "**La correction de l’Entraînement cite sa source**, comme «&nbsp;Mes erreurs&nbsp;»&nbsp;: un nom de site sur lequel appuyer, là où la coupe de l’explication l’emportait.",
+      },
+      {
+        kind: "correctif",
+        text: "**Quitter une séance ne dit plus «&nbsp;elle continue sans toi&nbsp;».** La confirmation dit qu’elle reste à reprendre, et que la question en cours comptera sans réponse. En Battle Royale, elle dit ce que partir coûte vraiment&nbsp;: la fin du classement, derrière qui a perdu toutes ses vies.",
+      },
+      {
+        kind: "correctif",
+        text: "**Le menu de pause, ouvert au salon, ne dit plus que le chrono tourne.** Rien ne tourne avant le lancement&nbsp;: il dit à l’hôte que la partie attend son lancement, et aux autres qu’elle commence quand l’hôte la lance.",
+      },
+    ],
+  },
+  {
     version: "0.57.20",
     date: "2026-10-14",
     heure: "14:00",

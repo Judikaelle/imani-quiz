@@ -307,6 +307,64 @@ export async function retirerBot(partieId: string, username: string, bot: string
     .run();
 }
 
+/** Ce que l'hôte peut retoucher au salon d'une partie rapide ou d'une royale. */
+export interface ReglagesDePartie {
+  /** Le nombre de questions — sans effet sur une royale, où il ne décide de rien. */
+  count?: number;
+  timerSeconds?: number;
+  /** Les vies de départ — royale seulement. */
+  viesInitiales?: number;
+}
+
+/**
+ * L'hôte retouche les réglages au salon, avant de lancer.
+ *
+ * Changer d'avis sur la durée ou le nombre de questions demandait de fermer
+ * le salon — donc d'en chasser tout le monde — et d'en recréer un sous un
+ * autre code. Mêmes bornes qu'à la création (lib/duel/bornes.ts) : c'est une
+ * action serveur, une adresse qu'on peut appeler avec n'importe quoi.
+ *
+ * Un autre nombre de questions se tire à nouveau, sur la même matière ; les
+ * vies d'une royale se redistribuent à toute la table, déjà assise avec
+ * celles d'avant — et `viesInitiales` suit, pour qui s'assiéra ensuite.
+ * L'écriture ne vaut que pour un salon qui attend encore : un lancement passé
+ * entre la lecture et l'écriture garde les réglages avec lesquels il est parti.
+ */
+export async function modifierReglagesPartie(partieId: string, username: string, reglages: ReglagesDePartie) {
+  const db = getDuelDb();
+  const lue = await partiePourJoueur(db, partieId, username);
+  if (!lue || lue.partie.status !== "waiting" || lue.partie.hostUsername !== username) return;
+  const p = lue.partie;
+  const royale = modeDeLaPartie(p) === "royale";
+
+  const maj: Partial<typeof partie.$inferInsert> = {
+    timerSeconds: borner(reglages.timerSeconds ?? p.timerSeconds, BORNES.chrono),
+  };
+  const vies = royale ? borner(reglages.viesInitiales ?? p.viesInitiales ?? BORNES.vies.defaut, BORNES.vies) : null;
+  if (vies !== null) maj.viesInitiales = vies;
+  if (!royale) {
+    const count = borner(reglages.count ?? p.questionIds.length, BORNES.questions);
+    if (count !== p.questionIds.length) {
+      const questionIds = isDemoUsername(p.hostUsername)
+        ? pickDemoQuestionIds(count)
+        : await pickDuelQuestions(count, p.mode, p.theme);
+      if (questionIds.length === 0) throw new Error("Aucune question disponible pour ce réglage.");
+      maj.questionIds = questionIds;
+    }
+  }
+
+  const ecrite = await db
+    .update(partie)
+    .set(maj)
+    .where(and(eq(partie.id, partieId), eq(partie.status, "waiting")))
+    .run();
+  // Les vies de la table seulement si le salon attendait encore : lancée
+  // entre-temps, la royale joue avec celles qu'elle avait au départ.
+  if (vies !== null && ecrite.rowsAffected > 0) {
+    await db.update(partieJoueur).set({ vies }).where(eq(partieJoueur.partieId, partieId)).run();
+  }
+}
+
 /**
  * L'hôte lance, dès qu'il a quelqu'un en face.
  *

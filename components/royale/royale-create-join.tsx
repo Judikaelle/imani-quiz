@@ -13,9 +13,10 @@ import { bornesDesBots, plafondDe } from "@/lib/multi/regles";
 import { NAV_FORWARD } from "@/lib/nav/transition";
 import { libelleDesMatieres } from "@/lib/quiz/matieres";
 import type { ThemeWithCount } from "@/lib/quiz/queries";
+import { CRANS } from "@/lib/multi/reglages-du-salon";
 
 /** Les mêmes crans de temps que partout ailleurs : on ne réapprend pas les réglages en changeant de mode. */
-const TIMER_OPTIONS = [10, 15, 20, 30];
+const TIMER_OPTIONS = CRANS.temps;
 
 /**
  * Les vies distribuées au départ — décision de l'hôte.
@@ -26,7 +27,7 @@ const TIMER_OPTIONS = [10, 15, 20, 30];
  * adresse qu'on appelle avec la valeur qu'on veut, et c'est `borner()` qui
  * tranche — pas cette liste.
  */
-const VIES_OPTIONS = [1, 2, 3, 5];
+const VIES_OPTIONS = CRANS.vies;
 
 /**
  * Combien de bots à la table.

@@ -270,9 +270,20 @@ describe("ce que la confirmation annonce en partant", () => {
     // Le serveur n'arrête une royale qu'au dernier debout, et des bots debout
     // y tiennent la partie : la règle du classique, qui l'arrête devant des
     // bots seuls, annonçait la fin d'une partie qui continuait.
-    assert.match(consequenceDuDepart("playing", false, ["bot:bip", "bot:watt"], "royale"), /continue sans toi/);
+    assert.match(consequenceDuDepart("playing", false, ["bot:bip", "bot:watt"], "royale"), /fin de classement/);
     assert.match(consequenceDuDepart("playing", false, ["tony"], "royale"), /s'arrêtera/);
-    assert.match(consequenceDuDepart("playing", false, ["tony", "bot:bip"], "royale"), /continue sans toi/);
+    assert.match(consequenceDuDepart("playing", false, ["tony", "bot:bip"], "royale"), /fin de classement/);
+  });
+
+  it("en royale, elle dit ce que partir coûte vraiment : le rang, pas la suite de la partie", () => {
+    // « Elle continue sans toi » était vrai et ne servait à rien : en royale,
+    // qui part passe derrière tous les éliminés (classementRoyale), alors que
+    // rester à table, même sans vie, garde son rang. C'est ce qui se décide.
+    const texte = consequenceDuDepart("playing", false, ["tony", "zoe"], "royale");
+    assert.doesNotMatch(texte, /continue sans toi/);
+    assert.match(texte, /derrière qui a perdu toutes ses vies/);
+    // Et un dernier debout ne voit pas « personne à affronter » : il gagne.
+    assert.match(consequenceDuDepart("playing", false, ["tony"], "royale"), /dernière personne debout la gagnera/);
   });
 });
 
