@@ -19,7 +19,7 @@ import {
   INFO_MS,
   PERTE_DE_VIE_MS,
   perteDeVieA,
-  projecteurA,
+  contourA,
   MOT_SEUL_MS,
   motDeLaFin,
   planDeTrappe as planSur,
@@ -190,19 +190,21 @@ describe("planDeTrappe — qui tombe, et quand", () => {
     }
   });
 
-  it("le silence perd sa vie dès le début de la scène, et reste dans sa case", () => {
+  it("le silence reste dans sa case pendant le rejeu, et perd sa vie à l'annonce de la bonne réponse", () => {
     // Il flottait près de sa colonne pendant tout le rejeu, puis tombait avec
-    // une trappe : on ne comprenait pas ce qui lui arrivait. Il est puni
-    // d'entrée — il retombe du ciel sur sa case et perd sa vie au choc — et
-    // ne joue pas le rejeu (Tony, 14 octobre 2026).
+    // une trappe. Il reste maintenant dans sa case ; à « Et la bonne réponse
+    // est… », il est aspiré vers le haut, retombe du ciel et perd sa vie au
+    // choc — avant que les trappes s'ouvrent (Tony, 14 octobre 2026).
     const f = fig("muet");
+    const maison = plan.geometrie.maisons.muet;
     assert.equal(f.caseFinale, null);
-    assert.ok(f.tAtterrit !== null && f.tAtterrit < 1_500, `le silence est puni à ${f.tAtterrit}, pas au début`);
+    assert.equal(tuileA(f, 2_500), "pleine", "il quitte sa case pendant le rejeu");
+    assert.equal(tuileA(f, plan.temps.annonce - 1), "pleine");
+    assert.ok(f.tAtterrit !== null && f.tAtterrit > plan.temps.annonce && f.tAtterrit < plan.temps.trappes, `puni à ${f.tAtterrit}, hors de l'annonce (${plan.temps.annonce} → ${plan.temps.trappes})`);
     assert.equal(viesA(f, f.tAtterrit! - 1), 2);
     assert.equal(viesA(f, f.tAtterrit!), 1);
-    assert.equal(poseA(f, f.tAtterrit! - 600, plan).a, 0, "il s'envole avant d'être puni");
-    assert.equal(tuileA(f, 2_500), "pleine", "il ne reste pas dans sa case pendant le rejeu");
-    assert.equal(poseA(f, 2_500, plan).a, 0);
+    const aspire = poseA(f, f.tAtterrit! - RETOMBEE_MS - 80, plan);
+    assert.ok(aspire.a === 1 && aspire.y < maison.y, "il n'est pas aspiré vers le haut avant de retomber");
     assert.equal(f.tRetour, null);
   });
 
@@ -625,15 +627,15 @@ describe("la retombée du ciel", () => {
     assert.equal(casesA(plan, plan.temps.fin)[ouverte].ouverte, false);
   });
 
-  it("le projecteur suit ma figure sur le terrain, et s'éteint quand elle tombe", () => {
+  it("le contour lumineux suit ma figure sur le terrain, et s'éteint quand elle tombe", () => {
     const tombe = planDeTrappe(entree([sort("moi", "Jupiter", 2), sort("b1", "Saturne", 2)]));
     const moi = tombe.figures.find((f) => f.moi)!;
     const autre = tombe.figures.find((f) => !f.moi)!;
     const pendant = moi.etapes.at(-1)!.t + 200;
-    assert.ok(projecteurA(moi, pendant) > 0.9, `pas de projecteur sur moi : ${projecteurA(moi, pendant)}`);
-    assert.equal(projecteurA(autre, pendant), 0, "le projecteur éclaire une autre figure");
-    assert.equal(projecteurA(moi, moi.tChute! + 1), 0, "il éclaire encore ma chute");
-    assert.equal(projecteurA(moi, 0), 0, "il éclaire ma figure encore dans sa colonne");
+    assert.ok(contourA(moi, pendant) > 0.9, `pas de contour sur moi : ${contourA(moi, pendant)}`);
+    assert.equal(contourA(autre, pendant), 0, "le contour entoure une autre figure");
+    assert.equal(contourA(moi, moi.tChute! + 1), 0, "il entoure encore ma chute");
+    assert.equal(contourA(moi, 0), 0, "il entoure ma figure encore dans sa colonne");
   });
 
   it("une réponse juste ne retombe pas", () => {
@@ -670,9 +672,19 @@ describe("les taquineries", () => {
   });
 
   it("salue qui tombe, depuis la bonne case", () => {
-    const salut = plan.bulles.find((b) => /Bon voyage|À plus|Adieu/i.test(b.texte));
+    const salut = plan.bulles.find((b) => /Bon voyage|À plus|Adieu|Tchao|débarras|Bye bye|tous à la trappe|Ciao/i.test(b.texte));
     assert.ok(salut, "personne ne salue les chutes");
     assert.equal(plan.figures.find((f) => f.username === salut!.username)!.juste, true);
+  });
+
+  it("chambre la trappe qui emporte plusieurs figures, depuis la bonne case", () => {
+    // « Tchao les losers ! » (Tony, 14 octobre 2026).
+    const p = planDeTrappe(entree([sort("x1", "Jupiter", 2), sort("x2", "Jupiter", 2), sort("x3", "Jupiter", 2), sort("j1", "Saturne", 2), sort("j2", "Saturne", 2)]));
+    const chambre = p.bulles.find((b) => /Tchao|débarras|Bye bye|tous à la trappe/i.test(b.texte));
+    assert.ok(chambre, `personne ne chambre la chute : ${JSON.stringify(p.bulles.map((b) => b.texte))}`);
+    assert.equal(p.figures.find((f) => f.username === chambre!.username)!.juste, true);
+    const ouverture = p.cases.find((c) => c.label === "Jupiter")!.ouverture!;
+    assert.ok(chambre!.de >= ouverture, "chambrée avant que la trappe s'ouvre");
   });
 
   it("deux saluts ne se disent pas en même temps", () => {
