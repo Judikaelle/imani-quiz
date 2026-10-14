@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.57.15",
+    date: "2026-10-14",
+    heure: "10:19",
+    pousseur: "Pierre",
+    title: "Le lot 38 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 38, chacune avec deux sources.** Dix-sept portaient une erreur de fond&nbsp;: Gramsci y mourait «&nbsp;en prison&nbsp;», quand il meurt dans une clinique de Rome, sa peine purgée&nbsp;; Richard Darbois y doublait Kevin Costner, dont la voix française est Bernard Lanneau&nbsp;; le studio de Kerbal Space Program y était néo-zélandais, quand il est mexicain&nbsp;; la Game Boy y restait «&nbsp;plus de 25 ans&nbsp;» en production, quand elle s’arrête en 2003&nbsp;; et trois astuces apprenaient faux. Sept questions en double, ou qui donnaient leur réponse, changent de sujet&nbsp;: la comptabilité mentale de Thaler, Currer Bell, Thomas Jefferson, la sensible, les Ménades, Fritz Roethlisberger et Peter Wason. Trente énoncés sont réécrits. Les astuces restent des crochets&nbsp;: «&nbsp;P = U × I&nbsp;: les trois lettres PUI ouvrent le mot PUIssance&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 38 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; onze y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
+      },
+    ],
+  },
+  {
     version: "0.57.14",
     date: "2026-10-13",
     heure: "20:01",

@@ -1563,6 +1563,62 @@ export const DOUTES: readonly Doute[] = [
     categorie: "a-trancher",
     motif: "Déplacée sur « Les Maîtres fous » pour ne plus doubler la n° 23 du lot 5 (Jean Rouch, le cinéma-vérité) : à garder ou à rendre.",
   },
+  // Lot 38
+  {
+    question: "a2aa298f-2827-49c0-a90f-7cdfd2c086c2", // n° 3
+    categorie: "a-trancher",
+    motif: "Déplacée sur la comptabilité mentale pour ne plus doubler à l'envers la n° 48 du lot 22 (Cass Sunstein et « Nudge ») ; une question signalée (dffe3119…, l'effet de dotation) nomme aussi Thaler.",
+  },
+  {
+    question: "a2acb4be-4c3d-4856-b13a-e92cd7e8420c", // n° 4
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (ae4b5441…, la loi de Charles « contrairement à la loi de Gay-Lussac ») nomme la réponse de celle-ci.",
+  },
+  {
+    question: "a2d81658-6d35-4912-a43d-c3fda76d16fc", // n° 8
+    categorie: "a-trancher",
+    motif: "Jumelle d'une question encore à vérifier (e136d0b5…, lequel des trois lauréats du Nobel d'économie 1994 a étendu la théorie des jeux à l'information incomplète).",
+  },
+  {
+    question: "a3058b26-1f07-410f-af76-7e19c99be1ce", // n° 10
+    categorie: "a-trancher",
+    motif: "Déplacée sur le pseudonyme Currer Bell : la n° 18 du lot 10 (Jean Rhys) nomme « Jane Eyre » et Charlotte Brontë, la réponse d'avant. À garder ou à rendre ?",
+  },
+  {
+    question: "a30dd37b-ab8f-453d-a6a8-943cac59b59a", // n° 12
+    categorie: "a-trancher",
+    motif: "Déplacée sur Thomas Jefferson : l'énoncé d'avant (« vendre le territoire de la Louisiane ») donnait sa réponse, « la vente de la Louisiane ». À garder ou à rendre ?",
+  },
+  {
+    question: "a38cf7a5-2a13-4e0d-884e-8951f2224a2f", // n° 16
+    categorie: "a-trancher",
+    motif: "Déplacée sur la sensible : corrigée, elle doublait la n° 43 du lot 20 (le degré de l'accord de dominante). À garder ou à rendre ?",
+  },
+  {
+    question: "a52adb42-8e9c-42fd-8387-26c01a649a31", // n° 33
+    categorie: "a-trancher",
+    motif: "Reformulée sur l'« intellectuel organique » : une question signalée (86bf0023…, l'hégémonie culturelle « développée par Antonio Gramsci ») nomme la réponse de celle-ci.",
+  },
+  {
+    question: "a54f5c95-4cf8-4997-9df7-0e296b474d26", // n° 37
+    categorie: "a-trancher",
+    motif: "Déplacée sur les Ménades : la n° 30 du lot 32 (Bacchus, « l'équivalent du grec Dionysos ») donnait la réponse d'avant. À garder ou à rendre ?",
+  },
+  {
+    question: "a562cf93-7a33-4b3a-97d8-438a46a41ef2", // n° 39
+    categorie: "date",
+    motif: "Plus long tunnel ferroviaire du monde en octobre 2026 ; le tunnel de base du Brenner (64 km), attendu vers 2032, le dépassera.",
+  },
+  {
+    question: "a570d14b-eb61-4cc9-a3dc-7120e4311bf3", // n° 40
+    categorie: "a-trancher",
+    motif: "Déplacée sur Fritz Roethlisberger pour ne plus doubler une question encore à vérifier (c9478126…, Elton Mayo et les études de l'usine Hawthorne). À garder ou à rendre ?",
+  },
+  {
+    question: "a59b0923-2947-49db-bd25-86c9dc14bcee", // n° 43
+    categorie: "a-trancher",
+    motif: "Déplacée sur Peter Wason pour ne plus doubler la n° 9 du lot 3 (le biais de confirmation) : à garder ou à rendre.",
+  },
 ];
 
 /** Le filtre du Corpus : toutes les questions pas sûres, ou une seule catégorie. */
