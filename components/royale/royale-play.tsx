@@ -317,9 +317,9 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
     tempsDeFinDeRoyale({ balayageElapsedMs, dureeBalayageMs, revelationEnCours: laRevelationCourt }) === "classement";
   if (classementAffiche !== classementPose) setClassementPose(classementAffiche);
 
-  // La forme des tuiles suit le nombre encore en lice, jamais le plafond : c'est
-  // ce qui fait grandir les figures à mesure que le champ se vide.
-  const palier = palierDeRoyale(table.enLice);
+  // La forme des tuiles suit le nombre de cases, jamais le plafond : les
+  // éliminées gardent la leur depuis le 14 octobre 2026 (voir palierDeRoyale).
+  const palier = palierDeRoyale(table.aTable);
 
   // Mon sort sur le tour qui vient de fermer : il porte mon choix, mon verdict,
   // et s'il m'a sortie du jeu. C'est ce que la région vivante annonce.
@@ -413,10 +413,11 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
         {annonce}
       </p>
       <ScenesDeRoyale couches={couches} />
-      {/* Le volet vertical vers la réponse, l'horizontal vers la question suivante. */}
-      {passageEntree?.phase != null ? (
-        <VoletDeRoyale sens="vertical" profil={VOLET_D_ENTREE} etat={passageEntree} />
-      ) : passageSortie?.phase != null ? (
+      {/* Le volet horizontal vers la question suivante. Le vertical, vers la
+          réponse, est retiré depuis le 14 octobre 2026 (voir passages.ts) :
+          la question reste figée jusqu'à la charge, et la trappe part à son
+          arrivée — `passageEntree` ne sert plus qu'à ce départ. */}
+      {passageSortie?.phase != null ? (
         <VoletDeRoyale sens="horizontal" profil={VOLET_DE_SORTIE} etat={passageSortie} />
       ) : null}
     </div>
@@ -503,7 +504,7 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
         ordreAffiche={entreeEnMain?.ordre ?? null}
         departDansMs={revelationDansMs}
         figures={entreeEnMain?.gel?.figures ?? figuresAvant}
-        palier={entreeEnMain?.gel?.palier ?? palierDeRoyale(r.ordre.length)}
+        palier={entreeEnMain?.gel?.palier ?? palierDeRoyale(r.sorts.filter((sort) => !sort.abandonne).length)}
       />
     ),
   });

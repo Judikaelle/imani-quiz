@@ -161,3 +161,47 @@ describe("la figure sonnée", () => {
     assert.equal(cyclope.match(/figure-ko-croix/g)?.length, 1);
   });
 });
+
+/**
+ * La figure abîmée — celle d'une personne éliminée en royale (Pierre,
+ * 14 octobre 2026) : ses accessoires seulement, jamais elle. La coiffe part de
+ * travers et se fêle, les verres se fêlent et glissent, le nœud penche ; le
+ * corps et le visage restent ceux qu'on a composés, sans cicatrice.
+ */
+describe("la figure abîmée", () => {
+  const LUNETTES: Figure = { ...ROSE, accessoire: "lunettes" };
+
+  it("abîme la coiffe et l'accessoire", () => {
+    const intacte = svgDeFigure(LUNETTES, { id: "a" });
+    const abimee = svgDeFigure(LUNETTES, { id: "a", abimee: true });
+    assert.doesNotMatch(intacte, /figure-abimee/);
+    assert.match(abimee, /class="figure-abimee-coiffe"/);
+    assert.match(abimee, /class="figure-abimee-accessoire"/);
+    assert.match(abimee, /class="figure-felure"/);
+  });
+
+  it("ne touche ni au corps ni au visage", () => {
+    const corps = (svg: string) => svg.slice(svg.indexOf('<g class="figure-bouge">'), svg.indexOf('<g class="figure-regard">'));
+    const intacte = svgDeFigure(LUNETTES, { id: "a" });
+    const abimee = svgDeFigure(LUNETTES, { id: "a", abimee: true });
+    assert.equal(corps(abimee), corps(intacte));
+    assert.match(abimee, /<svg viewBox="[-\d. ]+"/);
+    assert.doesNotMatch(abimee, /undefined|NaN|null/);
+  });
+
+  it("sans coiffe ni accessoire, il n'y a rien à abîmer — et les taches de rousseur sont sur la peau", () => {
+    const nue: Figure = { ...ROSE, coiffe: "aucune", accessoire: "aucun" };
+    assert.equal(svgDeFigure(nue, { id: "a", abimee: true }), svgDeFigure(nue, { id: "a" }));
+    const rousse: Figure = { ...nue, accessoire: "rousseur" };
+    assert.equal(svgDeFigure(rousse, { id: "a", abimee: true }), svgDeFigure(rousse, { id: "a" }));
+  });
+
+  it("chaque coiffe et chaque accessoire du catalogue se dessine abîmé", () => {
+    for (let i = 0; i < 40; i++) {
+      const f = figureTiree(`abimee:${i}`);
+      const svg = svgDeFigure(f, { id: `t${i}`, abimee: true });
+      assert.match(svg, /<\/svg>$/);
+      assert.doesNotMatch(svg, /undefined|NaN|null/);
+    }
+  });
+});

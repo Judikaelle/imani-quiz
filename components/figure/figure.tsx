@@ -23,6 +23,7 @@ export function FigureSvg({
   vivante = false,
   ombre = false,
   decalage = 0,
+  abimee = false,
 }: {
   figure: Figure;
   className?: string;
@@ -33,6 +34,8 @@ export function FigureSvg({
   ombre?: boolean;
   /** En secondes : où en sont ses animations quand elle est vivante — voir `decalageDeVie`. */
   decalage?: number;
+  /** Les accessoires abîmés — une personne éliminée en royale (lib/figure/dessin.ts). */
+  abimee?: boolean;
 }) {
   const id = useId();
   const svg = useMemo(
@@ -43,8 +46,9 @@ export function FigureSvg({
         vivant: vivante,
         ombre,
         label: label === true ? decrireFigure(figure) : label,
+        abimee,
       }),
-    [figure, id, cadrage, vivante, ombre, label],
+    [figure, id, cadrage, vivante, ombre, label, abimee],
   );
   const style = decalage ? ({ "--vie-decalage": `-${decalage.toFixed(2)}s` } as CSSProperties) : undefined;
   return <span className={`figure ${className}`} style={style} data-figure-svg="" dangerouslySetInnerHTML={{ __html: svg }} />;
@@ -61,6 +65,7 @@ export function FigureDuJoueur({
   cadrage,
   label,
   vivante = false,
+  abimee = false,
 }: {
   avatar: string | null | undefined;
   joueur: string;
@@ -72,9 +77,19 @@ export function FigureDuJoueur({
    * chacune à son heure — une table figée avait l'air d'attendre un bug.
    */
   vivante?: boolean;
+  /** Les accessoires abîmés : une personne éliminée en royale. */
+  abimee?: boolean;
 }) {
   const figure = useMemo(() => figureDe(avatar, joueur), [avatar, joueur]);
   return (
-    <FigureSvg figure={figure} className={className} cadrage={cadrage} label={label} vivante={vivante} decalage={vivante ? decalageDeVie(joueur) : 0} />
+    <FigureSvg
+      figure={figure}
+      className={className}
+      cadrage={cadrage}
+      label={label}
+      vivante={vivante}
+      decalage={vivante ? decalageDeVie(joueur) : 0}
+      abimee={abimee}
+    />
   );
 }

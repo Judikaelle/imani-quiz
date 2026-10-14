@@ -144,6 +144,27 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.60.0",
+    date: "2026-10-14",
+    heure: "18:42",
+    pousseur: "Pierre",
+    title: "Éliminée, une figure garde sa case",
+    entries: [
+      {
+        kind: "changement",
+        text: "**En Battle Royale, une personne éliminée garde sa case.** Elle reste à sa place dans les colonnes, grise, ses accessoires abîmés — la coiffe de travers et fêlée, les verres fendus, le nœud qui penche —, et sans cicatrice&nbsp;: c’est encore sa figure. La bande «&nbsp;Sorties&nbsp;» ne porte plus que qui a quitté la partie, et la taille des tuiles suit qui est à table.",
+      },
+      {
+        kind: "changement",
+        text: "**Le mot de la fin se lit.** «&nbsp;Le savais-tu&nbsp;?&nbsp;» et l’astuce restent deux fois plus longtemps à l’écran, 8 et 6,4&nbsp;secondes&nbsp;; l’information tient en deux ou trois lignes, ses mots importants en gras. Une question de royale dure donc un peu plus de sept secondes de plus.",
+      },
+      {
+        kind: "changement",
+        text: "**Plus de volet jaune entre la question et la trappe**&nbsp;: la question reste figée jusqu’à la bonne réponse, et la trappe part aussitôt. Le volet vers la question suivante, lui, reste.",
+      },
+    ],
+  },
+  {
     version: "0.59.0",
     date: "2026-10-14",
     heure: "14:45",
