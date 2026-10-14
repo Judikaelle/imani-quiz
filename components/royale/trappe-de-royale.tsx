@@ -10,8 +10,8 @@ import { figureDe } from "@/lib/figure/figure";
 import { tailleDEnonce, tailleDeProposition } from "@/lib/quiz/typo";
 import type { ResolutionDeTour } from "@/lib/multi/resolution";
 import type { FigureDeRoyale, PalierDeRoyale } from "@/lib/multi/royale-ecran";
-import { LETTRES_DES_PROPOSITIONS } from "@/lib/quiz/lettres";
 import {
+  type Ancre,
   ANNONCE_MS,
   capaciteDeTrappe,
   casesA,
@@ -25,7 +25,9 @@ import {
   maSelectionA,
   type Moment,
   type PlanDeTrappe,
+  perteDeVieA,
   placesDeFoule,
+  type Pose,
   planDeTrappe,
   poseA,
   regardA,
@@ -252,40 +254,31 @@ export function TrappeDeRoyale({
           </div>
 
           <div className="relative mb-5 grid gap-3 sm:grid-cols-2" data-trappe-grille="">
-            {entree.propositions.map((label, i) => {
-              const lettre = LETTRES_DES_PROPOSITIONS[i];
-              return (
-                <div
-                  key={label}
-                  className={`trappe-dalle candy-btn flex w-full flex-col break-words bg-card px-6 pb-4 pt-5 text-left ${tailleDeProposition(label)}`}
-                  data-trappe-dalle={i}
-                  data-proposition-revelee={label}
-                  data-juste={label === solution ? "" : undefined}
-                  data-mien={monSort?.choix === label ? "" : undefined}
-                  style={lettre ? { ["--lettre" as string]: lettre.teinte } : undefined}
-                >
-                  <span className="trappe-dalle__texte">
-                    <span className={lettre ? "proposition-lettre" : undefined} data-lettre={lettre?.lettre}>
-                      {label}
-                    </span>
-                  </span>
-                  <i className="trappe-compte" data-trappe-compte={i} aria-hidden="true">
-                    0
-                  </i>
-                  {/* Ce qu'il en reste une fois la trappe ouverte : le noir, et son libellé. */}
-                  <span className="trappe-dalle__trou" aria-hidden="true">
-                    {lettre ? `${lettre.lettre} · ` : ""}
-                    {label}
-                  </span>
-                  <div className="trappe-plancher" data-trappe-plancher={i} aria-hidden="true">
-                    <div className="trappe-trou" />
-                    <div className="trappe-vantail trappe-vantail--g" />
-                    <div className="trappe-vantail trappe-vantail--d" />
-                    <span className="trappe-clac candy-title">Clac !</span>
-                  </div>
+            {entree.propositions.map((label, i) => (
+              <div
+                key={label}
+                className={`trappe-dalle candy-btn flex w-full flex-col break-words bg-card px-6 pb-4 pt-5 text-left ${tailleDeProposition(label)}`}
+                data-trappe-dalle={i}
+                data-proposition-revelee={label}
+                data-juste={label === solution ? "" : undefined}
+                data-mien={monSort?.choix === label ? "" : undefined}
+              >
+                <span className="trappe-dalle__texte">{label}</span>
+                <i className="trappe-compte" data-trappe-compte={i} aria-hidden="true">
+                  0
+                </i>
+                {/* Ce qu'il en reste une fois la trappe ouverte : le fond sombre, et son libellé. */}
+                <span className="trappe-dalle__trou" aria-hidden="true">
+                  {label}
+                </span>
+                <div className="trappe-plancher" data-trappe-plancher={i} aria-hidden="true">
+                  <div className="trappe-trou" />
+                  <div className="trappe-vantail trappe-vantail--g" />
+                  <div className="trappe-vantail trappe-vantail--d" />
+                  <span className="trappe-clac candy-title">Clac !</span>
                 </div>
-              );
-            })}
+              </div>
+            ))}
             {/* Le milieu des propositions : là où l'orateur vient parler. */}
             <span className="trappe-tribune" data-trappe-tribune="" aria-hidden="true" />
             <span className="trappe-annonce" aria-hidden="true">
@@ -319,6 +312,11 @@ export function TrappeDeRoyale({
             <span className="trappe-boule__onde" />
             <FigureDuJoueur avatar={s.avatar} joueur={s.username} className="trappe-boule__figure" />
             <span className="trappe-boule__sueur" />
+            <span className="trappe-boule__etoiles">
+              <i />
+              <i />
+              <i />
+            </span>
             {s.username === monUsername && <span className="trappe-boule__toi">toi</span>}
           </div>
         ))}
@@ -500,6 +498,126 @@ function lueurDe(cache: Map<string, HTMLCanvasElement>, couleur: string, taille:
 }
 
 /**
+ * La retombée du ciel, sur la toile des traînées : l'ombre qui grandit sur la
+ * case pendant la descente, puis l'éclat au pointillé du choc.
+ */
+function peindreRetombee(ctx: CanvasRenderingContext2D, pose: Pose, maison: Ancre, couleur: string, dpr: number): void {
+  if (pose.ombre != null) {
+    const r = (maison.taille / 2) * (0.3 + 0.7 * pose.ombre) * dpr;
+    ctx.globalAlpha = 0.45 * pose.ombre;
+    ctx.fillStyle = "#000000";
+    ctx.beginPath();
+    ctx.ellipse(maison.x * dpr, (maison.y + maison.taille * 0.45) * dpr, r, r * 0.28, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+  if (pose.impact != null) eclatAuPointille(ctx, maison.x * dpr, maison.y * dpr, (maison.taille / 2) * dpr, pose.impact, couleur);
+}
+
+/**
+ * La vie perdue, en grand : un cœur jaillit au-dessus de la case, tremble, se
+ * fend et part en grains, avec un « −1 » — la variante « Le cœur éclate » du
+ * labo de la trappe (Tony, 14 octobre 2026). `x`, `y` : le centre de la case ;
+ * `cote` : sa largeur ; en pixels de la toile.
+ */
+function coeurQuiEclate(ctx: CanvasRenderingContext2D, x: number, y: number, cote: number, p: number): void {
+  const chemin = (cx: number, cy: number, s: number) => {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy + s * 0.35);
+    ctx.bezierCurveTo(cx - s * 0.95, cy - s * 0.25, cx - s * 0.5, cy - s * 0.95, cx, cy - s * 0.42);
+    ctx.bezierCurveTo(cx + s * 0.5, cy - s * 0.95, cx + s * 0.95, cy - s * 0.25, cx, cy + s * 0.35);
+    ctx.closePath();
+  };
+  const plein = (cx: number, cy: number, s: number, a = 1) => {
+    ctx.globalAlpha = a;
+    chemin(cx, cy, s);
+    ctx.fillStyle = "#ff4d6d";
+    ctx.fill();
+    ctx.lineWidth = s * 0.1;
+    ctx.strokeStyle = "#ffffff";
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  };
+  const monte = Math.min(1, p / 0.3);
+  const cy = y - cote * 0.55 * (1 - (1 - monte) ** 2);
+  const s = cote * (0.25 + 0.4 * Math.min(1, p / 0.25));
+  if (p < 0.55) {
+    // Il tremble, puis se fend : le tremblement suit l'heure, pas le hasard, pour que la scène se rejoue pareil.
+    const tremble = p > 0.3 ? Math.sin(p * 220) * cote * 0.03 : 0;
+    plein(x + tremble, cy, s);
+    if (p > 0.38) {
+      ctx.strokeStyle = "#1a0e2e";
+      ctx.lineWidth = s * 0.09;
+      ctx.beginPath();
+      ctx.moveTo(x, cy - s * 0.42);
+      ctx.lineTo(x - s * 0.12, cy - s * 0.1);
+      ctx.lineTo(x + s * 0.1, cy + s * 0.05);
+      ctx.lineTo(x - s * 0.04, cy + s * 0.33);
+      ctx.stroke();
+    }
+  } else {
+    const u = (p - 0.55) / 0.45;
+    for (const sens of [-1, 1]) {
+      ctx.save();
+      ctx.translate(x + sens * s * 0.6 * u, cy + s * 1.4 * u * u);
+      ctx.rotate(sens * u * 0.9);
+      ctx.beginPath();
+      ctx.rect(sens < 0 ? -s : 0, -s, s, 2 * s);
+      ctx.clip();
+      plein(0, 0, s, 1 - u);
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1 - u;
+    for (let i = 0; i < 16; i++) {
+      const angle = (i / 16) * Math.PI * 2;
+      const d = s * (0.4 + 1.6 * u);
+      ctx.fillStyle = i % 2 ? "#ff4d6d" : "#ffffff";
+      ctx.beginPath();
+      ctx.arc(x + Math.cos(angle) * d, cy + Math.sin(angle) * d * 0.8 + u * u * s, s * 0.07, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  if (p > 0.1 && p < 0.9) {
+    ctx.globalAlpha = Math.min(1, (0.9 - p) * 5);
+    ctx.font = `${Math.round(cote * 0.34)}px "Lilita One", var(--font-sans), sans-serif`;
+    ctx.textAlign = "center";
+    ctx.lineWidth = cote * 0.05;
+    ctx.strokeStyle = "#1a0e2e";
+    ctx.strokeText("−1", x + cote * 0.42, y - cote * 0.2);
+    ctx.fillStyle = "#ff4d6d";
+    ctx.fillText("−1", x + cote * 0.42, y - cote * 0.2);
+    ctx.globalAlpha = 1;
+  }
+}
+
+/**
+ * L'éclat au pointillé : la couronne de grains qui jaillit autour de la case
+ * au choc de la retombée — d'après la variante B retenue par Tony.
+ *
+ * `x`, `y` : le centre de la case, en pixels de la toile. `rayon` : celui de
+ * la figure. `p` : l'avancée de l'éclat, de 0 (le choc) à 1 (plus rien).
+ * `couleur` : celle de la figure.
+ */
+function eclatAuPointille(ctx: CanvasRenderingContext2D, x: number, y: number, rayon: number, p: number, couleur: string): void {
+  // Trois anneaux de grains, or, blanc et la couleur de la figure, qui
+  // jaillissent vite puis ralentissent, s'aplatissent au sol et s'éteignent.
+  const jaillit = 1 - (1 - p) ** 2;
+  const GRAINS = 26;
+  ctx.globalAlpha = 1 - p;
+  for (let i = 0; i < GRAINS; i++) {
+    const anneau = i % 3;
+    const angle = (i / GRAINS) * Math.PI * 2 + (i % 2) * 0.12;
+    const distance = rayon * (1.3 + (2.8 + anneau * 0.7) * jaillit);
+    ctx.fillStyle = anneau === 0 ? couleur : anneau === 1 ? "#ffc63d" : "#ffffff";
+    ctx.beginPath();
+    ctx.arc(x + Math.cos(angle) * distance, y + Math.sin(angle) * distance * 0.75, rayon * 0.13 * (1 - p * 0.5), 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+/**
  * Ce qui peint la scène à l'instant t : les éléments sont cherchés une fois,
  * puis seuls changent leurs styles et leurs attributs. Rien n'est écrit qui
  * n'ait changé — les cœurs, les comptes, les textes.
@@ -567,6 +685,14 @@ function peintreDe(racine: HTMLElement, plan: PlanDeTrappe, foule: Foule | undef
     toile.style.height = `${o.height}px`;
   }
   const lueurs = new Map<string, HTMLCanvasElement>();
+  // La case de chacun dans la colonne affichée — la bande étroite ou la
+  // colonne, selon la largeur : celle qui a une taille. Le cœur qui éclate
+  // part de là.
+  const cases = new Map<string, { x: number; y: number; w: number; h: number }>();
+  for (const [u, els] of tuiles) {
+    const visible = els.map(rectDe).find((r) => r.w > 0 && r.h > 0);
+    if (visible) cases.set(u, visible);
+  }
   const couleurs = new Map(plan.figures.map((f) => [f.username, `#${figureDe(f.avatar, f.username).couleur}`]));
   const regards = new Map<string, string>();
 
@@ -582,6 +708,9 @@ function peintreDe(racine: HTMLElement, plan: PlanDeTrappe, foule: Foule | undef
         boule.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -50%) scale(${p.s}) rotate(${p.rot}deg)`;
         boule.style.opacity = String(p.a);
         ecrire(boule, "data-eteinte", p.eteinte ? "" : null);
+        ecrire(boule, "data-sonnee", p.sonnee != null ? "" : null);
+        const gris = (p.gris ?? 0).toFixed(2);
+        if (boule.style.getPropertyValue("--gris") !== gris) boule.style.setProperty("--gris", gris);
         ecrire(boule, "data-peur", f.stress && t >= tAnnonce && t < verdict && (f.tChute === null || t < f.tChute) ? "" : null);
         ecrire(boule, "data-sueur", sueurA(f, t, plan) ? "" : null);
         ecrire(boule, "data-toi", toiA(f, t) ? "" : null);
@@ -620,6 +749,10 @@ function peintreDe(racine: HTMLElement, plan: PlanDeTrappe, foule: Foule | undef
         }
         ctx.globalAlpha = 1;
       }
+      if (ctx) peindreRetombee(ctx, p, f.maison, couleurs.get(f.username) ?? "#ffffff", dpr);
+      const perte = perteDeVieA(f, t);
+      const laCase = cases.get(f.username);
+      if (ctx && perte !== null && laCase) coeurQuiEclate(ctx, (laCase.x + laCase.w / 2) * dpr, (laCase.y + laCase.h / 2) * dpr, laCase.w * dpr, perte);
       const etat = tuileA(f, t);
       const vies = viesA(f, t);
       for (const tuile of tuiles.get(f.username) ?? []) {

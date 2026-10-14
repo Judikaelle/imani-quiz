@@ -2050,12 +2050,15 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   pointer-events: none;
   transition: opacity 300ms 250ms;
 }
+/* Le fond d'une trappe ouverte : la couleur des cases, en plus sombre — et
+   non plus un trou noir, qui faisait des taches dans l'écran (Tony,
+   14 octobre 2026). Assez sombre pour qu'on lise « ouverte » d'un coup d'œil. */
 .trappe-dalle[data-ouverte] {
-  background: radial-gradient(#000, #0a0414 75%);
+  background: radial-gradient(color-mix(in srgb, var(--card) 62%, #000), color-mix(in srgb, var(--card) 76%, #000) 75%);
   border-color: color-mix(in srgb, var(--foreground) 10%, transparent);
   box-shadow:
-    inset 0 -10px 18px #000,
-    inset 0 6px 10px #000;
+    inset 0 -10px 18px color-mix(in srgb, var(--card) 45%, #000),
+    inset 0 6px 10px color-mix(in srgb, var(--card) 45%, #000);
 }
 .trappe-dalle[data-ouverte] .trappe-dalle__texte,
 .trappe-dalle[data-ouverte] .trappe-compte {
@@ -2144,10 +2147,10 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(#000, #0a0414 75%);
+  background: radial-gradient(color-mix(in srgb, var(--card) 62%, #000), color-mix(in srgb, var(--card) 76%, #000) 75%);
   box-shadow:
-    inset 0 -8px 14px #000,
-    inset 0 5px 8px #000;
+    inset 0 -8px 14px color-mix(in srgb, var(--card) 45%, #000),
+    inset 0 5px 8px color-mix(in srgb, var(--card) 45%, #000);
   opacity: 0;
 }
 .trappe-vantail {
@@ -2364,6 +2367,64 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 }
 .trappe-boule[data-eteinte] {
   filter: grayscale(1) brightness(0.7);
+}
+
+/* Sonnée — sa dernière vie perdue au choc de la retombée (variante 5, Tony,
+   14 octobre 2026) : les yeux en croix (le groupe `figure-ko` du dessin),
+   trois étoiles qui tournent autour de la tête, et le gris qui monte par
+   `--gris`, que la trappe écrit à chaque image. */
+.trappe-boule[data-sonnee] {
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45)) grayscale(var(--gris, 0)) brightness(calc(1 - 0.3 * var(--gris, 0)));
+}
+.trappe-boule[data-sonnee] .figure-regard {
+  opacity: 0;
+}
+.trappe-boule[data-sonnee] .figure-ko {
+  display: inline;
+}
+.trappe-boule__etoiles {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 4%;
+  width: 0;
+  height: 0;
+  /* L'orbite vue de biais : une ellipse. Chaque étoile se redresse. */
+  transform: scaleY(0.35);
+  opacity: calc(1 - var(--gris, 0));
+  pointer-events: none;
+}
+.trappe-boule[data-sonnee] .trappe-boule__etoiles {
+  display: block;
+}
+.trappe-boule__etoiles i {
+  position: absolute;
+  left: calc(var(--trappe-d, 30px) * -0.15);
+  top: calc(var(--trappe-d, 30px) * -0.15);
+  width: calc(var(--trappe-d, 30px) * 0.3);
+  aspect-ratio: 1;
+  background: var(--candy-gold);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: trappe-orbite 0.9s linear infinite;
+}
+.trappe-boule__etoiles i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+.trappe-boule__etoiles i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+@keyframes trappe-orbite {
+  from {
+    transform: rotate(0turn) translateX(calc(var(--trappe-d, 30px) * 0.6)) rotate(0turn) scaleY(2.857);
+  }
+  to {
+    transform: rotate(1turn) translateX(calc(var(--trappe-d, 30px) * 0.6)) rotate(-1turn) scaleY(2.857);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trappe-boule__etoiles i {
+    animation: none;
+  }
 }
 .trappe-boule[data-peur] .trappe-boule__figure {
   animation: trappe-cligne 380ms steps(2) infinite;
@@ -2837,27 +2898,14 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   }
 }
 
-/* Les tuiles de dernière vie clignotent en rouge, dans les colonnes de la
-   question comme dans celles de la trappe. */
+/* Les tuiles de dernière vie : un liseré rouge, FIXE, dans les colonnes de
+   la question comme dans celles de la trappe. Elles clignotaient : distrayant
+   et peu joli, et une table où dix tuiles battent ne se lit plus (Tony,
+   14 octobre 2026). `!important` parce que la colonne pose sa bordure en
+   ligne, d'après les cœurs d'AVANT le tour : la trappe, qui retire un cœur en
+   cours de scène, doit pouvoir la rougir. */
 [data-derniere-vie] {
-  animation: royale-derniere-vie 1.1s steps(2, jump-none) infinite;
-}
-.royale-pose-figure[data-derniere-vie] {
-  animation:
-    royale-pose-figure var(--royale-arrivee-ms) var(--royale-ressort) both,
-    royale-derniere-vie 1.1s steps(2, jump-none) infinite;
-}
-.trappe-scene .royale-pose-figure[data-derniere-vie] {
-  animation: royale-derniere-vie 1.1s steps(2, jump-none) infinite;
-}
-@keyframes royale-derniere-vie {
-  from {
-    border-color: var(--candy-lose);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--candy-lose) 30%, transparent);
-  }
-  to {
-    border-color: color-mix(in srgb, var(--candy-lose) 30%, transparent);
-  }
+  border-color: color-mix(in srgb, var(--candy-lose) 55%, transparent) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2875,10 +2923,7 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   .trappe-piece[data-visible],
   .trappe-piece[data-visible] .trappe-piece__dedans,
   .trappe-generique[data-visible] div,
-  .trappe-calque .trappe-panne[data-visible],
-  [data-derniere-vie],
-  .royale-pose-figure[data-derniere-vie],
-  .trappe-scene .royale-pose-figure[data-derniere-vie] {
+  .trappe-calque .trappe-panne[data-visible] {
     animation: none;
   }
   .trappe-annonce,
@@ -3224,13 +3269,33 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   transform: translate(var(--regard-x, 0px), var(--regard-y, 0px));
   transition: transform 0.25s ease-out;
 }
+/* Les yeux en croix de la figure sonnée : cachés partout ailleurs. */
+.figure-ko {
+  display: none;
+}
 .figure-svg--vivante .figure-yeux {
   transform-box: fill-box;
   transform-origin: center;
-  animation: figure-cligne 4.6s infinite;
+  /* Le regard se promène par `translate`, qui se compose avec le clignement
+     (`transform`) et avec le regard que la trappe dirige (`.figure-regard`). */
+  animation:
+    figure-cligne 4.6s infinite,
+    figure-promene 7.4s ease-in-out infinite;
+  animation-delay: var(--vie-decalage, 0s);
 }
+/* L'idle : trois mouvements de durées premières entre elles, sur trois
+   propriétés séparées (`scale`, `rotate`, `translate`) qui s'additionnent au
+   lieu de s'écraser — elle respire, se balance, et de temps en temps fait un
+   petit saut sur place. Les cycles ne retombent ensemble que toutes les
+   quelques minutes : la figure n'a jamais l'air de tourner en boucle. */
 .figure-svg--vivante .figure-bouge {
-  animation: figure-flotte 2.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation:
+    figure-respire 2.8s ease-in-out infinite,
+    figure-balance 5.3s ease-in-out infinite,
+    figure-sautille 7.3s ease-out infinite;
+  animation-delay: var(--vie-decalage, 0s);
 }
 .figure-svg--vivante .figure-sol {
   transform-box: fill-box;
@@ -3252,13 +3317,59 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
     transform: scaleY(0.1);
   }
 }
-@keyframes figure-flotte {
+@keyframes figure-respire {
   0%,
   100% {
-    transform: translateY(0);
+    scale: 1 1;
   }
   50% {
-    transform: translateY(-3px);
+    scale: 0.96 1.05;
+  }
+}
+@keyframes figure-balance {
+  0%,
+  100% {
+    rotate: -3deg;
+  }
+  50% {
+    rotate: 3deg;
+  }
+}
+@keyframes figure-sautille {
+  0%,
+  86%,
+  100% {
+    translate: 0 0;
+  }
+  89% {
+    translate: 0 2px;
+  }
+  92% {
+    translate: 0 -11px;
+  }
+  95% {
+    translate: 0 0;
+  }
+  97% {
+    translate: 0 1px;
+  }
+}
+@keyframes figure-promene {
+  0%,
+  30%,
+  100% {
+    translate: 0 0;
+  }
+  36%,
+  52% {
+    translate: 2.5px 0;
+  }
+  58%,
+  78% {
+    translate: -2.5px 1px;
+  }
+  84% {
+    translate: 0 0;
   }
 }
 @keyframes figure-sol {

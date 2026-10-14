@@ -1,8 +1,8 @@
 "use client";
 
-import { useId, useMemo } from "react";
+import { type CSSProperties, useId, useMemo } from "react";
 import { type Cadrage, svgDeFigure } from "@/lib/figure/dessin";
-import { decrireFigure, type Figure, figureDe } from "@/lib/figure/figure";
+import { decalageDeVie, decrireFigure, type Figure, figureDe } from "@/lib/figure/figure";
 
 /**
  * Une figure, à la taille de sa boîte : `className` la donne (`size-10`,
@@ -22,6 +22,7 @@ export function FigureSvg({
   label,
   vivante = false,
   ombre = false,
+  decalage = 0,
 }: {
   figure: Figure;
   className?: string;
@@ -30,6 +31,8 @@ export function FigureSvg({
   label?: string | true;
   vivante?: boolean;
   ombre?: boolean;
+  /** En secondes : où en sont ses animations quand elle est vivante — voir `decalageDeVie`. */
+  decalage?: number;
 }) {
   const id = useId();
   const svg = useMemo(
@@ -43,7 +46,8 @@ export function FigureSvg({
       }),
     [figure, id, cadrage, vivante, ombre, label],
   );
-  return <span className={`figure ${className}`} data-figure-svg="" dangerouslySetInnerHTML={{ __html: svg }} />;
+  const style = decalage ? ({ "--vie-decalage": `-${decalage.toFixed(2)}s` } as CSSProperties) : undefined;
+  return <span className={`figure ${className}`} style={style} data-figure-svg="" dangerouslySetInnerHTML={{ __html: svg }} />;
 }
 
 /**
@@ -56,13 +60,21 @@ export function FigureDuJoueur({
   className,
   cadrage,
   label,
+  vivante = false,
 }: {
   avatar: string | null | undefined;
   joueur: string;
   className?: string;
   cadrage?: Cadrage;
   label?: string | true;
+  /**
+   * Vivante pendant une question : elle respire, cligne et regarde ailleurs,
+   * chacune à son heure — une table figée avait l'air d'attendre un bug.
+   */
+  vivante?: boolean;
 }) {
   const figure = useMemo(() => figureDe(avatar, joueur), [avatar, joueur]);
-  return <FigureSvg figure={figure} className={className} cadrage={cadrage} label={label} />;
+  return (
+    <FigureSvg figure={figure} className={className} cadrage={cadrage} label={label} vivante={vivante} decalage={vivante ? decalageDeVie(joueur) : 0} />
+  );
 }
