@@ -329,12 +329,14 @@ export const TEMPS_DE_SORTIE_MS = 1_000;
  * Le temps que la bonne réponse reste à l'écran, entre la fin d'une question et
  * la suivante.
  *
- * DIX-HUIT SECONDES, CELLES DE LA TRAPPE (lib/multi/trappe.ts, octobre 2026) :
- * chaque figure sort de sa colonne et rejoue sa sélection (3,6 s pour la
- * question entière), l'annonce, les trappes des mauvaises réponses qui
- * s'ouvrent l'une après l'autre et les chutes, le vert, puis le mot de la fin
- * dit par une personne qui a eu juste — l'information complémentaire (4 s),
- * puis l'astuce (3,2 s) —, et le retour dans les colonnes. C'est la durée
+ * VINGT-CINQ SECONDES ET DEUX DIXIÈMES, CELLES DE LA TRAPPE (lib/multi/trappe.ts,
+ * octobre 2026) : chaque figure sort de sa colonne et rejoue sa sélection
+ * (3,6 s pour la question entière), l'annonce, les trappes des mauvaises
+ * réponses qui s'ouvrent l'une après l'autre et les chutes, le vert, puis le
+ * mot de la fin dit par une personne qui a eu juste — l'information
+ * complémentaire (8 s), puis l'astuce (6,4 s) —, et le retour dans les
+ * colonnes. Dix-huit jusqu'au 14 octobre 2026, quand les deux mots ont pris
+ * deux fois plus de temps pour se lire (Pierre). C'est la durée
  * d'une question sans feinte ni ruée : `dureeDeRevelation` y ajoute la
  * leur. Un test de
  * trappe.test.ts garde que la plus longue des scènes — cinquante figures,
@@ -356,7 +358,7 @@ export const TEMPS_DE_SORTIE_MS = 1_000;
  * le serveur réserve ici n'est donc pas une fenêtre mais un BUDGET — la place
  * pour qu'elle tienne entière chez qui la reçoit à l'heure.
  */
-export const DUREE_DE_REVELATION_MS = 18_000;
+export const DUREE_DE_REVELATION_MS = 25_200;
 
 /**
  * Les feintes de l'annonce : « Et la bonne réponse est… », puis le jeu fait

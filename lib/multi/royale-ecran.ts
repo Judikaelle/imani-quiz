@@ -99,7 +99,14 @@ export function urlDeRoyale(partieId: string, tour: number | null, echecs: numbe
 }
 
 /**
- * La forme des tuiles de figure, pour ce nombre de personnes ENCORE EN LICE.
+ * La forme des tuiles de figure, pour ce nombre de personnes À TABLE.
+ *
+ * ENCORE EN LICE jusqu'au 14 octobre 2026 : les éliminées quittaient alors les
+ * colonnes. Elles y gardent leur case désormais (components/royale/
+ * colonnes-de-royale.tsx), et le palier compte donc les cases — sans quoi
+ * une table de trente, dont dix encore debout, poserait trente portraits.
+ * Les figures ne grandissent plus qu'au départ de quelqu'un. Ce qui suit
+ * reste vrai, en lisant « à table » pour « survivants ».
  *
  * Elle suit les survivants et non le plafond, et c'est tout le propos : la
  * sous-grille comptait deux ou trois colonnes FIXES quel que soit le monde
@@ -125,8 +132,8 @@ export function urlDeRoyale(partieId: string, tour: number | null, echecs: numbe
  */
 export type PalierDeRoyale = "portrait" | "carte" | "pastille";
 
-export function palierDeRoyale(enLice: number): PalierDeRoyale {
-  const n = Math.max(0, Math.trunc(enLice));
+export function palierDeRoyale(aTable: number): PalierDeRoyale {
+  const n = Math.max(0, Math.trunc(aTable));
   if (n <= 12) return "portrait";
   if (n <= 28) return "carte";
   return "pastille";
@@ -575,6 +582,12 @@ export interface TableDeRoyale {
   grille: LigneDeGrilleRoyale[];
   /** Combien entrent dans la question affichée. */
   enLice: number;
+  /**
+   * Combien ont une case dans les colonnes : en lice ET éliminées, qui gardent
+   * la leur depuis le 14 octobre 2026. Seul un départ en sort. C'est ce que lit
+   * `palierDeRoyale` : la taille des tuiles suit le nombre de tuiles.
+   */
+  aTable: number;
   /** Mes vies, telles que la source les connaît. */
   mesVies: number;
 }
@@ -604,6 +617,7 @@ export function tableDeRoyale(
   return {
     grille,
     enLice: grille.filter((l) => !l.abandonne && !l.spectateur && !l.elimineIci).length,
+    aTable: grille.filter((l) => !l.abandonne).length,
     mesVies,
   };
 }

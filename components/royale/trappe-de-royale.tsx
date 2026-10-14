@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { reducedMotion } from "@/components/quiz/use-count-up";
 import { AstuceEnValeur } from "@/components/quiz/astuce-en-valeur";
+import { ExplicationSaillante } from "@/components/quiz/explication-saillante";
 import { FigureDuJoueur } from "@/components/figure/figure";
 import { ColonnesDeRoyale } from "@/components/royale/colonnes-de-royale";
 import { JaugeDeRoyale } from "@/components/royale/jauge-de-royale";
@@ -334,7 +335,12 @@ export function TrappeDeRoyale({
         {resolution.motDeLaFin?.info && (
           <div className="trappe-mot__bulle" data-trappe-bulle-mot="info">
             <small>Le savais-tu ?</small>
-            <p>{resolution.motDeLaFin.info}</p>
+            {/* Les mots qui portent le fait, en gras — comme dans
+                l'Entraînement et « Mes erreurs » : la bulle se lit d'un coup
+                d'œil, au milieu d'une scène qui bouge. */}
+            <p>
+              <ExplicationSaillante texte={resolution.motDeLaFin.info} />
+            </p>
           </div>
         )}
         {resolution.motDeLaFin?.astuce && (

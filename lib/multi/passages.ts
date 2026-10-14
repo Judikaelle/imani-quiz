@@ -1,13 +1,15 @@
 /**
  * Les passages d'écran du Battle Royale, hors React.
  *
- * Deux instants changent d'écran à chaque question, et un volet jaune couvre
- * chacun :
+ * Deux instants changent d'écran à chaque question :
  *
- * 1. **L'entrée** — la fin du chrono, vers la bonne réponse : le volet
- *    VERTICAL. Son instant n'est pas connu au milliseconde : l'écran change à
- *    l'arrivée de la charge de charnière. Le volet se ferme, TIENT FERMÉ
- *    jusqu'à l'arrivée, et c'est sa réouverture qui lance la révélation.
+ * 1. **L'entrée** — la fin du chrono, vers la bonne réponse. Son instant
+ *    n'est pas connu au milliseconde : l'écran change à l'arrivée de la charge
+ *    de charnière. UN VOLET JAUNE VERTICAL LA COUVRAIT, retiré le 14 octobre
+ *    2026 à la demande de Pierre : la question reste figée à l'écran jusqu'à
+ *    la charge, et la trappe part à son arrivée. Le volet garde son profil,
+ *    réduit à zéro (`VOLET_D_ENTREE`), et l'écran ne le peint plus : la
+ *    mécanique qui attend la charge — bascule, tenue, abandon — est la même.
  * 2. **La sortie** — la fin de la trappe, vers la question suivante : le
  *    volet HORIZONTAL. Son instant est CONNU (la même horloge date la question
  *    suivante) : le volet se joue entier AVANT lui, et finit de se rouvrir à
@@ -21,7 +23,8 @@
  * Pierre). Les Options proposaient un voile, un rideau, un travelling — et un
  * iris, retiré le matin même — habillés du mot « Royale ». Il reste le volet
  * vertical vers la réponse et l'horizontal vers la question suivante : on
- * sait, au sens du volet, où l'on va.
+ * sait, au sens du volet, où l'on va. Il ne reste que l'horizontal depuis le
+ * 14 octobre 2026 : le vertical est retiré, voir plus haut.
  *
  * PLUS COURTS AUSSI : une seconde chacun, contre 1,6 s. Et le volet d'entrée
  * ne part plus au chrono pour tenir fermé jusqu'à la charge — jusqu'à 2,7 s
@@ -43,8 +46,13 @@ export interface ProfilDePassage {
   ouvreMs: number;
 }
 
-/** Le volet vertical, vers la bonne réponse : il monte du bas, tient, repart par le haut. */
-export const VOLET_D_ENTREE: ProfilDePassage = { fermeMs: 380, tientMs: 200, ouvreMs: 420 };
+/**
+ * L'entrée, vers la bonne réponse : plus de volet (14 octobre 2026). Il
+ * montait du bas, tenait, repartait par le haut — une seconde jaune entre la
+ * question et la trappe, que Pierre a demandé de retirer. À zéro, le passage
+ * bascule à l'arrivée de la charge, et la révélation part à cet instant.
+ */
+export const VOLET_D_ENTREE: ProfilDePassage = { fermeMs: 0, tientMs: 0, ouvreMs: 0 };
 
 /** Le volet horizontal, vers la question suivante : il entre par la gauche, tient, sort par la droite. */
 export const VOLET_DE_SORTIE: ProfilDePassage = { fermeMs: 380, tientMs: 200, ouvreMs: 420 };
