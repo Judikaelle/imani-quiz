@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.57.17",
+    date: "2026-10-14",
+    heure: "12:45",
+    pousseur: "Pierre",
+    title: "Le lot 40 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 questions signalées par Hyphe passent en vérifiées, le lot 40, chacune avec deux sources.** La relecture automatique de Hyphe les avait signalées&nbsp;: les mots de leur réponse manquaient à l’article cité. Pour 36, l’article le disait autrement&nbsp;; pour 11, il ne le disait pas, et 3 n’existaient plus&nbsp;: la source a changé. Onze portaient en plus une erreur de fond&nbsp;: Eddington observait l’éclipse de 1919 depuis Príncipe, pas Sao Tomé&nbsp;; les deux trous noirs de 2015 pesaient 65 masses solaires, pas 62&nbsp;; «&nbsp;endotherme&nbsp;» n’est pas un synonyme d’«&nbsp;homéotherme&nbsp;»&nbsp;; le tableau de Bruxelles n’est sans doute qu’une copie de Bruegel. Cinq questions en double, ou qui en soufflaient une autre, changent de sujet&nbsp;: les Pachtounes de Barth, la loi de Dalton, le suicide fataliste, Kapitsa, les admissions de Berkeley en 1973. Les astuces restent des crochets&nbsp;: «&nbsp;«&nbsp;Dites 33&nbsp;!&nbsp;»&nbsp;: comme si le médecin qui palpe ton dos comptait tes vertèbres&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 40 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; sept y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. Cinq doutes des lots 14 à 39 se lèvent ou se resserrent, la question signalée qui les causait étant corrigée.",
+      },
+    ],
+  },
+  {
     version: "0.57.16",
     date: "2026-10-14",
     heure: "10:22",
