@@ -690,7 +690,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "45030209-abcb-47c9-9793-cee1ecc6b735", // n° 39
     categorie: "a-trancher",
-    motif: "Deux questions nomment Colin Turnbull et donnent la réponse de celle-ci : ba7ca0b4, encore à vérifier, doublon partiel (son livre sur les Mbuti), et ff3256d8 (« The Mountain People »). Que garder ?",
+    motif: "Une question encore à vérifier (ba7ca0b4…, son livre sur les Mbuti) nomme Colin Turnbull et donne la réponse de celle-ci : doublon partiel. Que garder ?",
   },
   {
     question: "454e7108-b702-4cdb-b509-63e420366e7c", // n° 41
@@ -1437,11 +1437,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Record de 18 tournois majeurs (Jack Nicklaus), toujours debout en octobre 2026 face aux 15 de Tiger Woods, en activité : à revoir après chaque saison.",
   },
   {
-    question: "97d411f4-d0c1-49e1-a97c-497add6aac14", // n° 30
-    categorie: "a-trancher",
-    motif: "Une question signalée (9607ca7f…, les studios de Super Smash Bros. Ultimate) nomme la réponse de celle-ci.",
-  },
-  {
     question: "984ca2cc-d1f4-46a3-8bc3-3c1851ef1942", // n° 35
     categorie: "date",
     motif: "Ventes de Red Dead Redemption II (environ 87 millions à l'été 2026, selon Take-Two) : chiffre à revoir à chaque rapport de l'éditeur.",
@@ -1557,7 +1552,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "a2aa298f-2827-49c0-a90f-7cdfd2c086c2", // n° 3
     categorie: "a-trancher",
-    motif: "Déplacée sur la comptabilité mentale pour ne plus doubler à l'envers la n° 48 du lot 22 (Cass Sunstein et « Nudge ») ; une question signalée (dffe3119…, l'effet de dotation) nomme aussi Thaler.",
+    motif: "Déplacée sur la comptabilité mentale pour ne plus doubler à l'envers la n° 48 du lot 22 (Cass Sunstein et « Nudge »). À garder ou à rendre ?",
   },
   {
     question: "a2acb4be-4c3d-4856-b13a-e92cd7e8420c", // n° 4
@@ -1583,11 +1578,6 @@ export const DOUTES: readonly Doute[] = [
     question: "a38cf7a5-2a13-4e0d-884e-8951f2224a2f", // n° 16
     categorie: "a-trancher",
     motif: "Déplacée sur la sensible : corrigée, elle doublait la n° 43 du lot 20 (le degré de l'accord de dominante). À garder ou à rendre ?",
-  },
-  {
-    question: "a52adb42-8e9c-42fd-8387-26c01a649a31", // n° 33
-    categorie: "a-trancher",
-    motif: "Reformulée sur l'« intellectuel organique » : une question signalée (86bf0023…, l'hégémonie culturelle « développée par Antonio Gramsci ») nomme la réponse de celle-ci.",
   },
   {
     question: "a54f5c95-4cf8-4997-9df7-0e296b474d26", // n° 37
@@ -1670,6 +1660,62 @@ export const DOUTES: readonly Doute[] = [
     question: "7323f983-748a-4533-ad6e-797ab8d3008a", // n° 48
     categorie: "a-trancher",
     motif: "Déplacée sur les admissions de Berkeley en 1973 : elle doublait à l'envers la n° 37 du lot 14 (le paradoxe de Simpson). À garder ou à rendre ?",
+  },
+  // Lot 41
+  {
+    question: "9b8f3bd8-255c-4605-b8f4-7fd20c35e73d", // n° 8
+    categorie: "a-trancher",
+    motif: "Déplacée sur Geiger et Marsden : l'énoncé d'avant doublait à l'envers une question vérifiée (005b2d30…, Rutherford et la feuille d'or). À garder ou à rendre ?",
+  },
+  {
+    question: "a4dac37c-8f01-4886-9ec4-26621e0774ce", // n° 9
+    categorie: "date",
+    motif: "Record du monde du lancer du marteau de Youri Sedykh (86,74 m, 1986), toujours debout le 7 septembre 2026 selon World Athletics.",
+  },
+  {
+    question: "bc55b39d-848c-4f10-a1d6-c01fa7e5f323", // n° 20
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (f5ee28ee…, Carl Anderson et le positron, « antiparticule de l'électron ») souffle la réponse de celle-ci.",
+  },
+  {
+    question: "bd0a98ec-03c2-4d68-aa47-46008ccc272b", // n° 21
+    categorie: "a-trancher",
+    motif: "Déplacée sur la piézoélectricité du quartz : la réponse d'avant, une phrase, se repérait à sa forme, et « par ultrasons » écartait les pièges. À garder ou à rendre ?",
+  },
+  {
+    question: "ca35a0a8-02ed-4e18-9211-338dbec70170", // n° 25
+    categorie: "a-trancher",
+    motif: "Corrigée : le « cattle complex » est de Melville Herskovits (1926), pas d'Evans-Pritchard ; la question porte désormais sur Herskovits. À garder ou à rendre ?",
+  },
+  {
+    question: "cf1af805-9431-4d60-b93f-0a2551638e4c", // n° 27
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (aedfc637…, la dynastie qui fit bâtir les pyramides de Gizeh) donne la réponse de celle-ci.",
+  },
+  {
+    question: "cf34260d-58de-4926-ba3f-772180b8cd68", // n° 28
+    categorie: "a-trancher",
+    motif: "Deux questions encore à vérifier (ca3f43f3…, 9c69a576…, Victor Turner) donnent la réponse de celle-ci : la « liminarité », la phase « liminale ».",
+  },
+  {
+    question: "daacd32f-488e-4a6d-9ac0-67735aae32f8", // n° 29
+    categorie: "date",
+    motif: "Plus grand nombre premier connu (2^136 279 841 − 1, octobre 2024), toujours en tête le 14 octobre 2026 selon GIMPS.",
+  },
+  {
+    question: "e9ead7c2-182b-47ca-b54a-8adc434a0113", // n° 36
+    categorie: "a-trancher",
+    motif: "L'énoncé nomme CRISPR, réponse d'une question encore à vérifier (ee7baa58…, le Nobel de chimie 2020) : inévitable ici.",
+  },
+  {
+    question: "f503595e-db4f-4f54-8caf-474af01c97d7", // n° 39
+    categorie: "a-trancher",
+    motif: "Déplacée sur l'ampholyte : elle doublait mot pour mot la n° 38 de ce lot (la neutralisation). À garder ou à rendre ?",
+  },
+  {
+    question: "faef66b2-fb97-4183-8b2d-3f272a11b79e", // n° 44
+    categorie: "a-trancher",
+    motif: "Déplacée sur le tampon épisodique : sa réponse contenait celle d'une question vérifiée (23132890…, la boucle phonologique). À garder ou à rendre ?",
   },
 ];
 
