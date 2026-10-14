@@ -172,7 +172,11 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "changement",
-        text: "**La trappe s’allège**&nbsp;: plus de lettres A, B, C, D devant les propositions, une trappe ouverte prend la couleur des cases en plus sombre au lieu du noir, et l’orateur du mot de la fin ne sautille plus pendant qu’il parle.",
+        text: "**La trappe s’allège**&nbsp;: plus de lettres A, B, C, D devant les propositions, une trappe ouverte prend la couleur des cases en plus sombre au lieu du noir, et l’orateur du mot de la fin ne sautille plus pendant qu’il parle. **Les trappes se referment** quand les figures regagnent leurs colonnes, prêtes pour la question suivante.",
+      },
+      {
+        kind: "changement",
+        text: "**Un projecteur sur ta figure**, à la place du cercle blanc&nbsp;: un faisceau chaud la suit sur le terrain, avec une flaque de lumière à ses pieds, et s’éteint si elle tombe. Le cercle doré des manettes disparaît aussi&nbsp;: elles se reconnaissent à leurs sauts de case en case.",
       },
       {
         kind: "correctif",

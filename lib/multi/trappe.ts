@@ -122,6 +122,8 @@ export const RETOUR_MS = 700;
  */
 const PAUSE_AVANT_RETOMBEE_MS = 250;
 export const RETOMBEE_MS = 550;
+/** Les battants qui reviennent, en fin de scène. */
+export const FERMETURE_MS = 450;
 /** Quand le silence commence à retomber du ciel, au début de la scène. */
 const PUNITION_DU_SILENCE_MS = 250;
 /** L'écrasement sur la case, avant que la tuile ne reprenne la figure. */
@@ -1127,6 +1129,20 @@ export function viesA(f: FigureDeTrappe, t: number): number {
   return f.tAtterrit !== null && t >= f.tAtterrit ? f.viesApres : f.viesAvant;
 }
 
+/**
+ * Le projecteur sur MA figure, de 0 à 1 : il remplace le cercle blanc pour la
+ * retrouver dans la foule (Tony, 14 octobre 2026). Il s'allume quand elle
+ * quitte sa colonne, la suit sur le terrain, s'éteint quand elle tombe, et
+ * s'estompe quand elle rentre.
+ */
+export function projecteurA(f: FigureDeTrappe, t: number): number {
+  if (!f.moi || t < f.tSortie) return 0;
+  if (f.tChute !== null && t >= f.tChute) return 0;
+  const allume = Math.min(1, (t - f.tSortie) / 400);
+  if (f.tRetour !== null && t >= f.tRetour) return allume * Math.max(0, 1 - (t - f.tRetour) / RETOUR_MS);
+  return allume;
+}
+
 /** Où en est le cœur qui éclate au-dessus de sa case, de 0 (le choc) à 1 — ou null : pas de vie perdue à cet instant. */
 export function perteDeVieA(f: FigureDeTrappe, t: number): number | null {
   if (f.tAtterrit === null) return null;
@@ -1165,6 +1181,8 @@ export function toiA(f: FigureDeTrappe, t: number): boolean {
 /** Ce que montre chaque case à l'instant t : sa trappe, et ce que les feintes et la ruée lui font. */
 export interface EtatDeCase {
   ouverte: boolean;
+  /** Elle vient de se refermer : les battants reviennent, au retour dans les colonnes. */
+  refermee: boolean;
   tremble: boolean;
   verte: boolean;
   clac: boolean;
@@ -1175,14 +1193,17 @@ export interface EtatDeCase {
 }
 
 export function casesA(plan: PlanDeTrappe, t: number): EtatDeCase[] {
-  const { trappes, verdict, feinte: tf, ruee } = plan.temps;
+  const { trappes, verdict, feinte: tf, ruee, retour } = plan.temps;
   const F = tf?.de ?? 0;
   const quoi = plan.feinte?.quoi;
   return plan.cases.map((c, i) => {
     const o = c.ouverture;
     const enRuee = ruee !== null && o !== null && t >= ruee.de && t < o;
     return {
-      ouverte: o !== null && t >= o,
+      // Les trappes se referment quand les figures regagnent leurs colonnes :
+      // l'écran est prêt pour la question suivante (Tony, 14 octobre 2026).
+      ouverte: o !== null && t >= o && t < retour,
+      refermee: o !== null && t >= retour && t < retour + FERMETURE_MS,
       tremble: !c.juste && o !== null && t < o && (t >= o - 500 || (t >= trappes - 600 && !enRuee) || enRuee),
       verte: c.juste && t >= verdict,
       clac: o !== null && c.effectif > 0 && t >= o + 60 && t < o + 760,

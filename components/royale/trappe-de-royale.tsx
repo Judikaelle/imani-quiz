@@ -27,6 +27,7 @@ import {
   type PlanDeTrappe,
   perteDeVieA,
   placesDeFoule,
+  projecteurA,
   type Pose,
   planDeTrappe,
   poseA,
@@ -515,6 +516,36 @@ function peindreRetombee(ctx: CanvasRenderingContext2D, pose: Pose, maison: Ancr
 }
 
 /**
+ * Le projecteur sur ma figure : un faisceau chaud tombe d'au-dessus d'elle, et
+ * une flaque de lumière respire à ses pieds. Il remplace le cercle blanc
+ * (Tony, 14 octobre 2026). Peint sous les figures, sur la toile des traînées.
+ */
+function peindreProjecteur(ctx: CanvasRenderingContext2D, pose: Pose, D: number, intensite: number, t: number, dpr: number): void {
+  const x = pose.x * dpr;
+  const r = (D * pose.s * dpr) / 2;
+  const pieds = pose.y * dpr + r * 0.9;
+  const haut = pieds - r * 7;
+  const souffle = 0.85 + 0.15 * Math.sin(t / 400);
+  const faisceau = ctx.createLinearGradient(x, haut, x, pieds);
+  faisceau.addColorStop(0, "rgba(255, 240, 190, 0)");
+  faisceau.addColorStop(1, `rgba(255, 240, 190, ${0.4 * intensite * souffle})`);
+  ctx.fillStyle = faisceau;
+  ctx.beginPath();
+  ctx.moveTo(x - r * 0.45, haut);
+  ctx.lineTo(x + r * 0.45, haut);
+  ctx.lineTo(x + r * 1.9, pieds);
+  ctx.lineTo(x - r * 1.9, pieds);
+  ctx.closePath();
+  ctx.fill();
+  ctx.globalAlpha = 0.5 * intensite * souffle;
+  ctx.fillStyle = "rgb(255, 240, 190)";
+  ctx.beginPath();
+  ctx.ellipse(x, pieds, r * 1.8, r * 0.5, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+}
+
+/**
  * La vie perdue, en grand : un cœur jaillit au-dessus de la case, tremble, se
  * fend et part en grains, avec un « −1 » — la variante « Le cœur éclate » du
  * labo de la trappe (Tony, 14 octobre 2026). `x`, `y` : le centre de la case ;
@@ -704,6 +735,8 @@ function peintreDe(racine: HTMLElement, plan: PlanDeTrappe, foule: Foule | undef
     for (const f of plan.figures) {
       const boule = boules.get(f.username);
       const p = poseA(f, t, plan, foule);
+      const lumiere = projecteurA(f, t);
+      if (ctx && lumiere > 0 && p.a > 0) peindreProjecteur(ctx, p, D, lumiere, t, dpr);
       if (boule) {
         boule.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -50%) scale(${p.s}) rotate(${p.rot}deg)`;
         boule.style.opacity = String(p.a);
@@ -775,6 +808,7 @@ function peintreDe(racine: HTMLElement, plan: PlanDeTrappe, foule: Foule | undef
     casesA(plan, t).forEach((c, i) => {
       const dalle = dalles[i];
       ecrire(dalle, "data-ouverte", c.ouverte ? "" : null);
+      ecrire(dalle, "data-refermee", c.refermee ? "" : null);
       ecrire(dalle, "data-tremble", c.tremble ? "" : null);
       ecrire(dalle, "data-verte", c.verte ? "" : null);
       ecrire(dalle, "data-clac", c.clac ? "" : null);
