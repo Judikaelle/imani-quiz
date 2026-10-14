@@ -19,6 +19,7 @@ import {
   INFO_MS,
   PERTE_DE_VIE_MS,
   perteDeVieA,
+  projecteurA,
   MOT_SEUL_MS,
   motDeLaFin,
   planDeTrappe as planSur,
@@ -612,6 +613,27 @@ describe("la retombée du ciel", () => {
     assert.ok(milieu !== null && milieu > 0.4 && milieu < 0.6, `pas de cœur qui éclate : ${milieu}`);
     assert.equal(perteDeVieA(f, f.tAtterrit! + PERTE_DE_VIE_MS + 1), null);
     assert.equal(perteDeVieA(fig("moi"), 100_000), null);
+  });
+
+  it("les trappes se referment quand les figures regagnent leurs colonnes, pour la question suivante", () => {
+    const ouverte = plan.cases.findIndex((c) => c.ouverture !== null);
+    assert.ok(ouverte >= 0);
+    assert.equal(casesA(plan, plan.temps.retour - 1)[ouverte].ouverte, true);
+    const apres = casesA(plan, plan.temps.retour + 10)[ouverte];
+    assert.equal(apres.ouverte, false, "la trappe reste ouverte à la fin");
+    assert.equal(apres.refermee, true, "elle ne se referme pas, elle disparaît");
+    assert.equal(casesA(plan, plan.temps.fin)[ouverte].ouverte, false);
+  });
+
+  it("le projecteur suit ma figure sur le terrain, et s'éteint quand elle tombe", () => {
+    const tombe = planDeTrappe(entree([sort("moi", "Jupiter", 2), sort("b1", "Saturne", 2)]));
+    const moi = tombe.figures.find((f) => f.moi)!;
+    const autre = tombe.figures.find((f) => !f.moi)!;
+    const pendant = moi.etapes.at(-1)!.t + 200;
+    assert.ok(projecteurA(moi, pendant) > 0.9, `pas de projecteur sur moi : ${projecteurA(moi, pendant)}`);
+    assert.equal(projecteurA(autre, pendant), 0, "le projecteur éclaire une autre figure");
+    assert.equal(projecteurA(moi, moi.tChute! + 1), 0, "il éclaire encore ma chute");
+    assert.equal(projecteurA(moi, 0), 0, "il éclaire ma figure encore dans sa colonne");
   });
 
   it("une réponse juste ne retombe pas", () => {
