@@ -16,7 +16,7 @@ import { arbitrerPartie, miserMulti, repondreMulti } from "./jeu";
 import { MULTI_MAX_JOUEURS, plafondDe } from "./regles";
 import { dureeDuBalayage, REPLI_D_ARBITRAGE_ROYALE_MS, TOLERANCE_D_ARRIVEE_MS } from "./royale";
 import { MAX_PAS_DE_TRAJET } from "./trajet";
-import { creerPartie, lancerPartie, membreDe, quitterPartie, rejoindreDernierePartie, rejoindrePartie } from "./salle";
+import { creerPartie, lancerPartie, membreDe, modifierReglagesPartie, quitterPartie, rejoindreDernierePartie, rejoindrePartie } from "./salle";
 
 /**
  * Le salon et le jeu d'une partie à plusieurs, contre une vraie base.
@@ -1193,5 +1193,54 @@ describe("le relevé d'une partie", () => {
     const lu = await etatDePartiePourLecteur(id, HOTE);
     assert.equal(lu.quoi, "etat");
     if (lu.quoi === "etat") assert.equal(lu.etat.currentIndex, 1, "l'état lu est celui d'avant l'arbitrage");
+  });
+});
+
+/**
+ * L'hôte retouche les réglages au salon (14 octobre 2026) : changer d'avis
+ * demandait de fermer le salon et d'en recréer un sous un autre code.
+ */
+describe("modifierReglagesPartie — les réglages retouchés au salon", () => {
+  it("change le nombre de questions et le temps, en tirant à nouveau", async () => {
+    const { id } = await creerPartie(HOTE, { count: 3, timerSeconds: 15 });
+    await modifierReglagesPartie(id, HOTE, { count: 5, timerSeconds: 20 });
+    const p = await lirePartie(id);
+    assert.equal(p.questionIds.length, 5);
+    assert.equal(p.timerSeconds, 20);
+  });
+
+  it("borne ce qu'on lui envoie, comme la création", async () => {
+    const { id } = await creerPartie(HOTE, { count: 3 });
+    await modifierReglagesPartie(id, HOTE, { count: 9999, timerSeconds: 0 });
+    const p = await lirePartie(id);
+    assert.equal(p.questionIds.length <= BORNES.questions.max, true);
+    assert.equal(p.timerSeconds, BORNES.chrono.min);
+  });
+
+  it("n'écoute que l'hôte", async () => {
+    const { id, code } = await creerPartie(HOTE, { count: 3, timerSeconds: 15 });
+    await rejoindrePartie(code, INVITE);
+    await modifierReglagesPartie(id, INVITE, { timerSeconds: 30 });
+    assert.equal((await lirePartie(id)).timerSeconds, 15);
+  });
+
+  it("ne touche plus à une partie lancée", async () => {
+    const { id } = await partieLancee();
+    const avant = await lirePartie(id);
+    await modifierReglagesPartie(id, HOTE, { count: 5, timerSeconds: 30 });
+    const apres = await lirePartie(id);
+    assert.deepEqual(apres.questionIds, avant.questionIds);
+    assert.equal(apres.timerSeconds, avant.timerSeconds);
+  });
+
+  it("en royale, redistribue les vies à toute la table — et ne touche pas aux questions", async () => {
+    const { id } = await creerPartie(HOTE, { count: 3, mode: "royale", bots: 2, viesInitiales: 3 });
+    const avant = await lirePartie(id);
+    await modifierReglagesPartie(id, HOTE, { viesInitiales: 5, count: 10 });
+    const apres = await lirePartie(id);
+    assert.equal(apres.viesInitiales, 5);
+    assert.deepEqual(apres.questionIds, avant.questionIds);
+    const vies = (await db.select().from(partieJoueur).where(eq(partieJoueur.partieId, id)).all()).map((j) => j.vies);
+    assert.deepEqual(vies, [5, 5, 5]);
   });
 });

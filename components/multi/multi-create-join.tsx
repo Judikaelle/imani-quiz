@@ -9,14 +9,15 @@ import { MatieresPicker } from "@/components/quiz/matieres-picker";
 import { IconeMulti, PorteDeJeu } from "@/components/quiz/portes-de-jeu";
 import { RangeeDeReglages, Reglage } from "@/components/quiz/reglages-en-rangee";
 import { MATCH_ROUND_COUNTS, roundsToWin } from "@/lib/multi/match-format";
+import { CRANS } from "@/lib/multi/reglages-du-salon";
 import { MULTI_MAX_JOUEURS } from "@/lib/multi/regles";
 import { NAV_FORWARD } from "@/lib/nav/transition";
 import { libelleDesMatieres } from "@/lib/quiz/matieres";
 import type { ThemeWithCount } from "@/lib/quiz/queries";
 
 /** Les mêmes crans que le duel : on ne réapprend pas les réglages en changeant de mode. */
-const QUESTION_COUNTS = [5, 10, 15, 20];
-const TIMER_OPTIONS = [10, 15, 20, 30];
+const QUESTION_COUNTS = CRANS.questions;
+const TIMER_OPTIONS = CRANS.temps;
 /** De zéro — de vrais joueurs rejoindront au code — à sept, la table pleine sans personne d'autre. */
 const BOT_COUNTS = [0, 1, 3, MULTI_MAX_JOUEURS - 1];
 

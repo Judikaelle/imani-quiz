@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  abandonnerSoloAction,
   engagerSoloAction,
   relireSeanceAction,
   repondreSoloAction,
@@ -23,12 +22,12 @@ import { etatDeSaignee } from "@/lib/duel/saignee-ecran";
 import { couchesDeSaignee, SAIGNEE_PAR_DEFAUT } from "@/lib/animations";
 import { BadgeDeSaignee, SangDeLaBarre, ScoreQuiSaigne, VignetteDeSaignee } from "@/components/quiz/saignee";
 import { setPartieEnCours } from "@/lib/nav/partie";
-import { NAV_FORWARD } from "@/lib/nav/transition";
+import { NAV_BACK } from "@/lib/nav/transition";
 import { readSaignee } from "@/lib/settings";
 import { useReglage } from "@/lib/use-reglage";
 import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
-import { ExplicationSaillante } from "@/components/quiz/explication-saillante";
-import { explicationCourte } from "@/lib/quiz/explication";
+import { ExplicationSourcee } from "@/components/quiz/explication-sourcee";
+import { departDeSeance } from "@/lib/solo/depart";
 import { tailleDEnonce, tailleDeProposition } from "@/lib/quiz/typo";
 import type { EtatSolo } from "@/lib/solo/queries";
 import { melange } from "@/lib/quiz/melange";
@@ -54,11 +53,16 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
   const playFx = useEffetsDuJeu();
 
   // Le repère de navigation : quitter en cours demande confirmation, comme
-  // pour un duel — on n'abandonne pas une séance par un clic distrait.
+  // pour un duel — on n'abandonne pas une séance par un clic distrait. Et la
+  // confirmation dit ce que devient la séance : sans rien de déclaré, la barre
+  // système annonçait « elle continue sans toi », qui n'a pas de sens ici.
+  // Personne ne continue — la séance attend, et seule la question en cours,
+  // si elle tourne encore, se perd (voir departDeSeance).
+  const enQuestion = !etat.corrige;
   useEffect(() => {
-    setPartieEnCours(!etat.finie);
+    setPartieEnCours(!etat.finie, departDeSeance(enQuestion));
     return () => setPartieEnCours(false);
-  }, [etat.finie]);
+  }, [etat.finie, enQuestion]);
 
   // La séance s'est refermée sur la dernière question : on va au bilan. Dans
   // un effet et non pendant le rendu — naviguer en plein rendu est un effet de
@@ -209,9 +213,6 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
           )}
           {saigneeVisible && couches.badge && <BadgeDeSaignee etat={saigneeVisible} />}
         </span>
-        <button type="button" onClick={() => abandonnerSoloAction(etat.id)} className="text-xs underline">
-          Arrêter
-        </button>
       </div>
 
       {saigneeVisible && couches.vignette && <VignetteDeSaignee etat={saigneeVisible} />}
@@ -436,11 +437,7 @@ function Corrige({
         </p>
       )}
 
-      {corrige.explication && (
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          <ExplicationSaillante texte={explicationCourte(corrige.explication, 400)} />
-        </p>
-      )}
+      {corrige.explication && <ExplicationSourcee texte={corrige.explication} max={400} />}
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <button
@@ -452,9 +449,23 @@ function Corrige({
         >
           {dernier ? "Voir le bilan" : "Question suivante ›"}
         </button>
-        <Link href={`/solo/${etat.id}/recap`} transitionTypes={[NAV_FORWARD]} className="text-xs underline">
-          Arrêter là
-        </Link>
+        {/* LA PAUSE, ET NON PLUS « ARRÊTER LÀ ». Le lien menait au bilan
+            sans refermer la séance : il annonçait « Séance terminée », montrait
+            la bonne réponse des questions pas encore jouées, et la liste de
+            l'Entraînement la proposait pourtant « à reprendre ». Elle s'arrête
+            désormais entre deux questions — rien ne court — et revient à
+            l'Entraînement, d'où elle se reprend à la question suivante. Pas
+            sur la dernière : « Voir le bilan » la termine déjà. */}
+        {!dernier && (
+          <Link
+            href="/solo"
+            transitionTypes={[NAV_BACK]}
+            title="La séance t'attend dans l'Entraînement, « à reprendre » à la question suivante."
+            className="candy-btn flex items-center gap-2 bg-card px-5 py-2.5 text-sm"
+          >
+            <span aria-hidden="true">⏸</span> Pause
+          </Link>
+        )}
       </div>
     </div>
   );

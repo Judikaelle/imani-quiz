@@ -94,3 +94,46 @@ test("une séance n'est lisible que par qui la joue", async ({ page, browser }) 
   await expect(b.getByText("404")).toBeVisible({ timeout: 20_000 });
   await autre.close();
 });
+
+/**
+ * La pause, et ce que dit le départ.
+ *
+ * « Arrêter là » menait au bilan sans refermer la séance : « Séance terminée »
+ * s'affichait, les bonnes réponses des questions pas encore jouées avec, et
+ * l'Entraînement la proposait pourtant « à reprendre ». Depuis le 14 octobre
+ * 2026, « Pause » revient à l'Entraînement, d'où la séance se reprend.
+ *
+ * Et partir en pleine question disait « elle continue sans toi » — la phrase
+ * des parties à plusieurs. La confirmation dit maintenant ce que devient la
+ * séance.
+ */
+test("une séance se met en pause, et se reprend là où on l'a laissée", async ({ page }) => {
+  test.setTimeout(120_000);
+  await seConnecter(page);
+  await aller(page, "/solo");
+  await cran(page, "Questions", "5").click();
+  await page.getByRole("button", { name: "Commencer" }).click();
+  await page.waitForURL(/\/solo\/[0-9a-f-]+$/, { timeout: 60_000 });
+  const seance = new URL(page.url()).pathname;
+
+  const active = page.locator('[data-testid="proposition"]:enabled').first();
+  await expect(active).toBeVisible({ timeout: 40_000 });
+  // L'en-tête n'a plus son « Arrêter » : on part par la pause ou par la barre.
+  await expect(page.getByRole("button", { name: "Arrêter", exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "Aller au menu principal" }).click();
+  await expect(page.getByText(/reprendras depuis l'Entraînement, mais la question en cours/)).toBeVisible();
+  await expect(page.getByText(/continue sans toi/)).toHaveCount(0);
+  await page.getByRole("button", { name: "Continuer à jouer" }).click();
+
+  await active.click();
+  await page.getByTestId("certitude").first().click();
+  await expect(page.getByText(/Juste|Raté/).first()).toBeVisible({ timeout: 20_000 });
+
+  await page.getByRole("link", { name: /Pause/ }).click();
+  await page.waitForURL("/solo", { timeout: 20_000 });
+  await page.getByRole("link", { name: /à reprendre/ }).first().click();
+  await page.waitForURL(seance, { timeout: 20_000 });
+  // La correction de la première question, et la suivante à un geste.
+  await expect(page.getByText("Question 1/5")).toBeVisible({ timeout: 40_000 });
+  await expect(page.getByRole("button", { name: /Question suivante/ })).toBeVisible();
+});

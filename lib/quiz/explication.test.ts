@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { detacherSource, explicationCourte } from "@/lib/quiz/explication";
+import { detacherSource, explicationCourte, explicationSourcee } from "@/lib/quiz/explication";
 
 describe("l'explication ramenée au projecteur", () => {
   it("coupe à la source", () => {
@@ -98,5 +98,28 @@ describe("detacherSource", () => {
 
   it("supporte un texte absent", () => {
     assert.deepEqual(detacherSource(null), { texte: "", source: null });
+  });
+});
+
+/**
+ * L'Entraînement coupe l'explication à 400 caractères — et la coupe emportait
+ * la source avec l'adresse : on ne pouvait pas aller vérifier ce qu'on venait
+ * d'apprendre.
+ */
+describe("explicationSourcee", () => {
+  const longue = `${"Un fait établi, puis un autre. ".repeat(20)}Source : https://fr.wikipedia.org/wiki/Chat`;
+
+  it("garde la source d'une explication qu'elle raccourcit", () => {
+    const { texte, source } = explicationSourcee(longue, 120);
+    assert.ok(texte.length <= 121, "le texte n'est pas raccourci");
+    assert.ok(!texte.includes("http"), "l'adresse reste dans le texte");
+    assert.equal(source?.url, "https://fr.wikipedia.org/wiki/Chat");
+    assert.equal(source?.libelle, "Wikipédia");
+  });
+
+  it("rend le texte entier, sans l'adresse, quand rien ne borne sa longueur", () => {
+    const { texte, source } = explicationSourcee(longue);
+    assert.equal(texte, detacherSource(longue).texte);
+    assert.equal(source?.libelle, "Wikipédia");
   });
 });
