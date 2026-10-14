@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.60.1",
+    date: "2026-10-14",
+    heure: "15:03",
+    pousseur: "Tony",
+    title: "Un projecteur sur ta figure",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Un projecteur sur ta figure**, à la place du cercle blanc&nbsp;: un faisceau chaud la suit sur le terrain, avec une flaque de lumière à ses pieds, et s’éteint si elle tombe. Le cercle doré des manettes disparaît aussi&nbsp;: elles se reconnaissent à leurs sauts de case en case.",
+      },
+      {
+        kind: "changement",
+        text: "**Les trappes se referment** quand les figures regagnent leurs colonnes, prêtes pour la question suivante.",
+      },
+    ],
+  },
+  {
     version: "0.60.0",
     date: "2026-10-14",
     heure: "18:42",

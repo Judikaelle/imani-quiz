@@ -2193,6 +2193,34 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 .trappe-dalle[data-ouverte] .trappe-vantail--d {
   transform: rotateY(-80deg);
 }
+/* En fin de scène, les battants reviennent : la trappe se referme pour la
+   question suivante. */
+.trappe-dalle[data-refermee] .trappe-vantail--g {
+  animation: trappe-referme-g 450ms cubic-bezier(0.3, 0, 0.3, 1) both;
+}
+.trappe-dalle[data-refermee] .trappe-vantail--d {
+  animation: trappe-referme-d 450ms cubic-bezier(0.3, 0, 0.3, 1) both;
+}
+@keyframes trappe-referme-g {
+  from {
+    transform: rotateY(80deg);
+    filter: brightness(0.45);
+  }
+  to {
+    transform: rotateY(0deg);
+    filter: brightness(1);
+  }
+}
+@keyframes trappe-referme-d {
+  from {
+    transform: rotateY(-80deg);
+    filter: brightness(0.45);
+  }
+  to {
+    transform: rotateY(0deg);
+    filter: brightness(1);
+  }
+}
 @keyframes trappe-battant {
   from {
     transform: rotateY(0deg);
@@ -2340,23 +2368,15 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 .trappe-boule[data-moi] {
   z-index: 4;
 }
-.trappe-boule[data-moi]::before,
-.trappe-boule[data-manette]::after,
 .trappe-boule[data-resquille]::after {
   content: "";
   position: absolute;
   border-radius: 50%;
   pointer-events: none;
 }
-.trappe-boule[data-moi]::before {
-  inset: -16%;
-  border: 3px solid #ffffff;
-  box-shadow: 0 0 12px color-mix(in srgb, var(--candy-gold) 60%, transparent);
-}
-.trappe-boule[data-manette]::after {
-  inset: -7%;
-  border: 2px solid color-mix(in srgb, var(--candy-gold) 55%, transparent);
-}
+/* Plus de cercle autour de ma figure ni de celles des manettes (Tony,
+   14 octobre 2026) : ma figure a un projecteur, peint sur la toile, et la
+   manette se lit à ses sauts de case en case. */
 /* Les resquilleurs, au moment d'être renvoyés : cerclés de rouge. */
 .trappe-boule[data-resquille]::after {
   inset: -12%;
