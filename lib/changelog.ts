@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.57.18",
+    date: "2026-10-14",
+    heure: "12:46",
+    pousseur: "Pierre",
+    title: "Le lot 41 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Les 46 dernières questions signalées par Hyphe passent en vérifiées, le lot 41, chacune avec deux sources.** Plus aucune question de culture générale n’est signalée. Pour 33, l’article cité disait le fait autrement&nbsp;; pour 12, il ne le disait pas, et un n’existait plus&nbsp;: la source a changé. Onze portaient en plus une erreur de fond&nbsp;: Glenn Seaborg y codécouvrait cinq éléments, quand il en a codécouvert dix&nbsp;; le «&nbsp;cattle complex&nbsp;» y était d’Evans-Pritchard, quand c’est le titre de la thèse de Melville Herskovits&nbsp;; Dirac y prédisait l’antimatière dès 1929, quand c’est en 1931&nbsp;; un piège, «&nbsp;Vazha Margiev&nbsp;», ne correspondait à aucun lanceur de marteau connu&nbsp;; et une astuce apprenait faux. Quatre questions en double, ou qui donnaient leur réponse, changent de sujet&nbsp;: Geiger et Marsden, la piézoélectricité du quartz, l’ampholyte, le tampon épisodique. Les astuces restent des crochets&nbsp;: «&nbsp;Imagine deux dés pendus au rétro du taxi 1729&nbsp;: deux CUBES, qu’on additionne de deux façons&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 41 dans Debug › Corpus**, où son filtre retrouve les 46 questions&nbsp;; onze y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. Quatre doutes des lots 16 à 38 se lèvent ou se resserrent, la question signalée qui les causait étant corrigée.",
+      },
+    ],
+  },
+  {
     version: "0.57.17",
     date: "2026-10-14",
     heure: "12:45",
