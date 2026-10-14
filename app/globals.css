@@ -2599,6 +2599,12 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   text-transform: uppercase;
   color: #8a4fd0;
 }
+/* Le gras de l'information (ExplicationSaillante) porte la couleur du texte du
+   thème, claire : sur le blanc de la bulle, il disparaissait. Il garde ici
+   l'encre de la bulle. */
+.trappe-mot__bulle strong {
+  color: inherit;
+}
 .trappe-mot__bulle p {
   margin: 0;
   font-weight: 600;

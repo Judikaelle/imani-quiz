@@ -7,11 +7,11 @@ import type { EtatDePassage, ProfilDePassage } from "@/lib/multi/passages";
 /**
  * Le passage d'écran du Battle Royale : un volet jaune, sans mot.
  *
- * VERTICAL vers la bonne réponse — il monte du bas, tient, repart par le haut —
- * et HORIZONTAL vers la question suivante — il entre par la gauche, tient,
- * sort par la droite. C'est l'alternance que Pierre a choisie le 10 octobre
- * 2026, à la place du voile, du rideau et du travelling au choix, tous
- * habillés du mot « Royale » : on sait, au sens du volet, où l'on va.
+ * HORIZONTAL vers la question suivante — il entre par la gauche, tient, sort
+ * par la droite. Il y avait aussi le VERTICAL vers la bonne réponse, que
+ * Pierre a choisi le 10 octobre 2026 à la place du voile, du rideau et du
+ * travelling au choix, puis demandé de retirer le 14 : la trappe part
+ * désormais sans volet. Le composant sait encore peindre les deux sens.
  *
  * NE DÉCIDE RIEN. La phase et le temps qui s'y est écoulé viennent de
  * `passageDEntree` ou `passageDeSortie` (lib/multi/passages.ts), relus à

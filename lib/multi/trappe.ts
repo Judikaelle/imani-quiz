@@ -70,11 +70,13 @@ export interface MotDeLaFin {
  * moins sûr de tous. L'astuce, elle, se dit encore.
  *
  * L'information perd son adresse de source et se coupe à une longueur qui se
- * lit dans le temps de la scène. Ni l'une ni l'autre : rien à dire.
+ * lit dans le temps de la scène — deux ou trois lignes de bulle
+ * (`INFO_MAX_CARACTERES`). Ni l'une ni l'autre : rien à dire.
  */
 export function motDeLaFin(question: { mnemonic: string | null; explanation: string | null; factCheck?: string | null }): MotDeLaFin | null {
   const astuce = question.mnemonic?.trim() || null;
-  const info = question.factCheck === "flagged" ? null : explicationCourte(question.explanation).trim() || null;
+  const info =
+    question.factCheck === "flagged" ? null : explicationCourte(question.explanation, INFO_MAX_CARACTERES).trim() || null;
   return info || astuce ? { info, astuce } : null;
 }
 
@@ -106,12 +108,24 @@ export const BILAN_APRES_MS = 350;
 export const BILAN_APRES_RUEE_MS = 1_500;
 /** Du bilan au mot de la fin : le temps de le lire. */
 export const MOT_APRES_BILAN_MS = 1_050;
+/**
+ * La longueur de l'information, en caractères : deux ou trois lignes dans la
+ * bulle (30 rem au plus, 1,15 rem de texte). Coupée à 220, elle en prenait
+ * cinq, qu'on n'avait pas le temps de lire (Pierre, 14 octobre 2026).
+ */
+export const INFO_MAX_CARACTERES = 130;
+/*
+ * LES TEMPS DU MOT DE LA FIN ONT DOUBLÉ le 14 octobre 2026, à la demande de
+ * Pierre : 4 s et 3,2 s ne laissaient pas lire. `DUREE_DE_REVELATION_MS`
+ * (royale.ts) a pris les 7,2 s de plus, et le test du budget de la scène
+ * (trappe.test.ts) garde que la plus longue y tient encore.
+ */
 /** Le temps de lire l'information seule, avant que l'astuce ne prenne sa place. */
-export const INFO_MS = 4_000;
+export const INFO_MS = 8_000;
 /** Le temps de lire l'astuce. */
-export const ASTUCE_MS = 3_200;
+export const ASTUCE_MS = 6_400;
 /** Un mot seul — l'une sans l'autre — ne se dit pas en moins de temps. */
-export const MOT_SEUL_MS = 4_600;
+export const MOT_SEUL_MS = 9_200;
 /** Le vol de retour vers la colonne. */
 export const RETOUR_MS = 700;
 /**

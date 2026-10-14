@@ -540,6 +540,22 @@ describe("tableDeRoyale", () => {
     assert.equal(table.enLice, 1);
     assert.equal(table.mesVies, 1);
   });
+
+  it("compte à table les éliminées, qui gardent leur case — et pas qui est parti", () => {
+    // Depuis le 14 octobre 2026, une éliminée reste sur sa case dans les
+    // colonnes : le palier des tuiles doit compter les cases, sans quoi une
+    // table de trente, dix debout, poserait trente portraits.
+    const resolution = resolutionMinimale({
+      sorts: [
+        sort({ username: "debout" }),
+        sort({ username: "tombe", viesAvant: 1, viesApres: 0, elimineIci: true }),
+        sort({ username: "regarde", viesAvant: 0, viesApres: 0, spectateur: true }),
+        sort({ username: "parti", abandonne: true }),
+      ],
+      suite: { quoi: "question", index: 2, question: questionFactice(), elapsedMs: -1_000, timerSeconds: 15 },
+    });
+    assert.equal(tableDeRoyale(null, resolution, "debout").aTable, 3);
+  });
 });
 
 describe("deboutSiJePars", () => {
