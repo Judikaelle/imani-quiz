@@ -1619,6 +1619,37 @@ export const DOUTES: readonly Doute[] = [
     categorie: "a-trancher",
     motif: "Déplacée sur Peter Wason pour ne plus doubler la n° 9 du lot 3 (le biais de confirmation) : à garder ou à rendre.",
   },
+  // Lot 39
+  {
+    question: "a6bcd99c-ff1d-4718-8fbf-a8b36eec0797", // n° 1
+    categorie: "a-trancher",
+    motif: "Une question signalée (2104bb4c…, le concept de « Stone Age Economics ») nomme Sahlins, réponse de celle-ci ; la « première société d'abondance » est retirée d'ici.",
+  },
+  {
+    question: "a7161432-646d-440c-b790-3243c1c2349c", // n° 6
+    categorie: "date",
+    motif: "Premier problème du millénaire résolu : OpenAI annonce en septembre 2026 une solution de Navier-Stokes, que l'Institut Clay n'a pas encore reconnue. À suivre.",
+  },
+  {
+    question: "a79a85c4-0112-44db-8358-0f7c1bb54a76", // n° 10
+    categorie: "a-trancher",
+    motif: "Deux questions encore à vérifier (ea40ede5…, d18e6825…, Malinowski « pionnier de l'observation participante ») nomment la réponse de celle-ci.",
+  },
+  {
+    question: "a7aad8de-c172-4923-8a05-9ed5ee8e2601", // n° 12
+    categorie: "a-trancher",
+    motif: "Doublon d'une question encore à vérifier (ec8684d9…, la particule sans charge électrique découverte par James Chadwick en 1932).",
+  },
+  {
+    question: "a7d0086f-8b67-48d0-947d-8fc018c55247", // n° 13
+    categorie: "a-trancher",
+    motif: "Déplacée sur Innocent III : la n° 36 du lot 1 (le roi contraint de signer la Magna Carta en 1215) donnait la réponse d'avant. À garder ou à rendre ?",
+  },
+  {
+    question: "a8ecd94f-d7f7-4162-838c-6b06a1d79bc0", // n° 23
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (ccc53fda…, Istanbul « de part et d'autre du détroit du Bosphore ») nomme la réponse de celle-ci.",
+  },
 ];
 
 /** Le filtre du Corpus : toutes les questions pas sûres, ou une seule catégorie. */

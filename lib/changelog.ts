@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.57.16",
+    date: "2026-10-14",
+    heure: "10:22",
+    pousseur: "Pierre",
+    title: "Le lot 39 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 autres questions vérifiées, le lot 39, chacune avec deux sources.** Quinze portaient une erreur de fond&nbsp;: la Namibie y donnait son nom au désert du Namib, quand c’est l’inverse&nbsp;; Bjørn Dæhlie y détenait encore le record de titres olympiques en ski de fond, que Johannes Høsflot Klæbo porte à onze depuis Milan-Cortina 2026&nbsp;; le neutron y était une particule élémentaire, quand il est fait de trois quarks&nbsp;; une citation prêtée à Myriam Revault d’Allonnes y était introuvable&nbsp;; et une astuce apprenait faux. La question de la Magna Carta, que soufflait une autre, se demande désormais par le pape qui l’annula, Innocent III. Vingt-sept énoncés sont réécrits. Les astuces restent des crochets&nbsp;: «&nbsp;On dirait «&nbsp;lac À SEL&nbsp;»&nbsp;: ASSAL&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 39 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; six y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
+      },
+    ],
+  },
+  {
     version: "0.57.15",
     date: "2026-10-14",
     heure: "10:19",
