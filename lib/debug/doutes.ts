@@ -1301,7 +1301,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "8737c4f8-01a3-4a57-a52a-f5e8692ed5f4", // n° 12
     categorie: "a-trancher",
-    motif: "Deux questions encore à vérifier nomment Homère avec l'Iliade (c6b0dfd2…, la langue d'Homère ; ac9c1e82…, l'« Omeros » de Walcott) : l'une ou l'autre est à reformuler.",
+    motif: "Une question encore à vérifier (c6b0dfd2…, la langue d'Homère) nomme Homère avec l'Iliade : elle est à reformuler.",
   },
   {
     question: "87920f23-ab8d-42cf-92b1-44687dca0e22", // n° 18
@@ -1317,11 +1317,6 @@ export const DOUTES: readonly Doute[] = [
     question: "88321eba-147f-4d2a-9465-3de3f297e6d4", // n° 26
     categorie: "a-trancher",
     motif: "Presque identique à une question encore à vérifier (9b27e318…, le chimiste russe du tableau périodique prédictif de 1869) : l'une des deux est à différencier.",
-  },
-  {
-    question: "8850c6cc-2f85-4fc7-9cc9-0a550567e8b1", // n° 29
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (b0e875c7…, le Rub al-Khali « situé dans la péninsule Arabique ») nomme la réponse de celle-ci : l'une des deux est à reformuler.",
   },
   {
     question: "887b09e9-5cee-4a1a-85c0-da470cdfdcce", // n° 30
@@ -1555,11 +1550,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Déplacée sur la comptabilité mentale pour ne plus doubler à l'envers la n° 48 du lot 22 (Cass Sunstein et « Nudge »). À garder ou à rendre ?",
   },
   {
-    question: "a2acb4be-4c3d-4856-b13a-e92cd7e8420c", // n° 4
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (ae4b5441…, la loi de Charles « contrairement à la loi de Gay-Lussac ») nomme la réponse de celle-ci.",
-  },
-  {
     question: "a2d81658-6d35-4912-a43d-c3fda76d16fc", // n° 8
     categorie: "a-trancher",
     motif: "Jumelle d'une question encore à vérifier (e136d0b5…, lequel des trois lauréats du Nobel d'économie 1994 a étendu la théorie des jeux à l'information incomplète).",
@@ -1688,11 +1678,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Corrigée : le « cattle complex » est de Melville Herskovits (1926), pas d'Evans-Pritchard ; la question porte désormais sur Herskovits. À garder ou à rendre ?",
   },
   {
-    question: "cf1af805-9431-4d60-b93f-0a2551638e4c", // n° 27
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (aedfc637…, la dynastie qui fit bâtir les pyramides de Gizeh) donne la réponse de celle-ci.",
-  },
-  {
     question: "cf34260d-58de-4926-ba3f-772180b8cd68", // n° 28
     categorie: "a-trancher",
     motif: "Deux questions encore à vérifier (ca3f43f3…, 9c69a576…, Victor Turner) donnent la réponse de celle-ci : la « liminarité », la phase « liminale ».",
@@ -1716,6 +1701,47 @@ export const DOUTES: readonly Doute[] = [
     question: "faef66b2-fb97-4183-8b2d-3f272a11b79e", // n° 44
     categorie: "a-trancher",
     motif: "Déplacée sur le tampon épisodique : sa réponse contenait celle d'une question vérifiée (23132890…, la boucle phonologique). À garder ou à rendre ?",
+  },
+  // Lot 42
+  {
+    question: "ac56b36a-8fc5-4de4-a622-ccbfcafa89b2", // n° 1
+    categorie: "a-trancher",
+    motif: "Déplacée sur l'effet Veblen : elle doublait une question encore à vérifier (f7dd1830…, Veblen et la « consommation ostentatoire »). À garder ou à rendre ?",
+  },
+  {
+    question: "ac8f1383-fff2-417a-8059-08f42d8c68c7", // n° 3
+    categorie: "a-trancher",
+    motif: "Doublon inverse d'une question encore à vérifier (b746a069…, le tableau de Munch peint en 1893, « Le Cri ») : inévitable ici.",
+  },
+  {
+    question: "addaf92a-6e53-4481-b383-8b040dbaa6e2", // n° 16
+    categorie: "date",
+    motif: "Plus jeune pilote au départ d'un Grand Prix de F1 (17 ans et 166 jours) : depuis 2024, la FIA peut accorder la superlicence dès 17 ans.",
+  },
+  {
+    question: "ae4b5441-f5a5-48b7-b327-52301784d568", // n° 22
+    categorie: "a-trancher",
+    motif: "Déplacée sur la constante des gaz parfaits : elle doublait à l'envers la n° 4 du lot 38 (la loi de Charles « à pression constante »). À garder ou à rendre ?",
+  },
+  {
+    question: "aefe49b5-3843-4bd7-88cb-87e5c24e4a44", // n° 30
+    categorie: "date",
+    motif: "Plus âgé lauréat d'un Oscar d'interprétation (83 ans, 2021) : encore vrai après la cérémonie de 2026.",
+  },
+  {
+    question: "b0041394-70cd-418b-a3c2-80730a6f409d", // n° 40
+    categorie: "a-trancher",
+    motif: "Déplacée sur l'empoisonnement de Litvinenko : elle doublait une question vérifiée (01b7f39b…, les éléments découverts par les Curie en 1898). À garder ou à rendre ?",
+  },
+  {
+    question: "b0cad667-4b08-4e23-ade4-6dbb42a76c87", // n° 47
+    categorie: "a-trancher",
+    motif: "Sa réponse contient Nout, réponse d'une question encore à vérifier (c1bd54fe…, la déesse égyptienne du ciel).",
+  },
+  {
+    question: "b0cc5116-6ebb-442c-93ed-4bce30841c9a", // n° 49
+    categorie: "a-trancher",
+    motif: "Déplacée sur Burt Lancaster : elle doublait en partie la n° 31 du lot 31 (le roman « Le Guépard »). À garder ou à rendre ?",
   },
 ];
 
