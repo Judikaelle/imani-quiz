@@ -45,6 +45,7 @@ import { DUREE_DE_LA_FEINTE_MS, dureeDeRevelation, type Feinte, feinteDuTour, ru
 import type { SortDeJoueur } from "@/lib/multi/resolution";
 import type { EntreeDeSaisie, PasDeTrajet } from "@/lib/multi/trajet";
 import { explicationCourte } from "@/lib/quiz/explication";
+import { playerName } from "@/lib/duel/display";
 
 /* ---------------------------------------------------------------------------
    LE MOT DE LA FIN
@@ -113,12 +114,44 @@ export const ASTUCE_MS = 3_200;
 export const MOT_SEUL_MS = 4_600;
 /** Le vol de retour vers la colonne. */
 export const RETOUR_MS = 700;
+/**
+ * La retombée du ciel (Tony, 14 octobre 2026) : qui est tombé par la trappe
+ * retombe aussitôt sur SA case de colonne, et c'est le choc qui lui prend le
+ * cœur — sur la dernière vie, il le grise. Un temps de noir, la descente
+ * qu'une ombre annonce, l'écrasement, l'éclat au pointillé.
+ */
+const PAUSE_AVANT_RETOMBEE_MS = 250;
+export const RETOMBEE_MS = 550;
+/** Quand le silence commence à retomber du ciel, au début de la scène. */
+const PUNITION_DU_SILENCE_MS = 250;
+/** L'écrasement sur la case, avant que la tuile ne reprenne la figure. */
+const REBOND_MS = 320;
+/** L'éclat au pointillé, autour de la case. */
+export const IMPACT_MS = 700;
+/**
+ * Sonnée, sur la dernière vie (la variante 5 retenue par Tony le 14 octobre
+ * 2026) : les yeux en croix, des étoiles qui tournent, la figure qui vacille,
+ * puis le gris qui monte — et la tuile la reprend, hors jeu.
+ */
+export const SONNEE_MS = 1_600;
+/**
+ * La vie perdue, montrée en grand (Tony, 14 octobre 2026) : le petit cœur qui
+ * se vidait dans la case ne se voyait pas. Au choc, un gros cœur jaillit
+ * au-dessus de la case, tremble, se fend et part en grains, avec un « −1 ».
+ */
+export const PERTE_DE_VIE_MS = 1_400;
+/** La part de la sonnée où le gris commence à monter. */
+const GRIS_DES = 0.55;
 
 /** Les trappes ne s'étalent jamais sur plus que ça, quel que soit le nombre de propositions. */
 const ETENDUE_DES_TRAPPES_MS = 2 * PAS_DE_TRAPPE_MS;
 /** La plus longue attente de départ d'une figure, en plus du départ commun. */
 const SORTIE_ETALEE_MS = 350;
 const ENVOL_MS = 500;
+/** Combien une place de la foule peut dépasser la figure, quand la case a de la place. */
+const LARGESSE_DE_FOULE = 1.5;
+/** Combien avant son premier geste rejoué une figure quitte sa colonne. */
+const AVANCE_AU_DEPART_MS = 700;
 const ETALEMENT_DU_RETOUR_MS = 300;
 /** La part de la dernière case condamnée qui tente sa chance, au plus. */
 const PART_DES_RESQUILLEURS = 0.3;
@@ -221,14 +254,81 @@ export function diametreDeFoule(planchers: readonly Rect[], capacite: number, pl
  * arrivés devant —, serrées autour du centre plutôt qu'étalées aux bords.
  */
 export function placesDeFoule(plancher: Rect, capacite: number, diametre: number): Point[] {
+  return amasDeFoule(plancher, capacite, diametre) ?? grilleEnQuinconce(plancher, capacite, diametre);
+}
+
+/**
+ * UNE FOULE, PAS UNE CLASSE (Tony, 14 octobre 2026, trois fois). Les places
+ * sont tirées au hasard — une graine faite de la case, la même sur tous les
+ * écrans — partout dans le plancher, à des écarts inégaux ; une place n'est
+ * gardée que si elle ne touche aucune autre. Rien, quand la case est trop
+ * pleine pour ça : la grille en quinconce prend le relais.
+ */
+function amasDeFoule(plancher: Rect, capacite: number, diametre: number): Point[] | null {
+  const n = Math.max(1, Math.trunc(capacite));
+  const rayon = diametre / 2;
+  const x0 = plancher.x + rayon;
+  const y0 = plancher.y + rayon;
+  const w = plancher.w - diametre;
+  const h = plancher.h - diametre;
+  if (w < 0 || h < 0) return null;
+  const ecart = diametre * 1.04;
+  const r = tirage(hacher(`amas|${Math.round(plancher.w)}x${Math.round(plancher.h)}|${n}|${Math.round(diametre)}`));
+  // UN ÉCART NATUREL, PAS LE PLUS GRAND : chaque place est tirée parmi
+  // trente dans toute la case, en gardant celle dont l'écart à ses voisines
+  // est le plus proche de l'écart naturel de cette foule (la case partagée
+  // entre tout le monde). Chercher l'écart le plus grand repoussait la foule
+  // vers les bords et laissait une bande vide au milieu — deux rangées, encore.
+  const naturel = Math.max(ecart, Math.sqrt(((w + diametre) * (h + diametre)) / n) * 0.85);
+  const places: Point[] = [];
+  for (let k = 0; k < n; k++) {
+    let meilleur: Point | null = null;
+    let note = Number.POSITIVE_INFINITY;
+    let secours: Point | null = null;
+    let loin = -1;
+    for (let essai = 0; essai < 30; essai++) {
+      const p = { x: x0 + r() * w, y: y0 + r() * h };
+      const d = places.reduce((m, q) => Math.min(m, Math.hypot(q.x - p.x, q.y - p.y)), Number.POSITIVE_INFINITY);
+      if (d > loin) {
+        loin = d;
+        secours = p;
+      }
+      if (d >= ecart && Math.abs(Math.min(d, naturel * 3) - naturel) < note) {
+        note = Math.abs(Math.min(d, naturel * 3) - naturel);
+        meilleur = p;
+      }
+    }
+    const choisie = meilleur ?? (loin >= ecart ? secours : null);
+    if (!choisie) return null;
+    places.push(choisie);
+  }
+  // Les premières arrivées au milieu, les dernières sur les bords.
+  const cx = plancher.x + plancher.w / 2;
+  const cy = plancher.y + plancher.h / 2;
+  return places.sort((a, b) => Math.hypot(a.x - cx, a.y - cy) - Math.hypot(b.x - cx, b.y - cy));
+}
+
+function grilleEnQuinconce(plancher: Rect, capacite: number, diametre: number): Point[] {
   const { colonnes, rangees, cote } = grilleDeFoule(plancher, capacite);
-  const cellule = Math.max(diametre, Math.min(cote, diametre * 1.18));
-  const x0 = plancher.x + (plancher.w - colonnes * cellule) / 2;
+  // UNE FOULE, PAS UNE CLASSE. La grille alignait tout le monde en rangées
+  // (Tony, 14 octobre 2026) : les rangées sont maintenant en quinconce quand
+  // la largeur le permet, la cellule s'élargit quand il y a la place, et
+  // chacune se décale au hasard dans sa cellule — jamais au point de toucher
+  // sa voisine, puisque le jeu ne dépasse pas ce que la cellule a de plus
+  // que la figure.
+  const cellule = Math.max(diametre, Math.min(cote, diametre * LARGESSE_DE_FOULE));
+  const quinconce = rangees > 1 && (colonnes + 0.5) * cellule <= plancher.w + 0.01;
+  const x0 = plancher.x + (plancher.w - (colonnes + (quinconce ? 0.5 : 0)) * cellule) / 2;
   const y0 = plancher.y + (plancher.h - rangees * cellule) / 2;
-  return Array.from({ length: Math.max(1, Math.trunc(capacite)) }, (_, k) => ({
-    x: x0 + ((k % colonnes) + 0.5) * cellule,
-    y: y0 + (Math.floor(k / colonnes) + 0.5) * cellule,
-  }));
+  const jeu = Math.max(0, (cellule - diametre) / 2 - 0.01);
+  const r = tirage(hacher(`places|${Math.round(plancher.w)}x${Math.round(plancher.h)}|${capacite}`));
+  return Array.from({ length: Math.max(1, Math.trunc(capacite)) }, (_, k) => {
+    const rangee = Math.floor(k / colonnes);
+    return {
+      x: x0 + ((k % colonnes) + 0.5 + (quinconce && rangee % 2 === 1 ? 0.5 : 0)) * cellule + (r() * 2 - 1) * jeu,
+      y: y0 + (rangee + 0.5) * cellule + (r() * 2 - 1) * jeu,
+    };
+  });
 }
 
 /**
@@ -341,6 +441,8 @@ export interface FigureDeTrappe {
   tChute: number | null;
   /** Le vol de retour vers la colonne, pour qui n'est pas tombé. */
   tRetour: number | null;
+  /** Le choc sur sa case, retombée du ciel après la trappe : c'est lui qui prend le cœur. */
+  tAtterrit: number | null;
   /** La tuile se rallume : au retour du vol, ou au retour de la trappe pour qui garde une vie. */
   tRallume: number | null;
   /** Sur sa dernière vie : transpire, et tremble de l'annonce au vert ou à la chute. */
@@ -657,12 +759,18 @@ export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTra
     const caseFinale = caseDe(s);
     const juste = caseFinale !== null && e.propositions[caseFinale] === e.solution;
     const place = places.get(s.username) ?? 0;
-    const tSortie = Math.round(delai * SORTIE_ETALEE_MS);
-    const pret = tSortie + ENVOL_MS;
-
     // Le trajet rejoué : chaque pas enregistré, ramené dans la fenêtre du rejeu.
     const trajet: PasDeTrajet[] = caseFinale === null ? [] : s.trajet.filter((p) => indexDe.has(p.choix));
     const entree: EntreeDeSaisie = trajet.at(-1)?.entree ?? "souris";
+
+    // ELLE QUITTE SA COLONNE À SON RYTHME : juste avant son premier geste,
+    // rejoué. Tout le monde s'envolait d'un bloc au départ du rejeu, puis
+    // attendait en l'air son heure ; le terrain se remplit maintenant comme la
+    // question s'est jouée, les rapides d'abord (Tony, 14 octobre 2026). Le
+    // silence part avec le premier élan, et flotte près de sa colonne.
+    const premierGeste = trajet[0] ? tDuRejeu(trajet[0].ms, e.chronoMs) : null;
+    const tSortie = Math.round(Math.max(delai * SORTIE_ETALEE_MS, premierGeste === null ? 0 : premierGeste - ENVOL_MS - AVANCE_AU_DEPART_MS));
+    const pret = tSortie + ENVOL_MS;
     const etapes: Etape[] = [];
     const clics: Clic[] = [];
     const finale = caseFinale !== null ? placeDe(caseFinale, place) : null;
@@ -705,28 +813,14 @@ export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTra
       }
       clics.push({ t: dernierT, case: c });
     });
-    // Le silence flotte près de sa colonne, puis s'éteint.
-    if (caseFinale === null) {
-      for (let t = pret + 400 + r() * 500; t < FIN_DU_REJEU_MS - 300; t += 900 + r() * 700) {
-        etapes.push({
-          t,
-          mv: 700,
-          x: maison.x + cote * (0.5 + r() * 1) * D,
-          y: maison.y - (0.6 + r() * 1) * D,
-          cible: { quoi: "flotte" },
-          courbe: 0,
-          bond: false,
-        });
-      }
-    }
+    // Le silence ne joue pas le rejeu : il est puni d'entrée, plus bas.
 
     // La chute : les mauvaises réponses par leur trappe — les vantaux s'ouvrent
     // depuis le milieu, donc celles du milieu partent d'abord ; le silence à la
     // fin du rejeu, sur place ; les resquilleurs une fois renvoyés.
     const resquille = resquilleurs.includes(s.username);
     let tChute: number | null = null;
-    if (caseFinale === null) tChute = FIN_DU_REJEU_MS + 150 + delai * 260;
-    else if (resquille && bonne !== null) {
+    if (caseFinale !== null && resquille && bonne !== null) {
       const k = resquilleurs.indexOf(s.username);
       // La ruée : on se faufile dans la bonne case…
       const dans = planchers[bonne];
@@ -751,12 +845,23 @@ export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTra
         bond: true,
       });
       tChute = ejection + k * 110 + 620;
-    } else if (!juste) {
+    } else if (caseFinale !== null && !juste) {
       const rect = planchers[caseFinale];
       const u = finale && rect.w > 0 ? (finale.x - rect.x) / rect.w : 0.5;
       tChute = ouvertures.get(caseFinale)! + 160 + Math.min(1, Math.abs(u - 0.5) * 2) * 380 + delai * 60;
     }
-    const tRetour = tChute === null ? retour + delai * ETALEMENT_DU_RETOUR_MS : null;
+    const tRetour = tChute === null && caseFinale !== null ? retour + delai * ETALEMENT_DU_RETOUR_MS : null;
+    // LE SILENCE EST PUNI D'ENTRÉE (Tony, 14 octobre 2026). Il flottait près
+    // de sa colonne pendant tout le rejeu puis tombait avec une trappe, et on
+    // ne comprenait pas ce qui lui arrivait. Dès le début de la scène, il
+    // retombe du ciel sur sa case et perd sa vie au choc ; puis il regarde,
+    // dans sa case, sans jouer le rejeu.
+    const tAtterrit =
+      caseFinale === null
+        ? Math.round(PUNITION_DU_SILENCE_MS + delai * 200) + RETOMBEE_MS
+        : tChute === null
+          ? null
+          : Math.round(tChute) + CHUTE_MS + PAUSE_AVANT_RETOMBEE_MS + RETOMBEE_MS;
     const sort = s.viesApres <= 0;
     return {
       username: s.username,
@@ -776,7 +881,8 @@ export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTra
       tSortie,
       tChute: tChute === null ? null : Math.round(tChute),
       tRetour: tRetour === null ? null : Math.round(tRetour),
-      tRallume: tRetour !== null ? Math.round(tRetour + RETOUR_MS) : sort ? null : retour,
+      tAtterrit,
+      tRallume: tRetour !== null ? Math.round(tRetour + RETOUR_MS) : sort || tAtterrit === null ? null : tAtterrit + REBOND_MS,
       stress: s.viesAvant === 1,
       orateur: s.username === orateur,
       resquille,
@@ -861,6 +967,7 @@ export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTra
   }
   const soulagee = figures.find((f) => f.juste && f.stress && !f.orateur);
   if (soulagee) dire(soulagee, verdict + 250, verdict + 1_400, "Ouf…");
+  bulles.push(...taquineries(e, figures, bulles, { annonce, trappes, bonne }));
 
   // Les étiquettes par-dessus la scène : la feinte, la ruée, le bilan.
   const debout = effectifs[bonne ?? -1] ?? 0;
@@ -881,7 +988,7 @@ export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTra
 
   const fin = Math.max(
     finDeScene,
-    ...figures.map((f) => (f.tChute !== null ? f.tChute + CHUTE_MS : 0)),
+    ...figures.map((f) => (f.tAtterrit !== null ? f.tAtterrit + Math.max(PERTE_DE_VIE_MS, f.sort ? SONNEE_MS : IMPACT_MS) : 0)),
   );
 
   return {
@@ -919,18 +1026,118 @@ export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTra
 }
 
 /* ---------------------------------------------------------------------------
+   LES TAQUINERIES
+   --------------------------------------------------------------------------- */
+
+const TAQUINERIES = {
+  derniereVie: ["Plus qu'une vie, {nom} !", "Attention {nom}, dernière vie…", "Ne te plante pas, {nom} !", "{nom}, ta dernière vie…"],
+  maDerniereVie: ["Attention, plus qu'une vie !", "Ne te plante pas…", "Dernière vie, hein…", "Ça sent le roussi…"],
+  hesite: ["Décide-toi, {nom} !", "Alors, c'est laquelle ?", "{nom} change encore d'avis…"],
+  seule: ["Personne avec toi, {nom} ?", "Pari risqué, {nom}…"],
+  foule: ["On est beaucoup ici…", "Tout le monde a suivi ?", "Ça se bouscule !"],
+  tard: ["Juste à temps !", "Ouf, in extremis !"],
+  chute: ["Bon voyage, {nom} !", "À plus, {nom} !", "Adieu, {nom} !"],
+} as const;
+
+/** Le nom à l'écran, sans l'emoji des bots : il s'écrit dans une phrase. */
+const nomCourt = (username: string) => playerName(username).replace(/^🤖\s*/u, "");
+
+/**
+ * Les petites phrases qui réagissent à la question jouée (Tony, 14 octobre
+ * 2026) : on chambre qui joue sa dernière vie, on presse qui a changé d'avis
+ * trois fois, on s'étonne de qui est seul sur sa case ou de la cohue, on
+ * salue qui tombe. Avant les trappes, rien ne trahit la réponse : on chambre
+ * le danger, pas l'erreur.
+ *
+ * Peu de mots : quatre phrases au plus avant les trappes, deux saluts après.
+ * Une figure ne parle jamais deux fois en même temps, et les phrases sont
+ * tirées sur la question — tous les écrans entendent les mêmes.
+ */
+function taquineries(
+  e: EntreeDeTrappe,
+  figures: FigureDeTrappe[],
+  dejaDites: readonly Bulle[],
+  t: { annonce: number; trappes: number; bonne: number | null },
+): Bulle[] {
+  const r = tirage(hacher(`${e.questionId}|${e.tour}|taquineries`));
+  const dites: Bulle[] = [];
+  const occupee = (u: string, de: number, a: number) => [...dejaDites, ...dites].some((b) => b.username === u && de < b.a && a > b.de);
+  const choisir = <T>(l: readonly T[]) => l[Math.floor(r() * l.length)];
+  const remplir = (modele: string, cible: FigureDeTrappe) => modele.replace("{nom}", nomCourt(cible.username));
+  const melanger = <T>(l: readonly T[]) => l.map((x) => ({ x, k: r() })).sort((a, b) => a.k - b.k).map((o) => o.x);
+  /** La première de `qui` (dans l'ordre) qui est libre le dit. Jamais ma figure : le jeu ne parle pas à ma place. */
+  const parler = (qui: readonly FigureDeTrappe[], de: number, texte: string, duree = 1_300) => {
+    const libre = qui.find((f) => !f.moi && !f.orateur && !occupee(f.username, de, de + duree));
+    if (!libre) return false;
+    dites.push({ username: libre.username, texte, de: Math.round(de), a: Math.round(de + duree) });
+    return true;
+  };
+  // Qui parle à une cible : ses voisines de case d'abord, puis n'importe qui d'autre.
+  const voisinesDe = (cible: FigureDeTrappe) => {
+    const autres = figures.filter((f) => f !== cible && f.caseFinale !== null);
+    return [...melanger(autres.filter((f) => f.caseFinale === cible.caseFinale)), ...melanger(autres.filter((f) => f.caseFinale !== cible.caseFinale))];
+  };
+
+  // Avant les trappes : de l'annonce au départ des trappes, des phrases espacées.
+  let quand = t.annonce + 150;
+  const avant = (qui: readonly FigureDeTrappe[], texte: string) => {
+    // Personne de libre maintenant : un peu plus tard, tant que les trappes n'ont pas commencé.
+    for (let essai = quand; essai + 1_200 <= t.trappes + 400; essai += 350) {
+      if (parler(qui, essai, texte)) {
+        quand = essai + 650 + r() * 300;
+        return;
+      }
+    }
+  };
+  const enDanger = figures.filter((f) => f.stress && f.caseFinale !== null);
+  const moi = enDanger.find((f) => f.moi);
+  if (moi) avant(voisinesDe(moi), choisir(TAQUINERIES.maDerniereVie));
+  for (const f of enDanger.filter((x) => !x.moi).slice(0, 2)) avant(voisinesDe(f), remplir(choisir(TAQUINERIES.derniereVie), f));
+  const hesitante = [...figures].filter((f) => f.clics.length >= 3).sort((a, b) => b.clics.length - a.clics.length)[0];
+  if (hesitante) avant(voisinesDe(hesitante), remplir(choisir(TAQUINERIES.hesite), hesitante));
+  const effectifs = new Map<number, FigureDeTrappe[]>();
+  for (const f of figures) if (f.caseFinale !== null) effectifs.set(f.caseFinale, [...(effectifs.get(f.caseFinale) ?? []), f]);
+  const seule = [...effectifs.values()].find((l) => l.length === 1 && figures.length >= 4)?.[0];
+  if (seule) avant(voisinesDe(seule), remplir(choisir(TAQUINERIES.seule), seule));
+  const cohue = [...effectifs.values()].sort((a, b) => b.length - a.length)[0];
+  if (cohue && cohue.length >= Math.max(4, figures.length * 0.4)) avant(melanger(cohue), choisir(TAQUINERIES.foule));
+
+  // À la fin du rejeu : qui a choisi à la dernière seconde le dit elle-même.
+  const tardive = figures.find((f) => f.clics.length > 0 && f.clics.at(-1)!.t >= FIN_DU_REJEU_MS - 350);
+  if (tardive) parler([tardive], tardive.clics.at(-1)!.t + 120, choisir(TAQUINERIES.tard), 1_100);
+
+  // Après : la bonne case salue deux chutes.
+  const bonnes = t.bonne === null ? [] : figures.filter((f) => f.caseFinale === t.bonne && !f.orateur);
+  const tombees = figures.filter((f) => f.tChute !== null && !f.resquille && f.caseFinale !== null).sort((a, b) => a.tChute! - b.tChute!);
+  // Espacés : deux saluts dits ensemble se recouvraient à l'écran.
+  let apres = 0;
+  for (const f of tombees.slice(0, 2)) {
+    const de = Math.max(f.tChute! + 120, apres);
+    if (parler(melanger(bonnes), de, remplir(choisir(TAQUINERIES.chute), f), 1_200)) apres = de + 1_400;
+  }
+  return dites;
+}
+
+/* ---------------------------------------------------------------------------
    À L'INSTANT t
    --------------------------------------------------------------------------- */
 
-/** Les cœurs d'une figure à l'instant t : un cœur part quand elle touche le fond. */
+/** Les cœurs d'une figure à l'instant t : un cœur part au choc, quand elle retombe sur sa case. */
 export function viesA(f: FigureDeTrappe, t: number): number {
-  return f.tChute !== null && t >= f.tChute + CHUTE_MS ? f.viesApres : f.viesAvant;
+  return f.tAtterrit !== null && t >= f.tAtterrit ? f.viesApres : f.viesAvant;
+}
+
+/** Où en est le cœur qui éclate au-dessus de sa case, de 0 (le choc) à 1 — ou null : pas de vie perdue à cet instant. */
+export function perteDeVieA(f: FigureDeTrappe, t: number): number | null {
+  if (f.tAtterrit === null) return null;
+  const q = t - f.tAtterrit;
+  return q >= 0 && q < PERTE_DE_VIE_MS ? q / PERTE_DE_VIE_MS : null;
 }
 
 /** La tuile de la colonne : pleine tant que sa figure y est, vide quand elle est sortie, hors jeu quand c'est fini. */
 export function tuileA(f: FigureDeTrappe, t: number): "pleine" | "vide" | "hors-jeu" {
   if (t < f.tSortie) return "pleine";
-  if (f.tChute !== null && t >= f.tChute + CHUTE_MS && f.sort) return "hors-jeu";
+  if (f.tAtterrit !== null && t >= f.tAtterrit + SONNEE_MS && f.sort) return "hors-jeu";
   if (f.tRallume !== null && t >= f.tRallume) return "pleine";
   return "vide";
 }
@@ -1009,6 +1216,14 @@ export interface Pose {
   eteinte: boolean;
   /** L'onde du dernier clic, de 0 à 1, ou null. */
   onde: number | null;
+  /** L'ombre sur sa case pendant la retombée, de 0 (en haut) à 1 (au choc). */
+  ombre?: number | null;
+  /** L'éclat au pointillé du choc, de 0 à 1. */
+  impact?: number | null;
+  /** Sonnée, sa dernière vie perdue : de 0 (le choc) à 1 (hors jeu). Les yeux en croix et les étoiles. */
+  sonnee?: number | null;
+  /** Le gris qui monte à la fin de la sonnée, de 0 à 1. */
+  gris?: number;
 }
 
 const doux = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2);
@@ -1048,7 +1263,27 @@ function positionLibre(f: FigureDeTrappe, t: number, plan: PlanDeTrappe): Point 
     }
     depuis = e;
   }
-  return { ...depuis, s: 1 };
+  // POSÉE, ELLE DÉAMBULE : deux lentes oscillations, propres à chacune, qui
+  // montent en une demi-seconde après l'arrivée. Personne ne reste planté à sa
+  // place comme sur une photo de classe ; la bousculade garde l'écart.
+  const derniere = f.etapes.at(-1);
+  const posee = derniere && derniere.cible.quoi === "case" ? t - derniere.t : 0;
+  if (posee <= 0) return { ...depuis, s: 1 };
+  const monte = Math.min(1, posee / 600);
+  return {
+    x: depuis.x + monte * D * 0.32 * Math.sin(t / 1_900 + f.phase * 3),
+    y: depuis.y + monte * D * 0.24 * Math.sin(t / 2_700 + f.phase * 5),
+    s: 1,
+  };
+}
+
+/** Son inclinaison une fois posée dans sa case, en degrés : propre à chacune, et qui se balance un peu. */
+function inclinaisonA(f: FigureDeTrappe, t: number): number {
+  const derniere = f.etapes.at(-1);
+  if (!derniere || derniere.cible.quoi !== "case" || t <= derniere.t) return 0;
+  const monte = Math.min(1, (t - derniere.t) / 600);
+  const propre = (((f.phase * 7_919) % 1) * 2 - 1) * 9;
+  return monte * (propre + 3 * Math.sin(t / 1_300 + f.phase * 4));
 }
 
 /**
@@ -1162,6 +1397,32 @@ export function poseA(f: FigureDeTrappe, t: number, plan: PlanDeTrappe, foule?: 
     return p ? { ...p, s: v.s } : v;
   };
 
+  // La retombée du ciel, sur sa case : l'ombre qui l'annonce, la descente,
+  // l'écrasement — et l'éclat, qui dure un peu plus que la figure.
+  // Le silence ne sort pas de sa colonne : il attend, caché, d'y retomber.
+  if (f.caseFinale === null && f.tAtterrit !== null && t < f.tAtterrit - RETOMBEE_MS) return cache;
+  if (f.tAtterrit !== null && t >= f.tAtterrit - RETOMBEE_MS) {
+    const impact = t >= f.tAtterrit && t < f.tAtterrit + IMPACT_MS ? (t - f.tAtterrit) / IMPACT_MS : null;
+    if (t < f.tAtterrit) {
+      const p = (t - (f.tAtterrit - RETOMBEE_MS)) / RETOMBEE_MS;
+      const haut = -D;
+      return { x: maison.x, y: haut + (maison.y - haut) * accelere(p), s: echelleMaison, a: 1, rot: 0, eteinte: false, onde: null, ombre: p };
+    }
+    const q = t - f.tAtterrit;
+    const ecrase = Math.exp(-q / 110) * Math.cos(q / 45);
+    const y = maison.y + 0.12 * D * echelleMaison * ecrase;
+    const s = echelleMaison * (1 - 0.18 * ecrase);
+    if (f.sort) {
+      if (q >= SONNEE_MS) return { ...cache, eteinte: true, impact };
+      const p = q / SONNEE_MS;
+      // Elle vacille, de moins en moins, pendant que le gris monte.
+      const vacille = Math.sin(q / 95) * 9 * (1 - p);
+      return { x: maison.x, y, s, a: 1, rot: vacille, eteinte: false, onde: null, impact, sonnee: p, gris: Math.max(0, (p - GRIS_DES) / (1 - GRIS_DES)) };
+    }
+    if (q >= REBOND_MS) return { ...cache, impact };
+    return { x: maison.x, y, s, a: 1, rot: 0, eteinte: false, onde: null, impact };
+  }
+
   // La chute.
   if (f.tChute !== null && t >= f.tChute) {
     const p = Math.min(1, (t - f.tChute) / CHUTE_MS);
@@ -1200,12 +1461,13 @@ export function poseA(f: FigureDeTrappe, t: number, plan: PlanDeTrappe, foule?: 
   let { x, y } = ici;
   let s = ici.s;
 
-  // L'orateur va au milieu, grandit, et parle — en sautillant un peu.
+  // L'orateur va au milieu, grandit, et parle — immobile : il sautillait, et
+  // la bulle au-dessus de lui sautillait avec, ce qui gênait la lecture
+  // (Tony, 14 octobre 2026).
   if (f.orateur && plan.temps.mot && t >= plan.temps.mot.de - 600) {
     const p = Math.min(1, (t - (plan.temps.mot.de - 600)) / 600);
     const pos = versLeLong(ici, tribune, p, 0);
-    const parle = p >= 1 ? Math.abs(Math.sin(t * 0.018)) * D * 0.12 : 0;
-    return { x: pos.x, y: pos.y - parle, s: 1 + (echelleTribune - 1) * doux(p), a: 1, rot: 0, eteinte: false, onde: null };
+    return { x: pos.x, y: pos.y, s: 1 + (echelleTribune - 1) * doux(p), a: 1, rot: 0, eteinte: false, onde: null };
   }
 
   const { dx, dy } = agitation(f, t, plan);
@@ -1215,7 +1477,7 @@ export function poseA(f: FigureDeTrappe, t: number, plan: PlanDeTrappe, foule?: 
   if (dernierClic && t - dernierClic.t < 160) s *= 1 - 0.18 * Math.sin((Math.PI * (t - dernierClic.t)) / 160);
   if (eteinte) s *= 0.92;
 
-  return { x, y, s, a: eteinte ? 0.55 : 1, rot: 0, eteinte, onde };
+  return { x, y, s, a: eteinte ? 0.55 : 1, rot: inclinaisonA(f, t), eteinte, onde };
 }
 
 /** Combien se tiennent sur chaque case à l'instant t : le compteur monte et redescend avec les changements d'avis. */
@@ -1276,7 +1538,11 @@ export function regardA(f: FigureDeTrappe, t: number, plan: PlanDeTrappe, ici: P
     const d = Math.hypot(dx, dy) || 1;
     return { x: dx / d, y: dy / d };
   };
-  if (f.tChute !== null && t >= f.tChute) return { x: 0, y: -1 };
+  if (f.tChute !== null && t >= f.tChute) {
+    // En retombant du ciel, elle regarde où elle va atterrir.
+    const retombe = f.tAtterrit !== null && t >= f.tAtterrit - RETOMBEE_MS && t < f.tAtterrit;
+    return retombe ? { x: 0, y: 1 } : { x: 0, y: -1 };
+  }
   const vx = ici.x - avant.x;
   const vy = ici.y - avant.y;
   const vite = Math.hypot(vx, vy);
@@ -1366,11 +1632,12 @@ export function simulerFoule(plan: PlanDeTrappe): Foule {
   const AX = new Float32Array(n);
   const AY = new Float32Array(n);
   const serre = new Uint8Array(n);
+  const enCase = new Uint8Array(n);
   const actif = new Uint8Array(n);
   const h = 1 / 60;
   const raideur = 260;
   const amorti = 29;
-  const contact = D * 0.92;
+  const contact = D * 0.96;
   const coup = D / 20;
   const r = tirage(hacher(`${plan.cases.map((c) => c.label).sort().join("|")}|foule`));
   plan.figures.forEach((f, i) => {
@@ -1399,13 +1666,16 @@ export function simulerFoule(plan: PlanDeTrappe): Foule {
       // Dans sa case : posée, ou presque arrivée, et pas encore repartie.
       const etape = [...f.etapes].reverse().find((e) => e.t - e.mv * 0.45 <= t);
       const dansSaCase = etape?.cible.quoi === "case" && (f.tRetour === null || t < f.tRetour) && !(f.orateur && plan.temps.mot && t >= plan.temps.mot.de - 600);
-      if (dansSaCase && etape.cible.quoi === "case") parCase[etape.cible.case]?.push(i);
+      if (dansSaCase && etape.cible.quoi === "case") {
+        parCase[etape.cible.case]?.push(i);
+        enCase[i] = 1;
+      }
     });
     parCase.forEach((g, c) => {
       const m = g.length;
       if (m === 0) return;
       const rect = plan.geometrie.cases[c]?.plancher;
-      for (let passe = 0; passe < 3; passe++) {
+      for (let passe = 0; passe < 4; passe++) {
         for (let a = 0; a < m; a++) {
           const ia = g[a];
           for (let b = a + 1; b < m; b++) {
@@ -1446,13 +1716,21 @@ export function simulerFoule(plan: PlanDeTrappe): Foule {
       if (actif[i]) {
         VX[i] = ((X[i] - AX[i]) / h) * 0.96;
         VY[i] = ((Y[i] - AY[i]) / h) * 0.96;
-        // Un coup d'épaule, de temps en temps, quand on est serré.
-        if (serre[i] && r() < 0.04) {
+        // Un coup d'épaule, plus souvent qu'avant, quand on est serré ; et
+        // même au large, on piétine un peu — une foule ne tient pas en place
+        // (Tony, 14 octobre 2026).
+        if (serre[i] && r() < 0.08) {
           const angle = r() * Math.PI * 2;
-          const force = (80 + r() * 160) * coup;
+          const force = (100 + r() * 180) * coup;
+          VX[i] += Math.cos(angle) * force;
+          VY[i] += Math.sin(angle) * force;
+        } else if (enCase[i] && r() < 0.02) {
+          const angle = r() * Math.PI * 2;
+          const force = (40 + r() * 70) * coup;
           VX[i] += Math.cos(angle) * force;
           VY[i] += Math.sin(angle) * force;
         }
+        enCase[i] = 0;
         // L'éternuement souffle toute la salle vers les murs.
         if (eternue !== null && t >= eternue && t < eternue + PAS_DE_FOULE_MS) {
           const dx = X[i] - centre.x;

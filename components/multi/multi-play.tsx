@@ -305,7 +305,7 @@ function BandeauDesJoueurs({ joueurs, username }: { joueurs: JoueurVu[]; usernam
             }`}
             style={{ borderColor: j.username === username ? "var(--candy-gold)" : "var(--border)" }}
           >
-            <FigureDuJoueur avatar={j.avatar} joueur={j.username} className="size-[1.4em]" />
+            <FigureDuJoueur avatar={j.avatar} joueur={j.username} className="size-[1.4em]" vivante={!j.abandonne} />
             {!j.abandonne && (
               <span
                 aria-hidden="true"

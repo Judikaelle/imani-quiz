@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import { svgDeFigure } from "./dessin";
 import {
   CATEGORIES,
+  decalageDeVie,
   encoderFigure,
   estFigure,
   type Figure,
@@ -134,5 +135,29 @@ describe("le dessin", () => {
 
   it("ne garde de l'identifiant que des lettres et des chiffres", () => {
     assert.match(svgDeFigure(ROSE, { id: ':r1:"><script>' }), /id="r1scriptg"/);
+  });
+});
+
+describe("des figures vivantes, chacune à son rythme", () => {
+  it("le même décalage pour le même joueur, sur tous les écrans", () => {
+    assert.equal(decalageDeVie("pierre"), decalageDeVie("pierre"));
+  });
+
+  it("une table entière ne cligne pas d'un même geste", () => {
+    const noms = ["pierre", "tony", "demo", "bot-bip", "bot-pixel", "bot-boulon", "bot-watt", "bot-circuit"];
+    const decalages = noms.map(decalageDeVie);
+    for (const d of decalages) assert.ok(d >= 0 && d < 6, `hors de la plage : ${d}`);
+    const distincts = new Set(decalages.map((d) => Math.round(d * 4)));
+    assert.ok(distincts.size >= 6, `trop de figures en phase : ${decalages.join(", ")}`);
+  });
+});
+
+describe("la figure sonnée", () => {
+  it("porte des yeux en croix, cachés tant qu'elle n'est pas sonnée — un par œil", () => {
+    const deux = svgDeFigure(ROSE, { id: "a" });
+    assert.match(deux, /class="figure-ko"/);
+    assert.equal(deux.match(/figure-ko-croix/g)?.length, 2);
+    const cyclope = svgDeFigure({ ...ROSE, yeux: "cyclope" }, { id: "b" });
+    assert.equal(cyclope.match(/figure-ko-croix/g)?.length, 1);
   });
 });

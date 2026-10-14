@@ -144,6 +144,43 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.58.0",
+    date: "2026-10-14",
+    heure: "14:45",
+    pousseur: "Tony",
+    title: "La trappe retombe du ciel",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**La retombée du ciel**&nbsp;: qui tombe par une trappe retombe aussitôt sur sa case, une ombre l’annonce, et c’est le choc qui lui prend son cœur, dans un éclat de grains au pointillé. **La vie perdue se voit en grand**&nbsp;: un gros cœur jaillit au-dessus de la case, se fend et part en grains, avec un «&nbsp;−1&nbsp;». Les cœurs des cases sont plus gros.",
+      },
+      {
+        kind: "ajout",
+        text: "**Sonnée sur sa dernière vie**&nbsp;: la figure retombe les yeux en croix, trois étoiles lui tournent autour de la tête, elle vacille, puis le gris monte et sa case passe hors jeu.",
+      },
+      {
+        kind: "ajout",
+        text: "**Les taquineries**&nbsp;: les figures se parlent pendant la trappe, d’après la question jouée — «&nbsp;Plus qu’une vie, Bip&nbsp;!&nbsp;», «&nbsp;Décide-toi&nbsp;!&nbsp;» à qui a changé d’avis trois fois, «&nbsp;Personne avec toi&nbsp;?&nbsp;», «&nbsp;Juste à temps&nbsp;!&nbsp;», puis «&nbsp;Bon voyage&nbsp;!&nbsp;» depuis la bonne case. Avant les trappes, on chambre le danger, jamais l’erreur&nbsp;; ta figure ne parle jamais à ta place.",
+      },
+      {
+        kind: "changement",
+        text: "**Une foule, plus une classe**&nbsp;: les figures s’éparpillent dans toute leur case au lieu de s’y ranger, chacune penche à sa façon et déambule, et la bousculade est plus vive. **Chacune quitte sa colonne à son rythme**, juste avant son premier geste rejoué&nbsp;: le terrain se remplit comme la question s’est jouée, les rapides d’abord.",
+      },
+      {
+        kind: "changement",
+        text: "**Les figures vivent pendant la question**, dans les colonnes de la royale comme en haut du Multijoueur&nbsp;: elles respirent, se balancent, sautillent de temps en temps, clignent et regardent ailleurs, chacune à son rythme. **Les tuiles de la royale sont carrées**, et celles de dernière vie ne clignotent plus&nbsp;: un liseré rouge, fixe.",
+      },
+      {
+        kind: "changement",
+        text: "**La trappe s’allège**&nbsp;: plus de lettres A, B, C, D devant les propositions, une trappe ouverte prend la couleur des cases en plus sombre au lieu du noir, et l’orateur du mot de la fin ne sautille plus pendant qu’il parle.",
+      },
+      {
+        kind: "correctif",
+        text: "**Qui n’a pas répondu est puni d’entrée**&nbsp;: dès le début de la trappe, il retombe du ciel sur sa case et perd sa vie au choc, puis regarde la suite depuis sa colonne. Il flottait près d’elle pendant tout le rejeu, puis tombait au milieu des trappes sans qu’on comprenne pourquoi.",
+      },
+    ],
+  },
+  {
     version: "0.57.20",
     date: "2026-10-14",
     heure: "14:00",
