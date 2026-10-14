@@ -16,7 +16,6 @@ import {
   capaciteDeTrappe,
   contourA,
   casesA,
-  comptesA,
   diametreDeFoule,
   enteteA,
   type EntreeDeTrappe,
@@ -265,9 +264,6 @@ export function TrappeDeRoyale({
                 data-mien={monSort?.choix === label ? "" : undefined}
               >
                 <span className="trappe-dalle__texte">{label}</span>
-                <i className="trappe-compte" data-trappe-compte={i} aria-hidden="true">
-                  0
-                </i>
                 {/* Ce qu'il en reste une fois la trappe ouverte : le fond sombre, et son libellé. */}
                 <span className="trappe-dalle__trou" aria-hidden="true">
                   {label}
@@ -630,7 +626,6 @@ function peintreDe(racine: HTMLElement, plan: PlanDeTrappe, foule: Foule | undef
   const tuiles = new Map<string, HTMLElement[]>();
   for (const el of tous("[data-figure]")) tuiles.set(el.dataset.figure!, [...(tuiles.get(el.dataset.figure!) ?? []), el]);
   const dalles = tous("[data-trappe-dalle]");
-  const comptes = tous("[data-trappe-compte]");
   const bulles = tous("[data-trappe-bulle]");
   const moments = new Map(tous("[data-moment]").map((el) => [el.dataset.moment!, el]));
   const chrono = racine.querySelector<HTMLElement>("[data-trappe-chrono]");
@@ -789,7 +784,6 @@ function peintreDe(racine: HTMLElement, plan: PlanDeTrappe, foule: Foule | undef
       ecrire(dalle, "data-focus", ma.focus === i ? "" : null);
       ecrire(dalle, "data-choisie", ma.choisie === i ? "" : null);
     });
-    comptesA(plan, t).forEach((n, i) => texte(comptes[i], String(n)));
     ecrire(racine, "data-secousse", secousseA(plan, t) ? "" : null);
 
     plan.bulles.forEach((b, i) => {

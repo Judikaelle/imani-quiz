@@ -20,7 +20,6 @@ import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { ColonnesDeRoyale } from "@/components/royale/colonnes-de-royale";
 import { JaugeDeRoyale } from "@/components/royale/jauge-de-royale";
 import { TrappeDeRoyale } from "@/components/royale/trappe-de-royale";
-import { VoletDeRoyale } from "@/components/royale/passage";
 import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
 import { useFinDeChargement } from "@/components/ui/attente";
 import { LoadingScreen } from "@/components/ui/loading-screen";
@@ -413,12 +412,9 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
         {annonce}
       </p>
       <ScenesDeRoyale couches={couches} />
-      {/* Le volet vertical vers la réponse, l'horizontal vers la question suivante. */}
-      {passageEntree?.phase != null ? (
-        <VoletDeRoyale sens="vertical" profil={VOLET_D_ENTREE} etat={passageEntree} />
-      ) : passageSortie?.phase != null ? (
-        <VoletDeRoyale sens="horizontal" profil={VOLET_DE_SORTIE} etat={passageSortie} />
-      ) : null}
+      {/* Plus de volet jaune entre la question et la trappe (Tony, 14 octobre
+          2026) : l'écran change d'un coup, comme il le faisait déjà sous
+          mouvement réduit. Les temps du passage restent réservés. */}
     </div>
   );
 

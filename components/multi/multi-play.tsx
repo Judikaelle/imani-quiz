@@ -323,7 +323,8 @@ const PODIUM = [
   { place: 0, hauteur: "h-28", teinte: "var(--candy-gold)" },
   { place: 2, hauteur: "h-14", teinte: "var(--candy-gold)" },
 ] as const;
-const MEDAILLES = ["🥇", "🥈", "🥉"];
+// Le podium, dans les emojis de Firefox : 🥇🥈🥉 n'y existent pas.
+const MEDAILLES = ["🏆", "🏅", "🎖️"];
 
 function Classement({
   etat,

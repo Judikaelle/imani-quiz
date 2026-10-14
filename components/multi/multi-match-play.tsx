@@ -99,7 +99,7 @@ function MatchTracker({
 
 function RoundBadge({ outcome, mesVictoires }: { outcome: "win" | "loss" | "draw"; mesVictoires: number }) {
   const tone = outcome === "win" ? "var(--candy-win)" : outcome === "loss" ? "var(--candy-lose)" : "var(--candy-gold)";
-  const label = outcome === "win" ? "🏆 Manche gagnée" : outcome === "loss" ? "😔 Manche perdue" : "🤝 Manche partagée";
+  const label = outcome === "win" ? "🏆 Manche gagnée" : outcome === "loss" ? "😔 Manche perdue" : "🙌 Manche partagée";
   return (
     <span className="candy-panel inline-flex items-center gap-2 px-4 py-2 text-sm font-black" style={{ borderColor: tone, color: tone }}>
       {label}

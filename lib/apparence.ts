@@ -99,12 +99,12 @@ export interface Decor {
 }
 
 export const DECORS = [
-  { id: "friandises", nom: "Friandises", embleme: "🃏", semis: ["🍬", "🎲", "🍭", "🎈", "🧁", "⭐", "🍌", "🍌"] },
-  { id: "savoirs", nom: "Savoirs", embleme: "🧠", semis: ["📚", "💡", "🔭", "🧪", "🌍", "✏️", "❓", "🎓"] },
-  { id: "espace", nom: "Espace", embleme: "🪐", semis: ["🚀", "⭐", "🌙", "☄️", "🛸", "✨", "🌟", "🌍"] },
-  { id: "jardin", nom: "Jardin", embleme: "🌻", semis: ["🍃", "🌸", "🐝", "🍄", "🌼", "🦋", "🐞", "🌿"] },
-  { id: "jeux", nom: "Salle de jeux", embleme: "🎲", semis: ["🎮", "🕹️", "🧩", "♟️", "🎯", "🃏", "🎳", "🏆"] },
-  { id: "ocean", nom: "Océan", embleme: "🐙", semis: ["🐠", "🐚", "🫧", "🐳", "🦀", "🌊", "🐟", "🫧"] },
+  { id: "friandises", nom: "Friandises", embleme: "🃏", semis: ["🍬", "🎲", "🍭", "🎈", "🍰", "⭐", "🍌", "🍌"] },
+  { id: "savoirs", nom: "Savoirs", embleme: "💡", semis: ["📚", "💡", "🔭", "🔬", "🌍", "✏️", "❓", "🎓"] },
+  { id: "espace", nom: "Espace", embleme: "🌠", semis: ["🚀", "⭐", "🌙", "💫", "👽", "✨", "🌟", "🌍"] },
+  { id: "jardin", nom: "Jardin", embleme: "🌻", semis: ["🍃", "🌸", "🐝", "🍄", "🌼", "🐛", "🐞", "🌿"] },
+  { id: "jeux", nom: "Salle de jeux", embleme: "🎲", semis: ["🎮", "👾", "🎴", "🎱", "🎯", "🃏", "🎳", "🏆"] },
+  { id: "ocean", nom: "Océan", embleme: "🐙", semis: ["🐠", "🐚", "🐬", "🐳", "🐋", "🌊", "🐟", "🐡"] },
   { id: "aucun", nom: "Aucun", embleme: null, semis: [] },
 ] as const satisfies readonly Decor[];
 
