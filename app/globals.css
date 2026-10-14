@@ -2193,8 +2193,16 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 .trappe-dalle[data-ouverte] .trappe-vantail--d {
   transform: rotateY(-80deg);
 }
-/* En fin de scène, les battants reviennent : la trappe se referme pour la
-   question suivante. */
+/* En fin de scène, les battants reviennent sur leurs charnières : la trappe
+   se referme pour la question suivante. Le fond sombre reste visible jusqu'à
+   ce qu'ils se rejoignent — sans lui, ils se rabattaient sur une case déjà
+   pleine, et on ne voyait rien se fermer. */
+.trappe-dalle[data-refermee] {
+  background: radial-gradient(color-mix(in srgb, var(--card) 62%, #000), color-mix(in srgb, var(--card) 76%, #000) 75%);
+}
+.trappe-dalle[data-refermee] .trappe-trou {
+  opacity: 1;
+}
 .trappe-dalle[data-refermee] .trappe-vantail--g {
   animation: trappe-referme-g 450ms cubic-bezier(0.3, 0, 0.3, 1) both;
 }
@@ -2375,8 +2383,20 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   pointer-events: none;
 }
 /* Plus de cercle autour de ma figure ni de celles des manettes (Tony,
-   14 octobre 2026) : ma figure a un projecteur, peint sur la toile, et la
-   manette se lit à ses sauts de case en case. */
+   14 octobre 2026). Ma figure a un CONTOUR LUMINEUX qui épouse sa silhouette
+   et pulse doucement ; la manette se lit à ses sauts de case en case. */
+.trappe-boule[data-contour] .trappe-boule__figure {
+  animation: trappe-contour 1.6s ease-in-out infinite;
+}
+@keyframes trappe-contour {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 2px var(--candy-gold)) drop-shadow(0 0 5px color-mix(in srgb, var(--candy-gold) 60%, transparent));
+  }
+  50% {
+    filter: drop-shadow(0 0 3px var(--candy-gold)) drop-shadow(0 0 11px color-mix(in srgb, var(--candy-gold) 85%, transparent));
+  }
+}
 /* Les resquilleurs, au moment d'être renvoyés : cerclés de rouge. */
 .trappe-boule[data-resquille]::after {
   inset: -12%;
@@ -2945,6 +2965,11 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   .trappe-generique[data-visible] div,
   .trappe-calque .trappe-panne[data-visible] {
     animation: none;
+  }
+  /* Le contour de ma figure reste lumineux, sans pulser. */
+  .trappe-boule[data-contour] .trappe-boule__figure {
+    animation: none;
+    filter: drop-shadow(0 0 3px var(--candy-gold)) drop-shadow(0 0 8px color-mix(in srgb, var(--candy-gold) 70%, transparent));
   }
   .trappe-annonce,
   .trappe-clac,

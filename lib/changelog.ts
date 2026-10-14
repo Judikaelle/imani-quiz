@@ -160,7 +160,7 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "ajout",
-        text: "**Les taquineries**&nbsp;: les figures se parlent pendant la trappe, d’après la question jouée — «&nbsp;Plus qu’une vie, Bip&nbsp;!&nbsp;», «&nbsp;Décide-toi&nbsp;!&nbsp;» à qui a changé d’avis trois fois, «&nbsp;Personne avec toi&nbsp;?&nbsp;», «&nbsp;Juste à temps&nbsp;!&nbsp;», puis «&nbsp;Bon voyage&nbsp;!&nbsp;» depuis la bonne case. Avant les trappes, on chambre le danger, jamais l’erreur&nbsp;; ta figure ne parle jamais à ta place.",
+        text: "**Les taquineries**&nbsp;: les figures se parlent pendant la trappe, d’après la question jouée — «&nbsp;Plus qu’une vie, Bip&nbsp;!&nbsp;», «&nbsp;Décide-toi&nbsp;!&nbsp;» à qui a changé d’avis trois fois, «&nbsp;Personne avec toi&nbsp;?&nbsp;», «&nbsp;Juste à temps&nbsp;!&nbsp;», puis «&nbsp;Bon voyage&nbsp;!&nbsp;» depuis la bonne case — et «&nbsp;Tchao les losers&nbsp;!&nbsp;» quand une trappe emporte du monde. Avant les trappes, on chambre le danger, jamais l’erreur&nbsp;; ta figure ne parle jamais à ta place.",
       },
       {
         kind: "changement",
@@ -176,11 +176,11 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "changement",
-        text: "**Un projecteur sur ta figure**, à la place du cercle blanc&nbsp;: un faisceau chaud la suit sur le terrain, avec une flaque de lumière à ses pieds, et s’éteint si elle tombe. Le cercle doré des manettes disparaît aussi&nbsp;: elles se reconnaissent à leurs sauts de case en case.",
+        text: "**Un contour lumineux autour de ta figure**, à la place du cercle blanc&nbsp;: un halo doré épouse sa silhouette et pulse doucement sur le terrain, et s’éteint si elle tombe. Le cercle doré des manettes disparaît aussi&nbsp;: elles se reconnaissent à leurs sauts de case en case.",
       },
       {
         kind: "correctif",
-        text: "**Qui n’a pas répondu est puni d’entrée**&nbsp;: dès le début de la trappe, il retombe du ciel sur sa case et perd sa vie au choc, puis regarde la suite depuis sa colonne. Il flottait près d’elle pendant tout le rejeu, puis tombait au milieu des trappes sans qu’on comprenne pourquoi.",
+        text: "**Qui n’a pas répondu est puni à l’annonce**&nbsp;: il reste dans sa case pendant le rejeu, puis, à «&nbsp;Et la bonne réponse est…&nbsp;», il est aspiré vers le haut, retombe du ciel et perd sa vie au choc, avant les trappes. Il flottait près de sa colonne pendant tout le rejeu, puis tombait au milieu des trappes sans qu’on comprenne pourquoi.",
       },
     ],
   },
