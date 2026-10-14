@@ -428,6 +428,18 @@ export function consequenceDuDepart(
   if (statut === "waiting") {
     return hote ? "Le salon fermera : personne d'autre ne peut lancer la partie." : "Tu quittes le salon ; les autres t'y attendaient.";
   }
+  if (mode === "royale") {
+    // En royale, ce que partir coûte n'est pas la suite de la partie — elle
+    // continue, ou un dernier debout la gagne —, c'est le rang : qui part
+    // passe derrière tous les éliminés (classementRoyale, lib/multi/royale.ts),
+    // alors que rester à table, même sans vie, garde le sien.
+    if (partieSArreteApresDepart(restants, mode)) {
+      return restants.length === 1
+        ? "La royale s'arrêtera : la dernière personne debout la gagnera."
+        : "La royale s'arrêtera : il ne restera personne debout.";
+    }
+    return "Tu passeras en fin de classement, derrière qui a perdu toutes ses vies : rester à table, même sans vie, garde ton rang.";
+  }
   if (partieSArreteApresDepart(restants, mode)) return "La partie s'arrêtera : il ne restera personne à affronter.";
   return "Tu la quittes ; elle continue sans toi.";
 }

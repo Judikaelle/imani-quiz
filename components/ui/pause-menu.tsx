@@ -1,61 +1,74 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
-import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { IconVolume } from "@/components/ui/icons";
+import { OptionsPanel } from "@/components/quiz/options/panneau";
 import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
-import { readMaster, useMasterVolume, writeMaster } from "@/lib/audio";
-import { registerAdjustable } from "@/lib/gamepad/adjustable-registry";
-import { usePartieEnCours } from "@/lib/nav/partie";
+import { usePartieEnCours, useSalon } from "@/lib/nav/partie";
+import { legendeDePause } from "@/lib/nav/pause";
 import { demandeConfirmation } from "@/lib/nav/routes";
-import { NAV_BACK, NAV_FORWARD } from "@/lib/nav/transition";
+import { NAV_BACK } from "@/lib/nav/transition";
 
 /**
  * Le menu de pause, ouvert par Start à la manette ou par Échap au clavier.
  *
  * C'est la convention de tous les jeux, et elle répond à un vrai besoin :
- * atteindre les options, couper le son ou quitter sans avoir à retrouver le
- * bouton correspondant à l'écran où l'on se trouve — ni à en sortir.
+ * atteindre les options ou quitter sans avoir à retrouver le bouton
+ * correspondant à l'écran où l'on se trouve — ni à en sortir.
  *
  * Il ne met pas la partie en pause pour autant : le chrono est arbitré par le
  * serveur et l'adversaire continue de jouer. Le dire franchement vaut mieux
  * que laisser croire à une pause qui n'existe pas.
+ *
+ * LES OPTIONS S'OUVRENT ICI MÊME, et non plus sur leur page : le lien quittait
+ * l'écran, donc la partie — on allait baisser la musique et on en sortait.
+ * Elles prennent la place du menu dans la même fenêtre, sans la rubrique du
+ * compte (voir OptionsPanel) ; Échap ou B y reviennent au menu. Le volume
+ * général et les Nouveautés en sont partis, le 14 octobre 2026 : le premier
+ * est déjà dans la barre système, les secondes au menu principal.
  */
 export function PauseMenu() {
   const [ouvert, setOuvert] = useState(false);
+  const [vue, setVue] = useState<"menu" | "options">("menu");
   const pathname = usePathname();
   const router = useRouter();
-  const master = useMasterVolume();
   const enPartie = demandeConfirmation(pathname, usePartieEnCours());
+  const salon = useSalon();
 
   useEffect(() => {
+    const fermer = () => {
+      setOuvert(false);
+      setVue("menu");
+    };
     // Ne s'ouvre pas par-dessus une autre fenêtre — le tuto, la confirmation
     // d'abandon : Échap ou Start y voulaient la refermer, pas empiler la pause.
     // Lue avant la mise à jour : ouvert, le menu est lui-même cette fenêtre.
     const bascule = () => {
       const autre = document.querySelector('[aria-modal="true"]');
       setOuvert((v) => !v && !autre);
+      setVue("menu");
     };
+    // Dans les options, Échap et B reviennent au menu ; Start, lui, referme
+    // tout, comme il l'a ouvert.
     const auClavier = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { e.preventDefault(); bascule(); }
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      if (vue === "options") setVue("menu");
+      else bascule();
     };
-    // B à la manette : refermer, comme partout où une fenêtre est ouverte.
-    const fermer = () => setOuvert(false);
+    const retour = () => {
+      if (vue === "options") setVue("menu");
+      else fermer();
+    };
     window.addEventListener("duel:pause", bascule);
-    window.addEventListener("duel:fermer", fermer);
+    window.addEventListener("duel:fermer", retour);
     window.addEventListener("keydown", auClavier);
     return () => {
       window.removeEventListener("duel:pause", bascule);
-      window.removeEventListener("duel:fermer", fermer);
+      window.removeEventListener("duel:fermer", retour);
       window.removeEventListener("keydown", auClavier);
     };
-  }, []);
-
-  // Le curseur de volume se règle à la manette comme celui de la barre : sans
-  // cet enregistrement, A n'y faisait rien et ◀ ▶ quittaient le curseur.
-  const volumeId = useId();
-  useEffect(() => registerAdjustable(volumeId, (delta) => writeMaster(readMaster() + delta * 0.1)), [volumeId]);
+  }, [vue]);
 
   // Un changement d'écran referme le menu : le garder ouvert par-dessus la
   // page d'arrivée n'a aucun sens. Ajusté pendant le rendu et non dans un
@@ -70,7 +83,26 @@ export function PauseMenu() {
   if (dernierChemin !== pathname) {
     setDernierChemin(pathname);
     setOuvert(false);
+    setVue("menu");
   }
+
+  // En entrant dans les options, le curseur se pose sur la rubrique ouverte ;
+  // en en revenant, sur « Options » — et non sur « Reprendre », qui
+  // refermerait tout au premier A.
+  const boutonOptions = useRef<HTMLButtonElement>(null);
+  const dejaOuvertes = useRef(false);
+  useEffect(() => {
+    if (!ouvert) {
+      dejaOuvertes.current = false;
+      return;
+    }
+    if (vue === "options") {
+      dejaOuvertes.current = true;
+      boite.current?.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus();
+    } else if (dejaOuvertes.current) {
+      boutonOptions.current?.focus();
+    }
+  }, [ouvert, vue]);
 
   // Rien sur l'écran de connexion : ses deux liens y mèneraient vers des
   // pages qu'on n'a pas encore le droit de voir.
@@ -81,80 +113,72 @@ export function PauseMenu() {
   const lien = "candy-btn w-full px-6 py-4 text-lg";
 
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby="titre-pause" className="fixed inset-0 z-[60] grid place-items-center bg-black/70 px-6">
-      <div ref={boite} className="candy-card w-full max-w-sm p-8">
-        <p id="titre-pause" className="candy-title mb-1 text-center text-4xl" style={{ color: "var(--candy-gold)" }}>
-          {enPartie ? "Pause" : "Menu"}
-        </p>
-        <p className="mb-7 text-center text-xs text-muted-foreground">
-          {enPartie ? "Le chrono continue de tourner — l'arbitrage est côté serveur." : "Start ou Échap pour refermer."}
-        </p>
+    <div role="dialog" aria-modal="true" aria-labelledby="titre-pause" className="fixed inset-0 z-[60] grid place-items-center bg-black/70 px-6 py-6">
+      {vue === "options" ? (
+        <div ref={boite} className="candy-card flex max-h-full w-full max-w-4xl flex-col overflow-y-auto p-6 sm:p-8">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <p id="titre-pause" className="candy-title text-4xl" style={{ color: "var(--candy-gold)" }}>
+              Options
+            </p>
+            <button type="button" onClick={() => setVue("menu")} className="candy-btn bg-card px-5 py-2.5 text-sm">
+              ‹ Retour
+            </button>
+          </div>
+          <OptionsPanel />
+        </div>
+      ) : (
+        <div ref={boite} className="candy-card w-full max-w-sm p-8">
+          <p id="titre-pause" className="candy-title mb-1 text-center text-4xl" style={{ color: "var(--candy-gold)" }}>
+            {enPartie ? "Pause" : "Menu"}
+          </p>
+          <p className="mb-7 text-center text-xs text-muted-foreground">
+            {legendeDePause(enPartie, salon)}
+          </p>
 
-        <div className="flex flex-col gap-3">
-          <button
-            type="button"
-            // Le focus entre dans la fenêtre, sur ce qui la referme : sans
-            // cela il resterait derrière, sur un écran devenu inatteignable.
-            autoFocus
-            onClick={() => setOuvert(false)}
-            className={lien}
-            style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)", color: "#fff" }}
-          >
-            Reprendre
-          </button>
-
-          <div className="candy-panel flex items-center gap-3 px-5 py-3">
+          <div className="flex flex-col gap-3">
             <button
               type="button"
-              onClick={() => writeMaster(master > 0 ? 0 : 0.7)}
-              aria-label={master > 0 ? "Couper le son" : "Rétablir le son"}
-              className="text-muted-foreground transition-colors hover:text-foreground"
+              // Le focus entre dans la fenêtre, sur ce qui la referme : sans
+              // cela il resterait derrière, sur un écran devenu inatteignable.
+              autoFocus
+              onClick={() => setOuvert(false)}
+              className={lien}
+              style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)", color: "#fff" }}
             >
-              <IconVolume level={master} size={22} />
+              Reprendre
             </button>
-            <input
-              type="range"
-              min={0}
-              max={1}
-              step={0.05}
-              value={master}
-              onChange={(e) => writeMaster(Number(e.target.value))}
-              aria-label="Volume général"
-              data-adjust-id={volumeId}
-              className="h-1.5 flex-1 cursor-pointer"
-              style={{ accentColor: "var(--candy-gold)" }}
-            />
-            <span className="w-10 text-right text-xs font-black tabular-nums text-muted-foreground">
-              {Math.round(master * 100)}&nbsp;%
-            </span>
+
+            <button ref={boutonOptions} type="button" onClick={() => setVue("options")} className={`${lien} bg-card`}>
+              Options
+            </button>
+
+            {/* Déjà au menu principal : le bouton n'aurait nulle part où aller. */}
+            {!auMenu && (
+              <button
+                type="button"
+                onClick={() => {
+                  setOuvert(false);
+                  // La barre système porte déjà la confirmation d'abandon : on lui
+                  // laisse la main plutôt que de dupliquer la garde ici.
+                  if (enPartie) window.dispatchEvent(new Event("duel:back"));
+                  else router.push("/", { transitionTypes: [NAV_BACK] });
+                }}
+                // En rouge en partie, comme le « Quitter » de la confirmation
+                // qui suit : c'est un départ qui coûte. Hors partie, revenir au
+                // menu ne coûte rien, et garde sa forme discrète.
+                className={enPartie ? `${lien} text-white` : `${lien} bg-transparent text-muted-foreground`}
+                style={
+                  enPartie
+                    ? { background: "var(--candy-lose)", borderColor: "var(--candy-p2-deep)" }
+                    : { borderColor: "var(--border)", boxShadow: "none" }
+                }
+              >
+                {enPartie ? "Quitter la partie" : "Retour au menu"}
+              </button>
+            )}
           </div>
-
-          <Link href="/options" transitionTypes={[NAV_FORWARD]} className={`${lien} bg-card text-center`}>
-            Options
-          </Link>
-          <Link href="/nouveautes" transitionTypes={[NAV_FORWARD]} className={`${lien} bg-card text-center`}>
-            Nouveautés
-          </Link>
-
-          {/* Déjà au menu principal : le bouton n'aurait nulle part où aller. */}
-          {!auMenu && (
-          <button
-            type="button"
-            onClick={() => {
-              setOuvert(false);
-              // La barre système porte déjà la confirmation d'abandon : on lui
-              // laisse la main plutôt que de dupliquer la garde ici.
-              if (enPartie) window.dispatchEvent(new Event("duel:back"));
-              else router.push("/", { transitionTypes: [NAV_BACK] });
-            }}
-            className={`${lien} bg-transparent text-muted-foreground`}
-            style={{ borderColor: "var(--border)", boxShadow: "none" }}
-          >
-            {enPartie ? "Quitter la partie" : "Retour au menu"}
-          </button>
-          )}
         </div>
-      </div>
+      )}
     </div>
   );
 }

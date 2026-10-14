@@ -5,9 +5,8 @@ import { DateLocale } from "@/components/ui/date-locale";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { rejouerErreursAction } from "@/app/solo/actions";
-import { ExplicationSaillante } from "@/components/quiz/explication-saillante";
+import { ExplicationSourcee } from "@/components/quiz/explication-sourcee";
 import { CONFIDENCE_BY_VALUE, CONFIDENCE_RANK } from "@/lib/quiz/confidence";
-import { detacherSource } from "@/lib/quiz/explication";
 import type { DuelMistake } from "@/lib/duel/history";
 
 /**
@@ -46,36 +45,6 @@ function garde(m: DuelMistake, filtre: Filtre): boolean {
   if (filtre === "repetees") return m.times > 1;
   if (filtre === "assurees") return assuree(m);
   return true;
-}
-
-/**
- * L'explication, et sa source réduite à un mot sur lequel appuyer.
- *
- * Le corpus vient de Hyphe, où l'explication cite sa source par une adresse
- * complète. Affichée telle quelle, elle faisait cent vingt caractères de
- * texte mort au bout de chaque carte — illisible, incliquable, et sans
- * coupure où revenir à la ligne.
- */
-function Explication({ texte }: { texte: string }) {
-  const { texte: corps, source } = detacherSource(texte);
-  return (
-    <p className="text-sm leading-relaxed text-muted-foreground">
-      <ExplicationSaillante texte={corps} />
-      {source && (
-        <>
-          {" "}
-          <a
-            href={source.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-bold underline decoration-dotted underline-offset-4 hover:text-foreground"
-          >
-            {source.libelle}
-          </a>
-        </>
-      )}
-    </p>
-  );
 }
 
 export function DuelMistakes({ mistakes }: { mistakes: DuelMistake[] }) {
@@ -212,7 +181,7 @@ export function DuelMistakes({ mistakes }: { mistakes: DuelMistake[] }) {
                 <span className="font-bold">Pourquoi c&apos;était faux :</span> {m.choiceNote}
               </p>
             )}
-            {m.explanation && <Explication texte={m.explanation} />}
+            {m.explanation && <ExplicationSourcee texte={m.explanation} />}
 
             <p className="mt-4 text-xs text-muted-foreground">
               {m.documentTitle} · ratée le{" "}
