@@ -626,11 +626,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Kejelcha a repris le record le 23 août 2026 (56 min 51 s, homologation en attente) : la question, sur Lisbonne en mars 2026, reste juste ; l'explication est à revoir à l'homologation.",
   },
   {
-    question: "3c9b8dfb-832d-4138-9b9e-043693bfb829", // n° 37
-    categorie: "a-trancher",
-    motif: "Doublon partiel : une question signalée par Hyphe (7323f983…, « Le paradoxe de Simpson décrit une situation où : ») pose le même fait dans l'autre sens. Laquelle garder ?",
-  },
-  {
     question: "3dd4c568-6748-4912-8c8e-541274395037", // n° 50
     categorie: "a-trancher",
     motif: "Énoncé refait (il contenait la réponse et donnait 1989, réponse de la n° 30 du lot 7) ; une question encore à vérifier (5e498943…) pose la même. Laquelle garder ?",
@@ -741,7 +736,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "4b3b5a13-d693-4a2d-a4d8-b690968edc1b", // n° 42
     categorie: "a-trancher",
-    motif: "Doublon partiel : la n° 41 du lot 10 (quel dieu manie Mjöllnir ?) et 2296e53c, signalée (les nains qui l'ont forgé), nomment Mjöllnir, réponse de celle-ci. Thor n'est plus nommé ici. Que garder ?",
+    motif: "Doublon partiel : la n° 41 du lot 10 (quel dieu manie Mjöllnir ?) nomme Mjöllnir, réponse de celle-ci. Thor n'est plus nommé ici. Que garder ?",
   },
   {
     question: "4b5d935d-9066-4d72-b8cc-4ffd4b52a033", // n° 44
@@ -920,7 +915,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "5aa7d952-7ac2-47ae-886f-15d21a41a08c", // n° 26
     categorie: "a-trancher",
-    motif: "Doublon partiel : une question encore à vérifier (861d7d88…) demande comment Durkheim nomme ce dérèglement, l'anomie ; chacune donne la réponse de l'autre, et 56545d56… (suicide anomique) aussi. Que garder ?",
+    motif: "Une question encore à vérifier (a413e177…, le suicide « lié à l'anomie ») nomme Durkheim avec l'anomie : elle donne la réponse de celle-ci. Que garder ?",
   },
   {
     question: "5b212b6f-fed7-4bc3-bd60-1df378074a9f", // n° 34
@@ -1370,11 +1365,6 @@ export const DOUTES: readonly Doute[] = [
   },
   // Lot 33
   {
-    question: "8a8bfbab-1f03-435c-b73e-729b683d53f4", // n° 2
-    categorie: "a-trancher",
-    motif: "Une question signalée (3c75c26a…, les trois phases « par lesquelles Arnold van Gennep » définit les rites de passage) nomme la réponse de celle-ci : l'une des deux est à reformuler.",
-  },
-  {
     question: "8b0a68f1-4a19-4a52-9093-d586e368481e", // n° 6
     categorie: "a-trancher",
     motif: "Une question encore à vérifier (e4d148c6…, Brahmagupta, qui « généralise la formule de Héron ») nomme la réponse de celle-ci : l'une des deux est à reformuler.",
@@ -1621,11 +1611,6 @@ export const DOUTES: readonly Doute[] = [
   },
   // Lot 39
   {
-    question: "a6bcd99c-ff1d-4718-8fbf-a8b36eec0797", // n° 1
-    categorie: "a-trancher",
-    motif: "Une question signalée (2104bb4c…, le concept de « Stone Age Economics ») nomme Sahlins, réponse de celle-ci ; la « première société d'abondance » est retirée d'ici.",
-  },
-  {
     question: "a7161432-646d-440c-b790-3243c1c2349c", // n° 6
     categorie: "date",
     motif: "Premier problème du millénaire résolu : OpenAI annonce en septembre 2026 une solution de Navier-Stokes, que l'Institut Clay n'a pas encore reconnue. À suivre.",
@@ -1649,6 +1634,42 @@ export const DOUTES: readonly Doute[] = [
     question: "a8ecd94f-d7f7-4162-838c-6b06a1d79bc0", // n° 23
     categorie: "a-trancher",
     motif: "Une question encore à vérifier (ccc53fda…, Istanbul « de part et d'autre du détroit du Bosphore ») nomme la réponse de celle-ci.",
+  },
+  // Lot 40
+  {
+    question: "04695101-f786-45e6-a5f4-f39ef65366c9", // n° 2
+    categorie: "a-trancher",
+    motif: "L'énoncé nomme Malinowski, réponse de deux questions encore à vérifier (ea40ede5…, d18e6825…) : inévitable ici.",
+  },
+  {
+    question: "1f90f5d7-e6c2-44e4-9583-62dad45d095c", // n° 13
+    categorie: "a-trancher",
+    motif: "Déplacée sur le terrain de Barth chez les Pachtounes : elle doublait à l'envers la n° 23 du lot 9, qu'elle nomme encore (Barth, sans son livre de 1969). À garder ou à rendre ?",
+  },
+  {
+    question: "438fb3b2-aaf5-4dee-acd8-f4a8987e1dc3", // n° 30
+    categorie: "a-trancher",
+    motif: "La n° 11 du lot 1 (le peintre des « Nymphéas ») nomme la réponse de celle-ci, une question à image : inévitable.",
+  },
+  {
+    question: "54c6a073-8ad2-42d4-ab8b-0f51ef2cd232", // n° 36
+    categorie: "a-trancher",
+    motif: "Déplacée sur la loi de Dalton : elle doublait à l'envers la n° 29 du lot 2 (la loi de Gay-Lussac) et nommait la réponse de la n° 9 de ce lot. À garder ou à rendre ?",
+  },
+  {
+    question: "56545d56-2c5d-4e4c-bc5b-6d5f6ee90724", // n° 37
+    categorie: "a-trancher",
+    motif: "Déplacée sur le suicide fataliste : elle doublait une question encore à vérifier (a413e177…, le suicide anomique) et nommait Durkheim. À garder ou à rendre ?",
+  },
+  {
+    question: "626562be-4117-4de9-a7d3-aa43c03ed48d", // n° 42
+    categorie: "a-trancher",
+    motif: "Déplacée sur Kapitsa : elle doublait à l'envers une question vérifiée (507f347b…, Penzias et Wilson, Nobel de physique 1978). À garder ou à rendre ?",
+  },
+  {
+    question: "7323f983-748a-4533-ad6e-797ab8d3008a", // n° 48
+    categorie: "a-trancher",
+    motif: "Déplacée sur les admissions de Berkeley en 1973 : elle doublait à l'envers la n° 37 du lot 14 (le paradoxe de Simpson). À garder ou à rendre ?",
   },
 ];
 
