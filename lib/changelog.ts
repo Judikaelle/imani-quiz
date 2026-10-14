@@ -160,7 +160,7 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "changement",
-        text: "**Au salon, ta figure se retouche depuis ta propre place**, et non plus dans un bloc à part. «&nbsp;Quitter le salon&nbsp;» et le texte d’aide sont partis&nbsp;: on part par le menu de pause ou par la barre, dont la confirmation dit déjà ce que le départ coûte.",
+        text: "**Au salon, ta figure se retouche depuis ta propre place**, et non plus dans un bloc à part. «&nbsp;Quitter le salon&nbsp;» est parti&nbsp;: on part par le menu de pause ou par la barre, dont la confirmation dit déjà ce que le départ coûte. Le texte d’aide aussi, sauf en royale, où il dit la règle du mode.",
       },
       {
         kind: "changement",
