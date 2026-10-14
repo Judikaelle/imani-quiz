@@ -1,16 +1,22 @@
 "use client";
 
-import { type ReactNode, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { AtelierDeFigure } from "@/components/figure/atelier";
-import { FigureDuJoueur, FigureSvg } from "@/components/figure/figure";
+import { FigureDuJoueur } from "@/components/figure/figure";
 import { garderMaFigure } from "@/components/figure/ma-figure";
 import { CodeCard } from "@/components/quiz/duel-menu";
+import { Crans } from "@/components/quiz/crans";
 import type { useEffetsDuJeu } from "@/components/quiz/duel-sounds";
 import { TutoDesPoints } from "@/components/quiz/tuto-des-points";
+import { CroixDeFermeture } from "@/components/ui/croix-de-fermeture";
+import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
 import { playerName } from "@/lib/duel/display";
-import { decrireFigure, encoderFigure, type Figure, figureAuHasard, figureDe } from "@/lib/figure/figure";
+import { encoderFigure, type Figure, figureDe } from "@/lib/figure/figure";
 import { caractereDe, estBot } from "@/lib/multi/bots";
+import { cransAvec, type ReglageDuSalon } from "@/lib/multi/reglages-du-salon";
 import { MULTI_MIN_JOUEURS } from "@/lib/multi/regles";
+import { setSalon } from "@/lib/nav/partie";
 
 /**
  * Le salon d'une partie à plusieurs — Multijoueur, Battle Royale, Playoffs.
@@ -26,6 +32,12 @@ import { MULTI_MIN_JOUEURS } from "@/lib/multi/regles";
  * Deux tables, parce que deux tailles : huit places dessinées une à une, la
  * vide comprise — on voit qui manque —, ou une tablée de cinquante, où ne
  * s'affichent que les présents et où le reste se compte.
+ *
+ * Retouché le 14 octobre 2026, à la demande de Pierre : plus de « Quitter le
+ * salon » ni de texte d'aide sous le lancement — on part par le menu de pause
+ * ou la barre système, dont la confirmation dit déjà ce que le départ coûte ;
+ * la figure se retouche depuis sa propre place, et non plus dans un bloc à
+ * part ; l'hôte modifie les réglages de la partie sans la recréer.
  */
 
 export interface JoueurDuSalon {
@@ -46,6 +58,13 @@ export interface LancementDuSalon {
    */
   teinte: "victoire" | "or";
   onLancer: () => void;
+}
+
+/** Ce que l'hôte peut retoucher au salon, et comment l'enregistrer. */
+export interface ReglagesDuSalon {
+  champs: ReglageDuSalon[];
+  /** Les valeurs choisies, par `cle` ; rejette si le serveur refuse. */
+  enregistrer: (valeurs: Record<string, number>) => Promise<unknown>;
 }
 
 const BOUTON_DE_LANCEMENT = {
@@ -69,8 +88,7 @@ export function SalonDePartie({
   choisirFigure,
   playFx,
   lancement,
-  aide,
-  onQuitter,
+  reglages,
   tuto = false,
 }: {
   titre: string;
@@ -93,9 +111,8 @@ export function SalonDePartie({
   choisirFigure: (figure: string) => void;
   playFx: ReturnType<typeof useEffetsDuJeu>;
   lancement: LancementDuSalon;
-  aide: ReactNode;
-  /** Le départ confirmé : prévenir le serveur, puis s'en aller. */
-  onQuitter: () => void;
+  /** Les réglages que l'hôte peut retoucher avant de lancer. */
+  reglages?: ReglagesDuSalon;
   /** Le tuto des points — le seul temps mort du jeu, juste avant que ça compte. */
   tuto?: boolean;
 }) {
@@ -103,7 +120,21 @@ export function SalonDePartie({
   const moi = joueurs.find((j) => j.username === username);
   const assez = joueurs.length >= MULTI_MIN_JOUEURS;
   const restantes = plafond - joueurs.length;
-
+  const [atelier, setAtelier] = useState(false);
+  const [reglant, setReglant] = useState(false);
+  // Le menu de pause le lit : au salon, aucun chrono ne tourne encore.
+  useEffect(() => {
+    setSalon(hote ? "hote" : "invite");
+    return () => setSalon(null);
+  }, [hote]);
+  const figure = figureDe(moi?.avatar ?? null, username);
+  // Gardée, la figure va au compte (pour les prochaines parties, sur tous les
+  // appareils) et à cette partie-ci.
+  const garder = async (f: Figure) => {
+    const texte = encoderFigure(f);
+    choisirFigure(texte);
+    return garderMaFigure(texte);
+  };
 
   return (
     <div
@@ -125,6 +156,18 @@ export function SalonDePartie({
               {puce}
             </span>
           ))}
+          {/* Les puces disent les réglages ; l'hôte les retouche à côté,
+              plutôt que de fermer le salon pour en recréer un. */}
+          {hote && reglages && (
+            <button
+              type="button"
+              onClick={() => setReglant(true)}
+              aria-label="Modifier les réglages"
+              className="candy-btn flex items-center gap-1.5 bg-card px-3 py-1 text-xs"
+            >
+              <span aria-hidden="true">✏️</span> Modifier
+            </button>
+          )}
         </div>
       </div>
 
@@ -134,7 +177,15 @@ export function SalonDePartie({
         }`}
       >
         {tablee ? (
-          <Tablee joueurs={joueurs} hostUsername={hostUsername} username={username} hote={hote} restantes={restantes} retirerBot={retirerBot} />
+          <Tablee
+            joueurs={joueurs}
+            hostUsername={hostUsername}
+            username={username}
+            hote={hote}
+            restantes={restantes}
+            retirerBot={retirerBot}
+            modifierMaFigure={() => setAtelier(true)}
+          />
         ) : (
           <Places
             joueurs={joueurs}
@@ -144,6 +195,7 @@ export function SalonDePartie({
             plafond={plafond}
             teinte={teinteDesPlaces}
             retirerBot={retirerBot}
+            modifierMaFigure={() => setAtelier(true)}
           />
         )}
         <div className="flex flex-col items-center gap-6 text-center">
@@ -160,8 +212,6 @@ export function SalonDePartie({
       </div>
 
       <div className="flex flex-col items-center gap-5 text-center">
-        <TaFigure avatar={moi?.avatar ?? null} username={username} choisirFigure={choisirFigure} />
-
         {hote ? (
           <button
             type="button"
@@ -182,12 +232,13 @@ export function SalonDePartie({
           </p>
         )}
 
-        <p className="max-w-md text-xs text-muted-foreground">{aide}</p>
-
-        <SortieDuSalon hote={hote} onQuitter={onQuitter} />
-
         {tuto && <TutoDesPoints />}
       </div>
+
+      {atelier && (
+        <AtelierDeFigure depart={figure} nom={playerName(username)} onGarder={garder} onFermer={() => setAtelier(false)} />
+      )}
+      {reglant && reglages && <FenetreDeReglages reglages={reglages} onFermer={() => setReglant(false)} />}
     </div>
   );
 }
@@ -201,6 +252,7 @@ function Places({
   plafond,
   teinte,
   retirerBot,
+  modifierMaFigure,
 }: {
   joueurs: JoueurDuSalon[];
   hostUsername: string;
@@ -209,6 +261,7 @@ function Places({
   plafond: number;
   teinte: string;
   retirerBot: (bot: string) => void;
+  modifierMaFigure: () => void;
 }) {
   const places = Array.from({ length: plafond }, (_, i) => joueurs[i] ?? null);
   return (
@@ -247,6 +300,13 @@ function Places({
               Retirer
             </button>
           )}
+          {/* Sa figure se retouche là où elle est montrée — sa propre place —,
+              comme un bot se retire de la sienne. */}
+          {j?.username === username && (
+            <button type="button" onClick={modifierMaFigure} className="text-[0.65rem] font-bold underline">
+              Modifier ma figure
+            </button>
+          )}
           {j?.username === hostUsername && (
             <span
               className="rounded-full border-2 px-2 py-0.5 text-[0.6rem] font-black uppercase tracking-widest"
@@ -269,6 +329,7 @@ function Tablee({
   hote,
   restantes,
   retirerBot,
+  modifierMaFigure,
 }: {
   joueurs: JoueurDuSalon[];
   hostUsername: string;
@@ -276,6 +337,7 @@ function Tablee({
   hote: boolean;
   restantes: number;
   retirerBot: (bot: string) => void;
+  modifierMaFigure: () => void;
 }) {
   return (
     <div className="flex flex-col gap-3">
@@ -317,6 +379,21 @@ function Tablee({
                 ✕
               </button>
             )}
+            {j.username === username && (
+              // Même croix de coin que pour un bot, et pour la même raison :
+              // à cinquante tuiles, un libellé n'entre pas. Le crayon dit le
+              // geste, le nom accessible le dit en entier.
+              <button
+                type="button"
+                onClick={modifierMaFigure}
+                aria-label="Modifier ma figure"
+                title="Modifier ma figure"
+                className="absolute -right-1 -top-1 flex size-6 items-center justify-center rounded-full border-2 bg-card text-[0.6rem]"
+                style={{ borderColor: "var(--candy-gold)" }}
+              >
+                ✏️
+              </button>
+            )}
           </li>
         ))}
       </ul>
@@ -328,82 +405,106 @@ function Tablee({
 }
 
 /**
- * Ma figure au salon : là où l'on choisissait parmi cinquante emoji, une
- * grille qu'il avait fallu borner pour garder le bouton de lancement à
- * l'écran. On la retouche désormais dans l'atelier — l'emplacement B de la
- * maquette —, ou on en tire une au hasard d'un geste.
+ * Les réglages de la partie, retouchés par l'hôte au salon.
  *
- * Gardée, elle va au compte (pour les prochaines parties, sur tous les
- * appareils) et à cette partie-ci.
+ * Les mêmes crans qu'à la création (lib/multi/reglages-du-salon.ts) : changer
+ * d'avis sur la durée ou le nombre de questions demandait de fermer le salon,
+ * donc d'en chasser tout le monde, pour le recréer avec un nouveau code. Rien
+ * ne part avant « Enregistrer », et c'est le serveur qui borne et applique.
  */
-function TaFigure({
-  avatar,
-  username,
-  choisirFigure,
-}: {
-  avatar: string | null;
-  username: string;
-  choisirFigure: (figure: string) => void;
-}) {
-  const [ouvert, setOuvert] = useState(false);
-  const figure = figureDe(avatar, username);
-  const garder = async (f: Figure) => {
-    const texte = encoderFigure(f);
-    choisirFigure(texte);
-    return garderMaFigure(texte);
+function FenetreDeReglages({ reglages, onFermer }: { reglages: ReglagesDuSalon; onFermer: () => void }) {
+  const [valeurs, setValeurs] = useState<Record<string, number>>(() =>
+    Object.fromEntries(reglages.champs.map((c) => [c.cle, c.valeur])),
+  );
+  const [envoi, setEnvoi] = useState(false);
+  const [erreur, setErreur] = useState<string | null>(null);
+  const boite = useRef<HTMLDivElement>(null);
+  usePiegeAFocus(boite, true);
+
+  // Échap et B referment, comme toute fenêtre du jeu.
+  useEffect(() => {
+    const auClavier = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onFermer();
+    };
+    window.addEventListener("keydown", auClavier);
+    window.addEventListener("duel:fermer", onFermer);
+    return () => {
+      window.removeEventListener("keydown", auClavier);
+      window.removeEventListener("duel:fermer", onFermer);
+    };
+  }, [onFermer]);
+
+  const enregistrer = async () => {
+    setEnvoi(true);
+    setErreur(null);
+    try {
+      await reglages.enregistrer(valeurs);
+      onFermer();
+    } catch {
+      setErreur("Ces réglages n'ont pas pu s'appliquer — essaie une autre valeur.");
+      setEnvoi(false);
+    }
   };
-  return (
-    <div className="flex flex-col items-center gap-3" data-ta-figure="">
-      <p className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground">Ta figure</p>
-      <div className="flex flex-wrap items-center justify-center gap-4">
-        <FigureSvg
-          figure={figure}
-          cadrage="entier"
-          label={`Ta figure : ${decrireFigure(figure)}`}
-          className="size-20 rounded-[1.4rem] border-[3px] border-[color:var(--candy-gold)] bg-card p-1"
-        />
-        <div className="flex flex-col items-stretch gap-2">
-          <button type="button" onClick={() => setOuvert(true)} className="candy-btn bg-card px-4 py-2 text-sm">
-            Modifier ma figure
+
+  // Rendue dans <body>, comme le tuto des points : le salon vit dans un
+  // conteneur `relative z-10` qui bornerait le voile.
+  return createPortal(
+    <div
+      ref={boite}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titre-reglages"
+      className="fixed inset-0 z-[60] grid place-items-center bg-black/70 px-4 py-6"
+    >
+      <div className="candy-card flex max-h-full w-full max-w-lg flex-col overflow-y-auto p-6 text-left">
+        <div className="mb-5 flex items-start justify-between gap-4">
+          <h2 id="titre-reglages" className="candy-title text-4xl" style={{ color: "var(--candy-gold)" }}>
+            Réglages
+          </h2>
+          <CroixDeFermeture onFermer={onFermer} />
+        </div>
+
+        {/* Une grille et non des rangées : chaque libellé a sa largeur, et les
+            crans commençaient chacun à un endroit différent. */}
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-4">
+          {reglages.champs.map((c) => (
+            <Fragment key={c.cle}>
+              <span className="text-xs font-bold text-muted-foreground">{c.nom}</span>
+              <Crans
+                value={valeurs[c.cle]}
+                options={cransAvec(c.options, c.valeur)}
+                label={c.libelle}
+                etiquette={c.etiquette}
+                onChange={(v) => setValeurs((avant) => ({ ...avant, [c.cle]: v }))}
+              />
+            </Fragment>
+          ))}
+        </div>
+
+        {erreur && (
+          <p role="alert" className="mt-4 text-xs font-black" style={{ color: "var(--candy-lose)" }}>
+            {erreur}
+          </p>
+        )}
+
+        <div className="mt-6 flex flex-wrap justify-end gap-3">
+          <button type="button" onClick={onFermer} className="candy-btn bg-card px-5 py-2.5 text-sm">
+            Annuler
           </button>
-          <button type="button" onClick={() => void garder(figureAuHasard(figure))} className="candy-btn bg-card px-4 py-2 text-sm">
-            Au hasard
+          <button
+            type="button"
+            autoFocus
+            data-gamepad-default=""
+            disabled={envoi}
+            onClick={() => void enregistrer()}
+            className="candy-btn px-6 py-2.5 text-sm text-white disabled:opacity-50"
+            style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
+          >
+            Enregistrer
           </button>
         </div>
       </div>
-      {ouvert && (
-        <AtelierDeFigure depart={figure} nom={playerName(username)} onGarder={garder} onFermer={() => setOuvert(false)} />
-      )}
-    </div>
-  );
-}
-
-/** « Quitter le salon », confirmé d'un second geste — l'hôte apprend que le salon ferme pour tout le monde. */
-function SortieDuSalon({ hote, onQuitter }: { hote: boolean; onQuitter: () => void }) {
-  const [demandee, setDemandee] = useState(false);
-  if (!demandee) {
-    return (
-      <button type="button" onClick={() => setDemandee(true)} className="text-xs underline">
-        Quitter le salon
-      </button>
-    );
-  }
-  return (
-    <span className="flex items-center gap-2 text-xs">
-      <span className="font-black" style={{ color: "var(--candy-lose)" }}>
-        {hote ? "Le salon ferme pour tout le monde." : "Tu quittes le salon."}
-      </span>
-      <button
-        type="button"
-        onClick={onQuitter}
-        className="candy-btn px-2.5 py-1 text-xs text-white"
-        style={{ background: "var(--candy-lose)", borderColor: "rgba(0,0,0,0.25)" }}
-      >
-        Quitter
-      </button>
-      <button type="button" onClick={() => setDemandee(false)} className="candy-btn bg-card px-2.5 py-1 text-xs">
-        Rester
-      </button>
-    </span>
+    </div>,
+    document.body,
   );
 }

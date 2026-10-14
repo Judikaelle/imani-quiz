@@ -11,9 +11,11 @@ import {
   type CreerPartieMatchOptions,
   lancerMancheSuivante,
   lancerPartieMatch,
+  modifierReglagesMatch,
   quitterPartieMatch,
   rejoindreDernierPartieMatch,
   rejoindrePartieMatch,
+  type ReglagesDuMatch,
   type RejoindrePartieMatchResult,
   retirerBotMatch,
 } from "@/lib/multi/match";
@@ -61,4 +63,9 @@ export async function retirerBotMatchAction(matchId: string, bot: string) {
 /** Depuis le classement d'une manche — voir lancerMancheSuivante. */
 export async function lancerMancheSuivanteAction(matchId: string) {
   await lancerMancheSuivante(matchId, await requireUsername());
+}
+
+/** L'hôte retouche format, questions par manche et temps — voir modifierReglagesMatch. */
+export async function modifierReglagesMatchAction(matchId: string, reglages: ReglagesDuMatch) {
+  await modifierReglagesMatch(matchId, await requireUsername(), reglages);
 }

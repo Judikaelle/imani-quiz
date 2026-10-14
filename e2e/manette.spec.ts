@@ -141,7 +141,7 @@ test("une partie se joue entièrement à la manette", async ({ page }) => {
 
   // Les bots s'asseyent à la souris : ce parcours vérifie où la manette pose
   // son curseur et ce que A déclenche, pas la conduite d'un réglage à crans —
-  // que « le volume du menu de pause » couvre déjà.
+  // que « les options du menu de pause » couvrent déjà.
   await cran(page, "Bots à la table", "3").click();
   await page.getByRole("button", { name: "Lancer la partie" }).focus();
   await presser(page, A);
@@ -190,20 +190,40 @@ test("la croix ne sort pas du menu de pause, et B le referme sur place", async (
   expect(new URL(page.url()).pathname, "B a quitté l'écran au lieu de refermer le menu").toBe("/jouer");
 });
 
-test("le volume du menu de pause se règle à la manette", async ({ page }) => {
+/**
+ * Les options du menu de pause s'ouvrent dans la fenêtre, et s'y règlent.
+ *
+ * Le lien « Options » quittait l'écran — donc la partie : on allait baisser la
+ * musique et on en sortait. Depuis le 14 octobre 2026, elles prennent la place
+ * du menu, et le volume général, qui y avait son curseur, n'est plus que dans
+ * la barre système. Ce parcours garde ce que l'ancien vérifiait : un curseur
+ * de la fenêtre se règle à la manette sans en sortir.
+ */
+test("les options du menu de pause s'ouvrent sur place, et se règlent à la manette", async ({ page }) => {
   await poserUneManette(page);
   await seConnecter(page);
+  const ecran = new URL(page.url()).pathname;
   await presser(page, START);
-  const curseur = page.getByRole("dialog").getByRole("slider", { name: "Volume général" });
+  const fenetre = page.getByRole("dialog");
+  await expect(fenetre.getByRole("slider", { name: "Volume général" })).toHaveCount(0);
+  await fenetre.getByRole("button", { name: "Options" }).click();
+  await expect(fenetre.getByRole("button", { name: "‹ Retour" })).toBeVisible();
+  expect(new URL(page.url()).pathname, "Options a quitté l'écran").toBe(ecran);
+
+  const curseur = fenetre.getByRole("slider", { name: "Musique" });
   await curseur.focus();
   const avant = Number(await curseur.inputValue());
-
   await presser(page, A);
   await presser(page, DROITE);
   await presser(page, DROITE);
-  await expect.poll(async () => Number(await curseur.inputValue()), { message: "le volume n'a pas bougé" }).toBeGreaterThan(avant);
+  await expect.poll(async () => Number(await curseur.inputValue()), { message: "la musique n'a pas bougé" }).toBeGreaterThan(avant);
   // Toujours dans la fenêtre : régler ne doit pas déplacer le curseur.
   expect(await dansLaFenetre(page)).toBe(true);
+
+  // B sort du réglage, puis revient au menu — sans refermer la fenêtre.
+  await presser(page, B);
+  await presser(page, B);
+  await expect(fenetre.getByRole("button", { name: "Reprendre" })).toBeVisible();
 });
 
 /**

@@ -18,10 +18,11 @@ import {
   roundsToWin,
 } from "@/lib/multi/match-format";
 import { MULTI_MAX_JOUEURS } from "@/lib/multi/regles";
+import { CRANS } from "@/lib/multi/reglages-du-salon";
 import { NAV_FORWARD } from "@/lib/nav/transition";
 import type { ThemeWithCount } from "@/lib/quiz/queries";
 
-const TIMER_OPTIONS = [10, 15, 20, 30];
+const TIMER_OPTIONS = CRANS.temps;
 /** Même choix que l'écran de création d'une partie rapide. */
 const BOT_COUNTS = [0, 1, 3, MULTI_MAX_JOUEURS - 1];
 

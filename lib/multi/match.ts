@@ -221,6 +221,68 @@ export async function choisirAvatarMatch(matchId: string, username: string, figu
   await rhabillerLesBotsDuMatch(db, matchId);
 }
 
+/** Ce que l'hôte peut retoucher au salon des Playoffs. */
+export interface ReglagesDuMatch {
+  maxRounds?: number;
+  roundQuestions?: number;
+  timerSeconds?: number;
+}
+
+/**
+ * Le programme des matières, ramené à un autre format.
+ *
+ * Les manches déjà décidées gardent leur matière — un programme choisi à la
+ * main n'est pas redistribué parce qu'on passe d'un BO3 à un BO5 ; on coupe ce
+ * qui dépasse, ou l'on complète par `tirer`, qui pioche les manches en plus.
+ */
+export function programmeAuFormat(
+  themes: (string | null)[],
+  maxRounds: number,
+  tirer: (n: number) => (string | null)[],
+): (string | null)[] {
+  if (themes.length >= maxRounds) return themes.slice(0, maxRounds);
+  return [...themes, ...tirer(maxRounds - themes.length)];
+}
+
+/**
+ * L'hôte retouche les réglages au salon des Playoffs, avant la manche 1.
+ *
+ * Même garde que `modifierReglagesPartie` (lib/multi/salle.ts), mêmes bornes
+ * qu'à la création. Rien d'autre à refaire : aucune manche n'existe avant le
+ * lancement, et chacune lit le match quand elle se crée. Seul le programme
+ * des matières suit le format (`programmeAuFormat`) ; les manches ajoutées se
+ * tirent au hasard, comme celles qu'on n'avait pas choisies à la création.
+ */
+export async function modifierReglagesMatch(matchId: string, username: string, reglages: ReglagesDuMatch) {
+  const db = getDuelDb();
+  const lue = await matchPourJoueur(db, matchId, username);
+  if (!lue || lue.match.status !== "waiting" || lue.match.hostUsername !== username) return;
+  const m = lue.match;
+  const maxRounds = reglages.maxRounds === undefined ? m.maxRounds : formatDeMatch(reglages.maxRounds);
+  let themes = m.themes;
+  if (maxRounds !== m.maxRounds) {
+    const manquantes = Math.max(0, maxRounds - m.themes.length);
+    // Les comptes de démo jouent sur le pool local, qui n'a pas de matières.
+    const tirees =
+      manquantes === 0
+        ? []
+        : isDemoUsername(m.hostUsername)
+          ? Array.from({ length: manquantes }, () => null)
+          : await resolveThemes(manquantes, "random-per-round", undefined, m.mode);
+    themes = programmeAuFormat(m.themes, maxRounds, () => tirees);
+  }
+  await db
+    .update(partieMatch)
+    .set({
+      maxRounds,
+      roundQuestions: borner(reglages.roundQuestions ?? m.roundQuestions, BORNES.questionsParManche),
+      timerSeconds: borner(reglages.timerSeconds ?? m.timerSeconds, BORNES.chrono),
+      themes,
+    })
+    .where(and(eq(partieMatch.id, matchId), eq(partieMatch.status, "waiting")))
+    .run();
+}
+
 async function rhabillerLesBotsDuMatch(db: DrizzleDb, matchId: string) {
   const joueurs = await joueursDuMatch(db, matchId);
   for (const r of figuresDesBotsAReprendre(joueurs)) {
