@@ -144,9 +144,9 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
-    version: "0.60.0",
+    version: "0.61.0",
     date: "2026-10-14",
-    heure: "16:37",
+    heure: "16:55",
     pousseur: "Tony",
     title: "Les emojis de Firefox",
     entries: [
@@ -156,23 +156,15 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "changement",
-        text: "**Plus d’écran jaune** entre la question et la trappe de la royale&nbsp;: l’écran change d’un coup. **Plus de compteur** dans les cases de la trappe&nbsp;: la foule se voit, elle ne se compte plus.",
+        text: "**Un halo de lumière autour de ta figure**, à la place du projecteur&nbsp;: une lumière dorée respire derrière elle et un contour épouse sa silhouette sur le terrain, et tout s’éteint si elle tombe. Le cercle doré des manettes disparaît aussi&nbsp;: elles se reconnaissent à leurs sauts de case en case.",
       },
       {
         kind: "changement",
-        text: "**L’orateur s’anime** en disant le mot de la fin&nbsp;: il se gonfle et se tasse au rythme des mots et se balance, sans sauter.",
+        text: "**Plus aucun écran jaune en royale**&nbsp;: après le volet vers la trappe, celui vers la question suivante part aussi, et l’écran change d’un coup. **Plus de compteur** dans les cases de la trappe&nbsp;: la foule se voit, elle ne se compte plus.",
       },
       {
         kind: "changement",
-        text: "**Les trappes se referment** quand les figures regagnent leurs colonnes&nbsp;: les deux battants remontent sur leurs charnières au-dessus du trou encore sombre, et l’écran est prêt pour la question suivante.",
-      },
-      {
-        kind: "changement",
-        text: "**Un halo de lumière autour de ta figure**, à la place du cercle blanc&nbsp;: une lumière dorée respire derrière elle et un contour épouse sa silhouette sur le terrain, et tout s’éteint si elle tombe. Le cercle doré des manettes disparaît aussi&nbsp;: elles se reconnaissent à leurs sauts de case en case.",
-      },
-      {
-        kind: "changement",
-        text: "**La narration parle d’une seule voix**&nbsp;: «&nbsp;Et la bonne réponse est…&nbsp;», «&nbsp;Clac&nbsp;!&nbsp;», les étiquettes des feintes et le ruban du bilan prennent la police du titre du jeu, l’or et le violet de ton Apparence, et le même contour d’encre.",
+        text: "**La narration parle d’une seule voix**&nbsp;: «&nbsp;Et la bonne réponse est…&nbsp;», «&nbsp;Clac&nbsp;!&nbsp;», les étiquettes des feintes et le ruban du bilan prennent la police du titre du jeu, l’or et le violet de ton Apparence, et le même contour d’encre. **L’orateur s’anime** en disant le mot de la fin&nbsp;: il se gonfle et se tasse au rythme des mots et se balance, sans sauter.",
       },
       {
         kind: "ajout",
@@ -181,6 +173,44 @@ export const CHANGELOG: Release[] = [
       {
         kind: "correctif",
         text: "**Qui n’a pas répondu ne perd plus sa vie avant la bonne réponse**&nbsp;: il reste dans sa case, et c’est quand la bonne réponse s’allume qu’il est aspiré vers le haut, retombe du ciel et perd sa vie au choc. Il la perdait dès le début de la trappe, avant que rien ne soit dit.",
+      },
+    ],
+  },
+  {
+    version: "0.60.1",
+    date: "2026-10-14",
+    heure: "15:03",
+    pousseur: "Tony",
+    title: "Un projecteur sur ta figure",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Un projecteur sur ta figure**, à la place du cercle blanc&nbsp;: un faisceau chaud la suit sur le terrain, avec une flaque de lumière à ses pieds, et s’éteint si elle tombe. Le cercle doré des manettes disparaît aussi&nbsp;: elles se reconnaissent à leurs sauts de case en case.",
+      },
+      {
+        kind: "changement",
+        text: "**Les trappes se referment** quand les figures regagnent leurs colonnes, prêtes pour la question suivante.",
+      },
+    ],
+  },
+  {
+    version: "0.60.0",
+    date: "2026-10-14",
+    heure: "18:42",
+    pousseur: "Pierre",
+    title: "Éliminée, une figure garde sa case",
+    entries: [
+      {
+        kind: "changement",
+        text: "**En Battle Royale, une personne éliminée garde sa case.** Elle reste à sa place dans les colonnes, grise, ses accessoires abîmés — la coiffe de travers et fêlée, les verres fendus, le nœud qui penche —, et sans cicatrice&nbsp;: c’est encore sa figure. La bande «&nbsp;Sorties&nbsp;» ne porte plus que qui a quitté la partie, et la taille des tuiles suit qui est à table.",
+      },
+      {
+        kind: "changement",
+        text: "**Le mot de la fin se lit.** «&nbsp;Le savais-tu&nbsp;?&nbsp;» et l’astuce restent deux fois plus longtemps à l’écran, 8 et 6,4&nbsp;secondes&nbsp;; l’information tient en deux ou trois lignes, ses mots importants en gras. Une question de royale dure donc un peu plus de sept secondes de plus.",
+      },
+      {
+        kind: "changement",
+        text: "**Plus de volet jaune entre la question et la trappe**&nbsp;: la question reste figée jusqu’à la bonne réponse, et la trappe part aussitôt. Le volet vers la question suivante, lui, reste.",
       },
     ],
   },

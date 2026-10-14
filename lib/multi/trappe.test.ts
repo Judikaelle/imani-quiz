@@ -22,6 +22,7 @@ import {
   contourA,
   MOT_SEUL_MS,
   motDeLaFin,
+  INFO_MAX_CARACTERES,
   planDeTrappe as planSur,
   placesDeFoule,
   poseA,
@@ -134,6 +135,28 @@ describe("motDeLaFin — ce qu'un avatar dit à la fin", () => {
   it("ni l'une ni l'autre : rien à dire", () => {
     assert.equal(motDeLaFin({ mnemonic: null, explanation: null }), null);
     assert.equal(motDeLaFin({ mnemonic: "", explanation: "Source : https://exemple.org" }), null);
+  });
+});
+
+/**
+ * Le mot de la fin se lit en deux ou trois lignes, et deux fois plus
+ * longtemps (Pierre, 14 octobre 2026) : coupée à 220 caractères,
+ * l'information remplissait cinq lignes de bulle, qu'on n'avait pas le temps
+ * de lire en quatre secondes.
+ */
+describe("le mot de la fin se lit", () => {
+  const longue = `${"Saturne compte des lunes par centaines, et on en découvre encore. ".repeat(6)}Source : https://fr.wikipedia.org/wiki/Saturne`;
+
+  it("tient en deux ou trois lignes de bulle", () => {
+    const mot = motDeLaFin({ mnemonic: null, explanation: longue })!;
+    assert.ok(mot.info!.length <= INFO_MAX_CARACTERES + 1, `${mot.info!.length} caractères`);
+    assert.ok(INFO_MAX_CARACTERES <= 140, "plus de trois lignes dans une bulle de 30 rem");
+  });
+
+  it("dure deux fois plus longtemps qu'avant : 8 s l'information, 6,4 s l'astuce", () => {
+    assert.equal(INFO_MS, 8_000);
+    assert.equal(ASTUCE_MS, 6_400);
+    assert.equal(MOT_SEUL_MS, 9_200);
   });
 });
 

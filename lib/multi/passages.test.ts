@@ -14,23 +14,43 @@ import {
   VOLET_DE_SORTIE,
 } from "./passages";
 
-const ENTREE = VOLET_D_ENTREE;
+/**
+ * Un volet d'entrée, pour éprouver la mécanique du passage : celui de l'écran
+ * est réduit à zéro depuis le 14 octobre 2026 (`VOLET_D_ENTREE`), mais la
+ * mécanique — partir juste à temps, tenir jusqu'à la charge, renoncer — reste
+ * celle de tout passage, et se vérifie sur un volet qui a de la durée. Ce
+ * sont les temps du volet vertical d'avant.
+ */
+const ENTREE: ProfilDePassage = { fermeMs: 380, tientMs: 200, ouvreMs: 420 };
 const SORTIE = VOLET_DE_SORTIE;
 const total = (p: ProfilDePassage) => p.fermeMs + p.tientMs + p.ouvreMs;
 
 describe("les durées des volets", () => {
-  it("tiennent en une seconde chacun : Pierre trouvait la transition trop longue", () => {
+  it("le volet de sortie tient en une seconde : Pierre trouvait la transition trop longue", () => {
     // 3,6 s dans les maquettes du 29 septembre 2026, 1,6 s ensuite, une
     // seconde depuis le 10 octobre.
-    assert.equal(total(ENTREE), 1_000);
     assert.equal(total(SORTIE), 1_000);
   });
 
-  it("tient ENTIER dans la réserve du serveur", () => {
-    // La révélation ne part qu'une fois le volet entièrement rouvert : c'est
-    // donc sa durée entière — fermeture, tenue ET réouverture — qui doit y
-    // tenir, sans quoi la révélation mordrait sur le passage de sortie.
-    assert.ok(total(ENTREE) <= PASSAGE_D_ENTREE_MS, `${total(ENTREE)} ms ne tiennent pas dans la réserve`);
+  it("l'entrée n'a plus de volet, et ce qui en reste tient dans la réserve du serveur", () => {
+    // Pierre, le 14 octobre 2026 : plus de volet jaune entre la question et
+    // la trappe. La révélation ne part qu'une fois le passage rouvert, donc
+    // sa durée entière doit tenir dans la réserve — elle tient à zéro.
+    assert.equal(total(VOLET_D_ENTREE), 0);
+    assert.ok(total(VOLET_D_ENTREE) <= PASSAGE_D_ENTREE_MS);
+  });
+
+  it("sans volet, la révélation part à l'arrivée de la charge, et rien ne se peint", () => {
+    const depart = departDuVoletDEntree(VOLET_D_ENTREE, 2_700);
+    // En attendant la charge : la question figée, aucun volet à l'écran
+    // n'est demandé — l'écran ne peint plus que le volet de sortie.
+    const attente = passageDEntree(VOLET_D_ENTREE, 2_000, null, depart);
+    assert.equal(attente.basculee, false);
+    // À l'arrivée : bascule, et départ de la révélation, au même instant.
+    const arrivee = passageDEntree(VOLET_D_ENTREE, 2_750, 2_750, depart);
+    assert.equal(arrivee.basculee, true);
+    assert.equal(arrivee.basculeMs, 2_750);
+    assert.equal(departDeRevelation(arrivee), 2_750);
   });
 });
 

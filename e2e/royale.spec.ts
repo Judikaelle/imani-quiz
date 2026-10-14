@@ -87,10 +87,9 @@ const figuresAGauche = (page: Page) => page.locator('[data-colonne="gauche"] [da
  * bande étroite — `lg:hidden` la cache sans la retirer du DOM, donc un sélecteur
  * non porté compterait double.
  *
- * LES COLONNES NE PORTENT PLUS QUE CELLES EN LICE, et les sorties descendent
- * dans leur propre bande : c'est ce qui permet aux figures de grandir à mesure
- * que le champ se vide (voir `palierDeRoyale`). La promesse « personne ne
- * disparaît de l'écran » n'a pas bougé — seul l'endroit a changé, donc ce sont
+ * LES COLONNES PORTENT QUI EST À TABLE — en lice ou éliminée, chacune sur sa
+ * case depuis le 14 octobre 2026 —, et la bande des sorties qui est parti. La
+ * promesse « personne ne disparaît de l'écran » n'a pas bougé, donc ce sont
  * les trois qu'il faut regarder ensemble.
  */
 const PORTEES = ["gauche", "droite", "sorties"] as const;
@@ -246,6 +245,13 @@ test("à zéro vie, la joueuse éliminée reste à table et voit la suite", asyn
   await expect(page.getByText("Tu as quitté cette royale.")).toHaveCount(0);
   await expect(page.getByText("Cette royale s'est arrêtée.")).toHaveCount(0);
   await expect(figureDe(page, "pierre")).toHaveAttribute("data-etat", /tombe|spectateur/, { timeout: 40_000 });
+  // ÉLIMINÉE, ELLE GARDE SA CASE (Pierre, 14 octobre 2026) : grise, ses
+  // accessoires abîmés, dans sa colonne — et plus dans la bande des sorties,
+  // qui ne porte que qui a quitté la partie.
+  await expect(
+    page.locator('[data-colonne="gauche"] [data-figure="pierre"], [data-colonne="droite"] [data-figure="pierre"]'),
+  ).toHaveAttribute("data-abimee", "");
+  await expect(page.locator('[data-colonne="sorties"] [data-figure="pierre"]')).toHaveCount(0);
   // LA TABLE EST TOUJOURS ENTIÈRE À L'ÉCRAN — spectateurs compris : une grille
   // bâtie sur les seuls entrants du tour les aurait fait disparaître.
   //

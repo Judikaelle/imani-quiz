@@ -344,6 +344,25 @@ const joues = (c: string) => {
   return [-1, 1].map((s) => `<ellipse cx="${s * 21}" cy="10" rx="5.4" ry="3.1" fill="${b}" fill-opacity=".55"/>`).join("");
 };
 
+/* ---------- La figure abîmée ---------- */
+/*
+ * Celle d'une personne éliminée en royale (Pierre, 14 octobre 2026) : SES
+ * ACCESSOIRES SEULEMENT, jamais elle — ni cicatrice, ni pansement. La coiffe
+ * part de travers et se fêle ; les verres glissent et l'un se fend ; ce qui se
+ * porte au cou penche. Le corps et le visage restent ceux qu'on a composés :
+ * c'est encore sa figure, seulement la partie est finie pour elle.
+ */
+
+/** La fêlure d'une coiffe, dans ses coordonnées : sous le haut du béret, la plus basse des coiffes. */
+const FELURE = `<path class="figure-felure" d="M-7,-15L-2,-10L-6,-6L0,-1" fill="none" stroke="${E}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+/** La fêlure d'un verre — lunettes, solaires, monocle — sur le dernier verre, en blanc comme une fente dans le verre. */
+function felureDeVerre(accessoire: Figure["accessoire"], xs: number[]): string {
+  if (accessoire !== "lunettes" && accessoire !== "soleil" && accessoire !== "monocle") return "";
+  const x = accessoire === "monocle" ? (xs.length === 1 ? 0 : 13) : xs[xs.length - 1];
+  return `<path class="figure-felure" d="M${x - 6},-6L${x - 1},-1L${x - 4},3L${x + 3},8" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+
 /* ---------- La figure entière ---------- */
 export type Cadrage = "entier" | "serre" | "visage";
 
@@ -357,6 +376,8 @@ export interface OptionsDeDessin {
   ombre?: boolean;
   /** Ce que dit un lecteur d'écran ; sans, la figure est décorative. */
   label?: string;
+  /** Les accessoires abîmés — une personne éliminée en royale. Voir « La figure abîmée ». */
+  abimee?: boolean;
 }
 
 const VB: Record<"entier" | "serre", string> = { entier: "-64 -78 128 128", serre: "-52 -60 104 104" };
@@ -395,9 +416,23 @@ export function svgDeFigure(figure: Figure, o: OptionsDeDessin): string {
   // Les yeux en croix de la figure sonnée (sa dernière vie perdue en royale) : cachés tant qu'on ne les demande pas.
   s += `<g class="figure-ko">${xs.map((x) => `<path class="figure-ko-croix" d="M${x - 6},-6L${x + 6},6M${x + 6},-6L${x - 6},6" stroke="${E}" stroke-width="4" stroke-linecap="round"/>`).join("")}</g>`;
   s += BOUCHES[figure.bouche]?.() ?? BOUCHES.sourire();
-  if (acc.visage) s += acc.visage(c, xs);
+  if (acc.visage) {
+    // Abîmé, l'accessoire du visage glisse et penche — et un verre se fend.
+    // Pas les taches de rousseur : elles sont sur la peau, pas un objet porté.
+    s += o.abimee && figure.accessoire !== "rousseur"
+      ? `<g class="figure-abimee-accessoire" transform="translate(2.5 4) rotate(13)">${acc.visage(c, xs)}${felureDeVerre(figure.accessoire, xs)}</g>`
+      : acc.visage(c, xs);
+  }
   s += `</g>`;
-  if (acc.corps) s += acc.corps(c, f);
-  if (coiffe) s += `<g transform="translate(0 ${ty}) scale(${ts})">${coiffe(c)}</g>`;
+  if (acc.corps) {
+    // Ce qui se porte au cou penche, autour du cou.
+    s += o.abimee ? `<g class="figure-abimee-accessoire" transform="rotate(28 0 ${f.cou})">${acc.corps(c, f)}</g>` : acc.corps(c, f);
+  }
+  if (coiffe) {
+    // La coiffe part de travers, glisse sur le côté, et se fêle.
+    s += o.abimee
+      ? `<g class="figure-abimee-coiffe" transform="translate(-8 ${ty + 6}) scale(${ts}) rotate(-24)">${coiffe(c)}${FELURE}</g>`
+      : `<g transform="translate(0 ${ty}) scale(${ts})">${coiffe(c)}</g>`;
+  }
   return s + `</g></svg>`;
 }
