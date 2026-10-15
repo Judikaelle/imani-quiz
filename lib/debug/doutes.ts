@@ -974,11 +974,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Doublon : 796cba74…, encore à vérifier, demande aussi Konrad Lorenz, l'éthologue autrichien du Nobel de médecine 1973. Laquelle garder ?",
   },
   {
-    question: "5f34823e-5a64-4338-82f3-43486aa8c681", // n° 38
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (bf12b809…) demande Orphée, le musicien qui perd Eurydice : le titre de l'opéra, « Orphée et Eurydice », la donne. La reformuler ?",
-  },
-  {
     question: "5fc86b77-beb2-418b-aea5-226a2aa49934", // n° 46
     categorie: "a-trancher",
     motif: "Doublon : a007d017… (« Tachkent est la capitale de quel pays ? »), déjà vérifiée, demande le même fait. En faire une variante de l'une ou de l'autre ?",
@@ -1307,11 +1302,6 @@ export const DOUTES: readonly Doute[] = [
     question: "88e380ad-bee6-44fb-9200-ef034218e736", // n° 36
     categorie: "a-trancher",
     motif: "Presque identique à une question encore à vérifier (c66d0e46…, la guerre civile américaine de 1861-1865) : l'une des deux est à retirer ou à différencier.",
-  },
-  {
-    question: "8956bdc4-b09d-4178-8f29-576f25211360", // n° 39
-    categorie: "a-trancher",
-    motif: "Doublon inverse avec une question encore à vérifier (c2295c9a…, l'auteur des « Misérables » et de « Notre-Dame de Paris ») : elle nomme la réponse de celle-ci.",
   },
   {
     question: "89a497a3-ee63-4e7c-8c51-91be88d35f78", // n° 43
@@ -1701,7 +1691,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "b0cad667-4b08-4e23-ade4-6dbb42a76c87", // n° 47
     categorie: "a-trancher",
-    motif: "Sa réponse contient Nout, réponse d'une question encore à vérifier (c1bd54fe…, la déesse égyptienne du ciel).",
+    motif: "Sa réponse contient Nout, réponse de la n° 31 du lot 46 (la déesse égyptienne du ciel) : inévitable.",
   },
   {
     question: "b0cc5116-6ebb-442c-93ed-4bce30841c9a", // n° 49
@@ -1825,6 +1815,27 @@ export const DOUTES: readonly Doute[] = [
     question: "be59470e-9a5a-4118-b807-ea81897767cf", // n° 45
     categorie: "a-trancher",
     motif: "Déplacée sur le traité de Saint-Germain-en-Laye : elle doublait une question encore à vérifier (c4305363…, le traité de Versailles). À garder ou à rendre ?",
+  },
+  // Lot 46
+  {
+    question: "bf6d6bc8-792b-481b-aba5-54d15abd3ffb", // n° 8
+    categorie: "a-trancher",
+    motif: "Déplacée sur la bataille du pont Milvius : elle doublait une question encore à vérifier (f57a2f9c…, l'édit de Milan de 313). À garder ou à rendre ?",
+  },
+  {
+    question: "c01d136a-496b-4483-a8be-d661ddd09a98", // n° 15
+    categorie: "a-trancher",
+    motif: "Déplacée sur la théorie de la comparaison sociale (1954) : elle doublait à l'envers la n° 47 du lot 7 (la dissonance cognitive, « développé par Leon Festinger »). À garder ou à rendre ?",
+  },
+  {
+    question: "c2dbc5da-1439-47d1-914e-06fed313aaa0", // n° 45
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (f485af39…, Gabe Newell, qui « a supervisé le développement de « Half-Life » ») nomme la réponse de celle-ci.",
+  },
+  {
+    question: "c3157d93-a5ab-4962-b6a4-1a9f3d944685", // n° 48
+    categorie: "date",
+    motif: "Seul triple lauréat de l'Oscar du meilleur acteur : toujours vrai après la cérémonie du 15 mars 2026, gagnée par Michael B. Jordan (dépêche AP).",
   },
 ];
 

@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.61.3",
+    date: "2026-10-15",
+    heure: "12:52",
+    pousseur: "Pierre",
+    title: "Le lot 46 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 questions de culture générale passent en vérifiées, le lot 46, chacune avec deux sources.** Quatorze portaient une erreur de fond&nbsp;: Maryam Mirzakhani y restait la seule femme médaillée Fields, quand Maryna Viazovska l’a été en 2022 et Hong Wang en 2026&nbsp;; Piero Sraffa y devenait «&nbsp;italo-britannique&nbsp;», et Cambridge (Massachusetts) une université&nbsp;; la typologie des croyances de Raymond Boudon y était mal définie&nbsp;; et deux astuces apprenaient faux. Deux questions en double changent de sujet&nbsp;: la bataille du pont Milvius, la théorie de la comparaison sociale. Les astuces restent des crochets&nbsp;: «&nbsp;Comme le cheval de TROIE, le traité de TROYES fait entrer l’ennemi anglais dans la place&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 46 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; quatre y portent une marque, trois «&nbsp;pas sûre&nbsp;» et une «&nbsp;datée&nbsp;», avec leur motif. Deux doutes des lots 22 et 32 se lèvent, la question qui les causait étant réécrite, et celui de la n° 47 du lot 42 se resserre.",
+      },
+    ],
+  },
+  {
     version: "0.61.2",
     date: "2026-10-15",
     heure: "10:48",
