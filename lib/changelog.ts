@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.61.4",
+    date: "2026-10-15",
+    heure: "12:52",
+    pousseur: "Pierre",
+    title: "Le lot 47 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 questions de culture générale passent en vérifiées, le lot 47, chacune avec deux sources.** Quinze portaient une erreur de fond&nbsp;: Lucain y était historien, quand il est poète&nbsp;; le Machu Picchu y restait inconnu des conquistadors jusqu’en 1911&nbsp;; «&nbsp;La bataille de Tours&nbsp;», piège, était la bataille de Poitiers sous un autre nom&nbsp;; Kaliningrad y était séparée de la Russie par la Pologne&nbsp;; et une astuce n’avait pas de sens. Cinq questions en double changent de sujet&nbsp;: le «&nbsp;Traité élémentaire de chimie&nbsp;», le pot catalytique, l’Oscar de Robert Downey Jr., la bataille de Gettysburg, Ken Kutaragi. Les astuces restent des crochets&nbsp;: «&nbsp;Louis XV monte sur le trône en 17-QUINZE&nbsp;: son numéro est dans la date&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 47 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; neuf y portent une marque, huit «&nbsp;pas sûre&nbsp;» et une «&nbsp;datée&nbsp;», avec leur motif. Trois doutes des lots 16 et 32 se lèvent, la question qui les causait étant réécrite ou déplacée, et trois autres, des lots 37, 44 et 45, se resserrent.",
+      },
+    ],
+  },
+  {
     version: "0.61.3",
     date: "2026-10-15",
     heure: "12:52",
