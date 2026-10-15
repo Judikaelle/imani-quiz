@@ -1398,16 +1398,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Déplacée sur Lothar Meyer pour ne plus doubler la n° 26 du lot 32 (Mendeleïev, 1869) : à garder ou à rendre.",
   },
   {
-    question: "9c417abf-b8db-4793-a102-ec6b091171d2", // n° 31
-    categorie: "a-trancher",
-    motif: "Quasi-doublon d'une question encore à vérifier (cc54e4ae…, Zénon d'Élée par ses paradoxes défendant Parménide).",
-  },
-  {
-    question: "9c76b241-bb36-4c19-b16e-afe4e0d1e400", // n° 33
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (cbf891f6…, Asgard, « reliée au monde des hommes par le pont arc-en-ciel Bifröst ») nomme la réponse de celle-ci.",
-  },
-  {
     question: "9d7952fa-277e-441d-99c6-343dc0537b7e", // n° 42
     categorie: "a-trancher",
     motif: "Une question encore à vérifier (d59b6c21…, Matrix) nomme « l'hypothèse solipsiste », réponse de celle-ci.",
@@ -1529,11 +1519,6 @@ export const DOUTES: readonly Doute[] = [
     question: "a7d0086f-8b67-48d0-947d-8fc018c55247", // n° 13
     categorie: "a-trancher",
     motif: "Déplacée sur Innocent III : la n° 36 du lot 1 (le roi contraint de signer la Magna Carta en 1215) donnait la réponse d'avant. À garder ou à rendre ?",
-  },
-  {
-    question: "a8ecd94f-d7f7-4162-838c-6b06a1d79bc0", // n° 23
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (ccc53fda…, Istanbul « de part et d'autre du détroit du Bosphore ») nomme la réponse de celle-ci.",
   },
   // Lot 40
   {
@@ -1898,6 +1883,32 @@ export const DOUTES: readonly Doute[] = [
     question: "cb73fc0b-561c-4e51-8ee0-7c45446d6d10", // n° 47
     categorie: "a-trancher",
     motif: "Déplacée sur l'origine macédonienne de la dynastie : elle doublait la n° 10 du lot 21 (Cléopâtre, liée à César puis à Marc Antoine). À garder ou à rendre ?",
+  },
+  // Lot 49
+  {
+    question: "ccdbe117-e4fa-46b6-ab61-d5b886acd4ce", // n° 20
+    categorie: "date",
+    motif: "Surface à −441 m en juillet 2026 (Wikipédia, d'après les relevés israéliens ; Global Times) : elle baisse d'environ un mètre par an, le chiffre de l'explication vieillira.",
+  },
+  {
+    question: "cd2d3618-f39c-4330-b71b-1f9d5ab4c10d", // n° 22
+    categorie: "a-trancher",
+    motif: "Doublon inverse d'une question encore à vérifier (a71caa6d…, le premier engin sorti de l'héliosphère) : elle nomme la réponse de celle-ci, Voyager 1.",
+  },
+  {
+    question: "cea16791-02f9-4243-970b-6091f1bda9fa", // n° 40
+    categorie: "a-trancher",
+    motif: "Déplacée sur Frederick Banting : elle doublait à l'envers la n° 36 du lot 12 (le glucagon, « à l'effet opposé de l'insuline »). À garder ou à rendre ?",
+  },
+  {
+    question: "cf29f625-dc62-452b-873e-0b83cfa08929", // n° 47
+    categorie: "date",
+    motif: "15 tournois majeurs, record féminin : toujours valable en 2026 selon la page de la LPGA qui lui est consacrée.",
+  },
+  {
+    question: "cf731746-88bc-4bed-83e9-331ac3c40277", // n° 50
+    categorie: "a-trancher",
+    motif: "Déplacée sur le Suriname : elle doublait à l'envers la n° 49 du lot 6 (le Canada, deuxième « derrière la Russie »). À garder ou à rendre ?",
   },
 ];
 
