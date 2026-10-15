@@ -1058,11 +1058,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Doublon inverse : une question vérifiée (2e6a684e…, « Berlin est la capitale de quel pays ? ») donne la réponse de celle-ci, et inversement. Garder les deux ?",
   },
   {
-    question: "6dd5fccb-1c11-463a-9846-274da60e21b2", // n° 4
-    categorie: "a-trancher",
-    motif: "Doublon inverse : une question encore à vérifier (d107a343…, le pays aux cinq Coupes du monde) donne la réponse de celle-ci, et inversement. Laquelle garder ?",
-  },
-  {
     question: "6e0bed8c-594a-4b8d-be75-a185bdf3fcb6", // n° 7
     categorie: "a-trancher",
     motif: "Une question encore à vérifier (91bd01b8…, « 1917 » de Sam Mendes, « l'illusion d'un unique plan-séquence ») contient la réponse de celle-ci. La reformuler à son tour ?",
@@ -1508,7 +1503,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "a79a85c4-0112-44db-8358-0f7c1bb54a76", // n° 10
     categorie: "a-trancher",
-    motif: "Deux questions encore à vérifier (ea40ede5…, d18e6825…, Malinowski « pionnier de l'observation participante ») nomment la réponse de celle-ci.",
+    motif: "Une question encore à vérifier (ea40ede5…, Malinowski « pionnier de l'observation participante ») nomme la réponse de celle-ci.",
   },
   {
     question: "a7aad8de-c172-4923-8a05-9ed5ee8e2601", // n° 12
@@ -1524,7 +1519,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "04695101-f786-45e6-a5f4-f39ef65366c9", // n° 2
     categorie: "a-trancher",
-    motif: "L'énoncé nomme Malinowski, réponse de deux questions encore à vérifier (ea40ede5…, d18e6825…) : inévitable ici.",
+    motif: "L'énoncé nomme Malinowski, réponse d'une question encore à vérifier (ea40ede5…) : inévitable ici.",
   },
   {
     question: "1f90f5d7-e6c2-44e4-9583-62dad45d095c", // n° 13
@@ -1732,11 +1727,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Depuis 2026, la conférence s'appelle « GDC Festival of Gaming » (site officiel des prix) : l'explication le dit, la réponse « GDC » reste juste.",
   },
   {
-    question: "bc006bf4-8f6b-4089-9c8d-7cbeda33185f", // n° 23
-    categorie: "a-trancher",
-    motif: "Doublon inverse d'une question encore à vérifier (d2aa8eec…, Pierre de Fermat et son théorème « non démontré pendant plus de 350 ans ») : la réponse de l'une donne celle de l'autre.",
-  },
-  {
     question: "bc2a3a3c-b346-4ec5-9210-7db454e52157", // n° 26
     categorie: "a-trancher",
     motif: "Son énoncé nomme le polonium-210, réponse de la n° 40 du lot 42 (l'empoisonnement de Litvinenko) : inévitable ici.",
@@ -1909,6 +1899,52 @@ export const DOUTES: readonly Doute[] = [
     question: "cf731746-88bc-4bed-83e9-331ac3c40277", // n° 50
     categorie: "a-trancher",
     motif: "Déplacée sur le Suriname : elle doublait à l'envers la n° 49 du lot 6 (le Canada, deuxième « derrière la Russie »). À garder ou à rendre ?",
+  },
+  // Lot 50
+  {
+    question: "d04ad4df-fbf3-477d-a17b-0286df2f8330", // n° 6
+    categorie: "a-trancher",
+    motif: "Déplacée sur le canon : son énoncé donnait sa réponse (« En contrepoint, comment appelle-t-on… ? »), et deux questions vérifiées s'ouvrent sur « En contrepoint ». À garder ou à rendre ?",
+  },
+  {
+    question: "d05d40aa-2438-489e-ab72-735392166e71", // n° 8
+    categorie: "a-trancher",
+    motif: "Déplacée sur Margaret Court : elle doublait à l'envers une question vérifiée (3b7962ca…, le record masculin de titres du Grand Chelem → Djokovic). À garder ou à rendre ?",
+  },
+  {
+    question: "d0c860a7-d56f-45bb-ba75-c65f388a78bd", // n° 14
+    categorie: "a-trancher",
+    motif: "Déplacée sur l'enjambement : l'explication d'une question vérifiée (0f40a3ec…, la mitose) définissait la méiose, sa réponse, mot pour mot. À garder ou à rendre ?",
+  },
+  {
+    question: "d107a343-c6ef-4da0-bc14-232b5e0502f3", // n° 16
+    categorie: "a-trancher",
+    motif: "Déplacée sur la Coupe du monde féminine : elle doublait à l'envers la n° 4 du lot 26 (le sport où le Brésil compte « cinq victoires en Coupe du monde »). À garder ou à rendre ?",
+  },
+  {
+    question: "d107a343-c6ef-4da0-bc14-232b5e0502f3", // n° 16
+    categorie: "date",
+    motif: "Quatre titres, record de la Coupe du monde féminine au 15 octobre 2026 ; la prochaine édition se joue en 2027.",
+  },
+  {
+    question: "d18e6825-1fac-46aa-b391-a30399074c0c", // n° 20
+    categorie: "a-trancher",
+    motif: "Déplacée sur W. H. R. Rivers : elle doublait à l'envers une question vérifiée (0c9dd5e5…, la méthode de Malinowski aux îles Trobriand). À garder ou à rendre ?",
+  },
+  {
+    question: "d1cbf21f-1ee8-455b-999e-100649c49dee", // n° 22
+    categorie: "a-trancher",
+    motif: "Reprise sur l'effet de vérité illusoire, que décrit vraiment l'énoncé : l'effet de simple exposition est déjà la réponse de deux questions vérifiées. À garder ou à rendre ?",
+  },
+  {
+    question: "d2aa8eec-0770-4a5a-a9df-70c3d1b12bec", // n° 32
+    categorie: "a-trancher",
+    motif: "Déplacée sur le principe de Fermat en optique : elle doublait à l'envers une question vérifiée (bc006bf4…, le dernier théorème de Fermat, démontré par Wiles). À garder ou à rendre ?",
+  },
+  {
+    question: "d333e6e2-6368-4c1d-9832-255eae17b4b6", // n° 37
+    categorie: "date",
+    motif: "141 buts, record de la Ligue des champions au 13 octobre 2026 (UEFA, Wikipédia).",
   },
 ];
 
