@@ -678,11 +678,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Doublon partiel avec la n°48 de ce lot : même film, Grand Prix 2025 et Oscar 2026. Les énoncés ne se soufflent plus, mais l'explication de chacune donne la réponse de l'autre. Garder les deux ?",
   },
   {
-    question: "44c4a629-5d21-45d5-91b7-7abd82107556", // n° 34
-    categorie: "a-trancher",
-    motif: "Doublon : une question encore à vérifier (c4c3f761…) pose exactement la même, la substance qui accélère une réaction sans être consommée. Laquelle garder ?",
-  },
-  {
     question: "44d8dd57-2a38-4652-9a18-2235cb51ce4c", // n° 36
     categorie: "date",
     motif: "Record du monde de Sotomayor (2,45 m, 1993), toujours debout au 7 octobre 2026 selon World Athletics ; l'explication le dit « encore en vigueur » : à revérifier après chaque saison.",
@@ -1264,11 +1259,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Déplacée sur la loi des proportions multiples : elle demandait la théorie atomique en nommant Dalton, réponse de la n° 3 du lot 30. À garder ou à rendre.",
   },
   {
-    question: "8737c4f8-01a3-4a57-a52a-f5e8692ed5f4", // n° 12
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (c6b0dfd2…, la langue d'Homère) nomme Homère avec l'Iliade : elle est à reformuler.",
-  },
-  {
     question: "87920f23-ab8d-42cf-92b1-44687dca0e22", // n° 18
     categorie: "a-trancher",
     motif: "Doublon inverse avec une question encore à vérifier (a2a2c7c3…, la grandeur qui mesure l'énergie électrique par unité de temps) : l'énoncé d'ici nomme sa réponse.",
@@ -1297,11 +1287,6 @@ export const DOUTES: readonly Doute[] = [
     question: "88ce0b79-31e1-4abe-9cd1-06201f649f08", // n° 35
     categorie: "date",
     motif: "Record du monde du 400 m haies (50 s 37, Paris 2024), toujours debout en octobre 2026 : à revoir à chaque saison.",
-  },
-  {
-    question: "88e380ad-bee6-44fb-9200-ef034218e736", // n° 36
-    categorie: "a-trancher",
-    motif: "Presque identique à une question encore à vérifier (c66d0e46…, la guerre civile américaine de 1861-1865) : l'une des deux est à retirer ou à différencier.",
   },
   {
     question: "89a497a3-ee63-4e7c-8c51-91be88d35f78", // n° 43
@@ -1496,7 +1481,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "a23a94b0-9544-4aeb-842d-ff613c40a5a2", // n° 47
     categorie: "a-trancher",
-    motif: "Deux questions encore à vérifier (e9526801…, Ravana ; c49136d4…, Sita) nomment Rama, réponse de celle-ci.",
+    motif: "Une question encore à vérifier (e9526801…, Ravana) nomme Rama, réponse de celle-ci.",
   },
   {
     question: "a2763615-5e34-4466-bfd0-25956f96e024", // n° 48
@@ -1738,7 +1723,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "b609d4be-8b9a-414c-80ab-83efb6389610", // n° 7
     categorie: "a-trancher",
-    motif: "Déplacée sur Pachacutec : elle doublait une question encore à vérifier (c705e9d3…, la civilisation qui a construit le Machu Picchu). À garder ou à rendre ?",
+    motif: "Déplacée sur Pachacutec : elle doublait la n° 47 du lot 47 (la civilisation qui a construit le Machu Picchu). À garder ou à rendre ?",
   },
   {
     question: "b6adfe71-d7df-411e-b2cd-a27edffb1caa", // n° 15
@@ -1814,7 +1799,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "be59470e-9a5a-4118-b807-ea81897767cf", // n° 45
     categorie: "a-trancher",
-    motif: "Déplacée sur le traité de Saint-Germain-en-Laye : elle doublait une question encore à vérifier (c4305363…, le traité de Versailles). À garder ou à rendre ?",
+    motif: "Déplacée sur le traité de Saint-Germain-en-Laye : elle doublait la n° 8 du lot 47 (le traité de Versailles). À garder ou à rendre ?",
   },
   // Lot 46
   {
@@ -1836,6 +1821,52 @@ export const DOUTES: readonly Doute[] = [
     question: "c3157d93-a5ab-4962-b6a4-1a9f3d944685", // n° 48
     categorie: "date",
     motif: "Seul triple lauréat de l'Oscar du meilleur acteur : toujours vrai après la cérémonie du 15 mars 2026, gagnée par Michael B. Jordan (dépêche AP).",
+  },
+  // Lot 47
+  {
+    question: "c43af009-6b5f-48e8-a058-dd28a063268b", // n° 9
+    categorie: "a-trancher",
+    motif: "Déplacée sur le « Traité élémentaire de chimie » (1789) : elle doublait une question encore à vérifier (ef460040…, la loi de conservation de la masse). À garder ou à rendre ?",
+  },
+  {
+    question: "c446409e-1f1d-4a96-abbd-245552adfffe", // n° 10
+    categorie: "date",
+    motif: "Plus jeune numéro 1 mondial ATP (19 ans et 4 mois, 2022) : record que l'ATP lui reconnaît toujours le 23 août 2026.",
+  },
+  {
+    question: "c49136d4-51d6-4211-8c3e-3890bac8740f", // n° 13
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (e9526801…, Ravana, qui « enleva Sita ») nomme la réponse de celle-ci.",
+  },
+  {
+    question: "c4c3f761-ca45-40b8-bd9b-2fc6693e3aa9", // n° 16
+    categorie: "a-trancher",
+    motif: "Déplacée sur le pot catalytique : elle doublait exactement la n° 34 du lot 16 (le catalyseur). À garder ou à rendre ?",
+  },
+  {
+    question: "c4e53473-535a-45e9-95ba-6e7ec12adc8f", // n° 19
+    categorie: "a-trancher",
+    motif: "Déplacée sur l'Oscar du second rôle 2024 (Lewis Strauss) : elle doublait à l'envers la n° 35 du lot 10 (Iron Man, « avec Robert Downey Jr. »). À garder ou à rendre ?",
+  },
+  {
+    question: "c58c58c8-24f2-4d6f-9957-454149a38443", // n° 22
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (ca924eae…, la prophétie autoréalisatrice « théorisée par Robert K. Merton ») nomme la réponse de celle-ci.",
+  },
+  {
+    question: "c66d0e46-23a4-4adc-b712-a00631f6c6cd", // n° 34
+    categorie: "a-trancher",
+    motif: "Déplacée sur la bataille de Gettysburg : elle doublait la n° 36 du lot 32 (la guerre de Sécession). À garder ou à rendre ?",
+  },
+  {
+    question: "c69c3b9e-4386-4360-a6c5-370eae2c6a10", // n° 38
+    categorie: "a-trancher",
+    motif: "Doublon inverse d'une question encore à vérifier (fc415d53…, l'auteur du « Seigneur des Anneaux ») : elle nomme la réponse de celle-ci.",
+  },
+  {
+    question: "c74ff23c-c6c5-452e-8543-f1b66c81e996", // n° 50
+    categorie: "a-trancher",
+    motif: "Déplacée sur Ken Kutaragi : elle doublait à l'envers une question encore à vérifier (dcaeeb7c…, l'entreprise qui a créé la PlayStation). À garder ou à rendre ?",
   },
 ];
 
