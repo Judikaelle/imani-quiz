@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.61.5",
+    date: "2026-10-15",
+    heure: "14:48",
+    pousseur: "Pierre",
+    title: "Le lot 48 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 questions de culture générale passent en vérifiées, le lot 48, chacune avec deux sources.** Quatorze portaient une erreur de fond&nbsp;: «&nbsp;les frères Gaumont&nbsp;», piège, n’ont jamais existé&nbsp;; la fosse des Tonga y plongeait à 10 882 m, quand les mesures de 2019 la ramènent près de 10 800&nbsp;; le Débarquement y ouvrait «&nbsp;la libération de la France&nbsp;», quand la Corse l’était dès 1943&nbsp;; Mayweather y avait «&nbsp;achevé sa carrière&nbsp;», quand il a annoncé son retour&nbsp;; et quatre astuces apprenaient faux. Sept questions en double changent de sujet, de la carboxyhémoglobine à l’origine macédonienne de la dynastie de Cléopâtre. Les astuces restent des crochets&nbsp;: «&nbsp;Dans SaLOVEy, on lit LOVE&nbsp;: l’émotion est inscrite dans son nom&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 48 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; douze y portent une marque, dix «&nbsp;pas sûre&nbsp;» et deux «&nbsp;datée&nbsp;», avec leur motif. Six doutes des lots 17, 21, 32, 34, 38 et 47 se lèvent, la question qui les causait étant réécrite ou déplacée, et celui de la n° 28 du lot 41 se resserre. Deux questions déjà vérifiées sont retouchées&nbsp;: l’équation d’Arrhenius et l’Ojos del Salado.",
+      },
+    ],
+  },
+  {
     version: "0.61.4",
     date: "2026-10-15",
     heure: "12:52",
