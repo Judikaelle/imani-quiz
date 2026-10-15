@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.61.1",
+    date: "2026-10-15",
+    heure: "10:48",
+    pousseur: "Pierre",
+    title: "Le lot 44 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 questions de culture générale passent en vérifiées, le lot 44, chacune avec deux sources.** Sept portaient une erreur de fond&nbsp;: le lac Tchad y perdait 90&nbsp;% de sa surface «&nbsp;par le changement climatique&nbsp;», quand ce sont les sécheresses des années 1970 et 1980&nbsp;; Chostakovitch y commençait sa Septième «&nbsp;durant le siège&nbsp;» de Leningrad, quand il l’écrivait depuis juillet 1941&nbsp;; le supplice de Prométhée y était éternel, quand Héraclès le délivre&nbsp;; et deux astuces apprenaient faux. Trois questions en double changent de sujet&nbsp;: Pachacutec, le Musée national d’Oslo, Santiago Bernabéu&nbsp;; et quatre questions déjà vérifiées perdent le mot qui soufflait une réponse du lot. Les astuces restent des crochets&nbsp;: «&nbsp;En thaï, BANG désigne un village au bord de l’eau&nbsp;: BANGkok, la Venise de l’Orient&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 44 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; cinq y portent une marque, quatre «&nbsp;pas sûre&nbsp;» et une «&nbsp;datée&nbsp;», avec leur motif. Deux doutes des lots 24 et 42 se lèvent, la question qui les causait étant réécrite.",
+      },
+    ],
+  },
+  {
     version: "0.61.0",
     date: "2026-10-14",
     heure: "16:55",
