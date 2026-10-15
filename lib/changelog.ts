@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.61.6",
+    date: "2026-10-15",
+    heure: "14:49",
+    pousseur: "Pierre",
+    title: "Le lot 49 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 questions de culture générale passent en vérifiées, le lot 49, chacune avec deux sources.** Dix-neuf portaient une erreur de fond&nbsp;: «&nbsp;L’agora circulaire&nbsp;», piège, n’existait pas&nbsp;; Bogolioubov y passait pour lauréat du Nobel&nbsp;; la mer Morte y restait à −430 m, quand elle était à −441 m en juillet 2026&nbsp;; un égaliseur à phase linéaire y «&nbsp;corrigeait&nbsp;» un déphasage qu’il ne crée pas&nbsp;; et six astuces apprenaient faux. Deux questions en double changent de sujet&nbsp;: Frederick Banting pour l’insuline, le Suriname pour la Russie. Les astuces restent des crochets&nbsp;: «&nbsp;Le symbole Ω a été choisi parce qu’OMéga sonne comme OHM&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 49 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; cinq y portent une marque, trois «&nbsp;pas sûre&nbsp;» et deux «&nbsp;datée&nbsp;», avec leur motif. Trois doutes des lots 36 et 39 se lèvent, la question qui les causait étant réécrite, et la question sur Michel Foucault, au lot 1, est retouchée.",
+      },
+    ],
+  },
+  {
     version: "0.61.5",
     date: "2026-10-15",
     heure: "14:48",
