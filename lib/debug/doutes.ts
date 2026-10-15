@@ -689,11 +689,6 @@ export const DOUTES: readonly Doute[] = [
   },
   // Lot 17
   {
-    question: "486b0e8b-c09f-43f7-89eb-4414e2241da4", // n° 17
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (c76a74d2…) s'ouvre sur « Depuis la redéfinition du Système international d'unités du 20 mai 2019 » : elle donne la réponse de celle-ci. Reformuler cet énoncé-là ?",
-  },
-  {
     question: "499ebd40-0b3d-48fd-9459-cd275c9400ed", // n° 31
     categorie: "date",
     motif: "Record de 100 points de Chamberlain debout au 7 octobre 2026 ; l'explication et la note de Kobe Bryant classent Bam Adebayo deuxième (83 points, 10 mars 2026) : à revérifier après chaque saison.",
@@ -886,11 +881,6 @@ export const DOUTES: readonly Doute[] = [
     question: "595a519a-d198-44f2-998c-c49af02c82ee", // n° 8
     categorie: "a-trancher",
     motif: "Doublon : la n° 5 du lot 1 demande le physicien du modèle atomique à noyau de 1911, Rutherford. Laquelle garder ?",
-  },
-  {
-    question: "5988fa9d-ce7e-4500-99d9-2bf888b67ca6", // n° 10
-    categorie: "a-trancher",
-    motif: "Doublon : une question encore à vérifier (cb73fc0b…) demande la reine d'Égypte liée à César puis à Marc Antoine, réponse « Cléopâtre ». Laquelle garder ?",
   },
   {
     question: "5a531890-2ba6-4f90-8dc2-fdc12f46eb08", // n° 22
@@ -1289,11 +1279,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Record du monde du 400 m haies (50 s 37, Paris 2024), toujours debout en octobre 2026 : à revoir à chaque saison.",
   },
   {
-    question: "89a497a3-ee63-4e7c-8c51-91be88d35f78", // n° 43
-    categorie: "a-trancher",
-    motif: "Doublon inverse avec une question encore à vérifier (c902090c…, Newton, qui développa le calcul « en parallèle de Leibniz ») : chacune nomme la réponse de l'autre.",
-  },
-  {
     question: "89efb94e-f71a-485b-aad7-b74f10ef3dc1", // n° 46
     categorie: "a-trancher",
     motif: "Presque identique à une question encore à vérifier (a224639f…, la famille royale de 1589 à 1792 puis de 1814 à 1830) : l'une des deux est à retirer.",
@@ -1349,11 +1334,6 @@ export const DOUTES: readonly Doute[] = [
     question: "924a0863-452a-4da1-9ef8-dc9790a34496", // n° 24
     categorie: "a-trancher",
     motif: "Une question encore à vérifier (df176284…, Minerve, « l'équivalent de la grecque Athéna », déesse de la sagesse et de la guerre) nomme la réponse avec son trait.",
-  },
-  {
-    question: "9293d743-cf34-41d2-a854-f6d86cc4fa9a", // n° 30
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (c8f6dbc8…, le chimiste suédois Nobel 1903) a pour réponse Svante Arrhenius, que l'énoncé d'ici nomme avec son équation.",
   },
   // Lot 35
   {
@@ -1525,11 +1505,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Plus long tunnel ferroviaire du monde en octobre 2026 ; le tunnel de base du Brenner (64 km), attendu vers 2032, le dépassera.",
   },
   {
-    question: "a570d14b-eb61-4cc9-a3dc-7120e4311bf3", // n° 40
-    categorie: "a-trancher",
-    motif: "Déplacée sur Fritz Roethlisberger pour ne plus doubler une question encore à vérifier (c9478126…, Elton Mayo et les études de l'usine Hawthorne). À garder ou à rendre ?",
-  },
-  {
     question: "a59b0923-2947-49db-bd25-86c9dc14bcee", // n° 43
     categorie: "a-trancher",
     motif: "Déplacée sur Peter Wason pour ne plus doubler la n° 9 du lot 3 (le biais de confirmation) : à garder ou à rendre.",
@@ -1625,7 +1600,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "cf34260d-58de-4926-ba3f-772180b8cd68", // n° 28
     categorie: "a-trancher",
-    motif: "Deux questions encore à vérifier (ca3f43f3…, 9c69a576…, Victor Turner) donnent la réponse de celle-ci : la « liminarité », la phase « liminale ».",
+    motif: "Une question encore à vérifier (9c69a576…, Victor Turner, la phase « liminale ») donne la réponse de celle-ci : la « liminarité ».",
   },
   {
     question: "daacd32f-488e-4a6d-9ac0-67735aae32f8", // n° 29
@@ -1849,11 +1824,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Déplacée sur l'Oscar du second rôle 2024 (Lewis Strauss) : elle doublait à l'envers la n° 35 du lot 10 (Iron Man, « avec Robert Downey Jr. »). À garder ou à rendre ?",
   },
   {
-    question: "c58c58c8-24f2-4d6f-9957-454149a38443", // n° 22
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (ca924eae…, la prophétie autoréalisatrice « théorisée par Robert K. Merton ») nomme la réponse de celle-ci.",
-  },
-  {
     question: "c66d0e46-23a4-4adc-b712-a00631f6c6cd", // n° 34
     categorie: "a-trancher",
     motif: "Déplacée sur la bataille de Gettysburg : elle doublait la n° 36 du lot 32 (la guerre de Sécession). À garder ou à rendre ?",
@@ -1867,6 +1837,67 @@ export const DOUTES: readonly Doute[] = [
     question: "c74ff23c-c6c5-452e-8543-f1b66c81e996", // n° 50
     categorie: "a-trancher",
     motif: "Déplacée sur Ken Kutaragi : elle doublait à l'envers une question encore à vérifier (dcaeeb7c…, l'entreprise qui a créé la PlayStation). À garder ou à rendre ?",
+  },
+  // Lot 48
+  {
+    question: "c7627e04-9a5b-4b70-87d2-9a84f248ba8d", // n° 1
+    categorie: "a-trancher",
+    motif: "Déplacée sur la carboxyhémoglobine : elle doublait exactement la n° 14 du lot 7 (le gaz incolore et inodore d'une combustion incomplète). À garder ou à rendre ?",
+  },
+  {
+    question: "c7cbc57d-2a0c-4084-b574-b54651f40384", // n° 5
+    categorie: "a-trancher",
+    motif: "Déplacée sur l'année de la décision (1976) : « Abuja est la capitale de quel pays ? » (dc09625b) donnait la ville, la question sur Lagos l'année 1991. À garder ou à rendre ?",
+  },
+  {
+    question: "c845ecc4-1f38-429f-af9f-d4b51d0f6181", // n° 8
+    categorie: "a-trancher",
+    motif: "Déplacée sur Heligoland et la mécanique matricielle : elle doublait à l'envers une question encore à vérifier (d831b571…, le principe d'incertitude « formulé par Werner Heisenberg »). À garder ou à rendre ?",
+  },
+  {
+    question: "c869609d-5350-42f1-9c1d-b0452c78836a", // n° 10
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (e7ecbe36…, le prix du meilleur film du Festival de Cannes) a pour réponse la Palme d'or, que l'énoncé d'ici nomme.",
+  },
+  {
+    question: "c8db0127-022a-4cae-a737-b919be0b63dd", // n° 15
+    categorie: "a-trancher",
+    motif: "Doublon d'une question encore à vérifier (e30b3e52…, la valeur du nombre d'Avogadro « qui définit depuis 2019 la mole ») : chacune donne la réponse de l'autre.",
+  },
+  {
+    question: "c902090c-8201-48a9-adba-0d31cb2f1727", // n° 19
+    categorie: "a-trancher",
+    motif: "Déplacée sur la méthode des fluxions : elle doublait à l'envers la n° 43 du lot 32 (le calcul infinitésimal développé « indépendamment de Newton »). À garder ou à rendre ?",
+  },
+  {
+    question: "c9478126-1c7a-4c5b-b02e-fcdd718095bc", // n° 25
+    categorie: "a-trancher",
+    motif: "Déplacée sur l'école des relations humaines : elle doublait à l'envers la n° 36 de ce lot (l'effet Hawthorne) et voisinait la n° 40 du lot 38 (Roethlisberger). À garder ou à rendre ?",
+  },
+  {
+    question: "c9d5a674-2004-44e0-9be1-dc612de5055f", // n° 30
+    categorie: "a-trancher",
+    motif: "Déplacée sur l'enquête de Nouvelle-Guinée (1935) : elle doublait à l'envers la n° 20 du lot 14 (Derek Freeman, qui contesta le livre de Margaret Mead sur Samoa). À garder ou à rendre ?",
+  },
+  {
+    question: "ca92794a-cca3-4c41-ac1a-b48166cc1286", // n° 38
+    categorie: "date",
+    motif: "15 tournois majeurs : toujours son total au 15 octobre 2026 (ESPN, 31 mars 2026, quand il s'éloigne du golf pour se soigner ; Wikipédia en anglais, septembre 2026).",
+  },
+  {
+    question: "cb728035-f2ff-4ee6-9a54-56983f36d355", // n° 45
+    categorie: "date",
+    motif: "Mayweather a annoncé en février 2026 son retour chez les professionnels ; la revanche contre Pacquiao vise 2027 (BBC, ESPN). L'énoncé, daté de 2017, tient quoi qu'il arrive.",
+  },
+  {
+    question: "cb73348e-972f-4133-8455-62604fc29b70", // n° 46
+    categorie: "a-trancher",
+    motif: "Doublon inverse d'une question encore à vérifier (f94a0944…, « Que fait l'analyse harmonique, en musique ? ») : chacune donne la réponse de l'autre.",
+  },
+  {
+    question: "cb73fc0b-561c-4e51-8ee0-7c45446d6d10", // n° 47
+    categorie: "a-trancher",
+    motif: "Déplacée sur l'origine macédonienne de la dynastie : elle doublait la n° 10 du lot 21 (Cléopâtre, liée à César puis à Marc Antoine). À garder ou à rendre ?",
   },
 ];
 
