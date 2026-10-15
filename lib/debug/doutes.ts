@@ -688,11 +688,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Record du monde de Sotomayor (2,45 m, 1993), toujours debout au 7 octobre 2026 selon World Athletics ; l'explication le dit « encore en vigueur » : à revérifier après chaque saison.",
   },
   {
-    question: "45030209-abcb-47c9-9793-cee1ecc6b735", // n° 39
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (ba7ca0b4…, son livre sur les Mbuti) nomme Colin Turnbull et donne la réponse de celle-ci : doublon partiel. Que garder ?",
-  },
-  {
     question: "454e7108-b702-4cdb-b509-63e420366e7c", // n° 41
     categorie: "date",
     motif: "Six Super Bowls chacun pour les Steelers et les Patriots au 7 octobre 2026 (Seattle a battu les Patriots au Super Bowl LX) : à revérifier après chaque Super Bowl.",
@@ -1031,11 +1026,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Record de trois titres olympiques en halfpipe, toujours seul après Milan-Cortina 2026 (or à Yūto Totsuka, argent à Chloe Kim, double championne) : à revoir après les Jeux de 2030.",
   },
   {
-    question: "662289b4-a256-494a-9ae1-7a54a87fd99d", // n° 27
-    categorie: "a-trancher",
-    motif: "Doublon : une question encore à vérifier (bddab259…) demande le même fait, l'épidémie qui tua un tiers des Européens au XIVe siècle. Garder l'une des deux.",
-  },
-  {
     question: "6794be2c-9352-4f4a-94b7-396f136445dc", // n° 44
     categorie: "date",
     motif: "Sept titres, à égalité avec Schumacher, au 12 octobre 2026 : saison 2026 en cours (fin le 6 décembre), Hamilton 3e. À revoir si un pilote atteint huit titres.",
@@ -1111,11 +1101,6 @@ export const DOUTES: readonly Doute[] = [
     question: "700114bb-d8fd-4fa8-9b1f-c95e0d5f91c5", // n° 31
     categorie: "date",
     motif: "Plus grande agglomération du monde selon l'ONU (rapport de novembre 2025, méthode harmonisée) : Jakarta, devant Dacca et Tokyo. Classement à revoir au prochain rapport.",
-  },
-  {
-    question: "7173937b-8788-46b1-beb6-c3ddb549ada1", // n° 40
-    categorie: "a-trancher",
-    motif: "Doublon inverse : une question encore à vérifier (bb209b12…, la saga « adaptée des romans de J. K. Rowling ») donne la réponse de celle-ci, et inversement. Laquelle garder ?",
   },
   {
     question: "71b126a2-b675-47f2-9c82-79f10c99256c", // n° 47
@@ -1211,11 +1196,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Déplacée sur Marie-Antoinette, guillotinée en octobre 1793, pour ne plus doubler la n° 24 du lot 8 (Louis XVI) : à garder ou à rendre.",
   },
   // Lot 30
-  {
-    question: "800a4836-5d3c-4cf7-9a12-e799f0d568ad", // n° 20
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (be149c47…, « Otto Hahn et Fritz Strassmann observent… la fission. Qui en fournit l'interprétation ? ») nomme Otto Hahn, réponse de celle-ci : l'une des deux est à différencier.",
-  },
   {
     question: "80a59838-2a11-44b1-a9b8-bf7159424929", // n° 28
     categorie: "a-trancher",
@@ -1789,6 +1769,62 @@ export const DOUTES: readonly Doute[] = [
     question: "b91e4899-c1a7-43c8-9ca8-5ca33c64dc4a", // n° 39
     categorie: "date",
     motif: "Catégorie des +109 kg disparue le 1er juin 2025 (refonte de l'IWF) : le record de Talakhadze est devenu historique, l'énoncé est passé au passé.",
+  },
+  // Lot 45
+  {
+    question: "ba1c5001-9d84-4774-ad0d-16b060a3488d", // n° 2
+    categorie: "date",
+    motif: "Record du monde de vol à ski (254,5 m, 30 mars 2025) : il tient après la finale de Planica 2026, selon la page du gouvernement slovène du 27 mars 2026.",
+  },
+  {
+    question: "ba277f9b-f47d-4610-821d-0dbf1b9aefd9", // n° 3
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (f4287373…, Johnny Depp, « muse récurrente de Tim Burton ») nomme Tim Burton, réponse de celle-ci.",
+  },
+  {
+    question: "bae5c812-4feb-41f0-ad37-a1f2b1552af7", // n° 13
+    categorie: "date",
+    motif: "Record de 55 médailles paralympiques : toujours cité en mars 2026 (ESPN) ; Jessica Long, la plus proche en activité, en compte une trentaine.",
+  },
+  {
+    question: "bb209b12-5e34-4ae7-a736-cf4a13587e4f", // n° 16
+    categorie: "a-trancher",
+    motif: "Déplacée sur Poudlard : elle doublait à l'envers deux questions vérifiées (7173937b…, l'autrice de la saga ; 33d4d9f8…, l'acteur du rôle-titre). À garder ou à rendre ?",
+  },
+  {
+    question: "bbe47515-e0c6-4759-bf7b-b1d2ad2e7732", // n° 22
+    categorie: "date",
+    motif: "Depuis 2026, la conférence s'appelle « GDC Festival of Gaming » (site officiel des prix) : l'explication le dit, la réponse « GDC » reste juste.",
+  },
+  {
+    question: "bc006bf4-8f6b-4089-9c8d-7cbeda33185f", // n° 23
+    categorie: "a-trancher",
+    motif: "Doublon inverse d'une question encore à vérifier (d2aa8eec…, Pierre de Fermat et son théorème « non démontré pendant plus de 350 ans ») : la réponse de l'une donne celle de l'autre.",
+  },
+  {
+    question: "bc2a3a3c-b346-4ec5-9210-7db454e52157", // n° 26
+    categorie: "a-trancher",
+    motif: "Son énoncé nomme le polonium-210, réponse de la n° 40 du lot 42 (l'empoisonnement de Litvinenko) : inévitable ici.",
+  },
+  {
+    question: "bddab259-b9f4-403b-ab46-4d1a640954f9", // n° 37
+    categorie: "a-trancher",
+    motif: "Déplacée sur Yersinia pestis : elle doublait une question vérifiée (662289b4…, n° 27 du lot 24, la peste noire). À garder ou à rendre ?",
+  },
+  {
+    question: "bde71a43-bc03-42b8-bf65-a247b1cd6a1b", // n° 38
+    categorie: "date",
+    motif: "Record du monde du 4 × 100 m de la Jamaïque (36 s 84, Londres 2012) : toujours en vigueur selon World Athletics, aux Relais mondiaux de mai 2026.",
+  },
+  {
+    question: "bde74e72-3292-4be5-a591-11d398cc32d3", // n° 39
+    categorie: "date",
+    motif: "Record du monde du 100 m nage libre de Pan Zhanle (46 s 40, Paris 2024) : toujours en vigueur selon Wikipédia (24 septembre 2026) et SwimSwam (août 2026).",
+  },
+  {
+    question: "be59470e-9a5a-4118-b807-ea81897767cf", // n° 45
+    categorie: "a-trancher",
+    motif: "Déplacée sur le traité de Saint-Germain-en-Laye : elle doublait une question encore à vérifier (c4305363…, le traité de Versailles). À garder ou à rendre ?",
   },
 ];
 
