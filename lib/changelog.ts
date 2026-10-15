@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.61.2",
+    date: "2026-10-15",
+    heure: "10:48",
+    pousseur: "Pierre",
+    title: "Le lot 45 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 questions de culture générale passent en vérifiées, le lot 45, chacune avec deux sources.** Douze portaient une erreur de fond&nbsp;: «&nbsp;Corrado Rossi&nbsp;», un piège, n’a jamais existé&nbsp;; le maximum de densité de l’eau à 4&nbsp;°C y expliquait que la glace flotte, quand il explique que les lacs gèlent par la surface&nbsp;; la Game Developers Conference a changé de nom en 2026&nbsp;; deux énoncés donnaient leur propre réponse&nbsp;; et une astuce apprenait faux. Trois questions en double changent de sujet&nbsp;: Poudlard, Yersinia pestis, le traité de Saint-Germain-en-Laye&nbsp;; et la structure du sel perd le «&nbsp;(NaCl)&nbsp;» qui soufflait une réponse du lot. Les astuces restent des crochets&nbsp;: «&nbsp;Pour fuir la Terre en urgence, compose le 112&nbsp;: 11,2&nbsp;km/s&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 45 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; onze y portent une marque, six «&nbsp;pas sûre&nbsp;» et cinq «&nbsp;datée&nbsp;», avec leur motif. Quatre doutes des lots 16 à 30 se lèvent, la question qui les causait étant réécrite.",
+      },
+    ],
+  },
+  {
     version: "0.61.1",
     date: "2026-10-15",
     heure: "10:48",
