@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.61.7",
+    date: "2026-10-15",
+    heure: "16:34",
+    pousseur: "Pierre",
+    title: "Le lot 50 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 questions de culture générale passent en vérifiées, le lot 50, chacune avec deux sources.** Seize portaient une erreur de fond&nbsp;: «&nbsp;la guerre de Bloodbath&nbsp;», piège d’EVE Online, n’a jamais existé, pas plus que les trois fratries proposées pour avoir fondé Studio MDHR&nbsp;; la Finlande y comptait «&nbsp;le plus grand nombre de lacs&nbsp;», quand la Norvège et la Suède en recensent davantage&nbsp;; Djokovic y avait «&nbsp;dépassé&nbsp;» les 24 titres de Margaret Court, qu’il n’a qu’égalés&nbsp;; Colbert y fondait une manufacture «&nbsp;de Saint-Gobain&nbsp;», qui ne s’y établit qu’en 1693&nbsp;; et deux astuces apprenaient faux. Sept questions en double changent de sujet, du canon au principe de Fermat en optique. Les astuces restent des crochets&nbsp;: «&nbsp;«&nbsp;Frère Jacques&nbsp;» se chante en CANON&nbsp;: chaque voix part à son tour&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 50 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; huit y portent une marque, sept «&nbsp;pas sûre&nbsp;» et deux «&nbsp;datée&nbsp;», dont une les deux, avec leur motif. Deux doutes des lots 26 et 45 se lèvent, la question qui les causait étant déplacée, et ceux de la n° 10 du lot 39 et de la n° 2 du lot 40 se resserrent. La question sur Outer Wilds, au lot 2, est retouchée.",
+      },
+    ],
+  },
+  {
     version: "0.61.6",
     date: "2026-10-15",
     heure: "14:49",
