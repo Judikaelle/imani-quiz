@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.61.8",
+    date: "2026-10-15",
+    heure: "16:34",
+    pousseur: "Pierre",
+    title: "Le lot 51 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 questions de culture générale passent en vérifiées, le lot 51, chacune avec deux sources.** Neuf portaient une erreur de fond&nbsp;: Engels y coécrivait «&nbsp;Le Capital&nbsp;», dont Marx est seul auteur&nbsp;; Lance Armstrong y perdait «&nbsp;tous ses titres&nbsp;», quand son titre mondial de 1993 demeure&nbsp;; «&nbsp;Le Joueur d’échecs&nbsp;» y devenait un roman posthume de 1943, quand c’est une nouvelle parue en décembre 1942&nbsp;; et deux astuces apprenaient faux, dont une qui faisait venir Indiana Jones après Lara Croft. Trois questions en double changent de sujet&nbsp;: la bataille de Castillon, la liaison ionique, la paresse sociale. Les astuces restent des crochets&nbsp;: «&nbsp;Plus on est de fous, moins on tire&nbsp;: c’est la PARESSE sociale&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 51 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; quatre y portent une marque «&nbsp;pas sûre&nbsp;», avec leur motif. Le doute de la n° 19 du lot 31 se lève, la question qui le causait étant réécrite, et ceux de la n° 44 du lot 17 et de la n° 8 du lot 48 se resserrent. Deux questions déjà vérifiées sont retouchées&nbsp;: la chute de Constantinople et le siège d’Orléans.",
+      },
+    ],
+  },
+  {
     version: "0.61.7",
     date: "2026-10-15",
     heure: "16:34",

@@ -726,7 +726,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "4b5d935d-9066-4d72-b8cc-4ffd4b52a033", // n° 44
     categorie: "a-trancher",
-    motif: "Doublon partiel avec 83cd1b91, encore à vérifier (qui a publié les livres II et III du « Capital » ?). Et d74751f7 nomme Engels et lui fait à tort coécrire « Le Capital ». Que garder ?",
+    motif: "Doublon partiel avec la n° 19 du lot 31 (83cd1b91…, qui a publié les livres II et III du « Capital » ?) : toutes deux ont Engels pour réponse. Que garder ?",
   },
   {
     question: "4b8f44fe-885e-432e-a0e1-8f8b9f28fd3c", // n° 47
@@ -1196,11 +1196,6 @@ export const DOUTES: readonly Doute[] = [
     question: "82c7c01a-0770-458f-a982-505e3d6bd8bf", // n° 9
     categorie: "a-trancher",
     motif: "Presque identique à une question encore à vérifier (e6fa09b1…, le romantisme littéraire porté par Victor Hugo) : l'une des deux est à différencier.",
-  },
-  {
-    question: "83cd1b91-e918-4e4e-ae37-04bbfda910d9", // n° 19
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (d74751f7…, « Quel philosophe allemand, avec Friedrich Engels, … écrit « Le Capital » ? ») nomme Engels, réponse de celle-ci : l'une des deux est à différencier.",
   },
   {
     question: "84cb77e9-6e8a-4c69-9811-409c26097949", // n° 33
@@ -1827,7 +1822,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "c845ecc4-1f38-429f-af9f-d4b51d0f6181", // n° 8
     categorie: "a-trancher",
-    motif: "Déplacée sur Heligoland et la mécanique matricielle : elle doublait à l'envers une question encore à vérifier (d831b571…, le principe d'incertitude « formulé par Werner Heisenberg »). À garder ou à rendre ?",
+    motif: "Déplacée sur Heligoland et la mécanique matricielle : elle doublait à l'envers la n° 48 du lot 51 (d831b571…, le principe d'incertitude « formulé par Werner Heisenberg »), vérifiée depuis. À garder ou à rendre ?",
   },
   {
     question: "c869609d-5350-42f1-9c1d-b0452c78836a", // n° 10
@@ -1945,6 +1940,27 @@ export const DOUTES: readonly Doute[] = [
     question: "d333e6e2-6368-4c1d-9832-255eae17b4b6", // n° 37
     categorie: "date",
     motif: "141 buts, record de la Ligue des champions au 13 octobre 2026 (UEFA, Wikipédia).",
+  },
+  // Lot 51
+  {
+    question: "d48cd636-814f-4a52-a183-0d4e1fa34dc0", // n° 4
+    categorie: "a-trancher",
+    motif: "Déplacée sur la bataille de Castillon : elle doublait exactement la n° 20 du lot 13 (la guerre qui a opposé la France et l'Angleterre de 1337 à 1453). À garder ou à rendre ?",
+  },
+  {
+    question: "d698b4d8-f992-4a85-a92e-f9b47aca2835", // n° 24
+    categorie: "a-trancher",
+    motif: "Déplacée sur la liaison ionique : elle doublait une question encore à vérifier (db82f854…, la liaison formée par le partage d'électrons). À garder ou à rendre ?",
+  },
+  {
+    question: "d6fc8ef9-89bd-4841-b616-dc88e8fcbada", // n° 26
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (e8d4d927…, l'expérience « menée en 1961 par Stanley Milgram ») nomme la réponse de celle-ci.",
+  },
+  {
+    question: "d7b1f7fb-d197-458a-8105-5d7112da155a", // n° 40
+    categorie: "a-trancher",
+    motif: "Déplacée sur la paresse sociale : elle doublait une question vérifiée (81e93ed2…, Tajfel et les groupes minimaux). À garder ou à rendre ?",
   },
 ];
 
