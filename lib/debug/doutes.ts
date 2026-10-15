@@ -1036,11 +1036,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Doublon : une question encore à vérifier (bddab259…) demande le même fait, l'épidémie qui tua un tiers des Européens au XIVe siècle. Garder l'une des deux.",
   },
   {
-    question: "66e57de8-89a2-4968-a04d-f1c9cecb8197", // n° 34
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (b70a0fbc…, l'Oscar de Mikey Madison) nomme « Anora » avec son Oscar 2025, et souffle donc la réponse de celle-ci. La reformuler à son tour ?",
-  },
-  {
     question: "6794be2c-9352-4f4a-94b7-396f136445dc", // n° 44
     categorie: "date",
     motif: "Sept titres, à égalité avec Schumacher, au 12 octobre 2026 : saison 2026 en cours (fin le 6 décembre), Hamilton 3e. À revoir si un pilote atteint huit titres.",
@@ -1704,11 +1699,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Déplacée sur l'effet Veblen : elle doublait une question encore à vérifier (f7dd1830…, Veblen et la « consommation ostentatoire »). À garder ou à rendre ?",
   },
   {
-    question: "ac8f1383-fff2-417a-8059-08f42d8c68c7", // n° 3
-    categorie: "a-trancher",
-    motif: "Doublon inverse d'une question encore à vérifier (b746a069…, le tableau de Munch peint en 1893, « Le Cri ») : inévitable ici.",
-  },
-  {
     question: "addaf92a-6e53-4481-b383-8b040dbaa6e2", // n° 16
     categorie: "date",
     motif: "Plus jeune pilote au départ d'un Grand Prix de F1 (17 ans et 166 jours) : depuis 2024, la FIA peut accorder la superlicence dès 17 ans.",
@@ -1773,6 +1763,32 @@ export const DOUTES: readonly Doute[] = [
     question: "b5565590-0c36-4ceb-8a54-66728453e52f", // n° 50
     categorie: "date",
     motif: "Record de 14 Thomas Cup pour l'Indonésie, toujours vrai au 14 octobre 2026 ; la Chine, titrée en 2026, en compte 12.",
+  },
+  // Lot 44
+  {
+    question: "b609d4be-8b9a-414c-80ab-83efb6389610", // n° 7
+    categorie: "a-trancher",
+    motif: "Déplacée sur Pachacutec : elle doublait une question encore à vérifier (c705e9d3…, la civilisation qui a construit le Machu Picchu). À garder ou à rendre ?",
+  },
+  {
+    question: "b6adfe71-d7df-411e-b2cd-a27edffb1caa", // n° 15
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (f7cd3dd2…, le quantum, « à l'origine du nom de la physique quantique ») donne la réponse de celle-ci.",
+  },
+  {
+    question: "b746a069-3f1a-45df-9a04-f7c634b45871", // n° 24
+    categorie: "a-trancher",
+    motif: "Déplacée sur le Musée national d'Oslo : elle doublait à l'envers la n° 3 du lot 42 (le peintre du « Cri »), que le piège « musée Munch » effleure encore. À garder ou à rendre ?",
+  },
+  {
+    question: "b90c6ed4-131f-4794-999a-658cb0c413f9", // n° 37
+    categorie: "a-trancher",
+    motif: "Déplacée sur Santiago Bernabéu : elle doublait à l'envers trois questions vérifiées sur le Real Madrid (84cb77e9…, 333b5524…, 21498ccd…). À garder ou à rendre ?",
+  },
+  {
+    question: "b91e4899-c1a7-43c8-9ca8-5ca33c64dc4a", // n° 39
+    categorie: "date",
+    motif: "Catégorie des +109 kg disparue le 1er juin 2025 (refonte de l'IWF) : le record de Talakhadze est devenu historique, l'énoncé est passé au passé.",
   },
 ];
 
