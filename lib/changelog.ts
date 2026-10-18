@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.61.12",
+    date: "2026-10-18",
+    heure: "21:26",
+    pousseur: "Pierre",
+    title: "Le lot 55 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 questions de culture générale passent en vérifiées, le lot 55, chacune avec deux sources.** Quatorze portaient une erreur de fond&nbsp;: James Watson y était britannique, quand il est américain&nbsp;; Peano y formulait en 1889 «&nbsp;cinq axiomes&nbsp;», quand son système en comptait neuf&nbsp;; Rockstar Games y était «&nbsp;à l’origine&nbsp;» de Grand Theft Auto, dont le premier jeu l’a précédé&nbsp;; et quatre astuces apprenaient faux, dont Galilée, «&nbsp;le premier&nbsp;» à tourner une lunette vers le ciel, quand Thomas Harriot l’avait fait avant lui. Six questions en double changent de sujet, de la Palme d’or à Chopard, qui la fabrique, de l’expérience de Stanford à la Troisième Vague. Les astuces restent des crochets&nbsp;: «&nbsp;ASTANA veut dire «&nbsp;la capitale&nbsp;»&nbsp;: son nom dit ce qu’elle est devenue en 1998&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 55 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; onze y portent une marque, dix «&nbsp;pas sûre&nbsp;» et une «&nbsp;datée&nbsp;», avec leur motif. Cinq doutes des lots 37, 39, 47, 48 et 51 se lèvent, la question qui les causait étant déplacée ou reformulée, et ceux de la n° 18 du lot 29 et de la n° 2 du lot 40 se resserrent. Quatre questions déjà vérifiées, aux lots 25, 31, 37 et 41, ont une note ou une explication retouchée.",
+      },
+    ],
+  },
+  {
     version: "0.61.11",
     date: "2026-10-18",
     heure: "21:25",
