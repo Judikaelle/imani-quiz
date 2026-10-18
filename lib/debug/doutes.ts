@@ -601,11 +601,6 @@ export const DOUTES: readonly Doute[] = [
   },
   // Lot 14
   {
-    question: "39acafb0-bbad-4a82-b5fb-dfd66e153611", // n° 3
-    categorie: "a-trancher",
-    motif: "Doublon : une question encore à vérifier (e15045a4…) pose la même, la dynastie qui a construit l'essentiel de la Grande Muraille visible aujourd'hui. Laquelle garder ?",
-  },
-  {
     question: "3b601c0f-e939-4c26-b6a6-b06b0c1d8326", // n° 24
     categorie: "date",
     motif: "L'explication compte 110 victoires en Coupe du monde au terme de la saison 2025-2026 ; Shiffrin court encore : à mettre à jour après chaque saison.",
@@ -895,7 +890,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "5b58125d-2c1f-471f-96c0-f5ef02fa4b2b", // n° 37
     categorie: "a-trancher",
-    motif: "Deux questions encore à vérifier nomment Jupiter, réponse de celle-ci : 9bd0cfe6… (Junon, « épouse de Jupiter ») et df7e4167… (le plus grand satellite de Jupiter). Les reformuler ?",
+    motif: "La n° 17 du lot 53 (df7e4167…, le plus grand satellite de Jupiter) nomme la réponse de celle-ci, sans son trait : inévitable ici.",
   },
   {
     question: "5b8d88f0-86d6-490f-8913-feb55e926bd1", // n° 39
@@ -1006,11 +1001,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Sept titres, à égalité avec Schumacher, au 12 octobre 2026 : saison 2026 en cours (fin le 6 décembre), Hamilton 3e. À revoir si un pilote atteint huit titres.",
   },
   // Lot 25
-  {
-    question: "6a559923-76cc-49ec-a644-237ec3bafed9", // n° 16
-    categorie: "a-trancher",
-    motif: "Doublon partiel : une question encore à vérifier (e01bac20…, le sociologue de l'« habitus » et du « capital culturel ») donne la réponse de celle-ci. Bourdieu n'est plus nommé ici. Laquelle garder ?",
-  },
   {
     question: "6ab9acce-c744-4aa4-b053-af6e07f8356a", // n° 23
     categorie: "a-trancher",
@@ -1305,11 +1295,6 @@ export const DOUTES: readonly Doute[] = [
     categorie: "date",
     motif: "Record de trois titres olympiques en volley-ball masculin, partagé par le Brésil, l'URSS et les États-Unis : à revoir après Los Angeles 2028.",
   },
-  {
-    question: "924a0863-452a-4da1-9ef8-dc9790a34496", // n° 24
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (df176284…, Minerve, « l'équivalent de la grecque Athéna », déesse de la sagesse et de la guerre) nomme la réponse avec son trait.",
-  },
   // Lot 35
   {
     question: "95c870c9-0259-46e6-84ff-532e805692fb", // n° 12
@@ -1320,11 +1305,6 @@ export const DOUTES: readonly Doute[] = [
     question: "9615a2c3-c49c-4f50-a4d9-fb9bead1aa08", // n° 13
     categorie: "a-trancher",
     motif: "Déplacée sur le méthane pour ne plus doubler la n° 4 du lot 32 (le CO2) ; même réponse que la n° 38 du lot 23 (le gaz naturel), sur un autre fait. À garder ou à rendre ?",
-  },
-  {
-    question: "968d22ab-f836-4a84-ab21-83b7052d8ddb", // n° 16
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (e16bb975…, Seurat, « chef de file du mouvement pointilliste ») nomme la réponse de celle-ci.",
   },
   {
     question: "9790a93f-bfa5-4e04-bff4-687a21003146", // n° 29
@@ -1442,7 +1422,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "a2d81658-6d35-4912-a43d-c3fda76d16fc", // n° 8
     categorie: "a-trancher",
-    motif: "Jumelle d'une question encore à vérifier (e136d0b5…, lequel des trois lauréats du Nobel d'économie 1994 a étendu la théorie des jeux à l'information incomplète).",
+    motif: "Jumelle de la n° 34 du lot 53 (e136d0b5…, lequel des trois lauréats du Nobel d'économie 1994 a étendu la théorie des jeux à l'information incomplète), vérifiée depuis.",
   },
   {
     question: "a3058b26-1f07-410f-af76-7e19c99be1ce", // n° 10
@@ -2012,6 +1992,42 @@ export const DOUTES: readonly Doute[] = [
     question: "de611f48-cf09-4ccc-81d5-5f4fc9351768", // n° 47
     categorie: "a-trancher",
     motif: "Reprise sur « Quake » seul : l'énoncé donnait les réponses de deux questions vérifiées (4fe7654f…, Carmack ; 89f4b53d…, Doom). À garder ou à rendre ?",
+  },
+  // Lot 53
+  {
+    question: "deab7705-70f4-4899-bd4e-c5dbe00222e1", // n° 4
+    categorie: "a-trancher",
+    motif: "Déplacée sur Austerlitz : elle doublait exactement une question vérifiée (ccac99c6…, la bataille de 1815 qui marque la défaite finale de Napoléon Ier). À garder ou à rendre ?",
+  },
+  {
+    question: "df067910-0710-4471-8d68-60b0dad7ecb2", // n° 8
+    categorie: "a-trancher",
+    motif: "Doublon inverse d'une question encore à vérifier (ecfb353a…, la crise mondiale ouverte par le krach d'octobre 1929), dont l'énoncé nomme la réponse de celle-ci.",
+  },
+  {
+    question: "df176284-5e27-4d59-9212-c726ab1479a8", // n° 9
+    categorie: "a-trancher",
+    motif: "Déplacée sur les Quinquatries : l'énoncé reprenait le trait d'une question vérifiée (924a0863…, la déesse grecque de la sagesse et de la guerre stratégique). À garder ou à rendre ?",
+  },
+  {
+    question: "df991bd1-62a6-4790-8d34-e328b1beb6dc", // n° 18
+    categorie: "a-trancher",
+    motif: "L'énoncé nomme GTA V, réponse d'une question encore à vérifier (ee573d7d…, le jeu de Rockstar vendu à plus de 200 millions d'exemplaires) : inévitable ici.",
+  },
+  {
+    question: "e01bac20-7260-4748-8765-3498468f3425", // n° 24
+    categorie: "a-trancher",
+    motif: "Déplacée sur « Les Héritiers » : l'énoncé donnait la réponse d'une question vérifiée (6a559923…, l'habitus). À garder ou à rendre ?",
+  },
+  {
+    question: "e05ea090-81b3-43aa-936c-85628da336db", // n° 25
+    categorie: "a-trancher",
+    motif: "Déplacée sur l'effet de cadrage : elle doublait exactement une question vérifiée (948aa858…, le biais de disponibilité). À garder ou à rendre ?",
+  },
+  {
+    question: "e15045a4-4d18-443e-bf53-02f37b0ec853", // n° 38
+    categorie: "a-trancher",
+    motif: "Déplacée sur la Cité interdite : elle doublait exactement une question vérifiée (39acafb0…, la dynastie qui a bâti l'essentiel de la Grande Muraille). À garder ou à rendre ?",
   },
 ];
 
