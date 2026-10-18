@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.61.11",
+    date: "2026-10-18",
+    heure: "21:25",
+    pousseur: "Pierre",
+    title: "Le lot 54 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 questions de culture générale passent en vérifiées, le lot 54, chacune avec deux sources.** Quatorze portaient une erreur de fond&nbsp;: Pierre Richard y jouait «&nbsp;Bernard&nbsp;» dans «&nbsp;Les Compères&nbsp;», quand son personnage s’appelle François Pignon&nbsp;; Karelin n’y avait «&nbsp;perdu que deux combats en treize ans&nbsp;», quand sa seule défaite internationale est venue au bout de ces treize ans&nbsp;; le Mékong y «&nbsp;traversait&nbsp;» la Birmanie et la Thaïlande, dont il trace la frontière&nbsp;; Nietzsche y publiait «&nbsp;La Naissance de la tragédie&nbsp;» à 28 ans, pour 27. Sept questions en double changent de sujet, du nombre d’Avogadro à la constante de Faraday, du romantisme à la bataille d’Hernani. Les astuces restent des crochets&nbsp;: «&nbsp;RedGRAVE a GRAVÉ son nom sur cinq Jeux olympiques de suite&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 54 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; dix y portent une marque, neuf «&nbsp;pas sûre&nbsp;» et deux «&nbsp;datée&nbsp;», dont une les deux, avec leur motif. Cinq doutes des lots 19, 31, 33, 37 et 48 se lèvent, la question qui les causait étant déplacée ou reformulée, et ceux de la n° 36 du lot 17 et de la n° 26 du lot 23 se resserrent. Deux questions déjà vérifiées, aux lots 23 et 28, ne nomment plus Yggdrasil.",
+      },
+    ],
+  },
+  {
     version: "0.61.10",
     date: "2026-10-18",
     heure: "17:26",
