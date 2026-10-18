@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.61.10",
+    date: "2026-10-18",
+    heure: "17:26",
+    pousseur: "Pierre",
+    title: "Le lot 53 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 questions de culture générale passent en vérifiées, le lot 53, chacune avec deux sources.** Neuf portaient une erreur de fond&nbsp;: l’énoncé de Journey commençait par un brouillon resté en place&nbsp;; Nash y recevait son Nobel pour «&nbsp;l’équilibre général&nbsp;», qui est une autre théorie&nbsp;; Nadal y comptait dix-huit Roland-Garros disputés, pour dix-neuf&nbsp;; et quatre astuces apprenaient faux, dont celle du Kazakhstan, d’où il faudrait «&nbsp;traverser plusieurs pays&nbsp;» pour atteindre la mer&nbsp;: c’est le double enclavement de l’Ouzbékistan, un des pièges. Cinq questions en double changent de sujet, de Waterloo à Austerlitz, du biais de disponibilité à l’effet de cadrage. Les astuces restent des crochets&nbsp;: «&nbsp;Même tableau, autre CADRE&nbsp;: c’est l’effet de CADRAGE&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 53 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; sept y portent une marque «&nbsp;pas sûre&nbsp;», avec leur motif. Quatre doutes des lots 14, 25, 34 et 35 se lèvent, la question qui les causait étant déplacée, et ceux de la n° 37 du lot 21 et de la n° 8 du lot 38 se resserrent. Deux questions déjà vérifiées, aux lots 10 et 18, ont une note retouchée.",
+      },
+    ],
+  },
+  {
     version: "0.61.9",
     date: "2026-10-18",
     heure: "17:26",
