@@ -765,11 +765,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Doublon : une question encore à vérifier (6d28e13e…) pose presque mot pour mot la même, le premier Européen à atteindre l'Inde par la mer en 1498. Laquelle garder ?",
   },
   {
-    question: "4fe7654f-3dde-4d61-b30e-cd4a9592958d", // n° 36
-    categorie: "a-trancher",
-    motif: "Doublon partiel : une question encore à vérifier (de611f48…) demande le studio de « Doom » et « Quake », et nomme Carmack. id Software n'est plus nommé ici. Laquelle garder ?",
-  },
-  {
     question: "5019459c-e637-4921-bcf7-6fe139e37fbb", // n° 39
     categorie: "a-trancher",
     motif: "Doublon partiel : la n° 10 du lot 11 (date de sortie d'Elden Ring) et f022bf4c…, encore à vérifier (le studio FromSoftware), nomment Elden Ring, réponse de celle-ci. Que garder ?",
@@ -854,7 +849,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "55cf61e6-4c3e-4050-8546-fdbb6dfa2c00", // n° 13
     categorie: "a-trancher",
-    motif: "Doublons partiels : la n° 25 du lot 10 (le peintre espagnol qui fonda le cubisme avec Braque) et dd589117…, encore à vérifier (le mouvement de Picasso et Braque), nomment la réponse de celle-ci. Que garder ?",
+    motif: "Doublon partiel : la n° 25 du lot 10 (le peintre espagnol qui fonda le cubisme avec Braque) nomme la réponse de celle-ci. Que garder ?",
   },
   {
     question: "57dd5252-6068-461d-825d-25783b1d66c2", // n° 40
@@ -1117,7 +1112,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "77949daa-831c-4865-93f3-d2c3d38d2e2e", // n° 13
     categorie: "date",
-    motif: "Record du box-office repris par Endgame début octobre 2026, à quelques millions de dollars près ; ddc4d526 (encore à vérifier) dit toujours Avatar. À revoir à la prochaine ressortie.",
+    motif: "Record du box-office repris par Endgame début octobre 2026, à quelques millions de dollars près. À revoir à la prochaine ressortie.",
   },
   {
     question: "77fc9609-6c67-4795-88b2-38297657834b", // n° 16
@@ -1273,11 +1268,6 @@ export const DOUTES: readonly Doute[] = [
     categorie: "a-trancher",
     motif: "Presque identique à une question encore à vérifier (a224639f…, la famille royale de 1589 à 1792 puis de 1814 à 1830) : l'une des deux est à retirer.",
   },
-  {
-    question: "89f4b53d-9e9b-411f-8bb0-594c75bf93a4", // n° 47
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (de611f48…, le studio « à l'origine des jeux Doom et Quake ») nomme la réponse de celle-ci : l'une des deux est à reformuler.",
-  },
   // Lot 33
   {
     question: "8b0a68f1-4a19-4a52-9093-d586e368481e", // n° 6
@@ -1299,11 +1289,6 @@ export const DOUTES: readonly Doute[] = [
     question: "90f34058-6aa9-41e3-8e6a-45b3045a12a5", // n° 4
     categorie: "a-trancher",
     motif: "Déplacée sur le nombre de chants de La Divine Comédie : elle demandait l'œuvre de Dante, réponse à l'envers de la n° 30 du lot 6. À garder ou à rendre ?",
-  },
-  {
-    question: "90fe7e9c-a0fe-4159-bb5a-0d3342c40f60", // n° 5
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (dc37498e…, Skadi, qui choisit son époux en ne regardant que ses pieds) nomme la réponse de celle-ci.",
   },
   {
     question: "9170d82a-6248-4341-adf8-f43cbb640249", // n° 10
@@ -1806,7 +1791,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "c74ff23c-c6c5-452e-8543-f1b66c81e996", // n° 50
     categorie: "a-trancher",
-    motif: "Déplacée sur Ken Kutaragi : elle doublait à l'envers une question encore à vérifier (dcaeeb7c…, l'entreprise qui a créé la PlayStation). À garder ou à rendre ?",
+    motif: "Déplacée sur Ken Kutaragi : elle doublait à l'envers la n° 31 du lot 52 (dcaeeb7c…, l'entreprise qui a créé la PlayStation), vérifiée depuis. À garder ou à rendre ?",
   },
   // Lot 48
   {
@@ -1950,7 +1935,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "d698b4d8-f992-4a85-a92e-f9b47aca2835", // n° 24
     categorie: "a-trancher",
-    motif: "Déplacée sur la liaison ionique : elle doublait une question encore à vérifier (db82f854…, la liaison formée par le partage d'électrons). À garder ou à rendre ?",
+    motif: "Déplacée sur la liaison ionique : elle doublait la n° 21 du lot 52 (db82f854…, la liaison formée par le partage d'électrons), vérifiée depuis. À garder ou à rendre ?",
   },
   {
     question: "d6fc8ef9-89bd-4841-b616-dc88e8fcbada", // n° 26
@@ -1961,6 +1946,72 @@ export const DOUTES: readonly Doute[] = [
     question: "d7b1f7fb-d197-458a-8105-5d7112da155a", // n° 40
     categorie: "a-trancher",
     motif: "Déplacée sur la paresse sociale : elle doublait une question vérifiée (81e93ed2…, Tajfel et les groupes minimaux). À garder ou à rendre ?",
+  },
+  // Lot 52
+  {
+    question: "d8f78a8d-c7fc-4cc1-8cf8-bc1bce63bd0c", // n° 3
+    categorie: "date",
+    motif: "17 breaks maximaux officiels, record au 15 octobre 2026 (liste de la WST) ; John Higgins en compte 13.",
+  },
+  {
+    question: "d928a1cf-f3e2-4d41-b114-68cce07ac3a1", // n° 5
+    categorie: "date",
+    motif: "28 médailles olympiques, record au 18 octobre 2026 ; les prochains Jeux d'été se tiennent en 2028.",
+  },
+  {
+    question: "daa88793-47e5-4d60-a3b3-487f7adaeeac", // n° 14
+    categorie: "a-trancher",
+    motif: "Doublon d'une question encore à vérifier (fbcb304e…, l'empereur qui se serait couronné lui-même lors du sacre de 1804) : même réponse, même date. Laquelle garder ?",
+  },
+  {
+    question: "dad3cfce-db09-41f0-a927-79ca8a1154f5", // n° 15
+    categorie: "date",
+    motif: "16 titres de champion du monde, record au 18 octobre 2026 ; Luke Littler en compte deux (2025, 2026).",
+  },
+  {
+    question: "dad676ac-d2fd-4609-8309-8ab47c4b4a10", // n° 16
+    categorie: "date",
+    motif: "Quatre victoires, record partagé au 18 octobre 2026 : la Vuelta 2026 est revenue à Enric Mas, Roglič deuxième.",
+  },
+  {
+    question: "db01315b-ba8c-4cdd-99b1-00a690aa6244", // n° 17
+    categorie: "a-trancher",
+    motif: "Déplacée sur la vitamine C : l'échelle d'électronégativité est dans l'énoncé d'une question vérifiée (46f9b961…, « 3,98 sur l'échelle de Pauling »). À garder ou à rendre ?",
+  },
+  {
+    question: "dc37498e-89ed-484e-9bcb-52b8ae8726ca", // n° 27
+    categorie: "a-trancher",
+    motif: "Déplacée sur la chasseresse à skis : l'énoncé donnait la réponse d'une question vérifiée (90fe7e9c…, le dieu de la mer qui épousa Skadi → Njord). À garder ou à rendre ?",
+  },
+  {
+    question: "dcbbe0a8-15cf-40f3-8577-49b208c66dbf", // n° 33
+    categorie: "a-trancher",
+    motif: "Une question encore à vérifier (eeda8c33…, le pays de l'Etna « situé en Sicile ») et celle-ci se nomment l'une l'autre.",
+  },
+  {
+    question: "dd5823aa-f869-4f5c-b159-cb4fe890ad90", // n° 37
+    categorie: "a-trancher",
+    motif: "Reprise sur l'augmentation : « tenir la mélodie » n'est un terme nulle part, et aucune source n'était citée. À garder ou à rendre ?",
+  },
+  {
+    question: "dd589117-8d57-4d27-a60b-b93aeefbd75d", // n° 38
+    categorie: "a-trancher",
+    motif: "Déplacée sur le futurisme : l'énoncé nommait Picasso et Braque, réponses de deux questions vérifiées par ce trait même (2aa293f9…, 55cf61e6…). À garder ou à rendre ?",
+  },
+  {
+    question: "dd9b98e2-3d6c-47a2-8565-85cfa8315907", // n° 40
+    categorie: "a-trancher",
+    motif: "Reprise sur le savant : l'énoncé nommait Thomas Young, et la réponse, « l'expérience des fentes de Young », le répétait. À garder ou à rendre ?",
+  },
+  {
+    question: "ddc4d526-8c82-4b32-a222-ad3be1647c80", // n° 43
+    categorie: "a-trancher",
+    motif: "Déplacée sur les Oscars de 2010 : l'énoncé était périmé (Endgame a repris le record en octobre 2026) et doublait une question vérifiée (77949daa…). À garder ou à rendre ?",
+  },
+  {
+    question: "de611f48-cf09-4ccc-81d5-5f4fc9351768", // n° 47
+    categorie: "a-trancher",
+    motif: "Reprise sur « Quake » seul : l'énoncé donnait les réponses de deux questions vérifiées (4fe7654f…, Carmack ; 89f4b53d…, Doom). À garder ou à rendre ?",
   },
 ];
 
