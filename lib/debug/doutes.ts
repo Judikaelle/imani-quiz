@@ -696,7 +696,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "4a947a9f-f443-4260-b2be-1189fa878e28", // n° 36
     categorie: "a-trancher",
-    motif: "Doublons partiels : e4979886, encore à vérifier (quelle sculpture de Michel-Ange à Florence ?), et la n° 48 du lot 8 (où est exposé son David ?) nomment Michel-Ange, réponse de celle-ci. Que garder ?",
+    motif: "Doublon partiel : la n° 48 du lot 8 (où est exposé le David de Michel-Ange ?) nomme la réponse de celle-ci. Que garder ?",
   },
   {
     question: "4a9713c8-7183-486b-82a3-e5074212976c", // n° 37
@@ -799,11 +799,6 @@ export const DOUTES: readonly Doute[] = [
     question: "533f53d2-3801-41b1-9eee-679a995390a1", // n° 28
     categorie: "a-trancher",
     motif: "Doublon partiel : une question encore à vérifier (9d1bd308…) nomme l'atomisme, réponse de celle-ci, pour demander qui l'a fondé avec Démocrite. Laquelle garder ?",
-  },
-  {
-    question: "5384dfe0-1f4c-4d8d-b506-3cfe28fe7513", // n° 29
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (e4d148c6…, une formule d'aire due à Brahmagupta) le nomme « mathématicien indien (VIIe siècle) » : elle donne la réponse de celle-ci. La reformuler ?",
   },
   {
     question: "5418532e-4ec6-41ba-b946-fe6ccc934e32", // n° 37
@@ -967,7 +962,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "61f64901-bd3c-4268-a4d8-6558ab3297f7", // n° 26
     categorie: "a-trancher",
-    motif: "Doublon partiel : e4a68c33… (encore à vérifier) demande le titre de l'ethnographie de Chagnon sur les Yanomami et le nomme ; 8a5cbbff… (« Darkness in El Dorado ») le nomme aussi. Lesquelles garder ?",
+    motif: "Doublon partiel : 8a5cbbff… (« Darkness in El Dorado ») nomme aussi Chagnon, réponse de celle-ci. Laquelle garder ?",
   },
   {
     question: "627eb4c9-18ab-4729-8743-5addd54b4de1", // n° 35
@@ -1178,11 +1173,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Déplacée sur le fer, où s'arrête la chaîne des fusions, pour ne plus doubler la n° 1 du lot 3 (la fusion nucléaire) : à garder ou à rendre.",
   },
   {
-    question: "82c7c01a-0770-458f-a982-505e3d6bd8bf", // n° 9
-    categorie: "a-trancher",
-    motif: "Presque identique à une question encore à vérifier (e6fa09b1…, le romantisme littéraire porté par Victor Hugo) : l'une des deux est à différencier.",
-  },
-  {
     question: "84cb77e9-6e8a-4c69-9811-409c26097949", // n° 33
     categorie: "date",
     motif: "Quinze titres européens du Real Madrid, toujours le record après les finales 2025 et 2026 (gagnées par le PSG) : à revoir après chaque saison.",
@@ -1259,11 +1249,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Presque identique à une question encore à vérifier (a224639f…, la famille royale de 1589 à 1792 puis de 1814 à 1830) : l'une des deux est à retirer.",
   },
   // Lot 33
-  {
-    question: "8b0a68f1-4a19-4a52-9093-d586e368481e", // n° 6
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (e4d148c6…, Brahmagupta, qui « généralise la formule de Héron ») nomme la réponse de celle-ci : l'une des deux est à reformuler.",
-  },
   {
     question: "8e30f463-6da2-4217-a31a-9783b5e9f285", // n° 28
     categorie: "a-trancher",
@@ -1368,11 +1353,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Déplacée sur Thucydide pour ne plus doubler une question encore à vérifier (f2d8c665…, la guerre entre Athènes et Sparte de 431 à 404) : à garder ou à rendre.",
   },
   // Lot 37
-  {
-    question: "9e9ac74f-20bb-4600-8481-e823e55261f8", // n° 3
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (e5e22324…, « Quel volcan italien a détruit Pompéi en 79 ? ») donne la réponse de celle-ci ; le Vésuve est retiré d'ici.",
-  },
   {
     question: "9f149f83-2934-4840-9d34-339f8126eadb", // n° 10
     categorie: "a-trancher",
@@ -1795,11 +1775,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Une question encore à vérifier (e7ecbe36…, le prix du meilleur film du Festival de Cannes) a pour réponse la Palme d'or, que l'énoncé d'ici nomme.",
   },
   {
-    question: "c8db0127-022a-4cae-a737-b919be0b63dd", // n° 15
-    categorie: "a-trancher",
-    motif: "Doublon d'une question encore à vérifier (e30b3e52…, la valeur du nombre d'Avogadro « qui définit depuis 2019 la mole ») : chacune donne la réponse de l'autre.",
-  },
-  {
     question: "c902090c-8201-48a9-adba-0d31cb2f1727", // n° 19
     categorie: "a-trancher",
     motif: "Déplacée sur la méthode des fluxions : elle doublait à l'envers la n° 43 du lot 32 (le calcul infinitésimal développé « indépendamment de Newton »). À garder ou à rendre ?",
@@ -2028,6 +2003,62 @@ export const DOUTES: readonly Doute[] = [
     question: "e15045a4-4d18-443e-bf53-02f37b0ec853", // n° 38
     categorie: "a-trancher",
     motif: "Déplacée sur la Cité interdite : elle doublait exactement une question vérifiée (39acafb0…, la dynastie qui a bâti l'essentiel de la Grande Muraille). À garder ou à rendre ?",
+  },
+  // Lot 54
+  {
+    question: "e29b2355-b2bf-4eca-af3d-fc80bdd039ee", // n° 4
+    categorie: "date",
+    motif: "1985 reste la dernière victoire d'un coureur français au Tour au 18 octobre 2026 (Tour 2026 gagné par Pogačar, site officiel) : à revérifier après chaque Tour.",
+  },
+  {
+    question: "e30b3e52-8900-4e9d-9b3f-17d757a85ea0", // n° 7
+    categorie: "a-trancher",
+    motif: "Déplacée sur la constante de Faraday : elle doublait exactement une question vérifiée (c8db0127…, la valeur exacte du nombre d'Avogadro). À garder ou à rendre ?",
+  },
+  {
+    question: "e43d87c4-a460-4fdd-b0da-36360fbafc5d", // n° 21
+    categorie: "a-trancher",
+    motif: "L'énoncé nomme la Grande Dépression, réponse d'une question encore à vérifier (ecfb353a…, la crise ouverte par le krach de 1929) : inévitable ici.",
+  },
+  {
+    question: "e48b34db-7c11-4d79-b6ab-19728e3c79b3", // n° 25
+    categorie: "a-trancher",
+    motif: "Déplacée sur l'année 1905 : elle doublait en partie une question vérifiée (66224cbf…, qui a formulé la relativité générale → Einstein). À garder ou à rendre ?",
+  },
+  {
+    question: "e4979886-e9cd-468a-b044-7c8dc8f8ef1e", // n° 26
+    categorie: "a-trancher",
+    motif: "Déplacée sur le Moïse : elle était le doublon inverse d'une question vérifiée (4a947a9f…, qui a sculpté le David → Michel-Ange). À garder ou à rendre ?",
+  },
+  {
+    question: "e4a68c33-6cd0-408d-9a8e-3006f9814526", // n° 27
+    categorie: "a-trancher",
+    motif: "Déplacée sur Davi Kopenawa : elle était le doublon inverse d'une question vérifiée (61f64901…, l'auteur de l'ethnographie des Yanomami de 1968 → Chagnon). À garder ou à rendre ?",
+  },
+  {
+    question: "e4d59745-091a-42c6-881c-9e58b8ad651e", // n° 29
+    categorie: "a-trancher",
+    motif: "Déplacée sur le trophée Vince-Lombardi : deux questions vérifiées donnaient le Super Bowl pour finale de la NFL (68b28d50…, 454e7108…). À garder ou à rendre ?",
+  },
+  {
+    question: "e4f82473-57cd-4e7f-944d-c50993f78f35", // n° 31
+    categorie: "a-trancher",
+    motif: "Déplacée sur les huit titres de Pékin 2008 : l'énoncé nommait Phelps par son record, réponse d'une question vérifiée (d928a1cf…, 28 médailles). À garder ou à rendre ?",
+  },
+  {
+    question: "e4f82473-57cd-4e7f-944d-c50993f78f35", // n° 31
+    categorie: "date",
+    motif: "Huit titres aux mêmes Jeux, record au 18 octobre 2026 ; les prochains Jeux d'été se tiennent en 2028.",
+  },
+  {
+    question: "e5699f9b-630d-411c-8074-b7411d9ecf50", // n° 34
+    categorie: "a-trancher",
+    motif: "L'énoncé nomme la Nouvelle Vague, réponse d'une question encore à vérifier (f5a5ef11…, le mouvement de Godard et Truffaut) : inévitable ici.",
+  },
+  {
+    question: "e6fa09b1-a425-423e-ab42-148b396c94ec", // n° 50
+    categorie: "a-trancher",
+    motif: "Déplacée sur Hernani : elle doublait presque une question vérifiée (82c7c01a…, le mouvement des sentiments et de l'imagination → le romantisme). À garder ou à rendre ?",
   },
 ];
 
