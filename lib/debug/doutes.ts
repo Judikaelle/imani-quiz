@@ -1133,7 +1133,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "7c381cbe-e2a8-434e-9e82-8707ad92918c", // n° 18
     categorie: "a-trancher",
-    motif: "Déplacée sur la fermentation acétique pour ne plus doubler ea9e2d5f, encore à vérifier, qui demande l'acide du vinaigre : à garder ou à rendre.",
+    motif: "Déplacée sur la fermentation acétique pour ne plus doubler la n° 46 du lot 55 (ea9e2d5f…, l'acide du vinaigre), vérifiée depuis : à garder ou à rendre.",
   },
   {
     question: "7de8256a-6b17-4369-8339-e40fbae48c9c", // n° 41
@@ -1384,11 +1384,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Déplacée sur la maison d'Orléans pour ne plus doubler la n° 46 du lot 32 (les Bourbons) : à garder ou à rendre.",
   },
   {
-    question: "a23a94b0-9544-4aeb-842d-ff613c40a5a2", // n° 47
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (e9526801…, Ravana) nomme Rama, réponse de celle-ci.",
-  },
-  {
     question: "a2763615-5e34-4466-bfd0-25956f96e024", // n° 48
     categorie: "a-trancher",
     motif: "Déplacée sur « Les Maîtres fous » pour ne plus doubler la n° 23 du lot 5 (Jean Rouch, le cinéma-vérité) : à garder ou à rendre.",
@@ -1441,11 +1436,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Premier problème du millénaire résolu : OpenAI annonce en septembre 2026 une solution de Navier-Stokes, que l'Institut Clay n'a pas encore reconnue. À suivre.",
   },
   {
-    question: "a79a85c4-0112-44db-8358-0f7c1bb54a76", // n° 10
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (ea40ede5…, Malinowski « pionnier de l'observation participante ») nomme la réponse de celle-ci.",
-  },
-  {
     question: "a7aad8de-c172-4923-8a05-9ed5ee8e2601", // n° 12
     categorie: "a-trancher",
     motif: "Doublon d'une question encore à vérifier (ec8684d9…, la particule sans charge électrique découverte par James Chadwick en 1932).",
@@ -1459,7 +1449,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "04695101-f786-45e6-a5f4-f39ef65366c9", // n° 2
     categorie: "a-trancher",
-    motif: "L'énoncé nomme Malinowski, réponse d'une question encore à vérifier (ea40ede5…) : inévitable ici.",
+    motif: "L'énoncé nomme Malinowski, réponse de la n° 39 du lot 55 (ea40ede5…, son journal de terrain), vérifiée depuis : inévitable ici.",
   },
   {
     question: "1f90f5d7-e6c2-44e4-9583-62dad45d095c", // n° 13
@@ -1724,11 +1714,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Plus jeune numéro 1 mondial ATP (19 ans et 4 mois, 2022) : record que l'ATP lui reconnaît toujours le 23 août 2026.",
   },
   {
-    question: "c49136d4-51d6-4211-8c3e-3890bac8740f", // n° 13
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (e9526801…, Ravana, qui « enleva Sita ») nomme la réponse de celle-ci.",
-  },
-  {
     question: "c4c3f761-ca45-40b8-bd9b-2fc6693e3aa9", // n° 16
     categorie: "a-trancher",
     motif: "Déplacée sur le pot catalytique : elle doublait exactement la n° 34 du lot 16 (le catalyseur). À garder ou à rendre ?",
@@ -1768,11 +1753,6 @@ export const DOUTES: readonly Doute[] = [
     question: "c845ecc4-1f38-429f-af9f-d4b51d0f6181", // n° 8
     categorie: "a-trancher",
     motif: "Déplacée sur Heligoland et la mécanique matricielle : elle doublait à l'envers la n° 48 du lot 51 (d831b571…, le principe d'incertitude « formulé par Werner Heisenberg »), vérifiée depuis. À garder ou à rendre ?",
-  },
-  {
-    question: "c869609d-5350-42f1-9c1d-b0452c78836a", // n° 10
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (e7ecbe36…, le prix du meilleur film du Festival de Cannes) a pour réponse la Palme d'or, que l'énoncé d'ici nomme.",
   },
   {
     question: "c902090c-8201-48a9-adba-0d31cb2f1727", // n° 19
@@ -1891,11 +1871,6 @@ export const DOUTES: readonly Doute[] = [
     question: "d698b4d8-f992-4a85-a92e-f9b47aca2835", // n° 24
     categorie: "a-trancher",
     motif: "Déplacée sur la liaison ionique : elle doublait la n° 21 du lot 52 (db82f854…, la liaison formée par le partage d'électrons), vérifiée depuis. À garder ou à rendre ?",
-  },
-  {
-    question: "d6fc8ef9-89bd-4841-b616-dc88e8fcbada", // n° 26
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (e8d4d927…, l'expérience « menée en 1961 par Stanley Milgram ») nomme la réponse de celle-ci.",
   },
   {
     question: "d7b1f7fb-d197-458a-8105-5d7112da155a", // n° 40
@@ -2059,6 +2034,62 @@ export const DOUTES: readonly Doute[] = [
     question: "e6fa09b1-a425-423e-ab42-148b396c94ec", // n° 50
     categorie: "a-trancher",
     motif: "Déplacée sur Hernani : elle doublait presque une question vérifiée (82c7c01a…, le mouvement des sentiments et de l'imagination → le romantisme). À garder ou à rendre ?",
+  },
+  // Lot 55
+  {
+    question: "e7ecbe36-52b6-406f-83c9-d426e2f765df", // n° 11
+    categorie: "a-trancher",
+    motif: "Déplacée sur Chopard : une quinzaine de questions vérifiées nommaient la Palme d'or avec son trait (c869609d…, 383fa8cb…, 66e57de8…). À garder ou à rendre ?",
+  },
+  {
+    question: "e8536306-001e-4325-93a7-bc383d74f22b", // n° 14
+    categorie: "a-trancher",
+    motif: "L'énoncé nomme Silent Hill, réponse d'une question vérifiée (3a134e82…, la saga d'horreur japonaise débutée en 1999) : inévitable ici.",
+  },
+  {
+    question: "e8d4d927-7484-4486-8201-9dfb964e395f", // n° 20
+    categorie: "a-trancher",
+    motif: "Déplacée sur l'expérience du petit monde : elle était le doublon inverse d'une question vérifiée (d6fc8ef9…, le psychologue de l'expérience d'obéissance → Milgram). À garder ou à rendre ?",
+  },
+  {
+    question: "e8f10bbd-e201-4068-8a0b-2235d7b71799", // n° 21
+    categorie: "a-trancher",
+    motif: "Déplacée sur « Les techniques du corps » : elle était le doublon inverse d'une question vérifiée (02c2ab1a…, l'anthropologue du don et du contre-don → Mauss). À garder ou à rendre ?",
+  },
+  {
+    question: "e931942b-5066-4512-b5fd-b3c1e48a1ea9", // n° 26
+    categorie: "a-trancher",
+    motif: "Déplacée sur Crick et le dogme central : une question vérifiée (10086f9e…, la double hélice « décrite par Watson et Crick ») donnait la réponse, dite britannique à tort. À garder ou à rendre ?",
+  },
+  {
+    question: "e9ad8f88-47f8-48d3-b611-30ef6168e93b", // n° 30
+    categorie: "a-trancher",
+    motif: "Déplacée sur la Troisième Vague : elle était le doublon inverse d'une question vérifiée (7197e070…, l'expérience carcérale de Stanford → Zimbardo). À garder ou à rendre ?",
+  },
+  {
+    question: "e9cfd025-777b-4e5e-ad19-d4fe971d6edf", // n° 32
+    categorie: "date",
+    motif: "15 médailles, record des Jeux d'hiver au 18 octobre 2026 : Klæbo en compte 13 après Milan-Cortina 2026 (NBC, 23 février 2026). À revérifier après 2030.",
+  },
+  {
+    question: "e9fd4740-a9fe-44bb-9b45-0791c44f87ce", // n° 35
+    categorie: "a-trancher",
+    motif: "« Ragnarök » figure dans les énoncés de deux autres questions (2135a557…, Fenrir, vérifiée ; fa57ad84…, Surtr) : inévitable ici.",
+  },
+  {
+    question: "ea40ede5-5f87-4e46-8386-94cd2ee467c0", // n° 39
+    categorie: "a-trancher",
+    motif: "Déplacée sur le journal de terrain de Malinowski : l'énoncé donnait la réponse d'une question vérifiée avec son trait (a79a85c4…, l'observation participante). À garder ou à rendre ?",
+  },
+  {
+    question: "eac3c78e-40de-4347-84b8-1e6fb32bc87c", // n° 48
+    categorie: "a-trancher",
+    motif: "L'énoncé nomme la série Grand Theft Auto, réponse d'une question encore à vérifier (ee573d7d…, GTA V) : inévitable ici.",
+  },
+  {
+    question: "eb1b5a6f-f37c-4d67-a184-4b607f19683a", // n° 50
+    categorie: "a-trancher",
+    motif: "Doublon inverse d'une question encore à vérifier (ffad7b9e…, l'auteur de « Don Quichotte »). Laquelle garder ?",
   },
 ];
 
