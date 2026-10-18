@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.61.9",
+    date: "2026-10-18",
+    heure: "17:26",
+    pousseur: "Pierre",
+    title: "Le lot 52 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 questions de culture générale passent en vérifiées, le lot 52, chacune avec deux sources.** Seize portaient une erreur de fond&nbsp;: «&nbsp;Tenir la mélodie&nbsp;», la réponse d’une question de musique, n’est un terme nulle part&nbsp;; «&nbsp;Avatar&nbsp;» y restait le plus grand succès du box-office, quand «&nbsp;Avengers: Endgame&nbsp;» l’a repris début octobre&nbsp;; la Grèce y avait le plus long littoral d’Europe, qui est celui de la Norvège&nbsp;; Yalta y «&nbsp;organisait le partage de l’Europe&nbsp;», une légende&nbsp;; et quatre astuces apprenaient faux, dont Saturne «&nbsp;fils&nbsp;» de Jupiter, qui est son père. Sept questions changent de sujet, de la vitamine C de Pauling à «&nbsp;Quake&nbsp;» pour id Software. Les astuces restent des crochets&nbsp;: «&nbsp;PHELPS a autant de médailles olympiques qu’un février ordinaire a de jours&nbsp;: 28&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 52 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; treize y portent une marque, neuf «&nbsp;pas sûre&nbsp;» et quatre «&nbsp;datée&nbsp;», avec leur motif. Trois doutes des lots 18, 32 et 34 se lèvent, la question qui les causait étant reprise, et ceux de la n° 13 du lot 20, de la n° 13 du lot 28, de la n° 50 du lot 47 et de la n° 24 du lot 51 se resserrent. La question sur Dada, au lot 13, est retouchée.",
+      },
+    ],
+  },
+  {
     version: "0.61.8",
     date: "2026-10-15",
     heure: "16:34",
