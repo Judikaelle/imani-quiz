@@ -914,11 +914,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Doublon : la n° 50 du lot 14 (3dd4c568…) demande aussi le mur de Berlin, avec deux pièges communs (rideau de fer, ligne Maginot) ; la n° 30 du lot 7 le nomme. Laquelle garder ?",
   },
   {
-    question: "5eced887-fac1-4743-9e50-d1dc65f3a82a", // n° 32
-    categorie: "a-trancher",
-    motif: "Doublon : ff0ee031…, encore à vérifier, demande aussi le plasma par son surnom de « quatrième état ». Laquelle garder ?",
-  },
-  {
     question: "5f27f84a-1dde-490d-bebd-394226229e4f", // n° 37
     categorie: "a-trancher",
     motif: "Doublon : 796cba74…, encore à vérifier, demande aussi Konrad Lorenz, l'éthologue autrichien du Nobel de médecine 1973. Laquelle garder ?",
@@ -1179,11 +1174,6 @@ export const DOUTES: readonly Doute[] = [
   },
   // Lot 32
   {
-    question: "86b7cd59-03ca-464a-a266-4d4de329db1a", // n° 3
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (fcc937b3…, Williamson, prix Nobel d'économie 2009 « conjointement avec Elinor Ostrom ») nomme la réponse de celle-ci avec son prix.",
-  },
-  {
     question: "86d3ca36-e3db-41b3-ab9b-c671e31042dc", // n° 4
     categorie: "a-trancher",
     motif: "Presque identique à une question encore à vérifier (9615a2c3…, « Après la vapeur d'eau, quel gaz est le principal contributeur à l'effet de serre ? ») : l'une des deux est à différencier.",
@@ -1301,11 +1291,6 @@ export const DOUTES: readonly Doute[] = [
     question: "99d5caf6-8425-4dc0-afc0-b4149f0bb255", // n° 7
     categorie: "a-trancher",
     motif: "Doublon exact d'une question encore à vérifier (717e166e…, les cinq étapes « selon IDEO »), qui porte la même erreur d'attribution.",
-  },
-  {
-    question: "9aeca0af-34be-4d1f-9968-f63b979e793f", // n° 16
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (ffd92f30…, « Quel roman de Léon Tolstoï… ») nomme la réponse de celle-ci ; « Anna Karénine » est retiré d'ici.",
   },
   {
     question: "9b27e318-035a-4f75-a29a-0295020b7f7b", // n° 18
@@ -1996,11 +1981,6 @@ export const DOUTES: readonly Doute[] = [
     categorie: "a-trancher",
     motif: "L'énoncé nomme la série Grand Theft Auto, réponse de la n° 43 du lot 56 (ee573d7d…, GTA V), vérifiée depuis : inévitable ici.",
   },
-  {
-    question: "eb1b5a6f-f37c-4d67-a184-4b607f19683a", // n° 50
-    categorie: "a-trancher",
-    motif: "Doublon inverse d'une question encore à vérifier (ffad7b9e…, l'auteur de « Don Quichotte »). Laquelle garder ?",
-  },
   // Lot 56
   {
     question: "ebc2e21e-9fb0-4de5-b3ca-8cc52e0f2844", // n° 6
@@ -2057,11 +2037,6 @@ export const DOUTES: readonly Doute[] = [
     question: "ef06e3a5-c07b-4778-ad06-add0607cccc0", // n° 5
     categorie: "date",
     motif: "Record du monde du javelot (98,48 m, 1996) toujours debout au 19 octobre 2026, selon la liste de World Athletics. À revérifier.",
-  },
-  {
-    question: "efb09e14-257c-4dd8-8d75-936683958f4a", // n° 14
-    categorie: "a-trancher",
-    motif: "Doublon d'une question encore à vérifier (fda12bfe…, le roi de Macédoine qui conquit un empire jusqu'à l'Inde) : n'en garder qu'une.",
   },
   {
     question: "f022bf4c-7cf5-418c-bd44-a3938b6591d6", // n° 17
@@ -2159,6 +2134,47 @@ export const DOUTES: readonly Doute[] = [
     question: "fc415d53-0d5c-4efa-b6f0-6f94bfb2f8fa", // n° 47
     categorie: "a-trancher",
     motif: "Reformulée sur « Bilbo le Hobbit » : l'énoncé nommait « Le Seigneur des Anneaux », réponse d'une question vérifiée (c69c3b9e…). À garder ou à rendre ?",
+  },
+  // Lot 60
+  {
+    question: "fd292562-73e7-4714-8163-f2102ccc11c6", // n° 11
+    categorie: "a-trancher",
+    motif: "Déplacée sur la Grande Oxydation : son trait (produit par la photosynthèse) était celui d'une question vérifiée (1cd32395…). À garder ou à rendre ?",
+  },
+  {
+    question: "fda12bfe-c38b-4bb9-bfa3-ac7d7afe6ed5", // n° 17
+    categorie: "a-trancher",
+    motif: "Déplacée sur Bucéphale : elle doublait une question vérifiée (efb09e14…, le roi de Macédoine qui conquit un empire jusqu'à l'Inde). À garder ou à rendre ?",
+  },
+  {
+    question: "fdadf248-25cb-4cbe-93d6-2ffc05ed2167", // n° 18
+    categorie: "a-trancher",
+    motif: "Déplacée sur le traité des Pyrénées : elle doublait une question vérifiée (244e4dee…, la paix de Westphalie). À garder ou à rendre ?",
+  },
+  {
+    question: "fdb276ea-2c45-4929-81e4-e7ff14052e78", // n° 19
+    categorie: "date",
+    motif: "Environ 50 millions sur Switch au 30 juin 2026 (50,29 selon Nintendo) ; le chiffre monte à chaque trimestre. À revérifier.",
+  },
+  {
+    question: "fe9ff3c7-90be-4c69-a6cf-b7e3c140b52f", // n° 23
+    categorie: "a-trancher",
+    motif: "Déplacée sur le pays enclavé le plus peuplé : son trait était celui d'une question vérifiée (1e95ff20…, Ménélik II à Adoua), et le Liberia la rendait discutable. À garder ou à rendre ?",
+  },
+  {
+    question: "ff0ee031-1def-4df8-9d01-ec001acd9a8c", // n° 28
+    categorie: "a-trancher",
+    motif: "Déplacée sur le condensat de Bose-Einstein : elle doublait une question vérifiée (5eced887…). Le nom contient « Bose », réponse de b4cfd42f…. À garder ou à rendre ?",
+  },
+  {
+    question: "ff1b23b4-0749-4b19-a12a-ec62428f6590", // n° 29
+    categorie: "a-trancher",
+    motif: "Déplacée sur la vitamine K : elle doublait une question vérifiée (18ee891f…, la vitamine D produite au soleil). À garder ou à rendre ?",
+  },
+  {
+    question: "ffad7b9e-3fc7-4b25-bb42-e96520c4541b", // n° 38
+    categorie: "a-trancher",
+    motif: "Déplacée sur la captivité de Cervantès à Alger : elle était le doublon inverse d'une question vérifiée (eb1b5a6f…, Don Quichotte). À garder ou à rendre ?",
   },
 ];
 
