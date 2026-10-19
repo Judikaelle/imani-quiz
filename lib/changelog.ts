@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.61.16",
+    date: "2026-10-19",
+    heure: "17:54",
+    pousseur: "Pierre",
+    title: "Le lot 58 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 questions de culture générale passent en vérifiées, le lot 58, chacune avec deux sources.** Onze portaient une erreur de fond&nbsp;: le cloisonnisme y était «&nbsp;développé par Gauguin&nbsp;», quand il vient d’Anquetin et de Bernard&nbsp;; le foie y stockait la bile, quand c’est la vésicule qui en garde une part&nbsp;; Charles Tilly y signait un livre qui n’existe pas&nbsp;; et l’astuce de la Xbox y tirait son X de Windows, quand il vient de DirectX. Trois questions changent de sujet, de Gabe Newell à son surnom, de Pigou à l’effet qui porte son nom, des Ménines au portrait d’Innocent X. Les astuces restent des crochets&nbsp;: «&nbsp;Hannah aRENDt a RENDu compte du procès Eichmann&nbsp;: le verbe se lit dans son nom&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 58 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; six y portent une marque, cinq «&nbsp;pas sûre&nbsp;» et une «&nbsp;datée&nbsp;», avec leur motif. Cinq doutes des lots 21, 41, 43, 45 et 46 se lèvent, la question qui les causait étant déplacée ou reformulée, et ceux de la n° 8 du lot 46 et de la n° 34 du lot 54 se resserrent. Quatorze questions déjà vérifiées, du lot 1 au lot 45, ont une note ou une explication retouchée.",
+      },
+    ],
+  },
+  {
     version: "0.61.15",
     date: "2026-10-19",
     heure: "15:30",
