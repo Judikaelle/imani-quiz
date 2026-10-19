@@ -887,11 +887,6 @@ export const DOUTES: readonly Doute[] = [
     categorie: "a-trancher",
     motif: "La n° 28 du lot 14 (les atomes de carbone du benzène, « dont Kekulé propose la structure cyclique en 1865 ») nomme la réponse de celle-ci. La reformuler ?",
   },
-  {
-    question: "5c6c988b-e541-4aee-8fcf-5169568790b3", // n° 50
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (f495f66c…, Pigou, « élève et successeur d'Alfred Marshall ») nomme la réponse de celle-ci. La reformuler ?",
-  },
   // Lot 22
   {
     question: "5c873d73-2231-49d5-ad3c-415b9028a7f5", // n° 3
@@ -1473,11 +1468,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Record du monde du lancer du marteau de Youri Sedykh (86,74 m, 1986), toujours debout le 7 septembre 2026 selon World Athletics.",
   },
   {
-    question: "bc55b39d-848c-4f10-a1d6-c01fa7e5f323", // n° 20
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (f5ee28ee…, Carl Anderson et le positron, « antiparticule de l'électron ») souffle la réponse de celle-ci.",
-  },
-  {
     question: "bd0a98ec-03c2-4d68-aa47-46008ccc272b", // n° 21
     categorie: "a-trancher",
     motif: "Déplacée sur la piézoélectricité du quartz : la réponse d'avant, une phrase, se repérait à sa forme, et « par ultrasons » écartait les pièges. À garder ou à rendre ?",
@@ -1555,11 +1545,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Déplacée sur Moctezuma II : elle doublait une question encore à vérifier (f7e14b87…, l'empire conquis par Cortés en 1521). À garder ou à rendre ?",
   },
   {
-    question: "b2675bfe-76ca-4eef-b3c7-85f5a364c9d0", // n° 13
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (f485af39…, Gabe Newell, dirigeant de Valve et créateur de la plateforme Steam) donne la réponse de celle-ci.",
-  },
-  {
     question: "b2b89205-f735-46e7-9a0f-076c6611c561", // n° 18
     categorie: "date",
     motif: "Record du monde du lancer du disque de Mykolas Alekna (75,56 m, avril 2025), toujours debout le 25 juillet 2026 selon World Athletics.",
@@ -1617,11 +1602,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Record du monde de vol à ski (254,5 m, 30 mars 2025) : il tient après la finale de Planica 2026, selon la page du gouvernement slovène du 27 mars 2026.",
   },
   {
-    question: "ba277f9b-f47d-4610-821d-0dbf1b9aefd9", // n° 3
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (f4287373…, Johnny Depp, « muse récurrente de Tim Burton ») nomme Tim Burton, réponse de celle-ci.",
-  },
-  {
     question: "bae5c812-4feb-41f0-ad37-a1f2b1552af7", // n° 13
     categorie: "date",
     motif: "Record de 55 médailles paralympiques : toujours cité en mars 2026 (ESPN) ; Jessica Long, la plus proche en activité, en compte une trentaine.",
@@ -1665,17 +1645,12 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "bf6d6bc8-792b-481b-aba5-54d15abd3ffb", // n° 8
     categorie: "a-trancher",
-    motif: "Déplacée sur la bataille du pont Milvius : elle doublait une question encore à vérifier (f57a2f9c…, l'édit de Milan de 313). À garder ou à rendre ?",
+    motif: "Déplacée sur la bataille du pont Milvius : elle doublait la n° 22 du lot 58 (f57a2f9c…, l'édit de Milan de 313), vérifiée depuis : à garder ou à rendre.",
   },
   {
     question: "c01d136a-496b-4483-a8be-d661ddd09a98", // n° 15
     categorie: "a-trancher",
     motif: "Déplacée sur la théorie de la comparaison sociale (1954) : elle doublait à l'envers la n° 47 du lot 7 (la dissonance cognitive, « développé par Leon Festinger »). À garder ou à rendre ?",
-  },
-  {
-    question: "c2dbc5da-1439-47d1-914e-06fed313aaa0", // n° 45
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (f485af39…, Gabe Newell, qui « a supervisé le développement de « Half-Life » ») nomme la réponse de celle-ci.",
   },
   {
     question: "c3157d93-a5ab-4962-b6a4-1a9f3d944685", // n° 48
@@ -1993,7 +1968,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "e5699f9b-630d-411c-8074-b7411d9ecf50", // n° 34
     categorie: "a-trancher",
-    motif: "L'énoncé nomme la Nouvelle Vague, réponse d'une question encore à vérifier (f5a5ef11…, le mouvement de Godard et Truffaut) : inévitable ici.",
+    motif: "L'énoncé nomme la Nouvelle Vague, réponse de la n° 25 du lot 58 (f5a5ef11…), vérifiée depuis : inévitable ici.",
   },
   {
     question: "e6fa09b1-a425-423e-ab42-148b396c94ec", // n° 50
@@ -2142,6 +2117,37 @@ export const DOUTES: readonly Doute[] = [
     question: "f28be0a5-8d11-4784-9851-af45f466c1bc", // n° 44
     categorie: "date",
     motif: "Environ 30 millions au 30 juin 2026, Iceborne Master Edition comprise (Capcom) ; le chiffre monte à chaque trimestre. À revérifier.",
+  },
+  // Lot 58
+  {
+    question: "f31f095b-aaba-49f0-8946-89f71fb02e82", // n° 1
+    categorie: "a-trancher",
+    motif: "La réponse d'une question vérifiée (dce0c034…, l'équation de la photosynthèse) affiche la formule du glucose : qui l'a lue la retrouve ici. Garder les deux ?",
+  },
+  {
+    question: "f485af39-31ab-4c9d-94ed-362712b70d65", // n° 14
+    categorie: "a-trancher",
+    motif: "Déplacée sur le surnom « Gaben » : l'énoncé nommait Valve, Steam et Half-Life, réponses de questions vérifiées (b2675bfe…, c2dbc5da…). À garder ou à rendre ?",
+  },
+  {
+    question: "f495f66c-5541-4131-8074-ea55738ae67f", // n° 15
+    categorie: "a-trancher",
+    motif: "Déplacée sur l'effet Pigou : elle doublait une question vérifiée (16859dfc…, Pigou et la taxe sur les externalités). À garder ou à rendre ?",
+  },
+  {
+    question: "f54a47f3-7dbb-4b61-b51f-5f272584303b", // n° 19
+    categorie: "a-trancher",
+    motif: "Déplacée sur le portrait d'Innocent X : l'énoncé nommait « Les Ménines », réponse de la question image vérifiée 8dba156d…. À garder ou à rendre ?",
+  },
+  {
+    question: "f5a6be21-d9e1-49ea-92e1-70be86a28e17", // n° 26
+    categorie: "date",
+    motif: "Environ 34 millions sur Switch au 30 juin 2026 (34,06 selon Nintendo) ; le chiffre monte à chaque trimestre. À revérifier.",
+  },
+  {
+    question: "f6758c05-511c-4f1b-8201-b5baf5156472", // n° 38
+    categorie: "a-trancher",
+    motif: "Redevenu mont McKinley au niveau fédéral en janvier 2025, l'Alaska gardant Denali ; « McKinley » est accepté en saisie libre. Garder « Le Denali » comme réponse ?",
   },
 ];
 
