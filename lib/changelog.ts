@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.61.18",
+    date: "2026-10-19",
+    heure: "17:55",
+    pousseur: "Pierre",
+    title: "Le lot 60 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Les 43 dernières questions de culture générale passent en vérifiées, le lot 60, chacune avec deux sources&nbsp;: toute la file est vérifiée.** Sept portaient une erreur de fond&nbsp;: les boîtes de soupe Campbell de Warhol y étaient sérigraphiées, quand les toiles de 1962 sont peintes à la main&nbsp;; P Studio y était une filiale d’Atlus, quand c’est une équipe interne&nbsp;; et l’astuce de Gagarine y faisait attendre les Américains un an, quand Alan Shepard vole moins d’un mois plus tard. Sept questions changent de sujet, du plasma au condensat de Bose-Einstein, de la vitamine D à la vitamine K, de «&nbsp;Don Quichotte&nbsp;» à la captivité de Cervantès à Alger. Les astuces restent des crochets&nbsp;: «&nbsp;Le X romain vaut 10&nbsp;: la Series X sort le 10 novembre 2020&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 60 dans Debug › Corpus**, où son filtre retrouve les 43 questions&nbsp;; huit y portent une marque, sept «&nbsp;pas sûre&nbsp;» et une «&nbsp;datée&nbsp;», avec leur motif. Cinq doutes des lots 22, 32, 36, 55 et 57 se lèvent, la question qui les causait étant déplacée ou reformulée. Trois questions déjà vérifiées, des lots 8 et 21, ont une note retouchée.",
+      },
+    ],
+  },
+  {
     version: "0.61.17",
     date: "2026-10-19",
     heure: "17:55",
