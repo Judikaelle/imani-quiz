@@ -740,11 +740,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Doublon partiel : une question encore à vérifier (94852123…) demande « Le Voyage dans la Lune » et nomme Méliès. Le film n'est plus nommé ici. Laquelle garder ?",
   },
   {
-    question: "4d60cd7e-a85b-4545-bcf4-b24468f458e9", // n° 11
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier nomme Kahneman, réponse de celle-ci : eed6331b… (Tversky, coauteur de la théorie des perspectives). La reformuler ? Celle sur Vernon Smith, vérifiée au lot 23, ne le nomme plus.",
-  },
-  {
     question: "4d9afbf0-84cc-4cc9-a1e8-1d76302fc24f", // n° 15
     categorie: "a-trancher",
     motif: "Doublon partiel : une question encore à vérifier (7777e0d7…) demande quel héros affronta la Chimère, et la nomme. Bellérophon n'est plus nommé ici. Laquelle garder ?",
@@ -758,11 +753,6 @@ export const DOUTES: readonly Doute[] = [
     question: "4f78bfe7-5094-49de-97dd-bdd8bb7f7d8f", // n° 34
     categorie: "a-trancher",
     motif: "Doublon : une question encore à vérifier (6d28e13e…) pose presque mot pour mot la même, le premier Européen à atteindre l'Inde par la mer en 1498. Laquelle garder ?",
-  },
-  {
-    question: "5019459c-e637-4921-bcf7-6fe139e37fbb", // n° 39
-    categorie: "a-trancher",
-    motif: "Doublon partiel : la n° 10 du lot 11 (date de sortie d'Elden Ring) et f022bf4c…, encore à vérifier (le studio FromSoftware), nomment Elden Ring, réponse de celle-ci. Que garder ?",
   },
   {
     question: "509facf0-c19a-4caf-aeb9-44ccef002997", // n° 45
@@ -1266,11 +1256,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Déplacée sur le nombre de chants de La Divine Comédie : elle demandait l'œuvre de Dante, réponse à l'envers de la n° 30 du lot 6. À garder ou à rendre ?",
   },
   {
-    question: "9170d82a-6248-4341-adf8-f43cbb640249", // n° 10
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (f022bf4c…, le studio japonais de « Dark Souls » et « Elden Ring ») nomme la réponse de celle-ci.",
-  },
-  {
     question: "91d4c58d-ee4b-4336-b94b-a9f9a72cc488", // n° 14
     categorie: "date",
     motif: "Le tunnel de Lærdal reste le plus long tunnel routier du monde en octobre 2026 ; le tunnel de Rogfast (26,7 km), attendu vers 2033, le dépassera.",
@@ -1350,7 +1335,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "9dfaf76d-3fdc-4d5e-90c1-0891bf78a398", // n° 50
     categorie: "a-trancher",
-    motif: "Déplacée sur Thucydide pour ne plus doubler une question encore à vérifier (f2d8c665…, la guerre entre Athènes et Sparte de 431 à 404) : à garder ou à rendre.",
+    motif: "Déplacée sur Thucydide pour ne plus doubler la n° 48 du lot 57 (f2d8c665…, la guerre entre Athènes et Sparte de 431 à 404), vérifiée depuis : à garder ou à rendre.",
   },
   // Lot 37
   {
@@ -1701,7 +1686,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "c43af009-6b5f-48e8-a058-dd28a063268b", // n° 9
     categorie: "a-trancher",
-    motif: "Déplacée sur le « Traité élémentaire de chimie » (1789) : elle doublait une question encore à vérifier (ef460040…, la loi de conservation de la masse). À garder ou à rendre ?",
+    motif: "Déplacée sur le « Traité élémentaire de chimie » (1789) : elle doublait la n° 7 du lot 57 (ef460040…, la conservation de la masse), vérifiée depuis : à garder ou à rendre.",
   },
   {
     question: "c446409e-1f1d-4a96-abbd-245552adfffe", // n° 10
@@ -1907,11 +1892,6 @@ export const DOUTES: readonly Doute[] = [
     question: "dc37498e-89ed-484e-9bcb-52b8ae8726ca", // n° 27
     categorie: "a-trancher",
     motif: "Déplacée sur la chasseresse à skis : l'énoncé donnait la réponse d'une question vérifiée (90fe7e9c…, le dieu de la mer qui épousa Skadi → Njord). À garder ou à rendre ?",
-  },
-  {
-    question: "dcbbe0a8-15cf-40f3-8577-49b208c66dbf", // n° 33
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (eeda8c33…, le pays de l'Etna « situé en Sicile ») et celle-ci se nomment l'une l'autre.",
   },
   {
     question: "dd5823aa-f869-4f5c-b159-cb4fe890ad90", // n° 37
@@ -2121,6 +2101,47 @@ export const DOUTES: readonly Doute[] = [
     question: "eebfaa85-6c89-418e-9668-24284832bc11", // n° 47
     categorie: "date",
     motif: "Le Danyang-Kunshan reste le plus long pont du monde au 19 octobre 2026 (Guinness). À revérifier.",
+  },
+  // Lot 57
+  {
+    question: "eeda8c33-3afa-4df9-a1fb-f32965783282", // n° 2
+    categorie: "a-trancher",
+    motif: "Déplacée sur le Stromboli : elle et une question vérifiée (dcbbe0a8…, l'île de l'Etna) se nommaient l'une l'autre. À garder ou à rendre ?",
+  },
+  {
+    question: "ef06e3a5-c07b-4778-ad06-add0607cccc0", // n° 5
+    categorie: "date",
+    motif: "Record du monde du javelot (98,48 m, 1996) toujours debout au 19 octobre 2026, selon la liste de World Athletics. À revérifier.",
+  },
+  {
+    question: "efb09e14-257c-4dd8-8d75-936683958f4a", // n° 14
+    categorie: "a-trancher",
+    motif: "Doublon d'une question encore à vérifier (fda12bfe…, le roi de Macédoine qui conquit un empire jusqu'à l'Inde) : n'en garder qu'une.",
+  },
+  {
+    question: "f022bf4c-7cf5-418c-bd44-a3938b6591d6", // n° 17
+    categorie: "a-trancher",
+    motif: "Déplacée sur Sekiro : deux questions vérifiées nommaient déjà FromSoftware (2d2e60b2…, 37adabd3…), et l'énoncé nommait Dark Souls et Elden Ring, réponses vérifiées. À garder ou à rendre ?",
+  },
+  {
+    question: "f228371e-8413-419d-a607-edb07559371c", // n° 35
+    categorie: "a-trancher",
+    motif: "Déplacée sur Sagittarius A* : elle doublait presque une question vérifiée (4028deab…, le trou noir supermassif de M87). À garder ou à rendre ?",
+  },
+  {
+    question: "f23ae72c-23c1-4bcb-ab10-dd44711d4eab", // n° 37
+    categorie: "date",
+    motif: "428 semaines au 19 octobre 2026 ; Djokovic n'est plus n° 1 depuis juin 2024. À revérifier s'il le redevient.",
+  },
+  {
+    question: "f27fe6f0-cc8e-4380-83d7-142412723cc0", // n° 43
+    categorie: "date",
+    motif: "Tao reste le plus jeune médaillé d'or des Olympiades internationales au 19 octobre 2026. À revérifier.",
+  },
+  {
+    question: "f28be0a5-8d11-4784-9851-af45f466c1bc", // n° 44
+    categorie: "date",
+    motif: "Environ 30 millions au 30 juin 2026, Iceborne Master Edition comprise (Capcom) ; le chiffre monte à chaque trimestre. À revérifier.",
   },
 ];
 
