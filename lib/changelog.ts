@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.61.13",
+    date: "2026-10-19",
+    heure: "13:44",
+    pousseur: "Pierre",
+    title: "Le lot 56 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 questions de culture générale passent en vérifiées, le lot 56, chacune avec deux sources.** Treize portaient une erreur de fond&nbsp;: «&nbsp;Les Triplettes de Belleville&nbsp;» y étaient un film «&nbsp;en volume&nbsp;», quand il est dessiné à la main&nbsp;; la pasteurisation y gardait intact le goût du vin, quand l’Institut Pasteur écrit qu’elle peut l’altérer&nbsp;; Malevitch y était «&nbsp;d’origine ukrainienne&nbsp;», quand il est né à Kiev de parents polonais&nbsp;; et les records de Gretzky y restaient «&nbsp;jamais rattrapés&nbsp;», quand Ovetchkine lui a pris celui des buts en 2025. Quatre questions changent de sujet, du neutron au muon, de la Grande Dépression au New Deal. Les astuces restent des crochets&nbsp;: «&nbsp;BRAN veut dire «&nbsp;corbeau&nbsp;»&nbsp;: comme les corbeaux de la Tour de Londres, sa tête enterrée veille sur l’île&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 56 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; neuf y portent une marque, quatre «&nbsp;pas sûre&nbsp;» et cinq «&nbsp;datée&nbsp;», avec leur motif. Trois doutes des lots 39, 53 et 54 se lèvent, la question qui les causait étant déplacée, et ceux de la n° 18 du lot 53, de la n° 36 du lot 41 et de la n° 48 du lot 55 se resserrent.",
+      },
+    ],
+  },
+  {
     version: "0.61.12",
     date: "2026-10-18",
     heure: "21:26",

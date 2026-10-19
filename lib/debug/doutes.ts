@@ -1436,11 +1436,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Premier problème du millénaire résolu : OpenAI annonce en septembre 2026 une solution de Navier-Stokes, que l'Institut Clay n'a pas encore reconnue. À suivre.",
   },
   {
-    question: "a7aad8de-c172-4923-8a05-9ed5ee8e2601", // n° 12
-    categorie: "a-trancher",
-    motif: "Doublon d'une question encore à vérifier (ec8684d9…, la particule sans charge électrique découverte par James Chadwick en 1932).",
-  },
-  {
     question: "a7d0086f-8b67-48d0-947d-8fc018c55247", // n° 13
     categorie: "a-trancher",
     motif: "Déplacée sur Innocent III : la n° 36 du lot 1 (le roi contraint de signer la Magna Carta en 1215) donnait la réponse d'avant. À garder ou à rendre ?",
@@ -1520,7 +1515,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "e9ead7c2-182b-47ca-b54a-8adc434a0113", // n° 36
     categorie: "a-trancher",
-    motif: "L'énoncé nomme CRISPR, réponse d'une question encore à vérifier (ee7baa58…, le Nobel de chimie 2020) : inévitable ici.",
+    motif: "L'énoncé nomme CRISPR, réponse de la n° 45 du lot 56 (ee7baa58…, le Nobel de chimie 2020), vérifiée depuis : inévitable ici.",
   },
   {
     question: "f503595e-db4f-4f54-8caf-474af01c97d7", // n° 39
@@ -1950,11 +1945,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Déplacée sur Austerlitz : elle doublait exactement une question vérifiée (ccac99c6…, la bataille de 1815 qui marque la défaite finale de Napoléon Ier). À garder ou à rendre ?",
   },
   {
-    question: "df067910-0710-4471-8d68-60b0dad7ecb2", // n° 8
-    categorie: "a-trancher",
-    motif: "Doublon inverse d'une question encore à vérifier (ecfb353a…, la crise mondiale ouverte par le krach d'octobre 1929), dont l'énoncé nomme la réponse de celle-ci.",
-  },
-  {
     question: "df176284-5e27-4d59-9212-c726ab1479a8", // n° 9
     categorie: "a-trancher",
     motif: "Déplacée sur les Quinquatries : l'énoncé reprenait le trait d'une question vérifiée (924a0863…, la déesse grecque de la sagesse et de la guerre stratégique). À garder ou à rendre ?",
@@ -1962,7 +1952,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "df991bd1-62a6-4790-8d34-e328b1beb6dc", // n° 18
     categorie: "a-trancher",
-    motif: "L'énoncé nomme GTA V, réponse d'une question encore à vérifier (ee573d7d…, le jeu de Rockstar vendu à plus de 200 millions d'exemplaires) : inévitable ici.",
+    motif: "L'énoncé nomme GTA V, réponse de la n° 43 du lot 56 (ee573d7d…, le jeu vendu à plus de 200 millions d'exemplaires), vérifiée depuis : inévitable ici.",
   },
   {
     question: "e01bac20-7260-4748-8765-3498468f3425", // n° 24
@@ -1989,11 +1979,6 @@ export const DOUTES: readonly Doute[] = [
     question: "e30b3e52-8900-4e9d-9b3f-17d757a85ea0", // n° 7
     categorie: "a-trancher",
     motif: "Déplacée sur la constante de Faraday : elle doublait exactement une question vérifiée (c8db0127…, la valeur exacte du nombre d'Avogadro). À garder ou à rendre ?",
-  },
-  {
-    question: "e43d87c4-a460-4fdd-b0da-36360fbafc5d", // n° 21
-    categorie: "a-trancher",
-    motif: "L'énoncé nomme la Grande Dépression, réponse d'une question encore à vérifier (ecfb353a…, la crise ouverte par le krach de 1929) : inévitable ici.",
   },
   {
     question: "e48b34db-7c11-4d79-b6ab-19728e3c79b3", // n° 25
@@ -2084,12 +2069,58 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "eac3c78e-40de-4347-84b8-1e6fb32bc87c", // n° 48
     categorie: "a-trancher",
-    motif: "L'énoncé nomme la série Grand Theft Auto, réponse d'une question encore à vérifier (ee573d7d…, GTA V) : inévitable ici.",
+    motif: "L'énoncé nomme la série Grand Theft Auto, réponse de la n° 43 du lot 56 (ee573d7d…, GTA V), vérifiée depuis : inévitable ici.",
   },
   {
     question: "eb1b5a6f-f37c-4d67-a184-4b607f19683a", // n° 50
     categorie: "a-trancher",
     motif: "Doublon inverse d'une question encore à vérifier (ffad7b9e…, l'auteur de « Don Quichotte »). Laquelle garder ?",
+  },
+  // Lot 56
+  {
+    question: "ebc2e21e-9fb0-4de5-b3ca-8cc52e0f2844", // n° 6
+    categorie: "date",
+    motif: "Record de victoires en Grand Prix au 19 octobre 2026 : 106 pour Hamilton, la dernière en juin 2026 ; saison en cours, total à revérifier.",
+  },
+  {
+    question: "ec5db5c3-04ab-405c-9f30-e4b449afd5ee", // n° 13
+    categorie: "a-trancher",
+    motif: "Déplacée sur Tristes Tropiques : l'énoncé reprenait les traits de trois questions vérifiées sur Lévi-Strauss (11e33ad0…, 849fdd6b…, 4121a643…). À garder ou à rendre ?",
+  },
+  {
+    question: "ec8684d9-456e-425e-a096-452ea0b3e325", // n° 17
+    categorie: "a-trancher",
+    motif: "Déplacée sur le muon : elle doublait une question vérifiée (a7aad8de…, la particule sans charge du noyau → le neutron). Sa fiche reste typée cg-chimie. À garder ou à rendre ?",
+  },
+  {
+    question: "ecf21f6d-5cea-442a-a71d-8281b8875b15", // n° 26
+    categorie: "date",
+    motif: "Murakami toujours sans le Nobel au 19 octobre 2026 (prix 2026 à Anne Carson) : « favori » à revérifier chaque octobre.",
+  },
+  {
+    question: "ecf87aeb-a396-4293-91f3-07646b8cb6ea", // n° 27
+    categorie: "a-trancher",
+    motif: "Reformulée sur le chercheur : la question sur le « double ingrédient » du parcours de vie était confuse, et sa réponse inexacte. À garder ou à rendre ?",
+  },
+  {
+    question: "ecfb353a-1ead-449f-a089-765fb4b5cb07", // n° 28
+    categorie: "a-trancher",
+    motif: "Déplacée sur le New Deal : elle était le doublon inverse d'une question vérifiée (df067910…, le krach du « jeudi noir »). À garder ou à rendre ?",
+  },
+  {
+    question: "ee573d7d-cd68-4986-a81c-1f37b7efbb57", // n° 43
+    categorie: "date",
+    motif: "Plus de 200 millions d'exemplaires : 230 millions fin juin 2026 selon Take-Two (rapport du 7 août 2026). À revérifier.",
+  },
+  {
+    question: "ee9ca0b2-0834-4989-913c-d75b193a600d", // n° 46
+    categorie: "date",
+    motif: "Gretzky garde les records de points et de passes au 19 octobre 2026 ; Ovetchkine lui a pris celui des buts le 6 avril 2025.",
+  },
+  {
+    question: "eebfaa85-6c89-418e-9668-24284832bc11", // n° 47
+    categorie: "date",
+    motif: "Le Danyang-Kunshan reste le plus long pont du monde au 19 octobre 2026 (Guinness). À revérifier.",
   },
 ];
 
