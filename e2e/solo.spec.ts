@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { aller, cran, seConnecter } from "./parcours";
+import { aller, attendreAdresse, cran, seConnecter } from "./parcours";
 
 /**
  * L'entraînement, du menu au bilan.
@@ -84,13 +84,13 @@ test("une séance n'est lisible que par qui la joue", async ({ page, browser }) 
   await seConnecter(page, "Pierre", "pierre");
   await aller(page, "/solo");
   await page.getByRole("button", { name: "Commencer" }).click();
-  await page.waitForURL(/\/solo\/[0-9a-f-]+$/, { timeout: 60_000 });
+  await attendreAdresse(page, /\/solo\/[0-9a-f-]+$/, 60_000);
   const adresse = page.url();
 
   const autre = await browser.newContext();
   const b = await autre.newPage();
   await seConnecter(b, "Tony", "tony");
-  await b.goto(adresse);
+  await aller(b, adresse);
   await expect(b.getByText("404")).toBeVisible({ timeout: 20_000 });
   await autre.close();
 });
@@ -113,7 +113,7 @@ test("une séance se met en pause, et se reprend là où on l'a laissée", async
   await aller(page, "/solo");
   await cran(page, "Questions", "5").click();
   await page.getByRole("button", { name: "Commencer" }).click();
-  await page.waitForURL(/\/solo\/[0-9a-f-]+$/, { timeout: 60_000 });
+  await attendreAdresse(page, /\/solo\/[0-9a-f-]+$/, 60_000);
   const seance = new URL(page.url()).pathname;
 
   const active = page.locator('[data-testid="proposition"]:enabled').first();
@@ -130,9 +130,9 @@ test("une séance se met en pause, et se reprend là où on l'a laissée", async
   await expect(page.getByText(/Juste|Raté/).first()).toBeVisible({ timeout: 20_000 });
 
   await page.getByRole("link", { name: /Pause/ }).click();
-  await page.waitForURL("/solo", { timeout: 20_000 });
+  await attendreAdresse(page, "/solo", 20_000);
   await page.getByRole("link", { name: /à reprendre/ }).first().click();
-  await page.waitForURL(seance, { timeout: 20_000 });
+  await attendreAdresse(page, seance, 20_000);
   // La correction de la première question, et la suivante à un geste.
   await expect(page.getByText("Question 1/5")).toBeVisible({ timeout: 40_000 });
   await expect(page.getByRole("button", { name: /Question suivante/ })).toBeVisible();

@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.61.15",
+    date: "2026-10-19",
+    heure: "15:30",
+    pousseur: "Pierre",
+    title: "Un parcours de l’Entraînement qui ne bloque plus les poussées",
+    entries: [
+      {
+        kind: "correctif",
+        text: "Outillage&nbsp;: **le parcours «&nbsp;une séance n’est lisible que par qui la joue&nbsp;» ne fait plus refuser de poussée en Firefox.** Il attendait l’événement `load` de pages que Firefox tarde parfois à fermer&nbsp;: `waitForURL` attend lui aussi le `load` du document en cours, même quand l’adresse change sans le quitter, et l’ouverture de la séance par un second compte attendait le sien. Deux poussées refusées, le 18 et le 19 octobre, une fois sur neuf environ. Sur les pages ouvertes sans attendre `load`, les parcours attendent désormais l’adresse par `attendreAdresse`, qui n’attend que le document&nbsp;; celui de la pause en profite. Vérifié en retenant `load` exprès&nbsp;: l’ancienne attente expire, la nouvelle passe aussitôt, en Firefox comme en Chromium.",
+      },
+    ],
+  },
+  {
     version: "0.61.14",
     date: "2026-10-19",
     heure: "13:44",
