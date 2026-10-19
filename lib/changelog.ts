@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.61.17",
+    date: "2026-10-19",
+    heure: "17:55",
+    pousseur: "Pierre",
+    title: "Le lot 59 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 questions de culture générale passent en vérifiées, le lot 59, chacune avec deux sources.** Sept portaient une erreur de fond&nbsp;: les bajoues de Brando dans «&nbsp;Le Parrain&nbsp;» y venaient de coton, quand c’est une prothèse dentaire&nbsp;; le détroit de Malacca y voyait passer des dizaines de milliers de navires par jour, quand c’est par an&nbsp;; Tolkien y avait achevé ses langues elfiques, qu’il n’a jamais terminées&nbsp;; et Benedict Anderson y était un politologue américain, quand il est historien irlandais. Six questions changent de sujet, de Napoléon à Pie VII, des isotopes aux isobares, de la loi de Hubble à l’atome primitif de Lemaître. Les astuces restent des crochets&nbsp;: «&nbsp;Les silhouettes de GiacoMETTI, maigres comme des alluMETTES&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 59 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; huit y portent une marque, sept «&nbsp;pas sûre&nbsp;» et une «&nbsp;datée&nbsp;», avec leur motif. Six doutes des lots 22, 37, 44, 47, 48 et 52 se lèvent, la question qui les causait étant déplacée ou reformulée, et ceux de la n° 1 du lot 42, de la n° 2 du lot 43 et de la n° 35 du lot 55 se resserrent. Sept questions déjà vérifiées, des lots 6 à 45, ont une note ou une explication retouchée.",
+      },
+    ],
+  },
+  {
     version: "0.61.16",
     date: "2026-10-19",
     heure: "17:54",
