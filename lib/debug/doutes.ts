@@ -919,11 +919,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Doublon : ff0ee031…, encore à vérifier, demande aussi le plasma par son surnom de « quatrième état ». Laquelle garder ?",
   },
   {
-    question: "5ed8f272-079c-4d93-b85f-af212ba1c2f4", // n° 33
-    categorie: "a-trancher",
-    motif: "Doublon : f948aca3…, encore à vérifier, demande aussi Pavlov et ses chiens, avec la « cloche » contestée qu'on a retirée ici. Laquelle garder ?",
-  },
-  {
     question: "5f27f84a-1dde-490d-bebd-394226229e4f", // n° 37
     categorie: "a-trancher",
     motif: "Doublon : 796cba74…, encore à vérifier, demande aussi Konrad Lorenz, l'éthologue autrichien du Nobel de médecine 1973. Laquelle garder ?",
@@ -1354,11 +1349,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Record de quatre Oscars du meilleur réalisateur (John Ford), toujours debout après la 98e cérémonie (mars 2026) : à revoir chaque année.",
   },
   {
-    question: "a0ac5bbc-9e58-4ded-8e62-957b76a43721", // n° 30
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (f9a61ea5…, le relativisme culturel « défendu notamment par Franz Boas ») nomme la réponse de celle-ci.",
-  },
-  {
     question: "a224639f-1ffb-4ca4-9606-dc3b0df3801a", // n° 46
     categorie: "a-trancher",
     motif: "Déplacée sur la maison d'Orléans pour ne plus doubler la n° 46 du lot 32 (les Bourbons) : à garder ou à rendre.",
@@ -1506,7 +1496,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "ac56b36a-8fc5-4de4-a622-ccbfcafa89b2", // n° 1
     categorie: "a-trancher",
-    motif: "Déplacée sur l'effet Veblen : elle doublait une question encore à vérifier (f7dd1830…, Veblen et la « consommation ostentatoire »). À garder ou à rendre ?",
+    motif: "Déplacée sur l'effet Veblen : elle doublait la n° 7 du lot 59 (f7dd1830…, Veblen et la « consommation ostentatoire »), vérifiée depuis : à garder ou à rendre.",
   },
   {
     question: "addaf92a-6e53-4481-b383-8b040dbaa6e2", // n° 16
@@ -1542,7 +1532,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "b11cb451-fae7-4dda-9331-180323a6a4c1", // n° 2
     categorie: "a-trancher",
-    motif: "Déplacée sur Moctezuma II : elle doublait une question encore à vérifier (f7e14b87…, l'empire conquis par Cortés en 1521). À garder ou à rendre ?",
+    motif: "Déplacée sur Moctezuma II : elle doublait la n° 8 du lot 59 (f7e14b87…, l'empire conquis par Cortés en 1521), vérifiée depuis : à garder ou à rendre.",
   },
   {
     question: "b2b89205-f735-46e7-9a0f-076c6611c561", // n° 18
@@ -1574,11 +1564,6 @@ export const DOUTES: readonly Doute[] = [
     question: "b609d4be-8b9a-414c-80ab-83efb6389610", // n° 7
     categorie: "a-trancher",
     motif: "Déplacée sur Pachacutec : elle doublait la n° 47 du lot 47 (la civilisation qui a construit le Machu Picchu). À garder ou à rendre ?",
-  },
-  {
-    question: "b6adfe71-d7df-411e-b2cd-a27edffb1caa", // n° 15
-    categorie: "a-trancher",
-    motif: "Une question encore à vérifier (f7cd3dd2…, le quantum, « à l'origine du nom de la physique quantique ») donne la réponse de celle-ci.",
   },
   {
     question: "b746a069-3f1a-45df-9a04-f7c634b45871", // n° 24
@@ -1684,11 +1669,6 @@ export const DOUTES: readonly Doute[] = [
     motif: "Déplacée sur la bataille de Gettysburg : elle doublait la n° 36 du lot 32 (la guerre de Sécession). À garder ou à rendre ?",
   },
   {
-    question: "c69c3b9e-4386-4360-a6c5-370eae2c6a10", // n° 38
-    categorie: "a-trancher",
-    motif: "Doublon inverse d'une question encore à vérifier (fc415d53…, l'auteur du « Seigneur des Anneaux ») : elle nomme la réponse de celle-ci.",
-  },
-  {
     question: "c74ff23c-c6c5-452e-8543-f1b66c81e996", // n° 50
     categorie: "a-trancher",
     motif: "Déplacée sur Ken Kutaragi : elle doublait à l'envers la n° 31 du lot 52 (dcaeeb7c…, l'entreprise qui a créé la PlayStation), vérifiée depuis. À garder ou à rendre ?",
@@ -1733,11 +1713,6 @@ export const DOUTES: readonly Doute[] = [
     question: "cb728035-f2ff-4ee6-9a54-56983f36d355", // n° 45
     categorie: "date",
     motif: "Mayweather a annoncé en février 2026 son retour chez les professionnels ; la revanche contre Pacquiao vise 2027 (BBC, ESPN). L'énoncé, daté de 2017, tient quoi qu'il arrive.",
-  },
-  {
-    question: "cb73348e-972f-4133-8455-62604fc29b70", // n° 46
-    categorie: "a-trancher",
-    motif: "Doublon inverse d'une question encore à vérifier (f94a0944…, « Que fait l'analyse harmonique, en musique ? ») : chacune donne la réponse de l'autre.",
   },
   {
     question: "cb73fc0b-561c-4e51-8ee0-7c45446d6d10", // n° 47
@@ -1842,11 +1817,6 @@ export const DOUTES: readonly Doute[] = [
     question: "d928a1cf-f3e2-4d41-b114-68cce07ac3a1", // n° 5
     categorie: "date",
     motif: "28 médailles olympiques, record au 18 octobre 2026 ; les prochains Jeux d'été se tiennent en 2028.",
-  },
-  {
-    question: "daa88793-47e5-4d60-a3b3-487f7adaeeac", // n° 14
-    categorie: "a-trancher",
-    motif: "Doublon d'une question encore à vérifier (fbcb304e…, l'empereur qui se serait couronné lui-même lors du sacre de 1804) : même réponse, même date. Laquelle garder ?",
   },
   {
     question: "dad3cfce-db09-41f0-a927-79ca8a1154f5", // n° 15
@@ -2014,7 +1984,7 @@ export const DOUTES: readonly Doute[] = [
   {
     question: "e9fd4740-a9fe-44bb-9b45-0791c44f87ce", // n° 35
     categorie: "a-trancher",
-    motif: "« Ragnarök » figure dans les énoncés de deux autres questions (2135a557…, Fenrir, vérifiée ; fa57ad84…, Surtr) : inévitable ici.",
+    motif: "« Ragnarök » figure dans les énoncés de deux questions vérifiées (2135a557…, Fenrir ; n° 37 du lot 59, fa57ad84…, Surtr) : inévitable ici.",
   },
   {
     question: "ea40ede5-5f87-4e46-8386-94cd2ee467c0", // n° 39
@@ -2148,6 +2118,47 @@ export const DOUTES: readonly Doute[] = [
     question: "f6758c05-511c-4f1b-8201-b5baf5156472", // n° 38
     categorie: "a-trancher",
     motif: "Redevenu mont McKinley au niveau fédéral en janvier 2025, l'Alaska gardant Denali ; « McKinley » est accepté en saisie libre. Garder « Le Denali » comme réponse ?",
+  },
+  // Lot 59
+  {
+    question: "f8c29ad7-bc27-4a07-bfb1-eddbb2d72978", // n° 15
+    categorie: "date",
+    motif: "Le 10 s 49 de 1988 reste le record du monde au 19 octobre 2026 (liste de World Athletics de septembre 2026). À revérifier.",
+  },
+  {
+    question: "f948aca3-fda4-4a4e-ab4b-ab40cc385aff", // n° 23
+    categorie: "a-trancher",
+    motif: "Déplacée sur le Nobel 1904 de Pavlov : elle doublait une question vérifiée (5ed8f272…, les chiens qui salivent au signal). À garder ou à rendre ?",
+  },
+  {
+    question: "f94a0944-3c15-4e4d-bd14-a1aca830eef0", // n° 24
+    categorie: "a-trancher",
+    motif: "Déplacée sur la tonique : elle était le doublon inverse d'une question vérifiée (cb73348e…, l'analyse harmonique). À garder ou à rendre ?",
+  },
+  {
+    question: "f99b48bd-831d-435b-8326-5260893ea9e0", // n° 27
+    categorie: "a-trancher",
+    motif: "Déplacée sur la radiographie de la main d'Anna Bertha Röntgen : elle doublait une question vérifiée (20846f67…, Röntgen et les rayons X). À garder ou à rendre ?",
+  },
+  {
+    question: "fa18164a-9ee6-40a2-847e-851a9daa71e5", // n° 34
+    categorie: "a-trancher",
+    motif: "Déplacée sur l'« atome primitif » de Lemaître (1931) : l'énoncé nommait et décrivait la loi de Hubble, réponse d'une question vérifiée (2d3df025…). À garder ou à rendre ?",
+  },
+  {
+    question: "fbcb304e-8302-4cfb-a3d3-924caab71b92", // n° 43
+    categorie: "a-trancher",
+    motif: "Déplacée sur Pie VII, pape du sacre : elle doublait une question vérifiée (daa88793…, le premier empereur des Français). À garder ou à rendre ?",
+  },
+  {
+    question: "fc35d4ac-da84-4c8f-9b43-8e39237bfaee", // n° 46
+    categorie: "a-trancher",
+    motif: "Déplacée sur les isobares : elle était le doublon inverse de deux questions vérifiées sur les isotopes (11e755c0…, 208a8a78…). À garder ou à rendre ?",
+  },
+  {
+    question: "fc415d53-0d5c-4efa-b6f0-6f94bfb2f8fa", // n° 47
+    categorie: "a-trancher",
+    motif: "Reformulée sur « Bilbo le Hobbit » : l'énoncé nommait « Le Seigneur des Anneaux », réponse d'une question vérifiée (c69c3b9e…). À garder ou à rendre ?",
   },
 ];
 
