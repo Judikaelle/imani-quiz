@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.61.14",
+    date: "2026-10-19",
+    heure: "13:44",
+    pousseur: "Pierre",
+    title: "Le lot 57 de questions vérifiées",
+    entries: [
+      {
+        kind: "changement",
+        text: "**50 questions de culture générale passent en vérifiées, le lot 57, chacune avec deux sources.** Treize portaient une erreur de fond&nbsp;: Antonio Casilli y était un sociologue français, quand il est italien&nbsp;; le Web y était inventé en 1991, quand le CERN date l’invention de 1989&nbsp;; les îles Féroé y étaient «&nbsp;bien plus vastes que le Danemark&nbsp;», qui les dépasse une trentaine de fois&nbsp;; et un piège, «&nbsp;la Fédération internationale du sport&nbsp;», n’existait pas. Trois questions en double changent de sujet, de l’Etna au Stromboli, de FromSoftware à Sekiro. Les astuces restent des crochets&nbsp;: «&nbsp;Harry Haller, héros du Loup des steppes, porte les initiales de son auteur&nbsp;: H. H., Hermann Hesse&nbsp;», sinon rien.",
+      },
+      {
+        kind: "ajout",
+        text: "Outillage&nbsp;: **le lot 57 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; huit y portent une marque, quatre «&nbsp;pas sûre&nbsp;» et quatre «&nbsp;datée&nbsp;», avec leur motif. Quatre doutes des lots 18, 34 et 52 se lèvent, la question qui les causait étant déplacée ou reformulée, et ceux de la n° 50 du lot 36 et de la n° 9 du lot 47 se resserrent. Une question déjà vérifiée, au lot 21, a une note retouchée.",
+      },
+    ],
+  },
+  {
     version: "0.61.13",
     date: "2026-10-19",
     heure: "13:44",
