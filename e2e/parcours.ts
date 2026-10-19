@@ -23,8 +23,9 @@ import { E2E_MOT_DE_PASSE } from "./env";
  * mode debug coûtait cinq minutes en Firefox pour trois secondes et demie en
  * Chromium, et le parcours solo mourait sur `/solo` depuis des jours.
  *
- * RÉSERVÉ AUX PAGES OÙ LE BLOCAGE A ÉTÉ MESURÉ — `/debug` et `/solo`. Passer
- * toute la suite dessus a été essayé et retiré : `load` servait aussi de
+ * RÉSERVÉ AUX PAGES OÙ LE BLOCAGE A ÉTÉ MESURÉ — `/debug`, `/solo` et la
+ * séance `/solo/<id>` —, où l'adresse s'attend alors par `attendreAdresse`.
+ * Passer toute la suite dessus a été essayé et retiré : `load` servait aussi de
  * barrière d'hydratation, et sans elle un parcours du Multijoueur cliquait des
  * boutons auxquels React n'était pas encore attaché. Attendre React à la place
  * n'a pas suffi. Tant que cette course n'est pas comprise, on ne raccourcit
@@ -32,6 +33,25 @@ import { E2E_MOT_DE_PASSE } from "./env";
  */
 export async function aller(page: Page, url: string): Promise<void> {
   await page.goto(url, { waitUntil: "domcontentloaded" });
+}
+
+/**
+ * Attendre une adresse, sur une page ouverte par `aller`.
+ *
+ * `waitForURL` attend `load`, lui aussi, et même quand l'adresse change sans
+ * quitter le document — un `redirect()` d'action serveur, un lien de Next :
+ * Playwright attend alors le `load` du document EN COURS. Ouvert par `aller`,
+ * ce document peut ne pas l'avoir encore émis, et l'attente porte sur le
+ * blocage même qu'`aller` contournait.
+ *
+ * C'est ce qui a fait refuser les poussées du 18 et du 19 octobre 2026 :
+ * « Commencer » menait bien à la séance, et `waitForURL` expirait au bout de
+ * 60 secondes sur `/solo` ; ou bien il passait, et c'était l'ouverture de la
+ * séance par un second compte qui attendait son `load` jusqu'aux 150 secondes
+ * du parcours. Une fois sur neuf environ, en Firefox seulement.
+ */
+export async function attendreAdresse(page: Page, url: string | RegExp, timeout: number): Promise<void> {
+  await page.waitForURL(url, { timeout, waitUntil: "domcontentloaded" });
 }
 
 export async function seConnecter(page: Page, prenom = "Testeuse", identifiant = "demo"): Promise<void> {
