@@ -1,16 +1,19 @@
 "use client";
 
 /**
- * Les grandes dalles qui lancent une partie.
+ * La grande porte qui lance une partie.
  *
  * Le geste qu'on vient faire était le plus petit objet de l'écran : une pilule
  * en bas d'un panneau, sous des curseurs qu'on ne touche presque jamais. Une
  * porte est donc dimensionnée pour ce qu'elle engage, et elle dit sur elle ce
- * qu'elle va lancer — on n'a pas à relire les réglages d'à côté pour savoir ce
- * qu'on déclenche.
+ * qu'elle va lancer — on n'a pas à relire les réglages pour savoir ce qu'on
+ * déclenche.
  *
- * Les modes ont la même porte ; seule la couleur change, et c'est elle qui
- * dit dans quel mode on est.
+ * Depuis l'affiche (27 octobre 2026, voir `components/quiz/affiche.tsx`), elle
+ * trône au milieu de la bannière, titrée en lettres d'affiche ; ce qu'elle
+ * engage — « tu reçois un code à partager » — se lit dessous, hors du bouton,
+ * pour que son nom reste son titre. Les modes ont la même porte ; seule la
+ * couleur change, et c'est elle qui dit dans quel mode on est.
  */
 export function PorteDeJeu({
   titre,
@@ -22,13 +25,12 @@ export function PorteDeJeu({
   principal = false,
   enCours,
   onClick,
-  children,
 }: {
   titre: string;
   /** Ce que la porte engage, en une ligne — « tu reçois un code à partager ». */
   note: string;
-  /** Les réglages en cours, écrits sur la porte principale seulement. */
-  resume?: string;
+  /** Les réglages en cours, écrits sur la porte. */
+  resume: string;
   teinte: string;
   bordure: string;
   encre: string;
@@ -42,45 +44,33 @@ export function PorteDeJeu({
   principal?: boolean;
   enCours: boolean;
   onClick: () => void;
-  /** L'icône, dessinée par l'appelant. */
-  children?: React.ReactNode;
 }) {
   return (
-    <button
-      type="button"
-      disabled={enCours}
-      data-gamepad-default={principal ? "" : undefined}
-      onClick={onClick}
-      className="candy-btn flex min-h-[9.5rem] flex-col justify-center gap-2 px-7 py-6 text-left disabled:opacity-50"
-      style={{ background: teinte, borderColor: bordure, color: encre }}
-    >
-      {children}
-      <span className="text-xl leading-tight sm:text-2xl">{enCours ? "On prépare…" : titre}</span>
-      <span className="text-xs font-bold opacity-75">{note}</span>
-      {resume && <span className="mt-1 text-xs font-bold opacity-60">{resume}</span>}
-    </button>
+    <div className="flex w-full flex-col items-center gap-3">
+      <button
+        type="button"
+        disabled={enCours}
+        data-gamepad-default={principal ? "" : undefined}
+        onClick={onClick}
+        className="candy-btn flex min-h-[8.5rem] w-full max-w-2xl flex-col items-center justify-center gap-2 px-8 py-6 text-center disabled:opacity-50"
+        style={{ background: teinte, borderColor: bordure, color: encre, borderWidth: 5 }}
+      >
+        <span className="text-4xl leading-none sm:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
+          {enCours ? "On prépare…" : titre}
+        </span>
+        <span className="text-sm font-bold opacity-80">{resume}</span>
+      </button>
+      <p className="text-sm font-semibold">{note}</p>
+    </div>
   );
 }
 
-/** Le trophée des Playoffs — dessiné, jamais en emoji. */
-export function IconePlayoffs() {
-  return (
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#150a2c" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M8 21h8M12 17v4" />
-      <path d="M6 4h12v6a6 6 0 0 1-12 0z" />
-      <path d="M6 6H3v2a4 4 0 0 0 3 3.9M18 6h3v2a4 4 0 0 1-3 3.9" />
-    </svg>
-  );
-}
-
-/** Plusieurs silhouettes : le mode Multijoueur. */
-export function IconeMulti() {
-  return (
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2a1c00" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="9" cy="8" r="3.2" />
-      <path d="M3 20a6 6 0 0 1 12 0" />
-      <circle cx="17" cy="9" r="2.6" />
-      <path d="M16 14.2a5 5 0 0 1 5.5 5" />
-    </svg>
-  );
-}
+/** Les couleurs de chaque mode, sur sa bannière et sa porte — celles de l'écran Jouer. */
+export const COULEURS_DES_MODES = {
+  entrainement: { teinte: "var(--candy-win)", bordure: "var(--candy-win-deep)", encre: "#06301b" },
+  multi: { teinte: "var(--candy-p2)", bordure: "var(--candy-p2-deep)", encre: "#3a0d24" },
+  /* L'or, et non le rouge de sa tuile sur l'écran Jouer : `--candy-lose` est
+     le jeton du FAUX, et la royale le prenait pour identité jusque sur sa
+     porte. */
+  royale: { teinte: "var(--candy-gold)", bordure: "color-mix(in srgb, var(--candy-gold) 62%, black)", encre: "var(--candy-ink)" },
+} as const;

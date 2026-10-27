@@ -4,10 +4,10 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { creerPartieAction } from "@/app/multi/actions";
 import { rejoindreRoyaleAction } from "@/app/royale/actions";
+import { Affiche, AreneDeLAffiche, Ajustements, JaiUnCode, Tuile } from "@/components/quiz/affiche";
 import { Crans } from "@/components/quiz/crans";
 import { MatieresPicker } from "@/components/quiz/matieres-picker";
-import { PorteDeJeu } from "@/components/quiz/portes-de-jeu";
-import { RangeeDeReglages, Reglage } from "@/components/quiz/reglages-en-rangee";
+import { COULEURS_DES_MODES, PorteDeJeu } from "@/components/quiz/portes-de-jeu";
 import { BORNES } from "@/lib/duel/bornes";
 import { bornesDesBots, plafondDe } from "@/lib/multi/regles";
 import { NAV_FORWARD } from "@/lib/nav/transition";
@@ -55,9 +55,11 @@ const BOT_COUNTS = [0, 9, 24, bornesDesBots("royale").max];
  */
 export function RoyaleConfig({ themes }: { themes: ThemeWithCount[] }) {
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-6">
+      <JaiUnCode>
+        <RoyaleJoinPanel />
+      </JaiUnCode>
       <RoyaleCreatePanel themes={themes} />
-      <RoyaleJoinPanel />
     </div>
   );
 }
@@ -100,9 +102,47 @@ function RoyaleCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
       : "La table est pleine ; tu lances quand tu veux, depuis le salon.";
 
   return (
-    <div className="flex flex-col gap-4">
-      <RangeeDeReglages titre="Réglages de la royale">
-        <Reglage nom="Temps par question" enveloppe="div">
+    <>
+      <Affiche
+        titre="Battle Royale"
+        accroche={`Jusqu’à ${plafondDe("royale")} à table. Une erreur coûte une vie, le silence aussi. Le dernier debout gagne.`}
+        teinte={COULEURS_DES_MODES.royale.teinte}
+        visuel={<AreneDeLAffiche bots={bots} places={plafondDe("royale")} />}
+      >
+        <PorteDeJeu titre="Ouvrir une royale" note={note} resume={resume} {...COULEURS_DES_MODES.royale} principal enCours={pending} onClick={lancer} />
+        {error && <p className="text-xs" style={{ color: "var(--candy-lose-texte)" }}>{error}</p>}
+      </Affiche>
+
+      <Ajustements titre="Ajuster la royale" colonnes={3}>
+        <Tuile
+          nom="Vies"
+          valeur={
+            <>
+              {vies}
+              <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 20.5s-8-4.8-8-11A4.5 4.5 0 0 1 12 6.6 4.5 4.5 0 0 1 20 9.5c0 6.2-8 11-8 11z"
+                  fill="var(--candy-lose)"
+                  stroke="var(--candy-ink)"
+                  strokeWidth="1.8"
+                />
+              </svg>
+            </>
+          }
+          note="au départ, pour tout le monde"
+        >
+          <Crans value={vies} options={VIES_OPTIONS} etiquette="Vies au départ" onChange={setVies} />
+        </Tuile>
+        {/* CE RÉGLAGE EST UNE DURÉE, et il l'est redevenu : une question longue
+            s'allongeait d'une seconde par quinze caractères, jusqu'à deux fois
+            et demie le réglage, et cette phrase l'annonçait. Le chrono dure
+            maintenant le temps réglé (`questionTimerSeconds`) ; la lecture de
+            l'énoncé a sa propre phase, avant qu'il ne parte. */}
+        <Tuile
+          nom="Temps"
+          valeur={`${timerSeconds} s`}
+          note={`Chaque question dure exactement ${timerSeconds} s. L’énoncé a son propre temps de lecture, avant que le chrono ne parte.`}
+        >
           <Crans
             value={timerSeconds}
             options={TIMER_OPTIONS}
@@ -110,66 +150,15 @@ function RoyaleCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
             etiquette="Temps par question"
             onChange={setTimerSeconds}
           />
-        </Reglage>
-        <Reglage nom="Vies" enveloppe="div">
-          <Crans value={vies} options={VIES_OPTIONS} etiquette="Vies au départ" onChange={setVies} />
-        </Reglage>
-        <Reglage nom="Bots" enveloppe="div">
+        </Tuile>
+        <Tuile nom="Bots" valeur={bots} note="pour remplir l’arène">
           <Crans value={bots} options={BOT_COUNTS} etiquette="Bots à la table" onChange={setBots} />
-        </Reglage>
-        <Reglage nom="Matières" enveloppe="div" seul>
+        </Tuile>
+        <Tuile nom="Matières" large>
           <MatieresPicker themes={themes} value={theme} onChange={setTheme} etiquette="Matières" />
-        </Reglage>
-      </RangeeDeReglages>
-
-      {/* CE RÉGLAGE EST UNE DURÉE, et il l'est redevenu : une question longue
-          s'allongeait d'une seconde par quinze caractères, jusqu'à deux fois
-          et demie le réglage, et cette phrase l'annonçait. Le chrono dure
-          maintenant le temps réglé (`questionTimerSeconds`) ; la lecture de
-          l'énoncé a sa propre phase, avant qu'il ne parte. */}
-      <p className="px-1 text-xs text-muted-foreground">
-        Chaque question dure exactement {timerSeconds} s. L&apos;énoncé a son propre temps de lecture, avant que le
-        chrono ne parte.
-      </p>
-
-      <PorteDeJeu
-        titre="Ouvrir une royale"
-        note={note}
-        resume={resume}
-        /* L'or, comme le reste du mode : `--candy-lose` est le jeton du FAUX,
-           et le mode le prenait pour identité jusque sur sa porte. */
-        teinte="var(--candy-gold)"
-        bordure="rgba(0,0,0,0.25)"
-        encre="var(--candy-ink)"
-        principal
-        enCours={pending}
-        onClick={lancer}
-      >
-        <IconeRoyale />
-      </PorteDeJeu>
-
-      {error && <p className="text-xs" style={{ color: "var(--candy-lose-texte)" }}>{error}</p>}
-    </div>
-  );
-}
-
-/** Une couronne sur une foule qui se réduit : le dernier debout. Dessinée, jamais en emoji. */
-function IconeRoyale() {
-  return (
-    <svg
-      width="26"
-      height="26"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="#2a0008"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M3 8l3.5 3L12 4l5.5 7L21 8l-1.8 9H4.8z" />
-      <path d="M4.8 17h14.4" />
-    </svg>
+        </Tuile>
+      </Ajustements>
+    </>
   );
 }
 

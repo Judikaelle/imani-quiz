@@ -220,6 +220,31 @@ button:not(:disabled),
   background: color-mix(in srgb, var(--card) 55%, var(--background));
 }
 
+/* La bannière d'un écran de configuration (components/quiz/affiche.tsx) :
+   teintée de la couleur du mode, semée de pois comme une affiche de fête
+   foraine. Des pois et pas un dégradé : le fond reste plat sous le texte. */
+.affiche {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  overflow: hidden;
+  padding: 2.25rem 1.5rem;
+  border: 4px solid color-mix(in srgb, var(--affiche) 55%, var(--border));
+  border-radius: 2.5rem;
+  text-align: center;
+  background-color: color-mix(in srgb, var(--affiche) 18%, var(--card));
+  background-image: radial-gradient(color-mix(in srgb, var(--foreground) 12%, transparent) 2.5px, transparent 3px);
+  background-size: 2.25rem 2.25rem;
+}
+
+@media (min-width: 640px) {
+  .affiche {
+    padding: 2.5rem 2.5rem 2.25rem;
+  }
+}
+
 /* Chunky button: solid slab, thick rim, and a shadow it sinks into. */
 .candy-btn {
   border: 3px solid color-mix(in srgb, var(--foreground) 18%, transparent);

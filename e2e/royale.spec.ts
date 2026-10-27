@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { cran, seConnecter } from "./parcours";
+import { cran, rejoindreAuCode, seConnecter } from "./parcours";
 
 /**
  * Le Battle Royale, de la porte au classement — et la mesure de son trafic.
@@ -376,8 +376,7 @@ test("aux charnières, une royale coûte deux requêtes par joueur et par questi
   await expect(suiveuse).toHaveURL(/\/royale$/, { timeout: 30_000 });
   await expect(suiveuse.getByRole("heading", { name: "Battle Royale" })).toBeVisible({ timeout: 30_000 });
 
-  await suiveuse.getByLabel("Code de la royale").fill(code);
-  await suiveuse.getByRole("button", { name: "Rejoindre" }).click();
+  await rejoindreAuCode(suiveuse, "Code de la royale", code);
   await expect(suiveuse.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 40_000 });
   await expect(meneur.getByText(`${JOUEURS + 1}/50 à table`)).toBeVisible({ timeout: 30_000 });
 

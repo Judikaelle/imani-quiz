@@ -2,9 +2,11 @@
 
 import { useState, useTransition } from "react";
 import { creerSeanceAction } from "@/app/solo/actions";
+import { FigureDuJoueur } from "@/components/figure/figure";
+import { Affiche, Ajustements, type Moi, Tuile } from "@/components/quiz/affiche";
 import { Crans } from "@/components/quiz/crans";
 import { MatieresPicker } from "@/components/quiz/matieres-picker";
-import { RangeeDeReglages, Reglage } from "@/components/quiz/reglages-en-rangee";
+import { COULEURS_DES_MODES, PorteDeJeu } from "@/components/quiz/portes-de-jeu";
 import { libelleDesMatieres } from "@/lib/quiz/matieres";
 import type { ThemeWithCount } from "@/lib/quiz/queries";
 import { DUEL_TIMER_SECONDS } from "@/lib/duel/chrono";
@@ -19,11 +21,11 @@ import { SOLO_QUESTION_COUNTS } from "@/lib/solo/format";
  * Un réglage de plus sur un écran qu'on ouvre pour réviser dix minutes, c'est
  * un réglage qu'on subit.
  *
- * LA PORTE D'ABORD, LES RÉGLAGES ENSUITE. « Commencer » était un petit bouton
- * sous deux libellés, alors qu'il n'y a rien à arbitrer ici : une seule chose
- * à faire, donc une seule dalle, et elle dit ce qu'elle va lancer.
+ * LA PORTE D'ABORD, LES RÉGLAGES ENSUITE — et depuis l'affiche du 27 octobre
+ * 2026, la porte est en haut, au milieu de la bannière : il n'y a rien à
+ * arbitrer ici, une seule chose à faire, et elle dit ce qu'elle va lancer.
  */
-export function SoloCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
+export function SoloCreatePanel({ themes, moi }: { themes: ThemeWithCount[]; moi: Moi }) {
   const [count, setCount] = useState(10);
   const [theme, setTheme] = useState<string | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
@@ -45,50 +47,35 @@ export function SoloCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
     });
 
   return (
-    <div className="flex flex-col gap-4">
-      {/* Les réglages d'abord, la dalle en bas — même ordre que le duel et
-          les Playoffs. On lit ce qu'on va lancer, puis on le lance. */}
-      <RangeeDeReglages titre="La séance">
-        <Reglage nom="Questions" enveloppe="div">
-          <Crans value={count} options={SOLO_QUESTION_COUNTS} etiquette="Questions" onChange={setCount} />
-        </Reglage>
-        <Reglage nom="Matières" enveloppe="div">
-          <MatieresPicker themes={themes} value={theme} onChange={setTheme} etiquette="Matières" />
-        </Reglage>
-      </RangeeDeReglages>
-
-      {/* Sous les réglages et au-dessus de la dalle : c'est un réglage absent
-          qu'on explique, pas une note de bas de page. */}
-      <p className="text-xs text-muted-foreground">
-        Pas de chrono à régler : chaque question te laisse {DUEL_TIMER_SECONDS} secondes, une fois l&apos;énoncé lu.
-      </p>
-
-      <button
-        type="button"
-        disabled={enCours}
-        data-gamepad-default=""
-        onClick={commencer}
-        className="candy-btn flex items-center gap-5 px-8 py-7 text-left disabled:opacity-50"
-        style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)", color: "#06301b" }}
+    <>
+      <Affiche
+        titre="Entraînement"
+        accroche="Seul, à ton rythme, avec la correction après chaque question."
+        teinte={COULEURS_DES_MODES.entrainement.teinte}
+        visuel={<FigureDuJoueur avatar={moi.avatar} joueur={moi.joueur} className="size-24" vivante />}
       >
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#06301b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0">
-          <circle cx="12" cy="12" r="9" />
-          <circle cx="12" cy="12" r="5" />
-          <circle cx="12" cy="12" r="1.4" fill="#06301b" />
-        </svg>
-        <span className="flex min-w-0 flex-col gap-1">
-          <span className="text-2xl leading-tight sm:text-3xl">
-            {enCours ? "On prépare…" : "Commencer une séance"}
-          </span>
-          {/* Ce que la dalle va lancer, écrit sur elle : on n'a pas à relire
-              les réglages en dessous pour savoir ce qu'on déclenche. */}
-          <span className="text-sm font-bold opacity-75">
-            {count} questions · {libelleDesMatieres(theme, (slug) => themes.find((t) => t.slug === slug)?.name)}
-          </span>
-        </span>
-      </button>
+        <PorteDeJeu
+          titre="Commencer une séance"
+          // Un réglage absent qu'on explique, sous la porte : pas une note de
+          // bas de page.
+          note={`Pas de chrono à régler : chaque question te laisse ${DUEL_TIMER_SECONDS} secondes, une fois l’énoncé lu.`}
+          resume={`${count} questions · ${libelleDesMatieres(theme, (slug) => themes.find((t) => t.slug === slug)?.name)}`}
+          {...COULEURS_DES_MODES.entrainement}
+          principal
+          enCours={enCours}
+          onClick={commencer}
+        />
+        {erreur && <p className="text-xs" style={{ color: "var(--candy-lose-texte)" }}>{erreur}</p>}
+      </Affiche>
 
-      {erreur && <p className="text-xs" style={{ color: "var(--candy-lose-texte)" }}>{erreur}</p>}
-    </div>
+      <Ajustements titre="Ajuster la séance">
+        <Tuile nom="Questions" valeur={count} note="dans la séance">
+          <Crans value={count} options={SOLO_QUESTION_COUNTS} etiquette="Questions" onChange={setCount} />
+        </Tuile>
+        <Tuile nom="Matières">
+          <MatieresPicker themes={themes} value={theme} onChange={setTheme} etiquette="Matières" />
+        </Tuile>
+      </Ajustements>
+    </>
   );
 }

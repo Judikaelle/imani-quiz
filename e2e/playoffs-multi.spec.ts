@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { cran, repondreSansAttendre, seConnecter } from "./parcours";
+import { cran, rejoindreAuCode, repondreSansAttendre, seConnecter } from "./parcours";
 
 /**
  * Un BO3 à plusieurs, du salon au résumé du match — et l'abandon qui exclut
@@ -27,8 +27,7 @@ test("un BO3 à trois — deux joueurs et un bot — du salon au résumé, et l'
 
   const code = (await hote.locator(".duel-wobble").textContent())?.trim() ?? "";
   await invite.goto("/multi/match");
-  await invite.getByLabel("Code des Playoffs").fill(code);
-  await invite.getByRole("button", { name: "Rejoindre" }).click();
+  await rejoindreAuCode(invite, "Code des Playoffs", code);
   await expect(invite.getByRole("heading", { name: "Salon des Playoffs" })).toBeVisible({ timeout: 30_000 });
   await expect(hote.getByText("3/8 joueurs")).toBeVisible({ timeout: 20_000 });
 

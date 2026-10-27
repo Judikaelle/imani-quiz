@@ -60,10 +60,16 @@ export function roundsToWin(maxRounds: number): number {
 export const MATCH_THEME_MODES = ["all", "random-per-round", "manual"] as const;
 export type MatchThemeMode = (typeof MATCH_THEME_MODES)[number];
 
+/**
+ * « Par manche » est dans le libellé, et c'est ce qui manquait : « Une au
+ * hasard » à côté de « Toutes les matières » ne disait pas si le hasard
+ * tirait une matière pour le match ou pour chaque manche (affiche du
+ * 27 octobre 2026).
+ */
 export const MATCH_THEME_MODE_LABELS: Record<MatchThemeMode, string> = {
-  all: "Toutes les matières",
-  "random-per-round": "Une au hasard",
-  manual: "Je choisis",
+  all: "Toutes, mêlées",
+  "random-per-round": "Une par manche, au hasard",
+  manual: "Une par manche, choisie",
 };
 
 /** Valeur d'une manche laissée au hasard en mode manuel — jamais un slug réel, qui ne contient pas de « ? ». */
