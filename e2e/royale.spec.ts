@@ -125,6 +125,31 @@ async function repondreEnRoyale(page: Page, lettre: "A" | "B"): Promise<void> {
 }
 
 /**
+ * Répond au clavier seul (Pierre, 27 octobre 2026) : une flèche pose le curseur
+ * sur la première proposition, les flèches le promènent jusqu'à la lettre
+ * voulue, Entrée valide. Les propositions sont en grille de deux : droite, bas,
+ * gauche les visitent toutes.
+ *
+ * Que la réponse donnée soit bien la bonne lettre, la trappe le dit ensuite —
+ * `data-mien` est sur la case qu'on a choisie.
+ */
+async function repondreAuClavier(page: Page, lettre: "A" | "B"): Promise<void> {
+  const tuiles = page.getByTestId("proposition");
+  await expect(tuiles.first()).toBeEnabled({ timeout: 60_000 });
+  const visee = new RegExp(`^${lettre}([)\\s]|$)`);
+  const auCurseur = () =>
+    page.evaluate(() => (document.activeElement?.matches('[data-testid="proposition"]') ? (document.activeElement.textContent ?? "").trim() : ""));
+  await page.keyboard.press("ArrowDown");
+  for (const touche of ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"]) {
+    if (visee.test(await auCurseur())) break;
+    await page.keyboard.press(touche);
+  }
+  expect(await auCurseur(), "les flèches n'ont pas mené à la proposition").toMatch(visee);
+  await page.keyboard.press("Enter");
+  await expect(tuiles.first(), "Entrée n'a pas répondu").toBeDisabled({ timeout: 10_000 });
+}
+
+/**
  * Ouvre une royale depuis la porte et rend son code, une fois le salon à l'écran.
  *
  * Le code se lit par la phrase qui l'annonce et non par la classe de sa carte,
@@ -180,10 +205,13 @@ test("une royale s'ouvre, s'assoit à dix, se lance et rend son classement", asy
   await expect(figuresAGauche(page)).toHaveCount(Math.ceil(JOUEURS / 2));
   await expect(page.locator(`[data-en-lice="${JOUEURS}"]`)).toBeVisible();
   await expect(page.locator('[data-mes-vies="1"]')).toBeVisible();
+  // Un témoin sur la colonne : s'il est encore là sous la trappe, c'est le même
+  // élément, et seul le bloc du milieu a changé (Pierre, 27 octobre 2026).
+  await page.locator('[data-colonne="gauche"]').evaluate((el) => el.setAttribute("data-temoin", "question-1"));
 
   // On se trompe, avec une seule vie : l'élimination est acquise, et le parcours
-  // ne la doit pas au tirage.
-  await repondreEnRoyale(page, "B");
+  // ne la doit pas au tirage. Au clavier, sans toucher la souris.
+  await repondreAuClavier(page, "B");
 
   // LA BONNE RÉPONSE SE DIT PAR LA TRAPPE. Notre figure sort de sa colonne et
   // rejoue notre sélection, puis les trappes des mauvaises réponses s'ouvrent
@@ -191,8 +219,10 @@ test("une royale s'ouvre, s'assoit à dix, se lance et rend son classement", asy
   const trappe = page.locator("[data-trappe-scene]");
   await expect(trappe).toBeVisible({ timeout: 60_000 });
   // Sur l'écran de la question, à sa taille : ses colonnes, avec les dix
-  // figures d'avant le tour.
+  // figures d'avant le tour — et LES MÊMES colonnes, que la trappe n'a pas
+  // remontées.
   await expect(trappe.locator('[data-colonne="gauche"] [data-figure]')).toHaveCount(Math.ceil(JOUEURS / 2));
+  await expect(trappe.locator('[data-colonne="gauche"][data-temoin="question-1"]')).toHaveCount(1);
   await expect(trappe.locator('[data-trappe-boule="pierre"]')).toBeAttached();
   await expect(trappe.locator("[data-trappe-dalle][data-mien]")).toHaveAttribute("data-ouverte", "", { timeout: 20_000 });
   await expect(trappe.locator("[data-trappe-dalle][data-juste]")).toHaveAttribute("data-verte", "", { timeout: 10_000 });
@@ -231,6 +261,7 @@ test("à zéro vie, la joueuse éliminée reste à table et voit la suite", asyn
   // de perdre une vie.
   for (let q = 1; q <= VIES; q++) {
     await expect(compteurDeQuestion(page, q)).toBeVisible({ timeout: 90_000 });
+    if (q === 1) await page.locator('[data-colonne="gauche"]').evaluate((el) => el.setAttribute("data-temoin", "question-1"));
     await expect(page.locator(`[data-mes-vies="${VIES - q + 1}"]`)).toBeVisible();
     await repondreEnRoyale(page, "B");
   }
@@ -239,6 +270,9 @@ test("à zéro vie, la joueuse éliminée reste à table et voit la suite", asyn
   // charnière porte le tour résolu et la question suivante d'un seul coup.
   await expect(compteurDeQuestion(page, VIES + 1)).toBeVisible({ timeout: 90_000 });
   await expect(page.locator('[data-mes-vies="0"]')).toBeVisible({ timeout: 60_000 });
+  // Trois trappes plus loin, toujours les colonnes de la première question :
+  // d'une question à l'autre, seul le milieu se recharge.
+  await expect(page.locator('[data-colonne="gauche"][data-temoin="question-1"]')).toHaveCount(1);
   // Plus de cœurs, et le mot à leur place : ce que le mode promet à qui sort.
   await expect(page.getByText("spectacle")).toBeVisible();
   // Ni écran de sortie, ni écran de fin : on est toujours devant la question.
@@ -388,6 +422,13 @@ test("aux charnières, une royale coûte deux requêtes par joueur et par questi
       expect(compteurDeQuestion(suiveuse, q)).toBeVisible({ timeout: 90_000 }),
     ]);
     marques.push(Date.now());
+    if (q === 1) {
+      // Entrée par le code, Tony est une amie de la table : cadre bleu et nom
+      // chez le meneur, quand les bots n'ont rien (Pierre, 27 octobre 2026).
+      await expect(meneur.locator(surLEcran('[data-figure="tony"][data-ami]'))).toHaveCount(1);
+      await expect(meneur.locator(surLEcran('[data-figure^="bot:"][data-ami]'))).toHaveCount(0);
+      await expect(meneur.locator(surLEcran('[data-figure="pierre"][data-ami]'))).toHaveCount(0);
+    }
     if (q <= CYCLES) await Promise.all([repondreEnRoyale(meneur, "A"), repondreEnRoyale(suiveuse, "A")]);
   }
 

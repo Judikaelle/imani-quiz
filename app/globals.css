@@ -2008,28 +2008,8 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 .trappe-dalle[data-ouverte] .trappe-dalle__trou {
   opacity: 1;
 }
-/* Les feintes sur les cases : le faux vert, démasqué ; la bonne case qui
-   hésite ; la bonne case qui serre les rangs pendant la ruée. */
-.trappe-dalle[data-faux-vert] {
-  background: linear-gradient(160deg, #1f6b4a, #155238);
-  border-color: var(--candy-win);
-  color: #ffffff;
-  box-shadow:
-    0 0 0 3px var(--candy-win),
-    0 0 34px rgba(46, 204, 126, 0.45);
-}
-.trappe-dalle[data-demasque] {
-  background: linear-gradient(160deg, #7a1d2a, #4d1220);
-  border-color: var(--candy-lose);
-  color: #ffffff;
-  box-shadow: 0 0 0 3px var(--candy-lose);
-  animation: trappe-demasque 120ms steps(2) 4;
-}
-@keyframes trappe-demasque {
-  50% {
-    opacity: 0.35;
-  }
-}
+/* Les feintes sur les cases : la bonne case qui hésite ; la bonne case qui
+   serre les rangs pendant la ruée. */
 .trappe-dalle[data-hesite] {
   transform-origin: 50% 100%;
   transform: perspective(560px) rotateX(24deg);
@@ -2347,7 +2327,7 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   z-index: -1;
   inset: -55%;
   border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--candy-gold) 75%, transparent) 0%, color-mix(in srgb, var(--candy-gold) 30%, transparent) 40%, transparent 70%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--trappe-lueur, var(--candy-gold)) 75%, transparent) 0%, color-mix(in srgb, var(--trappe-lueur, var(--candy-gold)) 30%, transparent) 40%, transparent 70%);
   animation: trappe-halo 1.6s ease-in-out infinite;
   pointer-events: none;
 }
@@ -2365,11 +2345,23 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 @keyframes trappe-contour {
   0%,
   100% {
-    filter: drop-shadow(0 0 3px var(--candy-gold)) drop-shadow(0 0 9px var(--candy-gold));
+    filter: drop-shadow(0 0 3px var(--trappe-lueur, var(--candy-gold))) drop-shadow(0 0 9px var(--trappe-lueur, var(--candy-gold)));
   }
   50% {
-    filter: drop-shadow(0 0 4px var(--candy-gold)) drop-shadow(0 0 16px var(--candy-gold));
+    filter: drop-shadow(0 0 4px var(--trappe-lueur, var(--candy-gold))) drop-shadow(0 0 16px var(--trappe-lueur, var(--candy-gold)));
   }
+}
+/* Un ami — une personne entrée par le code — a le même halo que ma figure,
+   en bleu, et son nom au-dessus d'elle comme j'ai « toi » (Pierre, 27 octobre
+   2026). L'or reste à moi. */
+.trappe-boule[data-ami] {
+  --trappe-lueur: var(--candy-p1);
+  z-index: 3;
+}
+.trappe-boule[data-ami] .trappe-boule__toi {
+  background: var(--candy-p1);
+  color: #ffffff;
+  white-space: nowrap;
 }
 /* Les resquilleurs, au moment d'être renvoyés : cerclés de rouge. */
 .trappe-boule[data-resquille]::after {
@@ -2487,6 +2479,16 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 .trappe-boule[data-sueur] .figure-yeux {
   animation-duration: 1.1s;
 }
+/* Vivantes depuis le 27 octobre 2026 : le corps respire et se balance, mais les
+   yeux restent ceux de la trappe — son clignement, qui s'accélère en sueur, et
+   le regard qu'elle dirige. Sans ces deux règles, celle des figures vivantes,
+   plus bas dans la feuille, l'emportait. */
+.trappe-boule .figure-svg--vivante .figure-yeux {
+  animation: figure-cligne 4.6s var(--cligne-delai, 0s) infinite;
+}
+.trappe-boule[data-sueur] .figure-svg--vivante .figure-yeux {
+  animation-duration: 1.1s;
+}
 .trappe-boule__onde {
   position: absolute;
   inset: -8%;
@@ -2587,7 +2589,9 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   left: 0;
   top: 0;
   width: max-content;
-  max-width: min(46%, 30rem);
+  /* Assez large pour que l'information tienne en deux lignes (Pierre,
+     27 octobre 2026) ; la trappe resserre le texte s'il le faut. */
+  max-width: min(92%, 42rem);
   padding: 0.7em 1em 0.8em;
   border-radius: 18px;
   background: #ffffff;
@@ -2728,8 +2732,7 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   text-align: center;
   transform: rotate(-3deg);
 }
-.trappe-pub small,
-.trappe-enveloppe small {
+.trappe-pub small {
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.7rem;
   letter-spacing: 0.2em;
@@ -2745,35 +2748,6 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 }
 .trappe-pub span {
   font-weight: 700;
-}
-.trappe-enveloppe {
-  position: relative;
-  display: grid;
-  gap: 0.35rem;
-  width: min(40vw, 24rem);
-  padding: 1rem 1.4rem 1.2rem;
-  border: 3px solid #ffffff;
-  border-radius: 10px;
-  background: #fff6e8;
-  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.4);
-  color: var(--candy-ink);
-  text-align: center;
-}
-.trappe-enveloppe b {
-  overflow-wrap: anywhere;
-  font-size: clamp(1.8rem, 4.5vw, 3.6rem);
-  font-weight: 400;
-  line-height: 0.9;
-  color: var(--candy-p2);
-  text-shadow: 3px 3px 0 var(--candy-ink);
-}
-.trappe-enveloppe i {
-  position: absolute;
-  right: -0.4em;
-  top: -0.6em;
-  font-size: 2.2rem;
-  font-style: normal;
-  rotate: 14deg;
 }
 .trappe-attente {
   padding: 0.45em 1.2em;
@@ -2958,9 +2932,9 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .trappe-dalle[data-tremble],
   .trappe-dalle[data-serre],
-  .trappe-dalle[data-demasque],
   .trappe-boule[data-peur] .trappe-boule__figure,
   .trappe-boule .figure-yeux,
+  .trappe-boule .figure-svg--vivante .figure-yeux,
   .trappe-boule[data-sueur] .trappe-boule__sueur,
   .trappe-dalle[data-ouverte] .trappe-vantail,
   .trappe-etape[data-etape="verdict"],

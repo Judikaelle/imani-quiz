@@ -290,7 +290,7 @@ function Places({
           }}
         >
           {j ? (
-            <FigureDuJoueur avatar={j.avatar} joueur={j.username} className="size-12" label />
+            <FigureDuJoueur avatar={j.avatar} joueur={j.username} className="size-12" label vivante />
           ) : (
             <span className="grid size-12 place-items-center font-black text-muted-foreground candy-title text-4xl" aria-hidden="true">
               ?
@@ -369,7 +369,7 @@ function Tablee({
               boxShadow: "0 4px 0 var(--candy-shadow)",
             }}
           >
-            <FigureDuJoueur avatar={j.avatar} joueur={j.username} className="size-8" />
+            <FigureDuJoueur avatar={j.avatar} joueur={j.username} className="size-8" vivante />
             <span className="w-full truncate text-[0.6rem] font-black leading-tight">{playerName(j.username)}</span>
             {j.username === hostUsername && (
               <span className="text-[0.5rem] font-black uppercase tracking-widest" style={{ color: "var(--candy-gold)" }}>

@@ -3,6 +3,7 @@
 import { type CSSProperties, memo, type ReactNode, useMemo } from "react";
 import { FigureDuJoueur } from "@/components/figure/figure";
 import { playerName } from "@/lib/duel/display";
+import { estBot } from "@/lib/multi/bots";
 import type { FigureDeRoyale, PalierDeRoyale } from "@/lib/multi/royale-ecran";
 
 /**
@@ -122,6 +123,15 @@ export function ColonnesDeRoyale({
   );
 }
 
+/**
+ * Une personne entrée par le code : ni moi, ni un bot. Son cadre est bleu, et
+ * son nom se lit à toutes les tailles (Pierre, 27 octobre 2026) — au milieu
+ * de quarante bots, on ne retrouvait pas ses amis.
+ */
+function estAmi(username: string, monUsername: string): boolean {
+  return username !== monUsername && !estBot(username);
+}
+
 /** Où en est cette figure — c'est aussi ce que les parcours liront. */
 function etatDeLaFigure(f: FigureDeRoyale): "parti" | "tombe" | "spectateur" | "blesse" | "en-jeu" {
   if (f.ligne.abandonne) return "parti";
@@ -184,6 +194,7 @@ function Figure({
 }) {
   const etat = etatDeLaFigure(f);
   const moi = f.ligne.username === monUsername;
+  const ami = estAmi(f.ligne.username, monUsername);
   const mesures = MESURES[palier];
   const nom = playerName(f.ligne.username);
   const auBord = f.vies === 1;
@@ -193,8 +204,10 @@ function Figure({
     "data-figure": f.ligne.username,
     "data-etat": etat,
     "data-abimee": eliminee ? "" : undefined,
-    // Sur sa dernière vie, la tuile clignote en rouge — la mienne garde son or.
-    "data-derniere-vie": auBord && !moi && etat !== "tombe" ? "" : undefined,
+    "data-ami": ami ? "" : undefined,
+    // Sur sa dernière vie, la tuile clignote en rouge — la mienne garde son or,
+    // celle d'un ami son bleu : c'est leur cadre qui les fait retrouver.
+    "data-derniere-vie": auBord && !moi && !ami && etat !== "tombe" ? "" : undefined,
     title: `${nom} — ${LIBELLE[etat]}`,
     "aria-label": `${nom} — ${LIBELLE[etat]}`,
   };
@@ -210,7 +223,16 @@ function Figure({
    */
   const arrivee = { "--royale-rang": rang } as CSSProperties;
 
-  const bordure = moi ? "var(--candy-gold)" : auBord ? "color-mix(in srgb, var(--candy-lose) 55%, transparent)" : "var(--border)";
+  const bordure = moi
+    ? "var(--candy-gold)"
+    : ami
+      ? "var(--candy-p1)"
+      : auBord
+        ? "color-mix(in srgb, var(--candy-lose) 55%, transparent)"
+        : "var(--border)";
+  // Le nom, à toutes les tailles pour un ami et pour moi : la pastille n'en
+  // montre aucun, et c'est à cette taille-là, à cinquante, qu'on les cherche.
+  const etiquette = mesures.nom !== "" ? nom : moi ? "toi" : ami ? nom : null;
 
   const coeurs = (
     <div className="flex gap-0.5" aria-hidden="true">
@@ -233,7 +255,10 @@ function Figure({
         ...arrivee,
         borderColor: bordure,
         background: "color-mix(in srgb, var(--card) 70%, transparent)",
-        boxShadow: moi && palier === "portrait" ? "0 4px 0 color-mix(in srgb, var(--candy-gold) 35%, transparent)" : undefined,
+        boxShadow:
+          (moi || ami) && palier === "portrait"
+            ? `0 4px 0 color-mix(in srgb, ${moi ? "var(--candy-gold)" : "var(--candy-p1)"} 35%, transparent)`
+            : undefined,
       }}
     >
       <span data-boite="" className={`${mesures.figure} leading-none`} style={eliminee ? GRISE : undefined}>
@@ -241,16 +266,21 @@ function Figure({
           avatar={f.ligne.avatar}
           joueur={f.ligne.username}
           className="block size-[1.2em]"
-          vivante={etat === "en-jeu" || etat === "blesse"}
+          /* Vivante, éliminée comprise : toutes les figures bougent, partout
+             dans la royale (Pierre, 27 octobre 2026). Le gris et les
+             accessoires abîmés disent seuls qu'elle ne joue plus. */
+          vivante
           abimee={eliminee}
         />
       </span>
-      {mesures.nom !== "" && (
+      {etiquette !== null && (
         <span
-          className={`${mesures.nom} w-full truncate text-center font-black leading-tight`}
-          style={{ color: moi ? "var(--candy-gold)" : eliminee ? "var(--muted-foreground)" : "var(--foreground)" }}
+          className={`${mesures.nom || "text-[0.6rem]"} w-full truncate text-center font-black leading-tight`}
+          style={{
+            color: moi ? "var(--candy-gold)" : ami ? "var(--candy-p1)" : eliminee ? "var(--muted-foreground)" : "var(--foreground)",
+          }}
         >
-          {nom}
+          {etiquette}
         </span>
       )}
       {coeurs}
@@ -305,7 +335,12 @@ const BandeDeRoyale = memo(function BandeDeRoyale({ figures, monUsername }: { fi
             data-figure={f.ligne.username}
             data-etat={etat}
             data-abimee={eliminee ? "" : undefined}
-            data-derniere-vie={f.vies === 1 && f.ligne.username !== monUsername && etat !== "tombe" ? "" : undefined}
+            data-ami={estAmi(f.ligne.username, monUsername) ? "" : undefined}
+            data-derniere-vie={
+              f.vies === 1 && f.ligne.username !== monUsername && !estAmi(f.ligne.username, monUsername) && etat !== "tombe"
+                ? ""
+                : undefined
+            }
             title={`${nom} — ${LIBELLE[etat]}`}
             aria-label={`${nom} — ${LIBELLE[etat]}`}
             className="royale-pose-figure flex aspect-square flex-col items-center justify-center gap-0.5 rounded-xl border-2 py-1"
@@ -314,7 +349,9 @@ const BandeDeRoyale = memo(function BandeDeRoyale({ figures, monUsername }: { fi
               borderColor:
                 f.ligne.username === monUsername
                   ? "var(--candy-gold)"
-                  : f.vies === 1
+                  : estAmi(f.ligne.username, monUsername)
+                    ? "var(--candy-p1)"
+                    : f.vies === 1
                     ? "color-mix(in srgb, var(--candy-lose) 55%, transparent)"
                     : "var(--border)",
               background: "color-mix(in srgb, var(--card) 70%, transparent)",
@@ -325,7 +362,7 @@ const BandeDeRoyale = memo(function BandeDeRoyale({ figures, monUsername }: { fi
                 avatar={f.ligne.avatar}
                 joueur={f.ligne.username}
                 className="block size-[1.2em]"
-                vivante={etat === "en-jeu" || etat === "blesse"}
+                vivante
                 abimee={eliminee}
               />
             </span>
@@ -381,7 +418,7 @@ const BandeDesSorties = memo(function BandeDesSorties({ figures }: { figures: Fi
               className="text-lg leading-none"
               style={{ filter: "grayscale(1)", opacity: etat === "parti" ? 0.22 : 0.42 }}
             >
-              <FigureDuJoueur avatar={f.ligne.avatar} joueur={f.ligne.username} className="inline-block size-[1.2em] align-[-0.25em]" />
+              <FigureDuJoueur avatar={f.ligne.avatar} joueur={f.ligne.username} className="inline-block size-[1.2em] align-[-0.25em]" vivante />
             </li>
           );
         })}

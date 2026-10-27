@@ -144,6 +144,43 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.62.0",
+    date: "2026-10-27",
+    heure: "23:27",
+    pousseur: "Pierre",
+    title: "La royale retouchée, et toutes les matières par défaut",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Le Battle Royale garde ses colonnes d’une question à l’autre**&nbsp;: seul le bloc du milieu, la question et ses réponses, se recharge. Les figures ne rejouent plus leur arrivée à chaque question, et la trappe se joue sur les mêmes colonnes.",
+      },
+      {
+        kind: "changement",
+        text: "**Le «&nbsp;Le savais-tu&nbsp;?&nbsp;» de la trappe tient en deux lignes, sans «&nbsp;…&nbsp;» à la fin**&nbsp;: des phrases entières, que la bulle resserre au besoin. Une explication trop longue laisse parler l’astuce seule.",
+      },
+      {
+        kind: "changement",
+        text: "**Plus de feinte qui ment sur la réponse**&nbsp;: le faux vert, qui collait «&nbsp;Bravo&nbsp;!&nbsp;» sur une mauvaise réponse, et la mauvaise enveloppe, qui en annonçait une comme la bonne, quittent la trappe. Il en reste huit.",
+      },
+      {
+        kind: "ajout",
+        text: "**Les personnes entrées par le code se retrouvent au milieu des bots**&nbsp;: un cadre bleu et leur nom dans les colonnes, un halo bleu et leur nom au-dessus de leur boule dans la trappe, comme sa propre figure a son or et «&nbsp;toi&nbsp;», et leur ligne teintée au classement.",
+      },
+      {
+        kind: "ajout",
+        text: "**La royale se joue au clavier**&nbsp;: les flèches déplacent le curseur comme la croix de la manette, Entrée répond, Retour revient en arrière.",
+      },
+      {
+        kind: "changement",
+        text: "**Toutes les figures de la royale bougent**&nbsp;: au salon, dans les colonnes, éliminées comprises, dans la trappe et au classement.",
+      },
+      {
+        kind: "changement",
+        text: "**Les Playoffs du Multijoueur partent sur toutes les matières**&nbsp;: c’est désormais le premier choix et le défaut. «&nbsp;Une au hasard&nbsp;» tire une seule matière par manche, et le choix manche par manche dit «&nbsp;Une matière au hasard&nbsp;» plutôt qu’«&nbsp;Aléatoire&nbsp;», qui se confondait avec «&nbsp;Toutes les matières&nbsp;».",
+      },
+    ],
+  },
+  {
     version: "0.61.18",
     date: "2026-10-19",
     heure: "17:55",

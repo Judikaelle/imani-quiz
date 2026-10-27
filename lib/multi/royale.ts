@@ -363,20 +363,14 @@ export const DUREE_DE_REVELATION_MS = 25_200;
 /**
  * Les feintes de l'annonce : « Et la bonne réponse est… », puis le jeu fait
  * durer — d'après la maquette « Le Fantôme à la trappe », retenues par Pierre
- * le 11 octobre 2026. Dix, dans l'ordre où elles tournent.
+ * le 11 octobre 2026. Huit, dans l'ordre où elles tournent.
+ *
+ * Elles étaient dix. Le faux vert (« Bravo ! » collé sur une mauvaise réponse)
+ * et la mauvaise enveloppe (« La bonne réponse est… » suivi d'une fausse) sont
+ * partis le 27 octobre 2026, à la demande de Pierre : une feinte fait durer
+ * l'annonce, elle ne donne pas une mauvaise réponse pour la bonne.
  */
-export const FEINTES = [
-  "eternue",
-  "enveloppe",
-  "attente",
-  "pile",
-  "generique",
-  "faux-vert",
-  "hesite",
-  "coupure",
-  "pub",
-  "begaie",
-] as const;
+export const FEINTES = ["eternue", "attente", "pile", "generique", "hesite", "coupure", "pub", "begaie"] as const;
 export type Feinte = (typeof FEINTES)[number];
 
 /**
@@ -403,7 +397,7 @@ export function rueeAuTour(tour: number): boolean {
   return t >= 0 && t % 4 === 2;
 }
 
-/** Le temps qu'une feinte ajoute à la révélation : la plus longue des dix. */
+/** Le temps qu'une feinte ajoute à la révélation : la plus longue des huit. */
 export const DUREE_DE_LA_FEINTE_MS = 3_000;
 
 /**
