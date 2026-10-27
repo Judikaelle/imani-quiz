@@ -144,6 +144,43 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.63.0",
+    date: "2026-10-28",
+    heure: "00:16",
+    pousseur: "Pierre",
+    title: "Des affiches pour lancer une partie",
+    entries: [
+      {
+        kind: "changement",
+        text: "**L’Entraînement, le Multijoueur et le Battle Royale s’ouvrent sur une affiche**&nbsp;: une bannière à la couleur du mode, avec son titre, ce qu’on va remplir et le gros bouton, déjà réglé. On vient jouer, et jouer tout de suite tient en un geste&nbsp;; les réglages viennent dessous, en tuiles, chacune avec sa valeur en grand au-dessus de ses crans.",
+      },
+      {
+        kind: "ajout",
+        text: "**La table se voit avant d’entrer**&nbsp;: au Multijoueur, ta figure au milieu, les bots que tu assieds autour — ceux du salon, sous les mêmes figures — et les places qui attendent le code&nbsp;; au Battle Royale, l’arène en cinquante pastilles.",
+      },
+      {
+        kind: "changement",
+        text: "**Une couleur par mode**&nbsp;: vert pour l’Entraînement et rose pour le Multijoueur, comme sur l’écran Jouer&nbsp;; le Battle Royale garde son or.",
+      },
+      {
+        kind: "changement",
+        text: "**Rejoindre au code passe derrière «&nbsp;J’ai un code&nbsp;»**, en haut à droite&nbsp;: le panneau tenait le bas de l’écran pour le cas le plus rare, et le bouton met maintenant le curseur dans le champ.",
+      },
+      {
+        kind: "changement",
+        text: "**Le programme des Playoffs dit «&nbsp;par manche&nbsp;»**&nbsp;: «&nbsp;Toutes, mêlées&nbsp;», «&nbsp;Une par manche, au hasard&nbsp;», «&nbsp;Une par manche, choisie&nbsp;».",
+      },
+      {
+        kind: "changement",
+        text: "**L’adresse directe des Playoffs ouvre l’écran Multijoueur réglé sur un BO3**, au lieu de sa propre configuration, restée en arrière quand le format est monté sur le Multijoueur.",
+      },
+      {
+        kind: "changement",
+        text: "**Les parcours rejoignent au code par «&nbsp;J’ai un code&nbsp;»**, et vérifient que le champ prend le curseur en s’ouvrant.",
+      },
+    ],
+  },
+  {
     version: "0.62.0",
     date: "2026-10-27",
     heure: "23:27",

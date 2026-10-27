@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { cran, partieContreUnBot, repondreSansAttendre, seConnecter } from "./parcours";
+import { cran, partieContreUnBot, rejoindreAuCode, repondreSansAttendre, seConnecter } from "./parcours";
 
 /**
  * Une partie à trois, du salon au classement.
@@ -43,13 +43,11 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
   // chemin sans code se vérifie contre une vraie base, dans
   // lib/multi/salle-jeu.test.ts.
   await b.goto("/multi");
-  await b.getByLabel("Code de la partie").fill(code);
-  await b.getByRole("button", { name: "Rejoindre" }).click();
+  await rejoindreAuCode(b, "Code de la partie", code);
   await expect(b.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
   // Avec le code.
   await c.goto("/multi");
-  await c.getByLabel("Code de la partie").fill(code);
-  await c.getByRole("button", { name: "Rejoindre" }).click();
+  await rejoindreAuCode(c, "Code de la partie", code);
   await expect(c.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
 
   // Les invités attendent l'hôte ; ils n'ont pas de bouton pour lancer.
@@ -167,8 +165,7 @@ test("des bots à la création n'empêchent pas quelqu'un de rejoindre ensuite",
 
   const code = (await hote.locator(".duel-wobble").textContent())?.trim() ?? "";
   await invite.goto("/multi");
-  await invite.getByLabel("Code de la partie").fill(code);
-  await invite.getByRole("button", { name: "Rejoindre" }).click();
+  await rejoindreAuCode(invite, "Code de la partie", code);
   await expect(invite.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
   await expect(hote.getByText("5/8 joueurs")).toBeVisible({ timeout: 20_000 });
   await expect(hote.getByText("Tony")).toBeVisible();
@@ -338,7 +335,7 @@ test("le format choisi sur l'écran Multijoueur décide de la partie créée", a
   // Par défaut, la partie rapide : l'écran ne s'ouvre pas sur des Playoffs.
   await expect(page.getByRole("button", { name: "Lancer la partie" })).toBeVisible({ timeout: 30_000 });
 
-  await page.getByRole("button", { name: /^BO3/ }).click();
+  await cran(page, "Format", "BO3").click();
   await cran(page, "Questions par manche", "3").click();
   await page.getByRole("button", { name: "Lancer les Playoffs" }).click();
 

@@ -84,9 +84,11 @@ test("une partie se crée et se lance sans jamais toucher la souris", async ({ p
   await expect(bots.getByRole("radio", { checked: true })).toHaveText("1");
 
   // On atteint le bouton par tabulations seules, puis on l'active à Entrée.
+  // En remontant : depuis l'affiche (27 octobre 2026), la porte est au-dessus
+  // des réglages.
   const lancer = page.getByRole("button", { name: /Lancer la partie/ });
   for (let i = 0; i < 30 && !(await lancer.evaluate((el) => el === document.activeElement)); i++) {
-    await page.keyboard.press("Tab");
+    await page.keyboard.press("Shift+Tab");
   }
   await expect(lancer).toBeFocused();
   await page.keyboard.press("Enter");

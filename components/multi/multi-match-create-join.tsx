@@ -1,21 +1,19 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { type ReactNode, useState, useTransition } from "react";
 import { creerPartieMatchAction, rejoindrePartieMatchAction } from "@/app/multi/match/actions";
+import { Affiche, Ajustements, type Moi, TableDeLAffiche, Tuile } from "@/components/quiz/affiche";
 import { Crans } from "@/components/quiz/crans";
 import { MatieresPicker } from "@/components/quiz/matieres-picker";
-import { IconePlayoffs, PorteDeJeu } from "@/components/quiz/portes-de-jeu";
-import { RangeeDeReglages, Reglage } from "@/components/quiz/reglages-en-rangee";
+import { COULEURS_DES_MODES, PorteDeJeu } from "@/components/quiz/portes-de-jeu";
 import {
   ALL_THEMES,
-  MATCH_ROUND_COUNTS,
   MATCH_ROUND_QUESTION_COUNTS,
   MATCH_THEME_MODE_LABELS,
   MATCH_THEME_MODES,
   type MatchThemeMode,
   RANDOM_THEME,
-  roundsToWin,
 } from "@/lib/multi/match-format";
 import { MULTI_MAX_JOUEURS } from "@/lib/multi/regles";
 import { CRANS } from "@/lib/multi/reglages-du-salon";
@@ -30,7 +28,7 @@ const inputClass =
   "rounded-xl border-[3px] border-foreground/15 bg-card px-3 py-2 text-sm font-semibold outline-none transition focus:border-foreground/35";
 
 /**
- * Créer des Playoffs à plusieurs, ou en rejoindre.
+ * Créer des Playoffs à plusieurs.
  *
  * Calque de DuelMatchCreatePanel, à un écart près : « Lancer les Playoffs »
  * crée toujours le salon du match et s'arrête là, quel que soit le nombre de
@@ -39,18 +37,21 @@ const inputClass =
  * raisons qu'une partie rapide : lancer dès qu'il y a de quoi jouer
  * fermerait la porte à qui rejoint ensuite.
  *
- * @param format Le nombre de manches, quand il est déjà choisi ailleurs.
- *
- * L'écran Multijoueur porte désormais le format en tête de sa configuration,
- * et passe ici celui qu'on y a pris ; le panneau n'affiche alors pas ses
- * propres cartes, qui feraient deux fois le même choix sur un seul écran.
- * Laissé vide — c'est le cas de `/multi/match`, qui reste servi pour les liens
- * directs — le panneau garde ses trois cartes et son état, comme avant.
+ * Le format vient de l'écran Multijoueur (`MultiConfig`), qui le passe ici
+ * avec sa tuile : `/multi/match` est le même écran, ouvert sur un BO3.
  */
-export function MultiMatchCreatePanel({ themes, format }: { themes: ThemeWithCount[]; format?: number }) {
+export function MultiMatchCreatePanel({
+  themes,
+  moi,
+  format: maxRounds,
+  tuileDuFormat,
+}: {
+  themes: ThemeWithCount[];
+  moi: Moi;
+  format: number;
+  tuileDuFormat: ReactNode;
+}) {
   const router = useRouter();
-  const [maxRoundsLocal, setMaxRoundsLocal] = useState(3);
-  const maxRounds = format ?? maxRoundsLocal;
   const [roundQuestions, setRoundQuestions] = useState(5);
   const [timerSeconds, setTimerSeconds] = useState(15);
   const [bots, setBots] = useState(0);
@@ -93,121 +94,79 @@ export function MultiMatchCreatePanel({ themes, format }: { themes: ThemeWithCou
   };
 
   return (
-    <div className="flex flex-col gap-4">
-      {/* LE CHOIX QUI COMPTE, EN TROIS CARTES — voir DuelMatchCreatePanel. */}
-      {format === undefined && (
-      <fieldset className="mb-4 border-0 p-0">
-        <legend className="mb-2 text-[0.65rem] font-black uppercase tracking-[0.16em] text-muted-foreground">
-          Le format
-        </legend>
-        <div className="grid gap-3 sm:grid-cols-3">
-          {MATCH_ROUND_COUNTS.map((n) => {
-            const choisi = n === maxRounds;
-            return (
-              <button
-                key={n}
-                type="button"
-                aria-pressed={choisi}
-                onClick={() => setMaxRoundsLocal(n)}
-                className="candy-card flex flex-col gap-1 p-4 text-left transition"
-                style={
-                  choisi
-                    ? { background: "color-mix(in srgb, var(--candy-magic) 22%, var(--card))", borderColor: "var(--candy-magic)" }
-                    : undefined
-                }
-              >
-                <span className="candy-title text-3xl leading-none" style={{ color: choisi ? "var(--foreground)" : "var(--muted-foreground)" }}>
-                  BO{n}
-                </span>
-                <span className="text-xs font-bold text-muted-foreground">Le premier à {roundsToWin(n)} manches.</span>
-                <span aria-hidden="true" className="mt-1 flex gap-1">
-                  {Array.from({ length: n }, (_, i) => (
-                    <span
-                      key={i}
-                      className="h-2 w-5 rounded"
-                      style={{ background: choisi ? "var(--candy-magic)" : "var(--border)" }}
-                    />
-                  ))}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </fieldset>
-      )}
-
-      <RangeeDeReglages titre="Chaque manche">
-        <Reglage nom="Questions" enveloppe="div">
-          <Crans value={roundQuestions} options={MATCH_ROUND_QUESTION_COUNTS} etiquette="Questions par manche" onChange={setRoundQuestions} />
-        </Reglage>
-        <Reglage nom="Temps" enveloppe="div">
-          <Crans value={timerSeconds} options={TIMER_OPTIONS} label={(v) => `${v} s`} etiquette="Temps par question" onChange={setTimerSeconds} />
-        </Reglage>
-        <Reglage nom="Bots" enveloppe="div" seul>
-          <Crans value={bots} options={BOT_COUNTS} etiquette="Bots à la table" onChange={setBots} />
-        </Reglage>
-      </RangeeDeReglages>
-
-      {themesAvailable && (
-        <div className="candy-panel p-4 text-sm">
-          <div className="mb-3 flex flex-wrap items-center gap-3">
-            <h2 className="text-[0.65rem] font-black uppercase tracking-[0.16em] text-muted-foreground">
-              Le programme
-            </h2>
-            <span className="ml-auto">
-              <Crans
-                value={themeMode}
-                options={[...MATCH_THEME_MODES]}
-                label={(v) => MATCH_THEME_MODE_LABELS[v]}
-                etiquette="Le programme"
-                onChange={setThemeMode}
-              />
-            </span>
-          </div>
-          <p className="mt-2 text-xs text-muted-foreground">
-            {themeMode === "all"
-              ? "Chaque manche mélange des questions de toutes les matières."
-              : themeMode === "random-per-round"
-                ? "Chaque manche tire une seule matière au hasard, révélée au début de la manche — même toi, tu ne la sais pas d'avance."
-                : "Une matière par manche, ou toutes, ou une au hasard. Chaque manche garde la sienne secrète jusqu'à ce qu'elle commence."}
-          </p>
-
-          {themeMode === "manual" && (
-            <div className="mt-2 space-y-1.5">
-              {Array.from({ length: maxRounds }, (_, i) => (
-                <div key={i} className="flex items-center gap-2">
-                  <span className="w-20 shrink-0 text-xs text-muted-foreground">Manche {i + 1}</span>
-                  <span className="min-w-0 flex-1">
-                    <MatieresPicker
-                      themes={themes}
-                      sentinelles={[{ value: RANDOM_THEME, label: "🎲 Une matière au hasard" }]}
-                      value={(roundThemes[i] ?? ALL_THEMES) === ALL_THEMES ? null : roundThemes[i]}
-                      onChange={(v) => setRoundThemes((prev) => ({ ...prev, [i]: v ?? ALL_THEMES }))}
-                      etiquette={`Manche ${i + 1}`}
-                    />
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-
-      <PorteDeJeu
-        titre="Lancer les Playoffs"
-        note={bots > 0 ? `Tu reçois un code à partager — avec ${bots} bot${bots > 1 ? "s" : ""} déjà à table.` : "Tu reçois un code à partager."}
-        resume={`BO${maxRounds} · ${roundQuestions} questions par manche · ${timerSeconds} s`}
-        teinte="var(--candy-magic)"
-        bordure="#6f3fd0"
-        encre="#150a2c"
-        principal
-        enCours={pending}
-        onClick={lancer}
+    <>
+      <Affiche
+        surtitre="Multijoueur"
+        titre="Playoffs"
+        accroche="Plusieurs manches, de deux à huit — la même table du début à la fin."
+        teinte={COULEURS_DES_MODES.multi.teinte}
+        visuel={<TableDeLAffiche moi={moi} bots={bots} places={MULTI_MAX_JOUEURS} />}
       >
-        <IconePlayoffs />
-      </PorteDeJeu>
-      {error && <p className="mt-2 text-xs" style={{ color: "var(--candy-lose-texte)" }}>{error}</p>}
-    </div>
+        <PorteDeJeu
+          titre="Lancer les Playoffs"
+          note={bots > 0 ? `Tu reçois un code à partager — avec ${bots} bot${bots > 1 ? "s" : ""} déjà à table.` : "Tu reçois un code à partager."}
+          resume={`BO${maxRounds} · ${roundQuestions} questions par manche · ${timerSeconds} s · ${MATCH_THEME_MODE_LABELS[themeMode].toLowerCase()}`}
+          {...COULEURS_DES_MODES.multi}
+          principal
+          enCours={pending}
+          onClick={lancer}
+        />
+        {error && <p className="text-xs" style={{ color: "var(--candy-lose-texte)" }}>{error}</p>}
+      </Affiche>
+
+      <Ajustements titre="Ajuster les Playoffs">
+        {tuileDuFormat}
+        <Tuile nom="Questions" valeur={roundQuestions} note="par manche">
+          <Crans value={roundQuestions} options={MATCH_ROUND_QUESTION_COUNTS} etiquette="Questions par manche" onChange={setRoundQuestions} />
+        </Tuile>
+        <Tuile nom="Temps" valeur={`${timerSeconds} s`} note="pour répondre">
+          <Crans value={timerSeconds} options={TIMER_OPTIONS} label={(v) => `${v} s`} etiquette="Temps par question" onChange={setTimerSeconds} />
+        </Tuile>
+        <Tuile nom="Bots" valeur={bots} note="déjà à la table">
+          <Crans value={bots} options={BOT_COUNTS} etiquette="Bots à la table" onChange={setBots} />
+        </Tuile>
+
+        {themesAvailable && (
+          <Tuile
+            nom="Les matières"
+            large
+            note={
+              themeMode === "all"
+                ? "Chaque manche mélange des questions de toutes les matières."
+                : themeMode === "random-per-round"
+                  ? "Chaque manche tire une seule matière au hasard, révélée au début de la manche — même toi, tu ne la sais pas d'avance."
+                  : "Une matière par manche, ou toutes, ou une au hasard. Chaque manche garde la sienne secrète jusqu'à ce qu'elle commence."
+            }
+          >
+            <Crans
+              value={themeMode}
+              options={[...MATCH_THEME_MODES]}
+              label={(v) => MATCH_THEME_MODE_LABELS[v]}
+              etiquette="Le programme"
+              onChange={setThemeMode}
+            />
+            {themeMode === "manual" && (
+              <div className="mt-3 space-y-1.5 text-left">
+                {Array.from({ length: maxRounds }, (_, i) => (
+                  <div key={i} className="flex items-center gap-2">
+                    <span className="w-20 shrink-0 text-xs text-muted-foreground">Manche {i + 1}</span>
+                    <span className="min-w-0 flex-1">
+                      <MatieresPicker
+                        themes={themes}
+                        sentinelles={[{ value: RANDOM_THEME, label: "🎲 Une matière au hasard" }]}
+                        value={(roundThemes[i] ?? ALL_THEMES) === ALL_THEMES ? null : roundThemes[i]}
+                        onChange={(v) => setRoundThemes((prev) => ({ ...prev, [i]: v ?? ALL_THEMES }))}
+                        etiquette={`Manche ${i + 1}`}
+                      />
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </Tuile>
+        )}
+      </Ajustements>
+    </>
   );
 }
 

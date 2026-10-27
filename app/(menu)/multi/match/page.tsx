@@ -1,31 +1,30 @@
 import { ViewTransition } from "react";
-import { MultiMatchCreatePanel, MultiMatchJoinPanel } from "@/components/multi/multi-match-create-join";
+import { MultiConfig } from "@/components/multi/multi-create-join";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { getSessionUsername } from "@/lib/auth/session";
+import { getDuelDb } from "@/lib/duel/db";
+import { figureDuCompte } from "@/lib/figure/compte";
 import { navTransition } from "@/lib/nav/transition";
 import { listQuizThemes } from "@/lib/quiz/queries";
 
+/**
+ * Les Playoffs par leur adresse directe : l'écran Multijoueur, ouvert sur un
+ * BO3. Il avait sa propre configuration, restée en arrière quand le format est
+ * monté sur `/multi` ; deux écrans pour un même réglage finissent par diverger.
+ */
 export default async function MultiMatchConfigPage() {
   const username = await getSessionUsername();
   if (!username) return null; // proxy.ts garantit déjà une session
 
-  const themes = isDemoUsername(username) ? [] : (await listQuizThemes()).filter((t) => t.slug.startsWith("cg-"));
+  const [themes, avatar] = await Promise.all([
+    isDemoUsername(username) ? [] : listQuizThemes().then((ts) => ts.filter((t) => t.slug.startsWith("cg-"))),
+    figureDuCompte(getDuelDb(), username),
+  ]);
 
   return (
     <ViewTransition {...navTransition}>
-      <div className="relative z-10 mx-auto w-full max-w-4xl px-10 py-10">
-        <div className="mb-8 flex flex-wrap items-baseline gap-x-6 gap-y-2">
-          <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-magic)" }}>
-            Playoffs à plusieurs
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Plusieurs manches, de deux à huit joueurs — le même roster du début à la fin.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4">
-          <MultiMatchCreatePanel themes={themes} />
-          <MultiMatchJoinPanel />
-        </div>
+      <div className="relative z-10 mx-auto w-full max-w-5xl px-6 pb-10 pt-20 sm:px-10">
+        <MultiConfig themes={themes} moi={{ joueur: username, avatar }} formatInitial={3} />
       </div>
     </ViewTransition>
   );

@@ -2,7 +2,6 @@ import { ViewTransition } from "react";
 import { RoyaleConfig } from "@/components/royale/royale-create-join";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { getSessionUsername } from "@/lib/auth/session";
-import { plafondDe } from "@/lib/multi/regles";
 import { navTransition } from "@/lib/nav/transition";
 import { listQuizThemes } from "@/lib/quiz/queries";
 
@@ -26,16 +25,7 @@ export default async function RoyaleConfigPage() {
 
   return (
     <ViewTransition {...navTransition}>
-      <div className="relative z-10 mx-auto w-full max-w-4xl px-10 py-10">
-        <div className="mb-8 flex flex-wrap items-baseline gap-x-6 gap-y-2">
-          <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-lose)" }}>
-            Battle Royale
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Jusqu&rsquo;à {plafondDe("royale")} à table. Une erreur coûte une vie, le silence aussi. Le dernier debout
-            gagne.
-          </p>
-        </div>
+      <div className="relative z-10 mx-auto w-full max-w-5xl px-6 pb-10 pt-20 sm:px-10">
         <RoyaleConfig themes={themes} />
       </div>
     </ViewTransition>
