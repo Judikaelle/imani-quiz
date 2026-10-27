@@ -54,7 +54,8 @@ export function MultiMatchCreatePanel({ themes, format }: { themes: ThemeWithCou
   const [roundQuestions, setRoundQuestions] = useState(5);
   const [timerSeconds, setTimerSeconds] = useState(15);
   const [bots, setBots] = useState(0);
-  const [themeMode, setThemeMode] = useState<MatchThemeMode>("random-per-round");
+  // Toutes les matières par défaut (Pierre, 27 octobre 2026) — voir MATCH_THEME_MODES.
+  const [themeMode, setThemeMode] = useState<MatchThemeMode>("all");
   // Indexé par manche, jamais retaillé quand maxRounds change : les entrées
   // au-delà sont ignorées, et repasser à un format plus long retrouve ce qui
   // avait déjà été choisi.
@@ -75,7 +76,7 @@ export function MultiMatchCreatePanel({ themes, format }: { themes: ThemeWithCou
           timerSeconds,
           bots,
           themeMode,
-          themes: Array.from({ length: maxRounds }, (_, i) => roundThemes[i] ?? RANDOM_THEME),
+          themes: Array.from({ length: maxRounds }, (_, i) => roundThemes[i] ?? ALL_THEMES),
         });
         if ("refus" in cree) {
           // Le quota des comptes de démonstration (lib/securite/quota.ts) :
@@ -164,9 +165,11 @@ export function MultiMatchCreatePanel({ themes, format }: { themes: ThemeWithCou
             </span>
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
-            {themeMode === "manual"
-              ? "Chaque manche garde son thème secret jusqu'à ce qu'elle commence — personne ne verra le programme à l'avance."
-              : "Tiré au hasard, révélé seulement au début de la manche — même toi, tu ne le sais pas d'avance."}
+            {themeMode === "all"
+              ? "Chaque manche mélange des questions de toutes les matières."
+              : themeMode === "random-per-round"
+                ? "Chaque manche tire une seule matière au hasard, révélée au début de la manche — même toi, tu ne la sais pas d'avance."
+                : "Une matière par manche, ou toutes, ou une au hasard. Chaque manche garde la sienne secrète jusqu'à ce qu'elle commence."}
           </p>
 
           {themeMode === "manual" && (
@@ -177,10 +180,8 @@ export function MultiMatchCreatePanel({ themes, format }: { themes: ThemeWithCou
                   <span className="min-w-0 flex-1">
                     <MatieresPicker
                       themes={themes}
-                      sentinelles={[{ value: RANDOM_THEME, label: "🎲 Aléatoire" }]}
-                      value={
-                        (roundThemes[i] ?? RANDOM_THEME) === ALL_THEMES ? null : (roundThemes[i] ?? RANDOM_THEME)
-                      }
+                      sentinelles={[{ value: RANDOM_THEME, label: "🎲 Une matière au hasard" }]}
+                      value={(roundThemes[i] ?? ALL_THEMES) === ALL_THEMES ? null : roundThemes[i]}
                       onChange={(v) => setRoundThemes((prev) => ({ ...prev, [i]: v ?? ALL_THEMES }))}
                       etiquette={`Manche ${i + 1}`}
                     />

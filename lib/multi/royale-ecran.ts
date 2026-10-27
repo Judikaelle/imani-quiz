@@ -208,7 +208,7 @@ export interface LigneDeGrilleRoyale {
   avatar: string | null;
   /** A fermé l'onglet : ni blessé ni éliminé, absent. */
   abandonne: boolean;
-  /** À zéro vie, mais toujours à table : figure grise, aucune animation. */
+  /** À zéro vie, mais toujours à table : figure grise, toujours vivante. */
   spectateur: boolean;
   /**
    * Vient de tomber à zéro sur CE tour : c'est elle qu'on met en scène.

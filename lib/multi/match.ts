@@ -75,9 +75,9 @@ export interface CreerPartieMatchOptions {
   roundQuestions: number;
   mode?: "qcm" | "libre";
   timerSeconds?: number;
-  /** Comment les thèmes sont décidés — défaut : un tirage différent par manche. */
+  /** Comment les matières sont décidées — défaut : toutes, à chaque manche. */
   themeMode?: MatchThemeMode;
-  /** Mode manuel seulement : un slug par manche, ou RANDOM_THEME pour laisser le hasard décider de celle-là. */
+  /** Mode manuel seulement : un slug par manche, RANDOM_THEME pour en tirer une, ALL_THEMES pour les mélanger toutes. */
   themes?: string[];
   /** Des bots à la table dès la création. */
   bots?: number;
@@ -96,7 +96,7 @@ export interface CreerPartieMatchOptions {
  * manche 1.
  */
 export async function creerPartieMatch(hote: string, options: CreerPartieMatchOptions) {
-  const { themeMode = "random-per-round" } = options;
+  const { themeMode = "all" } = options;
   // Bornés ici, et non seulement par les crans de l'écran — voir lib/duel/bornes.ts.
   const maxRounds = formatDeMatch(options.maxRounds);
   const roundQuestions = borner(options.roundQuestions, BORNES.questionsParManche);

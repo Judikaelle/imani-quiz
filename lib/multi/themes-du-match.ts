@@ -61,6 +61,8 @@ export async function resolveThemes(
   chosen: string[] | undefined,
   mode: "qcm" | "libre",
 ): Promise<(string | null)[]> {
+  // Toutes les matières : aucune manche n'a de thème, toutes piochent partout.
+  if (themeMode === "all") return Array.from({ length: maxRounds }, () => null);
   const slugs = await randomThemeSlugs(mode);
   const drawOne = () => (slugs.length ? slugs[Math.floor(Math.random() * slugs.length)] : null);
 

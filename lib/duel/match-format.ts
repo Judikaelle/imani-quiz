@@ -42,20 +42,27 @@ export function roundsToWin(maxRounds: number): number {
 }
 
 /**
- * Deux façons de fixer les thèmes des manches à la création, et non trois.
+ * Trois façons de fixer les matières des manches à la création.
  *
- * Dans les deux cas, le thème reste caché jusqu'au début de sa manche (voir
- * scoreMatchRounds) : même qui les a choisis ne les annonce pas à l'avance.
+ * « Toutes les matières » est la première et le défaut (Pierre, 27 octobre
+ * 2026) : chaque manche pioche dans tout le corpus. Le défaut était une
+ * matière tirée au hasard par manche, sous le nom d'« Aléatoire », et ce mot
+ * côtoyait « Toutes les matières » dans le choix manche par manche : on ne
+ * savait plus lequel mélangeait tout et lequel n'en gardait qu'une.
+ *
+ * Une matière tirée ou choisie reste cachée jusqu'au début de sa manche (voir
+ * scoreMatchRounds) : même qui l'a choisie ne l'annonce pas à l'avance.
  *
  * « Un seul thème, aléatoire » a été retiré : il tirait un thème imposé pour
  * tout le match, ce que personne ne choisissait — qui veut un thème unique le
  * choisit, et qui accepte le hasard le préfère renouvelé à chaque manche.
  */
-export const MATCH_THEME_MODES = ["random-per-round", "manual"] as const;
+export const MATCH_THEME_MODES = ["all", "random-per-round", "manual"] as const;
 export type MatchThemeMode = (typeof MATCH_THEME_MODES)[number];
 
 export const MATCH_THEME_MODE_LABELS: Record<MatchThemeMode, string> = {
-  "random-per-round": "Aléatoire par manche",
+  all: "Toutes les matières",
+  "random-per-round": "Une au hasard",
   manual: "Je choisis",
 };
 

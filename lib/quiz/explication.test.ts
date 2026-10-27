@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { detacherSource, explicationCourte, explicationSourcee } from "@/lib/quiz/explication";
+import { detacherSource, explicationCourte, explicationEnPhrases, explicationSourcee } from "@/lib/quiz/explication";
 
 describe("l'explication ramenée au projecteur", () => {
   it("coupe à la source", () => {
@@ -52,6 +52,40 @@ describe("l'explication ramenée au projecteur", () => {
     assert.equal(explicationCourte(null), "");
     assert.equal(explicationCourte(undefined), "");
     assert.equal(explicationCourte("   "), "");
+  });
+});
+
+/**
+ * Le « Le savais-tu ? » de la trappe de royale : deux lignes au plus, et
+ * jamais de « … » (Pierre, 27 octobre 2026). On garde des phrases entières, ou
+ * rien.
+ */
+describe("explicationEnPhrases — des phrases entières, jamais coupées", () => {
+  it("garde les premières phrases qui tiennent, et s'arrête avant celle qui déborde", () => {
+    const texte = "Saturne compte 274 lunes. On en découvre encore chaque année. La plus grande, Titan, a une atmosphère épaisse.";
+    assert.equal(explicationEnPhrases(texte, 70), "Saturne compte 274 lunes. On en découvre encore chaque année.");
+    assert.equal(explicationEnPhrases(texte, 30), "Saturne compte 274 lunes.");
+  });
+
+  it("ne coupe pas après une initiale ni après « av. J.-C. »", () => {
+    assert.equal(explicationEnPhrases("J. R. R. Tolkien enseignait à Oxford. Il écrivait la nuit.", 40), "J. R. R. Tolkien enseignait à Oxford.");
+    assert.equal(explicationEnPhrases("Jouée en 431 av. J.-C. Elle fit scandale à Athènes. Euripide perdit le concours.", 55), "Jouée en 431 av. J.-C. Elle fit scandale à Athènes.");
+  });
+
+  it("prend ce que dit la première phrase avant son point-virgule quand elle est trop longue", () => {
+    const texte = "Son fond descend à environ 1 470 mètres ; il s'étire sur 675 km, ce qui en fait le plus long lac d'eau douce du monde.";
+    assert.equal(explicationEnPhrases(texte, 60), "Son fond descend à environ 1 470 mètres.");
+  });
+
+  it("rend rien plutôt qu'une phrase coupée", () => {
+    const texte = "Le cloisonnisme, mis au point par Anquetin et Bernard à Paris en 1887, cerne de traits sombres de larges aplats de couleur.";
+    assert.equal(explicationEnPhrases(texte, 60), "");
+    assert.ok(!explicationEnPhrases(`${"mot ".repeat(80)}fin.`, 40).endsWith("…"));
+  });
+
+  it("sans sa source, comme partout", () => {
+    assert.equal(explicationEnPhrases("Saturne compte 274 lunes.\n\nSource : https://fr.wikipedia.org/wiki/Saturne", 100), "Saturne compte 274 lunes.");
+    assert.equal(explicationEnPhrases(null, 100), "");
   });
 });
 

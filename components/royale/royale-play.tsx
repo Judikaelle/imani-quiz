@@ -25,6 +25,7 @@ import { useFinDeChargement } from "@/components/ui/attente";
 import { LoadingScreen } from "@/components/ui/loading-screen";
 import { FigureDuJoueur } from "@/components/figure/figure";
 import { playerName } from "@/lib/duel/display";
+import { estBot } from "@/lib/multi/bots";
 import type { PlayableQuestion } from "@/lib/duel/etat";
 import { lectureDe } from "@/lib/duel/lecture";
 import type { EtatDePartie } from "@/lib/multi/etat";
@@ -404,8 +405,10 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
         : `Tu perds une vie. Il t'en reste ${table.mesVies}.`;
 
 
+  // `data-clavier-fleches` : la royale se joue au clavier — flèches, Entrée,
+  // Retour (lib/gamepad/clavier.ts, Pierre, 27 octobre 2026).
   const enveloppe = (couches: Couche[]) => (
-    <div className="relative z-10">
+    <div className="relative z-10" data-clavier-fleches="">
       <MusiqueDuDuel auMenu={ecran.quoi === "salon"} />
       <BandeauHorsLigne visible={horsLigne} panneServeur={panneServeur} />
       <p role="status" aria-live="polite" className="sr-only">
@@ -421,6 +424,29 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
     </div>
   );
 
+  /**
+   * L'ÉCRAN DE JEU : les colonnes, et au milieu la question ou la trappe.
+   *
+   * UNE SEULE COUCHE POUR LES DEUX, SOUS LA MÊME CLÉ, et c'est ce qui garde les
+   * colonnes en place : seul le bloc du milieu change de clé, donc seul lui se
+   * remonte (Pierre, 27 octobre 2026). Chaque écran posait ses propres
+   * colonnes : à chaque question, cinquante figures se démontaient puis
+   * rejouaient leur cascade d'arrivée. La trappe se joue désormais sur ces
+   * colonnes-ci (`[data-scene-de-jeu]`, trappe-de-royale.tsx).
+   */
+  const sceneDeJeu = (figuresDuJeu: FigureDeRoyale[], palierDuJeu: PalierDeRoyale, cleDuCentre: string, centre: ReactNode): Couche => ({
+    cle: "jeu",
+    contenu: (
+      <div data-scene-de-jeu="" className="relative">
+        <ColonnesDeRoyale figures={figuresDuJeu} monUsername={username} palier={palierDuJeu}>
+          <div key={cleDuCentre} data-centre={cleDuCentre}>
+            {centre}
+          </div>
+        </ColonnesDeRoyale>
+      </div>
+    ),
+  });
+
   /** Une question à l'écran — vivante, ou figée sous le passage. */
   const sceneDeQuestion = (d: {
     question: PlayableQuestion | null;
@@ -431,81 +457,79 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
     enLice: number;
     mesVies: number;
     elapsedMs: number;
-  }): Couche => ({
-    cle: `q-${d.index}`,
-    contenu: (
-      <ColonnesDeRoyale figures={d.figures} monUsername={username} palier={d.palier}>
-        <TourDeQuestion
-          question={d.question}
-          mode={etat?.mode ?? "qcm"}
-          timerSeconds={d.timerSeconds}
-          elapsedMs={d.elapsedMs}
-          horlogeConnue={ancreMs !== null}
-          currentIndex={d.index}
-          /* Pas de `totalQuestions` : le tampon rallonge la liste en cours de
-             partie, un « 4/50 » ferait reculer la barre sous les yeux du
-             joueur. La jauge du mode est le `statut` ci-dessous. */
-          myAnswered={false}
-          myStaked={false}
-          autresEngages={false}
-          /* PAS DE `.then(poll)` ICI, et c'est la moitié du trafic du mode : un
-             relevé après chaque réponse, c'est cinquante requêtes de plus par
-             question — exactement ce que les charnières viennent supprimer.
-             MAIS LA PROMESSE DOIT CONTINUER DE REJETER : `TourDeQuestion`
-             retire la tuile peinte sur un rejet, et sans ça l'écran
-             affirmerait une réponse que le serveur n'a pas reçue — dans ce mode,
-             une vie. C'est pour ça que l'action est rendue TELLE QUELLE, sans
-             `.catch` : le seul `catch` est celui de `TourDeQuestion`. */
-          repondre={(questionId, label, atMs, entree) => repondreMultiAction(partieId, questionId, label, atMs, entree)}
-          /* Jamais appelée : `sansCertitude` retire le panneau qui la
-             déclenche, et la royale ne mise pas de certitude. */
-          miser={() => {}}
-          playFx={playFx}
-          contexte="Battle Royale"
-          signalement={{ mode: "royale", partieId }}
-          attente=""
-          sansCertitude
-          /* Les propositions se ferment un souffle AVANT l'échéance. Le serveur
-             ne tolère que cent millisecondes de retard (TOLERANCE_D_ARRIVEE_MS)
-             et refuse tout écoulé au-delà : un clic parti à l'heure mais
-             arrivé plus tard coûterait une vie. La constante est celle de la
-             charnière, et c'est l'écran qui la connaît — `lib/duel/tour.ts`
-             reste générique. */
-          margeDeFermetureMs={MARGE_DE_CHARNIERE_MS}
-          /* Plus de vie : on regarde, on ne répond plus. Le serveur refusait
-             déjà la réponse (`repondreMulti`), mais en silence — la tuile se
-             peignait, et rien ne disait qu'elle ne comptait pas. */
-          horsJeu={d.mesVies <= 0}
-          surOrdreDesChoix={(questionId, ordreMontre) => {
-            ordres.current.set(questionId, ordreMontre);
-          }}
-          statut={<JaugeDeRoyale enLice={d.enLice} mesVies={d.mesVies} />}
-        />
-      </ColonnesDeRoyale>
-    ),
-  });
+  }): Couche =>
+    sceneDeJeu(
+      d.figures,
+      d.palier,
+      `q-${d.index}`,
+      <TourDeQuestion
+        question={d.question}
+        mode={etat?.mode ?? "qcm"}
+        timerSeconds={d.timerSeconds}
+        elapsedMs={d.elapsedMs}
+        horlogeConnue={ancreMs !== null}
+        currentIndex={d.index}
+        /* Pas de `totalQuestions` : le tampon rallonge la liste en cours de
+           partie, un « 4/50 » ferait reculer la barre sous les yeux du
+           joueur. La jauge du mode est le `statut` ci-dessous. */
+        myAnswered={false}
+        myStaked={false}
+        autresEngages={false}
+        /* PAS DE `.then(poll)` ICI, et c'est la moitié du trafic du mode : un
+           relevé après chaque réponse, c'est cinquante requêtes de plus par
+           question — exactement ce que les charnières viennent supprimer.
+           MAIS LA PROMESSE DOIT CONTINUER DE REJETER : `TourDeQuestion`
+           retire la tuile peinte sur un rejet, et sans ça l'écran
+           affirmerait une réponse que le serveur n'a pas reçue — dans ce mode,
+           une vie. C'est pour ça que l'action est rendue TELLE QUELLE, sans
+           `.catch` : le seul `catch` est celui de `TourDeQuestion`. */
+        repondre={(questionId, label, atMs, entree) => repondreMultiAction(partieId, questionId, label, atMs, entree)}
+        /* Jamais appelée : `sansCertitude` retire le panneau qui la
+           déclenche, et la royale ne mise pas de certitude. */
+        miser={() => {}}
+        playFx={playFx}
+        contexte="Battle Royale"
+        signalement={{ mode: "royale", partieId }}
+        attente=""
+        sansCertitude
+        /* Les propositions se ferment un souffle AVANT l'échéance. Le serveur
+           ne tolère que cent millisecondes de retard (TOLERANCE_D_ARRIVEE_MS)
+           et refuse tout écoulé au-delà : un clic parti à l'heure mais
+           arrivé plus tard coûterait une vie. La constante est celle de la
+           charnière, et c'est l'écran qui la connaît — `lib/duel/tour.ts`
+           reste générique. */
+        margeDeFermetureMs={MARGE_DE_CHARNIERE_MS}
+        /* Plus de vie : on regarde, on ne répond plus. Le serveur refusait
+           déjà la réponse (`repondreMulti`), mais en silence — la tuile se
+           peignait, et rien ne disait qu'elle ne comptait pas. */
+        horsJeu={d.mesVies <= 0}
+        surOrdreDesChoix={(questionId, ordreMontre) => {
+          ordres.current.set(questionId, ordreMontre);
+        }}
+        statut={<JaugeDeRoyale enLice={d.enLice} mesVies={d.mesVies} />}
+      />,
+    );
 
   /*
-   * LA RÉPONSE SUR L'ÉCRAN DE LA QUESTION. La trappe pose les mêmes colonnes,
-   * à la même forme (`palier` de la question jouée), la même carte et les
-   * mêmes propositions, et joue dessus : c'est la demande de Pierre du
+   * LA RÉPONSE SUR L'ÉCRAN DE LA QUESTION. La trappe joue sur les mêmes
+   * colonnes, à la même forme (`palier` de la question jouée), et pose la même
+   * carte et les mêmes propositions : c'est la demande de Pierre du
    * 10 octobre 2026 — même dessin, même taille. Les figures sont celles
    * d'AVANT le tour, comme à la question ; la trappe montre elle-même qui perd
    * une vie et qui tombe.
    */
-  const sceneDeRevelation = (r: ResolutionDeTour): Couche => ({
-    cle: `rev-${r.tour}`,
-    contenu: (
+  const sceneDeRevelation = (r: ResolutionDeTour): Couche =>
+    sceneDeJeu(
+      entreeEnMain?.gel?.figures ?? figuresAvant,
+      entreeEnMain?.gel?.palier ?? palierDeRoyale(r.sorts.filter((sort) => !sort.abandonne).length),
+      `rev-${r.tour}`,
       <TrappeDeRoyale
         resolution={r}
         monUsername={username}
         ordreAffiche={entreeEnMain?.ordre ?? null}
         departDansMs={revelationDansMs}
-        figures={entreeEnMain?.gel?.figures ?? figuresAvant}
-        palier={entreeEnMain?.gel?.palier ?? palierDeRoyale(r.sorts.filter((sort) => !sort.abandonne).length)}
-      />
-    ),
-  });
+      />,
+    );
 
   /** L'écran du moment, selon ce que le serveur a dit et où en est l'horloge. */
   const sceneCourante = (): Couche => {
@@ -768,7 +792,7 @@ function FinDeRoyale({
         {vainqueurs.map((u, i) => (
           <div key={u} className="duel-rise flex w-28 flex-col items-center gap-2" style={{ animationDelay: `${i * 150}ms` }}>
             <span className="text-6xl leading-none">
-              <FigureDuJoueur avatar={avatarDe(u)} joueur={u} className="block size-[1.2em]" />
+              <FigureDuJoueur avatar={avatarDe(u)} joueur={u} className="block size-[1.2em]" vivante />
             </span>
             <span className="w-full truncate text-center text-sm font-black">{playerName(u)}</span>
             <span className="text-2xl leading-none" aria-hidden="true">
@@ -792,16 +816,19 @@ function FinDeRoyale({
               key={l.username}
               data-classement={l.username}
               className="border-t-2 border-accent"
+              data-ami={l.username !== username && !estBot(l.username) ? "" : undefined}
               style={
                 l.username === username
                   ? { background: "color-mix(in srgb, var(--candy-gold) 14%, transparent)" }
-                  : undefined
+                  : !estBot(l.username)
+                    ? { background: "color-mix(in srgb, var(--candy-p1) 12%, transparent)" }
+                    : undefined
               }
             >
               <td className="px-4 py-2.5 font-mono font-black">{l.rang}</td>
               <td className="px-4 py-2.5 font-bold">
                 <span className="mr-2">
-                  <FigureDuJoueur avatar={avatarDe(l.username)} joueur={l.username} className="inline-block size-[1.2em] align-[-0.25em]" />
+                  <FigureDuJoueur avatar={avatarDe(l.username)} joueur={l.username} className="inline-block size-[1.2em] align-[-0.25em]" vivante />
                 </span>
                 {playerName(l.username)}
               </td>
