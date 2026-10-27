@@ -1,16 +1,17 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { reducedMotion } from "@/components/quiz/use-count-up";
 import { AstuceEnValeur } from "@/components/quiz/astuce-en-valeur";
 import { ExplicationSaillante } from "@/components/quiz/explication-saillante";
 import { FigureDuJoueur } from "@/components/figure/figure";
-import { ColonnesDeRoyale } from "@/components/royale/colonnes-de-royale";
 import { JaugeDeRoyale } from "@/components/royale/jauge-de-royale";
 import { figureDe } from "@/lib/figure/figure";
+import { playerName } from "@/lib/duel/display";
+import { estBot } from "@/lib/multi/bots";
 import { tailleDEnonce, tailleDeProposition } from "@/lib/quiz/typo";
 import type { ResolutionDeTour } from "@/lib/multi/resolution";
-import type { FigureDeRoyale, PalierDeRoyale } from "@/lib/multi/royale-ecran";
 import {
   type Ancre,
   ANNONCE_MS,
@@ -96,13 +97,35 @@ import {
  * `prefers-reduced-motion`, la scène arrive arrêtée sur le verdict et le mot
  * de la fin, lisible, sans traînées ni bousculade.
  */
+/**
+ * Le « Le savais-tu ? » en deux lignes au plus (Pierre, 27 octobre 2026).
+ *
+ * Le serveur n'envoie que des phrases entières qui tiennent à peu près
+ * (`INFO_MAX_CARACTERES`) ; ce qui se lit vraiment dépend de la largeur de
+ * l'écran. On mesure donc : le texte se resserre d'un demi-pixel à la fois
+ * jusqu'à tenir, sans descendre sous 0,85 rem. S'il ne tient toujours pas — un
+ * téléphone —, la bulle se tait plutôt que de déborder ou de finir en « … ».
+ */
+function tenirEnDeuxLignes(p: HTMLElement): boolean {
+  p.style.fontSize = "";
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  let taille = parseFloat(getComputedStyle(p).fontSize) || rem;
+  const lignes = () => {
+    const interligne = parseFloat(getComputedStyle(p).lineHeight) || taille * 1.3;
+    return Math.round(p.getBoundingClientRect().height / interligne);
+  };
+  while (lignes() > 2 && taille - 0.5 >= 0.85 * rem) {
+    taille -= 0.5;
+    p.style.fontSize = `${taille}px`;
+  }
+  return lignes() <= 2;
+}
+
 export function TrappeDeRoyale({
   resolution,
   monUsername,
   ordreAffiche,
   departDansMs = 0,
-  figures,
-  palier,
 }: {
   resolution: ResolutionDeTour;
   monUsername: string;
@@ -110,10 +133,15 @@ export function TrappeDeRoyale({
   ordreAffiche: readonly string[] | null;
   /** Dans combien de temps la scène part ; négatif, elle est déjà en route. */
   departDansMs?: number;
-  /** Les figures des colonnes, telles que la question les montrait : d'avant le tour. */
-  figures: FigureDeRoyale[];
-  palier: PalierDeRoyale;
 }) {
+  /** L'information ne tient pas en deux lignes sur cet écran : elle se tait (`tenirEnDeuxLignes`). */
+  const [infoEnTrop, setInfoEnTrop] = useState(false);
+  const mot = useMemo(() => {
+    const m = resolution.motDeLaFin;
+    if (!m || !infoEnTrop) return m;
+    return m.astuce ? { info: null, astuce: m.astuce } : null;
+  }, [resolution.motDeLaFin, infoEnTrop]);
+
   const entree = useMemo((): EntreeDeTrappe => {
     const toutes = resolution.propositions.length > 0 ? resolution.propositions : [resolution.solution];
     // L'ordre de la question telle que CET écran l'a montrée : la grille qu'on
@@ -128,9 +156,9 @@ export function TrappeDeRoyale({
       sorts: resolution.sorts,
       ordre: resolution.ordre,
       monUsername,
-      mot: resolution.motDeLaFin,
+      mot,
     };
-  }, [resolution, monUsername, ordreAffiche]);
+  }, [resolution, monUsername, ordreAffiche, mot]);
 
   const capacite = capaciteDeTrappe(entree);
   const enScene = useMemo(() => {
@@ -139,7 +167,31 @@ export function TrappeDeRoyale({
   }, [entree]);
   const monSort = resolution.sorts.find((s) => s.username === monUsername);
 
-  const racine = useRef<HTMLDivElement>(null);
+  /** La carte et les propositions, au centre de l'écran de jeu. */
+  const centre = useRef<HTMLDivElement>(null);
+  /**
+   * L'ÉCRAN DE JEU, QUI N'EST PAS À ELLE : celui de la question, colonnes
+   * comprises (`[data-scene-de-jeu]`, royale-play.tsx).
+   *
+   * La trappe posait ses propres colonnes, et l'écran de la question les
+   * siennes : à chaque passage, les cinquante figures se démontaient et se
+   * remontaient — la cascade d'arrivée rejouée à chaque question, les figures
+   * qui reprenaient leur souffle au même instant. Pierre voulait que seul le
+   * bloc du milieu change (27 octobre 2026). Les colonnes restent donc en
+   * place d'une question à l'autre, et la trappe s'y joue : elle mesure la
+   * scène, la marque (`trappe-scene`) le temps de sa présence, et y pose son
+   * calque par un portail. En partant, elle rend la scène comme elle l'a
+   * trouvée (`rendreLaScene`).
+   */
+  const [scene, setScene] = useState<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    const el = centre.current?.closest<HTMLElement>("[data-scene-de-jeu]") ?? null;
+    setScene(el);
+    if (!el) return;
+    el.classList.add("trappe-scene");
+    el.setAttribute("data-trappe-scene", "");
+    return () => rendreLaScene(el);
+  }, []);
   const [geometrie, setGeometrie] = useState<GeometrieDeTrappe | null>(null);
   const plan = useMemo(() => (geometrie ? planDeTrappe(entree, geometrie) : null), [entree, geometrie]);
 
@@ -160,14 +212,21 @@ export function TrappeDeRoyale({
   // MESURER, puis remesurer quand l'écran change de taille. Avant la première
   // peinture : la scène est encore sous le passage, et rien ne doit sauter.
   useLayoutEffect(() => {
-    const el = racine.current;
+    const el = scene;
     if (!el) return;
     let image = 0;
+    // La bulle de l'information se mesure avec le reste : c'est la largeur de
+    // l'écran qui décide si elle tient en deux lignes.
+    const toutMesurer = () => {
+      setGeometrie(mesurer(el, capaciteRef.current));
+      const p = el.querySelector<HTMLElement>('[data-trappe-bulle-mot="info"] p');
+      if (p && !tenirEnDeuxLignes(p)) setInfoEnTrop(true);
+    };
     const remesurer = () => {
       cancelAnimationFrame(image);
-      image = requestAnimationFrame(() => setGeometrie(mesurer(el, capaciteRef.current)));
+      image = requestAnimationFrame(toutMesurer);
     };
-    setGeometrie(mesurer(el, capaciteRef.current));
+    toutMesurer();
     const observateur = new ResizeObserver(remesurer);
     observateur.observe(el);
     document.fonts?.ready.then(remesurer).catch(() => {});
@@ -175,10 +234,10 @@ export function TrappeDeRoyale({
       observateur.disconnect();
       cancelAnimationFrame(image);
     };
-  }, []);
+  }, [scene]);
 
   useEffect(() => {
-    const el = racine.current;
+    const el = scene;
     if (!el || !plan) return;
     const reduit = reducedMotion();
     // La bousculade, calculée une fois pour toute la scène — pas sous
@@ -210,150 +269,172 @@ export function TrappeDeRoyale({
     };
     image = requestAnimationFrame(boucle);
     return () => cancelAnimationFrame(image);
-  }, [plan, mesViesAvant]);
+  }, [plan, mesViesAvant, scene]);
 
   const solution = resolution.solution;
   const enonce = resolution.enonce;
 
   return (
-    <div ref={racine} data-royale-revelation="" data-trappe-scene="" className="trappe-scene relative">
-      <ColonnesDeRoyale figures={figures} monUsername={monUsername} palier={palier}>
-        {/* Les classes de `TourDeQuestion`, une à une : la réponse a le dessin
-            et la taille de la question. */}
-        <div className="mx-auto w-full max-w-5xl px-10 pb-12 pt-[max(5vh,4.5rem)]">
-          <div className="mb-4 flex items-center justify-between gap-4 text-sm text-muted-foreground">
-            <span className="flex items-center gap-2.5">
-              <span>Question {resolution.tour + 1}</span>
-              {/* Là où la question porte son drapeau : l'étape de la scène. */}
-              <span className="trappe-etape" data-titre-revelation="suspense" data-etape="rejeu">
-                Qui a choisi quoi ?
-              </span>
+    <>
+      {/* Les classes de `TourDeQuestion`, une à une : la réponse a le dessin
+          et la taille de la question. */}
+      <div ref={centre} data-royale-revelation="" className="mx-auto w-full max-w-5xl px-10 pb-12 pt-[max(5vh,4.5rem)]">
+        <div className="mb-4 flex items-center justify-between gap-4 text-sm text-muted-foreground">
+          <span className="flex items-center gap-2.5">
+            <span>Question {resolution.tour + 1}</span>
+            {/* Là où la question porte son drapeau : l'étape de la scène. */}
+            <span className="trappe-etape" data-titre-revelation="suspense" data-etape="rejeu">
+              Qui a choisi quoi ?
             </span>
-            <JaugeDeRoyale enLice={enLiceAvant} mesVies={jauge.mesVies} texte={jauge.texte} />
-          </div>
-          {/* Le chrono, rejoué avec la question : plein au départ, vide à la
-              fin du rejeu. */}
-          <div className="relative mb-4">
-            <div
-              aria-hidden="true"
-              className="h-4 w-full overflow-hidden rounded-full border-[3px] border-foreground/15"
-              style={{ background: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
-            >
-              <div data-trappe-chrono="" className="h-full rounded-full" style={{ width: "100%", background: "var(--candy-p1)" }} />
-            </div>
-          </div>
-          <div className="candy-card mb-5 px-8 py-7">
-            {resolution.image && (
-              // eslint-disable-next-line @next/next/no-img-element -- remote illustration (Wikimedia), not an optimizable local asset
-              <img
-                src={resolution.image}
-                alt=""
-                className="mb-3 max-h-48 w-auto rounded-xl border-[3px] border-foreground/15 object-contain"
-              />
-            )}
-            <p className={`break-words font-extrabold leading-snug ${tailleDEnonce(enonce)}`}>{enonce}</p>
-          </div>
-
-          <div className="relative mb-5 grid gap-3 sm:grid-cols-2" data-trappe-grille="">
-            {entree.propositions.map((label, i) => (
-              <div
-                key={label}
-                className={`trappe-dalle candy-btn flex w-full flex-col break-words bg-card px-6 pb-4 pt-5 text-left ${tailleDeProposition(label)}`}
-                data-trappe-dalle={i}
-                data-proposition-revelee={label}
-                data-juste={label === solution ? "" : undefined}
-                data-mien={monSort?.choix === label ? "" : undefined}
-              >
-                <span className="trappe-dalle__texte">{label}</span>
-                {/* Ce qu'il en reste une fois la trappe ouverte : le fond sombre, et son libellé. */}
-                <span className="trappe-dalle__trou" aria-hidden="true">
-                  {label}
-                </span>
-                <div className="trappe-plancher" data-trappe-plancher={i} aria-hidden="true">
-                  <div className="trappe-trou" />
-                  <div className="trappe-vantail trappe-vantail--g" />
-                  <div className="trappe-vantail trappe-vantail--d" />
-                  <span className="trappe-clac candy-title">Clac !</span>
-                </div>
-              </div>
-            ))}
-            {/* Le milieu des propositions : là où l'orateur vient parler. */}
-            <span className="trappe-tribune" data-trappe-tribune="" aria-hidden="true" />
-            <span className="trappe-annonce" aria-hidden="true">
-              Et la bonne réponse est…
-            </span>
-          </div>
-          <span className="sr-only">La bonne réponse est {solution}.</span>
-          {resolution.motDeLaFin?.info && <span className="sr-only">Le savais-tu ? {resolution.motDeLaFin.info}</span>}
-          {resolution.motDeLaFin?.astuce && <span className="sr-only">Pour s&apos;en souvenir : {resolution.motDeLaFin.astuce}</span>}
+          </span>
+          <JaugeDeRoyale enLice={enLiceAvant} mesVies={jauge.mesVies} texte={jauge.texte} />
         </div>
-      </ColonnesDeRoyale>
+        {/* Le chrono, rejoué avec la question : plein au départ, vide à la
+            fin du rejeu. */}
+        <div className="relative mb-4">
+          <div
+            aria-hidden="true"
+            className="h-4 w-full overflow-hidden rounded-full border-[3px] border-foreground/15"
+            style={{ background: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
+          >
+            <div data-trappe-chrono="" className="h-full rounded-full" style={{ width: "100%", background: "var(--candy-p1)" }} />
+          </div>
+        </div>
+        <div className="candy-card mb-5 px-8 py-7">
+          {resolution.image && (
+            // eslint-disable-next-line @next/next/no-img-element -- remote illustration (Wikimedia), not an optimizable local asset
+            <img
+              src={resolution.image}
+              alt=""
+              className="mb-3 max-h-48 w-auto rounded-xl border-[3px] border-foreground/15 object-contain"
+            />
+          )}
+          <p className={`break-words font-extrabold leading-snug ${tailleDEnonce(enonce)}`}>{enonce}</p>
+        </div>
+
+        <div className="relative mb-5 grid gap-3 sm:grid-cols-2" data-trappe-grille="">
+          {entree.propositions.map((label, i) => (
+            <div
+              key={label}
+              className={`trappe-dalle candy-btn flex w-full flex-col break-words bg-card px-6 pb-4 pt-5 text-left ${tailleDeProposition(label)}`}
+              data-trappe-dalle={i}
+              data-proposition-revelee={label}
+              data-juste={label === solution ? "" : undefined}
+              data-mien={monSort?.choix === label ? "" : undefined}
+            >
+              <span className="trappe-dalle__texte">{label}</span>
+              {/* Ce qu'il en reste une fois la trappe ouverte : le fond sombre, et son libellé. */}
+              <span className="trappe-dalle__trou" aria-hidden="true">
+                {label}
+              </span>
+              <div className="trappe-plancher" data-trappe-plancher={i} aria-hidden="true">
+                <div className="trappe-trou" />
+                <div className="trappe-vantail trappe-vantail--g" />
+                <div className="trappe-vantail trappe-vantail--d" />
+                <span className="trappe-clac candy-title">Clac !</span>
+              </div>
+            </div>
+          ))}
+          {/* Le milieu des propositions : là où l'orateur vient parler. */}
+          <span className="trappe-tribune" data-trappe-tribune="" aria-hidden="true" />
+          <span className="trappe-annonce" aria-hidden="true">
+            Et la bonne réponse est…
+          </span>
+        </div>
+        <span className="sr-only">La bonne réponse est {solution}.</span>
+        {mot?.info && <span className="sr-only">Le savais-tu ? {mot.info}</span>}
+        {mot?.astuce && <span className="sr-only">Pour s&apos;en souvenir : {mot.astuce}</span>}
+      </div>
 
       {/* Par-dessus tout l'écran, colonnes comprises : les figures en sortent
-          et y reviennent. */}
-      <div className="trappe-calque" aria-hidden="true">
-        <canvas className="trappe-trainees" data-trappe-trainees="" />
-        {plan?.moments
-          .filter((m) => m.genre === "panne")
-          .map((m) => (
-            <div key={m.cle} className="trappe-panne" data-moment={m.cle} />
-          ))}
-        {enScene.map((s) => (
-          <div
-            key={s.username}
-            className="trappe-boule"
-            data-trappe-boule={s.username}
-            data-moi={s.username === monUsername ? "" : undefined}
-            data-manette={s.trajet.at(-1)?.entree === "manette" ? "" : undefined}
-            style={{ opacity: 0 }}
-          >
-            <span className="trappe-boule__onde" />
-            <FigureDuJoueur avatar={s.avatar} joueur={s.username} className="trappe-boule__figure" />
-            <span className="trappe-boule__sueur" />
-            <span className="trappe-boule__etoiles">
-              <i />
-              <i />
-              <i />
-            </span>
-            {s.username === monUsername && <span className="trappe-boule__toi">toi</span>}
-          </div>
-        ))}
-        {plan?.moments
-          .filter((m) => m.genre !== "panne")
-          .map((m) => (
-            <MomentDeLaScene key={m.cle} moment={m} slogan={sloganDe(resolution.questionId)} />
-          ))}
-        {plan?.bulles.map((b, i) => (
-          <span key={i} className="trappe-bulle" data-trappe-bulle={i}>
-            {b.texte}
-          </span>
-        ))}
-        <div className="trappe-voile" data-trappe-voile="" />
-        {/* LE MOT DE LA FIN, AU-DESSUS DE QUI PARLE, au milieu de l'écran
-            assombri (Pierre, 11 octobre 2026) : l'information d'abord, puis
-            l'astuce à sa place — deux bulles, pas un texte qui s'allonge. */}
-        {resolution.motDeLaFin?.info && (
-          <div className="trappe-mot__bulle" data-trappe-bulle-mot="info">
-            <small>Le savais-tu ?</small>
-            {/* Les mots qui portent le fait, en gras — comme dans
-                l'Entraînement et « Mes erreurs » : la bulle se lit d'un coup
-                d'œil, au milieu d'une scène qui bouge. */}
-            <p>
-              <ExplicationSaillante texte={resolution.motDeLaFin.info} />
-            </p>
-          </div>
+          et y reviennent. Dans la scène et non au centre, d'où le portail. */}
+      {scene &&
+        createPortal(
+          <div className="trappe-calque" aria-hidden="true">
+            <canvas className="trappe-trainees" data-trappe-trainees="" />
+            {plan?.moments
+              .filter((m) => m.genre === "panne")
+              .map((m) => (
+                <div key={m.cle} className="trappe-panne" data-moment={m.cle} />
+              ))}
+            {enScene.map((s) => (
+              <div
+                key={s.username}
+                className="trappe-boule"
+                data-trappe-boule={s.username}
+                data-moi={s.username === monUsername ? "" : undefined}
+                data-ami={s.username !== monUsername && !estBot(s.username) ? "" : undefined}
+                data-manette={s.trajet.at(-1)?.entree === "manette" ? "" : undefined}
+                style={{ opacity: 0 }}
+              >
+                <span className="trappe-boule__onde" />
+                <FigureDuJoueur avatar={s.avatar} joueur={s.username} className="trappe-boule__figure" vivante />
+                <span className="trappe-boule__sueur" />
+                <span className="trappe-boule__etoiles">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                {s.username === monUsername ? (
+                  <span className="trappe-boule__toi">toi</span>
+                ) : (
+                  !estBot(s.username) && <span className="trappe-boule__toi">{playerName(s.username)}</span>
+                )}
+              </div>
+            ))}
+            {plan?.moments
+              .filter((m) => m.genre !== "panne")
+              .map((m) => (
+                <MomentDeLaScene key={m.cle} moment={m} slogan={sloganDe(resolution.questionId)} />
+              ))}
+            {plan?.bulles.map((b, i) => (
+              <span key={i} className="trappe-bulle" data-trappe-bulle={i}>
+                {b.texte}
+              </span>
+            ))}
+            <div className="trappe-voile" data-trappe-voile="" />
+            {/* LE MOT DE LA FIN, AU-DESSUS DE QUI PARLE, au milieu de l'écran
+                assombri (Pierre, 11 octobre 2026) : l'information d'abord, puis
+                l'astuce à sa place — deux bulles, pas un texte qui s'allonge. */}
+            {mot?.info && (
+              <div className="trappe-mot__bulle" data-trappe-bulle-mot="info">
+                <small>Le savais-tu ?</small>
+                {/* Les mots qui portent le fait, en gras — comme dans
+                    l'Entraînement et « Mes erreurs » : la bulle se lit d'un coup
+                    d'œil, au milieu d'une scène qui bouge. */}
+                <p>
+                  <ExplicationSaillante texte={mot.info} />
+                </p>
+              </div>
+            )}
+            {mot?.astuce && (
+              <div className="trappe-mot__bulle" data-trappe-bulle-mot="astuce">
+                <small>Pour s&apos;en souvenir</small>
+                <p>
+                  <AstuceEnValeur texte={mot.astuce} />
+                </p>
+              </div>
+            )}
+          </div>,
+          scene,
         )}
-        {resolution.motDeLaFin?.astuce && (
-          <div className="trappe-mot__bulle" data-trappe-bulle-mot="astuce">
-            <small>Pour s&apos;en souvenir</small>
-            <p>
-              <AstuceEnValeur texte={resolution.motDeLaFin.astuce} />
-            </p>
-          </div>
-        )}
-      </div>
-    </div>
+    </>
   );
+}
+
+/**
+ * Ce que la trappe a écrit sur la scène de jeu, effacé à son départ : la
+ * marque, la secousse, le diamètre des figures, l'état des tuiles et des
+ * cœurs. Les colonnes restent à l'écran pour la question suivante
+ * (royale-play.tsx) et redeviennent celles de React.
+ */
+function rendreLaScene(scene: HTMLElement): void {
+  scene.classList.remove("trappe-scene");
+  scene.removeAttribute("data-trappe-scene");
+  scene.removeAttribute("data-secousse");
+  scene.style.removeProperty("--trappe-d");
+  for (const tuile of scene.querySelectorAll("[data-trappe-tuile]")) tuile.removeAttribute("data-trappe-tuile");
+  for (const coeur of scene.querySelectorAll("[data-coeur][data-vide]")) coeur.removeAttribute("data-vide");
 }
 
 const SLOGANS = [
@@ -387,14 +468,6 @@ function MomentDeLaScene({ moment: m, slogan }: { moment: Moment; slogan: string
           <small>Publicité</small>
           <b className="candy-title">Tricky Cola</b>
           <span>{slogan}</span>
-        </div>
-      );
-    case "enveloppe":
-      return (
-        <div className="trappe-enveloppe" {...commun}>
-          <small>La bonne réponse est</small>
-          <b className="candy-title">{m.texte}</b>
-          <i>✉</i>
         </div>
       );
     case "attente":
@@ -760,7 +833,7 @@ function peintreDe(racine: HTMLElement, plan: PlanDeTrappe, foule: Foule | undef
       const vies = viesA(f, t);
       for (const tuile of tuiles.get(f.username) ?? []) {
         ecrire(tuile, "data-trappe-tuile", etat === "pleine" ? null : etat);
-        ecrire(tuile, "data-derniere-vie", vies === 1 && etat !== "hors-jeu" && !f.moi ? "" : null);
+        ecrire(tuile, "data-derniere-vie", vies === 1 && etat !== "hors-jeu" && !f.moi && !f.ami ? "" : null);
         tuile.querySelectorAll("[data-coeur]").forEach((coeur, i) => ecrire(coeur, "data-vide", i >= vies ? "" : null));
       }
     }
@@ -782,8 +855,6 @@ function peintreDe(racine: HTMLElement, plan: PlanDeTrappe, foule: Foule | undef
       ecrire(dalle, "data-tremble", c.tremble ? "" : null);
       ecrire(dalle, "data-verte", c.verte ? "" : null);
       ecrire(dalle, "data-clac", c.clac ? "" : null);
-      ecrire(dalle, "data-faux-vert", c.fauxVert ? "" : null);
-      ecrire(dalle, "data-demasque", c.demasque ? "" : null);
       ecrire(dalle, "data-hesite", c.hesite ? "" : null);
       ecrire(dalle, "data-serre", c.serre ? "" : null);
       ecrire(dalle, "data-survol", ma.survol === i ? "" : null);
@@ -832,9 +903,15 @@ function peintreDe(racine: HTMLElement, plan: PlanDeTrappe, foule: Foule | undef
     if (motEnCours) {
       const orateur = plan.figures.find((f) => f.orateur);
       const p = orateur ? poseA(orateur, t, plan, foule) : { ...plan.geometrie.orateur, s: 0 };
-      const x = Math.max(o.width * 0.27, Math.min(o.width * 0.73, p.x));
       const y = p.y - (D * p.s) / 2 - 16;
-      for (const bulle of [bulleInfo, bulleAstuce]) if (bulle) bulle.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
+      // Au-dessus de qui parle, sans sortir de l'écran : la bulle est large
+      // depuis qu'elle tient l'information en deux lignes.
+      for (const bulle of [bulleInfo, bulleAstuce]) {
+        if (!bulle) continue;
+        const demi = bulle.offsetWidth / 2 + 8;
+        const x = Math.max(demi, Math.min(o.width - demi, p.x));
+        bulle.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
+      }
     }
   };
 }

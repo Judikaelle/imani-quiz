@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { encoderFigure, figureDe } from "@/lib/figure/figure";
-import { DUREE_DE_LA_FEINTE_MS, DUREE_DE_LA_RUEE_MS, DUREE_DE_REVELATION_MS, dureeDeRevelation, feinteDuTour, rueeAuTour } from "./royale";
+import { DUREE_DE_LA_FEINTE_MS, DUREE_DE_LA_RUEE_MS, DUREE_DE_REVELATION_MS, dureeDeRevelation, FEINTES, feinteDuTour, rueeAuTour } from "./royale";
 import type { SortDeJoueur } from "./resolution";
 import {
   ASTUCE_MS,
@@ -139,18 +139,26 @@ describe("motDeLaFin — ce qu'un avatar dit à la fin", () => {
 });
 
 /**
- * Le mot de la fin se lit en deux ou trois lignes, et deux fois plus
- * longtemps (Pierre, 14 octobre 2026) : coupée à 220 caractères,
- * l'information remplissait cinq lignes de bulle, qu'on n'avait pas le temps
- * de lire en quatre secondes.
+ * Le mot de la fin se lit en deux lignes, et deux fois plus longtemps
+ * (Pierre, 14 octobre 2026) : coupée à 220 caractères, l'information
+ * remplissait cinq lignes de bulle, qu'on n'avait pas le temps de lire en
+ * quatre secondes. Puis deux lignes au plus, et plus jamais de « … » à la fin
+ * (Pierre, 27 octobre 2026) : des phrases entières, ou rien.
  */
 describe("le mot de la fin se lit", () => {
   const longue = `${"Saturne compte des lunes par centaines, et on en découvre encore. ".repeat(6)}Source : https://fr.wikipedia.org/wiki/Saturne`;
 
-  it("tient en deux ou trois lignes de bulle", () => {
+  it("tient en deux lignes de bulle, en phrases entières", () => {
     const mot = motDeLaFin({ mnemonic: null, explanation: longue })!;
-    assert.ok(mot.info!.length <= INFO_MAX_CARACTERES + 1, `${mot.info!.length} caractères`);
-    assert.ok(INFO_MAX_CARACTERES <= 140, "plus de trois lignes dans une bulle de 30 rem");
+    assert.ok(mot.info!.length <= INFO_MAX_CARACTERES, `${mot.info!.length} caractères`);
+    assert.ok(!mot.info!.endsWith("…"), mot.info!);
+    assert.ok(mot.info!.endsWith("."), mot.info!);
+  });
+
+  it("se tait plutôt que de couper sa phrase", () => {
+    const uneSeule = `Saturne compte ${"des lunes, ".repeat(30)}et on en découvre encore.`;
+    assert.equal(motDeLaFin({ mnemonic: "SATURne est SATURée de lunes.", explanation: uneSeule })?.info, null);
+    assert.equal(motDeLaFin({ mnemonic: null, explanation: uneSeule }), null);
   });
 
   it("dure deux fois plus longtemps qu'avant : 8 s l'information, 6,4 s l'astuce", () => {
@@ -410,19 +418,18 @@ describe("les feintes de l'annonce", () => {
     for (let tour = 0; tour < 40; tour++) assert.equal(feintes[tour] !== null, tour % 4 === 0, `tour ${tour}`);
     const jouees = feintes.filter((f) => f !== null);
     for (let i = 1; i < jouees.length; i++) assert.notEqual(jouees[i], jouees[i - 1]);
-    assert.equal(new Set(jouees).size, 10, "les dix feintes ne tournent pas toutes");
+    assert.equal(new Set(jouees).size, FEINTES.length, "les feintes ne tournent pas toutes");
     // Jamais en même temps qu'une ruée.
     for (let tour = 0; tour < 40; tour++) assert.ok(!(feinteDuTour(tour) && rueeAuTour(tour)), `tour ${tour}`);
   });
 
-  it("le faux vert vise une case qui s'ouvrira, et la mauvaise enveloppe n'annonce jamais la bonne réponse", () => {
+  it("la feinte vise une case qui s'ouvrira, et ses étiquettes se jouent entre l'annonce et les trappes", () => {
     for (let tour = 0; tour < 40; tour += 4) {
       const plan = planDeTrappe(entree(salle(), { tour }));
       assert.ok(plan.feinte, `tour ${tour}`);
       const cible = plan.feinte!.cible!;
       assert.equal(plan.cases[cible].juste, false, `tour ${tour} : la feinte vise la bonne case`);
       assert.ok(plan.cases[cible].ouverture !== null);
-      assert.notEqual(plan.feinte!.mauvaise, "Saturne");
       // Ses étiquettes se jouent entre l'annonce et les trappes — ou juste après.
       const tf = plan.temps.feinte!;
       for (const m of plan.moments.filter((x) => !x.cle.startsWith("bilan"))) {
@@ -431,18 +438,24 @@ describe("les feintes de l'annonce", () => {
     }
   });
 
-  it("le faux vert allume la case visée puis la démasque, et sa foule saute de joie pour rien", () => {
-    const tour = [...Array(40).keys()].find((t) => feinteDuTour(t) === "faux-vert")!;
-    const plan = planDeTrappe(entree(salle(), { tour }));
-    const F = plan.temps.feinte!.de;
-    const cible = plan.feinte!.cible!;
-    assert.equal(casesA(plan, F + 500)[cible].fauxVert, true);
-    assert.equal(casesA(plan, F + 1_500)[cible].demasque, true);
-    assert.equal(casesA(plan, F + 500).filter((c) => c.fauxVert).length, 1);
-    const surCible = plan.figures.find((f) => f.caseFinale === cible)!;
-    const altitudes = Array.from({ length: 30 }, (_, k) => poseA(surCible, F + 150 + k * 35, plan).y);
-    const auRepos = poseA(surCible, F + 2_000, plan).y;
-    assert.ok(Math.min(...altitudes) < auRepos - plan.diametre * 0.3, "personne ne saute");
+  // Pierre, 27 octobre 2026 : le faux vert collait « Bravo ! » sur une mauvaise
+  // réponse, la mauvaise enveloppe en annonçait une comme la bonne. Une feinte
+  // fait durer l'annonce ; elle ne ment pas sur la réponse.
+  it("aucune feinte ne donne une mauvaise réponse pour la bonne", () => {
+    for (let tour = 0; tour < 4 * FEINTES.length * 2; tour += 4) {
+      const plan = planDeTrappe(entree(salle(), { tour }));
+      assert.ok(plan.feinte, `tour ${tour}`);
+      for (const m of plan.moments) {
+        assert.notEqual(m.genre, "enveloppe", `tour ${tour} : ${m.cle} annonce une réponse`);
+        if (m.fond === "juste" && m.ou !== "centre") {
+          assert.equal(plan.cases[m.ou.case].juste, true, `tour ${tour} : « ${m.texte} » félicite une mauvaise réponse`);
+        }
+      }
+      const tf = plan.temps.feinte!;
+      for (let t = tf.de; t < tf.a; t += 50) {
+        casesA(plan, t).forEach((c, i) => assert.ok(!c.verte || plan.cases[i].juste, `tour ${tour} : une mauvaise case passe au vert`));
+      }
+    }
   });
 
   it("une question sans feinte n'en joue aucune", () => {
@@ -549,7 +562,6 @@ describe("le bilan, l'en-tête et le mot de la fin au milieu", () => {
     assert.equal(sueurA(fig("a1"), fig("a1").tChute! + 10, plan), false);
     assert.equal(sueurA(fig("b2"), plan.temps.annonce, plan), false);
     assert.equal(toiA(fig("moi"), plan.temps.annonce), true);
-    assert.equal(toiA(fig("b2"), plan.temps.annonce), false);
   });
 
   it("préfère un orateur à lunettes, comme la maquette", () => {
@@ -653,7 +665,7 @@ describe("la retombée du ciel", () => {
   });
 
   it("le contour lumineux suit ma figure sur le terrain, et s'éteint quand elle tombe", () => {
-    const tombe = planDeTrappe(entree([sort("moi", "Jupiter", 2), sort("b1", "Saturne", 2)]));
+    const tombe = planDeTrappe(entree([sort("moi", "Jupiter", 2), sort("bot:bip", "Saturne", 2)]));
     const moi = tombe.figures.find((f) => f.moi)!;
     const autre = tombe.figures.find((f) => !f.moi)!;
     const pendant = moi.etapes.at(-1)!.t + 200;
@@ -661,6 +673,21 @@ describe("la retombée du ciel", () => {
     assert.equal(contourA(autre, pendant), 0, "le contour entoure une autre figure");
     assert.equal(contourA(moi, moi.tChute! + 1), 0, "il entoure encore ma chute");
     assert.equal(contourA(moi, 0), 0, "il entoure ma figure encore dans sa colonne");
+  });
+
+  // Pierre, 27 octobre 2026 : au milieu de quarante bots, on ne retrouvait pas
+  // ses amis — celles et ceux qui sont entrés par le code.
+  it("un ami a son halo et son nom au-dessus de sa boule, comme ma figure a « toi » ; un bot, rien", () => {
+    const plan = planDeTrappe(entree([sort("moi", "Jupiter", 2), sort("tony", "Saturne", 2), sort("bot:bip", "Saturne", 2)]));
+    const de = (u: string) => plan.figures.find((f) => f.username === u)!;
+    assert.equal(de("tony").ami, true);
+    assert.equal(de("bot:bip").ami, false);
+    assert.equal(de("moi").ami, false, "je ne suis pas mon propre ami");
+    const pendant = de("tony").etapes.at(-1)!.t + 200;
+    assert.ok(contourA(de("tony"), pendant) > 0.9, "pas de halo sur l'ami");
+    assert.equal(contourA(de("bot:bip"), pendant), 0, "un halo sur le bot");
+    assert.equal(toiA(de("tony"), plan.temps.annonce), true, "pas de nom au-dessus de l'ami");
+    assert.equal(toiA(de("bot:bip"), plan.temps.annonce), false, "un nom au-dessus du bot");
   });
 
   it("une réponse juste ne retombe pas", () => {

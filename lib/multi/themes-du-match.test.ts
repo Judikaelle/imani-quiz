@@ -23,7 +23,14 @@ before(async () => {
 after(() => cleanup());
 
 describe("le tirage des thèmes", () => {
-  it("tire un thème différent par manche par défaut", async () => {
+  // Le choix par défaut depuis le 27 octobre 2026 (Pierre) : une manche
+  // ouverte à tout le corpus, et non une matière tirée au hasard.
+  it("« Toutes les matières » : aucune manche n'a de thème, toutes piochent partout", async () => {
+    const themes = await resolveThemes(3, "all", undefined, "qcm");
+    assert.deepEqual(themes, [null, null, null]);
+  });
+
+  it("tire un thème différent par manche quand on le demande", async () => {
     const themes = await resolveThemes(3, "random-per-round", undefined, "qcm");
     assert.equal(themes.length, 3);
     assert.equal(new Set(themes).size, 3, `attendu 3 thèmes distincts, obtenu ${JSON.stringify(themes)}`);

@@ -97,6 +97,59 @@ export function explicationSourcee(
   return { texte: maxCaracteres === undefined ? corps : explicationCourte(texte, maxCaracteres), source };
 }
 
+/**
+ * Ce qui, devant un point, n'achève pas la phrase : une initiale (« J. R. R.
+ * Tolkien ») ou une abréviation courante (« av. », « env. »). « J.-C. » n'en
+ * est pas : une date s'y achève presque toujours, et la phrase avec elle.
+ */
+const ABREVIATIONS = new Set(["av", "apr", "env", "cf", "M", "Mme", "Mlle", "Dr", "St", "Ste", "vol", "p", "éd", "art", "fig", "no", "n°"]);
+
+/** Les phrases d'un texte, chacune avec sa ponctuation finale. */
+function phrasesDe(texte: string): string[] {
+  const phrases: string[] = [];
+  let debut = 0;
+  for (const fin of texte.matchAll(/[.!?…]+\s+(?=[«"“A-ZÀ-ÖØ-Þ0-9])/gu)) {
+    const avant = texte.slice(debut, fin.index);
+    const mot = /(\S+)$/.exec(avant)?.[1] ?? "";
+    if (fin[0].startsWith(".") && (/^[A-ZÀ-ÖØ-Þ]$/u.test(mot) || ABREVIATIONS.has(mot))) continue;
+    const coupe = fin.index + fin[0].trimEnd().length;
+    phrases.push(texte.slice(debut, coupe).trim());
+    debut = fin.index + fin[0].length;
+  }
+  const reste = texte.slice(debut).trim();
+  if (reste) phrases.push(reste);
+  return phrases;
+}
+
+/**
+ * L'explication en phrases entières, sans « … » : les premières phrases qui
+ * tiennent dans `maxCaracteres`. Quand la première est déjà trop longue, ce
+ * qu'elle dit avant son point-virgule, qui fait une phrase à lui seul. Rien
+ * sinon.
+ *
+ * C'est le « Le savais-tu ? » de la trappe de royale : deux lignes de bulle au
+ * plus, et plus de « … » à la fin (Pierre, 27 octobre 2026). Une phrase coupée
+ * ne dit pas ce qu'elle allait dire, et les points de suspension le
+ * signalaient trop tard ; mieux vaut se taire et laisser parler l'astuce.
+ */
+export function explicationEnPhrases(texte: string | null | undefined, maxCaracteres: number): string {
+  if (!texte) return "";
+  const phrases = phrasesDe(sansLaSource(texte));
+  let garde = "";
+  for (const phrase of phrases) {
+    const suite = garde ? `${garde} ${phrase}` : phrase;
+    if (suite.length > maxCaracteres) break;
+    garde = suite;
+  }
+  if (garde) return garde;
+  const premiere = phrases[0] ?? "";
+  const avantLePointVirgule = premiere.split(/\s;\s/)[0];
+  if (avantLePointVirgule !== premiere && avantLePointVirgule.length >= 30 && avantLePointVirgule.length < maxCaracteres) {
+    return `${avantLePointVirgule.replace(/[\s,:—–-]+$/, "")}.`;
+  }
+  return "";
+}
+
 export function explicationCourte(texte: string | null | undefined, maxCaracteres = 220): string {
   if (!texte) return "";
   const court = sansLaSource(texte);

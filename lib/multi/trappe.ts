@@ -44,8 +44,9 @@ import { figureDe } from "@/lib/figure/figure";
 import { DUREE_DE_LA_FEINTE_MS, dureeDeRevelation, type Feinte, feinteDuTour, rueeAuTour } from "@/lib/multi/royale";
 import type { SortDeJoueur } from "@/lib/multi/resolution";
 import type { EntreeDeSaisie, PasDeTrajet } from "@/lib/multi/trajet";
-import { explicationCourte } from "@/lib/quiz/explication";
+import { explicationEnPhrases } from "@/lib/quiz/explication";
 import { playerName } from "@/lib/duel/display";
+import { estBot } from "@/lib/multi/bots";
 import { EMOJI_BOT } from "@/lib/emoji/firefox";
 
 /* ---------------------------------------------------------------------------
@@ -70,14 +71,16 @@ export interface MotDeLaFin {
  * se retrouve pas dans sa source, et le fait qu'on y lirait est alors le
  * moins sûr de tous. L'astuce, elle, se dit encore.
  *
- * L'information perd son adresse de source et se coupe à une longueur qui se
- * lit dans le temps de la scène — deux ou trois lignes de bulle
- * (`INFO_MAX_CARACTERES`). Ni l'une ni l'autre : rien à dire.
+ * L'information perd son adresse de source et garde ses premières phrases
+ * entières, ce qui tient en deux lignes de bulle (`INFO_MAX_CARACTERES`) —
+ * jamais une phrase coupée ni de « … » à la fin (Pierre, 27 octobre 2026). Une
+ * première phrase trop longue : pas d'information, l'astuce parle seule. Ni
+ * l'une ni l'autre : rien à dire.
  */
 export function motDeLaFin(question: { mnemonic: string | null; explanation: string | null; factCheck?: string | null }): MotDeLaFin | null {
   const astuce = question.mnemonic?.trim() || null;
   const info =
-    question.factCheck === "flagged" ? null : explicationCourte(question.explanation, INFO_MAX_CARACTERES).trim() || null;
+    question.factCheck === "flagged" ? null : explicationEnPhrases(question.explanation, INFO_MAX_CARACTERES).trim() || null;
   return info || astuce ? { info, astuce } : null;
 }
 
@@ -110,11 +113,17 @@ export const BILAN_APRES_RUEE_MS = 1_500;
 /** Du bilan au mot de la fin : le temps de le lire. */
 export const MOT_APRES_BILAN_MS = 1_050;
 /**
- * La longueur de l'information, en caractères : deux ou trois lignes dans la
- * bulle (30 rem au plus, 1,15 rem de texte). Coupée à 220, elle en prenait
- * cinq, qu'on n'avait pas le temps de lire (Pierre, 14 octobre 2026).
+ * La longueur de l'information, en caractères : deux lignes dans la bulle,
+ * qui s'élargit jusqu'à 42 rem et resserre son texte s'il le faut (la trappe le
+ * mesure, components/royale/trappe-de-royale.tsx). Coupée à 220, elle en
+ * prenait cinq, qu'on n'avait pas le temps de lire (Pierre, 14 octobre 2026) ;
+ * coupée à 130 avec « … », trois, et une phrase en suspens (27 octobre 2026).
+ *
+ * Mesuré sur les 3 218 questions vérifiées : à 170, la première phrase tient
+ * pour 1 700 d'entre elles, ce qu'elle dit avant son point-virgule pour 352
+ * autres. Le reste n'a pas d'information à la trappe.
  */
-export const INFO_MAX_CARACTERES = 130;
+export const INFO_MAX_CARACTERES = 170;
 /*
  * LES TEMPS DU MOT DE LA FIN ONT DOUBLÉ le 14 octobre 2026, à la demande de
  * Pierre : 4 s et 3,2 s ne laissaient pas lire. `DUREE_DE_REVELATION_MS`
@@ -440,6 +449,12 @@ export interface FigureDeTrappe {
   username: string;
   avatar: string | null;
   moi: boolean;
+  /**
+   * Une personne entrée par le code — pas un bot, et pas moi : elle a son halo
+   * et son nom au-dessus de sa boule, comme ma figure a « toi » (Pierre,
+   * 27 octobre 2026). Au milieu de quarante bots, on ne retrouvait pas ses amis.
+   */
+  ami: boolean;
   /** Ce qui a choisi la dernière case : la boule à anneau doré est une manette. */
   entree: EntreeDeSaisie;
   /** Sa figure dans la colonne : d'où elle s'élève, où elle revient. */
@@ -514,7 +529,7 @@ export interface TempsDeTrappe {
  */
 export interface Moment {
   cle: string;
-  genre: "sticker" | "geant" | "geant-fort" | "pub" | "enveloppe" | "attente" | "piece" | "generique" | "panne";
+  genre: "sticker" | "geant" | "geant-fort" | "pub" | "attente" | "piece" | "generique" | "panne";
   texte: string;
   de: number;
   a: number;
@@ -530,8 +545,8 @@ export interface PlanDeTrappe {
   figures: FigureDeTrappe[];
   temps: TempsDeTrappe;
   mot: MotDeLaFin | null;
-  /** La feinte de cette question, sa case visée et sa mauvaise enveloppe. */
-  feinte: { quoi: Feinte; cible: number | null; mauvaise: string | null } | null;
+  /** La feinte de cette question, et sa case visée. */
+  feinte: { quoi: Feinte; cible: number | null } | null;
   /** La case la plus pleine : c'est elle qui fixe le nombre de places de chaque case. */
   capacite: number;
   /** Le diamètre d'une figure sur les cases, en pixels : l'unité des mouvements. */
@@ -610,7 +625,6 @@ function momentsDeFeinte(
   fin: number,
   cible: number | null,
   bonne: number | null,
-  mauvaise: string | null,
 ): Moment[] {
   const m = (cle: string, genre: Moment["genre"], texte: string, de: number, a: number, ou: Moment["ou"] = "centre", rotation = 0, fond: Moment["fond"] = "encre"): Moment => ({
     cle,
@@ -624,11 +638,6 @@ function momentsDeFeinte(
   });
   const sur = (i: number | null, fy = 0.62): Moment["ou"] => (i === null ? "centre" : { case: i, fy });
   switch (feinte) {
-    case "faux-vert":
-      return [
-        m("bravo", "sticker", "Bravo !", F + 150, F + 1_300, sur(cible), -6, "juste"),
-        m("non", "sticker", "…non.", F + 1_300, fin + 400, sur(cible), 5, "faux"),
-      ];
     case "hesite":
       return [
         m("oups", "sticker", "Oups.", F + 450, F + 1_500, sur(bonne), 6, "or"),
@@ -655,11 +664,6 @@ function momentsDeFeinte(
         m("atch1", "geant", "a… a…", F + 600, F + 1_100),
         m("atch2", "geant-fort", "ATCHOUM !", F + 1_100, F + 1_900),
         m("pardon", "sticker", "Pardon.", F + 1_900, fin + 300, "centre", -4, "encre"),
-      ];
-    case "enveloppe":
-      return [
-        m("enveloppe", "enveloppe", mauvaise ?? "Paris", F + 100, F + 2_000),
-        m("mauvaise", "sticker", "Mauvaise enveloppe. Pardon.", F + 2_000, fin + 300, "centre", 3, "or"),
       ];
     case "attente":
       return [
@@ -887,6 +891,7 @@ export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTra
       username: s.username,
       avatar: s.avatar,
       moi: s.username === e.monUsername,
+      ami: s.username !== e.monUsername && !estBot(s.username),
       entree,
       maison,
       cote,
@@ -913,12 +918,9 @@ export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTra
     };
   });
 
-  // LA FEINTE : sa case visée — la première pleine à s'ouvrir, la plus
-  // cruelle pour un faux vert — et, pour la mauvaise enveloppe, une mauvaise
-  // réponse plutôt qu'un nom au hasard qui pourrait être la bonne.
+  // LA FEINTE : sa case visée — la première pleine à s'ouvrir.
   const cible = pleines[0]?.i ?? fausses[0]?.i ?? null;
-  const mauvaise = cible !== null ? e.propositions[cible] : null;
-  const feinte = quelleFeinte ? { quoi: quelleFeinte, cible, mauvaise } : null;
+  const feinte = quelleFeinte ? { quoi: quelleFeinte, cible } : null;
 
   // Ce que disent les figures : peu de mots, aux bons moments.
   const bulles: Bulle[] = [];
@@ -933,10 +935,6 @@ export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTra
     const visee = surCase(cible);
     const justesIci = surCase(bonne).filter((f) => !f.orateur);
     switch (feinte.quoi) {
-      case "faux-vert":
-        dire(visee[0], F + 200, F + 1_250, "Ouiii !");
-        dire(visee[0], F + 1_450, finFeinte + 300, "…hein ?");
-        break;
       case "hesite":
         dire(justesIci[0], F + 300, F + 1_450, "Non non non");
         dire(justesIci[1], F + 1_650, finFeinte + 200, "Ouf.");
@@ -952,10 +950,6 @@ export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTra
         break;
       case "eternue":
         dire(justesIci[1] ?? justesIci[0], F + 1_500, finFeinte + 200, "À tes souhaits !");
-        break;
-      case "enveloppe":
-        dire(justesIci[0], F + 700, F + 1_900, "Hein ??");
-        dire(visee[0] ?? justesIci[1], F + 1_200, F + 2_200, "C'est pas ça !");
         break;
       case "attente":
         dire(justesIci[0], F + 1_100, F + 2_500, "J'adore ce morceau.");
@@ -977,7 +971,7 @@ export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTra
     dire(lesResquilleurs[0], ejection, ejection + 700, "Aïe !");
   }
   const premiere = pleines[0];
-  if (premiere && feinte?.quoi !== "faux-vert") {
+  if (premiere) {
     const tombeur = surCase(premiere.i).at(-1);
     if (tombeur?.tChute != null) dire(tombeur, tombeur.tChute - 250, tombeur.tChute + 500, "Nooon");
   }
@@ -995,7 +989,7 @@ export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTra
   const tombes = sorts.length - debout;
   const sortent = figures.filter((f) => f.sort).length;
   const moments: Moment[] = [];
-  if (feinte) moments.push(...momentsDeFeinte(feinte.quoi, F, trappes, cible, bonne, mauvaise));
+  if (feinte) moments.push(...momentsDeFeinte(feinte.quoi, F, trappes, cible, bonne));
   if (lesResquilleurs.length > 0 && bonne !== null) {
     moments.push({ cle: "pasta", genre: "sticker", texte: "Pas ta case !", de: ejection, a: ejection + 1_400, ou: { case: bonne, fy: 0.58 }, rotation: 7, fond: "faux" });
   }
@@ -1159,14 +1153,14 @@ export function viesA(f: FigureDeTrappe, t: number): number {
 }
 
 /**
- * Le contour lumineux de MA figure, de 0 à 1 : il remplace le cercle blanc
+ * Le contour lumineux de MA figure — et de celle d'un ami —, de 0 à 1 : il remplace le cercle blanc
  * pour la retrouver dans la foule (Tony, 14 octobre 2026 — le projecteur
  * essayé avant ne lui plaisait pas). Il s'allume quand elle quitte sa
  * colonne, la suit sur le terrain, s'éteint quand elle tombe, et s'estompe
  * quand elle rentre.
  */
 export function contourA(f: FigureDeTrappe, t: number): number {
-  if (!f.moi || t < f.tSortie) return 0;
+  if (!(f.moi || f.ami) || t < f.tSortie) return 0;
   if (f.tChute !== null && t >= f.tChute) return 0;
   const allume = Math.min(1, (t - f.tSortie) / 400);
   if (f.tRetour !== null && t >= f.tRetour) return allume * Math.max(0, 1 - (t - f.tRetour) / RETOUR_MS);
@@ -1201,9 +1195,12 @@ export function sueurA(f: FigureDeTrappe, t: number, plan: PlanDeTrappe): boolea
   return !(f.orateur && plan.temps.mot && t >= plan.temps.mot.de - 600);
 }
 
-/** L'étiquette « toi », au-dessus de ma boule : tant qu'elle est sur scène, et pas pendant sa chute. */
+/**
+ * L'étiquette au-dessus d'une boule — « toi » sur la mienne, son nom sur celle
+ * d'un ami : tant qu'elle est sur scène, et pas pendant sa chute.
+ */
 export function toiA(f: FigureDeTrappe, t: number): boolean {
-  if (!f.moi || t < f.tSortie + 200) return false;
+  if (!(f.moi || f.ami) || t < f.tSortie + 200) return false;
   if (f.tChute !== null && t >= f.tChute + CHUTE_MS * 0.25) return false;
   return f.tRetour === null || t < f.tRetour;
 }
@@ -1216,8 +1213,6 @@ export interface EtatDeCase {
   tremble: boolean;
   verte: boolean;
   clac: boolean;
-  fauxVert: boolean;
-  demasque: boolean;
   hesite: boolean;
   serre: boolean;
 }
@@ -1226,7 +1221,7 @@ export function casesA(plan: PlanDeTrappe, t: number): EtatDeCase[] {
   const { trappes, verdict, feinte: tf, ruee, retour } = plan.temps;
   const F = tf?.de ?? 0;
   const quoi = plan.feinte?.quoi;
-  return plan.cases.map((c, i) => {
+  return plan.cases.map((c) => {
     const o = c.ouverture;
     const enRuee = ruee !== null && o !== null && t >= ruee.de && t < o;
     return {
@@ -1237,19 +1232,16 @@ export function casesA(plan: PlanDeTrappe, t: number): EtatDeCase[] {
       tremble: !c.juste && o !== null && t < o && (t >= o - 500 || (t >= trappes - 600 && !enRuee) || enRuee),
       verte: c.juste && t >= verdict,
       clac: o !== null && c.effectif > 0 && t >= o + 60 && t < o + 760,
-      fauxVert: quoi === "faux-vert" && plan.feinte?.cible === i && t >= F + 100 && t < F + 1_300,
-      demasque: quoi === "faux-vert" && plan.feinte?.cible === i && t >= F + 1_300 && t < F + 1_800,
       hesite: quoi === "hesite" && c.juste && t >= F + 200 && t < F + 1_500,
       serre: c.juste && ruee !== null && plan.figures.some((f) => f.resquille) && t >= ruee.de + 300 && t < verdict,
     };
   });
 }
 
-/** La scène secouée : le faux vert démasqué, l'éternuement. */
+/** La scène secouée : l'éternuement. */
 export function secousseA(plan: PlanDeTrappe, t: number): boolean {
   const tf = plan.temps.feinte;
   if (!tf || !plan.feinte) return false;
-  if (plan.feinte.quoi === "faux-vert") return t >= tf.de + 1_300 && t < tf.de + 1_650;
   if (plan.feinte.quoi === "eternue") return t >= tf.de + 1_100 && t < tf.de + 1_450;
   return false;
 }
@@ -1361,8 +1353,8 @@ function voulue(f: FigureDeTrappe, t: number, plan: PlanDeTrappe): Point & { s: 
 
 /**
  * La peur du moment, pour tous : sa trappe va s'ouvrir, la ruée la menace, la
- * bonne case hésite, le faux vert est démasqué, la lumière s'éteint, on
- * éternue. La figure tremble un peu.
+ * bonne case hésite, la lumière s'éteint, on éternue. La figure tremble un
+ * peu.
  */
 function panique(f: FigureDeTrappe, t: number, plan: PlanDeTrappe): boolean {
   if (f.caseFinale === null || (f.tChute !== null && t >= f.tChute)) return false;
@@ -1376,8 +1368,6 @@ function panique(f: FigureDeTrappe, t: number, plan: PlanDeTrappe): boolean {
   switch (plan.feinte.quoi) {
     case "hesite":
       return f.juste && t >= F + 200 && t < F + 1_500;
-    case "faux-vert":
-      return f.caseFinale === plan.feinte.cible && t >= F + 1_300 && t < tf.a + 150;
     case "coupure":
       return t >= F + 150 && t < F + 2_400;
     case "eternue":
@@ -1398,7 +1388,7 @@ function agitation(f: FigureDeTrappe, t: number, plan: PlanDeTrappe): { dx: numb
     dx += Math.sin(t * 0.09 + f.phase * 7) * D * 0.07;
     dy += Math.cos(t * 0.13 + f.phase * 5) * D * 0.05;
   }
-  // Le saut de joie, au vert — et au faux vert, pour rien.
+  // Le saut de joie, au vert.
   if (f.juste && !f.resquille) {
     const saut = plan.temps.verdict + f.delai * 160;
     if (t >= saut && t < saut + 420) dy -= 0.6 * D * Math.sin((Math.PI * (t - saut)) / 420);
@@ -1406,11 +1396,6 @@ function agitation(f: FigureDeTrappe, t: number, plan: PlanDeTrappe): { dx: numb
   const tf = plan.temps.feinte;
   if (tf && plan.feinte) {
     const F = tf.de;
-    if (plan.feinte.quoi === "faux-vert" && f.caseFinale === plan.feinte.cible) {
-      const saut = F + 150 + f.delai * 150;
-      const p = (t - saut) / 380;
-      if (p >= 0 && p < 3 && t < F + 1_300) dy -= 0.6 * D * Math.abs(Math.sin(Math.PI * p)) * (1 - p / 3.4);
-    }
     // La musique d'attente : toute la salle se dandine, en rythme.
     if (plan.feinte.quoi === "attente" && f.caseFinale !== null && t >= F + 100 && t < F + 2_700) {
       const b = Math.sin((t - F) * 0.0075);
@@ -1618,9 +1603,6 @@ export function regardA(f: FigureDeTrappe, t: number, plan: PlanDeTrappe, ici: P
   }
   const tf = plan.temps.feinte;
   if (tf && plan.feinte && t >= tf.de && t < tf.a) {
-    if (plan.feinte.quoi === "faux-vert" && plan.feinte.cible !== null && plan.geometrie.cases[plan.feinte.cible]) {
-      return vers(centreDe(plan.geometrie.cases[plan.feinte.cible].plancher));
-    }
     if (plan.feinte.quoi === "hesite") return vers(centreBonne);
     if (plan.feinte.quoi === "generique") return { x: 0, y: -1 };
     if (plan.feinte.quoi === "coupure") return vers(torcheA(plan, t));

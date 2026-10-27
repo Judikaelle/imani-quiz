@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { getAdjustable } from "./adjustable-registry";
 import { AUCUN_APPUI, doitAgir, frontsMontants } from "./attention";
 import { choisirEntree, choisirManette, doitReprendreEntree } from "./choisir";
+import { actionDuClavier } from "./clavier";
 import { aUneActivite, lireDirection } from "./lecture";
 import { CONTENU_ID } from "@/lib/nav/routes";
 
@@ -352,6 +353,38 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
       cible?.focus();
     }
 
+    /**
+     * LE CLAVIER, LÀ OÙ L'ÉCRAN LE DEMANDE (`data-clavier-fleches`) : les
+     * flèches comme la croix, Retour comme B, et Entrée qui pose le curseur
+     * quand rien ne l'a (lib/gamepad/clavier.ts). La royale se joue ainsi sans
+     * souris (Pierre, 27 octobre 2026).
+     *
+     * Sur demande, et non partout : ailleurs les flèches font défiler la page,
+     * et les crans des pages de création les prennent pour eux.
+     */
+    function auClavier(e: KeyboardEvent) {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+      if (!document.querySelector("[data-clavier-fleches]")) return;
+      const active = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      const action = actionDuClavier(e.key, {
+        saisie:
+          !!active &&
+          (active.isContentEditable ||
+            active.matches('input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea, select')),
+        groupe: !!active?.closest('[role="radiogroup"], [role="slider"], [role="tablist"], [role="listbox"], [role="menu"], [role="spinbutton"]'),
+        rienAuCurseur: !active || active === document.body || active.tagName === "MAIN",
+      });
+      if (!action) return;
+      e.preventDefault();
+      if (action.quoi === "deplacer") moveFocus(action.direction);
+      else if (action.quoi === "entrer") entreeParDefaut()?.focus();
+      else {
+        if (engagedRef.current) disengage();
+        window.dispatchEvent(new Event(modaleOuverte() ? "duel:fermer" : "duel:back"));
+      }
+    }
+    window.addEventListener("keydown", auClavier);
+
     function tick(gp: Gamepad, agit: boolean) {
       const now = performance.now();
       // Mis à jour même sans la main : sans ça, cinq minutes passées dans un
@@ -548,6 +581,7 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
       window.removeEventListener("gamepaddisconnected", debranchee);
       window.removeEventListener("pointerdown", auPremierGeste);
       window.removeEventListener("keydown", auPremierGeste);
+      window.removeEventListener("keydown", auClavier);
       disengage();
     };
   }, []);
