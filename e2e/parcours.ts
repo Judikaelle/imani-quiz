@@ -117,6 +117,21 @@ export function cran(page: Page, reglage: string, valeur: string) {
 }
 
 /**
+ * Rejoindre au code, depuis un écran de configuration.
+ *
+ * Le champ vit derrière « J'ai un code » depuis l'affiche (27 octobre 2026),
+ * et le bouton lui donne le curseur en l'ouvrant : on arrive le code en tête,
+ * on le tape sans viser.
+ */
+export async function rejoindreAuCode(page: Page, champ: string, code: string) {
+  await page.getByRole("button", { name: "J'ai un code" }).click();
+  const saisie = page.getByLabel(champ);
+  await expect(saisie).toBeFocused();
+  await saisie.fill(code);
+  await page.getByRole("button", { name: "Rejoindre" }).click();
+}
+
+/**
  * Une partie de Multijoueur contre un bot, au salon — ou lancée.
  *
  * Le plus court chemin vers une vraie question, depuis le retrait du duel

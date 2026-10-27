@@ -1,13 +1,13 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { type ReactNode, useState, useTransition } from "react";
 import { creerPartieAction, rejoindrePartieAction } from "@/app/multi/actions";
 import { MultiMatchCreatePanel, MultiMatchJoinPanel } from "@/components/multi/multi-match-create-join";
+import { Affiche, Ajustements, JaiUnCode, type Moi, TableDeLAffiche, Tuile } from "@/components/quiz/affiche";
 import { Crans } from "@/components/quiz/crans";
 import { MatieresPicker } from "@/components/quiz/matieres-picker";
-import { IconeMulti, PorteDeJeu } from "@/components/quiz/portes-de-jeu";
-import { RangeeDeReglages, Reglage } from "@/components/quiz/reglages-en-rangee";
+import { COULEURS_DES_MODES, PorteDeJeu } from "@/components/quiz/portes-de-jeu";
 import { MATCH_ROUND_COUNTS, roundsToWin } from "@/lib/multi/match-format";
 import { CRANS } from "@/lib/multi/reglages-du-salon";
 import { MULTI_MAX_JOUEURS } from "@/lib/multi/regles";
@@ -21,9 +21,8 @@ const TIMER_OPTIONS = CRANS.temps;
 /** De zéro — de vrais joueurs rejoindront au code — à sept, la table pleine sans personne d'autre. */
 const BOT_COUNTS = [0, 1, 3, MULTI_MAX_JOUEURS - 1];
 
-
 /**
- * Le format d'une partie, en tête de sa configuration.
+ * Le format d'une partie, en tête de ses réglages.
  *
  * Les Playoffs à plusieurs avaient leur écran, atteint par un lien en bas de
  * celui-ci — et le commentaire qui les y justifiait disait déjà l'essentiel :
@@ -37,89 +36,58 @@ const BOT_COUNTS = [0, 1, 3, MULTI_MAX_JOUEURS - 1];
  */
 export type FormatDePartie = "rapide" | (typeof MATCH_ROUND_COUNTS)[number];
 
-const FORMATS: { value: FormatDePartie; titre: string; note: string; manches: number }[] = [
-  { value: "rapide", titre: "Rapide", note: "Une manche, un classement.", manches: 1 },
-  ...MATCH_ROUND_COUNTS.map((n) => ({
-    value: n as FormatDePartie,
-    titre: `BO${n}`,
-    note: `Le premier à ${roundsToWin(n)} manches.`,
-    manches: n,
-  })),
-];
+const FORMATS: readonly FormatDePartie[] = ["rapide", ...MATCH_ROUND_COUNTS];
 
-function ChoixDuFormat({ value, onChange }: { value: FormatDePartie; onChange: (v: FormatDePartie) => void }) {
+const libelleDuFormat = (f: FormatDePartie) => (f === "rapide" ? "Rapide" : `BO${f}`);
+
+/** La tuile du format : la première des réglages, puisqu'elle décide des autres. */
+function TuileDuFormat({ value, onChange }: { value: FormatDePartie; onChange: (v: FormatDePartie) => void }) {
   return (
-    <fieldset className="border-0 p-0">
-      <legend className="mb-2 text-[0.65rem] font-black uppercase tracking-[0.16em] text-muted-foreground">
-        Le format
-      </legend>
-      <div className="grid gap-3 sm:grid-cols-4">
-        {FORMATS.map((f) => {
-          const choisi = f.value === value;
-          // L'or pour la manche unique, le magenta pour les matchs : les deux
-          // couleurs que les portes de ces deux modes portaient déjà.
-          const teinte = f.value === "rapide" ? "var(--candy-gold)" : "var(--candy-magic)";
-          return (
-            <button
-              key={String(f.value)}
-              type="button"
-              aria-pressed={choisi}
-              onClick={() => onChange(f.value)}
-              className="candy-card flex flex-col gap-1 p-4 text-left transition"
-              style={
-                choisi
-                  ? { background: `color-mix(in srgb, ${teinte} 22%, var(--card))`, borderColor: teinte }
-                  : undefined
-              }
-            >
-              <span
-                className="candy-title text-3xl leading-none"
-                style={{ color: choisi ? "var(--foreground)" : "var(--muted-foreground)" }}
-              >
-                {f.titre}
-              </span>
-              <span className="text-xs font-bold text-muted-foreground">{f.note}</span>
-              <span aria-hidden="true" className="mt-1 flex gap-1">
-                {Array.from({ length: f.manches }, (_, i) => (
-                  <span key={i} className="h-2 w-5 rounded" style={{ background: choisi ? teinte : "var(--border)" }} />
-                ))}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-    </fieldset>
+    <Tuile
+      nom="Format"
+      valeur={libelleDuFormat(value)}
+      note={value === "rapide" ? "Une manche, un classement." : `${roundsToWin(value)} manches gagnantes.`}
+    >
+      <Crans value={value} options={FORMATS} label={libelleDuFormat} etiquette="Format" onChange={onChange} />
+    </Tuile>
   );
 }
 
 /**
- * L'écran Multijoueur en entier : le format, puis ce qu'il commande.
+ * L'écran Multijoueur en entier : rejoindre au code, l'affiche du format
+ * choisi, puis ses réglages.
  *
  * Un seul composant plutôt que deux posés côte à côte par la page, parce que
  * le format est un état partagé entre la création et le fait de rejoindre.
+ *
+ * @param formatInitial Les Playoffs pour `/multi/match`, qui reste servi pour
+ * les liens directs : c'est le même écran, ouvert sur un BO3.
  */
-export function MultiConfig({ themes }: { themes: ThemeWithCount[] }) {
-  const [format, setFormat] = useState<FormatDePartie>("rapide");
+export function MultiConfig({
+  themes,
+  moi,
+  formatInitial = "rapide",
+}: {
+  themes: ThemeWithCount[];
+  moi: Moi;
+  formatInitial?: FormatDePartie;
+}) {
+  const [format, setFormat] = useState<FormatDePartie>(formatInitial);
+  const tuileDuFormat = <TuileDuFormat value={format} onChange={setFormat} />;
   return (
-    <div className="flex flex-col gap-4">
-      <ChoixDuFormat value={format} onChange={setFormat} />
+    <div className="flex flex-col gap-6">
+      <JaiUnCode>{format === "rapide" ? <MultiJoinPanel /> : <MultiMatchJoinPanel />}</JaiUnCode>
       {format === "rapide" ? (
-        <>
-          <MultiCreatePanel themes={themes} />
-          <MultiJoinPanel />
-        </>
+        <MultiCreatePanel themes={themes} moi={moi} tuileDuFormat={tuileDuFormat} />
       ) : (
-        <>
-          <MultiMatchCreatePanel themes={themes} format={format} />
-          <MultiMatchJoinPanel />
-        </>
+        <MultiMatchCreatePanel themes={themes} moi={moi} format={format} tuileDuFormat={tuileDuFormat} />
       )}
     </div>
   );
 }
 
 /**
- * Créer une partie à plusieurs, ou en rejoindre une.
+ * Créer une partie à plusieurs.
  *
  * Un seul geste : on choisit ses réglages — questions, temps, matière, et le
  * nombre de bots à la table — puis on lance. « Lancer la partie » crée
@@ -128,7 +96,7 @@ export function MultiConfig({ themes }: { themes: ThemeWithCount[] }) {
  * fermé la porte à qui rejoint après coup — un salon à trois bots n'aurait
  * plus jamais accueilli personne d'autre, alors qu'il reste cinq places.
  */
-export function MultiCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
+function MultiCreatePanel({ themes, moi, tuileDuFormat }: { themes: ThemeWithCount[]; moi: Moi; tuileDuFormat: ReactNode }) {
   const router = useRouter();
   const [count, setCount] = useState(10);
   const [timerSeconds, setTimerSeconds] = useState(15);
@@ -169,42 +137,38 @@ export function MultiCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
         : "La table est pleine ; tu lances quand tu veux, depuis le salon.";
 
   return (
-    <div className="flex flex-col gap-4">
-      <RangeeDeReglages titre="Réglages de la partie">
-        <Reglage nom="Questions" enveloppe="div">
-          <Crans value={count} options={QUESTION_COUNTS} etiquette="Questions" onChange={setCount} />
-        </Reglage>
-        <Reglage nom="Temps" enveloppe="div">
-          <Crans value={timerSeconds} options={TIMER_OPTIONS} label={(v) => `${v} s`} etiquette="Temps par question" onChange={setTimerSeconds} />
-        </Reglage>
-        <Reglage nom="Bots" enveloppe="div">
-          <Crans value={bots} options={BOT_COUNTS} etiquette="Bots à la table" onChange={setBots} />
-        </Reglage>
-        <Reglage nom="Matières" enveloppe="div" seul>
-          <MatieresPicker themes={themes} value={theme} onChange={setTheme} etiquette="Matières" />
-        </Reglage>
-      </RangeeDeReglages>
-
-      <PorteDeJeu
-        titre="Lancer la partie"
-        note={note}
-        resume={resume}
-        teinte="var(--candy-gold)"
-        bordure="#b8860b"
-        encre="#2a1c00"
-        principal
-        enCours={pending}
-        onClick={lancer}
+    <>
+      <Affiche
+        surtitre="Multijoueur"
+        titre="Partie rapide"
+        accroche="De deux à huit, les mêmes questions en même temps."
+        teinte={COULEURS_DES_MODES.multi.teinte}
+        visuel={<TableDeLAffiche moi={moi} bots={bots} places={MULTI_MAX_JOUEURS} />}
       >
-        <IconeMulti />
-      </PorteDeJeu>
+        <PorteDeJeu titre="Lancer la partie" note={note} resume={resume} {...COULEURS_DES_MODES.multi} principal enCours={pending} onClick={lancer} />
+        {error && <p className="text-xs" style={{ color: "var(--candy-lose-texte)" }}>{error}</p>}
+      </Affiche>
 
-      {error && <p className="text-xs" style={{ color: "var(--candy-lose-texte)" }}>{error}</p>}
-    </div>
+      <Ajustements titre="Ajuster la partie">
+        {tuileDuFormat}
+        <Tuile nom="Questions" valeur={count} note="dans la partie">
+          <Crans value={count} options={QUESTION_COUNTS} etiquette="Questions" onChange={setCount} />
+        </Tuile>
+        <Tuile nom="Temps" valeur={`${timerSeconds} s`} note="pour répondre">
+          <Crans value={timerSeconds} options={TIMER_OPTIONS} label={(v) => `${v} s`} etiquette="Temps par question" onChange={setTimerSeconds} />
+        </Tuile>
+        <Tuile nom="Bots" valeur={bots} note="déjà à la table">
+          <Crans value={bots} options={BOT_COUNTS} etiquette="Bots à la table" onChange={setBots} />
+        </Tuile>
+        <Tuile nom="Matières" large>
+          <MatieresPicker themes={themes} value={theme} onChange={setTheme} etiquette="Matières" />
+        </Tuile>
+      </Ajustements>
+    </>
   );
 }
 
-export function MultiJoinPanel() {
+function MultiJoinPanel() {
   const router = useRouter();
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
