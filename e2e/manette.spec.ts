@@ -299,6 +299,10 @@ test("l'atelier des figures se pilote à la manette : LB et RB, Y, Start qui gar
 
   await presser(page, RB);
   await expect(atelier.getByRole("tab", { name: "Yeux" })).toHaveAttribute("aria-selected", "true");
+  // Le premier bouton pressé allume le mode manette, et l'atelier montre ses
+  // touches : Start pour garder, et plus Échap.
+  await expect(atelier.getByText("Start", { exact: true })).toBeVisible();
+  await expect(atelier.getByText("Échap", { exact: true })).toBeHidden();
   await presser(page, LB);
   await presser(page, LB);
   await expect(atelier.getByRole("tab", { name: "Couleur" })).toHaveAttribute("aria-selected", "true");

@@ -3649,6 +3649,43 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   background: var(--border);
   color: var(--foreground);
 }
+/* Une touche de clavier : un cabochon carré, pas une pastille de manette. */
+.atelier-touche--clavier {
+  border-radius: 0.4rem;
+  border-color: var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 2px 0 var(--border);
+}
+/* Les touches de la manette ne se montrent qu'à qui joue à la manette —
+   `data-gamepad`, que GamepadNavigator pose sur la racine au premier bouton
+   pressé —, celles du clavier à tout le monde d'autre : Y, B et Start
+   s'affichaient par défaut, devant qui n'en avait pas (Pierre, 28 octobre
+   2026). */
+html:not([data-gamepad="on"]) [data-touche="manette"],
+html[data-gamepad="on"] [data-touche="clavier"] {
+  display: none;
+}
+.atelier-fermer {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  transition:
+    border-color 0.12s,
+    translate 0.08s ease-out;
+}
+.atelier-fermer:hover {
+  translate: 0 -2px;
+  border-color: color-mix(in srgb, var(--foreground) 35%, transparent);
+}
 @media (prefers-reduced-motion: reduce) {
   .atelier-rayons {
     animation: none;
