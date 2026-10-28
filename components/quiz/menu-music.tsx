@@ -78,6 +78,15 @@ export function MenuMusic() {
       ref={audioRef}
       src={menuTrack}
       loop
+      // Coupée, la piste ne se télécharge pas : `play()` la chargera si l'on
+      // remonte le son. Ce n'est pas qu'une économie. Sous Firefox, une
+      // source posée pendant qu'une navigation complète démarre — la réponse
+      // de /api/musique tombe souvent là, juste à l'arrivée sur l'écran — reste
+      // accrochée au chargement de la page SUIVANTE, et son `load` ne vient
+      // plus. C'est ce qui faisait expirer les parcours sur `page.goto` (voir
+      // e2e/parcours.ts, `aller`), et ce qui laisse tourner l'indicateur de
+      // l'onglet chez qui joue.
+      preload={amplitudeFor(level) > 0 ? undefined : "none"}
       onLoadedData={(e) => {
         e.currentTarget.volume = amplitudeFor(level);
       }}
