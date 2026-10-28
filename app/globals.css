@@ -2679,6 +2679,92 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   text-wrap: pretty;
 }
 
+/* LE DESSIN DANS LA BULLE (Tony, 21 et 27 octobre 2026). La bulle a sa largeur
+   dès le premier message — elle ne saute pas quand le dessin arrive —, puis
+   s'agrandit vers le haut, sa pointe restant sur l'orateur : le dessin se
+   révèle dedans et s'anime, et l'astuce vient dessous, en étiquette. */
+.trappe-mot__bulle[data-dessin] {
+  width: min(92%, 34rem);
+}
+.trappe-mot__dessin {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 450ms var(--royale-doux);
+}
+.trappe-mot__dessin > div {
+  overflow: hidden;
+}
+.trappe-mot__bulle[data-etendue] .trappe-mot__dessin {
+  grid-template-rows: 1fr;
+}
+.trappe-mot__dessin canvas {
+  display: block;
+  width: min(100%, 24rem);
+  aspect-ratio: 3 / 2;
+  margin: 0.4em auto 0;
+}
+/* L'ÉTIQUETTE DE L'ASTUCE : un sticker qui claque sous le dessin, à cheval
+   sur le bord droit de la bulle — elle ne cache ni le dessin ni le texte
+   (Tony, 27 octobre 2026). Elle tient sa place dès le départ : la bulle ne grandit
+   pas une seconde fois quand elle arrive. */
+.trappe-mot__etiquette {
+  position: relative;
+  display: grid;
+  gap: 0.1em;
+  width: fit-content;
+  max-width: 78%;
+  /* Elle déborde à droite, jamais vers le bas : la pointe de la bulle doit
+     rester sur l'orateur. */
+  margin: 0.8em -1.6em 0.1em auto;
+  padding: 0.5em 0.8em 0.6em;
+  background: #fff6cf;
+  border: 4px solid #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 6px 14px rgba(43, 15, 82, 0.32), 0 0 0 1px rgba(43, 15, 82, 0.1);
+  rotate: -4deg;
+  font-size: 0.85em;
+  line-height: 1.3;
+  visibility: hidden;
+}
+.trappe-mot__etiquette[data-visible] {
+  visibility: visible;
+  animation: trappe-etiquette-claque 550ms var(--royale-ressort) both;
+}
+@keyframes trappe-etiquette-claque {
+  from {
+    opacity: 0;
+    scale: 1.7;
+    rotate: -22deg;
+  }
+}
+.trappe-mot__etiquette small {
+  margin-bottom: 0;
+  color: #d13a80;
+}
+.trappe-mot__cle {
+  font-family: "Firefox Emoji", var(--font-display), system-ui, sans-serif;
+  font-size: 1.7em;
+  line-height: 1;
+  color: var(--candy-ink);
+}
+.trappe-mot__cle em {
+  font-style: normal;
+  color: #ff5fa8;
+}
+/* L'orateur parle SOUS les cases quand la bulle doit grandir : au milieu
+   d'elles, la bulle agrandie sortait de l'écran par le haut. */
+.trappe-tribune[data-sous] {
+  top: calc(100% + 4.5rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  .trappe-mot__dessin {
+    transition: none;
+  }
+  .trappe-mot__etiquette[data-visible] {
+    animation: none;
+  }
+}
+
 /* Le crochet d'une astuce — ses capitales —, en gras de couleur
    (components/quiz/astuce-en-valeur.tsx). */
 .astuce-fort {
