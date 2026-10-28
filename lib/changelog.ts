@@ -156,7 +156,7 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "ajout",
-        text: "**L’astuce claque en étiquette sous le dessin**, sa clé en grand («&nbsp;HEXA = 6&nbsp;», «&nbsp;7 8 9&nbsp;»)&nbsp;: un sticker posé à cheval sur le bord droit de la bulle, qui ne cache ni le dessin, ni le texte, ni la pointe de la bulle.",
+        text: "**Puis la personne qui présente chuchote l’astuce**&nbsp;: «&nbsp;psst…&nbsp;», une petite bulle au pointillé à côté d’elle, reliée par trois points, sa clé en grand («&nbsp;HEXA = 6&nbsp;», «&nbsp;7 8 9&nbsp;») — et elle se tourne vers ce qu’elle glisse. La bulle se pose du côté où il y a de la place, sous la grande&nbsp;: elle ne cache ni le dessin ni le texte.",
       },
       {
         kind: "changement",

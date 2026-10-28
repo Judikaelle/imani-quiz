@@ -2703,43 +2703,119 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   aspect-ratio: 3 / 2;
   margin: 0.4em auto 0;
 }
-/* L'ÉTIQUETTE DE L'ASTUCE : un sticker qui claque sous le dessin, à cheval
-   sur le bord droit de la bulle — elle ne cache ni le dessin ni le texte
-   (Tony, 27 octobre 2026). Elle tient sa place dès le départ : la bulle ne grandit
-   pas une seconde fois quand elle arrive. */
-.trappe-mot__etiquette {
-  position: relative;
+/* L'ASTUCE CHUCHOTÉE (Tony, 28 octobre 2026) : l'orateur la glisse dans une
+   petite bulle au pointillé, à côté de lui, reliée par trois points, avec son
+   « psst… » — un secret, et le pointillé des dessins. La trappe la place
+   (\`peintreDe\`) du côté où il y a de la place, juste sous la grande bulle. */
+.trappe-mot__chuchote {
+  position: absolute;
+  z-index: 7;
+  left: 0;
+  top: 0;
   display: grid;
-  gap: 0.1em;
-  width: fit-content;
-  max-width: 78%;
-  /* Elle déborde à droite, jamais vers le bas : la pointe de la bulle doit
-     rester sur l'orateur. */
-  margin: 0.8em -1.6em 0.1em auto;
-  padding: 0.5em 0.8em 0.6em;
-  background: #fff6cf;
-  border: 4px solid #ffffff;
-  border-radius: 14px;
-  box-shadow: 0 6px 14px rgba(43, 15, 82, 0.32), 0 0 0 1px rgba(43, 15, 82, 0.1);
-  rotate: -4deg;
-  font-size: 0.85em;
+  gap: 0.15em;
+  width: max-content;
+  max-width: min(40%, 19rem);
+  padding: 0.55em 0.85em 0.65em;
+  background: #ffffff;
+  color: var(--candy-ink);
+  border: 3px dotted var(--candy-ink);
+  border-radius: 16px;
+  font-size: clamp(0.85rem, 1.3vw, 1rem);
   line-height: 1.3;
+  rotate: -2.5deg;
   visibility: hidden;
 }
-.trappe-mot__etiquette[data-visible] {
-  visibility: visible;
-  animation: trappe-etiquette-claque 550ms var(--royale-ressort) both;
+.trappe-mot__chuchote[data-cote="droite"] {
+  rotate: 2.5deg;
 }
-@keyframes trappe-etiquette-claque {
+.trappe-mot__chuchote[data-visible] {
+  visibility: visible;
+  animation: trappe-chuchote 420ms var(--royale-ressort) both;
+}
+@keyframes trappe-chuchote {
   from {
     opacity: 0;
-    scale: 1.7;
-    rotate: -22deg;
+    scale: 0.5;
   }
 }
-.trappe-mot__etiquette small {
-  margin-bottom: 0;
-  color: #d13a80;
+.trappe-mot__psst {
+  position: absolute;
+  top: -1.1em;
+  right: 0.7em;
+  font-family: "Firefox Emoji", var(--font-display), system-ui, sans-serif;
+  font-size: 1.35em;
+  line-height: 1;
+  color: var(--candy-gold, #ffc63d);
+  text-shadow: 0 2px 0 var(--candy-ink);
+  rotate: 6deg;
+}
+.trappe-mot__chuchote[data-cote="droite"] .trappe-mot__psst {
+  right: auto;
+  left: 0.7em;
+  rotate: -6deg;
+}
+/* Les trois points, de la tête de l'orateur à la bulle : une pensée glissée. */
+.trappe-mot__points {
+  position: absolute;
+  z-index: 7;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 18px;
+  visibility: hidden;
+}
+.trappe-mot__points[data-visible] {
+  visibility: visible;
+}
+.trappe-mot__points[data-sans-orateur] {
+  display: none;
+}
+.trappe-mot__points i {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--candy-ink);
+}
+.trappe-mot__points[data-visible] i {
+  animation: trappe-point 300ms var(--royale-ressort) both;
+}
+.trappe-mot__points i:nth-child(1) {
+  width: 6px;
+  height: 6px;
+  right: 0;
+  bottom: 0;
+}
+.trappe-mot__points i:nth-child(2) {
+  width: 8px;
+  height: 8px;
+  right: 9px;
+  bottom: 4px;
+  animation-delay: 80ms;
+}
+.trappe-mot__points i:nth-child(3) {
+  width: 11px;
+  height: 11px;
+  right: 18px;
+  bottom: 9px;
+  animation-delay: 160ms;
+}
+/* Côté droit : les points partent de l'autre sens. */
+.trappe-mot__points[data-cote="droite"] {
+  scale: -1 1;
+}
+@keyframes trappe-point {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+}
+/* L'orateur se tourne vers ce qu'il chuchote. */
+.trappe-boule[data-chuchote="gauche"] .trappe-boule__figure {
+  rotate: -8deg;
+}
+.trappe-boule[data-chuchote="droite"] .trappe-boule__figure {
+  rotate: 8deg;
 }
 .trappe-mot__cle {
   font-family: "Firefox Emoji", var(--font-display), system-ui, sans-serif;
@@ -2760,7 +2836,8 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   .trappe-mot__dessin {
     transition: none;
   }
-  .trappe-mot__etiquette[data-visible] {
+  .trappe-mot__chuchote[data-visible],
+  .trappe-mot__points[data-visible] i {
     animation: none;
   }
 }
