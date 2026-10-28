@@ -40,6 +40,13 @@ test("l'atelier se referme d'un clic à côté ou sur sa croix, et ne montre la 
   // Un clic dans la fenêtre la laisse ouverte ; à côté, il la referme.
   await atelier(page).getByRole("heading", { name: "Ta figure" }).click();
   await expect(atelier(page)).toBeVisible();
+  // Le clic à côté se donne à la souris, sans les vérifications d'un clic sur
+  // un élément : il part donc tel quel, même pendant la transition d'arrivée
+  // sur le menu, qui court encore à cet instant. Il s'y est perdu une fois, au
+  // hook du 28 octobre 2026, en Chromium — l'atelier était resté ouvert. On
+  // attend la fin de la transition, comme le ferait n'importe qui. Firefox,
+  // qui n'expose pas `activeViewTransition`, passe aussitôt.
+  await page.waitForFunction(() => !(document as Document & { activeViewTransition?: unknown }).activeViewTransition);
   await page.mouse.click(12, 360);
   await expect(atelier(page)).toHaveCount(0);
 

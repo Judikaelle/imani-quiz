@@ -166,6 +166,10 @@ export const CHANGELOG: Release[] = [
         kind: "changement",
         text: "**Un parcours vérifie les trois**&nbsp;: la figure vivante dans la barre, la fermeture à côté et à la croix, et les touches selon qu’on tient une manette ou non.",
       },
+      {
+        kind: "correctif",
+        text: "**Ce parcours attend la fin de la transition d’arrivée sur le menu avant de cliquer à côté**&nbsp;: donné pendant qu’elle courait encore, le clic s’est perdu une fois au hook, en Chromium, et l’atelier était resté ouvert.",
+      },
     ],
   },
   {
