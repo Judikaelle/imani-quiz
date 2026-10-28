@@ -11,7 +11,9 @@ const eslintConfig = defineConfig([
   // "data/**" : ce que git ignore et qui reste sur la machine — bases locales,
   // sauvegardes, et les outils des lots de vérification de questions, qui
   // importent le code de Hyphe et non celui-ci (tsconfig.json l'exclut aussi).
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", ".claude/worktrees/**", "data/**"]),
+  // "Dessins et graphismes/**" : le dossier de dessins de Tony, que git ne suit
+  // pas — ses maquettes y gardent leurs propres scripts, hors du jeu.
+  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", ".claude/worktrees/**", "data/**", "Dessins et graphismes/**"]),
 ]);
 
 export default eslintConfig;

@@ -1,0 +1,1502 @@
+[
+  {
+    "question": "Combien de pattes a une araignée ?",
+    "choices": [
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "answer": "8",
+    "explanation": "Une araignée n'est pas un insecte : les insectes ont six pattes, les araignées en ont huit.",
+    "mnemonic": "Son corps est fait de deux boules, comme le chiffre 8.",
+    "crochet": "deux boules, comme le chiffre 8",
+    "dessin": "araignee",
+    "aVerifier": null
+  },
+  {
+    "question": "À quelle température l'eau bout-elle, au niveau de la mer ?",
+    "choices": [
+      "90 °C",
+      "100 °C",
+      "120 °C",
+      "212 °C"
+    ],
+    "answer": "100 °C",
+    "explanation": "En montagne, elle bout plus tôt : vers 70 °C au sommet de l'Everest. Le 212 de la liste, c'est la même chose en degrés Fahrenheit.",
+    "mnemonic": "Celsius a posé 0 à la glace et 100 à l'eau qui bout : son échelle tient en cent degrés.",
+    "crochet": "0 à la glace et 100 à l'eau qui bout",
+    "dessin": "ebullition",
+    "aVerifier": "l'eau bout vers 70 °C au sommet de l'Everest"
+  },
+  {
+    "question": "Combien de temps met la Lune pour faire le tour de la Terre ?",
+    "choices": [
+      "Un jour",
+      "Une semaine",
+      "Environ un mois",
+      "Un an"
+    ],
+    "answer": "Environ un mois",
+    "explanation": "Il lui faut 27 jours pour un tour, et 29 jours et demi pour revenir à la même phase.",
+    "mnemonic": "En anglais, moon et month ont la même racine : le mois est né de la Lune.",
+    "crochet": "moon et month",
+    "dessin": "lune",
+    "aVerifier": null
+  },
+  {
+    "question": "Quel est le plus grand organe du corps humain ?",
+    "choices": [
+      "Le foie",
+      "Les poumons",
+      "La peau",
+      "L'intestin"
+    ],
+    "answer": "La peau",
+    "explanation": "Étalée, la peau d'un adulte couvre près de 2 m², à peu près la surface d'une porte.",
+    "mnemonic": "Le piège : on le cherche à l'intérieur, alors qu'il nous enveloppe.",
+    "crochet": "il nous enveloppe",
+    "dessin": "peau",
+    "aVerifier": "près de 2 m² de peau chez un adulte"
+  },
+  {
+    "question": "Combien de côtés a un panneau STOP ?",
+    "choices": [
+      "6",
+      "7",
+      "8",
+      "10"
+    ],
+    "answer": "8",
+    "explanation": "C'est le seul panneau à huit côtés : on le reconnaît même de dos, ou couvert de neige.",
+    "mnemonic": "OCTO veut dire huit, comme les huit bras de l'octopus, la pieuvre.",
+    "crochet": "OCTO",
+    "dessin": "stop",
+    "aVerifier": null
+  },
+  {
+    "question": "Quel est le plus grand animal du monde ?",
+    "choices": [
+      "L'éléphant d'Afrique",
+      "La baleine bleue",
+      "Le requin-baleine",
+      "La girafe"
+    ],
+    "answer": "La baleine bleue",
+    "explanation": "Elle mesure jusqu'à 30 mètres, la longueur de deux bus et demi.",
+    "mnemonic": "Bleue comme la mer : le plus grand animal ne vit pas sur la terre ferme.",
+    "crochet": "Bleue comme la mer",
+    "dessin": "baleine",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien de secondes compte une heure ?",
+    "choices": [
+      "600",
+      "1 000",
+      "3 600",
+      "6 000"
+    ],
+    "answer": "3 600",
+    "explanation": "On compte le temps en soixante depuis Babylone, parce que 60 se divise par 2, 3, 4, 5 et 6.",
+    "mnemonic": "Soixante fois soixante : une rangée par minute, un point par seconde.",
+    "crochet": "Soixante fois soixante",
+    "dessin": "secondes",
+    "aVerifier": "le compte en soixante vient de Babylone"
+  },
+  {
+    "question": "Quelle est la formule chimique de l'eau ?",
+    "choices": [
+      "HO₂",
+      "H₂O",
+      "CO₂",
+      "O₂H"
+    ],
+    "answer": "H₂O",
+    "explanation": "Une molécule d'eau, c'est deux atomes d'hydrogène accrochés à un atome d'oxygène.",
+    "mnemonic": "La molécule a une tête de Mickey : un gros O, et deux petites oreilles H.",
+    "crochet": "une tête de Mickey",
+    "dessin": "eau",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien de touches a un piano classique ?",
+    "choices": [
+      "66",
+      "76",
+      "88",
+      "96"
+    ],
+    "answer": "88",
+    "explanation": "Il en a 52 blanches et 36 noires, sur un peu plus de sept octaves.",
+    "mnemonic": "Deux 8 côte à côte, comme deux mains posées sur le clavier.",
+    "crochet": "Deux 8 côte à côte",
+    "dessin": "piano",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien d'étoiles compte le drapeau européen ?",
+    "choices": [
+      "12",
+      "15",
+      "25",
+      "27"
+    ],
+    "answer": "12",
+    "explanation": "Leur nombre ne suit pas les pays membres : douze est un symbole d'unité, et il n'a jamais changé.",
+    "mnemonic": "Douze étoiles en cercle, placées comme les heures d'une horloge.",
+    "crochet": "placées comme les heures d'une horloge",
+    "dessin": "europe",
+    "aVerifier": null
+  },
+  {
+    "question": "Quelle est la capitale du Canada ?",
+    "choices": [
+      "Toronto",
+      "Montréal",
+      "Ottawa",
+      "Vancouver"
+    ],
+    "answer": "Ottawa",
+    "explanation": "En 1857, la reine Victoria l'a choisie entre Toronto, l'anglophone, et Montréal, la francophone.",
+    "mnemonic": "Même truc que Canberra : la capitale est le compromis, jamais la ville la plus connue.",
+    "crochet": "Même truc que Canberra",
+    "dessin": "ottawa",
+    "aVerifier": "choisie par la reine Victoria en 1857"
+  },
+  {
+    "question": "En quelle année a-t-on marché sur la Lune pour la première fois ?",
+    "choices": [
+      "1961",
+      "1965",
+      "1969",
+      "1972"
+    ],
+    "answer": "1969",
+    "explanation": "En juillet 1969, la mission Apollo 11 pose Neil Armstrong et Buzz Aldrin sur la Lune.",
+    "mnemonic": "Dans 69, le 6 et le 9 font la culbute, comme un corps en apesanteur.",
+    "crochet": "69, le 6 et le 9 font la culbute",
+    "dessin": "lune1969",
+    "aVerifier": null
+  },
+  {
+    "question": "Quel est l'os le plus long du corps humain ?",
+    "choices": [
+      "L'humérus",
+      "Le tibia",
+      "Le fémur",
+      "La colonne vertébrale"
+    ],
+    "answer": "Le fémur",
+    "explanation": "Il mesure environ un quart de la taille d'une personne : près de 45 cm pour 1,80 m. La colonne, elle, n'est pas un os mais une pile de vertèbres.",
+    "mnemonic": "Un quart de ta taille : le fémur va de la hanche au genou.",
+    "crochet": "Un quart de ta taille",
+    "dessin": "femur",
+    "aVerifier": "un quart de la taille, près de 45 cm pour 1,80 m"
+  },
+  {
+    "question": "Quel métal est liquide à température ambiante ?",
+    "choices": [
+      "Le plomb",
+      "Le mercure",
+      "L'aluminium",
+      "L'étain"
+    ],
+    "answer": "Le mercure",
+    "explanation": "Il ne gèle qu'à −39 °C, et on l'a longtemps mis dans les thermomètres.",
+    "mnemonic": "Son symbole Hg vient du latin hydrargyrum, « l'eau d'argent ».",
+    "crochet": "hydrargyrum, « l'eau d'argent »",
+    "dessin": "mercure",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien de joueurs compte une équipe de rugby à XV sur le terrain ?",
+    "choices": [
+      "11",
+      "13",
+      "15",
+      "16"
+    ],
+    "answer": "15",
+    "explanation": "Huit avants poussent en mêlée, sept arrières courent derrière.",
+    "mnemonic": "Le piège n'en est pas un : le nombre est dans le nom, en chiffres romains.",
+    "crochet": "le nombre est dans le nom",
+    "dessin": "rugby",
+    "aVerifier": null
+  },
+  {
+    "question": "Quelle planète est célèbre pour ses anneaux ?",
+    "choices": [
+      "Jupiter",
+      "Saturne",
+      "Uranus",
+      "Neptune"
+    ],
+    "answer": "Saturne",
+    "explanation": "Faits de glace et de roche, ses anneaux sont immenses mais souvent épais de quelques dizaines de mètres seulement.",
+    "mnemonic": "Elle est si légère qu'elle flotterait dans une baignoire assez grande.",
+    "crochet": "si légère qu'elle flotterait",
+    "dessin": "saturne",
+    "aVerifier": null
+  },
+  {
+    "question": "Quelle est la plus grande île du monde ?",
+    "choices": [
+      "L'Australie",
+      "Madagascar",
+      "Le Groenland",
+      "Bornéo"
+    ],
+    "answer": "Le Groenland",
+    "explanation": "Le Groenland fait plus de 2 millions de km², quatre fois la France.",
+    "mnemonic": "Le piège : l'Australie est un continent, donc pas une île.",
+    "crochet": "l'Australie est un continent",
+    "dessin": "groenland",
+    "aVerifier": null
+  },
+  {
+    "question": "Sur un dé, quelle face est opposée au 2 ?",
+    "choices": [
+      "1",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": "5",
+    "explanation": "Le 1 et le 6, le 2 et le 5, le 3 et le 4 se tournent toujours le dos.",
+    "mnemonic": "Deux faces opposées font toujours 7.",
+    "crochet": "toujours 7",
+    "dessin": "de",
+    "aVerifier": null
+  },
+  {
+    "question": "Quel gaz trouve-t-on le plus dans l'air que l'on respire ?",
+    "choices": [
+      "L'oxygène",
+      "L'azote",
+      "Le dioxyde de carbone",
+      "L'argon"
+    ],
+    "answer": "L'azote",
+    "explanation": "L'air contient 78 % d'azote, et seulement 21 % d'oxygène.",
+    "mnemonic": "Presque 4 bouffées d'air sur 5 sont de l'azote.",
+    "crochet": "4 bouffées d'air sur 5",
+    "dessin": "azote",
+    "aVerifier": null
+  },
+  {
+    "question": "Quelle langue parle-t-on au Brésil ?",
+    "choices": [
+      "L'espagnol",
+      "Le portugais",
+      "Le brésilien",
+      "Le français"
+    ],
+    "answer": "Le portugais",
+    "explanation": "C'est le seul pays d'Amérique du Sud dont la langue officielle est le portugais.",
+    "mnemonic": "En 1494, le traité de Tordesillas coupe le monde en deux : l'est au Portugal, et le Brésil tombe de ce côté.",
+    "crochet": "le traité de Tordesillas",
+    "dessin": "bresil",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien de vertèbres a le cou d'une girafe ?",
+    "choices": [
+      "7",
+      "14",
+      "21",
+      "40"
+    ],
+    "answer": "7",
+    "explanation": "Autant que le nôtre : chacune des siennes peut mesurer plus de 25 cm.",
+    "mnemonic": "Girafe ou humain, presque tous les mammifères ont 7 vertèbres au cou.",
+    "crochet": "presque tous les mammifères ont 7 vertèbres au cou",
+    "dessin": "girafe",
+    "aVerifier": "chaque vertèbre du cou peut dépasser 25 cm"
+  },
+  {
+    "question": "Combien de zéros compte un million ?",
+    "choices": [
+      "5",
+      "6",
+      "7",
+      "9"
+    ],
+    "answer": "6",
+    "explanation": "Un milliard en a neuf : on ajoute trois zéros à chaque fois.",
+    "mnemonic": "Deux paquets de trois zéros : mille, puis mille fois mille.",
+    "crochet": "Deux paquets de trois zéros",
+    "dessin": "million",
+    "aVerifier": null
+  },
+  {
+    "question": "Quelle est l'étoile la plus proche de la Terre ?",
+    "choices": [
+      "Proxima du Centaure",
+      "Sirius",
+      "Le Soleil",
+      "L'étoile polaire"
+    ],
+    "answer": "Le Soleil",
+    "explanation": "Juste après lui vient Proxima du Centaure, à 4,2 années-lumière.",
+    "mnemonic": "Le piège : le Soleil est une étoile, et de loin la plus proche.",
+    "crochet": "le Soleil est une étoile",
+    "dessin": "proche",
+    "aVerifier": null
+  },
+  {
+    "question": "Quel est le seul mammifère capable de vraiment voler ?",
+    "choices": [
+      "L'écureuil volant",
+      "La chauve-souris",
+      "Le colugo",
+      "Le pangolin"
+    ],
+    "answer": "La chauve-souris",
+    "explanation": "L'écureuil volant et le colugo ne font que planer : la chauve-souris, elle, bat des ailes.",
+    "mnemonic": "Son nom le dit : une souris avec des ailes, donc un mammifère.",
+    "crochet": "une souris avec des ailes",
+    "dessin": "chauve",
+    "aVerifier": null
+  },
+  {
+    "question": "Quelle est la profondeur maximale des océans, environ ?",
+    "choices": [
+      "4 km",
+      "7 km",
+      "11 km",
+      "20 km"
+    ],
+    "answer": "11 km",
+    "explanation": "Le point le plus profond est la fosse des Mariannes, dans le Pacifique.",
+    "mnemonic": "On y noierait l'Everest : son sommet serait encore à 2 km sous l'eau.",
+    "crochet": "y noierait l'Everest",
+    "dessin": "mariannes",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien de cavités compte le cœur humain ?",
+    "choices": [
+      "2",
+      "3",
+      "4",
+      "6"
+    ],
+    "answer": "4",
+    "explanation": "Deux oreillettes reçoivent le sang, deux ventricules le renvoient : à droite vers les poumons, à gauche vers le corps.",
+    "mnemonic": "Deux étages et deux côtés : en haut on reçoit, en bas on pousse.",
+    "crochet": "Deux étages et deux côtés",
+    "dessin": "coeur",
+    "aVerifier": null
+  },
+  {
+    "question": "Quel est l'animal terrestre le plus rapide ?",
+    "choices": [
+      "Le lion",
+      "Le guépard",
+      "L'antilope",
+      "Le lévrier"
+    ],
+    "answer": "Le guépard",
+    "explanation": "Il pointe à environ 110 km/h, mais ne tient ce sprint qu'une trentaine de secondes.",
+    "mnemonic": "Le guépard est un sprinteur, pas un marathonien : il s'épuise en moins d'une minute.",
+    "crochet": "un sprinteur, pas un marathonien",
+    "dessin": "guepard",
+    "aVerifier": "110 km/h ; sprint d'une trentaine de secondes"
+  },
+  {
+    "question": "Quel arbre détient le record de hauteur ?",
+    "choices": [
+      "Le baobab",
+      "Le séquoia",
+      "L'eucalyptus",
+      "Le chêne"
+    ],
+    "answer": "Le séquoia",
+    "explanation": "Le plus haut connu, surnommé Hyperion, mesure environ 116 m, en Californie.",
+    "mnemonic": "Il dépasse la statue de la Liberté, socle compris, qui fait 93 m.",
+    "crochet": "la statue de la Liberté, socle compris",
+    "dessin": "sequoia",
+    "aVerifier": "Hyperion ≈ 116 m ; la statue avec son socle ≈ 93 m"
+  },
+  {
+    "question": "Combien d'yeux a une abeille ?",
+    "choices": [
+      "2",
+      "4",
+      "5",
+      "8"
+    ],
+    "answer": "5",
+    "explanation": "Deux gros yeux à facettes sur les côtés, et trois petits yeux simples sur le dessus de la tête.",
+    "mnemonic": "Deux gros et trois petits : les petits, sur le front, guettent la lumière.",
+    "crochet": "Deux gros et trois petits",
+    "dessin": "abeille",
+    "aVerifier": null
+  },
+  {
+    "question": "Quel est le plus grand oiseau du monde ?",
+    "choices": [
+      "Le condor",
+      "L'autruche",
+      "L'émeu",
+      "L'albatros"
+    ],
+    "answer": "L'autruche",
+    "explanation": "Elle peut dépasser 2,5 m et 100 kg, et court à 70 km/h sans pouvoir voler.",
+    "mnemonic": "Son œil est plus gros que son cerveau : environ 5 cm de large.",
+    "crochet": "œil est plus gros que son cerveau",
+    "dessin": "autruche",
+    "aVerifier": "œil ≈ 5 cm, plus gros que son cerveau"
+  },
+  {
+    "question": "Quelle distance la lumière parcourt-elle en une seconde ?",
+    "choices": [
+      "3 000 km",
+      "30 000 km",
+      "300 000 km",
+      "3 millions de km"
+    ],
+    "answer": "300 000 km",
+    "explanation": "C'est la limite de vitesse de l'Univers : rien ne va plus vite qu'elle.",
+    "mnemonic": "En une seconde, elle ferait sept fois et demie le tour de la Terre.",
+    "crochet": "sept fois et demie le tour de la Terre",
+    "dessin": "lumiere",
+    "aVerifier": null
+  },
+  {
+    "question": "Quel est le symbole chimique du fer ?",
+    "choices": [
+      "Fr",
+      "Fe",
+      "F",
+      "Ir"
+    ],
+    "answer": "Fe",
+    "explanation": "Il vient du latin ferrum. Le noyau de la Terre est fait surtout de fer.",
+    "mnemonic": "Le latin FErrum a donné fer, ferraille et ferroviaire.",
+    "crochet": "FErrum",
+    "dessin": "fer",
+    "aVerifier": null
+  },
+  {
+    "question": "Quel est le symbole chimique du sodium ?",
+    "choices": [
+      "So",
+      "Sd",
+      "Na",
+      "S"
+    ],
+    "answer": "Na",
+    "explanation": "Il vient de son nom latin, natrium. Uni au chlore, il fait le sel de table.",
+    "mnemonic": "Na comme NAtrium : le sel de cuisine, c'est NaCl.",
+    "crochet": "NAtrium",
+    "dessin": "sel",
+    "aVerifier": null
+  },
+  {
+    "question": "De quoi est fait un diamant ?",
+    "choices": [
+      "De quartz",
+      "De carbone",
+      "De verre",
+      "De sel"
+    ],
+    "answer": "De carbone",
+    "explanation": "Ses atomes de carbone sont serrés en un réseau très rigide : c'est le minéral naturel le plus dur.",
+    "mnemonic": "Diamant et mine de crayon : le même carbone, rangé autrement.",
+    "crochet": "le même carbone",
+    "dessin": "diamant",
+    "aVerifier": null
+  },
+  {
+    "question": "De quel gaz le Soleil est-il surtout fait ?",
+    "choices": [
+      "D'oxygène",
+      "D'hydrogène",
+      "De méthane",
+      "D'azote"
+    ],
+    "answer": "D'hydrogène",
+    "explanation": "En son cœur, l'hydrogène fusionne en hélium : c'est ce qui le fait briller.",
+    "mnemonic": "L'hydrogène, le premier élément du tableau, est le carburant des étoiles.",
+    "crochet": "le premier élément du tableau",
+    "dessin": "hydrogene",
+    "aVerifier": "≈ 73 % d'hydrogène et 25 % d'hélium, en masse"
+  },
+  {
+    "question": "Combien de dents de lait a un enfant ?",
+    "choices": [
+      "16",
+      "20",
+      "24",
+      "32"
+    ],
+    "answer": "20",
+    "explanation": "Elles tombent à partir de 6 ans environ, et l'adulte finira avec 32 dents.",
+    "mnemonic": "Les douze en plus, les grosses molaires du fond, poussent sans dent de lait avant elles.",
+    "crochet": "les grosses molaires du fond",
+    "dessin": "lait",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien de litres de sang a un adulte, environ ?",
+    "choices": [
+      "1 litre",
+      "5 litres",
+      "10 litres",
+      "20 litres"
+    ],
+    "answer": "5 litres",
+    "explanation": "Au repos, le cœur fait passer tout ce sang dans le corps en une minute environ.",
+    "mnemonic": "Le cœur pompe environ 5 litres par minute : tout le sang, chaque minute.",
+    "crochet": "environ 5 litres par minute",
+    "dessin": "sang",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien de pattes a un crabe ?",
+    "choices": [
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "answer": "10",
+    "explanation": "Huit pattes pour marcher de côté, et deux pinces, qui sont aussi des pattes.",
+    "mnemonic": "Le crabe est un DÉCApode : DÉCA veut dire dix, comme dans décade.",
+    "crochet": "DÉCApode",
+    "dessin": "crabe",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien de bosses a un dromadaire ?",
+    "choices": [
+      "Une",
+      "Deux",
+      "Trois",
+      "Aucune"
+    ],
+    "answer": "Une",
+    "explanation": "Le chameau de Bactriane, lui, en a deux. Et ces bosses stockent de la graisse, pas de l'eau.",
+    "mnemonic": "Couche les lettres : le D a une bosse, le B en a deux, pour Dromadaire et Bactriane.",
+    "crochet": "le D a une bosse, le B en a deux",
+    "dessin": "dromadaire",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien de bras a une étoile de mer, le plus souvent ?",
+    "choices": [
+      "4",
+      "5",
+      "6",
+      "8"
+    ],
+    "answer": "5",
+    "explanation": "Si elle en perd un, il repousse, et chez certaines espèces un bras seul refait une étoile entière.",
+    "mnemonic": "Comme les cinq doigts d'une main : la plupart en ont cinq, certaines bien plus.",
+    "crochet": "les cinq doigts d'une main",
+    "dessin": "etoiledemer",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien de temps dure la grossesse d'une éléphante ?",
+    "choices": [
+      "9 mois",
+      "12 mois",
+      "22 mois",
+      "36 mois"
+    ],
+    "answer": "22 mois",
+    "explanation": "C'est la plus longue des mammifères terrestres, et l'éléphanteau pèse déjà une centaine de kilos.",
+    "mnemonic": "Une éléphante attend presque deux ans : le temps de deux grossesses humaines et demie.",
+    "crochet": "presque deux ans",
+    "dessin": "elephant",
+    "aVerifier": null
+  },
+  {
+    "question": "Qu'est-ce qui rend les flamants roses ?",
+    "choices": [
+      "Leur sang",
+      "Leur nourriture",
+      "Le soleil",
+      "Leurs gènes"
+    ],
+    "answer": "Leur nourriture",
+    "explanation": "Les petites crevettes et les algues qu'ils mangent contiennent des pigments roses. À la naissance, un flamant est gris.",
+    "mnemonic": "Ils sont ce qu'ils mangent : sans crevettes, ils pâlissent.",
+    "crochet": "ce qu'ils mangent",
+    "dessin": "flamant",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien de fois par seconde un colibri bat-il des ailes, environ ?",
+    "choices": [
+      "2",
+      "10",
+      "50",
+      "500"
+    ],
+    "answer": "50",
+    "explanation": "Certains dépassent 80 battements par seconde, assez pour faire du surplace et même reculer.",
+    "mnemonic": "Ses ailes vont si vite qu'on les entend bourdonner : en anglais, c'est le hummingbird.",
+    "crochet": "qu'on les entend bourdonner",
+    "dessin": "colibri",
+    "aVerifier": "≈ 50 battements par seconde selon les espèces"
+  },
+  {
+    "question": "Lequel de ces animaux vit le plus longtemps ?",
+    "choices": [
+      "L'éléphant",
+      "Le perroquet",
+      "La tortue géante",
+      "Le cheval"
+    ],
+    "answer": "La tortue géante",
+    "explanation": "Une tortue géante peut dépasser 150 ans. Le perroquet, souvent cité, atteint plutôt 80 ans.",
+    "mnemonic": "Lente à tout, même à vieillir : la tortue géante passe les 150 ans.",
+    "crochet": "Lente à tout, même à vieillir",
+    "dessin": "tortue",
+    "aVerifier": "tortue géante > 150 ans ; grands perroquets ≈ 80 ans"
+  },
+  {
+    "question": "Quel est le plus petit os du corps humain ?",
+    "choices": [
+      "L'étrier",
+      "La phalange de l'orteil",
+      "Le coccyx",
+      "La rotule"
+    ],
+    "answer": "L'étrier",
+    "explanation": "Il se trouve dans l'oreille, mesure environ 3 mm, et transmet les sons à l'oreille interne.",
+    "mnemonic": "Il a la forme d'un étrier de cavalier, d'où son nom.",
+    "crochet": "la forme d'un étrier de cavalier",
+    "dessin": "etrier",
+    "aVerifier": null
+  },
+  {
+    "question": "Au repos, combien de fois par minute bat le cœur d'un adulte, environ ?",
+    "choices": [
+      "20",
+      "70",
+      "150",
+      "300"
+    ],
+    "answer": "70",
+    "explanation": "Chez une personne au repos, on compte en général entre 60 et 100 battements par minute.",
+    "mnemonic": "Un peu plus vite que la trotteuse d'une horloge : à peu près un battement par seconde.",
+    "crochet": "la trotteuse d'une horloge",
+    "dessin": "pouls",
+    "aVerifier": null
+  },
+  {
+    "question": "De combien poussent les cheveux en un mois, environ ?",
+    "choices": [
+      "1 mm",
+      "1 cm",
+      "5 cm",
+      "10 cm"
+    ],
+    "answer": "1 cm",
+    "explanation": "Ça fait une douzaine de centimètres par an : la longueur d'une règle d'écolier en deux ans et demi.",
+    "mnemonic": "Un centimètre par mois : à peu près la largeur d'un ongle.",
+    "crochet": "Un centimètre par mois",
+    "dessin": "cheveux",
+    "aVerifier": null
+  },
+  {
+    "question": "Quelle part du corps d'un adulte est faite d'eau, environ ?",
+    "choices": [
+      "10 %",
+      "30 %",
+      "60 %",
+      "90 %"
+    ],
+    "answer": "60 %",
+    "explanation": "Un bébé en contient encore plus, près de 75 %.",
+    "mnemonic": "Plus de la moitié de ton poids est de l'eau : trois cinquièmes, environ.",
+    "crochet": "trois cinquièmes",
+    "dessin": "eaucorps",
+    "aVerifier": null
+  },
+  {
+    "question": "Quel métal conduit le mieux l'électricité ?",
+    "choices": [
+      "Le cuivre",
+      "L'or",
+      "L'argent",
+      "L'aluminium"
+    ],
+    "answer": "L'argent",
+    "explanation": "Le cuivre arrive juste derrière, et c'est lui qu'on met dans les fils : il coûte bien moins cher.",
+    "mnemonic": "L'argent gagne d'un cheveu, mais le cuivre gagne au prix : d'où les fils orange.",
+    "crochet": "le cuivre gagne au prix",
+    "dessin": "argent",
+    "aVerifier": "conductivité : argent ≈ 105 % du cuivre"
+  },
+  {
+    "question": "Qu'est-ce qu'une année-lumière ?",
+    "choices": [
+      "Une durée",
+      "Une distance",
+      "Une vitesse",
+      "Une luminosité"
+    ],
+    "answer": "Une distance",
+    "explanation": "C'est le chemin que parcourt la lumière en un an : environ 9 500 milliards de kilomètres.",
+    "mnemonic": "Le piège est dans le nom : une année-lumière se mesure en kilomètres.",
+    "crochet": "une année-lumière se mesure en kilomètres",
+    "dessin": "anneelumiere",
+    "aVerifier": null
+  },
+  {
+    "question": "Quelle est la capitale du Brésil ?",
+    "choices": [
+      "Rio de Janeiro",
+      "São Paulo",
+      "Brasília",
+      "Salvador"
+    ],
+    "answer": "Brasília",
+    "explanation": "Elle a été bâtie de toutes pièces au centre du pays, inaugurée en 1960, et son plan a la forme d'un avion.",
+    "mnemonic": "La capitale porte le nom du pays : Brasil, en portugais.",
+    "crochet": "porte le nom du pays",
+    "dessin": "brasilia",
+    "aVerifier": null
+  },
+  {
+    "question": "Quelle est la capitale de la Turquie ?",
+    "choices": [
+      "Istanbul",
+      "Ankara",
+      "Izmir",
+      "Antalya"
+    ],
+    "answer": "Ankara",
+    "explanation": "Atatürk l'a choisie en 1923, au cœur de l'Anatolie, loin de l'ancienne capitale impériale.",
+    "mnemonic": "Istanbul est la plus grande, mais la capitale est au centre du pays.",
+    "crochet": "la capitale est au centre du pays",
+    "dessin": "ankara",
+    "aVerifier": null
+  },
+  {
+    "question": "Quel est le plus haut sommet d'Afrique ?",
+    "choices": [
+      "Le mont Kenya",
+      "Le Kilimandjaro",
+      "Le Ruwenzori",
+      "Le mont Cameroun"
+    ],
+    "answer": "Le Kilimandjaro",
+    "explanation": "Il culmine à 5 895 m, et c'est un volcan isolé, pas le sommet d'une chaîne.",
+    "mnemonic": "Il se dresse seul au milieu de la plaine, sans montagne autour.",
+    "crochet": "seul au milieu de la plaine",
+    "dessin": "kilimandjaro",
+    "aVerifier": null
+  },
+  {
+    "question": "Quel est le plus long fleuve de France ?",
+    "choices": [
+      "La Seine",
+      "La Loire",
+      "Le Rhône",
+      "La Garonne"
+    ],
+    "answer": "La Loire",
+    "explanation": "Elle parcourt un peu plus de 1 000 km, du Massif central à l'Atlantique, sans jamais quitter la France.",
+    "mnemonic": "La Loire est le seul fleuve français à passer les 1 000 km.",
+    "crochet": "le seul fleuve français à passer les 1 000 km",
+    "dessin": "loire",
+    "aVerifier": null
+  },
+  {
+    "question": "Quel pays compte le plus de fuseaux horaires ?",
+    "choices": [
+      "La Russie",
+      "Les États-Unis",
+      "La France",
+      "La Chine"
+    ],
+    "answer": "La France",
+    "explanation": "Avec ses territoires d'outre-mer, la France en compte douze, contre onze pour la Russie.",
+    "mnemonic": "Grâce à l'outre-mer, le soleil ne se couche jamais sur la France.",
+    "crochet": "le soleil ne se couche jamais sur la France",
+    "dessin": "fuseaux",
+    "aVerifier": null
+  },
+  {
+    "question": "Quel est le plus petit océan ?",
+    "choices": [
+      "L'océan Indien",
+      "L'océan Arctique",
+      "L'océan Austral",
+      "L'océan Atlantique"
+    ],
+    "answer": "L'océan Arctique",
+    "explanation": "Il est plus de dix fois plus petit que le Pacifique, et gelé une bonne partie de l'année.",
+    "mnemonic": "Tout en haut du globe, le plus petit est aussi le plus froid.",
+    "crochet": "le plus petit est aussi le plus froid",
+    "dessin": "arctique",
+    "aVerifier": null
+  },
+  {
+    "question": "Dans quelle région se trouve le Mont-Saint-Michel ?",
+    "choices": [
+      "La Bretagne",
+      "La Normandie",
+      "Les Pays de la Loire",
+      "L'Île-de-France"
+    ],
+    "answer": "La Normandie",
+    "explanation": "La limite avec la Bretagne suit le Couesnon, qui se jette dans la baie juste à côté du Mont.",
+    "mnemonic": "« Le Couesnon dans sa folie a mis le Mont en Normandie » : le dicton dit tout.",
+    "crochet": "a mis le Mont en Normandie",
+    "dessin": "couesnon",
+    "aVerifier": null
+  },
+  {
+    "question": "Quel est le plus grand pays du monde ?",
+    "choices": [
+      "Le Canada",
+      "La Chine",
+      "La Russie",
+      "Les États-Unis"
+    ],
+    "answer": "La Russie",
+    "explanation": "Avec plus de 17 millions de km², elle couvre plus du dixième des terres émergées.",
+    "mnemonic": "Elle fait presque deux fois le Canada, qui est pourtant deuxième.",
+    "crochet": "presque deux fois le Canada",
+    "dessin": "russie",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien d'États comptent les États-Unis ?",
+    "choices": [
+      "48",
+      "50",
+      "51",
+      "52"
+    ],
+    "answer": "50",
+    "explanation": "Les derniers arrivés sont l'Alaska et Hawaï, tous deux en 1959.",
+    "mnemonic": "Sur le drapeau, une étoile par État, et 13 bandes pour les 13 colonies du départ.",
+    "crochet": "une étoile par État",
+    "dessin": "usa",
+    "aVerifier": null
+  },
+  {
+    "question": "Quel est le point le plus bas des terres émergées ?",
+    "choices": [
+      "La mer Caspienne",
+      "La mer Morte",
+      "La vallée de la Mort",
+      "Le lac Baïkal"
+    ],
+    "answer": "La mer Morte",
+    "explanation": "Sa rive est à environ 430 m sous le niveau de la mer, et elle baisse encore chaque année.",
+    "mnemonic": "Mer Morte : si salée que presque rien n'y vit, et qu'on y flotte sans nager.",
+    "crochet": "Morte",
+    "dessin": "mermorte",
+    "aVerifier": "rive ≈ −430 m, en baisse d'environ 1 m par an"
+  },
+  {
+    "question": "De combien la tour Eiffel peut-elle grandir par une chaude journée d'été ?",
+    "choices": [
+      "1 mm",
+      "1 cm",
+      "15 cm",
+      "1 m"
+    ],
+    "answer": "15 cm",
+    "explanation": "Le fer se dilate à la chaleur, et son sommet penche même un peu, à l'opposé du soleil.",
+    "mnemonic": "La Dame de fer grandit au soleil, comme tout métal qui chauffe.",
+    "crochet": "grandit au soleil",
+    "dessin": "eiffel",
+    "aVerifier": "jusqu'à 15 cm environ"
+  },
+  {
+    "question": "Combien mesure le tour de la Terre, environ ?",
+    "choices": [
+      "4 000 km",
+      "40 000 km",
+      "400 000 km",
+      "4 millions de km"
+    ],
+    "answer": "40 000 km",
+    "explanation": "En 1791, on a défini le mètre comme un dix-millionième du quart de méridien : d'où ce compte presque rond.",
+    "mnemonic": "Le mètre est né de la Terre : 10 000 km du pôle à l'équateur, fois quatre.",
+    "crochet": "Le mètre est né de la Terre",
+    "dessin": "meridien",
+    "aVerifier": null
+  },
+  {
+    "question": "En quelle année le mur de Berlin est-il tombé ?",
+    "choices": [
+      "1979",
+      "1985",
+      "1989",
+      "1991"
+    ],
+    "answer": "1989",
+    "explanation": "Le 9 novembre 1989, les gens de Berlin-Est ont pu passer à l'Ouest, et le mur a été abattu peu après.",
+    "mnemonic": "Deux cents ans après 1789, une autre révolution : 1989.",
+    "crochet": "Deux cents ans après 1789",
+    "dessin": "berlin",
+    "aVerifier": null
+  },
+  {
+    "question": "En quelle année Christophe Colomb atteint-il l'Amérique ?",
+    "choices": [
+      "1453",
+      "1492",
+      "1515",
+      "1610"
+    ],
+    "answer": "1492",
+    "explanation": "Il cherchait une route vers l'Inde par l'ouest, et a cru jusqu'au bout l'avoir trouvée.",
+    "mnemonic": "En anglais, ça rime : « In fourteen hundred ninety-two, Columbus sailed the ocean blue ».",
+    "crochet": "« In fourteen hundred ninety-two, Columbus sailed the ocean blue »",
+    "dessin": "colomb",
+    "aVerifier": null
+  },
+  {
+    "question": "Qui a été le premier être humain dans l'espace ?",
+    "choices": [
+      "Neil Armstrong",
+      "Youri Gagarine",
+      "John Glenn",
+      "Valentina Terechkova"
+    ],
+    "answer": "Youri Gagarine",
+    "explanation": "Le 12 avril 1961, il fait un tour de la Terre en 108 minutes.",
+    "mnemonic": "Huit ans avant les premiers pas sur la Lune : 1961, puis 1969.",
+    "crochet": "Huit ans avant les premiers pas sur la Lune",
+    "dessin": "gagarine",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien de temps la grande pyramide de Gizeh a-t-elle été la plus haute construction humaine ?",
+    "choices": [
+      "100 ans",
+      "500 ans",
+      "1 000 ans",
+      "Près de 4 000 ans"
+    ],
+    "answer": "Près de 4 000 ans",
+    "explanation": "Elle a gardé le record jusqu'au XIVe siècle, quand la flèche d'une cathédrale anglaise l'a dépassée.",
+    "mnemonic": "Bâtie vers 2560 avant notre ère, elle est restée en tête jusqu'en 1311.",
+    "crochet": "elle est restée en tête jusqu'en 1311",
+    "dessin": "pyramide",
+    "aVerifier": "dépassée par la cathédrale de Lincoln vers 1311"
+  },
+  {
+    "question": "Sur quelle île Napoléon est-il mort ?",
+    "choices": [
+      "L'île d'Elbe",
+      "Sainte-Hélène",
+      "La Corse",
+      "Malte"
+    ],
+    "answer": "Sainte-Hélène",
+    "explanation": "Exilé par les Britanniques en plein Atlantique sud, il y meurt en 1821.",
+    "mnemonic": "Une vie d'îles : né en Corse, exilé à l'île d'Elbe, mort à Sainte-Hélène.",
+    "crochet": "né en Corse, exilé à l'île d'Elbe, mort à Sainte-Hélène",
+    "dessin": "iles",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien de temps a duré le tout premier vol des frères Wright, en 1903 ?",
+    "choices": [
+      "12 secondes",
+      "2 minutes",
+      "1 heure",
+      "1 journée"
+    ],
+    "answer": "12 secondes",
+    "explanation": "Ce jour-là, l'avion a parcouru 37 mètres.",
+    "mnemonic": "Ce premier vol tiendrait entre les ailes d'un Airbus A380, larges de 80 m.",
+    "crochet": "tiendrait entre les ailes d'un Airbus A380",
+    "dessin": "wright",
+    "aVerifier": null
+  },
+  {
+    "question": "Qui a fait connaître l'imprimerie en Europe, vers 1450 ?",
+    "choices": [
+      "Léonard de Vinci",
+      "Gutenberg",
+      "Galilée",
+      "Érasme"
+    ],
+    "answer": "Gutenberg",
+    "explanation": "Avec ses caractères mobiles en métal, on compose une page lettre par lettre, puis on réutilise les lettres.",
+    "mnemonic": "Sa Bible imprimée compte parmi les tout premiers livres faits sur une presse en Europe.",
+    "crochet": "Bible imprimée",
+    "dessin": "gutenberg",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien mesure la Joconde, sans son cadre ?",
+    "choices": [
+      "30 × 20 cm",
+      "77 × 53 cm",
+      "1,5 × 1 m",
+      "2 × 3 m"
+    ],
+    "answer": "77 × 53 cm",
+    "explanation": "Elle est peinte sur un panneau de bois de peuplier, et se trouve au Louvre.",
+    "mnemonic": "Bien plus petite qu'on croit : un peu moins qu'une affiche A1.",
+    "crochet": "un peu moins qu'une affiche A1",
+    "dessin": "joconde",
+    "aVerifier": null
+  },
+  {
+    "question": "De quelle couleur est la « boîte noire » d'un avion ?",
+    "choices": [
+      "Noire",
+      "Orange",
+      "Grise",
+      "Blanche"
+    ],
+    "answer": "Orange",
+    "explanation": "Elle enregistre les voix du cockpit et les données du vol, et résiste au feu comme aux chocs.",
+    "mnemonic": "On la peint orange vif pour la retrouver dans les débris.",
+    "crochet": "orange vif pour la retrouver",
+    "dessin": "boitenoire",
+    "aVerifier": null
+  },
+  {
+    "question": "Lequel de ces aliments peut se garder presque indéfiniment ?",
+    "choices": [
+      "Le pain",
+      "Le miel",
+      "Le fromage",
+      "Le lait"
+    ],
+    "answer": "Le miel",
+    "explanation": "Très sucré et pauvre en eau, il ne laisse pas pousser les microbes.",
+    "mnemonic": "On a trouvé du miel encore mangeable dans des tombes égyptiennes.",
+    "crochet": "du miel encore mangeable dans des tombes égyptiennes",
+    "dessin": "miel",
+    "aVerifier": "miel des tombes égyptiennes encore comestible (souvent cité)"
+  },
+  {
+    "question": "D'où vient le kiwi, à l'origine ?",
+    "choices": [
+      "De Nouvelle-Zélande",
+      "De Chine",
+      "D'Australie",
+      "Du Brésil"
+    ],
+    "answer": "De Chine",
+    "explanation": "On l'appelait « groseille de Chine » ; la Nouvelle-Zélande l'a cultivé, puis rebaptisé comme son oiseau.",
+    "mnemonic": "Le piège est dans le nom : le fruit vient de Chine, l'oiseau de Nouvelle-Zélande.",
+    "crochet": "le fruit vient de Chine",
+    "dessin": "kiwi",
+    "aVerifier": null
+  },
+  {
+    "question": "Pour la botanique, qu'est-ce qu'une tomate ?",
+    "choices": [
+      "Un légume",
+      "Un fruit",
+      "Une racine",
+      "Une feuille"
+    ],
+    "answer": "Un fruit",
+    "explanation": "Elle naît de la fleur et porte les graines : c'est la définition d'un fruit.",
+    "mnemonic": "Elle a des pépins : pour la botanique, c'est un fruit.",
+    "crochet": "Elle a des pépins",
+    "dessin": "tomate",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien de jours dure une année sur Mars ?",
+    "choices": [
+      "365",
+      "500",
+      "687",
+      "1 000"
+    ],
+    "answer": "687",
+    "explanation": "Plus loin du Soleil, Mars avance moins vite, sur une orbite plus longue.",
+    "mnemonic": "Presque deux années terrestres pour un seul tour de Mars.",
+    "crochet": "Presque deux années terrestres",
+    "dessin": "mars687",
+    "aVerifier": null
+  },
+  {
+    "question": "Sur Vénus, qu'est-ce qui prend le plus de temps ?",
+    "choices": [
+      "Un tour sur elle-même",
+      "Un tour du Soleil",
+      "Les deux pareil",
+      "Ça dépend des saisons"
+    ],
+    "answer": "Un tour sur elle-même",
+    "explanation": "Vénus met 243 jours terrestres à tourner sur elle-même, et 225 pour faire le tour du Soleil.",
+    "mnemonic": "Vénus tourne à l'envers et au ralenti : son tour sur elle-même dure plus que son année.",
+    "crochet": "à l'envers et au ralenti",
+    "dessin": "venus",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien de levers de soleil voit chaque jour l'équipage de la Station spatiale internationale ?",
+    "choices": [
+      "1",
+      "2",
+      "16",
+      "100"
+    ],
+    "answer": "16",
+    "explanation": "La station fait le tour de la Terre en 90 minutes environ, à près de 28 000 km/h.",
+    "mnemonic": "Un tour toutes les 90 minutes : 24 heures divisées par une heure et demie, ça fait 16.",
+    "crochet": "Un tour toutes les 90 minutes",
+    "dessin": "iss",
+    "aVerifier": null
+  },
+  {
+    "question": "Quelle planète tourne couchée sur le côté ?",
+    "choices": [
+      "Jupiter",
+      "Uranus",
+      "Neptune",
+      "Mars"
+    ],
+    "answer": "Uranus",
+    "explanation": "Son axe est penché de 98°, peut-être après un choc géant il y a très longtemps.",
+    "mnemonic": "Uranus roule sur son orbite comme une bille, quand les autres tournent comme des toupies.",
+    "crochet": "roule sur son orbite comme une bille",
+    "dessin": "uranus",
+    "aVerifier": null
+  },
+  {
+    "question": "Comment s'appelle notre galaxie ?",
+    "choices": [
+      "Andromède",
+      "La Voie lactée",
+      "Le Grand Nuage",
+      "Orion"
+    ],
+    "answer": "La Voie lactée",
+    "explanation": "Elle compte plus de 100 milliards d'étoiles, et le Soleil est loin du centre, dans un de ses bras.",
+    "mnemonic": "Lactée vient du latin lac, le lait : une traînée laiteuse en travers du ciel.",
+    "crochet": "le lait",
+    "dessin": "voielactee",
+    "aVerifier": null
+  },
+  {
+    "question": "D'où viennent les noms des notes do, ré, mi, fa, sol, la, si ?",
+    "choices": [
+      "D'un hymne latin",
+      "Des planètes",
+      "Des jours de la semaine",
+      "De l'alphabet grec"
+    ],
+    "answer": "D'un hymne latin",
+    "explanation": "Au XIe siècle, Gui d'Arezzo prend la première syllabe de chaque vers d'un chant à saint Jean.",
+    "mnemonic": "« UT queant laxis, REsonare fibris, MIra gestorum… » : le do s'appelait ut.",
+    "crochet": "UT queant laxis, REsonare fibris, MIra gestorum",
+    "dessin": "gamme",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien de cordes a un violon ?",
+    "choices": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": "4",
+    "explanation": "On les accorde sol, ré, la, mi, de la plus grave à la plus aiguë.",
+    "mnemonic": "Ses cordes à vide donnent sol, ré, la, mi, de cinq notes en cinq notes.",
+    "crochet": "sol, ré, la, mi",
+    "dessin": "violon",
+    "aVerifier": null
+  },
+  {
+    "question": "Comment Michel-Ange a-t-il peint le plafond de la chapelle Sixtine ?",
+    "choices": [
+      "Couché sur le dos",
+      "Debout, la tête en arrière",
+      "Sur une échelle",
+      "Assis dans une nacelle"
+    ],
+    "answer": "Debout, la tête en arrière",
+    "explanation": "Il y a travaillé quatre ans, de 1508 à 1512, sur un échafaudage qu'il avait conçu lui-même.",
+    "mnemonic": "Le mythe le couche sur le dos, mais il peignait debout, la tête renversée.",
+    "crochet": "il peignait debout, la tête renversée",
+    "dessin": "sixtine",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien de lettres compte l'alphabet grec ?",
+    "choices": [
+      "22",
+      "24",
+      "26",
+      "28"
+    ],
+    "answer": "24",
+    "explanation": "Il va de l'alpha à l'oméga, et ses deux premières lettres ont donné le mot « alphabet ».",
+    "mnemonic": "Alpha et bêta, ses deux premières lettres, ont donné le mot alphabet.",
+    "crochet": "Alpha et bêta",
+    "dessin": "grec",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien de cartes compte un jeu classique, sans les jokers ?",
+    "choices": [
+      "32",
+      "52",
+      "54",
+      "78"
+    ],
+    "answer": "52",
+    "explanation": "Quatre couleurs de treize cartes, de l'as au roi.",
+    "mnemonic": "52 cartes comme les 52 semaines, et 4 couleurs comme les 4 saisons.",
+    "crochet": "52 cartes comme les 52 semaines",
+    "dessin": "cartes",
+    "aVerifier": null
+  },
+  {
+    "question": "Quelle distance fait un marathon ?",
+    "choices": [
+      "40 km",
+      "42,195 km",
+      "45 km",
+      "50 km"
+    ],
+    "answer": "42,195 km",
+    "explanation": "La distance a été fixée en 1921, d'après le parcours des Jeux de Londres de 1908.",
+    "mnemonic": "À Londres, en 1908, on aurait ajouté 195 m pour finir devant la loge royale.",
+    "crochet": "ajouté 195 m pour finir devant la loge royale",
+    "dessin": "marathon",
+    "aVerifier": "les 195 m de 1908 devant la loge royale (récit courant)"
+  },
+  {
+    "question": "Combien d'anneaux compte le drapeau olympique ?",
+    "choices": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": "5",
+    "explanation": "Coubertin les a dessinés en 1913 : avec le fond blanc, leurs couleurs se retrouvent dans tous les drapeaux de l'époque.",
+    "mnemonic": "Cinq anneaux enlacés, pour les cinq continents qui se retrouvent aux Jeux.",
+    "crochet": "Cinq anneaux enlacés, pour les cinq continents",
+    "dessin": "olympiques",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien d'étapes compte, en général, le Tour de France ?",
+    "choices": [
+      "7",
+      "14",
+      "21",
+      "30"
+    ],
+    "answer": "21",
+    "explanation": "Elles s'étalent sur trois semaines, avec deux jours de repos, pour environ 3 500 km.",
+    "mnemonic": "Trois semaines de sept jours : 21 étapes, et deux jours de repos en plus.",
+    "crochet": "Trois semaines de sept jours",
+    "dessin": "tourdefrance",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien d'arêtes a un cube ?",
+    "choices": [
+      "6",
+      "8",
+      "12",
+      "24"
+    ],
+    "answer": "12",
+    "explanation": "Il a aussi 6 faces et 8 sommets.",
+    "mnemonic": "Quatre en haut, quatre en bas, quatre debout : douze arêtes.",
+    "crochet": "Quatre en haut, quatre en bas, quatre debout",
+    "dessin": "cube",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien fait 1 + 2 + 3 + … + 100 ?",
+    "choices": [
+      "1 000",
+      "5 050",
+      "5 100",
+      "10 000"
+    ],
+    "answer": "5 050",
+    "explanation": "Le jeune Gauss l'aurait trouvé en quelques secondes, à l'école, vers l'âge de dix ans.",
+    "mnemonic": "1 + 100, 2 + 99, 3 + 98… : 50 paires qui font chacune 101.",
+    "crochet": "1 + 100, 2 + 99, 3 + 98…",
+    "dessin": "gauss",
+    "aVerifier": "l'anecdote de Gauss enfant (récit courant)"
+  },
+  {
+    "question": "Combien de degrés compte un tour complet ?",
+    "choices": [
+      "100",
+      "180",
+      "360",
+      "400"
+    ],
+    "answer": "360",
+    "explanation": "Les Babyloniens comptaient en soixante, et 360 se divise par 24 nombres différents.",
+    "mnemonic": "Presque un degré par jour de l'année : 360, facile à couper en 2, 3, 4, 5, 6…",
+    "crochet": "Presque un degré par jour de l'année",
+    "dessin": "degres",
+    "aVerifier": null
+  },
+  {
+    "question": "Quel est le seul nombre premier pair ?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "4"
+    ],
+    "answer": "2",
+    "explanation": "Un nombre premier ne se divise que par 1 et par lui-même : tous les autres pairs se divisent aussi par 2.",
+    "mnemonic": "Tous les pairs se divisent par 2 : seul 2 s'en sort, puisque c'est lui.",
+    "crochet": "Tous les pairs se divisent par 2",
+    "dessin": "premiers",
+    "aVerifier": null
+  },
+  {
+    "question": "Quelle est la valeur approchée du nombre d'or ?",
+    "choices": [
+      "1,414",
+      "1,618",
+      "2,718",
+      "3,142"
+    ],
+    "answer": "1,618",
+    "explanation": "On le note φ. Dans la suite 1, 1, 2, 3, 5, 8, 13…, chaque nombre divisé par le précédent s'en approche.",
+    "mnemonic": "Son inverse a les mêmes décimales : 1 ÷ 1,618 = 0,618.",
+    "crochet": "les mêmes décimales",
+    "dessin": "or1618",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien d'objets y a-t-il dans une « grosse » ?",
+    "choices": [
+      "12",
+      "100",
+      "144",
+      "1 000"
+    ],
+    "answer": "144",
+    "explanation": "C'est une vieille mesure du commerce, longtemps utilisée pour les boutons ou les crayons.",
+    "mnemonic": "Une grosse, c'est une douzaine de douzaines.",
+    "crochet": "une douzaine de douzaines",
+    "dessin": "grosse",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien de mois ont 28 jours ?",
+    "choices": [
+      "1",
+      "2",
+      "6",
+      "12"
+    ],
+    "answer": "12",
+    "explanation": "Février est le seul à s'arrêter à 28 ou 29, mais tous les autres passent par le 28.",
+    "mnemonic": "La question piège : tous les mois ont au moins 28 jours.",
+    "crochet": "tous les mois ont au moins 28 jours",
+    "dessin": "mois28",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien de bits compte un octet ?",
+    "choices": [
+      "4",
+      "8",
+      "10",
+      "16"
+    ],
+    "answer": "8",
+    "explanation": "Chaque bit vaut 0 ou 1 : avec 8 bits, on écrit 256 valeurs, de 0 à 255.",
+    "mnemonic": "OCTet, comme octogone : huit bits.",
+    "crochet": "OCTet, comme octogone",
+    "dessin": "octet",
+    "aVerifier": null
+  },
+  {
+    "question": "Que veut dire « www » dans une adresse internet ?",
+    "choices": [
+      "World Wide Web",
+      "World Web Window",
+      "Wide Web Way",
+      "Web Wide World"
+    ],
+    "answer": "World Wide Web",
+    "explanation": "C'est « la toile d'araignée mondiale » : des pages reliées entre elles par des liens.",
+    "mnemonic": "Web veut dire toile d'araignée : chaque page est un nœud, chaque lien un fil.",
+    "crochet": "Web veut dire toile d'araignée",
+    "dessin": "www",
+    "aVerifier": null
+  },
+  {
+    "question": "Où le Web a-t-il été inventé, en 1989 ?",
+    "choices": [
+      "Dans la Silicon Valley",
+      "Au CERN, près de Genève",
+      "Au MIT",
+      "Chez IBM"
+    ],
+    "answer": "Au CERN, près de Genève",
+    "explanation": "Tim Berners-Lee l'a imaginé pour que les physiciens partagent leurs documents.",
+    "mnemonic": "L'année où le mur de Berlin tombe, le Web naît en Europe.",
+    "crochet": "L'année où le mur de Berlin tombe",
+    "dessin": "web1989",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien de voyelles compte l'alphabet français ?",
+    "choices": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "answer": "6",
+    "explanation": "Six lettres à l'écrit, mais on prononce en français bien plus de sons de voyelle que ça.",
+    "mnemonic": "A, E, I, O, U, et Y, la sixième qu'on oublie.",
+    "crochet": "et Y, la sixième qu'on oublie",
+    "dessin": "voyelles",
+    "aVerifier": null
+  },
+  {
+    "question": "Sur la plupart des horloges à chiffres romains, comment s'écrit le 4 ?",
+    "choices": [
+      "IV",
+      "IIII",
+      "VI",
+      "IIV"
+    ],
+    "answer": "IIII",
+    "explanation": "Partout ailleurs on écrit IV, mais sur les cadrans l'habitude du IIII est très ancienne.",
+    "mnemonic": "Une explication courante : IIII fait pendant au VIII d'en face, et le cadran paraît équilibré.",
+    "crochet": "IIII fait pendant au VIII d'en face",
+    "dessin": "iiii",
+    "aVerifier": null
+  },
+  {
+    "question": "Combien de syllabes compte un alexandrin ?",
+    "choices": [
+      "8",
+      "10",
+      "12",
+      "14"
+    ],
+    "answer": "12",
+    "explanation": "C'est le vers des grandes tragédies, de Corneille à Racine.",
+    "mnemonic": "Deux moitiés de six syllabes, séparées au milieu par une pause, la césure.",
+    "crochet": "Deux moitiés de six syllabes",
+    "dessin": "alexandrin",
+    "aVerifier": null
+  }
+]

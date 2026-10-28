@@ -7,6 +7,9 @@ import { AstuceEnValeur } from "@/components/quiz/astuce-en-valeur";
 import { ExplicationSaillante } from "@/components/quiz/explication-saillante";
 import { FigureDuJoueur } from "@/components/figure/figure";
 import { JaugeDeRoyale } from "@/components/royale/jauge-de-royale";
+import { cleDe, dessinDe } from "@/lib/dessins/par-question";
+import { sonnerieDuDessin } from "@/lib/dessins/sons";
+import { dessinateurDe } from "@/lib/dessins/toile";
 import { figureDe } from "@/lib/figure/figure";
 import { playerName } from "@/lib/duel/display";
 import { estBot } from "@/lib/multi/bots";
@@ -149,6 +152,7 @@ export function TrappeDeRoyale({
     const affichees = ordreAffiche?.filter((p) => toutes.includes(p)) ?? [];
     return {
       questionId: resolution.questionId,
+      enonce: resolution.enonce,
       tour: resolution.tour,
       propositions: affichees.length === toutes.length ? affichees : toutes,
       solution: resolution.solution,
@@ -219,7 +223,7 @@ export function TrappeDeRoyale({
     // l'écran qui décide si elle tient en deux lignes.
     const toutMesurer = () => {
       setGeometrie(mesurer(el, capaciteRef.current));
-      const p = el.querySelector<HTMLElement>('[data-trappe-bulle-mot="info"] p');
+      const p = el.querySelector<HTMLElement>('[data-trappe-bulle-mot="info"] p, [data-trappe-bulle-mot="dessin"] p[data-info]');
       if (p && !tenirEnDeuxLignes(p)) setInfoEnTrop(true);
     };
     const remesurer = () => {
@@ -243,7 +247,11 @@ export function TrappeDeRoyale({
     // La bousculade, calculée une fois pour toute la scène — pas sous
     // mouvement réduit, où rien ne bouge.
     const foule = reduit ? undefined : simulerFoule(plan);
-    const peintre = peintreDe(el, plan, foule, !reduit);
+    // Le dessin de la bulle, s'il y en a un : sans son ni mouvement sous mouvement réduit, où il arrive posé.
+    const toile = el.querySelector<HTMLCanvasElement>("[data-trappe-dessin]");
+    const nom = plan.temps.mot?.dessin?.nom;
+    const dessinateur = toile && nom ? dessinateurDe(toile, nom, reduit ? null : sonnerieDuDessin(), !reduit) : null;
+    const peintre = peintreDe(el, plan, foule, !reduit, dessinateur?.peindre);
     const moi = plan.figures.find((f) => f.moi);
     const derniere = { texte: "", mesVies: -1 };
     const peindre = (t: number) => {
@@ -257,8 +265,10 @@ export function TrappeDeRoyale({
       }
     };
     if (reduit) {
-      peindre(plan.temps.mot ? plan.temps.mot.de + 1 : plan.temps.verdict + 1);
-      return;
+      // Arrêtée sur le mot de la fin, lisible — avec son dessin posé et son étiquette, quand il y en a un.
+      const tMot = plan.temps.mot;
+      peindre(tMot ? (tMot.dessin ? Math.max(tMot.dessin.fin, tMot.astuce ?? 0) : tMot.de) + 1 : plan.temps.verdict + 1);
+      return () => dessinateur?.fermer();
     }
     let image = 0;
     const boucle = (maintenant: number) => {
@@ -268,11 +278,17 @@ export function TrappeDeRoyale({
       if (t < plan.temps.fin) image = requestAnimationFrame(boucle);
     };
     image = requestAnimationFrame(boucle);
-    return () => cancelAnimationFrame(image);
+    return () => {
+      cancelAnimationFrame(image);
+      dessinateur?.fermer();
+    };
   }, [plan, mesViesAvant, scene]);
 
   const solution = resolution.solution;
   const enonce = resolution.enonce;
+  // Le même choix que le plan (`planDeTrappe`) : la tribune doit le savoir avant qu'on la mesure.
+  const dessin = mot ? dessinDe(resolution.questionId, resolution.enonce) : null;
+  const cle = dessin ? cleDe(resolution.questionId, resolution.enonce) : null;
 
   return (
     <>
@@ -336,7 +352,7 @@ export function TrappeDeRoyale({
             </div>
           ))}
           {/* Le milieu des propositions : là où l'orateur vient parler. */}
-          <span className="trappe-tribune" data-trappe-tribune="" aria-hidden="true" />
+          <span className="trappe-tribune" data-trappe-tribune="" data-sous={dessin ? "" : undefined} aria-hidden="true" />
           <span className="trappe-annonce" aria-hidden="true">
             Et la bonne réponse est…
           </span>
@@ -396,9 +412,46 @@ export function TrappeDeRoyale({
             {/* LE MOT DE LA FIN, AU-DESSUS DE QUI PARLE, au milieu de l'écran
                 assombri (Pierre, 11 octobre 2026) : l'information d'abord, puis
                 l'astuce à sa place — deux bulles, pas un texte qui s'allonge. */}
-            {mot?.info && (
+            {/* AVEC UN DESSIN, UNE SEULE BULLE, QUI S'AGRANDIT POUR LUI (Tony,
+                21 octobre 2026) : le premier message se lit seul, puis le
+                dessin se révèle et s'anime, et l'astuce arrive dessous, en
+                étiquette — sous le dessin, à cheval sur le bord de la bulle :
+                elle ne cache ni le dessin ni le texte (Tony, 27 octobre 2026).
+                Sans titre au-dessus de l'information (Tony, 28 octobre 2026). */}
+            {mot && dessin && (
+              <div className="trappe-mot__bulle" data-trappe-bulle-mot="dessin" data-dessin={dessin}>
+                {mot.info ? (
+                  <p data-info="">
+                    <ExplicationSaillante texte={mot.info} />
+                  </p>
+                ) : (
+                  <p>
+                    <AstuceEnValeur texte={mot.astuce!} />
+                  </p>
+                )}
+                <div className="trappe-mot__dessin">
+                  <div>
+                    <canvas data-trappe-dessin="" />
+                  </div>
+                </div>
+                {mot.info && mot.astuce && (
+                  <div className="trappe-mot__etiquette" data-trappe-etiquette="">
+                    <small>Pour s&apos;en souvenir</small>
+                    {cle && (
+                      <span className="trappe-mot__cle">
+                        <em>{cle[0]}</em>
+                        {cle[1] ? <> = {cle[1]}</> : null}
+                      </span>
+                    )}
+                    <span>
+                      <AstuceEnValeur texte={mot.astuce} />
+                    </span>
+                  </div>
+                )}
+              </div>
+            )}
+            {!dessin && mot?.info && (
               <div className="trappe-mot__bulle" data-trappe-bulle-mot="info">
-                <small>Le savais-tu ?</small>
                 {/* Les mots qui portent le fait, en gras — comme dans
                     l'Entraînement et « Mes erreurs » : la bulle se lit d'un coup
                     d'œil, au milieu d'une scène qui bouge. */}
@@ -407,7 +460,7 @@ export function TrappeDeRoyale({
                 </p>
               </div>
             )}
-            {mot?.astuce && (
+            {!dessin && mot?.astuce && (
               <div className="trappe-mot__bulle" data-trappe-bulle-mot="astuce">
                 <small>Pour s&apos;en souvenir</small>
                 <p>
@@ -698,7 +751,13 @@ function eclatAuPointille(ctx: CanvasRenderingContext2D, x: number, y: number, r
  * puis seuls changent leurs styles et leurs attributs. Rien n'est écrit qui
  * n'ait changé — les cœurs, les comptes, les textes.
  */
-function peintreDe(racine: HTMLElement, plan: PlanDeTrappe, foule: Foule | undefined, trainees: boolean): (t: number) => void {
+function peintreDe(
+  racine: HTMLElement,
+  plan: PlanDeTrappe,
+  foule: Foule | undefined,
+  trainees: boolean,
+  dessiner?: (T: number) => void,
+): (t: number) => void {
   const tous = (selecteur: string) => Array.from(racine.querySelectorAll<HTMLElement>(selecteur));
   const boules = new Map(tous("[data-trappe-boule]").map((el) => [el.dataset.trappeBoule!, el]));
   // Les figures des colonnes : deux par personne, la bande étroite et la colonne.
@@ -713,6 +772,8 @@ function peintreDe(racine: HTMLElement, plan: PlanDeTrappe, foule: Foule | undef
   const voile = racine.querySelector<HTMLElement>("[data-trappe-voile]");
   const bulleInfo = racine.querySelector<HTMLElement>('[data-trappe-bulle-mot="info"]');
   const bulleAstuce = racine.querySelector<HTMLElement>('[data-trappe-bulle-mot="astuce"]');
+  const bulleDessin = racine.querySelector<HTMLElement>('[data-trappe-bulle-mot="dessin"]');
+  const etiquette = racine.querySelector<HTMLElement>("[data-trappe-etiquette]");
   const toile = racine.querySelector<HTMLCanvasElement>("[data-trappe-trainees]");
   const ecrire = (el: HTMLElement | Element | null | undefined, cle: string, valeur: string | null) => {
     if (!el) return;
@@ -900,13 +961,20 @@ function peintreDe(racine: HTMLElement, plan: PlanDeTrappe, foule: Foule | undef
     const astuceDite = motEnCours && tMot.astuce !== null && t >= tMot.astuce;
     ecrire(bulleInfo, "data-visible", motEnCours && !astuceDite ? "" : null);
     ecrire(bulleAstuce, "data-visible", astuceDite ? "" : null);
+    // Avec un dessin : une seule bulle, qui s'agrandit après le temps de lire ;
+    // le dessin s'y anime tant qu'elle est là, et l'étiquette claque dessous.
+    const tDessin = tMot?.dessin;
+    ecrire(bulleDessin, "data-visible", motEnCours ? "" : null);
+    ecrire(bulleDessin, "data-etendue", motEnCours && tDessin && t >= tDessin.de ? "" : null);
+    ecrire(etiquette, "data-visible", astuceDite ? "" : null);
+    if (tDessin && dessiner && motEnCours) dessiner((t - tDessin.trace) / 1_000);
     if (motEnCours) {
       const orateur = plan.figures.find((f) => f.orateur);
       const p = orateur ? poseA(orateur, t, plan, foule) : { ...plan.geometrie.orateur, s: 0 };
       const y = p.y - (D * p.s) / 2 - 16;
       // Au-dessus de qui parle, sans sortir de l'écran : la bulle est large
       // depuis qu'elle tient l'information en deux lignes.
-      for (const bulle of [bulleInfo, bulleAstuce]) {
+      for (const bulle of [bulleInfo, bulleAstuce, bulleDessin]) {
         if (!bulle) continue;
         const demi = bulle.offsetWidth / 2 + 8;
         const x = Math.max(demi, Math.min(o.width - demi, p.x));
