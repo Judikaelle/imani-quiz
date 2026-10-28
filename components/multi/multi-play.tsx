@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { enregistrerMesStatsAction } from "@/app/actions";
 import {
   ajouterBotAction,
@@ -29,6 +29,7 @@ import { LoadingScreen } from "@/components/ui/loading-screen";
 import { useFinDeChargement } from "@/components/ui/attente";
 import { FigureDuJoueur } from "@/components/figure/figure";
 import { playerName } from "@/lib/duel/display";
+import { figureDe, paireDe } from "@/lib/figure/figure";
 import type { EtatDePartie, JoueurVu } from "@/lib/multi/etat";
 import { reglagesDePartieRapide } from "@/lib/multi/reglages-du-salon";
 import { MULTI_MAX_JOUEURS } from "@/lib/multi/regles";
@@ -36,6 +37,7 @@ import { setPartieEnCours, statutEnJeu } from "@/lib/nav/partie";
 import { consequenceDuDepart } from "@/lib/multi/regles";
 import { NAV_BACK } from "@/lib/nav/transition";
 import type { Confidence } from "@/lib/quiz/confidence";
+import { figureDuPresentateur } from "@/lib/quiz/presentateur";
 import { useSondage } from "@/lib/reseau/sondage";
 
 /**
@@ -54,6 +56,7 @@ export function MultiPlay({
   abandonAction,
   onRevealDone,
   lienNouvellePartie = "/multi",
+  graineDuPresentateur = partieId,
 }: {
   partieId: string;
   username: string;
@@ -67,6 +70,11 @@ export function MultiPlay({
   onRevealDone?: () => void;
   /** Où mène « Nouvelle partie » — les Playoffs y ramènent aux Playoffs, pas à la partie rapide. */
   lienNouvellePartie?: string;
+  /**
+   * D'où se tire le présentateur (lib/quiz/presentateur.ts) : la partie, par
+   * défaut ; le match pour les Playoffs, qui le gardent d'une manche à l'autre.
+   */
+  graineDuPresentateur?: string;
 }) {
   const [etat, setEtat] = useState<EtatDePartie | null>(null);
   /** Le projecteur quitté pour soi seul : les autres le regardent encore. */
@@ -159,6 +167,14 @@ export function MultiPlay({
     statsEnvoyeesRef.current = true;
     enregistrerMesStatsAction(partieId).catch(() => {});
   }, [resultats, partieId]);
+
+  // Le présentateur de la partie, tiré une fois : il ne reprend la silhouette
+  // de personne à la table, et la table ne change plus une fois lancée.
+  const silhouettes = (etat?.joueurs ?? []).map((j) => paireDe(figureDe(j.avatar, j.username))).sort().join(" ");
+  const presentateur = useMemo(
+    () => ({ figure: figureDuPresentateur(graineDuPresentateur, new Set(silhouettes.split(" "))), graine: graineDuPresentateur }),
+    [graineDuPresentateur, silhouettes],
+  );
 
   // Les données arrivées, on sort de l'attente — sous le voile si elle s'est
   // vue (components/ui/attente.ts).
@@ -276,6 +292,7 @@ export function MultiPlay({
             : `En attente des ${attendus.length} autres…`
       }
       statut={<BandeauDesJoueurs joueurs={etat.joueurs} username={username} />}
+      presentateur={presentateur}
     />,
   );
 }

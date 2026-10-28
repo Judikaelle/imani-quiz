@@ -10,7 +10,7 @@
  * déclenche.
  *
  * Depuis l'affiche (27 octobre 2026, voir `components/quiz/affiche.tsx`), elle
- * trône au milieu de la bannière, titrée en lettres d'affiche ; ce qu'elle
+ * tient la moitié droite de la bannière, titrée en lettres d'affiche ; ce qu'elle
  * engage — « tu reçois un code à partager » — se lit dessous, hors du bouton,
  * pour que son nom reste son titre. Les modes ont la même porte ; seule la
  * couleur change, et c'est elle qui dit dans quel mode on est.
@@ -52,15 +52,15 @@ export function PorteDeJeu({
         disabled={enCours}
         data-gamepad-default={principal ? "" : undefined}
         onClick={onClick}
-        className="candy-btn flex min-h-[8.5rem] w-full max-w-2xl flex-col items-center justify-center gap-2 px-8 py-6 text-center disabled:opacity-50"
+        className="candy-btn flex min-h-[7.5rem] w-full max-w-2xl flex-col items-center justify-center gap-2 px-6 py-5 text-center disabled:opacity-50"
         style={{ background: teinte, borderColor: bordure, color: encre, borderWidth: 5 }}
       >
-        <span className="text-4xl leading-none sm:text-5xl" style={{ fontFamily: "var(--font-display)" }}>
+        <span className="text-[2rem] leading-none" style={{ fontFamily: "var(--font-display)" }}>
           {enCours ? "On prépare…" : titre}
         </span>
         <span className="text-sm font-bold opacity-80">{resume}</span>
       </button>
-      <p className="text-sm font-semibold">{note}</p>
+      <p className="text-center text-sm font-semibold">{note}</p>
     </div>
   );
 }

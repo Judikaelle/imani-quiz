@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { type ReactNode, useState, useTransition } from "react";
 import { creerPartieMatchAction, rejoindrePartieMatchAction } from "@/app/multi/match/actions";
-import { Affiche, Ajustements, type Moi, TableDeLAffiche, Tuile } from "@/components/quiz/affiche";
+import { Affiche, Ajustements, Tuile } from "@/components/quiz/affiche";
 import { Crans } from "@/components/quiz/crans";
 import { MatieresPicker } from "@/components/quiz/matieres-picker";
 import { COULEURS_DES_MODES, PorteDeJeu } from "@/components/quiz/portes-de-jeu";
@@ -42,14 +42,15 @@ const inputClass =
  */
 export function MultiMatchCreatePanel({
   themes,
-  moi,
   format: maxRounds,
   tuileDuFormat,
+  jaiUnCode,
 }: {
   themes: ThemeWithCount[];
-  moi: Moi;
   format: number;
   tuileDuFormat: ReactNode;
+  /** « J'ai un code », au bout du titre des réglages. */
+  jaiUnCode: ReactNode;
 }) {
   const router = useRouter();
   const [roundQuestions, setRoundQuestions] = useState(5);
@@ -100,7 +101,6 @@ export function MultiMatchCreatePanel({
         titre="Playoffs"
         accroche="Plusieurs manches, de deux à huit — la même table du début à la fin."
         teinte={COULEURS_DES_MODES.multi.teinte}
-        visuel={<TableDeLAffiche moi={moi} bots={bots} places={MULTI_MAX_JOUEURS} />}
       >
         <PorteDeJeu
           titre="Lancer les Playoffs"
@@ -114,7 +114,7 @@ export function MultiMatchCreatePanel({
         {error && <p className="text-xs" style={{ color: "var(--candy-lose-texte)" }}>{error}</p>}
       </Affiche>
 
-      <Ajustements titre="Ajuster les Playoffs">
+      <Ajustements titre="Ajuster les Playoffs" action={jaiUnCode}>
         {tuileDuFormat}
         <Tuile nom="Questions" valeur={roundQuestions} note="par manche">
           <Crans value={roundQuestions} options={MATCH_ROUND_QUESTION_COUNTS} etiquette="Questions par manche" onChange={setRoundQuestions} />
@@ -135,7 +135,7 @@ export function MultiMatchCreatePanel({
                 ? "Chaque manche mélange des questions de toutes les matières."
                 : themeMode === "random-per-round"
                   ? "Chaque manche tire une seule matière au hasard, révélée au début de la manche — même toi, tu ne la sais pas d'avance."
-                  : "Une matière par manche, ou toutes, ou une au hasard. Chaque manche garde la sienne secrète jusqu'à ce qu'elle commence."
+                  : "Chaque manche garde la sienne secrète jusqu'à ce qu'elle commence."
             }
           >
             <Crans
@@ -145,18 +145,21 @@ export function MultiMatchCreatePanel({
               etiquette="Le programme"
               onChange={setThemeMode}
             />
+            {/* Les manches côte à côte, et non l'une sous l'autre : à sept, la
+                colonne passait sous la ligne de flottaison. */}
             {themeMode === "manual" && (
-              <div className="mt-3 space-y-1.5 text-left">
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(5.5rem,1fr))] gap-2 text-left">
                 {Array.from({ length: maxRounds }, (_, i) => (
-                  <div key={i} className="flex items-center gap-2">
-                    <span className="w-20 shrink-0 text-xs text-muted-foreground">Manche {i + 1}</span>
-                    <span className="min-w-0 flex-1">
+                  <div key={i} className="flex min-w-0 flex-col gap-0.5">
+                    <span className="text-[0.65rem] font-bold text-muted-foreground">Manche {i + 1}</span>
+                    <span className="min-w-0">
                       <MatieresPicker
                         themes={themes}
                         sentinelles={[{ value: RANDOM_THEME, label: "🎲 Une matière au hasard" }]}
                         value={(roundThemes[i] ?? ALL_THEMES) === ALL_THEMES ? null : roundThemes[i]}
                         onChange={(v) => setRoundThemes((prev) => ({ ...prev, [i]: v ?? ALL_THEMES }))}
                         etiquette={`Manche ${i + 1}`}
+                        court
                       />
                     </span>
                   </div>

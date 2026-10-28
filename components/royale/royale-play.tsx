@@ -28,6 +28,7 @@ import { playerName } from "@/lib/duel/display";
 import { estBot } from "@/lib/multi/bots";
 import type { PlayableQuestion } from "@/lib/duel/etat";
 import { lectureDe } from "@/lib/duel/lecture";
+import { prendreLesMarges } from "@/lib/stickers/planche";
 import type { EtatDePartie } from "@/lib/multi/etat";
 import { reglagesDeRoyale } from "@/lib/multi/reglages-du-salon";
 import { consequenceDuDepart, plafondDe } from "@/lib/multi/regles";
@@ -187,6 +188,10 @@ function ScenesDeRoyale({ couches }: { couches: Couche[] }) {
  * inconditionnellement, et c'est son quatrième argument qui l'endort.
  */
 export function RoyalePlay({ partieId, username }: { partieId: string; username: string }) {
+  // Les colonnes de figures vont d'un bord à l'autre : les stickers d'une
+  // partie d'avant retournent dans la pile de la barre plutôt que de couvrir
+  // quelqu'un (components/stickers/planche.tsx).
+  useEffect(() => prendreLesMarges(), []);
   const [source, setSource] = useState<SourceDeRoyale>(null);
   /**
    * La dernière résolution arrivée, et ce qu'on a vu à son arrivée.
