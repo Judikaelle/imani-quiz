@@ -144,6 +144,39 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.64.0",
+    date: "2026-10-28",
+    heure: "01:36",
+    pousseur: "Tony",
+    title: "Des dessins qui expliquent, et qui vivent",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Au Battle Royale, le mot de la fin se dessine**&nbsp;: l’information se lit d’abord seule, puis la bulle s’agrandit et un dessin au pointillé s’y révèle, élément par élément, chacun avec son petit son. Une fois posé, il continue de vivre&nbsp;: les pièces du yen tournent, la mâchoire claque, le mercure du baromètre respire, une lueur fait le tour de l’hexagone. Les dix-sept questions de démo qui ont un dessin le montrent dès aujourd’hui.",
+      },
+      {
+        kind: "ajout",
+        text: "**L’astuce claque en étiquette sous le dessin**, sa clé en grand («&nbsp;HEXA = 6&nbsp;», «&nbsp;7 8 9&nbsp;»)&nbsp;: un sticker posé à cheval sur le bord droit de la bulle, qui ne cache ni le dessin, ni le texte, ni la pointe de la bulle.",
+      },
+      {
+        kind: "changement",
+        text: "**Plus de «&nbsp;Le savais-tu&nbsp;?&nbsp;» au-dessus de l’information**&nbsp;: elle se lit seule, avec ou sans dessin.",
+      },
+      {
+        kind: "ajout",
+        text: "**Cent questions écrites pour leur dessin attendent d’entrer dans la base de Hyphe**&nbsp;: une araignée et ses huit pattes, le panneau STOP et ses huit côtés, le tour de la Terre et ses 40&nbsp;000&nbsp;km, la Loire et ses 1&nbsp;006&nbsp;km… Chacune a son information en deux phrases au plus, son astuce et son dessin animé. Le fichier à importer est `lib/dessins/questions-pour-hyphe.json`, avec dix-neuf faits notés «&nbsp;à vérifier&nbsp;» sur une source avant d’entrer. Le dessin d’une question s’affichera de lui-même dès qu’elle sera dans la base&nbsp;: il la reconnaît à son énoncé.",
+      },
+      {
+        kind: "changement",
+        text: "**Huit questions de démo ont maintenant une information**, en plus de leur astuce (Canberra, l’hexagone, 1789, l’or, les dents, le yen, les os, le baromètre)&nbsp;; et l’astuce du yen, qui était fausse, est réécrite.",
+      },
+      {
+        kind: "ajout",
+        text: "**Le moteur des dessins sait les animer**&nbsp;: chaque dessin a son geste (`lib/dessins/catalogue.ts`), des pinceaux partagés (`lib/dessins/pinceaux.ts`), et des tests qui vérifient pour les cent dix-sept dessins qu’ils tiennent dans leur cadre, finissent sur le carillon, se révèlent en moins de 4,5&nbsp;s et ne dispersent pas leurs points en bougeant.",
+      },
+    ],
+  },
+  {
     version: "0.63.0",
     date: "2026-10-28",
     heure: "00:16",

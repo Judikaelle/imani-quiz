@@ -40,6 +40,7 @@
  * qu'il y ait trois figures par case ou trente.
  */
 
+import { dessinDe, dureeDuDessin } from "@/lib/dessins/par-question";
 import { figureDe } from "@/lib/figure/figure";
 import { DUREE_DE_LA_FEINTE_MS, dureeDeRevelation, type Feinte, feinteDuTour, rueeAuTour } from "@/lib/multi/royale";
 import type { SortDeJoueur } from "@/lib/multi/resolution";
@@ -136,6 +137,8 @@ export const INFO_MS = 8_000;
 export const ASTUCE_MS = 6_400;
 /** Un mot seul — l'une sans l'autre — ne se dit pas en moins de temps. */
 export const MOT_SEUL_MS = 9_200;
+/** La bulle qui s'agrandit pour accueillir le dessin, avant que le premier point n'éclose. */
+export const OUVERTURE_DU_DESSIN_MS = 450;
 /** Le vol de retour vers la colonne. */
 export const RETOUR_MS = 700;
 /**
@@ -410,6 +413,8 @@ function cheminDeCases(a: number, b: number, cases: readonly Rect[], hasard: () 
 
 export interface EntreeDeTrappe {
   questionId: string;
+  /** L'énoncé : les questions écrites pour leur dessin s'y reconnaissent (lib/dessins/catalogue.ts). */
+  enonce?: string | null;
   tour: number;
   /** Les propositions dans l'ordre où CET écran les a montrées. */
   propositions: string[];
@@ -516,7 +521,7 @@ export interface TempsDeTrappe {
   /** Le ruban du bilan se colle. */
   bilan: number;
   /** `astuce` : l'instant où l'astuce prend la place de l'information — `de` s'il n'y a qu'elle, null sans astuce. */
-  mot: { de: number; a: number; astuce: number | null } | null;
+  mot: TempsDuMot | null;
   retour: number;
   fin: number;
 }
@@ -564,10 +569,57 @@ export interface PlanDeTrappe {
 }
 
 /** Les temps du mot de la fin, à partir de son début : l'information, puis l'astuce à sa place. */
-function tempsDuMot(mot: MotDeLaFin, de: number): { de: number; a: number; astuce: number | null } {
-  const astuce = mot.astuce ? (mot.info ? de + INFO_MS : de) : null;
-  const duree = (mot.info ? INFO_MS : 0) + (mot.astuce ? ASTUCE_MS : 0);
-  return { de, a: de + Math.max(MOT_SEUL_MS, duree), astuce };
+export interface TempsDuMot {
+  de: number;
+  a: number;
+  /**
+   * L'instant où l'astuce se dit : à la place de l'information, ou sous le
+   * dessin quand il y en a un — `de` s'il n'y a qu'elle, null sans astuce.
+   */
+  astuce: number | null;
+  /**
+   * Le dessin, quand la question en a un : la bulle s'agrandit à `de`, le
+   * premier point éclôt à `trace`, le dernier à `fin`.
+   */
+  dessin: { nom: string; de: number; trace: number; fin: number } | null;
+}
+
+/**
+ * Le temps laissé pour lire le premier message seul, avant que le dessin ne
+ * se révèle (Tony, 21 octobre 2026 : une animation pendant la lecture
+ * « pollue l'œil »). Trois dixièmes de seconde par mot, entre 2,5 et 7 s.
+ */
+export function tempsDeLecture(texte: string): number {
+  const mots = texte.trim().split(/\s+/).filter(Boolean).length;
+  return Math.min(7_000, Math.max(2_500, mots * 300));
+}
+
+/**
+ * Les temps du mot de la fin, à partir de son début.
+ *
+ * Sans dessin : l'information, puis l'astuce à sa place.
+ *
+ * AVEC UN DESSIN, LA BULLE S'AGRANDIT (Tony, 21 octobre 2026, la variante
+ * « dans la bulle ») : le premier message — l'information, ou l'astuce
+ * quand elle est seule — se lit seul ; puis la bulle s'ouvre, le dessin se
+ * révèle élément par élément, et l'astuce arrive dessous, en étiquette. Le
+ * mot dure alors toujours `INFO_MS + ASTUCE_MS`, le plus long qu'il dure
+ * sans dessin : le budget de la scène n'en est pas changé.
+ */
+function tempsDuMot(mot: MotDeLaFin, de: number, nom: string | null): TempsDuMot {
+  if (!nom) {
+    const astuce = mot.astuce ? (mot.info ? de + INFO_MS : de) : null;
+    const duree = (mot.info ? INFO_MS : 0) + (mot.astuce ? ASTUCE_MS : 0);
+    return { de, a: de + Math.max(MOT_SEUL_MS, duree), astuce, dessin: null };
+  }
+  const a = de + INFO_MS + ASTUCE_MS;
+  const ouvre = de + tempsDeLecture((mot.info ?? mot.astuce)!);
+  const trace = ouvre + OUVERTURE_DU_DESSIN_MS;
+  const fin = trace + dureeDuDessin(nom);
+  // L'astuce seule est le premier message ; avec l'information, elle vient
+  // sous le dessin quand il est presque posé — comme dans la maquette.
+  const astuce = !mot.astuce ? null : !mot.info ? de : trace + (fin - trace) * 0.85;
+  return { de, a, astuce, dessin: { nom, de: ouvre, trace, fin } };
 }
 
 const tDuRejeu = (ms: number, chronoMs: number) =>
@@ -741,7 +793,7 @@ export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTra
   const verdict = derniere + VERDICT_APRES_MS;
   const ejection = verdict + EJECTION_APRES_MS;
   const bilan = verdict + (ruee ? BILAN_APRES_RUEE_MS : BILAN_APRES_MS);
-  const mot = e.mot ? tempsDuMot(e.mot, bilan + MOT_APRES_BILAN_MS) : null;
+  const mot = e.mot ? tempsDuMot(e.mot, bilan + MOT_APRES_BILAN_MS, dessinDe(e.questionId, e.enonce)) : null;
   const retour = mot ? mot.a + 150 : bilan + MOT_APRES_BILAN_MS + 1_500;
 
   // L'orateur : une personne qui a eu juste, tirée sur son nom — de
