@@ -144,6 +144,31 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.63.2",
+    date: "2026-10-28",
+    heure: "13:23",
+    pousseur: "Pierre",
+    title: "L’atelier demande avant de jeter une figure",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Quitter une figure modifiée sans la garder demande confirmation**&nbsp;: «&nbsp;Continuer à la modifier&nbsp;», «&nbsp;Garder et fermer&nbsp;» ou «&nbsp;Quitter sans garder&nbsp;». Échap, B ou un clic à côté y reviennent sans rien jeter.",
+      },
+      {
+        kind: "changement",
+        text: "**Tant que la figure n’a pas changé, l’atelier dit «&nbsp;Fermer&nbsp;»** au lieu de «&nbsp;Garder cette figure&nbsp;», et n’écrit rien.",
+      },
+      {
+        kind: "changement",
+        text: "**Au téléphone, les boutons de l’atelier restent collés en bas de l’écran**&nbsp;: «&nbsp;Garder cette figure&nbsp;» ne se cherche plus sous le pli.",
+      },
+      {
+        kind: "changement",
+        text: "**Les parcours de l’atelier visent sa porte par son attribut**&nbsp;: les deux moteurs jouent le même fichier avec les mêmes comptes, et la figure que l’un compose peut déjà avoir été gardée par l’autre — la porte dit alors «&nbsp;Fermer&nbsp;».",
+      },
+    ],
+  },
+  {
     version: "0.63.1",
     date: "2026-10-28",
     heure: "12:33",

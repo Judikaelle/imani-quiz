@@ -3666,6 +3666,22 @@ html:not([data-gamepad="on"]) [data-touche="manette"],
 html[data-gamepad="on"] [data-touche="clavier"] {
   display: none;
 }
+/* Au téléphone, l'atelier se lit en une colonne et ses boutons finissaient
+   sous le pli : ils restent collés au bas de l'écran pendant qu'on défile la
+   fenêtre (Pierre, 28 octobre 2026). Dès deux colonnes, tout tient. */
+@media (max-width: 767.98px) {
+  .atelier-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin-inline: -0.75rem;
+    padding: 0.75rem;
+    border-top: 2px solid var(--border);
+    border-radius: 1rem 1rem 0 0;
+    background: color-mix(in srgb, var(--card) 94%, transparent);
+    backdrop-filter: blur(6px);
+  }
+}
 .atelier-fermer {
   position: absolute;
   top: 0.9rem;
