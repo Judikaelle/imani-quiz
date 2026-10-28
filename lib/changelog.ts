@@ -144,6 +144,31 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.63.1",
+    date: "2026-10-28",
+    heure: "12:33",
+    pousseur: "Pierre",
+    title: "L’atelier des figures, plus simple à refermer",
+    entries: [
+      {
+        kind: "changement",
+        text: "**L’atelier des figures se referme d’un clic à côté, ou sur sa croix** en haut à droite, comme avec Annuler. Un glisser commencé dans la fenêtre et relâché dehors ne la ferme pas.",
+      },
+      {
+        kind: "changement",
+        text: "**L’atelier ne montre les touches de la manette qu’à qui en tient une**&nbsp;: sans manette, ce sont celles du clavier — R pour le hasard, Échap pour annuler, Q et E pour changer de catégorie, Entrée pour choisir. Y, B, Start, LB et RB reviennent dès qu’on presse un bouton de la manette.",
+      },
+      {
+        kind: "changement",
+        text: "**Ta figure bouge aussi en haut à droite**, à côté du volume&nbsp;: elle respire et cligne, comme partout ailleurs.",
+      },
+      {
+        kind: "changement",
+        text: "**Un parcours vérifie les trois**&nbsp;: la figure vivante dans la barre, la fermeture à côté et à la croix, et les touches selon qu’on tient une manette ou non.",
+      },
+    ],
+  },
+  {
     version: "0.63.0",
     date: "2026-10-28",
     heure: "00:16",
