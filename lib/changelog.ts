@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.63.3",
+    date: "2026-10-28",
+    heure: "15:20",
+    pousseur: "Pierre",
+    title: "La musique coupée ne se télécharge plus",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Musique coupée, les pistes ne se téléchargent plus**&nbsp;: au menu comme en salle, le lecteur attend qu’on remonte le son pour charger la sienne. Sous Firefox, une piste arrivée à l’instant où l’on changeait de page restait accrochée à la page suivante, dont le chargement ne se terminait plus.",
+      },
+      {
+        kind: "correctif",
+        text: "Outillage&nbsp;: **les parcours Firefox n’attendent plus deux minutes et demie une page déjà affichée.** C’était cette piste&nbsp;: neuf parcours expiraient ainsi à la poussée de la 0.62.0, tous au premier changement de page après la connexion, et le blocage de 17&nbsp;secondes relevé sur le mode debug venait de là. Un nouveau parcours vérifie qu’une musique coupée ne se télécharge pas.",
+      },
+    ],
+  },
+  {
     version: "0.63.2",
     date: "2026-10-28",
     heure: "13:23",
