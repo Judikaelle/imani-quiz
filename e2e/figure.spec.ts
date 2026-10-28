@@ -13,6 +13,14 @@ import { partieContreUnBot, seConnecter } from "./parcours";
  */
 const atelier = (page: Page) => page.getByRole("dialog", { name: "Ta figure" });
 
+/**
+ * La porte de l'atelier : « Garder cette figure », ou « Fermer » quand la
+ * figure n'a pas changé. Les deux moteurs jouent ce fichier en même temps, sur
+ * les mêmes comptes : l'un peut avoir déjà gardé la figure que l'autre compose,
+ * et la porte dit alors « Fermer » — ce qui revient au même pour la suite.
+ */
+const porte = (page: Page) => atelier(page).locator("[data-atelier-garder]");
+
 async function choisir(page: Page, categorie: string, option: string) {
   await atelier(page).getByRole("tab", { name: categorie }).click();
   await atelier(page).getByRole("button", { name: option, exact: true }).click();
@@ -32,8 +40,9 @@ test("l'atelier se referme d'un clic à côté ou sur sa croix, et ne montre la 
 
   await bouton.click();
   await expect(atelier(page)).toBeVisible();
-  // Sans manette : R et Échap, ni Y, ni B, ni Start.
-  await expect(atelier(page).getByRole("button", { name: "Garder cette figure", exact: true })).toBeVisible();
+  // Sans manette : R et Échap, ni Y, ni B, ni Start. Et rien n'a changé : la
+  // porte dit « Fermer ».
+  await expect(atelier(page).getByRole("button", { name: "Fermer", exact: true })).toBeVisible();
   await expect(atelier(page).getByRole("button", { name: "R Au hasard", exact: true })).toBeVisible();
   await expect(atelier(page).getByText("Start", { exact: true })).toBeHidden();
 
@@ -56,6 +65,50 @@ test("l'atelier se referme d'un clic à côté ou sur sa croix, et ne montre la 
   await expect(atelier(page)).toHaveCount(0);
 });
 
+/**
+ * Quitter une figure modifiée sans la garder demande confirmation (Pierre,
+ * 28 octobre 2026) — par Échap, par un clic à côté, par la croix. La
+ * confirmation se quitte comme on y est entré, sans rien jeter.
+ */
+test("quitter une figure modifiée sans la garder demande confirmation", async ({ page }) => {
+  await seConnecter(page, "Hésitante");
+  const bouton = page.getByRole("button", { name: "Ta figure : ouvrir l'atelier" });
+  await bouton.click();
+  await atelier(page).getByRole("tab", { name: "Forme" }).click();
+  const avant = (await atelier(page).getByRole("button", { pressed: true }).first().getAttribute("aria-label")) ?? "";
+  const autre = avant === "Nuage" ? "Rond" : "Nuage";
+  await choisir(page, "Forme", autre);
+  await expect(atelier(page).getByRole("button", { name: "Garder cette figure", exact: true })).toBeVisible();
+
+  // Échap demande confirmation, et y revient : la figure changée est toujours là.
+  const confirmation = page.getByRole("alertdialog", { name: /Quitter sans garder/ });
+  await page.keyboard.press("Escape");
+  await expect(confirmation).toBeVisible();
+  await expect(confirmation.getByRole("button", { name: "Continuer à la modifier" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(confirmation).toHaveCount(0);
+  await expect(atelier(page).getByRole("button", { name: autre, exact: true })).toHaveAttribute("aria-pressed", "true");
+
+  // Un clic à côté pose la même question ; « Quitter sans garder » referme sans écrire.
+  await page.waitForFunction(() => !(document as Document & { activeViewTransition?: unknown }).activeViewTransition);
+  await page.mouse.click(12, 360);
+  await expect(confirmation).toBeVisible();
+  await confirmation.getByRole("button", { name: "Quitter sans garder" }).click();
+  await expect(atelier(page)).toHaveCount(0);
+  await bouton.click();
+  await atelier(page).getByRole("tab", { name: "Forme" }).click();
+  await expect(atelier(page).getByRole("button", { name: avant, exact: true })).toHaveAttribute("aria-pressed", "true");
+
+  // La croix aussi ; « Garder et fermer » garde.
+  await choisir(page, "Forme", autre);
+  await atelier(page).getByRole("button", { name: "Fermer l'atelier" }).click();
+  await confirmation.getByRole("button", { name: "Garder et fermer" }).click();
+  await expect(atelier(page)).toHaveCount(0);
+  await bouton.click();
+  await atelier(page).getByRole("tab", { name: "Forme" }).click();
+  await expect(atelier(page).getByRole("button", { name: autre, exact: true })).toHaveAttribute("aria-pressed", "true");
+});
+
 test("la figure se compose dans l'atelier, se garde, et suit le compte sur un autre appareil", async ({ browser }) => {
   const premier = await browser.newContext();
   const page = await premier.newPage();
@@ -66,7 +119,7 @@ test("la figure se compose dans l'atelier, se garde, et suit le compte sur un au
   await expect(atelier(page)).toBeVisible();
   await choisir(page, "Forme", "Étoile");
   await choisir(page, "Couleur", "Menthe");
-  await atelier(page).getByRole("button", { name: /Garder cette figure/ }).click();
+  await porte(page).click();
   await expect(atelier(page)).toHaveCount(0);
 
   // Un autre appareil : la même figure, lue dans le compte.
@@ -79,9 +132,10 @@ test("la figure se compose dans l'atelier, se garde, et suit le compte sur un au
   await atelier(ailleurs).getByRole("tab", { name: "Couleur" }).click();
   await expect(atelier(ailleurs).getByRole("button", { name: "Menthe", exact: true })).toHaveAttribute("aria-pressed", "true");
 
-  // Annuler ne garde rien.
+  // Annuler ne garde rien — après confirmation, puisque la figure a changé.
   await choisir(ailleurs, "Forme", "Nuage");
   await atelier(ailleurs).getByRole("button", { name: /Annuler/ }).click();
+  await ailleurs.getByRole("alertdialog").getByRole("button", { name: "Quitter sans garder" }).click();
   await expect(atelier(ailleurs)).toHaveCount(0);
   await ailleurs.reload();
   await ailleurs.getByRole("button", { name: "Ta figure : ouvrir l'atelier" }).click();
@@ -98,7 +152,7 @@ test("au salon, on s'assoit avec la figure de son compte, et on la retouche sur 
   await choisir(page, "Couleur", "Orange");
   await choisir(page, "Coiffe", "Aucune");
   await choisir(page, "Accessoire", "Aucun");
-  await atelier(page).getByRole("button", { name: /Garder cette figure/ }).click();
+  await porte(page).click();
   await expect(atelier(page)).toHaveCount(0);
 
   await partieContreUnBot(page, { lancer: false });
@@ -108,7 +162,7 @@ test("au salon, on s'assoit avec la figure de son compte, et on la retouche sur 
   // L'emplacement B : « Modifier ma figure », qui écrit la partie et le compte.
   await page.getByRole("button", { name: "Modifier ma figure" }).click();
   await choisir(page, "Coiffe", "Hélice");
-  await atelier(page).getByRole("button", { name: /Garder cette figure/ }).click();
+  await porte(page).click();
   await expect(places.getByRole("img", { name: "Fantôme orange, hélice" })).toBeVisible({ timeout: 20_000 });
 });
 
