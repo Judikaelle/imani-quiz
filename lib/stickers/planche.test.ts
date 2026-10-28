@@ -1,6 +1,16 @@
 import { beforeEach, describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { abonnerPlanche, connu, detacher, lirePlanche, marquerDecolle, type StickerDetache, viderPlanche } from "./planche";
+import {
+  abonnerPlanche,
+  connu,
+  detacher,
+  lirePlanche,
+  margesLibres,
+  marquerDecolle,
+  prendreLesMarges,
+  type StickerDetache,
+  viderPlanche,
+} from "./planche";
 
 const sticker = (id: string): StickerDetache => ({
   id,
@@ -46,5 +56,17 @@ describe("la planche des stickers détachés", () => {
     desabonner();
     detacher(sticker("d"));
     assert.equal(appels, 2);
+  });
+
+  it("rend les marges quand le dernier écran qui les tenait s'en va, et une seule fois", () => {
+    assert.ok(margesLibres());
+    const royale = prendreLesMarges();
+    const autre = prendreLesMarges();
+    royale();
+    royale();
+    // Rendre deux fois ne vaut pas pour l'autre écran, qui les tient encore.
+    assert.ok(!margesLibres());
+    autre();
+    assert.ok(margesLibres());
   });
 });

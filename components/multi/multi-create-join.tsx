@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { type ReactNode, useState, useTransition } from "react";
 import { creerPartieAction, rejoindrePartieAction } from "@/app/multi/actions";
 import { MultiMatchCreatePanel, MultiMatchJoinPanel } from "@/components/multi/multi-match-create-join";
-import { Affiche, Ajustements, JaiUnCode, type Moi, TableDeLAffiche, Tuile } from "@/components/quiz/affiche";
+import { Affiche, Ajustements, JaiUnCode, Tuile } from "@/components/quiz/affiche";
 import { Crans } from "@/components/quiz/crans";
 import { MatieresPicker } from "@/components/quiz/matieres-picker";
 import { COULEURS_DES_MODES, PorteDeJeu } from "@/components/quiz/portes-de-jeu";
@@ -65,22 +65,20 @@ function TuileDuFormat({ value, onChange }: { value: FormatDePartie; onChange: (
  */
 export function MultiConfig({
   themes,
-  moi,
   formatInitial = "rapide",
 }: {
   themes: ThemeWithCount[];
-  moi: Moi;
   formatInitial?: FormatDePartie;
 }) {
   const [format, setFormat] = useState<FormatDePartie>(formatInitial);
   const tuileDuFormat = <TuileDuFormat value={format} onChange={setFormat} />;
+  const jaiUnCode = <JaiUnCode>{format === "rapide" ? <MultiJoinPanel /> : <MultiMatchJoinPanel />}</JaiUnCode>;
   return (
-    <div className="flex flex-col gap-6">
-      <JaiUnCode>{format === "rapide" ? <MultiJoinPanel /> : <MultiMatchJoinPanel />}</JaiUnCode>
+    <div className="flex flex-col gap-4">
       {format === "rapide" ? (
-        <MultiCreatePanel themes={themes} moi={moi} tuileDuFormat={tuileDuFormat} />
+        <MultiCreatePanel themes={themes} tuileDuFormat={tuileDuFormat} jaiUnCode={jaiUnCode} />
       ) : (
-        <MultiMatchCreatePanel themes={themes} moi={moi} format={format} tuileDuFormat={tuileDuFormat} />
+        <MultiMatchCreatePanel themes={themes} format={format} tuileDuFormat={tuileDuFormat} jaiUnCode={jaiUnCode} />
       )}
     </div>
   );
@@ -96,7 +94,15 @@ export function MultiConfig({
  * fermé la porte à qui rejoint après coup — un salon à trois bots n'aurait
  * plus jamais accueilli personne d'autre, alors qu'il reste cinq places.
  */
-function MultiCreatePanel({ themes, moi, tuileDuFormat }: { themes: ThemeWithCount[]; moi: Moi; tuileDuFormat: ReactNode }) {
+function MultiCreatePanel({
+  themes,
+  tuileDuFormat,
+  jaiUnCode,
+}: {
+  themes: ThemeWithCount[];
+  tuileDuFormat: ReactNode;
+  jaiUnCode: ReactNode;
+}) {
   const router = useRouter();
   const [count, setCount] = useState(10);
   const [timerSeconds, setTimerSeconds] = useState(15);
@@ -143,13 +149,12 @@ function MultiCreatePanel({ themes, moi, tuileDuFormat }: { themes: ThemeWithCou
         titre="Partie rapide"
         accroche="De deux à huit, les mêmes questions en même temps."
         teinte={COULEURS_DES_MODES.multi.teinte}
-        visuel={<TableDeLAffiche moi={moi} bots={bots} places={MULTI_MAX_JOUEURS} />}
       >
         <PorteDeJeu titre="Lancer la partie" note={note} resume={resume} {...COULEURS_DES_MODES.multi} principal enCours={pending} onClick={lancer} />
         {error && <p className="text-xs" style={{ color: "var(--candy-lose-texte)" }}>{error}</p>}
       </Affiche>
 
-      <Ajustements titre="Ajuster la partie">
+      <Ajustements titre="Ajuster la partie" action={jaiUnCode}>
         {tuileDuFormat}
         <Tuile nom="Questions" valeur={count} note="dans la partie">
           <Crans value={count} options={QUESTION_COUNTS} etiquette="Questions" onChange={setCount} />

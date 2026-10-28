@@ -144,6 +144,43 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.64.0",
+    date: "2026-10-28",
+    heure: "16:14",
+    pousseur: "Pierre",
+    title: "Tout tient dans l’écran, et un présentateur lit les questions",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Les écrans de configuration tiennent dans l’écran**&nbsp;: l’affiche devient un bandeau — le titre à gauche, la porte à droite — et les réglages tiennent sur une rangée de tuiles en dessous. Plus rien à faire défiler pour lancer une partie, à l’Entraînement, au Multijoueur comme au Battle Royale. Aux Playoffs, les matières des manches se choisissent côte à côte.",
+      },
+      {
+        kind: "changement",
+        text: "**La table, l’arène et la figure quittent l’affiche**&nbsp;: elles redisaient ce que le salon montre juste après, et ta figure est déjà en haut à droite.",
+      },
+      {
+        kind: "changement",
+        text: "**Le choix des matières s’ouvre en grand, par-dessus l’écran**&nbsp;: toutes les matières en grille, d’un regard, sans liste qui défile. Échap, B ou un clic à côté le referment.",
+      },
+      {
+        kind: "changement",
+        text: "**«&nbsp;J’ai un code&nbsp;» s’ouvre par-dessus les réglages**, au bout de leur titre, au lieu de pousser la page.",
+      },
+      {
+        kind: "ajout",
+        text: "**Un présentateur lit les questions du Multijoueur**&nbsp;: une figure tirée au hasard pour la partie — la même chez tout le monde, et d’une manche à l’autre aux Playoffs — annonce la question dans une bulle pendant qu’elle s’écrit, puis l’arrivée des réponses. Elle remplace «&nbsp;Lecture de la question…&nbsp;».",
+      },
+      {
+        kind: "changement",
+        text: "**Les autocollants se rangent dans les marges**, de part et d’autre de la question, et chacun se décolle seul&nbsp;: ils s’empilaient au milieu de la barre du haut. Sous 1 212 px de large, et au Battle Royale, dont les colonnes de figures occupent les côtés, la pile reprend.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **les parcours vérifient le présentateur**, le même chez deux personnes d’une même partie, **et les autocollants en marge**, hors de la colonne du jeu.",
+      },
+    ],
+  },
+  {
     version: "0.63.3",
     date: "2026-10-28",
     heure: "15:20",

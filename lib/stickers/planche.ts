@@ -77,6 +77,30 @@ export function abonnerPlanche(f: () => void): () => void {
   };
 }
 
+/**
+ * Les marges sont-elles prises par l'écran ? La royale y range ses colonnes de
+ * figures, d'un bord à l'autre : ses stickers retournent dans la pile de la
+ * barre plutôt que de couvrir quelqu'un — voir lib/stickers/marges.ts.
+ */
+let preneurs = 0;
+
+/** Prend les marges tant que l'écran est là ; la fonction rendue les rend. */
+export function prendreLesMarges(): () => void {
+  preneurs++;
+  prevenir();
+  let rendu = false;
+  return () => {
+    if (rendu) return;
+    rendu = true;
+    preneurs--;
+    prevenir();
+  };
+}
+
+export function margesLibres(): boolean {
+  return preneurs === 0;
+}
+
 /** Pour les tests : repartir d'une planche vide. */
 export function viderPlanche(): void {
   detaches = [];

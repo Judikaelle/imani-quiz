@@ -245,6 +245,45 @@ button:not(:disabled),
   }
 }
 
+/* En bandeau dès qu'il y a la place : le titre à gauche, la porte à droite
+   (components/quiz/affiche.tsx). */
+.affiche__titre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+.affiche__porte {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .affiche {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: 1.75rem;
+    padding: 1.75rem 2rem;
+    text-align: left;
+  }
+  .affiche__titre {
+    align-items: flex-start;
+  }
+}
+
+/* Dans une tuile, des crans plus serrés : quatre tuiles de front, et
+   « Rapide BO3 BO5 BO7 », « 10 s 15 s 20 s 30 s » ou les six durées de
+   manche doivent tenir sur une ligne — la valeur se lit déjà en grand
+   au-dessus. */
+.tuile-de-reglage [role="radio"] {
+  padding-left: 0.3rem;
+  padding-right: 0.3rem;
+  font-size: 0.8rem;
+}
+
 /* Chunky button: solid slab, thick rim, and a shadow it sinks into. */
 .candy-btn {
   border: 3px solid color-mix(in srgb, var(--foreground) 18%, transparent);
@@ -2657,6 +2696,40 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   z-index: 1;
   border-width: 10px 8px 0;
   border-top-color: #ffffff;
+}
+
+/* La bulle du présentateur, sous la question pendant sa lecture
+   (components/quiz/presentateur.tsx) : celle de la trappe, sa pointe tournée
+   vers la figure à sa gauche. */
+.bulle-du-presentateur {
+  position: relative;
+  max-width: 28rem;
+  padding: 0.6em 1.1em 0.7em;
+  border-radius: 18px;
+  background: #ffffff;
+  color: var(--candy-ink);
+  border: 3px solid var(--candy-ink);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+  line-height: 1.25;
+}
+.bulle-du-presentateur::before,
+.bulle-du-presentateur::after {
+  content: "";
+  position: absolute;
+  border-style: solid;
+  border-color: transparent;
+}
+.bulle-du-presentateur::before {
+  left: -16px;
+  bottom: 14px;
+  border-width: 10px 13px 10px 0;
+  border-right-color: var(--candy-ink);
+}
+.bulle-du-presentateur::after {
+  left: -9px;
+  bottom: 17px;
+  border-width: 7px 10px 7px 0;
+  border-right-color: #ffffff;
 }
 .trappe-mot__bulle small {
   display: block;
