@@ -17,7 +17,20 @@ import { E2E_MOT_DE_PASSE } from "./env";
  * quand `domContentLoaded` tombait à 41 et que la dernière ressource finissait
  * à 436. Rien n'était en vol — ni requête, ni média, ni image, ni police. La
  * page était affichée et cliquable ; c'est le compteur de Gecko qui ne se
- * fermait pas, et ce qui le retient n'est toujours pas identifié.
+ * fermait pas.
+ *
+ * Ce qui le retenait est identifié depuis le 27 octobre 2026 : la piste de
+ * musique de la page QUITTÉE. MenuMusic pose la source de son `<audio>` dès
+ * que /api/musique répond, c'est-à-dire à l'arrivée sur l'écran — l'instant
+ * même où un parcours enchaîne son `goto`. Posée dans les quelques
+ * millisecondes qui suivent le départ de la navigation, cette source entre
+ * dans le groupe de chargement de l'onglet, que la page suivante hérite, et
+ * Firefox ne l'annule jamais : le `load` attend jusqu'à ce qu'elle échoue,
+ * 16 secondes plus tard, ou jusqu'à la fermeture du contexte. Le journal de
+ * Firefox le montre en clair (`MOZ_LOG=LoadGroup:5` dans l'environnement du
+ * navigateur) ; Chromium n'a pas le défaut. Depuis, une musique coupée ne
+ * se télécharge plus, et les parcours la coupent — e2e/musique.spec.ts y
+ * veille.
  *
  * Sous trois travailleurs ce retard dépasse les 150 secondes : le parcours du
  * mode debug coûtait cinq minutes en Firefox pour trois secondes et demie en

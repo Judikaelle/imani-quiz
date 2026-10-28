@@ -116,11 +116,15 @@ export function MusiqueDuDuel({ auMenu }: { auMenu: boolean }) {
     <>
       {/* Les lecteurs, sans interface : les réglages sont dans les Options et
           dans la barre système, jamais posés au milieu de la partie. */}
+      {/* Coupés, ils ne téléchargent rien : sous Firefox, une source posée
+          pendant qu'une navigation démarre bloque le `load` de la page
+          suivante (voir components/quiz/menu-music.tsx). */}
       {themeDuMenu && (
         <audio
           ref={lecteurDuMenu}
           src={themeDuMenu}
           loop
+          preload={enMarche ? undefined : "none"}
           onLoadedData={(e) => {
             e.currentTarget.volume = amplitudeFor(niveauRef.current);
           }}
@@ -130,6 +134,7 @@ export function MusiqueDuDuel({ auMenu }: { auMenu: boolean }) {
         <audio
           ref={lecteur}
           src={liste[rang]}
+          preload={enMarche ? undefined : "none"}
           onLoadedData={(e) => {
             e.currentTarget.volume = amplitudeFor(niveauRef.current);
           }}
