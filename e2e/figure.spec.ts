@@ -19,6 +19,36 @@ async function choisir(page: Page, categorie: string, option: string) {
   await expect(atelier(page).getByRole("button", { name: option, exact: true })).toHaveAttribute("aria-pressed", "true");
 }
 
+/**
+ * Les demandes de Pierre du 28 octobre 2026 : la figure de la barre système
+ * bouge, l'atelier se referme d'un clic à côté ou sur sa croix, et les
+ * touches de la manette n'y paraissent qu'à qui en tient une — sans manette,
+ * ce sont celles du clavier.
+ */
+test("l'atelier se referme d'un clic à côté ou sur sa croix, et ne montre la manette qu'à qui s'en sert", async ({ page }) => {
+  await seConnecter(page);
+  const bouton = page.getByRole("button", { name: "Ta figure : ouvrir l'atelier" });
+  await expect(bouton.locator(".figure-svg--vivante")).toHaveCount(1);
+
+  await bouton.click();
+  await expect(atelier(page)).toBeVisible();
+  // Sans manette : R et Échap, ni Y, ni B, ni Start.
+  await expect(atelier(page).getByRole("button", { name: "Garder cette figure", exact: true })).toBeVisible();
+  await expect(atelier(page).getByRole("button", { name: "R Au hasard", exact: true })).toBeVisible();
+  await expect(atelier(page).getByText("Start", { exact: true })).toBeHidden();
+
+  // Un clic dans la fenêtre la laisse ouverte ; à côté, il la referme.
+  await atelier(page).getByRole("heading", { name: "Ta figure" }).click();
+  await expect(atelier(page)).toBeVisible();
+  await page.mouse.click(12, 360);
+  await expect(atelier(page)).toHaveCount(0);
+
+  // La croix aussi.
+  await bouton.click();
+  await atelier(page).getByRole("button", { name: "Fermer l'atelier" }).click();
+  await expect(atelier(page)).toHaveCount(0);
+});
+
 test("la figure se compose dans l'atelier, se garde, et suit le compte sur un autre appareil", async ({ browser }) => {
   const premier = await browser.newContext();
   const page = await premier.newPage();

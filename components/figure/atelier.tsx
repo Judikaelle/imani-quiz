@@ -23,6 +23,11 @@ import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
  *
  * Garder appelle `onGarder` avec la figure, puis referme : c'est l'écran qui
  * l'ouvre qui sait où l'écrire — le compte, et la partie au salon.
+ *
+ * Elle se referme aussi d'un clic à côté, ou sur sa croix — comme Annuler —, et
+ * ne montre les touches de la manette qu'à qui en tient une : sans manette, ce
+ * sont celles du clavier (Pierre, 28 octobre 2026 ; voir `data-touche` dans
+ * globals.css).
  */
 export function AtelierDeFigure({
   depart,
@@ -43,6 +48,12 @@ export function AtelierDeFigure({
   const boite = useRef<HTMLDivElement>(null);
   const grille = useRef<HTMLDivElement>(null);
   const onglets = useRef<HTMLDivElement>(null);
+  /**
+   * Le clic qui referme doit être né à côté : un glisser commencé dans la
+   * fenêtre — on tire sur une vignette, on sélectionne un nom — et relâché
+   * dehors ne compte pas.
+   */
+  const presseDehors = useRef(false);
   const titreId = useId();
   usePiegeAFocus(boite, true);
 
@@ -159,7 +170,18 @@ export function AtelierDeFigure({
   // Par un portail : ouverte depuis un salon ou Options, elle hériterait du
   // contexte d'empilement de l'écran, et la barre passerait par-dessus.
   return createPortal(
-    <div className="fixed inset-0 z-[60] grid place-items-center overflow-y-auto bg-black/70 px-4 py-6" data-atelier="">
+    // Le fond se clique pour refermer, comme Annuler ; au clavier, c'est Échap,
+    // que la fenêtre écoute déjà.
+    <div
+      className="fixed inset-0 z-[60] grid place-items-center overflow-y-auto bg-black/70 px-4 py-6"
+      data-atelier=""
+      onPointerDown={(e) => {
+        presseDehors.current = e.target === e.currentTarget;
+      }}
+      onClick={(e) => {
+        if (presseDehors.current && e.target === e.currentTarget) onFermer();
+      }}
+    >
       <div
         ref={boite}
         role="dialog"
@@ -167,9 +189,14 @@ export function AtelierDeFigure({
         aria-labelledby={titreId}
         data-gamepad-start="garder"
         onKeyDown={auClavier}
-        className="atelier candy-card flex w-full max-w-4xl flex-col gap-5 p-5 sm:p-7"
+        className="atelier candy-card relative flex w-full max-w-4xl flex-col gap-5 p-5 sm:p-7"
       >
-        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
+        <button type="button" onClick={onFermer} aria-label="Fermer l'atelier" title="Fermer" className="atelier-fermer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1 pr-12">
           <h2 id={titreId} className="candy-title text-4xl" style={{ color: "var(--candy-gold)" }}>
             Ta figure
           </h2>
@@ -253,10 +280,14 @@ export function AtelierDeFigure({
 
             <div className="flex flex-wrap gap-2.5">
               <button type="button" onClick={auHasard} className="candy-btn flex items-center gap-2 bg-card px-4 py-2 text-sm">
-                <kbd className="atelier-touche atelier-touche--y">Y</kbd>Au hasard
+                <kbd className="atelier-touche atelier-touche--y" data-touche="manette">Y</kbd>
+                <kbd className="atelier-touche atelier-touche--clavier" data-touche="clavier">R</kbd>
+                Au hasard
               </button>
               <button type="button" onClick={onFermer} className="candy-btn flex items-center gap-2 bg-card px-4 py-2 text-sm">
-                <kbd className="atelier-touche atelier-touche--b">B</kbd>Annuler
+                <kbd className="atelier-touche atelier-touche--b" data-touche="manette">B</kbd>
+                <kbd className="atelier-touche atelier-touche--clavier" data-touche="clavier">Échap</kbd>
+                Annuler
               </button>
               <button
                 type="button"
@@ -266,7 +297,9 @@ export function AtelierDeFigure({
                 className="candy-btn flex flex-1 items-center justify-center gap-2 px-4 py-2 text-sm disabled:opacity-60"
                 style={{ background: "var(--candy-gold)", color: "var(--candy-ink)", borderColor: "var(--candy-p1-deep)" }}
               >
-                <kbd className="atelier-touche">Start</kbd>
+                <kbd className="atelier-touche" data-touche="manette">
+                  Start
+                </kbd>
                 Garder cette figure
               </button>
             </div>
@@ -281,14 +314,21 @@ export function AtelierDeFigure({
         </div>
 
         <p className="flex flex-wrap gap-x-5 gap-y-1.5 border-t-2 border-dashed border-border pt-4 text-xs text-muted-foreground">
-          <span>
+          <span data-touche="manette">
             <kbd className="atelier-touche atelier-touche--epaule">LB</kbd> <kbd className="atelier-touche atelier-touche--epaule">RB</kbd>{" "}
             catégorie
           </span>
-          <span>
+          <span data-touche="manette">
             <kbd className="atelier-touche atelier-touche--a">A</kbd> choisir
           </span>
-          <span className="basis-full">Au clavier : les flèches, Entrée pour choisir, Q et E pour changer de catégorie, R pour le hasard, Échap pour annuler.</span>
+          <span data-touche="clavier">
+            <kbd className="atelier-touche atelier-touche--clavier">Q</kbd> <kbd className="atelier-touche atelier-touche--clavier">E</kbd>{" "}
+            catégorie
+          </span>
+          <span data-touche="clavier">
+            <kbd className="atelier-touche atelier-touche--clavier">Entrée</kbd> choisir
+          </span>
+          <span data-touche="clavier">les flèches pour parcourir, un clic à côté pour fermer</span>
         </p>
       </div>
     </div>,
