@@ -412,12 +412,10 @@ export function TrappeDeRoyale({
             {/* LE MOT DE LA FIN, AU-DESSUS DE QUI PARLE, au milieu de l'écran
                 assombri (Pierre, 11 octobre 2026) : l'information d'abord, puis
                 l'astuce à sa place — deux bulles, pas un texte qui s'allonge. */}
-            {/* AVEC UN DESSIN, UNE SEULE BULLE, QUI S'AGRANDIT POUR LUI (Tony,
+            {/* AVEC UN DESSIN, UNE BULLE QUI S'AGRANDIT POUR LUI (Tony,
                 21 octobre 2026) : le premier message se lit seul, puis le
-                dessin se révèle et s'anime, et l'astuce arrive dessous, en
-                étiquette — sous le dessin, à cheval sur le bord de la bulle :
-                elle ne cache ni le dessin ni le texte (Tony, 27 octobre 2026).
-                Sans titre au-dessus de l'information (Tony, 28 octobre 2026). */}
+                dessin se révèle et s'anime. Sans titre au-dessus de
+                l'information (Tony, 28 octobre 2026). */}
             {mot && dessin && (
               <div className="trappe-mot__bulle" data-trappe-bulle-mot="dessin" data-dessin={dessin}>
                 {mot.info ? (
@@ -434,21 +432,34 @@ export function TrappeDeRoyale({
                     <canvas data-trappe-dessin="" />
                   </div>
                 </div>
-                {mot.info && mot.astuce && (
-                  <div className="trappe-mot__etiquette" data-trappe-etiquette="">
-                    <small>Pour s&apos;en souvenir</small>
-                    {cle && (
-                      <span className="trappe-mot__cle">
-                        <em>{cle[0]}</em>
-                        {cle[1] ? <> = {cle[1]}</> : null}
-                      </span>
-                    )}
-                    <span>
-                      <AstuceEnValeur texte={mot.astuce} />
-                    </span>
-                  </div>
-                )}
               </div>
+            )}
+            {/* PUIS L'ORATEUR CHUCHOTE L'ASTUCE (Tony, 28 octobre 2026) : une
+                petite bulle au pointillé, à côté de lui, reliée par trois
+                points, avec son « psst… » — un secret qu'on glisse, et le
+                pointillé des dessins. Elle se pose du côté où il y a de la
+                place, sous la grande bulle : elle ne cache ni le dessin ni le
+                texte. */}
+            {mot && dessin && mot.info && mot.astuce && (
+              <>
+                <div className="trappe-mot__chuchote" data-trappe-chuchote="">
+                  <span className="trappe-mot__psst">psst…</span>
+                  {cle && (
+                    <span className="trappe-mot__cle">
+                      <em>{cle[0]}</em>
+                      {cle[1] ? <> = {cle[1]}</> : null}
+                    </span>
+                  )}
+                  <span>
+                    <AstuceEnValeur texte={mot.astuce} />
+                  </span>
+                </div>
+                <div className="trappe-mot__points" data-trappe-points="">
+                  <i />
+                  <i />
+                  <i />
+                </div>
+              </>
             )}
             {!dessin && mot?.info && (
               <div className="trappe-mot__bulle" data-trappe-bulle-mot="info">
@@ -773,7 +784,8 @@ function peintreDe(
   const bulleInfo = racine.querySelector<HTMLElement>('[data-trappe-bulle-mot="info"]');
   const bulleAstuce = racine.querySelector<HTMLElement>('[data-trappe-bulle-mot="astuce"]');
   const bulleDessin = racine.querySelector<HTMLElement>('[data-trappe-bulle-mot="dessin"]');
-  const etiquette = racine.querySelector<HTMLElement>("[data-trappe-etiquette]");
+  const chuchote = racine.querySelector<HTMLElement>("[data-trappe-chuchote]");
+  const points = racine.querySelector<HTMLElement>("[data-trappe-points]");
   const toile = racine.querySelector<HTMLCanvasElement>("[data-trappe-trainees]");
   const ecrire = (el: HTMLElement | Element | null | undefined, cle: string, valeur: string | null) => {
     if (!el) return;
@@ -962,11 +974,12 @@ function peintreDe(
     ecrire(bulleInfo, "data-visible", motEnCours && !astuceDite ? "" : null);
     ecrire(bulleAstuce, "data-visible", astuceDite ? "" : null);
     // Avec un dessin : une seule bulle, qui s'agrandit après le temps de lire ;
-    // le dessin s'y anime tant qu'elle est là, et l'étiquette claque dessous.
+    // le dessin s'y anime tant qu'elle est là, puis l'orateur chuchote l'astuce.
     const tDessin = tMot?.dessin;
     ecrire(bulleDessin, "data-visible", motEnCours ? "" : null);
     ecrire(bulleDessin, "data-etendue", motEnCours && tDessin && t >= tDessin.de ? "" : null);
-    ecrire(etiquette, "data-visible", astuceDite ? "" : null);
+    ecrire(chuchote, "data-visible", astuceDite ? "" : null);
+    ecrire(points, "data-visible", astuceDite ? "" : null);
     if (tDessin && dessiner && motEnCours) dessiner((t - tDessin.trace) / 1_000);
     if (motEnCours) {
       const orateur = plan.figures.find((f) => f.orateur);
@@ -980,6 +993,27 @@ function peintreDe(
         const x = Math.max(demi, Math.min(o.width - demi, p.x));
         bulle.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
       }
+      // La bulle chuchotée : à côté de l'orateur, du côté le plus large, juste
+      // sous la grande bulle ; les trois points vont de sa tête à elle.
+      if (chuchote && points && astuceDite) {
+        const orateurEl = orateur ? boules.get(orateur.username) : undefined;
+        const cote = p.x > o.width / 2 ? "gauche" : "droite";
+        const w = chuchote.offsetWidth;
+        const ecart = (D * p.s) / 2 + 26;
+        const xBulle = cote === "gauche" ? Math.max(8, p.x - ecart - w) : Math.min(o.width - w - 8, p.x + ecart);
+        // Sous la pointe de la grande bulle (16 px) et son « psst… » : elles ne se touchent pas.
+        chuchote.style.transform = `translate(${xBulle}px, ${y + 38}px)`;
+        ecrire(chuchote, "data-cote", cote);
+        ecrire(points, "data-cote", cote);
+        // Sans orateur — personne n'a eu juste —, les points ne mèneraient à personne.
+        ecrire(points, "data-sans-orateur", orateurEl ? null : "");
+        points.style.transform = `translate(${cote === "gauche" ? p.x - ecart : p.x + ecart - 26}px, ${y + 46}px)`;
+        if (orateurEl) ecrire(orateurEl, "data-chuchote", cote);
+      }
+    }
+    // L'astuce dite, ou le mot fini : l'orateur se remet de face.
+    if (!astuceDite) {
+      for (const el of boules.values()) ecrire(el, "data-chuchote", null);
     }
   };
 }
