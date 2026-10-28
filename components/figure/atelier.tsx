@@ -4,7 +4,7 @@ import { type KeyboardEvent, useCallback, useEffect, useId, useRef, useState } f
 import { createPortal } from "react-dom";
 import { FigureSvg } from "@/components/figure/figure";
 import type { Cadrage } from "@/lib/figure/dessin";
-import { CATEGORIES, decrireFigure, type Figure, figureAuHasard, nomDe } from "@/lib/figure/figure";
+import { CATEGORIES, decrireFigure, type Figure, figureAuHasard, memeFigure, nomDe } from "@/lib/figure/figure";
 import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
 
 /**
@@ -28,6 +28,11 @@ import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
  * ne montre les touches de la manette qu'à qui en tient une : sans manette, ce
  * sont celles du clavier (Pierre, 28 octobre 2026 ; voir `data-touche` dans
  * globals.css).
+ *
+ * Quitter une figure modifiée sans la garder demande confirmation : un clic
+ * à côté est vite parti. Tant que rien n'a changé, la porte dit « Fermer » et
+ * n'écrit rien. Au téléphone, les boutons restent collés en bas de la fenêtre,
+ * où le pouce les trouve sans défiler (Pierre, 28 octobre 2026).
  */
 export function AtelierDeFigure({
   depart,
@@ -45,6 +50,9 @@ export function AtelierDeFigure({
   const [categorie, setCategorie] = useState(1);
   const [message, setMessage] = useState<{ texte: string; erreur?: boolean } | null>(null);
   const [envoi, setEnvoi] = useState(false);
+  /** La confirmation « Quitter sans garder ? » est ouverte. */
+  const [confirmer, setConfirmer] = useState(false);
+  const modifiee = !memeFigure(figure, depart);
   const boite = useRef<HTMLDivElement>(null);
   const grille = useRef<HTMLDivElement>(null);
   const onglets = useRef<HTMLDivElement>(null);
@@ -54,6 +62,10 @@ export function AtelierDeFigure({
    * dehors ne compte pas.
    */
   const presseDehors = useRef(false);
+  const presseDehorsDeLaConfirmation = useRef(false);
+  const confirmation = useRef<HTMLDivElement>(null);
+  /** Où était le curseur avant la confirmation : il y retourne si l'on revient. */
+  const avantLaConfirmation = useRef<HTMLElement | null>(null);
   const titreId = useId();
   usePiegeAFocus(boite, true);
 
@@ -70,6 +82,11 @@ export function AtelierDeFigure({
 
   const garder = useCallback(async () => {
     if (envoi) return;
+    // « Fermer » : la figure est celle d'avant, il n'y a rien à écrire.
+    if (!modifiee) {
+      onFermer();
+      return;
+    }
     setEnvoi(true);
     try {
       const ok = await onGarder(figure);
@@ -83,12 +100,35 @@ export function AtelierDeFigure({
     } finally {
       setEnvoi(false);
     }
-  }, [envoi, figure, onFermer, onGarder]);
+  }, [envoi, figure, modifiee, onFermer, onGarder]);
+
+  /**
+   * Fermer sans garder : tout de suite si rien n'a changé, après confirmation
+   * sinon. La confirmation ouverte, la même demande — Échap, B, un clic à
+   * côté — y revient : c'est le geste de recul, il ne jette rien.
+   */
+  const demanderFermeture = useCallback(() => {
+    if (confirmer) setConfirmer(false);
+    else if (modifiee) {
+      avantLaConfirmation.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      setConfirmer(true);
+    } else onFermer();
+  }, [confirmer, modifiee, onFermer]);
+
+  // Revenir de la confirmation rend le curseur là où il était.
+  useEffect(() => {
+    if (confirmer) return;
+    const avant = avantLaConfirmation.current;
+    avantLaConfirmation.current = null;
+    if (avant?.isConnected) avant.focus();
+  }, [confirmer]);
 
   // Les gestes de la manette, annoncés par le navigateur de manette.
-  const gestes = useRef({ changerDeCategorie, auHasard, garder, onFermer });
+  // Pendant la confirmation, seuls ses gestes comptent : Y, LB et RB
+  // changeraient la figure derrière elle.
+  const gestes = useRef({ changerDeCategorie, auHasard, garder, demanderFermeture, confirmer });
   useEffect(() => {
-    gestes.current = { changerDeCategorie, auHasard, garder, onFermer };
+    gestes.current = { changerDeCategorie, auHasard, garder, demanderFermeture, confirmer };
   });
   useEffect(() => {
     const pour = (nomDEvenement: string, faire: () => void) => {
@@ -96,11 +136,11 @@ export function AtelierDeFigure({
       return () => window.removeEventListener(nomDEvenement, faire);
     };
     const retirer = [
-      pour("duel:fermer", () => gestes.current.onFermer()),
+      pour("duel:fermer", () => gestes.current.demanderFermeture()),
       pour("duel:garder", () => void gestes.current.garder()),
-      pour("duel:y", () => gestes.current.auHasard()),
-      pour("duel:lb", () => gestes.current.changerDeCategorie(-1)),
-      pour("duel:rb", () => gestes.current.changerDeCategorie(1)),
+      pour("duel:y", () => !gestes.current.confirmer && gestes.current.auHasard()),
+      pour("duel:lb", () => !gestes.current.confirmer && gestes.current.changerDeCategorie(-1)),
+      pour("duel:rb", () => !gestes.current.confirmer && gestes.current.changerDeCategorie(1)),
     ];
     return () => retirer.forEach((r) => r());
   }, []);
@@ -128,7 +168,7 @@ export function AtelierDeFigure({
     const dansLesOnglets = onglets.current?.contains(document.activeElement) ?? false;
     const touche = e.key;
     let fait = true;
-    if (touche === "Escape") onFermer();
+    if (touche === "Escape") demanderFermeture();
     else if (touche === "q" || touche === "Q" || touche === "PageUp") {
       changerDeCategorie(-1);
       focaliserApres(dansLaGrille ? "option" : "onglet");
@@ -165,6 +205,21 @@ export function AtelierDeFigure({
     boutons[j]?.focus();
   };
 
+  /** La confirmation garde le curseur chez elle : Tab tourne sur ses trois boutons, Échap revient. */
+  const auClavierDeLaConfirmation = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      setConfirmer(false);
+      return;
+    }
+    if (e.key !== "Tab") return;
+    const boutons = Array.from(confirmation.current?.querySelectorAll<HTMLElement>("button") ?? []);
+    const i = boutons.indexOf(document.activeElement as HTMLElement);
+    e.preventDefault();
+    boutons[(i + (e.shiftKey ? -1 : 1) + boutons.length) % boutons.length]?.focus();
+  };
+
   const position = cat.options.findIndex((o) => o.id === figure[cat.id]);
 
   // Par un portail : ouverte depuis un salon ou Options, elle hériterait du
@@ -179,11 +234,12 @@ export function AtelierDeFigure({
         presseDehors.current = e.target === e.currentTarget;
       }}
       onClick={(e) => {
-        if (presseDehors.current && e.target === e.currentTarget) onFermer();
+        if (presseDehors.current && e.target === e.currentTarget) demanderFermeture();
       }}
     >
       <div
         ref={boite}
+        inert={confirmer}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titreId}
@@ -191,7 +247,7 @@ export function AtelierDeFigure({
         onKeyDown={auClavier}
         className="atelier candy-card relative flex w-full max-w-4xl flex-col gap-5 p-5 sm:p-7"
       >
-        <button type="button" onClick={onFermer} aria-label="Fermer l'atelier" title="Fermer" className="atelier-fermer">
+        <button type="button" onClick={demanderFermeture} aria-label="Fermer l'atelier" title="Fermer" className="atelier-fermer">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
@@ -278,13 +334,13 @@ export function AtelierDeFigure({
               })}
             </div>
 
-            <div className="flex flex-wrap gap-2.5">
+            <div className="atelier-actions flex flex-wrap gap-2.5">
               <button type="button" onClick={auHasard} className="candy-btn flex items-center gap-2 bg-card px-4 py-2 text-sm">
                 <kbd className="atelier-touche atelier-touche--y" data-touche="manette">Y</kbd>
                 <kbd className="atelier-touche atelier-touche--clavier" data-touche="clavier">R</kbd>
                 Au hasard
               </button>
-              <button type="button" onClick={onFermer} className="candy-btn flex items-center gap-2 bg-card px-4 py-2 text-sm">
+              <button type="button" onClick={demanderFermeture} className="candy-btn flex items-center gap-2 bg-card px-4 py-2 text-sm">
                 <kbd className="atelier-touche atelier-touche--b" data-touche="manette">B</kbd>
                 <kbd className="atelier-touche atelier-touche--clavier" data-touche="clavier">Échap</kbd>
                 Annuler
@@ -300,7 +356,7 @@ export function AtelierDeFigure({
                 <kbd className="atelier-touche" data-touche="manette">
                   Start
                 </kbd>
-                Garder cette figure
+                {modifiee ? "Garder cette figure" : "Fermer"}
               </button>
             </div>
             <p
@@ -331,6 +387,63 @@ export function AtelierDeFigure({
           <span data-touche="clavier">les flèches pour parcourir, un clic à côté pour fermer</span>
         </p>
       </div>
+
+      {confirmer && (
+        <div
+          className="fixed inset-0 grid place-items-center bg-black/55 px-4"
+          onPointerDown={(e) => {
+            presseDehorsDeLaConfirmation.current = e.target === e.currentTarget;
+          }}
+          onClick={(e) => {
+            if (presseDehorsDeLaConfirmation.current && e.target === e.currentTarget) setConfirmer(false);
+          }}
+        >
+          <div
+            ref={confirmation}
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby={`${titreId}-quitter`}
+            aria-describedby={`${titreId}-quitter-note`}
+            onKeyDown={auClavierDeLaConfirmation}
+            className="candy-card flex w-full max-w-sm flex-col gap-4 p-6 text-center"
+          >
+            <h3 id={`${titreId}-quitter`} className="text-xl font-black">
+              Quitter sans garder&nbsp;?
+            </h3>
+            <p id={`${titreId}-quitter-note`} className="text-sm text-muted-foreground">
+              Tu as changé ta figure sans la garder. En quittant, tu retrouves celle d&apos;avant.
+            </p>
+            <div className="flex flex-col gap-2.5">
+              <button
+                type="button"
+                autoFocus
+                data-gamepad-default=""
+                onClick={() => setConfirmer(false)}
+                className="candy-btn bg-card px-4 py-2.5 text-sm"
+              >
+                Continuer à la modifier
+              </button>
+              <button
+                type="button"
+                onClick={() => void garder()}
+                disabled={envoi}
+                className="candy-btn px-4 py-2.5 text-sm disabled:opacity-60"
+                style={{ background: "var(--candy-gold)", color: "var(--candy-ink)", borderColor: "var(--candy-p1-deep)" }}
+              >
+                Garder et fermer
+              </button>
+              <button
+                type="button"
+                onClick={onFermer}
+                className="candy-btn px-4 py-2.5 text-sm"
+                style={{ background: "var(--candy-lose)", color: "var(--candy-ink)" }}
+              >
+                Quitter sans garder
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>,
     document.body,
   );

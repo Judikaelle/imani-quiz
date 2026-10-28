@@ -314,9 +314,22 @@ test("l'atelier des figures se pilote à la manette : LB et RB, Y, Start qui gar
   await presser(page, START);
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
-  // B annule.
+  // B annule — sans rien changer, tout de suite.
   await page.getByRole("button", { name: "Ta figure : ouvrir l'atelier" }).click();
   await expect(atelier).toBeVisible();
   await presser(page, B);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // Une figure changée : B demande confirmation, B y revient, et Start garde.
+  await page.getByRole("button", { name: "Ta figure : ouvrir l'atelier" }).click();
+  await expect(atelier).toBeVisible();
+  await presser(page, Y);
+  await presser(page, B);
+  const confirmation = page.getByRole("alertdialog");
+  await expect(confirmation).toBeVisible();
+  await presser(page, B);
+  await expect(confirmation).toHaveCount(0);
+  await expect(atelier).toBeVisible();
+  await presser(page, START);
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
