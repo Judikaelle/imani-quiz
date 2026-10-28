@@ -2,10 +2,12 @@
 
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { type DuelSound } from "@/components/quiz/duel-sounds";
+import { Presentateur } from "@/components/quiz/presentateur";
 import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { BoutonSignaler } from "@/components/signalement/bouton-signaler";
 import { TimeAnnouncer } from "@/components/quiz/time-announcer";
 import type { PlayableQuestion } from "@/lib/duel/etat";
+import type { Figure } from "@/lib/figure/figure";
 import { caracteresTapes, chiffreDuDecompte, depuisDebutDeLecture, lectureDe } from "@/lib/duel/lecture";
 import { etatDuTour } from "@/lib/duel/tour";
 import { rapporterErreur } from "@/lib/erreurs/rapport";
@@ -63,6 +65,7 @@ export function TourDeQuestion({
   horsJeu = false,
   signalement,
   surOrdreDesChoix,
+  presentateur,
 }: {
   question: PlayableQuestion | null;
   mode: "qcm" | "libre";
@@ -142,6 +145,12 @@ export function TourDeQuestion({
    * le joueur a encore en tête, et le mélange est propre à chaque appareil.
    */
   surOrdreDesChoix?: (questionId: string, ordre: string[]) => void;
+  /**
+   * Qui annonce la question pendant sa lecture : une figure tirée pour la
+   * partie, et sa graine — voir lib/quiz/presentateur.ts. Omis, la lecture se
+   * dit en toutes lettres, comme en royale.
+   */
+  presentateur?: { figure: Figure; graine: string };
 }) {
   const answeringRef = useRef(false);
   /**
@@ -443,9 +452,18 @@ export function TourDeQuestion({
               la lecture, c'est déjà commencer à choisir, et l'énoncé
               n'aurait plus l'écran pour lui. */}
           {phase !== "reponse" ? (
-            <p className="py-6 text-center text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
-              {tapes < enonce.length ? "Lecture de la question…" : "Les réponses arrivent…"}
-            </p>
+            presentateur ? (
+              <Presentateur
+                figure={presentateur.figure}
+                graine={presentateur.graine}
+                rang={currentIndex}
+                situation={tapes < enonce.length ? "lecture" : "reponses"}
+              />
+            ) : (
+              <p className="py-6 text-center text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
+                {tapes < enonce.length ? "Lecture de la question…" : "Les réponses arrivent…"}
+              </p>
+            )
           ) : mode === "libre" ? (
             <div className="mb-4 flex gap-2">
               <input

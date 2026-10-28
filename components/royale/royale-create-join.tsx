@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { creerPartieAction } from "@/app/multi/actions";
 import { rejoindreRoyaleAction } from "@/app/royale/actions";
-import { Affiche, AreneDeLAffiche, Ajustements, JaiUnCode, Tuile } from "@/components/quiz/affiche";
+import { Affiche, Ajustements, JaiUnCode, Tuile } from "@/components/quiz/affiche";
 import { Crans } from "@/components/quiz/crans";
 import { MatieresPicker } from "@/components/quiz/matieres-picker";
 import { COULEURS_DES_MODES, PorteDeJeu } from "@/components/quiz/portes-de-jeu";
@@ -55,10 +55,7 @@ const BOT_COUNTS = [0, 9, 24, bornesDesBots("royale").max];
  */
 export function RoyaleConfig({ themes }: { themes: ThemeWithCount[] }) {
   return (
-    <div className="flex flex-col gap-6">
-      <JaiUnCode>
-        <RoyaleJoinPanel />
-      </JaiUnCode>
+    <div className="flex flex-col gap-4">
       <RoyaleCreatePanel themes={themes} />
     </div>
   );
@@ -107,13 +104,20 @@ function RoyaleCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
         titre="Battle Royale"
         accroche={`Jusqu’à ${plafondDe("royale")} à table. Une erreur coûte une vie, le silence aussi. Le dernier debout gagne.`}
         teinte={COULEURS_DES_MODES.royale.teinte}
-        visuel={<AreneDeLAffiche bots={bots} places={plafondDe("royale")} />}
       >
         <PorteDeJeu titre="Ouvrir une royale" note={note} resume={resume} {...COULEURS_DES_MODES.royale} principal enCours={pending} onClick={lancer} />
         {error && <p className="text-xs" style={{ color: "var(--candy-lose-texte)" }}>{error}</p>}
       </Affiche>
 
-      <Ajustements titre="Ajuster la royale" colonnes={3}>
+      <Ajustements
+        titre="Ajuster la royale"
+        colonnes={3}
+        action={
+          <JaiUnCode>
+            <RoyaleJoinPanel />
+          </JaiUnCode>
+        }
+      >
         <Tuile
           nom="Vies"
           valeur={
@@ -141,7 +145,7 @@ function RoyaleCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
         <Tuile
           nom="Temps"
           valeur={`${timerSeconds} s`}
-          note={`Chaque question dure exactement ${timerSeconds} s. L’énoncé a son propre temps de lecture, avant que le chrono ne parte.`}
+          note="pour répondre, une fois l’énoncé lu"
         >
           <Crans
             value={timerSeconds}

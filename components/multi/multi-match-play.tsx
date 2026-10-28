@@ -365,6 +365,7 @@ export function MultiMatchPlay({
           resultsFooter={footer}
           abandonAction={() => quitterPartieMatchAction(matchId)}
           lienNouvellePartie="/multi/match"
+          graineDuPresentateur={matchId}
           onRevealDone={() => {
             markRevealed(round.round);
             // Le match a pu ne pas encore voir la manche finir, à sa cadence

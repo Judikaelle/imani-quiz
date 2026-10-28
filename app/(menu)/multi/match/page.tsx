@@ -2,8 +2,6 @@ import { ViewTransition } from "react";
 import { MultiConfig } from "@/components/multi/multi-create-join";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { getSessionUsername } from "@/lib/auth/session";
-import { getDuelDb } from "@/lib/duel/db";
-import { figureDuCompte } from "@/lib/figure/compte";
 import { navTransition } from "@/lib/nav/transition";
 import { listQuizThemes } from "@/lib/quiz/queries";
 
@@ -16,15 +14,12 @@ export default async function MultiMatchConfigPage() {
   const username = await getSessionUsername();
   if (!username) return null; // proxy.ts garantit déjà une session
 
-  const [themes, avatar] = await Promise.all([
-    isDemoUsername(username) ? [] : listQuizThemes().then((ts) => ts.filter((t) => t.slug.startsWith("cg-"))),
-    figureDuCompte(getDuelDb(), username),
-  ]);
+  const themes = isDemoUsername(username) ? [] : (await listQuizThemes()).filter((t) => t.slug.startsWith("cg-"));
 
   return (
     <ViewTransition {...navTransition}>
-      <div className="relative z-10 mx-auto w-full max-w-5xl px-6 pb-10 pt-20 sm:px-10">
-        <MultiConfig themes={themes} moi={{ joueur: username, avatar }} formatInitial={3} />
+      <div className="relative z-10 mx-auto w-full max-w-5xl px-6 pb-6 pt-20 sm:px-10">
+        <MultiConfig themes={themes} formatInitial={3} />
       </div>
     </ViewTransition>
   );

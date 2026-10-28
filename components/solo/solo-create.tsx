@@ -2,8 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { creerSeanceAction } from "@/app/solo/actions";
-import { FigureDuJoueur } from "@/components/figure/figure";
-import { Affiche, Ajustements, type Moi, Tuile } from "@/components/quiz/affiche";
+import { Affiche, Ajustements, Tuile } from "@/components/quiz/affiche";
 import { Crans } from "@/components/quiz/crans";
 import { MatieresPicker } from "@/components/quiz/matieres-picker";
 import { COULEURS_DES_MODES, PorteDeJeu } from "@/components/quiz/portes-de-jeu";
@@ -25,7 +24,7 @@ import { SOLO_QUESTION_COUNTS } from "@/lib/solo/format";
  * 2026, la porte est en haut, au milieu de la bannière : il n'y a rien à
  * arbitrer ici, une seule chose à faire, et elle dit ce qu'elle va lancer.
  */
-export function SoloCreatePanel({ themes, moi }: { themes: ThemeWithCount[]; moi: Moi }) {
+export function SoloCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
   const [count, setCount] = useState(10);
   const [theme, setTheme] = useState<string | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
@@ -52,7 +51,6 @@ export function SoloCreatePanel({ themes, moi }: { themes: ThemeWithCount[]; moi
         titre="Entraînement"
         accroche="Seul, à ton rythme, avec la correction après chaque question."
         teinte={COULEURS_DES_MODES.entrainement.teinte}
-        visuel={<FigureDuJoueur avatar={moi.avatar} joueur={moi.joueur} className="size-24" vivante />}
       >
         <PorteDeJeu
           titre="Commencer une séance"
@@ -68,7 +66,7 @@ export function SoloCreatePanel({ themes, moi }: { themes: ThemeWithCount[]; moi
         {erreur && <p className="text-xs" style={{ color: "var(--candy-lose-texte)" }}>{erreur}</p>}
       </Affiche>
 
-      <Ajustements titre="Ajuster la séance">
+      <Ajustements titre="Ajuster la séance" colonnes={2}>
         <Tuile nom="Questions" valeur={count} note="dans la séance">
           <Crans value={count} options={SOLO_QUESTION_COUNTS} etiquette="Questions" onChange={setCount} />
         </Tuile>

@@ -56,6 +56,14 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
   await expect(a.getByText("3/8 joueurs")).toBeVisible({ timeout: 20_000 });
   await a.getByRole("button", { name: "Lancer la partie" }).click();
 
+  // Pendant que l'énoncé s'écrit, une figure l'annonce dans une bulle : tirée
+  // pour la partie, et la même chez tout le monde (28 octobre 2026).
+  const presentateur = (page: Page) => page.locator("[data-presentateur]");
+  await expect(presentateur(a)).toBeVisible({ timeout: 30_000 });
+  const figure = await presentateur(a).getAttribute("data-figure");
+  expect(figure).toBeTruthy();
+  await expect(presentateur(b)).toHaveAttribute("data-figure", figure!, { timeout: 10_000 });
+
   // Première question, à trois.
   await Promise.all([repondreSansAttendre(a), repondreSansAttendre(b), repondreSansAttendre(c)]);
   await expect(a.getByText("Question 2/5")).toBeVisible({ timeout: 45_000 });
@@ -102,17 +110,20 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
   await expect(a.getByText("Question 2/5")).toBeVisible({ timeout: 20_000 });
   await expect(b.getByText("Question 2/5")).toBeVisible({ timeout: 20_000 });
 
-  // Sa carte partie, il reste — mais rangé en pile dans la barre du haut, où
-  // il ne cache rien. Il restait à sa place et se posait sur l'écran suivant :
-  // le podium, l'en-tête du classement, la colonne des points (11 octobre
-  // 2026). La barre et ses boutons tiennent dans les 64 premiers pixels.
-  const pile = a.locator("[data-planche] [data-sticker]");
-  await expect(pile.first()).toBeAttached({ timeout: 10_000 });
+  // Sa carte partie, il reste — mais rangé dans une marge, à côté de la
+  // colonne du jeu, où il ne cache rien. Il restait à sa place et se posait
+  // sur l'écran suivant : le podium, l'en-tête du classement, la colonne des
+  // points (11 octobre 2026) ; puis il s'empilait au milieu de la barre du
+  // haut (28 octobre). La fenêtre des parcours fait 1 280 px : la colonne
+  // (1 024 px, retrait de 40 px compris) laisse son contenu entre 168 et
+  // 1 112 px, et la barre tient dans les 64 premiers pixels.
+  const enMarge = a.locator("[data-planche][data-marges] [data-en-marge]");
+  await expect(enMarge.first()).toBeAttached({ timeout: 10_000 });
   await expect(async () => {
-    for (const sticker of await pile.all()) {
+    for (const sticker of await enMarge.all()) {
       const boite = (await sticker.boundingBox())!;
-      expect(boite.y).toBeGreaterThanOrEqual(0);
-      expect(boite.y + boite.height).toBeLessThanOrEqual(64);
+      expect(boite.y).toBeGreaterThanOrEqual(64);
+      expect(boite.x + boite.width <= 168 || boite.x >= 1112).toBe(true);
     }
   }).toPass({ timeout: 5_000 });
 

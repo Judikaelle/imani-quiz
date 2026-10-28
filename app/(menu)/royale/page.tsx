@@ -25,7 +25,7 @@ export default async function RoyaleConfigPage() {
 
   return (
     <ViewTransition {...navTransition}>
-      <div className="relative z-10 mx-auto w-full max-w-5xl px-6 pb-10 pt-20 sm:px-10">
+      <div className="relative z-10 mx-auto w-full max-w-5xl px-6 pb-6 pt-20 sm:px-10">
         <RoyaleConfig themes={themes} />
       </div>
     </ViewTransition>
