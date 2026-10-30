@@ -144,6 +144,27 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.66.1",
+    date: "2026-10-30",
+    heure: "17:32",
+    pousseur: "Pierre",
+    title: "Les autocollants restent dans la partie",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Les autocollants ne suivent plus jusqu’au menu.** Ceux qu’une partie laissait dans les marges y restaient en revenant à l’accueil, de part et d’autre du menu, et sur l’Historique ou la configuration d’une partie suivante. Ils te suivent toujours jusqu’au classement, et s’en vont quand tu reviens au menu.",
+      },
+      {
+        kind: "changement",
+        text: "**Les Playoffs comptent dans les victoires et les défaites** de l’onglet Statistiques, dans les séries et par thème&nbsp;: un match y vaut une partie, quel que soit son nombre de manches. Ils n’y étaient pas, alors que l’onglet Parties les montre.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **le parcours du Multijoueur revient à l’accueil** après le classement, et vérifie qu’aucun autocollant ne l’y a suivi.",
+      },
+    ],
+  },
+  {
     version: "0.66.0",
     date: "2026-10-30",
     heure: "14:13",

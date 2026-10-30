@@ -1,6 +1,7 @@
 import { playerName } from "@/lib/duel/display";
+import { matieresEnTheme, slugsDeMatieres } from "@/lib/quiz/matieres";
 import type { SeanceListee } from "@/lib/solo/queries";
-import type { Resultat } from "@/lib/stats/resultats";
+import type { Issue, Resultat } from "@/lib/stats/resultats";
 
 /**
  * L'historique : tout ce qu'une personne a joué, une ligne par partie, tous
@@ -12,7 +13,9 @@ import type { Resultat } from "@/lib/stats/resultats";
  * mettre les séances — tout ce qu'on a joué au même endroit.
  *
  * Pur : les lectures se font ailleurs (resultats.ts, matchs-joues.ts,
- * listerSeances), et ce fichier ne fait que les mettre en lignes.
+ * listerSeances), et ce fichier ne fait que les mettre en lignes. Il part
+ * dans le navigateur avec l'onglet : il n'importe de resultats.ts, qui lit
+ * la base, que des types — lib/depot/garde-client.test.ts y veille.
  */
 
 export type ModeDHistoire = "multi" | "playoffs" | "royale" | "entrainement" | "duel";
@@ -80,22 +83,49 @@ export function ligneDeResultat(r: Resultat, noms: NomsDesMatieres): LigneDHisto
   };
 }
 
+/** L'issue quand la partie désigne ses vainqueurs — une royale, un match : seul, partagé, ou pas du tout. */
+export function issueParmi(vainqueurs: readonly string[], username: string): Issue {
+  if (!vainqueurs.includes(username)) return "defaite";
+  return vainqueurs.length > 1 ? "nul" : "victoire";
+}
+
+/**
+ * Un match de Playoffs : une issue pour tout le match, ses manches n'en ont
+ * pas à elles — elles lui appartiennent. Le score est le sien contre le
+ * meilleur des autres.
+ */
+export function resultatDeMatch(m: MatchJoue, username: string): Resultat {
+  const autres = m.joueurs.filter((u) => u !== username);
+  const meilleurAutre = Math.max(0, ...autres.map((u) => m.wins[u] ?? 0));
+  // Une seule matière pour tout le match, ou plusieurs : comme une partie
+  // sur plusieurs matières, il ne se répartit pas entre elles.
+  const distinctes = [...new Set(m.themes)];
+  return {
+    id: m.id,
+    genre: "playoffs",
+    quand: m.quand,
+    theme: distinctes.length === 1 ? distinctes[0] : matieresEnTheme(distinctes.flatMap(slugsDeMatieres)),
+    issue: issueParmi(m.vainqueurs, username),
+    contre: autres.length === 1 ? `Playoffs BO${m.maxRounds} contre ${playerName(autres[0])}` : `Playoffs BO${m.maxRounds} à ${m.joueurs.length}`,
+    bilan: `${m.wins[username] ?? 0}–${meilleurAutre}`,
+    lien: `/multi/match/${m.id}`,
+  };
+}
+
 export function ligneDeMatch(m: MatchJoue, moi: string, noms: NomsDesMatieres): LigneDHistoire {
-  const issue = !m.vainqueurs.includes(moi) ? "defaite" : m.vainqueurs.length > 1 ? "nul" : "victoire";
-  const miennes = m.wins[moi] ?? 0;
-  const autres = m.joueurs.filter((u) => u !== moi);
-  const meilleureAutre = Math.max(0, ...autres.map((u) => m.wins[u] ?? 0));
+  // L'issue, le titre et le score sont ceux que compte le palmarès.
+  const r = resultatDeMatch(m, moi);
   // Une seule matière pour tout le match, ou une par manche.
   const distinctes = [...new Set(m.themes)];
   return {
     cle: `playoffs:${m.id}`,
     mode: "playoffs",
-    quand: m.quand.getTime(),
-    titre: autres.length === 1 ? `Playoffs BO${m.maxRounds} contre ${playerName(autres[0])}` : `Playoffs BO${m.maxRounds} à ${m.joueurs.length}`,
+    quand: r.quand.getTime(),
+    titre: r.contre,
     sousTitre: distinctes.length === 1 ? noms(distinctes[0]) : "Une matière par manche",
-    resultat: `${MOT[issue]} ${miennes}–${meilleureAutre}`,
-    ton: issue,
-    lien: `/multi/match/${m.id}`,
+    resultat: `${MOT[r.issue]} ${r.bilan}`,
+    ton: r.issue,
+    lien: r.lien,
   };
 }
 
