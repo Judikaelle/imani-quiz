@@ -56,14 +56,6 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
   await expect(a.getByText("3/8 joueurs")).toBeVisible({ timeout: 20_000 });
   await a.getByRole("button", { name: "Lancer la partie" }).click();
 
-  // Pendant que l'énoncé s'écrit, une figure l'annonce dans une bulle : tirée
-  // pour la partie, et la même chez tout le monde (28 octobre 2026).
-  const presentateur = (page: Page) => page.locator("[data-presentateur]");
-  await expect(presentateur(a)).toBeVisible({ timeout: 30_000 });
-  const figure = await presentateur(a).getAttribute("data-figure");
-  expect(figure).toBeTruthy();
-  await expect(presentateur(b)).toHaveAttribute("data-figure", figure!, { timeout: 10_000 });
-
   // Première question, à trois.
   await Promise.all([repondreSansAttendre(a), repondreSansAttendre(b), repondreSansAttendre(c)]);
   await expect(a.getByText("Question 2/5")).toBeVisible({ timeout: 45_000 });

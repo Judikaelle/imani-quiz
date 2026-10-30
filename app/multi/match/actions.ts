@@ -14,11 +14,10 @@ import {
   modifierReglagesMatch,
   quitterPartieMatch,
   rejoindreDernierPartieMatch,
-  rejoindrePartieMatch,
   type ReglagesDuMatch,
-  type RejoindrePartieMatchResult,
   retirerBotMatch,
 } from "@/lib/multi/match";
+import { rejoindreAuCode, type Rejoint, versLeMatch } from "@/lib/multi/rejoindre";
 
 async function requireUsername(): Promise<string> {
   const username = await getSessionUsername();
@@ -34,10 +33,13 @@ export async function creerPartieMatchAction(options: CreerPartieMatchOptions) {
   return creerPartieMatch(username, options);
 }
 
-/** Avec un code, ce match-là ; sans, le dernier salon de Playoffs qui attend. */
-export async function rejoindrePartieMatchAction(code: string): Promise<RejoindrePartieMatchResult> {
+/**
+ * Avec un code, cette table-là, quel que soit son mode (lib/multi/rejoindre.ts) ;
+ * sans, le dernier salon de Playoffs qui attend.
+ */
+export async function rejoindrePartieMatchAction(code: string): Promise<Rejoint> {
   const username = await requireUsername();
-  return code.trim() ? rejoindrePartieMatch(code, username) : rejoindreDernierPartieMatch(username);
+  return code.trim() ? rejoindreAuCode(code, username) : versLeMatch(await rejoindreDernierPartieMatch(username));
 }
 
 export async function choisirAvatarMatchAction(matchId: string, avatarId: string) {

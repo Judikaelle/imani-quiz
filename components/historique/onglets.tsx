@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { type ReactNode, useEffect } from "react";
 
 /**
  * Les trois onglets de l'Historique — la maquette A, retenue par Pierre le
@@ -14,6 +14,10 @@ import { useEffect } from "react";
  *
  * LB et RB passent d'un onglet à l'autre, comme dans l'atelier des figures —
  * sans que leurs touches soient dessinées : Pierre les voulait absentes.
+ *
+ * Mes erreurs porte une pastille, le nombre d'erreurs encore à revoir
+ * (`aRevoir`, components/historique/pastille-a-revoir.tsx) ; les autres
+ * onglets n'ont pas de nombre.
  */
 export const ONGLETS = [
   { href: "/historique", libelle: "Parties", teinte: "var(--candy-gold)" },
@@ -21,7 +25,7 @@ export const ONGLETS = [
   { href: "/historique/erreurs", libelle: "Mes erreurs", teinte: "var(--candy-lose)" },
 ] as const;
 
-export function OngletsDeLHistorique() {
+export function OngletsDeLHistorique({ aRevoir }: { aRevoir?: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const actif = ONGLETS.findIndex((o) => o.href === pathname);
@@ -53,10 +57,11 @@ export function OngletsDeLHistorique() {
             <Link
               href={o.href}
               aria-current={i === actif ? "page" : undefined}
-              className="flex h-11 items-center justify-center whitespace-nowrap rounded-full px-2 text-sm font-black transition-colors sm:px-5 sm:text-base"
+              className="group flex h-11 items-center justify-center whitespace-nowrap rounded-full px-2 text-sm font-black transition-colors sm:px-5 sm:text-base"
               style={i === actif ? { background: o.teinte, color: "var(--candy-ink)" } : { color: "var(--muted-foreground)" }}
             >
               {o.libelle}
+              {o.href === "/historique/erreurs" && aRevoir}
             </Link>
           </li>
         ))}

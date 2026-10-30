@@ -2698,39 +2698,6 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   border-top-color: #ffffff;
 }
 
-/* La bulle du présentateur, sous la question pendant sa lecture
-   (components/quiz/presentateur.tsx) : celle de la trappe, sa pointe tournée
-   vers la figure à sa gauche. */
-.bulle-du-presentateur {
-  position: relative;
-  max-width: 28rem;
-  padding: 0.6em 1.1em 0.7em;
-  border-radius: 18px;
-  background: #ffffff;
-  color: var(--candy-ink);
-  border: 3px solid var(--candy-ink);
-  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
-  line-height: 1.25;
-}
-.bulle-du-presentateur::before,
-.bulle-du-presentateur::after {
-  content: "";
-  position: absolute;
-  border-style: solid;
-  border-color: transparent;
-}
-.bulle-du-presentateur::before {
-  left: -16px;
-  bottom: 14px;
-  border-width: 10px 13px 10px 0;
-  border-right-color: var(--candy-ink);
-}
-.bulle-du-presentateur::after {
-  left: -9px;
-  bottom: 17px;
-  border-width: 7px 10px 7px 0;
-  border-right-color: #ffffff;
-}
 .trappe-mot__bulle small {
   display: block;
   margin-bottom: 0.25em;

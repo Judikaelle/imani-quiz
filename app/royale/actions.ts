@@ -1,14 +1,16 @@
 "use server";
 
 import { getSessionUsername } from "@/lib/auth/session";
-import { rejoindreDernierePartie, rejoindrePartie, type RejoindrePartieResult } from "@/lib/multi/salle";
+import { rejoindreAuCode, type Rejoint, versLaPartie } from "@/lib/multi/rejoindre";
+import { rejoindreDernierePartie } from "@/lib/multi/salle";
 
 /**
  * La seule action que le Battle Royale ne pouvait pas emprunter au Multijoueur.
  *
  * Tout le reste passe par `app/multi/actions.ts` tel quel — la création accepte
- * déjà `mode: "royale"`, et rejoindre par code cherche la salle par son code,
- * quel que soit son mode. **Rejoindre SANS code, non** :
+ * déjà `mode: "royale"`, et rejoindre par code cherche la table par son code,
+ * quel que soit son mode, Playoffs compris (lib/multi/rejoindre.ts).
+ * **Rejoindre SANS code, non** :
  * `rejoindrePartieAction` appelle `rejoindreDernierePartie(username)`, dont le
  * mode par défaut est `classique`. Quelqu'un qui cliquait « Rejoindre » sans
  * code sur l'écran de royale se serait donc assis dans une partie à plusieurs,
@@ -19,8 +21,8 @@ import { rejoindreDernierePartie, rejoindrePartie, type RejoindrePartieResult } 
  * il a été ajouté pour que « la recherche de la dernière salle ouverte regarde
  * le mode de jeu ». C'est ici qu'il sert.
  */
-export async function rejoindreRoyaleAction(code: string): Promise<RejoindrePartieResult> {
+export async function rejoindreRoyaleAction(code: string): Promise<Rejoint> {
   const username = await getSessionUsername();
   if (!username) throw new Error("Connexion requise");
-  return code.trim() ? rejoindrePartie(code, username) : rejoindreDernierePartie(username, "royale");
+  return code.trim() ? rejoindreAuCode(code, username) : versLaPartie(await rejoindreDernierePartie(username, "royale"), "royale");
 }
