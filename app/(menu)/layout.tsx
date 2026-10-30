@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { DuelStage } from "@/components/quiz/duel-stage";
 import { MenuMusic } from "@/components/quiz/menu-music";
+import { RangeLaPlanche } from "@/components/stickers/range-la-planche";
 
 // Shared by the pre-game screens (/, /jouer, each mode's setup screen…) — a
 // route group specifically so this layout wraps only those, not the game
@@ -16,11 +17,15 @@ import { MenuMusic } from "@/components/quiz/menu-music";
 // background decor needs to sit outside that wrapper (in the persistent
 // layout, not the page) or it would flicker/replay its drift animations on
 // every navigation between these screens instead of just sitting there.
+//
+// RangeLaPlanche too: mounting this layout means a game was left, and the
+// stickers it left on the root-level planche must not cover the menu.
 export default function MenuLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <DuelStage />
       <MenuMusic />
+      <RangeLaPlanche />
       {children}
     </>
   );

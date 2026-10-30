@@ -6,9 +6,9 @@ import { getDuelBilan } from "@/lib/duel/bilan";
 import { getDuelCalibration, listDuelMistakes } from "@/lib/duel/history";
 import { lireRetenues } from "@/lib/solo/retenues";
 import { seedThemes, useTestDb } from "@/lib/test-support/db";
-import { poserPartie } from "@/lib/test-support/parties";
+import { poserMatch, poserPartie } from "@/lib/test-support/parties";
 import { reponsesDe } from "./reponses";
-import { listerResultats, palmaresDe, type Resultat } from "./resultats";
+import { listerLePalmares, listerResultats, palmaresDe, type Resultat } from "./resultats";
 
 /**
  * Les parties à plusieurs comptent, partout où l'on parle de soi.
@@ -152,6 +152,28 @@ describe("les anciens duels", () => {
 });
 
 describe("le palmarès", () => {
+  it("compte un match de Playoffs comme une partie, pas ses manches une à une", async () => {
+    // Le palmarès les ignorait : leurs manches sont écartées des parties
+    // jouées, et le match lui-même n'était pas lu (30 octobre 2026).
+    const gagnant = "lecteur-7";
+    const perdant = "lecteur-8";
+    await poserMatch(db, {
+      joueurs: [gagnant, perdant],
+      theme: THEME,
+      manches: [
+        { gagnant, questionId: Q(0) },
+        { gagnant, questionId: Q(1) },
+      ],
+    });
+    const [lu] = await listerLePalmares(gagnant);
+    assert.deepEqual([lu.genre, lu.bilan], ["playoffs", "2–0"]);
+    const pourLeGagnant = palmaresDe(await listerLePalmares(gagnant));
+    const pourLePerdant = palmaresDe(await listerLePalmares(perdant));
+    assert.deepEqual([pourLeGagnant.victoires, pourLeGagnant.defaites], [1, 0]);
+    assert.deepEqual([pourLePerdant.victoires, pourLePerdant.defaites], [0, 1]);
+    assert.deepEqual(pourLeGagnant.parTheme, [{ theme: THEME, victoires: 1, defaites: 0, nuls: 0 }]);
+  });
+
   const r = (issue: Resultat["issue"], i: number): Resultat => ({
     id: `r${i}`,
     genre: "partie",

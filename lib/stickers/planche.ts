@@ -101,6 +101,20 @@ export function margesLibres(): boolean {
   return preneurs === 0;
 }
 
+/**
+ * On a quitté la partie : la planche se vide. Ses stickers passaient d'un
+ * écran de jeu au suivant, c'est voulu ; mais aussi jusqu'au menu, où ils
+ * couvraient l'accueil de part et d'autre — Pierre, le 30 octobre 2026.
+ * Comptés comme décollés : rouvrir la partie depuis l'Historique ne les
+ * recolle pas.
+ */
+export function rangerLaPlanche(): void {
+  if (detaches.length === 0) return;
+  for (const s of detaches) decolles.add(s.id);
+  detaches = [];
+  prevenir();
+}
+
 /** Pour les tests : repartir d'une planche vide. */
 export function viderPlanche(): void {
   detaches = [];
