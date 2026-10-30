@@ -274,6 +274,21 @@ button:not(:disabled),
   }
 }
 
+/* L'album d'autocollants (components/album/album.tsx) : un autocollant à la
+   taille d'une case, son titre sur deux lignes s'il le faut. */
+.album-autocollant .multi-autocollant {
+  max-width: 100%;
+}
+.album-autocollant .multi-autocollant__titre {
+  font-size: 1.05rem;
+  text-align: center;
+}
+.album-autocollant .multi-autocollant__sous {
+  font-size: 0.6rem;
+  white-space: normal;
+  text-align: center;
+}
+
 /* Le bandeau du salon : il porte sous lui les réglages, la table et le
    départ, et le tout doit tenir dans l'écran (components/multi/salon-de-partie.tsx). */
 @media (min-width: 768px) {
@@ -1584,30 +1599,30 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   mix-blend-mode: soft-light;
 }
 
-/* Foil — d'après Balatro : un bleu acier qui balaie la carte. */
+/* LES QUATRE RARETÉS EN MÉTAUX, depuis le 30 octobre 2026 : bronze (la
+   commune), argent (foil), or (holo), shiny (légendaire). Les identifiants
+   n'ont pas bougé — voir lib/reveal/rarete.ts —, seuls les noms et les
+   reflets ont changé. */
+
+/* Bronze — la commune : un vinyle cuivré, sans reflet qui bouge. Hors du
+   vinyle transparent du Banc, qui laisse voir ce qu'il y a dessous. */
+.candy-sticker-peau.sticker--commune:not(.sticker--vinyle-transparent) {
+  background-image: linear-gradient(135deg, #fbe5cf 0%, #edbb8c 48%, #d8996a 100%);
+}
+
+/* Argent — l'ancien foil : un acier clair qui balaie la carte. */
 .sticker--foil .sticker-reflet__fx {
   background:
-    linear-gradient(rgb(150 188 255 / 0.45), rgb(150 188 255 / 0.45)),
-    repeating-linear-gradient(-50deg, #ffffff 0%, #bcd4ff 6%, #6e9bff 10%, #e2ecff 15%, #ffffff 20%);
+    linear-gradient(rgb(196 203 216 / 0.5), rgb(196 203 216 / 0.5)),
+    repeating-linear-gradient(-50deg, #ffffff 0%, #e3e7ee 6%, #a6aebd 10%, #f1f3f7 15%, #ffffff 20%);
   background-size: auto, 320% 320%;
   background-position: 0 0, var(--reflet-x) var(--reflet-y);
   mix-blend-mode: multiply;
   opacity: 0.6;
 }
 
-/* Holographique — d'après Balatro : une trame rouge, et un dégradé rouge-bleu qui vire. */
+/* Or — l'ancien holographique : la dorure gaufrée, et son contour doré. */
 .sticker--holo .sticker-reflet__fx {
-  background:
-    repeating-linear-gradient(0deg, rgb(255 70 100 / 0.3) 0 1px, transparent 1px 3px),
-    linear-gradient(calc(100deg + var(--reflet-a) * 50deg), rgb(255 90 120 / 0.42), rgb(80 150 255 / 0.42) 50%, rgb(255 90 120 / 0.42));
-  background-size: auto, 260% 260%;
-  background-position: 0 0, var(--reflet-x) var(--reflet-y);
-  mix-blend-mode: multiply;
-  filter: hue-rotate(calc(var(--reflet-a) * 60deg));
-}
-
-/* Légendaire — la dorure gaufrée, le contour doré, et un halo. */
-.sticker--legendaire .sticker-reflet__fx {
   background:
     repeating-linear-gradient(45deg, rgb(140 90 0 / 0.12) 0 1px, transparent 1px 6px),
     linear-gradient(calc(120deg + var(--reflet-a) * 35deg), #fff4cf 18%, #f0bf48 42%, #fff8e0 54%, #d69a2e 80%);
@@ -1616,14 +1631,30 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   mix-blend-mode: multiply;
   opacity: 0.8;
 }
-.candy-sticker-peau.sticker--legendaire {
+.candy-sticker-peau.sticker--holo {
   outline-color: #f5c542;
+}
+
+/* Shiny — l'ancien légendaire : irisé, l'arc-en-ciel qui vire en balançant,
+   un contour nacré et un halo. */
+.sticker--legendaire .sticker-reflet__fx {
+  background:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.28) 0 1px, transparent 1px 5px),
+    linear-gradient(calc(120deg + var(--reflet-a) * 35deg), #ffb3c7 0%, #ffe39a 25%, #b9f5c8 50%, #a9d8ff 75%, #d8b4ff 100%);
+  background-size: auto, 260% 260%;
+  background-position: 0 0, var(--reflet-x) var(--reflet-y);
+  mix-blend-mode: multiply;
+  opacity: 0.85;
+  filter: hue-rotate(calc(var(--reflet-a) * 40deg));
+}
+.candy-sticker-peau.sticker--legendaire {
+  outline-color: #ecdcff;
 }
 /* Deux classes contre une : l'ombre du Tailwind reste, le halo s'y ajoute. */
 .candy-stinger.sticker--legendaire {
   box-shadow:
     0 10px 0 var(--candy-shadow),
-    0 0 36px 8px rgb(255 198 61 / 0.5);
+    0 0 36px 8px rgb(200 170 255 / 0.55);
 }
 
 .sticker-etoiles i {
@@ -1655,9 +1686,13 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   border-radius: 999px;
   padding: 0.15rem 0.5rem;
 }
-.sticker--legendaire .sticker-marque {
+.sticker--holo .sticker-marque {
   color: #7a4f00;
   background: #fff3c4;
+}
+.sticker--legendaire .sticker-marque {
+  color: #5b2a8c;
+  background: #f3e8ff;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1754,7 +1789,7 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 .multi-autocollant.sticker--legendaire {
   box-shadow:
     0 8px 14px rgb(0 0 0 / 0.4),
-    0 0 22px 4px rgb(255 198 61 / 0.5);
+    0 0 22px 4px rgb(200 170 255 / 0.55);
 }
 @keyframes multi-colle {
   from {

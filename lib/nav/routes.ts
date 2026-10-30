@@ -106,6 +106,7 @@ const TITRES: Record<string, string> = {
   "/historique": "Historique",
   "/historique/statistiques": "Statistiques",
   "/historique/erreurs": "Mes erreurs",
+  "/historique/album": "Album",
   "/solo": "Entraînement",
   "/options": "Options",
   "/nouveautes": "Nouveautés",

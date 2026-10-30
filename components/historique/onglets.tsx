@@ -23,6 +23,8 @@ export const ONGLETS = [
   { href: "/historique", libelle: "Parties", teinte: "var(--candy-gold)" },
   { href: "/historique/statistiques", libelle: "Statistiques", teinte: "var(--candy-p1)" },
   { href: "/historique/erreurs", libelle: "Mes erreurs", teinte: "var(--candy-lose)" },
+  // L'album d'autocollants, le 30 octobre 2026 : ce que le projecteur a collé, gardé.
+  { href: "/historique/album", libelle: "Album", teinte: "var(--candy-win)" },
 ] as const;
 
 export function OngletsDeLHistorique({ aRevoir }: { aRevoir?: ReactNode }) {

@@ -16,6 +16,7 @@ import {
   retirerBotAction,
 } from "@/app/multi/actions";
 import { RevealMulti } from "@/components/multi/reveal-multi";
+import { BandeauDeLAlbum } from "@/components/album/bandeau-de-l-album";
 import { SalonDePartie } from "@/components/multi/salon-de-partie";
 import { tuileDesBots, tuileDuFormat, tuileDuTemps } from "@/components/multi/tuiles-du-salon";
 import { COULEURS_DES_MODES } from "@/components/quiz/portes-de-jeu";
@@ -416,6 +417,7 @@ function Classement({
         </p>
       )}
       {badge && <div className="mb-8 flex justify-center">{badge}</div>}
+      <BandeauDeLAlbum partieId={partieId} />
 
       <div className="mb-10 flex items-end justify-center gap-3">
         {PODIUM.map(({ place, hauteur, teinte }) => {

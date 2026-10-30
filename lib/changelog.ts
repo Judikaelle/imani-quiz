@@ -144,6 +144,35 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.69.0",
+    date: "2026-10-30",
+    heure: "22:32",
+    pousseur: "Pierre",
+    title: "L’album d’autocollants",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**L’album d’autocollants**, quatrième onglet de l’Historique&nbsp;: les dix autocollants du projecteur, chacun en quatre raretés — quarante cases. Chaque case montre ta plus belle version, tes raretés et ton nombre d’exemplaires&nbsp;; vide, elle dit comment l’avoir. La fiche d’un autocollant dit la première et la dernière fois, et la matière où il tombe le plus souvent. Il s’est rempli de toutes tes parties passées&nbsp;: les autocollants se rejouent à partir des réponses gardées.",
+      },
+      {
+        kind: "ajout",
+        text: "**Les succès**, dans l’album&nbsp;: Premier shiny, Les dix, Page complète, Seul contre tous, Plus vif que l’éclair et Toutes les gaffes, avec leur progression et la date où tu les as atteints.",
+      },
+      {
+        kind: "ajout",
+        text: "**Au classement, ce que la partie a ajouté à l’album**&nbsp;: «&nbsp;Pour ton album&nbsp;: +4&nbsp;», les autocollants reçus, et «&nbsp;Nouveau&nbsp;!&nbsp;» sur une case jamais remplie.",
+      },
+      {
+        kind: "changement",
+        text: "**Les raretés deviennent bronze, argent, or et shiny**&nbsp;: la commune se cuivre, le foil s’argente, l’holographique se dore, et la légendaire devient un shiny irisé, avec son halo. Les chances ne changent pas&nbsp;: 70, 17, 10 et 3 %.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **le parcours de Mes erreurs passe par le bandeau du classement et l’onglet Album**, où la partie jouée doit avoir rempli une case.",
+      },
+    ],
+  },
+  {
     version: "0.68.0",
     date: "2026-10-30",
     heure: "19:33",
