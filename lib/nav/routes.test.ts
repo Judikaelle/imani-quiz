@@ -9,7 +9,7 @@ test("parentOf : le menu et la connexion n'ont pas de parent", () => {
 });
 
 test("parentOf : les écrans du menu remontent au menu", () => {
-  for (const chemin of ["/jouer", "/statistiques", "/erreurs", "/options", "/nouveautes", "/a-propos"]) {
+  for (const chemin of ["/jouer", "/historique", "/historique/statistiques", "/historique/erreurs", "/options", "/nouveautes", "/a-propos"]) {
     assert.deepEqual(parentOf(chemin), { href: "/", label: "Menu" }, chemin);
   }
 });
@@ -35,8 +35,8 @@ test("isInGame : seules les salles comptent comme une partie en cours", () => {
   // n'existe pas.
   assert.equal(isInGame("/multi"), false);
   assert.equal(isInGame("/multi/match"), false);
-  assert.equal(isInGame("/statistiques"), false);
-  assert.equal(isInGame("/erreurs"), false);
+  assert.equal(isInGame("/historique/statistiques"), false);
+  assert.equal(isInGame("/historique/erreurs"), false);
   assert.equal(isInGame("/"), false);
 });
 
@@ -44,8 +44,9 @@ test("titleOf : chaque écran a un nom à annoncer", () => {
   assert.equal(titleOf("/"), "Menu principal");
   assert.equal(titleOf("/jouer"), "Jouer");
   assert.equal(titleOf("/options"), "Options");
-  assert.equal(titleOf("/statistiques"), "Statistiques");
-  assert.equal(titleOf("/erreurs"), "Mes erreurs");
+  assert.equal(titleOf("/historique"), "Historique");
+  assert.equal(titleOf("/historique/statistiques"), "Statistiques");
+  assert.equal(titleOf("/historique/erreurs"), "Mes erreurs");
   // Une salle n'est pas dans la table : elle est reconnue à sa forme.
   assert.equal(titleOf("/multi/AB12CD"), "Partie à plusieurs");
   assert.equal(titleOf("/multi/match/AB12CD"), "Salon des Playoffs à plusieurs");
@@ -59,8 +60,8 @@ test("abandonTargetOf : seule une salle abandonne quelque chose", () => {
   // /multi/match a la forme d'une salle sans en être une : l'abandonner
   // enverrait au serveur un identifiant qui n'existe pas.
   assert.equal(abandonTargetOf("/multi/match"), null);
-  assert.equal(abandonTargetOf("/statistiques"), null);
-  assert.equal(abandonTargetOf("/erreurs"), null);
+  assert.equal(abandonTargetOf("/historique/statistiques"), null);
+  assert.equal(abandonTargetOf("/historique/erreurs"), null);
   assert.equal(abandonTargetOf("/"), null);
   assert.equal(abandonTargetOf("/options"), null);
 });
@@ -74,7 +75,7 @@ test("demandeConfirmation : une partie terminée ne s'abandonne pas", () => {
   assert.equal(demandeConfirmation("/multi/match/AB12CD", true), true);
   assert.equal(demandeConfirmation("/multi/match/AB12CD", false), false);
   // Hors d'une salle, l'état n'y change rien : il n'y a jamais rien à quitter.
-  for (const chemin of ["/", "/multi", "/multi/match", "/statistiques", "/erreurs", "/options"]) {
+  for (const chemin of ["/", "/multi", "/multi/match", "/historique/statistiques", "/historique/erreurs", "/options"]) {
     assert.equal(demandeConfirmation(chemin, true), false, chemin);
   }
 });

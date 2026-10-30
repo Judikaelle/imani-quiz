@@ -1,0 +1,66 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect } from "react";
+
+/**
+ * Les trois onglets de l'Historique — la maquette A, retenue par Pierre le
+ * 30 octobre 2026 : des pilules sous le titre, chacune à sa couleur.
+ *
+ * Chaque onglet est une adresse, et non un état de la page : le retour du
+ * navigateur, un lien direct ou un marque-page mènent au bon onglet, et les
+ * anciennes adresses — /statistiques, /erreurs — y renvoient (next.config.ts).
+ *
+ * LB et RB passent d'un onglet à l'autre, comme dans l'atelier des figures —
+ * sans que leurs touches soient dessinées : Pierre les voulait absentes.
+ */
+export const ONGLETS = [
+  { href: "/historique", libelle: "Parties", teinte: "var(--candy-gold)" },
+  { href: "/historique/statistiques", libelle: "Statistiques", teinte: "var(--candy-p1)" },
+  { href: "/historique/erreurs", libelle: "Mes erreurs", teinte: "var(--candy-lose)" },
+] as const;
+
+export function OngletsDeLHistorique() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const actif = ONGLETS.findIndex((o) => o.href === pathname);
+
+  useEffect(() => {
+    const aller = (pas: 1 | -1) => () => {
+      // Une fenêtre ouverte — la pause — garde ses gâchettes pour elle. Le
+      // sélecteur s'écrit sans guillemets doubles : lib/a11y/modales.test.ts
+      // prend tout fichier qui les porte pour une fenêtre modale.
+      if (document.querySelector("[aria-modal='true']")) return;
+      const suivant = ONGLETS[(Math.max(0, actif) + pas + ONGLETS.length) % ONGLETS.length];
+      router.push(suivant.href);
+    };
+    const precedent = aller(-1);
+    const suivant = aller(1);
+    window.addEventListener("duel:lb", precedent);
+    window.addEventListener("duel:rb", suivant);
+    return () => {
+      window.removeEventListener("duel:lb", precedent);
+      window.removeEventListener("duel:rb", suivant);
+    };
+  }, [actif, router]);
+
+  return (
+    <nav aria-label="Historique" className="w-full sm:w-auto sm:self-start">
+      <ul className="flex gap-1.5 rounded-full border-[3px] border-foreground/15 bg-card/60 p-1.5">
+        {ONGLETS.map((o, i) => (
+          <li key={o.href} className="flex-1 sm:flex-none">
+            <Link
+              href={o.href}
+              aria-current={i === actif ? "page" : undefined}
+              className="flex h-11 items-center justify-center whitespace-nowrap rounded-full px-2 text-sm font-black transition-colors sm:px-5 sm:text-base"
+              style={i === actif ? { background: o.teinte, color: "var(--candy-ink)" } : { color: "var(--muted-foreground)" }}
+            >
+              {o.libelle}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}

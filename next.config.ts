@@ -7,11 +7,16 @@ const nextConfig: NextConfig = {
    * marque-page doit y mener encore. Le reste mène au Multijoueur — en
    * redirection temporaire, pour ne pas fermer l'adresse à jamais dans les
    * navigateurs.
+   *
+   * Puis Statistiques et Mes erreurs sont devenues des onglets de l'Historique
+   * (30 octobre 2026) : leurs anciennes adresses mènent à leur onglet.
    */
   async redirects() {
     return [
-      { source: "/duel/stats", destination: "/statistiques", permanent: true },
-      { source: "/duel/erreurs", destination: "/erreurs", permanent: true },
+      { source: "/statistiques", destination: "/historique/statistiques", permanent: true },
+      { source: "/erreurs", destination: "/historique/erreurs", permanent: true },
+      { source: "/duel/stats", destination: "/historique/statistiques", permanent: true },
+      { source: "/duel/erreurs", destination: "/historique/erreurs", permanent: true },
       { source: "/duel/:reste*", destination: "/multi", permanent: false },
     ];
   },
