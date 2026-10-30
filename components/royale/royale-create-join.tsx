@@ -180,15 +180,16 @@ function RoyaleJoinPanel() {
         setError(
           result.error === "full"
             ? code.trim()
-              ? `Cette royale est complète — ${plafondDe("royale")} personnes, c'est le maximum.`
-              : "Toutes les royales en attente sont complètes — ouvres-en une."
+              ? "Cette table est complète."
+              : `Toutes les royales en attente sont complètes (${plafondDe("royale")} places) — ouvres-en une.`
             : code.trim()
-              ? "Code introuvable, ou la royale a déjà commencé."
+              ? "Code introuvable, ou la partie a déjà commencé."
               : "Aucune royale en attente — ouvres-en une.",
         );
         return;
       }
-      router.push(`/royale/${result.id}`, { transitionTypes: [NAV_FORWARD] });
+      // Le code mène où il mène : une partie rapide ou des Playoffs aussi.
+      router.push(result.ou, { transitionTypes: [NAV_FORWARD] });
     });
   };
 

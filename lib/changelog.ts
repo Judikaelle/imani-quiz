@@ -144,6 +144,39 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.67.0",
+    date: "2026-10-30",
+    heure: "18:05",
+    pousseur: "Pierre",
+    title: "Rejoindre d’un code ou d’un lien",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Un lien d’invitation.** Au salon, le bouton de la carte du code copie désormais un lien plutôt que le code seul&nbsp;: collé dans un message, il assied directement à la table, même en passant par la connexion. Le code reste affiché pour qui est dans la pièce.",
+      },
+      {
+        kind: "correctif",
+        text: "**Un code se rejoint depuis n’importe quel écran.** Celui d’un match de Playoffs, tapé depuis la Battle Royale — ou depuis le Multijoueur réglé sur Rapide —, répondait «&nbsp;introuvable&nbsp;»&nbsp;: chaque écran ne cherchait que dans ses propres tables. Il trouve désormais la table, partie rapide, Playoffs ou royale, et y mène.",
+      },
+      {
+        kind: "ajout",
+        text: "**Une pastille sur l’onglet Mes erreurs** dit combien d’erreurs restent à revoir, le même nombre que son filtre «&nbsp;À revoir&nbsp;». Elle baisse quand tu les rattrapes, et disparaît quand il n’y en a plus.",
+      },
+      {
+        kind: "changement",
+        text: "**Le présentateur quitte le Multijoueur et les Playoffs**&nbsp;: pendant la lecture, plus rien ne s’affiche sous l’énoncé. La figure et sa bulle détournaient l’œil de la question. La Battle Royale garde sa ligne «&nbsp;Lecture de la question…&nbsp;».",
+      },
+      {
+        kind: "changement",
+        text: "**Le rendement par question compte les manches de Playoffs**, en tête des Statistiques, avec la ventilation et le détail par matière&nbsp;: elles se jouent au même barème, et en étaient absentes.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **un parcours rejoint des Playoffs depuis la royale puis par le lien d’invitation**, et celui de Mes erreurs vérifie la pastille.",
+      },
+    ],
+  },
+  {
     version: "0.66.1",
     date: "2026-10-30",
     heure: "17:32",

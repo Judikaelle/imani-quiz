@@ -99,3 +99,44 @@ test("un BO3 à trois — deux joueurs et un bot — du salon au résumé, et l'
 
   await Promise.all([hoteCtx.close(), inviteCtx.close()]);
 });
+
+/**
+ * Un code se rejoint depuis n'importe quel écran, et le lien d'invitation y
+ * mène tout seul.
+ *
+ * Le code n'était cherché que dans la table de l'écran qui le recevait : celui
+ * d'un match de Playoffs, tapé depuis la Battle Royale, répondait
+ * « introuvable » — Pierre, le 30 octobre 2026. Le lien d'invitation est né le
+ * même jour : la carte du code le copie, et /rejoindre/<code> assied à la table.
+ */
+test("un code de Playoffs se rejoint depuis la royale, et par son lien d'invitation", async ({ browser }) => {
+  test.setTimeout(120_000);
+  const contextes = await Promise.all([browser.newContext(), browser.newContext(), browser.newContext()]);
+  const [hote, parLaRoyale, parLeLien] = await Promise.all(contextes.map((ctx) => ctx.newPage()));
+  await seConnecter(hote, "Pierre", "pierre");
+  await seConnecter(parLaRoyale, "Tony", "tony");
+  await seConnecter(parLeLien);
+
+  await hote.goto("/multi/match");
+  await hote.getByRole("button", { name: "Lancer les Playoffs" }).click();
+  await expect(hote.getByRole("heading", { name: "Salon des Playoffs" })).toBeVisible({ timeout: 30_000 });
+  const code = (await hote.locator(".duel-wobble").textContent())?.trim() ?? "";
+  const salon = hote.url();
+
+  await parLaRoyale.goto("/royale");
+  await rejoindreAuCode(parLaRoyale, "Code de la royale", code);
+  await expect(parLaRoyale.getByRole("heading", { name: "Salon des Playoffs" })).toBeVisible({ timeout: 30_000 });
+  expect(parLaRoyale.url()).toBe(salon);
+
+  await parLeLien.goto(`/rejoindre/${code}`);
+  await expect(parLeLien.getByRole("heading", { name: "Salon des Playoffs" })).toBeVisible({ timeout: 30_000 });
+  expect(parLeLien.url()).toBe(salon);
+  await expect(hote.getByText("3/8 joueurs")).toBeVisible({ timeout: 20_000 });
+
+  // Un code qui ne mène nulle part le dit, et rend la main.
+  await parLeLien.goto("/rejoindre/ZZZZZ");
+  await expect(parLeLien.getByRole("heading", { name: "Plus de table ici" })).toBeVisible({ timeout: 20_000 });
+  await expect(parLeLien.getByRole("link", { name: "Jouer" })).toHaveAttribute("href", "/jouer");
+
+  await Promise.all(contextes.map((ctx) => ctx.close()));
+});

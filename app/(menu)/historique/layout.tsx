@@ -1,5 +1,6 @@
-import { type ReactNode, ViewTransition } from "react";
+import { type ReactNode, Suspense, ViewTransition } from "react";
 import { OngletsDeLHistorique } from "@/components/historique/onglets";
+import { PastilleARevoir } from "@/components/historique/pastille-a-revoir";
 import { navTransition } from "@/lib/nav/transition";
 
 /**
@@ -22,7 +23,13 @@ export default function HistoriqueLayout({ children }: { children: ReactNode }) 
             </h1>
             <p className="text-sm text-muted-foreground">Tout ce que tu as joué, et ce que ça dit de toi.</p>
           </div>
-          <OngletsDeLHistorique />
+          <OngletsDeLHistorique
+            aRevoir={
+              <Suspense fallback={null}>
+                <PastilleARevoir />
+              </Suspense>
+            }
+          />
         </div>
       </ViewTransition>
       {children}

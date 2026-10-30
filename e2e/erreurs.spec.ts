@@ -26,6 +26,12 @@ test("une erreur se décrit, puis se rejoue", async ({ page }) => {
   await page.waitForURL("/historique/erreurs", { timeout: 20_000 });
   await expect(page.getByRole("heading", { name: "Mes erreurs" })).toBeVisible();
 
+  // Son onglet dit combien il en reste à revoir (30 octobre 2026) — au
+  // moins les cinq de la partie : d'autres parcours jouent sous ce compte.
+  const pastille = page.getByRole("link", { name: /^Mes erreurs\s*\d+ à revoir$/ }).locator("[data-a-revoir]");
+  await expect(pastille).toBeVisible({ timeout: 20_000 });
+  expect(Number(await pastille.getAttribute("data-a-revoir"))).toBeGreaterThanOrEqual(5);
+
   // La certitude de l'erreur, que l'écran taisait : une croyance fausse et un
   // trou ne demandent pas le même travail.
   await expect(page.getByText("J'y crois").first()).toBeVisible({ timeout: 20_000 });

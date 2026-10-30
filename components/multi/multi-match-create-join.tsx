@@ -186,14 +186,17 @@ export function MultiMatchJoinPanel() {
       if ("error" in result) {
         setError(
           result.error === "full"
-            ? "Ces Playoffs sont déjà complets — huit personnes, c'est le maximum."
+            ? code.trim()
+              ? "Cette table est complète."
+              : "Ces Playoffs sont déjà complets — huit personnes, c'est le maximum."
             : code.trim()
-              ? "Code introuvable, ou les Playoffs ont déjà commencé."
+              ? "Code introuvable, ou la partie a déjà commencé."
               : "Aucuns Playoffs en attente — crées-en.",
         );
         return;
       }
-      router.push(`/multi/match/${result.id}`, { transitionTypes: [NAV_FORWARD] });
+      // Le code mène où il mène : une partie rapide ou une royale aussi.
+      router.push(result.ou, { transitionTypes: [NAV_FORWARD] });
     });
   };
 

@@ -12,11 +12,10 @@ import {
   modifierReglagesPartie,
   quitterPartie,
   rejoindreDernierePartie,
-  rejoindrePartie,
   type ReglagesDePartie,
-  type RejoindrePartieResult,
   retirerBot,
 } from "@/lib/multi/salle";
+import { rejoindreAuCode, type Rejoint, versLaPartie } from "@/lib/multi/rejoindre";
 import type { Confidence } from "@/lib/quiz/confidence";
 import { adresseDe } from "@/lib/securite/limites";
 import { refusDeCreation } from "@/lib/securite/quota";
@@ -35,10 +34,13 @@ export async function creerPartieAction(options?: CreerPartieOptions): Promise<{
   return creerPartie(username, options);
 }
 
-/** Avec un code, cette salle-là ; sans, le dernier salon qui attend. */
-export async function rejoindrePartieAction(code: string): Promise<RejoindrePartieResult> {
+/**
+ * Avec un code, cette table-là, quel que soit son mode (lib/multi/rejoindre.ts) ;
+ * sans, le dernier salon de partie rapide qui attend.
+ */
+export async function rejoindrePartieAction(code: string): Promise<Rejoint> {
   const username = await requireUsername();
-  return code.trim() ? rejoindrePartie(code, username) : rejoindreDernierePartie(username);
+  return code.trim() ? rejoindreAuCode(code, username) : versLaPartie(await rejoindreDernierePartie(username), "multi");
 }
 
 export async function choisirAvatarMultiAction(partieId: string, avatarId: string) {
