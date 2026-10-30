@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { cran, partieContreUnBot, rejoindreAuCode, repondreSansAttendre, seConnecter } from "./parcours";
+import { cran, jouerJusquAuProjecteur, partieContreUnBot, rejoindreAuCode, repondreSansAttendre, seConnecter } from "./parcours";
 
 /**
  * Une partie à trois, du salon au classement.
@@ -86,11 +86,14 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
   }
 
   // Le projecteur s'allume chez les deux, sur la première question : la
-  // foule d'abord, puis le verdict sur les tuiles.
+  // foule d'abord, puis le verdict sur les tuiles. À trois — le parti compte,
+  // ses réponses données restent à l'écran —, une colonne chacun
+  // (lib/multi/reveal.ts, `formatDuProjecteur`).
   for (const page of [a, b] as Page[]) {
-    await expect(page.locator("[data-reveal-multi]")).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator('[data-reveal-multi][data-format="colonnes"]')).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText("Question 1/5")).toBeVisible();
     await expect(page.locator("[data-tuile][data-verdict=juste]").first()).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator("[data-colonne]")).toHaveCount(3);
   }
 
   // L'invité ne mène pas : il le voit dit, sans bouton pour avancer.
@@ -412,4 +415,27 @@ test("l'hôte retouche les réglages au salon, et les puces suivent", async ({ p
   await expect(fenetre).toHaveCount(0);
   await expect(page.getByText("10 questions", { exact: true })).toBeVisible({ timeout: 20_000 });
   await expect(page.getByText("20 s par question", { exact: true })).toBeVisible();
+});
+
+/**
+ * À deux, le projecteur se joue en face-à-face : un panneau chacun, soi à
+ * gauche, de part et d'autre des propositions — puis les deux scores en
+ * grand. La foule de huit, avec ses vedettes tirées du lot et son tableau de
+ * huit lignes, laissait l'écran vide à deux (30 octobre 2026).
+ */
+test("à deux, le projecteur se joue en face-à-face", async ({ page }) => {
+  test.setTimeout(180_000);
+  await seConnecter(page, "Pierre", "pierre");
+  await partieContreUnBot(page);
+  await jouerJusquAuProjecteur(page);
+
+  await expect(page.locator('[data-reveal-multi][data-format="face"]')).toBeVisible({ timeout: 30_000 });
+  const panneaux = page.locator("[data-panneau]");
+  await expect(panneaux).toHaveCount(2, { timeout: 20_000 });
+  await expect(panneaux.first()).toContainText("toi");
+  await expect(page.locator("[data-tuile][data-verdict=juste]").first()).toBeVisible({ timeout: 20_000 });
+
+  // Puis le score : deux côtés, pas un tableau de deux lignes.
+  await expect(page.locator('[data-reveal-multi="tableau"]')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("list", { name: "Classement provisoire" }).locator("[data-ligne]")).toHaveCount(2);
 });
