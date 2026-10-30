@@ -418,6 +418,8 @@ export async function recapSeance(id: string, username: string): Promise<RecapSo
 export interface SeanceListee {
   id: string;
   total: number;
+  /** Les matières de la séance, à la convention de la colonne : null pour tout le corpus. */
+  theme: string | null;
   createdAt: Date;
   finishedAt: Date | null;
   /** Combien de questions ont reçu une réponse, et combien étaient justes. */
@@ -472,6 +474,7 @@ export async function listerSeances(username: string, limite = 6): Promise<Seanc
   return seances.map((s) => ({
     id: s.id,
     total: s.questionIds.length,
+    theme: s.theme,
     createdAt: s.createdAt,
     finishedAt: s.finishedAt,
     ...(parSeance.get(s.id) ?? { repondues: 0, justes: 0 }),
