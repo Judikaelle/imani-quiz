@@ -34,6 +34,10 @@ function IconEye({ off }: { off: boolean }) {
 /**
  * Le code du salon, avec de quoi le transmettre et de quoi le cacher.
  *
+ * Le bouton copie le lien d'invitation, et non plus le code seul : celui-ci
+ * se lit à l'écran pour qui est dans la pièce ; le lien, collé dans un
+ * message, assied directement à la table (app/rejoindre/[code]).
+ *
  * Le cacher sert à celui qui diffuse sa partie : le code est une invitation
  * ouverte, et le laisser à l'écran revient à ouvrir la porte à toute
  * l'audience. Le bouton copier reste donc actif quand le code est masqué —
@@ -59,7 +63,7 @@ export function CodeCard({ code }: { code: string }) {
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(code);
+      await navigator.clipboard.writeText(`${window.location.origin}/rejoindre/${code}`);
     } catch {
       // Presse-papiers refusé (permission, contexte non sécurisé) : on ne
       // prétend pas avoir copié, et surtout on ne casse pas l'écran.
@@ -88,7 +92,7 @@ export function CodeCard({ code }: { code: string }) {
           <button
             type="button"
             onClick={copy}
-            aria-label={copied ? "Code copié" : "Copier le code"}
+            aria-label={copied ? "Lien copié" : "Copier le lien d'invitation"}
             className={iconBtn}
             style={copied ? { borderColor: "var(--candy-win)", color: "var(--candy-win)" } : undefined}
           >
@@ -107,7 +111,7 @@ export function CodeCard({ code }: { code: string }) {
         </div>
       </div>
       <p className="mt-2 text-xs text-muted-foreground" aria-live="polite">
-        {copied ? "Copié !" : hidden ? "Masqué pour le stream — le bouton copier fonctionne toujours." : "En stream ? Masque-le avec l'œil."}
+        {copied ? "Lien d'invitation copié !" : hidden ? "Masqué pour le stream — le lien se copie toujours." : "En stream ? Masque-le avec l'œil."}
       </p>
     </div>
   );

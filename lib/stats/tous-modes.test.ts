@@ -96,6 +96,28 @@ describe("Mes erreurs, la calibration et ce qu'on retient", () => {
     const bilan = await getDuelBilan(moi);
     assert.equal(bilan.questions, 2);
   });
+
+  it("le rendement par question compte aussi les manches de Playoffs", async () => {
+    // Elles en étaient écartées avec leur match, alors que le palmarès, Mes
+    // erreurs et la calibration les comptaient (30 octobre 2026).
+    const joueur = "lecteur-9";
+    await poserMatch(db, {
+      joueurs: [joueur, "autre-9"],
+      theme: THEME,
+      manches: [
+        { gagnant: joueur, questionId: Q(2) },
+        { gagnant: "autre-9", questionId: Q(3) },
+        { gagnant: joueur, questionId: Q(4) },
+      ],
+    });
+    const bilan = await getDuelBilan(joueur);
+    assert.equal(bilan.questions, 3);
+    // Le palmarès, lui, ne voit que le match.
+    assert.deepEqual(
+      (await listerResultats(joueur)).map((r) => r.genre),
+      [],
+    );
+  });
 });
 
 describe("les résultats", () => {

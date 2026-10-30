@@ -29,10 +29,13 @@ const BOT_COUNTS = [0, 1, 3, MULTI_MAX_JOUEURS - 1];
  * « une variante de ce mode-ci, pas un mode à part ». Ils sont donc remontés
  * là où l'on choisit comment on joue, à côté de la partie d'une manche.
  *
- * Le choix commande tout l'écran, y compris le code qu'on tape pour rejoindre :
- * les deux salons restent distincts en base (`partie` d'un côté,
- * `partie_match` de l'autre), et leurs codes peuvent se télescoper. Un champ
- * unique qui devine aurait eu à trancher ; l'axe tranche à sa place.
+ * Le choix commande tout l'écran, sauf le code qu'on tape pour rejoindre. Il
+ * le commandait aussi — les deux salons restent distincts en base (`partie`
+ * d'un côté, `partie_match` de l'autre), et leurs codes peuvent se
+ * télescoper —, et le code d'un match tapé sur « Rapide » restait introuvable.
+ * Depuis le 30 octobre 2026, un code se cherche dans les deux, et le salon qui
+ * attend tranche une collision (lib/multi/rejoindre.ts). Le format ne choisit
+ * plus que le salon d'un « Rejoindre » sans code.
  */
 export type FormatDePartie = "rapide" | (typeof MATCH_ROUND_COUNTS)[number];
 
@@ -187,7 +190,7 @@ function MultiJoinPanel() {
         setError(
           result.error === "full"
             ? code.trim()
-              ? "Cette partie est complète — huit personnes, c'est le maximum."
+              ? "Cette table est complète."
               : "Toutes les parties en attente sont complètes — crées-en une."
             : code.trim()
               ? "Code introuvable, ou la partie a déjà commencé."
@@ -195,7 +198,8 @@ function MultiJoinPanel() {
         );
         return;
       }
-      router.push(`/multi/${result.id}`, { transitionTypes: [NAV_FORWARD] });
+      // Le code mène où il mène : des Playoffs ou une royale aussi.
+      router.push(result.ou, { transitionTypes: [NAV_FORWARD] });
     });
   };
 

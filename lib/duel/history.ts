@@ -1,4 +1,5 @@
 import { and, desc, eq, inArray, isNull, or } from "drizzle-orm";
+import { cache } from "react";
 import { duelAnswer, duelSession } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
 import { playerName } from "@/lib/duel/display";
@@ -162,8 +163,13 @@ export interface DuelMistake {
   documentSlug: string;
 }
 
-/** Toutes les questions ratées par ce joueur, la plus récemment ratée en tête. */
-export async function listDuelMistakes(username: string): Promise<DuelMistake[]> {
+/**
+ * Toutes les questions ratées par ce joueur, la plus récemment ratée en tête.
+ *
+ * Mémoïsé par requête : l'onglet Mes erreurs la lit, et la pastille de son
+ * onglet aussi (components/historique/pastille-a-revoir.tsx).
+ */
+export const listDuelMistakes = cache(async (username: string): Promise<DuelMistake[]> => {
   // Toutes les réponses, pas seulement les fausses : c'est la dernière
   // rencontre qui dit si l'erreur a été corrigée depuis. Tous modes
   // confondus, la plus récente en tête — voir reponsesDe.
@@ -232,4 +238,4 @@ export async function listDuelMistakes(username: string): Promise<DuelMistake[]>
       ];
     })
     .sort((a, b) => b.lastMissedAt.getTime() - a.lastMissedAt.getTime());
-}
+});

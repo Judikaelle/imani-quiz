@@ -86,7 +86,8 @@ export async function listerResultats(username: string): Promise<Resultat[]> {
     bilan: `${d.myScore}–${d.opponentScore}`,
     lien: null,
   }));
-  const aPlusieurs = parties.flatMap((p) => resultatDePartie(p, username) ?? []);
+  // Une manche de Playoffs n'est pas une partie : son match l'est (listerLePalmares).
+  const aPlusieurs = parties.flatMap((p) => (p.genre === "partie" && p.manche ? [] : (resultatDePartie(p, username) ?? [])));
   return [...enDuel, ...aPlusieurs].sort((a, b) => b.quand.getTime() - a.quand.getTime());
 }
 
