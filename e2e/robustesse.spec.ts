@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { cran, partieContreUnBot, seConnecter } from "./parcours";
+import { partieContreUnBot, seConnecter } from "./parcours";
 
 /**
  * Ce que fait le jeu quand ça se passe mal.
@@ -52,9 +52,6 @@ test("le brouilleur du debug suit la navigation jusqu'à la partie, et se retire
   // création passe (c'est une action serveur, pas un appel à /api/), mais le
   // salon, lui, attend son sondage : il ne s'affiche pas, la bande si.
   await page.goto("/multi");
-  await cran(page, "Questions", "5").click();
-  await cran(page, "Bots à la table", "1").click();
-  await page.getByRole("button", { name: /Lancer la partie/ }).click();
   await page.waitForURL(/\/multi\/[0-9a-f-]{36}/, { timeout: 30_000 });
   await expect(page.getByText(/Réseau brouillé/)).toBeVisible({ timeout: 20_000 });
   await expect(page.getByText(/Connexion perdue/)).toBeVisible({ timeout: 30_000 });

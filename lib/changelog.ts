@@ -144,6 +144,39 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.68.0",
+    date: "2026-10-30",
+    heure: "19:33",
+    pousseur: "Pierre",
+    title: "Le salon, seul écran avant la partie",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Le salon devient le seul écran avant la partie.** Multijoueur et Battle Royale ouvrent directement un salon, réglé comme le précédent&nbsp;; le format, les questions, le temps, les bots et les matières s’y règlent à même les tuiles, et les invités les voient changer sans pouvoir y toucher. L’écran de configuration et son premier «&nbsp;Lancer la partie&nbsp;» disparaissent&nbsp;: contre des bots, il ne reste que Jouer, Multijoueur, Lancer.",
+      },
+      {
+        kind: "ajout",
+        text: "**Le format se change au salon**&nbsp;: une partie rapide devient des Playoffs, et l’inverse, avec les mêmes réglages et les mêmes bots, sous un autre code — tant que personne n’a rejoint. Entre deux formats de Playoffs, rien ne change de code.",
+      },
+      {
+        kind: "changement",
+        text: "**Les bots se règlent d’un geste**, à la tuile Bots&nbsp;: le bouton «&nbsp;Ajouter un bot&nbsp;» s’en va. Une croix au coin d’une place en retire un, et le crayon de ta place change ta figure&nbsp;: les places, plus basses, laissent le départ dans l’écran.",
+      },
+      {
+        kind: "changement",
+        text: "**Rejoindre se fait depuis Jouer**&nbsp;: une carte «&nbsp;Rejoindre&nbsp;» prend le code de n’importe quelle table. «&nbsp;J’ai un code&nbsp;» part avec les écrans de configuration, et un champ vide ne mène plus au dernier salon ouvert — il y en a désormais trop d’ouverts pour rien.",
+      },
+      {
+        kind: "changement",
+        text: "**Revenir d’un salon mène à Jouer**, et quelqu’un qui n’est pas de la table y est renvoyé&nbsp;: l’écran d’un mode ouvre désormais un salon, y revenir en aurait ouvert un autre.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **les parcours ouvrent leurs salons d’emblée** et règlent les tuiles sur place&nbsp;; ils rejoignent par la carte de Jouer, et vérifient qu’un invité lit les réglages sans les toucher.",
+      },
+    ],
+  },
+  {
     version: "0.67.1",
     date: "2026-10-30",
     heure: "18:34",

@@ -58,15 +58,15 @@ export const estSeanceSolo = (pathname: string) => /^\/solo\/[^/]+$/.test(pathna
 /**
  * Le parent d'un chemin, ou null si l'on est déjà à la racine.
  *
- * Les identifiants de partie sont reconnus par leur forme plutôt qu'énumérés :
- * la salle d'une partie remonte vers l'écran qui l'a créée, pas vers le menu.
+ * Les identifiants de partie sont reconnus par leur forme plutôt qu'énumérés.
+ * Une salle remonte à Jouer : elle remontait vers l'écran qui l'avait créée,
+ * mais depuis que la configuration s'est fondue dans le salon (30 octobre
+ * 2026), /multi et /royale OUVRENT un salon — y revenir en aurait ouvert un
+ * autre.
  */
 export function parentOf(pathname: string): Destination | null {
   if (pathname === "/" || pathname.startsWith("/login")) return null;
-  if (estSalleMatchMulti(pathname)) return { href: "/multi/match", label: "Playoffs à plusieurs" };
-  if (estSalleMulti(pathname)) return { href: "/multi", label: "Multijoueur" };
-  if (pathname === "/multi/match") return { href: "/multi", label: "Multijoueur" };
-  if (estSalleRoyale(pathname)) return { href: "/royale", label: "Battle Royale" };
+  if (estSalleMatchMulti(pathname) || estSalleMulti(pathname) || estSalleRoyale(pathname) || pathname === "/multi/match") return JOUER;
   if (pathname.startsWith("/solo/")) return { href: "/solo", label: "Entraînement" };
   // Les trois modes vivent sous Jouer : y revenir rend le choix qu'on vient
   // de faire, et non le menu d'où l'on était parti deux écrans plus tôt.

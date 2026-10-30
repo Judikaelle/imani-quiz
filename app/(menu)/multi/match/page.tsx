@@ -1,26 +1,10 @@
-import { ViewTransition } from "react";
-import { MultiConfig } from "@/components/multi/multi-create-join";
-import { isDemoUsername } from "@/lib/auth/demo";
-import { getSessionUsername } from "@/lib/auth/session";
-import { navTransition } from "@/lib/nav/transition";
-import { listQuizThemes } from "@/lib/quiz/queries";
+import { OuvertureDuSalon } from "@/components/multi/ouverture-du-salon";
 
 /**
- * Les Playoffs par leur adresse directe : l'écran Multijoueur, ouvert sur un
- * BO3. Il avait sa propre configuration, restée en arrière quand le format est
- * monté sur `/multi` ; deux écrans pour un même réglage finissent par diverger.
+ * Les Playoffs par leur adresse directe — « Nouveaux Playoffs », au bout d'un
+ * match : un salon de Playoffs s'ouvre, au format du précédent. Voir
+ * components/multi/ouverture-du-salon.tsx.
  */
-export default async function MultiMatchConfigPage() {
-  const username = await getSessionUsername();
-  if (!username) return null; // proxy.ts garantit déjà une session
-
-  const themes = isDemoUsername(username) ? [] : (await listQuizThemes()).filter((t) => t.slug.startsWith("cg-"));
-
-  return (
-    <ViewTransition {...navTransition}>
-      <div className="relative z-10 mx-auto w-full max-w-5xl px-6 pb-6 pt-20 sm:px-10">
-        <MultiConfig themes={themes} formatInitial={3} />
-      </div>
-    </ViewTransition>
-  );
+export default function PlayoffsPage() {
+  return <OuvertureDuSalon quoi="playoffs" />;
 }

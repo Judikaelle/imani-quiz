@@ -130,18 +130,25 @@ export function cran(page: Page, reglage: string, valeur: string) {
 }
 
 /**
- * Rejoindre au code, depuis un écran de configuration.
+ * Rejoindre au code, depuis Jouer.
  *
- * Le champ vit derrière « J'ai un code » depuis l'affiche (27 octobre 2026),
- * et le bouton lui donne le curseur en l'ouvrant : on arrive le code en tête,
- * on le tape sans viser.
+ * Le champ vivait derrière « J'ai un code », sur chaque écran de
+ * configuration ; ils se sont fondus dans le salon le 30 octobre 2026, et la
+ * carte « Rejoindre » de Jouer prend tous les codes, quel que soit le mode.
  */
-export async function rejoindreAuCode(page: Page, champ: string, code: string) {
-  await page.getByRole("button", { name: "J'ai un code" }).click();
-  const saisie = page.getByLabel(champ);
-  await expect(saisie).toBeFocused();
-  await saisie.fill(code);
+export async function rejoindreAuCode(page: Page, code: string) {
+  await page.goto("/jouer");
+  await page.getByLabel("Code de la table").fill(code);
   await page.getByRole("button", { name: "Rejoindre" }).click();
+}
+
+/**
+ * Ouvrir un salon : /multi, /multi/match ou /royale l'ouvrent d'emblée depuis
+ * le 30 octobre 2026, et ses réglages sont des tuiles qu'on règle sur place.
+ */
+export async function ouvrirUnSalon(page: Page, adresse: "/multi" | "/multi/match" | "/royale" = "/multi"): Promise<void> {
+  await page.goto(adresse);
+  await expect(page.getByRole("heading", { name: /Salon/ })).toBeVisible({ timeout: 30_000 });
 }
 
 /**
@@ -155,12 +162,13 @@ export async function rejoindreAuCode(page: Page, champ: string, code: string) {
  * secondes.
  */
 export async function partieContreUnBot(page: Page, options: { lancer?: boolean } = {}): Promise<void> {
-  await page.goto("/multi");
+  await ouvrirUnSalon(page);
   await cran(page, "Questions", "5").click();
   await cran(page, "Temps par question", "10 s").click();
   await cran(page, "Bots à la table", "1").click();
-  await page.getByRole("button", { name: /Lancer la partie/ }).click();
-  await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+  // Le bot assis, les réglages d'avant le sont aussi : les actions d'un même
+  // navigateur partent l'une après l'autre.
+  await expect(page.getByText("2/8 joueurs")).toBeVisible({ timeout: 20_000 });
   if (options.lancer === false) return;
   await page.getByRole("button", { name: "Lancer la partie" }).click();
 }

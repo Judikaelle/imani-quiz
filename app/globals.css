@@ -274,6 +274,14 @@ button:not(:disabled),
   }
 }
 
+/* Le bandeau du salon : il porte sous lui les réglages, la table et le
+   départ, et le tout doit tenir dans l'écran (components/multi/salon-de-partie.tsx). */
+@media (min-width: 768px) {
+  .affiche--compacte {
+    padding: 0.9rem 1.75rem;
+  }
+}
+
 /* Dans une tuile, des crans plus serrés : quatre tuiles de front, et
    « Rapide BO3 BO5 BO7 », « 10 s 15 s 20 s 30 s » ou les six durées de
    manche doivent tenir sur une ligne — la valeur se lit déjà en grand

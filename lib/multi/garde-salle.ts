@@ -19,7 +19,9 @@ export function redirectionDeSalle(
   ecran: EcranDeSalle,
   id: string,
 ): string | null {
-  if (!lue) return `/${ecran}`;
+  // Jouer, et non l'écran du mode : /multi et /royale ouvrent un salon depuis
+  // le 30 octobre 2026, et un inconnu à la porte n'en demandait pas.
+  if (!lue) return "/jouer";
   const sienne: EcranDeSalle = lue.partie.modeDeJeu === "royale" ? "royale" : "multi";
   return sienne === ecran ? null : `/${sienne}/${id}`;
 }
