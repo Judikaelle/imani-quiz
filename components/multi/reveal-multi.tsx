@@ -1,25 +1,25 @@
 "use client";
 
-import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
-import { FigureDuJoueur } from "@/components/figure/figure";
+import { Autocollant, Creneau, emojiDe, Figure, libelleDe, secondes, signe, tuilesDe } from "@/components/multi/reveal-pieces";
 import { playerName } from "@/lib/duel/display";
 import type { EtatDePartie, LigneDeRecap } from "@/lib/multi/etat";
 import { REPLI_DU_REVEAL_MS } from "@/lib/multi/regles";
+import { SceneColonnes, SceneFace, ScenePodium, SceneScoreFace, SceneUrnes } from "@/components/multi/reveal-petites-tables";
 import {
   type Autocollant as DonneesDAutocollant,
   CHUTE_PAR_FIGURE_MS,
+  formatDuProjecteur,
   friseDe,
   histoireDe,
   mouvementsDe,
   PAUSE_APRES_LA_QUESTION_MS,
+  type Vedette,
+  VEDETTE_EN_PLACE_MS,
 } from "@/lib/multi/reveal";
-import { CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
-import { REGLAGE_ACTIF } from "@/lib/reveal/reglage";
 import { readRevealMultiAuto, writeRevealMultiAuto } from "@/lib/settings";
-import { Pelable } from "@/components/stickers/pelable";
-import { useConnu } from "@/components/stickers/planche";
 
 /**
  * Le projecteur à plusieurs : la foule, les vedettes, le classement.
@@ -56,7 +56,9 @@ export function RevealMulti({
   const avatarDe = (u: string) => etat.joueurs.find((j) => j.username === u)?.avatar ?? null;
 
   const histoire = useMemo(() => (ligne ? histoireDe(ligne, joueurs, partis) : null), [ligne, joueurs, partis]);
-  const frise = useMemo(() => (histoire ? friseDe(histoire, joueurs.length) : null), [histoire, joueurs.length]);
+  // La forme suit la table : le face-à-face, les colonnes, les urnes ou la foule.
+  const format = formatDuProjecteur(joueurs.length);
+  const frise = useMemo(() => (histoire ? friseDe(histoire, joueurs.length, format) : null), [histoire, joueurs.length, format]);
   const mouvements = useMemo(
     () => (ligne ? mouvementsDe(index > 0 ? recap[index - 1].cumul : null, ligne.cumul, joueurs, ligne.questionId, partis) : null),
     [ligne, recap, index, joueurs, partis],
@@ -78,9 +80,12 @@ export function RevealMulti({
     if (!frise || !histoire || !mouvements) return;
     top("tuiles", frise.tuiles, "boing", 0.6);
     top("verdict", frise.verdict, moi ? (moi.correct ? "right" : "wrong") : "next");
-    if (frise.vedettes !== null) {
+    // Le claquement de chaque vedette : dans sa scène, ou là où son
+    // autocollant se colle sur place, aux petites tables.
+    const vedettesA = frise.vedettes !== null ? frise.vedettes + 600 : frise.enPlace;
+    if (vedettesA !== null) {
       histoire.vedettes.forEach((v, k) => {
-        const t = frise.vedettes! + k * 900 + 600;
+        const t = vedettesA + k * VEDETTE_EN_PLACE_MS;
         top(`vedette-${k}`, t, "stinger");
         if (v.sticker.rarete === "legendaire") top(`vedette-or-${k}`, t, "sparkle");
       });
@@ -113,19 +118,23 @@ export function RevealMulti({
 
   const derniere = index >= etat.totalQuestions - 1;
   const avantLeDepart = elapsed < 0;
+  // Le premier temps porte le nom de sa forme. Au face-à-face, le
+  // photo-finish court sous les panneaux : il n'a pas de scène à lui.
+  const premierTemps = format === "foule" ? "tuiles" : format;
   const scene =
     avantLeDepart
       ? "prelude"
       : elapsed >= frise.tableau
         ? "tableau"
-        : frise.course !== null && elapsed >= frise.course
+        : format !== "face" && frise.course !== null && elapsed >= frise.course
           ? "course"
           : frise.vedettes !== null && elapsed >= frise.vedettes
             ? "vedettes"
-            : "tuiles";
+            : premierTemps;
+  const petiteTable = { ligne, histoire, frise, elapsed, joueurs, partis, username, avatarDe };
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-10 pb-10 pt-[max(5vh,4.5rem)]" data-reveal-multi={scene}>
+    <div className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-10 pb-10 pt-[max(5vh,4.5rem)]" data-reveal-multi={scene} data-format={format}>
       <div className="mb-3 flex items-center justify-between gap-4 text-sm text-muted-foreground">
         <span className="font-black">
           Question {index + 1}/{etat.totalQuestions}
@@ -164,6 +173,9 @@ export function RevealMulti({
             partis={partis}
           />
         )}
+        {scene === "face" && <SceneFace {...petiteTable} />}
+        {scene === "colonnes" && <SceneColonnes {...petiteTable} />}
+        {scene === "urnes" && <SceneUrnes {...petiteTable} />}
         {scene === "vedettes" && (
           <SceneVedettes
             ligne={ligne}
@@ -176,7 +188,32 @@ export function RevealMulti({
           />
         )}
         {scene === "course" && <SceneCourse ligne={ligne} elapsed={elapsed} debut={frise.course!} avatarDe={avatarDe} />}
-        {scene === "tableau" && (
+        {scene === "tableau" && format === "face" && (
+          <SceneScoreFace
+            questionId={ligne.question.id}
+            mouvements={mouvements}
+            frise={frise}
+            elapsed={elapsed}
+            joueurs={joueurs}
+            partis={partis}
+            username={username}
+            avatarDe={avatarDe}
+            index={index}
+            total={etat.totalQuestions}
+          />
+        )}
+        {scene === "tableau" && format === "colonnes" && (
+          <ScenePodium
+            questionId={ligne.question.id}
+            mouvements={mouvements}
+            frise={frise}
+            elapsed={elapsed}
+            partis={partis}
+            username={username}
+            avatarDe={avatarDe}
+          />
+        )}
+        {scene === "tableau" && (format === "urnes" || format === "foule") && (
           <SceneTableau
             questionId={ligne.question.id}
             mouvements={mouvements}
@@ -187,6 +224,7 @@ export function RevealMulti({
             avatarDe={avatarDe}
             username={username}
             partis={partis}
+            question={format === "urnes" ? { ligne, vedettes: histoire.vedettes, enPlace: frise.enPlace } : undefined}
           />
         )}
       </div>
@@ -238,95 +276,6 @@ export function RevealMulti({
       </div>
     </div>
   );
-}
-
-/**
- * Un autocollant, collé sur quelque chose — sa rareté et son vinyle compris.
- *
- * Il se décolle à la souris, et ne s'en va que comme ça : quand ce sur quoi
- * il est collé quitte l'écran (la scène change, la question passe), il s'en
- * détache et va se ranger dans la pile, en haut de l'écran
- * (lib/stickers/planche.ts).
- *
- * Il se pose au centre du créneau que sa carte lui réserve (voir Creneau),
- * à la taille `echelle` : il ne recouvre plus rien d'autre.
- *
- * `id` le suit de scène en scène : décollé ou détaché, il n'est plus repeint
- * ici — sans quoi un écran qui redessine la scène le ressusciterait, ou le
- * doublerait.
- */
-function Autocollant({ id, a, penche, echelle }: { id: string; a: DonneesDAutocollant; penche: string; echelle: number }) {
-  const parti = useConnu(id);
-  if (parti) return null;
-  const vinyle = REGLAGE_ACTIF.stickers.vinyle;
-  const peau = (
-    <span
-      className={`multi-autocollant candy-sticker-peau sticker--${a.rarete} sticker--vinyle-${vinyle}`}
-      data-sticker={a.titre}
-    >
-      {vinyle === "transparent" && <span className="sticker-brillance" aria-hidden="true" />}
-      {a.rarete !== "commune" && (
-        <span className="sticker-reflet" aria-hidden="true">
-          <span className="sticker-reflet__fx" />
-          <span className="sticker-reflet__lueur" />
-        </span>
-      )}
-      <span className="multi-autocollant__titre">{a.titre}</span>
-      <span className="multi-autocollant__sous">{a.sous}</span>
-    </span>
-  );
-  // Détaché, il garde son inclinaison : c'est la place, et non la peau, qui la portait.
-  return (
-    <span className="multi-autocollant__place" style={{ ["--penche" as string]: penche, ["--echelle" as string]: echelle }}>
-      <Pelable
-        libelle={a.titre}
-        dos={vinyle === "transparent" ? "envers" : "papier"}
-        marge={4.8}
-        persistant={{ id, rendu: <span className="block" style={{ transform: `rotate(${penche})` }}>{peau}</span> }}
-      >
-        {peau}
-      </Pelable>
-    </span>
-  );
-}
-
-/**
- * La place qu'une carte réserve à son autocollant, à côté de ce qu'elle dit
- * et non par-dessus. Posée dès que la carte sait qu'elle en aura un : il y
- * arrive plus tard, et rien ne bouge quand il arrive.
- */
-function Creneau({ largeur, children }: { largeur: string; children: ReactNode }) {
-  return (
-    <span className="multi-autocollant__creneau" style={{ width: largeur }} data-creneau="">
-      {children}
-    </span>
-  );
-}
-
-function Figure({ avatar, joueur, taille = "size-10 text-xl" }: { avatar: string | null; joueur: string; taille?: string }) {
-  return (
-    <span className={`multi-jeton__fig inline-grid shrink-0 place-items-center rounded-full border-[3px] border-foreground/15 bg-card ${taille}`}>
-      <FigureDuJoueur avatar={avatar} joueur={joueur} className="size-[1.3em]" />
-    </span>
-  );
-}
-
-const emojiDe = (c: string | null | undefined) => CONFIDENCE_OPTIONS.find((o) => o.value === c)?.emoji ?? "";
-const libelleDe = (c: string | null | undefined) => CONFIDENCE_OPTIONS.find((o) => o.value === c)?.label ?? "Sans certitude";
-const secondes = (ms: number) => `${(ms / 1000).toFixed(1).replace(".", ",")} s`;
-const signe = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "±0");
-
-/**
- * Les propositions de la question, dans leur ordre, plus ce qu'on a tapé
- * ailleurs en texte libre — chaque réponse donnée doit avoir sa tuile.
- */
-function tuilesDe(ligne: LigneDeRecap): string[] {
-  const tuiles = [...(ligne.choices ?? [])];
-  for (const r of Object.values(ligne.reponses)) {
-    if (r?.choice && !tuiles.includes(r.choice)) tuiles.push(r.choice);
-  }
-  if (!tuiles.includes(ligne.answer)) tuiles.push(ligne.answer);
-  return tuiles;
 }
 
 function SceneTuiles({
@@ -562,6 +511,7 @@ function SceneTableau({
   avatarDe,
   username,
   partis,
+  question,
 }: {
   /** Pour nommer l'autocollant du tableau — voir Autocollant. */
   questionId: string;
@@ -573,6 +523,12 @@ function SceneTableau({
   avatarDe: (u: string) => string | null;
   username: string;
   partis: string[];
+  /**
+   * Les urnes, à cinq ou six : des lignes plus hautes, où chacun dit aussi ce
+   * qu'il a fait à cette question, et où les vedettes collent leur
+   * autocollant — elles n'ont pas eu de scène (lib/multi/reveal.ts).
+   */
+  question?: { ligne: LigneDeRecap; vedettes: Vedette[]; enPlace: number | null };
 }) {
   const apres = elapsed >= reclassement;
   // L'ordre d'affichage : par score, puis dans l'ordre d'arrivée pour les
@@ -580,7 +536,8 @@ function SceneTableau({
   const ordre = (cle: "avant" | "apres") =>
     [...mouvements.lignes].sort((a, b) => b[cle] - a[cle]).map((l) => l.username);
   const places = ordre(apres ? "apres" : "avant");
-  const pas = pasDuTableau(mouvements.lignes.length);
+  // Aérées, mais six lignes doivent encore tenir sous un énoncé de trois lignes.
+  const pas = question ? (mouvements.lignes.length > 5 ? 4.2 : 4.9) : pasDuTableau(mouvements.lignes.length);
   return (
     <div className="duel-rise">
       <ol
@@ -597,7 +554,9 @@ function SceneTableau({
             <li
               key={l.username}
               data-ligne={l.username}
-              className="multi-ligne candy-card absolute inset-x-0 grid grid-cols-[2rem_2.5rem_1fr_auto_4rem] items-center gap-3 px-4"
+              className={`multi-ligne candy-card absolute inset-x-0 grid items-center gap-3 px-4 ${
+                question ? "grid-cols-[2rem_3.5rem_1fr_auto_auto_4.5rem]" : "grid-cols-[2rem_2.5rem_1fr_auto_4rem]"
+              }`}
               style={{
                 top: `${places.indexOf(l.username) * pas}rem`,
                 height: `${pas - 0.5}rem`,
@@ -612,9 +571,9 @@ function SceneTableau({
               }}
             >
               <span className="font-mono font-black text-muted-foreground">{rang}</span>
-              <Figure avatar={avatarDe(l.username)} joueur={l.username} taille="size-9 text-lg" />
+              <Figure avatar={avatarDe(l.username)} joueur={l.username} taille={question ? "size-12 text-2xl" : "size-9 text-lg"} />
               <span className="flex min-w-0 items-center gap-2 self-stretch">
-                <span className="min-w-0 truncate font-black">
+                <span className={`min-w-0 truncate font-black ${question ? "text-lg" : ""}`}>
                   {playerName(l.username)}
                   {partis.includes(l.username) && <span className="ml-2 text-xs font-normal text-muted-foreground">(a quitté)</span>}
                   {apres && bouge !== 0 && (
@@ -623,6 +582,7 @@ function SceneTableau({
                     </span>
                   )}
                 </span>
+                {question && <AutocollantDeVedetteEnLigne question={question} username={l.username} elapsed={elapsed} />}
                 {mouvements.sticker?.username === l.username && (
                   <span className="ml-auto flex self-stretch">
                     <Creneau largeur="8rem">
@@ -633,6 +593,7 @@ function SceneTableau({
                   </span>
                 )}
               </span>
+              {question && <CetteQuestion ligne={question.ligne} username={l.username} />}
               <span
                 className="font-mono text-sm font-black transition-opacity"
                 style={{
@@ -642,11 +603,54 @@ function SceneTableau({
               >
                 {signe(gain)}
               </span>
-              <span className="text-right font-mono text-lg font-black">{apres ? l.apres : l.avant}</span>
+              <span className={`text-right font-mono font-black ${question ? "text-2xl" : "text-lg"}`}>{apres ? l.apres : l.avant}</span>
             </li>
           );
         })}
       </ol>
     </div>
+  );
+}
+
+/** Ce qu'un joueur a fait à la question, sur sa ligne du tableau des urnes. */
+function CetteQuestion({ ligne, username }: { ligne: LigneDeRecap; username: string }) {
+  const r = ligne.reponses[username];
+  return (
+    <span
+      className="inline-flex h-8 max-w-[14rem] items-center gap-1.5 rounded-full px-3 text-xs font-black"
+      style={{
+        background: r
+          ? `color-mix(in srgb, ${r.correct ? "var(--candy-win)" : "var(--candy-lose)"} 28%, var(--card))`
+          : "color-mix(in srgb, var(--foreground) 8%, transparent)",
+      }}
+    >
+      <span>{r ? (r.correct ? "✓" : "✗") : "—"}</span>
+      <span className="min-w-0 truncate">{r ? r.choice : "Sans réponse"}</span>
+      {r && <span className="shrink-0 font-mono font-bold text-muted-foreground">{secondes(r.ms)}</span>}
+    </span>
+  );
+}
+
+/** L'autocollant d'une vedette sur sa ligne du tableau, à son tour — voir `Frise.enPlace`. */
+function AutocollantDeVedetteEnLigne({
+  question,
+  username,
+  elapsed,
+}: {
+  question: { ligne: LigneDeRecap; vedettes: Vedette[]; enPlace: number | null };
+  username: string;
+  elapsed: number;
+}) {
+  const k = question.vedettes.findIndex((v) => v.username === username);
+  if (k < 0 || question.enPlace === null) return null;
+  const v = question.vedettes[k];
+  return (
+    <span className="flex self-stretch">
+      <Creneau largeur="9rem">
+        {elapsed >= question.enPlace + k * VEDETTE_EN_PLACE_MS && (
+          <Autocollant id={`${question.ligne.question.id}:vedette-${k}:${v.sticker.titre}`} a={v.sticker} penche={k % 2 ? "-6deg" : "6deg"} echelle={0.55} />
+        )}
+      </Creneau>
+    </span>
   );
 }

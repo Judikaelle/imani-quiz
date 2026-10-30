@@ -144,6 +144,39 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.65.0",
+    date: "2026-10-30",
+    heure: "12:50",
+    pousseur: "Pierre",
+    title: "Un projecteur à la taille de la table",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Le projecteur du Multijoueur prend la forme de la table**&nbsp;: il racontait toujours une foule de huit, et laissait l’écran vide à cinq et moins. Quand on est peu, chacun est une vedette.",
+      },
+      {
+        kind: "ajout",
+        text: "**À deux, le face-à-face**&nbsp;: un panneau chacun, de part et d’autre des propositions, où la figure de chacun se pose sur la sienne — verdict, temps, certitude et points sur le panneau, et le photo-finish court dessous, une barre de chaque côté. Puis les deux scores en grand, avec la part des points de chacun.",
+      },
+      {
+        kind: "ajout",
+        text: "**À trois ou quatre, une colonne chacun**&nbsp;: sa figure, son choix, son temps, sa certitude, ses points, et ses autocollants collés dessus&nbsp;; une bande au-dessus dit qui a choisi quoi. Puis un podium de marches qui se reclassent.",
+      },
+      {
+        kind: "ajout",
+        text: "**À cinq ou six, les urnes**&nbsp;: les propositions en colonnes, où les figures tombent en grand avec leur nom. Puis un tableau aéré, où chaque ligne dit aussi ce que la personne a fait à la question, et où les vedettes collent leur autocollant.",
+      },
+      {
+        kind: "changement",
+        text: "**Le projecteur raccourcit aux petites tables**&nbsp;: sans scène des vedettes, chacun étant déjà à l’écran. À sept ou huit, rien ne change.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **les parcours vérifient les nouvelles formes** — les colonnes d’une partie à trois, et le face-à-face d’une partie à deux jusqu’à son score.",
+      },
+    ],
+  },
+  {
     version: "0.64.0",
     date: "2026-10-28",
     heure: "16:14",
