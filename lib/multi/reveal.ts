@@ -228,10 +228,44 @@ export function mouvementsDe(
  * toutes les 140 ms — et de ce que la question raconte. Une question sans
  * vedette saute ce temps ; sans photo-finish, la course n'a pas lieu.
  */
+/**
+ * La forme du projecteur, selon le nombre de joueurs à la table.
+ *
+ * Il racontait toujours une foule : les figures qui tombent sur quatre tuiles,
+ * une ou deux vedettes tirées du lot, un tableau de huit lignes. Pierre, le
+ * 30 octobre 2026 : « quand on est 7-8 le format est assez adapté mais pas
+ * vraiment quand on est 5j et moins ». À deux, les tuiles restaient à moitié
+ * vides et la scène des vedettes montrait tout le monde ; le tableau tenait en
+ * deux lignes au milieu de l'écran. Quand on est peu, chacun est une vedette :
+ *
+ * - `face`, à deux : un panneau chacun, de part et d'autre des propositions ;
+ *   le photo-finish court sous les panneaux, et le score se dit en grand ;
+ * - `colonnes`, à trois ou quatre : une colonne par joueur, puis un podium ;
+ * - `urnes`, à cinq ou six : les propositions en colonnes où les figures
+ *   tombent en grand, puis un tableau aéré où chaque ligne dit sa question ;
+ * - `foule`, à sept ou huit : le projecteur d'avant, inchangé.
+ *
+ * On compte toute la table, partis compris : leurs réponses données restent à
+ * l'écran, et la forme ne change pas en cours de partie.
+ */
+export type FormatDuProjecteur = "face" | "colonnes" | "urnes" | "foule";
+
+export function formatDuProjecteur(nombreDeJoueurs: number): FormatDuProjecteur {
+  return nombreDeJoueurs <= 2 ? "face" : nombreDeJoueurs <= 4 ? "colonnes" : nombreDeJoueurs <= 6 ? "urnes" : "foule";
+}
+
 export interface Frise {
   tuiles: number;
   verdict: number;
+  /** La scène des vedettes — seulement dans la foule. */
   vedettes: number | null;
+  /**
+   * Ailleurs, les autocollants des vedettes se collent sur place, l'un après
+   * l'autre : sur le panneau ou la colonne de chacun dès le verdict, ou sur
+   * sa ligne du tableau dans les urnes.
+   */
+  enPlace: number | null;
+  /** Le photo-finish : une scène à part, sauf au face-à-face, où il court sous les panneaux. */
   course: number | null;
   tableau: number;
   gains: number;
@@ -241,26 +275,50 @@ export interface Frise {
 }
 
 export const CHUTE_PAR_FIGURE_MS = 140;
+/** L'écart entre deux autocollants de vedette collés sur place. */
+export const VEDETTE_EN_PLACE_MS = 900;
 
-export function friseDe(histoire: Histoire, nombreDeJoueurs: number): Frise {
+export function friseDe(
+  histoire: Histoire,
+  nombreDeJoueurs: number,
+  format: FormatDuProjecteur = formatDuProjecteur(nombreDeJoueurs),
+): Frise {
   const tuiles = 700;
   const verdict = tuiles + nombreDeJoueurs * CHUTE_PAR_FIGURE_MS + 700;
+  const n = histoire.vedettes.length;
   let t = verdict + 1_600;
-  const vedettes = histoire.vedettes.length > 0 ? t : null;
-  if (vedettes !== null) t += 1_600 + histoire.vedettes.length * 900;
+  let vedettes: number | null = null;
+  let enPlace: number | null = null;
+  if (format === "foule") {
+    if (n > 0) {
+      vedettes = t;
+      t += 1_600 + n * 900;
+    }
+  } else if (format !== "urnes" && n > 0) {
+    // Chacun est déjà à l'écran : la scène s'allonge le temps de lire ce
+    // qu'on colle sur lui, et c'est tout.
+    enPlace = verdict + 700;
+    t += n * VEDETTE_EN_PLACE_MS;
+  }
   const course = histoire.photoFinish ? t : null;
   if (course !== null) t += 2_800;
   const tableau = t;
+  const reclassement = tableau + 1_400;
+  // Dans les urnes, les vedettes se collent sur leur ligne une fois le
+  // tableau rangé : avant, elles glisseraient avec elle.
+  if (format === "urnes" && n > 0) enPlace = reclassement + 500;
+  const stickerDuTableau = (format === "urnes" && enPlace !== null ? enPlace + n * VEDETTE_EN_PLACE_MS : reclassement) + 900;
   return {
     tuiles,
     verdict,
     vedettes,
+    enPlace,
     course,
     tableau,
     gains: tableau + 600,
-    reclassement: tableau + 1_400,
-    stickerDuTableau: tableau + 2_300,
-    fin: tableau + 3_200,
+    reclassement,
+    stickerDuTableau,
+    fin: stickerDuTableau + 900,
   };
 }
 

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import type { Confidence } from "@/lib/quiz/confidence";
-import { friseDe, histoireDe, mouvementsDe, type QuestionAuProjecteur, rangsDe } from "./reveal";
+import { formatDuProjecteur, friseDe, histoireDe, mouvementsDe, type QuestionAuProjecteur, rangsDe } from "./reveal";
 
 type Rep = [correct: boolean, choice: string, ms: number, confidence?: Confidence];
 
@@ -196,6 +196,55 @@ describe("la frise d'une question", () => {
 
   it("plus de joueurs, plus de figures à faire tomber avant le verdict", () => {
     assert.ok(friseDe(sans, 8).verdict > friseDe(sans, 2).verdict);
+  });
+});
+
+describe("la forme du projecteur selon la table", () => {
+  const deuxVedettes = {
+    vedettes: [
+      { username: "a", sticker: { titre: "Éclair", sous: "", rarete: "commune" as const } },
+      { username: "b", sticker: { titre: "Pari perdu", sous: "", rarete: "commune" as const } },
+    ],
+    surEnonce: null,
+    troupeau: null,
+    photoFinish: false,
+  };
+
+  it("face-à-face à deux, colonnes à trois ou quatre, urnes à cinq ou six, la foule au-delà", () => {
+    assert.deepEqual(
+      [2, 3, 4, 5, 6, 7, 8].map(formatDuProjecteur),
+      ["face", "colonnes", "colonnes", "urnes", "urnes", "foule", "foule"],
+    );
+  });
+
+  it("la foule garde sa scène des vedettes, et ses temps d'avant", () => {
+    const f = friseDe(deuxVedettes, 8);
+    assert.notEqual(f.vedettes, null);
+    assert.equal(f.enPlace, null);
+    assert.equal(f.tableau, f.vedettes! + 1_600 + 2 * 900);
+    assert.equal(f.stickerDuTableau, f.tableau + 2_300);
+    assert.equal(f.fin, f.tableau + 3_200);
+  });
+
+  it("à deux, trois ou quatre, les vedettes se collent sur place après le verdict, sans scène à elles", () => {
+    for (const n of [2, 3, 4]) {
+      const f = friseDe(deuxVedettes, n);
+      assert.equal(f.vedettes, null, `${n} joueurs`);
+      assert.ok(f.enPlace! > f.verdict && f.enPlace! + 900 < f.tableau, `${n} joueurs`);
+    }
+  });
+
+  it("à cinq ou six, elles se collent sur leur ligne, une fois le tableau rangé", () => {
+    const f = friseDe(deuxVedettes, 5);
+    assert.equal(f.vedettes, null);
+    assert.ok(f.enPlace! > f.reclassement);
+    assert.ok(f.stickerDuTableau >= f.enPlace! + 2 * 900 && f.fin > f.stickerDuTableau);
+  });
+
+  it("une petite table voit son projecteur raccourci : plus de scène des vedettes", () => {
+    for (const n of [2, 4, 6]) {
+      assert.ok(friseDe(deuxVedettes, n).fin < friseDe(deuxVedettes, n, "foule").fin, `${n} joueurs`);
+    }
   });
 });
 
