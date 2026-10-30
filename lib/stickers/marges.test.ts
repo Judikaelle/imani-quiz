@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { COLONNE_PX, HAUT_DES_MARGES_PX, JEU_PX, largeurDeMarge, placesDansLesMarges } from "./marges";
+import { COLONNE_PX, HAUT_DES_MARGES_PX, JEU_PX, largeurDeMarge, paquetsDe, placesDansLesMarges, representantDe } from "./marges";
 
 /** Une carte du projecteur, à sa taille de mise en page, détachée à gauche ou à droite. */
 const carte = (id: string, x: number, largeur = 460, hauteur = 210) => ({ id, largeur, hauteur, centre: { x } });
@@ -90,5 +90,35 @@ describe("les stickers dans les marges", () => {
     const seul = placesDansLesMarges([carte("x", 60)], STEAM_DECK)![0]!;
     const entoure = placesDansLesMarges([carte("y", 60), carte("z", 1200), carte("x", 60)], STEAM_DECK)![2]!;
     assert.equal(seul.rotation, entoure.rotation);
+  });
+});
+
+describe("les mêmes stickers, en paquet", () => {
+  const detache = (id: string, libelle: string, x = 100, largeur = 460) => ({ id, libelle, largeur, hauteur: 210, centre: { x } });
+
+  it("se rangent ensemble, à la place du premier, le dernier arrivé dessus", () => {
+    // Trois « Envers et contre tous » prenaient trois places, et poussaient
+    // les autres hors des marges (30 octobre 2026).
+    const paquets = paquetsDe([
+      detache("q1:envers", "Envers et contre tous"),
+      detache("q1:eclair", "Éclair"),
+      detache("q2:envers", "Envers et contre tous"),
+      detache("q3:envers", "Envers et contre tous"),
+    ]);
+    assert.deepEqual(
+      paquets.map((p) => [p.cle, p.membres.map((m) => m.id)]),
+      [
+        ["Envers et contre tous", ["q1:envers", "q2:envers", "q3:envers"]],
+        ["Éclair", ["q1:eclair"]],
+      ],
+    );
+  });
+
+  it("prend une seule place dans les marges, du côté du premier, à la taille du dernier", () => {
+    const [paquet] = paquetsDe([detache("a", "Le troupeau", 50, 300), detache("b", "Le troupeau", 1230, 420)]);
+    assert.deepEqual(representantDe(paquet), { id: "Le troupeau", largeur: 420, hauteur: 210, centre: { x: 50 } });
+    const places = placesDansLesMarges([representantDe(paquet)], STEAM_DECK)!;
+    assert.equal(places.length, 1);
+    assert.equal(places[0]!.cote, "gauche");
   });
 });
