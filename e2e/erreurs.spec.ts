@@ -21,7 +21,9 @@ test("une erreur se décrit, puis se rejoue", async ({ page }) => {
   for (let i = 0; i < 5; i++) await repondreFaux(page);
   await expect(finDePartie(page)).toBeVisible({ timeout: 45_000 });
 
+  // L'ancienne adresse mène à l'onglet de l'Historique.
   await page.goto("/erreurs");
+  await page.waitForURL("/historique/erreurs", { timeout: 20_000 });
   await expect(page.getByRole("heading", { name: "Mes erreurs" })).toBeVisible();
 
   // La certitude de l'erreur, que l'écran taisait : une croyance fausse et un

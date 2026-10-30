@@ -144,6 +144,31 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.66.0",
+    date: "2026-10-30",
+    heure: "14:13",
+    pousseur: "Pierre",
+    title: "L’Historique, à onglets",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**L’Historique** remplace Statistiques et Mes erreurs au menu, juste sous Jouer&nbsp;: un seul écran, à trois onglets — Parties, Statistiques, Mes erreurs. Chaque onglet a son adresse, et les anciennes y mènent&nbsp;; à la manette, LB et RB passent de l’un à l’autre.",
+      },
+      {
+        kind: "ajout",
+        text: "**L’onglet Parties** est l’historique de tout ce que tu as joué, par jour et filtrable par mode&nbsp;: Multijoueur, Battle Royale, les anciens duels, et désormais les **Playoffs** et les **séances d’Entraînement**, qui n’y étaient pas. Chaque ligne dit le mode, les matières et le résultat, et mène au classement ou au bilan.",
+      },
+      {
+        kind: "changement",
+        text: "**Les Statistiques** perdent la liste des parties, partie dans l’onglet Parties&nbsp;; le reste ne change pas.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **les parcours vérifient l’onglet Parties**, où la partie jouée doit paraître et mener à son classement, et les anciennes adresses.",
+      },
+    ],
+  },
+  {
     version: "0.65.0",
     date: "2026-10-30",
     heure: "12:50",
