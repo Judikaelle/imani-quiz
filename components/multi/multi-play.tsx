@@ -1,20 +1,25 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { enregistrerMesStatsAction } from "@/app/actions";
 import {
-  ajouterBotAction,
   avancerRevealAction,
+  changerDeFormatAction,
   choisirAvatarMultiAction,
   lancerPartieAction,
   miserMultiAction,
   modifierReglagesAction,
+  reglerLesBotsAction,
   repondreMultiAction,
   retirerBotAction,
 } from "@/app/multi/actions";
 import { RevealMulti } from "@/components/multi/reveal-multi";
 import { SalonDePartie } from "@/components/multi/salon-de-partie";
+import { tuileDesBots, tuileDuFormat, tuileDuTemps } from "@/components/multi/tuiles-du-salon";
+import { COULEURS_DES_MODES } from "@/components/quiz/portes-de-jeu";
+import { MatieresPicker } from "@/components/quiz/matieres-picker";
 import { useEnvoyer } from "@/components/multi/use-envoyer";
 import { useEffetsDuJeu } from "@/components/quiz/duel-sounds";
 import { MusiqueDuDuel } from "@/components/quiz/musique-du-duel";
@@ -30,7 +35,11 @@ import { useFinDeChargement } from "@/components/ui/attente";
 import { FigureDuJoueur } from "@/components/figure/figure";
 import { playerName } from "@/lib/duel/display";
 import type { EtatDePartie, JoueurVu } from "@/lib/multi/etat";
-import { reglagesDePartieRapide } from "@/lib/multi/reglages-du-salon";
+import { estBot } from "@/lib/multi/bots";
+import { garderReglagesDuMultijoueur } from "@/lib/multi/derniers-reglages";
+import { CRANS } from "@/lib/multi/reglages-du-salon";
+import { libelleDesMatieres } from "@/lib/quiz/matieres";
+import type { ThemeWithCount } from "@/lib/quiz/queries";
 import { MULTI_MAX_JOUEURS } from "@/lib/multi/regles";
 import { setPartieEnCours, statutEnJeu } from "@/lib/nav/partie";
 import { consequenceDuDepart } from "@/lib/multi/regles";
@@ -54,9 +63,12 @@ export function MultiPlay({
   abandonAction,
   onRevealDone,
   lienNouvellePartie = "/multi",
+  themes = [],
 }: {
   partieId: string;
   username: string;
+  /** Les matières qu'on peut choisir au salon ; vide pour une démonstration, et pour une manche de Playoffs. */
+  themes?: ThemeWithCount[];
   /** Affiché juste sous le titre du classement — les Playoffs y montrent l'issue de la manche. */
   resultsBadge?: ReactNode;
   /** Remplace le lien « Nouvelle partie » par défaut — les Playoffs y mènent à la manche suivante. */
@@ -69,6 +81,9 @@ export function MultiPlay({
   lienNouvellePartie?: string;
 }) {
   const [etat, setEtat] = useState<EtatDePartie | null>(null);
+  const router = useRouter();
+  /** Un refus du salon à dire — un format qui ne peut plus changer. */
+  const [refusDuSalon, setRefusDuSalon] = useState<string | null>(null);
   /** Le projecteur quitté pour soi seul : les autres le regardent encore. */
   const [projecteurQuitte, setProjecteurQuitte] = useState(false);
   const statsEnvoyeesRef = useRef(false);
@@ -192,17 +207,67 @@ export function MultiPlay({
   }
 
   if (etat.status === "waiting") {
+    const nomDe = (slug: string) => themes.find((t) => t.slug === slug)?.name;
     return enveloppe(
       <SalonDePartie
-        titre="Salon"
-        teinte="var(--candy-gold)"
-        puces={[`${etat.totalQuestions} questions`, `${etat.timerSeconds} s par question`, `${etat.joueurs.length}/${MULTI_MAX_JOUEURS} joueurs`]}
+        surtitre="Salon"
+        titre="Partie rapide"
+        accroche="De deux à huit, les mêmes questions en même temps."
+        teinte={COULEURS_DES_MODES.multi.teinte}
+        tuiles={[
+          tuileDuFormat("rapide", async (f) => {
+            if (f === "rapide") return;
+            garderReglagesDuMultijoueur({ format: Number(f) });
+            setRefusDuSalon(null);
+            const change = await changerDeFormatAction({ genre: "partie", id: partieId }, Number(f));
+            if ("refus" in change) setRefusDuSalon(change.refus);
+            else router.replace(change.ou);
+          }),
+          {
+            cle: "questions",
+            nom: "Questions",
+            etiquette: "Questions",
+            options: CRANS.questions,
+            valeur: etat.totalQuestions,
+            note: "dans la partie",
+            regler: (v) => {
+              garderReglagesDuMultijoueur({ questions: Number(v) });
+              return modifierReglagesAction(partieId, { count: Number(v) }).then(poll);
+            },
+          },
+          tuileDuTemps(etat.timerSeconds, (v) => {
+            garderReglagesDuMultijoueur({ temps: v });
+            return modifierReglagesAction(partieId, { timerSeconds: v }).then(poll);
+          }),
+          tuileDesBots("multi", etat.joueurs.filter((j) => estBot(j.username)).length, (v) => {
+            garderReglagesDuMultijoueur({ bots: v });
+            return reglerLesBotsAction(partieId, v).then(poll);
+          }),
+        ]}
+        matieres={
+          themes.length > 0
+            ? {
+                resume: libelleDesMatieres(etat.theme, nomDe),
+                editeur: (
+                  <MatieresPicker
+                    themes={themes}
+                    value={etat.theme}
+                    etiquette="Matières"
+                    onChange={(theme) => {
+                      garderReglagesDuMultijoueur({ theme });
+                      void modifierReglagesAction(partieId, { theme }).then(poll);
+                    }}
+                  />
+                ),
+              }
+            : undefined
+        }
+        erreur={refusDuSalon}
         joueurs={etat.joueurs}
         hostUsername={etat.hostUsername}
         username={username}
         code={etat.code}
         plafond={MULTI_MAX_JOUEURS}
-        ajouterBot={() => envoyer(ajouterBotAction(partieId), "ajouter un bot")}
         retirerBot={(bot) => envoyer(retirerBotAction(partieId, bot), "retirer un bot")}
         choisirFigure={(id) => envoyer(choisirAvatarMultiAction(partieId, id), "choisir sa figure")}
         playFx={playFx}
@@ -211,12 +276,6 @@ export function MultiPlay({
           quoi: "la partie",
           teinte: "victoire",
           onLancer: () => envoyer(lancerPartieAction(partieId), "lancer la partie"),
-        }}
-        reglages={{
-          champs: reglagesDePartieRapide({ questions: etat.totalQuestions, temps: etat.timerSeconds }),
-          // Sans `envoyer`, qui avalerait le refus : la fenêtre le dit.
-          enregistrer: (v) =>
-            modifierReglagesAction(partieId, { count: v.questions, timerSeconds: v.temps }).then(poll),
         }}
         tuto
       />,

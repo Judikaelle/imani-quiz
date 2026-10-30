@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { cran, jouerJusquAuProjecteur, partieContreUnBot, rejoindreAuCode, repondreSansAttendre, seConnecter } from "./parcours";
+import { cran, jouerJusquAuProjecteur, ouvrirUnSalon, partieContreUnBot, rejoindreAuCode, repondreSansAttendre, seConnecter } from "./parcours";
 
 /**
  * Une partie à trois, du salon au classement.
@@ -18,13 +18,12 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
   await seConnecter(b, "Tony", "tony");
   await seConnecter(c);
 
-  // L'entrée est au menu Jouer, à côté du duel.
+  // L'entrée est au menu Jouer : Multijoueur ouvre d'emblée un salon, où la
+  // partie se règle — la configuration s'y est fondue le 30 octobre 2026.
   await a.goto("/jouer");
   await a.getByRole("link", { name: /Multijoueur/ }).click();
-  await expect(a.getByRole("heading", { name: "Multijoueur" })).toBeVisible({ timeout: 30_000 });
+  await expect(a.getByRole("heading", { name: /Salon/ })).toBeVisible({ timeout: 30_000 });
   await cran(a, "Questions", "5").click();
-  await a.getByRole("button", { name: "Lancer la partie" }).click();
-  await expect(a.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
 
   // Seul, l'hôte ne peut pas lancer.
   await expect(a.getByRole("button", { name: /deuxième personne/ })).toBeDisabled();
@@ -42,17 +41,18 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
   // moment sous le même hôte, en ouvre : il pouvait atterrir chez lui. Le
   // chemin sans code se vérifie contre une vraie base, dans
   // lib/multi/salle-jeu.test.ts.
-  await b.goto("/multi");
-  await rejoindreAuCode(b, "Code de la partie", code);
-  await expect(b.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+  await rejoindreAuCode(b, code);
+  await expect(b.getByRole("heading", { name: /Salon/ })).toBeVisible({ timeout: 30_000 });
   // Avec le code.
-  await c.goto("/multi");
-  await rejoindreAuCode(c, "Code de la partie", code);
-  await expect(c.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+  await rejoindreAuCode(c, code);
+  await expect(c.getByRole("heading", { name: /Salon/ })).toBeVisible({ timeout: 30_000 });
 
-  // Les invités attendent l'hôte ; ils n'ont pas de bouton pour lancer.
+  // Les invités attendent l'hôte ; ils n'ont pas de bouton pour lancer, et
+  // lisent les réglages sans pouvoir les toucher.
   await expect(b.getByText(/lance la partie quand tout le monde est là/)).toBeVisible();
   await expect(b.getByRole("button", { name: "Lancer la partie" })).toHaveCount(0);
+  await expect(b.getByText(/Réglée par Pierre/)).toBeVisible();
+  await expect(b.getByRole("radiogroup", { name: "Questions" })).toHaveCount(0);
   await expect(a.getByText("3/8 joueurs")).toBeVisible({ timeout: 20_000 });
   await a.getByRole("button", { name: "Lancer la partie" }).click();
 
@@ -168,19 +168,16 @@ test("des bots à la création n'empêchent pas quelqu'un de rejoindre ensuite",
   await seConnecter(hote, "Pierre", "pierre");
   await seConnecter(invite, "Tony", "tony");
 
-  await hote.goto("/multi");
+  await ouvrirUnSalon(hote);
   await cran(hote, "Questions", "5").click();
   await cran(hote, "Bots à la table", "3").click();
-  await hote.getByRole("button", { name: "Lancer la partie" }).click();
 
   // Des bots à table, mais toujours au salon — et de la place pour quatre de plus.
-  await expect(hote.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
-  await expect(hote.getByText("4/8 joueurs")).toBeVisible();
+  await expect(hote.getByText("4/8 joueurs")).toBeVisible({ timeout: 20_000 });
 
   const code = (await hote.locator(".duel-wobble").textContent())?.trim() ?? "";
-  await invite.goto("/multi");
-  await rejoindreAuCode(invite, "Code de la partie", code);
-  await expect(invite.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+  await rejoindreAuCode(invite, code);
+  await expect(invite.getByRole("heading", { name: /Salon/ })).toBeVisible({ timeout: 30_000 });
   await expect(hote.getByText("5/8 joueurs")).toBeVisible({ timeout: 20_000 });
   await expect(hote.getByText("Tony")).toBeVisible();
 
@@ -209,7 +206,7 @@ test("sept bots à la création, lancée depuis le salon : le projecteur à huit
   // laissait la partie se jouer sur son défaut de dix questions.
   const QUESTIONS = 5;
   await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/multi");
+  await ouvrirUnSalon(page);
   await cran(page, "Questions", String(QUESTIONS)).click();
   // Dix secondes plutôt que quinze : ce parcours passe l'essentiel de son
   // temps à attendre le plus lent des bots, dont l'heure de réponse est tirée
@@ -218,11 +215,9 @@ test("sept bots à la création, lancée depuis le salon : le projecteur à huit
   // l'attente, pas la marge. Le libellé porte l'unité : « 10 s », pas « 10 ».
   await cran(page, "Temps par question", "10 s").click();
   await cran(page, "Bots à la table", "7").click();
-  await page.getByRole("button", { name: "Lancer la partie" }).click();
 
   // La table est pleine, mais rien ne commence sans l'hôte.
-  await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByText("8/8 joueurs")).toBeVisible();
+  await expect(page.getByText("8/8 joueurs")).toBeVisible({ timeout: 20_000 });
 
   // Le classement et le récapitulatif arrivent trois secondes en retard, et
   // c'est voulu : ils sont demandés une fois la partie finie, et une réponse
@@ -264,24 +259,22 @@ test("sept bots à la création, lancée depuis le salon : le projecteur à huit
  * lib/multi/salle.ts, creerPartie. Le salon garde donc son propre bouton du
  * même nom pour lancer une fois la table prête.
  */
-test("sans bot, le salon attend — et garde ses boutons pour compléter la table", async ({ page }) => {
+test("sans bot, le salon attend — et sa tuile des bots complète la table", async ({ page }) => {
   test.setTimeout(120_000);
   await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/multi");
+  await ouvrirUnSalon(page);
   await cran(page, "Questions", "5").click();
-  await page.getByRole("button", { name: "Lancer la partie" }).click();
-  await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText("1/8 joueurs")).toBeVisible();
+  await expect(page.getByRole("button", { name: /deuxième personne/ })).toBeDisabled();
 
-  // On complète la table, un bot après l'autre.
-  for (let i = 0; i < 7; i++) await page.getByRole("button", { name: /Ajouter un bot/ }).click();
+  // La table complétée d'un geste : la tuile des bots.
+  await cran(page, "Bots à la table", "7").click();
   await expect(page.getByText("8/8 joueurs")).toBeVisible({ timeout: 20_000 });
-  await expect(page.getByRole("button", { name: /Ajouter un bot/ })).toHaveCount(0);
 
-  // Un bot de moins, puis un de plus.
+  // Un bot de moins par sa croix, puis la tuile en remet un.
   await page.getByRole("button", { name: "Retirer 👾 Rouille" }).click();
   await expect(page.getByText("7/8 joueurs")).toBeVisible({ timeout: 20_000 });
-  await page.getByRole("button", { name: /Ajouter un bot/ }).click();
+  await cran(page, "Bots à la table", "7").click();
   await expect(page.getByText("8/8 joueurs")).toBeVisible({ timeout: 20_000 });
 
   // Le bouton du salon, cette fois — la table est prête, à l'hôte de lancer.
@@ -312,11 +305,10 @@ test("sans bot, le salon attend — et garde ses boutons pour compléter la tabl
 test("la certitude verrouille la question sans attendre le serveur", async ({ page }) => {
   test.setTimeout(120_000);
   await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/multi");
+  await ouvrirUnSalon(page);
   await cran(page, "Questions", "5").click();
   await cran(page, "Bots à la table", "3").click();
-  await page.getByRole("button", { name: "Lancer la partie" }).click();
-  await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("4/8 joueurs")).toBeVisible({ timeout: 20_000 });
   await page.getByRole("button", { name: "Lancer la partie" }).click();
 
   const proposition = page.getByTestId("proposition").first();
@@ -331,30 +323,33 @@ test("la certitude verrouille la question sans attendre le serveur", async ({ pa
 });
 
 /**
- * Le format vit dans la configuration de la partie, plus dans un mode à part.
+ * Le format se change au salon : une partie rapide devient des Playoffs.
  *
- * Les Playoffs à plusieurs avaient leur propre écran, atteint par un lien en
- * bas de celui-ci. C'est une variante du Multijoueur, pas un mode : elle
- * prend donc sa place en tête des réglages, entre « partie rapide » et les
- * trois BO. Le choix commande tout l'écran — le libellé des questions, le
- * programme des thèmes, le bouton, et jusqu'au code qu'on tape pour
- * rejoindre — puis décide de la porte : `creerPartieAction` ou
- * `creerPartieMatchAction`, deux salons qui restent distincts.
+ * Les Playoffs sont une variante du Multijoueur, pas un mode : leur format
+ * vit en tête des réglages, entre « partie rapide » et les trois BO. Depuis
+ * que la configuration s'est fondue dans le salon (30 octobre 2026), changer
+ * de format ouvre l'autre salon — deux tables distinctes en base — avec les
+ * mêmes réglages et les mêmes bots, sous un autre code.
  */
-test("le format choisi sur l'écran Multijoueur décide de la partie créée", async ({ page }) => {
+test("le format se change au salon : la partie rapide devient des Playoffs", async ({ page }) => {
   test.setTimeout(120_000);
   await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/multi");
+  await ouvrirUnSalon(page);
 
-  // Par défaut, la partie rapide : l'écran ne s'ouvre pas sur des Playoffs.
-  await expect(page.getByRole("button", { name: "Lancer la partie" })).toBeVisible({ timeout: 30_000 });
+  // Par défaut, la partie rapide : le salon ne s'ouvre pas sur des Playoffs.
+  await expect(page).toHaveURL(/\/multi\/[0-9a-f-]{36}$/);
+  await cran(page, "Bots à la table", "1").click();
+  await expect(page.getByText("2/8 joueurs")).toBeVisible({ timeout: 20_000 });
+  const codeRapide = (await page.locator(".duel-wobble").textContent())?.trim();
 
   await cran(page, "Format", "BO3").click();
-  await cran(page, "Questions par manche", "3").click();
-  await page.getByRole("button", { name: "Lancer les Playoffs" }).click();
-
   await expect(page).toHaveURL(/\/multi\/match\/[^/]+$/, { timeout: 30_000 });
   await expect(page.getByRole("heading", { name: "Salon des Playoffs" })).toBeVisible({ timeout: 30_000 });
+  // Le bot a suivi ; le code, lui, a changé avec la table.
+  await expect(page.getByText("2/8 joueurs")).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator(".duel-wobble")).not.toHaveText(codeRapide ?? "");
+  await cran(page, "Questions par manche", "3").click();
+  await expect(page.getByRole("button", { name: "Lancer les Playoffs" })).toBeEnabled();
 });
 
 test("le tuto des points passe au-dessus de la barre système", async ({ page }) => {
@@ -363,10 +358,7 @@ test("le tuto des points passe au-dessus de la barre système", async ({ page })
   // cliquables : un clic sur Menu quittait l'écran, la fenêtre encore ouverte.
   test.setTimeout(90_000);
   await seConnecter(page);
-  await page.goto("/multi");
-  await cran(page, "Questions", "5").click();
-  await page.getByRole("button", { name: "Lancer la partie" }).click();
-  await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+  await ouvrirUnSalon(page);
 
   await page.getByRole("button", { name: /Comment on marque des points/ }).click();
   await expect(page.getByRole("dialog", { name: "Le barème" })).toBeVisible();
@@ -384,19 +376,19 @@ test("le tuto des points passe au-dessus de la barre système", async ({ page })
 });
 
 /**
- * L'hôte retouche les réglages au salon, et tout le monde le voit.
+ * L'hôte règle la partie à même les tuiles du salon, et le réglage tient.
  *
  * Changer d'avis sur le nombre de questions ou le temps demandait de fermer le
- * salon et d'en recréer un sous un autre code. Depuis le 14 octobre 2026,
- * « Modifier » ouvre les mêmes crans qu'à la création ; les puces suivent.
- * Et le salon n'a plus de « Quitter le salon » : on part par le menu de pause
- * ou la barre système.
+ * salon et d'en recréer un sous un autre code ; puis une fenêtre « Modifier »
+ * (14 octobre 2026). Depuis le 30 octobre, la configuration s'est fondue dans
+ * le salon : chaque cran part aussitôt, et se relit au retour. Le salon n'a
+ * toujours pas de « Quitter le salon » : on part par le menu de pause ou la
+ * barre système.
  */
-test("l'hôte retouche les réglages au salon, et les puces suivent", async ({ page }) => {
+test("l'hôte règle la partie à même les tuiles du salon, et le réglage tient", async ({ page }) => {
   test.setTimeout(90_000);
   await seConnecter(page);
   await partieContreUnBot(page, { lancer: false });
-  await expect(page.getByText("5 questions", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Quitter le salon" })).toHaveCount(0);
 
   // Le menu de pause, ouvert au salon, ne parle plus d'un chrono qui tourne.
@@ -407,14 +399,14 @@ test("l'hôte retouche les réglages au salon, et les puces suivent", async ({ p
   await page.keyboard.press("Escape");
   await expect(pause).toHaveCount(0);
 
-  await page.getByRole("button", { name: "Modifier les réglages" }).click();
-  const fenetre = page.getByRole("dialog", { name: "Réglages" });
   await cran(page, "Questions", "10").click();
   await cran(page, "Temps par question", "20 s").click();
-  await fenetre.getByRole("button", { name: "Enregistrer" }).click();
-  await expect(fenetre).toHaveCount(0);
-  await expect(page.getByText("10 questions", { exact: true })).toBeVisible({ timeout: 20_000 });
-  await expect(page.getByText("20 s par question", { exact: true })).toBeVisible();
+  // Écrit, et non seulement affiché : la page rechargée relit la partie.
+  await expect(page.getByRole("radiogroup", { name: "Temps par question" }).getByRole("radio", { checked: true })).toHaveText("20 s");
+  await page.waitForTimeout(1_500);
+  await page.reload();
+  await expect(page.getByRole("radiogroup", { name: "Questions" }).getByRole("radio", { checked: true })).toHaveText("10", { timeout: 30_000 });
+  await expect(page.getByRole("radiogroup", { name: "Temps par question" }).getByRole("radio", { checked: true })).toHaveText("20 s");
 });
 
 /**

@@ -5,7 +5,6 @@ import { getSessionUsername } from "@/lib/auth/session";
 import { adresseDe } from "@/lib/securite/limites";
 import { refusDeCreation } from "@/lib/securite/quota";
 import {
-  ajouterBotMatch,
   choisirAvatarMatch,
   creerPartieMatch,
   type CreerPartieMatchOptions,
@@ -13,11 +12,10 @@ import {
   lancerPartieMatch,
   modifierReglagesMatch,
   quitterPartieMatch,
-  rejoindreDernierPartieMatch,
+  reglerLesBotsMatch,
   type ReglagesDuMatch,
   retirerBotMatch,
 } from "@/lib/multi/match";
-import { rejoindreAuCode, type Rejoint, versLeMatch } from "@/lib/multi/rejoindre";
 
 async function requireUsername(): Promise<string> {
   const username = await getSessionUsername();
@@ -33,15 +31,6 @@ export async function creerPartieMatchAction(options: CreerPartieMatchOptions) {
   return creerPartieMatch(username, options);
 }
 
-/**
- * Avec un code, cette table-là, quel que soit son mode (lib/multi/rejoindre.ts) ;
- * sans, le dernier salon de Playoffs qui attend.
- */
-export async function rejoindrePartieMatchAction(code: string): Promise<Rejoint> {
-  const username = await requireUsername();
-  return code.trim() ? rejoindreAuCode(code, username) : versLeMatch(await rejoindreDernierPartieMatch(username));
-}
-
 export async function choisirAvatarMatchAction(matchId: string, avatarId: string) {
   await choisirAvatarMatch(matchId, await requireUsername(), avatarId);
 }
@@ -54,8 +43,9 @@ export async function quitterPartieMatchAction(matchId: string) {
   await quitterPartieMatch(matchId, await requireUsername());
 }
 
-export async function ajouterBotMatchAction(matchId: string) {
-  await ajouterBotMatch(matchId, await requireUsername());
+/** La tuile « Bots » du salon des Playoffs — voir reglerLesBotsMatch. */
+export async function reglerLesBotsMatchAction(matchId: string, nombre: number) {
+  await reglerLesBotsMatch(matchId, await requireUsername(), nombre);
 }
 
 export async function retirerBotMatchAction(matchId: string, bot: string) {

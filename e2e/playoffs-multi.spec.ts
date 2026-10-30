@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { cran, rejoindreAuCode, repondreSansAttendre, seConnecter } from "./parcours";
+import { cran, ouvrirUnSalon, rejoindreAuCode, repondreSansAttendre, seConnecter } from "./parcours";
 
 /**
  * Un BO3 à plusieurs, du salon au résumé du match — et l'abandon qui exclut
@@ -16,18 +16,16 @@ test("un BO3 à trois — deux joueurs et un bot — du salon au résumé, et l'
   await seConnecter(hote, "Pierre", "pierre");
   await seConnecter(invite, "Tony", "tony");
 
-  await hote.goto("/multi/match");
+  await ouvrirUnSalon(hote, "/multi/match");
+  await expect(hote.getByRole("heading", { name: "Salon des Playoffs" })).toBeVisible();
   await cran(hote, "Questions par manche", "3").click();
   await cran(hote, "Bots à la table", "1").click();
-  await hote.getByRole("button", { name: "Lancer les Playoffs" }).click();
 
   // Des bots à table, mais toujours en salon — comme la partie rapide.
-  await expect(hote.getByRole("heading", { name: "Salon des Playoffs" })).toBeVisible({ timeout: 30_000 });
-  await expect(hote.getByText("2/8 joueurs")).toBeVisible();
+  await expect(hote.getByText("2/8 joueurs")).toBeVisible({ timeout: 20_000 });
 
   const code = (await hote.locator(".duel-wobble").textContent())?.trim() ?? "";
-  await invite.goto("/multi/match");
-  await rejoindreAuCode(invite, "Code des Playoffs", code);
+  await rejoindreAuCode(invite, code);
   await expect(invite.getByRole("heading", { name: "Salon des Playoffs" })).toBeVisible({ timeout: 30_000 });
   await expect(hote.getByText("3/8 joueurs")).toBeVisible({ timeout: 20_000 });
 
@@ -101,32 +99,32 @@ test("un BO3 à trois — deux joueurs et un bot — du salon au résumé, et l'
 });
 
 /**
- * Un code se rejoint depuis n'importe quel écran, et le lien d'invitation y
- * mène tout seul.
+ * Un code se rejoint quel que soit le mode, et le lien d'invitation y mène
+ * tout seul.
  *
  * Le code n'était cherché que dans la table de l'écran qui le recevait : celui
  * d'un match de Playoffs, tapé depuis la Battle Royale, répondait
- * « introuvable » — Pierre, le 30 octobre 2026. Le lien d'invitation est né le
- * même jour : la carte du code le copie, et /rejoindre/<code> assied à la table.
+ * « introuvable » — Pierre, le 30 octobre 2026. Le soir même, les écrans de
+ * configuration se fondaient dans le salon, et le champ montait dans Jouer :
+ * un seul pour tous les codes. Le lien d'invitation est né le même jour : la
+ * carte du code le copie, et /rejoindre/<code> assied à la table.
  */
-test("un code de Playoffs se rejoint depuis la royale, et par son lien d'invitation", async ({ browser }) => {
+test("un code de Playoffs se rejoint depuis Jouer, et par son lien d'invitation", async ({ browser }) => {
   test.setTimeout(120_000);
   const contextes = await Promise.all([browser.newContext(), browser.newContext(), browser.newContext()]);
-  const [hote, parLaRoyale, parLeLien] = await Promise.all(contextes.map((ctx) => ctx.newPage()));
+  const [hote, parLeCode, parLeLien] = await Promise.all(contextes.map((ctx) => ctx.newPage()));
   await seConnecter(hote, "Pierre", "pierre");
-  await seConnecter(parLaRoyale, "Tony", "tony");
+  await seConnecter(parLeCode, "Tony", "tony");
   await seConnecter(parLeLien);
 
-  await hote.goto("/multi/match");
-  await hote.getByRole("button", { name: "Lancer les Playoffs" }).click();
-  await expect(hote.getByRole("heading", { name: "Salon des Playoffs" })).toBeVisible({ timeout: 30_000 });
+  await ouvrirUnSalon(hote, "/multi/match");
+  await expect(hote.getByRole("heading", { name: "Salon des Playoffs" })).toBeVisible();
   const code = (await hote.locator(".duel-wobble").textContent())?.trim() ?? "";
   const salon = hote.url();
 
-  await parLaRoyale.goto("/royale");
-  await rejoindreAuCode(parLaRoyale, "Code de la royale", code);
-  await expect(parLaRoyale.getByRole("heading", { name: "Salon des Playoffs" })).toBeVisible({ timeout: 30_000 });
-  expect(parLaRoyale.url()).toBe(salon);
+  await rejoindreAuCode(parLeCode, code);
+  await expect(parLeCode.getByRole("heading", { name: "Salon des Playoffs" })).toBeVisible({ timeout: 30_000 });
+  expect(parLeCode.url()).toBe(salon);
 
   await parLeLien.goto(`/rejoindre/${code}`);
   await expect(parLeLien.getByRole("heading", { name: "Salon des Playoffs" })).toBeVisible({ timeout: 30_000 });

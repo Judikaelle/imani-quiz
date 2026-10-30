@@ -18,8 +18,8 @@ describe("qui ouvre une salle, et sur quel écran", () => {
   it("renvoie qui n'en fait pas partie vers l'écran du mode, plutôt que de le laisser attendre", () => {
     // Sans garde, le sondage refusait (403) un compte étranger à la salle, et
     // l'écran tournait pour toujours, bandeau hors ligne compris.
-    assert.equal(redirectionDeSalle(null, "multi", "abc"), "/multi");
-    assert.equal(redirectionDeSalle(null, "royale", "abc"), "/royale");
+    assert.equal(redirectionDeSalle(null, "multi", "abc"), "/jouer");
+    assert.equal(redirectionDeSalle(null, "royale", "abc"), "/jouer");
   });
 
   it("renvoie une partie classique ouverte par l'écran de la royale vers le sien", () => {
