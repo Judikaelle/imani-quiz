@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, type ReactNode, useEffect, useId, useRef, useState } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 /**
  * Les écrans de configuration en affiche — la maquette C, retenue par Pierre
@@ -32,10 +32,16 @@ export function Affiche({
   titre,
   accroche,
   teinte,
+  compacte = false,
   children,
 }: {
   /** Le mode, quand le titre est sa variante — « Multijoueur » au-dessus de « Playoffs ». */
   surtitre?: string;
+  /**
+   * Plus basse : le salon, qui porte sous elle les réglages, la table et le
+   * départ, et doit tenir dans l'écran.
+   */
+  compacte?: boolean;
   titre: string;
   accroche: string;
   /** La couleur du mode : le titre, le fond et le cadre de la bannière. */
@@ -44,7 +50,7 @@ export function Affiche({
   children: ReactNode;
 }) {
   return (
-    <section className="affiche" style={{ "--affiche": teinte } as CSSProperties}>
+    <section className={compacte ? "affiche affiche--compacte" : "affiche"} style={{ "--affiche": teinte } as CSSProperties}>
       <div className="affiche__titre">
         {/* Un seul titre pour l'écran, mode et variante ensemble : « Multijoueur »
             reste le nom de l'écran, et la variante dit ce que la porte lance. */}
@@ -140,72 +146,6 @@ export function Tuile({
       )}
       <div className="w-full">{children}</div>
       {note && <p className="text-xs font-bold text-muted-foreground">{note}</p>}
-    </div>
-  );
-}
-
-/**
- * « J'ai un code » : rejoindre, rangé derrière un bouton.
- *
- * On vient bien plus souvent ouvrir une partie qu'en rejoindre une, et le
- * panneau tenait le bas de l'écran pour le cas rare. Ouvert, il donne le curseur
- * à son champ : on a le code en tête, on le tape.
- *
- * Il s'ouvre PAR-DESSUS les réglages, sous son bouton : inséré dans la page,
- * il la poussait sous la ligne de flottaison, qu'elle ne doit plus passer.
- * Un clic à côté ou Échap le referme, comme le choix des matières.
- */
-export function JaiUnCode({ children }: { children: ReactNode }) {
-  const [ouvert, setOuvert] = useState(false);
-  const boite = useRef<HTMLDivElement>(null);
-  const panneau = useRef<HTMLDivElement>(null);
-  const declencheur = useRef<HTMLButtonElement>(null);
-  const id = useId();
-
-  useEffect(() => {
-    if (!ouvert) return;
-    panneau.current?.querySelector("input")?.focus();
-    const dehors = (e: PointerEvent) => {
-      if (!boite.current?.contains(e.target as Node)) setOuvert(false);
-    };
-    const echap = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      // À la capture, et on arrête là : sans cela le menu de pause, qui écoute
-      // Échap sur la fenêtre, s'ouvrirait par-dessus.
-      e.stopPropagation();
-      setOuvert(false);
-      declencheur.current?.focus();
-    };
-    document.addEventListener("pointerdown", dehors);
-    document.addEventListener("keydown", echap, true);
-    return () => {
-      document.removeEventListener("pointerdown", dehors);
-      document.removeEventListener("keydown", echap, true);
-    };
-  }, [ouvert]);
-
-  return (
-    <div ref={boite} className="relative">
-      <button
-        ref={declencheur}
-        type="button"
-        aria-expanded={ouvert}
-        aria-controls={id}
-        onClick={() => setOuvert((o) => !o)}
-        className="candy-btn flex items-center gap-2 px-5 py-2.5 text-sm"
-        style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)", color: "#06232c" }}
-      >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <circle cx="8" cy="15" r="4" />
-          <path d="M11 12l9-9M17 6l3 3" />
-        </svg>
-        J&apos;ai un code
-      </button>
-      {ouvert && (
-        <div id={id} ref={panneau} className="ui-arrivee absolute right-0 top-[calc(100%+0.6rem)] z-30 w-[min(30rem,calc(100vw-2rem))] shadow-xl">
-          {children}
-        </div>
-      )}
     </div>
   );
 }

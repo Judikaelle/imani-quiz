@@ -1,10 +1,8 @@
 import { ViewTransition } from "react";
 import { ListeDuMenu, MODES_DE_JEU } from "@/components/menu/liste-du-menu";
+import { RejoindreUneTable } from "@/components/menu/rejoindre-une-table";
 import { getSessionUsername } from "@/lib/auth/session";
 import { navTransition } from "@/lib/nav/transition";
-
-/** Le compte s'écrit d'après la liste : « Deux modes » restait affiché au-dessus de trois tuiles. */
-const NOMBRE_EN_LETTRES: Record<number, string> = { 2: "Deux", 3: "Trois", 4: "Quatre", 5: "Cinq", 6: "Six" };
 
 /**
  * Le choix du mode de jeu.
@@ -35,22 +33,12 @@ export default async function JouerPage() {
           <ListeDuMenu entrees={MODES_DE_JEU} etiquette="Modes de jeu" />
         </div>
 
-        {/* Le même paquet de cartes que le menu, incliné dans l'autre sens :
-            on est un cran plus loin, pas ailleurs. */}
-        <div className="hidden items-center justify-center lg:flex" aria-hidden="true">
-          <div className="relative h-[26rem] w-[19rem] -rotate-6">
-            <div className="candy-card absolute inset-0 rotate-[9deg]" style={{ background: "color-mix(in srgb, var(--candy-p1) 12%, var(--card))" }} />
-            <div className="candy-card absolute inset-0 rotate-[4deg]" style={{ background: "color-mix(in srgb, var(--candy-p1) 20%, var(--card))" }} />
-            <div
-              className="candy-card absolute inset-0 flex flex-col items-center justify-center gap-5"
-              style={{ background: "color-mix(in srgb, var(--candy-p1) 28%, var(--card))" }}
-            >
-              <span className="candy-joker text-[7rem] leading-none">🎲</span>
-              <span className="candy-title text-4xl" style={{ color: "var(--candy-p2)" }}>
-                {NOMBRE_EN_LETTRES[MODES_DE_JEU.length] ?? MODES_DE_JEU.length} modes
-              </span>
-            </div>
-          </div>
+        {/* Rejoindre, là où vivait le paquet de cartes : le code se tape avant
+            de choisir un mode — on ne sait pas toujours à quoi l'on est
+            invité. Il était sur chaque écran de configuration, fondus dans le
+            salon le 30 octobre 2026. */}
+        <div className="flex items-center justify-center">
+          <RejoindreUneTable />
         </div>
       </div>
     </ViewTransition>

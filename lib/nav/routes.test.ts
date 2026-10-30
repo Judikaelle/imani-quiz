@@ -23,8 +23,8 @@ test("parentOf : un mode de jeu remonte à Jouer, pas au menu", () => {
 });
 
 test("parentOf : une salle remonte à son écran de création, pas au menu", () => {
-  assert.deepEqual(parentOf("/multi/AB12CD"), { href: "/multi", label: "Multijoueur" });
-  assert.deepEqual(parentOf("/multi/match/AB12CD"), { href: "/multi/match", label: "Playoffs à plusieurs" });
+  assert.deepEqual(parentOf("/multi/AB12CD"), { href: "/jouer", label: "Jouer" });
+  assert.deepEqual(parentOf("/multi/match/AB12CD"), { href: "/jouer", label: "Jouer" });
 });
 
 test("isInGame : seules les salles comptent comme une partie en cours", () => {
@@ -90,7 +90,7 @@ test("boutonsDeNavigation : le menu reste pendant une partie, le retour non", ()
   // La partie terminée, tout revient : le classement a la même adresse que
   // la question précédente.
   const apres = boutonsDeNavigation("/multi/AB12CD", false);
-  assert.deepEqual(apres?.retour, { href: "/multi", label: "Multijoueur" });
+  assert.deepEqual(apres?.retour, { href: "/jouer", label: "Jouer" });
   assert.equal(apres?.menu, true);
 });
 
@@ -103,7 +103,7 @@ test("boutonsDeNavigation : le menu partout, le retour au deuxième cran", () =>
 
   const salle = boutonsDeNavigation("/multi/match/AB12CD", false);
   assert.equal(salle?.menu, true);
-  assert.deepEqual(salle?.retour, { href: "/multi/match", label: "Playoffs à plusieurs" });
+  assert.deepEqual(salle?.retour, { href: "/jouer", label: "Jouer" });
 });
 
 test("boutonsDeNavigation : le menu s'affiche jusque sur le menu", () => {
@@ -120,7 +120,7 @@ test("boutonsDeNavigation : le menu s'affiche jusque sur le menu", () => {
 
 test("la partie à plusieurs : sa salle remonte à son écran, et la quitter se confirme", () => {
   assert.deepEqual(parentOf("/multi"), { href: "/jouer", label: "Jouer" });
-  assert.deepEqual(parentOf("/multi/abc-123"), { href: "/multi", label: "Multijoueur" });
+  assert.deepEqual(parentOf("/multi/abc-123"), { href: "/jouer", label: "Jouer" });
   assert.equal(isInGame("/multi/abc-123"), true);
   assert.equal(isInGame("/multi"), false);
   assert.deepEqual(abandonTargetOf("/multi/abc-123"), { kind: "multi", id: "abc-123" });
@@ -140,7 +140,7 @@ test("le Battle Royale : sa salle remonte à son écran, et la quitter se confir
   // Une royale est une partie : elle se quitte par le même geste que le
   // Multijoueur, quitterPartieAction.
   assert.deepEqual(abandonTargetOf("/royale/abc-123"), { kind: "multi", id: "abc-123" });
-  assert.deepEqual(parentOf("/royale/abc-123"), { href: "/royale", label: "Battle Royale" });
+  assert.deepEqual(parentOf("/royale/abc-123"), { href: "/jouer", label: "Jouer" });
   assert.equal(titleOf("/royale/abc-123"), "Partie de Battle Royale");
 
   // Son écran de configuration n'est pas une salle, et vit sous Jouer.
@@ -150,22 +150,22 @@ test("le Battle Royale : sa salle remonte à son écran, et la quitter se confir
   assert.equal(titleOf("/royale"), "Battle Royale");
 
   // Pendant la partie, pas de retour d'un clic distrait ; le classement
-  // affiché, il ramène à l'écran de la royale.
+  // affiché, il ramène à Jouer : /royale ouvre un salon (30 octobre 2026).
   assert.equal(boutonsDeNavigation("/royale/abc-123", true)?.retour, null);
-  assert.deepEqual(boutonsDeNavigation("/royale/abc-123", false)?.retour, { href: "/royale", label: "Battle Royale" });
+  assert.deepEqual(boutonsDeNavigation("/royale/abc-123", false)?.retour, { href: "/jouer", label: "Jouer" });
 });
 
 test("les Playoffs à plusieurs : /multi/match n'est pas une salle, sa salle si", () => {
   // /multi/match a la forme d'une salle de partie rapide (/multi/<id>) sans
-  // en être une : c'est l'écran de création des Playoffs.
+  // en être une : c'est l'adresse qui ouvre un salon de Playoffs.
   assert.equal(isInGame("/multi/match"), false);
   assert.equal(abandonTargetOf("/multi/match"), null);
-  assert.deepEqual(parentOf("/multi/match"), { href: "/multi", label: "Multijoueur" });
+  assert.deepEqual(parentOf("/multi/match"), { href: "/jouer", label: "Jouer" });
   assert.equal(titleOf("/multi/match"), "Playoffs à plusieurs");
 
   // Sa salle, elle, une fois le match créé.
   assert.equal(isInGame("/multi/match/abc-123"), true);
   assert.deepEqual(abandonTargetOf("/multi/match/abc-123"), { kind: "multi-match", id: "abc-123" });
-  assert.deepEqual(parentOf("/multi/match/abc-123"), { href: "/multi/match", label: "Playoffs à plusieurs" });
+  assert.deepEqual(parentOf("/multi/match/abc-123"), { href: "/jouer", label: "Jouer" });
   assert.equal(titleOf("/multi/match/abc-123"), "Salon des Playoffs à plusieurs");
 });
