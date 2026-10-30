@@ -113,3 +113,44 @@ export function placesDansLesMarges(
     };
   });
 }
+
+/**
+ * Les stickers de la planche, en paquets : les mêmes ensemble.
+ *
+ * Trois « Envers et contre tous » prenaient trois places dans les marges, et
+ * poussaient les autres dehors — Pierre, le 30 octobre 2026 : « que les mêmes
+ * stickers se stack au même endroit afin de ne pas encombrer ». Un sticker
+ * est le même qu'un autre quand il porte le même titre, quelle que soit sa
+ * rareté.
+ *
+ * Un paquet se range à la place du premier de ses stickers — un nouveau venu
+ * vient s'y poser sans que rien ne bouge —, et c'est le dernier arrivé qui
+ * est dessus. Les paquets sont dans l'ordre de leur premier sticker : celui
+ * que `placesDansLesMarges` attend, du plus ancien au plus récent.
+ */
+export interface Paquet<S> {
+  /** Le titre commun. */
+  cle: string;
+  /** Du plus ancien au plus récent : le dernier est dessus. */
+  membres: S[];
+}
+
+export function paquetsDe<S extends { libelle: string }>(stickers: readonly S[]): Paquet<S>[] {
+  const paquets = new Map<string, Paquet<S>>();
+  for (const s of stickers) {
+    const paquet = paquets.get(s.libelle);
+    if (paquet) paquet.membres.push(s);
+    else paquets.set(s.libelle, { cle: s.libelle, membres: [s] });
+  }
+  return [...paquets.values()];
+}
+
+/**
+ * Ce que les marges placent pour un paquet : la taille de celui du dessus,
+ * le côté d'où est parti le premier, et une inclinaison qui ne change pas
+ * quand un autre vient s'y poser.
+ */
+export function representantDe<S extends { largeur: number; hauteur: number; centre: { x: number } }>(paquet: Paquet<S>) {
+  const dessus = paquet.membres[paquet.membres.length - 1];
+  return { id: paquet.cle, largeur: dessus.largeur, hauteur: dessus.hauteur, centre: paquet.membres[0].centre };
+}

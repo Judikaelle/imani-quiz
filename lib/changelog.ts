@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.67.1",
+    date: "2026-10-30",
+    heure: "18:34",
+    pousseur: "Pierre",
+    title: "Les mêmes autocollants en paquet",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Les mêmes autocollants se posent en paquet**, à une seule place dans les marges&nbsp;: trois «&nbsp;Envers et contre tous&nbsp;» n’en prennent plus trois. Le dernier arrivé est dessus, deux autres dépassent dessous, et un compteur dit combien il y en a&nbsp;; décoller celui du dessus découvre le suivant. À huit, une partie de dix questions tient en cinq paquets.",
+      },
+    ],
+  },
+  {
     version: "0.67.0",
     date: "2026-10-30",
     heure: "18:05",
