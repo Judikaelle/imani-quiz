@@ -1,9 +1,17 @@
 /**
  * La rareté d'un sticker, tirée comme une carte à collectionner.
  *
- * La plupart des stickers sortent communs ; quelques-uns sortent brillants —
- * foil, holographique — et de loin en loin, un légendaire doré. C'est le petit
- * frisson d'un booster qu'on ouvre, posé sur les annonces du projecteur.
+ * La plupart des stickers sortent en bronze ; quelques-uns en argent ou en
+ * or, et de loin en loin un shiny, irisé. C'est le petit frisson d'un booster
+ * qu'on ouvre, posé sur les annonces du projecteur — et, depuis le
+ * 30 octobre 2026, ce qui remplit l'album (lib/album/).
+ *
+ * LES NOMS ONT CHANGÉ, PAS LES IDENTIFIANTS. Commune, foil, holographique et
+ * légendaire sont devenus bronze, argent, or et shiny (Pierre, le
+ * 30 octobre 2026 : une échelle que tout le monde lit, là où « foil » et
+ * « holo » étaient du jargon de cartes). Les identifiants restent ceux
+ * d'avant : ils sont écrits dans les réglages du Banc et dans les classes de
+ * la feuille de style, et les renommer n'aurait rien changé à l'écran.
  *
  * Le tirage n'est pas `Math.random()` : les deux joueurs regardent le même
  * projecteur sur deux écrans, et un sticker légendaire chez l'un et commun
@@ -28,10 +36,10 @@ export interface DefinitionDeRarete {
 
 /** De la plus rare à la plus courante : le tirage les parcourt dans cet ordre. */
 export const RARETES: readonly DefinitionDeRarete[] = [
-  { id: "legendaire", nom: "légendaire", chance: 0.03, marque: "★" },
-  { id: "holo", nom: "holographique", chance: 0.1, marque: "◆◆" },
-  { id: "foil", nom: "foil", chance: 0.17, marque: "◆" },
-  { id: "commune", nom: "commune", chance: 0.7, marque: "" },
+  { id: "legendaire", nom: "shiny", chance: 0.03, marque: "★" },
+  { id: "holo", nom: "or", chance: 0.1, marque: "◆◆" },
+  { id: "foil", nom: "argent", chance: 0.17, marque: "◆" },
+  { id: "commune", nom: "bronze", chance: 0.7, marque: "" },
 ];
 
 const IDS = new Set<string>(RARETES.map((r) => r.id));

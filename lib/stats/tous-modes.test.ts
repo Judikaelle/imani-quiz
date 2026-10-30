@@ -7,6 +7,7 @@ import { getDuelCalibration, listDuelMistakes } from "@/lib/duel/history";
 import { lireRetenues } from "@/lib/solo/retenues";
 import { seedThemes, useTestDb } from "@/lib/test-support/db";
 import { poserMatch, poserPartie } from "@/lib/test-support/parties";
+import { lireAutocollantsGagnes } from "@/lib/album/lire";
 import { reponsesDe } from "./reponses";
 import { listerLePalmares, listerResultats, palmaresDe, type Resultat } from "./resultats";
 
@@ -218,5 +219,33 @@ describe("le palmarès", () => {
     const p = palmaresDe([r("victoire", 0), r("victoire", 1), r("nul", 2), r("defaite", 3), r("victoire", 4)]);
     assert.deepEqual([p.victoires, p.defaites, p.nuls, p.meilleureSerie], [3, 1, 1, 2]);
     assert.deepEqual(p.parTheme, [{ theme: "culture-generale", victoires: 3, defaites: 1, nuls: 1 }]);
+  });
+});
+
+describe("l'album", () => {
+  it("rejoue chaque partie finie pour y trouver les autocollants qu'elle a donnés", async () => {
+    // Trois à table, une seule bonne réponse : « Envers et contre tous » —
+    // et les deux autres, sur la même erreur, font un troupeau.
+    const moi = "lecteur-10";
+    await partieJouee({
+      joueurs: [{ username: moi }, { username: "autre-10" }, { username: "autre-11" }],
+      questionIds: [Q(5)],
+      reponses: [
+        { username: moi, questionId: Q(5), correct: true },
+        { username: "autre-10", questionId: Q(5), correct: false },
+        { username: "autre-11", questionId: Q(5), correct: false },
+      ],
+    });
+    // Une royale n'a pas de projecteur : elle ne donne rien.
+    await partieJouee({ mode: "royale", joueurs: [{ username: moi }, { username: "autre-12" }], questionIds: [Q(6)], reponses: [] });
+    const miens = await lireAutocollantsGagnes(moi);
+    assert.deepEqual(
+      miens.map((g) => g.titre),
+      ["Envers et contre tous"],
+    );
+    assert.deepEqual(
+      (await lireAutocollantsGagnes("autre-10")).map((g) => g.titre),
+      ["Le troupeau"],
+    );
   });
 });
