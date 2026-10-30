@@ -33,22 +33,7 @@ export function Autocollant({ id, a, penche, echelle }: { id: string; a: Donnees
   const parti = useConnu(id);
   if (parti) return null;
   const vinyle = REGLAGE_ACTIF.stickers.vinyle;
-  const peau = (
-    <span
-      className={`multi-autocollant candy-sticker-peau sticker--${a.rarete} sticker--vinyle-${vinyle}`}
-      data-sticker={a.titre}
-    >
-      {vinyle === "transparent" && <span className="sticker-brillance" aria-hidden="true" />}
-      {a.rarete !== "commune" && (
-        <span className="sticker-reflet" aria-hidden="true">
-          <span className="sticker-reflet__fx" />
-          <span className="sticker-reflet__lueur" />
-        </span>
-      )}
-      <span className="multi-autocollant__titre">{a.titre}</span>
-      <span className="multi-autocollant__sous">{a.sous}</span>
-    </span>
-  );
+  const peau = <PeauDAutocollant a={a} />;
   // Détaché, il garde son inclinaison : c'est la place, et non la peau, qui la portait.
   return (
     <span className="multi-autocollant__place" style={{ ["--penche" as string]: penche, ["--echelle" as string]: echelle }}>
@@ -60,6 +45,31 @@ export function Autocollant({ id, a, penche, echelle }: { id: string; a: Donnees
       >
         {peau}
       </Pelable>
+    </span>
+  );
+}
+
+/**
+ * Ce qu'on voit d'un autocollant : son vinyle, sa rareté, son titre et sa
+ * légende — sans geste ni place. Le projecteur le colle ; l'album d'autocollants
+ * (components/album/) le montre tel qu'il a été reçu.
+ */
+export function PeauDAutocollant({ a, data = true }: { a: DonneesDAutocollant; data?: boolean }) {
+  const vinyle = REGLAGE_ACTIF.stickers.vinyle;
+  return (
+    <span
+      className={`multi-autocollant candy-sticker-peau sticker--${a.rarete} sticker--vinyle-${vinyle}`}
+      data-sticker={data ? a.titre : undefined}
+    >
+      {vinyle === "transparent" && <span className="sticker-brillance" aria-hidden="true" />}
+      {a.rarete !== "commune" && (
+        <span className="sticker-reflet" aria-hidden="true">
+          <span className="sticker-reflet__fx" />
+          <span className="sticker-reflet__lueur" />
+        </span>
+      )}
+      <span className="multi-autocollant__titre">{a.titre}</span>
+      <span className="multi-autocollant__sous">{a.sous}</span>
     </span>
   );
 }

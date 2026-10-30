@@ -21,6 +21,17 @@ test("une erreur se décrit, puis se rejoue", async ({ page }) => {
   for (let i = 0; i < 5; i++) await repondreFaux(page);
   await expect(finDePartie(page)).toBeVisible({ timeout: 45_000 });
 
+  // Cinq erreurs annoncées « J'y crois » : chacune rapporte un autocollant —
+  // « Pari perdu », ou « Hécatombe » si le bot s'est trompé aussi. Le
+  // classement les annonce, et l'album les a rangés (30 octobre 2026).
+  await page.getByRole("button", { name: "Passer au classement" }).click();
+  const bandeau = page.getByRole("region", { name: "Pour ton album" });
+  await expect(bandeau).toBeVisible({ timeout: 30_000 });
+  await bandeau.getByRole("link", { name: "Voir l'album" }).click();
+  await page.waitForURL("/historique/album", { timeout: 20_000 });
+  await expect(page.locator("[data-case][data-remplie]").first()).toBeVisible({ timeout: 20_000 });
+  expect(Number(await page.locator("[data-album-remplies]").getAttribute("data-album-remplies"))).toBeGreaterThanOrEqual(1);
+
   // L'ancienne adresse mène à l'onglet de l'Historique.
   await page.goto("/erreurs");
   await page.waitForURL("/historique/erreurs", { timeout: 20_000 });

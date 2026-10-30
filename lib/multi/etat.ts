@@ -111,6 +111,51 @@ export interface EtatDePartie {
  * une fois la partie finie et le garde — le sondage, lui, continue pendant le
  * projecteur, et n'a pas à rejouer le barème de huit joueurs chaque seconde.
  */
+/**
+ * Le récapitulatif d'une partie finie et son classement — ce que le
+ * projecteur rejoue, question par question.
+ *
+ * Pur, à partir de ce que la base a gardé : l'écran de fin le demande, et
+ * l'album le refait pour chaque partie jouée (lib/album/lire.ts). Les
+ * autocollants s'en déduisent sans hasard (lib/multi/reveal.ts) : ceux de
+ * l'album sont ceux que le projecteur a montrés.
+ */
+export function recapDePartie(
+  p: Parameters<typeof questionTimerSeconds>[1] & { questionIds: string[] },
+  usernames: string[],
+  reponses: (typeof partieReponse.$inferSelect)[],
+  byId: Map<string, SessionQuestion>,
+): { classement: LigneDeClassement[]; recap: LigneDeRecap[] } {
+  const limitFor = (qid: string) => questionTimerSeconds(byId.get(qid) ?? null, p) * 1000;
+  const scores = scorePartie(p.questionIds, usernames, reponses, limitFor);
+  const recap = p.questionIds.flatMap((qid) => {
+    const q = byId.get(qid);
+    if (!q) return [];
+    const ligne: LigneDeRecap = {
+      question: q,
+      questionId: q.id,
+      answer: q.answer,
+      choices: q.choices,
+      limitMs: limitFor(qid),
+      reponses: {},
+      points: {},
+      cumul: {},
+      // La même fonction que le barème : le sticker « Éclair » ne peut pas
+      // désigner quelqu'un d'autre que celui qui a eu le point.
+      vitesse: vainqueurDeVitesse(reponses.filter((x) => x.questionId === qid)),
+    };
+    for (const u of usernames) {
+      const r = reponses.find((x) => x.username === u && x.questionId === qid);
+      if (r) ligne.reponses[u] = { correct: r.correct, choice: r.choice, ms: tempsDeReponse(r), confidence: r.confidence };
+      const d = scores.get(u)?.perQuestion.get(qid);
+      ligne.points[u] = d ? d.points - d.saignee : 0;
+      ligne.cumul[u] = d?.cumul ?? 0;
+    }
+    return [ligne];
+  });
+  return { classement: classer(scores), recap };
+}
+
 export async function lireEtatDePartie(
   partieId: string,
   lecteur: string,
@@ -161,35 +206,12 @@ export async function lireEtatDePartie(
   let recap: LigneDeRecap[] | null = null;
   if (p.status === "finished" && options.avecResultats) {
     const byId = await getQuestionsByIds(p.questionIds);
-    const limitFor = (qid: string) => questionTimerSeconds(byId.get(qid) ?? null, p) * 1000;
-    const usernames = joueurs.map((j) => j.username);
-    const scores = scorePartie(p.questionIds, usernames, reponses, limitFor);
-    classement = classer(scores);
-    recap = p.questionIds.flatMap((qid) => {
-      const q = byId.get(qid);
-      if (!q) return [];
-      const ligne: LigneDeRecap = {
-        question: q,
-        questionId: q.id,
-        answer: q.answer,
-        choices: q.choices,
-        limitMs: limitFor(qid),
-        reponses: {},
-        points: {},
-        cumul: {},
-        // La même fonction que le barème : le sticker « Éclair » ne peut pas
-        // désigner quelqu'un d'autre que celui qui a eu le point.
-        vitesse: vainqueurDeVitesse(reponses.filter((x) => x.questionId === qid)),
-      };
-      for (const u of usernames) {
-        const r = reponses.find((x) => x.username === u && x.questionId === qid);
-        if (r) ligne.reponses[u] = { correct: r.correct, choice: r.choice, ms: tempsDeReponse(r), confidence: r.confidence };
-        const d = scores.get(u)?.perQuestion.get(qid);
-        ligne.points[u] = d ? d.points - d.saignee : 0;
-        ligne.cumul[u] = d?.cumul ?? 0;
-      }
-      return [ligne];
-    });
+    ({ classement, recap } = recapDePartie(
+      p,
+      joueurs.map((j) => j.username),
+      reponses,
+      byId,
+    ));
   }
 
   return {
