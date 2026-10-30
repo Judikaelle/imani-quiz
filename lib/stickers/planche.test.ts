@@ -8,6 +8,7 @@ import {
   margesLibres,
   marquerDecolle,
   prendreLesMarges,
+  rangerLaPlanche,
   type StickerDetache,
   viderPlanche,
 } from "./planche";
@@ -46,6 +47,16 @@ describe("la planche des stickers détachés", () => {
   it("se souvient aussi d'un sticker décollé avant d'avoir jamais quitté son support", () => {
     marquerDecolle("b");
     assert.ok(connu("b"));
+  });
+
+  it("rangée en quittant la partie, elle se vide, et ce qui en part ne revient pas", () => {
+    detacher(sticker("e"));
+    detacher(sticker("f"));
+    rangerLaPlanche();
+    assert.equal(lirePlanche().length, 0);
+    // L'écran de la partie, rouvert depuis l'Historique, repeint sa scène.
+    detacher(sticker("e"));
+    assert.equal(lirePlanche().length, 0);
   });
 
   it("prévient la couche qui peint à chaque changement", () => {

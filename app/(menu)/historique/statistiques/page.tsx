@@ -13,7 +13,7 @@ import { navTransition } from "@/lib/nav/transition";
 import { listQuizThemes } from "@/lib/quiz/queries";
 import { getDuelBilan } from "@/lib/duel/bilan";
 import { themeIcon } from "@/lib/quiz/theme-icons";
-import { listerResultats, palmaresDe } from "@/lib/stats/resultats";
+import { listerLePalmares, palmaresDe } from "@/lib/stats/resultats";
 
 /** Les trois issues, dans la couleur qu'elles ont partout ailleurs dans le jeu. */
 const OUTCOMES = [
@@ -32,8 +32,9 @@ export default async function StatistiquesPage() {
 
   // Tous les modes : le duel est sorti du menu, et la page ne comptait que
   // lui — dix parties de Multijoueur y donnaient « Aucun duel terminé ».
+  // Les Playoffs aussi, depuis le 30 octobre 2026 : un match, une issue.
   const [resultats, themes, calibration, bilan] = await Promise.all([
-    listerResultats(username),
+    listerLePalmares(username),
     listQuizThemes(),
     getDuelCalibration(username),
     getDuelBilan(username),
@@ -49,7 +50,7 @@ export default async function StatistiquesPage() {
           <h2 id="titre-des-statistiques" className="sr-only">
             Statistiques
           </h2>
-          <p className="text-sm text-muted-foreground">Toutes les parties terminées : Multijoueur, Battle Royale, et les anciens duels.</p>
+          <p className="text-sm text-muted-foreground">Toutes les parties terminées : Multijoueur, Playoffs, Battle Royale, et les anciens duels.</p>
         </div>
 
         {total === 0 ? (

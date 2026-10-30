@@ -145,6 +145,14 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
     await expect(page.locator("[data-case]")).toHaveCount(15);
   }
 
+  // Ses autocollants l'ont suivi jusqu'au classement ; ils ne le suivent pas
+  // au menu, où ils couvraient l'accueil de part et d'autre (30 octobre 2026).
+  await expect(enMarge.first()).toBeAttached();
+  await a.getByRole("button", { name: "Aller au menu principal" }).click();
+  await expect(a).toHaveURL(/\/$/, { timeout: 20_000 });
+  await expect(a.getByRole("link", { name: "Historique" })).toBeVisible();
+  await expect(a.locator("[data-planche] [data-en-marge], [data-planche] [data-dans-la-pile]")).toHaveCount(0);
+
   await Promise.all(contextes.map((ctx) => ctx.close()));
 });
 
