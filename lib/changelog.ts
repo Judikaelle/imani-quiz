@@ -144,6 +144,31 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.71.0",
+    date: "2026-10-31",
+    heure: "18:29",
+    pousseur: "Pierre",
+    title: "La course au classement",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Au projecteur du Multijoueur, le classement court**&nbsp;: les points d’une question arrivent en vagues, toujours dans le même ordre — la réponse (+10 juste, +5 faux), les mises, le chrono, la série, et le retard quand le chrono a mordu. Le nom de la vague et sa règle s’affichent au-dessus du classement&nbsp;; toutes les barres avancent à la même vitesse, et chaque dépassement est dit en toutes lettres&nbsp;: «&nbsp;Bip recule derrière Watt&nbsp;», «&nbsp;Pixel revient à ta hauteur&nbsp;».",
+      },
+      {
+        kind: "ajout",
+        text: "**La première prise de tête passe au ralenti**, une fois par question, le classement entouré d’or. Sous le classement, **ton addition**&nbsp;: chaque vague y pose ta pièce, puis le total et ta place. Le tableau à cinq et plus, le podium à trois ou quatre et le score à deux courent tous la même course.",
+      },
+      {
+        kind: "changement",
+        text: "**Une mise se voit payer ou coûter sur la barre**&nbsp;: pendant la vague des mises, la part reprise reste hachurée en rouge au bout de la barre, et la pièce de chacun porte son emoji. Le détail des points de chaque question part désormais avec le récapitulatif de la partie.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **la course se calcule à part, et se teste** (`lib/multi/course-au-classement.ts`)&nbsp;: l’ordre des vagues, les dépassements nommés au bon moment, le ralenti unique, les égalités, la première question sans annonce, les joueurs partis jamais nommés, et le détail du barème qui retombe sur les points — treize tests, plus un pour la frise, vus rouges en cassant la règle qu’ils gardent.",
+      },
+    ],
+  },
+  {
     version: "0.70.1",
     date: "2026-10-31",
     heure: "13:02",

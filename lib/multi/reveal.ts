@@ -1,3 +1,4 @@
+import type { DetailDesPoints } from "@/lib/multi/course-au-classement";
 import { rareteDe, type Rarete } from "@/lib/reveal/rarete";
 import type { Confidence } from "@/lib/quiz/confidence";
 
@@ -34,6 +35,12 @@ export interface QuestionAuProjecteur {
   cumul: Record<string, number>;
   /** Qui a pris le point de vitesse, s'il est tombé. */
   vitesse: string | null;
+  /**
+   * Les points de chacun, terme à terme : la course au classement les fait
+   * arriver en vagues (lib/multi/course-au-classement.ts). Absent, tout arrive
+   * avec la réponse.
+   */
+  detail?: Record<string, DetailDesPoints>;
 }
 
 export interface Autocollant {
@@ -268,7 +275,9 @@ export interface Frise {
   /** Le photo-finish : une scène à part, sauf au face-à-face, où il court sous les panneaux. */
   course: number | null;
   tableau: number;
-  gains: number;
+  /** La course au classement part : les points arrivent en vagues. */
+  vagues: number;
+  /** Elle est finie : chacun est à sa place. */
   reclassement: number;
   stickerDuTableau: number;
   fin: number;
@@ -278,10 +287,19 @@ export const CHUTE_PAR_FIGURE_MS = 140;
 /** L'écart entre deux autocollants de vedette collés sur place. */
 export const VEDETTE_EN_PLACE_MS = 900;
 
+/** Le tableau s'affiche avant que la course ne parte. */
+export const AVANT_LA_COURSE_MS = 600;
+
 export function friseDe(
   histoire: Histoire,
   nombreDeJoueurs: number,
   format: FormatDuProjecteur = formatDuProjecteur(nombreDeJoueurs),
+  /**
+   * Ce que dure la course au classement (`courseDe`) : elle dépend des points
+   * de la question. Au moins 800 ms, ce que prenait le tableau pour se
+   * réordonner d'un bloc.
+   */
+  dureeDeLaCourse = 800,
 ): Frise {
   const tuiles = 700;
   const verdict = tuiles + nombreDeJoueurs * CHUTE_PAR_FIGURE_MS + 700;
@@ -303,7 +321,8 @@ export function friseDe(
   const course = histoire.photoFinish ? t : null;
   if (course !== null) t += 2_800;
   const tableau = t;
-  const reclassement = tableau + 1_400;
+  const vagues = tableau + AVANT_LA_COURSE_MS;
+  const reclassement = vagues + Math.max(800, dureeDeLaCourse);
   // Dans les urnes, les vedettes se collent sur leur ligne une fois le
   // tableau rangé : avant, elles glisseraient avec elle.
   if (format === "urnes" && n > 0) enPlace = reclassement + 500;
@@ -315,7 +334,7 @@ export function friseDe(
     enPlace,
     course,
     tableau,
-    gains: tableau + 600,
+    vagues,
     reclassement,
     stickerDuTableau,
     fin: stickerDuTableau + 900,

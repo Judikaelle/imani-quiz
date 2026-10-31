@@ -1,7 +1,9 @@
 "use client";
 
+import { EnTeteDeLaCourse, etatDeLaCourse, fondDuTotal, MonAddition, Piece, pieceDe } from "@/components/multi/course-au-classement";
 import { Autocollant, Creneau, emojiDe, Figure, libelleDe, secondes, signe, tuilesDe } from "@/components/multi/reveal-pieces";
 import { playerName } from "@/lib/duel/display";
+import type { Course } from "@/lib/multi/course-au-classement";
 import type { LigneDeRecap } from "@/lib/multi/etat";
 import { CHUTE_PAR_FIGURE_MS, type Frise, type Histoire, type mouvementsDe, VEDETTE_EN_PLACE_MS } from "@/lib/multi/reveal";
 
@@ -284,6 +286,9 @@ function CouloirDeFace({ u, ligne, elapsed, debut, sens }: { u: string | undefin
  */
 export function SceneScoreFace({
   questionId,
+  ligne,
+  course,
+  avant,
   mouvements,
   frise,
   elapsed,
@@ -295,6 +300,10 @@ export function SceneScoreFace({
   total,
 }: {
   questionId: string;
+  ligne: LigneDeRecap;
+  /** La course au classement : les points arrivent en vagues (lib/multi/course-au-classement.ts). */
+  course: Course;
+  avant: Record<string, number>;
   mouvements: Mouvements;
   frise: Frise;
   elapsed: number;
@@ -306,25 +315,26 @@ export function SceneScoreFace({
   index: number;
   total: number;
 }) {
-  const apres = elapsed >= frise.reclassement;
+  const t = elapsed - frise.vagues;
+  const c = etatDeLaCourse(course, avant, joueurs, t);
   const ordre = soiDAbord(joueurs, username).slice(0, 2);
   const ligneDe = (u: string) => mouvements.lignes.find((l) => l.username === u);
-  const score = (u: string) => {
-    const l = ligneDe(u);
-    return l ? (apres ? l.apres : l.avant) : 0;
-  };
-  const positifs = ordre.map((u) => Math.max(0, score(u)));
+  const score = (u: string) => c.arrondis[u] ?? 0;
+  const positifs = ordre.map((u) => Math.max(0, c.scores[u] ?? 0));
   const somme = positifs[0] + (positifs[1] ?? 0);
   const part = somme > 0 ? positifs[0] / somme : 0.5;
   const teinte = (u: string) => (u === username ? "var(--candy-gold)" : "var(--candy-p1)");
   const restantes = total - index - 1;
 
+  const moi = ligneDe(username);
   return (
     <div className="duel-rise flex flex-col gap-6">
+      <EnTeteDeLaCourse course={course} t={t} username={username} />
       <ol aria-label="Classement provisoire" className="grid grid-cols-[minmax(0,1fr)_10rem_minmax(0,1fr)] items-center gap-4">
         {ordre.map((u, k) => {
           const l = ligneDe(u);
           const gain = l ? l.apres - l.avant : 0;
+          const piece = c.vague ? pieceDe(c.vague, u, ligne) : c.finie ? { texte: `${signe(gain)} cette question`, fond: fondDuTotal(gain) } : null;
           const cote = (
             <li
               key={u}
@@ -337,12 +347,7 @@ export function SceneScoreFace({
               <span className="text-[8rem] leading-[0.8] tabular-nums" style={{ fontFamily: "var(--font-display)", color: teinte(u) }}>
                 {score(u)}
               </span>
-              <span
-                className="inline-flex h-9 items-center rounded-full px-4 font-black transition-opacity"
-                style={{ opacity: elapsed >= frise.gains ? 1 : 0, background: gain > 0 ? VERT : gain < 0 ? ROUGE : "var(--muted)", color: "var(--candy-ink)" }}
-              >
-                {signe(gain)} cette question
-              </span>
+              <Piece piece={piece} grande />
               {mouvements.sticker?.username === u && (
                 <span className="absolute -top-4 right-0 flex h-14">
                   <Creneau largeur="10rem">
@@ -378,7 +383,7 @@ export function SceneScoreFace({
             role="img"
             aria-label={`${playerName(ordre[0])} ${Math.round(part * 100)} % des points, ${playerName(ordre[1])} ${100 - Math.round(part * 100)} %`}
           >
-            <span className="transition-[width] duration-700" style={{ width: `${part * 100}%`, background: teinte(ordre[0]) }} />
+            <span className="transition-[width] duration-150" style={{ width: `${part * 100}%`, background: teinte(ordre[0]) }} />
             <span className="flex-1" style={{ background: teinte(ordre[1]) }} />
           </div>
           <div className="flex justify-between text-xs font-bold text-muted-foreground">
@@ -387,6 +392,15 @@ export function SceneScoreFace({
           </div>
         </div>
       )}
+      <MonAddition
+        course={course}
+        t={t}
+        username={username}
+        ligne={ligne}
+        rangAvant={moi?.rangAvant}
+        rangApres={moi?.rangApres}
+        premiere={mouvements.premiere}
+      />
     </div>
   );
 }
@@ -522,6 +536,9 @@ export function SceneColonnes({
  */
 export function ScenePodium({
   questionId,
+  ligne,
+  course,
+  avant,
   mouvements,
   frise,
   elapsed,
@@ -530,6 +547,10 @@ export function ScenePodium({
   avatarDe,
 }: {
   questionId: string;
+  ligne: LigneDeRecap;
+  /** La course au classement : les points arrivent en vagues (lib/multi/course-au-classement.ts). */
+  course: Course;
+  avant: Record<string, number>;
   mouvements: Mouvements;
   frise: Frise;
   elapsed: number;
@@ -538,45 +559,49 @@ export function ScenePodium({
   avatarDe: (u: string) => string | null;
 }) {
   const apres = elapsed >= frise.reclassement;
-  const cle = apres ? "apres" : "avant";
-  // Par score, puis dans l'ordre d'arrivée pour les ex æquo — comme le tableau.
-  const classes = [...mouvements.lignes].sort((a, b) => b[cle] - a[cle]).map((l) => l.username);
+  const t = elapsed - frise.vagues;
+  const joueurs = mouvements.lignes.map((l) => l.username);
+  const c = etatDeLaCourse(course, avant, joueurs, t);
+  // Les marches suivent la course : chaque croisement échange deux colonnes.
+  const classes = c.ordre;
   // Le podium : le premier au milieu, puis de part et d'autre.
   const emplacements = [1, 0, 2, 3].filter((i) => i < classes.length);
   const place = (u: string) => emplacements.indexOf(classes.indexOf(u));
-  const scores = mouvements.lignes.map((l) => l[cle]);
-  const haut = Math.max(...scores);
-  const bas = Math.min(...scores);
+  // Les hauteurs se règlent sur toute la course, pas sur l'instant : une marche ne rapetisse pas quand une autre grandit.
+  const { haut, bas } = course.bornes;
   // Assez haute, la plus basse, pour porter son score et son rang l'un sous l'autre.
   const hauteur = (s: number) => 6.5 + (haut === bas ? 6 : (7.5 * (s - bas)) / (haut - bas));
   const LARGEUR = 13;
   const ECART = 1.5;
 
+  const maLigne = mouvements.lignes.find((l) => l.username === username);
   return (
-    <div className="duel-rise flex justify-center">
-      <ol
-        aria-label="Classement provisoire"
-        className="relative"
-        style={{ height: "23rem", width: `${classes.length * LARGEUR + (classes.length - 1) * ECART}rem` }}
-      >
+    <div className="duel-rise flex flex-col">
+      <EnTeteDeLaCourse course={course} t={t} username={username} />
+      <div className="flex justify-center">
+        <ol
+          aria-label="Classement provisoire"
+          className="relative rounded-3xl transition-shadow"
+          style={{
+            height: "23rem",
+            width: `${classes.length * LARGEUR + (classes.length - 1) * ECART}rem`,
+            boxShadow: c.lent ? "0 0 0 4px var(--candy-gold), 0 0 34px color-mix(in srgb, var(--candy-gold) 45%, transparent)" : undefined,
+          }}
+        >
         {mouvements.lignes.map((l) => {
           const gain = l.apres - l.avant;
           const bouge = l.rangAvant - l.rangApres;
-          const rang = apres ? l.rangApres : mouvements.premiere ? null : l.rangAvant;
+          const rang = apres ? l.rangApres : mouvements.premiere && !c.finie ? null : (c.rangs.get(l.username) ?? null);
           const moi = l.username === username;
+          const piece = c.vague ? pieceDe(c.vague, l.username, ligne) : c.finie ? { texte: signe(gain), fond: fondDuTotal(gain) } : null;
           return (
             <li
               key={l.username}
               data-ligne={l.username}
-              className="absolute bottom-0 flex flex-col items-center gap-2 transition-[left] duration-[900ms]"
+              className="absolute bottom-0 flex flex-col items-center gap-2 transition-[left] duration-[600ms]"
               style={{ left: `${place(l.username) * (LARGEUR + ECART)}rem`, width: `${LARGEUR}rem`, opacity: partis.includes(l.username) ? 0.55 : undefined }}
             >
-              <span
-                className="inline-flex h-8 items-center rounded-full px-3 text-sm font-black transition-opacity"
-                style={{ opacity: elapsed >= frise.gains ? 1 : 0, background: gain > 0 ? VERT : gain < 0 ? ROUGE : "var(--muted)", color: "var(--candy-ink)" }}
-              >
-                {signe(gain)}
-              </span>
+              <Piece piece={piece} />
               <Figure avatar={avatarDe(l.username)} joueur={l.username} taille="size-20 text-4xl" />
               <span className="flex max-w-full items-center gap-1.5 truncate text-lg font-black">
                 {playerName(l.username)}
@@ -587,16 +612,16 @@ export function ScenePodium({
                 )}
               </span>
               <span
-                className="relative flex w-full flex-col items-center justify-between rounded-t-3xl rounded-b-lg border-4 py-3 transition-[height] duration-[900ms]"
+                className="relative flex w-full flex-col items-center justify-between rounded-t-3xl rounded-b-lg border-4 py-3 transition-[height] duration-150"
                 style={{
-                  height: `${hauteur(l[cle])}rem`,
+                  height: `${hauteur(c.scores[l.username])}rem`,
                   borderColor: moi ? "var(--candy-gold)" : "color-mix(in srgb, var(--foreground) 14%, transparent)",
                   background: moi ? "color-mix(in srgb, var(--candy-gold) 30%, var(--card))" : "var(--card)",
                   boxShadow: "0 6px 0 var(--candy-shadow)",
                 }}
               >
                 <span className="text-5xl leading-none tabular-nums" style={{ fontFamily: "var(--font-display)" }}>
-                  {l[cle]}
+                  {c.arrondis[l.username]}
                 </span>
                 {rang !== null && <span className="text-sm font-black text-muted-foreground">{rangEcrit(rang)}</span>}
               </span>
@@ -614,7 +639,17 @@ export function ScenePodium({
             </li>
           );
         })}
-      </ol>
+        </ol>
+      </div>
+      <MonAddition
+        course={course}
+        t={t}
+        username={username}
+        ligne={ligne}
+        rangAvant={maLigne?.rangAvant}
+        rangApres={maLigne?.rangApres}
+        premiere={mouvements.premiere}
+      />
     </div>
   );
 }
