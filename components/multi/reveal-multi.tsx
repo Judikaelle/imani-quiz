@@ -4,8 +4,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { Autocollant, Creneau, emojiDe, Figure, libelleDe, secondes, signe, tuilesDe } from "@/components/multi/reveal-pieces";
+import { EnTeteDeLaCourse, etatDeLaCourse, fondDuTotal, MonAddition, Piece, pieceDe } from "@/components/multi/course-au-classement";
 import { playerName } from "@/lib/duel/display";
 import type { EtatDePartie, LigneDeRecap } from "@/lib/multi/etat";
+import { type Course, courseDe } from "@/lib/multi/course-au-classement";
 import { REPLI_DU_REVEAL_MS } from "@/lib/multi/regles";
 import { SceneColonnes, SceneFace, ScenePodium, SceneScoreFace, SceneUrnes } from "@/components/multi/reveal-petites-tables";
 import {
@@ -51,18 +53,48 @@ export function RevealMulti({
   const index = etat.revealIndex;
   const ligne = recap[index];
   const elapsed = useHorlogePartagee(etat.revealElapsedMs, index);
-  const joueurs = useMemo(() => etat.joueurs.map((j) => j.username), [etat.joueurs]);
-  const partis = useMemo(() => etat.joueurs.filter((j) => j.abandonne).map((j) => j.username), [etat.joueurs]);
+  // Tenus par leur contenu, pas par l'état que le sondage renouvelle chaque
+  // seconde : la course au classement ne se recalcule qu'à chaque question.
+  const cleJoueurs = etat.joueurs.map((j) => j.username).join("\n");
+  const clePartis = etat.joueurs.filter((j) => j.abandonne).map((j) => j.username).join("\n");
+  const joueurs = useMemo(() => (cleJoueurs ? cleJoueurs.split("\n") : []), [cleJoueurs]);
+  const partis = useMemo(() => (clePartis ? clePartis.split("\n") : []), [clePartis]);
   const avatarDe = (u: string) => etat.joueurs.find((j) => j.username === u)?.avatar ?? null;
 
   const histoire = useMemo(() => (ligne ? histoireDe(ligne, joueurs, partis) : null), [ligne, joueurs, partis]);
   // La forme suit la table : le face-à-face, les colonnes, les urnes ou la foule.
   const format = formatDuProjecteur(joueurs.length);
-  const frise = useMemo(() => (histoire ? friseDe(histoire, joueurs.length, format) : null), [histoire, joueurs.length, format]);
   const mouvements = useMemo(
     () => (ligne ? mouvementsDe(index > 0 ? recap[index - 1].cumul : null, ligne.cumul, joueurs, ligne.questionId, partis) : null),
     [ligne, recap, index, joueurs, partis],
   );
+  // La course au classement : les points de la question, vague par vague.
+  const avant = useMemo(() => (mouvements ? Object.fromEntries(mouvements.lignes.map((l) => [l.username, l.avant])) : null), [mouvements]);
+  const course = useMemo(() => {
+    if (!ligne || !mouvements || !avant) return null;
+    // Sans détail — un récapitulatif d'avant la course —, tout arrive avec la réponse.
+    const detail =
+      ligne.detail ?? Object.fromEntries(mouvements.lignes.map((l) => [l.username, { retard: 0, reponse: l.apres - l.avant, mise: 0, chrono: 0, serie: 0 }]));
+    return courseDe({ avant, detail, reponses: ligne.reponses, joueurs, partis, premiere: mouvements.premiere });
+  }, [ligne, mouvements, avant, joueurs, partis]);
+  const frise = useMemo(
+    () => (histoire ? friseDe(histoire, joueurs.length, format, course?.duree) : null),
+    [histoire, joueurs.length, format, course],
+  );
+  // Les sons de la course : un dépassement sur plusieurs à la fois suffit.
+  const sonsDeLaCourse = useMemo(() => {
+    const sons: { cle: string; t: number; son: DuelSound }[] = [];
+    let dernier = -Infinity;
+    course?.evenements.forEach((e, k) => {
+      if (e.type === "tete") sons.push({ cle: `tete-${k}`, t: e.t, son: "cheer" });
+      else if (e.type === "egaliteTete" || e.type === "egalite") sons.push({ cle: `egal-${k}`, t: e.t, son: "tick" });
+      else if (e.t - dernier > 150) {
+        sons.push({ cle: `dep-${k}`, t: e.t, son: "pick3" });
+        dernier = e.t;
+      }
+    });
+    return sons;
+  }, [course]);
 
   // Les sons, une fois par temps et par question — et pas pour un temps déjà
   // passé depuis longtemps quand on arrive : recharger la page en pleine
@@ -90,6 +122,10 @@ export function RevealMulti({
         if (v.sticker.rarete === "legendaire") top(`vedette-or-${k}`, t, "sparkle");
       });
     }
+    if (course) {
+      course.vagues.forEach((v) => top(`vague-${v.cle}`, frise.vagues + v.debut, "coin", 0.45));
+      sonsDeLaCourse.forEach((x) => top(x.cle, frise.vagues + x.t, x.son));
+    }
     top("reclassement", frise.reclassement, "rollup");
     if (mouvements.sticker) {
       top("rang", frise.stickerDuTableau, mouvements.sticker.titre === "Dégringolade" ? "fail" : "cheer");
@@ -114,7 +150,7 @@ export function RevealMulti({
     onAvancer(index);
   }, [elapsed, frise, jeMene, auto, index, onAvancer]);
 
-  if (!ligne || !histoire || !frise || !mouvements) return null;
+  if (!ligne || !histoire || !frise || !mouvements || !course || !avant) return null;
 
   const derniere = index >= etat.totalQuestions - 1;
   const avantLeDepart = elapsed < 0;
@@ -132,6 +168,7 @@ export function RevealMulti({
             ? "vedettes"
             : premierTemps;
   const petiteTable = { ligne, histoire, frise, elapsed, joueurs, partis, username, avatarDe };
+  const laCourse = { ligne, course, avant };
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-10 pb-10 pt-[max(5vh,4.5rem)]" data-reveal-multi={scene} data-format={format}>
@@ -190,6 +227,7 @@ export function RevealMulti({
         {scene === "course" && <SceneCourse ligne={ligne} elapsed={elapsed} debut={frise.course!} avatarDe={avatarDe} />}
         {scene === "tableau" && format === "face" && (
           <SceneScoreFace
+            {...laCourse}
             questionId={ligne.question.id}
             mouvements={mouvements}
             frise={frise}
@@ -204,6 +242,7 @@ export function RevealMulti({
         )}
         {scene === "tableau" && format === "colonnes" && (
           <ScenePodium
+            {...laCourse}
             questionId={ligne.question.id}
             mouvements={mouvements}
             frise={frise}
@@ -215,10 +254,11 @@ export function RevealMulti({
         )}
         {scene === "tableau" && (format === "urnes" || format === "foule") && (
           <SceneTableau
+            {...laCourse}
             questionId={ligne.question.id}
             mouvements={mouvements}
             elapsed={elapsed}
-            gains={frise.gains}
+            vagues={frise.vagues}
             reclassement={frise.reclassement}
             stickerDuTableau={frise.stickerDuTableau}
             avatarDe={avatarDe}
@@ -503,9 +543,12 @@ const pasDuTableau = (lignes: number) => (lignes > 6 ? 3.25 : 3.75);
 
 function SceneTableau({
   questionId,
+  ligne,
+  course,
+  avant,
   mouvements,
   elapsed,
-  gains,
+  vagues,
   reclassement,
   stickerDuTableau,
   avatarDe,
@@ -515,9 +558,13 @@ function SceneTableau({
 }: {
   /** Pour nommer l'autocollant du tableau — voir Autocollant. */
   questionId: string;
+  ligne: LigneDeRecap;
+  /** La course au classement : les points arrivent en vagues (lib/multi/course-au-classement.ts). */
+  course: Course;
+  avant: Record<string, number>;
   mouvements: ReturnType<typeof mouvementsDe>;
   elapsed: number;
-  gains: number;
+  vagues: number;
   reclassement: number;
   stickerDuTableau: number;
   avatarDe: (u: string) => string | null;
@@ -531,37 +578,49 @@ function SceneTableau({
   question?: { ligne: LigneDeRecap; vedettes: Vedette[]; enPlace: number | null };
 }) {
   const apres = elapsed >= reclassement;
-  // L'ordre d'affichage : par score, puis dans l'ordre d'arrivée pour les
-  // ex æquo — le même sur tous les écrans.
-  const ordre = (cle: "avant" | "apres") =>
-    [...mouvements.lignes].sort((a, b) => b[cle] - a[cle]).map((l) => l.username);
-  const places = ordre(apres ? "apres" : "avant");
+  const t = elapsed - vagues;
+  const joueurs = mouvements.lignes.map((l) => l.username);
+  const c = etatDeLaCourse(course, avant, joueurs, t);
+  // Les lignes suivent la course : chaque croisement les échange, sous les yeux.
+  const places = c.ordre;
   // Aérées, mais six lignes doivent encore tenir sous un énoncé de trois lignes.
   const pas = question ? (mouvements.lignes.length > 5 ? 4.2 : 4.9) : pasDuTableau(mouvements.lignes.length);
+  // La barre de chacun : le plus bas garde de quoi se voir.
+  const { bas, haut } = course.bornes;
+  const plancher = bas - Math.max(3, (haut - bas) * 0.35);
+  const part = (x: number) => Math.min(1, Math.max(0, (x - plancher) / Math.max(1, haut - plancher))) * 100;
+  const moi = mouvements.lignes.find((l) => l.username === username);
   return (
     <div className="duel-rise">
+      <EnTeteDeLaCourse course={course} t={t} username={username} />
       <ol
-        className="relative"
+        className="relative rounded-3xl transition-shadow"
         aria-label="Classement provisoire"
-        style={{ height: `${mouvements.lignes.length * pas}rem` }}
+        style={{
+          height: `${mouvements.lignes.length * pas}rem`,
+          boxShadow: c.lent ? "0 0 0 4px var(--candy-gold), 0 0 34px color-mix(in srgb, var(--candy-gold) 45%, transparent)" : undefined,
+        }}
       >
         {mouvements.lignes.map((l) => {
-          const gain = l.apres - l.avant;
+          const u = l.username;
           const bouge = l.rangAvant - l.rangApres;
-          // Avant la première question, il n'y a pas encore de rang à montrer.
-          const rang = apres ? l.rangApres : mouvements.premiere ? "–" : l.rangAvant;
+          // Avant la première question, il n'y avait pas de rang : on attend la fin de la course.
+          const rang = apres ? l.rangApres : mouvements.premiere && !c.finie ? "–" : c.rangs.get(u);
+          const piece = c.vague ? pieceDe(c.vague, u, ligne) : c.finie ? { texte: signe(l.apres - l.avant), fond: fondDuTotal(l.apres - l.avant) } : null;
+          // Ce que la vague en cours ajoute, ou reprend, au bout de la barre.
+          const depart = c.vague && c.vague.delta[u] ? c.vague.depart[u] : null;
           return (
             <li
-              key={l.username}
-              data-ligne={l.username}
-              className={`multi-ligne candy-card absolute inset-x-0 grid items-center gap-3 px-4 ${
+              key={u}
+              data-ligne={u}
+              className={`multi-ligne candy-card absolute inset-x-0 isolate grid items-center gap-3 px-4 ${
                 question ? "grid-cols-[2rem_3.5rem_1fr_auto_auto_4.5rem]" : "grid-cols-[2rem_2.5rem_1fr_auto_4rem]"
               }`}
               style={{
-                top: `${places.indexOf(l.username) * pas}rem`,
+                top: `${places.indexOf(u) * pas}rem`,
                 height: `${pas - 0.5}rem`,
-                borderColor: l.username === username ? "var(--candy-gold)" : undefined,
-                opacity: partis.includes(l.username) ? 0.55 : undefined,
+                borderColor: u === username ? "var(--candy-gold)" : undefined,
+                opacity: partis.includes(u) ? 0.55 : undefined,
                 background:
                   apres && bouge > 0
                     ? "color-mix(in srgb, var(--candy-win) 14%, var(--card))"
@@ -570,20 +629,43 @@ function SceneTableau({
                       : undefined,
               }}
             >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 -z-10 rounded-[inherit]"
+                style={{
+                  width: `${part(c.scores[u])}%`,
+                  background: u === username ? "color-mix(in srgb, var(--candy-gold) 24%, transparent)" : "color-mix(in srgb, var(--foreground) 9%, transparent)",
+                }}
+              />
+              {depart !== null && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 -z-10"
+                  style={{
+                    left: `${Math.min(part(depart), part(c.scores[u]))}%`,
+                    width: `${Math.abs(part(c.scores[u]) - part(depart))}%`,
+                    background:
+                      c.scores[u] >= depart
+                        ? "color-mix(in srgb, var(--foreground) 22%, transparent)"
+                        : "repeating-linear-gradient(135deg, color-mix(in srgb, var(--candy-lose) 70%, transparent) 0 5px, color-mix(in srgb, var(--candy-lose) 30%, transparent) 5px 10px)",
+                  }}
+                />
+              )}
               <span className="font-mono font-black text-muted-foreground">{rang}</span>
-              <Figure avatar={avatarDe(l.username)} joueur={l.username} taille={question ? "size-12 text-2xl" : "size-9 text-lg"} />
+              <Figure avatar={avatarDe(u)} joueur={u} taille={question ? "size-12 text-2xl" : "size-9 text-lg"} />
               <span className="flex min-w-0 items-center gap-2 self-stretch">
                 <span className={`min-w-0 truncate font-black ${question ? "text-lg" : ""}`}>
-                  {playerName(l.username)}
-                  {partis.includes(l.username) && <span className="ml-2 text-xs font-normal text-muted-foreground">(a quitté)</span>}
+                  {playerName(u)}
+                  {c.rangs.get(u) === 1 && !(mouvements.premiere && !c.finie) && <span className="ml-1.5">👑</span>}
+                  {partis.includes(u) && <span className="ml-2 text-xs font-normal text-muted-foreground">(a quitté)</span>}
                   {apres && bouge !== 0 && (
                     <span className="ml-2 text-xs" style={{ color: bouge > 0 ? "var(--candy-win)" : "var(--candy-lose)" }}>
                       {bouge > 0 ? `▲${bouge}` : `▼${-bouge}`}
                     </span>
                   )}
                 </span>
-                {question && <AutocollantDeVedetteEnLigne question={question} username={l.username} elapsed={elapsed} />}
-                {mouvements.sticker?.username === l.username && (
+                {question && <AutocollantDeVedetteEnLigne question={question} username={u} elapsed={elapsed} />}
+                {mouvements.sticker?.username === u && (
                   <span className="ml-auto flex self-stretch">
                     <Creneau largeur="8rem">
                       {elapsed >= stickerDuTableau && (
@@ -593,21 +675,22 @@ function SceneTableau({
                   </span>
                 )}
               </span>
-              {question && <CetteQuestion ligne={question.ligne} username={l.username} />}
-              <span
-                className="font-mono text-sm font-black transition-opacity"
-                style={{
-                  opacity: elapsed >= gains ? 1 : 0,
-                  color: gain > 0 ? "var(--candy-win)" : gain < 0 ? "var(--candy-lose)" : "var(--muted-foreground)",
-                }}
-              >
-                {signe(gain)}
-              </span>
-              <span className={`text-right font-mono font-black ${question ? "text-2xl" : "text-lg"}`}>{apres ? l.apres : l.avant}</span>
+              {question && <CetteQuestion ligne={question.ligne} username={u} />}
+              <Piece piece={piece} />
+              <span className={`text-right font-mono font-black ${question ? "text-2xl" : "text-lg"}`}>{c.arrondis[u]}</span>
             </li>
           );
         })}
       </ol>
+      <MonAddition
+        course={course}
+        t={t}
+        username={username}
+        ligne={ligne}
+        rangAvant={moi?.rangAvant}
+        rangApres={moi?.rangApres}
+        premiere={mouvements.premiere}
+      />
     </div>
   );
 }

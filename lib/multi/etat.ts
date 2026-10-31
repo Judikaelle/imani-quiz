@@ -4,6 +4,7 @@ import { getDuelDb } from "@/lib/duel/db";
 import { type PlayableQuestion, withoutSolution } from "@/lib/duel/etat";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { questionTimerSeconds, tempsDeReponse } from "@/lib/duel/scoring";
+import { detailDe } from "@/lib/multi/course-au-classement";
 import { arbitrerPartie } from "@/lib/multi/jeu";
 import { meneurDe, type ModeDePartie, vainqueurDeVitesse } from "@/lib/multi/regles";
 import type { QuestionAuProjecteur } from "@/lib/multi/reveal";
@@ -140,6 +141,7 @@ export function recapDePartie(
       reponses: {},
       points: {},
       cumul: {},
+      detail: {},
       // La même fonction que le barème : le sticker « Éclair » ne peut pas
       // désigner quelqu'un d'autre que celui qui a eu le point.
       vitesse: vainqueurDeVitesse(reponses.filter((x) => x.questionId === qid)),
@@ -150,6 +152,7 @@ export function recapDePartie(
       const d = scores.get(u)?.perQuestion.get(qid);
       ligne.points[u] = d ? d.points - d.saignee : 0;
       ligne.cumul[u] = d?.cumul ?? 0;
+      if (d) ligne.detail![u] = detailDe(d);
     }
     return [ligne];
   });
