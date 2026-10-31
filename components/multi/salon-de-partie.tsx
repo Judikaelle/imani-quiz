@@ -1,9 +1,10 @@
 "use client";
 
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useState } from "react";
 import { AtelierDeFigure } from "@/components/figure/atelier";
 import { FigureDuJoueur } from "@/components/figure/figure";
 import { garderMaFigure } from "@/components/figure/ma-figure";
+import { MenuDePlace } from "@/components/multi/menu-de-place";
 import { Affiche, Tuile } from "@/components/quiz/affiche";
 import { CodeCard } from "@/components/quiz/duel-menu";
 import { Crans } from "@/components/quiz/crans";
@@ -171,6 +172,9 @@ export function SalonDePartie({
   };
   // Le format, le plus long des réglages, prend une colonne un peu plus large
   // — ses crans passaient sur deux lignes, comme à la configuration.
+  // Les bots d'une place libre passent par la tuile des bots : le même
+  // réglage, retenu pour le prochain salon comme s'il venait d'elle.
+  const reglerLesBots = hote ? tuiles.find((t) => t.cle === "bots")?.regler : undefined;
   const grille =
     tuiles.length >= 4 ? "grid-cols-2 lg:grid-cols-[minmax(0,1.15fr)_repeat(3,minmax(0,1fr))]" : "grid-cols-1 sm:grid-cols-3";
 
@@ -231,6 +235,8 @@ export function SalonDePartie({
             hote={hote}
             plafond={plafond}
             teinte={teinteDesPlaces}
+            code={code}
+            reglerLesBots={reglerLesBots}
             retirerBot={retirerBot}
             modifierMaFigure={() => setAtelier(true)}
           />
@@ -306,7 +312,10 @@ function TuileReglable({ tuile: t, hote }: { tuile: TuileDuSalon; hote: boolean 
   );
 }
 
-/** Les places du Multijoueur et des Playoffs : huit, dessinées une à une, la vide comprise. */
+/**
+ * Les places du Multijoueur et des Playoffs : huit, dessinées une à une, la
+ * vide comprise. Une place libre se touche — voir MenuDePlace.
+ */
 function Places({
   joueurs,
   hostUsername,
@@ -314,6 +323,8 @@ function Places({
   hote,
   plafond,
   teinte,
+  code,
+  reglerLesBots,
   retirerBot,
   modifierMaFigure,
 }: {
@@ -323,33 +334,58 @@ function Places({
   hote: boolean;
   plafond: number;
   teinte: string;
+  code: string;
+  /** Absent pour un invité. */
+  reglerLesBots?: (cible: number) => Promise<unknown>;
   retirerBot: (bot: string) => void;
   modifierMaFigure: () => void;
 }) {
   const places = Array.from({ length: plafond }, (_, i) => joueurs[i] ?? null);
+  const restantes = plafond - joueurs.length;
+  const bots = joueurs.filter((j) => estBot(j.username)).length;
+  /** La place touchée, et où elle est : la bulle s'y accroche, et la place se souligne. */
+  const [menu, setMenu] = useState<{ place: number; ancre: DOMRect } | null>(null);
+  const fermer = useCallback(() => setMenu(null), []);
+  // Quelqu'un s'assied à la dernière place pendant qu'on hésite : plus rien à proposer.
+  if (menu && restantes === 0) setMenu(null);
+  const libre = (
+    <>
+      <span className="grid size-10 place-items-center font-black text-muted-foreground candy-title text-3xl" aria-hidden="true">
+        ?
+      </span>
+      <span className="w-full truncate text-sm font-black" style={{ color: "var(--muted-foreground)" }}>
+        Libre
+      </span>
+    </>
+  );
   return (
     <ul className="grid grid-cols-4 gap-3 lg:grid-cols-8" aria-label="Places du salon">
       {places.map((j, i) => (
         <li
           key={j?.username ?? `libre-${i}`}
-          className="ui-arrivee relative flex flex-col items-center gap-1 rounded-3xl border-[3px] px-2 py-3 text-center"
+          className={`ui-arrivee relative flex flex-col items-center gap-1 rounded-3xl border-[3px] text-center ${j ? "px-2 py-3" : ""}`}
           style={{
             animationDelay: `${i * 50}ms`,
-            borderColor: j ? (j.username === username ? "var(--candy-gold)" : teinte) : "var(--border)",
+            borderColor: j ? (j.username === username ? "var(--candy-gold)" : teinte) : menu?.place === i ? teinte : "var(--border)",
             background: j ? `color-mix(in srgb, ${teinte} 12%, var(--card))` : "color-mix(in srgb, var(--card) 45%, transparent)",
             boxShadow: "0 6px 0 var(--candy-shadow)",
           }}
         >
-          {j ? (
-            <FigureDuJoueur avatar={j.avatar} joueur={j.username} className="size-10" label vivante />
-          ) : (
-            <span className="grid size-10 place-items-center font-black text-muted-foreground candy-title text-3xl" aria-hidden="true">
-              ?
-            </span>
+          {!j && (
+            <button
+              type="button"
+              onClick={(e) => setMenu({ place: i, ancre: e.currentTarget.getBoundingClientRect() })}
+              aria-haspopup="dialog"
+              aria-expanded={menu?.place === i}
+              aria-label="Place libre"
+              title={hote ? "Inviter quelqu'un, ou asseoir un bot" : "Inviter quelqu'un"}
+              className="flex w-full flex-col items-center gap-1 rounded-[1.25rem] px-2 py-3 transition-colors hover:bg-foreground/5"
+            >
+              {libre}
+            </button>
           )}
-          <span className="w-full truncate text-sm font-black" style={{ color: j ? undefined : "var(--muted-foreground)" }}>
-            {j ? playerName(j.username) : "Libre"}
-          </span>
+          {j && <FigureDuJoueur avatar={j.avatar} joueur={j.username} className="size-10" label vivante />}
+          {j && <span className="w-full truncate text-sm font-black">{playerName(j.username)}</span>}
           {j && estBot(j.username) && (
             <span className="w-full truncate text-[0.6rem] leading-tight text-muted-foreground">{caractereDe(j.username)?.role}</span>
           )}
@@ -388,6 +424,14 @@ function Places({
           )}
         </li>
       ))}
+      <MenuDePlace
+        ancre={menu?.ancre ?? null}
+        code={code}
+        restantes={restantes}
+        ajouter={reglerLesBots && (() => void reglerLesBots(bots + 1).catch(() => {}))}
+        remplir={reglerLesBots && (() => void reglerLesBots(bots + restantes).catch(() => {}))}
+        onFermer={fermer}
+      />
     </ul>
   );
 }

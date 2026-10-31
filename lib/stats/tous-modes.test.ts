@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { DrizzleDb } from "@/lib/db/client";
-import { duelAnswer, duelSession } from "@/lib/db/schema";
+import { and, eq } from "drizzle-orm";
+import { albumPartie, autocollantGagne, duelAnswer, duelSession, partie, partieReponse } from "@/lib/db/schema";
 import { getDuelBilan } from "@/lib/duel/bilan";
 import { getDuelCalibration, listDuelMistakes } from "@/lib/duel/history";
 import { lireRetenues } from "@/lib/solo/retenues";
@@ -247,5 +248,66 @@ describe("l'album", () => {
       (await lireAutocollantsGagnes("autre-10")).map((g) => g.titre),
       ["Le troupeau"],
     );
+  });
+
+  // Trois à table, une seule bonne réponse : de quoi donner un autocollant
+  // à chacun, et dire lequel.
+  const seulATrouver = (moi: string, autres: [string, string], questionId: string, status?: "playing") =>
+    partieJouee({
+      status,
+      joueurs: [{ username: moi }, { username: autres[0] }, { username: autres[1] }],
+      questionIds: [questionId],
+      reponses: [
+        { username: moi, questionId, correct: true },
+        { username: autres[0], questionId, correct: false },
+        { username: autres[1], questionId, correct: false },
+      ],
+    });
+
+  it("enregistre ce qu'une partie a donné, et ne la rejoue plus", async () => {
+    // Pierre, le 31 octobre 2026 : l'album recalculait toute l'histoire à
+    // chaque ouverture. Une réponse réécrite après coup le prouve : relue,
+    // la partie donnerait autre chose.
+    const moi = "lecteur-20";
+    const id = await seulATrouver(moi, ["autre-20", "autre-21"], Q(5));
+    assert.deepEqual((await lireAutocollantsGagnes(moi)).map((g) => g.titre), ["Envers et contre tous"]);
+    await db.update(partieReponse).set({ correct: false }).where(and(eq(partieReponse.partieId, id), eq(partieReponse.username, moi))).run();
+    assert.deepEqual((await lireAutocollantsGagnes(moi)).map((g) => g.titre), ["Envers et contre tous"]);
+    const lignes = await db.select().from(autocollantGagne).where(eq(autocollantGagne.username, moi)).all();
+    assert.deepEqual(
+      lignes.map((l) => [l.partieId, l.rang, l.titre]),
+      [[id, 0, "Envers et contre tous"]],
+    );
+  });
+
+  it("ne compte une partie qu'une fois finie", async () => {
+    // Comptée en cours de route, elle serait marquée avec ce qu'elle avait
+    // donné jusque-là — et ne se rejouerait jamais plus.
+    const moi = "lecteur-30";
+    const id = await seulATrouver(moi, ["autre-30", "autre-31"], Q(5), "playing");
+    assert.deepEqual(await lireAutocollantsGagnes(moi), []);
+    await db.update(partie).set({ status: "finished" }).where(eq(partie.id, id)).run();
+    assert.deepEqual((await lireAutocollantsGagnes(moi)).map((g) => g.titre), ["Envers et contre tous"]);
+  });
+
+  it("marque une partie qui n'a rien donné, pour ne pas la rejouer à chaque ouverture", async () => {
+    const moi = "lecteur-40";
+    const id = await partieJouee({ joueurs: [{ username: moi }, { username: "autre-40" }], questionIds: [Q(5)], reponses: [] });
+    assert.deepEqual(await lireAutocollantsGagnes(moi), []);
+    const marques = await db.select().from(albumPartie).where(eq(albumPartie.username, moi)).all();
+    assert.deepEqual(
+      marques.map((m) => m.partieId),
+      [id],
+    );
+  });
+
+  it("deux lectures qui se croisent n'écrivent la partie qu'une fois", async () => {
+    // L'onglet Album et l'écran de fin, ouverts ensemble : les deux trouvent
+    // la partie à compter, et les deux l'écrivent.
+    const moi = "lecteur-50";
+    await seulATrouver(moi, ["autre-50", "autre-51"], Q(5));
+    const [a, b] = await Promise.all([lireAutocollantsGagnes(moi), lireAutocollantsGagnes(moi)]);
+    assert.deepEqual([a.length, b.length], [1, 1]);
+    assert.equal((await db.select().from(autocollantGagne).where(eq(autocollantGagne.username, moi)).all()).length, 1);
   });
 });
