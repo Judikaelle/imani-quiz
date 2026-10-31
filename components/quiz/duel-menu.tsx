@@ -32,6 +32,20 @@ function IconEye({ off }: { off: boolean }) {
 }
 
 /**
+ * Copie le lien qui ouvre la table — `/rejoindre/<code>` —, et dit si c'est
+ * fait. Presse-papiers refusé (permission, contexte non sécurisé) : on ne
+ * prétend pas avoir copié, et surtout on ne casse pas l'écran.
+ */
+export async function copierLeLienDInvitation(code: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(`${window.location.origin}/rejoindre/${code}`);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Le code du salon, avec de quoi le transmettre et de quoi le cacher.
  *
  * Le bouton copie le lien d'invitation, et non plus le code seul : celui-ci
@@ -62,13 +76,7 @@ export function CodeCard({ code }: { code: string }) {
   };
 
   const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(`${window.location.origin}/rejoindre/${code}`);
-    } catch {
-      // Presse-papiers refusé (permission, contexte non sécurisé) : on ne
-      // prétend pas avoir copié, et surtout on ne casse pas l'écran.
-      return;
-    }
+    if (!(await copierLeLienDInvitation(code))) return;
     setCopied(true);
     window.clearTimeout(resetRef.current);
     resetRef.current = window.setTimeout(() => setCopied(false), 1600);
