@@ -279,7 +279,15 @@ test("sans bot, le salon attend — et sa tuile des bots complète la table", as
 
   // Le bouton du salon, cette fois — la table est prête, à l'hôte de lancer.
   await page.getByRole("button", { name: "Lancer la partie" }).click();
+
+  // Pendant le « 3, 2, 1 », rien que lui : l'en-tête et la barre du chrono
+  // arrivent avec la question (31 octobre 2026). Comptés d'un coup, sans la
+  // reprise d'`expect`, qui finirait par les voir arriver.
+  await expect(page.locator("[data-decompte]")).toBeVisible({ timeout: 30_000 });
+  expect(await page.getByRole("progressbar", { name: "Temps restant" }).count()).toBe(0);
+  expect(await page.getByText("Question 1/5").count()).toBe(0);
   await expect(page.getByText("Question 1/5")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("progressbar", { name: "Temps restant" })).toBeVisible();
 });
 
 /**
@@ -296,6 +304,12 @@ test("une place libre propose le code, un bot, ou de remplir la table", async ({
   const places = page.getByRole("button", { name: "Place libre" });
   const bulle = page.getByRole("dialog", { name: "Place libre" });
   await expect(places).toHaveCount(7);
+
+  // Toute la case se touche : elle s'étire à la hauteur de la place de
+  // l'hôte, et le bouton ne couvrait que le haut (31 octobre 2026).
+  const caseLibre = page.getByRole("list", { name: "Places du salon" }).getByRole("listitem").nth(1);
+  const [boite, bouton] = await Promise.all([caseLibre.boundingBox(), places.first().boundingBox()]);
+  expect(bouton!.height).toBeGreaterThanOrEqual(boite!.height - 8);
 
   // Échap la referme, et rend le focus à la place touchée.
   await places.first().click();
