@@ -9,9 +9,9 @@ import type { Rarete } from "@/lib/reveal/rarete";
  * par-dessus. Les autocollants ne vivaient que le temps d'une partie ; ils se
  * gardent désormais, et se comptent.
  *
- * RIEN N'EST ENREGISTRÉ À PART. Le projecteur décide de chaque autocollant
- * sans hasard, à partir des réponses (lib/multi/reveal.ts) : l'album les
- * recalcule partie par partie, à partir de ce que la base a gardé
+ * Le projecteur décide de chaque autocollant sans hasard, à partir des
+ * réponses (lib/multi/reveal.ts) : l'album rejoue chaque partie une fois, à
+ * partir de ce que la base a gardé, et enregistre ce qu'elle a donné
  * (lib/album/lire.ts). Il s'est donc rempli d'un coup de toutes les parties
  * d'avant, et il ne peut pas montrer autre chose que ce qu'on a vu.
  *

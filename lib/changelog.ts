@@ -144,6 +144,27 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.70.0",
+    date: "2026-10-31",
+    heure: "11:42",
+    pousseur: "Pierre",
+    title: "Les places libres se touchent",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Une place libre du salon se touche**&nbsp;: «&nbsp;Copier le code&nbsp;» — le lien d’invitation, comme le bouton à côté du code —, «&nbsp;Ajouter un bot&nbsp;», ou «&nbsp;Remplir avec des bots&nbsp;», un à chaque place qui reste. La place touchée se souligne&nbsp;; Échap, B ou un clic à côté referment. Les invités y trouvent le code seul&nbsp;: les bots sont à l’hôte.",
+      },
+      {
+        kind: "changement",
+        text: "**L’album enregistre tes autocollants** au lieu de rejouer toutes tes parties à chaque ouverture&nbsp;: chaque partie se compte une fois — à l’écran de fin, ou à ta première visite de l’album pour celles d’avant —, et ce qu’elle a donné ne bouge plus, même si une question est retouchée depuis. La migration 0019 ajoute deux tables à la base de jeu.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **un parcours pour la place libre** — la bulle, le focus rendu à Échap, un bot, puis la table remplie —, et quatre tests de l’album enregistré&nbsp;: une partie comptée une fois, seulement finie, marquée même sans autocollant, et deux lectures croisées qui n’écrivent qu’une fois.",
+      },
+    ],
+  },
+  {
     version: "0.69.0",
     date: "2026-10-30",
     heure: "22:32",

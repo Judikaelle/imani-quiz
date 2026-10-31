@@ -283,6 +283,39 @@ test("sans bot, le salon attend — et sa tuile des bots complète la table", as
 });
 
 /**
+ * Une place libre se touche : le code pour inviter, un bot, ou un bot à
+ * chaque place qui reste — demandé par Pierre le 31 octobre 2026.
+ */
+test("une place libre propose le code, un bot, ou de remplir la table", async ({ page }) => {
+  test.setTimeout(120_000);
+  await seConnecter(page, "Pierre", "pierre");
+  await ouvrirUnSalon(page);
+  await cran(page, "Questions", "5").click();
+  await expect(page.getByText("1/8 joueurs")).toBeVisible();
+
+  const places = page.getByRole("button", { name: "Place libre" });
+  const bulle = page.getByRole("dialog", { name: "Place libre" });
+  await expect(places).toHaveCount(7);
+
+  // Échap la referme, et rend le focus à la place touchée.
+  await places.first().click();
+  await expect(bulle.getByRole("button", { name: "Copier le code" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(bulle).toHaveCount(0);
+  await expect(places.first()).toBeFocused();
+
+  await places.first().click();
+  await bulle.getByRole("button", { name: "Ajouter un bot" }).click();
+  await expect(bulle).toHaveCount(0);
+  await expect(page.getByText("2/8 joueurs")).toBeVisible({ timeout: 20_000 });
+
+  await places.last().click();
+  await bulle.getByRole("button", { name: /Remplir avec des bots/ }).click();
+  await expect(page.getByText("8/8 joueurs")).toBeVisible({ timeout: 20_000 });
+  await expect(places).toHaveCount(0);
+});
+
+/**
  * La certitude ferme la question à l'instant du clic, sans attendre le serveur.
  *
  * Le verrou ne venait que de la prop serveur `myStaked`, qui fait l'aller-retour
