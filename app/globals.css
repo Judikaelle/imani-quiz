@@ -1820,9 +1820,12 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   }
 }
 
+/* Pendant la course au classement, deux lignes s'échangent dès qu'un score en
+   croise un autre : assez vite pour suivre la course, assez lent pour qu'on
+   voie qui passe devant qui. */
 .multi-ligne {
   transition:
-    top 0.9s cubic-bezier(0.5, 0, 0.2, 1),
+    top 0.55s cubic-bezier(0.5, 0, 0.2, 1),
     background-color 0.4s;
 }
 .multi-couloir__barre {
@@ -1832,6 +1835,11 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 
 .multi-gommette {
   animation: multi-gommette 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+/* Une annonce de la course au classement — sa vague, un dépassement : elle
+   monte en place sans tourner, un texte penché se lit mal. */
+.multi-annonce {
+  animation: multi-entre 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) both;
 }
 @keyframes multi-gommette {
   from {
@@ -1843,7 +1851,8 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   .multi-jeton,
   .multi-autocollant__place,
   .multi-vedette,
-  .multi-gommette {
+  .multi-gommette,
+  .multi-annonce {
     animation: none;
   }
   .multi-tuile,

@@ -197,6 +197,15 @@ describe("la frise d'une question", () => {
   it("plus de joueurs, plus de figures à faire tomber avant le verdict", () => {
     assert.ok(friseDe(sans, 8).verdict > friseDe(sans, 2).verdict);
   });
+
+  it("la course au classement tient le temps qu'il lui faut : le reclassement et la fin l'attendent", () => {
+    const courte = friseDe(sans, 6);
+    const longue = friseDe(sans, 6, "urnes", 6_000);
+    assert.equal(longue.vagues, longue.tableau + 600);
+    assert.equal(longue.reclassement, longue.vagues + 6_000);
+    assert.equal(longue.fin - courte.fin, 6_000 - 800);
+    assert.equal(friseDe(sans, 6, "urnes", 100).reclassement, courte.reclassement, "jamais plus court qu'avant");
+  });
 });
 
 describe("la forme du projecteur selon la table", () => {
