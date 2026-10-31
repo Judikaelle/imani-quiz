@@ -371,6 +371,9 @@ function Places({
             boxShadow: "0 6px 0 var(--candy-shadow)",
           }}
         >
+          {/* Sur toute la case, qui s'étire à la hauteur de la plus haute de
+              sa rangée — « Hôte », le rôle d'un bot : à sa seule hauteur, le
+              bouton laissait un quart de la case sans effet. */}
           {!j && (
             <button
               type="button"
@@ -379,7 +382,7 @@ function Places({
               aria-expanded={menu?.place === i}
               aria-label="Place libre"
               title={hote ? "Inviter quelqu'un, ou asseoir un bot" : "Inviter quelqu'un"}
-              className="flex w-full flex-col items-center gap-1 rounded-[1.25rem] px-2 py-3 transition-colors hover:bg-foreground/5"
+              className="flex w-full flex-1 flex-col items-center gap-1 rounded-[1.25rem] px-2 py-3 transition-colors hover:bg-foreground/5"
             >
               {libre}
             </button>

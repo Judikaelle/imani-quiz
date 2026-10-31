@@ -144,6 +144,27 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.70.1",
+    date: "2026-10-31",
+    heure: "13:02",
+    pousseur: "Pierre",
+    title: "Toute la case, et le décompte seul",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Une place libre se touche sur toute sa hauteur**&nbsp;: la case s’étire à la hauteur de la plus haute de sa rangée — «&nbsp;Hôte&nbsp;», le rôle d’un bot —, et seul son haut répondait&nbsp;; le bas restait sans effet, et le voile du survol s’y arrêtait.",
+      },
+      {
+        kind: "changement",
+        text: "**Au départ d’une partie, l’en-tête et la barre du chrono arrivent avec la question**&nbsp;: pendant le «&nbsp;3, 2, 1&nbsp;», ils attendaient seuls à l’écran, la barre pleine et les joueurs alignés. Le décompte est désormais seul, en Multijoueur, en Playoffs et en Battle Royale.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **le parcours de la place libre mesure le bouton contre sa case**, et celui du salon sans bot vérifie qu’aucune barre ne s’affiche pendant le décompte — tous deux vus rouges sans leur correctif.",
+      },
+    ],
+  },
+  {
     version: "0.70.0",
     date: "2026-10-31",
     heure: "11:42",
