@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.71.1",
+    date: "2026-11-01",
+    heure: "12:57",
+    pousseur: "Pierre",
+    title: "La bulle reste ouverte",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Une place libre touchée juste après avoir fait défiler le salon ouvre sa bulle**&nbsp;: le navigateur annonce un défilement à l’image suivante, une fois fini, et la bulle le prenait pour un défilement qui l’éloignait de sa place — elle se refermait à peine ouverte, et le toucher restait sans effet. Elle ne se referme plus que si la place a vraiment bougé.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **le parcours de la place libre ne vacille plus** — il échouait une fois sur deux, parce que Playwright fait défiler jusqu’à la place avant de la toucher —, et un parcours provoque ce défilement à coup sûr, vu rouge sans le correctif sur les deux moteurs.",
+      },
+    ],
+  },
+  {
     version: "0.71.0",
     date: "2026-10-31",
     heure: "18:29",

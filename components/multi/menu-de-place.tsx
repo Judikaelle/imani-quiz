@@ -5,6 +5,9 @@ import { createPortal } from "react-dom";
 import { copierLeLienDInvitation } from "@/components/quiz/duel-menu";
 import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
 
+/** Entre la bulle et sa place — et ce que la place peut glisser sans que la bulle la quitte. */
+const ECART = 8;
+
 /**
  * Ce qu'une place libre du salon propose quand on la touche : y inviter
  * quelqu'un, ou y asseoir un bot — un seul, ou un à chaque place qui reste.
@@ -27,7 +30,7 @@ import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
  * partant. Montée à l'ouverture seulement, elle le rendait au début de la
  * page.
  */
-export function MenuDePlace({ ancre, ...props }: { ancre: DOMRect | null } & Omit<Parameters<typeof Bulle>[0], "ancre" | "boite">) {
+export function MenuDePlace({ ancre, ...props }: { ancre: HTMLElement | null } & Omit<Parameters<typeof Bulle>[0], "ancre" | "boite">) {
   const boite = useRef<HTMLDivElement>(null);
   usePiegeAFocus(boite, ancre !== null);
   return ancre && <Bulle ancre={ancre} boite={boite} {...props} />;
@@ -42,8 +45,8 @@ function Bulle({
   remplir,
   onFermer,
 }: {
-  /** La place touchée, mesurée à l'ouverture. */
-  ancre: DOMRect;
+  /** La place touchée. */
+  ancre: HTMLElement;
   boite: RefObject<HTMLDivElement | null>;
   code: string;
   restantes: number;
@@ -55,25 +58,37 @@ function Bulle({
   const [copie, setCopie] = useState(false);
   /** L'appui a-t-il commencé à côté ? Un glisser qui finit dehors ne referme rien. */
   const appuiACote = useRef(false);
+  /** Où était la place à l'ouverture : la bulle s'y accroche. */
+  const [ici] = useState(() => ancre.getBoundingClientRect());
 
   // Mêmes gestes que le choix des matières : Échap, à la capture pour ne pas
   // ouvrir la pause par-dessus ; B ; le défilement, qui laisserait la bulle
   // loin de sa place.
+  //
+  // Le défilement seulement s'il a emmené la place. Le navigateur annonce un
+  // défilement à l'image suivante, quand il est déjà fini : celui qui venait
+  // d'amener la place à l'écran — un coup de molette, ou Playwright avant
+  // chaque clic — arrivait bulle ouverte, et la refermait aussitôt
+  // (31 octobre 2026).
   useEffect(() => {
     const echap = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       e.stopPropagation();
       onFermer();
     };
+    const defile = () => {
+      const r = ancre.getBoundingClientRect();
+      if (Math.abs(r.top - ici.top) > ECART || Math.abs(r.left - ici.left) > ECART) onFermer();
+    };
     document.addEventListener("keydown", echap, true);
     window.addEventListener("duel:fermer", onFermer);
-    window.addEventListener("scroll", onFermer, true);
+    window.addEventListener("scroll", defile, true);
     return () => {
       document.removeEventListener("keydown", echap, true);
       window.removeEventListener("duel:fermer", onFermer);
-      window.removeEventListener("scroll", onFermer, true);
+      window.removeEventListener("scroll", defile, true);
     };
-  }, [onFermer]);
+  }, [onFermer, ancre, ici]);
 
   // Le lien copié se dit dans la bulle, puis elle s'en va d'elle-même.
   useEffect(() => {
@@ -83,10 +98,10 @@ function Bulle({
   }, [copie, onFermer]);
 
   const LARGEUR = 272;
-  const centre = ancre.left + ancre.width / 2;
+  const centre = ici.left + ici.width / 2;
   const left = Math.min(Math.max(centre - LARGEUR / 2, 16), window.innerWidth - LARGEUR - 16);
-  const enDessous = window.innerHeight - ancre.bottom > 230;
-  const position = enDessous ? { top: ancre.bottom + 8 } : { bottom: window.innerHeight - ancre.top + 8 };
+  const enDessous = window.innerHeight - ici.bottom > 230;
+  const position = enDessous ? { top: ici.bottom + ECART } : { bottom: window.innerHeight - ici.top + ECART };
 
   const bouton = "candy-btn flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-sm";
 

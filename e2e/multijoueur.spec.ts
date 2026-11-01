@@ -330,6 +330,49 @@ test("une place libre propose le code, un bot, ou de remplir la table", async ({
 });
 
 /**
+ * Un défilement fini avant l'ouverture ne referme pas la bulle.
+ *
+ * Le navigateur n'annonce un défilement qu'à l'image suivante : la page qui
+ * venait de défiler jusqu'à la place le disait après le clic, et la bulle se
+ * refermait à peine ouverte. Playwright défile ainsi avant chaque clic sur
+ * une place hors de l'écran — le parcours d'au-dessus échouait une fois sur
+ * deux (31 octobre 2026) —, comme un joueur qui touche la place dans la
+ * foulée d'un coup de molette.
+ *
+ * Défiler puis toucher dans la même tâche, et attendre deux images : le
+ * défilement est alors annoncé bulle ouverte, à coup sûr. Sans l'arrivée des
+ * places, qui les fait bouger d'elles-mêmes, et sur un écran assez bas pour
+ * que la page défile.
+ */
+test("une place touchée juste après un défilement garde sa bulle", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1280, height: 600 });
+  await seConnecter(page, "Pierre", "pierre");
+  await ouvrirUnSalon(page);
+  await expect(page.getByText("1/8 joueurs")).toBeVisible();
+  const bulle = page.getByRole("dialog", { name: "Place libre" });
+
+  const defile = await page.evaluate(async () => {
+    const deuxImages = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    window.scrollTo(0, 0);
+    await deuxImages();
+    window.scrollTo(0, document.documentElement.scrollHeight);
+    const y = window.scrollY;
+    document.querySelector<HTMLElement>('[aria-label="Place libre"]')!.click();
+    await deuxImages();
+    return y;
+  });
+  expect(defile, "la page n'a pas défilé : le parcours ne prouverait rien").toBeGreaterThan(50);
+  expect(await bulle.count(), "la bulle s'est refermée sur le défilement d'avant son ouverture").toBe(1);
+  await expect(bulle.getByRole("button", { name: "Copier le code" })).toBeFocused();
+
+  // Un défilement qui éloigne la place, lui, la referme toujours.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(bulle).toHaveCount(0);
+});
+
+/**
  * La certitude ferme la question à l'instant du clic, sans attendre le serveur.
  *
  * Le verrou ne venait que de la prop serveur `myStaked`, qui fait l'aller-retour
