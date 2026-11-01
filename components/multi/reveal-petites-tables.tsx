@@ -4,10 +4,12 @@ import { EnTeteDeLaCourse, etatDeLaCourse, fondDuTotal, MonAddition, Piece, piec
 import { Autocollant, Creneau, emojiDe, Figure, libelleDe, secondes, signe, tuilesDe } from "@/components/multi/reveal-pieces";
 import { playerName } from "@/lib/duel/display";
 import type { Course } from "@/lib/multi/course-au-classement";
+import type { Bataille } from "@/lib/multi/bataille-au-temps";
+import { SceneBataille } from "@/components/multi/bataille-au-temps";
 import type { Trappes } from "@/lib/multi/trappes";
 import { BulleSi, classesDeLaTuile, etatDeLaTuile, mouvementDuJeton } from "@/components/multi/trappes";
 import type { LigneDeRecap } from "@/lib/multi/etat";
-import { CHUTE_PAR_FIGURE_MS, type Frise, type Histoire, type mouvementsDe, VEDETTE_EN_PLACE_MS } from "@/lib/multi/reveal";
+import { CHUTE_PAR_FIGURE_MS, type Frise, type Histoire, type mouvementsDe, type Vedette, VEDETTE_EN_PLACE_MS } from "@/lib/multi/reveal";
 
 /**
  * Le projecteur des petites tables — voir `formatDuProjecteur`
@@ -90,8 +92,8 @@ function AutocollantDuTroupeau({ ligne, histoire, trappes, elapsed, echelle }: {
  * Un panneau chacun, de part et d'autre des propositions : la figure de
  * chacun se pose sur la sienne, puis le verdict. Il n'y a pas de vedette à
  * tirer de deux personnes — les deux sont à l'écran, et leurs autocollants se
- * collent sur leur panneau. Le photo-finish, quand il a lieu, court dessous,
- * une barre chacun vers son côté.
+ * collent sur leur panneau. Quand les deux ont juste, la bataille au temps
+ * prend la place des propositions, le temps de se courir.
  *
  * Le score aussi est sur le panneau, du début à la fin de la question (Pierre,
  * le 1er novembre 2026) : il s'ouvrait sur un écran à lui, une fois les tuiles
@@ -111,6 +113,8 @@ export function SceneFace({
   partis,
   username,
   avatarDe,
+  bataille,
+  tempsLisible,
 }: {
   ligne: LigneDeRecap;
   histoire: Histoire;
@@ -118,6 +122,10 @@ export function SceneFace({
   /** Quand chaque tuile tombe, et le face-à-face (lib/multi/trappes.ts). */
   trappes: Trappes;
   course: Course;
+  /** La bataille au temps, quand les deux ont juste : `t` depuis son début, et si elle est à l'écran. */
+  bataille: { bataille: Bataille; t: number; eclair: Vedette | null; enCours: boolean } | null;
+  /** Le temps de chacun ne se lit qu'une fois sa bataille jouée (`quandLeTempsSeLit`). */
+  tempsLisible: (u: string) => boolean;
   avant: Record<string, number>;
   mouvements: Mouvements;
   elapsed: number;
@@ -132,7 +140,6 @@ export function SceneFace({
   const [gauche, droite] = soiDAbord(joueurs, username);
   const ordre = ordreDeChute(ligne, joueurs);
   const tombe = (u: string) => ligne.reponses[u] !== undefined && elapsed >= frise.tuiles + ordre.indexOf(u) * CHUTE_PAR_FIGURE_MS;
-  const verdictDonne = elapsed >= frise.verdict;
   // Le verdict de chacun tombe avec sa tuile : plus tôt quand elle est d'une trappe.
   const decide = (u: string) => {
     const choix = ligne.reponses[u]?.choice;
@@ -150,6 +157,7 @@ export function SceneFace({
         frise={frise}
         elapsed={elapsed}
         verdictDonne={decide(u)}
+        tempsLisible={tempsLisible(u)}
         score={c.arrondis[u] ?? 0}
         enTete={c.rangs.get(u) === 1 && !(mouvements.premiere && !c.finie)}
         piece={
@@ -157,9 +165,7 @@ export function SceneFace({
             ? pieceDe(c.vague, u, ligne)
             : c.finie
               ? { texte: `${signe(ligne.points[u] ?? 0)} cette question`, fond: fondDuTotal(ligne.points[u] ?? 0) }
-              : verdictDonne && ligne.vitesse === u
-                ? { texte: "⚡", fond: "var(--candy-gold)" }
-                : null
+              : null
         }
         sticker={mouvements.sticker?.username === u && elapsed >= frise.stickerDuTableau ? mouvements.sticker : null}
         moi={u === username}
@@ -179,7 +185,21 @@ export function SceneFace({
       <EnTeteDeLaCourse course={course} t={t} username={username} />
       <div className="grid items-stretch gap-6 md:grid-cols-[minmax(0,1fr)_22rem_minmax(0,1fr)]">
         {panneau(gauche)}
-        {/* L'écart tient la bulle « Si c'est… » d'une tuile sans couvrir la suivante. */}
+        {bataille?.enCours ? (
+          <div className="flex flex-col justify-center">
+            <SceneBataille
+              bataille={bataille.bataille}
+              t={bataille.t}
+              questionId={ligne.question.id}
+              eclair={bataille.eclair}
+              username={username}
+              partis={partis}
+              avatarDe={avatarDe}
+              compacte
+            />
+          </div>
+        ) : (
+        /* L'écart tient la bulle « Si c'est… » d'une tuile sans couvrir la suivante. */
         <div className="flex flex-col justify-center gap-6">
           {tuilesDe(ligne).map((tuile) => {
             const juste = tuile === ligne.answer || Object.values(ligne.reponses).some((r) => r?.choice === tuile && r.correct);
@@ -221,16 +241,9 @@ export function SceneFace({
             </div>
           )}
         </div>
+        )}
         {panneau(droite)}
       </div>
-
-      {frise.course !== null && elapsed >= frise.course && (
-        <div className="duel-rise grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4" data-course="">
-          <CouloirDeFace u={gauche} ligne={ligne} elapsed={elapsed} debut={frise.course} sens="gauche" />
-          <span className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground">Photo-finish</span>
-          <CouloirDeFace u={droite} ligne={ligne} elapsed={elapsed} debut={frise.course} sens="droite" />
-        </div>
-      )}
 
       {gauche && droite && (
         <div className="flex flex-col gap-1.5" style={{ boxShadow: c.lent ? "0 0 0 4px var(--candy-gold)" : undefined, borderRadius: "999px" }}>
@@ -260,6 +273,7 @@ function PanneauDeFace({
   frise,
   elapsed,
   verdictDonne,
+  tempsLisible,
   score,
   enTete,
   piece,
@@ -275,6 +289,7 @@ function PanneauDeFace({
   elapsed: number;
   /** Sa tuile s'est décidée : tombée à une trappe, ou allumée au verdict. */
   verdictDonne: boolean;
+  tempsLisible: boolean;
   /** Le score de la partie, à l'instant : la course le fait monter. */
   score: number;
   enTete: boolean;
@@ -319,7 +334,7 @@ function PanneauDeFace({
         {verdictDonne ? (r ? (r.correct ? "Juste" : "Raté") : "Sans réponse") : ""}
       </span>
       <div className="flex flex-wrap justify-center gap-2 text-sm font-bold text-muted-foreground">
-        {r && <span className="rounded-full bg-foreground/5 px-3 py-1">{secondes(r.ms)}</span>}
+        {r && <span className={`rounded-full bg-foreground/5 px-3 py-1 ${tempsLisible ? "" : "invisible"}`}>{secondes(r.ms)}</span>}
         <span className="rounded-full bg-foreground/5 px-3 py-1">
           {emojiDe(r?.confidence)} {libelleDe(r?.confidence)}
         </span>
@@ -330,36 +345,6 @@ function PanneauDeFace({
       </span>
       <Piece piece={piece} grande />
     </div>
-  );
-}
-
-/** La barre d'un joueur au photo-finish : elle part du milieu et court vers son côté. */
-function CouloirDeFace({ u, ligne, elapsed, debut, sens }: { u: string | undefined; ligne: LigneDeRecap; elapsed: number; debut: number; sens: "gauche" | "droite" }) {
-  const r = u === undefined ? undefined : ligne.reponses[u];
-  if (!u || !r) return <span />;
-  const part = Math.min(1, r.ms / ligne.limitMs);
-  const parti = elapsed >= debut + 300;
-  const arrive = elapsed >= debut + 2_300;
-  const temps = (
-    <span className="shrink-0 font-mono text-xs text-muted-foreground">
-      {secondes(r.ms)}
-      {arrive && ligne.vitesse === u ? " ⚡" : ""}
-    </span>
-  );
-  return (
-    <span className={`flex items-center gap-3 ${sens === "gauche" ? "flex-row" : "flex-row-reverse"}`} data-couloir={u}>
-      {temps}
-      <span className="relative h-5 flex-1 overflow-hidden rounded-full bg-foreground/10">
-        <span
-          className={`multi-couloir__barre absolute inset-y-0 rounded-full ${sens === "gauche" ? "right-0" : "left-0"}`}
-          style={{
-            width: parti ? `${part * 100}%` : "0%",
-            transitionDuration: `${Math.round(2_000 * part)}ms`,
-            background: r.correct ? VERT : "color-mix(in srgb, var(--candy-lose) 70%, var(--card))",
-          }}
-        />
-      </span>
-    </span>
   );
 }
 
@@ -384,12 +369,15 @@ export function SceneColonnes({
   partis,
   username,
   avatarDe,
+  tempsLisible,
 }: {
   ligne: LigneDeRecap;
   histoire: Histoire;
   frise: Frise;
   /** Quand chaque tuile tombe, et le face-à-face (lib/multi/trappes.ts). */
   trappes: Trappes;
+  /** Le temps de chacun ne se lit qu'une fois sa bataille jouée (`quandLeTempsSeLit`). */
+  tempsLisible: (u: string) => boolean;
   elapsed: number;
   joueurs: string[];
   partis: string[];
@@ -398,7 +386,6 @@ export function SceneColonnes({
 }) {
   const ordre = ordreDeChute(ligne, joueurs);
   const tombe = (u: string) => ligne.reponses[u] !== undefined && elapsed >= frise.tuiles + ordre.indexOf(u) * CHUTE_PAR_FIGURE_MS;
-  const verdictDonne = elapsed >= frise.verdict;
   const tuiles = tuilesDe(ligne);
   // La colonne de chacun prend son verdict avec sa tuile : plus tôt quand elle est d'une trappe.
   const decide = (u: string) => {
@@ -479,12 +466,14 @@ export function SceneColonnes({
                 <span className="line-clamp-2 break-words">{r ? (tombe(u) ? r.choice : "…") : "Sans réponse"}</span>
               </span>
               <span className="flex flex-col items-center text-xs font-bold text-muted-foreground">
-                {r && <span>{secondes(r.ms)}</span>}
+                {r && <span className={tempsLisible(u) ? undefined : "invisible"}>{secondes(r.ms)}</span>}
                 <span>
                   {emojiDe(r?.confidence)} {libelleDe(r?.confidence)}
                 </span>
               </span>
-              <span className="text-[2.75rem] leading-none" style={{ fontFamily: "var(--font-display)", color: couleurDesPoints(points), opacity: verdictDonne ? 1 : 0 }}>
+              {/* Le total de la question, une fois la course courue : au verdict,
+                  il disait déjà qui avait pris le point de vitesse. */}
+              <span className="text-[2.75rem] leading-none" style={{ fontFamily: "var(--font-display)", color: couleurDesPoints(points), opacity: elapsed >= frise.reclassement ? 1 : 0 }}>
                 {signe(points)}
                 {ligne.vitesse === u ? " ⚡" : ""}
               </span>

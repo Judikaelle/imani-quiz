@@ -1921,11 +1921,6 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
     top 0.55s cubic-bezier(0.5, 0, 0.2, 1),
     background-color 0.4s;
 }
-.multi-couloir__barre {
-  transition-property: width;
-  transition-timing-function: linear;
-}
-
 .multi-gommette {
   animation: multi-gommette 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) both;
 }
@@ -1954,8 +1949,7 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
     animation: none;
   }
   .multi-tuile,
-  .multi-ligne,
-  .multi-couloir__barre {
+  .multi-ligne {
     transition: none;
   }
 }

@@ -103,6 +103,20 @@ export interface Course {
   ordreAvant: string[];
   /** Le plus bas et le plus haut score de la course, pour la longueur des barres. */
   bornes: { bas: number; haut: number };
+  /**
+   * La bataille au temps, juste avant la vague du chrono : la course s'y
+   * arrête le temps qu'elle soit courue (lib/multi/bataille-au-temps.ts).
+   */
+  bataille: { debut: number; fin: number } | null;
+}
+
+/**
+ * Le classement d'avant la question : par score, et à égalité, dans l'ordre
+ * de la table. Il départage les égalités de la course, et range les couloirs
+ * de la bataille au temps.
+ */
+export function ordreAvantDe(avant: Record<string, number>, joueurs: string[]): string[] {
+  return [...joueurs].sort((a, b) => (avant[b] ?? 0) - (avant[a] ?? 0) || joueurs.indexOf(a) - joueurs.indexOf(b));
 }
 
 /** Seul en tête, ou personne. */
@@ -135,6 +149,10 @@ function regleDesMises(
  *
  * `partis` courent aussi — leurs silences leur coûtent —, mais aucun
  * croisement ne les nomme : on ne braque pas le projecteur sur une chaise vide.
+ *
+ * `bataille` : ce que dure la bataille au temps, quand il y en a une. Elle se
+ * joue avant la vague du chrono, même vide — deux premiers ex æquo, personne
+ * n'a le point, et la course reprend à la série.
  */
 export function courseDe({
   avant,
@@ -143,6 +161,7 @@ export function courseDe({
   joueurs,
   partis = [],
   premiere = false,
+  bataille,
 }: {
   avant: Record<string, number>;
   detail: Record<string, DetailDesPoints | undefined>;
@@ -150,11 +169,10 @@ export function courseDe({
   joueurs: string[];
   partis?: string[];
   premiere?: boolean;
+  bataille?: number;
 }): Course {
-  const idx = new Map(
-    [...joueurs].sort((a, b) => (avant[b] ?? 0) - (avant[a] ?? 0) || joueurs.indexOf(a) - joueurs.indexOf(b)).map((u, i) => [u, i]),
-  );
-  const ordreAvant = [...idx.keys()];
+  const ordreAvant = ordreAvantDe(avant, joueurs);
+  const idx = new Map(ordreAvant.map((u, i) => [u, i]));
   const devant = (o: Record<string, number>, i: string, j: string) => o[i] > o[j] + EPS || (Math.abs(o[i] - o[j]) <= EPS && idx.get(i)! < idx.get(j)!);
   const annonce = (u: string) => !partis.includes(u);
 
@@ -167,8 +185,13 @@ export function courseDe({
   let ralentiPris = premiere;
   let c = 0;
   const vagues: VagueDeCourse[] = [];
+  let pause: Course["bataille"] = null;
 
   for (const V of VAGUES) {
+    if (V.cle === "chrono" && bataille !== undefined) {
+      pause = { debut: c, fin: c + bataille };
+      c = pause.fin;
+    }
     const delta: Record<string, number> = {};
     for (const u of joueurs) delta[u] = detail[u]?.[V.cle] ?? 0;
     const etendue = Math.max(...joueurs.map((u) => Math.abs(delta[u])));
@@ -280,7 +303,15 @@ export function courseDe({
       : null,
     ordreAvant,
     bornes: { bas, haut },
+    bataille: pause,
   };
+}
+
+/** Quand la bataille est à l'écran : de son début à la fin de la vague du chrono, qui la paie. */
+export function batailleALEcran(course: Course): { de: number; a: number } | null {
+  if (!course.bataille) return null;
+  const chrono = course.vagues.find((v) => v.cle === "chrono");
+  return { de: course.bataille.debut, a: chrono?.fin ?? course.bataille.fin };
 }
 
 /** Le temps qu'il faut aux barres pour parcourir `g` points, ralenti compris. */
