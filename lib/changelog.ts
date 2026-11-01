@@ -146,7 +146,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.73.1",
     date: "2026-11-01",
-    heure: "14:40",
+    heure: "14:41",
     pousseur: "Pierre",
     title: "Entrée a répondu",
     entries: [
@@ -157,6 +157,10 @@ export const CHANGELOG: Release[] = [
       {
         kind: "changement",
         text: "Outillage&nbsp;: **le parcours de la royale au clavier ne vacille plus en Firefox**. Pour savoir qu’Entrée avait répondu, il attendait que les propositions se ferment — or en royale c’est le chrono qui les ferme, 9,7&nbsp;s après leur ouverture, et l’attente ne durait que dix secondes depuis Entrée. Mesurée, elle prenait 9,4 à 9,98&nbsp;s, et sous la charge du hook elle a dépassé. Elle passait aussi quand Entrée ne faisait rien. Le parcours lit maintenant la proposition choisie&nbsp;: vu rouge sans le correctif, et avec Entrée cassée exprès, là où l’ancien passait.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **les parcours ne jouent plus contre le serveur d’une autre copie de travail**. Hors de la porte, ils réutilisaient le premier serveur levé sur leur port, celui de toutes les copies de la machine&nbsp;: lancés dans un worktree, ils ont joué en silence le code de la copie principale, puis perdu la connexion quand elle s’est arrêtée. Le serveur des parcours dit maintenant d’où il vient (`/api/parcours/copie`, muette hors d’eux), et leur préparation refuse un autre serveur — ou un serveur qui ne sait pas le dire — en disant lequel, et quoi faire. Neuf tests, vus rouges en cassant chaque règle.",
       },
     ],
   },
