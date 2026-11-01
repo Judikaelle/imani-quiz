@@ -147,6 +147,8 @@ export function MonAddition({
     .filter((v) => t >= v.debut && v.delta[username])
     .map((v) => ({ cle: v.cle, nom: v.cle === "reponse" ? "réponse" : null, piece: pieceDe(v, username, ligne)! }));
   const finie = t >= course.duree;
+  // Rien à additionner avant la première vague : la place reste tenue, sans « Toi » seul.
+  if (pieces.length === 0 && !finie) return <div className="mt-3 min-h-9" />;
   const total = course.vagues.reduce((a, v) => a + (v.delta[username] ?? 0), 0);
   let place = "";
   if (finie && rangAvant !== undefined) {

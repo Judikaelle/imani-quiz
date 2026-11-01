@@ -144,6 +144,31 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.74.0",
+    date: "2026-11-01",
+    heure: "15:48",
+    pousseur: "Pierre",
+    title: "Le classement ne quitte plus l’écran",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Au projecteur du Multijoueur, le classement reste à côté des tuiles du début à la fin de chaque question**, au lieu d’ouvrir son propre écran une fois les tuiles parties. Chacun y reçoit son ✓ ou son ✗ quand sa tuile tombe, puis la course y fait arriver les points, vague par vague, pendant que les tuiles restent à l’écran. Le tableau d’après et le podium à trois ou quatre disparaissent avec lui.",
+      },
+      {
+        kind: "changement",
+        text: "**À deux, le score est sur chaque panneau**, en grand, avec la couronne de qui mène&nbsp;; la course le fait monter sous la jauge de la part des points, et l’écran de score séparé disparaît.",
+      },
+      {
+        kind: "changement",
+        text: "La page du projecteur s’élargit pour tenir le classement à côté des tuiles — il passe dessous sur un écran étroit —, et **les autocollants détachés y vont dans la pile de la barre du haut**, plutôt que dans des marges qui n’existent plus. Ils retrouvent les marges au classement de fin. Les bulles «&nbsp;Si c’est…&nbsp;» tiennent dans la largeur de leur tuile.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **le parcours à trois vérifie le classement à côté des tuiles** et la pile de la barre pendant le projecteur&nbsp;; celui à deux, le score sur chaque panneau.",
+      },
+    ],
+  },
+  {
     version: "0.73.1",
     date: "2026-11-01",
     heure: "14:41",

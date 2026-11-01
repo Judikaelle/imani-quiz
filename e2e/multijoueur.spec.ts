@@ -86,6 +86,8 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
     await expect(page.getByText("Question 1/5")).toBeVisible();
     await expect(page.locator("[data-tuile][data-verdict=juste]").first()).toBeVisible({ timeout: 20_000 });
     await expect(page.locator("[data-colonne]")).toHaveCount(3);
+    // Le classement est déjà là, à côté des tuiles : il ne quitte plus l'écran (1er novembre 2026).
+    await expect(page.locator("[data-classement-en-direct] [data-ligne]")).toHaveCount(3);
   }
 
   // L'invité ne mène pas : il le voit dit, sans bouton pour avancer.
@@ -105,20 +107,19 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
   await expect(a.getByText("Question 2/5")).toBeVisible({ timeout: 20_000 });
   await expect(b.getByText("Question 2/5")).toBeVisible({ timeout: 20_000 });
 
-  // Sa carte partie, il reste — mais rangé dans une marge, à côté de la
-  // colonne du jeu, où il ne cache rien. Il restait à sa place et se posait
-  // sur l'écran suivant : le podium, l'en-tête du classement, la colonne des
-  // points (11 octobre 2026) ; puis il s'empilait au milieu de la barre du
-  // haut (28 octobre). La fenêtre des parcours fait 1 280 px : la colonne
-  // (1 024 px, retrait de 40 px compris) laisse son contenu entre 168 et
-  // 1 112 px, et la barre tient dans les 64 premiers pixels.
-  const enMarge = a.locator("[data-planche][data-marges] [data-en-marge]");
-  await expect(enMarge.first()).toBeAttached({ timeout: 10_000 });
+  // Sa carte partie, il reste — sans rien cacher. Il restait à sa place et se
+  // posait sur l'écran suivant (11 octobre 2026). Depuis que le classement
+  // reste à côté des tuiles (1er novembre 2026), le projecteur prend toute la
+  // largeur, marges comprises : le sticker va dans la pile de la barre du
+  // haut, entre ses deux coins, dans les 64 premiers pixels. Les autres écrans
+  // le rangent toujours dans une marge.
+  const dansLaPile = a.locator("[data-planche]:not([data-marges]) [data-dans-la-pile]");
+  await expect(dansLaPile.first()).toBeAttached({ timeout: 10_000 });
+  await expect(a.locator("[data-planche][data-marges]")).toHaveCount(0);
   await expect(async () => {
-    for (const sticker of await enMarge.all()) {
+    for (const sticker of await dansLaPile.all()) {
       const boite = (await sticker.boundingBox())!;
-      expect(boite.y).toBeGreaterThanOrEqual(64);
-      expect(boite.x + boite.width <= 168 || boite.x >= 1112).toBe(true);
+      expect(boite.y).toBeLessThan(64);
     }
   }).toPass({ timeout: 5_000 });
 
@@ -137,9 +138,10 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
     await expect(page.locator("[data-case]")).toHaveCount(15);
   }
 
-  // Ses autocollants l'ont suivi jusqu'au classement ; ils ne le suivent pas
-  // au menu, où ils couvraient l'accueil de part et d'autre (30 octobre 2026).
-  await expect(enMarge.first()).toBeAttached();
+  // Ses autocollants l'ont suivi jusqu'au classement — où, le projecteur
+  // parti, ils retrouvent les marges ; ils ne le suivent pas au menu, où ils
+  // couvraient l'accueil de part et d'autre (30 octobre 2026).
+  await expect(a.locator("[data-planche][data-marges] [data-en-marge]").first()).toBeAttached();
   await a.getByRole("button", { name: "Aller au menu principal" }).click();
   await expect(a).toHaveURL(/\/$/, { timeout: 20_000 });
   await expect(a.getByRole("link", { name: "Historique" })).toBeVisible();
@@ -521,7 +523,8 @@ test("à deux, le projecteur se joue en face-à-face", async ({ page }) => {
   await expect(page.locator("[data-si]").first()).toContainText("Si c’est ça");
   await expect(page.locator("[data-tuile][data-verdict=juste]").first()).toBeVisible({ timeout: 20_000 });
 
-  // Puis le score : deux côtés, pas un tableau de deux lignes.
+  // Puis la course : le score de chacun monte sur son panneau, sans changer
+  // d'écran (1er novembre 2026).
   await expect(page.locator('[data-reveal-multi="tableau"]')).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByRole("list", { name: "Classement provisoire" }).locator("[data-ligne]")).toHaveCount(2);
+  await expect(page.locator("[data-panneau] [data-score]")).toHaveCount(2);
 });
