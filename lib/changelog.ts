@@ -144,6 +144,35 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.73.0",
+    date: "2026-11-01",
+    heure: "14:21",
+    pousseur: "Pierre",
+    title: "Les trappes et le face-à-face",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Au projecteur du Multijoueur, les mauvaises réponses tombent une à une**, au lieu que toutes les tuiles prennent leur couleur ensemble&nbsp;: la plus légère d’abord, une tuile vide plus vite. **Puis les deux dernières se font face**, la lumière passant de l’une à l’autre de plus en plus vite, avant que l’une tombe et que la bonne s’allume. À la dernière question, le face-à-face dure plus longtemps.",
+      },
+      {
+        kind: "ajout",
+        text: "**«&nbsp;Si c’est ça&nbsp;: …&nbsp;»** sous chacune des deux tuiles du face-à-face&nbsp;: qui prendrait ou garderait la tête — à la finale, qui gagnerait la partie —, sinon ta place, sinon combien auraient trouvé. Calculé avec tout le barème, série et éclair compris&nbsp;; il dit l’enjeu des deux côtés, jamais le résultat.",
+      },
+      {
+        kind: "ajout",
+        text: "**La mise, c’est la hauteur de la chute**&nbsp;: quand sa tuile tombe, une figure descend d’autant plus bas que sa mise était haute, et un 🎯 raté fait trembler la tuile&nbsp;; **un 🎲 raté ouvre un parachute** — il rapporte quand même 7 points. Sur la bonne tuile, les figures bondissent de la hauteur de leur mise.",
+      },
+      {
+        kind: "changement",
+        text: "**Rien ne s’y devine avant le verdict**&nbsp;: chaque temps a sa durée fixe, et la tuile qui affronte la bonne est tirée au sort parmi les autres, la question pour graine — le même tirage sur tous les écrans. Le panneau ou la colonne de chacun prend son verdict avec sa tuile, et l’autocollant du troupeau se colle quand elle tombe. Une question prend environ cinq secondes de plus. Une question à réponse libre garde le verdict d’avant.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **treize tests pour les trappes** — l’ordre de chute, le face-à-face qui ne dépend pas des votes, «&nbsp;Si c’est…&nbsp;» avec la série, la lumière qui accélère —, vus rouges sur le verdict d’avant. Le parcours à deux vérifie les deux bulles du face-à-face.",
+      },
+    ],
+  },
+  {
     version: "0.72.0",
     date: "2026-11-01",
     heure: "13:48",

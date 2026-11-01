@@ -194,6 +194,14 @@ describe("la frise d'une question", () => {
     assert.ok(avecCourse.tableau > f.tableau);
   });
 
+  it("au bout des trappes, le verdict tombe quand elles le disent, et tout le reste suit", () => {
+    const avant = friseDe(sans, 6);
+    const apres = friseDe(sans, 6, "urnes", 800, avant.verdict + 6_000);
+    assert.equal(apres.verdict, avant.verdict + 6_000);
+    assert.equal(apres.tableau - avant.tableau, 6_000);
+    assert.equal(apres.fin - avant.fin, 6_000);
+  });
+
   it("plus de joueurs, plus de figures à faire tomber avant le verdict", () => {
     assert.ok(friseDe(sans, 8).verdict > friseDe(sans, 2).verdict);
   });
