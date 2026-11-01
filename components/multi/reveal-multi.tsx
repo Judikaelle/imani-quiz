@@ -4,15 +4,15 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { Autocollant, Creneau, emojiDe, Figure, libelleDe, secondes, signe, tuilesDe } from "@/components/multi/reveal-pieces";
-import { EnTeteDeLaCourse, etatDeLaCourse, fondDuTotal, MonAddition, Piece, pieceDe } from "@/components/multi/course-au-classement";
 import { playerName } from "@/lib/duel/display";
 import type { EtatDePartie, LigneDeRecap } from "@/lib/multi/etat";
-import { type Course, courseDe } from "@/lib/multi/course-au-classement";
+import { courseDe } from "@/lib/multi/course-au-classement";
 import { lireOrdresVus, ordreDesTuiles } from "@/lib/multi/ordre-des-tuiles";
 import { seriesAvant, type Trappes, trappesDe } from "@/lib/multi/trappes";
 import { BulleSi, classesDeLaTuile, etatDeLaTuile, mouvementDuJeton } from "@/components/multi/trappes";
 import { REPLI_DU_REVEAL_MS } from "@/lib/multi/regles";
-import { SceneColonnes, SceneFace, ScenePodium, SceneScoreFace, SceneUrnes } from "@/components/multi/reveal-petites-tables";
+import { SceneColonnes, SceneFace, SceneUrnes } from "@/components/multi/reveal-petites-tables";
+import { ClassementEnDirect } from "@/components/multi/classement-en-direct";
 import {
   type Autocollant as DonneesDAutocollant,
   CHUTE_PAR_FIGURE_MS,
@@ -22,10 +22,10 @@ import {
   histoireDe,
   mouvementsDe,
   PAUSE_APRES_LA_QUESTION_MS,
-  type Vedette,
   VEDETTE_EN_PLACE_MS,
 } from "@/lib/multi/reveal";
 import { readRevealMultiAuto, writeRevealMultiAuto } from "@/lib/settings";
+import { prendreLesMarges } from "@/lib/stickers/planche";
 
 /**
  * Le projecteur à plusieurs : la foule, les vedettes, le classement.
@@ -79,6 +79,11 @@ export function RevealMulti({
   const histoire = useMemo(() => (ligne ? histoireDe(ligne, joueurs, partis) : null), [ligne, joueurs, partis]);
   // La forme suit la table : le face-à-face, les colonnes, les urnes ou la foule.
   const format = formatDuProjecteur(joueurs.length);
+  // À trois et plus, le classement s'ajoute à côté des tuiles et la page
+  // s'élargit jusqu'aux bords : les autocollants détachés vont dans la pile de
+  // la barre plutôt que dans des marges qui n'existent plus (lib/stickers/planche.ts).
+  const avecClassement = format !== "face";
+  useEffect(() => (avecClassement ? prendreLesMarges() : undefined), [avecClassement]);
   const mouvements = useMemo(
     () => (ligne ? mouvementsDe(index > 0 ? recap[index - 1].cumul : null, ligne.cumul, joueurs, ligne.questionId, partis) : null),
     [ligne, recap, index, joueurs, partis],
@@ -205,11 +210,17 @@ export function RevealMulti({
           : frise.vedettes !== null && elapsed >= frise.vedettes
             ? "vedettes"
             : premierTemps;
+  // Le classement ne quitte plus l'écran (components/multi/classement-en-direct.tsx) :
+  // quand la course part, la scène de gauche revient aux tuiles, décidées.
+  const gauche = scene === "tableau" ? premierTemps : scene;
   const petiteTable = { ligne, histoire, frise, trappes, elapsed, joueurs, partis, username, avatarDe };
-  const laCourse = { ligne, course, avant };
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-10 pb-10 pt-[max(5vh,4.5rem)]" data-reveal-multi={scene} data-format={format}>
+    <div
+      className={`mx-auto flex min-h-dvh w-full flex-col px-10 pb-10 pt-[max(5vh,4.5rem)] ${avecClassement ? "max-w-7xl" : "max-w-5xl"}`}
+      data-reveal-multi={scene}
+      data-format={format}
+    >
       <div className="mb-3 flex items-center justify-between gap-4 text-sm text-muted-foreground">
         <span className="font-black">
           Question {index + 1}/{etat.totalQuestions}
@@ -230,71 +241,49 @@ export function RevealMulti({
         )}
       </div>
 
-      <div className="flex-1">
-        {scene === "prelude" && (
-          <p className="duel-pulse py-16 text-center text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
-            Le projecteur s&apos;allume…
-          </p>
-        )}
-        {scene === "tuiles" && (
-          <SceneTuiles
+      <div className={avecClassement ? "grid flex-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]" : "flex-1"}>
+        <div className="min-w-0">
+          {gauche === "prelude" && (
+            <p className="duel-pulse py-16 text-center text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
+              Le projecteur s&apos;allume…
+            </p>
+          )}
+          {gauche === "tuiles" && (
+            <SceneTuiles
+              ligne={ligne}
+              elapsed={elapsed}
+              debut={frise.tuiles}
+              trappes={trappes}
+              troupeau={histoire.troupeau}
+              avatarDe={avatarDe}
+              joueurs={joueurs}
+              partis={partis}
+            />
+          )}
+          {gauche === "face" && <SceneFace {...petiteTable} course={course} avant={avant} mouvements={mouvements} />}
+          {gauche === "colonnes" && <SceneColonnes {...petiteTable} />}
+          {gauche === "urnes" && <SceneUrnes {...petiteTable} />}
+          {gauche === "vedettes" && (
+            <SceneVedettes
+              ligne={ligne}
+              histoire={histoire}
+              elapsed={elapsed}
+              debut={frise.vedettes!}
+              avatarDe={avatarDe}
+              joueurs={joueurs}
+              partis={partis}
+            />
+          )}
+          {gauche === "course" && <SceneCourse ligne={ligne} elapsed={elapsed} debut={frise.course!} avatarDe={avatarDe} />}
+        </div>
+        {avecClassement && (
+          <ClassementEnDirect
+            questionId={ligne.question.id}
             ligne={ligne}
-            elapsed={elapsed}
-            debut={frise.tuiles}
+            course={course}
+            avant={avant}
+            mouvements={mouvements}
             trappes={trappes}
-            troupeau={histoire.troupeau}
-            avatarDe={avatarDe}
-            joueurs={joueurs}
-            partis={partis}
-          />
-        )}
-        {scene === "face" && <SceneFace {...petiteTable} />}
-        {scene === "colonnes" && <SceneColonnes {...petiteTable} />}
-        {scene === "urnes" && <SceneUrnes {...petiteTable} />}
-        {scene === "vedettes" && (
-          <SceneVedettes
-            ligne={ligne}
-            histoire={histoire}
-            elapsed={elapsed}
-            debut={frise.vedettes!}
-            avatarDe={avatarDe}
-            joueurs={joueurs}
-            partis={partis}
-          />
-        )}
-        {scene === "course" && <SceneCourse ligne={ligne} elapsed={elapsed} debut={frise.course!} avatarDe={avatarDe} />}
-        {scene === "tableau" && format === "face" && (
-          <SceneScoreFace
-            {...laCourse}
-            questionId={ligne.question.id}
-            mouvements={mouvements}
-            frise={frise}
-            elapsed={elapsed}
-            joueurs={joueurs}
-            partis={partis}
-            username={username}
-            avatarDe={avatarDe}
-            index={index}
-            total={etat.totalQuestions}
-          />
-        )}
-        {scene === "tableau" && format === "colonnes" && (
-          <ScenePodium
-            {...laCourse}
-            questionId={ligne.question.id}
-            mouvements={mouvements}
-            frise={frise}
-            elapsed={elapsed}
-            partis={partis}
-            username={username}
-            avatarDe={avatarDe}
-          />
-        )}
-        {scene === "tableau" && (format === "urnes" || format === "foule") && (
-          <SceneTableau
-            {...laCourse}
-            questionId={ligne.question.id}
-            mouvements={mouvements}
             elapsed={elapsed}
             vagues={frise.vagues}
             reclassement={frise.reclassement}
@@ -302,7 +291,8 @@ export function RevealMulti({
             avatarDe={avatarDe}
             username={username}
             partis={partis}
-            question={format === "urnes" ? { ligne, vedettes: histoire.vedettes, enPlace: frise.enPlace } : undefined}
+            // Les urnes n'ont pas de scène des vedettes : leurs autocollants se collent sur leur ligne.
+            vedettes={format === "urnes" && frise.enPlace !== null ? { liste: histoire.vedettes, enPlace: frise.enPlace } : undefined}
           />
         )}
       </div>
@@ -576,205 +566,5 @@ function SceneCourse({
         })}
       </div>
     </div>
-  );
-}
-
-/** L'écart entre deux lignes du tableau : resserré au-delà de six, pour que huit tiennent avec le bouton sous elles. */
-const pasDuTableau = (lignes: number) => (lignes > 6 ? 3.25 : 3.75);
-
-function SceneTableau({
-  questionId,
-  ligne,
-  course,
-  avant,
-  mouvements,
-  elapsed,
-  vagues,
-  reclassement,
-  stickerDuTableau,
-  avatarDe,
-  username,
-  partis,
-  question,
-}: {
-  /** Pour nommer l'autocollant du tableau — voir Autocollant. */
-  questionId: string;
-  ligne: LigneDeRecap;
-  /** La course au classement : les points arrivent en vagues (lib/multi/course-au-classement.ts). */
-  course: Course;
-  avant: Record<string, number>;
-  mouvements: ReturnType<typeof mouvementsDe>;
-  elapsed: number;
-  vagues: number;
-  reclassement: number;
-  stickerDuTableau: number;
-  avatarDe: (u: string) => string | null;
-  username: string;
-  partis: string[];
-  /**
-   * Les urnes, à cinq ou six : des lignes plus hautes, où chacun dit aussi ce
-   * qu'il a fait à cette question, et où les vedettes collent leur
-   * autocollant — elles n'ont pas eu de scène (lib/multi/reveal.ts).
-   */
-  question?: { ligne: LigneDeRecap; vedettes: Vedette[]; enPlace: number | null };
-}) {
-  const apres = elapsed >= reclassement;
-  const t = elapsed - vagues;
-  const joueurs = mouvements.lignes.map((l) => l.username);
-  const c = etatDeLaCourse(course, avant, joueurs, t);
-  // Les lignes suivent la course : chaque croisement les échange, sous les yeux.
-  const places = c.ordre;
-  // Aérées, mais six lignes doivent encore tenir sous un énoncé de trois lignes.
-  const pas = question ? (mouvements.lignes.length > 5 ? 4.2 : 4.9) : pasDuTableau(mouvements.lignes.length);
-  // La barre de chacun : le plus bas garde de quoi se voir.
-  const { bas, haut } = course.bornes;
-  const plancher = bas - Math.max(3, (haut - bas) * 0.35);
-  const part = (x: number) => Math.min(1, Math.max(0, (x - plancher) / Math.max(1, haut - plancher))) * 100;
-  const moi = mouvements.lignes.find((l) => l.username === username);
-  return (
-    <div className="duel-rise">
-      <EnTeteDeLaCourse course={course} t={t} username={username} />
-      <ol
-        className="relative rounded-3xl transition-shadow"
-        aria-label="Classement provisoire"
-        style={{
-          height: `${mouvements.lignes.length * pas}rem`,
-          boxShadow: c.lent ? "0 0 0 4px var(--candy-gold), 0 0 34px color-mix(in srgb, var(--candy-gold) 45%, transparent)" : undefined,
-        }}
-      >
-        {mouvements.lignes.map((l) => {
-          const u = l.username;
-          const bouge = l.rangAvant - l.rangApres;
-          // Avant la première question, il n'y avait pas de rang : on attend la fin de la course.
-          const rang = apres ? l.rangApres : mouvements.premiere && !c.finie ? "–" : c.rangs.get(u);
-          const piece = c.vague ? pieceDe(c.vague, u, ligne) : c.finie ? { texte: signe(l.apres - l.avant), fond: fondDuTotal(l.apres - l.avant) } : null;
-          // Ce que la vague en cours ajoute, ou reprend, au bout de la barre.
-          const depart = c.vague && c.vague.delta[u] ? c.vague.depart[u] : null;
-          return (
-            <li
-              key={u}
-              data-ligne={u}
-              className={`multi-ligne candy-card absolute inset-x-0 isolate grid items-center gap-3 px-4 ${
-                question ? "grid-cols-[2rem_3.5rem_1fr_auto_auto_4.5rem]" : "grid-cols-[2rem_2.5rem_1fr_auto_4rem]"
-              }`}
-              style={{
-                top: `${places.indexOf(u) * pas}rem`,
-                height: `${pas - 0.5}rem`,
-                borderColor: u === username ? "var(--candy-gold)" : undefined,
-                opacity: partis.includes(u) ? 0.55 : undefined,
-                background:
-                  apres && bouge > 0
-                    ? "color-mix(in srgb, var(--candy-win) 14%, var(--card))"
-                    : apres && bouge < 0
-                      ? "color-mix(in srgb, var(--candy-lose) 12%, var(--card))"
-                      : undefined,
-              }}
-            >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0 -z-10 rounded-[inherit]"
-                style={{
-                  width: `${part(c.scores[u])}%`,
-                  background: u === username ? "color-mix(in srgb, var(--candy-gold) 24%, transparent)" : "color-mix(in srgb, var(--foreground) 9%, transparent)",
-                }}
-              />
-              {depart !== null && (
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 -z-10"
-                  style={{
-                    left: `${Math.min(part(depart), part(c.scores[u]))}%`,
-                    width: `${Math.abs(part(c.scores[u]) - part(depart))}%`,
-                    background:
-                      c.scores[u] >= depart
-                        ? "color-mix(in srgb, var(--foreground) 22%, transparent)"
-                        : "repeating-linear-gradient(135deg, color-mix(in srgb, var(--candy-lose) 70%, transparent) 0 5px, color-mix(in srgb, var(--candy-lose) 30%, transparent) 5px 10px)",
-                  }}
-                />
-              )}
-              <span className="font-mono font-black text-muted-foreground">{rang}</span>
-              <Figure avatar={avatarDe(u)} joueur={u} taille={question ? "size-12 text-2xl" : "size-9 text-lg"} />
-              <span className="flex min-w-0 items-center gap-2 self-stretch">
-                <span className={`min-w-0 truncate font-black ${question ? "text-lg" : ""}`}>
-                  {playerName(u)}
-                  {c.rangs.get(u) === 1 && !(mouvements.premiere && !c.finie) && <span className="ml-1.5">👑</span>}
-                  {partis.includes(u) && <span className="ml-2 text-xs font-normal text-muted-foreground">(a quitté)</span>}
-                  {apres && bouge !== 0 && (
-                    <span className="ml-2 text-xs" style={{ color: bouge > 0 ? "var(--candy-win)" : "var(--candy-lose)" }}>
-                      {bouge > 0 ? `▲${bouge}` : `▼${-bouge}`}
-                    </span>
-                  )}
-                </span>
-                {question && <AutocollantDeVedetteEnLigne question={question} username={u} elapsed={elapsed} />}
-                {mouvements.sticker?.username === u && (
-                  <span className="ml-auto flex self-stretch">
-                    <Creneau largeur="8rem">
-                      {elapsed >= stickerDuTableau && (
-                        <Autocollant id={`${questionId}:tableau:${mouvements.sticker.titre}`} a={mouvements.sticker} penche="-5deg" echelle={0.55} />
-                      )}
-                    </Creneau>
-                  </span>
-                )}
-              </span>
-              {question && <CetteQuestion ligne={question.ligne} username={u} />}
-              <Piece piece={piece} />
-              <span className={`text-right font-mono font-black ${question ? "text-2xl" : "text-lg"}`}>{c.arrondis[u]}</span>
-            </li>
-          );
-        })}
-      </ol>
-      <MonAddition
-        course={course}
-        t={t}
-        username={username}
-        ligne={ligne}
-        rangAvant={moi?.rangAvant}
-        rangApres={moi?.rangApres}
-        premiere={mouvements.premiere}
-      />
-    </div>
-  );
-}
-
-/** Ce qu'un joueur a fait à la question, sur sa ligne du tableau des urnes. */
-function CetteQuestion({ ligne, username }: { ligne: LigneDeRecap; username: string }) {
-  const r = ligne.reponses[username];
-  return (
-    <span
-      className="inline-flex h-8 max-w-[14rem] items-center gap-1.5 rounded-full px-3 text-xs font-black"
-      style={{
-        background: r
-          ? `color-mix(in srgb, ${r.correct ? "var(--candy-win)" : "var(--candy-lose)"} 28%, var(--card))`
-          : "color-mix(in srgb, var(--foreground) 8%, transparent)",
-      }}
-    >
-      <span>{r ? (r.correct ? "✓" : "✗") : "—"}</span>
-      <span className="min-w-0 truncate">{r ? r.choice : "Sans réponse"}</span>
-      {r && <span className="shrink-0 font-mono font-bold text-muted-foreground">{secondes(r.ms)}</span>}
-    </span>
-  );
-}
-
-/** L'autocollant d'une vedette sur sa ligne du tableau, à son tour — voir `Frise.enPlace`. */
-function AutocollantDeVedetteEnLigne({
-  question,
-  username,
-  elapsed,
-}: {
-  question: { ligne: LigneDeRecap; vedettes: Vedette[]; enPlace: number | null };
-  username: string;
-  elapsed: number;
-}) {
-  const k = question.vedettes.findIndex((v) => v.username === username);
-  if (k < 0 || question.enPlace === null) return null;
-  const v = question.vedettes[k];
-  return (
-    <span className="flex self-stretch">
-      <Creneau largeur="9rem">
-        {elapsed >= question.enPlace + k * VEDETTE_EN_PLACE_MS && (
-          <Autocollant id={`${question.ligne.question.id}:vedette-${k}:${v.sticker.titre}`} a={v.sticker} penche={k % 2 ? "-6deg" : "6deg"} echelle={0.55} />
-        )}
-      </Creneau>
-    </span>
   );
 }

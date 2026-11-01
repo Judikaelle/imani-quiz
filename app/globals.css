@@ -1823,7 +1823,7 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   bottom: -0.95rem;
   translate: -50% 0;
   z-index: 3;
-  max-width: min(16rem, 140%);
+  max-width: min(16rem, calc(100% + 0.5rem));
   width: max-content;
   text-align: center;
   font-size: 0.8rem;
