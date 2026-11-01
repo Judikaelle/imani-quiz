@@ -45,6 +45,10 @@ import { MULTI_MAX_JOUEURS } from "@/lib/multi/regles";
 import { setPartieEnCours, statutEnJeu } from "@/lib/nav/partie";
 import { consequenceDuDepart } from "@/lib/multi/regles";
 import { NAV_BACK } from "@/lib/nav/transition";
+import { noterOrdreVu } from "@/lib/multi/ordre-des-tuiles";
+import { lectureDeLaQuestion } from "@/lib/multi/fin-de-partie";
+import { AstuceEnValeur } from "@/components/quiz/astuce-en-valeur";
+import { ExplicationSourcee } from "@/components/quiz/explication-sourcee";
 import type { Confidence } from "@/lib/quiz/confidence";
 import { useSondage } from "@/lib/reseau/sondage";
 
@@ -288,6 +292,7 @@ export function MultiPlay({
     if (!projecteurFini) {
       return enveloppe(
         <RevealMulti
+          partieId={partieId}
           etat={etat}
           recap={resultats.recap}
           username={username}
@@ -337,6 +342,9 @@ export function MultiPlay({
       }
       statut={<BandeauDesJoueurs joueurs={etat.joueurs} username={username} />}
       sansAnnonce
+      // Le projecteur rejouera la question dans l'ordre où je l'ai vue
+      // (lib/multi/ordre-des-tuiles.ts).
+      surOrdreDesChoix={(questionId, ordre) => noterOrdreVu(partieId, questionId, ordre)}
     />,
   );
 }
@@ -481,35 +489,85 @@ function Classement({
 
       {etat.recap && <CahierDeClasse recap={etat.recap} classement={classement} avatarDe={avatarDe} />}
 
-      {/* Le détail : la bonne réponse, et qui l'a trouvée. */}
+      {/* Le détail : la bonne réponse, la mienne, et qui s'est trompé sur quoi.
+          Une question ratée se voit d'un coup d'œil, à son liseré rouge. */}
       {etat.recap && (
         <ol className="mt-10 flex flex-col gap-3">
           {etat.recap.map((ligne, i) => {
-            const trouve = classement.filter((l) => ligne.reponses[l.username]?.correct);
+            const lu = lectureDeLaQuestion(
+              ligne,
+              classement.map((l) => l.username),
+              username,
+            );
+            const q = ligne.question;
             return (
-              <li key={ligne.question.id} className="candy-panel p-4">
+              <li
+                key={q.id}
+                data-question-de-fin={lu.moi ? (lu.moi.correct ? "juste" : "fausse") : "muette"}
+                className="candy-panel p-4"
+                style={lu.moi && !lu.moi.correct ? { borderColor: "var(--candy-lose)" } : undefined}
+              >
                 <div className="mb-1 flex items-center justify-between gap-3">
                   <p className="text-xs font-black text-muted-foreground">Question {i + 1}</p>
                   {/* C'est ici qu'on voit la bonne réponse — donc ici qu'on
                       s'aperçoit qu'elle est fausse. La clé suit l'état lu au
                       serveur : une relecture remonte le bouton à jour. */}
                   <BoutonSignaler
-                    key={`${ligne.question.id}-${signalees.has(ligne.question.id)}`}
-                    questionId={ligne.question.id}
+                    key={`${q.id}-${signalees.has(q.id)}`}
+                    questionId={q.id}
                     mode={etat.modeDeJeu === "royale" ? "royale" : "multi"}
                     partieId={partieId}
-                    initialement={signalees.has(ligne.question.id)}
+                    initialement={signalees.has(q.id)}
                   />
                 </div>
-                <p className="mb-2 font-bold">{ligne.question.question}</p>
-                <p className="mb-2 text-sm">
-                  Réponse&nbsp;: <span className="font-black" style={{ color: "var(--candy-win)" }}>{ligne.question.answer}</span>
-                </p>
+                <p className="mb-2 font-bold">{q.question}</p>
+                <div className="mb-2 flex flex-wrap gap-x-8 gap-y-1 text-sm">
+                  <span>
+                    Réponse&nbsp;: <span className="font-black" style={{ color: "var(--candy-win)" }}>{q.answer}</span>
+                  </span>
+                  {lu.moi ? (
+                    <span data-ma-reponse="">
+                      Ta réponse&nbsp;:{" "}
+                      <span className="font-black" style={{ color: lu.moi.correct ? "var(--candy-win)" : "var(--candy-lose)" }}>
+                        {lu.moi.choice ?? "—"} {lu.moi.correct ? "✓" : "✗"}
+                      </span>
+                    </span>
+                  ) : (
+                    <span className="text-muted-foreground">Tu n&apos;as pas répondu.</span>
+                  )}
+                </div>
                 <p className="text-xs text-muted-foreground">
-                  {trouve.length === 0
+                  {lu.trouvee.length === 0
                     ? "Personne ne l'a trouvée."
-                    : `Trouvée par ${trouve.map((l) => playerName(l.username)).join(", ")}.`}
+                    : `Trouvée par ${lu.trouvee.map((u) => (u === username ? "toi" : playerName(u))).join(", ")}.`}
                 </p>
+                {lu.ratee.length > 0 && (
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Raté par{" "}
+                    {lu.ratee.map((x, k) => (
+                      <span key={x.username}>
+                        {k > 0 ? ", " : ""}
+                        <span className="font-bold text-foreground">{playerName(x.username)}</span>{" "}
+                        <span style={{ color: "var(--candy-lose)" }}>« {x.choice ?? "—"} »</span>
+                      </span>
+                    ))}
+                    .
+                  </p>
+                )}
+                {/* De quoi retenir la bonne : l'astuce d'abord, comme dans les Questions de l'Historique. */}
+                {q.mnemonic && (
+                  <p className="mt-3 text-sm font-bold">
+                    <span className="mr-1.5" aria-hidden="true">
+                      💡
+                    </span>
+                    <AstuceEnValeur texte={q.mnemonic} />
+                  </p>
+                )}
+                {q.explanation && (
+                  <div className="mt-2">
+                    <ExplicationSourcee texte={q.explanation} />
+                  </div>
+                )}
               </li>
             );
           })}

@@ -8,6 +8,13 @@ import { usePartieEnCours, useSalon } from "@/lib/nav/partie";
 import { legendeDePause } from "@/lib/nav/pause";
 import { demandeConfirmation } from "@/lib/nav/routes";
 import { NAV_BACK } from "@/lib/nav/transition";
+import { IconClose } from "@/components/ui/icons";
+
+/**
+ * L'événement qui ouvre les options sans passer par la pause : la roue
+ * crantée de la barre système (components/ui/system-bar.tsx) le lance.
+ */
+export const OUVRIR_LES_OPTIONS = "duel:options";
 
 /**
  * Le menu de pause, ouvert par Start à la manette ou par Échap au clavier.
@@ -30,6 +37,10 @@ import { NAV_BACK } from "@/lib/nav/transition";
 export function PauseMenu() {
   const [ouvert, setOuvert] = useState(false);
   const [vue, setVue] = useState<"menu" | "options">("menu");
+  // Ouvertes par la roue crantée, les options n'ont pas de menu derrière
+  // elles : en sortir les referme, au lieu de revenir à une pause qu'on n'a
+  // pas demandée.
+  const [direct, setDirect] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
   const enPartie = demandeConfirmation(pathname, usePartieEnCours());
@@ -39,6 +50,7 @@ export function PauseMenu() {
     const fermer = () => {
       setOuvert(false);
       setVue("menu");
+      setDirect(false);
     };
     // Ne s'ouvre pas par-dessus une autre fenêtre — le tuto, la confirmation
     // d'abandon : Échap ou Start y voulaient la refermer, pas empiler la pause.
@@ -47,28 +59,37 @@ export function PauseMenu() {
       const autre = document.querySelector('[aria-modal="true"]');
       setOuvert((v) => !v && !autre);
       setVue("menu");
+      setDirect(false);
+    };
+    const options = () => {
+      setOuvert(true);
+      setVue("options");
+      setDirect(true);
     };
     // Dans les options, Échap et B reviennent au menu ; Start, lui, referme
     // tout, comme il l'a ouvert.
     const auClavier = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       e.preventDefault();
-      if (vue === "options") setVue("menu");
+      if (vue === "options" && !direct) setVue("menu");
+      else if (vue === "options") fermer();
       else bascule();
     };
     const retour = () => {
-      if (vue === "options") setVue("menu");
+      if (vue === "options" && !direct) setVue("menu");
       else fermer();
     };
     window.addEventListener("duel:pause", bascule);
     window.addEventListener("duel:fermer", retour);
+    window.addEventListener(OUVRIR_LES_OPTIONS, options);
     window.addEventListener("keydown", auClavier);
     return () => {
       window.removeEventListener("duel:pause", bascule);
       window.removeEventListener("duel:fermer", retour);
+      window.removeEventListener(OUVRIR_LES_OPTIONS, options);
       window.removeEventListener("keydown", auClavier);
     };
-  }, [vue]);
+  }, [vue, direct]);
 
   // Un changement d'écran referme le menu : le garder ouvert par-dessus la
   // page d'arrivée n'a aucun sens. Ajusté pendant le rendu et non dans un
@@ -84,7 +105,11 @@ export function PauseMenu() {
     setDernierChemin(pathname);
     setOuvert(false);
     setVue("menu");
+    setDirect(false);
   }
+  // Un clic à côté de la fenêtre la referme — s'il y a commencé : un glisser
+  // parti d'un réglage et relâché dehors ne referme rien.
+  const appuiACote = useRef(false);
 
   // En entrant dans les options, le curseur se pose sur la rubrique ouverte ;
   // en en revenant, sur « Options » — et non sur « Reprendre », qui
@@ -112,16 +137,46 @@ export function PauseMenu() {
 
   const lien = "candy-btn w-full px-6 py-4 text-lg";
 
+  const fermerTout = () => {
+    setOuvert(false);
+    setVue("menu");
+    setDirect(false);
+  };
+
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby="titre-pause" className="fixed inset-0 z-[60] grid place-items-center bg-black/70 px-6 py-6">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titre-pause"
+      className="fixed inset-0 z-[60] grid place-items-center bg-black/70 px-6 py-6"
+      onPointerDown={(e) => {
+        appuiACote.current = e.target === e.currentTarget;
+      }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget && appuiACote.current) fermerTout();
+      }}
+    >
       {vue === "options" ? (
-        <div ref={boite} className="candy-card flex max-h-full w-full max-w-4xl flex-col overflow-y-auto p-6 sm:p-8">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-            <p id="titre-pause" className="candy-title text-4xl" style={{ color: "var(--candy-gold)" }}>
+        <div ref={boite} data-fenetre-options="" className="candy-card flex max-h-full w-full max-w-4xl flex-col overflow-y-auto p-6 sm:p-8">
+          <div className="mb-6 flex flex-wrap items-center gap-4">
+            <p id="titre-pause" className="candy-title mr-auto text-4xl" style={{ color: "var(--candy-gold)" }}>
               Options
             </p>
-            <button type="button" onClick={() => setVue("menu")} className="candy-btn bg-card px-5 py-2.5 text-sm">
-              ‹ Retour
+            {!direct && (
+              <button type="button" onClick={() => setVue("menu")} className="candy-btn bg-card px-5 py-2.5 text-sm">
+                ‹ Retour
+              </button>
+            )}
+            {/* La croix, en haut à droite, comme toute fenêtre qui se referme
+                (Pierre, le 1er novembre 2026). */}
+            <button
+              type="button"
+              onClick={fermerTout}
+              className="flex size-11 items-center justify-center rounded-xl border-[3px] border-border bg-card text-muted-foreground transition-colors hover:border-foreground/35 hover:text-foreground"
+              aria-label="Fermer les options"
+              title="Fermer"
+            >
+              <IconClose size={20} />
             </button>
           </div>
           <OptionsPanel />
