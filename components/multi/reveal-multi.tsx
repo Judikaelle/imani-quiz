@@ -8,6 +8,7 @@ import { EnTeteDeLaCourse, etatDeLaCourse, fondDuTotal, MonAddition, Piece, piec
 import { playerName } from "@/lib/duel/display";
 import type { EtatDePartie, LigneDeRecap } from "@/lib/multi/etat";
 import { type Course, courseDe } from "@/lib/multi/course-au-classement";
+import { lireOrdresVus, ordreDesTuiles } from "@/lib/multi/ordre-des-tuiles";
 import { REPLI_DU_REVEAL_MS } from "@/lib/multi/regles";
 import { SceneColonnes, SceneFace, ScenePodium, SceneScoreFace, SceneUrnes } from "@/components/multi/reveal-petites-tables";
 import {
@@ -34,6 +35,7 @@ import { readRevealMultiAuto, writeRevealMultiAuto } from "@/lib/settings";
  * Ce que chaque question raconte vient de lib/multi/reveal.ts, où c'est testé.
  */
 export function RevealMulti({
+  partieId,
   etat,
   recap,
   username,
@@ -41,6 +43,8 @@ export function RevealMulti({
   onAvancer,
   onVoirClassement,
 }: {
+  /** Pour retrouver l'ordre où ce joueur a vu les propositions. */
+  partieId: string;
   etat: EtatDePartie;
   recap: LigneDeRecap[];
   username: string;
@@ -51,7 +55,15 @@ export function RevealMulti({
   onVoirClassement: () => void;
 }) {
   const index = etat.revealIndex;
-  const ligne = recap[index];
+  // Les tuiles dans l'ordre où je les ai vues en jouant — sinon la bonne
+  // réponse, rangée la première au contenu, s'affichait toujours en haut à
+  // gauche (lib/multi/ordre-des-tuiles.ts).
+  const ordresVus = useMemo(() => lireOrdresVus(partieId), [partieId]);
+  const brute = recap[index];
+  const ligne = useMemo(
+    () => (brute?.choices ? { ...brute, choices: ordreDesTuiles(brute.choices, brute.questionId, ordresVus[brute.questionId]) } : brute),
+    [brute, ordresVus],
+  );
   const elapsed = useHorlogePartagee(etat.revealElapsedMs, index);
   // Tenus par leur contenu, pas par l'état que le sondage renouvelle chaque
   // seconde : la course au classement ne se recalcule qu'à chaque question.

@@ -9,14 +9,16 @@ const nextConfig: NextConfig = {
    * navigateurs.
    *
    * Puis Statistiques et Mes erreurs sont devenues des onglets de l'Historique
-   * (30 octobre 2026) : leurs anciennes adresses mènent à leur onglet.
+   * (30 octobre 2026) : leurs anciennes adresses mènent à leur onglet. Et Mes
+   * erreurs est devenu un filtre de l'onglet Questions (1er novembre 2026).
    */
   async redirects() {
     return [
       { source: "/statistiques", destination: "/historique/statistiques", permanent: true },
-      { source: "/erreurs", destination: "/historique/erreurs", permanent: true },
+      { source: "/erreurs", destination: "/historique/questions?filtre=ratees", permanent: true },
+      { source: "/historique/erreurs", destination: "/historique/questions?filtre=ratees", permanent: true },
       { source: "/duel/stats", destination: "/historique/statistiques", permanent: true },
-      { source: "/duel/erreurs", destination: "/historique/erreurs", permanent: true },
+      { source: "/duel/erreurs", destination: "/historique/questions?filtre=ratees", permanent: true },
       { source: "/duel/:reste*", destination: "/multi", permanent: false },
     ];
   },

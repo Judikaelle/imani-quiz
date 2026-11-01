@@ -4,6 +4,7 @@ import Link from "next/link";
 import { type ReactNode, useState, useSyncExternalStore } from "react";
 import { DateLocale } from "@/components/ui/date-locale";
 import { dateLisible, FUSEAU_DU_SERVEUR } from "@/lib/heure-locale";
+import { depuisLHistorique } from "@/lib/nav/routes";
 import { NAV_FORWARD } from "@/lib/nav/transition";
 import { type LigneDHistoire, type ModeDHistoire, MODES_DE_L_HISTORIQUE, parJour, type Ton } from "@/lib/stats/historique";
 
@@ -158,7 +159,7 @@ function LigneDePartie({ l }: { l: LigneDHistoire }) {
   );
   const classe = "candy-card flex items-center gap-4 px-4 py-3";
   return l.lien ? (
-    <Link href={l.lien} transitionTypes={[NAV_FORWARD]} className={`${classe} transition hover:opacity-80`}>
+    <Link href={depuisLHistorique(l.lien)} transitionTypes={[NAV_FORWARD]} className={`${classe} transition hover:opacity-80`}>
       {contenu}
     </Link>
   ) : (

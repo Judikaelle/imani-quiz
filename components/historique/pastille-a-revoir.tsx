@@ -3,7 +3,7 @@ import { getSessionUsername } from "@/lib/auth/session";
 import { listDuelMistakes } from "@/lib/duel/history";
 
 /**
- * Le nombre d'erreurs encore à revoir, sur l'onglet Mes erreurs — le même
+ * Le nombre d'erreurs encore à revoir, sur l'onglet Questions — le même
  * que son filtre « À revoir ».
  *
  * Le seul nombre des onglets qui dise quelque chose : celui des parties
