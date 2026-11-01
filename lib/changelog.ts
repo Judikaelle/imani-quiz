@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.73.1",
+    date: "2026-11-01",
+    heure: "14:40",
+    pousseur: "Pierre",
+    title: "Entrée a répondu",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**La proposition qu’on vient de choisir se dit aussi aux lecteurs d’écran**, en Multijoueur comme en royale&nbsp;: elle n’était marquée que par sa couleur, et en royale — où choisir ne ferme rien avant l’échéance — rien d’autre ne disait quelle réponse on avait donnée. Elle s’annonce désormais sélectionnée.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **le parcours de la royale au clavier ne vacille plus en Firefox**. Pour savoir qu’Entrée avait répondu, il attendait que les propositions se ferment — or en royale c’est le chrono qui les ferme, 9,7&nbsp;s après leur ouverture, et l’attente ne durait que dix secondes depuis Entrée. Mesurée, elle prenait 9,4 à 9,98&nbsp;s, et sous la charge du hook elle a dépassé. Elle passait aussi quand Entrée ne faisait rien. Le parcours lit maintenant la proposition choisie&nbsp;: vu rouge sans le correctif, et avec Entrée cassée exprès, là où l’ancien passait.",
+      },
+    ],
+  },
+  {
     version: "0.73.0",
     date: "2026-11-01",
     heure: "14:21",
