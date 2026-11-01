@@ -532,4 +532,19 @@ test("à deux, le projecteur se joue en face-à-face", async ({ page }) => {
   // d'écran (1er novembre 2026).
   await expect(page.locator('[data-reveal-multi="tableau"]')).toBeVisible({ timeout: 30_000 });
   await expect(page.locator("[data-panneau] [data-score]")).toHaveCount(2);
+
+  // La finale s'annonce, et la partie finit sur son podium, sur la même scène
+  // (lib/multi/podium.ts) : la deuxième marche, puis la première et sa victoire.
+  // « Auto » coupé : sinon le projecteur enchaînerait aussi, et sauterait une question.
+  await page.getByRole("button", { name: "Auto" }).click();
+  await expect(page.getByRole("button", { name: "Auto" })).toHaveAttribute("aria-pressed", "false");
+  for (let q = 2; q <= 5; q++) {
+    await page.getByRole("button", { name: "Question suivante" }).click();
+    await expect(page.getByText(`Question ${q}/5`)).toBeVisible({ timeout: 20_000 });
+  }
+  await expect(page.locator("[data-derniere-question]")).toBeVisible({ timeout: 10_000 });
+  await expect(page.locator("[data-podium] [data-marche]")).toHaveCount(2, { timeout: 60_000 });
+  await expect(page.locator("[data-podium] [data-marche][data-montee]")).toHaveCount(2, { timeout: 10_000 });
+  await expect(page.locator("[data-podium] [data-victoire]")).toBeVisible({ timeout: 5_000 });
+  await expect(page.locator("[data-podium-phrase]")).toContainText(/Victoire|Tu finis 2ᵉ/);
 });
