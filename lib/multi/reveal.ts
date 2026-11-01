@@ -284,6 +284,8 @@ export interface Frise {
 }
 
 export const CHUTE_PAR_FIGURE_MS = 140;
+/** Quand les figures commencent à tomber, depuis le départ de la question. */
+export const DEBUT_DES_TUILES_MS = 700;
 /** L'écart entre deux autocollants de vedette collés sur place. */
 export const VEDETTE_EN_PLACE_MS = 900;
 
@@ -300,9 +302,15 @@ export function friseDe(
    * réordonner d'un bloc.
    */
   dureeDeLaCourse = 800,
+  /**
+   * Quand la bonne tuile s'allume, au bout des trappes et du face-à-face
+   * (`trappesDe`, lib/multi/trappes.ts). Sans lui, 700 ms après la dernière
+   * figure, comme avant les trappes.
+   */
+  verdictDesTrappes?: number,
 ): Frise {
-  const tuiles = 700;
-  const verdict = tuiles + nombreDeJoueurs * CHUTE_PAR_FIGURE_MS + 700;
+  const tuiles = DEBUT_DES_TUILES_MS;
+  const verdict = verdictDesTrappes ?? tuiles + nombreDeJoueurs * CHUTE_PAR_FIGURE_MS + 700;
   const n = histoire.vedettes.length;
   let t = verdict + 1_600;
   let vedettes: number | null = null;

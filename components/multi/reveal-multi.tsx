@@ -9,11 +9,14 @@ import { playerName } from "@/lib/duel/display";
 import type { EtatDePartie, LigneDeRecap } from "@/lib/multi/etat";
 import { type Course, courseDe } from "@/lib/multi/course-au-classement";
 import { lireOrdresVus, ordreDesTuiles } from "@/lib/multi/ordre-des-tuiles";
+import { seriesAvant, type Trappes, trappesDe } from "@/lib/multi/trappes";
+import { BulleSi, classesDeLaTuile, etatDeLaTuile, mouvementDuJeton } from "@/components/multi/trappes";
 import { REPLI_DU_REVEAL_MS } from "@/lib/multi/regles";
 import { SceneColonnes, SceneFace, ScenePodium, SceneScoreFace, SceneUrnes } from "@/components/multi/reveal-petites-tables";
 import {
   type Autocollant as DonneesDAutocollant,
   CHUTE_PAR_FIGURE_MS,
+  DEBUT_DES_TUILES_MS,
   formatDuProjecteur,
   friseDe,
   histoireDe,
@@ -89,9 +92,24 @@ export function RevealMulti({
       ligne.detail ?? Object.fromEntries(mouvements.lignes.map((l) => [l.username, { retard: 0, reponse: l.apres - l.avant, mise: 0, chrono: 0, serie: 0 }]));
     return courseDe({ avant, detail, reponses: ligne.reponses, joueurs, partis, premiere: mouvements.premiere });
   }, [ligne, mouvements, avant, joueurs, partis]);
+  // Les trappes et le face-à-face : quand chaque tuile tombe, puis la bonne
+  // (lib/multi/trappes.ts). Le verdict de la frise vient d'elles.
+  const trappes = useMemo(() => {
+    if (!ligne || !avant) return null;
+    return trappesDe({
+      ligne,
+      tuiles: tuilesDe(ligne),
+      joueurs,
+      avant,
+      series: seriesAvant(recap, index, joueurs),
+      finChute: DEBUT_DES_TUILES_MS + joueurs.length * CHUTE_PAR_FIGURE_MS,
+      finale: index >= etat.totalQuestions - 1,
+      moi: username,
+    });
+  }, [ligne, avant, joueurs, recap, index, etat.totalQuestions, username]);
   const frise = useMemo(
-    () => (histoire ? friseDe(histoire, joueurs.length, format, course?.duree) : null),
-    [histoire, joueurs.length, format, course],
+    () => (histoire ? friseDe(histoire, joueurs.length, format, course?.duree, trappes?.verdict) : null),
+    [histoire, joueurs.length, format, course, trappes],
   );
   // Les sons de la course : un dépassement sur plusieurs à la fois suffit.
   const sonsDeLaCourse = useMemo(() => {
@@ -123,7 +141,15 @@ export function RevealMulti({
   useEffect(() => {
     if (!frise || !histoire || !mouvements) return;
     top("tuiles", frise.tuiles, "boing", 0.6);
-    top("verdict", frise.verdict, moi ? (moi.correct ? "right" : "wrong") : "next");
+    // Chaque trappe, et le choc d'un 🎯 qui y tombe ; le face-à-face.
+    trappes?.chutes.forEach((c, k) => {
+      top(`trappe-${k}`, c.t, "next", 0.7);
+      if (c.choc) top(`choc-${k}`, c.t + 250, "fail");
+    });
+    if (trappes?.face) top("face", trappes.face.debut, "waiting", 0.6);
+    // Mon verdict tombe avec ma tuile : plus tôt quand elle est d'une trappe.
+    const maTuile = moi?.choice ? trappes?.quand[moi.choice] : undefined;
+    top("verdict", maTuile ?? frise.verdict, moi ? (moi.correct ? "right" : "wrong") : "next");
     // Le claquement de chaque vedette : dans sa scène, ou là où son
     // autocollant se colle sur place, aux petites tables.
     const vedettesA = frise.vedettes !== null ? frise.vedettes + 600 : frise.enPlace;
@@ -162,7 +188,7 @@ export function RevealMulti({
     onAvancer(index);
   }, [elapsed, frise, jeMene, auto, index, onAvancer]);
 
-  if (!ligne || !histoire || !frise || !mouvements || !course || !avant) return null;
+  if (!ligne || !histoire || !frise || !mouvements || !course || !avant || !trappes) return null;
 
   const derniere = index >= etat.totalQuestions - 1;
   const avantLeDepart = elapsed < 0;
@@ -179,7 +205,7 @@ export function RevealMulti({
           : frise.vedettes !== null && elapsed >= frise.vedettes
             ? "vedettes"
             : premierTemps;
-  const petiteTable = { ligne, histoire, frise, elapsed, joueurs, partis, username, avatarDe };
+  const petiteTable = { ligne, histoire, frise, trappes, elapsed, joueurs, partis, username, avatarDe };
   const laCourse = { ligne, course, avant };
 
   return (
@@ -215,7 +241,7 @@ export function RevealMulti({
             ligne={ligne}
             elapsed={elapsed}
             debut={frise.tuiles}
-            verdict={frise.verdict}
+            trappes={trappes}
             troupeau={histoire.troupeau}
             avatarDe={avatarDe}
             joueurs={joueurs}
@@ -334,7 +360,7 @@ function SceneTuiles({
   ligne,
   elapsed,
   debut,
-  verdict,
+  trappes,
   troupeau,
   avatarDe,
   joueurs,
@@ -343,7 +369,8 @@ function SceneTuiles({
   ligne: LigneDeRecap;
   elapsed: number;
   debut: number;
-  verdict: number;
+  /** Quand chaque tuile tombe, et le face-à-face (lib/multi/trappes.ts). */
+  trappes: Trappes;
   troupeau: { choice: string; sticker: DonneesDAutocollant } | null;
   avatarDe: (u: string) => string | null;
   joueurs: string[];
@@ -352,7 +379,6 @@ function SceneTuiles({
   // Les figures tombent dans l'ordre où les réponses ont été données.
   const ordre = joueurs.filter((u) => ligne.reponses[u]).sort((a, b) => ligne.reponses[a]!.ms - ligne.reponses[b]!.ms);
   const muets = joueurs.filter((u) => !ligne.reponses[u]);
-  const verdictDonne = elapsed >= verdict;
 
   return (
     <div className="duel-rise">
@@ -360,14 +386,13 @@ function SceneTuiles({
         {tuilesDe(ligne).map((tuile) => {
           const ici = ordre.filter((u) => ligne.reponses[u]!.choice === tuile);
           const juste = tuile === ligne.answer || ici.some((u) => ligne.reponses[u]!.correct);
+          const etat = etatDeLaTuile(trappes, tuile, juste, elapsed);
           return (
             <div
               key={tuile}
               data-tuile={tuile}
-              data-verdict={verdictDonne ? (juste ? "juste" : "fausse") : undefined}
-              className={`multi-tuile candy-card relative min-h-28 px-4 pb-4 pt-3 ${
-                verdictDonne ? (juste ? "multi-tuile--juste" : "multi-tuile--fausse") : ""
-              }`}
+              data-verdict={etat}
+              className={`multi-tuile candy-card relative min-h-28 px-4 pb-4 pt-3 ${classesDeLaTuile(trappes, tuile, juste, elapsed)}`}
             >
               <div className="flex items-center justify-between gap-3">
                 <span className="break-words text-lg font-black">{tuile}</span>
@@ -375,9 +400,11 @@ function SceneTuiles({
               </div>
               <div className="mt-3 flex gap-3">
               <div className="flex min-h-12 min-w-0 flex-1 flex-wrap gap-3">
-                {ici.map((u) =>
-                  elapsed >= debut + ordre.indexOf(u) * CHUTE_PAR_FIGURE_MS ? (
-                    <span key={u} className="multi-jeton flex flex-col items-center gap-1" data-joueur={u}>
+                {ici.map((u) => {
+                  if (elapsed < debut + ordre.indexOf(u) * CHUTE_PAR_FIGURE_MS) return null;
+                  const m = mouvementDuJeton(ligne, u, etat);
+                  return (
+                    <span key={u} className={`multi-jeton flex flex-col items-center gap-1 ${m.className}`} style={m.style} data-joueur={u}>
                       <span className="relative">
                         <Figure avatar={avatarDe(u)} joueur={u} />
                         <span className="absolute -bottom-1.5 -right-2 text-sm" title={libelleDe(ligne.reponses[u]!.confidence)}>
@@ -386,17 +413,19 @@ function SceneTuiles({
                       </span>
                       <span className="max-w-16 truncate text-[0.65rem] font-bold">{playerName(u)}</span>
                     </span>
-                  ) : null,
-                )}
+                  );
+                })}
               </div>
               {troupeau?.choice === tuile && (
                 <Creneau largeur="9rem">
-                  {elapsed >= verdict + 500 && (
+                  {/* Collé quand la tuile tombe — à sa trappe, et non au verdict. */}
+                  {elapsed >= (trappes.quand[tuile] ?? trappes.verdict) + 500 && (
                     <Autocollant id={`${ligne.question.id}:troupeau:${troupeau.sticker.titre}`} a={troupeau.sticker} penche="7deg" echelle={0.75} />
                   )}
                 </Creneau>
               )}
               </div>
+              <BulleSi trappes={trappes} tuile={tuile} elapsed={elapsed} />
             </div>
           );
         })}

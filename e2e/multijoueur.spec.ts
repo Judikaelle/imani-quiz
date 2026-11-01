@@ -515,6 +515,10 @@ test("à deux, le projecteur se joue en face-à-face", async ({ page }) => {
   const panneaux = page.locator("[data-panneau]");
   await expect(panneaux).toHaveCount(2, { timeout: 20_000 });
   await expect(panneaux.first()).toContainText("toi");
+  // Le face-à-face : avant le verdict, deux tuiles se font face et chacune dit
+  // ce qu'elle donnerait — « Si c'est ça : … » (lib/multi/trappes.ts).
+  await expect(page.locator("[data-si]")).toHaveCount(2, { timeout: 20_000 });
+  await expect(page.locator("[data-si]").first()).toContainText("Si c’est ça");
   await expect(page.locator("[data-tuile][data-verdict=juste]").first()).toBeVisible({ timeout: 20_000 });
 
   // Puis le score : deux côtés, pas un tableau de deux lignes.
