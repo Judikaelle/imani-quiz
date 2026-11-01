@@ -6,13 +6,15 @@ import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { Autocollant, Creneau, emojiDe, Figure, libelleDe, secondes, signe, tuilesDe } from "@/components/multi/reveal-pieces";
 import { playerName } from "@/lib/duel/display";
 import type { EtatDePartie, LigneDeRecap } from "@/lib/multi/etat";
-import { courseDe } from "@/lib/multi/course-au-classement";
+import { batailleALEcran, courseDe, ordreAvantDe } from "@/lib/multi/course-au-classement";
+import { APRES_LA_LIGNE_MS, AVANT_LE_DEPART_MS, batailleDe, eclairHorsDesVedettes, quandLeTempsSeLit } from "@/lib/multi/bataille-au-temps";
 import { lireOrdresVus, ordreDesTuiles } from "@/lib/multi/ordre-des-tuiles";
 import { seriesAvant, type Trappes, trappesDe } from "@/lib/multi/trappes";
 import { BulleSi, classesDeLaTuile, etatDeLaTuile, mouvementDuJeton } from "@/components/multi/trappes";
 import { REPLI_DU_REVEAL_MS } from "@/lib/multi/regles";
 import { SceneColonnes, SceneFace, SceneUrnes } from "@/components/multi/reveal-petites-tables";
 import { ClassementEnDirect } from "@/components/multi/classement-en-direct";
+import { SceneBataille } from "@/components/multi/bataille-au-temps";
 import {
   type Autocollant as DonneesDAutocollant,
   CHUTE_PAR_FIGURE_MS,
@@ -76,7 +78,12 @@ export function RevealMulti({
   const partis = useMemo(() => (clePartis ? clePartis.split("\n") : []), [clePartis]);
   const avatarDe = (u: string) => etat.joueurs.find((j) => j.username === u)?.avatar ?? null;
 
-  const histoire = useMemo(() => (ligne ? histoireDe(ligne, joueurs, partis) : null), [ligne, joueurs, partis]);
+  // L'Éclair ne fait plus partie des vedettes à l'écran : il se colle dans la
+  // bataille au temps, quand son couloir passe la ligne.
+  const { histoire, eclair } = useMemo(
+    () => (ligne ? eclairHorsDesVedettes(histoireDe(ligne, joueurs, partis), ligne.vitesse) : { histoire: null, eclair: null }),
+    [ligne, joueurs, partis],
+  );
   // La forme suit la table : le face-à-face, les colonnes, les urnes ou la foule.
   const format = formatDuProjecteur(joueurs.length);
   // À trois et plus, le classement s'ajoute à côté des tuiles et la page
@@ -90,13 +97,19 @@ export function RevealMulti({
   );
   // La course au classement : les points de la question, vague par vague.
   const avant = useMemo(() => (mouvements ? Object.fromEntries(mouvements.lignes.map((l) => [l.username, l.avant])) : null), [mouvements]);
+  // La bataille au temps, dès deux bonnes réponses : la course s'arrête
+  // pour elle avant la vague du chrono (lib/multi/bataille-au-temps.ts).
+  const bataille = useMemo(
+    () => (ligne && avant ? batailleDe({ reponses: ligne.reponses, ordre: ordreAvantDe(avant, joueurs), vitesse: ligne.vitesse }) : null),
+    [ligne, avant, joueurs],
+  );
   const course = useMemo(() => {
     if (!ligne || !mouvements || !avant) return null;
     // Sans détail — un récapitulatif d'avant la course —, tout arrive avec la réponse.
     const detail =
       ligne.detail ?? Object.fromEntries(mouvements.lignes.map((l) => [l.username, { retard: 0, reponse: l.apres - l.avant, mise: 0, chrono: 0, serie: 0 }]));
-    return courseDe({ avant, detail, reponses: ligne.reponses, joueurs, partis, premiere: mouvements.premiere });
-  }, [ligne, mouvements, avant, joueurs, partis]);
+    return courseDe({ avant, detail, reponses: ligne.reponses, joueurs, partis, premiere: mouvements.premiere, bataille: bataille?.duree });
+  }, [ligne, mouvements, avant, joueurs, partis, bataille]);
   // Les trappes et le face-à-face : quand chaque tuile tombe, puis la bonne
   // (lib/multi/trappes.ts). Le verdict de la frise vient d'elles.
   const trappes = useMemo(() => {
@@ -169,6 +182,17 @@ export function RevealMulti({
       course.vagues.forEach((v) => top(`vague-${v.cle}`, frise.vagues + v.debut, "coin", 0.45));
       sonsDeLaCourse.forEach((x) => top(x.cle, frise.vagues + x.t, x.son));
     }
+    // La bataille : l'horloge qui tourne jusqu'à la décision, chaque ligne
+    // franchie, puis l'Éclair — ou l'égalité.
+    if (bataille && course?.bataille) {
+      const t0 = frise.vagues + course.bataille.debut;
+      top("bataille", t0, "waiting", 0.5);
+      for (let x = AVANT_LE_DEPART_MS, k = 0; x < bataille.decision; x += 300, k++) top(`horloge-${k}`, t0 + x, "tick", 0.3);
+      bataille.couloirs.forEach((u) => top(`ligne-${u}`, t0 + bataille.arrivees[u], "pick2", 0.5));
+      const jouee = t0 + bataille.decision + APRES_LA_LIGNE_MS;
+      top("eclair", jouee, bataille.eclair ? "stinger" : "boing");
+      if (eclair?.sticker.rarete === "legendaire") top("eclair-or", jouee, "sparkle");
+    }
     top("reclassement", frise.reclassement, "rollup");
     if (mouvements.sticker) {
       top("rang", frise.stickerDuTableau, mouvements.sticker.titre === "Dégringolade" ? "fail" : "cheer");
@@ -195,24 +219,32 @@ export function RevealMulti({
 
   if (!ligne || !histoire || !frise || !mouvements || !course || !avant || !trappes) return null;
 
+  // La bataille prend la place des tuiles, de son départ à la fin de la vague
+  // du chrono qui la paie ; au face-à-face, celle des propositions.
+  const aLEcran = batailleALEcran(course);
+  const enBataille = bataille !== null && aLEcran !== null && elapsed >= frise.vagues + aLEcran.de && elapsed < frise.vagues + aLEcran.a;
+  const laBataille =
+    bataille && course.bataille ? { bataille, t: elapsed - frise.vagues - course.bataille.debut, eclair, enCours: enBataille } : null;
+  // Le temps de chacun, sur son panneau ou sa colonne : pas avant que sa bataille soit jouée.
+  const tempsLisible = (u: string) =>
+    elapsed >= quandLeTempsSeLit(u, frise.verdict, bataille && course.bataille ? { b: bataille, debut: frise.vagues + course.bataille.debut } : null);
+
   const derniere = index >= etat.totalQuestions - 1;
   const avantLeDepart = elapsed < 0;
-  // Le premier temps porte le nom de sa forme. Au face-à-face, le
-  // photo-finish court sous les panneaux : il n'a pas de scène à lui.
+  // Le premier temps porte le nom de sa forme.
   const premierTemps = format === "foule" ? "tuiles" : format;
   const scene =
     avantLeDepart
       ? "prelude"
       : elapsed >= frise.tableau
         ? "tableau"
-        : format !== "face" && frise.course !== null && elapsed >= frise.course
-          ? "course"
-          : frise.vedettes !== null && elapsed >= frise.vedettes
-            ? "vedettes"
-            : premierTemps;
+        : frise.vedettes !== null && elapsed >= frise.vedettes
+          ? "vedettes"
+          : premierTemps;
   // Le classement ne quitte plus l'écran (components/multi/classement-en-direct.tsx) :
-  // quand la course part, la scène de gauche revient aux tuiles, décidées.
-  const gauche = scene === "tableau" ? premierTemps : scene;
+  // quand la course part, la scène de gauche revient aux tuiles, décidées —
+  // sauf le temps de la bataille au temps.
+  const gauche = enBataille && format !== "face" ? "bataille" : scene === "tableau" ? premierTemps : scene;
   const petiteTable = { ligne, histoire, frise, trappes, elapsed, joueurs, partis, username, avatarDe };
 
   return (
@@ -260,8 +292,10 @@ export function RevealMulti({
               partis={partis}
             />
           )}
-          {gauche === "face" && <SceneFace {...petiteTable} course={course} avant={avant} mouvements={mouvements} />}
-          {gauche === "colonnes" && <SceneColonnes {...petiteTable} />}
+          {gauche === "face" && (
+            <SceneFace {...petiteTable} course={course} avant={avant} mouvements={mouvements} bataille={laBataille} tempsLisible={tempsLisible} />
+          )}
+          {gauche === "colonnes" && <SceneColonnes {...petiteTable} tempsLisible={tempsLisible} />}
           {gauche === "urnes" && <SceneUrnes {...petiteTable} />}
           {gauche === "vedettes" && (
             <SceneVedettes
@@ -274,7 +308,17 @@ export function RevealMulti({
               partis={partis}
             />
           )}
-          {gauche === "course" && <SceneCourse ligne={ligne} elapsed={elapsed} debut={frise.course!} avatarDe={avatarDe} />}
+          {gauche === "bataille" && laBataille && (
+            <SceneBataille
+              bataille={laBataille.bataille}
+              t={laBataille.t}
+              questionId={ligne.question.id}
+              eclair={eclair}
+              username={username}
+              partis={partis}
+              avatarDe={avatarDe}
+            />
+          )}
         </div>
         {avecClassement && (
           <ClassementEnDirect
@@ -492,7 +536,6 @@ function SceneVedettes({
                 style={{ color: (ligne.points[v.username] ?? 0) > 0 ? "var(--candy-win)" : "var(--candy-lose)" }}
               >
                 {signe(ligne.points[v.username] ?? 0)}
-                {ligne.vitesse === v.username ? " ⚡" : ""}
               </p>
             </div>
           );
@@ -515,56 +558,6 @@ function SceneVedettes({
           })}
         </div>
       )}
-    </div>
-  );
-}
-
-/** La course, pour un photo-finish : chacun court jusqu'à son engagement, contre le temps imparti. */
-function SceneCourse({
-  ligne,
-  elapsed,
-  debut,
-  avatarDe,
-}: {
-  ligne: LigneDeRecap;
-  elapsed: number;
-  debut: number;
-  avatarDe: (u: string) => string | null;
-}) {
-  const coureurs = Object.keys(ligne.reponses).sort((a, b) => ligne.reponses[a]!.ms - ligne.reponses[b]!.ms);
-  const partis = elapsed >= debut + 300;
-  const arrives = elapsed >= debut + 2_300;
-  return (
-    <div className="duel-rise">
-      <p className="mb-4 text-center text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">Photo-finish</p>
-      <div className="flex flex-col gap-2.5">
-        {coureurs.map((u) => {
-          const r = ligne.reponses[u]!;
-          const part = Math.min(1, r.ms / ligne.limitMs);
-          return (
-            <div key={u} className="grid grid-cols-[8.5rem_1fr_4.5rem] items-center gap-3" data-couloir={u}>
-              <span className="flex min-w-0 items-center gap-2 text-sm font-bold">
-                <Figure avatar={avatarDe(u)} joueur={u} taille="size-8 text-base" />
-                <span className="truncate">{playerName(u)}</span>
-              </span>
-              <span className="relative h-5 overflow-hidden rounded-full bg-foreground/10">
-                <span
-                  className="multi-couloir__barre absolute inset-y-0 left-0 rounded-full"
-                  style={{
-                    width: partis ? `${part * 100}%` : "0%",
-                    transitionDuration: `${Math.round(2_000 * part)}ms`,
-                    background: r.correct ? "var(--candy-win)" : "color-mix(in srgb, var(--candy-lose) 70%, var(--card))",
-                  }}
-                />
-              </span>
-              <span className="text-right font-mono text-xs text-muted-foreground">
-                {secondes(r.ms)}
-                {arrives && ligne.vitesse === u ? " ⚡" : ""}
-              </span>
-            </div>
-          );
-        })}
-      </div>
     </div>
   );
 }

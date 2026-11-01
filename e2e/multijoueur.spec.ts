@@ -99,8 +99,13 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
   await expect(a.getByRole("button", { name: "Auto" })).toHaveAttribute("aria-pressed", "true");
 
   // La première question a toujours son sticker : une hécatombe, un carton
-  // plein ou un éclair. Il colle à sa carte, dans la place qu'elle lui garde.
-  await expect(a.locator("[data-reveal-multi] [data-creneau] [data-sticker]").first()).toBeVisible({ timeout: 20_000 });
+  // plein, la seule bonne réponse — il colle à sa carte, dans la place
+  // qu'elle lui garde —, ou, à deux bonnes réponses, un éclair : celui-là se
+  // gagne dans la bataille au temps, et se colle sur le couloir de la plus
+  // vive (1er novembre 2026).
+  await expect(a.locator("[data-reveal-multi] [data-creneau] [data-sticker], [data-bataille] [data-couloir] [data-sticker]").first()).toBeVisible({
+    timeout: 30_000,
+  });
 
   // L'hôte avance, et les deux écrans suivent.
   await a.getByRole("button", { name: "Question suivante" }).click();

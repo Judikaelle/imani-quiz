@@ -12,8 +12,8 @@ import type { Confidence } from "@/lib/quiz/confidence";
  * `pickFor` et `rarete.ts` tiennent déjà pour le duel.
  *
  * Trois temps par question, dans cet ordre : la foule (les tuiles), une ou
- * deux vedettes, puis le classement qui bouge — et la course, entre les deux
- * derniers, seulement quand la vitesse a départagé de peu.
+ * deux vedettes, puis le classement qui bouge — où la bataille au temps se
+ * court, dès deux bonnes réponses (lib/multi/bataille-au-temps.ts).
  */
 
 export interface ReponseVue {
@@ -60,12 +60,7 @@ export interface Histoire {
   surEnonce: Autocollant | null;
   /** Collé sur une tuile : la mauvaise réponse qu'une majorité a suivie. */
   troupeau: { choice: string; sticker: Autocollant } | null;
-  /** Deux bonnes réponses à moins d'une seconde : la course vaut d'être montée. */
-  photoFinish: boolean;
 }
-
-/** Au-delà, la vitesse n'a rien départagé de serré : la course n'apprendrait rien. */
-export const ECART_PHOTO_FINISH_MS = 1_000;
 
 /** Les deux certitudes qui font d'une erreur un pari perdu. */
 const GROS_PARIS: Confidence[] = ["certain", "high"];
@@ -137,10 +132,7 @@ export function histoireDe(q: QuestionAuProjecteur, joueurs: string[], partis: s
     if (meilleur) ajouter(meilleur, "Joli coup", "Le meilleur score de la question");
   }
 
-  const temps = justes.map((u) => q.reponses[u]!.ms).sort((a, b) => a - b);
-  const photoFinish = temps.length >= 2 && temps[1] - temps[0] < ECART_PHOTO_FINISH_MS;
-
-  return { vedettes, surEnonce, troupeau, photoFinish };
+  return { vedettes, surEnonce, troupeau };
 }
 
 /**
@@ -233,7 +225,7 @@ export function mouvementsDe(
  *
  * Calculée, pas réglée : elle dépend du nombre de joueurs — une figure tombe
  * toutes les 140 ms — et de ce que la question raconte. Une question sans
- * vedette saute ce temps ; sans photo-finish, la course n'a pas lieu.
+ * vedette saute ce temps.
  */
 /**
  * La forme du projecteur, selon le nombre de joueurs à la table.
@@ -245,8 +237,8 @@ export function mouvementsDe(
  * vides et la scène des vedettes montrait tout le monde ; le tableau tenait en
  * deux lignes au milieu de l'écran. Quand on est peu, chacun est une vedette :
  *
- * - `face`, à deux : un panneau chacun, de part et d'autre des propositions ;
- *   le photo-finish court sous les panneaux, et le score se dit en grand ;
+ * - `face`, à deux : un panneau chacun, de part et d'autre des propositions,
+ *   et le score se dit en grand ;
  * - `colonnes`, à trois ou quatre : une colonne par joueur, puis un podium ;
  * - `urnes`, à cinq ou six : les propositions en colonnes où les figures
  *   tombent en grand, puis un tableau aéré où chaque ligne dit sa question ;
@@ -272,8 +264,6 @@ export interface Frise {
    * sa ligne du tableau dans les urnes.
    */
   enPlace: number | null;
-  /** Le photo-finish : une scène à part, sauf au face-à-face, où il court sous les panneaux. */
-  course: number | null;
   tableau: number;
   /** La course au classement part : les points arrivent en vagues. */
   vagues: number;
@@ -297,9 +287,9 @@ export function friseDe(
   nombreDeJoueurs: number,
   format: FormatDuProjecteur = formatDuProjecteur(nombreDeJoueurs),
   /**
-   * Ce que dure la course au classement (`courseDe`) : elle dépend des points
-   * de la question. Au moins 800 ms, ce que prenait le tableau pour se
-   * réordonner d'un bloc.
+   * Ce que dure la course au classement (`courseDe`), bataille au temps
+   * comprise : elle dépend des points de la question. Au moins 800 ms, ce que
+   * prenait le tableau pour se réordonner d'un bloc.
    */
   dureeDeLaCourse = 800,
   /**
@@ -326,8 +316,6 @@ export function friseDe(
     enPlace = verdict + 700;
     t += n * VEDETTE_EN_PLACE_MS;
   }
-  const course = histoire.photoFinish ? t : null;
-  if (course !== null) t += 2_800;
   const tableau = t;
   const vagues = tableau + AVANT_LA_COURSE_MS;
   const reclassement = vagues + Math.max(800, dureeDeLaCourse);
@@ -340,7 +328,6 @@ export function friseDe(
     verdict,
     vedettes,
     enPlace,
-    course,
     tableau,
     vagues,
     reclassement,
