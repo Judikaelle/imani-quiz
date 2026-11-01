@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { quitterPartieAction } from "@/app/multi/actions";
 import { quitterPartieMatchAction } from "@/app/multi/match/actions";
 import { BoutonDeFigure } from "@/components/figure/bouton-de-figure";
-import { IconBack, IconCompress, IconExpand, IconHome, IconVolume } from "@/components/ui/icons";
+import { IconBack, IconCompress, IconExpand, IconGear, IconHome, IconVolume } from "@/components/ui/icons";
+import { OUVRIR_LES_OPTIONS } from "@/components/ui/pause-menu";
 import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
 import { readMaster, useMasterVolume, writeMaster } from "@/lib/audio";
 import { registerAdjustable } from "@/lib/gamepad/adjustable-registry";
@@ -35,6 +36,22 @@ const BOUTON =
 
 const VOLUME_STEP = 0.1;
 
+/**
+ * D'où l'adresse dit qu'on vient — `?depuis=historique` —, lu dans la barre
+ * d'adresse plutôt que par useSearchParams : la barre vit dans la mise en page
+ * racine, où ce dernier demanderait une frontière Suspense autour de tout.
+ */
+function useDepuis(): string | null {
+  return useSyncExternalStore(
+    (rappel) => {
+      window.addEventListener("popstate", rappel);
+      return () => window.removeEventListener("popstate", rappel);
+    },
+    () => new URLSearchParams(window.location.search).get("depuis"),
+    () => null,
+  );
+}
+
 export function SystemBar() {
   const pathname = usePathname();
   const router = useRouter();
@@ -44,11 +61,12 @@ export function SystemBar() {
   const partieEnCours = usePartieEnCours();
   const consequence = useConsequenceDuDepart();
   const enPartie = demandeConfirmation(pathname, partieEnCours);
-  const boutons = boutonsDeNavigation(pathname, partieEnCours);
+  const depuis = useDepuis();
+  const boutons = boutonsDeNavigation(pathname, partieEnCours, depuis);
   // L'écran d'où l'on vient, indépendamment des boutons affichés : c'est aussi
   // la destination de B à la manette et du « Quitter la partie » du menu de
   // pause, qui doivent fonctionner même quand le retour n'est pas montré.
-  const parent = parentOf(pathname);
+  const parent = parentOf(pathname, depuis);
   // Extrait du rendu : TypeScript ne suit pas le rétrécissement d'un champ
   // à travers une expression JSX.
   const retour = boutons?.retour ?? null;
@@ -227,6 +245,23 @@ export function SystemBar() {
         >
           {fullscreen ? <IconCompress /> : <IconExpand />}
         </button>
+
+        {/* Les options, d'un clic, sur tous les écrans — Pierre, le 1er
+            novembre 2026 : elles n'étaient atteignables que par la pause
+            (Échap, Start) ou depuis le menu principal. Elles s'ouvrent dans
+            la même fenêtre que la pause (components/ui/pause-menu.tsx). */}
+        {!pathname.startsWith("/login") && (
+          <button
+            type="button"
+            data-ouvrir-options=""
+            onClick={() => window.dispatchEvent(new Event(OUVRIR_LES_OPTIONS))}
+            className={BOUTON}
+            title="Options"
+            aria-label="Ouvrir les options"
+          >
+            <IconGear />
+          </button>
+        )}
       </div>
 
       {aConfirmer && (

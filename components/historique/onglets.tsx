@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect } from "react";
 
 /**
- * Les trois onglets de l'Historique — la maquette A, retenue par Pierre le
+ * Les onglets de l'Historique — la maquette A, retenue par Pierre le
  * 30 octobre 2026 : des pilules sous le titre, chacune à sa couleur.
  *
  * Chaque onglet est une adresse, et non un état de la page : le retour du
@@ -15,14 +15,15 @@ import { type ReactNode, useEffect } from "react";
  * LB et RB passent d'un onglet à l'autre, comme dans l'atelier des figures —
  * sans que leurs touches soient dessinées : Pierre les voulait absentes.
  *
- * Mes erreurs porte une pastille, le nombre d'erreurs encore à revoir
+ * Questions porte une pastille, le nombre d'erreurs encore à revoir
  * (`aRevoir`, components/historique/pastille-a-revoir.tsx) ; les autres
  * onglets n'ont pas de nombre.
  */
 export const ONGLETS = [
   { href: "/historique", libelle: "Parties", teinte: "var(--candy-gold)" },
   { href: "/historique/statistiques", libelle: "Statistiques", teinte: "var(--candy-p1)" },
-  { href: "/historique/erreurs", libelle: "Mes erreurs", teinte: "var(--candy-lose)" },
+  // Mes erreurs, devenu un filtre des questions rencontrées le 1er novembre 2026.
+  { href: "/historique/questions", libelle: "Questions", teinte: "var(--candy-lose)" },
   // L'album d'autocollants, le 30 octobre 2026 : ce que le projecteur a collé, gardé.
   { href: "/historique/album", libelle: "Album", teinte: "var(--candy-win)" },
 ] as const;
@@ -53,17 +54,19 @@ export function OngletsDeLHistorique({ aRevoir }: { aRevoir?: ReactNode }) {
 
   return (
     <nav aria-label="Historique" className="w-full sm:w-auto sm:self-start">
-      <ul className="flex gap-1.5 rounded-full border-[3px] border-foreground/15 bg-card/60 p-1.5">
+      {/* Sur un téléphone, quatre onglets et la pastille débordaient : la bande
+          défile plutôt que de couper le dernier. */}
+      <ul className="flex gap-1.5 overflow-x-auto rounded-full border-[3px] border-foreground/15 bg-card/60 p-1.5 [scrollbar-width:none]">
         {ONGLETS.map((o, i) => (
           <li key={o.href} className="flex-1 sm:flex-none">
             <Link
               href={o.href}
               aria-current={i === actif ? "page" : undefined}
-              className="group flex h-11 items-center justify-center whitespace-nowrap rounded-full px-2 text-sm font-black transition-colors sm:px-5 sm:text-base"
+              className="group flex h-11 items-center justify-center whitespace-nowrap rounded-full px-2.5 text-[0.82rem] font-black transition-colors sm:px-5 sm:text-base"
               style={i === actif ? { background: o.teinte, color: "var(--candy-ink)" } : { color: "var(--muted-foreground)" }}
             >
               {o.libelle}
-              {o.href === "/historique/erreurs" && aRevoir}
+              {o.href === "/historique/questions" && aRevoir}
             </Link>
           </li>
         ))}

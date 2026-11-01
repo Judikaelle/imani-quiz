@@ -144,6 +144,43 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.72.0",
+    date: "2026-11-01",
+    heure: "13:48",
+    pousseur: "Pierre",
+    title: "Les questions, la roue et le bon ordre",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Au projecteur du Multijoueur, les tuiles reprennent l’ordre de ta partie**&nbsp;: la bonne réponse, rangée la première au contenu, s’affichait toujours en haut à gauche — elle se lisait avant le verdict, et on ne retrouvait pas sa tuile là où on l’avait touchée. Une partie rouverte ailleurs mélange ses propositions d’après la question, sans place fixe pour la bonne.",
+      },
+      {
+        kind: "correctif",
+        text: "**Une partie ouverte depuis l’Historique y ramène**&nbsp;: le retour, et B à la manette, menaient au choix du mode. L’adresse porte désormais d’où l’on vient.",
+      },
+      {
+        kind: "correctif",
+        text: "**Le résultat d’une partie montre les erreurs**&nbsp;: sous le classement, chaque question dit ta réponse — en rouge, sur une carte à liseré rouge, quand elle était fausse —, ce que les autres ont répondu de travers, puis l’astuce et l’explication de la bonne.",
+      },
+      {
+        kind: "ajout",
+        text: "**Une roue crantée, dans le coin en haut à droite de tous les écrans, ouvre les options** — en partie comprise. La fenêtre se referme par sa croix, en haut à droite, d’un clic à côté, ou par Échap. Ouvertes par la pause, les options gardent leur «&nbsp;‹&nbsp;Retour&nbsp;» vers elle, et la pause se referme aussi d’un clic à côté.",
+      },
+      {
+        kind: "ajout",
+        text: "**L’onglet Questions de l’Historique** liste toutes les questions déjà tombées, trouvées comme ratées&nbsp;: la bonne réponse, ta dernière réponse, l’astuce mnémotechnique d’abord puis l’explication, combien de fois tu l’as vue et ratée. Une recherche les retrouve, sans casse ni accents, et «&nbsp;Rejouer&nbsp;» ouvre un entraînement sur celles qu’on a sous les yeux. **Mes erreurs en devient un filtre**, à côté de «&nbsp;À revoir&nbsp;», «&nbsp;Répétées&nbsp;» et «&nbsp;Annoncées haut&nbsp;» ; sa pastille passe sur l’onglet, et ses anciennes adresses ouvrent ce filtre.",
+      },
+      {
+        kind: "changement",
+        text: "Sur un téléphone, **la bande d’onglets de l’Historique défile** au lieu de couper le dernier.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **des tests pour l’ordre des tuiles, le retour depuis l’Historique, le détail de fin de partie, les questions rencontrées et leurs filtres** — ceux de l’ordre des tuiles et du retour vus rouges sans leur correctif. Le parcours de Mes erreurs passe par le résultat, le retour vers l’Historique et le nouvel onglet&nbsp;; un parcours ouvre et referme les options par la roue, la croix, un clic à côté et Échap, puis vérifie la roue en partie.",
+      },
+    ],
+  },
+  {
     version: "0.71.1",
     date: "2026-11-01",
     heure: "12:57",
