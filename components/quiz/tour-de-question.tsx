@@ -508,6 +508,13 @@ export function TourDeQuestion({
                   // curseur resterait sur une réponse déjà donnée alors que
                   // c'est la certitude qui fait avancer le duel.
                   data-gamepad-default={i === 0 && !myAnswered ? "" : undefined}
+                  // Le choix se dit autrement qu'en couleur. Rien d'autre ne
+                  // le disait : en royale, choisir ne ferme rien — les
+                  // propositions restent ouvertes jusqu'à l'échéance —, et qui
+                  // joue avec un lecteur d'écran n'avait pas de quoi savoir
+                  // quelle réponse venait de partir. Le parcours au clavier de
+                  // la royale s'en sert pour savoir qu'Entrée a répondu.
+                  aria-pressed={choice === myPick}
                   className={`ui-arrivee candy-btn block w-full break-words px-6 py-5 text-left disabled:cursor-default ${tailleDeProposition(
                     choice,
                   )} ${

@@ -130,8 +130,16 @@ async function repondreEnRoyale(page: Page, lettre: "A" | "B"): Promise<void> {
  * voulue, Entrée valide. Les propositions sont en grille de deux : droite, bas,
  * gauche les visitent toutes.
  *
- * Que la réponse donnée soit bien la bonne lettre, la trappe le dit ensuite —
- * `data-mien` est sur la case qu'on a choisie.
+ * Qu'Entrée ait répondu, la tuile le dit tout de suite (`aria-pressed`) ; que
+ * le serveur ait reçu la bonne lettre, la trappe le dit ensuite — `data-mien`
+ * est sur la case qu'on a choisie.
+ *
+ * L'ATTENTE D'AVANT GUETTAIT LE CHRONO, PAS LA RÉPONSE. Elle attendait que les
+ * propositions se ferment, dix secondes au plus — or en royale, choisir ne
+ * ferme rien : c'est l'échéance qui les ferme, 9,7 s après leur ouverture
+ * (`MARGE_DE_CHARNIERE_MS`). Elle passait donc même quand Entrée ne faisait
+ * rien, et échouait quand le chrono fermait un souffle après ses dix secondes :
+ * en Firefox, sous la charge du hook, le 1er novembre 2026.
  */
 async function repondreAuClavier(page: Page, lettre: "A" | "B"): Promise<void> {
   const tuiles = page.getByTestId("proposition");
@@ -139,14 +147,21 @@ async function repondreAuClavier(page: Page, lettre: "A" | "B"): Promise<void> {
   const visee = new RegExp(`^${lettre}([)\\s]|$)`);
   const auCurseur = () =>
     page.evaluate(() => (document.activeElement?.matches('[data-testid="proposition"]') ? (document.activeElement.textContent ?? "").trim() : ""));
+  const choisie = page.locator('[data-testid="proposition"][aria-pressed="true"]');
   await page.keyboard.press("ArrowDown");
   for (const touche of ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"]) {
     if (visee.test(await auCurseur())) break;
     await page.keyboard.press(touche);
   }
   expect(await auCurseur(), "les flèches n'ont pas mené à la proposition").toMatch(visee);
+  // Un relevé instantané : les flèches déplacent le curseur, elles ne
+  // choisissent pas — sinon c'est elles, et non Entrée, que la suite créditerait.
+  expect(await choisie.count(), "les flèches ont répondu avant Entrée").toBe(0);
   await page.keyboard.press("Enter");
-  await expect(tuiles.first(), "Entrée n'a pas répondu").toBeDisabled({ timeout: 10_000 });
+  // Le choix se peint dans l'image qui suit la touche : cinq secondes sont
+  // larges, et l'échéance ne pose `aria-pressed` sur rien — l'attente ne peut
+  // plus passer grâce au chrono.
+  await expect(choisie, "Entrée n'a pas répondu").toHaveText(visee, { timeout: 5_000 });
 }
 
 /**
