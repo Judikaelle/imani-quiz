@@ -121,12 +121,6 @@ describe("ce qu'une question raconte à plusieurs", () => {
     );
   });
 
-  it("le photo-finish : deux justes à moins d'une seconde", () => {
-    assert.equal(histoireDe(question({ a: [true, "Canberra", 3_000], b: [true, "Canberra", 3_900] }), ["a", "b"]).photoFinish, true);
-    assert.equal(histoireDe(question({ a: [true, "Canberra", 3_000], b: [true, "Canberra", 4_000] }), ["a", "b"]).photoFinish, false);
-    assert.equal(histoireDe(question({ a: [true, "Canberra", 3_000], b: [false, "Perth", 3_100] }), ["a", "b"]).photoFinish, false);
-  });
-
   it("la même question donne la même histoire, rareté comprise — sur tous les écrans", () => {
     const q = question({ a: [true, "Canberra", 4_000], b: [false, "Sydney", 3_000], c: [false, "Perth", 2_000] });
     assert.deepEqual(histoireDe(q, ["a", "b", "c"]), histoireDe(q, ["a", "b", "c"]));
@@ -183,15 +177,11 @@ describe("le classement qui bouge", () => {
 });
 
 describe("la frise d'une question", () => {
-  const sans = { vedettes: [], surEnonce: null, troupeau: null, photoFinish: false };
-  it("les temps se suivent, et la course ne prend place qu'au photo-finish", () => {
+  const sans = { vedettes: [], surEnonce: null, troupeau: null };
+  it("les temps se suivent", () => {
     const f = friseDe(sans, 4);
     assert.ok(f.tuiles < f.verdict && f.verdict < f.tableau && f.tableau < f.fin);
     assert.equal(f.vedettes, null);
-    assert.equal(f.course, null);
-    const avecCourse = friseDe({ ...sans, photoFinish: true }, 4);
-    assert.notEqual(avecCourse.course, null);
-    assert.ok(avecCourse.tableau > f.tableau);
   });
 
   it("au bout des trappes, le verdict tombe quand elles le disent, et tout le reste suit", () => {
@@ -224,7 +214,6 @@ describe("la forme du projecteur selon la table", () => {
     ],
     surEnonce: null,
     troupeau: null,
-    photoFinish: false,
   };
 
   it("face-à-face à deux, colonnes à trois ou quatre, urnes à cinq ou six, la foule au-delà", () => {

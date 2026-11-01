@@ -144,6 +144,27 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.75.0",
+    date: "2026-11-01",
+    heure: "22:20",
+    pousseur: "Pierre",
+    title: "La bataille au temps",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**La bataille au temps.** Au projecteur du Multijoueur, dès deux bonnes réponses, la course au classement s’arrête avant la vague du chrono&nbsp;: un couloir par bonne réponse, une horloge qui affiche le vrai temps de réponse, et chaque figure franchit sa ligne quand l’horloge affiche le sien. Moins de 0,6&nbsp;s entre les deux premiers temps&nbsp;: photo-finish, au ralenti. La plus vive des bonnes réponses prend l’Éclair, collé sur son couloir, et la vague du chrono le paie aussitôt. Les couloirs suivent le classement d’avant la question, pas l’ordre des arrivées. À deux, la bataille prend la place des propositions, entre les deux panneaux.",
+      },
+      {
+        kind: "changement",
+        text: "**L’ancien photo-finish disparaît**&nbsp;: une scène à part, avant le classement, qui ne courait que sous une seconde d’écart. **L’Éclair ne se colle plus avec les vedettes, au verdict**&nbsp;: il se gagne dans la bataille. L’album le compte comme avant.",
+      },
+      {
+        kind: "changement",
+        text: "**Plus rien ne dit le résultat de la bataille avant qu’elle soit courue.** Les temps de réponse des panneaux du face-à-face et des colonnes s’affichent au verdict, et, pour qui court la bataille, une fois qu’elle est jouée. Le ⚡ n’apparaît plus au verdict, et le total de chaque colonne attend la fin de la course.",
+      },
+    ],
+  },
+  {
     version: "0.74.0",
     date: "2026-11-01",
     heure: "15:48",
