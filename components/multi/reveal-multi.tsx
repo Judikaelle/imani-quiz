@@ -6,24 +6,27 @@ import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { Autocollant, Creneau, emojiDe, Figure, libelleDe, secondes, signe, tuilesDe } from "@/components/multi/reveal-pieces";
 import { playerName } from "@/lib/duel/display";
 import type { EtatDePartie, LigneDeRecap } from "@/lib/multi/etat";
+import type { LigneDeClassement } from "@/lib/multi/scoring";
 import { batailleALEcran, courseDe, ordreAvantDe } from "@/lib/multi/course-au-classement";
 import { APRES_LA_LIGNE_MS, AVANT_LE_DEPART_MS, batailleDe, eclairHorsDesVedettes, quandLeTempsSeLit } from "@/lib/multi/bataille-au-temps";
 import { lireOrdresVus, ordreDesTuiles } from "@/lib/multi/ordre-des-tuiles";
 import { seriesAvant, type Trappes, trappesDe } from "@/lib/multi/trappes";
 import { BulleSi, classesDeLaTuile, etatDeLaTuile, mouvementDuJeton } from "@/components/multi/trappes";
-import { REPLI_DU_REVEAL_MS } from "@/lib/multi/regles";
+import { MONTEE_DE_LA_PREMIERE_MS, phraseDuPodium, podiumDe, ROULEMENT_MS, VICTOIRE_MS } from "@/lib/multi/podium";
 import { SceneColonnes, SceneFace, SceneUrnes } from "@/components/multi/reveal-petites-tables";
 import { ClassementEnDirect } from "@/components/multi/classement-en-direct";
 import { SceneBataille } from "@/components/multi/bataille-au-temps";
+import { PodiumDeLaFinale } from "@/components/multi/podium-de-la-finale";
 import {
   type Autocollant as DonneesDAutocollant,
   CHUTE_PAR_FIGURE_MS,
-  DEBUT_DES_TUILES_MS,
+  debutDesTuiles,
   formatDuProjecteur,
   friseDe,
   histoireDe,
   mouvementsDe,
   PAUSE_APRES_LA_QUESTION_MS,
+  quandLesAutresAvancent,
   VEDETTE_EN_PLACE_MS,
 } from "@/lib/multi/reveal";
 import { readRevealMultiAuto, writeRevealMultiAuto } from "@/lib/settings";
@@ -43,6 +46,7 @@ export function RevealMulti({
   partieId,
   etat,
   recap,
+  classement,
   username,
   playFx,
   onAvancer,
@@ -52,6 +56,8 @@ export function RevealMulti({
   partieId: string;
   etat: EtatDePartie;
   recap: LigneDeRecap[];
+  /** Le classement de la partie, celui de la page de fin : le podium de la finale le suit. */
+  classement: LigneDeClassement[];
   username: string;
   playFx: (sound: DuelSound, volume?: number) => void;
   /** Passe tout le monde à la question suivante — ou au classement après la dernière. */
@@ -110,6 +116,10 @@ export function RevealMulti({
       ligne.detail ?? Object.fromEntries(mouvements.lignes.map((l) => [l.username, { retard: 0, reponse: l.apres - l.avant, mise: 0, chrono: 0, serie: 0 }]));
     return courseDe({ avant, detail, reponses: ligne.reponses, joueurs, partis, premiere: mouvements.premiere, bataille: bataille?.duree });
   }, [ligne, mouvements, avant, joueurs, partis, bataille]);
+  // La dernière question s'annonce, et la partie finit sur son podium
+  // (lib/multi/podium.ts), selon le classement de la partie — celui de la page de fin.
+  const finale = index >= etat.totalQuestions - 1;
+  const podium = finale && classement.length ? podiumDe(classement) : null;
   // Les trappes et le face-à-face : quand chaque tuile tombe, puis la bonne
   // (lib/multi/trappes.ts). Le verdict de la frise vient d'elles.
   const trappes = useMemo(() => {
@@ -120,14 +130,14 @@ export function RevealMulti({
       joueurs,
       avant,
       series: seriesAvant(recap, index, joueurs),
-      finChute: DEBUT_DES_TUILES_MS + joueurs.length * CHUTE_PAR_FIGURE_MS,
-      finale: index >= etat.totalQuestions - 1,
+      finChute: debutDesTuiles(finale) + joueurs.length * CHUTE_PAR_FIGURE_MS,
+      finale,
       moi: username,
     });
-  }, [ligne, avant, joueurs, recap, index, etat.totalQuestions, username]);
+  }, [ligne, avant, joueurs, recap, index, finale, username]);
   const frise = useMemo(
-    () => (histoire ? friseDe(histoire, joueurs.length, format, course?.duree, trappes?.verdict) : null),
-    [histoire, joueurs.length, format, course, trappes],
+    () => (histoire ? friseDe(histoire, joueurs.length, format, course?.duree, trappes?.verdict, finale) : null),
+    [histoire, joueurs.length, format, course, trappes, finale],
   );
   // Les sons de la course : un dépassement sur plusieurs à la fois suffit.
   const sonsDeLaCourse = useMemo(() => {
@@ -194,6 +204,14 @@ export function RevealMulti({
       if (eclair?.sticker.rarete === "legendaire") top("eclair-or", jouee, "sparkle");
     }
     top("reclassement", frise.reclassement, "rollup");
+    // La finale : son annonce, puis les marches du podium, un roulement avant la première.
+    if (frise.annonce) top("annonce", frise.annonce.de + 150, "stinger");
+    if (podium && frise.podium !== null) {
+      const p0 = frise.podium;
+      podium.marches.forEach((m) => top(`marche-${m.monte}`, p0 + m.monte, m.hauteur === 1 ? "win" : "boing"));
+      for (let x = ROULEMENT_MS, k = 0; x < MONTEE_DE_LA_PREMIERE_MS; x += 120, k++) top(`roulement-${k}`, p0 + x, "tick", 0.35);
+      top("victoire", p0 + VICTOIRE_MS, "cheer");
+    }
     if (mouvements.sticker) {
       top("rang", frise.stickerDuTableau, mouvements.sticker.titre === "Dégringolade" ? "fail" : "cheer");
     }
@@ -210,7 +228,7 @@ export function RevealMulti({
     // n'a rien à montrer : on passe, plutôt que de laisser un écran vide que
     // personne ne ferait avancer.
     if (frise && jeMene && !auto) return;
-    const seuil = !frise ? 0 : jeMene ? frise.fin + PAUSE_APRES_LA_QUESTION_MS : REPLI_DU_REVEAL_MS + 1_000;
+    const seuil = !frise ? 0 : jeMene ? frise.fin + PAUSE_APRES_LA_QUESTION_MS : quandLesAutresAvancent(frise.fin);
     if (!frise && !jeMene) return;
     if (elapsed < seuil || demande.current === index) return;
     demande.current = index;
@@ -273,7 +291,18 @@ export function RevealMulti({
         )}
       </div>
 
-      <div className={avecClassement ? "grid flex-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]" : "flex-1"}>
+      {podium && frise.podium !== null && elapsed >= frise.podium ? (
+        <PodiumDeLaFinale
+          podium={podium}
+          t={elapsed - frise.podium}
+          phrase={phraseDuPodium(classement, username)}
+          username={username}
+          partis={partis}
+          avatarDe={avatarDe}
+        />
+      ) : (
+      <div className={`relative ${avecClassement ? "grid flex-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]" : "flex-1"}`}>
+        {frise.annonce && elapsed < frise.annonce.a && <AnnonceDeLaFinale elapsed={elapsed} annonce={frise.annonce} />}
         <div className="min-w-0">
           {gauche === "prelude" && (
             <p className="duel-pulse py-16 text-center text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
@@ -340,6 +369,7 @@ export function RevealMulti({
           />
         )}
       </div>
+      )}
 
       <div className="mt-8 flex flex-col items-center gap-2 text-center">
         {jeMene ? (
@@ -386,6 +416,26 @@ export function RevealMulti({
           </p>
         )}
       </div>
+    </div>
+  );
+}
+
+/** « Dernière question », en grand, sur la scène assombrie, avant que les figures ne tombent. */
+function AnnonceDeLaFinale({ elapsed, annonce }: { elapsed: number; annonce: { de: number; a: number } }) {
+  const entree = Math.min(1, Math.max(0, (elapsed - annonce.de) / 250));
+  const sortie = Math.min(1, Math.max(0, (annonce.a - elapsed) / 350));
+  return (
+    <div
+      data-derniere-question=""
+      className="pointer-events-none absolute inset-0 z-20 grid min-h-64 place-items-center rounded-3xl"
+      style={{ opacity: Math.min(entree, sortie), background: "color-mix(in srgb, var(--candy-ink) 60%, transparent)" }}
+    >
+      <p
+        className="text-center text-6xl leading-none sm:text-7xl"
+        style={{ fontFamily: "var(--font-display)", color: "var(--candy-gold)", textShadow: "0 6px 0 var(--candy-ink)" }}
+      >
+        Dernière question
+      </p>
     </div>
   );
 }

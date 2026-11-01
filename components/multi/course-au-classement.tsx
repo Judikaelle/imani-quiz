@@ -15,9 +15,9 @@ import {
 import { rangsDe } from "@/lib/multi/reveal";
 
 /**
- * Ce que les trois tableaux du projecteur — le tableau, le podium, le score à
- * deux — montrent de la course au classement : la vague en cours, ses
- * pièces, les dépassements en toutes lettres et ma propre addition.
+ * Ce que le projecteur montre de la course au classement — le classement à
+ * côté des tuiles, le score sur chaque panneau à deux : la vague en cours,
+ * ses pièces, les dépassements en toutes lettres et ma propre addition.
  *
  * Le calcul est dans lib/multi/course-au-classement.ts, où il est testé ;
  * ici, on ne fait que le lire à l'instant `t`, en millisecondes depuis le
