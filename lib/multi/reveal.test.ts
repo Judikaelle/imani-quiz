@@ -1,7 +1,19 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import type { Confidence } from "@/lib/quiz/confidence";
-import { formatDuProjecteur, friseDe, histoireDe, mouvementsDe, type QuestionAuProjecteur, rangsDe } from "./reveal";
+import { DUREE_DU_PODIUM_MS } from "./podium";
+import { REPLI_DU_REVEAL_MS } from "./regles";
+import {
+  DEBUT_DES_TUILES_MS,
+  formatDuProjecteur,
+  friseDe,
+  histoireDe,
+  mouvementsDe,
+  PAUSE_APRES_LA_QUESTION_MS,
+  quandLesAutresAvancent,
+  type QuestionAuProjecteur,
+  rangsDe,
+} from "./reveal";
 
 type Rep = [correct: boolean, choice: string, ms: number, confidence?: Confidence];
 
@@ -190,6 +202,26 @@ describe("la frise d'une question", () => {
     assert.equal(apres.verdict, avant.verdict + 6_000);
     assert.equal(apres.tableau - avant.tableau, 6_000);
     assert.equal(apres.fin - avant.fin, 6_000);
+  });
+
+  it("la finale s'annonce, puis finit sur le podium, une fois le classement posé", () => {
+    const courante = friseDe(sans, 6, "urnes", 4_000);
+    const finale = friseDe(sans, 6, "urnes", 4_000, undefined, true);
+    assert.equal(courante.annonce, null);
+    assert.equal(courante.podium, null);
+    assert.equal(courante.tuiles, DEBUT_DES_TUILES_MS);
+    assert.ok(finale.annonce && finale.annonce.a <= finale.tuiles, "l'annonce est partie quand les figures tombent");
+    assert.ok(finale.tuiles > courante.tuiles);
+    assert.ok(finale.podium! > finale.stickerDuTableau, "le dernier autocollant de rang a le temps d'être vu");
+    assert.equal(finale.fin, finale.podium! + DUREE_DU_PODIUM_MS);
+  });
+
+  it("les autres ne coupent pas une question plus longue que le filet — ni le podium", () => {
+    const finale = friseDe(sans, 8, "foule", 14_000, 12_000, true);
+    assert.ok(finale.fin + PAUSE_APRES_LA_QUESTION_MS > REPLI_DU_REVEAL_MS, "le cas se présente");
+    assert.ok(quandLesAutresAvancent(finale.fin) > finale.fin + PAUSE_APRES_LA_QUESTION_MS);
+    // Une question courte garde le filet d'avant : un meneur parti ne fige pas l'écran plus longtemps.
+    assert.equal(quandLesAutresAvancent(friseDe(sans, 2).fin), REPLI_DU_REVEAL_MS + 1_000);
   });
 
   it("plus de joueurs, plus de figures à faire tomber avant le verdict", () => {

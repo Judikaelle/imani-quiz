@@ -295,6 +295,7 @@ export function MultiPlay({
           partieId={partieId}
           etat={etat}
           recap={resultats.recap}
+          classement={resultats.classement}
           username={username}
           playFx={playFx}
           onAvancer={avancer}

@@ -144,6 +144,31 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.76.0",
+    date: "2026-11-01",
+    heure: "23:30",
+    pousseur: "Pierre",
+    title: "Le podium de la finale",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Le podium de la finale.** La partie du Multijoueur se termine sur la scène du projecteur&nbsp;: une fois la dernière course courue, les marches montent une à une — la troisième, la deuxième, puis, après un roulement, la première, sous les confettis, avec «&nbsp;Victoire&nbsp;». Les places suivantes s’affichent en pastilles, et chaque joueur lit où il finit. Le podium suit le classement de la page de fin, départage compris&nbsp;; à égalité parfaite, deux joueurs montent ensemble, à la même hauteur.",
+      },
+      {
+        kind: "ajout",
+        text: "**«&nbsp;Dernière question&nbsp;»** s’affiche en grand, sur la scène assombrie, avant que les figures de la finale ne tombent.",
+      },
+      {
+        kind: "correctif",
+        text: "**Les autres écrans ne coupent plus une question longue du projecteur.** Passé trente secondes, le premier écran autre que celui du meneur faisait avancer tout le monde, même en pleine scène&nbsp;; une question chargée — trappes, course, bataille au temps — en dure presque autant, et le podium bien davantage. Ce filet, prévu pour un meneur parti, attend désormais la fin de la question et sa pause.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **le parcours à deux mène le projecteur jusqu’à la finale**, son annonce puis les deux marches du podium et sa victoire.",
+      },
+    ],
+  },
+  {
     version: "0.75.0",
     date: "2026-11-01",
     heure: "22:20",
