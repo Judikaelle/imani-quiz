@@ -1744,6 +1744,99 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   filter: grayscale(1);
 }
 
+/* Les trappes et le face-à-face — lib/multi/trappes.ts, components/multi/trappes.tsx.
+   Les mouvements passent par `translate`, pas par `transform` : la tuile juste
+   garde son léger grossissement, et une figure placée par `transform` garde
+   sa place. */
+.multi-tuile--en-face {
+  z-index: 2;
+}
+.multi-tuile--lumiere {
+  outline: 4px solid var(--candy-gold);
+  outline-offset: 3px;
+  box-shadow:
+    0 6px 0 var(--candy-shadow),
+    0 0 34px color-mix(in srgb, var(--candy-gold) 55%, transparent);
+}
+.multi-tuile--choc {
+  animation: multi-choc 0.5s ease-out;
+}
+@keyframes multi-choc {
+  20% {
+    translate: -7px 0;
+  }
+  40% {
+    translate: 6px 0;
+  }
+  60% {
+    translate: -4px 0;
+  }
+  80% {
+    translate: 2px 0;
+  }
+}
+/* La mise, c'est la hauteur de la chute : --chute et --saut sont posés par la figure. */
+.multi-jeton.multi-jeton--chute {
+  animation: multi-chute 0.45s cubic-bezier(0.55, 0, 1, 0.45) both;
+}
+.multi-jeton.multi-jeton--parachute {
+  position: relative;
+  animation: multi-chute 1.1s cubic-bezier(0.2, 0.6, 0.35, 1) both;
+}
+.multi-jeton--parachute::before {
+  content: "🪂";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  translate: -50% 0;
+  font-size: 1.3rem;
+  line-height: 1;
+  animation: multi-parachute 1.8s both;
+}
+@keyframes multi-chute {
+  to {
+    translate: 0 var(--chute, 20px);
+  }
+}
+@keyframes multi-parachute {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  15%,
+  70% {
+    opacity: 1;
+  }
+}
+.multi-jeton.multi-jeton--bond {
+  animation: multi-bond 0.55s cubic-bezier(0.3, 0.7, 0.4, 1) both;
+}
+@keyframes multi-bond {
+  45% {
+    translate: 0 calc(-1 * var(--saut, 18px));
+  }
+}
+/* « Si c'est ça : … », sous les deux tuiles du face-à-face. */
+.multi-si {
+  position: absolute;
+  left: 50%;
+  bottom: -0.95rem;
+  translate: -50% 0;
+  z-index: 3;
+  max-width: min(16rem, 140%);
+  width: max-content;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 900;
+  line-height: 1.2;
+  padding: 0.3rem 0.7rem;
+  border-radius: 0.65rem;
+  background: var(--candy-gold);
+  color: var(--candy-ink);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--candy-ink) 70%, transparent);
+  animation: multi-entre 0.3s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
 /* Un petit autocollant, collé sur une carte, une tuile ou une ligne : le
    vinyle et les reflets du grand sticker (candy-sticker-peau, sticker--*),
    à la taille d'une étiquette. Déclaré après eux pour en ajuster le contour. */
@@ -1852,7 +1945,12 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   .multi-autocollant__place,
   .multi-vedette,
   .multi-gommette,
-  .multi-annonce {
+  .multi-annonce,
+  .multi-tuile--choc,
+  .multi-jeton.multi-jeton--chute,
+  .multi-jeton.multi-jeton--parachute,
+  .multi-jeton.multi-jeton--bond,
+  .multi-si {
     animation: none;
   }
   .multi-tuile,
