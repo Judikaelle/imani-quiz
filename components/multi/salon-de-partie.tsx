@@ -343,8 +343,8 @@ function Places({
   const places = Array.from({ length: plafond }, (_, i) => joueurs[i] ?? null);
   const restantes = plafond - joueurs.length;
   const bots = joueurs.filter((j) => estBot(j.username)).length;
-  /** La place touchée, et où elle est : la bulle s'y accroche, et la place se souligne. */
-  const [menu, setMenu] = useState<{ place: number; ancre: DOMRect } | null>(null);
+  /** La place touchée, et son bouton : la bulle s'y accroche, et la place se souligne. */
+  const [menu, setMenu] = useState<{ place: number; ancre: HTMLElement } | null>(null);
   const fermer = useCallback(() => setMenu(null), []);
   // Quelqu'un s'assied à la dernière place pendant qu'on hésite : plus rien à proposer.
   if (menu && restantes === 0) setMenu(null);
@@ -377,7 +377,7 @@ function Places({
           {!j && (
             <button
               type="button"
-              onClick={(e) => setMenu({ place: i, ancre: e.currentTarget.getBoundingClientRect() })}
+              onClick={(e) => setMenu({ place: i, ancre: e.currentTarget })}
               aria-haspopup="dialog"
               aria-expanded={menu?.place === i}
               aria-label="Place libre"
