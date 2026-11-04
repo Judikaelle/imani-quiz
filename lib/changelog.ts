@@ -151,11 +151,11 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "changement",
-        text: "**La musique du jeu est celle de Tricky Quiz.** Sept thèmes pour le menu et les salons — «&nbsp;Hey&nbsp;!&nbsp;», «&nbsp;Salon de thé&nbsp;», «&nbsp;Chœur de poche&nbsp;», «&nbsp;Lobby de nuit&nbsp;», «&nbsp;Le jardin de cristal&nbsp;», «&nbsp;La ménagerie&nbsp;», «&nbsp;Salon de cristal&nbsp;» — et cinq fonds de partie — «&nbsp;La pensée qui papillonne&nbsp;», «&nbsp;Grand jeu télé&nbsp;», «&nbsp;Valse des jouets&nbsp;», «&nbsp;Course foufoue&nbsp;», «&nbsp;Cha-cha du podium&nbsp;» — remplacent les six pistes d’avant. C’est une première version, appelée à évoluer.",
+        text: "**La musique du jeu est celle de Tricky Quiz.** Cinq thèmes pour le menu et les salons — «&nbsp;Hey&nbsp;!&nbsp;», «&nbsp;Salon de thé&nbsp;», «&nbsp;Chœur de poche&nbsp;», «&nbsp;Lobby de nuit&nbsp;», «&nbsp;Salon de cristal&nbsp;» — et trois fonds de partie — «&nbsp;La pensée qui papillonne&nbsp;», «&nbsp;Valse des jouets&nbsp;», «&nbsp;Cha-cha du podium&nbsp;» — remplacent les six pistes d’avant. C’est une première version, appelée à évoluer.",
       },
       {
         kind: "changement",
-        text: "**Les sons de la partie aussi&nbsp;:** bonne et mauvaise réponse, chute, titre qui claque, changement de tête, scores, points, série, et la victoire, chantée par le chœur Tricky.",
+        text: "**Les sons de la partie aussi&nbsp;:** bonne et mauvaise réponse, chute, titre qui claque, changement de tête, scores, points, série, et la victoire, au steel pan des îles.",
       },
       {
         kind: "changement",
