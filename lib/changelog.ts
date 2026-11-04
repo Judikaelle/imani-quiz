@@ -151,7 +151,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "changement",
-        text: "**La musique du jeu est celle de Tricky Quiz.** Cinq thèmes pour le menu et les salons — «&nbsp;Hey&nbsp;!&nbsp;», «&nbsp;Salon de thé&nbsp;», «&nbsp;Chœur de poche&nbsp;», «&nbsp;Lobby de nuit&nbsp;», «&nbsp;Salon de cristal&nbsp;» — et trois fonds de partie — «&nbsp;La pensée qui papillonne&nbsp;», «&nbsp;Valse des jouets&nbsp;», «&nbsp;Cha-cha du podium&nbsp;» — remplacent les six pistes d’avant. C’est une première version, appelée à évoluer.",
+        text: "**La musique du jeu est celle de Tricky Quiz.** Sept thèmes pour le menu et les salons — «&nbsp;Hey&nbsp;!&nbsp;», «&nbsp;Salon de thé&nbsp;», «&nbsp;Chœur de poche&nbsp;», «&nbsp;Lobby de nuit&nbsp;», «&nbsp;Salon de cristal&nbsp;», «&nbsp;Le jardin de cristal&nbsp;», «&nbsp;La ménagerie&nbsp;» — et trois fonds de partie — «&nbsp;La pensée qui papillonne&nbsp;», «&nbsp;Valse des jouets&nbsp;», «&nbsp;Cha-cha du podium&nbsp;» — remplacent les six pistes d’avant. C’est une première version, appelée à évoluer.",
       },
       {
         kind: "changement",
