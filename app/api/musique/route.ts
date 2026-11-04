@@ -8,7 +8,7 @@ const AUDIO_EXTENSIONS = new Set([".mp3", ".ogg", ".m4a", ".wav", ".webm"]);
  * Deux listes de lecture, remplies par simple dépôt de fichiers :
  *
  *   public/audio/duel/       le fond des questions, en rotation
- *   public/audio/duel-menu/  les thèmes du menu, bouclés
+ *   public/audio/duel-menu/  les thèmes du menu, joués en entier l'un après l'autre
  *
  * Aucun manifeste à tenir à jour — ce qui est dans le dossier est joué.
  *

@@ -2,11 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import { amplitudeFor, useMasterVolume, useMusicVolume } from "@/lib/audio";
+import { themeSuivant } from "@/lib/quiz/theme-suivant";
 
 /**
  * Menu ambience for the pre-game screens (main menu, Jouer, each mode's
  * setup) — the same `menu[]` pool MusiqueDuDuel plays in a waiting room,
- * extracted so it can loop on a screen that isn't tied to a game at all.
+ * extracted so it can play on a screen that isn't tied to a game at all.
+ *
+ * Les thèmes sont des morceaux entiers : chacun joue jusqu'à sa fin, puis un
+ * autre est tiré (`themeSuivant`). Un seul thème dans le dossier se rejoue.
  *
  * Mounted once, in app/(menu)/layout.tsx, which is what makes this persist
  * across navigation between those three screens instead of restarting: a
@@ -21,6 +25,7 @@ import { amplitudeFor, useMasterVolume, useMusicVolume } from "@/lib/audio";
  * Un lecteur, deux endroits pour le régler, aucun bouton au milieu du jeu.
  */
 export function MenuMusic() {
+  const [themes, setThemes] = useState<string[]>([]);
   const [menuTrack, setMenuTrack] = useState<string | null>(null);
   const level = useMusicVolume();
   const master = useMasterVolume();
@@ -31,7 +36,8 @@ export function MenuMusic() {
       .then((res) => (res.ok ? res.json() : { menu: [] }))
       .then((data: { menu?: string[] }) => {
         const menu = data.menu ?? [];
-        setMenuTrack(menu.length ? menu[Math.floor(Math.random() * menu.length)] : null);
+        setThemes(menu);
+        setMenuTrack(themeSuivant(menu, null));
       })
       .catch(() => {
         // Pas de musique : le jeu se joue très bien sans. Et surtout, la
@@ -77,7 +83,7 @@ export function MenuMusic() {
     <audio
       ref={audioRef}
       src={menuTrack}
-      loop
+      loop={themes.length < 2}
       // Coupée, la piste ne se télécharge pas : `play()` la chargera si l'on
       // remonte le son. Ce n'est pas qu'une économie. Sous Firefox, une
       // source posée pendant qu'une navigation complète démarre — la réponse
@@ -90,6 +96,8 @@ export function MenuMusic() {
       onLoadedData={(e) => {
         e.currentTarget.volume = amplitudeFor(level);
       }}
+      // La nouvelle source se lance par l'effet de lecture, qui suit `menuTrack`.
+      onEnded={() => setMenuTrack((actuel) => themeSuivant(themes, actuel))}
     />
   );
 }

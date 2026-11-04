@@ -144,6 +144,26 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.76.1",
+    date: "2026-11-04",
+    pousseur: "Pierre",
+    title: "La bande originale, première version",
+    entries: [
+      {
+        kind: "changement",
+        text: "**La musique du jeu est celle de Tricky Quiz.** Sept thèmes pour le menu et les salons — «&nbsp;Hey&nbsp;!&nbsp;», «&nbsp;Salon de thé&nbsp;», «&nbsp;Chœur de poche&nbsp;», «&nbsp;Lobby de nuit&nbsp;», «&nbsp;Le jardin de cristal&nbsp;», «&nbsp;La ménagerie&nbsp;», «&nbsp;Salon de cristal&nbsp;» — et cinq fonds de partie — «&nbsp;La pensée qui papillonne&nbsp;», «&nbsp;Grand jeu télé&nbsp;», «&nbsp;Valse des jouets&nbsp;», «&nbsp;Course foufoue&nbsp;», «&nbsp;Cha-cha du podium&nbsp;» — remplacent les six pistes d’avant. C’est une première version, appelée à évoluer.",
+      },
+      {
+        kind: "changement",
+        text: "**Les sons de la partie aussi&nbsp;:** bonne et mauvaise réponse, chute, titre qui claque, changement de tête, scores, points, série, et la victoire, chantée par le chœur Tricky.",
+      },
+      {
+        kind: "changement",
+        text: "**Au menu, les thèmes s’enchaînent.** Chacun se joue en entier, avec sa fin, puis un autre est tiré, jamais le même deux fois de suite&nbsp;; avant, un seul thème tournait en boucle.",
+      },
+    ],
+  },
+  {
     version: "0.76.0",
     date: "2026-11-01",
     heure: "23:30",
