@@ -144,6 +144,18 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.77.0",
+    date: "2026-11-05",
+    pousseur: "Tony",
+    title: "Un écran de question plus silencieux",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Sur un écran de question en multijoueur, le texte en moins&nbsp;:** le compteur garde seulement «&nbsp;/5&nbsp;», et le panneau de certitude n'affiche plus le mot d'encouragement. On y voit les tuiles, et, si le chrono est passé, la perte de points. Le silence, c'est le jeu qui prime sur la phrase.",
+      },
+    ],
+  },
+  {
     version: "0.76.1",
     date: "2026-11-04",
     pousseur: "Pierre",
