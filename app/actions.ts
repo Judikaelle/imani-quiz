@@ -1,6 +1,8 @@
 "use server";
 
 import { getSessionUsername } from "@/lib/auth/session";
+import { nouveautesDe } from "@/lib/album/catalogue";
+import { lireAutocollantsGagnes } from "@/lib/album/lire";
 import { envoyerMesStats } from "@/lib/stats/envoi";
 
 /**
@@ -16,4 +18,14 @@ export async function enregistrerMesStatsAction(partieId: string) {
   const username = await getSessionUsername();
   if (!username || typeof partieId !== "string") return null;
   return envoyerMesStats(partieId, username);
+}
+
+/**
+ * Ce qu'une partie a ajouté à l'album de qui la regarde, et ce qui y était
+ * nouveau — le bandeau du classement (components/album/bandeau-de-l-album.tsx).
+ */
+export async function nouveautesDeLAlbumAction(partieId: string) {
+  const username = await getSessionUsername();
+  if (!username) return [];
+  return nouveautesDe(await lireAutocollantsGagnes(username), partieId);
 }

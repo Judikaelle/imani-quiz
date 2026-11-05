@@ -130,8 +130,16 @@ async function repondreEnRoyale(page: Page, lettre: "A" | "B"): Promise<void> {
  * voulue, Entrée valide. Les propositions sont en grille de deux : droite, bas,
  * gauche les visitent toutes.
  *
- * Que la réponse donnée soit bien la bonne lettre, la trappe le dit ensuite —
- * `data-mien` est sur la case qu'on a choisie.
+ * Qu'Entrée ait répondu, la tuile le dit tout de suite (`aria-pressed`) ; que
+ * le serveur ait reçu la bonne lettre, la trappe le dit ensuite — `data-mien`
+ * est sur la case qu'on a choisie.
+ *
+ * L'ATTENTE D'AVANT GUETTAIT LE CHRONO, PAS LA RÉPONSE. Elle attendait que les
+ * propositions se ferment, dix secondes au plus — or en royale, choisir ne
+ * ferme rien : c'est l'échéance qui les ferme, 9,7 s après leur ouverture
+ * (`MARGE_DE_CHARNIERE_MS`). Elle passait donc même quand Entrée ne faisait
+ * rien, et échouait quand le chrono fermait un souffle après ses dix secondes :
+ * en Firefox, sous la charge du hook, le 1er novembre 2026.
  */
 async function repondreAuClavier(page: Page, lettre: "A" | "B"): Promise<void> {
   const tuiles = page.getByTestId("proposition");
@@ -139,18 +147,29 @@ async function repondreAuClavier(page: Page, lettre: "A" | "B"): Promise<void> {
   const visee = new RegExp(`^${lettre}([)\\s]|$)`);
   const auCurseur = () =>
     page.evaluate(() => (document.activeElement?.matches('[data-testid="proposition"]') ? (document.activeElement.textContent ?? "").trim() : ""));
+  const choisie = page.locator('[data-testid="proposition"][aria-pressed="true"]');
   await page.keyboard.press("ArrowDown");
   for (const touche of ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"]) {
     if (visee.test(await auCurseur())) break;
     await page.keyboard.press(touche);
   }
   expect(await auCurseur(), "les flèches n'ont pas mené à la proposition").toMatch(visee);
+  // Un relevé instantané : les flèches déplacent le curseur, elles ne
+  // choisissent pas — sinon c'est elles, et non Entrée, que la suite créditerait.
+  expect(await choisie.count(), "les flèches ont répondu avant Entrée").toBe(0);
   await page.keyboard.press("Enter");
-  await expect(tuiles.first(), "Entrée n'a pas répondu").toBeDisabled({ timeout: 10_000 });
+  // Le choix se peint dans l'image qui suit la touche : cinq secondes sont
+  // larges, et l'échéance ne pose `aria-pressed` sur rien — l'attente ne peut
+  // plus passer grâce au chrono.
+  await expect(choisie, "Entrée n'a pas répondu").toHaveText(visee, { timeout: 5_000 });
 }
 
 /**
- * Ouvre une royale depuis la porte et rend son code, une fois le salon à l'écran.
+ * Ouvre une royale et rend son code, une fois la table assise.
+ *
+ * /royale ouvre d'emblée un salon depuis le 30 octobre 2026 : la porte de
+ * l'écran de configuration est partie avec lui, et les crans sont des tuiles
+ * du salon.
  *
  * Le code se lit par la phrase qui l'annonce et non par la classe de sa carte,
  * comme le fait le parcours du Multijoueur : un parcours qui connaît les classes
@@ -161,12 +180,11 @@ async function repondreAuClavier(page: Page, lettre: "A" | "B"): Promise<void> {
  */
 async function ouvrirUneRoyale(page: Page, vies: string, bots: number): Promise<string> {
   await page.goto("/royale");
-  await expect(page.getByRole("heading", { name: "Battle Royale" })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("heading", { name: /Salon/ })).toBeVisible({ timeout: 40_000 });
   await cran(page, "Temps par question", TEMPS).click();
   await cran(page, "Vies au départ", vies).click();
   await cran(page, "Bots à la table", String(bots)).click();
-  await page.getByRole("button", { name: /Ouvrir une royale/ }).click();
-  await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 40_000 });
+  await expect(page.getByText(`${bots + 1}/50 joueurs`)).toBeVisible({ timeout: 30_000 });
   const carte = page.getByText(/Partage ce code/).locator("..");
   return (await carte.getByText(/^[A-Z0-9]{5}$/).textContent())?.trim() ?? "";
 }
@@ -190,8 +208,9 @@ test("une royale s'ouvre, s'assoit à dix, se lance et rend son classement", asy
   // Le salon dit la table qu'il a — pas le plafond. Dix places prises sur
   // cinquante, et les quarante libres en une ligne de texte plutôt qu'en
   // quarante cases vides qui pousseraient « Lancer » hors de l'écran.
-  await expect(page.getByText(`${JOUEURS}/50 à table`)).toBeVisible();
-  await expect(page.getByText("1 vie chacun")).toBeVisible();
+  await expect(page.getByText(`${JOUEURS}/50 joueurs`)).toBeVisible();
+  // Les vies se lisent sur leur tuile, qui a remplacé la puce « 1 vie chacun » (30 octobre 2026).
+  await expect(page.getByRole("radiogroup", { name: "Vies au départ" }).getByRole("radio", { checked: true })).toHaveText("1");
   await expect(page.getByText(/Encore 40 places/)).toBeVisible();
   await expect(page.locator("[data-joueur]")).toHaveCount(JOUEURS);
   // La règle du mode est écrite là où on la lit avant de jouer.
@@ -253,7 +272,7 @@ test("à zéro vie, la joueuse éliminée reste à table et voit la suite", asyn
   await seConnecter(page, "Pierre", "pierre");
 
   await ouvrirUneRoyale(page, String(VIES), BOTS_SPECTATRICE);
-  await expect(page.getByText(`${JOUEURS_SPECTATRICE}/50 à table`)).toBeVisible();
+  await expect(page.getByText(`${JOUEURS_SPECTATRICE}/50 joueurs`)).toBeVisible();
   await page.getByRole("button", { name: "Lancer la royale" }).click();
 
   // Trois questions, trois erreurs : une vie par question, et la jauge les
@@ -366,19 +385,19 @@ test("aux charnières, une royale coûte deux requêtes par joueur et par questi
    * une raison précise : un 403 n'atteindrait jamais l'écran
    * (`useSondageAuxCharnieres` jette tout ce qui n'est pas 2xx sans le lire),
    * donc un compte étranger resterait en chargement sous le bandeau hors ligne,
-   * indéfiniment. Ici il est renvoyé à la porte, sans un mot sur l'existence de
+   * indéfiniment. Ici il est renvoyé à Jouer, sans un mot sur l'existence de
    * la salle.
    *
    * Portée par ce parcours plutôt que par le sien : elle a besoin d'une royale
    * et d'un second compte, que celui-ci monte déjà.
    */
   await suiveuse.goto(`/royale/${id}`);
-  await expect(suiveuse).toHaveURL(/\/royale$/, { timeout: 30_000 });
-  await expect(suiveuse.getByRole("heading", { name: "Battle Royale" })).toBeVisible({ timeout: 30_000 });
+  await expect(suiveuse).toHaveURL(/\/jouer$/, { timeout: 30_000 });
+  await expect(suiveuse.getByRole("heading", { name: "Jouer" })).toBeVisible({ timeout: 30_000 });
 
-  await rejoindreAuCode(suiveuse, "Code de la royale", code);
-  await expect(suiveuse.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 40_000 });
-  await expect(meneur.getByText(`${JOUEURS + 1}/50 à table`)).toBeVisible({ timeout: 30_000 });
+  await rejoindreAuCode(suiveuse, code);
+  await expect(suiveuse.getByRole("heading", { name: /Salon/ })).toBeVisible({ timeout: 40_000 });
+  await expect(meneur.getByText(`${JOUEURS + 1}/50 joueurs`)).toBeVisible({ timeout: 30_000 });
 
   /**
    * Le journal réseau, par page — ouvert ICI et pas plus tôt.

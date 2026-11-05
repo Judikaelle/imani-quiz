@@ -59,6 +59,40 @@ test("le menu de pause s'ouvre à Échap et se referme", async ({ page }) => {
   await expect(pause).toHaveCount(0);
 });
 
+/**
+ * La roue crantée de la barre système ouvre les options, sur tous les écrans —
+ * en partie comprise. La fenêtre se referme par sa croix, en haut à droite,
+ * ou d'un clic à côté (Pierre, le 1er novembre 2026).
+ */
+test("la roue crantée ouvre les options, que la croix ou un clic à côté referment", async ({ page }) => {
+  await seConnecter(page);
+  const roue = page.getByRole("button", { name: "Ouvrir les options" });
+  const options = page.getByRole("dialog", { name: "Options" });
+
+  await roue.click();
+  await expect(options).toBeVisible();
+  await options.getByRole("button", { name: "Fermer les options" }).click();
+  await expect(options).toHaveCount(0);
+
+  await roue.click();
+  await expect(options).toBeVisible();
+  // Un clic dans le voile, loin de la fenêtre.
+  await page.mouse.click(8, 400);
+  await expect(options).toHaveCount(0);
+
+  // Échap aussi : ouvertes sans pause derrière, elles ne ramènent pas à une pause.
+  await roue.click();
+  await expect(options).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // En partie, la roue est toujours là.
+  await partieContreUnBot(page);
+  await expect(page.getByTestId("proposition").first()).toBeVisible({ timeout: 40_000 });
+  await roue.click();
+  await expect(options).toBeVisible();
+});
+
 test("le mode debug est fermé au compte de démonstration", async ({ page }) => {
   // La garde est côté serveur : masquer l'entrée du menu ne ferme pas une
   // adresse, et c'est l'adresse qu'on essaie ici.

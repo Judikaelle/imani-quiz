@@ -1,0 +1,894 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le truc qui reste</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;700&family=Modak&display=swap">
+<style>
+  /* Le jeu tel qu'il est (violet « bonbon nuit ») : une scène de question, sa bulle blanche, et les réglages à comparer au-dessus. */
+  :root {
+    --fond: #1a0e2e;
+    --carte: #291645;
+    --creux: #140a24;
+    --bord: #3d2560;
+    --encre: #ffeaf6;
+    --doux: #b795d8;
+    --or: #ffc63d;
+    --rose: #ff5fa8;
+    --rose-fonce: #d13a80;
+    --menthe: #2ee6c8;
+    --rouge: #ff5a63;
+    --ink: #2b0f52;
+    --ink-doux: #6b5a8a;
+    --bulle: #ffffff;
+    --papier: #fff6cf;
+    --display: "Modak", "Geist", system-ui, sans-serif;
+    --texte: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background:
+      radial-gradient(circle at 15% 0%, #2a1652 0%, transparent 42%),
+      radial-gradient(circle at 95% 100%, #2a1652 0%, transparent 38%),
+      var(--fond);
+    color: var(--encre);
+    font: 16px/1.5 var(--texte);
+    min-height: 100%;
+  }
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding-block: 28px 72px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: grid;
+    gap: 22px;
+  }
+  .surtitre {
+    font: 600 12px var(--mono);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--doux);
+    margin: 0;
+  }
+  h1 {
+    font: 400 clamp(40px, 8vw, 60px)/.95 var(--display);
+    color: var(--or);
+    margin: 6px 0 10px;
+    text-wrap: balance;
+  }
+  .intro { margin: 0; max-width: 62ch; color: var(--doux); }
+  .intro b { color: var(--encre); font-weight: 600; }
+
+  /* Les réglages à comparer */
+  .reglages { display: grid; gap: 14px; }
+  .groupe { display: grid; gap: 8px; }
+  .groupe__nom { font: 600 11.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--doux); }
+  .puces { display: flex; flex-wrap: wrap; gap: 8px; }
+  .puce {
+    font: 600 14.5px var(--texte);
+    color: var(--encre);
+    background: var(--creux);
+    border: 2px solid var(--bord);
+    border-radius: 999px;
+    padding: 6px 14px;
+    cursor: pointer;
+  }
+  .puce:hover { border-color: var(--doux); }
+  .puce[aria-pressed="true"] { background: var(--or); border-color: var(--or); color: var(--ink); }
+  .puce small { font: 700 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; margin-left: 6px; opacity: .75; }
+  .puce:focus-visible, .bouton:focus-visible, .choix button:focus-visible, .vignette:focus-visible { outline: 3px solid var(--menthe); outline-offset: 2px; }
+
+  /* La scène */
+  .scene {
+    background: var(--carte);
+    border: 2px solid var(--bord);
+    border-radius: 24px;
+    padding: 18px clamp(14px, 3vw, 24px) 22px;
+    display: grid;
+    gap: 14px;
+  }
+  .scene__haut { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .compteur { font: 600 13px var(--mono); color: var(--doux); letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+  .nav { display: flex; gap: 8px; }
+  .bouton {
+    font: 600 14px var(--texte);
+    color: var(--encre);
+    background: var(--creux);
+    border: 2px solid var(--bord);
+    border-radius: 12px;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+  .bouton:hover { border-color: var(--doux); }
+  .question { font: 700 clamp(20px, 3.6vw, 25px)/1.25 var(--texte); margin: 0; text-wrap: balance; }
+  .choix { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .choix button {
+    font: 600 17px var(--texte);
+    color: var(--encre);
+    background: var(--creux);
+    border: 2px solid var(--bord);
+    border-radius: 14px;
+    padding: 13px 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: opacity .3s, border-color .3s, background .3s;
+  }
+  .choix button:hover:not(:disabled) { border-color: var(--doux); }
+  .choix button:disabled { cursor: default; }
+  .choix button.bonne { border-color: var(--menthe); background: color-mix(in srgb, var(--menthe) 22%, var(--creux)); }
+  .choix button.fausse { border-color: var(--rouge); }
+  .choix button.eteinte { opacity: .42; }
+
+  /* La bulle : l'info, le dessin, le truc */
+  .bulle {
+    position: relative;
+    background: var(--bulle);
+    color: var(--ink);
+    border-radius: 22px;
+    padding: 16px clamp(14px, 3vw, 22px) 18px;
+    display: grid;
+    gap: 10px;
+    margin-top: 8px;
+    animation: bulle-arrive .38s cubic-bezier(.2, 1.3, .4, 1) both;
+  }
+  .bulle::before {
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: 34px;
+    border: 12px solid transparent;
+    border-top: 0;
+    border-bottom-color: var(--bulle);
+  }
+  @keyframes bulle-arrive { from { opacity: 0; scale: .96; translate: 0 8px; } }
+  .bulle__titre {
+    justify-self: start;
+    font: 400 27px/1 var(--display);
+    color: var(--or);
+    background: var(--ink);
+    padding: 4px 14px 8px;
+    border-radius: 12px;
+    rotate: -2deg;
+  }
+  .bulle__info { margin: 0; font: 500 18px/1.45 var(--texte); max-width: 60ch; text-wrap: pretty; }
+  .lecture {
+    height: 6px;
+    background-image: radial-gradient(circle, #ddd3ea 1.6px, transparent 2px);
+    background-size: 8px 6px;
+    position: relative;
+  }
+  .lecture span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    background-image: radial-gradient(circle, var(--rose) 1.8px, transparent 2.2px);
+    background-size: 8px 6px;
+  }
+  .cadre { position: relative; }
+  .dessin { display: block; width: 100%; max-width: 100%; aspect-ratio: 360 / 240; }
+  .bulle__pied { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; }
+  .bulle .bouton { color: var(--ink); background: #f3eefa; border-color: #ddd3ea; }
+  .bulle .bouton:hover { border-color: var(--ink-doux); }
+
+  /* Le truc : trois façons de le mettre en avant */
+  .truc { color: var(--ink); }
+  .truc__nom { font: 700 11.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--rose-fonce); margin: 0; }
+  .truc__phrase { margin: 0; font: 500 16px/1.45 var(--texte); }
+  .truc__phrase b { color: var(--rose-fonce); font-weight: 800; }
+  .truc[hidden] { display: none; }
+
+  /* 1. L'étiquette : un sticker qui claque SOUS le dessin, à cheval sur le bord de la bulle —
+     il ne couvre ni le dessin ni le texte, et déborde sur le fond de la scène. */
+  .etiquette {
+    position: relative;
+    margin: 18px -18px -44px auto;
+    width: min(300px, 74%);
+    background: var(--papier);
+    border: 5px solid #fff;
+    border-radius: 16px;
+    padding: 10px 14px 12px;
+    box-shadow: 0 8px 18px rgba(43, 15, 82, .32), 0 0 0 1px rgba(43, 15, 82, .08);
+    display: grid;
+    gap: 2px;
+    rotate: -5deg;
+    animation: claque .55s cubic-bezier(.2, 1.5, .45, 1) both, flotte 3.4s ease-in-out .7s infinite;
+  }
+  .etiquette::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    width: 26px;
+    height: 26px;
+    background: linear-gradient(225deg, transparent 0 48%, #e9dfc0 50%, #fff 75%);
+    border-bottom-left-radius: 10px;
+    box-shadow: -2px 2px 4px rgba(43, 15, 82, .2);
+  }
+  @keyframes claque {
+    from { opacity: 0; scale: 1.8; rotate: -24deg; }
+    60% { opacity: 1; scale: .94; rotate: -3deg; }
+    to { scale: 1; rotate: -5deg; }
+  }
+  @keyframes flotte { 50% { translate: 0 -3px; } }
+  .etiquette .truc__cle { font: 400 36px/1 var(--display); color: var(--ink); margin: 2px 0 4px; }
+  .etiquette .truc__cle em { font-style: normal; color: var(--rose); }
+  .etiquette .truc__phrase { font-size: 14px; }
+  .scene:has(.bulle--etiquette) { padding-bottom: 60px; }
+  /* Chromium compte le « claque » (échelle 1,8) dans la largeur de la page tant que l'étiquette flotte. */
+  .scene { overflow: clip; }
+
+  /* 2. Au pointillé : le mot-clé se sème en grains sous le dessin */
+  .pointille { display: grid; gap: 4px; border-top: 2px dotted #ddd3ea; padding-top: 10px; }
+  .bande { display: block; width: 100%; max-width: 100%; aspect-ratio: 360 / 90; }
+  .pointille .truc__phrase { opacity: 0; transition: opacity .5s; }
+  .pointille.pose .truc__phrase { opacity: 1; }
+
+  /* 3. Le surligneur : les lettres sautent, le bout qui compte se surligne au pointillé */
+  .surligneur { display: grid; gap: 4px; border-top: 2px dotted #ddd3ea; padding-top: 10px; }
+  .surligneur .truc__cle { font: 400 46px/1 var(--display); margin: 4px 0; display: flex; flex-wrap: wrap; column-gap: .06em; }
+  .lettre { display: inline-block; animation: saute .45s cubic-bezier(.2, 1.6, .4, 1) both; }
+  .lettre.cle { color: var(--rose); }
+  .lettre.egal { color: var(--ink-doux); margin: 0 .18em; }
+  @keyframes saute { from { opacity: 0; translate: 0 18px; scale: .4; } }
+  mark.surligne { background: none; color: inherit; position: relative; z-index: 0; padding: 0 .1em; font-weight: 800; }
+  mark.surligne::before {
+    content: "";
+    position: absolute;
+    inset: .2em -.12em .02em;
+    z-index: -1;
+    background-image: radial-gradient(circle, var(--or) 1.5px, transparent 1.9px);
+    background-size: 4px 4px;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path .55s ease-out;
+    transition-delay: var(--retard, 0s);
+  }
+  .surligneur.vu mark.surligne::before { clip-path: inset(0 0 0 0); }
+
+  /* Les vignettes */
+  .vignettes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .vignette {
+    background: var(--bulle);
+    border: 3px solid transparent;
+    border-radius: 14px;
+    padding: 6px 6px 8px;
+    cursor: pointer;
+    display: grid;
+    gap: 2px;
+    color: var(--ink);
+    font: 700 13px var(--texte);
+  }
+  .vignette canvas { width: 100%; aspect-ratio: 360 / 240; display: block; }
+  .vignette[aria-current="true"] { border-color: var(--or); }
+  .vignettes--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .groupe-vignettes { display: grid; gap: 10px; }
+  .sous-titre { font: 400 28px/1 var(--display); color: var(--or); margin: 6px 0 0; }
+
+  /* La liste des 25 */
+  .liste { margin: 0; padding-left: 1.6em; display: grid; gap: 12px; max-width: 70ch; }
+  .liste li { color: var(--doux); }
+  .liste li::marker { font: 700 13px var(--mono); color: var(--doux); }
+  .liste li > * { display: block; }
+  .liste .lien { all: unset; cursor: pointer; display: inline; color: var(--encre); font-weight: 600; text-decoration: underline dotted var(--doux); text-underline-offset: 3px; }
+  .liste .lien:focus-visible { outline: 3px solid var(--menthe); outline-offset: 2px; }
+  .liste b { display: inline; color: var(--menthe); font-weight: 700; margin-left: 4px; }
+  .liste__truc { color: var(--encre); }
+  .liste__truc b { color: var(--or); margin: 0; }
+  .liste__verif { font: 500 12.5px var(--mono); color: var(--doux); }
+
+  /* Les notes */
+  .notes { display: grid; gap: 14px; }
+  .notes h2 { font: 400 30px/1 var(--display); color: var(--rose); margin: 8px 0 0; }
+  .notes dl { margin: 0; display: grid; gap: 12px; }
+  .notes dt { font-weight: 700; }
+  .notes dd { margin: 2px 0 0; color: var(--doux); max-width: 66ch; }
+  .notes dd b { color: var(--encre); font-weight: 600; }
+
+  @media (max-width: 560px) {
+    .choix { grid-template-columns: 1fr; }
+    .vignettes, .vignettes--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .etiquette { width: auto; flex: 1 1 100%; margin: 0 -8px -40px 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<main class="page">
+  <header>
+    <p class="surtitre">Maquette · rien dans le jeu</p>
+    <h1>Le truc qui reste</h1>
+    <p class="intro">Le « Le savais-tu ? » devient <b>un nom qui parle comme le jeu</b>, une info en <b>deux phrases au plus</b>, un dessin qui <b>continue de bouger</b> une fois révélé, et <b>l'astuce pour ne pas oublier</b> mise en avant. <b>100 questions nouvelles</b>, en quatre lots, s'ajoutent aux 8 de la première version, chacune avec son dessin. Réponds à une question, ou regarde : la première se joue toute seule.</p>
+  </header>
+
+  <section class="reglages" aria-label="À comparer">
+    <div class="groupe">
+      <span class="groupe__nom">À la place de « Le savais-tu ? »</span>
+      <div class="puces" id="titres"></div>
+    </div>
+    <div class="groupe">
+      <span class="groupe__nom">L'astuce mise en avant</span>
+      <div class="puces" id="trucs"></div>
+    </div>
+    <div class="groupe">
+      <span class="groupe__nom">Son</span>
+      <div class="puces"><button class="puce" id="son" type="button" aria-pressed="true">Son activé</button></div>
+    </div>
+  </section>
+
+  <section class="scene" aria-live="polite">
+    <div class="scene__haut">
+      <span class="compteur" id="compteur">Question 1 / 8</span>
+      <div class="nav">
+        <button class="bouton" id="avant" type="button" aria-label="Question précédente">←</button>
+        <button class="bouton" id="apres" type="button" aria-label="Question suivante">→</button>
+      </div>
+    </div>
+    <h2 class="question" id="question"></h2>
+    <div class="choix" id="choix"></div>
+    <div class="bulle" id="bulle" hidden>
+      <span class="bulle__titre" id="bulle-titre">Psst…</span>
+      <p class="bulle__info" id="info"></p>
+      <div class="lecture" aria-hidden="true"><span id="lecture"></span></div>
+      <div class="cadre">
+        <canvas class="dessin" id="dessin" role="img"></canvas>
+      </div>
+      <div class="truc pointille" id="truc-pointille" hidden></div>
+      <div class="truc surligneur" id="truc-surligneur" hidden></div>
+      <div class="bulle__pied">
+        <button class="bouton" id="rejouer" type="button">Rejouer le dessin</button>
+        <div class="truc etiquette" id="truc-etiquette" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="groupe-vignettes" id="lots-vignettes"></div>
+
+  <section class="groupe-vignettes">
+    <h2 class="sous-titre">Les 8 de la première maquette</h2>
+    <div class="vignettes" id="vignettes-anciennes"></div>
+  </section>
+
+  <section class="groupe-vignettes">
+    <h2 class="sous-titre">Les nouvelles en un coup d'œil</h2>
+    <p class="intro">La question et sa bonne réponse, l'info, puis le truc. Clique une question pour la jouer.</p>
+    <ol class="liste" id="liste"></ol>
+  </section>
+
+  <section class="notes">
+    <h2>Ce que je propose</h2>
+    <dl>
+      <dt>Le nom</dt>
+      <dd>« Le savais-tu ? » sonne comme un manuel. Je recommande <b>« Psst… »</b> : court, complice, il tient dans la bulle de la Royale. <b>« À placer en soirée »</b> dit mieux à quoi sert l'info, mais il prend deux fois plus de place.</dd>
+      <dt>L'info</dt>
+      <dd>Deux phrases au plus, réécrites pour ces huit questions. Elle arrive seule, la barre de points montre le temps de lecture, et le dessin ne commence qu'après.</dd>
+      <dt>Les dessins vivent</dt>
+      <dd>Une fois posé, chaque dessin garde un mouvement à lui, tiré de son sujet. Les pièces tournent, la mâchoire claque, le mercure respire, une lueur fait le tour de l'hexagone, les billes de 1789 montent les marches. Les grains frémissent tous un peu, comme sur une feuille.</dd>
+      <dt>L'astuce</dt>
+      <dd>Trois façons de la mettre en avant, à comparer en haut. <b>L'étiquette</b> claque comme un sticker sous le dessin, à cheval sur le bord de la bulle : elle ne cache plus ni le dessin ni le texte. <b>Au pointillé</b>, le mot-clé tombe en grains sous le dessin. <b>Le surligneur</b> fait sauter le mot-clé lettre à lettre, puis surligne au pointillé le bout de la phrase qui compte.</dd>
+      <dt>À vérifier avant de s'en servir</dt>
+      <dd>Les chiffres viennent de ma mémoire, pas d'une source. Dans la première version : le caractère 圓 des trois monnaies, les 300 os environ d'un bébé, Canberra fondée en 1913. Dans les nouvelles : Ottawa choisie par Victoria en 1857, l'eau qui bout vers 70 °C sur l'Everest, la peau de 2 m², le fémur d'un quart de la taille, les vertèbres de girafe de plus de 25 cm. Les huit dessins de la première version sont ceux du jeu, tels quels. Les 100 nouveaux sont faits avec le même pinceau, et ne sont pas encore dans le jeu. Ce qui reste à vérifier pour chacune est noté sous elle, dans la liste.</dd>
+      <dt>Les 100 nouvelles questions</dt>
+      <dd>Elles ne sont ni dans le lot de démo, ni dans <b>Points de mémoire</b>. Je les ai choisies pour qu'un dessin les explique, et pour que plusieurs tendent un piège : le 212 °C, la colonne vertébrale, l'Australie, le Soleil.</dd>
+    </dl>
+  </section>
+</main>
+
+<script>/*__MOTEUR__*/</script>
+<script>/*__PINCEAUX__*/</script>
+<script>/*__LOTS__*/</script>
+<script>
+(() => {
+  const M = Moteur;
+  // Les lots (lots/*.js) fusionnés : leurs noms de dessins sont uniques, verifier.js le garde.
+  const NOUVEAUX = { DESSINS: {}, VIES: {}, VIES_TEXTE: {}, QUESTIONS: [] };
+  for (const lot of LOTS) {
+    Object.assign(NOUVEAUX.DESSINS, lot.DESSINS);
+    Object.assign(NOUVEAUX.VIES, lot.VIES);
+    Object.assign(NOUVEAUX.VIES_TEXTE, lot.VIES_TEXTE || {});
+    NOUVEAUX.QUESTIONS.push(...lot.QUESTIONS.map((q) => ({ ...q, lot: lot.nom })));
+  }
+  const L = M.LARGEUR, H = M.HAUTEUR, ECL = M.ECLOSION;
+  const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Les questions : l'info en deux phrases au plus, et le truc ---------- */
+  // [crochets] : le bout de la phrase qui compte. cle : [ce qu'on retient, ce que ça donne].
+  const ANCIENNES = [
+    { dessin: "hexagone", court: "6 côtés", question: "Combien de côtés a un hexagone ?", choix: ["5", "6", "7", "8"], bonne: "6",
+      info: "La France est surnommée l'Hexagone pour ses six côtés : trois bordés par la mer, trois par la terre.",
+      cle: ["HEXA", "6"], phrase: "[HEXA] veut dire six, comme les six pattes d'un hexapode." },
+    { dessin: "aurore", court: "Au", question: "Quel est le symbole chimique de l'or ?", choix: ["Ag", "Au", "Fe", "Or"], bonne: "Au",
+      info: "Les symboles chimiques gardent souvent le latin : Au pour aurum, l'or, comme Ag pour argentum, l'argent.",
+      cle: ["AU", "AUrore"], phrase: "[AU]rore : l'or a la couleur du soleil qui se lève." },
+    { dessin: "barometre", court: "Baromètre", question: "Quel instrument mesure la pression atmosphérique ?", choix: ["Thermomètre", "Baromètre", "Hygromètre", "Anémomètre"], bonne: "Baromètre",
+      info: "Au niveau de la mer, le poids de l'air suffit à faire monter le mercure de 76 cm dans un tube.",
+      cle: ["BARO", "poids"], phrase: "[BARO], du grec baros, « le poids » : le baromètre pèse l'air." },
+    { dessin: "marches", court: "1789", question: "En quelle année a eu lieu la Révolution française ?", choix: ["1769", "1789", "1799", "1804"], bonne: "1789",
+      info: "Le 14 juillet 1789, la prise de la Bastille lance la Révolution française.",
+      cle: ["7 8 9"], phrase: "Après le 1, les chiffres montent d'une marche à chaque fois : [7, 8, 9]." },
+    { dessin: "dents", court: "32 dents", question: "Combien de dents a un adulte humain, en général ?", choix: ["28", "30", "32", "34"], bonne: "32",
+      info: "Un adulte a 32 dents, dents de sagesse comprises.",
+      cle: ["4 × 8", "32"], phrase: "Quatre quarts de mâchoire, [huit dents chacun] : 2 incisives, 1 canine, 2 prémolaires, 3 molaires." },
+    { dessin: "pieces", court: "Yen", question: "Quelle est la monnaie officielle du Japon ?", choix: ["Yuan", "Won", "Yen", "Ringgit"], bonne: "Yen",
+      info: "Yen, yuan et won viennent du même caractère chinois, 圓, qui veut dire « rond ».",
+      cle: ["YEN", "rond"], phrase: "Japon, Chine, Corée : trois monnaies, [un seul mot], celui de la pièce ronde." },
+    { dessin: "os", court: "206 os", question: "Combien d'os compte le corps humain adulte ?", choix: ["186", "206", "226", "246"], bonne: "206",
+      info: "Un bébé naît avec près de 300 os, qui se soudent en grandissant jusqu'à 206.",
+      cle: ["106 + 100", "206"], phrase: "[106 dans les mains et les pieds], 100 pour tout le reste." },
+    { dessin: "canberra", court: "Canberra", question: "Quelle est la capitale de l'Australie ?", choix: ["Sydney", "Melbourne", "Canberra", "Perth"], bonne: "Canberra",
+      info: "Sydney et Melbourne se disputaient le titre : on a bâti une ville neuve entre les deux, fondée en 1913.",
+      cle: ["capitale", "compromis"], phrase: "La capitale, c'est [le compromis], jamais la ville la plus connue." },
+  ];
+  // Les vingt-cinq nouvelles d'abord (nouveaux.js), puis les huit de la première maquette.
+  const QUESTIONS = [...NOUVEAUX.QUESTIONS.map((q) => ({ ...q, nouvelle: true })), ...ANCIENNES];
+
+  const TITRES = [
+    { t: "Psst…", note: "recommandé" },
+    { t: "À placer en soirée" },
+    { t: "Entre nous" },
+    { t: "Mine de rien" },
+    { t: "Le fin mot" },
+    { t: "Pour briller" },
+  ];
+  const TRUCS = [
+    { id: "etiquette", t: "L'étiquette" },
+    { id: "pointille", t: "Au pointillé" },
+    { id: "surligneur", t: "Le surligneur" },
+  ];
+  const NOM_DU_TRUC = "Le truc pour ne pas l'oublier";
+
+  /* ---------- Le son : celui des dessins du jeu, plus le « pof » de l'étiquette ---------- */
+  let audio = null, sortie = null, bruit = null, sonActif = true;
+  try { sonActif = localStorage.getItem("maquette-truc-son") !== "non"; } catch { /* rien */ }
+  function eveiller() {
+    try {
+      if (!audio) {
+        const C = window.AudioContext || window.webkitAudioContext;
+        if (!C) return null;
+        audio = new C();
+        sortie = audio.createGain();
+        sortie.gain.value = 0.55;
+        sortie.connect(audio.destination);
+        bruit = audio.createBuffer(1, Math.round(audio.sampleRate * 1.5), audio.sampleRate);
+        const d = bruit.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      }
+      if (audio.state === "suspended") audio.resume().catch(() => {});
+      return audio;
+    } catch { return null; }
+  }
+  const GAMME = [0, 2, 4, 7, 9];
+  const note = (i) => 392 * 2 ** ((GAMME[i % 5] + 12 * (Math.floor(i / 5) % 3)) / 12);
+  function env(g, t, at, ch, v) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + at); g.gain.exponentialRampToValueAtTime(0.0001, t + at + ch); }
+  function osc(a, type, f, t, d) { const o = a.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); o.start(t); o.stop(t + d + 0.05); return o; }
+  function souffleDe(a, s, t, d, filtre, f0, f1, v) {
+    const src = a.createBufferSource(), fl = a.createBiquadFilter(), g = a.createGain();
+    src.buffer = bruit; fl.type = filtre;
+    fl.frequency.setValueAtTime(f0, t); fl.frequency.exponentialRampToValueAtTime(f1, t + d);
+    env(g, t, d * 0.3, d * 0.7, v);
+    src.connect(fl).connect(g).connect(s); src.start(t); src.stop(t + d + 0.05);
+  }
+  const SONS = {
+    goutte(a, s, t, i) { const f = note(i), o = osc(a, "sine", f * 1.5, t, 0.2), g = a.createGain(); o.frequency.exponentialRampToValueAtTime(f, t + 0.05); env(g, t, 0.006, 0.16, 0.2); o.connect(g).connect(s); },
+    tic(a, s, t, i) { const o = osc(a, "triangle", 1500 + (i % 30) * 35, t, 0.05), g = a.createGain(); env(g, t, 0.002, 0.035, 0.07); o.connect(g).connect(s); },
+    carillon(a, s, t) { for (const [f, v] of [[1046.5, 0.16], [1568, 0.08], [2637, 0.03]]) { const o = osc(a, "sine", f, t, 1.3), g = a.createGain(); env(g, t, 0.008, 1.2, v); o.connect(g).connect(s); } },
+    souffle(a, s, t) { souffleDe(a, s, t, 0.5, "bandpass", 500, 2600, 0.12); },
+    tonnerre(a, s, t) { souffleDe(a, s, t, 1.1, "lowpass", 420, 90, 0.4); },
+    faux(a, s, t) { const o = osc(a, "triangle", 190, t, 0.3), g = a.createGain(); o.frequency.exponentialRampToValueAtTime(110, t + 0.25); env(g, t, 0.01, 0.25, 0.16); o.connect(g).connect(s); },
+    // L'étiquette qui claque.
+    pof(a, s, t) { const o = osc(a, "sine", 190, t, 0.2), g = a.createGain(); o.frequency.exponentialRampToValueAtTime(65, t + 0.16); env(g, t, 0.004, 0.17, 0.4); o.connect(g).connect(s); souffleDe(a, s, t, 0.12, "lowpass", 2600, 400, 0.14); },
+    // Le surligneur qui frotte.
+    frotte(a, s, t) { souffleDe(a, s, t, 0.5, "bandpass", 1600, 4200, 0.1); },
+  };
+  let dernierSon = -Infinity;
+  function sonner(son, i = 0) {
+    if (!sonActif) return;
+    const now = performance.now();
+    if (son !== "carillon" && son !== "pof" && now - dernierSon < 35) return;
+    dernierSon = now;
+    const a = audio;
+    if (!a || a.state !== "running") return;
+    try { SONS[son](a, sortie, a.currentTime + 0.01, i); } catch { /* un son perdu */ }
+  }
+
+  /* ---------- Le dessin : la planche du jeu, et ce qui le fait vivre une fois posé ---------- */
+  const POINTS = { encre: "#2b0f52", rose: "#ff5fa8", bleu: "#1fb8de", jaune: "#ffc63d", vert: "#2ecc7e", gris: "#9b8bb8", pale: "#ddd3ea", orange: "#ff9d4d", rouge: "#ff5a63", indigo: "#5b5fd6", violet: "#a46bff" };
+  const TEXTES = { ...POINTS, gris: "#6b5a8a", rose: "#d13a80" };
+  const FAMILLES = { sans: "Geist, system-ui, sans-serif", mono: "'Geist Mono', ui-monospace, monospace", titre: "Modak, system-ui, sans-serif" };
+  const police = (p, t, g) => p === "titre" ? `400 ${t * 1.05}px ${FAMILLES.titre}` : p === "mono" ? `${g ? 700 : 500} ${t}px ${FAMILLES.mono}` : `${g ? 800 : 500} ${t}px ${FAMILLES.sans}`;
+  const retour = (u) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * (u - 1) ** 3 + c1 * (u - 1) ** 2; };
+  const borne = (u) => Math.max(0, Math.min(1, u));
+  const dist = (x, y, a, b) => Math.hypot(x - a, y - b);
+  const proche = (x, xs) => { let k = 0; for (let i = 1; i < xs.length; i++) if (Math.abs(x - xs[i]) < Math.abs(x - xs[k])) k = i; return k; };
+
+  // Chaque dessin vit à sa façon : [dx, dy, échelle, opacité] d'un point, à l'instant t.
+  const VIES = {
+    hexagone(p, i, t) {
+      const a = Math.atan2(p.y - 120, p.x - 180) / (2 * Math.PI) + 0.5;
+      let u = (a - t * 0.22) % 1; if (u < 0) u += 1;
+      const g = Math.exp(-(Math.min(u, 1 - u) ** 2) / 0.003);
+      return [0, 0, 1 + 0.7 * g, 1];
+    },
+    aurore(p, i, t) {
+      if (p.c === "encre") return [0, 0, 1, 1];
+      const d = dist(p.x, p.y, 180, 156);
+      return [0, -1.2 * Math.sin(t * 0.9), 1 + 0.22 * Math.sin(t * 2.2 - d / 9), 1];
+    },
+    barometre(p, i, t) {
+      if (p.c === "encre" && p.x > 168 && p.x < 192 && p.y < 206) return [0, ((204 - p.y) / 138) * 4 * Math.sin(t * 1.3), 1, 1];
+      if (p.c === "encre") return [0, 0.7 * Math.sin(t * 2.4 + p.x * 0.09), 1, 1];
+      if (p.c === "bleu") { const y0 = 70 + ((t * 60) % 125); return [0, 0, 1 + 0.9 * Math.exp(-((p.y - y0) ** 2) / 60), 1]; }
+      return [0, 0, 1, 1];
+    },
+    marches(p, i, t) {
+      const j = proche(p.x, [84, 148, 212, 276]), rang = Math.round((186 - p.y) / 18);
+      const ph = t * 2.4 - j * 0.9 - rang * 0.3;
+      return [0, -4 * Math.max(0, Math.sin(ph)) ** 4, 1, 1];
+    },
+    dents(p, i, t) {
+      const c = Math.max(0, Math.sin(t * 1.6)) ** 12;
+      return [0, (p.y < 120 ? 1 : -1) * 3 * c, 1, 1];
+    },
+    pieces(p, i, t) {
+      const xs = [66, 180, 294], k = proche(p.x, xs);
+      if (p.y > 150) return [0, 0, 1, 1];
+      const tour = Math.cos(t * 1.25 + k * 1.1);
+      return [(p.x - xs[k]) * (tour - 1), 0, 1, 0.55 + 0.45 * Math.abs(tour)];
+    },
+    os(p, i, t) {
+      if (p.c !== "rose") return [0, 0, 1, 1];
+      return [0, 0, 1 + 0.4 * Math.max(0, Math.sin(t * 2.2 - (p.x + p.y * 1.4) * 0.025)) ** 3, 1];
+    },
+    canberra(p, i, t) {
+      if (p.c === "rose") return [2.4 * Math.sin(t * 0.7), 1.4 * Math.cos(t * 0.9), 1, 1];
+      if (p.c === "bleu") return [-2.4 * Math.sin(t * 0.7 + 1), -1.4 * Math.cos(t * 0.8), 1, 1];
+      if (p.c === "encre") return [0, 0, 1 + 0.2 * Math.sin(t * 3.2), 1];
+      return [0, 0, 1, 0.5 + 0.5 * Math.abs(Math.sin(t * 2 - p.x * 0.05))];
+    },
+    defaut(p, i, t) { return [0, 0, 1 + 0.1 * Math.sin(t * 2 + i), 1]; },
+  };
+  // Les textes aussi, quand ça compte : [dx, dy, échelle x, échelle y].
+  const VIES_TEXTE = {
+    pieces(tx, t) { if (tx.y > 130) return [0, 0, 1, 1]; const k = proche(tx.x, [66, 180, 294]); const s = Math.cos(t * 1.25 + k * 1.1); return [0, 0, Math.sign(s || 1) * Math.max(0.05, Math.abs(s)), 1]; },
+    hexagone(tx, t) { const s = 1 + 0.05 * Math.sin(t * 2.4); return [0, 0, s, s]; },
+    aurore(tx, t) { return [0, 0, 1, 1]; },
+  };
+  Object.assign(VIES, NOUVEAUX.VIES);
+  Object.assign(VIES_TEXTE, NOUVEAUX.VIES_TEXTE);
+
+  function plancheDe(nom) {
+    const pl = M.planche(nom);
+    (NOUVEAUX.DESSINS[nom] || M.DESSINS[nom])(pl.P);
+    const { fin } = M.minuter(pl);
+    return { points: pl.points, textes: pl.textes, etapes: pl.etapes, fin };
+  }
+  function caler(toile, ctx, l, h) {
+    const w = toile.clientWidth;
+    if (!w) return false;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    toile.width = Math.round(w * dpr);
+    toile.height = Math.round(((w * h) / l) * dpr);
+    ctx.setTransform(toile.width / l, 0, 0, toile.height / h, 0, 0);
+    return true;
+  }
+  // T : secondes depuis le début de la révélation (Infinity : posé). tv : l'horloge de la vie.
+  function peindre(ctx, pl, nom, T, tv, vivant) {
+    ctx.clearRect(0, 0, L, H);
+    const vie = VIES[nom] || VIES.defaut;
+    for (let i = 0; i < pl.points.length; i++) {
+      const p = pl.points[i];
+      const u = (T - p.t) / ECL;
+      if (u <= 0) continue;
+      let s = 1, a = 1, x = p.x, y = p.y;
+      if (u < 1) { s = retour(u); a = Math.min(1, u * 2.2); }
+      if (vivant) {
+        const amp = borne((T - p.t - ECL) / 0.8);
+        if (amp > 0) {
+          const [dx, dy, ks, ka] = vie(p, i, tv);
+          x += (dx + 0.28 * Math.sin(tv * 2.7 + i * 1.7)) * amp;
+          y += (dy + 0.28 * Math.cos(tv * 2.3 + i * 2.3)) * amp;
+          s *= 1 + (ks - 1) * amp;
+          a *= 1 + (ka - 1) * amp;
+        }
+      }
+      ctx.globalAlpha = a;
+      ctx.fillStyle = POINTS[p.c];
+      ctx.beginPath();
+      ctx.arc(x, y, Math.max(0.01, p.r * s), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.textBaseline = "middle";
+    ctx.lineJoin = "round";
+    const vt = VIES_TEXTE[nom];
+    for (const tx of pl.textes) {
+      const a = borne((T - tx.t) / 0.3);
+      if (!a) continue;
+      let [dx, dy, sx, sy, rot] = [0, 0, 1, 1, 0];
+      if (vivant && vt) [dx, dy, sx, sy, rot = 0] = vt(tx, tv);
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.translate(tx.x + dx, tx.y + dy);
+      if (rot) ctx.rotate(rot);
+      ctx.scale(sx, sy);
+      ctx.fillStyle = TEXTES[tx.c];
+      ctx.font = police(tx.police, tx.taille, tx.gras);
+      ctx.textAlign = tx.aligne;
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = tx.police === "titre" ? 6 : 4;
+      ctx.strokeText(tx.s, 0, 0);
+      ctx.fillText(tx.s, 0, 0);
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* ---------- Le mot-clé semé en grains (le truc « au pointillé ») ---------- */
+  const BL = 360, BH = 90;
+  function grainsDuMot(cle) {
+    const K = 3, c = document.createElement("canvas");
+    c.width = BL * K; c.height = BH * K;
+    const g = c.getContext("2d", { willReadFrequently: true });
+    g.scale(K, K);
+    const sep = cle[1] ? " = " : "";
+    let taille = 70;
+    const f = (t) => `400 ${t}px ${FAMILLES.titre}`;
+    g.font = f(taille);
+    let w = g.measureText(cle[0] + sep + (cle[1] || "")).width;
+    if (w > 336) { taille *= 336 / w; g.font = f(taille); w = 336; }
+    let x = (BL - w) / 2;
+    const y = BH / 2 + 2;
+    g.textBaseline = "middle";
+    // Les signes (×, +, =) en gris : sans eux, « 4 × 8 » semé se lit « 4 8 8 ».
+    const morceaux = [...cle[0].split(/([×+])/).map((s, k) => [s, k % 2 ? "#00ff00" : "#ff0000"]), [sep, "#00ff00"], [cle[1] || "", "#0000ff"]];
+    for (const [s, col] of morceaux) { g.fillStyle = col; g.fillText(s, x, y); x += g.measureText(s).width; }
+    const data = g.getImageData(0, 0, BL * K, BH * K).data;
+    let graine = 7;
+    const rnd = () => ((graine = (graine * 16807) % 2147483647) / 2147483647);
+    const plein = (x, y) => {
+      const ix = Math.round(x * K), iy = Math.round(y * K);
+      return ix >= 0 && iy >= 0 && ix < BL * K && iy < BH * K && data[(iy * BL * K + ix) * 4 + 3] >= 150;
+    };
+    // Comme les dessins du jeu : le bord serré, l'intérieur clairsemé — la lettre se lit par son contour.
+    const pts = [], d = 1.9, e = 2.6;
+    for (let gy = 0; gy < BH; gy += d) for (let gx = 0; gx < BL; gx += d) {
+      const px = gx + (rnd() - 0.5) * d * 0.9, py = gy + (rnd() - 0.5) * d * 0.9;
+      if (!plein(px, py)) continue;
+      const bord = !plein(px + e, py) || !plein(px - e, py) || !plein(px, py + e) || !plein(px, py - e);
+      if (!bord && rnd() > 0.28) continue;
+      const k = (Math.round(py * K) * BL * K + Math.round(px * K)) * 4;
+      const c3 = data[k] > data[k + 1] && data[k] > data[k + 2] ? "rose" : data[k + 1] > data[k + 2] ? "gris" : "encre";
+      pts.push({ x: px, y: py, r: bord ? 0.85 + rnd() * 0.3 : 0.6 + rnd() * 0.35, c: c3, sx: px + (rnd() - 0.5) * 140, sy: -40 - rnd() * 70, t: (px / BL) * 0.7 + rnd() * 0.25 });
+    }
+    return pts;
+  }
+  const VOL = 0.85;
+  const doux = (u) => 1 - (1 - u) ** 3;
+  function peindreBande(ctx, pts, T, tv) {
+    ctx.clearRect(0, 0, BL, BH);
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      const u = reduit ? 1 : (T - p.t) / VOL;
+      if (u <= 0) continue;
+      const k = doux(Math.min(1, u));
+      let x = p.sx + (p.x - p.sx) * k, y = p.sy + (p.y - p.sy) * k;
+      if (u >= 1 && !reduit) { x += 0.3 * Math.sin(tv * 2.7 + i * 1.7); y += 0.3 * Math.cos(tv * 2.3 + i * 2.3); }
+      const vague = u >= 1 && !reduit && p.c === "rose" ? 1 + 0.3 * Math.max(0, Math.sin(tv * 2 - p.x * 0.03)) ** 4 : 1;
+      ctx.globalAlpha = Math.min(1, u * 3);
+      ctx.fillStyle = POINTS[p.c];
+      ctx.beginPath();
+      ctx.arc(x, y, p.r * vague, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* ---------- La scène ---------- */
+  const $ = (id) => document.getElementById(id);
+  const toile = $("dessin"), ctx = toile.getContext("2d");
+  let bande = null, ctxBande = null;
+  let choixTitre = 0, choixTruc = "etiquette";
+  try { const v = localStorage.getItem("maquette-truc-forme"); if (TRUCS.some((x) => x.id === v)) choixTruc = v; } catch { /* rien */ }
+
+  const etat = { q: 0, t0: null, lecture: 0, pl: null, prochaine: 1, bulle: false, truc: false, tTruc: 0, grains: null, grainsSonnes: 0, pose: false };
+  const lectureDe = (s) => 900 + 42 * s.length;
+
+  function phrase(q, balise) {
+    return q.phrase.replace(/\[([^\]]+)\]/g, (_, s) => (balise === "mark" ? `<mark class="surligne">${s}</mark>` : `<b>${s}</b>`));
+  }
+
+  function poserQuestion(i) {
+    etat.q = (i + QUESTIONS.length) % QUESTIONS.length;
+    const q = QUESTIONS[etat.q];
+    Object.assign(etat, { t0: null, pl: plancheDe(q.dessin), prochaine: 1, bulle: false, truc: false, grains: null, pose: false });
+    etat.lecture = lectureDe(q.info) / 1000;
+    $("compteur").textContent = `Question ${etat.q + 1} / ${QUESTIONS.length}${q.nouvelle ? " · nouvelle" : " · déjà vue"}`;
+    $("question").textContent = q.question;
+    $("choix").innerHTML = "";
+    for (const c of q.choix) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = c;
+      b.addEventListener("click", () => repondre(c));
+      $("choix").append(b);
+    }
+    $("bulle").hidden = true;
+    for (const t of TRUCS) $("truc-" + t.id).hidden = true;
+    toile.setAttribute("aria-label", `Dessin au pointillé : ${q.court}`);
+    document.querySelectorAll(".vignette").forEach((v, k) => v.setAttribute("aria-current", String(k === etat.q)));
+  }
+
+  function repondre(choisi) {
+    if (etat.t0 !== null) return;
+    eveiller();
+    const q = QUESTIONS[etat.q];
+    for (const b of $("choix").children) {
+      b.disabled = true;
+      if (b.textContent === q.bonne) b.classList.add("bonne");
+      else if (b.textContent === choisi) b.classList.add("fausse");
+      else b.classList.add("eteinte");
+    }
+    sonner(choisi === null || choisi === q.bonne ? "carillon" : "faux");
+    etat.t0 = performance.now();
+  }
+
+  function montrerBulle() {
+    etat.bulle = true;
+    const q = QUESTIONS[etat.q];
+    const b = $("bulle");
+    b.hidden = false;
+    b.style.animation = "none"; void b.offsetWidth; b.style.animation = "";
+    b.classList.toggle("bulle--etiquette", choixTruc === "etiquette");
+    $("bulle-titre").textContent = TITRES[choixTitre].t;
+    $("info").textContent = q.info;
+    lancerLecture();
+    requestAnimationFrame(() => { caler(toile, ctx, L, H); });
+  }
+  function lancerLecture(fini) {
+    const l = $("lecture");
+    l.style.transition = "none";
+    l.style.width = fini ? "100%" : "0";
+    void l.offsetWidth;
+    if (!fini) { l.style.transition = `width ${etat.lecture}s linear`; l.style.width = "100%"; }
+  }
+
+  function montrerTruc() {
+    etat.truc = true;
+    etat.tTruc = performance.now();
+    const q = QUESTIONS[etat.q];
+    $("bulle").classList.toggle("bulle--etiquette", choixTruc === "etiquette");
+    for (const t of TRUCS) $("truc-" + t.id).hidden = t.id !== choixTruc;
+    const el = $("truc-" + choixTruc);
+    const cle = q.cle[1] ? `<em>${q.cle[0]}</em> = ${q.cle[1]}` : `<em>${q.cle[0]}</em>`;
+    if (choixTruc === "etiquette") {
+      el.innerHTML = `<p class="truc__nom">${NOM_DU_TRUC}</p><p class="truc__cle">${cle}</p><p class="truc__phrase">${phrase(q)}</p>`;
+      el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
+      sonner("pof");
+    } else if (choixTruc === "pointille") {
+      el.classList.remove("pose");
+      el.innerHTML = `<p class="truc__nom">${NOM_DU_TRUC}</p><canvas class="bande" role="img" aria-label="${q.cle.join(" = ")}"></canvas><p class="truc__phrase">${phrase(q)}</p>`;
+      bande = el.querySelector("canvas");
+      ctxBande = bande.getContext("2d");
+      requestAnimationFrame(() => caler(bande, ctxBande, BL, BH));
+      etat.grains = grainsDuMot(q.cle);
+      etat.grainsSonnes = 0;
+    } else {
+      el.classList.remove("vu");
+      const lettres = [];
+      const morceaux = [[q.cle[0], "cle"]];
+      if (q.cle[1]) morceaux.push(["=", "egal"], [q.cle[1], ""]);
+      let k = 0;
+      for (const [s, cls] of morceaux) for (const ch of s) {
+        const c2 = "×+".includes(ch) ? "egal" : cls;
+        lettres.push(ch === " " ? `<span class="lettre">&nbsp;</span>` : `<span class="lettre ${c2}" style="animation-delay:${(k * 0.07).toFixed(2)}s">${ch}</span>`);
+        k++;
+      }
+      const retard = (k * 0.07 + 0.25).toFixed(2);
+      el.innerHTML = `<p class="truc__nom">${NOM_DU_TRUC}</p><p class="truc__cle" aria-label="${q.cle.join(" = ")}">${lettres.join("")}</p><p class="truc__phrase" style="--retard:${retard}s">${phrase(q, "mark")}</p>`;
+      void el.offsetWidth;
+      el.classList.add("vu");
+      const n = k;
+      for (let j = 0; j < n; j++) setTimeout(() => sonner("goutte", j + 3), j * 70);
+      setTimeout(() => sonner("frotte"), Number(retard) * 1000);
+    }
+  }
+
+  function rejouer() {
+    if (etat.t0 === null) return;
+    eveiller();
+    etat.t0 = performance.now() - (0.5 + etat.lecture) * 1000;
+    etat.prochaine = 1;
+    etat.truc = false;
+    for (const t of TRUCS) $("truc-" + t.id).hidden = true;
+    lancerLecture(true);
+  }
+
+  function boucle(now) {
+    requestAnimationFrame(boucle);
+    if (etat.t0 === null) return;
+    const t = (now - etat.t0) / 1000;
+    if (!etat.bulle && t >= 0.5) montrerBulle();
+    if (!etat.bulle) return;
+    if (!toile.width || toile.width === 300) caler(toile, ctx, L, H);
+    const T = t - 0.5 - etat.lecture;
+    const pl = etat.pl;
+    let atteinte = 0;
+    while (etat.prochaine < pl.etapes.length && pl.etapes[etat.prochaine].t <= T) atteinte = etat.prochaine++;
+    if (atteinte && pl.etapes[atteinte].son && T < pl.fin) sonner(pl.etapes[atteinte].son, atteinte - 1);
+    peindre(ctx, pl, QUESTIONS[etat.q].dessin, T <= 0 ? -1 : T, now / 1000, !reduit);
+    if (!etat.truc && T >= pl.fin + 0.35) montrerTruc();
+    if (etat.truc && choixTruc === "pointille" && etat.grains && ctxBande) {
+      const Tb = (now - etat.tTruc) / 1000;
+      peindreBande(ctxBande, etat.grains, Tb, now / 1000);
+      const tic = Math.floor(Tb / 0.07);
+      if (Tb < 1.4 && tic > etat.grainsSonnes) { etat.grainsSonnes = tic; sonner("tic", tic); }
+      if (Tb >= 1.4 && etat.grainsSonnes < 1000) { etat.grainsSonnes = 1000; sonner("carillon"); $("truc-pointille").classList.add("pose"); }
+    }
+  }
+
+  /* ---------- Les réglages et les vignettes ---------- */
+  function puces(id, liste, actif, choisir) {
+    const box = $(id);
+    box.innerHTML = "";
+    liste.forEach((x, k) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "puce";
+      b.innerHTML = x.t + (x.note ? `<small>${x.note}</small>` : "");
+      b.setAttribute("aria-pressed", String(actif(x, k)));
+      b.addEventListener("click", () => { eveiller(); choisir(x, k); [...box.children].forEach((c, j) => c.setAttribute("aria-pressed", String(actif(liste[j], j)))); });
+      box.append(b);
+    });
+  }
+  puces("titres", TITRES, (x, k) => k === choixTitre, (x, k) => { choixTitre = k; $("bulle-titre").textContent = x.t; });
+  puces("trucs", TRUCS, (x) => x.id === choixTruc, (x) => {
+    choixTruc = x.id;
+    try { localStorage.setItem("maquette-truc-forme", x.id); } catch { /* rien */ }
+    if (etat.truc) montrerTruc();
+  });
+  const son = $("son");
+  const majSon = () => { son.setAttribute("aria-pressed", String(sonActif)); son.textContent = sonActif ? "Son activé" : "Son coupé"; };
+  son.addEventListener("click", () => { sonActif = !sonActif; eveiller(); majSon(); try { localStorage.setItem("maquette-truc-son", sonActif ? "oui" : "non"); } catch { /* rien */ } });
+  majSon();
+  $("avant").addEventListener("click", () => poserQuestion(etat.q - 1));
+  $("apres").addEventListener("click", () => poserQuestion(etat.q + 1));
+  $("rejouer").addEventListener("click", rejouer);
+
+  async function demarrer() {
+    try { await Promise.all([document.fonts.load("40px Modak"), document.fonts.load("600 16px Geist"), document.fonts.load("500 12px 'Geist Mono'")]); } catch { /* polices de repli */ }
+    for (const lot of LOTS) {
+      const s = document.createElement("section");
+      s.className = "groupe-vignettes";
+      s.innerHTML = `<h2 class="sous-titre">${lot.nom.replace("lot-", "Lot ")} · ${lot.QUESTIONS.length} questions</h2><div class="vignettes vignettes--5" id="vignettes-${lot.nom}"></div>`;
+      $("lots-vignettes").append(s);
+    }
+    QUESTIONS.forEach((q, k) => {
+      const v = document.createElement("button");
+      v.type = "button";
+      v.className = "vignette";
+      v.innerHTML = `<canvas aria-hidden="true"></canvas><span>${q.court}</span>`;
+      v.addEventListener("click", () => { eveiller(); poserQuestion(k); $("question").scrollIntoView({ behavior: reduit ? "auto" : "smooth", block: "center" }); });
+      $(q.nouvelle ? "vignettes-" + q.lot : "vignettes-anciennes").append(v);
+      if (q.nouvelle) {
+        const li = document.createElement("li");
+        li.innerHTML = `<button type="button" class="lien">${q.question}</button> <b>${q.bonne}</b><span>${q.info}</span><span class="liste__truc">${phrase(q)}</span>${q.aVerifier ? `<span class="liste__verif">À vérifier : ${q.aVerifier}</span>` : ""}`;
+        li.querySelector("button").addEventListener("click", () => v.click());
+        $("liste").append(li);
+      }
+      const c = v.querySelector("canvas"), cx = c.getContext("2d");
+      requestAnimationFrame(() => { if (caler(c, cx, L, H)) peindre(cx, plancheDe(q.dessin), q.dessin, Infinity, 0, false); });
+    });
+    poserQuestion(0);
+    requestAnimationFrame(boucle);
+    // La première se joue toute seule : la page n'est jamais vide.
+    setTimeout(() => repondre(null), 1400);
+  }
+  addEventListener("resize", () => {
+    if (etat.bulle) caler(toile, ctx, L, H);
+    if (bande && ctxBande) caler(bande, ctxBande, BL, BH);
+  });
+  demarrer();
+})();
+</script>

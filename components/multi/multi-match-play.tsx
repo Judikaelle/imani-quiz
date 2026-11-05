@@ -1,18 +1,22 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
+import { changerDeFormatAction } from "@/app/multi/actions";
 import {
-  ajouterBotMatchAction,
   choisirAvatarMatchAction,
   lancerPartieMatchAction,
   modifierReglagesMatchAction,
   quitterPartieMatchAction,
+  reglerLesBotsMatchAction,
   retirerBotMatchAction,
   lancerMancheSuivanteAction,
 } from "@/app/multi/match/actions";
 import { MultiPlay } from "@/components/multi/multi-play";
 import { SalonDePartie } from "@/components/multi/salon-de-partie";
+import { ProgrammeDesMatieres, tuileDesBots, tuileDuFormat, tuileDuTemps } from "@/components/multi/tuiles-du-salon";
+import { COULEURS_DES_MODES } from "@/components/quiz/portes-de-jeu";
 import { useEnvoyer } from "@/components/multi/use-envoyer";
 import { type DuelSound, useEffetsDuJeu } from "@/components/quiz/duel-sounds";
 import { Stinger } from "@/components/quiz/reveal/stinger";
@@ -22,7 +26,10 @@ import { useFinDeChargement } from "@/components/ui/attente";
 import { playerName } from "@/lib/duel/display";
 import type { PartieMatchRoundInfo, PartieMatchState } from "@/lib/multi/match";
 import { playoffLabel } from "@/lib/multi/match-format";
-import { reglagesDesPlayoffs } from "@/lib/multi/reglages-du-salon";
+import { MATCH_ROUND_QUESTION_COUNTS } from "@/lib/duel/match-format";
+import { estBot } from "@/lib/multi/bots";
+import { garderReglagesDuMultijoueur, lireReglagesDuMultijoueur } from "@/lib/multi/derniers-reglages";
+import type { ThemeWithCount } from "@/lib/quiz/queries";
 import {
   cadenceDuMatch,
   consequenceDuDepart,
@@ -189,11 +196,23 @@ export function MultiMatchPlay({
   matchId,
   username,
   themeNames: themeNamesRecord,
+  themes = [],
 }: {
   matchId: string;
   username: string;
   themeNames: Record<string, string>;
+  /** Les matières qu'on peut choisir au salon ; vide pour une démonstration. */
+  themes?: ThemeWithCount[];
 }) {
+  const router = useRouter();
+  /** Un refus du salon à dire — un format qui ne peut plus changer. */
+  const [refusDuSalon, setRefusDuSalon] = useState<string | null>(null);
+  // Le programme tel que l'hôte l'avait réglé : le match ne garde que les
+  // matières tirées, pas la façon de les tirer.
+  const [programmeDeDepart] = useState(() => {
+    const r = lireReglagesDuMultijoueur();
+    return { themeMode: r.themeMode, themes: r.themes };
+  });
   const themeNames = useMemo(() => new Map(Object.entries(themeNamesRecord)), [themeNamesRecord]);
   const [state, setState] = useState<PartieMatchState | null>(null);
   const [showSummary, setShowSummary] = useState(false);
@@ -268,21 +287,67 @@ export function MultiMatchPlay({
   if (state.status === "waiting") {
     return enveloppe(
       <SalonDePartie
-        titre="Salon des Playoffs"
-        teinte="var(--candy-magic)"
+        surtitre="Salon des Playoffs"
+        titre={playoffLabel(state.maxRounds)}
+        accroche="Plusieurs manches, de deux à huit — la même table du début à la fin."
+        teinte={COULEURS_DES_MODES.multi.teinte}
         teinteDesPlaces="var(--candy-magic)"
-        puces={[
-          playoffLabel(state.maxRounds),
-          `${state.roundQuestions} questions/manche`,
-          `${state.timerSeconds} s par question`,
-          `${state.joueurs.length}/${MULTI_MAX_JOUEURS} joueurs`,
+        tuiles={[
+          tuileDuFormat(state.maxRounds, async (f) => {
+            setRefusDuSalon(null);
+            garderReglagesDuMultijoueur({ format: f === "rapide" ? "rapide" : Number(f) });
+            const change = await changerDeFormatAction({ genre: "match", id: matchId }, f === "rapide" ? "rapide" : Number(f));
+            if ("refus" in change) setRefusDuSalon(change.refus);
+            else if (change.ou.endsWith(matchId)) await poll();
+            else router.replace(change.ou);
+          }),
+          {
+            cle: "questions",
+            nom: "Questions",
+            etiquette: "Questions par manche",
+            options: MATCH_ROUND_QUESTION_COUNTS,
+            valeur: state.roundQuestions,
+            note: "par manche",
+            regler: (v) => {
+              garderReglagesDuMultijoueur({ questionsParManche: Number(v) });
+              return modifierReglagesMatchAction(matchId, { roundQuestions: Number(v) }).then(poll);
+            },
+          },
+          tuileDuTemps(state.timerSeconds, (v) => {
+            garderReglagesDuMultijoueur({ temps: v });
+            return modifierReglagesMatchAction(matchId, { timerSeconds: v }).then(poll);
+          }),
+          tuileDesBots("multi", state.joueurs.filter((j) => estBot(j.username)).length, (v) => {
+            garderReglagesDuMultijoueur({ bots: v });
+            return reglerLesBotsMatchAction(matchId, v).then(poll);
+          }),
         ]}
+        matieres={
+          themes.length > 0
+            ? {
+                resume: state.matieresMelangees
+                  ? "Toutes les matières, mêlées à chaque manche."
+                  : "Une matière par manche, gardée secrète jusqu'à sa manche.",
+                editeur: (
+                  <ProgrammeDesMatieres
+                    themes={themes}
+                    maxRounds={state.maxRounds}
+                    depart={programmeDeDepart}
+                    onChange={(themeMode, parManche) => {
+                      garderReglagesDuMultijoueur({ themeMode, themes: parManche });
+                      void modifierReglagesMatchAction(matchId, { themeMode, themes: parManche }).then(poll);
+                    }}
+                  />
+                ),
+              }
+            : undefined
+        }
+        erreur={refusDuSalon}
         joueurs={state.joueurs}
         hostUsername={state.hostUsername}
         username={username}
         code={state.code}
         plafond={MULTI_MAX_JOUEURS}
-        ajouterBot={() => envoyer(ajouterBotMatchAction(matchId), "ajouter un bot")}
         retirerBot={(bot) => envoyer(retirerBotMatchAction(matchId, bot), "retirer un bot")}
         choisirFigure={(id) => envoyer(choisirAvatarMatchAction(matchId, id), "choisir sa figure")}
         playFx={playFx}
@@ -291,12 +356,6 @@ export function MultiMatchPlay({
           quoi: "les Playoffs",
           teinte: "victoire",
           onLancer: () => envoyer(lancerPartieMatchAction(matchId), "lancer les Playoffs"),
-        }}
-        reglages={{
-          champs: reglagesDesPlayoffs({ manches: state.maxRounds, questions: state.roundQuestions, temps: state.timerSeconds }),
-          // Sans `envoyer`, qui avalerait le refus : la fenêtre le dit.
-          enregistrer: (v) =>
-            modifierReglagesMatchAction(matchId, { maxRounds: v.manches, roundQuestions: v.questions, timerSeconds: v.temps }).then(poll),
         }}
         tuto
       />,

@@ -1,7 +1,19 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import type { Confidence } from "@/lib/quiz/confidence";
-import { friseDe, histoireDe, mouvementsDe, type QuestionAuProjecteur, rangsDe } from "./reveal";
+import { DUREE_DU_PODIUM_MS } from "./podium";
+import { REPLI_DU_REVEAL_MS } from "./regles";
+import {
+  DEBUT_DES_TUILES_MS,
+  formatDuProjecteur,
+  friseDe,
+  histoireDe,
+  mouvementsDe,
+  PAUSE_APRES_LA_QUESTION_MS,
+  quandLesAutresAvancent,
+  type QuestionAuProjecteur,
+  rangsDe,
+} from "./reveal";
 
 type Rep = [correct: boolean, choice: string, ms: number, confidence?: Confidence];
 
@@ -121,12 +133,6 @@ describe("ce qu'une question raconte à plusieurs", () => {
     );
   });
 
-  it("le photo-finish : deux justes à moins d'une seconde", () => {
-    assert.equal(histoireDe(question({ a: [true, "Canberra", 3_000], b: [true, "Canberra", 3_900] }), ["a", "b"]).photoFinish, true);
-    assert.equal(histoireDe(question({ a: [true, "Canberra", 3_000], b: [true, "Canberra", 4_000] }), ["a", "b"]).photoFinish, false);
-    assert.equal(histoireDe(question({ a: [true, "Canberra", 3_000], b: [false, "Perth", 3_100] }), ["a", "b"]).photoFinish, false);
-  });
-
   it("la même question donne la même histoire, rareté comprise — sur tous les écrans", () => {
     const q = question({ a: [true, "Canberra", 4_000], b: [false, "Sydney", 3_000], c: [false, "Perth", 2_000] });
     assert.deepEqual(histoireDe(q, ["a", "b", "c"]), histoireDe(q, ["a", "b", "c"]));
@@ -183,19 +189,100 @@ describe("le classement qui bouge", () => {
 });
 
 describe("la frise d'une question", () => {
-  const sans = { vedettes: [], surEnonce: null, troupeau: null, photoFinish: false };
-  it("les temps se suivent, et la course ne prend place qu'au photo-finish", () => {
+  const sans = { vedettes: [], surEnonce: null, troupeau: null };
+  it("les temps se suivent", () => {
     const f = friseDe(sans, 4);
     assert.ok(f.tuiles < f.verdict && f.verdict < f.tableau && f.tableau < f.fin);
     assert.equal(f.vedettes, null);
-    assert.equal(f.course, null);
-    const avecCourse = friseDe({ ...sans, photoFinish: true }, 4);
-    assert.notEqual(avecCourse.course, null);
-    assert.ok(avecCourse.tableau > f.tableau);
+  });
+
+  it("au bout des trappes, le verdict tombe quand elles le disent, et tout le reste suit", () => {
+    const avant = friseDe(sans, 6);
+    const apres = friseDe(sans, 6, "urnes", 800, avant.verdict + 6_000);
+    assert.equal(apres.verdict, avant.verdict + 6_000);
+    assert.equal(apres.tableau - avant.tableau, 6_000);
+    assert.equal(apres.fin - avant.fin, 6_000);
+  });
+
+  it("la finale s'annonce, puis finit sur le podium, une fois le classement posé", () => {
+    const courante = friseDe(sans, 6, "urnes", 4_000);
+    const finale = friseDe(sans, 6, "urnes", 4_000, undefined, true);
+    assert.equal(courante.annonce, null);
+    assert.equal(courante.podium, null);
+    assert.equal(courante.tuiles, DEBUT_DES_TUILES_MS);
+    assert.ok(finale.annonce && finale.annonce.a <= finale.tuiles, "l'annonce est partie quand les figures tombent");
+    assert.ok(finale.tuiles > courante.tuiles);
+    assert.ok(finale.podium! > finale.stickerDuTableau, "le dernier autocollant de rang a le temps d'être vu");
+    assert.equal(finale.fin, finale.podium! + DUREE_DU_PODIUM_MS);
+  });
+
+  it("les autres ne coupent pas une question plus longue que le filet — ni le podium", () => {
+    const finale = friseDe(sans, 8, "foule", 14_000, 12_000, true);
+    assert.ok(finale.fin + PAUSE_APRES_LA_QUESTION_MS > REPLI_DU_REVEAL_MS, "le cas se présente");
+    assert.ok(quandLesAutresAvancent(finale.fin) > finale.fin + PAUSE_APRES_LA_QUESTION_MS);
+    // Une question courte garde le filet d'avant : un meneur parti ne fige pas l'écran plus longtemps.
+    assert.equal(quandLesAutresAvancent(friseDe(sans, 2).fin), REPLI_DU_REVEAL_MS + 1_000);
   });
 
   it("plus de joueurs, plus de figures à faire tomber avant le verdict", () => {
     assert.ok(friseDe(sans, 8).verdict > friseDe(sans, 2).verdict);
+  });
+
+  it("la course au classement tient le temps qu'il lui faut : le reclassement et la fin l'attendent", () => {
+    const courte = friseDe(sans, 6);
+    const longue = friseDe(sans, 6, "urnes", 6_000);
+    assert.equal(longue.vagues, longue.tableau + 600);
+    assert.equal(longue.reclassement, longue.vagues + 6_000);
+    assert.equal(longue.fin - courte.fin, 6_000 - 800);
+    assert.equal(friseDe(sans, 6, "urnes", 100).reclassement, courte.reclassement, "jamais plus court qu'avant");
+  });
+});
+
+describe("la forme du projecteur selon la table", () => {
+  const deuxVedettes = {
+    vedettes: [
+      { username: "a", sticker: { titre: "Éclair", sous: "", rarete: "commune" as const } },
+      { username: "b", sticker: { titre: "Pari perdu", sous: "", rarete: "commune" as const } },
+    ],
+    surEnonce: null,
+    troupeau: null,
+  };
+
+  it("face-à-face à deux, colonnes à trois ou quatre, urnes à cinq ou six, la foule au-delà", () => {
+    assert.deepEqual(
+      [2, 3, 4, 5, 6, 7, 8].map(formatDuProjecteur),
+      ["face", "colonnes", "colonnes", "urnes", "urnes", "foule", "foule"],
+    );
+  });
+
+  it("la foule garde sa scène des vedettes, et ses temps d'avant", () => {
+    const f = friseDe(deuxVedettes, 8);
+    assert.notEqual(f.vedettes, null);
+    assert.equal(f.enPlace, null);
+    assert.equal(f.tableau, f.vedettes! + 1_600 + 2 * 900);
+    assert.equal(f.stickerDuTableau, f.tableau + 2_300);
+    assert.equal(f.fin, f.tableau + 3_200);
+  });
+
+  it("à deux, trois ou quatre, les vedettes se collent sur place après le verdict, sans scène à elles", () => {
+    for (const n of [2, 3, 4]) {
+      const f = friseDe(deuxVedettes, n);
+      assert.equal(f.vedettes, null, `${n} joueurs`);
+      assert.ok(f.enPlace! > f.verdict && f.enPlace! + 900 < f.tableau, `${n} joueurs`);
+    }
+  });
+
+  it("à cinq ou six, elles se collent sur leur ligne, une fois le tableau rangé", () => {
+    const f = friseDe(deuxVedettes, 5);
+    assert.equal(f.vedettes, null);
+    assert.ok(f.enPlace! > f.reclassement);
+    assert.ok(f.stickerDuTableau >= f.enPlace! + 2 * 900 && f.fin > f.stickerDuTableau);
+  });
+
+  it("une petite table voit son projecteur raccourci : plus de scène des vedettes", () => {
+    for (const n of [2, 4, 6]) {
+      assert.ok(friseDe(deuxVedettes, n).fin < friseDe(deuxVedettes, n, "foule").fin, `${n} joueurs`);
+    }
   });
 });
 

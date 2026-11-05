@@ -77,6 +77,44 @@ export function abonnerPlanche(f: () => void): () => void {
   };
 }
 
+/**
+ * Les marges sont-elles prises par l'écran ? La royale y range ses colonnes de
+ * figures, d'un bord à l'autre : ses stickers retournent dans la pile de la
+ * barre plutôt que de couvrir quelqu'un — voir lib/stickers/marges.ts.
+ */
+let preneurs = 0;
+
+/** Prend les marges tant que l'écran est là ; la fonction rendue les rend. */
+export function prendreLesMarges(): () => void {
+  preneurs++;
+  prevenir();
+  let rendu = false;
+  return () => {
+    if (rendu) return;
+    rendu = true;
+    preneurs--;
+    prevenir();
+  };
+}
+
+export function margesLibres(): boolean {
+  return preneurs === 0;
+}
+
+/**
+ * On a quitté la partie : la planche se vide. Ses stickers passaient d'un
+ * écran de jeu au suivant, c'est voulu ; mais aussi jusqu'au menu, où ils
+ * couvraient l'accueil de part et d'autre — Pierre, le 30 octobre 2026.
+ * Comptés comme décollés : rouvrir la partie depuis l'Historique ne les
+ * recolle pas.
+ */
+export function rangerLaPlanche(): void {
+  if (detaches.length === 0) return;
+  for (const s of detaches) decolles.add(s.id);
+  detaches = [];
+  prevenir();
+}
+
 /** Pour les tests : repartir d'une planche vide. */
 export function viderPlanche(): void {
   detaches = [];

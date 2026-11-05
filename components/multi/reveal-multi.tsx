@@ -1,25 +1,36 @@
 "use client";
 
-import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
-import { FigureDuJoueur } from "@/components/figure/figure";
+import { Autocollant, Creneau, emojiDe, Figure, libelleDe, secondes, signe, tuilesDe } from "@/components/multi/reveal-pieces";
 import { playerName } from "@/lib/duel/display";
 import type { EtatDePartie, LigneDeRecap } from "@/lib/multi/etat";
-import { REPLI_DU_REVEAL_MS } from "@/lib/multi/regles";
+import type { LigneDeClassement } from "@/lib/multi/scoring";
+import { batailleALEcran, courseDe, ordreAvantDe } from "@/lib/multi/course-au-classement";
+import { APRES_LA_LIGNE_MS, AVANT_LE_DEPART_MS, batailleDe, eclairHorsDesVedettes, quandLeTempsSeLit } from "@/lib/multi/bataille-au-temps";
+import { lireOrdresVus, ordreDesTuiles } from "@/lib/multi/ordre-des-tuiles";
+import { seriesAvant, type Trappes, trappesDe } from "@/lib/multi/trappes";
+import { BulleSi, classesDeLaTuile, etatDeLaTuile, mouvementDuJeton } from "@/components/multi/trappes";
+import { MONTEE_DE_LA_PREMIERE_MS, phraseDuPodium, podiumDe, ROULEMENT_MS, VICTOIRE_MS } from "@/lib/multi/podium";
+import { SceneColonnes, SceneFace, SceneUrnes } from "@/components/multi/reveal-petites-tables";
+import { ClassementEnDirect } from "@/components/multi/classement-en-direct";
+import { SceneBataille } from "@/components/multi/bataille-au-temps";
+import { PodiumDeLaFinale } from "@/components/multi/podium-de-la-finale";
 import {
   type Autocollant as DonneesDAutocollant,
   CHUTE_PAR_FIGURE_MS,
+  debutDesTuiles,
+  formatDuProjecteur,
   friseDe,
   histoireDe,
   mouvementsDe,
   PAUSE_APRES_LA_QUESTION_MS,
+  quandLesAutresAvancent,
+  VEDETTE_EN_PLACE_MS,
 } from "@/lib/multi/reveal";
-import { CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
-import { REGLAGE_ACTIF } from "@/lib/reveal/reglage";
 import { readRevealMultiAuto, writeRevealMultiAuto } from "@/lib/settings";
-import { Pelable } from "@/components/stickers/pelable";
-import { useConnu } from "@/components/stickers/planche";
+import { prendreLesMarges } from "@/lib/stickers/planche";
 
 /**
  * Le projecteur à plusieurs : la foule, les vedettes, le classement.
@@ -32,15 +43,21 @@ import { useConnu } from "@/components/stickers/planche";
  * Ce que chaque question raconte vient de lib/multi/reveal.ts, où c'est testé.
  */
 export function RevealMulti({
+  partieId,
   etat,
   recap,
+  classement,
   username,
   playFx,
   onAvancer,
   onVoirClassement,
 }: {
+  /** Pour retrouver l'ordre où ce joueur a vu les propositions. */
+  partieId: string;
   etat: EtatDePartie;
   recap: LigneDeRecap[];
+  /** Le classement de la partie, celui de la page de fin : le podium de la finale le suit. */
+  classement: LigneDeClassement[];
   username: string;
   playFx: (sound: DuelSound, volume?: number) => void;
   /** Passe tout le monde à la question suivante — ou au classement après la dernière. */
@@ -49,18 +66,93 @@ export function RevealMulti({
   onVoirClassement: () => void;
 }) {
   const index = etat.revealIndex;
-  const ligne = recap[index];
+  // Les tuiles dans l'ordre où je les ai vues en jouant — sinon la bonne
+  // réponse, rangée la première au contenu, s'affichait toujours en haut à
+  // gauche (lib/multi/ordre-des-tuiles.ts).
+  const ordresVus = useMemo(() => lireOrdresVus(partieId), [partieId]);
+  const brute = recap[index];
+  const ligne = useMemo(
+    () => (brute?.choices ? { ...brute, choices: ordreDesTuiles(brute.choices, brute.questionId, ordresVus[brute.questionId]) } : brute),
+    [brute, ordresVus],
+  );
   const elapsed = useHorlogePartagee(etat.revealElapsedMs, index);
-  const joueurs = useMemo(() => etat.joueurs.map((j) => j.username), [etat.joueurs]);
-  const partis = useMemo(() => etat.joueurs.filter((j) => j.abandonne).map((j) => j.username), [etat.joueurs]);
+  // Tenus par leur contenu, pas par l'état que le sondage renouvelle chaque
+  // seconde : la course au classement ne se recalcule qu'à chaque question.
+  const cleJoueurs = etat.joueurs.map((j) => j.username).join("\n");
+  const clePartis = etat.joueurs.filter((j) => j.abandonne).map((j) => j.username).join("\n");
+  const joueurs = useMemo(() => (cleJoueurs ? cleJoueurs.split("\n") : []), [cleJoueurs]);
+  const partis = useMemo(() => (clePartis ? clePartis.split("\n") : []), [clePartis]);
   const avatarDe = (u: string) => etat.joueurs.find((j) => j.username === u)?.avatar ?? null;
 
-  const histoire = useMemo(() => (ligne ? histoireDe(ligne, joueurs, partis) : null), [ligne, joueurs, partis]);
-  const frise = useMemo(() => (histoire ? friseDe(histoire, joueurs.length) : null), [histoire, joueurs.length]);
+  // L'Éclair ne fait plus partie des vedettes à l'écran : il se colle dans la
+  // bataille au temps, quand son couloir passe la ligne.
+  const { histoire, eclair } = useMemo(
+    () => (ligne ? eclairHorsDesVedettes(histoireDe(ligne, joueurs, partis), ligne.vitesse) : { histoire: null, eclair: null }),
+    [ligne, joueurs, partis],
+  );
+  // La forme suit la table : le face-à-face, les colonnes, les urnes ou la foule.
+  const format = formatDuProjecteur(joueurs.length);
+  // À trois et plus, le classement s'ajoute à côté des tuiles et la page
+  // s'élargit jusqu'aux bords : les autocollants détachés vont dans la pile de
+  // la barre plutôt que dans des marges qui n'existent plus (lib/stickers/planche.ts).
+  const avecClassement = format !== "face";
+  useEffect(() => (avecClassement ? prendreLesMarges() : undefined), [avecClassement]);
   const mouvements = useMemo(
     () => (ligne ? mouvementsDe(index > 0 ? recap[index - 1].cumul : null, ligne.cumul, joueurs, ligne.questionId, partis) : null),
     [ligne, recap, index, joueurs, partis],
   );
+  // La course au classement : les points de la question, vague par vague.
+  const avant = useMemo(() => (mouvements ? Object.fromEntries(mouvements.lignes.map((l) => [l.username, l.avant])) : null), [mouvements]);
+  // La bataille au temps, dès deux bonnes réponses : la course s'arrête
+  // pour elle avant la vague du chrono (lib/multi/bataille-au-temps.ts).
+  const bataille = useMemo(
+    () => (ligne && avant ? batailleDe({ reponses: ligne.reponses, ordre: ordreAvantDe(avant, joueurs), vitesse: ligne.vitesse }) : null),
+    [ligne, avant, joueurs],
+  );
+  const course = useMemo(() => {
+    if (!ligne || !mouvements || !avant) return null;
+    // Sans détail — un récapitulatif d'avant la course —, tout arrive avec la réponse.
+    const detail =
+      ligne.detail ?? Object.fromEntries(mouvements.lignes.map((l) => [l.username, { retard: 0, reponse: l.apres - l.avant, mise: 0, chrono: 0, serie: 0 }]));
+    return courseDe({ avant, detail, reponses: ligne.reponses, joueurs, partis, premiere: mouvements.premiere, bataille: bataille?.duree });
+  }, [ligne, mouvements, avant, joueurs, partis, bataille]);
+  // La dernière question s'annonce, et la partie finit sur son podium
+  // (lib/multi/podium.ts), selon le classement de la partie — celui de la page de fin.
+  const finale = index >= etat.totalQuestions - 1;
+  const podium = finale && classement.length ? podiumDe(classement) : null;
+  // Les trappes et le face-à-face : quand chaque tuile tombe, puis la bonne
+  // (lib/multi/trappes.ts). Le verdict de la frise vient d'elles.
+  const trappes = useMemo(() => {
+    if (!ligne || !avant) return null;
+    return trappesDe({
+      ligne,
+      tuiles: tuilesDe(ligne),
+      joueurs,
+      avant,
+      series: seriesAvant(recap, index, joueurs),
+      finChute: debutDesTuiles(finale) + joueurs.length * CHUTE_PAR_FIGURE_MS,
+      finale,
+      moi: username,
+    });
+  }, [ligne, avant, joueurs, recap, index, finale, username]);
+  const frise = useMemo(
+    () => (histoire ? friseDe(histoire, joueurs.length, format, course?.duree, trappes?.verdict, finale) : null),
+    [histoire, joueurs.length, format, course, trappes, finale],
+  );
+  // Les sons de la course : un dépassement sur plusieurs à la fois suffit.
+  const sonsDeLaCourse = useMemo(() => {
+    const sons: { cle: string; t: number; son: DuelSound }[] = [];
+    let dernier = -Infinity;
+    course?.evenements.forEach((e, k) => {
+      if (e.type === "tete") sons.push({ cle: `tete-${k}`, t: e.t, son: "cheer" });
+      else if (e.type === "egaliteTete" || e.type === "egalite") sons.push({ cle: `egal-${k}`, t: e.t, son: "tick" });
+      else if (e.t - dernier > 150) {
+        sons.push({ cle: `dep-${k}`, t: e.t, son: "pick3" });
+        dernier = e.t;
+      }
+    });
+    return sons;
+  }, [course]);
 
   // Les sons, une fois par temps et par question — et pas pour un temps déjà
   // passé depuis longtemps quand on arrive : recharger la page en pleine
@@ -77,15 +169,49 @@ export function RevealMulti({
   useEffect(() => {
     if (!frise || !histoire || !mouvements) return;
     top("tuiles", frise.tuiles, "boing", 0.6);
-    top("verdict", frise.verdict, moi ? (moi.correct ? "right" : "wrong") : "next");
-    if (frise.vedettes !== null) {
+    // Chaque trappe, et le choc d'un 🎯 qui y tombe ; le face-à-face.
+    trappes?.chutes.forEach((c, k) => {
+      top(`trappe-${k}`, c.t, "next", 0.7);
+      if (c.choc) top(`choc-${k}`, c.t + 250, "fail");
+    });
+    if (trappes?.face) top("face", trappes.face.debut, "waiting", 0.6);
+    // Mon verdict tombe avec ma tuile : plus tôt quand elle est d'une trappe.
+    const maTuile = moi?.choice ? trappes?.quand[moi.choice] : undefined;
+    top("verdict", maTuile ?? frise.verdict, moi ? (moi.correct ? "right" : "wrong") : "next");
+    // Le claquement de chaque vedette : dans sa scène, ou là où son
+    // autocollant se colle sur place, aux petites tables.
+    const vedettesA = frise.vedettes !== null ? frise.vedettes + 600 : frise.enPlace;
+    if (vedettesA !== null) {
       histoire.vedettes.forEach((v, k) => {
-        const t = frise.vedettes! + k * 900 + 600;
+        const t = vedettesA + k * VEDETTE_EN_PLACE_MS;
         top(`vedette-${k}`, t, "stinger");
         if (v.sticker.rarete === "legendaire") top(`vedette-or-${k}`, t, "sparkle");
       });
     }
+    if (course) {
+      course.vagues.forEach((v) => top(`vague-${v.cle}`, frise.vagues + v.debut, "coin", 0.45));
+      sonsDeLaCourse.forEach((x) => top(x.cle, frise.vagues + x.t, x.son));
+    }
+    // La bataille : l'horloge qui tourne jusqu'à la décision, chaque ligne
+    // franchie, puis l'Éclair — ou l'égalité.
+    if (bataille && course?.bataille) {
+      const t0 = frise.vagues + course.bataille.debut;
+      top("bataille", t0, "waiting", 0.5);
+      for (let x = AVANT_LE_DEPART_MS, k = 0; x < bataille.decision; x += 300, k++) top(`horloge-${k}`, t0 + x, "tick", 0.3);
+      bataille.couloirs.forEach((u) => top(`ligne-${u}`, t0 + bataille.arrivees[u], "pick2", 0.5));
+      const jouee = t0 + bataille.decision + APRES_LA_LIGNE_MS;
+      top("eclair", jouee, bataille.eclair ? "stinger" : "boing");
+      if (eclair?.sticker.rarete === "legendaire") top("eclair-or", jouee, "sparkle");
+    }
     top("reclassement", frise.reclassement, "rollup");
+    // La finale : son annonce, puis les marches du podium, un roulement avant la première.
+    if (frise.annonce) top("annonce", frise.annonce.de + 150, "stinger");
+    if (podium && frise.podium !== null) {
+      const p0 = frise.podium;
+      podium.marches.forEach((m) => top(`marche-${m.monte}`, p0 + m.monte, m.hauteur === 1 ? "win" : "boing"));
+      for (let x = ROULEMENT_MS, k = 0; x < MONTEE_DE_LA_PREMIERE_MS; x += 120, k++) top(`roulement-${k}`, p0 + x, "tick", 0.35);
+      top("victoire", p0 + VICTOIRE_MS, "cheer");
+    }
     if (mouvements.sticker) {
       top("rang", frise.stickerDuTableau, mouvements.sticker.titre === "Dégringolade" ? "fail" : "cheer");
     }
@@ -102,30 +228,49 @@ export function RevealMulti({
     // n'a rien à montrer : on passe, plutôt que de laisser un écran vide que
     // personne ne ferait avancer.
     if (frise && jeMene && !auto) return;
-    const seuil = !frise ? 0 : jeMene ? frise.fin + PAUSE_APRES_LA_QUESTION_MS : REPLI_DU_REVEAL_MS + 1_000;
+    const seuil = !frise ? 0 : jeMene ? frise.fin + PAUSE_APRES_LA_QUESTION_MS : quandLesAutresAvancent(frise.fin);
     if (!frise && !jeMene) return;
     if (elapsed < seuil || demande.current === index) return;
     demande.current = index;
     onAvancer(index);
   }, [elapsed, frise, jeMene, auto, index, onAvancer]);
 
-  if (!ligne || !histoire || !frise || !mouvements) return null;
+  if (!ligne || !histoire || !frise || !mouvements || !course || !avant || !trappes) return null;
+
+  // La bataille prend la place des tuiles, de son départ à la fin de la vague
+  // du chrono qui la paie ; au face-à-face, celle des propositions.
+  const aLEcran = batailleALEcran(course);
+  const enBataille = bataille !== null && aLEcran !== null && elapsed >= frise.vagues + aLEcran.de && elapsed < frise.vagues + aLEcran.a;
+  const laBataille =
+    bataille && course.bataille ? { bataille, t: elapsed - frise.vagues - course.bataille.debut, eclair, enCours: enBataille } : null;
+  // Le temps de chacun, sur son panneau ou sa colonne : pas avant que sa bataille soit jouée.
+  const tempsLisible = (u: string) =>
+    elapsed >= quandLeTempsSeLit(u, frise.verdict, bataille && course.bataille ? { b: bataille, debut: frise.vagues + course.bataille.debut } : null);
 
   const derniere = index >= etat.totalQuestions - 1;
   const avantLeDepart = elapsed < 0;
+  // Le premier temps porte le nom de sa forme.
+  const premierTemps = format === "foule" ? "tuiles" : format;
   const scene =
     avantLeDepart
       ? "prelude"
       : elapsed >= frise.tableau
         ? "tableau"
-        : frise.course !== null && elapsed >= frise.course
-          ? "course"
-          : frise.vedettes !== null && elapsed >= frise.vedettes
-            ? "vedettes"
-            : "tuiles";
+        : frise.vedettes !== null && elapsed >= frise.vedettes
+          ? "vedettes"
+          : premierTemps;
+  // Le classement ne quitte plus l'écran (components/multi/classement-en-direct.tsx) :
+  // quand la course part, la scène de gauche revient aux tuiles, décidées —
+  // sauf le temps de la bataille au temps.
+  const gauche = enBataille && format !== "face" ? "bataille" : scene === "tableau" ? premierTemps : scene;
+  const petiteTable = { ligne, histoire, frise, trappes, elapsed, joueurs, partis, username, avatarDe };
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-10 pb-10 pt-[max(5vh,4.5rem)]" data-reveal-multi={scene}>
+    <div
+      className={`mx-auto flex min-h-dvh w-full flex-col px-10 pb-10 pt-[max(5vh,4.5rem)] ${avecClassement ? "max-w-7xl" : "max-w-5xl"}`}
+      data-reveal-multi={scene}
+      data-format={format}
+    >
       <div className="mb-3 flex items-center justify-between gap-4 text-sm text-muted-foreground">
         <span className="font-black">
           Question {index + 1}/{etat.totalQuestions}
@@ -146,50 +291,85 @@ export function RevealMulti({
         )}
       </div>
 
-      <div className="flex-1">
-        {scene === "prelude" && (
-          <p className="duel-pulse py-16 text-center text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
-            Le projecteur s&apos;allume…
-          </p>
-        )}
-        {scene === "tuiles" && (
-          <SceneTuiles
-            ligne={ligne}
-            elapsed={elapsed}
-            debut={frise.tuiles}
-            verdict={frise.verdict}
-            troupeau={histoire.troupeau}
-            avatarDe={avatarDe}
-            joueurs={joueurs}
-            partis={partis}
-          />
-        )}
-        {scene === "vedettes" && (
-          <SceneVedettes
-            ligne={ligne}
-            histoire={histoire}
-            elapsed={elapsed}
-            debut={frise.vedettes!}
-            avatarDe={avatarDe}
-            joueurs={joueurs}
-            partis={partis}
-          />
-        )}
-        {scene === "course" && <SceneCourse ligne={ligne} elapsed={elapsed} debut={frise.course!} avatarDe={avatarDe} />}
-        {scene === "tableau" && (
-          <SceneTableau
+      {podium && frise.podium !== null && elapsed >= frise.podium ? (
+        <PodiumDeLaFinale
+          podium={podium}
+          t={elapsed - frise.podium}
+          phrase={phraseDuPodium(classement, username)}
+          username={username}
+          partis={partis}
+          avatarDe={avatarDe}
+        />
+      ) : (
+      <div className={`relative ${avecClassement ? "grid flex-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]" : "flex-1"}`}>
+        {frise.annonce && elapsed < frise.annonce.a && <AnnonceDeLaFinale elapsed={elapsed} annonce={frise.annonce} />}
+        <div className="min-w-0">
+          {gauche === "prelude" && (
+            <p className="duel-pulse py-16 text-center text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
+              Le projecteur s&apos;allume…
+            </p>
+          )}
+          {gauche === "tuiles" && (
+            <SceneTuiles
+              ligne={ligne}
+              elapsed={elapsed}
+              debut={frise.tuiles}
+              trappes={trappes}
+              troupeau={histoire.troupeau}
+              avatarDe={avatarDe}
+              joueurs={joueurs}
+              partis={partis}
+            />
+          )}
+          {gauche === "face" && (
+            <SceneFace {...petiteTable} course={course} avant={avant} mouvements={mouvements} bataille={laBataille} tempsLisible={tempsLisible} />
+          )}
+          {gauche === "colonnes" && <SceneColonnes {...petiteTable} tempsLisible={tempsLisible} />}
+          {gauche === "urnes" && <SceneUrnes {...petiteTable} />}
+          {gauche === "vedettes" && (
+            <SceneVedettes
+              ligne={ligne}
+              histoire={histoire}
+              elapsed={elapsed}
+              debut={frise.vedettes!}
+              avatarDe={avatarDe}
+              joueurs={joueurs}
+              partis={partis}
+            />
+          )}
+          {gauche === "bataille" && laBataille && (
+            <SceneBataille
+              bataille={laBataille.bataille}
+              t={laBataille.t}
+              questionId={ligne.question.id}
+              eclair={eclair}
+              username={username}
+              partis={partis}
+              avatarDe={avatarDe}
+            />
+          )}
+        </div>
+        {avecClassement && (
+          <ClassementEnDirect
             questionId={ligne.question.id}
+            ligne={ligne}
+            course={course}
+            avant={avant}
             mouvements={mouvements}
+            trappes={trappes}
             elapsed={elapsed}
-            gains={frise.gains}
+            vagues={frise.vagues}
             reclassement={frise.reclassement}
             stickerDuTableau={frise.stickerDuTableau}
             avatarDe={avatarDe}
             username={username}
             partis={partis}
+            // Les urnes n'ont pas de scène des vedettes : leurs autocollants se collent sur leur ligne.
+            vedettes={format === "urnes" && frise.enPlace !== null ? { liste: histoire.vedettes, enPlace: frise.enPlace } : undefined}
           />
         )}
       </div>
+      )}
 
       <div className="mt-8 flex flex-col items-center gap-2 text-center">
         {jeMene ? (
@@ -240,100 +420,31 @@ export function RevealMulti({
   );
 }
 
-/**
- * Un autocollant, collé sur quelque chose — sa rareté et son vinyle compris.
- *
- * Il se décolle à la souris, et ne s'en va que comme ça : quand ce sur quoi
- * il est collé quitte l'écran (la scène change, la question passe), il s'en
- * détache et va se ranger dans la pile, en haut de l'écran
- * (lib/stickers/planche.ts).
- *
- * Il se pose au centre du créneau que sa carte lui réserve (voir Creneau),
- * à la taille `echelle` : il ne recouvre plus rien d'autre.
- *
- * `id` le suit de scène en scène : décollé ou détaché, il n'est plus repeint
- * ici — sans quoi un écran qui redessine la scène le ressusciterait, ou le
- * doublerait.
- */
-function Autocollant({ id, a, penche, echelle }: { id: string; a: DonneesDAutocollant; penche: string; echelle: number }) {
-  const parti = useConnu(id);
-  if (parti) return null;
-  const vinyle = REGLAGE_ACTIF.stickers.vinyle;
-  const peau = (
-    <span
-      className={`multi-autocollant candy-sticker-peau sticker--${a.rarete} sticker--vinyle-${vinyle}`}
-      data-sticker={a.titre}
+/** « Dernière question », en grand, sur la scène assombrie, avant que les figures ne tombent. */
+function AnnonceDeLaFinale({ elapsed, annonce }: { elapsed: number; annonce: { de: number; a: number } }) {
+  const entree = Math.min(1, Math.max(0, (elapsed - annonce.de) / 250));
+  const sortie = Math.min(1, Math.max(0, (annonce.a - elapsed) / 350));
+  return (
+    <div
+      data-derniere-question=""
+      className="pointer-events-none absolute inset-0 z-20 grid min-h-64 place-items-center rounded-3xl"
+      style={{ opacity: Math.min(entree, sortie), background: "color-mix(in srgb, var(--candy-ink) 60%, transparent)" }}
     >
-      {vinyle === "transparent" && <span className="sticker-brillance" aria-hidden="true" />}
-      {a.rarete !== "commune" && (
-        <span className="sticker-reflet" aria-hidden="true">
-          <span className="sticker-reflet__fx" />
-          <span className="sticker-reflet__lueur" />
-        </span>
-      )}
-      <span className="multi-autocollant__titre">{a.titre}</span>
-      <span className="multi-autocollant__sous">{a.sous}</span>
-    </span>
-  );
-  // Détaché, il garde son inclinaison : c'est la place, et non la peau, qui la portait.
-  return (
-    <span className="multi-autocollant__place" style={{ ["--penche" as string]: penche, ["--echelle" as string]: echelle }}>
-      <Pelable
-        libelle={a.titre}
-        dos={vinyle === "transparent" ? "envers" : "papier"}
-        marge={4.8}
-        persistant={{ id, rendu: <span className="block" style={{ transform: `rotate(${penche})` }}>{peau}</span> }}
+      <p
+        className="text-center text-6xl leading-none sm:text-7xl"
+        style={{ fontFamily: "var(--font-display)", color: "var(--candy-gold)", textShadow: "0 6px 0 var(--candy-ink)" }}
       >
-        {peau}
-      </Pelable>
-    </span>
+        Dernière question
+      </p>
+    </div>
   );
-}
-
-/**
- * La place qu'une carte réserve à son autocollant, à côté de ce qu'elle dit
- * et non par-dessus. Posée dès que la carte sait qu'elle en aura un : il y
- * arrive plus tard, et rien ne bouge quand il arrive.
- */
-function Creneau({ largeur, children }: { largeur: string; children: ReactNode }) {
-  return (
-    <span className="multi-autocollant__creneau" style={{ width: largeur }} data-creneau="">
-      {children}
-    </span>
-  );
-}
-
-function Figure({ avatar, joueur, taille = "size-10 text-xl" }: { avatar: string | null; joueur: string; taille?: string }) {
-  return (
-    <span className={`multi-jeton__fig inline-grid shrink-0 place-items-center rounded-full border-[3px] border-foreground/15 bg-card ${taille}`}>
-      <FigureDuJoueur avatar={avatar} joueur={joueur} className="size-[1.3em]" />
-    </span>
-  );
-}
-
-const emojiDe = (c: string | null | undefined) => CONFIDENCE_OPTIONS.find((o) => o.value === c)?.emoji ?? "";
-const libelleDe = (c: string | null | undefined) => CONFIDENCE_OPTIONS.find((o) => o.value === c)?.label ?? "Sans certitude";
-const secondes = (ms: number) => `${(ms / 1000).toFixed(1).replace(".", ",")} s`;
-const signe = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "±0");
-
-/**
- * Les propositions de la question, dans leur ordre, plus ce qu'on a tapé
- * ailleurs en texte libre — chaque réponse donnée doit avoir sa tuile.
- */
-function tuilesDe(ligne: LigneDeRecap): string[] {
-  const tuiles = [...(ligne.choices ?? [])];
-  for (const r of Object.values(ligne.reponses)) {
-    if (r?.choice && !tuiles.includes(r.choice)) tuiles.push(r.choice);
-  }
-  if (!tuiles.includes(ligne.answer)) tuiles.push(ligne.answer);
-  return tuiles;
 }
 
 function SceneTuiles({
   ligne,
   elapsed,
   debut,
-  verdict,
+  trappes,
   troupeau,
   avatarDe,
   joueurs,
@@ -342,7 +453,8 @@ function SceneTuiles({
   ligne: LigneDeRecap;
   elapsed: number;
   debut: number;
-  verdict: number;
+  /** Quand chaque tuile tombe, et le face-à-face (lib/multi/trappes.ts). */
+  trappes: Trappes;
   troupeau: { choice: string; sticker: DonneesDAutocollant } | null;
   avatarDe: (u: string) => string | null;
   joueurs: string[];
@@ -351,7 +463,6 @@ function SceneTuiles({
   // Les figures tombent dans l'ordre où les réponses ont été données.
   const ordre = joueurs.filter((u) => ligne.reponses[u]).sort((a, b) => ligne.reponses[a]!.ms - ligne.reponses[b]!.ms);
   const muets = joueurs.filter((u) => !ligne.reponses[u]);
-  const verdictDonne = elapsed >= verdict;
 
   return (
     <div className="duel-rise">
@@ -359,14 +470,13 @@ function SceneTuiles({
         {tuilesDe(ligne).map((tuile) => {
           const ici = ordre.filter((u) => ligne.reponses[u]!.choice === tuile);
           const juste = tuile === ligne.answer || ici.some((u) => ligne.reponses[u]!.correct);
+          const etat = etatDeLaTuile(trappes, tuile, juste, elapsed);
           return (
             <div
               key={tuile}
               data-tuile={tuile}
-              data-verdict={verdictDonne ? (juste ? "juste" : "fausse") : undefined}
-              className={`multi-tuile candy-card relative min-h-28 px-4 pb-4 pt-3 ${
-                verdictDonne ? (juste ? "multi-tuile--juste" : "multi-tuile--fausse") : ""
-              }`}
+              data-verdict={etat}
+              className={`multi-tuile candy-card relative min-h-28 px-4 pb-4 pt-3 ${classesDeLaTuile(trappes, tuile, juste, elapsed)}`}
             >
               <div className="flex items-center justify-between gap-3">
                 <span className="break-words text-lg font-black">{tuile}</span>
@@ -374,9 +484,11 @@ function SceneTuiles({
               </div>
               <div className="mt-3 flex gap-3">
               <div className="flex min-h-12 min-w-0 flex-1 flex-wrap gap-3">
-                {ici.map((u) =>
-                  elapsed >= debut + ordre.indexOf(u) * CHUTE_PAR_FIGURE_MS ? (
-                    <span key={u} className="multi-jeton flex flex-col items-center gap-1" data-joueur={u}>
+                {ici.map((u) => {
+                  if (elapsed < debut + ordre.indexOf(u) * CHUTE_PAR_FIGURE_MS) return null;
+                  const m = mouvementDuJeton(ligne, u, etat);
+                  return (
+                    <span key={u} className={`multi-jeton flex flex-col items-center gap-1 ${m.className}`} style={m.style} data-joueur={u}>
                       <span className="relative">
                         <Figure avatar={avatarDe(u)} joueur={u} />
                         <span className="absolute -bottom-1.5 -right-2 text-sm" title={libelleDe(ligne.reponses[u]!.confidence)}>
@@ -385,17 +497,19 @@ function SceneTuiles({
                       </span>
                       <span className="max-w-16 truncate text-[0.65rem] font-bold">{playerName(u)}</span>
                     </span>
-                  ) : null,
-                )}
+                  );
+                })}
               </div>
               {troupeau?.choice === tuile && (
                 <Creneau largeur="9rem">
-                  {elapsed >= verdict + 500 && (
+                  {/* Collé quand la tuile tombe — à sa trappe, et non au verdict. */}
+                  {elapsed >= (trappes.quand[tuile] ?? trappes.verdict) + 500 && (
                     <Autocollant id={`${ligne.question.id}:troupeau:${troupeau.sticker.titre}`} a={troupeau.sticker} penche="7deg" echelle={0.75} />
                   )}
                 </Creneau>
               )}
               </div>
+              <BulleSi trappes={trappes} tuile={tuile} elapsed={elapsed} />
             </div>
           );
         })}
@@ -472,7 +586,6 @@ function SceneVedettes({
                 style={{ color: (ligne.points[v.username] ?? 0) > 0 ? "var(--candy-win)" : "var(--candy-lose)" }}
               >
                 {signe(ligne.points[v.username] ?? 0)}
-                {ligne.vitesse === v.username ? " ⚡" : ""}
               </p>
             </div>
           );
@@ -495,158 +608,6 @@ function SceneVedettes({
           })}
         </div>
       )}
-    </div>
-  );
-}
-
-/** La course, pour un photo-finish : chacun court jusqu'à son engagement, contre le temps imparti. */
-function SceneCourse({
-  ligne,
-  elapsed,
-  debut,
-  avatarDe,
-}: {
-  ligne: LigneDeRecap;
-  elapsed: number;
-  debut: number;
-  avatarDe: (u: string) => string | null;
-}) {
-  const coureurs = Object.keys(ligne.reponses).sort((a, b) => ligne.reponses[a]!.ms - ligne.reponses[b]!.ms);
-  const partis = elapsed >= debut + 300;
-  const arrives = elapsed >= debut + 2_300;
-  return (
-    <div className="duel-rise">
-      <p className="mb-4 text-center text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">Photo-finish</p>
-      <div className="flex flex-col gap-2.5">
-        {coureurs.map((u) => {
-          const r = ligne.reponses[u]!;
-          const part = Math.min(1, r.ms / ligne.limitMs);
-          return (
-            <div key={u} className="grid grid-cols-[8.5rem_1fr_4.5rem] items-center gap-3" data-couloir={u}>
-              <span className="flex min-w-0 items-center gap-2 text-sm font-bold">
-                <Figure avatar={avatarDe(u)} joueur={u} taille="size-8 text-base" />
-                <span className="truncate">{playerName(u)}</span>
-              </span>
-              <span className="relative h-5 overflow-hidden rounded-full bg-foreground/10">
-                <span
-                  className="multi-couloir__barre absolute inset-y-0 left-0 rounded-full"
-                  style={{
-                    width: partis ? `${part * 100}%` : "0%",
-                    transitionDuration: `${Math.round(2_000 * part)}ms`,
-                    background: r.correct ? "var(--candy-win)" : "color-mix(in srgb, var(--candy-lose) 70%, var(--card))",
-                  }}
-                />
-              </span>
-              <span className="text-right font-mono text-xs text-muted-foreground">
-                {secondes(r.ms)}
-                {arrives && ligne.vitesse === u ? " ⚡" : ""}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-/** L'écart entre deux lignes du tableau : resserré au-delà de six, pour que huit tiennent avec le bouton sous elles. */
-const pasDuTableau = (lignes: number) => (lignes > 6 ? 3.25 : 3.75);
-
-function SceneTableau({
-  questionId,
-  mouvements,
-  elapsed,
-  gains,
-  reclassement,
-  stickerDuTableau,
-  avatarDe,
-  username,
-  partis,
-}: {
-  /** Pour nommer l'autocollant du tableau — voir Autocollant. */
-  questionId: string;
-  mouvements: ReturnType<typeof mouvementsDe>;
-  elapsed: number;
-  gains: number;
-  reclassement: number;
-  stickerDuTableau: number;
-  avatarDe: (u: string) => string | null;
-  username: string;
-  partis: string[];
-}) {
-  const apres = elapsed >= reclassement;
-  // L'ordre d'affichage : par score, puis dans l'ordre d'arrivée pour les
-  // ex æquo — le même sur tous les écrans.
-  const ordre = (cle: "avant" | "apres") =>
-    [...mouvements.lignes].sort((a, b) => b[cle] - a[cle]).map((l) => l.username);
-  const places = ordre(apres ? "apres" : "avant");
-  const pas = pasDuTableau(mouvements.lignes.length);
-  return (
-    <div className="duel-rise">
-      <ol
-        className="relative"
-        aria-label="Classement provisoire"
-        style={{ height: `${mouvements.lignes.length * pas}rem` }}
-      >
-        {mouvements.lignes.map((l) => {
-          const gain = l.apres - l.avant;
-          const bouge = l.rangAvant - l.rangApres;
-          // Avant la première question, il n'y a pas encore de rang à montrer.
-          const rang = apres ? l.rangApres : mouvements.premiere ? "–" : l.rangAvant;
-          return (
-            <li
-              key={l.username}
-              data-ligne={l.username}
-              className="multi-ligne candy-card absolute inset-x-0 grid grid-cols-[2rem_2.5rem_1fr_auto_4rem] items-center gap-3 px-4"
-              style={{
-                top: `${places.indexOf(l.username) * pas}rem`,
-                height: `${pas - 0.5}rem`,
-                borderColor: l.username === username ? "var(--candy-gold)" : undefined,
-                opacity: partis.includes(l.username) ? 0.55 : undefined,
-                background:
-                  apres && bouge > 0
-                    ? "color-mix(in srgb, var(--candy-win) 14%, var(--card))"
-                    : apres && bouge < 0
-                      ? "color-mix(in srgb, var(--candy-lose) 12%, var(--card))"
-                      : undefined,
-              }}
-            >
-              <span className="font-mono font-black text-muted-foreground">{rang}</span>
-              <Figure avatar={avatarDe(l.username)} joueur={l.username} taille="size-9 text-lg" />
-              <span className="flex min-w-0 items-center gap-2 self-stretch">
-                <span className="min-w-0 truncate font-black">
-                  {playerName(l.username)}
-                  {partis.includes(l.username) && <span className="ml-2 text-xs font-normal text-muted-foreground">(a quitté)</span>}
-                  {apres && bouge !== 0 && (
-                    <span className="ml-2 text-xs" style={{ color: bouge > 0 ? "var(--candy-win)" : "var(--candy-lose)" }}>
-                      {bouge > 0 ? `▲${bouge}` : `▼${-bouge}`}
-                    </span>
-                  )}
-                </span>
-                {mouvements.sticker?.username === l.username && (
-                  <span className="ml-auto flex self-stretch">
-                    <Creneau largeur="8rem">
-                      {elapsed >= stickerDuTableau && (
-                        <Autocollant id={`${questionId}:tableau:${mouvements.sticker.titre}`} a={mouvements.sticker} penche="-5deg" echelle={0.55} />
-                      )}
-                    </Creneau>
-                  </span>
-                )}
-              </span>
-              <span
-                className="font-mono text-sm font-black transition-opacity"
-                style={{
-                  opacity: elapsed >= gains ? 1 : 0,
-                  color: gain > 0 ? "var(--candy-win)" : gain < 0 ? "var(--candy-lose)" : "var(--muted-foreground)",
-                }}
-              >
-                {signe(gain)}
-              </span>
-              <span className="text-right font-mono text-lg font-black">{apres ? l.apres : l.avant}</span>
-            </li>
-          );
-        })}
-      </ol>
     </div>
   );
 }

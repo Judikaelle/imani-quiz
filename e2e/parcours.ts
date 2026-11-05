@@ -17,7 +17,20 @@ import { E2E_MOT_DE_PASSE } from "./env";
  * quand `domContentLoaded` tombait à 41 et que la dernière ressource finissait
  * à 436. Rien n'était en vol — ni requête, ni média, ni image, ni police. La
  * page était affichée et cliquable ; c'est le compteur de Gecko qui ne se
- * fermait pas, et ce qui le retient n'est toujours pas identifié.
+ * fermait pas.
+ *
+ * Ce qui le retenait est identifié depuis le 27 octobre 2026 : la piste de
+ * musique de la page QUITTÉE. MenuMusic pose la source de son `<audio>` dès
+ * que /api/musique répond, c'est-à-dire à l'arrivée sur l'écran — l'instant
+ * même où un parcours enchaîne son `goto`. Posée dans les quelques
+ * millisecondes qui suivent le départ de la navigation, cette source entre
+ * dans le groupe de chargement de l'onglet, que la page suivante hérite, et
+ * Firefox ne l'annule jamais : le `load` attend jusqu'à ce qu'elle échoue,
+ * 16 secondes plus tard, ou jusqu'à la fermeture du contexte. Le journal de
+ * Firefox le montre en clair (`MOZ_LOG=LoadGroup:5` dans l'environnement du
+ * navigateur) ; Chromium n'a pas le défaut. Depuis, une musique coupée ne
+ * se télécharge plus, et les parcours la coupent — e2e/musique.spec.ts y
+ * veille.
  *
  * Sous trois travailleurs ce retard dépasse les 150 secondes : le parcours du
  * mode debug coûtait cinq minutes en Firefox pour trois secondes et demie en
@@ -117,18 +130,25 @@ export function cran(page: Page, reglage: string, valeur: string) {
 }
 
 /**
- * Rejoindre au code, depuis un écran de configuration.
+ * Rejoindre au code, depuis Jouer.
  *
- * Le champ vit derrière « J'ai un code » depuis l'affiche (27 octobre 2026),
- * et le bouton lui donne le curseur en l'ouvrant : on arrive le code en tête,
- * on le tape sans viser.
+ * Le champ vivait derrière « J'ai un code », sur chaque écran de
+ * configuration ; ils se sont fondus dans le salon le 30 octobre 2026, et la
+ * carte « Rejoindre » de Jouer prend tous les codes, quel que soit le mode.
  */
-export async function rejoindreAuCode(page: Page, champ: string, code: string) {
-  await page.getByRole("button", { name: "J'ai un code" }).click();
-  const saisie = page.getByLabel(champ);
-  await expect(saisie).toBeFocused();
-  await saisie.fill(code);
+export async function rejoindreAuCode(page: Page, code: string) {
+  await page.goto("/jouer");
+  await page.getByLabel("Code de la table").fill(code);
   await page.getByRole("button", { name: "Rejoindre" }).click();
+}
+
+/**
+ * Ouvrir un salon : /multi, /multi/match ou /royale l'ouvrent d'emblée depuis
+ * le 30 octobre 2026, et ses réglages sont des tuiles qu'on règle sur place.
+ */
+export async function ouvrirUnSalon(page: Page, adresse: "/multi" | "/multi/match" | "/royale" = "/multi"): Promise<void> {
+  await page.goto(adresse);
+  await expect(page.getByRole("heading", { name: /Salon/ })).toBeVisible({ timeout: 30_000 });
 }
 
 /**
@@ -142,12 +162,13 @@ export async function rejoindreAuCode(page: Page, champ: string, code: string) {
  * secondes.
  */
 export async function partieContreUnBot(page: Page, options: { lancer?: boolean } = {}): Promise<void> {
-  await page.goto("/multi");
+  await ouvrirUnSalon(page);
   await cran(page, "Questions", "5").click();
   await cran(page, "Temps par question", "10 s").click();
   await cran(page, "Bots à la table", "1").click();
-  await page.getByRole("button", { name: /Lancer la partie/ }).click();
-  await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+  // Le bot assis, les réglages d'avant le sont aussi : les actions d'un même
+  // navigateur partent l'une après l'autre.
+  await expect(page.getByText("2/8 joueurs")).toBeVisible({ timeout: 20_000 });
   if (options.lancer === false) return;
   await page.getByRole("button", { name: "Lancer la partie" }).click();
 }

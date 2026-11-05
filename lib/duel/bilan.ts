@@ -114,8 +114,8 @@ export async function getDuelBilan(username: string): Promise<Bilan> {
   };
   // Les parties classiques à plusieurs comptent aussi : leur barème est celui
   // du duel, et le duel est sorti du menu — sans elles, le rendement par
-  // question ne disait rien des parties qu'on joue. Pas la royale, qui ne se
-  // joue pas aux points.
+  // question ne disait rien des parties qu'on joue. Les manches de Playoffs
+  // aussi, au même barème. Pas la royale, qui ne se joue pas aux points.
   const aPlusieurs = (await lirePartiesJouees(username)).filter((p) => p.genre === "partie");
   if (sessions.length === 0 && aPlusieurs.length === 0) return vide;
 

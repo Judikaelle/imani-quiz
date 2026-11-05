@@ -1,6 +1,17 @@
 import { beforeEach, describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { abonnerPlanche, connu, detacher, lirePlanche, marquerDecolle, type StickerDetache, viderPlanche } from "./planche";
+import {
+  abonnerPlanche,
+  connu,
+  detacher,
+  lirePlanche,
+  margesLibres,
+  marquerDecolle,
+  prendreLesMarges,
+  rangerLaPlanche,
+  type StickerDetache,
+  viderPlanche,
+} from "./planche";
 
 const sticker = (id: string): StickerDetache => ({
   id,
@@ -38,6 +49,16 @@ describe("la planche des stickers détachés", () => {
     assert.ok(connu("b"));
   });
 
+  it("rangée en quittant la partie, elle se vide, et ce qui en part ne revient pas", () => {
+    detacher(sticker("e"));
+    detacher(sticker("f"));
+    rangerLaPlanche();
+    assert.equal(lirePlanche().length, 0);
+    // L'écran de la partie, rouvert depuis l'Historique, repeint sa scène.
+    detacher(sticker("e"));
+    assert.equal(lirePlanche().length, 0);
+  });
+
   it("prévient la couche qui peint à chaque changement", () => {
     let appels = 0;
     const desabonner = abonnerPlanche(() => appels++);
@@ -46,5 +67,17 @@ describe("la planche des stickers détachés", () => {
     desabonner();
     detacher(sticker("d"));
     assert.equal(appels, 2);
+  });
+
+  it("rend les marges quand le dernier écran qui les tenait s'en va, et une seule fois", () => {
+    assert.ok(margesLibres());
+    const royale = prendreLesMarges();
+    const autre = prendreLesMarges();
+    royale();
+    royale();
+    // Rendre deux fois ne vaut pas pour l'autre écran, qui les tient encore.
+    assert.ok(!margesLibres());
+    autre();
+    assert.ok(margesLibres());
   });
 });

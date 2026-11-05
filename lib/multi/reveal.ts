@@ -1,3 +1,6 @@
+import type { DetailDesPoints } from "@/lib/multi/course-au-classement";
+import { DUREE_DU_PODIUM_MS } from "@/lib/multi/podium";
+import { REPLI_DU_REVEAL_MS } from "@/lib/multi/regles";
 import { rareteDe, type Rarete } from "@/lib/reveal/rarete";
 import type { Confidence } from "@/lib/quiz/confidence";
 
@@ -11,8 +14,8 @@ import type { Confidence } from "@/lib/quiz/confidence";
  * `pickFor` et `rarete.ts` tiennent déjà pour le duel.
  *
  * Trois temps par question, dans cet ordre : la foule (les tuiles), une ou
- * deux vedettes, puis le classement qui bouge — et la course, entre les deux
- * derniers, seulement quand la vitesse a départagé de peu.
+ * deux vedettes, puis le classement qui bouge — où la bataille au temps se
+ * court, dès deux bonnes réponses (lib/multi/bataille-au-temps.ts).
  */
 
 export interface ReponseVue {
@@ -34,6 +37,12 @@ export interface QuestionAuProjecteur {
   cumul: Record<string, number>;
   /** Qui a pris le point de vitesse, s'il est tombé. */
   vitesse: string | null;
+  /**
+   * Les points de chacun, terme à terme : la course au classement les fait
+   * arriver en vagues (lib/multi/course-au-classement.ts). Absent, tout arrive
+   * avec la réponse.
+   */
+  detail?: Record<string, DetailDesPoints>;
 }
 
 export interface Autocollant {
@@ -53,12 +62,7 @@ export interface Histoire {
   surEnonce: Autocollant | null;
   /** Collé sur une tuile : la mauvaise réponse qu'une majorité a suivie. */
   troupeau: { choice: string; sticker: Autocollant } | null;
-  /** Deux bonnes réponses à moins d'une seconde : la course vaut d'être montée. */
-  photoFinish: boolean;
 }
-
-/** Au-delà, la vitesse n'a rien départagé de serré : la course n'apprendrait rien. */
-export const ECART_PHOTO_FINISH_MS = 1_000;
 
 /** Les deux certitudes qui font d'une erreur un pari perdu. */
 const GROS_PARIS: Confidence[] = ["certain", "high"];
@@ -130,10 +134,7 @@ export function histoireDe(q: QuestionAuProjecteur, joueurs: string[], partis: s
     if (meilleur) ajouter(meilleur, "Joli coup", "Le meilleur score de la question");
   }
 
-  const temps = justes.map((u) => q.reponses[u]!.ms).sort((a, b) => a - b);
-  const photoFinish = temps.length >= 2 && temps[1] - temps[0] < ECART_PHOTO_FINISH_MS;
-
-  return { vedettes, surEnonce, troupeau, photoFinish };
+  return { vedettes, surEnonce, troupeau };
 }
 
 /**
@@ -226,43 +227,144 @@ export function mouvementsDe(
  *
  * Calculée, pas réglée : elle dépend du nombre de joueurs — une figure tombe
  * toutes les 140 ms — et de ce que la question raconte. Une question sans
- * vedette saute ce temps ; sans photo-finish, la course n'a pas lieu.
+ * vedette saute ce temps.
  */
+/**
+ * La forme du projecteur, selon le nombre de joueurs à la table.
+ *
+ * Il racontait toujours une foule : les figures qui tombent sur quatre tuiles,
+ * une ou deux vedettes tirées du lot, un tableau de huit lignes. Pierre, le
+ * 30 octobre 2026 : « quand on est 7-8 le format est assez adapté mais pas
+ * vraiment quand on est 5j et moins ». À deux, les tuiles restaient à moitié
+ * vides et la scène des vedettes montrait tout le monde ; le tableau tenait en
+ * deux lignes au milieu de l'écran. Quand on est peu, chacun est une vedette :
+ *
+ * - `face`, à deux : un panneau chacun, de part et d'autre des propositions,
+ *   et le score se dit en grand ;
+ * - `colonnes`, à trois ou quatre : une colonne par joueur ;
+ * - `urnes`, à cinq ou six : les propositions en colonnes où les figures
+ *   tombent en grand ;
+ * - `foule`, à sept ou huit : le projecteur d'avant, inchangé.
+ *
+ * Le classement, lui, se tient à côté des tuiles dès trois joueurs
+ * (components/multi/classement-en-direct.tsx).
+ *
+ * On compte toute la table, partis compris : leurs réponses données restent à
+ * l'écran, et la forme ne change pas en cours de partie.
+ */
+export type FormatDuProjecteur = "face" | "colonnes" | "urnes" | "foule";
+
+export function formatDuProjecteur(nombreDeJoueurs: number): FormatDuProjecteur {
+  return nombreDeJoueurs <= 2 ? "face" : nombreDeJoueurs <= 4 ? "colonnes" : nombreDeJoueurs <= 6 ? "urnes" : "foule";
+}
+
 export interface Frise {
+  /** « Dernière question », en grand, avant que les figures ne tombent — à la finale seulement. */
+  annonce: { de: number; a: number } | null;
   tuiles: number;
   verdict: number;
+  /** La scène des vedettes — seulement dans la foule. */
   vedettes: number | null;
-  course: number | null;
+  /**
+   * Ailleurs, les autocollants des vedettes se collent sur place, l'un après
+   * l'autre : sur le panneau ou la colonne de chacun dès le verdict, ou sur
+   * sa ligne du tableau dans les urnes.
+   */
+  enPlace: number | null;
   tableau: number;
-  gains: number;
+  /** La course au classement part : les points arrivent en vagues. */
+  vagues: number;
+  /** Elle est finie : chacun est à sa place. */
   reclassement: number;
   stickerDuTableau: number;
+  /** Le podium de la partie, sur la même scène — à la finale seulement (lib/multi/podium.ts). */
+  podium: number | null;
   fin: number;
 }
 
 export const CHUTE_PAR_FIGURE_MS = 140;
+/** Quand les figures commencent à tomber, depuis le départ de la question. */
+export const DEBUT_DES_TUILES_MS = 700;
+/** À la finale, plus tard : « Dernière question » s'affiche d'abord. */
+export const DEBUT_DES_TUILES_FINALE_MS = 2_600;
+export const debutDesTuiles = (finale: boolean) => (finale ? DEBUT_DES_TUILES_FINALE_MS : DEBUT_DES_TUILES_MS);
+/** L'écart entre deux autocollants de vedette collés sur place. */
+export const VEDETTE_EN_PLACE_MS = 900;
 
-export function friseDe(histoire: Histoire, nombreDeJoueurs: number): Frise {
-  const tuiles = 700;
-  const verdict = tuiles + nombreDeJoueurs * CHUTE_PAR_FIGURE_MS + 700;
+/** Le tableau s'affiche avant que la course ne parte. */
+export const AVANT_LA_COURSE_MS = 600;
+
+export function friseDe(
+  histoire: Histoire,
+  nombreDeJoueurs: number,
+  format: FormatDuProjecteur = formatDuProjecteur(nombreDeJoueurs),
+  /**
+   * Ce que dure la course au classement (`courseDe`), bataille au temps
+   * comprise : elle dépend des points de la question. Au moins 800 ms, ce que
+   * prenait le tableau pour se réordonner d'un bloc.
+   */
+  dureeDeLaCourse = 800,
+  /**
+   * Quand la bonne tuile s'allume, au bout des trappes et du face-à-face
+   * (`trappesDe`, lib/multi/trappes.ts). Sans lui, 700 ms après la dernière
+   * figure, comme avant les trappes.
+   */
+  verdictDesTrappes?: number,
+  /** La dernière question : elle s'annonce, et finit sur le podium. */
+  finale = false,
+): Frise {
+  const tuiles = debutDesTuiles(finale);
+  const verdict = verdictDesTrappes ?? tuiles + nombreDeJoueurs * CHUTE_PAR_FIGURE_MS + 700;
+  const n = histoire.vedettes.length;
   let t = verdict + 1_600;
-  const vedettes = histoire.vedettes.length > 0 ? t : null;
-  if (vedettes !== null) t += 1_600 + histoire.vedettes.length * 900;
-  const course = histoire.photoFinish ? t : null;
-  if (course !== null) t += 2_800;
+  let vedettes: number | null = null;
+  let enPlace: number | null = null;
+  if (format === "foule") {
+    if (n > 0) {
+      vedettes = t;
+      t += 1_600 + n * 900;
+    }
+  } else if (format !== "urnes" && n > 0) {
+    // Chacun est déjà à l'écran : la scène s'allonge le temps de lire ce
+    // qu'on colle sur lui, et c'est tout.
+    enPlace = verdict + 700;
+    t += n * VEDETTE_EN_PLACE_MS;
+  }
   const tableau = t;
+  const vagues = tableau + AVANT_LA_COURSE_MS;
+  const reclassement = vagues + Math.max(800, dureeDeLaCourse);
+  // Dans les urnes, les vedettes se collent sur leur ligne une fois le
+  // tableau rangé : avant, elles glisseraient avec elle.
+  if (format === "urnes" && n > 0) enPlace = reclassement + 500;
+  const stickerDuTableau = (format === "urnes" && enPlace !== null ? enPlace + n * VEDETTE_EN_PLACE_MS : reclassement) + 900;
   return {
     tuiles,
     verdict,
     vedettes,
-    course,
+    enPlace,
     tableau,
-    gains: tableau + 600,
-    reclassement: tableau + 1_400,
-    stickerDuTableau: tableau + 2_300,
-    fin: tableau + 3_200,
+    vagues,
+    reclassement,
+    stickerDuTableau,
+    podium: finale ? stickerDuTableau + 900 : null,
+    annonce: finale ? { de: 0, a: tuiles - 350 } : null,
+    fin: stickerDuTableau + 900 + (finale ? DUREE_DU_PODIUM_MS : 0),
   };
 }
 
 /** La pause après le dernier temps, avant que le meneur ne passe à la suite. */
 export const PAUSE_APRES_LA_QUESTION_MS = 2_500;
+
+/**
+ * Quand les autres que le meneur font avancer le projecteur, en millisecondes
+ * depuis le départ de la question : le filet, si le meneur ne le fait plus.
+ *
+ * C'était trente et une secondes, toujours (REPLI_DU_REVEAL_MS, plus une de
+ * marge). Une question chargée — trappes, course, bataille au temps — en dure
+ * presque autant, et le podium de la finale bien davantage : le premier écran
+ * à passer le filet la coupait à tout le monde, en pleine scène. Le filet
+ * attend donc la fin de la question, et la pause qui la suit.
+ */
+export function quandLesAutresAvancent(fin: number): number {
+  return Math.max(REPLI_DU_REVEAL_MS, fin + PAUSE_APRES_LA_QUESTION_MS) + 1_000;
+}

@@ -1,9 +1,10 @@
 "use client";
 
-import { type RefObject, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { type RefObject, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useEffetsDuJeu } from "@/components/quiz/duel-sounds";
 import { Pelable } from "@/components/stickers/pelable";
-import { abonnerPlanche, connu, lirePlanche, marquerDecolle, type StickerDetache } from "@/lib/stickers/planche";
+import { abonnerPlanche, connu, lirePlanche, margesLibres, marquerDecolle, type StickerDetache } from "@/lib/stickers/planche";
+import { paquetsDe, type PlaceEnMarge, placesDansLesMarges, representantDe } from "@/lib/stickers/marges";
 import { placeDansLaPile, VISIBLES_DANS_LA_PILE } from "@/lib/stickers/pile";
 
 const AUCUN: readonly StickerDetache[] = [];
@@ -40,29 +41,80 @@ function useLargeur(ref: RefObject<HTMLElement | null>): number {
   return largeur;
 }
 
+/** La taille de la fenêtre, suivie ; nulle tant qu'on ne l'a pas lue. */
+function useFenetre(): { largeur: number; hauteur: number } | null {
+  const [fenetre, setFenetre] = useState<{ largeur: number; hauteur: number } | null>(null);
+  useLayoutEffect(() => {
+    const lire = () => setFenetre({ largeur: window.innerWidth, hauteur: window.innerHeight });
+    lire();
+    window.addEventListener("resize", lire);
+    return () => window.removeEventListener("resize", lire);
+  }, []);
+  return fenetre;
+}
+
 /**
  * La planche, peinte : les stickers dont le support a quitté l'écran — voir
  * lib/stickers/planche.ts.
  *
- * ILS SE RANGENT EN PILE DANS LA BARRE DU HAUT, entre les boutons des coins.
- * Ils restaient à l'endroit exact où leur support les avait laissés, comme
- * sur une vitre, et se posaient donc sur l'écran suivant au petit bonheur :
- * le podium, l'en-tête du classement, la colonne des points — Pierre, le
- * 11 octobre 2026 : « les stickers cachent beaucoup trop d'information, il
- * faudrait qu'ils restent mais à un endroit qui ne cache rien ». Ils
- * restent : le dernier détaché en haut de la pile, les précédents dessous,
- * jusqu'à ce qu'on les décolle un à un.
+ * ILS SE RANGENT DANS LES MARGES, de part et d'autre de la colonne du jeu
+ * (lib/stickers/marges.ts) : la pile du milieu de la barre les ramenait à
+ * 34 px de haut, en tas au-dessus de la question — Pierre, le 28 octobre 2026,
+ * les voulait « sur les espaces libres sur les côtés ». Les mêmes s'y posent
+ * en paquet, à une seule place (`paquetsDe`, 30 octobre 2026) : celui du
+ * dessus se décolle, et découvre le suivant. La pile ne reprend que là où les
+ * marges manquent : une fenêtre trop
+ * étroite, ou un écran qui les occupe — la royale et ses colonnes de figures
+ * (`prendreLesMarges`).
+ *
+ * Ni l'une ni l'autre ne les laisse où leur support les avait quittés. Ils y
+ * restaient, comme sur une vitre, et se posaient donc sur l'écran suivant au
+ * petit bonheur : le podium, l'en-tête du classement, la colonne des points —
+ * Pierre, le 11 octobre 2026 : « les stickers cachent beaucoup trop
+ * d'information, il faudrait qu'ils restent mais à un endroit qui ne cache
+ * rien ». Dans la pile, le dernier détaché est dessus, les précédents
+ * dessous, et seul celui du dessus se décolle.
  *
  * La bande que la pile occupe est celle que la barre système laisse libre
  * entre ses deux coins : elle la mesure et la publie (`--barre-gauche`,
  * `--barre-droite`, components/ui/system-bar.tsx).
  *
  * Montée à la racine : elle survit à la navigation. La couche laisse passer
- * le pointeur ; seul le sticker du dessus le prend.
+ * le pointeur ; seuls les stickers le prennent.
  */
 export function PlancheDeStickers() {
   const stickers = useSyncExternalStore(abonnerPlanche, lirePlanche, () => AUCUN);
+  const libres = useSyncExternalStore(abonnerPlanche, margesLibres, () => true);
+  const fenetre = useFenetre();
   const playFx = useEffetsDuJeu();
+  const paquets = useMemo(() => paquetsDe(stickers), [stickers]);
+  const places = libres && fenetre ? placesDansLesMarges(paquets.map(representantDe), fenetre) : null;
+  if (places) {
+    return (
+      <div className="pointer-events-none fixed inset-0 z-40" data-planche="" data-marges="">
+        {paquets.flatMap((paquet, i) => {
+          const place = places[i];
+          if (!place) return [];
+          // Le dessus et deux en dessous : au-delà, le compte suffit.
+          const visibles = paquet.membres.slice(-VISIBLES_DANS_UN_PAQUET);
+          return visibles.map((s, j) => (
+            <EnMarge
+              key={s.id}
+              sticker={s}
+              place={place}
+              profondeur={visibles.length - 1 - j}
+              nombre={paquet.membres.length}
+              onDecolle={() => playFx("tear")}
+            />
+          ));
+        })}
+      </div>
+    );
+  }
+  return <Pile stickers={stickers} onDecolle={() => playFx("tear")} />;
+}
+
+function Pile({ stickers, onDecolle }: { stickers: readonly StickerDetache[]; onDecolle: () => void }) {
   const pile = useRef<HTMLDivElement>(null);
   const largeur = useLargeur(pile);
   const visibles = stickers.slice(-VISIBLES_DANS_LA_PILE);
@@ -82,7 +134,7 @@ export function PlancheDeStickers() {
           profondeur={visibles.length - 1 - i}
           largeurDeLaPile={largeur}
           pile={pile}
-          onDecolle={() => playFx("tear")}
+          onDecolle={onDecolle}
         />
       ))}
       {dessus && stickers.length > 1 && (
@@ -94,6 +146,90 @@ export function PlancheDeStickers() {
         >
           {stickers.length}
         </span>
+      )}
+    </div>
+  );
+}
+
+/** Un paquet en montre trois : celui du dessus, et deux qui dépassent dessous. */
+const VISIBLES_DANS_UN_PAQUET = 3;
+
+/**
+ * Un sticker dans sa marge. Il y vole depuis l'endroit où il s'est détaché,
+ * puis glisse à sa place quand les autres bougent — un plus récent qui arrive
+ * ne déplace rien, un plus ancien décollé fait remonter ceux d'en dessous.
+ *
+ * Dans un paquet, ceux d'en dessous dépassent vers le bord de l'écran — de
+ * l'autre côté, ils mordraient sur la colonne — et seul celui du dessus se
+ * décolle ; il porte le compte du paquet.
+ */
+function EnMarge({
+  sticker,
+  place,
+  profondeur,
+  nombre,
+  onDecolle,
+}: {
+  sticker: StickerDetache;
+  place: PlaceEnMarge;
+  profondeur: number;
+  nombre: number;
+  onDecolle: () => void;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const versLeBord = (place.cote === "gauche" ? -5 : 5) * profondeur;
+  const transform = `translate(-50%, -50%) translate(${versLeBord}px, ${-4 * profondeur}px) rotate(${place.rotation + (place.cote === "gauche" ? -3 : 3) * profondeur}deg) scale(${place.echelle})`;
+
+  const depart = useRef(sticker.centre);
+  const arrivee = useRef({ x: place.x, y: place.y, transform });
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const { x, y, transform: fin } = arrivee.current;
+    const dx = depart.current.x - x;
+    const dy = depart.current.y - y;
+    el.animate([{ transform: `translate(-50%, -50%) translate(${dx}px, ${dy}px)` }, { transform: fin }], {
+      duration: 650,
+      easing: "cubic-bezier(0.3, 1.1, 0.5, 1)",
+    });
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      className="absolute transition-[left,top,transform] duration-300"
+      style={{ left: place.x, top: place.y, width: sticker.largeur, height: sticker.hauteur, transform, zIndex: VISIBLES_DANS_UN_PAQUET - profondeur }}
+      data-en-marge={place.cote}
+      data-dans-le-paquet={profondeur}
+    >
+      {profondeur === 0 ? (
+        <>
+          <Pelable
+            libelle={nombre > 1 ? `${sticker.libelle}, ${nombre} exemplaires` : sticker.libelle}
+            dos={sticker.dos}
+            className="block h-full w-full"
+            onDecolle={onDecolle}
+            onParti={() => marquerDecolle(sticker.id)}
+          >
+            {sticker.rendu}
+          </Pelable>
+          {nombre > 1 && (
+            <span
+              aria-hidden="true"
+              // Au-dessus du coin, et non dessus : grossi pour rester lisible
+              // sur un sticker réduit, il cachait la fin des titres longs.
+              className="pointer-events-none absolute -right-4 -top-7 grid min-w-9 place-items-center rounded-full border-[3px] px-1.5 py-0.5 font-mono text-base font-black"
+              style={{ background: "var(--candy-ink)", borderColor: "#ffffff", color: "#ffffff", transform: `scale(${Math.min(1.8, 1 / place.echelle)})` }}
+              data-paquet-compte={nombre}
+            >
+              ×{nombre}
+            </span>
+          )}
+        </>
+      ) : (
+        <div className="h-full w-full" aria-hidden="true">
+          {sticker.rendu}
+        </div>
       )}
     </div>
   );

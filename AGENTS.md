@@ -267,6 +267,20 @@ travailleurs : la suite entière tient en cinq minutes et demie, contre treize
 niveaux (argument Chromium, préférence Firefox en **chaîne**, réglage de
 l'application) : aucun ne suffit seul.
 
+**Hors de la porte, un serveur déjà levé n'est réutilisé que s'il vient de
+cette copie de travail.** Le port 3210 est celui de toutes les copies de la
+machine — la principale et chaque worktree —, et Playwright réutilisait le
+premier serveur venu. Le 1er novembre 2026, des parcours lancés dans un
+worktree ont ainsi joué en silence le code de la copie principale, puis perdu
+la connexion en pleine partie quand son exécution s'est arrêtée. Le serveur
+dit maintenant d'où il vient, et la préparation des parcours refuse un autre
+serveur, ou un serveur qui ne sait pas le dire, en donnant la commande qui
+trouve son processus
+([`lib/depot/serveur-des-parcours.ts`](lib/depot/serveur-des-parcours.ts)).
+Ce refus veut dire, le plus souvent, qu'une autre copie joue ses parcours en
+ce moment : attendre qu'elle finisse. On n'arrête qu'un serveur oublié,
+qu'aucune exécution n'utilise plus — jamais celui d'une session au travail.
+
 Ils tournent désormais à chaque poussée, dans le hook. Pendant qu'on travaille,
 en viser une part reste la bonne façon de s'en servir —
 `npm run e2e -- e2e/multijoueur.spec.ts --project=chromium` — pour avoir l'échec tout
