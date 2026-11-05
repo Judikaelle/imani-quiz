@@ -6,7 +6,7 @@ import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { BoutonSignaler } from "@/components/signalement/bouton-signaler";
 import { TimeAnnouncer } from "@/components/quiz/time-announcer";
 import type { PlayableQuestion } from "@/lib/duel/etat";
-import { chiffreDuDecompte, depuisDebutDeLecture, lectureDe } from "@/lib/duel/lecture";
+import { caracteresTapes, chiffreDuDecompte, depuisDebutDeLecture, lectureDe } from "@/lib/duel/lecture";
 import { etatDuTour } from "@/lib/duel/tour";
 import { rapporterErreur } from "@/lib/erreurs/rapport";
 import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
@@ -63,6 +63,7 @@ export function TourDeQuestion({
   horsJeu = false,
   signalement,
   surOrdreDesChoix,
+  sansAnnonce = false,
 }: {
   question: PlayableQuestion | null;
   mode: "qcm" | "libre";
@@ -142,6 +143,13 @@ export function TourDeQuestion({
    * le joueur a encore en tête, et le mélange est propre à chaque appareil.
    */
   surOrdreDesChoix?: (questionId: string, ordre: string[]) => void;
+  /**
+   * Rien sous l'énoncé pendant sa lecture. Le Multijoueur y avait un
+   * présentateur, une figure qui annonçait la question dans une bulle (0.64.0) ;
+   * Pierre le trouvait trop distrayant, et l'a fait retirer sans rien mettre à
+   * sa place (30 octobre 2026). La royale garde sa ligne.
+   */
+  sansAnnonce?: boolean;
 }) {
   const answeringRef = useRef(false);
   /**
@@ -313,7 +321,12 @@ export function TourDeQuestion({
   const couches = couchesDeSaignee(choixDeSaignee, false);
   const saigneeVisible = !sansCertitude && timeUp && !engage ? etatDeSaignee(elapsedMs - timerSeconds * 1000) : null;
 
-   return (
+  // L'énoncé s'écrit pendant la lecture, comme au projecteur, et reste
+  // entier ensuite : le chrono n'a pas à courir sur une phrase incomplète.
+  const enonce = question?.question ?? "";
+  const tapes = phase === "reponse" ? enonce.length : caracteresTapes(enonce, depuisDebutDeLecture(elapsedMs, lectureMs));
+
+  return (
     <div
       /*
        * Assez de marge haute pour passer sous la barre système, qui est fixe
@@ -338,7 +351,7 @@ export function TourDeQuestion({
       {/* Le décompte, par-dessus tout : la partie ne commence plus sur un
           changement d'écran mais sur un départ annoncé. */}
       {countdown > 0 && (
-        <div className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center">
+        <div data-decompte="" className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center">
           <span
             key={countdown}
             className="ui-arrivee candy-word text-[10rem] leading-none"
@@ -353,58 +366,70 @@ export function TourDeQuestion({
         reponseMs: mine?.atMs ?? null,
         certitudeMs: stake && stake.questionId === question?.id ? stake.atMs : null,
       })}
-      <div className="mb-4 flex items-center justify-between gap-4 text-sm text-muted-foreground">
-        <span className="flex items-center gap-2.5">
-          <span>
-            {totalQuestions !== undefined && <>/{totalQuestions}</>}
-          </span>
-          {/* Le drapeau, un clic et rien à écrire : la raison se donne à la
-              fin de la partie, quand plus rien ne presse. */}
-          {signalement && question && phase !== "decompte" && (
-            <BoutonSignaler questionId={question.id} mode={signalement.mode} partieId={signalement.partieId} />
-          )}
-        </span>
-        {/* Ni score, ni juste ou faux : tout est gardé pour la fin. On
-            montre seulement où en sont les autres — sauf pendant la saignée,
-            où le compteur prend leur place : c'est lui qu'on regarde. */}
-        {saigneeVisible && couches.badge ? <BadgeDeSaignee etat={saigneeVisible} /> : statut}
-      </div>
-      {/* No figure: a countdown in seconds turns the question into a maths
-          problem you also have to read. The bar alone says how much is
-          left, and turns red when it stops being comfortable. */}
-      {saigneeVisible && couches.vignette && <VignetteDeSaignee etat={saigneeVisible} />}
-      {/* Un parent `relative` : la barre qui saigne pose son sang par-dessus,
-          et sa goutte déborde dessous. */}
-      <div className="relative mb-4">
-        <div
-          role="progressbar"
-          aria-label="Temps restant"
-          data-fige={engage ? "" : undefined}
-          aria-valuemin={0}
-          aria-valuemax={timerSeconds}
-          aria-valuenow={secondesRestantes}
-          aria-valuetext={`${secondesRestantes} seconde${secondesRestantes > 1 ? "s" : ""}`}
-          className="h-4 w-full overflow-hidden rounded-full border-[3px] border-foreground/15"
-          style={{ background: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
-        >
-          <div
-            className={`h-full rounded-full transition-all duration-200 ease-linear ${running < 0.25 && !engage ? "duel-pulse" : ""}`}
-            style={{
-              // Une fois la certitude posée, la barre se fige pleine et verte :
-              // le chrono ne court plus pour ce joueur, et une barre qui
-              // continue de descendre lui ferait croire le contraire.
-              width: `${(engage ? 1 : running) * 100}%`,
-              background: engage
-                ? "var(--candy-win)"
-                : running < 0.25
-                  ? "var(--candy-lose)"
-                  : "var(--candy-p1)",
-              opacity: engage ? 0.45 : 1,
-            }}
-          />
-        </div>
-        {saigneeVisible && couches.barre && <SangDeLaBarre etat={saigneeVisible} />}
-      </div>
+      {/*
+       * L'en-tête et la barre arrivent avec la question, pas avant : pendant
+       * le « 3, 2, 1 », ils attendaient seuls à l'écran, la barre pleine et
+       * les joueurs alignés, sur une question qui n'existait pas encore —
+       * Pierre, le 31 octobre 2026. Une fois là, ils restent d'une question
+       * à l'autre.
+       */}
+      {phase !== "decompte" && (
+        <>
+          <div className="ui-arrivee mb-4 flex items-center justify-between gap-4 text-sm text-muted-foreground">
+            <span className="flex items-center gap-2.5">
+              <span>
+                Question {currentIndex + 1}
+                {totalQuestions !== undefined && <>/{totalQuestions}</>}
+              </span>
+              {/* Le drapeau, un clic et rien à écrire : la raison se donne à la
+                  fin de la partie, quand plus rien ne presse. */}
+              {signalement && question && (
+                <BoutonSignaler questionId={question.id} mode={signalement.mode} partieId={signalement.partieId} />
+              )}
+            </span>
+            {/* Ni score, ni juste ou faux : tout est gardé pour la fin. On
+                montre seulement où en sont les autres — sauf pendant la saignée,
+                où le compteur prend leur place : c'est lui qu'on regarde. */}
+            {saigneeVisible && couches.badge ? <BadgeDeSaignee etat={saigneeVisible} /> : statut}
+          </div>
+          {/* No figure: a countdown in seconds turns the question into a maths
+              problem you also have to read. The bar alone says how much is
+              left, and turns red when it stops being comfortable. */}
+          {saigneeVisible && couches.vignette && <VignetteDeSaignee etat={saigneeVisible} />}
+          {/* Un parent `relative` : la barre qui saigne pose son sang par-dessus,
+              et sa goutte déborde dessous. */}
+          <div className="ui-arrivee relative mb-4">
+            <div
+              role="progressbar"
+              aria-label="Temps restant"
+              data-fige={engage ? "" : undefined}
+              aria-valuemin={0}
+              aria-valuemax={timerSeconds}
+              aria-valuenow={secondesRestantes}
+              aria-valuetext={`${secondesRestantes} seconde${secondesRestantes > 1 ? "s" : ""}`}
+              className="h-4 w-full overflow-hidden rounded-full border-[3px] border-foreground/15"
+              style={{ background: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
+            >
+              <div
+                className={`h-full rounded-full transition-all duration-200 ease-linear ${running < 0.25 && !engage ? "duel-pulse" : ""}`}
+                style={{
+                  // Une fois la certitude posée, la barre se fige pleine et verte :
+                  // le chrono ne court plus pour ce joueur, et une barre qui
+                  // continue de descendre lui ferait croire le contraire.
+                  width: `${(engage ? 1 : running) * 100}%`,
+                  background: engage
+                    ? "var(--candy-win)"
+                    : running < 0.25
+                      ? "var(--candy-lose)"
+                      : "var(--candy-p1)",
+                  opacity: engage ? 0.45 : 1,
+                }}
+              />
+            </div>
+            {saigneeVisible && couches.barre && <SangDeLaBarre etat={saigneeVisible} />}
+          </div>
+        </>
+      )}
       {question && phase !== "decompte" && (
         <div key={question.id} className="duel-rise">
           {/* La question dans sa propre carte, comme au reveal : c'est le
@@ -436,7 +461,13 @@ export function TourDeQuestion({
               phase de réponse et non simplement grisées : les voir pendant
               la lecture, c'est déjà commencer à choisir, et l'énoncé
               n'aurait plus l'écran pour lui. */}
-           {phase === "reponse" && mode === "libre" ? (
+          {phase !== "reponse" ? (
+            sansAnnonce ? null : (
+              <p className="py-6 text-center text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
+                {tapes < enonce.length ? "Lecture de la question…" : "Les réponses arrivent…"}
+              </p>
+            )
+          ) : mode === "libre" ? (
             <div className="mb-4 flex gap-2">
               <input
                 value={freeText}
@@ -477,6 +508,13 @@ export function TourDeQuestion({
                   // curseur resterait sur une réponse déjà donnée alors que
                   // c'est la certitude qui fait avancer le duel.
                   data-gamepad-default={i === 0 && !myAnswered ? "" : undefined}
+                  // Le choix se dit autrement qu'en couleur. Rien d'autre ne
+                  // le disait : en royale, choisir ne ferme rien — les
+                  // propositions restent ouvertes jusqu'à l'échéance —, et qui
+                  // joue avec un lecteur d'écran n'avait pas de quoi savoir
+                  // quelle réponse venait de partir. Le parcours au clavier de
+                  // la royale s'en sert pour savoir qu'Entrée a répondu.
+                  aria-pressed={choice === myPick}
                   className={`ui-arrivee candy-btn block w-full break-words px-6 py-5 text-left disabled:cursor-default ${tailleDeProposition(
                     choice,
                   )} ${
@@ -516,21 +554,26 @@ export function TourDeQuestion({
               laissait jusqu'à une seconde de vide entre le clic sur une
               proposition et l'apparition de la certitude — un temps mort
               pile au moment où le jeu demande d'agir vite. */}
-              {!sansCertitude && (myPick !== null || myAnswered) && (
+          {!sansCertitude && (myPick !== null || myAnswered) && (
             <div className="ui-arrivee candy-panel mb-4 p-4">
+              <p className="mb-1 text-sm font-medium">
+                {engage ? "Certitude enregistrée." : timeUp ? "Le temps imparti est passé." : "Tu peux encore changer d'avis."}
+              </p>
               {/* Le chrono ne s'arrête pas à la réponse : il court jusqu'à
                   l'engagement, et ce qui dépasse se paie. Le dire ici, et
                   chiffrer la perte pendant qu'elle court — une saignée
                   silencieuse ne se découvrirait qu'au projecteur, trop tard
                   pour en faire quoi que ce soit. */}
-              {!engage && timeUp && (
-                <p
-                  className="mb-3 text-xs font-black"
-                  style={{ color: "var(--candy-lose)" }}
-                >
-                  {`Chaque seconde coûte maintenant : −${saigneeEnCours} pt${saigneeEnCours > 1 ? "s" : ""} pour l'instant.`}
-                </p>
-              )}
+              <p
+                className={`mb-3 text-xs ${!engage && timeUp ? "font-black" : "text-muted-foreground"}`}
+                style={!engage && timeUp ? { color: "var(--candy-lose)" } : undefined}
+              >
+                {engage
+                  ? attente
+                  : timeUp
+                    ? `Chaque seconde coûte maintenant : −${saigneeEnCours} pt${saigneeEnCours > 1 ? "s" : ""} pour l'instant.`
+                    : "Quelle confiance donnes-tu à ta réponse ? C’est ce choix qui la valide, et le chrono court jusque-là."}
+              </p>
               {/* Big targets: this is the one click that commits the answer
                   and moves the duel on, and it's made under the pressure of
                   the other player waiting. */}

@@ -103,8 +103,7 @@ test("la croix descend dans le menu et A ouvre l'écran choisi", async ({ page }
 });
 
 test("une partie se joue entièrement à la manette", async ({ page }) => {
-  // Le chemin complet : le menu, l'écran de configuration, le salon, une
-  // question et sa certitude. Chaque écran doit poser le curseur quelque part
+  // Le chemin complet : le menu, le salon, une question et sa certitude. Chaque écran doit poser le curseur quelque part
   // d'utile — sans quoi la première pression sur A ne fait rien, et la manette
   // a l'air cassée.
   //
@@ -131,24 +130,21 @@ test("une partie se joue entièrement à la manette", async ({ page }) => {
   // L'écran Jouer pose lui aussi son curseur, sur le premier mode.
   await expect(page.locator('a[href="/multi"]')).toBeFocused();
   await presser(page, A);
-  await page.waitForURL("/multi", { timeout: 30_000 });
+  // Multijoueur ouvre d'emblée un salon : la configuration s'y est fondue le
+  // 30 octobre 2026.
+  await page.waitForURL(/\/multi\/[0-9a-f-]{36}$/, { timeout: 30_000 });
+  await expect(page.getByRole("heading", { name: /Salon/ })).toBeVisible({ timeout: 30_000 });
 
-  // L'écran de configuration pose le curseur sur le geste qu'on vient faire,
-  // et non sur son premier réglage. C'EST ICI QUE ÇA SE JOUE DEPUIS QUE L'AXE
-  // « Format » ouvre l'écran : quatre cartes avant la porte, et `principal`
-  // doit rester ce qui porte `data-gamepad-default`.
-  await expect(page.getByRole("button", { name: /Lancer la partie/ })).toBeFocused();
+  // Seul, le départ est désactivé : le curseur se pose quand même dans le
+  // salon, au lieu de rester sur la page d'avant ou de se perdre.
+  await expect.poll(() => page.evaluate(() => document.activeElement !== document.body && document.activeElement !== null)).toBe(true);
 
   // Les bots s'asseyent à la souris : ce parcours vérifie où la manette pose
   // son curseur et ce que A déclenche, pas la conduite d'un réglage à crans —
   // que « les options du menu de pause » couvrent déjà.
   await cran(page, "Bots à la table", "3").click();
+  await expect(page.getByText("4/8 joueurs")).toBeVisible({ timeout: 20_000 });
   await page.getByRole("button", { name: "Lancer la partie" }).focus();
-  await presser(page, A);
-  await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
-
-  // Le salon pose le curseur sur le départ, et non sur « Ajouter un bot ».
-  await expect(page.getByRole("button", { name: "Lancer la partie" })).toBeFocused();
   await presser(page, A);
 
   // En jeu : la première proposition, puis la certitude — le curseur passe de
@@ -299,6 +295,10 @@ test("l'atelier des figures se pilote à la manette : LB et RB, Y, Start qui gar
 
   await presser(page, RB);
   await expect(atelier.getByRole("tab", { name: "Yeux" })).toHaveAttribute("aria-selected", "true");
+  // Le premier bouton pressé allume le mode manette, et l'atelier montre ses
+  // touches : Start pour garder, et plus Échap.
+  await expect(atelier.getByText("Start", { exact: true })).toBeVisible();
+  await expect(atelier.getByText("Échap", { exact: true })).toBeHidden();
   await presser(page, LB);
   await presser(page, LB);
   await expect(atelier.getByRole("tab", { name: "Couleur" })).toHaveAttribute("aria-selected", "true");
@@ -310,9 +310,22 @@ test("l'atelier des figures se pilote à la manette : LB et RB, Y, Start qui gar
   await presser(page, START);
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
-  // B annule.
+  // B annule — sans rien changer, tout de suite.
   await page.getByRole("button", { name: "Ta figure : ouvrir l'atelier" }).click();
   await expect(atelier).toBeVisible();
   await presser(page, B);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // Une figure changée : B demande confirmation, B y revient, et Start garde.
+  await page.getByRole("button", { name: "Ta figure : ouvrir l'atelier" }).click();
+  await expect(atelier).toBeVisible();
+  await presser(page, Y);
+  await presser(page, B);
+  const confirmation = page.getByRole("alertdialog");
+  await expect(confirmation).toBeVisible();
+  await presser(page, B);
+  await expect(confirmation).toHaveCount(0);
+  await expect(atelier).toBeVisible();
+  await presser(page, START);
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });

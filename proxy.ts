@@ -37,6 +37,10 @@ export const config = {
     // recevait du HTML à la place d'une image et n'affichait rien — en
     // particulier sur l'écran de connexion, où il n'y a par définition pas
     // encore de session.
-    "/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png).*)",
+    //
+    // La route qui dit de quelle copie de travail vient le serveur des
+    // parcours aussi : ils la consultent avant d'ouvrir une session, et elle
+    // est muette hors d'eux (app/api/parcours/copie/route.ts).
+    "/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|api/parcours/copie).*)",
   ],
 };

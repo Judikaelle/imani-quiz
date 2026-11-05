@@ -25,6 +25,19 @@ export const CONTENU_ID = "contenu";
 
 const ACCUEIL: Destination = { href: "/", label: "Menu" };
 const JOUER: Destination = { href: "/jouer", label: "Jouer" };
+const HISTORIQUE: Destination = { href: "/historique", label: "Historique" };
+
+/**
+ * L'Historique ouvre une partie jouée en le disant dans l'adresse
+ * (`?depuis=historique`) : le retour y ramène alors, au lieu de Jouer.
+ *
+ * Pierre, le 1er novembre 2026 : on ouvrait le résultat d'une partie depuis
+ * l'Historique, et le retour menait au choix du mode. Le parent d'une salle
+ * est Jouer — c'est juste pour qui vient de finir une partie, et faux pour qui
+ * relit les siennes. L'adresse le porte, plutôt qu'une mémoire de navigation :
+ * une page rechargée sait encore d'où elle vient.
+ */
+export const depuisLHistorique = (lien: string) => `${lien}${lien.includes("?") ? "&" : "?"}depuis=historique`;
 
 /** Les écrans que porte /jouer, et qui y retournent plutôt qu'au menu. */
 const ECRANS_JEU = new Set(["/multi", "/royale", "/solo"]);
@@ -58,15 +71,18 @@ export const estSeanceSolo = (pathname: string) => /^\/solo\/[^/]+$/.test(pathna
 /**
  * Le parent d'un chemin, ou null si l'on est déjà à la racine.
  *
- * Les identifiants de partie sont reconnus par leur forme plutôt qu'énumérés :
- * la salle d'une partie remonte vers l'écran qui l'a créée, pas vers le menu.
+ * Les identifiants de partie sont reconnus par leur forme plutôt qu'énumérés.
+ * Une salle remonte à Jouer : elle remontait vers l'écran qui l'avait créée,
+ * mais depuis que la configuration s'est fondue dans le salon (30 octobre
+ * 2026), /multi et /royale OUVRENT un salon — y revenir en aurait ouvert un
+ * autre.
  */
-export function parentOf(pathname: string): Destination | null {
+export function parentOf(pathname: string, depuis: string | null = null): Destination | null {
   if (pathname === "/" || pathname.startsWith("/login")) return null;
-  if (estSalleMatchMulti(pathname)) return { href: "/multi/match", label: "Playoffs à plusieurs" };
-  if (estSalleMulti(pathname)) return { href: "/multi", label: "Multijoueur" };
-  if (pathname === "/multi/match") return { href: "/multi", label: "Multijoueur" };
-  if (estSalleRoyale(pathname)) return { href: "/royale", label: "Battle Royale" };
+  if (depuis === "historique" && (estSalleMatchMulti(pathname) || estSalleMulti(pathname) || estSalleRoyale(pathname) || pathname.startsWith("/solo/"))) {
+    return HISTORIQUE;
+  }
+  if (estSalleMatchMulti(pathname) || estSalleMulti(pathname) || estSalleRoyale(pathname) || pathname === "/multi/match") return JOUER;
   if (pathname.startsWith("/solo/")) return { href: "/solo", label: "Entraînement" };
   // Les trois modes vivent sous Jouer : y revenir rend le choix qu'on vient
   // de faire, et non le menu d'où l'on était parti deux écrans plus tôt.
@@ -103,8 +119,10 @@ const TITRES: Record<string, string> = {
   "/multi": "Multijoueur",
   "/multi/match": "Playoffs à plusieurs",
   "/royale": "Battle Royale",
-  "/statistiques": "Statistiques",
-  "/erreurs": "Mes erreurs",
+  "/historique": "Historique",
+  "/historique/statistiques": "Statistiques",
+  "/historique/questions": "Questions",
+  "/historique/album": "Album",
   "/solo": "Entraînement",
   "/options": "Options",
   "/nouveautes": "Nouveautés",
@@ -173,11 +191,11 @@ export interface BoutonsNav {
  * visible, et celle-ci demande confirmation. Rendre null quand il n'y a rien à
  * montrer évite une barre vide sur l'accueil et la connexion.
  */
-export function boutonsDeNavigation(pathname: string, partieEnCours: boolean): BoutonsNav | null {
+export function boutonsDeNavigation(pathname: string, partieEnCours: boolean, depuis: string | null = null): BoutonsNav | null {
   // La connexion garde ses coins vides : on n'y est pas encore chez soi, et
   // le menu y renverrait vers un écran qu'on n'a pas le droit de voir.
   if (pathname.startsWith("/login")) return null;
-  const parent = parentOf(pathname);
+  const parent = parentOf(pathname, depuis);
   return {
     // Le menu sur tous les écrans, y compris le menu lui-même. Un coin qui se
     // vide d'un écran à l'autre se cherche à chaque fois ; un repère qui ne

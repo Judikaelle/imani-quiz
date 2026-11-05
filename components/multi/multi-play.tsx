@@ -1,20 +1,26 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { enregistrerMesStatsAction } from "@/app/actions";
 import {
-  ajouterBotAction,
   avancerRevealAction,
+  changerDeFormatAction,
   choisirAvatarMultiAction,
   lancerPartieAction,
   miserMultiAction,
   modifierReglagesAction,
+  reglerLesBotsAction,
   repondreMultiAction,
   retirerBotAction,
 } from "@/app/multi/actions";
 import { RevealMulti } from "@/components/multi/reveal-multi";
+import { BandeauDeLAlbum } from "@/components/album/bandeau-de-l-album";
 import { SalonDePartie } from "@/components/multi/salon-de-partie";
+import { tuileDesBots, tuileDuFormat, tuileDuTemps } from "@/components/multi/tuiles-du-salon";
+import { COULEURS_DES_MODES } from "@/components/quiz/portes-de-jeu";
+import { MatieresPicker } from "@/components/quiz/matieres-picker";
 import { useEnvoyer } from "@/components/multi/use-envoyer";
 import { useEffetsDuJeu } from "@/components/quiz/duel-sounds";
 import { MusiqueDuDuel } from "@/components/quiz/musique-du-duel";
@@ -30,11 +36,19 @@ import { useFinDeChargement } from "@/components/ui/attente";
 import { FigureDuJoueur } from "@/components/figure/figure";
 import { playerName } from "@/lib/duel/display";
 import type { EtatDePartie, JoueurVu } from "@/lib/multi/etat";
-import { reglagesDePartieRapide } from "@/lib/multi/reglages-du-salon";
+import { estBot } from "@/lib/multi/bots";
+import { garderReglagesDuMultijoueur } from "@/lib/multi/derniers-reglages";
+import { CRANS } from "@/lib/multi/reglages-du-salon";
+import { libelleDesMatieres } from "@/lib/quiz/matieres";
+import type { ThemeWithCount } from "@/lib/quiz/queries";
 import { MULTI_MAX_JOUEURS } from "@/lib/multi/regles";
 import { setPartieEnCours, statutEnJeu } from "@/lib/nav/partie";
 import { consequenceDuDepart } from "@/lib/multi/regles";
 import { NAV_BACK } from "@/lib/nav/transition";
+import { noterOrdreVu } from "@/lib/multi/ordre-des-tuiles";
+import { lectureDeLaQuestion } from "@/lib/multi/fin-de-partie";
+import { AstuceEnValeur } from "@/components/quiz/astuce-en-valeur";
+import { ExplicationSourcee } from "@/components/quiz/explication-sourcee";
 import type { Confidence } from "@/lib/quiz/confidence";
 import { useSondage } from "@/lib/reseau/sondage";
 
@@ -54,9 +68,12 @@ export function MultiPlay({
   abandonAction,
   onRevealDone,
   lienNouvellePartie = "/multi",
+  themes = [],
 }: {
   partieId: string;
   username: string;
+  /** Les matières qu'on peut choisir au salon ; vide pour une démonstration, et pour une manche de Playoffs. */
+  themes?: ThemeWithCount[];
   /** Affiché juste sous le titre du classement — les Playoffs y montrent l'issue de la manche. */
   resultsBadge?: ReactNode;
   /** Remplace le lien « Nouvelle partie » par défaut — les Playoffs y mènent à la manche suivante. */
@@ -69,6 +86,9 @@ export function MultiPlay({
   lienNouvellePartie?: string;
 }) {
   const [etat, setEtat] = useState<EtatDePartie | null>(null);
+  const router = useRouter();
+  /** Un refus du salon à dire — un format qui ne peut plus changer. */
+  const [refusDuSalon, setRefusDuSalon] = useState<string | null>(null);
   /** Le projecteur quitté pour soi seul : les autres le regardent encore. */
   const [projecteurQuitte, setProjecteurQuitte] = useState(false);
   const statsEnvoyeesRef = useRef(false);
@@ -192,17 +212,67 @@ export function MultiPlay({
   }
 
   if (etat.status === "waiting") {
+    const nomDe = (slug: string) => themes.find((t) => t.slug === slug)?.name;
     return enveloppe(
       <SalonDePartie
-        titre="Salon"
-        teinte="var(--candy-gold)"
-        puces={[`${etat.totalQuestions} questions`, `${etat.timerSeconds} s par question`, `${etat.joueurs.length}/${MULTI_MAX_JOUEURS} joueurs`]}
+        surtitre="Salon"
+        titre="Partie rapide"
+        accroche="De deux à huit, les mêmes questions en même temps."
+        teinte={COULEURS_DES_MODES.multi.teinte}
+        tuiles={[
+          tuileDuFormat("rapide", async (f) => {
+            if (f === "rapide") return;
+            garderReglagesDuMultijoueur({ format: Number(f) });
+            setRefusDuSalon(null);
+            const change = await changerDeFormatAction({ genre: "partie", id: partieId }, Number(f));
+            if ("refus" in change) setRefusDuSalon(change.refus);
+            else router.replace(change.ou);
+          }),
+          {
+            cle: "questions",
+            nom: "Questions",
+            etiquette: "Questions",
+            options: CRANS.questions,
+            valeur: etat.totalQuestions,
+            note: "dans la partie",
+            regler: (v) => {
+              garderReglagesDuMultijoueur({ questions: Number(v) });
+              return modifierReglagesAction(partieId, { count: Number(v) }).then(poll);
+            },
+          },
+          tuileDuTemps(etat.timerSeconds, (v) => {
+            garderReglagesDuMultijoueur({ temps: v });
+            return modifierReglagesAction(partieId, { timerSeconds: v }).then(poll);
+          }),
+          tuileDesBots("multi", etat.joueurs.filter((j) => estBot(j.username)).length, (v) => {
+            garderReglagesDuMultijoueur({ bots: v });
+            return reglerLesBotsAction(partieId, v).then(poll);
+          }),
+        ]}
+        matieres={
+          themes.length > 0
+            ? {
+                resume: libelleDesMatieres(etat.theme, nomDe),
+                editeur: (
+                  <MatieresPicker
+                    themes={themes}
+                    value={etat.theme}
+                    etiquette="Matières"
+                    onChange={(theme) => {
+                      garderReglagesDuMultijoueur({ theme });
+                      void modifierReglagesAction(partieId, { theme }).then(poll);
+                    }}
+                  />
+                ),
+              }
+            : undefined
+        }
+        erreur={refusDuSalon}
         joueurs={etat.joueurs}
         hostUsername={etat.hostUsername}
         username={username}
         code={etat.code}
         plafond={MULTI_MAX_JOUEURS}
-        ajouterBot={() => envoyer(ajouterBotAction(partieId), "ajouter un bot")}
         retirerBot={(bot) => envoyer(retirerBotAction(partieId, bot), "retirer un bot")}
         choisirFigure={(id) => envoyer(choisirAvatarMultiAction(partieId, id), "choisir sa figure")}
         playFx={playFx}
@@ -211,12 +281,6 @@ export function MultiPlay({
           quoi: "la partie",
           teinte: "victoire",
           onLancer: () => envoyer(lancerPartieAction(partieId), "lancer la partie"),
-        }}
-        reglages={{
-          champs: reglagesDePartieRapide({ questions: etat.totalQuestions, temps: etat.timerSeconds }),
-          // Sans `envoyer`, qui avalerait le refus : la fenêtre le dit.
-          enregistrer: (v) =>
-            modifierReglagesAction(partieId, { count: v.questions, timerSeconds: v.temps }).then(poll),
         }}
         tuto
       />,
@@ -228,8 +292,10 @@ export function MultiPlay({
     if (!projecteurFini) {
       return enveloppe(
         <RevealMulti
+          partieId={partieId}
           etat={etat}
           recap={resultats.recap}
+          classement={resultats.classement}
           username={username}
           playFx={playFx}
           onAvancer={avancer}
@@ -276,6 +342,10 @@ export function MultiPlay({
             : `En attente des ${attendus.length} autres…`
       }
       statut={<BandeauDesJoueurs joueurs={etat.joueurs} username={username} />}
+      sansAnnonce
+      // Le projecteur rejouera la question dans l'ordre où je l'ai vue
+      // (lib/multi/ordre-des-tuiles.ts).
+      surOrdreDesChoix={(questionId, ordre) => noterOrdreVu(partieId, questionId, ordre)}
     />,
   );
 }
@@ -356,6 +426,7 @@ function Classement({
         </p>
       )}
       {badge && <div className="mb-8 flex justify-center">{badge}</div>}
+      <BandeauDeLAlbum partieId={partieId} />
 
       <div className="mb-10 flex items-end justify-center gap-3">
         {PODIUM.map(({ place, hauteur, teinte }) => {
@@ -419,35 +490,85 @@ function Classement({
 
       {etat.recap && <CahierDeClasse recap={etat.recap} classement={classement} avatarDe={avatarDe} />}
 
-      {/* Le détail : la bonne réponse, et qui l'a trouvée. */}
+      {/* Le détail : la bonne réponse, la mienne, et qui s'est trompé sur quoi.
+          Une question ratée se voit d'un coup d'œil, à son liseré rouge. */}
       {etat.recap && (
         <ol className="mt-10 flex flex-col gap-3">
           {etat.recap.map((ligne, i) => {
-            const trouve = classement.filter((l) => ligne.reponses[l.username]?.correct);
+            const lu = lectureDeLaQuestion(
+              ligne,
+              classement.map((l) => l.username),
+              username,
+            );
+            const q = ligne.question;
             return (
-              <li key={ligne.question.id} className="candy-panel p-4">
+              <li
+                key={q.id}
+                data-question-de-fin={lu.moi ? (lu.moi.correct ? "juste" : "fausse") : "muette"}
+                className="candy-panel p-4"
+                style={lu.moi && !lu.moi.correct ? { borderColor: "var(--candy-lose)" } : undefined}
+              >
                 <div className="mb-1 flex items-center justify-between gap-3">
                   <p className="text-xs font-black text-muted-foreground">Question {i + 1}</p>
                   {/* C'est ici qu'on voit la bonne réponse — donc ici qu'on
                       s'aperçoit qu'elle est fausse. La clé suit l'état lu au
                       serveur : une relecture remonte le bouton à jour. */}
                   <BoutonSignaler
-                    key={`${ligne.question.id}-${signalees.has(ligne.question.id)}`}
-                    questionId={ligne.question.id}
+                    key={`${q.id}-${signalees.has(q.id)}`}
+                    questionId={q.id}
                     mode={etat.modeDeJeu === "royale" ? "royale" : "multi"}
                     partieId={partieId}
-                    initialement={signalees.has(ligne.question.id)}
+                    initialement={signalees.has(q.id)}
                   />
                 </div>
-                <p className="mb-2 font-bold">{ligne.question.question}</p>
-                <p className="mb-2 text-sm">
-                  Réponse&nbsp;: <span className="font-black" style={{ color: "var(--candy-win)" }}>{ligne.question.answer}</span>
-                </p>
+                <p className="mb-2 font-bold">{q.question}</p>
+                <div className="mb-2 flex flex-wrap gap-x-8 gap-y-1 text-sm">
+                  <span>
+                    Réponse&nbsp;: <span className="font-black" style={{ color: "var(--candy-win)" }}>{q.answer}</span>
+                  </span>
+                  {lu.moi ? (
+                    <span data-ma-reponse="">
+                      Ta réponse&nbsp;:{" "}
+                      <span className="font-black" style={{ color: lu.moi.correct ? "var(--candy-win)" : "var(--candy-lose)" }}>
+                        {lu.moi.choice ?? "—"} {lu.moi.correct ? "✓" : "✗"}
+                      </span>
+                    </span>
+                  ) : (
+                    <span className="text-muted-foreground">Tu n&apos;as pas répondu.</span>
+                  )}
+                </div>
                 <p className="text-xs text-muted-foreground">
-                  {trouve.length === 0
+                  {lu.trouvee.length === 0
                     ? "Personne ne l'a trouvée."
-                    : `Trouvée par ${trouve.map((l) => playerName(l.username)).join(", ")}.`}
+                    : `Trouvée par ${lu.trouvee.map((u) => (u === username ? "toi" : playerName(u))).join(", ")}.`}
                 </p>
+                {lu.ratee.length > 0 && (
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Raté par{" "}
+                    {lu.ratee.map((x, k) => (
+                      <span key={x.username}>
+                        {k > 0 ? ", " : ""}
+                        <span className="font-bold text-foreground">{playerName(x.username)}</span>{" "}
+                        <span style={{ color: "var(--candy-lose)" }}>« {x.choice ?? "—"} »</span>
+                      </span>
+                    ))}
+                    .
+                  </p>
+                )}
+                {/* De quoi retenir la bonne : l'astuce d'abord, comme dans les Questions de l'Historique. */}
+                {q.mnemonic && (
+                  <p className="mt-3 text-sm font-bold">
+                    <span className="mr-1.5" aria-hidden="true">
+                      💡
+                    </span>
+                    <AstuceEnValeur texte={q.mnemonic} />
+                  </p>
+                )}
+                {q.explanation && (
+                  <div className="mt-2">
+                    <ExplicationSourcee texte={q.explanation} />
+                  </div>
+                )}
               </li>
             );
           })}

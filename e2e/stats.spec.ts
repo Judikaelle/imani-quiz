@@ -15,9 +15,18 @@ test("le bilan montre d'où viennent les points", async ({ page }) => {
   await partieContreUnBot(page);
   await jouerJusquAuProjecteur(page);
 
-  // Par l'ancienne adresse, celle du duel : un marque-page doit y mener encore.
+  // La partie est dans l'Historique, onglet Parties : sa ligne mène à son classement.
+  await page.goto("/historique");
+  await expect(page.getByRole("link", { name: "Parties" })).toHaveAttribute("aria-current", "page");
+  const ligne = page.locator('[data-partie="multi"] a').first();
+  await expect(ligne).toBeVisible({ timeout: 30_000 });
+  await expect(ligne).toHaveAttribute("href", /^\/multi\/[^/]+$/);
+
+  // Par l'ancienne adresse, celle du duel : un marque-page doit mener encore
+  // aux statistiques, devenues un onglet de l'Historique (30 octobre 2026).
   await page.goto("/duel/stats");
-  await page.waitForURL("/statistiques", { timeout: 20_000 });
+  await page.waitForURL("/historique/statistiques", { timeout: 20_000 });
+  await expect(page.getByRole("link", { name: "Statistiques" })).toHaveAttribute("aria-current", "page");
   await expect(page.getByText("Points par question")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("heading", { name: /D'où viennent tes points/ })).toBeVisible();
 

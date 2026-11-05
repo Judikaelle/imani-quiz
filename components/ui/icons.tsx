@@ -66,3 +66,22 @@ export function IconCompress({ size = 18 }: { size?: number }) {
     </svg>
   );
 }
+
+/** Une roue crantée : huit dents, et le moyeu évidé. */
+export function IconGear({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} {...base} strokeWidth={2.1}>
+      <path d="M10.33 4.79 L10.42 2.53 L13.58 2.53 L13.67 4.79 L15.92 5.72 L17.58 4.19 L19.81 6.42 L18.28 8.08 L19.21 10.33 L21.47 10.42 L21.47 13.58 L19.21 13.67 L18.28 15.92 L19.81 17.58 L17.58 19.81 L15.92 18.28 L13.67 19.21 L13.58 21.47 L10.42 21.47 L10.33 19.21 L8.08 18.28 L6.42 19.81 L4.19 17.58 L5.72 15.92 L4.79 13.67 L2.53 13.58 L2.53 10.42 L4.79 10.33 L5.72 8.08 L4.19 6.42 L6.42 4.19 L8.08 5.72Z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  );
+}
+
+/** Une croix, pour refermer une fenêtre. */
+export function IconClose({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} {...base}>
+      <path d="M6 6l12 12M18 6 6 18" />
+    </svg>
+  );
+}

@@ -858,3 +858,56 @@ export const figureJoueur = sqliteTable("figure_joueur", {
     .notNull()
     .default(sql`(unixepoch())`),
 });
+
+/**
+ * Les parties déjà comptées dans l'album de chacun : une ligne par personne
+ * et par partie finie, qu'elle ait donné des autocollants ou non.
+ *
+ * Écrite avec ses autocollants, dans le même lot (lib/album/lire.ts) : une
+ * partie marquée a donc toujours les siens dans `autocollant_gagne`, et ne se
+ * rejoue plus. Sans elle, une partie qui n'a rien donné se rejouerait à
+ * chaque ouverture de l'album.
+ */
+export const albumPartie = sqliteTable(
+  "album_partie",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    username: text("username").notNull(),
+    partieId: text("partie_id").notNull(),
+    createdAt: integer("created_at", { mode: "timestamp" })
+      .notNull()
+      .default(sql`(unixepoch())`),
+  },
+  (t) => [uniqueIndex("album_partie_unique").on(t.username, t.partieId)],
+);
+
+/**
+ * Les autocollants gagnés, une ligne chacun — l'album (lib/album/catalogue.ts).
+ *
+ * Ils se recalculaient à chaque ouverture, de toutes les parties : Pierre a
+ * demandé le 31 octobre 2026 qu'ils s'enregistrent. Chaque partie se rejoue
+ * une fois, à la première lecture qui la trouve finie — l'écran de fin, le
+ * plus souvent —, et ce qu'elle a donné ne bouge plus : une question
+ * retouchée depuis ne réécrit pas l'album.
+ *
+ * Pas de clé étrangère vers la partie, comme les signalements : aucune purge
+ * ne doit emporter un autocollant.
+ */
+export const autocollantGagne = sqliteTable(
+  "autocollant_gagne",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    username: text("username").notNull(),
+    partieId: text("partie_id").notNull(),
+    /** Sa place parmi ceux de la partie, dans l'ordre du projecteur — et ce qui rend l'écriture idempotente. */
+    rang: integer("rang").notNull(),
+    questionId: text("question_id").notNull(),
+    titre: text("titre").notNull(),
+    rarete: text("rarete", { enum: ["commune", "foil", "holo", "legendaire"] }).notNull(),
+    /** La matière de la partie, à la convention de sa colonne. */
+    theme: text("theme"),
+    /** En millisecondes : le début de la partie. */
+    quandMs: integer("quand_ms").notNull(),
+  },
+  (t) => [uniqueIndex("autocollant_gagne_unique").on(t.username, t.partieId, t.rang)],
+);

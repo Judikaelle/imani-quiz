@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, isNull } from "drizzle-orm";
+import { and, desc, eq, inArray } from "drizzle-orm";
 import { cache } from "react";
 import { partie, partieJoueur, partieReponse } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
@@ -15,8 +15,11 @@ import { classer, type LigneDeClassement, scorePartie } from "@/lib/multi/scorin
  * et les victoires. Mémoïsé par requête : les deux lecteurs le demandent dans
  * le même rendu.
  *
- * Les manches de Playoffs n'y sont pas, comme les manches du duel ne sont pas
- * dans son historique : elles appartiennent à un match.
+ * Les manches de Playoffs y sont, marquées `manche` : le rendement les compte
+ * — elles se jouent au même barème —, mais pas le palmarès ni l'historique,
+ * où elles appartiennent à leur match (lib/stats/resultats.ts). Elles en
+ * étaient écartées toutes, et le rendement taisait les Playoffs jusqu'au
+ * 30 octobre 2026.
  */
 export type PartieJouee =
   | {
@@ -24,6 +27,8 @@ export type PartieJouee =
       id: string;
       quand: Date;
       theme: string | null;
+      /** Une manche de Playoffs : elle compte au rendement, pas comme une partie. */
+      manche: boolean;
       questionIds: string[];
       joueurs: number;
       /** Le barème de cette personne, question par question. */
@@ -46,7 +51,7 @@ export const lirePartiesJouees = cache(async (username: string): Promise<PartieJ
     .select({ p: partie })
     .from(partie)
     .innerJoin(partieJoueur, and(eq(partieJoueur.partieId, partie.id), eq(partieJoueur.username, username)))
-    .where(and(eq(partie.status, "finished"), isNull(partie.matchId)))
+    .where(eq(partie.status, "finished"))
     .orderBy(desc(partie.createdAt))
     .all();
   if (parties.length === 0) return [];
@@ -91,6 +96,7 @@ export const lirePartiesJouees = cache(async (username: string): Promise<PartieJ
         id: p.id,
         quand: p.createdAt,
         theme: p.theme,
+        manche: p.matchId !== null,
         questionIds: p.questionIds,
         joueurs: assis.length,
         mien,

@@ -21,8 +21,42 @@ test("une erreur se décrit, puis se rejoue", async ({ page }) => {
   for (let i = 0; i < 5; i++) await repondreFaux(page);
   await expect(finDePartie(page)).toBeVisible({ timeout: 45_000 });
 
+  // Sous le classement, chaque question dit ma réponse — fausse ici — et la
+  // carte ratée porte son liseré (1er novembre 2026).
+  await page.getByRole("button", { name: "Passer au classement" }).click();
+  await expect(page.locator('[data-question-de-fin="fausse"]').first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator("[data-ma-reponse]").first()).toContainText("✗");
+
+  // Cinq erreurs annoncées « J'y crois » : chacune rapporte un autocollant —
+  // « Pari perdu », ou « Hécatombe » si le bot s'est trompé aussi. Le
+  // classement les annonce, et l'album les a rangés (30 octobre 2026).
+  const bandeau = page.getByRole("region", { name: "Pour ton album" });
+  await expect(bandeau).toBeVisible({ timeout: 30_000 });
+  await bandeau.getByRole("link", { name: "Voir l'album" }).click();
+  await page.waitForURL("/historique/album", { timeout: 20_000 });
+  await expect(page.locator("[data-case][data-remplie]").first()).toBeVisible({ timeout: 20_000 });
+  expect(Number(await page.locator("[data-album-remplies]").getAttribute("data-album-remplies"))).toBeGreaterThanOrEqual(1);
+
+  // La partie se rouvre depuis l'Historique, et le retour y ramène — il
+  // menait à Jouer (1er novembre 2026).
+  await page.goto("/historique");
+  await page.locator('a[href*="depuis=historique"]').first().click();
+  await page.waitForURL(/depuis=historique/, { timeout: 20_000 });
+  await page.getByRole("button", { name: "Retour vers Historique" }).click();
+  await page.waitForURL("/historique", { timeout: 20_000 });
+
+  // L'ancienne adresse mène aux erreurs, devenues un filtre de l'onglet
+  // Questions (1er novembre 2026).
   await page.goto("/erreurs");
-  await expect(page.getByRole("heading", { name: "Mes erreurs" })).toBeVisible();
+  await page.waitForURL("/historique/questions?filtre=ratees", { timeout: 20_000 });
+  await expect(page.getByRole("heading", { name: "Questions" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Mes erreurs/ })).toHaveAttribute("aria-pressed", "true");
+
+  // Son onglet dit combien il en reste à revoir (30 octobre 2026) — au
+  // moins les cinq de la partie : d'autres parcours jouent sous ce compte.
+  const pastille = page.getByRole("link", { name: /^Questions\s*\d+ à revoir$/ }).locator("[data-a-revoir]");
+  await expect(pastille).toBeVisible({ timeout: 20_000 });
+  expect(Number(await pastille.getAttribute("data-a-revoir"))).toBeGreaterThanOrEqual(5);
 
   // La certitude de l'erreur, que l'écran taisait : une croyance fausse et un
   // trou ne demandent pas le même travail.

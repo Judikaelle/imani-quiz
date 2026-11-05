@@ -60,7 +60,7 @@ export async function joueursDuMatch(db: DrizzleDb, matchId: string) {
 }
 
 /** Le match, et son roster — mais seulement pour quelqu'un qui en a fait partie. */
-async function matchPourJoueur(db: DrizzleDb, matchId: string, username: string) {
+export async function matchPourJoueur(db: DrizzleDb, matchId: string, username: string) {
   const ligne = await db.select().from(partieMatch).where(eq(partieMatch.id, matchId)).get();
   if (!ligne) return null;
   const joueurs = await joueursDuMatch(db, matchId);
@@ -226,6 +226,13 @@ export interface ReglagesDuMatch {
   maxRounds?: number;
   roundQuestions?: number;
   timerSeconds?: number;
+  /**
+   * Le programme des matières, tiré à nouveau — le salon le règle depuis que
+   * la configuration s'y est fondue (30 octobre 2026). Absent : inchangé.
+   */
+  themeMode?: MatchThemeMode;
+  /** Mode manuel seulement, comme à la création — voir CreerPartieMatchOptions. */
+  themes?: string[];
 }
 
 /**
@@ -260,7 +267,12 @@ export async function modifierReglagesMatch(matchId: string, username: string, r
   const m = lue.match;
   const maxRounds = reglages.maxRounds === undefined ? m.maxRounds : formatDeMatch(reglages.maxRounds);
   let themes = m.themes;
-  if (maxRounds !== m.maxRounds) {
+  if (reglages.themeMode !== undefined) {
+    // Les comptes de démo jouent sur le pool local, qui n'a pas de matières.
+    themes = isDemoUsername(m.hostUsername)
+      ? Array.from({ length: maxRounds }, () => null)
+      : await resolveThemes(maxRounds, reglages.themeMode, reglages.themes, m.mode);
+  } else if (maxRounds !== m.maxRounds) {
     const manquantes = Math.max(0, maxRounds - m.themes.length);
     // Les comptes de démo jouent sur le pool local, qui n'a pas de matières.
     const tirees =
@@ -303,6 +315,33 @@ export async function ajouterBotMatch(matchId: string, username: string) {
   const bot = prochainBot(lue.joueurs.map((j) => j.username), BORNES.bots.max, silhouettes);
   if (!bot) return;
   await prendreUnePlace(db, PLACES, matchId, bot.username, bot.avatar, Date.now(), MULTI_MAX_JOUEURS);
+}
+
+/** Le nombre de bots du salon des Playoffs, d'un geste — même règle que `reglerLesBots`. */
+export async function reglerLesBotsMatch(matchId: string, username: string, cible: number) {
+  const db = getDuelDb();
+  const lue = await matchPourJoueur(db, matchId, username);
+  if (!lue || lue.match.status !== "waiting" || lue.match.hostUsername !== username) return;
+  const voulus = borner(cible, BORNES.bots);
+  const bots = lue.joueurs.filter((j) => estBot(j.username));
+  if (voulus < bots.length) {
+    const partants = [...bots].sort((a, b) => b.joinedAtMs - a.joinedAtMs).slice(0, bots.length - voulus);
+    await db
+      .delete(partieMatchJoueur)
+      .where(and(eq(partieMatchJoueur.matchId, matchId), inArray(partieMatchJoueur.username, partants.map((j) => j.username))))
+      .run();
+    return;
+  }
+  const presents = lue.joueurs.map((j) => j.username);
+  const silhouettes = new Set(lue.joueurs.map((j) => paireDe(figureDe(j.avatar, j.username))));
+  const maintenant = Date.now();
+  for (let i = bots.length; i < voulus; i++) {
+    const bot = prochainBot(presents, BORNES.bots.max, silhouettes);
+    if (!bot) return;
+    if (!(await prendreUnePlace(db, PLACES, matchId, bot.username, bot.avatar, maintenant + i, MULTI_MAX_JOUEURS))) return;
+    presents.push(bot.username);
+    silhouettes.add(paireDe(figureDe(bot.avatar, bot.username)));
+  }
 }
 
 export async function retirerBotMatch(matchId: string, username: string, bot: string) {
@@ -624,6 +663,12 @@ export interface PartieMatchState {
   activeRound: number;
   /** Qui lance la manche suivante — voir peutLancerMancheSuivante. Null s'il ne reste aucun humain. */
   meneur: string | null;
+  /**
+   * Toutes les manches piochent dans toutes les matières. Le salon le dit à
+   * qui attend ; une matière par manche, elle, reste secrète jusqu'à sa
+   * manche — le programme précis n'est donc jamais envoyé.
+   */
+  matieresMelangees: boolean;
 }
 
 /**
@@ -741,6 +786,7 @@ export async function lirePartieMatch(matchId: string, deja?: LuDuMatch | null):
     rounds: roundInfos,
     activeRound: Math.max(1, createdRounds),
     meneur: meneurDe(match.hostUsername, joueurs),
+    matieresMelangees: match.themes.every((t) => t === null),
   };
 }
 

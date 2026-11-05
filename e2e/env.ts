@@ -10,7 +10,21 @@
  * Le compte « demo » tire ses questions de lib/duel/demo-questions.ts : la
  * base de contenu peut donc rester vide, seules ses tables doivent exister.
  */
+import { realpathSync } from "node:fs";
+import { resolve } from "node:path";
+
 export const E2E_MOT_DE_PASSE = "duel-de-test";
+
+/**
+ * La copie de travail d'où partent ces parcours — la principale, ou un
+ * worktree. Leur serveur la reçoit et la redit (app/api/parcours/copie), pour
+ * qu'on ne joue jamais contre celui d'une autre copie : voir
+ * lib/depot/serveur-des-parcours.ts.
+ *
+ * `__dirname` et non `import.meta` : Playwright charge ces fichiers en
+ * CommonJS, le paquet n'étant pas déclaré en module.
+ */
+export const COPIE_DES_PARCOURS = realpathSync(resolve(__dirname, ".."));
 
 export const E2E_ENV = {
   AUTH_SECRET: "secret-de-parcours-sans-valeur",
@@ -44,4 +58,5 @@ export const E2E_ENV = {
   ]),
   TURSO_DATABASE_URL: "file:./data/e2e-contenu.db",
   TURSO_DUEL_DATABASE_URL: "file:./data/e2e-duel.db",
+  E2E_COPIE: COPIE_DES_PARCOURS,
 } as const;

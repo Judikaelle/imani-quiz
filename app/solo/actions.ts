@@ -5,7 +5,7 @@ import { headers } from "next/headers";
 import { getSessionUsername } from "@/lib/auth/session";
 import { adresseDe } from "@/lib/securite/limites";
 import { refusDeCreation } from "@/lib/securite/quota";
-import { listDuelMistakes } from "@/lib/duel/history";
+import { listQuestionsRencontrees } from "@/lib/duel/history";
 import type { Confidence } from "@/lib/quiz/confidence";
 import {
   abandonnerSolo,
@@ -40,19 +40,21 @@ export async function creerSeanceAction(options: { count: number; theme: string 
 }
 
 /**
- * Ouvre une séance sur des erreurs, depuis l'écran qui les liste.
+ * Ouvre une séance sur des questions déjà rencontrées, depuis l'onglet
+ * Questions de l'Historique — ratées ou non : on retient aussi en se
+ * rappelant ce qu'on avait trouvé.
  *
  * Les identifiants viennent du navigateur, donc on ne les croit pas sur
- * parole : seules les questions que cette personne a réellement ratées sont
- * retenues. Sans ce filtre, l'adresse d'une question suffirait à se composer
- * une séance sur mesure — bénin ici, mais c'est la porte qu'on laisse
- * ouverte qui finit par servir.
+ * parole : seules les questions que cette personne a réellement rencontrées
+ * sont retenues. Sans ce filtre, l'adresse d'une question suffirait à se
+ * composer une séance sur mesure — bénin ici, mais c'est la porte qu'on
+ * laisse ouverte qui finit par servir.
  */
-export async function rejouerErreursAction(questionIds: string[]) {
+export async function rejouerQuestionsAction(questionIds: string[]) {
   const username = await joueur();
-  const siennes = new Set((await listDuelMistakes(username)).map((m) => m.questionId));
+  const siennes = new Set((await listQuestionsRencontrees(username)).map((q) => q.questionId));
   const retenues = questionIds.filter((id) => siennes.has(id));
-  if (retenues.length === 0) throw new Error("Aucune erreur à rejouer.");
+  if (retenues.length === 0) throw new Error("Aucune question à rejouer.");
   return creerSeanceSurQuestions(username, retenues);
 }
 

@@ -91,6 +91,15 @@ export default defineConfig({
    */
   workers: 3,
   fullyParallel: false,
+  /**
+   * Avant tout parcours, le serveur doit venir de CETTE copie de travail.
+   *
+   * Le port est celui de toutes les copies de la machine, et un serveur
+   * réutilisé (voir `reuseExistingServer`) pouvait être celui d'un autre
+   * worktree : les parcours jouaient son code, puis perdaient la connexion
+   * quand il s'arrêtait (1er novembre 2026). Voir lib/depot/serveur-des-parcours.ts.
+   */
+  globalSetup: "./e2e/garde-du-serveur.ts",
   forbidOnly: PORTE,
   maxFailures: PORTE ? 10 : 0,
   /**
@@ -181,7 +190,8 @@ export default defineConfig({
     url: "http://127.0.0.1:3210",
     // On réutilise un serveur déjà debout pendant qu'on travaille : en relancer
     // un à chaque essai coûterait une construction complète. Jamais sous la
-    // porte — voir PORTE en tête de fichier.
+    // porte — voir PORTE en tête de fichier. Et seulement s'il vient de cette
+    // copie de travail : `globalSetup` le lui demande, et refuse les autres.
     reuseExistingServer: !PORTE,
     timeout: 180_000,
     env: { ...E2E_ENV, PORT: "3210" },

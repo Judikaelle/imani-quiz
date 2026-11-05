@@ -41,9 +41,12 @@ import { navTransition } from "@/lib/nav/transition";
  */
 const ENTRIES: EntreeMenu[] = [
   { href: "/jouer", icon: "🎮", label: "Jouer", background: "var(--candy-p1)", border: "var(--candy-p1-deep)", teinte: true },
+  // Statistiques et Mes erreurs, sous un seul toit : l'Historique, à onglets
+  // (30 octobre 2026). Deux entrées pour une même question — qu'est-ce que
+  // j'ai fait, et qu'en tirer —, juste sous Jouer : on y vient au sortir d'une
+  // partie.
+  { href: "/historique", icon: "📜", label: "Historique", background: "var(--card)", border: "var(--border)" },
   { href: "/options", icon: "🔧", label: "Options", background: "var(--card)", border: "var(--border)" },
-  { href: "/statistiques", icon: "📊", label: "Statistiques", background: "var(--card)", border: "var(--border)" },
-  { href: "/erreurs", icon: "💡", label: "Mes erreurs", background: "var(--card)", border: "var(--border)" },
   { href: "/nouveautes", icon: "✨", label: "Nouveautés", aside: `v${VERSION}`, background: "var(--card)", border: "var(--border)", marque: <PastilleNouveautes /> },
   { href: "/a-propos", icon: "💬", label: "À propos", background: "var(--card)", border: "var(--border)" },
 ];
