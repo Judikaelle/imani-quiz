@@ -1,5 +1,7 @@
 import { matiereDe } from "@/lib/duel/bilan";
 import { listDuelHistory } from "@/lib/duel/history";
+import { issueParmi, resultatDeMatch } from "@/lib/stats/historique";
+import { lireMatchsJoues } from "@/lib/stats/matchs-joues";
 import { lirePartiesJouees, type PartieJouee } from "@/lib/stats/parties-jouees";
 
 /**
@@ -15,7 +17,7 @@ export type Issue = "victoire" | "defaite" | "nul";
 
 export interface Resultat {
   id: string;
-  genre: "duel" | "partie" | "royale";
+  genre: "duel" | "partie" | "royale" | "playoffs";
   quand: Date;
   theme: string | null;
   issue: Issue;
@@ -45,13 +47,12 @@ export function resultatDePartie(p: PartieJouee, username: string): Resultat | n
   if (p.genre === "royale") {
     const mien = p.classement.find((l) => l.username === username);
     if (!mien) return null;
-    const vainqueur = p.vainqueurs.includes(username);
     return {
       id: p.id,
       genre: "royale",
       quand: p.quand,
       theme: p.theme,
-      issue: !vainqueur ? "defaite" : p.vainqueurs.length > 1 ? "nul" : "victoire",
+      issue: issueParmi(p.vainqueurs, username),
       contre: `Battle Royale à ${p.joueurs}`,
       bilan: `${rangLisible(mien.rang)} sur ${p.joueurs}`,
       lien: `/royale/${p.id}`,
@@ -85,8 +86,22 @@ export async function listerResultats(username: string): Promise<Resultat[]> {
     bilan: `${d.myScore}–${d.opponentScore}`,
     lien: null,
   }));
-  const aPlusieurs = parties.flatMap((p) => resultatDePartie(p, username) ?? []);
+  // Une manche de Playoffs n'est pas une partie : son match l'est (listerLePalmares).
+  const aPlusieurs = parties.flatMap((p) => (p.genre === "partie" && p.manche ? [] : (resultatDePartie(p, username) ?? [])));
   return [...enDuel, ...aPlusieurs].sort((a, b) => b.quand.getTime() - a.quand.getTime());
+}
+
+/**
+ * Ce que compte le palmarès : les parties, et les matchs de Playoffs.
+ *
+ * Il ne comptait pas les matchs — leurs manches sont écartées des parties
+ * jouées, et le match lui-même n'était pas lu. Pierre, le 30 octobre 2026 :
+ * les compter dans les victoires et les défaites. Un match y vaut une partie,
+ * quel que soit son nombre de manches.
+ */
+export async function listerLePalmares(username: string): Promise<Resultat[]> {
+  const [resultats, matchs] = await Promise.all([listerResultats(username), lireMatchsJoues(username)]);
+  return [...resultats, ...matchs.map((m) => resultatDeMatch(m, username))].sort((a, b) => b.quand.getTime() - a.quand.getTime());
 }
 
 export interface ResultatsParTheme {

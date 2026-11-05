@@ -118,7 +118,7 @@ export default async function RecapPage({ params }: { params: Promise<{ id: stri
             >
               Une autre séance
             </Link>
-            <Link href="/erreurs" transitionTypes={[NAV_FORWARD]} className="candy-btn bg-card px-5 py-2.5 text-sm">
+            <Link href="/historique/questions?filtre=ratees" transitionTypes={[NAV_FORWARD]} className="candy-btn bg-card px-5 py-2.5 text-sm">
               Revoir mes erreurs
             </Link>
           </div>

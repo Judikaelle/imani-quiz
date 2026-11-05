@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { amplitudeFor, useMasterVolume, useMusicVolume } from "@/lib/audio";
 import { melange } from "@/lib/quiz/melange";
+import { themeSuivant } from "@/lib/quiz/theme-suivant";
 
 /**
  * La musique d'une salle de duel : le thème du menu, puis les pistes de jeu.
@@ -27,7 +28,11 @@ import { melange } from "@/lib/quiz/melange";
 
 export function MusiqueDuDuel({ auMenu }: { auMenu: boolean }) {
   const [pistes, setPistes] = useState<string[]>([]);
-  /** Le thème du menu : une seule piste, en boucle, distincte du fond des questions. */
+  /**
+   * Le thème du menu, distinct du fond des questions : un morceau entier, puis
+   * un autre tiré à sa fin (voir `themeSuivant`).
+   */
+  const [themesDuMenu, setThemesDuMenu] = useState<string[]>([]);
   const [themeDuMenu, setThemeDuMenu] = useState<string | null>(null);
   const [ordre, setOrdre] = useState<string[]>([]);
   const [rang, setRang] = useState(0);
@@ -53,7 +58,8 @@ export function MusiqueDuDuel({ auMenu }: { auMenu: boolean }) {
       .then((data: { tracks?: string[]; menu?: string[] }) => {
         setPistes(data.tracks ?? []);
         const menu = data.menu ?? [];
-        setThemeDuMenu(menu.length ? menu[Math.floor(Math.random() * menu.length)] : null);
+        setThemesDuMenu(menu);
+        setThemeDuMenu(themeSuivant(menu, null));
       })
       .catch(() => {
         // Pas de musique : le jeu se joue très bien sans.
@@ -101,7 +107,8 @@ export function MusiqueDuDuel({ auMenu }: { auMenu: boolean }) {
     el.volume = amplitudeFor(niveauRef.current);
     if (auMenu && enMarche) el.play().catch(() => {});
     else el.pause();
-  }, [auMenu, enMarche, deverrouille, niveau, principal]);
+    // `themeDuMenu` : le thème tiré à la fin du précédent se lance ici.
+  }, [auMenu, enMarche, deverrouille, niveau, principal, themeDuMenu]);
 
   const pisteSuivante = useCallback(() => {
     if (rang + 1 >= liste.length) {
@@ -116,20 +123,26 @@ export function MusiqueDuDuel({ auMenu }: { auMenu: boolean }) {
     <>
       {/* Les lecteurs, sans interface : les réglages sont dans les Options et
           dans la barre système, jamais posés au milieu de la partie. */}
+      {/* Coupés, ils ne téléchargent rien : sous Firefox, une source posée
+          pendant qu'une navigation démarre bloque le `load` de la page
+          suivante (voir components/quiz/menu-music.tsx). */}
       {themeDuMenu && (
         <audio
           ref={lecteurDuMenu}
           src={themeDuMenu}
-          loop
+          loop={themesDuMenu.length < 2}
+          preload={enMarche ? undefined : "none"}
           onLoadedData={(e) => {
             e.currentTarget.volume = amplitudeFor(niveauRef.current);
           }}
+          onEnded={() => setThemeDuMenu((actuel) => themeSuivant(themesDuMenu, actuel))}
         />
       )}
       {(pistes.length > 0 || themeDuMenu) && (
         <audio
           ref={lecteur}
           src={liste[rang]}
+          preload={enMarche ? undefined : "none"}
           onLoadedData={(e) => {
             e.currentTarget.volume = amplitudeFor(niveauRef.current);
           }}

@@ -1,4 +1,5 @@
 import { and, desc, eq, inArray, isNull, or } from "drizzle-orm";
+import { cache } from "react";
 import { duelAnswer, duelSession } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
 import { playerName } from "@/lib/duel/display";
@@ -162,8 +163,13 @@ export interface DuelMistake {
   documentSlug: string;
 }
 
-/** Toutes les questions ratées par ce joueur, la plus récemment ratée en tête. */
-export async function listDuelMistakes(username: string): Promise<DuelMistake[]> {
+/**
+ * Toutes les questions ratées par ce joueur, la plus récemment ratée en tête.
+ *
+ * Mémoïsé par requête : l'onglet Mes erreurs la lit, et la pastille de son
+ * onglet aussi (components/historique/pastille-a-revoir.tsx).
+ */
+export const listDuelMistakes = cache(async (username: string): Promise<DuelMistake[]> => {
   // Toutes les réponses, pas seulement les fausses : c'est la dernière
   // rencontre qui dit si l'erreur a été corrigée depuis. Tous modes
   // confondus, la plus récente en tête — voir reponsesDe.
@@ -232,4 +238,87 @@ export async function listDuelMistakes(username: string): Promise<DuelMistake[]>
       ];
     })
     .sort((a, b) => b.lastMissedAt.getTime() - a.lastMissedAt.getTime());
+});
+
+/**
+ * Une question déjà rencontrée, et de quoi la retenir.
+ *
+ * Pierre, le 1er novembre 2026 : une liste des questions rencontrées, avec
+ * leur explication et leur astuce, « afin de faciliter l'apprentissage ».
+ * « Mes erreurs » n'en montrait que la part ratée ; on apprend aussi de ce
+ * qu'on a trouvé de justesse, ou au hasard.
+ */
+export interface QuestionRencontree {
+  questionId: string;
+  question: string;
+  answer: string;
+  explanation: string | null;
+  mnemonic: string | null;
+  /** Combien de fois elle est tombée, tous modes confondus. */
+  vues: number;
+  /** Combien de fois elle a été ratée. */
+  ratees: number;
+  /** La rencontre la plus récente. */
+  derniere: { choice: string | null; correct: boolean; confidence: Confidence | null; quand: Date };
+  /** La dernière erreur, quand il y en a eu une : ce qui a été répondu, avec quelle certitude, et pourquoi c'était faux. */
+  derniereErreur: { choice: string | null; confidence: Confidence | null; note: string | null } | null;
+  documentTitle: string;
+  documentSlug: string;
 }
+
+/** Toutes les questions rencontrées par ce joueur, la plus récemment rencontrée en tête. */
+export const listQuestionsRencontrees = cache(async (username: string): Promise<QuestionRencontree[]> => {
+  // La plus récente en tête : la première ligne vue d'une question est sa
+  // dernière rencontre, la première fausse sa dernière erreur.
+  const rows = await reponsesDe(getDuelDb(), username);
+  interface Suivi {
+    vues: number;
+    ratees: number;
+    derniere: QuestionRencontree["derniere"];
+    derniereErreur: { choice: string | null; confidence: Confidence | null } | null;
+  }
+  const parQuestion = new Map<string, Suivi>();
+  for (const row of rows) {
+    let suivi = parQuestion.get(row.questionId);
+    if (!suivi) {
+      suivi = {
+        vues: 0,
+        ratees: 0,
+        derniere: { choice: row.choice, correct: row.correct, confidence: row.confidence, quand: row.quand },
+        derniereErreur: null,
+      };
+      parQuestion.set(row.questionId, suivi);
+    }
+    suivi.vues += 1;
+    if (row.correct) continue;
+    suivi.ratees += 1;
+    suivi.derniereErreur ??= { choice: row.choice, confidence: row.confidence };
+  }
+  if (parQuestion.size === 0) return [];
+
+  const questions = await getQuestionsByIds([...parQuestion.keys()]);
+  return [...parQuestion.entries()]
+    .flatMap(([id, suivi]) => {
+      const q = questions.get(id);
+      // Retirée du corpus depuis : plus rien à en apprendre.
+      if (!q) return [];
+      return [
+        {
+          questionId: id,
+          question: q.question,
+          answer: q.answer,
+          explanation: q.explanation,
+          mnemonic: q.mnemonic,
+          vues: suivi.vues,
+          ratees: suivi.ratees,
+          derniere: suivi.derniere,
+          derniereErreur: suivi.derniereErreur
+            ? { ...suivi.derniereErreur, note: suivi.derniereErreur.choice ? (q.choiceNotes?.[suivi.derniereErreur.choice] ?? null) : null }
+            : null,
+          documentTitle: q.documentTitle,
+          documentSlug: q.documentSlug,
+        } satisfies QuestionRencontree,
+      ];
+    })
+    .sort((a, b) => b.derniere.quand.getTime() - a.derniere.quand.getTime());
+});

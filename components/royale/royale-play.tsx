@@ -3,14 +3,21 @@
 import Link from "next/link";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import {
-  ajouterBotAction,
   choisirAvatarMultiAction,
   lancerPartieAction,
   modifierReglagesAction,
+  reglerLesBotsAction,
   repondreMultiAction,
   retirerBotAction,
 } from "@/app/multi/actions";
 import { SalonDePartie } from "@/components/multi/salon-de-partie";
+import { tuileDesBots, tuileDuTemps } from "@/components/multi/tuiles-du-salon";
+import { MatieresPicker } from "@/components/quiz/matieres-picker";
+import { COULEURS_DES_MODES } from "@/components/quiz/portes-de-jeu";
+import { garderReglagesDeLaRoyale } from "@/lib/multi/derniers-reglages";
+import { CRANS } from "@/lib/multi/reglages-du-salon";
+import { libelleDesMatieres } from "@/lib/quiz/matieres";
+import type { ThemeWithCount } from "@/lib/quiz/queries";
 import { useEnvoyer } from "@/components/multi/use-envoyer";
 import { useEffetsDuJeu } from "@/components/quiz/duel-sounds";
 import { MusiqueDuDuel } from "@/components/quiz/musique-du-duel";
@@ -28,8 +35,8 @@ import { playerName } from "@/lib/duel/display";
 import { estBot } from "@/lib/multi/bots";
 import type { PlayableQuestion } from "@/lib/duel/etat";
 import { lectureDe } from "@/lib/duel/lecture";
+import { prendreLesMarges } from "@/lib/stickers/planche";
 import type { EtatDePartie } from "@/lib/multi/etat";
-import { reglagesDeRoyale } from "@/lib/multi/reglages-du-salon";
 import { consequenceDuDepart, plafondDe } from "@/lib/multi/regles";
 import type { ChargeDeRoyale, ReponseDeRoyale, ResolutionDeTour } from "@/lib/multi/resolution";
 import {
@@ -186,7 +193,20 @@ function ScenesDeRoyale({ couches }: { couches: Couche[] }) {
  * dépôt a déjà payé ce défaut une fois. Le crochet est donc monté
  * inconditionnellement, et c'est son quatrième argument qui l'endort.
  */
-export function RoyalePlay({ partieId, username }: { partieId: string; username: string }) {
+export function RoyalePlay({
+  partieId,
+  username,
+  themes = [],
+}: {
+  partieId: string;
+  username: string;
+  /** Les matières qu'on peut choisir au salon ; vide pour une démonstration. */
+  themes?: ThemeWithCount[];
+}) {
+  // Les colonnes de figures vont d'un bord à l'autre : les stickers d'une
+  // partie d'avant retournent dans la pile de la barre plutôt que de couvrir
+  // quelqu'un (components/stickers/planche.tsx).
+  useEffect(() => prendreLesMarges(), []);
   const [source, setSource] = useState<SourceDeRoyale>(null);
   /**
    * La dernière résolution arrivée, et ce qu'on a vu à son arrivée.
@@ -581,20 +601,60 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
           cle: "salon",
           contenu: (
             <SalonDePartie
-              titre="Salon"
-              teinte="var(--candy-lose)"
-              puces={[
-                `${ecran.etat.timerSeconds} s par question`,
-                `${ecran.etat.mesVies} vie${ecran.etat.mesVies > 1 ? "s" : ""} chacun`,
-                `${ecran.etat.joueurs.length}/${plafondDe("royale")} à table`,
+              surtitre="Salon"
+              titre="Battle Royale"
+              accroche={`Jusqu’à ${plafondDe("royale")} à table. Une erreur coûte une vie, le silence aussi. Le dernier debout gagne.`}
+              teinte={COULEURS_DES_MODES.royale.teinte}
+              tuiles={[
+                {
+                  cle: "vies",
+                  nom: "Vies",
+                  etiquette: "Vies au départ",
+                  options: CRANS.vies,
+                  valeur: ecran.etat.mesVies,
+                  note: "au départ, pour tout le monde",
+                  regler: (v) => {
+                    garderReglagesDeLaRoyale({ vies: Number(v) });
+                    return modifierReglagesAction(partieId, { viesInitiales: Number(v) });
+                  },
+                },
+                tuileDuTemps(
+                  ecran.etat.timerSeconds,
+                  (v) => {
+                    garderReglagesDeLaRoyale({ temps: v });
+                    return modifierReglagesAction(partieId, { timerSeconds: v });
+                  },
+                  "pour répondre, une fois l’énoncé lu",
+                ),
+                tuileDesBots("royale", ecran.etat.joueurs.filter((j) => estBot(j.username)).length, (v) => {
+                  garderReglagesDeLaRoyale({ bots: v });
+                  return reglerLesBotsAction(partieId, v);
+                }),
               ]}
+              matieres={
+                themes.length > 0
+                  ? {
+                      resume: libelleDesMatieres(ecran.etat.theme, (slug) => themes.find((t) => t.slug === slug)?.name),
+                      editeur: (
+                        <MatieresPicker
+                          themes={themes}
+                          value={ecran.etat.theme}
+                          etiquette="Matières"
+                          onChange={(theme) => {
+                            garderReglagesDeLaRoyale({ theme });
+                            void modifierReglagesAction(partieId, { theme });
+                          }}
+                        />
+                      ),
+                    }
+                  : undefined
+              }
               joueurs={ecran.etat.joueurs}
               hostUsername={ecran.etat.hostUsername}
               username={username}
               code={ecran.etat.code}
               plafond={plafondDe("royale")}
               tablee
-              ajouterBot={() => envoyer(ajouterBotAction(partieId), "ajouter un bot")}
               retirerBot={(bot) => envoyer(retirerBotAction(partieId, bot), "retirer un bot")}
               choisirFigure={(id) => envoyer(choisirAvatarMultiAction(partieId, id), "choisir sa figure")}
               playFx={playFx}
@@ -610,12 +670,6 @@ export function RoyalePlay({ partieId, username }: { partieId: string; username:
                   jeu.
                 </>
               }
-              reglages={{
-                champs: reglagesDeRoyale({ temps: ecran.etat.timerSeconds, vies: ecran.etat.mesVies }),
-                // Sans `envoyer`, qui avalerait le refus : la fenêtre le dit.
-                // Le sondage du salon rapporte le reste à sa cadence.
-                enregistrer: (v) => modifierReglagesAction(partieId, { timerSeconds: v.temps, viesInitiales: v.vies }),
-              }}
             />
           ),
         };

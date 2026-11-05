@@ -1,0 +1,2650 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Le Fantôme à la trappe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;600;800&family=Modak&display=swap">
+<style>
+/* L'écran de la Royale en trois colonnes (figures · question · figures), sa frise de temps, le panneau des réglages, puis ce que ça demande. Un seul thème, celui du jeu : « bonbon nuit ». */
+:root {
+  color-scheme: dark;
+  --fond: #1a0e2e;
+  --carte: #291645;
+  --creux: #140a24;
+  --bord: #3d2560;
+  --encre: #ffeaf6;
+  --doux: #b795d8;
+  --p2: #ff5fa8;
+  --juste: #2ecc7e;
+  --faux: #ff5a63;
+  --or: #ffc63d;
+  --ink: #2b0f52;
+  --display: "Modak", "Geist", system-ui, sans-serif;
+  --texte: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --lent: 1;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--fond); color: var(--encre);
+  font-family: var(--texte); font-size: 15px; line-height: 1.55;
+  padding-inline: 16px; padding-block: 36px 64px;
+}
+.page { max-width: 1180px; margin: 0 auto; display: grid; gap: 22px; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+a { color: var(--p2); }
+button, input, select { font: inherit; }
+:focus-visible { outline: 3px solid var(--p2); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- En-tête ---------- */
+header { display: grid; gap: 14px; }
+.surtitre { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--doux); }
+h1 {
+  font-family: var(--display); font-weight: 400; margin: 0;
+  font-size: clamp(50px, 10vw, 108px); line-height: .82; color: var(--p2);
+  text-shadow: 4px 5px 0 var(--ink); text-wrap: balance;
+}
+h1 span { color: var(--or); }
+.chapeau { max-width: 72ch; font-size: 17px; margin: 0; }
+.chapeau em { font-style: normal; color: var(--or); }
+
+/* ---------- La scène ---------- */
+.scene {
+  position: relative; aspect-ratio: 16 / 9; max-width: 100%;
+  border-radius: 18px; overflow: hidden; container-type: inline-size;
+  background: radial-gradient(ellipse at 50% -10%, #34205a, var(--creux) 72%);
+  border: 1px solid var(--bord);
+  user-select: none; -webkit-user-select: none;
+}
+.scene.secousse { animation: secousse calc(.35s * var(--lent)); }
+@keyframes secousse { 20% { translate: -7px 2px; } 40% { translate: 6px -3px; } 60% { translate: -3px 1px; } 80% { translate: 2px 0; } }
+
+/* Les colonnes de figures, comme colonnes-de-royale.tsx : portrait, carte ou pastille selon le nombre en lice. */
+.colonne {
+  position: absolute; top: 4%; bottom: 4%; width: 19.5%; margin: 0; padding: 0; list-style: none;
+  display: grid; gap: .55cqw; align-content: start;
+}
+.colonne.gauche { left: 1.5%; }
+.colonne.droite { right: 1.5%; }
+.colonne[data-palier="portrait"] { grid-template-columns: minmax(0, 1fr); gap: .9cqw; }
+.colonne[data-palier="carte"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.colonne[data-palier="pastille"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fig {
+  position: relative; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35cqw;
+  padding: .55cqw .25cqw; border: 2px solid var(--bord); border-radius: 1.1cqw;
+  background: rgba(41, 22, 69, .72);
+  transition: border-color .3s, box-shadow .3s, opacity .5s, filter .5s;
+}
+.fig .emo { font-size: 2.3cqw; line-height: 1; transition: opacity .25s, filter .25s; }
+.fig .emo canvas.mini-av { display: block; width: 1.3em; height: 1.3em; }
+.fig .txt { display: flex; flex-direction: column; align-items: center; gap: .3cqw; min-width: 0; max-width: 100%; }
+.fig .nom { font-weight: 800; font-size: 1.1cqw; line-height: 1.1; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-palier="portrait"] .fig { flex-direction: row; justify-content: flex-start; gap: 1cqw; padding: .8cqw 1.1cqw; border-radius: 1.6cqw; border-width: 3px; }
+[data-palier="portrait"] .emo { font-size: 3.6cqw; }
+[data-palier="portrait"] .txt { align-items: flex-start; }
+[data-palier="portrait"] .nom { font-size: 1.45cqw; }
+[data-palier="carte"] .emo { font-size: 2.9cqw; }
+[data-palier="pastille"] .nom { display: none; }
+.coeurs { display: flex; gap: .12em; font-size: .95cqw; line-height: 1; color: var(--faux); }
+[data-palier="portrait"] .coeurs { font-size: 1.35cqw; }
+.coeurs i { font-style: normal; transition: color .3s; }
+.coeurs i.vide { color: rgba(255, 234, 246, .18); }
+.fig.bord { border-color: rgba(255, 90, 99, .55); }
+.fig.moi { border-color: var(--or); box-shadow: 0 3px 0 rgba(255, 198, 61, .35); }
+.fig.moi .nom { color: var(--or); }
+.fig.dehors .emo { opacity: .22; filter: grayscale(.7); }
+.fig.revenu { border-color: var(--juste); box-shadow: 0 0 0 2px var(--juste), 0 0 18px rgba(46, 204, 126, .4); }
+.fig.touche { border-color: var(--faux); animation: touche calc(.45s * var(--lent)); }
+.fig.sorti { opacity: .35; filter: grayscale(1); }
+@keyframes touche { 20% { translate: -3px 0; } 45% { translate: 3px 0; } 70% { translate: -2px 0; } }
+
+/* Le panneau du milieu : la question et ses quatre trappes. */
+.centre { position: absolute; left: 22.5%; right: 22.5%; top: 0; bottom: 0; }
+.haut {
+  position: absolute; top: 4%; left: 0; right: 0;
+  display: flex; justify-content: space-between; gap: 8px;
+  font-size: clamp(7px, 1.1cqw, 12px); letter-spacing: .12em; text-transform: uppercase; color: var(--doux);
+}
+.haut b { color: var(--encre); font-weight: 600; letter-spacing: .03em; text-transform: none; font-size: 1.1em; }
+.question {
+  position: absolute; top: 9%; left: 0; right: 0; text-align: center;
+  font-weight: 700; font-size: clamp(10px, 2cqw, 20px); text-wrap: balance;
+}
+.grille {
+  position: absolute; left: 0; right: 0; top: 18%; bottom: 17%;
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4.5% 3.5%;
+}
+.dalle { position: relative; perspective: 560px; }
+.dalle.tremble { animation: tremble calc(.09s * var(--lent)) linear infinite; }
+@keyframes tremble { 25% { translate: -1.5px .5px; } 50% { translate: 1px -1px; } 75% { translate: 1.5px 1px; } }
+.trou {
+  position: absolute; inset: 4%; border-radius: 12px;
+  background: radial-gradient(#000, #0a0414 75%); box-shadow: inset 0 -10px 18px #000, inset 0 6px 10px #000;
+}
+.trou span {
+  position: absolute; left: 0; right: 0; top: 7%; text-align: center;
+  font-family: var(--mono); font-size: clamp(9px, 1.7cqw, 19px); letter-spacing: .06em; color: rgba(183, 149, 216, .7);
+}
+/* La charnière est en BAS : le haut de la dalle part en premier dans le noir. */
+.porte {
+  position: absolute; inset: 0; z-index: 3; border-radius: 14px; overflow: hidden;
+  display: flex; align-items: flex-start; gap: .4em; padding: .42em .65em;
+  background: linear-gradient(160deg, #3a2363, #2a1747); border: 2px solid var(--bord);
+  font-weight: 800; font-size: clamp(11px, 2.35cqw, 26px); line-height: 1.05;
+  transform-origin: 50% 100%;
+  transition: transform calc(.7s * var(--lent)) cubic-bezier(.55, 0, .7, 1.3), background .35s, border-color .35s, box-shadow .35s;
+}
+/* La bande de la réponse : la foule n'a pas le droit d'y monter. Quand quelqu'un s'y risque, elle clignote. */
+.dalle.cachee .porte > b, .dalle.cachee .porte > span { animation: clignote calc(.25s * var(--lent)) steps(2) infinite; }
+.porte::after {
+  content: ""; position: absolute; inset: 6px; border-radius: 9px; pointer-events: none;
+  border: 1.5px dashed rgba(255, 234, 246, .1);
+}
+.porte b { font-family: var(--display); font-weight: 400; color: var(--lc); font-size: 1.55em; line-height: .72; }
+.porte span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.compte {
+  margin-left: auto; font-style: normal; font-family: var(--mono); font-weight: 600;
+  font-size: .78em; color: var(--doux); padding: .15em .5em; border-radius: 99px; background: rgba(20, 10, 36, .6);
+}
+.ombre { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity calc(.55s * var(--lent)); }
+
+/* La sélection de TON écran, rejouée : survol de souris, ou anneau de focus doré de la manette (globals.css). */
+.dalle.survol .porte { border-color: var(--p2); box-shadow: 0 0 0 2px var(--p2); }
+.dalle.focus .porte { outline: 4px solid var(--or); outline-offset: 3px; }
+.dalle.choisi .porte { background: linear-gradient(160deg, #1fb8de, #1689a8); border-color: #0e6a82; }
+.dalle.choisi .porte b, .dalle.choisi .compte { color: var(--ink); }
+
+/* ---------- Les trappes : chaque dalle porte les pièces de toutes, et n'en montre qu'une ---------- */
+.vantail, .morceaux, .siphon, .volet, .lame, .eau, .trou-noir { display: none; }
+.dalle[data-trappe="charniere"].ouverte .porte { transform: rotateX(80deg); }
+.dalle[data-trappe="charniere"].ouverte .ombre { opacity: .6; }
+/* Double battant : deux vantaux depuis le milieu, chacun sur sa charnière de côté. */
+.vantail {
+  position: absolute; top: 0; bottom: 0; width: 50%;
+  background: linear-gradient(160deg, #3a2363, #2a1747); border: 2px solid var(--bord);
+  transition: transform calc(.65s * var(--lent)) cubic-bezier(.55, 0, .7, 1.3), filter calc(.65s * var(--lent));
+}
+.vantail.g { left: 0; border-radius: 14px 0 0 14px; transform-origin: 0 50%; }
+.vantail.d { right: 0; border-radius: 0 14px 14px 0; transform-origin: 100% 50%; }
+.dalle[data-trappe="battant"] .vantail { display: block; }
+.dalle[data-trappe="battant"].ouverte .porte { opacity: 0; transition: none; }
+.dalle[data-trappe="battant"].ouverte .vantail { filter: brightness(.45); }
+.dalle[data-trappe="battant"].ouverte .vantail.g { transform: rotateY(80deg); }
+.dalle[data-trappe="battant"].ouverte .vantail.d { transform: rotateY(-80deg); }
+/* L'effritement : la dalle se fend en carreaux, qui lâchent un à un. */
+.morceaux { position: absolute; inset: 0; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(4, 1fr); gap: 2px; }
+.morceaux i {
+  background: linear-gradient(160deg, #3a2363, #2a1747); border-radius: 3px;
+  transition: transform calc(.55s * var(--lent)) cubic-bezier(.5, 0, .9, .5) calc(var(--o) * 1ms * var(--lent)),
+              opacity calc(.5s * var(--lent)) calc(var(--o) * 1ms * var(--lent));
+}
+.dalle[data-trappe="effritement"] .morceaux { display: grid; }
+.dalle[data-trappe="effritement"].tremble .porte, .dalle[data-trappe="effritement"].ouverte .porte { opacity: 0; transition: none; }
+.dalle[data-trappe="effritement"].tremble .morceaux i { translate: var(--dx) var(--dy); rotate: var(--r); }
+.dalle[data-trappe="effritement"].ouverte .morceaux i { transform: translateY(70%) scale(.3) rotate(var(--rr)); opacity: 0; }
+/* Le siphon : le sol devient un tourbillon. */
+.siphon { position: absolute; inset: 0; border-radius: 12px; overflow: hidden; opacity: 0; transform: scale(.2); transition: opacity .3s, transform calc(.5s * var(--lent)) cubic-bezier(.3, 1.4, .5, 1); }
+.siphon::before { content: ""; position: absolute; inset: -60%; background: repeating-conic-gradient(from 0deg, #4a2590 0 10deg, #12081f 10deg 26deg); animation: tourne calc(1s * var(--lent)) linear infinite; }
+.siphon::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, #000 0 10%, rgba(0, 0, 0, .55) 30%, transparent 55%), radial-gradient(ellipse, transparent 45%, rgba(10, 4, 20, .92) 100%); }
+@keyframes tourne { to { rotate: 360deg; } }
+.dalle[data-trappe="siphon"] .siphon { display: block; }
+.dalle[data-trappe="siphon"].ouverte .siphon { opacity: 1; transform: scale(1); }
+.dalle[data-trappe="siphon"].ouverte .porte { opacity: 0; transform: scale(.5) rotate(40deg); transition: opacity calc(.35s * var(--lent)), transform calc(.45s * var(--lent)) ease-in; }
+/* Les volets : quatre triangles qui se replient vers le fond, comme une boîte qu'on ouvre par-dessous. */
+.volet {
+  position: absolute; inset: 0; border-radius: 14px; background: linear-gradient(160deg, #3a2363, #2a1747);
+  filter: brightness(var(--b, 1));
+  transition: transform calc(.62s * var(--lent)) cubic-bezier(.5, 0, .75, 1.12) var(--d, 0s), filter calc(.62s * var(--lent)) var(--d, 0s);
+}
+.volet.v-h { clip-path: polygon(0 0, 100% 0, 50% 50%); transform-origin: 50% 0; --b: 1.12; }
+.volet.v-b { clip-path: polygon(0 100%, 100% 100%, 50% 50%); transform-origin: 50% 100%; --b: .86; }
+.volet.v-g { clip-path: polygon(0 0, 50% 50%, 0 100%); transform-origin: 0 50%; --b: 1; --d: calc(.06s * var(--lent)); }
+.volet.v-d { clip-path: polygon(100% 0, 50% 50%, 100% 100%); transform-origin: 100% 50%; --b: .94; --d: calc(.06s * var(--lent)); }
+.dalle[data-trappe="volets"] .volet { display: block; }
+.dalle[data-trappe="volets"].tremble .porte, .dalle[data-trappe="volets"].ouverte .porte { opacity: 0; transition: none; }
+.dalle[data-trappe="volets"].ouverte .volet { --b: .3; }
+.dalle[data-trappe="volets"].ouverte .v-h { transform: rotateX(-86deg); }
+.dalle[data-trappe="volets"].ouverte .v-b { transform: rotateX(86deg); }
+.dalle[data-trappe="volets"].ouverte .v-g { transform: rotateY(86deg); }
+.dalle[data-trappe="volets"].ouverte .v-d { transform: rotateY(-86deg); }
+/* Les lames : un store qui pivote en vague, de haut en bas. */
+.lame {
+  position: absolute; left: 0; right: 0; top: calc(var(--k) * 100% / 6); height: calc(100% / 6 + 1px);
+  background: linear-gradient(180deg, #452a74, #2a1747); border-top: 1px solid rgba(255, 234, 246, .09);
+  transition: transform calc(.5s * var(--lent)) cubic-bezier(.45, 0, .55, 1) calc(var(--k) * 70ms * var(--lent)),
+              filter calc(.5s * var(--lent)) calc(var(--k) * 70ms * var(--lent));
+}
+.dalle[data-trappe="lames"] .lame { display: block; }
+.dalle[data-trappe="lames"].tremble .porte, .dalle[data-trappe="lames"].ouverte .porte { opacity: 0; transition: none; }
+.dalle[data-trappe="lames"].tremble .lame { translate: 0 calc((var(--k) - 2.5) * 1px); }
+.dalle[data-trappe="lames"].ouverte .lame { transform: rotateX(86deg); filter: brightness(.4); }
+/* Le vitrail : la dalle se fêle, puis éclate. Les éclats sont dessinés sur la toile. */
+.dalle[data-trappe="vitrail"].ouverte .porte { opacity: 0; transition: none; }
+/* L'eau : la dalle se dissout dans une eau sombre où les boules coulent. */
+.eau {
+  position: absolute; inset: 0; border-radius: 12px; overflow: hidden; opacity: 0; transition: opacity calc(.6s * var(--lent));
+  background: radial-gradient(ellipse at 50% 35%, #2a8fb0 0%, #13557a 40%, #08263f 75%, #04121f 100%);
+}
+.eau::before {
+  content: ""; position: absolute; inset: -20%; opacity: .4; mix-blend-mode: screen;
+  background: radial-gradient(ellipse 18% 9% at 30% 40%, rgba(200, 245, 255, .6), transparent 70%),
+              radial-gradient(ellipse 14% 7% at 70% 60%, rgba(200, 245, 255, .5), transparent 70%),
+              radial-gradient(ellipse 22% 8% at 55% 25%, rgba(200, 245, 255, .45), transparent 70%),
+              radial-gradient(ellipse 12% 6% at 20% 75%, rgba(200, 245, 255, .4), transparent 70%);
+  animation: reflets calc(3.2s * var(--lent)) ease-in-out infinite alternate;
+}
+@keyframes reflets { to { translate: 6% -4%; scale: 1.1; } }
+.dalle[data-trappe="eau"] .eau { display: block; }
+.dalle[data-trappe="eau"].ouverte .eau { opacity: 1; }
+.dalle[data-trappe="eau"].ouverte .porte { opacity: 0; transform: scale(.97); filter: blur(4px); transition: opacity calc(.55s * var(--lent)), transform calc(.55s * var(--lent)), filter calc(.55s * var(--lent)); }
+/* Le trou noir : un disque d'accrétion qui tourne, un horizon qui grandit. */
+.trou-noir {
+  position: absolute; inset: 0; border-radius: 12px; overflow: hidden; opacity: 0; transition: opacity calc(.5s * var(--lent));
+  background: radial-gradient(1.5px 1.5px at 18% 30%, #fff 50%, transparent), radial-gradient(1px 1px at 72% 22%, #fff 50%, transparent),
+              radial-gradient(1px 1px at 84% 70%, #fff 50%, transparent), radial-gradient(1.5px 1.5px at 30% 78%, #fff 50%, transparent),
+              radial-gradient(1px 1px at 55% 12%, #fff 50%, transparent), radial-gradient(1px 1px at 8% 60%, #fff 50%, transparent),
+              radial-gradient(ellipse at 50% 50%, #1c0b33, #05010b 70%);
+}
+.trou-noir::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 88%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  background: conic-gradient(from 0deg, #ffc63d, #ff5fa8 22%, #a46bff 42%, transparent 52%, #ff9a3d 74%, #ffc63d);
+  -webkit-mask: radial-gradient(closest-side, transparent 30%, #000 40%, #000 58%, transparent 74%);
+          mask: radial-gradient(closest-side, transparent 30%, #000 40%, #000 58%, transparent 74%);
+  transform: scaleY(.42) rotate(0deg); filter: blur(1.5px) saturate(1.3);
+  animation: disque calc(1.4s * var(--lent)) linear infinite;
+}
+@keyframes disque { to { transform: scaleY(.42) rotate(360deg); } }
+.trou-noir::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 30%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(closest-side, #000 70%, rgba(255, 198, 61, .6) 82%, transparent 100%);
+  scale: .1; transition: scale calc(.8s * var(--lent)) cubic-bezier(.3, 1.3, .5, 1) calc(.15s * var(--lent));
+}
+.dalle[data-trappe="trou-noir"] .trou-noir { display: block; }
+.dalle[data-trappe="trou-noir"].ouverte .trou-noir { opacity: 1; }
+.dalle[data-trappe="trou-noir"].ouverte .trou-noir::after { scale: 1; }
+.dalle[data-trappe="trou-noir"].ouverte .porte { opacity: 0; transform: scale(.2) rotate(-70deg); transition: opacity calc(.6s * var(--lent)) ease-in, transform calc(.6s * var(--lent)) ease-in; }
+/* Le siège éjectable : pas de trou, un ressort. */
+.dalle[data-trappe="ejectable"] .trou { display: none; }
+.dalle[data-trappe="ejectable"].ouverte .porte { animation: ressort calc(.6s * var(--lent)) cubic-bezier(.3, 1.6, .5, 1); transform-origin: 50% 100%; }
+@keyframes ressort { 25% { transform: scaleY(.8); } 55% { transform: scaleY(1.14) translateY(-8%); } }
+.dalle.hesite .porte { transform: rotateX(24deg); transition-timing-function: cubic-bezier(.3, 1.7, .5, 1); }
+.dalle.bonne .porte, .dalle.faux-vert .porte {
+  background: linear-gradient(160deg, #1f6b4a, #155238); border-color: var(--juste);
+  box-shadow: 0 0 0 3px var(--juste), 0 0 34px rgba(46, 204, 126, .45);
+}
+.dalle.demasque .porte {
+  background: linear-gradient(160deg, #7a1d2a, #4d1220); border-color: var(--faux);
+  box-shadow: 0 0 0 3px var(--faux); animation: clignote calc(.12s * var(--lent)) steps(2) 4;
+}
+.dalle.serre .porte { animation: serre calc(.45s * var(--lent)) ease-in-out infinite; }
+@keyframes serre { 50% { box-shadow: 0 0 0 4px var(--or), 0 0 26px rgba(255, 198, 61, .5); } }
+.dalle.bonne .compte, .dalle.faux-vert .compte { color: var(--encre); }
+.bas {
+  position: absolute; left: 0; right: 0; bottom: 9%;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  font-size: clamp(7px, 1.15cqw, 13px); color: var(--doux);
+}
+.bas .point { color: var(--p2); }
+.frise { position: absolute; left: 0; right: 0; bottom: 5%; height: clamp(5px, 1.1cqw, 10px); border-radius: 99px; background: #2a1747; overflow: hidden; }
+.seg { position: absolute; top: 0; bottom: 0; background: var(--lc); }
+.seg.eclat { background: var(--juste); animation: clignote calc(.3s * var(--lent)) steps(2) 4; }
+@keyframes clignote { 50% { opacity: .35; } }
+
+/* Les feintes. */
+.panne {
+  position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgba(5, 2, 12, 0) 0, rgba(5, 2, 12, 0) 6.5cqw, rgba(5, 2, 12, .94) 11cqw);
+  animation: panne calc(.5s * var(--lent)) steps(1) both;
+}
+@keyframes panne { 0% { opacity: 1; } 15% { opacity: 0; } 30% { opacity: 1; } 45% { opacity: .2; } 60% { opacity: 1; } }
+.pub {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 30;
+  width: min(44%, 440px); padding: 1.4cqw 2cqw 1.6cqw; text-align: center;
+  display: grid; gap: .5cqw; color: var(--ink);
+  background: linear-gradient(135deg, #fff1bf, #ffc63d 60%, #ff9a3d);
+  border: 4px solid #fff; border-radius: 16px; box-shadow: 0 8px 0 rgba(0, 0, 0, .4);
+  --r: -3deg; transform: rotate(-3deg); animation: colle .35s cubic-bezier(.2, 1.6, .4, 1) both;
+}
+.pub small { font-family: var(--mono); font-size: clamp(7px, 1cqw, 11px); letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+.pub b { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 6cqw, 70px); line-height: .85; color: var(--p2); text-shadow: 3px 4px 0 var(--ink); }
+.pub span { font-weight: 700; font-size: clamp(9px, 1.5cqw, 17px); }
+.geant {
+  position: absolute; left: 50%; top: 52%; translate: -50% -50%; z-index: 30;
+  font-family: var(--display); font-size: clamp(44px, 13cqw, 150px); line-height: .8; color: var(--or);
+  text-shadow: 4px 5px 0 var(--ink); white-space: nowrap;
+  --r: 0deg; animation: colle .22s cubic-bezier(.2, 1.6, .4, 1) both;
+}
+
+/* Le mot de la fin : une vraie bulle de bande dessinée, au-dessus de qui parle. */
+.bulle-fin {
+  position: absolute; z-index: 32; translate: -50% -100%; width: max-content; max-width: min(46%, 440px);
+  padding: .7em 1em .8em; border-radius: 18px; background: #ffffff; color: var(--ink); border: 3px solid var(--ink);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .35); font-size: clamp(11px, 1.75cqw, 19px); line-height: 1.3;
+  transform-origin: 50% 100%; animation: bulle-fin calc(.35s * var(--lent)) cubic-bezier(.2, 1.6, .4, 1) both;
+}
+.bulle-fin::after { content: ""; position: absolute; left: 50%; bottom: -15px; translate: -50% 0; border: 11px solid transparent; border-top: 13px solid var(--ink); border-bottom: 0; }
+.bulle-fin::before { content: ""; position: absolute; left: 50%; bottom: -9px; translate: -50% 0; z-index: 1; border: 8px solid transparent; border-top: 10px solid #ffffff; border-bottom: 0; }
+.bulle-fin small { display: block; font-family: var(--mono); font-size: .7em; letter-spacing: .12em; text-transform: uppercase; color: #8a4fd0; margin-bottom: .25em; }
+.bulle-fin p { margin: 0; font-weight: 600; text-wrap: pretty; }
+.bulle-fin b { color: var(--p2); }
+@keyframes bulle-fin { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.geant.fort { color: var(--faux); font-size: clamp(54px, 15cqw, 180px); }
+.enveloppe {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 30;
+  width: min(40%, 380px); padding: 1.4cqw 2cqw 1.6cqw; text-align: center; display: grid; gap: .4cqw;
+  background: #fff6e8; color: var(--ink); border: 3px solid #fff; border-radius: 10px; box-shadow: 0 8px 0 rgba(0, 0, 0, .4);
+  animation: enveloppe calc(.55s * var(--lent)) cubic-bezier(.2, 1.5, .4, 1) both;
+}
+.enveloppe small { font-family: var(--mono); font-size: clamp(7px, 1.1cqw, 12px); letter-spacing: .18em; text-transform: uppercase; opacity: .7; }
+.enveloppe b { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 7cqw, 80px); line-height: .85; color: var(--p2); text-shadow: 3px 3px 0 var(--ink); }
+.enveloppe i { position: absolute; right: -.4em; top: -.6em; font-style: normal; font-size: clamp(20px, 4cqw, 44px); rotate: 14deg; }
+@keyframes enveloppe { from { transform: translateY(40%) scale(.6) rotate(-6deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.attente {
+  position: absolute; left: 50%; top: 49%; translate: -50% -50%; z-index: 30;
+  padding: .45em 1.2em; border-radius: 99px; background: var(--encre); color: var(--ink);
+  font-weight: 800; font-size: clamp(11px, 2.2cqw, 22px); white-space: nowrap;
+  --r: 0deg; animation: colle .3s both;
+}
+.attente span { position: absolute; top: -.2em; font-size: 1.4em; color: var(--or); text-shadow: 2px 2px 0 var(--ink); animation: note calc(1.4s * var(--lent)) ease-out infinite; }
+.attente .n1 { left: 4%; } .attente .n2 { left: 34%; animation-delay: calc(.35s * var(--lent)); }
+.attente .n3 { left: 64%; animation-delay: calc(.7s * var(--lent)); } .attente .n4 { left: 92%; animation-delay: calc(1.05s * var(--lent)); }
+@keyframes note { from { transform: translateY(0) rotate(-10deg); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(-3.2em) rotate(15deg); opacity: 0; } }
+/* Pile ou face : la pièce monte en tournant, retombe… sur face. */
+.piece {
+  position: absolute; left: 50%; top: 50%; z-index: 30; width: clamp(60px, 11cqw, 130px); aspect-ratio: 1;
+  translate: -50% -50%; perspective: 700px; animation: arc calc(1.9s * var(--lent)) cubic-bezier(.3, .6, .4, 1) both;
+}
+@keyframes arc { 0% { transform: translateY(60%) scale(.7); } 45% { transform: translateY(-80%) scale(1.1); } 100% { transform: none; } }
+.piece-in { position: absolute; inset: 0; transform-style: preserve-3d; animation: pile-face calc(1.9s * var(--lent)) cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes pile-face { from { transform: rotateY(0deg); } to { transform: rotateY(2340deg); } }
+.piece i {
+  position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center;
+  font-style: normal; font-family: var(--display); font-size: clamp(14px, 2.6cqw, 30px); color: #7a4a00;
+  background: radial-gradient(circle at 35% 30%, #fff1bf, #ffc63d 55%, #c98a0c); border: 4px solid #a86a00;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .35); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.piece .face { transform: rotateY(180deg); }
+/* Le générique de fin : sous les figures, qui le regardent passer. */
+.generique {
+  position: absolute; inset: 0; z-index: 4; overflow: hidden; pointer-events: none;
+  background: linear-gradient(rgba(5, 2, 12, .92), rgba(5, 2, 12, .78) 30%, rgba(5, 2, 12, .78) 70%, rgba(5, 2, 12, .92));
+  animation: fondu-in calc(.3s * var(--lent)) both;
+}
+.generique div { position: absolute; left: 0; right: 0; top: 0; display: grid; justify-items: center; gap: 1.4cqw; text-align: center; animation: defile calc(2.3s * var(--lent)) linear both; }
+.generique b { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 5cqw, 60px); color: var(--or); line-height: .9; }
+.generique span { font-family: var(--mono); font-size: clamp(9px, 1.5cqw, 16px); color: var(--encre); letter-spacing: .08em; }
+@keyframes defile { from { transform: translateY(56cqw); } to { transform: translateY(-34cqw); } }
+@keyframes fondu-in { from { opacity: 0; } to { opacity: 1; } }
+
+canvas.toile { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
+.annonce {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 20;
+  background: var(--encre); color: var(--ink); font-weight: 800; white-space: nowrap;
+  font-size: clamp(10px, 2.1cqw, 21px); padding: .35em 1.1em; border-radius: 99px;
+  animation: colle .3s both; --r: 0deg;
+}
+.sticker {
+  position: absolute; z-index: 30; translate: -50% -50%;
+  padding: .3em .75em; background: var(--sc, var(--or)); color: var(--ink);
+  font-weight: 800; font-size: clamp(10px, 2.2cqw, 22px); white-space: nowrap;
+  border: 3px solid #fff; border-radius: 10px; box-shadow: 0 5px 0 rgba(0, 0, 0, .35);
+  transform: rotate(var(--r, -6deg));
+  animation: colle .38s cubic-bezier(.2, 1.6, .4, 1) both;
+}
+@keyframes colle { from { transform: rotate(var(--r, -6deg)) scale(1.9); opacity: 0; } to { transform: rotate(var(--r, -6deg)) scale(1); opacity: 1; } }
+.confetti { position: absolute; width: 1.1cqw; height: .7cqw; min-width: 5px; min-height: 3px; border-radius: 2px; z-index: 40; pointer-events: none; }
+
+/* ---------- Pilotage ---------- */
+.pilotage { display: grid; gap: 14px; }
+.temps { display: grid; gap: 6px; }
+.temps input { width: 100%; accent-color: var(--p2); margin: 0; }
+.chapitres { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
+.chapitres li {
+  min-width: 0; padding: 6px 8px 4px; border-top: 3px solid var(--bord);
+  font-size: 13px; font-weight: 600; color: var(--doux); transition: color .2s, border-color .2s;
+}
+.chapitres li small { display: block; font-family: var(--mono); font-weight: 400; font-size: 11px; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chapitres li.actif { color: var(--encre); border-color: var(--p2); }
+.commandes { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.bouton, .bascule button {
+  border: 2px solid var(--bord); background: var(--creux); color: var(--encre);
+  border-radius: 99px; padding: 6px 14px; font-weight: 600; font-size: 14px; cursor: pointer;
+}
+.bouton:hover, .bascule button:hover { border-color: var(--doux); }
+.bouton small { font-family: var(--mono); font-weight: 400; color: var(--doux); margin-left: 4px; }
+.bouton.principal { background: var(--p2); border-color: var(--p2); color: var(--ink); }
+.bouton[aria-pressed="true"] { background: var(--or); border-color: var(--or); color: var(--ink); }
+.bascule { display: inline-flex; flex-wrap: wrap; border: 2px solid var(--bord); border-radius: 22px; padding: 2px; gap: 2px; }
+.bascule button { border: 0; padding: 4px 12px; background: transparent; }
+.bascule button[aria-pressed="true"] { background: var(--encre); color: var(--ink); }
+.pousse { flex: 1; }
+
+/* ---------- Réglages ---------- */
+.reglages {
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 22px; padding: 18px 22px 22px;
+  display: grid; gap: 16px;
+}
+.reglages-tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.reglages h2 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 4vw, 36px); line-height: .9; margin: 0; color: var(--or); }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.presets > span { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--doux); }
+.grille-reglages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; }
+.reglage { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); align-items: center; gap: 12px; min-width: 0; }
+.reglage .lib { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--doux); }
+.curseur-val { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.curseur-val input { flex: 1; min-width: 0; accent-color: var(--or); margin: 0; }
+.curseur-val output { font-family: var(--mono); font-size: 13px; min-width: 3.5em; text-align: right; font-variant-numeric: tabular-nums; }
+select {
+  background: var(--creux); color: var(--encre); border: 2px solid var(--bord); border-radius: 12px;
+  padding: 6px 10px; font-weight: 600; font-size: 14px; max-width: 100%;
+}
+.cases { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- Six trappes ---------- */
+.trappes { display: grid; gap: 16px; }
+.trappes-tete { display: grid; gap: 6px; }
+.trappes h2 { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 4.4vw, 40px); line-height: .9; margin: 0; color: var(--or); }
+.trappes-tete p { margin: 0; color: var(--doux); max-width: 70ch; }
+.cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; }
+.carte-trappe {
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 18px; padding: 16px;
+  display: grid; grid-template-rows: auto 1fr auto; gap: 8px; min-width: 0;
+}
+.carte-trappe.choix { border-color: var(--or); box-shadow: 0 0 0 1px var(--or); }
+.carte-trappe h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 26px; line-height: .95; color: var(--encre); }
+.carte-trappe p { margin: 0; color: var(--doux); font-size: 14px; }
+.carte-trappe .pied { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.carte-trappe .marque { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--or); }
+.premieres { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.premieres span { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--doux); margin-right: 4px; }
+.premieres .bouton { font-size: 13px; padding: 4px 12px; }
+.premieres .bouton.choix { border-color: var(--or); }
+.avis { margin: 0; padding: 14px 16px; border-radius: 14px; background: var(--creux); border: 1px dashed var(--bord); color: var(--doux); font-size: 14.5px; }
+.avis strong { color: var(--encre); }
+
+/* ---------- Ce que ça demande ---------- */
+.notes {
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 22px; padding: 22px;
+  display: grid; gap: 14px;
+}
+.notes h2 { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 4.4vw, 40px); line-height: .9; margin: 0; color: var(--or); }
+dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; }
+dl div { min-width: 0; }
+dt { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--or); }
+dd { margin: 4px 0 0; color: var(--doux); max-width: 62ch; }
+dd code { font-family: var(--mono); font-size: 12.5px; color: var(--encre); background: var(--creux); border-radius: 4px; padding: 0 4px; }
+dd ul { margin: 4px 0 0; padding-left: 1.1em; }
+footer { font-size: 12.5px; color: var(--doux); font-family: var(--mono); }
+
+@media (max-width: 820px) {
+  dl, .grille-reglages { grid-template-columns: minmax(0, 1fr); }
+  .chapitres li small { display: none; }
+}
+@media (max-width: 460px) {
+  .reglage { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+
+<div class="page">
+  <header>
+    <div class="surtitre">Tricky Quiz · Battle Royale · maquette du projecteur</div>
+    <h1>Le Fantôme <span>à la trappe</span></h1>
+    <p class="chapeau">Pendant la question, chaque personne reste dans sa colonne. Au moment de dire la bonne réponse, une figure sort de chaque colonne (un avatar de la galerie, tiré au hasard) et <em>rejoue sa sélection comme elle s'est faite</em> : en courbe et en clics à la souris, en sauts de case en case à la manette. Puis le projecteur fait une feinte, les trappes s'ouvrent, et la dernière case condamnée tente une ruée vers la bonne. Six trappes à comparer plus bas.</p>
+  </header>
+
+  <div class="scene" id="scene" role="img" aria-label="L'écran de la Royale : deux colonnes de figures encadrent la question. Une boule de lumière sort de chaque figure, rejoue son trajet entre quatre réponses et se pose dans la case validée. Une feinte trompe la salle, les trappes des mauvaises réponses s'ouvrent, des boules tentent de se faufiler dans la bonne case et se font pousser dehors.">
+    <ul class="colonne gauche" id="col-gauche" aria-hidden="true"></ul>
+    <div class="centre">
+      <div class="haut mono"><span>Battle Royale · Q7</span><b id="enlice">50 en lice</b></div>
+      <div class="question">Quelle planète a le plus de lunes ?</div>
+      <div class="grille" id="grille"></div>
+      <div class="bas"><span class="mono"><span class="point">●</span> <span id="legende">toi · ton curseur rejoué</span></span><span class="mono" id="horloge">0,0 s</span></div>
+      <div class="frise" id="frise"></div>
+    </div>
+    <ul class="colonne droite" id="col-droite" aria-hidden="true"></ul>
+    <canvas class="toile" id="toile"></canvas>
+  </div>
+
+  <div class="pilotage">
+    <div class="temps">
+      <input type="range" id="curseur" min="0" max="20000" step="10" value="0" aria-label="Moment de la scène">
+      <ol class="chapitres" id="chapitres"></ol>
+    </div>
+    <div class="commandes">
+      <button type="button" class="bouton principal" id="lecture">Pause</button>
+      <button type="button" class="bouton" id="rejouer">Rejouer</button>
+      <button type="button" class="bouton" id="salle">Nouvelle salle <small id="graine">graine 1</small></button>
+      <span class="pousse"></span>
+      <button type="button" class="bouton" id="ralenti" aria-pressed="false">Ralenti ×½</button>
+    </div>
+  </div>
+
+  <section class="reglages" aria-labelledby="reglages-titre">
+    <div class="reglages-tete">
+      <h2 id="reglages-titre">Réglages</h2>
+      <div class="presets" role="group" aria-label="Préréglages">
+        <span>Situations</span>
+        <button type="button" class="bouton" data-preset="normale" aria-pressed="false">Normale</button>
+        <button type="button" class="bouton" data-preset="cohue" aria-pressed="true">La cohue</button>
+        <button type="button" class="bouton" data-preset="piege" aria-pressed="false">Le grand piège</button>
+      </div>
+    </div>
+    <div class="grille-reglages">
+      <div class="reglage"><span class="lib">Figures</span>
+        <div class="bascule" role="group" aria-label="Figures" data-cle="figure">
+          <button type="button" id="o-boules" data-val="boules">Boules lumineuses</button>
+          <button type="button" id="o-avatars" data-val="avatars">Avatars emoji</button>
+          <button type="button" id="o-galerie" data-val="galerie">Avatars de la galerie</button>
+        </div></div>
+      <div class="reglage"><span class="lib">Joueurs</span>
+        <div class="bascule" role="group" aria-label="Nombre de joueurs" data-cle="n">
+          <button type="button" id="o-n8" data-val="8">8</button>
+          <button type="button" id="o-n20" data-val="20">20</button>
+          <button type="button" id="o-n50" data-val="50">50</button>
+        </div></div>
+      <div class="reglage"><label class="lib" for="r-taille">Taille</label>
+        <div class="curseur-val"><input type="range" id="r-taille" min="60" max="200" step="5" value="150"><output id="v-taille" for="r-taille">150 %</output></div></div>
+      <div class="reglage"><label class="lib" for="r-bouscule">Bousculade</label>
+        <div class="curseur-val"><input type="range" id="r-bouscule" min="0" max="100" step="5" value="85"><output id="v-bouscule" for="r-bouscule">85</output></div></div>
+      <div class="reglage"><span class="lib">Foule</span>
+        <div class="bascule" role="group" aria-label="Répartition des réponses" data-cle="foule">
+          <button type="button" id="o-repartie" data-val="repartie">Répartie</button>
+          <button type="button" id="o-saturne" data-val="saturne">Ruée sur Saturne</button>
+          <button type="button" id="o-jupiter" data-val="jupiter">Piège Jupiter</button>
+        </div></div>
+      <div class="reglage"><label class="lib" for="r-feinte">Feinte</label>
+        <select id="r-feinte">
+          <option value="hasard">Une différente à chaque salle</option>
+          <option value="aucune">Aucune</option>
+          <option value="faux-vert">Le faux vert</option>
+          <option value="hesite">La trappe qui hésite</option>
+          <option value="coupure">La coupure de courant</option>
+          <option value="pub">Après la pub</option>
+          <option value="begaie">Le compte qui bégaie</option>
+          <option value="eternue">L'éternuement</option>
+          <option value="enveloppe">La mauvaise enveloppe</option>
+          <option value="attente">La musique d'attente</option>
+          <option value="pile">Pile ou face</option>
+          <option value="generique">Le générique de fin</option>
+        </select></div>
+      <div class="reglage"><span class="lib">Resquilleurs</span>
+        <div class="bascule" role="group" aria-label="Resquilleurs" data-cle="resq">
+          <button type="button" id="o-aucun" data-val="aucun">Aucun</button>
+          <button type="button" id="o-quelques" data-val="quelques">Quelques-uns</button>
+          <button type="button" id="o-moitie" data-val="moitie">La moitié</button>
+        </div></div>
+      <div class="reglage"><span class="lib">Entrée</span>
+        <div class="bascule" role="group" aria-label="Souris ou manette dans la salle" data-cle="entree">
+          <button type="button" id="o-mixte" data-val="mixte">Mixte</button>
+          <button type="button" id="o-souris" data-val="souris">Tout souris</button>
+          <button type="button" id="o-manette" data-val="manette">Tout manette</button>
+        </div></div>
+      <div class="reglage"><span class="lib">Toi</span>
+        <div class="bascule" role="group" aria-label="Ton entrée" data-cle="toiEntree">
+          <button type="button" id="o-toi-souris" data-val="souris">🖱️ Souris</button>
+          <button type="button" id="o-toi-manette" data-val="manette">🎮 Manette</button>
+        </div></div>
+      <div class="reglage"><label class="lib" for="r-trappe">Trappe</label>
+        <select id="r-trappe">
+          <option value="nouvelles">Les nouvelles, une par dalle</option>
+          <option value="mix">Toutes, une par dalle</option>
+          <option value="volets">Les volets</option>
+          <option value="lames">Les lames</option>
+          <option value="vitrail">Le vitrail</option>
+          <option value="eau">L'eau</option>
+          <option value="trou-noir">Le trou noir</option>
+          <option value="charniere">Charnière basse</option>
+          <option value="battant">Double battant</option>
+          <option value="effritement">L'effritement</option>
+          <option value="siphon">Le siphon</option>
+          <option value="ejectable">Le siège éjectable</option>
+        </select></div>
+      <div class="reglage"><span class="lib">Mot de la fin</span>
+        <div class="bascule" role="group" aria-label="Le mot de la fin" data-cle="motFin">
+          <button type="button" id="o-mf-deux" data-val="deux">Les deux</button>
+          <button type="button" id="o-mf-fun" data-val="fun">Fun fact</button>
+          <button type="button" id="o-mf-mnemo" data-val="mnemo">Mnémo</button>
+          <button type="button" id="o-mf-aucun" data-val="aucun">Aucun</button>
+        </div></div>
+      <div class="reglage"><span class="lib">Fantôme</span>
+        <div class="bascule" role="group" aria-label="Vitesse du fantôme" data-cle="vitesse">
+          <button type="button" id="o-v1" data-val="1">×1</button>
+          <button type="button" id="o-v14" data-val="1.4">×1,4</button>
+          <button type="button" id="o-v2" data-val="2">×2</button>
+        </div></div>
+      <div class="reglage"><span class="lib">Détails</span>
+        <div class="cases">
+          <button type="button" class="bouton" id="o-yeux" data-bool="yeux" aria-pressed="true">Yeux</button>
+          <button type="button" class="bouton" id="o-trainees" data-bool="trainees" aria-pressed="true">Traînées</button>
+        </div></div>
+    </div>
+  </section>
+
+  <section class="trappes" aria-labelledby="trappes-titre">
+    <div class="trappes-tete">
+      <h2 id="trappes-titre">Cinq trappes de plus</h2>
+      <p>Plus soignées que les premières : des matières (bois, verre, eau, lumière) plutôt que des gags. Chaque carte relance la scène sur sa trappe, juste avant l'ouverture. Par défaut, la scène en montre trois à chaque salle.</p>
+    </div>
+    <ul class="cartes" id="cartes">
+      <li class="carte-trappe" data-carte="volets"><h3>Les volets</h3><p>La dalle se plie en quatre triangles qui basculent vers le fond, comme une boîte qu'on ouvre par-dessous. Le centre cède d'abord, la foule glisse vers lui.</p><div class="pied"><span class="marque">géométrique</span><button type="button" class="bouton" data-voir="volets">Voir</button></div></li>
+      <li class="carte-trappe" data-carte="lames"><h3>Les lames</h3><p>Six lamelles pivotent l'une après l'autre, comme un store qu'on ouvre. La vague descend, et les rangées tombent dans son ordre.</p><div class="pied"><span class="marque">la plus lisible</span><button type="button" class="bouton" data-voir="lames">Voir</button></div></li>
+      <li class="carte-trappe" data-carte="vitrail"><h3>Le vitrail</h3><p>La dalle se fêle depuis un point d'impact, puis éclate. Les éclats tombent en tournoyant et accrochent la lumière ; chaque boule part avec le sien.</p><div class="pied"><span class="marque">la plus spectaculaire</span><button type="button" class="bouton" data-voir="vitrail">Voir</button></div></li>
+      <li class="carte-trappe" data-carte="eau"><h3>L'eau</h3><p>La dalle se brouille et devient une eau sombre aux reflets mouvants. Les boules coulent doucement, avec des ronds dans l'eau, en virant au bleu.</p><div class="pied"><span class="marque">la plus calme</span><button type="button" class="bouton" data-voir="eau">Voir</button></div></li>
+      <li class="carte-trappe" data-carte="trou-noir"><h3>Le trou noir</h3><p>La dalle est aspirée en tournant. Un disque de lumière se met à tourner autour d'un horizon noir, et les boules s'étirent en spirale avant de disparaître.</p><div class="pied"><span class="marque">la plus cosmique</span><button type="button" class="bouton" data-voir="trou-noir">Voir</button></div></li>
+    </ul>
+    <div class="premieres">
+      <span>Les premières</span>
+      <button type="button" class="bouton" data-voir="charniere">Charnière basse</button>
+      <button type="button" class="bouton" data-voir="battant">Double battant</button>
+      <button type="button" class="bouton" data-voir="effritement">L'effritement</button>
+      <button type="button" class="bouton" data-voir="siphon">Le siphon</button>
+      <button type="button" class="bouton" data-voir="ejectable">Le siège éjectable</button>
+    </div>
+    <p class="avis"><strong>Mon choix :</strong> les lames pour la trappe de tous les jours. La vague se lit d'un coup d'œil, même à cinquante, et l'ordre des chutes suit les rangées. Le vitrail pour les grands moments : la dernière question, ou une case qui a attiré la moitié de la salle. L'eau ferait une belle trappe pour une Royale plus lente. Le trou noir ne va bien qu'aux questions d'astronomie.</p>
+  </section>
+
+  <section class="notes" aria-labelledby="notes-titre">
+    <h2 id="notes-titre">Ce que ça demande</h2>
+    <dl>
+      <div><dt>La sélection, rejouée</dt><dd>
+        <ul>
+          <li><b>Souris</b> : la boule glisse en courbe, flotte un peu sur la case survolée et clique (onde blanche). Un changement d'avis se voit : la Royale l'autorise jusqu'au chrono, et le compteur de la case redescend.</li>
+          <li><b>Manette</b> : le focus part de la première proposition (<code>data-gamepad-default</code>), saute d'une case à sa voisine à chaque pression, passe par une voisine pour une diagonale, cogne parfois le bord, et valide d'un Ⓐ. Les boules à anneau doré sont des manettes, comme l'anneau de focus du jeu.</li>
+          <li><b>Ton écran</b> montre ta sélection comme tu l'as vue : le survol rose ou l'anneau doré, puis la case choisie en bleu.</li>
+        </ul></dd></div>
+      <div><dt>Les feintes</dt><dd>Dix, une différente à chaque salle :
+        <ul>
+          <li><b>Le faux vert</b> : la première trappe s'allume en vert, ses boules sautent de joie… puis elle s'ouvre.</li>
+          <li><b>La trappe qui hésite</b> : la bonne dalle commence à basculer, sa foule glisse vers la charnière, puis elle se referme.</li>
+          <li><b>La coupure de courant</b> : noir complet, une lampe torche cherche, seules les boules brillent.</li>
+          <li><b>Après la pub</b> : Tricky Cola coupe la révélation.</li>
+          <li><b>Le compte qui bégaie</b> : 3… 2… 2… 2,5…</li>
+          <li><b>L'éternuement</b> : « a… a… ATCHOUM ! », et toute la salle est soufflée contre les murs des cases.</li>
+          <li><b>La mauvaise enveloppe</b> : « La bonne réponse est… Paris. » Mauvaise enveloppe.</li>
+          <li><b>La musique d'attente</b> : « Veuillez patienter », et la foule se dandine en rythme.</li>
+          <li><b>Pile ou face</b> : une pièce géante décide si on donne la réponse. Face : on fait durer.</li>
+          <li><b>Le générique de fin</b> : les crédits défilent… alors qu'on n'a pas la réponse.</li>
+        </ul></dd></div>
+      <div><dt>La bousculade</dt><dd>Les boules se poussent pour de vrai : une petite simulation (ressort vers sa place, chocs, murs de la case, coups d'épaule au hasard). Elle est calculée d'avance, à pas fixe, depuis la graine : on peut revenir en arrière dans la frise, et tous les écrans verraient la même cohue. Dans le jeu, il faudrait la faire tourner en coordonnées relatives, pas en pixels.</dd></div>
+      <div><dt>La ruée</dt><dd>Avant la dernière trappe, une partie de ses boules se faufile dans la bonne case. La foule serre les rangs, la case clignote d'or, puis le vert tombe et les resquilleurs sont renvoyés dans leur trou : « Pas ta case ! »</dd></div>
+      <div><dt>D'où partent les boules</dt><dd>De l'emoji de chaque figure : <code>colonnes-de-royale.tsx</code> le marque déjà d'un <code>data-boite</code>. Les cœurs se perdent dans les colonnes au moment de la chute ; le gradin de <code>grille-de-royale.tsx</code> pourrait se raccourcir.</dd></div>
+      <div><dt>Ce qu'il faut capter</dt><dd>Les changements de case de chaque personne, avec leur instant (souris, clavier, manette). Une colonne facultative : migration additive. Les feintes, les resquilleurs et les coups d'épaule se tirent de la graine de la question.</dd></div>
+      <div><dt>Le mot de la fin</dt><dd>Après le verdict, une personne qui a eu juste s'avance au milieu et dit le fun fact de la question (<code>explanation</code>), puis son moyen mnémotechnique (<code>mnemonic</code>), quand ils existent. Une question signalée douteuse (<code>factCheck</code> à « flagged ») garderait son fun fact pour elle.</dd></div>
+      <div><dt>La durée</dt><dd>Avec une feinte et une ruée, la scène dure une vingtaine de secondes. Pour une longue partie : une feinte toutes les cinq questions, et le fantôme ×3 au-delà de la dixième.</dd></div>
+    </dl>
+  </section>
+
+  <footer>Salle inventée : prénoms, trajets, vies et bousculades tirés d'une graine. Ta figure est bordée d'or, ta boule entourée de blanc.</footer>
+</div>
+
+<script>
+(() => {
+  /* ---------- La galerie d'avatars, reprise telle quelle de « Création d'avatar », dans son propre espace de noms ---------- */
+  const AV = (() => {
+  const TAU = Math.PI * 2;
+  const PALETTE = ["#1fb8de", "#ffc63d", "#a46bff", "#ff9a3d", "#e8dcff", "#6d8bff", "#f7a1ff", "#2ee6c8", "#ff8f6b", "#9be15d", "#ff5fa8"];
+  const FORMES = ["rond", "etoile", "coeur", "fleur", "nuage", "goutte"];
+  const ACCESSOIRES = ["couronne", "beret", "haut-de-forme", "casquette", "lunettes", "moustache", "antennes", "noeud", "viking", "bandeau"];
+  const BOUCLE = 5600, T_OUV = 3250, T_VERT = 3550;
+  const RAYON = { gros: 0.085, neuf: 0.042, foule: 0.017 };
+  const NOMBRES = { gros: [1, 1, 1], neuf: [6, 3, 1], foule: [30, 20, 4] };
+  const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Outils ---------- */
+  const tirage = (a) => () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const melanger = (liste, r) => { const l = [...liste]; for (let i = l.length - 1; i > 0; i--) { const k = Math.floor(r() * (i + 1)); [l[i], l[k]] = [l[k], l[i]]; } return l; };
+  const hash = (a) => { const s = Math.sin(a) * 43758.5453; return s - Math.floor(s); };
+  const borne = (x, a, b) => Math.max(a, Math.min(b, x));
+  const doux = (x) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
+  const rebond = (x) => 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2;
+  const rvb = (hex) => { const n = parseInt(hex.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+  const rgba = (hex, a) => `rgba(${rvb(hex).join(",")},${a})`;
+  const eclaircir = (hex, f) => `rgb(${rvb(hex).map((c) => Math.round(c + (255 - c) * f)).join(",")})`;
+  const assombrir = (hex, f) => `rgb(${rvb(hex).map((c) => Math.round(c * (1 - f))).join(",")})`;
+
+  /* ---------- Ce que chaque figure porte avec elle ---------- */
+  // Le pointillé : des points plus serrés côté lumière, comme une sphère éclairée en haut à gauche.
+  const pointsDe = (r) => {
+    const pts = [];
+    while (pts.length < 150) {
+      const u = r() * 2 - 1, v = r() * 2 - 1;
+      if (u * u + v * v > 0.92) continue;
+      const lumiere = (-u * 0.5 - v * 0.6 + 1) / 2;
+      if (r() < 0.1 + 0.9 * lumiere ** 1.2) pts.push([u, v, 0.7 + r() * 0.6, r() * TAU]);
+    }
+    return pts;
+  };
+  // Les invaders : un motif symétrique de 5 × 5, deux images pour les pattes.
+  const motifDe = (r) => {
+    const ligne = (p) => { const a = [r() < p, r() < p, r() < p]; return [a[0], a[1], a[2], a[1], a[0]].map(Number); };
+    const haut = ligne(0.55);
+    if (!haut.some(Boolean)) haut[2] = 1;
+    const corps = [haut, [1, 0, 1, 0, 1], [1, 1, 1, 1, 1], ligne(0.7)];
+    const pattes1 = ligne(0.5), pattes2 = pattes1.map((b, i) => (i === 2 ? b : 1 - b));
+    return [[...corps, pattes1], [...corps, pattes2]];
+  };
+
+  const peupler = (mode, graine) => {
+    const r = tirage(graine);
+    const [ng, nd, nh] = NOMBRES[mode];
+    const couleurs = melanger(PALETTE, r), accs = melanger(ACCESSOIRES, r);
+    const grille = (n) => { const cols = Math.ceil(Math.sqrt(n * 1.15)), rows = Math.ceil(n / cols); return (i) => ({ u: ((i % cols) + 0.5) / cols, v: (Math.floor(i / cols) + 0.5) / rows, cols, rows }); };
+    const gG = grille(ng), gD = grille(nd), figs = [];
+    for (let i = 0; i < ng + nd; i++) {
+      const g = i < ng, k = g ? i : i - ng, s = (g ? gG : gD)(k);
+      const ju = ((r() - 0.5) * 0.35) / s.cols, jv = ((r() - 0.5) * 0.3) / s.rows;
+      figs.push({
+        cote: g ? "g" : "d",
+        u: 0.12 + (s.u + ju) * 0.76, v: 0.38 + (s.v + jv) * 0.52,
+        couleur: couleurs[i % couleurs.length], phase: r() * TAU, graine: r() * 1000, tilt: (r() - 0.5) * 0.5,
+        forme: FORMES[Math.floor(r() * FORMES.length)], acc: accs[i % accs.length], ordre: r(),
+        saut: !g && k < nh ? k : -1, cible: { u: 0.74 + r() * 0.12, v: 0.42 + (k % 4) * 0.13 },
+        motif: motifDe(r), points: pointsDe(r), chuteOrdre: Array.from({ length: 25 }, () => r()),
+      });
+    }
+    return figs;
+  };
+
+  /* ---------- Les yeux : douze façons de regarder, communes à presque toutes les figures ---------- */
+  const ENCRE = "#2b0f52";
+  const ovale = (c, x, y, rx, ry) => { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, TAU); };
+  const arcJoie = (c, x, y, er, lw) => { c.beginPath(); c.arc(x, y + er * 0.4, er * 0.85, Math.PI * 1.15, Math.PI * 1.85); c.lineWidth = lw; c.stroke(); };
+  const croix = (c, x, y, s) => { c.beginPath(); c.moveTo(x - s, y - s); c.lineTo(x + s, y + s); c.moveTo(x + s, y - s); c.lineTo(x - s, y + s); c.stroke(); };
+  const coeur = (c, x, y, s) => { c.beginPath(); c.moveTo(x, y + s * 0.9); c.bezierCurveTo(x - s * 1.3, y, x - s * 0.8, y - s * 1.1, x, y - s * 0.35); c.bezierCurveTo(x + s * 0.8, y - s * 1.1, x + s * 1.3, y, x, y + s * 0.9); };
+  const etincelle = (c, x, y, s, t) => { c.save(); c.translate(x, y); c.rotate(t * 0.004); c.beginPath(); for (let k = 0; k < 8; k++) { const a = (k * Math.PI) / 4, rr = k % 2 ? s * 0.35 : s; c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } c.closePath(); c.fill(); c.restore(); };
+  const paire = (cx, r) => [cx - r * 0.36, cx + r * 0.36];
+  const tombe = (e) => e.p > 0.05;
+  const trait = (c, lw) => { c.strokeStyle = ENCRE; c.lineWidth = lw; c.lineCap = "round"; c.lineJoin = "round"; };
+
+  const YEUX = {
+    ronds(c, cx, cy, r, e, o) {
+      const blanc = o.blanc ?? "#ffffff", encre = o.encre ?? ENCRE;
+      const er = r * (e.humeur === "peur" ? 0.33 : 0.27);
+      c.lineWidth = Math.max(1, r * 0.08); c.strokeStyle = encre; c.lineCap = "round";
+      for (const x0 of paire(cx, r)) {
+        const x = x0 + e.regard.x * r * 0.1, y = cy + e.regard.y * r * 0.08;
+        if (e.humeur === "joie") { arcJoie(c, x, y, er, Math.max(1.3, r * 0.1)); continue; }
+        if (e.clos) { c.beginPath(); c.moveTo(x - er, y); c.lineTo(x + er, y); c.stroke(); continue; }
+        c.fillStyle = blanc; ovale(c, x, y, er, er * 1.15); c.fill(); if (!o.sansContour) c.stroke();
+        const pr = er * (e.humeur === "peur" ? 0.36 : 0.55);
+        c.fillStyle = encre; c.beginPath(); c.arc(x + e.regard.x * (er - pr) * 0.85, y + e.regard.y * (er - pr) * 0.85, pr, 0, TAU); c.fill();
+      }
+    },
+    points(c, cx, cy, r, e) {
+      const er = r * (e.humeur === "peur" ? 0.13 : 0.1), lw = Math.max(1.2, r * 0.08);
+      c.fillStyle = "rgba(255,95,168,.38)";
+      for (const s of [-1, 1]) { ovale(c, cx + s * r * 0.5, cy + r * 0.3, r * 0.15, r * 0.08); c.fill(); }
+      trait(c, lw); c.fillStyle = ENCRE;
+      for (const x0 of paire(cx, r * 0.85)) {
+        const x = x0 + e.regard.x * r * 0.06, y = cy + e.regard.y * r * 0.05;
+        if (tombe(e)) croix(c, x, y, er * 1.2);
+        else if (e.humeur === "joie") arcJoie(c, x, y, er * 1.5, lw);
+        else if (e.clos) { c.beginPath(); c.moveTo(x - er, y); c.lineTo(x + er, y); c.stroke(); }
+        else { ovale(c, x, y, er, er * 1.3); c.fill(); }
+      }
+    },
+    tarte(c, cx, cy, r, e) {
+      const er = r * 0.25, lw = Math.max(1, r * 0.07);
+      trait(c, lw);
+      for (const x of paire(cx, r * 0.8)) {
+        if (tombe(e)) { croix(c, x, cy, er * 0.8); continue; }
+        if (e.humeur === "joie") { arcJoie(c, x, cy, er, lw * 1.3); continue; }
+        const rx = er * 0.82, ry = e.clos ? er * 0.12 : er * 1.45;
+        c.fillStyle = "#ffffff"; ovale(c, x, cy, rx, ry); c.fill(); c.stroke();
+        if (e.clos) continue;
+        const pr = e.humeur === "peur" ? 0.32 : 0.62;
+        const px = x + e.regard.x * rx * 0.3, py = cy + e.regard.y * ry * 0.3 + ry * 0.1;
+        c.save(); ovale(c, x, cy, rx, ry); c.clip();
+        c.fillStyle = ENCRE; ovale(c, px, py, rx * pr, ry * pr * 0.9); c.fill();
+        // L'entaille en part de tarte des dessins animés des années trente.
+        if (e.humeur !== "peur") { c.fillStyle = "#ffffff"; c.beginPath(); c.moveTo(px, py); c.arc(px, py, Math.max(rx, ry), -Math.PI * 0.44, -Math.PI * 0.2); c.closePath(); c.fill(); }
+        c.restore();
+      }
+    },
+    manga(c, cx, cy, r, e) {
+      const er = r * 0.28, lw = Math.max(1.2, r * 0.09), coul = e.couleur ?? "#a46bff";
+      trait(c, lw);
+      paire(cx, r * 0.95).forEach((x, k) => {
+        if (e.humeur === "joie" || tombe(e)) {
+          arcJoie(c, x, cy, er, lw * 1.2);
+          if (e.humeur === "joie" && r > 10) { c.fillStyle = "#ffe27a"; etincelle(c, x + er * (k ? 1.2 : -1.2), cy - er * 1.2, er * 0.4, e.t); }
+          return;
+        }
+        const rx = er, ry = e.clos ? er * 0.1 : er * 1.3;
+        c.fillStyle = "#ffffff"; ovale(c, x, cy, rx, ry); c.fill();
+        if (!e.clos) {
+          c.save(); ovale(c, x, cy, rx, ry); c.clip();
+          const pe = e.humeur === "peur" ? 0.45 : 1, ix = x + e.regard.x * rx * 0.2, iy = cy + e.regard.y * ry * 0.15 + ry * 0.1;
+          const g = c.createLinearGradient(ix, iy - ry, ix, iy + ry); g.addColorStop(0, assombrir(coul, 0.55)); g.addColorStop(1, eclaircir(coul, 0.25));
+          c.fillStyle = g; ovale(c, ix, iy, rx * 0.78 * pe, ry * 0.82 * pe); c.fill();
+          c.fillStyle = ENCRE; ovale(c, ix, iy, rx * 0.36 * pe, ry * 0.4 * pe); c.fill();
+          c.fillStyle = "#ffffff"; ovale(c, ix - rx * 0.28, iy - ry * 0.3, rx * 0.26, ry * 0.22); c.fill(); ovale(c, ix + rx * 0.25, iy + ry * 0.3, rx * 0.11, ry * 0.09); c.fill();
+          c.restore();
+        }
+        // Les cils : un trait épais sur le haut de l'œil.
+        c.lineWidth = lw * 1.5; c.beginPath(); c.ellipse(x, cy, rx * 1.02, ry * 1.02 + 0.1, 0, Math.PI * 1.05, Math.PI * 1.95); c.stroke();
+      });
+    },
+    chat(c, cx, cy, r, e) {
+      const er = r * 0.27, lw = Math.max(1, r * 0.07);
+      trait(c, lw);
+      paire(cx, r).forEach((x, k) => {
+        if (e.humeur === "joie" || tombe(e)) { arcJoie(c, x, cy, er, lw * 1.3); return; }
+        if (e.clos) { c.beginPath(); c.moveTo(x - er, cy); c.quadraticCurveTo(x, cy + er * 0.3, x + er, cy); c.stroke(); return; }
+        // L'amande, relevée vers l'extérieur ; la fente s'ouvre en grand quand on a peur.
+        c.save(); c.translate(x, cy); c.rotate((k ? -1 : 1) * 0.18);
+        c.beginPath(); c.moveTo(-er * 1.15, 0); c.quadraticCurveTo(0, -er * 1.25, er * 1.15, 0); c.quadraticCurveTo(0, er * 1.25, -er * 1.15, 0); c.closePath();
+        const g = c.createRadialGradient(0, 0, 0, 0, 0, er * 1.2); g.addColorStop(0, "#f4ff8a"); g.addColorStop(1, "#8fcf3c");
+        c.fillStyle = g; c.fill(); c.stroke(); c.clip();
+        c.fillStyle = ENCRE; ovale(c, e.regard.x * er * 0.35, e.regard.y * er * 0.2, er * (e.humeur === "peur" ? 0.6 : 0.14), er * 0.85); c.fill();
+        c.restore();
+      });
+    },
+    cyclope(c, cx, cy, r, e) {
+      const er = r * 0.42, lw = Math.max(1.2, r * 0.08), coul = e.couleur ?? "#6d8bff", peur = e.humeur === "peur";
+      trait(c, lw);
+      if (tombe(e)) { croix(c, cx, cy, er * 0.6); return; }
+      if (e.humeur === "joie") { arcJoie(c, cx, cy, er, lw * 1.4); return; }
+      const rx = er * (peur ? 1.15 : 1), ry = e.clos ? er * 0.08 : rx;
+      c.fillStyle = "#ffffff"; ovale(c, cx, cy, rx, ry); c.fill(); c.stroke();
+      if (e.clos) return;
+      const pe = peur ? 0.35 : 1, ix = cx + e.regard.x * er * 0.35, iy = cy + e.regard.y * er * 0.3;
+      c.fillStyle = assombrir(coul, 0.2); c.beginPath(); c.arc(ix, iy, er * 0.55 * pe, 0, TAU); c.fill();
+      c.fillStyle = ENCRE; c.beginPath(); c.arc(ix, iy, er * 0.28 * pe, 0, TAU); c.fill();
+      c.fillStyle = "#ffffff"; c.beginPath(); c.arc(ix - er * 0.18, iy - er * 0.2, er * 0.12, 0, TAU); c.fill();
+    },
+    paupieres(c, cx, cy, r, e) {
+      const er = r * 0.27, lw = Math.max(1, r * 0.07), peau = assombrir(e.couleur ?? "#a46bff", 0.28);
+      // Blasés par défaut ; la peur les réveille d'un coup.
+      const niveau = e.clos || tombe(e) ? 1 : e.humeur === "peur" ? 0 : e.humeur === "joie" ? 0.32 : 0.56;
+      trait(c, lw);
+      for (const x of paire(cx, r)) {
+        c.save(); ovale(c, x, cy, er, er * 1.1); c.fillStyle = "#ffffff"; c.fill(); c.clip();
+        c.fillStyle = ENCRE; c.beginPath(); c.arc(x + e.regard.x * er * 0.4, cy + er * 0.25 + e.regard.y * er * 0.2, er * (e.humeur === "peur" ? 0.3 : 0.5), 0, TAU); c.fill();
+        const bas = cy - er * 1.1 + er * 2.2 * niveau;
+        c.fillStyle = peau; c.fillRect(x - er * 1.2, cy - er * 1.3, er * 2.4, bas - (cy - er * 1.3));
+        c.beginPath(); c.moveTo(x - er * 1.1, bas); c.lineTo(x + er * 1.1, bas); c.stroke();
+        c.restore();
+        ovale(c, x, cy, er, er * 1.1); c.stroke();
+      }
+    },
+    spirales(c, cx, cy, r, e) {
+      const er = r * 0.27, lw = Math.max(1, r * 0.06), v = e.humeur === "peur" || tombe(e) ? 0.02 : 0.006;
+      paire(cx, r).forEach((x, k) => {
+        trait(c, lw);
+        if (e.clos) { c.beginPath(); c.moveTo(x - er, cy); c.lineTo(x + er, cy); c.stroke(); return; }
+        c.fillStyle = "#ffffff"; ovale(c, x, cy, er, er * 1.1); c.fill(); c.stroke();
+        // Hypnotisés : la spirale tourne plus vite quand ça tourne mal.
+        c.beginPath();
+        const rot = e.t * v * (k ? 1 : -1);
+        for (let i = 0; i <= 40; i++) { const a = rot + i * 0.42, rr = er * 0.9 * (i / 40); const px = x + Math.cos(a) * rr, py = cy + Math.sin(a) * rr * 1.1; if (i) c.lineTo(px, py); else c.moveTo(px, py); }
+        c.lineWidth = Math.max(1, er * 0.13); c.stroke();
+      });
+    },
+    coeurs(c, cx, cy, r, e) {
+      const er = r * 0.27, lw = Math.max(1, r * 0.07);
+      const bat = 1 + 0.14 * Math.max(0, Math.sin(e.t * (e.humeur === "joie" ? 0.02 : 0.009)));
+      for (const x of paire(cx, r)) {
+        trait(c, lw);
+        if (e.clos) { c.beginPath(); c.moveTo(x - er, cy); c.lineTo(x + er, cy); c.stroke(); continue; }
+        c.fillStyle = "#ffffff"; ovale(c, x, cy, er, er * 1.12); c.fill(); c.stroke();
+        const s = er * 0.62 * bat * (e.humeur === "peur" ? 0.55 : e.humeur === "joie" ? 1.3 : 1);
+        const px = x + e.regard.x * er * 0.25, py = cy + e.regard.y * er * 0.2;
+        c.fillStyle = "#ff3d7f"; coeur(c, px, py, s); c.fill();
+        if (tombe(e)) { c.strokeStyle = "#ffffff"; c.lineWidth = Math.max(1, s * 0.2); c.beginPath(); c.moveTo(px, py - s * 0.35); c.lineTo(px - s * 0.2, py); c.lineTo(px + s * 0.15, py + s * 0.3); c.lineTo(px, py + s * 0.85); c.stroke(); }
+      }
+    },
+    boutons(c, cx, cy, r, e) {
+      const er = r * 0.24;
+      paire(cx, r).forEach((x, k) => {
+        c.save(); c.translate(x + e.regard.x * er * 0.15, cy + e.regard.y * er * 0.1);
+        // Quand la peluche tombe, un bouton se découd.
+        if (tombe(e) && k === 1) { c.translate(e.p * er * 0.6, e.p * er * 2.6); c.rotate(e.p * 4); }
+        c.rotate((k ? 0.3 : -0.2) + (e.humeur === "peur" ? Math.sin(e.t * 0.06 + k) * 0.5 : 0) + (e.humeur === "joie" ? Math.sin(e.t * 0.012) * 0.4 : 0));
+        if (e.clos) c.scale(1, 0.15);
+        c.fillStyle = "#2b2440"; c.beginPath(); c.arc(0, 0, er, 0, TAU); c.fill();
+        c.strokeStyle = "#5a4d82"; c.lineWidth = Math.max(1, er * 0.16); c.beginPath(); c.arc(0, 0, er * 0.78, 0, TAU); c.stroke();
+        c.fillStyle = "#140a24";
+        for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { c.beginPath(); c.arc(a * er * 0.28, b * er * 0.28, er * 0.12, 0, TAU); c.fill(); }
+        c.strokeStyle = "#ffeaf6"; c.lineWidth = Math.max(1, er * 0.11); c.lineCap = "round";
+        c.beginPath(); c.moveTo(-er * 0.28, -er * 0.28); c.lineTo(er * 0.28, er * 0.28); c.moveTo(er * 0.28, -er * 0.28); c.lineTo(-er * 0.28, er * 0.28); c.stroke();
+        c.restore();
+      });
+    },
+    led(c, cx, cy, r, e) {
+      const er = r * 0.24, coul = "#7ff3ff";
+      // À la chute, l'écran grésille.
+      if (tombe(e) && Math.floor(e.t / 60) % 2) return;
+      c.save(); c.shadowColor = coul; c.shadowBlur = Math.max(4, er * 1.2); c.fillStyle = coul; c.strokeStyle = coul; c.lineCap = "round"; c.lineJoin = "round"; c.lineWidth = Math.max(1.5, er * 0.35);
+      paire(cx, r).forEach((x0, k) => {
+        const x = x0 + e.regard.x * er * 0.35, y = cy + e.regard.y * er * 0.3;
+        if (e.humeur === "joie") { c.beginPath(); c.moveTo(x - er * 0.8, y + er * 0.3); c.lineTo(x, y - er * 0.5); c.lineTo(x + er * 0.8, y + er * 0.3); c.stroke(); return; }
+        if (e.humeur === "peur") { const s = k ? -1 : 1; c.beginPath(); c.moveTo(x - s * er * 0.6, y - er * 0.7); c.lineTo(x + s * er * 0.5, y); c.lineTo(x - s * er * 0.6, y + er * 0.7); c.stroke(); return; }
+        if (e.clos) { c.beginPath(); c.moveTo(x - er * 0.8, y); c.lineTo(x + er * 0.8, y); c.stroke(); return; }
+        c.beginPath(); c.roundRect(x - er * 0.45, y - er * 0.9, er * 0.9, er * 1.8, er * 0.45); c.fill();
+      });
+      c.restore();
+    },
+    pointille(c, cx, cy, r, e) {
+      const er = r * 0.28, ds = Math.max(0.7, r * 0.035);
+      c.fillStyle = "#ffeaf6";
+      const point = (x, y, s = 1) => { c.beginPath(); c.arc(x, y, ds * s, 0, TAU); c.fill(); };
+      for (const x0 of paire(cx, r)) {
+        if (e.clos) { for (let i = 0; i <= 6; i++) point(x0 - er + (2 * er * i) / 6, cy); continue; }
+        if (e.humeur === "joie" || tombe(e)) { for (let i = 0; i <= 7; i++) { const a = Math.PI * (1.15 + (0.7 * i) / 7); point(x0 + Math.cos(a) * er * 0.85, cy + er * 0.4 + Math.sin(a) * er * 0.85, 1.2); } continue; }
+        const m = Math.max(10, Math.round(er * 1.6));
+        for (let i = 0; i < m; i++) { const a = (i / m) * TAU; point(x0 + Math.cos(a) * er, cy + Math.sin(a) * er * 1.12); }
+        // La pupille : des points en tournesol, à l'angle d'or.
+        const pr = er * (e.humeur === "peur" ? 0.3 : 0.5), px = x0 + e.regard.x * er * 0.4, py = cy + e.regard.y * er * 0.35;
+        for (let i = 0; i < 18; i++) { const a = i * 2.39996, rr = pr * Math.sqrt(i / 18); point(px + Math.cos(a) * rr, py + Math.sin(a) * rr, 1.15); }
+      }
+    },
+  };
+  let typeYeux = "ronds";
+  const yeux = (c, cx, cy, r, e, o = {}) => {
+    if (r < 3.4) return;
+    c.save();
+    const type = e.yeux ?? typeYeux;
+    (YEUX[type] ?? YEUX.ronds)(c, cx, cy, r, e, type === "ronds" ? o : {});
+    c.restore();
+  };
+  // Étirée dans le sens de la course, comme dans un dessin animé.
+  const etirer = (c, e, dessin, force = 1) => {
+    const st = 1 + Math.min(0.45, e.vit * 0.12 * force);
+    c.save(); c.rotate(e.ang); c.scale(st, 1 / st); c.rotate(-e.ang); dessin(); c.restore();
+  };
+  const disque = (c, r) => { c.beginPath(); c.arc(0, 0, r, 0, TAU); };
+
+  /* ---------- Les gommettes : leurs formes ---------- */
+  const forme = (c, nom, r) => {
+    c.beginPath();
+    if (nom === "etoile") {
+      for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + (k * Math.PI) / 5, rr = k % 2 ? r * 0.55 : r * 1.12; c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+      c.closePath();
+    } else if (nom === "coeur") {
+      c.moveTo(0, r * 0.95);
+      c.bezierCurveTo(-r * 1.25, r * 0.05, -r * 0.85, -r * 1.05, 0, -r * 0.4);
+      c.bezierCurveTo(r * 0.85, -r * 1.05, r * 1.25, r * 0.05, 0, r * 0.95);
+    } else if (nom === "fleur") {
+      for (let k = 0; k < 6; k++) { const a = (k * TAU) / 6; c.moveTo(Math.cos(a) * r * 0.5 + r * 0.48, Math.sin(a) * r * 0.5); c.arc(Math.cos(a) * r * 0.5, Math.sin(a) * r * 0.5, r * 0.48, 0, TAU); }
+      c.moveTo(r * 0.55, 0); c.arc(0, 0, r * 0.55, 0, TAU);
+    } else if (nom === "nuage") {
+      c.arc(-r * 0.45, r * 0.12, r * 0.55, 0, TAU); c.moveTo(r * 1.0, r * 0.12); c.arc(r * 0.45, r * 0.12, r * 0.55, 0, TAU);
+      c.moveTo(r * 0.6, -r * 0.2); c.arc(0, -r * 0.2, r * 0.6, 0, TAU);
+    } else if (nom === "goutte") {
+      c.moveTo(0, -r * 1.15); c.bezierCurveTo(r * 0.9, -r * 0.2, r * 0.95, r * 0.95, 0, r * 0.95); c.bezierCurveTo(-r * 0.95, r * 0.95, -r * 0.9, -r * 0.2, 0, -r * 1.15);
+    } else c.arc(0, 0, r, 0, TAU);
+  };
+
+  /* ---------- Les têtes à chapeau : leurs accessoires ---------- */
+  const accessoire = (c, nom, r, e) => {
+    c.lineJoin = "round"; c.lineCap = "round";
+    const trait = Math.max(1, r * 0.07);
+    if (nom === "couronne") {
+      c.beginPath(); c.moveTo(-r * 0.55, -r * 0.72);
+      [[-r * 0.55, -r * 1.3], [-r * 0.28, -r * 0.98], [0, -r * 1.42], [r * 0.28, -r * 0.98], [r * 0.55, -r * 1.3], [r * 0.55, -r * 0.72]].forEach(([x, y]) => c.lineTo(x, y));
+      c.closePath(); c.fillStyle = "#ffc63d"; c.fill(); c.strokeStyle = "#a86a00"; c.lineWidth = trait; c.stroke();
+      c.fillStyle = "#ff5fa8"; c.beginPath(); c.arc(0, -r * 0.88, r * 0.09, 0, TAU); c.fill();
+    } else if (nom === "beret") {
+      c.save(); c.rotate(-0.25); c.fillStyle = "#2b2440"; c.beginPath(); c.ellipse(r * 0.08, -r * 0.82, r * 0.8, r * 0.3, 0, 0, TAU); c.fill();
+      c.fillRect(-r * 0.03, -r * 1.22, r * 0.08, r * 0.16); c.restore();
+    } else if (nom === "haut-de-forme") {
+      c.fillStyle = "#1a1426"; c.beginPath(); c.ellipse(0, -r * 0.8, r * 0.78, r * 0.15, 0, 0, TAU); c.fill();
+      c.fillRect(-r * 0.46, -r * 1.7, r * 0.92, r * 0.92);
+      c.fillStyle = "#ff5a63"; c.fillRect(-r * 0.46, -r * 1.02, r * 0.92, r * 0.16);
+    } else if (nom === "casquette") {
+      c.fillStyle = "#1fb8de"; c.beginPath(); c.arc(0, -r * 0.5, r * 0.66, Math.PI, TAU); c.fill();
+      c.fillStyle = "#1689a8"; c.beginPath(); c.ellipse(r * 0.62, -r * 0.52, r * 0.48, r * 0.12, 0.1, 0, TAU); c.fill();
+      c.fillStyle = "#ffeaf6"; c.beginPath(); c.arc(0, -r * 1.14, r * 0.08, 0, TAU); c.fill();
+    } else if (nom === "lunettes") {
+      c.fillStyle = "rgba(20,10,40,.9)"; c.strokeStyle = "#ffeaf6"; c.lineWidth = trait;
+      for (const s of [-1, 1]) { c.beginPath(); c.ellipse(s * r * 0.36, -r * 0.1, r * 0.28, r * 0.22, 0, 0, TAU); c.fill(); c.stroke(); }
+      c.beginPath(); c.moveTo(-r * 0.1, -r * 0.14); c.lineTo(r * 0.1, -r * 0.14); c.stroke();
+      c.strokeStyle = "rgba(255,255,255,.7)"; c.beginPath(); c.moveTo(-r * 0.5, -r * 0.2); c.lineTo(-r * 0.36, -r * 0.27); c.stroke();
+    } else if (nom === "moustache") {
+      c.fillStyle = "#3a2410";
+      for (const s of [-1, 1]) { c.beginPath(); c.moveTo(0, r * 0.2); c.bezierCurveTo(s * r * 0.2, r * 0.05, s * r * 0.55, r * 0.12, s * r * 0.62, r * 0.02); c.bezierCurveTo(s * r * 0.6, r * 0.32, s * r * 0.2, r * 0.38, 0, r * 0.27); c.fill(); }
+    } else if (nom === "antennes") {
+      c.strokeStyle = "#ffeaf6"; c.lineWidth = trait;
+      for (const s of [-1, 1]) {
+        const ox = s * r * 0.55 + Math.sin(e.t * 0.01 + s) * r * 0.06;
+        c.beginPath(); c.moveTo(s * r * 0.22, -r * 0.85); c.quadraticCurveTo(s * r * 0.3, -r * 1.3, ox, -r * 1.45); c.stroke();
+        c.fillStyle = "#9be15d"; c.beginPath(); c.arc(ox, -r * 1.45, r * 0.13, 0, TAU); c.fill();
+      }
+    } else if (nom === "noeud") {
+      c.fillStyle = "#ff5fa8";
+      for (const s of [-1, 1]) { c.beginPath(); c.moveTo(0, -r * 0.92); c.lineTo(s * r * 0.5, -r * 1.22); c.lineTo(s * r * 0.5, -r * 0.66); c.closePath(); c.fill(); }
+      c.fillStyle = "#c2387a"; c.beginPath(); c.arc(0, -r * 0.92, r * 0.13, 0, TAU); c.fill();
+    } else if (nom === "viking") {
+      c.fillStyle = "#fff3d6"; c.strokeStyle = "#a88a5a"; c.lineWidth = trait;
+      for (const s of [-1, 1]) { c.beginPath(); c.moveTo(s * r * 0.55, -r * 0.6); c.quadraticCurveTo(s * r * 1.2, -r * 0.75, s * r * 1.02, -r * 1.35); c.quadraticCurveTo(s * r * 0.9, -r * 0.95, s * r * 0.35, -r * 0.82); c.closePath(); c.fill(); c.stroke(); }
+      c.fillStyle = "#8a8f9c"; c.beginPath(); c.arc(0, -r * 0.35, r * 0.72, Math.PI * 1.08, Math.PI * 1.92); c.lineTo(0, -r * 0.6); c.fill();
+    } else if (nom === "bandeau") {
+      c.save(); disque(c, r); c.clip(); c.fillStyle = "#ff5a63"; c.fillRect(-r, -r * 0.55, r * 2, r * 0.2); c.restore();
+      c.strokeStyle = "#ff5a63"; c.lineWidth = Math.max(1.2, r * 0.12);
+      const o = Math.sin(e.t * 0.012) * r * 0.12;
+      c.beginPath(); c.moveTo(r * 0.92, -r * 0.45); c.quadraticCurveTo(r * 1.25, -r * 0.4 + o, r * 1.5, -r * 0.2 - o); c.stroke();
+      c.beginPath(); c.moveTo(r * 0.92, -r * 0.42); c.quadraticCurveTo(r * 1.2, -r * 0.2 - o, r * 1.4, r * 0.05 + o); c.stroke();
+    }
+  };
+
+  /* ---------- Les dix styles ---------- */
+  const STYLES = {
+    lucioles: {
+      dessiner(c, f, e) {
+        const r = e.r;
+        c.globalCompositeOperation = "lighter";
+        const h = c.createRadialGradient(0, 0, 0, 0, 0, r * 3);
+        h.addColorStop(0, rgba(f.couleur, 0.45)); h.addColorStop(0.36, rgba(f.couleur, 0.2)); h.addColorStop(1, rgba(f.couleur, 0));
+        c.fillStyle = h; c.fillRect(-r * 3, -r * 3, r * 6, r * 6);
+        c.globalCompositeOperation = "source-over";
+        etirer(c, e, () => {
+          const g = c.createRadialGradient(-r * 0.35, -r * 0.4, 0, 0, 0, r);
+          g.addColorStop(0, eclaircir(f.couleur, 0.75)); g.addColorStop(0.55, f.couleur); g.addColorStop(1, f.couleur);
+          c.fillStyle = g; disque(c, r); c.fill();
+        });
+        yeux(c, 0, -r * 0.1, r, e);
+      },
+    },
+
+    pointille: {
+      chute: true, trace: true,
+      dessiner(c, f, e) {
+        const r = e.r, p = e.p, ds = Math.max(0.7, r * 0.05), clair = eclaircir(f.couleur, 0.35);
+        // La traînée en pointillé, comme un trait de Tony.
+        c.fillStyle = clair;
+        e.trace.forEach(([dx, dy], k) => { c.globalAlpha = e.alpha * (1 - k / e.trace.length) * 0.75; c.beginPath(); c.arc(dx, dy, ds * 1.4, 0, TAU); c.fill(); });
+        c.globalAlpha = e.alpha;
+        if (p === 0) { c.fillStyle = rgba(f.couleur, 0.1); disque(c, r); c.fill(); }
+        const n = Math.round(borne(r * 3.4, 24, f.points.length));
+        c.fillStyle = clair;
+        for (let i = 0; i < n; i++) {
+          const [u, v, s, a] = f.points[i];
+          let x = u * r, y = v * r;
+          if (p > 0) { x += (u + Math.cos(a) * 0.4) * r * 1.8 * p; y += (v + Math.sin(a) * 0.4) * r * 1.8 * p + r * 2.2 * p * p; c.globalAlpha = e.alpha * (1 - p); }
+          c.beginPath(); c.arc(x, y, ds * s * (1 - 0.5 * p), 0, TAU); c.fill();
+        }
+        // Le contour, lui aussi en points.
+        const m = Math.max(14, Math.round(r * 1.2));
+        for (let k = 0; k < m; k++) {
+          const a = (k / m) * TAU + f.phase, sp = 1 + p * 1.6;
+          c.beginPath(); c.arc(Math.cos(a) * r * sp, Math.sin(a) * r * sp + r * 2 * p * p, ds * 1.1, 0, TAU); c.fill();
+        }
+        c.globalAlpha = e.alpha;
+        if (p < 0.2) yeux(c, 0, -r * 0.1, r * 0.92, e, { blanc: "#ffeaf6", sansContour: true });
+      },
+    },
+
+    crayonne: {
+      dessiner(c, f, e) {
+        const r = e.r, img = Math.floor(e.t / 110), b = (i, k) => hash(i * 12.9898 + k * 78.233 + f.graine);
+        etirer(c, e, () => {
+          c.save(); disque(c, r * 0.96); c.clip();
+          c.fillStyle = rgba(f.couleur, 0.22); c.fillRect(-r, -r, r * 2, r * 2);
+          c.strokeStyle = f.couleur; c.lineWidth = Math.max(1, r * 0.11); c.lineCap = "round";
+          const pas = Math.max(2.6, r * 0.25);
+          for (let k = -r * 2; k < r * 2; k += pas) { const j = (b(k, img) - 0.5) * pas * 0.35; c.beginPath(); c.moveTo(k + j - r, -r - 2); c.lineTo(k + j + r, r + 2); c.stroke(); }
+          c.restore();
+          // Le contour « bout » : il est redessiné, un peu autrement, dix fois par seconde.
+          c.strokeStyle = "#ffeaf6"; c.lineWidth = Math.max(1, r * 0.08); c.lineJoin = "round";
+          for (const passe of [0, 1]) {
+            c.beginPath();
+            const N = 16, a0 = b(passe + 7, img) * TAU;
+            for (let i = 0; i <= N + 1; i++) {
+              const a = a0 + (i / N) * TAU, rr = r * (1 + (b(i + passe * 31, img) - 0.5) * 0.13);
+              if (i) c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); else c.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+            }
+            c.stroke();
+          }
+        });
+        yeux(c, 0, -r * 0.08, r * 0.95, e, { blanc: "#ffeaf6" });
+      },
+    },
+
+    tetes: {
+      chute: true,
+      dessiner(c, f, e) {
+        const r = e.r * 0.92, p = e.p, sens = f.phase > 3 ? 1 : -1;
+        // La tête tombe d'abord ; le chapeau reste en l'air un instant, puis suit.
+        const ph = doux(Math.min(1, p * 1.15)), pa = borne((p - 0.42) / 0.58, 0, 1) ** 1.5;
+        c.save();
+        if (p > 0) { c.translate(0, r * 0.6 * ph); c.rotate(ph * 3 * sens); c.scale(1 - 0.9 * ph, 1 - 0.9 * ph); c.globalAlpha = e.alpha * (1 - ph * 0.9); }
+        etirer(c, e, () => {
+          const g = c.createRadialGradient(-r * 0.35, -r * 0.4, 0, 0, 0, r);
+          g.addColorStop(0, eclaircir(f.couleur, 0.55)); g.addColorStop(0.6, f.couleur); g.addColorStop(1, assombrir(f.couleur, 0.15));
+          c.fillStyle = g; disque(c, r); c.fill();
+        });
+        yeux(c, 0, -r * 0.08, r, e);
+        if (r > 6) {
+          c.strokeStyle = "#2b0f52"; c.lineWidth = Math.max(1, r * 0.07); c.beginPath();
+          if (e.humeur === "peur") c.arc(0, r * 0.42, r * 0.11, 0, TAU); else c.arc(0, r * 0.25, r * 0.22, 0.15 * Math.PI, 0.85 * Math.PI);
+          c.stroke();
+        }
+        c.restore();
+      },
+    },
+
+    invaders: {
+      chute: true,
+      dessiner(c, f, e) {
+        const r = e.r, ps = (r * 2.15) / 5;
+        const img = Math.floor(e.t / (e.vit > 0.3 || e.humeur === "joie" ? 110 : 300) + f.phase * 3) % 2;
+        const motif = f.motif[img];
+        c.fillStyle = f.couleur;
+        for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) {
+          if (!motif[y][x]) continue;
+          let px = (x - 2.5) * ps, py = (y - 2.5) * ps;
+          if (e.p > 0) {
+            // Les pixels lâchent un par un.
+            const d = borne((e.p - f.chuteOrdre[y * 5 + x] * 0.5) / 0.5, 0, 1);
+            py += d * d * r * 3; c.globalAlpha = e.alpha * (1 - d);
+          }
+          c.fillRect(px, py, ps + 0.6, ps + 0.6);
+        }
+        c.globalAlpha = e.alpha;
+      },
+    },
+
+    bonbons: {
+      dessiner(c, f, e) {
+        const r = e.r * 0.85, fr = Math.sin(e.t * 0.025 + f.phase) * (0.16 + Math.min(0.5, e.vit * 0.15));
+        // Les papillotes de cellophane, qui frétillent quand le bonbon court.
+        c.lineWidth = Math.max(1, r * 0.06); c.lineJoin = "round";
+        for (const s of [-1, 1]) {
+          c.save(); c.translate(s * r * 0.9, 0); c.rotate(s * fr);
+          c.beginPath(); c.moveTo(0, 0); c.lineTo(s * r * 0.78, -r * 0.58); c.quadraticCurveTo(s * r * 0.58, 0, s * r * 0.78, r * 0.58); c.closePath();
+          c.fillStyle = "rgba(255,255,255,.26)"; c.fill(); c.strokeStyle = "rgba(255,255,255,.72)"; c.stroke();
+          c.beginPath(); c.moveTo(0, 0); c.lineTo(s * r * 0.68, -r * 0.18); c.moveTo(0, 0); c.lineTo(s * r * 0.68, r * 0.22); c.stroke();
+          c.restore();
+        }
+        c.save(); disque(c, r); c.clip();
+        c.fillStyle = f.couleur; c.fillRect(-r, -r, r * 2, r * 2);
+        c.rotate(f.phase); c.fillStyle = eclaircir(f.couleur, 0.62);
+        for (let k = -2; k <= 2; k++) c.fillRect(k * r * 0.62 - r * 0.14, -r * 1.3, r * 0.28, r * 2.6);
+        c.restore();
+        const g = c.createRadialGradient(-r * 0.4, -r * 0.45, 0, 0, 0, r);
+        g.addColorStop(0, "rgba(255,255,255,.6)"); g.addColorStop(0.35, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(43,15,82,.35)");
+        c.fillStyle = g; disque(c, r); c.fill();
+        yeux(c, 0, -r * 0.02, r * 0.82, e);
+      },
+    },
+
+    gommettes: {
+      chute: true,
+      dessiner(c, f, e) {
+        const r = e.r * 0.86, k = doux(e.p);
+        c.rotate(f.tilt + Math.sin(e.t * 0.012 + f.phase) * 0.06 * (1 + e.vit * 0.5));
+        if (k >= 0.98) return;
+        // Elle se décolle par le haut : le recto se replie, le verso blanc apparaît.
+        c.save(); c.translate(0, r); c.scale(1, 1 - k); c.translate(0, -r);
+        c.save(); c.translate(r * 0.07, r * 0.12); c.fillStyle = "rgba(0,0,0,.35)"; forme(c, f.forme, r * 1.16); c.fill(); c.restore();
+        c.fillStyle = "#ffffff"; forme(c, f.forme, r * 1.16); c.fill();
+        c.fillStyle = f.couleur; forme(c, f.forme, r); c.fill();
+        c.fillStyle = "rgba(255,255,255,.25)"; c.beginPath(); c.ellipse(-r * 0.3, -r * 0.4, r * 0.35, r * 0.16, -0.5, 0, TAU); c.fill();
+        if (r > 4 && e.p === 0) {
+          yeux(c, 0, -r * 0.1, r * 0.82, e);
+          c.strokeStyle = "#2b0f52"; c.lineWidth = Math.max(1, r * 0.07); c.beginPath();
+          if (e.humeur === "peur") c.arc(0, r * 0.4, r * 0.1, 0, TAU); else c.arc(0, r * 0.22, r * 0.2, 0.15 * Math.PI, 0.85 * Math.PI);
+          c.stroke();
+        }
+        c.restore();
+        if (k > 0) {
+          const pli = r - 2 * r * (1 - k);
+          c.save(); c.translate(0, pli); c.scale(1, -k * 0.7);
+          c.fillStyle = "#f3eef9"; forme(c, f.forme, r * 1.1); c.fill();
+          c.restore();
+        }
+      },
+    },
+
+    bulles: {
+      chute: true,
+      dessiner(c, f, e) {
+        const r = e.r * 1.05, p = e.p;
+        if (p > 0.18) {
+          // Pop.
+          const q = (p - 0.18) / 0.82;
+          c.fillStyle = rgba("#c8f5ff", 1 - q);
+          for (let k = 0; k < 9; k++) { const a = (k / 9) * TAU + f.phase, d = r * (0.9 + 1.5 * q); c.beginPath(); c.arc(Math.cos(a) * d, Math.sin(a) * d + q * q * r, Math.max(0.8, r * 0.09 * (1 - q)), 0, TAU); c.fill(); }
+          if (q < 0.6 && r > 6) { c.globalAlpha = e.alpha * (1 - q / 0.6); c.fillStyle = "#ffeaf6"; c.font = `800 ${Math.max(9, r * 0.6)}px Geist, system-ui, sans-serif`; c.textAlign = "center"; c.fillText("pop", 0, -r * 0.9 - q * r * 0.8); c.globalAlpha = e.alpha; }
+          return;
+        }
+        const g0 = 1 + p * 0.7, w = Math.sin(e.t * 0.009 + f.phase) * 0.03;
+        c.scale(g0 * (1 + w), g0 * (1 - w));
+        const g = c.createRadialGradient(0, 0, r * 0.2, 0, 0, r);
+        g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(0.75, rgba(f.couleur, 0.12)); g.addColorStop(1, "rgba(255,255,255,.24)");
+        c.fillStyle = g; disque(c, r); c.fill();
+        const an = e.t * 0.0015 + f.phase;
+        let bord = f.couleur;
+        if (c.createConicGradient) {
+          bord = c.createConicGradient(an, 0, 0);
+          bord.addColorStop(0, f.couleur); bord.addColorStop(0.25, "#7ff3ff"); bord.addColorStop(0.5, "#f7a1ff"); bord.addColorStop(0.75, "#ffe27a"); bord.addColorStop(1, f.couleur);
+        }
+        c.globalAlpha = e.alpha * 0.9; c.strokeStyle = bord; c.lineWidth = Math.max(1, r * 0.09); disque(c, r * 0.95); c.stroke(); c.globalAlpha = e.alpha;
+        c.strokeStyle = "rgba(255,255,255,.85)"; c.lineWidth = Math.max(1, r * 0.1); c.lineCap = "round";
+        c.beginPath(); c.arc(0, 0, r * 0.68, Math.PI * 1.1, Math.PI * 1.45); c.stroke();
+        c.fillStyle = "rgba(255,255,255,.9)"; c.beginPath(); c.arc(-r * 0.2, -r * 0.6, r * 0.06, 0, TAU); c.fill();
+        yeux(c, 0, r * 0.12, r * 0.5, e, { blanc: "rgba(255,255,255,.92)" });
+      },
+    },
+
+    gelees: {
+      chute: true,
+      dessiner(c, f, e) {
+        const r = e.r, p = e.p;
+        const amp = 0.05 + 0.22 * Math.min(1, e.vit * 0.35) + 0.22 * e.choc * Math.abs(Math.sin(e.t * 0.04));
+        const forme = () => {
+          c.beginPath();
+          for (let i = 0; i <= 28; i++) {
+            const a = (i / 28) * TAU, rr = r * (1 + amp * Math.sin(3 * a + e.t * 0.02 + f.phase) + 0.04 * Math.sin(5 * a - e.t * 0.013));
+            if (i) c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); else c.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+          }
+          c.closePath();
+        };
+        c.save();
+        if (p > 0) { c.translate(0, r * 1.4 * p); c.scale(1 - 0.5 * p, 1 + 2.2 * p); c.globalAlpha = e.alpha * (1 - p * p); }
+        etirer(c, e, () => {
+          const g = c.createRadialGradient(-r * 0.3, -r * 0.4, 0, 0, 0, r * 1.1);
+          g.addColorStop(0, rgba(f.couleur, 0.55)); g.addColorStop(0.6, rgba(f.couleur, 0.82)); g.addColorStop(1, rgba(f.couleur, 0.95));
+          c.fillStyle = g; forme(); c.fill();
+          c.strokeStyle = assombrir(f.couleur, 0.3); c.lineWidth = Math.max(1, r * 0.06); c.globalAlpha *= 0.6; c.stroke(); c.globalAlpha = e.alpha * (p > 0 ? 1 - p * p : 1);
+          c.fillStyle = "rgba(255,255,255,.75)"; c.beginPath(); c.ellipse(-r * 0.38, -r * 0.45, r * 0.2, r * 0.11, -0.6, 0, TAU); c.fill();
+        }, 2);
+        yeux(c, 0, 0, r * 0.95, e);
+        c.restore();
+      },
+    },
+
+    pions: {
+      chute: true,
+      dessiner(c, f, e) {
+        const r = e.r, p = e.p, sens = f.phase > 3 ? 1 : -1;
+        // L'ombre reste au sol pendant le bond.
+        if (p === 0) { const h = borne(1 - e.saut / (r * 3), 0.3, 1); c.fillStyle = "rgba(0,0,0,.35)"; c.beginPath(); c.ellipse(0, r * 0.95 + e.saut, r * 0.85 * h, r * 0.26 * h, 0, 0, TAU); c.fill(); }
+        c.save();
+        if (p > 0) {
+          // Il bascule sur sa base, puis disparaît dans le trou.
+          c.translate(0, r * 0.95); c.rotate(sens * Math.min(1, p * 1.7) * Math.PI / 2); c.translate(0, -r * 0.95);
+          const q = borne((p - 0.5) / 0.5, 0, 1); c.scale(1 - 0.9 * q, 1 - 0.9 * q); c.globalAlpha = e.alpha * (1 - q);
+        }
+        const g = c.createLinearGradient(-r, 0, r, 0);
+        g.addColorStop(0, eclaircir(f.couleur, 0.45)); g.addColorStop(0.45, f.couleur); g.addColorStop(1, assombrir(f.couleur, 0.35));
+        c.fillStyle = g;
+        c.beginPath(); c.ellipse(0, r * 0.9, r * 0.88, r * 0.28, 0, 0, TAU); c.fill();
+        c.beginPath(); c.moveTo(-r * 0.72, r * 0.88);
+        c.bezierCurveTo(-r * 0.7, r * 0.3, -r * 0.3, r * 0.22, -r * 0.3, -r * 0.1); c.lineTo(r * 0.3, -r * 0.1);
+        c.bezierCurveTo(r * 0.3, r * 0.22, r * 0.7, r * 0.3, r * 0.72, r * 0.88); c.closePath(); c.fill();
+        c.beginPath(); c.ellipse(0, -r * 0.1, r * 0.42, r * 0.12, 0, 0, TAU); c.fill();
+        c.beginPath(); c.arc(0, -r * 0.55, r * 0.48, 0, TAU); c.fill();
+        c.fillStyle = "rgba(255,255,255,.45)"; c.beginPath(); c.ellipse(-r * 0.18, -r * 0.75, r * 0.14, r * 0.08, -0.6, 0, TAU); c.fill();
+        yeux(c, 0, -r * 0.58, r * 0.5, e);
+        c.restore();
+      },
+    },
+  };
+
+
+  /* =====================================================================
+     L'ATELIER : tout ce qui précède vient des Petites Figures, tel quel.
+     ===================================================================== */
+
+  /* ---------- Les choix possibles ---------- */
+  const STYLES_NOMS = [["tetes", "Les têtes"], ["lucioles", "Lucioles"], ["pointille", "Pointillé"], ["crayonne", "Crayonné"], ["invaders", "Invaders"], ["bonbons", "Bonbons"], ["gommettes", "Gommettes"], ["bulles", "Bulles"], ["gelees", "Gelées"], ["pions", "Pions"]];
+  const YEUX_NOMS = [["ronds", "Ronds"], ["points", "Points"], ["tarte", "Tarte"], ["manga", "Manga"], ["chat", "Chat"], ["cyclope", "Cyclope"], ["paupieres", "Blasés"], ["spirales", "Spirales"], ["coeurs", "Cœurs"], ["boutons", "Boutons"], ["led", "LED"], ["pointille", "Pointillé"]];
+  const ACC_NOMS = [["aucun", "Rien"], ["couronne", "Couronne"], ["beret", "Béret"], ["haut-de-forme", "Haut-de-forme"], ["casquette", "Casquette"], ["lunettes", "Lunettes"], ["moustache", "Moustache"], ["antennes", "Antennes"], ["noeud", "Nœud"], ["viking", "Cornes"], ["bandeau", "Bandeau"]];
+  const FORMES_NOMS = [["rond", "Rond"], ["etoile", "Étoile"], ["coeur", "Cœur"], ["fleur", "Fleur"], ["nuage", "Nuage"], ["goutte", "Goutte"]];
+  const COULEURS = [["#ff5fa8", "Rose"], ["#1fb8de", "Cyan"], ["#ffc63d", "Or"], ["#a46bff", "Violet"], ["#ff9a3d", "Orange"], ["#e8dcff", "Lavande"], ["#6d8bff", "Bleu"], ["#f7a1ff", "Rose clair"], ["#2ee6c8", "Menthe"], ["#ff8f6b", "Corail"], ["#9be15d", "Pomme"], ["#ff5a63", "Rouge"], ["#3b4466", "Nuit"], ["#fff1d6", "Crème"]];
+  const nomDe = (liste, val) => (liste.find(([v]) => v === val) ?? [val, val])[1];
+  const DEFAUT = { style: "tetes", yeux: "tarte", couleur: "#ff5fa8", acc: "couronne", forme: "etoile", pseudo: "Tony" };
+  const CLE_STOCKAGE = "tricky-avatar";
+
+
+  // Le pseudo décide de ce qui est « tiré au sort » : le motif des invaders, les points du pointillé.
+  const hashTexte = (s) => { let h = 2166136261; for (const ch of s) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const fabriquerAvatar = (ch) => {
+    const r = tirage(hashTexte(ch.pseudo || "toi"));
+    return { ...ch, phase: 1.3, graine: r() * 1000, tilt: (r() - 0.5) * 0.4, motif: motifDe(r), points: pointsDe(r), chuteOrdre: Array.from({ length: 25 }, () => r()) };
+  };
+
+  /* ---------- Assembler une figure : le style, ses yeux, puis l'accessoire ---------- */
+  // Où se trouve la « tête » de chaque style, pour y poser l'accessoire : [x, y, rayon] en rayons de figure.
+  const TETE = {
+    tetes: [0, 0, 0.92], lucioles: [0, 0, 1], pointille: [0, 0, 1], crayonne: [0, 0, 1], invaders: [0, -0.2, 1],
+    bonbons: [0, 0, 0.85], gommettes: [0, 0, 0.86], bulles: [0, 0, 1], gelees: [0, 0, 1], pions: [0, -0.55, 0.48],
+  };
+  const dessinerAvatar = (c, f, e) => {
+    const style = STYLES[f.style] ?? STYLES.tetes;
+    e.yeux = f.yeux; e.couleur = f.couleur;
+    c.save();
+    if (e.p > 0 && !style.chute) {
+      const ep = e.p ** 1.7;
+      c.translate(0, e.r * 0.5 * ep); c.rotate(e.p * 4 * (f.phase > 3 ? 1 : -1)); c.scale(1 - 0.92 * ep, 1 - 0.92 * ep);
+      c.globalAlpha *= 1 - 0.9 * e.p;
+    }
+    style.dessiner(c, f, e);
+    c.restore();
+    if (f.acc && f.acc !== "aucun") {
+      const [tx, ty, tr] = TETE[f.style] ?? [0, 0, 1], hr = e.r * tr;
+      // La tête part d'abord ; l'accessoire saute un peu, reste en l'air, puis suit.
+      const p = e.p, sens = f.phase > 3 ? 1 : -1, pa = borne((p - 0.42) / 0.58, 0, 1) ** 1.5;
+      c.save(); c.translate(e.r * tx, e.r * ty);
+      if (p > 0) {
+        const plane = Math.sin(Math.min(1, p * 2.4) * Math.PI) * (1 - pa);
+        c.translate(0, -hr * 0.3 * plane + hr * 0.7 * pa); c.rotate(pa * 2.2 * sens + plane * 0.15 * sens);
+        c.scale(1 - 0.9 * pa, 1 - 0.9 * pa); c.globalAlpha *= 1 - pa * 0.9;
+      }
+      accessoire(c, f.acc, hr, e);
+      c.restore();
+    }
+  };
+  const etatNeutre = (t, r) => ({ t, r, humeur: "normal", p: 0, regard: { x: 0, y: 0.15 }, clos: false, saut: 0, vit: 0, ang: 0, choc: 0, alpha: 1, trace: [] });
+
+  return { dessinerAvatar, fabriquerAvatar, DEFAUT, STYLES_NOMS, YEUX_NOMS, ACC_NOMS, FORMES_NOMS, COULEURS };
+  })();
+
+  /* ---------- Les données de la question ---------- */
+  const REPONSES = { A: "Jupiter", B: "Saturne", C: "Uranus", D: "Neptune" };
+  const LETTRES = ["A", "B", "C", "D"];
+  const BONNE = "B";
+  const TEINTE = { A: "#6d8bff", B: "#ffc63d", C: "#a46bff", D: "#ff9a3d" };
+  const COULEURS = ["#1fb8de", "#ffc63d", "#a46bff", "#ff9a3d", "#e8dcff", "#6d8bff", "#f7a1ff", "#2ee6c8", "#ff8f6b", "#9be15d"];
+  const AVATARS = ["🐼", "🐸", "🦉", "🐙", "🦄", "🐯", "🐧", "🦁", "🐨", "🐺", "🐻", "🐱", "🐶", "🐰", "🐭", "🐹", "🐿️", "🦔", "🦇", "🐮", "🐷", "🐑", "🐐", "🐴", "🦓", "🦒", "🐘", "🦏", "🦛", "🐵", "🦍", "🦘", "🦥", "🦦", "🦨", "🦝", "🦫", "🦌", "🦬", "🐫", "🦭", "🦙", "🐆", "🐊", "🐢", "🦎", "🐍", "🦖", "🐋"];
+  const PRENOMS = ["Léa", "Sam", "Inès", "Malo", "Noé", "Zoé", "Pierre", "Jade", "Hugo", "Lina", "Nora", "Yanis", "Rose", "Théo", "Maël", "Alix", "Lou", "Eden", "Sacha", "Nina", "Iris", "Basile", "Elio", "Camille", "Romy", "Gabin", "Anaïs", "Côme", "Lila", "Marius", "Ambre", "Naël", "Mila", "Oscar", "Louna", "Timéo", "Clara", "Ruben", "Elsa", "Jules", "Maya", "Ilan", "Nour", "Paul", "Lison", "Adam", "Léon", "Manon", "Swann"];
+  const TOI = { couleur: "#ff5fa8", emoji: "🦊", nom: "Tony" };
+  const FOULES = {
+    repartie: { A: 0.28, B: 0.41, C: 0.13, D: 0.18 },
+    saturne: { A: 0.1, B: 0.76, C: 0.06, D: 0.08 },
+    jupiter: { A: 0.62, B: 0.2, C: 0.08, D: 0.1 },
+  };
+  const ERRANCE = { A: 0.3, B: 0.34, C: 0.15, D: 0.21 };
+  const HISTOIRES = [
+    { sauts: [["A", 0.8], ["B", 1.9], ["C", 4.2], ["B", 5.0], ["D", 6.1]], valide: 6.4, vies: 2, mot: "Tu l'avais. Deux fois." },
+    { sauts: [["D", 0.9], ["B", 2.4], ["A", 3.6], ["B", 7.4]], valide: 8.7, vies: 1, mot: "Sur le fil · 8,7 s" },
+  ];
+  const FEINTES = {
+    aucune: { nom: "sans feinte", ms: 0 },
+    "faux-vert": { nom: "le faux vert", ms: 2600 },
+    hesite: { nom: "la trappe qui hésite", ms: 2400 },
+    coupure: { nom: "la coupure", ms: 2700 },
+    pub: { nom: "après la pub", ms: 2800 },
+    begaie: { nom: "le compte qui bégaie", ms: 2900 },
+    eternue: { nom: "l'éternuement", ms: 2700 },
+    enveloppe: { nom: "la mauvaise enveloppe", ms: 2900 },
+    attente: { nom: "la musique d'attente", ms: 3000 },
+    pile: { nom: "pile ou face", ms: 3000 },
+    generique: { nom: "le générique de fin", ms: 3000 },
+  };
+  // Les nouvelles d'abord : une différente à chaque salle.
+  const AU_HASARD = ["eternue", "enveloppe", "attente", "pile", "generique", "faux-vert", "hesite", "coupure", "pub", "begaie"];
+  const SLOGANS = ["Le soda qui hésite entre deux bulles.", "À boire avec certitude 🎯", "Ne contient aucune bonne réponse.", "Rafraîchit même les éliminés."];
+  const BEGAIE = ["3", "2", "2…", "2,5", "1", "0,5", "0,25", "0,1"];
+  const RESQ = { aucun: 0, quelques: 0.25, moitie: 0.6 };
+  const PRESETS = {
+    normale: { foule: "repartie", taille: 1, bouscule: 0.4, resq: "quelques", feinte: "hasard", n: 50 },
+    cohue: { foule: "saturne", taille: 1.5, bouscule: 0.85, resq: "moitie", feinte: "hasard", n: 50 },
+    piege: { foule: "jupiter", taille: 1.1, bouscule: 0.5, resq: "quelques", feinte: "faux-vert", n: 50 },
+  };
+  // La question de la maquette, avec ses deux champs de fin (lib/db/schema.ts : explanation et mnemonic).
+  const QUESTION = {
+    explanation: "Saturne compte 274 lunes confirmées en 2025 : presque deux fois plus que toutes les autres planètes réunies.",
+    mnemonic: "<b>Satur</b>ne est <b>satur</b>ée de lunes.",
+  };
+  const CFG = { motFin: "deux", figure: "galerie", yeux: true, trainees: true, vitesse: 1.4, entree: "mixte", toiEntree: "souris", trappe: "nouvelles", ...PRESETS.cohue };
+
+  // La bande du haut de chaque case, réservée à la réponse : la foule n'y entre pas.
+  const ZONE_REPONSE = 0.27;
+  const Q_MAX = 10, MOUVEMENT = 720, PAS_TRAPPE = 950, CHUTE = 650, RETOUR_MS = 750;
+  const NOUVELLES = ["volets", "lames", "vitrail", "eau", "trou-noir"];
+  const VARIANTES = [...NOUVELLES, "charniere", "battant", "effritement", "siphon", "ejectable"];
+  const COURT = { volets: "volets", lames: "lames", vitrail: "vitrail", eau: "eau", "trou-noir": "trou noir", charniere: "charnière", battant: "battant", effritement: "effritement", siphon: "siphon", ejectable: "éjectable" };
+  const DUREE_CHUTE = { volets: 700, lames: 600, vitrail: 650, eau: 1150, "trou-noir": 1200, charniere: 650, battant: 650, effritement: 600, siphon: 950, ejectable: 1100 };
+  // Un mot par trappe, discret : [texte, décalage sur l'ouverture en ms].
+  const MOT_DE_TRAPPE = { vitrail: ["Cling.", -120], eau: ["Plouf.", 450], battant: ["Clac !", 60], effritement: ["Crac.", -450], siphon: ["Glou glou…", 450], ejectable: ["Bon vent !", 250] };
+  // La grille 2 × 2 des propositions, telle que la manette la parcourt.
+  const XY = { A: [0, 0], B: [1, 0], C: [0, 1], D: [1, 1] };
+  const DE_XY = (x, y) => LETTRES[y * 2 + x];
+
+  /* ---------- Le hasard, tiré d'une graine ---------- */
+  const tirage = (a) => () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const pondere = (r, poids, sauf) => {
+    const ent = Object.entries(poids).filter(([l]) => l !== sauf);
+    let x = r() * ent.reduce((s, [, p]) => s + p, 0);
+    for (const [l, p] of ent) { x -= p; if (x < 0) return l; }
+    return ent[ent.length - 1][0];
+  };
+  const melanger = (liste, r) => {
+    const l = [...liste];
+    for (let i = l.length - 1; i > 0; i--) { const k = Math.floor(r() * (i + 1)); [l[i], l[k]] = [l[k], l[i]]; }
+    return l;
+  };
+
+  /**
+   * L'ordre dans lequel les trappes des mauvaises réponses s'ouvrent.
+   *   fausses    les lettres à ouvrir, par exemple ["A", "C", "D"]
+   *   effectifs  combien se sont posés sur chaque lettre, par exemple { A: 14, B: 21, C: 6, D: 8 }
+   *   hasard     () => nombre dans [0, 1[, tiré de la graine : le même sur tous les écrans
+   * Rend les mêmes lettres, dans l'ordre d'ouverture.
+   */
+  const ordreDesTrappes = (fausses, effectifs, hasard) => {
+    // TODO(human) : le suspense. Quelle trappe s'ouvre en premier, laquelle en dernier ?
+    // En attendant : l'ordre alphabétique, qui ouvre Jupiter (le piège, souvent la plus pleine) en premier.
+    return fausses;
+  };
+
+  /* ---------- Une salle ---------- */
+  const palierDe = (n) => (n <= 12 ? "portrait" : n <= 28 ? "carte" : "pastille");
+  const fabriquer = (graine) => {
+    const n = CFG.n;
+    const r = tirage(graine * 7919 + n);
+    const feinte = CFG.feinte === "hasard" ? AU_HASARD[(graine - 1) % AU_HASARD.length] : CFG.feinte;
+    const H = { K: 1000 / CFG.vitesse, DEBUT: 900 };
+    H.FIN_TEMPS = H.DEBUT + Q_MAX * H.K;
+    const aT = (q) => H.DEBUT + q * H.K;
+    const histoire = HISTOIRES[(graine + 1) % 2];
+    const emojis = melanger(AVATARS, r), couleurs = melanger(COULEURS, r), prenoms = melanger(PRENOMS, r);
+    const joueurs = [];
+    for (let i = 0; i < n; i++) {
+      const toi = i === 0;
+      let sauts = [], valide = null, choix, vies;
+      if (toi) {
+        sauts = histoire.sauts.map((s) => [...s]); valide = histoire.valide; vies = histoire.vies;
+        choix = sauts[sauts.length - 1][0];
+      } else {
+        vies = 1 + Math.floor(r() * 3);
+        choix = n >= 20 && r() < 0.05 ? null : pondere(r, FOULES[CFG.foule]);
+        if (choix) {
+          const h = 1 + Math.floor(r() ** 1.5 * 4);
+          let q = 0.4 + r() * 1.8, prec = null;
+          for (let k = 0; k < h; k++) {
+            const l = k === h - 1 ? choix : pondere(r, ERRANCE, prec);
+            if (l === prec) break;
+            sauts.push([l, q]); prec = l;
+            q += 0.7 + r() * 2.0;
+          }
+          if (prec !== choix) sauts.push([choix, q]);
+          valide = sauts[sauts.length - 1][1] + 0.4 + r() * 1.8;
+          if (valide > 9.4) { const f = 9.4 / valide; sauts.forEach((s) => (s[1] *= f)); valide = 9.4; }
+        }
+      }
+      // L'entrée : la souris glisse et clique, la manette saute de case en case et presse Ⓐ.
+      const entree = toi ? CFG.toiEntree : CFG.entree === "mixte" ? (r() < 0.7 ? "souris" : "manette") : CFG.entree;
+      // Le chemin : la figure, la boule qui s'en élève, la sélection rejouée, puis la place.
+      const sortie = 150 + r() * 520;
+      const pts = [{ t: 0, h: 1, dx: 0, dy: 0 }, { t: sortie, h: 1, dx: (r() - 0.5) * 0.6, dy: -1.1, mv: 650, flotte: 1 }];
+      const clics = [], segments = [];
+      if (choix && entree === "souris") {
+        sauts.forEach(([l, q], k) => {
+          pts.push({ t: aT(q), a: l, u: 0.12 + r() * 0.76, v: 0.44 + r() * 0.44, mv: k === 0 ? 1100 : MOUVEMENT, courbe: (r() - 0.5) * 0.8 });
+          segments.push([l, q]);
+        });
+        // Un changement d'avis : un clic sur une case qu'on quittera ensuite.
+        if (!toi && sauts.length >= 2 && r() < 0.25) {
+          const m = Math.floor(r() * (sauts.length - 1)), [l, q] = sauts[m], qc = q + 0.25 + r() * 0.3;
+          if (l !== choix && qc < sauts[m + 1][1] - 0.1) clics.push({ t: aT(qc), l, leurre: true });
+        }
+      } else if (choix) {
+        // La manette : le focus naît sur la première proposition, puis une pression par case voisine.
+        const ju = (r() - 0.5) * 0.36, jv = (r() - 0.5) * 0.3;
+        const appui = (l, q) => { pts.push({ t: aT(q), a: l, u: 0.5 + ju, v: 0.62 + jv, mv: 320, arc: 1, manette: 1 }); segments.push([l, q]); };
+        let cur = "A", q0 = 0.05 + r() * 0.25;
+        appui("A", q0);
+        for (const [l, q] of sauts) {
+          if (l === cur) continue;
+          const [x0, y0] = XY[cur], [x1, y1] = XY[l];
+          let qq = Math.max(q0 + 0.14, q);
+          if (x0 !== x1 && y0 !== y1) {
+            // Pas de diagonale sur une croix directionnelle : on passe par une voisine.
+            const via = r() < 0.5 ? DE_XY(x1, y0) : DE_XY(x0, y1);
+            const qv = Math.max(q0 + 0.14, qq - 0.16 - r() * 0.12);
+            appui(via, qv); q0 = qv; qq = Math.max(qv + 0.14, qq);
+          }
+          // De temps en temps, une pression contre le bord : rien ne bouge, sauf la boule qui cogne.
+          if (!toi && qq - q0 > 0.7 && r() < 0.3) {
+            const qb = q0 + 0.3, bord = XY[cur][0] === 0 ? 0.1 : 0.9;
+            pts.push({ t: aT(qb), a: cur, u: bord, v: 0.62 + jv, mv: 90, manette: 1 }, { t: aT(qb) + 130, a: cur, u: 0.5 + ju, v: 0.62 + jv, mv: 140, manette: 1 });
+          }
+          appui(l, qq); cur = l; q0 = qq;
+        }
+        valide = Math.max(valide, q0 + 0.2);
+        if (!toi && segments.length >= 3 && r() < 0.18) {
+          const m = 1 + Math.floor(r() * (segments.length - 2)), [l, q] = segments[m];
+          if (l !== choix && q + 0.12 < segments[m + 1][1]) clics.push({ t: aT(q + 0.1), l, leurre: true });
+        }
+      } else {
+        for (let q = 0.6 + r(); q < 9.6; q += 1 + r() * 1.6) pts.push({ t: aT(q), h: 1, dx: (r() - 0.5) * 1.6, dy: -0.7 - r() * 0.9, flotte: 1 });
+      }
+      if (choix) { pts.push({ t: aT(valide), a: choix, k: 0, pose: true }); clics.push({ t: aT(valide), l: choix }); }
+      joueurs.push({
+        i, toi, choix, vies, sauts, valide, pts, sortie, entree, clics, segments,
+        nom: toi ? TOI.nom : prenoms[i % prenoms.length],
+        couleur: toi ? TOI.couleur : couleurs[i % couleurs.length],
+        emoji: toi ? TOI.emoji : emojis[i % emojis.length],
+        phase: r() * Math.PI * 2, delai: r(), delai2: r(), delai3: r(),
+        tPose: choix ? aT(valide) : null, tChute: null, tRetour: null, k: -1, resq: false, eteint: !choix,
+      });
+    }
+    // Un avatar de la galerie pour chacun, tiré d'un flot à part pour ne rien décaler d'autre.
+    const ra = tirage(graine * 131 + 7), au = (l) => l[Math.floor(ra() * l.length)][0];
+    for (const j of joueurs) {
+      j.av = AV.fabriquerAvatar(j.toi ? { ...AV.DEFAUT, pseudo: j.nom } : {
+        style: au(AV.STYLES_NOMS), yeux: au(AV.YEUX_NOMS), couleur: au(AV.COULEURS), forme: au(AV.FORMES_NOMS),
+        acc: ra() < 0.65 ? au(AV.ACC_NOMS.slice(1)) : "aucun", pseudo: `${j.nom}-${graine}`,
+      });
+    }
+    // Les places dans chaque case, dans l'ordre d'arrivée.
+    const effectifs = { A: 0, B: 0, C: 0, D: 0 };
+    [...joueurs].filter((j) => j.choix).sort((x, y) => x.valide - y.valide)
+      .forEach((j) => { j.k = effectifs[j.choix]++; j.pts[j.pts.length - 1].k = j.k; });
+    const fausses = LETTRES.filter((l) => l !== BONNE);
+    // Un flot de hasard à part : ce que l'ordre en consomme ne décale pas les chutes.
+    const ordre = ordreDesTrappes([...fausses], { ...effectifs }, tirage(graine * 31 + 3));
+    const cible = ordre[0], derniere = ordre[ordre.length - 1];
+    // Quelle trappe sous quelle dalle : la même partout, ou trois différentes qui tournent d'une salle à l'autre.
+    const trappes = { [BONNE]: "charniere" };
+    const tour = CFG.trappe === "nouvelles" ? NOUVELLES : CFG.trappe === "mix" ? VARIANTES : null;
+    ordre.forEach((l, k) => (trappes[l] = tour ? tour[((graine - 1) * 3 + k) % tour.length] : CFG.trappe));
+    // Le vitrail : un point d'impact, des fêlures qui en partent, et une mosaïque d'éclats qui lâchent depuis lui.
+    const vitraux = {};
+    for (const l of LETTRES) {
+      const iu = 0.25 + r() * 0.5, iv = 0.3 + r() * 0.4, NX = 7, NY = 4;
+      const P = [];
+      for (let y = 0; y <= NY; y++) for (let x = 0; x <= NX; x++) {
+        const bord = x === 0 || y === 0 || x === NX || y === NY;
+        P.push([x / NX + (bord ? 0 : (r() - 0.5) * 0.7 / NX), y / NY + (bord ? 0 : (r() - 0.5) * 0.7 / NY)]);
+      }
+      const at = (x, y) => P[y * (NX + 1) + x], eclats = [], parCellule = [];
+      for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) {
+        const a = at(x, y), b = at(x + 1, y), c = at(x + 1, y + 1), d = at(x, y + 1);
+        const tris = r() < 0.5 ? [[a, b, c], [a, c, d]] : [[a, b, d], [b, c, d]];
+        parCellule.push(tris.map((pts) => {
+          const cu = (pts[0][0] + pts[1][0] + pts[2][0]) / 3, cv = (pts[0][1] + pts[1][1] + pts[2][1]) / 3;
+          eclats.push({ pts, cu, cv, delai: Math.hypot(cu - iu, (cv - iv) * 0.6) * 700 + r() * 90, tour: (r() - 0.5) * 7, ton: (r() - 0.5) * 0.16, reflet: r() });
+          return eclats.length - 1;
+        }));
+      }
+      const felures = Array.from({ length: 9 }, (_, k) => {
+        const an = (k / 9) * Math.PI * 2 + (r() - 0.5) * 0.5, lg = 0.35 + r() * 0.55;
+        return { an, lg, plis: [(r() - 0.5) * 0.5, (r() - 0.5) * 0.5, (r() - 0.5) * 0.5] };
+      });
+      vitraux[l] = { iu, iv, eclats, parCellule, NX, NY, felures };
+    }
+    // L'effritement part d'un point au hasard et gagne de proche en proche, avec du désordre.
+    const morceaux = {};
+    for (const l of LETTRES) {
+      const ex = r() * 8, ey = r() * 4;
+      const tri = Array.from({ length: 32 }, (_, i) => [i, Math.hypot((i % 8) + 0.5 - ex, (Math.floor(i / 8) + 0.5 - ey) * 1.6) + r() * 1.8]).sort((a, b) => a[1] - b[1]);
+      const rang = new Array(32);
+      tri.forEach(([i], k) => (rang[i] = k));
+      morceaux[l] = { rang, bruit: Array.from({ length: 32 }, () => [r(), r(), r(), r()]) };
+    }
+
+    // Les resquilleurs : une part de la dernière case condamnée, jamais toi.
+    const candidats = joueurs.filter((j) => j.choix === derniere && !j.toi);
+    const nr = RESQ[CFG.resq] === 0 || candidats.length === 0 ? 0 : Math.max(1, Math.round(candidats.length * RESQ[CFG.resq]));
+    const resquilleurs = melanger(candidats, r).slice(0, nr);
+
+    // L'horloge de la révélation, qui dépend de la feinte et de la ruée.
+    H.ANNONCE = H.FIN_TEMPS + 400; H.ANNONCE_FIN = H.ANNONCE + 1100;
+    H.F = H.ANNONCE_FIN; H.F_FIN = H.F + FEINTES[feinte].ms;
+    H.TRAPPES = H.F_FIN + 150;
+    H.RUEE = H.TRAPPES + (ordre.length - 1) * PAS_TRAPPE; H.RUEE_MS = nr ? 1700 : 0;
+    const ouverture = {};
+    ordre.forEach((l, k) => (ouverture[l] = k < ordre.length - 1 ? H.TRAPPES + k * PAS_TRAPPE : H.RUEE + H.RUEE_MS));
+    H.VERDICT = ouverture[derniere] + 800;
+    H.EJECTION = H.VERDICT + 650;
+    H.BILAN = H.VERDICT + (nr ? 1500 : 350);
+    // Le mot de la fin : le fun fact puis le moyen mnémotechnique, quand la question en a.
+    const mots = [];
+    if ((CFG.motFin === "deux" || CFG.motFin === "fun") && QUESTION.explanation) mots.push({ titre: "Le savais-tu ?", texte: QUESTION.explanation, ms: 4300 });
+    if ((CFG.motFin === "deux" || CFG.motFin === "mnemo") && QUESTION.mnemonic) mots.push({ titre: "Pour s'en souvenir", texte: QUESTION.mnemonic, ms: 3400 });
+    H.SAVOIR = H.BILAN + 1000;
+    let tm = H.SAVOIR + 800;
+    mots.forEach((m) => { m.de = tm; m.a = tm + m.ms; tm = m.a + 150; });
+    H.SAVOIR_FIN = mots.length ? tm + 450 : H.SAVOIR;
+    H.RETOUR = Math.max(H.VERDICT + (nr ? 2500 : 1700), H.SAVOIR_FIN + 200);
+    // Qui le dit : une personne qui a eu juste, de préférence à lunettes.
+    const gagnants = joueurs.filter((j) => j.choix === BONNE && !j.toi);
+    const orateur = mots.length && gagnants.length ? (gagnants.find((j) => j.av?.acc === "lunettes") ?? gagnants[Math.floor(r() * gagnants.length)]) : null;
+    if (orateur) orateur.orateur = { de: H.SAVOIR, a: H.SAVOIR_FIN };
+    H.FIN = H.RETOUR + 2700;
+
+    resquilleurs.forEach((j, idx) => {
+      j.resq = true;
+      j.pts.push({ t: H.RUEE + 250 + idx * 160, a: BONNE, u: 0.15 + r() * 0.7, v: 0.4 + r() * 0.45, mv: 520, ruee: 1 });
+      j.pts.push({ t: H.EJECTION + idx * 110, a: derniere, u: 0.3 + r() * 0.4, v: 0.55 + r() * 0.2, mv: 560, ejecte: 1 });
+      j.tChute = H.EJECTION + idx * 110 + 620;
+    });
+    for (const j of joueurs) {
+      if (!j.choix) j.tChute = H.FIN_TEMPS + 150 + j.delai * 260;
+      // Charnière en bas : les rangées du haut, arrivées les premières, glissent d'abord.
+      else if (j.choix !== BONNE && !j.resq) j.tChute = ouverture[j.choix] + 140 + (j.k / Math.max(1, effectifs[j.choix] - 1)) * 320 + j.delai * 80;
+      j.saut = j.delai * 160; j.saut2 = j.delai3 * 150;
+      j.sort = j.choix !== BONNE && j.vies === 1;
+      if (j.choix === BONNE) j.tRetour = H.RETOUR + j.delai2 * 500;
+      else if (!j.sort) j.tRetour = H.RETOUR + 300 + j.delai2 * 600;
+    }
+
+    // Le gag de la réponse cachée : quelqu'un monte dessus, un voisin le fait redescendre.
+    const rg = tirage(graine * 53 + 11), gags = [];
+    LETTRES.filter((l) => effectifs[l] >= 4).sort((x, y) => effectifs[y] - effectifs[x]).slice(0, 2).forEach((l, n) => {
+      const de = H.FIN_TEMPS - (n ? 1250 : 2150), a = de + 900;
+      const poses = joueurs.filter((j) => j.choix === l && !j.toi && !j.resq && j.tPose < de - 300);
+      if (poses.length < 2) return;
+      const g = poses[Math.floor(rg() * poses.length)];
+      const pousseur = poses.filter((j) => j !== g).sort((x, y) => Math.abs(x.k - g.k) - Math.abs(y.k - g.k))[0];
+      g.grimpe = { de, a, u: rg() }; pousseur.pousse = { a, cible: g };
+      gags.push({ l, de, a, g, pousseur });
+    });
+
+    // Ce que disent les boules.
+    const bulles = [];
+    const posesSur = (l) => joueurs.filter((j) => j.choix === l && !j.resq).sort((x, y) => x.k - y.k);
+    const dire = (j, de, a, texte) => { if (j) bulles.push({ j, de, a, texte }); };
+    const sur = { cible: posesSur(cible), bonne: posesSur(BONNE), premiere: posesSur(ordre[0]) };
+    if (feinte === "faux-vert") { dire(sur.cible[0], H.F + 200, H.F + 1250, "Ouiii !"); dire(sur.cible[0], H.F + 1450, H.F_FIN + 300, "…hein ?"); }
+    if (feinte === "hesite") { dire(sur.bonne[0], H.F + 300, H.F + 1450, "Non non non"); dire(sur.bonne[1], H.F + 1650, H.F_FIN + 200, "Ouf."); }
+    if (feinte === "coupure") dire(sur.bonne[0], H.F + 500, H.F + 1800, "Qui a éteint ?");
+    if (feinte === "pub") dire(sur.cible[0] ?? sur.bonne[0], H.F + 900, H.F + 2300, "Encore une pub…");
+    if (feinte === "begaie") dire(sur.bonne[0], H.F + 1400, H.F + 2500, "Allez !");
+    if (feinte === "eternue") dire(sur.bonne[1] ?? sur.bonne[0], H.F + 1500, H.F_FIN + 200, "À tes souhaits !");
+    if (feinte === "enveloppe") { dire(sur.bonne[0], H.F + 700, H.F + 1900, "Paris ??"); dire(sur.cible[0] ?? sur.bonne[1], H.F + 1200, H.F + 2200, "C'est pas une planète !"); }
+    if (feinte === "attente") dire(sur.bonne[0], H.F + 1100, H.F + 2500, "J'adore ce morceau.");
+    if (feinte === "pile") dire(sur.cible[0] ?? sur.bonne[0], H.F + 2100, H.F_FIN + 150, "Triche !");
+    if (feinte === "generique") { dire(sur.bonne[0], H.F + 500, H.F + 1500, "Déjà ?!"); dire(sur.cible[0] ?? sur.bonne[1], H.F + 1300, H.F + 2300, "Et la réponse ?"); }
+    for (const g of gags) { dire(g.pousseur, g.de + 250, g.a + 350, "Hé ! Laisse la réponse visible !"); dire(g.g, g.a + 150, g.a + 850, "Oups…"); }
+    if (nr) {
+      dire(resquilleurs[0], H.RUEE + 350, H.RUEE + 1450, "pardon… pardon…");
+      dire(sur.bonne[2] ?? sur.bonne[0], H.RUEE + 800, H.RUEE + 1700, "Eh, ho !");
+      dire(resquilleurs[0], H.EJECTION, H.EJECTION + 700, "Aïe !");
+    }
+    const tombeur = sur.premiere[sur.premiere.length - 1];
+    // Celle-ci se cale sur la chute, qui ne se connaît qu'une fois la scène mesurée.
+    const CRI = { volets: "Nooon", lames: "Nooon", vitrail: "Aïe !", eau: "Glou…", "trou-noir": "Je m'étiiire…", charniere: "Nooon", battant: "Nooon", effritement: "Ça craque !", siphon: "Je tourne…", ejectable: "Wiiii !" };
+    if (tombeur && feinte !== "faux-vert") bulles.push({ j: tombeur, rel: true, de: -250, a: 500, texte: CRI[trappes[ordre[0]]] });
+
+    const debout = effectifs[BONNE];
+    return {
+      graine, n, palier: palierDe(n), joueurs, effectifs, gags, mots, orateur, ordre, cible, derniere, resquilleurs, ouverture, H, feinte, bulles, trappes, morceaux, vitraux,
+      places: melanger(joueurs.map((j) => j.i), r), histoire, debout, tombes: n - debout,
+      sortent: joueurs.filter((j) => j.sort).length, slogan: SLOGANS[graine % SLOGANS.length],
+    };
+  };
+
+  /* ---------- La scène ---------- */
+  const scene = document.getElementById("scene");
+  const toile = document.getElementById("toile");
+  const ctx = toile.getContext("2d");
+  const grille = document.getElementById("grille");
+  const colonnes = [document.getElementById("col-gauche"), document.getElementById("col-droite")];
+  const frise = document.getElementById("frise");
+  const legende = document.getElementById("legende");
+  const horloge = document.getElementById("horloge");
+  const enlice = document.getElementById("enlice");
+  const curseur = document.getElementById("curseur");
+  const chapitres = document.getElementById("chapitres");
+  const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Chaque dalle porte les pièces de toutes les trappes ; `data-trappe` dit laquelle se montre.
+  const dalles = {}, comptes = {}, carreaux = {};
+  for (const l of LETTRES) {
+    const d = document.createElement("div");
+    d.className = "dalle"; d.dataset.trappe = "charniere"; d.style.setProperty("--lc", TEINTE[l]);
+    d.innerHTML = `<div class="trou"><div class="siphon"></div><div class="eau"></div><div class="trou-noir"></div><span>${l} · ${REPONSES[l]}</span></div>`
+      + `<div class="vantail g"></div><div class="vantail d"></div>`
+      + `<div class="morceaux">${"<i></i>".repeat(32)}</div>`
+      + `<i class="volet v-h"></i><i class="volet v-b"></i><i class="volet v-g"></i><i class="volet v-d"></i>`
+      + Array.from({ length: 6 }, (_, k) => `<i class="lame" style="--k:${k};${k === 0 ? "border-radius:14px 14px 0 0;" : k === 5 ? "border-radius:0 0 14px 14px;" : ""}"></i>`).join("")
+      + `<div class="porte"><b>${l}</b><span>${REPONSES[l]}</span><i class="compte">0</i><s class="ombre"></s></div>`;
+    grille.append(d); dalles[l] = d; comptes[l] = d.querySelector(".compte"); carreaux[l] = [...d.querySelectorAll(".morceaux i")];
+  }
+  const habillerTrappes = () => {
+    for (const l of LETTRES) {
+      dalles[l].dataset.trappe = salle.trappes[l] ?? "charniere";
+      const m = salle.morceaux[l];
+      carreaux[l].forEach((c, i) => {
+        const [a, b, e, f] = m.bruit[i];
+        c.style.setProperty("--o", String(m.rang[i] * 26));
+        c.style.setProperty("--dx", (a - 0.5) * 3 + "px"); c.style.setProperty("--dy", (b - 0.5) * 3 + "px");
+        c.style.setProperty("--r", (e - 0.5) * 7 + "deg"); c.style.setProperty("--rr", (f - 0.5) * 90 + "deg");
+      });
+    }
+    document.querySelectorAll("[data-carte]").forEach((c) => c.classList.toggle("choix", CFG.trappe === c.dataset.carte));
+    document.querySelectorAll(".premieres [data-voir]").forEach((c) => c.classList.toggle("choix", CFG.trappe === c.dataset.voir));
+  };
+
+  let salle, graine = 1, chaps = [], lis = [];
+  let t = 0, lecture = !reduit, lent = 1, dernier = null, sale = true, aSimuler = false;
+  let W = 0, HT = 0, dpr = 1;
+  const G = { d: 0, r: 0, maisons: [], sim: null };
+  let figs = [];
+
+  const batirColonnes = () => {
+    const milieu = Math.ceil(salle.n / 2);
+    colonnes.forEach((c) => { c.replaceChildren(); c.dataset.palier = salle.palier; });
+    figs = [];
+    salle.places.forEach((i, rang) => {
+      const j = salle.joueurs[i];
+      const li = document.createElement("li");
+      li.className = "fig" + (j.toi ? " moi" : "");
+      li.innerHTML = `<span class="emo">${j.emoji}</span><span class="txt"><b class="nom">${j.nom}</b><span class="coeurs">${"<i>♥</i>".repeat(Math.max(1, j.vies))}</span></span>`;
+      colonnes[rang < milieu ? 0 : 1].append(li);
+      figs[i] = { li, emo: li.querySelector(".emo"), coeurs: [...li.querySelectorAll(".coeurs i")] };
+      if (CFG.figure === "galerie") figs[i].emo.innerHTML = '<canvas class="mini-av" aria-hidden="true"></canvas>';
+    });
+    peindreMiniatures();
+  };
+  const peindreMiniatures = () => {
+    if (CFG.figure !== "galerie") return;
+    for (const j of salle.joueurs) {
+      const cnv = figs[j.i]?.emo.querySelector("canvas");
+      if (!cnv) continue;
+      const S = Math.max(8, cnv.getBoundingClientRect().width), k = Math.min(2, devicePixelRatio || 1);
+      cnv.width = Math.round(S * k); cnv.height = Math.round(S * k);
+      const c = cnv.getContext("2d"); c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, S, S);
+      c.save(); c.translate(S / 2, S * 0.62);
+      AV.dessinerAvatar(c, j.av, { t: 0, r: S * 0.27, humeur: "normal", regard: { x: 0, y: 0.15 }, clos: false, p: 0, saut: 0, vit: 0, ang: 0, choc: 0, alpha: 1, trace: [] });
+      c.restore();
+    }
+  };
+  const batirChapitres = () => {
+    const H = salle.H;
+    chaps = [
+      { nom: "Le fantôme", de: 0, a: H.FIN_TEMPS, dit: `10 s de curseurs ×${String(CFG.vitesse).replace(".", ",")}` },
+      { nom: "Le suspense", de: H.FIN_TEMPS, a: H.TRAPPES, dit: FEINTES[salle.feinte].nom },
+      { nom: "La trappe", de: H.TRAPPES, a: H.VERDICT, dit: [...new Set(salle.ordre.map((l) => COURT[salle.trappes[l]]))].join(" · ") },
+      { nom: "Debout", de: H.VERDICT, a: H.FIN, dit: salle.mots.length ? "le mot de la fin, puis retour" : "retour aux colonnes" },
+    ];
+    chapitres.innerHTML = chaps.map((c) => `<li style="flex:${c.a - c.de} 1 0">${c.nom}<small>${((c.a - c.de) / 1000).toFixed(1).replace(".", ",")} s · ${c.dit}</small></li>`).join("");
+    lis = [...chapitres.children];
+    curseur.max = String(H.FIN);
+  };
+
+  const mesurer = () => {
+    const b = scene.getBoundingClientRect();
+    W = b.width; HT = b.height; dpr = Math.min(2, devicePixelRatio || 1);
+    toile.width = Math.round(W * dpr); toile.height = Math.round(HT * dpr);
+    G.dalles = {};
+    for (const l of LETTRES) {
+      const r = dalles[l].getBoundingClientRect();
+      G.dalles[l] = { x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height };
+    }
+    G.maisons = figs.map((f) => { const r = f.emo.getBoundingClientRect(); return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2 }; });
+    peindreMiniatures();
+    calibrer();
+  };
+  // Les places : la plus grande taille qui fait tenir la case la plus pleine, sans descendre trop bas.
+  // Au-delà, la foule déborde, et c'est la simulation qui la fait se pousser.
+  const calibrer = () => {
+    if (!salle || !G.dalles) return;
+    const R = G.dalles.A, zw = R.w * 0.86, zh = R.h * 0.58;
+    const plein = Math.max(1, ...Object.values(salle.effectifs));
+    let d = W * (salle.n <= 8 ? 0.034 : salle.n <= 20 ? 0.027 : 0.02);
+    const plancher = d * 0.72;
+    for (;;) {
+      const pas = d * 1.18;
+      let cols = Math.max(1, Math.floor(zw / pas)); if (cols % 2 === 0) cols--;
+      if (Math.ceil(plein / cols) * pas <= zh || d <= plancher) { G.d = d; G.pas = pas; G.cols = cols; break; }
+      d *= 0.95;
+    }
+    G.r = (G.d * CFG.taille) / 2;
+    calerChutes();
+    lueurs.clear(); noyaux.clear(); portraits.clear(); sale = true; aSimuler = true;
+  };
+  // Quand chaque boule lâche, selon la trappe qui s'ouvre sous elle et sa place dans la case.
+  // Ça dépend de la mise en page : ça se recalcule à chaque mesure, avant la simulation.
+  const calerChutes = () => {
+    for (const j of salle.joueurs) {
+      if (!j.choix || j.choix === BONNE || j.resq) continue;
+      const l = j.choix, R = G.dalles[l], o = salle.ouverture[l], eff = salle.effectifs[l];
+      const s = place(l, j.k), u = borne((s.x - R.x) / R.w, 0, 0.999), w = borne((s.y - R.y) / R.h, 0, 0.999);
+      const dc = Math.min(1, Math.hypot(u - 0.5, (w - 0.5) * 0.6) / 0.5);
+      const vt = salle.vitraux[l], cel = vt.parCellule[Math.floor(w * vt.NY) * vt.NX + Math.floor(u * vt.NX)];
+      j.tChute = o + {
+        volets: 120 + dc * 380 + j.delai * 40,
+        lames: 150 + Math.floor(w * 6) * 70 + j.delai * 40,
+        vitrail: 40 + Math.min(...cel.map((e) => vt.eclats[e].delai)),
+        eau: 300 + dc * 500 + j.delai * 260,
+        "trou-noir": 250 + dc * 600 + j.delai * 60,
+        charniere: 140 + (j.k / Math.max(1, eff - 1)) * 320 + j.delai * 80,
+        battant: 160 + Math.abs(u - 0.5) * 2 * 380 + j.delai * 60,
+        effritement: 80 + salle.morceaux[l].rang[Math.floor(w * 4) * 8 + Math.floor(u * 8)] * 26,
+        siphon: 200 + dc * 500 + j.delai * 60,
+        ejectable: 80 + j.delai * 260,
+      }[salle.trappes[l]];
+    }
+  };
+  const place = (l, k) => {
+    const R = G.dalles[l], cols = G.cols;
+    const rang = Math.floor(k / cols), idx = k % cols;
+    const dec = idx === 0 ? 0 : (idx % 2 ? 1 : -1) * Math.ceil(idx / 2);
+    const rangs = Math.ceil(salle.effectifs[l] / cols);
+    const zone = R.y + R.h * 0.37, zh = R.h * 0.58;
+    return {
+      x: R.x + R.w / 2 + dec * G.pas + (cols > 1 ? (rang % 2 ? 0.25 : -0.25) * G.pas : 0),
+      y: zone + (zh - rangs * G.pas) / 2 + (rang + 0.5) * G.pas,
+    };
+  };
+  const centreDe = (l) => { const R = G.dalles[l]; return { x: R.x + R.w / 2, y: R.y + R.h / 2 }; };
+  const enPixels = (j, p) => {
+    if (p.h) { const m = G.maisons[j.i]; return { x: m.x + p.dx * G.d, y: m.y + p.dy * G.d }; }
+    if (p.pose) return place(p.a, p.k);
+    const R = G.dalles[p.a];
+    return { x: R.x + R.w * p.u, y: R.y + R.h * p.v };
+  };
+  const doux = (x) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
+  const rebond = (x) => 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2;
+  const borne = (x, a, b) => Math.max(a, Math.min(b, x));
+  // Une manette n'a pas de curseur qui flotte : posée sur sa case, la boule ne bouge plus.
+  const agitation = (p) => (p.pose || p.ejecte || p.manette || (p.h && !p.flotte) ? 0 : 1);
+
+  /* ---------- La chorégraphie : où chaque boule VEUT être ---------- */
+  const lire = (j, t) => {
+    const pts = j.pts;
+    let i = 0;
+    while (i + 1 < pts.length && pts[i + 1].t <= t) i++;
+    const p = pts[i], b = enPixels(j, p);
+    if (i === 0) return { x: b.x, y: b.y, agite: 0, p, e: 1 };
+    const e = (t - p.t) / Math.min(p.mv || MOUVEMENT, p.t - pts[i - 1].t);
+    if (e >= 1) return { x: b.x, y: b.y, agite: agitation(p), p, e: 1 };
+    const a = enPixels(j, pts[i - 1]), agite = agitation(pts[i - 1]) * (1 - e) + agitation(p) * e;
+    if (p.arc) {
+      // La manette : un saut net d'une case à l'autre, en cloche.
+      const k = 1 - (1 - e) ** 3;
+      return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k - Math.sin(Math.PI * e) * G.d * 0.9, agite, p, e };
+    }
+    // La souris accélère et freine en douceur ; un geste de poignet n'a pas d'à-coup au milieu.
+    const k = p.courbe !== undefined ? 0.5 - 0.5 * Math.cos(Math.PI * e) : doux(e);
+    if (p.courbe) {
+      // La souris : un geste du poignet, qui décrit une courbe plutôt qu'une droite.
+      const mx = (a.x + b.x) / 2 - (b.y - a.y) * p.courbe, my = (a.y + b.y) / 2 + (b.x - a.x) * p.courbe;
+      return { x: (1 - k) ** 2 * a.x + 2 * (1 - k) * k * mx + k * k * b.x, y: (1 - k) ** 2 * a.y + 2 * (1 - k) * k * my + k * k * b.y, agite, p, e };
+    }
+    return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, agite, p, e };
+  };
+  const scenePourParler = () => ({ x: W / 2, y: (G.dalles.A.y + G.dalles.A.h + G.dalles.C.y) / 2 + G.r * 0.8 });
+  const vouloir = (j, t) => {
+    const H = salle.H, c = lire(j, t);
+    let x = c.x + Math.sin(t * 0.0023 + j.phase) * G.d * 0.16 * c.agite;
+    let y = c.y + Math.cos(t * 0.0019 + j.phase * 1.7) * G.d * 0.12 * c.agite;
+    let groupe = c.p.a && !c.p.ejecte && (c.p.pose || c.e >= 0.55) ? c.p.a : null;
+    if (j.tRetour !== null && t >= j.tRetour) groupe = null;
+    // L'orateur quitte la foule pour le milieu de la scène, puis y retourne.
+    if (j.orateur && t >= j.orateur.de && t < j.orateur.a) {
+      const o = j.orateur, k = Math.min(doux(Math.min(1, (t - o.de) / 800)), doux(Math.min(1, (o.a - t) / 450)));
+      const de = place(j.choix, j.k), sc = scenePourParler();
+      x = de.x + (sc.x - de.x) * k; y = de.y + (sc.y - de.y) * k;
+      if (k > 0.15) groupe = null;
+    }
+    if (j.grimpe && t >= j.grimpe.de && t < j.grimpe.a) { const R = G.dalles[j.choix]; x = R.x + R.w * (0.3 + j.grimpe.u * 0.4); y = R.y + R.h * 0.13; }
+    if (j.pousse && t >= j.pousse.a - 280 && t < j.pousse.a + 140) { const R = G.dalles[j.choix]; x = R.x + R.w * (0.3 + j.pousse.cible.grimpe.u * 0.4); y = R.y + R.h * (ZONE_REPONSE + 0.05); }
+    if (c.p.pose && j.choix === BONNE) {
+      const R = G.dalles[BONNE];
+      // La trappe qui hésite : tout le monde glisse vers la charnière.
+      if (salle.feinte === "hesite" && t >= H.F + 250 && t < H.F + 1500) y = R.y + R.h - G.r * 1.1;
+      // La ruée : la foule serre les rangs vers le milieu de sa case.
+      else if (salle.resquilleurs.length && t >= H.RUEE && t < H.EJECTION + 500) { x += (R.x + R.w / 2 - x) * 0.35; y += (R.y + R.h * 0.62 - y) * 0.35; }
+    }
+    return { x, y, groupe };
+  };
+
+  /* ---------- La bousculade : une simulation calculée d'avance, à pas fixe ---------- */
+  const simuler = () => {
+    aSimuler = false;
+    if (!salle || !G.d || G.maisons.length !== salle.n) return;
+    const H = salle.H, n = salle.n, h = 1 / 60, dtms = 1000 / 60;
+    const steps = Math.ceil(H.FIN / dtms) + 2;
+    const out = new Float32Array(steps * n * 2);
+    const X = new Float32Array(n), Y = new Float32Array(n), VX = new Float32Array(n), VY = new Float32Array(n);
+    const OX = new Float32Array(n), OY = new Float32Array(n), serre = new Uint8Array(n), actif = new Uint8Array(n);
+    const rr = tirage(salle.graine * 97 + 5);
+    const rad = G.r, col = rad * 2 * 0.92, kr = 260, amorti = 29;
+    const kick = (G.d / 20) * CFG.taille;
+    for (const j of salle.joueurs) { X[j.i] = G.maisons[j.i].x; Y[j.i] = G.maisons[j.i].y; }
+    const par = { A: [], B: [], C: [], D: [] };
+    for (let s = 0; s < steps; s++) {
+      const t = s * dtms;
+      for (const l of LETTRES) par[l].length = 0;
+      for (const j of salle.joueurs) {
+        const i = j.i;
+        actif[i] = 0;
+        if (j.tChute !== null && t >= j.tChute) continue;          // au fond : figée
+        const v = vouloir(j, t);
+        OX[i] = X[i]; OY[i] = Y[i];
+        VX[i] += (kr * (v.x - X[i]) - amorti * VX[i]) * h;
+        VY[i] += (kr * (v.y - Y[i]) - amorti * VY[i]) * h;
+        X[i] += VX[i] * h; Y[i] += VY[i] * h;
+        actif[i] = 1;
+        if (v.groupe) par[v.groupe].push(i);
+      }
+      for (const l of LETTRES) {
+        const g = par[l], m = g.length;
+        if (m === 0) continue;
+        const R = G.dalles[l];
+        for (let it = 0; it < 3; it++) {
+          for (let a = 0; a < m; a++) {
+            const ia = g[a];
+            for (let b = a + 1; b < m; b++) {
+              const ib = g[b];
+              let dx = X[ib] - X[ia], dy = Y[ib] - Y[ia], d2 = dx * dx + dy * dy;
+              if (d2 >= col * col) continue;
+              if (d2 < 1e-6) { dx = rr() - 0.5; dy = rr() - 0.5; d2 = dx * dx + dy * dy; }
+              const dd = Math.sqrt(d2), o = (col - dd) / 2, nx = dx / dd, ny = dy / dd;
+              X[ia] -= nx * o; Y[ia] -= ny * o; X[ib] += nx * o; Y[ib] += ny * o;
+              if (it === 0) { serre[ia] = 1; serre[ib] = 1; }
+            }
+          }
+          const plafond = R.y + R.h * ZONE_REPONSE + rad * (CFG.figure === "galerie" ? 1.45 : 1);
+          for (const i of g) {
+            const gr = salle.joueurs[i].grimpe, libre = gr && t >= gr.de && t < gr.a;
+            X[i] = borne(X[i], R.x + rad, R.x + R.w - rad); Y[i] = borne(Y[i], libre ? R.y + rad : plafond, R.y + R.h - rad);
+          }
+        }
+      }
+      for (let i = 0; i < n; i++) {
+        if (actif[i]) {
+          VX[i] = ((X[i] - OX[i]) / h) * 0.96; VY[i] = ((Y[i] - OY[i]) / h) * 0.96;
+          // Un coup d'épaule, de temps en temps, quand on est serré.
+          if (serre[i] && rr() < CFG.bouscule * 0.06) { const an = rr() * Math.PI * 2, f = (80 + rr() * 160) * kick; VX[i] += Math.cos(an) * f; VY[i] += Math.sin(an) * f; }
+          // Celle qui grimpait sur la réponse est renvoyée dans la foule, d'une bourrade.
+          const gr = salle.joueurs[i].grimpe;
+          if (gr && t >= gr.a && t < gr.a + dtms) VY[i] += 900 * kick;
+          // L'éternuement souffle toute la salle vers les murs.
+          if (salle.feinte === "eternue" && t >= H.F + 1100 && t < H.F + 1100 + dtms) {
+            const dx = X[i] - W / 2, dy = Y[i] - HT / 2, d = Math.hypot(dx, dy) || 1;
+            VX[i] += (dx / d) * 1100 * kick; VY[i] += (dy / d) * 700 * kick;
+          }
+        }
+        serre[i] = 0;
+        out[(s * n + i) * 2] = X[i]; out[(s * n + i) * 2 + 1] = Y[i];
+      }
+    }
+    G.sim = { out, steps, dtms, n };
+    sale = true;
+  };
+  const lireSim = (i, t) => {
+    const S = G.sim;
+    if (!S) return G.maisons[i] ?? { x: 0, y: 0 };
+    const f = borne(t / S.dtms, 0, S.steps - 1.001), a = f | 0, k = f - a;
+    const o = (a * S.n + i) * 2, o2 = o + S.n * 2;
+    return { x: S.out[o] + (S.out[o2] - S.out[o]) * k, y: S.out[o + 1] + (S.out[o2 + 1] - S.out[o + 1]) * k };
+  };
+
+  /* ---------- Ce qu'on voit d'une boule à l'instant t ---------- */
+  const sautDe = (j, t) => {
+    const H = salle.H;
+    let e = -1;
+    if (j.choix === BONNE && !j.resq && t >= H.VERDICT + j.saut) e = (t - H.VERDICT - j.saut) / 400;
+    else if (salle.feinte === "faux-vert" && j.choix === salle.cible && j.tPose <= t && t >= H.F + 150 + j.saut2 && t < H.F + 1300) e = (t - H.F - 150 - j.saut2) / 380;
+    if (e < 0 || e >= 3) return 0;
+    return G.r * 1.2 * Math.abs(Math.sin(Math.PI * e)) * (1 - e / 3.4);
+  };
+  const panique = (j, t) => {
+    const H = salle.H, l = j.choix;
+    if (!l || j.tPose > t || (j.tChute !== null && t >= j.tChute)) return false;
+    if (l !== BONNE && (!j.resq || t >= H.EJECTION)) { const o = salle.ouverture[l]; if (t >= o - 500 && t < o) return true; }
+    if (l === salle.derniere && !j.resq && t >= H.RUEE && t < H.RUEE + H.RUEE_MS) return true;
+    if (l === BONNE && salle.feinte === "hesite" && t >= H.F + 200 && t < H.F + 1500) return true;
+    if (l === salle.cible && salle.feinte === "faux-vert" && t >= H.F + 1300 && t < H.F_FIN + 150) return true;
+    if (salle.feinte === "coupure" && t >= H.F + 150 && t < H.F + 2400) return true;
+    if (salle.feinte === "eternue" && t >= H.F + 1100 && t < H.F + 1700) return true;
+    return false;
+  };
+  /* ---------- Les façons de tomber, une par trappe ---------- */
+  const varianteDe = (j) => (j.eteint ? "eteint" : salle.trappes[j.choix] ?? "charniere");
+  const dureeChute = (j) => (j.eteint ? CHUTE : DUREE_CHUTE[varianteDe(j)]);
+  const chute = (j, p) => {
+    const f = lireSim(j.i, j.tChute), ep = p ** 1.7, sens = j.phase > 3 ? 1 : -1;
+    const c = j.choix ? centreDe(j.choix) : f;
+    switch (varianteDe(j)) {
+      case "eteint": return { x: f.x, y: f.y, s: 1 - 0.75 * ep, a: 1 - 0.9 * p, rot: 0 };
+      case "battant": return { x: f.x + (c.x - f.x) * 0.55 * ep, y: f.y + G.r * 0.6 * ep, s: 1 - 0.94 * ep, a: 1 - 0.9 * p, rot: p * 3 * sens };
+      case "effritement": return { x: f.x, y: f.y + G.r * 2.6 * ep, s: 1 - 0.85 * ep, a: 1 - 0.95 * p, rot: p * 2 * sens };
+      case "siphon": {
+        const k = doux(p), r0 = Math.hypot(f.x - c.x, f.y - c.y), an = Math.atan2(f.y - c.y, f.x - c.x) + k * Math.PI * 3 * sens;
+        return { x: c.x + Math.cos(an) * r0 * (1 - k), y: c.y + Math.sin(an) * r0 * (1 - k) * 0.85, s: 1 - 0.9 * k, a: 1 - 0.8 * p * p, rot: an };
+      }
+      case "volets": return { x: f.x + (c.x - f.x) * 0.6 * ep, y: f.y + (c.y - f.y) * 0.6 * ep + G.r * 0.4 * ep, s: 1 - 0.94 * ep, a: 1 - 0.9 * p, rot: p * 3 * sens };
+      case "lames": return { x: f.x, y: f.y + G.r * 0.9 * ep, s: 1 - 0.92 * ep, a: 1 - 0.9 * p, rot: p * 1.5 * sens };
+      case "vitrail": return { x: f.x + (c.x - f.x) * 0.25 * ep, y: f.y + (c.y - f.y) * 0.25 * ep, s: 1 - 0.9 * ep, a: 1 - 0.9 * p, rot: p * 6 * sens };
+      case "eau": return { x: f.x + Math.sin(p * 7 + j.phase) * G.r * 0.15 * p, y: f.y + G.r * 0.5 * p, s: 1 - 0.3 * p, a: 1 - p ** 1.4, rot: 0, teinte: Math.min(1, p * 1.6) };
+      case "trou-noir": {
+        // Dans le plan du disque, vu de biais (le même 0,42 que le CSS) : une orbite qui se resserre et accélère.
+        const k = p ** 1.6, dx = f.x - c.x, dy = (f.y - c.y) / 0.42, r0 = Math.hypot(dx, dy);
+        const an = Math.atan2(dy, dx) + sens * k * Math.PI * 4, rr = r0 * (1 - k);
+        const x = c.x + Math.cos(an) * rr, y = c.y + Math.sin(an) * rr * 0.42;
+        // Étirée vers l'horizon, comme un spaghetti.
+        return { x, y, s: 1 - 0.8 * k, a: 1 - p ** 3, rot: 0, st: 1 + 1.6 * k, an: Math.atan2(c.y - y, c.x - x) };
+      }
+      case "ejectable": {
+        const k = 1 - (1 - p) ** 2;
+        return { x: f.x + (j.delai - 0.5) * W * 0.3 * p, y: f.y - (f.y + G.r * 6) * k, s: 1 + 0.7 * p, a: p < 0.8 ? 1 : (1 - p) / 0.2, rot: p * 8 * sens };
+      }
+      default: return { x: f.x, y: f.y + G.r * 0.6 * ep, s: 1 - 0.94 * ep, a: 1 - 0.9 * p, rot: p * 4.2 * sens };
+    }
+  };
+  const auFond = (j) => chute(j, 1);
+  const enRetour = (j, t) => {
+    const R = j.tRetour, k = doux(Math.min(1, (t - R) / RETOUR_MS));
+    const de = j.tChute !== null ? auFond(j) : lireSim(j.i, R), m = G.maisons[j.i];
+    return { x: de.x + (m.x - de.x) * k, y: de.y + (m.y - de.y) * k - Math.sin(Math.PI * k) * G.d * 1.6 };
+  };
+  const etat = (j, t) => {
+    const app = (t - j.sortie) / 320;
+    if (app <= 0) return null;
+    const R = j.tRetour;
+    if (R !== null && t >= R + RETOUR_MS + 220) return null;   // rentrée dans sa figure
+    let s = rebond(Math.min(1, app)), a = 1, rot = 0, p = 0, x, y, vx = 0, vy = 0;
+    if (j.tChute !== null && t >= j.tChute && (R === null || t < R)) {
+      p = Math.min(1, (t - j.tChute) / dureeChute(j));
+      const c = chute(j, p);
+      x = c.x; y = c.y; s *= c.s; a = c.a; rot = c.rot;
+      if (c.st) return { x, y, s, a, rot, p, vx, vy, st: c.st, an: c.an, teinte: 0 };
+      if (c.teinte) return { x, y, s, a, rot, p, vx, vy, teinte: c.teinte };
+      if (p >= 1 && R === null) return null;
+    } else if (R !== null && t >= R) {
+      const f = enRetour(j, t), g = enRetour(j, Math.max(R, t - 30));
+      x = f.x; y = f.y; vx = (f.x - g.x) / 30; vy = (f.y - g.y) / 30;
+      if (j.tChute !== null) { s = 0.06 + 0.66 * doux(Math.min(1, (t - R) / RETOUR_MS)); a = 0.55; }
+      const q = (t - R - RETOUR_MS) / 220;
+      if (q > 0) s *= 1 - q;
+    } else {
+      const f = lireSim(j.i, t), g = lireSim(j.i, t - 40);
+      x = f.x; y = f.y - sautDe(j, t); vx = (f.x - g.x) / 40; vy = (f.y - g.y) / 40;
+      if (panique(j, t)) { x += Math.sin(t * 0.09 + j.phase * 7) * G.r * 0.14; y += Math.cos(t * 0.13 + j.phase * 5) * G.r * 0.1; }
+      // La musique d'attente : toute la salle se dandine, en rythme.
+      const Hs = salle.H;
+      if (salle.feinte === "attente" && j.tPose !== null && j.tPose <= t && t >= Hs.F + 100 && t < Hs.F + 2700) {
+        const b = Math.sin((t - Hs.F) * 0.0075);
+        x += b * G.r * 0.45; y -= Math.abs(b) * G.r * 0.22;
+      }
+      // L'orateur grandit en s'avançant, et sautille un peu en parlant.
+      if (j.orateur && t >= j.orateur.de && t < j.orateur.a) {
+        const o = j.orateur, z = Math.min(doux(Math.min(1, (t - o.de) / 800)), doux(Math.min(1, (o.a - t) / 450)));
+        s *= 1 + 0.9 * z;
+        if (z > 0.95) y += Math.abs(Math.sin(t * 0.018)) * -G.r * 0.12;
+      }
+      // Le clic (ou Ⓐ) : la boule s'écrase une fraction de seconde.
+      for (const c of j.clics) { const d = t - c.t; if (d >= 0 && d < 160) s *= 1 - 0.22 * Math.sin((Math.PI * d) / 160); }
+    }
+    return { x, y, s, a, rot, p, vx, vy };
+  };
+
+  /* ---------- Les yeux ---------- */
+  const torche = (t) => {
+    const H = salle.H, pts = ["A", "D", "C", salle.cible].map(centreDe);
+    const k = (t - H.F - 300) / 450;
+    if (k <= 0) return pts[0];
+    if (k >= pts.length - 1) return pts[pts.length - 1];
+    const i = Math.floor(k), f = doux(k - i);
+    return { x: pts[i].x + (pts[i + 1].x - pts[i].x) * f, y: pts[i].y + (pts[i + 1].y - pts[i].y) * f };
+  };
+  const humeur = (j, t, e) => {
+    const H = salle.H;
+    if (e.p > 0) return "peur";
+    if (j.orateur && t >= j.orateur.de + 600 && t < j.orateur.a - 300) return "normal";
+    if (j.choix === BONNE && !j.resq && t >= H.VERDICT) return "joie";
+    if (salle.feinte === "attente" && t >= H.F + 100 && t < H.F + 2700 && j.i % 2) return "joie";
+    if (salle.feinte === "faux-vert" && j.choix === salle.cible && j.tPose <= t && t >= H.F + 150 && t < H.F + 1300) return "joie";
+    if (j.resq && t >= H.RUEE + 900 && t < H.VERDICT) return "joie";
+    if (panique(j, t)) return "peur";
+    return "normal";
+  };
+  const regard = (j, t, e) => {
+    const H = salle.H, sp = Math.hypot(e.vx, e.vy);
+    if (e.p > 0) return { x: 0, y: -1 };
+    if (sp > 0.12) return { x: e.vx / sp, y: e.vy / sp };
+    const vers = (c) => { const dx = c.x - e.x, dy = c.y - e.y, d = Math.hypot(dx, dy) || 1; return { x: dx / d, y: dy / d }; };
+    // Pendant le mot de la fin, tout le monde regarde qui parle ; qui parle regarde la salle.
+    const o = salle.orateur;
+    if (o && t >= o.orateur.de && t < o.orateur.a) return j === o ? { x: 0, y: 0.15 } : vers(lireSim(o.i, t));
+    if (t >= H.VERDICT) return j.choix === BONNE && !j.resq ? { x: 0, y: 0.2 } : vers(centreDe(BONNE));
+    if (salle.resquilleurs.length && t >= H.RUEE) return vers(centreDe(j.choix === BONNE ? salle.derniere : BONNE));
+    if (t >= H.F && t < H.F_FIN) {
+      if (salle.feinte === "faux-vert") return vers(centreDe(salle.cible));
+      if (salle.feinte === "coupure") return vers(torche(t));
+      if (salle.feinte === "hesite") return vers(centreDe(BONNE));
+      if (salle.feinte === "generique") return { x: 0, y: -1 };
+      return vers({ x: W / 2, y: HT / 2 });
+    }
+    if (t >= H.ANNONCE && t < H.ANNONCE_FIN) return vers({ x: W / 2, y: HT / 2 });
+    const an = j.phase * 3 + Math.floor(t / 1400 + j.phase) * 2.4;
+    return { x: Math.cos(an) * 0.7, y: Math.sin(an) * 0.5 };
+  };
+  const dessinerYeux = (j, t, e) => {
+    const r = G.r * e.s;
+    if (r < 5) return;
+    const hum = humeur(j, t, e), g = regard(j, t, e);
+    const ex = r * 0.36, ey = -r * 0.1, er = r * (hum === "peur" ? 0.33 : 0.27);
+    const clos = hum === "normal" && (t + j.phase * 997) % (2600 + j.phase * 500) < 120;
+    ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = e.a;
+    ctx.lineWidth = Math.max(1, r * 0.08); ctx.strokeStyle = "#2b0f52"; ctx.lineCap = "round";
+    for (const cote of [-1, 1]) {
+      const cx = e.x + cote * ex + g.x * r * 0.1, cy = e.y + ey + g.y * r * 0.08;
+      if (hum === "joie") { ctx.beginPath(); ctx.arc(cx, cy + er * 0.4, er * 0.85, Math.PI * 1.15, Math.PI * 1.85); ctx.lineWidth = Math.max(1.4, r * 0.11); ctx.stroke(); continue; }
+      if (clos) { ctx.beginPath(); ctx.moveTo(cx - er, cy); ctx.lineTo(cx + er, cy); ctx.stroke(); continue; }
+      ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.ellipse(cx, cy, er, er * 1.15, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      const pr = er * (hum === "peur" ? 0.36 : 0.55);
+      ctx.fillStyle = "#2b0f52"; ctx.beginPath(); ctx.arc(cx + g.x * (er - pr) * 0.85, cy + g.y * (er - pr) * 0.85, pr, 0, Math.PI * 2); ctx.fill();
+    }
+  };
+
+  /* ---------- Les boules, dessinées une fois ---------- */
+  const lueurs = new Map(), portraits = new Map();
+  const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+  const eclaircir = (hex, f) => { const n = parseInt(hex.slice(1), 16), m = (c) => Math.round(c + (255 - c) * f); return `rgb(${m(n >> 16)},${m((n >> 8) & 255)},${m(n & 255)})`; };
+  // Le halo s'additionne (« lighter ») ; le corps se pose par-dessus, opaque.
+  // Tout en halo, une foule de quarante boules virait au blanc et perdait ses couleurs.
+  const lueur = (c) => {
+    if (lueurs.has(c)) return lueurs.get(c);
+    const S = Math.max(4, Math.ceil(G.r * 6 * dpr)), R = S / 2;
+    const cv = document.createElement("canvas"); cv.width = cv.height = S;
+    const g = cv.getContext("2d"), gr = g.createRadialGradient(R, R, 0, R, R, R);
+    gr.addColorStop(0, rgba(c, 0.75));
+    gr.addColorStop(0.36, rgba(c, 0.38));
+    gr.addColorStop(1, rgba(c, 0));
+    g.fillStyle = gr; g.fillRect(0, 0, S, S);
+    lueurs.set(c, cv); return cv;
+  };
+  const noyaux = new Map();
+  const noyau = (c) => {
+    if (noyaux.has(c)) return noyaux.get(c);
+    const S = Math.max(4, Math.ceil(G.r * 2.4 * dpr)), m = S / 2, r = G.r * dpr;
+    const cv = document.createElement("canvas"); cv.width = cv.height = S;
+    const g = cv.getContext("2d"), gr = g.createRadialGradient(m - r * 0.35, m - r * 0.4, 0, m, m, r);
+    gr.addColorStop(0, eclaircir(c, 0.75));
+    gr.addColorStop(0.55, c);
+    gr.addColorStop(1, c);
+    g.fillStyle = gr; g.beginPath(); g.arc(m, m, r, 0, Math.PI * 2); g.fill();
+    g.lineWidth = Math.max(1, r * 0.07); g.strokeStyle = "rgba(43,15,82,.45)"; g.stroke();
+    noyaux.set(c, cv); return cv;
+  };
+  const portrait = (j) => {
+    if (portraits.has(j.i)) return portraits.get(j.i);
+    const S = Math.max(4, Math.ceil(G.r * 2.6 * dpr)), r = G.r * dpr, c = S / 2;
+    const cv = document.createElement("canvas"); cv.width = cv.height = S;
+    const g = cv.getContext("2d");
+    g.fillStyle = "#2b0f52"; g.beginPath(); g.arc(c, c + r * 0.14, r, 0, Math.PI * 2); g.fill();
+    g.fillStyle = j.couleur; g.beginPath(); g.arc(c, c, r * 0.94, 0, Math.PI * 2); g.fill();
+    g.lineWidth = Math.max(1.2 * dpr, r * 0.13); g.strokeStyle = "#2b0f52"; g.stroke();
+    g.font = `${r * 1.15}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+    g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(j.emoji, c, c + r * 0.08);
+    portraits.set(j.i, cv); return cv;
+  };
+  const poser = (img, x, y, L) => ctx.drawImage(img, x - L / 2, y - L / 2, L, L);
+
+  const trainee = (j, t, ici) => {
+    if (!ici || ici.p > 0) return;
+    const n = j.toi ? 10 : 5, boules = CFG.figure === "boules";
+    ctx.globalCompositeOperation = boules ? "lighter" : "source-over";
+    for (let k = n; k >= 1; k--) {
+      const e = etat(j, t - k * 34);
+      if (!e || e.p > 0 || Math.hypot(e.x - ici.x, e.y - ici.y) < G.r * 0.5) continue;
+      const f = 1 - k / (n + 1);
+      ctx.globalAlpha = (j.toi ? 0.6 : 0.34) * f * e.a * (boules ? 1 : 0.7);
+      poser(lueur(teinteDe(j)), e.x, e.y, G.r * 6 * e.s * (0.42 + 0.5 * f) * (boules ? 1 : 0.55));
+    }
+  };
+  // Ce que l'avatar doit savoir de l'instant : son humeur, son regard, sa vitesse — la scène les calcule déjà.
+  const etatAvatar = (j, t, e) => {
+    const hum = humeur(j, t, e), sp = Math.hypot(e.vx, e.vy);
+    return {
+      t, r: G.r, humeur: hum, regard: regard(j, t, e), p: 0, saut: 0, choc: 0, alpha: e.a, trace: [],
+      clos: hum === "normal" && (t + j.phase * 997) % (2600 + j.phase * 500) < 120,
+      vit: (sp * 100) / Math.max(1, G.r), ang: Math.atan2(e.vy, e.vx),
+    };
+  };
+  const teinteDe = (j) => (CFG.figure === "galerie" ? j.av.couleur : j.couleur);
+  const dessinerJoueur = (j, t, e) => {
+    if (!e || e.a <= 0.02 || e.s <= 0.01) return null;
+    const q = j.tPose === null ? -1 : (t - j.tPose) / 450;
+    if (q >= 0 && q < 1 && e.p === 0) {
+      ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1 - q;
+      ctx.strokeStyle = teinteDe(j); ctx.lineWidth = Math.max(1, G.r * 0.16);
+      ctx.beginPath(); ctx.arc(e.x, e.y, G.r * (1 + 1.3 * q), 0, Math.PI * 2); ctx.stroke();
+    }
+    // Étirée dans le sens de la course, écrasée à l'arrêt : un peu de dessin animé.
+    const sp = Math.hypot(e.vx, e.vy), st = e.st ?? 1 + Math.min(0.45, sp * 0.35), an = e.an ?? Math.atan2(e.vy, e.vx);
+    ctx.globalAlpha = e.a;
+    ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(an); ctx.scale(st, 1 / st); ctx.rotate(-an + e.rot);
+    ctx.globalCompositeOperation = "source-over";
+    if (CFG.figure === "boules") poser(noyau(j.couleur), 0, 0, G.r * 2.4 * e.s);
+    else if (CFG.figure === "galerie") {
+      // L'avatar s'étire tout seul quand il court : on n'applique ici que la chute et l'étirement des trappes.
+      ctx.restore(); ctx.save(); ctx.translate(e.x, e.y);
+      if (e.st) { ctx.rotate(e.an); ctx.scale(e.st, 1 / e.st); ctx.rotate(-e.an); }
+      ctx.rotate(e.rot); ctx.scale(e.s, e.s);
+      AV.dessinerAvatar(ctx, j.av, etatAvatar(j, t, e));
+    } else poser(portrait(j), 0, 0, G.r * 2.6 * e.s);
+    ctx.restore();
+    // Sous l'eau, la boule vire au bleu de la profondeur.
+    if (e.teinte) {
+      ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = e.a * e.teinte * 0.75;
+      ctx.fillStyle = "#0f3f5c"; ctx.beginPath(); ctx.arc(e.x, e.y, G.r * e.s * 1.02, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = e.a;
+    }
+    if (CFG.yeux && CFG.figure === "boules") dessinerYeux(j, t, e);
+    // La manette se reconnaît à son anneau doré, celui du focus dans le jeu.
+    if (j.entree === "manette" && e.p === 0 && t < salle.H.FIN_TEMPS && j.choix) {
+      ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 0.9 * e.a;
+      ctx.strokeStyle = "#ffc63d"; ctx.lineWidth = Math.max(1.5, G.r * 0.17);
+      ctx.beginPath(); ctx.arc(e.x, e.y, G.r * 1.18 * e.s, 0, Math.PI * 2); ctx.stroke();
+    }
+    // Ta souris garde sa flèche, tant que la question est ouverte.
+    if (j.toi && j.entree === "souris" && e.p === 0 && t < salle.H.FIN_TEMPS) {
+      const k = Math.max(11, G.r * 1.25) / 18, x0 = e.x + G.r * 0.45, y0 = e.y + G.r * 0.35;
+      const fleche = [[0, 0], [0, 16], [4, 12.5], [7, 18.5], [9.6, 17.3], [6.7, 11.4], [11.8, 11.4]];
+      ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
+      ctx.beginPath(); fleche.forEach(([px, py], n) => (n ? ctx.lineTo : ctx.moveTo).call(ctx, x0 + px * k, y0 + py * k)); ctx.closePath();
+      ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#2b0f52"; ctx.lineWidth = 1.5; ctx.lineJoin = "round"; ctx.fill(); ctx.stroke();
+    }
+    if (j.resq && t >= salle.H.EJECTION - 80 && t < j.tChute) {
+      ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 0.9;
+      ctx.strokeStyle = "#ff5a63"; ctx.lineWidth = Math.max(1.5, G.r * 0.18);
+      ctx.beginPath(); ctx.arc(e.x, e.y, G.r * 1.25 * e.s, 0, Math.PI * 2); ctx.stroke();
+    }
+    if (j.toi) {
+      ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = e.a;
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = Math.max(1.5, G.r * 0.18);
+      ctx.beginPath(); ctx.arc(e.x, e.y, G.r * 1.36 * e.s, 0, Math.PI * 2); ctx.stroke();
+      if (e.p < 0.25 && e.s > 0.5) {
+        const fs = Math.max(9, Math.min(14, G.r));
+        ctx.font = `700 ${fs}px Geist, system-ui, sans-serif`;
+        const tw = ctx.measureText("toi").width, ph = fs * 1.35, pw = tw + fs * 0.9;
+        const px = e.x - pw / 2, py = e.y - G.r * 1.44 * e.s - ph - 3;
+        ctx.fillStyle = "#ffeaf6"; ctx.beginPath(); ctx.roundRect(px, py, pw, ph, ph / 2); ctx.fill();
+        ctx.fillStyle = "#2b0f52"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("toi", e.x, py + ph / 2 + 0.5);
+      }
+    }
+    ctx.globalAlpha = 1;
+    return e;
+  };
+  const bulle = (x, y, texte, a) => {
+    const fs = Math.max(10, Math.min(15, W * 0.0125));
+    ctx.font = `800 ${fs}px Geist, system-ui, sans-serif`;
+    const pw = ctx.measureText(texte).width + fs * 1.1, ph = fs * 1.55;
+    const bx = borne(x - pw / 2, 4, W - pw - 4), by = Math.max(4, y - ph - fs * 0.7);
+    ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = a;
+    ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#2b0f52"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(bx, by, pw, ph, ph / 2.2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x - 4, by + ph - 1); ctx.lineTo(x, by + ph + fs * 0.55); ctx.lineTo(x + 4, by + ph - 1); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#2b0f52"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(texte, bx + pw / 2, by + ph / 2 + 0.5);
+  };
+  /* ---------- Ce que certaines trappes dessinent sur la toile, sous les boules ---------- */
+  const melange = (a, b, k) => `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * k)).join(",")})`;
+  const VERRE_A = [62, 38, 104], VERRE_B = [38, 20, 68];
+  const dessinerVitrail = (l, t) => {
+    const R = G.dalles[l], o = salle.ouverture[l], vt = salle.vitraux[l];
+    if (t < o - 500) return;
+    const P = (u, v) => [R.x + u * R.w, R.y + v * R.h];
+    const [ix, iy] = P(vt.iu, vt.iv), demi = Math.hypot(R.w, R.h) / 2;
+    ctx.globalCompositeOperation = "source-over"; ctx.lineJoin = "round";
+    if (t < o) {
+      // Les fêlures courent depuis l'impact, puis tout éclate.
+      const q = doux(borne((t - (o - 500)) / 430, 0, 1));
+      ctx.save(); ctx.beginPath(); ctx.roundRect(R.x, R.y, R.w, R.h, 14); ctx.clip();
+      ctx.strokeStyle = "rgba(255,255,255,.8)"; ctx.lineWidth = 1.3; ctx.globalAlpha = 1;
+      for (const f of vt.felures) {
+        let x = ix, y = iy, an = f.an;
+        const pas = (f.lg * demi * q) / 3;
+        ctx.beginPath(); ctx.moveTo(x, y);
+        for (const pli of f.plis) { an += pli; x += Math.cos(an) * pas; y += Math.sin(an) * pas; ctx.lineTo(x, y); }
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 0.35 * q; ctx.beginPath(); ctx.ellipse(ix, iy, demi * 0.12 * q, demi * 0.08 * q, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = Math.max(0, 1 - Math.abs(t - (o - 60)) / 80); ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(ix, iy, G.d * 0.9, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      return;
+    }
+    for (const e of vt.eclats) {
+      const d = t - o - e.delai, p = borne(d / 650, 0, 1);
+      if (p >= 1) continue;
+      const k = p * p, [cx, cy] = P(e.cu, e.cv), [mx, my] = P(0.5, 0.55);
+      // L'éclat tombe dans le noir : il rapetisse vers le fond en tournoyant, et s'assombrit.
+      const sx = cx + (mx - cx) * 0.3 * k, sy = cy + (my - cy) * 0.3 * k, sc = 1 - 0.85 * k, rot = e.tour * k;
+      ctx.save(); ctx.translate(sx, sy); ctx.rotate(rot); ctx.scale(sc, sc);
+      ctx.beginPath();
+      e.pts.forEach(([u, v], n) => { const [x, y] = P(u, v); (n ? ctx.lineTo : ctx.moveTo).call(ctx, x - cx, y - cy); });
+      ctx.closePath();
+      ctx.globalAlpha = 1 - p * 0.6;
+      ctx.fillStyle = melange(VERRE_A, VERRE_B, borne((e.cu + e.cv) / 2 + e.ton + k * 0.6, 0, 1)); ctx.fill();
+      ctx.strokeStyle = `rgba(255,234,246,${0.28 + 0.5 * e.reflet * (1 - p)})`; ctx.lineWidth = 1; ctx.stroke();
+      // Le reflet qui passe sur l'éclat quand il bascule.
+      const lum = Math.max(0, Math.sin(rot * 1.5 + e.reflet * 6)) * (p > 0 ? 0.3 : 0.05);
+      if (lum > 0.02) { ctx.globalAlpha = lum; ctx.fillStyle = "#ffffff"; ctx.fill(); }
+      ctx.restore();
+    }
+  };
+  const dessinerEau = (l, t) => {
+    const R = G.dalles[l], o = salle.ouverture[l];
+    if (t < o) return;
+    ctx.save(); ctx.beginPath(); ctx.roundRect(R.x + R.w * 0.04, R.y + R.h * 0.04, R.w * 0.92, R.h * 0.92, 12); ctx.clip();
+    ctx.globalCompositeOperation = "source-over"; ctx.strokeStyle = "#c8f5ff"; ctx.lineWidth = 1.5;
+    const rond = (x, y, q, rx0, rx1, a) => {
+      if (q <= 0 || q >= 1) return;
+      const rx = rx0 + (rx1 - rx0) * (1 - (1 - q) ** 2);
+      ctx.globalAlpha = (1 - q) * a; ctx.beginPath(); ctx.ellipse(x, y, rx, rx * 0.42, 0, 0, Math.PI * 2); ctx.stroke();
+    };
+    const c = centreDe(l);
+    for (let k = 0; k < 3; k++) rond(c.x, c.y, (t - o - k * 260) / 1500, R.w * 0.05, R.w * 0.55, 0.5);
+    for (const j of salle.joueurs) {
+      if (j.choix !== l || j.tChute === null || t < j.tChute) continue;
+      const f = lireSim(j.i, j.tChute);
+      for (let k = 0; k < 2; k++) rond(f.x, f.y + G.r * 0.3, (t - j.tChute - k * 220) / 950, G.r * 0.8, G.r * 4, 0.6);
+    }
+    ctx.restore();
+  };
+  const dessinerTrappes = (t) => {
+    for (const l of salle.ordre) {
+      if (salle.trappes[l] === "vitrail") dessinerVitrail(l, t);
+      if (salle.trappes[l] === "eau") dessinerEau(l, t);
+    }
+    ctx.globalAlpha = 1;
+  };
+
+  const dessiner = (t) => {
+    if (!G.d || !G.sim) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
+    ctx.clearRect(0, 0, W, HT);
+    dessinerTrappes(t);
+    const js = salle.joueurs, etats = [];
+    for (const j of js) etats[j.i] = etat(j, t);
+    if (CFG.trainees) for (const j of js) trainee(j, t, etats[j.i]);
+    if (CFG.figure === "boules") {
+      ctx.globalCompositeOperation = "lighter";
+      for (const j of js) {
+        const e = etats[j.i];
+        if (!e || e.a <= 0.02 || e.s <= 0.01) continue;
+        ctx.globalAlpha = e.a * 0.55;
+        poser(lueur(j.couleur), e.x, e.y, G.r * 6 * e.s);
+      }
+    }
+    const vus = [];
+    for (const j of js) if (!j.toi) vus[j.i] = dessinerJoueur(j, t, etats[j.i]);
+    vus[0] = dessinerJoueur(js[0], t, etats[0]);
+    // Les points d'exclamation de la panique.
+    ctx.globalCompositeOperation = "source-over"; ctx.fillStyle = "#ffc63d"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    for (const j of js) {
+      const e = vus[j.i];
+      if (!e || j.delai > 0.4 || e.p > 0 || !panique(j, t)) continue;
+      const fs = Math.max(10, G.r * 1.4);
+      ctx.globalAlpha = 1; ctx.font = `800 ${fs}px Geist, system-ui, sans-serif`;
+      ctx.fillText("!", e.x + G.r * 0.7, e.y - G.r * 1.1 - Math.abs(Math.sin(t * 0.02 + j.phase)) * 3);
+    }
+    // Les clics et les Ⓐ, là où ils ont eu lieu.
+    for (const j of js) {
+      for (const c of j.clics) {
+        const d = (t - c.t) / 520;
+        if (d < 0 || d >= 1 || !etats[j.i]) continue;
+        const o = lireSim(j.i, c.t);
+        ctx.globalCompositeOperation = "source-over";
+        if (j.entree === "souris") {
+          ctx.globalAlpha = (1 - d) * 0.9; ctx.strokeStyle = c.leurre ? "#ffc63d" : "#ffffff"; ctx.lineWidth = Math.max(1.5, G.r * 0.14);
+          ctx.beginPath(); ctx.arc(o.x, o.y, G.r * (1 + 1.8 * d), 0, Math.PI * 2); ctx.stroke();
+        } else {
+          const rb = Math.max(7, G.r * 0.72) * rebond(Math.min(1, d * 4)), bx = o.x + G.r * 1.05, by = o.y - G.r * 1.35 - d * G.r * 0.8;
+          ctx.globalAlpha = d < 0.7 ? 1 : (1 - d) / 0.3;
+          ctx.fillStyle = c.leurre ? "#ffc63d" : "#2ecc7e"; ctx.strokeStyle = "#2b0f52"; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(bx, by, rb, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#ffffff"; ctx.font = `900 ${rb * 1.25}px Geist, system-ui, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText("A", bx, by + rb * 0.06);
+        }
+      }
+    }
+    for (const b of salle.bulles) {
+      const de = b.rel ? b.j.tChute + b.de : b.de, a = b.rel ? b.j.tChute + b.a : b.a;
+      if (t < de || t >= a) continue;
+      const e = vus[b.j.i] ?? etat(b.j, Math.min(t, b.j.tChute ?? t));
+      if (!e) continue;
+      bulle(e.x, e.y - G.r * Math.max(0.5, e.s) - 2, b.texte, Math.min(1, (t - de) / 120, (a - t) / 120));
+    }
+    ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
+  };
+
+  /* ---------- Ce que le DOM montre, à l'instant t ---------- */
+  const sec = (q) => q.toFixed(1).replace(".", ",") + " s";
+  const etiquettes = new Map();
+  const etiquette = (cle, voir, faire) => {
+    const deja = etiquettes.get(cle);
+    if (voir && !deja) { const e = faire(); scene.append(e); etiquettes.set(cle, e); }
+    if (!voir && deja) { deja.remove(); etiquettes.delete(cle); }
+    return etiquettes.get(cle);
+  };
+  const sticker = (texte, pos, r, fond, encre = "var(--ink)") => () => {
+    const s = document.createElement("div");
+    s.className = "sticker"; s.textContent = texte;
+    s.style.left = pos.x + "%"; s.style.top = pos.y + "%"; s.style.color = encre;
+    s.style.setProperty("--r", r + "deg"); s.style.setProperty("--sc", fond);
+    return s;
+  };
+  const element = (cls, html) => () => { const e = document.createElement("div"); e.className = cls; e.innerHTML = html; return e; };
+  const surDalle = (l, fy) => { const R = G.dalles[l]; return { x: ((R.x + R.w / 2) / W) * 100, y: ((R.y + R.h * fy) / HT) * 100 }; };
+  const dans = (t, de, a) => t >= de && t < a;
+  const confettis = (n, couleurs, pos) => {
+    if (reduit) return;
+    const b = scene.getBoundingClientRect();
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement("i");
+      c.className = "confetti"; c.style.left = pos.x + "%"; c.style.top = pos.y + "%"; c.style.background = couleurs[i % couleurs.length];
+      scene.append(c);
+      const a = Math.random() * Math.PI * 2, v = (0.1 + Math.random() * 0.18) * b.width;
+      const dx = Math.cos(a) * v, dy = Math.sin(a) * v * 0.5 - b.height * 0.16, rot = Math.random() * 900;
+      const anim = c.animate([
+        { transform: "translate(-50%,-50%) rotate(0)", opacity: 1 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${rot / 2}deg)`, opacity: 1, offset: 0.45 },
+        { transform: `translate(calc(-50% + ${dx * 1.2}px), calc(-50% + ${dy + b.height * 0.55}px)) rotate(${rot}deg)`, opacity: 0 },
+      ], { duration: 1400 + Math.random() * 600, easing: "cubic-bezier(.2,.6,.4,1)" });
+      anim.playbackRate = 1 / lent;
+      anim.onfinish = () => c.remove();
+    }
+  };
+  let segments = [];
+  const preparerFrise = () => {
+    const toi = salle.joueurs[0];
+    frise.replaceChildren();
+    segments = toi.segments.map(([l, q], k) => {
+      const fin = toi.segments[k + 1]?.[1] ?? toi.valide;
+      const s = document.createElement("div");
+      s.className = "seg"; s.style.setProperty("--lc", TEINTE[l]); s.style.left = (q / Q_MAX) * 100 + "%";
+      frise.append(s);
+      return { s, l, de: q, a: fin };
+    });
+  };
+  const textes = new Map();
+  const ecrire = (e, v) => { if (textes.get(e) !== v) { textes.set(e, v); e.textContent = v; } };
+
+  const majFeinte = (t) => {
+    const H = salle.H, F = H.F, X = salle.cible, f = salle.feinte;
+    dalles[X].classList.toggle("faux-vert", f === "faux-vert" && dans(t, F + 100, F + 1300));
+    dalles[X].classList.toggle("demasque", f === "faux-vert" && dans(t, F + 1300, F + 1800));
+    scene.classList.toggle("secousse", (f === "faux-vert" && dans(t, F + 1300, F + 1650)) || (f === "eternue" && dans(t, F + 1100, F + 1450)));
+    etiquette("bravo", f === "faux-vert" && dans(t, F + 150, F + 1300), sticker("Bravo !", surDalle(X, 0.62), -6, "var(--juste)"));
+    etiquette("non", f === "faux-vert" && dans(t, F + 1300, H.F_FIN + 400), sticker("…non.", surDalle(X, 0.62), 5, "var(--faux)", "#fff"));
+    dalles[BONNE].classList.toggle("hesite", f === "hesite" && dans(t, F + 200, F + 1500));
+    etiquette("oups", f === "hesite" && dans(t, F + 450, F + 1500), sticker("Oups.", surDalle(BONNE, 0.62), 6, "var(--or)"));
+    etiquette("pascelle", f === "hesite" && dans(t, F + 1550, H.F_FIN + 300), sticker("…pas celle-là.", surDalle(BONNE, 0.62), -4, "var(--encre)"));
+    const pn = etiquette("panne", f === "coupure" && dans(t, F + 100, F + 2400), element("panne", ""));
+    if (pn) { const p = torche(t); pn.style.setProperty("--lx", p.x + "px"); pn.style.setProperty("--ly", p.y + "px"); }
+    etiquette("plombs", f === "coupure" && dans(t, F + 2400, H.F_FIN + 700), sticker("Désolé, les plombs.", { x: 50, y: 50 }, -3, "var(--or)"));
+    etiquette("pub", f === "pub" && dans(t, F + 150, F + 2350), element("pub", `<small>Publicité</small><b>Tricky Cola</b><span>${salle.slogan}</span>`));
+    etiquette("reprend", f === "pub" && dans(t, F + 2350, H.F_FIN + 300), sticker("…on reprend.", { x: 50, y: 50 }, 4, "var(--encre)"));
+    const k = Math.floor((t - F - 100) / 300);
+    for (const [idx, mot] of BEGAIE.entries()) etiquette("begaie" + idx, f === "begaie" && k === idx && t >= F + 100, element("geant", mot));
+    etiquette("bon", f === "begaie" && dans(t, F + 100 + BEGAIE.length * 300, H.F_FIN + 300), element("geant", "Bon."));
+    [[100, 600, "a…"], [600, 1100, "a… a…"], [1100, 1900, "ATCHOUM !"]].forEach(([d, a, mot], k) =>
+      etiquette("atch" + k, f === "eternue" && dans(t, F + d, F + a), element(k === 2 ? "geant fort" : "geant", mot)));
+    etiquette("pardon", f === "eternue" && dans(t, F + 1900, H.F_FIN + 300), sticker("Pardon.", { x: 50, y: 50 }, -4, "var(--encre)"));
+    etiquette("enveloppe", f === "enveloppe" && dans(t, F + 100, F + 2000), element("enveloppe", "<small>La bonne réponse est</small><b>Paris</b><i>✉</i>"));
+    etiquette("mauvaise", f === "enveloppe" && dans(t, F + 2000, H.F_FIN + 300), sticker("Mauvaise enveloppe. Pardon.", { x: 50, y: 50 }, 3, "var(--or)"));
+    etiquette("attente", f === "attente" && dans(t, F + 100, F + 2700), element("attente", '<b>Veuillez patienter…</b><span class="n1">♪</span><span class="n2">♫</span><span class="n3">♪</span><span class="n4">♬</span>'));
+    etiquette("patience", f === "attente" && dans(t, F + 2700, H.F_FIN + 300), sticker("Merci de votre patience.", { x: 50, y: 50 }, -3, "var(--encre)"));
+    etiquette("piece", f === "pile" && dans(t, F + 100, F + 2400), element("piece", '<div class="piece-in"><i class="pile">PILE</i><i class="face">FACE</i></div>'));
+    etiquette("faceTexte", f === "pile" && dans(t, F + 2000, H.F_FIN + 300), sticker("Face : on fait durer.", { x: 50, y: 70 }, 4, "var(--or)"));
+    etiquette("generique", f === "generique" && dans(t, F + 100, F + 2400), element("generique", "<div><b>Tricky Quiz</b><span>Une partie de Pierre et Tony</span><span>Questions : Hyphe</span><span>Trappes : bois véritable</span><span>Aucune boule n'a été blessée pendant le tournage</span><b>Fin</b></div>"));
+    etiquette("ilreste", f === "generique" && dans(t, F + 2400, H.F_FIN + 300), sticker("…ah non, il reste la réponse.", { x: 50, y: 50 }, -3, "var(--encre)"));
+  };
+
+  const majDom = (t, avant) => {
+    const H = salle.H;
+    const q = borne((t - H.DEBUT) / H.K, 0, Q_MAX);
+    ecrire(horloge, t >= H.FIN_TEMPS ? "10,0 s · temps écoulé" : sec(q));
+    // Le compteur suit le choix EN COURS de chacun : un changement d'avis le fait redescendre.
+    for (const l of LETTRES) dalles[l].classList.toggle("cachee", salle.gags.some((g) => g.l === l && dans(t, g.de + 200, g.a)));
+    const parCase = { A: 0, B: 0, C: 0, D: 0 };
+    for (const j of salle.joueurs) { let l = null; for (const c of j.clics) if (c.t <= t) l = c.l; if (l) parCase[l]++; }
+    for (const l of LETTRES) {
+      ecrire(comptes[l], String(parCase[l]));
+      const o = salle.ouverture[l], v = salle.trappes[l];
+      dalles[l].classList.toggle("ouverte", l !== BONNE && t >= o);
+      dalles[l].classList.toggle("tremble", l !== BONNE && dans(t, o - 500, o));
+      const mot = MOT_DE_TRAPPE[v];
+      if (l !== BONNE) etiquette("mot" + l, !!mot && dans(t, o + mot[1], o + mot[1] + 900), sticker(mot?.[0] ?? "", surDalle(l, 0.5), l === "A" || l === "C" ? -6 : 6, "var(--encre)"));
+    }
+    // Ta sélection, telle que ton écran l'a montrée : survol ou focus, puis la case choisie.
+    const toi = salle.joueurs[0], ici = lire(toi, t);
+    const surCase = t < H.FIN_TEMPS && t >= toi.sortie && ici.p.a && (ici.p.pose || ici.e >= 0.5) ? ici.p.a : null;
+    let choisie = null;
+    for (const c of toi.clics) if (c.t <= t) choisie = c.l;
+    for (const l of LETTRES) {
+      dalles[l].classList.toggle("survol", toi.entree === "souris" && surCase === l);
+      dalles[l].classList.toggle("focus", toi.entree === "manette" && surCase === l);
+      dalles[l].classList.toggle("choisi", t < H.ANNONCE && choisie === l);
+    }
+    dalles[BONNE].classList.toggle("bonne", t >= H.VERDICT);
+    dalles[BONNE].classList.toggle("serre", salle.resquilleurs.length > 0 && dans(t, H.RUEE + 300, H.VERDICT));
+    majFeinte(t);
+    for (const j of salle.joueurs) {
+      const f = figs[j.i];
+      const dc = dureeChute(j), touche = j.tChute !== null ? t - (j.tChute + dc * 0.6) : -1;
+      const vies = touche >= 0 ? j.vies - 1 : j.vies;
+      const rentree = j.tRetour !== null && t >= j.tRetour + RETOUR_MS;
+      f.li.classList.toggle("dehors", t >= j.sortie && !rentree);
+      f.li.classList.toggle("touche", touche >= 0 && touche < 450);
+      f.li.classList.toggle("sorti", j.sort && touche >= dc * 0.4);
+      f.li.classList.toggle("bord", vies === 1 && !j.sort);
+      f.li.classList.toggle("revenu", rentree && j.choix === BONNE);
+      f.coeurs.forEach((c, k) => c.classList.toggle("vide", k >= vies));
+    }
+    for (const g of segments) g.s.style.width = (Math.max(0, Math.min(q, g.a) - g.de) / Q_MAX) * 100 + "%";
+    const verdict = t >= H.VERDICT;
+    segments.forEach((g) => g.s.classList.toggle("eclat", verdict && g.l === BONNE));
+    const surLaBonne = segments.filter((g) => g.l === BONNE).reduce((s, g) => s + g.a - g.de, 0);
+    ecrire(legende, verdict ? `${toi.sauts.length - 1} revirements · ${sec(surLaBonne)} sur la bonne` : toi.entree === "souris" ? "toi · ta souris rejouée" : "toi · ta manette rejouée");
+    legende.style.color = verdict ? "var(--encre)" : "";
+    ecrire(enlice, verdict ? `${salle.debout} debout · ${salle.sortent} ${salle.sortent > 1 ? "sortent" : "sort"}` : `${salle.n} en lice`);
+    etiquette("annonce", dans(t, H.ANNONCE, H.ANNONCE_FIN), element("annonce", "Et la bonne réponse est…"));
+    etiquette("pasta", salle.resquilleurs.length > 0 && dans(t, H.EJECTION, H.EJECTION + 1400), sticker("Pas ta case !", surDalle(BONNE, 0.58), 7, "var(--faux)", "#fff"));
+    const parle = salle.mots.length > 0 && dans(t, H.SAVOIR, H.SAVOIR_FIN);
+    salle.mots.forEach((m, k) => {
+      const el = etiquette("mot-fin" + k, !!salle.orateur && dans(t, m.de, m.a), element("bulle-fin", `<small>${m.titre}</small><p>${m.texte}</p>`));
+      const e = el ? etat(salle.orateur, t) : null;
+      if (e) { el.style.left = borne((e.x / W) * 100, 27, 73) + "%"; el.style.top = ((e.y - G.r * e.s * 1.3) / HT) * 100 + "%"; }
+    });
+    etiquette("bilan", t >= H.BILAN && !parle, sticker(`${salle.debout} debout · ${salle.tombes} à la trappe`, { x: 50, y: 50.5 }, -4, "var(--or)"));
+    etiquette("toi", t >= H.BILAN + 550 && !parle, sticker(salle.histoire.mot, surDalle(toi.choix, toi.choix === BONNE ? 0.55 : 0.62), toi.choix === BONNE ? 5 : -7, "var(--p2)"));
+    if (avant < H.VERDICT && t >= H.VERDICT && lecture) { const c = surDalle(BONNE, 0.5); confettis(36, ["#2ecc7e", "#ffc63d", "#ffeaf6"], c); }
+    lis.forEach((li, k) => li.classList.toggle("actif", t >= chaps[k].de && t < chaps[k].a));
+    if (document.activeElement !== curseur) curseur.value = String(Math.round(t));
+  };
+
+  /* ---------- La boucle ---------- */
+  const oublierEtiquettes = () => { etiquettes.forEach((e) => e.remove()); etiquettes.clear(); };
+  const nouvelleSalle = () => {
+    salle = fabriquer(graine);
+    document.getElementById("graine").textContent = "graine " + graine;
+    oublierEtiquettes();
+    batirColonnes(); batirChapitres(); habillerTrappes(); mesurer(); preparerFrise();
+    t = reduit ? salle.H.BILAN + 800 : 0;
+    avant = t; sale = true;
+  };
+  let avant = 0;
+  const boucle = (now) => {
+    if (aSimuler) simuler();
+    if (lecture) {
+      if (dernier !== null) t += Math.min(100, now - dernier) / lent;
+      if (t >= salle.H.FIN) { graine++; nouvelleSalle(); simuler(); }
+    }
+    dernier = now;
+    if ((lecture || sale) && G.sim) {
+      majDom(t, avant); dessiner(t);
+      avant = t; sale = false;
+    }
+    requestAnimationFrame(boucle);
+  };
+
+  /* ---------- Les commandes ---------- */
+  const boutonLecture = document.getElementById("lecture");
+  const jouer = (oui) => { lecture = oui; boutonLecture.textContent = oui ? "Pause" : "Lecture"; dernier = null; };
+  const relancer = () => { nouvelleSalle(); jouer(!reduit); };
+  boutonLecture.addEventListener("click", () => { if (!lecture && t >= salle.H.FIN - 20) t = 0; jouer(!lecture); });
+  document.getElementById("rejouer").addEventListener("click", () => { oublierEtiquettes(); t = 0; avant = 0; sale = true; jouer(true); });
+  document.getElementById("salle").addEventListener("click", () => { graine++; relancer(); });
+  curseur.addEventListener("input", () => { jouer(false); t = Number(curseur.value); sale = true; });
+  document.getElementById("ralenti").addEventListener("click", (ev) => {
+    lent = lent === 1 ? 2 : 1;
+    ev.currentTarget.setAttribute("aria-pressed", String(lent === 2));
+    scene.style.setProperty("--lent", lent);
+  });
+
+  // Les réglages : chaque contrôle reflète CFG, et dit ce qu'il faut refaire quand il change.
+  const taille = document.getElementById("r-taille"), vTaille = document.getElementById("v-taille");
+  const bouscule = document.getElementById("r-bouscule"), vBouscule = document.getElementById("v-bouscule");
+  const feinte = document.getElementById("r-feinte"), trappe = document.getElementById("r-trappe");
+  const afficherReglages = () => {
+    trappe.value = CFG.trappe;
+    document.querySelectorAll(".bascule[data-cle]").forEach((g) => g.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(String(CFG[g.dataset.cle]) === b.dataset.val))));
+    document.querySelectorAll("[data-bool]").forEach((b) => b.setAttribute("aria-pressed", String(CFG[b.dataset.bool])));
+    taille.value = String(Math.round(CFG.taille * 100)); vTaille.value = Math.round(CFG.taille * 100) + " %";
+    bouscule.value = String(Math.round(CFG.bouscule * 100)); vBouscule.value = String(Math.round(CFG.bouscule * 100));
+    feinte.value = CFG.feinte;
+  };
+  const presetActif = (nom) => document.querySelectorAll("[data-preset]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.preset === nom)));
+  document.querySelectorAll(".bascule[data-cle] button").forEach((b) => b.addEventListener("click", () => {
+    const cle = b.parentElement.dataset.cle, v = b.dataset.val;
+    CFG[cle] = cle === "n" || cle === "vitesse" ? Number(v) : v;
+    afficherReglages(); presetActif(null);
+    if (cle === "figure") { batirColonnes(); mesurer(); sale = true; } else relancer();
+  }));
+  document.querySelectorAll("[data-bool]").forEach((b) => b.addEventListener("click", () => {
+    CFG[b.dataset.bool] = !CFG[b.dataset.bool]; afficherReglages(); sale = true;
+  }));
+  taille.addEventListener("input", () => { CFG.taille = Number(taille.value) / 100; vTaille.value = taille.value + " %"; presetActif(null); calibrer(); });
+  bouscule.addEventListener("input", () => { CFG.bouscule = Number(bouscule.value) / 100; vBouscule.value = bouscule.value; presetActif(null); aSimuler = true; });
+  feinte.addEventListener("change", () => { CFG.feinte = feinte.value; presetActif(null); relancer(); });
+  trappe.addEventListener("change", () => { CFG.trappe = trappe.value; relancer(); });
+  // « Voir » : la scène relancée sur cette trappe, une seconde avant la première ouverture.
+  document.querySelectorAll("[data-voir]").forEach((b) => b.addEventListener("click", () => {
+    CFG.trappe = b.dataset.voir; afficherReglages(); relancer();
+    t = Math.max(0, salle.H.TRAPPES - 1000); avant = t; sale = true;
+    scene.scrollIntoView({ behavior: reduit ? "auto" : "smooth", block: "center" });
+  }));
+  document.querySelectorAll("[data-preset]").forEach((b) => b.addEventListener("click", () => {
+    Object.assign(CFG, PRESETS[b.dataset.preset]); afficherReglages(); presetActif(b.dataset.preset); relancer();
+  }));
+
+  afficherReglages();
+  nouvelleSalle();
+  new ResizeObserver(() => mesurer()).observe(scene);
+  document.fonts?.ready.then(() => mesurer());
+  jouer(!reduit);
+  requestAnimationFrame(boucle);
+})();
+</script>
+
+</body></html>

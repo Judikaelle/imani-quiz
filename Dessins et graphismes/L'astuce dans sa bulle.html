@@ -1,0 +1,2384 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L'astuce dans sa bulle</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;700&family=Modak&display=swap">
+<style>
+  /* La scène du mot de la fin de la Royale, en grand : le personnage qui a eu juste parle deux fois — l'information et son dessin, puis l'astuce. Trois façons de lui faire dire l'astuce, à comparer. */
+  :root {
+    --fond: #1a0e2e;
+    --scene: #20123a;
+    --case: #2a1748;
+    --bord: #3d2560;
+    --encre: #ffeaf6;
+    --doux: #b795d8;
+    --or: #ffc63d;
+    --rose: #ff5fa8;
+    --vert: #2ee6a0;
+    --ink: #2b0f52;
+    --bulle: #ffffff;
+    --display: "Modak", "Geist", system-ui, sans-serif;
+    --texte: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --ressort: cubic-bezier(.2, 1.45, .4, 1);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--fond); color: var(--encre); font: 16px/1.5 var(--texte); }
+  .page { max-width: 1040px; margin: 0 auto; padding-block: 24px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px; }
+  .surtitre { font: 600 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--doux); margin: 0; }
+  h1 { font: 400 clamp(38px, 7vw, 58px)/.95 var(--display); color: var(--or); margin: 6px 0 10px; text-wrap: balance; }
+  .intro { margin: 0; max-width: 64ch; color: var(--doux); }
+  .intro b { color: var(--encre); font-weight: 600; }
+
+  .reglages { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: end; }
+  .groupe { display: grid; gap: 6px; min-width: 0; }
+  .groupe__nom { font: 700 11.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--doux); }
+  .puces { display: flex; flex-wrap: wrap; gap: 8px; }
+  .puce { font: 600 14.5px var(--texte); color: var(--encre); background: var(--case); border: 2px solid var(--bord); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .puce:hover { border-color: var(--doux); }
+  .puce[aria-pressed="true"] { background: var(--or); border-color: var(--or); color: var(--ink); }
+  .puce small { font: 700 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; margin-left: 6px; opacity: .75; }
+  .puce:focus-visible { outline: 3px solid var(--vert); outline-offset: 2px; }
+
+  /* La scène : tout s'y place en pourcentages, et la typo suit sa largeur. */
+  .scene {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    max-width: 100%;
+    border-radius: 22px;
+    overflow: hidden;
+    container-type: inline-size;
+    background:
+      radial-gradient(circle at 50% 110%, rgba(255, 198, 61, .10), transparent 45%),
+      var(--scene);
+    border: 2px solid var(--bord);
+  }
+  .cases { position: absolute; inset: 9% 20% 34%; display: grid; grid-template-columns: 1fr 1fr; gap: 3%; opacity: .45; }
+  .cases span { background: var(--case); border: 2px solid var(--bord); border-radius: 14px; }
+  .cases span.juste { border-color: var(--vert); background: color-mix(in srgb, var(--vert) 18%, var(--case)); }
+  .voile { position: absolute; inset: 0; background: rgba(8, 3, 18, .5); }
+
+  .perso { position: absolute; left: 50%; bottom: 3%; width: 9.5%; translate: -50% 0; transition: rotate .4s var(--ressort), translate .4s var(--ressort); transform-origin: 50% 100%; }
+  .perso svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .perso[data-parle] { animation: sautille .5s ease-in-out infinite alternate; }
+  .perso[data-parle] .bouche { animation: parle .18s ease-in-out infinite alternate; }
+  .perso[data-regarde="droite"] { rotate: 7deg; }
+  .perso[data-regarde="gauche"] { rotate: -7deg; }
+  @keyframes sautille { to { translate: -50% -3%; } }
+  @keyframes parle { to { transform: scaleY(.25); } }
+  .bouche { transform-box: fill-box; transform-origin: center; }
+
+  /* Les bulles : blanches à trait d'encre, comme dans le jeu. */
+  .bulle {
+    position: absolute;
+    background: var(--bulle);
+    color: var(--ink);
+    border: .3cqw solid var(--ink);
+    border-radius: 1.8cqw;
+    box-shadow: 0 .6cqw 0 rgba(0, 0, 0, .35);
+    font-size: clamp(11px, 1.55cqw, 17px);
+    line-height: 1.32;
+    visibility: hidden;
+  }
+  .bulle[data-visible] { visibility: visible; animation: pop .38s var(--ressort) both; }
+  @keyframes pop { from { scale: .35; opacity: 0; } }
+  .bulle p { margin: 0; }
+  .bulle b { color: #d13a80; font-weight: 800; }
+
+  .bulle--info { left: 50%; bottom: 24%; width: 54%; translate: -50% 0; padding: 1.2cqw 1.6cqw 1.3cqw; transform-origin: 50% 100%; }
+  .bulle--info::before, .bulle--info::after { content: ""; position: absolute; left: 50%; translate: -50% 0; border-style: solid; border-color: transparent; }
+  .bulle--info::before { bottom: -1.7cqw; border-width: 1.4cqw 1.1cqw 0; border-top-color: var(--ink); }
+  .bulle--info::after { bottom: -1.05cqw; border-width: 1.05cqw .8cqw 0; border-top-color: var(--bulle); z-index: 1; }
+  .dessin { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
+  .dessin > div { overflow: hidden; }
+  .bulle--info[data-etendue] .dessin { grid-template-rows: 1fr; }
+  .dessin canvas { display: block; width: 70%; aspect-ratio: 3 / 2; margin: .6cqw auto 0; }
+
+  .astuce { display: grid; gap: .2cqw; }
+  .astuce__cle { font-family: var(--display); font-size: 2.6em; line-height: .95; color: var(--ink); }
+  .astuce__cle em { font-style: normal; color: var(--rose); }
+
+  /* A. À CÔTÉ : une seconde bulle, à droite du personnage, sa pointe vers sa bouche. */
+  .bulle--cote { left: 56.5%; bottom: 6%; width: 30%; padding: 1cqw 1.4cqw 1.1cqw; transform-origin: 0% 80%; }
+  .bulle--cote::before, .bulle--cote::after { content: ""; position: absolute; top: 58%; border-style: solid; border-color: transparent; }
+  .bulle--cote::before { left: -1.9cqw; border-width: 1cqw 1.9cqw 1cqw 0; border-right-color: var(--ink); }
+  .bulle--cote::after { left: -1.25cqw; border-width: .72cqw 1.4cqw .72cqw 0; border-right-color: var(--bulle); z-index: 1; }
+
+  /* B. CHUCHOTÉE : au pointillé, plus petite, qui sort de l'autre côté par trois points — un aparté. */
+  .bulle--chuchote { left: 13%; bottom: 7%; width: 30%; padding: 1cqw 1.4cqw 1.1cqw; border: .35cqw dotted var(--ink); box-shadow: none; rotate: -2.5deg; transform-origin: 100% 80%; }
+  .bulle--chuchote .psst { position: absolute; top: -1.7cqw; right: 1.4cqw; font: 400 1.5em/1 var(--display); color: var(--or); text-shadow: 0 .2cqw 0 var(--ink); rotate: 6deg; }
+  .points-chuchotes { position: absolute; left: 43.5%; bottom: 9%; width: 4.6%; aspect-ratio: 2 / 1; visibility: hidden; }
+  .points-chuchotes[data-visible] { visibility: visible; }
+  .points-chuchotes i { position: absolute; border-radius: 50%; background: var(--bulle); border: .25cqw solid var(--ink); opacity: 0; }
+  .points-chuchotes[data-visible] i { animation: point .3s var(--ressort) both; }
+  .points-chuchotes i:nth-child(1) { width: 26%; aspect-ratio: 1; right: 0; bottom: 20%; animation-delay: .0s !important; }
+  .points-chuchotes i:nth-child(2) { width: 34%; aspect-ratio: 1; right: 34%; bottom: 35%; animation-delay: .08s !important; }
+  .points-chuchotes i:nth-child(3) { width: 44%; aspect-ratio: 1; right: 74%; bottom: 55%; animation-delay: .16s !important; }
+  @keyframes point { from { scale: 0; opacity: 0; } to { scale: 1; opacity: 1; } }
+
+  /* C. BULLES RELIÉES : comme en BD, la seconde bulle s'accroche à la première par un pont — le personnage parle encore. */
+  .bulle--reliee { left: 64%; bottom: 7%; width: 29%; padding: 1cqw 1.4cqw 1.1cqw; transform-origin: 0% 0%; }
+  /* Le pont se place par le calcul (placerPont), du bas de la première bulle au haut de la seconde : il recouvre leurs deux bords, et les deux bulles n'en font plus qu'une. */
+  .pont { position: absolute; z-index: 2; width: 3cqw; visibility: hidden; }
+  .pont[data-visible] { visibility: visible; animation: pousse .3s ease-out both; }
+  .pont::before { content: ""; position: absolute; inset: 0; background: var(--bulle); border-left: .3cqw solid var(--ink); border-right: .3cqw solid var(--ink); }
+  @keyframes pousse { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+
+  .commandes { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .bouton { font: 600 14px var(--texte); color: var(--encre); background: var(--case); border: 2px solid var(--bord); border-radius: 12px; padding: 7px 14px; cursor: pointer; }
+  .bouton:hover { border-color: var(--doux); }
+  .bouton:focus-visible { outline: 3px solid var(--vert); outline-offset: 2px; }
+  .etat { font: 600 12.5px var(--mono); color: var(--doux); letter-spacing: .06em; }
+
+  .notes { display: grid; gap: 12px; }
+  .notes h2 { font: 400 30px/1 var(--display); color: var(--rose); margin: 10px 0 0; }
+  .notes dl { margin: 0; display: grid; gap: 12px; }
+  .notes dt { font-weight: 700; }
+  .notes dd { margin: 2px 0 0; color: var(--doux); max-width: 68ch; }
+  .notes dd b { color: var(--encre); font-weight: 600; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<main class="page">
+  <header>
+    <p class="surtitre">Maquette · Battle Royale · le mot de la fin</p>
+    <h1>L'astuce dans sa bulle</h1>
+    <p class="intro">Le personnage qui a eu juste <b>présente</b> : il dit l'information, son dessin se révèle et s'anime, puis <b>il dit l'astuce</b>, dans une seconde bulle, au lieu d'une étiquette collée sous le dessin. Trois façons de la lui faire dire, à comparer. La scène se rejoue toute seule.</p>
+  </header>
+
+  <section class="reglages" aria-label="À comparer">
+    <div class="groupe">
+      <span class="groupe__nom">La bulle de l'astuce</span>
+      <div class="puces" id="variantes"></div>
+    </div>
+    <div class="groupe">
+      <span class="groupe__nom">La question</span>
+      <div class="puces" id="questions"></div>
+    </div>
+  </section>
+
+  <div class="scene" id="scene" aria-live="polite">
+    <div class="cases" aria-hidden="true"><span></span><span class="juste"></span><span></span><span></span></div>
+    <div class="voile" aria-hidden="true"></div>
+    <div class="bulle bulle--info" id="bulle-info">
+      <p id="info"></p>
+      <div class="dessin"><div><canvas id="toile" role="img"></canvas></div></div>
+    </div>
+    <div class="pont" id="pont" aria-hidden="true"></div>
+    <div class="points-chuchotes" id="points" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="bulle" id="bulle-astuce"></div>
+    <div class="perso" id="perso" aria-hidden="true">
+      <svg viewBox="0 0 100 120">
+        <ellipse cx="50" cy="116" rx="30" ry="4" fill="rgba(0,0,0,.35)"/>
+        <path d="M50 36 C78 36 88 60 88 80 C88 102 72 114 50 114 C28 114 12 102 12 80 C12 60 22 36 50 36 Z" fill="#8fe05a" stroke="#2b0f52" stroke-width="3.5"/>
+        <path d="M30 54 C34 46 42 43 48 43" stroke="#ffffff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/>
+        <g>
+          <circle cx="37" cy="74" r="10" fill="#fff" stroke="#2b0f52" stroke-width="3"/>
+          <circle cx="63" cy="74" r="10" fill="#fff" stroke="#2b0f52" stroke-width="3"/>
+          <path d="M37 68 l1.8 3.8 4.2 .5 -3.1 2.9 .8 4.2 -3.7 -2.1 -3.7 2.1 .8 -4.2 -3.1 -2.9 4.2 -.5 Z" fill="#2b0f52"/>
+          <path d="M63 68 l1.8 3.8 4.2 .5 -3.1 2.9 .8 4.2 -3.7 -2.1 -3.7 2.1 .8 -4.2 -3.1 -2.9 4.2 -.5 Z" fill="#2b0f52"/>
+        </g>
+        <ellipse class="bouche" cx="50" cy="94" rx="7" ry="4.5" fill="#2b0f52"/>
+        <rect x="30" y="30" width="40" height="7" rx="2" fill="#2b0f52"/>
+        <rect x="36" y="6" width="28" height="26" rx="3" fill="#2b0f52"/>
+        <rect x="36" y="22" width="28" height="5" fill="#ff5fa8"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="commandes">
+    <button class="bouton" id="rejouer" type="button">Rejouer la scène</button>
+    <span class="etat" id="etat">—</span>
+  </div>
+
+  <section class="notes">
+    <h2>Les trois bulles</h2>
+    <dl>
+      <dt>À côté</dt>
+      <dd>Une seconde bulle, à droite du personnage, sa pointe vers sa bouche. C'est la plus lisible : on sait qui parle, et elle ne touche à rien. Mais à cinquante joueurs, la place à côté de l'orateur est souvent prise par la foule.</dd>
+      <dt>Chuchotée</dt>
+      <dd>Au pointillé, plus petite, un peu penchée, reliée par trois points comme une pensée, avec un « psst… » : <b>l'astuce comme un secret qu'on glisse</b>. Elle garde le ton complice du jeu, et le pointillé rappelle tes dessins. Le personnage se tourne vers elle.</dd>
+      <dt>Bulles reliées <small>(recommandée)</small></dt>
+      <dd>Comme en bande dessinée : la seconde bulle s'accroche à la première par un pont. <b>On lit d'un seul regard que c'est la suite de ce qu'il dit</b>, et elle tient dans le coin libre, sous le bord droit de la grande bulle : elle ne cache ni le dessin, ni le texte, ni le personnage. C'est celle qui s'intègre le plus simplement au jeu.</dd>
+      <dt>Dans les trois</dt>
+      <dd>La clé de l'astuce reste en grand (« OCTO = 8 »), et le personnage parle deux fois, sa bouche et son petit saut le montrent. L'étiquette autocollante disparaît. Rien n'est changé dans le jeu : c'est une maquette.</dd>
+    </dl>
+  </section>
+</main>
+
+<script>var Moteur=(()=>{var L=Object.defineProperty;var Z=Object.getOwnPropertyDescriptor;var _=Object.getOwnPropertyNames;var $=Object.prototype.hasOwnProperty;var Q=(e,o)=>{for(var a in o)L(e,a,{get:o[a],enumerable:!0})},P=(e,o,a,r)=>{if(o&&typeof o=="object"||typeof o=="function")for(let t of _(o))!$.call(e,t)&&t!==a&&L(e,t,{get:()=>o[t],enumerable:!(r=Z(o,t))||r.enumerable});return e};var ee=e=>P(L({},"__esModule",{value:!0}),e);var re={};Q(re,{DESSINS:()=>X,ECLOSION:()=>F,HAUTEUR:()=>H,LARGEUR:()=>G,dansPoly:()=>N,distBord:()=>v,distSeg:()=>E,minuter:()=>K,planche:()=>J});var G=360,H=240,F=.3,B=(e,o,a)=>typeof e=="function"?e(o,a):e;function te(e){let o=0;for(let a of e)o=o*31+a.charCodeAt(0)|0;return()=>{o=o+1831565813|0;let a=Math.imul(o^o>>>15,1|o);return a=a+Math.imul(a^a>>>7,61|a)^a,((a^a>>>14)>>>0)/4294967296}}function E(e,o,[a,r],[t,c]){let s=t-a,n=c-r,l=Math.max(0,Math.min(1,((e-a)*s+(o-r)*n)/(s*s+n*n||1)));return Math.hypot(e-a-l*s,o-r-l*n)}function v(e,o,a){let r=1/0;for(let t=0,c=a.length-1;t<a.length;c=t++)r=Math.min(r,E(e,o,a[c],a[t]));return r}function N(e,o,a){let r=!1;for(let t=0,c=a.length-1;t<a.length;c=t++){let[s,n]=a[t],[l,i]=a[c];n>o!=i>o&&e<(l-s)*(o-n)/(i-n)+s&&(r=!r)}return r}function J(e){let o=te(e),a=[],r=[],t=[{son:null,t:0}],c=0,s={rng:o,etape(n="goutte"){t.push({son:n,t:0}),c=t.length-1},point(n,l,i=2,u="encre",h=0){a.push({x:n,y:l,r:i,c:u,e:c,dt:h,t:0})},ligne(n,l,i,u,h={}){let{pas:m=7,r:p=1.8,c:M="encre",t0:x=0,t1:b=x}=h,D=Math.max(1,Math.round(Math.hypot(i-n,u-l)/m));for(let g=0;g<=D;g++){let f=g/D;s.point(n+(i-n)*f,l+(u-l)*f,p,M,x+(b-x)*f)}},trace(n,l={}){let{ferme:i=!1,pas:u=7,r:h=1.8,c:m="encre",t0:p=0,t1:M=.5}=l,x=i?[...n,n[0]]:n,b=[0];for(let d=1;d<x.length;d++)b.push(b[d-1]+Math.hypot(x[d][0]-x[d-1][0],x[d][1]-x[d-1][1]));let D=b[b.length-1],g=Math.max(1,Math.round(D/u)),f=1;for(let d=0;d<(i?g:g+1);d++){let C=d*D/g;for(;f<x.length-1&&b[f]<C;)f++;let I=b[f]-b[f-1]||1,S=(C-b[f-1])/I;s.point(x[f-1][0]+(x[f][0]-x[f-1][0])*S,x[f-1][1]+(x[f][1]-x[f-1][1])*S,h,m,p+(M-p)*d/g)}},cercle(n,l,i,u={}){let{pas:h=7,r:m=1.8,c:p="encre",t0:M=0,t1:x=M}=u,b=Math.max(3,Math.round(Math.PI*2*i/h));for(let D=0;D<b;D++){let g=-Math.PI/2+Math.PI*2*D/b;s.point(n+i*Math.cos(g),l+i*Math.sin(g),m,p,M+(x-M)*D/b)}},semer(n,l,i={}){let{d:u=5,r:h=1.8,c:m="encre",t:p=null,t0:M=0,t1:x=.25,proba:b=null,essais:D=14}=i,[g,f,d,C]=l,I=u/Math.SQRT2,S=Math.ceil((d-g)/I)+1,U=Math.ceil((C-f)/I)+1,k=new Array(S*U),Y=Math.ceil((d-g)*(C-f)/(u*u)*D);for(let V=0;V<Y;V++){let A=g+o()*(d-g),R=f+o()*(C-f);if(!n(A,R))continue;let z=Math.floor((A-g)/I),T=Math.floor((R-f)/I),q=!0;for(let O=Math.max(0,T-2);O<=Math.min(U-1,T+2)&&q;O++)for(let w=Math.max(0,z-2);w<=Math.min(S-1,z+2);w++){let j=k[O*S+w];if(j&&(j[0]-A)**2+(j[1]-R)**2<u*u){q=!1;break}}q&&(k[T*S+z]=[A,R],!(b&&o()>b(A,R))&&s.point(A,R,B(h,A,R),B(m,A,R),p?p(A,R):M+(x-M)*o()))}},disque(n,l,i,u){s.semer((h,m)=>(h-n)**2+(m-l)**2<=i*i,[n-i,l-i,n+i,l+i],u)},spirale(n,l,i,u={}){let{ecart:h=5,r:m=2,c:p="encre",t0:M=0,t1:x=1}=u;for(let b=0;b<i;b++){let D=h*Math.sqrt(b+.5),g=b*2.39996,f=b/Math.max(1,i-1);s.point(n+D*Math.cos(g),l+D*Math.sin(g),typeof m=="function"?m(f):m,typeof p=="function"?p(f):p,M+(x-M)*f)}},bille(n,l,i,u,h){s.semer((p,M)=>(p-n)**2+(M-l)**2<=i*i,[n-i,l-i,n+i,l+i],{d:Math.min(1.9,Math.max(.75,i/6)),r:Math.min(.95,Math.max(.45,i/9)),c:u,essais:24,proba:(p,M)=>{let x=(p-n)/i,b=(M-l)/i;return .5+.5*Math.min(1,Math.max(0,.4+.5*(x*.6+b*.8)+.4*(x*x+b*b)))},t:()=>h+o()*.02});let m=Math.max(10,Math.round(Math.PI*2*i/Math.min(2.4,Math.max(1,i/4))));for(let p=0;p<m;p++){let M=Math.PI*2*p/m;s.point(n+i*Math.cos(M),l+i*Math.sin(M),Math.min(.9,Math.max(.4,i/11)),u,h+.01)}},texte(n,l,i,u={}){r.push({x:n,y:l,s:i,taille:12.5,c:"gris",police:"mono",aligne:"center",gras:!1,e:c,t:0,...u})}};return{P:s,points:a,textes:r,etapes:t}}function K({points:e,etapes:o,textes:a}){let r=o.length-1,t=r?Math.min(.42,Math.max(.012,3.2/r)):0,c=e.some(n=>n.e===0)?.45:0;o.forEach((n,l)=>{n.t=l===0?0:c+(l-1)*t});let s=0;for(let n of e)n.t=o[n.e].t+n.dt+(n.e===0?.35*(n.x/360):0),s=Math.max(s,n.t);for(let n of a)n.t=o[n.e].t+.05,s=Math.max(s,n.t);return{fin:s+.3}}var y=(e,o,a,r)=>Math.hypot(e-a,o-r),W=e=>Math.max(0,Math.min(1,e)),X={canberra(e){let o=[262,92],a=[98,156],r=.32,t=[o[0]+(a[0]-o[0])*r,o[1]+(a[1]-o[1])*r],c=Math.hypot(a[0]-o[0],a[1]-o[1]),s=[(a[0]-o[0])/c,(a[1]-o[1])/c],n=(l,i)=>e.disque(l[0],l[1],40,{d:2.4,r:(u,h)=>1.2-.6*y(u,h,l[0],l[1])/40,c:i,proba:(u,h)=>1-.85*Math.pow(y(u,h,l[0],l[1])/40,1.3),t:(u,h)=>.3*y(u,h,l[0],l[1])/40});e.etape("souffle"),n(o,"rose"),e.texte(o[0],o[1]-54,"Sydney",{c:"encre",police:"sans",taille:15}),e.etape("souffle"),n(a,"bleu"),e.texte(a[0],a[1]+56,"Melbourne",{c:"encre",police:"sans",taille:15}),e.etape("tic"),e.ligne(o[0]+s[0]*46,o[1]+s[1]*46,t[0]-s[0]*12,t[1]-s[1]*12,{pas:4.5,r:.8,c:"gris",t0:0,t1:.2}),e.ligne(a[0]-s[0]*46,a[1]-s[1]*46,t[0]+s[0]*12,t[1]+s[1]*12,{pas:4.5,r:.8,c:"gris",t0:0,t1:.2}),e.etape("carillon"),e.bille(t[0],t[1],7,"encre",0),e.texte(t[0],t[1]+26,"Canberra",{c:"encre",police:"sans",taille:17,gras:!0})},hexagone(e){let t=s=>{let n=(-90+60*s)*Math.PI/180;return[180+92*Math.cos(n),120+92*Math.sin(n)]},c=[0,1,2,3,4,5].map(t);[[5,0,"bleu"],[0,1,"encre"],[1,2,"encre"],[2,3,"bleu"],[3,4,"encre"],[4,5,"bleu"]].forEach(([s,n,l])=>{let i=t(s),u=t(n);e.etape("goutte"),e.semer((h,m)=>E(h,m,i,u)<10&&N(h,m,c),[Math.min(i[0],u[0])-11,Math.min(i[1],u[1])-11,Math.max(i[0],u[0])+11,Math.max(i[1],u[1])+11],{d:1.6,r:.65,c:l,proba:(h,m)=>Math.exp(-E(h,m,i,u)/2.8)}),e.ligne(i[0],i[1],u[0],u[1],{pas:3.2,r:1.2,c:l,t0:0,t1:.2})}),e.etape("carillon"),e.texte(180,123,"6",{police:"titre",taille:72,c:"encre"})},marches(e){let o=[84,148,212,276],a=[1,7,8,9],r=186,t=18;a.forEach((c,s)=>{for(let n=0;n<c;n++)e.etape(n===c-1&&s===3?"carillon":"goutte"),e.bille(o[s],r-n*t,6.2,s?"rose":"encre",0),n===0&&e.texte(o[s],r+34,String(c),{police:"titre",taille:32,c:"encre"})})},aurore(e){e.ligne(20,160,340,160,{pas:3.4,r:.9,c:"encre"}),e.etape("souffle"),e.semer((t,c)=>y(t,c,180,156)<86&&c<156,[94,70,266,156],{d:1.9,r:(t,c)=>1.35-.6*y(t,c,180,156)/86,c:(t,c)=>e.rng()<Math.pow(y(t,c,180,156)/86,1.5)?"rose":"jaune",proba:(t,c)=>1-.3*Math.pow(y(t,c,180,156)/86,2),t:(t,c)=>.6*(1-(156-c)/86)}),e.semer((t,c)=>{let s=y(t,c,180,156);return s>=86&&s<116&&c<156},[64,40,296,156],{d:2.2,r:.6,c:"rose",proba:(t,c)=>.7*Math.pow(1-(y(t,c,180,156)-86)/30,2.2),t0:.4,t1:.7}),e.etape("carillon"),e.texte(180,202,"Au",{police:"titre",taille:44,c:"encre"})},foot(e){e.trace([[26,24],[334,24],[334,196],[26,196]],{ferme:!0,pas:4,r:.6,c:"gris"}),e.ligne(180,24,180,196,{pas:4,r:.6,c:"gris"}),[[50,[110]],[110,[44,88,132,176]],[216,[44,88,132,176]],[286,[88,132]]].forEach(([c,s],n)=>{s.forEach((l,i)=>{e.etape("goutte"),e.bille(c,l,8.5,n?"rose":"bleu",0),i===0&&e.texte(c,222,String(s.length),{police:"titre",taille:24,c:"encre"})})})},mars(e){let t=[-.6,-.7],c=(s,n)=>{let l=(s-180)/94,i=(n-112)/94,u=Math.sqrt(Math.max(0,1-l*l-i*i));return W(((l*t[0]+i*t[1])*.8+u*.55)/.92)};e.etape("souffle"),e.semer((s,n)=>y(s,n,180,112)<94,[86,18,274,206],{d:1.9,r:(s,n)=>.55+.4*(1-c(s,n)),proba:(s,n)=>Math.min(1,.1+.9*Math.pow(1-c(s,n),1.3)),c:(s,n)=>{let l=c(s,n);return e.rng()<(1-l)**2*.95?"encre":"rose"},t:(s,n)=>.6*y(s,n,180,112)/94}),e.etape("carillon"),e.texte(180,226,"rouille",{c:"rose",police:"sans",gras:!0,taille:17})},italie(e){let o=[[92,22],[124,16],[152,20],[178,30],[186,44],[172,52],[168,64],[178,82],[196,102],[214,118],[238,126],[252,124],[248,138],[262,146],[284,156],[304,168],[316,182],[306,186],[290,178],[276,176],[262,168],[258,178],[262,194],[256,210],[246,224],[238,222],[240,206],[232,190],[222,176],[204,160],[184,146],[164,128],[148,108],[132,90],[120,80],[104,78],[86,72],[80,52],[84,34]];e.etape("souffle"),e.semer((a,r)=>N(a,r,o),[78,14,318,226],{d:1.9,r:.75,c:"bleu",proba:(a,r)=>.3+.7*Math.exp(-v(a,r,o)/6),t:(a,r)=>.6*(r-14)/212}),e.trace(o,{ferme:!0,pas:2.8,r:.75,c:"encre",t0:0,t1:.6}),e.etape("tic"),[[214,216],[222,222],[214,228]].forEach(([a,r])=>e.ligne(236,a,226,r,{pas:2.4,r:.7,c:"gris",t0:0,t1:.1})),e.etape("carillon"),e.bille(206,222,13,"rose",0)},dents(e){let o="MMMPPCIIIICPPMMM",a={M:7,P:5.8,C:5.8,I:5},r={M:"vert",P:"bleu",C:"rose",I:"encre"};[[106,1,[7,6,5,4,3,2,1,0]],[106,1,[8,9,10,11,12,13,14,15]],[134,-1,[7,6,5,4,3,2,1,0]],[134,-1,[8,9,10,11,12,13,14,15]]].forEach(([t,c,s])=>{s.forEach(n=>{let l=Math.PI-.16-(Math.PI-.32)*n/15;e.etape(o[n]==="M"?"tic":"goutte"),e.bille(180+118*Math.cos(l),t-c*80*Math.sin(l),a[o[n]],r[o[n]],0)})}),e.etape("carillon"),e.texte(180,121,"8 \xD7 4",{police:"titre",taille:28,c:"encre"})},vatican(e){let t=[160,106];e.disque(190,116,94,{d:2.3,r:(c,s)=>.75-.25*y(c,s,190,116)/94,c:"pale",proba:(c,s)=>y(c,s,t[0],t[1])<10?0:.92-.82*Math.pow(y(c,s,190,116)/94,.7)}),e.cercle(190,116,94,{pas:3.2,r:.5,c:"gris"}),e.texte(190,226,"Rome",{c:"encre",police:"sans",taille:15}),e.etape("goutte"),e.cercle(t[0],t[1],13,{pas:2.8,r:.85,c:"rose",t0:0,t1:.3}),e.etape("carillon"),e.point(t[0],t[1],1.8,"rose",0),e.texte(t[0]-20,t[1],"Vatican",{aligne:"right",c:"rose",police:"sans",gras:!0,taille:15})},pieces(e){let o=[66,180,294],a=98,r=48,t=["rose","bleu","vert"],c=["\xA5","\xA5","\u20A9"],s=["yen","yuan","won"];o.forEach((n,l)=>{e.etape("goutte"),e.semer((i,u)=>{let h=y(i,u,n,a);return h<=r&&h>r-8},[n-r,a-r,n+r,a+r],{d:1.4,r:.6,c:t[l],proba:(i,u)=>.35+.65*(y(i,u,n,a)-(r-8))/8,t:(i,u)=>.25*((Math.atan2(u-a,i-n)+Math.PI)/(2*Math.PI))}),e.texte(n,a+2,c[l],{police:"sans",taille:42,gras:!0,c:t[l]}),e.texte(n,a+r+22,s[l],{police:"sans",taille:17,gras:!0,c:"encre"})}),e.etape("carillon"),e.texte(180,222,"= \xAB rond \xBB",{c:"encre",police:"sans",taille:17})},soleil(e){e.etape("souffle"),e.disque(180,120,34,{d:1.8,r:(r,t)=>.9-.3*y(r,t,180,120)/34,c:(r,t)=>e.rng()<Math.pow(y(r,t,180,120)/34,1.4)?"rose":"jaune",proba:(r,t)=>1-.35*Math.pow(y(r,t,180,120)/34,2),t:(r,t)=>.3*y(r,t,180,120)/34});for(let r=0;r<72;r++){let t=(-90+r*5)*Math.PI/180;e.etape("tic");for(let c=0;c<7;c++){let s=46+c*8;e.point(180+s*Math.cos(t),120+s*Math.sin(t),1.3-c*.12,c<3?"jaune":"rose",c*.015)}}e.etape("carillon"),e.texte(180,122,"72",{police:"titre",taille:30,c:"encre"})},arbre(e){e.semer((r,t)=>r>171&&r<189&&t>146&&t<219,[171,146,189,219],{d:1.5,r:.6,c:"encre",proba:r=>.25+.75*Math.pow((r-171)/18,1.4)});let o=[[180,92,50],[142,118,34],[218,118,34]],a=(r,t)=>W(.5+(r-180)/76*.55+(t-102)/56*.75);e.semer((r,t)=>o.some(([c,s,n])=>(r-c)**2+(t-s)**2<n*n),[108,42,252,152],{d:1.9,r:(r,t)=>.6+.35*a(r,t),c:(r,t)=>e.rng()<a(r,t)**2*.45?"encre":"vert",proba:(r,t)=>.2+.8*a(r,t)});for(let r=0;r<4;r++){let t=30+r*20,c=108+8*Math.sin(r*1.3);e.etape("goutte"),e.point(t-5,c,2,"rose",0),e.point(t,c,2.6,"encre",0),e.point(t+5,c,2,"rose",0),r===0&&e.texte(60,146,"CO\u2082",{c:"encre",police:"sans",gras:!0,taille:18})}for(let r=0;r<3;r++){let t=272+r*26,c=108+8*Math.sin(r*1.3+.5);e.etape(r===2?"carillon":"goutte"),e.point(t-2.8,c,2,"rose",0),e.point(t+2.8,c,2,"rose",0),r===0&&e.texte(298,146,"O\u2082",{c:"encre",police:"sans",gras:!0,taille:18})}},os(e){let r=45.099999999999994,t=30;for(let c=0;c<206;c++)e.etape(c<106?"goutte":"tic"),e.bille(r+c%20*14.2,t+Math.floor(c/20)*14.2,4.9,c<106?"rose":"pale",0);e.etape("carillon"),e.texte(180,214,"106 dans les mains et les pieds",{c:"rose",police:"sans",gras:!0,taille:16})},pacifique(e){e.etape("souffle"),e.spirale(100,108,165,{ecart:5,r:o=>2.3-1.2*Math.sqrt(o),c:"bleu",t0:0,t1:.7}),e.texte(100,198,"Pacifique",{c:"encre",police:"sans",gras:!0,taille:16}),e.etape("souffle"),e.spirale(264,108,149,{ecart:5,r:o=>2.3-1.2*Math.sqrt(o),c:"vert",t0:0,t1:.7}),e.texte(264,198,"toutes les terres",{c:"encre",police:"sans",gras:!0,taille:16}),e.etape("carillon"),e.texte(182,108,">",{police:"titre",taille:38,c:"encre"})},sahara(e){e.etape("souffle"),e.spirale(104,106,142,{ecart:5,r:o=>2.3-1.2*Math.sqrt(o),c:"bleu",t0:0,t1:.7}),e.texte(104,196,"Antarctique",{c:"bleu",police:"sans",gras:!0,taille:16}),e.etape("carillon"),e.spirale(264,106,92,{ecart:5,r:o=>2.3-1.2*Math.sqrt(o),c:o=>e.rng()<.7*o**1.3?"jaune":"rose",t0:0,t1:.5}),e.texte(264,196,"Sahara",{c:"rose",police:"sans",gras:!0,taille:16})},echiquier(e){for(let t=0;t<=8;t++)e.ligne(80+t*25,20,80+t*25,220,{pas:3,r:.45,c:"pale"}),e.ligne(80,20+t*25,280,20+t*25,{pas:3,r:.45,c:"pale"});for(let t=0;t<64;t++){let c=80+t%8*25,s=20+Math.floor(t/8)*25;if(e.etape(t<7?"goutte":"tic"),t<7){let n=2**t,l=Math.ceil(Math.sqrt(n)),i=Math.ceil(n/l),u=19/l,h=Math.min(2.2,u*.32),m=(l-i)*u/2;for(let p=0;p<n;p++)e.point(c+3+u*(p%l+.5),s+3+m+u*(Math.floor(p/l)+.5),h,"rose",0)}else{let n=Math.pow((t-7)/56,.7);e.semer(()=>!0,[c+1.5,s+1.5,c+25-1.5,s+25-1.5],{d:1.5,r:.5+.15*n,c:"encre",proba:()=>.18+.82*n,essais:8,t0:0,t1:.05})}}},nil(e){let l=m=>(p,M)=>Math.exp(-((M-m)**2)/32),i=m=>(p,M)=>.5+1.1*l(m)(p,M),u=l(80),h=l(160);e.ligne(40,50,40,190,{pas:4,r:.7,c:"gris"}),e.etape("souffle"),e.semer((m,p)=>Math.abs(p-80)<13,[40,67,265,93],{d:2.2,r:i(80),c:"vert",proba:u}),e.texte(40,64,"Amazone",{aligne:"left",c:"encre",police:"sans",taille:15}),e.etape("souffle"),e.semer((m,p)=>Math.abs(p-160)<13,[40,147,300,173],{d:2.2,r:i(160),c:"bleu",proba:(m,p)=>h(m,p)*(m<=296?1:Math.max(0,(298-m)/4))}),e.texte(40,144,"Nil",{aligne:"left",c:"encre",police:"sans",taille:15,gras:!0}),e.etape("tic"),e.semer((m,p)=>Math.abs(p-80)<13,[265,67,300,93],{d:2,r:i(80),c:"vert",proba:(m,p)=>u(m,p)*Math.max(0,1-(m-265)/35)}),e.etape("carillon"),e.bille(300,160,7,"bleu",0)},barometre(e){let o={pas:3,r:.75,c:"gris"};e.trace([[84,176],[84,220],[276,220],[276,176]],o),e.trace([[168,202],[168,30],[192,30],[192,202]],o),e.etape("goutte");let a=r=>{e.ligne(r,80,r,182,{pas:3.4,r:1,c:"bleu",t0:0,t1:.25});for(let t=1;t<=4;t++)e.point(r-t*1.7,182-t*1.9,1,"bleu",.25),e.point(r+t*1.7,182-t*1.9,1,"bleu",.25)};a(108),e.texte(112,62,"poids de l'air",{c:"bleu",police:"sans",gras:!0,taille:14}),e.etape("goutte"),a(140),e.etape("souffle"),e.semer((r,t)=>!(r>165&&r<195&&t<206),[87,188,273,218],{d:1.6,r:.6,c:"encre",proba:(r,t)=>.45+.55*(t-188)/30,t0:0,t1:.15}),e.semer(()=>!0,[170.5,66,189.5,204],{d:1.5,r:.6,c:"encre",proba:r=>.35+.65*Math.pow(Math.abs(r-180)/9.5,1.4),t:(r,t)=>.15+.7*(204-t)/138}),e.etape("carillon"),e.ligne(212,66,212,190,{pas:3,r:.75,c:"rose",t0:0,t1:.15}),e.ligne(206,66,218,66,{pas:2,r:.75,c:"rose"}),e.ligne(206,190,218,190,{pas:2,r:.75,c:"rose"}),e.texte(226,128,"76 cm",{aligne:"left",c:"encre",police:"sans",gras:!0,taille:18})}};return ee(re);})();</script>
+<script>/* Les pinceaux partagés par tous les lots de « Le truc qui reste ».
+   Chargé après moteur.js (le vrai moteur du jeu, lib/dessins/planche.ts) et avant lots/*.js.
+   Chaque lot fait LOTS.push({ nom, DESSINS, VIES, VIES_TEXTE, QUESTIONS }). */
+var LOTS = [];
+var Pinceaux = (() => {
+  const { dansPoly, distBord, distSeg } = Moteur;
+  const dist = (x, y, a, b) => Math.hypot(x - a, y - b);
+  const borne = (u) => Math.max(0, Math.min(1, u));
+  const poly = (n, cx, cy, R, rot = 0) => Array.from({ length: n }, (_, k) => { const a = rot + (2 * Math.PI * k) / n; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; });
+  const boite = (pts, m = 2) => [Math.min(...pts.map((p) => p[0])) - m, Math.min(...pts.map((p) => p[1])) - m, Math.max(...pts.map((p) => p[0])) + m, Math.max(...pts.map((p) => p[1])) + m];
+  const rect = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+
+  /* ---------- Formes ---------- */
+  // Un aplat : grains serrés au bord, clairsemés dedans — LA règle de tous les dessins.
+  const aplat = (P, pts, c, o = {}) => P.semer((x, y) => dansPoly(x, y, pts), boite(pts), { d: 1.7, r: 0.7, c, proba: (x, y) => (o.fond ?? 0.3) + (1 - (o.fond ?? 0.3)) * Math.exp(-distBord(x, y, pts) / (o.bord ?? 4)), ...o });
+  // La même chose pour n'importe quelle forme donnée par une fonction dedans(x, y).
+  const forme = (P, dedans, bte, c, o = {}) => {
+    const e = o.e ?? 2.4;
+    P.semer(dedans, bte, { d: 1.5, r: 0.7, c, ...o, proba: (x, y) => (!dedans(x + e, y) || !dedans(x - e, y) || !dedans(x, y + e) || !dedans(x, y - e) ? 1 : (o.fond ?? 0.3)) });
+  };
+  // Une sphère éclairée d'en haut à gauche : l'ombre se fait en serrant les grains.
+  const sphere = (P, cx, cy, R, clair, sombre, o = {}) => P.semer((x, y) => dist(x, y, cx, cy) <= R, [cx - R, cy - R, cx + R, cy + R], {
+    d: o.d ?? 1.8,
+    r: (x, y) => 0.5 + 0.45 * borne(dist(x, y, cx - R * 0.4, cy - R * 0.45) / (R * 1.5)),
+    c: (x, y) => (P.rng() < borne(dist(x, y, cx - R * 0.4, cy - R * 0.45) / (R * 1.5)) ** 2 * 0.9 ? sombre : clair),
+    proba: (x, y) => 0.12 + 0.88 * borne(dist(x, y, cx - R * 0.4, cy - R * 0.45) / (R * 1.4)),
+    t: o.t ?? ((x, y) => (0.4 * dist(x, y, cx, cy)) / R),
+  });
+  // Un anneau (une ellipse épaisse) : les zéros, les anneaux, les orbites pleines.
+  const anneau = (P, cx, cy, rx, ry, epaisseur, c, o = {}) => P.semer((x, y) => { const q = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2, k = 1 - epaisseur / Math.min(rx, ry); return q < 1 && q > k * k; }, [cx - rx, cy - ry, cx + rx, cy + ry], {
+    d: 1.3, r: 0.65, c, t: (x, y) => (0.25 * (Math.atan2(y - cy, x - cx) + Math.PI)) / (2 * Math.PI), ...o,
+  });
+  const etoile = (P, cx, cy, R, c, t = 0) => {
+    const pts = Array.from({ length: 10 }, (_, k) => { const a = -Math.PI / 2 + (k * Math.PI) / 5; const r = k % 2 ? R * 0.42 : R; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+    P.semer((x, y) => dansPoly(x, y, pts), boite(pts), { d: 1.15, r: 0.6, c, t: () => t + P.rng() * 0.05 });
+  };
+  // Les côtés d'un polygone, un par étape.
+  const bords = (P, pts, c, son = "goutte") => pts.forEach((A, k) => {
+    const B = pts[(k + 1) % pts.length];
+    P.etape(son);
+    P.ligne(A[0], A[1], B[0], B[1], { pas: 2.6, r: 1.25, c, t0: 0, t1: 0.2 });
+  });
+  // Un nuage (une ville, une foule) : dense au centre.
+  const nuage = (P, Q, c, R = 40) => P.disque(Q[0], Q[1], R, {
+    d: 2.4, r: (x, y) => 1.2 - (0.6 * dist(x, y, Q[0], Q[1])) / R, c,
+    proba: (x, y) => 1 - 0.85 * Math.pow(dist(x, y, Q[0], Q[1]) / R, 1.3),
+    t: (x, y) => (0.3 * dist(x, y, Q[0], Q[1])) / R,
+  });
+  // Une barre de graphique, qui pousse de bas en haut.
+  const barre = (P, x, bas, haut, largeur, c) => P.semer(() => true, [x - largeur / 2, haut, x + largeur / 2, bas], {
+    d: 1.7, r: 0.7, c, proba: (px) => 0.35 + 0.65 * Math.exp(-Math.min(px - (x - largeur / 2), x + largeur / 2 - px) / 2.5), t: (px, py) => (0.5 * (bas - py)) / Math.max(1, bas - haut),
+  });
+
+  /* ---------- Ce qui fait vivre un dessin posé ----------
+     Une vie reçoit (p, i, t) — un point, son rang, le temps en secondes — et rend
+     [dx, dy, échelle, opacité]. Le jeu ajoute de lui-même un léger frémissement à tous. */
+  const proche = (x, y, cs) => { let k = 0, m = Infinity; cs.forEach(([a, b], i) => { const d = (x - a) ** 2 + (y - b) ** 2; if (d < m) { m = d; k = i; } }); return k; };
+  const tourne = (p, cx, cy, a) => { const dx = p.x - cx, dy = p.y - cy, c = Math.cos(a), s = Math.sin(a); return [dx * c - dy * s - dx, dx * s + dy * c - dy]; };
+  const lueur = (p, cx, cy, t, v = 0.22, ampl = 0.7) => { const a = Math.atan2(p.y - cy, p.x - cx) / (2 * Math.PI) + 0.5; let u = (a - t * v) % 1; if (u < 0) u += 1; return 1 + ampl * Math.exp(-(Math.min(u, 1 - u) ** 2) / 0.003); };
+  const tous = () => true;
+  const RIEN = [0, 0, 1, 1];
+  const vies = {
+    // Une lueur fait le tour d'un centre.
+    lueur: (cx, cy, o = {}) => (p, i, t) => ((o.filtre ?? tous)(p) ? [0, 0, lueur(p, cx, cy, t, o.v ?? 0.22, o.ampl ?? 0.7), 1] : RIEN),
+    // La forme respire autour d'un centre.
+    respire: (cx, cy, o = {}) => (p, i, t) => { if (!(o.filtre ?? tous)(p)) return RIEN; const s = (o.ampl ?? 0.025) * Math.sin(t * (o.v ?? 1.6)); return [(p.x - cx) * s, (p.y - cy) * s, 1, 1]; },
+    // Elle flotte de haut en bas, en ondulant le long de x.
+    flotte: (o = {}) => (p, i, t) => ((o.filtre ?? tous)(p) ? [0, (o.ampl ?? 2.4) * Math.sin(t * (o.v ?? 1.2) + p.x * (o.onde ?? 0.012)), 1, 1] : RIEN),
+    // Une vague de grossissement passe le long de x (ou de y).
+    vague: (o = {}) => (p, i, t) => { if (!(o.filtre ?? tous)(p)) return RIEN; const q = o.axe === "y" ? p.y : p.x, u = q - (((t * (o.v ?? 90)) % ((o.long ?? 360) + 60)) - 30); const g = Math.exp(-(u * u) / (o.large ?? 90)); return [0, 0, 1 + (o.ampl ?? 0.7) * g, 1]; },
+    // Elle se balance autour d'un pivot.
+    balance: (px, py, o = {}) => (p, i, t) => ((o.filtre ?? tous)(p) ? [...tourne(p, px, py, (o.ampl ?? 0.05) * Math.sin(t * (o.v ?? 1.2))), 1, 1] : RIEN),
+    // Elle tourne en continu autour d'un centre.
+    tourne: (cx, cy, o = {}) => (p, i, t) => ((o.filtre ?? tous)(p) ? [...tourne(p, cx, cy, t * (o.v ?? 0.3)), 1, 1] : RIEN),
+    // Elle clignote, élément par élément (des centres donnés), à tour de rôle.
+    tour: (centres, o = {}) => (p, i, t) => { if (!(o.filtre ?? tous)(p)) return RIEN; const k = proche(p.x, p.y, centres); return [0, 0, k === Math.floor(t * (o.v ?? 1.5)) % centres.length ? (o.ampl ?? 1.7) : 1, 1]; },
+    // Plusieurs vies, chacune pour ses points : la première qui accepte le point l'emporte.
+    // Il refuse un appel mal formé, au lieu de ne garder que la première paire en silence (lot 06, la flûte).
+    selon: (...paires) => {
+      paires.forEach((pr, k) => {
+        if (!Array.isArray(pr) || pr.length !== 2 || typeof pr[0] !== "function" || typeof pr[1] !== "function")
+          throw new Error(`vies.selon : la paire n° ${k + 1} doit être [filtre, vie], deux fonctions. Écris vies.selon([f1, v1], [f2, v2]), pas vies.selon([f1, v1, f2, v2])`);
+      });
+      return (p, i, t) => { for (const [filtre, vie] of paires) if (filtre(p)) return vie(p, i, t); return RIEN; };
+    },
+  };
+
+  return { dansPoly, distBord, distSeg, dist, borne, poly, boite, rect, aplat, forme, sphere, anneau, etoile, bords, nuage, barre, proche, tourne, lueur, vies, RIEN };
+})();</script>
+<script>/* Vingt-cinq questions nouvelles, et leurs dessins au pointillé (27 octobre 2026).
+   Elles ne sont ni dans le lot de démo, ni dans « Points de mémoire ». Les dessins
+   utilisent le pinceau du jeu (lib/dessins/planche.ts) : ce qui précède le premier
+   P.etape() est le décor, chaque P.etape(son) ouvre un élément important. */
+LOTS.push((() => {
+  const { dansPoly, distBord } = Moteur;
+  const dist = (x, y, a, b) => Math.hypot(x - a, y - b);
+  const borne = (u) => Math.max(0, Math.min(1, u));
+  const poly = (n, cx, cy, R, rot = 0) => Array.from({ length: n }, (_, k) => { const a = rot + (2 * Math.PI * k) / n; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; });
+  const boite = (pts, m = 2) => [Math.min(...pts.map((p) => p[0])) - m, Math.min(...pts.map((p) => p[1])) - m, Math.max(...pts.map((p) => p[0])) + m, Math.max(...pts.map((p) => p[1])) + m];
+  // Un aplat au pointillé : serré au bord, clairsemé dedans — la règle de tous les dessins.
+  const aplat = (P, pts, c, o = {}) => P.semer((x, y) => dansPoly(x, y, pts), boite(pts), { d: 1.7, r: 0.7, c, proba: (x, y) => (o.fond ?? 0.3) + (1 - (o.fond ?? 0.3)) * Math.exp(-distBord(x, y, pts) / (o.bord ?? 4)), ...o });
+  // Une sphère éclairée d'en haut à gauche : l'ombre se fait en serrant les grains.
+  const sphere = (P, cx, cy, R, clair, sombre, o = {}) => P.semer((x, y) => dist(x, y, cx, cy) <= R, [cx - R, cy - R, cx + R, cy + R], {
+    d: o.d ?? 1.8,
+    r: (x, y) => 0.5 + 0.45 * borne(dist(x, y, cx - R * 0.4, cy - R * 0.45) / (R * 1.5)),
+    c: (x, y) => (P.rng() < borne(dist(x, y, cx - R * 0.4, cy - R * 0.45) / (R * 1.5)) ** 2 * 0.9 ? sombre : clair),
+    proba: (x, y) => 0.12 + 0.88 * borne(dist(x, y, cx - R * 0.4, cy - R * 0.45) / (R * 1.4)),
+    t: o.t ?? ((x, y) => (0.4 * dist(x, y, cx, cy)) / R),
+  });
+  const etoile = (P, cx, cy, R, c, t = 0) => {
+    const pts = Array.from({ length: 10 }, (_, k) => { const a = -Math.PI / 2 + (k * Math.PI) / 5; const r = k % 2 ? R * 0.42 : R; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+    P.semer((x, y) => dansPoly(x, y, pts), boite(pts), { d: 1.15, r: 0.6, c, t: () => t + P.rng() * 0.05 });
+  };
+  const bords = (P, pts, c, son = "goutte") => pts.forEach((A, k) => {
+    const B = pts[(k + 1) % pts.length];
+    P.etape(son);
+    P.ligne(A[0], A[1], B[0], B[1], { pas: 2.6, r: 1.25, c, t0: 0, t1: 0.2 });
+  });
+  const nuage = (P, Q, c) => P.disque(Q[0], Q[1], 40, {
+    d: 2.4, r: (x, y) => 1.2 - (0.6 * dist(x, y, Q[0], Q[1])) / 40, c,
+    proba: (x, y) => 1 - 0.85 * Math.pow(dist(x, y, Q[0], Q[1]) / 40, 1.3),
+    t: (x, y) => (0.3 * dist(x, y, Q[0], Q[1])) / 40,
+  });
+
+  /* ---------------- Les dessins ---------------- */
+  const D = {};
+
+  D.araignee = (P) => {
+    const cx = 180, y1 = 104, y2 = 140;
+    P.ligne(cx, 0, cx, y1 - 16, { pas: 3, r: 0.55, c: "gris" });
+    P.etape("souffle");
+    sphere(P, cx, y1, 15, "encre", "encre", { d: 1.5 });
+    P.etape("souffle");
+    sphere(P, cx, y2, 23, "encre", "encre", { d: 1.5 });
+    const pattes = [[[44, -36], [70, -66]], [[54, -16], [90, -22]], [[52, 6], [88, 30]], [[42, 22], [68, 68]]];
+    pattes.forEach(([K, F], k) => [-1, 1].forEach((s) => {
+      P.etape("tic");
+      P.trace([[cx + s * 9, y1 - 4 + k * 4], [cx + s * K[0], y1 + K[1]], [cx + s * F[0], y1 + F[1]]], { pas: 2.4, r: 0.85, c: "encre", t0: 0, t1: 0.16 });
+    }));
+    P.etape("carillon");
+    P.texte(cx, 214, "8 pattes", { police: "titre", taille: 28, c: "rose" });
+  };
+
+  const BULLES = [[222, 0.0], [246, 0.37], [270, 0.71], [292, 0.18], [258, 0.55], [234, 0.86]];
+  D.ebullition = (P) => {
+    const o = { pas: 3, r: 0.7, c: "gris" };
+    P.trace([[102, 184], [102, 40], [118, 40], [118, 184]], o);
+    P.cercle(110, 198, 17, o);
+    P.ligne(92, 172, 100, 172, o);
+    P.ligne(92, 62, 100, 62, o);
+    P.texte(86, 172, "0 °C", { aligne: "right", c: "gris", police: "sans", taille: 13 });
+    P.trace([[196, 118], [208, 202], [312, 202], [324, 118]], o);
+    P.etape("souffle");
+    P.disque(110, 198, 13, { d: 1.6, r: 0.75, c: "rose" });
+    P.semer(() => true, [105, 62, 115, 190], { d: 1.5, r: 0.7, c: "rose", t: (x, y) => (0.9 * (190 - y)) / 128 });
+    P.etape("souffle");
+    const eau = [[200, 132], [320, 132], [311, 199], [209, 199]];
+    aplat(P, eau, "bleu", { fond: 0.35, bord: 3 });
+    BULLES.forEach(([x]) => {
+      P.etape("tic");
+      P.cercle(x, 190, 4.5, { pas: 2.2, r: 0.6, c: "indigo" });
+    });
+    P.etape("carillon");
+    P.texte(126, 62, "100 °C", { aligne: "left", c: "rose", police: "sans", gras: true, taille: 17 });
+  };
+
+  D.lune = (P) => {
+    const cx = 180, cy = 120, R = 86;
+    P.cercle(cx, cy, R, { pas: 4, r: 0.55, c: "pale" });
+    P.bille(cx, cy, 16, "bleu", 0);
+    P.texte(cx, cy + 32, "Terre", { c: "gris", police: "sans", taille: 13 });
+    for (let k = 0; k < 8; k++) {
+      const phi = (k * Math.PI) / 4, a = -(k * Math.PI) / 4, mx = cx + R * Math.cos(a), my = cy + R * Math.sin(a), r = 14;
+      P.etape("goutte");
+      P.semer((x, y) => dist(x, y, mx, my) <= r, [mx - r, my - r, mx + r, my + r], {
+        d: 1.3, r: 0.6,
+        c: (x, y) => { const nx = (x - mx) / r, ny = (y - my) / r, b = Math.cos(phi) * Math.sqrt(Math.max(0, 1 - ny * ny)); return (phi <= Math.PI ? nx > b : nx < -b) ? "jaune" : "pale"; },
+        proba: (x, y) => { const nx = (x - mx) / r, ny = (y - my) / r, b = Math.cos(phi) * Math.sqrt(Math.max(0, 1 - ny * ny)); return (phi <= Math.PI ? nx > b : nx < -b) ? 1 : 0.3; },
+      });
+    }
+    P.etape("carillon");
+    P.texte(cx + R + 4, cy - R + 4, "≈ 1 mois", { aligne: "left", c: "encre", police: "sans", gras: true, taille: 15 });
+  };
+
+  const corps = (x, y) => dist(x, y, 110, 54) < 17 || (x > 86 && x < 134 && y > 76 && y < 146) || (x > 70 && x < 84 && y > 80 && y < 144) || (x > 136 && x < 150 && y > 80 && y < 144) || (x > 89 && x < 107 && y >= 146 && y < 212) || (x > 113 && x < 131 && y >= 146 && y < 212);
+  D.peau = (P) => {
+    P.trace([[220, 28], [306, 28], [306, 212], [220, 212]], { ferme: true, pas: 3, r: 0.7, c: "gris" });
+    P.point(294, 122, 2.2, "gris");
+    P.etape("souffle");
+    const e = 2.4;
+    P.semer(corps, [64, 34, 156, 214], {
+      d: 1.25, r: 0.75, c: "rose",
+      proba: (x, y) => (!corps(x + e, y) || !corps(x - e, y) || !corps(x, y + e) || !corps(x, y - e) ? 1 : 0),
+      t: (x, y) => (0.6 * (y - 34)) / 180,
+    });
+    P.etape("souffle");
+    P.semer(() => true, [223, 31, 303, 209], { d: 2.3, r: 0.75, c: "rose", proba: () => 0.55, t: (x) => (0.7 * (x - 223)) / 80 });
+    P.etape("carillon");
+    P.texte(263, 120, "2 m²", { police: "titre", taille: 34, c: "encre" });
+  };
+
+  D.stop = (P) => {
+    const pts = poly(8, 180, 120, 96, Math.PI / 8);
+    P.semer((x, y) => dansPoly(x, y, pts), boite(pts), { d: 2, r: 0.7, c: "rouge", proba: (x, y) => 0.22 + 0.78 * Math.exp(-distBord(x, y, pts) / 7) });
+    bords(P, pts, "rouge");
+    P.etape("carillon");
+    P.texte(180, 124, "STOP", { police: "titre", taille: 50, c: "pale" });
+  };
+
+  const BALEINE = [[302, 108], [292, 90], [262, 80], [204, 78], [150, 84], [110, 94], [84, 102], [64, 104], [50, 90], [38, 80], [42, 98], [48, 110], [38, 128], [56, 122], [70, 114], [96, 120], [140, 128], [200, 132], [252, 128], [286, 120]];
+  D.baleine = (P) => {
+    P.etape("souffle");
+    P.semer((x, y) => dansPoly(x, y, BALEINE), boite(BALEINE), {
+      d: 1.7, r: 0.75, c: (x, y) => (y > 116 && P.rng() < 0.7 ? "pale" : "bleu"),
+      proba: (x, y) => 0.3 + 0.7 * Math.exp(-distBord(x, y, BALEINE) / 4), t: (x) => (0.6 * (x - 38)) / 264,
+    });
+    P.point(274, 98, 2.2, "encre", 0.6);
+    P.etape("tic");
+    for (let k = 0; k < 24; k++) { const a = -Math.PI / 2 + (k / 23 - 0.5) * 1.1, r = 10 + (k % 6) * 6; P.point(250 + r * Math.cos(a), 74 + r * Math.sin(a), 1.1, "indigo", (k % 6) * 0.03); }
+    [[38, 143], [143, 248], [248, 300]].forEach(([a, b], k) => {
+      P.etape("goutte");
+      P.trace([[a + 2, 150], [b - 2, 150], [b - 2, 184], [a + 2, 184]], { ferme: true, pas: 2.8, r: 0.7, c: "gris", t0: 0, t1: 0.2 });
+      for (let x = a + 10; x < b - 10; x += 14) P.point(x, 162, 1.6, "gris", 0.2);
+      if (k === 0) P.texte((a + b) / 2, 197, "un bus : 12 m", { c: "gris", police: "sans", taille: 12 });
+    });
+    P.etape("carillon");
+    P.ligne(38, 214, 302, 214, { pas: 3, r: 0.85, c: "rose", t0: 0, t1: 0.25 });
+    P.ligne(38, 208, 38, 220, { pas: 2, r: 0.85, c: "rose" });
+    P.ligne(302, 208, 302, 220, { pas: 2, r: 0.85, c: "rose" });
+    P.texte(170, 228, "30 m", { c: "rose", police: "sans", gras: true, taille: 16 });
+  };
+
+  D.secondes = (P) => {
+    const x0 = 34, y0 = 20, e = 3.4;
+    for (let i = 0; i < 60; i++) {
+      P.etape(i === 59 ? "carillon" : "tic");
+      for (let j = 0; j < 60; j++) P.point(x0 + j * e, y0 + i * e, 0.8, i % 10 === 9 ? "rose" : "encre", j * 0.003);
+    }
+    P.texte(300, 104, "3 600", { police: "titre", taille: 40, c: "encre" });
+    P.texte(300, 144, "60 × 60", { c: "rose", police: "sans", gras: true, taille: 16 });
+  };
+
+  const O = [180, 146], HG = [131, 106], HD = [229, 106];
+  D.eau = (P) => {
+    P.etape("souffle");
+    sphere(P, O[0], O[1], 42, "rouge", "encre");
+    P.texte(O[0], O[1] + 2, "O", { police: "sans", gras: true, taille: 30, c: "encre" });
+    [HG, HD].forEach((H, k) => {
+      P.etape("goutte");
+      P.ligne(O[0] + (H[0] - O[0]) * 0.55, O[1] + (H[1] - O[1]) * 0.55, H[0] + (O[0] - H[0]) * 0.28, H[1] + (O[1] - H[1]) * 0.28, { pas: 3, r: 0.9, c: "gris" });
+      sphere(P, H[0], H[1], 22, "bleu", "indigo");
+      P.texte(H[0], H[1] + 1, "H", { police: "sans", gras: true, taille: 20, c: "encre" });
+    });
+    P.etape("carillon");
+    P.texte(180, 220, "H₂O", { c: "encre", police: "sans", gras: true, taille: 18 });
+  };
+
+  D.piano = (P) => {
+    const x0 = 20, w = 320 / 52, y0 = 66, y1 = 170;
+    P.ligne(x0, y0, x0 + 320, y0, { pas: 3, r: 0.6, c: "gris" });
+    P.ligne(x0, y1, x0 + 320, y1, { pas: 3, r: 0.6, c: "gris" });
+    P.ligne(x0, y0, x0, y1, { pas: 3, r: 0.6, c: "gris" });
+    for (let i = 0; i < 52; i++) {
+      P.etape("tic");
+      P.ligne(x0 + (i + 1) * w, y0, x0 + (i + 1) * w, y1, { pas: 3.2, r: 0.55, c: "gris" });
+    }
+    // De la-0 au do-8 : une noire après la, do, ré, fa et sol.
+    const apres = [true, false, true, true, false, true, true];
+    for (let i = 0; i < 51; i++) {
+      if (!apres[i % 7]) continue;
+      const x = x0 + (i + 1) * w;
+      P.etape("goutte");
+      P.semer(() => true, [x - w * 0.32, y0 + 1, x + w * 0.32, y0 + 62], { d: 1.2, r: 0.55, c: "encre", t0: 0, t1: 0.04 });
+    }
+    P.etape("carillon");
+    P.texte(180, 200, "52 + 36 = 88", { c: "encre", police: "sans", gras: true, taille: 18 });
+  };
+
+  D.europe = (P) => {
+    P.semer(() => true, [30, 20, 330, 220], { d: 2.6, r: 0.75, c: "indigo", proba: (x, y) => 0.55 + 0.45 * Math.exp(-Math.min(x - 30, 330 - x, y - 20, 220 - y) / 4) });
+    for (let k = 0; k < 12; k++) {
+      const a = -Math.PI / 2 + (k * Math.PI) / 6;
+      P.etape(k === 11 ? "carillon" : "goutte");
+      etoile(P, 180 + 68 * Math.cos(a), 120 + 68 * Math.sin(a), 11, "jaune");
+    }
+    P.texte(180, 122, "12", { police: "titre", taille: 34, c: "jaune" });
+  };
+
+  D.ottawa = (P) => {
+    const T = [98, 160], Mo = [266, 84], k = 0.7, C = [T[0] + (Mo[0] - T[0]) * k, T[1] + (Mo[1] - T[1]) * k];
+    const L = Math.hypot(Mo[0] - T[0], Mo[1] - T[1]), e = [(Mo[0] - T[0]) / L, (Mo[1] - T[1]) / L];
+    P.etape("souffle");
+    nuage(P, T, "rose");
+    P.texte(T[0], T[1] + 56, "Toronto", { c: "encre", police: "sans", taille: 15 });
+    P.etape("souffle");
+    nuage(P, Mo, "bleu");
+    P.texte(Mo[0], Mo[1] - 54, "Montréal", { c: "encre", police: "sans", taille: 15 });
+    P.etape("tic");
+    P.ligne(T[0] + e[0] * 46, T[1] + e[1] * 46, C[0] - e[0] * 12, C[1] - e[1] * 12, { pas: 4.5, r: 0.8, c: "gris", t0: 0, t1: 0.2 });
+    P.ligne(Mo[0] - e[0] * 46, Mo[1] - e[1] * 46, C[0] + e[0] * 12, C[1] + e[1] * 12, { pas: 4.5, r: 0.8, c: "gris", t0: 0, t1: 0.2 });
+    P.etape("carillon");
+    P.bille(C[0], C[1], 7, "encre", 0);
+    P.texte(C[0], C[1] + 26, "Ottawa", { c: "encre", police: "sans", taille: 17, gras: true });
+  };
+
+  D.lune1969 = (P) => {
+    P.semer((x, y) => y > 176 + 0.0009 * (x - 180) ** 2, [0, 170, 360, 240], { d: 2.2, r: 0.7, c: "gris", proba: (x, y) => 0.35 + 0.65 * borne((y - 176) / 40) });
+    P.etape("souffle");
+    const pied = (x, y) => ((x - 180) / 64) ** 2 + ((y - 196) / 18) ** 2 < 1;
+    P.semer(pied, [116, 178, 244, 214], { d: 1.5, r: 0.7, c: "encre", proba: (x) => (Math.floor((x - 116) / 7) % 2 ? 0.15 : 0.95), t: (x) => (0.5 * (x - 116)) / 128 });
+    P.etape("goutte");
+    P.texte(132, 84, "19", { police: "titre", taille: 58, c: "encre" });
+    P.etape("goutte");
+    P.texte(200, 84, "6", { police: "titre", taille: 58, c: "rose" });
+    P.etape("carillon");
+    P.texte(244, 84, "9", { police: "titre", taille: 58, c: "rose" });
+  };
+
+  D.femur = (P) => {
+    const ys = [20, 70, 120, 170, 220];
+    P.ligne(70, 20, 70, 220, { pas: 3.2, r: 0.55, c: "gris" });
+    ys.forEach((y) => P.ligne(62, y, 78, y, { pas: 2.5, r: 0.6, c: "gris" }));
+    [0, 1, 3].forEach((k) => {
+      P.etape("tic");
+      P.semer(() => true, [64, ys[k] + 3, 76, ys[k + 1] - 3], { d: 2, r: 0.6, c: "pale" });
+    });
+    P.etape("souffle");
+    const os = (x, y) => (x > 140 && x < 304 && Math.abs(y - 120) < 9) || dist(x, y, 136, 110) < 15 || dist(x, y, 140, 132) < 12 || dist(x, y, 308, 112) < 13 || dist(x, y, 308, 130) < 13;
+    const e = 2.2;
+    P.semer(os, [118, 94, 324, 146], {
+      d: 1.3, r: 0.7, c: "rose",
+      proba: (x, y) => (!os(x + e, y) || !os(x - e, y) || !os(x, y + e) || !os(x, y - e) ? 1 : 0.28),
+      t: (x) => (0.5 * (x - 118)) / 206,
+    });
+    P.texte(222, 158, "fémur", { c: "rose", police: "sans", gras: true, taille: 16 });
+    P.etape("carillon");
+    P.semer(() => true, [64, 123, 76, 167], { d: 1.4, r: 0.75, c: "rose" });
+    P.texte(98, 146, "¼", { police: "titre", taille: 30, c: "rose" });
+  };
+
+  const GOUTTES = [[150, 146, 42], [236, 166, 22], [280, 180, 11], [204, 184, 8], [86, 186, 9]];
+  D.mercure = (P) => {
+    P.ligne(30, 194, 330, 194, { pas: 3.4, r: 0.6, c: "pale" });
+    GOUTTES.forEach(([x, y, R], k) => {
+      P.etape(k ? "goutte" : "souffle");
+      sphere(P, x, y, R, "gris", "indigo", { d: R > 20 ? 1.6 : 1.1 });
+    });
+    P.etape("carillon");
+    P.texte(290, 70, "gèle à −39 °C", { c: "encre", police: "sans", gras: true, taille: 16 });
+  };
+
+  const AVANTS = [[256, 98], [256, 120], [256, 142], [236, 109], [236, 131], [232, 86], [232, 154], [214, 120]];
+  const ARRIERES = [[196, 160], [176, 172], [156, 184], [136, 196], [116, 208], [196, 64], [92, 140]];
+  D.rugby = (P) => {
+    P.ligne(20, 30, 340, 30, { pas: 4, r: 0.55, c: "pale" });
+    P.ligne(20, 226, 340, 226, { pas: 4, r: 0.55, c: "pale" });
+    P.ligne(272, 30, 272, 226, { pas: 4, r: 0.55, c: "pale" });
+    AVANTS.forEach(([x, y]) => { P.etape("goutte"); P.bille(x, y, 8, "rose", 0); });
+    P.texte(250, 172, "8 avants", { c: "rose", police: "sans", gras: true, taille: 15 });
+    ARRIERES.forEach(([x, y], k) => { P.etape(k === 6 ? "carillon" : "goutte"); P.bille(x, y, 8, "bleu", 0); });
+    P.texte(84, 186, "7 arrières", { c: "bleu", police: "sans", gras: true, taille: 15 });
+  };
+
+  const SAT = { cx: 180, cy: 122, R: 50, a: 132, b: 30, tilt: -0.2 };
+  const dansAnneau = (x, y) => {
+    const dx = x - SAT.cx, dy = y - SAT.cy, c = Math.cos(-SAT.tilt), s = Math.sin(-SAT.tilt);
+    const u = (dx * c - dy * s) / SAT.a, v = (dx * s + dy * c) / SAT.b, rho = Math.hypot(u, v);
+    return { rho, u, v, dans: rho > 0.66 && rho < 1 && !(rho > 0.84 && rho < 0.88) };
+  };
+  D.saturne = (P) => {
+    const anneau = (devant) => P.semer((x, y) => { const q = dansAnneau(x, y); return q.dans && (devant ? q.v > 0 : q.v <= 0 && dist(x, y, SAT.cx, SAT.cy) > SAT.R); }, [30, 70, 330, 174], {
+      d: 1.5, r: 0.6, c: (x, y) => (dansAnneau(x, y).rho > 0.86 ? "gris" : "orange"), proba: () => 0.75,
+      t: (x) => (0.4 * (x - 30)) / 300,
+    });
+    P.etape("souffle");
+    anneau(false);
+    P.etape("souffle");
+    P.semer((x, y) => dist(x, y, SAT.cx, SAT.cy) <= SAT.R && !(dansAnneau(x, y).dans && dansAnneau(x, y).v > 0), [130, 72, 230, 172], {
+      d: 1.6,
+      r: (x, y) => 0.5 + 0.45 * borne(dist(x, y, 160, 100) / 75),
+      c: (x, y) => (Math.floor((y - 72) / 11) % 2 ? "jaune" : P.rng() < 0.5 ? "orange" : "jaune"),
+      proba: (x, y) => 0.15 + 0.85 * borne(dist(x, y, 160, 100) / 72),
+      t: (x, y) => (0.4 * dist(x, y, SAT.cx, SAT.cy)) / SAT.R,
+    });
+    P.etape("carillon");
+    anneau(true);
+  };
+
+  const GROENLAND = [[120, 30], [170, 18], [232, 20], [270, 34], [264, 60], [252, 82], [248, 112], [234, 142], [216, 172], [198, 200], [186, 224], [172, 202], [152, 178], [136, 148], [120, 122], [106, 92], [100, 62], [106, 40]];
+  const HEXAS = [[150, 62], [208, 56], [184, 104], [196, 150]];
+  D.groenland = (P) => {
+    P.etape("souffle");
+    aplat(P, GROENLAND, "bleu", { fond: 0.18, bord: 3, d: 1.9, t: (x, y) => (0.5 * (y - 18)) / 206 });
+    HEXAS.forEach(([x, y], k) => {
+      P.etape(k === 3 ? "carillon" : "goutte");
+      const h = poly(6, x, y, 21, -Math.PI / 2);
+      aplat(P, h, "rose", { fond: 0.35, bord: 2.5, d: 1.4, r: 0.65, t: () => P.rng() * 0.15 });
+    });
+    P.texte(298, 196, "4 × la France", { c: "rose", police: "sans", gras: true, taille: 15 });
+  };
+
+  const FACES = [[92, 108], [268, 108]];
+  D.de = (P) => {
+    const carre = (cx, cy) => { const s = 46, r = 12, pts = []; for (let k = 0; k < 4; k++) { const ccx = cx + (k === 0 || k === 3 ? s - r : -(s - r)), ccy = cy + (k < 2 ? s - r : -(s - r)); for (let j = 0; j <= 6; j++) { const a = (k * Math.PI) / 2 + (j * Math.PI) / 12; pts.push([ccx + r * Math.cos(a), ccy + r * Math.sin(a)]); } } return pts; };
+    const pips = [[[-22, -22], [22, 22]], [[-22, -22], [22, -22], [0, 0], [-22, 22], [22, 22]]];
+    FACES.forEach(([cx, cy], k) => {
+      P.etape("souffle");
+      P.trace(carre(cx, cy), { ferme: true, pas: 2.6, r: 0.85, c: "encre", t0: 0, t1: 0.25 });
+      pips[k].forEach(([dx, dy]) => { P.etape("goutte"); P.bille(cx + dx, cy + dy, 7.5, "encre", 0); });
+      if (!k) { P.etape("tic"); P.texte(180, 110, "+", { police: "titre", taille: 40, c: "gris" }); }
+    });
+    P.etape("carillon");
+    P.texte(180, 206, "= 7", { police: "titre", taille: 42, c: "rose" });
+  };
+
+  D.azote = (P) => {
+    const x0 = 44, y0 = 42, e = 16;
+    for (let i = 0; i < 100; i++) {
+      const c = i < 78 ? "bleu" : i < 99 ? "rose" : "gris";
+      P.etape(i === 99 ? "carillon" : i < 78 ? "tic" : "goutte");
+      P.bille(x0 + (i % 10) * e, y0 + Math.floor(i / 10) * e, 5.4, c, 0);
+    }
+    P.texte(292, 96, "78 % azote", { c: "bleu", police: "sans", gras: true, taille: 16 });
+    P.texte(292, 150, "21 % oxygène", { c: "rose", police: "sans", gras: true, taille: 16 });
+  };
+
+  const AMSUD = [[150, 14], [188, 18], [214, 32], [242, 50], [266, 70], [272, 90], [258, 112], [244, 130], [232, 152], [214, 172], [198, 192], [184, 212], [170, 232], [160, 226], [158, 200], [150, 170], [140, 140], [126, 110], [112, 84], [110, 60], [122, 36]];
+  const MERIDIEN = 214;
+  D.bresil = (P) => {
+    P.trace(AMSUD, { ferme: true, pas: 3, r: 0.6, c: "gris" });
+    P.etape("tic");
+    P.ligne(MERIDIEN, 6, MERIDIEN, 234, { pas: 3.4, r: 1, c: "rose", t0: 0, t1: 0.4 });
+    P.etape("souffle");
+    P.semer((x, y) => dansPoly(x, y, AMSUD) && x < MERIDIEN - 3, [108, 12, MERIDIEN, 234], { d: 2, r: 0.7, c: "jaune", proba: (x, y) => 0.3 + 0.7 * Math.exp(-distBord(x, y, AMSUD) / 4) });
+    P.texte(160, 100, "Espagne", { c: "encre", police: "sans", taille: 15 });
+    P.etape("carillon");
+    P.semer((x, y) => dansPoly(x, y, AMSUD) && x > MERIDIEN + 3, [MERIDIEN, 12, 274, 234], { d: 1.8, r: 0.75, c: "vert", proba: (x, y) => 0.4 + 0.6 * Math.exp(-distBord(x, y, AMSUD) / 4), t: (x) => (0.4 * (x - MERIDIEN)) / 60 });
+    P.texte(300, 140, "Portugal", { c: "vert", police: "sans", gras: true, taille: 16 });
+  };
+
+  D.girafe = (P) => {
+    P.ligne(40, 204, 320, 204, { pas: 3.6, r: 0.55, c: "pale" });
+    for (let k = 0; k < 7; k++) {
+      const y = 186 - k * 24, x = 250 + (186 - y) * 0.16;
+      P.etape("goutte");
+      P.semer((px, py) => ((px - x) / 9) ** 2 + ((py - y) / 11.5) ** 2 < 1, [x - 10, y - 12, x + 10, y + 12], { d: 1.35, r: 0.65, c: "orange", proba: (px, py) => 0.3 + 0.7 * borne(((px - x) / 9) ** 2 + ((py - y) / 11.5) ** 2) });
+    }
+    P.semer((x, y) => ((x - 286) / 22) ** 2 + ((y - 20) / 11) ** 2 < 1, [262, 8, 310, 32], { d: 1.4, r: 0.65, c: "orange", proba: () => 0.7 });
+    P.texte(258, 222, "girafe : 7", { c: "orange", police: "sans", gras: true, taille: 15 });
+    P.cercle(110, 132, 18, { pas: 3, r: 0.7, c: "pale" });
+    for (let k = 0; k < 7; k++) {
+      P.etape(k === 6 ? "carillon" : "tic");
+      P.semer((x, y) => ((x - 110) / 5) ** 2 + ((y - (192 - k * 6.5)) / 2.8) ** 2 < 1, [104, 186 - k * 6.5, 116, 196 - k * 6.5], { d: 1, r: 0.55, c: "rose" });
+    }
+    P.texte(110, 222, "humain : 7", { c: "rose", police: "sans", gras: true, taille: 15 });
+  };
+
+  const ZEROS = [96, 136, 176, 238, 278, 318];
+  D.million = (P) => {
+    P.semer((x, y) => x > 40 && x < 52 && y > 92 && y < 152, [40, 92, 52, 152], { d: 1.4, r: 0.7, c: "encre" });
+    P.ligne(30, 104, 44, 94, { pas: 2.2, r: 0.75, c: "encre" });
+    ZEROS.forEach((x, k) => {
+      P.etape(k === 5 ? "carillon" : "goutte");
+      P.semer((px, py) => { const q = ((px - x) / 15) ** 2 + ((py - 122) / 28) ** 2; return q < 1 && q > 0.42; }, [x - 16, 92, x + 16, 152], {
+        d: 1.3, r: 0.65, c: k < 3 ? "rose" : "bleu", t: (px, py) => (0.2 * (Math.atan2(py - 122, px - x) + Math.PI)) / (2 * Math.PI),
+      });
+    });
+    P.texte(136, 182, "mille", { c: "rose", police: "sans", gras: true, taille: 15 });
+    P.texte(278, 182, "× mille", { c: "bleu", police: "sans", gras: true, taille: 15 });
+  };
+
+  D.proche = (P) => {
+    P.etape("souffle");
+    P.semer((x, y) => dist(x, y, 20, 120) < 74, [0, 46, 94, 194], {
+      d: 1.8, r: (x, y) => 0.95 - (0.4 * dist(x, y, 20, 120)) / 74,
+      c: (x, y) => (P.rng() < Math.pow(dist(x, y, 20, 120) / 74, 1.4) ? "orange" : "jaune"),
+      proba: (x, y) => 1 - 0.45 * Math.pow(dist(x, y, 20, 120) / 74, 2), t: (x, y) => (0.4 * dist(x, y, 20, 120)) / 74,
+    });
+    P.texte(40, 214, "Soleil", { c: "encre", police: "sans", gras: true, taille: 16 });
+    P.etape("goutte");
+    P.bille(122, 120, 6, "bleu", 0);
+    P.texte(122, 144, "Terre", { c: "gris", police: "sans", taille: 13 });
+    P.etape("tic");
+    P.ligne(134, 120, 318, 120, { pas: 5, r: 0.7, c: "pale", t0: 0, t1: 0.5 });
+    P.etape("carillon");
+    P.bille(328, 120, 3.4, "rouge", 0);
+    P.texte(328, 98, "Proxima", { aligne: "right", c: "rouge", police: "sans", gras: true, taille: 15 });
+  };
+
+  const AILE = [[166, 96], [128, 70], [88, 62], [48, 76], [22, 100], [42, 108], [56, 102], [64, 124], [84, 112], [100, 134], [116, 118], [134, 138], [166, 124]];
+  D.chauve = (P) => {
+    P.etape("souffle");
+    P.semer((x, y) => ((x - 180) / 14) ** 2 + ((y - 114) / 26) ** 2 < 1 || dist(x, y, 180, 82) < 12 || dansPoly(x, y, [[170, 76], [166, 58], [178, 72]]) || dansPoly(x, y, [[190, 76], [194, 58], [182, 72]]), [164, 56, 196, 142], { d: 1.3, r: 0.7, c: "encre", proba: () => 0.85 });
+    [1, -1].forEach((s) => {
+      const pts = AILE.map(([x, y]) => [180 + s * (x - 180), y]);
+      P.etape("souffle");
+      aplat(P, pts, "violet", { fond: 0.3, bord: 3, d: 1.6, t: (x) => (0.4 * Math.abs(x - 180)) / 160 });
+      [[22, 100], [64, 124], [100, 134]].forEach(([x, y]) => P.trace([[180 + s * 14, 96], [180 + s * 52, 70], [180 + s * (x - 180), y]], { pas: 2.6, r: 0.6, c: "encre", t0: 0.1, t1: 0.3 }));
+    });
+    P.etape("carillon");
+    P.texte(180, 196, "une souris ailée", { c: "encre", police: "sans", gras: true, taille: 16 });
+  };
+
+  const fond = (x) => (Math.abs(x - 180) < 45 ? 230 : Math.abs(x - 180) > 110 ? 84 : 230 - ((Math.abs(x - 180) - 45) / 65) * 146);
+  D.mariannes = (P) => {
+    P.ligne(10, 30, 350, 30, { pas: 3, r: 0.9, c: "bleu" });
+    P.etape("souffle");
+    P.semer((x, y) => y > 32 && y < fond(x) - 1, [10, 32, 350, 232], { d: 2.2, r: 0.7, c: "bleu", proba: (x, y) => 0.1 + 0.55 * ((y - 32) / 200) ** 1.4, t: (x, y) => (0.6 * (y - 32)) / 200 });
+    P.etape("souffle");
+    P.semer((x, y) => y >= fond(x), [10, 80, 350, 240], { d: 1.8, r: 0.7, c: "gris", proba: (x, y) => 0.4 + 0.6 * Math.exp(-(y - fond(x)) / 6) });
+    P.etape("carillon");
+    const tri = [[180, 69], [222, 230], [138, 230]];
+    P.semer((x, y) => dansPoly(x, y, tri), boite(tri), { d: 1.5, r: 0.7, c: (x, y) => (y < 90 ? "pale" : "encre"), proba: (x, y) => 0.3 + 0.7 * Math.exp(-distBord(x, y, tri) / 3), t: (x, y) => (0.4 * (y - 69)) / 161 });
+    P.texte(232, 82, "Everest", { aligne: "left", c: "encre", police: "sans", gras: true, taille: 15 });
+    P.ligne(332, 32, 332, 228, { pas: 3, r: 0.8, c: "rose" });
+    P.texte(324, 130, "11 km", { aligne: "right", c: "rose", police: "sans", gras: true, taille: 16 });
+  };
+
+  /* ---------------- Ce qui les fait vivre ---------------- */
+  const proche = (x, y, cs) => { let k = 0, m = Infinity; cs.forEach(([a, b], i) => { const d = (x - a) ** 2 + (y - b) ** 2; if (d < m) { m = d; k = i; } }); return k; };
+  const lueur = (p, cx, cy, t, v = 0.22, ampl = 0.7) => { const a = Math.atan2(p.y - cy, p.x - cx) / (2 * Math.PI) + 0.5; let u = (a - t * v) % 1; if (u < 0) u += 1; return 1 + ampl * Math.exp(-(Math.min(u, 1 - u) ** 2) / 0.003); };
+  const tourne = (p, cx, cy, a) => { const dx = p.x - cx, dy = p.y - cy, c = Math.cos(a), s = Math.sin(a); return [dx * c - dy * s - dx, dx * s + dy * c - dy]; };
+  const V = {
+    araignee(p, i, t) {
+      const fil = p.y < 88 && Math.abs(p.x - 180) < 2;
+      const b = 4 * Math.sin(t * 1.3);
+      if (fil) return [0, (b * p.y) / 88, 1, 1];
+      const loin = borne((Math.abs(p.x - 180) - 18) / 60);
+      return [0.9 * loin * Math.sin(t * 6 + (p.x < 180 ? 0 : 1.6) + p.y * 0.06), b + 1.2 * loin * Math.cos(t * 6 + p.y * 0.05), 1, 1];
+    },
+    ebullition(p, i, t) {
+      if (p.c === "indigo") { const k = proche(p.x, p.y, BULLES.map(([x]) => [x, 190])); const course = ((t * 0.55 + BULLES[k][1]) % 1) * 62; return [1.2 * Math.sin(t * 4 + k), -course, 1 - 0.3 * (course / 62), 1 - borne((course - 50) / 12)]; }
+      if (p.c === "rose" && p.y < 186) return [0, ((190 - p.y) / 128) * 2.5 * Math.sin(t * 1.4), 1, 1];
+      if (p.c === "bleu" && p.y < 140) return [0, 0.9 * Math.sin(t * 3 + p.x * 0.1), 1, 1];
+      return [0, 0, 1, 1];
+    },
+    lune(p, i, t) { if (p.c === "bleu") return [0, 0, 1, 1]; return [0, 0, dist(p.x, p.y, 180, 120) > 60 ? lueur(p, 180, 120, t, 0.12, 0.5) : 1, 1]; },
+    peau(p, i, t) { if (p.x > 200) return [0, 0, 1 + 0.15 * Math.sin(t * 2 + i), 1]; const s = 0.025 * Math.sin(t * 1.6); return [(p.x - 110) * s, (p.y - 130) * s, 1, 1]; },
+    stop(p, i, t) { return [0, 0, lueur(p, 180, 120, t), 1]; },
+    baleine(p, i, t) {
+      if (p.c === "indigo") { const u = (t * 0.7) % 1; return [0, -10 * u, 1, 1 - u]; }
+      if (p.y < 140) return [0, 2.4 * Math.sin(t * 1.1 + p.x * 0.014), 1, 1];
+      return [0, 0, 1, 1];
+    },
+    secondes(p, i, t) {
+      const rang = Math.round((p.y - 20) / 3.4), col = Math.round((p.x - 34) / 3.4);
+      const r = Math.floor(t * 2) % 60, s = Math.floor(t * 30) % 60;
+      return [0, 0, rang === r ? (col === s ? 2.6 : 1.7) : 1, 1];
+    },
+    eau(p, i, t) {
+      if (dist(p.x, p.y, ...HG) < 26) return [...tourne(p, O[0], O[1], 0.07 * Math.sin(t * 3)), 1, 1];
+      if (dist(p.x, p.y, ...HD) < 26) return [...tourne(p, O[0], O[1], -0.07 * Math.sin(t * 3)), 1, 1];
+      return [0, 0, 1, 1];
+    },
+    piano(p, i, t) { const u = p.x - (((t * 110) % 420) - 30); const g = Math.exp(-(u * u) / 90); return [0, p.y > 66 ? 1.6 * g : 0, 1 + 0.4 * g, 1]; },
+    europe(p, i, t) {
+      if (p.c !== "jaune") return [0, 0, 1, 1];
+      const k = Math.round(((Math.atan2(p.y - 120, p.x - 180) + Math.PI / 2 + 2 * Math.PI) % (2 * Math.PI)) / (Math.PI / 6)) % 12;
+      return [0, 0, k === Math.floor(t * 1.5) % 12 ? 1.7 : 1, 1];
+    },
+    ottawa(p, i, t) {
+      if (p.c === "rose") return [2.4 * Math.sin(t * 0.7), 1.4 * Math.cos(t * 0.9), 1, 1];
+      if (p.c === "bleu") return [-2.4 * Math.sin(t * 0.7 + 1), -1.4 * Math.cos(t * 0.8), 1, 1];
+      if (p.c === "encre") return [0, 0, 1 + 0.2 * Math.sin(t * 3.2), 1];
+      return [0, 0, 1, 0.5 + 0.5 * Math.abs(Math.sin(t * 2 - p.x * 0.05))];
+    },
+    lune1969(p, i, t) { return [0, 0, 1, 1]; },
+    femur(p, i, t) { if (p.c !== "rose") return [0, 0, 1, 1]; return [0, 0, 1 + 0.3 * Math.max(0, Math.sin(t * 2.2 - p.x * 0.03)) ** 3, 1]; },
+    mercure(p, i, t) {
+      if (p.y > 192) return [0, 0, 1, 1];
+      const k = proche(p.x, p.y, GOUTTES), [cx, cy, R] = GOUTTES[k];
+      const sx = 1 + 0.07 * Math.sin(t * 3.2 + k * 1.3), bas = cy + R;
+      const roule = k ? 5 * Math.sin(t * 0.9 + k * 2) : 0;
+      return [(p.x - cx) * (sx - 1) + roule, (p.y - bas) * (1 / sx - 1), 1, 1];
+    },
+    rugby(p, i, t) {
+      if (p.c === "rose") return [1.6 * Math.sin(t * 2.2), 0, 1, 1];
+      if (p.c === "bleu") return [3 * Math.sin(t * 1.6 - p.y * 0.04), 0, 1, 1];
+      return [0, 0, 1, 1];
+    },
+    saturne(p, i, t) {
+      const q = dansAnneau(p.x, p.y);
+      if (q.dans) { const a = Math.atan2(q.v, q.u) / (2 * Math.PI) + 0.5; let u = (a - t * 0.18) % 1; if (u < 0) u += 1; return [0, 0, 1 + 0.6 * Math.exp(-(Math.min(u, 1 - u) ** 2) / 0.004), 1]; }
+      return [0, 0, 1, 1];
+    },
+    groenland(p, i, t) {
+      if (p.c !== "rose") return [0, 0, 1, 1];
+      const k = proche(p.x, p.y, HEXAS);
+      return [...tourne(p, HEXAS[k][0], HEXAS[k][1], 0.22 * Math.sin(t * 1.1 + k * 1.7)), 1, 1];
+    },
+    de(p, i, t) {
+      const k = p.x < 180 ? 0 : 1;
+      if (Math.abs(p.x - 180) < 20) return [0, 0, 1, 1];
+      return [...tourne(p, FACES[k][0], FACES[k][1], 0.06 * Math.sin(t * 2.2 + k * 2)), 1, 1];
+    },
+    azote(p, i, t) {
+      const ix = Math.round((p.x - 44) / 16), iy = Math.round((p.y - 42) / 16), n = iy * 10 + ix;
+      return [1.8 * Math.sin(t * 1.3 + n * 2.1), 1.8 * Math.cos(t * 1.1 + n * 1.7), 1, 1];
+    },
+    bresil(p, i, t) { if (p.c !== "rose") return [0, 0, 1, 1]; const y0 = ((t * 70) % 260) - 10; return [0, 0, 1 + 1.1 * Math.exp(-((p.y - y0) ** 2) / 120), 1]; },
+    girafe(p, i, t) { if (p.x < 200 || p.y > 200) return [0, 0, 1, 1]; return [((200 - p.y) / 190) * 6 * Math.sin(t * 1.1), 0, 1, 1]; },
+    million(p, i, t) { if (p.x < 80 || p.y > 160) return [0, 0, 1, 1]; const k = proche(p.x, 122, ZEROS.map((x) => [x, 122])); return [0, 0, lueur(p, ZEROS[k], 122, t + k * 0.6, 0.5, 0.8), 1]; },
+    proche(p, i, t) {
+      if (p.x < 100) return [0, 0, 1 + 0.2 * Math.sin(t * 2.2 - dist(p.x, p.y, 20, 120) / 9), 1];
+      if (p.c === "rouge") return [0, 0, 1 + 0.6 * Math.max(0, Math.sin(t * 4)), 1];
+      return [0, 0, 1, 1];
+    },
+    chauve(p, i, t) {
+      const b = 2 * Math.sin(t * 5 + 1);
+      const ecart = Math.abs(p.x - 180) - 16;
+      return [0, b + (ecart > 0 ? -Math.sin(t * 5) * ecart * 0.22 : 0), 1, 1];
+    },
+    mariannes(p, i, t) { if (p.y < 40) return [0, 1.6 * Math.sin(t * 2 + p.x * 0.08), 1, 1]; if (p.c === "bleu") return [0.8 * Math.sin(t * 0.8 + p.y * 0.05), 0, 1, 1]; return [0, 0, 1, 1]; },
+  };
+  // Les textes qui bougent : [dx, dy, échelle x, échelle y, rotation].
+  const VT = {
+    lune1969(tx, t) { if (tx.s === "6") return [0, 0, 1, 1, t * 1.1]; if (tx.s === "9") return [0, 0, 1, 1, -t * 1.1]; return [0, 0, 1, 1, 0]; },
+    stop(tx, t) { const s = 1 + 0.04 * Math.sin(t * 2.4); return [0, 0, s, s, 0]; },
+    eau(tx, t) {
+      if (tx.s !== "H") return [0, 0, 1, 1, 0];
+      const H = tx.x < 180 ? HG : HD, a = (tx.x < 180 ? 0.07 : -0.07) * Math.sin(t * 3);
+      const [dx, dy] = tourne({ x: H[0], y: H[1] }, O[0], O[1], a);
+      return [dx, dy, 1, 1, 0];
+    },
+    girafe(tx, t) { return [0, 0, 1, 1, 0]; },
+  };
+
+  /* ---------------- Les questions ---------------- */
+  // [crochets] : le bout de la phrase qui compte. cle : [ce qu'on retient, ce que ça donne].
+  const QUESTIONS = [
+    { dessin: "araignee", court: "8 pattes", question: "Combien de pattes a une araignée ?", choix: ["6", "8", "10", "12"], bonne: "8",
+      info: "Une araignée n'est pas un insecte : les insectes ont six pattes, les araignées en ont huit.",
+      cle: ["8", "2 boules"], phrase: "Son corps est fait de [deux boules, comme le chiffre 8]." },
+    { dessin: "ebullition", court: "100 °C", question: "À quelle température l'eau bout-elle, au niveau de la mer ?", choix: ["90 °C", "100 °C", "120 °C", "212 °C"], bonne: "100 °C",
+      info: "En montagne, elle bout plus tôt : vers 70 °C au sommet de l'Everest. Le 212 de la liste, c'est la même chose en degrés Fahrenheit.",
+      cle: ["0 → 100"], phrase: "Celsius a posé [0 à la glace et 100 à l'eau qui bout] : son échelle tient en cent degrés.", aVerifier: "l'eau bout vers 70 °C au sommet de l'Everest" },
+    { dessin: "lune", court: "1 mois", question: "Combien de temps met la Lune pour faire le tour de la Terre ?", choix: ["Un jour", "Une semaine", "Environ un mois", "Un an"], bonne: "Environ un mois",
+      info: "Il lui faut 27 jours pour un tour, et 29 jours et demi pour revenir à la même phase.",
+      cle: ["MOON", "MONTH"], phrase: "En anglais, [moon et month] ont la même racine : le mois est né de la Lune." },
+    { dessin: "peau", court: "La peau", question: "Quel est le plus grand organe du corps humain ?", choix: ["Le foie", "Les poumons", "La peau", "L'intestin"], bonne: "La peau",
+      info: "Étalée, la peau d'un adulte couvre près de 2 m², à peu près la surface d'une porte.",
+      cle: ["dehors"], phrase: "Le piège : on le cherche à l'intérieur, alors qu'[il nous enveloppe].", aVerifier: "près de 2 m² de peau chez un adulte" },
+    { dessin: "stop", court: "STOP", question: "Combien de côtés a un panneau STOP ?", choix: ["6", "7", "8", "10"], bonne: "8",
+      info: "C'est le seul panneau à huit côtés : on le reconnaît même de dos, ou couvert de neige.",
+      cle: ["OCTO", "8"], phrase: "[OCTO] veut dire huit, comme les huit bras de l'octopus, la pieuvre." },
+    { dessin: "baleine", court: "Baleine bleue", question: "Quel est le plus grand animal du monde ?", choix: ["L'éléphant d'Afrique", "La baleine bleue", "Le requin-baleine", "La girafe"], bonne: "La baleine bleue",
+      info: "Elle mesure jusqu'à 30 mètres, la longueur de deux bus et demi.",
+      cle: ["30 m", "2,5 bus"], phrase: "[Bleue comme la mer] : le plus grand animal ne vit pas sur la terre ferme." },
+    { dessin: "secondes", court: "3 600 s", question: "Combien de secondes compte une heure ?", choix: ["600", "1 000", "3 600", "6 000"], bonne: "3 600",
+      info: "On compte le temps en soixante depuis Babylone, parce que 60 se divise par 2, 3, 4, 5 et 6.",
+      cle: ["60 × 60", "3 600"], phrase: "[Soixante fois soixante] : une rangée par minute, un point par seconde.", aVerifier: "le compte en soixante vient de Babylone" },
+    { dessin: "eau", court: "H₂O", question: "Quelle est la formule chimique de l'eau ?", choix: ["HO₂", "H₂O", "CO₂", "O₂H"], bonne: "H₂O",
+      info: "Une molécule d'eau, c'est deux atomes d'hydrogène accrochés à un atome d'oxygène.",
+      cle: ["H₂O", "Mickey"], phrase: "La molécule a [une tête de Mickey] : un gros O, et deux petites oreilles H." },
+    { dessin: "piano", court: "88 touches", question: "Combien de touches a un piano classique ?", choix: ["66", "76", "88", "96"], bonne: "88",
+      info: "Il en a 52 blanches et 36 noires, sur un peu plus de sept octaves.",
+      cle: ["88", "2 mains"], phrase: "[Deux 8 côte à côte], comme deux mains posées sur le clavier." },
+    { dessin: "europe", court: "12 étoiles", question: "Combien d'étoiles compte le drapeau européen ?", choix: ["12", "15", "25", "27"], bonne: "12",
+      info: "Leur nombre ne suit pas les pays membres : douze est un symbole d'unité, et il n'a jamais changé.",
+      cle: ["12", "une horloge"], phrase: "Douze étoiles en cercle, [placées comme les heures d'une horloge]." },
+    { dessin: "ottawa", court: "Ottawa", question: "Quelle est la capitale du Canada ?", choix: ["Toronto", "Montréal", "Ottawa", "Vancouver"], bonne: "Ottawa",
+      info: "En 1857, la reine Victoria l'a choisie entre Toronto, l'anglophone, et Montréal, la francophone.",
+      cle: ["comme", "Canberra"], phrase: "[Même truc que Canberra] : la capitale est le compromis, jamais la ville la plus connue.", aVerifier: "choisie par la reine Victoria en 1857" },
+    { dessin: "lune1969", court: "1969", question: "En quelle année a-t-on marché sur la Lune pour la première fois ?", choix: ["1961", "1965", "1969", "1972"], bonne: "1969",
+      info: "En juillet 1969, la mission Apollo 11 pose Neil Armstrong et Buzz Aldrin sur la Lune.",
+      cle: ["69", "culbute"], phrase: "Dans [69, le 6 et le 9 font la culbute], comme un corps en apesanteur." },
+    { dessin: "femur", court: "Fémur", question: "Quel est l'os le plus long du corps humain ?", choix: ["L'humérus", "Le tibia", "Le fémur", "La colonne vertébrale"], bonne: "Le fémur",
+      info: "Il mesure environ un quart de la taille d'une personne : près de 45 cm pour 1,80 m. La colonne, elle, n'est pas un os mais une pile de vertèbres.",
+      cle: ["taille ÷ 4", "fémur"], phrase: "[Un quart de ta taille] : le fémur va de la hanche au genou.", aVerifier: "un quart de la taille, près de 45 cm pour 1,80 m" },
+    { dessin: "mercure", court: "Mercure", question: "Quel métal est liquide à température ambiante ?", choix: ["Le plomb", "Le mercure", "L'aluminium", "L'étain"], bonne: "Le mercure",
+      info: "Il ne gèle qu'à −39 °C, et on l'a longtemps mis dans les thermomètres.",
+      cle: ["Hg", "eau d'argent"], phrase: "Son symbole Hg vient du latin [hydrargyrum, « l'eau d'argent »]." },
+    { dessin: "rugby", court: "Rugby à XV", question: "Combien de joueurs compte une équipe de rugby à XV sur le terrain ?", choix: ["11", "13", "15", "16"], bonne: "15",
+      info: "Huit avants poussent en mêlée, sept arrières courent derrière.",
+      cle: ["XV", "15"], phrase: "Le piège n'en est pas un : [le nombre est dans le nom], en chiffres romains." },
+    { dessin: "saturne", court: "Saturne", question: "Quelle planète est célèbre pour ses anneaux ?", choix: ["Jupiter", "Saturne", "Uranus", "Neptune"], bonne: "Saturne",
+      info: "Faits de glace et de roche, ses anneaux sont immenses mais souvent épais de quelques dizaines de mètres seulement.",
+      cle: ["Saturne", "flotte"], phrase: "Elle est [si légère qu'elle flotterait] dans une baignoire assez grande." },
+    { dessin: "groenland", court: "Groenland", question: "Quelle est la plus grande île du monde ?", choix: ["L'Australie", "Madagascar", "Le Groenland", "Bornéo"], bonne: "Le Groenland",
+      info: "Le Groenland fait plus de 2 millions de km², quatre fois la France.",
+      cle: ["Australie", "continent"], phrase: "Le piège : [l'Australie est un continent], donc pas une île." },
+    { dessin: "de", court: "Dé : 5", question: "Sur un dé, quelle face est opposée au 2 ?", choix: ["1", "4", "5", "6"], bonne: "5",
+      info: "Le 1 et le 6, le 2 et le 5, le 3 et le 4 se tournent toujours le dos.",
+      cle: ["2 + 5", "7"], phrase: "Deux faces opposées font [toujours 7]." },
+    { dessin: "azote", court: "Azote", question: "Quel gaz trouve-t-on le plus dans l'air que l'on respire ?", choix: ["L'oxygène", "L'azote", "Le dioxyde de carbone", "L'argon"], bonne: "L'azote",
+      info: "L'air contient 78 % d'azote, et seulement 21 % d'oxygène.",
+      cle: ["4 sur 5", "azote"], phrase: "Presque [4 bouffées d'air sur 5] sont de l'azote." },
+    { dessin: "bresil", court: "Portugais", question: "Quelle langue parle-t-on au Brésil ?", choix: ["L'espagnol", "Le portugais", "Le brésilien", "Le français"], bonne: "Le portugais",
+      info: "C'est le seul pays d'Amérique du Sud dont la langue officielle est le portugais.",
+      cle: ["1494", "Tordesillas"], phrase: "En 1494, [le traité de Tordesillas] coupe le monde en deux : l'est au Portugal, et le Brésil tombe de ce côté." },
+    { dessin: "girafe", court: "7 vertèbres", question: "Combien de vertèbres a le cou d'une girafe ?", choix: ["7", "14", "21", "40"], bonne: "7",
+      info: "Autant que le nôtre : chacune des siennes peut mesurer plus de 25 cm.",
+      cle: ["7", "comme nous"], phrase: "Girafe ou humain, [presque tous les mammifères ont 7 vertèbres au cou].", aVerifier: "chaque vertèbre du cou peut dépasser 25 cm" },
+    { dessin: "million", court: "6 zéros", question: "Combien de zéros compte un million ?", choix: ["5", "6", "7", "9"], bonne: "6",
+      info: "Un milliard en a neuf : on ajoute trois zéros à chaque fois.",
+      cle: ["000 000", "6"], phrase: "[Deux paquets de trois zéros] : mille, puis mille fois mille." },
+    { dessin: "proche", court: "Le Soleil", question: "Quelle est l'étoile la plus proche de la Terre ?", choix: ["Proxima du Centaure", "Sirius", "Le Soleil", "L'étoile polaire"], bonne: "Le Soleil",
+      info: "Juste après lui vient Proxima du Centaure, à 4,2 années-lumière.",
+      cle: ["Soleil", "étoile"], phrase: "Le piège : [le Soleil est une étoile], et de loin la plus proche." },
+    { dessin: "chauve", court: "Chauve-souris", question: "Quel est le seul mammifère capable de vraiment voler ?", choix: ["L'écureuil volant", "La chauve-souris", "Le colugo", "Le pangolin"], bonne: "La chauve-souris",
+      info: "L'écureuil volant et le colugo ne font que planer : la chauve-souris, elle, bat des ailes.",
+      cle: ["souris", "ailée"], phrase: "Son nom le dit : [une souris avec des ailes], donc un mammifère." },
+    { dessin: "mariannes", court: "11 km", question: "Quelle est la profondeur maximale des océans, environ ?", choix: ["4 km", "7 km", "11 km", "20 km"], bonne: "11 km",
+      info: "Le point le plus profond est la fosse des Mariannes, dans le Pacifique.",
+      cle: ["Everest", "noyé"], phrase: "On [y noierait l'Everest] : son sommet serait encore à 2 km sous l'eau." },
+  ];
+
+  return { nom: "lot-01", DESSINS: D, VIES: V, VIES_TEXTE: VT, QUESTIONS };
+})());
+;
+/* Lot 02 — le vivant et la matière (27 octobre 2026). */
+LOTS.push((() => {
+  const { dist, borne, poly, rect, boite, aplat, forme, sphere, anneau, etoile, bords, nuage, barre, proche, tourne, vies, dansPoly, distBord } = Pinceaux;
+  const D = {}, V = {}, VT = {};
+
+  /* Le cœur : quatre cavités */
+  const dansCoeur = (x, y) => { const nx = (x - 180) / 78, ny = -(y - 112) / 78; return (nx * nx + ny * ny - 1) ** 3 - nx * nx * ny ** 3 <= 0; };
+  D.coeur = (P) => {
+    P.semer(dansCoeur, [90, 20, 270, 200], { d: 2.4, r: 0.55, c: "pale", proba: () => 0.35 });
+    [[(x, y) => x < 177 && y < 98, "bleu"], [(x, y) => x > 183 && y < 98, "rouge"], [(x, y) => x < 177 && y > 104, "bleu"], [(x, y) => x > 183 && y > 104, "rouge"]].forEach(([q, c]) => {
+      P.etape("goutte");
+      forme(P, (x, y) => dansCoeur(x, y) && q(x, y), [90, 20, 270, 200], c, { d: 1.6, fond: 0.32, t: () => P.rng() * 0.2 });
+    });
+    P.etape("carillon");
+    P.texte(180, 222, "2 oreillettes + 2 ventricules", { c: "encre", police: "sans", gras: true, taille: 14 });
+  };
+  V.coeur = (p, i, t) => { const s = 0.04 * Math.max(0, Math.sin(t * 7.2)) ** 6; return [(p.x - 180) * s, (p.y - 112) * s, 1, 1]; };
+
+  /* Le guépard : 110 contre 44 */
+  D.guepard = (P) => {
+    P.ligne(40, 40, 40, 200, { pas: 3.4, r: 0.6, c: "gris" });
+    const k = 2.6;
+    P.etape("souffle");
+    P.semer(() => true, [41, 70, 40 + 44 * k, 96], { d: 1.6, r: 0.7, c: "gris", t: (x) => (0.5 * (x - 40)) / (44 * k) });
+    P.texte(46 + 44 * k, 83, "Usain Bolt : 44", { aligne: "left", c: "gris", police: "sans", gras: true, taille: 14 });
+    P.etape("carillon");
+    P.semer(() => true, [41, 138, 40 + 110 * k, 164], { d: 1.5, r: (x) => 0.55 + 0.4 * ((x - 40) / (110 * k)), c: (x) => (P.rng() < 0.18 ? "encre" : "orange"), t: (x) => (0.6 * (x - 40)) / (110 * k) });
+    P.texte(40 + 55 * k, 186, "guépard : 110 km/h", { c: "orange", police: "sans", gras: true, taille: 16 });
+  };
+  V.guepard = vies.selon([(p) => p.c === "orange" || p.c === "encre", vies.vague({ v: 160, ampl: 0.8, large: 60 })], [(p) => p.c === "gris" && p.x > 42, vies.vague({ v: 60, ampl: 0.5 })]);
+
+  /* Le séquoia : plus haut que la statue de la Liberté */
+  D.sequoia = (P) => {
+    P.ligne(20, 220, 340, 220, { pas: 3.4, r: 0.6, c: "pale" });
+    P.etape("souffle");
+    P.semer((x, y) => Math.abs(x - 110) < 6 - (220 - y) * 0.015 && y > 20, [100, 20, 120, 220], { d: 1.3, r: 0.7, c: "encre", t: (x, y) => (0.5 * (220 - y)) / 200 });
+    P.semer((x, y) => y > 22 && y < 150 && Math.abs(x - 110) < 6 + (y - 22) * 0.17, [80, 22, 140, 150], { d: 1.6, r: (x, y) => 0.55 + 0.35 * borne((x - 96) / 30), c: (x) => (P.rng() < 0.25 ? "encre" : "vert"), proba: (x, y) => 0.25 + 0.75 * borne((x - 100) / 30), t: (x, y) => 0.3 + (0.5 * (150 - y)) / 128 });
+    P.etape("goutte");
+    const o = { pas: 2.6, r: 0.75, c: "gris" };
+    P.trace(rect(234, 160, 270, 220), { ferme: true, ...o });
+    P.trace([[244, 160], [246, 98], [252, 86], [258, 98], [260, 160]], o);
+    P.ligne(258, 98, 266, 62, o);
+    P.point(267, 59, 2, "jaune");
+    P.texte(252, 232, "Liberté : 93 m", { c: "gris", police: "sans", taille: 12 });
+    P.etape("carillon");
+    P.texte(126, 22, "116 m", { aligne: "left", c: "vert", police: "sans", gras: true, taille: 17 });
+  };
+  V.sequoia = vies.balance(110, 220, { filtre: (p) => p.x < 150 && p.y < 219, ampl: 0.018, v: 0.9 });
+
+  /* L'abeille : deux gros yeux, trois petits */
+  const OCELLES = [[164, 74], [180, 66], [196, 74]];
+  D.abeille = (P) => {
+    P.trace([[168, 62], [150, 30], [132, 22]], { pas: 2.4, r: 0.7, c: "encre" });
+    P.trace([[192, 62], [210, 30], [228, 22]], { pas: 2.4, r: 0.7, c: "encre" });
+    P.etape("souffle");
+    forme(P, (x, y) => ((x - 180) / 66) ** 2 + ((y - 134) / 74) ** 2 < 1, [114, 60, 246, 208], "orange", { d: 1.8, fond: 0.25 });
+    [[134, 124], [226, 124]].forEach(([x, y]) => {
+      P.etape("goutte");
+      P.semer((px, py) => ((px - x) / 26) ** 2 + ((py - y) / 44) ** 2 < 1, [x - 26, y - 44, x + 26, y + 44], { d: 1.5, r: (px, py) => 0.5 + 0.45 * borne(dist(px, py, x - 8, y - 14) / 40), c: "encre", proba: (px, py) => 0.3 + 0.7 * borne(dist(px, py, x - 8, y - 14) / 38) });
+    });
+    OCELLES.forEach(([x, y], k) => { P.etape(k === 2 ? "carillon" : "tic"); P.bille(x, y, 5, "encre", 0); });
+    P.texte(180, 228, "2 + 3", { police: "titre", taille: 26, c: "rose" });
+  };
+  V.abeille = vies.selon([(p) => p.y < 64 && Math.abs(p.x - 180) > 10, (p, i, t) => [...tourne(p, p.x < 180 ? 168 : 192, 62, (p.x < 180 ? 1 : -1) * 0.1 * Math.sin(t * 3)), 1, 1]], [(p) => p.y < 82 && Math.abs(p.x - 180) < 22, vies.tour(OCELLES, { v: 2.5, ampl: 1.6 })]);
+
+  /* L'autruche : l'œil plus gros que le cerveau */
+  D.autruche = (P) => {
+    P.etape("souffle");
+    sphere(P, 120, 116, 52, "gris", "encre");
+    P.disque(132, 112, 18, { d: 1.2, r: 0.8, c: "encre" });
+    P.point(124, 104, 3, "pale");
+    P.texte(120, 194, "œil", { c: "encre", police: "sans", gras: true, taille: 16 });
+    P.etape("carillon");
+    const cerveau = (x, y) => ((x - 262) / 36) ** 2 + ((y - 118) / 26) ** 2 < 1;
+    forme(P, cerveau, [224, 90, 300, 146], "rose", { d: 1.3, fond: 0.2 });
+    for (let k = 0; k < 4; k++) P.trace([[236 + k * 14, 100], [242 + k * 14, 112], [236 + k * 14, 126], [242 + k * 14, 136]], { pas: 2, r: 0.55, c: "rose" });
+    P.texte(262, 168, "cerveau", { c: "rose", police: "sans", gras: true, taille: 16 });
+  };
+  V.autruche = vies.selon([(p) => p.x < 180, (p, i, t) => { const s = Math.max(0, Math.sin(t * 0.8)) ** 40; return [0, (116 - p.y) * s * 0.92, 1, 1]; }], [() => true, vies.respire(262, 118, { ampl: 0.03, v: 2 })]);
+
+  /* La lumière : sept fois et demie le tour de la Terre */
+  D.lumiere = (P) => {
+    P.etape("souffle");
+    sphere(P, 180, 120, 26, "bleu", "indigo");
+    for (let k = 0; k < 8; k++) {
+      const R = 38 + k * 9.5, fin = k === 7 ? Math.PI : 2 * Math.PI;
+      P.etape(k === 7 ? "carillon" : "tic");
+      const n = Math.round((R * fin) / 3.2);
+      for (let j = 0; j <= n; j++) { const a = -Math.PI / 2 + (fin * j) / n; P.point(180 + R * Math.cos(a), 120 + R * Math.sin(a), 0.85, "jaune", (0.25 * j) / n); }
+    }
+    P.texte(300, 222, "7,5 tours en 1 s", { c: "encre", police: "sans", gras: true, taille: 14 });
+  };
+  V.lumiere = vies.lueur(180, 120, { filtre: (p) => p.c === "jaune", v: 1.1, ampl: 1.2 });
+
+  /* Le fer : Fe, de ferrum */
+  D.fer = (P) => {
+    const U = (x, y) => { const d = dist(x, y, 180, 70); return (y <= 70 && d < 56 && d > 30) || (y > 70 && y < 118 && ((x > 124 && x < 150) || (x > 210 && x < 236))); };
+    P.etape("souffle");
+    forme(P, U, [122, 12, 238, 118], "rouge", { d: 1.6, fond: 0.3, c: (x, y) => (y > 104 ? "gris" : "rouge") });
+    for (let k = 0; k < 5; k++) {
+      P.etape(k === 4 ? "carillon" : "tic");
+      const rx = 30 + k * 9, ry = 16 + k * 10;
+      for (let a = 0.15; a < Math.PI - 0.15; a += 0.09) P.point(180 - rx * Math.cos(a), 120 + ry * Math.sin(a), 0.9, "encre", (0.2 * a) / Math.PI);
+    }
+    P.texte(180, 218, "Fe", { police: "titre", taille: 40, c: "encre" });
+  };
+  V.fer = vies.lueur(180, 120, { filtre: (p) => p.y > 120 && p.c === "encre", v: 0.6, ampl: 0.9 });
+
+  /* Le sel : Na et Cl, rangés en cube */
+  const RESEAU = [];
+  for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) RESEAU.push([70 + i * 36, 50 + j * 36, (i + j) % 2]);
+  D.sel = (P) => {
+    for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) P.point(70 + i * 36 + 14, 50 + j * 36 - 11, 3, "pale");
+    for (let j = 0; j < 4; j++) {
+      P.etape(j === 3 ? "carillon" : "goutte");
+      for (let i = 0; i < 6; i++) { const [x, y, na] = RESEAU[j * 6 + i]; P.bille(x, y, na ? 6 : 10, na ? "violet" : "vert", i * 0.03); if (i < 5) P.ligne(x + (na ? 8 : 12), y, x + 36 - (na ? 12 : 8), y, { pas: 3, r: 0.5, c: "gris" }); }
+    }
+    P.texte(180, 210, "NaCl", { police: "titre", taille: 34, c: "encre" });
+  };
+  V.sel = (p, i, t) => { if (p.y > 180) return [0, 0, 1, 1]; const k = proche(p.x, p.y, RESEAU); return [0.9 * Math.sin(t * 5 + k * 1.7), 0.9 * Math.cos(t * 4.3 + k * 2.3), 1, 1]; };
+
+  /* Le diamant : le même carbone que le crayon */
+  const GEMME = [[60, 86], [86, 62], [134, 62], [160, 86], [110, 164]];
+  D.diamant = (P) => {
+    P.etape("souffle");
+    aplat(P, GEMME, "bleu", { fond: 0.12, bord: 3, d: 1.5 });
+    [[[60, 86], [160, 86]], [[86, 62], [98, 86]], [[134, 62], [122, 86]], [[98, 86], [110, 164]], [[122, 86], [110, 164]]].forEach(([A, B]) => P.ligne(A[0], A[1], B[0], B[1], { pas: 2.6, r: 0.6, c: "bleu", t0: 0.2, t1: 0.4 }));
+    P.etape("goutte");
+    aplat(P, [[226, 80], [300, 80], [300, 150], [226, 150]], "jaune", { fond: 0.2, bord: 3 });
+    aplat(P, [[226, 80], [300, 80], [263, 40]], "orange", { fond: 0.3, bord: 3 });
+    P.disque(263, 48, 7, { d: 1, r: 0.7, c: "encre" });
+    P.etape("carillon");
+    P.texte(193, 112, "=", { police: "titre", taille: 34, c: "gris" });
+    P.texte(180, 206, "carbone", { c: "encre", police: "sans", gras: true, taille: 18 });
+  };
+  V.diamant = vies.selon([(p) => p.x < 170, vies.lueur(110, 100, { v: 0.5, ampl: 1 })]);
+
+  /* Le Soleil : surtout de l'hydrogène */
+  D.hydrogene = (P) => {
+    for (let i = 0; i < 100; i++) {
+      const R = 9.4 * Math.sqrt(i + 0.5), a = i * 2.39996;
+      P.etape(i === 99 ? "carillon" : i < 73 ? "tic" : "goutte");
+      P.bille(118 + R * Math.cos(a), 120 + R * Math.sin(a), 4.3, i < 73 ? "jaune" : i < 98 ? "orange" : "rouge", 0);
+    }
+    P.texte(240, 96, "73 % hydrogène", { aligne: "left", c: "orange", police: "sans", gras: true, taille: 15 });
+    P.texte(240, 144, "25 % hélium", { aligne: "left", c: "encre", police: "sans", gras: true, taille: 15 });
+  };
+  V.hydrogene = vies.selon([(p) => p.x < 225, vies.tourne(118, 120, { v: 0.12 })]);
+
+  /* Les dents de lait : 20, puis 32 */
+  const arcade = (P, cx, n, R, son, c) => {
+    for (let k = 0; k < n; k++) {
+      const haut = k < n / 2, j = haut ? k : k - n / 2, a = Math.PI - 0.25 - ((Math.PI - 0.5) * j) / (n / 2 - 1);
+      P.etape(son);
+      P.bille(cx + R * Math.cos(a), (haut ? 104 : 136) - (haut ? 1 : -1) * R * 0.72 * Math.sin(a), n > 20 ? 4.4 : 5, c, 0);
+    }
+  };
+  D.lait = (P) => {
+    arcade(P, 92, 20, 62, "tic", "rose");
+    P.texte(92, 120, "20", { police: "titre", taille: 28, c: "rose" });
+    arcade(P, 264, 32, 78, "tic", "encre");
+    P.texte(264, 120, "32", { police: "titre", taille: 28, c: "encre" });
+    P.etape("carillon");
+    P.texte(180, 224, "+ 12 molaires", { c: "encre", police: "sans", gras: true, taille: 15 });
+  };
+  V.lait = (p, i, t) => { if (p.y > 200) return [0, 0, 1, 1]; const c = Math.max(0, Math.sin(t * 1.6 + (p.x > 180 ? 1.2 : 0))) ** 12; return [0, (p.y < 120 ? 1 : -1) * 3 * c, 1, 1]; };
+
+  /* Le sang : cinq litres */
+  const BOUTEILLES = [60, 120, 180, 240, 300];
+  D.sang = (P) => {
+    BOUTEILLES.forEach((x) => P.trace([[x - 6, 52], [x - 6, 70], [x - 20, 86], [x - 20, 190], [x + 20, 190], [x + 20, 86], [x + 6, 70], [x + 6, 52]], { pas: 2.8, r: 0.6, c: "gris" }));
+    BOUTEILLES.forEach((x, k) => {
+      P.etape(k === 4 ? "carillon" : "goutte");
+      P.semer((px, py) => py > 96 && py < 188 && Math.abs(px - x) < 17, [x - 18, 96, x + 18, 188], { d: 1.6, r: (px, py) => 0.55 + 0.35 * ((py - 96) / 92), c: "rouge", proba: (px) => 0.4 + 0.6 * borne(Math.abs(px - x) / 17) ** 2, t: (px, py) => (0.4 * (188 - py)) / 92 });
+    });
+    P.texte(180, 220, "≈ 5 litres", { c: "rouge", police: "sans", gras: true, taille: 17 });
+  };
+  V.sang = (p, i, t) => (p.c === "rouge" && p.y < 108 ? [0, 1.2 * Math.sin(t * 2.2 + p.x * 0.15), 1, 1] : [0, 0, 1, 1]);
+
+  /* Le crabe : huit pattes et deux pinces */
+  D.crabe = (P) => {
+    P.etape("souffle");
+    sphere(P, 180, 128, 46, "orange", "rouge");
+    P.ligne(166, 86, 160, 66, { pas: 2, r: 0.7, c: "encre" }); P.ligne(194, 86, 200, 66, { pas: 2, r: 0.7, c: "encre" });
+    P.point(160, 64, 2.6, "encre"); P.point(200, 64, 2.6, "encre");
+    for (let k = 0; k < 4; k++) [-1, 1].forEach((s) => {
+      P.etape("tic");
+      P.trace([[180 + s * 40, 130 + k * 9], [180 + s * (78 + k * 4), 112 + k * 16], [180 + s * (96 + k * 6), 150 + k * 18]], { pas: 2.4, r: 0.85, c: "rouge", t0: 0, t1: 0.15 });
+    });
+    [-1, 1].forEach((s) => {
+      P.etape("goutte");
+      P.trace([[180 + s * 34, 98], [180 + s * 64, 70], [180 + s * 80, 46]], { pas: 2.4, r: 1, c: "rouge", t0: 0, t1: 0.15 });
+      P.disque(180 + s * 86, 38, 12, { d: 1.4, r: 0.75, c: "rouge", proba: (x, y) => (dist(x, y, 180 + s * 92, 30) < 7 ? 0 : 1) });
+    });
+    P.etape("carillon");
+    P.texte(180, 226, "8 + 2", { police: "titre", taille: 28, c: "rose" });
+  };
+  V.crabe = (p, i, t) => (p.y > 210 ? [0, 0, 1, 1] : [4 * Math.sin(t * 1.4) + (Math.abs(p.x - 180) > 60 ? 0.8 * Math.sin(t * 8 + p.y * 0.1) : 0), 0, 1, 1]);
+
+  /* Le dromadaire : une bosse, comme un D couché */
+  const chameau = (P, x0, bosses, c) => {
+    const corps = (x, y) => (x > x0 && x < x0 + 100 && y > 112 && y < 140) || bosses.some((b) => dist(x, y, x0 + b, 114) < 20 && y < 114);
+    forme(P, corps, [x0, 90, x0 + 102, 142], c, { d: 1.4, fond: 0.3 });
+    [x0 + 10, x0 + 28, x0 + 74, x0 + 92].forEach((x) => P.ligne(x, 140, x, 186, { pas: 2.4, r: 0.8, c }));
+    P.trace([[x0 + 100, 120], [x0 + 112, 96], [x0 + 116, 78], [x0 + 128, 78]], { pas: 2.2, r: 1, c });
+  };
+  D.dromadaire = (P) => {
+    P.ligne(20, 188, 340, 188, { pas: 3.4, r: 0.6, c: "pale" });
+    P.etape("souffle");
+    chameau(P, 30, [50], "orange");
+    P.etape("souffle");
+    chameau(P, 196, [34, 70], "gris");
+    P.etape("goutte");
+    P.texte(86, 220, "D", { police: "titre", taille: 38, c: "orange" });
+    P.etape("carillon");
+    P.texte(252, 220, "B", { police: "titre", taille: 38, c: "gris" });
+  };
+  V.dromadaire = vies.selon([(p) => p.y < 187, (p, i, t) => [0, 1.6 * Math.sin(t * 2.4 + (p.x > 180 ? 1.6 : 0)), 1, 1]]);
+
+  /* L'étoile de mer : cinq bras */
+  const BRAS = poly(5, 180, 120, 92, -Math.PI / 2);
+  D.etoiledemer = (P) => {
+    P.etape("souffle");
+    P.disque(180, 120, 24, { d: 1.5, r: 0.75, c: "orange" });
+    BRAS.forEach(([x, y], k) => {
+      P.etape(k === 4 ? "carillon" : "goutte");
+      P.semer((px, py) => { const u = ((px - 180) * (x - 180) + (py - 120) * (y - 120)) / (92 * 92), d = Math.abs((px - 180) * (y - 120) - (py - 120) * (x - 180)) / 92; return u > 0 && u < 1 && d < 20 * (1 - u) + 2; }, [Math.min(180, x) - 22, Math.min(120, y) - 22, Math.max(180, x) + 22, Math.max(120, y) + 22], { d: 1.5, r: 0.7, c: (px, py) => (P.rng() < 0.15 ? "rouge" : "orange"), t: (px, py) => (0.3 * dist(px, py, 180, 120)) / 92 });
+    });
+    for (let k = 0; k < 30; k++) { const a = P.rng() * 2 * Math.PI, r = P.rng() * 60; P.point(180 + r * Math.cos(a), 120 + r * Math.sin(a), 1.5, "jaune", 0.2); }
+  };
+  V.etoiledemer = (p, i, t) => { const k = proche(p.x, p.y, BRAS); return [...tourne(p, 180, 120, 0.05 * Math.sin(t * 1.3 + k * 1.2) * borne(dist(p.x, p.y, 180, 120) / 90)), 1, 1]; };
+
+  /* L'éléphante : vingt-deux mois */
+  D.elephant = (P) => {
+    for (let k = 0; k < 22; k++) {
+      P.etape("tic");
+      const x = 40 + (k % 11) * 28, y = 46 + Math.floor(k / 11) * 34;
+      P.trace(rect(x - 10, y - 12, x + 10, y + 12), { ferme: true, pas: 2.4, r: 0.6, c: "gris" });
+      P.disque(x, y + 2, 6, { d: 1.3, r: 0.7, c: "indigo" });
+    }
+    P.texte(180, 104, "éléphante : 22 mois", { c: "indigo", police: "sans", gras: true, taille: 15 });
+    for (let k = 0; k < 9; k++) {
+      P.etape(k === 8 ? "carillon" : "goutte");
+      const x = 40 + k * 28, y = 150;
+      P.trace(rect(x - 10, y - 12, x + 10, y + 12), { ferme: true, pas: 2.4, r: 0.6, c: "gris" });
+      P.disque(x, y + 2, 6, { d: 1.3, r: 0.7, c: "rose" });
+    }
+    P.texte(40, 186, "humain : 9", { aligne: "left", c: "rose", police: "sans", gras: true, taille: 15 });
+  };
+  V.elephant = (p, i, t) => { if (p.y > 170) return [0, 0, 1, 1]; const k = p.y < 132 ? Math.round((p.x - 40) / 28) + 11 * Math.round((p.y - 46) / 34) : -1; return [0, 0, k === Math.floor(t * 4) % 22 ? 1.7 : 1, 1]; };
+
+  /* Le flamant : rose de ce qu'il mange */
+  D.flamant = (P) => {
+    P.ligne(20, 204, 340, 204, { pas: 3, r: 0.7, c: "bleu" });
+    P.etape("souffle");
+    const corps = (x, y) => ((x - 170) / 46) ** 2 + ((y - 100) / 24) ** 2 < 1;
+    forme(P, corps, [124, 76, 216, 124], "gris", { d: 1.6, fond: 0.2 });
+    P.trace([[208, 92], [226, 70], [222, 40], [206, 30], [196, 40], [204, 52]], { pas: 2.2, r: 1.1, c: "gris" });
+    P.ligne(170, 124, 172, 204, { pas: 2.4, r: 0.9, c: "gris" });
+    P.trace([[168, 150], [150, 164], [168, 172]], { pas: 2.4, r: 0.8, c: "gris" });
+    [[260, 214], [100, 216], [300, 220]].forEach(([x, y]) => {
+      P.etape("goutte");
+      P.trace([[x - 8, y], [x, y - 5], [x + 8, y - 1], [x + 4, y + 4]], { pas: 1.6, r: 0.9, c: "rose" });
+    });
+    P.texte(300, 232, "crevettes", { c: "rose", police: "sans", taille: 12 });
+    P.etape("carillon");
+    P.semer(corps, [124, 76, 216, 124], { d: 1.8, r: 0.8, c: "rose", proba: () => 0.8 });
+    P.trace([[208, 92], [226, 70], [222, 40], [206, 30]], { pas: 3, r: 1, c: "rose" });
+  };
+  V.flamant = vies.balance(172, 204, { filtre: (p) => p.y < 203 && p.x < 240 && p.x > 110, ampl: 0.025, v: 1.1 });
+
+  /* Le colibri : cinquante battements par seconde */
+  D.colibri = (P) => {
+    P.etape("souffle");
+    forme(P, (x, y) => ((x - 180) / 34) ** 2 + ((y - 130) / 16) ** 2 < 1 || dist(x, y, 214, 118) < 11, [144, 104, 228, 148], "vert", { d: 1.3, fond: 0.35 });
+    P.ligne(224, 118, 270, 112, { pas: 2, r: 0.8, c: "encre" });
+    P.trace([[148, 132], [120, 146], [128, 132], [114, 126]], { pas: 2, r: 0.8, c: "vert" });
+    for (let k = 0; k < 6; k++) {
+      P.etape(k === 5 ? "carillon" : "tic");
+      const a = -Math.PI / 2 - 0.9 + k * 0.36;
+      P.trace([[176, 120], [176 + 74 * Math.cos(a), 120 + 74 * Math.sin(a) * 0.9]], { pas: 2.2, r: 0.9 - k * 0.06, c: k === 5 ? "encre" : "pale" });
+    }
+    P.texte(180, 212, "≈ 50 battements par seconde", { c: "encre", police: "sans", gras: true, taille: 14 });
+  };
+  V.colibri = (p, i, t) => (p.y < 120 ? [...tourne(p, 176, 120, 0.25 * Math.sin(t * 22)), 1, 1] : [0, 1.2 * Math.sin(t * 3), 1, 1]);
+
+  /* La tortue géante : plus de 150 ans */
+  D.tortue = (P) => {
+    P.etape("souffle");
+    const carapace = (x, y) => y < 96 && ((x - 120) / 70) ** 2 + ((y - 96) / 52) ** 2 < 1;
+    forme(P, carapace, [50, 44, 190, 96], "vert", { d: 1.6, fond: 0.25 });
+    for (const [x, y] of [[96, 74], [124, 66], [150, 76], [110, 88], [138, 88]]) P.trace(poly(6, x, y, 9), { ferme: true, pas: 2, r: 0.55, c: "encre" });
+    forme(P, (x, y) => dist(x, y, 196, 88) < 12, [184, 76, 208, 100], "gris", { d: 1.2 });
+    [70, 98, 140, 168].forEach((x) => P.ligne(x, 96, x - 4, 110, { pas: 2, r: 1, c: "gris" }));
+    P.etape("tic");
+    for (let k = 0; k < 80; k++) P.point(30 + k * 2, 150, 0.9, "rose", k * 0.004);
+    P.texte(30, 166, "humain : 80 ans", { aligne: "left", c: "rose", police: "sans", gras: true, taille: 13 });
+    P.etape("carillon");
+    for (let k = 0; k < 150; k++) P.point(30 + k * 2, 196, 0.9, "vert", k * 0.004);
+    P.texte(330, 214, "tortue : 150 ans", { aligne: "right", c: "vert", police: "sans", gras: true, taille: 13 });
+  };
+  V.tortue = vies.selon([(p) => p.x > 184 && p.y < 102, (p, i, t) => [2 * Math.sin(t * 0.7), 0, 1, 1]], [(p) => p.y > 140 && p.y < 200, vies.vague({ v: 50, ampl: 0.9, large: 30 })]);
+
+  /* L'étrier : le plus petit os, plus petit qu'un grain de riz */
+  D.etrier = (P) => {
+    for (let k = 0; k < 3; k++) P.trace(Array.from({ length: 12 }, (_, j) => { const a = -0.7 + (1.4 * j) / 11; return [40 + (12 + k * 10) * Math.cos(a), 110 + (12 + k * 10) * Math.sin(a)]; }), { pas: 2.6, r: 0.55, c: "pale" });
+    P.etape("souffle");
+    forme(P, (x, y) => { const d = dist(x, y, 130, 112); return (y < 112 && d < 34 && d > 25) || (y >= 110 && y < 120 && x > 92 && x < 168); }, [92, 76, 168, 120], "rose", { d: 1.2, fond: 0.3 });
+    P.texte(130, 144, "étrier : 3 mm", { c: "rose", police: "sans", gras: true, taille: 14 });
+    P.etape("carillon");
+    forme(P, (x, y) => ((x - 272) / 64) ** 2 + ((y - 112) / 26) ** 2 < 1, [206, 84, 338, 140], "pale", { d: 1.5, fond: 0.4, c: (x, y) => (P.rng() < 0.3 ? "gris" : "pale") });
+    P.texte(272, 160, "grain de riz : 7 mm", { c: "gris", police: "sans", taille: 13 });
+  };
+  V.etrier = vies.selon([(p) => p.c === "pale" && p.x < 80, vies.vague({ v: 30, ampl: 1.2, long: 80, large: 40 })], [(p) => p.c === "rose", (p, i, t) => [0.7 * Math.sin(t * 16), 0, 1, 1]]);
+
+  /* Le pouls : soixante-dix par minute */
+  D.pouls = (P) => {
+    P.ligne(20, 140, 340, 140, { pas: 3, r: 0.6, c: "pale" });
+    for (let k = 0; k < 7; k++) {
+      const x = 40 + k * 44;
+      P.etape(k === 6 ? "carillon" : "goutte");
+      P.trace([[x - 14, 140], [x - 6, 132], [x - 2, 140], [x + 2, 70], [x + 7, 160], [x + 11, 140], [x + 22, 128], [x + 30, 140]], { pas: 1.8, r: 1, c: "rouge", t0: 0, t1: 0.2 });
+    }
+    P.texte(180, 204, "≈ 70 par minute", { c: "rouge", police: "sans", gras: true, taille: 17 });
+  };
+  V.pouls = vies.vague({ filtre: (p) => p.y < 170, v: 120, ampl: 1, large: 120 });
+
+  /* Les cheveux : un centimètre par mois */
+  D.cheveux = (P) => {
+    P.ligne(30, 160, 330, 160, { pas: 3, r: 0.7, c: "gris" });
+    for (let k = 0; k <= 12; k++) P.ligne(30 + k * 25, 160, 30 + k * 25, k % 6 ? 168 : 174, { pas: 2, r: 0.6, c: "gris" });
+    for (let k = 0; k < 12; k++) {
+      P.etape(k === 11 ? "carillon" : "tic");
+      const x0 = 30 + k * 25;
+      for (let j = 0; j <= 10; j++) { const x = x0 + j * 2.5; P.point(x, 128 + 8 * Math.sin(x * 0.045), 1.1, "encre", j * 0.01); }
+    }
+    P.texte(180, 200, "1 cm par mois, 12 cm par an", { c: "encre", police: "sans", gras: true, taille: 15 });
+  };
+  V.cheveux = (p, i, t) => (p.y < 145 ? [0, 3 * Math.sin(t * 1.4 - p.x * 0.03) * ((p.x - 30) / 300), 1, 1] : [0, 0, 1, 1]);
+
+  /* L'eau du corps : soixante pour cent */
+  const silhouette = (x, y) => dist(x, y, 180, 40) < 18 || (x > 154 && x < 206 && y > 62 && y < 136) || (x > 138 && x < 152 && y > 66 && y < 132) || (x > 208 && x < 222 && y > 66 && y < 132) || (x > 158 && x < 177 && y >= 136 && y < 214) || (x > 183 && x < 202 && y >= 136 && y < 214);
+  const NIVEAU = 214 - 0.6 * (214 - 22);
+  D.eaucorps = (P) => {
+    P.etape("souffle");
+    forme(P, silhouette, [134, 20, 226, 216], "gris", { d: 1.3, fond: 0, e: 2.2 });
+    P.etape("carillon");
+    P.semer((x, y) => silhouette(x, y) && y > NIVEAU, [134, NIVEAU, 226, 216], { d: 1.7, r: 0.75, c: "bleu", proba: () => 0.7, t: (x, y) => (0.6 * (214 - y)) / (214 - NIVEAU) });
+    P.ligne(232, NIVEAU, 252, NIVEAU, { pas: 2, r: 0.8, c: "bleu" });
+    P.texte(258, NIVEAU, "60 %", { aligne: "left", police: "titre", taille: 30, c: "bleu" });
+  };
+  V.eaucorps = (p, i, t) => (p.c === "bleu" && p.y < NIVEAU + 6 ? [0, 1.4 * Math.sin(t * 2.4 + p.x * 0.18), 1, 1] : [0, 0, 1, 1]);
+
+  /* L'argent : meilleur conducteur que le cuivre */
+  D.argent = (P) => {
+    P.ligne(40, 40, 40, 190, { pas: 3.4, r: 0.6, c: "pale" });
+    P.etape("souffle");
+    P.semer(() => true, [41, 132, 40 + 270, 156], { d: 1.5, r: 0.7, c: "orange", t: (x) => (0.6 * (x - 40)) / 270 });
+    P.texte(46, 174, "cuivre : 100", { aligne: "left", c: "orange", police: "sans", gras: true, taille: 14 });
+    P.etape("carillon");
+    P.semer(() => true, [41, 70, 40 + 284, 94], { d: 1.4, r: (x, y) => 0.55 + 0.35 * borne((y - 70) / 24), c: (x, y) => (y < 78 ? "pale" : "gris"), t: (x) => (0.6 * (x - 40)) / 284 });
+    P.texte(46, 112, "argent : 105", { aligne: "left", c: "encre", police: "sans", gras: true, taille: 14 });
+  };
+  V.argent = vies.vague({ filtre: (p) => p.x > 42 && (p.y < 98 || (p.y > 128 && p.y < 160)), v: 140, ampl: 0.8, large: 50 });
+
+  /* L'année-lumière : une distance */
+  D.anneelumiere = (P) => {
+    P.ligne(70, 140, 340, 140, { pas: 4, r: 0.55, c: "pale" });
+    P.etape("souffle");
+    P.disque(42, 140, 24, { d: 1.6, r: (x, y) => 0.95 - (0.35 * dist(x, y, 42, 140)) / 24, c: (x, y) => (P.rng() < dist(x, y, 42, 140) / 24 ? "orange" : "jaune") });
+    for (let k = 0; k < 12; k++) {
+      P.etape(k === 11 ? "carillon" : "tic");
+      const x0 = 74 + k * 22;
+      for (let j = 0; j < 7; j++) P.point(x0 + j * 3, 140, 1.3, "jaune", j * 0.01);
+      if (k % 3 === 2) P.ligne(x0 + 20, 132, x0 + 20, 148, { pas: 2, r: 0.6, c: "gris" });
+    }
+    P.texte(206, 106, "1 an de trajet", { c: "encre", police: "sans", gras: true, taille: 15 });
+    P.texte(206, 176, "≈ 9 500 milliards de km", { c: "orange", police: "sans", gras: true, taille: 15 });
+  };
+  V.anneelumiere = vies.vague({ filtre: (p) => p.c === "jaune" && p.x > 70, v: 110, ampl: 1.6, large: 40 });
+
+  const QUESTIONS = [
+    { dessin: "coeur", court: "4 cavités", question: "Combien de cavités compte le cœur humain ?", choix: ["2", "3", "4", "6"], bonne: "4",
+      info: "Deux oreillettes reçoivent le sang, deux ventricules le renvoient : à droite vers les poumons, à gauche vers le corps.",
+      cle: ["2 × 2", "4"], phrase: "[Deux étages et deux côtés] : en haut on reçoit, en bas on pousse." },
+    { dessin: "guepard", court: "Guépard", question: "Quel est l'animal terrestre le plus rapide ?", choix: ["Le lion", "Le guépard", "L'antilope", "Le lévrier"], bonne: "Le guépard",
+      info: "Il pointe à environ 110 km/h, mais ne tient ce sprint qu'une trentaine de secondes.",
+      cle: ["110 km/h"], phrase: "Le guépard est [un sprinteur, pas un marathonien] : il s'épuise en moins d'une minute.", aVerifier: "110 km/h ; sprint d'une trentaine de secondes" },
+    { dessin: "sequoia", court: "Séquoia", question: "Quel arbre détient le record de hauteur ?", choix: ["Le baobab", "Le séquoia", "L'eucalyptus", "Le chêne"], bonne: "Le séquoia",
+      info: "Le plus haut connu, surnommé Hyperion, mesure environ 116 m, en Californie.",
+      cle: ["116 m"], phrase: "Il dépasse [la statue de la Liberté, socle compris], qui fait 93 m.", aVerifier: "Hyperion ≈ 116 m ; la statue avec son socle ≈ 93 m" },
+    { dessin: "abeille", court: "5 yeux", question: "Combien d'yeux a une abeille ?", choix: ["2", "4", "5", "8"], bonne: "5",
+      info: "Deux gros yeux à facettes sur les côtés, et trois petits yeux simples sur le dessus de la tête.",
+      cle: ["2 + 3", "5"], phrase: "[Deux gros et trois petits] : les petits, sur le front, guettent la lumière." },
+    { dessin: "autruche", court: "Autruche", question: "Quel est le plus grand oiseau du monde ?", choix: ["Le condor", "L'autruche", "L'émeu", "L'albatros"], bonne: "L'autruche",
+      info: "Elle peut dépasser 2,5 m et 100 kg, et court à 70 km/h sans pouvoir voler.",
+      cle: ["œil", "> cerveau"], phrase: "Son [œil est plus gros que son cerveau] : environ 5 cm de large.", aVerifier: "œil ≈ 5 cm, plus gros que son cerveau" },
+    { dessin: "lumiere", court: "300 000 km/s", question: "Quelle distance la lumière parcourt-elle en une seconde ?", choix: ["3 000 km", "30 000 km", "300 000 km", "3 millions de km"], bonne: "300 000 km",
+      info: "C'est la limite de vitesse de l'Univers : rien ne va plus vite qu'elle.",
+      cle: ["300 000", "km/s"], phrase: "En une seconde, elle ferait [sept fois et demie le tour de la Terre]." },
+    { dessin: "fer", court: "Fe", question: "Quel est le symbole chimique du fer ?", choix: ["Fr", "Fe", "F", "Ir"], bonne: "Fe",
+      info: "Il vient du latin ferrum. Le noyau de la Terre est fait surtout de fer.",
+      cle: ["FE", "FErrum"], phrase: "Le latin [FErrum] a donné fer, ferraille et ferroviaire." },
+    { dessin: "sel", court: "Na", question: "Quel est le symbole chimique du sodium ?", choix: ["So", "Sd", "Na", "S"], bonne: "Na",
+      info: "Il vient de son nom latin, natrium. Uni au chlore, il fait le sel de table.",
+      cle: ["NA", "NAtrium"], phrase: "Na comme [NAtrium] : le sel de cuisine, c'est NaCl." },
+    { dessin: "diamant", court: "Carbone", question: "De quoi est fait un diamant ?", choix: ["De quartz", "De carbone", "De verre", "De sel"], bonne: "De carbone",
+      info: "Ses atomes de carbone sont serrés en un réseau très rigide : c'est le minéral naturel le plus dur.",
+      cle: ["diamant", "= crayon"], phrase: "Diamant et mine de crayon : [le même carbone], rangé autrement." },
+    { dessin: "hydrogene", court: "Hydrogène", question: "De quel gaz le Soleil est-il surtout fait ?", choix: ["D'oxygène", "D'hydrogène", "De méthane", "D'azote"], bonne: "D'hydrogène",
+      info: "En son cœur, l'hydrogène fusionne en hélium : c'est ce qui le fait briller.",
+      cle: ["H", "carburant"], phrase: "L'hydrogène, [le premier élément du tableau], est le carburant des étoiles.", aVerifier: "≈ 73 % d'hydrogène et 25 % d'hélium, en masse" },
+    { dessin: "lait", court: "20 dents", question: "Combien de dents de lait a un enfant ?", choix: ["16", "20", "24", "32"], bonne: "20",
+      info: "Elles tombent à partir de 6 ans environ, et l'adulte finira avec 32 dents.",
+      cle: ["20 + 12", "32"], phrase: "Les douze en plus, [les grosses molaires du fond], poussent sans dent de lait avant elles." },
+    { dessin: "sang", court: "5 litres", question: "Combien de litres de sang a un adulte, environ ?", choix: ["1 litre", "5 litres", "10 litres", "20 litres"], bonne: "5 litres",
+      info: "Au repos, le cœur fait passer tout ce sang dans le corps en une minute environ.",
+      cle: ["5 L", "1 minute"], phrase: "Le cœur pompe [environ 5 litres par minute] : tout le sang, chaque minute." },
+    { dessin: "crabe", court: "10 pattes", question: "Combien de pattes a un crabe ?", choix: ["6", "8", "10", "12"], bonne: "10",
+      info: "Huit pattes pour marcher de côté, et deux pinces, qui sont aussi des pattes.",
+      cle: ["DÉCA", "10"], phrase: "Le crabe est un [DÉCApode] : DÉCA veut dire dix, comme dans décade." },
+    { dessin: "dromadaire", court: "1 bosse", question: "Combien de bosses a un dromadaire ?", choix: ["Une", "Deux", "Trois", "Aucune"], bonne: "Une",
+      info: "Le chameau de Bactriane, lui, en a deux. Et ces bosses stockent de la graisse, pas de l'eau.",
+      cle: ["D", "1 bosse"], phrase: "Couche les lettres : [le D a une bosse, le B en a deux], pour Dromadaire et Bactriane." },
+    { dessin: "etoiledemer", court: "5 bras", question: "Combien de bras a une étoile de mer, le plus souvent ?", choix: ["4", "5", "6", "8"], bonne: "5",
+      info: "Si elle en perd un, il repousse, et chez certaines espèces un bras seul refait une étoile entière.",
+      cle: ["5", "une main"], phrase: "Comme [les cinq doigts d'une main] : la plupart en ont cinq, certaines bien plus." },
+    { dessin: "elephant", court: "22 mois", question: "Combien de temps dure la grossesse d'une éléphante ?", choix: ["9 mois", "12 mois", "22 mois", "36 mois"], bonne: "22 mois",
+      info: "C'est la plus longue des mammifères terrestres, et l'éléphanteau pèse déjà une centaine de kilos.",
+      cle: ["22 mois", "≈ 2 ans"], phrase: "Une éléphante attend [presque deux ans] : le temps de deux grossesses humaines et demie." },
+    { dessin: "flamant", court: "Flamant rose", question: "Qu'est-ce qui rend les flamants roses ?", choix: ["Leur sang", "Leur nourriture", "Le soleil", "Leurs gènes"], bonne: "Leur nourriture",
+      info: "Les petites crevettes et les algues qu'ils mangent contiennent des pigments roses. À la naissance, un flamant est gris.",
+      cle: ["rose", "crevettes"], phrase: "Ils sont [ce qu'ils mangent] : sans crevettes, ils pâlissent." },
+    { dessin: "colibri", court: "Colibri", question: "Combien de fois par seconde un colibri bat-il des ailes, environ ?", choix: ["2", "10", "50", "500"], bonne: "50",
+      info: "Certains dépassent 80 battements par seconde, assez pour faire du surplace et même reculer.",
+      cle: ["50", "par seconde"], phrase: "Ses ailes vont si vite [qu'on les entend bourdonner] : en anglais, c'est le hummingbird.", aVerifier: "≈ 50 battements par seconde selon les espèces" },
+    { dessin: "tortue", court: "Tortue", question: "Lequel de ces animaux vit le plus longtemps ?", choix: ["L'éléphant", "Le perroquet", "La tortue géante", "Le cheval"], bonne: "La tortue géante",
+      info: "Une tortue géante peut dépasser 150 ans. Le perroquet, souvent cité, atteint plutôt 80 ans.",
+      cle: ["150 ans"], phrase: "[Lente à tout, même à vieillir] : la tortue géante passe les 150 ans.", aVerifier: "tortue géante > 150 ans ; grands perroquets ≈ 80 ans" },
+    { dessin: "etrier", court: "Étrier", question: "Quel est le plus petit os du corps humain ?", choix: ["L'étrier", "La phalange de l'orteil", "Le coccyx", "La rotule"], bonne: "L'étrier",
+      info: "Il se trouve dans l'oreille, mesure environ 3 mm, et transmet les sons à l'oreille interne.",
+      cle: ["étrier", "3 mm"], phrase: "Il a [la forme d'un étrier de cavalier], d'où son nom." },
+    { dessin: "pouls", court: "70 / min", question: "Au repos, combien de fois par minute bat le cœur d'un adulte, environ ?", choix: ["20", "70", "150", "300"], bonne: "70",
+      info: "Chez une personne au repos, on compte en général entre 60 et 100 battements par minute.",
+      cle: ["≈ 1", "par seconde"], phrase: "Un peu plus vite que [la trotteuse d'une horloge] : à peu près un battement par seconde." },
+    { dessin: "cheveux", court: "1 cm / mois", question: "De combien poussent les cheveux en un mois, environ ?", choix: ["1 mm", "1 cm", "5 cm", "10 cm"], bonne: "1 cm",
+      info: "Ça fait une douzaine de centimètres par an : la longueur d'une règle d'écolier en deux ans et demi.",
+      cle: ["1 cm", "par mois"], phrase: "[Un centimètre par mois] : à peu près la largeur d'un ongle." },
+    { dessin: "eaucorps", court: "60 % d'eau", question: "Quelle part du corps d'un adulte est faite d'eau, environ ?", choix: ["10 %", "30 %", "60 %", "90 %"], bonne: "60 %",
+      info: "Un bébé en contient encore plus, près de 75 %.",
+      cle: ["60 %", "3 sur 5"], phrase: "Plus de la moitié de ton poids est de l'eau : [trois cinquièmes], environ." },
+    { dessin: "argent", court: "L'argent", question: "Quel métal conduit le mieux l'électricité ?", choix: ["Le cuivre", "L'or", "L'argent", "L'aluminium"], bonne: "L'argent",
+      info: "Le cuivre arrive juste derrière, et c'est lui qu'on met dans les fils : il coûte bien moins cher.",
+      cle: ["Ag", "n° 1"], phrase: "L'argent gagne d'un cheveu, mais [le cuivre gagne au prix] : d'où les fils orange.", aVerifier: "conductivité : argent ≈ 105 % du cuivre" },
+    { dessin: "anneelumiere", court: "Année-lumière", question: "Qu'est-ce qu'une année-lumière ?", choix: ["Une durée", "Une distance", "Une vitesse", "Une luminosité"], bonne: "Une distance",
+      info: "C'est le chemin que parcourt la lumière en un an : environ 9 500 milliards de kilomètres.",
+      cle: ["distance"], phrase: "Le piège est dans le nom : [une année-lumière se mesure en kilomètres]." },
+  ];
+  return { nom: "lot-02", DESSINS: D, VIES: V, VIES_TEXTE: VT, QUESTIONS };
+})());
+;
+/* Lot 03 — la Terre, l'histoire, le quotidien (27 octobre 2026). */
+LOTS.push((() => {
+  const { dist, borne, poly, rect, boite, aplat, forme, sphere, anneau, etoile, bords, nuage, barre, proche, tourne, vies, dansPoly, distBord } = Pinceaux;
+  const D = {}, V = {}, VT = {};
+  const derive = (couleur, sens = 1) => (p, i, t) => (p.c === couleur ? [sens * 2.2 * Math.sin(t * 0.7), 1.2 * Math.cos(t * 0.9), 1, 1] : null);
+
+  /* Brasília : une ville neuve en forme d'avion, loin de la côte */
+  const COTE = [[300, 10], [306, 60], [296, 110], [272, 160], [240, 200], [210, 236]];
+  D.brasilia = (P) => {
+    P.trace(COTE, { pas: 3, r: 0.8, c: "bleu" });
+    P.semer((x, y) => x > 20 && y > 10 && y < 236 && distBord(x, y, [...COTE, [400, 236], [400, 10]]) > 0 && !dansPoly(x, y, [...COTE, [400, 236], [400, 10]]), [20, 10, 310, 236], { d: 3.2, r: 0.55, c: "pale", proba: () => 0.4 });
+    P.etape("souffle");
+    nuage(P, [268, 176], "rose", 26);
+    P.texte(300, 206, "Rio", { aligne: "left", c: "rose", police: "sans", gras: true, taille: 14 });
+    P.etape("goutte");
+    P.ligne(120, 70, 120, 150, { pas: 2.2, r: 1, c: "encre", t0: 0, t1: 0.2 });
+    P.trace(Array.from({ length: 21 }, (_, k) => { const u = (k - 10) / 10; return [120 + u * 64, 100 + 18 * u * u]; }), { pas: 2.2, r: 1, c: "encre", t0: 0.1, t1: 0.3 });
+    P.etape("carillon");
+    P.bille(120, 100, 6, "rose", 0);
+    P.texte(120, 176, "Brasília", { c: "encre", police: "sans", gras: true, taille: 17 });
+  };
+  V.brasilia = (p, i, t) => derive("rose")(p, i, t) && p.x > 200 ? derive("rose")(p, i, t) : p.c === "encre" || (p.c === "rose" && p.x < 200) ? [0, 1.5 * Math.sin(t * 1.3), 1, 1] : [0, 0, 1, 1];
+
+  /* Ankara : la capitale au centre, pas Istanbul */
+  const TURQUIE = [[30, 90], [70, 70], [140, 74], [220, 66], [300, 76], [336, 104], [322, 150], [260, 162], [190, 172], [120, 168], [70, 150], [40, 128]];
+  D.ankara = (P) => {
+    P.trace(TURQUIE, { ferme: true, pas: 3, r: 0.6, c: "gris" });
+    P.etape("souffle");
+    nuage(P, [52, 92], "rose", 30);
+    P.texte(52, 46, "Istanbul", { c: "rose", police: "sans", gras: true, taille: 15 });
+    P.etape("carillon");
+    P.bille(170, 112, 7, "encre", 0);
+    P.texte(170, 138, "Ankara", { c: "encre", police: "sans", gras: true, taille: 17 });
+  };
+  V.ankara = (p, i, t) => (p.c === "rose" ? [2 * Math.sin(t * 0.7), 1.2 * Math.cos(t * 0.9), 1, 1] : p.c === "encre" ? [0, 0, 1 + 0.2 * Math.sin(t * 3.2), 1] : [0, 0, 1, 1]);
+
+  /* Le Kilimandjaro : un volcan seul dans la plaine */
+  const CONE = [[70, 206], [158, 70], [202, 70], [290, 206]];
+  D.kilimandjaro = (P) => {
+    P.ligne(10, 206, 350, 206, { pas: 3.4, r: 0.7, c: "pale" });
+    [[34, 196], [318, 198]].forEach(([x, y]) => { P.ligne(x, 206, x, y - 4, { pas: 2, r: 0.7, c: "gris" }); P.disque(x, y - 8, 8, { d: 1.6, r: 0.6, c: "vert", proba: () => 0.7 }); });
+    P.etape("souffle");
+    P.semer((x, y) => dansPoly(x, y, CONE), boite(CONE), { d: 1.7, r: (x) => 0.55 + 0.35 * borne((x - 150) / 140), c: (x, y) => (P.rng() < 0.3 * borne((x - 170) / 120) ? "encre" : "gris"), proba: (x, y) => 0.25 + 0.75 * borne((x - 140) / 150) * 0.8 + 0.2 * Math.exp(-distBord(x, y, CONE) / 3), t: (x, y) => (0.5 * (206 - y)) / 136 });
+    P.etape("goutte");
+    P.semer((x, y) => dansPoly(x, y, CONE) && y < 70 + 26 + 6 * Math.sin(x * 0.3), [140, 68, 220, 104], { d: 1.4, r: 0.7, c: "pale", proba: () => 0.9 });
+    P.etape("carillon");
+    P.texte(180, 46, "5 895 m", { c: "encre", police: "sans", gras: true, taille: 17 });
+  };
+  V.kilimandjaro = (p, i, t) => (p.c === "vert" ? [0, 0, 1 + 0.12 * Math.sin(t * 2 + p.x), 1] : p.c === "pale" && p.y < 110 ? [1.5 * Math.sin(t * 0.9 + p.x * 0.05), 0, 1, 1] : [0, 0, 1, 1]);
+
+  /* La Loire : plus de 1 000 km */
+  const fleuve = (P, y, long, c, t0) => { for (let x = 40; x <= 40 + long; x += 1.6) P.point(x, y + 7 * Math.sin(x * 0.05 + y), 0.8 + 0.5 * P.rng(), c, t0 + (0.6 * (x - 40)) / long); };
+  D.loire = (P) => {
+    P.ligne(40, 40, 40, 200, { pas: 3.4, r: 0.6, c: "pale" });
+    P.etape("souffle");
+    fleuve(P, 80, 777 * 0.28, "gris", 0);
+    P.texte(46, 108, "Seine : 777 km", { aligne: "left", c: "gris", police: "sans", gras: true, taille: 14 });
+    P.etape("carillon");
+    fleuve(P, 152, 1006 * 0.28, "bleu", 0);
+    P.texte(46, 182, "Loire : 1 006 km", { aligne: "left", c: "bleu", police: "sans", gras: true, taille: 15 });
+  };
+  V.loire = vies.vague({ filtre: (p) => p.x > 42, v: 80, ampl: 0.8, large: 70 });
+
+  /* Les fuseaux : la France en a douze */
+  const FR = [0, 2, 3, 5, 7, 9, 11, 12, 13, 16, 19, 22];
+  D.fuseaux = (P) => {
+    P.cercle(180, 120, 66, { pas: 3, r: 0.6, c: "pale" });
+    for (let k = 0; k < 24; k++) { const a = (k * Math.PI) / 12; P.ligne(180 + 58 * Math.cos(a), 120 + 58 * Math.sin(a), 180 + 74 * Math.cos(a), 120 + 74 * Math.sin(a), { pas: 3, r: 0.5, c: "pale" }); }
+    for (let k = 0; k < 11; k++) {
+      P.etape("tic");
+      const a = ((k + 3.5) * Math.PI) / 12;
+      P.bille(180 + 48 * Math.cos(a), 120 + 48 * Math.sin(a), 4, "gris", 0);
+    }
+    P.texte(180, 120, "Russie : 11", { c: "gris", police: "sans", gras: true, taille: 13 });
+    FR.forEach((k, j) => {
+      P.etape(j === 11 ? "carillon" : "goutte");
+      const a = ((k + 0.5) * Math.PI) / 12;
+      P.bille(180 + 86 * Math.cos(a), 120 + 86 * Math.sin(a), 5.5, "rose", 0);
+    });
+    P.texte(330, 224, "France : 12", { aligne: "right", c: "rose", police: "sans", gras: true, taille: 15 });
+  };
+  V.fuseaux = vies.tourne(180, 120, { filtre: (p) => dist(p.x, p.y, 180, 120) > 40 && p.y < 210, v: 0.12 });
+
+  /* L'Arctique : le plus petit océan */
+  const OCEANS = [[80, 110, 59, "Pacifique"], [196, 80, 47], [290, 120, 39], [200, 180, 21], [306, 204, 17, "Arctique"]];
+  D.arctique = (P) => {
+    OCEANS.forEach(([x, y, R, nom], k) => {
+      P.etape(k === 4 ? "carillon" : "souffle");
+      P.disque(x, y, R, { d: R > 30 ? 2 : 1.5, r: (px, py) => 0.55 + 0.35 * borne(dist(px, py, x, y) / R), c: k === 4 ? "indigo" : "bleu", proba: (px, py) => 0.25 + 0.75 * borne(dist(px, py, x, y) / R) ** 2, t: (px, py) => (0.3 * dist(px, py, x, y)) / R });
+      if (nom) P.texte(x, y + (k === 4 ? -28 : 0), nom, { c: k === 4 ? "indigo" : "encre", police: "sans", gras: true, taille: k === 4 ? 15 : 14 });
+    });
+  };
+  V.arctique = (p, i, t) => { const k = proche(p.x, p.y, OCEANS); const [x, y] = OCEANS[k]; return [...tourne(p, x, y, 0.12 * Math.sin(t * 0.8 + k)), 1, 1]; };
+
+  /* Le Mont-Saint-Michel : le Couesnon l'a mis en Normandie */
+  D.couesnon = (P) => {
+    P.semer((x, y) => y < 70 + 6 * Math.sin(x * 0.05), [0, 10, 360, 80], { d: 2.6, r: 0.6, c: "bleu", proba: () => 0.45 });
+    P.texte(70, 140, "Bretagne", { c: "gris", police: "sans", taille: 14 });
+    P.texte(292, 140, "Normandie", { c: "gris", police: "sans", taille: 14 });
+    P.etape("souffle");
+    for (let y = 232; y > 70; y -= 1.4) P.point(178 + 16 * Math.sin(y * 0.07), y, 1, "bleu", (0.6 * (232 - y)) / 162);
+    P.etape("carillon");
+    const mont = [[206, 76], [224, 50], [232, 30], [236, 12], [240, 30], [248, 50], [266, 76]];
+    P.semer((x, y) => dansPoly(x, y, mont), boite(mont), { d: 1.3, r: 0.7, c: (x) => (x > 236 ? "encre" : "gris"), proba: (x, y) => 0.3 + 0.7 * Math.exp(-distBord(x, y, mont) / 3) });
+  };
+  V.couesnon = vies.selon([(p) => p.c === "bleu" && p.y > 72, vies.vague({ axe: "y", v: -70, long: 240, ampl: 0.9, large: 120 })], [(p) => p.c === "bleu", vies.flotte({ ampl: 1.2, v: 1.4, onde: 0.05 })]);
+
+  /* La Russie : presque deux fois le Canada */
+  D.russie = (P) => {
+    P.ligne(20, 210, 340, 210, { pas: 3.4, r: 0.6, c: "pale" });
+    P.etape("souffle");
+    aplat(P, rect(220, 90, 320, 210), "gris", { fond: 0.18, bord: 3 });
+    P.texte(270, 226, "Canada", { c: "gris", police: "sans", gras: true, taille: 14 });
+    P.etape("carillon");
+    aplat(P, rect(30, 80, 160, 210).map(([x, y]) => [x, y === 80 ? 210 - 130 * Math.sqrt(17.1 / 9.98) * 100 / 130 : y]), "rose", { fond: 0.2, bord: 3 });
+    P.texte(95, 226, "Russie", { c: "rose", police: "sans", gras: true, taille: 15 });
+  };
+  V.russie = vies.selon([(p) => p.c === "rose", vies.respire(95, 210, { ampl: 0.015 })], [(p) => p.c === "gris" && p.y < 209, vies.respire(270, 210, { ampl: 0.01, v: 1.3 })]);
+
+  /* Les États-Unis : cinquante étoiles */
+  const ETOILES_US = [];
+  for (let r = 0; r < 9; r++) for (let c = 0; c < (r % 2 ? 5 : 6); c++) ETOILES_US.push([42 + c * 22 + (r % 2 ? 11 : 0), 40 + r * 11]);
+  D.usa = (P) => {
+    P.etape("souffle");
+    for (let k = 0; k < 13; k++) {
+      const y0 = 30 + k * 14;
+      P.semer(() => true, [30, y0, 330, y0 + 13], { d: k % 2 ? 3 : 1.9, r: 0.7, c: k % 2 ? "pale" : "rouge", proba: () => (k % 2 ? 0.5 : 0.85), t: (x) => (0.4 * (x - 30)) / 300 });
+    }
+    P.semer(() => true, [30, 30, 162, 128], { d: 2.2, r: 0.75, c: "indigo", proba: () => 0.9 });
+    ETOILES_US.forEach(([x, y], k) => { P.etape(k === 49 ? "carillon" : "tic"); P.point(x, y, 2.4, "pale"); });
+  };
+  V.usa = (p, i, t) => [0, 3 * Math.sin(t * 2 - p.x * 0.03) * ((p.x - 30) / 300), 1, 1];
+
+  /* La mer Morte : 430 m sous le niveau de la mer */
+  const fondMM = (x) => 60 + 140 * Math.exp(-(((x - 180) / 70) ** 2));
+  D.mermorte = (P) => {
+    P.ligne(10, 60, 350, 60, { pas: 4, r: 0.7, c: "bleu" });
+    P.semer((x, y) => y > fondMM(x), [10, 60, 350, 240], { d: 2, r: 0.7, c: (x, y) => (P.rng() < 0.3 ? "orange" : "gris"), proba: (x, y) => 0.3 + 0.7 * Math.exp(-(y - fondMM(x)) / 5) });
+    P.etape("souffle");
+    P.semer((x, y) => y > 170 && y < fondMM(x) - 1, [100, 170, 260, 202], { d: 1.6, r: 0.75, c: "bleu", proba: () => 0.7 });
+    P.etape("goutte");
+    forme(P, (x, y) => ((x - 180) / 18) ** 2 + ((y - 168) / 5) ** 2 < 1 || dist(x, y, 202, 164) < 5, [160, 158, 210, 174], "rose", { d: 1, fond: 0.5 });
+    P.etape("carillon");
+    P.ligne(300, 62, 300, 180, { pas: 3, r: 0.8, c: "rose" });
+    P.texte(306, 124, "−430 m", { aligne: "left", c: "rose", police: "sans", gras: true, taille: 16 });
+  };
+  V.mermorte = (p, i, t) => (p.c === "rose" && p.y < 178 && p.x < 215 ? [1.5 * Math.sin(t * 0.6), 1.2 * Math.sin(t * 1.5), 1, 1] : p.c === "bleu" && p.y > 165 ? [0, 0.8 * Math.sin(t * 2 + p.x * 0.1), 1, 1] : [0, 0, 1, 1]);
+
+  /* La tour Eiffel : elle grandit au soleil */
+  const TOUR = [[110, 220], [150, 150], [170, 80], [177, 30], [183, 30], [190, 80], [210, 150], [250, 220], [222, 220], [180, 180], [138, 220]];
+  D.eiffel = (P) => {
+    P.disque(306, 46, 22, { d: 1.6, r: 0.8, c: (x, y) => (P.rng() < dist(x, y, 306, 46) / 22 ? "orange" : "jaune") });
+    P.etape("souffle");
+    P.semer((x, y) => dansPoly(x, y, TOUR), boite(TOUR), { d: 1.5, r: 0.7, c: "encre", proba: (x, y) => 0.12 + 0.88 * Math.exp(-distBord(x, y, TOUR) / 2.5), t: (x, y) => (0.6 * (220 - y)) / 190 });
+    for (const y of [150, 80]) P.ligne(180 - (220 - y) * 0.42, y, 180 + (220 - y) * 0.42, y, { pas: 2.2, r: 0.8, c: "encre" });
+    P.etape("carillon");
+    for (let y = 28; y > 12; y -= 2) P.point(180, y, 1.1, "rose");
+    P.texte(196, 16, "+ 15 cm", { aligne: "left", c: "rose", police: "sans", gras: true, taille: 15 });
+  };
+  V.eiffel = (p, i, t) => (p.x > 280 ? [0, 0, 1 + 0.25 * Math.sin(t * 2 - dist(p.x, p.y, 306, 46) / 6), 1] : p.c === "rose" ? [0, 0, 1, 0.5 + 0.5 * Math.sin(t * 2)] : [0, -2 * ((220 - p.y) / 190) * (0.5 + 0.5 * Math.sin(t * 1.1)), 1, 1]);
+
+  /* Le tour de la Terre : 40 000 km, à cause du mètre */
+  D.meridien = (P) => {
+    P.etape("souffle");
+    sphere(P, 180, 120, 92, "bleu", "indigo", { d: 2.4 });
+    P.ligne(88, 120, 272, 120, { pas: 3, r: 0.6, c: "pale" });
+    P.etape("goutte");
+    for (let a = -Math.PI / 2; a <= 0; a += 0.035) P.point(180 + 92 * Math.cos(a), 120 + 92 * Math.sin(a), 1.4, "rose", (0.4 * (a + Math.PI / 2)) / (Math.PI / 2));
+    P.texte(270, 40, "10 000 km", { c: "rose", police: "sans", gras: true, taille: 15 });
+    P.etape("carillon");
+    P.cercle(180, 120, 100, { pas: 2.6, r: 1, c: "encre", t0: 0, t1: 0.5 });
+    P.texte(180, 230, "× 4 = 40 000 km", { c: "encre", police: "sans", gras: true, taille: 15 });
+  };
+  V.meridien = vies.selon([(p) => p.c === "encre" && p.y < 222, vies.lueur(180, 120, { v: 0.3, ampl: 1 })], [(p) => p.c === "bleu" || p.c === "indigo", vies.tourne(180, 120, { v: 0.05 })]);
+
+  /* Le mur de Berlin : 1989, deux cents ans après 1789 */
+  const BRIQUES = [];
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 9; c++) BRIQUES.push([30 + c * 34 + (r % 2 ? 17 : 0), 196 - r * 22]);
+  const TROU = (x, y) => Math.abs(x - 186) < 40 && y < 210 - (40 - Math.abs(x - 186)) * 0.1 && y > 90;
+  D.berlin = (P) => {
+    P.ligne(10, 210, 350, 210, { pas: 3.4, r: 0.7, c: "pale" });
+    for (let r = 0; r < 6; r++) {
+      P.etape(r === 5 ? "goutte" : "tic");
+      for (let c = 0; c < 9; c++) { const [x, y] = BRIQUES[r * 9 + c]; if (x > 340 || TROU(x, y)) continue; P.trace(rect(x - 15, y - 9, x + 15, y + 9), { ferme: true, pas: 2.6, r: 0.75, c: "gris", t0: 0, t1: 0.1 }); }
+    }
+    P.etape("carillon");
+    [[170, 206, 0.3], [205, 204, -0.4], [188, 192, 0.1]].forEach(([x, y, a]) => P.trace(rect(x - 14, y - 7, x + 14, y + 7).map(([px, py]) => [x + (px - x) * Math.cos(a) - (py - y) * Math.sin(a), y + (px - x) * Math.sin(a) + (py - y) * Math.cos(a)]), { ferme: true, pas: 2.4, r: 0.8, c: "rose" }));
+    P.texte(186, 56, "1989", { police: "titre", taille: 44, c: "rose" });
+  };
+  V.berlin = (p, i, t) => (p.c === "rose" ? [0, 0.8 * Math.sin(t * 3 + p.x * 0.1), 1, 1] : [0, 0, 1, 1]);
+  VT.berlin = (tx, t) => [0, 0, 1, 1, 0.04 * Math.sin(t * 1.4)];
+
+  /* Colomb : 1492 */
+  const BATEAUX = [[220, 128], [256, 140], [290, 124]];
+  D.colomb = (P) => {
+    for (let r = 0; r < 4; r++) for (let x = 10; x < 350; x += 3.4) P.point(x, 156 + r * 18 + 3 * Math.sin(x * 0.08 + r), 0.6, "bleu");
+    P.etape("tic");
+    for (let x = 30; x < 200; x += 6) P.point(x, 150 - 10 * Math.sin((x - 30) / 54), 1, "gris", (0.4 * (x - 30)) / 170);
+    BATEAUX.forEach(([x, y], k) => {
+      P.etape(k === 2 ? "carillon" : "goutte");
+      P.trace([[x - 16, y], [x + 16, y], [x + 10, y + 8], [x - 10, y + 8]], { ferme: true, pas: 1.8, r: 0.8, c: "encre" });
+      P.semer((px, py) => px > x - 10 && px < x + 4 && py > y - 26 && py < y - 2 && px - (x - 10) < (py - (y - 26)) * 0.6 + 4, [x - 10, y - 26, x + 4, y - 2], { d: 1.2, r: 0.6, c: "rose" });
+    });
+    P.texte(110, 56, "1492", { police: "titre", taille: 44, c: "encre" });
+  };
+  V.colomb = (p, i, t) => { if (p.y > 152) return [0, 1.4 * Math.sin(t * 1.8 + p.x * 0.08), 1, 1]; if (p.x > 190 && p.y > 96) { const k = proche(p.x, p.y, BATEAUX); return [0, 2 * Math.sin(t * 1.6 + k * 1.3), 1, 1]; } return [0, 0, 1, 1]; };
+
+  /* Gagarine : le premier, en 1961 */
+  D.gagarine = (P) => {
+    P.etape("souffle");
+    sphere(P, 180, 120, 56, "bleu", "indigo");
+    for (let q = 0; q < 4; q++) {
+      P.etape("tic");
+      for (let a = (q * Math.PI) / 2; a < ((q + 1) * Math.PI) / 2; a += 0.05) P.point(180 + 100 * Math.cos(a), 120 + 64 * Math.sin(a), 0.75, "gris", (0.15 * (a - (q * Math.PI) / 2)) / (Math.PI / 2));
+    }
+    P.etape("carillon");
+    P.bille(280, 120, 5, "rose", 0);
+    P.texte(180, 220, "1 tour, 108 minutes", { c: "encre", police: "sans", gras: true, taille: 15 });
+  };
+  V.gagarine = (p, i, t) => { if (p.c !== "rose") return [0, 0, 1, 1]; const a = t * 0.7, x = 180 + 100 * Math.cos(a) + (p.x - 280), y = 120 + 64 * Math.sin(a) + (p.y - 120); return [x - p.x, y - p.y, 1, 1]; };
+
+  /* La grande pyramide : en tête pendant près de 4 000 ans */
+  const PYR = [[70, 150], [150, 40], [230, 150]];
+  D.pyramide = (P) => {
+    P.etape("souffle");
+    P.semer((x, y) => dansPoly(x, y, PYR), boite(PYR), { d: 1.5, r: (x) => 0.5 + 0.4 * borne((x - 150) / 80), c: (x) => (x > 150 && P.rng() < 0.4 ? "orange" : "jaune"), proba: (x, y) => (x > 150 ? 0.75 : 0.35) + 0.25 * Math.exp(-distBord(x, y, PYR) / 3), t: (x, y) => (0.5 * (150 - y)) / 110 });
+    P.ligne(30, 190, 330, 190, { pas: 3.4, r: 0.6, c: "pale" });
+    for (let k = 0; k < 39; k++) { P.etape("tic"); P.point(40 + k * 7.4, 190, 2, "orange"); }
+    P.texte(40, 212, "−2560", { c: "gris", police: "sans", taille: 13 });
+    P.etape("carillon");
+    P.trace([[322, 190], [322, 150], [326, 120], [330, 150], [330, 190]], { pas: 2, r: 0.9, c: "encre" });
+    P.texte(326, 212, "1311", { c: "encre", police: "sans", gras: true, taille: 14 });
+  };
+  V.pyramide = vies.vague({ filtre: (p) => p.c === "orange" && p.y > 185, v: 60, ampl: 0.8, large: 40 });
+
+  /* Napoléon : né sur une île, mort sur une île */
+  const ILES = [[70, 60, 16], [112, 92, 6], [282, 186, 12]];
+  D.iles = (P) => {
+    for (let k = 0; k < 160; k++) P.point(10 + P.rng() * 340, 10 + P.rng() * 220, 0.5, "pale");
+    ILES.forEach(([x, y, R], k) => {
+      if (k === 2) { P.etape("tic"); P.trace([[112, 92], [150, 150], [220, 176], [270, 184]], { pas: 6, r: 0.8, c: "gris", t0: 0, t1: 0.4 }); }
+      P.etape(k === 2 ? "carillon" : "goutte");
+      forme(P, (px, py) => ((px - x) / R) ** 2 + ((py - y) / (R * 0.7)) ** 2 < 1 + 0.25 * Math.sin(Math.atan2(py - y, px - x) * 3), [x - R * 1.2, y - R, x + R * 1.2, y + R], k === 2 ? "encre" : "vert", { d: 1.1, fond: 0.5 });
+    });
+    P.texte(70, 32, "Corse", { c: "vert", police: "sans", gras: true, taille: 14 });
+    P.texte(282, 214, "Sainte-Hélène", { c: "encre", police: "sans", gras: true, taille: 15 });
+  };
+  V.iles = (p, i, t) => (p.c === "pale" ? [0, 0, 1 + 0.5 * Math.max(0, Math.sin(t * 1.5 + i)), 1] : p.c === "gris" ? [0, 0, 1, 0.5 + 0.5 * Math.sin(t * 2 - p.x * 0.04)] : [0, 0, 1, 1]);
+
+  /* Les frères Wright : 37 m, moins que les ailes d'un A380 */
+  D.wright = (P) => {
+    P.etape("souffle");
+    const avion = [[180, 30], [188, 60], [188, 104], [330, 140], [330, 152], [188, 136], [186, 196], [214, 214], [214, 222], [180, 214], [146, 222], [146, 214], [174, 196], [172, 136], [30, 152], [30, 140], [172, 104], [172, 60]];
+    aplat(P, avion, "gris", { fond: 0.05, bord: 2.5, d: 2 });
+    P.texte(180, 172, "A380 : 80 m", { c: "gris", police: "sans", taille: 13 });
+    P.etape("carillon");
+    const L = 300 * (37 / 80);
+    for (let x = 180 - L / 2; x <= 180 + L / 2; x += 2.4) P.point(x, 120, 1.2, "rose", (0.4 * (x - 180 + L / 2)) / L);
+    P.texte(180, 104, "37 m", { c: "rose", police: "sans", gras: true, taille: 16 });
+  };
+  V.wright = (p, i, t) => (p.c === "rose" && p.y > 110 ? [0, 0, 1, 0.35 + 0.65 * borne(1 - Math.abs(p.x - (180 + 70 * Math.sin(t * 0.9))) / 40)] : [0, 0, 1, 1]);
+
+  /* Gutenberg : des caractères mobiles */
+  D.gutenberg = (P) => {
+    for (let r = 0; r < 5; r++) {
+      P.etape("tic");
+      for (let c = 0; c < 9; c++) { const x = 40 + c * 15, y = 50 + r * 22; P.trace(rect(x, y, x + 12, y + 18), { ferme: true, pas: 2, r: 0.5, c: "gris" }); P.semer(() => true, [x + 3, y + 4, x + 9, y + 14], { d: 1.2, r: 0.55, c: "encre", proba: () => 0.5 + 0.5 * P.rng() }); }
+    }
+    P.etape("carillon");
+    aplat(P, rect(206, 40, 326, 200), "pale", { fond: 0, bord: 2, d: 2 });
+    for (let k = 0; k < 12; k++) P.ligne(218, 56 + k * 12, 314 - (k % 4 === 3 ? 40 : 0), 56 + k * 12, { pas: 2, r: 0.7, c: "encre", t0: k * 0.02 });
+    P.texte(180, 222, "vers 1450", { c: "encre", police: "sans", gras: true, taille: 15 });
+  };
+  V.gutenberg = (p, i, t) => (p.x < 180 && p.y < 170 ? [0, 2.5 * Math.max(0, Math.sin(t * 1.6)) ** 6, 1, 1] : [0, 0, 1, 1]);
+
+  /* La Joconde : 77 × 53 cm, plus petite qu'on croit */
+  const H170 = 190, CM = H170 / 170;
+  D.joconde = (P) => {
+    P.ligne(20, 220, 340, 220, { pas: 3.4, r: 0.6, c: "pale" });
+    P.etape("souffle");
+    forme(P, (x, y) => dist(x, y, 90, 44) < 13 || (x > 74 && x < 106 && y > 58 && y < 140) || (x > 77 && x < 89 && y >= 140 && y < 220) || (x > 91 && x < 103 && y >= 140 && y < 220), [70, 30, 110, 220], "gris", { d: 1.2, fond: 0 });
+    P.texte(90, 232, "1,70 m", { c: "gris", police: "sans", taille: 12 });
+    P.etape("carillon");
+    const x0 = 210, y1 = 150, x1 = x0 + 53 * CM, y0 = y1 - 77 * CM;
+    aplat(P, rect(x0, y0, x1, y1), "vert", { fond: 0.12, bord: 2, d: 1.5, c: (x, y) => (P.rng() < 0.3 ? "encre" : "vert") });
+    forme(P, (x, y) => ((x - (x0 + x1) / 2) / 9) ** 2 + ((y - (y0 + 24)) / 12) ** 2 < 1 || (((x - (x0 + x1) / 2) / 24) ** 2 + ((y - (y1 - 4)) / 30) ** 2 < 1 && y < y1), [x0, y0, x1, y1], "orange", { d: 1.1, fond: 0.6, e: 1.6 });
+    P.texte((x0 + x1) / 2, 174, "77 × 53 cm", { c: "encre", police: "sans", gras: true, taille: 15 });
+  };
+  V.joconde = vies.selon([(p) => p.c === "orange", vies.respire(240, 120, { ampl: 0.012, v: 0.8 })]);
+
+  /* La boîte noire : orange */
+  D.boitenoire = (P) => {
+    P.etape("souffle");
+    const face = rect(110, 90, 230, 190), dessus = [[110, 90], [150, 60], [270, 60], [230, 90]], cote = [[230, 90], [270, 60], [270, 160], [230, 190]];
+    aplat(P, face, "orange", { fond: 0.35, bord: 3 });
+    aplat(P, dessus, "orange", { fond: 0.15, bord: 2.5 });
+    aplat(P, cote, "orange", { fond: 0.6, bord: 3, c: (x, y) => (P.rng() < 0.35 ? "rouge" : "orange") });
+    P.etape("goutte");
+    for (const y of [120, 160]) P.semer(() => true, [112, y, 228, y + 8], { d: 1.4, r: 0.7, c: "pale" });
+    P.etape("carillon");
+    P.texte(170, 214, "orange", { c: "orange", police: "sans", gras: true, taille: 18 });
+  };
+  V.boitenoire = (p, i, t) => (p.c === "pale" ? [0, 0, 1, 0.4 + 0.6 * Math.max(0, Math.sin(t * 3))] : [0, 0, 1, 1]);
+
+  /* Le miel : il ne se périme pas */
+  D.miel = (P) => {
+    P.etape("souffle");
+    const pot = [[120, 80], [240, 80], [252, 200], [108, 200]];
+    aplat(P, pot, "jaune", { fond: 0.4, bord: 3, c: (x, y) => (P.rng() < 0.3 ? "orange" : "jaune") });
+    P.trace(rect(130, 64, 230, 80), { ferme: true, pas: 2.4, r: 0.8, c: "encre" });
+    P.etape("goutte");
+    for (const [x, y] of [[156, 120], [180, 134], [204, 120], [168, 160], [192, 160]]) P.trace(poly(6, x, y, 12, Math.PI / 6), { ferme: true, pas: 2, r: 0.6, c: "orange" });
+    P.etape("carillon");
+    P.trace([[240, 82], [250, 96], [252, 110]], { pas: 2, r: 1.2, c: "orange" });
+    P.texte(180, 224, "des milliers d'années", { c: "encre", police: "sans", gras: true, taille: 14 });
+  };
+  V.miel = (p, i, t) => (p.x > 238 && p.y > 80 && p.y < 120 ? [0, ((t * 20) % 30), 1, 1 - ((t * 20) % 30) / 30] : [0, 0, 1, 1]);
+
+  /* Le kiwi : il vient de Chine */
+  D.kiwi = (P) => {
+    P.etape("souffle");
+    P.disque(150, 120, 86, { d: 1.6, r: (x, y) => 0.5 + 0.4 * borne(dist(x, y, 150, 120) / 86), c: (x, y) => (dist(x, y, 150, 120) > 80 ? "orange" : P.rng() < 0.15 ? "jaune" : "vert"), proba: (x, y) => 0.3 + 0.7 * borne(dist(x, y, 150, 120) / 86) ** 1.5 });
+    P.etape("goutte");
+    P.disque(150, 120, 22, { d: 1.3, r: 0.6, c: "pale", proba: () => 0.9 });
+    P.etape("carillon");
+    for (let k = 0; k < 40; k++) { const a = (k * 2 * Math.PI) / 40, r = 32 + (k % 3) * 4; P.point(150 + r * Math.cos(a), 120 + r * Math.sin(a), 1.8, "encre"); }
+    P.texte(290, 120, "Chine", { c: "rose", police: "sans", gras: true, taille: 18 });
+  };
+  V.kiwi = vies.tourne(150, 120, { filtre: (p) => p.c === "encre" || p.c === "pale", v: 0.15 });
+
+  /* La tomate : un fruit, puisqu'elle a des pépins */
+  D.tomate = (P) => {
+    P.etape("souffle");
+    P.disque(180, 124, 90, { d: 1.6, r: (x, y) => 0.5 + 0.4 * borne(dist(x, y, 180, 124) / 90), c: "rouge", proba: (x, y) => 0.2 + 0.8 * borne(dist(x, y, 180, 124) / 90) ** 2 + (Math.abs(Math.atan2(y - 124, x - 180) % (Math.PI / 2)) < 0.08 ? 0.6 : 0) });
+    P.semer((x, y) => dist(x, y, 180, 34) < 12 && y < 34, [168, 22, 192, 34], { d: 1.2, r: 0.7, c: "vert" });
+    [0, 1, 2, 3].forEach((k) => {
+      P.etape(k === 3 ? "carillon" : "goutte");
+      const a = Math.PI / 4 + (k * Math.PI) / 2, cx = 180 + 46 * Math.cos(a), cy = 124 + 46 * Math.sin(a);
+      for (let j = 0; j < 7; j++) { const b = (j * 2 * Math.PI) / 7; P.point(cx + 14 * Math.cos(b), cy + 14 * Math.sin(b), 2, "jaune", j * 0.02); }
+    });
+    P.texte(180, 232, "des pépins = un fruit", { c: "encre", police: "sans", gras: true, taille: 14 });
+  };
+  V.tomate = vies.respire(180, 124, { ampl: 0.02, v: 1.4 });
+
+  /* Mars : 687 jours pour un tour */
+  const TERRE = [180, 62], MARS = [86, 120];
+  D.mars687 = (P) => {
+    P.disque(180, 120, 14, { d: 1.4, r: 0.8, c: (x, y) => (P.rng() < dist(x, y, 180, 120) / 14 ? "orange" : "jaune") });
+    P.etape("tic");
+    P.cercle(180, 120, 58, { pas: 3.2, r: 0.7, c: "bleu", t0: 0, t1: 0.4 });
+    P.bille(TERRE[0], TERRE[1], 6, "bleu", 0.4);
+    P.texte(180, 40, "Terre : 365 j", { c: "bleu", police: "sans", gras: true, taille: 13 });
+    P.etape("carillon");
+    P.cercle(180, 120, 94, { pas: 3.6, r: 0.7, c: "rouge", t0: 0, t1: 0.5 });
+    P.bille(MARS[0], MARS[1], 5, "rouge", 0.5);
+    P.texte(300, 214, "Mars : 687 j", { c: "rouge", police: "sans", gras: true, taille: 15 });
+  };
+  V.mars687 = (p, i, t) => {
+    if (dist(p.x, p.y, ...TERRE) < 8) return [...tourne(p, 180, 120, -t * 0.6), 1, 1];
+    if (dist(p.x, p.y, ...MARS) < 7) return [...tourne(p, 180, 120, (-t * 0.6) / 1.88), 1, 1];
+    return [0, 0, 1, 1];
+  };
+
+  const QUESTIONS = [
+    { dessin: "brasilia", court: "Brasília", question: "Quelle est la capitale du Brésil ?", choix: ["Rio de Janeiro", "São Paulo", "Brasília", "Salvador"], bonne: "Brasília",
+      info: "Elle a été bâtie de toutes pièces au centre du pays, inaugurée en 1960, et son plan a la forme d'un avion.",
+      cle: ["BRASília", "BRASil"], phrase: "La capitale [porte le nom du pays] : Brasil, en portugais." },
+    { dessin: "ankara", court: "Ankara", question: "Quelle est la capitale de la Turquie ?", choix: ["Istanbul", "Ankara", "Izmir", "Antalya"], bonne: "Ankara",
+      info: "Atatürk l'a choisie en 1923, au cœur de l'Anatolie, loin de l'ancienne capitale impériale.",
+      cle: ["Ankara", "au centre"], phrase: "Istanbul est la plus grande, mais [la capitale est au centre du pays]." },
+    { dessin: "kilimandjaro", court: "Kilimandjaro", question: "Quel est le plus haut sommet d'Afrique ?", choix: ["Le mont Kenya", "Le Kilimandjaro", "Le Ruwenzori", "Le mont Cameroun"], bonne: "Le Kilimandjaro",
+      info: "Il culmine à 5 895 m, et c'est un volcan isolé, pas le sommet d'une chaîne.",
+      cle: ["5 895 m"], phrase: "Il se dresse [seul au milieu de la plaine], sans montagne autour." },
+    { dessin: "loire", court: "La Loire", question: "Quel est le plus long fleuve de France ?", choix: ["La Seine", "La Loire", "Le Rhône", "La Garonne"], bonne: "La Loire",
+      info: "Elle parcourt un peu plus de 1 000 km, du Massif central à l'Atlantique, sans jamais quitter la France.",
+      cle: ["1 000 km"], phrase: "La Loire est [le seul fleuve français à passer les 1 000 km]." },
+    { dessin: "fuseaux", court: "12 fuseaux", question: "Quel pays compte le plus de fuseaux horaires ?", choix: ["La Russie", "Les États-Unis", "La France", "La Chine"], bonne: "La France",
+      info: "Avec ses territoires d'outre-mer, la France en compte douze, contre onze pour la Russie.",
+      cle: ["12", "outre-mer"], phrase: "Grâce à l'outre-mer, [le soleil ne se couche jamais sur la France]." },
+    { dessin: "arctique", court: "Arctique", question: "Quel est le plus petit océan ?", choix: ["L'océan Indien", "L'océan Arctique", "L'océan Austral", "L'océan Atlantique"], bonne: "L'océan Arctique",
+      info: "Il est plus de dix fois plus petit que le Pacifique, et gelé une bonne partie de l'année.",
+      cle: ["Arctique"], phrase: "Tout en haut du globe, [le plus petit est aussi le plus froid]." },
+    { dessin: "couesnon", court: "Normandie", question: "Dans quelle région se trouve le Mont-Saint-Michel ?", choix: ["La Bretagne", "La Normandie", "Les Pays de la Loire", "L'Île-de-France"], bonne: "La Normandie",
+      info: "La limite avec la Bretagne suit le Couesnon, qui se jette dans la baie juste à côté du Mont.",
+      cle: ["Couesnon"], phrase: "« Le Couesnon dans sa folie [a mis le Mont en Normandie] » : le dicton dit tout." },
+    { dessin: "russie", court: "Russie", question: "Quel est le plus grand pays du monde ?", choix: ["Le Canada", "La Chine", "La Russie", "Les États-Unis"], bonne: "La Russie",
+      info: "Avec plus de 17 millions de km², elle couvre plus du dixième des terres émergées.",
+      cle: ["17 M km²"], phrase: "Elle fait [presque deux fois le Canada], qui est pourtant deuxième." },
+    { dessin: "usa", court: "50 États", question: "Combien d'États comptent les États-Unis ?", choix: ["48", "50", "51", "52"], bonne: "50",
+      info: "Les derniers arrivés sont l'Alaska et Hawaï, tous deux en 1959.",
+      cle: ["50", "étoiles"], phrase: "Sur le drapeau, [une étoile par État], et 13 bandes pour les 13 colonies du départ." },
+    { dessin: "mermorte", court: "Mer Morte", question: "Quel est le point le plus bas des terres émergées ?", choix: ["La mer Caspienne", "La mer Morte", "La vallée de la Mort", "Le lac Baïkal"], bonne: "La mer Morte",
+      info: "Sa rive est à environ 430 m sous le niveau de la mer, et elle baisse encore chaque année.",
+      cle: ["−430 m"], phrase: "Mer [Morte] : si salée que presque rien n'y vit, et qu'on y flotte sans nager.", aVerifier: "rive ≈ −430 m, en baisse d'environ 1 m par an" },
+    { dessin: "eiffel", court: "+15 cm", question: "De combien la tour Eiffel peut-elle grandir par une chaude journée d'été ?", choix: ["1 mm", "1 cm", "15 cm", "1 m"], bonne: "15 cm",
+      info: "Le fer se dilate à la chaleur, et son sommet penche même un peu, à l'opposé du soleil.",
+      cle: ["+15 cm", "au soleil"], phrase: "La Dame de fer [grandit au soleil], comme tout métal qui chauffe.", aVerifier: "jusqu'à 15 cm environ" },
+    { dessin: "meridien", court: "40 000 km", question: "Combien mesure le tour de la Terre, environ ?", choix: ["4 000 km", "40 000 km", "400 000 km", "4 millions de km"], bonne: "40 000 km",
+      info: "En 1791, on a défini le mètre comme un dix-millionième du quart de méridien : d'où ce compte presque rond.",
+      cle: ["40 000 km"], phrase: "[Le mètre est né de la Terre] : 10 000 km du pôle à l'équateur, fois quatre." },
+    { dessin: "berlin", court: "1989", question: "En quelle année le mur de Berlin est-il tombé ?", choix: ["1979", "1985", "1989", "1991"], bonne: "1989",
+      info: "Le 9 novembre 1989, les gens de Berlin-Est ont pu passer à l'Ouest, et le mur a été abattu peu après.",
+      cle: ["1789", "+ 200"], phrase: "[Deux cents ans après 1789], une autre révolution : 1989." },
+    { dessin: "colomb", court: "1492", question: "En quelle année Christophe Colomb atteint-il l'Amérique ?", choix: ["1453", "1492", "1515", "1610"], bonne: "1492",
+      info: "Il cherchait une route vers l'Inde par l'ouest, et a cru jusqu'au bout l'avoir trouvée.",
+      cle: ["1492"], phrase: "En anglais, ça rime : [« In fourteen hundred ninety-two, Columbus sailed the ocean blue »]." },
+    { dessin: "gagarine", court: "Gagarine", question: "Qui a été le premier être humain dans l'espace ?", choix: ["Neil Armstrong", "Youri Gagarine", "John Glenn", "Valentina Terechkova"], bonne: "Youri Gagarine",
+      info: "Le 12 avril 1961, il fait un tour de la Terre en 108 minutes.",
+      cle: ["1961", "108 min"], phrase: "[Huit ans avant les premiers pas sur la Lune] : 1961, puis 1969." },
+    { dessin: "pyramide", court: "Pyramide", question: "Combien de temps la grande pyramide de Gizeh a-t-elle été la plus haute construction humaine ?", choix: ["100 ans", "500 ans", "1 000 ans", "Près de 4 000 ans"], bonne: "Près de 4 000 ans",
+      info: "Elle a gardé le record jusqu'au XIVe siècle, quand la flèche d'une cathédrale anglaise l'a dépassée.",
+      cle: ["≈ 3 800", "ans"], phrase: "Bâtie vers 2560 avant notre ère, [elle est restée en tête jusqu'en 1311].", aVerifier: "dépassée par la cathédrale de Lincoln vers 1311" },
+    { dessin: "iles", court: "Sainte-Hélène", question: "Sur quelle île Napoléon est-il mort ?", choix: ["L'île d'Elbe", "Sainte-Hélène", "La Corse", "Malte"], bonne: "Sainte-Hélène",
+      info: "Exilé par les Britanniques en plein Atlantique sud, il y meurt en 1821.",
+      cle: ["île", "→ île"], phrase: "Une vie d'îles : [né en Corse, exilé à l'île d'Elbe, mort à Sainte-Hélène]." },
+    { dessin: "wright", court: "12 secondes", question: "Combien de temps a duré le tout premier vol des frères Wright, en 1903 ?", choix: ["12 secondes", "2 minutes", "1 heure", "1 journée"], bonne: "12 secondes",
+      info: "Ce jour-là, l'avion a parcouru 37 mètres.",
+      cle: ["37 m", "12 s"], phrase: "Ce premier vol [tiendrait entre les ailes d'un Airbus A380], larges de 80 m." },
+    { dessin: "gutenberg", court: "Gutenberg", question: "Qui a fait connaître l'imprimerie en Europe, vers 1450 ?", choix: ["Léonard de Vinci", "Gutenberg", "Galilée", "Érasme"], bonne: "Gutenberg",
+      info: "Avec ses caractères mobiles en métal, on compose une page lettre par lettre, puis on réutilise les lettres.",
+      cle: ["1450"], phrase: "Sa [Bible imprimée] compte parmi les tout premiers livres faits sur une presse en Europe." },
+    { dessin: "joconde", court: "La Joconde", question: "Combien mesure la Joconde, sans son cadre ?", choix: ["30 × 20 cm", "77 × 53 cm", "1,5 × 1 m", "2 × 3 m"], bonne: "77 × 53 cm",
+      info: "Elle est peinte sur un panneau de bois de peuplier, et se trouve au Louvre.",
+      cle: ["77 × 53"], phrase: "Bien plus petite qu'on croit : [un peu moins qu'une affiche A1]." },
+    { dessin: "boitenoire", court: "Boîte noire", question: "De quelle couleur est la « boîte noire » d'un avion ?", choix: ["Noire", "Orange", "Grise", "Blanche"], bonne: "Orange",
+      info: "Elle enregistre les voix du cockpit et les données du vol, et résiste au feu comme aux chocs.",
+      cle: ["orange"], phrase: "On la peint [orange vif pour la retrouver] dans les débris." },
+    { dessin: "miel", court: "Le miel", question: "Lequel de ces aliments peut se garder presque indéfiniment ?", choix: ["Le pain", "Le miel", "Le fromage", "Le lait"], bonne: "Le miel",
+      info: "Très sucré et pauvre en eau, il ne laisse pas pousser les microbes.",
+      cle: ["miel"], phrase: "On a trouvé [du miel encore mangeable dans des tombes égyptiennes].", aVerifier: "miel des tombes égyptiennes encore comestible (souvent cité)" },
+    { dessin: "kiwi", court: "Kiwi", question: "D'où vient le kiwi, à l'origine ?", choix: ["De Nouvelle-Zélande", "De Chine", "D'Australie", "Du Brésil"], bonne: "De Chine",
+      info: "On l'appelait « groseille de Chine » ; la Nouvelle-Zélande l'a cultivé, puis rebaptisé comme son oiseau.",
+      cle: ["Chine"], phrase: "Le piège est dans le nom : [le fruit vient de Chine], l'oiseau de Nouvelle-Zélande." },
+    { dessin: "tomate", court: "Tomate", question: "Pour la botanique, qu'est-ce qu'une tomate ?", choix: ["Un légume", "Un fruit", "Une racine", "Une feuille"], bonne: "Un fruit",
+      info: "Elle naît de la fleur et porte les graines : c'est la définition d'un fruit.",
+      cle: ["pépins", "= fruit"], phrase: "[Elle a des pépins] : pour la botanique, c'est un fruit." },
+    { dessin: "mars687", court: "687 jours", question: "Combien de jours dure une année sur Mars ?", choix: ["365", "500", "687", "1 000"], bonne: "687",
+      info: "Plus loin du Soleil, Mars avance moins vite, sur une orbite plus longue.",
+      cle: ["687 j", "≈ 2 ans"], phrase: "[Presque deux années terrestres] pour un seul tour de Mars." },
+  ];
+  return { nom: "lot-03", DESSINS: D, VIES: V, VIES_TEXTE: VT, QUESTIONS };
+})());
+;
+/* Lot 04 — l'espace, les arts, les nombres, la langue (27 octobre 2026). */
+LOTS.push((() => {
+  const { dist, borne, poly, rect, boite, aplat, forme, sphere, anneau, etoile, bords, nuage, barre, proche, tourne, vies, dansPoly, distBord } = Pinceaux;
+  const D = {}, V = {}, VT = {};
+
+  /* Vénus : son tour sur elle-même dure plus que son année */
+  D.venus = (P) => {
+    P.etape("souffle");
+    sphere(P, 40, 120, 22, "jaune", "orange");
+    const rangee = (n, y, c) => { for (let k = 0; k < n; k++) P.point(80 + (k % 81) * 3.2, y + Math.floor(k / 81) * 5, 1, c, (0.5 * k) / n); };
+    P.etape("tic");
+    rangee(225, 140, "gris");
+    P.texte(80, 172, "un tour du Soleil : 225 j", { aligne: "left", c: "gris", police: "sans", gras: true, taille: 13 });
+    P.etape("carillon");
+    rangee(243, 74, "orange");
+    P.texte(80, 60, "un tour sur elle-même : 243 j", { aligne: "left", c: "orange", police: "sans", gras: true, taille: 13 });
+  };
+  V.venus = vies.selon([(p) => p.x < 70, vies.tourne(40, 120, { v: -0.05 })], [(p) => p.c === "orange", vies.vague({ v: 50, ampl: 0.8, large: 60 })]);
+
+  /* La Station spatiale : seize levers de soleil par jour */
+  const SOLEILS = Array.from({ length: 16 }, (_, k) => { const a = -Math.PI / 2 + (k * Math.PI) / 8; return [180 + 100 * Math.cos(a), 120 + 100 * Math.sin(a)]; });
+  D.iss = (P) => {
+    P.etape("souffle");
+    sphere(P, 180, 120, 54, "bleu", "indigo");
+    P.cercle(180, 120, 74, { pas: 3.4, r: 0.6, c: "pale" });
+    SOLEILS.forEach(([x, y], k) => { P.etape(k === 15 ? "carillon" : "tic"); P.disque(x, y, 6, { d: 1.2, r: 0.7, c: (px, py) => (dist(px, py, x, y) > 4 ? "orange" : "jaune") }); });
+    P.point(180, 46, 3, "rose");
+    P.texte(180, 120, "16", { police: "titre", taille: 34, c: "pale" });
+  };
+  V.iss = vies.selon([(p) => p.c === "rose", (p, i, t) => [...tourne(p, 180, 120, t * 0.7), 1, 1]], [(p) => p.c === "orange" || p.c === "jaune", vies.tour(SOLEILS, { v: 3.5, ampl: 1.7 })]);
+
+  /* Uranus : elle roule couchée */
+  D.uranus = (P) => {
+    P.etape("souffle");
+    sphere(P, 180, 120, 62, "bleu", "indigo");
+    P.etape("goutte");
+    P.semer((x, y) => { const q = ((x - 180) / 18) ** 2 + ((y - 120) / 92) ** 2; return q < 1 && q > 0.72 && !(dist(x, y, 180, 120) < 62 && x < 180); }, [160, 26, 200, 214], { d: 1.2, r: 0.6, c: "gris" });
+    P.etape("carillon");
+    P.ligne(90, 112, 270, 128, { pas: 3, r: 0.9, c: "rose" });
+    P.texte(300, 140, "98°", { police: "titre", taille: 30, c: "rose" });
+  };
+  V.uranus = vies.tourne(180, 120, { filtre: (p) => p.x < 280, v: 0.18 });
+
+  /* La Voie lactée : le lait */
+  D.voielactee = (P) => {
+    P.etape("souffle");
+    P.disque(180, 120, 22, { d: 1.3, r: (x, y) => 1 - (0.5 * dist(x, y, 180, 120)) / 22, c: (x, y) => (P.rng() < 0.3 ? "jaune" : "pale"), t: (x, y) => (0.2 * dist(x, y, 180, 120)) / 22 });
+    [0, Math.PI].forEach((phase, k) => {
+      P.etape("souffle");
+      for (let j = 0; j < 520; j++) {
+        const u = j / 520, a = phase + u * 3.4 * Math.PI / 1.4, r = 22 + u * 110, e = (P.rng() - 0.5) * (8 + 18 * u);
+        P.point(180 + (r + e) * Math.cos(a), 120 + 0.62 * (r + e) * Math.sin(a), 0.5 + 0.5 * P.rng(), P.rng() < 0.15 ? "indigo" : "violet", 0.5 * u);
+      }
+    });
+    P.etape("carillon");
+    P.bille(250, 154, 3.4, "jaune", 0);
+    P.texte(262, 176, "le Soleil", { aligne: "left", c: "encre", police: "sans", gras: true, taille: 13 });
+  };
+  V.voielactee = (p, i, t) => { if (p.c === "jaune" && p.x > 240) return [0, 0, 1 + 0.4 * Math.sin(t * 3), 1]; const dx = p.x - 180, dy = (p.y - 120) / 0.62, a = t * 0.06, nx = dx * Math.cos(a) - dy * Math.sin(a), ny = dx * Math.sin(a) + dy * Math.cos(a); return [nx - dx, ny * 0.62 - dy * 0.62, 1, 1]; };
+
+  /* La gamme : les syllabes d'un hymne latin */
+  const NOTES = ["ut", "ré", "mi", "fa", "sol", "la", "si"];
+  D.gamme = (P) => {
+    for (let k = 0; k < 5; k++) P.ligne(30, 70 + k * 16, 340, 70 + k * 16, { pas: 3.2, r: 0.55, c: "gris" });
+    NOTES.forEach((n, k) => {
+      const x = 60 + k * 42, y = 150 - k * 8;
+      P.etape(k === 6 ? "carillon" : "goutte");
+      P.semer((px, py) => ((px - x) / 8) ** 2 + ((py - y) / 6) ** 2 < 1, [x - 8, y - 6, x + 8, y + 6], { d: 1, r: 0.7, c: k === 0 ? "rose" : "encre" });
+      P.ligne(x + 7, y, x + 7, y - 40, { pas: 2, r: 0.7, c: "encre" });
+      P.texte(x, 196, n, { c: k === 0 ? "rose" : "encre", police: "sans", gras: true, taille: 15 });
+    });
+  };
+  V.gamme = (p, i, t) => { if (p.y > 180 || p.y < 60 && false) return [0, 0, 1, 1]; if (p.c === "gris") return [0, 0, 1, 1]; const k = Math.round((p.x - 60) / 42); return [0, k === Math.floor(t * 2.5) % 7 ? -4 : 0, 1, 1]; };
+
+  /* Le violon : quatre cordes */
+  const CAISSE = (x, y) => { const u = (y - 120) / 92; if (Math.abs(u) > 1) return false; const larg = 46 + 14 * Math.cos(u * Math.PI * 1.5) ** 2 - 16 * Math.exp(-((u * 4) ** 2)); return Math.abs(x - 180) < larg * Math.sqrt(1 - u * u * 0.9); };
+  D.violon = (P) => {
+    P.etape("souffle");
+    forme(P, CAISSE, [110, 26, 250, 214], "orange", { d: 1.6, fond: 0.3, c: (x, y) => (P.rng() < 0.2 ? "rouge" : "orange") });
+    [[156, 1], [204, -1]].forEach(([x, s]) => P.trace([[x, 104], [x + s * 4, 112], [x, 120], [x - s * 4, 128], [x, 136]], { pas: 1.6, r: 0.7, c: "encre" }));
+    for (let k = 0; k < 4; k++) {
+      P.etape(k === 3 ? "carillon" : "goutte");
+      P.ligne(171 + k * 6, 14, 168 + k * 8, 196, { pas: 2.4, r: 0.6, c: "encre", t0: 0, t1: 0.2 });
+    }
+    P.texte(300, 120, "sol ré la mi", { c: "encre", police: "sans", gras: true, taille: 14 });
+  };
+  V.violon = (p, i, t) => (p.c === "encre" && p.y < 200 && Math.abs(p.x - 180) < 16 && (p.y < 100 || p.y > 140) ? [0.8 * Math.sin(t * 30 + Math.round((p.x - 168) / 7)) * Math.sin(((p.y - 14) / 182) * Math.PI), 0, 1, 1] : [0, 0, 1, 1]);
+
+  /* La chapelle Sixtine : il peignait debout */
+  D.sixtine = (P) => {
+    P.trace(Array.from({ length: 31 }, (_, k) => { const a = Math.PI + (k * Math.PI) / 30; return [180 + 160 * Math.cos(a), 110 + 80 * Math.sin(a)]; }), { pas: 3, r: 0.8, c: "gris" });
+    P.etape("souffle");
+    P.semer((x, y) => { const q = ((x - 180) / 152) ** 2 + ((y - 110) / 72) ** 2; return q < 1 && q > 0.7 && y < 110; }, [28, 38, 332, 110], { d: 1.8, r: 0.7, c: (x) => (P.rng() < 0.4 ? "orange" : "jaune"), proba: () => 0.6 });
+    P.etape("goutte");
+    for (const y of [150, 210]) P.ligne(60, y, 300, y, { pas: 2.6, r: 0.9, c: "encre" });
+    for (const x of [70, 290]) P.ligne(x, 150, x, 230, { pas: 2.6, r: 0.9, c: "encre" });
+    P.etape("carillon");
+    P.cercle(180, 104, 8, { pas: 1.6, r: 0.8, c: "rose" });
+    P.trace([[180, 112], [178, 148]], { pas: 2, r: 1, c: "rose" });
+    P.trace([[178, 148], [170, 150]], { pas: 2, r: 1, c: "rose" }); P.trace([[178, 148], [186, 150]], { pas: 2, r: 1, c: "rose" });
+    P.trace([[179, 120], [196, 96], [200, 74]], { pas: 2, r: 1, c: "rose" });
+    P.texte(180, 232, "debout, la tête en arrière", { c: "rose", police: "sans", gras: true, taille: 13 });
+  };
+  V.sixtine = vies.selon([(p) => p.c === "rose" && p.x > 182 && p.y < 122, vies.balance(179, 120, { ampl: 0.18, v: 2 })], [(p) => p.c === "jaune" || p.c === "orange", vies.lueur(180, 110, { v: 0.15, ampl: 0.5 })]);
+
+  /* L'alphabet grec : 24 lettres */
+  const GREC = "αβγδεζηθικλμνξοπρστυφχψω";
+  const PLACE = (k) => { const a = -Math.PI / 2 + (k * 2 * Math.PI) / 24; return [180 + 92 * Math.cos(a), 120 + 92 * Math.sin(a)]; };
+  D.grec = (P) => {
+    P.cercle(180, 120, 76, { pas: 3.4, r: 0.6, c: "pale" });
+    [...GREC].forEach((l, k) => {
+      P.etape(k === 23 ? "carillon" : "tic");
+      const [x, y] = PLACE(k);
+      P.point(180 + 76 * ((x - 180) / 92), 120 + 76 * ((y - 120) / 92), 1.6, k === 0 || k === 23 ? "rose" : "gris");
+      P.texte(x, y, l, { c: k === 0 || k === 23 ? "rose" : "encre", police: "sans", gras: true, taille: 17 });
+    });
+    P.texte(180, 122, "24", { police: "titre", taille: 40, c: "encre" });
+  };
+  V.grec = vies.lueur(180, 120, { v: 0.3, ampl: 1.5 });
+  VT.grec = (tx, t) => { if (tx.s === "24") return [0, 0, 1, 1, 0]; const a = 0.05 * Math.sin(t * 0.8), dx = tx.x - 180, dy = tx.y - 120; return [dx * Math.cos(a) - dy * Math.sin(a) - dx, dx * Math.sin(a) + dy * Math.cos(a) - dy, 1, 1, 0]; };
+
+  /* Les cartes : 52, comme les semaines */
+  const CARTES = [];
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 13; c++) CARTES.push([34 + c * 24, 44 + r * 40, r]);
+  D.cartes = (P) => {
+    CARTES.forEach(([x, y, r], k) => {
+      P.etape(k === 51 ? "carillon" : "tic");
+      P.trace(rect(x - 9, y - 14, x + 9, y + 14), { ferme: true, pas: 2.2, r: 0.55, c: "gris" });
+      P.disque(x, y, 4, { d: 1, r: 0.6, c: r % 2 ? "rouge" : "encre" });
+    });
+    P.texte(180, 220, "4 × 13 = 52", { c: "encre", police: "sans", gras: true, taille: 16 });
+  };
+  V.cartes = vies.tour(CARTES.map(([x, y]) => [x, y]), { filtre: (p) => p.y < 200, v: 8, ampl: 1.5 });
+
+  /* Le marathon : 42 km, et 195 m pour la loge royale */
+  D.marathon = (P) => {
+    const route = (x) => 130 + 30 * Math.sin(x * 0.03);
+    for (let x = 20; x < 320; x += 3) P.point(x, route(x), 0.6, "pale");
+    for (let k = 0; k < 42; k++) { P.etape("tic"); const x = 20 + k * 6.9; P.point(x, route(x), 1.8, "encre"); }
+    P.texte(160, 70, "42 km", { police: "titre", taille: 30, c: "encre" });
+    P.etape("carillon");
+    for (let x = 310; x < 326; x += 1.6) P.point(x, route(x), 1.5, "rose");
+    P.ligne(326, route(326) - 30, 326, route(326) + 4, { pas: 2, r: 0.8, c: "rose" });
+    P.semer(() => true, [326, route(326) - 30, 342, route(326) - 18], { d: 1.4, r: 0.6, c: "rose", proba: (x, y) => ((Math.floor(x / 4) + Math.floor(y / 4)) % 2 ? 1 : 0.1) });
+    P.texte(326, route(326) + 26, "+ 195 m", { c: "rose", police: "sans", gras: true, taille: 15 });
+  };
+  V.marathon = vies.vague({ filtre: (p) => p.c === "encre" || p.c === "pale", v: 70, ampl: 1.2, large: 50 });
+
+  /* Les anneaux olympiques : cinq */
+  const ANNEAUX = [[96, 98, "bleu"], [180, 98, "encre"], [264, 98, "rouge"], [138, 138, "jaune"], [222, 138, "vert"]];
+  D.olympiques = (P) => {
+    ANNEAUX.forEach(([x, y, c], k) => { P.etape(k === 4 ? "carillon" : "goutte"); anneau(P, x, y, 38, 38, 6, c, { d: 1.1 }); });
+    P.texte(180, 214, "5 continents", { c: "encre", police: "sans", gras: true, taille: 15 });
+  };
+  V.olympiques = (p, i, t) => { const k = proche(p.x, p.y, ANNEAUX.map(([x, y]) => [x, y])); const [x, y] = ANNEAUX[k]; return p.y > 200 ? [0, 0, 1, 1] : [0, 0, Pinceaux.lueur(p, x, y, t + k * 0.4, 0.35, 0.8), 1]; };
+
+  /* Le Tour de France : 21 étapes */
+  const HEX = poly(6, 180, 120, 96, Math.PI / 2);
+  const ETAPES = Array.from({ length: 21 }, (_, k) => { const a = -Math.PI / 2 + 0.3 + (k * (2 * Math.PI - 0.6)) / 20; const r = 70 + 8 * Math.sin(k * 1.7); return [180 + r * Math.cos(a), 120 + r * 0.95 * Math.sin(a)]; });
+  D.tourdefrance = (P) => {
+    P.trace(HEX, { ferme: true, pas: 3.4, r: 0.7, c: "pale" });
+    ETAPES.forEach(([x, y], k) => {
+      P.etape(k === 20 ? "carillon" : "tic");
+      if (k) P.ligne(ETAPES[k - 1][0], ETAPES[k - 1][1], x, y, { pas: 3, r: 0.6, c: "jaune" });
+      P.bille(x, y, k === 20 ? 6 : 3.2, k === 20 ? "jaune" : "encre", 0);
+    });
+    P.texte(180, 120, "21", { police: "titre", taille: 40, c: "jaune" });
+  };
+  V.tourdefrance = vies.tour(ETAPES, { filtre: (p) => p.c === "encre" || p.c === "jaune", v: 5, ampl: 1.8 });
+
+  /* Le cube : douze arêtes */
+  const S = [[110, 90], [210, 90], [210, 190], [110, 190], [160, 50], [260, 50], [260, 150], [160, 150]];
+  const ARETES = [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]];
+  D.cube = (P) => {
+    ARETES.forEach(([a, b], k) => {
+      P.etape(k === 11 ? "carillon" : "goutte");
+      P.ligne(S[a][0], S[a][1], S[b][0], S[b][1], { pas: 2.4, r: k < 4 ? 1.2 : 0.9, c: k < 4 ? "encre" : k < 8 ? "gris" : "rose", t0: 0, t1: 0.2 });
+    });
+    P.texte(300, 210, "4 + 4 + 4", { c: "rose", police: "sans", gras: true, taille: 16 });
+  };
+  V.cube = vies.tour(ARETES.map(([a, b]) => [(S[a][0] + S[b][0]) / 2, (S[a][1] + S[b][1]) / 2]), { filtre: (p) => p.y < 200, v: 3, ampl: 1.6 });
+
+  /* Gauss : 1 + 2 + … + 100 = 5 050 */
+  D.gauss = (P) => {
+    const e = 14, x0 = 60, y0 = 190;
+    P.trace(rect(x0 - 8, y0 - 10 * e - 8, x0 + 9 * e + 8, y0 + 8), { ferme: true, pas: 3, r: 0.6, c: "pale" });
+    for (let c = 0; c < 10; c++) {
+      P.etape("tic");
+      for (let r = 0; r <= c; r++) P.point(x0 + c * e, y0 - r * e, 4.4, "rose", r * 0.01);
+    }
+    for (let c = 0; c < 10; c++) {
+      P.etape(c === 9 ? "carillon" : "goutte");
+      for (let r = c + 1; r <= 10; r++) P.point(x0 + c * e, y0 - r * e, 4.4, "bleu", (r - c) * 0.01);
+    }
+    P.texte(270, 112, "50 × 101", { c: "encre", police: "sans", gras: true, taille: 17 });
+    P.texte(270, 146, "= 5 050", { c: "rose", police: "sans", gras: true, taille: 17 });
+  };
+  V.gauss = (p, i, t) => (p.c === "bleu" ? [0, -3 * (0.5 + 0.5 * Math.sin(t * 1.3)), 1, 1] : [0, 0, 1, 1]);
+
+  /* Le tour complet : 360 degrés */
+  D.degres = (P) => {
+    P.disque(180, 120, 4, { d: 1, r: 0.8, c: "encre" });
+    for (let k = 0; k < 36; k++) {
+      P.etape(k === 35 ? "carillon" : "tic");
+      for (let j = 0; j < 10; j++) { const a = -Math.PI / 2 + ((k * 10 + j) * Math.PI) / 180, l = j === 0 ? (k % 9 === 0 ? 16 : 9) : 4; P.point(180 + 96 * Math.cos(a), 120 + 96 * Math.sin(a), j ? 0.6 : 1, j ? "gris" : "encre", j * 0.004); if (l > 4) P.ligne(180 + (96 - l) * Math.cos(a), 120 + (96 - l) * Math.sin(a), 180 + 96 * Math.cos(a), 120 + 96 * Math.sin(a), { pas: 2.4, r: 0.6, c: "encre" }); }
+    }
+    P.texte(180, 122, "360°", { police: "titre", taille: 38, c: "rose" });
+  };
+  V.degres = vies.lueur(180, 120, { v: 0.25, ampl: 1.2 });
+
+  /* Les nombres premiers : 2 est le seul pair */
+  const PREMIERS = new Set([2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]);
+  const CASE = (n) => [76 + ((n - 1) % 10) * 21, 22 + Math.floor((n - 1) / 10) * 20];
+  D.premiers = (P) => {
+    for (let n = 1; n <= 100; n++) { const [x, y] = CASE(n); P.point(x, y, n % 2 ? 1.2 : 1.6, n % 2 ? "pale" : "gris"); }
+    [...PREMIERS].filter((n) => n !== 2).forEach((n) => { P.etape("tic"); const [x, y] = CASE(n); P.bille(x, y, 5, "bleu", 0); });
+    P.etape("carillon");
+    P.bille(...CASE(2), 7.5, "rose", 0);
+    P.texte(30, 22, "2", { police: "titre", taille: 30, c: "rose" });
+  };
+  V.premiers = (p, i, t) => (p.c === "rose" ? [0, 0, 1 + 0.2 * Math.sin(t * 3), 1] : p.c === "bleu" ? [0, 0, 1 + 0.25 * Math.max(0, Math.sin(t * 2 - p.x * 0.03 - p.y * 0.02)) ** 4, 1] : [0, 0, 1, 1]);
+
+  /* Le nombre d'or : 1,618 */
+  const CARRES = [[200, 60, 89], [289, 60, 55], [255, 115, 34], [234, 128, 21], [221, 115, 13]];
+  D.or1618 = (P) => {
+    [[120, 60, 89], [200, 60, 89]].length;
+    const carres = [[40, 40, 144], [184, 40, 89], [218, 129, 55], [184, 150, 34], [184, 129, 21]];
+    carres.forEach(([x, y, s], k) => { P.etape("goutte"); P.trace(rect(x, y, x + s, y + s), { ferme: true, pas: 2.6, r: 0.7, c: "gris", t0: 0, t1: 0.2 }); });
+    P.etape("carillon");
+    const pts = [];
+    for (let k = 0; k < 260; k++) { const a = (k / 260) * 4 * Math.PI, r = 150 * Math.exp(-0.3063 * a); pts.push([200 + r * Math.cos(a + Math.PI), 120 + r * Math.sin(a + Math.PI) * 0.8]); }
+    pts.forEach(([x, y], k) => P.point(x, y, 1.3 - k * 0.003, "rose", (0.5 * k) / 260));
+    P.texte(300, 226, "1,618", { police: "titre", taille: 28, c: "rose" });
+  };
+  V.or1618 = vies.selon([(p) => p.c === "rose" && p.y < 210, vies.vague({ v: 120, ampl: 1, large: 80 })]);
+
+  /* La grosse : douze douzaines */
+  const BOITES = Array.from({ length: 12 }, (_, k) => [52 + (k % 4) * 78, 44 + Math.floor(k / 4) * 62]);
+  D.grosse = (P) => {
+    BOITES.forEach(([x, y], k) => {
+      P.etape(k === 11 ? "carillon" : "goutte");
+      P.trace(rect(x - 30, y - 24, x + 30, y + 24), { ferme: true, pas: 2.6, r: 0.6, c: "gris", t0: 0, t1: 0.1 });
+      for (let j = 0; j < 12; j++) P.point(x - 18 + (j % 4) * 12, y - 12 + Math.floor(j / 4) * 12, 3.4, "orange", j * 0.008);
+    });
+    P.texte(180, 228, "12 × 12 = 144", { c: "encre", police: "sans", gras: true, taille: 16 });
+  };
+  V.grosse = vies.tour(BOITES, { filtre: (p) => p.y < 210, v: 2.5, ampl: 1.4 });
+
+  /* Les mois de 28 jours : tous */
+  const JOURS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const MOIS = Array.from({ length: 12 }, (_, k) => [50 + (k % 4) * 86, 46 + Math.floor(k / 4) * 66]);
+  D.mois28 = (P) => {
+    MOIS.forEach(([x, y], k) => {
+      P.etape(k === 11 ? "carillon" : "goutte");
+      for (let j = 0; j < JOURS[k]; j++) P.point(x - 30 + (j % 7) * 10, y - 22 + Math.floor(j / 7) * 10, j < 28 ? 2.2 : 1.6, j < 28 ? "rose" : "pale", j * 0.004);
+    });
+    P.texte(180, 228, "28 jours au moins, partout", { c: "rose", police: "sans", gras: true, taille: 14 });
+  };
+  V.mois28 = vies.tour(MOIS, { filtre: (p) => p.c === "rose", v: 2, ampl: 1.5 });
+
+  /* L'octet : huit bits */
+  const BITS = "10110010";
+  D.octet = (P) => {
+    [...BITS].forEach((b, k) => {
+      P.etape(k === 7 ? "carillon" : "tic");
+      const x = 50 + k * 37;
+      P.trace(rect(x - 15, 76, x + 15, 124), { ferme: true, pas: 2.4, r: 0.7, c: "encre", t0: 0, t1: 0.1 });
+      if (b === "1") P.semer(() => true, [x - 13, 78, x + 13, 122], { d: 2, r: 0.6, c: "bleu", proba: () => 0.4 });
+      P.texte(x, 100, b, { police: "titre", taille: 28, c: b === "1" ? "encre" : "gris" });
+    });
+    P.texte(180, 168, "8 bits = 256 valeurs", { c: "encre", police: "sans", gras: true, taille: 16 });
+  };
+  V.octet = vies.tour(Array.from({ length: 8 }, (_, k) => [50 + k * 37, 100]), { filtre: (p) => p.y < 130, v: 4, ampl: 1.4 });
+
+  /* « www » : la toile */
+  D.www = (P) => {
+    const n = 10, rayons = Array.from({ length: n }, (_, k) => (k * 2 * Math.PI) / n + 0.2);
+    P.etape("souffle");
+    rayons.forEach((a) => P.ligne(180, 120, 180 + 120 * Math.cos(a), 120 + 100 * Math.sin(a), { pas: 3, r: 0.6, c: "gris" }));
+    for (let r = 1; r <= 5; r++) {
+      P.etape("tic");
+      rayons.forEach((a, k) => { const b = rayons[(k + 1) % n]; P.ligne(180 + r * 22 * Math.cos(a), 120 + r * 18 * Math.sin(a), 180 + r * 22 * Math.cos(b), 120 + r * 18 * Math.sin(b), { pas: 2.6, r: 0.55, c: "gris" }); });
+    }
+    P.etape("carillon");
+    [[0, 3], [2, 5], [4, 2], [6, 4], [8, 3], [5, 1]].forEach(([k, r]) => P.bille(180 + r * 22 * Math.cos(rayons[k]), 120 + r * 18 * Math.sin(rayons[k]), 5, "rose", 0));
+    P.texte(180, 228, "W W W", { police: "titre", taille: 26, c: "encre" });
+  };
+  V.www = vies.flotte({ filtre: (p) => p.y < 210, ampl: 2.4, v: 1, onde: 0.02 });
+
+  /* Le Web : né au CERN, en 1989 */
+  const NOEUDS = [[180, 112], [120, 70], [250, 64], [90, 160], [270, 170], [180, 200], [40, 100], [330, 110]];
+  D.web1989 = (P) => {
+    P.cercle(180, 112, 70, { pas: 3, r: 0.6, c: "pale" });
+    P.etape("souffle");
+    P.bille(180, 112, 10, "bleu", 0);
+    P.texte(180, 140, "CERN", { c: "bleu", police: "sans", gras: true, taille: 14 });
+    NOEUDS.slice(1).forEach(([x, y], k) => {
+      P.etape(k === 6 ? "carillon" : "goutte");
+      const [px, py] = NOEUDS[k < 4 ? 0 : k - 3];
+      P.ligne(px, py, x, y, { pas: 3, r: 0.6, c: "gris", t0: 0, t1: 0.15 });
+      P.bille(x, y, 5, "rose", 0.15);
+    });
+    P.texte(180, 30, "1989", { police: "titre", taille: 34, c: "encre" });
+  };
+  V.web1989 = (p, i, t) => (p.c === "rose" ? [0, 0, 1 + 0.35 * Math.max(0, Math.sin(t * 2.4 - dist(p.x, p.y, 180, 112) * 0.03)) ** 3, 1] : p.c === "gris" ? [0, 0, 1, 0.5 + 0.5 * Math.sin(t * 3 - dist(p.x, p.y, 180, 112) * 0.06)] : [0, 0, 1, 1]);
+
+  /* Les voyelles : six, avec le Y */
+  const ALPHA = "abcdefghijklmnopqrstuvwxyz", VOY = "aeiouy";
+  const POS = (k) => [30 + (k % 13) * 25, 90 + Math.floor(k / 13) * 70];
+  D.voyelles = (P) => {
+    [...ALPHA].forEach((l, k) => { if (!VOY.includes(l)) P.bille(...POS(k), 4, "pale", 0); });
+    [...VOY].forEach((l, j) => {
+      const k = ALPHA.indexOf(l), [x, y] = POS(k);
+      P.etape(j === 5 ? "carillon" : "goutte");
+      P.bille(x, y, 7, j === 5 ? "rose" : "encre", 0);
+      P.texte(x, y - 24, l.toUpperCase(), { police: "titre", taille: 24, c: j === 5 ? "rose" : "encre" });
+    });
+  };
+  V.voyelles = vies.tour([...VOY].map((l) => POS(ALPHA.indexOf(l))), { filtre: (p) => p.c !== "pale", v: 2, ampl: 1.5 });
+
+  /* L'horloge : IIII plutôt que IV */
+  D.iiii = (P) => {
+    P.etape("souffle");
+    P.cercle(180, 118, 96, { pas: 2.4, r: 1, c: "encre", t0: 0, t1: 0.3 });
+    for (let k = 0; k < 12; k++) { P.etape("tic"); const a = -Math.PI / 2 + (k * Math.PI) / 6; P.ligne(180 + 82 * Math.cos(a), 118 + 82 * Math.sin(a), 180 + 90 * Math.cos(a), 118 + 90 * Math.sin(a), { pas: 2, r: 0.9, c: "gris" }); }
+    P.ligne(180, 118, 180, 60, { pas: 2.4, r: 1, c: "rose" });
+    P.ligne(180, 118, 214, 118, { pas: 2.4, r: 1.3, c: "encre" });
+    P.etape("goutte");
+    P.texte(180 + 64 * Math.cos(-Math.PI / 2 + (8 * Math.PI) / 6), 118 + 64 * Math.sin(-Math.PI / 2 + (8 * Math.PI) / 6), "VIII", { c: "gris", police: "sans", gras: true, taille: 16 });
+    P.etape("carillon");
+    P.texte(180 + 64 * Math.cos(-Math.PI / 2 + (4 * Math.PI) / 6), 118 + 64 * Math.sin(-Math.PI / 2 + (4 * Math.PI) / 6), "IIII", { c: "rose", police: "sans", gras: true, taille: 18 });
+  };
+  V.iiii = (p, i, t) => { const d = dist(p.x, p.y, 180, 118); if (d > 70 || d < 3) return [0, 0, 1, 1]; if (p.c === "rose") return [...tourne(p, 180, 118, t * 0.5), 1, 1]; if (p.c === "encre") return [...tourne(p, 180, 118, t * 0.04), 1, 1]; return [0, 0, 1, 1]; };
+
+  /* L'alexandrin : deux fois six */
+  D.alexandrin = (P) => {
+    for (let k = 0; k < 12; k++) {
+      P.etape("goutte");
+      const x = 40 + k * 24 + (k >= 6 ? 20 : 0);
+      P.bille(x, 120, 7, k < 6 ? "rose" : "bleu", 0);
+    }
+    P.texte(110, 156, "6", { police: "titre", taille: 28, c: "rose" });
+    P.texte(274, 156, "6", { police: "titre", taille: 28, c: "bleu" });
+    P.etape("carillon");
+    P.ligne(190, 90, 190, 150, { pas: 2.4, r: 1, c: "encre" });
+    P.texte(190, 72, "césure", { c: "encre", police: "sans", gras: true, taille: 15 });
+  };
+  V.alexandrin = (p, i, t) => { if (p.c !== "rose" && p.c !== "bleu") return [0, 0, 1, 1]; const k = Math.round((p.x - 40 - (p.x > 190 ? 20 : 0)) / 24); return [0, k === Math.floor(t * 4) % 12 ? -5 : 0, 1, 1]; };
+
+  const QUESTIONS = [
+    { dessin: "venus", court: "Vénus", question: "Sur Vénus, qu'est-ce qui prend le plus de temps ?", choix: ["Un tour sur elle-même", "Un tour du Soleil", "Les deux pareil", "Ça dépend des saisons"], bonne: "Un tour sur elle-même",
+      info: "Vénus met 243 jours terrestres à tourner sur elle-même, et 225 pour faire le tour du Soleil.",
+      cle: ["243 > 225"], phrase: "Vénus tourne [à l'envers et au ralenti] : son tour sur elle-même dure plus que son année." },
+    { dessin: "iss", court: "16 levers", question: "Combien de levers de soleil voit chaque jour l'équipage de la Station spatiale internationale ?", choix: ["1", "2", "16", "100"], bonne: "16",
+      info: "La station fait le tour de la Terre en 90 minutes environ, à près de 28 000 km/h.",
+      cle: ["16", "levers"], phrase: "[Un tour toutes les 90 minutes] : 24 heures divisées par une heure et demie, ça fait 16." },
+    { dessin: "uranus", court: "Uranus", question: "Quelle planète tourne couchée sur le côté ?", choix: ["Jupiter", "Uranus", "Neptune", "Mars"], bonne: "Uranus",
+      info: "Son axe est penché de 98°, peut-être après un choc géant il y a très longtemps.",
+      cle: ["98°"], phrase: "Uranus [roule sur son orbite comme une bille], quand les autres tournent comme des toupies." },
+    { dessin: "voielactee", court: "Voie lactée", question: "Comment s'appelle notre galaxie ?", choix: ["Andromède", "La Voie lactée", "Le Grand Nuage", "Orion"], bonne: "La Voie lactée",
+      info: "Elle compte plus de 100 milliards d'étoiles, et le Soleil est loin du centre, dans un de ses bras.",
+      cle: ["LACtée", "LAit"], phrase: "Lactée vient du latin lac, [le lait] : une traînée laiteuse en travers du ciel." },
+    { dessin: "gamme", court: "Do ré mi", question: "D'où viennent les noms des notes do, ré, mi, fa, sol, la, si ?", choix: ["D'un hymne latin", "Des planètes", "Des jours de la semaine", "De l'alphabet grec"], bonne: "D'un hymne latin",
+      info: "Au XIe siècle, Gui d'Arezzo prend la première syllabe de chaque vers d'un chant à saint Jean.",
+      cle: ["UT RÉ MI"], phrase: "« [UT queant laxis, REsonare fibris, MIra gestorum]… » : le do s'appelait ut." },
+    { dessin: "violon", court: "4 cordes", question: "Combien de cordes a un violon ?", choix: ["3", "4", "5", "6"], bonne: "4",
+      info: "On les accorde sol, ré, la, mi, de la plus grave à la plus aiguë.",
+      cle: ["4", "sol ré la mi"], phrase: "Ses cordes à vide donnent [sol, ré, la, mi], de cinq notes en cinq notes." },
+    { dessin: "sixtine", court: "Debout", question: "Comment Michel-Ange a-t-il peint le plafond de la chapelle Sixtine ?", choix: ["Couché sur le dos", "Debout, la tête en arrière", "Sur une échelle", "Assis dans une nacelle"], bonne: "Debout, la tête en arrière",
+      info: "Il y a travaillé quatre ans, de 1508 à 1512, sur un échafaudage qu'il avait conçu lui-même.",
+      cle: ["debout"], phrase: "Le mythe le couche sur le dos, mais [il peignait debout, la tête renversée]." },
+    { dessin: "grec", court: "24 lettres", question: "Combien de lettres compte l'alphabet grec ?", choix: ["22", "24", "26", "28"], bonne: "24",
+      info: "Il va de l'alpha à l'oméga, et ses deux premières lettres ont donné le mot « alphabet ».",
+      cle: ["ALPHA + BÊTA"], phrase: "[Alpha et bêta], ses deux premières lettres, ont donné le mot alphabet." },
+    { dessin: "cartes", court: "52 cartes", question: "Combien de cartes compte un jeu classique, sans les jokers ?", choix: ["32", "52", "54", "78"], bonne: "52",
+      info: "Quatre couleurs de treize cartes, de l'as au roi.",
+      cle: ["4 × 13", "52"], phrase: "[52 cartes comme les 52 semaines], et 4 couleurs comme les 4 saisons." },
+    { dessin: "marathon", court: "42,195 km", question: "Quelle distance fait un marathon ?", choix: ["40 km", "42,195 km", "45 km", "50 km"], bonne: "42,195 km",
+      info: "La distance a été fixée en 1921, d'après le parcours des Jeux de Londres de 1908.",
+      cle: ["42 km", "+ 195 m"], phrase: "À Londres, en 1908, on aurait [ajouté 195 m pour finir devant la loge royale].", aVerifier: "les 195 m de 1908 devant la loge royale (récit courant)" },
+    { dessin: "olympiques", court: "5 anneaux", question: "Combien d'anneaux compte le drapeau olympique ?", choix: ["4", "5", "6", "7"], bonne: "5",
+      info: "Coubertin les a dessinés en 1913 : avec le fond blanc, leurs couleurs se retrouvent dans tous les drapeaux de l'époque.",
+      cle: ["5", "continents"], phrase: "[Cinq anneaux enlacés, pour les cinq continents] qui se retrouvent aux Jeux." },
+    { dessin: "tourdefrance", court: "21 étapes", question: "Combien d'étapes compte, en général, le Tour de France ?", choix: ["7", "14", "21", "30"], bonne: "21",
+      info: "Elles s'étalent sur trois semaines, avec deux jours de repos, pour environ 3 500 km.",
+      cle: ["21", "3 semaines"], phrase: "[Trois semaines de sept jours] : 21 étapes, et deux jours de repos en plus." },
+    { dessin: "cube", court: "12 arêtes", question: "Combien d'arêtes a un cube ?", choix: ["6", "8", "12", "24"], bonne: "12",
+      info: "Il a aussi 6 faces et 8 sommets.",
+      cle: ["4 + 4 + 4", "12"], phrase: "[Quatre en haut, quatre en bas, quatre debout] : douze arêtes." },
+    { dessin: "gauss", court: "5 050", question: "Combien fait 1 + 2 + 3 + … + 100 ?", choix: ["1 000", "5 050", "5 100", "10 000"], bonne: "5 050",
+      info: "Le jeune Gauss l'aurait trouvé en quelques secondes, à l'école, vers l'âge de dix ans.",
+      cle: ["50 × 101", "5 050"], phrase: "[1 + 100, 2 + 99, 3 + 98…] : 50 paires qui font chacune 101.", aVerifier: "l'anecdote de Gauss enfant (récit courant)" },
+    { dessin: "degres", court: "360°", question: "Combien de degrés compte un tour complet ?", choix: ["100", "180", "360", "400"], bonne: "360",
+      info: "Les Babyloniens comptaient en soixante, et 360 se divise par 24 nombres différents.",
+      cle: ["360", "≈ 365 jours"], phrase: "[Presque un degré par jour de l'année] : 360, facile à couper en 2, 3, 4, 5, 6…" },
+    { dessin: "premiers", court: "Premier pair", question: "Quel est le seul nombre premier pair ?", choix: ["0", "1", "2", "4"], bonne: "2",
+      info: "Un nombre premier ne se divise que par 1 et par lui-même : tous les autres pairs se divisent aussi par 2.",
+      cle: ["2"], phrase: "[Tous les pairs se divisent par 2] : seul 2 s'en sort, puisque c'est lui." },
+    { dessin: "or1618", court: "Nombre d'or", question: "Quelle est la valeur approchée du nombre d'or ?", choix: ["1,414", "1,618", "2,718", "3,142"], bonne: "1,618",
+      info: "On le note φ. Dans la suite 1, 1, 2, 3, 5, 8, 13…, chaque nombre divisé par le précédent s'en approche.",
+      cle: ["1,618", "φ"], phrase: "Son inverse a [les mêmes décimales] : 1 ÷ 1,618 = 0,618." },
+    { dessin: "grosse", court: "Une grosse", question: "Combien d'objets y a-t-il dans une « grosse » ?", choix: ["12", "100", "144", "1 000"], bonne: "144",
+      info: "C'est une vieille mesure du commerce, longtemps utilisée pour les boutons ou les crayons.",
+      cle: ["12 × 12", "144"], phrase: "Une grosse, c'est [une douzaine de douzaines]." },
+    { dessin: "mois28", court: "28 jours", question: "Combien de mois ont 28 jours ?", choix: ["1", "2", "6", "12"], bonne: "12",
+      info: "Février est le seul à s'arrêter à 28 ou 29, mais tous les autres passent par le 28.",
+      cle: ["12", "au moins 28"], phrase: "La question piège : [tous les mois ont au moins 28 jours]." },
+    { dessin: "octet", court: "8 bits", question: "Combien de bits compte un octet ?", choix: ["4", "8", "10", "16"], bonne: "8",
+      info: "Chaque bit vaut 0 ou 1 : avec 8 bits, on écrit 256 valeurs, de 0 à 255.",
+      cle: ["OCTet", "8"], phrase: "[OCTet, comme octogone] : huit bits." },
+    { dessin: "www", court: "www", question: "Que veut dire « www » dans une adresse internet ?", choix: ["World Wide Web", "World Web Window", "Wide Web Way", "Web Wide World"], bonne: "World Wide Web",
+      info: "C'est « la toile d'araignée mondiale » : des pages reliées entre elles par des liens.",
+      cle: ["W W W", "toile"], phrase: "[Web veut dire toile d'araignée] : chaque page est un nœud, chaque lien un fil." },
+    { dessin: "web1989", court: "CERN", question: "Où le Web a-t-il été inventé, en 1989 ?", choix: ["Dans la Silicon Valley", "Au CERN, près de Genève", "Au MIT", "Chez IBM"], bonne: "Au CERN, près de Genève",
+      info: "Tim Berners-Lee l'a imaginé pour que les physiciens partagent leurs documents.",
+      cle: ["1989", "CERN"], phrase: "[L'année où le mur de Berlin tombe], le Web naît en Europe." },
+    { dessin: "voyelles", court: "6 voyelles", question: "Combien de voyelles compte l'alphabet français ?", choix: ["5", "6", "7", "8"], bonne: "6",
+      info: "Six lettres à l'écrit, mais on prononce en français bien plus de sons de voyelle que ça.",
+      cle: ["A E I O U", "+ Y"], phrase: "A, E, I, O, U, [et Y, la sixième qu'on oublie]." },
+    { dessin: "iiii", court: "IIII", question: "Sur la plupart des horloges à chiffres romains, comment s'écrit le 4 ?", choix: ["IV", "IIII", "VI", "IIV"], bonne: "IIII",
+      info: "Partout ailleurs on écrit IV, mais sur les cadrans l'habitude du IIII est très ancienne.",
+      cle: ["IIII", "≠ IV"], phrase: "Une explication courante : [IIII fait pendant au VIII d'en face], et le cadran paraît équilibré." },
+    { dessin: "alexandrin", court: "12 syllabes", question: "Combien de syllabes compte un alexandrin ?", choix: ["8", "10", "12", "14"], bonne: "12",
+      info: "C'est le vers des grandes tragédies, de Corneille à Racine.",
+      cle: ["6 + 6", "12"], phrase: "[Deux moitiés de six syllabes], séparées au milieu par une pause, la césure." },
+  ];
+  return { nom: "lot-04", DESSINS: D, VIES: V, VIES_TEXTE: VT, QUESTIONS };
+})());</script>
+<script>
+(() => {
+  const M = Moteur, L = M.LARGEUR, H = M.HAUTEUR, ECL = M.ECLOSION;
+  const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const TOUS = { DESSINS: {}, VIES: {}, VIES_TEXTE: {}, Q: {} };
+  for (const lot of LOTS) { Object.assign(TOUS.DESSINS, lot.DESSINS); Object.assign(TOUS.VIES, lot.VIES); Object.assign(TOUS.VIES_TEXTE, lot.VIES_TEXTE || {}); for (const q of lot.QUESTIONS) TOUS.Q[q.dessin] = q; }
+
+  const VARIANTES = [
+    { id: "cote", t: "À côté" },
+    { id: "chuchote", t: "Chuchotée" },
+    { id: "reliee", t: "Bulles reliées", note: "recommandée" },
+  ];
+  const QUESTIONS = ["stop", "eau", "dromadaire", "araignee", "mermorte"];
+  let variante = "reliee", question = "stop";
+
+  const $ = (id) => document.getElementById(id);
+  const echappe = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const phrase = (s) => echappe(s).replace(/\[([^\]]+)\]/g, "<b>$1</b>");
+
+  /* ---------- le dessin, au vrai moteur ---------- */
+  const POINTS = { encre: "#2b0f52", rose: "#ff5fa8", bleu: "#1fb8de", jaune: "#ffc63d", vert: "#2ecc7e", gris: "#9b8bb8", pale: "#ddd3ea", orange: "#ff9d4d", rouge: "#ff5a63", indigo: "#5b5fd6", violet: "#a46bff" };
+  const TEXTES = { ...POINTS, gris: "#6b5a8a", rose: "#d13a80" };
+  const F = { sans: "Geist, system-ui, sans-serif", mono: "'Geist Mono', ui-monospace, monospace", titre: "Modak, system-ui, sans-serif" };
+  const police = (p, t, g) => (p === "titre" ? `400 ${t * 1.05}px ${F.titre}` : p === "mono" ? `${g ? 700 : 500} ${t}px ${F.mono}` : `${g ? 800 : 500} ${t}px ${F.sans}`);
+  const retour = (u) => 1 + 2.70158 * (u - 1) ** 3 + 1.70158 * (u - 1) ** 2;
+  const borne = (u) => Math.max(0, Math.min(1, u));
+  const planches = {};
+  const plancheDe = (nom) => { if (!planches[nom]) { const pl = M.planche(nom); TOUS.DESSINS[nom](pl.P); const { fin } = M.minuter(pl); planches[nom] = { ...pl, fin }; } return planches[nom]; };
+  const toile = $("toile"), ctx = toile.getContext("2d");
+  const caler = () => { const w = toile.clientWidth; if (!w) return; const dpr = Math.min(2, devicePixelRatio || 1); toile.width = Math.round(w * dpr); toile.height = Math.round(((w * H) / L) * dpr); ctx.setTransform(toile.width / L, 0, 0, toile.height / H, 0, 0); };
+  function peindre(nom, T, tv) {
+    const pl = plancheDe(nom), vie = TOUS.VIES[nom], vt = TOUS.VIES_TEXTE[nom];
+    ctx.clearRect(0, 0, L, H);
+    if (T < 0) return;
+    for (let i = 0; i < pl.points.length; i++) {
+      const p = pl.points[i], u = (T - p.t) / ECL;
+      if (u <= 0) continue;
+      let s = 1, a = 1, x = p.x, y = p.y;
+      if (u < 1) { s = retour(u); a = Math.min(1, u * 2.2); }
+      if (!reduit && vie) { const amp = borne((T - p.t - ECL) / 0.8); if (amp > 0) { const [dx, dy, ks, ka] = vie(p, i, tv); x += (dx + 0.28 * Math.sin(tv * 2.7 + i * 1.7)) * amp; y += (dy + 0.28 * Math.cos(tv * 2.3 + i * 2.3)) * amp; s *= 1 + (ks - 1) * amp; a *= 1 + (ka - 1) * amp; } }
+      ctx.globalAlpha = borne(a); ctx.fillStyle = POINTS[p.c]; ctx.beginPath(); ctx.arc(x, y, Math.max(0.01, p.r * s), 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+    for (const tx of pl.textes) {
+      const a = borne((T - tx.t) / 0.3); if (!a) continue;
+      let [dx, dy, sx, sy, rot] = [0, 0, 1, 1, 0];
+      if (!reduit && vt) [dx, dy, sx, sy, rot = 0] = vt(tx, tv);
+      ctx.save(); ctx.globalAlpha = a; ctx.translate(tx.x + dx, tx.y + dy); if (rot) ctx.rotate(rot); ctx.scale(sx, sy);
+      ctx.fillStyle = TEXTES[tx.c]; ctx.font = police(tx.police, tx.taille, tx.gras); ctx.textAlign = tx.aligne;
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = tx.police === "titre" ? 6 : 4; ctx.strokeText(tx.s, 0, 0); ctx.fillText(tx.s, 0, 0); ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* ---------- la scène, minutée ---------- */
+  const LECTURE = 3.2, APRES_DESSIN = 0.4, CYCLE = 15;
+  const ecrire = (el, cle, oui) => { if (oui) { if (!el.hasAttribute(cle)) el.setAttribute(cle, ""); } else if (el.hasAttribute(cle)) el.removeAttribute(cle); };
+  let t0 = performance.now();
+
+  function poser() {
+    const q = TOUS.Q[question];
+    $("info").textContent = q.info;
+    toile.setAttribute("aria-label", `Dessin : ${q.court}`);
+    const b = $("bulle-astuce");
+    b.className = `bulle bulle--${variante}`;
+    const cle = q.cle[1] ? `<em>${echappe(q.cle[0])}</em> = ${echappe(q.cle[1])}` : `<em>${echappe(q.cle[0])}</em>`;
+    b.innerHTML = `${variante === "chuchote" ? '<span class="psst">psst…</span>' : ""}<div class="astuce"><span class="astuce__cle">${cle}</span><p>${phrase(q.phrase)}</p></div>`;
+    for (const el of [$("bulle-info"), b, $("pont"), $("points")]) { el.removeAttribute("data-visible"); el.removeAttribute("data-etendue"); el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; }
+    t0 = performance.now();
+    requestAnimationFrame(caler);
+  }
+
+  function boucle(now) {
+    requestAnimationFrame(boucle);
+    const q = TOUS.Q[question];
+    if (!q) return;
+    let t = (now - t0) / 1000;
+    if (t > CYCLE && !reduit) { poser(); t = 0; }
+    const fin = plancheDe(question).fin;
+    const tAstuce = reduit ? 0 : LECTURE + 0.45 + fin + APRES_DESSIN;
+    const tt = reduit ? 99 : t;
+    const perso = $("perso");
+    ecrire($("bulle-info"), "data-visible", tt >= 0.3);
+    ecrire($("bulle-info"), "data-etendue", tt >= LECTURE);
+    const astuceDite = tt >= tAstuce;
+    ecrire($("bulle-astuce"), "data-visible", astuceDite);
+    ecrire($("pont"), "data-visible", astuceDite && variante === "reliee");
+    if (astuceDite && variante === "reliee") placerPont();
+    ecrire($("points"), "data-visible", astuceDite && variante === "chuchote");
+    const parle = (tt >= 0.3 && tt < 0.3 + 2.6) || (tt >= tAstuce && tt < tAstuce + 2.2);
+    ecrire(perso, "data-parle", parle && !reduit);
+    perso.dataset.regarde = astuceDite ? (variante === "chuchote" ? "gauche" : "droite") : "face";
+    if (!toile.width || toile.width === 300) caler();
+    peindre(question, tt - LECTURE - 0.45, now / 1000);
+    $("etat").textContent = tt < LECTURE ? "il dit l'information…" : tt < tAstuce ? "le dessin se révèle…" : "il dit l'astuce";
+  }
+
+  function placerPont() {
+    const sc = $("scene").getBoundingClientRect(), a = $("bulle-info").getBoundingClientRect(), b = $("bulle-astuce").getBoundingClientRect(), p = $("pont");
+    const g = Math.max(a.left, b.left), d = Math.min(a.right, b.right);
+    if (d - g < 10) return;
+    const bord = sc.width * 0.003;
+    p.style.left = `${g + (d - g) * 0.3 - sc.left}px`;
+    p.style.top = `${a.bottom - sc.top - bord * 2.2}px`;
+    p.style.height = `${Math.max(4, b.top - a.bottom + bord * 4.4)}px`;
+  }
+
+  /* ---------- les réglages ---------- */
+  function puces(id, liste, actif, choisir) {
+    const box = $(id);
+    box.innerHTML = "";
+    for (const x of liste) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "puce";
+      b.innerHTML = echappe(x.t) + (x.note ? `<small>${x.note}</small>` : "");
+      b.setAttribute("aria-pressed", String(actif(x)));
+      b.addEventListener("click", () => { choisir(x); [...box.children].forEach((c, k) => c.setAttribute("aria-pressed", String(actif(liste[k])))); poser(); });
+      box.append(b);
+    }
+  }
+  puces("variantes", VARIANTES, (x) => x.id === variante, (x) => { variante = x.id; });
+  puces("questions", QUESTIONS.map((n) => ({ id: n, t: TOUS.Q[n].court })), (x) => x.id === question, (x) => { question = x.id; });
+  $("rejouer").addEventListener("click", poser);
+  addEventListener("resize", caler);
+  (async () => { try { await Promise.all([document.fonts.load("30px Modak"), document.fonts.load("600 14px Geist")]); } catch { /* repli */ } poser(); requestAnimationFrame(boucle); })();
+})();
+</script>

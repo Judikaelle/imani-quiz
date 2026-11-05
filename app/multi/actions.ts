@@ -4,19 +4,18 @@ import { headers } from "next/headers";
 import { getSessionUsername } from "@/lib/auth/session";
 import { avancerReveal, miserMulti, repondreMulti } from "@/lib/multi/jeu";
 import {
-  ajouterBot,
   choisirAvatarMulti,
   creerPartie,
   type CreerPartieOptions,
   lancerPartie,
   modifierReglagesPartie,
   quitterPartie,
-  rejoindreDernierePartie,
-  rejoindrePartie,
+  reglerLesBots,
   type ReglagesDePartie,
-  type RejoindrePartieResult,
   retirerBot,
 } from "@/lib/multi/salle";
+import { type Changement, changerDeFormat, type FormatDuSalon } from "@/lib/multi/format-du-salon";
+import { rejoindreAuCode, type Rejoint } from "@/lib/multi/rejoindre";
 import type { Confidence } from "@/lib/quiz/confidence";
 import { adresseDe } from "@/lib/securite/limites";
 import { refusDeCreation } from "@/lib/securite/quota";
@@ -35,10 +34,14 @@ export async function creerPartieAction(options?: CreerPartieOptions): Promise<{
   return creerPartie(username, options);
 }
 
-/** Avec un code, cette salle-là ; sans, le dernier salon qui attend. */
-export async function rejoindrePartieAction(code: string): Promise<RejoindrePartieResult> {
+/**
+ * La table de ce code, quel que soit son mode (lib/multi/rejoindre.ts) — la
+ * carte « Rejoindre » de Jouer. Sans code, rien : voir
+ * components/menu/rejoindre-une-table.tsx.
+ */
+export async function rejoindrePartieAction(code: string): Promise<Rejoint> {
   const username = await requireUsername();
-  return code.trim() ? rejoindrePartie(code, username) : rejoindreDernierePartie(username);
+  return code.trim() ? rejoindreAuCode(code, username) : { error: "not_found" };
 }
 
 export async function choisirAvatarMultiAction(partieId: string, avatarId: string) {
@@ -75,12 +78,27 @@ export async function avancerRevealAction(partieId: string, depuis: number) {
   await avancerReveal(partieId, await requireUsername(), depuis);
 }
 
-export async function ajouterBotAction(partieId: string) {
-  await ajouterBot(partieId, await requireUsername());
-}
-
 export async function retirerBotAction(partieId: string, bot: string) {
   await retirerBot(partieId, await requireUsername(), bot);
+}
+
+/** La tuile « Bots » du salon : le nombre voulu, d'un geste — voir reglerLesBots. */
+export async function reglerLesBotsAction(partieId: string, nombre: number) {
+  await reglerLesBots(partieId, await requireUsername(), nombre);
+}
+
+/**
+ * La tuile « Format » du salon — voir lib/multi/format-du-salon.ts. Passer
+ * d'une table à l'autre en ouvre une nouvelle : le quota de création compte.
+ */
+export async function changerDeFormatAction(depuis: { genre: "partie" | "match"; id: string }, format: FormatDuSalon): Promise<Changement> {
+  const username = await requireUsername();
+  const changeDeTable = depuis.genre === "partie" ? format !== "rapide" : format === "rapide";
+  if (changeDeTable) {
+    const refus = await refusDeCreation(username, adresseDe(await headers()));
+    if (refus) return { refus };
+  }
+  return changerDeFormat(depuis, username, format);
 }
 
 /** L'hôte retouche questions, temps ou vies au salon — voir modifierReglagesPartie. */

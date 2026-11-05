@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { cran, partieContreUnBot, rejoindreAuCode, repondreSansAttendre, seConnecter } from "./parcours";
+import { cran, jouerJusquAuProjecteur, ouvrirUnSalon, partieContreUnBot, rejoindreAuCode, repondreSansAttendre, seConnecter } from "./parcours";
 
 /**
  * Une partie à trois, du salon au classement.
@@ -18,13 +18,12 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
   await seConnecter(b, "Tony", "tony");
   await seConnecter(c);
 
-  // L'entrée est au menu Jouer, à côté du duel.
+  // L'entrée est au menu Jouer : Multijoueur ouvre d'emblée un salon, où la
+  // partie se règle — la configuration s'y est fondue le 30 octobre 2026.
   await a.goto("/jouer");
   await a.getByRole("link", { name: /Multijoueur/ }).click();
-  await expect(a.getByRole("heading", { name: "Multijoueur" })).toBeVisible({ timeout: 30_000 });
+  await expect(a.getByRole("heading", { name: /Salon/ })).toBeVisible({ timeout: 30_000 });
   await cran(a, "Questions", "5").click();
-  await a.getByRole("button", { name: "Lancer la partie" }).click();
-  await expect(a.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
 
   // Seul, l'hôte ne peut pas lancer.
   await expect(a.getByRole("button", { name: /deuxième personne/ })).toBeDisabled();
@@ -42,17 +41,18 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
   // moment sous le même hôte, en ouvre : il pouvait atterrir chez lui. Le
   // chemin sans code se vérifie contre une vraie base, dans
   // lib/multi/salle-jeu.test.ts.
-  await b.goto("/multi");
-  await rejoindreAuCode(b, "Code de la partie", code);
-  await expect(b.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+  await rejoindreAuCode(b, code);
+  await expect(b.getByRole("heading", { name: /Salon/ })).toBeVisible({ timeout: 30_000 });
   // Avec le code.
-  await c.goto("/multi");
-  await rejoindreAuCode(c, "Code de la partie", code);
-  await expect(c.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+  await rejoindreAuCode(c, code);
+  await expect(c.getByRole("heading", { name: /Salon/ })).toBeVisible({ timeout: 30_000 });
 
-  // Les invités attendent l'hôte ; ils n'ont pas de bouton pour lancer.
+  // Les invités attendent l'hôte ; ils n'ont pas de bouton pour lancer, et
+  // lisent les réglages sans pouvoir les toucher.
   await expect(b.getByText(/lance la partie quand tout le monde est là/)).toBeVisible();
   await expect(b.getByRole("button", { name: "Lancer la partie" })).toHaveCount(0);
+  await expect(b.getByText(/Réglée par Pierre/)).toBeVisible();
+  await expect(b.getByRole("radiogroup", { name: "Questions" })).toHaveCount(0);
   await expect(a.getByText("3/8 joueurs")).toBeVisible({ timeout: 20_000 });
   await a.getByRole("button", { name: "Lancer la partie" }).click();
 
@@ -78,11 +78,16 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
   }
 
   // Le projecteur s'allume chez les deux, sur la première question : la
-  // foule d'abord, puis le verdict sur les tuiles.
+  // foule d'abord, puis le verdict sur les tuiles. À trois — le parti compte,
+  // ses réponses données restent à l'écran —, une colonne chacun
+  // (lib/multi/reveal.ts, `formatDuProjecteur`).
   for (const page of [a, b] as Page[]) {
-    await expect(page.locator("[data-reveal-multi]")).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator('[data-reveal-multi][data-format="colonnes"]')).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText("Question 1/5")).toBeVisible();
     await expect(page.locator("[data-tuile][data-verdict=juste]").first()).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator("[data-colonne]")).toHaveCount(3);
+    // Le classement est déjà là, à côté des tuiles : il ne quitte plus l'écran (1er novembre 2026).
+    await expect(page.locator("[data-classement-en-direct] [data-ligne]")).toHaveCount(3);
   }
 
   // L'invité ne mène pas : il le voit dit, sans bouton pour avancer.
@@ -94,25 +99,32 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
   await expect(a.getByRole("button", { name: "Auto" })).toHaveAttribute("aria-pressed", "true");
 
   // La première question a toujours son sticker : une hécatombe, un carton
-  // plein ou un éclair. Il colle à sa carte, dans la place qu'elle lui garde.
-  await expect(a.locator("[data-reveal-multi] [data-creneau] [data-sticker]").first()).toBeVisible({ timeout: 20_000 });
+  // plein, la seule bonne réponse — il colle à sa carte, dans la place
+  // qu'elle lui garde —, ou, à deux bonnes réponses, un éclair : celui-là se
+  // gagne dans la bataille au temps, et se colle sur le couloir de la plus
+  // vive (1er novembre 2026).
+  await expect(a.locator("[data-reveal-multi] [data-creneau] [data-sticker], [data-bataille] [data-couloir] [data-sticker]").first()).toBeVisible({
+    timeout: 30_000,
+  });
 
   // L'hôte avance, et les deux écrans suivent.
   await a.getByRole("button", { name: "Question suivante" }).click();
   await expect(a.getByText("Question 2/5")).toBeVisible({ timeout: 20_000 });
   await expect(b.getByText("Question 2/5")).toBeVisible({ timeout: 20_000 });
 
-  // Sa carte partie, il reste — mais rangé en pile dans la barre du haut, où
-  // il ne cache rien. Il restait à sa place et se posait sur l'écran suivant :
-  // le podium, l'en-tête du classement, la colonne des points (11 octobre
-  // 2026). La barre et ses boutons tiennent dans les 64 premiers pixels.
-  const pile = a.locator("[data-planche] [data-sticker]");
-  await expect(pile.first()).toBeAttached({ timeout: 10_000 });
+  // Sa carte partie, il reste — sans rien cacher. Il restait à sa place et se
+  // posait sur l'écran suivant (11 octobre 2026). Depuis que le classement
+  // reste à côté des tuiles (1er novembre 2026), le projecteur prend toute la
+  // largeur, marges comprises : le sticker va dans la pile de la barre du
+  // haut, entre ses deux coins, dans les 64 premiers pixels. Les autres écrans
+  // le rangent toujours dans une marge.
+  const dansLaPile = a.locator("[data-planche]:not([data-marges]) [data-dans-la-pile]");
+  await expect(dansLaPile.first()).toBeAttached({ timeout: 10_000 });
+  await expect(a.locator("[data-planche][data-marges]")).toHaveCount(0);
   await expect(async () => {
-    for (const sticker of await pile.all()) {
+    for (const sticker of await dansLaPile.all()) {
       const boite = (await sticker.boundingBox())!;
-      expect(boite.y).toBeGreaterThanOrEqual(0);
-      expect(boite.y + boite.height).toBeLessThanOrEqual(64);
+      expect(boite.y).toBeLessThan(64);
     }
   }).toPass({ timeout: 5_000 });
 
@@ -130,6 +142,15 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
     await expect(page.getByText("(a quitté)")).toBeVisible();
     await expect(page.locator("[data-case]")).toHaveCount(15);
   }
+
+  // Ses autocollants l'ont suivi jusqu'au classement — où, le projecteur
+  // parti, ils retrouvent les marges ; ils ne le suivent pas au menu, où ils
+  // couvraient l'accueil de part et d'autre (30 octobre 2026).
+  await expect(a.locator("[data-planche][data-marges] [data-en-marge]").first()).toBeAttached();
+  await a.getByRole("button", { name: "Aller au menu principal" }).click();
+  await expect(a).toHaveURL(/\/$/, { timeout: 20_000 });
+  await expect(a.getByRole("link", { name: "Historique" })).toBeVisible();
+  await expect(a.locator("[data-planche] [data-en-marge], [data-planche] [data-dans-la-pile]")).toHaveCount(0);
 
   await Promise.all(contextes.map((ctx) => ctx.close()));
 });
@@ -154,19 +175,16 @@ test("des bots à la création n'empêchent pas quelqu'un de rejoindre ensuite",
   await seConnecter(hote, "Pierre", "pierre");
   await seConnecter(invite, "Tony", "tony");
 
-  await hote.goto("/multi");
+  await ouvrirUnSalon(hote);
   await cran(hote, "Questions", "5").click();
   await cran(hote, "Bots à la table", "3").click();
-  await hote.getByRole("button", { name: "Lancer la partie" }).click();
 
   // Des bots à table, mais toujours au salon — et de la place pour quatre de plus.
-  await expect(hote.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
-  await expect(hote.getByText("4/8 joueurs")).toBeVisible();
+  await expect(hote.getByText("4/8 joueurs")).toBeVisible({ timeout: 20_000 });
 
   const code = (await hote.locator(".duel-wobble").textContent())?.trim() ?? "";
-  await invite.goto("/multi");
-  await rejoindreAuCode(invite, "Code de la partie", code);
-  await expect(invite.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+  await rejoindreAuCode(invite, code);
+  await expect(invite.getByRole("heading", { name: /Salon/ })).toBeVisible({ timeout: 30_000 });
   await expect(hote.getByText("5/8 joueurs")).toBeVisible({ timeout: 20_000 });
   await expect(hote.getByText("Tony")).toBeVisible();
 
@@ -195,7 +213,7 @@ test("sept bots à la création, lancée depuis le salon : le projecteur à huit
   // laissait la partie se jouer sur son défaut de dix questions.
   const QUESTIONS = 5;
   await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/multi");
+  await ouvrirUnSalon(page);
   await cran(page, "Questions", String(QUESTIONS)).click();
   // Dix secondes plutôt que quinze : ce parcours passe l'essentiel de son
   // temps à attendre le plus lent des bots, dont l'heure de réponse est tirée
@@ -204,11 +222,9 @@ test("sept bots à la création, lancée depuis le salon : le projecteur à huit
   // l'attente, pas la marge. Le libellé porte l'unité : « 10 s », pas « 10 ».
   await cran(page, "Temps par question", "10 s").click();
   await cran(page, "Bots à la table", "7").click();
-  await page.getByRole("button", { name: "Lancer la partie" }).click();
 
   // La table est pleine, mais rien ne commence sans l'hôte.
-  await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByText("8/8 joueurs")).toBeVisible();
+  await expect(page.getByText("8/8 joueurs")).toBeVisible({ timeout: 20_000 });
 
   // Le classement et le récapitulatif arrivent trois secondes en retard, et
   // c'est voulu : ils sont demandés une fois la partie finie, et une réponse
@@ -250,29 +266,117 @@ test("sept bots à la création, lancée depuis le salon : le projecteur à huit
  * lib/multi/salle.ts, creerPartie. Le salon garde donc son propre bouton du
  * même nom pour lancer une fois la table prête.
  */
-test("sans bot, le salon attend — et garde ses boutons pour compléter la table", async ({ page }) => {
+test("sans bot, le salon attend — et sa tuile des bots complète la table", async ({ page }) => {
   test.setTimeout(120_000);
   await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/multi");
+  await ouvrirUnSalon(page);
   await cran(page, "Questions", "5").click();
-  await page.getByRole("button", { name: "Lancer la partie" }).click();
-  await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText("1/8 joueurs")).toBeVisible();
+  await expect(page.getByRole("button", { name: /deuxième personne/ })).toBeDisabled();
 
-  // On complète la table, un bot après l'autre.
-  for (let i = 0; i < 7; i++) await page.getByRole("button", { name: /Ajouter un bot/ }).click();
+  // La table complétée d'un geste : la tuile des bots.
+  await cran(page, "Bots à la table", "7").click();
   await expect(page.getByText("8/8 joueurs")).toBeVisible({ timeout: 20_000 });
-  await expect(page.getByRole("button", { name: /Ajouter un bot/ })).toHaveCount(0);
 
-  // Un bot de moins, puis un de plus.
+  // Un bot de moins par sa croix, puis la tuile en remet un.
   await page.getByRole("button", { name: "Retirer 👾 Rouille" }).click();
   await expect(page.getByText("7/8 joueurs")).toBeVisible({ timeout: 20_000 });
-  await page.getByRole("button", { name: /Ajouter un bot/ }).click();
+  await cran(page, "Bots à la table", "7").click();
   await expect(page.getByText("8/8 joueurs")).toBeVisible({ timeout: 20_000 });
 
   // Le bouton du salon, cette fois — la table est prête, à l'hôte de lancer.
   await page.getByRole("button", { name: "Lancer la partie" }).click();
+
+  // Pendant le « 3, 2, 1 », rien que lui : l'en-tête et la barre du chrono
+  // arrivent avec la question (31 octobre 2026). Comptés d'un coup, sans la
+  // reprise d'`expect`, qui finirait par les voir arriver.
+  await expect(page.locator("[data-decompte]")).toBeVisible({ timeout: 30_000 });
+  expect(await page.getByRole("progressbar", { name: "Temps restant" }).count()).toBe(0);
+  expect(await page.getByText("Question 1/5").count()).toBe(0);
   await expect(page.getByText("Question 1/5")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("progressbar", { name: "Temps restant" })).toBeVisible();
+});
+
+/**
+ * Une place libre se touche : le code pour inviter, un bot, ou un bot à
+ * chaque place qui reste — demandé par Pierre le 31 octobre 2026.
+ */
+test("une place libre propose le code, un bot, ou de remplir la table", async ({ page }) => {
+  test.setTimeout(120_000);
+  await seConnecter(page, "Pierre", "pierre");
+  await ouvrirUnSalon(page);
+  await cran(page, "Questions", "5").click();
+  await expect(page.getByText("1/8 joueurs")).toBeVisible();
+
+  const places = page.getByRole("button", { name: "Place libre" });
+  const bulle = page.getByRole("dialog", { name: "Place libre" });
+  await expect(places).toHaveCount(7);
+
+  // Toute la case se touche : elle s'étire à la hauteur de la place de
+  // l'hôte, et le bouton ne couvrait que le haut (31 octobre 2026).
+  const caseLibre = page.getByRole("list", { name: "Places du salon" }).getByRole("listitem").nth(1);
+  const [boite, bouton] = await Promise.all([caseLibre.boundingBox(), places.first().boundingBox()]);
+  expect(bouton!.height).toBeGreaterThanOrEqual(boite!.height - 8);
+
+  // Échap la referme, et rend le focus à la place touchée.
+  await places.first().click();
+  await expect(bulle.getByRole("button", { name: "Copier le code" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(bulle).toHaveCount(0);
+  await expect(places.first()).toBeFocused();
+
+  await places.first().click();
+  await bulle.getByRole("button", { name: "Ajouter un bot" }).click();
+  await expect(bulle).toHaveCount(0);
+  await expect(page.getByText("2/8 joueurs")).toBeVisible({ timeout: 20_000 });
+
+  await places.last().click();
+  await bulle.getByRole("button", { name: /Remplir avec des bots/ }).click();
+  await expect(page.getByText("8/8 joueurs")).toBeVisible({ timeout: 20_000 });
+  await expect(places).toHaveCount(0);
+});
+
+/**
+ * Un défilement fini avant l'ouverture ne referme pas la bulle.
+ *
+ * Le navigateur n'annonce un défilement qu'à l'image suivante : la page qui
+ * venait de défiler jusqu'à la place le disait après le clic, et la bulle se
+ * refermait à peine ouverte. Playwright défile ainsi avant chaque clic sur
+ * une place hors de l'écran — le parcours d'au-dessus échouait une fois sur
+ * deux (31 octobre 2026) —, comme un joueur qui touche la place dans la
+ * foulée d'un coup de molette.
+ *
+ * Défiler puis toucher dans la même tâche, et attendre deux images : le
+ * défilement est alors annoncé bulle ouverte, à coup sûr. Sans l'arrivée des
+ * places, qui les fait bouger d'elles-mêmes, et sur un écran assez bas pour
+ * que la page défile.
+ */
+test("une place touchée juste après un défilement garde sa bulle", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1280, height: 600 });
+  await seConnecter(page, "Pierre", "pierre");
+  await ouvrirUnSalon(page);
+  await expect(page.getByText("1/8 joueurs")).toBeVisible();
+  const bulle = page.getByRole("dialog", { name: "Place libre" });
+
+  const defile = await page.evaluate(async () => {
+    const deuxImages = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    window.scrollTo(0, 0);
+    await deuxImages();
+    window.scrollTo(0, document.documentElement.scrollHeight);
+    const y = window.scrollY;
+    document.querySelector<HTMLElement>('[aria-label="Place libre"]')!.click();
+    await deuxImages();
+    return y;
+  });
+  expect(defile, "la page n'a pas défilé : le parcours ne prouverait rien").toBeGreaterThan(50);
+  expect(await bulle.count(), "la bulle s'est refermée sur le défilement d'avant son ouverture").toBe(1);
+  await expect(bulle.getByRole("button", { name: "Copier le code" })).toBeFocused();
+
+  // Un défilement qui éloigne la place, lui, la referme toujours.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(bulle).toHaveCount(0);
 });
 
 /**
@@ -298,11 +402,10 @@ test("sans bot, le salon attend — et garde ses boutons pour compléter la tabl
 test("la certitude verrouille la question sans attendre le serveur", async ({ page }) => {
   test.setTimeout(120_000);
   await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/multi");
+  await ouvrirUnSalon(page);
   await cran(page, "Questions", "5").click();
   await cran(page, "Bots à la table", "3").click();
-  await page.getByRole("button", { name: "Lancer la partie" }).click();
-  await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("4/8 joueurs")).toBeVisible({ timeout: 20_000 });
   await page.getByRole("button", { name: "Lancer la partie" }).click();
 
   const proposition = page.getByTestId("proposition").first();
@@ -317,30 +420,33 @@ test("la certitude verrouille la question sans attendre le serveur", async ({ pa
 });
 
 /**
- * Le format vit dans la configuration de la partie, plus dans un mode à part.
+ * Le format se change au salon : une partie rapide devient des Playoffs.
  *
- * Les Playoffs à plusieurs avaient leur propre écran, atteint par un lien en
- * bas de celui-ci. C'est une variante du Multijoueur, pas un mode : elle
- * prend donc sa place en tête des réglages, entre « partie rapide » et les
- * trois BO. Le choix commande tout l'écran — le libellé des questions, le
- * programme des thèmes, le bouton, et jusqu'au code qu'on tape pour
- * rejoindre — puis décide de la porte : `creerPartieAction` ou
- * `creerPartieMatchAction`, deux salons qui restent distincts.
+ * Les Playoffs sont une variante du Multijoueur, pas un mode : leur format
+ * vit en tête des réglages, entre « partie rapide » et les trois BO. Depuis
+ * que la configuration s'est fondue dans le salon (30 octobre 2026), changer
+ * de format ouvre l'autre salon — deux tables distinctes en base — avec les
+ * mêmes réglages et les mêmes bots, sous un autre code.
  */
-test("le format choisi sur l'écran Multijoueur décide de la partie créée", async ({ page }) => {
+test("le format se change au salon : la partie rapide devient des Playoffs", async ({ page }) => {
   test.setTimeout(120_000);
   await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/multi");
+  await ouvrirUnSalon(page);
 
-  // Par défaut, la partie rapide : l'écran ne s'ouvre pas sur des Playoffs.
-  await expect(page.getByRole("button", { name: "Lancer la partie" })).toBeVisible({ timeout: 30_000 });
+  // Par défaut, la partie rapide : le salon ne s'ouvre pas sur des Playoffs.
+  await expect(page).toHaveURL(/\/multi\/[0-9a-f-]{36}$/);
+  await cran(page, "Bots à la table", "1").click();
+  await expect(page.getByText("2/8 joueurs")).toBeVisible({ timeout: 20_000 });
+  const codeRapide = (await page.locator(".duel-wobble").textContent())?.trim();
 
   await cran(page, "Format", "BO3").click();
-  await cran(page, "Questions par manche", "3").click();
-  await page.getByRole("button", { name: "Lancer les Playoffs" }).click();
-
   await expect(page).toHaveURL(/\/multi\/match\/[^/]+$/, { timeout: 30_000 });
   await expect(page.getByRole("heading", { name: "Salon des Playoffs" })).toBeVisible({ timeout: 30_000 });
+  // Le bot a suivi ; le code, lui, a changé avec la table.
+  await expect(page.getByText("2/8 joueurs")).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator(".duel-wobble")).not.toHaveText(codeRapide ?? "");
+  await cran(page, "Questions par manche", "3").click();
+  await expect(page.getByRole("button", { name: "Lancer les Playoffs" })).toBeEnabled();
 });
 
 test("le tuto des points passe au-dessus de la barre système", async ({ page }) => {
@@ -349,10 +455,7 @@ test("le tuto des points passe au-dessus de la barre système", async ({ page })
   // cliquables : un clic sur Menu quittait l'écran, la fenêtre encore ouverte.
   test.setTimeout(90_000);
   await seConnecter(page);
-  await page.goto("/multi");
-  await cran(page, "Questions", "5").click();
-  await page.getByRole("button", { name: "Lancer la partie" }).click();
-  await expect(page.getByRole("heading", { name: "Salon" })).toBeVisible({ timeout: 30_000 });
+  await ouvrirUnSalon(page);
 
   await page.getByRole("button", { name: /Comment on marque des points/ }).click();
   await expect(page.getByRole("dialog", { name: "Le barème" })).toBeVisible();
@@ -370,19 +473,19 @@ test("le tuto des points passe au-dessus de la barre système", async ({ page })
 });
 
 /**
- * L'hôte retouche les réglages au salon, et tout le monde le voit.
+ * L'hôte règle la partie à même les tuiles du salon, et le réglage tient.
  *
  * Changer d'avis sur le nombre de questions ou le temps demandait de fermer le
- * salon et d'en recréer un sous un autre code. Depuis le 14 octobre 2026,
- * « Modifier » ouvre les mêmes crans qu'à la création ; les puces suivent.
- * Et le salon n'a plus de « Quitter le salon » : on part par le menu de pause
- * ou la barre système.
+ * salon et d'en recréer un sous un autre code ; puis une fenêtre « Modifier »
+ * (14 octobre 2026). Depuis le 30 octobre, la configuration s'est fondue dans
+ * le salon : chaque cran part aussitôt, et se relit au retour. Le salon n'a
+ * toujours pas de « Quitter le salon » : on part par le menu de pause ou la
+ * barre système.
  */
-test("l'hôte retouche les réglages au salon, et les puces suivent", async ({ page }) => {
+test("l'hôte règle la partie à même les tuiles du salon, et le réglage tient", async ({ page }) => {
   test.setTimeout(90_000);
   await seConnecter(page);
   await partieContreUnBot(page, { lancer: false });
-  await expect(page.getByText("5 questions", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Quitter le salon" })).toHaveCount(0);
 
   // Le menu de pause, ouvert au salon, ne parle plus d'un chrono qui tourne.
@@ -393,12 +496,55 @@ test("l'hôte retouche les réglages au salon, et les puces suivent", async ({ p
   await page.keyboard.press("Escape");
   await expect(pause).toHaveCount(0);
 
-  await page.getByRole("button", { name: "Modifier les réglages" }).click();
-  const fenetre = page.getByRole("dialog", { name: "Réglages" });
   await cran(page, "Questions", "10").click();
   await cran(page, "Temps par question", "20 s").click();
-  await fenetre.getByRole("button", { name: "Enregistrer" }).click();
-  await expect(fenetre).toHaveCount(0);
-  await expect(page.getByText("10 questions", { exact: true })).toBeVisible({ timeout: 20_000 });
-  await expect(page.getByText("20 s par question", { exact: true })).toBeVisible();
+  // Écrit, et non seulement affiché : la page rechargée relit la partie.
+  await expect(page.getByRole("radiogroup", { name: "Temps par question" }).getByRole("radio", { checked: true })).toHaveText("20 s");
+  await page.waitForTimeout(1_500);
+  await page.reload();
+  await expect(page.getByRole("radiogroup", { name: "Questions" }).getByRole("radio", { checked: true })).toHaveText("10", { timeout: 30_000 });
+  await expect(page.getByRole("radiogroup", { name: "Temps par question" }).getByRole("radio", { checked: true })).toHaveText("20 s");
+});
+
+/**
+ * À deux, le projecteur se joue en face-à-face : un panneau chacun, soi à
+ * gauche, de part et d'autre des propositions — puis les deux scores en
+ * grand. La foule de huit, avec ses vedettes tirées du lot et son tableau de
+ * huit lignes, laissait l'écran vide à deux (30 octobre 2026).
+ */
+test("à deux, le projecteur se joue en face-à-face", async ({ page }) => {
+  test.setTimeout(180_000);
+  await seConnecter(page, "Pierre", "pierre");
+  await partieContreUnBot(page);
+  await jouerJusquAuProjecteur(page);
+
+  await expect(page.locator('[data-reveal-multi][data-format="face"]')).toBeVisible({ timeout: 30_000 });
+  const panneaux = page.locator("[data-panneau]");
+  await expect(panneaux).toHaveCount(2, { timeout: 20_000 });
+  await expect(panneaux.first()).toContainText("toi");
+  // Le face-à-face : avant le verdict, deux tuiles se font face et chacune dit
+  // ce qu'elle donnerait — « Si c'est ça : … » (lib/multi/trappes.ts).
+  await expect(page.locator("[data-si]")).toHaveCount(2, { timeout: 20_000 });
+  await expect(page.locator("[data-si]").first()).toContainText("Si c’est ça");
+  await expect(page.locator("[data-tuile][data-verdict=juste]").first()).toBeVisible({ timeout: 20_000 });
+
+  // Puis la course : le score de chacun monte sur son panneau, sans changer
+  // d'écran (1er novembre 2026).
+  await expect(page.locator('[data-reveal-multi="tableau"]')).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator("[data-panneau] [data-score]")).toHaveCount(2);
+
+  // La finale s'annonce, et la partie finit sur son podium, sur la même scène
+  // (lib/multi/podium.ts) : la deuxième marche, puis la première et sa victoire.
+  // « Auto » coupé : sinon le projecteur enchaînerait aussi, et sauterait une question.
+  await page.getByRole("button", { name: "Auto" }).click();
+  await expect(page.getByRole("button", { name: "Auto" })).toHaveAttribute("aria-pressed", "false");
+  for (let q = 2; q <= 5; q++) {
+    await page.getByRole("button", { name: "Question suivante" }).click();
+    await expect(page.getByText(`Question ${q}/5`)).toBeVisible({ timeout: 20_000 });
+  }
+  await expect(page.locator("[data-derniere-question]")).toBeVisible({ timeout: 10_000 });
+  await expect(page.locator("[data-podium] [data-marche]")).toHaveCount(2, { timeout: 60_000 });
+  await expect(page.locator("[data-podium] [data-marche][data-montee]")).toHaveCount(2, { timeout: 10_000 });
+  await expect(page.locator("[data-podium] [data-victoire]")).toBeVisible({ timeout: 5_000 });
+  await expect(page.locator("[data-podium-phrase]")).toContainText(/Victoire|Tu finis 2ᵉ/);
 });

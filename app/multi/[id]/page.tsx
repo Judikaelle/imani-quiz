@@ -6,6 +6,7 @@ import { getSessionUsername } from "@/lib/auth/session";
 import { getDuelDb } from "@/lib/duel/db";
 import { redirectionDeSalle } from "@/lib/multi/garde-salle";
 import { partiePourJoueur } from "@/lib/multi/salle";
+import { matieresDuSalon } from "@/lib/quiz/matieres-du-salon";
 import { navTransition } from "@/lib/nav/transition";
 
 /**
@@ -25,7 +26,7 @@ export default async function MultiRoomPage({ params }: { params: Promise<{ id: 
     <>
       <DuelStage />
       <ViewTransition {...navTransition}>
-        <MultiPlay partieId={id} username={username} />
+        <MultiPlay partieId={id} username={username} themes={await matieresDuSalon(username)} />
       </ViewTransition>
     </>
   );

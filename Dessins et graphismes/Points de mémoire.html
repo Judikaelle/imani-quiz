@@ -1,0 +1,1353 @@
+<title>Points de mémoire</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Doto:wght@500..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Une planche de cartes : question, info, dessin au pointillé, astuce.
+   Deux palettes : la feuille (papier, encres Riso) et la partie (la nuit du jeu). */
+:root {
+  --fond: #f1f0e9; --carte: #fbfbf7; --encre: #17161a; --gris: #5f5d58; --filet: #d6d4ca;
+  --accent: #b8156f; --alerte: #a8261c;
+  --d-encre: #17161a; --d-rose: #ff48b0; --d-bleu: #0078bf; --d-jaune: #f2c400;
+  --d-vert: #00a95c; --d-gris: #9a978e; --d-pale: #c9c6ba;
+  --d-rouge: #e3242b; --d-orange: #f2781c; --d-indigo: #3b3f9e; --d-violet: #8a4fd6;
+  --titre: "Doto", "IBM Plex Mono", ui-monospace, monospace;
+  --texte: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fond: #1a0e2e; --carte: #291645; --encre: #ffeaf6; --gris: #b795d8; --filet: #3d2560;
+    --accent: #ff7ccc; --alerte: #ff6b72;
+    --d-encre: #ffeaf6; --d-rose: #ff6fc4; --d-bleu: #6cb8ff; --d-jaune: #ffc63d;
+    --d-vert: #2ecc7e; --d-gris: #8f74b3; --d-pale: #4a3070;
+  --d-rouge: #ff5a63; --d-orange: #ff9d4d; --d-indigo: #8d8fff; --d-violet: #b48bff; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fond: #1a0e2e; --carte: #291645; --encre: #ffeaf6; --gris: #b795d8; --filet: #3d2560;
+  --accent: #ff7ccc; --alerte: #ff6b72;
+  --d-encre: #ffeaf6; --d-rose: #ff6fc4; --d-bleu: #6cb8ff; --d-jaune: #ffc63d;
+  --d-vert: #2ecc7e; --d-gris: #8f74b3; --d-pale: #4a3070;
+  --d-rouge: #ff5a63; --d-orange: #ff9d4d; --d-indigo: #8d8fff; --d-violet: #b48bff; color-scheme: dark;
+}
+/* La bascule de la page l'emporte sur le thème : elle vient après. */
+:root[data-palette="feuille"] {
+  --fond: #f1f0e9; --carte: #fbfbf7; --encre: #17161a; --gris: #5f5d58; --filet: #d6d4ca;
+  --accent: #b8156f; --alerte: #a8261c;
+  --d-encre: #17161a; --d-rose: #ff48b0; --d-bleu: #0078bf; --d-jaune: #f2c400;
+  --d-vert: #00a95c; --d-gris: #9a978e; --d-pale: #c9c6ba;
+  --d-rouge: #e3242b; --d-orange: #f2781c; --d-indigo: #3b3f9e; --d-violet: #8a4fd6; color-scheme: light;
+}
+:root[data-palette="partie"] {
+  --fond: #1a0e2e; --carte: #291645; --encre: #ffeaf6; --gris: #b795d8; --filet: #3d2560;
+  --accent: #ff7ccc; --alerte: #ff6b72;
+  --d-encre: #ffeaf6; --d-rose: #ff6fc4; --d-bleu: #6cb8ff; --d-jaune: #ffc63d;
+  --d-vert: #2ecc7e; --d-gris: #8f74b3; --d-pale: #4a3070;
+  --d-rouge: #ff5a63; --d-orange: #ff9d4d; --d-indigo: #8d8fff; --d-violet: #b48bff; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--fond); }
+body {
+  background: var(--fond); color: var(--encre);
+  font-family: var(--texte); font-size: 16px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 80px;
+  transition: background-color .3s, color .3s;
+}
+.page { max-width: 1160px; margin: 0 auto; display: grid; gap: 40px; }
+
+header { display: grid; gap: 16px; }
+.sur { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--gris); margin: 0; }
+h1 { font-family: var(--titre); font-weight: 850; font-size: clamp(46px, 9vw, 96px); line-height: .92; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+.chapo { font-size: 18px; max-width: 60ch; margin: 0; text-wrap: pretty; }
+.source { font-size: 14px; color: var(--gris); max-width: 72ch; margin: 0; }
+code { font-family: var(--mono); font-size: .9em; }
+
+.reglages { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+.bascule { display: inline-flex; border: 1px solid var(--filet); border-radius: 999px; padding: 3px; background: var(--carte); }
+.bascule button {
+  font: inherit; font-size: 14px; border: 0; background: transparent; color: var(--gris);
+  padding: 6px 14px; border-radius: 999px; cursor: pointer;
+}
+.bascule button[aria-pressed="true"] { background: var(--encre); color: var(--fond); }
+.bascule button:focus-visible, .toile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.son { font: inherit; font-size: 14px; border: 1px solid var(--filet); background: var(--carte); color: var(--gris); padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+.son[aria-pressed="true"] { color: var(--encre); border-color: var(--encre); }
+.rejouer {
+  position: absolute; top: 6px; right: 6px; font-family: var(--mono); font-size: 12px; color: var(--gris);
+  background: var(--carte); border: 1px solid var(--filet); border-radius: 999px; padding: 3px 10px; cursor: pointer;
+}
+.rejouer:hover { color: var(--encre); border-color: var(--gris); }
+.rejouer:focus-visible, .son:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.etiquettes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.tag {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .03em; line-height: 1.6;
+  padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap;
+  display: inline-block; vertical-align: 1px;
+}
+.tag.jeu { color: var(--gris); }
+.tag.complete { color: var(--d-bleu); }
+.tag.nouvelle { color: var(--accent); }
+.tag.corrige { color: var(--alerte); }
+.tag.question { color: var(--d-violet); }
+.choix { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.choix span { font-size: 14px; padding: 2px 10px; border-radius: 6px; border: 1px dashed var(--filet); color: var(--gris); }
+.choix .bon { border: 1px solid var(--accent); color: var(--accent); font-weight: 700; }
+.serie { display: grid; gap: 10px; max-width: 72ch; }
+.serie h2 { font-family: var(--titre); font-weight: 800; font-size: clamp(30px, 5vw, 48px); margin: 0; line-height: 1; text-wrap: balance; }
+.serie p { margin: 0; font-size: 17px; }
+
+.grille {
+  display: grid; gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+}
+.carte {
+  background: var(--carte); border: 1px solid var(--filet); border-radius: 10px;
+  padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+}
+.meta { display: flex; gap: 10px; align-items: baseline; font-family: var(--mono); font-size: 12px; color: var(--gris); letter-spacing: .04em; }
+.num { font-family: var(--titre); font-weight: 800; font-size: 20px; color: var(--encre); letter-spacing: 0; }
+.q { font-size: 17px; font-weight: 650; line-height: 1.3; margin: 0; text-wrap: balance; }
+.rep { margin: 0; font-weight: 750; color: var(--accent); font-size: 17px; }
+.lbl { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--gris); margin-right: 6px; }
+.rep .lbl { font-weight: 500; }
+.info { margin: 0; font-size: 15px; text-wrap: pretty; }
+figure { margin: 4px 0 0; margin-top: auto; display: grid; gap: 8px; }
+.toile {
+  display: block; width: 100%; padding: 0; border: 0; background: transparent;
+  border-radius: 6px; position: relative; color: inherit;
+}
+.toile canvas { display: block; width: 100%; aspect-ratio: 3 / 2; max-width: 100%; }
+figure figcaption, figure .legende { transition: opacity .5s ease; }
+figure.attente figcaption, figure.attente .legende { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { figure figcaption, figure .legende { transition: none; } }
+figcaption { font-size: 15px; font-weight: 600; text-wrap: pretty; border-top: 1px dashed var(--filet); padding-top: 10px; }
+figcaption .tag { margin-left: 4px; font-weight: 400; }
+.legende { margin: 0; font-size: 13px; color: var(--gris); }
+.puce { display: inline-block; width: .7em; height: .7em; border-radius: 50%; vertical-align: -.02em; margin-right: 4px; }
+.correction { margin: 0; font-size: 13px; color: var(--alerte); border-left: 2px solid var(--alerte); padding-left: 10px; }
+
+.trio { gap: 0; }
+.trio h3 { font-family: var(--titre); font-weight: 800; font-size: 26px; margin: 0; line-height: 1.05; }
+.trio .chapeau { margin: 6px 0 12px; font-size: 14px; color: var(--gris); }
+.sans { display: grid; gap: 4px; padding-block: 12px; border-top: 1px dashed var(--filet); }
+.sans .q { font-size: 15px; }
+.sans .rep, .sans .info { font-size: 14px; }
+.sans .pourquoi { margin: 0; font-size: 13px; color: var(--gris); font-style: italic; }
+
+.suite { display: grid; gap: 10px; max-width: 72ch; }
+.suite h2 { font-family: var(--titre); font-weight: 800; font-size: clamp(26px, 4vw, 36px); margin: 0; }
+.suite ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+
+@media (prefers-reduced-motion: reduce) { body { transition: none; } }
+</style>
+
+<div class="page">
+  <header>
+    <p class="sur">Tricky Quiz · le savais-tu ?</p>
+    <h1>Points de mémoire</h1>
+    <p class="chapo">Vingt questions du jeu. Pour chacune, une info qui tient en une ou deux phrases. Quand une astuce aide à s'en souvenir, un dessin au pointillé la montre : dix-sept dessins, et trois questions sans. Puis quinze questions nouvelles, choisies pour leur dessin. Sur chaque carte, l'info vient d'abord ; le dessin se révèle quand tu as eu le temps de la lire, élément par élément, avec un son pour chacun. Le son part au premier clic sur la page.</p>
+    <p class="source">Les questions viennent du lot de démo du jeu, <code>lib/duel/demo-questions.ts</code> : la base de Hyphe n'est pas joignable depuis ce poste. Les chiffres sont à revérifier sur source avant d'entrer dans le corpus.</p>
+    <div class="reglages">
+      <div class="bascule" role="group" aria-label="Palette des dessins">
+        <button type="button" id="p-feuille" data-p="feuille">Sur la feuille</button>
+        <button type="button" id="p-partie" data-p="partie">Dans la partie</button>
+      </div>
+      <button type="button" class="son" id="son" aria-pressed="true">♪ Son activé</button>
+      <div class="etiquettes">
+        <span class="tag jeu">astuce du jeu</span>
+        <span class="tag complete">astuce du jeu, complétée</span>
+        <span class="tag nouvelle">nouvelle astuce</span>
+        <span class="tag corrige">corrige le jeu</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="grille" id="grille"></main>
+
+  <section class="serie" aria-labelledby="t-serie">
+    <h2 id="t-serie">Quinze questions pensées pour le dessin</h2>
+    <p>Cette fois, on part du dessin : chaque question est choisie parce qu'un graphique au pointillé la fait retenir d'un coup d'œil. Les choix sont ceux qu'on proposerait en partie, la bonne réponse est entourée.</p>
+  </section>
+  <div class="grille" id="grille2"></div>
+
+  <section class="suite">
+    <h2>Pour la suite</h2>
+    <ul>
+      <li>Rien n'est branché dans le jeu : ces dessins vivent dans cette page.</li>
+      <li>Chaque dessin est une petite fonction qui sème ses points à partir d'une graine. Pour l'afficher dans « Le savais-tu ? », il faudrait qu'une question nomme son dessin, par un champ côté Hyphe.</li>
+      <li>L'astuce du yen (n° 10) est fausse dans le jeu. Elle est à corriger dans <code>lib/duel/demo-questions.ts</code>, quel que soit le choix pour les dessins.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+const W = 360, H = 240;
+
+const CARTES = [
+  { theme: "Géographie", q: "Quelle est la capitale de l'Australie ?", r: "Canberra",
+    info: "Sydney et Melbourne refusaient de céder l'une à l'autre : en 1908, on a choisi un site entre les deux, et Canberra a été bâtie de zéro.",
+    astuce: "La capitale, c'est le compromis : la ville du milieu, pas la plus célèbre.", source: "jeu", dessin: "canberra",
+    alt: "Deux nuages de points, Sydney et Melbourne, reliés par un pointillé ; Canberra est un petit point sur ce trait, plus près de Sydney." },
+  { theme: "Maths", q: "Combien de côtés a un hexagone ?", r: "6",
+    info: "La France métropolitaine tient dans un hexagone : trois côtés bordés par la mer, trois par la terre.",
+    astuce: "HEXa veut dire six, comme l'Hexagone : trois côtés de mer, trois de terre.", source: "complete", dessin: "hexagone",
+    legende: "Bleu : la mer. Encre : les frontières terrestres.",
+    alt: "Un hexagone en pointillé : Manche, Atlantique et Méditerranée en bleu, Rhin, Alpes et Pyrénées en encre." },
+  { theme: "Histoire", q: "En quelle année a eu lieu la Révolution française ?", r: "1789",
+    info: "Les États généraux s'ouvrent en mai 1789, et la Bastille tombe le 14 juillet.",
+    astuce: "17-8-9 : les trois derniers chiffres montent d'une marche à chaque fois.", source: "jeu", dessin: "marches",
+    alt: "Quatre colonnes de 1, 7, 8 et 9 points, qui forment un escalier." },
+  { theme: "Chimie", q: "Quel est le symbole chimique de l'or ?", r: "Au",
+    info: "Tout l'or extrait depuis le début de l'histoire tiendrait dans un cube d'environ 22 mètres de côté.",
+    astuce: "Au comme aurum, l'or en latin, et comme l'aurore, couleur d'or.", source: "jeu", dessin: "aurore",
+    alt: "Un soleil levant en points jaunes et roses au-dessus d'un horizon, marqué Au." },
+  { theme: "Sport", q: "Combien de joueurs compte une équipe de football sur le terrain ?", r: "11",
+    info: "Une équipe qui tombe à moins de sept joueurs, après des expulsions ou des blessures, ne peut pas continuer : le match s'arrête.",
+    astuce: "Un gardien, puis 4, 4 et 2 : la formation classique fait 11.", source: "nouvelle", dessin: "foot",
+    alt: "Un terrain en pointillé et onze points : un gardien, quatre défenseurs, quatre milieux, deux attaquants." },
+  { theme: "Astronomie", q: "Quelle planète est surnommée la « planète rouge » ?", r: "Mars",
+    info: "Sa poussière est chargée d'oxyde de fer : Mars est rouge parce que son sol a rouillé.",
+    astuce: "Rouge comme la rouille : c'est le fer de son sol qui s'est oxydé.", source: "jeu", dessin: "mars",
+    alt: "Une planète en points roses, ombrée de points d'encre." },
+  { theme: "Géographie", q: "Quel pays a la forme d'une botte ?", r: "Italie",
+    info: "La botte a un éperon, le Gargano, un talon, les Pouilles, et une pointe, la Calabre, tendue vers la Sicile.",
+    astuce: "La botte shoote dans le ballon sicilien.", source: "nouvelle", dessin: "italie",
+    alt: "La botte italienne en points bleus, et la Sicile en ballon rose devant sa pointe." },
+  { theme: "Corps humain", q: "Combien de dents a un adulte humain, en général ?", r: "32",
+    info: "Un enfant n'a que 20 dents de lait, et les quatre dents de sagesse de l'adulte ne sortent pas toujours.",
+    astuce: "Par quart de mâchoire : 2 incisives, 1 canine, 2 prémolaires, 3 molaires. 8 × 4 = 32.", source: "complete", dessin: "dents",
+    legende: '<span class="puce" style="background:var(--d-encre)"></span>incisives <span class="puce" style="background:var(--d-rose)"></span>canines <span class="puce" style="background:var(--d-bleu)"></span>prémolaires <span class="puce" style="background:var(--d-vert)"></span>molaires',
+    alt: "Deux arcades de seize points chacune, colorés par type de dent." },
+  { theme: "Géographie", q: "Quel est le plus petit pays du monde ?", r: "Vatican",
+    info: "0,44 km² et environ 800 habitants : on fait le tour de ses murs à pied en moins d'une heure.",
+    astuce: "Le pays dans la ville : à l'échelle de Rome, le Vatican tient dans un point.", source: "complete", dessin: "vatican",
+    legende: "À l'échelle : la commune de Rome, 1 287 km², et le Vatican, 0,44 km².",
+    alt: "Un grand disque de points pâles, Rome ; le Vatican est un seul point rose entouré." },
+  { theme: "Monnaies", q: "Quelle est la monnaie officielle du Japon ?", r: "Yen",
+    info: "Yen, yuan et won viennent du même caractère chinois, 圓, qui veut dire « rond » : la pièce de monnaie.",
+    astuce: "Trois pièces rondes, un seul mot : yen, yuan et won veulent tous dire « rond ».", source: "corrige", dessin: "pieces",
+    correction: "L'astuce actuelle du jeu dit « le mot le plus court pour l'île la plus petite ». Le Japon est pourtant presque quatre fois plus grand que la Corée du Sud, et « won » est aussi court que « yen ».",
+    alt: "Trois pièces en pointillé, yen, yuan et won : un même mot, rond." },
+  { theme: "Histoire", q: "Quel roi français est surnommé le « Roi-Soleil » ?", r: "Louis XIV",
+    info: "Roi à 4 ans, il a régné 72 ans, de 1643 à 1715 : le plus long règne de l'histoire de France.",
+    astuce: "Un soleil de 72 rayons : un par année de règne.", source: "complete", dessin: "soleil",
+    legende: "Un rayon par année de règne.",
+    alt: "Un soleil de points avec 72 rayons, marqué 72." },
+  { theme: "Biologie", q: "Quel gaz les plantes absorbent-elles principalement lors de la photosynthèse ?", r: "Dioxyde de carbone",
+    info: "Un arbre se construit surtout avec l'air : le carbone de son bois vient du CO₂, pas de la terre.",
+    astuce: "L'arbre aspire ce qu'on expire.", source: "jeu", dessin: "arbre",
+    alt: "Un arbre en points verts ; des molécules de CO₂ entrent à gauche, des molécules d'O₂ sortent à droite." },
+  { theme: "Corps humain", q: "Combien d'os compte le corps humain adulte ?", r: "206",
+    info: "Un bébé naît avec près de 300 os, qui se soudent en grandissant.",
+    astuce: "Plus de la moitié de nos os sont dans les mains et les pieds : 106 sur 206.", source: "nouvelle", dessin: "os",
+    alt: "206 billes en grille : 106 roses pour les mains et les pieds, 100 pâles pour le reste." },
+  { theme: "Géographie", q: "Quel est le plus grand océan du monde ?", r: "Pacifique",
+    info: "Le Pacifique couvre environ 165 millions de km² : plus que toutes les terres émergées réunies.",
+    astuce: "Toutes les terres du monde tiendraient dans le Pacifique, avec de la place en trop.", source: "nouvelle", dessin: "pacifique",
+    alt: "Deux spirales de points : 165 bleus pour le Pacifique, 149 pour toutes les terres." },
+  { theme: "Géographie", q: "Quel est le plus grand désert chaud du monde ?", r: "Sahara",
+    info: "Le Sahara fait à peu près la taille des États-Unis. Le plus grand désert tout court, c'est l'Antarctique.",
+    astuce: "Le piège est le mot « chaud » : sans lui, la bonne réponse serait l'Antarctique.", source: "nouvelle", dessin: "sahara",
+    alt: "Deux spirales de points : 142 bleus pour l'Antarctique glacé, 92 roses pour le Sahara." },
+  { theme: "Jeux", q: "Quel pays a inventé le jeu d'échecs, selon l'origine la plus communément admise ?", r: "Inde",
+    info: "Le chaturanga, l'ancêtre des échecs, apparaît en Inde vers le VIᵉ siècle.",
+    astuce: "La légende indienne de Sissa : un grain sur la première case, deux sur la deuxième, et le royaume n'y suffit plus.", source: "nouvelle", dessin: "echiquier",
+    legende: "Les grains doublent à chaque case. Dès la 8ᵉ, ils ne tiennent plus.",
+    alt: "Un échiquier dont les cases se remplissent de grains qui doublent, jusqu'à être pleines." },
+  { theme: "Physique", q: "Quel instrument mesure la pression atmosphérique ?", r: "Baromètre",
+    info: "Torricelli l'invente en 1643 : l'air pèse assez pour soutenir une colonne de mercure d'environ 76 cm.",
+    astuce: "Baro-, du grec baros, « le poids » : le baromètre pèse l'air.", source: "nouvelle", dessin: "barometre",
+    alt: "Un tube de Torricelli : le poids de l'air pousse sur une cuve et soutient 76 cm de mercure." },
+];
+
+const SANS = [
+  { q: "Quel est le plus long fleuve du monde ?", r: "Nil",
+    info: "Le Nil mesure environ 6 650 km et l'Amazone 6 400, mais certaines mesures récentes donnent l'avantage à l'Amazone.",
+    pourquoi: "La réponse dépend d'une mesure contestée, pas d'un truc à retenir." },
+  { q: "Combien de temps faut-il à la lumière du Soleil pour atteindre la Terre, environ ?", r: "8 minutes",
+    info: "Si le Soleil s'éteignait, on continuerait à le voir pendant 8 minutes et 20 secondes.",
+    pourquoi: "Il y a un calcul, pas une image : 150 millions de km divisés par 300 000 km/s." },
+  { q: "Qui a peint La Joconde ?", r: "Léonard de Vinci",
+    info: "Léonard l'a emportée en France, où François Ier l'a acquise : c'est pour ça qu'elle est au Louvre.",
+    pourquoi: "C'est une anecdote : aucun dessin n'aide à retenir le nom." },
+];
+
+const TAGS = { question: "nouvelle question", jeu: "astuce du jeu", complete: "astuce du jeu, complétée", nouvelle: "nouvelle astuce", corrige: "corrige le jeu" };
+
+// --- Le semeur : chaque dessin pose des points, chacun avec son instant d'apparition t (0 → 1).
+
+function rngDe(graine) {
+  let a = 0;
+  for (const ch of graine) a = (a * 31 + ch.charCodeAt(0)) | 0;
+  return () => {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function distSeg(x, y, [ax, ay], [bx, by]) {
+  const dx = bx - ax, dy = by - ay, u = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
+  return Math.hypot(x - ax - u * dx, y - ay - u * dy);
+}
+function distBord(x, y, pts) {
+  let m = Infinity;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) m = Math.min(m, distSeg(x, y, pts[j], pts[i]));
+  return m;
+}
+
+function dansPoly(x, y, pts) {
+  let d = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [xi, yi] = pts[i], [xj, yj] = pts[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) d = !d;
+  }
+  return d;
+}
+
+function planche(graine) {
+  const rng = rngDe(graine), points = [], textes = [], etapes = [{ son: null }];
+  let etape = 0;
+  const val = (v, x, y) => (typeof v === "function" ? v(x, y) : v);
+  const P = {
+    rng,
+    // Ouvre un élément important : tout ce qui suit apparaît ensemble, avec ce son.
+    etape(son = "goutte") { etapes.push({ son }); etape = etapes.length - 1; },
+    // dt : le retard du point dans son étape, en secondes.
+    point(x, y, r = 2, c = "encre", dt = 0) { points.push({ x, y, r, c, e: etape, dt }); },
+    ligne(x1, y1, x2, y2, o = {}) {
+      const { pas = 7, r = 1.8, c = "encre", t0 = 0, t1 = t0 } = o;
+      const n = Math.max(1, Math.round(Math.hypot(x2 - x1, y2 - y1) / pas));
+      for (let i = 0; i <= n; i++) {
+        const k = i / n;
+        P.point(x1 + (x2 - x1) * k, y1 + (y2 - y1) * k, r, c, t0 + (t1 - t0) * k);
+      }
+    },
+    trace(pts, o = {}) {
+      const { ferme = false, pas = 7, r = 1.8, c = "encre", t0 = 0, t1 = 0.5 } = o;
+      const s = ferme ? [...pts, pts[0]] : pts, cum = [0];
+      for (let i = 1; i < s.length; i++) cum.push(cum[i - 1] + Math.hypot(s[i][0] - s[i - 1][0], s[i][1] - s[i - 1][1]));
+      const total = cum[cum.length - 1], n = Math.max(1, Math.round(total / pas));
+      let j = 1;
+      for (let k = 0; k < (ferme ? n : n + 1); k++) {
+        const d = (k * total) / n;
+        while (j < s.length - 1 && cum[j] < d) j++;
+        const L = cum[j] - cum[j - 1] || 1, u = (d - cum[j - 1]) / L;
+        P.point(s[j - 1][0] + (s[j][0] - s[j - 1][0]) * u, s[j - 1][1] + (s[j][1] - s[j - 1][1]) * u, r, c, t0 + ((t1 - t0) * k) / n);
+      }
+    },
+    cercle(cx, cy, R, o = {}) {
+      const { pas = 7, r = 1.8, c = "encre", t0 = 0, t1 = t0 } = o;
+      const n = Math.max(3, Math.round((Math.PI * 2 * R) / pas));
+      for (let i = 0; i < n; i++) {
+        const a = -Math.PI / 2 + (Math.PI * 2 * i) / n;
+        P.point(cx + R * Math.cos(a), cy + R * Math.sin(a), r, c, t0 + ((t1 - t0) * i) / n);
+      }
+    },
+    // Semis à écart minimal (bruit bleu). « proba » éclaircit après coup, ce qui garde l'écart.
+    semer(dedans, box, o = {}) {
+      const { d = 5, r = 1.8, c = "encre", t = null, t0 = 0, t1 = 0.25, proba = null, essais = 14 } = o;
+      const [x0, y0, x1, y1] = box, cell = d / Math.SQRT2;
+      const gw = Math.ceil((x1 - x0) / cell) + 1, gh = Math.ceil((y1 - y0) / cell) + 1, grille = new Array(gw * gh);
+      const nb = Math.ceil(((x1 - x0) * (y1 - y0)) / (d * d) * essais);
+      for (let k = 0; k < nb; k++) {
+        const x = x0 + rng() * (x1 - x0), y = y0 + rng() * (y1 - y0);
+        if (!dedans(x, y)) continue;
+        const gx = Math.floor((x - x0) / cell), gy = Math.floor((y - y0) / cell);
+        let libre = true;
+        for (let yy = Math.max(0, gy - 2); yy <= Math.min(gh - 1, gy + 2) && libre; yy++)
+          for (let xx = Math.max(0, gx - 2); xx <= Math.min(gw - 1, gx + 2); xx++) {
+            const q = grille[yy * gw + xx];
+            if (q && (q[0] - x) ** 2 + (q[1] - y) ** 2 < d * d) { libre = false; break; }
+          }
+        if (!libre) continue;
+        grille[gy * gw + gx] = [x, y];
+        if (proba && rng() > proba(x, y)) continue;
+        P.point(x, y, val(r, x, y), val(c, x, y), t ? t(x, y) : t0 + (t1 - t0) * rng());
+      }
+    },
+    disque(cx, cy, R, o) { P.semer((x, y) => (x - cx) ** 2 + (y - cy) ** 2 <= R * R, [cx - R, cy - R, cx + R, cy + R], o); },
+    spirale(cx, cy, n, o = {}) {
+      const { ecart = 5, r = 2, c = "encre", t0 = 0, t1 = 1 } = o;
+      for (let i = 0; i < n; i++) {
+        const rr = ecart * Math.sqrt(i + 0.5), a = i * 2.39996, u = i / Math.max(1, n - 1);
+        P.point(cx + rr * Math.cos(a), cy + rr * Math.sin(a), typeof r === "function" ? r(u) : r, typeof c === "function" ? c(u) : c, t0 + (t1 - t0) * u);
+      }
+    },
+    // Une bille : une sphère en pointillé fin, éclairée d'en haut à gauche, au bord net.
+    bille(cx, cy, R, c, t) {
+      P.semer((x, y) => (x - cx) ** 2 + (y - cy) ** 2 <= R * R, [cx - R, cy - R, cx + R, cy + R], {
+        d: Math.min(1.9, Math.max(0.75, R / 6)), r: Math.min(0.95, Math.max(0.45, R / 9)), c, essais: 24,
+        proba: (x, y) => { const nx = (x - cx) / R, ny = (y - cy) / R; return 0.5 + 0.5 * Math.min(1, Math.max(0, 0.4 + 0.5 * (nx * 0.6 + ny * 0.8) + 0.4 * (nx * nx + ny * ny))); },
+        t: () => t + rng() * 0.02,
+      });
+      const n = Math.max(10, Math.round((Math.PI * 2 * R) / Math.min(2.4, Math.max(1, R / 4))));
+      for (let i = 0; i < n; i++) { const a = (Math.PI * 2 * i) / n; P.point(cx + R * Math.cos(a), cy + R * Math.sin(a), Math.min(0.9, Math.max(0.4, R / 11)), c, t + 0.01); }
+    },
+    texte(x, y, s, o = {}) { textes.push({ x, y, s, taille: 12.5, c: "gris", police: "mono", aligne: "center", gras: false, e: etape, ...o }); },
+  };
+  return { P, points, textes, etapes };
+}
+
+// --- Les dix-sept dessins, en unités de 360 × 240.
+// Une seule idée par dessin. Ce qui est posé avant le premier P.etape() est le décor, semé d'un coup ;
+// chaque P.etape(son) ouvre ensuite un élément important, révélé l'un après l'autre avec son son.
+
+const dist = (x, y, cx, cy) => Math.hypot(x - cx, y - cy);
+const borne = (u) => Math.max(0, Math.min(1, u));
+
+const DESSINS = {
+  canberra(P) {
+    const S = [262, 92], M = [98, 156], k = 0.32, C = [S[0] + (M[0] - S[0]) * k, S[1] + (M[1] - S[1]) * k];
+    const L = Math.hypot(M[0] - S[0], M[1] - S[1]), e = [(M[0] - S[0]) / L, (M[1] - S[1]) / L];
+    const nuage = (Q, c) => P.disque(Q[0], Q[1], 40, {
+      d: 2.4, r: (x, y) => 1.2 - 0.6 * dist(x, y, Q[0], Q[1]) / 40, c,
+      proba: (x, y) => 1 - 0.85 * Math.pow(dist(x, y, Q[0], Q[1]) / 40, 1.3),
+      t: (x, y) => 0.3 * dist(x, y, Q[0], Q[1]) / 40,
+    });
+    P.etape("souffle");
+    nuage(S, "rose");
+    P.texte(S[0], S[1] - 54, "Sydney", { c: "encre", police: "sans", taille: 15 });
+    P.etape("souffle");
+    nuage(M, "bleu");
+    P.texte(M[0], M[1] + 56, "Melbourne", { c: "encre", police: "sans", taille: 15 });
+    P.etape("tic");
+    P.ligne(S[0] + e[0] * 46, S[1] + e[1] * 46, C[0] - e[0] * 12, C[1] - e[1] * 12, { pas: 4.5, r: 0.8, c: "gris", t0: 0, t1: 0.2 });
+    P.ligne(M[0] - e[0] * 46, M[1] - e[1] * 46, C[0] + e[0] * 12, C[1] + e[1] * 12, { pas: 4.5, r: 0.8, c: "gris", t0: 0, t1: 0.2 });
+    P.etape("carillon");
+    P.bille(C[0], C[1], 7, "encre", 0);
+    P.texte(C[0], C[1] + 26, "Canberra", { c: "encre", police: "sans", taille: 17, gras: true });
+  },
+
+  hexagone(P) {
+    const cx = 180, cy = 120, R = 92;
+    const v = (k) => { const a = ((-90 + 60 * k) * Math.PI) / 180; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; };
+    const poly = [0, 1, 2, 3, 4, 5].map(v);
+    [[5, 0, "bleu"], [0, 1, "encre"], [1, 2, "encre"], [2, 3, "bleu"], [3, 4, "encre"], [4, 5, "bleu"]].forEach(([a, b, c]) => {
+      const A = v(a), B = v(b);
+      P.etape("goutte");
+      P.semer((x, y) => distSeg(x, y, A, B) < 10 && dansPoly(x, y, poly), [Math.min(A[0], B[0]) - 11, Math.min(A[1], B[1]) - 11, Math.max(A[0], B[0]) + 11, Math.max(A[1], B[1]) + 11], {
+        d: 1.6, r: 0.65, c, proba: (x, y) => Math.exp(-distSeg(x, y, A, B) / 2.8),
+      });
+      P.ligne(A[0], A[1], B[0], B[1], { pas: 3.2, r: 1.2, c, t0: 0, t1: 0.2 });
+    });
+    P.etape("carillon");
+    P.texte(cx, cy + 3, "6", { police: "titre", taille: 72, c: "encre" });
+  },
+
+  marches(P) {
+    const xs = [84, 148, 212, 276], ch = [1, 7, 8, 9], bas = 186, pas = 18;
+    ch.forEach((n, j) => {
+      for (let i = 0; i < n; i++) {
+        P.etape(i === n - 1 && j === 3 ? "carillon" : "goutte");
+        P.bille(xs[j], bas - i * pas, 6.2, j ? "rose" : "encre", 0);
+        if (i === 0) P.texte(xs[j], bas + 34, String(n), { police: "titre", taille: 32, c: "encre" });
+      }
+    });
+  },
+
+  aurore(P) {
+    const cx = 180, hz = 156, R = 86;
+    P.ligne(20, hz + 4, 340, hz + 4, { pas: 3.4, r: 0.9, c: "encre" });
+    P.etape("souffle");
+    // Le soleil se lève : le haut d'abord.
+    P.semer((x, y) => dist(x, y, cx, hz) < R && y < hz, [cx - R, hz - R, cx + R, hz], {
+      d: 1.9, r: (x, y) => 1.35 - 0.6 * dist(x, y, cx, hz) / R,
+      c: (x, y) => (P.rng() < Math.pow(dist(x, y, cx, hz) / R, 1.5) ? "rose" : "jaune"),
+      proba: (x, y) => 1 - 0.3 * Math.pow(dist(x, y, cx, hz) / R, 2),
+      t: (x, y) => 0.6 * (1 - (hz - y) / R),
+    });
+    P.semer((x, y) => { const d = dist(x, y, cx, hz); return d >= R && d < R + 30 && y < hz; }, [cx - R - 30, hz - R - 30, cx + R + 30, hz], {
+      d: 2.2, r: 0.6, c: "rose", proba: (x, y) => 0.7 * Math.pow(1 - (dist(x, y, cx, hz) - R) / 30, 2.2), t0: 0.4, t1: 0.7,
+    });
+    P.etape("carillon");
+    P.texte(cx, hz + 46, "Au", { police: "titre", taille: 44, c: "encre" });
+  },
+
+  foot(P) {
+    const x0 = 26, y0 = 24, x1 = 334, y1 = 196;
+    P.trace([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], { ferme: true, pas: 4, r: 0.6, c: "gris" });
+    P.ligne(180, y0, 180, y1, { pas: 4, r: 0.6, c: "gris" });
+    [[50, [110]], [110, [44, 88, 132, 176]], [216, [44, 88, 132, 176]], [286, [88, 132]]].forEach(([x, ys], j) => {
+      ys.forEach((y, i) => {
+        P.etape("goutte");
+        P.bille(x, y, 8.5, j ? "rose" : "bleu", 0);
+        if (i === 0) P.texte(x, 222, String(ys.length), { police: "titre", taille: 24, c: "encre" });
+      });
+    });
+  },
+
+  mars(P) {
+    const cx = 180, cy = 112, R = 94, L = [-0.6, -0.7];
+    const lum = (x, y) => {
+      const nx = (x - cx) / R, ny = (y - cy) / R, nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
+      return borne(((nx * L[0] + ny * L[1]) * 0.8 + nz * 0.55) / 0.92);
+    };
+    P.etape("souffle");
+    P.semer((x, y) => dist(x, y, cx, cy) < R, [cx - R, cy - R, cx + R, cy + R], {
+      d: 1.9, r: (x, y) => 0.55 + 0.4 * (1 - lum(x, y)),
+      proba: (x, y) => Math.min(1, 0.1 + 0.9 * Math.pow(1 - lum(x, y), 1.3)),
+      c: (x, y) => { const l = lum(x, y); return P.rng() < (1 - l) ** 2 * 0.95 ? "encre" : "rose"; },
+      t: (x, y) => 0.6 * dist(x, y, cx, cy) / R,
+    });
+    P.etape("carillon");
+    P.texte(cx, 226, "rouille", { c: "rose", police: "sans", gras: true, taille: 17 });
+  },
+
+  italie(P) {
+    const pts = [
+      [92, 22], [124, 16], [152, 20], [178, 30], [186, 44], [172, 52], [168, 64],
+      [178, 82], [196, 102], [214, 118], [238, 126], [252, 124], [248, 138],
+      [262, 146], [284, 156], [304, 168], [316, 182], [306, 186], [290, 178], [276, 176],
+      [262, 168], [258, 178], [262, 194], [256, 210], [246, 224], [238, 222], [240, 206], [232, 190],
+      [222, 176], [204, 160], [184, 146], [164, 128], [148, 108], [132, 90], [120, 80], [104, 78], [86, 72], [80, 52], [84, 34],
+    ];
+    P.etape("souffle");
+    P.semer((x, y) => dansPoly(x, y, pts), [78, 14, 318, 226], { d: 1.9, r: 0.75, c: "bleu", proba: (x, y) => 0.3 + 0.7 * Math.exp(-distBord(x, y, pts) / 6), t: (x, y) => 0.6 * (y - 14) / 212 });
+    P.trace(pts, { ferme: true, pas: 2.8, r: 0.75, c: "encre", t0: 0, t1: 0.6 });
+    P.etape("tic");
+    [[214, 216], [222, 222], [214, 228]].forEach(([y1, y2]) => P.ligne(236, y1, 226, y2, { pas: 2.4, r: 0.7, c: "gris", t0: 0, t1: 0.1 }));
+    P.etape("carillon");
+    P.bille(206, 222, 13, "rose", 0);
+  },
+
+  dents(P) {
+    const types = "MMMPPCIIIICPPMMM", taille = { M: 7, P: 5.8, C: 5.8, I: 5 }, coul = { M: "vert", P: "bleu", C: "rose", I: "encre" };
+    // Quart par quart, de l'incisive à la dernière molaire : 2, 1, 2, 3.
+    [[106, 1, [7, 6, 5, 4, 3, 2, 1, 0]], [106, 1, [8, 9, 10, 11, 12, 13, 14, 15]], [134, -1, [7, 6, 5, 4, 3, 2, 1, 0]], [134, -1, [8, 9, 10, 11, 12, 13, 14, 15]]].forEach(([cy, sens, ks]) => {
+      ks.forEach((k) => {
+        const a = Math.PI - 0.16 - ((Math.PI - 0.32) * k) / 15;
+        P.etape(types[k] === "M" ? "tic" : "goutte");
+        P.bille(180 + 118 * Math.cos(a), cy - sens * 80 * Math.sin(a), taille[types[k]], coul[types[k]], 0);
+      });
+    });
+    P.etape("carillon");
+    P.texte(180, 121, "8 × 4", { police: "titre", taille: 28, c: "encre" });
+  },
+
+  vatican(P) {
+    const cx = 190, cy = 116, R = 94, V = [160, 106];
+    P.disque(cx, cy, R, {
+      d: 2.3, r: (x, y) => 0.75 - 0.25 * dist(x, y, cx, cy) / R, c: "pale",
+      proba: (x, y) => (dist(x, y, V[0], V[1]) < 10 ? 0 : 0.92 - 0.82 * Math.pow(dist(x, y, cx, cy) / R, 0.7)),
+    });
+    P.cercle(cx, cy, R, { pas: 3.2, r: 0.5, c: "gris" });
+    P.texte(cx, cy + R + 16, "Rome", { c: "encre", police: "sans", taille: 15 });
+    P.etape("goutte");
+    P.cercle(V[0], V[1], 13, { pas: 2.8, r: 0.85, c: "rose", t0: 0, t1: 0.3 });
+    P.etape("carillon");
+    P.point(V[0], V[1], 1.8, "rose", 0);
+    P.texte(V[0] - 20, V[1], "Vatican", { aligne: "right", c: "rose", police: "sans", gras: true, taille: 15 });
+  },
+
+  pieces(P) {
+    const xs = [66, 180, 294], cy = 98, R = 48, c3 = ["rose", "bleu", "vert"], sym = ["¥", "¥", "₩"], mots = ["yen", "yuan", "won"];
+    xs.forEach((x, i) => {
+      P.etape("goutte");
+      P.semer((px, py) => { const d = dist(px, py, x, cy); return d <= R && d > R - 8; }, [x - R, cy - R, x + R, cy + R], {
+        d: 1.4, r: 0.6, c: c3[i], proba: (px, py) => 0.35 + 0.65 * (dist(px, py, x, cy) - (R - 8)) / 8,
+        t: (px, py) => 0.25 * ((Math.atan2(py - cy, px - x) + Math.PI) / (2 * Math.PI)),
+      });
+      P.texte(x, cy + 2, sym[i], { police: "sans", taille: 42, gras: true, c: c3[i] });
+      P.texte(x, cy + R + 22, mots[i], { police: "sans", taille: 17, gras: true, c: "encre" });
+    });
+    P.etape("carillon");
+    P.texte(180, 222, "= « rond »", { c: "encre", police: "sans", taille: 17 });
+  },
+
+  soleil(P) {
+    const cx = 180, cy = 120;
+    P.etape("souffle");
+    P.disque(cx, cy, 34, {
+      d: 1.8, r: (x, y) => 0.9 - 0.3 * dist(x, y, cx, cy) / 34,
+      c: (x, y) => (P.rng() < Math.pow(dist(x, y, cx, cy) / 34, 1.4) ? "rose" : "jaune"),
+      proba: (x, y) => 1 - 0.35 * Math.pow(dist(x, y, cx, cy) / 34, 2),
+      t: (x, y) => 0.3 * dist(x, y, cx, cy) / 34,
+    });
+    // Un rayon par année de règne.
+    for (let k = 0; k < 72; k++) {
+      const a = ((-90 + k * 5) * Math.PI) / 180;
+      P.etape("tic");
+      for (let j = 0; j < 7; j++) { const rr = 46 + j * 8; P.point(cx + rr * Math.cos(a), cy + rr * Math.sin(a), 1.3 - j * 0.12, j < 3 ? "jaune" : "rose", j * 0.015); }
+    }
+    P.etape("carillon");
+    P.texte(cx, cy + 2, "72", { police: "titre", taille: 30, c: "encre" });
+  },
+
+  arbre(P) {
+    P.semer((x, y) => x > 171 && x < 189 && y > 146 && y < 219, [171, 146, 189, 219], { d: 1.5, r: 0.6, c: "encre", proba: (x) => 0.25 + 0.75 * Math.pow((x - 171) / 18, 1.4) });
+    const houppier = [[180, 92, 50], [142, 118, 34], [218, 118, 34]];
+    const ombre = (x, y) => borne(0.5 + ((x - 180) / 76) * 0.55 + ((y - 102) / 56) * 0.75);
+    P.semer((x, y) => houppier.some(([a, b, r]) => (x - a) ** 2 + (y - b) ** 2 < r * r), [108, 42, 252, 152], {
+      d: 1.9, r: (x, y) => 0.6 + 0.35 * ombre(x, y),
+      c: (x, y) => (P.rng() < ombre(x, y) ** 2 * 0.45 ? "encre" : "vert"),
+      proba: (x, y) => 0.2 + 0.8 * ombre(x, y),
+    });
+    for (let i = 0; i < 4; i++) {
+      const x = 30 + i * 20, y = 108 + 8 * Math.sin(i * 1.3);
+      P.etape("goutte");
+      P.point(x - 5, y, 2, "rose", 0); P.point(x, y, 2.6, "encre", 0); P.point(x + 5, y, 2, "rose", 0);
+      if (i === 0) P.texte(60, 146, "CO₂", { c: "encre", police: "sans", gras: true, taille: 18 });
+    }
+    for (let i = 0; i < 3; i++) {
+      const x = 272 + i * 26, y = 108 + 8 * Math.sin(i * 1.3 + 0.5);
+      P.etape(i === 2 ? "carillon" : "goutte");
+      P.point(x - 2.8, y, 2, "rose", 0); P.point(x + 2.8, y, 2, "rose", 0);
+      if (i === 0) P.texte(298, 146, "O₂", { c: "encre", police: "sans", gras: true, taille: 18 });
+    }
+  },
+
+  os(P) {
+    const par = 20, e = 14.2, x0 = 180 - ((par - 1) * e) / 2, y0 = 30;
+    for (let i = 0; i < 206; i++) {
+      P.etape(i < 106 ? "goutte" : "tic");
+      P.bille(x0 + (i % par) * e, y0 + Math.floor(i / par) * e, 4.9, i < 106 ? "rose" : "pale", 0);
+    }
+    P.etape("carillon");
+    P.texte(180, 214, "106 dans les mains et les pieds", { c: "rose", police: "sans", gras: true, taille: 16 });
+  },
+
+  pacifique(P) {
+    P.etape("souffle");
+    P.spirale(100, 108, 165, { ecart: 5, r: (u) => 2.3 - 1.2 * Math.sqrt(u), c: "bleu", t0: 0, t1: 0.7 });
+    P.texte(100, 198, "Pacifique", { c: "encre", police: "sans", gras: true, taille: 16 });
+    P.etape("souffle");
+    P.spirale(264, 108, 149, { ecart: 5, r: (u) => 2.3 - 1.2 * Math.sqrt(u), c: "vert", t0: 0, t1: 0.7 });
+    P.texte(264, 198, "toutes les terres", { c: "encre", police: "sans", gras: true, taille: 16 });
+    P.etape("carillon");
+    P.texte(182, 108, ">", { police: "titre", taille: 38, c: "encre" });
+  },
+
+  sahara(P) {
+    P.etape("souffle");
+    P.spirale(104, 106, 142, { ecart: 5, r: (u) => 2.3 - 1.2 * Math.sqrt(u), c: "bleu", t0: 0, t1: 0.7 });
+    P.texte(104, 196, "Antarctique", { c: "bleu", police: "sans", gras: true, taille: 16 });
+    P.etape("carillon");
+    P.spirale(264, 106, 92, { ecart: 5, r: (u) => 2.3 - 1.2 * Math.sqrt(u), c: (u) => (P.rng() < 0.7 * u ** 1.3 ? "jaune" : "rose"), t0: 0, t1: 0.5 });
+    P.texte(264, 196, "Sahara", { c: "rose", police: "sans", gras: true, taille: 16 });
+  },
+
+  echiquier(P) {
+    const s = 25, x0 = 180 - 4 * s, y0 = 120 - 4 * s;
+    for (let i = 0; i <= 8; i++) {
+      P.ligne(x0 + i * s, y0, x0 + i * s, y0 + 8 * s, { pas: 3, r: 0.45, c: "pale" });
+      P.ligne(x0, y0 + i * s, x0 + 8 * s, y0 + i * s, { pas: 3, r: 0.45, c: "pale" });
+    }
+    // Case après case, les grains doublent.
+    for (let i = 0; i < 64; i++) {
+      const cxl = x0 + (i % 8) * s, cyl = y0 + Math.floor(i / 8) * s;
+      P.etape(i < 7 ? "goutte" : "tic");
+      if (i < 7) {
+        const n = 2 ** i, k = Math.ceil(Math.sqrt(n)), rangs = Math.ceil(n / k), pas = (s - 6) / k, r = Math.min(2.2, pas * 0.32), dy = ((k - rangs) * pas) / 2;
+        for (let j = 0; j < n; j++) P.point(cxl + 3 + pas * ((j % k) + 0.5), cyl + 3 + dy + pas * (Math.floor(j / k) + 0.5), r, "rose", 0);
+      } else {
+        const f = Math.pow((i - 7) / 56, 0.7);
+        P.semer(() => true, [cxl + 1.5, cyl + 1.5, cxl + s - 1.5, cyl + s - 1.5], { d: 1.5, r: 0.5 + 0.15 * f, c: "encre", proba: () => 0.18 + 0.82 * f, essais: 8, t0: 0, t1: 0.05 });
+      }
+    }
+  },
+
+  barometre(P) {
+    const o = { pas: 3, r: 0.75, c: "gris" };
+    P.trace([[84, 176], [84, 220], [276, 220], [276, 176]], o);
+    P.trace([[168, 202], [168, 30], [192, 30], [192, 202]], o);
+    P.etape("goutte");
+    const fleche = (x) => {
+      P.ligne(x, 80, x, 182, { pas: 3.4, r: 1, c: "bleu", t0: 0, t1: 0.25 });
+      for (let j = 1; j <= 4; j++) { P.point(x - j * 1.7, 182 - j * 1.9, 1, "bleu", 0.25); P.point(x + j * 1.7, 182 - j * 1.9, 1, "bleu", 0.25); }
+    };
+    fleche(108);
+    P.texte(112, 62, "poids de l'air", { c: "bleu", police: "sans", gras: true, taille: 14 });
+    P.etape("goutte");
+    fleche(140);
+    // Le mercure monte dans le tube.
+    P.etape("souffle");
+    P.semer((x, y) => !(x > 165 && x < 195 && y < 206), [87, 188, 273, 218], { d: 1.6, r: 0.6, c: "encre", proba: (x, y) => 0.45 + 0.55 * (y - 188) / 30, t0: 0, t1: 0.15 });
+    P.semer(() => true, [170.5, 66, 189.5, 204], { d: 1.5, r: 0.6, c: "encre", proba: (x) => 0.35 + 0.65 * Math.pow(Math.abs(x - 180) / 9.5, 1.4), t: (x, y) => 0.15 + (0.7 * (204 - y)) / 138 });
+    P.etape("carillon");
+    P.ligne(212, 66, 212, 190, { pas: 3, r: 0.75, c: "rose", t0: 0, t1: 0.15 });
+    P.ligne(206, 66, 218, 66, { pas: 2, r: 0.75, c: "rose" });
+    P.ligne(206, 190, 218, 190, { pas: 2, r: 0.75, c: "rose" });
+    P.texte(226, 128, "76 cm", { aligne: "left", c: "encre", police: "sans", gras: true, taille: 18 });
+  },
+};
+
+// --- Quinze nouvelles questions, choisies pour leur dessin.
+
+const NOUVELLES = [
+  { theme: "Astronomie", q: "Quelle est la cinquième planète en partant du Soleil ?", choix: ["Mars", "Jupiter", "Saturne", "Uranus"], r: "Jupiter",
+    info: "Jupiter est si massive qu'elle pèse plus de deux fois toutes les autres planètes réunies.",
+    astuce: "« Mon Vieux Tu M'as Jeté Sur Une Nouvelle » : Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus, Neptune.", dessin: "planetes",
+    alt: "Les huit planètes en billes de pointillé, alignées depuis le Soleil, avec leur initiale ; celle de Jupiter, la cinquième, est en rose." },
+  { theme: "Maths", q: "Par quels chiffres commence le nombre π ?", choix: ["3,1415", "3,1514", "3,1451", "3,1541"], r: "3,1415",
+    info: "π, c'est le tour d'un cercle divisé par son diamètre : un tour fait toujours un peu plus de trois diamètres.",
+    astuce: "« Que j'aime à faire apprendre ce nombre utile aux sages ! » : les lettres de chaque mot donnent 3,1415926535.", dessin: "pi",
+    alt: "Onze colonnes de points, une par mot de la phrase, de 3, 1, 4, 1, 5, 9, 2, 6, 5, 3 et 5 points." },
+  { theme: "Calendrier", q: "Lequel de ces mois compte 31 jours ?", choix: ["Juin", "Septembre", "Août", "Novembre"], r: "Août",
+    info: "Juillet et août ont tous les deux 31 jours : la légende dit qu'Auguste ne voulait pas d'un mois plus court que celui de Jules César.",
+    astuce: "Compte sur tes poings : chaque bosse vaut 31 jours, chaque creux 30, ou 28 pour février.", dessin: "mois",
+    alt: "Deux poings en pointillé ; les bosses des jointures portent les mois de 31 jours, les creux les autres." },
+  { theme: "Géologie", q: "Comment s'appelle la concrétion qui pend du plafond d'une grotte ?", choix: ["Stalagmite", "Stalactite", "Draperie", "Géode"], r: "Stalactite",
+    info: "Elle grandit goutte après goutte, de l'ordre d'un centimètre par siècle.",
+    astuce: "Les stalacTites Tombent du plafond, les stalagMites Montent du sol.", dessin: "stalactite",
+    alt: "Une grotte en coupe : des stalactites noires pendent du plafond, des stalagmites roses montent du sol." },
+  { theme: "Physique", q: "Une surface creusée vers l'intérieur, comme un bol, est…", choix: ["Convexe", "Concave", "Plane", "Oblique"], r: "Concave",
+    info: "Un miroir concave grossit, comme un miroir de maquillage ; un miroir convexe montre plus large, comme ceux des virages.",
+    astuce: "ConCAVE : creusé comme une cave. Convexe, c'est l'inverse : bombé.", dessin: "concave",
+    alt: "À gauche, un bloc bombé, convexe ; à droite, un bloc creusé, concave, avec le mot cave dans le creux." },
+  { theme: "Histoire", q: "Combien de temps a duré la guerre de Cent Ans ?", choix: ["99 ans", "100 ans", "116 ans", "130 ans"], r: "116 ans",
+    info: "De 1337 à 1453, entrecoupée de longues trêves : le nom a été donné bien après.",
+    astuce: "Cent ans, plus seize : à un point par année, la dernière ligne déborde.", dessin: "centans",
+    alt: "116 points en lignes de vingt : cent noirs, puis seize roses qui débordent." },
+  { theme: "Géographie", q: "Sur quel continent vit plus de la moitié de l'humanité ?", choix: ["Afrique", "Asie", "Amériques", "Europe"], r: "Asie",
+    info: "Plus d'un humain sur trois vit en Inde ou en Chine.",
+    astuce: "Si le monde était 100 personnes : 59 en Asie, 19 en Afrique, 13 aux Amériques, 9 en Europe.", dessin: "monde",
+    alt: "Cent billes en carré : 59 roses pour l'Asie, 41 pâles pour le reste du monde." },
+  { theme: "Planète", q: "Quelle part de l'eau de la Terre est douce ?", choix: ["Environ 3 %", "Environ 10 %", "Environ 25 %", "Environ 50 %"], r: "Environ 3 %",
+    info: "Et des 3 % d'eau douce, plus des deux tiers sont gelés dans les glaces et les glaciers.",
+    astuce: "Sur 100 gouttes : 97 salées, 2 gelées, 1 liquide.", dessin: "eau",
+    alt: "Une goutte faite de cent billes : 97 bleues, salées, et 3 roses, douces, à la pointe." },
+  { theme: "Physique", q: "Six secondes séparent l'éclair du tonnerre : à quelle distance est l'orage ?", choix: ["500 m", "2 km", "6 km", "18 km"], r: "2 km",
+    info: "La lumière arrive presque aussitôt ; le son, lui, parcourt environ 340 mètres par seconde.",
+    astuce: "Compte les secondes et divise par 3 : tu as la distance en kilomètres.", dessin: "orage",
+    alt: "Un éclair à gauche, des ondes de son qui avancent d'un kilomètre toutes les trois secondes, ." },
+  { theme: "Biologie", q: "Combien de chromosomes compte une cellule humaine ?", choix: ["23", "44", "46", "48"], r: "46",
+    info: "La 23ᵉ paire décide du sexe biologique : XX ou XY.",
+    astuce: "46, c'est 23 paires : une moitié de la mère, une moitié du père.", dessin: "chromosomes",
+    alt: "23 paires de chromosomes en pointillé, un rose et un bleu par paire, du plus long au plus court, la dernière en X et Y." },
+  { theme: "Calendrier", q: "L'année 2100 sera-t-elle bissextile ?", choix: ["Oui", "Non"], r: "Non",
+    info: "2000 l'était, 2100 ne le sera pas : une année de siècle n'est bissextile que si elle se divise par 400.",
+    astuce: "Tous les 4 ans, sauf les siècles, sauf tous les 400 ans.", dessin: "bissextile",
+    alt: "Une frise d'années bissextiles de 2000 à 2100 ; 2000 est en vert, 2100 est barrée." },
+  { theme: "Maths", q: "Un triangle rectangle a deux côtés de 3 et 4 cm autour de l'angle droit. Combien mesure le troisième ?", choix: ["5 cm", "6 cm", "7 cm", "12 cm"], r: "5 cm",
+    info: "Dans un triangle rectangle, le carré du grand côté égale la somme des carrés des deux autres.",
+    astuce: "3, 4, 5 : 9 points plus 16 points font 25 points.", dessin: "pythagore",
+    alt: "Un triangle rectangle avec un carré de points sur chaque côté : 9, 16 et 25." },
+  { theme: "Maths", q: "Combien font les trois angles d'un triangle, additionnés ?", choix: ["90°", "180°", "270°", "360°"], r: "180°",
+    info: "C'est vrai pour tout triangle dessiné sur une feuille, quelle que soit sa forme.",
+    astuce: "Découpe les trois coins et mets-les côte à côte : ils forment une ligne droite, 180°.", dessin: "triangle",
+    alt: "Un triangle aux trois coins colorés ; à droite, les trois coins posés côte à côte forment un demi-cercle sur une ligne droite." },
+  { theme: "Physique", q: "Quelle couleur est à l'extérieur d'un arc-en-ciel ?", choix: ["Violet", "Bleu", "Vert", "Rouge"], r: "Rouge",
+    info: "On ne voit un arc-en-ciel qu'avec le soleil dans le dos, face à la pluie.",
+    astuce: "Rouge dehors, violet dedans : le rouge, la plus grande longueur d'onde, fait le plus grand arc.", dessin: "arcenciel",
+    alt: "Sept bandes de pointillé en arc, du rouge à l'extérieur au violet à l'intérieur." },
+  { theme: "Animaux", q: "Combien de cœurs a une pieuvre ?", choix: ["1", "2", "3", "8"], r: "3",
+    info: "Deux cœurs irriguent ses branchies, le troisième le reste du corps ; son sang est bleu, grâce au cuivre.",
+    astuce: "Trois cœurs, huit bras, sang bleu : un nombre, un compte, une couleur.", dessin: "pieuvre",
+    alt: "Une pieuvre en pointillé violet, huit bras qui s'affinent, et trois cœurs roses dans la tête." },
+];
+
+Object.assign(DESSINS, {
+  planetes(P) {
+    P.semer((x, y) => dist(x, y, -70, 110) < 84, [0, 20, 14, 200], {
+      d: 1.8, r: 0.8, c: () => (P.rng() < 0.3 ? "orange" : "jaune"), proba: (x, y) => 1 - ((dist(x, y, -70, 110) - 70) / 14) * 0.6,
+    });
+    const pl = [["M", 4, "gris", 30], ["V", 6, "jaune", 50], ["T", 6.4, "bleu", 72], ["M", 5, "rouge", 94], ["J", 24, "orange", 136], ["S", 17, "jaune", 210], ["U", 10, "bleu", 270], ["N", 10, "indigo", 320]];
+    pl.forEach(([l, R, c, x], i) => {
+      P.etape(i === 4 ? "carillon" : "goutte");
+      P.bille(x, 110, R, c, 0);
+      P.texte(x, 168, l, { police: "sans", gras: true, taille: 20, c: i === 4 ? "rose" : "encre" });
+      if (i === 5) {
+        for (let k = 0; k < 64; k++) {
+          const a = (Math.PI * 2 * k) / 64, rx = 210 + 31 * Math.cos(a), ry = 110 + 7 * Math.sin(a);
+          if (ry < 110 && Math.abs(rx - 210) < 17) continue;
+          P.point(rx, ry, 0.75, "gris", 0.1 + k * 0.002);
+        }
+      }
+    });
+  },
+
+  pi(P) {
+    const n = [3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5], x0 = 30, e = 30, bas = 172, pas = 12;
+    n.forEach((k, j) => {
+      for (let i = 0; i < k; i++) {
+        P.etape("goutte");
+        P.bille(x0 + j * e, bas - i * pas, 4.4, j ? "rose" : "encre", 0);
+        if (i === 0) P.texte(x0 + j * e, bas + 28, String(k), { police: "titre", taille: 24, c: "encre" });
+        if (i === 0 && j === 1) P.texte(x0 + 12, bas + 32, ",", { police: "titre", taille: 24, c: "encre" });
+      }
+    });
+  },
+
+  mois(P) {
+    const lettres = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"], jours = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    const xs = [0, 1, 2, 3, 4, 5, 6].map((i) => 36 + i * 24).concat([0, 1, 2, 3, 4].map((i) => 216 + i * 24));
+    const poing = (a, b) => {
+      const bosses = [];
+      for (let i = a; i <= b; i++) if (jours[i] === 31) bosses.push(xs[i]);
+      const haut = (x) => 112 - Math.max(0, ...bosses.map((xb) => Math.sqrt(Math.max(0, 169 - (x - xb) ** 2))));
+      const x1 = xs[a] - 14, x2 = xs[b] + 14, bas = 196;
+      P.semer((x, y) => x > x1 && x < x2 && y > haut(x) && y < bas, [x1, 96, x2, bas], { d: 1.8, r: 0.7, c: "encre", proba: (x, y) => 0.1 + 0.75 * Math.pow((y - 96) / 100, 1.3) });
+      const bord = [[x1, bas]];
+      for (let x = x1; x <= x2; x += 1.5) bord.push([x, haut(x)]);
+      bord.push([x2, bas]);
+      P.trace(bord, { pas: 2.4, r: 0.8, c: "encre" });
+    };
+    poing(0, 6);
+    poing(7, 11);
+    // Une bosse sonne clair, un creux sonne sourd.
+    lettres.forEach((l, i) => {
+      P.etape(jours[i] === 31 ? "goutte" : "tic");
+      P.texte(xs[i], 70, l, { police: "sans", gras: true, taille: 17, c: jours[i] === 31 ? "rose" : "gris" });
+    });
+  },
+
+  stalactite(P) {
+    P.semer(() => true, [0, 14, 360, 36], { d: 1.8, r: 0.7, c: "encre", proba: (x, y) => 0.9 - (0.75 * (y - 14)) / 22 });
+    P.semer(() => true, [0, 204, 360, 226], { d: 1.8, r: 0.7, c: "encre", proba: (x, y) => 0.15 + (0.75 * (y - 204)) / 22 });
+    [[90, 96], [160, 70], [230, 84]].forEach(([x, h], i) => {
+      const w = h * 0.2, y0 = 34;
+      P.etape("goutte");
+      P.semer((px, py) => py >= y0 && py <= y0 + h && Math.abs(px - x) < w * (1 - (py - y0) / h) + 0.6, [x - w, y0, x + w, y0 + h], {
+        d: 1.3, r: 0.6, c: "encre", proba: (px, py) => 0.3 + 0.7 * (1 - (py - y0) / h) * (0.55 + 0.45 * (px - x + w) / (2 * w)),
+        t: (px, py) => (0.35 * (py - y0)) / h,
+      });
+      if (i === 0) P.texte(40, 66, "T", { police: "titre", taille: 40, c: "encre" });
+    });
+    [[124, 70], [196, 56], [270, 80]].forEach(([x, h], i) => {
+      const w = h * 0.3, y0 = 206;
+      P.etape(i === 2 ? "carillon" : "goutte");
+      P.semer((px, py) => py <= y0 && py >= y0 - h && Math.abs(px - x) < w * Math.sqrt(Math.max(0, (py - (y0 - h)) / h)) + 0.6, [x - w, y0 - h, x + w, y0], {
+        d: 1.3, r: 0.6, c: "rose", proba: (px, py) => 0.3 + 0.7 * ((py - (y0 - h)) / h) * (0.55 + 0.45 * (px - x + w) / (2 * w)),
+        t: (px, py) => (0.35 * (y0 - py)) / h,
+      });
+      if (i === 0) P.texte(326, 172, "M", { police: "titre", taille: 40, c: "rose" });
+    });
+  },
+
+  concave(P) {
+    const ombre = (x, y, cx, cy, R) => borne(0.5 + ((x - cx) / R) * 0.5 + ((y - cy) / R) * 0.6);
+    const arc = (cx, cy, R, haut) => { const pts = []; for (let i = 0; i <= 40; i++) { const a = Math.PI * (i / 40); pts.push([cx - R * Math.cos(a), cy + (haut ? -1 : 1) * R * Math.sin(a)]); } return pts; };
+    P.etape("souffle");
+    P.semer((x, y) => (x > 30 && x < 160 && y >= 140 && y < 190) || (dist(x, y, 95, 140) < 52 && y < 140), [30, 86, 160, 190], { d: 1.8, r: 0.7, c: "bleu", proba: (x, y) => 0.18 + 0.75 * ombre(x, y, 95, 130, 70) });
+    P.trace([[30, 190], [30, 140], [43, 140], ...arc(95, 140, 52, true), [160, 140], [160, 190]], { pas: 2.4, r: 0.75, c: "encre", t0: 0, t1: 0.4 });
+    P.texte(95, 214, "convexe", { c: "encre", police: "sans", gras: true, taille: 16 });
+    P.etape("souffle");
+    P.semer((x, y) => x > 200 && x < 330 && y > 88 && y < 190 && dist(x, y, 265, 88) >= 52, [200, 88, 330, 190], {
+      d: 1.8, r: 0.7, c: "bleu", proba: (x, y) => 0.18 + 0.45 * (1 - ombre(x, y, 265, 100, 70)) + 0.3 * Math.exp(-(dist(x, y, 265, 88) - 52) / 6),
+    });
+    P.trace([[200, 190], [200, 88], ...arc(265, 88, 52, false), [330, 88], [330, 190]], { pas: 2.4, r: 0.75, c: "encre", t0: 0, t1: 0.4 });
+    P.texte(265, 214, "concave", { c: "encre", police: "sans", gras: true, taille: 16 });
+    P.etape("carillon");
+    P.texte(265, 108, "cave", { c: "rose", police: "sans", gras: true, taille: 18 });
+  },
+
+  centans(P) {
+    const par = 20, e = 15.5, x0 = 180 - ((par - 1) * e) / 2, y0 = 44;
+    for (let i = 0; i < 116; i++) {
+      P.etape(i < 100 ? "tic" : "goutte");
+      P.bille(x0 + (i % par) * e, y0 + Math.floor(i / par) * e, 5, i < 100 ? "encre" : "rose", 0);
+    }
+    P.etape("carillon");
+    P.texte(180, 196, "100 + 16", { police: "titre", taille: 30, c: "rose" });
+  },
+
+  monde(P) {
+    const e = 16, x0 = 180 - 4.5 * e, y0 = 26;
+    for (let k = 0; k < 100; k++) {
+      P.etape(k < 59 ? "goutte" : "tic");
+      P.bille(x0 + (k % 10) * e, y0 + Math.floor(k / 10) * e, 5.6, k < 59 ? "rose" : "pale", 0);
+    }
+    P.etape("carillon");
+    P.texte(180, 210, "59 sur 100 en Asie", { c: "rose", police: "sans", gras: true, taille: 17 });
+  },
+
+  eau(P) {
+    const cx = 150, dedans = (x, y, m) => {
+      if (y >= 140) return dist(x, y, cx, 140) < 64 - m;
+      if (y < 24) return false;
+      return Math.abs(x - cx) < 64 * Math.pow((y - 24) / 116, 1.3) - m;
+    };
+    let s = 12.5, pts = [];
+    for (let it = 0; it < 60; it++) {
+      pts = [];
+      for (let row = 0; ; row++) {
+        const y = 28 + row * s * 0.866;
+        if (y > 206) break;
+        for (let kx = -8; kx <= 8; kx++) { const x = cx + kx * s + (row % 2 ? s / 2 : 0); if (dedans(x, y, s * 0.36)) pts.push([x, y]); }
+      }
+      if (pts.length >= 100) break;
+      s *= 0.99;
+    }
+    pts.sort((a, b) => a[1] - b[1]);
+    const tete = pts.slice(0, 12), reste = pts.slice(12).sort((a, b) => dist(a[0], a[1], cx, 140) - dist(b[0], b[1], cx, 140)).slice(0, 88);
+    pts = tete.concat(reste).sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+    // L'eau salée monte d'abord, du fond ; les trois gouttes douces arrivent en dernier, à la pointe.
+    const douces = pts.slice(0, 3), salees = pts.slice(3).reverse();
+    salees.forEach(([x, y]) => { P.etape("tic"); P.bille(x, y, s * 0.38, "bleu", 0); });
+    douces.forEach(([x, y], i) => {
+      P.etape(i === 2 ? "carillon" : "goutte");
+      P.bille(x, y, s * 0.38, "rose", 0);
+      if (i === 2) P.texte(cx + 24, 34, "3 douces", { aligne: "left", c: "rose", police: "sans", gras: true, taille: 17 });
+    });
+  },
+
+  orage(P) {
+    const x0 = 36, sec = 46, sol = 158, foyer = [36, 138];
+    const z = [[46, 20], [30, 66], [46, 70], [28, 116], [42, 118], [36, 154]];
+    P.ligne(14, sol, 346, sol, { pas: 3, r: 0.8, c: "encre" });
+    P.etape("souffle");
+    P.semer((x, y) => { let m = Infinity; for (let i = 1; i < z.length; i++) m = Math.min(m, distSeg(x, y, z[i - 1], z[i])); return m < 14; }, [10, 10, 70, 158], {
+      d: 1.6, r: 0.5, c: "jaune", proba: (x, y) => { let m = Infinity; for (let i = 1; i < z.length; i++) m = Math.min(m, distSeg(x, y, z[i - 1], z[i])); return 0.85 * Math.exp(-m / 4); }, t0: 0, t1: 0.08,
+    });
+    P.trace(z, { pas: 1.6, r: 1.1, c: "orange", t0: 0, t1: 0.08 });
+    [3, 6].forEach((n) => {
+      const R = n * sec, pts = [];
+      for (let a = -0.5; a <= 0.2; a += 0.01) { const x = foyer[0] + R * Math.cos(a), y = foyer[1] + R * Math.sin(a); if (y < sol - 3 && y > 6) pts.push([x, y]); }
+      P.etape("tonnerre");
+      P.trace(pts, { pas: 2.6, r: 1, c: "bleu", t0: 0, t1: 0.3 });
+      P.texte(x0 + R, sol + 24, n === 3 ? "3 s = 1 km" : "6 s = 2 km", { c: "bleu", police: "sans", gras: true, taille: 15, aligne: n === 3 ? "center" : "right" });
+    });
+  },
+
+  chromosomes(P) {
+    const e = 28;
+    for (let i = 0; i < 23; i++) {
+      const rang = i < 12 ? 0 : 1, col = rang ? i - 12 : i, n = rang ? 11 : 12, x = 180 - ((n - 1) * e) / 2 + col * e, yc = rang ? 160 : 66;
+      const h = 50 - i * 1.4, paire = i < 22 ? [[h, "rose"], [h, "bleu"]] : [[32, "rose"], [14, "bleu"]];
+      P.etape(i === 22 ? "carillon" : "goutte");
+      paire.forEach(([hh, c], k) => {
+        const cx = x + (k ? 4.5 : -4.5), haut = yc - hh / 2, cen = haut + hh * 0.38;
+        P.semer((px, py) => {
+          if (py < haut || py > haut + hh) return false;
+          const bout = Math.min(py - haut, haut + hh - py), w = 3.2 - 1.6 * Math.exp(-(((py - cen) / 3) ** 2));
+          return Math.abs(px - cx) < (bout < 3 ? w * Math.sqrt(bout / 3) : w);
+        }, [cx - 3.4, haut, cx + 3.4, haut + hh], { d: 1.1, r: 0.5, c, proba: (px) => 0.55 + 0.45 * borne((px - cx + 3) / 6), t0: k * 0.06, t1: k * 0.06 + 0.08 });
+      });
+    }
+  },
+
+  bissextile(P) {
+    const x0 = 24, e = 12.5, y = 104;
+    for (let k = 0; k < 26; k++) {
+      const an = 2000 + 4 * k, x = x0 + k * e;
+      if (an === 2100) {
+        P.etape("faux");
+        P.cercle(x, y, 4.8, { pas: 1.7, r: 0.5, c: "gris" });
+        P.ligne(x - 8, y - 8, x + 8, y + 8, { pas: 1.6, r: 0.8, c: "rose", t0: 0.05, t1: 0.15 });
+        P.ligne(x - 8, y + 8, x + 8, y - 8, { pas: 1.6, r: 0.8, c: "rose", t0: 0.15, t1: 0.25 });
+        P.texte(x0 + 25 * e - 4, y + 30, "2100", { c: "rose", police: "sans", gras: true, taille: 17 });
+      } else {
+        P.etape(an === 2000 ? "carillon" : "tic");
+        P.bille(x, y, 4.8, an === 2000 ? "vert" : "bleu", 0);
+        if (an === 2000) P.texte(x0 + 2, y + 30, "2000", { c: "vert", police: "sans", gras: true, taille: 17 });
+      }
+    }
+  },
+
+  pythagore(P) {
+    const u = 13, A = [150, 128], B = [A[0] + 4 * u, A[1]], C = [A[0], A[1] - 3 * u], v = [0.8, 0.6], n = [0.6, -0.8];
+    P.trace([A, B, C], { ferme: true, pas: 2.4, r: 0.85, c: "encre" });
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { P.etape("tic"); P.bille(A[0] - (i + 0.5) * u, C[1] + (j + 0.5) * u, 4.8, "bleu", 0); }
+    P.etape("goutte");
+    P.texte(A[0] - 3 * u - 12, C[1] + 1.5 * u, "9", { aligne: "right", police: "titre", taille: 28, c: "bleu" });
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { P.etape("tic"); P.bille(A[0] + (i + 0.5) * u, A[1] + (j + 0.5) * u, 4.8, "vert", 0); }
+    P.etape("goutte");
+    P.texte(A[0] + 4 * u + 14, A[1] + 2 * u, "16", { aligne: "left", police: "titre", taille: 28, c: "vert" });
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) { P.etape("tic"); P.bille(C[0] + (i + 0.5) * u * v[0] + (j + 0.5) * u * n[0], C[1] + (i + 0.5) * u * v[1] + (j + 0.5) * u * n[1], 4.8, "rose", 0); }
+    P.etape("carillon");
+    P.texte(250, 46, "25", { aligne: "left", police: "titre", taille: 28, c: "rose" });
+  },
+
+  triangle(P) {
+    const T = [[26, 200], [176, 200], [92, 60]], cols = ["rose", "bleu", "vert"];
+    const secteur = (cx, cy, R, deb, ouv, c) => {
+      P.semer((x, y) => {
+        const d = dist(x, y, cx, cy);
+        if (d > R || d < 1.5) return false;
+        let a = Math.atan2(y - cy, x - cx) - deb;
+        while (a < 0) a += Math.PI * 2;
+        return a <= ouv;
+      }, [cx - R, cy - R, cx + R, cy + R], { d: 1.5, r: 0.65, c, proba: (x, y) => 0.35 + 0.65 * (1 - dist(x, y, cx, cy) / R), t: (x, y) => 0.2 * dist(x, y, cx, cy) / R });
+      const k = Math.max(4, Math.round((ouv * R) / 2.4));
+      for (let i = 0; i <= k; i++) { const a = deb + (ouv * i) / k; P.point(cx + R * Math.cos(a), cy + R * Math.sin(a), 0.7, c, 0.2); }
+    };
+    P.trace(T, { ferme: true, pas: 2.4, r: 0.85, c: "encre" });
+    P.ligne(204, 200, 344, 200, { pas: 2.4, r: 0.85, c: "encre" });
+    const coins = [];
+    T.forEach((V, i) => {
+      const A = T[(i + 1) % 3], B = T[(i + 2) % 3];
+      const a1 = Math.atan2(A[1] - V[1], A[0] - V[0]), a2 = Math.atan2(B[1] - V[1], B[0] - V[0]);
+      let d = a2 - a1;
+      while (d > Math.PI) d -= Math.PI * 2;
+      while (d < -Math.PI) d += Math.PI * 2;
+      coins.push(Math.abs(d));
+      P.etape("goutte");
+      secteur(V[0], V[1], 28, d > 0 ? a1 : a2, Math.abs(d), cols[i]);
+    });
+    // Puis les trois coins, côte à côte sur la ligne.
+    let a = -Math.PI;
+    coins.forEach((ouv, i) => { P.etape("goutte"); secteur(274, 200, 58, a, ouv, cols[i]); a += ouv; });
+    P.etape("carillon");
+    P.texte(274, 122, "180°", { police: "titre", taille: 32, c: "encre" });
+  },
+
+  arcenciel(P) {
+    const cx = 180, cy = 214;
+    ["rouge", "orange", "jaune", "vert", "bleu", "indigo", "violet"].forEach((c, i) => {
+      const R1 = 160 - i * 12, R0 = R1 - 11;
+      P.etape("goutte");
+      P.semer((x, y) => { const d = dist(x, y, cx, cy); return y < cy && d < R1 && d >= R0; }, [cx - R1, cy - R1, cx + R1, cy], {
+        d: 1.7, r: 0.65, c, proba: (x, y) => 0.25 + 0.75 * Math.sin(Math.PI * ((dist(x, y, cx, cy) - R0) / 11)),
+        t: (x, y) => 0.35 * (Math.atan2(y - cy, x - cx) + Math.PI) / Math.PI,
+      });
+      if (i === 0) P.texte(cx, 36, "rouge dehors", { c: "rouge", police: "sans", gras: true, taille: 16 });
+    });
+  },
+
+  pieuvre(P) {
+    const cx = 180, cy = 76, rx = 44, ry = 50;
+    const coeurs = [[158, 102, 6.5], [202, 102, 6.5], [180, 84, 9]];
+    const dansCoeur = (x, y, [hx, hy, s]) => { const X = (x - hx) / s, Y = -(y - hy) / s + 0.2; return (X * X + Y * Y - 1) ** 3 - X * X * Y ** 3 < 0; };
+    P.semer((x, y) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 < 1 && !coeurs.some((h) => dist(x, y, h[0], h[1]) < h[2] * 1.6), [cx - rx, cy - ry, cx + rx, cy + ry], {
+      d: 1.8, r: 0.7, c: "violet", proba: (x, y) => 0.22 + 0.75 * borne(0.5 + ((x - cx) / rx) * 0.5 + ((y - cy) / ry) * 0.5),
+    });
+    for (let k = 0; k < 8; k++) {
+      const bx = cx - 36 + k * (72 / 7), dir = (k - 3.5) / 3.5;
+      for (let s = 0; s <= 1.0001; s += 0.035) {
+        const y = cy + ry * 0.82 + s * 98, x = bx + dir * s * 74 + Math.sin(s * 6 + k) * 8 * s, r = 1.7 - 1.25 * s;
+        P.point(x - 1.2 * (1 - s), y, r, "violet", 0);
+        P.point(x + 1.2 * (1 - s), y, r, "violet", 0);
+      }
+    }
+    P.bille(164, 62, 4, "encre", 0);
+    P.bille(196, 62, 4, "encre", 0);
+    // Un cœur, deux cœurs, trois cœurs.
+    coeurs.forEach((h, i) => {
+      P.etape(i === 2 ? "carillon" : "goutte");
+      P.semer((x, y) => dansCoeur(x, y, h), [h[0] - h[2] * 1.3, h[1] - h[2] * 1.4, h[0] + h[2] * 1.3, h[1] + h[2] * 1.3], { d: 0.95, r: 0.55, c: "rose" });
+      if (i === 2) P.texte(60, 90, "3 cœurs", { c: "rose", police: "sans", gras: true, taille: 18 });
+    });
+  },
+});
+
+// --- Le rendu.
+
+const vues = [];
+let couleurs = {}, couleursTexte = {}, fondCarte = "#fff";
+
+function lireCouleurs() {
+  const s = getComputedStyle(document.documentElement), v = (n) => s.getPropertyValue(n).trim();
+  couleurs = { encre: v("--d-encre"), rose: v("--d-rose"), bleu: v("--d-bleu"), jaune: v("--d-jaune"), vert: v("--d-vert"), gris: v("--d-gris"), pale: v("--d-pale"), rouge: v("--d-rouge"), orange: v("--d-orange"), indigo: v("--d-indigo"), violet: v("--d-violet") };
+  couleursTexte = { ...couleurs, encre: v("--encre"), gris: v("--gris"), rose: v("--accent") };
+  fondCarte = v("--carte");
+}
+
+const POLICES = {
+  mono: (t, g) => `${g ? 600 : 500} ${t}px "IBM Plex Mono", ui-monospace, monospace`,
+  sans: (t, g) => `${g ? 700 : 500} ${t}px "Bricolage Grotesque", system-ui, sans-serif`,
+  titre: (t) => `850 ${t}px "Doto", "IBM Plex Mono", monospace`,
+};
+// On lit d'abord l'info ; le dessin se révèle ensuite, élément important après élément important.
+const POP = 0.3;
+const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const retour = (u) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * (u - 1) ** 3 + c1 * (u - 1) ** 2; };
+
+// Le temps laissé pour lire l'info avant que le dessin se révèle, en secondes.
+function tempsDeLecture(texte) {
+  // TODO(human) : régler la vitesse de lecture.
+  const mots = texte.trim().split(/\s+/).length;
+  return Math.min(7, Math.max(2.5, mots * 0.3));
+}
+
+// Le décor (étape 0) se sème d'abord, de gauche à droite ; puis chaque élément important, à intervalle
+// régulier : posé quand il y en a peu, rapide quand on compte (les 206 os tiennent en un peu plus de 3 s).
+function minuter(points, etapes, textes) {
+  const n = etapes.length - 1, pas = n ? Math.min(0.42, Math.max(0.012, 3.2 / n)) : 0;
+  const decor = points.some((p) => p.e === 0) ? 0.45 : 0;
+  etapes.forEach((e, k) => { e.t = k === 0 ? 0 : decor + (k - 1) * pas; });
+  let fin = 0;
+  for (const p of points) { p.t = etapes[p.e].t + p.dt + (p.e === 0 ? 0.35 * (p.x / W) : 0); fin = Math.max(fin, p.t); }
+  for (const tx of textes) { tx.t = etapes[tx.e].t + 0.05; fin = Math.max(fin, tx.t); }
+  return { fin: fin + POP };
+}
+
+// Sans T, le dessin entier ; avec T (secondes depuis le début de la révélation), ce qui est déjà semé.
+function rendre(v, T) {
+  const { ctx, pl } = v, fini = T === undefined;
+  ctx.clearRect(0, 0, W, H);
+  for (const p of pl.points) {
+    let s = 1, a = 1;
+    if (!fini) {
+      const u = (T - p.t) / POP;
+      if (u <= 0) continue;
+      if (u < 1) { s = retour(u); a = Math.min(1, u * 2.2); }
+    }
+    ctx.globalAlpha = a;
+    ctx.fillStyle = couleurs[p.c];
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, Math.max(0.01, p.r * s), 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.textBaseline = "middle";
+  ctx.lineJoin = "round";
+  for (const tx of pl.textes) {
+    let a = 1;
+    if (!fini) { a = Math.max(0, Math.min(1, (T - tx.t) / 0.3)); if (!a) continue; }
+    ctx.globalAlpha = a;
+    ctx.fillStyle = couleursTexte[tx.c];
+    ctx.font = POLICES[tx.police](tx.taille, tx.gras);
+    ctx.textAlign = tx.aligne;
+    // Un liseré couleur de carte détache le texte des points qu'il chevauche.
+    ctx.strokeStyle = fondCarte;
+    ctx.lineWidth = tx.police === "titre" ? 6 : 4;
+    ctx.strokeText(tx.s, tx.x, tx.y);
+    ctx.fillText(tx.s, tx.x, tx.y);
+  }
+  ctx.globalAlpha = 1;
+}
+
+// Chaque dessin passe par trois états : « attente » (vide), « anime », « fini ».
+function rendreEtat(v) {
+  if (v.etat === "fini") rendre(v);
+  else if (v.etat === "attente") v.ctx.clearRect(0, 0, W, H);
+}
+
+// --- Le son : synthétisé dans la page, sans fichier. Il ne part qu'après un premier geste sur la page,
+// c'est la règle des navigateurs.
+
+let audio = null, sortie = null, bruit = null, sonActif = true;
+try { sonActif = localStorage.getItem("points-son") !== "off"; } catch {}
+
+function eveillerAudio() {
+  if (!sonActif) return;
+  try {
+    if (!audio) {
+      audio = new (window.AudioContext || window.webkitAudioContext)();
+      sortie = audio.createGain();
+      sortie.gain.value = 0.55;
+      sortie.connect(audio.destination);
+      bruit = audio.createBuffer(1, Math.round(audio.sampleRate * 1.5), audio.sampleRate);
+      const d = bruit.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (audio.state === "suspended") audio.resume().catch(() => {});
+  } catch {}
+}
+["pointerdown", "keydown"].forEach((ev) => addEventListener(ev, eveillerAudio, { passive: true }));
+
+// Une gamme pentatonique : les gouttes successives montent sans jamais sonner faux entre elles.
+const GAMME = [0, 2, 4, 7, 9];
+const note = (i) => 392 * 2 ** ((GAMME[i % 5] + 12 * (Math.floor(i / 5) % 3)) / 12);
+
+function enveloppe(g, t, attaque, chute, vol) {
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + attaque);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + attaque + chute);
+}
+function oscillo(type, f, t, duree) {
+  const o = audio.createOscillator();
+  o.type = type;
+  o.frequency.setValueAtTime(f, t);
+  o.start(t);
+  o.stop(t + duree + 0.05);
+  return o;
+}
+function souffleDe(t, duree, filtre, f0, f1, vol) {
+  const src = audio.createBufferSource(), fl = audio.createBiquadFilter(), g = audio.createGain();
+  src.buffer = bruit;
+  fl.type = filtre;
+  fl.frequency.setValueAtTime(f0, t);
+  fl.frequency.exponentialRampToValueAtTime(f1, t + duree);
+  enveloppe(g, t, duree * 0.3, duree * 0.7, vol);
+  src.connect(fl).connect(g).connect(sortie);
+  src.start(t);
+  src.stop(t + duree + 0.05);
+}
+
+const SONS = {
+  // Un élément important : une goutte, plus aiguë à chaque étape.
+  goutte(t, i) {
+    const f = note(i), o = oscillo("sine", f * 1.5, t, 0.2), g = audio.createGain();
+    o.frequency.exponentialRampToValueAtTime(f, t + 0.05);
+    enveloppe(g, t, 0.006, 0.16, 0.2);
+    o.connect(g).connect(sortie);
+  },
+  // On compte : un petit tic sec.
+  tic(t, i) {
+    const o = oscillo("triangle", 1500 + (i % 30) * 35, t, 0.05), g = audio.createGain();
+    enveloppe(g, t, 0.002, 0.035, 0.07);
+    o.connect(g).connect(sortie);
+  },
+  // L'élément clé : un carillon.
+  carillon(t) {
+    [[1046.5, 0.16], [1568, 0.08], [2637, 0.03]].forEach(([f, vol]) => {
+      const o = oscillo("sine", f, t, 1.3), g = audio.createGain();
+      enveloppe(g, t, 0.008, 1.2, vol);
+      o.connect(g).connect(sortie);
+    });
+  },
+  // Une masse qui apparaît : un souffle.
+  souffle(t) { souffleDe(t, 0.5, "bandpass", 500, 2600, 0.12); },
+  tonnerre(t) { souffleDe(t, 1.1, "lowpass", 420, 90, 0.4); },
+  // Ce qui est faux : une note qui retombe.
+  faux(t) {
+    const o = oscillo("triangle", 190, t, 0.3), g = audio.createGain();
+    o.frequency.exponentialRampToValueAtTime(110, t + 0.25);
+    enveloppe(g, t, 0.01, 0.25, 0.16);
+    o.connect(g).connect(sortie);
+  },
+};
+
+function sonner(son, i = 0) {
+  if (!sonActif || !audio || audio.state !== "running" || !SONS[son]) return;
+  try { SONS[son](audio.currentTime + 0.01, i); } catch {}
+}
+
+const boutonSon = document.getElementById("son");
+function majSon() {
+  boutonSon.setAttribute("aria-pressed", String(sonActif));
+  boutonSon.textContent = sonActif ? "♪ Son activé" : "♪ Son coupé";
+}
+boutonSon.addEventListener("click", () => {
+  sonActif = !sonActif;
+  try { localStorage.setItem("points-son", sonActif ? "on" : "off"); } catch {}
+  if (sonActif) { eveillerAudio(); setTimeout(() => sonner("goutte", 4), 60); }
+  majSon();
+});
+majSon();
+
+// --- La révélation.
+
+const enCours = new Set();
+let boucle = false;
+function tic(now) {
+  for (const v of enCours) {
+    const T = (now - v.debut) / 1000;
+    // Les étapes atteintes depuis la dernière image : si plusieurs tombent ensemble, un seul son,
+    // et pas plus d'un toutes les 35 ms — sauf le carillon, qui ne se perd jamais.
+    let atteinte = 0;
+    while (v.prochaine < v.etapes.length && v.etapes[v.prochaine].t <= T) atteinte = v.prochaine++;
+    if (atteinte) {
+      const son = v.etapes[atteinte].son;
+      if (son === "carillon" || now - (v.dernierSon || 0) > 35) { sonner(son, atteinte - 1); v.dernierSon = now; }
+    }
+    if (T > v.fin + 0.2) { enCours.delete(v); v.etat = "fini"; rendre(v); } else rendre(v, T);
+  }
+  if (enCours.size) requestAnimationFrame(tic);
+  else boucle = false;
+}
+function reveler(v) {
+  clearTimeout(v.minuteur);
+  clearTimeout(v.legende);
+  v.prochaine = 1;
+  v.legende = setTimeout(() => v.fig.classList.remove("attente"), reduit ? 0 : v.fin * 850);
+  if (reduit || document.hidden) { enCours.delete(v); v.etat = "fini"; rendre(v); return; }
+  v.etat = "anime";
+  v.debut = performance.now();
+  enCours.add(v);
+  if (!boucle) { boucle = true; requestAnimationFrame(tic); }
+}
+
+function caler(v) {
+  const w = v.canvas.clientWidth;
+  if (!w) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  v.canvas.width = Math.round(w * dpr);
+  v.canvas.height = Math.round(((w * H) / W) * dpr);
+  v.ctx.setTransform(v.canvas.width / W, 0, 0, v.canvas.height / H, 0, 0);
+}
+
+function toutRendre() { lireCouleurs(); for (const v of vues) rendreEtat(v); }
+
+// --- Les cartes.
+
+const echap = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const grille = document.getElementById("grille");
+
+function ajouterCarte(c, num, conteneur) {
+  const n = String(num).padStart(2, "0");
+  const el = document.createElement("article");
+  el.className = "carte";
+  el.innerHTML = `
+    <div class="meta"><span class="num">${n}</span><span>${c.theme}</span></div>
+    <h3 class="q">${echap(c.q)}</h3>
+    ${c.choix
+      ? `<p class="choix">${c.choix.map((x) => `<span${x === c.r ? ' class="bon"' : ""}>${echap(x)}</span>`).join("")}</p>`
+      : `<p class="rep"><span class="lbl">Réponse</span>${echap(c.r)}</p>`}
+    <p class="info"><span class="lbl">Le savais-tu ?</span>${echap(c.info)}</p>
+    <figure class="attente">
+      <div class="toile" id="toile-${c.dessin}"><canvas role="img" aria-label="${echap(c.alt)}"></canvas><button type="button" class="rejouer" aria-label="Rejouer le dessin">↻ Rejouer</button></div>
+      ${c.legende ? `<p class="legende">${c.legende}</p>` : ""}
+      <figcaption><span class="lbl">L'astuce</span>${echap(c.astuce)} <span class="tag ${c.source}">${TAGS[c.source]}</span></figcaption>
+    </figure>
+    ${c.correction ? `<p class="correction">${echap(c.correction)}</p>` : ""}`;
+  conteneur.appendChild(el);
+  const canvas = el.querySelector("canvas");
+  const { P, points, textes, etapes } = planche(c.dessin);
+  DESSINS[c.dessin](P);
+  const v = { etapes, ...minuter(points, etapes, textes), canvas, ctx: canvas.getContext("2d"), pl: { points, textes }, fig: el.querySelector("figure"), info: c.info, etat: "attente" };
+  vues.push(v);
+  el.querySelector(".rejouer").addEventListener("click", () => { v.fig.classList.add("attente"); reveler(v); });
+}
+CARTES.forEach((c, i) => ajouterCarte(c, i + 1, grille));
+NOUVELLES.forEach((c, i) => ajouterCarte({ ...c, source: "question" }, 21 + i, document.getElementById("grille2")));
+
+const trio = document.createElement("article");
+trio.className = "carte trio";
+trio.innerHTML = `<h3>Trois sans dessin</h3><p class="chapeau">Une astuce ne se force pas : ici, l'info suffit.</p>` +
+  SANS.map((s, i) => `
+    <div class="sans">
+      <div class="meta"><span class="num">${18 + i}</span></div>
+      <p class="q">${echap(s.q)}</p>
+      <p class="rep"><span class="lbl">Réponse</span>${echap(s.r)}</p>
+      <p class="info">${echap(s.info)}</p>
+      <p class="pourquoi">${echap(s.pourquoi)}</p>
+    </div>`).join("");
+grille.appendChild(trio);
+
+// --- Palette.
+
+const racine = document.documentElement;
+function paletteActuelle() {
+  if (racine.dataset.palette) return racine.dataset.palette;
+  if (racine.dataset.theme === "dark") return "partie";
+  if (racine.dataset.theme === "light") return "feuille";
+  return matchMedia("(prefers-color-scheme: dark)").matches ? "partie" : "feuille";
+}
+function majBascule() {
+  const p = paletteActuelle();
+  document.querySelectorAll(".bascule button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.p === p)));
+}
+document.querySelectorAll(".bascule button").forEach((b) => b.addEventListener("click", () => {
+  racine.dataset.palette = b.dataset.p;
+  try { localStorage.setItem("points-palette", b.dataset.p); } catch {}
+  majBascule();
+  requestAnimationFrame(toutRendre);
+}));
+try { const p = localStorage.getItem("points-palette"); if (p === "feuille" || p === "partie") racine.dataset.palette = p; } catch {}
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { majBascule(); requestAnimationFrame(toutRendre); });
+majBascule();
+
+// --- Mise en route : quand une carte est à l'écran, on laisse lire l'info, puis le dessin se révèle.
+
+lireCouleurs();
+for (const v of vues) { caler(v); rendreEtat(v); }
+const ro = new ResizeObserver((entrees) => {
+  for (const e of entrees) {
+    const v = vues.find((x) => x.canvas === e.target);
+    if (v) { caler(v); rendreEtat(v); }
+  }
+});
+vues.forEach((v) => ro.observe(v.canvas));
+
+const io = new IntersectionObserver((entrees) => {
+  for (const e of entrees) {
+    if (!e.isIntersecting) continue;
+    const v = vues.find((x) => x.canvas === e.target);
+    io.unobserve(e.target);
+    if (v) v.minuteur = setTimeout(() => reveler(v), tempsDeLecture(v.info) * 1000);
+  }
+}, { threshold: 0.6 });
+vues.forEach((v) => io.observe(v.canvas));
+
+
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(toutRendre);
+</script>

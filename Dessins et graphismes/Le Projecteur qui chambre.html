@@ -1,0 +1,1113 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Le Projecteur qui chambre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Chewy&family=Lilita+One&family=Nunito:wght@400;600;800;900&family=Patrick+Hand&family=Rubik:wght@400;500;700;800&family=Rye&family=Varela+Round&display=swap">
+<script>
+  (function () {
+    var d = "soleil";
+    try { d = localStorage.getItem("projecteur-da") || "soleil"; } catch (e) {}
+    if (["soleil", "kermesse", "pate", "cartoon"].indexOf(d) < 0) d = "soleil";
+    document.documentElement.dataset.da = d;
+  })();
+</script>
+<style>
+/* Chaque DA est un bloc de variables : la page, les planches et les scènes
+   ne lisent que ces jetons. Une planche porte son propre data-da. */
+:root, [data-da="soleil"] {
+  --fond: #cfeeff;
+  --fond-motif: radial-gradient(ellipse 150px 44px at 12% 150px, rgba(255,255,255,.9) 60%, transparent 62%), radial-gradient(ellipse 210px 58px at 88% 360px, rgba(255,255,255,.75) 60%, transparent 62%), radial-gradient(ellipse 180px 50px at 22% 1100px, rgba(255,255,255,.6) 60%, transparent 62%), linear-gradient(#7fd3ff, #cfeeff 760px);
+  --fond-taille: auto;
+  --surface: #ffffff; --surface2: #e3f5ff;
+  --encre: #1b2a4a; --doux: #4b5f84;
+  --trait: #1b2a4a; --tw: 3px; --tws: 2.25px; --svg-trait: 3;
+  --r: 20px; --r-petit: 12px;
+  --ombre: 0 7px 0 #1b2a4a; --ombre-bouton: 0 4px 0 #1b2a4a;
+  --relief: inset 0 -5px 0 rgba(27, 42, 74, .14);
+  --display: "Lilita One", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  --texte: "Nunito", "Trebuchet MS", system-ui, sans-serif;
+  --texte-taille: 16px;
+  --display-espace: .01em; --h1-echelle: 1;
+  --titre-couleur: #ffffff;
+  --titre-ombre: 3px 0 0 #1b2a4a, -3px 0 0 #1b2a4a, 0 3px 0 #1b2a4a, 0 -3px 0 #1b2a4a, 2px 2px 0 #1b2a4a, -2px -2px 0 #1b2a4a, 2px -2px 0 #1b2a4a, -2px 2px 0 #1b2a4a, 0 8px 0 #1b2a4a;
+  --titre-ombre-petite: 2px 0 0 #1b2a4a, -2px 0 0 #1b2a4a, 0 2px 0 #1b2a4a, 0 -2px 0 #1b2a4a, 0 4px 0 #1b2a4a;
+  --accent: #ff6b57; --accent2: #ffd23f; --sur-accent: #ffffff;
+  --juste: #1faa52; --faux: #ff4d4d; --or: #ffc21a;
+  --a: #ff6b57; --b: #3d8bff; --c: #ffc93c; --d: #34c46a;
+  --j1: #3d8bff; --j2: #ff6fa5; --j3: #ffc93c; --j4: #20c4b0;
+  --ciel: radial-gradient(ellipse 10% 5% at 30% 16%, #fff 60%, transparent 64%), radial-gradient(ellipse 13% 6% at 80% 9%, #fff 60%, transparent 64%), linear-gradient(#5ec9ff, #c9efff 85%);
+  --eau: #2aa7ff; --eau-clair: #c6ecff; --eau-fonce: #1273d4;
+  --bois: #eaa95f; --bois-fonce: #a8672c;
+  --dalle: #f2f8ff; --papier: #fffdf4; --juge: #eef3fb;
+  --sc: #ffd23f; --sc-encre: #1b2a4a; --sticker-bord: #ffffff;
+  --sticker-police: "Lilita One", "Trebuchet MS", sans-serif; --sticker-poids: 400;
+  --sticker-masque: none;
+  --onomato-trait: 2.5px; --onomato-ombre: 0 4px 0 #1b2a4a;
+  --burst: none; --trame: none;
+  --pupille: #1b2a4a; --joue: transparent; --reflet: rgba(255,255,255,.55); --oeil-trait: 2px;
+}
+[data-da="kermesse"] {
+  --fond: #fff0d6;
+  --fond-motif: repeating-linear-gradient(90deg, rgba(230, 57, 70, .07) 0 44px, transparent 44px 88px);
+  --fond-taille: auto;
+  --surface: #fffaf1; --surface2: #ffe6c0;
+  --encre: #3b1f14; --doux: #7a5140;
+  --trait: #3b1f14; --tw: 2.5px; --tws: 2px; --svg-trait: 2.5;
+  --r: 10px; --r-petit: 6px;
+  --ombre: 0 5px 0 #3b1f14; --ombre-bouton: 0 3px 0 #3b1f14;
+  --relief: inset 0 -4px 0 rgba(59, 31, 20, .12);
+  --display: "Rye", Georgia, "Times New Roman", serif;
+  --texte: "Rubik", "Trebuchet MS", system-ui, sans-serif;
+  --texte-taille: 16px;
+  --display-espace: .02em; --h1-echelle: .78;
+  --titre-couleur: #e63946;
+  --titre-ombre: 3px 3px 0 #f4b400, 6px 6px 0 #3b1f14;
+  --titre-ombre-petite: 2px 2px 0 #f4b400, 4px 4px 0 #3b1f14;
+  --accent: #e63946; --accent2: #f4b400; --sur-accent: #fffaf1;
+  --juste: #3f9d4b; --faux: #d62828; --or: #f4b400;
+  --a: #e63946; --b: #2a9d8f; --c: #f4b400; --d: #457b9d;
+  --j1: #457b9d; --j2: #e76f51; --j3: #f4b400; --j4: #2a9d8f;
+  --ciel: linear-gradient(#ffcf8a, #fff0d6 80%);
+  --eau: #2f9e94; --eau-clair: #bdeae4; --eau-fonce: #1c6b63;
+  --bois: #c98b4f; --bois-fonce: #7a4a24;
+  --dalle: #fff6e6; --papier: #fffaf1; --juge: #f6e8d8;
+  --sc: #f4b400; --sc-encre: #3b1f14; --sticker-bord: #fffaf1;
+  --sticker-police: "Rubik", "Trebuchet MS", sans-serif; --sticker-poids: 800;
+  --sticker-masque: radial-gradient(circle 7px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 7px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+  --onomato-trait: 1.5px; --onomato-ombre: 2px 2px 0 #3b1f14;
+  --burst: none; --trame: none;
+  --pupille: #3b1f14; --joue: #ff8a80; --reflet: transparent; --oeil-trait: 2px;
+}
+[data-da="pate"] {
+  --fond: #d6f1e3;
+  --fond-motif: radial-gradient(ellipse 60% 40% at 15% 0%, rgba(255,255,255,.6), transparent 70%);
+  --fond-taille: auto;
+  --surface: #fffdf7; --surface2: #eaf7ef;
+  --encre: #2f3a56; --doux: #5c6a88;
+  --trait: transparent; --tw: 0px; --tws: 0px; --svg-trait: 0;
+  --r: 28px; --r-petit: 18px;
+  --ombre: 0 12px 20px rgba(47, 58, 86, .16), inset 0 -6px 0 rgba(47, 58, 86, .07);
+  --ombre-bouton: 0 6px 12px rgba(47, 58, 86, .18);
+  --relief: inset -5px -7px 0 rgba(0, 0, 0, .12), inset 5px 5px 0 rgba(255, 255, 255, .5);
+  --display: "Chewy", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  --texte: "Varela Round", "Trebuchet MS", system-ui, sans-serif;
+  --texte-taille: 16px;
+  --display-espace: .01em; --h1-echelle: 1;
+  --titre-couleur: #f25f5c;
+  --titre-ombre: 0 5px 0 #c9403e, 0 14px 18px rgba(47, 58, 86, .25);
+  --titre-ombre-petite: 0 3px 0 #c9403e, 0 8px 10px rgba(47, 58, 86, .2);
+  --accent: #f25f5c; --accent2: #ffe066; --sur-accent: #ffffff;
+  --juste: #34b77e; --faux: #f25f5c; --or: #ffcf3d;
+  --a: #f25f5c; --b: #4d7cfe; --c: #ffcf3d; --d: #3ec48a;
+  --j1: #4d7cfe; --j2: #ff8fb1; --j3: #ffcf3d; --j4: #45c4b0;
+  --ciel: radial-gradient(circle at 84% 18%, #fff3b0 0 7%, transparent 7.5%), linear-gradient(#c3e8ff, #eef9ff 85%);
+  --eau: #6cc3ff; --eau-clair: #d9f1ff; --eau-fonce: #3b8fe0;
+  --bois: #e0a86e; --bois-fonce: #b07640;
+  --dalle: #f7fbff; --papier: #fffdf7; --juge: #f1ece4;
+  --sc: #ffe066; --sc-encre: #2f3a56; --sticker-bord: #fffdf7;
+  --sticker-police: "Chewy", "Trebuchet MS", sans-serif; --sticker-poids: 400;
+  --sticker-masque: none;
+  --onomato-trait: 0px; --onomato-ombre: 0 4px 0 rgba(0, 0, 0, .18);
+  --burst: none; --trame: none;
+  --pupille: #2f3a56; --joue: #ff9db4; --reflet: rgba(255,255,255,.6); --oeil-trait: 0px;
+}
+[data-da="cartoon"] {
+  --fond: #ffe14d;
+  --fond-motif: radial-gradient(rgba(17, 17, 17, .13) 1.3px, transparent 1.8px);
+  --fond-taille: 11px 11px;
+  --surface: #ffffff; --surface2: #fff4bf;
+  --encre: #111111; --doux: #3d3d3d;
+  --trait: #111111; --tw: 4px; --tws: 3px; --svg-trait: 4;
+  --r: 14px; --r-petit: 8px;
+  --ombre: 7px 7px 0 #111111; --ombre-bouton: 4px 4px 0 #111111;
+  --relief: inset -6px -6px 0 rgba(0, 0, 0, .13);
+  --display: "Bangers", Impact, "Arial Black", sans-serif;
+  --texte: "Patrick Hand", "Comic Sans MS", "Trebuchet MS", sans-serif;
+  --texte-taille: 17.5px;
+  --display-espace: .05em; --h1-echelle: 1.12;
+  --titre-couleur: #ff3b3b;
+  --titre-ombre: 3px 0 0 #111, -3px 0 0 #111, 0 3px 0 #111, 0 -3px 0 #111, 2px 2px 0 #111, -2px -2px 0 #111, 2px -2px 0 #111, -2px 2px 0 #111, 7px 7px 0 #111;
+  --titre-ombre-petite: 2px 0 0 #111, -2px 0 0 #111, 0 2px 0 #111, 0 -2px 0 #111, 4px 4px 0 #111;
+  --accent: #ff3b3b; --accent2: #1ec8ff; --sur-accent: #ffffff;
+  --juste: #16a34a; --faux: #ff3b3b; --or: #ffb800;
+  --a: #ff3b3b; --b: #1ec8ff; --c: #ffb800; --d: #22c55e;
+  --j1: #1ec8ff; --j2: #ff5fa2; --j3: #ffb800; --j4: #22c55e;
+  --ciel: #8fdcff;
+  --eau: #1ec8ff; --eau-clair: #c9f3ff; --eau-fonce: #0b8fc4;
+  --bois: #e0913f; --bois-fonce: #8a4f14;
+  --dalle: #ffffff; --papier: #ffffff; --juge: #ffffff;
+  --sc: #ffffff; --sc-encre: #111111; --sticker-bord: #111111;
+  --sticker-police: "Bangers", Impact, sans-serif; --sticker-poids: 400;
+  --sticker-masque: none;
+  --onomato-trait: 3px; --onomato-ombre: none;
+  --burst: block; --trame: block;
+  --pupille: #111111; --joue: transparent; --reflet: transparent; --oeil-trait: 3px;
+}
+
+/* ---------- Page ---------- */
+* { box-sizing: border-box; }
+html { background-color: var(--fond); }
+body {
+  margin: 0;
+  background-color: var(--fond); background-image: var(--fond-motif); background-size: var(--fond-taille);
+  color: var(--encre); font-family: var(--texte); font-size: var(--texte-taille); line-height: 1.55;
+  padding-inline: 16px; padding-block: 0 80px;
+}
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .86em; background: var(--surface2); border-radius: 4px; padding: 0 4px; }
+
+.barre { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 80; max-width: 1180px; margin: 0 auto; padding-block: 12px 0; }
+.barre-in {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+  background: var(--surface); border: var(--tw) solid var(--trait); border-radius: var(--r);
+  box-shadow: var(--ombre-bouton); padding: 6px 8px 6px 14px;
+}
+.barre-titre { font-family: var(--display); font-size: 19px; letter-spacing: var(--display-espace); margin-right: 4px; }
+.barre button {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  font-weight: 700; font-size: 14px; color: var(--encre); background: transparent;
+  border: var(--tws) solid transparent; border-radius: 999px; padding: 5px 12px;
+}
+.barre button:hover { background: var(--surface2); }
+.barre button[aria-pressed="true"] { background: var(--accent2); border-color: var(--trait); box-shadow: var(--relief); }
+.pastilles { display: inline-flex; }
+.pastilles i { width: 11px; height: 11px; border-radius: 50%; margin-left: -3px; border: 1.5px solid rgba(0, 0, 0, .45); }
+.pastilles i:first-child { margin-left: 0; }
+
+.entete { max-width: 1180px; margin: 0 auto; padding-block: 22px 4px; display: grid; gap: 14px; }
+.bandeau { position: relative; height: 60px; }
+.bandeau::before, .bandeau::after { content: ""; position: absolute; }
+[data-da="soleil"] .bandeau::before { right: 10px; top: 2px; width: 54px; height: 54px; border-radius: 50%; background: #ffd23f; border: 3px solid #1b2a4a; box-shadow: 0 0 0 9px rgba(255, 210, 63, .35), 0 0 0 18px rgba(255, 210, 63, .16); }
+[data-da="kermesse"] .bandeau::before { left: 0; right: 0; top: 8px; height: 30px; background: repeating-linear-gradient(90deg, #e63946 0 36px, #f4b400 36px 72px, #2a9d8f 72px 108px); -webkit-mask: conic-gradient(from -32deg at 50% 100%, #000 64deg, #0000 0) 0 0 / 36px 100% repeat-x; mask: conic-gradient(from -32deg at 50% 100%, #000 64deg, #0000 0) 0 0 / 36px 100% repeat-x; }
+[data-da="kermesse"] .bandeau::after { left: 0; right: 0; top: 6px; height: 3px; border-radius: 2px; background: #3b1f14; }
+[data-da="pate"] .bandeau::before { right: 160px; top: 10px; width: 40px; height: 40px; border-radius: 50%; background: #f25f5c; box-shadow: inset -5px -6px 0 rgba(0,0,0,.14), inset 4px 4px 0 rgba(255,255,255,.5), 52px 8px 0 -4px #4d7cfe, 102px -2px 0 2px #ffe066, 158px 10px 0 -6px #3ec48a; }
+[data-da="cartoon"] .bandeau { filter: drop-shadow(3px 0 0 #111) drop-shadow(-3px 0 0 #111) drop-shadow(0 3px 0 #111) drop-shadow(0 -3px 0 #111) drop-shadow(5px 5px 0 #111); }
+[data-da="cartoon"] .bandeau::before { content: "PAF !"; right: 10px; top: 0; width: 124px; height: 60px; display: grid; place-items: center; font-family: "Bangers", Impact, sans-serif; font-size: 27px; letter-spacing: .05em; color: #111; background: #1ec8ff; clip-path: polygon(50% 0%, 61% 18%, 80% 8%, 78% 30%, 100% 32%, 85% 50%, 100% 68%, 78% 70%, 80% 92%, 61% 82%, 50% 100%, 39% 82%, 20% 92%, 22% 70%, 0% 68%, 15% 50%, 0% 32%, 22% 30%, 20% 8%, 39% 18%); }
+
+.surtitre { margin: 0; font-weight: 800; font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--doux); }
+h1 {
+  margin: 0; font-family: var(--display); font-weight: 400;
+  font-size: calc(clamp(40px, 9vw, 104px) * var(--h1-echelle)); line-height: .95;
+  letter-spacing: var(--display-espace); color: var(--titre-couleur); text-shadow: var(--titre-ombre);
+  text-wrap: balance;
+}
+.chapeau { margin: 6px 0 0; max-width: 64ch; font-size: 1.12em; }
+
+.section { max-width: 1180px; margin: 56px auto 0; }
+.section h2 {
+  margin: 0 0 10px; font-family: var(--display); font-weight: 400;
+  font-size: calc(clamp(32px, 4.8vw, 50px) * var(--h1-echelle)); line-height: 1;
+  letter-spacing: var(--display-espace); text-wrap: balance;
+}
+.lede { margin: 0 0 22px; max-width: 66ch; color: var(--doux); font-size: 1.05em; }
+
+/* ---------- Cartes d'idées ---------- */
+.idees { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.idee {
+  display: flex; flex-direction: column; gap: 14px; padding: 12px;
+  background: var(--surface); border: var(--tw) solid var(--trait); border-radius: var(--r); box-shadow: var(--ombre);
+}
+.corps { display: grid; gap: 12px; padding: 4px 8px 10px; }
+.tete { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.tete h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: calc(34px * var(--h1-echelle)); line-height: 1; letter-spacing: var(--display-espace); text-wrap: balance; }
+.rejouer {
+  flex: none; cursor: pointer; font-weight: 700; font-size: 13px;
+  background: var(--surface2); border: var(--tws) solid var(--trait); border-radius: 999px; padding: 5px 12px; box-shadow: var(--ombre-bouton);
+}
+.rejouer:active { translate: 0 2px; }
+.puces { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.puce { font-size: 12.5px; font-weight: 800; border-radius: 999px; padding: 1px 10px; background: var(--surface2); border: calc(var(--tws) * .7) solid var(--trait); }
+.cle { font-size: 14px; color: var(--doux); margin-left: 4px; }
+.cle b { color: var(--encre); }
+.pitch { margin: 0; max-width: 62ch; }
+.chambre {
+  justify-self: start; max-width: 100%; margin: 2px 0 4px; padding: .45em .9em; rotate: -1deg;
+  background: var(--accent2); border: var(--tws) solid var(--trait); border-radius: var(--r-petit); box-shadow: var(--ombre-bouton);
+  font-family: var(--display); font-size: calc(21px * var(--h1-echelle)); line-height: 1.2; letter-spacing: var(--display-espace);
+}
+.idee dl { margin: 0; display: grid; gap: 10px; font-size: .94em; }
+.idee dt { font-weight: 800; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.idee dd { margin: 2px 0 0; color: var(--doux); max-width: 62ch; }
+
+/* ---------- Barème du chambrage ---------- */
+.bareme-wrap { overflow-x: auto; padding-bottom: 8px; }
+table.bareme { width: 100%; min-width: 600px; border-collapse: separate; border-spacing: 0 8px; }
+.bareme thead th { text-align: left; padding: 0 14px; font-family: var(--display); font-weight: 400; font-size: calc(22px * var(--h1-echelle)); letter-spacing: var(--display-espace); }
+.bareme tbody th, .bareme td { background: var(--surface); padding: 12px 14px; border-block: var(--tws) solid var(--trait); vertical-align: middle; }
+.bareme tbody th { text-align: left; white-space: nowrap; font-weight: 800; border-left: var(--tws) solid var(--trait); border-radius: var(--r-petit) 0 0 var(--r-petit); }
+.bareme td:last-child { border-right: var(--tws) solid var(--trait); border-radius: 0 var(--r-petit) var(--r-petit) 0; }
+.cel { display: flex; align-items: center; gap: 12px; }
+.pts {
+  flex: none; display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: 50%;
+  font-family: var(--display); font-size: 17px; font-variant-numeric: tabular-nums;
+  background: var(--surface2); border: var(--tws) solid var(--trait); box-shadow: var(--relief);
+}
+.pts.juste { background: var(--juste); color: #fff; }
+.zero .pts { background: var(--faux); color: #fff; }
+.zero .cel { font-weight: 800; }
+
+/* ---------- Planches de DA ---------- */
+.planches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.planche {
+  display: grid; gap: 14px; align-content: start; padding: 20px;
+  background-color: var(--fond); background-image: var(--fond-motif); background-size: var(--fond-taille);
+  color: var(--encre); font-family: var(--texte); font-size: var(--texte-taille);
+  border: var(--tw) solid var(--trait); border-radius: var(--r); box-shadow: var(--ombre);
+}
+.pl-haut { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.pl-haut h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: calc(40px * var(--h1-echelle)); line-height: 1; letter-spacing: var(--display-espace); color: var(--titre-couleur); text-shadow: var(--titre-ombre-petite); }
+.voir {
+  cursor: pointer; font-weight: 800; font-size: 13.5px;
+  background: var(--surface); border: var(--tws) solid var(--trait); border-radius: 999px; padding: 6px 14px; box-shadow: var(--ombre-bouton);
+}
+.voir[aria-pressed="true"] { background: var(--accent2); }
+.pl-pitch { margin: 0; }
+.curseur { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; }
+.rail { position: relative; flex: 1; height: 10px; border-radius: 999px; background: var(--surface); border: var(--tws) solid var(--trait); }
+.rail i { position: absolute; top: 50%; width: 20px; height: 20px; translate: -50% -50%; border-radius: 50%; background: var(--accent); border: var(--tws) solid var(--trait); box-shadow: var(--relief); }
+.nuancier { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.nuancier li { display: grid; gap: 2px; font-size: 12.5px; line-height: 1.25; min-width: 0; }
+.nuancier i { display: block; aspect-ratio: 4 / 3; border-radius: var(--r-petit); border: var(--tws) solid var(--trait); box-shadow: var(--relief); }
+.nuancier b { margin-top: 4px; }
+.nuancier code { background: none; padding: 0; font-size: 10.5px; color: var(--doux); overflow-wrap: anywhere; }
+.pl-notes { margin: 0; display: grid; gap: 8px; font-size: .92em; }
+.pl-notes div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 10px; }
+.pl-notes dt { font-weight: 800; }
+.pl-notes dd { margin: 0; }
+
+.maquette {
+  position: relative; display: grid; gap: 10px; padding: 14px; overflow: hidden;
+  background: var(--ciel); border: var(--tw) solid var(--trait); border-radius: var(--r); box-shadow: var(--relief);
+}
+.mq-entete { display: flex; justify-content: space-between; font-weight: 800; font-size: 13px; }
+.mq-entete span { background: var(--surface); border: var(--tws) solid var(--trait); border-radius: 999px; padding: 1px 10px; }
+.mq-question { margin: 0; padding: 10px 12px; font-weight: 800; background: var(--surface); border: var(--tws) solid var(--trait); border-radius: var(--r-petit); box-shadow: var(--ombre-bouton); }
+.mq-reponses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.mq-rep { display: flex; align-items: center; gap: 8px; padding: 6px 8px; font-weight: 700; font-size: 14px; background: var(--surface); border: var(--tws) solid var(--trait); border-radius: var(--r-petit); box-shadow: var(--ombre-bouton); }
+.mq-rep b { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--rc); font-family: var(--display); font-weight: 400; border: var(--tws) solid var(--trait); box-shadow: var(--relief); }
+.mq-rep.choisie { outline: 3px solid var(--rc); outline-offset: 2px; }
+.mq-crans { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; padding: 5px; background: var(--surface); border: var(--tws) solid var(--trait); border-radius: 999px; }
+.mq-crans span { display: grid; place-items: center; height: 30px; border-radius: 999px; font-size: 17px; }
+.mq-crans .on { background: var(--accent2); border: var(--tws) solid var(--trait); box-shadow: var(--relief); }
+.mq-bas { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.mq-valider {
+  font-family: var(--display); font-size: 20px; letter-spacing: var(--display-espace); color: var(--sur-accent);
+  background: var(--accent); border: var(--tw) solid var(--trait); border-radius: 999px; padding: 4px 20px;
+  box-shadow: var(--ombre-bouton), var(--relief);
+}
+.mq-sticker {
+  rotate: -5deg; padding: .25em .7em; white-space: nowrap;
+  font-family: var(--sticker-police); font-weight: var(--sticker-poids); font-size: 15px;
+  background: var(--sc); color: var(--sc-encre); border: calc(var(--tws) + 1px) solid var(--sticker-bord); border-radius: var(--r-petit);
+  box-shadow: var(--ombre-bouton);
+  -webkit-mask: var(--sticker-masque); mask: var(--sticker-masque);
+}
+.choix { margin-top: 28px; display: grid; gap: 10px; padding: 22px; background: var(--surface); border: var(--tw) solid var(--trait); border-radius: var(--r); box-shadow: var(--ombre); }
+.choix h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: calc(30px * var(--h1-echelle)); letter-spacing: var(--display-espace); }
+.choix p { margin: 0; max-width: 74ch; }
+footer { max-width: 1180px; margin: 36px auto 0; font-size: 13px; color: var(--doux); }
+
+@media (max-width: 880px) {
+  .idees, .planches { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .pl-notes div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .planche { padding: 14px; }
+}
+
+/* ---------- Scènes : pièces communes ---------- */
+.scene {
+  position: relative; aspect-ratio: 16 / 10; max-width: 100%; overflow: hidden; isolation: isolate;
+  container-type: inline-size; user-select: none; -webkit-user-select: none;
+  background: var(--ciel); border: var(--tw) solid var(--trait); border-radius: var(--r); box-shadow: var(--relief);
+}
+.scene::after { content: ""; position: absolute; inset: 0; z-index: 60; pointer-events: none; display: var(--trame); background: radial-gradient(rgba(17, 17, 17, .12) 1.2px, transparent 1.6px) 0 0 / 9px 9px; mix-blend-mode: multiply; }
+
+.haricot {
+  --hw: clamp(16px, 5.4cqw, 32px);
+  position: absolute; width: var(--hw); height: calc(var(--hw) * 1.4);
+  translate: -50% -100%; transform-origin: 50% 100%;
+  border-radius: 50% 50% 44% 44% / 60% 60% 40% 40%;
+  background: var(--c); border: var(--tws) solid var(--trait); box-shadow: var(--relief);
+}
+.haricot::before { content: ""; position: absolute; left: 16%; top: 9%; width: 26%; height: 15%; border-radius: 50%; background: var(--reflet); rotate: -22deg; }
+.haricot::after { content: ""; position: absolute; left: 6%; right: 6%; top: 50%; height: 11%; background: radial-gradient(circle at 12% 50%, var(--joue) 0 24%, transparent 28%), radial-gradient(circle at 88% 50%, var(--joue) 0 24%, transparent 28%); }
+.oeil { position: absolute; top: 24%; width: 26%; height: 24%; border-radius: 50%; background: radial-gradient(circle at 50% 58%, var(--pupille) 0 36%, #fff 40%); border: var(--oeil-trait) solid var(--trait); transition: height .2s, top .2s; }
+.oeil.g { left: 17%; }
+.oeil.d { right: 17%; }
+.haricot.aie .oeil { top: 36%; height: 7%; border-width: 0; background: var(--pupille); }
+.haricot.fier .oeil { background: linear-gradient(var(--c) 0 50%, transparent 50%), radial-gradient(circle at 50% 72%, var(--pupille) 0 34%, #fff 38%); }
+.haricot.saute { animation: saute .45s ease-out 3; }
+.haricot.flotte { animation: flotte 1.6s ease-in-out infinite; }
+.haricot.en-vol { z-index: 20; transform-origin: 50% 50%; }
+@keyframes saute { 40% { transform: translateY(-35%); } }
+@keyframes flotte { 50% { transform: translateY(7%); } }
+.etiquette {
+  position: absolute; left: 50%; top: 106%; translate: -50% 0; white-space: nowrap; line-height: 1.4;
+  font-size: clamp(7px, 1.9cqw, 11px); font-weight: 800; color: var(--encre);
+  background: var(--surface); border: calc(var(--tws) * .5) solid var(--trait); border-radius: 999px; padding: 0 .45em;
+}
+.en-vol .etiquette { opacity: 0; }
+
+.sticker {
+  position: absolute; z-index: 45; translate: -50% -50%; white-space: nowrap;
+  padding: .3em .8em; font-family: var(--sticker-police); font-weight: var(--sticker-poids);
+  font-size: clamp(10px, 3.2cqw, 18px); letter-spacing: var(--display-espace);
+  background: var(--sc); color: var(--sc-encre);
+  border: calc(var(--tws) + 1px) solid var(--sticker-bord); border-radius: var(--r-petit); box-shadow: var(--ombre-bouton);
+  -webkit-mask: var(--sticker-masque); mask: var(--sticker-masque);
+  transform: rotate(var(--r, -6deg)); animation: colle .38s cubic-bezier(.2, 1.6, .4, 1) both;
+}
+@keyframes colle { from { transform: rotate(var(--r, -6deg)) scale(1.9); opacity: 0; } to { transform: rotate(var(--r, -6deg)) scale(1); opacity: 1; } }
+.onomato { position: absolute; z-index: 40; translate: -50% -50%; isolation: isolate; pointer-events: none; transform: rotate(var(--r, -8deg)); animation: colle .35s cubic-bezier(.2, 1.6, .4, 1) both; }
+.onomato span {
+  display: block; white-space: nowrap; line-height: 1;
+  font-family: var(--display); font-size: clamp(18px, 7cqw, 44px); letter-spacing: var(--display-espace);
+  color: var(--oc, var(--or)); -webkit-text-stroke: var(--onomato-trait) var(--trait); paint-order: stroke fill; text-shadow: var(--onomato-ombre);
+}
+.onomato.petit span { font-size: clamp(12px, 4cqw, 24px); }
+.onomato::before, .onomato::after { content: ""; position: absolute; z-index: -1; display: var(--burst); clip-path: polygon(50% 0%, 61% 18%, 80% 8%, 78% 30%, 100% 32%, 85% 50%, 100% 68%, 78% 70%, 80% 92%, 61% 82%, 50% 100%, 39% 82%, 20% 92%, 22% 70%, 0% 68%, 15% 50%, 0% 32%, 22% 30%, 20% 8%, 39% 18%); }
+.onomato::before { inset: -58% -30%; background: var(--trait); }
+.onomato::after { inset: -48% -24%; background: var(--surface); }
+.bulle {
+  position: absolute; z-index: 30; translate: -50% -100%; white-space: nowrap;
+  padding: .25em .65em; font-weight: 800; font-size: clamp(8px, 2.4cqw, 13px); color: var(--encre);
+  background: var(--surface); border: var(--tws) solid var(--trait); border-radius: var(--r-petit); box-shadow: var(--ombre-bouton);
+  --r: -3deg; animation: colle .3s cubic-bezier(.2, 1.6, .4, 1) both;
+}
+.bulle::after { content: ""; position: absolute; left: 26%; bottom: -6px; width: 10px; height: 10px; rotate: 45deg; background: var(--surface); border-right: var(--tws) solid var(--trait); border-bottom: var(--tws) solid var(--trait); }
+.annonce {
+  position: absolute; left: 50%; top: 12%; translate: -50% 0; z-index: 25; white-space: nowrap;
+  padding: .25em .9em; font-weight: 800; font-size: clamp(9px, 2.8cqw, 16px); color: var(--encre);
+  background: var(--surface); border: var(--tws) solid var(--trait); border-radius: 999px; box-shadow: var(--ombre-bouton);
+  --r: 0deg; animation: colle .35s both;
+}
+.annonce b { color: var(--juste); }
+.goutte { position: absolute; z-index: 9; width: 1.7cqw; min-width: 5px; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--eau-clair); box-shadow: 0 0 0 calc(var(--tws) * .6) var(--trait); }
+.onde { position: absolute; z-index: 8; width: 18cqw; height: 4cqw; translate: -50% -50%; border-radius: 50%; border: calc(var(--tws) + 1px) solid var(--eau-clair); animation: onde 1.1s ease-out forwards; }
+@keyframes onde { from { scale: .2; opacity: 1; } to { scale: 1.5; opacity: 0; } }
+.confetti { position: absolute; z-index: 50; width: 1.6cqw; height: 1cqw; min-width: 6px; min-height: 4px; border-radius: 2px; pointer-events: none; }
+
+/* 1 · Le Grand Plongeoir */
+.pg-quai { position: absolute; top: 74%; bottom: 0; z-index: 1; background-color: var(--dalle); background-image: linear-gradient(90deg, rgba(0,0,0,.07) 1px, transparent 1px), linear-gradient(rgba(0,0,0,.07) 1px, transparent 1px); background-size: 14px 14px; border-top: var(--tws) solid var(--trait); }
+.pg-quai.g { left: 0; width: 24%; }
+.pg-quai.d { right: 0; width: 30%; }
+.pg-bassin { position: absolute; left: 24%; right: 30%; top: 74%; bottom: 0; z-index: 5; background: linear-gradient(var(--eau), var(--eau-fonce)); border-top: var(--tws) solid var(--trait); box-shadow: inset 0 5px 0 color-mix(in srgb, var(--eau-clair) 70%, transparent); }
+.pg-pilier { position: absolute; left: 4%; width: 3.5%; top: 11%; bottom: 26%; z-index: 2; background: var(--dalle); border: var(--tws) solid var(--trait); border-radius: 4px 4px 0 0; box-shadow: var(--relief); }
+.pg-etage { position: absolute; left: 3%; width: 23%; height: 2.6%; z-index: 3; background: var(--bois); border: var(--tws) solid var(--trait); border-radius: 3px; box-shadow: var(--relief); }
+.pg-etage span { position: absolute; left: 6%; bottom: 140%; white-space: nowrap; font-size: clamp(7px, 2cqw, 11px); font-weight: 800; color: var(--encre); background: var(--surface); border: calc(var(--tws) * .6) solid var(--trait); border-radius: 5px; padding: 0 .35em; }
+.pg-question { position: absolute; left: 55%; top: 4%; translate: -50% 0; z-index: 6; white-space: nowrap; padding: .2em .8em; font-size: clamp(8px, 2.3cqw, 13px); font-weight: 700; background: var(--surface); border: var(--tws) solid var(--trait); border-radius: 999px; box-shadow: var(--ombre-bouton); }
+.pg-question b { color: var(--juste); }
+.pg-table { position: absolute; left: 72%; width: 26%; top: 60%; height: 10%; z-index: 4; background: var(--surface); border: var(--tws) solid var(--trait); border-radius: var(--r-petit) var(--r-petit) 0 0; box-shadow: var(--relief); }
+.haricot.juge { z-index: 3; }
+.haricot.plongeur { z-index: 4; transition: left 1.1s cubic-bezier(.5, 0, .3, 1.1), top 1.1s cubic-bezier(.5, 0, .3, 1.1); }
+.plongeur .etiquette { top: auto; bottom: 108%; }
+.pg-carton {
+  position: absolute; z-index: 6; translate: -50% -50%; min-width: 5.6cqw; padding: .1em .35em; text-align: center; line-height: 1.1;
+  font-family: var(--display); font-size: clamp(12px, 4cqw, 24px); font-variant-numeric: tabular-nums;
+  background: var(--papier); border: var(--tws) solid var(--trait); border-radius: 6px; box-shadow: var(--ombre-bouton);
+  transform: scaleY(0); transform-origin: 50% 100%; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1);
+}
+.pg-carton::after { content: ""; position: absolute; left: 50%; top: 100%; width: 3px; height: 1.3em; translate: -50% 0; background: var(--bois-fonce); }
+.pg-carton.leve { transform: scaleY(1); }
+.pg-total { position: absolute; left: 85%; top: 86%; translate: -50% -50%; z-index: 6; text-align: center; }
+.pg-total b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(16px, 5.5cqw, 32px); line-height: 1; }
+.pg-total span { font-size: clamp(7px, 1.9cqw, 11px); font-weight: 800; white-space: nowrap; }
+
+/* 2 · Histoire de pêcheur */
+.pe-pieux i { position: absolute; top: 45%; height: 32%; width: 2.2%; translate: -50% 0; z-index: 1; background: var(--bois-fonce); border: var(--tws) solid var(--trait); }
+.pe-ponton { position: absolute; left: 0; right: 0; top: 42%; height: 5%; z-index: 2; background: repeating-linear-gradient(90deg, var(--bois) 0 9%, var(--bois-fonce) 9% 9.4%); border-block: var(--tws) solid var(--trait); }
+.pe-eau { position: absolute; left: 0; right: 0; top: 52%; bottom: 0; z-index: 4; background: linear-gradient(var(--eau), var(--eau-fonce)); border-top: var(--tws) solid var(--trait); box-shadow: inset 0 5px 0 color-mix(in srgb, var(--eau-clair) 60%, transparent); }
+.haricot.pecheur { z-index: 5; }
+.pe-cannes { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; overflow: visible; }
+.pe-cannes line { vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.pe-cannes .canne { stroke: var(--bois-fonce); stroke-width: 3.5; }
+.pe-cannes .fil { stroke: var(--encre); stroke-width: 1.3; }
+.pe-bouchon { position: absolute; z-index: 7; width: 2.4cqw; min-width: 8px; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: linear-gradient(var(--faux) 50%, var(--surface) 50%); border: calc(var(--tws) * .7) solid var(--trait); }
+.pe-bouchon.mord { animation: mord .5s ease-in-out infinite; }
+@keyframes mord { 50% { transform: translateY(70%); } }
+.pe-prise { position: absolute; z-index: 3; aspect-ratio: 2 / 5; translate: -50% 0; transform-origin: 50% 0; }
+.pe-prise svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.pe-prise.sortie { z-index: 7; animation: balance 1.6s ease-in-out infinite; }
+@keyframes balance { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+.pe-bulle {
+  position: absolute; z-index: 8; translate: -50% 0; display: grid; justify-items: center; gap: .3em; white-space: nowrap;
+  padding: .25em .6em .45em; font-size: clamp(8px, 2.3cqw, 13px); font-weight: 700;
+  background: var(--surface); border: var(--tws) solid var(--trait); border-radius: var(--r-petit); box-shadow: var(--ombre-bouton);
+  --r: 0deg; animation: colle .35s both;
+}
+.pe-geste { position: relative; display: block; width: calc(var(--l) * 7em); height: 0; border-top: 2px solid var(--encre); }
+.pe-geste::before, .pe-geste::after { content: ""; position: absolute; top: -5px; border-style: solid; }
+.pe-geste::before { left: -2px; border-width: 4px 6px 4px 0; border-color: transparent var(--encre) transparent transparent; }
+.pe-geste::after { right: -2px; border-width: 4px 0 4px 6px; border-color: transparent transparent transparent var(--encre); }
+.pe-kg {
+  position: absolute; z-index: 9; translate: -50% -50%; white-space: nowrap; padding: 0 .45em;
+  font-family: var(--display); font-size: clamp(11px, 3.4cqw, 20px); letter-spacing: var(--display-espace);
+  background: var(--surface); border: var(--tws) solid var(--trait); border-radius: 999px; box-shadow: var(--ombre-bouton);
+  --r: 4deg; animation: colle .3s both;
+}
+
+/* 3 · Le Melon */
+.sc-melon { background: radial-gradient(ellipse 60% 70% at 50% 35%, var(--surface), var(--surface2)); }
+.me-plancher { position: absolute; left: 0; right: 0; top: 80%; bottom: 0; background: repeating-linear-gradient(90deg, var(--bois) 0 12%, var(--bois-fonce) 12% 12.4%); border-top: var(--tws) solid var(--trait); }
+.me-rideau { position: absolute; top: 0; bottom: 20%; width: 9%; z-index: 6; background: repeating-linear-gradient(90deg, var(--accent) 0 18%, color-mix(in srgb, var(--accent) 72%, #000) 18% 25%); border: var(--tws) solid var(--trait); }
+.me-rideau.g { left: -1%; border-radius: 0 0 40% 0; }
+.me-rideau.d { right: -1%; border-radius: 0 0 0 40%; }
+.me-lambrequin { position: absolute; left: 0; right: 0; top: 0; height: 8%; z-index: 7; background: var(--accent); border-bottom: var(--tws) solid var(--trait); }
+.me-lambrequin::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 55%; background: radial-gradient(circle at 50% 0, var(--accent) 60%, transparent 62%) 0 0 / 6% 100% repeat-x; }
+.haricot.gonflable { z-index: 5; }
+.me-cran { position: absolute; left: 50%; bottom: 102%; translate: -50% 0; font-size: calc(var(--hw) * .6); line-height: 1; }
+.me-couronne { position: absolute; left: 50%; bottom: 88%; translate: -50% 0; font-size: calc(var(--hw) * .7); line-height: 1; animation: couronne .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes couronne { from { transform: translateY(-160%); opacity: 0; } to { transform: none; opacity: 1; } }
+.me-nom { position: absolute; z-index: 3; translate: -50% 0; white-space: nowrap; padding: 0 .45em; font-size: clamp(7px, 2cqw, 11px); font-weight: 800; background: var(--surface); border: calc(var(--tws) * .5) solid var(--trait); border-radius: 999px; }
+.me-pompe { position: absolute; z-index: 4; width: 2.4%; height: 12%; translate: -50% -100%; background: var(--b); border: calc(var(--tws) * .8) solid var(--trait); border-radius: 3px; box-shadow: var(--relief); }
+.me-pompe::after { content: ""; position: absolute; right: 60%; bottom: 6%; width: 150%; height: 26%; border: 2px solid var(--encre); border-top: 0; border-right: 0; border-radius: 0 0 0 70%; }
+.me-poignee { position: absolute; left: 50%; bottom: 96%; width: 22%; height: 55%; translate: -50% 0; background: var(--encre); }
+.me-poignee::before { content: ""; position: absolute; left: 50%; top: -10%; width: 560%; height: 16%; translate: -50% 0; background: var(--encre); border-radius: 3px; }
+
+/* 4 · Le Tribunal des certitudes */
+.sc-tribunal { background: var(--surface2); }
+.tb-mur { position: absolute; left: 0; right: 0; top: 0; height: 60%; background: repeating-linear-gradient(90deg, var(--bois) 0 9.4%, color-mix(in srgb, var(--bois) 78%, #000) 9.4% 10%); border-bottom: var(--tws) solid var(--trait); }
+.tb-sol { position: absolute; left: 0; right: 0; top: 60%; bottom: 0; background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
+.tb-bureau { position: absolute; left: 33%; width: 34%; top: 32%; height: 24%; z-index: 4; background: var(--bois-fonce); border: var(--tws) solid var(--trait); border-radius: var(--r-petit) var(--r-petit) 0 0; box-shadow: var(--relief); }
+.tb-bureau::after { content: "⚖️"; position: absolute; left: 50%; top: 52%; translate: -50% -50%; font-size: clamp(11px, 3.6cqw, 22px); }
+.tb-socle { position: absolute; left: 58.5%; top: 29.6%; width: 5%; height: 2.4%; z-index: 5; background: var(--bois); border: calc(var(--tws) * .8) solid var(--trait); border-radius: 3px; }
+.tb-marteau { position: absolute; left: 64%; top: 17%; width: 1.2%; height: 12%; z-index: 6; background: var(--bois); border: calc(var(--tws) * .7) solid var(--trait); border-radius: 2px; transform-origin: 50% 100%; rotate: 20deg; }
+.tb-marteau::before { content: ""; position: absolute; left: 50%; top: -12%; width: 480%; height: 30%; translate: -50% 0; background: var(--bois-fonce); border: calc(var(--tws) * .7) solid var(--trait); border-radius: 3px; }
+.tb-box { position: absolute; bottom: 0; z-index: 4; display: grid; place-items: end center; padding-bottom: 3%; background: var(--bois); border: var(--tws) solid var(--trait); border-radius: var(--r-petit) var(--r-petit) 0 0; box-shadow: var(--relief); }
+.tb-box.g { left: 3%; width: 24%; top: 58%; }
+.tb-box.d { right: 3%; width: 30%; top: 62%; }
+.tb-box span { font-family: var(--display); font-size: clamp(9px, 2.6cqw, 15px); letter-spacing: var(--display-espace); color: var(--papier); background: var(--bois-fonce); padding: 0 .5em; border-radius: 4px; }
+.haricot.tb-juge { --hw: clamp(22px, 7cqw, 42px); z-index: 3; }
+.haricot.tb-accuse { --hw: clamp(18px, 6cqw, 36px); z-index: 3; }
+.haricot.tb-jure { --hw: clamp(15px, 5cqw, 30px); z-index: 3; }
+.perruque {
+  position: absolute; left: -22%; right: -22%; top: -16%; height: 62%; pointer-events: none;
+  background: radial-gradient(circle at 50% 22%, #fff 0 17%, transparent 18%), radial-gradient(circle at 28% 28%, #fff 0 15%, transparent 16%), radial-gradient(circle at 72% 28%, #fff 0 15%, transparent 16%), radial-gradient(circle at 9% 55%, #fff 0 12%, transparent 13%), radial-gradient(circle at 91% 55%, #fff 0 12%, transparent 13%), radial-gradient(circle at 7% 82%, #fff 0 11%, transparent 12%), radial-gradient(circle at 93% 82%, #fff 0 11%, transparent 12%);
+  filter: drop-shadow(1.5px 0 0 var(--trait)) drop-shadow(-1.5px 0 0 var(--trait)) drop-shadow(0 1.5px 0 var(--trait)) drop-shadow(0 -1.5px 0 var(--trait));
+}
+.tb-chef {
+  position: absolute; left: 50%; top: 3.5%; translate: -50% 0; z-index: 8; width: max-content; max-width: 90%; text-align: center;
+  padding: .25em .8em; font-weight: 800; font-size: clamp(8px, 2.4cqw, 14px); line-height: 1.25;
+  background: var(--accent); color: var(--sur-accent); border: var(--tws) solid var(--trait); border-radius: var(--r-petit); box-shadow: var(--ombre-bouton);
+  --r: 0deg; animation: colle .35s both;
+}
+.tb-chef:empty { display: none; }
+.tb-chef.change { animation: colle .35s both; }
+.tb-piece {
+  position: absolute; left: 50%; top: 62%; width: 31%; translate: -50% 0; rotate: -2deg; z-index: 5;
+  padding: .45em .6em; font-size: clamp(6.5px, 1.9cqw, 11.5px); line-height: 1.3;
+  background: var(--papier); border: var(--tws) solid var(--trait); border-radius: 6px; box-shadow: var(--ombre-bouton);
+  animation: glisse .45s cubic-bezier(.3, 1.4, .5, 1) both;
+}
+.tb-piece:empty { display: none; }
+.tb-piece p { margin: 0; opacity: 0; animation: ligne .3s ease-out forwards; }
+.tb-piece p:first-child { font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--doux); }
+@keyframes glisse { from { transform: translateY(35%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ligne { to { opacity: 1; } }
+.tampon {
+  position: absolute; left: 50%; top: 55%; translate: -50% -50%; rotate: -14deg; padding: 0 .3em;
+  font-family: var(--display); font-size: clamp(13px, 4.6cqw, 28px); letter-spacing: .04em; color: var(--faux);
+  border: 3px solid var(--faux); border-radius: 6px; background: color-mix(in srgb, var(--papier) 60%, transparent);
+  animation: tamponne .35s cubic-bezier(.2, 1.4, .4, 1) both;
+}
+@keyframes tamponne { from { scale: 2.4; opacity: 0; } to { scale: 1; opacity: .95; } }
+.tb-pancarte {
+  position: absolute; z-index: 7; translate: -50% -50%; white-space: nowrap; padding: .1em .35em;
+  font-weight: 800; font-size: clamp(6px, 1.7cqw, 10px); letter-spacing: .03em; color: var(--faux);
+  background: var(--papier); border: calc(var(--tws) * .8) solid var(--trait); border-radius: 4px;
+  --r: -4deg; animation: colle .3s cubic-bezier(.2, 1.6, .4, 1) both;
+}
+.tb-pancarte.relaxe { color: var(--juste); --r: 4deg; }
+.tb-pancarte::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 90%; translate: -50% 0; background: var(--bois-fonce); }
+.tb-bonnet { position: absolute; z-index: 9; width: 5.5cqw; min-width: 16px; aspect-ratio: 40 / 52; translate: -50% -100%; rotate: -12deg; transform-origin: 50% 100%; }
+.tb-bonnet svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.tb-aureole { position: absolute; z-index: 9; width: 7cqw; height: 2.4cqw; translate: -50% -50%; border-radius: 50%; border: 3px solid var(--or); box-shadow: 0 0 10px var(--or), inset 0 0 6px var(--or); }
+.tb-aureole.plane { animation: plane 1.4s ease-in-out infinite; }
+@keyframes plane { 50% { transform: translateY(-25%); } }
+
+.haricot.mq-avatar { --hw: 26px; position: relative; display: block; flex: none; translate: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+
+<nav class="barre" aria-label="Direction artistique de la page">
+  <div class="barre-in">
+    <span class="barre-titre">DA</span>
+    <button type="button" data-da-choix="soleil" aria-pressed="false"><span class="pastilles"><i style="background:#3d8bff"></i><i style="background:#ffd23f"></i><i style="background:#ff6b57"></i></span>Plein Soleil</button>
+    <button type="button" data-da-choix="kermesse" aria-pressed="false"><span class="pastilles"><i style="background:#e63946"></i><i style="background:#f4b400"></i><i style="background:#2a9d8f"></i></span>Kermesse</button>
+    <button type="button" data-da-choix="pate" aria-pressed="false"><span class="pastilles"><i style="background:#f25f5c"></i><i style="background:#4d7cfe"></i><i style="background:#ffe066"></i></span>Pâte à modeler</button>
+    <button type="button" data-da-choix="cartoon" aria-pressed="false"><span class="pastilles"><i style="background:#ff3b3b"></i><i style="background:#1ec8ff"></i><i style="background:#ffe14d"></i></span>Samedi Cartoon</button>
+  </div>
+</nav>
+
+<header class="entete">
+  <div class="bandeau" aria-hidden="true"></div>
+  <p class="surtitre">Tricky Quiz · le projecteur, deuxième fournée</p>
+  <h1>Le Projecteur qui chambre</h1>
+  <p class="chapeau">Quatre scènes où la certitude annoncée se paie en public : en hauteur, au poids, en volume, puis devant un jury. Et quatre directions artistiques pour sortir du violet, quelque part entre la salle de jeux et le repas de famille. Le sélecteur du haut repeint toute la page, scènes comprises.</p>
+</header>
+
+<section class="section" id="reveals" aria-labelledby="reveals-titre">
+  <h2 id="reveals-titre">Quatre reveals qui chambrent</h2>
+  <p class="lede">Chaque scène fait d'un cran de certitude quelque chose qu'on voit de loin : une hauteur, une prise, une pression, un chef d'accusation. Le chambrage vient tout seul, il suffit de montrer l'écart entre l'annonce et le résultat.</p>
+  <div class="idees">
+    <article class="idee" id="plongeoir">
+      <div class="scene sc-plongeoir" role="img" aria-label="Trois haricots grimpent au plongeoir à la hauteur de leur certitude, puis plongent ; le plus haut fait un plat, et trois juges lèvent leurs cartons."></div>
+      <div class="corps">
+        <div class="tete"><h3>Le Grand Plongeoir</h3><button class="rejouer" type="button" data-rejouer="plongeoir">Rejouer</button></div>
+        <div class="puces"><span class="puce">Duel</span><span class="puce">Multi</span><span class="cle">La certitude devient <b>la hauteur</b></span></div>
+        <p class="pitch">Chaque cran est un étage du plongeoir, aux vraies hauteurs olympiques : 🎲 au tremplin d'un mètre, 🎯 à dix mètres. Plus on y croit, plus on monte ; plus on monte, plus le plat fait mal.</p>
+        <p class="chambre">« Dix mètres, les yeux fermés… et à plat. »</p>
+        <dl>
+          <div><dt>La mise en scène</dt><dd>Pendant que la bonne réponse se fait attendre, chaque personne grimpe à son étage. On plonge du plus bas au plus haut, donc les 🎯 passent en dernier. Les trois juges lèvent leurs cartons, et ces cartons sont le barème : base, réponse, annonce.</dd></div>
+          <div><dt>Où ça se branche</dt><dd>Chapitre « réponse ». Tout est déjà dans le détail des points (<code>DuelPointsBreakdown</code>) : les cartons ne font que le lire.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="idee" id="peche">
+      <div class="scene sc-peche" role="img" aria-label="Trois haricots pêchent depuis un ponton ; chacun a annoncé sa prise, puis relève sa ligne : un saumon, une carpe, une chaussette."></div>
+      <div class="corps">
+        <div class="tete"><h3>Histoire de pêcheur</h3><button class="rejouer" type="button" data-rejouer="peche">Rejouer</button></div>
+        <div class="puces"><span class="puce">Duel</span><span class="puce">Multi</span><span class="cle">La certitude devient <b>la prise annoncée</b></span></div>
+        <p class="pitch">Avant de relever la ligne, chaque personne annonce sa prise, « grande comme ça » : une sardine pour 🎲, un espadon pour 🎯. Puis on relève, et la balance ne ment pas : un point, un kilo.</p>
+        <p class="chambre">« Annoncé : un espadon. Pesé : une chaussette. »</p>
+        <dl>
+          <div><dt>La mise en scène</dt><dd>Les annonces flottent au-dessus du ponton, les bouchons plongent, puis on relève une ligne après l'autre, la plus grosse promesse en dernier. Un 🎲 juste sort plus gros qu'annoncé : fausse modestie. La chaussette est réservée au seul zéro du barème, le 🎯 faux.</dd></div>
+          <div><dt>Où ça se branche</dt><dd>Chapitre « réponse », puis la fin de partie : la bourriche de chaque personne passe sur la balance, et le score final se pèse.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="idee" id="melon">
+      <div class="scene sc-melon" role="img" aria-label="Quatre haricots sur une scène se font gonfler à la pompe selon leur certitude ; le plus gonflé se trompe, s'échappe et se dégonfle en volant."></div>
+      <div class="corps">
+        <div class="tete"><h3>Le Melon</h3><button class="rejouer" type="button" data-rejouer="melon">Rejouer</button></div>
+        <div class="puces"><span class="puce">Duel</span><span class="puce">Multi</span><span class="cle">La certitude devient <b>la pression</b></span></div>
+        <p class="pitch">« Prendre le melon », au pied de la lettre : chaque cran de certitude est un coup de pompe. Un 🎲 reste fluet, un 🎯 sort gonflé à bloc, avant même la bonne réponse.</p>
+        <p class="chambre">« Plus dure sera la chute. »</p>
+        <dl>
+          <div><dt>La mise en scène</dt><dd>Les pompes donnent leurs coups ensemble, un par cran. Puis la réponse tombe : un 😎 faux se dégonfle sur place, un 🎯 faux s'échappe et fait le tour de l'écran en sifflant avant de finir à plat. Un 🎯 juste garde sa taille, et gagne une couronne.</dd></div>
+          <div><dt>Où ça se branche</dt><dd>Entre l'annonce et la réponse, là où le projecteur marque déjà une pause. Il ne lui faut que la certitude et la justesse.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="idee" id="tribunal">
+      <div class="scene sc-tribunal" role="img" aria-label="Un tribunal : un juge en perruque, une pièce à conviction, un jury qui lève ses pancartes, puis un bonnet d'âne qui tombe sur la tête de l'accusé."></div>
+      <div class="corps">
+        <div class="tete"><h3>Le Tribunal des certitudes</h3><button class="rejouer" type="button" data-rejouer="tribunal">Rejouer</button></div>
+        <div class="puces"><span class="puce">Duel</span><span class="puce">Multi</span><span class="cle">La certitude devient <b>un chef d'accusation</b></span></div>
+        <p class="pitch">En fin de manche, le projecteur juge l'annonce la plus déplacée de la partie : excès de confiance pour un 🎯 faux, fausse modestie pour un 🎲 juste qui a laissé des points sur la table.</p>
+        <p class="chambre">« Peine : le bonnet d'âne jusqu'à la prochaine bonne réponse. »</p>
+        <dl>
+          <div><dt>La mise en scène</dt><dd>Coup de marteau, pièce à conviction, puis le jury lève ses pancartes une à une. En duel, pas de jury : l'adversaire fait le procureur et choisit la peine entre deux. Le bonnet d'âne est un sticker, qui reste sur l'avatar tant que la bonne réponse ne vient pas.</dd></div>
+          <div><dt>Où ça se branche</dt><dd>Fin de manche, avant le classement. Les chefs d'accusation se calculent comme les macarons (<code>lib/reveal/declencheur.ts</code>), et la planche des stickers garde la peine.</dd></div>
+        </dl>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="bareme-titre">
+  <h2 id="bareme-titre">Le barème du chambrage</h2>
+  <p class="lede">Une réplique par cran et par verdict, avec ce que la question rapporte vraiment : base 5, bonne réponse +5, annonce de −5 à +2, hors vitesse et série. Toutes sont épicènes : elles passeraient <code>inclusive.test.ts</code> sans retouche.</p>
+  <div class="bareme-wrap">
+    <table class="bareme">
+      <thead><tr><th scope="col">Annonce</th><th scope="col">Juste</th><th scope="col">Faux</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">🎲 Au hasard</th><td><div class="cel"><span class="pts juste">8</span><span>« Même pas fait exprès. »</span></div></td><td><div class="cel"><span class="pts">7</span><span>« Au moins, c'était annoncé. »</span></div></td></tr>
+        <tr><th scope="row">🤷 Pas trop</th><td><div class="cel"><span class="pts juste">9</span><span>« Le doute a coûté un point. »</span></div></td><td><div class="cel"><span class="pts">6</span><span>« L'instinct avait raison de douter. »</span></div></td></tr>
+        <tr><th scope="row">🤔 Moyen</th><td><div class="cel"><span class="pts juste">10</span><span>« Tiède, mais juste. »</span></div></td><td><div class="cel"><span class="pts">5</span><span>« Ni chaud ni froid : juste à côté. »</span></div></td></tr>
+        <tr><th scope="row">😎 J'y crois</th><td><div class="cel"><span class="pts juste">11</span><span>« La classe, sans en faire trop. »</span></div></td><td><div class="cel"><span class="pts">3</span><span>« Tu y croyais. La réponse, moins. »</span></div></td></tr>
+        <tr><th scope="row">🎯 Les yeux fermés</th><td><div class="cel"><span class="pts juste">12</span><span>« En plein dans le mille, sans regarder. »</span></div></td><td class="zero"><div class="cel"><span class="pts">0</span><span>« Il fallait peut-être les ouvrir. »</span></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="da" aria-labelledby="da-titre">
+  <h2 id="da-titre">Quatre directions artistiques</h2>
+  <p class="lede">Même contenu, quatre mondes. Toutes passent en plein jour : « bonbon nuit » était la seule DA sombre, et chacune peut garder une variante du soir. Chaque planche garde sa DA ; son bouton l'applique aux scènes du haut.</p>
+  <div class="planches" id="planches"></div>
+  <div class="choix">
+    <h3>Mon choix</h3>
+    <p><strong>Plein Soleil pour le jeu, avec les onomatopées de Samedi Cartoon au projecteur.</strong> C'est le plus petit pas depuis « bonbon nuit » : les couleurs bonbon restent, la nuit devient jour, et les gros contours donnent le côté manette.</p>
+    <p>Kermesse est la plus familiale et la plus française, mais Rye se lit mal en petit : je la garderais pour un événement, une soirée spéciale ou un mode fête. Pâte à modeler est la plus douce, et la plus chère à bien faire : sans aucun contour, tout repose sur les ombres.</p>
+    <p>Côté code, une DA n'est ici qu'un bloc de variables et deux polices. Le jeu est déjà construit ainsi : un thème unique posé sur <code>:root</code> dans <code>app/globals.css</code>.</p>
+  </div>
+</section>
+
+<footer>Scènes jouées sur des parties inventées : personnes, questions et scores d'exemple. Les points suivent le vrai barème de <code>lib/duel/scoring.ts</code>.</footer>
+
+<script>
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const el = (tag, cls = "", html = "") => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== "") e.innerHTML = html; return e; };
+  const place = (e, x, y) => { e.style.left = x + "%"; e.style.top = y + "%"; };
+  const pause = (ms, s) => new Promise((ok, ko) => {
+    if (s.aborted) return ko(s.reason);
+    const fin = () => { clearTimeout(t); ko(s.reason); };
+    const t = setTimeout(() => { s.removeEventListener("abort", fin); ok(); }, ms);
+    s.addEventListener("abort", fin, { once: true });
+  });
+  const tween = (ms, f, s, ease = (t) => t) => new Promise((ok, ko) => {
+    if (s.aborted) return ko(s.reason);
+    if (reduit) { f(1); return ok(); }
+    const t0 = performance.now();
+    const pas = (now) => {
+      if (s.aborted) return ko(s.reason);
+      const t = Math.min(1, (now - t0) / ms);
+      f(ease(t));
+      if (t < 1) requestAnimationFrame(pas); else ok();
+    };
+    requestAnimationFrame(pas);
+  });
+  const E = {
+    sortie: (t) => 1 - Math.pow(1 - t, 3),
+    douce: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
+    rebond: (t) => {
+      const n = 7.5625, d = 2.75;
+      if (t < 1 / d) return n * t * t;
+      if (t < 2 / d) return n * (t -= 1.5 / d) * t + 0.75;
+      if (t < 2.5 / d) return n * (t -= 2.25 / d) * t + 0.9375;
+      return n * (t -= 2.625 / d) * t + 0.984375;
+    },
+  };
+
+  const J = {
+    tony: { n: "Tony", c: "var(--j1)" }, pierre: { n: "Pierre", c: "var(--j2)" },
+    lea: { n: "Léa", c: "var(--j3)" }, sam: { n: "Sam", c: "var(--j4)" },
+  };
+  const haricot = (j, cls = "", nom = true) => {
+    const h = el("div", `haricot ${cls}`, `<i class="oeil g"></i><i class="oeil d"></i>`);
+    h.style.setProperty("--c", j.c);
+    if (nom) h.append(el("span", "etiquette", j.n));
+    return h;
+  };
+  const coller = (scene, texte, { x = 50, y = 50, r = -6, fond, encre } = {}) => {
+    const st = el("div", "sticker", texte);
+    place(st, x, y); st.style.setProperty("--r", r + "deg");
+    if (fond) st.style.setProperty("--sc", fond);
+    if (encre) st.style.setProperty("--sc-encre", encre);
+    scene.append(st); return st;
+  };
+  const onomato = (scene, texte, { x = 50, y = 50, r = -8 } = {}) => {
+    const o = el("div", "onomato", `<span>${texte}</span>`);
+    place(o, x, y); o.style.setProperty("--r", r + "deg");
+    scene.append(o); return o;
+  };
+  const bulle = (scene, texte, x, y) => { const b = el("div", "bulle", texte); place(b, x, y); scene.append(b); return b; };
+  const secouer = (scene) => {
+    if (!reduit) scene.animate([{ translate: "0 0" }, { translate: "-7px 3px" }, { translate: "6px -4px" }, { translate: "-4px 2px" }, { translate: "0 0" }], { duration: 400, easing: "ease-out" });
+  };
+  const eclabousser = (scene, x, y, n, force) => {
+    const b = scene.getBoundingClientRect();
+    const onde = el("div", "onde"); onde.style.left = x + "px"; onde.style.top = y + "px";
+    scene.append(onde); setTimeout(() => onde.remove(), 1200);
+    if (reduit) return;
+    for (let i = 0; i < n; i++) {
+      const g = el("i", "goutte");
+      g.style.left = x + "px"; g.style.top = y + "px"; g.style.scale = String(0.6 + Math.random() * 0.8);
+      scene.append(g);
+      const vx = (Math.random() - 0.5) * b.width * 0.22 * force;
+      const vy = -(0.35 + Math.random() * 0.65) * b.height * 0.32 * force;
+      const gr = b.height * 0.55 * force, k = [];
+      for (let p = 0; p <= 8; p++) { const t = p / 8; k.push({ transform: `translate(${vx * t}px, ${vy * t + gr * t * t}px)`, opacity: t > 0.8 ? 1 - (t - 0.8) * 5 : 1 }); }
+      g.animate(k, { duration: 700 + Math.random() * 400, easing: "linear" }).onfinish = () => g.remove();
+    }
+  };
+  const confettis = (scene, n, x = 50, y = 40) => {
+    if (reduit) return;
+    const b = scene.getBoundingClientRect(), teintes = ["var(--or)", "var(--accent)", "var(--b)", "var(--surface)"];
+    for (let i = 0; i < n; i++) {
+      const c = el("i", "confetti"); place(c, x, y); c.style.background = teintes[i % teintes.length];
+      scene.append(c);
+      const a = Math.random() * Math.PI * 2, v = (0.15 + Math.random() * 0.25) * b.width;
+      const dx = Math.cos(a) * v, dy = Math.sin(a) * v * 0.5 - b.height * 0.15, rot = Math.random() * 900;
+      c.animate([
+        { transform: "translate(-50%,-50%) rotate(0)", opacity: 1 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${rot / 2}deg)`, opacity: 1, offset: 0.45 },
+        { transform: `translate(calc(-50% + ${dx * 1.2}px), calc(-50% + ${dy + b.height * 0.6}px)) rotate(${rot}deg)`, opacity: 0 },
+      ], { duration: 1400 + Math.random() * 500, easing: "cubic-bezier(.2,.6,.4,1)" }).onfinish = () => c.remove();
+    }
+  };
+
+  const DEMOS = {};
+
+  /* ---------- Le Grand Plongeoir ---------- */
+  const ETAGES = {
+    certain: { e: "🎯", h: "10 m", y: 14 },
+    high: { e: "😎", h: "7,5 m", y: 28 },
+    medium: { e: "🤔", h: "5 m", y: 42 },
+    unsure: { e: "🤷", h: "3 m", y: 56 },
+    low: { e: "🎲", h: "1 m", y: 67 },
+  };
+  const SURFACE = 74;
+  async function plonger(scene, h, p, s) {
+    const b = scene.getBoundingClientRect(), W = b.width, H = b.height;
+    const x0 = 0.21 * W, y0 = (ETAGES[p.cran].y / 100) * H, x1 = (p.x / 100) * W, yS = (SURFACE / 100) * H;
+    const bw = h.offsetWidth, bh = h.offsetHeight;
+    const chute = (yS - y0) / H;
+    const cx = x0 + (x1 - x0) * 0.3, cy = y0 - 0.2 * H;
+    const yFin = p.juste ? yS + bh * 1.3 : yS + bw * 0.3;
+    const tours = p.juste ? (chute > 0.3 ? 540 : 180) : 90;
+    h.style.transition = "none";
+    h.classList.add("en-vol");
+    await tween(650 + chute * 1100, (t) => {
+      const u = 1 - t;
+      h.style.left = u * u * x0 + 2 * u * t * cx + t * t * x1 + "px";
+      h.style.top = u * u * y0 + 2 * u * t * cy + t * t * yFin + "px";
+      h.style.rotate = (p.juste ? t * t : Math.pow(t, 1.4)) * tours + "deg";
+      if (!p.juste && t > 0.5) h.classList.add("aie");
+    }, s, (t) => t * (0.55 + 0.45 * t));
+    eclabousser(scene, x1, yS, p.juste ? 8 : 30, p.juste ? 0.5 + chute : 1.5);
+    if (!p.juste) {
+      onomato(scene, "PLAT !", { x: p.x + 7, y: SURFACE - 16, r: -9 });
+      secouer(scene);
+      return;
+    }
+    await pause(380, s);
+    h.style.rotate = "0deg";
+    h.classList.add("flotte");
+    await tween(650, (t) => { h.style.top = yS + bh * (1.3 - 0.85 * t) + "px"; }, s, E.sortie);
+  }
+  DEMOS.plongeoir = async (scene, s) => {
+    const SAUTS = [
+      { j: J.pierre, cran: "unsure", juste: true, x: 34, cartons: ["5", "+5", "−1"], total: 9 },
+      { j: J.lea, cran: "high", juste: true, x: 45, cartons: ["5", "+5", "+1"], total: 11 },
+      { j: J.tony, cran: "certain", juste: false, x: 54, cartons: ["5", "0", "−5"], total: 0 },
+    ];
+    const XJ = [77, 85.5, 94];
+    for (;;) {
+      scene.innerHTML = `<div class="pg-quai g"></div><div class="pg-quai d"></div><div class="pg-bassin"></div><div class="pg-pilier"></div>
+        ${Object.values(ETAGES).map((e) => `<div class="pg-etage" style="top:${e.y}%"><span>${e.e} ${e.h}</span></div>`).join("")}
+        <div class="pg-question">Q4 · bonne réponse : <b>Saturne</b></div><div class="pg-table"></div><div class="pg-total"></div>`;
+      const juges = XJ.map((x) => { const h = haricot({ n: "", c: "var(--juge)" }, "juge", false); place(h, x, 66); scene.append(h); return h; });
+      const cartons = XJ.map((x) => { const c = el("div", "pg-carton"); place(c, x, 43); scene.append(c); return c; });
+      const total = scene.querySelector(".pg-total");
+      const plongeurs = SAUTS.map((p, i) => { const h = haricot(p.j, "plongeur"); place(h, 5 + i * 6.5, SURFACE); scene.append(h); return h; });
+      await pause(800, s);
+      for (const [i, h] of plongeurs.entries()) { place(h, 21, ETAGES[SAUTS[i].cran].y); await pause(280, s); }
+      await pause(1500, s);
+      for (const [i, p] of SAUTS.entries()) {
+        cartons.forEach((c) => c.classList.remove("leve"));
+        juges.forEach((j) => j.classList.remove("aie"));
+        total.innerHTML = "";
+        await plonger(scene, plongeurs[i], p, s);
+        await pause(p.juste ? 200 : 450, s);
+        for (const [k, c] of cartons.entries()) { c.textContent = p.cartons[k]; c.classList.add("leve"); await pause(230, s); }
+        if (!p.juste) juges[1].classList.add("aie");
+        total.innerHTML = `<b>= ${p.total}</b><span>${p.j.n} · ${ETAGES[p.cran].e} ${ETAGES[p.cran].h}</span>`;
+        await pause(p.juste ? 1500 : 700, s);
+      }
+      coller(scene, "Il fallait peut-être les ouvrir.", { x: 50, y: 31, r: -5 });
+      await pause(3400, s);
+    }
+  };
+
+  /* ---------- Histoire de pêcheur ---------- */
+  const poissonSVG = (c) => `<svg viewBox="0 0 40 100" aria-hidden="true">
+    <path d="M20 72 L5 97 L35 97 Z" style="fill:${c};stroke:var(--trait);stroke-width:var(--svg-trait);stroke-linejoin:round"/>
+    <ellipse cx="20" cy="40" rx="15" ry="35" style="fill:${c};stroke:var(--trait);stroke-width:var(--svg-trait)"/>
+    <path d="M8 48 Q20 56 32 48" style="fill:none;stroke:var(--trait);stroke-width:2;opacity:.4"/>
+    <ellipse cx="14" cy="32" rx="4" ry="9" style="fill:#fff;opacity:.35"/>
+    <circle cx="14" cy="18" r="3.2" style="fill:var(--pupille)"/><circle cx="26" cy="18" r="3.2" style="fill:var(--pupille)"/>
+    <ellipse cx="20" cy="8" rx="3.4" ry="1.8" style="fill:var(--pupille)"/></svg>`;
+  const chaussetteSVG = () => `<svg viewBox="0 0 40 100" aria-hidden="true">
+    <path d="M9 3 H31 V58 Q31 66 38 72 Q46 83 37 92 Q28 100 18 93 L7 84 Q1 78 7 71 L9 68 Z" style="fill:var(--surface);stroke:var(--trait);stroke-width:var(--svg-trait);stroke-linejoin:round"/>
+    <rect x="9" y="3" width="22" height="13" style="fill:var(--accent);stroke:var(--trait);stroke-width:var(--svg-trait)"/>
+    <rect x="9" y="22" width="22" height="5" style="fill:var(--b)"/>
+    <circle cx="25" cy="82" r="4" style="fill:var(--encre);opacity:.55"/></svg>`;
+  DEMOS.peche = async (scene, s) => {
+    const ANNONCES = { low: ["🎲", "une sardine", 0.25], unsure: ["🤷", "un gardon", 0.4], medium: ["🤔", "une truite", 0.55], high: ["😎", "un saumon", 0.75], certain: ["🎯", "un espadon", 1] };
+    const LIGNES = [
+      { j: J.pierre, x: 14, cran: "high", pts: 11, couleur: "var(--a)", mot: "Promesse tenue", fond: "var(--surface)" },
+      { j: J.lea, x: 46, cran: "low", pts: 8, couleur: "var(--or)", mot: "Fausse modestie !" },
+      { j: J.tony, x: 78, cran: "certain", pts: 0, mot: "Histoire de pêcheur", fond: "var(--faux)", encre: "var(--sur-accent)" },
+    ];
+    const SURF = 52, BOUT = 17;
+    for (;;) {
+      scene.innerHTML = `<div class="pe-pieux">${[6, 36, 66, 94].map((x) => `<i style="left:${x}%"></i>`).join("")}</div><div class="pe-ponton"></div><div class="pe-eau"></div>`;
+      const svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("viewBox", "0 0 100 100"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("class", "pe-cannes");
+      scene.append(svg);
+      const bouts = LIGNES.map((p) => p.x + 11);
+      const fils = LIGNES.map((p, i) => {
+        svg.insertAdjacentHTML("beforeend", `<line class="canne" x1="${p.x + 2.5}" y1="35" x2="${bouts[i]}" y2="${BOUT}"/>`);
+        const l = document.createElementNS(NS, "line");
+        l.setAttribute("class", "fil"); l.setAttribute("x1", bouts[i]); l.setAttribute("y1", BOUT); l.setAttribute("x2", bouts[i]); l.setAttribute("y2", SURF);
+        svg.append(l); return l;
+      });
+      LIGNES.forEach((p) => { const h = haricot(p.j, "pecheur"); place(h, p.x, 42); scene.append(h); });
+      const bouchons = bouts.map((x) => { const b = el("div", "pe-bouchon"); place(b, x, SURF); scene.append(b); return b; });
+      const prises = LIGNES.map((p, i) => {
+        const pr = el("div", "pe-prise", p.pts ? poissonSVG(p.couleur) : chaussetteSVG());
+        pr.style.height = (p.pts ? 12 + p.pts * 1.9 : 18) + "%";
+        place(pr, bouts[i], SURF + 8); scene.append(pr); return pr;
+      });
+      LIGNES.forEach((p) => {
+        const [e, nom, l] = ANNONCES[p.cran];
+        const b = el("div", "pe-bulle", `<span><b>${e}</b> ${nom}</span><i class="pe-geste" style="--l:${l}"></i>`);
+        place(b, p.x + 5, 3); scene.append(b);
+      });
+      await pause(1800, s);
+      const o = onomato(scene, "Ça mord !", { x: 50, y: 72, r: -4 });
+      bouchons.forEach((b) => b.classList.add("mord"));
+      await pause(1500, s);
+      o.remove();
+      for (const [i, p] of LIGNES.entries()) {
+        const bo = bouchons[i], pr = prises[i], fil = fils[i];
+        bo.classList.remove("mord");
+        await tween(1100, (t) => {
+          const y = SURF + (BOUT + 3 - SURF) * t;
+          bo.style.top = y + "%"; pr.style.top = y + 1.2 + "%"; fil.setAttribute("y2", y);
+        }, s, E.douce);
+        pr.classList.add("sortie");
+        const hPr = parseFloat(pr.style.height);
+        const kg = el("div", "pe-kg", `${p.pts} kg`); place(kg, bouts[i], BOUT + 4 + hPr * 0.55); scene.append(kg);
+        await pause(350, s);
+        coller(scene, p.mot, { x: Math.min(bouts[i], 80), y: 70, r: i % 2 ? 5 : -5, fond: p.fond, encre: p.encre });
+        await pause(p.pts ? 900 : 600, s);
+      }
+      await pause(3000, s);
+    }
+  };
+
+  /* ---------- Le Melon ---------- */
+  const CRANS = { low: ["🎲", 1], unsure: ["🤷", 2], medium: ["🤔", 3], high: ["😎", 4], certain: ["🎯", 5] };
+  async function envoler(scene, g, s) {
+    const h = g.h;
+    onomato(scene, "PFFRRRT !", { x: 70, y: 24, r: 8 });
+    h.classList.add("en-vol", "aie");
+    h.style.transformOrigin = "50% 60%";
+    const P = [[g.x, 80], [g.x - 6, 46], [66, 20], [40, 16], [18, 36], [30, 60], [56, 52], [72, 34], [50, 26], [36, 50], [48, 80]];
+    const N = P.length - 1;
+    const pt = (k) => P[Math.max(0, Math.min(N, k))];
+    const cr = (a, b, c, d, t) => 0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (-a + 3 * b - 3 * c + d) * t * t * t);
+    const e0 = g.echelle;
+    await tween(2800, (t) => {
+      const f = t * N, i = Math.min(N - 1, Math.floor(f)), u = f - i;
+      place(h, cr(pt(i - 1)[0], pt(i)[0], pt(i + 1)[0], pt(i + 2)[0], u), cr(pt(i - 1)[1], pt(i)[1], pt(i + 1)[1], pt(i + 2)[1], u));
+      const v = e0 - (e0 - 0.7) * t;
+      h.style.scale = `${v} ${v * (1 + 0.12 * Math.sin(t * 60))}`;
+      h.style.rotate = `${t * 1080 + Math.sin(t * 35) * 30}deg`;
+    }, s);
+    h.style.rotate = "0deg";
+    h.style.transformOrigin = "50% 100%";
+    await tween(260, (t) => { h.style.scale = `${0.7 + 0.55 * t} ${0.7 - 0.45 * t}`; }, s, E.sortie);
+    g.echelle = 0.7;
+  }
+  DEMOS.melon = async (scene, s) => {
+    const PARTIES = [
+      { bonne: "Saturne", joueurs: [[J.lea, "low", true], [J.pierre, "medium", true], [J.sam, "high", false], [J.tony, "certain", false]] },
+      { bonne: "Canberra", joueurs: [[J.lea, "low", false], [J.pierre, "medium", false], [J.sam, "high", true], [J.tony, "certain", true]] },
+    ];
+    const X = [17, 39, 61, 83];
+    let n = 0;
+    for (;;) {
+      const partie = PARTIES[n++ % PARTIES.length];
+      scene.innerHTML = `<div class="me-plancher"></div><div class="me-rideau g"></div><div class="me-rideau d"></div><div class="me-lambrequin"></div>`;
+      const gens = partie.joueurs.map(([j, cran, juste], i) => {
+        const h = haricot(j, "gonflable", false);
+        h.append(el("span", "me-cran", CRANS[cran][0]));
+        place(h, X[i], 80); scene.append(h);
+        const nom = el("span", "me-nom", j.n); place(nom, X[i], 86); scene.append(nom);
+        const pompe = el("div", "me-pompe", `<i class="me-poignee"></i>`); place(pompe, X[i] + 6.5, 80); scene.append(pompe);
+        return { h, poignee: pompe.firstElementChild, echelle: 1, cran, juste, x: X[i] };
+      });
+      await pause(900, s);
+      await Promise.all(gens.map(async (g) => {
+        for (let k = 1; k <= CRANS[g.cran][1]; k++) {
+          await tween(160, (t) => { g.poignee.style.translate = `-50% ${t * 60}%`; }, s);
+          const a = g.echelle, b = 1 + 0.19 * k;
+          await tween(280, (t) => {
+            const v = a + (b - a) * t, w = Math.sin(t * Math.PI);
+            g.h.style.scale = `${v * (1 + 0.1 * w)} ${v * (1 - 0.06 * w)}`;
+            g.poignee.style.translate = `-50% ${(1 - t) * 60}%`;
+          }, s, E.sortie);
+          g.echelle = b;
+        }
+      }));
+      await pause(500, s);
+      scene.append(el("div", "annonce", `Bonne réponse : <b>${partie.bonne}</b>`));
+      await pause(1300, s);
+      for (const g of gens) {
+        if (g.juste && g.cran === "certain") {
+          g.h.querySelector(".me-cran").remove();
+          g.h.append(el("span", "me-couronne", "👑"));
+          g.h.classList.add("saute", "fier");
+          confettis(scene, 26, g.x, 50);
+          coller(scene, "Gros melon, mais mérité", { x: 62, y: 30, r: 5 });
+        } else if (g.juste) {
+          g.h.classList.add("saute");
+          if (g.cran === "low") bulle(scene, "Tu savais, hein ?", g.x + 4, 44);
+        } else if (g.cran === "certain") {
+          await envoler(scene, g, s);
+          coller(scene, "Plus dure sera la chute", { x: 50, y: 33, r: -5 });
+        } else {
+          g.h.classList.add("aie");
+          const a = g.echelle;
+          await tween(700, (t) => { const v = a + (0.8 - a) * t; g.h.style.scale = `${v * (1 + 0.07 * Math.sin(t * 20) * (1 - t))} ${v}`; }, s, E.sortie);
+          g.echelle = 0.8;
+          if (g.cran === "low") bulle(scene, "Au moins, c'était annoncé.", Math.max(g.x + 4, 21), 52);
+          else onomato(scene, "pfff…", { x: g.x, y: 50, r: -6 }).classList.add("petit");
+        }
+        await pause(g.cran === "certain" ? 400 : 750, s);
+      }
+      await pause(3000, s);
+    }
+  };
+
+  /* ---------- Le Tribunal des certitudes ---------- */
+  const BONNET = `<svg viewBox="0 0 40 52" aria-hidden="true"><path d="M20 2 L37 46 Q20 53 3 46 Z" style="fill:var(--papier);stroke:var(--trait);stroke-width:var(--svg-trait);stroke-linejoin:round"/><path d="M7 37 Q20 42 33 37" style="fill:none;stroke:var(--faux);stroke-width:3"/><text x="20" y="31" text-anchor="middle" style="font-family:var(--texte);font-weight:800;font-size:8.5px;fill:var(--faux)">ÂNE</text></svg>`;
+  async function poser(scene, objet, cible, s) {
+    const b = scene.getBoundingClientRect(), r = cible.getBoundingClientRect();
+    const x = ((r.left + r.width / 2 - b.left) / b.width) * 100;
+    const yTete = ((r.top - b.top) / b.height) * 100;
+    const o = el("div", objet === "bonnet" ? "tb-bonnet" : "tb-aureole", objet === "bonnet" ? BONNET : "");
+    scene.append(o);
+    const yFin = objet === "bonnet" ? yTete + 2.5 : yTete - 4;
+    await tween(900, (t) => place(o, x, -25 + (yFin + 25) * t), s, E.rebond);
+    cible.classList.add(objet === "bonnet" ? "aie" : "fier");
+    if (objet !== "bonnet") o.classList.add("plane");
+  }
+  DEMOS.tribunal = async (scene, s) => {
+    const PROCES = [
+      { accuse: J.tony, jury: [J.pierre, J.lea, J.sam], chef: "excès de confiance",
+        piece: ["Pièce à conviction n° 1", "Q4 · Quelle planète a le plus de lunes ?", "Annonce : 🎯 Les yeux fermés", "Réponse : Neptune ✗"],
+        votes: ["COUPABLE", "COUPABLE", "COUPABLE"], peine: "le bonnet d'âne jusqu'à la prochaine bonne réponse", objet: "bonnet" },
+      { accuse: J.lea, jury: [J.tony, J.pierre, J.sam], chef: "fausse modestie",
+        piece: ["Pièce à conviction n° 2", "Q7 · Capitale de l'Australie ?", "Annonce : 🎲 Au hasard", "Réponse : Canberra ✓ · 4 points laissés sur la table"],
+        votes: ["COUPABLE", "RELAXE", "COUPABLE"], peine: "l'auréole de la fausse modestie", objet: "aureole" },
+    ];
+    const XJ = [72, 81.5, 91];
+    let n = 0;
+    for (;;) {
+      const p = PROCES[n++ % PROCES.length];
+      scene.innerHTML = `<div class="tb-mur"></div><div class="tb-sol"></div><div class="tb-bureau"></div><div class="tb-socle"></div><div class="tb-marteau"></div>
+        <div class="tb-box g"><span>${p.accuse.n}</span></div><div class="tb-box d"><span>Jury</span></div><div class="tb-chef"></div><div class="tb-piece"></div>`;
+      const juge = haricot({ n: "", c: "var(--juge)" }, "tb-juge", false);
+      juge.append(el("i", "perruque")); place(juge, 50, 38); scene.append(juge);
+      const acc = haricot(p.accuse, "tb-accuse", false); place(acc, 15, 64); scene.append(acc);
+      p.jury.forEach((j, i) => { const h = haricot(j, "tb-jure", false); place(h, XJ[i], 66); scene.append(h); });
+      const marteau = scene.querySelector(".tb-marteau"), chef = scene.querySelector(".tb-chef"), piece = scene.querySelector(".tb-piece");
+      const coup = async () => {
+        if (!reduit) marteau.animate([{ rotate: "20deg" }, { rotate: "-75deg", offset: 0.5 }, { rotate: "20deg" }], { duration: 440, easing: "ease-in-out" });
+        await pause(220, s);
+        const o = onomato(scene, "TOC !", { x: 57, y: 17, r: -10 }); o.classList.add("petit");
+        setTimeout(() => o.remove(), 650);
+        await pause(300, s);
+      };
+      await pause(800, s);
+      await coup(); await coup();
+      await pause(400, s);
+      chef.textContent = `Chef d'accusation : ${p.chef}`;
+      await pause(1100, s);
+      piece.innerHTML = p.piece.map((l, i) => `<p style="animation-delay:${i * 0.4}s">${l}</p>`).join("");
+      await pause(2100, s);
+      for (const [i, v] of p.votes.entries()) {
+        const pc = el("div", `tb-pancarte${v === "RELAXE" ? " relaxe" : ""}`, v); place(pc, XJ[i], 47); scene.append(pc);
+        await pause(480, s);
+      }
+      await pause(500, s);
+      await coup();
+      piece.append(el("div", "tampon", "COUPABLE"));
+      await pause(1000, s);
+      chef.textContent = `Peine : ${p.peine}.`;
+      chef.classList.remove("change"); void chef.offsetWidth; chef.classList.add("change");
+      await pause(800, s);
+      await poser(scene, p.objet, acc, s);
+      await pause(3200, s);
+    }
+  };
+
+  /* ---------- Planches de DA ---------- */
+  const DAS = [
+    { id: "soleil", nom: "Plein Soleil", cote: 58,
+      pitch: "Une salle de jeux un dimanche après-midi : ciel franc, gros contours marine, boutons qu'on a envie d'écraser. La plus proche de ce que le jeu est déjà, la nuit en moins.",
+      nuancier: [["Ciel", "#5EC9FF"], ["Soleil", "#FFD23F"], ["Corail", "#FF6B57"], ["Herbe", "#34C46A"], ["Marine", "#1B2A4A"]],
+      polices: "Lilita One pour les titres, Nunito pour le texte", refs: "Mario Party, Fall Guys, Switch Sports",
+      projecteur: "Les cartons des juges sont des pastilles, les confettis tombent pour de bon, et un 🎯 faux fait passer un nuage." },
+    { id: "kermesse", nom: "Kermesse", cote: 20,
+      pitch: "La fête de l'école en juin : toile rayée, fanions, tickets de tombola et lettres de foire. La plus familiale, et la plus française.",
+      nuancier: [["Toile", "#E63946"], ["Moutarde", "#F4B400"], ["Sarcelle", "#2A9D8F"], ["Bois", "#C98B4F"], ["Encre", "#3B1F14"]],
+      polices: "Rye pour les titres, Rubik pour le texte", refs: "la pêche aux canards, le chamboule-tout, les fêtes d'Animal Crossing",
+      projecteur: "Roulement de tambour, lampions qui s'allument un à un, et des stickers découpés comme des tickets." },
+    { id: "pate", nom: "Pâte à modeler", cote: 36,
+      pitch: "Tout est modelé à la main : rond, mou, sans un seul contour. Rien ne coupe, tout s'écrase et rebondit.",
+      nuancier: [["Menthe", "#D6F1E3"], ["Cerise", "#F25F5C"], ["Myrtille", "#4D7CFE"], ["Beurre", "#FFE066"], ["Ardoise", "#2F3A56"]],
+      polices: "Chewy pour les titres, Varela Round pour le texte", refs: "Kirby, Overcooked, Wallace et Gromit",
+      projecteur: "Les chiffres sont modelés, les stickers s'écrasent en se posant, et un 🎯 faux s'aplatit comme une crêpe." },
+    { id: "cartoon", nom: "Samedi Cartoon", cote: 78,
+      pitch: "Le dessin animé du samedi matin : encre noire, aplats francs, trames et onomatopées. La plus bruyante, et la plus gamer.",
+      nuancier: [["Jaune", "#FFE14D"], ["Rouge", "#FF3B3B"], ["Cyan", "#1EC8FF"], ["Blanc", "#FFFFFF"], ["Encre", "#111111"]],
+      polices: "Bangers pour les titres, Patrick Hand pour le texte", refs: "Cuphead en plein jour, Scott Pilgrim, les Looney Tunes",
+      projecteur: "Chaque verdict a son onomatopée, les répliques sortent en bulles, et un 🎯 faux finit en K.O. de jeu de combat. C'était déjà noté dans IDEES-QUIZZ.MD : « cartoon = Outch! Bing! »." },
+  ];
+  const MAQUETTE = `<div class="maquette" aria-hidden="true">
+      <div class="mq-entete"><span>Q4 / 10</span><span>128 pts</span></div>
+      <p class="mq-question">Quelle planète a le plus de lunes ?</p>
+      <div class="mq-reponses">
+        <span class="mq-rep" style="--rc:var(--a)"><b>A</b>Jupiter</span>
+        <span class="mq-rep choisie" style="--rc:var(--b)"><b>B</b>Saturne</span>
+        <span class="mq-rep" style="--rc:var(--c)"><b>C</b>Uranus</span>
+        <span class="mq-rep" style="--rc:var(--d)"><b>D</b>Neptune</span>
+      </div>
+      <div class="mq-crans"><span>🎲</span><span>🤷</span><span>🤔</span><span>😎</span><span class="on">🎯</span></div>
+      <div class="mq-bas"><span class="haricot mq-avatar" style="--c:var(--j1)"><i class="oeil g"></i><i class="oeil d"></i></span><span class="mq-sticker">Dans le mille ! +12</span><span class="mq-valider">Valider</span></div>
+    </div>`;
+  document.getElementById("planches").innerHTML = DAS.map((d) => `
+    <article class="planche" data-da="${d.id}" aria-labelledby="da-${d.id}">
+      <div class="pl-haut"><h3 id="da-${d.id}">${d.nom}</h3><button type="button" class="voir" data-appliquer="${d.id}" aria-pressed="false">Voir les scènes dans cette DA</button></div>
+      <p class="pl-pitch">${d.pitch}</p>
+      <div class="curseur"><span>familial</span><div class="rail" role="img" aria-label="${d.cote} sur 100 vers le côté gamer"><i style="left:${d.cote}%"></i></div><span>gamer</span></div>
+      <ul class="nuancier">${d.nuancier.map(([nom, hex]) => `<li><i style="background:${hex}"></i><b>${nom}</b><code>${hex}</code></li>`).join("")}</ul>
+      ${MAQUETTE}
+      <dl class="pl-notes">
+        <div><dt>Polices</dt><dd>${d.polices}</dd></div>
+        <div><dt>On pense à</dt><dd>${d.refs}</dd></div>
+        <div><dt>Au projecteur</dt><dd>${d.projecteur}</dd></div>
+      </dl>
+    </article>`).join("");
+
+  /* ---------- Choix de la DA ---------- */
+  const appliquer = (id) => {
+    if (!DAS.some((d) => d.id === id)) id = "soleil";
+    document.documentElement.dataset.da = id;
+    document.querySelectorAll("[data-da-choix]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.daChoix === id)));
+    document.querySelectorAll("[data-appliquer]").forEach((b) => {
+      const sur = b.dataset.appliquer === id;
+      b.setAttribute("aria-pressed", String(sur));
+      b.textContent = sur ? "Sur la page ✓" : "Voir les scènes dans cette DA";
+    });
+    try { localStorage.setItem("projecteur-da", id); } catch (e) {}
+  };
+  document.querySelectorAll("[data-da-choix]").forEach((b) => b.addEventListener("click", () => appliquer(b.dataset.daChoix)));
+  document.querySelectorAll("[data-appliquer]").forEach((b) => b.addEventListener("click", () => {
+    appliquer(b.dataset.appliquer);
+    document.getElementById("reveals").scrollIntoView({ behavior: reduit ? "auto" : "smooth", block: "start" });
+  }));
+  appliquer(document.documentElement.dataset.da);
+
+  /* ---------- Orchestration ---------- */
+  const courants = new Map();
+  const lancer = (id) => {
+    courants.get(id)?.abort();
+    const c = new AbortController(); courants.set(id, c);
+    const scene = document.querySelector(`#${id} .scene`);
+    scene.replaceChildren();
+    DEMOS[id](scene, c.signal).catch((e) => { if (!c.signal.aborted) console.error(id, e); });
+  };
+  Object.keys(DEMOS).forEach(lancer);
+  document.querySelectorAll("[data-rejouer]").forEach((b) => b.addEventListener("click", () => lancer(b.dataset.rejouer)));
+})();
+</script>
+
+</body></html>

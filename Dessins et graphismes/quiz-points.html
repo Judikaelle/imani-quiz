@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Culture — Points de réponse</title>
+<style>
+  :root {
+    --fond: #1a0e2e;
+    --carte: #291645;
+    --creux: #140a24;
+    --bord: #3d2560;
+    --encre: #ffeaf6;
+    --doux: #b795d8;
+    --or: #ffc63d;
+    --p2: #ff5fa8;
+    --menthe: #2ee6c8;
+    --ink: #2b0f52;
+    --papier: #fbf6ec;
+    --display: "Modak", "Geist", system-ui, sans-serif;
+    --texte: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font: 16px var(--texte);
+    color: var(--encre);
+    background:
+      radial-gradient(circle at 20% 0%, #2a1652 0%, transparent 45%),
+      radial-gradient(circle at 90% 100%, #2a1652 0%, transparent 40%),
+      var(--fond);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 32px 18px 72px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+  .jeu {
+    width: 100%;
+    max-width: 760px;
+  }
+  header { text-align: center; margin-bottom: 20px; }
+  .surtitre {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--doux);
+    margin: 0 0 8px;
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(30px, 6vw, 46px);
+    line-height: 1;
+    color: var(--or);
+    text-shadow: 0 0 22px rgba(255, 198, 61, .28);
+  }
+
+  .barre {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin: 22px 0 16px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--doux);
+  }
+  .barre .pointe { margin-left: auto; color: var(--or); }
+  .progress {
+    flex: 1;
+    height: 8px;
+    border-radius: 6px;
+    background: var(--creux);
+    overflow: hidden;
+    border: 1px solid var(--bord);
+  }
+  .progress > span {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--p2), var(--or));
+    transition: width .4s ease;
+  }
+
+  .zone {
+    background: var(--carte);
+    border: 2px solid var(--bord);
+    border-radius: 22px;
+    padding: 26px 24px 30px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.35);
+  }
+  /* Le dessin pointillé : carré centré, se remplit quand on répond */
+  .cadre-dessin {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+  .cadre-dessin svg { width: 200px; height: 200px; }
+  .cadre-dessin svg .grain { opacity: 0; }
+  .cadre-dessin svg.vue svg .grain { opacity: 1; }
+
+  .enonce {
+    font-size: clamp(18px, 3.4vw, 24px);
+    line-height: 1.4;
+    margin: 6px 0 20px;
+    min-height: 3.6em;
+  }
+  .enonce em { font-style: normal; color: var(--or); }
+
+  .choix {
+    display: grid;
+    gap: 12px;
+  }
+  .choix button {
+    text-align: left;
+    font: inherit;
+    color: var(--encre);
+    background: var(--creux);
+    border: 2px solid var(--bord);
+    border-radius: 14px;
+    padding: 14px 16px 14px 48px;
+    position: relative;
+    cursor: pointer;
+    transition: transform .12s ease, background .2s, border-color .2s;
+    line-height: 1.35;
+  }
+  .choix button:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--doux); }
+  .choix button .lettre {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--p2);
+    color: #fff;
+    font-family: var(--mono);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+  }
+  .choix button.correct {
+    background: linear-gradient(90deg, #1f7a5c, #12604a);
+    border-color: var(--menthe);
+    color: #eafff7;
+  }
+  .choix button.faux {
+    background: #3a1a34;
+    border-color: #7a2a52;
+    opacity: .85;
+  }
+  .choix button:disabled { cursor: default; }
+
+  .explication {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: var(--creux);
+    border-left: 4px solid var(--or);
+    border-radius: 0 12px 12px 0;
+    font-size: 15.5px;
+    line-height: 1.5;
+    display: none;
+  }
+  .explication.affiche { display: block; animation: entree .4s ease; }
+  .explication b { color: var(--or); font-weight: 600; }
+
+  @keyframes entree { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .suite {
+    margin-top: 20px;
+    text-align: center;
+  }
+  .bouton {
+    font: inherit;
+    font-weight: 600;
+    color: #2b0f52;
+    background: linear-gradient(90deg, var(--or), #ffb03d);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 28px;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .2s;
+    box-shadow: 0 8px 20px rgba(255,198,61,.25);
+  }
+  .bouton:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(255,198,61,.4); }
+  .bouton.secondaire {
+    background: transparent;
+    color: var(--or);
+    border: 2px solid var(--or);
+    box-shadow: none;
+  }
+  .bouton.secondaire:hover { background: rgba(255,198,61,.12); }
+
+  /* Fin de partie */
+  .fin { text-align: center; }
+  .fin .score { font-family: var(--display); font-size: clamp(44px, 10vw, 72px); color: var(--or); margin: 8px 0; }
+  .fin .grade { font-size: 20px; color: var(--doux); margin-bottom: 24px; }
+  .fin .dessin-fin { display: flex; justify-content: center; margin: 18px 0 26px; }
+  .fin .dessin-fin svg { width: 180px; height: 180px; }
+
+  .roulis { animation: roulis 3.5s ease-in-out infinite; transform-origin: center; }
+  @keyframes roulis { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+
+  /* Arrivée des grains : chaque grain part d'un point hors du dessin, parcourt
+     l'écran en courbe, et vient se poser sur sa place — pas un simple fondu. */
+  .dessin .grain {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: grain-arrivee 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: transform, opacity;
+  }
+  @keyframes grain-arrivee {
+    0% {
+      opacity: 0;
+      /* Départ : petit, flou, décalé en haut à gauche ou à droite selon le grain */
+      transform: translate(calc(-1 * var(--dx, 60)), calc(-1 * var(--dy, 90))) scale(0.2);
+      filter: blur(3px);
+    }
+    35% {
+      /* Apogée : le grain traverse, sans encore se poser */
+      opacity: 1;
+      transform: translate(calc(var(--dx, 60) * 0.4), calc(var(--dy, 90) * 0.4)) scale(1.15);
+      filter: blur(0.5px);
+    }
+    100% {
+      /* Pose : le grain atteint sa position réelle (0,0 = son centre) */
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+      filter: blur(0);
+    }
+  }
+  /* Scintillement une fois posés : chaque grain clignote à son heure. */
+  .dessin.vivante .grain { animation: grain-arrivee 0.9s both, grain-scintille 2.4s ease-in-out infinite; }
+  @keyframes grain-scintille {
+    0%, 100% { opacity: 1; transform: translate(0, 0) scale(1); }
+    50% { opacity: 0.5; transform: translate(0, 0) scale(0.7); }
+  }
+  /* Réussite : pulse douce de toute la figure après une bonne réponse. */
+  .dessin.reussite .roulis { animation: roulis 3.5s ease-in-out infinite, pulse-reussite 0.9s ease 3; }
+  @keyframes pulse-reussite {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+  /* Une bonne réponse : chaque grain fait un petit bond lumineux. */
+  .dessin.reussite .grain.reussite-grain {
+    animation: reussite-bond 0.6s cubic-bezier(0.22, 1, 0.36, 1) both, grain-scintille 2.4s ease-in-out infinite;
+    filter: drop-shadow(0 0 4px rgba(46, 230, 200, 0.9));
+  }
+  @keyframes reussite-bond {
+    0% { transform: translate(0, 0) scale(1); filter: drop-shadow(0 0 0 rgba(46, 230, 200, 0)); }
+    40% { transform: translate(0, -6px) scale(1.4); filter: drop-shadow(0 0 7px rgba(46, 230, 200, 1)); }
+    100% { transform: translate(0, 0) scale(1); filter: drop-shadow(0 0 4px rgba(46, 230, 200, 0.9)); }
+  }
+</style>
+</head>
+<body>
+<main class="jeu">
+  <header>
+    <p class="surtitre">Quiz · Culture générale</p>
+    <h1>Points de réponse</h1>
+  </header>
+
+  <div class="barre">
+    <span id="compteur">Question 1</span>
+    <div class="progress"><span id="barre"></span></div>
+    <span class="pointe" id="scoreAff">0 pts</span>
+  </div>
+
+  <div class="zone" id="zone"></div>
+</main>
+
+<script>
+/* =========================================================================
+   Quiz culturel autonome — dessins au pointillé.
+   Un dessin se décompose en un « plan » de grains (x, y, angle, taille,
+   couleur). On sème des grains le long d'un tracé, puis on les anime :
+   ils arrivent de partout en tourbillonnant, puis scintillent. Quand on
+   répond juste, le dessin se complète et pulse.
+   ========================================================================= */
+
+/* Un hasard fixe (semé) : même dessin à chaque affichage. */
+function graine(id) { let h = 0; for (let i = 0; i < id.length; i++) { h = (Math.imul(h ^ id.charCodeAt(i), 0x01000193) >>> 0); } return () => { h = (Math.imul(h ^ (h >>> 15), h | 1) >>> 0); h ^= h + Math.imul(h ^ (h >>> 7), h | 61); return ((h ^ (h >>> 14)) >>> 0) / 4294967296; }; }
+
+/* Semer n grains le long d'un chemin paramétré d(x,y). Désordre relatif. */
+function seme(n, d, desordre = 0.28, rng = Math.random) {
+  const grains = [];
+  for (let i = 0; i < n; i++) {
+    const t = i / (n - 1);
+    const p = d(t, rng);
+    const x = p.x, y = p.y;
+    // pente locale -> angle du grain
+    const p2 = d(Math.min(1, t + 0.01), rng);
+    const ang = Math.atan2(p2.y - y, p2.x - x) * 180 / Math.PI;
+    grains.push({ x, y, ang, taille: 3.2 * (0.75 + rng() * 0.6), col: p.col ?? "#ffeaf6" });
+  }
+  // désordre : décaler chaque grain perpendiculairement au tracé
+  return grains.map(g => {
+    const o = (rng() - 0.5) * desordre * 24;
+    const a = (g.ang + 90) * Math.PI / 180;
+    return { x: g.x + o * Math.cos(a), y: g.y + o * Math.sin(a), ang: g.ang + (rng() - 0.5) * 40, taille: g.taille * (0.8 + rng() * 0.5), col: g.col };
+  });
+}
+
+function grainSvg(g, delay) {
+  const r = g.taille / 2;
+  // Chaque grain part d'un point d'origine différent, réparti par sa position
+  const hx = ((g.x / 200) * 7 | 0) % 5;
+  const hy = ((g.y / 200) * 5 | 0) % 5;
+  const dx = [-60, 60, -40, 70, 0][hx];
+  const dy = [-90, -70, 80, -100, 70][hy];
+  return `<g class="grain" style="animation-delay:${(delay).toFixed(2)}s;--dx:${dx};--dy:${dy}"><circle cx="${g.x.toFixed(1)}" cy="${g.y.toFixed(1)}" r="${r.toFixed(1)}" fill="${g.col}" data-arrive="${(delay).toFixed(2)}"/></g>`;
+}
+
+/* Traçés — coordonnées dans un carré 200×200, centré en (100,100).
+   Chaque tracé retourne {x,y,col} pour un t dans [0,1]. */
+const TRACES = {
+  /* Une ampoule : verre en haut, culot fileté en bas. */
+  ampoule: (rng) => seme(160, (t) => {
+    if (t < 0.7) {
+      const a = t / 0.7 * Math.PI * 2;
+      // ovale : plus large au milieu
+      const R = 46 * Math.pow(Math.sin(a / 2), 0.55);
+      return { x: 100 + R * Math.cos(a), y: 78 + R * Math.sin(a), col: "#ffe680" };
+    }
+    const k = (t - 0.7) / 0.3; // culot fileté : deux bandes
+    const y = 124 + k * 30;
+    const w = 18 - k * 6;
+    const phase = k * Math.PI * 3;
+    return { x: 100 + Math.cos(phase) * w, y, col: "#c9d2e8" };
+  }),
+  /* Une Terre : un grand cercle (le globe). */
+  terre: (rng) => seme(170, (t) => {
+    const a = t * Math.PI * 2;
+    return { x: 100 + 58 * Math.cos(a), y: 100 + 58 * Math.sin(a), col: "#6fb3d8" };
+  }),
+  /* Une étoile à 5 branches. */
+  etoile: () => seme(160, (t) => {
+    const branches = 5, R = 60, r = 24;
+    const total = branches * 2;
+    const seg = t * total;
+    const i = Math.floor(seg);
+    const f = seg - i;
+    const a0 = -Math.PI / 2 + (i * Math.PI) / branches;
+    const a1 = -Math.PI / 2 + ((i + 1) * Math.PI) / branches;
+    const Ro = i % 2 ? r : R;
+    const Rn = (i + 1) % 2 ? r : R;
+    const x0 = 100 + Ro * Math.cos(a0), y0 = 100 + Ro * Math.sin(a0);
+    const x1 = 100 + Rn * Math.cos(a1), y1 = 100 + Rn * Math.sin(a1);
+    return { x: x0 + (x1 - x0) * f, y: y0 + (y1 - y0) * f, col: "#ffc63d" };
+  }),
+  /* Une flèche qui monte : la bonne réponse. */
+  fleche: () => seme(150, (t) => {
+    if (t < 0.55) { const k = t / 0.55; return { x: 62 + k * 76, y: 140 - k * 76, col: "#2ee6c8" }; }
+    const k = (t - 0.55) / 0.45; // tête de flèche en éventail
+    const dir = k < 0.5 ? (k / 0.5) : (1 - (k - 0.5) / 0.5);
+    const ecart = (k < 0.5 ? 1 : -1) * dir * 14;
+    return { x: 140 + ecart, y: 60, col: "#ff5fa8" };
+  }),
+  /* Une couronne à 5 pointes. */
+  couronne: () => seme(160, (t) => {
+    const a = -Math.PI + t * Math.PI; // demi-rond du haut
+    const R = 46;
+    // pointe : 5 sommets, alternance haut/bas
+    const sommet = Math.round((1 - t) * 4); // 0..4
+    const yHaut = 78, yBas = 108;
+    const y = sommet % 2 === 0 ? yHaut : yBas;
+    return { x: 100 + R * Math.cos(a), y: y + Math.abs(Math.sin(a)) * 6, col: "#ffc63d" };
+  }),
+};
+
+/* Dessins par identifiant de question — on choisit le plus parlant. */
+const DESSINS = {
+  ampoule: "ampoule",
+  globe: "terre",
+  star: "etoile",
+  fleche: "fleche",
+  couronne: "couronne",
+};
+
+function construireDessin(type, semence) {
+  const d = TRACES[type];
+  if (!d) return "";
+  const rng = graine(semence);
+  const grains = d(rng);
+  // délai d'arrivée : vague de gauche à droite, décalée par grain
+  const maxDelay = 1.1;
+  const svg = `<svg viewBox="0 0 200 200" class="dessin" role="img" aria-label="${type}">` +
+    `<g class="roulis">${grains.map((g, i) => grainSvg(g, (Math.abs(g.x - 100) / 100) * maxDelay + (g.y / 200) * 0.6)).join("")}</g></svg>`;
+  return svg;
+}
+
+/* Animer l'arrivée puis le scintillement (ajoute du CSS dynamique). */
+function animerDessin(svgEl) {
+  const grains = svgEl.querySelectorAll(".grain");
+  const arrivee = [];
+  grains.forEach(g => {
+    const delay = parseFloat(g.getAttribute("data-arrive")) * 1000;
+    arrivee.push(setTimeout(() => g.classList.add("pose"), delay + 40));
+  });
+  setTimeout(() => svgEl.classList.add("vue"), 0);
+  // scintillement infini après l'arrivée
+  const fin = arrivee.reduce((m, t) => Math.max(m, t), 0) + 300;
+  svgEl.classList.add("vivante");
+}
+
+/* =========================================================================
+   Les questions
+   ========================================================================= */
+const QUESTIONS = [
+  {
+    id: "ampoule",
+    dessin: "ampoule",
+    enonce: "Quel <em>inventeur</em> est généralement crédité de la lampe à incandescence commerciale ?",
+    choix: ["Nikola Tesla", "Thomas Edison", "Alexander Graham Bell", "Michael Faraday"],
+    bonne: 1,
+    explication: "<b>Thomas Edison</b> obtient le brevet en 1879 et rend la lampe viable commercialement. Tesla, lui, travaille sur les courants alternatifs et l'éclairage sans filament.",
+  },
+  {
+    id: "globe",
+    dessin: "terre",
+    enonce: "Combien de <em>continents</em> y a-t-il sur Terre, selon le modèle le plus enseigné ?",
+    choix: ["5", "6", "7", "8"],
+    bonne: 2,
+    explication: "<b>7 continents</b> : Afrique, Antarctique, Asie, Europe, Amérique du Nord, Amérique du Sud et Océanie. Le nombre varie selon les régions du monde.",
+  },
+   {
+     id: "fleche",
+     dessin: "fleche",
+     enonce: "Dans quel <em>sens</em> la Terre tourne-t-elle sur elle-même, vue du nord ?",
+     choix: ["Droite (ouest → est)", "Gauche (est → ouest)", "Verticale (nord → sud)", "Elle ne tourne pas"],
+     bonne: 0,
+     explication: "La Terre tourne <b>droite, de l'ouest vers l'est</b> : c'est pour ça que le Soleil « se lève » à l'est. Un tour dure environ 24 heures.",
+   },
+   {
+     id: "star",
+     dessin: "etoile",
+     enonce: "Quelle est la <em>planète</em> la plus grande du système solaire ?",
+     choix: ["Saturne", "Neptune", "Jupiter", "Uranus"],
+     bonne: 2,
+     explication: "<b>Jupiter</b> est la plus grande planète, d'un diamètre environ 11 fois celui de la Terre. Elle pourrait contenir toutes les autres planètes ensemble.",
+   },
+  {
+    id: "couronne",
+    dessin: "couronne",
+    enonce: "Quelle <em>couleur</em> obtient-on en mélangeant du bleu et du jaune ?",
+    choix: ["Du violet", "Du vert", "De l'orange", "Du marron"],
+    bonne: 1,
+    explication: "<b>Le vert</b> : le bleu + le jaune donnent du vert dans le mélange des couleurs (soutratives). C'est la base du cercle chromatique.",
+  },
+];
+
+/* =========================================================================
+   Le jeu
+   ========================================================================= */
+const E = ["A", "B", "C", "D"];
+let idx = 0, score = 0, repondu = false;
+const zone = document.getElementById("zone");
+const compteur = document.getElementById("compteur");
+const barre = document.getElementById("barre");
+const scoreAff = document.getElementById("scoreAff");
+
+function afficher(i) {
+  repondu = false;
+  const q = QUESTIONS[i];
+  compteur.textContent = "Question " + (i + 1) + " / " + QUESTIONS.length;
+  barre.style.width = (i / QUESTIONS.length * 100) + "%";
+  scoreAff.textContent = score + " pts";
+
+  zone.innerHTML =
+    `<div class="cadre-dessin">${construireDessin(q.dessin, "grain-" + q.id)}</div>` +
+    `<p class="enonce">${q.enonce}</p>` +
+    `<div class="choix">` +
+    q.choix.map((c, k) => `<button data-k="${k}"><span class="lettre">${E[k]}</span>${c}</button>`).join("") +
+    `</div>` +
+    `<div class="explication" id="exp"><b>La bonne réponse :</b> ${q.choix[q.bonne]}<br>${q.explication}</div>` +
+    `<div class="suite" id="suite"></div>`;
+
+  const svgEl = zone.querySelector(".dessin");
+  animerDessin(svgEl);
+
+  zone.querySelectorAll(".choix button").forEach(btn => {
+    btn.addEventListener("click", () => repondre(i, parseInt(btn.dataset.k)));
+  });
+}
+
+function repondre(qi, k) {
+  if (repondu) return;
+  repondu = true;
+  const q = QUESTIONS[qi];
+  const boutons = zone.querySelectorAll(".choix button");
+  boutons.forEach((b, i) => {
+    b.disabled = true;
+    if (i === q.bonne) b.classList.add("correct");
+    else if (i === k) b.classList.add("faux");
+  });
+  if (k === q.bonne) { score += 100; animerReussite(); }
+  scoreAff.textContent = score + " pts";
+  zone.querySelector("#exp").classList.add("affiche");
+
+  const suite = zone.querySelector("#suite");
+  const dernier = qi === QUESTIONS.length - 1;
+  suite.innerHTML = dernier
+    ? `<button class="bouton" id="finTermine">Voir le résultat</button>`
+    : `<button class="bouton" id="suivant">Question suivante</button>`;
+  suite.querySelector("#finTermine").addEventListener("click", fin);
+  suite.querySelector("#suivant").addEventListener("click", () => { idx++; afficher(idx); });
+}
+
+/* Quand la réponse est bonne : le dessin pulse, chaque grain s'illumine en rebondissant. */
+function animerReussite() {
+  const svgEl = zone.querySelector(".dessin");
+  svgEl.classList.add("reussite");
+  svgEl.querySelectorAll(".grain").forEach(g => {
+    g.classList.add("reussite-grain");
+  });
+}
+
+function fin() {
+  barre.style.width = "100%";
+  const total = QUESTIONS.length * 100;
+  let grade;
+  if (score === total) grade = "Score parfait — un génie des points !";
+  else if (score >= total * 0.7) grade = "Excellent — les grains sont alignés !";
+  else if (score >= total * 0.4) grade = "Pas mal — continue ainsi !";
+  else grade = "À retrouer — relance pour faire mieux !";
+
+  zone.innerHTML =
+    `<div class="fin">` +
+    `<div class="dessin-fin">${construireDessin("etoile", "final-star")}</div>` +
+    `<div class="score">${score}</div>` +
+    `<div class="grade">sur ${total} points · ${grade}</div>` +
+    `<div class="suite"><button class="bouton" id="recommencer">Rejouer</button></div>` +
+    `</div>`;
+  zone.querySelector("#recommencer").addEventListener("click", () => { idx = 0; score = 0; afficher(0); });
+  animerDessin(zone.querySelector(".dessin"));
+}
+
+afficher(0);
+</script>
+</body>
+</html>

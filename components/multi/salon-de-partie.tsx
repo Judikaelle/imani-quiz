@@ -1,34 +1,40 @@
 "use client";
 
-import { Fragment, type ReactNode, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { type ReactNode, useCallback, useEffect, useState } from "react";
 import { AtelierDeFigure } from "@/components/figure/atelier";
 import { FigureDuJoueur } from "@/components/figure/figure";
 import { garderMaFigure } from "@/components/figure/ma-figure";
+import { MenuDePlace } from "@/components/multi/menu-de-place";
+import { Affiche, Tuile } from "@/components/quiz/affiche";
 import { CodeCard } from "@/components/quiz/duel-menu";
 import { Crans } from "@/components/quiz/crans";
 import type { useEffetsDuJeu } from "@/components/quiz/duel-sounds";
 import { TutoDesPoints } from "@/components/quiz/tuto-des-points";
-import { CroixDeFermeture } from "@/components/ui/croix-de-fermeture";
-import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
 import { playerName } from "@/lib/duel/display";
-import { EMOJI_BOT } from "@/lib/emoji/firefox";
 import { encoderFigure, type Figure, figureDe } from "@/lib/figure/figure";
 import { caractereDe, estBot } from "@/lib/multi/bots";
-import { cransAvec, type ReglageDuSalon } from "@/lib/multi/reglages-du-salon";
+import { cransAvec } from "@/lib/multi/reglages-du-salon";
 import { MULTI_MIN_JOUEURS } from "@/lib/multi/regles";
 import { setSalon } from "@/lib/nav/partie";
 
 /**
- * Le salon d'une partie à plusieurs — Multijoueur, Battle Royale, Playoffs.
+ * Le salon d'une partie à plusieurs — Multijoueur, Battle Royale, Playoffs —,
+ * et le seul écran avant elle.
  *
  * Ils étaient trois, recopiés aux trois quarts : les places, la figure
  * retenue, les bots, le lancement, la sortie. Chaque retouche se faisait
  * trois fois, et une copie oubliée finissait par mentir — c'est arrivé au
  * bouton « Quitter » en pleine partie, qui promettait que la partie
  * continuerait quand partir l'arrêtait (audit du 30 septembre 2026,
- * constat 36). Il n'y en a plus qu'un, réglé par mode : son titre, ses
- * puces, sa table, son bouton, son texte d'aide.
+ * constat 36). Il n'y en a plus qu'un, réglé par mode.
+ *
+ * LA CONFIGURATION S'Y EST FONDUE, le 30 octobre 2026 (la maquette A, choisie
+ * par Pierre) : un écran de réglages, puis un salon qui savait déjà les
+ * retoucher, deux « Lancer la partie » d'affilée, les bots réglés deux fois.
+ * Le salon s'ouvre désormais d'emblée (components/multi/ouverture-du-salon.tsx)
+ * et porte tout : le format, les crans, les bots, les matières. L'hôte les
+ * règle à même les tuiles, chaque geste part aussitôt ; les invités les lisent
+ * — elles peuvent encore changer sous leurs yeux.
  *
  * Deux tables, parce que deux tailles : huit places dessinées une à une, la
  * vide comprise — on voit qui manque —, ou une tablée de cinquante, où ne
@@ -38,9 +44,7 @@ import { setSalon } from "@/lib/nav/partie";
  * salon » — on part par le menu de pause ou la barre système, dont la
  * confirmation dit déjà ce que le départ coûte — ni de texte d'aide sous le
  * lancement, sauf en royale, où il est la règle du mode et n'est écrit nulle
- * part ailleurs avant de jouer ;
- * la figure se retouche depuis sa propre place, et non plus dans un bloc à
- * part ; l'hôte modifie les réglages de la partie sans la recréer.
+ * part ailleurs avant de jouer ; la figure se retouche depuis sa propre place.
  */
 
 export interface JoueurDuSalon {
@@ -63,11 +67,28 @@ export interface LancementDuSalon {
   onLancer: () => void;
 }
 
-/** Ce que l'hôte peut retoucher au salon, et comment l'enregistrer. */
-export interface ReglagesDuSalon {
-  champs: ReglageDuSalon[];
-  /** Les valeurs choisies, par `cle` ; rejette si le serveur refuse. */
-  enregistrer: (valeurs: Record<string, number>) => Promise<unknown>;
+/**
+ * Un réglage du salon, en tuile : sa valeur en grand, et ses crans pour
+ * l'hôte. `regler` part au serveur à chaque geste ; la tuile montre le choix
+ * tout de suite, et reprend la valeur de la partie quand la réponse arrive.
+ */
+export interface TuileDuSalon {
+  cle: string;
+  nom: string;
+  /** Le nom du groupe de crans — celui que lisent le lecteur d'écran et les parcours. */
+  etiquette: string;
+  options: readonly (string | number)[];
+  valeur: string | number;
+  libelle?: (valeur: string | number) => string;
+  note?: string;
+  regler: (valeur: string | number) => Promise<unknown>;
+}
+
+/** Les matières : ce qu'elles sont, et de quoi les changer pour l'hôte. */
+export interface MatieresDuSalon {
+  resume: string;
+  /** Absent pour les invités, et pour un compte de démonstration, qui n'a pas de matières. */
+  editeur?: ReactNode;
 }
 
 const BOUTON_DE_LANCEMENT = {
@@ -76,32 +97,40 @@ const BOUTON_DE_LANCEMENT = {
 } as const;
 
 export function SalonDePartie({
+  surtitre,
   titre,
+  accroche,
   teinte,
   teinteDesPlaces = "var(--candy-p1)",
-  puces,
+  tuiles,
+  matieres,
+  erreur,
   joueurs,
   hostUsername,
   username,
   code,
   plafond,
   tablee = false,
-  ajouterBot,
   retirerBot,
   choisirFigure,
   playFx,
   lancement,
-  reglages,
   regle,
   tuto = false,
 }: {
+  /** « Salon », « Salon des Playoffs » : au-dessus du titre, dans le même titre d'écran. */
+  surtitre: string;
+  /** Ce qui se joue : « Partie rapide », « Playoffs BO3 », « Battle Royale ». */
   titre: string;
-  /** La couleur du titre. */
+  accroche: string;
+  /** La couleur du mode. */
   teinte: string;
   /** Celle des places prises. */
   teinteDesPlaces?: string;
-  /** Les règles de la partie, en une ligne — ce qu'on veut vérifier juste avant de s'engager. */
-  puces: string[];
+  tuiles: TuileDuSalon[];
+  matieres?: MatieresDuSalon;
+  /** Un refus du serveur à dire — un format qui ne peut plus changer, par exemple. */
+  erreur?: string | null;
   joueurs: JoueurDuSalon[];
   hostUsername: string;
   username: string;
@@ -109,14 +138,11 @@ export function SalonDePartie({
   plafond: number;
   /** La tablée de la Battle Royale, plutôt que les places du Multijoueur. */
   tablee?: boolean;
-  ajouterBot: () => void;
   retirerBot: (bot: string) => void;
   /** Envoie la figure, encodée, à la partie — l'atelier l'a déjà gardée sur le compte. */
   choisirFigure: (figure: string) => void;
   playFx: ReturnType<typeof useEffetsDuJeu>;
   lancement: LancementDuSalon;
-  /** Les réglages que l'hôte peut retoucher avant de lancer. */
-  reglages?: ReglagesDuSalon;
   /**
    * La règle du mode, sous le lancement — la royale seule : ses vies et son
    * élimination ne s'écrivent nulle part ailleurs avant de jouer. Les autres
@@ -131,7 +157,6 @@ export function SalonDePartie({
   const assez = joueurs.length >= MULTI_MIN_JOUEURS;
   const restantes = plafond - joueurs.length;
   const [atelier, setAtelier] = useState(false);
-  const [reglant, setReglant] = useState(false);
   // Le menu de pause le lit : au salon, aucun chrono ne tourne encore.
   useEffect(() => {
     setSalon(hote ? "hote" : "invite");
@@ -145,6 +170,13 @@ export function SalonDePartie({
     choisirFigure(texte);
     return garderMaFigure(texte);
   };
+  // Le format, le plus long des réglages, prend une colonne un peu plus large
+  // — ses crans passaient sur deux lignes, comme à la configuration.
+  // Les bots d'une place libre passent par la tuile des bots : le même
+  // réglage, retenu pour le prochain salon comme s'il venait d'elle.
+  const reglerLesBots = hote ? tuiles.find((t) => t.cle === "bots")?.regler : undefined;
+  const grille =
+    tuiles.length >= 4 ? "grid-cols-2 lg:grid-cols-[minmax(0,1.15fr)_repeat(3,minmax(0,1fr))]" : "grid-cols-1 sm:grid-cols-3";
 
   return (
     <div
@@ -152,40 +184,39 @@ export function SalonDePartie({
         tablee
           ? // À cinquante, la tablée peut dépasser l'écran : pas de centrage
             // vertical, qui la ferait déborder par le haut.
-            "mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 pb-16 pt-[max(5vh,4.5rem)] sm:px-10"
-          : "mx-auto flex min-h-dvh w-full max-w-6xl flex-col justify-center gap-8 px-10 py-8"
+            "relative z-10 mx-auto flex w-full max-w-5xl flex-col gap-3 px-6 pb-16 pt-16 sm:px-10"
+          : "relative z-10 mx-auto flex min-h-dvh w-full max-w-5xl flex-col justify-center gap-3 px-6 pb-6 pt-16 sm:px-10"
       }
     >
-      <div className="ui-arrivee flex flex-wrap items-baseline gap-x-6 gap-y-2">
-        <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: teinte }}>
-          {titre}
-        </h1>
-        <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-          {puces.map((puce) => (
-            <span key={puce} className="rounded-full border-2 border-border px-3 py-1">
-              {puce}
-            </span>
-          ))}
-          {/* Les puces disent les réglages ; l'hôte les retouche à côté,
-              plutôt que de fermer le salon pour en recréer un. */}
-          {hote && reglages && (
-            <button
-              type="button"
-              onClick={() => setReglant(true)}
-              aria-label="Modifier les réglages"
-              className="candy-btn flex items-center gap-1.5 bg-card px-3 py-1 text-xs"
-            >
-              <span aria-hidden="true">✏️</span> Modifier
-            </button>
-          )}
-        </div>
-      </div>
+      <Affiche surtitre={surtitre} titre={titre} accroche={accroche} teinte={teinte} compacte>
+        <CodeCard code={code} />
+      </Affiche>
 
-      <div
-        className={`grid gap-8 ${
-          tablee ? "items-start lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]" : "items-center lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]"
-        }`}
-      >
+      {!hote && (
+        <p className="text-xs font-bold text-muted-foreground">
+          Réglée par {playerName(hostUsername)} — elle peut encore changer.
+        </p>
+      )}
+      <div className={`grid gap-3 ${grille}`}>
+        {tuiles.map((t) => (
+          <TuileReglable key={t.cle} tuile={t} hote={hote} />
+        ))}
+        {matieres && (
+          <Tuile nom="Matières" large>
+            {hote && matieres.editeur ? matieres.editeur : <p className="font-black">{matieres.resume}</p>}
+          </Tuile>
+        )}
+      </div>
+      {erreur && (
+        <p role="alert" className="text-xs font-black" style={{ color: "var(--candy-lose-texte)" }}>
+          {erreur}
+        </p>
+      )}
+
+      <section aria-label="À table" className="flex flex-col gap-2">
+        <h2 className="text-[0.65rem] font-black uppercase tracking-[0.16em] text-muted-foreground">
+          À table · {joueurs.length}/{plafond} joueurs
+        </h2>
         {tablee ? (
           <Tablee
             joueurs={joueurs}
@@ -204,24 +235,17 @@ export function SalonDePartie({
             hote={hote}
             plafond={plafond}
             teinte={teinteDesPlaces}
+            code={code}
+            reglerLesBots={reglerLesBots}
             retirerBot={retirerBot}
             modifierMaFigure={() => setAtelier(true)}
           />
         )}
-        <div className="flex flex-col items-center gap-6 text-center">
-          <CodeCard code={code} />
-          {/* Des bots pour compléter la table — ou jouer seul. Quarante-neuf
-              tiennent à celle de la Battle Royale, et c'est ce qui rend le mode
-              éprouvable sans réunir cinquante personnes. */}
-          {hote && restantes > 0 && (
-            <button type="button" onClick={ajouterBot} className="candy-btn bg-card px-4 py-2 text-sm">
-              {EMOJI_BOT} Ajouter un bot
-            </button>
-          )}
-        </div>
-      </div>
+      </section>
 
-      <div className="flex flex-col items-center gap-5 text-center">
+      {/* Le tuto à côté du départ, et non dessous : une rangée de moins, et
+          tout tient dans l'écran. */}
+      <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-center">
         {hote ? (
           <button
             type="button"
@@ -231,7 +255,7 @@ export function SalonDePartie({
               playFx("commit");
               lancement.onLancer();
             }}
-            className="ui-arrivee candy-btn px-12 py-5 text-2xl disabled:opacity-50"
+            className="ui-arrivee candy-btn px-12 py-4 text-2xl disabled:opacity-50"
             style={BOUTON_DE_LANCEMENT[lancement.teinte]}
           >
             {assez ? lancement.libelle : "En attente d'une deuxième personne…"}
@@ -242,20 +266,56 @@ export function SalonDePartie({
           </p>
         )}
 
-        {regle && <p className="max-w-md text-xs text-muted-foreground">{regle}</p>}
-
         {tuto && <TutoDesPoints />}
+        {regle && <p className="w-full text-xs text-muted-foreground">{regle}</p>}
       </div>
 
       {atelier && (
         <AtelierDeFigure depart={figure} nom={playerName(username)} onGarder={garder} onFermer={() => setAtelier(false)} />
       )}
-      {reglant && reglages && <FenetreDeReglages reglages={reglages} onFermer={() => setReglant(false)} />}
     </div>
   );
 }
 
-/** Les places du Multijoueur et des Playoffs : huit, dessinées une à une, la vide comprise. */
+/**
+ * Une tuile du salon. L'hôte la règle ; un invité la lit, sans crans.
+ *
+ * Le choix s'affiche aussitôt, avant la réponse du serveur, et tient tant que
+ * la partie montre encore la valeur d'avant — la royale ne la rapporte qu'à
+ * son prochain sondage. Dès que la partie change, c'est elle qui fait foi :
+ * le serveur borne (sept bots à huit places, quand quelqu'un vient de
+ * s'asseoir). Un refus, lui, laisse la valeur d'avant ; le choix s'efface.
+ */
+function TuileReglable({ tuile: t, hote }: { tuile: TuileDuSalon; hote: boolean }) {
+  const [choix, setChoix] = useState<{ valeur: string | number; avant: string | number } | null>(null);
+  const libelle = t.libelle ?? ((v: string | number) => String(v));
+  const montree = choix && choix.avant === t.valeur ? choix.valeur : t.valeur;
+  const options = cransAvec(t.options, t.valeur);
+  return (
+    <Tuile nom={t.nom} valeur={libelle(montree)} note={t.note}>
+      {hote && (
+        <Crans
+          value={montree}
+          options={options}
+          label={libelle}
+          etiquette={t.etiquette}
+          onChange={(v) => {
+            setChoix({ valeur: v, avant: t.valeur });
+            void t
+              .regler(v)
+              .catch(() => {})
+              .finally(() => window.setTimeout(() => setChoix(null), 3000));
+          }}
+        />
+      )}
+    </Tuile>
+  );
+}
+
+/**
+ * Les places du Multijoueur et des Playoffs : huit, dessinées une à une, la
+ * vide comprise. Une place libre se touche — voir MenuDePlace.
+ */
 function Places({
   joueurs,
   hostUsername,
@@ -263,6 +323,8 @@ function Places({
   hote,
   plafond,
   teinte,
+  code,
+  reglerLesBots,
   retirerBot,
   modifierMaFigure,
 }: {
@@ -272,63 +334,107 @@ function Places({
   hote: boolean;
   plafond: number;
   teinte: string;
+  code: string;
+  /** Absent pour un invité. */
+  reglerLesBots?: (cible: number) => Promise<unknown>;
   retirerBot: (bot: string) => void;
   modifierMaFigure: () => void;
 }) {
   const places = Array.from({ length: plafond }, (_, i) => joueurs[i] ?? null);
+  const restantes = plafond - joueurs.length;
+  const bots = joueurs.filter((j) => estBot(j.username)).length;
+  /** La place touchée, et son bouton : la bulle s'y accroche, et la place se souligne. */
+  const [menu, setMenu] = useState<{ place: number; ancre: HTMLElement } | null>(null);
+  const fermer = useCallback(() => setMenu(null), []);
+  // Quelqu'un s'assied à la dernière place pendant qu'on hésite : plus rien à proposer.
+  if (menu && restantes === 0) setMenu(null);
+  const libre = (
+    <>
+      <span className="grid size-10 place-items-center font-black text-muted-foreground candy-title text-3xl" aria-hidden="true">
+        ?
+      </span>
+      <span className="w-full truncate text-sm font-black" style={{ color: "var(--muted-foreground)" }}>
+        Libre
+      </span>
+    </>
+  );
   return (
-    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Places du salon">
+    <ul className="grid grid-cols-4 gap-3 lg:grid-cols-8" aria-label="Places du salon">
       {places.map((j, i) => (
         <li
           key={j?.username ?? `libre-${i}`}
-          className="ui-arrivee flex flex-col items-center gap-2 rounded-3xl border-[3px] px-3 py-5 text-center"
+          className={`ui-arrivee relative flex flex-col items-center gap-1 rounded-3xl border-[3px] text-center ${j ? "px-2 py-3" : ""}`}
           style={{
             animationDelay: `${i * 50}ms`,
-            borderColor: j ? (j.username === username ? "var(--candy-gold)" : teinte) : "var(--border)",
+            borderColor: j ? (j.username === username ? "var(--candy-gold)" : teinte) : menu?.place === i ? teinte : "var(--border)",
             background: j ? `color-mix(in srgb, ${teinte} 12%, var(--card))` : "color-mix(in srgb, var(--card) 45%, transparent)",
             boxShadow: "0 6px 0 var(--candy-shadow)",
           }}
         >
-          {j ? (
-            <FigureDuJoueur avatar={j.avatar} joueur={j.username} className="size-12" label vivante />
-          ) : (
-            <span className="grid size-12 place-items-center font-black text-muted-foreground candy-title text-4xl" aria-hidden="true">
-              ?
+          {/* Sur toute la case, qui s'étire à la hauteur de la plus haute de
+              sa rangée — « Hôte », le rôle d'un bot : à sa seule hauteur, le
+              bouton laissait un quart de la case sans effet. */}
+          {!j && (
+            <button
+              type="button"
+              onClick={(e) => setMenu({ place: i, ancre: e.currentTarget })}
+              aria-haspopup="dialog"
+              aria-expanded={menu?.place === i}
+              aria-label="Place libre"
+              title={hote ? "Inviter quelqu'un, ou asseoir un bot" : "Inviter quelqu'un"}
+              className="flex w-full flex-1 flex-col items-center gap-1 rounded-[1.25rem] px-2 py-3 transition-colors hover:bg-foreground/5"
+            >
+              {libre}
+            </button>
+          )}
+          {j && <FigureDuJoueur avatar={j.avatar} joueur={j.username} className="size-10" label vivante />}
+          {j && <span className="w-full truncate text-sm font-black">{playerName(j.username)}</span>}
+          {j && estBot(j.username) && (
+            <span className="w-full truncate text-[0.6rem] leading-tight text-muted-foreground">{caractereDe(j.username)?.role}</span>
+          )}
+          {j?.username === hostUsername && (
+            <span className="text-[0.6rem] font-black uppercase tracking-widest" style={{ color: "var(--candy-gold)" }}>
+              Hôte
             </span>
           )}
-          <span className="w-full truncate text-sm font-black" style={{ color: j ? undefined : "var(--muted-foreground)" }}>
-            {j ? playerName(j.username) : "Libre"}
-          </span>
-          {j && estBot(j.username) && (
-            <span className="text-[0.65rem] leading-tight text-muted-foreground">{caractereDe(j.username)?.role}</span>
-          )}
+          {/* Les gestes en coin, comme à la tablée de la royale : en libellés,
+              « Retirer » et « Modifier ma figure » doublaient la hauteur d'une
+              place, et le départ passait sous l'écran. Le nom accessible dit le
+              geste en entier. */}
           {j && estBot(j.username) && hote && (
             <button
               type="button"
               onClick={() => retirerBot(j.username)}
               aria-label={`Retirer ${playerName(j.username)}`}
-              className="text-[0.65rem] font-bold underline"
+              title={`Retirer ${playerName(j.username)}`}
+              className="absolute -right-2 -top-2 flex size-7 items-center justify-center rounded-full border-2 border-border bg-card text-xs font-black"
             >
-              Retirer
+              ✕
             </button>
           )}
-          {/* Sa figure se retouche là où elle est montrée — sa propre place —,
-              comme un bot se retire de la sienne. */}
+          {/* Sa figure se retouche là où elle est montrée — sa propre place. */}
           {j?.username === username && (
-            <button type="button" onClick={modifierMaFigure} className="text-[0.65rem] font-bold underline">
-              Modifier ma figure
-            </button>
-          )}
-          {j?.username === hostUsername && (
-            <span
-              className="rounded-full border-2 px-2 py-0.5 text-[0.6rem] font-black uppercase tracking-widest"
-              style={{ borderColor: "var(--candy-gold)", color: "var(--candy-gold)" }}
+            <button
+              type="button"
+              onClick={modifierMaFigure}
+              aria-label="Modifier ma figure"
+              title="Modifier ma figure"
+              className="absolute -right-2 -top-2 flex size-7 items-center justify-center rounded-full border-2 bg-card text-xs"
+              style={{ borderColor: "var(--candy-gold)" }}
             >
-              Hôte
-            </span>
+              ✏️
+            </button>
           )}
         </li>
       ))}
+      <MenuDePlace
+        ancre={menu?.ancre ?? null}
+        code={code}
+        restantes={restantes}
+        ajouter={reglerLesBots && (() => void reglerLesBots(bots + 1).catch(() => {}))}
+        remplir={reglerLesBots && (() => void reglerLesBots(bots + restantes).catch(() => {}))}
+        onFermer={fermer}
+      />
     </ul>
   );
 }
@@ -413,110 +519,5 @@ function Tablee({
         {restantes > 0 ? `Encore ${restantes} place${restantes > 1 ? "s" : ""} — le code les ouvre à qui tu veux.` : "La table est pleine."}
       </p>
     </div>
-  );
-}
-
-/**
- * Les réglages de la partie, retouchés par l'hôte au salon.
- *
- * Les mêmes crans qu'à la création (lib/multi/reglages-du-salon.ts) : changer
- * d'avis sur la durée ou le nombre de questions demandait de fermer le salon,
- * donc d'en chasser tout le monde, pour le recréer avec un nouveau code. Rien
- * ne part avant « Enregistrer », et c'est le serveur qui borne et applique.
- */
-function FenetreDeReglages({ reglages, onFermer }: { reglages: ReglagesDuSalon; onFermer: () => void }) {
-  const [valeurs, setValeurs] = useState<Record<string, number>>(() =>
-    Object.fromEntries(reglages.champs.map((c) => [c.cle, c.valeur])),
-  );
-  const [envoi, setEnvoi] = useState(false);
-  const [erreur, setErreur] = useState<string | null>(null);
-  const boite = useRef<HTMLDivElement>(null);
-  usePiegeAFocus(boite, true);
-
-  // Échap et B referment, comme toute fenêtre du jeu.
-  useEffect(() => {
-    const auClavier = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onFermer();
-    };
-    window.addEventListener("keydown", auClavier);
-    window.addEventListener("duel:fermer", onFermer);
-    return () => {
-      window.removeEventListener("keydown", auClavier);
-      window.removeEventListener("duel:fermer", onFermer);
-    };
-  }, [onFermer]);
-
-  const enregistrer = async () => {
-    setEnvoi(true);
-    setErreur(null);
-    try {
-      await reglages.enregistrer(valeurs);
-      onFermer();
-    } catch {
-      setErreur("Ces réglages n'ont pas pu s'appliquer — essaie une autre valeur.");
-      setEnvoi(false);
-    }
-  };
-
-  // Rendue dans <body>, comme le tuto des points : le salon vit dans un
-  // conteneur `relative z-10` qui bornerait le voile.
-  return createPortal(
-    <div
-      ref={boite}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="titre-reglages"
-      className="fixed inset-0 z-[60] grid place-items-center bg-black/70 px-4 py-6"
-    >
-      <div className="candy-card flex max-h-full w-full max-w-lg flex-col overflow-y-auto p-6 text-left">
-        <div className="mb-5 flex items-start justify-between gap-4">
-          <h2 id="titre-reglages" className="candy-title text-4xl" style={{ color: "var(--candy-gold)" }}>
-            Réglages
-          </h2>
-          <CroixDeFermeture onFermer={onFermer} />
-        </div>
-
-        {/* Une grille et non des rangées : chaque libellé a sa largeur, et les
-            crans commençaient chacun à un endroit différent. */}
-        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-4">
-          {reglages.champs.map((c) => (
-            <Fragment key={c.cle}>
-              <span className="text-xs font-bold text-muted-foreground">{c.nom}</span>
-              <Crans
-                value={valeurs[c.cle]}
-                options={cransAvec(c.options, c.valeur)}
-                label={c.libelle}
-                etiquette={c.etiquette}
-                onChange={(v) => setValeurs((avant) => ({ ...avant, [c.cle]: v }))}
-              />
-            </Fragment>
-          ))}
-        </div>
-
-        {erreur && (
-          <p role="alert" className="mt-4 text-xs font-black" style={{ color: "var(--candy-lose)" }}>
-            {erreur}
-          </p>
-        )}
-
-        <div className="mt-6 flex flex-wrap justify-end gap-3">
-          <button type="button" onClick={onFermer} className="candy-btn bg-card px-5 py-2.5 text-sm">
-            Annuler
-          </button>
-          <button
-            type="button"
-            autoFocus
-            data-gamepad-default=""
-            disabled={envoi}
-            onClick={() => void enregistrer()}
-            className="candy-btn px-6 py-2.5 text-sm text-white disabled:opacity-50"
-            style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
-          >
-            Enregistrer
-          </button>
-        </div>
-      </div>
-    </div>,
-    document.body,
   );
 }

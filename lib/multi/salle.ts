@@ -307,6 +307,40 @@ export async function retirerBot(partieId: string, username: string, bot: string
     .run();
 }
 
+/**
+ * L'hôte règle le nombre de bots à table d'un geste, comme à la création : la
+ * tuile « Bots » du salon (30 octobre 2026). Ils s'ajoutent un à un, chacun
+ * par `prendreUnePlace`, qui ne dépasse jamais le plafond même si quelqu'un
+ * rejoint au même instant ; ils partent du dernier arrivé au premier.
+ */
+export async function reglerLesBots(partieId: string, username: string, cible: number) {
+  const db = getDuelDb();
+  const lue = await partiePourJoueur(db, partieId, username);
+  if (!lue || lue.partie.status !== "waiting" || lue.partie.hostUsername !== username) return;
+  const mode = modeDeLaPartie(lue.partie);
+  const voulus = borner(cible, bornesDesBots(mode));
+  const bots = lue.joueurs.filter((j) => estBot(j.username));
+  if (voulus < bots.length) {
+    const partants = [...bots].sort((a, b) => b.joinedAtMs - a.joinedAtMs).slice(0, bots.length - voulus);
+    await db
+      .delete(partieJoueur)
+      .where(and(eq(partieJoueur.partieId, partieId), inArray(partieJoueur.username, partants.map((j) => j.username))))
+      .run();
+    return;
+  }
+  const presents = lue.joueurs.map((j) => j.username);
+  const silhouettes = new Set(lue.joueurs.map((j) => paireDe(figureDe(j.avatar, j.username))));
+  const maintenant = Date.now();
+  for (let i = bots.length; i < voulus; i++) {
+    const bot = prochainBot(presents, bornesDesBots(mode).max, silhouettes);
+    if (!bot) return;
+    const assis = await prendreUnePlace(db, PLACES, partieId, bot.username, bot.avatar, maintenant + i, plafondDe(mode), lue.partie.viesInitiales);
+    if (!assis) return;
+    presents.push(bot.username);
+    silhouettes.add(paireDe(figureDe(bot.avatar, bot.username)));
+  }
+}
+
 /** Ce que l'hôte peut retoucher au salon d'une partie rapide ou d'une royale. */
 export interface ReglagesDePartie {
   /** Le nombre de questions — sans effet sur une royale, où il ne décide de rien. */
@@ -314,6 +348,8 @@ export interface ReglagesDePartie {
   timerSeconds?: number;
   /** Les vies de départ — royale seulement. */
   viesInitiales?: number;
+  /** Les matières, à la convention de la colonne ; `null` pour toutes. Absent : inchangées. */
+  theme?: string | null;
 }
 
 /**
@@ -342,15 +378,17 @@ export async function modifierReglagesPartie(partieId: string, username: string,
   };
   const vies = royale ? borner(reglages.viesInitiales ?? p.viesInitiales ?? BORNES.vies.defaut, BORNES.vies) : null;
   if (vies !== null) maj.viesInitiales = vies;
-  if (!royale) {
-    const count = borner(reglages.count ?? p.questionIds.length, BORNES.questions);
-    if (count !== p.questionIds.length) {
-      const questionIds = isDemoUsername(p.hostUsername)
-        ? pickDemoQuestionIds(count)
-        : await pickDuelQuestions(count, p.mode, p.theme);
-      if (questionIds.length === 0) throw new Error("Aucune question disponible pour ce réglage.");
-      maj.questionIds = questionIds;
-    }
+  // Les matières se choisissent au salon depuis que la configuration s'y est
+  // fondue (30 octobre 2026) : d'autres matières, d'autres questions. Une
+  // démonstration joue sur son petit lot, sans matière.
+  const demo = isDemoUsername(p.hostUsername);
+  const theme = reglages.theme === undefined || demo ? p.theme : reglages.theme;
+  const count = royale ? p.questionIds.length : borner(reglages.count ?? p.questionIds.length, BORNES.questions);
+  if (count !== p.questionIds.length || theme !== p.theme) {
+    const questionIds = demo ? pickDemoQuestionIds(count) : await pickDuelQuestions(count, p.mode, theme);
+    if (questionIds.length === 0) throw new Error("Aucune question disponible pour ce réglage.");
+    maj.questionIds = questionIds;
+    maj.theme = theme;
   }
 
   const ecrite = await db

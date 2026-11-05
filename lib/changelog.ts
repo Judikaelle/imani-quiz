@@ -144,48 +144,559 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
-    version: "0.65.0",
-    date: "2026-11-05",
-    heure: "20:30",
-    pousseur: "Tony",
-    title: "Une question à l’écran, sans bruit",
+    version: "0.76.1",
+    date: "2026-11-04",
+    pousseur: "Pierre",
+    title: "La bande originale, première version",
     entries: [
       {
         kind: "changement",
-        text: "**L’écran d’une question à plusieurs s’allège**&nbsp;: plus de «&nbsp;Question&nbsp;», le compteur ne dit plus combien il y en a, et les lignes qui disaient «&nbsp;Lecture de la question…&nbsp;» ou «&nbsp;Les réponses arrivent…&nbsp;» pendant la phase de réponse partent. Il reste la question, les réponses, le chrono et le drapeau de signalement&nbsp;; tout le reste est devenu dessin.",
+        text: "**La musique du jeu est celle de Tricky Quiz.** Sept thèmes pour le menu et les salons — «&nbsp;Hey&nbsp;!&nbsp;», «&nbsp;Salon de thé&nbsp;», «&nbsp;Chœur de poche&nbsp;», «&nbsp;Lobby de nuit&nbsp;», «&nbsp;Salon de cristal&nbsp;», «&nbsp;Le jardin de cristal&nbsp;», «&nbsp;La ménagerie&nbsp;» — et trois fonds de partie — «&nbsp;La pensée qui papillonne&nbsp;», «&nbsp;Valse des jouets&nbsp;», «&nbsp;Cha-cha du podium&nbsp;» — remplacent les six pistes d’avant. C’est une première version, appelée à évoluer.",
+      },
+      {
+        kind: "changement",
+        text: "**Les sons de la partie aussi&nbsp;:** bonne et mauvaise réponse, chute, titre qui claque, changement de tête, scores, points, série, et la victoire, au steel pan des îles.",
+      },
+      {
+        kind: "changement",
+        text: "**Au menu, les thèmes s’enchaînent.** Chacun se joue en entier, avec sa fin, puis un autre est tiré, jamais le même deux fois de suite&nbsp;; avant, un seul thème tournait en boucle.",
+      },
+    ],
+  },
+  {
+    version: "0.76.0",
+    date: "2026-11-01",
+    heure: "23:30",
+    pousseur: "Pierre",
+    title: "Le podium de la finale",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Le podium de la finale.** La partie du Multijoueur se termine sur la scène du projecteur&nbsp;: une fois la dernière course courue, les marches montent une à une — la troisième, la deuxième, puis, après un roulement, la première, sous les confettis, avec «&nbsp;Victoire&nbsp;». Les places suivantes s’affichent en pastilles, et chaque joueur lit où il finit. Le podium suit le classement de la page de fin, départage compris&nbsp;; à égalité parfaite, deux joueurs montent ensemble, à la même hauteur.",
+      },
+      {
+        kind: "ajout",
+        text: "**«&nbsp;Dernière question&nbsp;»** s’affiche en grand, sur la scène assombrie, avant que les figures de la finale ne tombent.",
+      },
+      {
+        kind: "correctif",
+        text: "**Les autres écrans ne coupent plus une question longue du projecteur.** Passé trente secondes, le premier écran autre que celui du meneur faisait avancer tout le monde, même en pleine scène&nbsp;; une question chargée — trappes, course, bataille au temps — en dure presque autant, et le podium bien davantage. Ce filet, prévu pour un meneur parti, attend désormais la fin de la question et sa pause.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **le parcours à deux mène le projecteur jusqu’à la finale**, son annonce puis les deux marches du podium et sa victoire.",
+      },
+    ],
+  },
+  {
+    version: "0.75.0",
+    date: "2026-11-01",
+    heure: "22:20",
+    pousseur: "Pierre",
+    title: "La bataille au temps",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**La bataille au temps.** Au projecteur du Multijoueur, dès deux bonnes réponses, la course au classement s’arrête avant la vague du chrono&nbsp;: un couloir par bonne réponse, une horloge qui affiche le vrai temps de réponse, et chaque figure franchit sa ligne quand l’horloge affiche le sien. Moins de 0,6&nbsp;s entre les deux premiers temps&nbsp;: photo-finish, au ralenti. La plus vive des bonnes réponses prend l’Éclair, collé sur son couloir, et la vague du chrono le paie aussitôt. Les couloirs suivent le classement d’avant la question, pas l’ordre des arrivées. À deux, la bataille prend la place des propositions, entre les deux panneaux.",
+      },
+      {
+        kind: "changement",
+        text: "**L’ancien photo-finish disparaît**&nbsp;: une scène à part, avant le classement, qui ne courait que sous une seconde d’écart. **L’Éclair ne se colle plus avec les vedettes, au verdict**&nbsp;: il se gagne dans la bataille. L’album le compte comme avant.",
+      },
+      {
+        kind: "changement",
+        text: "**Plus rien ne dit le résultat de la bataille avant qu’elle soit courue.** Les temps de réponse des panneaux du face-à-face et des colonnes s’affichent au verdict, et, pour qui court la bataille, une fois qu’elle est jouée. Le ⚡ n’apparaît plus au verdict, et le total de chaque colonne attend la fin de la course.",
+      },
+    ],
+  },
+  {
+    version: "0.74.0",
+    date: "2026-11-01",
+    heure: "15:48",
+    pousseur: "Pierre",
+    title: "Le classement ne quitte plus l’écran",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Au projecteur du Multijoueur, le classement reste à côté des tuiles du début à la fin de chaque question**, au lieu d’ouvrir son propre écran une fois les tuiles parties. Chacun y reçoit son ✓ ou son ✗ quand sa tuile tombe, puis la course y fait arriver les points, vague par vague, pendant que les tuiles restent à l’écran. Le tableau d’après et le podium à trois ou quatre disparaissent avec lui.",
+      },
+      {
+        kind: "changement",
+        text: "**À deux, le score est sur chaque panneau**, en grand, avec la couronne de qui mène&nbsp;; la course le fait monter sous la jauge de la part des points, et l’écran de score séparé disparaît.",
+      },
+      {
+        kind: "changement",
+        text: "La page du projecteur s’élargit pour tenir le classement à côté des tuiles — il passe dessous sur un écran étroit —, et **les autocollants détachés y vont dans la pile de la barre du haut**, plutôt que dans des marges qui n’existent plus. Ils retrouvent les marges au classement de fin. Les bulles «&nbsp;Si c’est…&nbsp;» tiennent dans la largeur de leur tuile.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **le parcours à trois vérifie le classement à côté des tuiles** et la pile de la barre pendant le projecteur&nbsp;; celui à deux, le score sur chaque panneau.",
+      },
+    ],
+  },
+  {
+    version: "0.73.1",
+    date: "2026-11-01",
+    heure: "14:41",
+    pousseur: "Pierre",
+    title: "Entrée a répondu",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**La proposition qu’on vient de choisir se dit aussi aux lecteurs d’écran**, en Multijoueur comme en royale&nbsp;: elle n’était marquée que par sa couleur, et en royale — où choisir ne ferme rien avant l’échéance — rien d’autre ne disait quelle réponse on avait donnée. Elle s’annonce désormais sélectionnée.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **le parcours de la royale au clavier ne vacille plus en Firefox**. Pour savoir qu’Entrée avait répondu, il attendait que les propositions se ferment — or en royale c’est le chrono qui les ferme, 9,7&nbsp;s après leur ouverture, et l’attente ne durait que dix secondes depuis Entrée. Mesurée, elle prenait 9,4 à 9,98&nbsp;s, et sous la charge du hook elle a dépassé. Elle passait aussi quand Entrée ne faisait rien. Le parcours lit maintenant la proposition choisie&nbsp;: vu rouge sans le correctif, et avec Entrée cassée exprès, là où l’ancien passait.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **les parcours ne jouent plus contre le serveur d’une autre copie de travail**. Hors de la porte, ils réutilisaient le premier serveur levé sur leur port, celui de toutes les copies de la machine&nbsp;: lancés dans un worktree, ils ont joué en silence le code de la copie principale, puis perdu la connexion quand elle s’est arrêtée. Le serveur des parcours dit maintenant d’où il vient (`/api/parcours/copie`, muette hors d’eux), et leur préparation refuse un autre serveur — ou un serveur qui ne sait pas le dire — en disant lequel, et quoi faire. Neuf tests, vus rouges en cassant chaque règle.",
+      },
+    ],
+  },
+  {
+    version: "0.73.0",
+    date: "2026-11-01",
+    heure: "14:21",
+    pousseur: "Pierre",
+    title: "Les trappes et le face-à-face",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Au projecteur du Multijoueur, les mauvaises réponses tombent une à une**, au lieu que toutes les tuiles prennent leur couleur ensemble&nbsp;: la plus légère d’abord, une tuile vide plus vite. **Puis les deux dernières se font face**, la lumière passant de l’une à l’autre de plus en plus vite, avant que l’une tombe et que la bonne s’allume. À la dernière question, le face-à-face dure plus longtemps.",
+      },
+      {
+        kind: "ajout",
+        text: "**«&nbsp;Si c’est ça&nbsp;: …&nbsp;»** sous chacune des deux tuiles du face-à-face&nbsp;: qui prendrait ou garderait la tête — à la finale, qui gagnerait la partie —, sinon ta place, sinon combien auraient trouvé. Calculé avec tout le barème, série et éclair compris&nbsp;; il dit l’enjeu des deux côtés, jamais le résultat.",
+      },
+      {
+        kind: "ajout",
+        text: "**La mise, c’est la hauteur de la chute**&nbsp;: quand sa tuile tombe, une figure descend d’autant plus bas que sa mise était haute, et un 🎯 raté fait trembler la tuile&nbsp;; **un 🎲 raté ouvre un parachute** — il rapporte quand même 7 points. Sur la bonne tuile, les figures bondissent de la hauteur de leur mise.",
+      },
+      {
+        kind: "changement",
+        text: "**Rien ne s’y devine avant le verdict**&nbsp;: chaque temps a sa durée fixe, et la tuile qui affronte la bonne est tirée au sort parmi les autres, la question pour graine — le même tirage sur tous les écrans. Le panneau ou la colonne de chacun prend son verdict avec sa tuile, et l’autocollant du troupeau se colle quand elle tombe. Une question prend environ cinq secondes de plus. Une question à réponse libre garde le verdict d’avant.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **treize tests pour les trappes** — l’ordre de chute, le face-à-face qui ne dépend pas des votes, «&nbsp;Si c’est…&nbsp;» avec la série, la lumière qui accélère —, vus rouges sur le verdict d’avant. Le parcours à deux vérifie les deux bulles du face-à-face.",
+      },
+    ],
+  },
+  {
+    version: "0.72.0",
+    date: "2026-11-01",
+    heure: "13:48",
+    pousseur: "Pierre",
+    title: "Les questions, la roue et le bon ordre",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Au projecteur du Multijoueur, les tuiles reprennent l’ordre de ta partie**&nbsp;: la bonne réponse, rangée la première au contenu, s’affichait toujours en haut à gauche — elle se lisait avant le verdict, et on ne retrouvait pas sa tuile là où on l’avait touchée. Une partie rouverte ailleurs mélange ses propositions d’après la question, sans place fixe pour la bonne.",
+      },
+      {
+        kind: "correctif",
+        text: "**Une partie ouverte depuis l’Historique y ramène**&nbsp;: le retour, et B à la manette, menaient au choix du mode. L’adresse porte désormais d’où l’on vient.",
+      },
+      {
+        kind: "correctif",
+        text: "**Le résultat d’une partie montre les erreurs**&nbsp;: sous le classement, chaque question dit ta réponse — en rouge, sur une carte à liseré rouge, quand elle était fausse —, ce que les autres ont répondu de travers, puis l’astuce et l’explication de la bonne.",
+      },
+      {
+        kind: "ajout",
+        text: "**Une roue crantée, dans le coin en haut à droite de tous les écrans, ouvre les options** — en partie comprise. La fenêtre se referme par sa croix, en haut à droite, d’un clic à côté, ou par Échap. Ouvertes par la pause, les options gardent leur «&nbsp;‹&nbsp;Retour&nbsp;» vers elle, et la pause se referme aussi d’un clic à côté.",
+      },
+      {
+        kind: "ajout",
+        text: "**L’onglet Questions de l’Historique** liste toutes les questions déjà tombées, trouvées comme ratées&nbsp;: la bonne réponse, ta dernière réponse, l’astuce mnémotechnique d’abord puis l’explication, combien de fois tu l’as vue et ratée. Une recherche les retrouve, sans casse ni accents, et «&nbsp;Rejouer&nbsp;» ouvre un entraînement sur celles qu’on a sous les yeux. **Mes erreurs en devient un filtre**, à côté de «&nbsp;À revoir&nbsp;», «&nbsp;Répétées&nbsp;» et «&nbsp;Annoncées haut&nbsp;» ; sa pastille passe sur l’onglet, et ses anciennes adresses ouvrent ce filtre.",
+      },
+      {
+        kind: "changement",
+        text: "Sur un téléphone, **la bande d’onglets de l’Historique défile** au lieu de couper le dernier.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **des tests pour l’ordre des tuiles, le retour depuis l’Historique, le détail de fin de partie, les questions rencontrées et leurs filtres** — ceux de l’ordre des tuiles et du retour vus rouges sans leur correctif. Le parcours de Mes erreurs passe par le résultat, le retour vers l’Historique et le nouvel onglet&nbsp;; un parcours ouvre et referme les options par la roue, la croix, un clic à côté et Échap, puis vérifie la roue en partie.",
+      },
+    ],
+  },
+  {
+    version: "0.71.1",
+    date: "2026-11-01",
+    heure: "12:57",
+    pousseur: "Pierre",
+    title: "La bulle reste ouverte",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Une place libre touchée juste après avoir fait défiler le salon ouvre sa bulle**&nbsp;: le navigateur annonce un défilement à l’image suivante, une fois fini, et la bulle le prenait pour un défilement qui l’éloignait de sa place — elle se refermait à peine ouverte, et le toucher restait sans effet. Elle ne se referme plus que si la place a vraiment bougé.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **le parcours de la place libre ne vacille plus** — il échouait une fois sur deux, parce que Playwright fait défiler jusqu’à la place avant de la toucher —, et un parcours provoque ce défilement à coup sûr, vu rouge sans le correctif sur les deux moteurs.",
+      },
+    ],
+  },
+  {
+    version: "0.71.0",
+    date: "2026-10-31",
+    heure: "18:29",
+    pousseur: "Pierre",
+    title: "La course au classement",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Au projecteur du Multijoueur, le classement court**&nbsp;: les points d’une question arrivent en vagues, toujours dans le même ordre — la réponse (+10 juste, +5 faux), les mises, le chrono, la série, et le retard quand le chrono a mordu. Le nom de la vague et sa règle s’affichent au-dessus du classement&nbsp;; toutes les barres avancent à la même vitesse, et chaque dépassement est dit en toutes lettres&nbsp;: «&nbsp;Bip recule derrière Watt&nbsp;», «&nbsp;Pixel revient à ta hauteur&nbsp;».",
+      },
+      {
+        kind: "ajout",
+        text: "**La première prise de tête passe au ralenti**, une fois par question, le classement entouré d’or. Sous le classement, **ton addition**&nbsp;: chaque vague y pose ta pièce, puis le total et ta place. Le tableau à cinq et plus, le podium à trois ou quatre et le score à deux courent tous la même course.",
+      },
+      {
+        kind: "changement",
+        text: "**Une mise se voit payer ou coûter sur la barre**&nbsp;: pendant la vague des mises, la part reprise reste hachurée en rouge au bout de la barre, et la pièce de chacun porte son emoji. Le détail des points de chaque question part désormais avec le récapitulatif de la partie.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **la course se calcule à part, et se teste** (`lib/multi/course-au-classement.ts`)&nbsp;: l’ordre des vagues, les dépassements nommés au bon moment, le ralenti unique, les égalités, la première question sans annonce, les joueurs partis jamais nommés, et le détail du barème qui retombe sur les points — treize tests, plus un pour la frise, vus rouges en cassant la règle qu’ils gardent.",
+      },
+    ],
+  },
+  {
+    version: "0.70.1",
+    date: "2026-10-31",
+    heure: "13:02",
+    pousseur: "Pierre",
+    title: "Toute la case, et le décompte seul",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Une place libre se touche sur toute sa hauteur**&nbsp;: la case s’étire à la hauteur de la plus haute de sa rangée — «&nbsp;Hôte&nbsp;», le rôle d’un bot —, et seul son haut répondait&nbsp;; le bas restait sans effet, et le voile du survol s’y arrêtait.",
+      },
+      {
+        kind: "changement",
+        text: "**Au départ d’une partie, l’en-tête et la barre du chrono arrivent avec la question**&nbsp;: pendant le «&nbsp;3, 2, 1&nbsp;», ils attendaient seuls à l’écran, la barre pleine et les joueurs alignés. Le décompte est désormais seul, en Multijoueur, en Playoffs et en Battle Royale.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **le parcours de la place libre mesure le bouton contre sa case**, et celui du salon sans bot vérifie qu’aucune barre ne s’affiche pendant le décompte — tous deux vus rouges sans leur correctif.",
+      },
+    ],
+  },
+  {
+    version: "0.70.0",
+    date: "2026-10-31",
+    heure: "11:42",
+    pousseur: "Pierre",
+    title: "Les places libres se touchent",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Une place libre du salon se touche**&nbsp;: «&nbsp;Copier le code&nbsp;» — le lien d’invitation, comme le bouton à côté du code —, «&nbsp;Ajouter un bot&nbsp;», ou «&nbsp;Remplir avec des bots&nbsp;», un à chaque place qui reste. La place touchée se souligne&nbsp;; Échap, B ou un clic à côté referment. Les invités y trouvent le code seul&nbsp;: les bots sont à l’hôte.",
+      },
+      {
+        kind: "changement",
+        text: "**L’album enregistre tes autocollants** au lieu de rejouer toutes tes parties à chaque ouverture&nbsp;: chaque partie se compte une fois — à l’écran de fin, ou à ta première visite de l’album pour celles d’avant —, et ce qu’elle a donné ne bouge plus, même si une question est retouchée depuis. La migration 0019 ajoute deux tables à la base de jeu.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **un parcours pour la place libre** — la bulle, le focus rendu à Échap, un bot, puis la table remplie —, et quatre tests de l’album enregistré&nbsp;: une partie comptée une fois, seulement finie, marquée même sans autocollant, et deux lectures croisées qui n’écrivent qu’une fois.",
+      },
+    ],
+  },
+  {
+    version: "0.69.0",
+    date: "2026-10-30",
+    heure: "22:32",
+    pousseur: "Pierre",
+    title: "L’album d’autocollants",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**L’album d’autocollants**, quatrième onglet de l’Historique&nbsp;: les dix autocollants du projecteur, chacun en quatre raretés — quarante cases. Chaque case montre ta plus belle version, tes raretés et ton nombre d’exemplaires&nbsp;; vide, elle dit comment l’avoir. La fiche d’un autocollant dit la première et la dernière fois, et la matière où il tombe le plus souvent. Il s’est rempli de toutes tes parties passées&nbsp;: les autocollants se rejouent à partir des réponses gardées.",
+      },
+      {
+        kind: "ajout",
+        text: "**Les succès**, dans l’album&nbsp;: Premier shiny, Les dix, Page complète, Seul contre tous, Plus vif que l’éclair et Toutes les gaffes, avec leur progression et la date où tu les as atteints.",
+      },
+      {
+        kind: "ajout",
+        text: "**Au classement, ce que la partie a ajouté à l’album**&nbsp;: «&nbsp;Pour ton album&nbsp;: +4&nbsp;», les autocollants reçus, et «&nbsp;Nouveau&nbsp;!&nbsp;» sur une case jamais remplie.",
+      },
+      {
+        kind: "changement",
+        text: "**Les raretés deviennent bronze, argent, or et shiny**&nbsp;: la commune se cuivre, le foil s’argente, l’holographique se dore, et la légendaire devient un shiny irisé, avec son halo. Les chances ne changent pas&nbsp;: 70, 17, 10 et 3 %.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **le parcours de Mes erreurs passe par le bandeau du classement et l’onglet Album**, où la partie jouée doit avoir rempli une case.",
+      },
+    ],
+  },
+  {
+    version: "0.68.0",
+    date: "2026-10-30",
+    heure: "19:33",
+    pousseur: "Pierre",
+    title: "Le salon, seul écran avant la partie",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Le salon devient le seul écran avant la partie.** Multijoueur et Battle Royale ouvrent directement un salon, réglé comme le précédent&nbsp;; le format, les questions, le temps, les bots et les matières s’y règlent à même les tuiles, et les invités les voient changer sans pouvoir y toucher. L’écran de configuration et son premier «&nbsp;Lancer la partie&nbsp;» disparaissent&nbsp;: contre des bots, il ne reste que Jouer, Multijoueur, Lancer.",
+      },
+      {
+        kind: "ajout",
+        text: "**Le format se change au salon**&nbsp;: une partie rapide devient des Playoffs, et l’inverse, avec les mêmes réglages et les mêmes bots, sous un autre code — tant que personne n’a rejoint. Entre deux formats de Playoffs, rien ne change de code.",
+      },
+      {
+        kind: "changement",
+        text: "**Les bots se règlent d’un geste**, à la tuile Bots&nbsp;: le bouton «&nbsp;Ajouter un bot&nbsp;» s’en va. Une croix au coin d’une place en retire un, et le crayon de ta place change ta figure&nbsp;: les places, plus basses, laissent le départ dans l’écran.",
+      },
+      {
+        kind: "changement",
+        text: "**Rejoindre se fait depuis Jouer**&nbsp;: une carte «&nbsp;Rejoindre&nbsp;» prend le code de n’importe quelle table. «&nbsp;J’ai un code&nbsp;» part avec les écrans de configuration, et un champ vide ne mène plus au dernier salon ouvert — il y en a désormais trop d’ouverts pour rien.",
+      },
+      {
+        kind: "changement",
+        text: "**Revenir d’un salon mène à Jouer**, et quelqu’un qui n’est pas de la table y est renvoyé&nbsp;: l’écran d’un mode ouvre désormais un salon, y revenir en aurait ouvert un autre.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **les parcours ouvrent leurs salons d’emblée** et règlent les tuiles sur place&nbsp;; ils rejoignent par la carte de Jouer, et vérifient qu’un invité lit les réglages sans les toucher.",
+      },
+    ],
+  },
+  {
+    version: "0.67.1",
+    date: "2026-10-30",
+    heure: "18:34",
+    pousseur: "Pierre",
+    title: "Les mêmes autocollants en paquet",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Les mêmes autocollants se posent en paquet**, à une seule place dans les marges&nbsp;: trois «&nbsp;Envers et contre tous&nbsp;» n’en prennent plus trois. Le dernier arrivé est dessus, deux autres dépassent dessous, et un compteur dit combien il y en a&nbsp;; décoller celui du dessus découvre le suivant. À huit, une partie de dix questions tient en cinq paquets.",
+      },
+    ],
+  },
+  {
+    version: "0.67.0",
+    date: "2026-10-30",
+    heure: "18:05",
+    pousseur: "Pierre",
+    title: "Rejoindre d’un code ou d’un lien",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Un lien d’invitation.** Au salon, le bouton de la carte du code copie désormais un lien plutôt que le code seul&nbsp;: collé dans un message, il assied directement à la table, même en passant par la connexion. Le code reste affiché pour qui est dans la pièce.",
+      },
+      {
+        kind: "correctif",
+        text: "**Un code se rejoint depuis n’importe quel écran.** Celui d’un match de Playoffs, tapé depuis la Battle Royale — ou depuis le Multijoueur réglé sur Rapide —, répondait «&nbsp;introuvable&nbsp;»&nbsp;: chaque écran ne cherchait que dans ses propres tables. Il trouve désormais la table, partie rapide, Playoffs ou royale, et y mène.",
+      },
+      {
+        kind: "ajout",
+        text: "**Une pastille sur l’onglet Mes erreurs** dit combien d’erreurs restent à revoir, le même nombre que son filtre «&nbsp;À revoir&nbsp;». Elle baisse quand tu les rattrapes, et disparaît quand il n’y en a plus.",
+      },
+      {
+        kind: "changement",
+        text: "**Le présentateur quitte le Multijoueur et les Playoffs**&nbsp;: pendant la lecture, plus rien ne s’affiche sous l’énoncé. La figure et sa bulle détournaient l’œil de la question. La Battle Royale garde sa ligne «&nbsp;Lecture de la question…&nbsp;».",
+      },
+      {
+        kind: "changement",
+        text: "**Le rendement par question compte les manches de Playoffs**, en tête des Statistiques, avec la ventilation et le détail par matière&nbsp;: elles se jouent au même barème, et en étaient absentes.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **un parcours rejoint des Playoffs depuis la royale puis par le lien d’invitation**, et celui de Mes erreurs vérifie la pastille.",
+      },
+    ],
+  },
+  {
+    version: "0.66.1",
+    date: "2026-10-30",
+    heure: "17:32",
+    pousseur: "Pierre",
+    title: "Les autocollants restent dans la partie",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Les autocollants ne suivent plus jusqu’au menu.** Ceux qu’une partie laissait dans les marges y restaient en revenant à l’accueil, de part et d’autre du menu, et sur l’Historique ou la configuration d’une partie suivante. Ils te suivent toujours jusqu’au classement, et s’en vont quand tu reviens au menu.",
+      },
+      {
+        kind: "changement",
+        text: "**Les Playoffs comptent dans les victoires et les défaites** de l’onglet Statistiques, dans les séries et par thème&nbsp;: un match y vaut une partie, quel que soit son nombre de manches. Ils n’y étaient pas, alors que l’onglet Parties les montre.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **le parcours du Multijoueur revient à l’accueil** après le classement, et vérifie qu’aucun autocollant ne l’y a suivi.",
+      },
+    ],
+  },
+  {
+    version: "0.66.0",
+    date: "2026-10-30",
+    heure: "14:13",
+    pousseur: "Pierre",
+    title: "L’Historique, à onglets",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**L’Historique** remplace Statistiques et Mes erreurs au menu, juste sous Jouer&nbsp;: un seul écran, à trois onglets — Parties, Statistiques, Mes erreurs. Chaque onglet a son adresse, et les anciennes y mènent&nbsp;; à la manette, LB et RB passent de l’un à l’autre.",
+      },
+      {
+        kind: "ajout",
+        text: "**L’onglet Parties** est l’historique de tout ce que tu as joué, par jour et filtrable par mode&nbsp;: Multijoueur, Battle Royale, les anciens duels, et désormais les **Playoffs** et les **séances d’Entraînement**, qui n’y étaient pas. Chaque ligne dit le mode, les matières et le résultat, et mène au classement ou au bilan.",
+      },
+      {
+        kind: "changement",
+        text: "**Les Statistiques** perdent la liste des parties, partie dans l’onglet Parties&nbsp;; le reste ne change pas.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **les parcours vérifient l’onglet Parties**, où la partie jouée doit paraître et mener à son classement, et les anciennes adresses.",
+      },
+    ],
+  },
+  {
+    version: "0.65.0",
+    date: "2026-10-30",
+    heure: "12:50",
+    pousseur: "Pierre",
+    title: "Un projecteur à la taille de la table",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Le projecteur du Multijoueur prend la forme de la table**&nbsp;: il racontait toujours une foule de huit, et laissait l’écran vide à cinq et moins. Quand on est peu, chacun est une vedette.",
+      },
+      {
+        kind: "ajout",
+        text: "**À deux, le face-à-face**&nbsp;: un panneau chacun, de part et d’autre des propositions, où la figure de chacun se pose sur la sienne — verdict, temps, certitude et points sur le panneau, et le photo-finish court dessous, une barre de chaque côté. Puis les deux scores en grand, avec la part des points de chacun.",
+      },
+      {
+        kind: "ajout",
+        text: "**À trois ou quatre, une colonne chacun**&nbsp;: sa figure, son choix, son temps, sa certitude, ses points, et ses autocollants collés dessus&nbsp;; une bande au-dessus dit qui a choisi quoi. Puis un podium de marches qui se reclassent.",
+      },
+      {
+        kind: "ajout",
+        text: "**À cinq ou six, les urnes**&nbsp;: les propositions en colonnes, où les figures tombent en grand avec leur nom. Puis un tableau aéré, où chaque ligne dit aussi ce que la personne a fait à la question, et où les vedettes collent leur autocollant.",
+      },
+      {
+        kind: "changement",
+        text: "**Le projecteur raccourcit aux petites tables**&nbsp;: sans scène des vedettes, chacun étant déjà à l’écran. À sept ou huit, rien ne change.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **les parcours vérifient les nouvelles formes** — les colonnes d’une partie à trois, et le face-à-face d’une partie à deux jusqu’à son score.",
       },
     ],
   },
   {
     version: "0.64.0",
     date: "2026-10-28",
-    heure: "01:36",
-    pousseur: "Tony",
-    title: "Des dessins qui expliquent, et qui vivent",
+    heure: "16:14",
+    pousseur: "Pierre",
+    title: "Tout tient dans l’écran, et un présentateur lit les questions",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Les écrans de configuration tiennent dans l’écran**&nbsp;: l’affiche devient un bandeau — le titre à gauche, la porte à droite — et les réglages tiennent sur une rangée de tuiles en dessous. Plus rien à faire défiler pour lancer une partie, à l’Entraînement, au Multijoueur comme au Battle Royale. Aux Playoffs, les matières des manches se choisissent côte à côte.",
+      },
+      {
+        kind: "changement",
+        text: "**La table, l’arène et la figure quittent l’affiche**&nbsp;: elles redisaient ce que le salon montre juste après, et ta figure est déjà en haut à droite.",
+      },
+      {
+        kind: "changement",
+        text: "**Le choix des matières s’ouvre en grand, par-dessus l’écran**&nbsp;: toutes les matières en grille, d’un regard, sans liste qui défile. Échap, B ou un clic à côté le referment.",
+      },
+      {
+        kind: "changement",
+        text: "**«&nbsp;J’ai un code&nbsp;» s’ouvre par-dessus les réglages**, au bout de leur titre, au lieu de pousser la page.",
+      },
+      {
+        kind: "ajout",
+        text: "**Un présentateur lit les questions du Multijoueur**&nbsp;: une figure tirée au hasard pour la partie — la même chez tout le monde, et d’une manche à l’autre aux Playoffs — annonce la question dans une bulle pendant qu’elle s’écrit, puis l’arrivée des réponses. Elle remplace «&nbsp;Lecture de la question…&nbsp;».",
+      },
+      {
+        kind: "changement",
+        text: "**Les autocollants se rangent dans les marges**, de part et d’autre de la question, et chacun se décolle seul&nbsp;: ils s’empilaient au milieu de la barre du haut. Sous 1 212 px de large, et au Battle Royale, dont les colonnes de figures occupent les côtés, la pile reprend.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **les parcours vérifient le présentateur**, le même chez deux personnes d’une même partie, **et les autocollants en marge**, hors de la colonne du jeu.",
+      },
+    ],
+  },
+  {
+    version: "0.63.3",
+    date: "2026-10-28",
+    heure: "15:20",
+    pousseur: "Pierre",
+    title: "La musique coupée ne se télécharge plus",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Musique coupée, les pistes ne se téléchargent plus**&nbsp;: au menu comme en salle, le lecteur attend qu’on remonte le son pour charger la sienne. Sous Firefox, une piste arrivée à l’instant où l’on changeait de page restait accrochée à la page suivante, dont le chargement ne se terminait plus.",
+      },
+      {
+        kind: "correctif",
+        text: "Outillage&nbsp;: **les parcours Firefox n’attendent plus deux minutes et demie une page déjà affichée.** C’était cette piste&nbsp;: neuf parcours expiraient ainsi à la poussée de la 0.62.0, tous au premier changement de page après la connexion, et le blocage de 17&nbsp;secondes relevé sur le mode debug venait de là. Un nouveau parcours vérifie qu’une musique coupée ne se télécharge pas.",
+      },
+    ],
+  },
+  {
+    version: "0.63.2",
+    date: "2026-10-28",
+    heure: "13:23",
+    pousseur: "Pierre",
+    title: "L’atelier demande avant de jeter une figure",
     entries: [
       {
         kind: "ajout",
-        text: "**Au Battle Royale, le mot de la fin se dessine**&nbsp;: l’information se lit d’abord seule, puis la bulle s’agrandit et un dessin au pointillé s’y révèle, élément par élément, chacun avec son petit son. Une fois posé, il continue de vivre&nbsp;: les pièces du yen tournent, la mâchoire claque, le mercure du baromètre respire, une lueur fait le tour de l’hexagone. Les dix-sept questions de démo qui ont un dessin le montrent dès aujourd’hui.",
-      },
-      {
-        kind: "ajout",
-        text: "**Puis la personne qui présente chuchote l’astuce**&nbsp;: «&nbsp;psst…&nbsp;», une petite bulle au pointillé à côté d’elle, reliée par trois points, sa clé en grand («&nbsp;HEXA = 6&nbsp;», «&nbsp;7 8 9&nbsp;») — et elle se tourne vers ce qu’elle glisse. La bulle se pose du côté où il y a de la place, sous la grande&nbsp;: elle ne cache ni le dessin ni le texte.",
+        text: "**Quitter une figure modifiée sans la garder demande confirmation**&nbsp;: «&nbsp;Continuer à la modifier&nbsp;», «&nbsp;Garder et fermer&nbsp;» ou «&nbsp;Quitter sans garder&nbsp;». Échap, B ou un clic à côté y reviennent sans rien jeter.",
       },
       {
         kind: "changement",
-        text: "**Plus de «&nbsp;Le savais-tu&nbsp;?&nbsp;» au-dessus de l’information**&nbsp;: elle se lit seule, avec ou sans dessin.",
-      },
-      {
-        kind: "ajout",
-        text: "**Cent questions écrites pour leur dessin attendent d’entrer dans la base de Hyphe**&nbsp;: une araignée et ses huit pattes, le panneau STOP et ses huit côtés, le tour de la Terre et ses 40&nbsp;000&nbsp;km, la Loire et ses 1&nbsp;006&nbsp;km… Chacune a son information en deux phrases au plus, son astuce et son dessin animé. Le fichier à importer est `lib/dessins/questions-pour-hyphe.json`, avec dix-neuf faits notés «&nbsp;à vérifier&nbsp;» sur une source avant d’entrer. Le dessin d’une question s’affichera de lui-même dès qu’elle sera dans la base&nbsp;: il la reconnaît à son énoncé.",
+        text: "**Tant que la figure n’a pas changé, l’atelier dit «&nbsp;Fermer&nbsp;»** au lieu de «&nbsp;Garder cette figure&nbsp;», et n’écrit rien.",
       },
       {
         kind: "changement",
-        text: "**Huit questions de démo ont maintenant une information**, en plus de leur astuce (Canberra, l’hexagone, 1789, l’or, les dents, le yen, les os, le baromètre)&nbsp;; et l’astuce du yen, qui était fausse, est réécrite.",
+        text: "**Au téléphone, les boutons de l’atelier restent collés en bas de l’écran**&nbsp;: «&nbsp;Garder cette figure&nbsp;» ne se cherche plus sous le pli.",
       },
       {
-        kind: "ajout",
-        text: "**Le moteur des dessins sait les animer**&nbsp;: chaque dessin a son geste (`lib/dessins/catalogue.ts`), des pinceaux partagés (`lib/dessins/pinceaux.ts`), et des tests qui vérifient pour les cent dix-sept dessins qu’ils tiennent dans leur cadre, finissent sur le carillon, se révèlent en moins de 4,5&nbsp;s et ne dispersent pas leurs points en bougeant.",
+        kind: "changement",
+        text: "**Les parcours de l’atelier visent sa porte par son attribut**&nbsp;: les deux moteurs jouent le même fichier avec les mêmes comptes, et la figure que l’un compose peut déjà avoir été gardée par l’autre — la porte dit alors «&nbsp;Fermer&nbsp;».",
+      },
+    ],
+  },
+  {
+    version: "0.63.1",
+    date: "2026-10-28",
+    heure: "12:33",
+    pousseur: "Pierre",
+    title: "L’atelier des figures, plus simple à refermer",
+    entries: [
+      {
+        kind: "changement",
+        text: "**L’atelier des figures se referme d’un clic à côté, ou sur sa croix** en haut à droite, comme avec Annuler. Un glisser commencé dans la fenêtre et relâché dehors ne la ferme pas.",
+      },
+      {
+        kind: "changement",
+        text: "**L’atelier ne montre les touches de la manette qu’à qui en tient une**&nbsp;: sans manette, ce sont celles du clavier — R pour le hasard, Échap pour annuler, Q et E pour changer de catégorie, Entrée pour choisir. Y, B, Start, LB et RB reviennent dès qu’on presse un bouton de la manette.",
+      },
+      {
+        kind: "changement",
+        text: "**Ta figure bouge aussi en haut à droite**, à côté du volume&nbsp;: elle respire et cligne, comme partout ailleurs.",
+      },
+      {
+        kind: "changement",
+        text: "**Un parcours vérifie les trois**&nbsp;: la figure vivante dans la barre, la fermeture à côté et à la croix, et les touches selon qu’on tient une manette ou non.",
+      },
+      {
+        kind: "correctif",
+        text: "**Ce parcours attend la fin de la transition d’arrivée sur le menu avant de cliquer à côté**&nbsp;: donné pendant qu’elle courait encore, le clic s’est perdu une fois au hook, en Chromium, et l’atelier était resté ouvert.",
       },
     ],
   },

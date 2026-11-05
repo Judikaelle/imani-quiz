@@ -1,0 +1,804 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Le Fantôme à la trappe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;600;800&family=Modak&display=swap">
+<style>
+/* L'écran de la Royale en trois colonnes (figures · question · figures), sa frise de temps et ses commandes dessous, puis ce que ça demande. Un seul thème, celui du jeu : « bonbon nuit ». */
+:root {
+  color-scheme: dark;
+  --fond: #1a0e2e;
+  --carte: #291645;
+  --creux: #140a24;
+  --bord: #3d2560;
+  --encre: #ffeaf6;
+  --doux: #b795d8;
+  --p2: #ff5fa8;
+  --juste: #2ecc7e;
+  --faux: #ff5a63;
+  --or: #ffc63d;
+  --ink: #2b0f52;
+  --display: "Modak", "Geist", system-ui, sans-serif;
+  --texte: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --lent: 1;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--fond); color: var(--encre);
+  font-family: var(--texte); font-size: 15px; line-height: 1.55;
+  padding-inline: 16px; padding-block: 36px 64px;
+}
+.page { max-width: 1180px; margin: 0 auto; display: grid; gap: 22px; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+a { color: var(--p2); }
+button, input { font: inherit; }
+:focus-visible { outline: 3px solid var(--p2); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- En-tête ---------- */
+header { display: grid; gap: 14px; }
+.surtitre { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--doux); }
+h1 {
+  font-family: var(--display); font-weight: 400; margin: 0;
+  font-size: clamp(50px, 10vw, 108px); line-height: .82; color: var(--p2);
+  text-shadow: 4px 5px 0 var(--ink); text-wrap: balance;
+}
+h1 span { color: var(--or); }
+.chapeau { max-width: 70ch; font-size: 17px; margin: 0; }
+.chapeau em { font-style: normal; color: var(--or); }
+
+/* ---------- La scène ---------- */
+.scene {
+  position: relative; aspect-ratio: 16 / 9; max-width: 100%;
+  border-radius: 18px; overflow: hidden; container-type: inline-size;
+  background: radial-gradient(ellipse at 50% -10%, #34205a, var(--creux) 72%);
+  border: 1px solid var(--bord);
+  user-select: none; -webkit-user-select: none;
+}
+
+/* Les colonnes de figures, comme colonnes-de-royale.tsx : portrait, carte ou pastille selon le nombre en lice. */
+.colonne {
+  position: absolute; top: 4%; bottom: 4%; width: 19.5%; margin: 0; padding: 0; list-style: none;
+  display: grid; gap: .55cqw; align-content: start;
+}
+.colonne.gauche { left: 1.5%; }
+.colonne.droite { right: 1.5%; }
+.colonne[data-palier="portrait"] { grid-template-columns: minmax(0, 1fr); gap: .9cqw; }
+.colonne[data-palier="carte"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.colonne[data-palier="pastille"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fig {
+  position: relative; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35cqw;
+  padding: .55cqw .25cqw; border: 2px solid var(--bord); border-radius: 1.1cqw;
+  background: rgba(41, 22, 69, .72);
+  transition: border-color .3s, box-shadow .3s, opacity .5s, filter .5s;
+}
+.fig .emo { font-size: 2.3cqw; line-height: 1; transition: opacity .25s, filter .25s; }
+.fig .txt { display: flex; flex-direction: column; align-items: center; gap: .3cqw; min-width: 0; max-width: 100%; }
+.fig .nom { font-weight: 800; font-size: 1.1cqw; line-height: 1.1; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-palier="portrait"] .fig { flex-direction: row; justify-content: flex-start; gap: 1cqw; padding: .8cqw 1.1cqw; border-radius: 1.6cqw; border-width: 3px; }
+[data-palier="portrait"] .emo { font-size: 3.6cqw; }
+[data-palier="portrait"] .txt { align-items: flex-start; }
+[data-palier="portrait"] .nom { font-size: 1.45cqw; }
+[data-palier="carte"] .emo { font-size: 2.9cqw; }
+[data-palier="pastille"] .nom { display: none; }
+.coeurs { display: flex; gap: .12em; font-size: .95cqw; line-height: 1; color: var(--faux); }
+[data-palier="portrait"] .coeurs { font-size: 1.35cqw; }
+.coeurs i { font-style: normal; transition: color .3s; }
+.coeurs i.vide { color: rgba(255, 234, 246, .18); }
+.fig.bord { border-color: rgba(255, 90, 99, .55); }
+.fig.moi { border-color: var(--or); box-shadow: 0 3px 0 rgba(255, 198, 61, .35); }
+.fig.moi .nom { color: var(--or); }
+.fig.dehors .emo { opacity: .22; filter: grayscale(.7); }
+.fig.revenu { border-color: var(--juste); box-shadow: 0 0 0 2px var(--juste), 0 0 18px rgba(46, 204, 126, .4); }
+.fig.touche { border-color: var(--faux); animation: touche calc(.45s * var(--lent)); }
+.fig.sorti { opacity: .35; filter: grayscale(1); }
+@keyframes touche { 20% { translate: -3px 0; } 45% { translate: 3px 0; } 70% { translate: -2px 0; } }
+
+/* Le panneau du milieu : la question et ses quatre trappes. */
+.centre { position: absolute; left: 22.5%; right: 22.5%; top: 0; bottom: 0; }
+.haut {
+  position: absolute; top: 4%; left: 0; right: 0;
+  display: flex; justify-content: space-between; gap: 8px;
+  font-size: clamp(7px, 1.1cqw, 12px); letter-spacing: .12em; text-transform: uppercase; color: var(--doux);
+}
+.haut b { color: var(--encre); font-weight: 600; letter-spacing: .03em; text-transform: none; font-size: 1.1em; }
+.question {
+  position: absolute; top: 9%; left: 0; right: 0; text-align: center;
+  font-weight: 700; font-size: clamp(10px, 2cqw, 20px); text-wrap: balance;
+}
+.grille {
+  position: absolute; left: 0; right: 0; top: 18%; bottom: 17%;
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4.5% 3.5%;
+}
+.dalle { position: relative; perspective: 560px; }
+.trou {
+  position: absolute; inset: 4%; border-radius: 12px;
+  background: radial-gradient(#000, #0a0414 75%); box-shadow: inset 0 -10px 18px #000, inset 0 6px 10px #000;
+}
+.trou span {
+  position: absolute; left: 0; right: 0; top: 10%; text-align: center;
+  font-family: var(--mono); font-size: clamp(7px, 1.1cqw, 12px); letter-spacing: .06em; color: rgba(183, 149, 216, .6);
+}
+/* La charnière est en BAS : le haut de la dalle part en premier dans le noir. */
+.porte {
+  position: absolute; inset: 0; border-radius: 14px; overflow: hidden;
+  display: flex; align-items: flex-start; gap: .4em; padding: .5em .7em;
+  background: linear-gradient(160deg, #3a2363, #2a1747); border: 2px solid var(--bord);
+  font-weight: 700; font-size: clamp(9px, 1.65cqw, 16px); line-height: 1.1;
+  transform-origin: 50% 100%;
+  transition: transform calc(.7s * var(--lent)) cubic-bezier(.55, 0, .7, 1.3), background .35s, border-color .35s, box-shadow .35s;
+}
+.porte::after {
+  content: ""; position: absolute; inset: 6px; border-radius: 9px; pointer-events: none;
+  border: 1.5px dashed rgba(255, 234, 246, .1);
+}
+.porte b { font-family: var(--display); font-weight: 400; color: var(--lc); font-size: 1.55em; line-height: .72; }
+.porte span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.compte {
+  margin-left: auto; font-style: normal; font-family: var(--mono); font-weight: 600;
+  font-size: .78em; color: var(--doux); padding: .15em .5em; border-radius: 99px; background: rgba(20, 10, 36, .6);
+}
+.ombre { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity calc(.55s * var(--lent)); }
+.dalle.ouverte .porte { transform: rotateX(80deg); }
+.dalle.ouverte .ombre { opacity: .6; }
+.dalle.bonne .porte {
+  background: linear-gradient(160deg, #1f6b4a, #155238); border-color: var(--juste);
+  box-shadow: 0 0 0 3px var(--juste), 0 0 34px rgba(46, 204, 126, .45);
+}
+.dalle.bonne .compte { color: var(--encre); }
+.bas {
+  position: absolute; left: 0; right: 0; bottom: 9%;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  font-size: clamp(7px, 1.15cqw, 13px); color: var(--doux);
+}
+.bas .point { color: var(--p2); }
+.frise { position: absolute; left: 0; right: 0; bottom: 5%; height: clamp(5px, 1.1cqw, 10px); border-radius: 99px; background: #2a1747; overflow: hidden; }
+.seg { position: absolute; top: 0; bottom: 0; background: var(--lc); }
+.seg.eclat { background: var(--juste); animation: clignote calc(.3s * var(--lent)) steps(2) 4; }
+@keyframes clignote { 50% { opacity: .35; } }
+
+canvas.toile { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
+.annonce {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 20;
+  background: var(--encre); color: var(--ink); font-weight: 800; white-space: nowrap;
+  font-size: clamp(10px, 2.1cqw, 21px); padding: .35em 1.1em; border-radius: 99px;
+  animation: colle .3s both; --r: 0deg;
+}
+.sticker {
+  position: absolute; z-index: 30; translate: -50% -50%;
+  padding: .3em .75em; background: var(--sc, var(--or)); color: var(--ink);
+  font-weight: 800; font-size: clamp(10px, 2.2cqw, 22px); white-space: nowrap;
+  border: 3px solid #fff; border-radius: 10px; box-shadow: 0 5px 0 rgba(0, 0, 0, .35);
+  transform: rotate(var(--r, -6deg));
+  animation: colle .38s cubic-bezier(.2, 1.6, .4, 1) both;
+}
+@keyframes colle { from { transform: rotate(var(--r, -6deg)) scale(1.9); opacity: 0; } to { transform: rotate(var(--r, -6deg)) scale(1); opacity: 1; } }
+.confetti { position: absolute; width: 1.1cqw; height: .7cqw; min-width: 5px; min-height: 3px; border-radius: 2px; z-index: 40; pointer-events: none; }
+
+/* ---------- Pilotage ---------- */
+.pilotage { display: grid; gap: 14px; }
+.temps { display: grid; gap: 6px; }
+.temps input { width: 100%; accent-color: var(--p2); margin: 0; }
+.chapitres { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
+.chapitres li {
+  min-width: 0; padding: 6px 8px 4px; border-top: 3px solid var(--bord);
+  font-size: 13px; font-weight: 600; color: var(--doux); transition: color .2s, border-color .2s;
+}
+.chapitres li small { display: block; font-family: var(--mono); font-weight: 400; font-size: 11px; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chapitres li.actif { color: var(--encre); border-color: var(--p2); }
+.commandes { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.bouton, .bascule button {
+  border: 2px solid var(--bord); background: var(--creux); color: var(--encre);
+  border-radius: 99px; padding: 6px 14px; font-weight: 600; font-size: 14px; cursor: pointer;
+}
+.bouton:hover, .bascule button:hover { border-color: var(--doux); }
+.bouton small { font-family: var(--mono); font-weight: 400; color: var(--doux); margin-left: 4px; }
+.bouton.principal { background: var(--p2); border-color: var(--p2); color: var(--ink); }
+.bouton[aria-pressed="true"] { background: var(--or); border-color: var(--or); color: var(--ink); }
+.bascule { display: inline-flex; border: 2px solid var(--bord); border-radius: 99px; padding: 2px; gap: 2px; }
+.bascule button { border: 0; padding: 4px 12px; background: transparent; }
+.bascule button[aria-pressed="true"] { background: var(--encre); color: var(--ink); }
+.pousse { flex: 1; }
+
+/* ---------- Ce que ça demande ---------- */
+.notes {
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 22px; padding: 22px;
+  display: grid; gap: 14px;
+}
+.notes h2 { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 4.4vw, 40px); line-height: .9; margin: 0; color: var(--or); }
+dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; }
+dl div { min-width: 0; }
+dt { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--or); }
+dd { margin: 4px 0 0; color: var(--doux); max-width: 62ch; }
+dd code { font-family: var(--mono); font-size: 12.5px; color: var(--encre); background: var(--creux); border-radius: 4px; padding: 0 4px; }
+footer { font-size: 12.5px; color: var(--doux); font-family: var(--mono); }
+
+@media (max-width: 720px) {
+  dl { grid-template-columns: minmax(0, 1fr); }
+  .chapitres li small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+
+<div class="page">
+  <header>
+    <div class="surtitre">Tricky Quiz · Battle Royale · maquette du projecteur</div>
+    <h1>Le Fantôme <span>à la trappe</span></h1>
+    <p class="chapeau">Pendant la question, chaque personne reste dans sa colonne, sur les côtés. Au moment de dire la bonne réponse, <em>une boule de lumière sort de chaque figure</em> et rejoue son curseur : elle erre entre les cases, hésite, revient, puis se pose sur celle qui a été validée. Ensuite les trappes des mauvaises réponses s'ouvrent par le bas, et les cœurs tombent avec.</p>
+  </header>
+
+  <div class="scene" id="scene" role="img" aria-label="L'écran de la Royale : deux colonnes de figures encadrent la question. Une boule de lumière sort de chaque figure, rejoue son trajet entre quatre réponses et se pose dans la case validée ; les trappes des mauvaises réponses s'ouvrent et les boules y tombent, puis rentrent dans leurs colonnes.">
+    <ul class="colonne gauche" id="col-gauche" aria-hidden="true"></ul>
+    <div class="centre">
+      <div class="haut mono"><span>Battle Royale · Q7</span><b id="enlice">50 en lice</b></div>
+      <div class="question">Quelle planète a le plus de lunes ?</div>
+      <div class="grille" id="grille"></div>
+      <div class="bas"><span class="mono"><span class="point">●</span> <span id="legende">toi · ton curseur rejoué</span></span><span class="mono" id="horloge">0,0 s</span></div>
+      <div class="frise" id="frise"></div>
+    </div>
+    <ul class="colonne droite" id="col-droite" aria-hidden="true"></ul>
+    <canvas class="toile" id="toile"></canvas>
+  </div>
+
+  <div class="pilotage">
+    <div class="temps">
+      <input type="range" id="curseur" min="0" max="16000" step="10" value="0" aria-label="Moment de la scène">
+      <ol class="chapitres" id="chapitres"></ol>
+    </div>
+    <div class="commandes">
+      <button type="button" class="bouton principal" id="lecture">Pause</button>
+      <button type="button" class="bouton" id="rejouer">Rejouer</button>
+      <button type="button" class="bouton" id="salle">Nouvelle salle <small id="graine">graine 1</small></button>
+      <span class="pousse"></span>
+      <div class="bascule" role="group" aria-label="Figures">
+        <button type="button" id="f-boules" data-figure="boules" aria-pressed="true">Boules lumineuses</button>
+        <button type="button" id="f-avatars" data-figure="avatars" aria-pressed="false">Avatars</button>
+      </div>
+      <div class="bascule" role="group" aria-label="Nombre de joueurs">
+        <button type="button" id="n-8" data-n="8" aria-pressed="false">8</button>
+        <button type="button" id="n-20" data-n="20" aria-pressed="false">20</button>
+        <button type="button" id="n-50" data-n="50" aria-pressed="true">50</button>
+      </div>
+      <button type="button" class="bouton" id="ralenti" aria-pressed="false">Ralenti ×½</button>
+    </div>
+  </div>
+
+  <section class="notes" aria-labelledby="notes-titre">
+    <h2 id="notes-titre">Ce que ça demande</h2>
+    <dl>
+      <div><dt>Le moment</dt><dd>Toute la salle quitte ses colonnes d'un coup, tourne autour de Saturne, puis une bonne part file sur Jupiter. Le sol s'ouvre, et on a vu qui avait hésité avant de tomber. Ta boule garde sa frise, comme dans <a href="https://claude.ai/artifact/VCxeEQxYQzpr1xcYNxiRDB">Le Fantôme</a> : « Tu l'avais. Deux fois. »</dd></div>
+      <div><dt>D'où partent les boules</dt><dd>De l'emoji de chaque figure : <code>colonnes-de-royale.tsx</code> le marque déjà d'un <code>data-boite</code>. Les colonnes ne bougent pas pendant la question ; seule la boule sort, et l'emoji pâlit tant qu'elle est dehors.</dd></div>
+      <div><dt>Ce qu'il faut capter</dt><dd>Les changements de case de chaque personne, avec leur instant (souris, clavier, manette). Cinquante joueurs à cinq sauts, c'est quelques centaines d'octets par question. Une colonne facultative : migration additive.</dd></div>
+      <div><dt>Une seule graine</dt><dd>L'ordre des trappes et le moment de chaque chute se tirent de la graine de la question, comme <code>pasDeLaRoulette</code> tire le départ de la roue. Sans ça, cinquante écrans verraient cinquante chutes différentes.</dd></div>
+      <div><dt>Où ça se branche</dt><dd>À la place de la roulette (<code>RevelationDeRoyale</code>, 4,6 s). Les cœurs se perdent dans les colonnes au moment de la chute : le gradin de <code>grille-de-royale.tsx</code>, qui redit les vies, pourrait se raccourcir.</dd></div>
+      <div><dt>La durée</dt><dd>11,6 s jusqu'au verdict, puis le retour dans les colonnes. C'est long sur une partie de quarante questions : au-delà de la dixième, rejouer le fantôme deux fois plus vite.</dd></div>
+    </dl>
+  </section>
+
+  <footer>Salle inventée : prénoms, trajets et vies tirés d'une graine. Ta figure est bordée d'or, ta boule entourée de blanc.</footer>
+</div>
+
+<script>
+(() => {
+  /* ---------- Les données de la question ---------- */
+  const REPONSES = { A: "Jupiter", B: "Saturne", C: "Uranus", D: "Neptune" };
+  const LETTRES = ["A", "B", "C", "D"];
+  const BONNE = "B";
+  const TEINTE = { A: "#6d8bff", B: "#ffc63d", C: "#a46bff", D: "#ff9a3d" };
+  const COULEURS = ["#1fb8de", "#ffc63d", "#a46bff", "#ff9a3d", "#e8dcff", "#6d8bff", "#f7a1ff", "#2ee6c8", "#ff8f6b", "#9be15d"];
+  const AVATARS = ["🐼", "🐸", "🦉", "🐙", "🦄", "🐯", "🐧", "🦁", "🐨", "🐺", "🐻", "🐱", "🐶", "🐰", "🐭", "🐹", "🐿️", "🦔", "🦇", "🐮", "🐷", "🐑", "🐐", "🐴", "🦓", "🦒", "🐘", "🦏", "🦛", "🐵", "🦍", "🦘", "🦥", "🦦", "🦨", "🦝", "🦫", "🦌", "🦬", "🐫", "🦭", "🦙", "🐆", "🐊", "🐢", "🦎", "🐍", "🦖", "🐋"];
+  const PRENOMS = ["Léa", "Sam", "Inès", "Malo", "Noé", "Zoé", "Pierre", "Jade", "Hugo", "Lina", "Nora", "Yanis", "Rose", "Théo", "Maël", "Alix", "Lou", "Eden", "Sacha", "Nina", "Iris", "Basile", "Elio", "Camille", "Romy", "Gabin", "Anaïs", "Côme", "Lila", "Marius", "Ambre", "Naël", "Mila", "Oscar", "Louna", "Timéo", "Clara", "Ruben", "Elsa", "Jules", "Maya", "Ilan", "Nour", "Paul", "Lison", "Adam", "Léon", "Manon", "Swann"];
+  const TOI = { couleur: "#ff5fa8", emoji: "🦊", nom: "Tony" };
+  // Où l'on finit, et où l'on erre en chemin.
+  const POIDS = { A: 0.28, B: 0.41, C: 0.13, D: 0.18 };
+  const ERRANCE = { A: 0.3, B: 0.34, C: 0.15, D: 0.21 };
+  // Ta propre partie, en alternance : une fois tu tombes, une fois tu tiens.
+  const HISTOIRES = [
+    { sauts: [["A", 0.8], ["B", 1.9], ["C", 4.2], ["B", 5.0], ["D", 6.1]], valide: 6.4, vies: 2, mot: "Tu l'avais. Deux fois." },
+    { sauts: [["D", 0.9], ["B", 2.4], ["A", 3.6], ["B", 7.4]], valide: 8.7, vies: 1, mot: "Sur le fil · 8,7 s" },
+  ];
+
+  /* ---------- L'horloge de la scène, en ms ---------- */
+  const DEBUT = 900, K = 560, Q_MAX = 10;           // une seconde de question rejouée en 560 ms
+  const FIN_TEMPS = DEBUT + Q_MAX * K;              // 6 500
+  const ANNONCE = FIN_TEMPS + 500, ANNONCE_FIN = ANNONCE + 1200;
+  const TRAPPES = 8300, PAS_TRAPPE = 950, CHUTE = 650;
+  const VERDICT = TRAPPES + 3 * PAS_TRAPPE + 450;   // 11 600
+  const RETOUR = VERDICT + 1700, RETOUR_MS = 750;
+  const FIN = VERDICT + 4400;                       // 16 000
+  const MOUVEMENT = 380;
+  const aT = (q) => DEBUT + q * K;
+  const CHAPITRES = [
+    { nom: "Le fantôme", de: 0, a: FIN_TEMPS, dit: "les boules sortent, 10 s de curseurs ×1,8" },
+    { nom: "Le suspense", de: FIN_TEMPS, a: TRAPPES, dit: "temps écoulé" },
+    { nom: "La trappe", de: TRAPPES, a: VERDICT, dit: "une dalle à la fois" },
+    { nom: "Debout", de: VERDICT, a: FIN, dit: "retour aux colonnes" },
+  ];
+
+  /* ---------- Le hasard, tiré d'une graine ---------- */
+  const tirage = (a) => () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const pondere = (r, poids, sauf) => {
+    const ent = Object.entries(poids).filter(([l]) => l !== sauf);
+    let x = r() * ent.reduce((s, [, p]) => s + p, 0);
+    for (const [l, p] of ent) { x -= p; if (x < 0) return l; }
+    return ent[ent.length - 1][0];
+  };
+  const melanger = (liste, r) => {
+    const l = [...liste];
+    for (let i = l.length - 1; i > 0; i--) { const k = Math.floor(r() * (i + 1)); [l[i], l[k]] = [l[k], l[i]]; }
+    return l;
+  };
+
+  /**
+   * L'ordre dans lequel les trappes des mauvaises réponses s'ouvrent.
+   *   fausses    les lettres à ouvrir, par exemple ["A", "C", "D"]
+   *   effectifs  combien se sont posés sur chaque lettre, par exemple { A: 14, B: 21, C: 6, D: 8 }
+   *   hasard     () => nombre dans [0, 1[, tiré de la graine : le même sur tous les écrans
+   * Rend les mêmes lettres, dans l'ordre d'ouverture.
+   */
+  const ordreDesTrappes = (fausses, effectifs, hasard) => {
+    // TODO(human) : le suspense. Quelle trappe s'ouvre en premier, laquelle en dernier ?
+    // En attendant : l'ordre alphabétique, qui ouvre Jupiter (le piège, souvent la plus pleine) en premier.
+    return fausses;
+  };
+
+  /* ---------- Une salle ---------- */
+  const palierDe = (n) => (n <= 12 ? "portrait" : n <= 28 ? "carte" : "pastille");
+  const fabriquer = (graine, n) => {
+    const r = tirage(graine * 7919 + n);
+    const histoire = HISTOIRES[(graine + 1) % 2];
+    const emojis = melanger(AVATARS, r), couleurs = melanger(COULEURS, r), prenoms = melanger(PRENOMS, r);
+    const joueurs = [];
+    for (let i = 0; i < n; i++) {
+      const toi = i === 0;
+      let sauts = [], valide = null, choix, vies;
+      if (toi) {
+        sauts = histoire.sauts.map((s) => [...s]); valide = histoire.valide; vies = histoire.vies;
+        choix = sauts[sauts.length - 1][0];
+      } else {
+        vies = 1 + Math.floor(r() * 3);
+        choix = n >= 20 && r() < 0.05 ? null : pondere(r, POIDS);
+        if (choix) {
+          const h = 1 + Math.floor(r() ** 1.5 * 4);
+          let q = 0.4 + r() * 1.8, prec = null;
+          for (let k = 0; k < h; k++) {
+            const l = k === h - 1 ? choix : pondere(r, ERRANCE, prec);
+            if (l === prec) break;
+            sauts.push([l, q]); prec = l;
+            q += 0.7 + r() * 2.0;
+          }
+          if (prec !== choix) sauts.push([choix, q]);
+          valide = sauts[sauts.length - 1][1] + 0.4 + r() * 1.8;
+          if (valide > 9.4) { const f = 9.4 / valide; sauts.forEach((s) => (s[1] *= f)); valide = 9.4; }
+        }
+      }
+      // Le chemin : la figure, la boule qui s'en élève, une case par survol, puis la place.
+      const sortie = 150 + r() * 520;
+      const pts = [{ t: 0, h: 1, dx: 0, dy: 0 }, { t: sortie, h: 1, dx: (r() - 0.5) * 0.6, dy: -1.1, mv: 420, flotte: 1 }];
+      if (choix) {
+        sauts.forEach(([l, q], k) => pts.push({ t: aT(q), a: l, u: 0.12 + r() * 0.76, v: 0.44 + r() * 0.44, mv: k === 0 ? 560 : MOUVEMENT }));
+        pts.push({ t: aT(valide), a: choix, k: 0, pose: true });
+      } else {
+        // Le silence : la boule sort, flotte au-dessus de sa figure sans jamais choisir.
+        for (let q = 0.6 + r(); q < 9.6; q += 1 + r() * 1.6) pts.push({ t: aT(q), h: 1, dx: (r() - 0.5) * 1.6, dy: -0.7 - r() * 0.9, flotte: 1 });
+      }
+      joueurs.push({
+        i, toi, choix, vies, sauts, valide, pts, sortie,
+        nom: toi ? TOI.nom : prenoms[i % prenoms.length],
+        couleur: toi ? TOI.couleur : couleurs[i % couleurs.length],
+        emoji: toi ? TOI.emoji : emojis[i % emojis.length],
+        phase: r() * Math.PI * 2, delai: r(), delai2: r(),
+        tPose: choix ? aT(valide) : null, tChute: null, tRetour: null, saut: 0, eteint: !choix,
+      });
+    }
+    // Les places dans chaque case, dans l'ordre d'arrivée.
+    const effectifs = { A: 0, B: 0, C: 0, D: 0 };
+    [...joueurs].filter((j) => j.choix).sort((x, y) => x.valide - y.valide)
+      .forEach((j) => { j.k = effectifs[j.choix]++; j.pts[j.pts.length - 1].k = j.k; });
+    const fausses = LETTRES.filter((l) => l !== BONNE);
+    // Un flot de hasard à part : ce que l'ordre en consomme ne décale pas les chutes.
+    const ordre = ordreDesTrappes([...fausses], { ...effectifs }, tirage(graine * 31 + 3));
+    const ouverture = {};
+    ordre.forEach((l, k) => (ouverture[l] = TRAPPES + k * PAS_TRAPPE));
+    for (const j of joueurs) {
+      if (!j.choix) j.tChute = FIN_TEMPS + 150 + j.delai * 260;
+      // Charnière en bas : les rangées du haut, arrivées les premières, glissent d'abord.
+      else if (j.choix !== BONNE) j.tChute = ouverture[j.choix] + 140 + (j.k / Math.max(1, effectifs[j.choix] - 1)) * 320 + j.delai * 80;
+      else j.saut = j.delai * 160;
+      j.sort = j.choix !== BONNE && j.vies === 1;
+      if (j.choix === BONNE) j.tRetour = RETOUR + j.delai2 * 500;
+      else if (!j.sort) j.tRetour = RETOUR + 300 + j.delai2 * 600;
+    }
+    const debout = effectifs[BONNE];
+    const sortent = joueurs.filter((j) => j.sort).length;
+    // Les colonnes suivent l'ordre d'arrivée dans la salle, et toi tu y es quelque part.
+    const places = melanger(joueurs.map((j) => j.i), r);
+    return { graine, n, palier: palierDe(n), joueurs, places, effectifs, ouverture, histoire, debout, tombes: n - debout, sortent };
+  };
+
+  /* ---------- La scène ---------- */
+  const scene = document.getElementById("scene");
+  const toile = document.getElementById("toile");
+  const ctx = toile.getContext("2d");
+  const grille = document.getElementById("grille");
+  const colonnes = [document.getElementById("col-gauche"), document.getElementById("col-droite")];
+  const frise = document.getElementById("frise");
+  const legende = document.getElementById("legende");
+  const horloge = document.getElementById("horloge");
+  const enlice = document.getElementById("enlice");
+  const curseur = document.getElementById("curseur");
+  const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  curseur.max = String(FIN);
+
+  const dalles = {}, comptes = {};
+  for (const l of LETTRES) {
+    const d = document.createElement("div");
+    d.className = "dalle";
+    d.innerHTML = `<div class="trou"><span>${l} · ${REPONSES[l]}</span></div><div class="porte" style="--lc:${TEINTE[l]}"><b>${l}</b><span>${REPONSES[l]}</span><i class="compte">0</i><s class="ombre"></s></div>`;
+    grille.append(d); dalles[l] = d; comptes[l] = d.querySelector(".compte");
+  }
+  const chapitres = document.getElementById("chapitres");
+  chapitres.innerHTML = CHAPITRES.map((c) => `<li style="flex:${c.a - c.de} 1 0">${c.nom}<small>${((c.a - c.de) / 1000).toFixed(1).replace(".", ",")} s · ${c.dit}</small></li>`).join("");
+  const lis = [...chapitres.children];
+
+  let salle, figure = "boules", nombre = 50, graine = 1;
+  let t = 0, lecture = !reduit, lent = 1, dernier = null, sale = true;
+  let W = 0, H = 0, dpr = 1;
+  const G = { d: 0, maisons: [] };
+  let figs = [];
+
+  // Les figures dans leurs colonnes : la moitié à gauche, l'autre à droite.
+  const batirColonnes = () => {
+    const milieu = Math.ceil(salle.n / 2);
+    colonnes.forEach((c) => { c.replaceChildren(); c.dataset.palier = salle.palier; });
+    figs = [];
+    salle.places.forEach((i, rang) => {
+      const j = salle.joueurs[i];
+      const li = document.createElement("li");
+      li.className = "fig" + (j.toi ? " moi" : "");
+      li.innerHTML = `<span class="emo">${j.emoji}</span><span class="txt"><b class="nom">${j.nom}</b><span class="coeurs">${"<i>♥</i>".repeat(Math.max(1, j.vies))}</span></span>`;
+      colonnes[rang < milieu ? 0 : 1].append(li);
+      figs[i] = { li, emo: li.querySelector(".emo"), coeurs: [...li.querySelectorAll(".coeurs i")] };
+    });
+  };
+
+  const mesurer = () => {
+    const b = scene.getBoundingClientRect();
+    W = b.width; H = b.height; dpr = Math.min(2, devicePixelRatio || 1);
+    toile.width = Math.round(W * dpr); toile.height = Math.round(H * dpr);
+    G.dalles = {};
+    for (const l of LETTRES) {
+      const r = dalles[l].getBoundingClientRect();
+      G.dalles[l] = { x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height };
+    }
+    G.maisons = figs.map((f) => { const r = f.emo.getBoundingClientRect(); return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2 }; });
+    calibrer();
+  };
+  // La taille des boules : la plus grande qui laisse tenir la case la plus pleine.
+  const calibrer = () => {
+    if (!salle || !G.dalles) return;
+    const R = G.dalles.A, zw = R.w * 0.86, zh = R.h * 0.58;
+    const plein = Math.max(1, ...Object.values(salle.effectifs));
+    let d = W * (salle.n <= 8 ? 0.034 : salle.n <= 20 ? 0.027 : 0.02);
+    for (;;) {
+      const pas = d * 1.18;
+      let cols = Math.max(1, Math.floor(zw / pas)); if (cols % 2 === 0) cols--;
+      if (Math.ceil(plein / cols) * pas <= zh || d < 4) { G.d = d; G.pas = pas; G.cols = cols; break; }
+      d *= 0.93;
+    }
+    lueurs.clear(); portraits.clear(); sale = true;
+  };
+  // La place k d'une case : rangées remplies du centre vers les bords, pour ne rien déplacer quand une boule arrive.
+  const place = (l, k) => {
+    const R = G.dalles[l], cols = G.cols;
+    const rang = Math.floor(k / cols), idx = k % cols;
+    const dec = idx === 0 ? 0 : (idx % 2 ? 1 : -1) * Math.ceil(idx / 2);
+    const rangs = Math.ceil(salle.effectifs[l] / cols);
+    const zone = R.y + R.h * 0.37, zh = R.h * 0.58;
+    return {
+      x: R.x + R.w / 2 + dec * G.pas + (cols > 1 ? (rang % 2 ? 0.25 : -0.25) * G.pas : 0),
+      y: zone + (zh - rangs * G.pas) / 2 + (rang + 0.5) * G.pas,
+    };
+  };
+  const enPixels = (j, p) => {
+    if (p.h) { const m = G.maisons[j.i]; return { x: m.x + p.dx * G.d, y: m.y + p.dy * G.d }; }
+    if (p.pose) return place(p.a, p.k);
+    const R = G.dalles[p.a];
+    return { x: R.x + R.w * p.u, y: R.y + R.h * p.v };
+  };
+  const doux = (x) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
+  const rebond = (x) => 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2;
+  const agitation = (p) => (p.pose ? 0 : p.h && !p.flotte ? 0 : 1);
+
+  // Où est une boule à l'instant t : une fonction du temps seul, sans mémoire.
+  const position = (j, t) => {
+    const pts = j.pts;
+    let i = 0;
+    while (i + 1 < pts.length && pts[i + 1].t <= t) i++;
+    const b = enPixels(j, pts[i]);
+    if (i === 0) return { ...b, agite: 0 };
+    const e = (t - pts[i].t) / Math.min(pts[i].mv || MOUVEMENT, pts[i].t - pts[i - 1].t);
+    if (e >= 1) return { ...b, agite: agitation(pts[i]) };
+    const a = enPixels(j, pts[i - 1]), k = doux(e);
+    return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, agite: agitation(pts[i - 1]) * (1 - k) + agitation(pts[i]) * k };
+  };
+  const agitee = (j, t) => {
+    const p = position(j, t);
+    return {
+      x: p.x + Math.sin(t * 0.0023 + j.phase) * G.d * 0.16 * p.agite,
+      y: p.y + Math.cos(t * 0.0019 + j.phase * 1.7) * G.d * 0.12 * p.agite,
+    };
+  };
+  const auFond = (j) => { const p = agitee(j, j.tChute); return { x: p.x, y: p.y + (j.eteint ? 0 : G.d * 0.3) }; };
+  const etat = (j, t) => {
+    const app = (t - j.sortie) / 320;
+    if (app <= 0) return null;
+    const R = j.tRetour;
+    if (R !== null && t >= R + RETOUR_MS + 220) return null;   // rentrée dans sa figure
+    let s = rebond(Math.min(1, app)), a = 1, rot = 0, p = 0, x, y;
+    if (j.tChute !== null && t >= j.tChute && (R === null || t < R)) {
+      // La chute, puis le fond.
+      p = Math.min(1, (t - j.tChute) / CHUTE);
+      const ep = p ** 1.7, f = agitee(j, j.tChute);
+      x = f.x; y = f.y + (j.eteint ? 0 : G.d * 0.3 * ep);
+      s *= 1 - (j.eteint ? 0.75 : 0.94) * ep; a = 1 - 0.9 * p; rot = p * 4.2 * (j.phase > 3 ? 1 : -1);
+    } else if (R !== null && t >= R) {
+      // Le retour à la figure, en arc ; amochée si elle remonte d'un trou.
+      const k = doux(Math.min(1, (t - R) / RETOUR_MS));
+      const de = j.tChute !== null ? auFond(j) : agitee(j, R), m = G.maisons[j.i];
+      x = de.x + (m.x - de.x) * k; y = de.y + (m.y - de.y) * k - Math.sin(Math.PI * k) * G.d * 1.6;
+      if (j.tChute !== null) { s = 0.06 + 0.66 * k; a = 0.55; }
+      const q = (t - R - RETOUR_MS) / 220;
+      if (q > 0) s *= 1 - q;
+    } else {
+      ({ x, y } = agitee(j, t));
+      if (j.choix === BONNE && t >= VERDICT + j.saut) {
+        const e = (t - VERDICT - j.saut) / 400;
+        if (e < 3) y -= G.d * 0.6 * Math.abs(Math.sin(Math.PI * e)) * (1 - e / 3.4);
+      }
+    }
+    return { x, y, s, a, rot, p };
+  };
+
+  /* ---------- Les boules, dessinées une fois ---------- */
+  const lueurs = new Map(), portraits = new Map();
+  const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+  const lueur = (c) => {
+    if (lueurs.has(c)) return lueurs.get(c);
+    const S = Math.max(4, Math.ceil(G.d * 3 * dpr)), R = S / 2, rc = 1 / 3;
+    const cv = document.createElement("canvas"); cv.width = cv.height = S;
+    const g = cv.getContext("2d"), gr = g.createRadialGradient(R, R, 0, R, R, R);
+    gr.addColorStop(0, "rgba(255,255,255,1)");
+    gr.addColorStop(rc * 0.5, c);
+    gr.addColorStop(rc * 0.95, rgba(c, 0.9));
+    gr.addColorStop(rc * 1.18, rgba(c, 0.32));
+    gr.addColorStop(1, rgba(c, 0));
+    g.fillStyle = gr; g.fillRect(0, 0, S, S);
+    lueurs.set(c, cv); return cv;
+  };
+  const portrait = (j) => {
+    if (portraits.has(j.i)) return portraits.get(j.i);
+    const S = Math.max(4, Math.ceil(G.d * 1.3 * dpr)), r = (G.d / 2) * dpr, c = S / 2;
+    const cv = document.createElement("canvas"); cv.width = cv.height = S;
+    const g = cv.getContext("2d");
+    g.fillStyle = "#2b0f52"; g.beginPath(); g.arc(c, c + r * 0.14, r, 0, Math.PI * 2); g.fill();
+    g.fillStyle = j.couleur; g.beginPath(); g.arc(c, c, r * 0.94, 0, Math.PI * 2); g.fill();
+    g.lineWidth = Math.max(1.2 * dpr, r * 0.13); g.strokeStyle = "#2b0f52"; g.stroke();
+    g.font = `${r * 1.15}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+    g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(j.emoji, c, c + r * 0.08);
+    portraits.set(j.i, cv); return cv;
+  };
+  const poser = (img, x, y, L) => ctx.drawImage(img, x - L / 2, y - L / 2, L, L);
+
+  const trainee = (j, t) => {
+    const ici = etat(j, t);
+    if (!ici || ici.p > 0) return;
+    const n = j.toi ? 10 : 5;
+    ctx.globalCompositeOperation = figure === "boules" ? "lighter" : "source-over";
+    for (let k = n; k >= 1; k--) {
+      const e = etat(j, t - k * 34);
+      if (!e || e.p > 0 || Math.hypot(e.x - ici.x, e.y - ici.y) < G.d * 0.25) continue;
+      const f = 1 - k / (n + 1);
+      ctx.globalAlpha = (j.toi ? 0.6 : 0.34) * f * e.a * (figure === "boules" ? 1 : 0.7);
+      poser(lueur(j.couleur), e.x, e.y, G.d * 3 * e.s * (0.42 + 0.5 * f) * (figure === "boules" ? 1 : 0.55));
+    }
+  };
+  const dessinerJoueur = (j, t) => {
+    const e = etat(j, t);
+    if (!e || e.a <= 0.02 || e.s <= 0.01) return;
+    const q = j.tPose === null ? -1 : (t - j.tPose) / 450;
+    if (q >= 0 && q < 1 && e.p === 0) {
+      ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1 - q;
+      ctx.strokeStyle = j.couleur; ctx.lineWidth = Math.max(1, G.d * 0.08);
+      ctx.beginPath(); ctx.arc(e.x, e.y, G.d * 0.5 * (1 + 1.3 * q), 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.globalAlpha = e.a;
+    if (figure === "boules") {
+      ctx.globalCompositeOperation = "lighter";
+      poser(lueur(j.couleur), e.x, e.y, G.d * 3 * e.s);
+    } else {
+      ctx.globalCompositeOperation = "source-over";
+      ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(e.rot);
+      poser(portrait(j), 0, 0, G.d * 1.3 * e.s);
+      ctx.restore();
+    }
+    if (j.toi) {
+      ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = e.a;
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = Math.max(1.5, G.d * 0.09);
+      ctx.beginPath(); ctx.arc(e.x, e.y, G.d * 0.68 * e.s, 0, Math.PI * 2); ctx.stroke();
+      if (e.p < 0.25 && e.s > 0.5) {
+        const fs = Math.max(9, G.d * 0.5);
+        ctx.font = `700 ${fs}px Geist, system-ui, sans-serif`;
+        const tw = ctx.measureText("toi").width, ph = fs * 1.35, pw = tw + fs * 0.9;
+        const px = e.x - pw / 2, py = e.y - G.d * 0.72 * e.s - ph - 3;
+        ctx.fillStyle = "#ffeaf6"; ctx.beginPath(); ctx.roundRect(px, py, pw, ph, ph / 2); ctx.fill();
+        ctx.fillStyle = "#2b0f52"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("toi", e.x, py + ph / 2 + 0.5);
+      }
+    }
+    ctx.globalAlpha = 1;
+  };
+  const dessiner = (t) => {
+    if (!G.d) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
+    ctx.clearRect(0, 0, W, H);
+    const js = salle.joueurs;
+    for (const j of js) trainee(j, t);
+    for (const j of js) if (!j.toi) dessinerJoueur(j, t);
+    dessinerJoueur(js[0], t);
+    ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
+  };
+
+  /* ---------- Ce que le DOM montre, à l'instant t ---------- */
+  const sec = (q) => q.toFixed(1).replace(".", ",") + " s";
+  const etiquettes = new Map();
+  const etiquette = (cle, voir, faire) => {
+    const deja = etiquettes.get(cle);
+    if (voir && !deja) { const e = faire(); scene.append(e); etiquettes.set(cle, e); }
+    if (!voir && deja) { deja.remove(); etiquettes.delete(cle); }
+  };
+  const sticker = (texte, x, y, r, fond, encre = "var(--ink)") => () => {
+    const s = document.createElement("div");
+    s.className = "sticker"; s.textContent = texte;
+    s.style.left = x + "%"; s.style.top = y + "%"; s.style.color = encre;
+    s.style.setProperty("--r", r + "deg"); s.style.setProperty("--sc", fond);
+    return s;
+  };
+  const confettis = (n, couleurs, x, y) => {
+    if (reduit) return;
+    const b = scene.getBoundingClientRect();
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement("i");
+      c.className = "confetti"; c.style.left = x + "%"; c.style.top = y + "%"; c.style.background = couleurs[i % couleurs.length];
+      scene.append(c);
+      const a = Math.random() * Math.PI * 2, v = (0.1 + Math.random() * 0.18) * b.width;
+      const dx = Math.cos(a) * v, dy = Math.sin(a) * v * 0.5 - b.height * 0.16, rot = Math.random() * 900;
+      const anim = c.animate([
+        { transform: "translate(-50%,-50%) rotate(0)", opacity: 1 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${rot / 2}deg)`, opacity: 1, offset: 0.45 },
+        { transform: `translate(calc(-50% + ${dx * 1.2}px), calc(-50% + ${dy + b.height * 0.55}px)) rotate(${rot}deg)`, opacity: 0 },
+      ], { duration: 1400 + Math.random() * 600, easing: "cubic-bezier(.2,.6,.4,1)" });
+      anim.playbackRate = 1 / lent;
+      anim.onfinish = () => c.remove();
+    }
+  };
+  let segments = [];
+  const preparerFrise = () => {
+    const toi = salle.joueurs[0];
+    frise.replaceChildren();
+    segments = toi.sauts.map(([l, q], k) => {
+      const fin = toi.sauts[k + 1]?.[1] ?? toi.valide;
+      const s = document.createElement("div");
+      s.className = "seg"; s.style.setProperty("--lc", TEINTE[l]); s.style.left = (q / Q_MAX) * 100 + "%";
+      frise.append(s);
+      return { s, l, de: q, a: fin };
+    });
+  };
+  const textes = new Map();
+  const ecrire = (e, v) => { if (textes.get(e) !== v) { textes.set(e, v); e.textContent = v; } };
+  const pct = (x, sur) => (x / sur) * 100;
+
+  const majDom = (t, avant) => {
+    const q = Math.max(0, Math.min(Q_MAX, (t - DEBUT) / K));
+    ecrire(horloge, t >= FIN_TEMPS ? "10,0 s · temps écoulé" : sec(q));
+    for (const l of LETTRES) {
+      ecrire(comptes[l], String(salle.joueurs.filter((j) => j.choix === l && j.tPose <= t).length));
+      dalles[l].classList.toggle("ouverte", l !== BONNE && t >= salle.ouverture[l]);
+    }
+    dalles[BONNE].classList.toggle("bonne", t >= VERDICT);
+    // Les figures dans les colonnes : pâles tant que leur boule est dehors, et un cœur de moins à la chute.
+    for (const j of salle.joueurs) {
+      const f = figs[j.i];
+      const touche = j.tChute !== null ? t - (j.tChute + CHUTE * 0.6) : -1;
+      const vies = touche >= 0 ? j.vies - 1 : j.vies;
+      const rentree = j.tRetour !== null && t >= j.tRetour + RETOUR_MS;
+      f.li.classList.toggle("dehors", t >= j.sortie && !rentree);
+      f.li.classList.toggle("touche", touche >= 0 && touche < 450);
+      f.li.classList.toggle("sorti", j.sort && touche >= CHUTE * 0.4);
+      f.li.classList.toggle("bord", vies === 1 && !j.sort);
+      f.li.classList.toggle("revenu", rentree && j.choix === BONNE);
+      f.coeurs.forEach((c, k) => c.classList.toggle("vide", k >= vies));
+    }
+    for (const g of segments) g.s.style.width = (Math.max(0, Math.min(q, g.a) - g.de) / Q_MAX) * 100 + "%";
+    const verdict = t >= VERDICT;
+    segments.forEach((g) => g.s.classList.toggle("eclat", verdict && g.l === BONNE));
+    const toi = salle.joueurs[0];
+    const surLaBonne = segments.filter((g) => g.l === BONNE).reduce((s, g) => s + g.a - g.de, 0);
+    ecrire(legende, verdict ? `${toi.sauts.length - 1} revirements · ${sec(surLaBonne)} sur la bonne` : "toi · ton curseur rejoué");
+    legende.style.color = verdict ? "var(--encre)" : "";
+    ecrire(enlice, verdict ? `${salle.debout} debout · ${salle.sortent} ${salle.sortent > 1 ? "sortent" : "sort"}` : `${salle.n} en lice`);
+    etiquette("annonce", t >= ANNONCE && t < ANNONCE_FIN, () => { const a = document.createElement("div"); a.className = "annonce"; a.textContent = "Et la bonne réponse est…"; return a; });
+    etiquette("bilan", t >= VERDICT + 350, sticker(`${salle.debout} debout · ${salle.tombes} à la trappe`, 50, 50.5, -4, "var(--or)"));
+    const R = G.dalles[toi.choix];
+    etiquette("toi", t >= VERDICT + 900, sticker(salle.histoire.mot, pct(R.x + R.w * 0.5, W), pct(R.y + R.h * (toi.choix === BONNE ? 0.08 : 0.62), H), toi.choix === BONNE ? 5 : -7, "var(--p2)"));
+    const Rb = G.dalles[BONNE];
+    if (avant < VERDICT && t >= VERDICT && lecture) confettis(36, ["#2ecc7e", "#ffc63d", "#ffeaf6"], pct(Rb.x + Rb.w / 2, W), pct(Rb.y + Rb.h / 2, H));
+    lis.forEach((li, k) => li.classList.toggle("actif", t >= CHAPITRES[k].de && t < CHAPITRES[k].a));
+    if (document.activeElement !== curseur) curseur.value = String(Math.round(t));
+  };
+
+  /* ---------- La boucle ---------- */
+  const oublierEtiquettes = () => { etiquettes.forEach((e) => e.remove()); etiquettes.clear(); };
+  const nouvelleSalle = () => {
+    salle = fabriquer(graine, nombre);
+    document.getElementById("graine").textContent = "graine " + graine;
+    oublierEtiquettes();
+    batirColonnes(); mesurer(); preparerFrise();
+    t = reduit ? VERDICT + 1400 : 0;
+    sale = true;
+  };
+  let avant = 0;
+  const boucle = (now) => {
+    if (lecture) {
+      if (dernier !== null) t += Math.min(100, now - dernier) / lent;
+      if (t >= FIN) { graine++; nouvelleSalle(); }
+    }
+    dernier = now;
+    if ((lecture || sale) && G.d) {
+      majDom(t, avant); dessiner(t);
+      avant = t; sale = false;
+    }
+    requestAnimationFrame(boucle);
+  };
+
+  /* ---------- Les commandes ---------- */
+  const boutonLecture = document.getElementById("lecture");
+  const jouer = (oui) => { lecture = oui; boutonLecture.textContent = oui ? "Pause" : "Lecture"; dernier = null; };
+  boutonLecture.addEventListener("click", () => { if (!lecture && t >= FIN - 20) t = 0; jouer(!lecture); });
+  document.getElementById("rejouer").addEventListener("click", () => { oublierEtiquettes(); t = 0; avant = 0; sale = true; jouer(true); });
+  document.getElementById("salle").addEventListener("click", () => { graine++; nouvelleSalle(); jouer(true); });
+  curseur.addEventListener("input", () => { jouer(false); t = Number(curseur.value); sale = true; });
+  document.getElementById("ralenti").addEventListener("click", (ev) => {
+    lent = lent === 1 ? 2 : 1;
+    ev.currentTarget.setAttribute("aria-pressed", String(lent === 2));
+    scene.style.setProperty("--lent", lent);
+  });
+  document.querySelectorAll("[data-figure]").forEach((b) => b.addEventListener("click", () => {
+    figure = b.dataset.figure;
+    document.querySelectorAll("[data-figure]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    sale = true;
+  }));
+  document.querySelectorAll("[data-n]").forEach((b) => b.addEventListener("click", () => {
+    nombre = Number(b.dataset.n);
+    document.querySelectorAll("[data-n]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    nouvelleSalle(); jouer(!reduit);
+  }));
+
+  nouvelleSalle();
+  new ResizeObserver(() => mesurer()).observe(scene);
+  document.fonts?.ready.then(() => mesurer());
+  jouer(!reduit);
+  requestAnimationFrame(boucle);
+})();
+</script>
+
+</body></html>

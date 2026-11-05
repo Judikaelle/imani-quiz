@@ -41,7 +41,9 @@ export function BoutonDeFigure({ className, visible }: { className: string; visi
         aria-label="Ta figure : ouvrir l'atelier"
         data-bouton-figure=""
       >
-        <FigureDuJoueur avatar={ma.figure} joueur={ma.joueur} className="size-7" />
+        {/* Vivante, comme partout ailleurs : une figure figée dans le coin avait
+            l'air d'une icône, pas de quelqu'un (Pierre, 28 octobre 2026). */}
+        <FigureDuJoueur avatar={ma.figure} joueur={ma.joueur} className="size-7" vivante />
       </button>
       {ouvert && (
         <AtelierDeFigure
