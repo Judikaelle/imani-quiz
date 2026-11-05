@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.65.0",
+    date: "2026-11-05",
+    heure: "20:30",
+    pousseur: "Tony",
+    title: "Une question à l’écran, sans bruit",
+    entries: [
+      {
+        kind: "changement",
+        text: "**L’écran d’une question à plusieurs s’allège**&nbsp;: plus de «&nbsp;Question&nbsp;», le compteur ne dit plus combien il y en a, et les lignes qui disaient «&nbsp;Lecture de la question…&nbsp;» ou «&nbsp;Les réponses arrivent…&nbsp;» pendant la phase de réponse partent. Il reste la question, les réponses, le chrono et le drapeau de signalement&nbsp;; tout le reste est devenu dessin.",
+      },
+    ],
+  },
+  {
     version: "0.64.0",
     date: "2026-10-28",
     heure: "01:36",
