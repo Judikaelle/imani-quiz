@@ -223,8 +223,8 @@ Il lance, du moins cher au plus cher, pour que le rouge tombe vite :
 cette liste : un hook est un script, on en retire une étape en trois secondes,
 et il n'y a plus d'autre filet derrière.
 
-`--no-verify` existe, et une retouche de journal n'a pas besoin de cinq minutes
-de navigateurs — mais c'est alors un choix qu'on assume et qu'on dit.
+`--no-verify` existe, et une retouche de journal n'a pas besoin de vingt
+minutes de navigateurs — mais c'est alors un choix qu'on assume et qu'on dit.
 
 **Le duel est retiré, et ses parcours avec lui.** Ils pesaient 42 % du
 travail d'une poussée pour un mode sorti du menu, et en avaient été écartés ;
@@ -262,10 +262,27 @@ c'est vérifié : un port occupé fait échouer la suite au lieu de la jouer
 contre le serveur de quelqu'un d'autre. Et chaque serveur levé repart d'une
 base vide (`npm run e2e:vider`) : elle cumulait les parties de chaque
 poussée, et des parcours passaient sur cet historique. Dedans, trois
-travailleurs : la suite entière tient en cinq minutes et demie, contre treize
-à un seul. Monter plus haut la rend capricieuse. Le son se coupe aux trois
-niveaux (argument Chromium, préférence Firefox en **chaîne**, réglage de
-l'application) : aucun ne suffit seul.
+travailleurs ; monter plus haut la rend capricieuse. Le son se coupe aux
+trois niveaux (argument Chromium, préférence Firefox en **chaîne**, réglage
+de l'application) : aucun ne suffit seul.
+
+**Compter vingt minutes, et non les cinq et demie qu'on lisait ici.** Ce
+chiffre datait d'une suite plus courte, et il a tenu dans le document bien
+après avoir cessé d'être vrai — on prévoyait donc cinq minutes et on en
+attendait vingt, ce qui pousse à `--no-verify`. Quatre poussées du 10 novembre
+2026, 130 parcours sur deux moteurs : **15,1 — 20,5 — 17,9 — 18,6 minutes.**
+Le gros morceau est `royale.spec.ts`, 8,4 à 8,9 min en Chromium et 7,0 à
+7,1 min en Firefox à lui seul.
+
+**Et sous cette charge, deux parcours demandent régulièrement une reprise** —
+`solo.spec.ts` et `navigation.spec.ts`, en Firefox seulement. L'un d'eux a
+fait refuser une poussée le 10 novembre, en échouant deux fois de suite sur
+`page.goto("/solo")` après le récapitulatif, pendant qu'un déploiement d'un
+autre dépôt tournait sur la même machine. Joué seul, ce même parcours passe
+trois fois sur trois en soixante secondes, là où l'expiration est à deux
+minutes : ce n'est pas le jeu qui est en cause, c'est ce que trois
+travailleurs et deux moteurs se disputent. Relancer marche, et ne règle
+rien.
 
 **Hors de la porte, un serveur déjà levé n'est réutilisé que s'il vient de
 cette copie de travail.** Le port 3210 est celui de toutes les copies de la

@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.79.2",
+    date: "2026-11-10",
+    heure: "23:40",
+    pousseur: "Pierre",
+    title: "Les parcours disent leur vrai prix",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**AGENTS.md annonçait cinq minutes et demie de parcours&nbsp;; c’est vingt.** Le chiffre datait d’une suite plus courte et a survécu à sa vérité. Quatre poussées du jour, 130 parcours sur deux moteurs&nbsp;: 15,1 — 20,5 — 17,9 — 18,6 minutes, dont 8 à 9 pour le seul Battle Royale. Prévoir cinq minutes et en attendre vingt, c’est ce qui pousse à contourner la porte.",
+      },
+      {
+        kind: "changement",
+        text: "**Deux parcours demandent régulièrement une reprise sous charge**, en Firefox seulement, et c’est maintenant écrit&nbsp;: joués seuls ils passent trois fois sur trois en soixante secondes, là où l’expiration est à deux minutes. Ce n’est pas le jeu, c’est ce que trois travailleurs et deux moteurs se disputent.",
+      },
+    ],
+  },
+  {
     version: "0.79.1",
     date: "2026-11-10",
     heure: "23:05",
