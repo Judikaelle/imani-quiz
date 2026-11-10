@@ -4,12 +4,12 @@ import { CroixDeFermeture } from "@/components/ui/croix-de-fermeture";
 import { useEffect, useRef } from "react";
 
 /**
- * Une fenêtre par-dessus le Banc.
+ * Une fenêtre par-dessus l'écran, sans le quitter.
  *
- * Le tableau d'une partie ne tient pas dans le panneau de droite, et l'ouvrir
- * dans un onglet ferait perdre la scène de vue — or c'est en la regardant
- * qu'on décide de ce qu'on veut y voir. D'où la fenêtre : on pose la
- * situation, on ferme, la scène est restée derrière.
+ * Née pour le Banc d'essai — le tableau d'une partie ne tenait pas dans son
+ * panneau, et l'ouvrir ailleurs faisait perdre la scène de vue, or c'est en la
+ * regardant qu'on décide de ce qu'on veut y voir. Le récapitulatif de fin a le
+ * même besoin pour les signalements, d'où ce composant partagé.
  *
  * `<dialog>` natif plutôt qu'un `<div>` par-dessus : il porte la couche du
  * dessus, le fond inerte et le retour au focus précédent sans qu'on ait à les

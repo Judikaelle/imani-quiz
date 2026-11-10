@@ -3,19 +3,27 @@
 import { useState } from "react";
 import { expliquerSignalementsAction } from "@/app/signalements/actions";
 import { useMesSignalements } from "@/components/signalement/use-mes-signalements";
+import { Modale } from "@/components/ui/modale";
 import { rapporterErreur } from "@/lib/erreurs/rapport";
 import { avecMotif, MOTIFS, RAISON_MAX } from "@/lib/signalements/regles";
 
 /**
- * L'écran de fin demande pourquoi.
+ * L'écran de fin demande pourquoi — dans une fenêtre, par-dessus.
  *
- * Les questions signalées pendant la partie, chacune avec un champ libre et
- * quelques motifs en un clic. Rien si l'on n'a rien signalé : l'écran de fin
- * n'a pas à rappeler une fonction qu'on n'a pas utilisée.
+ * C'ÉTAIT UNE CARTE DANS LE FLUX, et elle se manquait : le récapitulatif est
+ * long, on y lit ses réponses, on clique « Une autre séance », et la carte
+ * passait sous le pli sans qu'on la voie. Une fenêtre s'ouvre devant, une
+ * seule fois, dès que la liste arrive — on répond, ou on ferme, et le bouton
+ * reste là pour y revenir.
+ *
+ * Rien si l'on n'a rien signalé : l'écran de fin n'a pas à rappeler une
+ * fonction qu'on n'a pas utilisée, et surtout pas en ouvrant une fenêtre.
  *
  * La liste vient du serveur (voir useMesSignalements), et se relit à chaque
  * drapeau levé ou baissé ailleurs sur l'écran — le récapitulatif des
- * questions en porte aussi.
+ * questions en porte aussi. Un drapeau levé pendant que la fenêtre est fermée
+ * ne la rouvre pas : on vient de la fermer, la rouvrir serait la lui remettre
+ * dans les mains.
  */
 export function ExpliquerSignalements({ partieId }: { partieId: string }) {
   const liste = useMesSignalements(partieId);
@@ -23,6 +31,20 @@ export function ExpliquerSignalements({ partieId }: { partieId: string }) {
   // connaît, et une relecture ne doit pas effacer une phrase en cours.
   const [raisons, setRaisons] = useState<Record<string, string>>({});
   const [etat, setEtat] = useState<"libre" | "envoi" | "envoye">("libre");
+  const [ouverte, setOuverte] = useState(false);
+  /**
+   * L'ouverture d'office n'a lieu qu'une fois, à la première liste non vide.
+   *
+   * Un état et non une référence : la liste arrive après le premier rendu, et
+   * c'est pendant un rendu qu'on en décide — même motif que le menu de pause
+   * et son dernier chemin.
+   */
+  const [dejaOuverte, setDejaOuverte] = useState(false);
+
+  if (liste && liste.length > 0 && !dejaOuverte) {
+    setDejaOuverte(true);
+    setOuverte(true);
+  }
 
   if (!liste || liste.length === 0) return null;
 
@@ -44,68 +66,92 @@ export function ExpliquerSignalements({ partieId }: { partieId: string }) {
       });
   };
 
+  const titre = `🚩 Tes signalements (${liste.length})`;
   return (
-    <section
-      aria-labelledby="titre-signalements"
-      className="ui-arrivee candy-card mx-auto mt-10 flex w-full max-w-3xl flex-col gap-5 p-6"
-      style={{ borderColor: "color-mix(in srgb, var(--candy-lose) 45%, var(--border))" }}
-    >
-      <div>
-        <h2 id="titre-signalements" className="text-lg font-black">
-          🚩 Tes signalements ({liste.length})
-        </h2>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Dis-nous ce qui ne va pas : on relit chaque question signalée. Laisser vide reste permis — on saura au moins
-          laquelle a gêné.
-        </p>
-      </div>
-
-      <ol className="flex flex-col gap-5">
-        {liste.map((s) => {
-          const texte = raisons[s.questionId] ?? s.raison ?? "";
-          return (
-            <li key={s.questionId} className="flex flex-col gap-2">
-              <p className="text-sm font-bold">{s.enonce}</p>
-              <div className="flex flex-wrap gap-1.5" role="group" aria-label="Motifs">
-                {MOTIFS.map((m) => (
-                  <button
-                    key={m}
-                    type="button"
-                    onClick={() => ecrire(s.questionId, avecMotif(texte, m))}
-                    className="rounded-full border-2 border-border px-2.5 py-0.5 text-[0.7rem] font-bold text-muted-foreground hover:text-foreground"
-                  >
-                    {m}
-                  </button>
-                ))}
-              </div>
-              <textarea
-                value={texte}
-                onChange={(e) => ecrire(s.questionId, e.target.value)}
-                maxLength={RAISON_MAX}
-                rows={2}
-                aria-label={`Pourquoi signaler : ${s.enonce}`}
-                placeholder="Pourquoi ? Si la réponse est fausse, laquelle est juste ?"
-                className="w-full resize-y rounded-2xl border-[3px] border-border bg-card px-4 py-2.5 text-sm outline-none focus:border-foreground/35"
-              />
-            </li>
-          );
-        })}
-      </ol>
-
-      <div className="flex flex-wrap items-center gap-3">
+    <>
+      {/* Le bouton reste après la fermeture : c'est par lui qu'on revient, et
+          c'est lui qui dit qu'il reste quelque chose à dire. */}
+      <div className="ui-arrivee mx-auto mt-10 flex w-full max-w-3xl flex-wrap items-center gap-3">
         <button
           type="button"
-          onClick={envoyer}
-          disabled={etat === "envoi"}
-          className="candy-btn px-6 py-2.5 text-sm text-white disabled:opacity-60"
-          style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" }}
+          onClick={() => setOuverte(true)}
+          data-ouvrir-signalements=""
+          className="candy-btn px-5 py-2.5 text-sm font-black"
+          style={{
+            background: "color-mix(in srgb, var(--candy-lose) 18%, var(--card))",
+            borderColor: "color-mix(in srgb, var(--candy-lose) 55%, var(--border))",
+            color: "var(--foreground)",
+          }}
         >
-          {etat === "envoi" ? "Envoi…" : "Envoyer"}
+          {titre}
         </button>
-        <p role="status" className="text-xs font-bold" style={{ color: "var(--candy-win)" }}>
-          {etat === "envoye" ? "Merci ! C'est transmis à l'équipe." : ""}
+        <p className="text-xs text-muted-foreground">
+          {etat === "envoye" ? "Merci ! C'est transmis à l'équipe." : "Dis-nous ce qui ne va pas : on relit chaque question signalée."}
         </p>
       </div>
-    </section>
+
+      <Modale titre={titre} ouverte={ouverte} onFermer={() => setOuverte(false)}>
+        <div className="flex flex-col gap-5">
+          <p className="text-xs text-muted-foreground">
+            Dis-nous ce qui ne va pas : on relit chaque question signalée. Laisser vide reste permis — on saura au moins
+            laquelle a gêné.
+          </p>
+
+          <ol className="flex flex-col gap-5">
+            {liste.map((s) => {
+              const texte = raisons[s.questionId] ?? s.raison ?? "";
+              return (
+                <li key={s.questionId} className="flex flex-col gap-2">
+                  <p className="text-sm font-bold">{s.enonce}</p>
+                  <div className="flex flex-wrap gap-1.5" role="group" aria-label="Motifs">
+                    {MOTIFS.map((m) => (
+                      <button
+                        key={m}
+                        type="button"
+                        onClick={() => ecrire(s.questionId, avecMotif(texte, m))}
+                        className="rounded-full border-2 border-border px-2.5 py-0.5 text-[0.7rem] font-bold text-muted-foreground hover:text-foreground"
+                      >
+                        {m}
+                      </button>
+                    ))}
+                  </div>
+                  <textarea
+                    value={texte}
+                    onChange={(e) => ecrire(s.questionId, e.target.value)}
+                    maxLength={RAISON_MAX}
+                    rows={2}
+                    aria-label={`Pourquoi signaler : ${s.enonce}`}
+                    placeholder="Pourquoi ? Si la réponse est fausse, laquelle est juste ?"
+                    className="w-full resize-y rounded-2xl border-[3px] border-border bg-card px-4 py-2.5 text-sm outline-none focus:border-foreground/35"
+                  />
+                </li>
+              );
+            })}
+          </ol>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={envoyer}
+              disabled={etat === "envoi"}
+              className="candy-btn px-6 py-2.5 text-sm text-white disabled:opacity-60"
+              style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" }}
+            >
+              {etat === "envoi" ? "Envoi…" : "Envoyer"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setOuverte(false)}
+              className="rounded-full border-2 border-border px-4 py-2 text-xs font-bold text-muted-foreground hover:text-foreground"
+            >
+              Plus tard
+            </button>
+            <p role="status" className="text-xs font-bold" style={{ color: "var(--candy-win)" }}>
+              {etat === "envoye" ? "Merci ! C'est transmis à l'équipe." : ""}
+            </p>
+          </div>
+        </div>
+      </Modale>
+    </>
   );
 }

@@ -98,6 +98,7 @@ export default async function RecapPage({ params }: { params: Promise<{ id: stri
                       mode="solo"
                       partieId={id}
                       initialement={signalees.has(l.question.id)}
+                      ou="recap"
                       compact
                     />
                   </span>
