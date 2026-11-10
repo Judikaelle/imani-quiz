@@ -4,6 +4,7 @@ import { useState } from "react";
 import { retirerSignalementAction, signalerQuestionAction } from "@/app/signalements/actions";
 import { EVENEMENT_SIGNALEMENTS } from "@/components/signalement/use-mes-signalements";
 import { rapporterErreur } from "@/lib/erreurs/rapport";
+import type { Lieu } from "@/lib/signalements/annonce";
 import type { ModeDeSignalement } from "@/lib/signalements/regles";
 
 /**
@@ -19,6 +20,7 @@ export function BoutonSignaler({
   partieId,
   compact = false,
   initialement = false,
+  ou = "partie",
 }: {
   questionId: string;
   mode: ModeDeSignalement;
@@ -27,6 +29,11 @@ export function BoutonSignaler({
   compact?: boolean;
   /** Déjà signalée, au montage — le récapitulatif de fin le sait du serveur. */
   initialement?: boolean;
+  /**
+   * D'où l'on signale, ce qui change ce que l'annonce promet : en partie, la
+   * raison se donnera « à la fin » ; au récapitulatif, on y est déjà.
+   */
+  ou?: Lieu;
 }) {
   // Tenu par question : le même bouton reste monté d'une question à l'autre.
   const [signalees, setSignalees] = useState<ReadonlySet<string>>(() => new Set(initialement ? [questionId] : []));
@@ -47,8 +54,16 @@ export function BoutonSignaler({
         // Refusé par le serveur — plafond du jour, partie qui n'est pas la
         // sienne : le drapeau ne reste pas levé sur un signalement qui
         // n'existe pas.
-        if (suivant && accepte === false) poser(false);
-        window.dispatchEvent(new Event(EVENEMENT_SIGNALEMENTS));
+        const refuse = suivant && accepte === false;
+        if (refuse) poser(false);
+        // Le geste voyage avec l'événement : il porte l'annonce du haut de
+        // l'écran (AnnonceDeSignalement), et ce qui relit la liste l'ignore.
+        // Un signalement refusé n'annonce rien — il n'a pas eu lieu.
+        window.dispatchEvent(
+          new CustomEvent(EVENEMENT_SIGNALEMENTS, {
+            detail: refuse ? {} : { geste: suivant ? "pose" : "retire", ou },
+          }),
+        );
       })
       .catch((e: unknown) => {
         poser(!suivant);

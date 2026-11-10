@@ -9,7 +9,7 @@ import { PanneauDuBloc } from "@/components/debug/banc/panneau-du-bloc";
 import { PanneauBlocs } from "@/components/debug/banc/panneau-blocs";
 import { PanneauMacarons } from "@/components/debug/banc/panneau-macarons";
 import { PanneauProfils } from "@/components/debug/banc/panneau-profils";
-import { Modale } from "@/components/debug/banc/modale";
+import { Modale } from "@/components/ui/modale";
 import { PanneauTemps } from "@/components/debug/banc/panneau-temps";
 import { TableauDeLaPartie } from "@/components/debug/partie-editable";
 import { ChoixDuRythme } from "@/components/quiz/choix-du-rythme";

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Geist, Geist_Mono, Modak } from "next/font/google";
+import { AnnonceDeSignalement } from "@/components/signalement/annonce-de-signalement";
 import { BrouilleurReseau } from "@/components/debug/brouilleur-reseau";
 import { PlancheDeStickers } from "@/components/stickers/planche";
 import { GamepadNavigator } from "@/components/gamepad/gamepad-navigator";
@@ -72,6 +73,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SystemBar />
         <Signature />
         <PauseMenu />
+        {/* Le drapeau d'une question se lève depuis n'importe quel écran de
+            jeu : l'annonce est montée ici, une fois, et survit au bouton qui
+            disparaît avec sa question. */}
+        <AnnonceDeSignalement />
         <RouteAnnouncer />
         {/* Ce qu'aucune limite de rendu n'attrape : les erreurs de
             gestionnaires et les promesses non gérées. */}
