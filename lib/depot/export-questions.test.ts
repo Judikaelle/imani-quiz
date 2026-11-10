@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   BOM,
+  depuisUneSauvegarde,
   champCsv,
   COLONNES,
   enCsv,
@@ -122,5 +123,87 @@ describe("le corpus en JSON", () => {
 describe("le nom du fichier", () => {
   it("porte le jour, pas l'instant", () => {
     assert.equal(nomDExport(new Date("2026-11-10T22:30:00Z"), "csv"), "questions-2026-11-10.csv");
+  });
+});
+
+describe("le corpus d'une sauvegarde", () => {
+  const TABLES = {
+    document: [
+      { id: "d1", title: "Storyboard" },
+      { id: "d2", title: "Astronomie" },
+    ],
+    entity_type: [
+      { id: "t1", slug: "cinema" },
+      { id: "t2", slug: "technique" },
+    ],
+    document_type: [
+      { document_id: "d1", type_id: "t1" },
+      { document_id: "d1", type_id: "t2" },
+      { document_id: "d2", type_id: "t9" },
+    ],
+    quiz_question: [
+      {
+        id: "q1",
+        document_id: "d1",
+        mode: "qcm",
+        question: "Quelle suite de dessins ?",
+        answer: "Storyboard",
+        // La sauvegarde recopie la colonne : du JSON EN TEXTE, pas un tableau.
+        choices: '["Storyboard","Moodboard"]',
+        choice_notes: '{"Moodboard":"une planche d\'ambiance"}',
+        fact_check: "verified",
+        created_at: 1_761_609_600,
+      },
+      {
+        id: "q2",
+        document_id: "d2",
+        mode: "libre",
+        question: "Quelle étoile ?",
+        answer: "Sirius",
+        choices: null,
+        created_at: 1_761_609_600,
+      },
+    ],
+  };
+
+  it("relit les colonnes gardées en texte JSON", () => {
+    // Le piège : depuis une base vivante, `choices` est déjà un tableau ;
+    // depuis une sauvegarde, c'est une chaîne. Sans cette relecture, le CSV
+    // afficherait `["Storyboard","Moodboard"]` dans une cellule.
+    const q = depuisUneSauvegarde(TABLES).find((x) => x.id === "q1");
+    assert.deepEqual(q?.choix, ["Storyboard", "Moodboard"]);
+    assert.deepEqual(q?.notesParChoix, { Moodboard: "une planche d'ambiance" });
+  });
+
+  it("prend les thèmes sur la fiche, et les joint", () => {
+    const q = depuisUneSauvegarde(TABLES).find((x) => x.id === "q1");
+    assert.equal(q?.themes, "cinema,technique");
+    assert.equal(q?.fiche, "Storyboard");
+  });
+
+  it("ne garde pas un thème dont le type a disparu", () => {
+    // d2 pointe sur un type absent de entity_type : une fiche sans thème
+    // lisible vaut mieux qu'un identifiant brut dans la colonne.
+    const q = depuisUneSauvegarde(TABLES).find((x) => x.id === "q2");
+    assert.equal(q?.themes, null);
+  });
+
+  it("range par fiche puis par énoncé, et non par identifiant", () => {
+    const ordre = depuisUneSauvegarde(TABLES).map((q) => q.id);
+    // Entrées dans l'ordre inverse à dessein : sans tri, ce test ne pourrait
+    // pas échouer — il est passé au vert une première fois pour cette raison.
+    assert.deepEqual(ordre, ["q2", "q1"], "« Astronomie » passe avant « Storyboard »");
+  });
+
+  it("rend la date en jour, sans faire deviner un fuseau à un tableur", () => {
+    const q = depuisUneSauvegarde(TABLES).find((x) => x.id === "q1");
+    assert.match(q?.creeeLe ?? "", /^\d{4}-\d{2}-\d{2}$/);
+  });
+
+  it("laisse vide ce que la sauvegarde ne porte pas", () => {
+    const q = depuisUneSauvegarde(TABLES).find((x) => x.id === "q2");
+    assert.equal(q?.astuce, null);
+    assert.equal(q?.choix, null);
+    assert.equal(q?.verification, "");
   });
 });

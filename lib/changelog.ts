@@ -144,9 +144,81 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.79.2",
+    date: "2026-11-10",
+    heure: "23:40",
+    pousseur: "Pierre",
+    title: "Les parcours disent leur vrai prix",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**AGENTS.md annonçait cinq minutes et demie de parcours&nbsp;; c’est vingt.** Le chiffre datait d’une suite plus courte et a survécu à sa vérité. Quatre poussées du jour, 130 parcours sur deux moteurs&nbsp;: 15,1 — 20,5 — 17,9 — 18,6 minutes, dont 8 à 9 pour le seul Battle Royale. Prévoir cinq minutes et en attendre vingt, c’est ce qui pousse à contourner la porte.",
+      },
+      {
+        kind: "changement",
+        text: "**Deux parcours demandent régulièrement une reprise sous charge**, en Firefox seulement, et c’est maintenant écrit&nbsp;: joués seuls ils passent trois fois sur trois en soixante secondes, là où l’expiration est à deux minutes. Ce n’est pas le jeu, c’est ce que trois travailleurs et deux moteurs se disputent.",
+      },
+    ],
+  },
+  {
+    version: "0.79.1",
+    date: "2026-11-10",
+    heure: "23:05",
+    pousseur: "Pierre",
+    title: "L’export lit une sauvegarde",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**L’export des questions lit maintenant une sauvegarde Hyphe&nbsp;:** `npm run questions:export -- --sauvegarde <dossier>`. C’est le seul chemin qui marche **sans secret** — l’adresse de la base de contenu est marquée «&nbsp;Sensitive&nbsp;» chez Vercel, donc elle ne se relit plus, par personne. Une sauvegarde quotidienne de Hyphe est un dossier de JSON, un par table&nbsp;; 4042 questions en sont sorties.",
+      },
+      {
+        kind: "correctif",
+        text: "**Les colonnes gardées en texte JSON sont relues.** Une sauvegarde recopie la colonne telle quelle&nbsp;: les choix y sont une chaîne, là où une base vivante rend déjà un tableau. Sans ça, une cellule du CSV affichait `[\"Storyboard\",\"Moodboard\"]`.",
+      },
+    ],
+  },
+  {
+    version: "0.79.0",
+    date: "2026-11-10",
+    heure: "22:00",
+    pousseur: "Pierre",
+    title: "Le signalement se voit",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Signaler une question le dit enfin.** Le drapeau ne changeait que de couleur&nbsp;; une annonce passe maintenant en haut de l’écran — «&nbsp;Question signalée — tu diras pourquoi à la fin de la partie&nbsp;» — et s’efface au bout de deux secondes et demie. Elle ne paraît que si le serveur a pris le signalement&nbsp;: un refus n’annonce rien.",
+      },
+      {
+        kind: "changement",
+        text: "**Au récapitulatif, les signalements s’ouvrent dans une fenêtre**, et non plus dans une carte au bas de l’écran. Elle s’ouvre d’elle-même, une fois, dès qu’il y a quelque chose à expliquer&nbsp;; «&nbsp;Plus tard&nbsp;» la referme, et le bouton «&nbsp;Tes signalements&nbsp;» la rouvre. Dans le flux, elle passait sous le pli et se manquait.",
+      },
+      {
+        kind: "correctif",
+        text: "**L’annonce ne renvoie plus à un écran qu’on a sous les yeux&nbsp;:** signaler depuis le récapitulatif dit «&nbsp;dis pourquoi dans la fenêtre des signalements&nbsp;», et non «&nbsp;à la fin de la partie&nbsp;».",
+      },
+    ],
+  },
+  {
+    version: "0.78.1",
+    date: "2026-11-10",
+    heure: "21:35",
+    pousseur: "Pierre",
+    title: "Les questions s’exportent",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Tout le corpus sort en deux fichiers&nbsp;:** `npm run questions:export` écrit un CSV, qui s’ouvre dans un tableur et se relit à l’œil, et un JSON, qui garde les listes et les notes telles que la base les porte. Énoncé, choix, réponse, notes par choix, explication, astuce, variantes, niveau, vérification&nbsp;: tout y est. Avant, «&nbsp;partage-moi les questions&nbsp;» demandait une console et du SQL.",
+      },
+      {
+        kind: "ajout",
+        text: "**L’export dit quelle base il lit** — LOCALE ou DISTANTE — avant d’écrire quoi que ce soit, et compte les questions sorties. La base de démarrage rapide en porte deux douzaines, le corpus de Hyphe des milliers&nbsp;: les deux fichiers se ressemblent, et seul ce compte les distingue avant l’envoi.",
+      },
+    ],
+  },
+  {
     version: "0.78.0",
     date: "2026-11-10",
-    heure: "18:54",
+    heure: "13:40",
     pousseur: "Tony",
     title: "Des emotes en Battle Royale",
     entries: [
@@ -163,25 +235,20 @@ export const CHANGELOG: Release[] = [
         text: "**Deux colonnes de plus dans la base de jeu**, `emote` et `emote_at_ms` sur `partie_joueur` (migration 0020)&nbsp;: à appliquer sur la production avant de déployer. Une emote n’est jamais effacée&nbsp;: passé 2,6&nbsp;s, la lecture l’ignore, sans écriture sur le sondage de chaque seconde.",
       },
       {
-        kind: "changement",
-        text: "**Un écran de question plus silencieux, en multijoueur&nbsp;:** le compteur dit «&nbsp;2/5&nbsp;», sans le mot «&nbsp;Question&nbsp;» (que les lecteurs d’écran entendent encore), et le panneau de certitude n’affiche plus le mot d’encouragement. On y voit les tuiles, et, si le chrono est passé, la perte de points. Le silence, c’est le jeu qui prime sur la phrase. Les parcours suivent désormais la question par un attribut (`data-question`)&nbsp;: ils lisaient «&nbsp;Question n/5&nbsp;», et ne voyaient plus aucune partie avancer.",
+        kind: "correctif",
+        text: "**Le compteur de question retrouve son numéro**&nbsp;: «&nbsp;2/5&nbsp;», au lieu du seul «&nbsp;/5&nbsp;» resté depuis la 0.77.0, qui avait emporté le numéro avec le mot «&nbsp;Question&nbsp;». Le mot reste lu par les lecteurs d’écran. Les parcours suivent désormais la question par un attribut (`data-question`) et non plus par ce texte&nbsp;: ils avaient cru qu’aucune partie n’avançait, et refusé la poussée.",
       },
     ],
   },
   {
-    version: "0.76.2",
-    date: "2026-11-10",
-    heure: "21:35",
-    pousseur: "Pierre",
-    title: "Les questions s’exportent",
+    version: "0.77.0",
+    date: "2026-11-05",
+    pousseur: "Tony",
+    title: "Un écran de question plus silencieux",
     entries: [
       {
-        kind: "ajout",
-        text: "**Tout le corpus sort en deux fichiers&nbsp;:** `npm run questions:export` écrit un CSV, qui s’ouvre dans un tableur et se relit à l’œil, et un JSON, qui garde les listes et les notes telles que la base les porte. Énoncé, choix, réponse, notes par choix, explication, astuce, variantes, niveau, vérification&nbsp;: tout y est. Avant, «&nbsp;partage-moi les questions&nbsp;» demandait une console et du SQL.",
-      },
-      {
-        kind: "ajout",
-        text: "**L’export dit quelle base il lit** — LOCALE ou DISTANTE — avant d’écrire quoi que ce soit, et compte les questions sorties. La base de démarrage rapide en porte deux douzaines, le corpus de Hyphe des milliers&nbsp;: les deux fichiers se ressemblent, et seul ce compte les distingue avant l’envoi.",
+        kind: "changement",
+        text: "**Sur un écran de question en multijoueur, le texte en moins&nbsp;:** le compteur garde seulement «&nbsp;/5&nbsp;», et le panneau de certitude n'affiche plus le mot d'encouragement. On y voit les tuiles, et, si le chrono est passé, la perte de points. Le silence, c'est le jeu qui prime sur la phrase.",
       },
     ],
   },

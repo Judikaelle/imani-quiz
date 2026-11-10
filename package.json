@@ -1,6 +1,6 @@
 {
   "name": "tricky-quiz",
-  "version": "0.78.0",
+  "version": "0.79.2",
   "private": true,
   "engines": {
     "node": "24.x"
@@ -27,7 +27,7 @@
     "e2e": "playwright test",
     "e2e:porte": "PORTE=1 playwright test",
     "journal": "tsx scripts/journal-du-jour.ts",
-    "questions:export": "tsx --env-file=.env.local scripts/exporter-questions.ts"
+    "questions:export": "tsx --env-file-if-exists=.env.local scripts/exporter-questions.ts"
   },
   "dependencies": {
     "@libsql/client": "^0.17.4",
