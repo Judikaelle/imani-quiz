@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { cran, partieContreUnBot, seConnecter } from "./parcours";
+import { compteurDeQuestion, cran, partieContreUnBot, seConnecter } from "./parcours";
 
 /**
  * La navigation à la manette, jouée avec une fausse manette.
@@ -156,7 +156,7 @@ test("une partie se joue entièrement à la manette", async ({ page }) => {
   await presser(page, A);
 
   // La question a tourné : c'est la preuve que la manette a bien engagé.
-  await expect(page.getByText(/Question 2\/\d+/)).toBeVisible({ timeout: 45_000 });
+  await expect(compteurDeQuestion(page)).toHaveAttribute("data-question", "2", { timeout: 45_000 });
 });
 
 /**

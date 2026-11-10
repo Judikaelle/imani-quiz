@@ -627,6 +627,14 @@ export const partieJoueur = sqliteTable(
     dernierTourPerdu: integer("dernier_tour_perdu"),
     /** En millisecondes : l'ordre d'arrivée départage deux entrées dans la même seconde. */
     joinedAtMs: integer("joined_at_ms").notNull(),
+    /**
+     * L'emote qu'il joue en ce moment — l'emoji, tel quel. Vide s'il n'en joue
+     * aucune ; l'écran le montre, puis l'ignore. Effacé dès qu'elle a duré plus
+     * long que sa boucle, pour qu'une figure ne montre rien de trop ancien.
+     */
+    emote: text("emote"),
+    /** En millisecondes : quand l'emote a été jouée, pour en savoir la durée. */
+    emoteAtMs: integer("emote_at_ms"),
   },
   (t) => [uniqueIndex("partie_joueur_unique").on(t.partieId, t.username)],
 );

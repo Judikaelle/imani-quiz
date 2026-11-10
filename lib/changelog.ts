@@ -144,6 +144,42 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.78.0",
+    date: "2026-11-10",
+    pousseur: "Tony",
+    title: "Des emotes en Battle Royale",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Des emotes en Battle Royale.** Pendant une question, clique sur ta figure, ou appuie sur E&nbsp;: une bulle s’ouvre à côté d’elle, avec tes quatre dernières emotes, dix réactions (🎉 😂 🔥 😱 😎 🤔 👏 🙈 😭 GG) et des phrases, de «&nbsp;Je le savais&nbsp;!&nbsp;» à «&nbsp;Oups…&nbsp;». Les touches 1 à 0 envoient une réaction sans ouvrir la bulle, et les flèches s’y promènent.",
+      },
+      {
+        kind: "ajout",
+        text: "**Toute la salle la voit, et l’entend.** L’emote s’affiche dans une bulle de bande dessinée au-dessus de ta figure, ta figure joue le geste, et chaque emote a ses particules (confettis, «&nbsp;HA&nbsp;», flammes, larmes, étoiles…) et son propre son, synthétisé. Le son suit le réglage «&nbsp;Effets sonores&nbsp;»&nbsp;; celui des autres passe plus bas, pour qu’une salle de cinquante ne fasse pas un vacarme. Repris du Labo de la trappe du 14 octobre.",
+      },
+      {
+        kind: "changement",
+        text: "**Deux colonnes de plus dans la base de jeu**, `emote` et `emote_at_ms` sur `partie_joueur` (migration 0020)&nbsp;: à appliquer sur la production avant de déployer. Une emote n’est jamais effacée&nbsp;: passé 2,6&nbsp;s, la lecture l’ignore, sans écriture sur le sondage de chaque seconde.",
+      },
+      {
+        kind: "correctif",
+        text: "**Le compteur de question retrouve son numéro**&nbsp;: «&nbsp;2/5&nbsp;», au lieu du seul «&nbsp;/5&nbsp;» resté depuis la 0.77.0, qui avait emporté le numéro avec le mot «&nbsp;Question&nbsp;». Le mot reste lu par les lecteurs d’écran. Les parcours suivent désormais la question par un attribut (`data-question`) et non plus par ce texte&nbsp;: ils avaient cru qu’aucune partie n’avançait, et refusé la poussée.",
+      },
+    ],
+  },
+  {
+    version: "0.77.0",
+    date: "2026-11-05",
+    pousseur: "Tony",
+    title: "Un écran de question plus silencieux",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Sur un écran de question en multijoueur, le texte en moins&nbsp;:** le compteur garde seulement «&nbsp;/5&nbsp;», et le panneau de certitude n'affiche plus le mot d'encouragement. On y voit les tuiles, et, si le chrono est passé, la perte de points. Le silence, c'est le jeu qui prime sur la phrase.",
+      },
+    ],
+  },
+  {
     version: "0.76.2",
     date: "2026-11-10",
     pousseur: "Pierre",

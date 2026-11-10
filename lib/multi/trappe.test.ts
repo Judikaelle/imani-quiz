@@ -31,6 +31,7 @@ import {
   RETOMBEE_MS,
   simulerFoule,
   SONNEE_MS,
+  tempsDeLecture,
   sueurA,
   toiA,
   tuileA,
@@ -55,6 +56,7 @@ function sort(username: string, choix: string | null, vies = 2, extra: Partial<S
     spectateur: false,
     abandonne: false,
     trajet: choix === null ? [] : [{ choix, ms: 3_000 + username.length * 100, entree: "souris" }],
+    emote: null,
     ...extra,
   };
 }
@@ -965,5 +967,72 @@ describe("poseA — où est une figure à l'instant t", () => {
     assert.ok(proche(pose, plan.geometrie.maisons.moi));
     assert.equal(tuileA(f, plan.temps.fin), "pleine");
     assert.equal(tuileA(f, f.tSortie + 1), "vide");
+  });
+});
+
+/**
+ * LE DESSIN DANS LA BULLE (Tony, 21 octobre 2026). `demo-30` montre
+ * l'échiquier, le plus long des dessins à se révéler ; l'information la plus
+ * longue se lit en 7 s. C'est le pire cas : s'il tient, tout tient.
+ */
+describe("planDeTrappe — le mot de la fin dessiné", () => {
+  const sorts = [sort("a1", "Jupiter"), sort("b1", "Saturne"), sort("b2", "Saturne"), sort("moi", "Saturne")];
+  const LONGUE = "Le chaturanga, l'ancêtre des échecs, apparaît en Inde vers le sixième siècle, et la légende dit qu'un roi y perdit son royaume en grains de riz.";
+  const dessine = (mot: EntreeDeTrappe["mot"], extra: Partial<EntreeDeTrappe> = {}) =>
+    planDeTrappe(entree(sorts, { questionId: "demo-30", mot, ...extra })).temps.mot!;
+
+  it("une question sans dessin n'en a pas", () => {
+    assert.equal(planDeTrappe(entree(sorts)).temps.mot!.dessin, null);
+  });
+
+  it("une question écrite pour son dessin le retrouve par son énoncé, sans identifiant connu", () => {
+    const mot = planDeTrappe(entree(sorts, { questionId: "hyphe-inconnu", enonce: "Combien de pattes a une araignée ?" })).temps.mot!;
+    assert.equal(mot.dessin?.nom, "araignee");
+  });
+
+  it("l'information se lit seule, puis la bulle s'agrandit, puis le dessin se révèle", () => {
+    const mot = dessine({ info: LONGUE, astuce: "Un grain, puis deux, puis quatre." });
+    assert.ok(mot.dessin, "pas de dessin");
+    assert.equal(tempsDeLecture(LONGUE), 7_000);
+    assert.equal(mot.dessin.de, mot.de + tempsDeLecture(LONGUE), "le dessin vient pendant la lecture");
+    assert.ok(mot.dessin.trace > mot.dessin.de, "le dessin n'attend pas que la bulle s'ouvre");
+    assert.ok(mot.dessin.fin > mot.dessin.trace);
+  });
+
+  it("l'astuce vient sous le dessin, une fois qu'il se révèle, et a le temps d'être lue", () => {
+    const mot = dessine({ info: LONGUE, astuce: "Un grain, puis deux, puis quatre." });
+    assert.ok(mot.astuce !== null && mot.dessin);
+    const presquePose = mot.dessin.trace + (mot.dessin.fin - mot.dessin.trace) * 0.8;
+    assert.ok(mot.astuce >= presquePose && mot.astuce <= mot.dessin.fin, `l'astuce arrive à ${mot.astuce - mot.de} ms`);
+    assert.ok(mot.a - mot.astuce >= 3_000, `l'astuce n'a que ${mot.a - mot.astuce} ms`);
+  });
+
+  it("le mot dure ce que dure le plus long mot sans dessin, même quand il n'a qu'un message", () => {
+    for (const mot of [
+      { info: LONGUE, astuce: "Un grain, puis deux." },
+      { info: null, astuce: "Un grain, puis deux." },
+      { info: LONGUE, astuce: null },
+    ]) {
+      const t = dessine(mot);
+      assert.equal(t.a - t.de, INFO_MS + ASTUCE_MS);
+    }
+  });
+
+  it("une astuce seule est le premier message : c'est elle qui se lit avant le dessin", () => {
+    const mot = dessine({ info: null, astuce: "Un grain sur la première case, deux sur la deuxième." });
+    assert.equal(mot.astuce, mot.de);
+    assert.equal(mot.dessin!.de, mot.de + tempsDeLecture("Un grain sur la première case, deux sur la deuxième."));
+  });
+
+  it("la scène dessinée tient dans le temps que le serveur réserve", () => {
+    for (let tour = 0; tour < 8; tour++) {
+      const plan = planDeTrappe(entree(salle(), { tour, questionId: "demo-30", mot: { info: LONGUE, astuce: "Un grain, puis deux." } }));
+      assert.ok(plan.temps.mot?.dessin, `tour ${tour} : pas de dessin`);
+      const budget = dureeDeRevelation(tour);
+      assert.ok(plan.temps.fin <= budget, `tour ${tour} : la scène dure ${plan.temps.fin} ms pour ${budget}`);
+      for (const f of plan.figures) {
+        if (f.tRetour !== null) assert.ok(f.tRetour + 700 <= budget, `tour ${tour} : ${f.username} rentre trop tard`);
+      }
+    }
   });
 });

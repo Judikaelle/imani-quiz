@@ -2863,6 +2863,169 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   text-wrap: pretty;
 }
 
+/* LE DESSIN DANS LA BULLE (Tony, 21 et 27 octobre 2026). La bulle a sa largeur
+   dès le premier message — elle ne saute pas quand le dessin arrive —, puis
+   s'agrandit vers le haut, sa pointe restant sur l'orateur : le dessin se
+   révèle dedans et s'anime, et l'astuce vient dessous, en étiquette. */
+.trappe-mot__bulle[data-dessin] {
+  width: min(92%, 34rem);
+}
+.trappe-mot__dessin {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 450ms var(--royale-doux);
+}
+.trappe-mot__dessin > div {
+  overflow: hidden;
+}
+.trappe-mot__bulle[data-etendue] .trappe-mot__dessin {
+  grid-template-rows: 1fr;
+}
+.trappe-mot__dessin canvas {
+  display: block;
+  width: min(100%, 24rem);
+  aspect-ratio: 3 / 2;
+  margin: 0.4em auto 0;
+}
+/* L'ASTUCE CHUCHOTÉE (Tony, 28 octobre 2026) : l'orateur la glisse dans une
+   petite bulle au pointillé, à côté de lui, reliée par trois points, avec son
+   « psst… » — un secret, et le pointillé des dessins. La trappe la place
+   (\`peintreDe\`) du côté où il y a de la place, juste sous la grande bulle. */
+.trappe-mot__chuchote {
+  position: absolute;
+  z-index: 7;
+  left: 0;
+  top: 0;
+  display: grid;
+  gap: 0.15em;
+  width: max-content;
+  max-width: min(40%, 19rem);
+  padding: 0.55em 0.85em 0.65em;
+  background: #ffffff;
+  color: var(--candy-ink);
+  border: 3px dotted var(--candy-ink);
+  border-radius: 16px;
+  font-size: clamp(0.85rem, 1.3vw, 1rem);
+  line-height: 1.3;
+  rotate: -2.5deg;
+  visibility: hidden;
+}
+.trappe-mot__chuchote[data-cote="droite"] {
+  rotate: 2.5deg;
+}
+.trappe-mot__chuchote[data-visible] {
+  visibility: visible;
+  animation: trappe-chuchote 420ms var(--royale-ressort) both;
+}
+@keyframes trappe-chuchote {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+.trappe-mot__psst {
+  position: absolute;
+  top: -1.1em;
+  right: 0.7em;
+  font-family: "Firefox Emoji", var(--font-display), system-ui, sans-serif;
+  font-size: 1.35em;
+  line-height: 1;
+  color: var(--candy-gold, #ffc63d);
+  text-shadow: 0 2px 0 var(--candy-ink);
+  rotate: 6deg;
+}
+.trappe-mot__chuchote[data-cote="droite"] .trappe-mot__psst {
+  right: auto;
+  left: 0.7em;
+  rotate: -6deg;
+}
+/* Les trois points, de la tête de l'orateur à la bulle : une pensée glissée. */
+.trappe-mot__points {
+  position: absolute;
+  z-index: 7;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 18px;
+  visibility: hidden;
+}
+.trappe-mot__points[data-visible] {
+  visibility: visible;
+}
+.trappe-mot__points[data-sans-orateur] {
+  display: none;
+}
+.trappe-mot__points i {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--candy-ink);
+}
+.trappe-mot__points[data-visible] i {
+  animation: trappe-point 300ms var(--royale-ressort) both;
+}
+.trappe-mot__points i:nth-child(1) {
+  width: 6px;
+  height: 6px;
+  right: 0;
+  bottom: 0;
+}
+.trappe-mot__points i:nth-child(2) {
+  width: 8px;
+  height: 8px;
+  right: 9px;
+  bottom: 4px;
+  animation-delay: 80ms;
+}
+.trappe-mot__points i:nth-child(3) {
+  width: 11px;
+  height: 11px;
+  right: 18px;
+  bottom: 9px;
+  animation-delay: 160ms;
+}
+/* Côté droit : les points partent de l'autre sens. */
+.trappe-mot__points[data-cote="droite"] {
+  scale: -1 1;
+}
+@keyframes trappe-point {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+}
+/* L'orateur se tourne vers ce qu'il chuchote. */
+.trappe-boule[data-chuchote="gauche"] .trappe-boule__figure {
+  rotate: -8deg;
+}
+.trappe-boule[data-chuchote="droite"] .trappe-boule__figure {
+  rotate: 8deg;
+}
+.trappe-mot__cle {
+  font-family: "Firefox Emoji", var(--font-display), system-ui, sans-serif;
+  font-size: 1.7em;
+  line-height: 1;
+  color: var(--candy-ink);
+}
+.trappe-mot__cle em {
+  font-style: normal;
+  color: #ff5fa8;
+}
+/* L'orateur parle SOUS les cases quand la bulle doit grandir : au milieu
+   d'elles, la bulle agrandie sortait de l'écran par le haut. */
+.trappe-tribune[data-sous] {
+  top: calc(100% + 4.5rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  .trappe-mot__dessin {
+    transition: none;
+  }
+  .trappe-mot__chuchote[data-visible],
+  .trappe-mot__points[data-visible] i {
+    animation: none;
+  }
+}
+
 /* Le crochet d'une astuce — ses capitales —, en gras de couleur
    (components/quiz/astuce-en-valeur.tsx). */
 .astuce-fort {
@@ -3627,6 +3790,381 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 @keyframes figure-helice {
   50% {
     transform: scaleX(-1);
+  }
+}
+/*
+ * Les emotes : la figure joue une boucle en plus de son idle, tant que
+ * l'emoji est vive (`.figure[data-emote]`). Chaque boucle est courte et
+ * distincte — sauter, rire en rebondissant, monter, descendre — et reprise sur
+ * elle-même. L'emote pose sa propre animation sur `figure-bouge`, qui couvre
+ * l'idle tant qu'elle dure.
+ */
+.figure[data-emote] .figure-svg--vivante .figure-bouge {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation-name: var(--emote-boucle, emote-salue);
+  /* L'idle décale sa boucle (--vie-decalage) ; un geste, lui, part tout de suite. */
+  animation-delay: 0s;
+  animation-duration: 0.9s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+@keyframes emote-salue {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  20% {
+    transform: translateY(-6px) rotate(-3deg);
+  }
+  40% {
+    transform: translateY(0) rotate(0);
+  }
+  60% {
+    transform: translateY(-6px) rotate(3deg);
+  }
+  80% {
+    transform: translateY(0) rotate(0);
+  }
+}
+@keyframes emote-rit {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    transform: translateY(-3px) scale(1.04, 0.96);
+  }
+  50% {
+    transform: translateY(0) scale(0.97, 1.03);
+  }
+  75% {
+    transform: translateY(-3px) scale(1.04, 0.96);
+  }
+}
+@keyframes emote-fete {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    transform: translateY(-5px) scale(1.05, 0.95);
+  }
+  50% {
+    transform: translateY(0) scale(1);
+  }
+  75% {
+    transform: translateY(-5px) scale(1.05, 0.95);
+  }
+}
+@keyframes emote-haut {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-8px);
+  }
+  60% {
+    transform: translateY(0);
+  }
+}
+@keyframes emote-bas {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(6px);
+  }
+  60% {
+    transform: translateY(0);
+  }
+}
+@keyframes emote-pense {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(-4deg) translateY(-2px);
+  }
+}
+@keyframes emote-panique {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  15%,
+  55% {
+    transform: translateX(-3px) rotate(-4deg);
+  }
+  35%,
+  75% {
+    transform: translateX(3px) rotate(4deg);
+  }
+}
+@keyframes emote-frime {
+  0%,
+  100% {
+    transform: rotate(0) scale(1);
+  }
+  40% {
+    transform: rotate(-6deg) scale(1.06);
+  }
+  70% {
+    transform: rotate(-6deg) scale(1.06) translateY(-2px);
+  }
+}
+
+/*
+ * La bulle d'une emote, au-dessus de la tête (Labo de la trappe, 14 octobre
+ * 2026) : une bulle de bande dessinée nette — blanche, cernée d'encre comme
+ * celles de l'orateur, une ombre pleine dessous, une pointe vers la figure.
+ * Tony a écarté la forme « organique » dessinée en SVG (10 novembre) : une
+ * bulle simple et soignée.
+ *
+ * Elle ne descend jamais sous une taille lisible : les figures de la bande et
+ * des petits paliers font 2 rem, et 30 % de ça n'était plus que des miettes.
+ * La pointe est faite de deux triangles superposés — l'encre dessous, le blanc
+ * dessus, décalé de l'épaisseur du trait — pour être cernée comme la bulle.
+ */
+.emote-bulle {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.5em);
+  z-index: 5;
+  pointer-events: none;
+  translate: -50% 0;
+  transform-origin: 50% 130%;
+  color: var(--candy-ink);
+  background: #ffffff;
+  border: 2.5px solid var(--candy-ink);
+  border-radius: 0.8em;
+  box-shadow: 0 4px 0 rgb(0 0 0 / 0.3);
+  font-family: "Firefox Emoji", var(--font-display), system-ui, sans-serif;
+  font-size: max(0.3em, 15px);
+  line-height: 1.15;
+  padding: 0.35em 0.75em 0.4em;
+  white-space: nowrap;
+  animation: emote-bulle 2.6s ease-out both;
+}
+.emote-bulle[data-seul] {
+  font-size: max(0.48em, 24px);
+  line-height: 1;
+  /* Un emoji de Firefox dépasse un peu de sa ligne par le haut : plus d'air dessus. */
+  padding: 0.24em 0.3em 0.2em;
+  border-radius: 0.55em;
+}
+.emote-bulle::before,
+.emote-bulle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  border-style: solid;
+  border-color: transparent;
+  border-bottom-width: 0;
+}
+.emote-bulle::before {
+  top: 100%;
+  border-width: 11px 9px 0;
+  border-top-color: var(--candy-ink);
+}
+.emote-bulle::after {
+  top: calc(100% - 1px);
+  border-width: 8px 6.5px 0;
+  border-top-color: #ffffff;
+}
+@keyframes emote-bulle {
+  0% {
+    opacity: 0;
+    scale: 0.3;
+  }
+  9% {
+    opacity: 1;
+    scale: 1.1;
+  }
+  16% {
+    scale: 0.97;
+  }
+  22% {
+    scale: 1;
+  }
+  82% {
+    opacity: 1;
+    translate: -50% -0.15em;
+  }
+  100% {
+    opacity: 0;
+    translate: -50% -0.6em;
+  }
+}
+
+/* Le menu des emotes, accroché à ma figure (menu-emotes.tsx) : une carte
+   cernée d'or, sa pointe tournée vers moi. Les boutons ne grandissent ni ne
+   tournent au survol : un emoji couleur redessiné à une échelle fractionnaire
+   laissait une petite barre au bord de son dessin (Tony, 10 novembre). */
+.menu-emotes {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 13px 14px;
+  background: var(--card);
+  border: 3px solid var(--candy-gold);
+  border-radius: 22px;
+  box-shadow: 0 10px 0 rgb(0 0 0 / 0.35);
+  color: var(--foreground);
+  animation: menu-emotes-pop 300ms var(--royale-ressort) both;
+}
+.menu-emotes:focus {
+  outline: none;
+}
+.menu-emotes::before,
+.menu-emotes::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  border-style: solid;
+  border-color: transparent;
+}
+.menu-emotes[data-cote="droite"] {
+  transform-origin: 0 30px;
+}
+.menu-emotes[data-cote="droite"]::before {
+  right: 100%;
+  border-width: 11px 13px 11px 0;
+  border-right-color: var(--candy-gold);
+}
+.menu-emotes[data-cote="droite"]::after {
+  right: calc(100% - 4px);
+  top: 25px;
+  border-width: 8px 9.5px 8px 0;
+  border-right-color: var(--card);
+}
+.menu-emotes[data-cote="gauche"] {
+  transform-origin: 100% 30px;
+}
+.menu-emotes[data-cote="gauche"]::before {
+  left: 100%;
+  border-width: 11px 0 11px 13px;
+  border-left-color: var(--candy-gold);
+}
+.menu-emotes[data-cote="gauche"]::after {
+  left: calc(100% - 4px);
+  top: 25px;
+  border-width: 8px 0 8px 9.5px;
+  border-left-color: var(--card);
+}
+@keyframes menu-emotes-pop {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
+.menu-emotes__titre {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.menu-emotes__titre kbd {
+  font-size: 10px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.menu-emotes button {
+  position: relative;
+  color: var(--foreground);
+  background: var(--background);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  cursor: pointer;
+  transition:
+    translate 0.12s,
+    border-color 0.12s,
+    background-color 0.12s;
+}
+.menu-emotes button:hover,
+.menu-emotes button:focus-visible {
+  border-color: var(--candy-gold);
+  background: color-mix(in srgb, var(--candy-gold) 18%, var(--background));
+  outline: none;
+  translate: 0 -2px;
+}
+.menu-emotes button:active {
+  translate: 0 1px;
+}
+.menu-emotes__recentes {
+  display: flex;
+  gap: 6px;
+}
+.menu-emotes__recentes button {
+  font-size: 20px;
+  padding: 4px 9px;
+}
+.menu-emotes__reactions {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.menu-emotes__reactions button {
+  aspect-ratio: 1;
+  font-size: 26px;
+  line-height: 1;
+  padding: 0;
+}
+.menu-emotes button[data-emote="GG"] {
+  font-family: "Firefox Emoji", var(--font-display), system-ui, sans-serif;
+  font-size: 20px;
+  color: var(--candy-gold);
+}
+.menu-emotes__reactions kbd {
+  position: absolute;
+  right: 3px;
+  bottom: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted-foreground);
+}
+.menu-emotes__phrases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.menu-emotes__phrases button {
+  font-size: 14px;
+  font-weight: 800;
+  padding: 6px 11px;
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figure[data-emote] .figure-bouge,
+  .figure[data-emote] .figure-svg--vivante .figure-bouge {
+    animation: none;
+  }
+  /* La bulle reste, immobile : sans elle, le geste ne se verrait plus du tout. */
+  .emote-bulle {
+    animation: emote-bulle-calme 2.6s linear both;
+  }
+  .menu-emotes {
+    animation: none;
+  }
+  @keyframes emote-bulle-calme {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    10%,
+    85% {
+      opacity: 1;
+    }
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -377,8 +377,15 @@ export function TourDeQuestion({
         <>
           <div className="ui-arrivee mb-4 flex items-center justify-between gap-4 text-sm text-muted-foreground">
             <span className="flex items-center gap-2.5">
-              <span>
-                Question {currentIndex + 1}
+              {/* « 2/5 », sans le mot « Question » (0.77.0, Tony). Le numéro
+                  était parti avec le mot : il ne restait que « /5 », et les
+                  parcours, qui lisaient « Question n/5 », ne voyaient plus la
+                  partie avancer. Ils lisent désormais `data-question` : le
+                  texte peut changer sans les casser. Le lecteur d'écran, lui,
+                  entend encore « Question » : le mot n'est caché qu'à l'œil. */}
+              <span data-question={currentIndex + 1}>
+                <span className="sr-only">Question </span>
+                {currentIndex + 1}
                 {totalQuestions !== undefined && <>/{totalQuestions}</>}
               </span>
               {/* Le drapeau, un clic et rien à écrire : la raison se donne à la
@@ -554,26 +561,18 @@ export function TourDeQuestion({
               laissait jusqu'à une seconde de vide entre le clic sur une
               proposition et l'apparition de la certitude — un temps mort
               pile au moment où le jeu demande d'agir vite. */}
-          {!sansCertitude && (myPick !== null || myAnswered) && (
-            <div className="ui-arrivee candy-panel mb-4 p-4">
-              <p className="mb-1 text-sm font-medium">
-                {engage ? "Certitude enregistrée." : timeUp ? "Le temps imparti est passé." : "Tu peux encore changer d'avis."}
-              </p>
-              {/* Le chrono ne s'arrête pas à la réponse : il court jusqu'à
+           {!sansCertitude && (myPick !== null || myAnswered) && (
+             <div className="ui-arrivee candy-panel mb-4 p-4">
+               {/* Le chrono ne s'arrête pas à la réponse : il court jusqu'à
                   l'engagement, et ce qui dépasse se paie. Le dire ici, et
                   chiffrer la perte pendant qu'elle court — une saignée
                   silencieuse ne se découvrirait qu'au projecteur, trop tard
                   pour en faire quoi que ce soit. */}
-              <p
-                className={`mb-3 text-xs ${!engage && timeUp ? "font-black" : "text-muted-foreground"}`}
-                style={!engage && timeUp ? { color: "var(--candy-lose)" } : undefined}
-              >
-                {engage
-                  ? attente
-                  : timeUp
-                    ? `Chaque seconde coûte maintenant : −${saigneeEnCours} pt${saigneeEnCours > 1 ? "s" : ""} pour l'instant.`
-                    : "Quelle confiance donnes-tu à ta réponse ? C’est ce choix qui la valide, et le chrono court jusque-là."}
-              </p>
+               {!engage && timeUp && (
+                 <p className="mb-3 text-xs font-black" style={{ color: "var(--candy-lose)" }}>
+                   {`Chaque seconde coûte maintenant : −${saigneeEnCours} pt${saigneeEnCours > 1 ? "s" : ""} pour l'instant.`}
+                 </p>
+               )}
               {/* Big targets: this is the one click that commits the answer
                   and moves the duel on, and it's made under the pressure of
                   the other player waiting. */}
