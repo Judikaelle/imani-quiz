@@ -3,6 +3,7 @@
 import { type CSSProperties, useId, useMemo } from "react";
 import { type Cadrage, svgDeFigure } from "@/lib/figure/dessin";
 import { decalageDeVie, decrireFigure, type Figure, figureDe } from "@/lib/figure/figure";
+import { emoteBoucle } from "@/lib/figure/emotes";
 
 /**
  * Une figure, à la taille de sa boîte : `className` la donne (`size-10`,
@@ -24,6 +25,7 @@ export function FigureSvg({
   ombre = false,
   decalage = 0,
   abimee = false,
+  emote,
 }: {
   figure: Figure;
   className?: string;
@@ -36,6 +38,8 @@ export function FigureSvg({
   decalage?: number;
   /** Les accessoires abîmés — une personne éliminée en royale (lib/figure/dessin.ts). */
   abimee?: boolean;
+  /** L'emote qu'elle joue en ce moment — l'emoji, tel quel. Vide, pas de boucle. */
+  emote?: string | null;
 }) {
   const id = useId();
   const svg = useMemo(
@@ -50,8 +54,22 @@ export function FigureSvg({
       }),
     [figure, id, cadrage, vivante, ombre, label, abimee],
   );
-  const style = decalage ? ({ "--vie-decalage": `-${decalage.toFixed(2)}s` } as CSSProperties) : undefined;
-  return <span className={`figure ${className}`} style={style} data-figure-svg="" dangerouslySetInnerHTML={{ __html: svg }} />;
+  // `boucle` est déjà le nom du @keyframes (« emote-salue ») : globals.css le
+  // lit dans --emote-boucle, sous `.figure[data-emote]`.
+  const boucle = emote ? emoteBoucle(emote) : "";
+  const style = {
+    ...(decalage ? { "--vie-decalage": `-${decalage.toFixed(2)}s` } : {}),
+    ...(boucle ? { "--emote-boucle": boucle } : {}),
+  } as CSSProperties;
+  return (
+    <span
+      className={`figure ${className}`}
+      style={style}
+      data-figure-svg=""
+      data-emote={boucle ? (emote ?? undefined) : undefined}
+      dangerouslySetInnerHTML={{ __html: svg }}
+    />
+  );
 }
 
 /**
@@ -66,6 +84,7 @@ export function FigureDuJoueur({
   label,
   vivante = false,
   abimee = false,
+  emote,
 }: {
   avatar: string | null | undefined;
   joueur: string;
@@ -79,6 +98,8 @@ export function FigureDuJoueur({
   vivante?: boolean;
   /** Les accessoires abîmés : une personne éliminée en royale. */
   abimee?: boolean;
+  /** L'emote qu'elle joue en ce moment — l'emoji, tel quel. */
+  emote?: string | null;
 }) {
   const figure = useMemo(() => figureDe(avatar, joueur), [avatar, joueur]);
   return (
@@ -90,6 +111,7 @@ export function FigureDuJoueur({
       vivante={vivante}
       decalage={vivante ? decalageDeVie(joueur) : 0}
       abimee={abimee}
+      emote={emote}
     />
   );
 }

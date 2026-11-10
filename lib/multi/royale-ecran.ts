@@ -206,6 +206,11 @@ export function tempsDeRoyale({
 export interface LigneDeGrilleRoyale {
   username: string;
   avatar: string | null;
+  /**
+   * L'emote qu'il joue en ce moment — l'emoji, tel quel. Vide s'il n'en joue
+   * aucune ; l'écran le montre, puis l'ignore.
+   */
+  emote: string | null;
   /** A fermé l'onglet : ni blessé ni éliminé, absent. */
   abandonne: boolean;
   /** À zéro vie, mais toujours à table : figure grise, toujours vivante. */
@@ -254,6 +259,7 @@ export function ligneDeGrilleRoyale(joueur: SortDeJoueur | JoueurVu): LigneDeGri
     return {
       username: joueur.username,
       avatar: joueur.avatar,
+      emote: joueur.emote ?? null,
       abandonne: joueur.abandonne,
       spectateur: joueur.spectateur,
       elimineIci: joueur.elimineIci,
@@ -264,6 +270,7 @@ export function ligneDeGrilleRoyale(joueur: SortDeJoueur | JoueurVu): LigneDeGri
   return {
     username: joueur.username,
     avatar: joueur.avatar,
+    emote: joueur.emote ?? null,
     abandonne: joueur.abandonne,
     spectateur: joueur.elimine,
     elimineIci: false,
