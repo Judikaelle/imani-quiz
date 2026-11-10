@@ -377,7 +377,15 @@ export function TourDeQuestion({
         <>
           <div className="ui-arrivee mb-4 flex items-center justify-between gap-4 text-sm text-muted-foreground">
             <span className="flex items-center gap-2.5">
-              <span>
+              {/* « 2/5 », sans le mot « Question » (0.77.0, Tony). Le numéro
+                  était parti avec le mot : il ne restait que « /5 », et les
+                  parcours, qui lisaient « Question n/5 », ne voyaient plus la
+                  partie avancer. Ils lisent désormais `data-question` : le
+                  texte peut changer sans les casser. Le lecteur d'écran, lui,
+                  entend encore « Question » : le mot n'est caché qu'à l'œil. */}
+              <span data-question={currentIndex + 1}>
+                <span className="sr-only">Question </span>
+                {currentIndex + 1}
                 {totalQuestions !== undefined && <>/{totalQuestions}</>}
               </span>
               {/* Le drapeau, un clic et rien à écrire : la raison se donne à la

@@ -191,10 +191,25 @@ export const finDePartie = (page: Page) => page.locator("[data-reveal-multi]");
  * l'autre sens, en prenant un compteur lent à lire pour un compteur disparu ;
  * `allTextContents` rend ce qui est là, ou rien, tout de suite.
  */
+/**
+ * Le compteur de la question en cours. On lit son attribut `data-question`, pas
+ * son texte : la 0.77.0 a retiré le mot « Question » de l'écran, et les
+ * parcours, qui cherchaient « Question n/5 », ont cru que plus aucune partie
+ * n'avançait — dix échecs d'un coup, sur un jeu qui marchait. Le texte est
+ * fait pour l'œil ; l'attribut, pour nous.
+ */
+export function compteurDeQuestion(page: Page): Locator {
+  return page.locator("[data-question]");
+}
+
+/** Le numéro de la question en cours, tel que le compteur le porte — null s'il n'est pas là. */
+async function numeroDeQuestion(compteur: Locator): Promise<string | null> {
+  return (await compteur.count()) > 0 ? compteur.first().getAttribute("data-question") : null;
+}
+
 async function aTourne(fin: Locator, compteur: Locator, avant: string | null): Promise<boolean> {
   if (await fin.isVisible()) return true;
-  const [texte] = await compteur.allTextContents();
-  return (texte ?? null) !== avant;
+  return (await numeroDeQuestion(compteur)) !== avant;
 }
 
 /**
@@ -208,8 +223,10 @@ async function aTourne(fin: Locator, compteur: Locator, avant: string | null): P
  * n'avait rien fait de mal.
  */
 export async function repondre(page: Page): Promise<void> {
-  const compteur = page.getByText(/Question \d+\/\d+/);
-  const avant = await compteur.textContent().catch(() => null);
+  const compteur = compteurDeQuestion(page);
+  // Attendu, comme l'était le texte : lu pendant le décompte, avant que le
+  // compteur n'existe, « rien » deviendrait « 1 » et passerait pour un tour.
+  const avant = await compteur.first().getAttribute("data-question").catch(() => null);
 
   const proposition = page.getByTestId("proposition").first();
   await expect(proposition).toBeEnabled({ timeout: 30_000 });
@@ -242,8 +259,10 @@ export async function repondre(page: Page): Promise<void> {
  * une erreur assénée n'est pas une erreur au hasard.
  */
 export async function repondreFaux(page: Page): Promise<void> {
-  const compteur = page.getByText(/Question \d+\/\d+/);
-  const avant = await compteur.textContent().catch(() => null);
+  const compteur = compteurDeQuestion(page);
+  // Attendu, comme l'était le texte : lu pendant le décompte, avant que le
+  // compteur n'existe, « rien » deviendrait « 1 » et passerait pour un tour.
+  const avant = await compteur.first().getAttribute("data-question").catch(() => null);
 
   const fausse = page.getByTestId("proposition").filter({ hasText: /^B[)\s]/ }).or(page.getByTestId("proposition").filter({ hasText: /^B$/ })).first();
   await expect(fausse).toBeEnabled({ timeout: 30_000 });
