@@ -26,7 +26,8 @@
     "e2e:serveur": "(test -n \"$PORTE\" || npm run build) && next start --port ${PORT:-3210}",
     "e2e": "playwright test",
     "e2e:porte": "PORTE=1 playwright test",
-    "journal": "tsx scripts/journal-du-jour.ts"
+    "journal": "tsx scripts/journal-du-jour.ts",
+    "questions:export": "tsx --env-file=.env.local scripts/exporter-questions.ts"
   },
   "dependencies": {
     "@libsql/client": "^0.17.4",

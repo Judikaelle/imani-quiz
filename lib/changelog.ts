@@ -146,6 +146,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.78.0",
     date: "2026-11-10",
+    heure: "18:54",
     pousseur: "Tony",
     title: "Des emotes en Battle Royale",
     entries: [
@@ -162,20 +163,25 @@ export const CHANGELOG: Release[] = [
         text: "**Deux colonnes de plus dans la base de jeu**, `emote` et `emote_at_ms` sur `partie_joueur` (migration 0020)&nbsp;: à appliquer sur la production avant de déployer. Une emote n’est jamais effacée&nbsp;: passé 2,6&nbsp;s, la lecture l’ignore, sans écriture sur le sondage de chaque seconde.",
       },
       {
-        kind: "correctif",
-        text: "**Le compteur de question retrouve son numéro**&nbsp;: «&nbsp;2/5&nbsp;», au lieu du seul «&nbsp;/5&nbsp;» resté depuis la 0.77.0, qui avait emporté le numéro avec le mot «&nbsp;Question&nbsp;». Le mot reste lu par les lecteurs d’écran. Les parcours suivent désormais la question par un attribut (`data-question`) et non plus par ce texte&nbsp;: ils avaient cru qu’aucune partie n’avançait, et refusé la poussée.",
+        kind: "changement",
+        text: "**Un écran de question plus silencieux, en multijoueur&nbsp;:** le compteur dit «&nbsp;2/5&nbsp;», sans le mot «&nbsp;Question&nbsp;» (que les lecteurs d’écran entendent encore), et le panneau de certitude n’affiche plus le mot d’encouragement. On y voit les tuiles, et, si le chrono est passé, la perte de points. Le silence, c’est le jeu qui prime sur la phrase. Les parcours suivent désormais la question par un attribut (`data-question`)&nbsp;: ils lisaient «&nbsp;Question n/5&nbsp;», et ne voyaient plus aucune partie avancer.",
       },
     ],
   },
   {
-    version: "0.77.0",
-    date: "2026-11-05",
-    pousseur: "Tony",
-    title: "Un écran de question plus silencieux",
+    version: "0.76.2",
+    date: "2026-11-10",
+    heure: "21:35",
+    pousseur: "Pierre",
+    title: "Les questions s’exportent",
     entries: [
       {
-        kind: "changement",
-        text: "**Sur un écran de question en multijoueur, le texte en moins&nbsp;:** le compteur garde seulement «&nbsp;/5&nbsp;», et le panneau de certitude n'affiche plus le mot d'encouragement. On y voit les tuiles, et, si le chrono est passé, la perte de points. Le silence, c'est le jeu qui prime sur la phrase.",
+        kind: "ajout",
+        text: "**Tout le corpus sort en deux fichiers&nbsp;:** `npm run questions:export` écrit un CSV, qui s’ouvre dans un tableur et se relit à l’œil, et un JSON, qui garde les listes et les notes telles que la base les porte. Énoncé, choix, réponse, notes par choix, explication, astuce, variantes, niveau, vérification&nbsp;: tout y est. Avant, «&nbsp;partage-moi les questions&nbsp;» demandait une console et du SQL.",
+      },
+      {
+        kind: "ajout",
+        text: "**L’export dit quelle base il lit** — LOCALE ou DISTANTE — avant d’écrire quoi que ce soit, et compte les questions sorties. La base de démarrage rapide en porte deux douzaines, le corpus de Hyphe des milliers&nbsp;: les deux fichiers se ressemblent, et seul ce compte les distingue avant l’envoi.",
       },
     ],
   },
