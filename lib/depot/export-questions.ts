@@ -142,3 +142,87 @@ export function nomDExport(date: Date, extension: string): string {
   const jour = date.toISOString().slice(0, 10);
   return `questions-${jour}.${extension}`;
 }
+
+/**
+ * Les tables d'une sauvegarde Hyphe dont l'export a besoin.
+ *
+ * Une ligne par table, telle que la sauvegarde l'écrit : les noms sont ceux
+ * des colonnes SQL, pas ceux du schéma Drizzle.
+ */
+export interface TablesDeSauvegarde {
+  quiz_question: Record<string, unknown>[];
+  document: Record<string, unknown>[];
+  entity_type: Record<string, unknown>[];
+  document_type: Record<string, unknown>[];
+}
+
+/**
+ * Relit une valeur que la base garde en texte JSON.
+ *
+ * La sauvegarde recopie les colonnes telles quelles : `choices` y est une
+ * CHAÎNE `'["a","b"]'`, là où le client Drizzle rend déjà un tableau. Les deux
+ * passent ici, parce que les deux arrivent — selon qu'on exporte depuis une
+ * sauvegarde ou depuis une base vivante.
+ */
+function peutEtreJson(v: unknown): unknown {
+  if (typeof v !== "string") return v ?? null;
+  try {
+    return JSON.parse(v);
+  } catch {
+    // Une chaîne qui n'est pas du JSON est une vraie chaîne : on la rend.
+    return v;
+  }
+}
+
+/**
+ * Le corpus d'une sauvegarde, prêt à écrire.
+ *
+ * C'EST LE SEUL CHEMIN QUI MARCHE SANS SECRET. La base de contenu appartient
+ * à Hyphe, et son adresse est marquée « Sensitive » chez Vercel : elle ne se
+ * relit plus, par personne. La sauvegarde quotidienne de Hyphe, elle, est un
+ * dossier de fichiers JSON sur le disque — un par table.
+ *
+ * Les thèmes se prennent sur la fiche, comme dans Debug › Corpus : une
+ * question n'en porte pas, sa fiche oui.
+ */
+export function depuisUneSauvegarde(tables: TablesDeSauvegarde): QuestionExportee[] {
+  const fiches = new Map(tables.document.map((d) => [d.id as string, (d.title as string) ?? ""]));
+  const slugs = new Map(tables.entity_type.map((t) => [t.id as string, t.slug as string]));
+  const themes = new Map<string, string[]>();
+  for (const dt of tables.document_type) {
+    const slug = slugs.get(dt.type_id as string);
+    if (!slug) continue;
+    const doc = dt.document_id as string;
+    themes.set(doc, [...(themes.get(doc) ?? []), slug]);
+  }
+
+  const questions = tables.quiz_question.map((q): QuestionExportee => {
+    const doc = q.document_id as string;
+    return {
+      id: q.id as string,
+      themes: (themes.get(doc) ?? []).join(",") || null,
+      fiche: fiches.get(doc) ?? "",
+      mode: (q.mode as string) ?? "",
+      difficulte: (q.difficulty as string | null) ?? null,
+      enonce: (q.question as string) ?? "",
+      choix: peutEtreJson(q.choices) as string[] | null,
+      reponse: (q.answer as string) ?? "",
+      reponsesAcceptees: peutEtreJson(q.accepted_answers) as string[] | null,
+      notesParChoix: peutEtreJson(q.choice_notes) as Record<string, string> | null,
+      explication: (q.explanation as string | null) ?? null,
+      astuce: (q.mnemonic as string | null) ?? null,
+      variantes: peutEtreJson(q.variantes) as string[] | null,
+      verification: (q.fact_check as string) ?? "",
+      noteDeVerification: (q.fact_check_note as string | null) ?? null,
+      image: (q.image as string | null) ?? null,
+      // La sauvegarde garde l'instant en secondes, comme SQLite.
+      creeeLe: q.created_at ? new Date(Number(q.created_at) * 1000).toISOString().slice(0, 10) : null,
+    };
+  });
+
+  // Par fiche puis par énoncé : on relit un export en cherchant un sujet, pas
+  // un identifiant. `localeCompare` en français range les accents à leur place.
+  return questions.sort(
+    (a, b) => a.fiche.localeCompare(b.fiche, "fr") || a.enonce.localeCompare(b.enonce, "fr"),
+  );
+}
