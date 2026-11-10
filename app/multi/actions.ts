@@ -13,6 +13,7 @@ import {
   reglerLesBots,
   type ReglagesDePartie,
   retirerBot,
+  emettreEmoteMulti,
 } from "@/lib/multi/salle";
 import { type Changement, changerDeFormat, type FormatDuSalon } from "@/lib/multi/format-du-salon";
 import { rejoindreAuCode, type Rejoint } from "@/lib/multi/rejoindre";
@@ -46,6 +47,11 @@ export async function rejoindrePartieAction(code: string): Promise<Rejoint> {
 
 export async function choisirAvatarMultiAction(partieId: string, avatarId: string) {
   await choisirAvatarMulti(partieId, await requireUsername(), avatarId);
+}
+
+/** L'emote que ce joueur joue en ce moment — diffusée à tous, polie chaque seconde. */
+export async function emettreEmoteAction(partieId: string, emote: string) {
+  await emettreEmoteMulti(partieId, await requireUsername(), emote);
 }
 
 export async function lancerPartieAction(partieId: string) {

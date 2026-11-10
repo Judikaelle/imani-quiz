@@ -1,0 +1,1070 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Les Petites Figures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;600;800&family=Modak&display=swap">
+<style>
+/* Une galerie : une barre de réglage collante, puis dix cartes, chacune avec sa scène vivante. Un seul thème, celui du jeu : « bonbon nuit ». */
+:root {
+  color-scheme: dark;
+  --fond: #1a0e2e;
+  --carte: #291645;
+  --creux: #140a24;
+  --bord: #3d2560;
+  --encre: #ffeaf6;
+  --doux: #b795d8;
+  --p2: #ff5fa8;
+  --or: #ffc63d;
+  --ink: #2b0f52;
+  --display: "Modak", "Geist", system-ui, sans-serif;
+  --texte: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--fond); color: var(--encre);
+  font-family: var(--texte); font-size: 15px; line-height: 1.55;
+  padding-inline: 16px; padding-block: 36px 64px;
+}
+.page { max-width: 1180px; margin: 0 auto; display: grid; gap: 24px; }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--p2); outline-offset: 3px; border-radius: 6px; }
+
+header { display: grid; gap: 14px; }
+.surtitre { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--doux); }
+h1 {
+  font-family: var(--display); font-weight: 400; margin: 0;
+  font-size: clamp(50px, 10vw, 108px); line-height: .82; color: var(--p2);
+  text-shadow: 4px 5px 0 var(--ink); text-wrap: balance;
+}
+h1 span { color: var(--or); }
+.chapeau { max-width: 70ch; font-size: 17px; margin: 0; }
+.chapeau em { font-style: normal; color: var(--or); }
+
+.barre {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+  padding: 10px 14px; border-radius: 16px; background: rgba(26, 14, 46, .92);
+  border: 1px solid var(--bord); backdrop-filter: blur(6px);
+}
+.barre .lib { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--doux); }
+.bascule { display: inline-flex; flex-wrap: wrap; border: 2px solid var(--bord); border-radius: 22px; padding: 2px; gap: 2px; }
+.bascule button, .bouton {
+  border: 0; background: transparent; color: var(--encre); border-radius: 99px;
+  padding: 4px 12px; font-weight: 600; font-size: 14px; cursor: pointer;
+}
+.bascule button[aria-pressed="true"] { background: var(--encre); color: var(--ink); }
+.bouton { border: 2px solid var(--bord); padding: 4px 14px; }
+.bouton[aria-pressed="true"] { background: var(--or); border-color: var(--or); color: var(--ink); }
+.pousse { flex: 1; }
+.chrono { font-family: var(--mono); font-size: 12px; color: var(--doux); font-variant-numeric: tabular-nums; }
+
+.galerie { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.carte {
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 22px; padding: 12px;
+  display: flex; flex-direction: column; gap: 12px; min-width: 0;
+}
+.carte canvas {
+  display: block; width: 100%; aspect-ratio: 16 / 10; max-width: 100%;
+  border-radius: 14px; background: var(--creux); border: 1px solid var(--bord);
+}
+.corps { padding: 0 8px 8px; display: grid; gap: 8px; }
+.tete { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.tete h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(28px, 3.4vw, 38px); line-height: .9; text-wrap: balance; }
+.marque { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--or); }
+.pitch { margin: 0; max-width: 62ch; }
+dl { margin: 0; display: grid; gap: 6px; font-size: 14px; }
+dl div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 10px; }
+dt { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--or); padding-top: 2px; }
+dd { margin: 0; color: var(--doux); }
+
+.bloc { display: grid; gap: 16px; }
+.bloc-tete { display: grid; gap: 6px; }
+.bloc-tete h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(32px, 5vw, 52px); line-height: .9; color: var(--or); }
+.bloc-tete p { margin: 0; max-width: 70ch; color: var(--doux); }
+.galerie-yeux { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+.carte-yeux {
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 18px; padding: 10px;
+  display: grid; gap: 8px; align-content: start; min-width: 0;
+}
+.carte-yeux canvas { display: block; width: 100%; aspect-ratio: 4 / 3; max-width: 100%; border-radius: 12px; background: var(--creux); border: 1px solid var(--bord); }
+.carte-yeux h3 { margin: 0 4px; font-family: var(--display); font-weight: 400; font-size: 24px; line-height: .95; }
+.carte-yeux p { margin: 0 4px 4px; font-size: 13.5px; color: var(--doux); }
+.barre select {
+  background: var(--creux); color: var(--encre); border: 2px solid var(--bord); border-radius: 12px;
+  padding: 4px 8px; font: inherit; font-weight: 600; font-size: 14px;
+}
+.choix {
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 22px; padding: 22px;
+  display: grid; gap: 12px;
+}
+.choix h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(28px, 4.4vw, 40px); line-height: .9; color: var(--or); }
+.choix p { margin: 0; max-width: 72ch; color: var(--doux); }
+.choix strong { color: var(--encre); }
+footer { font-size: 12.5px; color: var(--doux); font-family: var(--mono); }
+
+@media (max-width: 820px) {
+  .galerie { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+</style>
+
+<div class="page">
+  <header>
+    <div class="surtitre">Tricky Quiz · Battle Royale · propositions de figures</div>
+    <h1>Les petites <span>figures</span></h1>
+    <p class="chapeau">De quoi composer une galerie d'avatars, où chaque joueur choisit le sien : <em>douze paires d'yeux et dix styles de figures</em>, qui se combinent. Chaque carte joue la même petite scène, en même temps : attendre, resquiller dans la bonne case et se faire repousser, puis tomber par la trappe ou fêter la bonne réponse.</p>
+  </header>
+
+  <div class="barre" role="group" aria-label="Réglages de la galerie">
+    <span class="lib">Taille de la salle</span>
+    <div class="bascule" role="group" aria-label="Taille de la salle">
+      <button type="button" id="m-gros" data-mode="gros" aria-pressed="false">Gros plan</button>
+      <button type="button" id="m-neuf" data-mode="neuf" aria-pressed="true">Neuf</button>
+      <button type="button" id="m-foule" data-mode="foule" aria-pressed="false">Cinquante</button>
+    </div>
+    <label class="lib" for="r-yeux">Yeux des figures</label>
+    <select id="r-yeux"></select>
+    <button type="button" class="bouton" id="ralenti" aria-pressed="false">Ralenti ×½</button>
+    <span class="pousse"></span>
+    <span class="chrono" id="chrono">attendre</span>
+  </div>
+
+  <section class="bloc" aria-labelledby="yeux-titre">
+    <div class="bloc-tete">
+      <h2 id="yeux-titre">Douze paires d'yeux</h2>
+      <p>Chaque paire passe par les mêmes états : regarder à gauche puis à droite, cligner, avoir peur quand la trappe tremble, se réjouir, tomber. Le menu « Yeux des figures », dans la barre du haut, les pose aussi sur les figures plus bas.</p>
+    </div>
+    <div class="galerie-yeux" id="galerie-yeux"></div>
+  </section>
+
+  <section class="bloc" aria-labelledby="figures-titre">
+    <div class="bloc-tete">
+      <h2 id="figures-titre">Dix figures</h2>
+      <p>Le réglage « Taille de la salle » montre chacune en gros plan, à neuf, puis à cinquante. Les gommettes et les invaders gardent leurs propres yeux.</p>
+    </div>
+    <main class="galerie" id="galerie"></main>
+  </section>
+
+  <section class="choix" aria-labelledby="choix-titre">
+    <h2 id="choix-titre">Vers la galerie</h2>
+    <p><strong>Une galerie à trois tiroirs</strong> : un style de figure, une paire d'yeux, une couleur, plus un accessoire pour les styles qui en portent. Pour que la foule reste lisible à cinquante, tous les styles gardent la même taille et un contour clair. Pour les yeux, les points, les yeux tarte et les paupières lourdes ont le plus de caractère pour le moins de pixels. Les manga et le cyclope sont superbes en gros plan, mais se perdent dans la foule.</p>
+    <p><strong>Mon style préféré : les têtes à chapeau, dessinées au pointillé.</strong> Le chapeau règle le problème des cinquante : on reconnaît quelqu'un à sa couronne ou à sa moustache bien avant sa couleur. Il se choisirait dans le salon, comme l'avatar aujourd'hui. Et le pointillé en fait ta signature : tes vrais dessins d'accessoires, scannés en masques et teintés par la couleur du joueur.</p>
+    <p><strong>Si la lisibilité passe avant tout :</strong> les invaders. Cinquante joueurs, cinquante silhouettes tirées du pseudo, sans rien à dessiner. <strong>Pour le plaisir des yeux :</strong> les bulles, qui éclatent si joliment qu'on en oublierait d'être éliminé.</p>
+    <p>Dis-moi ce que tu gardes, et je fais une première maquette de l'écran de choix de la galerie, puis je branche le résultat dans la scène du Fantôme à la trappe.</p>
+  </section>
+
+  <footer>Salles inventées, couleurs et accessoires tirés d'une graine. Toutes les scènes tournent sur la même horloge, pour comparer à l'instant près.</footer>
+</div>
+
+<script>
+(() => {
+  const TAU = Math.PI * 2;
+  const PALETTE = ["#1fb8de", "#ffc63d", "#a46bff", "#ff9a3d", "#e8dcff", "#6d8bff", "#f7a1ff", "#2ee6c8", "#ff8f6b", "#9be15d", "#ff5fa8"];
+  const FORMES = ["rond", "etoile", "coeur", "fleur", "nuage", "goutte"];
+  const ACCESSOIRES = ["couronne", "beret", "haut-de-forme", "casquette", "lunettes", "moustache", "antennes", "noeud", "viking", "bandeau"];
+  const BOUCLE = 5600, T_OUV = 3250, T_VERT = 3550;
+  const RAYON = { gros: 0.085, neuf: 0.042, foule: 0.017 };
+  const NOMBRES = { gros: [1, 1, 1], neuf: [6, 3, 1], foule: [30, 20, 4] };
+  const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Outils ---------- */
+  const tirage = (a) => () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const melanger = (liste, r) => { const l = [...liste]; for (let i = l.length - 1; i > 0; i--) { const k = Math.floor(r() * (i + 1)); [l[i], l[k]] = [l[k], l[i]]; } return l; };
+  const hash = (a) => { const s = Math.sin(a) * 43758.5453; return s - Math.floor(s); };
+  const borne = (x, a, b) => Math.max(a, Math.min(b, x));
+  const doux = (x) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
+  const rebond = (x) => 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2;
+  const rvb = (hex) => { const n = parseInt(hex.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+  const rgba = (hex, a) => `rgba(${rvb(hex).join(",")},${a})`;
+  const eclaircir = (hex, f) => `rgb(${rvb(hex).map((c) => Math.round(c + (255 - c) * f)).join(",")})`;
+  const assombrir = (hex, f) => `rgb(${rvb(hex).map((c) => Math.round(c * (1 - f))).join(",")})`;
+
+  /* ---------- Ce que chaque figure porte avec elle ---------- */
+  // Le pointillé : des points plus serrés côté lumière, comme une sphère éclairée en haut à gauche.
+  const pointsDe = (r) => {
+    const pts = [];
+    while (pts.length < 150) {
+      const u = r() * 2 - 1, v = r() * 2 - 1;
+      if (u * u + v * v > 0.92) continue;
+      const lumiere = (-u * 0.5 - v * 0.6 + 1) / 2;
+      if (r() < 0.1 + 0.9 * lumiere ** 1.2) pts.push([u, v, 0.7 + r() * 0.6, r() * TAU]);
+    }
+    return pts;
+  };
+  // Les invaders : un motif symétrique de 5 × 5, deux images pour les pattes.
+  const motifDe = (r) => {
+    const ligne = (p) => { const a = [r() < p, r() < p, r() < p]; return [a[0], a[1], a[2], a[1], a[0]].map(Number); };
+    const haut = ligne(0.55);
+    if (!haut.some(Boolean)) haut[2] = 1;
+    const corps = [haut, [1, 0, 1, 0, 1], [1, 1, 1, 1, 1], ligne(0.7)];
+    const pattes1 = ligne(0.5), pattes2 = pattes1.map((b, i) => (i === 2 ? b : 1 - b));
+    return [[...corps, pattes1], [...corps, pattes2]];
+  };
+
+  const peupler = (mode, graine) => {
+    const r = tirage(graine);
+    const [ng, nd, nh] = NOMBRES[mode];
+    const couleurs = melanger(PALETTE, r), accs = melanger(ACCESSOIRES, r);
+    const grille = (n) => { const cols = Math.ceil(Math.sqrt(n * 1.15)), rows = Math.ceil(n / cols); return (i) => ({ u: ((i % cols) + 0.5) / cols, v: (Math.floor(i / cols) + 0.5) / rows, cols, rows }); };
+    const gG = grille(ng), gD = grille(nd), figs = [];
+    for (let i = 0; i < ng + nd; i++) {
+      const g = i < ng, k = g ? i : i - ng, s = (g ? gG : gD)(k);
+      const ju = ((r() - 0.5) * 0.35) / s.cols, jv = ((r() - 0.5) * 0.3) / s.rows;
+      figs.push({
+        cote: g ? "g" : "d",
+        u: 0.12 + (s.u + ju) * 0.76, v: 0.38 + (s.v + jv) * 0.52,
+        couleur: couleurs[i % couleurs.length], phase: r() * TAU, graine: r() * 1000, tilt: (r() - 0.5) * 0.5,
+        forme: FORMES[Math.floor(r() * FORMES.length)], acc: accs[i % accs.length], ordre: r(),
+        saut: !g && k < nh ? k : -1, cible: { u: 0.74 + r() * 0.12, v: 0.42 + (k % 4) * 0.13 },
+        motif: motifDe(r), points: pointsDe(r), chuteOrdre: Array.from({ length: 25 }, () => r()),
+      });
+    }
+    return figs;
+  };
+
+  /* ---------- Les yeux : douze façons de regarder, communes à presque toutes les figures ---------- */
+  const ENCRE = "#2b0f52";
+  const ovale = (c, x, y, rx, ry) => { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, TAU); };
+  const arcJoie = (c, x, y, er, lw) => { c.beginPath(); c.arc(x, y + er * 0.4, er * 0.85, Math.PI * 1.15, Math.PI * 1.85); c.lineWidth = lw; c.stroke(); };
+  const croix = (c, x, y, s) => { c.beginPath(); c.moveTo(x - s, y - s); c.lineTo(x + s, y + s); c.moveTo(x + s, y - s); c.lineTo(x - s, y + s); c.stroke(); };
+  const coeur = (c, x, y, s) => { c.beginPath(); c.moveTo(x, y + s * 0.9); c.bezierCurveTo(x - s * 1.3, y, x - s * 0.8, y - s * 1.1, x, y - s * 0.35); c.bezierCurveTo(x + s * 0.8, y - s * 1.1, x + s * 1.3, y, x, y + s * 0.9); };
+  const etincelle = (c, x, y, s, t) => { c.save(); c.translate(x, y); c.rotate(t * 0.004); c.beginPath(); for (let k = 0; k < 8; k++) { const a = (k * Math.PI) / 4, rr = k % 2 ? s * 0.35 : s; c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } c.closePath(); c.fill(); c.restore(); };
+  const paire = (cx, r) => [cx - r * 0.36, cx + r * 0.36];
+  const tombe = (e) => e.p > 0.05;
+  const trait = (c, lw) => { c.strokeStyle = ENCRE; c.lineWidth = lw; c.lineCap = "round"; c.lineJoin = "round"; };
+
+  const YEUX = {
+    ronds(c, cx, cy, r, e, o) {
+      const blanc = o.blanc ?? "#ffffff", encre = o.encre ?? ENCRE;
+      const er = r * (e.humeur === "peur" ? 0.33 : 0.27);
+      c.lineWidth = Math.max(1, r * 0.08); c.strokeStyle = encre; c.lineCap = "round";
+      for (const x0 of paire(cx, r)) {
+        const x = x0 + e.regard.x * r * 0.1, y = cy + e.regard.y * r * 0.08;
+        if (e.humeur === "joie") { arcJoie(c, x, y, er, Math.max(1.3, r * 0.1)); continue; }
+        if (e.clos) { c.beginPath(); c.moveTo(x - er, y); c.lineTo(x + er, y); c.stroke(); continue; }
+        c.fillStyle = blanc; ovale(c, x, y, er, er * 1.15); c.fill(); if (!o.sansContour) c.stroke();
+        const pr = er * (e.humeur === "peur" ? 0.36 : 0.55);
+        c.fillStyle = encre; c.beginPath(); c.arc(x + e.regard.x * (er - pr) * 0.85, y + e.regard.y * (er - pr) * 0.85, pr, 0, TAU); c.fill();
+      }
+    },
+    points(c, cx, cy, r, e) {
+      const er = r * (e.humeur === "peur" ? 0.13 : 0.1), lw = Math.max(1.2, r * 0.08);
+      c.fillStyle = "rgba(255,95,168,.38)";
+      for (const s of [-1, 1]) { ovale(c, cx + s * r * 0.5, cy + r * 0.3, r * 0.15, r * 0.08); c.fill(); }
+      trait(c, lw); c.fillStyle = ENCRE;
+      for (const x0 of paire(cx, r * 0.85)) {
+        const x = x0 + e.regard.x * r * 0.06, y = cy + e.regard.y * r * 0.05;
+        if (tombe(e)) croix(c, x, y, er * 1.2);
+        else if (e.humeur === "joie") arcJoie(c, x, y, er * 1.5, lw);
+        else if (e.clos) { c.beginPath(); c.moveTo(x - er, y); c.lineTo(x + er, y); c.stroke(); }
+        else { ovale(c, x, y, er, er * 1.3); c.fill(); }
+      }
+    },
+    tarte(c, cx, cy, r, e) {
+      const er = r * 0.25, lw = Math.max(1, r * 0.07);
+      trait(c, lw);
+      for (const x of paire(cx, r * 0.8)) {
+        if (tombe(e)) { croix(c, x, cy, er * 0.8); continue; }
+        if (e.humeur === "joie") { arcJoie(c, x, cy, er, lw * 1.3); continue; }
+        const rx = er * 0.82, ry = e.clos ? er * 0.12 : er * 1.45;
+        c.fillStyle = "#ffffff"; ovale(c, x, cy, rx, ry); c.fill(); c.stroke();
+        if (e.clos) continue;
+        const pr = e.humeur === "peur" ? 0.32 : 0.62;
+        const px = x + e.regard.x * rx * 0.3, py = cy + e.regard.y * ry * 0.3 + ry * 0.1;
+        c.save(); ovale(c, x, cy, rx, ry); c.clip();
+        c.fillStyle = ENCRE; ovale(c, px, py, rx * pr, ry * pr * 0.9); c.fill();
+        // L'entaille en part de tarte des dessins animés des années trente.
+        if (e.humeur !== "peur") { c.fillStyle = "#ffffff"; c.beginPath(); c.moveTo(px, py); c.arc(px, py, Math.max(rx, ry), -Math.PI * 0.44, -Math.PI * 0.2); c.closePath(); c.fill(); }
+        c.restore();
+      }
+    },
+    manga(c, cx, cy, r, e) {
+      const er = r * 0.28, lw = Math.max(1.2, r * 0.09), coul = e.couleur ?? "#a46bff";
+      trait(c, lw);
+      paire(cx, r * 0.95).forEach((x, k) => {
+        if (e.humeur === "joie" || tombe(e)) {
+          arcJoie(c, x, cy, er, lw * 1.2);
+          if (e.humeur === "joie" && r > 10) { c.fillStyle = "#ffe27a"; etincelle(c, x + er * (k ? 1.2 : -1.2), cy - er * 1.2, er * 0.4, e.t); }
+          return;
+        }
+        const rx = er, ry = e.clos ? er * 0.1 : er * 1.3;
+        c.fillStyle = "#ffffff"; ovale(c, x, cy, rx, ry); c.fill();
+        if (!e.clos) {
+          c.save(); ovale(c, x, cy, rx, ry); c.clip();
+          const pe = e.humeur === "peur" ? 0.45 : 1, ix = x + e.regard.x * rx * 0.2, iy = cy + e.regard.y * ry * 0.15 + ry * 0.1;
+          const g = c.createLinearGradient(ix, iy - ry, ix, iy + ry); g.addColorStop(0, assombrir(coul, 0.55)); g.addColorStop(1, eclaircir(coul, 0.25));
+          c.fillStyle = g; ovale(c, ix, iy, rx * 0.78 * pe, ry * 0.82 * pe); c.fill();
+          c.fillStyle = ENCRE; ovale(c, ix, iy, rx * 0.36 * pe, ry * 0.4 * pe); c.fill();
+          c.fillStyle = "#ffffff"; ovale(c, ix - rx * 0.28, iy - ry * 0.3, rx * 0.26, ry * 0.22); c.fill(); ovale(c, ix + rx * 0.25, iy + ry * 0.3, rx * 0.11, ry * 0.09); c.fill();
+          c.restore();
+        }
+        // Les cils : un trait épais sur le haut de l'œil.
+        c.lineWidth = lw * 1.5; c.beginPath(); c.ellipse(x, cy, rx * 1.02, ry * 1.02 + 0.1, 0, Math.PI * 1.05, Math.PI * 1.95); c.stroke();
+      });
+    },
+    chat(c, cx, cy, r, e) {
+      const er = r * 0.27, lw = Math.max(1, r * 0.07);
+      trait(c, lw);
+      paire(cx, r).forEach((x, k) => {
+        if (e.humeur === "joie" || tombe(e)) { arcJoie(c, x, cy, er, lw * 1.3); return; }
+        if (e.clos) { c.beginPath(); c.moveTo(x - er, cy); c.quadraticCurveTo(x, cy + er * 0.3, x + er, cy); c.stroke(); return; }
+        // L'amande, relevée vers l'extérieur ; la fente s'ouvre en grand quand on a peur.
+        c.save(); c.translate(x, cy); c.rotate((k ? -1 : 1) * 0.18);
+        c.beginPath(); c.moveTo(-er * 1.15, 0); c.quadraticCurveTo(0, -er * 1.25, er * 1.15, 0); c.quadraticCurveTo(0, er * 1.25, -er * 1.15, 0); c.closePath();
+        const g = c.createRadialGradient(0, 0, 0, 0, 0, er * 1.2); g.addColorStop(0, "#f4ff8a"); g.addColorStop(1, "#8fcf3c");
+        c.fillStyle = g; c.fill(); c.stroke(); c.clip();
+        c.fillStyle = ENCRE; ovale(c, e.regard.x * er * 0.35, e.regard.y * er * 0.2, er * (e.humeur === "peur" ? 0.6 : 0.14), er * 0.85); c.fill();
+        c.restore();
+      });
+    },
+    cyclope(c, cx, cy, r, e) {
+      const er = r * 0.42, lw = Math.max(1.2, r * 0.08), coul = e.couleur ?? "#6d8bff", peur = e.humeur === "peur";
+      trait(c, lw);
+      if (tombe(e)) { croix(c, cx, cy, er * 0.6); return; }
+      if (e.humeur === "joie") { arcJoie(c, cx, cy, er, lw * 1.4); return; }
+      const rx = er * (peur ? 1.15 : 1), ry = e.clos ? er * 0.08 : rx;
+      c.fillStyle = "#ffffff"; ovale(c, cx, cy, rx, ry); c.fill(); c.stroke();
+      if (e.clos) return;
+      const pe = peur ? 0.35 : 1, ix = cx + e.regard.x * er * 0.35, iy = cy + e.regard.y * er * 0.3;
+      c.fillStyle = assombrir(coul, 0.2); c.beginPath(); c.arc(ix, iy, er * 0.55 * pe, 0, TAU); c.fill();
+      c.fillStyle = ENCRE; c.beginPath(); c.arc(ix, iy, er * 0.28 * pe, 0, TAU); c.fill();
+      c.fillStyle = "#ffffff"; c.beginPath(); c.arc(ix - er * 0.18, iy - er * 0.2, er * 0.12, 0, TAU); c.fill();
+    },
+    paupieres(c, cx, cy, r, e) {
+      const er = r * 0.27, lw = Math.max(1, r * 0.07), peau = assombrir(e.couleur ?? "#a46bff", 0.28);
+      // Blasés par défaut ; la peur les réveille d'un coup.
+      const niveau = e.clos || tombe(e) ? 1 : e.humeur === "peur" ? 0 : e.humeur === "joie" ? 0.32 : 0.56;
+      trait(c, lw);
+      for (const x of paire(cx, r)) {
+        c.save(); ovale(c, x, cy, er, er * 1.1); c.fillStyle = "#ffffff"; c.fill(); c.clip();
+        c.fillStyle = ENCRE; c.beginPath(); c.arc(x + e.regard.x * er * 0.4, cy + er * 0.25 + e.regard.y * er * 0.2, er * (e.humeur === "peur" ? 0.3 : 0.5), 0, TAU); c.fill();
+        const bas = cy - er * 1.1 + er * 2.2 * niveau;
+        c.fillStyle = peau; c.fillRect(x - er * 1.2, cy - er * 1.3, er * 2.4, bas - (cy - er * 1.3));
+        c.beginPath(); c.moveTo(x - er * 1.1, bas); c.lineTo(x + er * 1.1, bas); c.stroke();
+        c.restore();
+        ovale(c, x, cy, er, er * 1.1); c.stroke();
+      }
+    },
+    spirales(c, cx, cy, r, e) {
+      const er = r * 0.27, lw = Math.max(1, r * 0.06), v = e.humeur === "peur" || tombe(e) ? 0.02 : 0.006;
+      paire(cx, r).forEach((x, k) => {
+        trait(c, lw);
+        if (e.clos) { c.beginPath(); c.moveTo(x - er, cy); c.lineTo(x + er, cy); c.stroke(); return; }
+        c.fillStyle = "#ffffff"; ovale(c, x, cy, er, er * 1.1); c.fill(); c.stroke();
+        // Hypnotisés : la spirale tourne plus vite quand ça tourne mal.
+        c.beginPath();
+        const rot = e.t * v * (k ? 1 : -1);
+        for (let i = 0; i <= 40; i++) { const a = rot + i * 0.42, rr = er * 0.9 * (i / 40); const px = x + Math.cos(a) * rr, py = cy + Math.sin(a) * rr * 1.1; if (i) c.lineTo(px, py); else c.moveTo(px, py); }
+        c.lineWidth = Math.max(1, er * 0.13); c.stroke();
+      });
+    },
+    coeurs(c, cx, cy, r, e) {
+      const er = r * 0.27, lw = Math.max(1, r * 0.07);
+      const bat = 1 + 0.14 * Math.max(0, Math.sin(e.t * (e.humeur === "joie" ? 0.02 : 0.009)));
+      for (const x of paire(cx, r)) {
+        trait(c, lw);
+        if (e.clos) { c.beginPath(); c.moveTo(x - er, cy); c.lineTo(x + er, cy); c.stroke(); continue; }
+        c.fillStyle = "#ffffff"; ovale(c, x, cy, er, er * 1.12); c.fill(); c.stroke();
+        const s = er * 0.62 * bat * (e.humeur === "peur" ? 0.55 : e.humeur === "joie" ? 1.3 : 1);
+        const px = x + e.regard.x * er * 0.25, py = cy + e.regard.y * er * 0.2;
+        c.fillStyle = "#ff3d7f"; coeur(c, px, py, s); c.fill();
+        if (tombe(e)) { c.strokeStyle = "#ffffff"; c.lineWidth = Math.max(1, s * 0.2); c.beginPath(); c.moveTo(px, py - s * 0.35); c.lineTo(px - s * 0.2, py); c.lineTo(px + s * 0.15, py + s * 0.3); c.lineTo(px, py + s * 0.85); c.stroke(); }
+      }
+    },
+    boutons(c, cx, cy, r, e) {
+      const er = r * 0.24;
+      paire(cx, r).forEach((x, k) => {
+        c.save(); c.translate(x + e.regard.x * er * 0.15, cy + e.regard.y * er * 0.1);
+        // Quand la peluche tombe, un bouton se découd.
+        if (tombe(e) && k === 1) { c.translate(e.p * er * 0.6, e.p * er * 2.6); c.rotate(e.p * 4); }
+        c.rotate((k ? 0.3 : -0.2) + (e.humeur === "peur" ? Math.sin(e.t * 0.06 + k) * 0.5 : 0) + (e.humeur === "joie" ? Math.sin(e.t * 0.012) * 0.4 : 0));
+        if (e.clos) c.scale(1, 0.15);
+        c.fillStyle = "#2b2440"; c.beginPath(); c.arc(0, 0, er, 0, TAU); c.fill();
+        c.strokeStyle = "#5a4d82"; c.lineWidth = Math.max(1, er * 0.16); c.beginPath(); c.arc(0, 0, er * 0.78, 0, TAU); c.stroke();
+        c.fillStyle = "#140a24";
+        for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { c.beginPath(); c.arc(a * er * 0.28, b * er * 0.28, er * 0.12, 0, TAU); c.fill(); }
+        c.strokeStyle = "#ffeaf6"; c.lineWidth = Math.max(1, er * 0.11); c.lineCap = "round";
+        c.beginPath(); c.moveTo(-er * 0.28, -er * 0.28); c.lineTo(er * 0.28, er * 0.28); c.moveTo(er * 0.28, -er * 0.28); c.lineTo(-er * 0.28, er * 0.28); c.stroke();
+        c.restore();
+      });
+    },
+    led(c, cx, cy, r, e) {
+      const er = r * 0.24, coul = "#7ff3ff";
+      // À la chute, l'écran grésille.
+      if (tombe(e) && Math.floor(e.t / 60) % 2) return;
+      c.save(); c.shadowColor = coul; c.shadowBlur = Math.max(4, er * 1.2); c.fillStyle = coul; c.strokeStyle = coul; c.lineCap = "round"; c.lineJoin = "round"; c.lineWidth = Math.max(1.5, er * 0.35);
+      paire(cx, r).forEach((x0, k) => {
+        const x = x0 + e.regard.x * er * 0.35, y = cy + e.regard.y * er * 0.3;
+        if (e.humeur === "joie") { c.beginPath(); c.moveTo(x - er * 0.8, y + er * 0.3); c.lineTo(x, y - er * 0.5); c.lineTo(x + er * 0.8, y + er * 0.3); c.stroke(); return; }
+        if (e.humeur === "peur") { const s = k ? -1 : 1; c.beginPath(); c.moveTo(x - s * er * 0.6, y - er * 0.7); c.lineTo(x + s * er * 0.5, y); c.lineTo(x - s * er * 0.6, y + er * 0.7); c.stroke(); return; }
+        if (e.clos) { c.beginPath(); c.moveTo(x - er * 0.8, y); c.lineTo(x + er * 0.8, y); c.stroke(); return; }
+        c.beginPath(); c.roundRect(x - er * 0.45, y - er * 0.9, er * 0.9, er * 1.8, er * 0.45); c.fill();
+      });
+      c.restore();
+    },
+    pointille(c, cx, cy, r, e) {
+      const er = r * 0.28, ds = Math.max(0.7, r * 0.035);
+      c.fillStyle = "#ffeaf6";
+      const point = (x, y, s = 1) => { c.beginPath(); c.arc(x, y, ds * s, 0, TAU); c.fill(); };
+      for (const x0 of paire(cx, r)) {
+        if (e.clos) { for (let i = 0; i <= 6; i++) point(x0 - er + (2 * er * i) / 6, cy); continue; }
+        if (e.humeur === "joie" || tombe(e)) { for (let i = 0; i <= 7; i++) { const a = Math.PI * (1.15 + (0.7 * i) / 7); point(x0 + Math.cos(a) * er * 0.85, cy + er * 0.4 + Math.sin(a) * er * 0.85, 1.2); } continue; }
+        const m = Math.max(10, Math.round(er * 1.6));
+        for (let i = 0; i < m; i++) { const a = (i / m) * TAU; point(x0 + Math.cos(a) * er, cy + Math.sin(a) * er * 1.12); }
+        // La pupille : des points en tournesol, à l'angle d'or.
+        const pr = er * (e.humeur === "peur" ? 0.3 : 0.5), px = x0 + e.regard.x * er * 0.4, py = cy + e.regard.y * er * 0.35;
+        for (let i = 0; i < 18; i++) { const a = i * 2.39996, rr = pr * Math.sqrt(i / 18); point(px + Math.cos(a) * rr, py + Math.sin(a) * rr, 1.15); }
+      }
+    },
+  };
+  let typeYeux = "ronds";
+  const yeux = (c, cx, cy, r, e, o = {}) => {
+    if (r < 3.4) return;
+    c.save();
+    (YEUX[typeYeux] ?? YEUX.ronds)(c, cx, cy, r, e, typeYeux === "ronds" ? o : {});
+    c.restore();
+  };
+  // Étirée dans le sens de la course, comme dans un dessin animé.
+  const etirer = (c, e, dessin, force = 1) => {
+    const st = 1 + Math.min(0.45, e.vit * 0.12 * force);
+    c.save(); c.rotate(e.ang); c.scale(st, 1 / st); c.rotate(-e.ang); dessin(); c.restore();
+  };
+  const disque = (c, r) => { c.beginPath(); c.arc(0, 0, r, 0, TAU); };
+
+  /* ---------- Les gommettes : leurs formes ---------- */
+  const forme = (c, nom, r) => {
+    c.beginPath();
+    if (nom === "etoile") {
+      for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + (k * Math.PI) / 5, rr = k % 2 ? r * 0.55 : r * 1.12; c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+      c.closePath();
+    } else if (nom === "coeur") {
+      c.moveTo(0, r * 0.95);
+      c.bezierCurveTo(-r * 1.25, r * 0.05, -r * 0.85, -r * 1.05, 0, -r * 0.4);
+      c.bezierCurveTo(r * 0.85, -r * 1.05, r * 1.25, r * 0.05, 0, r * 0.95);
+    } else if (nom === "fleur") {
+      for (let k = 0; k < 6; k++) { const a = (k * TAU) / 6; c.moveTo(Math.cos(a) * r * 0.5 + r * 0.48, Math.sin(a) * r * 0.5); c.arc(Math.cos(a) * r * 0.5, Math.sin(a) * r * 0.5, r * 0.48, 0, TAU); }
+      c.moveTo(r * 0.55, 0); c.arc(0, 0, r * 0.55, 0, TAU);
+    } else if (nom === "nuage") {
+      c.arc(-r * 0.45, r * 0.12, r * 0.55, 0, TAU); c.moveTo(r * 1.0, r * 0.12); c.arc(r * 0.45, r * 0.12, r * 0.55, 0, TAU);
+      c.moveTo(r * 0.6, -r * 0.2); c.arc(0, -r * 0.2, r * 0.6, 0, TAU);
+    } else if (nom === "goutte") {
+      c.moveTo(0, -r * 1.15); c.bezierCurveTo(r * 0.9, -r * 0.2, r * 0.95, r * 0.95, 0, r * 0.95); c.bezierCurveTo(-r * 0.95, r * 0.95, -r * 0.9, -r * 0.2, 0, -r * 1.15);
+    } else c.arc(0, 0, r, 0, TAU);
+  };
+
+  /* ---------- Les têtes à chapeau : leurs accessoires ---------- */
+  const accessoire = (c, nom, r, e) => {
+    c.lineJoin = "round"; c.lineCap = "round";
+    const trait = Math.max(1, r * 0.07);
+    if (nom === "couronne") {
+      c.beginPath(); c.moveTo(-r * 0.55, -r * 0.72);
+      [[-r * 0.55, -r * 1.3], [-r * 0.28, -r * 0.98], [0, -r * 1.42], [r * 0.28, -r * 0.98], [r * 0.55, -r * 1.3], [r * 0.55, -r * 0.72]].forEach(([x, y]) => c.lineTo(x, y));
+      c.closePath(); c.fillStyle = "#ffc63d"; c.fill(); c.strokeStyle = "#a86a00"; c.lineWidth = trait; c.stroke();
+      c.fillStyle = "#ff5fa8"; c.beginPath(); c.arc(0, -r * 0.88, r * 0.09, 0, TAU); c.fill();
+    } else if (nom === "beret") {
+      c.save(); c.rotate(-0.25); c.fillStyle = "#2b2440"; c.beginPath(); c.ellipse(r * 0.08, -r * 0.82, r * 0.8, r * 0.3, 0, 0, TAU); c.fill();
+      c.fillRect(-r * 0.03, -r * 1.22, r * 0.08, r * 0.16); c.restore();
+    } else if (nom === "haut-de-forme") {
+      c.fillStyle = "#1a1426"; c.beginPath(); c.ellipse(0, -r * 0.8, r * 0.78, r * 0.15, 0, 0, TAU); c.fill();
+      c.fillRect(-r * 0.46, -r * 1.7, r * 0.92, r * 0.92);
+      c.fillStyle = "#ff5a63"; c.fillRect(-r * 0.46, -r * 1.02, r * 0.92, r * 0.16);
+    } else if (nom === "casquette") {
+      c.fillStyle = "#1fb8de"; c.beginPath(); c.arc(0, -r * 0.5, r * 0.66, Math.PI, TAU); c.fill();
+      c.fillStyle = "#1689a8"; c.beginPath(); c.ellipse(r * 0.62, -r * 0.52, r * 0.48, r * 0.12, 0.1, 0, TAU); c.fill();
+      c.fillStyle = "#ffeaf6"; c.beginPath(); c.arc(0, -r * 1.14, r * 0.08, 0, TAU); c.fill();
+    } else if (nom === "lunettes") {
+      c.fillStyle = "rgba(20,10,40,.9)"; c.strokeStyle = "#ffeaf6"; c.lineWidth = trait;
+      for (const s of [-1, 1]) { c.beginPath(); c.ellipse(s * r * 0.36, -r * 0.1, r * 0.28, r * 0.22, 0, 0, TAU); c.fill(); c.stroke(); }
+      c.beginPath(); c.moveTo(-r * 0.1, -r * 0.14); c.lineTo(r * 0.1, -r * 0.14); c.stroke();
+      c.strokeStyle = "rgba(255,255,255,.7)"; c.beginPath(); c.moveTo(-r * 0.5, -r * 0.2); c.lineTo(-r * 0.36, -r * 0.27); c.stroke();
+    } else if (nom === "moustache") {
+      c.fillStyle = "#3a2410";
+      for (const s of [-1, 1]) { c.beginPath(); c.moveTo(0, r * 0.2); c.bezierCurveTo(s * r * 0.2, r * 0.05, s * r * 0.55, r * 0.12, s * r * 0.62, r * 0.02); c.bezierCurveTo(s * r * 0.6, r * 0.32, s * r * 0.2, r * 0.38, 0, r * 0.27); c.fill(); }
+    } else if (nom === "antennes") {
+      c.strokeStyle = "#ffeaf6"; c.lineWidth = trait;
+      for (const s of [-1, 1]) {
+        const ox = s * r * 0.55 + Math.sin(e.t * 0.01 + s) * r * 0.06;
+        c.beginPath(); c.moveTo(s * r * 0.22, -r * 0.85); c.quadraticCurveTo(s * r * 0.3, -r * 1.3, ox, -r * 1.45); c.stroke();
+        c.fillStyle = "#9be15d"; c.beginPath(); c.arc(ox, -r * 1.45, r * 0.13, 0, TAU); c.fill();
+      }
+    } else if (nom === "noeud") {
+      c.fillStyle = "#ff5fa8";
+      for (const s of [-1, 1]) { c.beginPath(); c.moveTo(0, -r * 0.92); c.lineTo(s * r * 0.5, -r * 1.22); c.lineTo(s * r * 0.5, -r * 0.66); c.closePath(); c.fill(); }
+      c.fillStyle = "#c2387a"; c.beginPath(); c.arc(0, -r * 0.92, r * 0.13, 0, TAU); c.fill();
+    } else if (nom === "viking") {
+      c.fillStyle = "#fff3d6"; c.strokeStyle = "#a88a5a"; c.lineWidth = trait;
+      for (const s of [-1, 1]) { c.beginPath(); c.moveTo(s * r * 0.55, -r * 0.6); c.quadraticCurveTo(s * r * 1.2, -r * 0.75, s * r * 1.02, -r * 1.35); c.quadraticCurveTo(s * r * 0.9, -r * 0.95, s * r * 0.35, -r * 0.82); c.closePath(); c.fill(); c.stroke(); }
+      c.fillStyle = "#8a8f9c"; c.beginPath(); c.arc(0, -r * 0.35, r * 0.72, Math.PI * 1.08, Math.PI * 1.92); c.lineTo(0, -r * 0.6); c.fill();
+    } else if (nom === "bandeau") {
+      c.save(); disque(c, r); c.clip(); c.fillStyle = "#ff5a63"; c.fillRect(-r, -r * 0.55, r * 2, r * 0.2); c.restore();
+      c.strokeStyle = "#ff5a63"; c.lineWidth = Math.max(1.2, r * 0.12);
+      const o = Math.sin(e.t * 0.012) * r * 0.12;
+      c.beginPath(); c.moveTo(r * 0.92, -r * 0.45); c.quadraticCurveTo(r * 1.25, -r * 0.4 + o, r * 1.5, -r * 0.2 - o); c.stroke();
+      c.beginPath(); c.moveTo(r * 0.92, -r * 0.42); c.quadraticCurveTo(r * 1.2, -r * 0.2 - o, r * 1.4, r * 0.05 + o); c.stroke();
+    }
+  };
+
+  /* ---------- Les dix styles ---------- */
+  const STYLES = {
+    lucioles: {
+      dessiner(c, f, e) {
+        const r = e.r;
+        c.globalCompositeOperation = "lighter";
+        const h = c.createRadialGradient(0, 0, 0, 0, 0, r * 3);
+        h.addColorStop(0, rgba(f.couleur, 0.45)); h.addColorStop(0.36, rgba(f.couleur, 0.2)); h.addColorStop(1, rgba(f.couleur, 0));
+        c.fillStyle = h; c.fillRect(-r * 3, -r * 3, r * 6, r * 6);
+        c.globalCompositeOperation = "source-over";
+        etirer(c, e, () => {
+          const g = c.createRadialGradient(-r * 0.35, -r * 0.4, 0, 0, 0, r);
+          g.addColorStop(0, eclaircir(f.couleur, 0.75)); g.addColorStop(0.55, f.couleur); g.addColorStop(1, f.couleur);
+          c.fillStyle = g; disque(c, r); c.fill();
+        });
+        yeux(c, 0, -r * 0.1, r, e);
+      },
+    },
+
+    pointille: {
+      chute: true, trace: true,
+      dessiner(c, f, e) {
+        const r = e.r, p = e.p, ds = Math.max(0.7, r * 0.05), clair = eclaircir(f.couleur, 0.35);
+        // La traînée en pointillé, comme un trait de Tony.
+        c.fillStyle = clair;
+        e.trace.forEach(([dx, dy], k) => { c.globalAlpha = e.alpha * (1 - k / e.trace.length) * 0.75; c.beginPath(); c.arc(dx, dy, ds * 1.4, 0, TAU); c.fill(); });
+        c.globalAlpha = e.alpha;
+        if (p === 0) { c.fillStyle = rgba(f.couleur, 0.1); disque(c, r); c.fill(); }
+        const n = Math.round(borne(r * 3.4, 24, f.points.length));
+        c.fillStyle = clair;
+        for (let i = 0; i < n; i++) {
+          const [u, v, s, a] = f.points[i];
+          let x = u * r, y = v * r;
+          if (p > 0) { x += (u + Math.cos(a) * 0.4) * r * 1.8 * p; y += (v + Math.sin(a) * 0.4) * r * 1.8 * p + r * 2.2 * p * p; c.globalAlpha = e.alpha * (1 - p); }
+          c.beginPath(); c.arc(x, y, ds * s * (1 - 0.5 * p), 0, TAU); c.fill();
+        }
+        // Le contour, lui aussi en points.
+        const m = Math.max(14, Math.round(r * 1.2));
+        for (let k = 0; k < m; k++) {
+          const a = (k / m) * TAU + f.phase, sp = 1 + p * 1.6;
+          c.beginPath(); c.arc(Math.cos(a) * r * sp, Math.sin(a) * r * sp + r * 2 * p * p, ds * 1.1, 0, TAU); c.fill();
+        }
+        c.globalAlpha = e.alpha;
+        if (p < 0.2) yeux(c, 0, -r * 0.1, r * 0.92, e, { blanc: "#ffeaf6", sansContour: true });
+      },
+    },
+
+    crayonne: {
+      dessiner(c, f, e) {
+        const r = e.r, img = Math.floor(e.t / 110), b = (i, k) => hash(i * 12.9898 + k * 78.233 + f.graine);
+        etirer(c, e, () => {
+          c.save(); disque(c, r * 0.96); c.clip();
+          c.fillStyle = rgba(f.couleur, 0.22); c.fillRect(-r, -r, r * 2, r * 2);
+          c.strokeStyle = f.couleur; c.lineWidth = Math.max(1, r * 0.11); c.lineCap = "round";
+          const pas = Math.max(2.6, r * 0.25);
+          for (let k = -r * 2; k < r * 2; k += pas) { const j = (b(k, img) - 0.5) * pas * 0.35; c.beginPath(); c.moveTo(k + j - r, -r - 2); c.lineTo(k + j + r, r + 2); c.stroke(); }
+          c.restore();
+          // Le contour « bout » : il est redessiné, un peu autrement, dix fois par seconde.
+          c.strokeStyle = "#ffeaf6"; c.lineWidth = Math.max(1, r * 0.08); c.lineJoin = "round";
+          for (const passe of [0, 1]) {
+            c.beginPath();
+            const N = 16, a0 = b(passe + 7, img) * TAU;
+            for (let i = 0; i <= N + 1; i++) {
+              const a = a0 + (i / N) * TAU, rr = r * (1 + (b(i + passe * 31, img) - 0.5) * 0.13);
+              if (i) c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); else c.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+            }
+            c.stroke();
+          }
+        });
+        yeux(c, 0, -r * 0.08, r * 0.95, e, { blanc: "#ffeaf6" });
+      },
+    },
+
+    chapeaux: {
+      chute: true,
+      dessiner(c, f, e) {
+        const r = e.r * 0.92, p = e.p, sens = f.phase > 3 ? 1 : -1;
+        // La tête tombe d'abord ; le chapeau reste en l'air un instant, puis suit.
+        const ph = doux(Math.min(1, p * 1.15)), pa = borne((p - 0.42) / 0.58, 0, 1) ** 1.5;
+        c.save();
+        if (p > 0) { c.translate(0, r * 0.6 * ph); c.rotate(ph * 3 * sens); c.scale(1 - 0.9 * ph, 1 - 0.9 * ph); c.globalAlpha = e.alpha * (1 - ph * 0.9); }
+        etirer(c, e, () => {
+          const g = c.createRadialGradient(-r * 0.35, -r * 0.4, 0, 0, 0, r);
+          g.addColorStop(0, eclaircir(f.couleur, 0.55)); g.addColorStop(0.6, f.couleur); g.addColorStop(1, assombrir(f.couleur, 0.15));
+          c.fillStyle = g; disque(c, r); c.fill();
+        });
+        yeux(c, 0, -r * 0.08, r, e);
+        if (r > 6) {
+          c.strokeStyle = "#2b0f52"; c.lineWidth = Math.max(1, r * 0.07); c.beginPath();
+          if (e.humeur === "peur") c.arc(0, r * 0.42, r * 0.11, 0, TAU); else c.arc(0, r * 0.25, r * 0.22, 0.15 * Math.PI, 0.85 * Math.PI);
+          c.stroke();
+        }
+        c.restore();
+        c.save();
+        if (p > 0) {
+          const plane = Math.sin(Math.min(1, p * 2.4) * Math.PI) * (1 - pa);
+          c.translate(0, -r * 0.3 * plane + r * 0.7 * pa); c.rotate(pa * 2.2 * sens + plane * 0.15 * sens);
+          c.scale(1 - 0.9 * pa, 1 - 0.9 * pa); c.globalAlpha = e.alpha * (1 - pa * 0.9);
+        }
+        accessoire(c, f.acc, r, e);
+        c.restore();
+      },
+    },
+
+    invaders: {
+      chute: true,
+      dessiner(c, f, e) {
+        const r = e.r, ps = (r * 2.15) / 5;
+        const img = Math.floor(e.t / (e.vit > 0.3 || e.humeur === "joie" ? 110 : 300) + f.phase * 3) % 2;
+        const motif = f.motif[img];
+        c.fillStyle = f.couleur;
+        for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) {
+          if (!motif[y][x]) continue;
+          let px = (x - 2.5) * ps, py = (y - 2.5) * ps;
+          if (e.p > 0) {
+            // Les pixels lâchent un par un.
+            const d = borne((e.p - f.chuteOrdre[y * 5 + x] * 0.5) / 0.5, 0, 1);
+            py += d * d * r * 3; c.globalAlpha = e.alpha * (1 - d);
+          }
+          c.fillRect(px, py, ps + 0.6, ps + 0.6);
+        }
+        c.globalAlpha = e.alpha;
+      },
+    },
+
+    bonbons: {
+      dessiner(c, f, e) {
+        const r = e.r * 0.85, fr = Math.sin(e.t * 0.025 + f.phase) * (0.16 + Math.min(0.5, e.vit * 0.15));
+        // Les papillotes de cellophane, qui frétillent quand le bonbon court.
+        c.lineWidth = Math.max(1, r * 0.06); c.lineJoin = "round";
+        for (const s of [-1, 1]) {
+          c.save(); c.translate(s * r * 0.9, 0); c.rotate(s * fr);
+          c.beginPath(); c.moveTo(0, 0); c.lineTo(s * r * 0.78, -r * 0.58); c.quadraticCurveTo(s * r * 0.58, 0, s * r * 0.78, r * 0.58); c.closePath();
+          c.fillStyle = "rgba(255,255,255,.26)"; c.fill(); c.strokeStyle = "rgba(255,255,255,.72)"; c.stroke();
+          c.beginPath(); c.moveTo(0, 0); c.lineTo(s * r * 0.68, -r * 0.18); c.moveTo(0, 0); c.lineTo(s * r * 0.68, r * 0.22); c.stroke();
+          c.restore();
+        }
+        c.save(); disque(c, r); c.clip();
+        c.fillStyle = f.couleur; c.fillRect(-r, -r, r * 2, r * 2);
+        c.rotate(f.phase); c.fillStyle = eclaircir(f.couleur, 0.62);
+        for (let k = -2; k <= 2; k++) c.fillRect(k * r * 0.62 - r * 0.14, -r * 1.3, r * 0.28, r * 2.6);
+        c.restore();
+        const g = c.createRadialGradient(-r * 0.4, -r * 0.45, 0, 0, 0, r);
+        g.addColorStop(0, "rgba(255,255,255,.6)"); g.addColorStop(0.35, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(43,15,82,.35)");
+        c.fillStyle = g; disque(c, r); c.fill();
+        yeux(c, 0, -r * 0.02, r * 0.82, e);
+      },
+    },
+
+    gommettes: {
+      chute: true,
+      dessiner(c, f, e) {
+        const r = e.r * 0.86, k = doux(e.p);
+        c.rotate(f.tilt + Math.sin(e.t * 0.012 + f.phase) * 0.06 * (1 + e.vit * 0.5));
+        if (k >= 0.98) return;
+        // Elle se décolle par le haut : le recto se replie, le verso blanc apparaît.
+        c.save(); c.translate(0, r); c.scale(1, 1 - k); c.translate(0, -r);
+        c.save(); c.translate(r * 0.07, r * 0.12); c.fillStyle = "rgba(0,0,0,.35)"; forme(c, f.forme, r * 1.16); c.fill(); c.restore();
+        c.fillStyle = "#ffffff"; forme(c, f.forme, r * 1.16); c.fill();
+        c.fillStyle = f.couleur; forme(c, f.forme, r); c.fill();
+        c.fillStyle = "rgba(255,255,255,.25)"; c.beginPath(); c.ellipse(-r * 0.3, -r * 0.4, r * 0.35, r * 0.16, -0.5, 0, TAU); c.fill();
+        if (r > 4 && e.p === 0) {
+          c.fillStyle = "#2b0f52";
+          const o = e.regard.x * r * 0.06;
+          for (const s of [-1, 1]) { c.beginPath(); if (e.clos || e.humeur === "joie") c.ellipse(s * r * 0.3 + o, -r * 0.05, r * 0.11, r * 0.04, 0, 0, TAU); else c.arc(s * r * 0.3 + o, -r * 0.05, r * (e.humeur === "peur" ? 0.13 : 0.09), 0, TAU); c.fill(); }
+          c.strokeStyle = "#2b0f52"; c.lineWidth = Math.max(1, r * 0.07); c.beginPath();
+          if (e.humeur === "peur") c.arc(0, r * 0.35, r * 0.1, 0, TAU); else c.arc(0, r * 0.15, r * 0.22, 0.15 * Math.PI, 0.85 * Math.PI);
+          c.stroke();
+        }
+        c.restore();
+        if (k > 0) {
+          const pli = r - 2 * r * (1 - k);
+          c.save(); c.translate(0, pli); c.scale(1, -k * 0.7);
+          c.fillStyle = "#f3eef9"; forme(c, f.forme, r * 1.1); c.fill();
+          c.restore();
+        }
+      },
+    },
+
+    bulles: {
+      chute: true,
+      dessiner(c, f, e) {
+        const r = e.r * 1.05, p = e.p;
+        if (p > 0.18) {
+          // Pop.
+          const q = (p - 0.18) / 0.82;
+          c.fillStyle = rgba("#c8f5ff", 1 - q);
+          for (let k = 0; k < 9; k++) { const a = (k / 9) * TAU + f.phase, d = r * (0.9 + 1.5 * q); c.beginPath(); c.arc(Math.cos(a) * d, Math.sin(a) * d + q * q * r, Math.max(0.8, r * 0.09 * (1 - q)), 0, TAU); c.fill(); }
+          if (q < 0.6 && r > 6) { c.globalAlpha = e.alpha * (1 - q / 0.6); c.fillStyle = "#ffeaf6"; c.font = `800 ${Math.max(9, r * 0.6)}px Geist, system-ui, sans-serif`; c.textAlign = "center"; c.fillText("pop", 0, -r * 0.9 - q * r * 0.8); c.globalAlpha = e.alpha; }
+          return;
+        }
+        const g0 = 1 + p * 0.7, w = Math.sin(e.t * 0.009 + f.phase) * 0.03;
+        c.scale(g0 * (1 + w), g0 * (1 - w));
+        const g = c.createRadialGradient(0, 0, r * 0.2, 0, 0, r);
+        g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(0.75, rgba(f.couleur, 0.12)); g.addColorStop(1, "rgba(255,255,255,.24)");
+        c.fillStyle = g; disque(c, r); c.fill();
+        const an = e.t * 0.0015 + f.phase;
+        let bord = f.couleur;
+        if (c.createConicGradient) {
+          bord = c.createConicGradient(an, 0, 0);
+          bord.addColorStop(0, f.couleur); bord.addColorStop(0.25, "#7ff3ff"); bord.addColorStop(0.5, "#f7a1ff"); bord.addColorStop(0.75, "#ffe27a"); bord.addColorStop(1, f.couleur);
+        }
+        c.globalAlpha = e.alpha * 0.9; c.strokeStyle = bord; c.lineWidth = Math.max(1, r * 0.09); disque(c, r * 0.95); c.stroke(); c.globalAlpha = e.alpha;
+        c.strokeStyle = "rgba(255,255,255,.85)"; c.lineWidth = Math.max(1, r * 0.1); c.lineCap = "round";
+        c.beginPath(); c.arc(0, 0, r * 0.68, Math.PI * 1.1, Math.PI * 1.45); c.stroke();
+        c.fillStyle = "rgba(255,255,255,.9)"; c.beginPath(); c.arc(-r * 0.2, -r * 0.6, r * 0.06, 0, TAU); c.fill();
+        yeux(c, 0, r * 0.12, r * 0.5, e, { blanc: "rgba(255,255,255,.92)" });
+      },
+    },
+
+    gelees: {
+      chute: true,
+      dessiner(c, f, e) {
+        const r = e.r, p = e.p;
+        const amp = 0.05 + 0.22 * Math.min(1, e.vit * 0.35) + 0.22 * e.choc * Math.abs(Math.sin(e.t * 0.04));
+        const forme = () => {
+          c.beginPath();
+          for (let i = 0; i <= 28; i++) {
+            const a = (i / 28) * TAU, rr = r * (1 + amp * Math.sin(3 * a + e.t * 0.02 + f.phase) + 0.04 * Math.sin(5 * a - e.t * 0.013));
+            if (i) c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); else c.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+          }
+          c.closePath();
+        };
+        c.save();
+        if (p > 0) { c.translate(0, r * 1.4 * p); c.scale(1 - 0.5 * p, 1 + 2.2 * p); c.globalAlpha = e.alpha * (1 - p * p); }
+        etirer(c, e, () => {
+          const g = c.createRadialGradient(-r * 0.3, -r * 0.4, 0, 0, 0, r * 1.1);
+          g.addColorStop(0, rgba(f.couleur, 0.55)); g.addColorStop(0.6, rgba(f.couleur, 0.82)); g.addColorStop(1, rgba(f.couleur, 0.95));
+          c.fillStyle = g; forme(); c.fill();
+          c.strokeStyle = assombrir(f.couleur, 0.3); c.lineWidth = Math.max(1, r * 0.06); c.globalAlpha *= 0.6; c.stroke(); c.globalAlpha = e.alpha * (p > 0 ? 1 - p * p : 1);
+          c.fillStyle = "rgba(255,255,255,.75)"; c.beginPath(); c.ellipse(-r * 0.38, -r * 0.45, r * 0.2, r * 0.11, -0.6, 0, TAU); c.fill();
+        }, 2);
+        yeux(c, 0, 0, r * 0.95, e);
+        c.restore();
+      },
+    },
+
+    pions: {
+      chute: true,
+      dessiner(c, f, e) {
+        const r = e.r, p = e.p, sens = f.phase > 3 ? 1 : -1;
+        // L'ombre reste au sol pendant le bond.
+        if (p === 0) { const h = borne(1 - e.saut / (r * 3), 0.3, 1); c.fillStyle = "rgba(0,0,0,.35)"; c.beginPath(); c.ellipse(0, r * 0.95 + e.saut, r * 0.85 * h, r * 0.26 * h, 0, 0, TAU); c.fill(); }
+        c.save();
+        if (p > 0) {
+          // Il bascule sur sa base, puis disparaît dans le trou.
+          c.translate(0, r * 0.95); c.rotate(sens * Math.min(1, p * 1.7) * Math.PI / 2); c.translate(0, -r * 0.95);
+          const q = borne((p - 0.5) / 0.5, 0, 1); c.scale(1 - 0.9 * q, 1 - 0.9 * q); c.globalAlpha = e.alpha * (1 - q);
+        }
+        const g = c.createLinearGradient(-r, 0, r, 0);
+        g.addColorStop(0, eclaircir(f.couleur, 0.45)); g.addColorStop(0.45, f.couleur); g.addColorStop(1, assombrir(f.couleur, 0.35));
+        c.fillStyle = g;
+        c.beginPath(); c.ellipse(0, r * 0.9, r * 0.88, r * 0.28, 0, 0, TAU); c.fill();
+        c.beginPath(); c.moveTo(-r * 0.72, r * 0.88);
+        c.bezierCurveTo(-r * 0.7, r * 0.3, -r * 0.3, r * 0.22, -r * 0.3, -r * 0.1); c.lineTo(r * 0.3, -r * 0.1);
+        c.bezierCurveTo(r * 0.3, r * 0.22, r * 0.7, r * 0.3, r * 0.72, r * 0.88); c.closePath(); c.fill();
+        c.beginPath(); c.ellipse(0, -r * 0.1, r * 0.42, r * 0.12, 0, 0, TAU); c.fill();
+        c.beginPath(); c.arc(0, -r * 0.55, r * 0.48, 0, TAU); c.fill();
+        c.fillStyle = "rgba(255,255,255,.45)"; c.beginPath(); c.ellipse(-r * 0.18, -r * 0.75, r * 0.14, r * 0.08, -0.6, 0, TAU); c.fill();
+        yeux(c, 0, -r * 0.58, r * 0.5, e);
+        c.restore();
+      },
+    },
+  };
+
+  const FICHES = [
+    { cle: "pointille", nom: "Le pointillé", marque: "ta signature",
+      pitch: "Ta technique, appliquée aux figures : chaque boule est faite de points, plus serrés côté lumière. Elle laisse derrière elle une traînée en pointillé, et se défait en poussière de points quand elle tombe.",
+      foule: "Les points se mêlent : on lit des taches plus que des points. Plus beau à huit qu'à cinquante.",
+      jeu: "Un nuage de points tiré une fois par joueur. Ou mieux : tes vrais dessins, scannés en masques et teintés." },
+    { cle: "chapeaux", nom: "Les têtes à chapeau", marque: "on se reconnaît",
+      pitch: "Une boule, un visage, et un accessoire : couronne, béret, haut-de-forme, casquette, lunettes, moustache, antennes, nœud, cornes, bandeau. Quand la tête tombe, le chapeau reste en l'air un instant, puis suit.",
+      foule: "On repère sa couronne avant sa couleur. Les plus petits accessoires se perdent, les grands tiennent.",
+      jeu: "L'accessoire se choisit dans le salon, comme l'avatar aujourd'hui. Dix à dessiner, au pointillé de préférence." },
+    { cle: "invaders", nom: "Les invaders", marque: "le plus lisible",
+      pitch: "Un petit monstre en pixels par joueur, tiré de son pseudo : cinquante joueurs, cinquante silhouettes. Ils marchent en deux images, comme en 1978, et lâchent pixel par pixel.",
+      foule: "Le plus lisible des dix : chaque figure a sa forme, pas seulement sa couleur.",
+      jeu: "Rien à dessiner : un motif symétrique tiré du pseudo, comme une icône d'identité." },
+    { cle: "bulles", nom: "Les bulles", marque: "la plus jolie",
+      pitch: "Des bulles de savon irisées, avec un minuscule visage. Elles gonflent quand la trappe s'ouvre, puis éclatent en gouttelettes. Pop.",
+      foule: "Une nappe de reflets légère et lumineuse, mais les visages disparaissent.",
+      jeu: "Un dégradé conique qui tourne, un reflet, et l'éclatement : une soirée." },
+    { cle: "crayonne", nom: "Le crayonné", marque: "fait main",
+      pitch: "Un trait qui tremble comme dans un dessin animé fait main (la ligne qui « bout »), un remplissage hachuré à la couleur du joueur. On dirait que la partie se dessine pendant qu'on la joue.",
+      foule: "Très lisible : les contours clairs séparent bien chaque figure de ses voisines.",
+      jeu: "Le contour est redessiné dix fois par seconde avec un léger bruit : peu de code, beaucoup d'effet." },
+    { cle: "gommettes", nom: "Les gommettes", marque: "comme les stickers",
+      pitch: "Des gommettes découpées, bord blanc et ombre portée : rond, étoile, cœur, fleur, nuage, goutte. Elles se décollent quand le sol s'ouvre, comme les stickers du jeu.",
+      foule: "Les formes aident à se retrouver ; les petites étoiles restent lisibles.",
+      jeu: "Même famille que les stickers décollables (lib/reveal/pelage.ts) : la forme se choisit dans le salon." },
+    { cle: "bonbons", nom: "Les bonbons", marque: "bonbon nuit",
+      pitch: "Des berlingots à rayures dans leur papier de cellophane, qui frétille quand ils courent. C'est le « bonbon » de bonbon nuit, pris au mot.",
+      foule: "Les papillotes s'emmêlent un peu, les rayures restent gaies.",
+      jeu: "Une soirée. Les rayures peuvent porter la couleur du joueur et celle de son équipe." },
+    { cle: "gelees", nom: "Les gelées", marque: "la plus vivante",
+      pitch: "Des gouttes de gelée translucides qui gigotent à chaque arrêt, s'écrasent en courant, et s'étirent comme du sirop en tombant.",
+      foule: "La foule ondule, c'est très vivant ; les formes se confondent un peu.",
+      jeu: "Un contour déformé par deux sinus, dont l'amplitude suit la vitesse." },
+    { cle: "pions", nom: "Les pions", marque: "jeu de société",
+      pitch: "Des pions de jeu de société, vus de trois quarts, avec leur ombre au sol. Ils avancent par petits bonds comme sur un plateau, et basculent sur leur base quand le sol s'ouvre.",
+      foule: "Une vraie foule de plateau : on lit bien les têtes, les corps se cachent.",
+      jeu: "Le plus « jeu de société » des dix : il irait bien avec une DA en bois et en carton." },
+    { cle: "lucioles", nom: "Les lucioles", marque: "celles d'aujourd'hui",
+      pitch: "Les boules lumineuses de la maquette : un cœur de couleur, un halo, des yeux. Le point de comparaison.",
+      foule: "Une nappe de lumière ; on se retrouve grâce à l'anneau de « toi », pas à sa figure.",
+      jeu: "Déjà faites dans la maquette du Fantôme à la trappe." },
+  ];
+
+  const FICHES_YEUX = [
+    { cle: "ronds", nom: "Les ronds", dit: "Ceux d'aujourd'hui : blanc, pupille, contour. Ils disent tout, à toutes les tailles." },
+    { cle: "points", nom: "Les points", dit: "Deux points et des joues roses. Le minimum, qui tient à cinquante, et des croix quand on tombe." },
+    { cle: "tarte", nom: "Les yeux tarte", dit: "Les pupilles en part de tarte des dessins animés des années trente. Rétro et très expressifs." },
+    { cle: "manga", nom: "Les manga", dit: "Grands, brillants, l'iris à la couleur du joueur. Des étincelles quand on a juste." },
+    { cle: "chat", nom: "Les yeux de chat", dit: "Une amande dorée et une fente qui s'ouvre en grand quand la trappe tremble." },
+    { cle: "cyclope", nom: "Le cyclope", dit: "Un seul œil, énorme. Drôle tout seul, et on sait toujours où il regarde." },
+    { cle: "paupieres", nom: "Les paupières lourdes", dit: "Blasés par défaut, à mi-hauteur. Quand le sol tremble, ils se réveillent d'un coup." },
+    { cle: "spirales", nom: "Les spirales", dit: "Hypnotisés par la question. Les spirales tournent plus vite quand ça tourne mal." },
+    { cle: "coeurs", nom: "Les cœurs", dit: "Amoureux de la bonne réponse : les cœurs battent, grossissent à la joie, se brisent à la chute." },
+    { cle: "boutons", nom: "Les boutons cousus", dit: "Des boutons de doudou, cousus en croix. Quand la peluche tombe, un bouton se découd." },
+    { cle: "led", nom: "Les LED", dit: "Des yeux de robot qui brillent : > < quand ça tremble, ^ ^ quand ça gagne, un grésillement à la chute." },
+    { cle: "pointille", nom: "Le pointillé", dit: "Le contour en points, la pupille en tournesol de points. Pour aller avec tes dessins." },
+  ];
+  const BOUCLE_YEUX = 5200;
+
+  /* ---------- Les cartes des yeux : une seule boule, tous les états ---------- */
+  class CarteYeux {
+    constructor(fiche, el, couleur) {
+      this.fiche = fiche; this.el = el; this.couleur = couleur;
+      this.cnv = el.querySelector("canvas"); this.ctx = this.cnv.getContext("2d"); this.W = 0;
+      new ResizeObserver(() => this.mesurer()).observe(this.cnv);
+    }
+    mesurer() {
+      const b = this.cnv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+      this.W = b.width; this.H = b.height; this.dpr = dpr;
+      this.cnv.width = Math.max(2, Math.round(b.width * dpr)); this.cnv.height = Math.max(2, Math.round(b.height * dpr));
+      this.peindre(700);
+    }
+    estVisible() { const b = this.cnv.getBoundingClientRect(); return b.width > 0 && b.bottom > -80 && b.top < innerHeight + 80; }
+    peindre(t) {
+      try { this.dessiner(t); }
+      catch (err) { console.error(this.fiche.cle, err); const c = this.ctx; c.setTransform(this.dpr || 1, 0, 0, this.dpr || 1, 0, 0); c.fillStyle = "#ff5a63"; c.font = "600 12px Geist, system-ui, sans-serif"; c.textAlign = "left"; c.textBaseline = "top"; c.fillText("Erreur : " + (err?.message ?? err), 8, 8); }
+    }
+    dessiner(t) {
+      const { W, H, ctx: c } = this;
+      if (!W) return;
+      c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
+      const fond = c.createRadialGradient(W / 2, H * 0.1, 0, W / 2, H * 0.1, H);
+      fond.addColorStop(0, "#34205a"); fond.addColorStop(0.8, "#140a24"); c.fillStyle = fond; c.fillRect(0, 0, W, H);
+      const r = H * 0.3;
+      let humeur = "normal", p = 0, regard = { x: 0, y: 0 }, dx = 0, dy = 0, s = 1, etat = "normal";
+      if (t < 1800) regard = t < 600 ? { x: -1, y: 0 } : t < 1200 ? { x: 1, y: 0 } : { x: -0.6, y: -0.7 };
+      else if (t < 2900) { humeur = "peur"; etat = "peur"; regard = { x: 0, y: 0.9 }; dx = Math.sin(t * 0.09) * r * 0.05; }
+      else if (t < 4100) { humeur = "joie"; etat = "joie"; regard = { x: 0, y: 0.2 }; const k = (t - 2900) / 400; dy = -r * 0.35 * Math.abs(Math.sin(Math.PI * k)); }
+      else if (t < 4800) { p = (t - 4100) / 700; humeur = "peur"; etat = "chute"; regard = { x: 0, y: -1 }; s = 1 - 0.85 * p ** 1.6; }
+      else { s = rebond(Math.min(1, (t - 4800) / 300)); }
+      const clos = humeur === "normal" && ((t > 880 && t < 990) || (t > 1640 && t < 1750));
+      // L'ombre, puis la boule.
+      c.fillStyle = "rgba(0,0,0,.3)"; c.beginPath(); c.ellipse(W / 2, H * 0.52 + r * 1.08, r * 0.8 * s, r * 0.16 * s, 0, 0, TAU); c.fill();
+      c.save(); c.translate(W / 2 + dx, H * 0.52 + dy); c.scale(s, s); c.rotate(p * 3);
+      const g = c.createRadialGradient(-r * 0.35, -r * 0.4, 0, 0, 0, r);
+      g.addColorStop(0, eclaircir(this.couleur, 0.55)); g.addColorStop(0.6, this.couleur); g.addColorStop(1, assombrir(this.couleur, 0.18));
+      c.fillStyle = g; disque(c, r); c.fill();
+      c.save(); YEUX[this.fiche.cle](c, 0, -r * 0.08, r, { t, humeur, regard, clos, p, couleur: this.couleur }, {}); c.restore();
+      c.restore();
+      c.fillStyle = "#b795d8"; c.font = `600 ${Math.max(10, W * 0.05)}px Geist Mono, monospace`; c.textAlign = "left"; c.textBaseline = "alphabetic";
+      c.fillText(etat, W * 0.05, H * 0.93);
+    }
+  }
+
+  /* ---------- La petite scène, commune à toutes ---------- */
+  let mode = "neuf", lent = 1;
+  const tuiles = (W, H) => ({ g: { x: W * 0.05, y: H * 0.2, w: W * 0.42, h: H * 0.72 }, d: { x: W * 0.53, y: H * 0.2, w: W * 0.42, h: H * 0.72 } });
+  const tempsDeChute = (f) => (f.cote === "d" ? Math.max(3350 + f.ordre * 260, f.saut >= 0 ? 2650 + f.saut * 80 + 560 : 0) : Infinity);
+  const position = (W, H, f, t) => {
+    const T = tuiles(W, H), R = f.cote === "g" ? T.g : T.d, r = W * RAYON[mode];
+    let x = R.x + f.u * R.w, y = R.y + f.v * R.h, saut = 0, choc = 0;
+    y += Math.sin(t * 0.004 + f.phase) * r * 0.06;
+    let dansG = f.cote === "g";
+    if (f.saut >= 0) {
+      // La resquille : un bond dans la bonne case, un peu de bousculade, et retour à l'envoyeur.
+      const a1 = 1500 + f.saut * 120, a2 = a1 + 460, b1 = 2650 + f.saut * 80, b2 = b1 + 440;
+      const tx = T.g.x + f.cible.u * T.g.w, ty = T.g.y + f.cible.v * T.g.h;
+      if (t >= a1 && t < a2) { const k = doux((t - a1) / 460); x += (tx - x) * k; y += (ty - y) * k; saut = Math.sin(Math.PI * k) * r * 2.2; }
+      else if (t >= a2 && t < b1) { x = tx; y = ty; choc = Math.max(0, 1 - (t - a2) / 500); dansG = true; }
+      else if (t >= b1 && t < b2) { const k = doux((t - b1) / 440); x = tx + (x - tx) * k; y = ty + (y - ty) * k; saut = Math.sin(Math.PI * k) * r * 2.6; }
+      else if (t >= b2) choc = Math.max(0, 1 - (t - b2) / 500);
+    }
+    if (dansG && t >= 1900 && t < 2750) { x += Math.sin(t * 0.05 + f.phase * 3) * r * 0.22; y += Math.cos(t * 0.043 + f.phase) * r * 0.1; }
+    let humeur = "normal";
+    if (f.cote === "g" && t >= T_VERT) {
+      const e2 = (t - T_VERT - f.ordre * 150) / 380;
+      if (e2 > 0 && e2 < 3) saut += r * Math.abs(Math.sin(Math.PI * e2)) * (1 - e2 / 3.4);
+      humeur = "joie";
+    }
+    const tc = tempsDeChute(f);
+    if (f.cote === "d" && t >= 2800 && t < tc && !(f.saut >= 0 && t < 2650 + f.saut * 80 + 440)) { humeur = "peur"; x += Math.sin(t * 0.09 + f.phase * 7) * r * 0.1; }
+    const p = t >= tc ? Math.min(1, (t - tc) / 750) : 0;
+    if (p > 0) humeur = "peur";
+    return { x, y: y - saut, r, saut, choc, humeur, p };
+  };
+
+  const decor = (c, W, H, t, nh) => {
+    const fond = c.createRadialGradient(W / 2, -H * 0.1, 0, W / 2, -H * 0.1, H * 1.2);
+    fond.addColorStop(0, "#34205a"); fond.addColorStop(0.72, "#140a24");
+    c.fillStyle = fond; c.fillRect(0, 0, W, H);
+    c.fillStyle = "#ffeaf6"; c.font = `700 ${Math.max(10, W * 0.026)}px Geist, system-ui, sans-serif`; c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText("Quelle planète a le plus de lunes ?", W / 2, H * 0.1);
+    const T = tuiles(W, H), rad = Math.max(8, W * 0.022);
+    for (const [cle, l, nom, teinte] of [["g", "B", "Saturne", "#ffc63d"], ["d", "A", "Jupiter", "#6d8bff"]]) {
+      const R = T[cle], vert = cle === "g" && t >= T_VERT;
+      c.fillStyle = vert ? "#1d4d3c" : "#2a1747"; c.strokeStyle = vert ? "#2ecc7e" : "#3d2560"; c.lineWidth = vert ? 3 : 2;
+      c.beginPath(); c.roundRect(R.x, R.y, R.w, R.h, rad); c.fill(); c.stroke();
+      if (cle === "d" && t >= T_OUV) {
+        const k = doux(Math.min(1, (t - T_OUV) / 320)), iw = R.w * 0.92 * k, ih = R.h * 0.92 * k;
+        const g = c.createRadialGradient(R.x + R.w / 2, R.y + R.h / 2, 0, R.x + R.w / 2, R.y + R.h / 2, Math.max(iw, ih) / 1.4);
+        g.addColorStop(0, "#000"); g.addColorStop(1, "#0d0518");
+        c.fillStyle = g; c.beginPath(); c.roundRect(R.x + (R.w - iw) / 2, R.y + (R.h - ih) / 2, iw, ih, rad * 0.8 * k); c.fill();
+      }
+      const fs = Math.max(9, W * 0.024);
+      c.textAlign = "left"; c.font = `400 ${fs * 1.35}px Modak, Geist, sans-serif`; c.fillStyle = teinte; c.fillText(l, R.x + fs * 0.7, R.y + fs * 1.05);
+      c.font = `700 ${fs}px Geist, system-ui, sans-serif`; c.fillStyle = "#ffeaf6"; c.fillText(nom, R.x + fs * 1.75, R.y + fs * 1.1);
+    }
+    if (nh > 0 && t >= 2620 && t < 3200) {
+      const R = T.g, fs = Math.max(10, W * 0.024), x = R.x + R.w * 0.8, y = R.y + R.h * 0.2;
+      c.save(); c.translate(x, y); c.rotate(0.08);
+      c.font = `800 ${fs}px Geist, system-ui, sans-serif`; const tw = c.measureText("Pas ta case !").width;
+      c.fillStyle = "#ff5a63"; c.strokeStyle = "#ffffff"; c.lineWidth = 2.5;
+      c.beginPath(); c.roundRect(-tw / 2 - fs * 0.5, -fs * 0.8, tw + fs, fs * 1.6, 8); c.fill(); c.stroke();
+      c.fillStyle = "#ffffff"; c.textAlign = "center"; c.fillText("Pas ta case !", 0, 1);
+      c.restore();
+    }
+  };
+
+  class Carte {
+    constructor(fiche, el) {
+      this.fiche = fiche; this.style = STYLES[fiche.cle]; this.el = el;
+      this.cnv = el.querySelector("canvas"); this.ctx = this.cnv.getContext("2d");
+      this.W = 0; this.H = 0;
+      new ResizeObserver(() => this.mesurer()).observe(this.cnv);
+      this.peupler();
+    }
+    graine() { let h = 7; for (const ch of this.fiche.cle) h = (h * 31 + ch.charCodeAt(0)) | 0; return h; }
+    peupler() { this.figs = peupler(mode, this.graine()); }
+    mesurer() {
+      const b = this.cnv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+      this.W = b.width; this.H = b.height; this.dpr = dpr;
+      this.cnv.width = Math.max(2, Math.round(b.width * dpr)); this.cnv.height = Math.max(2, Math.round(b.height * dpr));
+      // Une image fixe tout de suite : la carte n'est jamais vide, même si l'animation ne tourne pas.
+      this.peindre(1200);
+    }
+    estVisible() { const b = this.cnv.getBoundingClientRect(); return b.width > 0 && b.bottom > -80 && b.top < innerHeight + 80; }
+    peindre(t) {
+      try { this.dessiner(t); }
+      catch (err) {
+        // Dite dans la carte plutôt que d'arrêter toutes les autres.
+        console.error(this.fiche.cle, err);
+        const c = this.ctx; c.setTransform(this.dpr || 1, 0, 0, this.dpr || 1, 0, 0); c.globalAlpha = 1;
+        c.fillStyle = "#ff5a63"; c.font = "600 12px Geist, system-ui, sans-serif"; c.textAlign = "left"; c.textBaseline = "top";
+        c.fillText("Erreur : " + (err && err.message ? err.message : String(err)), 10, 10);
+      }
+    }
+    dessiner(t) {
+      const { W, H, ctx: c } = this;
+      if (!W) return;
+      c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
+      const nh = this.figs.filter((f) => f.saut >= 0).length;
+      decor(c, W, H, t, nh);
+      const fondu = Math.min(1, t / 250, (BOUCLE - t) / 350);
+      const etats = this.figs.map((f) => {
+        const e = position(W, H, f, t), a = position(W, H, f, Math.max(0, t - 30));
+        const dx = e.x - a.x, dy = e.y - a.y;
+        e.t = t; e.ang = Math.atan2(dy, dx); e.vit = (Math.hypot(dx, dy) / e.r) * (100 / 30);
+        e.alpha = fondu; e.couleur = f.couleur; e.clos = e.humeur === "normal" && (t + f.phase * 997) % (2600 + f.phase * 400) < 110;
+        if (e.vit > 0.6) e.regard = { x: Math.cos(e.ang), y: Math.sin(e.ang) };
+        else if (f.cote === "d" && t >= 2800) e.regard = { x: 0, y: 0.9 };
+        else if (f.cote === "g" && t >= T_OUV && t < T_VERT) e.regard = { x: 1, y: 0.1 };
+        else if (f.cote === "g" && t >= T_VERT) e.regard = { x: 0, y: 0.2 };
+        else { const an = f.phase * 3 + Math.floor(t / 1400 + f.phase) * 2.4; e.regard = { x: Math.cos(an) * 0.7, y: Math.sin(an) * 0.5 }; }
+        e.trace = [];
+        if (this.style.trace && e.p === 0) for (let k = 1; k <= 9; k++) { const q = position(W, H, f, Math.max(0, t - k * 45)); if (Math.hypot(q.x - e.x, q.y - e.y) > e.r * 0.6) e.trace.push([q.x - e.x, q.y - e.y]); }
+        return { f, e };
+      });
+      etats.sort((a, b) => a.e.y + a.e.saut - (b.e.y + b.e.saut));
+      for (const { f, e } of etats) {
+        if (e.p >= 1) continue;
+        c.save(); c.translate(e.x, e.y); c.globalAlpha = e.alpha;
+        if (e.p > 0 && !this.style.chute) {
+          // La chute par défaut : rapetisser dans le noir en tournoyant.
+          const ep = e.p ** 1.7;
+          c.translate(0, e.r * 0.5 * ep); c.rotate(e.p * 4 * (f.phase > 3 ? 1 : -1)); c.scale(1 - 0.92 * ep, 1 - 0.92 * ep);
+          c.globalAlpha = e.alpha * (1 - 0.9 * e.p);
+        }
+        this.style.dessiner(c, f, e);
+        c.restore();
+      }
+    }
+  }
+
+  /* ---------- La galerie ---------- */
+  const galerie = document.getElementById("galerie");
+  const cartes = FICHES.map((fiche) => {
+    const el = document.createElement("article");
+    el.className = "carte"; el.id = "style-" + fiche.cle;
+    el.innerHTML = `<canvas role="img" aria-label="${fiche.nom} : des figures attendent dans deux cases, l'une resquille et se fait repousser, puis la trappe s'ouvre sous l'une des cases."></canvas>
+      <div class="corps">
+        <div class="tete"><h2>${fiche.nom}</h2><span class="marque">${fiche.marque}</span></div>
+        <p class="pitch">${fiche.pitch}</p>
+        <dl><div><dt>À cinquante</dt><dd>${fiche.foule}</dd></div><div><dt>Pour le jeu</dt><dd>${fiche.jeu}</dd></div></dl>
+      </div>`;
+    galerie.append(el);
+    return new Carte(fiche, el);
+  });
+
+  const galerieYeux = document.getElementById("galerie-yeux");
+  const COULEURS_YEUX = ["#a46bff", "#1fb8de", "#ff9a3d", "#ff5fa8", "#2ee6c8", "#ffc63d", "#6d8bff", "#9be15d", "#f7a1ff", "#ff8f6b", "#3b4466", "#1fb8de"];
+  const cartesYeux = FICHES_YEUX.map((fiche, i) => {
+    const el = document.createElement("article");
+    el.className = "carte-yeux"; el.id = "yeux-" + fiche.cle;
+    el.innerHTML = `<canvas role="img" aria-label="${fiche.nom} : une boule regarde, cligne, a peur, se réjouit puis tombe."></canvas><h3>${fiche.nom}</h3><p>${fiche.dit}</p>`;
+    galerieYeux.append(el);
+    return new CarteYeux(fiche, el, COULEURS_YEUX[i % COULEURS_YEUX.length]);
+  });
+  const choixYeux = document.getElementById("r-yeux");
+  choixYeux.innerHTML = FICHES_YEUX.map((f) => `<option value="${f.cle}">${f.nom}</option>`).join("");
+  choixYeux.addEventListener("change", () => { typeYeux = choixYeux.value; cartes.forEach((c) => c.peindre(1200)); });
+
+  const chrono = document.getElementById("chrono");
+  const MOMENTS = [[0, "attendre"], [1500, "resquiller"], [2650, "« Pas ta case ! »"], [T_OUV, "la trappe s'ouvre"], [T_VERT, "debout"]];
+  let t0 = performance.now(), dernier = "";
+  const boucle = (now) => {
+    const t = ((((now - t0) / lent) % BOUCLE) + BOUCLE) % BOUCLE;
+    for (const c of cartes) if (c.estVisible()) c.peindre(t);
+    const ty = ((((now - t0) / lent) % BOUCLE_YEUX) + BOUCLE_YEUX) % BOUCLE_YEUX;
+    for (const c of cartesYeux) if (c.estVisible()) c.peindre(ty);
+    const m = [...MOMENTS].reverse().find(([d]) => t >= d)[1];
+    if (m !== dernier) { chrono.textContent = m; dernier = m; }
+    requestAnimationFrame(boucle);
+  };
+
+  document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
+    mode = b.dataset.mode;
+    document.querySelectorAll("[data-mode]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    cartes.forEach((c) => { c.peupler(); c.peindre(1200); });
+  }));
+  document.getElementById("ralenti").addEventListener("click", (ev) => {
+    const now = performance.now(), t = ((now - t0) / lent) % BOUCLE;
+    lent = lent === 1 ? 2 : 1; t0 = now - t * lent;
+    ev.currentTarget.setAttribute("aria-pressed", String(lent === 2));
+  });
+
+  if (reduit) chrono.textContent = "animations coupées";
+  else requestAnimationFrame(boucle);
+})();
+</script>
+</body></html>

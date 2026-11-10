@@ -1,0 +1,512 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Le titre au pointillé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;600&family=Modak&display=swap">
+<style>
+/* Le titre « Tricky Quiz » redessiné avec les grains de Tony : cinq manières, d'après ses cœurs. */
+:root {
+  color-scheme: dark;
+  --fond: #1a0e2e;
+  --carte: #291645;
+  --creux: #140a24;
+  --bord: #3d2560;
+  --encre: #ffeaf6;
+  --doux: #b795d8;
+  --p2: #ff5fa8;
+  --or: #ffc63d;
+  --ink: #2b0f52;
+  --papier: #fbf6ec;
+  --display: "Modak", "Geist", system-ui, sans-serif;
+  --texte: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--encre); font-family: var(--texte); font-size: 15px; line-height: 1.55; padding-inline: 16px; padding-block: 32px 72px; }
+.page { max-width: 1180px; margin: 0 auto; display: grid; gap: 32px; }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--p2); outline-offset: 3px; border-radius: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+header { display: grid; gap: 10px; }
+.surtitre { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--doux); }
+.chapeau { max-width: 74ch; font-size: 17px; margin: 0; }
+.chapeau em { font-style: normal; color: var(--or); }
+h2 { font-family: var(--display); font-weight: 400; margin: 0; font-size: clamp(32px, 4.6vw, 48px); line-height: .9; color: var(--or); }
+h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 28px; line-height: .95; }
+.atelier { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
+.panneau { position: sticky; top: 12px; display: grid; gap: 12px; }
+.panneau fieldset { margin: 0; border: 1px solid var(--bord); border-radius: 18px; background: var(--carte); padding: 12px 14px 14px; display: grid; gap: 10px; min-width: 0; }
+.panneau legend { font-family: var(--display); font-size: 22px; line-height: 1; color: var(--or); padding: 0 6px; }
+.panneau .rang { display: grid; gap: 5px; }
+.panneau .rang > span, .panneau .rang > label { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--doux); }
+.panneau .rang:has(input[type=range]) { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.panneau input[type=range] { width: 100%; accent-color: var(--or); }
+.panneau output { font-family: var(--mono); font-size: 13px; color: var(--encre); min-width: 3.4em; text-align: right; }
+.panneau .rang.boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+.panneau .groupe { border-radius: 14px; flex-wrap: wrap; }
+.panneau .groupe button { padding: 4px 10px; font-size: 13px; }
+.bouton.principal { background: var(--p2); border-color: var(--p2); color: #fff; }
+.panneau .aide { margin: 0; font-size: 12.5px; color: var(--doux); }
+.logo-anime.immobile img { animation: none; }
+@media (max-width: 980px) { .atelier { grid-template-columns: minmax(0, 1fr); } .panneau { position: static; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); } }
+.groupe { display: inline-flex; border: 2px solid var(--bord); border-radius: 99px; padding: 2px; background: var(--creux); }
+.groupe button, .bouton { border: 0; background: transparent; color: var(--encre); border-radius: 99px; padding: 5px 12px; font-weight: 600; font-size: 14px; cursor: pointer; }
+.groupe button[aria-pressed="true"] { background: var(--or); color: var(--ink); }
+.bouton { border: 2px solid var(--bord); background: var(--creux); }
+.bouton[aria-pressed="true"] { background: var(--or); border-color: var(--or); color: var(--ink); }
+.pastilles { display: inline-flex; gap: 6px; align-items: center; }
+.pastilles button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--bord); background: var(--c); cursor: pointer; padding: 0; }
+.pastilles button[aria-pressed="true"] { border-color: var(--encre); box-shadow: 0 0 0 2px var(--or); }
+
+/* L'écran titre */
+.ecran { position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; border: 1px solid var(--bord); background: radial-gradient(120% 90% at 50% 10%, #34205a, #140a24 70%); container-type: inline-size; display: grid; place-items: center; }
+body[data-fond="papier"] .ecran { background: radial-gradient(120% 90% at 50% 10%, #fffdf8, #f3ead9 75%); }
+.ecran .compo { display: grid; justify-items: center; gap: 2cqw; width: 84%; position: relative; z-index: 1; }
+.ecran .ligne { display: flex; align-items: center; justify-content: center; gap: 2cqw; width: 100%; }
+.ecran .logo-anime { position: relative; width: 17cqw; flex: none; aspect-ratio: 420 / 285; }
+.logo-anime img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.logo-anime .coeur { clip-path: inset(0 36% 0 0); animation: battement 2.6s ease-in-out infinite; transform-origin: 32% 55%; }
+.logo-anime .queue { clip-path: inset(0 0 0 63%); animation: queue 2.6s ease-in-out infinite; transform-origin: 64% 66%; }
+@keyframes battement { 0%, 52%, 100% { scale: 1; } 8% { scale: 1.07; } 16% { scale: .99; } 24% { scale: 1.04; } }
+@keyframes queue { 0%, 100% { rotate: -5deg; } 50% { rotate: 7deg; } }
+.ecran canvas.titre-hero { flex: 1 1 auto; min-width: 0; width: 100%; }
+.ecran .appel { font-family: var(--mono); font-size: 1.7cqw; letter-spacing: .14em; text-transform: uppercase; color: var(--doux); animation: clignote 1.6s steps(2, jump-none) infinite; }
+body[data-fond="papier"] .ecran .appel { color: #7a6a84; }
+@keyframes clignote { 50% { opacity: .35; } }
+.ecran .deco { position: absolute; pointer-events: none; opacity: .2; }
+
+/* Les manières */
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr)); gap: 18px; }
+.maniere { background: var(--carte); border: 1px solid var(--bord); border-radius: 20px; padding: 12px; display: grid; gap: 10px; min-width: 0; }
+.maniere .scene { border-radius: 14px; background: var(--creux); border: 1px solid var(--bord); padding: 10px; }
+body[data-fond="papier"] .maniere .scene { background: var(--papier); }
+.maniere canvas { display: block; width: 100%; }
+.maniere .tete { display: flex; align-items: center; gap: 12px; padding-inline: 4px; }
+.maniere .tete img { height: 46px; width: 60px; object-fit: contain; background: #fffdf8; border-radius: 8px; padding: 3px; flex: none; }
+.maniere .tete div { display: grid; }
+.maniere .tete em { font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--or); text-transform: uppercase; letter-spacing: .06em; }
+.maniere p { margin: 0; padding-inline: 4px; color: var(--doux); font-size: 14px; }
+.maniere button.choisir { justify-self: start; margin-left: 4px; }
+.choix { background: var(--carte); border: 1px solid var(--or); border-radius: 22px; padding: 22px; display: grid; gap: 12px; }
+.choix p { margin: 0; max-width: 76ch; color: var(--doux); }
+.choix strong { color: var(--encre); }
+footer { font-size: 12.5px; color: var(--doux); font-family: var(--mono); }
+@media (prefers-reduced-motion: reduce) { .logo-anime img, .ecran .appel { animation: none; } }
+</style>
+
+<div class="page">
+  <header>
+    <h1 class="sr">Le titre Tricky Quiz au pointillé</h1>
+    <div class="surtitre">Tricky Quiz · le titre, de ta main</div>
+    <p class="chapeau">Les lettres du titre actuel, avec deux z ou un seul, refaites avec tes points et tirets semés en désordre, comme sur tes cœurs. <em>Les grains suivent le dessin de chaque lettre</em> : ils tournent dans les boucles et longent les bords, comme ta main le fait. Les lettres elles-mêmes tremblent un peu, pour ne pas sortir d'une machine.</p>
+  </header>
+
+  <section class="atelier" aria-label="L'écran titre et ses réglages">
+    <div class="ecran" id="ecran">
+      <img class="deco" data-src="texture-cellules" alt="" style="right:-7cqw;bottom:-10cqw;width:30cqw;rotate:-12deg">
+      <img class="deco" data-src="texture-ovale" alt="" style="left:-6cqw;top:-8cqw;width:22cqw;rotate:16deg">
+      <div class="compo">
+        <div class="ligne">
+          <div class="logo-anime" role="img" aria-label="Le logo : un cœur à queue de singe, qui bat.">
+            <img class="coeur" data-src="logo-1" alt=""><img class="queue" data-src="logo-1" alt="">
+          </div>
+          <canvas class="titre-hero" id="hero" role="img" aria-label="Le titre Tricky Quizz, dessiné au pointillé."></canvas>
+        </div>
+        <div class="appel">Appuie sur Ⓐ ou clique pour jouer</div>
+      </div>
+    </div>
+
+    <aside class="panneau" aria-label="Réglages">
+      <fieldset>
+        <legend>Le dessin</legend>
+        <div class="rang"><label for="densite">Densité</label><input type="range" id="densite" min="0.4" max="3.5" step="0.1"><output id="densite-val" for="densite"></output></div>
+        <div class="rang"><span>Désordre</span><div class="groupe" role="group" aria-label="Désordre">
+          <button type="button" data-desordre="calme">Calme</button><button type="button" data-desordre="main">Ta main</button><button type="button" data-desordre="tempete">Tempête</button></div></div>
+        <div class="rang"><span>Couleur</span><div class="pastilles" role="group" aria-label="Couleur" id="pastilles"></div></div>
+        <div class="rang"><span>Fond</span><div class="groupe" role="group" aria-label="Fond">
+          <button type="button" data-fond="nuit">Nuit</button><button type="button" data-fond="papier">Papier</button></div></div>
+        <div class="rang"><span>Mise en page</span><div class="groupe" role="group" aria-label="Disposition">
+          <button type="button" data-dispo="deux">Deux lignes</button><button type="button" data-dispo="une">Une ligne</button></div></div>
+        <div class="rang"><span>Orthographe</span><div class="groupe" role="group" aria-label="Orthographe">
+          <button type="button" data-mot="Quizz">Quizz</button><button type="button" data-mot="Quiz">Quiz</button></div></div>
+        <div class="rang boutons"><button type="button" class="bouton" id="ombre">Ombre</button><button type="button" class="bouton" id="redessiner">Redessiner</button></div>
+      </fieldset>
+      <fieldset>
+        <legend>Les animations</legend>
+        <div class="rang"><span>Arrivée</span><div class="groupe" role="group" aria-label="Arrivée du titre">
+          <button type="button" data-arrivee="aucune">Aucune</button><button type="button" data-arrivee="pluie">Pluie</button><button type="button" data-arrivee="trace">Tracé</button><button type="button" data-arrivee="envol">Envol</button></div></div>
+        <div class="rang"><label for="duree">Durée</label><input type="range" id="duree" min="0.6" max="5" step="0.1"><output id="duree-val" for="duree"></output></div>
+        <div class="rang"><span>Ensuite</span><div class="groupe" role="group" aria-label="Animation continue de l'écran titre">
+          <button type="button" data-continu="aucun">Rien</button><button type="button" data-continu="vague">Vague</button><button type="button" data-continu="scintille">Scintille</button><button type="button" data-continu="respire">Respire</button></div></div>
+        <div class="rang"><span>Le trait frémit</span><div class="groupe" role="group" aria-label="Frémissement du trait">
+          <button type="button" data-fremissement="arret">Non</button><button type="button" data-fremissement="lent">Lent</button><button type="button" data-fremissement="normal">Normal</button><button type="button" data-fremissement="rapide">Vif</button></div></div>
+        <div class="rang boutons"><button type="button" class="bouton" id="battement">Le logo bat</button><button type="button" class="bouton principal" id="rejouer">Rejouer l'arrivée</button></div>
+        <p class="aide">« Ensuite » ne joue que sur l'écran titre ; l'arrivée rejoue sur tout ce qui est à l'écran. Si ton système demande moins d'animations, tout part arrêté.</p>
+      </fieldset>
+    </aside>
+  </section>
+
+  <section aria-labelledby="t-manieres">
+    <h2 id="t-manieres">Cinq manières, d'après tes cœurs</h2>
+    <div class="grille" id="grille"></div>
+  </section>
+
+  <section class="choix" aria-labelledby="t-choix">
+    <h2 id="t-choix">Mon choix</h2>
+    <p><strong>« Le cœur dans le cœur », comme ton logo préféré.</strong> Un bord pointillé, un vide, puis l'intérieur rempli : c'est le même geste que le ①, et le titre et le logo font enfin une seule famille. En grand, c'est le plus riche. Les lettres restent lisibles parce que le vide garde la forme.</p>
+    <p><strong>Pour les petites tailles</strong> (bouton, onglet, icône Steam) : « Gros trait et pointillé », qui tient comme ton ③. Et garde l'ombre sur la nuit : sans elle, des lettres en points se dissolvent dans un fond chargé.</p>
+  </section>
+
+  <footer>Lettres : Modak, la typo du titre actuel. Grains : 96 points et tirets détourés sur tes planches du 9 octobre. Rien n'est encore dans le jeu.</footer>
+</div>
+<script>
+(() => {
+  "use strict";
+  const DOSSIER = "tes-dessins/";
+  const TAU = Math.PI * 2;
+  const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const tirage = (graine) => { let a = graine >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+
+  /* ---------- Les grains de Tony, teints à la demande ---------- */
+  const GRAINS = {"fins":[[14,14,12,12],[54,13,11,14],[94,14,11,11],[135,11,10,18],[173,12,13,16],[215,15,9,9],[255,15,9,9],[292,10,16,20],[330,10,20,20],[372,14,16,12],[412,15,16,10],[450,12,19,16],[495,14,10,12],[533,14,14,12],[574,14,11,11],[614,14,11,11],[14,55,11,10],[55,50,10,19],[93,53,13,14],[132,49,15,22],[175,55,9,9],[214,55,11,10],[249,47,22,25],[295,54,10,11],[334,53,12,13],[373,54,14,12],[413,52,14,16],[453,53,13,13],[493,52,13,15],[535,55,9,9],[575,55,9,9],[615,55,9,9],[10,87,19,25],[56,95,8,9],[90,92,19,15],[133,92,14,15],[174,93,11,13],[210,88,20,24],[254,91,12,17],[290,90,20,19],[335,95,9,9],[371,84,18,31],[411,89,18,21],[450,93,20,13],[495,95,9,9],[534,92,11,15],[575,93,10,13],[612,94,15,12],[15,133,10,13],[52,131,15,17],[95,135,9,9],[133,128,13,23],[175,131,10,17],[209,131,22,17],[253,135,13,9],[295,135,9,9],[332,126,15,28],[369,132,21,16],[414,133,11,14],[453,131,13,17],[493,133,14,14],[534,135,12,9],[574,133,12,14],[615,134,9,11],[11,165,18,30],[51,172,17,15],[91,171,17,17],[135,175,9,9],[174,174,12,12],[213,174,13,11],[251,170,18,20],[295,175,9,9],[329,171,22,18],[376,175,8,9],[414,173,12,13],[455,173,10,13],[495,174,10,12],[536,175,7,9],[572,173,16,13],[615,175,9,9],[10,209,19,22],[51,213,18,13],[95,215,9,9],[133,213,13,14],[170,206,19,28],[210,210,20,20],[256,215,8,9],[290,215,19,9],[335,215,9,9],[372,209,16,22],[414,211,12,17],[451,213,18,13],[491,213,17,14],[534,214,12,11],[576,215,8,9],[610,212,20,16]],"gros":[[7,249,26,21],[53,254,13,11],[93,255,13,10],[127,250,26,20],[176,256,8,8],[214,254,12,11],[252,252,15,15],[290,254,19,12],[331,248,17,24],[372,254,16,11],[410,250,20,20],[455,251,10,18],[495,255,10,10],[534,250,11,19],[575,254,9,12],[611,252,18,16],[10,295,20,10],[53,295,13,10],[91,286,17,27],[132,292,16,15],[170,293,19,14],[211,292,17,16],[250,293,20,14],[292,293,16,14],[332,292,16,15],[373,291,14,18],[411,296,17,8],[449,292,21,16],[493,294,13,12],[531,293,17,13],[573,295,14,10],[614,295,12,10]]};
+  const atlas = new Image();
+  let atlasPret = false;
+  const teintes = new Map();
+  const teinte = (col) => {
+    let t = teintes.get(col);
+    if (!t && atlasPret) {
+      t = document.createElement("canvas"); t.width = atlas.naturalWidth; t.height = atlas.naturalHeight;
+      const c = t.getContext("2d"); c.drawImage(atlas, 0, 0); c.globalCompositeOperation = "source-in"; c.fillStyle = col; c.fillRect(0, 0, t.width, t.height);
+      teintes.set(col, t);
+    }
+    return t;
+  };
+  // Les grains ne sont pas peints tout de suite : on les note dans un « plan » (position, sens,
+  // taille, forme, couleur), qu'on rejoue ensuite à chaque image. C'est ce qui permet de les animer
+  // un par un sans tout recalculer, et d'en poser des milliers.
+  let plan = null;
+  const grain = (c, rng, x, y, ang, taille, col) => {
+    const gi = Math.floor(rng() * GRAINS.fins.length);
+    let ci = plan.cols.indexOf(col); if (ci < 0) { plan.cols.push(col); ci = plan.cols.length - 1; }
+    plan.g.push(x, y, ang, taille, gi, ci);
+  };
+
+  /* ---------- Les lettres : un masque qui tremble, et la distance au bord ---------- */
+  // La distance au bord dit où l'on est dans la lettre (le bord, le creux, le cœur du trait),
+  // et sa pente donne le sens des grains : ils tournent avec la lettre.
+  const caches = new Map();
+  const masque = (W, H, dispo, mot) => {
+    const cle = `${W}x${H}:${dispo}:${mot}`;
+    if (caches.has(cle)) return caches.get(cle);
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const c = cv.getContext("2d"), lignes = dispo === "une" ? [`Tricky ${mot}`] : ["Tricky", mot];
+    // Modak serre ses lettres jusqu'à les souder : en pointillé, elles fondraient en une seule masse.
+    c.font = "400 100px Modak, Geist, sans-serif"; c.letterSpacing = "7px";
+    const larg = Math.max(...lignes.map((l) => c.measureText(l).width));
+    const interligne = 0.78, taille = Math.min((W * 0.94) / larg * 100, (H * 0.98) / (lignes.length * interligne * 1.18 + 0.12));
+    c.font = `400 ${taille}px Modak, Geist, sans-serif`; c.letterSpacing = `${taille * 0.07}px`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#fff";
+    const haut = lignes.length * taille * interligne;
+    lignes.forEach((l, i) => c.fillText(l, W / 2, H / 2 - haut / 2 + taille * interligne * (i + 0.5) + taille * 0.08));
+    const px = c.getImageData(0, 0, W, H).data;
+    // Le tremblement : on lit le masque un peu à côté, selon des ondes lentes.
+    const rng = tirage(4242), A = taille * 0.018, ph = [0, 1, 2, 3].map(() => rng() * TAU);
+    const m = new Uint8Array(W * H);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const sx = Math.round(x + A * (Math.sin(y / (taille * 0.37) + ph[0]) * 0.6 + Math.sin(y / (taille * 0.11) + ph[1]) * 0.4));
+      const sy = Math.round(y + A * (Math.sin(x / (taille * 0.41) + ph[2]) * 0.6 + Math.sin(x / (taille * 0.13) + ph[3]) * 0.4));
+      if (sx >= 0 && sy >= 0 && sx < W && sy < H && px[(sy * W + sx) * 4 + 3] > 127) m[y * W + x] = 1;
+    }
+    // Distance en chanfrein (3-4), dedans et dehors.
+    const dist = (dedans) => {
+      const d = new Float32Array(W * H), INF = 1e9;
+      for (let i = 0; i < W * H; i++) d[i] = m[i] === dedans ? INF : 0;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; if (!d[i]) continue; let v = d[i];
+        if (x > 0) v = Math.min(v, d[i - 1] + 3); if (y > 0) { v = Math.min(v, d[i - W] + 3); if (x > 0) v = Math.min(v, d[i - W - 1] + 4); if (x < W - 1) v = Math.min(v, d[i - W + 1] + 4); } d[i] = v; }
+      for (let y = H - 1; y >= 0; y--) for (let x = W - 1; x >= 0; x--) { const i = y * W + x; if (!d[i]) continue; let v = d[i];
+        if (x < W - 1) v = Math.min(v, d[i + 1] + 3); if (y < H - 1) { v = Math.min(v, d[i + W] + 3); if (x < W - 1) v = Math.min(v, d[i + W + 1] + 4); if (x > 0) v = Math.min(v, d[i + W - 1] + 4); } d[i] = v; }
+      for (let i = 0; i < W * H; i++) d[i] /= 3;
+      return d;
+    };
+    const dIn = dist(1), dOut = dist(0), dedans = [], bord = [];
+    for (let i = 0; i < W * H; i++) { if (m[i]) dedans.push(i); else if (dOut[i] < taille * 0.025) bord.push(i); }
+    // Le masque plein, pour l'ombre et les traits pleins.
+    const plein = (seuil) => { const cv2 = document.createElement("canvas"); cv2.width = W; cv2.height = H; const c2 = cv2.getContext("2d"), id = c2.createImageData(W, H);
+      for (let i = 0; i < W * H; i++) if (m[i] && dIn[i] <= seuil) { id.data[i * 4] = id.data[i * 4 + 1] = id.data[i * 4 + 2] = 255; id.data[i * 4 + 3] = 255; }
+      c2.putImageData(id, 0, 0); return cv2; };
+    const M = { W, H, m, dIn, dOut, dedans: Int32Array.from(dedans), bord: Int32Array.from(bord), taille, plein, pleins: new Map() };
+    M.pleinDe = (seuil, col) => { const cle2 = seuil + col; if (!M.pleins.has(cle2)) { const p = plein(seuil), c3 = p.getContext("2d"); c3.globalCompositeOperation = "source-in"; c3.fillStyle = col; c3.fillRect(0, 0, W, H); M.pleins.set(cle2, p); } return M.pleins.get(cle2); };
+    caches.set(cle, M);
+    return M;
+  };
+  // Le sens du trait à cet endroit : perpendiculaire à la pente de la distance.
+  const sens = (M, i) => { const d = M.dIn, W = M.W; return Math.atan2(d[i + W] - d[i - W], d[i + 1] - d[i - 1]) + Math.PI / 2; };
+  // Sème `n` grains parmi les pixels qui passent le filtre.
+  const semer = (c, M, rng, liste, n, filtre, { taille, cols, desordre = 0.35, decal = 0 }) => {
+    n *= etat.densite;
+    let poses = 0, essais = 0;
+    while (poses < n && essais < n * 6) {
+      essais++;
+      const i = liste[Math.floor(rng() * liste.length)];
+      if (!filtre(i)) continue;
+      const x = i % M.W, y = (i / M.W) | 0;
+      // Le désordre : plus il monte, plus les grains tournent librement et s'écartent de leur place.
+      const dz = DESORDRES[etat.desordre], ecart = taille * dz.ecart;
+      const ang = (M.m[i] ? sens(M, i) : rng() * TAU) + (rng() - 0.5) * TAU * Math.min(1, desordre * dz.tour);
+      grain(c, rng, x + decal + (rng() - 0.5) * ecart, y + decal + (rng() - 0.5) * ecart, ang, taille * (0.7 + rng() * 0.6) * (1 + (rng() - 0.5) * dz.taille), cols[Math.floor(rng() * cols.length)]);
+      poses++;
+    }
+  };
+
+  /* ---------- Les couleurs ---------- */
+  const COULEURS = {
+    nuit: { rose: ["#f6a6ea"], magenta: ["#ff5fb8"], violet: ["#c98bff"], or: ["#ffc63d"], melange: ["#f6a6ea", "#ff5fb8", "#c98bff", "#5fe8ff", "#ffc63d"], ombre: "#2b0f52", clair: "#fff0fb" },
+    papier: { rose: ["#e07fd6"], magenta: ["#d1309a"], violet: ["#9c3f9e"], or: ["#d99a1e"], melange: ["#e07fd6", "#d1309a", "#9c3f9e", "#2fc9de", "#d99a1e"], ombre: "#f3c9e6", clair: "#ffffff" },
+  };
+  const PASTILLES = [["rose", "Rose de tes cœurs", "#f6a6ea"], ["magenta", "Magenta", "#ff5fb8"], ["violet", "Violet", "#c98bff"], ["or", "Or", "#ffc63d"], ["melange", "Mélange", "conic-gradient(#f6a6ea,#ff5fb8,#c98bff,#5fe8ff,#ffc63d,#f6a6ea)"]];
+
+  /* ---------- Les cinq manières ---------- */
+  const MANIERES = [
+    { cle: "coeur", nom: "Le cœur dans le cœur", d: "logo-1", marque: "ton ①",
+      note: "Un bord en pointillé, un fin vide, puis l'intérieur rempli en désordre : le geste de ton logo préféré, appliqué aux lettres.",
+      dessiner(c, M, rng, cols, T) {
+        // Le trait de Modak fait un quart de sa hauteur : bord, vide et cœur doivent tenir dans un huitième de chaque côté.
+        const b = M.taille * 0.03, v = M.taille * 0.075;
+        semer(c, M, rng, M.dedans, M.dedans.length / (T * T) * 0.6, (i) => M.dIn[i] < b, { taille: T * 0.8, cols, desordre: 0.1 });
+        semer(c, M, rng, M.dedans, M.dedans.length / (T * T) * 0.7, (i) => M.dIn[i] > v, { taille: T * 0.8, cols, desordre: 0.5 });
+      } },
+    { cle: "contour", nom: "Le contour en désordre", d: "logo-4", marque: "ton ④",
+      note: "Seulement le bord, épais et serré, des grains qui s'échappent un peu dehors. Les lettres sont vides : léger, aéré, très « tampon ».",
+      dessiner(c, M, rng, cols, T) {
+        semer(c, M, rng, M.dedans, M.dedans.length / (T * T) * 0.75, (i) => M.dIn[i] < M.taille * 0.045, { taille: T * 0.9, cols, desordre: 0.15 });
+        semer(c, M, rng, M.bord, M.bord.length / (T * T) * 0.12, () => true, { taille: T * 0.85, cols, desordre: 0.6 });
+      } },
+    { cle: "vrac", nom: "Rempli en vrac", d: "coeur-grand", marque: "ton grand cœur",
+      note: "Toute la lettre remplie de tirets qui suivent son mouvement, les bords qui débordent. Le plus « dessin », le plus vibrant.",
+      dessiner(c, M, rng, cols, T) {
+        semer(c, M, rng, M.dedans, M.dedans.length / (T * T) * 1.05, () => true, { taille: T * 1.15, cols, desordre: 0.22 });
+        semer(c, M, rng, M.bord, M.bord.length / (T * T) * 0.18, () => true, { taille: T, cols, desordre: 0.3 });
+      } },
+    { cle: "trait", nom: "Gros trait et pointillé", d: "logo-3", marque: "ton ③",
+      note: "Un bord plein et franc, l'intérieur pointillé en bandes obliques. Le plus lisible en petit : c'est lui pour un bouton ou une icône.",
+      dessiner(c, M, rng, cols, T) {
+        c.drawImage(M.pleinDe(M.taille * 0.032, cols[0]), 0, 0);
+        const per = M.taille * 0.16;
+        semer(c, M, rng, M.dedans, M.dedans.length / (T * T) * 0.8, (i) => { const x = i % M.W, y = (i / M.W) | 0; return M.dIn[i] > M.taille * 0.05 && Math.sin(((x - y) / per) * TAU) > -0.1; }, { taille: T * 0.9, cols, desordre: 0.5 });
+        // Le trait plein, mais à la main : quelques grains le long du bord le rendent moins net.
+        semer(c, M, rng, M.bord, M.bord.length / (T * T) * 0.2, () => true, { taille: T * 0.8, cols, desordre: 0.2 });
+      } },
+    { cle: "bulles", nom: "Les bulles floues", d: "c-bulles", marque: "ton cœur de bulles",
+      note: "Des ronds flous de plusieurs couleurs, comme ton cœur à bulles. Doux et joyeux ; il faut l'ombre pour qu'il se lise.",
+      dessiner(c, M, rng, cols, T, P) {
+        const off = document.createElement("canvas"); off.width = M.W; off.height = M.H; const o = off.getContext("2d");
+        const palette = cols.length > 1 ? cols : [cols[0], P.melange[2], P.melange[3], P.melange[1]];
+        o.globalAlpha = 0.62; const n = M.dedans.length / (T * T) * 0.45 * etat.densite;
+        for (let k = 0; k < n; k++) { const i = M.dedans[Math.floor(rng() * M.dedans.length)]; o.fillStyle = palette[Math.floor(rng() * palette.length)]; o.beginPath(); o.arc(i % M.W, (i / M.W) | 0, T * (0.5 + rng() * 0.6), 0, TAU); o.fill(); }
+        c.save(); c.filter = `blur(${Math.max(1, T * 0.22)}px)`; c.drawImage(off, 0, 0); c.restore();
+      } },
+  ];
+
+  /* ---------- Les réglages ---------- */
+  const DESORDRES = { calme: { tour: 0.5, ecart: 0, taille: 0 }, main: { tour: 1.3, ecart: 0.9, taille: 0.5 }, tempete: { tour: 2.6, ecart: 2.2, taille: 0.9 } };
+  const FREMISSEMENTS = { arret: 0, lent: 340, normal: 170, rapide: 85 };
+  const etat = {
+    desordre: "main", mot: "Quizz", fond: "nuit", dispo: "deux", couleur: "rose", ombre: true, base: 1, image: 0, hero: "coeur",
+    densite: 1.8,
+    fremir: reduit ? "arret" : "normal",
+    arrivee: reduit ? "aucune" : "pluie",
+    duree: 1.8,
+    continu: reduit ? "aucun" : "vague",
+    battement: !reduit,
+  };
+
+  /* ---------- Construire le plan d'un titre ---------- */
+  // Le plan garde : les grains (6 nombres chacun), leurs couleurs, et une « couche » pour ce qui
+  // n'est pas en grains (le trait plein du ③, les bulles floues).
+  const construire = (W, H, dpr, maniere, image) => {
+    const M = masque(W, H, etat.dispo, etat.mot), P = COULEURS[etat.fond], cols = P[etat.couleur];
+    const T = Math.max(2, M.taille * 0.042);
+    const couche = document.createElement("canvas"); couche.width = Math.round(W * dpr); couche.height = Math.round(H * dpr);
+    const cc = couche.getContext("2d"); cc.setTransform(dpr, 0, 0, dpr, 0, 0);
+    plan = { g: [], cols: [], couche, M, P, W, H };
+    maniere.dessiner(cc, M, tirage(etat.base * 7919 + image * 104729 + maniere.cle.length * 31), cols, T, P);
+    const fait = plan; plan = null;
+    fait.g = Float32Array.from(fait.g);
+    fait.n = fait.g.length / 6;
+    // Un hasard fixe par grain, pour décaler son départ et sa phase.
+    const r = tirage(17); fait.h = Float32Array.from({ length: fait.n }, () => r());
+    return fait;
+  };
+
+  /* ---------- Les animations ---------- */
+  const lisse = (q) => 1 - (1 - q) ** 3;
+  const rebond = (q) => { const n = 7.5625, d = 2.75; if (q < 1 / d) return n * q * q; if (q < 2 / d) return n * (q -= 1.5 / d) * q + 0.75; if (q < 2.5 / d) return n * (q -= 2.25 / d) * q + 0.9375; return n * (q -= 2.625 / d) * q + 0.984375; };
+  const ressort = (q) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * (q - 1) ** 3 + c1 * (q - 1) ** 2; };
+  const borne = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  // La part de chaque grain dans l'arrivée : quand il part, selon sa place et son hasard.
+  const ARRIVEES = {
+    aucune: null,
+    // Les grains tombent du haut, colonne après colonne, et rebondissent en se posant.
+    pluie: { depart: (x, W, h) => (x / W) * 0.55 + h * 0.25, place(q, x, y, ang, s, h, W, H) { const e = rebond(q); return [x, y - (1 - e) * (H * (0.7 + h * 0.6)), ang + (1 - q) * (h - 0.5) * 3, s, q > 0 ? 1 : 0]; } },
+    // Le titre s'écrit de gauche à droite, chaque grain éclot comme une pointe de stylo qui se pose.
+    trace: { depart: (x, W, h) => (x / W) * 0.85 + h * 0.08, place(q, x, y, ang, s, h) { return [x, y, ang, s * ressort(q), q > 0 ? Math.min(1, q * 3) : 0]; } },
+    // Les grains arrivent de partout en tourbillonnant et se rassemblent.
+    envol: { depart: (x, W, h) => h * 0.45, place(q, x, y, ang, s, h, W, H) { const e = lisse(q), a = h * TAU * 7, rr = Math.max(W, H) * (0.6 + h * 0.5); return [x + Math.cos(a) * rr * (1 - e), y + Math.sin(a) * rr * (1 - e), ang + (1 - e) * 9, s * (0.4 + 0.6 * e), Math.min(1, q * 2)]; } },
+  };
+  // Ce qui continue une fois le titre posé : une vague qui passe, ou des grains qui scintillent.
+  const CONTINUS = {
+    aucun: null,
+    vague: (x, y, ang, s, h, t, W, H) => [x, y + Math.sin(t * 2.2 - (x / W) * 7) * H * 0.025, ang, s, 1],
+    scintille: (x, y, ang, s, h, t) => { const b = Math.max(0, Math.sin(t * 2.6 + h * 60)) ** 12; return [x, y, ang + b * 0.6, s * (1 + b * 0.7), 1]; },
+    respire: (x, y, ang, s, h, t, W, H) => { const k = 1 + Math.sin(t * 1.6) * 0.035; return [W / 2 + (x - W / 2) * k, H / 2 + (y - H / 2) * k, ang, s * (1 + Math.sin(t * 1.6 - h * 2) * 0.12), 1]; },
+  };
+
+  /* ---------- Peindre un plan ---------- */
+  // `p` : avancée de l'arrivée (1 = posé) ; `t` : temps en secondes pour les animations continues.
+  const peindrePlan = (c, pl, dpr, p, t, continu) => {
+    const { W, H, M, P } = pl;
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, c.canvas.width, c.canvas.height);
+    const fondu = lisse(borne(p * 1.4));
+    // Ce qui n'est pas en grains suit la vague par bandes verticales, pour ne pas rester figé sous les grains.
+    const bandes = (img, dx, dy, alpha) => {
+      c.globalAlpha = alpha;
+      if (continu !== CONTINUS.vague) { c.setTransform(dpr, 0, 0, dpr, 0, 0); c.drawImage(img, dx, dy, W, H); return; }
+      const n = 48, lw = W / n;
+      for (let i = 0; i < n; i++) { const x = i * lw, oy = Math.sin(t * 2.2 - ((x + lw / 2) / W) * 7) * H * 0.025; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.drawImage(img, (x / W) * img.width, 0, (lw / W) * img.width + 1, img.height, x + dx, dy + oy, lw + 0.5, H); }
+    };
+    if (etat.ombre) { const dec = Math.max(2, M.taille * 0.035); bandes(M.pleinDe(M.taille, P.ombre), dec, dec * 1.2, (etat.fond === "nuit" ? 0.9 : 0.8) * fondu); }
+    bandes(pl.couche, 0, 0, fondu);
+    c.globalAlpha = 1;
+    const anim = p < 1 ? ARRIVEES[etat.arrivee] : null, g = pl.g;
+    const teints = pl.cols.map((col) => teinte(col));
+    for (let i = 0; i < pl.n; i++) {
+      let x = g[i * 6], y = g[i * 6 + 1], ang = g[i * 6 + 2], s = g[i * 6 + 3], a = 1;
+      const h = pl.h[i];
+      if (anim) { const d = anim.depart(x, W, h), q = borne((p * 1.45 - d) / 0.55); if (q <= 0) continue; [x, y, ang, s, a] = anim.place(q, x, y, ang, s, h, W, H); }
+      if (continu) { let a2; [x, y, ang, s, a2] = continu(x, y, ang, s, h, t, W, H); a *= a2; }
+      if (a <= 0.01) continue;
+      const tt = teints[g[i * 6 + 5]], [gx, gy, gw, gh] = GRAINS.fins[g[i * 6 + 4]];
+      c.globalAlpha = a;
+      if (!tt) { c.setTransform(dpr, 0, 0, dpr, 0, 0); c.fillStyle = pl.cols[g[i * 6 + 5]]; c.beginPath(); c.arc(x, y, s * 0.3, 0, TAU); c.fill(); continue; }
+      const k = s / Math.max(gw, gh), co = Math.cos(ang) * k * dpr, si = Math.sin(ang) * k * dpr;
+      c.setTransform(co, si, -si, co, x * dpr, y * dpr);
+      c.drawImage(tt, gx, gy, gw, gh, -gw / 2, -gh / 2, gw, gh);
+    }
+    c.globalAlpha = 1;
+  };
+
+  /* ---------- Les toiles : l'écran titre et les cinq cartes ---------- */
+  const toiles = [];
+  const nouvelleToile = (cnv, maniereDe, estHero) => {
+    const toile = { el: cnv, maniereDe, estHero, plan: null, cle: "", debut: -1, sale: true };
+    toile.peindre = (now) => {
+      try {
+        const b = cnv.getBoundingClientRect(); if (b.width < 20) return;
+        const ratio = etat.dispo === "une" ? 0.27 : 0.56, W = Math.round(b.width), H = Math.round(W * ratio);
+        cnv.style.aspectRatio = `${W} / ${H}`;
+        const dpr = Math.min(2, devicePixelRatio || 1);
+        if (cnv.width !== Math.round(W * dpr) || cnv.height !== Math.round(H * dpr)) { cnv.width = Math.round(W * dpr); cnv.height = Math.round(H * dpr); }
+        const m = maniereDe(), image = FREMISSEMENTS[etat.fremir] ? etat.image : 0;
+        const cle = [W, H, dpr, m.cle, image, etat.dispo, etat.mot, etat.couleur, etat.fond, etat.desordre, etat.densite, etat.base, atlasPret].join("|");
+        if (cle !== toile.cle) { toile.plan = construire(W, H, dpr, m, image); toile.cle = cle; }
+        const p = toile.estHero && etat.pFixe != null ? etat.pFixe : toile.debut < 0 || !ARRIVEES[etat.arrivee] ? 1 : borne((now - toile.debut) / (etat.duree * 1000));
+        const continu = estHero && p >= 1 ? CONTINUS[etat.continu] : null;
+        peindrePlan(cnv.getContext("2d"), toile.plan, dpr, p, now / 1000, continu);
+        toile.sale = false;
+        return p < 1 || !!continu;
+      } catch (err) { console.error(err); }
+    };
+    toiles.push(toile);
+    new ResizeObserver(() => { toile.sale = true; }).observe(cnv);
+    return toile;
+  };
+
+  const grille = document.getElementById("grille");
+  for (const m of MANIERES) {
+    const art = document.createElement("article"); art.className = "maniere";
+    art.innerHTML = `<div class="tete"><img data-src="${m.d}" data-papier="1" alt="Ton dessin d'origine"><div><h3>${m.nom}</h3><em>d'après ${m.marque}</em></div></div>
+      <div class="scene"><canvas role="img" aria-label="Le titre Tricky Quizz, manière « ${m.nom} »."></canvas></div>
+      <p>${m.note}</p><button type="button" class="bouton choisir" aria-pressed="${m.cle === etat.hero}">Mettre sur l'écran titre</button>`;
+    grille.append(art);
+    nouvelleToile(art.querySelector("canvas"), () => m, false);
+    art.querySelector(".choisir").addEventListener("click", (ev) => {
+      etat.hero = m.cle; for (const x of document.querySelectorAll(".choisir")) x.setAttribute("aria-pressed", String(x === ev.currentTarget));
+      hero.debut = performance.now(); hero.sale = true;
+      document.getElementById("ecran").scrollIntoView({ behavior: reduit ? "auto" : "smooth", block: "center" });
+    });
+  }
+  const hero = nouvelleToile(document.getElementById("hero"), () => MANIERES.find((m) => m.cle === etat.hero), true);
+
+  /* ---------- L'horloge ---------- */
+  const visible = (el) => { const b = el.getBoundingClientRect(); return b.width > 0 && b.bottom > -60 && b.top < innerHeight + 60; };
+  const toutSali = () => { for (const t of toiles) t.sale = true; };
+  const rejouer = () => { const now = performance.now(); for (const t of toiles) if (visible(t.el)) { t.debut = now; t.sale = true; } };
+  let pret = false;
+  const boucle = (now) => {
+    const per = FREMISSEMENTS[etat.fremir];
+    if (per) { const img = Math.floor(now / per) % 3; if (img !== etat.image) { etat.image = img; toutSali(); } }
+    if (pret) for (const t of toiles) {
+      if (!visible(t.el)) continue;
+      const enCours = (t.debut >= 0 && now - t.debut < etat.duree * 1000 + 50) || (t.estHero && CONTINUS[etat.continu]);
+      if (t.sale || enCours) t.peindre(now);
+    }
+    requestAnimationFrame(boucle);
+  };
+
+  /* ---------- Images et commandes ---------- */
+  const poserImages = () => {
+    for (const img of document.querySelectorAll("img[data-src]")) {
+      const n = img.dataset.src, nuit = !img.dataset.papier && etat.fond === "nuit" && /^(logo|texture|coeur)/.test(n);
+      const src = `${DOSSIER}${n}${nuit ? "-n" : ""}.webp`;
+      if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+    }
+  };
+  const presser = (attr, val) => { for (const x of document.querySelectorAll(`button[data-${attr}]`)) x.setAttribute("aria-pressed", String(x.dataset[attr] === String(val))); };
+  const bascule = (attr, cle, apres) => {
+    presser(attr, etat[cle]);
+    for (const b of document.querySelectorAll(`button[data-${attr}]`)) b.addEventListener("click", () => {
+      etat[cle] = b.dataset[attr]; presser(attr, etat[cle]);
+      document.body.dataset.fond = etat.fond; poserImages(); toutSali(); apres?.();
+    });
+  };
+  bascule("fond", "fond"); bascule("dispo", "dispo"); bascule("mot", "mot"); bascule("desordre", "desordre");
+  bascule("fremissement", "fremir");
+  bascule("arrivee", "arrivee", rejouer);
+  bascule("continu", "continu");
+  const pastilles = document.getElementById("pastilles");
+  for (const [cle, nom, fond] of PASTILLES) {
+    const b = document.createElement("button"); b.type = "button"; b.style.setProperty("--c", fond); b.title = nom; b.setAttribute("aria-label", nom); b.setAttribute("aria-pressed", String(cle === etat.couleur));
+    b.addEventListener("click", () => { etat.couleur = cle; for (const x of pastilles.children) x.setAttribute("aria-pressed", String(x === b)); toutSali(); });
+    pastilles.append(b);
+  }
+  const interrupteur = (id, cle, apres) => { const b = document.getElementById(id); b.setAttribute("aria-pressed", String(etat[cle])); b.addEventListener("click", () => { etat[cle] = !etat[cle]; b.setAttribute("aria-pressed", String(etat[cle])); toutSali(); apres?.(); }); };
+  const logo = document.querySelector(".logo-anime");
+  const poserBattement = () => logo.classList.toggle("immobile", !etat.battement);
+  interrupteur("ombre", "ombre"); interrupteur("battement", "battement", poserBattement); poserBattement();
+  // Les curseurs : la densité redessine (avec un temps de grâce, le calcul est lourd), la durée rejoue.
+  const curseur = (id, cle, sortie, format, apres) => {
+    const el = document.getElementById(id), out = document.getElementById(sortie);
+    el.value = etat[cle]; out.textContent = format(etat[cle]);
+    let attente = 0;
+    el.addEventListener("input", () => { etat[cle] = +el.value; out.textContent = format(etat[cle]); clearTimeout(attente); attente = setTimeout(() => { toutSali(); apres?.(); }, 120); });
+  };
+  const virgule = (v, n = 1) => v.toFixed(n).replace(".", ",");
+  curseur("densite", "densite", "densite-val", (v) => `×${virgule(v)}`);
+  curseur("duree", "duree", "duree-val", (v) => `${virgule(v)} s`, rejouer);
+  document.getElementById("rejouer").addEventListener("click", rejouer);
+  document.getElementById("redessiner").addEventListener("click", () => { etat.base++; toutSali(); });
+  // Pour mesurer depuis la console : le coût d'une image, en millisecondes.
+  window.mesurer = (n = 10) => { const t0 = performance.now(), now = t0; for (let i = 0; i < n; i++) hero.peindre(now + i * 16); return (performance.now() - t0) / n; };
+  // …et l'arrivée de l'écran titre arrêtée à un instant : instant(0.4) = 40 % du chemin.
+  window.instant = (p) => { etat.pFixe = p; hero.sale = true; hero.peindre(performance.now()); };
+  window.figer = () => { etat.fremir = "arret"; etat.continu = "aucun"; etat.arrivee = "aucune"; presser("fremissement", "arret"); presser("continu", "aucun"); presser("arrivee", "aucune"); toutSali(); };
+
+  document.body.dataset.fond = etat.fond;
+  poserImages();
+  atlas.onload = () => { atlasPret = true; toutSali(); };
+  atlas.src = DOSSIER + "grains.png";
+  // Les lettres attendent la typo : un masque fait avec la police de secours serait faux, et gardé en cache.
+  (document.fonts ? document.fonts.load("400 100px Modak").catch(() => {}) : Promise.resolve()).then(() => { caches.clear(); pret = true; toutSali(); rejouer(); });
+  requestAnimationFrame(boucle);
+})();
+</script>
+</body></html>

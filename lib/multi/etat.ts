@@ -1,6 +1,7 @@
 import { and, eq } from "drizzle-orm";
 import { partie, partieJoueur, partieReponse } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
+import { emoteVive } from "@/lib/figure/emotes";
 import { type PlayableQuestion, withoutSolution } from "@/lib/duel/etat";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { questionTimerSeconds, tempsDeReponse } from "@/lib/duel/scoring";
@@ -17,8 +18,7 @@ import type { SessionQuestion } from "@/lib/quiz/queries";
  * Ce que la salle sonde chaque seconde.
  *
  * Même discrétion qu'en duel pendant la partie : personne ne sait si une
- * réponse est juste, ni le score de quiconque. On voit seulement qui a
- * répondu et qui s'est engagé. Tout se découvre au classement.
+ * réponse est juste, ni le score de quiconque. Tout se découvre au classement.
  */
 
 export interface JoueurVu {
@@ -29,6 +29,13 @@ export interface JoueurVu {
   aRepondu: boolean;
   /** S'est engagé — sa question est finie. */
   aMise: boolean;
+  /**
+   * L'emote qu'il joue en ce moment — l'emoji, tel quel. Vide s'il n'en joue
+   * aucune. Diffusée comme qui a répondu : un champ d'état, poli chaque
+   * seconde. Ne dure que le temps d'une boucle — l'écran le montre, puis
+   * l'ignore.
+   */
+  emote: string | null;
   /** Les vies qu'il lui reste. Trois hors royale, où la colonne ne sert à rien. */
   vies: number;
   /**
@@ -199,6 +206,7 @@ export async function lireEtatDePartie(
       abandonne: j.abandonne,
       aRepondu: !!r,
       aMise: r?.confidence != null,
+      emote: emoteVive(j),
       vies: j.vies,
       elimine: royale && estElimine(j),
     };

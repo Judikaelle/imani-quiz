@@ -1,0 +1,1178 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Point par point</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=IBM+Plex+Mono:wght@400;600&family=Lexend:wght@400;600;800&family=Silkscreen:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playwrite+FR+Moderne:wght@100..400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap">
+<style>
+/* La page elle-même : du papier, une encre, une touche de rose Riso.
+   Une seule apparence, choisie : c'est une feuille de dessin. */
+:root {
+  color-scheme: light;
+  --papier: #f4f4ef;
+  --papier2: #eaeae2;
+  --carte: #fbfbf8;
+  --encre: #151515;
+  --gris: #62625b;
+  --filet: #d4d4ca;
+  --rose: #ff48b0;
+  --bleu: #0078bf;
+  --jaune: #ffe800;
+  --titre: "Doto", "DotGothic16", ui-monospace, Menlo, monospace;
+  --texte: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+* { box-sizing: border-box; }
+html { background: var(--papier); }
+body {
+  margin: 0; background: var(--papier); color: var(--encre);
+  font-family: var(--texte); font-size: 16.5px; line-height: 1.55;
+  padding-inline: 16px; padding-block: 34px 90px;
+}
+.page { max-width: 1180px; margin: 0 auto; }
+a { color: var(--encre); text-decoration-color: var(--rose); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+button, input { font: inherit; }
+:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+code { font-family: var(--mono); font-size: .86em; background: var(--papier2); border-radius: 4px; padding: 1px 5px; }
+
+.pointilles { height: 10px; margin: 56px 0 44px; background: radial-gradient(circle, var(--encre) 1.8px, transparent 2.2px) 0 50% / 13px 10px repeat-x; }
+
+/* ---------- En-tête ---------- */
+.haut { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); column-gap: 32px; row-gap: 16px; align-items: center; }
+.haut > :not(.haut-deco) { grid-column: 1; }
+.haut-deco { grid-column: 2; grid-row: 1 / span 4; width: 100%; max-width: 470px; height: auto; justify-self: end; pointer-events: none; }
+.haut-deco .courbe { fill: none; stroke: var(--encre); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 0 15; animation: defile 2.4s linear infinite; }
+.haut-deco .courbe.rose { stroke: var(--rose); stroke-width: 11; stroke-dasharray: 0 24; animation-duration: 3.6s; }
+@keyframes defile { to { stroke-dashoffset: -60; } }
+.surtitre { margin: 0; font-family: var(--mono); font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--gris); }
+h1 {
+  position: relative; margin: 0; max-width: 11ch;
+  font-family: var(--titre); font-weight: 900; font-size: clamp(56px, 9.5vw, 128px); line-height: .88; letter-spacing: -.01em;
+  text-shadow: 5px 4px 0 var(--rose);
+}
+.chapeau { position: relative; margin: 8px 0 0; max-width: 60ch; font-size: 1.16em; }
+.chapeau em { font-style: normal; background: linear-gradient(transparent 55%, var(--jaune) 55% 90%, transparent 90%); }
+.sommaire { position: relative; display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 6px; font-weight: 600; }
+
+h2 { margin: 0 0 10px; font-weight: 800; font-size: clamp(30px, 4.6vw, 48px); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+.lede { margin: 0 0 26px; max-width: 64ch; color: var(--gris); font-size: 1.06em; }
+.etiquette-section { margin: 0 0 8px; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--rose); }
+
+/* ---------- Tes gestes, en code ---------- */
+.reglages { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-bottom: 18px; font-weight: 600; font-size: 14.5px; }
+.reglages label { display: flex; align-items: center; gap: 10px; }
+input[type="range"] { accent-color: var(--rose); width: 150px; }
+.gestes { --taille: 6; --ecart: 15; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.geste { display: grid; gap: 10px; align-content: start; padding: 14px; background: var(--carte); border: 2px solid var(--encre); border-radius: 6px; }
+.geste h3 { margin: 0; font-size: 18px; font-weight: 800; }
+.geste .vue { aspect-ratio: 4 / 3; max-width: 100%; display: grid; place-items: center; background: var(--papier); border-radius: 4px; overflow: hidden; }
+.geste .vue svg, .geste .vue canvas { width: 100%; height: 100%; display: block; }
+.geste pre { margin: 0; padding: 8px 10px; overflow-x: auto; font-family: var(--mono); font-size: 12px; line-height: 1.45; background: var(--encre); color: #f4f4ef; border-radius: 4px; }
+.geste p { margin: 0; font-size: 14px; color: var(--gris); }
+.g-courbe { fill: none; stroke: var(--encre); stroke-linecap: round; stroke-width: var(--taille); stroke-dasharray: 0 var(--ecart); animation: defile-var 2.5s linear infinite; }
+.g-gros { fill: none; stroke: var(--rose); stroke-linecap: round; stroke-width: calc(var(--taille) * 2.4); stroke-dasharray: 0 calc(var(--ecart) * 2.1); }
+.g-tirets { fill: none; stroke: var(--bleu); stroke-linecap: round; stroke-width: calc(var(--taille) * 1.6); stroke-dasharray: calc(var(--ecart) * 1.2) calc(var(--ecart) * 1.1); animation: defile-var 3s linear infinite reverse; }
+.g-coeur-bord { fill: none; stroke: var(--encre); stroke-linecap: round; stroke-width: var(--taille); stroke-dasharray: 0 var(--ecart); }
+@keyframes defile-var { to { stroke-dashoffset: calc(var(--ecart) * -4); } }
+
+/* ---------- Dépôt d'un dessin ---------- */
+.depot { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; margin-bottom: 30px; }
+.zone {
+  position: relative; display: grid; gap: 6px; align-content: start; padding: 16px; cursor: pointer;
+  background: var(--carte); border: 2.5px dashed var(--encre); border-radius: 8px; transition: background .2s, border-color .2s;
+}
+.zone:hover, .zone.survol { background: #fff2fa; border-color: var(--rose); }
+.zone:focus-within { outline: 3px solid var(--rose); outline-offset: 3px; }
+.zone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.zone b { font-size: 18px; }
+.zone span { font-size: 14px; color: var(--gris); }
+.zone .apercu { display: flex; align-items: center; gap: 12px; margin-top: 6px; min-height: 64px; }
+.zone canvas { width: 64px; height: 64px; object-fit: contain; background: var(--papier); border-radius: 4px; }
+.zone .motif-apercu { width: 100%; height: 44px; background: var(--encre); -webkit-mask: var(--motif) 0 50% / auto 30px repeat-x; mask: var(--motif) 0 50% / auto 30px repeat-x; }
+.panneau { display: grid; gap: 12px; align-content: start; padding: 16px; background: var(--papier2); border-radius: 8px; font-size: 14.5px; }
+.panneau label { display: grid; gap: 6px; font-weight: 700; }
+.panneau input[type="range"] { width: 100%; }
+.panneau button { justify-self: start; cursor: pointer; font-weight: 700; font-size: 14px; background: var(--carte); color: var(--encre); border: 2px solid var(--encre); border-radius: 999px; padding: 6px 14px; }
+.panneau button:hover { background: var(--jaune); }
+.statut { margin: 0; min-height: 1.4em; font-weight: 600; }
+.statut.erreur { color: #c01d4e; }
+.discret { margin: 0; color: var(--gris); font-size: 13.5px; }
+
+@media (max-width: 980px) {
+  .gestes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .depot { grid-template-columns: minmax(0, 1fr); }
+  .haut { grid-template-columns: minmax(0, 1fr); }
+  .haut-deco { grid-column: 1; grid-row: auto; max-width: 420px; }
+}
+@media (max-width: 520px) {
+  .gestes { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Les cinq DA de Tricky Quiz ---------- */
+.das { display: grid; gap: 30px; }
+.da {
+  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 26px; align-items: start;
+  padding: 18px; background: var(--carte); border: 2px solid var(--encre); border-radius: 8px;
+}
+.da-infos { display: grid; gap: 12px; }
+.da-sur { margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gris); }
+.da-infos h3 { margin: 0; font-family: var(--e-police-titre); font-weight: var(--e-titre-poids); font-size: var(--e-titre-taille); line-height: 1.05; color: var(--e-titre-couleur); }
+.da-pitch { margin: 0; }
+.nuancier { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.nuancier li { display: grid; gap: 1px; min-width: 0; font-size: 12.5px; line-height: 1.25; }
+.nuancier i { display: block; aspect-ratio: 5 / 4; max-height: 64px; border-radius: 4px; border: 1.5px solid rgba(0, 0, 0, .25); margin-bottom: 4px; }
+.nuancier code { background: none; padding: 0; font-size: 10.5px; color: var(--gris); overflow-wrap: anywhere; }
+.da dl { margin: 0; display: grid; gap: 9px; font-size: 14.5px; }
+.da dl div { display: grid; grid-template-columns: 7.8em minmax(0, 1fr); gap: 10px; }
+.da dt { font-weight: 800; }
+.da dd { margin: 0; color: #33332f; }
+
+.ecran {
+  position: relative; display: grid; gap: 11px; padding: 0 16px 16px; overflow: hidden; isolation: isolate;
+  background: var(--e-fond); color: var(--e-texte); font-family: var(--e-police-texte);
+  border-radius: var(--e-rayon); box-shadow: var(--e-ombre);
+}
+.ec-motif { height: 26px; margin: 0 -16px; background: var(--e-motif-couleur); -webkit-mask: var(--motif) 0 50% / auto 24px repeat-x; mask: var(--motif) 0 50% / auto 24px repeat-x; }
+.ec-haut { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--e-doux); }
+.ec-chrono svg { display: block; width: 42px; height: 42px; }
+.ec-chrono circle { fill: var(--e-point); transition: opacity .2s; }
+.ec-chrono circle.off { opacity: .14; }
+.ec-question {
+  margin: 0; padding: 12px 14px; rotate: var(--e-q-rot);
+  font-family: var(--e-police-q); font-weight: var(--e-q-poids); font-size: 17px; line-height: 1.25;
+  background: var(--e-q-fond); border: var(--e-q-bord); border-radius: var(--e-rayon-petit); box-shadow: var(--e-carte-ombre); text-shadow: var(--e-q-ombre);
+}
+.ec-reponses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ec-rep { display: flex; align-items: center; gap: 8px; padding: 7px 9px; font-size: 14px; background: var(--e-carte); border: var(--e-bord); border-radius: var(--e-rayon-petit); }
+.ec-rep b { flex: none; display: grid; place-items: center; width: 24px; height: 24px; font-family: var(--e-police-titre); font-weight: 700; font-size: 13px; background: var(--rc); color: var(--rt); border: var(--e-lettre-bord); border-radius: var(--e-lettre-rayon); }
+.ec-rep.choisie { background: var(--e-surligne); }
+.ec-crans { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.cran { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 3px; min-height: 34px; padding: 3px; background: var(--e-carte); border: var(--e-bord); border-radius: var(--e-rayon-petit); }
+.cran.on { background: var(--e-surligne); }
+.cran i { width: 7px; height: 7px; border-radius: 50%; background: var(--e-point); }
+.cran:not(.on) i { opacity: .38; }
+.ec-bas { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; align-items: end; }
+.ec-score { display: grid; gap: 4px; font-size: 12px; color: var(--e-doux); }
+.ec-courbe { display: block; width: 100%; height: 48px; overflow: visible; }
+.ec-courbe path { fill: none; stroke: var(--e-point); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0 9; vector-effect: non-scaling-stroke; }
+.ec-cadre { position: relative; display: grid; place-items: center; min-height: 90px; }
+.ec-dessin { display: block; width: 100%; height: auto; max-height: 190px; object-fit: contain; }
+
+/* Riso fluo : deux encres, un papier */
+[data-da="riso"] {
+  --e-fond: var(--grain), #f7f5ef;
+  --e-texte: #0078bf; --e-doux: #3f8fc6;
+  --e-carte: transparent; --e-bord: 2px solid #0078bf; --e-carte-ombre: 3px 3px 0 #ff48b0;
+  --e-q-fond: transparent; --e-q-bord: 2px solid #0078bf; --e-q-rot: 0deg; --e-q-ombre: 1.5px 1px 0 rgba(255, 72, 176, .6);
+  --e-rayon: 4px; --e-rayon-petit: 3px; --e-ombre: 0 0 0 1px rgba(0, 0, 0, .08);
+  --e-police-titre: "Bagel Fat One", "Arial Rounded MT Bold", sans-serif; --e-police-q: "IBM Plex Mono", ui-monospace, monospace;
+  --e-police-texte: "IBM Plex Mono", ui-monospace, monospace; --e-q-poids: 600;
+  --e-titre-poids: 400; --e-titre-taille: 34px; --e-titre-couleur: #ff48b0;
+  --e-lettre-bord: 0; --e-lettre-rayon: 50%;
+  --e-surligne: rgba(255, 232, 0, .8); --e-point: #ff48b0; --e-motif-couleur: #ff48b0;
+}
+[data-da="riso"] .da-infos h3 { text-shadow: 2px 2px 0 #0078bf; }
+[data-da="riso"] .cran i { box-shadow: 1.5px 1px 0 #0078bf; }
+
+/* Marges de cahier */
+[data-da="cahier"] {
+  --e-fond: linear-gradient(90deg, transparent 19%, #e8505b 19%, #e8505b calc(19% + 2px), transparent calc(19% + 2px)), repeating-linear-gradient(transparent 0 31px, #a9bde3 31px 32px), repeating-linear-gradient(90deg, transparent 0 31px, #dbe3f3 31px 32px), repeating-linear-gradient(transparent 0 7px, #dbe3f3 7px 8px), #fdfdfb;
+  --e-texte: #1c3faa; --e-doux: #4f68bd;
+  --e-carte: rgba(255, 255, 255, .55); --e-bord: 2px solid #1c3faa; --e-carte-ombre: 0 7px 12px rgba(0, 0, 0, .14);
+  --e-q-fond: #fff59d; --e-q-bord: 0; --e-q-rot: -1.5deg; --e-q-ombre: none;
+  --e-rayon: 3px; --e-rayon-petit: 255px 15px 225px 15px / 15px 225px 15px 255px; --e-ombre: 0 0 0 1px rgba(0, 0, 0, .08);
+  --e-police-titre: "Playwrite FR Moderne", "Segoe Script", "Brush Script MT", cursive; --e-police-q: "Lexend", system-ui, sans-serif;
+  --e-police-texte: "Lexend", system-ui, sans-serif; --e-q-poids: 600;
+  --e-titre-poids: 400; --e-titre-taille: 27px; --e-titre-couleur: #1c3faa;
+  --e-lettre-bord: 2px solid #1c3faa; --e-lettre-rayon: 50% 45% 55% 48%;
+  --e-surligne: linear-gradient(100deg, transparent 2%, rgba(255, 243, 92, .95) 4% 95%, transparent 97%); --e-point: #1c3faa; --e-motif-couleur: #1c3faa;
+}
+[data-da="cahier"] .ecran { padding-left: calc(19% + 14px); }
+[data-da="cahier"] .ec-motif { margin-left: calc(-19% - 14px); }
+[data-da="cahier"] .ec-dessin.marge { position: absolute; left: 1.5%; top: 26%; width: 16%; rotate: -6deg; }
+[data-da="cahier"] .cran i { border-radius: 45% 55% 50% 50%; }
+.note-prof { font-family: "Playwrite FR Moderne", "Segoe Script", cursive; font-size: 26px; line-height: 1.1; color: #d7263d; text-align: center; rotate: -6deg; }
+.note-prof::before { content: ""; position: absolute; inset: 4px 10%; border: 2.5px solid #d7263d; border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%; }
+.note-prof small { display: block; font-size: 13px; }
+
+/* Cyanotype : schémas au bleu de Prusse */
+[data-da="cyan"] {
+  --e-fond: var(--grain), radial-gradient(ellipse at 40% 25%, #2458a6, #13326b 78%);
+  --e-texte: #eef4ff; --e-doux: #a9c1ea;
+  --e-carte: rgba(238, 244, 255, .05); --e-bord: 1.5px solid #eef4ff; --e-carte-ombre: none;
+  --e-q-fond: rgba(238, 244, 255, .06); --e-q-bord: 1.5px solid #eef4ff; --e-q-rot: 0deg; --e-q-ombre: none;
+  --e-rayon: 3px; --e-rayon-petit: 0; --e-ombre: none;
+  --e-police-titre: "Big Shoulders Stencil Display", "Big Shoulders Stencil", "Arial Narrow", sans-serif; --e-police-q: "IBM Plex Mono", ui-monospace, monospace;
+  --e-police-texte: "IBM Plex Mono", ui-monospace, monospace; --e-q-poids: 600;
+  --e-titre-poids: 900; --e-titre-taille: 38px; --e-titre-couleur: #1d4a8f;
+  --e-lettre-bord: 1.5px solid #eef4ff; --e-lettre-rayon: 0;
+  --e-surligne: linear-gradient(transparent 76%, rgba(255, 138, 61, .9) 76% 86%, transparent 86%); --e-point: #eef4ff; --e-motif-couleur: #a9c1ea;
+}
+[data-da="cyan"] .ec-question { position: relative; }
+[data-da="cyan"] .ec-question::after { content: "← 118 mm →"; position: absolute; right: 0; bottom: -17px; font-size: 10px; letter-spacing: .1em; color: #a9c1ea; }
+[data-da="cyan"] .ec-cadre { border: 1px dashed rgba(238, 244, 255, .5); padding: 8px; }
+[data-da="cyan"] .ec-cadre::after { content: "FIG. 1 : SUJET NON IDENTIFIÉ"; position: absolute; left: 6px; bottom: -16px; font-size: 9.5px; letter-spacing: .08em; color: #a9c1ea; white-space: nowrap; }
+
+/* Point de croix : 8-bit brodé */
+[data-da="croix"] {
+  --e-fond: radial-gradient(circle, rgba(70, 50, 25, .17) .9px, transparent 1.3px) 0 0 / 6px 6px, linear-gradient(90deg, rgba(120, 100, 70, .05) 1px, transparent 1px) 0 0 / 6px 6px, #f3efe6;
+  --e-texte: #1a1a1a; --e-doux: #6b5d4b;
+  --e-carte: #fbf8f1; --e-bord: 3px dashed #c72b3b; --e-carte-ombre: none;
+  --e-q-fond: #fbf8f1; --e-q-bord: 3px dashed #14aad0; --e-q-rot: 0deg; --e-q-ombre: none;
+  --e-rayon: 0; --e-rayon-petit: 0; --e-ombre: 0 0 0 1px rgba(0, 0, 0, .08);
+  --e-police-titre: "Silkscreen", ui-monospace, monospace; --e-police-q: "Lexend", system-ui, sans-serif;
+  --e-police-texte: "Lexend", system-ui, sans-serif; --e-q-poids: 600;
+  --e-titre-poids: 700; --e-titre-taille: 27px; --e-titre-couleur: #c72b3b;
+  --e-lettre-bord: 0; --e-lettre-rayon: 0;
+  --e-surligne: repeating-linear-gradient(45deg, rgba(199, 43, 59, .2) 0 2px, transparent 2px 6px), #fbf8f1; --e-point: #c72b3b; --e-motif-couleur: #14aad0;
+}
+[data-da="croix"] .cran i { width: 9px; height: 9px; border-radius: 0; background: linear-gradient(45deg, transparent 38%, var(--e-point) 38% 62%, transparent 62%), linear-gradient(-45deg, transparent 38%, var(--e-point) 38% 62%, transparent 62%); }
+[data-da="croix"] .ec-chrono circle { rx: 0; }
+[data-da="croix"] .ec-cadre { aspect-ratio: 1; max-width: 190px; justify-self: center; width: 100%; border-radius: 50%; border: 7px solid #c98b4f; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .15), 0 3px 0 #8a5a2b; padding: 16%; background: #f3efe6; }
+
+/* Constellations : relier les points */
+[data-da="nuit"] {
+  --e-fond: radial-gradient(1.4px 1.4px at 12% 18%, #fff 60%, transparent 100%), radial-gradient(1px 1px at 78% 11%, #fff 60%, transparent 100%), radial-gradient(1.2px 1.2px at 44% 52%, #fff 60%, transparent 100%), radial-gradient(1px 1px at 90% 64%, #fff 60%, transparent 100%), radial-gradient(1.5px 1.5px at 23% 86%, #fff 60%, transparent 100%), radial-gradient(1px 1px at 63% 90%, #fff 60%, transparent 100%), radial-gradient(1px 1px at 6% 58%, #fff 60%, transparent 100%), radial-gradient(ellipse at 75% 0%, #22497f, transparent 62%), linear-gradient(#0b1d3a, #16335e);
+  --e-texte: #f3f1e6; --e-doux: #9fb3d6;
+  --e-carte: rgba(255, 255, 255, .05); --e-bord: 1.5px dotted #ffd98a; --e-carte-ombre: none;
+  --e-q-fond: rgba(255, 255, 255, .06); --e-q-bord: 1.5px dotted #ffd98a; --e-q-rot: 0deg; --e-q-ombre: none;
+  --e-rayon: 18px; --e-rayon-petit: 12px; --e-ombre: none;
+  --e-police-titre: "Fraunces", Georgia, serif; --e-police-q: "Fraunces", Georgia, serif;
+  --e-police-texte: "Lexend", system-ui, sans-serif; --e-q-poids: 500;
+  --e-titre-poids: 600; --e-titre-taille: 32px; --e-titre-couleur: #16335e;
+  --e-lettre-bord: 1.5px solid #ffd98a; --e-lettre-rayon: 50%;
+  --e-surligne: rgba(255, 217, 138, .16); --e-point: #ffd98a; --e-motif-couleur: rgba(255, 217, 138, .75);
+}
+[data-da="nuit"] .da-infos h3 { font-style: italic; }
+[data-da="nuit"] .cran i, [data-da="nuit"] .ec-chrono circle { filter: drop-shadow(0 0 3px #ffd98a); }
+[data-da="nuit"] .cran.on i { background: #fff7d6; }
+
+@media (max-width: 900px) {
+  .da { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 460px) {
+  .da dl div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ecran { padding-inline: 12px; }
+  .ec-motif { margin-inline: -12px; }
+  .ec-rep { font-size: 13px; padding: 6px; }
+}
+
+/* ---------- Dix DA hors du jeu ---------- */
+.galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 22px; }
+.libre { display: flex; flex-direction: column; background: var(--carte); border: 2px solid var(--encre); border-radius: 8px; overflow: hidden; }
+.specimen { position: relative; height: 236px; overflow: hidden; display: grid; place-items: center; border-bottom: 2px solid var(--encre); }
+.specimen svg { display: block; width: 100%; height: 100%; }
+.libre-corps { display: grid; gap: 8px; padding: 14px 16px 16px; font-size: 14.5px; }
+.libre h3 { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.15; }
+.libre p { margin: 0; }
+.libre .pitch { color: #33332f; }
+.gouttes { display: flex; gap: 5px; margin: 2px 0; padding: 0; list-style: none; }
+.gouttes li { width: 18px; height: 18px; border-radius: 50%; background: var(--s); border: 1.5px solid rgba(0, 0, 0, .3); }
+.libre .pour, .libre .tes { font-size: 13.5px; color: var(--gris); }
+.libre .pour b, .libre .tes b { color: var(--encre); }
+.libre .tes b { color: var(--rose); }
+
+/* Ticket de caisse */
+.sp-ticket { background: #e6e4dc; }
+.recu {
+  width: 196px; padding: 14px 14px 22px; rotate: -3deg;
+  font-family: var(--mono); font-size: 10.5px; line-height: 1.5; text-transform: uppercase; color: #262626;
+  background: #fbfbf8; box-shadow: 0 6px 14px rgba(0, 0, 0, .14);
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 10px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 10px 100%;
+}
+.recu p { margin: 0; }
+.r-c { text-align: center; }
+.r-l { display: flex; gap: 6px; }
+.r-l span:first-child { flex: 1; overflow: hidden; white-space: nowrap; }
+.r-l span:first-child::after { content: " ........................................"; }
+.r-tot { margin-top: 5px !important; padding-top: 5px; border-top: 1.5px dashed #262626; font-weight: 600; }
+.r-code { height: 26px; margin: 9px 0 5px !important; background: repeating-linear-gradient(90deg, #262626 0 2px, transparent 2px 3px, #262626 3px 4px, transparent 4px 7px, #262626 7px 10px, transparent 10px 11px, #262626 11px 12px, transparent 12px 15px); }
+
+/* Notice de montage */
+.sp-notice { background: #fff; }
+
+/* Flash de tatoueur */
+.sp-flash { background: #f1e6d0; background-image: linear-gradient(rgba(120, 90, 40, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(120, 90, 40, .07) 1px, transparent 1px); background-size: 18px 18px; }
+
+/* Plan de métro */
+.sp-metro { background: #fff; }
+
+/* Azulejos */
+.sp-azulejo {
+  background-color: #f8fbff;
+  background-image:
+    radial-gradient(circle at 50% 50%, #1f4e9c 0 7%, transparent 7.5%),
+    radial-gradient(circle at 50% 50%, transparent 0 17%, #1f4e9c 17.5% 21%, transparent 21.5%),
+    radial-gradient(circle at 50% 50%, transparent 0 29%, #8fb1e0 29.5% 31%, transparent 31.5%),
+    repeating-conic-gradient(from 22.5deg at 50% 50%, rgba(143, 177, 224, .75) 0 10deg, transparent 10deg 45deg),
+    radial-gradient(circle at 0 0, #1f4e9c 0 16%, #e0a526 16.5% 19%, transparent 19.5%),
+    radial-gradient(circle at 100% 0, #1f4e9c 0 16%, #e0a526 16.5% 19%, transparent 19.5%),
+    radial-gradient(circle at 0 100%, #1f4e9c 0 16%, #e0a526 16.5% 19%, transparent 19.5%),
+    radial-gradient(circle at 100% 100%, #1f4e9c 0 16%, #e0a526 16.5% 19%, transparent 19.5%),
+    linear-gradient(90deg, #d3dcea 1.5px, transparent 1.5px),
+    linear-gradient(#d3dcea 1.5px, transparent 1.5px);
+  background-size: 78px 78px;
+  background-position: center;
+}
+
+/* Tarot de Marseille */
+.sp-tarot { background: #8e2330; background-image: radial-gradient(rgba(0, 0, 0, .18) 1px, transparent 1.4px); background-size: 7px 7px; }
+.lame { width: 128px; display: grid; gap: 4px; padding: 6px; rotate: 4deg; background: #f7efd9; border: 2.5px solid #141414; box-shadow: 0 8px 16px rgba(0, 0, 0, .35); font-family: "Fraunces", Georgia, serif; }
+.lame span { display: block; text-align: center; font-weight: 700; font-size: 11px; letter-spacing: .08em; border: 1.5px solid #141414; background: #f7efd9; }
+.lame svg { height: 150px; border: 1.5px solid #141414; }
+
+/* Tapisserie de Bayeux */
+.sp-bayeux { background: #efe4cf; background-image: repeating-linear-gradient(0deg, rgba(120, 90, 50, .06) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(120, 90, 50, .05) 0 1px, transparent 1px 3px); }
+.sp-bayeux::before, .sp-bayeux::after { content: ""; position: absolute; left: 0; right: 0; height: 22px; background: repeating-linear-gradient(135deg, #b5563a 0 5px, transparent 5px 16px), repeating-linear-gradient(45deg, #c89b3c 0 3px, transparent 3px 16px); opacity: .85; }
+.sp-bayeux::before { top: 0; border-bottom: 2px dashed #4f6b7a; }
+.sp-bayeux::after { bottom: 0; border-top: 2px dashed #4f6b7a; }
+
+/* Memphis */
+.sp-memphis { background: #ff9ec7; }
+
+/* Tableau d'aéroport */
+.sp-aeroport { background: #16171a; align-content: center; gap: 7px; padding: 12px; }
+.tableau-titre { justify-self: start; font-family: var(--mono); font-weight: 600; font-size: 12px; letter-spacing: .2em; color: #ffc72c; }
+.rangee { display: flex; gap: 2px; }
+.volet { position: relative; display: grid; place-items: center; width: 10px; height: 17px; font-family: var(--mono); font-weight: 600; font-size: 11px; color: #f2f2f2; background: linear-gradient(#2a2c31 50%, #232529 50%); border-radius: 2px; }
+.volet::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #0c0c0e; }
+.volet.jaune { color: #ffc72c; }
+
+/* Planche d'herbier */
+.sp-herbier { background: #dfe3d6; }
+.planche-h { position: relative; width: 78%; height: 88%; background: #fbfbf6; box-shadow: 0 4px 12px rgba(0, 0, 0, .12); display: grid; place-items: center; padding: 14px 14px 40px; }
+.planche-h canvas { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.scotch { position: absolute; width: 46px; height: 14px; background: rgba(214, 205, 170, .75); }
+.scotch.a { top: 12%; left: 14%; rotate: -24deg; }
+.scotch.b { top: 16%; right: 16%; rotate: 20deg; }
+.etiquette-h { position: absolute; right: 8px; bottom: 8px; padding: 4px 8px; background: #fffdf5; border: 1.5px solid #b23a3a; outline: 1px solid #b23a3a; outline-offset: 2px; font-family: "Fraunces", Georgia, serif; font-size: 10px; line-height: 1.3; color: #4a3b2a; }
+.etiquette-h i { font-size: 12px; }
+
+/* ---------- Préparer tes dessins ---------- */
+.etapes { margin: 0; padding: 0; list-style: none; counter-reset: etape; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+.etapes li { counter-increment: etape; display: grid; gap: 6px; align-content: start; font-size: 15px; }
+.etapes li::before { content: counter(etape); font-family: var(--titre); font-weight: 900; font-size: 46px; line-height: .9; color: var(--rose); }
+.etapes b { font-size: 16.5px; }
+.code-bloc { margin: 26px 0 0; padding: 16px 18px; overflow-x: auto; font-family: var(--mono); font-size: 13.5px; line-height: 1.6; background: var(--encre); color: #f4f4ef; border-radius: 6px; }
+.code-bloc .c { color: #ff9ad2; }
+footer { margin-top: 56px; font-size: 13.5px; color: var(--gris); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+
+<div class="page">
+  <header class="haut">
+    <svg class="haut-deco" viewBox="0 0 470 320" aria-hidden="true">
+      <defs><pattern id="pp-grille" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="5.5" cy="5.5" r="2.4" fill="#151515"/></pattern></defs>
+      <path class="courbe rose" d="M16 64 C 116 8 168 124 250 72 S 382 22 452 84"/>
+      <path class="courbe" d="M10 250 C 80 168 130 300 200 228 S 290 130 330 160"/>
+      <path d="M390 300 C 350 272 318 244 318 206 C 318 182 336 166 356 166 C 372 166 384 176 390 190 C 396 176 408 166 424 166 C 444 166 462 182 462 206 C 462 244 430 272 390 300 Z" fill="url(#pp-grille)"/>
+      <path class="courbe" d="M390 300 C 350 272 318 244 318 206 C 318 182 336 166 356 166 C 372 166 384 176 390 190 C 396 176 408 166 424 166 C 444 166 462 182 462 206 C 462 244 430 272 390 300 Z"/>
+    </svg>
+    <p class="surtitre">Tricky Quiz · et au-delà</p>
+    <h1>Point par point</h1>
+    <p class="chapeau">Des directions artistiques faites pour accueillir ton pointillisme : courbes en pointillé, gros traits, cœurs remplis de points, schémas absurdes. En français, <em>un point, c'est à la fois ce que tu dessines et ce que le jeu compte</em>. Autant en faire la signature de Tricky Quiz.</p>
+    <nav class="sommaire" aria-label="Sommaire">
+      <a href="#gestes">Tes gestes, en code</a>
+      <a href="#dessin">Ton dessin, cinq fois</a>
+      <a href="#ailleurs">Dix DA hors du jeu</a>
+      <a href="#preparer">Préparer tes dessins</a>
+    </nav>
+  </header>
+
+  <div class="pointilles" aria-hidden="true"></div>
+
+  <section id="gestes" aria-labelledby="gestes-titre">
+    <p class="etiquette-section">Pas besoin d'images</p>
+    <h2 id="gestes-titre">Tes gestes, en code</h2>
+    <p class="lede">Les trois choses que tu décris se font en quelques lignes, sans fichier : elles prennent la couleur de la DA et restent nettes à toutes les tailles. Tes vrais dessins viennent par-dessus, pour tout ce qui ne se calcule pas.</p>
+    <div class="reglages">
+      <label for="taille">Taille des points <input type="range" id="taille" min="2" max="12" step="1" value="6"></label>
+      <label for="ecart">Écart <input type="range" id="ecart" min="8" max="30" step="1" value="15"></label>
+    </div>
+    <div class="gestes" id="gestes-grille">
+      <article class="geste">
+        <h3>Courbe en pointillé</h3>
+        <div class="vue"><svg viewBox="0 0 240 180" aria-hidden="true"><path class="g-courbe" d="M20 142 C 60 36 100 36 122 92 S 190 152 222 38"/></svg></div>
+        <pre>stroke-dasharray: 0 <span id="c-ecart">15</span>;
+stroke-linecap: round;</pre>
+        <p>Dans le jeu : la courbe du score au projecteur, le trajet d'une question à l'autre.</p>
+      </article>
+      <article class="geste">
+        <h3>Gros trait en pointillé</h3>
+        <div class="vue"><svg viewBox="0 0 240 180" aria-hidden="true"><path class="g-gros" d="M28 58 H 212"/><path class="g-tirets" d="M28 128 C 84 98 160 158 212 122"/></svg></div>
+        <pre>stroke-width: <span id="c-gros">14</span>;
+stroke-dasharray: 0 <span id="c-gros-ecart">32</span>;</pre>
+        <p>Dans le jeu : le chrono qui s'égrène, les bordures des cartes, les séparateurs.</p>
+      </article>
+      <article class="geste">
+        <h3>Cœur rempli de points</h3>
+        <div class="vue"><svg viewBox="0 0 240 180" aria-hidden="true">
+          <defs><pattern id="g-points" width="15" height="15" patternUnits="userSpaceOnUse"><circle id="g-points-rond" cx="7.5" cy="7.5" r="2.7" fill="#ff48b0"/></pattern></defs>
+          <path d="M120 162 C 76 132 44 106 44 72 C 44 46 64 28 88 28 C 104 28 115 38 120 52 C 125 38 136 28 152 28 C 176 28 196 46 196 72 C 196 106 164 132 120 162 Z" fill="url(#g-points)"/>
+          <path class="g-coeur-bord" d="M120 162 C 76 132 44 106 44 72 C 44 46 64 28 88 28 C 104 28 115 38 120 52 C 125 38 136 28 152 28 C 176 28 196 46 196 72 C 196 106 164 132 120 162 Z"/>
+        </svg></div>
+        <pre>&lt;pattern id="points"&gt;
+  &lt;circle r="<span id="c-rayon">2.7</span>"/&gt;
+&lt;/pattern&gt;
+fill="url(#points)"</pre>
+        <p>Dans le jeu : les vies, les favoris, le macaron de la bonne réponse.</p>
+      </article>
+      <article class="geste">
+        <h3>L'ombre en points</h3>
+        <div class="vue"><canvas id="g-ombre" aria-label="Une boule et son ombre, dessinées uniquement avec des points"></canvas></div>
+        <pre>si hasard() &lt; ombre(x, y)
+  alors point(x, y)</pre>
+        <p>Dans le jeu : les ombres des cartes et des avatars, sans aucun flou.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="pointilles" aria-hidden="true"></div>
+
+  <section id="dessin" aria-labelledby="dessin-titre">
+    <p class="etiquette-section">Pour Tricky Quiz</p>
+    <h2 id="dessin-titre">Ton dessin, cinq fois</h2>
+    <p class="lede">Cinq DA pensées pour tes points, chacune avec sa façon de réimprimer ton trait : en trame Riso, au stylo Bic, en cyanotype, en point de croix, en constellation. Dépose un de tes dessins, il passe dans les cinq. En attendant, c'est un exemple qui tient la place.</p>
+    <div class="depot">
+      <label class="zone" id="zone-dessin">
+        <input type="file" id="f-dessin" accept="image/*">
+        <b>Dépose un dessin</b>
+        <span>Photo ou scan, en noir sur papier clair de préférence.</span>
+        <span class="apercu"><canvas id="apercu-dessin" width="64" height="64"></canvas><span id="nom-dessin">Exemple : un cœur qui marche</span></span>
+      </label>
+      <label class="zone" id="zone-motif">
+        <input type="file" id="f-motif" accept="image/*">
+        <b>Dépose un motif</b>
+        <span>Une tuile qui se répète : elle borde le haut de chaque écran.</span>
+        <span class="motif-apercu"></span>
+      </label>
+      <div class="panneau">
+        <label for="seuil">Nettoyer le papier <input type="range" id="seuil" min="0" max="0.7" step="0.01" value="0.22"></label>
+        <p class="discret">Plus à droite, plus le gris du papier et les traces légères disparaissent.</p>
+        <button type="button" id="exemples">Revenir aux exemples</button>
+        <p class="statut" id="statut" role="status"></p>
+        <p class="discret">Tout se passe dans ton navigateur : rien n'est envoyé nulle part.</p>
+      </div>
+    </div>
+    <div class="das" id="das"></div>
+  </section>
+
+  <div class="pointilles" aria-hidden="true"></div>
+
+  <section id="ailleurs" aria-labelledby="ailleurs-titre">
+    <p class="etiquette-section">Hors du jeu</p>
+    <h2 id="ailleurs-titre">Dix DA qu'on n'attend pas</h2>
+    <p class="lede">Pour d'autres projets, ou pour le plaisir : des mondes visuels empruntés à des objets du quotidien, à des métiers, à des musées. Presque tous ont déjà une place pour tes points.</p>
+    <div class="galerie">
+      <article class="libre">
+        <div class="specimen sp-ticket" aria-hidden="true">
+          <div class="recu">
+            <p class="r-c">Épicerie des idées<br>12 rue du Doute</p>
+            <p class="r-l"><span>1 × idée absurde</span><span>0,00</span></p>
+            <p class="r-l"><span>3 × points (vrac)</span><span>3,00</span></p>
+            <p class="r-l"><span>1 × cœur rempli</span><span>12,50</span></p>
+            <p class="r-l r-tot"><span>Total</span><span>15,50 €</span></p>
+            <p class="r-code"></p>
+            <p class="r-c">Merci de votre visite</p>
+          </div>
+        </div>
+        <div class="libre-corps">
+          <h3>Ticket de caisse</h3>
+          <p class="pitch">Papier thermique, encre qui pâlit, pointillés de découpe. Tout a l'air vrai, même quand c'est absurde.</p>
+          <ul class="gouttes"><li style="--s:#fbfbf8"></li><li style="--s:#262626"></li><li style="--s:#f2c7d3"></li><li style="--s:#c9d8f2"></li></ul>
+          <p class="pour"><b>Pour</b> un menu, une facture de freelance, un récapitulatif de fin de partie. Police : IBM Plex Mono.</p>
+          <p class="tes"><b>Tes points</b> les lignes de pointillés et le code-barres sont déjà des motifs.</p>
+        </div>
+      </article>
+
+      <article class="libre">
+        <div class="specimen sp-notice" aria-hidden="true">
+          <svg viewBox="0 0 300 236">
+            <g fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+              <circle cx="30" cy="30" r="17"/>
+              <path d="M168 88 L222 64 L276 88 L222 112 Z" fill="#fff"/>
+              <path d="M168 88 V144 L222 168 V112" fill="#fff"/>
+              <path d="M276 88 V144 L222 168" fill="#eeeeee"/>
+              <circle cx="104" cy="108" r="11" fill="#fff"/>
+              <path d="M92 126 Q104 118 116 126 L114 168 H94 Z" fill="#fff"/>
+              <path d="M98 168 V190 M110 168 V190"/>
+              <path d="M94 134 L80 152 M114 134 L132 120"/>
+              <path d="M114 94 L124 82" stroke-dasharray="0 6"/>
+              <circle cx="136" cy="64" r="15" fill="#fff"/>
+              <path d="M40 148 V184 M33 148 H47 M37 156 L43 159 M37 164 L43 167 M37 172 L43 175"/>
+              <path d="M56 196 Q124 226 190 160" stroke-dasharray="0 8"/>
+              <path d="M177 158 L191 159 L186 172"/>
+              <path d="M256 180 L272 206 H240 Z" fill="#fff"/>
+            </g>
+            <g font-family="Lexend, sans-serif" font-weight="800" fill="#111" text-anchor="middle">
+              <text x="30" y="36" font-size="17">1</text>
+              <text x="136" y="70" font-size="17">?</text>
+              <text x="62" y="164" font-size="14">2×</text>
+              <text x="256" y="202" font-size="15">!</text>
+            </g>
+          </svg>
+        </div>
+        <div class="libre-corps">
+          <h3>Notice de montage</h3>
+          <p class="pitch">Sans un mot : des dessins au trait, des numéros entourés, un petit bonhomme perplexe et une flèche qui en dit long.</p>
+          <ul class="gouttes"><li style="--s:#ffffff"></li><li style="--s:#111111"></li><li style="--s:#eeeeee"></li></ul>
+          <p class="pour"><b>Pour</b> un tutoriel, un premier lancement, les règles d'un jeu. Presque pas de texte, donc aucune traduction.</p>
+          <p class="tes"><b>Tes points</b> tes schémas absurdes en sont le cœur : le mode d'emploi de choses qui n'existent pas.</p>
+        </div>
+      </article>
+
+      <article class="libre">
+        <div class="specimen sp-flash" aria-hidden="true">
+          <svg viewBox="0 0 300 236">
+            <defs>
+              <pattern id="fl-dot" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#141414"/></pattern>
+              <clipPath id="fl-coeur"><path d="M150 206 C 94 166 72 138 72 104 C 72 76 94 58 118 58 C 134 58 145 68 150 82 C 155 68 166 58 182 58 C 206 58 228 76 228 104 C 228 138 206 166 150 206 Z"/></clipPath>
+            </defs>
+            <g stroke="#141414" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 8" fill="none">
+              <path d="M150 46 V14"/><path d="M104 52 L88 28"/><path d="M196 52 L212 28"/><path d="M66 88 L40 74"/><path d="M234 88 L260 74"/>
+            </g>
+            <path d="M150 206 C 94 166 72 138 72 104 C 72 76 94 58 118 58 C 134 58 145 68 150 82 C 155 68 166 58 182 58 C 206 58 228 76 228 104 C 228 138 206 166 150 206 Z" fill="#c8102e"/>
+            <rect x="150" y="50" width="90" height="170" fill="url(#fl-dot)" clip-path="url(#fl-coeur)"/>
+            <path d="M150 206 C 94 166 72 138 72 104 C 72 76 94 58 118 58 C 134 58 145 68 150 82 C 155 68 166 58 182 58 C 206 58 228 76 228 104 C 228 138 206 166 150 206 Z" fill="none" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M52 128 L40 142 L66 140 Z M248 128 L260 142 L234 140 Z" fill="#00843d" stroke="#141414" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M52 128 L80 116 H220 L248 128 L220 140 H80 Z" fill="#f2c230" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"/>
+            <text x="150" y="137" text-anchor="middle" font-family="'Pirata One', Georgia, serif" font-size="25" fill="#141414">Maman</text>
+            <path d="M58 184 Q58 196 70 196 Q58 196 58 208 Q58 196 46 196 Q58 196 58 184 Z" fill="#f2c230" stroke="#141414" stroke-width="2"/>
+            <path d="M244 188 Q244 198 254 198 Q244 198 244 208 Q244 198 234 198 Q244 198 244 188 Z" fill="#00843d" stroke="#141414" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="libre-corps">
+          <h3>Flash de tatoueur</h3>
+          <p class="pitch">La planche de motifs du salon de tatouage : cœurs, bannières, étoiles, et l'ombrage « dotwork », qui est du pointillisme à l'aiguille.</p>
+          <ul class="gouttes"><li style="--s:#f1e6d0"></li><li style="--s:#c8102e"></li><li style="--s:#00843d"></li><li style="--s:#f2c230"></li><li style="--s:#141414"></li></ul>
+          <p class="pour"><b>Pour</b> une boutique, une affiche de concert, une planche de stickers. Police : Pirata One.</p>
+          <p class="tes"><b>Tes points</b> le dotwork, c'est ta technique ; tes cœurs remplis de points sont des classiques du flash.</p>
+        </div>
+      </article>
+
+      <article class="libre">
+        <div class="specimen sp-metro" aria-hidden="true">
+          <svg viewBox="0 0 300 236">
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M182 110 V190 H292" stroke="#ff48b0" stroke-width="6" stroke-dasharray="0 12"/>
+              <path d="M18 124 H226 L262 160 H292" stroke="#00a88f" stroke-width="7"/>
+              <path d="M157 22 V85 L79 163 V214" stroke="#1f5ac6" stroke-width="7"/>
+              <path d="M24 60 H132 L182 110 H280" stroke="#ffcd00" stroke-width="7"/>
+            </g>
+            <g fill="#fff" stroke="#111" stroke-width="2.2">
+              <circle cx="44" cy="60" r="4.5"/><circle cx="92" cy="60" r="4.5"/><circle cx="224" cy="110" r="4.5"/><circle cx="266" cy="110" r="4.5"/>
+              <circle cx="157" cy="42" r="4.5"/><circle cx="98" cy="144" r="4.5"/><circle cx="79" cy="198" r="4.5"/>
+              <circle cx="40" cy="124" r="4.5"/><circle cx="190" cy="124" r="4.5"/><circle cx="276" cy="160" r="4.5"/>
+              <circle cx="182" cy="160" r="4.5"/><circle cx="240" cy="190" r="4.5"/>
+              <circle cx="157" cy="85" r="8" stroke-width="3"/><circle cx="118" cy="124" r="8" stroke-width="3"/><circle cx="182" cy="110" r="7" stroke-width="3"/>
+            </g>
+            <g font-family="Lexend, sans-serif" font-size="9.5" font-weight="600" fill="#111">
+              <text x="44" y="50" text-anchor="middle">Doute</text>
+              <text x="146" y="80" text-anchor="end">Les Yeux Fermés</text>
+              <text x="224" y="100" text-anchor="middle">Canberra</text>
+              <text x="90" y="148" text-anchor="end">Pari</text>
+              <text x="89" y="202">Chute</text>
+              <text x="190" y="140" text-anchor="middle">Saturne</text>
+              <text x="276" y="150" text-anchor="middle">Neptune</text>
+              <text x="240" y="208" text-anchor="middle" fill="#c2187a">ligne 12 · travaux</text>
+            </g>
+            <g font-family="Lexend, sans-serif" font-size="10" font-weight="800" text-anchor="middle">
+              <circle cx="157" cy="11" r="9" fill="#1f5ac6"/><text x="157" y="15" fill="#fff">5</text>
+              <circle cx="289" cy="110" r="9" fill="#ffcd00"/><text x="289" y="114" fill="#111">1</text>
+              <circle cx="10" cy="124" r="9" fill="#00a88f"/><text x="10" y="128" fill="#fff">7</text>
+            </g>
+          </svg>
+        </div>
+        <div class="libre-corps">
+          <h3>Plan de métro</h3>
+          <p class="pitch">Lignes à 45°, stations en ronds blancs, correspondances cerclées : l'art de rendre lisible ce qui ne l'est pas.</p>
+          <ul class="gouttes"><li style="--s:#ffcd00"></li><li style="--s:#1f5ac6"></li><li style="--s:#00a88f"></li><li style="--s:#ff48b0"></li><li style="--s:#ffffff"></li></ul>
+          <p class="pour"><b>Pour</b> une frise, un parcours, une carte de compétences, un sommaire. Police : Lexend.</p>
+          <p class="tes"><b>Tes points</b> les stations sont des points ; tes chemins en pointillé font les lignes en travaux.</p>
+        </div>
+      </article>
+
+      <article class="libre">
+        <div class="specimen sp-azulejo" aria-hidden="true"></div>
+        <div class="libre-corps">
+          <h3>Azulejos</h3>
+          <p class="pitch">Les carreaux de faïence bleu et blanc : un motif par carreau, et un dessin plus grand qui naît de leur répétition.</p>
+          <ul class="gouttes"><li style="--s:#f8fbff"></li><li style="--s:#1f4e9c"></li><li style="--s:#8fb1e0"></li><li style="--s:#e0a526"></li></ul>
+          <p class="pour"><b>Pour</b> un fond de site, un emballage, de la vaisselle, un carrelage de salle de bains. Police : Fraunces.</p>
+          <p class="tes"><b>Tes points</b> tes motifs en noir et blanc se « cuisent » en bleu cobalt : un dessin, un carreau.</p>
+        </div>
+      </article>
+
+      <article class="libre">
+        <div class="specimen sp-tarot" aria-hidden="true">
+          <div class="lame">
+            <span>XXII</span>
+            <svg viewBox="0 0 120 150">
+              <rect width="120" height="150" fill="#f7efd9"/>
+              <path d="M0 108 Q30 100 60 108 T120 108 V150 H0 Z" fill="#f4c430" stroke="#141414" stroke-width="2"/>
+              <g stroke="#141414" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="0 5"><path d="M10 124 H40"/><path d="M70 132 H108"/><path d="M20 142 H60"/></g>
+              <circle cx="96" cy="26" r="11" fill="#c8102e" stroke="#141414" stroke-width="2"/>
+              <g stroke="#141414" stroke-width="2" stroke-linecap="round"><path d="M96 9 V4"/><path d="M109 14 L113 10"/><path d="M113 26 H118"/><path d="M83 14 L79 10"/></g>
+              <path d="M44 62 L76 62 L86 124 L34 124 Z" fill="#c8102e" stroke="#141414" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M44 66 L30 96 L38 100 L50 76 Z M76 66 L92 92 L84 97 L70 76 Z" fill="#1c4f9c" stroke="#141414" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="60" cy="48" r="13" fill="#f2c9a0" stroke="#141414" stroke-width="2"/>
+              <rect x="46" y="43" width="28" height="7" fill="#1c4f9c" stroke="#141414" stroke-width="1.6"/>
+              <path d="M47 38 Q60 16 73 38 Z" fill="#f4c430" stroke="#141414" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M94 58 L102 128" stroke="#141414" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span>LES YEUX FERMÉS</span>
+          </div>
+        </div>
+        <div class="libre-corps">
+          <h3>Tarot de Marseille</h3>
+          <p class="pitch">Aplats rouge, jaune, bleu et chair, contours taillés dans le bois, chiffres romains. Une iconographie mystérieuse, qu'on peut détourner sans fin.</p>
+          <ul class="gouttes"><li style="--s:#c8102e"></li><li style="--s:#f4c430"></li><li style="--s:#1c4f9c"></li><li style="--s:#f2c9a0"></li><li style="--s:#141414"></li></ul>
+          <p class="pour"><b>Pour</b> un jeu de cartes, une affiche, une série d'illustrations. Police : Fraunces en capitales.</p>
+          <p class="tes"><b>Tes points</b> les hachures du bois gravé se font aussi bien en points.</p>
+        </div>
+      </article>
+
+      <article class="libre">
+        <div class="specimen sp-bayeux" aria-hidden="true">
+          <svg viewBox="0 0 300 236">
+            <text x="150" y="46" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="11" letter-spacing="1.4" fill="#4f6b7a">HIC PETRUS DUBITAT</text>
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M76 98 L102 98 L110 154 L68 154 Z" fill="#c89b3c" stroke="#4f6b7a" stroke-width="2.5" stroke-dasharray="5 3"/>
+              <circle cx="89" cy="84" r="11" fill="#efe4cf" stroke="#4f6b7a" stroke-width="2.5" stroke-dasharray="4 3"/>
+              <path d="M80 154 L77 182 M98 154 L101 182" stroke="#b5563a" stroke-width="5" stroke-dasharray="4 3"/>
+              <path d="M100 106 L122 86" stroke="#b5563a" stroke-width="5" stroke-dasharray="4 3"/>
+              <path d="M150 182 C 146 150 156 130 150 104" stroke="#6f8f5e" stroke-width="4" stroke-dasharray="5 3"/>
+              <path d="M150 112 C 132 104 130 88 142 82 M151 124 C 168 116 172 100 160 94 M150 104 C 150 92 154 84 150 76" stroke="#6f8f5e" stroke-width="3.5" stroke-dasharray="4 3"/>
+              <path d="M196 98 L222 98 L230 154 L188 154 Z" fill="#6f8f5e" stroke="#4f6b7a" stroke-width="2.5" stroke-dasharray="5 3"/>
+              <circle cx="209" cy="84" r="11" fill="#efe4cf" stroke="#4f6b7a" stroke-width="2.5" stroke-dasharray="4 3"/>
+              <path d="M202 85 h4 M211 85 h4" stroke="#4f6b7a" stroke-width="2"/>
+              <path d="M200 154 L197 182 M218 154 L221 182" stroke="#b5563a" stroke-width="5" stroke-dasharray="4 3"/>
+              <path d="M198 108 L172 118" stroke="#b5563a" stroke-width="5" stroke-dasharray="4 3"/>
+              <path d="M24 188 Q150 180 276 188" stroke="#b5563a" stroke-width="3" stroke-dasharray="6 4"/>
+            </g>
+            <text x="128" y="82" font-family="Fraunces, Georgia, serif" font-size="22" font-weight="700" fill="#b5563a">?</text>
+            <text x="150" y="208" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="11" letter-spacing="1.4" fill="#4f6b7a">ET TONIUS OCULOS CLAUDIT</text>
+          </svg>
+        </div>
+        <div class="libre-corps">
+          <h3>Tapisserie de Bayeux</h3>
+          <p class="pitch">Une bande dessinée brodée de près de soixante-dix mètres, en laines de quelques teintes, légendée en latin : « Ici Pierre doute. Et Tony ferme les yeux. »</p>
+          <ul class="gouttes"><li style="--s:#efe4cf"></li><li style="--s:#b5563a"></li><li style="--s:#c89b3c"></li><li style="--s:#6f8f5e"></li><li style="--s:#4f6b7a"></li></ul>
+          <p class="pour"><b>Pour</b> une frise chronologique, le récit d'un projet, un générique de fin. Police : Fraunces en capitales espacées.</p>
+          <p class="tes"><b>Tes points</b> chaque trait y est un point de broderie : tes pointillés sont déjà des coutures.</p>
+        </div>
+      </article>
+
+      <article class="libre">
+        <div class="specimen sp-memphis" aria-hidden="true">
+          <svg viewBox="0 0 300 236">
+            <defs>
+              <pattern id="me-conf" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="5" cy="6" r="2.2" fill="#111"/><rect x="13" y="14" width="8" height="2.6" fill="#111" transform="rotate(35 17 15)"/></pattern>
+              <pattern id="me-zz" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M0 10 L8 2 L16 10" fill="none" stroke="#111" stroke-width="2.5"/></pattern>
+            </defs>
+            <rect width="300" height="236" fill="url(#me-conf)" opacity=".5"/>
+            <circle cx="92" cy="106" r="56" fill="#ffd400" stroke="#111" stroke-width="3"/>
+            <path d="M170 200 L232 80 L290 200 Z" fill="#7ce0c3" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="18" y="188" width="150" height="28" fill="url(#me-zz)"/>
+            <path d="M142 46 C 160 14 180 78 200 46 S 240 78 262 44" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+            <path d="M252 154 a 30 30 0 0 1 0 -60 Z" fill="#3b5bdb" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M34 52 C 22 44 14 37 14 28 C 14 21 19 16 25 16 C 29 16 32 19 34 23 C 36 19 39 16 43 16 C 49 16 54 21 54 28 C 54 37 46 44 34 52 Z" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 8"/>
+          </svg>
+        </div>
+        <div class="libre-corps">
+          <h3>Memphis, Milan 1981</h3>
+          <p class="pitch">Le design milanais des années 80 : gribouillis, confettis, zigzags et couleurs qui ne devraient pas aller ensemble, et qui y vont très bien.</p>
+          <ul class="gouttes"><li style="--s:#ff9ec7"></li><li style="--s:#7ce0c3"></li><li style="--s:#ffd400"></li><li style="--s:#3b5bdb"></li><li style="--s:#111111"></li></ul>
+          <p class="pour"><b>Pour</b> une marque joyeuse, un événement, une application pour enfants. Police : Bagel Fat One.</p>
+          <p class="tes"><b>Tes points</b> confettis et gribouillis sont faits pour tes motifs ; un cœur en pointillé y est chez lui.</p>
+        </div>
+      </article>
+
+      <article class="libre">
+        <div class="specimen sp-aeroport" id="aeroport" aria-hidden="true">
+          <span class="tableau-titre">DÉPARTS</span>
+          <div class="rangee"></div><div class="rangee"></div><div class="rangee"></div><div class="rangee"></div>
+        </div>
+        <div class="libre-corps">
+          <h3>Tableau d'aéroport</h3>
+          <p class="pitch">Le panneau à palettes qui claque en changeant : chaque lettre tourne avant de tomber sur la bonne. Du suspense à chaque mise à jour.</p>
+          <ul class="gouttes"><li style="--s:#16171a"></li><li style="--s:#26282d"></li><li style="--s:#f2f2f2"></li><li style="--s:#ffc72c"></li></ul>
+          <p class="pour"><b>Pour</b> un tableau des scores, une page d'accueil, une annonce qui doit se faire attendre. Police : IBM Plex Mono.</p>
+          <p class="tes"><b>Tes points</b> sa version lumineuse, le panneau à LED, est entièrement faite de points.</p>
+        </div>
+      </article>
+
+      <article class="libre">
+        <div class="specimen sp-herbier">
+          <div class="planche-h">
+            <span class="scotch a" aria-hidden="true"></span><span class="scotch b" aria-hidden="true"></span>
+            <canvas id="herbier-toile" aria-label="Le dessin déposé, redessiné au pointillé comme une planche de sciences naturelles"></canvas>
+            <p class="etiquette-h">Herbier des idées · n° 042<br><i id="herbier-nom">Cor ambulans</i> T.<br>Récolté le 25 IX 2026</p>
+          </div>
+        </div>
+        <div class="libre-corps">
+          <h3>Planche d'herbier</h3>
+          <p class="pitch">Les planches de sciences naturelles, où l'ombre se fait au pointillé, avec une étiquette à l'encre et un nom latin très sérieux.</p>
+          <ul class="gouttes"><li style="--s:#dfe3d6"></li><li style="--s:#fbfbf6"></li><li style="--s:#4a3b2a"></li><li style="--s:#b23a3a"></li></ul>
+          <p class="pour"><b>Pour</b> une encyclopédie absurde, un catalogue, un faire-part. Police : Fraunces italique.</p>
+          <p class="tes"><b>Tes points</b> c'est exactement ta technique : le « stippling » des illustrateurs scientifiques. La planche ci-dessus redessine ton dessin, point par point.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="pointilles" aria-hidden="true"></div>
+
+  <section id="preparer" aria-labelledby="preparer-titre">
+    <p class="etiquette-section">Pour passer du papier au jeu</p>
+    <h2 id="preparer-titre">Préparer tes dessins</h2>
+    <ol class="etapes">
+      <li><b>Numérise</b> à 600 dpi, en niveaux de gris. Une photo marche aussi : à plat, en lumière du jour, sans ton ombre dessus.</li>
+      <li><b>Nettoie le papier</b> : c'est le curseur « Nettoyer le papier » plus haut, ou les Niveaux de n'importe quel logiciel de retouche.</li>
+      <li><b>Vectorise les traits nets</b> : dans Inkscape, Chemin › Vectoriser un objet matriciel. Garde en PNG transparent (2000 px) ce qui est trop fin, comme le pointillé dense.</li>
+      <li><b>Un dessin, une encre</b> : dans le jeu, le fichier sert de masque et la couleur vient de la DA. Un seul fichier pour toutes les DA.</li>
+      <li><b>Pour les motifs</b>, dessine une tuile dont les bords se raccordent : ce qui sort à droite rentre à gauche.</li>
+    </ol>
+    <pre class="code-bloc"><span class="c">/* Un gribouillis, n'importe quelle DA */</span>
+.gribouillis {
+  background: var(--encre);   <span class="c">/* la couleur vient de la DA */</span>
+  mask: url(/dessins/coeur-plein.svg) center / contain no-repeat;
+}</pre>
+  </section>
+
+  <footer>Le cœur qui marche est un exemple, en attendant tes dessins. Rien de ce que tu déposes ne quitte ton navigateur ; la page s'en souvient seulement ici, sur cet appareil.</footer>
+</div>
+
+<script>
+(() => {
+  const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const racine = document.documentElement;
+  const $ = (s) => document.querySelector(s);
+
+  /* Un hasard reproductible : un même dessin donne toujours les mêmes étoiles. */
+  const graine = (n) => () => {
+    n = (n + 0x6d2b79f5) | 0;
+    let t = Math.imul(n ^ (n >>> 15), 1 | n);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+
+  /* ---------- Les exemples, en attendant les vrais dessins ---------- */
+  const spirale = () => {
+    let d = "";
+    for (let i = 0; i <= 90; i++) {
+      const a = i * 0.14, r = 3 + a * 2.6;
+      d += `${i ? "L" : "M"}${(345 + r * Math.cos(a)).toFixed(1)} ${(50 + r * Math.sin(a)).toFixed(1)} `;
+    }
+    return d;
+  };
+  const EXEMPLE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+    <defs><pattern id="p" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="5.5" cy="5.5" r="2.3" fill="#000"/></pattern></defs>
+    <path d="M200 318 C 124 262 66 214 66 148 C 66 106 98 78 136 78 C 166 78 188 94 200 120 C 212 94 234 78 264 78 C 302 78 334 106 334 148 C 334 214 276 262 200 318 Z" fill="url(#p)" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 15"/>
+    <circle cx="166" cy="160" r="23" fill="#fff" stroke="#000" stroke-width="5"/><circle cx="172" cy="166" r="9"/>
+    <circle cx="236" cy="160" r="23" fill="#fff" stroke="#000" stroke-width="5"/><circle cx="242" cy="166" r="9"/>
+    <path d="M186 222 Q200 234 214 222" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+    <path d="M176 296 L166 362 M226 296 L238 362" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 10"/>
+    <ellipse cx="158" cy="370" rx="17" ry="8"/><ellipse cx="246" cy="370" rx="17" ry="8"/>
+    <path d="${spirale()}" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 9"/>
+    <path d="M22 262 L74 222" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 9"/>
+    <path d="M60 220 L76 221 L70 236" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+  const MOTIF = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" width="60" height="60"><path d="M0 22 Q15 4 30 22 T60 22" fill="none" stroke="#000" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="0 8.6"/><circle cx="15" cy="47" r="3.6"/><circle cx="45" cy="47" r="3.6"/></svg>`;
+  const svgData = (s) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s);
+  const svgURL = (s) => `url("${svgData(s)}")`;
+  racine.style.setProperty("--motif", svgURL(MOTIF));
+
+  const charger = (src) => new Promise((ok, ko) => {
+    const img = new Image();
+    img.onload = () => ok(img);
+    img.onerror = () => ko(new Error("image illisible"));
+    img.src = src;
+  });
+
+  /* ---------- Du dessin à une carte d'encre ----------
+     Chaque pixel devient une quantité d'encre entre 0 et 1 : le sombre est de
+     l'encre, le clair est du papier. Le seuil efface le gris du papier, puis on
+     recadre sur le dessin pour qu'il remplisse son emplacement. */
+  const versEncre = (img, seuil, max = 420) => {
+    const iw = img.naturalWidth || img.width || 400, ih = img.naturalHeight || img.height || 400;
+    const k = Math.min(1, max / Math.max(iw, ih));
+    const w = Math.max(1, Math.round(iw * k)), h = Math.max(1, Math.round(ih * k));
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const x = c.getContext("2d", { willReadFrequently: true });
+    x.drawImage(img, 0, 0, w, h);
+    const d = x.getImageData(0, 0, w, h).data, a = new Float32Array(w * h);
+    let x0 = w, y0 = h, x1 = -1, y1 = -1;
+    for (let p = 0, i = 0; p < a.length; p++, i += 4) {
+      const lum = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255;
+      const v = Math.max(0, Math.min(1, ((1 - lum) * (d[i + 3] / 255) - seuil) / (1 - seuil)));
+      a[p] = v;
+      if (v > 0.08) {
+        const px = p % w, py = (p / w) | 0;
+        if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py;
+      }
+    }
+    if (x1 < 0) return { w, h, a, vide: true };
+    const m = 6;
+    x0 = Math.max(0, x0 - m); y0 = Math.max(0, y0 - m); x1 = Math.min(w - 1, x1 + m); y1 = Math.min(h - 1, y1 + m);
+    const cw = x1 - x0 + 1, ch = y1 - y0 + 1, b = new Float32Array(cw * ch);
+    for (let y = 0; y < ch; y++) for (let xx = 0; xx < cw; xx++) b[y * cw + xx] = a[(y + y0) * w + xx + x0];
+    return { w: cw, h: ch, a: b, vide: false };
+  };
+  const encreVersPNG = (e) => {
+    const c = document.createElement("canvas"); c.width = e.w; c.height = e.h;
+    const x = c.getContext("2d"), img = x.createImageData(e.w, e.h);
+    for (let p = 0; p < e.a.length; p++) img.data[p * 4 + 3] = Math.round(e.a[p] * 255);
+    x.putImageData(img, 0, 0);
+    return c.toDataURL("image/png");
+  };
+  const echant = (e, u, v) => (u < 0 || v < 0 || u >= 1 || v >= 1 ? 0 : e.a[((v * e.h) | 0) * e.w + ((u * e.w) | 0)]);
+  const moyenne = (e, u, v, r) => (echant(e, u, v) * 2 + echant(e, u - r / 2, v - r / 2) + echant(e, u + r / 2, v - r / 2) + echant(e, u - r / 2, v + r / 2) + echant(e, u + r / 2, v + r / 2)) / 6;
+
+  /* ---------- Cinq façons de réimprimer un trait ---------- */
+  const teinter = (ctx, W, H, e, [r, g, b], grain = 0.2) => {
+    const img = ctx.createImageData(W, H), d = img.data, rnd = graine(3);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const v = echant(e, x / W, y / H);
+      if (v <= 0.02) continue;
+      const p = (y * W + x) * 4;
+      d[p] = r; d[p + 1] = g; d[p + 2] = b;
+      d[p + 3] = 255 * Math.min(1, v * (1 - grain + rnd() * grain * 1.4));
+    }
+    ctx.putImageData(img, 0, 0);
+  };
+  /* Riso : deux trames tournées, bleue puis rose, légèrement décalées. */
+  const riso = (ctx, W, H, e) => {
+    const s = Math.max(4, W / 44), R = Math.hypot(W, H);
+    const encres = [
+      { c: "#0078bf", ang: 45, dx: 0, dy: 0, k: 1 },
+      { c: "#ff48b0", ang: 15, dx: s * 0.5, dy: s * 0.35, k: 0.85 },
+    ];
+    encres.forEach((en, n) => {
+      ctx.globalCompositeOperation = n ? "multiply" : "source-over";
+      ctx.fillStyle = en.c;
+      const cos = Math.cos(en.ang * Math.PI / 180), sin = Math.sin(en.ang * Math.PI / 180);
+      for (let u = -R; u < R; u += s) for (let v = -R; v < R; v += s) {
+        const x = W / 2 + u * cos - v * sin, y = H / 2 + u * sin + v * cos;
+        if (x < -s || y < -s || x > W + s || y > H + s) continue;
+        const i = moyenne(e, (x - en.dx) / W, (y - en.dy) / H, s / W);
+        if (i < 0.05) continue;
+        ctx.beginPath(); ctx.arc(x, y, s * 0.62 * Math.sqrt(i) * en.k, 0, Math.PI * 2); ctx.fill();
+      }
+    });
+    ctx.globalCompositeOperation = "source-over";
+  };
+  /* Cahier : l'encre d'un stylo bille, avec ses irrégularités. */
+  const bic = (ctx, W, H, e) => teinter(ctx, W, H, e, [28, 63, 170], 0.28);
+  /* Cyanotype : blanc sur bleu, avec le léger halo d'une exposition au soleil. */
+  const cyan = (ctx, W, H, e) => {
+    const t = document.createElement("canvas"); t.width = W; t.height = H;
+    teinter(t.getContext("2d"), W, H, e, [238, 244, 255], 0.12);
+    ctx.filter = `blur(${Math.max(1, W / 140)}px)`; ctx.globalAlpha = 0.55; ctx.drawImage(t, 0, 0);
+    ctx.filter = "none"; ctx.globalAlpha = 1; ctx.drawImage(t, 0, 0);
+  };
+  /* Point de croix : une croix de fil par case, noire là où l'encre est dense. */
+  const croix = (ctx, W, H, e) => {
+    const c = Math.max(5, W / 38), m = c * 0.2;
+    ctx.lineCap = "round";
+    for (let y = 0; y < H; y += c) for (let x = 0; x < W; x += c) {
+      const v = moyenne(e, (x + c / 2) / W, (y + c / 2) / H, c / W);
+      if (v < 0.28) continue;
+      ctx.strokeStyle = v >= 0.6 ? "#1a1a1a" : "#14aad0"; ctx.lineWidth = c * 0.3;
+      ctx.beginPath(); ctx.moveTo(x + m, y + m); ctx.lineTo(x + c - m, y + c - m); ctx.moveTo(x + c - m, y + m); ctx.lineTo(x + m, y + c - m); ctx.stroke();
+      ctx.strokeStyle = "rgba(255, 255, 255, .35)"; ctx.lineWidth = c * 0.08;
+      ctx.beginPath(); ctx.moveTo(x + c - m, y + m); ctx.lineTo(x + m, y + c - m); ctx.stroke();
+    }
+  };
+  /* Constellations : l'encre devient des étoiles, reliées en pointillé. */
+  const etoiles = (ctx, W, H, e) => {
+    const rnd = graine(42), pts = [];
+    for (let n = 0; n < 7000 && pts.length < 150; n++) {
+      const u = rnd(), v = rnd(), i = echant(e, u, v);
+      if (rnd() < i * i * 0.55) pts.push({ x: u * W, y: v * H, m: 0.35 + rnd() * 0.65 });
+    }
+    ctx.strokeStyle = "rgba(255, 217, 138, .75)"; ctx.lineWidth = Math.max(1, W / 280); ctx.lineCap = "round";
+    ctx.setLineDash([0.1, W / 70]);
+    const lim = W * 0.13;
+    pts.slice(0, 70).forEach((p) => {
+      let proche = null, dist = Infinity;
+      pts.forEach((q) => { if (q !== p) { const dd = Math.hypot(p.x - q.x, p.y - q.y); if (dd < dist) { dist = dd; proche = q; } } });
+      if (proche && dist < lim && dist > W / 60) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(proche.x, proche.y); ctx.stroke(); }
+    });
+    ctx.setLineDash([]);
+    pts.forEach((p) => {
+      const r = (W / 95) * p.m, g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 3);
+      g.addColorStop(0, "rgba(255, 247, 214, 1)"); g.addColorStop(0.28, "rgba(255, 247, 214, .7)"); g.addColorStop(1, "rgba(255, 247, 214, 0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, r * 3, 0, Math.PI * 2); ctx.fill();
+    });
+  };
+  /* Herbier : du stippling, la densité des points suit l'encre. */
+  const pointille = (ctx, W, H, e, couleur) => {
+    const rnd = graine(7), n = Math.round(W * H / 16);
+    ctx.fillStyle = couleur;
+    for (let k = 0; k < n; k++) {
+      const u = rnd(), v = rnd(), i = echant(e, u, v);
+      if (rnd() < i * 0.85) { ctx.beginPath(); ctx.arc(u * W, v * H, Math.max(0.7, W / 300) + rnd() * W / 500, 0, Math.PI * 2); ctx.fill(); }
+    }
+  };
+
+  const peindre = (c, e, fn, boite) => {
+    if (!c || !e) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    let lw;
+    if (boite) lw = e.w * Math.min(boite[0] / e.w, boite[1] / e.h);
+    else lw = Math.min(c.getBoundingClientRect().width || 220, 190 * e.w / e.h);
+    const W = Math.max(24, Math.round(lw * dpr)), H = Math.max(24, Math.round(W * e.h / e.w));
+    c.width = W; c.height = H;
+    if (boite) { c.style.width = Math.round(W / dpr) + "px"; c.style.height = Math.round(H / dpr) + "px"; }
+    const ctx = c.getContext("2d");
+    ctx.clearRect(0, 0, W, H);
+    fn(ctx, W, H, e);
+  };
+
+  /* ---------- Les cinq DA de Tricky Quiz ---------- */
+  const DAS = [
+    { id: "riso", sur: "DA 1 · Riso fluo", titre: "Deux encres, un papier", rendu: riso, place: "bas",
+      pitch: "Chaque écran est « imprimé » en deux passages, bleu puis rose, avec le léger décalage d'une vraie Risographie. Là où les deux encres se croisent naît une troisième couleur.",
+      nuancier: [["Papier", "#F7F5EF"], ["Bleu Riso", "#0078BF"], ["Rose fluo", "#FF48B0"], ["Jaune", "#FFE800"], ["Surimpression", "#002284"]],
+      polices: "Bagel Fat One et IBM Plex Mono.",
+      dessins: "Ils passent en trame : chaque zone d'encre devient des points de trame, rose décalé sur bleu. Tes motifs font des bandes de papier peint.",
+      points: "La certitude se lit en points de trame, le chrono s'égrène en rose.",
+      attention: "Le rose fluo ne se lit pas en petit : le texte reste en bleu.",
+      lettres: [["#ff48b0", "#f7f5ef"], ["#0078bf", "#f7f5ef"], ["#ffe800", "#0078bf"], ["#00a95c", "#f7f5ef"]] },
+    { id: "cahier", sur: "DA 2 · Marges de cahier", titre: "Les dessins dans la marge", rendu: bic, place: "marge",
+      pitch: "L'écran devient une page de cahier à grands carreaux : la question sur un post-it, les réponses au stylo bille, la marge rouge… et tes gribouillis dedans, comme pendant les cours.",
+      nuancier: [["Papier", "#FDFDFB"], ["Réglure", "#A9BDE3"], ["Marge", "#E8505B"], ["Bleu Bic", "#1C3FAA"], ["Surligneur", "#FFF35C"]],
+      polices: "Playwrite FR Moderne, l'écriture d'école, et Lexend.",
+      dessins: "Ils vivent dans la marge, au bleu Bic, et peuvent changer à chaque question comme de vrais gribouillis.",
+      points: "Le chrono est une ronde de points au stylo ; la note arrive en rouge, de la main du prof.",
+      attention: "La cursive se lit mal en petit : elle reste pour les titres et les notes.",
+      lettres: [["transparent", "#1c3faa"], ["transparent", "#1c3faa"], ["transparent", "#1c3faa"], ["transparent", "#1c3faa"]] },
+    { id: "cyan", sur: "DA 3 · Cyanotype", titre: "Schémas au bleu de Prusse", rendu: cyan, place: "bas",
+      pitch: "Le procédé des anciens plans d'architecte, et des algues d'Anna Atkins en 1843 : ce qui est dessiné ressort en blanc sur un bleu profond. Tes schémas absurdes deviennent des plans officiels.",
+      nuancier: [["Prusse", "#1D4A8F"], ["Nuit", "#13326B"], ["Blanc de plan", "#EEF4FF"], ["Bleu pâle", "#A9C1EA"], ["Crayon", "#FF8A3D"]],
+      polices: "Big Shoulders Stencil et IBM Plex Mono.",
+      dessins: "Ils ressortent en blanc, comme exposés au soleil, avec une légende et des cotes de plan.",
+      points: "Les lignes de construction sont en pointillé, la courbe du score est un tracé de plan.",
+      attention: "C'est une DA sombre : il faut des contrastes francs pour le texte courant.",
+      lettres: [["transparent", "#eef4ff"], ["transparent", "#eef4ff"], ["transparent", "#eef4ff"], ["transparent", "#eef4ff"]] },
+    { id: "croix", sur: "DA 4 · Point de croix", titre: "8-bit brodé", rendu: croix, place: "bas",
+      pitch: "Le pixel art et la broderie de grand-mère sont le même art : une grille et des points. Chaque élément est brodé sur toile Aïda, avec des fils numérotés comme en mercerie.",
+      nuancier: [["Toile Aïda", "#F3EFE6"], ["Fil 310", "#1A1A1A"], ["Fil 321", "#C72B3B"], ["Fil 3843", "#14AAD0"], ["Fil 973", "#FFE300"]],
+      polices: "Silkscreen et Lexend.",
+      dessins: "Ils sont brodés automatiquement : chaque zone d'encre devient une croix de fil, en deux teintes, dans un tambour à broder.",
+      points: "En broderie aussi, un point est un point : la certitude se compte en croix.",
+      attention: "La police pixel est réservée aux titres et aux chiffres.",
+      lettres: [["#c72b3b", "#ffffff"], ["#14aad0", "#ffffff"], ["#ffe300", "#1a1a1a"], ["#189065", "#ffffff"]] },
+    { id: "nuit", sur: "DA 5 · Constellations", titre: "Relier les points", rendu: etoiles, place: "bas",
+      pitch: "La variante du soir : un ciel bleu nuit où chaque point est une étoile. La bonne réponse se révèle en reliant les étoiles, comme dans les cahiers de jeux.",
+      nuancier: [["Nuit", "#0B1D3A"], ["Ciel", "#16335E"], ["Lumière", "#F3F1E6"], ["Or pâle", "#FFD98A"], ["Corail", "#FF8A7A"]],
+      polices: "Fraunces et Lexend.",
+      dessins: "Ils deviennent des constellations : l'encre se change en étoiles, reliées en pointillé.",
+      points: "La certitude se mesure à l'éclat, de l'étoile pâle à la plus brillante.",
+      attention: "C'est une DA sombre : plutôt une option du soir qu'une DA principale.",
+      lettres: [["transparent", "#ffd98a"], ["transparent", "#ffd98a"], ["transparent", "#ffd98a"], ["transparent", "#ffd98a"]] },
+  ];
+  const CHRONO = `<svg viewBox="0 0 44 44" aria-hidden="true">${Array.from({ length: 20 }, (_, i) => {
+    const a = -Math.PI / 2 + (i * Math.PI * 2) / 20;
+    return `<circle cx="${(22 + 17 * Math.cos(a)).toFixed(2)}" cy="${(22 + 17 * Math.sin(a)).toFixed(2)}" r="2.3"/>`;
+  }).join("")}</svg>`;
+  const REPONSES = ["Jupiter", "Saturne", "Uranus", "Neptune"];
+  const ecranHTML = (d) => `
+    <div class="ecran" aria-hidden="true">
+      <div class="ec-motif"></div>
+      <div class="ec-haut"><span>Q4 / 10</span><span class="ec-chrono">${CHRONO}</span><span>128 pts</span></div>
+      <p class="ec-question">Quelle planète a le plus de lunes ?</p>
+      <div class="ec-reponses">${REPONSES.map((r, i) => `<span class="ec-rep${i === 1 ? " choisie" : ""}" style="--rc:${d.lettres[i][0]};--rt:${d.lettres[i][1]}"><b>${"ABCD"[i]}</b>${r}</span>`).join("")}</div>
+      <div class="ec-crans">${[1, 2, 3, 4, 5].map((n) => `<span class="cran${n === 5 ? " on" : ""}">${"<i></i>".repeat(n)}</span>`).join("")}</div>
+      <div class="ec-bas">
+        <div class="ec-score"><svg class="ec-courbe" viewBox="0 0 160 48" preserveAspectRatio="none"><path d="M4 42 L28 33 L52 36 L76 22 L100 26 L124 12 L156 6"/></svg><span>la partie, point par point</span></div>
+        ${d.place === "marge" ? `<div class="ec-cadre note-prof">12/20<small>Peut mieux faire</small></div>` : `<div class="ec-cadre"><canvas class="ec-dessin"></canvas></div>`}
+      </div>
+      ${d.place === "marge" ? `<canvas class="ec-dessin marge"></canvas>` : ""}
+    </div>`;
+  $("#das").innerHTML = DAS.map((d) => `
+    <article class="da" id="da-${d.id}" data-da="${d.id}" aria-labelledby="t-${d.id}">
+      ${ecranHTML(d)}
+      <div class="da-infos">
+        <p class="da-sur">${d.sur}</p>
+        <h3 id="t-${d.id}">${d.titre}</h3>
+        <p class="da-pitch">${d.pitch}</p>
+        <ul class="nuancier">${d.nuancier.map(([n, h]) => `<li><i style="background:${h}"></i><b>${n}</b><code>${h}</code></li>`).join("")}</ul>
+        <dl>
+          <div><dt>Polices</dt><dd>${d.polices}</dd></div>
+          <div><dt>Tes dessins</dt><dd>${d.dessins}</dd></div>
+          <div><dt>Les points</dt><dd>${d.points}</dd></div>
+          <div><dt>À surveiller</dt><dd>${d.attention}</dd></div>
+        </dl>
+      </div>
+    </article>`).join("");
+
+  /* Le chrono s'égrène : un point s'éteint à chaque tic. */
+  let tic = 0;
+  setInterval(() => {
+    tic = (tic + 1) % 26;
+    document.querySelectorAll(".ec-chrono svg").forEach((s) => s.querySelectorAll("circle").forEach((c, i) => c.classList.toggle("off", tic > 20 || i < tic)));
+  }, reduit ? 1000 : 420);
+
+  /* ---------- Tes gestes : les réglages ---------- */
+  const grille = $("#gestes-grille"), taille = $("#taille"), ecart = $("#ecart");
+  const majGestes = () => {
+    const t = +taille.value, e = +ecart.value, r = (t * 0.45).toFixed(1);
+    grille.style.setProperty("--taille", t);
+    grille.style.setProperty("--ecart", e);
+    $("#c-ecart").textContent = e;
+    $("#c-gros").textContent = Math.round(t * 2.4);
+    $("#c-gros-ecart").textContent = Math.round(e * 2.1);
+    $("#c-rayon").textContent = r;
+    const p = $("#g-points"), rond = $("#g-points-rond");
+    p.setAttribute("width", e); p.setAttribute("height", e);
+    rond.setAttribute("cx", e / 2); rond.setAttribute("cy", e / 2); rond.setAttribute("r", r);
+  };
+  taille.addEventListener("input", majGestes);
+  ecart.addEventListener("input", majGestes);
+  majGestes();
+
+  /* L'ombre en points : une boule éclairée d'en haut à gauche, et son ombre portée. */
+  const ombre = () => {
+    const c = $("#g-ombre"), r = c.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = Math.round((r.width || 240) * dpr), H = Math.round((r.height || 180) * dpr);
+    c.width = W; c.height = H;
+    const x = c.getContext("2d"), rnd = graine(11);
+    x.fillStyle = "#151515";
+    const cx = W * 0.5, cy = H * 0.42, R = Math.min(W, H) * 0.3, lx = cx - R * 0.45, ly = cy - R * 0.5, pt = Math.max(0.9, W / 250);
+    for (let k = 0, n = Math.round((W * H) / 8); k < n; k++) {
+      const px = rnd() * W, py = rnd() * H, dx = px - cx, dy = py - cy;
+      let d = 0;
+      if (dx * dx + dy * dy < R * R) { d = Math.min(1, Math.hypot(px - lx, py - ly) / (R * 1.7)); d = d * d * 0.95; }
+      else { const ox = (px - (cx + R * 0.35)) / (R * 1.3), oy = (py - (cy + R * 1.05)) / (R * 0.3), q = ox * ox + oy * oy; if (q < 1) d = (1 - q) * 0.6; }
+      if (rnd() < d) { x.beginPath(); x.arc(px, py, pt, 0, Math.PI * 2); x.fill(); }
+    }
+  };
+
+  /* ---------- Le tableau d'aéroport ---------- */
+  const PANNEAUX = [
+    [["TQ404", "DOUTE", "RETARDÉ"], ["TQ012", "CANBERRA", "PRÉVU"], ["TQ007", "NEPTUNE", "ANNULÉ"], ["TQ100", "SATURNE", "EMBARQ."]],
+    [["TQ404", "DOUTE", "ANNULÉ"], ["TQ012", "CANBERRA", "EMBARQ."], ["TQ333", "PLONGEON", "RETARDÉ"], ["TQ100", "SATURNE", "PARTI"]],
+  ];
+  const LETTRES = "ABCDEFGHIJKLMNOPQRSTUVWXYZÉ.0123456789";
+  const cellules = [...document.querySelectorAll("#aeroport .rangee")].map((rg) => Array.from({ length: 22 }, (_, i) => {
+    const s = document.createElement("span"); s.className = "volet" + (i >= 15 ? " jaune" : ""); rg.append(s); return s;
+  }));
+  const ligne = ([code, dest, etat]) => (code.padEnd(6) + dest.padEnd(9) + etat).padEnd(22).slice(0, 22);
+  const retourner = (cel, cible, delai) => {
+    if (reduit) { cel.textContent = cible; return; }
+    let n = 0;
+    const tours = 4 + Math.floor(Math.random() * 5);
+    setTimeout(function tour() {
+      if (n++ < tours) { cel.textContent = LETTRES[Math.floor(Math.random() * LETTRES.length)]; setTimeout(tour, 55); }
+      else cel.textContent = cible;
+    }, delai);
+  };
+  let panneau = 0;
+  const afficher = () => {
+    PANNEAUX[panneau++ % PANNEAUX.length].forEach((l, rgi) => {
+      const t = ligne(l);
+      cellules[rgi].forEach((c, i) => { if (c.textContent !== t[i]) retourner(c, t[i], i * 22 + rgi * 60); });
+    });
+  };
+  afficher();
+  setInterval(afficher, 6500);
+
+  /* ---------- Ton dessin : dépôt, nettoyage, rendu ---------- */
+  let source = null, encre = null, raf = 0;
+  const seuilEl = $("#seuil"), statut = $("#statut");
+  const dire = (t, erreur = false) => { statut.textContent = t; statut.classList.toggle("erreur", erreur); };
+  const rendreTout = () => {
+    if (!encre) return;
+    DAS.forEach((d) => document.querySelectorAll(`#da-${d.id} canvas.ec-dessin`).forEach((c) => peindre(c, encre, d.rendu)));
+    peindre($("#apercu-dessin"), encre, (x, W, H, e) => teinter(x, W, H, e, [21, 21, 21], 0), [64, 64]);
+    const pl = document.querySelector(".planche-h").getBoundingClientRect();
+    peindre($("#herbier-toile"), encre, (x, W, H, e) => pointille(x, W, H, e, "#4a3b2a"), [Math.max(120, pl.width - 44), Math.max(90, pl.height - 70)]);
+  };
+  const recalculer = () => {
+    if (!source) return;
+    try { encre = versEncre(source, +seuilEl.value); }
+    catch (err) { dire("Ce dessin ne se laisse pas lire par la page : essaie de l'enregistrer en PNG.", true); return; }
+    if (encre.vide) dire("Plus rien à dessiner : déplace « Nettoyer le papier » vers la gauche.", true);
+    rendreTout();
+  };
+  const lireFichier = async (f) => {
+    const url = URL.createObjectURL(f);
+    try { return await charger(url); } finally { setTimeout(() => URL.revokeObjectURL(url), 2000); }
+  };
+  const estImage = (f) => f && (f.type.startsWith("image/") || /\.(png|jpe?g|gif|webp|svg|bmp)$/i.test(f.name));
+  const prendreDessin = async (f) => {
+    if (!estImage(f)) return dire("Ce fichier n'est pas une image : essaie un PNG ou un JPG.", true);
+    try {
+      source = await lireFichier(f);
+      dire("Ton dessin est passé dans les cinq DA, et dans l'herbier.");
+      recalculer();
+      $("#nom-dessin").textContent = f.name;
+      $("#herbier-nom").textContent = "Species nova";
+      try { localStorage.setItem("pp-dessin", encreVersPNG(encre)); localStorage.setItem("pp-dessin-nom", f.name); } catch (err) {}
+    } catch (err) {
+      dire("Cette image ne s'ouvre pas dans le navigateur (le HEIC des iPhone, par exemple) : essaie en PNG ou en JPG.", true);
+    }
+  };
+  const prendreMotif = async (f) => {
+    if (!estImage(f)) return dire("Ce fichier n'est pas une image : essaie un PNG ou un JPG.", true);
+    try {
+      const e = versEncre(await lireFichier(f), +seuilEl.value, 240);
+      if (e.vide) return dire("Ce motif est vide une fois le papier nettoyé : déplace le curseur vers la gauche.", true);
+      const url = encreVersPNG(e);
+      racine.style.setProperty("--motif", `url("${url}")`);
+      dire("Ton motif borde maintenant le haut des cinq écrans.");
+      try { localStorage.setItem("pp-motif", url); } catch (err) {}
+    } catch (err) {
+      dire("Ce motif ne s'ouvre pas dans le navigateur : essaie en PNG ou en JPG.", true);
+    }
+  };
+  const brancher = (zoneSel, inputSel, fn) => {
+    const z = $(zoneSel), inp = $(inputSel);
+    inp.addEventListener("change", () => { if (inp.files[0]) fn(inp.files[0]); inp.value = ""; });
+    ["dragenter", "dragover"].forEach((t) => z.addEventListener(t, (ev) => { ev.preventDefault(); z.classList.add("survol"); }));
+    ["dragleave", "drop"].forEach((t) => z.addEventListener(t, () => z.classList.remove("survol")));
+    z.addEventListener("drop", (ev) => { ev.preventDefault(); const f = ev.dataTransfer && ev.dataTransfer.files[0]; if (f) fn(f); });
+  };
+  brancher("#zone-dessin", "#f-dessin", prendreDessin);
+  brancher("#zone-motif", "#f-motif", prendreMotif);
+  seuilEl.addEventListener("input", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(recalculer); });
+  $("#exemples").addEventListener("click", async () => {
+    try { ["pp-dessin", "pp-dessin-nom", "pp-motif"].forEach((k) => localStorage.removeItem(k)); } catch (err) {}
+    racine.style.setProperty("--motif", svgURL(MOTIF));
+    source = await charger(svgData(EXEMPLE));
+    recalculer();
+    $("#nom-dessin").textContent = "Exemple : un cœur qui marche";
+    $("#herbier-nom").textContent = "Cor ambulans";
+    dire("Retour aux exemples.");
+  });
+
+  (async () => {
+    let memo = null, nom = null, motif = null;
+    try { memo = localStorage.getItem("pp-dessin"); nom = localStorage.getItem("pp-dessin-nom"); motif = localStorage.getItem("pp-motif"); } catch (err) {}
+    if (motif) racine.style.setProperty("--motif", `url("${motif}")`);
+    try { source = await charger(memo || svgData(EXEMPLE)); }
+    catch (err) { memo = null; source = await charger(svgData(EXEMPLE)); }
+    if (memo) { $("#nom-dessin").textContent = nom || "Ton dessin"; $("#herbier-nom").textContent = "Species nova"; }
+    recalculer();
+  })();
+
+  ombre();
+  let attente = 0;
+  addEventListener("resize", () => { clearTimeout(attente); attente = setTimeout(() => { rendreTout(); ombre(); }, 200); });
+})();
+</script>
+
+</body></html>

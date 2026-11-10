@@ -1,0 +1,654 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ta main dans le jeu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;600&family=Modak&family=Patrick+Hand&display=swap">
+<style>
+/* Les dessins de Tony posés dans le jeu : logo, contours de case, puis quatre essais de DA.
+   La page garde le thème du jeu (« bonbon nuit ») ; chaque comparaison se joue sur nuit ou sur papier. */
+:root {
+  color-scheme: dark;
+  --fond: #1a0e2e;
+  --carte: #291645;
+  --creux: #140a24;
+  --bord: #3d2560;
+  --encre: #ffeaf6;
+  --doux: #b795d8;
+  --p2: #ff5fa8;
+  --or: #ffc63d;
+  --ink: #2b0f52;
+  --papier: #fbf6ec;
+  --display: "Modak", "Geist", system-ui, sans-serif;
+  --texte: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --main: "Patrick Hand", "Geist", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--encre); font-family: var(--texte); font-size: 15px; line-height: 1.55; padding-inline: 16px; padding-block: 36px 72px; }
+.page { max-width: 1180px; margin: 0 auto; display: grid; gap: 40px; }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--p2); outline-offset: 3px; border-radius: 6px; }
+img { max-width: 100%; }
+header { display: grid; gap: 14px; }
+.surtitre { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--doux); }
+h1 { font-family: var(--display); font-weight: 400; margin: 0; font-size: clamp(50px, 10vw, 108px); line-height: .82; color: var(--p2); text-shadow: 4px 5px 0 var(--ink); text-wrap: balance; }
+h1 span { color: var(--or); }
+h2 { font-family: var(--display); font-weight: 400; margin: 0; font-size: clamp(34px, 5vw, 52px); line-height: .9; color: var(--or); }
+h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(24px, 3vw, 30px); line-height: .95; }
+.chapeau { max-width: 74ch; font-size: 17px; margin: 0; }
+.chapeau em, .intro em { font-style: normal; color: var(--or); }
+.intro { max-width: 74ch; margin: 0; color: var(--doux); }
+.intro strong { color: var(--encre); }
+section { display: grid; gap: 18px; }
+.barre { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 0; background: color-mix(in srgb, var(--fond) 92%, transparent); backdrop-filter: blur(6px); }
+.groupe { display: inline-flex; border: 2px solid var(--bord); border-radius: 99px; padding: 2px; background: var(--creux); }
+.groupe button, .bouton { border: 0; background: transparent; color: var(--encre); border-radius: 99px; padding: 5px 13px; font-weight: 600; font-size: 14px; cursor: pointer; }
+.groupe button[aria-pressed="true"] { background: var(--or); color: var(--ink); }
+.bouton { border: 2px solid var(--bord); background: var(--creux); }
+.bouton[aria-pressed="true"] { background: var(--or); border-color: var(--or); color: var(--ink); }
+.legende { font-family: var(--mono); font-size: 12px; color: var(--doux); }
+
+/* ---------- Le logo ---------- */
+.logo-scene { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; }
+.scene { border-radius: 22px; border: 1px solid var(--bord); background: var(--creux); position: relative; overflow: hidden; min-height: 320px; display: grid; place-items: center; padding: 24px; }
+body[data-fond="papier"] .scene.suit { background: var(--papier); }
+.marque { display: flex; align-items: center; gap: clamp(8px, 2vw, 18px); flex-wrap: wrap; justify-content: center; }
+.marque-titre { font-family: var(--display); font-size: clamp(46px, 7vw, 92px); line-height: .8; color: var(--p2); text-shadow: 4px 5px 0 var(--ink); }
+body[data-fond="papier"] .scene.suit .marque-titre { text-shadow: 3px 4px 0 #f3c9e6; }
+.logo-anime { position: relative; width: clamp(150px, 22vw, 230px); aspect-ratio: 420 / 285; }
+.logo-anime img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.logo-anime .coeur { clip-path: inset(0 36% 0 0); animation: battement 2.6s ease-in-out infinite; transform-origin: 32% 55%; }
+.logo-anime .queue { clip-path: inset(0 0 0 63%); animation: queue 2.6s ease-in-out infinite; transform-origin: 64% 66%; }
+@keyframes battement { 0%, 52%, 100% { scale: 1; } 8% { scale: 1.07; } 16% { scale: .99; } 24% { scale: 1.04; } }
+@keyframes queue { 0%, 100% { rotate: -5deg; } 50% { rotate: 7deg; } }
+.tailles { display: flex; align-items: end; gap: 18px; flex-wrap: wrap; justify-content: center; }
+.tailles figure { margin: 0; display: grid; justify-items: center; gap: 6px; }
+.tailles figcaption { font-family: var(--mono); font-size: 11px; color: var(--doux); }
+body[data-fond="papier"] .scene.suit .tailles figcaption { color: #7a5a8c; }
+.classement { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.rang { background: var(--carte); border: 1px solid var(--bord); border-radius: 18px; padding: 12px; display: grid; gap: 10px; align-content: start; }
+.rang .vignette { border-radius: 12px; background: var(--creux); aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; padding: 12px; }
+body[data-fond="papier"] .rang .vignette { background: var(--papier); }
+.rang { min-width: 0; }
+.rang .vignette { min-width: 0; overflow: hidden; }
+.rang .vignette img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.rang .vignette .petits { display: flex; gap: 10px; align-items: end; }
+.rang .num { font-family: var(--display); font-size: 30px; line-height: .8; color: var(--or); }
+.rang p { margin: 0; font-size: 13.5px; color: var(--doux); }
+.rang .icones { display: flex; gap: 10px; align-items: end; justify-content: center; padding: 6px; border-radius: 10px; background: var(--creux); }
+body[data-fond="papier"] .rang .icones { background: var(--papier); }
+
+/* ---------- Les contours ---------- */
+.famille { display: grid; gap: 14px; }
+.famille h3 { color: var(--p2); }
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 16px; }
+.contour { background: var(--carte); border: 1px solid var(--bord); border-radius: 20px; padding: 12px; display: grid; gap: 10px; min-width: 0; }
+.contour .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 10px; align-items: start; }
+.contour .original { min-height: 120px; }
+.contour .original { background: #fffdf8; border-radius: 12px; display: grid; grid-template-rows: 1fr auto; place-items: center; padding: 8px 8px 6px; gap: 4px; }
+.contour .original img { max-height: 110px; object-fit: contain; }
+.contour .original span, .contour .rendu span { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #8a6d99; }
+.contour .rendu { display: grid; gap: 4px; }
+.contour .rendu span { color: var(--doux); text-align: right; }
+.contour canvas { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: 12px; border: 1px solid var(--bord); }
+.contour .titre { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; padding-inline: 4px; }
+.contour .titre strong { font-size: 16px; }
+.contour .titre em { font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--or); text-transform: uppercase; letter-spacing: .06em; }
+.contour p { margin: 0; padding-inline: 4px; font-size: 13.5px; color: var(--doux); }
+
+/* ---------- Les essais de DA ---------- */
+.essais { display: grid; gap: 28px; }
+.essai { display: grid; gap: 12px; }
+.essai-tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; }
+.essai-tete p { margin: 0; color: var(--doux); max-width: 70ch; }
+.ecran { --e-fond: #1a0e2e; --e-texte: #ffeaf6; --e-doux: #b795d8; position: relative; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; border: 1px solid var(--bord); background: var(--e-fond); color: var(--e-texte); container-type: inline-size; isolation: isolate; }
+.ecran .deco { position: absolute; pointer-events: none; z-index: 0; }
+.ecran .haut { position: absolute; left: 3.5cqw; right: 3.5cqw; top: 3cqw; display: flex; align-items: center; justify-content: space-between; gap: 2cqw; z-index: 2; }
+.ecran .haut .logo { height: 6.4cqw; }
+.ecran .haut .info { font-family: var(--mono); font-size: 1.45cqw; color: var(--e-doux); letter-spacing: .08em; text-transform: uppercase; }
+.ecran .vies { display: flex; gap: .6cqw; align-items: center; }
+.ecran .vies img { height: 2.9cqw; }
+.ecran .vies img.perdue { opacity: .25; filter: grayscale(1); }
+.ecran .question { position: absolute; left: 9cqw; right: 9cqw; top: 13.5cqw; height: 11cqw; display: grid; place-items: center; text-align: center; padding: 0 5cqw; font-size: 2.7cqw; font-weight: 700; line-height: 1.15; z-index: 2; }
+.ecran .reponses { position: absolute; left: 9cqw; right: 9cqw; top: 29.5cqw; display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw 4.5cqw; z-index: 2; }
+.ecran .rep { height: 7.4cqw; display: flex; align-items: center; gap: 1.6cqw; padding: 0 3cqw; font-size: 2.3cqw; font-weight: 700; }
+.ecran .rep b { font-family: var(--display); font-weight: 400; font-size: 3.2cqw; line-height: 1; color: var(--c, var(--e-texte)); }
+.ecran .chrono { position: absolute; right: 3.5cqw; bottom: 3cqw; font-family: var(--mono); font-size: 1.5cqw; color: var(--e-doux); z-index: 2; }
+.ecran .joueurs { position: absolute; left: 3.5cqw; bottom: 2.6cqw; display: flex; gap: 1cqw; z-index: 2; }
+.ecran .joueurs i { width: 2.6cqw; height: 2.6cqw; border-radius: 50%; background: var(--c); display: block; box-shadow: inset -.3cqw -.3cqw 0 rgba(0,0,0,.18); }
+.cadre { position: relative; isolation: isolate; }
+.cadre > canvas.trace { position: absolute; z-index: -1; pointer-events: none; }
+.ecran.papier { --e-fond: #fbf6ec; --e-texte: #1f1628; --e-doux: #7a6a84; }
+.ecran.papier .question { font-family: var(--main); font-weight: 400; font-size: 3.3cqw; }
+.ecran.papier .rep { font-family: var(--main); font-weight: 400; font-size: 2.8cqw; }
+.ecran.cahier { --e-fond: #f7fbff; --e-texte: #1d2440; --e-doux: #6b7a99; background-image: linear-gradient(#d9e6fb 1px, transparent 1px), linear-gradient(90deg, #d9e6fb 1px, transparent 1px); background-size: 2.6cqw 2.6cqw; }
+.ecran.cahier::before { content: ""; position: absolute; top: 0; bottom: 0; left: 6.5cqw; width: 2px; background: #f4a6b8; z-index: 1; }
+.ecran.perles { --e-fond: #0e0f2c; --e-texte: #eef1ff; --e-doux: #9aa3d8; }
+
+/* ---------- Implémenter ---------- */
+.trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 20px; padding: 18px; display: grid; gap: 10px; align-content: start; }
+.carte h3 { color: var(--encre); font-size: 26px; }
+.carte .verdict { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--or); }
+.carte p, .carte li { margin: 0; color: var(--doux); font-size: 14px; }
+.carte ul, .carte ol { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.carte li strong, .carte p strong { color: var(--encre); }
+.carte.reco { border-color: var(--or); }
+.demandes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+code { font-family: var(--mono); font-size: .9em; background: var(--creux); padding: 1px 5px; border-radius: 5px; color: var(--encre); }
+.choix { background: var(--carte); border: 1px solid var(--or); border-radius: 22px; padding: 22px; display: grid; gap: 12px; }
+.choix p { margin: 0; max-width: 76ch; color: var(--doux); }
+.choix strong { color: var(--encre); }
+footer { font-size: 12.5px; color: var(--doux); font-family: var(--mono); }
+
+@media (max-width: 900px) {
+  .logo-scene, .trois, .demandes { grid-template-columns: minmax(0, 1fr); }
+  .classement { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .contour .duo { grid-template-columns: minmax(0, 1fr); }
+  .contour .original img { max-height: 90px; }
+}
+@media (prefers-reduced-motion: reduce) { .logo-anime img { animation: none; } }
+</style>
+
+<div class="page">
+  <header>
+    <div class="surtitre">Tricky Quiz · tes dessins, essayés en vrai</div>
+    <h1>Ta main <span>dans le jeu</span></h1>
+    <p class="chapeau">Tes cœurs à queue de singe, tes contours de case et tes deux textures, découpés depuis tes planches et posés dans des écrans de jeu. <em>Les contours ne sont pas des photos étirées</em> : ils sont redessinés à la taille de chaque case avec tes propres points et tirets, un par un. Une case longue ou courte garde ainsi ta main.</p>
+  </header>
+
+  <div class="barre" role="toolbar" aria-label="Réglages de la page">
+    <div class="groupe" role="group" aria-label="Fond">
+      <button type="button" data-fond="nuit" aria-pressed="true">Nuit</button>
+      <button type="button" data-fond="papier" aria-pressed="false">Papier</button>
+    </div>
+    <button type="button" class="bouton" id="fremir" aria-pressed="true">Le trait frémit</button>
+    <button type="button" class="bouton" id="redessiner">Redessiner</button>
+    <span class="legende" id="etat">fond nuit · le trait frémit</span>
+  </div>
+
+  <!-- ===================== LE LOGO ===================== -->
+  <section aria-labelledby="t-logo">
+    <h2 id="t-logo">Le logo</h2>
+    <p class="intro">Ton préféré, le <strong>①</strong>, en grand avec le titre : le cœur bat et la queue se balance, parce que je l'ai coupé en deux à l'endroit où la queue rejoint le cœur. À côté, tes quatre cœurs dans ton ordre, et chacun à la taille d'une icône. <em>Un logo se juge petit</em> : sur Steam, dans un onglet, sur l'écran d'accueil d'un téléphone.</p>
+    <div class="logo-scene">
+      <div class="scene suit">
+        <div class="marque">
+          <div class="logo-anime" role="img" aria-label="Le logo ① : un cœur rose au pointillé avec une queue de singe, qui bat.">
+            <img class="coeur" data-src="logo-1" alt="">
+            <img class="queue" data-src="logo-1" alt="">
+          </div>
+          <div class="marque-titre">Tricky<br>Quiz</div>
+        </div>
+      </div>
+      <div class="scene suit">
+        <div class="tailles">
+          <figure><img data-src="logo-1" alt="Le logo ① en 128 pixels" style="width:128px"><figcaption>128 px</figcaption></figure>
+          <figure><img data-src="logo-1" alt="Le logo ① en 64 pixels" style="width:64px"><figcaption>64</figcaption></figure>
+          <figure><img data-src="logo-1" alt="Le logo ① en 32 pixels" style="width:32px"><figcaption>32</figcaption></figure>
+          <figure><img data-src="logo-3" alt="Le logo ③ en 64 pixels" style="height:64px"><figcaption>③ en 64</figcaption></figure>
+          <figure><img data-src="logo-3" alt="Le logo ③ en 32 pixels" style="height:32px"><figcaption>③ en 32</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="classement" id="classement"></div>
+  </section>
+
+  <!-- ===================== LES CONTOURS ===================== -->
+  <section aria-labelledby="t-contours">
+    <h2 id="t-contours">Les contours, comparés</h2>
+    <p class="intro">Pour chaque contour : <strong>ton dessin</strong> à gauche, sur son papier, et à droite <strong>le même trait redessiné dans un écran de question</strong>. Il y a la question et quatre réponses, dont <strong>B</strong> choisie, plus marquée et dans la couleur d'accent. Change le fond en haut de page pour voir chacun sur la nuit du jeu ou sur papier. « Redessiner » tire d'autres points : ce n'est jamais deux fois la même main, comme sur une vraie planche.</p>
+    <div id="familles"></div>
+  </section>
+
+  <!-- ===================== LES ESSAIS DE DA ===================== -->
+  <section aria-labelledby="t-da">
+    <h2 id="t-da">Quatre essais de DA, par petites touches</h2>
+    <p class="intro">Le même écran de question quatre fois. Le jeu ne change pas, seules tes touches changent : un logo, deux familles de contours (la question et les réponses), une texture glissée dans un coin, tes cœurs pour les vies. <em>Le premier est le plus petit pas</em> depuis le jeu d'aujourd'hui.</p>
+    <div class="essais" id="essais"></div>
+  </section>
+
+  <!-- ===================== IMPLÉMENTER ===================== -->
+  <section aria-labelledby="t-impl">
+    <h2 id="t-impl">Comment les mettre dans le jeu</h2>
+    <p class="intro">Trois façons de faire, du plus fidèle au plus souple. Cette page utilise les deux dernières, mélangées.</p>
+    <div class="trois">
+      <div class="carte">
+        <span class="verdict">fidèle, mais raide</span>
+        <h3>Ton dessin tel quel</h3>
+        <p>L'image découpée est posée en bordure (<code>border-image</code> : quatre coins fixes, des bords qui se répètent). C'est exactement ton trait, mais une case deux fois plus longue étire ou répète les mêmes points, et ça se voit vite.</p>
+        <p><strong>Pour :</strong> le logo, les ornements uniques (le cadre orné), une grande illustration.</p>
+      </div>
+      <div class="carte">
+        <span class="verdict">souple, moins toi</span>
+        <h3>Le trait redessiné</h3>
+        <p>Le jeu refait le geste : un trait qui tremble, des pois espacés, des dents, des festons. Toutes les tailles marchent et rien ne pèse, mais c'est le geste imité, pas ta main.</p>
+        <p><strong>Pour :</strong> les traits simples (tremblé, crayonné, dents, nuage, ticket).</p>
+      </div>
+      <div class="carte reco">
+        <span class="verdict">ma recommandation</span>
+        <h3>Tes grains, semés</h3>
+        <p>Chaque point et chaque tiret de tes planches est découpé un par un, et le jeu les sème le long de la case : ta matière, à n'importe quelle taille. Tous les pointillés de cette page sont faits ainsi, avec 96 grains fins et 32 taches d'encre tirés de tes dessins.</p>
+        <p><strong>Dans le code :</strong> un composant <code>&lt;CadreDessine style="dense"&gt;</code> qui pose un canevas derrière la case. La graine vient de l'identifiant de la question, pour qu'une même case soit toujours dessinée pareil. Avec « animations réduites », le trait ne frémit pas.</p>
+      </div>
+    </div>
+    <div class="demandes">
+      <div class="carte">
+        <span class="verdict">ce qu'il me faudrait de toi</span>
+        <h3>Pour passer de l'essai au jeu</h3>
+        <ol>
+          <li><strong>Chaque dessin seul, fond transparent</strong>, en PNG, à deux fois sa taille d'usage (1024 px pour le logo). Les numéros ①②③ et les flèches sur un autre calque.</li>
+          <li><strong>Le logo en deux calques</strong> : le cœur, la queue. Je l'ai coupé à la main ici ; deux calques, c'est une queue qui bouge sans couture.</li>
+          <li><strong>Une planche de grains</strong> : cinquante à cent points et tirets bien séparés, d'une seule couleur, foncée. Le jeu les teinte selon le thème choisi dans Apparence.</li>
+          <li><strong>Une version épaissie du ①</strong> pour les petites tailles : en 32 px, ses points fins se perdent (comparer avec le ③).</li>
+        </ol>
+      </div>
+      <div class="carte">
+        <span class="verdict">ce que ça ouvre</span>
+        <h3>Un choix pour les joueurs et joueuses</h3>
+        <p>L'écran <strong>Apparence</strong> donne déjà des fonds et des couleurs. Les contours pourraient y devenir un troisième réglage : « Contours : pointillé, perles, crayonné… », exactement comme la future galerie d'avatars. Ton style serait alors le choix par défaut, et chacun pourrait garder le sien.</p>
+        <p>Pour les cases de réponse, <strong>la lisibilité passe avant tout</strong> : un contour doit rester visible à 50 joueurs sur un petit écran, et laisser le texte respirer. Les pois et le pointillé dense tiennent ; les galets et le léger se perdent sur la nuit.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="choix" aria-labelledby="t-choix">
+    <h2 id="t-choix">Mon choix</h2>
+    <p><strong>Le logo ① en grand, le ③ en petit.</strong> Le ① est le plus doux et le plus « toi » ; le ③, avec son gros trait, est le seul qui reste lisible à 32 px. Ils viennent de la même main : ça fait une famille, pas deux logos.</p>
+    <p><strong>Pour les cases : le pointillé dense pour la question, les pois pour les réponses.</strong> La question porte ta signature, et les réponses restent légères et se colorent sans perdre le texte. Le crayonné ou les hachures marquent la réponse choisie.</p>
+    <p><strong>Pour la DA : la « Nuit pointillée ».</strong> C'est le plus petit pas depuis le jeu d'aujourd'hui, et il marche avec toutes les palettes d'Apparence. « Papier » est le plus beau, mais il demande de tout repenser en clair.</p>
+  </section>
+
+  <footer>Découpé depuis tes cinq planches du 9 octobre. Grains : tes points et tirets, détourés un par un. Rien de tout ça n'est encore dans le jeu.</footer>
+</div>
+<script>
+(() => {
+  "use strict";
+  const DOSSIER = "tes-dessins/";
+  const TAU = Math.PI * 2;
+  const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Hasard reproductible ---------- */
+  const tirage = (graine) => { let a = graine >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  const hashTexte = (s) => { let h = 2166136261; for (const ch of s) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+
+  /* ---------- Les grains de Tony : un atlas, teint à la demande ---------- */
+  const GRAINS = {"fins":[[14,14,12,12],[54,13,11,14],[94,14,11,11],[135,11,10,18],[173,12,13,16],[215,15,9,9],[255,15,9,9],[292,10,16,20],[330,10,20,20],[372,14,16,12],[412,15,16,10],[450,12,19,16],[495,14,10,12],[533,14,14,12],[574,14,11,11],[614,14,11,11],[14,55,11,10],[55,50,10,19],[93,53,13,14],[132,49,15,22],[175,55,9,9],[214,55,11,10],[249,47,22,25],[295,54,10,11],[334,53,12,13],[373,54,14,12],[413,52,14,16],[453,53,13,13],[493,52,13,15],[535,55,9,9],[575,55,9,9],[615,55,9,9],[10,87,19,25],[56,95,8,9],[90,92,19,15],[133,92,14,15],[174,93,11,13],[210,88,20,24],[254,91,12,17],[290,90,20,19],[335,95,9,9],[371,84,18,31],[411,89,18,21],[450,93,20,13],[495,95,9,9],[534,92,11,15],[575,93,10,13],[612,94,15,12],[15,133,10,13],[52,131,15,17],[95,135,9,9],[133,128,13,23],[175,131,10,17],[209,131,22,17],[253,135,13,9],[295,135,9,9],[332,126,15,28],[369,132,21,16],[414,133,11,14],[453,131,13,17],[493,133,14,14],[534,135,12,9],[574,133,12,14],[615,134,9,11],[11,165,18,30],[51,172,17,15],[91,171,17,17],[135,175,9,9],[174,174,12,12],[213,174,13,11],[251,170,18,20],[295,175,9,9],[329,171,22,18],[376,175,8,9],[414,173,12,13],[455,173,10,13],[495,174,10,12],[536,175,7,9],[572,173,16,13],[615,175,9,9],[10,209,19,22],[51,213,18,13],[95,215,9,9],[133,213,13,14],[170,206,19,28],[210,210,20,20],[256,215,8,9],[290,215,19,9],[335,215,9,9],[372,209,16,22],[414,211,12,17],[451,213,18,13],[491,213,17,14],[534,214,12,11],[576,215,8,9],[610,212,20,16]],"gros":[[7,249,26,21],[53,254,13,11],[93,255,13,10],[127,250,26,20],[176,256,8,8],[214,254,12,11],[252,252,15,15],[290,254,19,12],[331,248,17,24],[372,254,16,11],[410,250,20,20],[455,251,10,18],[495,255,10,10],[534,250,11,19],[575,254,9,12],[611,252,18,16],[10,295,20,10],[53,295,13,10],[91,286,17,27],[132,292,16,15],[170,293,19,14],[211,292,17,16],[250,293,20,14],[292,293,16,14],[332,292,16,15],[373,291,14,18],[411,296,17,8],[449,292,21,16],[493,294,13,12],[531,293,17,13],[573,295,14,10],[614,295,12,10]]};
+  const atlas = new Image();
+  let atlasPret = false;
+  const teintes = new Map();
+  const teinte = (col) => {
+    if (!atlasPret) return null;
+    let t = teintes.get(col);
+    if (!t) {
+      t = document.createElement("canvas"); t.width = atlas.naturalWidth; t.height = atlas.naturalHeight;
+      const c = t.getContext("2d"); c.drawImage(atlas, 0, 0); c.globalCompositeOperation = "source-in"; c.fillStyle = col; c.fillRect(0, 0, t.width, t.height);
+      teintes.set(col, t);
+    }
+    return t;
+  };
+  // Pose un grain : `jeu` = "fins" (points et tirets) ou "gros" (taches d'encre).
+  const grain = (c, jeu, rng, x, y, ang, taille, col) => {
+    const t = teinte(col), liste = GRAINS[jeu];
+    if (!t) { c.fillStyle = col; c.beginPath(); c.arc(x, y, taille * 0.35, 0, TAU); c.fill(); return; }
+    const [gx, gy, gw, gh] = liste[Math.floor(rng() * liste.length)];
+    const s = taille / Math.max(gw, gh);
+    c.save(); c.translate(x, y); c.rotate(ang); c.drawImage(t, gx, gy, gw, gh, (-gw * s) / 2, (-gh * s) / 2, gw * s, gh * s); c.restore();
+  };
+
+  /* ---------- Le contour d'une case : des points réguliers, avec tangente et normale sortante ---------- */
+  const contour = (b, f, k, rng) => {
+    const brut = [];
+    if (f.type === "ovale") {
+      const cx = b.x + b.w / 2, cy = b.y + b.h / 2, a = b.w / 2, bb = b.h / 2;
+      for (let i = 0; i < 720; i++) { const th = Math.PI + (i / 720) * TAU; brut.push([cx + a * Math.cos(th), cy + bb * Math.sin(th)]); }
+    } else {
+      const r = Math.min((f.r ?? 12) * k, b.h / 2, b.w / 2), { x, y, w, h } = b;
+      const arc = (cx, cy, a0) => { for (let i = 0; i <= 12; i++) { const a = a0 + (i / 12) * (Math.PI / 2); brut.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } };
+      const ligne = (x0, y0, x1, y1) => { const n = Math.max(2, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 3)); for (let i = 0; i < n; i++) brut.push([x0 + ((x1 - x0) * i) / n, y0 + ((y1 - y0) * i) / n]); };
+      ligne(x + r, y, x + w - r, y); arc(x + w - r, y + r, -Math.PI / 2);
+      ligne(x + w, y + r, x + w, y + h - r); arc(x + w - r, y + h - r, 0);
+      ligne(x + w - r, y + h, x + r, y + h); arc(x + r, y + h - r, Math.PI / 2);
+      ligne(x, y + h - r, x, y + r); arc(x + r, y + r, Math.PI);
+    }
+    // Rééchantillonnage à pas constant.
+    const cum = [0];
+    for (let i = 1; i <= brut.length; i++) { const p = brut[i % brut.length], q = brut[i - 1]; cum.push(cum[i - 1] + Math.hypot(p[0] - q[0], p[1] - q[1])); }
+    const L = cum[cum.length - 1], pas = (f.pas ?? 3) * k, n = Math.max(12, Math.round(L / pas)), pts = [];
+    let j = 0;
+    for (let i = 0; i < n; i++) {
+      const s = (i / n) * L;
+      while (cum[j + 1] < s) j++;
+      const p = brut[j % brut.length], q = brut[(j + 1) % brut.length], u = (s - cum[j]) / Math.max(1e-6, cum[j + 1] - cum[j]);
+      pts.push({ x: p[0] + (q[0] - p[0]) * u, y: p[1] + (q[1] - p[1]) * u, s: s / L });
+    }
+    // Tangentes, normales, puis l'ondulation : des sinus à nombre entier de tours, pour que la boucle se referme.
+    const phases = [rng() * TAU, rng() * TAU, rng() * TAU], ond = (f.ondule ?? 0) * k;
+    pts.forEach((p, i) => {
+      const a = pts[(i - 1 + n) % n], c2 = pts[(i + 1) % n], tx = c2.x - a.x, ty = c2.y - a.y, l = Math.hypot(tx, ty) || 1;
+      p.tx = tx / l; p.ty = ty / l; p.nx = p.ty; p.ny = -p.tx;
+    });
+    pts.forEach((p, i) => {
+      let o = ond * (0.55 * Math.sin(TAU * 2 * p.s + phases[0]) + 0.3 * Math.sin(TAU * 5 * p.s + phases[1]) + 0.15 * Math.sin(TAU * 11 * p.s + phases[2]));
+      if (f.lobes) { const nl = Math.max(4, Math.round((L / k) / f.lobes)); o += f.amp * k * (Math.abs(Math.sin(Math.PI * nl * p.s)) - 0.5); }
+      if (f.dents) o += (i % 2 ? 1 : -1) * f.dents * k;
+      p.x += p.nx * o; p.y += p.ny * o;
+    });
+    pts.L = L;
+    return pts;
+  };
+
+  /* ---------- Les gestes de base ---------- */
+  const chemin = (c, pts, dec = 0, jit = 0, rng = Math.random) => {
+    c.beginPath();
+    const P = pts.map((p) => { const j = jit ? (rng() - 0.5) * jit : 0; return [p.x + p.nx * (dec + j), p.y + p.ny * (dec + j)]; });
+    c.moveTo((P[0][0] + P[1][0]) / 2, (P[0][1] + P[1][1]) / 2);
+    for (let i = 1; i <= P.length; i++) { const a = P[i % P.length], b2 = P[(i + 1) % P.length]; c.quadraticCurveTo(a[0], a[1], (a[0] + b2[0]) / 2, (a[1] + b2[1]) / 2); }
+    c.closePath();
+  };
+  const trait = (c, pts, w, col, dec = 0, jit = 0, rng) => { chemin(c, pts, dec, jit, rng); c.strokeStyle = col; c.lineWidth = w; c.lineJoin = "round"; c.lineCap = "round"; c.stroke(); };
+  const pointsLe = (pts, ecart, k) => { const n = Math.max(6, Math.round((pts.L / k) / ecart)); return Array.from({ length: n }, (_, i) => pts[Math.floor((i / n) * pts.length)]); };
+  const disque = (c, x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, Math.max(0.3, r), 0, TAU); c.fill(); };
+  // Sème des grains dans une bande autour du contour : `centre` décale la bande (positif = dehors), `large` l'épaissit.
+  const semer = (c, pts, e, { jeu = "fins", dens = 0.5, large = 8, centre = 0, taille = 4, cols, align = 0.5 }) => {
+    const { k, rng } = e, n = Math.round(pts.L * dens / k * (e.fort ? 1.25 : 1));
+    for (let i = 0; i < n; i++) {
+      const p = pts[Math.floor(rng() * pts.length)], u = (rng() + rng() + rng()) / 3 - 0.5, o = (centre + u * large) * k;
+      const ang = Math.atan2(p.ty, p.tx) * align + (rng() - 0.5) * TAU * (1 - align);
+      grain(c, jeu, rng, p.x + p.nx * o, p.y + p.ny * o, ang, taille * k * (0.75 + rng() * 0.5), cols[Math.floor(rng() * cols.length)]);
+    }
+  };
+
+  /* ---------- Les styles, d'après tes dessins ---------- */
+  // Chaque style : la forme de la case, puis le geste. `e.col` est sa couleur (l'accent quand la case est choisie).
+  const STYLES = [
+    // ——— Les traits ———
+    { cle: "tremble", famille: "traits", nom: "Le trait tremblé", dessin: "c-tremble", note: "Le plus discret : il cadre sans rien dire. Bien pour les réponses quand la question porte le décor.",
+      forme: { r: 16, ondule: 2.2 }, col: "rose",
+      dessiner(c, pts, e) { trait(c, pts, (e.fort ? 3 : 1.6) * e.k, e.col); } },
+    { cle: "fluo", famille: "traits", nom: "Le feutre fluo", dessin: "c-fluo", note: "Ça claque. Trop fort pour quatre réponses à la fois ; parfait pour la réponse choisie, ou pour la bonne au moment du reveal.",
+      forme: { r: 18, ondule: 2.6, pas: 1.6 }, col: "fluo",
+      dessiner(c, pts, e) { const w = (e.fort ? 9 : 6.5) * e.k; for (const p of pts) { const o = (e.rng() - 0.5) * w * 0.25; disque(c, p.x + p.nx * o, p.y + p.ny * o, (w / 2) * (0.8 + e.rng() * 0.4), e.col); } } },
+    { cle: "crayonne", famille: "traits", nom: "Le crayonné", dessin: "c-crayonne", note: "Plusieurs passages qui ne se recouvrent pas tout à fait : on sent la main qui cherche. Très beau sur papier, plus fragile sur la nuit.",
+      forme: { r: 6, ondule: 1.2 }, col: "encre",
+      dessiner(c, pts, e) { const n = e.fort ? 5 : 3; for (let i = 0; i < n; i++) { const sub = contour(e.boite, { r: 4 + e.rng() * 6, ondule: 2.5 }, e.k, e.rng); trait(c, sub, 0.9 * e.k, e.col, (e.rng() - 0.5) * 3 * e.k, 0.8 * e.k, e.rng); } } },
+    { cle: "anneau", famille: "traits", nom: "Le double anneau", dessin: "c-anneau", note: "Un ovale dans un ovale : ça fait bouton, jeton, médaille. Il mange de la place en largeur.",
+      forme: { type: "ovale" }, col: "encre",
+      dessiner(c, pts, e) { trait(c, pts, (e.fort ? 2.4 : 1.6) * e.k, e.col); trait(c, pts, (e.fort ? 2.4 : 1.6) * e.k, e.col, -Math.min(9, e.boite.h * 0.14 / e.k) * e.k); } },
+    { cle: "dents", famille: "traits", nom: "Les dents", dessin: "c-dents", note: "Une case qui grésille : idéale pour « attention », la dernière vie, ou une feinte.",
+      forme: { r: 6, dents: 3, pas: 6.5 }, col: "violet",
+      dessiner(c, pts, e) { c.beginPath(); pts.forEach((p, i) => c[i ? "lineTo" : "moveTo"](p.x, p.y)); c.closePath(); c.strokeStyle = e.col; c.lineWidth = (e.fort ? 2.4 : 1.4) * e.k; c.lineJoin = "miter"; c.stroke(); } },
+    { cle: "nuage", famille: "traits", nom: "Le nuage", dessin: "c-nuage-large", note: "Doux, un peu bulle de BD. Va très bien au mot de la fin, quand une figure dit le fun fact.",
+      forme: { r: 26, lobes: 46, amp: 4.5, ondule: 1.5 }, col: "violet",
+      dessiner(c, pts, e) { trait(c, pts, (e.fort ? 2.6 : 1.6) * e.k, e.col); } },
+    { cle: "festons", famille: "traits", nom: "Les festons et hachures", dessin: "c-festons", note: "Ton nuage de maths : des petits festons, et des hachures vertes dedans. Une case « cahier », très lisible même remplie.",
+      forme: { r: 22, lobes: 11, amp: 2.6 }, col: "bleu", fond: "hachures",
+      dessiner(c, pts, e) {
+        c.save(); chemin(c, pts); c.clip(); c.strokeStyle = e.P.vert; c.globalAlpha = 0.55; c.lineWidth = 1.1 * e.k;
+        const { x, y, w, h } = e.boite; for (let d = -h; d < w + h; d += 9 * e.k) { if (e.rng() < 0.25) continue; const l = (0.3 + e.rng() * 0.5) * h; const x0 = x + d + e.rng() * 4 * e.k, y0 = y + h * (0.15 + e.rng() * 0.6); c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0 + l * 0.6, y0 - l); c.stroke(); }
+        c.restore(); trait(c, pts, (e.fort ? 2.2 : 1.4) * e.k, e.col);
+      } },
+    // ——— Les points ———
+    { cle: "pois", famille: "points", nom: "Les pois", dessin: "c-pois", note: "Des points ronds bien espacés : léger, lisible, et ça se colore sans perdre le texte. Mon choix pour les réponses.",
+      forme: { r: 18, ondule: 1.4 }, col: "rose",
+      dessiner(c, pts, e) { for (const p of pointsLe(pts, 12, e.k)) disque(c, p.x + (e.rng() - 0.5) * 1.5 * e.k, p.y + (e.rng() - 0.5) * 1.5 * e.k, (e.fort ? 3.2 : 2.3) * e.k * (0.8 + e.rng() * 0.45), e.col); } },
+    { cle: "perles", famille: "points", nom: "Les perles", dessin: "c-perles", note: "Des grosses perles dehors, des petits points dedans : riche, festif. Pour un écran de victoire plutôt que pour chaque question.",
+      forme: { r: 20, ondule: 1.2 }, col: "fluo",
+      dessiner(c, pts, e) { semer(c, pts, e, { dens: 0.55, large: 6, centre: -6, taille: 3.2, cols: [e.col] }); for (const p of pointsLe(pts, 9.5, e.k)) disque(c, p.x + p.nx * 1.5 * e.k, p.y + p.ny * 1.5 * e.k, (e.fort ? 4.4 : 3.6) * e.k * (0.8 + e.rng() * 0.4), e.col); } },
+    { cle: "perles-noires", famille: "points", nom: "Le chapelet", dessin: "c-perles-noires", note: "Un pointillé d'encre et quelques grosses perles posées au hasard : ça ressemble à un collier.",
+      forme: { r: 14, ondule: 1.6 }, col: "encre",
+      dessiner(c, pts, e) { semer(c, pts, e, { dens: 0.75, large: 5, taille: 3.4, cols: [e.col] }); const n = 6 + Math.floor(e.rng() * 3); for (let i = 0; i < n; i++) { const p = pts[Math.floor(((i + e.rng() * 0.6) / n) * pts.length)]; disque(c, p.x, p.y, (e.fort ? 5 : 4.2) * e.k, e.col); } } },
+    { cle: "tirets", famille: "points", nom: "Les tirets", dessin: "c-tirets", note: "Le pointillé « à découper ». Franc, graphique, presque une étiquette.",
+      forme: { r: 14, ondule: 1.2 }, col: "encre",
+      dessiner(c, pts, e) { chemin(c, pts); c.setLineDash([13 * e.k, 7 * e.k]); c.lineDashOffset = e.rng() * 20 * e.k; c.strokeStyle = e.col; c.lineWidth = (e.fort ? 3.6 : 2.6) * e.k; c.lineCap = "round"; c.stroke(); c.setLineDash([]); } },
+    { cle: "epars", famille: "points", nom: "Les tirets épars", dessin: "c-tirets-epars", note: "Tes tirets semés plus librement, sur une bande large. Vivant, mais on lit moins bien où la case s'arrête.",
+      forme: { r: 20, ondule: 2 }, col: "mauve",
+      dessiner(c, pts, e) { semer(c, pts, e, { dens: 0.32, large: 10, taille: 4.6, cols: [e.col], align: 0.8 }); } },
+    { cle: "dense", famille: "points", nom: "Le pointillé dense", dessin: "c-dense", note: "Ta signature : une bande épaisse de grains serrés. Superbe pour la question, trop lourd pour quatre réponses.",
+      forme: { r: 22, ondule: 2 }, col: "violet",
+      dessiner(c, pts, e) { semer(c, pts, e, { dens: 2.2, large: 13, centre: 1, taille: 3.6, cols: [e.col] }); semer(c, pts, e, { dens: 0.6, large: 10, centre: -9, taille: 2.6, cols: [e.col] }); } },
+    { cle: "leger", famille: "points", nom: "Le pointillé léger", dessin: "c-leger", note: "Le même, en murmure. Joli sur papier ; sur la nuit, il disparaît presque.",
+      forme: { r: 18, ondule: 1.6 }, col: "mauve",
+      dessiner(c, pts, e) { semer(c, pts, e, { dens: 0.6, large: 6, taille: 2.4, cols: [e.col], align: 0.2 }); } },
+    { cle: "encre", famille: "points", nom: "Les éclaboussures", dessin: "c-encre", note: "Tes taches d'encre : sauvage, presque punk. Pour une question piège, ou la manche finale.",
+      forme: { r: 26, ondule: 4 }, col: "encre",
+      dessiner(c, pts, e) { semer(c, pts, e, { jeu: "gros", dens: 0.9, large: 16, centre: 2, taille: 6, cols: [e.col], align: 0 }); semer(c, pts, e, { dens: 0.8, large: 18, centre: 3, taille: 2.6, cols: [e.col], align: 0 }); const bas = pts.filter((p) => p.ny > 0.7); for (let i = 0; i < 5; i++) { const p = bas[Math.floor(e.rng() * bas.length)]; if (p) grain(c, "gros", e.rng, p.x, p.y + (8 + e.rng() * 10) * e.k, e.rng() * TAU, 5 * e.k, e.col); } } },
+    { cle: "bleu", famille: "points", nom: "Les pois en deux tons", dessin: "c-bleu", note: "Ton cadre bleu : des ronds serrés de deux couleurs qui se chevauchent. Ça vibre, et ça tient très bien sur fond sombre.",
+      forme: { r: 20, ondule: 3 }, col: "bleu",
+      dessiner(c, pts, e) { const n = Math.round(pts.L / e.k * 1.3); for (let i = 0; i < n; i++) { const p = pts[Math.floor(e.rng() * pts.length)], o = ((e.rng() + e.rng()) / 2 - 0.5) * 12 * e.k; disque(c, p.x + p.nx * o, p.y + p.ny * o, (1.2 + e.rng() * 2.2) * e.k, e.rng() < 0.3 ? e.P.cyan : e.col); } } },
+    { cle: "cyan", famille: "points", nom: "Le pointillé qui file", dessin: "c-cyan", note: "Un pointillé fin et des traits de vitesse autour : la case qui vient d'arriver, ou la réponse donnée la plus vite.",
+      forme: { r: 16, ondule: 1.6 }, col: "cyan",
+      dessiner(c, pts, e) {
+        semer(c, pts, e, { dens: 0.9, large: 5, taille: 2.6, cols: [e.col], align: 0.3 });
+        const { x, y, w, h } = e.boite; c.strokeStyle = e.P.vert; c.lineWidth = 1.3 * e.k; c.lineCap = "round";
+        for (let i = 0; i < 4; i++) { const x0 = x + w * (0.12 + i * 0.09 + e.rng() * 0.03); c.beginPath(); c.moveTo(x0, y - 4 * e.k); c.lineTo(x0 + 7 * e.k, y - (12 + e.rng() * 6) * e.k); c.stroke(); }
+        for (let i = 0; i < 3; i++) { const x0 = x + w * (0.64 + i * 0.1); c.beginPath(); c.moveTo(x0, y + h + 4 * e.k); c.lineTo(x0 - 7 * e.k, y + h + (12 + e.rng() * 5) * e.k); c.stroke(); }
+      } },
+    { cle: "bulles", famille: "points", nom: "Les bulles floues", dessin: "c-bulles", note: "Ton cœur de bulles floues, en contour : doux comme une vitre embuée. Pour un état « en attente » ou « réfléchit ».",
+      forme: { r: 20, ondule: 1.5 }, col: "violet",
+      dessiner(c, pts, e) { c.save(); c.filter = `blur(${1.6 * e.k}px)`; c.globalAlpha = 0.6; const cols = [e.col, e.P.vert, e.P.bleu, e.P.rose]; const n = Math.round(pts.L / e.k * 0.28); for (let i = 0; i < n; i++) { const p = pts[Math.floor(e.rng() * pts.length)], o = (e.rng() - 0.5) * 9 * e.k; disque(c, p.x + p.nx * o, p.y + p.ny * o, (2.4 + e.rng() * 2.6) * e.k, cols[Math.floor(e.rng() * cols.length)]); } c.restore(); } },
+    // ——— Les ornements ———
+    { cle: "galets", famille: "ornements", nom: "Les galets", dessin: "c-galets", note: "De petits cailloux cerclés, chacun avec ses points. Précieux, mais il faut de la place, et ça se brouille en petit.",
+      forme: { r: 18, ondule: 1.4 }, col: "mauve",
+      dessiner(c, pts, e) { c.strokeStyle = e.col; c.fillStyle = e.col; c.lineWidth = (e.fort ? 1.4 : 1) * e.k; for (const p of pointsLe(pts, 12, e.k)) { const r = (3.5 + e.rng() * 2) * e.k, cx = p.x + (e.rng() - 0.5) * 2 * e.k, cy = p.y + (e.rng() - 0.5) * 2 * e.k, ph = e.rng() * TAU; const bord = Array.from({ length: 8 }, (_, i) => { const a = ph + (i / 8) * TAU, rr = r * (0.8 + 0.25 * Math.sin(i * 2.3 + ph)); return [cx + Math.cos(a) * rr * 1.3, cy + Math.sin(a) * rr]; });
+          c.beginPath(); c.moveTo((bord[0][0] + bord[1][0]) / 2, (bord[0][1] + bord[1][1]) / 2); for (let i = 1; i <= 8; i++) { const p1 = bord[i % 8], p2 = bord[(i + 1) % 8]; c.quadraticCurveTo(p1[0], p1[1], (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2); } c.closePath(); c.stroke(); disque(c, cx + (e.rng() - 0.5) * r, cy + (e.rng() - 0.5) * r * 0.6, 0.8 * e.k, e.col); } } },
+    { cle: "fleurs", famille: "ornements", nom: "La couronne de fleurs", dessin: "c-fleurs", note: "Un ovale pointillé semé de petites fleurs : une case à part, pour un anniversaire, un événement, une question bonus.",
+      forme: { type: "ovale" }, col: "violet",
+      dessiner(c, pts, e) { semer(c, pts, e, { dens: 0.9, large: 3, taille: 2, cols: [e.col] }); for (const p of pointsLe(pts, 34, e.k)) { const r = 2.3 * e.k; c.strokeStyle = e.col; c.lineWidth = 0.9 * e.k; for (let i = 0; i < 5; i++) { const a = (i / 5) * TAU + e.rng(); c.beginPath(); c.arc(p.x + Math.cos(a) * r * 1.2, p.y + Math.sin(a) * r * 1.2, r, 0, TAU); c.stroke(); } disque(c, p.x, p.y, 1.2 * e.k, e.col); } } },
+    { cle: "ticket", famille: "ornements", nom: "Le ticket", dessin: "c-ticket", note: "Les coins creusés d'un billet de tombola : un trait fin, une forme qui dit « jeu ». Excellent pour les réponses.",
+      forme: { r: 1 }, col: "violet",
+      dessiner(c, pts, e) { const { x, y, w, h } = e.boite, r = 7 * e.k; c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.arc(x + w, y, r, Math.PI, Math.PI / 2, true); c.lineTo(x + w, y + h - r); c.arc(x + w, y + h, r, -Math.PI / 2, Math.PI, true); c.lineTo(x + r, y + h); c.arc(x, y + h, r, 0, -Math.PI / 2, true); c.lineTo(x, y + r); c.arc(x, y, r, Math.PI / 2, 0, true); c.closePath(); c.strokeStyle = e.col; c.lineWidth = (e.fort ? 2.4 : 1.3) * e.k; c.stroke(); if (e.fort) { c.setLineDash([3 * e.k, 3 * e.k]); c.lineWidth = 1 * e.k; c.beginPath(); c.roundRect(x + 5 * e.k, y + 5 * e.k, w - 10 * e.k, h - 10 * e.k, 3 * e.k); c.stroke(); c.setLineDash([]); } } },
+    { cle: "hachures", famille: "ornements", nom: "Les hachures", dessin: "c-hachures", note: "Pas de contour du tout : quatre paquets de traits qui vibrent autour du texte. Le plus moderne, et parfait pour la réponse qu'on vient de choisir.",
+      forme: { r: 10 }, col: "violet", sansFond: true,
+      dessiner(c, pts, e) {
+        const { x, y, w, h } = e.boite, k = e.k; c.strokeStyle = e.col; c.lineWidth = 1.1 * k; c.lineCap = "round";
+        const paquet = (cx, cy, horiz, dir) => { for (let i = 0; i < 4; i++) { const l = (horiz ? w * 0.42 : h * 0.6) * (1 - i * 0.17) * (0.9 + e.rng() * 0.2), o = dir * (2 + i * 3.6) * k; c.beginPath(); if (horiz) { c.moveTo(cx - l / 2, cy + o); c.lineTo(cx + l / 2, cy + o + (e.rng() - 0.5) * 2 * k); } else { c.moveTo(cx + o, cy - l / 2); c.lineTo(cx + o + (e.rng() - 0.5) * 2 * k, cy + l / 2); } c.stroke(); } };
+        paquet(x + w / 2, y, true, -1); paquet(x + w / 2, y + h, true, 1); paquet(x, y + h / 2, false, -1); paquet(x + w, y + h / 2, false, 1);
+      } },
+    { cle: "cellule", famille: "ornements", nom: "La cellule", dessin: "c-cellule", note: "Ta petite cellule au microscope : un fond poudré, trois noyaux et une membrane. Étrange et doux ; pour une question de sciences ?",
+      forme: { type: "ovale", ondule: 2.5 }, col: "violet", fond: "poudre",
+      dessiner(c, pts, e) {
+        c.save(); chemin(c, pts); c.clip(); const { x, y, w, h } = e.boite; for (let i = 0; i < w * h / (e.k * e.k * 26); i++) disque(c, x + e.rng() * w, y + e.rng() * h, 0.55 * e.k, e.col); c.restore();
+        trait(c, pts, (e.fort ? 1.8 : 1.1) * e.k, e.col);
+        for (let i = 0; i < 4; i++) { const p = pts[Math.floor(((i + e.rng() * 0.5) / 4) * pts.length)]; disque(c, p.x - p.nx * 2 * e.k, p.y - p.ny * 2 * e.k, 2.3 * e.k, e.col); }
+        c.beginPath(); c.strokeStyle = e.col; c.lineWidth = 1 * e.k; c.ellipse(x + w * 0.86, y + h / 2, w * 0.12, h * 0.44, 0, Math.PI * 0.6, Math.PI * 1.4); c.stroke();
+      } },
+    { cle: "orne", famille: "ornements", nom: "Le cadre orné", dessin: "c-orne", note: "Le plus travaillé : un double bord épais, de gros pois, des motifs dans les coins. Trop unique pour être redessiné ; à garder tel quel pour l'écran titre.",
+      forme: { r: 26, ondule: 2.5 }, col: "rouge",
+      dessiner(c, pts, e) {
+        trait(c, pts, (e.fort ? 4.2 : 3.2) * e.k, e.col); trait(c, pts, 2 * e.k, e.col, -8 * e.k);
+        const bas = pts.filter((p) => p.ny > 0.9); for (let i = 0; i < 3; i++) { const p = bas[Math.floor(((i + 0.5) / 3) * bas.length)]; if (p) disque(c, p.x, p.y - 4 * e.k, 4.2 * e.k, e.col); }
+        c.strokeStyle = e.col; c.lineWidth = 0.8 * e.k; const { x, y, w, h } = e.boite; for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(x + w - (8 + i * 3) * e.k, y + h * 0.25); c.lineTo(x + w - (2 + i * 3) * e.k, y + h * 0.75); c.stroke(); }
+      } },
+  ];
+  const PAR_CLE = Object.fromEntries(STYLES.map((s) => [s.cle, s]));
+
+  /* ---------- Les palettes : sur la nuit du jeu, et sur papier ---------- */
+  const PALETTES = {
+    nuit: { fond: "#1a0e2e", panneau: "rgba(255,255,255,.035)", texte: "#ffeaf6", doux: "#b795d8", accent: "#ffc63d",
+      rose: "#ff8fd0", fluo: "#ff4fe6", violet: "#c98bff", mauve: "#e6a3ee", encre: "#f4ecff", bleu: "#7b86ff", cyan: "#5fe8ff", vert: "#7fe39a", rouge: "#f08592" },
+    papier: { fond: "#fbf6ec", panneau: "rgba(0,0,0,.02)", texte: "#1f1628", doux: "#7a6a84", accent: "#e8538f",
+      rose: "#e47fd8", fluo: "#ff1fe0", violet: "#9c3f9e", mauve: "#cf7fd9", encre: "#17111c", bleu: "#4950e6", cyan: "#2fc9de", vert: "#55bf6a", rouge: "#cf6476" },
+  };
+
+  /* ---------- Dessiner une case ---------- */
+  // `boite` en pixels du canevas ; `k` = l'échelle de l'écran (1 pour un écran de 640 px de large).
+  const dessinerCase = (c, style, boite, P, k, graine, { choisi = false, col } = {}) => {
+    const rng = tirage(graine), pts = contour(boite, style.forme, k, rng);
+    if (!style.sansFond) { chemin(c, pts); c.fillStyle = P.panneau; c.fill(); }
+    const e = { k, rng, P, boite, fort: choisi, col: choisi ? P.accent : col ?? P[style.col] };
+    c.save(); style.dessiner(c, pts, e); c.restore();
+  };
+
+  /* ---------- L'horloge du frémissement ---------- */
+  // Trois dessins qui alternent, comme une animation image par image : le trait « bout » sans bouger.
+  const etat = { fond: "nuit", fremir: !reduit, base: 1, image: 0 };
+  const peintures = new Set();
+  const graineDe = (g) => g + etat.base * 7919 + (etat.fremir ? etat.image : 0) * 104729;
+  const visible = (el) => { const b = el.getBoundingClientRect(); return b.width > 0 && b.bottom > -60 && b.top < innerHeight + 60; };
+  const repeindre = (tout) => { for (const p of peintures) if (tout || visible(p.el)) p.peindre(); };
+  let derniere = -1;
+  const boucle = (now) => {
+    const img = Math.floor(now / 170) % 3;
+    if (etat.fremir && img !== derniere) { derniere = img; etat.image = img; repeindre(false); }
+    requestAnimationFrame(boucle);
+  };
+
+  const preparerCanevas = (cnv) => {
+    const b = cnv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    const W = Math.max(2, Math.round(b.width * dpr)), H = Math.max(2, Math.round(b.height * dpr));
+    if (cnv.width !== W || cnv.height !== H) { cnv.width = W; cnv.height = H; }
+    const c = cnv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, b.width, b.height);
+    return { c, w: b.width, h: b.height };
+  };
+
+  /* ---------- Les cartes de comparaison ---------- */
+  const FAMILLES = [["traits", "Les traits"], ["points", "Les points"], ["ornements", "Les ornements"]];
+  const REPONSES = ["Jupiter", "Saturne", "Neptune", "Mars"];
+  const familles = document.getElementById("familles");
+  for (const [cle, nom] of FAMILLES) {
+    const bloc = document.createElement("div"); bloc.className = "famille";
+    bloc.innerHTML = `<h3>${nom}</h3><div class="grille"></div>`;
+    familles.append(bloc);
+    for (const s of STYLES.filter((x) => x.famille === cle)) {
+      const art = document.createElement("article"); art.className = "contour";
+      art.innerHTML = `<div class="titre"><strong>${s.nom}</strong></div>
+        <div class="duo"><div class="original"><img src="${DOSSIER}${s.dessin}.webp" alt="Ton dessin : ${s.nom.toLowerCase()}" loading="lazy"><span>ton dessin</span></div>
+        <div class="rendu"><canvas role="img" aria-label="${s.nom} redessiné autour d'une question et de quatre réponses, la réponse B choisie."></canvas><span>dans le jeu</span></div></div>
+        <p>${s.note}</p>`;
+      bloc.querySelector(".grille").append(art);
+      const cnv = art.querySelector("canvas"), g0 = hashTexte(s.cle);
+      const p = { el: cnv, peindre() {
+        try {
+          const { c, w, h } = preparerCanevas(cnv); if (w < 10) return;
+          const P = PALETTES[etat.fond], k = w / 400;
+          c.fillStyle = P.fond; c.fillRect(0, 0, w, h);
+          const mx = w * 0.07;
+          const q = { x: mx, y: h * 0.09, w: w - 2 * mx, h: h * 0.27 };
+          dessinerCase(c, s, q, P, k, graineDe(g0));
+          c.fillStyle = P.texte; c.font = `700 ${12.5 * k}px Geist, system-ui, sans-serif`; c.textAlign = "center"; c.textBaseline = "middle";
+          c.fillText("Quelle planète a la Grande Tache rouge ?", w / 2, q.y + q.h / 2);
+          const rw = (w - 2 * mx - w * 0.06) / 2, rh = h * 0.19;
+          REPONSES.forEach((txt, i) => {
+            const b = { x: mx + (i % 2) * (rw + w * 0.06), y: h * 0.47 + Math.floor(i / 2) * (rh + h * 0.08), w: rw, h: rh };
+            dessinerCase(c, s, b, P, k, graineDe(g0 + 31 * (i + 1)), { choisi: i === 1 });
+            c.textAlign = "left"; c.fillStyle = i === 1 ? P.accent : P.doux; c.font = `400 ${15 * k}px Modak, Geist, sans-serif`;
+            c.fillText("ABCD"[i], b.x + 12 * k, b.y + b.h / 2 + 1 * k);
+            c.fillStyle = P.texte; c.font = `700 ${12 * k}px Geist, system-ui, sans-serif`; c.fillText(txt, b.x + 28 * k, b.y + b.h / 2);
+          });
+        } catch (err) { console.error(s.cle, err); }
+      } };
+      peintures.add(p);
+      new ResizeObserver(() => p.peindre()).observe(cnv);
+    }
+  }
+
+  /* ---------- Le classement des logos ---------- */
+  const LOGOS = [
+    ["logo-1", "①", "Ton préféré. Le plus doux : un cœur dans un cœur, une queue enroulée. Il perd ses points fins en dessous de 48 px."],
+    ["logo-2", "②", "Le cousin du ①, plus penché, plus vif. Les deux pourraient alterner : un pour le menu, l'autre pour les victoires."],
+    ["logo-3", "③", "Le seul qui tient en tout petit, grâce à son gros trait. Sa queue en spirale monte au-dessus : il demande une case haute."],
+    ["logo-4", "④", "Le plus graphique : un contour, une queue en équerre. Bien pour un tampon ou une marque discrète dans un coin."],
+  ];
+  const classement = document.getElementById("classement");
+  for (const [nomImg, num, note] of LOGOS) {
+    const d = document.createElement("div"); d.className = "rang";
+    d.innerHTML = `<div class="vignette"><img data-src="${nomImg}" alt="Le logo ${num}"></div>
+      <div class="icones"><img data-src="${nomImg}" alt="" style="height:48px"><img data-src="${nomImg}" alt="" style="height:24px"></div>
+      <span class="num">${num}</span><p>${note}</p>`;
+    classement.append(d);
+  }
+
+  /* ---------- Les essais de DA ---------- */
+  const ESSAIS = [
+    { cle: "nuit", nom: "Nuit pointillée", classe: "", logo: "logo-1", vie: "logo-3",
+      note: "Le jeu d'aujourd'hui, avec tes touches : la question au pointillé dense, les réponses en pois de couleur, ta texture de cellules qui dépasse d'un coin.",
+      P: { ...PALETTES.nuit, violet: "#ff8fd0" }, question: "dense", reponse: "pois", choisie: "hachures",
+      couleurs: ["#ff8fd0", "#5fe8ff", "#ffc63d", "#8fe3a0"], deco: [{ img: "texture-cellules", n: true, style: "right:-6cqw;bottom:-9cqw;width:30cqw;opacity:.22;rotate:-12deg" }] },
+    { cle: "papier", nom: "Papier de Tony", classe: "papier", logo: "logo-3", vie: "logo-3", papier: true,
+      note: "Tout en clair, comme une page de carnet : la question à l'encre éclaboussée, les réponses crayonnées, l'écriture à la main. Ta texture ovale sert de tampon.",
+      P: { ...PALETTES.papier }, question: "encre", reponse: "crayonne", choisie: "hachures",
+      couleurs: ["#e47fd8", "#2fc9de", "#d99a1e", "#55bf6a"], deco: [{ img: "texture-ovale", style: "right:4cqw;top:7.5cqw;width:9cqw;opacity:.55;rotate:8deg" }, { img: "coeur-grand", style: "left:-4cqw;bottom:-6cqw;width:20cqw;opacity:.35;rotate:-14deg" }] },
+    { cle: "cahier", nom: "Cahier de maths", classe: "cahier", logo: "logo-2", vie: "logo-2", papier: true,
+      note: "Une page à carreaux avec sa marge rose : la question dans ton nuage de maths hachuré, les réponses en tickets, la réponse choisie qui file.",
+      P: { ...PALETTES.papier, bleu: "#2f3a7a", fond: "#f7fbff" }, question: "festons", reponse: "ticket", choisie: "cyan",
+      couleurs: ["#d94f9a", "#2a9fd0", "#c98a10", "#3fa65a"], deco: [{ img: "texture-cellules", style: "left:9cqw;bottom:-14cqw;width:24cqw;opacity:.25;rotate:6deg" }] },
+    { cle: "perles", nom: "Perles de nuit", classe: "perles", logo: "logo-4", vie: "logo-4",
+      note: "Un bleu nuit profond : la question dans tes pois bleus en deux tons, les réponses en perles de quatre couleurs. Plus festif, plus « plateau télé ».",
+      P: { ...PALETTES.nuit, fond: "#0e0f2c", accent: "#ffd84d" }, question: "bleu", reponse: "perles", choisie: "fluo",
+      couleurs: ["#ff6fcf", "#4fe0ff", "#ffd84d", "#7ff0a0"], deco: [{ img: "texture-ovale", n: true, style: "left:-8cqw;top:-10cqw;width:26cqw;opacity:.18;rotate:-20deg;filter:hue-rotate(-60deg)" }] },
+  ];
+  const essais = document.getElementById("essais");
+  const cadres = [];
+  for (const E of ESSAIS) {
+    const bloc = document.createElement("article"); bloc.className = "essai";
+    const vies = [0, 1, 2].map((i) => `<img data-src="${E.vie}"${E.papier ? ' data-papier="1"' : ""} alt="" class="${i === 2 ? "perdue" : ""}">`).join("");
+    bloc.innerHTML = `<div class="essai-tete"><h3>${E.nom}</h3><p>${E.note}</p></div>
+      <div class="ecran ${E.classe}" role="img" aria-label="Essai de DA ${E.nom} : un écran de question avec quatre réponses.">
+        ${E.deco.map((d) => `<img class="deco" data-src="${d.img}"${d.n ? "" : ' data-papier="1"'} alt="" style="${d.style}">`).join("")}
+        <div class="haut"><img class="logo" data-src="${E.logo}"${E.papier ? ' data-papier="1"' : ""} alt=""><span class="info">Manche 3 · Question 7 / 12</span><span class="vies">${vies}</span></div>
+        <div class="question cadre" data-style="${E.question}">Quelle planète a la Grande Tache rouge ?</div>
+        <div class="reponses">${REPONSES.map((r, i) => `<div class="rep cadre" data-style="${i === 1 ? E.choisie : E.reponse}" data-i="${i}" style="--c:${E.couleurs[i]}"><b>${"ABCD"[i]}</b>${r}</div>`).join("")}</div>
+        <div class="joueurs">${E.couleurs.concat(["#c98bff", "#ff9a3d"]).map((c) => `<i style="--c:${c}"></i>`).join("")}</div>
+        <div class="chrono">0:07</div>
+      </div>`;
+    essais.append(bloc);
+    const ecran = bloc.querySelector(".ecran");
+    for (const el of bloc.querySelectorAll(".cadre")) {
+      const cnv = document.createElement("canvas"); cnv.className = "trace"; el.prepend(cnv);
+      const i = el.dataset.i === undefined ? -1 : +el.dataset.i, style = PAR_CLE[el.dataset.style], g0 = hashTexte(E.cle + el.textContent);
+      const p = { el: cnv, peindre() {
+        try {
+          const k = ecran.clientWidth / 640, marge = 24 * k;
+          cnv.style.inset = `${-marge}px`; cnv.style.width = `calc(100% + ${2 * marge}px)`; cnv.style.height = `calc(100% + ${2 * marge}px)`;
+          const { c, w, h } = preparerCanevas(cnv); if (w < 10) return;
+          const P = E.P, choisi = i === 1;
+          dessinerCase(c, style, { x: marge, y: marge, w: w - 2 * marge, h: h - 2 * marge }, P, k, graineDe(g0), { choisi, col: i >= 0 ? E.couleurs[i] : undefined });
+        } catch (err) { console.error(E.cle, err); }
+      } };
+      cadres.push(p); peintures.add(p);
+      new ResizeObserver(() => p.peindre()).observe(el);
+    }
+  }
+
+  /* ---------- Les images : version nuit ou papier selon le fond ---------- */
+  const poserImages = () => {
+    for (const img of document.querySelectorAll("img[data-src]")) {
+      const n = img.dataset.src, enNuit = img.dataset.papier ? false : etat.fond === "nuit";
+      const veutNuit = enNuit && /^(logo|texture|coeur)/.test(n);
+      const src = `${DOSSIER}${n}${veutNuit ? "-n" : ""}.webp`;
+      if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+    }
+  };
+
+  /* ---------- Les réglages ---------- */
+  const legende = document.getElementById("etat");
+  const dire = () => { legende.textContent = `fond ${etat.fond} · ${etat.fremir ? "le trait frémit" : "trait immobile"}`; };
+  for (const b of document.querySelectorAll("[data-fond]")) {
+    if (b.tagName !== "BUTTON") continue;
+    b.addEventListener("click", () => {
+      etat.fond = b.dataset.fond; document.body.dataset.fond = etat.fond;
+      for (const x of document.querySelectorAll("button[data-fond]")) x.setAttribute("aria-pressed", String(x === b));
+      poserImages(); repeindre(true); dire();
+    });
+  }
+  const bFremir = document.getElementById("fremir");
+  bFremir.setAttribute("aria-pressed", String(etat.fremir));
+  bFremir.addEventListener("click", () => { etat.fremir = !etat.fremir; bFremir.setAttribute("aria-pressed", String(etat.fremir)); etat.image = 0; repeindre(true); dire(); });
+  document.getElementById("redessiner").addEventListener("click", () => { etat.base++; repeindre(true); });
+  // Pour regarder un instant précis depuis la console : figer(), puis la page ne bout plus.
+  window.figer = () => { etat.fremir = false; bFremir.setAttribute("aria-pressed", "false"); repeindre(true); dire(); };
+
+  document.body.dataset.fond = etat.fond;
+  poserImages(); dire();
+  atlas.onload = () => { atlasPret = true; repeindre(true); };
+  atlas.onerror = () => repeindre(true);
+  atlas.src = DOSSIER + "grains.png";
+  document.fonts?.ready.then(() => repeindre(true));
+  repeindre(true);
+  requestAnimationFrame(boucle);
+})();
+</script>
+</body></html>
