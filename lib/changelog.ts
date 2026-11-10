@@ -144,6 +144,22 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.76.2",
+    date: "2026-11-10",
+    pousseur: "Pierre",
+    title: "Les questions s’exportent",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Tout le corpus sort en deux fichiers&nbsp;:** `npm run questions:export` écrit un CSV, qui s’ouvre dans un tableur et se relit à l’œil, et un JSON, qui garde les listes et les notes telles que la base les porte. Énoncé, choix, réponse, notes par choix, explication, astuce, variantes, niveau, vérification&nbsp;: tout y est. Avant, «&nbsp;partage-moi les questions&nbsp;» demandait une console et du SQL.",
+      },
+      {
+        kind: "ajout",
+        text: "**L’export dit quelle base il lit** — LOCALE ou DISTANTE — avant d’écrire quoi que ce soit, et compte les questions sorties. La base de démarrage rapide en porte deux douzaines, le corpus de Hyphe des milliers&nbsp;: les deux fichiers se ressemblent, et seul ce compte les distingue avant l’envoi.",
+      },
+    ],
+  },
+  {
     version: "0.76.1",
     date: "2026-11-04",
     pousseur: "Pierre",
