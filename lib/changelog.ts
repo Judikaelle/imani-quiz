@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.79.1",
+    date: "2026-11-10",
+    heure: "23:05",
+    pousseur: "Pierre",
+    title: "L’export lit une sauvegarde",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**L’export des questions lit maintenant une sauvegarde Hyphe&nbsp;:** `npm run questions:export -- --sauvegarde <dossier>`. C’est le seul chemin qui marche **sans secret** — l’adresse de la base de contenu est marquée «&nbsp;Sensitive&nbsp;» chez Vercel, donc elle ne se relit plus, par personne. Une sauvegarde quotidienne de Hyphe est un dossier de JSON, un par table&nbsp;; 4042 questions en sont sorties.",
+      },
+      {
+        kind: "correctif",
+        text: "**Les colonnes gardées en texte JSON sont relues.** Une sauvegarde recopie la colonne telle quelle&nbsp;: les choix y sont une chaîne, là où une base vivante rend déjà un tableau. Sans ça, une cellule du CSV affichait `[\"Storyboard\",\"Moodboard\"]`.",
+      },
+    ],
+  },
+  {
     version: "0.79.0",
     date: "2026-11-10",
     heure: "22:00",
