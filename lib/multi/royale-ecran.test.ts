@@ -176,6 +176,7 @@ describe("ligneDeGrilleRoyale", () => {
       spectateur: true,
       abandonne: false,
       trajet: [],
+      emote: null,
     };
     const ligne = ligneDeGrilleRoyale(spectateur);
     assert.deepEqual(ligne, {
@@ -188,6 +189,7 @@ describe("ligneDeGrilleRoyale", () => {
       // Déjà à zéro en entrant dans le tour : il n'a rien perdu ici, donc rien
       // à mettre en scène. `blesse` n'est pas « à court de vies ».
       blesse: false,
+      emote: null,
     });
   });
 
@@ -204,6 +206,7 @@ describe("ligneDeGrilleRoyale", () => {
       spectateur: false,
       abandonne: false,
       trajet: [],
+      emote: null,
     };
     const ligne = ligneDeGrilleRoyale(vientDeTomber);
     assert.equal(ligne.elimineIci, true);
@@ -222,6 +225,7 @@ describe("ligneDeGrilleRoyale", () => {
       aMise: false,
       vies: 0,
       elimine: true,
+      emote: null,
     };
     const ligne = ligneDeGrilleRoyale(joueurVu);
     assert.deepEqual(ligne, {
@@ -234,6 +238,7 @@ describe("ligneDeGrilleRoyale", () => {
       elimineIci: false,
       vies: 0,
       blesse: false,
+      emote: null,
     });
   });
 
@@ -250,6 +255,7 @@ describe("ligneDeGrilleRoyale", () => {
       spectateur: false,
       abandonne: false,
       trajet: [],
+      emote: null,
     };
     const joueurActif: JoueurVu = {
       username: "b",
@@ -259,6 +265,7 @@ describe("ligneDeGrilleRoyale", () => {
       aMise: true,
       vies: 2,
       elimine: false,
+      emote: null,
     };
     assert.equal(ligneDeGrilleRoyale(sortActif).spectateur, false);
     assert.equal(ligneDeGrilleRoyale(joueurActif).spectateur, false);
@@ -298,7 +305,7 @@ function etatMinimal(overrides: Partial<EtatDePartie> = {}): EtatDePartie {
 }
 
 function joueurVu(overrides: Partial<JoueurVu> & { username: string }): JoueurVu {
-  return { avatar: null, abandonne: false, aRepondu: false, aMise: false, vies: 3, elimine: false, ...overrides };
+  return { avatar: null, abandonne: false, aRepondu: false, aMise: false, vies: 3, elimine: false, emote: null, ...overrides };
 }
 
 function sort(overrides: Partial<SortDeJoueur> & { username: string }): SortDeJoueur {
@@ -313,6 +320,7 @@ function sort(overrides: Partial<SortDeJoueur> & { username: string }): SortDeJo
     spectateur: false,
     abandonne: false,
     trajet: [],
+    emote: null,
     ...overrides,
   };
 }
@@ -596,6 +604,7 @@ describe("figuresDeRoyale", () => {
     elimineIci: false,
     vies: 3,
     blesse: false,
+    emote: null,
     ...o,
   });
 

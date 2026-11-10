@@ -1,0 +1,1146 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Le Projecteur rêvé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;600;800&family=Modak&display=swap">
+<style>
+/* Un seul thème, comme le jeu : « bonbon nuit » (app/globals.css). */
+:root {
+  color-scheme: dark;
+  --fond: #1a0e2e;
+  --carte: #291645;
+  --creux: #140a24;
+  --bord: #3d2560;
+  --encre: #ffeaf6;
+  --doux: #b795d8;
+  --p1: #1fb8de;
+  --p2: #ff5fa8;
+  --juste: #2ecc7e;
+  --faux: #ff5a63;
+  --or: #ffc63d;
+  --magie: #a46bff;
+  --ink: #2b0f52;
+  --display: "Modak", "Geist", system-ui, sans-serif;
+  --texte: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--fond);
+  color: var(--encre);
+  font-family: var(--texte);
+  font-size: 15px;
+  line-height: 1.55;
+  padding-inline: 16px;
+  padding-block: 40px 72px;
+}
+.page { max-width: 1180px; margin: 0 auto; }
+.mono { font-family: var(--mono); }
+a { color: var(--p2); }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--p2); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- En-tête ---------- */
+header { display: grid; gap: 18px; margin-bottom: 40px; }
+.surtitre { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--doux); }
+h1 {
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(58px, 12vw, 128px); line-height: .82; margin: 0;
+  color: var(--p2);
+  text-shadow: 4px 5px 0 var(--ink), 0 0 0 transparent;
+  text-wrap: balance;
+}
+h1 span { color: var(--or); }
+.chapeau { max-width: 66ch; font-size: 17px; color: var(--encre); margin: 0; }
+.chapeau em { font-style: normal; color: var(--or); }
+.deja { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+.deja b { font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--doux); margin-right: 4px; }
+.deja span { border: 1px solid var(--bord); border-radius: 99px; padding: 3px 10px; color: var(--doux); }
+
+/* ---------- Carte effort / effet ---------- */
+.plan {
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px;
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 22px; padding: 22px;
+  margin-bottom: 36px;
+}
+.plan h2, .depart h2 { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 4.4vw, 42px); line-height: .9; margin: 0 0 8px; color: var(--or); }
+.plan p { margin: 0 0 14px; color: var(--doux); max-width: 52ch; }
+.plan-svg { overflow-x: auto; }
+.plan-svg svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.plan-svg a { cursor: pointer; }
+.plan-svg a:hover circle, .plan-svg a:focus circle { stroke: var(--encre); stroke-width: 3; }
+.plan-svg .eteint { opacity: .18; }
+.legende { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--doux); margin-bottom: 18px; }
+.legende i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; border: 2px solid var(--ink); }
+.filtres { display: flex; flex-wrap: wrap; gap: 8px; }
+.filtres button {
+  border: 2px solid var(--bord); background: transparent; color: var(--encre);
+  border-radius: 99px; padding: 6px 14px; font-weight: 600; font-size: 14px; cursor: pointer;
+}
+.filtres button[aria-pressed="true"] { background: var(--p2); border-color: var(--p2); color: var(--ink); }
+.filtres button small { font-family: var(--mono); font-weight: 400; opacity: .75; }
+
+/* ---------- Grille des idées ---------- */
+.idees { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+.idee {
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 22px;
+  padding: 12px; display: flex; flex-direction: column; gap: 14px;
+  scroll-margin-top: 24px;
+}
+.idee[hidden] { display: none !important; }
+.idee:target { border-color: var(--p2); box-shadow: 0 0 0 2px var(--p2); }
+.corps { padding: 2px 8px 8px; display: grid; gap: 10px; }
+.tete { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.tete h3 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 3.6vw, 40px); line-height: .88; margin: 0; text-wrap: balance; }
+.rejouer {
+  flex: none; border: 2px solid var(--bord); background: var(--creux); color: var(--doux);
+  border-radius: 99px; padding: 5px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.rejouer:hover { color: var(--encre); border-color: var(--doux); }
+.puces { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.puce { font-size: 12px; font-weight: 700; border-radius: 99px; padding: 2px 10px; color: var(--ink); }
+.puce.duel { background: var(--p1); }
+.puce.multi { background: var(--p2); }
+.effort { font-family: var(--mono); font-size: 12px; color: var(--doux); margin-left: 4px; }
+.effort::before { content: "effort · "; opacity: .7; }
+.pitch { margin: 0; font-size: 15.5px; max-width: 62ch; }
+dl { margin: 0; display: grid; gap: 8px; font-size: 14px; }
+dt { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--or); }
+dd { margin: 2px 0 0; color: var(--doux); max-width: 62ch; }
+dd code { font-family: var(--mono); font-size: 12.5px; color: var(--encre); background: var(--creux); border-radius: 4px; padding: 0 4px; }
+
+/* ---------- La scène commune ---------- */
+.scene {
+  position: relative; aspect-ratio: 16 / 10; max-width: 100%;
+  border-radius: 16px; overflow: hidden; container-type: inline-size;
+  background: radial-gradient(ellipse at 50% -10%, #34205a, var(--creux) 72%);
+  border: 1px solid var(--bord);
+  user-select: none; -webkit-user-select: none;
+}
+.pion {
+  --t: clamp(20px, 6.2cqw, 34px);
+  position: absolute; width: var(--t); height: var(--t); translate: -50% -50%;
+  border-radius: 50%; background: var(--c); color: var(--ink);
+  display: grid; place-items: center; font-weight: 800; font-size: calc(var(--t) * .46); line-height: 1;
+  border: 2px solid var(--ink); box-shadow: 0 3px 0 var(--ink);
+}
+.pion.grand { --t: clamp(28px, 8.4cqw, 46px); }
+.sticker {
+  position: absolute; z-index: 30; translate: -50% -50%;
+  padding: .3em .75em; background: var(--sc, var(--or)); color: var(--ink);
+  font-weight: 800; font-size: clamp(11px, 3.3cqw, 19px); white-space: nowrap;
+  border: 3px solid #fff; border-radius: 10px; box-shadow: 0 5px 0 rgba(0, 0, 0, .35);
+  transform: rotate(var(--r, -6deg));
+  animation: colle .38s cubic-bezier(.2, 1.6, .4, 1) both;
+}
+@keyframes colle { from { transform: rotate(var(--r, -6deg)) scale(1.9); opacity: 0; } to { transform: rotate(var(--r, -6deg)) scale(1); opacity: 1; } }
+.confetti { position: absolute; width: 1.6cqw; height: 1cqw; min-width: 6px; min-height: 4px; border-radius: 2px; z-index: 40; pointer-events: none; }
+
+/* 1 · Tir à la corde */
+.c-sol { position: absolute; left: 0; right: 0; top: 60%; bottom: 0; background: linear-gradient(#2d1a4c, #1d1033); }
+.c-boue { position: absolute; left: 42%; width: 16%; top: 56%; height: 10%; border-radius: 50%; background: radial-gradient(ellipse at 50% 40%, #7a5230, #4a2d14 70%); box-shadow: inset 0 3px 0 rgba(0,0,0,.35); }
+.c-centre { position: absolute; left: 50%; top: 36%; height: 22%; border-left: 2px dashed rgba(255, 234, 246, .3); }
+.c-q { position: absolute; top: 7%; left: 5%; color: var(--doux); font-size: clamp(10px, 2.4cqw, 13px); }
+.c-ecart { position: absolute; top: 6%; left: 50%; translate: -50% 0; text-align: center; font-family: var(--mono); font-size: clamp(9px, 2.2cqw, 12px); letter-spacing: .12em; text-transform: uppercase; color: var(--doux); }
+.c-ecart b { display: block; font-family: var(--display); font-weight: 400; letter-spacing: 0; text-transform: none; font-size: clamp(22px, 7cqw, 44px); line-height: 1; color: var(--encre); }
+.c-bras { position: absolute; left: 20%; width: 60%; top: 52%; height: 0; transform: translateX(calc(var(--e, 0) * -3.8%)); transition: transform .8s cubic-bezier(.34, 1.56, .64, 1); }
+.c-corde { position: absolute; left: 0; right: 0; top: -4px; height: 8px; border-radius: 4px; background: repeating-linear-gradient(115deg, #e0ad62 0 6px, #a8712f 6px 10px); box-shadow: 0 2px 0 var(--ink); }
+.c-noeud { position: absolute; left: 50%; top: -11px; width: 10px; height: 22px; translate: -50% 0; background: var(--faux); border-radius: 3px; box-shadow: 0 0 0 2px var(--ink); }
+.c-t { left: 0; top: 0; transition: transform .3s; }
+.c-p { left: 100%; top: 0; transition: transform .3s; }
+.c-t.tire { transform: rotate(-16deg); }
+.c-p.tire { transform: rotate(16deg); }
+.pion.embourbe { transform: translateY(45%) rotate(28deg); filter: sepia(1) saturate(.5) brightness(.6); transition: transform .5s cubic-bezier(.5, 0, .8, .6), filter .4s .3s; }
+.c-delta { position: absolute; top: 30%; translate: -50% 0; font-weight: 800; font-size: clamp(12px, 3.4cqw, 20px); animation: monte 1.15s ease-out forwards; }
+@keyframes monte { from { transform: translateY(8px); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(-22px); opacity: 0; } }
+.c-gicle { position: absolute; left: 55%; top: 58%; width: 18%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, transparent 38%, rgba(140, 94, 52, .9) 41%, transparent 58%); animation: gicle .6s ease-out forwards; }
+@keyframes gicle { from { scale: .2; opacity: 1; } to { scale: 1.5; opacity: 0; } }
+
+/* 2 · Derby */
+.d-couloir { position: absolute; left: 0; right: 0; height: 14.6%; border-bottom: 2px dashed rgba(255, 198, 61, .16); }
+.d-couloir.pair { background: rgba(255, 255, 255, .03); }
+.d-num { position: absolute; left: 2.2%; top: 50%; translate: 0 -50%; color: var(--doux); font-size: clamp(9px, 2.2cqw, 12px); }
+.d-cheval { top: 50%; transition: left .6s cubic-bezier(.3, 1.35, .5, 1); }
+.d-cheval.galop { animation: galop .55s ease-out; }
+@keyframes galop { 30% { transform: translateY(-24%) rotate(-10deg); } 65% { transform: translateY(0) rotate(5deg); } }
+.d-cheval[data-rang]::after { content: attr(data-rang); position: absolute; left: 120%; font-family: var(--mono); font-weight: 800; font-size: clamp(9px, 2.3cqw, 13px); color: var(--or); white-space: nowrap; }
+.d-ligne { position: absolute; left: 87%; top: 3%; bottom: 9%; width: 2.2%; background: repeating-conic-gradient(#fff 0 25%, #1a0e2e 0 50%) 0 0 / 8px 8px; opacity: .8; }
+.d-q { position: absolute; right: 3%; bottom: 1.5%; color: var(--doux); font-size: clamp(9px, 2.2cqw, 12px); }
+.d-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 20; }
+.d-photo { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 25; background: #fff; padding: 6px 6px 4px; border-radius: 3px; box-shadow: 0 10px 24px rgba(0,0,0,.5); --r: -4deg; transform: rotate(-4deg); animation: colle .4s cubic-bezier(.2, 1.5, .4, 1) both; }
+.d-cliche { position: relative; width: clamp(130px, 38cqw, 230px); aspect-ratio: 16 / 9; background: repeating-linear-gradient(90deg, #3a2a50 0 3px, #2a1c3d 3px 5px); }
+.d-fil { position: absolute; left: 52%; top: 0; bottom: 0; width: 2px; background: #fff; }
+.d-p { top: 50%; --t: clamp(26px, 8cqw, 44px); }
+.d-legende { color: var(--ink); font-weight: 800; font-size: clamp(10px, 2.6cqw, 14px); text-align: center; padding-top: 4px; }
+
+/* 3 · La Trappe */
+.t-question { position: absolute; top: 3.5%; left: 50%; translate: -50% 0; font-weight: 700; font-size: clamp(10px, 2.8cqw, 16px); white-space: nowrap; }
+.t-dalle { position: absolute; width: 46%; height: 38%; perspective: 520px; }
+.t-trou { position: absolute; inset: 5%; border-radius: 10px; background: radial-gradient(#000, #0a0414 75%); box-shadow: inset 0 8px 14px #000; }
+.t-porte {
+  position: absolute; inset: 0; border-radius: 12px; padding: .45em .7em;
+  background: linear-gradient(160deg, #3a2363, #2a1747); border: 2px solid var(--bord);
+  transform-origin: 50% 0; transition: transform .55s cubic-bezier(.6, 0, .9, .5), background .3s, box-shadow .3s;
+  font-weight: 700; font-size: clamp(10px, 2.6cqw, 15px);
+}
+.t-porte b { font-family: var(--display); font-weight: 400; color: var(--doux); font-size: 1.35em; margin-right: .35em; }
+.t-dalle.ouverte .t-porte { transform: rotateX(84deg); }
+.t-dalle.bonne .t-porte { background: linear-gradient(160deg, #1f6b4a, #155238); border-color: var(--juste); box-shadow: 0 0 0 3px var(--juste), 0 0 30px rgba(46, 204, 126, .45); }
+.t-pion { z-index: 5; transition: left .6s cubic-bezier(.5, 0, .25, 1.15), top .6s cubic-bezier(.5, 0, .25, 1.15), transform .55s ease-in, opacity .55s ease-in; }
+.t-pion[data-conf]::after { content: attr(data-conf); position: absolute; top: -48%; right: -42%; font-size: calc(var(--t) * .52); }
+.t-pion.tombe { transform: scale(.06) rotate(240deg); opacity: 0; }
+.t-pion.saute { animation: saute .45s ease-out 3; }
+@keyframes saute { 40% { transform: translateY(-40%); } }
+.t-annonce { position: absolute; left: 50%; top: 56%; translate: -50% -50%; z-index: 20; background: var(--encre); color: var(--ink); font-weight: 800; font-size: clamp(11px, 3cqw, 17px); padding: .35em 1em; border-radius: 99px; white-space: nowrap; animation: colle .3s both; --r: 0deg; }
+
+/* 4 · Ticket à gratter */
+.tk {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; rotate: -2deg;
+  width: min(80%, 460px); aspect-ratio: 2.1 / 1; border-radius: 10px; padding: 3.2% 4.5%;
+  display: flex; flex-direction: column; gap: 3%; color: var(--ink);
+  -webkit-mask: radial-gradient(circle 10px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 10px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 10px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 10px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+}
+.tk-or { background: linear-gradient(135deg, #ffe7a0, #ffc63d 45%, #f0a51a); }
+.tk-gris { background: linear-gradient(135deg, #ece5f5, #c3b6d6); }
+.tk-papier { background: repeating-linear-gradient(0deg, #f3e9d7 0 9px, #eadcc3 9px 10px); }
+.tk-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: clamp(8px, 2.1cqw, 12px); }
+.tk-tete b { font-size: clamp(11px, 3cqw, 17px); }
+.tk-zone { position: relative; flex: 1; border-radius: 8px; overflow: hidden; border: 2px dashed rgba(43, 15, 82, .35); background: rgba(255, 255, 255, .55); }
+.tk-dessous { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; text-align: center; }
+.tk-res { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 9.5cqw, 60px); line-height: .85; }
+.tk-pts { font-family: var(--mono); font-weight: 800; font-size: clamp(13px, 3.8cqw, 22px); }
+.tk-dessous small { font-size: clamp(8px, 2.1cqw, 12px); font-weight: 600; opacity: .8; }
+.ton-juste { color: #0f7a47; }
+.ton-faux { color: #c42a33; }
+.ton-or { color: #7a3f00; }
+.tk canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .5s; }
+.tk canvas.parti { opacity: 0; pointer-events: none; }
+.tk-pied { font-size: clamp(8px, 2cqw, 11px); opacity: .7; }
+.tk.secoue { animation: secoue .45s; }
+@keyframes secoue { 20% { transform: translateX(-3%) rotate(-2deg); } 50% { transform: translateX(3%) rotate(2deg); } 80% { transform: translateX(-1%); } }
+
+/* 5 · Le Fantôme */
+.f-q { position: absolute; top: 4.5%; left: 6%; right: 6%; text-align: center; font-weight: 700; font-size: clamp(11px, 2.9cqw, 16px); }
+.f-grille { position: absolute; left: 6%; right: 6%; top: 17%; height: 54%; display: grid; grid-template-columns: 1fr 1fr; gap: 3.5% 3%; }
+.f-choix {
+  position: relative; display: flex; align-items: center; gap: .5em; padding: 0 .8em;
+  border-radius: 12px; background: #2a1747; border: 2px solid var(--bord);
+  font-weight: 600; font-size: clamp(10px, 2.8cqw, 15px);
+  transition: border-color .2s, background .35s, box-shadow .2s;
+}
+.f-choix b { font-family: var(--display); font-weight: 400; font-size: 1.5em; color: var(--lc); }
+.f-choix.survol { border-color: var(--p2); box-shadow: 0 0 0 2px var(--p2); }
+.f-choix.valide::after { content: "VALIDÉ"; position: absolute; right: 5%; top: 50%; translate: 0 -50%; rotate: -10deg; border: 2px solid var(--faux); color: var(--faux); font-family: var(--mono); font-weight: 800; font-size: .72em; padding: .1em .4em; border-radius: 4px; animation: colle .3s both; --r: 0deg; }
+.f-choix.bonne { background: #1d5a40; border-color: var(--juste); box-shadow: 0 0 0 2px var(--juste); }
+.f-fantome { position: absolute; z-index: 6; width: clamp(14px, 3.8cqw, 22px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--p2); box-shadow: 0 0 14px var(--p2); pointer-events: none; transition: left .42s cubic-bezier(.45, 0, .2, 1), top .42s cubic-bezier(.45, 0, .2, 1); }
+.f-fantome.trace { box-shadow: none; }
+.f-frise { position: absolute; left: 6%; right: 6%; bottom: 7%; height: clamp(8px, 2.3cqw, 12px); border-radius: 99px; background: #2a1747; overflow: hidden; }
+.f-seg { position: absolute; top: 0; bottom: 0; background: var(--lc); transition-property: width; transition-timing-function: linear; }
+.f-seg.eclat { background: var(--juste); animation: clignote .3s steps(2) 4; }
+@keyframes clignote { 50% { opacity: .35; } }
+.f-legende, .f-t { position: absolute; bottom: 12.5%; font-size: clamp(9px, 2.3cqw, 12px); color: var(--doux); }
+.f-legende { left: 6%; }
+.f-t { right: 6%; }
+
+/* 6 · Machine à sous */
+.m-caisse {
+  position: absolute; inset: 6% 7%; border-radius: 18px 18px 12px 12px; padding: 2.6% 4%;
+  background: linear-gradient(#4a2a7a, #2c1650); border: 3px solid var(--ink);
+  box-shadow: inset 0 0 0 3px #5c3a91, 0 8px 0 var(--ink);
+  display: flex; flex-direction: column; gap: 4%; transition: box-shadow .3s;
+}
+.m-fronton { display: flex; align-items: center; justify-content: center; gap: 3%; font-family: var(--display); font-size: clamp(16px, 5cqw, 30px); color: var(--or); line-height: 1; }
+.m-lampes { flex: 1; height: .4em; background: radial-gradient(circle, var(--or) 30%, transparent 34%) 0 50% / .8em 100% repeat-x; opacity: .45; }
+.m-rouleaux { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3%; }
+.m-fenetre { --hc: clamp(30px, 10.5cqw, 62px); height: var(--hc); overflow: hidden; background: #fff7fb; border-radius: 8px; border: 2px solid var(--ink); box-shadow: inset 0 9px 8px -6px rgba(0,0,0,.45), inset 0 -9px 8px -6px rgba(0,0,0,.45); }
+.m-bande { transform: translateY(calc(var(--j, 0) * var(--hc) * -1)); }
+.m-case { height: var(--hc); display: grid; place-items: center; font-family: var(--mono); font-weight: 800; font-size: clamp(14px, 4.4cqw, 28px); }
+.m-case.pos { color: #0f7a47; }
+.m-case.neg { color: #d12a36; }
+.m-case.nul { color: #7a6a94; }
+.m-nom { text-align: center; font-family: var(--mono); font-size: clamp(7px, 1.9cqw, 11px); color: var(--doux); margin-top: 4px; }
+.m-bas { display: flex; justify-content: space-between; align-items: center; gap: 3%; margin-top: auto; }
+.m-sous { font-weight: 700; font-size: clamp(9px, 2.4cqw, 14px); color: var(--doux); }
+.m-total { font-size: clamp(10px, 2.4cqw, 13px); color: var(--doux); white-space: nowrap; }
+.m-total b { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 7.5cqw, 46px); color: var(--encre); vertical-align: middle; }
+.m-caisse.jackpot { box-shadow: inset 0 0 0 3px var(--or), 0 8px 0 var(--ink), 0 0 44px rgba(255, 198, 61, .55); }
+.jackpot .m-lampes { opacity: 1; animation: clignote .25s steps(2) infinite; }
+.jackpot .m-sous { color: var(--or); }
+.m-caisse.tilt { box-shadow: inset 0 0 0 3px var(--faux), 0 8px 0 var(--ink), 0 0 36px rgba(255, 90, 99, .45); animation: secoue .45s; }
+.tilt .m-fronton b, .tilt .m-sous { color: var(--faux); }
+.conso .m-sous { color: var(--juste); }
+
+/* 7 · Tomates et roses */
+.to-carte {
+  position: absolute; left: 50%; top: 42%; translate: -50% -50%;
+  width: min(58%, 320px); aspect-ratio: 1.75 / 1; padding: 3.5% 5%; overflow: hidden;
+  background: var(--carte); border: 3px solid var(--vc); border-radius: 14px;
+  display: flex; flex-direction: column; justify-content: center; gap: 3%;
+}
+.to-nom { display: flex; align-items: center; gap: .5em; font-weight: 800; font-size: clamp(12px, 3.3cqw, 19px); }
+.to-nom .pion, .to-tribune .pion { position: relative; translate: none; --t: clamp(18px, 5cqw, 28px); }
+.to-conf { font-size: clamp(9px, 2.4cqw, 13px); color: var(--doux); }
+.to-verdict { font-family: var(--display); font-weight: 400; font-size: clamp(20px, 6.5cqw, 40px); line-height: .9; color: var(--vc); }
+.to-compte { font-size: clamp(9px, 2.3cqw, 12px); color: var(--doux); }
+.to-tribune { position: absolute; left: 4%; bottom: 5%; display: flex; gap: .35em; }
+.to-boutons { position: absolute; right: 4%; bottom: 4.5%; display: flex; gap: .4em; }
+.to-boutons button {
+  display: flex; align-items: center; gap: .3em; cursor: pointer;
+  font-weight: 600; font-size: clamp(10px, 2.5cqw, 13px); color: var(--encre);
+  background: #3a2363; border: 2px solid var(--bord); border-radius: 99px; padding: .3em .7em;
+}
+.to-boutons button:hover:not(:disabled) { border-color: var(--p2); }
+.to-boutons button:disabled { opacity: .35; cursor: default; }
+@container (max-width: 470px) { .to-boutons button span { display: none; } }
+.to-proj { position: absolute; left: 0; top: 0; z-index: 8; pointer-events: none; font-size: clamp(16px, 5cqw, 28px); line-height: 1; }
+.to-splat {
+  position: absolute; width: clamp(26px, 9cqw, 54px); aspect-ratio: 1; translate: -50% -50%; rotate: var(--r);
+  background: radial-gradient(circle at 40% 38%, #ff8a78, #e0322b 55%, #a5171a);
+  border-radius: 58% 42% 63% 37% / 45% 58% 42% 55%;
+  animation: ecrase .3s cubic-bezier(.2, 1.6, .4, 1) both;
+}
+.to-splat::before, .to-splat::after { content: ""; position: absolute; aspect-ratio: 1; border-radius: 50%; background: #e0322b; }
+.to-splat::before { width: 24%; left: -20%; top: 18%; }
+.to-splat::after { width: 16%; right: -16%; bottom: 6%; }
+.to-rose, .to-clap { position: absolute; translate: -50% -50%; font-size: clamp(16px, 5cqw, 28px); rotate: var(--r); animation: ecrase .3s cubic-bezier(.2, 1.6, .4, 1) both; }
+.to-clap { animation: clap .8s ease-out forwards; }
+@keyframes ecrase { from { scale: 1.8; opacity: 0; } to { scale: 1; opacity: 1; } }
+@keyframes clap { from { scale: .6; opacity: 1; } to { scale: 1.6; opacity: 0; } }
+
+/* 8 · Montagnes russes */
+.mr svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mr .lib { fill: var(--doux); font-family: var(--mono); font-size: 11px; }
+.mr .cri { fill: var(--encre); font-family: var(--texte); font-weight: 800; font-size: 14px; paint-order: stroke; stroke: var(--ink); stroke-width: 4px; }
+.mr .cri-pop { animation: colle .35s both; transform-box: fill-box; transform-origin: center; --r: -6deg; }
+
+/* 9 · Le Troupeau */
+.tp-q { position: absolute; top: 4%; left: 4%; right: 4%; text-align: center; font-weight: 700; font-size: clamp(10px, 2.7cqw, 15px); }
+.tp-enclos {
+  position: absolute; top: 40%; height: 56%; width: 22.5%;
+  border: 2px solid var(--bord); border-radius: 4px 4px 14px 14px;
+  background: repeating-linear-gradient(90deg, transparent 0 14px, rgba(255, 234, 246, .045) 14px 16px);
+  transition: border-color .3s, box-shadow .3s, background-color .3s;
+}
+.tp-enclos p { margin: 0; padding: .35em .5em; font-weight: 700; font-size: clamp(9px, 2.3cqw, 13px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tp-enclos b { font-family: var(--display); font-weight: 400; color: var(--doux); font-size: 1.3em; margin-right: .25em; }
+.tp-enclos.bonne { border-color: var(--juste); box-shadow: 0 0 0 2px var(--juste); background-color: rgba(46, 204, 126, .12); }
+.tp-pion { --t: clamp(17px, 5cqw, 28px); z-index: 4; transition: left .55s cubic-bezier(.5, 0, .3, 1.2), top .55s cubic-bezier(.5, 0, .3, 1.2); }
+.tp-pion.bee::after { content: "bêê"; position: absolute; bottom: 88%; left: 60%; font-size: clamp(7px, 1.9cqw, 11px); font-weight: 800; color: var(--ink); background: var(--encre); border-radius: 8px; padding: 0 .35em; animation: ecrase .3s both; }
+.tp-lien { position: absolute; z-index: 3; border: 2.5px dashed var(--p2); border-radius: 99px; animation: ecrase .3s both; }
+
+/* 10 · Trophées absurdes */
+.tr-grille { position: absolute; inset: 6% 5%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 5% 3.5%; }
+.tr-carte { perspective: 700px; }
+.tr-in { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3, 1.4, .5, 1); }
+.tr-carte.ouverte .tr-in { transform: rotateY(180deg); }
+.tr-dos, .tr-face { position: absolute; inset: 0; border-radius: 10px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 5%; overflow: hidden; }
+.tr-dos { background: repeating-linear-gradient(45deg, #3a2363 0 6px, #2a1747 6px 12px); border: 2px solid var(--bord); font-family: var(--display); color: var(--doux); font-size: clamp(20px, 6cqw, 40px); }
+.tr-face { transform: rotateY(180deg); background: #f8effc; color: var(--ink); border: 3px solid var(--c); gap: 2%; }
+.tr-face .g { font-size: clamp(13px, 3.8cqw, 24px); line-height: 1; }
+.tr-face h4 { font-family: var(--display); font-weight: 400; font-size: clamp(12px, 3.3cqw, 21px); line-height: .92; margin: 0; }
+.tr-face .n { font-weight: 800; font-size: clamp(8px, 2cqw, 12px); background: var(--c); border-radius: 99px; padding: 0 .6em; }
+.tr-face small { font-family: var(--mono); font-size: clamp(7px, 1.75cqw, 11px); line-height: 1.25; }
+.tr-face .rar { position: absolute; top: 4%; right: 5%; font-family: var(--mono); font-size: clamp(6px, 1.5cqw, 9px); letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.foil .tr-face::before, .holo .tr-face::before { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.foil .tr-face::before { background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .85) 45%, transparent 60%) 0 0 / 260% 100%; animation: reflet 2.2s linear infinite; }
+.holo .tr-face::before { background: conic-gradient(from 0deg, #ff5fa8, #ffc63d, #2ecc7e, #1fb8de, #a46bff, #ff5fa8); opacity: .28; mix-blend-mode: multiply; }
+.legendaire .tr-face { background: linear-gradient(140deg, #fff1bf, #ffc63d 55%, #e39a10); border-color: #9a6400; }
+@keyframes reflet { from { background-position: 130% 0; } to { background-position: -130% 0; } }
+
+/* ---------- Par où commencer ---------- */
+.depart { margin-top: 40px; background: var(--carte); border: 1px solid var(--bord); border-radius: 22px; padding: 22px; }
+.depart ol { margin: 14px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; counter-reset: rang; }
+.depart li { counter-increment: rang; display: grid; gap: 6px; align-content: start; }
+.depart li::before { content: counter(rang); font-family: var(--display); font-size: 44px; line-height: .8; color: var(--p2); }
+.depart li a { font-weight: 800; font-size: 17px; color: var(--encre); text-decoration-color: var(--p2); text-underline-offset: 3px; }
+.depart li p { margin: 0; color: var(--doux); font-size: 14px; }
+.graine { margin: 22px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--creux); border: 1px dashed var(--bord); font-size: 14px; color: var(--doux); }
+.graine strong { color: var(--encre); }
+footer { margin-top: 28px; font-size: 12.5px; color: var(--doux); font-family: var(--mono); }
+
+@media (max-width: 860px) {
+  .plan { grid-template-columns: minmax(0, 1fr); }
+  .idees { grid-template-columns: minmax(0, 1fr); }
+  .depart ol { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+}
+</style>
+
+<div class="page">
+  <header>
+    <div class="surtitre">Tricky Quiz · idées pour le projecteur</div>
+    <h1>Le Projecteur <span>rêvé</span></h1>
+    <p class="chapeau">Dix scènes à ajouter au reveal, pour le duel comme pour le Multijoueur jusqu'à huit. Chacune se joue ci-dessous sur une <em>partie inventée</em>, avec le vrai barème : cinq crans de certitude, la base qui saute sur un 🎯 faux, la série plafonnée à +4.</p>
+    <div class="deja"><b>Déjà au projecteur</b><span>stickers décollables</span><span>macarons</span><span>machine à écrire</span><span>décompte</span><span>course des temps</span><span>courbe</span><span>rareté foil · holo · légendaire</span></div>
+  </header>
+
+  <section class="plan" aria-labelledby="plan-titre">
+    <div>
+      <h2 id="plan-titre">Effort ou effet</h2>
+      <p>Chaque idée placée selon ce qu'elle coûte à construire et ce qu'elle déclenche autour de la table. En haut à gauche, ce qui rapporte le plus pour le moins de travail. Un clic sur un point mène à la scène.</p>
+      <div class="legende"><span><i style="background:var(--p1)"></i>duel</span><span><i style="background:var(--p2)"></i>multijoueur</span><span><i style="background:var(--or)"></i>les deux</span></div>
+      <div class="filtres" role="group" aria-label="Filtrer les idées">
+        <button type="button" data-filtre="tout" aria-pressed="true">Tout <small>10</small></button>
+        <button type="button" data-filtre="duel" aria-pressed="false">Duel <small>7</small></button>
+        <button type="button" data-filtre="multi" aria-pressed="false">Multijoueur <small>9</small></button>
+      </div>
+    </div>
+    <div class="plan-svg" id="plan"></div>
+  </section>
+
+  <main class="idees">
+    <article class="idee" id="troupeau" data-modes="multi">
+      <div class="scene" role="img" aria-label="Huit pions tombent dans quatre enclos de réponses ; le troupeau se trompe, un pion seul a raison."></div>
+      <div class="corps">
+        <div class="tete"><h3>Le Troupeau</h3><button class="rejouer" type="button" data-rejouer="troupeau">Rejouer</button></div>
+        <div class="puces"><span class="puce multi">Multi 3–8</span><span class="effort">une soirée</span></div>
+        <p class="pitch">Des macarons qui parlent de la table, pas d'une seule personne : qui a suivi le groupe, qui a eu raison contre lui, qui s'est trompé à deux.</p>
+        <dl>
+          <dt>Le moment</dt><dd>Sept pions sur « 8 cœurs », un seul sur « 3 ». Et c'est le pion seul qui a raison.</dd>
+          <dt>Où ça se branche</dt><dd>Quatre déclencheurs de plus dans le catalogue des macarons (<code>lib/reveal/declencheur.ts</code>) : une fonction pure sur la répartition des réponses, réglable au Banc. Textes épicènes (« Contre toute la table », « Unanimes… et à côté »), pour que <code>inclusive.test.ts</code> les laisse passer.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="idee" id="fantome" data-modes="duel multi">
+      <div class="scene" role="img" aria-label="Le trajet du curseur est rejoué entre quatre réponses, avec une frise du temps passé sur chacune."></div>
+      <div class="corps">
+        <div class="tete"><h3>Le Fantôme</h3><button class="rejouer" type="button" data-rejouer="fantome">Rejouer</button></div>
+        <div class="puces"><span class="puce duel">Duel</span><span class="puce multi">Multi</span><span class="effort">quelques jours</span></div>
+        <p class="pitch">Le projecteur rejoue le trajet du curseur pendant la réflexion, au vrai rythme : chaque hésitation, chaque retour. On voit quelqu'un tourner autour de la bonne réponse… puis la quitter.</p>
+        <dl>
+          <dt>Le moment</dt><dd>« Tu l'avais. Deux fois. » La frise dit combien de secondes ont été passées sur la bonne réponse avant d'en valider une autre.</dd>
+          <dt>Où ça se branche</dt><dd>Nouveau : enregistrer les changements de focus (souris, clavier, manette) avec leur instant. Une colonne facultative, donc une migration additive, sans accord à demander. Ouvre aussi le trophée « Le Remords ».</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="idee" id="trappe" data-modes="duel multi">
+      <div class="scene" role="img" aria-label="Les pions courent vers la dalle de leur réponse, puis les trappes des mauvaises réponses s'ouvrent."></div>
+      <div class="corps">
+        <div class="tete"><h3>La Trappe</h3><button class="rejouer" type="button" data-rejouer="trappe">Rejouer</button></div>
+        <div class="puces"><span class="puce duel">Duel</span><span class="puce multi">Multi</span><span class="effort">un chantier</span></div>
+        <p class="pitch">Avant la bonne réponse, chaque pion court vers la dalle choisie, dans l'ordre où les réponses sont arrivées, sa certitude au-dessus de la tête. Puis le sol s'ouvre.</p>
+        <dl>
+          <dt>Le moment</dt><dd>Les trappes s'ouvrent une à une, les pions tombent. Qui reste debout a eu juste, sans qu'aucune ligne de texte ne l'ait dit.</dd>
+          <dt>Où ça se branche</dt><dd>Remplace le chapitre « réponse ». Choix, certitude et temps sont déjà là. Le travail : des pions dignes de ce nom, et une chorégraphie tirée d'une graine partagée pour que tous les écrans voient la même chute.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="idee" id="ticket" data-modes="duel multi">
+      <div class="scene" role="img" aria-label="Un ticket à gratter recouvre le résultat ; on peut le gratter à la souris ou au doigt."></div>
+      <div class="corps">
+        <div class="tete"><h3>Le Ticket à gratter</h3><button class="rejouer" type="button" data-rejouer="ticket">Rejouer</button></div>
+        <div class="puces"><span class="puce duel">Duel</span><span class="puce multi">Multi</span><span class="effort">quelques jours</span></div>
+        <p class="pitch">Chaque personne gratte son propre résultat sur son écran. Le ticket dépend de la certitude annoncée : papier pour 🎲, gris pour le milieu, doré pour 🎯. <strong>Essayez : il se gratte.</strong></p>
+        <dl>
+          <dt>Le moment</dt><dd>Le 🎲 faux qui rapporte quand même 7 points, découvert en grattant : le barème devient une blague qu'on comprend enfin.</dd>
+          <dt>Où ça se branche</dt><dd>À la place du verdict. Même famille de geste que les stickers décollables (<code>lib/reveal/pelage.ts</code>). Sur l'écran commun, on voit où en est le grattage des autres.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="idee" id="trophees" data-modes="duel multi">
+      <div class="scene" role="img" aria-label="Six cartes de trophées absurdes se retournent une à une."></div>
+      <div class="corps">
+        <div class="tete"><h3>Les Trophées absurdes</h3><button class="rejouer" type="button" data-rejouer="trophees">Rejouer</button></div>
+        <div class="puces"><span class="puce duel">Duel</span><span class="puce multi">Multi</span><span class="effort">une soirée</span></div>
+        <p class="pitch">Après le classement, des cartes se retournent : des récompenses que personne ne veut, tirées des vraies statistiques de la partie.</p>
+        <dl>
+          <dt>Le moment</dt><dd>« Kamikaze : trois 🎯 faux. » Les cartes ont une rareté, comme les stickers : de temps en temps, une légendaire dorée.</dd>
+          <dt>Où ça se branche</dt><dd>Fin de partie. Calibration, saignée, temps et certitudes existent déjà dans les stats ; la rareté réutilise <code>rareteDe()</code>. Seul « Le Remords » attend le Fantôme.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="idee" id="corde" data-modes="duel">
+      <div class="scene" role="img" aria-label="Deux pions tirent une corde ; l'écart de points déplace le nœud, et le perdant finit dans la boue."></div>
+      <div class="corps">
+        <div class="tete"><h3>Le Tir à la corde</h3><button class="rejouer" type="button" data-rejouer="corde">Rejouer</button></div>
+        <div class="puces"><span class="puce duel">Duel</span><span class="effort">une soirée</span></div>
+        <p class="pitch">La corde remplace la courbe : chaque question tire le nœud du côté de qui prend l'avantage. L'écart se lit dans les bras avant de se lire en chiffres.</p>
+        <dl>
+          <dt>Le moment</dt><dd>Au-delà de dix points d'écart, la personne distancée finit dans la boue, et la tache reste jusqu'à la fin du projecteur.</dd>
+          <dt>Où ça se branche</dt><dd>Chapitre « graphe ». N'utilise que l'écart question par question, déjà calculé pour la courbe du duel.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="idee" id="derby" data-modes="multi">
+      <div class="scene" role="img" aria-label="Six chevaux de fête foraine avancent selon leurs points, question après question, jusqu'à une photo-finish."></div>
+      <div class="corps">
+        <div class="tete"><h3>Le Derby</h3><button class="rejouer" type="button" data-rejouer="derby">Rejouer</button></div>
+        <div class="puces"><span class="puce multi">Multi 3–8</span><span class="effort">quelques jours</span></div>
+        <p class="pitch">Les chevaux de bois de la fête foraine : chaque question fait avancer tout le monde de ses points, dans l'ordre de réponse. Les plus rapides partent en premier.</p>
+        <dl>
+          <dt>Le moment</dt><dd>Quand deux chevaux finissent à un point l'un de l'autre, l'écran flashe et sort la photo-finish.</dd>
+          <dt>Où ça se branche</dt><dd>Chapitre « tableau » du Multijoueur. Points et temps de réponse sont déjà en base.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="idee" id="tomates" data-modes="multi">
+      <div class="scene" role="img" aria-label="Des tomates, des roses et des applaudissements sont lancés sur la carte d'un joueur ; des boutons permettent d'en lancer."></div>
+      <div class="corps">
+        <div class="tete"><h3>Tomates et roses</h3><button class="rejouer" type="button" data-rejouer="tomates">Rejouer</button></div>
+        <div class="puces"><span class="puce multi">Multi 3–8</span><span class="effort">un chantier</span></div>
+        <p class="pitch">Pendant le projecteur, chaque personne a une munition par question : tomate, rose ou applaudissement, lancée sur la carte de quelqu'un. <strong>Les boutons de la scène marchent.</strong></p>
+        <dl>
+          <dt>Le moment</dt><dd>La carte de Noé, 🎯 faux, se couvre de tomates. Ce sont des stickers : Noé peut les décoller une à une.</dd>
+          <dt>Où ça se branche</dt><dd>La seule idée qui demande du temps réel pendant le projecteur : un message par lancer dans le salon. La planche des stickers garde les impacts d'un écran à l'autre.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="idee" id="machine" data-modes="duel multi">
+      <div class="scene" role="img" aria-label="Une machine à sous à cinq rouleaux affiche le détail des points : base, réponse, certitude, vitesse, série."></div>
+      <div class="corps">
+        <div class="tete"><h3>La Machine à sous</h3><button class="rejouer" type="button" data-rejouer="machine">Rejouer</button></div>
+        <div class="puces"><span class="puce duel">Duel</span><span class="puce multi">Multi</span><span class="effort">une soirée</span></div>
+        <p class="pitch">Le détail des points devient cinq rouleaux (Base, Réponse, Certitude, Vitesse, Série) qui s'arrêtent de gauche à droite.</p>
+        <dl>
+          <dt>Le moment</dt><dd>Tout en positif : jackpot, les lampes clignotent. 🎯 faux : le rouleau Certitude tombe sur −5 et la machine fait TILT.</dd>
+          <dt>Où ça se branche</dt><dd>Habille <code>points-breakdown.tsx</code> ; les cinq nombres sont ceux de <code>lib/duel/scoring.ts</code>.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="idee" id="montagnes" data-modes="duel multi">
+      <div class="scene mr" role="img" aria-label="Trois wagons de montagnes russes suivent l'écart de chaque joueur à la moyenne de la table."></div>
+      <div class="corps">
+        <div class="tete"><h3>Les Montagnes russes</h3><button class="rejouer" type="button" data-rejouer="montagnes">Rejouer</button></div>
+        <div class="puces"><span class="puce duel">Duel</span><span class="puce multi">Multi</span><span class="effort">quelques jours</span></div>
+        <p class="pitch">La courbe devient un rail, et chaque wagon suit l'écart de sa personne à la moyenne de la table. Un 🎯 faux, c'est une descente.</p>
+        <dl>
+          <dt>Le moment</dt><dd>Les wagons partent ensemble : les dépassements se font dans les virages, et un cri sort au pire moment de la partie.</dd>
+          <dt>Où ça se branche</dt><dd>Chapitre « graphe ». Mêmes données que la courbe actuelle, rapportées à la moyenne. Un score cumulé ne fait que monter, et un rail qui ne descend jamais n'amuse personne.</dd>
+        </dl>
+      </div>
+    </article>
+  </main>
+
+  <section class="depart" aria-labelledby="depart-titre">
+    <h2 id="depart-titre">Par où commencer</h2>
+    <ol>
+      <li><a href="#troupeau">Le Troupeau</a><p>Une soirée, une fonction pure, testable au Banc, et probablement le plus gros rire par ligne de code. Le Multijoueur n'a encore rien qui parle de la table entière.</p></li>
+      <li><a href="#trophees">Les Trophées absurdes</a><p>La fin de partie n'a pas de dernier rire. Toutes les données sont déjà là, et la rareté des stickers sert telle quelle.</p></li>
+      <li><a href="#fantome">Le Fantôme</a><p>L'idée la plus neuve, et celle dont on reparle le lendemain. Elle demande de capter le focus, et ouvre « Le Remords » au passage.</p></li>
+    </ol>
+    <p class="graine"><strong>Une contrainte pour toutes :</strong> ce qui bouge sur plusieurs écrans se tire d'une graine partagée, comme <code>rareteDe()</code> tire la rareté d'un sticker. Sans ça, la trappe ne s'ouvre pas dans le même ordre chez tout le monde, et deux personnes ne voient pas la même photo-finish.</p>
+  </section>
+
+  <footer>Scènes jouées avec des parties inventées : personnes, questions et scores d'exemple.</footer>
+</div>
+
+<script>
+(() => {
+  const J = [
+    { n: "Tony", c: "#1fb8de" }, { n: "Pierre", c: "#ff5fa8" }, { n: "Léa", c: "#ffc63d" }, { n: "Sam", c: "#a46bff" },
+    { n: "Inès", c: "#ff9a3d" }, { n: "Malo", c: "#e8dcff" }, { n: "Noé", c: "#6d8bff" }, { n: "Zoé", c: "#f7a1ff" },
+  ];
+  const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const el = (tag, cls = "", html = "") => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== "") e.innerHTML = html; return e; };
+  const pion = (j, cls = "") => { const p = el("div", `pion ${cls}`, j.n[0]); p.style.setProperty("--c", j.c); p.title = j.n; return p; };
+  const reflow = (e) => void e.offsetWidth;
+  const rejouerAnim = (e, cls) => { e.classList.remove(cls); reflow(e); e.classList.add(cls); };
+  const pause = (ms, s) => new Promise((ok, ko) => {
+    if (s.aborted) return ko(s.reason);
+    const fin = () => { clearTimeout(t); ko(s.reason); };
+    const t = setTimeout(() => { s.removeEventListener("abort", fin); ok(); }, ms);
+    s.addEventListener("abort", fin, { once: true });
+  });
+  const coller = (scene, texte, { x = 50, y = 50, r = -6, fond = "var(--or)", encre = "var(--ink)" } = {}) => {
+    const st = el("div", "sticker", texte);
+    st.style.left = x + "%"; st.style.top = y + "%";
+    st.style.setProperty("--r", r + "deg"); st.style.setProperty("--sc", fond); st.style.color = encre;
+    scene.append(st); return st;
+  };
+  const confettis = (scene, n, couleurs, x = 50, y = 50) => {
+    if (reduit) return;
+    const b = scene.getBoundingClientRect();
+    for (let i = 0; i < n; i++) {
+      const c = el("i", "confetti");
+      c.style.left = x + "%"; c.style.top = y + "%"; c.style.background = couleurs[i % couleurs.length];
+      scene.append(c);
+      const a = Math.random() * Math.PI * 2, v = (0.18 + Math.random() * 0.3) * b.width;
+      const dx = Math.cos(a) * v, dy = Math.sin(a) * v * 0.55 - b.height * 0.18, rot = Math.random() * 900;
+      c.animate([
+        { transform: "translate(-50%,-50%) rotate(0)", opacity: 1 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${rot / 2}deg)`, opacity: 1, offset: 0.45 },
+        { transform: `translate(calc(-50% + ${dx * 1.2}px), calc(-50% + ${dy + b.height * 0.6}px)) rotate(${rot}deg)`, opacity: 0 },
+      ], { duration: 1400 + Math.random() * 600, easing: "cubic-bezier(.2,.6,.4,1)" }).onfinish = () => c.remove();
+    }
+  };
+
+  const DEMOS = {};
+
+  /* ---------- Le Troupeau ---------- */
+  DEMOS.troupeau = async (scene, s) => {
+    const SCENES = [
+      { q: "Combien de cœurs a une pieuvre ?", r: { A: "1", B: "8", C: "2", D: "3" }, bonne: "D",
+        choix: ["B", "B", "B", "B", "B", "D", "B", "B"],
+        fin: (pions) => { coller(scene, "Contre toute la table", { x: 74, y: 30, r: 5 }); pions.forEach((p, i) => i !== 5 && p.classList.add("bee")); } },
+      { q: "Quel animal a les empreintes digitales les plus proches des nôtres ?", r: { A: "Chimpanzé", B: "Gorille", C: "Koala", D: "Orang-outan" }, bonne: "C",
+        choix: ["A", "A", "A", "A", "A", "A", "A", "A"],
+        fin: () => coller(scene, "Unanimes… et à côté.", { x: 50, y: 30, r: -4, fond: "var(--faux)", encre: "#fff" }) },
+      { q: "Quelle est la capitale de l'Australie ?", r: { A: "Sydney", B: "Canberra", C: "Melbourne", D: "Perth" }, bonne: "B",
+        choix: ["A", "B", "B", "A", "B", "B", "B", "B"],
+        fin: (pions, x, lien) => { lien(); coller(scene, "Complices", { x: 16, y: 30, r: -7, fond: "var(--p2)" }); } },
+    ];
+    let n = 0;
+    for (;;) {
+      const sc = SCENES[n++ % SCENES.length];
+      scene.innerHTML = `<div class="tp-q">${sc.q}</div>`;
+      const gauche = (l) => 2.5 + "ABCD".indexOf(l) * 24.5;
+      const enclos = {};
+      for (const l of "ABCD") {
+        const e = el("div", "tp-enclos", `<p><b>${l}</b>${sc.r[l]}</p>`);
+        e.style.left = gauche(l) + "%"; scene.append(e); enclos[l] = e;
+      }
+      const pions = J.map((j, i) => { const p = pion(j, "tp-pion"); p.style.left = `${10 + i * 11.4}%`; p.style.top = "24%"; scene.append(p); return p; });
+      const slot = (l, k) => ({ x: gauche(l) + 4.6 + (k % 3) * 6.7, y: 58 + Math.floor(k / 3) * 13 });
+      await pause(900, s);
+      const rangs = { A: 0, B: 0, C: 0, D: 0 };
+      const places = [];
+      for (const i of [2, 0, 7, 4, 1, 6, 3, 5]) {
+        const l = sc.choix[i], p = slot(l, rangs[l]++);
+        places[i] = p;
+        pions[i].style.left = p.x + "%"; pions[i].style.top = p.y + "%";
+        await pause(150, s);
+      }
+      await pause(1100, s);
+      enclos[sc.bonne].classList.add("bonne");
+      await pause(500, s);
+      const lien = () => {
+        const a = places[0], b = places[3];
+        const l = el("div", "tp-lien");
+        l.style.left = Math.min(a.x, b.x) - 4 + "%"; l.style.top = Math.min(a.y, b.y) - 6 + "%";
+        l.style.width = Math.abs(a.x - b.x) + 8 + "%"; l.style.height = Math.abs(a.y - b.y) + 12 + "%";
+        scene.append(l);
+      };
+      sc.fin(pions, null, lien);
+      await pause(3000, s);
+    }
+  };
+
+  /* ---------- Le Fantôme ---------- */
+  DEMOS.fantome = async (scene, s) => {
+    const NOMS = { A: "Rembrandt", B: "Vermeer", C: "Van Eyck", D: "Frans Hals" };
+    const TEINTE = { A: "#6d8bff", B: "#ffc63d", C: "#a46bff", D: "#ff9a3d" };
+    const trajet = [["A", 0.8], ["B", 1.9], ["C", 4.2], ["B", 5.0], ["D", 6.1]];
+    const VALIDE = 6.4, DUREE = 7, K = 720;
+    const sec = (t) => t.toFixed(1).replace(".", ",") + " s";
+    for (;;) {
+      scene.innerHTML = `<div class="f-q">Qui a peint <i>La Jeune Fille à la perle</i> ?</div>
+        <div class="f-grille">${Object.entries(NOMS).map(([l, nom]) => `<div class="f-choix" data-l="${l}" style="--lc:${TEINTE[l]}"><b>${l}</b>${nom}</div>`).join("")}</div>
+        <div class="f-legende mono"><span style="color:${J[1].c}">●</span> Pierre · trajet rejoué</div>
+        <div class="f-t mono">0,0 s</div><div class="f-frise"></div>`;
+      const frise = scene.querySelector(".f-frise"), horloge = scene.querySelector(".f-t"), legende = scene.querySelector(".f-legende");
+      const choix = Object.fromEntries([...scene.querySelectorAll(".f-choix")].map((e) => [e.dataset.l, e]));
+      const b0 = scene.getBoundingClientRect();
+      const nouveau = (cls) => { const f = el("div", cls); f.style.left = b0.width * 0.5 + "px"; f.style.top = b0.height * 0.8 + "px"; return f; };
+      const fantomes = [4, 3, 2, 1].map((k) => {
+        const f = nouveau("f-fantome trace");
+        f.style.transitionDelay = `${k * 45}ms`; f.style.opacity = String(0.5 - k * 0.1); f.style.scale = String(1 - k * 0.15);
+        scene.append(f); return f;
+      });
+      fantomes.push(nouveau("f-fantome")); scene.append(fantomes[4]);
+      const placer = (x, y) => fantomes.forEach((f) => { f.style.left = x + "px"; f.style.top = y + "px"; });
+      await pause(800, s);
+      let t0 = 0;
+      for (const [i, [l, t]] of trajet.entries()) {
+        await pause((t - t0) * K, s); t0 = t;
+        Object.values(choix).forEach((c) => c.classList.remove("survol"));
+        choix[l].classList.add("survol");
+        const r = choix[l].getBoundingClientRect(), b = scene.getBoundingClientRect();
+        placer(r.left - b.left + r.width * (0.3 + Math.random() * 0.4), r.top - b.top + r.height * (0.3 + Math.random() * 0.4));
+        horloge.textContent = sec(t);
+        const fin = trajet[i + 1]?.[1] ?? VALIDE;
+        const seg = el("div", "f-seg"); seg.dataset.l = l; seg.style.setProperty("--lc", TEINTE[l]);
+        seg.style.left = (t / DUREE) * 100 + "%"; seg.style.width = "0";
+        frise.append(seg); reflow(seg);
+        seg.style.transitionDuration = (fin - t) * K + "ms"; seg.style.width = ((fin - t) / DUREE) * 100 + "%";
+      }
+      await pause((VALIDE - t0) * K, s);
+      choix.D.classList.add("valide"); horloge.textContent = sec(VALIDE) + " · validé";
+      await pause(1100, s);
+      choix.D.classList.remove("survol");
+      choix.B.classList.add("bonne");
+      frise.querySelectorAll('[data-l="B"]').forEach((g) => g.classList.add("eclat"));
+      legende.textContent = "4 revirements · 3,4 s sur la bonne";
+      coller(scene, "Tu l'avais. Deux fois.", { x: 72, y: 30, r: -7, fond: "var(--p2)" });
+      await pause(3200, s);
+    }
+  };
+
+  /* ---------- La Trappe ---------- */
+  DEMOS.trappe = async (scene, s) => {
+    const DALLES = { A: { l: 3, t: 15, r: "Jupiter" }, B: { l: 51, t: 15, r: "Saturne" }, C: { l: 3, t: 57, r: "Uranus" }, D: { l: 51, t: 57, r: "Neptune" } };
+    const choix = [["B", "🎯"], ["A", "😎"], ["B", "🤔"], ["A", "🎯"], ["D", "🤷"], ["B", "😎"], ["C", "🎲"], ["A", "🤔"]];
+    const vitesse = [3, 0, 1, 5, 7, 2, 4, 6];
+    for (;;) {
+      scene.innerHTML = `<div class="t-question">Quelle planète a le plus de lunes ?</div>`;
+      const dalles = {};
+      for (const [l, d] of Object.entries(DALLES)) {
+        const e = el("div", "t-dalle", `<div class="t-trou"></div><div class="t-porte"><b>${l}</b>${d.r}</div>`);
+        e.style.left = d.l + "%"; e.style.top = d.t + "%"; scene.append(e); dalles[l] = e;
+      }
+      const pions = J.map((j, i) => {
+        const p = pion(j, "t-pion"); p.dataset.conf = choix[i][1];
+        p.style.left = `${44 + (i % 4) * 4}%`; p.style.top = `${50 + Math.floor(i / 4) * 9}%`;
+        scene.append(p); return p;
+      });
+      await pause(1000, s);
+      const rangs = { A: 0, B: 0, C: 0, D: 0 };
+      for (const i of vitesse) {
+        const l = choix[i][0], d = DALLES[l], k = rangs[l]++;
+        pions[i].style.left = `${d.l + 7 + (k % 4) * 10.5}%`;
+        pions[i].style.top = `${d.t + 19 + Math.floor(k / 4) * 13}%`;
+        await pause(230, s);
+      }
+      await pause(1100, s);
+      const an = el("div", "t-annonce", "Et la bonne réponse est…"); scene.append(an);
+      await pause(1400, s);
+      an.remove();
+      for (const l of ["A", "C", "D"]) {
+        dalles[l].classList.add("ouverte");
+        J.forEach((_, i) => { if (choix[i][0] === l) setTimeout(() => pions[i].classList.add("tombe"), 260 + Math.random() * 260); });
+        await pause(380, s);
+      }
+      await pause(500, s);
+      dalles.B.classList.add("bonne");
+      J.forEach((_, i) => { if (choix[i][0] === "B") pions[i].classList.add("saute"); });
+      coller(scene, "3 debout · 5 au fond", { x: 50, y: 53, r: -4 });
+      await pause(3000, s);
+    }
+  };
+
+  /* ---------- Le Ticket à gratter ---------- */
+  function gratter(canvas, s) {
+    return new Promise((ok, ko) => {
+      const r = canvas.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+      const W = (canvas.width = Math.max(2, Math.round(r.width * dpr)));
+      const H = (canvas.height = Math.max(2, Math.round(r.height * dpr)));
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      const g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, "#cbc1da"); g.addColorStop(0.5, "#f3eef9"); g.addColorStop(1, "#a498b8");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(43,15,82,.28)"; ctx.font = `800 ${11 * dpr}px "Geist Mono", monospace`;
+      for (let y = 16 * dpr, row = 0; y < H + 10; y += 22 * dpr, row++)
+        for (let x = (row % 2 ? -30 : 0) * dpr; x < W; x += 78 * dpr) ctx.fillText("GRATTE ✦", x, y);
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = Math.max(16, r.width * 0.085) * dpr;
+      let dernier = null, manuel = false, appuye = false, fini = false, n = 0, reprise = 0;
+      const verifier = () => {
+        const d = ctx.getImageData(0, 0, W, H).data; let vide = 0, tot = 0;
+        for (let i = 3; i < d.length; i += 4 * 41) { tot++; if (d[i] < 40) vide++; }
+        if (vide / tot > 0.55) finir();
+      };
+      const trait = (x, y) => {
+        ctx.beginPath();
+        if (dernier) { ctx.moveTo(dernier.x, dernier.y); ctx.lineTo(x, y); } else { ctx.moveTo(x, y); ctx.lineTo(x + 0.1, y); }
+        ctx.stroke(); dernier = { x, y };
+        if (++n % 8 === 0) verifier();
+      };
+      const finir = () => { if (fini) return; fini = true; canvas.classList.add("parti"); ok(); };
+      const pos = (e) => { const b = canvas.getBoundingClientRect(); return { x: ((e.clientX - b.left) * W) / b.width, y: ((e.clientY - b.top) * H) / b.height }; };
+      canvas.addEventListener("pointerdown", (e) => { manuel = appuye = true; clearTimeout(reprise); canvas.setPointerCapture?.(e.pointerId); dernier = null; const p = pos(e); trait(p.x, p.y); });
+      canvas.addEventListener("pointermove", (e) => { if (!appuye || fini) return; const p = pos(e); trait(p.x, p.y); });
+      const lacher = () => { appuye = false; dernier = null; clearTimeout(reprise); reprise = setTimeout(() => { manuel = false; }, 2500); };
+      canvas.addEventListener("pointerup", lacher); canvas.addEventListener("pointercancel", lacher);
+      const chemin = [];
+      for (let i = 0; i < 5; i++) {
+        const y = H * (0.12 + i * 0.19);
+        for (let k = 0; k <= 30; k++) { const t = k / 30; chemin.push({ x: W * (i % 2 ? 0.95 - t * 0.9 : 0.05 + t * 0.9), y: y + Math.sin(t * 9) * H * 0.05 }); }
+      }
+      let idx = 0;
+      const pas = () => {
+        if (s.aborted || fini) return;
+        if (!manuel) {
+          if (idx < chemin.length) { const p = chemin[idx++]; trait(p.x, p.y); } else { finir(); return; }
+        }
+        requestAnimationFrame(pas);
+      };
+      setTimeout(() => requestAnimationFrame(pas), 900);
+      s.addEventListener("abort", () => ko(s.reason), { once: true });
+    });
+  }
+  DEMOS.ticket = async (scene, s) => {
+    const ISSUES = [
+      { peau: "or", tete: "🎯 Les yeux fermés", res: "JUSTE", pts: "+12", sous: "Saturne · 5 + 5 + 2", ton: "or", fete: ["#ffc63d", "#ff5fa8", "#fff"] },
+      { peau: "gris", tete: "🎯 Les yeux fermés", res: "FAUX", pts: "0", sous: "Neptune · la base part avec", ton: "faux" },
+      { peau: "papier", tete: "🎲 Au hasard", res: "FAUX", pts: "+7", sous: "et pourtant : 5 + 2, le hasard paie", ton: "juste", fete: ["#2ecc7e", "#ffc63d"] },
+    ];
+    let n = 0;
+    for (;;) {
+      const is = ISSUES[n++ % ISSUES.length];
+      scene.innerHTML = `<div class="tk tk-${is.peau}">
+        <div class="tk-tete"><span class="mono">TICKET N° 0${n} · Q4</span><b>${is.tete}</b></div>
+        <div class="tk-zone"><div class="tk-dessous"><b class="tk-res ton-${is.ton}">${is.res}</b><span class="tk-pts ton-${is.ton}">${is.pts}</span><small>${is.sous}</small></div><canvas aria-label="Zone à gratter"></canvas></div>
+        <div class="tk-pied mono">Gratte avec la souris ou le doigt</div></div>`;
+      await new Promise((r) => requestAnimationFrame(r));
+      await gratter(scene.querySelector("canvas"), s);
+      if (is.fete) confettis(scene, 40, is.fete);
+      else rejouerAnim(scene.querySelector(".tk"), "secoue");
+      await pause(2800, s);
+    }
+  };
+
+  /* ---------- Les Trophées absurdes ---------- */
+  DEMOS.trophees = async (scene, s) => {
+    const T = [
+      { t: "Kamikaze", g: "💥", j: J[3], st: "3 × 🎯 faux", r: "commune" },
+      { t: "La Tortue", g: "🐢", j: J[4], st: "41 s de saignée", r: "foil" },
+      { t: "Boule de cristal", g: "🔮", j: J[2], st: "certitude juste à 94 %", r: "legendaire" },
+      { t: "L'Eau tiède", g: "🌡️", j: J[0], st: "8 fois « 🤔 Moyen »", r: "commune" },
+      { t: "L'Éclair", g: "⚡", j: J[1], st: "1,4 s par réponse", r: "holo" },
+      { t: "Le Remords", g: "😩", j: J[5], st: "a quitté la bonne réponse 3 fois", r: "commune" },
+    ];
+    scene.innerHTML = `<div class="tr-grille">${T.map((x) => `<div class="tr-carte ${x.r}" style="--c:${x.j.c}"><div class="tr-in"><div class="tr-dos">?</div><div class="tr-face"><span class="rar">${x.r === "legendaire" ? "légendaire" : x.r}</span><span class="g">${x.g}</span><h4>${x.t}</h4><span class="n">${x.j.n}</span><small>${x.st}</small></div></div></div>`).join("")}</div>`;
+    const cartes = [...scene.querySelectorAll(".tr-carte")];
+    for (;;) {
+      await pause(900, s);
+      for (const c of cartes) { c.classList.add("ouverte"); await pause(620, s); }
+      confettis(scene, 30, ["#ffc63d", "#fff1bf", "#ff5fa8"], 50, 35);
+      await pause(3600, s);
+      for (const c of cartes) { c.classList.remove("ouverte"); await pause(70, s); }
+    }
+  };
+
+  /* ---------- Le Tir à la corde ---------- */
+  DEMOS.corde = async (scene, s) => {
+    const suite = [[12, 10], [7, 13], [12, 9], [13, 7], [0, 11], [12, 8], [14, 7], [13, 6]];
+    for (;;) {
+      scene.innerHTML = `<div class="c-sol"></div><div class="c-boue"></div><div class="c-centre"></div>
+        <div class="c-q mono">Q0 / ${suite.length}</div><div class="c-ecart">écart<b>0</b></div>
+        <div class="c-bras"><div class="c-corde"></div><div class="c-noeud"></div></div>`;
+      const bras = scene.querySelector(".c-bras"), ecart = scene.querySelector(".c-ecart b"), q = scene.querySelector(".c-q");
+      const t = pion(J[0], "grand c-t"), p = pion(J[1], "grand c-p");
+      bras.append(t, p);
+      await pause(900, s);
+      let e = 0;
+      for (const [i, [a, c]] of suite.entries()) {
+        const d = a - c; e += d;
+        q.textContent = `Q${i + 1} / ${suite.length}`;
+        bras.style.setProperty("--e", Math.max(-11, Math.min(11, e)));
+        t.classList.toggle("tire", d > 0); p.classList.toggle("tire", d < 0);
+        const qui = d > 0 ? J[0] : J[1];
+        const f = el("div", "c-delta", `${qui.n} +${Math.abs(d)}`);
+        f.style.left = d > 0 ? "18%" : "82%"; f.style.color = qui.c;
+        scene.append(f); setTimeout(() => f.remove(), 1200);
+        ecart.textContent = e === 0 ? "0" : `${e > 0 ? J[0].n : J[1].n} +${Math.abs(e)}`;
+        ecart.style.color = e === 0 ? "" : e > 0 ? J[0].c : J[1].c;
+        await pause(1050, s);
+      }
+      p.classList.remove("tire"); p.classList.add("embourbe");
+      await pause(420, s);
+      scene.append(el("div", "c-gicle"));
+      coller(scene, "Dans la boue !", { x: 50, y: 82, r: -5, fond: "#7a5230", encre: "#ffeaf6" });
+      await pause(3000, s);
+    }
+  };
+
+  /* ---------- Le Derby ---------- */
+  DEMOS.derby = async (scene, s) => {
+    const qui = J.slice(0, 6);
+    const P = [[12, 10, 0, 12, 11, 7], [10, 12, 12, 7, 0, 12], [7, 11, 12, 12, 13, 14], [11, 12, 11, 13, 12, 9], [12, 7, 12, 5, 12, 11], [5, 12, 7, 12, 12, 12]];
+    const ORDRES = [[3, 0, 5, 2, 1, 4], [2, 1, 3, 4, 0, 5], [5, 3, 2, 0, 4, 1], [1, 2, 3, 5, 4, 0], [3, 2, 4, 5, 1, 0], [3, 0, 1, 5, 4, 2]];
+    const FIN = 69;
+    for (;;) {
+      scene.innerHTML = `<div class="d-ligne"></div><div class="d-q mono">Départ</div>`;
+      const q = scene.querySelector(".d-q");
+      const chevaux = qui.map((j, i) => {
+        const c = el("div", `d-couloir${i % 2 ? " pair" : ""}`, `<span class="d-num mono">${i + 1}</span>`);
+        c.style.top = `${3 + i * 14.6}%`;
+        const ch = pion(j, "d-cheval"); ch.style.left = "7%";
+        c.append(ch); scene.append(c); return ch;
+      });
+      const sc = qui.map(() => 0);
+      await pause(800, s);
+      for (let k = 0; k < 6; k++) {
+        q.textContent = `Q${k + 1} / 6`;
+        for (const i of ORDRES[k]) {
+          sc[i] += P[i][k];
+          chevaux[i].style.left = `${7 + Math.min(sc[i] / FIN, 1) * 78}%`;
+          rejouerAnim(chevaux[i], "galop");
+          await pause(120, s);
+        }
+        await pause(850, s);
+      }
+      q.textContent = "Arrivée";
+      const flash = el("div", "d-flash"); scene.append(flash);
+      if (!reduit) flash.animate([{ opacity: 0.9 }, { opacity: 0 }], { duration: 550, easing: "ease-out" });
+      await pause(320, s);
+      const photo = el("div", "d-photo", `<div class="d-cliche"><i class="d-fil"></i></div><div class="d-legende">Photo-finish · Léa, d'un museau</div>`);
+      const cl = photo.querySelector(".d-cliche");
+      const a = pion(J[3], "d-p"); a.style.left = "38%";
+      const b = pion(J[2], "d-p"); b.style.left = "54%";
+      cl.append(a, b); scene.append(photo);
+      await pause(1900, s);
+      photo.remove();
+      [...sc.keys()].sort((x, y) => sc[y] - sc[x]).slice(0, 3).forEach((i, r) => { chevaux[i].dataset.rang = ["1re", "2e", "3e"][r]; });
+      await pause(2600, s);
+    }
+  };
+
+  /* ---------- Tomates et roses ---------- */
+  DEMOS.tomates = async (scene, s) => {
+    const lanceurs = [J[0], J[1], J[2], J[3], J[5]];
+    const SCENES = [
+      { j: J[6], conf: "🎯 Les yeux fermés", verdict: "FAUX · 0 pt", vc: "var(--faux)", pluie: ["🍅", "🍅", "👏", "🍅", "🍅", "🌹", "🍅", "🍅"], st: "Tomatée", fond: "var(--faux)", encre: "#fff" },
+      { j: J[4], conf: "🎯 Les yeux fermés", verdict: "JUSTE · +15", vc: "var(--juste)", pluie: ["🌹", "👏", "🌹", "🌹", "👏", "🍅", "🌹"], st: "Pluie de roses", fond: "var(--p2)", encre: "var(--ink)" },
+    ];
+    scene.innerHTML = `<div class="to-carte"></div><div class="to-tribune"></div>
+      <div class="to-boutons"><button type="button" data-p="🍅">🍅<span>Tomate</span></button><button type="button" data-p="🌹">🌹<span>Rose</span></button><button type="button" data-p="👏">👏<span>Bravo</span></button></div>`;
+    const carte = scene.querySelector(".to-carte"), tribune = scene.querySelector(".to-tribune");
+    const boutons = [...scene.querySelectorAll(".to-boutons button")];
+    const sources = lanceurs.map((j) => { const p = pion(j); tribune.append(p); return p; });
+    let compte = { "🍅": 0, "🌹": 0, "👏": 0 }, compteur = null;
+    const impact = (emoji, x, y) => {
+      const r = (Math.random() * 60 - 30) + "deg";
+      const e = el("div", emoji === "🍅" ? "to-splat" : emoji === "🌹" ? "to-rose" : "to-clap", emoji === "🍅" ? "" : emoji);
+      e.style.left = x + "px"; e.style.top = y + "px"; e.style.setProperty("--r", r);
+      carte.append(e);
+      if (emoji === "👏") setTimeout(() => e.remove(), 800);
+      compte[emoji]++;
+      if (compteur) compteur.textContent = `🍅 ${compte["🍅"]} · 🌹 ${compte["🌹"]} · 👏 ${compte["👏"]}`;
+    };
+    const lancer = (emoji, source) => {
+      const bs = scene.getBoundingClientRect(), bc = carte.getBoundingClientRect(), bo = source.getBoundingClientRect();
+      const x0 = bo.left + bo.width / 2 - bs.left, y0 = bo.top + bo.height / 2 - bs.top;
+      const lx = bc.width * (0.15 + Math.random() * 0.7), ly = bc.height * (0.2 + Math.random() * 0.65);
+      const x1 = bc.left - bs.left + lx, y1 = bc.top - bs.top + ly;
+      const p = el("span", "to-proj", emoji); scene.append(p);
+      if (reduit) { p.remove(); impact(emoji, lx, ly); return; }
+      const h = bs.height * 0.35, frames = [];
+      for (let k = 0; k <= 6; k++) {
+        const t = k / 6, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t - 4 * h * t * (1 - t);
+        frames.push({ transform: `translate(${x}px, ${y}px) translate(-50%, -50%) rotate(${t * 540}deg)` });
+      }
+      p.animate(frames, { duration: 700, easing: "linear" }).onfinish = () => { p.remove(); impact(emoji, lx, ly); };
+    };
+    boutons.forEach((btn) => btn.addEventListener("click", () => {
+      lancer(btn.dataset.p, btn);
+      boutons.forEach((b) => { b.disabled = true; });
+      boutons[0].parentElement.title = "Une munition par question";
+    }));
+    let n = 0;
+    for (;;) {
+      const sc = SCENES[n++ % SCENES.length];
+      compte = { "🍅": 0, "🌹": 0, "👏": 0 };
+      carte.style.setProperty("--vc", sc.vc);
+      carte.innerHTML = `<div class="to-nom"></div><div class="to-conf">${sc.conf}</div><div class="to-verdict">${sc.verdict}</div><div class="to-compte mono">🍅 0 · 🌹 0 · 👏 0</div>`;
+      const nom = carte.querySelector(".to-nom"); nom.append(pion(sc.j), sc.j.n);
+      compteur = carte.querySelector(".to-compte");
+      scene.querySelectorAll(".sticker").forEach((x) => x.remove());
+      boutons.forEach((b) => { b.disabled = false; });
+      await pause(1000, s);
+      for (const emoji of sc.pluie) {
+        lancer(emoji, sources[Math.floor(Math.random() * sources.length)]);
+        await pause(330 + Math.random() * 260, s);
+      }
+      await pause(900, s);
+      coller(scene, sc.st, { x: 50, y: 15, r: -5, fond: sc.fond, encre: sc.encre });
+      await pause(2800, s);
+    }
+  };
+
+  /* ---------- La Machine à sous ---------- */
+  DEMOS.machine = async (scene, s) => {
+    const R = [
+      { nom: "Base", vals: ["+5"] },
+      { nom: "Réponse", vals: ["+5", "0"] },
+      { nom: "Certitude", vals: ["+2", "−1", "0", "+1", "−5", "−2"] },
+      { nom: "Vitesse", vals: ["+1", "0"] },
+      { nom: "Série", vals: ["+3", "0", "+1", "+4", "+2"] },
+    ];
+    const TIRAGES = [
+      { v: ["+5", "+5", "+2", "+1", "+3"], ton: "jackpot", sous: "JACKPOT · 🎯 juste, le plus rapide, série de 4" },
+      { v: ["+5", "0", "−5", "0", "0"], ton: "tilt", sous: "TILT · 🎯 faux, la base part avec" },
+      { v: ["+5", "0", "+2", "0", "0"], ton: "conso", sous: "LOT DE CONSOLATION · 🎲 faux, le hasard paie" },
+    ];
+    const LONG = 30;
+    const ton = (v) => (v.startsWith("+") ? "pos" : v.startsWith("−") ? "neg" : "nul");
+    const val = (v) => Number(v.replace("−", "-"));
+    scene.innerHTML = `<div class="m-caisse"><div class="m-fronton"><span class="m-lampes"></span><b>TRICKY 777</b><span class="m-lampes"></span></div>
+      <div class="m-rouleaux"></div><div class="m-bas"><span class="m-sous"></span><span class="m-total mono">= <b>0</b></span></div></div>`;
+    const caisse = scene.querySelector(".m-caisse"), zone = scene.querySelector(".m-rouleaux");
+    const sous = scene.querySelector(".m-sous"), total = scene.querySelector(".m-total b");
+    const bandes = R.map((r) => {
+      const col = el("div"), fen = el("div", "m-fenetre"), bande = el("div", "m-bande");
+      const liste = Array.from({ length: LONG }, (_, i) => r.vals[i % r.vals.length]);
+      bande.innerHTML = liste.map((v) => `<div class="m-case ${ton(v)}">${v}</div>`).join("");
+      fen.append(bande); col.append(fen, el("div", "m-nom", r.nom)); zone.append(col);
+      return { bande, liste, len: r.vals.length, j: 0 };
+    });
+    let n = 0;
+    for (;;) {
+      const tir = TIRAGES[n++ % TIRAGES.length];
+      caisse.className = "m-caisse"; sous.textContent = "…"; total.textContent = "?";
+      bandes.forEach((b) => { b.bande.style.transition = "none"; b.j = b.j % b.len; b.bande.style.setProperty("--j", b.j); });
+      reflow(zone);
+      await pause(700, s);
+      bandes.forEach((b, i) => {
+        let j = LONG - 1; while (b.liste[j] !== tir.v[i]) j--;
+        b.j = j;
+        b.bande.style.transition = `transform ${1000 + i * 380}ms cubic-bezier(.12,.8,.25,1.06)`;
+        b.bande.style.setProperty("--j", j);
+      });
+      await pause(1000 + 4 * 380 + 200, s);
+      const somme = tir.v.reduce((a, v) => a + val(v), 0);
+      for (let k = 0; k <= somme; k++) { total.textContent = String(k); if (somme) await pause(40, s); }
+      caisse.classList.add(tir.ton); sous.textContent = tir.sous;
+      if (tir.ton === "jackpot") confettis(scene, 50, ["#ffc63d", "#fff1bf", "#e39a10"], 50, 20);
+      await pause(2900, s);
+    }
+  };
+
+  /* ---------- Les Montagnes russes ---------- */
+  DEMOS.montagnes = async (scene, s) => {
+    const NS = "http://www.w3.org/2000/svg";
+    const qui = [J[0], J[1], J[2]];
+    const PTS = [[12, 11, 7, 13, 0, 12, 11, 14, 7, 13], [10, 12, 12, 6, 12, 7, 0, 12, 12, 15], [7, 7, 10, 12, 11, 12, 12, 5, 12, 11]];
+    const cum = PTS.map((a) => { let c = 0; return [0, ...a.map((v) => (c += v))]; });
+    const N = cum[0].length;
+    const rel = cum.map((c) => c.map((v, q) => v - (cum[0][q] + cum[1][q] + cum[2][q]) / 3));
+    const tout = rel.flat(), lo = Math.min(...tout), hi = Math.max(...tout);
+    const X = (q) => 44 + q * (500 / (N - 1)), Y = (v) => 236 - ((v - lo) / (hi - lo)) * 180;
+    const lisse = (p) => {
+      let d = `M${p[0][0]},${p[0][1]}`;
+      for (let i = 0; i < p.length - 1; i++) {
+        const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
+        d += ` C${b[0] + (c[0] - a[0]) / 6},${b[1] + (c[1] - a[1]) / 6} ${c[0] - (e[0] - b[0]) / 6},${c[1] - (e[1] - b[1]) / 6} ${c[0]},${c[1]}`;
+      }
+      return d;
+    };
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 600 300"); svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    let h = `<rect x="0" y="266" width="600" height="34" fill="#1d1033"/>`;
+    h += `<line x1="30" x2="570" y1="${Y(0)}" y2="${Y(0)}" stroke="#b795d8" stroke-opacity=".35" stroke-dasharray="4 5"/>`;
+    h += `<text class="lib" x="30" y="${Y(0) - 6}">moyenne de la table</text>`;
+    for (let q = 1; q < N; q++) h += `<text class="lib" x="${X(q)}" y="286" text-anchor="middle">Q${q}</text>`;
+    svg.innerHTML = h;
+    const chemins = rel.map((r, j) => {
+      const d = lisse(r.map((v, q) => [X(q), Y(v)]));
+      const tmp = document.createElementNS(NS, "path"); tmp.setAttribute("d", d); svg.append(tmp);
+      const L = tmp.getTotalLength(), table = [];
+      for (let k = 0; k <= 400; k++) { const l = (k / 400) * L; table.push({ x: tmp.getPointAtLength(l).x, l }); }
+      tmp.setAttribute("fill", "none");
+      let pil = "";
+      for (let k = 0; k <= 400; k += 22) { const pt = table[k]; const y = tmp.getPointAtLength(pt.l).y; pil += `<line x1="${pt.x}" x2="${pt.x}" y1="${y}" y2="266" stroke="#3d2560" stroke-width="1.5" stroke-opacity=".7"/>`; }
+      return { d, table, tmp, pil, j };
+    });
+    let rails = chemins.map((c) => c.pil).join("");
+    chemins.forEach((c) => { rails += `<path d="${c.d}" fill="none" stroke="#2b0f52" stroke-width="8" stroke-linecap="round"/><path d="${c.d}" fill="none" stroke="${qui[c.j].c}" stroke-width="3" stroke-linecap="round"/>`; });
+    svg.insertAdjacentHTML("beforeend", rails);
+    const wagons = chemins.map((c) => {
+      const g = document.createElementNS(NS, "g");
+      g.innerHTML = `<rect x="-13" y="-17" width="26" height="13" rx="3" fill="${qui[c.j].c}" stroke="#2b0f52" stroke-width="2"/><circle cx="-7" cy="-3" r="2.8" fill="#2b0f52"/><circle cx="7" cy="-3" r="2.8" fill="#2b0f52"/><text x="0" y="-7" text-anchor="middle" font-size="9" font-weight="800" fill="#2b0f52" font-family="Geist, sans-serif">${qui[c.j].n[0]}</text>`;
+      svg.append(g); return g;
+    });
+    const cris = rel.map((r) => { let q = 1; for (let k = 1; k < N; k++) if (r[k] - r[k - 1] < r[q] - r[q - 1]) q = k; return q; });
+    scene.append(svg);
+    const pointA = (c, x) => {
+      const t = c.table; let a = 0, b = t.length - 1;
+      while (b - a > 1) { const m = (a + b) >> 1; if (t[m].x < x) a = m; else b = m; }
+      return c.tmp.getPointAtLength(t[b].l);
+    };
+    const couche = document.createElementNS(NS, "g"); svg.append(couche);
+    for (;;) {
+      couche.innerHTML = "";
+      const faits = new Set();
+      await new Promise((ok, ko) => {
+        const t0 = performance.now(), D = reduit ? 1 : 7200;
+        const tic = (now) => {
+          if (s.aborted) return ko(s.reason);
+          const p = Math.min(1, (now - t0) / D), x = X(0) + p * (X(N - 1) - X(0));
+          chemins.forEach((c, i) => {
+            const a = pointA(c, Math.max(X(0), x - 5)), b = pointA(c, Math.min(X(N - 1), x + 5)), m = pointA(c, x);
+            const ang = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+            wagons[i].setAttribute("transform", `translate(${m.x} ${m.y}) rotate(${ang})`);
+            const q = cris[i];
+            if (!faits.has(i) && x > X(q) - 8) {
+              faits.add(i);
+              couche.insertAdjacentHTML("beforeend", `<text class="cri cri-pop" x="${X(q)}" y="${Y(rel[i][q]) + 26}" text-anchor="middle">Aaah ! Q${q}</text>`);
+            }
+          });
+          if (p < 1) requestAnimationFrame(tic); else ok();
+        };
+        requestAnimationFrame(tic);
+      });
+      const fin = rel.map((r, i) => [r[N - 1], i]).sort((a, b) => b[0] - a[0]);
+      fin.forEach(([v, i], r) => couche.insertAdjacentHTML("beforeend", `<text class="cri cri-pop" x="${X(N - 1) + 18}" y="${Y(v) + 5}" fill="${qui[i].c}">${r + 1}</text>`));
+      await pause(2600, s);
+    }
+  };
+
+  /* ---------- Orchestration ---------- */
+  const courants = new Map();
+  const lancer = (id) => {
+    courants.get(id)?.abort();
+    const c = new AbortController(); courants.set(id, c);
+    const scene = document.querySelector(`#${id} .scene`);
+    scene.replaceChildren();
+    DEMOS[id](scene, c.signal).catch((e) => { if (!c.signal.aborted) console.error(id, e); });
+  };
+  Object.keys(DEMOS).forEach(lancer);
+  document.querySelectorAll("[data-rejouer]").forEach((b) => b.addEventListener("click", () => lancer(b.dataset.rejouer)));
+
+  /* ---------- Carte effort / effet ---------- */
+  const IDEES = [
+    { id: "troupeau", nom: "Le Troupeau", e: 1.3, r: 4.1, m: "multi", lab: "r" },
+    { id: "corde", nom: "Tir à la corde", e: 1.6, r: 3.8, m: "duel", lab: "r" },
+    { id: "machine", nom: "Machine à sous", e: 1.4, r: 3.3, m: "deux", lab: "r" },
+    { id: "trophees", nom: "Trophées absurdes", e: 2.0, r: 4.4, m: "deux", lab: "t" },
+    { id: "ticket", nom: "Ticket à gratter", e: 2.4, r: 4.3, m: "deux", lab: "r" },
+    { id: "derby", nom: "Le Derby", e: 2.6, r: 3.9, m: "multi", lab: "r" },
+    { id: "montagnes", nom: "Montagnes russes", e: 2.9, r: 3.4, m: "deux", lab: "r" },
+    { id: "fantome", nom: "Le Fantôme", e: 3.6, r: 4.7, m: "deux", lab: "l" },
+    { id: "trappe", nom: "La Trappe", e: 4.2, r: 4.85, m: "deux", lab: "l" },
+    { id: "tomates", nom: "Tomates et roses", e: 4.4, r: 4.55, m: "multi", lab: "b" },
+  ];
+  const COUL = { duel: "#1fb8de", multi: "#ff5fa8", deux: "#ffc63d" };
+  const PX = (e) => 70 + (e - 1) * 132.5, PY = (r) => 280 - (r - 3) * 120;
+  let g = `<svg viewBox="0 0 640 330" role="img" aria-label="Carte des dix idées : effort de construction en abscisse, effet sur la table en ordonnée">`;
+  g += `<rect x="70" y="30" width="${PX(3) - 70}" height="${PY(4) - 30}" rx="10" fill="#ff5fa8" fill-opacity=".08" stroke="#ff5fa8" stroke-opacity=".35" stroke-dasharray="4 5"/>`;
+  g += `<text x="80" y="48" fill="#ff5fa8" font-family="Geist Mono, monospace" font-size="11" letter-spacing="1">PAR ICI D'ABORD</text>`;
+  g += `<line x1="70" x2="610" y1="290" y2="290" stroke="#3d2560" stroke-width="2"/><line x1="70" x2="70" y1="24" y2="290" stroke="#3d2560" stroke-width="2"/>`;
+  [[1, "une soirée"], [3, "quelques jours"], [5, "un chantier"]].forEach(([e, t], i) => { g += `<text x="${PX(e)}" y="308" text-anchor="${i === 0 ? "start" : i === 2 ? "end" : "middle"}" fill="#b795d8" font-family="Geist Mono, monospace" font-size="11">${t}</text>`; });
+  [[3, "sourire"], [4, "rire"], [5, "cri"]].forEach(([r, t]) => { g += `<text x="62" y="${PY(r) + 4}" text-anchor="end" fill="#b795d8" font-family="Geist Mono, monospace" font-size="11">${t}</text><line x1="70" x2="610" y1="${PY(r)}" y2="${PY(r)}" stroke="#3d2560" stroke-opacity=".5" stroke-dasharray="2 6"/>`; });
+  g += `<text x="610" y="324" text-anchor="end" fill="#ffeaf6" font-family="Geist, sans-serif" font-size="12" font-weight="700">effort pour le construire →</text>`;
+  g += `<text x="70" y="16" fill="#ffeaf6" font-family="Geist, sans-serif" font-size="12" font-weight="700">↑ effet sur la table</text>`;
+  IDEES.forEach((d) => {
+    const x = PX(d.e), y = PY(d.r);
+    const [lx, ly, an] = { r: [x + 13, y + 4, "start"], l: [x - 13, y + 4, "end"], t: [x, y - 14, "middle"], b: [x, y + 24, "middle"] }[d.lab];
+    g += `<a href="#${d.id}" data-point="${d.id}" data-m="${d.m}"><circle cx="${x}" cy="${y}" r="8" fill="${COUL[d.m]}" stroke="#2b0f52" stroke-width="2"/><text x="${lx}" y="${ly}" text-anchor="${an}" fill="#ffeaf6" font-family="Geist, sans-serif" font-size="12.5" font-weight="600">${d.nom}</text></a>`;
+  });
+  document.getElementById("plan").innerHTML = g + "</svg>";
+
+  /* ---------- Filtres ---------- */
+  const filtres = [...document.querySelectorAll("[data-filtre]")];
+  const appliquer = (f) => {
+    filtres.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filtre === f)));
+    document.querySelectorAll(".idee").forEach((a) => {
+      const voir = f === "tout" || a.dataset.modes.split(" ").includes(f);
+      const etait = a.hidden; a.hidden = !voir;
+      if (voir && etait) lancer(a.id);
+    });
+    document.querySelectorAll("[data-point]").forEach((p) => {
+      const m = p.dataset.m, voir = f === "tout" || m === "deux" || m === f;
+      p.classList.toggle("eteint", !voir);
+    });
+    try { localStorage.setItem("projecteur-filtre", f); } catch {}
+  };
+  filtres.forEach((b) => b.addEventListener("click", () => appliquer(b.dataset.filtre)));
+  let f0 = "tout";
+  try { f0 = localStorage.getItem("projecteur-filtre") || "tout"; } catch {}
+  if (f0 !== "tout") appliquer(f0);
+})();
+</script>
+
+</body></html>

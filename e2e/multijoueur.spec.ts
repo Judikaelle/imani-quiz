@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { cran, jouerJusquAuProjecteur, ouvrirUnSalon, partieContreUnBot, rejoindreAuCode, repondreSansAttendre, seConnecter } from "./parcours";
+import { compteurDeQuestion, cran, jouerJusquAuProjecteur, ouvrirUnSalon, partieContreUnBot, rejoindreAuCode, repondreSansAttendre, seConnecter } from "./parcours";
 
 /**
  * Une partie à trois, du salon au classement.
@@ -58,7 +58,7 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
 
   // Première question, à trois.
   await Promise.all([repondreSansAttendre(a), repondreSansAttendre(b), repondreSansAttendre(c)]);
-  await expect(a.getByText("Question 2/5")).toBeVisible({ timeout: 45_000 });
+  await expect(compteurDeQuestion(a)).toHaveAttribute("data-question", "2", { timeout: 45_000 });
 
   // Le troisième s'en va — par le bouton d'accueil et sa confirmation : il
   // n'y a plus de « Quitter » dans l'en-tête de la question depuis le
