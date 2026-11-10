@@ -56,3 +56,6 @@ next-env.d.ts
 
 # La passation : un document de travail local, pas une pièce du dépôt.
 /PASSATION.md
+
+# Les exports du corpus : des sorties qu'on partage, pas des sources.
+/exports
