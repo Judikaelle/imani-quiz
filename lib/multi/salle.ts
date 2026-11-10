@@ -12,6 +12,7 @@ import { lectureDe } from "@/lib/duel/lecture";
 import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
 import { figureDuCompte } from "@/lib/figure/compte";
 import { estFigure, figureDe, paireDe } from "@/lib/figure/figure";
+import { emoteParTexte, peutEmettre } from "@/lib/figure/emotes";
 import { estBot, figuresDesBotsAReprendre, placesDeBots, prochainBot } from "@/lib/multi/bots";
 import { prendreUnePlace } from "@/lib/multi/place";
 import {
@@ -259,6 +260,29 @@ export async function choisirAvatarMulti(partieId: string, username: string, fig
     .where(and(eq(partieJoueur.partieId, partieId), eq(partieJoueur.username, username)))
     .run();
   await rhabillerLesBots(db, partieId);
+}
+
+/**
+ * L'emote qu'un joueur joue en ce moment : un emoji, écrit pour tous.
+ *
+ * Comme choisirAvatarMulti, on vérifie qu'il fait partie de la salle, et que
+ * la partie se joue — pas de geste dans un salon vide. Rien ne l'efface : le
+ * sondage ne la renvoie que tant qu'elle est vive (`emoteVive`), puis
+ * l'ignore. Et `peutEmettre` décide si un nouveau geste peut déjà partir.
+ */
+export async function emettreEmoteMulti(partieId: string, username: string, emote: string) {
+  if (!emoteParTexte(emote)) return;
+  const db = getDuelDb();
+  const lue = await partiePourJoueur(db, partieId, username);
+  if (!lue || lue.partie.status !== "playing") return;
+  const moi = lue.joueurs.find((j) => j.username === username);
+  const maintenant = Date.now();
+  if (!moi || moi.abandonne || !peutEmettre(moi, emote, maintenant)) return;
+  await db
+    .update(partieJoueur)
+    .set({ emote, emoteAtMs: maintenant })
+    .where(and(eq(partieJoueur.partieId, partieId), eq(partieJoueur.username, username)))
+    .run();
 }
 
 /** Les bots sous la silhouette d'une personne en changent — voir `figuresDesBotsAReprendre`. */

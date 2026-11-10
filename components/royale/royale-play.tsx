@@ -4,6 +4,7 @@ import Link from "next/link";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import {
   choisirAvatarMultiAction,
+  emettreEmoteAction,
   lancerPartieAction,
   modifierReglagesAction,
   reglerLesBotsAction,
@@ -31,6 +32,9 @@ import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
 import { useFinDeChargement } from "@/components/ui/attente";
 import { LoadingScreen } from "@/components/ui/loading-screen";
 import { FigureDuJoueur } from "@/components/figure/figure";
+import { ajouterEmoteRecente } from "@/components/figure/emotes-recentes";
+import { MenuEmotes } from "@/components/figure/menu-emotes";
+import { DUREE_DE_EMOTE_MS, type EmoteEcrite, peutEmettre } from "@/lib/figure/emotes";
 import { playerName } from "@/lib/duel/display";
 import { estBot } from "@/lib/multi/bots";
 import type { PlayableQuestion } from "@/lib/duel/etat";
@@ -244,6 +248,29 @@ export function RoyalePlay({
   // dix fois par seconde, aussi longtemps qu'on restait sur l'écran de fin.
   // Posé au rendu d'après celui qui découvre le classement (plus bas).
   const [classementPose, setClassementPose] = useState(false);
+  // Le menu des emotes, accroché à l'élément de ma figure qui l'a ouvert.
+  const [menuEmote, setMenuEmote] = useState<HTMLElement | null>(null);
+  // Mon emote, montrée TOUT DE SUITE chez moi : attendre le sondage (jusqu'à
+  // une seconde) donnerait l'impression d'un bouton qui ne répond pas. Le
+  // serveur la renvoie ensuite à l'identique, même texte, donc même bulle.
+  const [monEmote, setMonEmote] = useState<string | null>(null);
+  const derniereEmote = useRef<EmoteEcrite>({});
+  const finDeMonEmote = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(finDeMonEmote.current), []);
+  const envoyerEmote = (texte: string) => {
+    setMenuEmote(null);
+    const maintenant = Date.now();
+    // La même règle que le serveur : ce qu'il refuserait ne s'affiche pas ici non plus.
+    if (!peutEmettre(derniereEmote.current, texte, maintenant)) return;
+    derniereEmote.current = { emote: texte, emoteAtMs: maintenant };
+    ajouterEmoteRecente(texte);
+    setMonEmote(texte);
+    clearTimeout(finDeMonEmote.current);
+    finDeMonEmote.current = setTimeout(() => setMonEmote(null), DUREE_DE_EMOTE_MS);
+    emettreEmoteAction(partieId, texte).catch(() => {
+      /* hors ligne : la bulle s'est montrée ici, elle ne part pas ailleurs */
+    });
+  };
   const elapsedMs = useHorlogePartagee(ancreMs, cle, classementPose ? null : PERIODE_DE_ROYALE_MS);
 
   // La fin du tour se lit sur CETTE horloge, jamais sur un compteur
@@ -458,7 +485,17 @@ export function RoyalePlay({
     cle: "jeu",
     contenu: (
       <div data-scene-de-jeu="" className="relative">
-        <ColonnesDeRoyale figures={figuresDuJeu} monUsername={username} palier={palierDuJeu}>
+        <ColonnesDeRoyale
+          figures={
+            monEmote
+              ? figuresDuJeu.map((f) => (f.ligne.username === username ? { ...f, ligne: { ...f.ligne, emote: monEmote } } : f))
+              : figuresDuJeu
+          }
+          monUsername={username}
+          palier={palierDuJeu}
+          onEmote={(ancre) => setMenuEmote((ouvert) => (ouvert ? null : ancre))}
+          onEnvoyerEmote={envoyerEmote}
+        >
           <div key={cleDuCentre} data-centre={cleDuCentre}>
             {centre}
           </div>
@@ -761,7 +798,12 @@ export function RoyalePlay({
     return [sceneCourante()];
   };
 
-  return enveloppe(couches());
+  return (
+    <>
+      {enveloppe(couches())}
+      {menuEmote && <MenuEmotes ancre={menuEmote} onJouer={envoyerEmote} onFermer={() => setMenuEmote(null)} />}
+    </>
+  );
 }
 
 /**

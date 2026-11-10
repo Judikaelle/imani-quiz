@@ -5,6 +5,7 @@ import { type PlayableQuestion, withoutSolution } from "@/lib/duel/etat";
 import { LECTURE_MAX_MS, lectureDe } from "@/lib/duel/lecture";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { questionTimerSeconds, type ReglageDuChrono } from "@/lib/duel/scoring";
+import { emoteVive } from "@/lib/figure/emotes";
 import { type EtatDePartie, lireEtatDePartie } from "@/lib/multi/etat";
 import { arbitrerPartie } from "@/lib/multi/jeu";
 import { DEPART_DU_REVEAL_MS, doitArbitrerMulti, meneurDe, plafondDe } from "@/lib/multi/regles";
@@ -54,6 +55,11 @@ export interface SortDeJoueur {
   elimineIci: boolean;
   /** Était déjà éliminé en entrant dans ce tour : figure grise, aucune animation. */
   spectateur: boolean;
+  /**
+   * L'emote qu'il joue en ce moment — l'emoji, tel quel. Vide s'il n'en joue
+   * aucune ; l'écran le montre, puis l'ignore.
+   */
+  emote: string | null;
   /** A fermé l'onglet : ni blessé ni éliminé, absent. */
   abandonne: boolean;
   /**
@@ -410,6 +416,7 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
       viesApres,
       elimineIci: j.elimineAuTour === tour,
       spectateur: estElimine(j) && j.elimineAuTour !== null && j.elimineAuTour < tour,
+      emote: emoteVive(j),
       abandonne: j.abandonne,
       trajet: trajetDeSort(r?.trajet ?? null, r?.choice != null ? { choix: r.choice, ms: r.answeredAtMs } : null),
     };

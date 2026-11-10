@@ -56,6 +56,7 @@ function sort(username: string, choix: string | null, vies = 2, extra: Partial<S
     spectateur: false,
     abandonne: false,
     trajet: choix === null ? [] : [{ choix, ms: 3_000 + username.length * 100, entree: "souris" }],
+    emote: null,
     ...extra,
   };
 }

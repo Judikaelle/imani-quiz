@@ -1,8 +1,11 @@
 "use client";
 
-import { type CSSProperties, memo, type ReactNode, useMemo } from "react";
+import { type CSSProperties, memo, type ReactNode, useEffect, useMemo } from "react";
+import { BulleDEmote } from "@/components/figure/bulle-d-emote";
 import { FigureDuJoueur } from "@/components/figure/figure";
+import { ParticulesDEmotes } from "@/components/figure/particules-d-emotes";
 import { playerName } from "@/lib/duel/display";
+import { reactionDeTouche } from "@/lib/figure/emotes";
 import { estBot } from "@/lib/multi/bots";
 import type { FigureDeRoyale, PalierDeRoyale } from "@/lib/multi/royale-ecran";
 
@@ -74,13 +77,21 @@ export function ColonnesDeRoyale({
   monUsername,
   palier,
   children,
+  onEmote,
+  onEnvoyerEmote,
 }: {
   figures: FigureDeRoyale[];
   monUsername: string;
   palier: PalierDeRoyale;
   /** Le panneau de question, posé dans la cellule du milieu. */
   children: ReactNode;
+  /** Ouvrir le menu d'emotes, accroché à SA figure (l'élément cliqué). */
+  onEmote?: (ancre: HTMLElement) => void;
+  /** Envoyer une réaction sans ouvrir le menu — les touches 1 à 0. */
+  onEnvoyerEmote?: (texte: string) => void;
 }) {
+  useRaccourcisDEmotes(monUsername, onEmote, onEnvoyerEmote);
+
   // La coupe suit l'ordre d'arrivée dans la salle : la place de sa figure ne
   // bouge donc pas d'une question à l'autre, ce qui est la condition pour la
   // retrouver d'un coup d'œil.
@@ -109,16 +120,18 @@ export function ColonnesDeRoyale({
         {/* Sous `lg`, trois colonnes ne tiennent pas : une bande dense au-dessus
             de la question, l'emoji seul. `display: none` au-delà, donc l'élément
             sort de la grille et ne prend aucune cellule. */}
-        <BandeDeRoyale figures={aTable} monUsername={monUsername} />
+        <BandeDeRoyale figures={aTable} monUsername={monUsername} onEmote={onEmote} />
 
-        <ColonneDeFigures figures={gauche} monUsername={monUsername} palier={palier} cote="gauche" />
+        <ColonneDeFigures figures={gauche} monUsername={monUsername} palier={palier} cote="gauche" onEmote={onEmote} />
 
         <div className="mx-auto min-w-0 max-w-3xl">{children}</div>
 
-        <ColonneDeFigures figures={droite} monUsername={monUsername} palier={palier} cote="droite" />
+        <ColonneDeFigures figures={droite} monUsername={monUsername} palier={palier} cote="droite" onEmote={onEmote} />
       </div>
 
       {sorties.length > 0 && <BandeDesSorties figures={sorties} />}
+
+      <ParticulesDEmotes emotes={figures.map((f) => [f.ligne.username, f.ligne.emote] as const)} monUsername={monUsername} />
     </div>
   );
 }
@@ -146,8 +159,93 @@ function estEliminee(etat: ReturnType<typeof etatDeLaFigure>): boolean {
   return etat === "tombe" || etat === "spectateur";
 }
 
+/**
+ * Les raccourcis du labo, tant que les colonnes sont à l'écran : 1 à 9 puis 0
+ * envoient une réaction, E ouvre le menu sur ma figure. Jamais pendant qu'on
+ * tape (la réponse libre est un champ texte), ni avec un modificateur — Ctrl+1
+ * appartient au navigateur.
+ */
+function useRaccourcisDEmotes(
+  monUsername: string,
+  onEmote: ((ancre: HTMLElement) => void) | undefined,
+  onEnvoyerEmote: ((texte: string) => void) | undefined,
+) {
+  useEffect(() => {
+    if (!onEmote && !onEnvoyerEmote) return;
+    const touche = (ev: KeyboardEvent) => {
+      if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.repeat) return;
+      const cible = ev.target instanceof HTMLElement ? ev.target : null;
+      if (cible?.closest("input, textarea, select, [contenteditable='true']")) return;
+      const reaction = reactionDeTouche(ev.key);
+      if (reaction && onEnvoyerEmote) {
+        ev.preventDefault();
+        onEnvoyerEmote(reaction.texte);
+        return;
+      }
+      if ((ev.key === "e" || ev.key === "E") && onEmote && !cible?.closest(".menu-emotes")) {
+        // Deux exemplaires de ma figure existent (colonnes larges, bande
+        // étroite) : seul celui qui est affiché a des rectangles.
+        const visible = [
+          ...document.querySelectorAll<HTMLElement>(`[data-figure="${CSS.escape(monUsername)}"] [data-ma-figure]`),
+        ].find((el) => el.getClientRects().length > 0);
+        if (!visible) return;
+        ev.preventDefault();
+        onEmote(visible);
+      }
+    };
+    window.addEventListener("keydown", touche);
+    return () => window.removeEventListener("keydown", touche);
+  }, [monUsername, onEmote, onEnvoyerEmote]);
+}
+
 /** Le gris d'une éliminée — celui que la retombée de la trappe fait monter. */
 const GRISE: CSSProperties = { filter: "grayscale(1)", opacity: 0.6 };
+
+/**
+ * La boîte d'une figure (`data-boite`, que la trappe mesure), avec ce que les
+ * emotes y ajoutent : la bulle de l'emoji au-dessus de la tête, hors du gris
+ * des éliminés pour rester lisible, et — sur MA figure seulement — un vrai
+ * bouton qui ouvre le menu des gestes, au clic, au clavier comme à la manette.
+ */
+function FigureAEmote({
+  className,
+  emote,
+  grise,
+  onEmote,
+  children,
+}: {
+  className: string;
+  emote: string | null;
+  grise: boolean;
+  onEmote?: (ancre: HTMLElement) => void;
+  children: ReactNode;
+}) {
+  const style = grise ? GRISE : undefined;
+  return (
+    <span data-boite="" className={`relative ${className}`}>
+      {onEmote ? (
+        <button
+          type="button"
+          onClick={(ev) => onEmote(ev.currentTarget)}
+          data-ma-figure=""
+          aria-label="Tes emotes (touche E)"
+          title="Tes emotes — E, ou 1 à 0 pour une réaction"
+          className="block cursor-pointer select-none rounded-full outline-offset-2 focus-visible:outline-3 focus-visible:outline-candy-gold"
+          style={style}
+        >
+          {children}
+        </button>
+      ) : (
+        <span className="block" style={style}>
+          {children}
+        </span>
+      )}
+      {emote && (
+        <BulleDEmote key={emote} emote={emote} />
+      )}
+    </span>
+  );
+}
 
 const LIBELLE: Record<string, string> = {
   parti: "a quitté",
@@ -185,12 +283,15 @@ function Figure({
   monUsername,
   palier,
   rang,
+  onEmote,
 }: {
   f: FigureDeRoyale;
   monUsername: string;
   palier: PalierDeRoyale;
   /** Sa place dans la colonne : c'est elle qui décale son arrivée. */
   rang: number;
+  /** Ouvrir le menu d'emotes quand c'est SA figure. */
+  onEmote?: (ancre: HTMLElement) => void;
 }) {
   const etat = etatDeLaFigure(f);
   const moi = f.ligne.username === monUsername;
@@ -261,18 +362,24 @@ function Figure({
             : undefined,
       }}
     >
-      <span data-boite="" className={`${mesures.figure} leading-none`} style={eliminee ? GRISE : undefined}>
+      <FigureAEmote
+        className={`${mesures.figure} leading-none`}
+        emote={f.ligne.emote}
+        grise={eliminee}
+        onEmote={moi ? onEmote : undefined}
+      >
         <FigureDuJoueur
           avatar={f.ligne.avatar}
           joueur={f.ligne.username}
           className="block size-[1.2em]"
           /* Vivante, éliminée comprise : toutes les figures bougent, partout
-             dans la royale (Pierre, 27 octobre 2026). Le gris et les
-             accessoires abîmés disent seuls qu'elle ne joue plus. */
+            dans la royale (Pierre, 27 octobre 2026). Le gris et les
+            accessoires abîmés disent seuls qu'elle ne joue plus. */
           vivante
           abimee={eliminee}
+          emote={f.ligne.emote}
         />
-      </span>
+      </FigureAEmote>
       {etiquette !== null && (
         <span
           className={`${mesures.nom || "text-[0.6rem]"} w-full truncate text-center font-black leading-tight`}
@@ -293,11 +400,13 @@ const ColonneDeFigures = memo(function ColonneDeFigures({
   monUsername,
   palier,
   cote,
+  onEmote,
 }: {
   figures: FigureDeRoyale[];
   monUsername: string;
   palier: PalierDeRoyale;
   cote: "gauche" | "droite";
+  onEmote?: (ancre: HTMLElement) => void;
 }) {
   return (
     <ul
@@ -311,14 +420,14 @@ const ColonneDeFigures = memo(function ColonneDeFigures({
       className={`hidden gap-1.5 px-1 lg:grid lg:pt-[max(5vh,4.5rem)] ${MESURES[palier].colonnes}`}
     >
       {figures.map((f, rang) => (
-        <Figure key={f.ligne.username} f={f} monUsername={monUsername} palier={palier} rang={rang} />
+        <Figure key={f.ligne.username} f={f} monUsername={monUsername} palier={palier} rang={rang} onEmote={onEmote} />
       ))}
     </ul>
   );
 });
 
 /** Les écrans étroits : l'emoji seul, dix par rangée, et mes cœurs nulle part — la jauge les porte. */
-const BandeDeRoyale = memo(function BandeDeRoyale({ figures, monUsername }: { figures: FigureDeRoyale[]; monUsername: string }) {
+const BandeDeRoyale = memo(function BandeDeRoyale({ figures, monUsername, onEmote }: { figures: FigureDeRoyale[]; monUsername: string; onEmote?: (ancre: HTMLElement) => void }) {
   return (
     <ul
       data-colonne="bande"
@@ -357,15 +466,21 @@ const BandeDeRoyale = memo(function BandeDeRoyale({ figures, monUsername }: { fi
               background: "color-mix(in srgb, var(--card) 70%, transparent)",
             }}
           >
-            <span data-boite="" className="text-xl leading-none" style={eliminee ? GRISE : undefined}>
+            <FigureAEmote
+              className="text-xl leading-none"
+              emote={f.ligne.emote}
+              grise={eliminee}
+              onEmote={f.ligne.username === monUsername ? onEmote : undefined}
+            >
               <FigureDuJoueur
                 avatar={f.ligne.avatar}
                 joueur={f.ligne.username}
                 className="block size-[1.2em]"
                 vivante
                 abimee={eliminee}
+                emote={f.ligne.emote}
               />
-            </span>
+            </FigureAEmote>
             <div className="flex gap-0.5" aria-hidden="true">
               {Array.from({ length: Math.max(f.vies, 1) }, (_, i) => (
                 <span
