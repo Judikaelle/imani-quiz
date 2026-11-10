@@ -1,0 +1,208 @@
+# Les astuces, lot par lot
+
+*Commencé le 10 novembre 2026 par Tony. Le lot 1 est fait : 250 questions,
+dans `astuces/lot-01.json`.*
+
+Chaque question jouée doit avoir une **astuce** : une phrase qui accroche la
+réponse à quelque chose dont on se souvient. Elle s'affiche **6,4 s** à la fin
+de la trappe (`ASTUCE_MS`, `lib/multi/trappe.ts`), donc **cent caractères au
+plus**. En novembre 2026, sur les 3 218 questions jouées, 1 575 n'en avaient
+pas et 449 en avaient une trop longue.
+
+On en profite pour juger, question par question, si un **dessin** au
+pointillé expliquerait la réponse. Les dessins viendront ensuite, seulement
+là où c'est « utile ».
+
+## Qui fait quoi : un numéro de lot chacun
+
+L'ordre ne se choisit pas à la main : `lib/corpus/lots.ts` le calcule depuis
+l'export, le même pour tout le monde. On traite d'abord les questions
+**faciles** (la Battle Royale ne pose qu'elles à ses premiers tours, donc
+tout le monde les voit), puis les moyennes, puis les difficiles. Dans chaque
+niveau, les questions sans astuce passent avant les astuces trop longues.
+
+**Avant de commencer un lot, dis-le à l'autre** (« je prends le 3 ») : deux
+personnes sur le même numéro, c'est deux fois le même travail.
+
+| Lot | Qui | État |
+|---|---|---|
+| 1 | Tony | fait, à relire |
+| 2 | Pierre ? | — |
+
+**Tout le monde doit partir du MÊME export**, sinon les lots ne se découpent
+pas pareil. Celui d'aujourd'hui : `questions-2026-11-10.csv`. Si l'un refait
+un export, il le partage, et on renumérote à partir du lot suivant.
+
+## La marche à suivre
+
+```bash
+npm run corpus:importer -- ~/Téléchargements/questions-2026-11-10.csv   # une fois
+npm run astuces -- sortir 2       # écrit data/corpus/astuces/lot-02-a-faire.json
+# … écrire lib/corpus/astuces/lot-02.json (à la main, ou avec le prompt plus bas)
+npm run astuces -- verifier 2     # longueur, ids, champs : doit dire « Lot conforme »
+```
+
+`data/` est ignoré par git : c'est le contenu de Hyphe, il ne part pas dans
+le dépôt. Seul le rendu, `lib/corpus/astuces/lot-NN.json`, est commité.
+
+Ce qu'on rend, pour chaque question du lot :
+
+```json
+{ "id": "…", "astuce": "…", "dessin": "utile", "idee": "…", "aVerifier": "…" }
+```
+
+- `dessin` : `"utile"` si un dessin **explique** la réponse (une carte, une
+  proportion, un ordre de grandeur, une forme, un mécanisme) ; `"possible"`
+  s'il ne ferait qu'illustrer ; `"non"` sinon (une date, un nom propre, une
+  citation, une œuvre).
+- `idee` : obligatoire si le dessin est utile. Ce qu'il montrerait, en une
+  phrase, avec ce qui bouge.
+- `aVerifier` : facultatif. Un fait de l'astuce dont on n'est pas sûr.
+
+## Ce qui fait une bonne astuce
+
+- **Une seule phrase, cent caractères au plus.** Le vérificateur refuse au-delà.
+- **Elle s'accroche à la RÉPONSE**, pas au sujet en général. Après l'avoir
+  lue, on doit pouvoir retrouver la réponse sans la question.
+- **Les procédés qui marchent :**
+  - l'étymologie : « Atome vient du grec atomos, qu'on ne peut couper » ;
+  - le mot dans le mot, en capitales : « Le biais de CONFIRMATION : on
+    cherche ce qui CONFIRME ce qu'on croit » ;
+  - le chiffre rapporté à du connu : « Cinq litres de sang : cinq bouteilles
+    d'eau » ;
+  - l'anecdote frappante : « Mario s'appelait d'abord Jumpman, et il était
+    charpentier » ;
+  - la paire qu'on confond : « Ampère pour le courant, volt pour la tension ».
+- **Elle ne répète pas l'information**, qui passe juste avant à l'écran. Elle
+  peut s'en servir, pas la recopier.
+- **Elle n'invente rien.** Un fait douteux va dans `aVerifier`, ou on choisit
+  une autre accroche.
+- **Écriture épicène** : « une personne adulte », pas « un homme adulte » ;
+  « les joueurs et joueuses » ; pas de participe accordé au masculin pour
+  un groupe mixte. `lib/a11y/inclusive.test.ts` veille sur les textes du jeu.
+- Le tutoiement est permis : « Sur la Lune, tu pèses six fois moins ».
+
+## Le prompt, pour faire un lot avec Claude
+
+À coller dans une session Claude Code ouverte sur ce dépôt, en remplaçant
+`NN` par le numéro du lot :
+
+> Lis `lib/corpus/ASTUCES.md` en entier, puis fais le lot NN.
+>
+> 1. Lance `npm run astuces -- sortir NN`.
+> 2. Lis `data/corpus/astuces/lot-NN-a-faire.json` par tranches de 50.
+>    Chaque question a sa réponse, les autres propositions, l'information
+>    affichée avant l'astuce, et l'astuce actuelle quand elle est trop longue.
+> 3. Pour chacune, écris l'astuce et juge le dessin selon les règles du
+>    guide. Garde chaque tranche dans un brouillon sous `data/corpus/astuces/`,
+>    pour ne rien perdre si la session s'arrête.
+> 4. Assemble le tout dans `lib/corpus/astuces/lot-NN.json`, dans l'ordre du
+>    lot, puis lance `npm run astuces -- verifier NN`. Corrige jusqu'à ce
+>    qu'il dise « Lot conforme ».
+> 5. Lance `npx tsx --test lib/a11y/inclusive.test.ts`.
+> 6. Mets à jour le tableau des lots de ce guide, et donne-moi : le nombre de
+>    dessins utiles, les faits à vérifier, et dix astuces tirées au hasard
+>    pour que je juge le ton.
+>
+> N'écris RIEN dans la base de Hyphe : les lots se relisent avant.
+
+Compter **une session par lot de 250**, avec le contexte presque plein à la
+fin. Mieux vaut une session neuve par lot qu'un lot de plus dans la même.
+
+## Les dessins, comme on les a faits
+
+Les 117 dessins déjà dans le jeu (17 de démo, et 100 dans
+`lib/dessins/lots/`, faits par Tony et Claude le 27 octobre 2026) ont fixé
+une méthode. La référence complète, avec toutes les fonctions du pinceau, est
+`Dessins et graphismes/le-truc-qui-reste-sources/GUIDE.md` (en anglais : il a
+été écrit pour le modèle local de Tony). Ce qui suit en est l'essentiel.
+
+### Ce que montre un dessin
+
+- **Le dessin illustre l'information de la bulle**, celle qui passe avant
+  l'astuce (`lib/dessins/par-question.ts`). Une question n'a son dessin que
+  si ce qu'elle dit et ce qu'il montre sont la même chose. L'`idee` notée
+  dans un lot d'astuces part souvent de l'astuce : la confronter à
+  l'information avant de dessiner.
+- **Une idée par dessin.** Pas de légende, pas de phrase, pas de titre :
+  deux étiquettes au plus.
+- **Le dessin EST le fait, quand on peut compter** : 100 points pour 100 %,
+  12 paires de côtes, 8 planètes. C'est l'idée la plus forte du projet.
+- **Comparer à du connu** : une baleine contre un bus, le Groenland contre la
+  France, cinq litres de sang contre cinq bouteilles.
+- **Ne jamais inventer un fait** pour que le dessin marche. Un compte dont on
+  n'est pas sûr, on ne le dessine pas.
+
+### Comment il se révèle
+
+- Une toile de **360 × 240**, y vers le bas, tout en points. Le sujet reste
+  à peu près entre x 20–340 et y 15–225.
+- **Ce qui vient avant le premier `P.etape()` est le décor** : pâle, discret,
+  semé d'un coup. Un décor est une FORME (un sol, un bord de table, une
+  portée), jamais des points jetés partout.
+- **Chaque `P.etape(son)` ouvre un élément important**, avec son son :
+  `goutte` (un élément), `tic` (on compte vite), `souffle` (une masse
+  apparaît), `tonnerre`, `faux` (ce qui est faux). **La dernière étape sonne
+  `carillon`** : c'est la réponse, ou le chiffre clé.
+- **Quatre secondes et demie au plus** pour tout révéler, entre 150 et 9 000
+  points. Le hasard passe par `P.rng()`, **jamais `Math.random`** : le dessin
+  doit être le même sur tous les écrans.
+
+### Le style de Tony
+
+- **Un bord serré, un dedans clairsemé** : une forme se lit par son contour.
+  `aplat`, `forme` et `sphere` le font d'eux-mêmes. Un aplat uniforme fait
+  filtre bon marché.
+- **La taille des points fait l'ombre** : plus gros et plus serrés à l'ombre,
+  plus fins à la lumière, qui vient d'en haut à gauche.
+- **Deux ou trois couleurs par dessin**, par leur nom : `encre` par défaut,
+  `rose` pour la réponse, `bleu` l'eau et le froid, `jaune`/`orange` le
+  soleil, `vert` la nature, `rouge` le danger, `indigo`/`violet` la nuit,
+  `gris`/`pale` le décor et l'échelle.
+- **La forme qui dit CE QUE C'EST se dessine d'abord, nettement**, en encre ou
+  en couleur forte. Les détails comptés viennent par-dessus.
+
+### Comment il vit une fois posé (`VIES`)
+
+- **Chaque dessin bouge, d'un geste tiré de son sujet** : des pièces qui
+  tournent, une mâchoire qui claque, un cœur qui bat, une corde qui vibre
+  (immobile à ses deux bouts), une fleur qui se balance depuis sa tige, des
+  éléments comptés qui s'allument tour à tour. Faire flotter tout le dessin
+  ne dit rien.
+- **Les points d'un même élément bougent ensemble.** On les choisit par étape,
+  par couleur ou par élément, jamais par une ligne qui coupe un élément en
+  deux (le cacao déchiré du lot 06 de Tiel).
+- Petit et doux : quelques unités, périodique, sans jamais cacher la réponse.
+  Les fabriques prêtes sont dans `lib/dessins/pinceaux.ts` (`lueur`,
+  `respire`, `flotte`, `vague`, `balance`, `tourne`, `tour`, et `selon` pour
+  donner un geste différent à chaque partie).
+
+### Où il entre dans le jeu
+
+- Un lot de dessins est un fichier `lib/dessins/lots/lot-NN.ts`, inscrit dans
+  `LOTS` (`lib/dessins/catalogue.ts`). Les noms de dessin sont uniques dans
+  tout le catalogue.
+- `lib/dessins/dessins.test.ts` fait respecter les règles d'en haut à chaque
+  dessin : carillon final, cadre, durée, mouvement réel, élément qui ne se
+  disperse pas.
+- **Les questions DU CORPUS se relient à leur dessin par leur identifiant**,
+  dans `DESSIN_DE_LA_QUESTION` (`lib/dessins/par-question.ts`), comme les
+  questions de démo. Les cent des lots 01 à 04 se relient par leur énoncé,
+  parce qu'elles ont été écrites pour leur dessin et n'étaient pas encore dans
+  Hyphe. **Un lot de dessins pour le corpus n'existe pas encore** : le premier
+  devra porter des dessins sans `QUESTIONS`, et ajouter ses identifiants à
+  cette table. Ce petit changement de forme est à faire avec le premier lot.
+- **Regarder chaque dessin avant de le rendre.** Le vérificateur ne voit pas
+  l'allure : un dessin conforme peut être illisible (la main en colonnes du
+  lot 06). Tony juge.
+
+## Et ensuite
+
+- **Relire.** Un lot rendu n'est pas un lot juste : Tony et Pierre jugent le
+  ton, et vérifient les `aVerifier`.
+- **Écrire dans Hyphe.** Ce n'est pas encore outillé. La voie prévue est
+  celle des retouches de Debug › Corpus (`lib/debug/retouche.ts`) : chaque
+  retouche est journalisée dans `question_retouche`, donc réversible. Il
+  faudra un script qui passe un lot par ce chemin, lancé par Pierre.
+- **Dessiner.** Les questions marquées `"utile"`, en commençant par les
+  faciles, selon la section précédente.

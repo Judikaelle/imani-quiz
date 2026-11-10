@@ -144,6 +144,27 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.64.1",
+    date: "2026-11-10",
+    heure: "19:24",
+    pousseur: "Tony",
+    title: "Une astuce pour chaque question",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Deux cent cinquante astuces nouvelles**, pour les questions faciles qui n’en avaient pas&nbsp;: celles que la Battle Royale pose à ses premiers tours, donc celles que tout le monde voit. Une phrase chacune, cent caractères au plus, le temps qu’elle reste à l’écran. Elles sont dans `lib/corpus/astuces/lot-01.json`, à relire avant d’entrer dans la base de Hyphe.",
+      },
+      {
+        kind: "ajout",
+        text: "**Le corpus se travaille en lots, à deux**&nbsp;: `npm run corpus:importer` range un export CSV de Hyphe dans le projet, et `npm run astuces -- sortir 2` puis `verifier 2` sortent et contrôlent le lot n°&nbsp;2. L’ordre se calcule depuis l’export, le même pour chacun&nbsp;: «&nbsp;je prends le lot 2&nbsp;» suffit pour ne jamais traiter deux fois la même question. Le mode d’emploi, les règles d’une bonne astuce, celles des dessins et un prompt prêt à coller sont dans `lib/corpus/ASTUCES.md`.",
+      },
+      {
+        kind: "ajout",
+        text: "**Chaque question du lot dit si un dessin l’expliquerait**, et lequel&nbsp;: 46 des 250 premières, comme Canberra entre Sydney et Melbourne ou les cinq litres de sang en cinq bouteilles. Ce sera la liste des prochains dessins.",
+      },
+    ],
+  },
+  {
     version: "0.64.0",
     date: "2026-10-28",
     heure: "01:36",
