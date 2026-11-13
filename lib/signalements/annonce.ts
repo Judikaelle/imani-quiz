@@ -26,11 +26,21 @@ export type Lieu = "partie" | "recap";
 /**
  * Combien de temps l'annonce reste.
  *
- * Assez pour être lue sans qu'on la cherche — deux secondes et demie laissent
- * passer une phrase de douze mots — et assez peu pour ne pas accompagner la
- * question suivante, qui dure dix secondes.
+ * DEUX SECONDES ET DEMIE NE SUFFISAIENT PAS (Pierre, 13 novembre 2026). Le
+ * calcul « une phrase de douze mots se lit en deux secondes et demie » vaut
+ * pour qui regarde déjà la phrase ; ici, l'annonce paraît en haut de l'écran
+ * pendant qu'on lit une question au milieu. Il faut d'abord remarquer qu'il
+ * s'est passé quelque chose, et seulement ensuite lire.
+ *
+ * Six secondes quatre, soit ASTUCE_MS (lib/multi/trappe.ts) : c'est déjà le
+ * temps que le jeu accorde pour lire une phrase qu'on n'attendait pas, celle
+ * de l'astuce à la fin d'une trappe. Un repère éprouvé vaut mieux qu'un
+ * nombre choisi au jugé, et l'annonce est plus courte qu'une astuce.
+ *
+ * Toujours moins que les dix secondes d'une question : elle ne déborde donc
+ * pas sur la suivante, où elle se lirait comme la concernant.
  */
-export const DUREE_MS = 2500;
+export const DUREE_MS = 6_400;
 
 /**
  * Le texte de l'annonce.

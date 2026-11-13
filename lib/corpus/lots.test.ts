@@ -101,3 +101,62 @@ describe("verifierLot", () => {
     assert.match(d.join("\n"), /b : manquante/);
   });
 });
+
+describe("verifierLot, une astuce qu'on choisit de ne pas écrire", () => {
+  // Décision de Pierre, 13 novembre 2026 : plutôt aucune astuce qu'une astuce
+  // qui reformule la réponse. Le vérificateur l'interdisait.
+  const attendues = [q("a1", "facile", null)];
+
+  it("accepte une astuce vide quand la raison est écrite", () => {
+    const defauts = verifierLot(
+      [{ id: "a1", astuce: "", sansAstuce: "Une date sans prise : rien à accrocher.", dessin: "non" }],
+      attendues,
+    );
+    assert.deepEqual(defauts, []);
+  });
+
+  it("refuse une astuce vide sans raison — l'oubli et le choix se ressemblent", () => {
+    const defauts = verifierLot([{ id: "a1", astuce: "", dessin: "non" }], attendues);
+    assert.equal(defauts.length, 1);
+    assert.match(defauts[0], /sansAstuce/);
+  });
+
+  it("refuse d'avoir à la fois une astuce et la raison de ne pas en avoir", () => {
+    const defauts = verifierLot(
+      [{ id: "a1", astuce: "Une vraie astuce.", sansAstuce: "rien à accrocher", dessin: "non" }],
+      attendues,
+    );
+    assert.equal(defauts.length, 1);
+    assert.match(defauts[0], /ET une raison/);
+  });
+});
+
+describe("verifierLot, une information réécrite", () => {
+  const attendues = [q("i1", "facile", null)];
+  const bonne = { id: "i1", astuce: "Une astuce.", dessin: "non" } as const;
+
+  it("laisse passer celle qui dit ce qui n'allait pas", () => {
+    const defauts = verifierLot(
+      [{ ...bonne, information: "Le drapeau porte l'Union Jack et la Croix du Sud.", pourquoiInformation: "L'ancienne ne faisait que répéter la réponse." }],
+      attendues,
+    );
+    assert.deepEqual(defauts, []);
+  });
+
+  it("refuse une réécriture muette : on ne saurait pas quoi relire", () => {
+    const defauts = verifierLot([{ ...bonne, information: "Une autre explication." }], attendues);
+    assert.equal(defauts.length, 1);
+    assert.match(defauts[0], /ce qui n'allait pas/);
+  });
+
+  it("refuse une information que le formulaire de Debug refuserait", () => {
+    // 1200 caractères est la limite de lib/debug/retouche-regles.ts : au-delà,
+    // la retouche serait rejetée côté serveur, et on l'apprendrait à l'import.
+    const defauts = verifierLot(
+      [{ ...bonne, information: "x".repeat(1201), pourquoiInformation: "vide" }],
+      attendues,
+    );
+    assert.equal(defauts.length, 1);
+    assert.match(defauts[0], /1200 au plus/);
+  });
+});

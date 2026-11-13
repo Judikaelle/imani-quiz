@@ -47,17 +47,52 @@ export function lot(corpus: readonly QuestionDuCorpus[], numero: number, taille 
   return ordreDeTraitement(corpus).slice((numero - 1) * taille, numero * taille);
 }
 
+/**
+ * L'explication s'affiche avant l'astuce, à la révélation. Sa limite est celle
+ * du formulaire de Debug › Corpus (lib/debug/retouche-regles.ts) : au-delà,
+ * la retouche serait refusée côté serveur.
+ */
+export const LONGUEUR_MAX_INFORMATION = 1200;
+
 /** Ce qu'on rend pour une question d'un lot. */
 export interface AstuceRendue {
   id: string;
-  /** Une phrase, cent caractères au plus, qui accroche la réponse à quelque chose de mémorable. */
+  /**
+   * Une phrase, cent caractères au plus, qui accroche la réponse à quelque
+   * chose de mémorable — ou **vide**, et alors `sansAstuce` dit pourquoi.
+   *
+   * LE VIDE EST PERMIS DEPUIS LE 13 NOVEMBRE 2026, décidé par Pierre. La
+   * règle d'origine était « chaque question jouée doit avoir une astuce », et
+   * elle produisait, pour les questions qui n'ont aucun moyen mnémotechnique
+   * — une date sans prise, un nom propre quelconque —, des phrases qui
+   * reformulaient la réponse sans aider à la retenir. Une astuce inutile coûte
+   * 6,4 s de lecture à chaque joueur et occupe la place d'une vraie.
+   */
   astuce: string;
+  /** Pourquoi aucune astuce n'est pertinente — obligatoire si `astuce` est vide. */
+  sansAstuce?: string;
+  /**
+   * Une explication réécrite, quand celle du corpus est vide, fausse ou si
+   * faible qu'elle n'apprend rien (« C'est le drapeau Australie (Océanie). »).
+   * Absente si on n'y touche pas : on ne rejuge pas un texte qui fait son
+   * travail.
+   */
+  information?: string;
+  /** Ce qui n'allait pas dans l'ancienne — obligatoire avec `information`. */
+  pourquoiInformation?: string;
   /** Un dessin expliquerait-il la réponse ? */
   dessin: "utile" | "possible" | "non";
   /** Ce qu'il montrerait, en une phrase — obligatoire si le dessin est utile. */
   idee?: string;
   /** Un fait de l'astuce qu'on n'a pas pu vérifier sûrement. */
   aVerifier?: string;
+  /**
+   * Un doute que seule une personne tranche : une astuce qu'on n'est pas sûr
+   * de trouver utile, une explication dont on se demande si elle dit vrai.
+   * Pierre passe dessus — c'est la condition qu'il a posée pour que ce travail
+   * se fasse avec des agents.
+   */
+  pourPierre?: string;
 }
 
 /** Les défauts d'un lot rendu, une phrase chacun ; vide s'il est bon. */
@@ -72,8 +107,15 @@ export function verifierLot(rendues: readonly AstuceRendue[], attendues: readonl
     if (vues.has(r.id)) defauts.push(`${nom} : rendue deux fois.`);
     vues.add(r.id);
     const a = r.astuce?.trim() ?? "";
-    if (!a) defauts.push(`${nom} : astuce vide.`);
+    // Une astuce vide est permise, mais jamais en silence : sans raison
+    // écrite, on ne distingue pas « rien ne s'y prête » d'un oubli.
+    if (!a && !r.sansAstuce?.trim()) defauts.push(`${nom} : astuce vide sans raison (sansAstuce).`);
+    if (a && r.sansAstuce?.trim()) defauts.push(`${nom} : une astuce ET une raison de ne pas en avoir.`);
     if (a.length > LONGUEUR_MAX_ASTUCE) defauts.push(`${nom} : astuce de ${a.length} caractères, ${LONGUEUR_MAX_ASTUCE} au plus.`);
+    const info = r.information?.trim() ?? "";
+    if (info && !r.pourquoiInformation?.trim()) defauts.push(`${nom} : information réécrite sans dire ce qui n'allait pas.`);
+    if (info.length > LONGUEUR_MAX_INFORMATION)
+      defauts.push(`${nom} : information de ${info.length} caractères, ${LONGUEUR_MAX_INFORMATION} au plus.`);
     if (!["utile", "possible", "non"].includes(r.dessin)) defauts.push(`${nom} : dessin « ${r.dessin} » inconnu.`);
     if (r.dessin === "utile" && !r.idee?.trim()) defauts.push(`${nom} : dessin utile sans idée.`);
     if (q && q.mnemonic && a === q.mnemonic.trim()) defauts.push(`${nom} : astuce inchangée alors qu'elle était trop longue.`);
