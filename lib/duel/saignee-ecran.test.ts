@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { couchesDeSaignee, estSaignee, SAIGNEE_PAR_DEFAUT, SAIGNEES } from "@/lib/animations";
 import { saigneePour } from "@/lib/duel/scoring";
-import { etatDeSaignee, GRACE_MS, montantDuTic, perteSurLeScore } from "./saignee-ecran";
+import { etatDeSaignee, GRACE_MS, montantDuTic, perteSurLeScore, saigneeVue } from "./saignee-ecran";
 
 describe("ce que la saignée montre", () => {
   it("suit le barème des maquettes : −1 à 3 s, −3 à 9 s, −9 à 18 s, −45 à 45 s", () => {
@@ -87,5 +87,48 @@ describe("les pièces qui s'envolent du score, à l'Entraînement", () => {
 
   it("ne fait rien hors de la saignée", () => {
     assert.deepEqual(perteSurLeScore(58, null), { perte: 0, pieces: 0 });
+  });
+});
+
+
+describe("saigneeVue", () => {
+  it("ne montre jamais plus que ce qu'il y a à perdre", () => {
+    // Le cas signalé : deuxième question, score à zéro, et le badge qui
+    // annonçait « −30 » pendant que le compteur affichait « 0 pts ».
+    const vue = saigneeVue(etatDeSaignee(36_000), 0);
+    assert.equal(vue?.cumul, 0);
+    assert.equal(vue?.prochain, 0);
+  });
+
+  it("plafonne au score, et dit qu'il ne reste plus rien à prendre", () => {
+    const brut = etatDeSaignee(36_000);
+    assert.ok(brut.cumul > 4, "le cas n'a d'intérêt que si la saignée brute dépasse le score");
+    const vue = saigneeVue(brut, 4);
+    assert.equal(vue?.cumul, 4);
+    assert.equal(vue?.prochain, 0);
+  });
+
+  it("ne touche à rien quand le score couvre la saignée", () => {
+    const brut = etatDeSaignee(12_000);
+    assert.deepEqual(saigneeVue(brut, 500), brut);
+  });
+
+  it("borne le prochain tic à ce qui reste, et pas au-delà", () => {
+    const brut = etatDeSaignee(12_000);
+    const vue = saigneeVue(brut, brut.cumul + 1);
+    assert.equal(vue?.cumul, brut.cumul);
+    assert.equal(vue?.prochain, 1, "il reste un point : le prochain tic ne peut pas en prendre plus");
+  });
+
+  it("garde le null de la question fermée, qui ne veut pas dire zéro", () => {
+    // « prochain: null » fait écrire « question fermée » au badge ; zéro veut
+    // dire « plus rien à perdre ». Les deux ne se confondent pas.
+    const ferme = etatDeSaignee(GRACE_MS);
+    assert.equal(ferme.prochain, null);
+    assert.equal(saigneeVue(ferme, 0)?.prochain, null);
+  });
+
+  it("laisse passer l'absence d'état", () => {
+    assert.equal(saigneeVue(null, 58), null);
   });
 });

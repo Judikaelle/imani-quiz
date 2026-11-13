@@ -17,8 +17,7 @@ import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { BoutonSignaler } from "@/components/signalement/bouton-signaler";
 import { propositionRecevable } from "@/lib/duel/chrono";
 import { chiffreDuDecompte, depuisDebutDeLecture, lectureDe, phaseDeQuestion } from "@/lib/duel/lecture";
-import { saigneePour } from "@/lib/duel/scoring";
-import { etatDeSaignee } from "@/lib/duel/saignee-ecran";
+import { etatDeSaignee, perteSurLeScore, saigneeVue } from "@/lib/duel/saignee-ecran";
 import { couchesDeSaignee, SAIGNEE_PAR_DEFAUT } from "@/lib/animations";
 import { BadgeDeSaignee, SangDeLaBarre, ScoreQuiSaigne, VignetteDeSaignee } from "@/components/quiz/saignee";
 import { setPartieEnCours } from "@/lib/nav/partie";
@@ -142,14 +141,30 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
    * la grâce, et la question se corrige ensuite d'elle-même.
    */
   const horsGrace = servi !== null && !propositionRecevable(ecoule, limitMs);
-  const saignee = tempsEcoule && !corrige ? saigneePour(ecoule - limitMs) : 0;
   /*
    * LA SAIGNÉE, MONTRÉE QUI COULE — et ici le score est à l'écran : par
    * défaut, les points s'en envolent pièce par pièce (lib/animations.ts).
    */
   const choixDeSaignee = useReglage(readSaignee, SAIGNEE_PAR_DEFAUT);
   const couches = couchesDeSaignee(choixDeSaignee, true);
-  const saigneeVisible = tempsEcoule && !corrige && !horsGrace ? etatDeSaignee(ecoule - limitMs) : null;
+  /*
+   * TOUT CE QUI S'AFFICHE PASSE PAR saigneeVue. `etatDeSaignee` ne connaît que
+   * le temps, donc son cumul est la saignée brute ; le compteur de points
+   * plafonnait déjà, le badge et la phrase non. À zéro point, le même écran
+   * montrait « 0 pts » et « −30 ». Signalé par Pierre le 13 novembre 2026.
+   */
+  const saigneeVisible = saigneeVue(
+    tempsEcoule && !corrige && !horsGrace ? etatDeSaignee(ecoule - limitMs) : null,
+    etat.points,
+  );
+  /*
+   * CE QU'ON ANNONCE EST CE QU'ON PRENDRA. La phrase chiffrait `saigneePour`
+   * brut, sans le plafond du score : à la deuxième question, score à zéro,
+   * elle disait « −30 pts » — un nombre que la correction n'aurait jamais
+   * retenu. Le compteur, lui, passait déjà par perteSurLeScore ; les deux
+   * disaient donc des choses différentes sur le même écran.
+   */
+  const saignee = perteSurLeScore(etat.points, saigneeVisible).perte;
   const verrouille = corrige !== null || horsGrace || phase !== "reponse";
 
   // La grâce écoulée, le serveur rend le corrigé de lui-même : on va le

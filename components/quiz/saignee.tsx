@@ -48,7 +48,9 @@ export function BadgeDeSaignee({ etat }: { etat: EtatDeSaignee }) {
       <span className="grid gap-0.5 text-right leading-tight">
         <span className="text-[0.6rem] font-black uppercase tracking-widest text-muted-foreground">Question ouverte</span>
         <span className="whitespace-nowrap text-xs font-black tabular-nums" style={{ color: "var(--candy-lose-texte)" }}>
-          {etat.prochain === null ? "question fermée" : `prochain : −${etat.prochain}`}
+          {/* Zéro ne veut pas dire « fermée » : la question reste ouverte, mais
+              il n'y a plus rien à prendre (saigneeVue). */}
+          {etat.prochain === null ? "question fermée" : etat.prochain === 0 ? "plus rien à perdre" : `prochain : −${etat.prochain}`}
         </span>
       </span>
       <span key={etat.tics} className={`saignee-badge__rond ${etat.tics > 0 ? "saignee-badge__rond--tic" : ""}`}>
@@ -118,7 +120,10 @@ export function SangDeLaBarre({ etat }: { etat: EtatDeSaignee }) {
   return (
     <>
       <span aria-hidden="true" className="saignee-sang" style={{ width: `calc(${(etat.progres * 100).toFixed(2)}% - 6px)` }} />
-      {etat.tics > 0 && !etat.fermee && (
+      {/* `etat.cumul > 0` : rien ne tombe quand rien n'est pris. L'état arrive
+          plafonné par le score (saigneeVue), et la goutte annonçait sinon un
+          montant que le barème n'aurait pas prélevé. */}
+      {etat.tics > 0 && !etat.fermee && etat.cumul > 0 && (
         <span
           key={etat.tics}
           aria-hidden="true"
@@ -126,7 +131,7 @@ export function SangDeLaBarre({ etat }: { etat: EtatDeSaignee }) {
           style={{ right: `calc(${(etat.progres * 100).toFixed(2)}% - 12px)` }}
         >
           <i />
-          <b>−{montantDuTic(etat.tics)}</b>
+          <b>−{Math.min(montantDuTic(etat.tics), etat.cumul)}</b>
         </span>
       )}
     </>

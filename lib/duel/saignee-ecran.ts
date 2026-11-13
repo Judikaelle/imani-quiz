@@ -67,3 +67,26 @@ export function perteSurLeScore(points: number, etat: EtatDeSaignee | null): { p
   const montant = etat.tics > 0 ? montantDuTic(etat.tics) : 0;
   return { perte: perdu(etat.cumul), pieces: perdu(etat.cumul) - perdu(etat.cumul - montant) };
 }
+
+
+/**
+ * L'état de saignée tel qu'on a le droit de le MONTRER à un score donné.
+ *
+ * `etatDeSaignee` dit ce que le temps a fait courir ; il ne sait rien du
+ * score, donc son `cumul` est la saignée brute. Le compteur de points passait
+ * par `perteSurLeScore` et disait vrai, mais le badge affichait ce cumul brut
+ * — et la phrase aussi. Sur le même écran, à zéro point, le compteur disait
+ * « 0 pts » pendant que le badge annonçait « −30 ». Signalé par Pierre le
+ * 13 novembre 2026, à la deuxième question d'une séance.
+ *
+ * Tout ce qui s'affiche passe donc par ici d'abord. `prochain` tombe à zéro
+ * quand il ne reste rien à prendre : annoncer le prochain prélèvement n'a de
+ * sens que s'il aura lieu.
+ */
+export function saigneeVue(etat: EtatDeSaignee | null, points: number): EtatDeSaignee | null {
+  if (!etat) return null;
+  const aPerdre = Math.max(0, points);
+  const cumul = Math.min(etat.cumul, aPerdre);
+  const restant = aPerdre - cumul;
+  return { ...etat, cumul, prochain: etat.prochain === null ? null : Math.min(etat.prochain, restant) };
+}
