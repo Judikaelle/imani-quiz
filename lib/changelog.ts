@@ -144,6 +144,27 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.80.0",
+    date: "2026-11-13",
+    heure: "15:40",
+    pousseur: "Pierre",
+    title: "Deux cent cinquante astuces de plus, et le droit de n’en pas écrire",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Le lot 2 est fait&nbsp;: 250 questions faciles de plus ont leur astuce** — 236 écrites, et 39 explications refaites là où elles ne faisaient que répéter la réponse. Le travail a été mené par vingt agents&nbsp;: dix écrivent vingt-cinq questions chacun, et chaque tranche passe aussitôt à une relecture adverse qui ne valide pas, qui traque.",
+      },
+      {
+        kind: "changement",
+        text: "**Une question peut désormais n’avoir aucune astuce.** La règle était «&nbsp;chaque question doit en avoir une&nbsp;», et elle produisait, pour celles qui n’ont aucune prise — un nom propre sans crochet, une définition qui est sa propre réponse, un calcul — des phrases qui redisaient la réponse. Une astuce inutile coûte 6,4&nbsp;s à chaque joueur et occupe la place d’une vraie. Quatorze des 250 sont restées vides, chacune avec sa raison écrite.",
+      },
+      {
+        kind: "changement",
+        text: "**Ce dont on doute se signale au lieu de se trancher**&nbsp;: 26 réserves de pertinence et 46 faits à vérifier attendent une relecture humaine avant que quoi que ce soit n’entre dans la base de Hyphe. Rien n’y est écrit pour l’instant.",
+      },
+    ],
+  },
+  {
     version: "0.79.5",
     date: "2026-11-13",
     heure: "15:38",
