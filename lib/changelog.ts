@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.79.4",
+    date: "2026-11-13",
+    heure: "15:23",
+    pousseur: "Pierre",
+    title: "L’annonce du signalement reste plus longtemps",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**L’annonce «&nbsp;Question signalée&nbsp;» tient maintenant 6,4&nbsp;s au lieu de 2,5.** Deux secondes et demie suffisent à lire une phrase qu’on regarde déjà&nbsp;; celle-ci paraît en haut de l’écran pendant qu’on lit une question au milieu, et il faut d’abord remarquer qu’il s’est passé quelque chose. C’est le temps que le jeu donne déjà pour lire l’astuce à la fin d’une trappe, et toujours moins que les dix secondes d’une question&nbsp;: elle ne déborde pas sur la suivante.",
+      },
+    ],
+  },
+  {
     version: "0.79.3",
     date: "2026-11-13",
     heure: "15:17",
