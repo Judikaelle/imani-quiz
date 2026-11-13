@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { ASTUCE_MS } from "@/lib/multi/trappe";
 import { annonceDe, DUREE_MS } from "@/lib/signalements/annonce";
 
 describe("l'annonce d'un signalement", () => {
@@ -39,6 +40,13 @@ describe("l'annonce d'un signalement", () => {
     // Une question dure dix secondes : une annonce qui déborde accompagne la
     // suivante et se lit comme si elle la concernait.
     assert.ok(DUREE_MS < 10_000);
-    assert.ok(DUREE_MS >= 2000);
+  });
+
+  it("laisse le temps de remarquer avant de lire", () => {
+    // Deux secondes et demie ont été jugées trop courtes à l'usage : l'annonce
+    // paraît en haut pendant qu'on lit une question au milieu de l'écran.
+    // Le repère est ASTUCE_MS, le temps que le jeu donne déjà pour lire une
+    // phrase qu'on n'attendait pas.
+    assert.equal(DUREE_MS, ASTUCE_MS);
   });
 });
