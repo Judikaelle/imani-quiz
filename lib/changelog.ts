@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.79.5",
+    date: "2026-11-13",
+    heure: "15:38",
+    pousseur: "Pierre",
+    title: "La saignée n’annonce plus des pertes impossibles",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**L’Éntraînement affichait des pertes qu’il n’aurait jamais prises.** À la deuxième question, score à zéro, le badge annonçait «&nbsp;−30&nbsp;» et la phrase «&nbsp;chaque seconde coûte&nbsp;− 30 pts&nbsp;» pendant que le compteur affichait «&nbsp;0 pts&nbsp;» — trois nombres, sur le même écran, dont un seul était vrai. La saignée ne prélève que ce qui existe&nbsp;: tout ce qui s’affiche passe maintenant par le même plafond, badge, phrase, goutte de la barre et lecteur d’écran compris.",
+      },
+      {
+        kind: "changement",
+        text: "**Le badge dit «&nbsp;plus rien à perdre&nbsp;»** quand le score est épuisé, au lieu d’annoncer un prochain prélèvement qui n’aura pas lieu. La question reste ouverte&nbsp;: une bonne réponse en retard rapporte toujours ses points.",
+      },
+    ],
+  },
+  {
     version: "0.79.4",
     date: "2026-11-13",
     heure: "15:23",
