@@ -3,8 +3,14 @@
 *Commencé le 10 novembre 2026 par Tony. Le lot 1 est fait : 250 questions,
 dans `astuces/lot-01.json`.*
 
-Chaque question jouée doit avoir une **astuce** : une phrase qui accroche la
-réponse à quelque chose dont on se souvient. Elle s'affiche **6,4 s** à la fin
+Chaque question jouée **peut** avoir une **astuce** : une phrase qui accroche
+la réponse à quelque chose dont on se souvient. « Doit » était la règle du lot
+1 ; Pierre l'a changée le 13 novembre 2026, et c'est le lot 2 qui l'a montrée
+nécessaire — **quand rien ne s'y prête, on n'en écrit pas**. Une astuce qui
+reformule la réponse coûte 6,4 s de lecture à chaque joueur et n'apprend rien ;
+elle est pire que pas d'astuce, parce qu'elle occupe la place et rassure. Sur
+le lot 2, 14 questions sur 250 sont restées sans astuce : des noms propres
+sans crochet, des définitions qui sont leur propre réponse, un calcul. Elle s'affiche **6,4 s** à la fin
 de la trappe (`ASTUCE_MS`, `lib/multi/trappe.ts`), donc **cent caractères au
 plus**. En novembre 2026, sur les 3 218 questions jouées, 1 575 n'en avaient
 pas et 449 en avaient une trop longue.
@@ -27,7 +33,8 @@ personnes sur le même numéro, c'est deux fois le même travail.
 | Lot | Qui | État |
 |---|---|---|
 | 1 | Tony | fait, à relire |
-| 2 | Pierre ? | — |
+| 2 | Pierre, avec des agents | fait, 26 réserves et 46 faits à relire |
+| 3 | — | — |
 
 **Tout le monde doit partir du MÊME export**, sinon les lots ne se découpent
 pas pareil. Celui d'aujourd'hui : `questions-2026-11-10.csv`. Si l'un refait
@@ -48,7 +55,9 @@ le dépôt. Seul le rendu, `lib/corpus/astuces/lot-NN.json`, est commité.
 Ce qu'on rend, pour chaque question du lot :
 
 ```json
-{ "id": "…", "astuce": "…", "dessin": "utile", "idee": "…", "aVerifier": "…" }
+{ "id": "…", "astuce": "…", "sansAstuce": "…", "information": "…",
+  "pourquoiInformation": "…", "dessin": "utile", "idee": "…",
+  "aVerifier": "…", "pourPierre": "…" }
 ```
 
 - `dessin` : `"utile"` si un dessin **explique** la réponse (une carte, une
@@ -58,6 +67,20 @@ Ce qu'on rend, pour chaque question du lot :
 - `idee` : obligatoire si le dessin est utile. Ce qu'il montrerait, en une
   phrase, avec ce qui bouge.
 - `aVerifier` : facultatif. Un fait de l'astuce dont on n'est pas sûr.
+- `sansAstuce` : **obligatoire si `astuce` est vide**, et interdit sinon. La
+  raison pour laquelle rien ne s'y prête. Sans elle, on ne distingue pas un
+  choix d'un oubli.
+- `information` : facultatif. L'explication réécrite, quand celle du corpus
+  est vide, fausse, ou si faible qu'elle ne fait que répéter la réponse
+  (« C'est le drapeau Australie (Océanie). »). On ne rejuge pas un texte qui
+  fait son travail : sans ce champ, l'ancienne reste. 1200 caractères au plus,
+  la limite du formulaire de Debug › Corpus.
+- `pourquoiInformation` : **obligatoire avec `information`**. Ce qui n'allait
+  pas dans l'ancienne — sans quoi la relecture ne sait pas quoi regarder.
+- `pourPierre` : facultatif. Un doute que seule une personne tranche : une
+  astuce qu'on n'est pas sûr de trouver utile, une information dont on se
+  demande si elle dit vrai. C'est la condition posée par Pierre pour que ce
+  travail se fasse avec des agents — dans le doute, on ne tranche pas seul.
 
 ## Ce qui fait une bonne astuce
 
