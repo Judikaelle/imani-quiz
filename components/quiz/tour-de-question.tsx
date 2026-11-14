@@ -6,6 +6,8 @@ import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { BoutonSignaler } from "@/components/signalement/bouton-signaler";
 import { TimeAnnouncer } from "@/components/quiz/time-announcer";
 import { texteDuChrono } from "@/lib/a11y/announce";
+import { annonceDeQuestion } from "@/lib/a11y/annonces-de-question";
+import { AnnonceVivante } from "@/components/quiz/annonce-vivante";
 import type { PlayableQuestion } from "@/lib/duel/etat";
 import { caracteresTapes, chiffreDuDecompte, depuisDebutDeLecture, lectureDe } from "@/lib/duel/lecture";
 import { etatDuTour } from "@/lib/duel/tour";
@@ -363,6 +365,21 @@ export function TourDeQuestion({
         </div>
       )}
       {!engage && phase === "reponse" && <TimeAnnouncer secondsLeft={secondesRestantes} saignee={!sansCertitude} />}
+      {/* La question et ses propositions, à l'oreille : rien ne les annonçait,
+          et le chrono partait sans un mot (voir lib/a11y/annonces-de-question.ts). */}
+      <AnnonceVivante
+        texte={
+          question
+            ? annonceDeQuestion({
+                phase,
+                numero: currentIndex + 1,
+                total: totalQuestions,
+                enonce: question.question,
+                propositions: mode === "libre" ? null : shuffledChoices,
+              })
+            : ""
+        }
+      />
       {chronoDebug?.({
         reponseMs: mine?.atMs ?? null,
         certitudeMs: stake && stake.questionId === question?.id ? stake.atMs : null,

@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.80.3",
+    date: "2026-11-14",
+    heure: "19:23",
+    pousseur: "Pierre",
+    title: "La question et son verdict se disent à l’oreille",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Rien n’annonçait l’arrivée d’une question.** Le chrono partait sans un mot&nbsp;: l’énoncé n’existait qu’en copie cachée qu’il fallait aller chercher, temps lancé. Le lecteur d’écran dit maintenant «&nbsp;Question 2 sur 5&nbsp;» et l’énoncé dès la lecture, puis «&nbsp;Le chrono part&nbsp;» et les propositions, dans l’ordre de l’écran. En Entraînement, en Multijoueur et en Battle Royale.",
+      },
+      {
+        kind: "correctif",
+        text: "**En Entraînement, le verdict paraissait sans être dit**, et la tuile de certitude qui avait le focus disparaissait avec lui&nbsp;: on validait, et l’on n’entendait plus rien. Le mode fait pour apprendre taisait ce qu’on venait apprendre. Il dit maintenant «&nbsp;Raté, plus 7 points. La bonne réponse&nbsp;: Everest.&nbsp;», et le focus va sur «&nbsp;Question suivante&nbsp;» — là où la manette arrivait déjà. Une touche Entrée tenue ne passe plus le verdict avant qu’on l’ait entendu.",
+      },
+    ],
+  },
+  {
     version: "0.80.2",
     date: "2026-11-14",
     heure: "19:01",
