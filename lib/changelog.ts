@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.80.6",
+    date: "2026-11-14",
+    heure: "20:51",
+    pousseur: "Pierre",
+    title: "Quitter la partie ne se fait plus par erreur",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**«&nbsp;Quitter la partie&nbsp;?&nbsp;» perdait son focus quand on l’ouvrait depuis la pause.** La pause se refermait dans le même geste et rendait le focus à la proposition d’avant, cachée sous le voile&nbsp;: au clavier, une Entrée y répondait à une question qu’on ne voyait plus. À la manette, le curseur rentrait dans la fenêtre par son premier bouton — «&nbsp;Quitter&nbsp;» — et le A qui devait être absorbé abandonnait la partie, en fermant le salon pour un hôte. Le focus reste maintenant sur «&nbsp;Continuer à jouer&nbsp;», au clavier comme à la manette.",
+      },
+      {
+        kind: "changement",
+        text: "**Toute fenêtre qui demande confirmation doit désormais faire entrer la manette par le choix sûr**, et un test le vérifie. L’atelier des figures le faisait déjà&nbsp;; la confirmation de départ l’avait oublié.",
+      },
+    ],
+  },
+  {
     version: "0.80.5",
     date: "2026-11-14",
     heure: "20:13",

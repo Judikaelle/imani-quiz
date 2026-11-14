@@ -19,6 +19,22 @@ import { type RefObject, useEffect, useRef } from "react";
 const FOCALISABLES =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+/**
+ * Rend-on le focus à l'élément d'où l'on venait, en refermant la fenêtre ?
+ *
+ * Non s'il a disparu. Et NON SI UNE AUTRE FENÊTRE MODALE VIENT DE S'OUVRIR :
+ * elle a posé son propre focus, et le lui reprendre le renvoie derrière son
+ * voile. C'est ce que faisait la pause en ouvrant « Quitter la partie ? » :
+ * elle se refermait dans le même geste, rendait le focus à la proposition
+ * d'avant, et une Entrée y répondait à une question cachée sous la
+ * confirmation. À la manette, le curseur sorti de la fenêtre y rentrait par
+ * son premier bouton — « Quitter ». Relevé par l'audit d'accessibilité du
+ * 14 novembre 2026, et reproduit le même jour.
+ */
+export function rendreLeFocus(avant: { isConnected: boolean } | null, autreFenetreOuverte: boolean): boolean {
+  return !!avant?.isConnected && !autreFenetreOuverte;
+}
+
 export function usePiegeAFocus(boite: RefObject<HTMLElement | null>, actif: boolean): void {
   /**
    * D'où l'on venait, retenu pendant que la fenêtre est fermée.
@@ -52,6 +68,9 @@ export function usePiegeAFocus(boite: RefObject<HTMLElement | null>, actif: bool
 
   useEffect(() => {
     if (!actif) return;
+    // La boîte telle qu'elle est à l'ouverture : au nettoyage, la référence
+    // a pu changer, et il faut savoir quelle fenêtre on referme.
+    const ici = boite.current;
 
     const auClavier = (e: KeyboardEvent) => {
       if (e.key !== "Tab") return;
@@ -76,7 +95,8 @@ export function usePiegeAFocus(boite: RefObject<HTMLElement | null>, actif: bool
       // `isConnected` : l'élément d'où l'on venait peut avoir disparu avec
       // l'écran, et rendre le focus à un nœud détaché ne fait rien de bon.
       const avant = precedent.current;
-      if (avant?.isConnected) avant.focus();
+      const autre = Array.from(document.querySelectorAll('[aria-modal="true"]')).some((m) => m !== ici && !ici?.contains(m));
+      if (rendreLeFocus(avant, autre)) avant!.focus();
     };
   }, [boite, actif]);
 }
