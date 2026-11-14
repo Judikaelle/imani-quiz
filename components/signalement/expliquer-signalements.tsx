@@ -134,7 +134,7 @@ export function ExpliquerSignalements({ partieId }: { partieId: string }) {
               type="button"
               onClick={envoyer}
               disabled={etat === "envoi"}
-              className="candy-btn px-6 py-2.5 text-sm text-white disabled:opacity-60"
+              className="candy-btn px-6 py-2.5 text-sm text-[var(--candy-ink)] disabled:opacity-60"
               style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" }}
             >
               {etat === "envoi" ? "Envoi…" : "Envoyer"}
@@ -146,7 +146,7 @@ export function ExpliquerSignalements({ partieId }: { partieId: string }) {
             >
               Plus tard
             </button>
-            <p role="status" className="text-xs font-bold" style={{ color: "var(--candy-win)" }}>
+            <p role="status" className="text-xs font-bold" style={{ color: "var(--candy-win-texte)" }}>
               {etat === "envoye" ? "Merci ! C'est transmis à l'équipe." : ""}
             </p>
           </div>

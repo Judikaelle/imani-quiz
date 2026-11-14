@@ -79,7 +79,7 @@ export function TableauDeLaPartie({
                                   : { juste: false, ms: null },
                             )
                           }
-                          className="candy-btn px-3 py-1 text-xs text-white"
+                          className="candy-btn px-3 py-1 text-xs text-[var(--candy-ink)]"
                           style={{
                             background:
                               j.ms === null ? "var(--muted-foreground)" : j.juste ? "var(--candy-win)" : "var(--candy-lose)",

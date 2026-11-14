@@ -39,9 +39,12 @@ describe("le texte posé sur la carte", () => {
     assert.deepEqual(fautifs, []);
   });
 
-  it("reconnaît la forme fautive, et laisse passer un blanc sur une couleur vive", () => {
+  it("reconnaît la forme fautive, et ne s'occupe que de la carte", () => {
     // Sans ce contre-exemple, le test du dessus passerait aussi avec un motif
-    // qui ne trouve rien.
+    // qui ne trouve rien. Le second dit seulement que ce détecteur-ci ne
+    // regarde pas les aplats vifs — PAS que le blanc y est permis : il y fait
+    // 2,09:1, et lib/a11y/blanc-sur-vif.test.ts l'interdit. L'audit du
+    // 14 novembre 2026 avait lu ce contre-exemple comme une autorisation.
     assert.equal(
       blancSurCarte(`<span className="px-3 text-white" style={{ background: "color-mix(in srgb, var(--card) 80%, transparent)" }}>`)
         .length,

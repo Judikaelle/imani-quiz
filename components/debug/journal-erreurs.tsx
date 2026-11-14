@@ -49,7 +49,7 @@ export function JournalErreurs({ erreurs, total }: { erreurs: ErreurJournalisee[
             <details>
               <summary className="cursor-pointer list-none">
                 <span className="flex flex-wrap items-baseline gap-x-2">
-                  <span className="font-black" style={{ color: "var(--candy-lose)" }}>
+                  <span className="font-black" style={{ color: "var(--candy-lose-texte)" }}>
                     {e.ou}
                   </span>
                   <span className="min-w-0 flex-1 truncate">{e.message}</span>

@@ -82,10 +82,10 @@ function PageDeLaCertitude() {
       <div className="candy-card px-5 py-1">
         <div className="grid grid-cols-[1fr_4.5rem_4.5rem] items-end gap-3 pb-2 pt-3">
           <span />
-          <span className="text-center text-[0.6rem] font-black uppercase tracking-widest" style={{ color: "var(--candy-win)" }}>
+          <span className="text-center text-[0.6rem] font-black uppercase tracking-widest" style={{ color: "var(--candy-win-texte)" }}>
             Si juste
           </span>
-          <span className="text-center text-[0.6rem] font-black uppercase tracking-widest" style={{ color: "var(--candy-lose)" }}>
+          <span className="text-center text-[0.6rem] font-black uppercase tracking-widest" style={{ color: "var(--candy-lose-texte)" }}>
             Si faux
           </span>
         </div>
@@ -146,7 +146,7 @@ function PageDuTemps() {
         </p>
       </div>
       <p className="mt-5 text-sm leading-relaxed">
-        <strong style={{ color: "var(--candy-lose)" }}>Ne pas répondre du tout ne rapporte rien</strong> — pas même la
+        <strong style={{ color: "var(--candy-lose-texte)" }}>Ne pas répondre du tout ne rapporte rien</strong> — pas même la
         base de {DUEL_POINTS_BASE} — et le temps continue de prendre sur ce que tu as. Répondre faux vaut toujours
         mieux que se taire.
       </p>
@@ -255,7 +255,7 @@ export function TutoDesPoints() {
                     // sur le bouton qui l'avait ouverte, derrière le voile.
                     autoFocus
                     onClick={() => (page === PAGES.length - 1 ? setOuvert(false) : setPage(page + 1))}
-                    className="candy-btn px-5 py-2 text-xs text-white"
+                    className="candy-btn px-5 py-2 text-xs text-[var(--candy-ink)]"
                     style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
                   >
                     {page === PAGES.length - 1 ? "J'ai compris" : "Suivant ›"}

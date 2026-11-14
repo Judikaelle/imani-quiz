@@ -362,7 +362,7 @@ export function AtelierDeFigure({
             <p
               role="status"
               className="min-h-[1.4em] text-sm font-bold"
-              style={{ color: message?.erreur ? "var(--candy-lose)" : "var(--candy-win)" }}
+              style={{ color: message?.erreur ? "var(--candy-lose-texte)" : "var(--candy-win-texte)" }}
             >
               {message?.texte}
             </p>

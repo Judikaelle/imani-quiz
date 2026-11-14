@@ -57,7 +57,7 @@ export function GamepadNavigator() {
           className="ui-arrivee candy-panel pointer-events-none fixed top-20 right-4 z-50 flex items-center gap-2 px-4 py-2.5 text-sm font-bold"
           style={
             toast === "connected"
-              ? { borderColor: "var(--candy-win)", color: "var(--candy-win)" }
+              ? { borderColor: "var(--candy-win)", color: "var(--candy-win-texte)" }
               : { color: "var(--muted-foreground)" }
           }
         >
@@ -79,7 +79,7 @@ export function GamepadNavigator() {
             style={{ background: "color-mix(in srgb, var(--card) 80%, transparent)", borderColor: "var(--border)" }}
           >
             <span
-              className="flex size-5 items-center justify-center rounded-full border-2 border-black/20 text-[0.65rem] font-black text-white"
+              className="flex size-5 items-center justify-center rounded-full border-2 border-black/20 text-[0.65rem] font-black text-[var(--candy-ink)]"
               style={{ background: "var(--candy-win)" }}
               aria-hidden="true"
             >
@@ -92,7 +92,7 @@ export function GamepadNavigator() {
             style={{ background: "color-mix(in srgb, var(--card) 80%, transparent)", borderColor: "var(--border)" }}
           >
             <span
-              className="flex size-5 items-center justify-center rounded-full border-2 border-black/20 text-[0.65rem] font-black text-white"
+              className="flex size-5 items-center justify-center rounded-full border-2 border-black/20 text-[0.65rem] font-black text-[var(--candy-ink)]"
               style={{ background: "var(--candy-lose)" }}
               aria-hidden="true"
             >

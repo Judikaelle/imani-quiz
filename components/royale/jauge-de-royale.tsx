@@ -18,7 +18,7 @@ export function JaugeDeRoyale({ enLice, mesVies, texte }: { enLice: number; mesV
       <span
         aria-label={`Il te reste ${mesVies} vie${mesVies > 1 ? "s" : ""}`}
         data-mes-vies={mesVies}
-        style={{ color: mesVies > 0 ? "var(--candy-lose)" : "var(--muted-foreground)" }}
+        style={{ color: mesVies > 0 ? "var(--candy-lose-texte)" : "var(--muted-foreground)" }}
       >
         {mesVies > 0 ? "♥".repeat(mesVies) : "spectacle"}
       </span>

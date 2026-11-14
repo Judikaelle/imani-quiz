@@ -98,7 +98,7 @@ export function ReseauPanel() {
       </p>
 
       {actif && (
-        <p className="duel-pulse text-sm font-black" style={{ color: "var(--candy-lose)" }}>
+        <p className="duel-pulse text-sm font-black" style={{ color: "var(--candy-lose-texte)" }}>
           ⚠ Réseau brouillé. Ouvre une partie depuis cet onglet pour l&apos;observer.
         </p>
       )}

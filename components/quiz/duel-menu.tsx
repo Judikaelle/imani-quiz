@@ -102,7 +102,7 @@ export function CodeCard({ code }: { code: string }) {
             onClick={copy}
             aria-label={copied ? "Lien copié" : "Copier le lien d'invitation"}
             className={iconBtn}
-            style={copied ? { borderColor: "var(--candy-win)", color: "var(--candy-win)" } : undefined}
+            style={copied ? { borderColor: "var(--candy-win)", color: "var(--candy-win-texte)" } : undefined}
           >
             {copied ? <IconCheck /> : <IconCopy />}
           </button>

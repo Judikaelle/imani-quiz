@@ -132,7 +132,7 @@ function Bulle({
             if (await copierLeLienDInvitation(code)) setCopie(true);
           }}
           className={bouton}
-          style={copie ? { borderColor: "var(--candy-win)", color: "var(--candy-win)" } : undefined}
+          style={copie ? { borderColor: "var(--candy-win)", color: "var(--candy-win-texte)" } : undefined}
         >
           <span aria-hidden="true">{copie ? "✓" : "🔗"}</span>
           <span aria-live="polite">{copie ? "Lien d'invitation copié !" : "Copier le code"}</span>
