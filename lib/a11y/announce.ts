@@ -9,14 +9,53 @@
 export const SEUILS = [10, 5] as const;
 
 /**
+ * La fin du chrono, quand la question reste ouverte.
+ *
+ * « TEMPS ÉCOULÉ. » DISAIT LE CONTRAIRE DE CE QUI SE PASSAIT. En Entraînement
+ * et en Multijoueur, la question ne se ferme pas à zéro : elle reste ouverte
+ * pendant la grâce, et la saignée prélève des points toutes les trois
+ * secondes. La barre le montre, le badge aussi — mais à l'oreille, on
+ * entendait « Temps écoulé. » puis plus rien, et l'on croyait avoir fini.
+ * Relevé indépendamment par trois dimensions de l'audit d'accessibilité du
+ * 14 novembre 2026 : le temps, les lecteurs d'écran, la langue.
+ *
+ * Elle se dit UNE fois. Chiffrer chaque prélèvement couvrirait les
+ * propositions qu'on est peut-être encore en train d'écouter.
+ */
+export const FIN_AVEC_SAIGNEE = "Temps écoulé, mais la question reste ouverte : chaque seconde coûte des points.";
+
+/**
  * L'annonce due pour ce nombre de secondes restantes, ou null s'il n'y a rien
  * à dire. Les secondes sont arrondies vers le haut : « 10 secondes » se dit
  * pendant qu'il en reste encore un peu plus de neuf, pas après.
+ *
+ * `saignee` est obligatoire, et sans valeur par défaut : c'est l'oubli de
+ * cette distinction qui faisait mentir l'annonce. La Battle Royale n'a pas de
+ * saignée, et là, « Temps écoulé. » est vrai — la question est finie.
  */
-export function timeAnnouncement(secondsLeft: number): string | null {
-  if (secondsLeft <= 0) return "Temps écoulé.";
+export function timeAnnouncement(secondsLeft: number, { saignee }: { saignee: boolean }): string | null {
+  if (secondsLeft <= 0) return saignee ? FIN_AVEC_SAIGNEE : "Temps écoulé.";
   for (const seuil of SEUILS) {
     if (secondsLeft === seuil) return `${seuil} secondes.`;
   }
   return null;
+}
+
+/**
+ * Ce que dit la barre de temps à qui l'interroge au lecteur d'écran.
+ *
+ * Elle disait « 0 seconde » pendant toute la saignée, sur une question
+ * toujours ouverte — le même malentendu que « Temps écoulé. », par un autre
+ * canal. Et elle continuait de décompter après l'engagement, quand la barre
+ * est figée à l'écran : on entendait « 3 secondes » sur une réponse déjà
+ * donnée. L'Entraînement, lui, n'avait pas de texte du tout, et le lecteur
+ * lisait le nombre nu.
+ *
+ * Contrairement à l'annonce, ce texte n'est pas dit tout seul : on l'entend
+ * quand on va sur la barre. Il peut donc dire l'état à chaque instant.
+ */
+export function texteDuChrono(secondes: number, { saignee, engage }: { saignee: boolean; engage: boolean }): string {
+  if (engage) return "Réponse engagée";
+  if (secondes > 0) return `${secondes} seconde${secondes > 1 ? "s" : ""}`;
+  return saignee ? "Temps écoulé, la question reste ouverte" : "Temps écoulé";
 }

@@ -5,6 +5,7 @@ import { type DuelSound } from "@/components/quiz/duel-sounds";
 import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { BoutonSignaler } from "@/components/signalement/bouton-signaler";
 import { TimeAnnouncer } from "@/components/quiz/time-announcer";
+import { texteDuChrono } from "@/lib/a11y/announce";
 import type { PlayableQuestion } from "@/lib/duel/etat";
 import { caracteresTapes, chiffreDuDecompte, depuisDebutDeLecture, lectureDe } from "@/lib/duel/lecture";
 import { etatDuTour } from "@/lib/duel/tour";
@@ -361,7 +362,7 @@ export function TourDeQuestion({
           </span>
         </div>
       )}
-      {!engage && phase === "reponse" && <TimeAnnouncer secondsLeft={secondesRestantes} />}
+      {!engage && phase === "reponse" && <TimeAnnouncer secondsLeft={secondesRestantes} saignee={!sansCertitude} />}
       {chronoDebug?.({
         reponseMs: mine?.atMs ?? null,
         certitudeMs: stake && stake.questionId === question?.id ? stake.atMs : null,
@@ -413,7 +414,7 @@ export function TourDeQuestion({
               aria-valuemin={0}
               aria-valuemax={timerSeconds}
               aria-valuenow={secondesRestantes}
-              aria-valuetext={`${secondesRestantes} seconde${secondesRestantes > 1 ? "s" : ""}`}
+              aria-valuetext={texteDuChrono(secondesRestantes, { saignee: !sansCertitude, engage })}
               className="h-4 w-full overflow-hidden rounded-full border-[3px] border-foreground/15"
               style={{ background: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
             >

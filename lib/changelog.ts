@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.80.2",
+    date: "2026-11-14",
+    heure: "19:01",
+    pousseur: "Pierre",
+    title: "Le temps écoulé ne ment plus à l’oreille",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**À la fin du chrono, le lecteur d’écran disait «&nbsp;Temps écoulé.&nbsp;» puis se taisait** — alors que la question restait ouverte et que la saignée prélevait des points toutes les trois secondes. Qui joue à l’oreille croyait avoir fini, et perdait des points sans le savoir. Il entend maintenant «&nbsp;Temps écoulé, mais la question reste ouverte&nbsp;: chaque seconde coûte des points.&nbsp;», une seule fois. En Battle Royale, où la question se ferme vraiment, «&nbsp;Temps écoulé.&nbsp;» reste juste et ne change pas.",
+      },
+      {
+        kind: "correctif",
+        text: "**La barre de temps disait «&nbsp;0 seconde&nbsp;» pendant toute la saignée**, et continuait de décompter après une réponse engagée. Elle dit désormais l’état&nbsp;: les secondes, «&nbsp;question ouverte&nbsp;» ou «&nbsp;réponse engagée&nbsp;». En Entraînement, elle n’avait aucun texte, et le lecteur lisait le nombre nu.",
+      },
+    ],
+  },
+  {
     version: "0.80.1",
     date: "2026-11-14",
     heure: "17:57",
