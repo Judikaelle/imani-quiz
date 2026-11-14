@@ -297,7 +297,17 @@ export function SystemBar() {
               >
                 Quitter
               </button>
-              <button type="button" autoFocus onClick={() => setAConfirmer(null)} className="candy-btn bg-card px-6 py-3 text-base">
+              {/* Le choix sûr a le focus ET la cible de la manette. Sans la
+                  seconde, la manette entrait par le premier bouton —
+                  « Quitter » —, et le A que cette fenêtre devait absorber
+                  abandonnait la partie (audit du 14 novembre 2026). */}
+              <button
+                type="button"
+                autoFocus
+                data-gamepad-default=""
+                onClick={() => setAConfirmer(null)}
+                className="candy-btn bg-card px-6 py-3 text-base"
+              >
                 Continuer à jouer
               </button>
             </div>

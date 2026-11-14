@@ -63,3 +63,46 @@ describe("la variante dark:", () => {
     assert.doesNotMatch(variante, /\.dark\b/, `variante : ${variante}`);
   });
 });
+
+/**
+ * Les balises ouvrantes d'une source, lues jusqu'au premier `>` hors
+ * accolades : une balise JSX peut contenir un gestionnaire de clic.
+ */
+function balises(source: string): string[] {
+  const trouvees: string[] = [];
+  for (let i = source.indexOf("<"); i !== -1; i = source.indexOf("<", i + 1)) {
+    if (!/[A-Za-z]/.test(source[i + 1] ?? "")) continue;
+    let profondeur = 0;
+    let j = i + 1;
+    for (; j < source.length; j++) {
+      const c = source[j];
+      if (c === "{") profondeur++;
+      else if (c === "}") profondeur--;
+      else if (c === ">" && profondeur === 0) break;
+    }
+    trouvees.push(source.slice(i, j + 1));
+  }
+  return trouvees;
+}
+
+describe("une fenêtre qui demande confirmation", () => {
+  it("fait entrer la manette par le choix sûr, celui qui a déjà le focus", () => {
+    // « Quitter la partie ? » posait autoFocus sur « Continuer à jouer », mais
+    // sans data-gamepad-default : la manette, faute de cible déclarée, entrait
+    // par le premier bouton — « Quitter ». Le A que la fenêtre devait
+    // absorber abandonnait la partie, et fermait le salon pour un hôte. Relevé
+    // par l'audit du 14 novembre 2026. L'atelier des figures faisait déjà juste.
+    const fautives = MODALES.filter((f) => readFileSync(f, "utf8").includes('role="alertdialog"'))
+      .filter((f) => !balises(readFileSync(f, "utf8")).some((b) => /\bautoFocus\b/.test(b) && /data-gamepad-default/.test(b)))
+      .map((f) => relative(RACINE, f));
+    assert.deepEqual(fautives, []);
+  });
+
+  it("le lit dans une balise multiligne, gestionnaire de clic compris", () => {
+    // Sans ce contre-exemple, le test du dessus passerait avec un lecteur de
+    // balises qui ne trouve rien.
+    const b = balises(`<button\n  autoFocus\n  data-gamepad-default=""\n  onClick={() => { a(); }}\n>`);
+    assert.equal(b.length, 1);
+    assert.ok(/\bautoFocus\b/.test(b[0]) && /data-gamepad-default/.test(b[0]));
+  });
+});
