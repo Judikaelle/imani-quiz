@@ -8,6 +8,7 @@ import { TimeAnnouncer } from "@/components/quiz/time-announcer";
 import { texteDuChrono } from "@/lib/a11y/announce";
 import { annonceDeQuestion } from "@/lib/a11y/annonces-de-question";
 import { AnnonceVivante } from "@/components/quiz/annonce-vivante";
+import { ignorerLaRepetition, useFocusDEntree } from "@/components/quiz/use-focus-d-entree";
 import type { PlayableQuestion } from "@/lib/duel/etat";
 import { caracteresTapes, chiffreDuDecompte, depuisDebutDeLecture, lectureDe } from "@/lib/duel/lecture";
 import { etatDuTour } from "@/lib/duel/tour";
@@ -329,6 +330,12 @@ export function TourDeQuestion({
   const enonce = question?.question ?? "";
   const tapes = phase === "reponse" ? enonce.length : caracteresTapes(enonce, depuisDebutDeLecture(elapsedMs, lectureMs));
 
+  /*
+   * Au clavier, le focus suit les étapes de la question comme le curseur de
+   * la manette : sur les propositions quand elles arrivent, sur la
+   * certitude quand on a choisi (voir lib/a11y/focus-d-entree.ts).
+   */
+  useFocusDEntree(sansCertitude || engage ? null : myPick !== null || myAnswered ? "certitude" : phase === "reponse" ? "propositions" : null, `${question?.id}`);
   return (
     <div
       /*
@@ -528,6 +535,7 @@ export function TourDeQuestion({
                   // s'accrocher aux classes ferait casser les tests à la
                   // moindre retouche de style.
                   data-testid="proposition"
+                  onKeyDown={ignorerLaRepetition}
                   // La première proposition, tant qu'on n'a pas répondu.
                   // Ensuite la cible passe à la certitude, sans quoi le
                   // curseur resterait sur une réponse déjà donnée alors que
@@ -602,6 +610,7 @@ export function TourDeQuestion({
                       key={opt.value}
                       type="button"
                       data-testid="certitude"
+                  onKeyDown={ignorerLaRepetition}
                       // Une fois la réponse donnée, c'est ici que tout se
                       // joue : la certitude engage la question et la clôt.
                       data-gamepad-default={i === 0 ? "" : undefined}

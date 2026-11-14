@@ -144,6 +144,27 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.80.5",
+    date: "2026-11-14",
+    heure: "20:13",
+    pousseur: "Pierre",
+    title: "Au clavier, le focus suit la question",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Au clavier, le focus se perdait à chaque question.** Le bouton qui l’avait disparaissait, et il tombait sur le corps de la page&nbsp;: il fallait des Tab pour atteindre les propositions, pendant que le chrono courait. Il se pose maintenant sur la première proposition quand elles arrivent, puis sur la certitude quand on a choisi — elle était jusqu’à trois Tab plus loin, et c’est elle qui arrête le chrono. La manette le faisait déjà&nbsp;; le clavier la rattrape, en Multijoueur et en Entraînement.",
+      },
+      {
+        kind: "correctif",
+        text: "**Une touche Entrée tenue n’engage plus la réponse au plus bas.** Choisir une proposition fait arriver la certitude et y pose le focus, dans la foulée du même appui&nbsp;: une touche tenue se répétait sur la tuile «&nbsp;Au hasard&nbsp;» et engageait sans qu’on l’ait voulu. Un tremblement fait tenir la touche plus longtemps qu’on ne croit.",
+      },
+      {
+        kind: "changement",
+        text: "**La Battle Royale garde son schéma au clavier**, voulu&nbsp;: la première Entrée y pose le curseur, la seconde répond. Y poser le focus d’office ferait répondre la première.",
+      },
+    ],
+  },
+  {
     version: "0.80.4",
     date: "2026-11-14",
     heure: "19:45",
