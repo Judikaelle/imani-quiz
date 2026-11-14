@@ -720,7 +720,7 @@ export function DuelReveal({
             // A la manette, A y valide la carte au lieu de la couper : voir
             // use-gamepad-navigation.ts.
             data-gamepad-valider=""
-            className={`candy-btn px-5 py-2 text-sm text-white ${done ? "duel-pop" : ""}`}
+            className={`candy-btn px-5 py-2 text-sm text-[var(--candy-ink)] ${done ? "duel-pop" : ""}`}
             style={{
               background: "var(--candy-win)",
               borderColor: "var(--candy-win-deep)",
@@ -887,7 +887,7 @@ export function DuelReveal({
                     se vérifie plus, et c'est ce qu'on vient lire. */}
                 <p
                   className={`duel-sweep max-w-full break-words ${styleDeBonneReponse(row.question.answer)}`}
-                  style={{ color: "var(--candy-win)" }}
+                  style={{ color: "var(--candy-win-texte)" }}
                 >
                   {row.question.answer}
                 </p>
@@ -1208,7 +1208,7 @@ function AttenteDuel({
             type="button"
             onClick={() => onVote(eux)}
             data-gamepad-default=""
-            className="candy-btn px-4 py-1.5 text-xs text-white"
+            className="candy-btn px-4 py-1.5 text-xs text-[var(--candy-ink)]"
             style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
           >
             D&apos;accord, le récapitulatif

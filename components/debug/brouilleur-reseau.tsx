@@ -31,7 +31,7 @@ export function BrouilleurReseau() {
     <div
       role="status"
       className="fixed bottom-3 right-3 z-[70] flex items-center gap-3 rounded-xl border-[3px] px-3 py-2 text-xs font-black"
-      style={{ background: "var(--card)", borderColor: "var(--candy-lose)", color: "var(--candy-lose)" }}
+      style={{ background: "var(--card)", borderColor: "var(--candy-lose)", color: "var(--candy-lose-texte)" }}
     >
       <span>⚠ Réseau brouillé (debug)</span>
       <button type="button" onClick={() => brouillerReseau(RESEAU_NORMAL)} className="candy-btn bg-card px-2.5 py-1 text-xs">

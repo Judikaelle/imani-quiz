@@ -137,7 +137,7 @@ export function ScoreSimulator() {
           </p>
         ))}
         {detail.saignee > 0 && (
-          <p className="flex items-baseline justify-between py-1.5" style={{ color: "var(--candy-lose)" }}>
+          <p className="flex items-baseline justify-between py-1.5" style={{ color: "var(--candy-lose-texte)" }}>
             <span>saignée · {(detail.retardMs / 1000).toFixed(0)} s de retard</span>
             <span className="font-bold tabular-nums">−{detail.saignee}</span>
           </p>

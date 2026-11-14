@@ -22,7 +22,7 @@ export async function PastilleARevoir() {
   if (aRevoir === 0) return null;
   return (
     <span
-      className="ml-2 inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[var(--candy-lose)] px-1.5 text-xs font-black text-[var(--candy-ink)] group-aria-[current=page]:bg-[var(--candy-ink)] group-aria-[current=page]:text-white"
+      className="ml-2 inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[var(--candy-lose)] px-1.5 text-xs font-black text-[var(--candy-ink)] group-aria-[current=page]:bg-[var(--candy-ink)] group-aria-[current=page]:text-[var(--candy-ink)]"
       data-a-revoir={aRevoir}
     >
       {aRevoir}

@@ -866,7 +866,7 @@ function FinDeRoyale({
     <div className="mx-auto w-full max-w-3xl px-6 pb-16 pt-[max(5vh,4.5rem)] sm:px-10">
       <h1
         className="ui-arrivee candy-title mb-2 text-center text-5xl sm:text-6xl"
-        style={{ color: jaiGagne ? "var(--candy-gold)" : "var(--candy-lose)" }}
+        style={{ color: jaiGagne ? "var(--candy-gold)" : "var(--candy-lose-texte)" }}
       >
         {jaiGagne ? "Victoire !" : "Fin de la royale"}
       </h1>
@@ -941,7 +941,7 @@ function FinDeRoyale({
           href="/royale"
           transitionTypes={[NAV_BACK]}
           data-gamepad-default=""
-          className="candy-btn px-8 py-4 text-lg text-white"
+          className="candy-btn px-8 py-4 text-lg text-[var(--candy-ink)]"
           style={{ background: "var(--candy-lose)", borderColor: "rgba(0,0,0,0.25)" }}
         >
           Nouvelle royale

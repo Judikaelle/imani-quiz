@@ -59,7 +59,7 @@ export function ScoreBoard({
         {showGains && gained > 0 && (
           <span
             className={`duel-gain absolute -top-1 ${align === "right" ? "-left-11" : "-right-11"} text-[1.25em] font-black leading-[1.4]`}
-            style={{ color: "var(--candy-win)" }}
+            style={{ color: "var(--candy-win-texte)" }}
           >
             +{gained}
           </span>

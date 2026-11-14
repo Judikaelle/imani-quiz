@@ -39,7 +39,7 @@ export function Rendement({ bilan }: { bilan: Bilan }) {
           ne se comparent pas, et un chiffre qui ment est pire que pas de
           chiffre. */}
       {ecart !== null && (
-        <p className="mt-4 text-sm font-black" style={{ color: ecart >= 0 ? "var(--candy-win)" : "var(--candy-lose)" }}>
+        <p className="mt-4 text-sm font-black" style={{ color: ecart >= 0 ? "var(--candy-win-texte)" : "var(--candy-lose-texte)" }}>
           {signe(ecart, 2)} sur tes dix dernières parties
           <span className="ml-2 font-medium text-muted-foreground">contre les dix précédentes</span>
         </p>
@@ -165,7 +165,7 @@ export function CalibrationParMatiere({ bilan, noms }: { bilan: Bilan; noms: Map
                     <td key={niveau.value} className="py-2 text-center tabular-nums">
                       <span
                         className="font-black"
-                        style={{ color: part >= 0.6 ? "var(--candy-win)" : part >= 0.35 ? "var(--candy-gold)" : "var(--candy-lose)" }}
+                        style={{ color: part >= 0.6 ? "var(--candy-win-texte)" : part >= 0.35 ? "var(--candy-gold)" : "var(--candy-lose-texte)" }}
                         title={`${n.justes} sur ${n.total}`}
                       >
                         {Math.round(part * 100)} %

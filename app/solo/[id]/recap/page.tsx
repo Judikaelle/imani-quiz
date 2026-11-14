@@ -71,7 +71,7 @@ export default async function RecapPage({ params }: { params: Promise<{ id: stri
               {recap.lignes.map((l, i) => (
                 <li key={l.question.id} className="flex items-baseline gap-3 py-2.5 text-sm">
                   <span className="w-6 shrink-0 tabular-nums text-muted-foreground">{i + 1}</span>
-                  <span aria-hidden="true" style={{ color: l.correct ? "var(--candy-win)" : "var(--candy-lose)" }}>
+                  <span aria-hidden="true" style={{ color: l.correct ? "var(--candy-win-texte)" : "var(--candy-lose-texte)" }}>
                     {l.correct ? "✓" : "✗"}
                   </span>
                   <span className="min-w-0 flex-1">
@@ -114,7 +114,7 @@ export default async function RecapPage({ params }: { params: Promise<{ id: stri
               href="/solo"
               transitionTypes={[NAV_FORWARD]}
               data-gamepad-default=""
-              className="candy-btn px-6 py-2.5 text-sm text-white"
+              className="candy-btn px-6 py-2.5 text-sm text-[var(--candy-ink)]"
               style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
             >
               Une autre séance

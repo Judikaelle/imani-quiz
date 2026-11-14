@@ -378,7 +378,7 @@ export function RevealMulti({
               type="button"
               data-gamepad-default=""
               onClick={() => onAvancer(index)}
-              className="candy-btn px-8 py-3 text-lg text-white"
+              className="candy-btn px-8 py-3 text-lg text-[var(--candy-ink)]"
               style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" }}
             >
               {derniere ? "Voir le classement" : "Question suivante"}
@@ -583,7 +583,7 @@ function SceneVedettes({
               </p>
               <p
                 className="mt-2 font-mono text-2xl font-black"
-                style={{ color: (ligne.points[v.username] ?? 0) > 0 ? "var(--candy-win)" : "var(--candy-lose)" }}
+                style={{ color: (ligne.points[v.username] ?? 0) > 0 ? "var(--candy-win-texte)" : "var(--candy-lose-texte)" }}
               >
                 {signe(ligne.points[v.username] ?? 0)}
               </p>
@@ -601,7 +601,7 @@ function SceneVedettes({
                 <Figure avatar={avatarDe(u)} joueur={u} taille="size-7 text-sm" />
                 {playerName(u)}
                 {partis.includes(u) && <span className="font-normal">(a quitté)</span>}
-                <span style={{ color: r?.correct ? "var(--candy-win)" : "var(--candy-lose)" }}>{r ? (r.correct ? "✓" : "✗") : "—"}</span>
+                <span style={{ color: r?.correct ? "var(--candy-win-texte)" : "var(--candy-lose-texte)" }}>{r ? (r.correct ? "✓" : "✗") : "—"}</span>
                 <span className="font-mono">{signe(ligne.points[u] ?? 0)}</span>
               </span>
             );

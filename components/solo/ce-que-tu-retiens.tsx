@@ -116,7 +116,7 @@ export function CeQueTuRetiens({ retenues }: { retenues: Retenues }) {
           href="/historique/questions?filtre=ratees"
           transitionTypes={[NAV_FORWARD]}
           className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold transition hover:opacity-80"
-          style={{ color: "var(--candy-lose)" }}
+          style={{ color: "var(--candy-lose-texte)" }}
         >
           Reprendre les {resistent} qui résistent →
         </Link>

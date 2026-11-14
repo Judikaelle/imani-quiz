@@ -202,7 +202,7 @@ export function MatieresPicker({
                 <button
                   type="button"
                   onClick={() => setOuvert(false)}
-                  className="candy-btn px-6 py-2.5 text-sm text-white"
+                  className="candy-btn px-6 py-2.5 text-sm text-[var(--candy-ink)]"
                   style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
                 >
                   Valider

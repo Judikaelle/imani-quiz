@@ -507,7 +507,7 @@ export function TourDeQuestion({
                 type="button"
                 disabled={locked || !freeText.trim()}
                 onClick={handleFreeAnswer}
-                className="candy-btn px-5 py-3 text-base text-white disabled:opacity-50"
+                className="candy-btn px-5 py-3 text-base text-[var(--candy-ink)] disabled:opacity-50"
                 style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
               >
                 Valider
@@ -544,7 +544,7 @@ export function TourDeQuestion({
                     choice,
                   )} ${
                     choice === myPick
-                      ? "text-white"
+                      ? "text-[var(--candy-ink)]"
                       : locked
                         ? "bg-card/40 opacity-50"
                         : "bg-card"
@@ -587,7 +587,7 @@ export function TourDeQuestion({
                   silencieuse ne se découvrirait qu'au projecteur, trop tard
                   pour en faire quoi que ce soit. */}
                {!engage && timeUp && (
-                 <p className="mb-3 text-xs font-black" style={{ color: "var(--candy-lose)" }}>
+                 <p className="mb-3 text-xs font-black" style={{ color: "var(--candy-lose-texte)" }}>
                    {`Chaque seconde coûte maintenant : −${saigneeEnCours} pt${saigneeEnCours > 1 ? "s" : ""} pour l'instant.`}
                  </p>
                )}
@@ -616,7 +616,7 @@ export function TourDeQuestion({
                         ...(chosen ? { background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" } : {}),
                       }}
                       className={`ui-arrivee candy-btn flex flex-col items-center gap-1.5 px-1.5 py-4 disabled:cursor-default ${
-                        chosen ? "text-white" : engage ? "bg-card/40 opacity-50" : "bg-card"
+                        chosen ? "text-[var(--candy-ink)]" : engage ? "bg-card/40 opacity-50" : "bg-card"
                       }`}
                     >
                       <span className="text-3xl leading-none">{opt.emoji}</span>
@@ -643,7 +643,7 @@ export function TourDeQuestion({
               plus haut) ne sont vraies là-bas — la phrase se tairait sur un
               mensonge plus discret, pas moins faux. */}
           {!sansCertitude && timeUp && !myAnswered && !engage ? (
-            <p className="mt-3 text-xs font-black" style={{ color: "var(--candy-lose)" }}>
+            <p className="mt-3 text-xs font-black" style={{ color: "var(--candy-lose-texte)" }}>
               Temps écoulé, mais la question reste ouverte — chaque seconde coûte&nbsp;: −{saigneeEnCours} pt
               {saigneeEnCours > 1 ? "s" : ""} pour l&rsquo;instant.
             </p>

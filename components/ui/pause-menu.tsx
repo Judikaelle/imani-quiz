@@ -221,7 +221,7 @@ export function PauseMenu() {
                 // En rouge en partie, comme le « Quitter » de la confirmation
                 // qui suit : c'est un départ qui coûte. Hors partie, revenir au
                 // menu ne coûte rien, et garde sa forme discrète.
-                className={enPartie ? `${lien} text-white` : `${lien} bg-transparent text-muted-foreground`}
+                className={enPartie ? `${lien} text-[var(--candy-ink)]` : `${lien} bg-transparent text-muted-foreground`}
                 style={
                   enPartie
                     ? { background: "var(--candy-lose)", borderColor: "var(--candy-p2-deep)" }

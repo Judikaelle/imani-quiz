@@ -14,7 +14,7 @@ export function RevealGate({ total, onStart, onDone }: { total: number; onStart:
       <button
         type="button"
         onClick={onStart}
-        className="ui-arrivee candy-btn px-10 py-4 text-xl text-white"
+        className="ui-arrivee candy-btn px-10 py-4 text-xl text-[var(--candy-ink)]"
         style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
       >
         Lancer le reveal

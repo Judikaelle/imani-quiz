@@ -71,7 +71,7 @@ export function LoginForm({ next }: { next: string }) {
       <button
         type="submit"
         disabled={pending || !username.trim() || !password || (isDemo && !displayName.trim())}
-        className="candy-btn px-4 py-3 text-base text-white disabled:opacity-50"
+        className="candy-btn px-4 py-3 text-base text-[var(--candy-ink)] disabled:opacity-50"
         style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
       >
         {pending ? "Connexion…" : "Se connecter"}

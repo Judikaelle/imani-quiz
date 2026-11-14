@@ -186,7 +186,7 @@ export default async function DebugPage({
                 {o.label}
                 {o.id === "signalements" && aTraiter > 0 && (
                   <span
-                    className="ml-2 rounded-full px-1.5 text-xs text-white"
+                    className="ml-2 rounded-full px-1.5 text-xs text-[var(--candy-ink)]"
                     style={{ background: "var(--candy-lose)" }}
                     aria-label={`${aTraiter} à traiter`}
                   >

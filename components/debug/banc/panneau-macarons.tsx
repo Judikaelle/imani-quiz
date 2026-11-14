@@ -222,7 +222,7 @@ export function PanneauMacarons({
             aria-invalid={!idValide}
           />
           {!idValide && (
-            <p className="-mt-2 text-[0.65rem] font-bold" style={{ color: "var(--candy-lose)" }}>
+            <p className="-mt-2 text-[0.65rem] font-bold" style={{ color: "var(--candy-lose-texte)" }}>
               {(idEcrit ?? "").trim() === "" ? "Un macaron sans identifiant serait perdu au rechargement." : "Un autre macaron porte déjà cet identifiant."}
             </p>
           )}
@@ -372,7 +372,7 @@ export function PanneauMacarons({
               onClick={supprimer}
               disabled={macarons.length <= 1}
               className="candy-btn bg-card px-3 py-1.5 text-[0.7rem] disabled:opacity-40"
-              style={{ borderColor: "var(--candy-lose)", color: "var(--candy-lose)" }}
+              style={{ borderColor: "var(--candy-lose)", color: "var(--candy-lose-texte)" }}
             >
               Supprimer
             </button>

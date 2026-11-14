@@ -330,7 +330,7 @@ export function QuestionsTable({
                   )}
                   <p>
                     <span className="text-xs uppercase tracking-widest text-muted-foreground">Réponse</span>{" "}
-                    <span className="font-black" style={{ color: "var(--candy-win)" }}>
+                    <span className="font-black" style={{ color: "var(--candy-win-texte)" }}>
                       {q.answer}
                     </span>
                   </p>
