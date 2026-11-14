@@ -1,0 +1,1565 @@
+[
+ {
+  "id": "43f9fe70-c5d4-4fa0-afb7-091be306086d",
+  "astuce": "Comme la sirène des pompiers : les Sirènes, c'est d'abord un chant, celui qui perdait les marins.",
+  "dessin": "possible"
+ },
+ {
+  "id": "445943d0-397f-47d9-85ac-1cd1fc48c21f",
+  "astuce": "Hor, en égyptien, c'est « celui d'en haut », « le lointain » : le faucon du ciel, Horus.",
+  "dessin": "possible",
+  "aVerifier": "La glose de Hor par « le lointain », « celui d'en haut » est courante chez les égyptologues, mais le sens premier du nom reste discuté."
+ },
+ {
+  "id": "45ec2c22-9e75-4023-9814-66acbf0562e9",
+  "astuce": "Ankara s'appelait Angora en Europe : le chat et la chèvre angora viennent de Turquie.",
+  "information": "Atatürk fait d'Ankara la capitale en 1923, à la fondation de la République. La ville avait été le quartier général du mouvement national pendant la guerre d'indépendance : au centre de l'Anatolie, loin des côtes et des flottes étrangères, elle offrait tout ce qu'Istanbul, capitale des sultans ouverte sur le détroit, n'offrait plus. Istanbul reste de loin la plus grande ville du pays, mais le gouvernement et le Parlement siègent à Ankara.",
+  "pourquoiInformation": "L'ancienne se bornait à répéter la réponse (« Ankara est la capitale de la Turquie »), et n'apprenait donc rien.",
+  "dessin": "utile",
+  "idee": "La Turquie en pointillé : Istanbul s'allume d'abord, tout au bord du détroit, puis le point d'Ankara au centre de l'Anatolie, qui carillonne.",
+  "pourPierre": "L'ancienne information classait Ankara « (Europe) », alors que la ville est en Anatolie, donc en Asie. L'étiquette vient sans doute d'un champ « continent » du corpus, partagé par toutes les questions de capitales : faut-il la corriger pour la Turquie, ou la laisser comme convention de jeu ?"
+ },
+ {
+  "id": "472643e9-e7c4-42fd-a4a6-782a5bba3dcb",
+  "astuce": "HOME RUN, « course à la maison » : le marbre se dit home plate, et on y rentre d'un seul coup.",
+  "information": "Le terrain de baseball forme un losange de quatre bases, et marquer demande d'en faire le tour pour revenir au point de départ, le marbre. Un home run — « coup de circuit » en français québécois — envoie le plus souvent la balle hors des limites du terrain : le batteur a alors le temps de parcourir les quatre bases d'affilée et marque sans dépendre du coup suivant. Si les bases sont déjà occupées, celles et ceux qui s'y trouvent marquent aussi : jusqu'à quatre points d'un seul coup.",
+  "pourquoiInformation": "L'ancienne se réduisait à un synonyme québécois et n'expliquait ni le circuit des bases, ni pourquoi le point est marqué directement.",
+  "dessin": "utile",
+  "idee": "Le losange des quatre bases en décor pâle, puis un point qui en parcourt le tour complet et revient au marbre, qui carillonne."
+ },
+ {
+  "id": "473140ed-610a-4dc0-b3ae-f9ff4d0fe64f",
+  "astuce": "APHROdite naît de l'APHROS grec, l'écume : l'étymologie est d'Hésiode, et elle fait le mythe.",
+  "dessin": "possible"
+ },
+ {
+  "id": "49225bb7-1a1b-4682-84b2-a92f3ccbc2e9",
+  "astuce": "MYCOlogie comme MYCOse, l'infection par un champignon : du grec mukês, « champignon ».",
+  "dessin": "possible"
+ },
+ {
+  "id": "49d074bd-9928-42e0-8d1b-0d9223422085",
+  "astuce": "Le premier président a donné son nom à la capitale bâtie exprès : Washington, pas New York.",
+  "information": "Ni le Nord ni le Sud ne voulaient que la capitale appartienne à l'autre : un compromis de 1790 crée un district fédéral neutre sur le Potomac, pris sur le Maryland et la Virginie. La ville y est dessinée de toutes pièces. Washington n'appartient donc à aucun État, et ses habitantes et habitants n'ont voté à la présidentielle qu'à partir de 1964 ; au Congrès, leur délégation n'a toujours pas le droit de vote.",
+  "pourquoiInformation": "L'ancienne répétait la réponse mot pour mot (« Washington est la capitale des États-Unis »), sans rien apprendre.",
+  "dessin": "utile",
+  "idee": "La côte est en pointillé pâle, la frontière Maryland–Virginie, puis le carré du district qui s'allume à cheval sur elle, et le point de la capitale qui carillonne."
+ },
+ {
+  "id": "4b5d935d-9066-4d72-b8cc-4ffd4b52a033",
+  "astuce": "ENGEL, en allemand, c'est « ange » : Engels fut l'ange gardien de Marx, qu'il faisait vivre.",
+  "dessin": "non"
+ },
+ {
+  "id": "4d78177c-1b70-464c-beab-1bdfed38b9fb",
+  "astuce": "Croix scandinave rouge bordée de blanc sur fond bleu : la Norvège à l'envers, c'est l'Islande.",
+  "information": "On lit le bleu comme les montagnes au loin, le blanc comme la glace et la neige, le rouge comme le feu des volcans. Le dessin est approuvé en 1915, alors que l'île dépend encore du Danemark, dont il reprend la croix décalée vers la hampe — la forme commune à tous les drapeaux nordiques.",
+  "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse (« C'est le drapeau Islande »), alors que la question montre déjà le drapeau.",
+  "dessin": "utile",
+  "idee": "Le drapeau norvégien en pointillé, puis ses couleurs qui s'échangent bande par bande pour devenir l'islandais, qui carillonne.",
+  "aVerifier": "La date de 1915 est celle du décret royal sur le drapeau civil ; l'Islande n'a son drapeau d'État qu'avec la souveraineté de 1918, puis la République de 1944."
+ },
+ {
+  "id": "53d8febd-3053-45a2-ae6c-9fca609e3c2d",
+  "astuce": "STATistique, c'est le savoir de l'ÉTAT : compter la population et les richesses pour gouverner.",
+  "dessin": "possible"
+ },
+ {
+  "id": "53dbc36d-a092-4315-b277-f6a57ca1feb6",
+  "astuce": "BRASILia, capitale du BRÉSIL — Brasil, nommé d'après un bois rouge comme la braise.",
+  "information": "Rio de Janeiro était la capitale, et tout se jouait sur la côte. Pour peupler l'intérieur, le président Juscelino Kubitschek fait bâtir une ville neuve sur le plateau central : le plan en forme d'avion est de Lúcio Costa, les grands bâtiments d'Oscar Niemeyer, et Brasilia est inaugurée en 1960, quatre ans après le premier coup de pioche. Son plan d'origine figure au patrimoine mondial de l'Unesco depuis 1987.",
+  "pourquoiInformation": "L'ancienne répétait la réponse (« Brasilia est la capitale du Brésil ») sans rien ajouter.",
+  "dessin": "utile",
+  "idee": "Le Brésil en pointillé : la côte se couvre de points serrés, l'intérieur reste vide, puis Brasilia s'allume au centre et carillonne."
+ },
+ {
+  "id": "57b5aa17-3fbf-4c87-af6d-72efff720f2f",
+  "astuce": "NÉO- veut dire « nouveau » : le néo-noir vient après. L'original, c'est le film NOIR.",
+  "dessin": "possible"
+ },
+ {
+  "id": "5973f7e5-d99a-4093-9c2f-862a082a833d",
+  "astuce": "Le pacte de VARSOVIE, l'alliance du bloc de l'Est, fut signé en 1955 dans la capitale polonaise.",
+  "information": "Cracovie fut la capitale du royaume de Pologne jusqu'à ce que la cour s'installe à Varsovie, à la fin du XVIe siècle. Après l'insurrection de 1944, les troupes allemandes ont détruit Varsovie quartier par quartier : à la fin de la guerre, l'essentiel de la ville est en ruine. La vieille ville a été rebâtie pierre par pierre, en s'appuyant sur les plans anciens et sur les vues peintes au XVIIIe siècle par Bernardo Bellotto. Cette reconstruction, presque un fac-similé, figure depuis 1980 au patrimoine mondial de l'Unesco.",
+  "pourquoiInformation": "L'ancienne répétait la réponse (« Varsovie est la capitale de la Pologne »), et ne disait rien de Cracovie, la proposition qui fait hésiter.",
+  "dessin": "possible"
+ },
+ {
+  "id": "5980f8a7-8be9-4b4f-ac5c-0061df29f2f7",
+  "astuce": "Le LIGAMENT LIE deux os ; le TENDON, corde TENDUE, tient le muscle à l'os.",
+  "dessin": "utile",
+  "idee": "Deux os en décor pâle : le ligament s'allume de l'un à l'autre, puis le muscle et, en rose, le tendon tendu qui l'accroche à l'os, qui carillonne."
+ },
+ {
+  "id": "5c6fcb47-ba0a-40b4-b71d-0161f09d5150",
+  "astuce": "Comme au restaurant : le client commande, le SERVEUR SERT la page.",
+  "dessin": "utile",
+  "idee": "Un petit écran d'un côté, une grosse machine de l'autre : la requête part en pointillés vers la machine, puis la page revient vers l'écran et carillonne."
+ },
+ {
+  "id": "5d8b1ae5-8370-4f6b-b95b-32681550c2e6",
+  "astuce": "Le langage ADA porte son prénom, et sa norme militaire le n° 1815 : son année de naissance.",
+  "dessin": "non",
+  "aVerifier": "Norme MIL-STD-1815 (1980) du langage Ada, numérotée d'après l'année de naissance d'Ada Lovelace, 1815."
+ },
+ {
+  "id": "5d9444de-cc83-4e4b-9e47-aa4f2b4786b3",
+  "astuce": "Noir-jaune-rouge DEBOUT : la Belgique. Les mêmes couleurs COUCHÉES : l'Allemagne.",
+  "information": "Le noir, le jaune et le rouge viennent des armes du duché de Brabant : un lion d'or à la langue et aux griffes rouges, sur fond noir. Les bandes du drapeau de la révolution de 1830 étaient horizontales ; on les dresse à la verticale en 1831, à la naissance du royaume, sur le modèle du drapeau français, le noir du côté de la hampe.",
+  "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse (« C'est le drapeau Belgique »), alors que la question montre déjà le drapeau.",
+  "dessin": "utile",
+  "idee": "Trois bandes noire, jaune et rouge debout, puis les mêmes qui basculent à l'horizontale pour devenir l'allemand : c'est la version debout qui carillonne.",
+  "aVerifier": "Le drapeau de 1830 à bandes horizontales, et le passage à la verticale en janvier 1831 d'après le modèle français."
+ },
+ {
+  "id": "5f2c6659-5250-4a4b-a375-a74c8705d795",
+  "astuce": "NEUF bandes pour les NEUF syllabes d'« Eleutheria i thanatos », la liberté ou la mort : Grèce.",
+  "information": "La croix blanche du canton, du côté de la hampe, dit la foi orthodoxe, qui a porté l'identité grecque sous la domination ottomane. Aucune symbolique des neuf bandes n'est officielle : on y lit aussi les neuf lettres du mot eleutheria, « la liberté ». La nuance de bleu, elle, n'a longtemps été fixée par aucun texte : les drapeaux ont passé du bleu ciel au bleu marine au fil des régimes.",
+  "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse (« C'est le drapeau Grèce »), alors que la question montre déjà le drapeau.",
+  "dessin": "utile",
+  "idee": "Les neuf bandes se posent une à une au tic, comptées, puis la croix blanche du canton carillonne.",
+  "aVerifier": "Les neuf syllabes sont l'explication traditionnelle des neuf bandes, pas une symbolique officielle : l'astuce la donne comme un moyen de retenir, non comme un fait d'État."
+ },
+ {
+  "id": "61741fed-64eb-47b0-995b-0ac100455dfe",
+  "astuce": "Einstein écrit la relativité restreinte à Berne, employé au bureau fédéral suisse des brevets.",
+  "information": "La Constitution suisse ne nomme aucune capitale : Berne est officiellement la « ville fédérale », siège du gouvernement et du Parlement. Les Chambres l'ont choisie en 1848, de préférence à Zurich et à Lucerne, parce qu'elle était assez centrale et assez modeste pour ne pas écraser les autres cantons. Le partage vaut encore : le Tribunal fédéral siège à Lausanne, et non à Berne. L'ours de ses armes a longtemps fait rattacher son nom à l'allemand Bär, mais l'origine reste discutée.",
+  "pourquoiInformation": "L'ancienne répétait la réponse (« Berne est la capitale de la Suisse »), et passait à côté du fait notable : la Suisse n'a pas de capitale de droit.",
+  "dessin": "possible",
+  "aVerifier": "L'étymologie de Berne par Bär, que donne l'information, est populaire ; d'autres pistes existent (la Vérone des Germains, une racine celtique)."
+ },
+ {
+  "id": "61e3b77c-9f48-4aba-a3b2-31eeecef6f60",
+  "astuce": "Édimbourg, Cardiff et Belfast ont leur assemblée ; Londres les coiffe toutes : le Royaume-Uni.",
+  "information": "Le Royaume-Uni réunit quatre nations : l'Angleterre, l'Écosse, le pays de Galles et l'Irlande du Nord. Londres est la capitale de l'ensemble et abrite le Parlement de Westminster, où se traitent aussi les affaires de l'Angleterre, qui n'a pas de parlement distinct. Dublin, enfin, est la capitale d'un autre État, l'Irlande, indépendante depuis les années 1920.",
+  "pourquoiInformation": "L'ancienne répétait la réponse (« Londres est la capitale du Royaume-Uni ») sans dire ce que « Royaume-Uni » recouvre, qui est tout l'enjeu de la question.",
+  "dessin": "utile",
+  "idee": "L'archipel en pointillé, les quatre nations en quatre teintes qui s'allument une à une, puis Londres qui carillonne — l'Irlande restant à part, sans teinte."
+ },
+ {
+  "id": "61f05864-18b3-4c91-9b83-fb70dd7847b6",
+  "astuce": "Nobel de la paix à Oslo, les autres à Stockholm : Nobel a confié celui-là à la Norvège.",
+  "information": "Fondée au XIe siècle, la ville brûle en 1624 ; le roi Christian IV de Danemark-Norvège la fait rebâtir un peu à l'ouest, sous les murs de la forteresse, et lui donne son nom : Christiania. La Norvège reste sous la couronne danoise jusqu'en 1814, puis en union avec la Suède jusqu'en 1905. Ce n'est qu'en 1925, vingt ans après l'indépendance, que la ville reprend son nom d'origine, Oslo.",
+  "pourquoiInformation": "L'ancienne répétait la réponse (« Oslo est la capitale de la Norvège »), sans rien apprendre.",
+  "dessin": "non"
+ },
+ {
+  "id": "62289ec8-6b1c-4740-8f11-3441f06b3785",
+  "astuce": "FIbonacci, « FIlius Bonacci », le fils : chaque terme y est l'enfant des deux précédents.",
+  "dessin": "utile",
+  "idee": "Des groupes de points posés côte à côte : 1, 1, 2, 3, 5, 8 — chaque groupe se forme en avalant les deux d'avant, et le dernier carillonne.",
+  "aVerifier": "Leonardo de Pise se dit lui-même « filius Bonacci » dans le Liber abaci ; c'est la contraction « Fibonacci » qui date du XIXe siècle. L'accroche tient donc, sans donner « Fibonacci » pour un nom d'époque."
+ },
+ {
+  "id": "63b7ebcd-3e64-499b-843b-84006f2a5cff",
+  "astuce": "L'ORGUEIL de Darcy, le PRÉJUGÉ d'Elizabeth : le titre nomme les deux défauts du couple.",
+  "dessin": "non"
+ },
+ {
+  "id": "66224cbf-83e3-4692-92b0-4bfe4e16b35f",
+  "astuce": "EIN STEIN, « une pierre » : sur un drap tendu, elle creuse un puits — la masse courbe l'espace.",
+  "dessin": "utile",
+  "idee": "Un drap tendu en quadrillage de points, puis la pierre qui s'y pose et creuse l'entonnoir : les lignes se courbent vers elle, et le creux carillonne."
+ },
+ {
+  "id": "6671b102-5179-4937-b343-0d4821c11e39",
+  "astuce": "ANKARA, en grec Ancyra, « l'ancre » : ancrée dans les terres, quand les autres sont des ports.",
+  "information": "Atatürk fait d'Ankara la capitale en 1923, à la fondation de la République. La ville avait été le quartier général du mouvement national pendant la guerre d'indépendance : au centre de l'Anatolie, loin des côtes et des flottes étrangères, elle offrait tout ce qu'Istanbul, capitale des sultans ouverte sur le détroit, n'offrait plus. Istanbul reste de loin la plus grande ville du pays, mais le gouvernement et le Parlement siègent à Ankara.",
+  "pourquoiInformation": "L'ancienne se bornait à répéter la réponse (« Ankara est la capitale de la Turquie »), et n'apprenait donc rien.",
+  "dessin": "utile",
+  "idee": "La Turquie en pointillé : Istanbul s'allume d'abord, tout au bord du détroit, puis le point d'Ankara au centre de l'Anatolie, qui carillonne.",
+  "aVerifier": "Ancyra veut bien dire « ancre » en grec, mais c'est une lecture grecque d'un nom plus ancien (hittite Ankuwash, peut-être) : l'astuce dit le sens du mot grec, pas l'origine du nom."
+ },
+ {
+  "id": "67b4c5e3-1cd3-44d0-b1d5-2772dd8a1656",
+  "astuce": "Box office, en anglais, c'est le GUICHET : le classement dit l'argent passé par la caisse.",
+  "dessin": "possible"
+ },
+ {
+  "id": "6d5540a9-1fd4-4869-a19d-d5dd4f17f2b1",
+  "astuce": "Cinq étoiles pour la Chine ; une seule, au centre, pour le Vietnam.",
+  "information": "Les cinq étoiles dorées se lisent comme un rassemblement : la grande pour le Parti communiste, les quatre petites, tournées vers elle, pour les classes de la société. Le drapeau a été adopté en 1949, à la proclamation de la République populaire, parmi des milliers de projets envoyés par le public.",
+  "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse (« C'est le drapeau république populaire de Chine (Asie). »).",
+  "dessin": "utile",
+  "idee": "Les deux drapeaux côte à côte : cinq étoiles groupées dans le coin pour la Chine, une seule au centre pour le Vietnam."
+ },
+ {
+  "id": "6e8a152b-ec65-4013-9196-6809a15b078b",
+  "astuce": "Deux 28 juin encadrent la Grande Guerre : Sarajevo en 1914, Versailles en 1919.",
+  "dessin": "non"
+ },
+ {
+  "id": "7138744b-c52e-4387-bdb6-09b43a4a6a26",
+  "astuce": "Le nez de Cyrano, un vrai ROSTre — l'éperon des navires antiques : ROSTand.",
+  "dessin": "non"
+ },
+ {
+  "id": "71909341-c00f-4bc3-bac8-13a1b0080b21",
+  "astuce": "En THAÏ, Bangkok se dit Krung Thep : le début du plus long nom de ville au monde.",
+  "information": "Bangkok a poussé sur le delta de la Chao Phraya, sillonné de canaux qu'on a peu à peu comblés pour faire des routes — on la surnommait la Venise de l'Orient. Bâtie sur une argile molle et pompant son eau du sous-sol, elle s'enfonce de un à deux centimètres par an.",
+  "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse (« Bangkok est la capitale de la Thaïlande (Asie). »).",
+  "aVerifier": "L'enfoncement de un à deux centimètres par an : l'ordre de grandeur est souvent cité, les chiffres varient selon les quartiers.",
+  "dessin": "possible"
+ },
+ {
+  "id": "71b6c29c-9f7c-4b57-bf6f-cce9540830fb",
+  "astuce": "OUT BACK, « dehors, derrière » : l'arrière-pays, derrière les villes de la côte.",
+  "dessin": "utile",
+  "idee": "Le contour de l'Australie : un liseré dense de points sur les côtes où vit presque toute la population, l'immense intérieur presque vide."
+ },
+ {
+  "id": "71d4aa83-1e2a-4bee-a774-3fdefc9c4e00",
+  "astuce": "Capitale la plus au sud du monde, plus bas que Canberra : Nouvelle-Zélande, pas Australie.",
+  "information": "Le détroit de Cook canalise les vents d'ouest droit sur la ville : on la surnomme Windy Wellington, et c'est l'une des capitales les plus venteuses du monde. Elle a remplacé Auckland en 1865, choisie pour être à peu près au centre du pays, entre les deux îles.",
+  "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse (« Wellington est la capitale de la Nouvelle-Zélande (Océanie). »).",
+  "aVerifier": "Le poids, dans ce choix de 1865, des menaces de séparation de l'île du Sud enrichie par l'or : souvent avancé, je ne l'ai pas mis dans le texte faute de certitude.",
+  "dessin": "utile",
+  "idee": "Deux latitudes sur un globe vu de côté : Canberra posée haut, Wellington nettement plus bas, et sous elle plus aucune capitale."
+ },
+ {
+  "id": "774e06dc-1510-4ab8-95f1-01ae5ce98492",
+  "astuce": "Mêmes bandes que la Russie, plus un écu à double croix sur trois monts : Slovaquie.",
+  "information": "Les trois couleurs sont celles du panslavisme, reprises par la plupart des drapeaux slaves : d'où la ressemblance entre eux. L'écu, lui, n'appartient qu'au pays — la double croix rappelle les missionnaires byzantins Cyrille et Méthode, et les trois monts se lisent traditionnellement comme les massifs Tatra, Matra et Fatra. Il est posé un peu vers la hampe, et non au centre.",
+  "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse (« C'est le drapeau Slovaquie (Europe). »).",
+  "aVerifier": "La lecture des trois monts comme Tatra, Matra et Fatra, et le rattachement de la double croix à Cyrille et Méthode : interprétations traditionnelles, pas des définitions officielles.",
+  "dessin": "utile",
+  "idee": "Russie et Slovaquie l'une sous l'autre, mêmes bandes blanc-bleu-rouge ; l'écu vient se poser côté hampe sur la seule Slovaquie."
+ },
+ {
+  "id": "77599243-1d04-4c1c-a1e4-7f6eef95b25a",
+  "astuce": "Reykjavik, « la baie des fumées » : la vapeur des sources chaudes, prise pour de la fumée. Islande.",
+  "information": "Reykjavik est la capitale la plus septentrionale du monde, à deux degrés du cercle polaire. La chaleur du sol chauffe aujourd'hui presque toutes les maisons du pays et alimente des piscines en plein air ouvertes toute l'année.",
+  "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse (« Reykjavik est la capitale de l'Islande (Europe). »).",
+  "dessin": "possible"
+ },
+ {
+  "id": "7880c1ec-1d8b-4464-b291-51b052d49442",
+  "astuce": "",
+  "sansAstuce": "Jérusalem et Israël sont deux noms propres qu'on sait ensemble ou pas du tout : ni étymologie, ni mot dans le mot, ni paire qu'on confond. Le seul crochet est politique, et sa place est dans l'information, pas dans une phrase de 6,4 s.",
+  "information": "Israël y a installé son parlement, sa présidence et sa Cour suprême, et proclame la ville capitale depuis 1950. La plupart des États gardent cependant leur ambassade à Tel-Aviv : le statut de la ville reste contesté, et sa partie orientale est occupée depuis 1967.",
+  "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse (« Jérusalem est la capitale d'Israël (Asie). »), là où c'est justement la question qui demande une nuance.",
+  "pourPierre": "Sujet sensible : j'ai écrit l'information au plus factuel et sans trancher, mais c'est à relire mot à mot. Et j'ai préféré laisser l'astuce vide plutôt que de faire tenir ce statut en cent caractères.",
+  "dessin": "non"
+ },
+ {
+  "id": "7ecd6713-4e67-41ac-9c89-b5d79bb91b80",
+  "astuce": "Washington, du nom de George, premier président des ÉTATS-UNIS.",
+  "information": "Le district a été taillé en 1790 dans des terres cédées par le Maryland et la Virginie, qui a récupéré la sienne au milieu du XIXe siècle. Sa population n'a pu voter à la présidentielle qu'après 1961 et n'a toujours aucun siège votant au Congrès, d'où la devise imprimée sur ses plaques d'immatriculation : « imposition sans représentation ».",
+  "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse (« Washington est la capitale des États-Unis (Amérique du Nord). »).",
+  "dessin": "possible"
+ },
+ {
+  "id": "7f675e7e-e737-476d-b710-a4af5ea0314c",
+  "astuce": "Le grec entomon, « coupé en parties », calqué en latin par inSECTum : d'où l'ENTOMOlogie.",
+  "dessin": "utile",
+  "idee": "Un insecte vu de profil, coupé en trois par deux entailles — tête, thorax, abdomen : entomon, « coupé en parties »."
+ },
+ {
+  "id": "80e77412-9310-41e9-8200-cef3311f0657",
+  "astuce": "Le I de SIDA et celui de VIH, c'est le même : Immunodéficience. Même mot, même coupable.",
+  "dessin": "possible"
+ },
+ {
+  "id": "82c7c01a-0770-458f-a982-505e3d6bd8bf",
+  "astuce": "Le ROMANtisme tient son nom du ROMAN : ce qui parle à l'imagination plutôt qu'à la raison.",
+  "dessin": "non"
+ },
+ {
+  "id": "8409e7dd-1f07-4c3a-a4fd-86471f1ff01f",
+  "astuce": "« Je suis Spartacus ! » : dans le film de Kubrick, chaque esclave le crie pour couvrir son chef.",
+  "dessin": "non"
+ },
+ {
+  "id": "88e380ad-bee6-44fb-9200-ef034218e736",
+  "astuce": "SÉCESSION, du latin secessio, « retrait » : la guerre du retrait du Sud hors de l'Union.",
+  "dessin": "utile",
+  "idee": "La carte des États-Unis : onze États du Sud se détachent du bloc et glissent à part, puis reviennent au dernier temps."
+ },
+ {
+  "id": "88f27a9d-0248-4c9e-97c1-1aa0749bd687",
+  "astuce": "Pendant la guerre, Hanoï contre Saïgon : le Nord et le Sud du même Vietnam.",
+  "information": "Hanoï veut dire « à l'intérieur du fleuve » : la vieille ville tient dans une boucle du fleuve Rouge. Elle a été capitale dès 1010, sous le nom de Thang Long, « le dragon qui s'élève », a cédé ce rang à Huê au XIXe siècle, et l'est redevenue pour tout le pays en 1976, à la réunification. Saïgon, plus peuplée, a pris la même année le nom de Hô Chi Minh-Ville.",
+  "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse (« Hanoï est la capitale du Vietnam (Asie). »).",
+  "dessin": "utile",
+  "idee": "La silhouette étirée du Vietnam : un point en haut pour Hanoï, marqué comme la réponse, un point en bas pour Hô Chi Minh-Ville."
+ },
+ {
+  "id": "8c49301f-a39c-4c13-b926-2f0f07a5f556",
+  "astuce": "Les grands-parents maternels d'Al PACINO venaient de CORLEONE, en Sicile.",
+  "aVerifier": "L'origine des grands-parents maternels d'Al Pacino à Corleone : c'est tout le ressort de l'astuce, donc à confirmer.",
+  "dessin": "non"
+ },
+ {
+  "id": "8d013d97-e3a4-4026-bcc7-fccfd7b9ed5f",
+  "astuce": "Dans REMBRANDT, il y a brand, « incendie » en néerlandais : sa lumière jaillit de l'ombre.",
+  "dessin": "possible"
+ },
+ {
+  "id": "8f34e667-9b20-4ea1-936b-30dd634ebcc0",
+  "astuce": "Les trois croix seules, sur tout le drapeau : Royaume-UNI. Logées dans un coin : une ex-colonie.",
+  "information": "Le pays de Galles n'y figure pas : rattaché à l'Angleterre bien avant l'union, il n'a jamais eu sa croix, et son dragon rouge reste absent du drapeau britannique. Le dessin occupe encore le coin de plusieurs drapeaux de l'ancien Empire — Australie, Nouvelle-Zélande, Fidji, Tuvalu —, ce qui explique qu'on les confonde. Son surnom d'« Union Jack » viendrait du jack, le pavillon hissé à la proue des navires.",
+  "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse (« C'est le drapeau Royaume-Uni (Europe). »), alors que les trois mauvaises propositions portent justement ce drapeau dans leur coin.",
+  "aVerifier": "L'origine du nom « Union Jack » par le pavillon de proue : très répandue, parfois discutée. J'ai retiré l'affirmation qu'on dirait « plutôt Union Flag » à terre, que rien d'officiel ne tranche.",
+  "dessin": "utile",
+  "idee": "Les trois croix arrivent l'une après l'autre sur la même toile — droite rouge, oblique blanche, oblique rouge — et le dernier temps les montre fondues en un seul drapeau."
+ },
+ {
+  "id": "8f9a6836-b2f0-40af-a2f1-32b983a3f0de",
+  "astuce": "Astana veut dire « capitale » en KAZAKH : une capitale nommée Capitale.",
+  "information": "Le pays a déplacé sa capitale d'Almaty en 1997, à près de mille kilomètres au nord, vers une ville de la steppe largement rebâtie depuis. Elle a changé de nom à chaque époque — Akmolinsk, Tselinograd, Akmola, Astana, Nour-Soultan, puis Astana de nouveau en 2022. Le Kazakhstan est à cheval sur deux continents, mais Astana se trouve du côté asiatique.",
+  "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse, et la situait en Europe (« Astana est la capitale du Kazakhstan (Europe). »).",
+  "pourPierre": "Le corpus range le Kazakhstan en Europe. Une petite partie du pays l'est, mais Astana est en Asie : j'ai corrigé dans l'information, sans toucher au champ continent de la question, qui n'est pas de ce lot. À trancher.",
+  "dessin": "possible"
+ },
+ {
+  "id": "95e8866e-dd6e-41f4-83d9-cdb2478f59a3",
+  "astuce": "",
+  "sansAstuce": "La réponse est le début du mot France : toute astuce ne ferait que la répéter. Le « deux lettres comme tous les domaines nationaux » de l'ancienne ne départage rien, puisque .be, .de et .es en ont deux aussi — c'est la règle générale qui mérite d'être sue, et sa place est dans l'information.",
+  "information": "Les domaines nationaux reprennent, à quelques exceptions près comme .uk, le code à deux lettres que la norme ISO 3166 donne à chaque pays, souvent tiré de son nom dans sa propre langue : .de pour Deutschland, .es pour España. Celui de la France, .fr, est géré par l'Afnic. À côté, .com et .org n'appartiennent à aucun pays.",
+  "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse (« Le domaine internet de la France est .fr. »).",
+  "dessin": "non"
+ },
+ {
+  "id": "966202cd-dd53-4f2a-8153-b53373e28317",
+  "astuce": "Entre l'éclair et le tonnerre, 3 secondes par kilomètre : le son fait 340 m chaque seconde.",
+  "dessin": "utile",
+  "idee": "Un éclair en haut à gauche, une silhouette en bas à droite, et entre eux trois paquets de points de 340 m qui s'allument un par un pour faire un kilomètre."
+ },
+ {
+  "id": "967c69db-985b-419a-be31-2974f0db762a",
+  "astuce": "Sydney et Melbourne se disputaient le titre : l'Australie a bâti Canberra entre les deux.",
+  "information": "La fédération a tranché en 1908 pour un site vide, et le Parlement est resté à Melbourne jusqu'en 1927, le temps de bâtir la ville. Son plan en cercles et en grands axes vient d'un concours international remporté en 1912 par Walter Burley Griffin, dont les planches ont été dessinées par Marion Mahony Griffin. C'est la plus grande ville intérieure du pays : presque tout le reste de l'Australie vit sur les côtes.",
+  "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse (« Canberra est la capitale de l'Australie (Océanie). »).",
+  "aVerifier": "Le partage du mérite du plan entre Walter Burley Griffin et Marion Mahony Griffin : le concours a été remporté sous son nom à lui, les planches sont d'elle, et la formulation mérite une relecture.",
+  "dessin": "utile",
+  "idee": "Un segment de côte avec Sydney à un bout et Melbourne à l'autre ; Canberra s'allume entre les deux, en retrait dans les terres."
+ },
+ {
+  "id": "9a16a7c6-e098-4a5d-bdec-ce59c6176892",
+  "astuce": "CURLing vient de to CURL, « courber » : lancée en rotation, la pierre courbe sur la glace.",
+  "dessin": "utile",
+  "idee": "La pierre part droit et sa trace s'infléchit en arc jusqu'à la cible, deux balais la précédant sur la glace.",
+  "aVerifier": "L'étymologie par to curl, « courber » : la plus citée, mais une autre la tire de l'écossais curr, le grondement de la pierre sur la glace."
+ },
+ {
+  "id": "9a22d4f7-1a48-426c-b388-0d3f3ca873dd",
+  "astuce": "Les deux bandes bleues du châle de prière, l'étoile de David au centre : Israël.",
+  "information": "Ce drapeau était celui du mouvement sioniste bien avant l'État : on le hisse dès le premier congrès de Bâle, en 1897, et il n'est adopté officiellement qu'en 1948, quelques mois après l'indépendance. Le bleu et le blanc viennent d'un poème de Ludwig August Frankl, « Les couleurs de Juda », publié en 1864 ; l'étoile à six branches est le Magen David, le « bouclier de David ».",
+  "pourquoiInformation": "L'ancienne ne disait que la réponse et son continent — « C'est le drapeau Israël (Asie). » — et n'apprenait donc rien.",
+  "dessin": "possible",
+  "aVerifier": "Drapeau bleu et blanc à l'étoile hissé au congrès de Bâle en 1897, poème de Frankl de 1864 comme source des couleurs, adoption le 28 octobre 1948 : trois faits très repris, à confirmer."
+ },
+ {
+  "id": "9c6e8ca2-ccfa-4f02-aefc-4575de545f68",
+  "astuce": "Sissi, impératrice d'AUTRICHE, avait ses appartements à la Hofburg de Vienne.",
+  "information": "Vienne compte environ deux millions d'habitantes et habitants, soit près d'un quart de la population autrichienne. Résidence des Habsbourg pendant six siècles, la ville est aujourd'hui l'un des quatre sièges des Nations unies, et abrite aussi l'Agence internationale de l'énergie atomique et l'OPEP.",
+  "pourquoiInformation": "L'ancienne répétait mot pour mot la réponse : « Vienne est la capitale de l'Autriche (Europe). »",
+  "dessin": "possible"
+ },
+ {
+  "id": "9dd0d8d3-1189-4769-9e8d-25aead0b3287",
+  "astuce": "Crimée, 2014 : l'OCDE gèle l'adhésion de la Russie, en pourparlers depuis 2007.",
+  "information": "L'OCDE réunit trente-huit pays, pour l'essentiel des démocraties à économie de marché, et sert surtout à comparer leurs politiques publiques : éducation, fiscalité, emploi. Fondée en 1961 à Paris par vingt États, elle s'est élargie au Japon, au Mexique, à la Corée du Sud, puis à l'Europe centrale et à l'Amérique latine. La Turquie, qu'on n'y attend pas toujours, en est membre fondatrice.",
+  "pourquoiInformation": "Elle ne faisait que redire la réponse, et son compte de membres (36) était périmé : le Costa Rica a porté l'organisation à trente-huit en 2021.",
+  "dessin": "possible",
+  "aVerifier": "Nombre de membres : trente-huit depuis l'entrée du Costa Rica en 2021, mais plusieurs adhésions sont en cours (Bulgarie, Croatie, Roumanie, Pérou…) et ont pu changer ce chiffre depuis."
+ },
+ {
+  "id": "a0bc206c-d7a7-4109-9afa-a4375351ece0",
+  "astuce": "Le BOUILLEUR de cru est un distillateur : il sépare l'alcool en faisant BOUILLIR.",
+  "dessin": "utile",
+  "idee": "Un alambic en coupe : le mélange chauffe au fond, la vapeur monte dans le col, se condense dans le serpentin et tombe goutte à goutte dans un second récipient — la première goutte recueillie sonne le carillon."
+ },
+ {
+  "id": "a359fce8-d44a-4d24-9d00-4993d2476632",
+  "astuce": "L'Ararat de Noé domine Erevan, et trône sur les armes de l'Arménie.",
+  "information": "Erevan est l'une des plus anciennes villes habitées du monde : la forteresse d'Erebouni y a été fondée en 782 avant notre ère, une trentaine d'années avant Rome. Redessinée dans les années 1920 sur les plans d'Alexandre Tamanian et bâtie en tuf rose, elle rassemble à elle seule plus d'un tiers de la population arménienne.",
+  "pourquoiInformation": "L'ancienne répétait la réponse et son continent : « Erevan est la capitale de l'Arménie (Asie). »",
+  "dessin": "possible",
+  "aVerifier": "Fondation d'Erebouni en 782 av. n. è. et part de la population (environ 1,1 million d'habitantes et habitants sur 2,8 millions) à confirmer. L'Ararat est bien visible d'Erevan par temps clair et figure sur les armes de l'Arménie, mais se trouve en Turquie."
+ },
+ {
+  "id": "a45fd2fb-423f-4986-9932-5b8e0deb29ea",
+  "astuce": "Rouge-jaune-rouge : Charles III l'a choisi en 1785 pour repérer ses navires de loin. Espagne.",
+  "information": "La bande jaune occupe la moitié de la hauteur du drapeau, les deux rouges un quart chacune : une proportion rare, qui le rend reconnaissable au premier coup d'œil. Côté mât, les armes réunissent les royaumes de Castille, León, Aragon et Navarre, encadrés par les colonnes d'Hercule et la devise « Plus Ultra », « plus au-delà » — le détroit de Gibraltar, longtemps bout du monde connu, et ce qui a été trouvé après.",
+  "pourquoiInformation": "L'ancienne ne disait que la réponse et son continent : « C'est le drapeau Espagne (Europe). »",
+  "dessin": "possible",
+  "aVerifier": "Le motif de visibilité en mer attribué au choix de 1785 est le récit traditionnel ; la date du pavillon de Charles III est sûre, l'intention l'est moins.",
+  "pourPierre": "L'anecdote de Charles III est juste mais ne relie pas les couleurs à l'Espagne : à garder, ou à vider faute de vraie accroche."
+ },
+ {
+  "id": "a98e66e3-6e2f-4f02-b250-06d6d137beb5",
+  "astuce": "Pas du G7, pas des BRICS, pas même de l'UE : la Norvège n'a aucune porte d'entrée au G20.",
+  "information": "Le G20 réunit dix-neuf États, l'Union européenne et, depuis 2023, l'Union africaine : ensemble, environ 85 % du produit intérieur brut mondial et les deux tiers de la population. Né en 1999 comme réunion de ministres des finances, après les crises asiatique et russe, il est devenu en 2008 un sommet de chefs d'État et de gouvernement. Sa liste de membres a été arrêtée en 1999 et n'a presque pas bougé : elle reflète le monde de cette date plus que le classement économique du jour.",
+  "pourquoiInformation": "Elle ne faisait que redire la réponse, et son compte de dix-neuf « États membres » passait sous silence l'Union européenne, puis l'Union africaine entrée en 2023.",
+  "dessin": "possible"
+ },
+ {
+  "id": "a98eab6d-c9a3-44ba-bf5d-e88914950392",
+  "astuce": "STORY-BOARD, l'histoire punaisée au panneau ; en français SCÉNARIMAGE, le scénario en images.",
+  "dessin": "possible"
+ },
+ {
+  "id": "aacfb30d-6758-46fa-8d71-192c49deadf4",
+  "astuce": "Blanc sur rouge, plus un triangle bleu au mât : Tchéquie. Sans le triangle, c'est la Pologne.",
+  "information": "Le blanc et le rouge sont les couleurs de la Bohême, auxquelles le bleu est venu s'ajouter en 1920, quand le drapeau est devenu celui de la Tchécoslovaquie. À la séparation de 1993, la Tchéquie l'a gardé tel quel ; la Slovaquie s'en est donné un autre, blanc-bleu-rouge à l'écu.",
+  "pourquoiInformation": "L'ancienne ne disait que la réponse et son continent : « C'est le drapeau Tchéquie (Europe). »",
+  "dessin": "utile",
+  "idee": "Les deux drapeaux l'un sous l'autre : blanc sur rouge pour la Pologne, puis le triangle bleu qui s'enfonce depuis le mât et fait la Tchéquie — carillon sur le triangle.",
+  "aVerifier": "Ajout du bleu en 1920 et description du drapeau slovaque actuel : sûrs. En revanche l'accord de partage de 1992 aurait interdit aux deux États de reprendre les symboles de la fédération, que la Tchéquie a pourtant gardés — fait non vérifié, donc laissé hors de l'information."
+ },
+ {
+  "id": "ad5c9180-034d-463c-9665-6ffb759adcf0",
+  "astuce": "NEW Delhi : la capitale de l'Inde est la ville NEUVE, pas le vieux Delhi autour d'elle.",
+  "information": "L'Inde britannique a transféré sa capitale de Calcutta à Delhi en 1911. Edwin Lutyens et Herbert Baker y ont dessiné un quartier neuf de ministères et d'avenues de cérémonie, inauguré en 1931 — soit seize ans avant l'indépendance, qui en a hérité. L'agglomération de Delhi est aujourd'hui l'une des plus peuplées du monde, et le district de New Delhi n'en occupe qu'une petite part.",
+  "pourquoiInformation": "L'ancienne répétait la réponse : « New Delhi est la capitale de l'Inde (Asie). »",
+  "dessin": "possible"
+ },
+ {
+  "id": "adbecc8e-8b0c-4640-8d5d-2907e57c7d69",
+  "astuce": "KÉRAtine et rhinoCÉROS, du grec kéras, « corne » : la corne du rhino en est faite.",
+  "dessin": "possible"
+ },
+ {
+  "id": "af7a0901-6840-4ca6-965e-cfac0c5594a5",
+  "astuce": "« Galaxie » vient du grec gala, « lait » : le mot est né de la Voie LACTée, la nôtre.",
+  "dessin": "utile",
+  "idee": "La spirale vue de dessus, semée de points de plus en plus clairsemés vers le bord, et un seul point rose aux deux tiers du rayon : nous — carillon sur ce point."
+ },
+ {
+  "id": "b0ffe062-75c7-46a0-8692-ebbb72f21b0d",
+  "astuce": "NATIF, « né » pour un seul système ; RESPONSIVE répond à la TAILLE de l'écran, pas au doigt.",
+  "dessin": "utile",
+  "idee": "La même page qui se réagence sur trois largeurs — téléphone, tablette, grand écran : les mêmes blocs, remis en colonnes ; puis, à côté, l'appli native enfermée dans le cadre d'un seul appareil, avec l'icône de la caméra qu'elle atteint."
+ },
+ {
+  "id": "b242ec6e-a08d-4822-a41e-fdba31c6eaa9",
+  "astuce": "Caracas, capitale du VENEZUELA : la « petite Venise » des maisons sur pilotis du lac Maracaibo.",
+  "information": "Caracas est bâtie dans une vallée à près de 900 mètres d'altitude, à une quinzaine de kilomètres de la mer des Caraïbes dont la sépare la montagne de l'Ávila. Fondée en 1567, elle est la ville natale de Simón Bolívar, qui mena les guerres d'indépendance d'une demi-douzaine de pays d'Amérique du Sud.",
+  "pourquoiInformation": "L'ancienne répétait la réponse : « Caracas est la capitale du Venezuela (Amérique du Sud). »",
+  "dessin": "possible",
+  "aVerifier": "« Petite Venise » vue par l'expédition d'Alonso de Ojeda en 1499 sur le lac de Maracaibo : c'est l'explication la plus répandue du nom Venezuela, mais elle est discutée (une autre la rattache à un toponyme indigène).",
+  "pourPierre": "L'accroche explique le nom du pays sans relier Caracas au Venezuela ; Bolívar, l'autre crochet, pousserait vers la Colombie ou l'Équateur."
+ },
+ {
+  "id": "b4d86659-b752-4f30-8cc4-058cda8e5a43",
+  "astuce": "Bâtie en 1931 pour l'Empire des INDES, avant le Pakistan et le Bangladesh : New Delhi, Inde.",
+  "information": "Avant 1911, la capitale de l'Inde britannique était Calcutta. Delhi avait déjà été, des siècles durant, le siège du sultanat de Delhi puis de l'empire moghol : y installer le pouvoir, c'était se placer dans cette suite. New Delhi abrite le Parlement et les ministères, mais ne forme qu'un district de l'agglomération de Delhi.",
+  "pourquoiInformation": "L'ancienne répétait la réponse : « New Delhi est la capitale de l'Inde (Asie). »",
+  "dessin": "possible"
+ },
+ {
+  "id": "b6adfe71-d7df-411e-b2cd-a27edffb1caa",
+  "astuce": "QUANTUM, « combien » en latin : à cette échelle, l'énergie se compte par paquets. QUANTIQUE.",
+  "dessin": "utile",
+  "idee": "Une rampe continue d'un côté, un escalier de l'autre : la même montée, mais franchie par marches, un électron qui saute d'une marche à l'autre sans jamais s'arrêter entre deux — carillon sur la dernière marche."
+ },
+ {
+  "id": "b6e3e063-fcc3-4473-9573-8b88e7a1329d",
+  "astuce": "ISOTOPE, « même place » en grec : même case du tableau périodique, masses différentes.",
+  "dessin": "utile",
+  "idee": "Une case du tableau périodique et, dessous, trois noyaux : le même nombre de protons en rose dans chacun, comptés point par point, et des neutrons en nombre différent — carillon sur le troisième noyau."
+ },
+ {
+  "id": "b716d630-74c9-4339-8714-ff6983066f29",
+  "astuce": "MARSUPIAL, du grec marsipion, « petit sac » : né trop tôt, le petit grandit souvent en poche.",
+  "dessin": "utile",
+  "idee": "Deux barres de cent points côte à côte : chez le placentaire, 56 points avant la naissance ; chez le marsupial, 12 seulement, le reste de la barre se remplissant accroché à la mamelle — carillon sur les 12."
+ },
+ {
+  "id": "b96ae824-fc24-409d-b006-9d7dcc5fc584",
+  "astuce": "Croissant et étoile blancs sur fond rouge : Turquie. La Tunisie les met dans un disque blanc.",
+  "information": "Le drapeau turc reprend celui de l'Empire ottoman : fond rouge et croissant, auxquels une étoile a été ajoutée à la fin du XVIIIe siècle. La République en a fixé les proportions exactes par une loi, en 1936 : largeur du croissant, diamètre de l'étoile, place de l'un et de l'autre sont écrites dans le texte. En turc, on l'appelle « ay-yıldız », « lune-étoile ».",
+  "pourquoiInformation": "L'ancienne ne disait que la réponse et son continent : « C'est le drapeau Turquie (Europe). »",
+  "dessin": "utile",
+  "idee": "Les deux drapeaux l'un sous l'autre : le croissant turc décalé vers le mât, l'étoile dans son ouverture ; puis le disque blanc tunisien qui vient les enfermer au centre — carillon sur le croissant turc.",
+  "aVerifier": "Loi turque sur le drapeau de 1936, ajout de l'étoile au drapeau ottoman à la fin du XVIIIe siècle (vers 1793) et nom « ay-yıldız » : à confirmer."
+ },
+ {
+  "id": "b9fd73a5-ee12-4d91-a196-9e01e9d51613",
+  "astuce": "TOUCHdown : il fallait à l'origine TOUCHER le sol avec le ballon, comme l'essai au rugby.",
+  "dessin": "possible"
+ },
+ {
+  "id": "bb729ea8-3e00-4f69-97d6-c4663df863ba",
+  "astuce": "La sphère armillaire, instrument de navigation, posée sur le vert et le rouge : Portugal.",
+  "information": "Le vert et le rouge ont remplacé en 1911 le bleu et blanc de la monarchie, renversée l'année précédente par la révolution républicaine. La sphère armillaire était l'emblème personnel du roi Manuel Ier, celui de Vasco de Gama et des grandes expéditions. L'écu posé dessus porte sept châteaux, souvenir des places reprises aux Maures, et cinq petits écus bleus : les quinas, portant chacun cinq points.",
+  "pourquoiInformation": "L'ancienne ne disait que la réponse et son continent : « C'est le drapeau Portugal (Europe). »",
+  "dessin": "possible",
+  "aVerifier": "Sphère armillaire comme emblème de Manuel Ier : sûr. Les sept châteaux comme souvenir des places reprises aux Maures et les cinq points de chaque quina relèvent de l'interprétation traditionnelle du blason : à confirmer."
+ },
+ {
+  "id": "bd9c36fb-7227-4155-8b0c-7e31b521b86e",
+  "astuce": "Deuxième île du monde après le Groenland : la Nouvelle-Guinée. L'Australie compte comme continent.",
+  "dessin": "utile",
+  "idee": "Les quatre îles à la même échelle, en points : la Nouvelle-Guinée, cinq fois l'île du Sud, écrase l'île du Nord et la Tasmanie — carillon sur elle."
+ },
+ {
+  "id": "befba5e1-f939-4281-9698-fbd76ffd3a5e",
+  "astuce": "La grande croix de saint GEORGES, patron du pays, et quatre petites croix : la GÉORGIE.",
+  "information": "Ce drapeau a été adopté en 2004, après la révolution des Roses, en remplacement de celui de la première indépendance : un drapeau grenat, noir et blanc, qui avait servi de 1918 à 1921 puis était reparu à la chute de l'URSS. Le motif, lui, est médiéval, attribué au royaume de Géorgie et relevé sur des cartes européennes de la fin du Moyen Âge.",
+  "pourquoiInformation": "L'ancienne ne disait que la réponse et son continent : « C'est le drapeau Géorgie (Europe). »",
+  "dessin": "possible",
+  "aVerifier": "Adoption en 2004 après la révolution des Roses : sûr. Le drapeau grenat-noir-blanc de 1918-1921, repris en 1990, et l'attestation du motif à cinq croix sur des cartes de la fin du Moyen Âge (carte franciscaine du XIVe siècle) sont plus fragiles : à confirmer.",
+  "pourPierre": "L'astuce s'appuie sur le rapprochement entre « Géorgie » et saint Georges. Il est bien le patron du pays et la grande croix porte son nom, mais le nom du pays ne vient probablement pas de lui (on le rattache plutôt au persan gurg ou au grec geōrgia). Comme accroche c'est ce qui marche le mieux ; à toi de dire si ce raccourci passe."
+ },
+ {
+  "id": "c2cd9952-30da-4bde-b15c-38aa6c7d55d2",
+  "astuce": "Six titres, un de plus que les doigts d'une main : le HANDball, la balle à la main.",
+  "dessin": "possible",
+  "pourPierre": "Le pont « six titres, un de plus qu'une main » est arbitraire : seul HAND = main accroche vraiment, et il ne relie pas les titres au sport."
+ },
+ {
+  "id": "c4f0998c-43ea-4838-a756-26f7d2689291",
+  "astuce": "ISLAMabad, « cité de l'islam » : la capitale de la République ISLAMIQUE du Pakistan.",
+  "information": "Karachi, sur la côte, a été la première capitale du pays. Le pouvoir a décidé de bâtir une ville neuve bien plus au nord, à côté de Rawalpindi : Islamabad, dessinée par l'urbaniste grec Constantinos Doxiadis, s'est construite à partir des années 1960 sur un plan en grille. Avec environ un million d'habitantes et habitants, elle reste bien plus petite que Karachi ou Lahore.",
+  "pourquoiInformation": "L'ancienne répétait la réponse : « Islamabad est la capitale du Pakistan (Asie). »",
+  "dessin": "possible",
+  "aVerifier": "Chantier ouvert en 1961, transfert effectif de la capitale en 1967, et attribution du plan à Constantinos Doxiadis : à confirmer. Le suffixe « -abad » est bien le persan pour « ville, lieu habité ».",
+  "pourPierre": "L'Afghanistan, autre proposition, s'est appelé République islamique jusqu'en 2021 : le mot ISLAMIQUE peut y tirer."
+ },
+ {
+  "id": "c6b0dfd2-b3a2-4444-a7a4-d80781386c28",
+  "astuce": "L'ODYSSÉE tient son titre d'ODYSSEUS, le nom GREC d'Ulysse, et non du latin Ulixes.",
+  "dessin": "non"
+ },
+ {
+  "id": "c8c54e27-edc2-4d69-bd80-764f48ab20fe",
+  "astuce": "Étoile sur un CARRÉ bleu : Chili. Le Texas a la même étoile, mais son bleu prend toute la hauteur.",
+  "information": "Adopté en 1817, pendant la guerre d'indépendance, ce drapeau est surnommé « la Estrella Solitaria », l'étoile solitaire. La lecture traditionnelle donne le ciel au bleu, la neige des Andes au blanc, et le sang versé pour l'indépendance au rouge.",
+  "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse, dans une phrase mal formée (« C'est le drapeau Chili »).",
+  "dessin": "possible",
+  "aVerifier": "La date d'adoption (18 octobre 1817) et le sens attribué aux trois couleurs, qui est une lecture traditionnelle et non un texte officiel."
+ },
+ {
+  "id": "c9347c21-7845-46dc-91bf-3e2066cb51ab",
+  "astuce": "Projeter un film, c'est envoyer de la LUMIÈRE sur un écran : ils avaient le nom de l'emploi.",
+  "dessin": "non"
+ },
+ {
+  "id": "d23ec46a-1684-4e24-9b96-8730187c7f99",
+  "astuce": "Un ÉLASTIQUE reprend sa forme ; plastique, du grec « modeler », garde celle qu'on lui donne.",
+  "dessin": "utile",
+  "idee": "Une barre tirée puis relâchée qui reprend sa longueur, et la même tirée plus loin qui reste tordue : la limite."
+ },
+ {
+  "id": "d3ee4497-3d60-4ce6-a4dc-390839724f4a",
+  "astuce": "SUPERnova : bien plus violente qu'une simple nova, d'où le « super » ajouté par les astronomes.",
+  "dessin": "utile",
+  "idee": "Un point d'étoile dont l'éclat enfle jusqu'à égaler, à côté, le disque entier d'une galaxie en points pâles."
+ },
+ {
+  "id": "d5cb8240-997f-432c-8177-76feb2a140e9",
+  "astuce": "",
+  "sansAstuce": "La capitale est archi-connue et son nom ne cache aucun crochet : étymologie latine sans rapport avec le pays, aucun chiffre, aucune paire à démêler côté réponse. Toute phrase ne ferait que répéter « Londres ». Le piège d'Édimbourg se traite dans l'information, qui est réécrite.",
+  "information": "Londres n'est pas seulement la capitale de l'Angleterre : l'Écosse, le pays de Galles et l'Irlande du Nord ont leur propre capitale — Édimbourg, Cardiff, Belfast —, mais le Parlement du royaume siège à Westminster, au cœur de Londres. La ville compte près de neuf millions d'habitantes et d'habitants, à peu près une personne sur huit au Royaume-Uni. Le nom remonte au Londinium fondé par les Romains vers l'an 50.",
+  "pourquoiInformation": "L'ancienne (« Londres est la capitale du Royaume-Uni (Europe). ») recopiait la réponse et laissait le piège d'Édimbourg sans explication.",
+  "dessin": "utile",
+  "idee": "Les quatre nations du Royaume-Uni en points, chacune avec sa capitale qui s'allume, et Londres en dernier, en rose, pour le royaume entier.",
+  "pourPierre": "Astuce laissée vide faute de crochet : si tu préfères une phrase sur la paire Édimbourg/Londres, elle existe (« Édimbourg est la capitale de l'Écosse ; Londres, celle du royaume entier »), mais elle reformule la réponse plus qu'elle ne la fait retrouver."
+ },
+ {
+  "id": "d712b74d-ed38-4e20-98f6-e9d56f8a7a24",
+  "astuce": "Ce qu'une marque a « dans son ADN » la définit : l'image est prise à la molécule de l'hérédité.",
+  "dessin": "utile",
+  "idee": "Une double hélice en points qui s'ouvre comme une fermeture éclair, et chaque moitié qui recompose l'autre."
+ },
+ {
+  "id": "d7b45c78-05a8-42d8-b90f-257ca1873a04",
+  "astuce": "Le premier tour du monde a franchi un détroit qui porte le nom de son chef : le détroit de MAGELLAN.",
+  "dessin": "utile",
+  "idee": "237 points à l'embarquement, puis presque tous s'éteignent : dix-huit restent, et une voile sur les cinq."
+ },
+ {
+  "id": "dbacd6bf-6720-4514-a858-b46881bf30e3",
+  "astuce": "Les Aztèques se nommaient MEXICAS : leur ville, Mexico, a donné son nom au pays tout entier.",
+  "information": "Mexico est bâtie sur le lit asséché du lac Texcoco, là où s'élevait Tenochtitlan, la capitale aztèque tombée en 1521. Ce sol gorgé d'eau se tasse encore : des quartiers s'enfoncent de plusieurs centimètres par an, et la cathédrale a dû être stabilisée. Avec son agglomération, la ville approche les vingt-deux millions d'habitantes et d'habitants, et son altitude dépasse 2 200 mètres.",
+  "pourquoiInformation": "L'ancienne (« Mexico est la capitale du Mexique (Amérique du Nord). ») ne faisait que répéter la réponse.",
+  "dessin": "utile",
+  "idee": "Le contour du lac Texcoco en points pâles, l'île de Tenochtitlan au milieu, puis la ville actuelle qui déborde du lac asséché.",
+  "aVerifier": "Le chiffre de l'agglomération (environ vingt-deux millions) varie selon le périmètre retenu."
+ },
+ {
+  "id": "dbb50c0d-fde8-4384-ae4c-344e580750e9",
+  "astuce": "Roupie vient du sanskrit rupya, « argent ouvragé » : la langue dit déjà l'Inde.",
+  "information": "La roupie indienne se divise en cent paise, et son symbole ₹ — un र du devanagari barré d'un double trait — a été adopté en 2010. Le même nom court dans tout le sous-continent : roupie au Pakistan, au Népal, au Sri Lanka, et jusqu'à la roupiah indonésienne. Au dos des billets, le montant est écrit en quinze langues, en plus de l'hindi et de l'anglais.",
+  "pourquoiInformation": "L'ancienne (« La monnaie de l'Inde est roupie indienne. ») répétait la réponse, dans une phrase sans article.",
+  "dessin": "possible",
+  "pourPierre": "J'ai quitté l'accroche existante (la roupie, monnaie de tout le sous-continent) : elle disait bien le piège mais rendait la réponse moins repérable, puisqu'elle vaut pour quatre pays. L'étymologie sanskrite, elle, ramène à l'Inde."
+ },
+ {
+  "id": "dc09625b-cdad-432c-b971-6b897dff79d9",
+  "astuce": "Abuja a pris la place de LAGOS, la mégapole que tout le monde situe : Nigeria, pas Niger.",
+  "information": "Le site d'Abuja est choisi en 1976, et la ville devient officiellement capitale le 12 décembre 1991 : un terrain presque vide, au centre géographique du pays, entre le nord à majorité musulmane et le sud à majorité chrétienne, sur le territoire d'aucun des trois grands groupes, Haoussa, Yoruba et Igbo. Le rocher d'Aso, un énorme monolithe de granit, domine la ville et a donné son nom à la présidence, « Aso Rock ».",
+  "pourquoiInformation": "L'ancienne (« Abuja est la capitale du Nigeria (Afrique). ») répétait la réponse sans rien dire du choix d'un site neutre, au centre du pays.",
+  "dessin": "utile",
+  "idee": "La carte du Nigeria partagée entre nord et sud, et Abuja qui s'allume en rose au centre, sur la ligne de partage."
+ },
+ {
+  "id": "ddb95c74-1e0c-40c3-a36f-b0d3b5cdca12",
+  "astuce": "« Deuce » vient du français « deux » : à ÉGALITÉ, il faut DEUX points de suite pour prendre le jeu.",
+  "dessin": "non"
+ },
+ {
+  "id": "de016baf-5f1a-4fe6-b861-052796deaf4f",
+  "astuce": "« Une madeleine de PROUST » : toute odeur qui ramène un souvenir porte le nom de l'écrivain.",
+  "dessin": "non"
+ },
+ {
+  "id": "df45a498-4ed3-4691-bed7-ebcadf681255",
+  "astuce": "CÉPHALO-, la tête ; RACHIDIEN, du rachis, la colonne : le liquide qui baigne l'une et l'autre.",
+  "dessin": "utile",
+  "idee": "Un cerveau et sa moelle suspendus dans le liquide en points bleus, et un choc sur le crâne que le liquide amortit."
+ },
+ {
+  "id": "e15bc738-7857-4b6f-8276-670f1162fe13",
+  "astuce": "Née à Varsovie, Marie Curie a nommé le POLONIUM en hommage à son pays natal.",
+  "information": "Varsovie a été détruite à plus de quatre-vingts pour cent pendant la Seconde Guerre mondiale, l'essentiel après l'insurrection de 1944. Sa vieille ville a été rebâtie à l'identique dans les décennies suivantes, en s'appuyant notamment sur les vues peintes par Bernardo Bellotto au XVIIIe siècle, et l'UNESCO l'a inscrite pour cette reconstruction même. La Pologne n'a d'ailleurs pas toujours eu cette capitale : c'était Cracovie jusqu'à la fin du XVIe siècle.",
+  "pourquoiInformation": "L'ancienne (« Varsovie est la capitale de la Pologne (Europe). ») répétait la réponse ; elle reprend maintenant l'anecdote de la ville rebâtie, qui tenait l'astuce trop longue.",
+  "dessin": "possible"
+ },
+ {
+  "id": "e173bdf7-6049-4ca9-aaf3-fac3f82631ed",
+  "astuce": "Comme la médiane d'un triangle, elle passe par le MILIEU : autant de valeurs dessous que dessus.",
+  "dessin": "utile",
+  "idee": "Neuf points alignés du plus petit au plus grand, et celui du milieu qui s'allume en rose : quatre de chaque côté."
+ },
+ {
+  "id": "e30ee5ee-3365-4014-8155-6483933c3be8",
+  "astuce": "PALINDROME, du grec palindromos, « qui court à l'envers » : la lecture revient sur ses pas.",
+  "dessin": "possible"
+ },
+ {
+  "id": "e38cd5a3-a925-45cb-9853-8b352add9bc7",
+  "astuce": "Riyad est en plein désert, à plus de 300 km de la mer : il faut un pays aussi vaste que l'Arabie.",
+  "information": "Riyad — « les jardins », en arabe — était une ville-oasis ceinte de murs quand Abdelaziz ibn Saoud la reprend en 1902 ; elle devient la capitale du royaume proclamé en 1932, et compte aujourd'hui plusieurs millions d'habitantes et d'habitants. Le berceau de la dynastie des Saoud, Diriyah, est à quelques kilomètres de là. La Mecque, ville sainte de l'islam, n'en est pas la capitale.",
+  "pourquoiInformation": "L'ancienne (« Riyad est la capitale de l'Arabie saoudite (Asie). ») répétait la réponse ; elle porte maintenant l'histoire de la ville, le berceau des Saoud et la mise au point sur La Mecque.",
+  "dessin": "possible",
+  "pourPierre": "L'astuce raisonne par élimination (les capitales du Koweït, du Qatar et des Émirats sont toutes sur le Golfe) plus qu'elle n'accroche le nom : à garder ou à vider selon ton goût."
+ },
+ {
+  "id": "e3c924b8-6a49-441b-9b62-e3a76f251aa4",
+  "astuce": "",
+  "sansAstuce": "La réponse est dans la question : Mexico, Mexique. Aucune autre proposition ne s'en approche, et toute phrase ne ferait que redire le nom ; l'origine commune des deux noms passe dans l'information.",
+  "information": "Ville et pays tiennent leur nom des Mexicas, le peuple aztèque qui fonda Tenochtitlan sur une île du lac Texcoco : c'est la ville qui l'a donné au pays. En espagnol, elle s'appelle Ciudad de México, et le pays, officiellement, les États-Unis mexicains. Avec son agglomération, elle approche les vingt-deux millions d'habitantes et d'habitants.",
+  "pourquoiInformation": "L'ancienne (« Mexico est la capitale du Mexique (Amérique du Nord). ») répétait la réponse, sans dire d'où vient la quasi-homonymie ville/pays.",
+  "dessin": "possible",
+  "aVerifier": "Le chiffre de l'agglomération (environ vingt-deux millions) varie selon le périmètre retenu."
+ },
+ {
+  "id": "e8a78de4-53c8-42bf-92df-d90c4808d671",
+  "astuce": "En anglais, DOWNbeat : la baguette du chef DESCEND sur le premier temps, le temps fort.",
+  "dessin": "utile",
+  "idee": "Quatre points en ligne pour une mesure à 4/4 : le premier gros et rose, le troisième moyen, les deux autres petits."
+ },
+ {
+  "id": "e914c455-b419-418f-9f0a-1f989de7c182",
+  "astuce": "Les jumelles de théâtre se disent « de Galilée » : elles gardent le montage de sa lunette.",
+  "dessin": "non"
+ },
+ {
+  "id": "eb3c60fa-7246-4c1d-84e0-7c538c3d6f3b",
+  "astuce": "« Pas de cloud, juste l'ordinateur de quelqu'un d'autre » : des serveurs qu'on joint par Internet.",
+  "dessin": "utile",
+  "idee": "Un nuage de points pâles qui s'écarte sur des baies de serveurs, relié par un fil à un ordinateur portable."
+ },
+ {
+  "id": "ede348cb-28eb-476d-8cfd-f3100cb9718f",
+  "astuce": "Le pays est dans le nom : BRASILia, la ville du Brasil, comme on l'écrit en portugais.",
+  "information": "Brasilia a été construite en moins de quatre ans sur un plateau presque vide et inaugurée le 21 avril 1960, pour déplacer le pays vers son intérieur. Son plan en forme d'avion est de Lúcio Costa, ses bâtiments d'Oscar Niemeyer, et l'ensemble est inscrit au patrimoine mondial depuis 1987. Rio de Janeiro avait tenu le rôle de capitale pendant près de deux siècles.",
+  "pourquoiInformation": "L'ancienne (« Brasilia est la capitale du Brésil (Amérique du Sud). ») répétait la réponse ; elle reprend maintenant la ville bâtie de rien, qui tenait l'astuce trop longue.",
+  "dessin": "utile",
+  "idee": "La carte du Brésil : Rio et São Paulo collées à la côte, puis Brasilia qui s'allume en plein intérieur."
+ },
+ {
+  "id": "f074ab48-47c8-4d94-88a7-42234b748698",
+  "astuce": "Grand chelem, mot du bridge : rafler TOUTES les levées — ici, les quatre majeurs la même année.",
+  "dessin": "possible"
+ },
+ {
+  "id": "f234e731-9e20-4635-aec3-3050a395cfb8",
+  "astuce": "TO-KYO, « capitale de l'est » ; KYO-TO, la capitale d'avant, a les deux syllabes inversées.",
+  "information": "Tokyo s'appelait Edo jusqu'en 1868, quand le pouvoir impérial quitte Kyoto ; la cour s'y installe l'année suivante. Aucun texte n'a jamais transféré formellement le titre de capitale, ce qui laisse vivre à Kyoto une vieille querelle. Avec plus de trente millions d'habitantes et d'habitants, l'agglomération de Tokyo est l'une des plus peuplées du monde.",
+  "pourquoiInformation": "L'ancienne (« Tokyo est la capitale du Japon (Asie). ») répétait la réponse ; la nouvelle laisse l'étymologie est/ouest à l'astuce, et ne dit plus « la plus peuplée du monde », que l'ONU ne retient plus depuis 2025.",
+  "dessin": "possible",
+  "aVerifier": "L'absence de texte transférant officiellement la capitale de Kyoto à Tokyo : c'est le point sur lequel repose la querelle, et il demande une source sûre."
+ },
+ {
+  "id": "f4d71f22-3ab0-4d87-b361-2e00df52e56e",
+  "astuce": "Rouge-blanc-rouge en bandes couchées : Autriche. Debout : Pérou, Canada. Plus sombre : Lettonie.",
+  "information": "Rouge-blanc-rouge est l'un des plus vieux motifs de drapeau d'Europe : les Babenberg l'arborent dès le XIIIe siècle. La légende le fait naître au siège d'Acre, en 1191 : la tunique blanche du duc Léopold V, trempée de sang au combat, serait restée blanche sous la large ceinture.",
+  "pourquoiInformation": "« C'est le drapeau Autriche (Europe). » ne disait rien de plus que la réponse, et la phrase était cassée.",
+  "dessin": "utile",
+  "idee": "La tunique du duc étendue à plat : trempée de rouge en haut et en bas, restée blanche sur la bande de la ceinture — le drapeau apparaît au carillon.",
+  "aVerifier": "La légende du siège d'Acre (1191) et la date d'apparition chez les Babenberg : je la donne pour une légende, mais le XIIIe siècle demande confirmation."
+ },
+ {
+  "id": "f5db0594-750c-4b7d-b05b-17d1477cf3c2",
+  "astuce": "En une seconde, la lumière fait sept fois et demie le tour de la Terre : 7,5 × 40 000 = 300 000 km.",
+  "dessin": "utile",
+  "idee": "La Terre en cercle ; un point de lumière en fait le tour sept fois et demie, un compteur de kilomètres défile, et s'arrête sur 300 000 au carillon : une seconde."
+ },
+ {
+  "id": "f8adff3d-a0b3-48f7-80da-1f09943c1716",
+  "astuce": "CRONOS sonne comme CHRONOS, le Temps, qui dévore tout ce qu'il fait naître.",
+  "dessin": "possible",
+  "aVerifier": "Les deux noms ne sont pas apparentés : le rapprochement Cronos-Chronos est une confusion ancienne (déjà chez les Grecs), l'astuce le donne comme un écho, pas comme une étymologie."
+ },
+ {
+  "id": "fa518fec-3106-4732-98e1-b14aab215785",
+  "astuce": "Effet cigogne : plus de nids, plus de naissances — et pourtant les cigognes n'y sont pour rien.",
+  "dessin": "utile",
+  "idee": "Deux courbes de points qui montent ensemble ; au carillon, une troisième cause apparaît en rose au-dessus et envoie une flèche vers chacune."
+ },
+ {
+  "id": "fc15dbc2-1ec8-421a-b8b5-699218145c34",
+  "astuce": "AUTOnome : il gère tout seul, sans que tu y penses — cœur, digestion, en pilote automatique.",
+  "dessin": "possible"
+ },
+ {
+  "id": "fd067528-0324-42d6-83fa-ee4ff798fd88",
+  "astuce": "La diligence de « Boule de suif » ne PASSE qu'au prix du sacrifice de l'héroïne : MauPASSANT.",
+  "dessin": "non"
+ },
+ {
+  "id": "fee664e4-a8b4-4d03-86bb-581f085bb4e9",
+  "astuce": "GRAVITÉ vient du latin gravis, « lourd » : la force qui donne leur poids aux objets.",
+  "dessin": "possible"
+ },
+ {
+  "id": "ff0726d1-1853-4268-b1c8-19b526cbdc80",
+  "astuce": ".de comme Deutschland. Et .ge, ce GE de GErmany, est un piège : c'est la Géorgie.",
+  "information": "Les domaines de pays reprennent les codes à deux lettres de la norme ISO 3166, souvent tirés du nom que le pays se donne : .es pour España, .ch pour la Confoederatio Helvetica, en latin. Délégué en 1986, .de est l'un des tout premiers créés, et l'un de ceux qui comptent le plus de noms enregistrés au monde. .be est la Belgique ; quant à .deu, c'est le code ISO à trois lettres de l'Allemagne, qui ne sert pas de domaine : les codes de pays sur internet font deux lettres.",
+  "pourquoiInformation": "« Le domaine internet de l'Allemagne est .de. » répétait la réponse mot pour mot.",
+  "dessin": "non"
+ },
+ {
+  "id": "ffe46a7a-40aa-4b0d-affa-09a2dd60d9a6",
+  "astuce": "Dans paraLLèle, les deux L se dressent côte à côte sans jamais se toucher.",
+  "dessin": "possible"
+ },
+ {
+  "id": "005b2d30-4da0-432f-9eb4-6fe7a22947de",
+  "astuce": "Thomson l'électron, Rutherford le noyau, Bohr les orbites, Chadwick le neutron.",
+  "dessin": "utile",
+  "idee": "Un faisceau de points traverse une fine feuille d'or : presque tous filent tout droit, un seul rebondit en arrière, et le noyau minuscule s'allume en rose au carillon."
+ },
+ {
+  "id": "01609fd2-f260-4919-836f-62e4daaf1727",
+  "astuce": "Villeneuve, comme les pilotes Gilles et Jacques : un nom bien québécois pour le Dune de 2021.",
+  "dessin": "non"
+ },
+ {
+  "id": "016641f9-f640-4f95-85c5-97683c215ff9",
+  "astuce": "ISADORA sonne grec, comme ses tuniques : le prénom vient d'Isidora, « don d'Isis ».",
+  "information": "Elle fonde des écoles de danse à Berlin, Paris et Moscou, et ses élèves de la première reçoivent le surnom d'« isadorables ». Sa vie est traversée de deuils : en 1913, ses deux jeunes enfants se noient dans la Seine, la voiture où ils attendaient ayant roulé dans le fleuve. Elle meurt à Nice en 1927, étranglée par sa longue écharpe prise dans la roue d'une automobile découverte.",
+  "pourquoiInformation": "L'ancienne reprenait mot pour mot ce que la question dit déjà — pieds nus, tunique grecque, refus du ballet, bases de la danse moderne — et n'ajoutait que deux dates.",
+  "dessin": "non",
+  "aVerifier": "Le surnom d'« isadorables » : courant dans les sources, mais je ne sais pas qui l'a forgé ni s'il désigne bien les élèves de Berlin."
+ },
+ {
+  "id": "020074a1-5dea-4b80-84b9-0511d7ce943b",
+  "astuce": "Ton visage, tu le préfères au miroir, tes proches en photo : l'EXPOSITION seule fait aimer.",
+  "dessin": "possible",
+  "aVerifier": "L'expérience des visages inversés (Mita, Dermer et Knight, 1977) : c'est de là que vient l'exemple du miroir, et il est cité comme une illustration de l'effet de simple exposition — à confirmer."
+ },
+ {
+  "id": "029cb000-f3f3-4bfd-872f-2f39edc1787e",
+  "astuce": "Skinfaxi et Hrímfaxi tirent le Jour et la Nuit, Gulltoppr porte Heimdall : Odin, c'est SLEIPNIR.",
+  "dessin": "possible",
+  "idee": "Un cheval dessiné nettement en encre, puis ses pattes qui s'allument une par une au tic — la huitième au carillon.",
+  "aVerifier": "Skinfaxi tire le char du Jour (Dagr) et Hrímfaxi celui de la Nuit (Nótt) selon le Vafþrúðnismál ; Gulltoppr est le cheval de Heimdall selon la Gylfaginning.",
+  "pourPierre": "Astuce par élimination : le seul crochet du nom lui-même, « le glissant », est déjà dans l'information."
+ },
+ {
+  "id": "02c2ab1a-22d6-41bd-9483-66fff059f32d",
+  "astuce": "Boas a vu le potlatch, Malinowski la kula ; Mauss, sans terrain, en a tiré l'Essai sur le don.",
+  "dessin": "possible",
+  "aVerifier": "Mauss n'a mené aucune enquête de terrain : c'est le portrait courant, à confirmer. Le potlatch vient bien des travaux de Boas, la kula de ceux de Malinowski."
+ },
+ {
+  "id": "02c7fb77-fe73-4a45-8ea2-b18f4434a290",
+  "astuce": "Bourdieu l'habitus, Deleuze le rhizome, Derrida la déconstruction : la discipline, c'est Foucault.",
+  "dessin": "possible"
+ },
+ {
+  "id": "02e7773a-2d0f-4915-927e-cc26123fd0f3",
+  "astuce": "Chongqing, taillée en 1997 dans le Sichuan avec ses campagnes : une « ville » grande comme un pays.",
+  "dessin": "utile",
+  "idee": "Le contour de la municipalité semé de points pâles, aussi large que celui de l'Autriche posé à côté ; au carillon, le cœur urbain s'allume en rose, un petit disque perdu au milieu.",
+  "aVerifier": "Chongqing devient municipalité autonome en 1997, détachée du Sichuan avec les préfectures rurales de Wanxian, Fuling et Qianjiang : à confirmer pour ces trois noms, la date est sûre."
+ },
+ {
+  "id": "02f206c2-7028-46b0-b3e6-3231d2e25c77",
+  "astuce": "Sykes voulait un trait « du e d'Acre au dernier k de Kirkouk » : d'où les frontières au cordeau.",
+  "dessin": "utile",
+  "idee": "La côte est de la Méditerranée en points pâles ; un trait parfaitement droit part d'Acre et file jusqu'à Kirkouk, laissant une zone au nord et une au sud.",
+  "aVerifier": "La phrase « du e d'Acre au dernier k de Kirkouk » est prêtée à Sykes en 1915 et très citée, mais je n'ai pas vérifié la source de première main."
+ },
+ {
+  "id": "03993bf4-33e7-4a69-9252-c2bb5494ac46",
+  "astuce": "En anglais, le XIII est la « league » et le XV l'« union » : la ligue est celle du Nord qui paie.",
+  "dessin": "possible",
+  "idee": "Quinze points alignés en formation d'équipe ; deux s'éteignent au carillon, il en reste treize.",
+  "aVerifier": "La fédération dissidente de 1895 s'appelait d'abord Northern Rugby Football Union, et ne prend le nom de « league » qu'en 1922 : l'astuce vaut pour le nom d'aujourd'hui."
+ },
+ {
+  "id": "03e66206-e23f-4845-b49c-94ad67f0260a",
+  "astuce": "La moitié des 24 fuseaux du globe : voilà ce que couvrent les outre-mer français.",
+  "dessin": "utile",
+  "idee": "Un planisphère pâle découpé en vingt-quatre bandes verticales ; douze s'allument en rose au tic, une par une, là où la France a une terre.",
+  "aVerifier": "« Les vingt-quatre fuseaux du globe » est le découpage d'école : il existe en pratique une quarantaine de décalages, demi-heures comprises."
+ },
+ {
+  "id": "044d1cdc-adf5-47b8-9984-1932ae11e13a",
+  "astuce": "Veblen l'ostentation, Schumpeter la destruction créatrice, Keynes la relance : le 80/20, Pareto.",
+  "dessin": "utile",
+  "idee": "Cent points de terre d'un côté : quatre-vingts s'allument en rose en face de vingt propriétaires, les vingt restants en face de quatre-vingts."
+ },
+ {
+  "id": "046acda3-83d4-4b15-b965-8faa5ae0c481",
+  "astuce": "Un Taïwanais pour adapter Jane Austen : Raison et sentiments, 1995, c'est déjà Ang Lee.",
+  "dessin": "non",
+  "pourPierre": "L'anecdote frappe, mais elle ne mène au nom qu'en le donnant : à vider si tu la juges sans crochet."
+ },
+ {
+  "id": "05f3b7c1-fb1a-4420-a6a6-6ba0b9b23334",
+  "astuce": "",
+  "dessin": "possible",
+  "sansAstuce": "Un titre de jeu sans crochet : le sens de « Zero Dawn » est déjà dans l'information, et ni Guerrilla Games ni Aloy ne mènent au titre ; l'ancienne ne faisait que recoller les deux mots."
+ },
+ {
+  "id": "0611625b-a1bc-4089-975b-9adb293f98ac",
+  "astuce": "Les trois autres parlent de nombres premiers ; seule Syracuse part de n'importe quel entier.",
+  "dessin": "utile",
+  "idee": "La suite partie de 27 tracée en points : elle grimpe très haut, redescend, remonte, et finit par toucher 1 au carillon."
+ },
+ {
+  "id": "068f51df-c18e-43ba-b84e-de94bc79df3d",
+  "astuce": "LAKSHMI, c'est la chance même : en sanskrit, lakṣmī veut dire « bonne fortune ».",
+  "dessin": "possible",
+  "aVerifier": "lakṣmī signifie d'abord « marque, signe » dans les textes védiques et prend le sens de « bonne fortune » ensuite : je donne le sens tardif, le courant."
+ },
+ {
+  "id": "0790f8e6-8b1a-4a95-817d-ff1c149fe3da",
+  "astuce": "L'Elbrouz a deux têtes, et même la plus basse dépasse le Mont Blanc de 800 m.",
+  "dessin": "utile",
+  "idee": "Deux silhouettes de sommets côte à côte en points : le Mont Blanc en pâle, l'Elbrouz en rose avec ses deux cônes, et l'écart de 800 mètres qui s'allume en dernier.",
+  "aVerifier": "Le sommet est de l'Elbrouz culmine vers 5 621 m, soit plus de 800 m au-dessus du Mont Blanc (4 806 m)."
+ },
+ {
+  "id": "07c2ab2c-d16b-46ec-974e-ea3489e29fa1",
+  "astuce": "Cavendish, « missile de l'île de Man » : un sprinteur gagne des étapes, pas des Tours.",
+  "dessin": "possible"
+ },
+ {
+  "id": "07ef5cd3-1f9f-44a1-b891-cc0c120562b5",
+  "astuce": "Boas et le potlatch, Malinowski et le kula : chaque grand don a son ethnologue.",
+  "dessin": "possible"
+ },
+ {
+  "id": "08c2c7d0-a42b-4bad-b6cb-46a96f9626e2",
+  "astuce": "Mère et fille, même Nobel de chimie : Marie en 1911, Irène en 1935.",
+  "dessin": "non"
+ },
+ {
+  "id": "0907f383-8435-4161-a0e7-244dfad7ba3a",
+  "astuce": "Tesla a inventé le moteur à champ tournant : le champ magnétique porte son nom.",
+  "dessin": "possible"
+ },
+ {
+  "id": "096e4df3-b467-4993-97be-b1358d9bc55b",
+  "astuce": "SARRAUTE se dit « sa route » : celle qu'elle ouvre au Nouveau Roman dès 1939.",
+  "dessin": "non",
+  "pourPierre": "Accroche purement phonétique (« sa route »), sans fait derrière : à garder ou à vider selon ton goût."
+ },
+ {
+  "id": "0a482718-02dd-49e2-8a5e-aeede43d3e8e",
+  "astuce": "Un pays sans mer, mais plein de bains thermaux : l'or du water-polo est hongrois.",
+  "dessin": "possible"
+ },
+ {
+  "id": "0aa13eb7-70b3-4168-9021-e4008acf2243",
+  "astuce": "Van Dyck fut l'élève ; le maître du grand atelier d'Anvers, c'est Rubens.",
+  "dessin": "non",
+  "aVerifier": "Antoine van Dyck a bien travaillé dans l'atelier de Rubens avant de faire carrière seul."
+ },
+ {
+  "id": "0ac06415-c454-443e-a65d-c8444883ec3e",
+  "astuce": "RÉfraction : l'onde change de milieu. DIFFraction : elle DIFFuse derrière le bord.",
+  "dessin": "utile",
+  "idee": "Des fronts d'onde droits en points arrivent sur un mur fendu ; derrière la fente, ils repartent en cercles qui s'allument au carillon."
+ },
+ {
+  "id": "0b37215f-5098-4861-bbab-51cb0c38c11f",
+  "astuce": "Calchas devine pour l'armée à Troie ; Tirésias, l'aveugle, pour Thèbes et Œdipe.",
+  "dessin": "non"
+ },
+ {
+  "id": "0b7bd4cd-4b89-43ca-9912-121c1604ac74",
+  "astuce": "Descartes lit juste les signes des coefficients ; Sturm, lui, bâtit toute une suite.",
+  "dessin": "utile",
+  "idee": "La courbe de x³ + x² − x − 1 en points, la suite de ses signes (+ + − −) au-dessus : un seul changement, et l'unique racine positive s'allume en rose."
+ },
+ {
+  "id": "0ce8a641-ab2d-461b-835f-09f6453f100b",
+  "astuce": "De Broglie donne l'onde de matière, Schrödinger son équation, Heisenberg son flou.",
+  "dessin": "utile",
+  "idee": "Une orbite circulaire en points autour d'un noyau ; une onde s'y referme en un nombre entier de bosses, puis la boucle entière s'allume."
+ },
+ {
+  "id": "0cfd1d3f-85d9-4ed8-a4a8-a2ecf278b3f1",
+  "astuce": "Pulitzer écrit, Pritzker bâtit : deux noms voisins, deux métiers.",
+  "dessin": "non"
+ },
+ {
+  "id": "0d14d6c2-4676-41bf-8f67-3753989cb02c",
+  "astuce": "Kate Sheppard, qui mena la pétition de 1893, est sur le billet néo-zélandais de 10 dollars.",
+  "dessin": "possible",
+  "aVerifier": "Kate Sheppard, qui a porté la pétition de 1893, figure bien sur le billet néo-zélandais de 10 dollars."
+ },
+ {
+  "id": "0d38c5d0-2da4-4e85-a3e8-7363f46e4551",
+  "astuce": "Cadence : on conclut. Modulation : on change de ton. Renversement : la basse passe dessus.",
+  "dessin": "utile",
+  "idee": "Trois piles de trois notes sur une portée en points : do-mi-sol, puis le do saute au-dessus, puis le mi — seule la basse change, l'accord reste le même."
+ },
+ {
+  "id": "0db8e39f-8be1-4850-a330-2b9bac2262d1",
+  "astuce": "Un bac sur le Mékong, un feutre d'homme, une limousine noire : c'est L'Amant.",
+  "dessin": "non"
+ },
+ {
+  "id": "0dcff287-e966-4f42-af28-7132c3c7a7e3",
+  "astuce": "Son nom passe au générique avant le titre : « A Hideo Kojima Game ».",
+  "dessin": "non"
+ },
+ {
+  "id": "0ddbb574-8932-4cd5-bcef-b472e9427aba",
+  "astuce": "L'astronome qui mettait la Terre au centre a laissé son théorème dans le cercle : Ptolémée.",
+  "dessin": "utile",
+  "idee": "Un quadrilatère en points inscrit dans un cercle : ses deux diagonales s'allument en rose, les deux paires de côtés opposés en bleu et en vert."
+ },
+ {
+  "id": "0e8f48bc-2243-46f4-b8a3-a448af6ae96b",
+  "astuce": "",
+  "sansAstuce": "Un nom propre et un millésime, sans crochet : rien dans « Palme d'honneur 2025 » ne ramène à De Niro plutôt qu'à un autre acteur de sa génération, et toute phrase ne ferait que redire la réponse.",
+  "dessin": "non",
+  "pourPierre": "Deux Palmes d'honneur ont été remises à Cannes 2025 — De Niro à l'ouverture, Denzel Washington six jours plus tard. Seule la mention « cérémonie d'ouverture » rend la réponse unique : à surveiller si l'énoncé est un jour raccourci."
+ },
+ {
+  "id": "0f4eee4a-d8ad-47d5-a2ee-d4e196c34653",
+  "astuce": "AMARTYA, c'est « a-mortel » en sanskrit : l'économiste des famines s'appelle l'Immortel.",
+  "dessin": "possible",
+  "aVerifier": "Amartya signifie « immortel » en sanskrit (a- privatif + martya, « mortel », de la même racine que le latin mors)."
+ },
+ {
+  "id": "0f90224a-591e-4066-bb36-bcba0269f8e7",
+  "astuce": "Chez Laplace, l'« Exposition » se lit sans équations ; la « Mécanique céleste » en déborde.",
+  "information": "Laplace y règle la question qui inquiétait les astronomes depuis Newton : les lentes irrégularités des orbites de Jupiter et de Saturne sont périodiques, et non le signe d'un système solaire qui se dérègle — la gravitation suffit à le tenir. L'ouvrage a aussi la réputation d'être redoutable : Laplace y écrit volontiers « il est aisé de voir » là où l'on passe des heures, et son traducteur américain Nathaniel Bowditch dut y ajouter des commentaires presque aussi longs que le texte. On raconte enfin que Napoléon, n'y trouvant pas Dieu, s'entendit répondre : « Je n'avais pas besoin de cette hypothèse ».",
+  "pourquoiInformation": "L'ancienne ne faisait que redire l'énoncé — cinq volumes, 1799-1825, Newton traduit en analyse — sans rien apprendre de plus que la réponse.",
+  "dessin": "non",
+  "aVerifier": "Trois points : « Exposition du système du monde » est bien l'ouvrage de Laplace sans équations ; les commentaires de Nathaniel Bowditch sont presque aussi longs que le texte traduit ; le mot à Napoléon est rapporté par la tradition, sans source directe."
+ },
+ {
+  "id": "0f95b213-d56a-4ffc-82a8-87f23d43f454",
+  "astuce": "La VARIANCE est faite de CARRÉS : des écarts deux fois plus grands, et elle quadruple.",
+  "dessin": "utile",
+  "idee": "Des points éparpillés autour de leur moyenne ; sur chaque écart, un carré se remplit de points, puis la moyenne de ces carrés s'allume en rose."
+ },
+ {
+  "id": "1010f062-ebec-4515-8fb7-06d859130995",
+  "astuce": "Harlow a les singes, Bowlby la théorie, Ainsworth la « situation étrange ».",
+  "dessin": "possible"
+ },
+ {
+  "id": "1014d2d3-3206-4bed-8507-2ff44af4234a",
+  "astuce": "Nijinski a chorégraphié « Le Sacre du printemps » : première en 1913, bagarre dans la salle.",
+  "dessin": "non",
+  "pourPierre": "L'astuce cale Nijinski dans les Ballets russes des années 1910 (contre Noureev et Barychnikov), mais ne dit rien du saut de l'énoncé : accroche de contexte plus que mnémotechnique."
+ },
+ {
+  "id": "10641f98-4b4a-45d2-adcc-60ff14737ed7",
+  "astuce": "Les guerres de Religion s'ouvrent en 1562 ; dix ans plus tard, la Saint-Barthélemy : 1572.",
+  "dessin": "non",
+  "pourPierre": "L'accroche s'appuie sur 1562, qui est aussi un distracteur ; l'ancienne citait 1598, autre distracteur. À vider si tu juges le risque trop grand."
+ },
+ {
+  "id": "10bf9240-6200-4869-aa2e-c11bb28e5dd2",
+  "astuce": "Indo-NÉSIE : « nêsos », l'île en grec — les îles de l'Inde. Les Philippines n'en ont que 7 600.",
+  "dessin": "utile",
+  "idee": "L'arc indonésien semé de points, de Sumatra à la Papouasie, avec une échelle sous le trait : plus de 5 000 km d'un bout à l'autre, et les îles qui s'allument par centaines au carillon."
+ },
+ {
+  "id": "11365f9b-7894-4503-ac2e-9d70299bb1df",
+  "astuce": "",
+  "sansAstuce": "Définition qui est sa propre réponse : « la cérémonie annuelle qui récompense les meilleurs jeux vidéo » se traduit mot pour mot par le nom cherché. Aucun procédé ne mène au nom ; il ne reste que l'élimination des trois autres, qui n'apprend rien d'utile une fois la trappe passée.",
+  "dessin": "non",
+  "pourPierre": "L'ancienne astuce rangeait les BAFTA Games Awards du côté du cinéma, à tort ; la seule accroche restante, Geoff Keighley, ne mène pas au nom — dis-le si tu en veux une quand même."
+ },
+ {
+  "id": "11b70300-1458-4f49-a95c-563846d08bb8",
+  "astuce": "BARTÓK, presque un BARDE : il va de village en village ramasser les chansons.",
+  "dessin": "possible",
+  "pourPierre": "Crochet de son et non étymologie — « barde » et « Bartók » n'ont aucun lien — mais Bartók est le seul B des quatre : dis-le si le procédé te gêne."
+ },
+ {
+  "id": "126219f7-e772-46d5-a6bc-50a3fd395cde",
+  "astuce": "« It just works » : Todd Howard vantant Fallout 4 sur scène, et les joueurs en ont fait un mème.",
+  "dessin": "non",
+  "aVerifier": "Origine du mème « It just works » : la présentation de Fallout 4 par Todd Howard (E3 2015, ou une conférence voisine) — à recouper avant de dater."
+ },
+ {
+  "id": "12dde886-4378-4415-bb4c-9add2c167cdc",
+  "astuce": "Nos 33 vertèbres, fois cinq à douze : un serpent, c'est une colonne avec une tête.",
+  "dessin": "utile",
+  "idee": "À gauche une colonne humaine de 33 vertèbres comptées une à une ; à droite un serpent déroulé dont les vertèbres s'allument par dizaines au tic, jusqu'à dépasser cinq à dix fois la pile de gauche."
+ },
+ {
+  "id": "1365bee9-a9ee-4d58-a0c9-ae68246010d2",
+  "astuce": "Mach 1 : Yeager, 1947. Mach 2 : Crossfield, 1953. Armstrong et Glenn, eux, iront dans l'espace.",
+  "dessin": "possible",
+  "aVerifier": "Scott Crossfield premier à Mach 2 le 20 novembre 1953, sur le Douglas D-558-2 Skyrocket : fait très établi, mais non recoupé à une source ici."
+ },
+ {
+  "id": "137d3778-27bd-4714-a518-f183ad62fd48",
+  "astuce": "SOx et NOx, la paire qui rime : les pluies acides. CO2 et méthane, eux, réchauffent.",
+  "dessin": "utile",
+  "idee": "Une cheminée lâche des points de soufre et d'azote qui montent dans un nuage, s'y teintent en rose, puis retombent en pluie sur une forêt dont les aiguilles pâlissent au carillon."
+ },
+ {
+  "id": "1493f3d3-ac49-40b1-a8a4-9b61c231c045",
+  "astuce": "Son museau ne ressemble à aucune bête connue : on l'appelle « l'animal SÉTHIEN ».",
+  "dessin": "possible",
+  "pourPierre": "L'animal séthien est un vrai crochet pour le nom, mais rien dans l'astuce ne relie Seth au meurtre d'Osiris ni au chaos : à garder ou vider selon toi."
+ },
+ {
+  "id": "157e8ba7-1ba5-4c1c-8bed-e96a411292d1",
+  "astuce": "Zarathoustra montre les deux : le surhomme en modèle, le dernier homme en repoussoir.",
+  "dessin": "non"
+ },
+ {
+  "id": "1592467d-9fe5-41fd-82b3-fd91dfab1bb5",
+  "astuce": "Coulomb les charges, Ohm les circuits, Snell la lumière : pour les gaz, Boyle-Mariotte.",
+  "dessin": "utile",
+  "idee": "Une seringue bouchée en trois états — volume plein, moitié, quart — et sous chacune le produit P × V compté en points : le même tas à chaque fois."
+ },
+ {
+  "id": "159358d5-f2d9-4619-9b5f-567d8f2ba629",
+  "astuce": "Sn, le SoN de l'étain : plié, il crisse — c'est le « cri de l'étain ».",
+  "dessin": "non"
+ },
+ {
+  "id": "15dee5a0-58dc-4fd3-a116-58415a5975d0",
+  "astuce": "",
+  "sansAstuce": "Nom propre sans crochet. La question donne déjà le rôle d'enfant et l'Oscar ; aucun procédé ne mène de « l'enfant d'Indiana Jones » aux syllabes de son nom plutôt qu'aux trois autres.",
+  "dessin": "non",
+  "pourPierre": "Le seul angle que j'aie trouvé est qu'il jouait aussi Data dans Les Goonies. C'est une belle anecdote, mais elle demande de savoir ce que la question demande déjà : je m'abstiens. À toi de dire si tu la veux quand même."
+ },
+ {
+  "id": "15ec9138-51a5-4f1e-b654-0c990428a072",
+  "astuce": "Les Vanes sont des dieux, les Nains des forgerons : les ennemis des Ases, ce sont les Jötunn.",
+  "dessin": "possible"
+ },
+ {
+  "id": "16faa70c-580a-4943-b3d4-591e1aef58dd",
+  "astuce": "Overwatch, c'est Blizzard ; Rainbow Six, Ubisoft ; Call of Duty, Activision. Valorant : Riot.",
+  "dessin": "non",
+  "information": "Longtemps studio d'un seul jeu — League of Legends, lancé en 2009 —, Riot Games signe avec Valorant son premier jeu de tir. Il y mêle les manches à désamorçage de bombe héritées de Counter-Strike et des personnages dotés de pouvoirs, les agents. Sa bêta fermée, dont l'accès se gagnait en regardant des diffusions sur Twitch, lui a valu une audience record avant même sa sortie. Source : https://fr.wikipedia.org/wiki/Valorant",
+  "pourquoiInformation": "L'ancienne ne faisait que répéter la question et la réponse — le genre, le studio, la date — sans rien apprendre de plus.",
+  "aVerifier": "Dans l'information réécrite : l'accès à la bêta fermée par les diffusions Twitch et son record d'audience, à recouper."
+ },
+ {
+  "id": "173220f6-ecd0-4e8d-8eaa-9983e58fa798",
+  "astuce": "Nash, Harsanyi et Selten : Nobel 1994. Schelling et Aumann l'auront aussi, onze ans plus tard.",
+  "dessin": "possible"
+ },
+ {
+  "id": "17416a54-2fca-4e7f-8f23-830fd2d95f59",
+  "astuce": "Ingres, Gros et Gérard furent tous ses élèves : le maître du néoclassicisme, c'est David.",
+  "dessin": "non"
+ },
+ {
+  "id": "18bf0bcf-c31d-4b38-b743-f3be358c3eda",
+  "astuce": "L'American Mathematical Society a refusé l'adhésion de Nicolas Bourbaki : il n'existait pas.",
+  "dessin": "non",
+  "aVerifier": "Le refus d'adhésion de « Nicolas Bourbaki » par l'American Mathematical Society est une anecdote très rapportée, dont je n'ai pas la source de première main."
+ },
+ {
+  "id": "19e48de6-2ccc-465d-87f9-3868ab978ad1",
+  "astuce": "L'Âne d'or est d'Apulée, la Pharsale de Lucain, les Métamorphoses d'Ovide : reste le Satiricon.",
+  "dessin": "non"
+ },
+ {
+  "id": "19f908b8-c75a-4cb1-b89d-a7aadbba9e75",
+  "astuce": "ISO-MÉTRIQUE = même MESURE, taille comprise. Sans la taille, elles sont juste semblables.",
+  "dessin": "utile",
+  "idee": "Deux triangles de tailles différentes, mêmes angles marqués au même nombre de points ; un troisième, superposable au petit, se pose dessus au carillon pour dire la congruence."
+ },
+ {
+  "id": "19f9e93b-609e-4f97-96d9-8e5eec7bc531",
+  "astuce": "Verdi a écrit son Requiem pour le premier anniversaire de la mort de Manzoni.",
+  "dessin": "non"
+ },
+ {
+  "id": "1a59bd85-cc04-46b5-827b-a7206a8f34b6",
+  "astuce": "Trous noirs en 2015, étoiles à neutrons en 2017 : la première détection n'avait aucune lumière.",
+  "dessin": "utile",
+  "idee": "Deux sphères en spirale se rapprochent et fusionnent ; 36 et 29 points de masse se rassemblent en 62, et les 3 qui restent s'échappent en ondes concentriques au carillon."
+ },
+ {
+  "id": "1a834a48-313c-425b-9b9d-9c4ff7398cdd",
+  "astuce": "Hooke a nommé la cellule dans du liège ; Leeuwenhoek, lui, a vu les premières bêtes vivantes.",
+  "dessin": "possible"
+ },
+ {
+  "id": "1ba03b52-5ce2-4ff7-a9b4-0cdc5cac8198",
+  "astuce": "Samuel Ryder a payé la coupe avec sa fortune faite en sachets de graines à un penny.",
+  "dessin": "non"
+ },
+ {
+  "id": "1c50300a-32d3-4a97-8107-f8554220e47e",
+  "astuce": "Spielberg l'a pris comme acteur dans Rencontres du troisième type : ce Français, c'est Truffaut.",
+  "dessin": "non"
+ },
+ {
+  "id": "1cfd9ee8-b746-43e2-ade0-4b3fdcdc5fb9",
+  "astuce": "L'édit de Nantes en 1598, le couteau de Ravaillac douze ans plus tard : 1610.",
+  "dessin": "non"
+ },
+ {
+  "id": "1d2c1747-35f0-4d9f-bffd-75358dbdc498",
+  "astuce": "Robinson est de Defoe ; Gulliver, de Swift — « swift », rapide, pour qui voyage sans cesse.",
+  "dessin": "possible"
+ },
+ {
+  "id": "1db8312e-14a8-49fc-b8ec-715dd4211bc4",
+  "astuce": "Deux Nobel d'Afrique du Sud : Gordimer en 1991, Coetzee en 2003 — l'écrivaine d'abord.",
+  "dessin": "non"
+ },
+ {
+  "id": "1e7daa36-fde0-4316-bfcf-8cacab447b32",
+  "astuce": "Ils étaient deux frères : Edmond a fondé l'académie en mémoire de Jules, mort avant lui.",
+  "dessin": "utile",
+  "idee": "Dix couverts s'allument un à un autour d'une table de restaurant, puis quarante fauteuils en vis-à-vis : le Goncourt contre l'Académie française."
+ },
+ {
+  "id": "1e95ff20-567b-486a-be8c-6962dd94fffb",
+  "astuce": "Hailé Sélassié perd face à Mussolini en 1936 ; Ménélik II avait battu l'Italie en 1896.",
+  "dessin": "non"
+ },
+ {
+  "id": "1ee85901-cbb0-4398-af30-312649be4d5e",
+  "astuce": "La seule hormone gazeuse porte un nom d'hydrocarbure : éthylène, comme éthane ou propylène.",
+  "dessin": "utile",
+  "idee": "D'une banane mûre, des points de gaz montent vers un avocat dur posé à côté, qui passe du vert clair au sombre."
+ },
+ {
+  "id": "1fc5f15d-9f54-4af6-b497-135fe3c39557",
+  "astuce": "Marc Aurèle écrit ses Pensées ; c'est Hadrien dont Yourcenar écrit les Mémoires.",
+  "dessin": "non"
+ },
+ {
+  "id": "20172d95-a850-496b-8fc0-0573d5767f67",
+  "astuce": "À la tête du Portique : Zénon d'abord, puis Cléanthe, puis Chrysippe.",
+  "dessin": "possible"
+ },
+ {
+  "id": "204f205a-00b5-4a00-a3f7-6c5f747e2124",
+  "astuce": "Heimdall garde le pont, Tyr donne sa main au loup, Baldr tombe sous le gui.",
+  "dessin": "non",
+  "pourPierre": "Elle tient surtout par l'élimination de Heimdall et Tyr, et sa fin redit la question : à vider si tu la juges trop proche, faute de crochet sur le nom de Baldr."
+ },
+ {
+  "id": "206d1f2b-fa26-44ac-8c40-bea981329c7c",
+  "astuce": "Les Mariannes creusent le Pacifique ; l'Atlantique a Porto Rico, presque un Everest.",
+  "dessin": "utile",
+  "idee": "La silhouette de l'Everest, retournée, descend dans la fosse et dépasse le fond de près de 500 mètres : la fosse est presque aussi profonde que l'Everest est haut."
+ },
+ {
+  "id": "20a354f5-4ce5-4927-bcd0-5e2d2c33800c",
+  "astuce": "C'est Ostwald qui définit le catalyseur : il change la vitesse sans figurer dans le bilan.",
+  "dessin": "utile",
+  "idee": "Deux molécules se posent sur une plaque de platine, repartent unies et plus vite, la plaque comptant les mêmes points qu'au départ.",
+  "aVerifier": "L'attribution à Ostwald de la définition moderne du catalyseur (vers 1894) : c'est Berzelius qui avait forgé le mot « catalyse » en 1835."
+ },
+ {
+  "id": "20b9539c-e3d1-4b6f-9d68-7fdf5bedfc44",
+  "astuce": "West Side Story : Sondheim écrit les paroles, Bernstein la musique.",
+  "information": "West Side Story transpose Roméo et Juliette dans l'Upper West Side de Manhattan, où s'affrontent deux bandes, les Jets et les Sharks. Bernstein dirige par ailleurs l'Orchestre philharmonique de New York de 1958 à 1969, où ses « Young People's Concerts » sont diffusés à la télévision. L'adaptation au cinéma, en 1961, remporte dix Oscars.",
+  "pourquoiInformation": "L'ancienne ne faisait que redire la question : le nom, l'œuvre, l'année et Robbins, tous déjà dans l'énoncé. Rien ne s'y apprenait.",
+  "dessin": "non"
+ },
+ {
+  "id": "20e93a9f-3bb9-4575-8f1f-841645f7f91d",
+  "astuce": "Ans Botha entraînait van Niekerk à 74 ans : une arrière-grand-mère pour un record du monde.",
+  "dessin": "possible",
+  "aVerifier": "L'âge d'Ans Botha en 2016 (74 ans, née en 1942) et le fait qu'elle était alors arrière-grand-mère."
+ },
+ {
+  "id": "2135a557-af9f-4ff8-b347-a3562a108ab7",
+  "astuce": "Le loup-garou de Harry Potter, Fenrir Greyback, porte le nom de ce loup qui avale Odin.",
+  "dessin": "non"
+ },
+ {
+  "id": "21b9d70e-6295-417d-8feb-7908b4e4d344",
+  "astuce": "Périclès, « entouré de gloire » : peri, autour, et kléos, la gloire — un siècle à son nom.",
+  "dessin": "non"
+ },
+ {
+  "id": "21de904c-3169-49e7-8fb6-011de048fb84",
+  "astuce": "Hayek partage le Nobel 1974 avec Myrdal, social-démocrate : les deux camps primés ensemble.",
+  "dessin": "non"
+ },
+ {
+  "id": "22642312-ad87-4833-a3f4-9e0f000b519b",
+  "astuce": "ALICE vise les ions lourds, LHCb le quark b : restent les deux généralistes, ATLAS et CMS.",
+  "dessin": "possible"
+ },
+ {
+  "id": "22956159-f2af-4770-89e0-7fb5c8e50dc0",
+  "astuce": "Un quart de la France en surface, deux fois et demie sa population : le Bangladesh.",
+  "dessin": "utile",
+  "idee": "La France en contour pâle, le Bangladesh au quart de sa surface posé dedans, puis les habitants en points qui tombent : 68 millions d'un côté, 170 de l'autre.",
+  "aVerifier": "Les ordres de grandeur : environ 148 000 km² contre 552 000 pour la France, 170 millions d'habitants contre 68."
+ },
+ {
+  "id": "244e4dee-f235-4ee5-a12b-b10b4799f7f7",
+  "astuce": "Utrecht clôt la succession d'Espagne, Westphalie la guerre de Trente Ans.",
+  "dessin": "non"
+ },
+ {
+  "id": "24ce2730-521f-4cf9-b408-01a5c5544e69",
+  "astuce": "",
+  "dessin": "possible",
+  "sansAstuce": "Le seul mécanisme qui s'y prêtait, le relèvement post-glaciaire, vaut autant pour la Finlande, proposée aussi ; le record tient à une convention de décompte, que l'information dit déjà."
+ },
+ {
+  "id": "24d5d19b-d59b-46a8-8f97-518476d323eb",
+  "astuce": "Whale + hippo : le clade Whippomorpha réunit baleines et hippopotames.",
+  "dessin": "utile",
+  "idee": "Un arbre où hippopotame et baleine partent du même rameau, pendant que l'ours, le chimpanzé et le castor s'écartent sur des branches lointaines."
+ },
+ {
+  "id": "2529cfe4-a185-479f-b4d6-20e9379de826",
+  "astuce": "Becker a ses déviants, Merton ses fonctions, Parsons son système ; Goffman, son théâtre.",
+  "dessin": "possible"
+ },
+ {
+  "id": "255fca9a-8a0e-43e2-8cee-cd4b2dd52178",
+  "astuce": "« D'incolores idées vertes dorment furieusement » : grammaticale et absurde, phrase de Chomsky.",
+  "dessin": "non"
+ },
+ {
+  "id": "25ba63d0-d651-4c43-816f-2f7348f3ecc5",
+  "astuce": "Nadar fait les portraits, Brassaï le Paris de nuit, Atget les rues vides au petit jour.",
+  "dessin": "non"
+ },
+ {
+  "id": "266bb240-478b-4897-b263-03c86baa7b44",
+  "astuce": "Frigg, l'épouse d'Odin, est une Ase ; la Vane au collier, c'est Freyja.",
+  "dessin": "non"
+ },
+ {
+  "id": "278ce33f-661e-4b1a-bfb2-8b6c62d0a578",
+  "astuce": "",
+  "sansAstuce": "Un nom propre récent, sans étymologie ni anecdote qui l'accroche : toute phrase ne ferait que redire « l'actrice d'Emilia Pérez ».",
+  "information": "L'Espagnole Karla Sofía Gascón, née en 1972, a fait l'essentiel de sa carrière dans les telenovelas mexicaines avant de tenir le rôle-titre d'« Emilia Pérez », comédie musicale en espagnol réalisée par le Français Jacques Audiard. Le film récolte treize nominations aux Oscars 2025, un record pour un film non anglophone, et en remporte deux ; Gascón repart sans statuette. À Cannes, en 2024, le prix d'interprétation féminine avait été partagé entre ses quatre actrices principales : Gascón, Zoë Saldaña, Selena Gomez et Adriana Paz.",
+  "pourquoiInformation": "L'ancienne recopiait la question mot pour mot — le film, la nomination, la première personne ouvertement transgenre — sans rien ajouter.",
+  "dessin": "non",
+  "aVerifier": "Le compte des Oscars d'« Emilia Pérez » : treize nominations pour deux récompenses."
+ },
+ {
+  "id": "27cbb525-240b-491a-807e-e794b0177b89",
+  "astuce": "",
+  "sansAstuce": "Un titre d'ouvrage savant face à trois titres du même domaine : rien n'accroche, sinon la mémoire du titre lui-même. Toute phrase partirait de Port-au-Prince, que la question donne déjà, pour arriver à « haïtien ».",
+  "dessin": "non"
+ },
+ {
+  "id": "283ad0d5-9d65-4997-b6da-dda35e6388cc",
+  "astuce": "Plus longues côtes et plus longue frontière du monde : deux records de longueur au Canada.",
+  "dessin": "utile",
+  "idee": "Sur un globe en points, le trait droit du 49e parallèle file du Pacifique au lac des Bois, suit les Grands Lacs jusqu'à l'Atlantique, puis le second tronçon dessine l'Alaska ; à côté, la frontière Russie-Chine n'arrive qu'à la moitié.",
+  "aVerifier": "Le Canada détient le plus long littoral du monde (environ 200 000 km, îles arctiques comprises)."
+ },
+ {
+  "id": "296d3378-8bf2-4443-8feb-733b2df82404",
+  "astuce": "Vienne 1815 chez Metternich, Berlin 1878 chez Bismarck : chaque congrès a son hôte.",
+  "dessin": "non"
+ },
+ {
+  "id": "2aaf1205-9f5d-461b-9fb7-53a0bc4b525f",
+  "astuce": "Compte les pentagones d'un ballon de foot : douze, autant que les faces du dodécaèdre.",
+  "dessin": "utile",
+  "idee": "Les douze faces pentagonales d'un dodécaèdre s'allument une à une au tic, le compte s'arrête à douze au carillon ; un ballon de foot pâle reste en décor derrière."
+ },
+ {
+  "id": "2bbf2cab-6569-4b9e-890d-1bec47d21c1a",
+  "astuce": "« Quarante ans que je cours après Sidney », lance Denzel Washington, la statuette en main.",
+  "dessin": "non",
+  "aVerifier": "La phrase du discours de 2002 : « Forty years I've been chasing Sidney, they finally give it to me… »"
+ },
+ {
+  "id": "2bd203ea-1aee-486e-b6f5-f8f2259df9b6",
+  "astuce": "L'auteur de Bullshit Jobs, c'est lui : Graeber passe des dettes aux emplois inutiles.",
+  "information": "Graeber renverse l'ordre habituel : avant la monnaie, et avant le troc, il y a la dette. Les tablettes mésopotamiennes tiennent des comptes de créances des millénaires avant la première pièce frappée, et le troc généralisé, posé par Adam Smith comme l'état de nature de l'économie, ne s'observe nulle part comme système. De là une histoire morale plutôt qu'économique : les mots de la dette sont ceux de la faute et du péché, et les royaumes antiques effaçaient périodiquement les ardoises pour éviter que leur population ne tombe en servitude pour dettes. Source : https://fr.wikipedia.org/wiki/David_Graeber",
+  "pourquoiInformation": "L'ancienne reprenait l'énoncé presque mot pour mot — le nom, Occupy, le titre, 2011, « conteste le récit classique » — sans jamais dire ce que le livre démontre. Le joueur relisait la question.",
+  "dessin": "non"
+ },
+ {
+  "id": "2bd263fc-ceb9-4fa9-8ba2-99a967482f0f",
+  "astuce": "En 2023, les Springboks gagnent quart, demie et finale par un point à chaque fois.",
+  "dessin": "possible"
+ },
+ {
+  "id": "2bd7d3e8-c229-44e0-a065-eab4c86a1296",
+  "astuce": "Ghiberti gagne les portes du baptistère ; Brunelleschi prend sa revanche avec la coupole.",
+  "dessin": "utile",
+  "idee": "La coupole monte par anneaux de briques posés en arête-de-poisson, chaque anneau tenant seul sur le précédent ; le sol reste vide, sans un point d'échafaudage."
+ },
+ {
+  "id": "2ca45bc8-d8f9-476c-bea1-247819f0098d",
+  "astuce": "Plus d'un championnat du monde sur deux depuis 1959 : le curling masculin est canadien.",
+  "information": "Le championnat du monde masculin naît en 1959 sous le nom de Scotch Cup, et n'oppose alors que le Canada à l'Écosse ; les équipes canadiennes remportent les premières éditions et n'ont plus quitté le haut du tableau. Le vivier explique l'écart : le championnat national canadien, le Brier, se joue depuis 1927 devant des salles pleines, quand le curling reste ailleurs un sport de niche. La sélection qui part aux mondiaux doit donc d'abord gagner chez elle, ce qui est souvent le plus dur. Source : https://fr.wikipedia.org/wiki/Championnats_du_monde_de_curling",
+  "pourquoiInformation": "L'ancienne redisait la réponse et rien d'autre — « le Canada domine avec 36 titres, loin devant la Suède » — soit l'énoncé retourné. Elle n'apprenait pas pourquoi.",
+  "dessin": "utile",
+  "idee": "Trente-six pierres de curling roses s'alignent une à une au tic sur la glace, puis la pile suédoise, bien plus courte, se pose d'un souffle à côté.",
+  "aVerifier": "« Plus d'un sur deux » : 36 titres pour 67 éditions de 1959 à 2026 (2020 annulée), soit 54 %. Dans l'information, la Scotch Cup de 1959 à deux nations et le Brier depuis 1927.",
+  "pourPierre": "L'astuce convertit 36 titres en « plus d'un sur deux » plutôt que d'accrocher quelque chose : à toi de dire si ce n'est pas l'énoncé retourné, auquel cas elle se vide."
+ },
+ {
+  "id": "2cd29c9e-a029-46be-9ab3-69756a479b75",
+  "astuce": "Pessimiste contre Hegel : pas d'esprit qui sait où il va, une volonté qui veut sans voir.",
+  "dessin": "possible"
+ },
+ {
+  "id": "2d2da0db-5e89-4d5f-a57e-9ac05061be40",
+  "astuce": "L'infini se compte en alephs, la lettre hébraïque choisie par Cantor lui-même.",
+  "dessin": "possible"
+ },
+ {
+  "id": "2d319df4-2400-47f9-8629-e758494e5041",
+  "astuce": "Émotionnelle, c'est Goleman ; fluide, c'est Cattell : Sternberg, lui, finit par le concret.",
+  "dessin": "possible"
+ },
+ {
+  "id": "2d3e903f-f42f-4999-a2e8-9ec9c9d30cbd",
+  "astuce": "Bohr quantifie l'atome un an avant la Grande Guerre : 1914 moins un, soit 1913.",
+  "information": "Le modèle tient l'électron sur des orbites d'énergie fixée : il ne rayonne qu'en sautant de l'une à l'autre, et chaque saut donne une raie précise du spectre de l'hydrogène — la formule que Balmer avait trouvée sans l'expliquer tombe alors juste. Bohr arrivait de chez Rutherford, à Manchester, dont le noyau venait de remplacer l'atome en pudding ; le Nobel de physique lui vient en 1922. Le modèle, lui, ne résiste pas aux atomes plus lourds : la mécanique quantique de 1925-1926 le remplace et n'en garde que les niveaux d'énergie. Source : https://fr.wikipedia.org/wiki/Modèle_de_Bohr",
+  "pourquoiInformation": "L'ancienne redisait l'énoncé en une phrase — 1913, orbites quantifiées, spectre de l'hydrogène — sans dire ce que le modèle prédit, ni ce qu'il devait à Rutherford, ni ce qui l'a remplacé.",
+  "dessin": "non"
+ },
+ {
+  "id": "2d87967b-e501-46de-9bcf-37d243743a0b",
+  "astuce": "Le poing de 1976 dans l'œil de García Márquez, c'est lui : Mario Vargas Llosa.",
+  "dessin": "non"
+ },
+ {
+  "id": "2d8bdaa1-1261-4a6a-878e-5def0cd1098f",
+  "astuce": "Overwatch, c'est la brigade de héros du jeu, chargée de veiller sur le monde.",
+  "dessin": "non"
+ },
+ {
+  "id": "2ddcb40b-6a12-4058-b514-c1ab5ee54534",
+  "astuce": "« Neruda » est un pseudonyme pris au poète tchèque Jan Neruda ; le Chilien s'appelait Reyes.",
+  "dessin": "non",
+  "aVerifier": "Le pseudonyme emprunté à Jan Neruda est l'hypothèse la plus répandue, et Neruda l'a confirmée tard ; son état civil est Ricardo Eliécer Neftalí Reyes Basoalto."
+ },
+ {
+  "id": "2e5109b6-ced0-4d67-a200-72e151a7b688",
+  "astuce": "Révélée seconde d'un télécrochet de la BBC en 2008, elle finit oscarisée : Jessie Buckley.",
+  "dessin": "non"
+ },
+ {
+  "id": "2f0eae38-f66f-4b31-a889-9b37ad18a3d9",
+  "astuce": "Isis protège, Sekhmet détruit, Maât mesure : la balance de l'au-delà, c'est elle.",
+  "dessin": "utile",
+  "idee": "Une balance à deux plateaux : la plume se pose, le cœur se pose en face, le fléau penche puis s'immobilise à l'horizontale au carillon."
+ },
+ {
+  "id": "2f8bb2e1-6c9d-49bf-83bf-c409680ffc2d",
+  "astuce": "Volstead, l'alcool ; Glass-Steagall, les banques ; Wagner, les syndicats ; Smoot-Hawley, la douane.",
+  "dessin": "possible",
+  "idee": "Cent caisses de marchandises sur un quai ; soixante s'effacent une à une entre 1929 et 1934, et il n'en reste que quarante au carillon.",
+  "pourPierre": "J'ai remplacé l'accroche « Ferris Bueller » (le prof y ânonne « Hawley-Smoot ») par une grille qui écarte les trois autres lois pour tout le monde ; si le film te parle davantage, il peut revenir."
+ },
+ {
+  "id": "30ab4a41-abe1-47a3-b180-64871820a46f",
+  "astuce": "Entré en Test à seize ans, sorti après son 200e : vingt-quatre ans de carrière, Tendulkar.",
+  "dessin": "utile",
+  "idee": "Cent petites battes s'allument au tic en deux rangées, cinquante et une en encre pour les Tests et quarante-neuf en rose pour les ODI, la centième au carillon."
+ },
+ {
+  "id": "31201e47-2e23-444a-b68c-037545e7768f",
+  "astuce": "Le H du logo CH dit Hockey, pas Habitants : Club de Hockey Canadien, 24 coupes.",
+  "dessin": "possible"
+ },
+ {
+  "id": "3151087a-2d67-44e1-87d4-58a3065e14f4",
+  "astuce": "Trop vieux pour la Fields à 41 ans, Wiles a eu l'Abel en 2016 : celui-là n'a pas d'âge.",
+  "dessin": "possible",
+  "aVerifier": "Wiles, né en avril 1953, achève sa preuve en septembre 1994 (41 ans) ; plaque d'argent de l'UMI en 1998, prix Abel 2016."
+ },
+ {
+  "id": "31d34edb-163d-486e-8207-eb7b1d906afd",
+  "astuce": "Un drone s'est écrasé à ses talons en slalom nocturne, Italie 2015 : Marcel Hirscher.",
+  "dessin": "non"
+ },
+ {
+  "id": "31e5aa6b-d686-4afb-896a-58e490efb56a",
+  "astuce": "SchumPÉTER : l'innovation fait tout péter, puis reconstruit — la destruction créatrice.",
+  "dessin": "possible"
+ },
+ {
+  "id": "31e90bcf-8002-4011-b62f-816471415305",
+  "astuce": "",
+  "sansAstuce": "L'énoncé décrit déjà « celui qui domine » et « celui qui le sert » : la réponse est sa propre définition, et toute astuce la redirait.",
+  "information": "Le passage vient du chapitre sur la conscience de soi : deux consciences s'affrontent pour être reconnues, et celle qui cède par peur de mourir devient servante. Puis tout se renverse : la maîtrise jouit de choses déjà préparées, ne touche plus au monde et perd prise sur lui ; la servitude, en travaillant la matière, s'y découvre comme puissance et apprend ce que le maître ne sait plus faire. Hegel écrit Herrschaft und Knechtschaft, maîtrise et servitude : il ne s'agit pas d'une institution, mais de deux positions. Le texte doit sa fortune française au séminaire d'Alexandre Kojève, dans les années 1930, que suivaient Lacan, Bataille et Queneau, et d'où le passage gagne l'existentialisme et le marxisme. Source : https://fr.wikipedia.org/wiki/Dialectique_du_maître_et_de_l'esclave",
+  "pourquoiInformation": "L'ancienne reprenait l'énoncé presque mot pour mot — maître qui jouit passivement, dépendance, liberté par le travail — en ajoutant seulement la date. Rien sur la lutte pour la reconnaissance, d'où part le passage, ni sur sa postérité.",
+  "dessin": "possible"
+ },
+ {
+  "id": "32b8d268-dc6b-4968-90ab-47a8208dad46",
+  "astuce": "id fait Doom, Valve Half-Life, Bethesda Fallout ; Blizzard, StarCraft et World of Warcraft.",
+  "dessin": "non"
+ },
+ {
+  "id": "3303dada-15d7-4625-8b19-40011f7f120a",
+  "astuce": "",
+  "sansAstuce": "Nom propre sans crochet : ni l'étymologie ni le chiffre de 9 126 points n'aident à retrouver Kevin Mayer plutôt qu'un autre décathlonien, et redire qu'il détient le record depuis 2018 ne ferait que reformuler la question.",
+  "dessin": "non",
+  "pourPierre": "La seule accroche que j'aie trouvée — « Šebrle passe 9 000 points le premier, en 2001 » — fait retrouver Šebrle, pas Mayer. Laissée vide ; dis-moi si tu la veux quand même."
+ },
+ {
+  "id": "342920e6-3efc-489c-8532-06aaaf2cedfa",
+  "astuce": "Wilde le dandy, Stoker le vampire, Beckett l'attente, Joyce une journée à Dublin.",
+  "dessin": "non"
+ },
+ {
+  "id": "3514646a-bd38-4a42-a02b-098a35430664",
+  "astuce": "Tocqueville annonce dès 1835 que l'Amérique et la Russie tiendront chacune la moitié du monde.",
+  "dessin": "non",
+  "aVerifier": "La prédiction sur les Anglo-Américains et les Russes, qui se partageront « les destinées de la moitié du monde », clôt le tome I (1835)."
+ },
+ {
+  "id": "355d7018-23d5-4f69-987c-55ab9b83f964",
+  "astuce": "Abstrait vers 1911, Kandinsky précède le Carré noir de Malevitch (1915) et les grilles de Mondrian.",
+  "dessin": "non"
+ },
+ {
+  "id": "361639cd-e2d7-4a33-96f2-28752a5e3fe2",
+  "astuce": "Communiste exilé en France, Niemeyer y a bâti le siège du PCF et le Volcan du Havre.",
+  "dessin": "possible",
+  "aVerifier": "Niemeyer a conçu le siège du PCF, place du Colonel-Fabien à Paris, et l'Espace Oscar-Niemeyer dit « Le Volcan » au Havre ; il quitte le Brésil pour la France sous la dictature, à la fin des années 1960."
+ },
+ {
+  "id": "3667a822-170a-40a2-a2d3-4e8bdf428180",
+  "astuce": "Le Clézio 2008, Modiano 2014, Ernaux 2022 : à Modiano le Paris trouble de l'Occupation.",
+  "dessin": "non"
+ },
+ {
+  "id": "36743ce2-3b4c-470e-a28c-5cf9e5a9a4ee",
+  "astuce": "Wright fait SimCity, Molyneux Populous, Sawyer RollerCoaster Tycoon : Civilization, c'est Meier.",
+  "dessin": "non"
+ },
+ {
+  "id": "3774ef05-9784-4406-b519-e22cc94a976f",
+  "astuce": "Legnano est en LOMBARDIE : la ligue qui y bat l'empereur est la LOMBARDE.",
+  "dessin": "utile",
+  "idee": "Carte du nord de l'Italie : les communes lombardes s'allument une à une autour de Milan, Legnano en rose, et la flèche impériale venue du nord se brise sur elles."
+ },
+ {
+  "id": "37929538-1f4b-400a-b172-7a8d447248d0",
+  "astuce": "Germaine Tillion a écrit une opérette en déportation : « Le Verfügbar aux Enfers ».",
+  "dessin": "non",
+  "aVerifier": "« Le Verfügbar aux Enfers », opérette-revue écrite en cachette à Ravensbrück en 1944."
+ },
+ {
+  "id": "37adabd3-5eed-49df-adc1-ea0771df1a51",
+  "astuce": "Yharnam ne saigne que sur PlayStation : Bloodborne est resté une exclusivité Sony.",
+  "dessin": "non",
+  "aVerifier": "Bloodborne toujours exclusif PlayStation (aucun portage PC ni autre console) à la date de mise en ligne."
+ },
+ {
+  "id": "384cfddb-0ecf-4239-b327-70924fe762ff",
+  "astuce": "Le jour du 5 000 m d'Emil, Dana Zátopková, née le même jour que lui, gagne aussi l'or.",
+  "dessin": "possible",
+  "aVerifier": "Emil Zátopek et Dana Zátopková sont nés le 19 septembre 1922 ; elle gagne le javelot à Helsinki le 24 juillet 1952, le jour du 5 000 m d'Emil."
+ },
+ {
+  "id": "38925856-cfcf-49fd-baab-dc596b037d44",
+  "astuce": "Minos règne en Crète, Priam à Troie, Pélops nomme le Péloponnèse : le père de Thésée, c'est Égée.",
+  "dessin": "possible"
+ },
+ {
+  "id": "38ffe228-ab3e-4e4c-962b-b560ff66ea82",
+  "astuce": "Ses amis l'appelaient « Modi », qui sonne comme « maudit » : Modigliani.",
+  "dessin": "possible",
+  "aVerifier": "Le surnom « Modì » et son jeu de mots avec « maudit » sont rapportés par ses proches de Montparnasse."
+ },
+ {
+  "id": "3982e4a7-0552-462a-a1cd-8d8e8e643447",
+  "astuce": "Planck le corps noir, Becquerel la radioactivité, Hahn la fission : à Einstein le photoélectrique.",
+  "dessin": "utile",
+  "idee": "Un faisceau de points jaunes frappe une plaque de métal ; à chaque impact un électron rose jaillit de la surface, et la grêle d'électrons s'achève au carillon."
+ },
+ {
+  "id": "39acafb0-bbad-4a82-b5fb-dfd66e153611",
+  "astuce": "Même dynastie pour le vase Ming et la Muraille en briques : les Ming savaient cuire l'argile.",
+  "dessin": "utile",
+  "idee": "Deux pans de muraille côte à côte : à gauche le talus de terre battue des Qin, à droite le mur de briques crénelé des Ming, qui s'allume en rose au carillon."
+ },
+ {
+  "id": "39b0b90e-0c5e-4a9a-a21c-f37ae2317b7e",
+  "astuce": "Java : deux fois la population de la France sur un quart de sa superficie.",
+  "dessin": "utile",
+  "idee": "France et Java tracées à la même échelle ; la France se remplit de 68 points, Java en reçoit 151 sur une surface quatre fois plus petite.",
+  "aVerifier": "Java, 128 000 km² pour environ 151 millions d'habitants ; France métropolitaine, 551 000 km² pour 68 millions — la superficie de Java est d'un peu moins d'un quart."
+ },
+ {
+  "id": "39fc4d8b-58d3-49ce-80f0-d3a2e745e3ce",
+  "astuce": "« Barbare » vient du grec bárbaros : celui dont la langue fait « bar-bar », donc l'étranger.",
+  "dessin": "non"
+ },
+ {
+  "id": "3a886c83-58c5-42f7-a121-d42f1dc1d060",
+  "astuce": "Angry Birds et Clash of Clans sont finlandais ; Candy Crush est suédois, comme Minecraft.",
+  "dessin": "possible"
+ },
+ {
+  "id": "3add2631-a1df-41dd-bb89-fa55f3b907d7",
+  "astuce": "Le gros RPG polonais, c'est The Witcher ; le belge, c'est Baldur's Gate 3, par Larian.",
+  "dessin": "non"
+ },
+ {
+  "id": "3b7962ca-b543-4ea6-ae64-cd4530191d3e",
+  "astuce": "Seul joueur à avoir gagné au moins trois fois chacun des quatre tournois majeurs : Djokovic.",
+  "dessin": "utile",
+  "idee": "Deux colonnes de trophées qu'on compte, 24 pour Djokovic contre 22 pour Nadal, les deux derniers de la colonne rose s'allumant au carillon.",
+  "aVerifier": "Djokovic est le seul homme à compter au moins trois titres dans chacun des quatre majeurs (10 à Melbourne, 3 à Roland-Garros, 7 à Wimbledon, 4 à l'US Open)."
+ },
+ {
+  "id": "3ce95523-cdac-4c5d-a4d0-ed210127fac0",
+  "astuce": "Type 1 : l'usine à insuline est détruite. Type 2 : elle tourne, mais le corps n'écoute plus.",
+  "dessin": "utile",
+  "idee": "Un îlot du pancréas, ses cellules bêta en rose ; des points rouges viennent les effacer une à une, et la dernière s'éteint au carillon."
+ },
+ {
+  "id": "3e303e57-67af-4775-b735-c87be8489d8a",
+  "astuce": "",
+  "dessin": "non",
+  "sansAstuce": "Nom propre sans crochet : le seul fait saillant, première Française nobélisée, est déjà dans l'information, et l'accroche « Condé, Nobel alternatif 2018 » gravait une mauvaise proposition à côté du mot Nobel."
+ },
+ {
+  "id": "3e8337d7-bdb1-4293-aaeb-33ca34416c12",
+  "astuce": "Ørsted : le courant fait bouger l'aiguille. Faraday, onze ans après : l'aimant fait le courant.",
+  "dessin": "utile",
+  "idee": "Un fil tendu au-dessus d'une boussole : au passage du courant, l'aiguille pivote d'un quart de tour et se met en travers du fil."
+ },
+ {
+  "id": "3e88cc0d-840f-4f8a-bb5f-46a2a141e8b3",
+  "astuce": "Verstappen est le plus jeune vainqueur d'un Grand Prix, Vettel le plus jeune champion.",
+  "dessin": "non",
+  "aVerifier": "Vettel reste le plus jeune champion tant que le titre 2026 ne revient pas à plus jeune que 23 ans et 4 mois (Antonelli, par exemple)."
+ }
+]

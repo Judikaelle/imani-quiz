@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.80.1",
+    date: "2026-11-14",
+    heure: "17:57",
+    pousseur: "Pierre",
+    title: "Cinq cents astuces de plus",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Les lots 3 et 4 sont faits&nbsp;: 447 astuces nouvelles**, pour les dernières questions faciles et les premières moyennes. 53 questions sont restées sans astuce, chacune avec sa raison écrite, et 77 explications ont été refaites. Au lot 3, les 109 astuces trop longues ont été resserrées plutôt que réécrites&nbsp;: on garde l’accroche quand elle est bonne, on coupe le délayage.",
+      },
+      {
+        kind: "changement",
+        text: "**Toutes les tranches ont eu leur relecture adverse**, y compris celles écrites avant une interruption&nbsp;: faute de savoir lesquelles l’avaient eue, toutes l’ont repassée. 43 réserves et 126 faits à vérifier attendent une relecture humaine avant d’entrer dans la base de Hyphe&nbsp;; rien n’y est écrit.",
+      },
+    ],
+  },
+  {
     version: "0.80.0",
     date: "2026-11-13",
     heure: "15:40",
