@@ -14,6 +14,8 @@ import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { type DuelSound, useEffetsDuJeu } from "@/components/quiz/duel-sounds";
 import { TimeAnnouncer } from "@/components/quiz/time-announcer";
 import { texteDuChrono } from "@/lib/a11y/announce";
+import { annonceDeQuestion, annonceDuVerdict } from "@/lib/a11y/annonces-de-question";
+import { AnnonceVivante } from "@/components/quiz/annonce-vivante";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { BoutonSignaler } from "@/components/signalement/bouton-signaler";
 import { propositionRecevable } from "@/lib/duel/chrono";
@@ -202,6 +204,32 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
         </div>
       )}
       {!corrige && phase === "reponse" && <TimeAnnouncer secondsLeft={restant} saignee />}
+      {/*
+       * Une seule région pour la question et son verdict : ils se succèdent,
+       * et deux régions polies parleraient l'une sur l'autre. Le verdict
+       * paraissait sans être annoncé — on validait sa certitude, et l'on
+       * n'entendait plus rien (voir lib/a11y/annonces-de-question.ts).
+       */}
+      <AnnonceVivante
+        texte={
+          corrige
+            ? annonceDuVerdict({
+                correct: corrige.correct,
+                horsDelai: !!corrige.horsDelai,
+                gagne: corrige.points - corrige.saignee,
+                bonneReponse: corrige.bonneReponse,
+              })
+            : etat.question
+              ? annonceDeQuestion({
+                  phase,
+                  numero: etat.currentIndex + 1,
+                  total: etat.total,
+                  enonce: etat.question.question,
+                  propositions: propositions.length ? propositions : null,
+                })
+              : ""
+        }
+      />
 
       <div className="mb-4 flex items-center justify-between gap-4 text-sm text-muted-foreground">
         <span className="flex items-center gap-2.5">
@@ -415,6 +443,26 @@ function Corrige({
   const gagne = corrige.points - corrige.saignee;
   const dernier = etat.currentIndex + 1 >= etat.total;
 
+  /*
+   * LE FOCUS NE TOMBE PLUS SUR <body>. On valide sa certitude sur une tuile
+   * que la correction démonte aussitôt : le focus retombait au début du
+   * document, et le clavier devait retraverser l'écran pour avancer.
+   *
+   * Sur le bouton suivant, et non sur le verdict : la manette ne reprend la
+   * main que lorsque le focus est perdu, et un verdict focalisé l'aurait
+   * laissée sur un texte où A ne fait rien. Ce bouton est sa cible d'entrée
+   * (`data-gamepad-default`) : clavier et manette arrivent au même endroit.
+   * Le verdict, lui, se dit dans la région vivante de l'écran.
+   *
+   * Seulement si le focus est perdu : on ne l'arrache pas à qui l'a posé
+   * ailleurs entre-temps.
+   */
+  const suivant = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const ici = document.activeElement;
+    if (!ici || ici === document.body) suivant.current?.focus();
+  }, []);
+
   return (
     <div className="ui-arrivee candy-card p-6">
       <div className="mb-4 flex flex-wrap items-baseline gap-3">
@@ -460,8 +508,16 @@ function Corrige({
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <button
+          ref={suivant}
           type="button"
           data-gamepad-default=""
+          // Entrée tenue enfoncée sur la tuile de certitude se répète ici,
+          // sur un bouton que le focus vient d'atteindre : sans cette garde,
+          // la répétition passait le verdict avant qu'on l'ait entendu. Un
+          // tremblement fait tenir la touche plus longtemps qu'on ne croit.
+          onKeyDown={(e) => {
+            if (e.repeat && (e.key === "Enter" || e.key === " ")) e.preventDefault();
+          }}
           onClick={() => void agir(() => suivanteSoloAction(etat.id), "next")}
           className="candy-btn px-6 py-2.5 text-sm text-white"
           style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
