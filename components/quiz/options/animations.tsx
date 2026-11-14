@@ -143,7 +143,7 @@ function ApercuDeSaignee({
         {etat && couches.barre && <SangDeLaBarre etat={etat} />}
       </div>
       <p className="text-sm font-extrabold">Combien de cœurs a une pieuvre ?</p>
-      <p className="min-h-8 text-[0.7rem] font-black" style={{ color: "var(--candy-lose)" }}>
+      <p className="min-h-8 text-[0.7rem] font-black" style={{ color: "var(--candy-lose-texte)" }}>
         {etat
           ? `Temps écoulé, mais la question reste ouverte — −${etat.cumul} pt${etat.cumul > 1 ? "s" : ""} pour l’instant.`
           : " "}

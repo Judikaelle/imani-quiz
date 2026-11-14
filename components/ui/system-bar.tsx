@@ -292,7 +292,7 @@ export function SystemBar() {
                   await abandonner();
                   router.push(h, { transitionTypes: [NAV_BACK] });
                 }}
-                className="candy-btn px-6 py-3 text-base text-white"
+                className="candy-btn px-6 py-3 text-base text-[var(--candy-ink)]"
                 style={{ background: "var(--candy-lose)", borderColor: "var(--candy-p2-deep)" }}
               >
                 Quitter

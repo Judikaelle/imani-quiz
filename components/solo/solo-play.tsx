@@ -339,7 +339,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
                       );
                     }}
                     className={`ui-arrivee candy-btn block w-full break-words px-6 py-5 text-left disabled:cursor-default ${tailleDeProposition(choix)} ${
-                      bonne || mauvais || choisi ? "text-white" : verrouille ? "bg-card/40 opacity-50" : "bg-card"
+                      bonne || mauvais || choisi ? "text-[var(--candy-ink)]" : verrouille ? "bg-card/40 opacity-50" : "bg-card"
                     }`}
                     style={{
                       animationDelay: `${i * 70}ms`,
@@ -369,7 +369,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
                   faire quoi que ce soit. */}
               <p
                 className={`mb-3 text-xs ${tempsEcoule ? "font-black" : "text-muted-foreground"}`}
-                style={tempsEcoule ? { color: "var(--candy-lose)" } : undefined}
+                style={tempsEcoule ? { color: "var(--candy-lose-texte)" } : undefined}
               >
                 {tempsEcoule
                   ? `Chaque seconde coûte maintenant : −${saignee} pt${saignee > 1 ? "s" : ""} pour l'instant.`
@@ -409,7 +409,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
           )}
 
           {tempsEcoule && monPick === null && !corrige && (
-            <p className="mb-4 text-xs font-black" style={{ color: "var(--candy-lose)" }}>
+            <p className="mb-4 text-xs font-black" style={{ color: "var(--candy-lose-texte)" }}>
               {horsGrace
                 ? "Temps écoulé — la question se referme."
                 : `Temps écoulé, mais la question reste ouverte — chaque seconde coûte : −${saignee} pt${saignee > 1 ? "s" : ""} pour l'instant.`}
@@ -468,7 +468,7 @@ function Corrige({
       <div className="mb-4 flex flex-wrap items-baseline gap-3">
         <p
           className="candy-title text-3xl"
-          style={{ color: corrige.correct ? "var(--candy-win)" : "var(--candy-lose)" }}
+          style={{ color: corrige.correct ? "var(--candy-win-texte)" : "var(--candy-lose-texte)" }}
         >
           {corrige.correct ? "Juste" : corrige.horsDelai ? "Trop tard" : "Raté"}
         </p>
@@ -519,7 +519,7 @@ function Corrige({
             if (e.repeat && (e.key === "Enter" || e.key === " ")) e.preventDefault();
           }}
           onClick={() => void agir(() => suivanteSoloAction(etat.id), "next")}
-          className="candy-btn px-6 py-2.5 text-sm text-white"
+          className="candy-btn px-6 py-2.5 text-sm text-[var(--candy-ink)]"
           style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
         >
           {dernier ? "Voir le bilan" : "Question suivante ›"}

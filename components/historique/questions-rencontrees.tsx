@@ -89,7 +89,7 @@ export function QuestionsRencontrees({ questions, filtreInitial = "toutes" }: { 
             type="button"
             onClick={rejouer}
             disabled={enCours}
-            className="candy-btn px-5 py-2 text-sm text-white disabled:opacity-60"
+            className="candy-btn px-5 py-2 text-sm text-[var(--candy-ink)] disabled:opacity-60"
             style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
           >
             {enCours ? "On prépare…" : `🎯 Rejouer ${visibles.length > 1 ? "ces questions" : "cette question"}`}
@@ -106,7 +106,7 @@ export function QuestionsRencontrees({ questions, filtreInitial = "toutes" }: { 
               <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <p className="flex-1 text-lg font-black leading-snug">{q.question}</p>
                 {q.ratees > 1 && (
-                  <span className="shrink-0 text-xs font-black" style={{ color: "var(--candy-lose)" }}>
+                  <span className="shrink-0 text-xs font-black" style={{ color: "var(--candy-lose-texte)" }}>
                     ratée {q.ratees} fois
                   </span>
                 )}
@@ -122,7 +122,7 @@ export function QuestionsRencontrees({ questions, filtreInitial = "toutes" }: { 
                   </span>
                 )}
                 {rattrapee && (
-                  <span className="shrink-0 text-xs font-black" style={{ color: "var(--candy-win)" }}>
+                  <span className="shrink-0 text-xs font-black" style={{ color: "var(--candy-win-texte)" }}>
                     ✓ rattrapée
                   </span>
                 )}
@@ -132,14 +132,14 @@ export function QuestionsRencontrees({ questions, filtreInitial = "toutes" }: { 
                 <span>
                   <span className="text-xs uppercase tracking-widest text-muted-foreground">La bonne</span>
                   <br />
-                  <span className="font-bold" style={{ color: "var(--candy-win)" }}>
+                  <span className="font-bold" style={{ color: "var(--candy-win-texte)" }}>
                     « {q.answer} »
                   </span>
                 </span>
                 <span>
                   <span className="text-xs uppercase tracking-widest text-muted-foreground">Ta dernière réponse</span>
                   <br />
-                  <span className="font-bold" style={{ color: q.derniere.correct ? "var(--candy-win)" : "var(--candy-lose)" }}>
+                  <span className="font-bold" style={{ color: q.derniere.correct ? "var(--candy-win-texte)" : "var(--candy-lose-texte)" }}>
                     {q.derniere.choice ? `« ${q.derniere.choice} »` : "—"} {q.derniere.correct ? "✓" : "✗"}
                   </span>
                 </span>
@@ -147,7 +147,7 @@ export function QuestionsRencontrees({ questions, filtreInitial = "toutes" }: { 
                   <span>
                     <span className="text-xs uppercase tracking-widest text-muted-foreground">Ton erreur d&apos;avant</span>
                     <br />
-                    <span className="font-bold" style={{ color: "var(--candy-lose)" }}>
+                    <span className="font-bold" style={{ color: "var(--candy-lose-texte)" }}>
                       « {erreur.choice} »
                     </span>
                   </span>

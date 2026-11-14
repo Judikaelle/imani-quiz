@@ -524,12 +524,12 @@ function Classement({
                 <p className="mb-2 font-bold">{q.question}</p>
                 <div className="mb-2 flex flex-wrap gap-x-8 gap-y-1 text-sm">
                   <span>
-                    Réponse&nbsp;: <span className="font-black" style={{ color: "var(--candy-win)" }}>{q.answer}</span>
+                    Réponse&nbsp;: <span className="font-black" style={{ color: "var(--candy-win-texte)" }}>{q.answer}</span>
                   </span>
                   {lu.moi ? (
                     <span data-ma-reponse="">
                       Ta réponse&nbsp;:{" "}
-                      <span className="font-black" style={{ color: lu.moi.correct ? "var(--candy-win)" : "var(--candy-lose)" }}>
+                      <span className="font-black" style={{ color: lu.moi.correct ? "var(--candy-win-texte)" : "var(--candy-lose-texte)" }}>
                         {lu.moi.choice ?? "—"} {lu.moi.correct ? "✓" : "✗"}
                       </span>
                     </span>
@@ -549,7 +549,7 @@ function Classement({
                       <span key={x.username}>
                         {k > 0 ? ", " : ""}
                         <span className="font-bold text-foreground">{playerName(x.username)}</span>{" "}
-                        <span style={{ color: "var(--candy-lose)" }}>« {x.choice ?? "—"} »</span>
+                        <span style={{ color: "var(--candy-lose-texte)" }}>« {x.choice ?? "—"} »</span>
                       </span>
                     ))}
                     .
@@ -583,7 +583,7 @@ function Classement({
             href="/multi"
             transitionTypes={[NAV_BACK]}
             data-gamepad-default=""
-            className="candy-btn px-8 py-4 text-lg text-white"
+            className="candy-btn px-8 py-4 text-lg text-[var(--candy-ink)]"
             style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
           >
             Nouvelle partie

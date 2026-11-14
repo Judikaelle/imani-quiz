@@ -144,6 +144,27 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.80.4",
+    date: "2026-11-14",
+    heure: "19:45",
+    pousseur: "Pierre",
+    title: "Le texte se lit sur le vert, le bleu et le rouge",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Le blanc posé sur le vert, le bleu et le rouge du jeu ne se lisait pas**&nbsp;: 2,09&nbsp;:&nbsp;1 sur le vert, 2,34 sur le bleu, 3,05 sur le rouge, là où il en faut 4,5. C’était «&nbsp;Valider&nbsp;», «&nbsp;Rejouer&nbsp;», «&nbsp;Quitter&nbsp;», la proposition qu’on vient de choisir et, en Entraînement, la correction elle-même. Ces libellés s’écrivent maintenant à l’encre sombre&nbsp;: 9,60&nbsp;:&nbsp;1 sur le bouton vert, mesuré sur la page. Trente et un endroits.",
+      },
+      {
+        kind: "correctif",
+        text: "**Le vert et le rouge écrits en texte passent par leur version lisible.** Sur un fond clair, «&nbsp;Juste&nbsp;» et «&nbsp;Raté&nbsp;», la bonne réponse du récapitulatif, la saignée qui coule tombaient sous 3&nbsp;:&nbsp;1 — le verdict fait maintenant 6,49&nbsp;:&nbsp;1. Rien ne change sur les fonds sombres, où ils se lisaient déjà. Quarante-huit endroits.",
+      },
+      {
+        kind: "changement",
+        text: "**Deux tests gardent la règle**, pour qu’un nouvel écran ne la rouvre pas&nbsp;: plus de blanc sur un aplat vif, plus de vert ni de rouge bruts en texte. Le premier recalcule aussi les contrastes depuis la feuille de style, et tombera si une couleur change sans que la règle suive.",
+      },
+    ],
+  },
+  {
     version: "0.80.3",
     date: "2026-11-14",
     heure: "19:23",

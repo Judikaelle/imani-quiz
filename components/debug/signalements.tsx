@@ -82,13 +82,13 @@ function CarteDeQuestion({ q }: { q: QuestionSignalee }) {
   return (
     <li className="candy-card flex flex-col gap-3 p-5" data-question-signalee={q.questionId}>
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="rounded-full px-2 py-0.5 text-xs font-black text-white" style={{ background: "var(--candy-lose)" }}>
+        <span className="rounded-full px-2 py-0.5 text-xs font-black text-[var(--candy-ink)]" style={{ background: "var(--candy-lose)" }}>
           {q.signalements.length} signalement{q.signalements.length > 1 ? "s" : ""}
         </span>
         <p className="min-w-0 flex-1 font-bold">{q.enonce}</p>
       </div>
       <p className="text-sm">
-        Réponse attendue&nbsp;: <span className="font-black" style={{ color: "var(--candy-win)" }}>{q.reponse}</span>
+        Réponse attendue&nbsp;: <span className="font-black" style={{ color: "var(--candy-win-texte)" }}>{q.reponse}</span>
         <span className="ml-3 font-mono text-[0.7rem] text-muted-foreground">{q.questionId}</span>
       </p>
 
@@ -109,7 +109,7 @@ function CarteDeQuestion({ q }: { q: QuestionSignalee }) {
           type="button"
           disabled={enCours}
           onClick={() => demarrer(async () => void (await marquerTraiteeAction(q.questionId, !q.traitee)))}
-          className="candy-btn px-4 py-2 text-xs text-white disabled:opacity-60"
+          className="candy-btn px-4 py-2 text-xs text-[var(--candy-ink)] disabled:opacity-60"
           style={
             q.traitee
               ? { background: "var(--card)", borderColor: "var(--border)", color: "var(--foreground)" }
@@ -195,7 +195,7 @@ function CarteARelire({ q }: { q: QuestionTrouvee }) {
         <p className="min-w-0 flex-1 font-bold">{q.question}</p>
       </div>
       <p className="text-sm">
-        Réponse attendue&nbsp;: <span className="font-black" style={{ color: "var(--candy-win)" }}>{q.answer}</span>
+        Réponse attendue&nbsp;: <span className="font-black" style={{ color: "var(--candy-win-texte)" }}>{q.answer}</span>
         <span className="ml-3 font-mono text-[0.7rem] text-muted-foreground">{q.id}</span>
       </p>
       {constat && <p className="text-xs text-muted-foreground">{constat}</p>}
@@ -219,7 +219,7 @@ function CarteARelire({ q }: { q: QuestionTrouvee }) {
         </button>
       </div>
       {erreurs.length > 0 && (
-        <p role="alert" className="text-xs font-bold" style={{ color: "var(--candy-lose)" }}>
+        <p role="alert" className="text-xs font-bold" style={{ color: "var(--candy-lose-texte)" }}>
           {erreurs.join(" ")}
         </p>
       )}

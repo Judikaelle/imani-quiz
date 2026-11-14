@@ -136,7 +136,7 @@ export function RetoucheQuestion({ id, version, etat }: { id: string; version: s
         <button
           type="submit"
           disabled={enCours}
-          className="candy-btn px-5 py-2 text-xs text-white disabled:opacity-60"
+          className="candy-btn px-5 py-2 text-xs text-[var(--candy-ink)] disabled:opacity-60"
           style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
         >
           {enCours ? "Enregistrement…" : "Enregistrer"}
@@ -153,14 +153,14 @@ export function RetoucheQuestion({ id, version, etat }: { id: string; version: s
       </div>
 
       {resultat && !resultat.ok && (
-        <ul role="alert" className="flex flex-col gap-1 text-sm font-bold" style={{ color: "var(--candy-lose)" }}>
+        <ul role="alert" className="flex flex-col gap-1 text-sm font-bold" style={{ color: "var(--candy-lose-texte)" }}>
           {resultat.erreurs.map((e) => (
             <li key={e}>{e}</li>
           ))}
         </ul>
       )}
       {resultat?.ok && (
-        <p role="status" className="text-sm font-bold" style={{ color: "var(--candy-win)" }}>
+        <p role="status" className="text-sm font-bold" style={{ color: "var(--candy-win-texte)" }}>
           {resultat.champs.length
             ? `Retouche enregistrée : ${resultat.champs.map((c) => CHAMP_LABELS[c]).join(", ")}.`
             : "Rien n'a changé : rien n'a été écrit."}
@@ -179,7 +179,7 @@ function Astuce({ initiale }: { initiale: string }) {
     <label className="flex flex-col gap-1">
       <span className={etiquette}>
         Astuce{" "}
-        <span style={{ color: trop ? "var(--candy-lose)" : undefined }}>
+        <span style={{ color: trop ? "var(--candy-lose-texte)" : undefined }}>
           · {longueur} / {LONGUEUR_CONSEILLEE_ASTUCE} caractères{trop ? ", elle débordera de sa carte" : ""}
         </span>
       </span>

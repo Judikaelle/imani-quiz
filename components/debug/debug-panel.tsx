@@ -112,7 +112,7 @@ export function ProjecteurPanel() {
                   poser({ ...etat, juste: !etat.juste });
                   setPrise((n) => n + 1);
                 }}
-                className="candy-btn px-3 py-1.5 text-xs text-white"
+                className="candy-btn px-3 py-1.5 text-xs text-[var(--candy-ink)]"
                 style={{
                   background: etat.juste ? "var(--candy-win)" : "var(--candy-lose)",
                   borderColor: "var(--border)",

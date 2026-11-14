@@ -25,7 +25,7 @@ export default function Erreur({ error, retry }: { error: Error & { digest?: str
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center px-6 text-center">
       <p className="duel-rise text-xs font-black uppercase tracking-[0.3em] text-muted-foreground">Aïe</p>
-      <h1 className="duel-slam candy-title my-3 text-5xl" style={{ color: "var(--candy-lose)" }}>
+      <h1 className="duel-slam candy-title my-3 text-5xl" style={{ color: "var(--candy-lose-texte)" }}>
         Ça a cassé
       </h1>
       <p className="duel-rise mb-8 text-sm text-muted-foreground" style={{ animationDelay: "200ms" }}>
@@ -37,7 +37,7 @@ export default function Erreur({ error, retry }: { error: Error & { digest?: str
           type="button"
           onClick={retry}
           data-gamepad-default=""
-          className="candy-btn px-8 py-3 text-lg text-white"
+          className="candy-btn px-8 py-3 text-lg text-[var(--candy-ink)]"
           style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
         >
           Réessayer

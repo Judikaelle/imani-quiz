@@ -144,7 +144,7 @@ export function ClassementEnDirect({
               <span className="relative font-mono text-sm font-black text-muted-foreground">
                 {rang}
                 {apres && bouge !== 0 && (
-                  <span className="absolute -top-2.5 left-0 text-[0.6rem]" style={{ color: bouge > 0 ? "var(--candy-win)" : "var(--candy-lose)" }}>
+                  <span className="absolute -top-2.5 left-0 text-[0.6rem]" style={{ color: bouge > 0 ? "var(--candy-win-texte)" : "var(--candy-lose-texte)" }}>
                     {bouge > 0 ? `▲${bouge}` : `▼${-bouge}`}
                   </span>
                 )}

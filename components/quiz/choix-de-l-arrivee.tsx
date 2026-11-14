@@ -45,7 +45,7 @@ export function ChoixDeLArrivee() {
         ))}
       </div>
       <div className="mt-5 flex items-center gap-4">
-        <span key={prise} className="ui-arrivee candy-btn inline-block px-5 py-2 text-sm text-white" style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" }} data-apercu-arrivee="">
+        <span key={prise} className="ui-arrivee candy-btn inline-block px-5 py-2 text-sm text-[var(--candy-ink)]" style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" }} data-apercu-arrivee="">
           Aperçu
         </span>
         <button type="button" onClick={() => setPrise((n) => n + 1)} className="text-xs underline">

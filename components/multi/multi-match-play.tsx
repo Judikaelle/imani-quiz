@@ -174,7 +174,7 @@ function LancerLaSuite({ meneur, username, lancer }: { meneur: string | null; us
         // grisé pour toujours.
         window.setTimeout(() => setEnvoye(false), 3_000);
       }}
-      className="candy-btn mt-8 px-6 py-3 text-base text-white disabled:opacity-60"
+      className="candy-btn mt-8 px-6 py-3 text-base text-[var(--candy-ink)] disabled:opacity-60"
       style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" }}
     >
       {libelle}
@@ -492,7 +492,7 @@ function MultiMatchSummary({
       <p className="duel-rise mb-2 text-center text-xs font-black uppercase tracking-widest text-muted-foreground">
         {playoffLabel(state.maxRounds)}
       </p>
-      <h1 className="ui-arrivee candy-title mb-1 text-center text-5xl sm:text-6xl" style={{ color: jaiGagne ? "var(--candy-win)" : "var(--candy-p2)" }}>
+      <h1 className="ui-arrivee candy-title mb-1 text-center text-5xl sm:text-6xl" style={{ color: jaiGagne ? "var(--candy-win-texte)" : "var(--candy-p2)" }}>
         {outcome}
       </h1>
       <p className="duel-rise mb-8 text-center text-xs text-muted-foreground" style={{ animationDelay: "120ms" }}>
