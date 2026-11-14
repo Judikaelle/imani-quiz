@@ -13,10 +13,10 @@ import { timeAnnouncement } from "@/lib/a11y/announce";
  * Rendre le calcul dans un composant à part, plutôt qu'en ligne, évite que le
  * reste de l'écran de jeu se redessine au rythme du chrono.
  */
-export function TimeAnnouncer({ secondsLeft }: { secondsLeft: number }) {
+export function TimeAnnouncer({ secondsLeft, saignee }: { secondsLeft: number; saignee: boolean }) {
   return (
     <div aria-live="polite" aria-atomic="true" className="sr-only">
-      {timeAnnouncement(secondsLeft) ?? ""}
+      {timeAnnouncement(secondsLeft, { saignee }) ?? ""}
     </div>
   );
 }

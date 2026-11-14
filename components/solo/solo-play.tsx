@@ -13,6 +13,7 @@ import { AstuceEnValeur } from "@/components/quiz/astuce-en-valeur";
 import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { type DuelSound, useEffetsDuJeu } from "@/components/quiz/duel-sounds";
 import { TimeAnnouncer } from "@/components/quiz/time-announcer";
+import { texteDuChrono } from "@/lib/a11y/announce";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { BoutonSignaler } from "@/components/signalement/bouton-signaler";
 import { propositionRecevable } from "@/lib/duel/chrono";
@@ -200,7 +201,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
           </span>
         </div>
       )}
-      {!corrige && phase === "reponse" && <TimeAnnouncer secondsLeft={restant} />}
+      {!corrige && phase === "reponse" && <TimeAnnouncer secondsLeft={restant} saignee />}
 
       <div className="mb-4 flex items-center justify-between gap-4 text-sm text-muted-foreground">
         <span className="flex items-center gap-2.5">
@@ -239,6 +240,9 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
           aria-valuemin={0}
           aria-valuemax={etat.timerSeconds}
           aria-valuenow={restant}
+          // Sans lui, le lecteur d'écran lisait le nombre nu — « 0 » pendant
+          // toute la saignée, sur une question toujours ouverte.
+          aria-valuetext={texteDuChrono(restant, { saignee: true, engage: corrige !== null })}
           className="h-4 w-full overflow-hidden rounded-full border-[3px] border-foreground/15"
           style={{ background: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
         >
