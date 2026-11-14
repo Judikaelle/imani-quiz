@@ -16,6 +16,7 @@ import { TimeAnnouncer } from "@/components/quiz/time-announcer";
 import { texteDuChrono } from "@/lib/a11y/announce";
 import { annonceDeQuestion, annonceDuVerdict } from "@/lib/a11y/annonces-de-question";
 import { AnnonceVivante } from "@/components/quiz/annonce-vivante";
+import { ignorerLaRepetition, useFocusDEntree } from "@/components/quiz/use-focus-d-entree";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { BoutonSignaler } from "@/components/signalement/bouton-signaler";
 import { propositionRecevable } from "@/lib/duel/chrono";
@@ -186,6 +187,13 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
     return () => clearInterval(id);
   }, [horsGrace, corrige, agir, etat.id]);
 
+  /*
+   * Au clavier, le focus suit les étapes de la question comme le curseur de
+   * la manette : sur les propositions quand elles arrivent, sur la
+   * certitude quand on a choisi (voir lib/a11y/focus-d-entree.ts).
+   */
+  useFocusDEntree(corrige || horsGrace ? null : monPick !== null ? "certitude" : phase === "reponse" ? "propositions" : null, `${questionId}`);
+
   // Le temps que la redirection se fasse : rien à montrer d'une séance close.
   if (etat.finie) return null;
 
@@ -324,6 +332,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
                     type="button"
                     disabled={verrouille}
                     data-testid="proposition"
+                  onKeyDown={ignorerLaRepetition}
                     data-gamepad-default={i === 0 && !monPick ? "" : undefined}
                     onClick={() => {
                       setMonPick(choix);
@@ -381,6 +390,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
                     key={opt.value}
                     type="button"
                     data-testid="certitude"
+                  onKeyDown={ignorerLaRepetition}
                     data-gamepad-default={i === 0 ? "" : undefined}
                     onClick={() =>
                       void agir(
@@ -511,13 +521,10 @@ function Corrige({
           ref={suivant}
           type="button"
           data-gamepad-default=""
-          // Entrée tenue enfoncée sur la tuile de certitude se répète ici,
-          // sur un bouton que le focus vient d'atteindre : sans cette garde,
-          // la répétition passait le verdict avant qu'on l'ait entendu. Un
-          // tremblement fait tenir la touche plus longtemps qu'on ne croit.
-          onKeyDown={(e) => {
-            if (e.repeat && (e.key === "Enter" || e.key === " ")) e.preventDefault();
-          }}
+          // Entrée tenue sur la tuile de certitude se répétait ici, sur un
+          // bouton que le focus venait d'atteindre, et passait le verdict
+          // avant qu'on l'ait entendu.
+          onKeyDown={ignorerLaRepetition}
           onClick={() => void agir(() => suivanteSoloAction(etat.id), "next")}
           className="candy-btn px-6 py-2.5 text-sm text-[var(--candy-ink)]"
           style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
