@@ -246,17 +246,27 @@ export function mouvementsDe(
  *   tombent en grand ;
  * - `foule`, à sept ou huit : le projecteur d'avant, inchangé.
  *
+ * Depuis le 14 novembre 2026, de trois à huit, c'est l'`arene` : les joueurs
+ * en hémicycle, l'arc qui s'ouvre avec la table, et chacun qui descend sur sa
+ * tuile (lib/multi/arene.ts) — choisie par Tony sur maquette. Les colonnes,
+ * les urnes et la foule ne sont plus servies ; leur code reste, à Pierre de
+ * dire s'il part. À deux, le face-à-face de Pierre reste : il a ses panneaux
+ * et ses scores en grand.
+ *
  * Le classement, lui, se tient à côté des tuiles dès trois joueurs
  * (components/multi/classement-en-direct.tsx).
  *
  * On compte toute la table, partis compris : leurs réponses données restent à
  * l'écran, et la forme ne change pas en cours de partie.
  */
-export type FormatDuProjecteur = "face" | "colonnes" | "urnes" | "foule";
+export type FormatDuProjecteur = "face" | "colonnes" | "urnes" | "foule" | "arene";
 
 export function formatDuProjecteur(nombreDeJoueurs: number): FormatDuProjecteur {
-  return nombreDeJoueurs <= 2 ? "face" : nombreDeJoueurs <= 4 ? "colonnes" : nombreDeJoueurs <= 6 ? "urnes" : "foule";
+  return nombreDeJoueurs <= 2 ? "face" : "arene";
 }
+
+/** Dans l'Arène, les autocollants des vedettes attendent que leurs figures soient remontées à leur siège. */
+export const VEDETTES_DE_L_ARENE_APRES_MS = 1_400;
 
 export interface Frise {
   /** « Dernière question », en grand, avant que les figures ne tombent — à la finale seulement. */
@@ -327,8 +337,8 @@ export function friseDe(
   } else if (format !== "urnes" && n > 0) {
     // Chacun est déjà à l'écran : la scène s'allonge le temps de lire ce
     // qu'on colle sur lui, et c'est tout.
-    enPlace = verdict + 700;
-    t += n * VEDETTE_EN_PLACE_MS;
+    enPlace = verdict + (format === "arene" ? VEDETTES_DE_L_ARENE_APRES_MS : 700);
+    t = Math.max(t, enPlace + 900) + n * VEDETTE_EN_PLACE_MS;
   }
   const tableau = t;
   const vagues = tableau + AVANT_LA_COURSE_MS;

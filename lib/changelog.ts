@@ -144,6 +144,35 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.81.0",
+    date: "2026-11-18",
+    heure: "16:15",
+    pousseur: "Tony",
+    title: "L’Arène du Multijoueur, et son tour en médailles",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**De trois à huit, le Multijoueur se joue dans l’Arène**&nbsp;: les joueurs siègent sur un arc qui s’ouvre avec la table, de 88° à trois jusqu’au demi-cercle à huit. Chacun s’envole de son siège jusqu’à sa tuile, dans l’ordre des réponses. Les trappes sont celles de la Battle Royale&nbsp;: double battant, «&nbsp;Clac&nbsp;!&nbsp;», chute en vrille, puis retombée du ciel sur son siège. Les bonnes réponses sautent de joie et remontent. Elle remplace les colonnes, les urnes et la foule&nbsp;; le face-à-face reste à deux.",
+      },
+      {
+        kind: "ajout",
+        text: "**Dès deux bonnes réponses, la bataille au temps se court autour de l’Arène, en cadran**&nbsp;: les anneaux sont gradués en secondes, tout le monde avance à la même vitesse, au pas de l’horloge, et chacun s’arrête quand elle affiche son temps de réponse. Un drapeau s’y plante. La première personne arrêtée a répondu la plus vite. Rien ne distingue les coureurs avant leur arrêt, et personne ne sautille en courant.",
+      },
+      {
+        kind: "ajout",
+        text: "**Or, argent, bronze&nbsp;: les arrivées se fêtent, au cou puis au podium, d’une course à l’autre.** Au cou, la médaille tombe sur la figure et l’anneau parcouru s’allume de son métal. Au podium, les trois premières places sautent sur leur marche, l’or au milieu. Au-delà, une pastille «&nbsp;4ᵉ&nbsp;», «&nbsp;5ᵉ&nbsp;». Des ex æquo partagent la médaille, et la suivante saute une place. La médaille reste au cou jusqu’à la fin de la question.",
+      },
+      {
+        kind: "changement",
+        text: "**Dans l’Arène, la bataille au temps court deux fois et demie plus lentement**&nbsp;: elle allait trop vite pour qu’on la suive. L’horloge dit toujours le vrai temps, et la question s’allonge d’autant. Le face-à-face à deux garde son allure.",
+      },
+      {
+        kind: "changement",
+        text: "**Outillage&nbsp;: la forme de la table (`formeDe`) attend son ordre**, écrit par Tony. Ses quatre tests sont mis en attente d’ici là&nbsp;; sans elle, le carton plein, l’hécatombe ou «&nbsp;contre tous&nbsp;» ne changent pas encore la mise en scène.",
+      },
+    ],
+  },
+  {
     version: "0.80.6",
     date: "2026-11-14",
     heure: "20:51",
