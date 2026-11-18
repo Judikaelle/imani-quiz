@@ -11,6 +11,8 @@ import {
   mouvementsDe,
   PAUSE_APRES_LA_QUESTION_MS,
   quandLesAutresAvancent,
+  VEDETTE_EN_PLACE_MS,
+  VEDETTES_DE_L_ARENE_APRES_MS,
   type QuestionAuProjecteur,
   rangsDe,
 } from "./reveal";
@@ -248,15 +250,18 @@ describe("la forme du projecteur selon la table", () => {
     troupeau: null,
   };
 
-  it("face-à-face à deux, colonnes à trois ou quatre, urnes à cinq ou six, la foule au-delà", () => {
-    assert.deepEqual(
-      [2, 3, 4, 5, 6, 7, 8].map(formatDuProjecteur),
-      ["face", "colonnes", "colonnes", "urnes", "urnes", "foule", "foule"],
-    );
+  it("face-à-face à deux, l'Arène de trois à huit", () => {
+    assert.deepEqual([2, 3, 4, 5, 6, 7, 8].map(formatDuProjecteur), ["face", "arene", "arene", "arene", "arene", "arene", "arene"]);
+  });
+
+  it("dans l'Arène, les vedettes se collent une fois les figures remontées à leur siège", () => {
+    const f = friseDe(deuxVedettes, 6, "arene");
+    assert.equal(f.enPlace, f.verdict + VEDETTES_DE_L_ARENE_APRES_MS);
+    assert.ok(f.enPlace! + 2 * VEDETTE_EN_PLACE_MS <= f.tableau, "les deux autocollants avant la course");
   });
 
   it("la foule garde sa scène des vedettes, et ses temps d'avant", () => {
-    const f = friseDe(deuxVedettes, 8);
+    const f = friseDe(deuxVedettes, 8, "foule");
     assert.notEqual(f.vedettes, null);
     assert.equal(f.enPlace, null);
     assert.equal(f.tableau, f.vedettes! + 1_600 + 2 * 900);
@@ -273,7 +278,7 @@ describe("la forme du projecteur selon la table", () => {
   });
 
   it("à cinq ou six, elles se collent sur leur ligne, une fois le tableau rangé", () => {
-    const f = friseDe(deuxVedettes, 5);
+    const f = friseDe(deuxVedettes, 5, "urnes");
     assert.equal(f.vedettes, null);
     assert.ok(f.enPlace! > f.reclassement);
     assert.ok(f.stickerDuTableau >= f.enPlace! + 2 * 900 && f.fin > f.stickerDuTableau);

@@ -8,12 +8,14 @@ import { playerName } from "@/lib/duel/display";
 import type { EtatDePartie, LigneDeRecap } from "@/lib/multi/etat";
 import type { LigneDeClassement } from "@/lib/multi/scoring";
 import { batailleALEcran, courseDe, ordreAvantDe } from "@/lib/multi/course-au-classement";
-import { APRES_LA_LIGNE_MS, AVANT_LE_DEPART_MS, batailleDe, eclairHorsDesVedettes, quandLeTempsSeLit } from "@/lib/multi/bataille-au-temps";
+import { APRES_LA_LIGNE_MS, AVANT_LE_DEPART_MS, batailleDe, eclairHorsDesVedettes, etireeDe, quandLeTempsSeLit } from "@/lib/multi/bataille-au-temps";
 import { lireOrdresVus, ordreDesTuiles } from "@/lib/multi/ordre-des-tuiles";
 import { seriesAvant, type Trappes, trappesDe } from "@/lib/multi/trappes";
 import { BulleSi, classesDeLaTuile, etatDeLaTuile, mouvementDuJeton } from "@/components/multi/trappes";
 import { MONTEE_DE_LA_PREMIERE_MS, phraseDuPodium, podiumDe, ROULEMENT_MS, VICTOIRE_MS } from "@/lib/multi/podium";
 import { SceneColonnes, SceneFace, SceneUrnes } from "@/components/multi/reveal-petites-tables";
+import { SceneArene } from "@/components/multi/arene";
+import { ALLURE_DE_LA_COURSE, DUREE_DU_VOL_MS, feteDe, numeroDeLaCourse } from "@/lib/multi/arene";
 import { ClassementEnDirect } from "@/components/multi/classement-en-direct";
 import { SceneBataille } from "@/components/multi/bataille-au-temps";
 import { PodiumDeLaFinale } from "@/components/multi/podium-de-la-finale";
@@ -105,10 +107,14 @@ export function RevealMulti({
   const avant = useMemo(() => (mouvements ? Object.fromEntries(mouvements.lignes.map((l) => [l.username, l.avant])) : null), [mouvements]);
   // La bataille au temps, dès deux bonnes réponses : la course s'arrête
   // pour elle avant la vague du chrono (lib/multi/bataille-au-temps.ts).
-  const bataille = useMemo(
-    () => (ligne && avant ? batailleDe({ reponses: ligne.reponses, ordre: ordreAvantDe(avant, joueurs), vitesse: ligne.vitesse }) : null),
-    [ligne, avant, joueurs],
-  );
+  // Dans l'Arène, elle court plus lentement (`ALLURE_DE_LA_COURSE`) : tout ce
+  // qui la suit — la course au classement, la frise, ses sons — s'allonge d'autant.
+  const bataille = useMemo(() => {
+    const b = ligne && avant ? batailleDe({ reponses: ligne.reponses, ordre: ordreAvantDe(avant, joueurs), vitesse: ligne.vitesse }) : null;
+    return b && format === "arene" ? etireeDe(b, ALLURE_DE_LA_COURSE) : b;
+  }, [ligne, avant, joueurs, format]);
+  // Les médailles de l'Arène se fêtent au cou, puis au podium, d'une course à l'autre.
+  const fete = useMemo(() => feteDe(numeroDeLaCourse(recap.slice(0, index), joueurs)), [recap, index, joueurs]);
   const course = useMemo(() => {
     if (!ligne || !mouvements || !avant) return null;
     // Sans détail — un récapitulatif d'avant la course —, tout arrive avec la réponse.
@@ -130,11 +136,13 @@ export function RevealMulti({
       joueurs,
       avant,
       series: seriesAvant(recap, index, joueurs),
-      finChute: debutDesTuiles(finale) + joueurs.length * CHUTE_PAR_FIGURE_MS,
+      // Dans l'Arène, les figures volent jusqu'à leur tuile : la première
+      // trappe attend qu'elles s'y soient posées (lib/multi/arene.ts).
+      finChute: debutDesTuiles(finale) + joueurs.length * CHUTE_PAR_FIGURE_MS + (format === "arene" ? DUREE_DU_VOL_MS : 0),
       finale,
       moi: username,
     });
-  }, [ligne, avant, joueurs, recap, index, finale, username]);
+  }, [ligne, avant, joueurs, recap, index, finale, username, format]);
   const frise = useMemo(
     () => (histoire ? friseDe(histoire, joueurs.length, format, course?.duree, trappes?.verdict, finale) : null),
     [histoire, joueurs.length, format, course, trappes, finale],
@@ -262,7 +270,8 @@ export function RevealMulti({
   // Le classement ne quitte plus l'écran (components/multi/classement-en-direct.tsx) :
   // quand la course part, la scène de gauche revient aux tuiles, décidées —
   // sauf le temps de la bataille au temps.
-  const gauche = enBataille && format !== "face" ? "bataille" : scene === "tableau" ? premierTemps : scene;
+  // Dans l'Arène, la bataille ne remplace pas la salle : elle se court autour (lib/multi/arene.ts).
+  const gauche = enBataille && format !== "face" && format !== "arene" ? "bataille" : scene === "tableau" ? premierTemps : scene;
   const petiteTable = { ligne, histoire, frise, trappes, elapsed, joueurs, partis, username, avatarDe };
 
   return (
@@ -323,6 +332,12 @@ export function RevealMulti({
           )}
           {gauche === "face" && (
             <SceneFace {...petiteTable} course={course} avant={avant} mouvements={mouvements} bataille={laBataille} tempsLisible={tempsLisible} />
+          )}
+          {gauche === "arene" && (
+            <SceneArene
+              {...petiteTable}
+              course={bataille && course.bataille ? { bataille, debut: frise.vagues + course.bataille.debut, eclair, fete } : null}
+            />
           )}
           {gauche === "colonnes" && <SceneColonnes {...petiteTable} tempsLisible={tempsLisible} />}
           {gauche === "urnes" && <SceneUrnes {...petiteTable} />}

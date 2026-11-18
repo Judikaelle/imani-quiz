@@ -77,15 +77,15 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
     if (tour < 5) await expect(a.getByText(`Question ${tour + 1}/5`)).toBeVisible({ timeout: 20_000 });
   }
 
-  // Le projecteur s'allume chez les deux, sur la première question : la
-  // foule d'abord, puis le verdict sur les tuiles. À trois — le parti compte,
-  // ses réponses données restent à l'écran —, une colonne chacun
-  // (lib/multi/reveal.ts, `formatDuProjecteur`).
+  // Le projecteur s'allume chez les deux, sur la première question : les
+  // figures descendent sur les tuiles, puis le verdict. À trois — le parti
+  // compte, ses réponses données restent à l'écran —, l'Arène : un siège
+  // chacun sur l'hémicycle (lib/multi/reveal.ts, `formatDuProjecteur`).
   for (const page of [a, b] as Page[]) {
-    await expect(page.locator('[data-reveal-multi][data-format="colonnes"]')).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator('[data-reveal-multi][data-format="arene"]')).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText("Question 1/5")).toBeVisible();
     await expect(page.locator("[data-tuile][data-verdict=juste]").first()).toBeVisible({ timeout: 20_000 });
-    await expect(page.locator("[data-colonne]")).toHaveCount(3);
+    await expect(page.locator("[data-arene] [data-siege]")).toHaveCount(3);
     // Le classement est déjà là, à côté des tuiles : il ne quitte plus l'écran (1er novembre 2026).
     await expect(page.locator("[data-classement-en-direct] [data-ligne]")).toHaveCount(3);
   }
@@ -247,10 +247,10 @@ test("sept bots à la création, lancée depuis le salon : le projecteur à huit
     }
   }
 
-  // Le projecteur à huit : les figures tombent sur les tuiles.
-  await expect(page.locator("[data-reveal-multi]")).toBeVisible({ timeout: 40_000 });
+  // Le projecteur à huit : l'Arène, huit sièges sur le demi-cercle.
+  await expect(page.locator('[data-reveal-multi][data-format="arene"]')).toBeVisible({ timeout: 40_000 });
   await expect(page.locator("[data-tuile][data-verdict=juste]").first()).toBeVisible({ timeout: 20_000 });
-  expect(await page.locator("[data-tuile] [data-joueur]").count()).toBeGreaterThanOrEqual(6);
+  await expect(page.locator("[data-arene] [data-joueur]")).toHaveCount(8);
 
   await page.getByRole("button", { name: "Passer au classement" }).click();
   await expect(page.locator("[data-classement]")).toHaveCount(8, { timeout: 20_000 });
