@@ -10,6 +10,11 @@
 > culture générale sans aucune question, dont la liaison partait seule.
 > Rien ne touche la production.
 >
+> **L'étape 2 est en cours** : la base `tricky-quiz-questions` est créée par
+> Pierre, et sa structure migrée (24 tables, aucune question — l'import se fait
+> à la bascule). `lib/db/cible.ts` la reconnaît nommément, et refuse toujours
+> la base de Hyphe. Reste le test de restauration, par Pierre.
+>
 > Écrit les 20 et 21 novembre 2026 à partir des décisions de Pierre. Ce qui est une décision de Pierre est marqué comme
 > tel ; le reste est une proposition, marquée **[proposé]**.
 >
@@ -61,7 +66,10 @@ endroits qui lisent le corpus ne changent pas.
 
 ## Ce qu'on transfère, mesuré
 
-Mesuré sur la sauvegarde de Hyphe du 10 novembre 2026 :
+Mesuré sur la sauvegarde de Hyphe du 10 novembre 2026, **espace `pierre`** —
+celui que Tricky Quiz lit en production, confirmé par Pierre le 20 novembre
+2026 (son adresse est masquée chez Vercel, et ne pouvait pas se vérifier
+d'ici). L'import lit le même espace.
 
 | | |
 |---|---|

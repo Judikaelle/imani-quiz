@@ -65,3 +65,43 @@ export function exigerUneBaseLocale(url: string | undefined, quoi: string): stri
   }
   return url;
 }
+
+/**
+ * Les bases de questions distantes qui appartiennent à Tricky Quiz — et elles
+ * seules, par leur nom d'hôte entier.
+ *
+ * Les questions de culture générale passent de Hyphe à Tricky Quiz, dans une
+ * base à lui (décision de Pierre des 20 et 21 novembre 2026,
+ * docs/superpowers/specs/2026-11-20-transfert-du-corpus-design.md). Sa
+ * migration doit être permise ; celle de la base de Hyphe, toujours refusée.
+ * Le script est le même, et seul le fichier d'environnement dit laquelle il
+ * vise : la liste est le seul moyen de les distinguer qui ne dépende pas
+ * d'une bonne lecture de ce fichier.
+ *
+ * Ajouter une base ici, c'est dire qu'elle appartient à Tricky Quiz. Ça passe
+ * par un commit.
+ */
+export const BASES_DE_QUESTIONS_DE_TRICKY: readonly string[] = ["tricky-quiz-questions-judikaelle.aws-eu-west-1.turso.io"];
+
+/** Accepte un fichier local, ou une base de questions de Tricky Quiz ; refuse tout le reste. */
+export function exigerUneBaseDeQuestionsDeTricky(url: string | undefined, quoi: string): string {
+  if (!url) throw new Error(`${quoi} : TURSO_DATABASE_URL n'est pas déclarée.`);
+  if (estLocale(url)) return url;
+  let hote = "";
+  try {
+    hote = new URL(url).host;
+  } catch {
+    // Une adresse illisible n'est pas une base qu'on reconnaît.
+  }
+  if (BASES_DE_QUESTIONS_DE_TRICKY.includes(hote)) return url;
+  throw new Error(
+    [
+      `${quoi} : refusé sur ${url.split("?")[0]}.`,
+      "",
+      "Seules les bases de questions de Tricky Quiz se migrent d'ici, nommément",
+      "(BASES_DE_QUESTIONS_DE_TRICKY, lib/db/cible.ts). Une autre base distante est",
+      "celle de Hyphe, qui se migre depuis son propre dépôt — ou une erreur de",
+      "fichier d'environnement.",
+    ].join("\n"),
+  );
+}

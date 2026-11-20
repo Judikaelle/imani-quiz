@@ -56,9 +56,15 @@ describe("une migration vers la base de Hyphe", () => {
     assert.doesNotMatch(r.stdout, /DISTANTE/, "le script a annoncé sa cible : il était parti migrer");
   });
 
-  it("npm run db:migrate:content refuse toute base distante", () => {
+  it("npm run db:migrate:content refuse toute base distante qui n'est pas la base de questions de Tricky Quiz", () => {
+    // La règle était « toute base distante » ; depuis le 20 novembre 2026, la
+    // base de questions de Tricky Quiz se migre d'ici, nommément
+    // (exigerUneBaseDeQuestionsDeTricky). Celle de Hyphe — ou n'importe quelle
+    // autre — reste refusée, et avant d'avoir rien annoncé ni touché.
     const r = lancer("lib/db/migrate.ts", { TURSO_DATABASE_URL: "libsql://contenu.invalid" });
     assert.notEqual(r.status, 0);
-    assert.match(r.stderr, /refusé sur une base distante/);
+    assert.match(r.stderr, /refusé sur libsql:\/\/contenu\.invalid/);
+    assert.match(r.stderr, /Seules les bases de questions de Tricky Quiz/);
+    assert.doesNotMatch(r.stdout, /DISTANTE/, "le script a annoncé sa cible : il était parti migrer");
   });
 });
