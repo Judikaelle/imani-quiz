@@ -12,13 +12,13 @@ import { APRES_LA_LIGNE_MS, AVANT_LE_DEPART_MS, batailleDe, eclairHorsDesVedette
 import { lireOrdresVus, ordreDesTuiles } from "@/lib/multi/ordre-des-tuiles";
 import { seriesAvant, type Trappes, trappesDe } from "@/lib/multi/trappes";
 import { BulleSi, classesDeLaTuile, etatDeLaTuile, mouvementDuJeton } from "@/components/multi/trappes";
-import { MONTEE_DE_LA_PREMIERE_MS, phraseDuPodium, podiumDe, ROULEMENT_MS, VICTOIRE_MS } from "@/lib/multi/podium";
+import { mancheDe, type SonDuRecap, sonsDe, tempsDe } from "@/lib/multi/recap-gros-plan";
 import { SceneColonnes, SceneFace, SceneUrnes } from "@/components/multi/reveal-petites-tables";
 import { SceneArene } from "@/components/multi/arene";
 import { ALLURE_DE_LA_COURSE, DUREE_DU_VOL_MS, feteDe, numeroDeLaCourse } from "@/lib/multi/arene";
 import { ClassementEnDirect } from "@/components/multi/classement-en-direct";
 import { SceneBataille } from "@/components/multi/bataille-au-temps";
-import { PodiumDeLaFinale } from "@/components/multi/podium-de-la-finale";
+import { RecapGrosPlan } from "@/components/multi/recap-gros-plan";
 import {
   type Autocollant as DonneesDAutocollant,
   CHUTE_PAR_FIGURE_MS,
@@ -58,7 +58,7 @@ export function RevealMulti({
   partieId: string;
   etat: EtatDePartie;
   recap: LigneDeRecap[];
-  /** Le classement de la partie, celui de la page de fin : le podium de la finale le suit. */
+  /** Le classement de la partie, celui de la page de fin : le récap de la finale le suit. */
   classement: LigneDeClassement[];
   username: string;
   playFx: (sound: DuelSound, volume?: number) => void;
@@ -122,10 +122,21 @@ export function RevealMulti({
       ligne.detail ?? Object.fromEntries(mouvements.lignes.map((l) => [l.username, { retard: 0, reponse: l.apres - l.avant, mise: 0, chrono: 0, serie: 0 }]));
     return courseDe({ avant, detail, reponses: ligne.reponses, joueurs, partis, premiere: mouvements.premiere, bataille: bataille?.duree });
   }, [ligne, mouvements, avant, joueurs, partis, bataille]);
-  // La dernière question s'annonce, et la partie finit sur son podium
-  // (lib/multi/podium.ts), selon le classement de la partie — celui de la page de fin.
+  // La dernière question s'annonce, et la partie finit sur le Récap en gros
+  // plan (lib/multi/recap-gros-plan.ts) : la courbe de toute la partie, ses
+  // basculements, le sacre — selon le classement de la partie, celui de la page de fin.
   const finale = index >= etat.totalQuestions - 1;
-  const podium = finale && classement.length ? podiumDe(classement) : null;
+  const grosPlan = useMemo(() => {
+    if (!finale || !classement.length || !joueurs.length) return null;
+    const M = mancheDe(
+      recap,
+      joueurs,
+      classement.filter((l) => l.rang === 1).map((l) => l.username),
+      playerName,
+    );
+    const T = tempsDe(M);
+    return { M, T, sons: sonsDe(M, T) };
+  }, [finale, classement, joueurs, recap]);
   // Les trappes et le face-à-face : quand chaque tuile tombe, puis la bonne
   // (lib/multi/trappes.ts). Le verdict de la frise vient d'elles.
   const trappes = useMemo(() => {
@@ -144,8 +155,8 @@ export function RevealMulti({
     });
   }, [ligne, avant, joueurs, recap, index, finale, username, format]);
   const frise = useMemo(
-    () => (histoire ? friseDe(histoire, joueurs.length, format, course?.duree, trappes?.verdict, finale) : null),
-    [histoire, joueurs.length, format, course, trappes, finale],
+    () => (histoire ? friseDe(histoire, joueurs.length, format, course?.duree, trappes?.verdict, finale, grosPlan?.T.fin) : null),
+    [histoire, joueurs.length, format, course, trappes, finale, grosPlan],
   );
   // Les sons de la course : un dépassement sur plusieurs à la fois suffit.
   const sonsDeLaCourse = useMemo(() => {
@@ -212,13 +223,11 @@ export function RevealMulti({
       if (eclair?.sticker.rarete === "legendaire") top("eclair-or", jouee, "sparkle");
     }
     top("reclassement", frise.reclassement, "rollup");
-    // La finale : son annonce, puis les marches du podium, un roulement avant la première.
+    // La finale : son annonce, puis le récap en gros plan, chacun de ses sons à son instant.
     if (frise.annonce) top("annonce", frise.annonce.de + 150, "stinger");
-    if (podium && frise.podium !== null) {
-      const p0 = frise.podium;
-      podium.marches.forEach((m) => top(`marche-${m.monte}`, p0 + m.monte, m.hauteur === 1 ? "win" : "boing"));
-      for (let x = ROULEMENT_MS, k = 0; x < MONTEE_DE_LA_PREMIERE_MS; x += 120, k++) top(`roulement-${k}`, p0 + x, "tick", 0.35);
-      top("victoire", p0 + VICTOIRE_MS, "cheer");
+    if (grosPlan && frise.finDePartie !== null) {
+      const t0 = frise.finDePartie;
+      grosPlan.sons.forEach((x) => top(`recap-${x.cle}`, t0 + x.t, SONS_DU_RECAP[x.son][0], SONS_DU_RECAP[x.son][1]));
     }
     if (mouvements.sticker) {
       top("rang", frise.stickerDuTableau, mouvements.sticker.titre === "Dégringolade" ? "fail" : "cheer");
@@ -256,6 +265,7 @@ export function RevealMulti({
     elapsed >= quandLeTempsSeLit(u, frise.verdict, bataille && course.bataille ? { b: bataille, debut: frise.vagues + course.bataille.debut } : null);
 
   const derniere = index >= etat.totalQuestions - 1;
+  const enRecap = grosPlan !== null && frise.finDePartie !== null && elapsed >= frise.finDePartie;
   const avantLeDepart = elapsed < 0;
   // Le premier temps porte le nom de sa forme.
   const premierTemps = format === "foule" ? "tuiles" : format;
@@ -281,14 +291,13 @@ export function RevealMulti({
       data-format={format}
     >
       <div className="mb-3 flex items-center justify-between gap-4 text-sm text-muted-foreground">
-        <span className="font-black">
-          Question {index + 1}/{etat.totalQuestions}
-        </span>
+        <span className="font-black">{enRecap ? "Toute la partie" : `Question ${index + 1}/${etat.totalQuestions}`}</span>
         <button type="button" onClick={onVoirClassement} className="text-xs underline">
           Passer au classement
         </button>
       </div>
 
+      {!enRecap && (
       <div className="candy-card relative mb-6 flex items-center gap-4 px-8 py-6">
         <p className="min-w-0 flex-1 break-words text-xl font-extrabold leading-snug sm:text-2xl">{ligne.question.question}</p>
         {histoire.surEnonce && (
@@ -299,15 +308,16 @@ export function RevealMulti({
           </Creneau>
         )}
       </div>
+      )}
 
-      {podium && frise.podium !== null && elapsed >= frise.podium ? (
-        <PodiumDeLaFinale
-          podium={podium}
-          t={elapsed - frise.podium}
-          phrase={phraseDuPodium(classement, username)}
+      {enRecap && grosPlan && frise.finDePartie !== null ? (
+        <RecapGrosPlan
+          M={grosPlan.M}
+          T={grosPlan.T}
+          t={elapsed - frise.finDePartie}
           username={username}
-          partis={partis}
           avatarDe={avatarDe}
+          classement={classement}
         />
       ) : (
       <div className={`relative ${avecClassement ? "grid flex-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]" : "flex-1"}`}>
@@ -626,3 +636,21 @@ function SceneVedettes({
     </div>
   );
 }
+
+/** Les sons du récap en gros plan, pris dans ceux du jeu, et leur volume. */
+const SONS_DU_RECAP: Record<SonDuRecap, [DuelSound, number?]> = {
+  tic: ["tick", 0.3],
+  plonge: ["waiting", 0.5],
+  croise: ["cheer"],
+  exploit: ["stinger"],
+  envol: ["pick2", 0.5],
+  carte: ["boing", 0.6],
+  recule: ["next", 0.35],
+  premiere: ["stinger"],
+  lumiere: ["sparkle"],
+  couronne: ["sparkle", 0.6],
+  sacre: ["win"],
+  banniere: ["stinger", 0.7],
+  ligne: ["coin", 0.45],
+  or: ["cheer"],
+};

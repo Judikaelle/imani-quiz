@@ -210,12 +210,18 @@ describe("la frise d'une question", () => {
     const courante = friseDe(sans, 6, "urnes", 4_000);
     const finale = friseDe(sans, 6, "urnes", 4_000, undefined, true);
     assert.equal(courante.annonce, null);
-    assert.equal(courante.podium, null);
+    assert.equal(courante.finDePartie, null);
     assert.equal(courante.tuiles, DEBUT_DES_TUILES_MS);
     assert.ok(finale.annonce && finale.annonce.a <= finale.tuiles, "l'annonce est partie quand les figures tombent");
     assert.ok(finale.tuiles > courante.tuiles);
-    assert.ok(finale.podium! > finale.stickerDuTableau, "le dernier autocollant de rang a le temps d'être vu");
-    assert.equal(finale.fin, finale.podium! + DUREE_DU_PODIUM_MS);
+    assert.ok(finale.finDePartie! > finale.stickerDuTableau, "le dernier autocollant de rang a le temps d'être vu");
+    assert.equal(finale.fin, finale.finDePartie! + DUREE_DU_PODIUM_MS);
+  });
+
+  it("la fin de partie dure ce que dure le récap qu'elle joue", () => {
+    // Le Récap en gros plan dure selon la partie : ses basculements, ses joueurs.
+    const finale = friseDe(sans, 6, "arene", 4_000, undefined, true, 42_000);
+    assert.equal(finale.fin, finale.finDePartie! + 42_000);
   });
 
   it("les autres ne coupent pas une question plus longue que le filet — ni le podium", () => {
