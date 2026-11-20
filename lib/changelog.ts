@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.80.7",
+    date: "2026-11-20",
+    heure: "15:32",
+    pousseur: "Pierre",
+    title: "Joueur et administrateur ne se confondent plus",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Le mode debug est réservé aux administrateurs, nommés un par un.** Il s’ouvrait à tout compte qui n’était pas la démonstration&nbsp;: c’était juste tant que les comptes étaient les deux personnes qui font le jeu. Avec l’inscription libre prévue pour la V1, n’importe quel inscrit aurait pu réécrire les questions dans la base de Hyphe, les marquer vérifiées et vider le journal d’erreurs.",
+      },
+      {
+        kind: "changement",
+        text: "**Le quota de création de parties vaut désormais pour tous, sauf les administrateurs.** Il n’épargnait que les comptes nommés&nbsp;; ouvert à tous, chaque inscrit aurait pu lancer des royales à quarante-neuf bots en boucle et épuiser la base pour tout le monde. Aujourd’hui, rien ne change pour personne&nbsp;: les seuls comptes nommés sont les deux administrateurs.",
+      },
+    ],
+  },
+  {
     version: "0.80.6",
     date: "2026-11-14",
     heure: "20:51",

@@ -38,8 +38,18 @@ describe("refusDeCreation", () => {
     assert.equal(await refusDeCreation("demo:Nouvelle|ffffff", adresse), TROP_DE_CREATIONS);
   });
 
-  it("ne limite jamais un compte nommé", async () => {
+  it("ne limite jamais un administrateur", async () => {
+    // Les parcours créent des dizaines de parties à la minute sous son nom.
     await db.delete(tentative).run();
     for (let i = 0; i < CREATIONS_PAR_IDENTITE.max + 5; i++) assert.equal(await refusDeCreation("pierre", "203.0.113.41"), null);
+  });
+
+  it("limite un joueur inscrit comme une identité de démonstration", async () => {
+    // L'exemption allait à tout compte nommé. Avec l'inscription libre, chaque
+    // inscrit aurait pu lancer des royales à quarante-neuf bots en boucle et
+    // épuiser la base pour tout le monde.
+    await db.delete(tentative).run();
+    for (let i = 0; i < CREATIONS_PAR_IDENTITE.max; i++) assert.equal(await refusDeCreation("lea", null), null);
+    assert.equal(await refusDeCreation("lea", null), TROP_DE_CREATIONS);
   });
 });
