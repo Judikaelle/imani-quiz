@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { adresseDeLaBaseDeJeu, exigerUneBaseLocale } from "./cible";
+import { adresseDeLaBaseDeJeu, exigerUneBaseDeQuestionsDeTricky, exigerUneBaseLocale } from "./cible";
 
 describe("la base de jeu", () => {
   it("est celle qu'on déclare", () => {
@@ -42,5 +42,44 @@ describe("une opération réservée au local", () => {
 
   it("refuse une base absente", () => {
     assert.throws(() => exigerUneBaseLocale(undefined, "Essai"), /TURSO_DATABASE_URL n'est pas déclarée/);
+  });
+});
+
+describe("la migration de la base de questions", () => {
+  // Les questions de culture générale passent à Tricky Quiz, dans une base à
+  // lui (docs/superpowers/specs/2026-11-20-transfert-du-corpus-design.md).
+  // Sa migration doit être permise — et celle de la base de Hyphe, toujours
+  // refusée : c'est le même script, et seul le fichier d'environnement dit
+  // laquelle il vise.
+  const TRICKY = "libsql://tricky-quiz-questions-judikaelle.aws-eu-west-1.turso.io";
+
+  it("passe sur un fichier local, comme avant", () => {
+    assert.equal(exigerUneBaseDeQuestionsDeTricky("file:./data/questions.db", "Migration"), "file:./data/questions.db");
+  });
+
+  it("passe sur la base de questions de Tricky Quiz, nommément", () => {
+    assert.equal(exigerUneBaseDeQuestionsDeTricky(`${TRICKY}?authToken=x`, "Migration"), `${TRICKY}?authToken=x`);
+  });
+
+  it("refuse toute autre base distante — celle de Hyphe d'abord", () => {
+    assert.throws(() => exigerUneBaseDeQuestionsDeTricky("libsql://pierre-judikaelle.aws-eu-west-1.turso.io", "Migration"), /refusé/);
+  });
+
+  it("refuse un nom qui ne fait que ressembler", () => {
+    // La comparaison porte sur l'hôte entier : un préfixe, un suffixe ou un
+    // sous-domaine ne passent pas.
+    assert.throws(() => exigerUneBaseDeQuestionsDeTricky(`${TRICKY}.ailleurs.test`, "Migration"), /refusé/);
+    assert.throws(() => exigerUneBaseDeQuestionsDeTricky("libsql://tricky-quiz-questions-judikaelle-bis.aws-eu-west-1.turso.io", "Migration"), /refusé/);
+  });
+
+  it("n'affiche jamais le jeton dans son refus", () => {
+    assert.throws(
+      () => exigerUneBaseDeQuestionsDeTricky("libsql://hyphe.turso.io?authToken=SECRET", "Migration"),
+      (e: Error) => !e.message.includes("SECRET"),
+    );
+  });
+
+  it("refuse une base absente", () => {
+    assert.throws(() => exigerUneBaseDeQuestionsDeTricky(undefined, "Migration"), /n'est pas déclarée/);
   });
 });

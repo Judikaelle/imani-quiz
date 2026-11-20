@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.80.9",
+    date: "2026-11-20",
+    heure: "16:37",
+    pousseur: "Pierre",
+    title: "La base de questions existe",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Tricky Quiz a sa base de questions**, créée et prête, encore vide&nbsp;: les questions y entreront le jour de la bascule. Le jeu lit toujours celles de Hyphe d’ici là. Rien ne change pour les joueurs.",
+      },
+      {
+        kind: "changement",
+        text: "**La migration de la base de questions vise désormais la base de Tricky Quiz, nommément**, et refuse toujours celle de Hyphe. C’est le même script, et seul le fichier d’environnement dit laquelle il vise&nbsp;: la liste des bases autorisées est écrite dans le code, et un nom qui ne fait que ressembler ne passe pas.",
+      },
+    ],
+  },
+  {
     version: "0.80.8",
     date: "2026-11-20",
     heure: "16:13",
