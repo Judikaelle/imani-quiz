@@ -1,4 +1,4 @@
-import { isDemoUsername } from "@/lib/auth/demo";
+import { estAdministrateur } from "@/lib/auth/roles";
 import { getDuelDb } from "@/lib/duel/db";
 import { compterUnEssai, CREATIONS_PAR_ADRESSE, CREATIONS_PAR_IDENTITE, limiteAtteinte } from "@/lib/securite/limites";
 
@@ -12,15 +12,16 @@ import { compterUnEssai, CREATIONS_PAR_ADRESSE, CREATIONS_PAR_IDENTITE, limiteAt
  * par adresse : une identité de démonstration naît à chaque connexion, et
  * une limite par nom se contournait en se reconnectant.
  *
- * Les comptes nommés n'en ont pas : ce sont les deux personnes qui font le
- * jeu, et les parcours créent des dizaines de parties à la minute sous leur
- * nom.
+ * Les administrateurs n'en ont pas : ce sont les personnes qui font le jeu,
+ * et les parcours créent des dizaines de parties à la minute sous leur nom.
+ * Tous les autres l'ont, joueurs inscrits compris — l'exemption allait à tout
+ * compte nommé, et l'inscription libre de la V1 l'aurait donnée à chacun.
  */
 export const TROP_DE_CREATIONS = "Beaucoup de parties ont été créées d'ici en peu de temps — réessaie dans une heure.";
 
 /** Le refus à opposer à cette création, ou null — et la création est alors comptée. */
 export async function refusDeCreation(username: string, adresse: string | null, maintenant = Date.now()): Promise<string | null> {
-  if (!isDemoUsername(username)) return null;
+  if (estAdministrateur(username)) return null;
   const db = getDuelDb();
   const cles = [
     adresse ? { cle: `creation:ip:${adresse}`, limite: CREATIONS_PAR_ADRESSE } : null,
