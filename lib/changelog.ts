@@ -144,6 +144,27 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.80.8",
+    date: "2026-11-20",
+    heure: "16:13",
+    pousseur: "Pierre",
+    title: "Les questions savent passer à Tricky Quiz",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Le corpus de culture générale peut se copier dans une base de questions à Tricky Quiz**&nbsp;: `npm run questions:importer` lit une sauvegarde de Hyphe, garde les identifiants, et relit ce qu’il a écrit, champ par champ. Première étape du transfert décidé par Pierre&nbsp;: les questions passent à Tricky Quiz, Hyphe garde ses propres données et pourra les lire. Essayé en local seulement&nbsp;: 3 222 questions. Rien ne change encore pour les joueurs.",
+      },
+      {
+        kind: "ajout",
+        text: "**Il a deux modes**&nbsp;: remplacer, avant la mise en service, et ajouter, après — qui ne touche jamais une question déjà là, pour que les retouches faites dans le jeu restent prioritaires. Il refuse de remplacer dans une base distante déjà en service.",
+      },
+      {
+        kind: "changement",
+        text: "**Les quatre questions de la base de connaissance déjà jouées partent aussi, sans thème**&nbsp;: l’historique ne les perd pas, et elles ne peuvent plus jamais être tirées. Les fiches n’emportent que leur titre — les articles et les notes restent chez Hyphe.",
+      },
+    ],
+  },
+  {
     version: "0.80.7",
     date: "2026-11-20",
     heure: "15:32",
