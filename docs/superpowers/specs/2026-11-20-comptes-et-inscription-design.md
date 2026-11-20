@@ -216,9 +216,11 @@ l'invité** — ou à abandonner, au cas par cas :
 
 ### Quelles questions jouent les invités et les inscrits
 
-**Le corpus de culture générale**, transféré à Tricky Quiz — décidé par Pierre
-le 20 novembre 2026. Hyphe n'y aura plus accès. Le transfert est un projet à
-part, **préalable** à celui-ci : voir `2026-11-20-transfert-du-corpus-design.md`.
+**Le corpus de culture générale**, transféré à Tricky Quiz dans une base de
+questions à lui — décidé par Pierre les 20 et 21 novembre 2026. Hyphe la lira
+en lecture seule ; la base de jeu, qui portera les comptes, ne sera jamais
+partagée. Le transfert est un projet à part, **préalable** à celui-ci : voir
+`2026-11-20-transfert-du-corpus-design.md`.
 
 La démonstration jouait un petit lot écrit à la main
 (`lib/duel/demo-questions.ts`), décidé par une dizaine de branches
@@ -229,7 +231,8 @@ joue le corpus comme tout le monde : ces branches sont à retirer, ou à garder
 pour les seules lignes `demo:` déjà en base.
 
 **La base de connaissance ne sera plus lisible depuis Tricky Quiz** une fois
-le transfert fait, puisque Tricky Quiz ne lira plus la base de Hyphe : la
+le transfert fait, puisque la base de questions ne contiendra que la culture
+générale : la
 faille relevée par la relecture — le serveur accepte n'importe quelle matière
 en mode manuel (`resolveThemes`, `lib/multi/themes-du-match.ts:74-77`) —
 disparaît avec elle. **Le transfert doit donc précéder l'ouverture de
