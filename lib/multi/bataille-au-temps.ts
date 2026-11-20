@@ -142,6 +142,27 @@ export function batailleDe({
   };
 }
 
+/**
+ * La même bataille, courue `f` fois plus lentement à l'écran : l'horloge dit
+ * toujours le vrai temps, les arrivées et le ralenti s'étirent avec elle. La
+ * tenue finale ne s'étire pas : c'est le temps de lire, pas de courir.
+ *
+ * Pour l'Arène (Tony, 17 novembre 2026 : « ça va beaucoup trop vite ») : tout
+ * ce qui suit la bataille — la course au classement, la frise, ses sons —
+ * lit `duree` et `arrivees`, donc s'allonge d'autant sans rien d'autre.
+ */
+export function etireeDe(b: Bataille, f: number): Bataille {
+  if (f === 1) return b;
+  return {
+    ...b,
+    arrivees: Object.fromEntries(Object.entries(b.arrivees).map(([u, t]) => [u, t * f])),
+    decision: b.decision * f,
+    ralenti: b.ralenti && { de: b.ralenti.de * f, a: b.ralenti.a * f },
+    duree: (b.duree - TENUE_DE_LA_BATAILLE_MS) * f + TENUE_DE_LA_BATAILLE_MS,
+    noeuds: b.noeuds.map(([ecran, horloge]) => [ecran * f, horloge]),
+  };
+}
+
 /** Au centième : un photo-finish se joue sous le dixième. */
 export const auCentieme = (ms: number) => `${(ms / 1000).toFixed(2).replace(".", ",")} s`;
 
