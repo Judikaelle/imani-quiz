@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.81.1",
+    date: "2026-11-20",
+    heure: "17:07",
+    pousseur: "Pierre",
+    title: "Les statistiques ne partent plus vers Hyphe",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Les séances de Pierre ne sont plus envoyées au quiz de Hyphe.** Elles partaient, à la fin de chaque partie multijoueur, dans les tables de statistiques de Hyphe, par la base qu’ils partageaient. Les questions passent à Tricky Quiz, dans une base à lui que Hyphe lit seulement&nbsp;: à la bascule, ces écritures seraient parties dans cette base-là. Coupé avant, comme décidé. Les parties elles-mêmes restent entières dans la base de jeu.",
+      },
+      {
+        kind: "changement",
+        text: "**Un test interdit désormais à tout le code d’écrire dans ces tables**&nbsp;: elles existent encore dans la base de questions, et rien d’autre n’empêcherait d’y écrire de nouveau.",
+      },
+    ],
+  },
+  {
     version: "0.81.0",
     date: "2026-11-20",
     heure: "17:05",

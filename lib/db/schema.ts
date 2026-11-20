@@ -744,7 +744,7 @@ export const partieMatchJoueur = sqliteTable(
  * composant : chaque réouverture d'une partie finie — depuis l'historique, ou
  * en rechargeant la page — les renvoyait, et Hyphe comptait la même partie
  * autant de fois. L'index unique fait de l'envoi un geste qui ne réussit
- * qu'une fois, où qu'il parte. Voir lib/stats/envoi.ts.
+ * qu'une fois, où qu'il parte. L'envoi a été retiré le 20 novembre 2026 (lib/depot/garde-stats-hyphe.test.ts) ; la table reste, c'est de l'historique.
  */
 export const statsEnvoyees = sqliteTable(
   "stats_envoyees",
