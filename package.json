@@ -1,6 +1,6 @@
 {
   "name": "tricky-quiz",
-  "version": "0.80.7",
+  "version": "0.80.8",
   "private": true,
   "engines": {
     "node": "24.x"
@@ -29,7 +29,8 @@
     "journal": "tsx scripts/journal-du-jour.ts",
     "questions:export": "tsx --env-file-if-exists=.env.local scripts/exporter-questions.ts",
     "corpus:importer": "tsx scripts/importer-corpus.ts",
-    "astuces": "tsx scripts/lot-d-astuces.ts"
+    "astuces": "tsx scripts/lot-d-astuces.ts",
+    "questions:importer": "tsx scripts/importer-questions.ts"
   },
   "dependencies": {
     "@libsql/client": "^0.17.4",

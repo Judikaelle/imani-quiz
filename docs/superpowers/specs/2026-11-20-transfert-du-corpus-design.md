@@ -1,7 +1,16 @@
 # Le corpus passe à Tricky Quiz — conception
 
-> **État : rien n'est implémenté.** Écrit les 20 et 21 novembre 2026 à partir
-> des décisions de Pierre. Ce qui est une décision de Pierre est marqué comme
+> **État : l'étape 1 est faite** (20 novembre 2026) — le script d'import, essayé
+> en local sur la sauvegarde de Hyphe du 16 novembre : 3 222 questions (3 218 de
+> culture générale et 4 de la base de connaissance déjà jouées, recomptées sur
+> une sauvegarde de la base de jeu du jour), 22 fiches, 19 thèmes, relues
+> identiques champ par champ. Le code de Tricky Quiz tourne dessus sans
+> changement : sur 100 tirages, aucune des 4 n'est tirée, et
+> `base-de-connaissance` ne tire plus rien. L'essai a trouvé une fiche de
+> culture générale sans aucune question, dont la liaison partait seule.
+> Rien ne touche la production.
+>
+> Écrit les 20 et 21 novembre 2026 à partir des décisions de Pierre. Ce qui est une décision de Pierre est marqué comme
 > tel ; le reste est une proposition, marquée **[proposé]**.
 >
 > Prérequis de la conception des comptes
