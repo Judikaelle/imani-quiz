@@ -250,10 +250,11 @@ export function mouvementsDe(
  * en hémicycle, l'arc qui s'ouvre avec la table, et chacun qui descend sur sa
  * tuile (lib/multi/arene.ts) — choisie par Tony sur maquette. Les colonnes,
  * les urnes et la foule ne sont plus servies ; leur code reste, à Pierre de
- * dire s'il part. À deux, le face-à-face de Pierre reste : il a ses panneaux
- * et ses scores en grand.
+ * dire s'il part. Le 20 novembre 2026, l'Arène passe aussi à deux : la
+ * maquette allait de deux à huit joueurs, et Pierre la veut entière. Le
+ * face-à-face n'est plus servi, son code reste avec les autres.
  *
- * Le classement, lui, se tient à côté des tuiles dès trois joueurs
+ * Le classement se tient à côté des tuiles
  * (components/multi/classement-en-direct.tsx).
  *
  * On compte toute la table, partis compris : leurs réponses données restent à
@@ -262,7 +263,8 @@ export function mouvementsDe(
 export type FormatDuProjecteur = "face" | "colonnes" | "urnes" | "foule" | "arene";
 
 export function formatDuProjecteur(nombreDeJoueurs: number): FormatDuProjecteur {
-  return nombreDeJoueurs <= 2 ? "face" : "arene";
+  void nombreDeJoueurs;
+  return "arene";
 }
 
 /** Dans l'Arène, les autocollants des vedettes attendent que leurs figures soient remontées à leur siège. */
