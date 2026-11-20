@@ -47,8 +47,9 @@ compte à créer à la main. Les décisions de Pierre :
 - **Pas d'Apple** au départ : un compte développeur payant chaque année, et une
   clé à renouveler tous les six mois. À ajouter s'il y a de la demande sur
   iPhone. **[proposé]**
-- **Pas de changement de pseudo** une fois choisi — voir « L'identité de jeu ».
-  **[proposé]**
+- **Pas de changement de pseudo** une fois choisi — décidé par Pierre le
+  20 novembre 2026, après avoir vu ce que l'autre choix coûtait (voir
+  « L'identité de jeu »).
 - **Pas de Steam** : la version Steam aura son identité propre, plus tard.
 
 ### Ce qui ferait de la V1 un échec, même si tout marche
@@ -215,28 +216,25 @@ l'invité** — ou à abandonner, au cas par cas :
 
 ### Quelles questions jouent les invités et les inscrits
 
-**La démonstration ne lit jamais le corpus.** Elle joue un petit lot écrit à la
-main (`lib/duel/demo-questions.ts`), et une dizaine de branches
-`isDemoUsername` le décident : `lib/solo/queries.ts:137`, `lib/multi/salle.ts`
-(lignes 114 et 408), `lib/multi/match.ts` (105, 272, 376),
-`lib/quiz/matieres-du-salon.ts`, les pages Solo, Historique et Album. Le lot
-est choisi d'après l'hôte d'un salon.
+**Le corpus de culture générale**, transféré à Tricky Quiz — décidé par Pierre
+le 20 novembre 2026. Hyphe n'y aura plus accès. Le transfert est un projet à
+part, **préalable** à celui-ci : voir `2026-11-20-transfert-du-corpus-design.md`.
 
-**À trancher par Pierre** (voir la fin) : les joueurs jouent-ils le lot de
-démonstration ou le corpus de Hyphe ? Trente questions ne suffisent pas à un
-public ; le corpus, lui, s'ouvre alors au public — avec les questions tirées
-de la presse, et les signalements du public qui arriveront dans la file de
-Pierre.
+La démonstration jouait un petit lot écrit à la main
+(`lib/duel/demo-questions.ts`), décidé par une dizaine de branches
+`isDemoUsername` (`lib/solo/queries.ts:137`, `lib/multi/salle.ts` lignes 114
+et 408, `lib/multi/match.ts` lignes 105, 272 et 376,
+`lib/quiz/matieres-du-salon.ts`, les pages Solo, Historique et Album). L'invité
+joue le corpus comme tout le monde : ces branches sont à retirer, ou à garder
+pour les seules lignes `demo:` déjà en base.
 
-**Dans tous les cas, une garde côté serveur avant d'ouvrir l'inscription.**
-L'écran ne propose que les matières de culture générale (`cg-*`), mais le
-serveur accepte n'importe quel identifiant de matière : en mode manuel,
-`resolveThemes` (`lib/multi/themes-du-match.ts:74-77`) transmet tel quel ce
-que le navigateur envoie, y compris l'agrégat `base-de-connaissance`. Un
-inscrit pourrait lire les questions de la base de connaissance de Pierre par
-une requête fabriquée. **[proposé]** La base de connaissance reste réservée
-aux administrateurs, et le serveur refuse toute matière hors `cg-*` à qui ne
-l'est pas — un prérequis, comme la séparation des rôles.
+**La base de connaissance ne sera plus lisible depuis Tricky Quiz** une fois
+le transfert fait, puisque Tricky Quiz ne lira plus la base de Hyphe : la
+faille relevée par la relecture — le serveur accepte n'importe quelle matière
+en mode manuel (`resolveThemes`, `lib/multi/themes-du-match.ts:74-77`) —
+disparaît avec elle. **Le transfert doit donc précéder l'ouverture de
+l'inscription.** Si l'ordre devait s'inverser, une garde côté serveur
+refusant toute matière hors `cg-*` serait à poser d'abord.
 
 ### Supprimer son compte
 
@@ -304,9 +302,10 @@ avant de déployer, comme toutes les autres.
    consentement de Google demande une page d'accueil et une page de
    confidentialité sur un domaine vérifié. **Le domaine doit donc être en
    place avant l'étape 2**, et les applications Google et Discord créées sur
-   les comptes de Pierre — personne ne peut le faire à sa place. Les deux
-   gardes : la séparation des rôles (faite, 0.80.7) et la base de connaissance
-   réservée côté serveur (voir plus haut).
+   les comptes de Pierre — personne ne peut le faire à sa place. Et deux
+   préalables : la séparation des rôles (faite, 0.80.7) et **le transfert du
+   corpus** (son propre document), qui ferme du même coup l'accès à la base de
+   connaissance.
 1. **Le socle** : Better Auth, ses tables, `getSessionUsername()` branché
    dessus, l'identité de jeu et sa branche dans `playerName()`. L'ancienne
    connexion reste en parallèle.
@@ -322,20 +321,14 @@ Chaque étape se livre seule, et passe la porte habituelle.
 
 ## Ce qui reste à trancher
 
-Par ordre d'importance — chacune change ce qui se construit.
+**Quel domaine, et quand ?** Il conditionne l'ordre des étapes : rien
+d'invité ne doit sortir avant lui (voir l'étape 0).
 
-1. **Les joueurs jouent-ils le lot de démonstration ou le corpus de Hyphe ?**
-   Voir « Quelles questions jouent les invités et les inscrits ». Et la base
-   de connaissance reste-t-elle réservée, comme ce document le propose ?
-2. **Quel domaine, et quand ?** Il conditionne l'ordre des étapes : rien
-   d'invité ne doit sortir avant lui.
-3. **Peut-on changer de pseudo ?** Ce document dit non pour la V1, parce que
-   le pseudo fait partie de la clé. Un oui renverse la conception de
-   l'identité : identité opaque, pseudo dans une table, `playerName()` qui a
-   besoin de la base et la reprise de tous ses appels.
-4. **Un âge minimal ?** Une inscription ouverte reçoit aussi des enfants. La
-   réponse dit s'il faut un écran à l'arrivée, et ce qu'affirme la page de
-   confidentialité.
+Tranché par Pierre le 20 novembre 2026 :
+
+- les joueurs jouent **le corpus**, transféré à Tricky Quiz ;
+- **pas de changement de pseudo** ;
+- **pas d'âge minimal**.
 
 Proposés sans attendre de réponse, à relire : la neutralisation d'un pseudo
 par un administrateur, et la durée de conservation des invités (douze mois).
