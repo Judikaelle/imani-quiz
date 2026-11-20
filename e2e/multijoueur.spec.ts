@@ -524,8 +524,9 @@ test("à deux, le projecteur se joue dans l'Arène", async ({ page }) => {
   await expect(page.locator("[data-tuile][data-verdict=juste]").first()).toBeVisible({ timeout: 20_000 });
   await expect(page.locator("[data-classement-en-direct] [data-ligne]")).toHaveCount(2);
 
-  // La finale s'annonce, et la partie finit sur son podium, sur la même scène
-  // (lib/multi/podium.ts) : la deuxième marche, puis la première et sa victoire.
+  // La finale s'annonce, et la partie finit sur le Récap en gros plan, sur la
+  // même scène (lib/multi/recap-gros-plan.ts) : la courbe de toute la partie,
+  // le sacre et sa bannière, puis le classement final, ligne par ligne.
   // « Auto » coupé : sinon le projecteur enchaînerait aussi, et sauterait une question.
   await page.getByRole("button", { name: "Auto" }).click();
   await expect(page.getByRole("button", { name: "Auto" })).toHaveAttribute("aria-pressed", "false");
@@ -534,8 +535,8 @@ test("à deux, le projecteur se joue dans l'Arène", async ({ page }) => {
     await expect(page.getByText(`Question ${q}/5`)).toBeVisible({ timeout: 20_000 });
   }
   await expect(page.locator("[data-derniere-question]")).toBeVisible({ timeout: 10_000 });
-  await expect(page.locator("[data-podium] [data-marche]")).toHaveCount(2, { timeout: 60_000 });
-  await expect(page.locator("[data-podium] [data-marche][data-montee]")).toHaveCount(2, { timeout: 10_000 });
-  await expect(page.locator("[data-podium] [data-victoire]")).toBeVisible({ timeout: 5_000 });
-  await expect(page.locator("[data-podium-phrase]")).toContainText(/Victoire|Tu finis 2ᵉ/);
+  await expect(page.locator("[data-recap-gros-plan]")).toBeVisible({ timeout: 60_000 });
+  await expect(page.locator("[data-recap-banniere]")).toContainText(/gagne la partie|Ex æquo/, { timeout: 60_000 });
+  await expect(page.locator("[data-ligne-finale]")).toHaveCount(2, { timeout: 20_000 });
+  await expect(page.locator('[data-ligne-finale="pierre"]')).toBeVisible();
 });

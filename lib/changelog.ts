@@ -144,6 +144,27 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.83.0",
+    date: "2026-11-20",
+    heure: "19:15",
+    pousseur: "Pierre",
+    title: "Le Récap en gros plan",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**La partie multijoueur finit sur le Récap en gros plan**, à la place du podium&nbsp;: la courbe des scores de toute la partie se dessine question par question. À chaque basculement — quelqu’un passe en tête, ou une mise à fond ratée coûte deux places —, la caméra plonge sur le croisement, le portrait de qui l’a fait jaillit en médaillon avec sa réponse, puis vole jusqu’à sa carte, dans la colonne de droite&nbsp;: l’autocollant qui dit pourquoi, la question, la bonne réponse. Les figures réagissent avec les emotes du jeu. Quatre basculements au plus, le coup décisif d’abord.",
+      },
+      {
+        kind: "ajout",
+        text: "**Puis le sacre**&nbsp;: une lumière remonte le fil de qui gagne, la couronne tombe sur sa tête — une par personne à égalité —, les confettis pleuvent, et le classement final tombe à la place des cartes, de la dernière place à la première, avec les bonnes réponses, la plus longue série et les autocollants de chacun. Rejoindre la tête à la dernière question a aussi son gros plan&nbsp;: une égalité en tête ne passe plus sans un regard.",
+      },
+      {
+        kind: "changement",
+        text: "Maquetté par Tony, retenu par Pierre le 20 novembre. Il se joue sur l’horloge du projecteur, comme le reste&nbsp;: tout le monde le voit au même moment, et cliquer sur une carte ne rejoue donc pas son gros plan, comme dans la maquette. En mouvement réduit, il s’affiche fini, sans caméra.",
+      },
+    ],
+  },
+  {
     version: "0.82.0",
     date: "2026-11-20",
     heure: "18:26",

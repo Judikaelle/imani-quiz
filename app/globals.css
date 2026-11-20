@@ -4840,3 +4840,484 @@ html[data-gamepad="on"] [data-touche="clavier"] {
   opacity: 0;
   pointer-events: none;
 }
+
+/* ---------------------------------------------------------------------------
+   LE RÉCAP EN GROS PLAN — la fin de partie du Multijoueur
+   (components/multi/recap-gros-plan.tsx). Une scène de 1600 × 900 unités :
+   1 unité = 1/16 cqw. Ses couleurs sont les siennes, sombres dans les deux
+   thèmes : c'est une scène, comme le projecteur de la maquette de Tony.
+   --------------------------------------------------------------------------- */
+.recap-gp {
+  --recap-nuit: #2b0f52;
+  --recap-encre: #ffeaf6;
+  --recap-sourd: #b795d8;
+  --recap-trait: #3d2560;
+  --recap-carte: #291645;
+  --recap-fond-2: #140a24;
+  --recap-or: #ffc63d;
+  --recap-vert: #2ecc7e;
+  container-type: inline-size;
+  position: relative;
+  width: min(100%, calc((100dvh - 12rem) * 16 / 9));
+  min-width: min(100%, 40rem);
+  margin-inline: auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 3px solid var(--recap-trait);
+  color: var(--recap-encre);
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 100%, color-mix(in srgb, #a46bff 16%, transparent), transparent 70%),
+    #1d1033;
+}
+.recap-gp > *,
+.recap-gp-monde > * {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+/* Le monde se positionne lui-même : sans lui, le calque de la courbe prenait la
+   taille de la fenêtre (1085 de large) et se dessinait aux deux tiers, à côté
+   des figures et des noms — sauf pendant un gros plan, où la transformation
+   de la caméra en faisait, par chance, le bloc conteneur. */
+.recap-gp-monde {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.recap-gp-fenetre {
+  overflow: hidden;
+  z-index: 1;
+  border-right: 0.15cqw dashed var(--recap-trait);
+}
+.recap-gp-calque {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  font-family: "Firefox Emoji", var(--font-sans), sans-serif;
+}
+.recap-gp-acteur {
+  width: 6.25cqw;
+  height: 6.25cqw;
+  z-index: 30;
+}
+.recap-gp svg {
+  overflow: visible;
+}
+.recap-gp-acteur svg,
+.recap-gp-marque svg,
+.recap-gp-visage svg,
+.recap-gp-rond svg,
+.recap-gp-fig svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.recap-gp-nom {
+  white-space: nowrap;
+  font-weight: 800;
+  font-size: 1.15cqw;
+  z-index: 31;
+  padding: 0.05cqw 0.6cqw;
+  border-radius: 999px;
+  color: var(--recap-nuit);
+}
+.recap-gp-nom--moi {
+  box-shadow: 0 0 0 0.18cqw var(--recap-or);
+}
+.recap-gp-question-n {
+  display: grid;
+  justify-items: center;
+  gap: 0.1cqw;
+  font-weight: 800;
+  font-size: 0.9cqw;
+  line-height: 1.1;
+  color: var(--recap-sourd);
+  white-space: nowrap;
+  transform-origin: 50% 0;
+}
+.recap-gp-sujet {
+  max-width: 7.5cqw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.75cqw;
+}
+.recap-gp-question-n--cle {
+  color: var(--recap-or);
+}
+.recap-gp-couronne {
+  z-index: 45;
+  font-size: 1.9cqw;
+  line-height: 1;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 0.25cqw 0.35cqw rgba(0, 0, 0, 0.55));
+}
+.recap-gp-vignette {
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: radial-gradient(ellipse 72% 68% at 44% 50%, #0b051600 52%, #0b0516e0);
+}
+.recap-gp-banniere {
+  z-index: 50;
+  display: grid;
+  justify-items: center;
+  gap: 0.3cqw;
+  pointer-events: none;
+  white-space: nowrap;
+  transform-origin: 50% 0;
+}
+.recap-gp-banniere b {
+  font-family: "Firefox Emoji", var(--font-display), system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 3.6cqw;
+  line-height: 1;
+  color: var(--recap-or);
+  -webkit-text-stroke: 0.32cqw var(--recap-nuit);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 0.3cqw 0.5cqw rgba(0, 0, 0, 0.5));
+}
+.recap-gp-banniere--petite b {
+  font-size: 2.7cqw;
+}
+.recap-gp-banniere small {
+  font-size: 1.2cqw;
+  font-weight: 800;
+  color: var(--recap-nuit);
+  background: var(--recap-or);
+  padding: 0.15cqw 0.9cqw;
+  border-radius: 99cqw;
+  box-shadow: 0 0 0 0.16cqw #fff;
+}
+.recap-gp-confetti {
+  z-index: 33;
+  width: 0.7cqw;
+  height: 1.1cqw;
+  border-radius: 0.15cqw;
+  pointer-events: none;
+}
+.recap-gp-etiquette {
+  font-family: "Firefox Emoji", var(--font-display), system-ui, sans-serif;
+  font-size: 1.4cqw;
+  line-height: 1;
+  color: var(--recap-nuit);
+  padding: 0.25cqw 0.75cqw 0.35cqw;
+  border-radius: 0.6cqw;
+  box-shadow: 0 0 0 0.18cqw #fff, 0 0.3cqw 0.6cqw rgba(0, 0, 0, 0.4);
+  rotate: -3deg;
+}
+.recap-gp-medaillon {
+  z-index: 90;
+  width: 12cqw;
+  height: 12cqw;
+  pointer-events: none;
+}
+.recap-gp-rayons {
+  position: absolute;
+  inset: -55%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, #ffc63d70 0 8deg, #ffc63d00 8deg 16deg);
+  mask: radial-gradient(circle, #000 28%, transparent 68%);
+}
+.recap-gp-rond {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding: 0.9cqw;
+  border: 0.55cqw solid var(--recap-or);
+  box-shadow: 0 0 0 0.3cqw var(--recap-nuit), 0 0 3cqw #ffc63daa;
+}
+.recap-gp-ruban {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translate(-50%, -25%);
+  display: grid;
+  justify-items: center;
+  gap: 0.35cqw;
+  white-space: nowrap;
+}
+.recap-gp-ruban b {
+  font-family: "Firefox Emoji", var(--font-display), system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 2.5cqw;
+  line-height: 1;
+  color: var(--recap-nuit);
+  padding: 0.3cqw 1.2cqw 0.45cqw;
+  border-radius: 0.8cqw;
+  box-shadow: 0 0 0 0.22cqw #fff, 0 0.4cqw 0.8cqw rgba(0, 0, 0, 0.45);
+}
+.recap-gp-sa-reponse {
+  font-size: 1.15cqw;
+  font-weight: 800;
+  color: var(--recap-encre);
+  background: #1d1033e6;
+  border: 0.14cqw solid #ffc63d88;
+  padding: 0.15cqw 0.7cqw 0.2cqw;
+  border-radius: 99cqw;
+}
+.recap-gp-emote {
+  z-index: 46;
+  background: #fff;
+  color: var(--recap-nuit);
+  border: 0.17cqw solid var(--recap-nuit);
+  border-radius: 0.8cqw;
+  box-shadow: 0 0.25cqw 0 rgba(0, 0, 0, 0.3);
+  font-weight: 900;
+  font-size: 1.2cqw;
+  line-height: 1.15;
+  padding: 0.3cqw 0.7cqw 0.35cqw;
+  white-space: nowrap;
+  pointer-events: none;
+  --pointe: 50%;
+}
+.recap-gp-emote[data-seul] {
+  font-size: 2.1cqw;
+  line-height: 1;
+  padding: 0.22cqw 0.32cqw 0.2cqw;
+  border-radius: 0.6cqw;
+}
+.recap-gp-emote::before,
+.recap-gp-emote::after {
+  content: "";
+  position: absolute;
+  left: var(--pointe);
+  translate: -50% 0;
+  border-style: solid;
+  border-color: transparent;
+  border-bottom-width: 0;
+}
+.recap-gp-emote::before {
+  top: 100%;
+  border-width: 0.72cqw 0.56cqw 0;
+  border-top-color: var(--recap-nuit);
+}
+.recap-gp-emote::after {
+  top: calc(100% - 0.2cqw);
+  border-width: 0.56cqw 0.42cqw 0;
+  border-top-color: #fff;
+}
+.recap-gp-particule {
+  z-index: 47;
+  font-family: "Firefox Emoji", var(--font-display), system-ui, sans-serif;
+  font-size: 1.3cqw;
+  line-height: 1;
+  color: #fff;
+  -webkit-text-stroke: 0.14cqw var(--recap-nuit);
+  paint-order: stroke fill;
+  pointer-events: none;
+}
+.recap-gp-marque {
+  z-index: 34;
+  width: 3.1cqw;
+  height: 3.1cqw;
+  padding: 0.2cqw;
+  border-radius: 50%;
+  transform-origin: 50% 100%;
+  border: 0.28cqw solid var(--recap-or);
+  box-shadow: 0 0 0 0.16cqw #fff, 0 0 0 0.55cqw #1d1033, 0 0.35cqw 0.9cqw 0.3cqw rgba(0, 0, 0, 0.55);
+}
+.recap-gp-marque::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 0.3cqw;
+  height: 1.15cqw;
+  margin: 0.28cqw 0 0 -0.15cqw;
+  background: var(--recap-or);
+  border-radius: 99cqw;
+  box-shadow: 0 0 0 0.14cqw #1d1033;
+}
+.recap-gp-marque::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 1.35cqw);
+  width: 0.7cqw;
+  height: 0.7cqw;
+  margin-left: -0.35cqw;
+  border-radius: 50%;
+  background: var(--recap-or);
+  box-shadow: 0 0 0 0.14cqw #fff, 0 0 0 0.3cqw #1d1033;
+}
+.recap-gp-carte {
+  z-index: 70;
+  width: 27cqw;
+  max-height: 12.5cqw;
+  display: grid;
+  gap: 0.45cqw;
+  justify-items: start;
+}
+.recap-gp-carte-tete {
+  display: flex;
+  align-items: center;
+  gap: 0.4cqw;
+}
+.recap-gp-visage {
+  width: 2.6cqw;
+  height: 2.6cqw;
+  padding: 0.18cqw;
+  border-radius: 50%;
+  border: 0.18cqw solid var(--recap-nuit);
+  flex: none;
+}
+.recap-gp-carte--active .recap-gp-visage {
+  box-shadow: 0 0 0 0.25cqw var(--recap-or), 0 0 1cqw var(--recap-or);
+}
+.recap-gp-collant {
+  position: relative;
+  overflow: hidden;
+  font-family: "Firefox Emoji", var(--font-display), system-ui, sans-serif;
+  font-size: 1.9cqw;
+  line-height: 1;
+  color: var(--recap-nuit);
+  padding: 0.35cqw 0.9cqw 0.45cqw;
+  border-radius: 0.8cqw;
+  box-shadow: 0 0 0 0.22cqw #fff, 0 0.4cqw 0.8cqw rgba(0, 0, 0, 0.4);
+  rotate: -3deg;
+}
+.recap-gp-carte--active .recap-gp-collant {
+  box-shadow: 0 0 0 0.22cqw #fff, 0 0 0 0.5cqw var(--recap-or), 0 0.4cqw 0.8cqw rgba(0, 0, 0, 0.4);
+}
+.recap-gp-reflet {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  width: 30%;
+  background: linear-gradient(100deg, #ffffff00, #ffffffcc, #ffffff00);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+.recap-gp-carte-question {
+  display: grid;
+  justify-items: start;
+  gap: 0.35cqw;
+  background: color-mix(in srgb, var(--recap-fond-2) 88%, transparent);
+  border: 0.15cqw solid var(--recap-trait);
+  border-radius: 0.9cqw;
+  padding: 0.6cqw 0.85cqw 0.7cqw;
+  font-size: 1.3cqw;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.recap-gp-theme {
+  font-size: 1cqw;
+  font-weight: 800;
+  color: var(--recap-or);
+}
+.recap-gp-enonce {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.recap-gp-bonne {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.45cqw;
+  font-weight: 900;
+  color: var(--recap-nuit);
+  background: var(--recap-vert);
+  border-radius: 0.5cqw;
+  padding: 0.05cqw 0.55cqw 0.1cqw;
+}
+.recap-gp-classement {
+  z-index: 75;
+  display: grid;
+  gap: 0.6cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.recap-gp-ligne {
+  display: grid;
+  grid-template-columns: 3cqw 3.2cqw minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7cqw;
+  background: var(--recap-carte);
+  border: 0.15cqw solid var(--recap-trait);
+  border-radius: 1cqw;
+  padding: 0 0.9cqw;
+  overflow: hidden;
+}
+.recap-gp-ligne--or {
+  border-color: var(--recap-or);
+  background: linear-gradient(90deg, #3a2410, var(--recap-carte) 60%);
+  box-shadow: 0 0 0 0.15cqw #ffc63d33, 0 0.4cqw 1.1cqw #0006;
+}
+.recap-gp-ligne--moi .recap-gp-nom-c {
+  box-shadow: 0 0 0 0.15cqw var(--recap-or);
+}
+.recap-gp-place {
+  font-family: "Firefox Emoji", var(--font-display), system-ui, sans-serif;
+  font-size: 1.9cqw;
+  line-height: 1;
+  text-align: center;
+  color: var(--recap-sourd);
+}
+.recap-gp-fig {
+  width: 3.2cqw;
+  height: 3.2cqw;
+}
+.recap-gp-qui {
+  display: grid;
+  gap: 0.3cqw;
+  min-width: 0;
+}
+.recap-gp-nom-c {
+  justify-self: start;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 900;
+  font-size: 1.1cqw;
+  color: var(--recap-nuit);
+  padding: 0.05cqw 0.6cqw;
+  border-radius: 999px;
+}
+.recap-gp-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2cqw 0.6cqw;
+  font-size: 0.85cqw;
+  color: var(--recap-sourd);
+  font-weight: 700;
+  max-height: 2.4cqw;
+  overflow: hidden;
+}
+.recap-gp-stats b {
+  color: var(--recap-encre);
+}
+.recap-gp-puce {
+  font-size: 0.75cqw;
+  font-weight: 800;
+  color: var(--recap-nuit);
+  padding: 0 0.4cqw;
+  border-radius: 0.4cqw;
+}
+.recap-gp-score {
+  text-align: right;
+}
+.recap-gp-score b {
+  display: block;
+  font-family: "Firefox Emoji", var(--font-display), system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 2.2cqw;
+  line-height: 1;
+  color: var(--recap-or);
+  -webkit-text-stroke: 0.12cqw var(--recap-nuit);
+  paint-order: stroke fill;
+}
+.recap-gp-score small {
+  font-size: 0.8cqw;
+  font-weight: 800;
+  color: var(--recap-sourd);
+}

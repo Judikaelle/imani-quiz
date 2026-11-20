@@ -289,8 +289,12 @@ export interface Frise {
   /** Elle est finie : chacun est à sa place. */
   reclassement: number;
   stickerDuTableau: number;
-  /** Le podium de la partie, sur la même scène — à la finale seulement (lib/multi/podium.ts). */
-  podium: number | null;
+  /**
+   * La fin de partie, sur la même scène — à la finale seulement : le Récap en
+   * gros plan (lib/multi/recap-gros-plan.ts) depuis le 20 novembre 2026, le
+   * podium (lib/multi/podium.ts) avant lui.
+   */
+  finDePartie: number | null;
   fin: number;
 }
 
@@ -322,8 +326,10 @@ export function friseDe(
    * figure, comme avant les trappes.
    */
   verdictDesTrappes?: number,
-  /** La dernière question : elle s'annonce, et finit sur le podium. */
+  /** La dernière question : elle s'annonce, et finit sur la fin de partie. */
   finale = false,
+  /** Ce que dure la fin de partie : le récap dure selon la partie qu'il raconte. */
+  dureeDeLaFin = DUREE_DU_PODIUM_MS,
 ): Frise {
   const tuiles = debutDesTuiles(finale);
   const verdict = verdictDesTrappes ?? tuiles + nombreDeJoueurs * CHUTE_PAR_FIGURE_MS + 700;
@@ -358,9 +364,9 @@ export function friseDe(
     vagues,
     reclassement,
     stickerDuTableau,
-    podium: finale ? stickerDuTableau + 900 : null,
+    finDePartie: finale ? stickerDuTableau + 900 : null,
     annonce: finale ? { de: 0, a: tuiles - 350 } : null,
-    fin: stickerDuTableau + 900 + (finale ? DUREE_DU_PODIUM_MS : 0),
+    fin: stickerDuTableau + 900 + (finale ? dureeDeLaFin : 0),
   };
 }
 
