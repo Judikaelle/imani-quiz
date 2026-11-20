@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.82.0",
+    date: "2026-11-20",
+    heure: "18:26",
+    pousseur: "Pierre",
+    title: "L’Arène à deux aussi",
+    entries: [
+      {
+        kind: "changement",
+        text: "**À deux, le Multijoueur se joue lui aussi dans l’Arène**&nbsp;: deux sièges sur l’arc, chacun qui descend sur sa tuile, et le classement à côté des tuiles. La maquette allait de deux à huit joueurs&nbsp;; le face-à-face à deux, avec un panneau chacun, n’est plus servi. Le podium de fin de partie ne change pas.",
+      },
+    ],
+  },
+  {
     version: "0.81.1",
     date: "2026-11-20",
     heure: "17:07",

@@ -250,8 +250,10 @@ describe("la forme du projecteur selon la table", () => {
     troupeau: null,
   };
 
-  it("face-à-face à deux, l'Arène de trois à huit", () => {
-    assert.deepEqual([2, 3, 4, 5, 6, 7, 8].map(formatDuProjecteur), ["face", "arene", "arene", "arene", "arene", "arene", "arene"]);
+  it("l'Arène de deux à huit", () => {
+    // Le face-à-face à deux est parti le 20 novembre 2026 : la maquette de
+    // l'Arène allait de deux à huit joueurs.
+    assert.deepEqual([2, 3, 4, 5, 6, 7, 8].map(formatDuProjecteur), ["arene", "arene", "arene", "arene", "arene", "arene", "arene"]);
   });
 
   it("dans l'Arène, les vedettes se collent une fois les figures remontées à leur siège", () => {

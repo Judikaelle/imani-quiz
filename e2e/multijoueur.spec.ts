@@ -507,31 +507,22 @@ test("l'hôte règle la partie à même les tuiles du salon, et le réglage tien
 });
 
 /**
- * À deux, le projecteur se joue en face-à-face : un panneau chacun, soi à
- * gauche, de part et d'autre des propositions — puis les deux scores en
- * grand. La foule de huit, avec ses vedettes tirées du lot et son tableau de
- * huit lignes, laissait l'écran vide à deux (30 octobre 2026).
+ * À deux aussi, le projecteur se joue dans l'Arène : deux sièges sur
+ * l'hémicycle, et le classement à côté des tuiles. Le face-à-face à deux
+ * — un panneau chacun — est parti le 20 novembre 2026 : la maquette de
+ * l'Arène allait de deux à huit joueurs.
  */
-test("à deux, le projecteur se joue en face-à-face", async ({ page }) => {
+test("à deux, le projecteur se joue dans l'Arène", async ({ page }) => {
   test.setTimeout(180_000);
   await seConnecter(page, "Pierre", "pierre");
   await partieContreUnBot(page);
   await jouerJusquAuProjecteur(page);
 
-  await expect(page.locator('[data-reveal-multi][data-format="face"]')).toBeVisible({ timeout: 30_000 });
-  const panneaux = page.locator("[data-panneau]");
-  await expect(panneaux).toHaveCount(2, { timeout: 20_000 });
-  await expect(panneaux.first()).toContainText("toi");
-  // Le face-à-face : avant le verdict, deux tuiles se font face et chacune dit
-  // ce qu'elle donnerait — « Si c'est ça : … » (lib/multi/trappes.ts).
-  await expect(page.locator("[data-si]")).toHaveCount(2, { timeout: 20_000 });
-  await expect(page.locator("[data-si]").first()).toContainText("Si c’est ça");
+  await expect(page.locator('[data-reveal-multi][data-format="arene"]')).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator("[data-arene] [data-siege]")).toHaveCount(2, { timeout: 20_000 });
+  await expect(page.locator("[data-panneau]")).toHaveCount(0);
   await expect(page.locator("[data-tuile][data-verdict=juste]").first()).toBeVisible({ timeout: 20_000 });
-
-  // Puis la course : le score de chacun monte sur son panneau, sans changer
-  // d'écran (1er novembre 2026).
-  await expect(page.locator('[data-reveal-multi="tableau"]')).toBeVisible({ timeout: 30_000 });
-  await expect(page.locator("[data-panneau] [data-score]")).toHaveCount(2);
+  await expect(page.locator("[data-classement-en-direct] [data-ligne]")).toHaveCount(2);
 
   // La finale s'annonce, et la partie finit sur son podium, sur la même scène
   // (lib/multi/podium.ts) : la deuxième marche, puis la première et sa victoire.
