@@ -160,7 +160,7 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "changement",
-        text: "Maquetté par Tony, retenu par Pierre le 20 novembre. Il se joue sur l’horloge du projecteur, comme le reste&nbsp;: tout le monde le voit au même moment, et cliquer sur une carte ne rejoue donc pas son gros plan, comme dans la maquette. En mouvement réduit, il s’affiche fini, sans caméra.",
+        text: "Maquetté par Tony, retenu par Pierre le 20 novembre. **Il se joue sur l’horloge du projecteur**, comme le reste&nbsp;: tout le monde le voit au même moment, et cliquer sur une carte ne rejoue donc pas son gros plan, comme dans la maquette. En mouvement réduit, il s’affiche fini, sans caméra.",
       },
     ],
   },
