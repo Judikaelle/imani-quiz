@@ -1,0 +1,514 @@
+<title>Le Récap de la manche</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Modak&display=swap">
+<style>
+/* La courbe de fin de manche : la manche entière, et des bulles qui grossissent sur
+   chaque basculement. Chaque bulle rejoue son croisement en boucle et dit la
+   question qui l'a fait, avec l'autocollant de sa situation (les vrais du jeu :
+   lib/album/catalogue.ts). */
+:root {
+  color-scheme: dark;
+  --fond: #1a0e2e;
+  --fond-2: #140a24;
+  --carte: #291645;
+  --encre: #ffeaf6;
+  --sourd: #b795d8;
+  --trait: #3d2560;
+  --or: #ffc63d;
+  --vert: #2ecc7e;
+  --rouge: #ff5a63;
+  --magie: #a46bff;
+  --nuit: #2b0f52;
+  --exploit: #ffd36b;
+  --ensemble: #9ee6c9;
+  --gaffe: #ffb0b5;
+  --affiche: "Modak", "Baloo 2", system-ui, sans-serif;
+  --texte: "Geist", ui-sans-serif, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--fond); color: var(--encre); font-family: var(--texte); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; }
+.page { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+header { padding-top: 40px; display: grid; gap: 12px; }
+.sur-titre { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--sourd); font-weight: 600; }
+h1 { font-family: var(--affiche); font-weight: 400; font-size: clamp(44px, 8vw, 84px); line-height: .92; margin: 0;
+  -webkit-text-stroke: 3px var(--nuit); paint-order: stroke fill; color: var(--or); text-wrap: balance; }
+h3 { font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--sourd); margin: 0 0 6px; font-weight: 600; }
+p { margin: 0; }
+.chapeau { max-width: 72ch; font-size: 17px; }
+.reglages { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.groupe { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.groupe > span { font-size: 12px; color: var(--sourd); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.seg { display: inline-flex; border: 2px solid var(--trait); border-radius: 999px; overflow: hidden; background: var(--fond-2); }
+.seg button { font: inherit; font-weight: 800; font-size: 14px; color: var(--sourd); background: none; border: 0; padding: 5px 11px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.seg button[aria-pressed="true"] { background: var(--or); color: var(--nuit); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--magie); outline-offset: 2px; }
+.bouton { font: inherit; font-weight: 800; font-size: 14px; background: var(--carte); color: var(--encre); border: 2px solid var(--trait); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.cadre { overflow-x: auto; border-radius: 22px; }
+.scene { container-type: inline-size; position: relative; width: 100%; min-width: 720px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 22px; border: 3px solid var(--trait);
+  background: radial-gradient(ellipse 70% 55% at 50% 100%, color-mix(in srgb, var(--magie) 16%, transparent), transparent 70%), #1d1033; }
+.scene > * { position: absolute; left: 0; top: 0; }
+.calque { width: 100%; height: 100%; overflow: visible; }
+.commandes { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.temps { flex: 1; min-width: 160px; accent-color: var(--or); }
+.note { background: var(--fond-2); border: 2px dashed var(--trait); border-radius: 18px; padding: 16px 20px; display: grid; gap: 10px; }
+.note p { max-width: 80ch; }
+.questions { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+.qligne { background: var(--carte); border-radius: 12px; padding: 8px 10px; font-size: 13px; display: grid; gap: 4px; border: 2px solid transparent; }
+.qligne.cle { border-color: var(--or); }
+.qligne b { font-variant-numeric: tabular-nums; }
+.puces { display: flex; gap: 4px; flex-wrap: wrap; }
+.puce { font-size: 11px; font-weight: 800; color: var(--nuit); padding: 1px 7px; border-radius: 6px; }
+
+/* Pièces — 1 u = 1/1600 de la largeur (la scène fait 1600 × 900) */
+.acteur { width: 6.25cqw; height: 6.25cqw; z-index: 30; }
+.acteur svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.nom { transform-origin: 0 50%; white-space: nowrap; font-weight: 800; font-size: 1.15cqw; z-index: 31; padding: .05cqw .6cqw; border-radius: 999px; color: var(--nuit); }
+.nom.moi { box-shadow: 0 0 0 .18cqw var(--or); }
+.nom.premier::before { content: "👑"; margin-right: .3cqw; }
+.question-n { font-weight: 800; font-size: 1.1cqw; color: var(--sourd); transform: translate(-50%, -50%); }
+.question-n.cle { color: var(--or); }
+/* La carte d'un basculement : l'autocollant de la situation, la question, la raison. */
+.numero { display: inline-grid; place-items: center; width: 2.2cqw; height: 2.2cqw; border-radius: 50%; font-family: var(--affiche); font-size: 1.5cqw; line-height: 1; color: var(--nuit); background: var(--or); border: .2cqw solid var(--nuit); margin-right: .5cqw; vertical-align: middle; }
+.carte .tete { display: flex; align-items: center; gap: .4cqw; flex-wrap: wrap; }
+.carte { z-index: 70; width: 27cqw; transform-origin: 50% 0; opacity: 0; display: grid; gap: .45cqw; justify-items: start; pointer-events: none; }
+.collant { font-family: var(--affiche); font-size: 1.9cqw; line-height: 1; color: var(--nuit); padding: .35cqw .9cqw .45cqw; border-radius: .8cqw; box-shadow: 0 0 0 .22cqw #fff, 0 .4cqw .8cqw rgba(0,0,0,.4); rotate: -3deg; }
+.collant small { display: block; font-family: var(--texte); font-size: .85cqw; font-weight: 800; opacity: .8; margin-top: .15cqw; }
+.collant.second { font-size: 1.2cqw; rotate: 2deg; padding: .2cqw .6cqw .25cqw; }
+.carte .question { background: color-mix(in srgb, var(--fond-2) 88%, transparent); border: .15cqw solid var(--trait); border-radius: .8cqw; padding: .4cqw .7cqw; font-size: 1.05cqw; line-height: 1.3; }
+.carte .question b { color: var(--or); }
+.carte .raison { font-size: 1.05cqw; font-weight: 700; line-height: 1.3; }
+</style>
+
+<div class="page">
+  <header>
+    <div class="sur-titre">Tricky Quiz · le projecteur du Multijoueur · fin de manche · proposition du 19 novembre 2026</div>
+    <h1>Le Récap de la manche</h1>
+    <p class="chapeau">La courbe de toute la manche, à la fin. À chaque basculement, une bulle grossit sur la courbe et rejoue le croisement en boucle, au ralenti. À côté, la question qui l'a fait, avec l'autocollant de sa situation (les vrais du jeu : « Envers et contre tous », « Pari perdu », « Éclair »…) et la raison en une ligne. Toutes les bulles restent à la fin : la courbe devient le résumé de la manche.</p>
+  </header>
+
+  <div class="reglages" role="region" aria-label="Réglages">
+    <div class="groupe"><span id="lbl-n">Joueurs</span><div class="seg" id="choix-n" role="group" aria-labelledby="lbl-n"></div></div>
+    <div class="groupe"><button class="bouton" type="button" id="autre">🎲 Une autre manche</button></div>
+  </div>
+
+  <section style="display:grid;gap:12px" aria-label="La courbe de fin de manche">
+    <div class="cadre"><div class="scene" id="scene" role="img" aria-label="La courbe de la manche, avec ses basculements"></div></div>
+    <div class="commandes"><button class="bouton" type="button" id="rejouer">↺ Rejouer</button><button class="bouton" type="button" id="pause">Pause</button><input class="temps" id="temps" type="range" min="0" max="1000" value="0" aria-label="Moment du récapitulatif"></div>
+  </section>
+
+  <section class="note" aria-labelledby="t-q">
+    <h3 id="t-q">Les dix questions de la manche, et leur situation</h3>
+    <div class="questions" id="questions"></div>
+  </section>
+
+  <section class="note" aria-labelledby="t-regles">
+    <h3 id="t-regles">Comment on relie un basculement à sa question</h3>
+    <p><b>Un basculement</b>, c'est quelqu'un qui passe en tête (« Nouveau leader »), ou une mise à fond ratée qui coûte deux places. On en garde quatre au plus : le coup décisif d'abord, puis les autres, hors des trois premières questions.</p>
+    <p><b>Sa raison</b> se lit dans les réponses de la question, et on la dit avec l'autocollant du jeu qui lui correspond. On essaie dans cet ordre :</p>
+    <ol style="margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px">
+      <li>il ou elle est la seule bonne réponse : « Envers et contre tous » ;</li>
+      <li>la personne doublée a tout misé et s'est trompée : « Pari perdu » ;</li>
+      <li>il ou elle a pris le point de vitesse : « Éclair » ;</li>
+      <li>il ou elle gagne deux places d'un coup : « Remontada » ;</li>
+      <li>il ou elle marque le plus sur la question : « Joli coup » ;</li>
+      <li>sinon : « Nouveau leader ».</li>
+    </ol>
+    <p>Si la table entière a une situation (« Hécatombe », « Carton plein », « Le troupeau »), un petit autocollant s'ajoute à côté. Cet ordre est un choix de jeu : il fera un bon morceau à écrire toi-même.</p>
+  </section>
+</div>
+
+<script src="moteur.js"></script>
+<script>
+(() => {
+  "use strict";
+  const NOMS = ["Tony", "Pierre", "Léa", "Sami", "Inès", "Malo", "Jade", "Noé"];
+  const COULEURS = ["ff5fa8", "1fb8de", "9be15d", "ff9a3d", "a46bff", "2ee6c8", "ff5a63", "e8dcff"];
+  const QUESTIONS = [
+    "Quelle est la capitale de l'Australie ?", "Combien de pattes a une araignée ?", "Quel est le plus long fleuve de France ?",
+    "En quelle année a-t-on marché sur la Lune pour la première fois ?", "Quel est le symbole chimique de l'or ?",
+    "Quelle planète est la plus proche du Soleil ?", "Qui a peint La Joconde ?", "Combien de côtés a un hexagone ?",
+    "Quelle est la monnaie du Japon ?", "Quel est l'os le plus long du corps humain ?", "Quel pays a la forme d'une botte ?",
+    "Combien de joueurs une équipe de rugby à XV aligne-t-elle ?",
+  ];
+  // Les autocollants du jeu (lib/album/catalogue.ts), avec la couleur de leur famille.
+  const COLLANTS = {
+    "Envers et contre tous": { sous: "La seule bonne réponse", famille: "exploit" },
+    "Éclair": { sous: "La plus vive des bonnes réponses", famille: "exploit" },
+    "Joli coup": { sous: "Le meilleur score de la question", famille: "exploit" },
+    "Nouveau leader": { sous: "La tête change de mains", famille: "exploit" },
+    "Remontada": { sous: "Deux places d'un coup", famille: "exploit" },
+    "Carton plein": { sous: "Tout le monde a bon", famille: "ensemble" },
+    "Hécatombe": { sous: "Personne ne l'a eue", famille: "ensemble" },
+    "Le troupeau": { sous: "Au même endroit, à tort", famille: "ensemble" },
+    "Pari perdu": { sous: "Tout misé, et raté", famille: "gaffe" },
+    "Dégringolade": { sous: "Deux places d'un coup", famille: "gaffe" },
+  };
+  const Q = 10;
+  const ETAT = { n: 6, graine: 3 };
+  const L = 1600, H = 900;
+  const U = (v) => (v / 16).toFixed(3) + "cqw";
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const prog = (t, a, d) => clamp((t - a) / d);
+  const doux = (p) => (p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2);
+  const sortie = (p) => 1 - (1 - p) ** 3;
+  const rebond = (p) => (p >= 1 ? 1 : 1 - Math.cos(p * Math.PI * 2.5) * (1 - p) ** 2);
+  const el = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = (t, p, a = {}) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+  const placer = (e, x, y, extra = "", base = "translate(-50%, -50%)") => { e.style.left = U(x); e.style.top = U(y); e.style.transform = base + " " + extra; };
+  const figureDe = (nom) => { const f = Moteur.figureTiree("joueur:" + nom); f.couleur = COULEURS[NOMS.indexOf(nom)]; return f; };
+
+  // ---------- La manche simulée : réponses, tuiles, mises, points ----------
+  function hasard(g) { let a = g >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const GAIN = [0, 0, 1, 1, 2], PERTE = [0, 1, 2, 3, 5];
+  function manche(n, graine) {
+    const r = hasard(graine * 7919 + n * 31);
+    const joueurs = NOMS.slice(0, n);
+    const talent = joueurs.map(() => 0.4 + r() * 0.42);
+    const S = joueurs.map(() => [0]);
+    const coups = [], serie = joueurs.map(() => 0), eclair = [];
+    const decalage = Math.floor(r() * QUESTIONS.length);
+    for (let q = 1; q <= Q; q++) {
+      const piege = 1 + Math.floor(r() * 3); // la mauvaise tuile qui attire
+      const dure = r() < 0.25; // une question difficile
+      const c = joueurs.map((_, p) => {
+        const mise = 1 + Math.floor(r() * 5);
+        const juste = r() < talent[p] + (mise - 3) * 0.04 - (dure ? 0.32 : 0);
+        return { juste, mise, ms: 1500 + r() * 8000, tuile: juste ? 0 : r() < 0.62 ? piege : 1 + Math.floor(r() * 3) };
+      });
+      const vif = c.map((x, p) => [x, p]).filter(([x]) => x.juste).sort((a, b) => a[0].ms - b[0].ms)[0];
+      eclair.push(vif ? vif[1] : -1);
+      c.forEach((x, p) => {
+        serie[p] = x.juste ? serie[p] + 1 : 0;
+        x.serie = serie[p];
+        x.pts = x.juste ? 10 + GAIN[x.mise - 1] + Math.min(4, Math.max(0, serie[p] - 1)) + (vif && vif[1] === p ? 1 : 0) : 5 - PERTE[x.mise - 1];
+        S[p].push(S[p][q - 1] + x.pts);
+      });
+      coups.push(c);
+    }
+    const R = joueurs.map(() => []);
+    let ordre = joueurs.map((_, p) => p);
+    for (let q = 0; q <= Q; q++) { ordre = [...ordre].sort((a, b) => S[b][q] - S[a][q]); ordre.forEach((p, k) => (R[p][q] = k)); }
+    const M = { n, joueurs, S, R, coups, eclair, textes: Array.from({ length: Q }, (_, k) => QUESTIONS[(decalage + k) % QUESTIONS.length]) };
+    M.table = Array.from({ length: Q }, (_, k) => situationDeLaTable(M, k + 1));
+    M.bascules = basculesDe(M);
+    return M;
+  }
+
+  // La situation de toute la table, à une question : « Hécatombe », « Carton plein », « Le troupeau ».
+  function situationDeLaTable(M, q) {
+    const c = M.coups[q - 1], n = M.n, justes = c.filter((x) => x.juste).length;
+    if (justes === 0) return "Hécatombe";
+    if (justes === n && n >= 2) return "Carton plein";
+    const parTuile = {}; c.forEach((x) => { if (!x.juste) parTuile[x.tuile] = (parTuile[x.tuile] || 0) + 1; });
+    const gros = Math.max(0, ...Object.values(parTuile));
+    if (n >= 3 && gros >= 2 && gros * 2 >= n) return "Le troupeau";
+    if (n >= 3 && justes === 1) return "Envers et contre tous";
+    return null;
+  }
+
+  // ---------- Les basculements, et leur raison ----------
+  // L'ordre des raisons est un choix de jeu (voir la page) : ce sera un TODO(human) dans le jeu.
+  function raisonDe(M, q, h, v) {
+    const c = M.coups[q - 1], j = c.filter((x) => x.juste).length;
+    const H = M.joueurs[h], V = v !== null ? M.joueurs[v] : "";
+    if (c[h].juste && j === 1 && M.n >= 3) return { collant: "Envers et contre tous", phrase: `${H} est la seule bonne réponse de la table.` };
+    if (v !== null && !c[v].juste && c[v].mise >= 4) return { collant: "Pari perdu", phrase: `${V} avait tout misé, et se trompe.` };
+    if (M.eclair[q - 1] === h) return { collant: "Éclair", phrase: `${H} a la plus vive des bonnes réponses.` };
+    if (M.R[h][q - 1] - M.R[h][q] >= 2) return { collant: "Remontada", phrase: `${H} gagne ${M.R[h][q - 1] - M.R[h][q]} places d'un coup.` };
+    if (c[h].pts === Math.max(...c.map((x) => x.pts))) return { collant: "Joli coup", phrase: `${H} marque le plus sur cette question (+${c[h].pts}).` };
+    return { collant: "Nouveau leader", phrase: v !== null ? `${H} passe devant ${V}.` : `${H} prend la tête.` };
+  }
+  function basculesDe(M) {
+    const { n, S, R, coups } = M;
+    const tete = (q) => { const m = Math.max(...S.map((s) => s[q])); const qui = S.map((s, p) => (s[q] === m ? p : -1)).filter((p) => p >= 0); return qui.length === 1 ? qui[0] : null; };
+    const install = Math.floor(Q * 0.3);
+    const B = [];
+    let avant = tete(1);
+    for (let q = 2; q <= Q; q++) {
+      const t = tete(q);
+      if (t !== null && avant !== null && t !== avant) B.push({ q, heros: t, victime: avant, type: "tete" });
+      if (t !== null) avant = t;
+    }
+    const gagnant = tete(Q);
+    const dernier = B[B.length - 1];
+    if (dernier && dernier.heros === gagnant) dernier.decisif = true;
+    if (n >= 3) for (let q = 2; q <= Q; q++) for (let p = 0; p < n; p++) {
+      const perte = R[p][q] - R[p][q - 1], c = coups[q - 1][p];
+      if (!c.juste && c.mise >= 4 && perte >= 2) B.push({ q, heros: p, victime: null, type: "chute", perte });
+    }
+    for (const b of B) {
+      b.raison = b.type === "chute" ? { collant: "Pari perdu", phrase: `${M.joueurs[b.heros]} mise tout, se trompe, et perd ${b.perte} places.` } : raisonDe(M, b.q, b.heros, b.victime);
+      b.titre = b.type === "chute" ? `${M.joueurs[b.heros]} dégringole` : b.decisif ? (b.q === Q ? `${M.joueurs[b.heros]}, sur le fil` : `${M.joueurs[b.heros]} : le coup décisif`) : `${M.joueurs[b.heros]} prend la tête`;
+      b.prio = b.decisif ? 100 : b.type === "tete" ? 60 : 40;
+    }
+    const gardes = [];
+    for (const b of [...B].sort((a, b) => b.prio - a.prio || b.q - a.q)) {
+      if (gardes.length >= 4) break;
+      if (!b.decisif && b.q <= install) continue;
+      if (gardes.some((g) => g.q === b.q)) continue;
+      gardes.push(b);
+    }
+    return gardes.sort((a, b) => a.q - b.q);
+  }
+
+  // ---------- La scène ----------
+  // La courbe à gauche ; à droite, la colonne des cartes, numérotées comme leurs bulles :
+  // posées près des bulles, elles recouvraient les fils (vu au premier essai).
+  const ZONE = { x0: 120, x1: 960, y0: 90, y1: 800 };
+  const COLONNE = { x: 1130, y0: 40, pas: 212 };
+  const X = (q) => ZONE.x0 + (q / Q) * (ZONE.x1 - ZONE.x0);
+  let VMAX = 100;
+  const Y = (v) => ZONE.y1 - (v / VMAX) * (ZONE.y1 - ZONE.y0);
+  const valeur = (M, p, q) => { const k = Math.min(Q - 1, Math.floor(q)); return lerp(M.S[p][k], M.S[p][k + 1], clamp(q - k)); };
+  const chemin = (M, p, q0, q1, map) => { const qs = [q0]; for (let q = Math.floor(q0) + 1; q < q1; q++) qs.push(q); qs.push(q1); return qs.map((q, i) => { const pt = map(q, valeur(M, p, q)); return `${i ? "L" : "M"}${pt.x.toFixed(1)},${pt.y.toFixed(1)}`; }).join(" "); };
+  const pt = (q, v) => ({ x: X(q), y: Y(v) });
+
+  const PAS = 700;          // une question qui se dessine
+  const ARRET = 4600;       // l'arrêt sur un basculement
+  const BOUCLE = { pop: 450, passage: 1500, pause: 600 };
+  const scene = document.getElementById("scene"), curseur = document.getElementById("temps");
+  const S = { t: 0, joue: true, attente: 0 };
+
+  // Le temps : la courbe avance question par question, et s'arrête sur chaque basculement.
+  function tempsDe(M) {
+    const T = []; let t = 0;
+    for (let q = 1; q <= Q; q++) { T.push({ q, debut: t }); t += PAS; const b = M.bascules.find((x) => x.q === q); if (b) { b.t0 = t; t += ARRET; } }
+    return { T, fin: t + 4500 };
+  }
+  function qA(t) {
+    let qt = 0;
+    for (const s of S.temps.T) {
+      if (t < s.debut) break;
+      const u = t - s.debut;
+      qt = s.q - 1 + doux(clamp(u / PAS));
+    }
+    return Math.min(Q, qt);
+  }
+
+  // Où poser une bulle : loin des fils et des autres bulles, dans le cadre.
+  function placeDeBulle(M, b, prises) {
+    // Une grille sur tout le graphe : on prend la place la plus loin des fils (là où la bulle ne
+    // cache rien), pas trop loin de son point, et sans toucher une autre bulle.
+    const Rb = M.n >= 6 ? 140 : 150, P = pt(b.qf, b.yv);
+    const echantillons = [];
+    for (let p = 0; p < M.n; p++) for (let q = 0; q <= Q; q += 0.2) echantillons.push(pt(q, valeur(M, p, q)));
+    let meilleure = null, score = -Infinity;
+    for (let x = ZONE.x0 + Rb; x <= 1060 - Rb; x += 30) for (let y = Rb + 20; y <= 790 - Rb; y += 30) {
+      const loin = Math.min(...echantillons.map((e) => Math.hypot(e.x - x, e.y - y)));
+      if (prises.some((o) => Math.hypot(o.x - x, o.y - y) < 2 * Rb + 30)) continue;
+      const s = Math.min(loin, Rb + 40) * 3 - Math.hypot(P.x - x, P.y - y) * 0.35;
+      if (s > score) { score = s; meilleure = { x, y, Rb }; }
+    }
+    return meilleure ?? { x: 300, y: 250, Rb };
+  }
+
+
+  function construire() {
+    const M = (S.M = manche(ETAT.n, ETAT.graine));
+    S.temps = tempsDe(M);
+    VMAX = Math.max(30, Math.max(...M.S.map((s) => s[Q])) * 1.08);
+    scene.innerHTML = "";
+    const calque = svg("svg", scene, { class: "calque", viewBox: `0 0 ${L} ${H}`, "aria-hidden": "true" });
+    const pas = [10, 20, 25, 50].find((x) => VMAX / x <= 6) ?? 100;
+    for (let v = 0; v <= VMAX; v += pas) {
+      svg("path", calque, { d: `M${ZONE.x0},${Y(v)} L${ZONE.x1},${Y(v)}`, stroke: "#ffeaf6", "stroke-opacity": ".08", "stroke-width": 2 });
+      svg("text", calque, { x: ZONE.x0 - 16, y: Y(v) + 7, fill: "#b795d8", "font-size": 22, "font-weight": 800, "text-anchor": "end", "font-family": "Geist, sans-serif" }).textContent = v;
+    }
+    S.qn = [];
+    for (let q = 1; q <= Q; q++) {
+      const e = el("div", "question-n" + (M.bascules.some((b) => b.q === q) ? " cle" : ""), scene); e.textContent = "Q" + q; placer(e, X(q), 840); S.qn.push(e);
+    }
+    // Les colonnes des questions qui ont fait basculer : un voile doré derrière la courbe.
+    S.colonnes = M.bascules.map((b) => svg("rect", calque, { x: X(b.q - 1) + 4, y: ZONE.y0 - 20, width: X(1) - X(0) - 8, height: ZONE.y1 - ZONE.y0 + 40, rx: 14, fill: "#ffc63d", "fill-opacity": 0 }));
+    const vifs = new Set(M.bascules.flatMap((b) => [b.heros, b.victime].filter((x) => x !== null)));
+    S.fils = M.joueurs.map((_, p) => {
+      const g = svg("g", calque, { opacity: vifs.has(p) || p === 0 ? 1 : 0.4 });
+      const fil = svg("path", g, { fill: "none", stroke: "#" + COULEURS[p], "stroke-width": p === 0 ? 5 : 4, "stroke-linecap": "round", "stroke-linejoin": "round" });
+      const reperes = Array.from({ length: Q }, () => svg("circle", g, { r: 0, fill: "#" + COULEURS[p], stroke: "#ffeaf6", "stroke-width": 2 }));
+      const bout = svg("circle", g, { r: 0, fill: "#" + COULEURS[p], stroke: "#ffeaf6", "stroke-width": 3 });
+      return { g, fil, reperes, bout };
+    });
+    S.noms = M.joueurs.map((nom, p) => { const e = el("div", "nom" + (p === 0 ? " moi" : ""), scene); e.textContent = nom; e.style.background = "#" + COULEURS[p]; return e; });
+    // Les bulles : un cercle cerclé d'encre, relié au point du basculement, qui rejoue le croisement.
+    const prises = [];
+    const defs = svg("defs", calque);
+    S.bulles = M.bascules.map((b, i) => {
+      b.qf = b.victime !== null ? croisement(M, b) : b.q - 0.5;
+      b.yv = b.victime !== null ? (valeur(M, b.heros, b.qf) + valeur(M, b.victime, b.qf)) / 2 : valeur(M, b.heros, b.qf);
+      const c = placeDeBulle(M, b, prises); prises.push(c);
+      const Rb = c.Rb, P = pt(b.qf, b.yv);
+      const g = svg("g", calque, { opacity: 0 });
+      const lien = svg("path", g, { d: `M${P.x},${P.y} L${c.x - (c.x - P.x) * (Rb / Math.hypot(c.x - P.x, c.y - P.y))},${c.y - (c.y - P.y) * (Rb / Math.hypot(c.x - P.x, c.y - P.y))}`, stroke: "#ffeaf6", "stroke-width": 3, "stroke-dasharray": "2 9", "stroke-linecap": "round" });
+      const anneau = svg("circle", g, { cx: P.x, cy: P.y, r: 22, fill: "none", stroke: "#ffc63d", "stroke-width": 4 });
+      const clip = svg("clipPath", defs, { id: "bulle-" + i }); svg("circle", clip, { cx: c.x, cy: c.y, r: Rb - 6 });
+      const corps = svg("g", g);
+      svg("circle", corps, { cx: c.x, cy: c.y, r: Rb, fill: "#140a24" });
+      const dedans = svg("g", corps, { "clip-path": `url(#bulle-${i})` });
+      // DEDANS : UN « AVANT → APRÈS » (Tony, 19/11 : « des choses ne s'affichent pas ») — la question d'avant
+      // à gauche, celle qui fait basculer à droite, les concernés rangés par place, leur nom et leur score
+      // à chaque bout. Un dépassement y fait toujours un X lisible, même à un point d'écart : sur les
+      // scores, deux fils si proches se confondaient. Pour une chute : la personne, et qui la double.
+      const qui = b.victime !== null ? [b.heros, b.victime]
+        : [b.heros, ...M.joueurs.map((_, o) => o).filter((o) => o !== b.heros && M.R[o][b.q - 1] > M.R[b.heros][b.q - 1] && M.R[o][b.q] < M.R[b.heros][b.q]).slice(0, 2)];
+      const rangA = (q) => [...qui].sort((a, z) => M.R[a][q] - M.R[z][q]);
+      const avant = rangA(b.q - 1), apres = rangA(b.q);
+      // Les rangées restent près du centre, là où la bulle est la plus large : au bord, les noms étaient coupés.
+      const k = qui.length, haut = Rb * (k >= 3 ? 0.7 : 0.6);
+      const yDe = (rang) => (k === 1 ? c.y + 10 : c.y + 10 - haut / 2 + (rang * haut) / (k - 1));
+      const xG = c.x - Rb * 0.26, xD = c.x + Rb * 0.26;
+      const texte = (x, y, ancre, contenu, couleur, taille = 17, gras = 800) => { const e = svg("text", dedans, { x, y, "text-anchor": ancre, fill: couleur, "font-size": taille, "font-weight": gras, "font-family": "Geist, sans-serif" }); e.textContent = contenu; return e; };
+      texte(xG, c.y - Rb * 0.62, "middle", "Q" + (b.q - 1), "#b795d8", 18);
+      texte(xD, c.y - Rb * 0.62, "middle", "Q" + b.q, "#ffc63d", 18);
+      svg("path", dedans, { d: `M${xG},${c.y - Rb * 0.55} L${xG},${c.y + Rb * 0.62} M${xD},${c.y - Rb * 0.55} L${xD},${c.y + Rb * 0.62}`, stroke: "#ffeaf6", "stroke-opacity": ".12", "stroke-width": 2 });
+      const fils = qui.map((p) => {
+        const y0 = yDe(avant.indexOf(p)), y1 = yDe(apres.indexOf(p)), h = p === b.heros;
+        const lueur = h ? svg("path", dedans, { stroke: "#" + COULEURS[p], "stroke-opacity": ".3", "stroke-width": 18, "stroke-linecap": "round" }) : null;
+        const fil = svg("path", dedans, { stroke: "#" + COULEURS[p], "stroke-width": h ? 8 : 5, "stroke-linecap": "round" });
+        svg("circle", dedans, { cx: xG, cy: y0, r: h ? 9 : 7, fill: "#" + COULEURS[p], stroke: "#ffeaf6", "stroke-width": 3 });
+        const tete = svg("circle", dedans, { r: h ? 10 : 7, fill: "#" + COULEURS[p], stroke: h ? "#ffc63d" : "#ffeaf6", "stroke-width": h ? 5 : 3 });
+        texte(xG - 14, y0 + 5, "end", `${M.joueurs[p]} ${M.S[p][b.q - 1]}`, "#" + COULEURS[p], 15);
+        const droite = texte(xD + 14, y1 + 6, "start", String(M.S[p][b.q]), "#" + COULEURS[p], h ? 18 : 15, h ? 900 : 800);
+        return { p, y0, y1, fil, lueur, tete, droite };
+      });
+      // Où les deux fils se croisent (une fraction du trajet), pour la couronne de grains.
+      let croise = 1;
+      if (k >= 2) { const a = fils[0], z = fils[1], d0 = a.y0 - z.y0, d1 = a.y1 - z.y1; if (d0 * d1 < 0) croise = d0 / (d0 - d1); }
+      const eclat = Array.from({ length: 12 }, () => svg("circle", dedans, { r: 0, fill: "#" + COULEURS[b.heros] }));
+      svg("circle", corps, { cx: c.x, cy: c.y, r: Rb, fill: "none", stroke: "#2b0f52", "stroke-width": 16 });
+      svg("circle", corps, { cx: c.x, cy: c.y, r: Rb, fill: "none", stroke: "#ffeaf6", "stroke-width": 7 });
+      svg("circle", corps, { cx: c.x + Rb * 0.78, cy: c.y - Rb * 0.78, r: 22, fill: "#ffc63d", stroke: "#2b0f52", "stroke-width": 5 });
+      svg("text", corps, { x: c.x + Rb * 0.78, y: c.y - Rb * 0.78 + 10, "text-anchor": "middle", "font-size": 30, "font-family": "Modak, sans-serif", fill: "#2b0f52" }).textContent = String(i + 1);
+      // Le visage du basculement, accroché au bord de la bulle.
+      const visage = el("div", "acteur", scene);
+      visage.innerHTML = Moteur.svgDeFigure(figureDe(M.joueurs[b.heros]), { id: "visage" + i, cadrage: "serre", label: M.joueurs[b.heros] });
+      // La carte : l'autocollant, la question, la raison.
+      const carte = el("div", "carte", scene);
+      const C = COLLANTS[b.raison.collant], T = M.table[b.q - 1];
+      carte.innerHTML = `<div class="tete"><span class="numero">${i + 1}</span><span class="collant" style="background:var(--${C.famille})">${b.raison.collant}<small>${C.sous}</small></span>`
+        + (T && T !== b.raison.collant ? `<span class="collant second" style="background:var(--${COLLANTS[T].famille})">${T}</span>` : "") + `</div>`
+        + `<div class="question"><b>Q${b.q}</b> · ${M.textes[b.q - 1]}</div><div class="raison" style="color:#${COULEURS[b.heros]}">${b.titre}</div><div class="raison" style="font-weight:600;color:var(--encre)">${b.raison.phrase}</div>`;
+      // Sous la bulle, ou au-dessus quand elle est en bas.
+      const dessous = c.y < H / 2;
+      return { b, c, Rb, P, g, corps, fils, eclat, croise, xG, xD, visage, carte, anneau, lien };
+    });
+  }
+
+  function croisement(M, b) {
+    let best = b.q - 0.5, min = Infinity;
+    for (let i = 0; i <= 40; i++) { const q = b.q - 1 + i / 40; const d = Math.abs(valeur(M, b.heros, q) - valeur(M, b.victime, q)); if (d < min) { min = d; best = q; } }
+    return best;
+  }
+
+  function peindre() {
+    const M = S.M, t = S.t;
+    const qt = qA(t);
+    // Le basculement en cours de lecture : il éclaire ses deux fils.
+    const actif = S.bulles.find((x) => t >= x.b.t0 && t < x.b.t0 + ARRET);
+    for (let p = 0; p < M.n; p++) {
+      const f = S.fils[p];
+      f.fil.setAttribute("d", qt > 0 ? chemin(M, p, 0, qt, pt) : "");
+      f.reperes.forEach((c, i) => { const q = i + 1, vu = q <= qt + 1e-6; c.setAttribute("r", vu ? 5 : 0); if (vu) { const a = pt(q, M.S[p][q]); c.setAttribute("cx", a.x); c.setAttribute("cy", a.y); } });
+      const a = pt(qt, valeur(M, p, qt));
+      f.bout.setAttribute("cx", a.x); f.bout.setAttribute("cy", a.y); f.bout.setAttribute("r", qt > 0 ? 8 : 0);
+      if (actif) f.g.style.opacity = p === actif.b.heros || p === actif.b.victime ? "1" : "0.18";
+      else f.g.style.opacity = "";
+      S.noms[p]._y = a.y; S.noms[p]._x = a.x;
+      const enTete = M.S.every((s, o) => valeur(M, o, qt) <= valeur(M, p, qt) + 1e-9) && qt > 0;
+      S.noms[p].classList.toggle("premier", enTete);
+      S.noms[p].style.opacity = actif ? (p === actif.b.heros || p === actif.b.victime ? "1" : "0.3") : "";
+    }
+    // Les noms au bout des fils, écartés pour ne pas se recouvrir.
+    const noms = [...S.noms].sort((a, b) => a._y - b._y), ys = noms.map((e) => e._y);
+    for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + 30);
+    const derive = (ys.reduce((a, b) => a + b, 0) - noms.reduce((a, e) => a + e._y, 0)) / ys.length;
+    noms.forEach((e, i) => placer(e, e._x + 18, ys[i] - derive * 0.5, "", "translate(0, -50%)"));
+    // Les bulles.
+    S.bulles.forEach((x, i) => {
+      const { b, c, Rb } = x;
+      const u = t - b.t0;
+      const vue = u >= 0;
+      const pop = vue ? rebond(clamp(u / BOUCLE.pop)) : 0;
+      x.g.setAttribute("opacity", vue ? "1" : "0");
+      x.corps.setAttribute("transform", `translate(${c.x},${c.y}) scale(${pop.toFixed(3)}) translate(${-c.x},${-c.y})`);
+      x.anneau.setAttribute("r", (22 + (actif === x ? 6 * Math.sin(t / 180) : 0)).toFixed(1));
+      S.colonnes[i].setAttribute("fill-opacity", vue ? (actif === x ? 0.13 : 0.06).toFixed(2) : "0");
+      // Pendant son arrêt, la bulle rejoue le croisement en boucle ; ensuite, elle reste figée, complète.
+      const cycle = BOUCLE.passage + BOUCLE.pause;
+      const uu = u - BOUCLE.pop;
+      const enBoucle = actif === x && uu >= 0;
+      const p = !vue ? 0 : enBoucle ? clamp((uu % cycle) / BOUCLE.passage) : uu < 0 ? 0 : 1;
+      const e = doux(p);
+      x.fils.forEach((f) => {
+        const xx = lerp(x.xG, x.xD, e), yy = lerp(f.y0, f.y1, e);
+        const d = `M${x.xG},${f.y0} L${xx.toFixed(1)},${yy.toFixed(1)}`;
+        f.fil.setAttribute("d", e > 0.01 ? d : ""); if (f.lueur) f.lueur.setAttribute("d", e > 0.01 ? d : "");
+        f.tete.setAttribute("cx", xx); f.tete.setAttribute("cy", yy);
+        f.droite.setAttribute("opacity", clamp((e - 0.8) / 0.2).toFixed(2));
+      });
+      // La couronne de grains, là où les fils se croisent, à chaque passage.
+      const tc = BOUCLE.passage * x.croise, dt = enBoucle ? (uu % cycle) - tc : -1;
+      const h = x.fils[0], cx0 = lerp(x.xG, x.xD, x.croise), cy0 = lerp(h.y0, h.y1, x.croise);
+      x.eclat.forEach((g, k) => { const ang = (k / 12) * Math.PI * 2, d = 10 + sortie(clamp(dt / 600)) * 40; g.setAttribute("cx", cx0 + Math.cos(ang) * d); g.setAttribute("cy", cy0 + Math.sin(ang) * d); g.setAttribute("r", dt >= 0 && dt < 600 ? ((1 - dt / 600) * 7).toFixed(1) : "0"); });
+      // Le visage, accroché en haut à gauche de la bulle ; la carte, dessous (ou dessus).
+      // Hors de la bulle, sur son bord en haut à gauche : dedans, il cachait les noms.
+      placer(x.visage, c.x - Rb * 0.86, c.y - Rb * 0.86, `scale(${(0.6 * pop).toFixed(3)})`);
+      x.visage.style.opacity = vue ? "1" : "0";
+      const pc2 = vue ? sortie(prog(u, 500, 350)) : 0;
+      x.carte.style.transformOrigin = "0 0";
+      placer(x.carte, COLONNE.x, COLONNE.y0 + i * COLONNE.pas, `scale(${pc2.toFixed(3)})`, "translate(0, 0)");
+      x.carte.style.opacity = pc2 > 0 ? (actif && actif !== x ? "0.45" : "1") : "0";
+      x.carte.style.zIndex = actif === x ? "80" : "70";
+    });
+    S.qn.forEach((e, i) => (e.style.opacity = qt >= i + 1 - 0.01 ? "1" : "0.35"));
+    curseur.value = String(Math.round(t));
+  }
+
+  function liste() {
+    const M = S.M, box = document.getElementById("questions");
+    box.innerHTML = "";
+    for (let q = 1; q <= Q; q++) {
+      const b = M.bascules.find((x) => x.q === q), T = M.table[q - 1];
+      const d = el("div", "qligne" + (b ? " cle" : ""), box);
+      d.innerHTML = `<div><b>Q${q}</b> · ${M.textes[q - 1]}</div><div class="puces">${T ? `<span class="puce" style="background:var(--${COLLANTS[T].famille})">${T}</span>` : ""}${b ? `<span class="puce" style="background:var(--${COLLANTS[b.raison.collant].famille})">${b.raison.collant}</span><span class="puce" style="background:#${COULEURS[b.heros]}">${b.titre}</span>` : ""}</div>`;
+    }
+  }
+
+  function preparer() {
+    // Une manche sans basculement après l'installation ne montrerait rien : on en tire une autre.
+    for (let k = 0; k < 40; k++) { if (manche(ETAT.n, ETAT.graine).bascules.length >= 2) break; ETAT.graine += 1; }
+    construire(); liste();
+    S.t = 0; S.attente = 0; curseur.max = String(S.temps.fin);
+    document.querySelectorAll("#choix-n button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.n) === ETAT.n)));
+    peindre();
+  }
+  const segN = document.getElementById("choix-n");
+  for (let n = 2; n <= 8; n++) { const b = el("button", "", segN); b.type = "button"; b.dataset.n = String(n); b.id = "n-" + n; b.textContent = String(n); b.setAttribute("aria-label", n + " joueurs"); b.onclick = () => { ETAT.n = n; preparer(); }; }
+  document.getElementById("autre").onclick = () => { ETAT.graine += 1; preparer(); };
+  document.getElementById("rejouer").onclick = () => { S.t = 0; S.joue = true; majPause(); };
+  const pause = document.getElementById("pause");
+  const majPause = () => (pause.textContent = S.joue ? "Pause" : "Lecture");
+  pause.onclick = () => { S.joue = !S.joue; majPause(); };
+  curseur.oninput = () => { S.t = Number(curseur.value); S.joue = false; majPause(); peindre(); };
+  let visible = true;
+  new IntersectionObserver((es) => es.forEach((e) => (visible = e.isIntersecting)), { threshold: 0.2 }).observe(scene);
+  let avant = performance.now();
+  function boucle(now) {
+    const dt = Math.min(64, now - avant); avant = now;
+    if (S.joue && visible) {
+      if (S.t >= S.temps.fin) { S.attente += dt; if (S.attente > 2500) { S.t = 0; S.attente = 0; } }
+      else S.t = Math.min(S.temps.fin, S.t + dt);
+      peindre();
+    }
+    requestAnimationFrame(boucle);
+  }
+  preparer();
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { S.t = S.temps.fin; S.joue = false; majPause(); peindre(); }
+  requestAnimationFrame(boucle);
+  window.__recap = { S, peindre, ETAT, preparer };
+})();
+</script>

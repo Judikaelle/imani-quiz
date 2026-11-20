@@ -1,0 +1,632 @@
+<title>La Course des jauges</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Modak&display=swap">
+<style>
+/* La manche comme une course : un couloir fixe par personne, une piste au pointillé,
+   une jauge fine qui bondit à chaque question. Tout est pensé pour être satisfaisant :
+   la carte de la question se retourne, la bonne réponse se tamponne, les jauges
+   poussent en vague avec un ressort, les points se comptent, les autocollants
+   claquent puis se collent sur le chemin de leur jauge. */
+:root {
+  color-scheme: dark;
+  --fond: #1a0e2e;
+  --fond-2: #140a24;
+  --carte: #291645;
+  --encre: #ffeaf6;
+  --sourd: #b795d8;
+  --trait: #3d2560;
+  --or: #ffc63d;
+  --vert: #2ecc7e;
+  --magie: #a46bff;
+  --nuit: #2b0f52;
+  --exploit: #ffd36b;
+  --ensemble: #9ee6c9;
+  --gaffe: #ffb0b5;
+  --affiche: "Modak", "Baloo 2", system-ui, sans-serif;
+  --texte: "Geist", ui-sans-serif, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--fond); color: var(--encre); font-family: var(--texte); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; }
+.page { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
+header { padding-top: 40px; display: grid; gap: 12px; }
+.sur-titre { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--sourd); font-weight: 600; }
+h1 { font-family: var(--affiche); font-weight: 400; font-size: clamp(44px, 8vw, 84px); line-height: .92; margin: 0; -webkit-text-stroke: 3px var(--nuit); paint-order: stroke fill; color: var(--or); }
+h3 { font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--sourd); margin: 0 0 6px; font-weight: 600; }
+p { margin: 0; }
+.chapeau { max-width: 72ch; font-size: 17px; }
+.reglages { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.groupe { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.groupe > span { font-size: 12px; color: var(--sourd); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.seg { display: inline-flex; border: 2px solid var(--trait); border-radius: 999px; overflow: hidden; background: var(--fond-2); }
+.seg button { font: inherit; font-weight: 800; font-size: 14px; color: var(--sourd); background: none; border: 0; padding: 5px 11px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--or); color: var(--nuit); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--magie); outline-offset: 2px; }
+.bouton { font: inherit; font-weight: 800; font-size: 14px; background: var(--carte); color: var(--encre); border: 2px solid var(--trait); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.bouton[aria-pressed="true"] { background: var(--or); color: var(--nuit); border-color: var(--or); }
+.cadre { overflow-x: auto; border-radius: 22px; }
+.scene { container-type: inline-size; position: relative; width: 100%; min-width: 720px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 22px; border: 3px solid var(--trait);
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 0%, color-mix(in srgb, var(--magie) 16%, transparent), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 50% 100%, color-mix(in srgb, var(--or) 7%, transparent), transparent 70%),
+    #1b0f31; }
+.scene > * { position: absolute; left: 0; top: 0; }
+.calque { width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.commandes { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.temps { flex: 1; min-width: 160px; accent-color: var(--or); }
+.legende { min-height: 3.2em; font-size: 15px; color: var(--sourd); }
+.legende b { color: var(--encre); }
+.note { background: var(--fond-2); border: 2px dashed var(--trait); border-radius: 18px; padding: 16px 20px; display: grid; gap: 8px; }
+.note p { max-width: 80ch; }
+
+/* La carte de la question : elle se retourne, puis la bonne réponse s'y tamponne. */
+.carte-q { z-index: 60; transform-origin: 50% 0; perspective: 60cqw; }
+.carte-q .dedans { display: flex; align-items: center; gap: 1cqw; background: linear-gradient(180deg, #34195a, #291645); border: .2cqw solid var(--nuit); box-shadow: 0 0 0 .18cqw #ffffff22, 0 .8cqw 1.6cqw rgba(0,0,0,.45);
+  border-radius: 1.4cqw; padding: .7cqw 1.4cqw .7cqw .7cqw; transform-origin: 50% 0; backface-visibility: hidden; white-space: nowrap; }
+.carte-q .num { font-family: var(--affiche); font-size: 2.4cqw; line-height: 1; color: var(--nuit); background: var(--or); border-radius: .8cqw; padding: .2cqw .6cqw .3cqw; }
+.carte-q .txt { font-size: 1.55cqw; font-weight: 800; }
+.tampon { z-index: 61; font-family: var(--affiche); font-size: 1.8cqw; line-height: 1; color: var(--nuit); background: var(--vert); padding: .3cqw .9cqw .4cqw; border-radius: .7cqw;
+  box-shadow: 0 0 0 .2cqw #fff, 0 .4cqw .8cqw rgba(0,0,0,.4); white-space: nowrap; opacity: 0; }
+
+/* Les couloirs : une piste au pointillé, une jauge fine, une perle au bout. */
+.acteur { width: 6.25cqw; height: 6.25cqw; z-index: 20; }
+.acteur svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.jauge { z-index: 10; border-radius: 99cqw; transform-origin: 0 50%; overflow: hidden; }
+.jauge::after { content: ""; position: absolute; left: 0; right: 0; top: 12%; height: 28%; border-radius: 99cqw; background: linear-gradient(90deg, #ffffff00, #ffffff66 60%, #ffffffaa); }
+.jauge .brillance { position: absolute; top: 0; bottom: 0; width: 18%; background: linear-gradient(90deg, #ffffff00, #ffffffcc, #ffffff00); opacity: 0; }
+.perle { z-index: 22; border-radius: 50%; border: .22cqw solid #fff; box-shadow: 0 0 .8cqw currentColor; }
+.score { font-size: 1.35cqw; font-weight: 900; z-index: 30; color: var(--encre); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gain { font-family: var(--affiche); font-size: 1.6cqw; line-height: 1; z-index: 32; white-space: nowrap; -webkit-text-stroke: .15cqw var(--nuit); paint-order: stroke fill; opacity: 0; }
+.couronne { font-size: 2.4cqw; line-height: 1; z-index: 40; filter: drop-shadow(0 .2cqw .3cqw rgba(0,0,0,.5)); }
+.grain { width: .8cqw; height: .8cqw; border-radius: 50%; z-index: 35; opacity: 0; }
+
+/* Les numéros des questions, et les autocollants qui s'y rangent. */
+.puce-q { z-index: 45; transform: translate(-50%, -50%); cursor: pointer; font-size: 1.1cqw; font-weight: 900; color: var(--sourd); border-radius: 99cqw; padding: .15cqw .6cqw; border: .15cqw solid transparent; transition: none; }
+.puce-q.jouee { color: var(--encre); background: #ffffff12; }
+.puce-q.courante { border-color: var(--encre); color: var(--encre); }
+.puce-q.cle { background: var(--or); color: var(--nuit); }
+.collant { z-index: 50; display: flex; align-items: center; gap: .45cqw; padding: .3cqw .7cqw .35cqw .3cqw; border-radius: .8cqw; color: var(--nuit); overflow: hidden;
+  box-shadow: 0 0 0 .2cqw #fff, 0 .4cqw .8cqw rgba(0,0,0,.4); white-space: nowrap; opacity: 0; cursor: pointer; }
+.collant .visage { width: 2.6cqw; height: 2.6cqw; border-radius: 50%; display: grid; place-items: center; border: .16cqw solid var(--nuit); flex: none; }
+.collant .visage svg { width: 85%; height: 85%; overflow: visible; }
+.collant b { font-family: var(--affiche); font-weight: 400; font-size: 1.55cqw; line-height: 1; display: block; }
+.collant small { font-size: .8cqw; font-weight: 800; opacity: .8; display: block; }
+.collant .reflet { position: absolute; top: -20%; bottom: -20%; width: 30%; background: linear-gradient(100deg, #ffffff00, #ffffffcc, #ffffff00); transform: skewX(-20deg); opacity: 0; }
+.collant.decisif { box-shadow: 0 0 0 .2cqw #fff, 0 0 0 .45cqw var(--or), 0 .4cqw .8cqw rgba(0,0,0,.4); }
+/* La perf de la question : une lumière remonte la jauge de la base à la perle, une étiquette claque. */
+.lumiere { z-index: 11; border-radius: 99cqw; opacity: 0; pointer-events: none; }
+.etincelle { z-index: 24; width: 2cqw; height: 2cqw; border-radius: 50%; opacity: 0; pointer-events: none;
+  background: radial-gradient(circle, #ffffff 0 22%, #fff3c4 38%, #ffc63daa 52%, #ffc63d00 72%); }
+.perf { z-index: 58; display: grid; justify-items: center; gap: .15cqw; opacity: 0; white-space: nowrap; pointer-events: none; }
+.perf b { font-family: var(--affiche); font-weight: 400; font-size: 1.25cqw; line-height: 1; color: var(--nuit); background: var(--or); padding: .22cqw .65cqw .3cqw; border-radius: .6cqw; box-shadow: 0 0 0 .18cqw #fff, 0 .3cqw .6cqw rgba(0,0,0,.4); }
+.perf .pts { font-family: var(--affiche); font-size: 2.7cqw; line-height: .9; color: var(--or); -webkit-text-stroke: .2cqw var(--nuit); paint-order: stroke fill; filter: drop-shadow(0 0 .5cqw #ffc63d99); }
+.perf small { font-size: .85cqw; font-weight: 800; color: var(--encre); background: #1b0f31cc; border: .1cqw solid #ffc63d66; padding: .1cqw .55cqw .15cqw; border-radius: 99cqw; }
+.medaille { z-index: 45; width: 2.1cqw; height: 2.1cqw; border-radius: 50%; display: grid; place-items: center; border: .2cqw solid var(--or); box-shadow: 0 0 .8cqw #ffc63d99; opacity: 0; cursor: pointer; }
+.medaille svg { width: 86%; height: 86%; overflow: visible; }
+.medaille::after { content: "⭐"; position: absolute; right: -.55cqw; top: -.6cqw; font-size: .95cqw; line-height: 1; }
+.mini { z-index: 44; font-family: var(--affiche); font-size: 1.05cqw; line-height: 1; color: var(--nuit); padding: .2cqw .5cqw .28cqw; border-radius: .45cqw; box-shadow: 0 0 0 .14cqw #fff; white-space: nowrap; opacity: 0; cursor: pointer; transform: translate(-50%, -50%); }
+</style>
+
+<div class="page">
+  <header>
+    <div class="sur-titre">Tricky Quiz · fin de manche du Multijoueur · proposition du 19 novembre 2026</div>
+    <h1>La Course des jauges</h1>
+    <p class="chapeau">Chaque joueur ou joueuse a son couloir et sa piste au pointillé. À chaque question, la carte se retourne, la bonne réponse se tamponne, et les jauges bondissent en vague, chacune de ses points. Quand quelqu'un passe en tête, la couronne saute et l'autocollant du jeu claque au bout de sa jauge. Puis il se colle sur le chemin de sa jauge, sur le morceau gagné à cette question, et y reste : chaque couloir garde son histoire. Ce qui s'est passé à la table, lui, se pose sous la question.</p>
+  </header>
+
+  <div class="reglages" role="region" aria-label="Réglages">
+    <div class="groupe"><span id="lbl-n">Joueurs</span><div class="seg" id="choix-n" role="group" aria-labelledby="lbl-n"></div></div>
+    <div class="groupe"><button class="bouton" type="button" id="autre">🎲 Une autre manche</button><button class="bouton" type="button" id="son" aria-pressed="false">🔇 Son coupé</button></div>
+  </div>
+
+  <section style="display:grid;gap:12px" aria-label="La course des jauges">
+    <div class="cadre"><div class="scene" id="scene" role="img" aria-label="La course des jauges : un couloir par personne, une jauge qui avance à chaque question"></div></div>
+    <div class="commandes"><button class="bouton" type="button" id="rejouer">↺ Rejouer</button><button class="bouton" type="button" id="pause">Pause</button><input class="temps" id="temps" type="range" min="0" max="1000" value="0" aria-label="Moment de la course"></div>
+    <p class="legende" id="legende" aria-live="polite">Clique un autocollant, ou un numéro de question, pour voir ce qui s'est passé.</p>
+  </section>
+
+  <section class="note" aria-labelledby="t-regles">
+    <h3 id="t-regles">Ce qui rend la course satisfaisante</h3>
+    <p><b>Le rythme.</b> Chaque question est un petit cycle : la carte se retourne, la réponse se tamponne, puis les jauges partent en vague, du haut vers le bas. Elles dépassent un peu leur cible avant de s'y poser, comme un ressort. Le score se compte au bout de chaque jauge, et un « +12 » s'en échappe.</p>
+    <p><b>La perf de la question.</b> Quand les jauges sont posées, l'or tombe sur qui a le plus marqué, à condition que ce soit franc : 13 points ou plus, et 2 d'avance sur le deuxième score de la question. Ça arrive environ trois fois par manche, de 2 à 8 joueurs : sans l'écart, à 8, il y en avait une à chaque question. Une lumière part de la base de sa jauge, à gauche, et la remonte en dégradé jusqu'à sa perle, l'étincelle en tête, en laissant une traînée de grains ; sa figure bondit, et une étiquette « ⭐ La perf ! » dit pourquoi (les yeux fermés, une série, la plus vive, la seule bonne réponse). Puis son visage vole se poser en médaillon au-dessus du numéro de la question. Le dépassement, s'il y en a un, ne vient qu'après.</p>
+    <p><b>Les dépassements.</b> La couronne fait une pirouette d'une perle à l'autre et retombe avec des grains. L'autocollant claque, un reflet le traverse, puis il se presse sur le chemin de la jauge, au milieu du morceau gagné à sa question (« Q7 » y est écrit), et y reste pendant que la jauge continue de pousser. Les situations de table (« Le troupeau », « Hécatombe », « Carton plein », « Envers et contre tous ») se posent sous chaque question où elles arrivent. À la fin, la jauge gagnante brille et lâche une pluie de grains.</p>
+  </section>
+</div>
+
+<script>
+var Moteur=(()=>{var w=Object.defineProperty;var V=Object.getOwnPropertyDescriptor;var T=Object.getOwnPropertyNames;var q=Object.prototype.hasOwnProperty;var G=(e,r)=>{for(var t in r)w(e,t,{get:r[t],enumerable:!0})},X=(e,r,t,i)=>{if(r&&typeof r=="object"||typeof r=="function")for(let n of T(r))!q.call(e,n)&&n!==t&&w(e,n,{get:()=>r[n],enumerable:!(i=V(r,n))||i.enumerable});return e};var N=e=>X(w({},"__esModule",{value:!0}),e);var ae={};G(ae,{figureTiree:()=>U,svgDeFigure:()=>I});var o="#2b0f52",$=e=>Math.round(e*100)/100,k=e=>{let r=parseInt(e.slice(1),16);return[r>>16,r>>8&255,r&255]},S=e=>"#"+e.map(r=>Math.max(0,Math.min(255,Math.round(r))).toString(16).padStart(2,"0")).join(""),p=(e,r)=>S(k(e).map(t=>t+(255-t)*r)),f=(e,r)=>S(k(e).map(t=>t*(1-r))),Y=(e,r)=>{let t=k(e),i=k(r);return Math.hypot(t[0]-i[0],t[1]-i[1],t[2]-i[2])},M=e=>{let[r,t,i]=k(e);return(.299*r+.587*t+.114*i)/255},d=(e,r,t)=>Y(e,r)<100?t:e,D=(e,r,t,i)=>{let n="";for(let c=0;c<10;c++){let l=-Math.PI/2+c*Math.PI/5,m=c%2?i:t;n+=(c?"L":"M")+$(e+Math.cos(l)*m)+","+$(r+Math.sin(l)*m)}return n+"Z"},v={rond:{prims:'<circle cx="0" cy="0" r="38"/>',visage:[-6,1],tete:[-31,1],cou:29,reflet:[-15,-20],bas:38},oeuf:{prims:'<path d="M0,-44C24,-44 36,-12 36,10C36,30 20,40 0,40C-20,40 -36,30 -36,10C-36,-12 -24,-44 0,-44Z"/>',visage:[-4,.95],tete:[-37,.86],cou:30,reflet:[-14,-24],bas:40},goutte:{prims:'<path d="M0,-50C8,-36 36,-16 36,10C36,30 20,40 0,40C-20,40 -36,30 -36,10C-36,-16 -8,-36 0,-50Z"/>',visage:[2,.95],tete:[-33,.72],cou:34,reflet:[-16,-6],bas:40},pave:{prims:'<path d="M-16,-36H16Q36,-36 36,-16V18Q36,38 16,38H-16Q-36,38 -36,18V-16Q-36,-36 -16,-36Z"/>',visage:[-6,1],tete:[-32,1],cou:28,reflet:[-19,-22],bas:38},fantome:{prims:'<path d="M-34,-6C-34,-28 -18,-40 0,-40C18,-40 34,-28 34,-6V36Q28.3,44 22.7,36Q17,28 11.3,36Q5.7,44 0,36Q-5.7,28 -11.3,36Q-17,44 -22.7,36Q-28.3,28 -34,36Z"/>',visage:[-8,.95],tete:[-34,.95],cou:23,reflet:[-17,-24],bas:42},nuage:{prims:'<circle cx="0" cy="-12" r="26"/><circle cx="-23" cy="4" r="18"/><circle cx="23" cy="4" r="18"/><rect x="-38" y="2" width="76" height="34" rx="17"/>',visage:[-2,.92],tete:[-33,.9],cou:30,reflet:[-12,-25],bas:36},etoile:{prims:`<path d="${D(0,0,44,26)}"/>`,arrondi:9,visage:[-1,.8],tete:[-31,.68],cou:24,reflet:[-11,-14],bas:41},bonbon:{prims:'<circle cx="0" cy="2" r="33"/>',papillotes:!0,rayures:!0,visage:[-3,.88],tete:[-26,.86],cou:27,reflet:[-13,-16],bas:35}},Q=e=>M(e)<.35?p(e,.35):f(e,.4),h=[-13,13],E={ronds:{d:()=>h.map(e=>`<ellipse cx="${e}" cy="0" rx="8.5" ry="10" fill="#fff" stroke="${o}" stroke-width="2.6"/><circle class="pupille" cx="${e+1}" cy="2" r="4.8" fill="${o}"/><circle cx="${e-.6}" cy="0.2" r="1.7" fill="#fff"/>`).join("")},points:{joues:!0,d:()=>[-11,11].map(e=>`<ellipse cx="${e}" cy="1" rx="3.6" ry="4.6" fill="${o}"/><circle cx="${e-1}" cy="-0.6" r="1.1" fill="#fff"/>`).join("")},tarte:{d:()=>[-12,12].map(e=>{let r=e+.6,t=2.6,i=4.8,n=7,c=-80*Math.PI/180,l=-38*Math.PI/180;return`<ellipse cx="${e}" cy="0" rx="7.4" ry="11" fill="#fff" stroke="${o}" stroke-width="2.6"/><ellipse cx="${r}" cy="${t}" rx="${i}" ry="${n}" fill="${o}"/><path d="M${r},${t}L${$(r+i*Math.cos(c))},${$(t+n*Math.sin(c))}A${i},${n} 0 0 1 ${$(r+i*Math.cos(l))},${$(t+n*Math.sin(l))}Z" fill="#fff"/>`}).join("")},manga:{d:e=>h.map((r,t)=>`<ellipse cx="${r}" cy="0" rx="9.5" ry="11.5" fill="#fff" stroke="${o}" stroke-width="1.6"/><ellipse cx="${r}" cy="1.6" rx="7" ry="8.8" fill="${Q(e)}"/><ellipse cx="${r}" cy="2.4" rx="3.6" ry="4.4" fill="${o}"/><circle cx="${r-2.8}" cy="-2.6" r="2.7" fill="#fff"/><circle cx="${r+2.8}" cy="5.6" r="1.2" fill="#fff"/><path d="M${r-10.4},0.5A10.4,12.4 0 0 1 ${r+10.4},0.5" fill="none" stroke="${o}" stroke-width="3.4" stroke-linecap="round"/><path d="M${r+(t?9.6:-9.6)},-4.5l${t?3.4:-3.4},-2.8" stroke="${o}" stroke-width="2.4" stroke-linecap="round"/>`).join("")},chat:{d:()=>h.map((e,r)=>`<g transform="rotate(${r?-10:10} ${e} 0)"><path d="M${e-10},0Q${e},-16 ${e+10},0Q${e},16 ${e-10},0Z" fill="#cdec5c" stroke="${o}" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="${e}" cy="0" rx="1.9" ry="6.4" fill="${o}"/><circle cx="${e-3}" cy="-2" r="1.2" fill="#fff"/></g>`).join("")},cyclope:{d:e=>`<circle cx="0" cy="0" r="14" fill="#fff" stroke="${o}" stroke-width="2.8"/><circle cx="0.8" cy="1.6" r="8.4" fill="${Q(e)}"/><circle cx="0.8" cy="1.6" r="4.4" fill="${o}"/><circle cx="-2.4" cy="-1.8" r="2.4" fill="#fff"/>`},paupieres:{d:e=>{let r=M(e)<.35?p(e,.2):f(e,.2);return h.map(t=>`<ellipse cx="${t}" cy="0" rx="8.5" ry="9.8" fill="#fff"/><circle cx="${t+.6}" cy="3.6" r="4.4" fill="${o}"/><path d="M${t-8.5},0.6A8.5,9.8 0 0 1 ${t+8.5},0.6Z" fill="${r}"/><ellipse cx="${t}" cy="0" rx="8.5" ry="9.8" fill="none" stroke="${o}" stroke-width="2.6"/><path d="M${t-8.5},0.6H${t+8.5}" stroke="${o}" stroke-width="2.6" stroke-linecap="round"/>`).join("")}},etoiles:{d:()=>h.map(e=>`<ellipse cx="${e}" cy="0" rx="8.5" ry="10" fill="#fff" stroke="${o}" stroke-width="2.6"/><path d="${D(e+.5,1.4,6,2.6)}" fill="#ffc63d" stroke="${o}" stroke-width="1.3" stroke-linejoin="round"/>`).join("")}},L="#ff7a9c",a=(e,r=3)=>`<path d="${e}" fill="none" stroke="${o}" stroke-width="${r}" stroke-linecap="round" stroke-linejoin="round"/>`,O={sourire:()=>a("M-9,18Q0,27 9,18"),rire:()=>`<path d="M-10,16Q0,32 10,16Z" fill="${o}" stroke="${o}" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="0" cy="21.6" rx="4" ry="2.3" fill="${L}"/>`,lapin:()=>`<rect x="-4.2" y="19" width="4.2" height="5.8" rx="1.2" fill="#fff" stroke="${o}" stroke-width="1.5"/><rect x="0" y="19" width="4.2" height="5.8" rx="1.2" fill="#fff" stroke="${o}" stroke-width="1.5"/>`+a("M-9,17Q0,24 9,17"),oh:()=>`<ellipse cx="0" cy="21" rx="4.6" ry="5.6" fill="${o}"/><ellipse cx="0" cy="23.4" rx="2.4" ry="1.5" fill="${L}"/>`,chat:()=>a("M-9,18Q-4.5,24 0,18Q4.5,24 9,18",2.8),langue:()=>`<path d="M1.5,20.5Q1,29 5.5,29Q10,29 9.5,20" fill="${L}" stroke="${o}" stroke-width="2"/>`+a("M-9,18Q0,24 10,18"),crocs:()=>`<path d="M-6.5,20.4L-4.6,26L-2.6,21.4Z" fill="#fff" stroke="${o}" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.5,20.4L4.6,26L2.6,21.4Z" fill="#fff" stroke="${o}" stroke-width="1.3" stroke-linejoin="round"/>`+a("M-11,18Q0,25 11,18"),moue:()=>a("M-9,21Q-4.5,17 0,21Q4.5,25 9,21")},z={aucune:null,couronne:e=>{let r=d("#ffc63d",e,"#dfe6f2"),t=(i,n)=>`<circle cx="${i}" cy="${n}" r="3.4" fill="${r}" stroke="${o}" stroke-width="2"/>`;return`<path d="M-22,3L-25,-24L-12,-11L0,-29L12,-11L25,-24L22,3Z" fill="${r}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/>${t(-25,-25)}${t(0,-30)}${t(25,-25)}<circle cx="0" cy="-6" r="3.8" fill="#ff5fa8" stroke="${o}" stroke-width="1.8"/><circle cx="-12" cy="-3" r="2.4" fill="#1fb8de" stroke="${o}" stroke-width="1.4"/><circle cx="12" cy="-3" r="2.4" fill="#2ee6c8" stroke="${o}" stroke-width="1.4"/>`},haut:()=>`<ellipse cx="0" cy="0" rx="31" ry="6.5" fill="#3a2a5c" stroke="${o}" stroke-width="3"/><path d="M-19,0L-17,-40Q0,-43 17,-40L19,0Q0,3 -19,0Z" fill="#3a2a5c" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M-18.6,-9L18.6,-9L18.9,-2Q0,1 -18.9,-2Z" fill="#ff5a63"/><path d="M-11,-35L-10.4,-15" stroke="#fff" stroke-opacity=".25" stroke-width="3.2" stroke-linecap="round"/>`,casquette:e=>{let r=d("#1fb8de",e,"#ff5fa8"),t=f(r,.28);return`<path d="M-27,3C-27,-29 27,-29 27,3Z" fill="${r}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M0,-20V1M-14,-15Q-9,-6 -9,1M14,-15Q9,-6 9,1" fill="none" stroke="${t}" stroke-width="1.8"/><path d="M8,-1Q34,-6 43,3Q30,9 8,4Z" fill="${t}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><circle cx="0" cy="-21.5" r="3.2" fill="${r}" stroke="${o}" stroke-width="2"/>`},bonnet:e=>{let r=d("#ff9a3d",e,"#a46bff");return`<path d="M-28,1C-28,-34 28,-34 28,1Z" fill="${r}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M-13,-2L-11,-21M0,-2V-24M13,-2L11,-21" stroke="${f(r,.2)}" stroke-width="2.2" stroke-linecap="round"/><rect x="-30" y="-7" width="60" height="11" rx="5.5" fill="${p(r,.35)}" stroke="${o}" stroke-width="3"/><circle cx="0" cy="-28" r="7.5" fill="#fff1d6" stroke="${o}" stroke-width="2.6"/>`},beret:e=>{let r=d("#ff5a63",e,"#6d8bff");return`<g transform="rotate(-10)"><ellipse cx="3" cy="-6" rx="30" ry="10.5" fill="${r}" stroke="${o}" stroke-width="3"/><path d="M-22,-1Q3,6 28,-1" fill="none" stroke="${f(r,.25)}" stroke-width="2"/><path d="M3,-16q1,-6 5,-7" fill="none" stroke="${o}" stroke-width="3" stroke-linecap="round"/></g>`},cornes:()=>[-1,1].map(e=>`<path d="M${e*19},-9Q${e*41},-10 ${e*41},-37Q${e*31},-19 ${e*15},-19Z" fill="#fff3d6" stroke="${o}" stroke-width="3" stroke-linejoin="round"/>`).join("")+`<path d="M-27,3C-27,-30 27,-30 27,3Z" fill="#a9b2c6" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M0,-21V-4" stroke="${o}" stroke-width="2"/><rect x="-28" y="-5" width="56" height="9" rx="3" fill="#8790a6" stroke="${o}" stroke-width="2.4"/>`+[-18,-6,6,18].map(e=>`<circle cx="${e}" cy="-0.5" r="1.7" fill="#e7ecf5"/>`).join(""),helice:e=>`<path d="M-27,2C-27,-30 27,-30 27,2Z" fill="${d("#ff5a63",e,"#6d8bff")}"/><path d="M-10,2C-10,-29 10,-29 10,2Z" fill="#ffc63d"/><path d="M-27,2C-27,-30 27,-30 27,2Z" fill="none" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M0,-22V-31" stroke="${o}" stroke-width="3" stroke-linecap="round"/><g class="figure-pales"><ellipse cx="-11" cy="-32" rx="11" ry="3.4" fill="#1fb8de" stroke="${o}" stroke-width="2"/><ellipse cx="11" cy="-32" rx="11" ry="3.4" fill="#9be15d" stroke="${o}" stroke-width="2"/></g><circle cx="0" cy="-32" r="3" fill="#ffc63d" stroke="${o}" stroke-width="2"/>`},Z=`fill="#fff" fill-opacity=".14" stroke="${o}" stroke-width="3"`,R={aucun:{},lunettes:{visage:(e,r)=>r.length===1?`<circle cx="0" cy="0" r="18" ${Z}/><path d="M-11,-9L-6,-13" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>`+a("M-18,-3L-30,-7M18,-3L30,-7",2.8):r.map(t=>`<circle cx="${t}" cy="0" r="11" ${Z}/><path d="M${t-6},-5L${t-2.5},-8" stroke="#fff" stroke-opacity=".7" stroke-width="1.8" stroke-linecap="round"/>`).join("")+a("M-2.6,-1.6Q0,-4.2 2.6,-1.6M-24,-2L-31,-5M24,-2L31,-5",2.8)},soleil:{visage:(e,r)=>r.length===1?`<path d="M-23,-9H23Q23,11 0,12Q-23,11 -23,-9Z" fill="#1d1233" stroke="${o}" stroke-width="2.8" stroke-linejoin="round"/><path d="M-14,-4H-5" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>`+a("M-23,-7L-31,-10M23,-7L31,-10",2.8):r.map(t=>`<path d="M${t-11},-7H${t+11}Q${t+11},9 ${t},9.5Q${t-11},9 ${t-11},-7Z" fill="#1d1233" stroke="${o}" stroke-width="2.6" stroke-linejoin="round"/><path d="M${t-6},-3H${t-1.5}" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>`).join("")+a("M-25,-7.5H25M-24,-6L-31,-9M24,-6L31,-9")},monocle:{visage:(e,r)=>{let t=r.length===1,i=t?0:13,n=t?17.5:11;return`<circle cx="${i}" cy="0" r="${n}" fill="#fff" fill-opacity=".16" stroke="${o}" stroke-width="4.6"/><circle cx="${i}" cy="0" r="${n}" fill="none" stroke="#ffc63d" stroke-width="2.2"/><path d="M${$(i+n*.7)},${$(n*.7)}Q${i+n+6},${n+10} ${i+n-2},${n+22}" fill="none" stroke="#ffc63d" stroke-width="1.5" stroke-dasharray="2.2 1.6"/>`}},moustache:{visage:()=>[-1,1].map(e=>`<path d="M0,15.5C${e*4},10 ${e*12},10.5 ${e*16},7.5C${e*17},14.5 ${e*9},19.5 0,17.2Z" fill="#3a2410" stroke="${o}" stroke-width="1.2" stroke-linejoin="round"/>`).join("")},noeud:{corps:(e,r)=>{let t=d("#ff5fa8",e,"#1fb8de");return`<g transform="translate(0 ${r.cou}) scale(${r.visage[1]})"><path d="M0,0L-14,-8.5Q-16.5,0 -14,8.5ZM0,0L14,-8.5Q16.5,0 14,8.5Z" fill="${t}" stroke="${o}" stroke-width="2.4" stroke-linejoin="round"/><rect x="-3.8" y="-4.4" width="7.6" height="8.8" rx="2.6" fill="${f(t,.2)}" stroke="${o}" stroke-width="2"/></g>`}},echarpe:{bande:(e,r,t)=>{let i=d("#ff5a63",e,"#1fb8de"),n=r.cou;return`<g clip-path="url(#${t}k)"><rect x="-60" y="${n-7}" width="120" height="12" fill="${i}"/><rect x="-60" y="${n-2.6}" width="120" height="2.6" fill="${p(i,.55)}"/><path d="M-60,${n-7}H60M-60,${n+5}H60" stroke="${o}" stroke-width="2.6"/></g>`},corps:(e,r)=>{let t=d("#ff5a63",e,"#1fb8de"),i=r.cou;return`<path d="M7,${i+1}L17,${i+1}L19.5,${i+15}L9.5,${i+15}Z" fill="${t}" stroke="${o}" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.5,${i+15}v3M14.5,${i+15}v3M17.5,${i+15}v3" stroke="${t}" stroke-width="1.8" stroke-linecap="round"/>`}},rousseur:{visage:e=>{let r=M(e)<.35?p(e,.5):f(e,.4),t=[[19,8,1.5],[23,10.5,1.3],[17.5,12,1.2],[21.5,14,1.1]];return[-1,1].map(i=>t.map(([n,c,l])=>`<circle cx="${i*n}" cy="${c}" r="${l}" fill="${r}"/>`).join("")).join("")}}},W=e=>[-1,1].map(r=>`<path d="M${r*26},2L${r*52},-17Q${r*45},2 ${r*52},21Z" fill="${p(e,.45)}" stroke="${o}" stroke-width="3.5" stroke-linejoin="round"/><path d="M${r*30},2L${r*46},-9M${r*30},2L${r*46},13" stroke="${o}" stroke-width="1.6" stroke-opacity=".45" stroke-linecap="round"/>`).join(""),_=(e,r)=>`<g clip-path="url(#${r}k)" stroke="${M(e)>.78?f(e,.14):"#ffffff"}" stroke-opacity=".3" stroke-width="7"><path d="M-44,-20L-14,40M-22,-34L14,40M2,-40L38,36M24,-40L50,20"/></g>`,J=e=>{let r=d("#ff5fa8",e,f(e,.25));return[-1,1].map(t=>`<ellipse cx="${t*21}" cy="10" rx="5.4" ry="3.1" fill="${r}" fill-opacity=".55"/>`).join("")},K=`<path class="figure-felure" d="M-7,-15L-2,-10L-6,-6L0,-1" fill="none" stroke="${o}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;function ee(e,r){if(e!=="lunettes"&&e!=="soleil"&&e!=="monocle")return"";let t=e==="monocle"?r.length===1?0:13:r[r.length-1];return`<path class="figure-felure" d="M${t-6},-6L${t-1},-1L${t-4},3L${t+3},8" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`}var re={entier:"-64 -78 128 128",serre:"-52 -60 104 104"},te=e=>e.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");function I(e,r){let t=v[e.forme]??v.rond,i=`#${e.couleur}`,n=r.id.replace(/[^A-Za-z0-9_-]/g,""),c=t.arrondi??0,[l,m]=t.visage,[C,j]=t.tete,F=E[e.yeux]??E.ronds,y=e.yeux==="cyclope"?[0]:h,u=R[e.accessoire]??R.aucun,x=z[e.coiffe]??null,B=r.cadrage==="visage"?`-36 ${l-27} 72 72`:re[r.cadrage??"entier"],P=r.label?`role="img" aria-label="${te(r.label)}"`:'aria-hidden="true"',s=`<svg viewBox="${B}" class="figure-svg${r.vivant?" figure-svg--vivante":""}" ${P} focusable="false">`;return s+=`<defs><radialGradient id="${n}g" gradientUnits="userSpaceOnUse" cx="${t.reflet[0]+4}" cy="${t.reflet[1]+6}" r="74"><stop offset="0" stop-color="${p(i,.55)}"/><stop offset=".45" stop-color="${i}"/><stop offset="1" stop-color="${f(i,.3)}"/></radialGradient><clipPath id="${n}k">${t.prims}</clipPath></defs>`,r.ombre&&(s+=`<ellipse class="figure-sol" cx="0" cy="${t.bas+5}" rx="30" ry="4.5" fill="${o}" fill-opacity=".35"/>`),s+='<g class="figure-bouge">',t.papillotes&&(s+=W(i)),s+=`<g fill="${o}" stroke="${o}" stroke-width="${c+7}" stroke-linejoin="round">${t.prims}</g>`,s+=`<g fill="url(#${n}g)"${c?` stroke="url(#${n}g)" stroke-width="${c}" stroke-linejoin="round"`:""}>${t.prims}</g>`,t.rayures&&(s+=_(i,n)),s+=`<ellipse cx="${t.reflet[0]}" cy="${t.reflet[1]}" rx="9" ry="5.2" transform="rotate(-32 ${t.reflet[0]} ${t.reflet[1]})" fill="#fff" fill-opacity=".5"/>`,u.bande&&(s+=u.bande(i,t,n)),s+=`<g transform="translate(0 ${l}) scale(${m})">`,F.joues&&(s+=J(i)),s+=`<g class="figure-regard"><g class="figure-yeux">${F.d(i)}</g></g>`,s+=`<g class="figure-ko">${y.map(b=>`<path class="figure-ko-croix" d="M${b-6},-6L${b+6},6M${b+6},-6L${b-6},6" stroke="${o}" stroke-width="4" stroke-linecap="round"/>`).join("")}</g>`,s+=O[e.bouche]?.()??O.sourire(),u.visage&&(s+=r.abimee&&e.accessoire!=="rousseur"?`<g class="figure-abimee-accessoire" transform="translate(2.5 4) rotate(13)">${u.visage(i,y)}${ee(e.accessoire,y)}</g>`:u.visage(i,y)),s+="</g>",u.corps&&(s+=r.abimee?`<g class="figure-abimee-accessoire" transform="rotate(28 0 ${t.cou})">${u.corps(i,t)}</g>`:u.corps(i,t)),x&&(s+=r.abimee?`<g class="figure-abimee-coiffe" transform="translate(-8 ${C+6}) scale(${j}) rotate(-24)">${x(i)}${K}</g>`:`<g transform="translate(0 ${C}) scale(${j})">${x(i)}</g>`),s+"</g></svg>"}var A=[{id:"ff5fa8",nom:"Rose"},{id:"ff5a63",nom:"Rouge"},{id:"ff8f6b",nom:"Corail"},{id:"ff9a3d",nom:"Orange"},{id:"ffc63d",nom:"Or"},{id:"9be15d",nom:"Pomme"},{id:"2ee6c8",nom:"Menthe"},{id:"1fb8de",nom:"Cyan"},{id:"6d8bff",nom:"Bleu"},{id:"a46bff",nom:"Violet"},{id:"f7a1ff",nom:"Orchid\xE9e"},{id:"e8dcff",nom:"Lavande"},{id:"fff1d6",nom:"Cr\xE8me"},{id:"3b4466",nom:"Nuit"}],H=[{id:"rond",nom:"Rond"},{id:"oeuf",nom:"\u0152uf"},{id:"goutte",nom:"Goutte"},{id:"pave",nom:"Pav\xE9"},{id:"fantome",nom:"Fant\xF4me"},{id:"nuage",nom:"Nuage"},{id:"etoile",nom:"\xC9toile"},{id:"bonbon",nom:"Bonbon"}],oe=[{id:"ronds",nom:"Ronds"},{id:"points",nom:"Points"},{id:"tarte",nom:"Tarte"},{id:"manga",nom:"Manga"},{id:"chat",nom:"Chat"},{id:"cyclope",nom:"Cyclope"},{id:"paupieres",nom:"Paupi\xE8res"},{id:"etoiles",nom:"\xC9toiles"}],ie=[{id:"sourire",nom:"Sourire"},{id:"rire",nom:"Rire"},{id:"lapin",nom:"Lapin"},{id:"oh",nom:"Oh !"},{id:"chat",nom:"Chat"},{id:"langue",nom:"Langue"},{id:"crocs",nom:"Crocs"},{id:"moue",nom:"Moue"}],ne=[{id:"aucune",nom:"Aucune"},{id:"couronne",nom:"Couronne"},{id:"haut",nom:"Haut-de-forme"},{id:"casquette",nom:"Casquette"},{id:"bonnet",nom:"Bonnet"},{id:"beret",nom:"B\xE9ret"},{id:"cornes",nom:"Cornes"},{id:"helice",nom:"H\xE9lice"}],se=[{id:"aucun",nom:"Aucun"},{id:"lunettes",nom:"Lunettes"},{id:"soleil",nom:"Solaires"},{id:"monocle",nom:"Monocle"},{id:"moustache",nom:"Moustache"},{id:"noeud",nom:"N\u0153ud"},{id:"echarpe",nom:"\xC9charpe"},{id:"rousseur",nom:"Rousseur"}];function ce(e){let r=2166136261;for(let t=0;t<e.length;t++)r^=e.charCodeAt(t),r=Math.imul(r,16777619);return r>>>0}function le(e){let r=e|0;return()=>{r=r+1831565813|0;let t=Math.imul(r^r>>>15,1|r);return t=t+Math.imul(t^t>>>7,61|t)^t,((t^t>>>14)>>>0)/4294967296}}var g=(e,r)=>e[Math.floor(r()*e.length)];function U(e,r=le(ce(e))){let t=r;return{couleur:g(A,t).id,forme:g(H,t).id,yeux:g(oe,t).id,bouche:g(ie,t).id,coiffe:t()<.3?"aucune":g(ne.slice(1),t).id,accessoire:t()<.45?"aucun":g(se.slice(1),t).id}}var ue=A.flatMap(e=>H.map(r=>`${e.id}.${r.id}`));return N(ae);})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+  const NOMS = ["Tony", "Pierre", "Léa", "Sami", "Inès", "Malo", "Jade", "Noé"];
+  const COULEURS = ["ff5fa8", "1fb8de", "9be15d", "ff9a3d", "a46bff", "2ee6c8", "ff5a63", "e8dcff"];
+  const QUESTIONS = [
+    { texte: "Quelle est la capitale de l'Australie ?", bonne: "Canberra", faux: ["Sydney", "Melbourne", "Perth"] },
+    { texte: "Combien de pattes a une araignée ?", bonne: "8", faux: ["6", "10", "12"] },
+    { texte: "Quel est le plus long fleuve de France ?", bonne: "La Loire", faux: ["La Seine", "Le Rhône", "La Garonne"] },
+    { texte: "En quelle année a-t-on marché sur la Lune pour la première fois ?", bonne: "1969", faux: ["1965", "1972", "1961"] },
+    { texte: "Quel est le symbole chimique de l'or ?", bonne: "Au", faux: ["Or", "Ag", "Go"] },
+    { texte: "Quelle planète est la plus proche du Soleil ?", bonne: "Mercure", faux: ["Vénus", "Mars", "La Terre"] },
+    { texte: "Qui a peint La Joconde ?", bonne: "Léonard de Vinci", faux: ["Michel-Ange", "Raphaël", "Botticelli"] },
+    { texte: "Combien de côtés a un hexagone ?", bonne: "6", faux: ["5", "7", "8"] },
+    { texte: "Quelle est la monnaie du Japon ?", bonne: "Le yen", faux: ["Le yuan", "Le won", "Le baht"] },
+    { texte: "Quel est l'os le plus long du corps humain ?", bonne: "Le fémur", faux: ["Le tibia", "L'humérus", "Le péroné"] },
+    { texte: "Quel pays a la forme d'une botte ?", bonne: "L'Italie", faux: ["L'Espagne", "La Grèce", "Le Portugal"] },
+    { texte: "Combien de joueurs une équipe de rugby à XV aligne-t-elle ?", bonne: "15", faux: ["13", "11", "12"] },
+  ];
+  const MISES = ["Au hasard", "Pas trop", "Moyen", "J'y crois", "Les yeux fermés"];
+  const COLLANTS = {
+    "Envers et contre tous": { sous: "La seule bonne réponse", famille: "exploit" },
+    "Éclair": { sous: "La plus vive des bonnes réponses", famille: "exploit" },
+    "Joli coup": { sous: "Le meilleur score de la question", famille: "exploit" },
+    "Nouveau leader": { sous: "La tête change de mains", famille: "exploit" },
+    "Remontada": { sous: "Deux places d'un coup", famille: "exploit" },
+    "Pari perdu": { sous: "Tout misé, et raté", famille: "gaffe" },
+    "Dégringolade": { sous: "Deux places d'un coup", famille: "gaffe" },
+    "Carton plein": { sous: "Tout le monde a bon", famille: "ensemble" },
+    "Hécatombe": { sous: "Personne ne l'a eue", famille: "ensemble" },
+    "Le troupeau": { sous: "Au même endroit, à tort", famille: "ensemble" },
+  };
+  const Q = 10;
+  const ETAT = { n: 6, graine: 4, son: false };
+  const L = 1600, H = 900;
+  const U = (v) => (v / 16).toFixed(3) + "cqw";
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const prog = (t, a, d) => clamp((t - a) / d);
+  const doux = (p) => (p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2);
+  const sortie = (p) => 1 - (1 - p) ** 3;
+  const rebond = (p) => (p >= 1 ? 1 : 1 - Math.cos(p * Math.PI * 2.5) * (1 - p) ** 2);
+  // Le ressort des jauges : elles dépassent un peu leur cible, puis s'y posent.
+  const ressort = (p) => (p >= 1 ? 1 : p <= 0 ? 0 : 1 - Math.exp(-6.5 * p) * Math.cos(7.5 * p));
+  // Le dos d'une carte qui se retourne : il dépasse un peu, puis se pose.
+  const retour = (p) => { const c = 1.7; return p >= 1 ? 1 : 1 + (c + 1) * (p - 1) ** 3 + c * (p - 1) ** 2; };
+  const el = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = (t, p, a = {}) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+  const placer = (e, x, y, extra = "", base = "translate(-50%, -50%)") => { e.style.left = U(x); e.style.top = U(y); e.style.transform = base + " " + extra; };
+  const figureDe = (nom) => { const f = Moteur.figureTiree("joueur:" + nom); f.couleur = COULEURS[NOMS.indexOf(nom)]; return f; };
+  const coul = (p) => "#" + COULEURS[p];
+
+  // ---------- Les sons, coupés par défaut ----------
+  let audio = null;
+  function son(type, n = 0) {
+    if (!ETAT.son) return;
+    audio ??= new (window.AudioContext || window.webkitAudioContext)();
+    const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
+    o.connect(g); g.connect(audio.destination);
+    const f = { tic: 880 + n * 60, pop: 520, tampon: 220, couronne: 1046, fin: 784, perf: 660 }[type] ?? 600;
+    o.type = type === "tampon" ? "square" : type === "perf" ? "triangle" : "sine";
+    o.frequency.setValueAtTime(f, t);
+    if (type === "pop" || type === "couronne") o.frequency.exponentialRampToValueAtTime(f * 1.8, t + 0.12);
+    // La perf : trois notes qui montent (mi, sol dièse, si), comme une petite fanfare.
+    if (type === "perf") { o.frequency.setValueAtTime(f * 1.26, t + 0.08); o.frequency.setValueAtTime(f * 1.5, t + 0.16); }
+    g.gain.setValueAtTime(type === "tic" ? 0.04 : 0.09, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + (type === "tic" ? 0.06 : 0.22));
+    if (type === "monte") { g.gain.cancelScheduledValues(t); o.type = "sine"; o.frequency.setValueAtTime(330, t); o.frequency.exponentialRampToValueAtTime(1320, t + 0.68); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.06, t + 0.5); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.75); }
+    if (type === "colle") { o.type = "triangle"; o.frequency.setValueAtTime(180, t); o.frequency.exponentialRampToValueAtTime(90, t + 0.1); }
+    o.start(t); o.stop(t + (type === "monte" ? 0.8 : 0.25));
+  }
+
+  // ---------- La manche simulée ----------
+  function hasard(g) { let a = g >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const GAIN = [0, 0, 1, 1, 2], PERTE = [0, 1, 2, 3, 5];
+  function manche(n, graine) {
+    const r = hasard(graine * 7919 + n * 31);
+    const joueurs = NOMS.slice(0, n);
+    const talent = joueurs.map(() => 0.4 + r() * 0.42);
+    const S = joueurs.map(() => [0]), coups = [], serie = joueurs.map(() => 0), eclair = [];
+    const dec = Math.floor(r() * QUESTIONS.length);
+    const questions = Array.from({ length: Q }, (_, k) => QUESTIONS[(dec + k) % QUESTIONS.length]);
+    for (let q = 1; q <= Q; q++) {
+      const piege = 1 + Math.floor(r() * 3), dure = r() < 0.25;
+      const cs = joueurs.map((_, p) => {
+        const mise = 1 + Math.floor(r() * 5);
+        const juste = r() < talent[p] + (mise - 3) * 0.04 - (dure ? 0.32 : 0);
+        const tuile = juste ? 0 : r() < 0.62 ? piege : 1 + Math.floor(r() * 3);
+        return { juste, mise, tuile, ms: 1500 + r() * 8000, choix: tuile === 0 ? questions[q - 1].bonne : questions[q - 1].faux[tuile - 1] };
+      });
+      const vif = cs.map((x, p) => [x, p]).filter(([x]) => x.juste).sort((a, b) => a[0].ms - b[0].ms)[0];
+      eclair.push(vif ? vif[1] : -1);
+      cs.forEach((x, p) => {
+        serie[p] = x.juste ? serie[p] + 1 : 0;
+        x.serie = serie[p];
+        x.pts = x.juste ? 10 + GAIN[x.mise - 1] + Math.min(4, Math.max(0, serie[p] - 1)) + (vif && vif[1] === p ? 1 : 0) : 5 - PERTE[x.mise - 1];
+        S[p].push(S[p][q - 1] + x.pts);
+      });
+      coups.push(cs);
+    }
+    const R = joueurs.map(() => []);
+    let ordre = joueurs.map((_, p) => p);
+    for (let q = 0; q <= Q; q++) { ordre = [...ordre].sort((a, b) => S[b][q] - S[a][q]); ordre.forEach((p, k) => (R[p][q] = k)); }
+    const M = { n, joueurs, S, R, coups, eclair, questions };
+    M.tete = Array.from({ length: Q + 1 }, (_, q) => R.findIndex((rr) => rr[q] === 0));
+    M.table = Array.from({ length: Q }, (_, k) => tableDe(M, k + 1));
+    M.perf = Array.from({ length: Q }, (_, k) => perfDe(M, k + 1));
+    M.moments = momentsDe(M);
+    return M;
+  }
+  // La perf de la question : le plus gros score de la question, s'il est franc — 13 points au moins
+  // (10 + 3 de bonus : mise, série, vivacité) et 2 d'avance sur le deuxième score de la question.
+  // Mesuré sur 40 manches : environ 3 perfs sur 10 questions, de 2 à 8 joueurs. Sans l'écart, à 8,
+  // il y en avait une à chaque question, et l'emphase devenait la routine.
+  const SEUIL_DE_PERF = 13, ECART_DE_PERF = 2;
+  function perfDe(M, q) {
+    const c = M.coups[q - 1], bons = c.map((x, p) => ({ x, p })).filter((b) => b.x.juste);
+    if (!bons.length) return null;
+    const tri = [...bons].sort((a, b) => b.x.pts - a.x.pts || a.x.ms - b.x.ms);
+    const autres = c.filter((_, k) => k !== tri[0].p).map((y) => y.pts);
+    if (tri[0].x.pts < SEUIL_DE_PERF || tri[0].x.pts - Math.max(-Infinity, ...autres) < ECART_DE_PERF) return null;
+    const { x, p } = tri[0], max = x.pts;
+    const raisons = [];
+    if (bons.length === 1 && M.n >= 3) raisons.push("la seule bonne réponse");
+    if (x.mise >= 4) raisons.push(x.mise === 5 ? "🎯 les yeux fermés" : "😎 j'y crois");
+    if (x.serie >= 2) raisons.push(`🔥 ${x.serie} d'affilée`);
+    if (M.eclair[q - 1] === p) raisons.push("⚡ la plus vive");
+    return { p, pts: max, raisons: raisons.slice(0, 2) };
+  }
+  function tableDe(M, q) {
+    const c = M.coups[q - 1], n = M.n, j = c.filter((x) => x.juste).length;
+    if (j === 0) return "Hécatombe";
+    if (j === n && n >= 2) return "Carton plein";
+    const parT = {}; c.forEach((x) => { if (!x.juste) parT[x.tuile] = (parT[x.tuile] || 0) + 1; });
+    const gros = Math.max(0, ...Object.values(parT));
+    if (n >= 3 && gros >= 2 && gros * 2 >= n) return "Le troupeau";
+    if (n >= 3 && j === 1) return "Envers et contre tous";
+    return null;
+  }
+  function momentsDe(M) {
+    const install = Math.floor(Q * 0.3), T = [];
+    for (let q = 2; q <= Q; q++) { const t = M.tete[q], a = M.tete[q - 1]; if (t !== a && M.S[t][q] > M.S[a][q]) T.push({ q, heros: t, victime: a, genre: "tete" }); }
+    const der = T[T.length - 1];
+    if (der && der.heros === M.tete[Q]) der.decisif = true;
+    for (const m of T) {
+      const c = M.coups[m.q - 1], h = c[m.heros], v = c[m.victime], j = c.filter((x) => x.juste).length;
+      m.collant = h.juste && j === 1 && M.n >= 3 ? "Envers et contre tous" : !v.juste && v.mise >= 4 ? "Pari perdu" : M.eclair[m.q - 1] === m.heros ? "Éclair" : M.R[m.heros][m.q - 1] - M.R[m.heros][m.q] >= 2 ? "Remontada" : h.pts === Math.max(...c.map((x) => x.pts)) ? "Joli coup" : "Nouveau leader";
+      m.phrase = `${M.joueurs[m.heros]} passe devant ${M.joueurs[m.victime]}${m.decisif ? ", et ne lâche plus la tête" : ""}. ${M.joueurs[m.heros]} répond « ${h.choix} » (${MISES[h.mise - 1].toLowerCase()}, +${h.pts}) ; ${M.joueurs[m.victime]} répond « ${v.choix} » (${MISES[v.mise - 1].toLowerCase()}, +${v.pts}).`;
+    }
+    const gardes = T.filter((m) => m.q > install || m.decisif);
+    const sauts = [];
+    if (M.n >= 3) for (let q = install + 1; q <= Q; q++) for (let p = 0; p < M.n; p++) {
+      if (gardes.some((m) => m.q === q)) continue;
+      const d = M.R[p][q - 1] - M.R[p][q], c = M.coups[q - 1][p];
+      if (Math.abs(d) < 2) continue;
+      sauts.push({ q, heros: p, d, genre: "saut", collant: d > 0 ? "Remontada" : !c.juste && c.mise >= 4 ? "Pari perdu" : "Dégringolade",
+        phrase: `${M.joueurs[p]} répond « ${c.choix} » (${MISES[c.mise - 1].toLowerCase()}, +${c.pts}) et ${d > 0 ? "gagne" : "perd"} ${Math.abs(d)} places.` });
+    }
+    for (const x of sauts.sort((a, b) => Math.abs(b.d) - Math.abs(a.d))) { if (gardes.filter((m) => m.genre === "saut").length >= 2) break; if (gardes.some((m) => m.q === x.q)) continue; gardes.push(x); }
+    return gardes.sort((a, b) => a.q - b.q);
+  }
+
+  // ---------- La scène ----------
+  const X0 = 200, X1 = 1400;         // la piste
+  const Y0 = 170, Y1 = 690;           // les couloirs
+  const PUCES_Y = 740, MINI_Y = 790;
+  let VMAX = 100;
+  const largeur = (v) => (v / VMAX) * (X1 - X0);
+  const xPuce = (q) => X0 + ((q - 0.5) / Q) * (X1 - X0);
+  // Le cycle d'une question : la carte (0–350), le tampon (300–650), les jauges en vague (600 → +900, décalées de 45 ms par couloir).
+  const CARTE = 350, TAMPON = 300, POUSSE = 600, RESSORT = 900, VAGUE = 45;
+  const PAS = 2000, ARRET = { tete: 2400, saut: 2000 };
+  // L'autocollant claque en grand au-dessus de son couloir, se lit, puis se presse sur le chemin.
+  const COLLE = { tete: 1500, saut: 1100 }, PRESSE = 320;
+  // La perf a son temps à elle, entre la vague et le dépassement : les jauges sont posées, l'or tombe
+  // sur qui a le plus marqué, puis seulement la couronne saute. Les deux emphases ne se marchent pas dessus.
+  // La lumière met MONTEE ms à remonter la jauge, de la base jusqu'à la perle.
+  const PERF_MS = 1800, MONTEE = 700, MED_Y = 704;
+  const finPousse = (M) => POUSSE + RESSORT + VAGUE * (M.n - 1);
+  const finPerf = (M, q) => finPousse(M) + (M.perf[q - 1] ? PERF_MS : 0);
+  const scene = document.getElementById("scene"), curseur = document.getElementById("temps"), legende = document.getElementById("legende");
+  const S = { t: 0, joue: true, attente: 0 };
+
+  function construire() {
+    const M = (S.M = manche(ETAT.n, ETAT.graine));
+    VMAX = Math.max(30, Math.max(...M.S.map((s) => s[Q])) * 1.04);
+    S.debuts = []; let t = 400;
+    for (let q = 1; q <= Q; q++) { S.debuts.push(t); const m = M.moments.find((x) => x.q === q); t += PAS + (M.perf[q - 1] ? PERF_MS : 0) + (m ? ARRET[m.genre] : 0); }
+    S.finale = t; S.fin = t + 4200; curseur.max = String(S.fin);
+    scene.innerHTML = "";
+    const c = svg("svg", scene, { class: "calque", viewBox: `0 0 ${L} ${H}`, "aria-hidden": "true" });
+    const h = Math.min(90, (Y1 - Y0) / M.n), y0 = Y0 + ((Y1 - Y0) - h * M.n) / 2;
+    S.yDe = (p) => y0 + h * p + h / 2;
+    S.epaisseur = Math.max(10, Math.min(16, h * 0.2));
+    // Les pistes au pointillé, et la ligne de départ.
+    M.joueurs.forEach((_, p) => svg("path", c, { d: `M${X0},${S.yDe(p)} L${X1 + 40},${S.yDe(p)}`, stroke: coul(p), "stroke-opacity": ".28", "stroke-width": 5, "stroke-linecap": "round", "stroke-dasharray": "0 16" }));
+    svg("path", c, { d: `M${X0},${Y0 - 6} L${X0},${Y1 + 6}`, stroke: "#ffeaf6", "stroke-opacity": ".25", "stroke-width": 3, "stroke-dasharray": "2 10", "stroke-linecap": "round" });
+    S.couloirs = M.joueurs.map((nom, p) => {
+      // La lumière de la perf : elle part de la base et remonte la jauge en dégradé, l'étincelle en tête.
+      const lumiere = el("div", "lumiere", scene);
+      lumiere.style.left = U(X0); lumiere.style.top = U(S.yDe(p) - S.epaisseur / 2 - 4); lumiere.style.height = U(S.epaisseur + 8);
+      lumiere.style.background = `linear-gradient(90deg, ${coul(p)}00 0%, ${coul(p)}88 30%, #ffe9a8 80%, #ffffff 100%)`;
+      lumiere.style.boxShadow = `0 0 1.3cqw ${coul(p)}, 0 0 .5cqw #ffc63d`;
+      const etincelle = el("div", "etincelle", scene);
+      const j = el("div", "jauge", scene);
+      j.style.left = U(X0); j.style.top = U(S.yDe(p) - S.epaisseur / 2); j.style.height = U(S.epaisseur);
+      j.style.background = `linear-gradient(90deg, ${coul(p)}88, ${coul(p)})`;
+      const brillance = el("div", "brillance", j);
+      const perle = el("div", "perle", scene); perle.style.background = coul(p); perle.style.color = coul(p);
+      const a = el("div", "acteur", scene);
+      a.innerHTML = Moteur.svgDeFigure(figureDe(nom), { id: "j" + p, cadrage: "serre", label: nom });
+      const echelle = Math.min(0.72, h / 115);
+      placer(a, X0 - 62, S.yDe(p), `scale(${echelle})`);
+      const sc = el("div", "score", scene);
+      const gain = el("div", "gain", scene); gain.style.color = coul(p);
+      const grains = Array.from({ length: 12 }, () => { const g = el("div", "grain", scene); g.style.background = coul(p); return g; });
+      return { j, brillance, perle, a, echelle, sc, gain, grains, lumiere, etincelle, compte: -1 };
+    });
+    // La perf : l'étiquette d'or au-dessus de la perle, une couronne d'étoiles autour de la figure,
+    // et un médaillon (son visage) qui vole se poser au-dessus du numéro de la question.
+    S.perf = el("div", "perf", scene); S.perf.innerHTML = `<b>⭐ La perf !</b><span class="pts"></span><small></small>`;
+    S.traine = Array.from({ length: 16 }, (_, k) => { const g = el("div", "grain", scene); g.style.background = k % 2 ? "#fff3c4" : "#ffc63d"; return g; });
+    S.etoilesPerf = Array.from({ length: 12 }, (_, k) => { const g = el("div", "grain", scene); g.style.background = k % 2 ? "#ffc63d" : "#fff3c4"; return g; });
+    S.medailles = M.perf.map((pf, k) => {
+      if (!pf) return null;
+      const e = el("div", "medaille", scene); e.style.background = coul(pf.p);
+      e.innerHTML = Moteur.svgDeFigure(figureDe(M.joueurs[pf.p]), { id: "m" + k, cadrage: "serre", label: M.joueurs[pf.p] });
+      e.onclick = () => dire(k + 1);
+      return { e, q: k + 1, pf };
+    }).filter(Boolean);
+    S.couronne = el("div", "couronne", scene); S.couronne.textContent = "👑";
+    S.etoiles = Array.from({ length: 10 }, () => { const g = el("div", "grain", scene); g.style.background = "#ffc63d"; return g; });
+    S.pluie = Array.from({ length: 36 }, (_, k) => { const g = el("div", "grain", scene); g.style.background = k % 3 ? "#ffc63d" : "#ffeaf6"; return g; });
+    // La carte de la question, et son tampon.
+    S.carte = el("div", "carte-q", scene); S.carte.innerHTML = `<div class="dedans"><span class="num"></span><span class="txt"></span></div>`;
+    S.tampon = el("div", "tampon", scene);
+    // Les numéros des questions, en bas.
+    S.puces = Array.from({ length: Q }, (_, k) => { const e = el("div", "puce-q", scene); e.textContent = "Q" + (k + 1); placer(e, xPuce(k + 1), PUCES_Y); e.onclick = () => dire(k + 1); return e; });
+    // Les autocollants de table : ils tombent sous leur question quand elle se joue.
+    S.minis = M.table.map((T, k) => {
+      if (!T) return null;
+      const e = el("div", "mini", scene); e.textContent = T; e.style.background = `var(--${COLLANTS[T].famille})`; e.onclick = () => dire(k + 1);
+      return { e, q: k + 1 };
+    }).filter(Boolean);
+    // Les autocollants des dépassements.
+    S.collants = M.moments.map((m, i) => {
+      const e = el("div", "collant" + (m.decisif ? " decisif" : ""), scene), C = COLLANTS[m.collant];
+      e.style.background = `var(--${C.famille})`;
+      e.innerHTML = `<span class="visage" style="background:${coul(m.heros)}">${Moteur.svgDeFigure(figureDe(M.joueurs[m.heros]), { id: "c" + i, cadrage: "serre", label: M.joueurs[m.heros] })}</span><span><b>${m.decisif ? "👑 " : ""}${m.collant}</b><small>Q${m.q} · ${C.sous}</small></span><span class="reflet"></span>`;
+      e.onclick = () => dire(m.q);
+      const poussiere = Array.from({ length: 8 }, () => { const g = el("div", "grain", scene); g.style.background = "#ffeaf6"; return g; });
+      return { e, m, reflet: e.querySelector(".reflet"), poussiere };
+    });
+    // Sur le chemin : au milieu du morceau de jauge gagné à sa question. Deux autocollants d'un même
+    // couloir trop proches se poussent vers la droite, pour ne pas se cacher.
+    S.sChemin = Math.min(0.58, (h - 14) / 46);
+    const derniers = {};
+    S.collants.forEach((c) => {
+      const { heros, q } = c.m, mil = X0 + (largeur(M.S[heros][q - 1]) + largeur(M.S[heros][q])) / 2;
+      c.xc = Math.max(X0 + 85, mil, (derniers[heros] ?? -Infinity) + 150);
+      derniers[heros] = c.xc;
+    });
+    S.joues = new Set();
+    dire((M.moments.find((m) => m.decisif) ?? M.moments[0] ?? { q: Q }).q, true);
+  }
+
+  function dire(q, sansBandeau) {
+    const M = S.M, Qd = M.questions[q - 1], m = M.moments.find((x) => x.q === q), T = M.table[q - 1], pf = M.perf[q - 1];
+    const perf = pf ? `<br><b style="color:var(--or)">⭐ La perf</b> · <b style="color:${coul(pf.p)}">${M.joueurs[pf.p]}</b>, +${pf.pts}${pf.raisons.length ? ` (${pf.raisons.join(", ")})` : ""}.` : "";
+    legende.innerHTML = `<b>Question ${q}</b> · ${Qd.texte} <b style="color:var(--vert)">✓ ${Qd.bonne}</b>${T ? ` · à la table : <b>${T}</b> (${COLLANTS[T].sous.toLowerCase()})` : ""}${perf}<br>${m ? `<b style="color:${coul(m.heros)}">${m.collant}</b> · ${m.phrase}` : "Pas de dépassement qui compte sur cette question."}`;
+    if (!sansBandeau) { S.choisi = { q, jusqua: performance.now() + 4000 }; requestAnimationFrame(peindre); }
+  }
+
+  // Les sons ne partent qu'une fois par évènement, et seulement en lecture (pas en faisant glisser le curseur).
+  const top = (cle, quand, type, n) => { if (!S.joue || S.joues.has(cle) || S.t < quand || S.t > quand + 250) return; S.joues.add(cle); son(type, n); };
+
+  function peindre() {
+    const M = S.M, t = S.t;
+    let q = 0; S.debuts.forEach((d, k) => { if (t >= d) q = k + 1; });
+    const u = q ? t - S.debuts[q - 1] : 0;
+    // FP : la fin de la vague et de la perf ; le dépassement ne commence qu'après.
+    const FP = q ? finPerf(M, q) : 0, pf = q ? M.perf[q - 1] : null, dP = q ? u - finPousse(M) : -1;
+    // Le score affiché de chacun : la jauge part en vague, et bondit avec un ressort.
+    const vague = (p) => (q ? ressort(clamp((u - POUSSE - p * VAGUE) / RESSORT)) : 0);
+    const scores = M.joueurs.map((_, p) => (q ? lerp(M.S[p][q - 1], M.S[p][q], vague(p)) : 0));
+    const m = q ? M.moments.find((x) => x.q === q) : null;
+    // Qui porte la couronne : celle ou celui qui menait, jusqu'à la fin de la poussée ; puis le nouveau.
+    const poussee = q && u >= FP;
+    const avant = q ? M.tete[q - 1] : M.tete[0], apres = q ? M.tete[q] : M.tete[0];
+    const finale = t >= S.finale;
+    M.joueurs.forEach((_, p) => {
+      const C = S.couloirs[p], w = Math.max(0, largeur(scores[p])), fx = X0 + w, y = S.yDe(p);
+      C.j.style.width = U(w);
+      placer(C.perle, fx, y, ""); C.perle.style.width = C.perle.style.height = U(S.epaisseur + 12);
+      C.perle.style.opacity = q ? "1" : "0";
+      // Le compteur au bout : il se compte, et chaque point qui tombe fait un petit tic.
+      const affiche = Math.round(scores[p]);
+      if (C.compte !== affiche && q) { C.compte = affiche; top(`tic-${q}-${p}-${affiche}`, t, "tic", p); }
+      C.sc.textContent = q ? affiche : "";
+      placer(C.sc, fx + S.epaisseur + 14, y, "", "translate(0, -50%)");
+      // Le « +12 » qui s'échappe de la perle.
+      const gp = q ? M.coups[q - 1][p].pts : 0, ug = u - POUSSE - p * VAGUE;
+      C.gain.textContent = `+${gp}`;
+      placer(C.gain, fx + 10, y - 26 - sortie(clamp(ug / 900)) * 30, `scale(${ug > 0 ? lerp(1.4, 1, sortie(clamp(ug / 250))).toFixed(3) : 0})`);
+      C.gain.style.opacity = q && ug > 0 && ug < 1100 ? (1 - clamp((ug - 700) / 400)).toFixed(2) : "0";
+      // Le dépassement : la jauge brille d'un reflet, et sème des grains.
+      const vedette = m && m.heros === p;
+      const d = u - FP;
+      C.brillance.style.opacity = vedette && d > 0 && d < 700 ? "1" : finale && p === M.tete[Q] ? "1" : "0";
+      const ref = vedette ? d / 700 : finale ? ((t - S.finale) % 1400) / 1400 : 0;
+      C.brillance.style.left = `${(-20 + ref * 120).toFixed(1)}%`;
+      C.grains.forEach((g, k) => {
+        const vu = vedette && d >= 0 && d < 650, ang = (k / 12) * Math.PI * 2;
+        placer(g, fx + Math.cos(ang) * (8 + sortie(clamp(d / 650)) * 70), y + Math.sin(ang) * (8 + sortie(clamp(d / 650)) * 50));
+        g.style.opacity = vu ? (1 - d / 650).toFixed(2) : "0";
+      });
+      C.j.style.boxShadow = p === (poussee ? apres : avant) && q ? `0 0 1.2cqw ${coul(p)}` : "";
+      // La perf : une lumière part de la base, à gauche, et remonte la jauge jusqu'à sa perle, en
+      // dégradé, l'étincelle en tête ; elle accélère en montant. À l'arrivée, la perle éclate.
+      const enPerf = pf && pf.p === p && dP >= 0 && dP < PERF_MS;
+      const mont = enPerf ? clamp(dP / MONTEE) : 0, pr = mont ** 1.7;
+      if (enPerf) {
+        const wl = w * pr;
+        C.lumiere.style.width = U(wl); C.lumiere.style.opacity = (1 - clamp((dP - MONTEE - 200) / 500)).toFixed(2);
+        const sE = mont < 1 ? 1 + 0.25 * Math.sin(dP / 35) : lerp(2.6, 0, clamp((dP - MONTEE) / 320));
+        placer(C.etincelle, X0 + wl, y, `scale(${sE.toFixed(3)})`);
+        C.etincelle.style.opacity = mont < 1 ? "1" : (1 - clamp((dP - MONTEE) / 320)).toFixed(2);
+      } else { C.lumiere.style.opacity = "0"; C.etincelle.style.opacity = "0"; }
+      const eclat = enPerf && dP >= MONTEE ? Math.sin(Math.PI * clamp((dP - MONTEE) / 450)) : 0;
+      placer(C.perle, fx, y, `scale(${(1 + eclat * 0.8).toFixed(3)})`);
+      C.perle.style.boxShadow = eclat > 0 ? `0 0 ${(0.8 + eclat * 2).toFixed(2)}cqw #ffc63d, 0 0 .8cqw currentColor` : "";
+      const saut = enPerf ? clamp(dP / 520) : 1, haut = Math.sin(Math.PI * saut) * 26;
+      const ecrase = enPerf && saut >= 1 && dP < 700 ? 1 - 0.18 * Math.sin(Math.PI * (dP - 520) / 180) : 1;
+      placer(C.a, X0 - 62, y - haut, `scale(${(C.echelle * (1 + 0.28 * Math.sin(Math.PI * saut)) / Math.sqrt(ecrase)).toFixed(3)}, ${(C.echelle * (1 + 0.28 * Math.sin(Math.PI * saut)) * ecrase).toFixed(3)}) rotate(${(enPerf ? Math.sin(Math.PI * 2 * saut) * 8 : 0).toFixed(1)}deg)`);
+      C.sc.style.color = enPerf && dP >= MONTEE ? "var(--or)" : "";
+    });
+    // L'étiquette de la perf, au-dessus de sa perle : elle claque, tient, puis se ramasse en médaillon.
+    if (pf && dP >= MONTEE - 40 && dP < PERF_MS - 250) {
+      const xb = X0 + largeur(M.S[pf.p][q]), yb = S.yDe(pf.p) - S.epaisseur / 2 - 14;
+      if (S.perf.dataset.q !== String(q)) { S.perf.dataset.q = String(q); S.perf.querySelector(".pts").textContent = "+" + pf.pts; const sm = S.perf.querySelector("small"); sm.textContent = pf.raisons.join(" · "); sm.style.display = pf.raisons.length ? "" : "none"; }
+      const sP = rebond(clamp((dP - MONTEE + 40) / 380)) * (1 - 0.6 * clamp((dP - (PERF_MS - 450)) / 200));
+      // À droite du score, sur la piste vide (au-dessus, elle passait sous la carte de la question) ;
+      // au-dessus de la perle seulement quand la jauge touche le bout, loin de la carte.
+      const aDroite = xb + 300 < L - 20;
+      if (aDroite) placer(S.perf, xb + S.epaisseur + 74, S.yDe(pf.p), `scale(${sP.toFixed(3)}) rotate(-3deg)`, "translate(0, -50%)");
+      else placer(S.perf, Math.min(xb, 1480), yb, `scale(${sP.toFixed(3)}) rotate(-3deg)`, "translate(-50%, -100%)");
+      S.perf.style.transformOrigin = aDroite ? "0 50%" : "50% 100%";
+      S.perf.style.opacity = (1 - clamp((dP - (PERF_MS - 450)) / 200)).toFixed(2);
+      top(`perf-${q}`, S.debuts[q - 1] + finPousse(M) + MONTEE, "perf");
+    } else S.perf.style.opacity = "0";
+    // La traînée de la lumière : chaque grain s'allume quand l'étincelle passe, monte un peu, s'éteint.
+    S.traine.forEach((g, k) => {
+      if (!pf || dP < 0 || dP > PERF_MS) { g.style.opacity = "0"; return; }
+      const f = (k + 0.5) / S.traine.length, quand = MONTEE * f ** (1 / 1.7), dk = dP - quand;
+      if (dk < 0 || dk > 650) { g.style.opacity = "0"; return; }
+      const e = dk / 650, wF = largeur(M.S[pf.p][q]);
+      placer(g, X0 + wF * f + (k % 3 - 1) * 6, S.yDe(pf.p) - (k % 2 ? 1 : -1) * (4 + sortie(e) * 22), `scale(${(1 - e * 0.7).toFixed(2)})`);
+      g.style.opacity = (1 - e).toFixed(2);
+    });
+    if (pf) top(`monte-${q}`, S.debuts[q - 1] + finPousse(M), "monte");
+    // Une couronne d'étoiles éclate autour de la figure qui a fait la perf.
+    S.etoilesPerf.forEach((g, k) => {
+      const vu = pf && dP >= 80 && dP < 780, e = clamp((dP - 80) / 700), ang = (k / 12) * Math.PI * 2 + e * 0.6;
+      if (!vu) { g.style.opacity = "0"; return; }
+      placer(g, X0 - 62 + Math.cos(ang) * (20 + sortie(e) * 58), S.yDe(pf.p) - 14 + Math.sin(ang) * (16 + sortie(e) * 40), `scale(${(1.2 - e * 0.6).toFixed(2)})`);
+      g.style.opacity = (1 - e).toFixed(2);
+    });
+    // Les médaillons : le visage de la perf vole de sa perle jusqu'au-dessus du numéro de sa question, et y reste.
+    S.medailles.forEach(({ e, q: qq, pf: pp }) => {
+      const t1 = S.debuts[qq - 1] + finPousse(M) + PERF_MS - 480, d = t - t1;
+      if (d < 0) { e.style.opacity = "0"; return; }
+      const v = doux(clamp(d / 460));
+      const xa = Math.min(X0 + largeur(M.S[pp.p][qq]), 1480), ya = S.yDe(pp.p);
+      const x = lerp(xa, xPuce(qq), v), yy = lerp(ya, MED_Y, v) - Math.sin(Math.PI * v) * 90;
+      const pose = d > 460 ? rebond(clamp((d - 460) / 360)) : 1;
+      placer(e, x, yy, `scale(${(lerp(1.5, 1, v) * (d > 460 ? 0.8 + 0.2 * pose : 1)).toFixed(3)}) rotate(${(Math.sin(Math.PI * v) * 25).toFixed(1)}deg)`);
+      e.style.opacity = "1";
+    });
+    // La couronne : sur la perle de qui mène ; au changement, une pirouette en arc d'une perle à l'autre.
+    const xs = (p) => X0 + largeur(scores[p]);
+    const vole = q && avant !== apres ? sortie(clamp((u - FP) / 550)) : 1;
+    const de = { x: xs(avant), y: S.yDe(avant) }, a = { x: xs(apres), y: S.yDe(apres) };
+    const cx = lerp(de.x, a.x, vole), cy = lerp(de.y, a.y, vole) - Math.sin(Math.PI * vole) * 120 - 30;
+    const pose = q && avant !== apres ? clamp((u - FP - 550) / 450) : 1;
+    placer(S.couronne, cx + 6, cy - (finale ? Math.abs(Math.sin((t - S.finale) / 260)) * 12 : 0), `rotate(${(vole < 1 ? vole * 360 : 0) + 10}deg) scale(${(1 + 0.4 * Math.sin(Math.PI * pose) * (pose < 1 ? 1 : 0)).toFixed(3)})`);
+    S.couronne.style.opacity = q ? "1" : "0";
+    if (q && avant !== apres) top(`couronne-${q}`, S.debuts[q - 1] + FP, "couronne");
+    S.etoiles.forEach((g, k) => {
+      const dd = u - FP - 550, vu = q && avant !== apres && dd >= 0 && dd < 600, ang = (k / 10) * Math.PI * 2;
+      placer(g, a.x + 6 + Math.cos(ang) * (6 + sortie(clamp(dd / 600)) * 46), a.y - 30 + Math.sin(ang) * (6 + sortie(clamp(dd / 600)) * 36));
+      g.style.opacity = vu ? (1 - dd / 600).toFixed(2) : "0";
+    });
+    // La carte de la question : elle se retourne vers nous, puis la bonne réponse se tamponne.
+    const q0 = S.choisi && performance.now() < S.choisi.jusqua ? S.choisi.q : q;
+    if (q0) {
+      const Qd = M.questions[q0 - 1];
+      if (S.carte.dataset.q !== String(q0)) { S.carte.dataset.q = String(q0); S.carte.querySelector(".num").textContent = "Q" + q0; S.carte.querySelector(".txt").textContent = Qd.texte; S.tampon.textContent = "✓ " + Qd.bonne; }
+      const r = q0 === q ? retour(clamp(u / CARTE)) : 1;
+      placer(S.carte, 800, 34, "", "translate(-50%, 0)");
+      S.carte.querySelector(".dedans").style.transform = `rotateX(${((1 - r) * 90).toFixed(1)}deg)`;
+      S.carte.style.opacity = "1";
+      const ut = q0 === q ? u - TAMPON : 9999;
+      const sT = ut < 0 ? 0 : ut < 260 ? lerp(2.4, 0.92, sortie(ut / 260)) : ut < 420 ? lerp(0.92, 1, (ut - 260) / 160) : 1;
+      placer(S.tampon, 800, 120, `rotate(-4deg) scale(${sT.toFixed(3)})`);
+      S.tampon.style.opacity = ut >= 0 ? "1" : "0";
+      if (q0 === q) top(`tampon-${q}`, S.debuts[q - 1] + TAMPON + 200, "tampon");
+    } else { S.carte.style.opacity = "0"; S.tampon.style.opacity = "0"; }
+    // Les numéros : joués, en cours, dorés quand un dépassement s'y est rangé.
+    S.puces.forEach((e, k) => {
+      const qq = k + 1, mm = M.moments.find((x) => x.q === qq);
+      e.classList.toggle("jouee", qq <= q);
+      e.classList.toggle("courante", qq === q0);
+      e.classList.toggle("cle", !!mm && (qq < q || (qq === q && u > FP + ARRET[mm.genre] - 200)));
+    });
+    // Les autocollants de table : ils tombent sous leur question, avec un petit rebond, quand les jauges se posent.
+    S.minis.forEach(({ e, q: qq }) => {
+      const dt = t - (S.debuts[qq - 1] + POUSSE + RESSORT * 0.6);
+      placer(e, xPuce(qq), MINI_Y - (dt < 0 ? 40 : (1 - rebond(clamp(dt / 450))) * 40), `rotate(${qq % 2 ? 3 : -3}deg)`);
+      e.style.opacity = dt >= 0 ? "1" : "0";
+    });
+    // Les autocollants des dépassements : ils claquent en grand au-dessus du couloir (avec un reflet),
+    // se lisent, puis se pressent sur le chemin de la jauge — sur le morceau gagné à leur question —
+    // et y restent. La jauge continue de pousser au-delà : chaque couloir garde son histoire.
+    S.collants.forEach(({ e, m: mm, reflet, poussiere, xc }, i) => {
+      const t0 = S.debuts[mm.q - 1] + finPerf(M, mm.q) + 120, d = t - t0;
+      if (d < 0) { e.style.opacity = "0"; poussiere.forEach((g) => (g.style.opacity = "0")); return; }
+      top(`pop-${mm.q}`, t0, "pop");
+      const yl = S.yDe(mm.heros), yb = Math.max(190, yl - 64), colle = COLLE[mm.genre];
+      const pc = sortie(clamp((d - colle) / PRESSE));
+      const y = lerp(yb, yl, pc);
+      // Le claquement : écrasé puis étiré ; au contact du chemin, un dernier écrasement.
+      const sq = d < 380 ? rebond(d / 380) : 1, etire = d < 200 ? 1 + 0.25 * Math.sin(Math.PI * d / 200) : 1;
+      const dc = d - colle - PRESSE, contact = dc > 0 && dc < 220 ? Math.sin(Math.PI * dc / 220) : 0;
+      const s = lerp(mm.genre === "tete" ? 1 : 0.85, S.sChemin, pc) * sq;
+      const pente = (i % 2 ? 3 : -3) * (1 - pc) + (i % 2 ? -2 : 2) * pc;
+      placer(e, xc, y, `scale(${(s * etire * (1 + 0.16 * contact)).toFixed(3)}, ${(s / etire * (1 - 0.22 * contact)).toFixed(3)}) rotate(${pente.toFixed(1)}deg)`);
+      e.style.opacity = "1"; e.style.zIndex = pc < 1 ? "55" : "26";
+      reflet.style.opacity = d > 150 && d < 650 ? "1" : "0"; reflet.style.left = `${(-40 + ((d - 150) / 500) * 160).toFixed(1)}%`;
+      top(`colle-${mm.q}`, t0 + colle + PRESSE, "colle");
+      // Un petit nuage de grains le long du chemin, au contact.
+      poussiere.forEach((g, k) => {
+        const vu = dc >= 0 && dc < 520, ang = (k / 8) * Math.PI * 2, r = sortie(clamp(dc / 520));
+        placer(g, xc + Math.cos(ang) * (30 + r * 70), yl + Math.sin(ang) * (6 + r * 22));
+        g.style.opacity = vu ? (0.85 * (1 - dc / 520)).toFixed(2) : "0";
+      });
+    });
+    // La fin : la jauge gagnante brille, et une pluie de grains d'or tombe de sa perle.
+    const gagnant = M.tete[Q], df = t - S.finale;
+    S.pluie.forEach((g, k) => {
+      const vu = df >= 0 && df < 2600, ang = -Math.PI / 2 + ((k / 36) - 0.5) * 2.4, v = 220 + (k % 5) * 40, tt = df / 1000;
+      placer(g, X0 + largeur(M.S[gagnant][Q]) + Math.cos(ang) * v * tt, S.yDe(gagnant) + Math.sin(ang) * v * tt + 300 * tt * tt);
+      g.style.opacity = vu ? (1 - df / 2600).toFixed(2) : "0";
+    });
+    if (finale) top("fin", S.finale, "fin");
+    curseur.value = String(Math.round(t));
+  }
+
+  function preparer() {
+    for (let k = 0; k < 40; k++) { if (manche(ETAT.n, ETAT.graine).moments.length >= 2) break; ETAT.graine += 1; }
+    construire(); S.t = 0; S.attente = 0; peindre();
+    document.querySelectorAll("#choix-n button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.n) === ETAT.n)));
+  }
+  const segN = document.getElementById("choix-n");
+  for (let n = 2; n <= 8; n++) { const b = el("button", "", segN); b.type = "button"; b.dataset.n = String(n); b.id = "n-" + n; b.textContent = String(n); b.setAttribute("aria-label", n + " joueurs"); b.onclick = () => { ETAT.n = n; preparer(); }; }
+  document.getElementById("autre").onclick = () => { ETAT.graine += 1; preparer(); };
+  const boutonSon = document.getElementById("son");
+  boutonSon.onclick = () => { ETAT.son = !ETAT.son; boutonSon.setAttribute("aria-pressed", String(ETAT.son)); boutonSon.textContent = ETAT.son ? "🔊 Son" : "🔇 Son coupé"; if (ETAT.son) son("pop"); };
+  const pause = document.getElementById("pause");
+  const majPause = () => (pause.textContent = S.joue ? "Pause" : "Lecture");
+  document.getElementById("rejouer").onclick = () => { S.t = 0; S.joues = new Set(); S.joue = true; majPause(); };
+  pause.onclick = () => { S.joue = !S.joue; majPause(); };
+  curseur.oninput = () => { S.t = Number(curseur.value); S.joue = false; majPause(); peindre(); };
+  let visible = true;
+  new IntersectionObserver((es) => es.forEach((e) => (visible = e.isIntersecting)), { threshold: 0.2 }).observe(scene);
+  let avant = performance.now();
+  function boucle(now) {
+    const dt = Math.min(64, now - avant); avant = now;
+    if (S.joue && visible) {
+      if (S.t >= S.fin) { S.attente += dt; if (S.attente > 2000) { S.t = 0; S.joues = new Set(); S.attente = 0; } }
+      else S.t = Math.min(S.fin, S.t + dt);
+      peindre();
+    }
+    requestAnimationFrame(boucle);
+  }
+  preparer();
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { S.t = S.fin - 1000; S.joue = false; majPause(); peindre(); }
+  requestAnimationFrame(boucle);
+  window.__jauges = { S, peindre, ETAT, preparer };
+})();
+</script>

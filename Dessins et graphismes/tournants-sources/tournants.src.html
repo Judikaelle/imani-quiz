@@ -1,0 +1,616 @@
+<title>Les Tournants de la partie</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Modak&display=swap">
+<style>
+/* Quatre façons de raconter une partie et ses tournants, sans courbe : un journal,
+   un trône, des cartes, un chemin. Une même partie simulée pour les quatre ; un clic
+   sur un moment ouvre sa fiche (question, bonne réponse, réponses et mises de
+   chacun, ce que ça a changé). */
+:root {
+  color-scheme: dark;
+  --fond: #1a0e2e;
+  --fond-2: #140a24;
+  --carte: #291645;
+  --encre: #ffeaf6;
+  --sourd: #b795d8;
+  --trait: #3d2560;
+  --or: #ffc63d;
+  --vert: #2ecc7e;
+  --rouge: #ff5a63;
+  --magie: #a46bff;
+  --nuit: #2b0f52;
+  --exploit: #ffd36b;
+  --ensemble: #9ee6c9;
+  --gaffe: #ffb0b5;
+  --papier: #f4ecdb;
+  --papier-encre: #2a1d12;
+  --affiche: "Modak", "Baloo 2", system-ui, sans-serif;
+  --texte: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --journal: Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--fond); color: var(--encre); font-family: var(--texte); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; }
+.page { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+header { padding-top: 40px; display: grid; gap: 12px; }
+.sur-titre { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--sourd); font-weight: 600; }
+h1 { font-family: var(--affiche); font-weight: 400; font-size: clamp(44px, 8vw, 84px); line-height: .92; margin: 0; -webkit-text-stroke: 3px var(--nuit); paint-order: stroke fill; color: var(--or); text-wrap: balance; }
+h2 { font-family: var(--affiche); font-weight: 400; font-size: clamp(30px, 4.6vw, 44px); line-height: 1; margin: 0; }
+h3 { font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--sourd); margin: 0 0 6px; font-weight: 600; }
+p { margin: 0; }
+.chapeau { max-width: 74ch; font-size: 17px; }
+.reglages { position: sticky; top: 0; z-index: 9; background: color-mix(in srgb, var(--fond) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--trait); padding: 10px 0; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.groupe { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.groupe > span { font-size: 12px; color: var(--sourd); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.seg { display: inline-flex; border: 2px solid var(--trait); border-radius: 999px; overflow: hidden; background: var(--fond-2); }
+.seg button { font: inherit; font-weight: 800; font-size: 14px; color: var(--sourd); background: none; border: 0; padding: 5px 11px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--or); color: var(--nuit); }
+button:focus-visible { outline: 3px solid var(--magie); outline-offset: 2px; }
+.bouton { font: inherit; font-weight: 800; font-size: 14px; background: var(--carte); color: var(--encre); border: 2px solid var(--trait); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.prop { display: grid; gap: 14px; }
+.prop-tete { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.lettre { font-family: var(--affiche); font-size: 36px; line-height: 1; color: var(--nuit); background: var(--or); border-radius: 12px; width: 48px; height: 48px; display: grid; place-items: center; flex: none; }
+.prop-tete div { min-width: 0; flex: 1; display: grid; gap: 4px; }
+.prop-tete p { color: var(--sourd); max-width: 80ch; }
+.cadre { overflow-x: auto; border-radius: 22px; }
+.scene { container-type: inline-size; position: relative; width: 100%; min-width: 720px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 22px; border: 3px solid var(--trait);
+  background: radial-gradient(ellipse 70% 55% at 50% 100%, color-mix(in srgb, var(--magie) 16%, transparent), transparent 70%), #1d1033; }
+.scene > * { position: absolute; left: 0; top: 0; }
+.calque { width: 100%; height: 100%; overflow: visible; }
+.commandes { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--sourd); }
+.avis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .avis { grid-template-columns: 1fr; } }
+.avis div { background: var(--carte); border-radius: 14px; padding: 12px 14px; }
+.avis ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
+.reco { background: var(--carte); border: 2px solid var(--or); border-radius: 18px; padding: 16px 20px; display: grid; gap: 8px; }
+.reco p { max-width: 80ch; }
+.cliquable { cursor: pointer; }
+
+/* La fiche d'un moment : la question, la bonne réponse, chacun, ce que ça a changé. */
+.fiche { background: var(--fond-2); border: 2px solid var(--trait); border-radius: 16px; padding: 14px 16px; display: grid; gap: 10px; }
+.fiche-tete { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.fiche-tete .q { font-size: 17px; font-weight: 700; }
+.fiche-tete .q b { color: var(--or); }
+.collant { display: inline-block; font-family: var(--affiche); font-weight: 400; line-height: 1; color: var(--nuit); padding: 5px 11px 6px; border-radius: 10px; box-shadow: 0 0 0 3px #fff, 0 4px 10px rgba(0,0,0,.35); rotate: -2deg; font-size: 20px; }
+.collant small { display: block; font-family: var(--texte); font-size: 11px; font-weight: 800; opacity: .8; margin-top: 2px; }
+.fiche table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.fiche td { padding: 4px 8px; border-top: 1px solid var(--trait); }
+.fiche td.ok { color: var(--vert); font-weight: 800; }
+.fiche td.ko { color: var(--rouge); font-weight: 800; }
+.fiche .pastille { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.fiche .raison { font-weight: 700; }
+.fiche .bonne { color: var(--vert); font-weight: 800; }
+
+/* A — la Gazette */
+.journal { width: 100%; height: 100%; background: var(--papier); color: var(--papier-encre); font-family: var(--journal); padding: 2.2cqw 2.6cqw; display: grid; grid-template-rows: auto auto 1fr auto; gap: 1cqw; transform-origin: 50% 50%; }
+.journal .titre-j { text-align: center; border-bottom: .3cqw double var(--papier-encre); padding-bottom: .6cqw; }
+.journal .titre-j b { display: block; font-size: 4.4cqw; line-height: 1; letter-spacing: .02em; font-weight: 900; }
+.journal .titre-j span { font-size: 1.05cqw; letter-spacing: .12em; text-transform: uppercase; }
+.journal .une { font-size: 3.1cqw; line-height: 1.02; font-weight: 900; text-align: center; padding: 0 2cqw; }
+.journal .colonnes { display: grid; grid-template-columns: 1.55fr 1fr; gap: 1.6cqw; min-height: 0; }
+.journal .photo { position: relative; background: #e3d6bd; border: .15cqw solid var(--papier-encre); height: 17cqw; overflow: hidden; }
+.journal .photo svg.fig { position: absolute; bottom: -.6cqw; height: 13cqw; width: 13cqw; overflow: visible; }
+.journal .legende { font-size: 1.1cqw; font-style: italic; margin-top: .4cqw; line-height: 1.3; }
+.journal .article { font-size: 1.15cqw; line-height: 1.38; column-count: 2; column-gap: 1.2cqw; margin-top: .6cqw; }
+.journal .breve { border-top: .15cqw solid var(--papier-encre); padding-top: .6cqw; margin-bottom: .8cqw; }
+.journal .breve b { display: block; font-size: 1.6cqw; line-height: 1.05; margin-bottom: .3cqw; }
+.journal .breve p { font-size: 1.05cqw; line-height: 1.3; }
+.journal .pied { border-top: .3cqw double var(--papier-encre); padding-top: .5cqw; font-size: 1.1cqw; display: flex; gap: 1.2cqw; flex-wrap: wrap; }
+.journal .breve, .journal .photo { position: relative; }
+.journal .breve .tampon { right: 0; top: -1.2cqw; font-size: 1.5cqw; }
+.journal .photo .tampon { right: 1.2cqw; top: 1cqw; }
+.tampon { position: absolute; z-index: 5; font-family: var(--affiche); font-size: 2.2cqw; line-height: 1; color: var(--nuit); padding: .4cqw .9cqw .5cqw; border-radius: .8cqw; box-shadow: 0 0 0 .25cqw #fff, 0 .4cqw .8cqw rgba(0,0,0,.35); opacity: 0; }
+
+/* B — le Trône */
+.banniere { width: 100%; text-align: center; top: 2.4cqw !important; display: grid; justify-items: center; gap: .5cqw; z-index: 50; }
+.banniere .q { font-size: 1.7cqw; font-weight: 800; background: color-mix(in srgb, var(--fond-2) 85%, transparent); padding: .4cqw 1.2cqw; border-radius: 999px; border: .15cqw solid var(--trait); }
+.banniere .q b { color: var(--or); }
+.banniere .rep { font-size: 1.3cqw; color: var(--vert); font-weight: 800; }
+.banniere .pourquoi { font-size: 1.4cqw; font-weight: 800; min-height: 2cqw; }
+.acteur { width: 6.25cqw; height: 6.25cqw; z-index: 30; transform-origin: 50% 80%; }
+.acteur svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.etiquette { white-space: nowrap; font-weight: 800; font-size: 1.15cqw; padding: .05cqw .6cqw; border-radius: 999px; color: var(--nuit); z-index: 31; }
+.couronne { font-size: 4cqw; line-height: 1; z-index: 45; transform-origin: 50% 80%; }
+.frise { display: flex; gap: .6cqw; justify-content: center; width: 100%; top: auto !important; bottom: 1.8cqw; z-index: 50; }
+.frise button { font: inherit; width: 4.2cqw; height: 4.2cqw; border-radius: 50%; border: .25cqw solid var(--trait); display: grid; place-items: center; font-weight: 900; font-size: 1.1cqw; color: var(--nuit); cursor: pointer; position: relative; padding: 0; }
+.frise button.cle { box-shadow: 0 0 0 .3cqw var(--or), 0 0 1.2cqw var(--or); }
+.frise button.cle::after { content: "👑"; position: absolute; top: -1.6cqw; font-size: 1.5cqw; }
+.frise button.vue { opacity: 1; }
+.collant-scene { font-family: var(--affiche); font-size: 2.4cqw; line-height: 1; color: var(--nuit); padding: .4cqw 1cqw .5cqw; border-radius: .8cqw; box-shadow: 0 0 0 .25cqw #fff, 0 .4cqw .8cqw rgba(0,0,0,.4); z-index: 60; opacity: 0; white-space: nowrap; }
+.collant-scene small { display: block; font-family: var(--texte); font-size: 1cqw; font-weight: 800; opacity: .8; margin-top: .2cqw; }
+
+/* C — les Cartes */
+.carte-q { width: 17.5cqw; height: 22.5cqw; perspective: 80cqw; z-index: 20; }
+.carte-q .int { position: absolute; inset: 0; transform-style: preserve-3d; transition: none; }
+.carte-q .face, .carte-q .dos { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 1.2cqw; border: .25cqw solid var(--nuit); box-shadow: 0 .6cqw 1.4cqw rgba(0,0,0,.4); }
+.carte-q .dos { background: repeating-linear-gradient(45deg, #3a1d63 0 1cqw, #2f1752 1cqw 2cqw); display: grid; place-items: center; font-family: var(--affiche); font-size: 6cqw; color: var(--or); -webkit-text-stroke: .2cqw var(--nuit); }
+.carte-q .face { background: var(--carte); transform: rotateY(180deg); padding: 1cqw; display: grid; grid-template-rows: auto auto 1fr; gap: .5cqw; overflow: hidden; }
+.carte-q .face .n { font-family: var(--affiche); font-size: 2.2cqw; line-height: 1; color: var(--or); }
+.carte-q .face .txt { font-size: 1.05cqw; font-weight: 700; line-height: 1.25; }
+.carte-q .choix { display: grid; gap: .35cqw; align-content: end; }
+.carte-q .choix div { display: flex; align-items: center; gap: .4cqw; font-size: .95cqw; font-weight: 700; border-radius: .5cqw; padding: .15cqw .4cqw; background: #ffffff10; min-height: 2cqw; }
+.carte-q .choix div.bonne { background: color-mix(in srgb, var(--vert) 35%, transparent); }
+.carte-q .choix i { width: 1.1cqw; height: 1.1cqw; border-radius: 50%; display: inline-block; border: .12cqw solid #fff; flex: none; }
+.carte-q .choix span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.carte-q.cle .face { border-color: var(--or); box-shadow: 0 0 0 .3cqw var(--or), 0 0 2cqw color-mix(in srgb, var(--or) 60%, transparent); }
+.ruban { position: absolute; z-index: 40; font-family: var(--affiche); font-size: 1.5cqw; line-height: 1; color: var(--nuit); padding: .25cqw .7cqw .35cqw; border-radius: .6cqw; box-shadow: 0 0 0 .2cqw #fff; white-space: nowrap; opacity: 0; }
+.mini-collant { font-family: var(--affiche); font-size: 1.05cqw; line-height: 1; color: var(--nuit); padding: .2cqw .5cqw; border-radius: .4cqw; justify-self: start; }
+
+/* D — le Chemin */
+.case-c { width: 9.4cqw; height: 9.4cqw; border-radius: 1.6cqw; border: .3cqw solid var(--nuit); display: grid; place-items: center; font-family: var(--affiche); font-size: 2.6cqw; line-height: 1; color: var(--nuit); z-index: 10; transform: translate(-50%, -50%); box-shadow: 0 .5cqw 0 rgba(0,0,0,.35); cursor: pointer; }
+.case-c small { font-family: var(--texte); font-size: .8cqw; font-weight: 800; display: block; text-align: center; max-width: 8cqw; }
+.drapeau { z-index: 25; transform-origin: 0 100%; pointer-events: none; }
+.drapeau .mat { position: absolute; left: 0; bottom: 0; width: .35cqw; height: 10cqw; background: #e8dcc0; border-radius: .2cqw; }
+.drapeau .toile { position: absolute; left: .35cqw; bottom: 6.6cqw; white-space: nowrap; font-family: var(--affiche); font-size: 1.4cqw; line-height: 1; color: var(--nuit); padding: .35cqw .7cqw .45cqw; border-radius: 0 .6cqw .6cqw 0; box-shadow: 0 0 0 .18cqw #fff; }
+</style>
+
+<div class="page">
+  <header>
+    <div class="sur-titre">Tricky Quiz · fin de manche du Multijoueur · propositions du 19 novembre 2026</div>
+    <h1>Les Tournants de la partie</h1>
+    <p class="chapeau">Raconter la partie et ses tournants sans courbe. Quatre directions : un journal, un trône, des cartes, un chemin. Elles racontent la même partie simulée, avec de vraies questions. Dans chacune, un clic sur un moment ouvre sa fiche : la question, la bonne réponse, ce que chacun a répondu et misé, et ce que ça a changé.</p>
+  </header>
+
+  <div class="reglages" role="region" aria-label="Réglages">
+    <div class="groupe"><span id="lbl-n">Joueurs</span><div class="seg" id="choix-n" role="group" aria-labelledby="lbl-n"></div></div>
+    <div class="groupe"><button class="bouton" type="button" id="autre">🎲 Une autre partie</button></div>
+  </div>
+
+  <div id="props" style="display:grid;gap:56px"></div>
+
+  <section class="reco" aria-labelledby="t-reco">
+    <h3 id="t-reco">Mon avis</h3>
+    <p><b>B, Le Trône</b> pour l'animation de fin de manche. C'est le plus clair à huit : il n'y a qu'un trône, et chaque tournant est un geste qu'on voit, une figure qui monte, une autre qui tombe, la couronne qui vole. Il se rejoue vite sur les questions calmes et ralentit sur les tournants.</p>
+    <p><b>C, Les Cartes</b> pour revenir sur la partie après coup. Ce sont les questions elles-mêmes, avec qui a répondu quoi. On y retrouve la question qui a tout fait basculer. A, la Gazette, est la plus drôle à partager (une capture, et toute la partie est racontée), et elle irait bien à l'écran de fin de partie.</p>
+  </section>
+</div>
+
+<script src="moteur.js"></script>
+<script>
+(() => {
+  "use strict";
+  const NOMS = ["Tony", "Pierre", "Léa", "Sami", "Inès", "Malo", "Jade", "Noé"];
+  const COULEURS = ["ff5fa8", "1fb8de", "9be15d", "ff9a3d", "a46bff", "2ee6c8", "ff5a63", "e8dcff"];
+  const QUESTIONS = [
+    { texte: "Quelle est la capitale de l'Australie ?", bonne: "Canberra", faux: ["Sydney", "Melbourne", "Perth"] },
+    { texte: "Combien de pattes a une araignée ?", bonne: "8", faux: ["6", "10", "12"] },
+    { texte: "Quel est le plus long fleuve de France ?", bonne: "La Loire", faux: ["La Seine", "Le Rhône", "La Garonne"] },
+    { texte: "En quelle année a-t-on marché sur la Lune pour la première fois ?", bonne: "1969", faux: ["1965", "1972", "1961"] },
+    { texte: "Quel est le symbole chimique de l'or ?", bonne: "Au", faux: ["Or", "Ag", "Go"] },
+    { texte: "Quelle planète est la plus proche du Soleil ?", bonne: "Mercure", faux: ["Vénus", "Mars", "La Terre"] },
+    { texte: "Qui a peint La Joconde ?", bonne: "Léonard de Vinci", faux: ["Michel-Ange", "Raphaël", "Botticelli"] },
+    { texte: "Combien de côtés a un hexagone ?", bonne: "6", faux: ["5", "7", "8"] },
+    { texte: "Quelle est la monnaie du Japon ?", bonne: "Le yen", faux: ["Le yuan", "Le won", "Le baht"] },
+    { texte: "Quel est l'os le plus long du corps humain ?", bonne: "Le fémur", faux: ["Le tibia", "L'humérus", "Le péroné"] },
+    { texte: "Quel pays a la forme d'une botte ?", bonne: "L'Italie", faux: ["L'Espagne", "La Grèce", "Le Portugal"] },
+    { texte: "Combien de joueurs une équipe de rugby à XV aligne-t-elle ?", bonne: "15", faux: ["13", "11", "12"] },
+  ];
+  // Les niveaux de certitude du jeu (lib/quiz/confidence.ts).
+  const MISES = [["🎲", "Au hasard"], ["😕", "Pas trop"], ["😐", "Moyen"], ["😎", "J'y crois"], ["🎯", "Les yeux fermés"]];
+  // Les autocollants du jeu (lib/album/catalogue.ts).
+  const COLLANTS = {
+    "Envers et contre tous": { sous: "La seule bonne réponse", famille: "exploit" },
+    "Éclair": { sous: "La plus vive des bonnes réponses", famille: "exploit" },
+    "Joli coup": { sous: "Le meilleur score de la question", famille: "exploit" },
+    "Nouveau leader": { sous: "La tête change de mains", famille: "exploit" },
+    "Remontada": { sous: "Deux places d'un coup", famille: "exploit" },
+    "Carton plein": { sous: "Tout le monde a bon", famille: "ensemble" },
+    "Hécatombe": { sous: "Personne ne l'a eue", famille: "ensemble" },
+    "Le troupeau": { sous: "Au même endroit, à tort", famille: "ensemble" },
+    "Pari perdu": { sous: "Tout misé, et raté", famille: "gaffe" },
+    "Dégringolade": { sous: "Deux places d'un coup", famille: "gaffe" },
+  };
+  const Q = 10;
+  const ETAT = { n: 5, graine: 4 };
+  const L = 1600, H = 900;
+  const U = (v) => (v / 16).toFixed(3) + "cqw";
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const prog = (t, a, d) => clamp((t - a) / d);
+  const doux = (p) => (p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2);
+  const sortie = (p) => 1 - (1 - p) ** 3;
+  const rebond = (p) => (p >= 1 ? 1 : 1 - Math.cos(p * Math.PI * 2.5) * (1 - p) ** 2);
+  const el = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = (t, p, a = {}) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+  const placer = (e, x, y, extra = "", base = "translate(-50%, -50%)") => { e.style.left = U(x); e.style.top = U(y); e.style.transform = base + " " + extra; };
+  const figureDe = (nom) => { const f = Moteur.figureTiree("joueur:" + nom); f.couleur = COULEURS[NOMS.indexOf(nom)]; return f; };
+  const coul = (p) => "#" + COULEURS[p];
+
+  // ---------- La partie simulée ----------
+  function hasard(g) { let a = g >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const GAIN = [0, 0, 1, 1, 2], PERTE = [0, 1, 2, 3, 5];
+  function partie(n, graine) {
+    const r = hasard(graine * 7919 + n * 31);
+    const joueurs = NOMS.slice(0, n);
+    const talent = joueurs.map(() => 0.4 + r() * 0.42);
+    const S = joueurs.map(() => [0]);
+    const coups = [], serie = joueurs.map(() => 0), eclair = [];
+    const dec = Math.floor(r() * QUESTIONS.length);
+    const questions = Array.from({ length: Q }, (_, k) => QUESTIONS[(dec + k) % QUESTIONS.length]);
+    for (let q = 1; q <= Q; q++) {
+      const piege = 1 + Math.floor(r() * 3), dure = r() < 0.25;
+      const c = joueurs.map((_, p) => {
+        const mise = 1 + Math.floor(r() * 5);
+        const juste = r() < talent[p] + (mise - 3) * 0.04 - (dure ? 0.32 : 0);
+        const tuile = juste ? 0 : r() < 0.62 ? piege : 1 + Math.floor(r() * 3);
+        return { juste, mise, ms: 1500 + r() * 8000, tuile, choix: tuile === 0 ? questions[q - 1].bonne : questions[q - 1].faux[tuile - 1] };
+      });
+      const vif = c.map((x, p) => [x, p]).filter(([x]) => x.juste).sort((a, b) => a[0].ms - b[0].ms)[0];
+      eclair.push(vif ? vif[1] : -1);
+      c.forEach((x, p) => {
+        serie[p] = x.juste ? serie[p] + 1 : 0;
+        x.pts = x.juste ? 10 + GAIN[x.mise - 1] + Math.min(4, Math.max(0, serie[p] - 1)) + (vif && vif[1] === p ? 1 : 0) : 5 - PERTE[x.mise - 1];
+        S[p].push(S[p][q - 1] + x.pts);
+      });
+      coups.push(c);
+    }
+    const R = joueurs.map(() => []);
+    let ordre = joueurs.map((_, p) => p);
+    for (let q = 0; q <= Q; q++) { ordre = [...ordre].sort((a, b) => S[b][q] - S[a][q]); ordre.forEach((p, k) => (R[p][q] = k)); }
+    const M = { n, joueurs, S, R, coups, eclair, questions };
+    M.tete = Array.from({ length: Q + 1 }, (_, q) => R.findIndex((rr) => rr[q] === 0));
+    M.table = Array.from({ length: Q }, (_, k) => tableDe(M, k + 1));
+    M.tournants = tournantsDe(M);
+    return M;
+  }
+  function tableDe(M, q) {
+    const c = M.coups[q - 1], n = M.n, j = c.filter((x) => x.juste).length;
+    if (j === 0) return "Hécatombe";
+    if (j === n && n >= 2) return "Carton plein";
+    const parT = {}; c.forEach((x) => { if (!x.juste) parT[x.tuile] = (parT[x.tuile] || 0) + 1; });
+    const gros = Math.max(0, ...Object.values(parT));
+    if (n >= 3 && gros >= 2 && gros * 2 >= n) return "Le troupeau";
+    if (n >= 3 && j === 1) return "Envers et contre tous";
+    return null;
+  }
+  // La raison d'un tournant, dans l'ordre (un choix de jeu : un futur TODO(human)).
+  function raisonDe(M, q, h, v) {
+    const c = M.coups[q - 1], j = c.filter((x) => x.juste).length, H = M.joueurs[h], V = v !== null ? M.joueurs[v] : "";
+    if (c[h].juste && j === 1 && M.n >= 3) return { collant: "Envers et contre tous", phrase: `${H} est la seule à trouver « ${M.questions[q - 1].bonne} ».`.replace("la seule", "la seule personne") };
+    if (v !== null && !c[v].juste && c[v].mise >= 4) return { collant: "Pari perdu", phrase: `${V} répond « ${c[v].choix} », ${MISES[c[v].mise - 1][1].toLowerCase()}, et se trompe.` };
+    if (M.eclair[q - 1] === h) return { collant: "Éclair", phrase: `${H} trouve « ${M.questions[q - 1].bonne} » le plus vite.` };
+    if (M.R[h][q - 1] - M.R[h][q] >= 2) return { collant: "Remontada", phrase: `${H} gagne ${M.R[h][q - 1] - M.R[h][q]} places d'un coup.` };
+    if (c[h].pts === Math.max(...c.map((x) => x.pts))) return { collant: "Joli coup", phrase: `${H} marque le plus : +${c[h].pts}.` };
+    return { collant: "Nouveau leader", phrase: v !== null ? `${H} passe devant ${V}.` : `${H} prend la tête.` };
+  }
+  function tournantsDe(M) {
+    const T = [], install = Math.floor(Q * 0.3);
+    for (let q = 2; q <= Q; q++) {
+      const t = M.tete[q], a = M.tete[q - 1];
+      if (t !== a && M.S[t][q] > M.S[a][q]) T.push({ q, heros: t, victime: a, type: "tete" });
+    }
+    const der = T[T.length - 1];
+    if (der && der.heros === M.tete[Q]) der.decisif = true;
+    if (M.n >= 3) for (let q = 2; q <= Q; q++) for (let p = 0; p < M.n; p++) {
+      const perte = M.R[p][q] - M.R[p][q - 1], c = M.coups[q - 1][p];
+      if (!c.juste && c.mise >= 4 && perte >= 2 && !T.some((x) => x.q === q)) T.push({ q, heros: p, victime: null, type: "chute", perte });
+    }
+    for (const b of T) {
+      b.raison = b.type === "chute" ? { collant: "Pari perdu", phrase: `${M.joueurs[b.heros]} répond « ${M.coups[b.q - 1][b.heros].choix} », ${MISES[M.coups[b.q - 1][b.heros].mise - 1][1].toLowerCase()}, et perd ${b.perte} places.` } : raisonDe(M, b.q, b.heros, b.victime);
+      b.titre = b.type === "chute" ? `${M.joueurs[b.heros]} dégringole` : b.decisif ? `${M.joueurs[b.heros]} prend la tête pour de bon` : `${M.joueurs[b.heros]} prend la tête`;
+      b.prio = b.decisif ? 100 : b.type === "tete" ? 60 : 40;
+    }
+    const gardes = [];
+    for (const b of [...T].sort((a, z) => z.prio - a.prio || z.q - a.q)) {
+      if (gardes.length >= 4) break;
+      if (!b.decisif && b.q <= install) continue;
+      if (gardes.some((g) => g.q === b.q)) continue;
+      gardes.push(b);
+    }
+    return gardes.sort((a, z) => a.q - z.q);
+  }
+
+  // ---------- La fiche d'une question ----------
+  function fiche(box, M, q) {
+    const b = M.tournants.find((x) => x.q === q), T = M.table[q - 1], Qd = M.questions[q - 1];
+    const ordre = M.joueurs.map((_, p) => p).sort((a, z) => M.R[a][q] - M.R[z][q]);
+    const collant = (titre) => `<span class="collant" style="background:var(--${COLLANTS[titre].famille})">${titre}<small>${COLLANTS[titre].sous}</small></span>`;
+    box.innerHTML = `<div class="fiche-tete">${b ? collant(b.raison.collant) : ""}${T && (!b || T !== b.raison.collant) ? collant(T) : ""}<div class="q"><b>Question ${q}</b> · ${Qd.texte}</div></div>
+      <div>Bonne réponse : <span class="bonne">${Qd.bonne}</span></div>
+      ${b ? `<div class="raison" style="color:${coul(b.heros)}">${b.titre}. ${b.raison.phrase}</div>` : ""}
+      <table><tbody>${ordre.map((p) => { const c = M.coups[q - 1][p], d = M.R[p][q - 1] - M.R[p][q];
+        return `<tr><td><span class="pastille" style="background:${coul(p)}"></span>${M.joueurs[p]}</td><td class="${c.juste ? "ok" : "ko"}">${c.juste ? "✓" : "✗"} ${c.choix}</td><td title="${MISES[c.mise - 1][1]}">${MISES[c.mise - 1][0]} ${MISES[c.mise - 1][1]}</td><td>+${c.pts}</td><td>${M.R[p][q] + 1}<sup>e</sup> ${d > 0 ? `<span style="color:var(--vert)">▲${d}</span>` : d < 0 ? `<span style="color:var(--rouge)">▼${-d}</span>` : ""}</td></tr>`; }).join("")}</tbody></table>`;
+  }
+
+  // ---------- Les quatre propositions ----------
+  const PROPS = [];
+  const props = document.getElementById("props");
+  function proposition(lettre, id, nom, pitch, pour, contre) {
+    const sec = el("section", "prop", props);
+    sec.setAttribute("aria-labelledby", "t-" + id);
+    sec.innerHTML = `<div class="prop-tete"><span class="lettre" aria-hidden="true">${lettre}</span><div><h2 id="t-${id}">${nom}</h2><p>${pitch}</p></div></div>
+      <div class="cadre"><div class="scene" role="img" aria-label="${nom}"></div></div>
+      <div class="commandes"><button class="bouton" type="button" data-r>↺ Rejouer</button><span>Clique un moment pour ouvrir sa fiche.</span></div>
+      <div class="fiche" aria-live="polite"></div>
+      <div class="avis"><div><h3>Pour</h3><ul>${pour.map((x) => `<li>${x}</li>`).join("")}</ul></div><div><h3>Contre</h3><ul>${contre.map((x) => `<li>${x}</li>`).join("")}</ul></div></div>`;
+    const P = { racine: sec.querySelector(".scene"), boite: sec.querySelector(".fiche"), t: 0, fin: 1, visible: false };
+    sec.querySelector("[data-r]").onclick = () => { P.t = 0; };
+    new IntersectionObserver((es) => es.forEach((e) => (P.visible = e.isIntersecting)), { threshold: 0.2 }).observe(P.racine);
+    PROPS.push(P);
+    return P;
+  }
+  const montrer = (P, q) => fiche(P.boite, P.M, q);
+
+  // A — LA GAZETTE
+  const gazette = proposition("A", "gazette", "La Gazette de la manche",
+    "La partie racontée comme un journal, imprimé à la fin de la manche. Le coup décisif fait la une, avec sa « photo » (les deux figures) et l'autocollant tamponné dessus. Les autres tournants sont des brèves, chacune avec sa question et la réponse qui a tout changé. En bas, le classement final, et la question qui a fait le plus de victimes.",
+    ["Toute la partie tient sur une page : une capture, et on sait tout.", "Des phrases, pas des axes : on lit l'histoire, avec les vraies réponses."],
+    ["Statique : moins de spectacle que le reste du projecteur.", "Beaucoup de texte à lire si on reste peu de temps sur l'écran."]);
+  gazette.construire = (P) => {
+    const M = P.M, r = P.racine;
+    r.innerHTML = "";
+    const une = M.tournants.find((b) => b.decisif) ?? M.tournants[M.tournants.length - 1];
+    const autres = M.tournants.filter((b) => b !== une).slice(0, 3);
+    const Qn = (q) => M.questions[q - 1];
+    // Le récit du tournant : il dépend de ce que chacun a répondu, pas d'une phrase toute faite.
+    const recit = (b) => {
+      const h = M.coups[b.q - 1][b.heros], v = M.coups[b.q - 1][b.victime], H = M.joueurs[b.heros], V = M.joueurs[b.victime];
+      const mise = (c) => MISES[c.mise - 1][1].toLowerCase();
+      if (h.juste && !v.juste) return `Il a suffi d'une question. ${V} menait ; ${H} trouve « ${h.choix} » (${mise(h)}) quand ${V} se trompe avec « ${v.choix} » (${mise(v)}). `;
+      if (h.juste && v.juste) return `Il a suffi d'une question. ${V} menait, et les deux trouvent « ${h.choix} » ; mais ${H} marque +${h.pts} (${mise(h)}) contre +${v.pts} (${mise(v)}). `;
+      if (!h.juste && !v.juste) return `Personne n'y était : ${H} répond « ${h.choix} », ${V} « ${v.choix} ». ${H} perd moins (${mise(h)} contre ${mise(v)}), et passe devant. `;
+      return `${H} passe devant ${V}. `;
+    };
+    const titreDe = (b) => b.type === "chute" ? `${M.joueurs[b.heros].toUpperCase()} MISE TOUT ET DÉGRINGOLE` : b.decisif ? `${M.joueurs[b.heros].toUpperCase()} S'EMPARE DE LA TÊTE ET NE LA LÂCHE PLUS` : `${M.joueurs[b.heros].toUpperCase()} DOUBLE ${M.joueurs[b.victime].toUpperCase()}`;
+    const pire = Array.from({ length: Q }, (_, k) => k + 1).sort((a, z) => M.coups[a - 1].filter((x) => x.juste).length - M.coups[z - 1].filter((x) => x.juste).length)[0];
+    const fin = M.joueurs.map((_, p) => p).sort((a, z) => M.R[a][Q] - M.R[z][Q]);
+    const j = el("div", "journal", r);
+    j.innerHTML = `<div class="titre-j"><b>La Gazette de la manche</b><span>Édition spéciale · partie à ${M.n} · ${Q} questions · prix : une bonne réponse</span></div>
+      <div class="une cliquable" data-q="${une ? une.q : 1}">${une ? titreDe(une) : "UNE MANCHE SANS HISTOIRE"}</div>
+      <div class="colonnes">
+        <div class="cliquable" data-q="${une ? une.q : 1}">
+          <div class="photo"></div>
+          ${une ? `<div class="legende">Question ${une.q} : « ${Qn(une.q).texte} » ${une.raison.phrase}</div>
+          <div class="article">${une.type === "tete" ? recit(une) : ""}${une.decisif ? `La tête ne changera plus de mains jusqu'à la question ${Q}. ` : ""}Score à la question ${une.q} : ${M.joueurs[une.heros]} ${M.S[une.heros][une.q]} points${une.victime !== null ? `, ${M.joueurs[une.victime]} ${M.S[une.victime][une.q]}` : ""}.</div>` : ""}
+        </div>
+        <div>${autres.map((b) => `<div class="breve cliquable" data-tournant="" data-q="${b.q}"><b>${titreDe(b)}</b><p>Q${b.q} · « ${Qn(b.q).texte} » ${b.raison.phrase}</p></div>`).join("")}
+          <div class="breve cliquable" data-q="${pire}"><b>LA QUESTION QUI FAIT MAL</b><p>Q${pire} · « ${Qn(pire).texte} » : ${M.coups[pire - 1].filter((x) => x.juste).length} bonne${M.coups[pire - 1].filter((x) => x.juste).length > 1 ? "s" : ""} réponse${M.coups[pire - 1].filter((x) => x.juste).length > 1 ? "s" : ""} sur ${M.n}. C'était « ${Qn(pire).bonne} ».</p></div></div>
+      </div>
+      <div class="pied"><b>Classement final :</b>${fin.map((p, k) => `<span>${k === 0 ? "👑 " : ""}${k + 1}. ${M.joueurs[p]} (${M.S[p][Q]})</span>`).join("")}</div>`;
+    if (une) {
+      const photo = j.querySelector(".photo");
+      const fig = (p, x, gris) => { const d = el("div", "", photo); d.innerHTML = Moteur.svgDeFigure(figureDe(M.joueurs[p]), { id: "gz" + p, cadrage: "serre", label: M.joueurs[p] }); const s = d.querySelector("svg"); s.classList.add("fig"); s.style.left = x; if (gris) s.style.filter = "grayscale(1) contrast(.9)"; else s.style.filter = "sepia(.35)"; };
+      if (une.victime !== null) fig(une.victime, "52%", true);
+      fig(une.heros, "16%", false);
+    }
+    // Les tampons se posent sur leur article : la photo de la une, puis chaque brève.
+    const hotes = [une ? j.querySelector(".photo") : null, ...j.querySelectorAll(".breve[data-tournant]")].filter(Boolean);
+    P.tampons = (une ? [une] : []).concat(autres).map((b, k) => {
+      const t = el("div", "tampon", hotes[k]); t.style.background = `var(--${COLLANTS[b.raison.collant].famille})`; t.textContent = b.raison.collant;
+      return t;
+    });
+    j.querySelectorAll("[data-q]").forEach((e) => (e.onclick = () => montrer(P, Number(e.dataset.q))));
+    P.journal = j;
+    P.fin = 1500 + P.tampons.length * 500 + 3000;
+    if (une) montrer(P, une.q);
+  };
+  gazette.peindre = (P) => {
+    const p = sortie(prog(P.t, 0, 1200));
+    P.journal.style.transform = `rotate(${((1 - p) * 540).toFixed(1)}deg) scale(${(0.05 + 0.95 * p).toFixed(3)})`;
+    P.tampons.forEach((t, k) => { const u = P.t - 1400 - k * 500; t.style.opacity = u > 0 ? "1" : "0"; t.style.transform = `rotate(${k % 2 ? 6 : -8}deg) scale(${u > 0 ? lerp(2, 1, rebond(clamp(u / 350))).toFixed(3) : 0})`; });
+  };
+
+  // B — LE TRÔNE
+  const trone = proposition("B", "trone", "Le Trône",
+    "Un seul trône, et la file de toutes les autres figures à côté, dans l'ordre du classement. La partie se rejoue question par question : la question s'affiche avec sa bonne réponse, les figures se rangent, et celle qui mène s'assoit sur le trône. Sur un tournant, tout ralentit. L'ancienne figure en tête est éjectée du trône, la nouvelle y saute, la couronne vole d'une tête à l'autre, et l'autocollant dit pourquoi. En bas, la frise des couronnes : un rond par question, de la couleur de qui menait.",
+    ["Le plus clair à huit : un seul trône, et chaque tournant est un geste qu'on voit.", "Les figures du jeu jouent la scène : c'est la partie, pas un schéma."],
+    ["On voit qui mène, moins bien les luttes plus bas dans le classement.", "Rejouer dix questions prend 20 à 30 secondes."]);
+  const PAS_T = 1300, FORT_T = 4200;
+  const TRONE = { x: 330, y: 600 };
+  const placeDe = (M, r) => (r === 0 ? { x: TRONE.x, y: TRONE.y - 70 } : { x: 620 + (r - 1) * Math.min(150, 860 / Math.max(1, M.n - 1)), y: 640 });
+  trone.construire = (P) => {
+    const M = P.M, r = P.racine;
+    r.innerHTML = "";
+    const c = svg("svg", r, { class: "calque", viewBox: `0 0 ${L} ${H}`, "aria-hidden": "true" });
+    // Le trône : dossier, siège, pieds, et l'estrade.
+    svg("rect", c, { x: TRONE.x - 150, y: TRONE.y + 40, width: 300, height: 40, rx: 12, fill: "#3d2560" });
+    svg("path", c, { d: `M${TRONE.x - 90},${TRONE.y + 40} L${TRONE.x - 90},${TRONE.y - 170} Q${TRONE.x},${TRONE.y - 250} ${TRONE.x + 90},${TRONE.y - 170} L${TRONE.x + 90},${TRONE.y + 40} Z`, fill: "#c9962a", stroke: "#2b0f52", "stroke-width": 8 });
+    svg("path", c, { d: `M${TRONE.x - 60},${TRONE.y - 150} Q${TRONE.x},${TRONE.y - 205} ${TRONE.x + 60},${TRONE.y - 150} L${TRONE.x + 60},${TRONE.y - 40} L${TRONE.x - 60},${TRONE.y - 40} Z`, fill: "#7a1f3d", stroke: "#2b0f52", "stroke-width": 6 });
+    svg("rect", c, { x: TRONE.x - 110, y: TRONE.y - 40, width: 220, height: 50, rx: 14, fill: "#e0b13a", stroke: "#2b0f52", "stroke-width": 8 });
+    svg("path", c, { d: `M${TRONE.x + 160},640 L1560,640`, stroke: "#ffeaf6", "stroke-opacity": ".15", "stroke-width": 4, "stroke-dasharray": "3 14", "stroke-linecap": "round" });
+    P.banniere = el("div", "banniere", r);
+    P.figs = M.joueurs.map((nom, p) => { const a = el("div", "acteur", r); a.innerHTML = Moteur.svgDeFigure(figureDe(nom), { id: "tr" + p, cadrage: "serre", label: nom }); const e = el("div", "etiquette", r); e.textContent = nom; e.style.background = coul(p); return { a, e }; });
+    P.couronne = el("div", "couronne", r); P.couronne.textContent = "👑";
+    P.collant = el("div", "collant-scene", r);
+    const frise = el("div", "frise", r);
+    P.ronds = Array.from({ length: Q }, (_, k) => { const b = el("button", "", frise); b.type = "button"; b.textContent = k + 1; b.style.background = coul(M.tete[k + 1]); b.setAttribute("aria-label", `Question ${k + 1}, ${M.joueurs[M.tete[k + 1]]} en tête`); if (M.tournants.some((x) => x.q === k + 1)) b.classList.add("cle"); b.onclick = () => { montrer(P, k + 1); P.t = P.debuts[k]; }; return b; });
+    P.debuts = []; let t = 0;
+    for (let q = 1; q <= Q; q++) { P.debuts.push(t); t += M.tournants.some((x) => x.q === q) ? FORT_T : PAS_T; }
+    P.fin = t + 3000;
+    montrer(P, (M.tournants.find((b) => b.decisif) ?? M.tournants[0] ?? { q: 1 }).q);
+  };
+  trone.peindre = (P) => {
+    const M = P.M, t = P.t;
+    let q = 1; for (let k = 0; k < Q; k++) if (t >= P.debuts[k]) q = k + 1;
+    const u = t - P.debuts[q - 1], b = M.tournants.find((x) => x.q === q), fort = !!b;
+    const D = fort ? FORT_T : PAS_T, bouge = fort ? 1700 : 700, depart = fort ? 900 : 250;
+    const Qd = M.questions[q - 1];
+    const cle = `${q}`;
+    if (P.banniere.dataset.q !== cle) {
+      P.banniere.dataset.q = cle;
+      P.banniere.innerHTML = `<div class="q"><b>Q${q}</b> · ${Qd.texte}</div><div class="rep">✓ ${Qd.bonne}</div><div class="pourquoi" style="color:${b ? coul(b.heros) : "var(--sourd)"}">${b ? `${b.titre} · ${b.raison.phrase}` : M.table[q - 1] ? M.table[q - 1] : ""}</div>`;
+    }
+    const pm = doux(prog(u, depart, bouge));
+    M.joueurs.forEach((_, p) => {
+      const A = placeDe(M, M.R[p][q - 1]), B = placeDe(M, M.R[p][q]);
+      let x = lerp(A.x, B.x, pm), y = lerp(A.y, B.y, pm), rot = 0;
+      const saut = Math.abs(M.R[p][q] - M.R[p][q - 1]) > 0 || (A.x !== B.x);
+      const haut = b && p === b.heros && M.R[p][q] === 0 ? 260 : saut ? 60 : 0;
+      y -= Math.sin(Math.PI * pm) * haut;
+      // L'ancienne tête est éjectée du trône : elle bascule en partant.
+      if (b && b.victime === p && pm > 0 && pm < 1) rot = -40 * Math.sin(Math.PI * pm);
+      const assise = M.R[p][q] === 0 && pm >= 1, s = M.R[p][pm < 0.5 ? q - 1 : q] === 0 ? 1.15 : M.n >= 7 ? 0.82 : 0.95;
+      placer(P.figs[p].a, x, y, `scale(${s}) rotate(${rot.toFixed(1)}deg)`);
+      P.figs[p].a.style.zIndex = M.R[p][q] === 0 ? "35" : "30";
+      placer(P.figs[p].e, x, y + 78 * s, "", "translate(-50%, 0)");
+      P.figs[p].e.style.fontSize = M.n >= 7 ? "1cqw" : "";
+      void assise;
+    });
+    // La couronne : sur la tête de qui mène ; quand la tête change, elle vole de l'une à l'autre.
+    const a = M.tete[q - 1], z = M.tete[q];
+    const tete = (p, k) => { const r = P.figs[p].a.getBoundingClientRect(), base = P.racine.getBoundingClientRect(); return { x: ((r.left + r.width / 2 - base.left) / base.width) * L, y: ((r.top - base.top) / base.width) * L }; };
+    const ta = tete(a), tz = tete(z);
+    const pc = a === z ? 1 : doux(prog(u, depart + bouge * 0.3, bouge * 0.8));
+    placer(P.couronne, lerp(ta.x, tz.x, pc), lerp(ta.y, tz.y, pc) - 10 - Math.sin(Math.PI * pc) * 160, `rotate(${(Math.sin(Math.PI * pc) * 30).toFixed(1)}deg)`);
+    // L'autocollant du tournant.
+    if (b) {
+      P.collant.style.background = `var(--${COLLANTS[b.raison.collant].famille})`;
+      P.collant.innerHTML = `${b.raison.collant}<small>${COLLANTS[b.raison.collant].sous}</small>`;
+      const v = prog(u, depart + bouge, 260);
+      placer(P.collant, TRONE.x + 260, TRONE.y - 300, `rotate(-6deg) scale(${v > 0 ? lerp(1.8, 1, sortie(v)).toFixed(3) : 0})`);
+      P.collant.style.opacity = v > 0 && u < D - 150 ? "1" : "0";
+    } else P.collant.style.opacity = "0";
+    P.ronds.forEach((r, k) => { r.style.opacity = k + 1 <= q ? "1" : "0.25"; r.style.transform = k + 1 === q ? "scale(1.18)" : ""; });
+  };
+
+  // C — LES CARTES
+  const cartes = proposition("C", "cartes", "Les Cartes de la partie",
+    "Les dix questions posées comme un jeu de cartes, retournées une à une. Chaque carte montre la question, les quatre réponses, et qui a choisi quoi (un point de couleur par personne), avec la situation de la table. Les cartes des tournants brillent d'or, portent leur ruban (« Léa prend la tête ») et sortent du rang à la fin.",
+    ["Le lien le plus direct avec les questions et les réponses : on voit qui a choisi quoi.", "On repère d'un coup d'œil la carte qui a tout fait basculer."],
+    ["À huit, les points de couleur sont petits : on lit les noms dans la fiche.", "Peu de mouvement : c'est un tableau à parcourir plus qu'une scène."]);
+  cartes.construire = (P) => {
+    const M = P.M, r = P.racine;
+    r.innerHTML = "";
+    P.cartes = M.questions.map((Qd, k) => {
+      const q = k + 1, b = M.tournants.find((x) => x.q === q), T = M.table[k];
+      const x = 60 + (k % 5) * 302 + 140, y = 70 + Math.floor(k / 5) * 410 + 180;
+      const c = el("div", "carte-q cliquable" + (b ? " cle" : ""), r);
+      placer(c, x, y);
+      const choix = [Qd.bonne, ...Qd.faux].map((txt, i) => {
+        const qui = M.coups[k].map((x, p) => [x, p]).filter(([x]) => x.tuile === i).map(([, p]) => p);
+        return `<div class="${i === 0 ? "bonne" : ""}">${qui.map((p) => `<i style="background:${coul(p)}" title="${M.joueurs[p]}"></i>`).join("")}<span>${i === 0 ? "✓ " : ""}${txt}</span></div>`;
+      }).join("");
+      c.innerHTML = `<div class="int"><div class="dos">?</div><div class="face"><div class="n">Q${q}</div><div class="txt">${Qd.texte}${T ? `<div class="mini-collant" style="background:var(--${COLLANTS[T].famille});margin-top:.4cqw;display:inline-block">${T}</div>` : ""}</div><div class="choix">${choix}</div></div></div>`;
+      c.onclick = () => montrer(P, q);
+      // Le ruban vit à côté de la carte, pas dedans : la 3D du retournement le faisait passer dessous.
+      let ruban = null;
+      if (b) { ruban = el("div", "ruban", r); ruban.style.background = coul(b.heros); ruban.textContent = b.titre; ruban.style.zIndex = "40"; }
+      return { c, int: c.querySelector(".int"), ruban, b, x, y };
+    });
+    P.fin = 10 * 320 + 800 + M.tournants.length * 600 + 3000;
+    montrer(P, (M.tournants.find((b) => b.decisif) ?? M.tournants[0] ?? { q: 1 }).q);
+  };
+  cartes.peindre = (P) => {
+    const t = P.t, apres = 10 * 320 + 800;
+    P.cartes.forEach((k, i) => {
+      const f = doux(prog(t, 300 + i * 320, 500));
+      k.int.style.transform = `rotateY(${(f * 180).toFixed(1)}deg)`;
+      let s = 1, dy = 0;
+      if (k.b) {
+        const j = P.M.tournants.indexOf(k.b), u = t - apres - j * 600;
+        if (u > 0) { s = lerp(1, 1.1, sortie(clamp(u / 400))) + 0.04 * Math.sin(Math.PI * clamp(u / 400)); dy = -18 * sortie(clamp(u / 400)); }
+        if (k.ruban) { k.ruban.style.opacity = u > 0 ? "1" : "0"; placer(k.ruban, k.x, k.y + dy - 205, `scale(${u > 0 ? lerp(1.6, 1, sortie(clamp(u / 300))).toFixed(3) : 0}) rotate(-3deg)`); }
+      }
+      placer(k.c, k.x, k.y + dy, `scale(${s.toFixed(3)})`);
+      k.c.style.zIndex = k.b && t > apres ? "25" : "20";
+    });
+  };
+
+  // D — LE CHEMIN
+  const chemin = proposition("D", "chemin", "Le Chemin de la partie",
+    "La partie comme un plateau de jeu de l'oie : dix cases, une par question. Toute la table avance en file indienne, et la figure en tête de la file mène. À chaque case, la file se réordonne. Au passage, la case prend la couleur de qui mène : à la fin, le chemin montre qui a régné, et combien de temps. Sur un tournant, la figure qui passe devant saute par-dessus les autres jusqu'à la tête de file, et un drapeau se plante sur la case, avec l'autocollant de sa raison.",
+    ["Le chemin coloré dit d'un coup qui a mené, et combien de temps.", "Les drapeaux plantés font des repères : « c'est là que ça a basculé »."],
+    ["La file indienne serre beaucoup à huit.", "Il faut un peu de place : le plateau prend tout l'écran."]);
+  const CASES = (() => {
+    const pts = [];
+    for (let k = 0; k < 5; k++) pts.push({ x: 230 + k * 285, y: 270 });
+    for (let k = 0; k < 5; k++) pts.push({ x: 1370 - k * 285, y: 650 });
+    return pts;
+  })();
+  const DEPART = { x: 60, y: 270 };
+  chemin.construire = (P) => {
+    const M = P.M, r = P.racine;
+    r.innerHTML = "";
+    const c = svg("svg", r, { class: "calque", viewBox: `0 0 ${L} ${H}`, "aria-hidden": "true" });
+    let d = `M${DEPART.x},270`;
+    for (let k = 0; k < 5; k++) d += ` L${CASES[k].x},270`;
+    d += ` C${CASES[4].x + 200},270 ${CASES[5].x + 200},650 ${CASES[5].x},650`;
+    for (let k = 5; k < 10; k++) d += ` L${CASES[k].x},650`;
+    svg("path", c, { d, fill: "none", stroke: "#ffeaf6", "stroke-opacity": ".2", "stroke-width": 26, "stroke-linecap": "round", "stroke-linejoin": "round" });
+    svg("path", c, { d, fill: "none", stroke: "#ffeaf6", "stroke-opacity": ".35", "stroke-width": 5, "stroke-dasharray": "2 16", "stroke-linecap": "round" });
+    P.cases = CASES.map((pt, k) => {
+      const e = el("div", "case-c", r); e.style.left = U(pt.x); e.style.top = U(pt.y);
+      e.innerHTML = `${k + 1}<small>${M.questions[k].bonne}</small>`; e.style.background = "#3d2560"; e.style.color = "#b795d8";
+      e.onclick = () => montrer(P, k + 1);
+      return e;
+    });
+    P.drapeaux = M.tournants.map((b) => {
+      const f = el("div", "drapeau", r); const pt = CASES[b.q - 1];
+      f.style.left = U(pt.x + 50); f.style.top = U(pt.y - 40);
+      f.innerHTML = `<div class="mat"></div><div class="toile" style="background:var(--${COLLANTS[b.raison.collant].famille})">${b.raison.collant} · ${M.joueurs[b.heros]}</div>`;
+      return { f, b };
+    });
+    P.figs = M.joueurs.map((nom, p) => { const a = el("div", "acteur", r); a.innerHTML = Moteur.svgDeFigure(figureDe(nom), { id: "ch" + p, cadrage: "serre", label: nom }); return a; });
+    P.couronne = el("div", "couronne", r); P.couronne.textContent = "👑"; P.couronne.style.fontSize = "2.6cqw";
+    P.debuts = []; let t = 400;
+    for (let q = 1; q <= Q; q++) { P.debuts.push(t); t += M.tournants.some((x) => x.q === q) ? 2600 : 1100; }
+    P.fin = t + 3000;
+    montrer(P, (M.tournants.find((b) => b.decisif) ?? M.tournants[0] ?? { q: 1 }).q);
+  };
+  // L'avancée sur le chemin : de 0 (départ) à 10 (dernière case), par segments.
+  const surLeChemin = (s) => {
+    if (s <= 0) return { x: lerp(DEPART.x, CASES[0].x, clamp(s + 1)), y: 270 };
+    if (s <= 4) { const k = Math.floor(s), f = s - k; const a = CASES[k], z = CASES[Math.min(4, k + 1)]; return { x: lerp(a.x, z.x, f), y: 270 }; }
+    if (s <= 5) { const f = s - 4; const a = CASES[4], z = CASES[5]; return { x: lerp(a.x, z.x, f) + Math.sin(Math.PI * f) * 180, y: lerp(270, 650, doux(f)) }; }
+    const k = Math.min(8, Math.floor(s)), f = s - k; const a = CASES[k], z = CASES[Math.min(9, k + 1)]; return { x: lerp(a.x, z.x, f), y: 650 };
+  };
+  chemin.peindre = (P) => {
+    const M = P.M, t = P.t;
+    let q = 0; for (let k = 0; k < Q; k++) if (t >= P.debuts[k]) q = k + 1;
+    const b = q ? M.tournants.find((x) => x.q === q) : null;
+    const u = q ? t - P.debuts[q - 1] : 0, marche = b ? 1500 : 800;
+    const pm = q ? doux(clamp(u / marche)) : 0;
+    const tete = q ? q - 1 + pm : 0; // la tête de file, en cases (case 1 = indice 0)
+    const ecart = M.n >= 7 ? 0.17 : 0.22;
+    M.joueurs.forEach((_, p) => {
+      const ra = q ? M.R[p][q - 1] : p, rz = q ? M.R[p][q] : p;
+      const rang = lerp(ra, rz, pm);
+      const s = tete - 0.12 - rang * ecart;
+      const pt = surLeChemin(Math.max(-1, s));
+      const saute = q && rz < ra ? Math.sin(Math.PI * pm) * (b && b.heros === p ? 140 : 50) : 0;
+      placer(P.figs[p], pt.x, pt.y - 40 - saute, `scale(${M.n >= 7 ? 0.62 : 0.72})`);
+      P.figs[p].style.zIndex = String(40 - Math.round(rz));
+    });
+    // La couronne sur la tête de file.
+    const lead = q ? M.tete[q] : 0;
+    const r0 = P.figs[lead].getBoundingClientRect(), base = P.racine.getBoundingClientRect();
+    placer(P.couronne, ((r0.left + r0.width / 2 - base.left) / base.width) * L, ((r0.top - base.top) / base.width) * L - 4);
+    // Les cases déjà passées prennent la couleur de qui menait à cette question.
+    P.cases.forEach((e, k) => {
+      const vue = q > k + 1 || (q === k + 1 && pm > 0.6);
+      e.style.background = vue ? coul(M.tete[k + 1]) : "#3d2560";
+      e.style.color = vue ? "var(--nuit)" : "#b795d8";
+    });
+    P.drapeaux.forEach(({ f, b: bb }) => { const v = q > bb.q || (q === bb.q && u > marche); const w = q === bb.q ? prog(u, marche, 400) : v ? 1 : 0; f.style.opacity = v || w > 0 ? "1" : "0"; f.style.transform = `scaleY(${sortie(w).toFixed(3)})`; });
+  };
+
+  // ---------- La partie commune, et la boucle ----------
+  function preparer() {
+    for (let k = 0; k < 40; k++) { if (partie(ETAT.n, ETAT.graine).tournants.length >= 2) break; ETAT.graine += 1; }
+    const M = partie(ETAT.n, ETAT.graine);
+    for (const P of PROPS) { P.M = M; P.t = 0; P.construire(P); P.peindre(P); }
+    document.querySelectorAll("#choix-n button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.n) === ETAT.n)));
+  }
+  const segN = document.getElementById("choix-n");
+  for (let n = 2; n <= 8; n++) { const b = el("button", "", segN); b.type = "button"; b.dataset.n = String(n); b.id = "n-" + n; b.textContent = String(n); b.setAttribute("aria-label", n + " joueurs"); b.onclick = () => { ETAT.n = n; preparer(); }; }
+  document.getElementById("autre").onclick = () => { ETAT.graine += 1; preparer(); };
+  const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let avant = performance.now();
+  function boucle(now) {
+    const dt = Math.min(64, now - avant); avant = now;
+    for (const P of PROPS) {
+      if (!P.visible || reduit) continue;
+      P.t += dt; if (P.t > P.fin) P.t = 0;
+      P.peindre(P);
+    }
+    requestAnimationFrame(boucle);
+  }
+  preparer();
+  if (reduit) for (const P of PROPS) { P.t = P.fin - 10; P.peindre(P); }
+  requestAnimationFrame(boucle);
+  window.__tournants = { PROPS, ETAT, preparer };
+})();
+</script>

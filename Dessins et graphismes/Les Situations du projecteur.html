@@ -1,0 +1,429 @@
+<title>Les Situations du projecteur</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Geist+Mono:wght@500&family=Modak&display=swap">
+<style>
+/* Mise en page : une revue de travail aux couleurs du jeu ; constats chiffrés d'abord,
+   puis la proposition (tableau 2→8), un banc d'essai qui fait tourner le vrai code,
+   et la mise en scène de chaque situation dans l'hémicycle. */
+:root {
+  color-scheme: dark;
+  --fond: #1a0e2e;
+  --fond-2: #140a24;
+  --carte: #291645;
+  --encre: #ffeaf6;
+  --sourd: #b795d8;
+  --trait: #3d2560;
+  --or: #ffc63d;
+  --vert: #2ecc7e;
+  --rouge: #ff5a63;
+  --magie: #a46bff;
+  --nuit: #2b0f52;
+  --affiche: "Modak", "Baloo 2", system-ui, sans-serif;
+  --texte: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+body { background: var(--fond); color: var(--encre); font-family: var(--texte); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; }
+.page { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+header { padding-top: 40px; display: grid; gap: 12px; }
+.sur-titre { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--sourd); font-weight: 600; }
+h1 { font-family: var(--affiche); font-weight: 400; font-size: clamp(44px, 8vw, 84px); line-height: .92; margin: 0;
+  -webkit-text-stroke: 3px var(--nuit); paint-order: stroke fill; color: var(--or); text-wrap: balance; }
+h2 { font-family: var(--affiche); font-weight: 400; font-size: clamp(30px, 4.6vw, 44px); line-height: 1; margin: 0; text-wrap: balance; }
+h3 { font-size: 15px; margin: 0; font-weight: 800; }
+p { margin: 0; }
+.chapeau { max-width: 66ch; font-size: 17px; }
+.texte { max-width: 68ch; color: var(--encre); }
+.sourd { color: var(--sourd); }
+code { font-family: var(--mono); font-size: .88em; background: var(--carte); padding: 1px 6px; border-radius: 6px; }
+section { display: grid; gap: 18px; }
+
+/* Ce qui est là */
+.acquis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 820px) { .acquis { grid-template-columns: 1fr; } }
+.acquis div { background: var(--fond-2); border: 2px solid var(--trait); border-radius: 16px; padding: 14px 16px; display: grid; gap: 4px; align-content: start; }
+.acquis b { font-size: 14px; }
+.acquis p { font-size: 14px; color: var(--sourd); }
+
+/* Constats */
+.constats { display: grid; gap: 12px; }
+.constat { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; background: var(--carte); border-radius: 16px; padding: 16px 18px; align-items: start; }
+@media (max-width: 600px) { .constat { grid-template-columns: 1fr; } }
+.gravite { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px; text-align: center; justify-self: start; }
+.gravite.bloque { background: var(--rouge); color: var(--nuit); }
+.gravite.gene { background: var(--or); color: var(--nuit); }
+.gravite.detail { background: var(--trait); color: var(--encre); }
+.constat div { display: grid; gap: 6px; min-width: 0; }
+.constat p { color: var(--sourd); }
+.constat p b { color: var(--encre); font-weight: 600; }
+
+/* Barres « contre tous » */
+.barres { display: grid; gap: 8px; max-width: 640px; }
+.barre { display: grid; grid-template-columns: 74px minmax(0, 1fr) 88px; gap: 10px; align-items: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+.piste { position: relative; height: 18px; background: var(--fond-2); border-radius: 999px; overflow: hidden; }
+.piste .reel { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--or) 35%, transparent); border-radius: 999px; }
+.piste .vu { position: absolute; inset: 0 auto 0 0; background: var(--or); border-radius: 999px; }
+.legende { display: flex; gap: 16px; font-size: 12px; color: var(--sourd); flex-wrap: wrap; }
+.legende i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
+
+/* Tableau des formes */
+.cadre-tab { overflow-x: auto; }
+table { border-collapse: separate; border-spacing: 3px; font-size: 13px; min-width: 640px; width: 100%; }
+th { font-weight: 600; color: var(--sourd); text-align: left; padding: 4px 8px; white-space: nowrap; }
+th.n { text-align: center; font-variant-numeric: tabular-nums; }
+td { text-align: center; border-radius: 6px; padding: 6px 4px; font-variant-numeric: tabular-nums; font-weight: 600; }
+td.vide { color: color-mix(in srgb, var(--sourd) 45%, transparent); font-weight: 400; }
+td.nom { text-align: left; white-space: nowrap; font-weight: 800; padding-left: 8px; }
+td.nom small { display: block; font-weight: 400; color: var(--sourd); font-size: 12px; }
+.bascule { display: inline-flex; border: 2px solid var(--trait); border-radius: 999px; overflow: hidden; background: var(--fond-2); }
+.bascule button { font: inherit; font-weight: 800; font-size: 13px; color: var(--sourd); background: none; border: 0; padding: 5px 12px; cursor: pointer; }
+.bascule button[aria-pressed="true"] { background: var(--or); color: var(--nuit); }
+button:focus-visible, select:focus-visible { outline: 3px solid var(--magie); outline-offset: 2px; }
+
+/* Banc d'essai */
+.banc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .banc { grid-template-columns: 1fr; } }
+.joueurs { display: grid; gap: 6px; }
+.ligne-j { display: grid; grid-template-columns: 70px minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: center; font-size: 14px; font-weight: 600; }
+.ligne-j.absent { opacity: .35; }
+select { font: inherit; font-size: 13px; color: var(--encre); background: var(--fond-2); border: 2px solid var(--trait); border-radius: 10px; padding: 4px 6px; min-width: 0; width: 100%; }
+.prereglages { display: flex; flex-wrap: wrap; gap: 6px; }
+.prereglages button { font: inherit; font-size: 12px; font-weight: 600; color: var(--encre); background: var(--carte); border: 1px solid var(--trait); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+.prereglages button:hover { border-color: var(--sourd); }
+.verdicts { display: grid; gap: 12px; }
+.verdict { border-radius: 16px; padding: 14px 16px; display: grid; gap: 8px; }
+.verdict.actuel { background: var(--fond-2); border: 2px solid var(--trait); }
+.verdict.propose { background: var(--carte); border: 2px solid var(--or); }
+.verdict h3 { font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--sourd); }
+.verdict .grand { font-family: var(--affiche); font-size: 30px; line-height: 1; }
+.puces { display: flex; flex-wrap: wrap; gap: 6px; }
+.puces span { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--encre); color: var(--nuit); }
+.puces span.attention { background: var(--rouge); color: var(--nuit); }
+.verdict p { font-size: 13px; color: var(--sourd); }
+.mini-arc svg { width: 100%; height: auto; display: block; }
+
+/* Les formes dans l'hémicycle */
+.formes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .formes { grid-template-columns: 1fr; } }
+.forme { background: var(--fond-2); border: 2px solid var(--trait); border-radius: 16px; padding: 14px 16px; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; align-items: start; }
+.forme svg { width: 100%; height: auto; display: block; }
+.forme div { display: grid; gap: 4px; min-width: 0; }
+.forme small { color: var(--sourd); font-size: 12px; }
+.forme p { font-size: 14px; }
+.forme .des { font-size: 12px; color: var(--sourd); font-variant-numeric: tabular-nums; }
+.accents { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 820px) { .accents { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.accent { background: var(--carte); border-radius: 14px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
+.etiquette { font-family: var(--affiche); font-size: 20px; line-height: 1.1; background: var(--encre); color: var(--nuit); border-radius: 8px; padding: 3px 10px; justify-self: start; box-shadow: 0 0 0 3px #fff; transform: rotate(-3deg); }
+.accent p { font-size: 13px; color: var(--sourd); }
+.accent s { color: var(--sourd); }
+.choix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .choix { grid-template-columns: 1fr; } }
+.choix div { background: var(--carte); border-radius: 16px; padding: 14px 16px; display: grid; gap: 4px; }
+.choix p { color: var(--sourd); font-size: 14px; }
+</style>
+
+<div class="page">
+  <header>
+    <div class="sur-titre">Tricky Quiz · projecteur du Multijoueur · relecture du 14 novembre 2026</div>
+    <h1>Les Situations du projecteur</h1>
+    <p class="chapeau">Ton travail avec ton IA locale classe chaque question selon ce que la table a fait : une seule bonne réponse contre toutes les autres, un troupeau, un gros pari raté… Je l'ai fait tourner sur 28 000 questions tirées au hasard, de 2 à 8 joueurs. Voici ce qui marche, ce qui lui échappe, et une proposition pour la suite.</p>
+  </header>
+
+  <section aria-labelledby="t-la">
+    <h2 id="t-la">Ce qui est là</h2>
+    <div class="acquis">
+      <div><b>Cinq situations par question</b><p><code>determineSequence</code> : surprise, chute, inversion, troupeau, classique. C'est le bon niveau : une question, ses réponses, rien d'aléatoire.</p></div>
+      <div><b>La mise avant la réponse</b><p>Pour les situations fortes, l'emoji de mise reste caché jusqu'à ce que toutes les figures soient posées. C'est une vraie idée de suspense.</p></div>
+      <div><b>Cinq autocollants de plus</b><p>« Roi du hasard », « Gros parieur humilié », « Troupeau blindé », « Éclair douteux », « Inversion totale ». À côté, une « humeur » de partie bascule le projecteur en hémicycle.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-trouve">
+    <h2 id="t-trouve">Ce que j'ai trouvé</h2>
+    <div class="constats">
+      <div class="constat"><span class="gravite bloque">Bloquant</span><div><h3>À deux, 62 % des questions deviennent un « troupeau » d'une seule personne</h3>
+        <p>Le seuil du troupeau est « au moins la moitié des réponses ». À deux, une seule réponse fausse suffit. <code>histoireDe</code> demande pourtant au moins deux personnes pour son autocollant « Le troupeau ». <b>Les deux fonctions jugent donc la même tuile avec deux règles différentes.</b></p></div></div>
+      <div class="constat"><span class="gravite bloque">Bloquant</span><div><h3>« Envers et contre tous » passe presque toujours à la trappe</h3>
+        <p>Le troupeau et la chute sont testés avant la surprise. Dès que les mauvaises réponses se regroupent, ou qu'une d'elles était misée « les yeux fermés », la surprise ne sort plus. <b>À 7 et 8 joueurs, elle ne sort presque jamais.</b> L'autocollant de la vedette reste juste, mais la mise en scène se trompe d'histoire.</p>
+        <div class="barres" id="barres"></div>
+        <div class="legende"><span><i style="background:color-mix(in srgb, var(--or) 35%, transparent)"></i>Une seule bonne réponse, au moins deux fausses</span><span><i style="background:var(--or)"></i>Classé « surprise » par le code</span></div></div></div>
+      <div class="constat"><span class="gravite bloque">Bloquant</span><div><h3>L'humeur fait passer toute la table en hémicycle dès la deuxième question</h3>
+        <p><code>determineMood</code> met les réponses de tous les joueurs bout à bout dans une seule série. Cinq bonnes réponses d'affilée de cinq personnes différentes deviennent un « excité ». <b>Sur une partie de 10 questions, la bascule arrive dans 98 à 100 % des parties dès 5 joueurs, en général à la deuxième question.</b> « Tendu » et « Neutre » ne peuvent jamais arriver : le jeu ne fournit aucun fait « erreur lourde », et les faits sont espacés de 10 s pile, sous le seuil de 30 s. Et la forme du projecteur change en cours de partie, ce qu'il s'interdit (<code>formatDuProjecteur</code>).</p></div></div>
+      <div class="constat"><span class="gravite gene">Gênant</span><div><h3>Carton plein et hécatombe restent « classiques »</h3>
+        <p>Ce sont deux des moments les plus forts d'une table, et le seul fait qui les distingue est l'autocollant sur l'énoncé. La mise en scène ne change pas.</p></div></div>
+      <div class="constat"><span class="gravite gene">Gênant</span><div><h3>Les autocollants se marchent dessus</h3>
+        <p>Il n'y a que deux places de vedette. « Roi du hasard » passe avant « Éclair », donc <b>« Inversion totale » ne sort jamais</b> : son propre test est rouge. « Troupeau blindé » remplace « Hécatombe » sur l'énoncé, et double « Le troupeau » déjà collé sur la tuile.</p></div></div>
+      <div class="constat"><span class="gravite gene">Gênant</span><div><h3>Trois noms ne sont pas épicènes</h3>
+        <p>« Roi du hasard », « Gros parieur humilié », « Certain de lui ». Le test <code>lib/a11y/inclusive.test.ts</code> passe quand même : il ne lit pas ces textes-là. C'est un trou dans le filet, à boucher en même temps.</p></div></div>
+      <div class="constat"><span class="gravite detail">Détail</span><div><h3>La frise calcule un temps que personne ne lit</h3>
+        <p><code>bonneReponseReveal</code> n'est utilisé nulle part. Les quatre situations fortes ont le même délai de 1,2 s : pour l'instant, la seule différence avec le classique est l'emoji de mise caché un peu plus longtemps.</p></div></div>
+      <div class="constat"><span class="gravite detail">État</span><div><h3>7 tests rouges sur 65, rien n'est commité</h3>
+        <p>Quatre anciens tests décrivent les formes d'avant (colonnes, urnes, foule) que le changement remplace. Les trois autres sont les nouveaux tests d'autocollants ci-dessus. L'ébauche de scène en hémicycle place la moitié de ses sièges sous l'écran.</p></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-prop">
+    <h2 id="t-prop">La proposition : séparer la table et les personnes</h2>
+    <p class="texte">Ton code mêle deux questions différentes. <b>Comment la table a-t-elle voté ?</b> C'est une question de comptes, et la réponse change avec le nombre de joueurs. <b>Qui a fait quelque chose de remarquable ?</b> Ça, c'est une affaire de mise et de vitesse. Je propose deux couches :</p>
+    <ul class="texte" style="margin:0;padding-left:20px;display:grid;gap:6px">
+      <li><b>La forme de la table</b> : une seule par question, tirée des comptes seulement. Elle choisit la mise en scène de l'hémicycle.</li>
+      <li><b>Les accents</b> : les autocollants des personnes, deux au plus. Ton idée de montrer la mise avant la réponse y trouve sa place.</li>
+    </ul>
+    <p class="texte">La table ci-dessous montre, pour chaque taille de table, à quelle fréquence chaque forme arrive. Une case vide veut dire que la forme est impossible à cette taille : <b>c'est là que se lit le «&nbsp;de 2 à 8&nbsp;»</b>. Par exemple, le duel n'existe qu'à deux réponses, et le troupeau seulement à partir de cinq.</p>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="sourd" style="font-size:13px;font-weight:600">Afficher</span>
+      <div class="bascule" role="group" aria-label="Quel classement afficher">
+        <button type="button" id="b-propose" aria-pressed="true">La proposition</button>
+        <button type="button" id="b-actuel" aria-pressed="false">Ton code aujourd'hui</button>
+      </div></div>
+    <div class="cadre-tab"><table id="tab"></table></div>
+    <p class="sourd" style="font-size:13px">4 000 questions par taille de table. Un peu plus d'une réponse sur deux est juste en moyenne, la difficulté varie d'une question à l'autre, et 5 % des joueurs ne répondent pas. Les mauvaises réponses se regroupent une fois sur deux sur la même tuile.</p>
+  </section>
+
+  <section aria-labelledby="t-banc">
+    <h2 id="t-banc">Le banc d'essai</h2>
+    <p class="texte">Choisis la taille de la table et les réponses. La colonne de gauche fait tourner <b>ton code tel qu'il est dans le dossier</b> (<code>determineSequence</code> et <code>histoireDe</code>, compilés tels quels). Celle de droite fait tourner la proposition.</p>
+    <div class="prereglages" id="pre"></div>
+    <div class="banc">
+      <div style="display:grid;gap:12px">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="sourd" style="font-size:13px;font-weight:600">Joueurs</span><div class="bascule" id="taille" role="group" aria-label="Nombre de joueurs"></div></div>
+        <div class="joueurs" id="joueurs"></div>
+        <div class="mini-arc" id="arc" aria-hidden="true"></div>
+      </div>
+      <div class="verdicts">
+        <div class="verdict actuel"><h3>Ton code aujourd'hui</h3><div class="grand" id="a-seq"></div><div class="puces" id="a-ved"></div><p id="a-note"></p></div>
+        <div class="verdict propose"><h3>La proposition</h3><div class="grand" id="p-forme"></div><p id="p-desc"></p><div class="puces" id="p-acc"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-formes">
+    <h2 id="t-formes">Chaque forme dans l'hémicycle</h2>
+    <p class="texte">Pour chaque forme, une mise en scène qui ne serait possible nulle part ailleurs que dans un arc. Les sièges sont colorés comme au verdict : vert pour une bonne réponse, rouge pour une mauvaise, gris pour le silence.</p>
+    <div class="formes" id="formes"></div>
+    <h3 style="margin-top:8px">Les accents, deux au plus par question</h3>
+    <div class="accents">
+      <div class="accent"><span class="etiquette">Le monde à l'envers</span><p>Des gros paris à côté, des petits paris justes, et pas plus de justes que de gros paris ratés. Ici, les mises se montrent <b>avant</b> la bonne tuile : c'est ton idée d'« inversion ».</p></div>
+      <div class="accent"><span class="etiquette">Dans le mur</span><p>Misé « les yeux fermés », et à côté. Remplace <s>Gros parieur humilié</s> et absorbe <s>Pari perdu</s>.</p></div>
+      <div class="accent"><span class="etiquette">Coup de poker</span><p>Juste, en ayant misé « au hasard ». Remplace <s>Roi du hasard</s>.</p></div>
+      <div class="accent"><span class="etiquette">En feu</span><p>Trois bonnes réponses d'affilée, <b>pour une même personne</b>. C'est ton idée de série, prise joueur par joueur, à la place de l'humeur de toute la table.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-choix">
+    <h2 id="t-choix">À trancher</h2>
+    <div class="choix">
+      <div><b>L'ordre des formes</b><p>Quand une table est à la fois « contre tous » et « troupeau », je donne la forme au héros, et le troupeau reste comme autocollant de tuile. C'est la décision qui fait le plus de différence, et c'est à toi de la prendre.</p></div>
+      <div><b>L'humeur de partie</b><p>La retirer, ou la garder pour la musique et la lumière seulement, sans jamais changer la forme du projecteur.</p></div>
+      <div><b>« Les voix dispersées »</b><p>C'est le cas le plus fréquent à 7 et 8 joueurs. Mérite-t-il une mise en scène à lui, ou le classique suffit-il ?</p></div>
+      <div><b>Les seuils</b><p>Faut-il 2 personnes pour un troupeau dès 4 joueurs, ou 3 ? Faut-il au moins 3 réponses pour un « contre tous » ?</p></div>
+    </div>
+  </section>
+</div>
+
+<script>var Actuel=(()=>{var A=Object.defineProperty;var $=Object.getOwnPropertyDescriptor;var F=Object.getOwnPropertyNames;var k=Object.prototype.hasOwnProperty;var q=(e,t)=>{for(var f in t)A(e,f,{get:t[f],enumerable:!0})},H=(e,t,f,i)=>{if(t&&typeof t=="object"||typeof t=="function")for(let s of F(t))!k.call(e,s)&&s!==f&&A(e,s,{get:()=>t[s],enumerable:!(i=$(t,s))||i.enumerable});return e};var V=e=>H(A({},"__esModule",{value:!0}),e);var K={};q(K,{determineMood:()=>w,determineSequence:()=>L,histoireDe:()=>I});var Q=[{id:"ff5fa8",nom:"Rose"},{id:"ff5a63",nom:"Rouge"},{id:"ff8f6b",nom:"Corail"},{id:"ff9a3d",nom:"Orange"},{id:"ffc63d",nom:"Or"},{id:"9be15d",nom:"Pomme"},{id:"2ee6c8",nom:"Menthe"},{id:"1fb8de",nom:"Cyan"},{id:"6d8bff",nom:"Bleu"},{id:"a46bff",nom:"Violet"},{id:"f7a1ff",nom:"Orchid\xE9e"},{id:"e8dcff",nom:"Lavande"},{id:"fff1d6",nom:"Cr\xE8me"},{id:"3b4466",nom:"Nuit"}],G=[{id:"rond",nom:"Rond"},{id:"oeuf",nom:"\u0152uf"},{id:"goutte",nom:"Goutte"},{id:"pave",nom:"Pav\xE9"},{id:"fantome",nom:"Fant\xF4me"},{id:"nuage",nom:"Nuage"},{id:"etoile",nom:"\xC9toile"},{id:"bonbon",nom:"Bonbon"}];var ne=Q.flatMap(e=>G.map(t=>`${e.id}.${t.id}`));var O=[{id:"legendaire",nom:"shiny",chance:.03,marque:"\u2605"},{id:"holo",nom:"or",chance:.1,marque:"\u25C6\u25C6"},{id:"foil",nom:"argent",chance:.17,marque:"\u25C6"},{id:"commune",nom:"bronze",chance:.7,marque:""}],re=new Set(O.map(e=>e.id));function v(e){let t=2166136261;for(let f=0;f<e.length;f++)t^=e.charCodeAt(f),t=Math.imul(t,16777619);return t^=t>>>16,t=Math.imul(t,2246822507),t^=t>>>13,t=Math.imul(t,3266489909),t^=t>>>16,(t>>>0)/4294967296}function P(e){let t=v(e),f=0;for(let i of O)if(f+=i.chance,t<f)return i.id;return"commune"}var J=[{id:"bip",nom:"Bip",role:"rapide, et ne doute de rien"},{id:"boulon",nom:"Boulon",role:"suit le troupeau"},{id:"pixel",nom:"Pixel",role:"talonne Bip"},{id:"watt",nom:"Watt",role:"parie toujours \xE0 fond"},{id:"octet",nom:"Octet",role:"suit le troupeau aussi"},{id:"circuit",nom:"Circuit",role:"lent, mais trouve souvent"},{id:"rouille",nom:"Rouille",role:"oublie parfois de r\xE9pondre"}];var X=7*J.length;var T={classique:8,royale:50};var $e=Object.keys(T);var Fe=T.classique;var M=["certain","high"];function D(e,t,f,i=""){return{titre:t,sous:f,rarete:P(`multi:${e}:${t}:${i}`)}}function I(e,t,f=[]){let i=t.filter(n=>e.reponses[n]),s=i.length,a=i.filter(n=>e.reponses[n].correct),u=i.filter(n=>!e.reponses[n].correct),c=null;a.length===0?c=D(e.questionId,"H\xE9catombe","Personne ne l'a eue"):s>=2&&a.length===s&&(c=D(e.questionId,"Carton plein","Tout le monde a bon"));let g=null,d=new Map;for(let n of u){let r=e.reponses[n].choice;r&&d.set(r,(d.get(r)??0)+1)}let[m,p]=[...d].sort((n,r)=>r[1]-n[1])[0]??[null,0];m&&p>=2&&p>=Math.ceil(s/2)&&(g={choice:m,sticker:D(e.questionId,"Le troupeau",`${p} au m\xEAme endroit, \xE0 tort`)});let l=[],o=(n,r,x)=>{l.length>=2||f.includes(n)||l.some(b=>b.username===n)||l.push({username:n,sticker:D(e.questionId,r,x,n)})};a.length===1&&s>=3&&o(a[0],"Envers et contre tous","La seule bonne r\xE9ponse");let h=a.filter(n=>e.reponses[n].confidence==="low");if(h.length>0){let n=h.sort((r,x)=>e.reponses[r].ms-e.reponses[x].ms)[0];n&&o(n,"Roi du hasard","Bon, mais sans conviction")}let E=u.filter(n=>e.reponses[n].confidence==="certain");if(E.length>0){let n=E.sort((r,x)=>e.reponses[r].ms-e.reponses[x].ms)[0];n&&o(n,"Gros parieur humili\xE9","Certain de lui, et \xE0 c\xF4t\xE9")}let _=new Map;for(let n of i){let r=e.reponses[n];!r.correct&&(r.confidence==="high"||r.confidence==="certain")&&r.choice&&_.set(r.choice,(_.get(r.choice)??0)+1)}let[B,C]=[..._].sort((n,r)=>r[1]-n[1])[0]??[null,0];B&&C>=Math.ceil(s/2)&&(c=D(e.questionId,"Troupeau blind\xE9",`${C} ont pari\xE9 gros, et \xE0 c\xF4t\xE9`)),e.vitesse&&e.reponses[e.vitesse].confidence==="low"?o(e.vitesse,"\xC9clair douteux","Vite, mais sans y croire"):e.vitesse&&o(e.vitesse,"\xC9clair","La plus vive des bonnes r\xE9ponses");let S=u.filter(n=>M.includes(e.reponses[n].confidence)),y=a.filter(n=>e.reponses[n].confidence==="low");if(S.length>0&&y.length>0&&a.length<=S.length){let n=S.sort((x,b)=>{let N=M.indexOf(e.reponses[x].confidence),U=M.indexOf(e.reponses[b].confidence);return N-U})[0],r=y.sort((x,b)=>e.reponses[x].ms-e.reponses[b].ms)[0];n&&r&&(o(n,"Inversion totale","Les confiants se plantent, les douteux ont raison"),o(r,"Inversion totale","Les confiants se plantent, les douteux ont raison"))}let R=u.filter(n=>M.includes(e.reponses[n].confidence)).sort((n,r)=>{let x=M.indexOf(e.reponses[n].confidence),b=M.indexOf(e.reponses[r].confidence);return x-b||e.reponses[n].ms-e.reponses[r].ms});if(R[0]&&!E.includes(R[0])&&o(R[0],"Pari perdu","Tout mis\xE9, et rat\xE9"),l.length===0&&a.length>0){let n=x=>e.points[x]??0,r=a.filter(x=>!f.includes(x)).sort((x,b)=>n(b)-n(x)||e.reponses[x].ms-e.reponses[b].ms)[0];r&&o(r,"Joli coup","Le meilleur score de la question")}return{vedettes:l,surEnonce:c,troupeau:g}}function L(e,t,f=[]){let i=t.filter(o=>e.reponses[o]),s=i.length,a=i.filter(o=>e.reponses[o].correct),u=i.filter(o=>!e.reponses[o].correct),c=u.filter(o=>e.reponses[o].confidence&&M.includes(e.reponses[o].confidence)),g=a.filter(o=>e.reponses[o].confidence==="low");if(c.length>0&&g.length>0&&a.length<=c.length)return"inversion";let d=new Map;for(let o of u){let h=e.reponses[o].choice;h&&d.set(h,(d.get(h)??0)+1)}let[m,p]=[...d].sort((o,h)=>h[1]-o[1])[0]??[null,0];return m&&p>=Math.ceil(s/2)?"troupeau":u.filter(o=>e.reponses[o].confidence==="certain").length>0?"chute":a.length===1&&u.length>=2?"surprise":"classique"}function w(e){let{facts:t}=e;if(t.length===0)return{mood:"happy",sequence:"classique"};let f=0,i=0,s=!1,a=!1,u=0,c=0,g=0,d=0;for(let l=1;l<t.length;l++)if(t[l].timestamp-t[l-1].timestamp>3e4){a=!0;break}for(let l of t)l.type==="correct"?(f++,u=0,g++,f>i&&(i=f)):l.type==="incorrect"?(f=0,u++,d++,u>c&&(c=u)):l.type==="high_stakes_error"&&(s=!0,f=0,u++,d++,u>c&&(c=u));let m;i>=5?m="excited":s?m="angry":c>=3?m="sad":a?m="bored":m="happy";let p="classique";return i>=3&&g<=3?p="surprise":s?p="chute":c>=2&&d>g?p="troupeau":i>=2&&c>=2&&(p="inversion"),{mood:m,sequence:p}}return V(K);})();
+</script>
+<script>// Proposition : une FORME de table par question (exclusive, selon les comptes et la taille de la table),
+// et des ACCENTS personnels (autocollants), séparés.
+const GROS = ["high", "certain"], DOUTE = ["low", "unsure"];
+function formeDe(reponses, n) {
+  const rep = Object.values(reponses).filter(Boolean);
+  const m = rep.length;
+  const justes = rep.filter((r) => r.correct).length;
+  const faux = m - justes;
+  if (m === 0) return "silence";
+  if (m === 1) return justes ? "solo-juste" : "solo-faux";
+  if (justes === 0) return "hecatombe";
+  if (justes === m) return "carton";
+  if (m === 2) return "duel";
+  if (justes === 1) return "contre-tous";
+  if (faux === 1) return "mouton-noir";
+  const parTuile = {};
+  for (const r of rep) if (!r.correct && r.choice) parTuile[r.choice] = (parTuile[r.choice] || 0) + 1;
+  const troupeau = Math.max(0, ...Object.values(parTuile));
+  if (troupeau >= 2 && troupeau > justes) return "troupeau";
+  if (troupeau >= 2 && troupeau === justes) return "coupee";
+  return "partage";
+}
+function accentsDe(reponses) {
+  const rep = Object.entries(reponses).filter(([, r]) => r);
+  const a = [];
+  const confiantsFaux = rep.filter(([, r]) => !r.correct && GROS.includes(r.confidence));
+  const douteuxJustes = rep.filter(([, r]) => r.correct && DOUTE.includes(r.confidence));
+  if (confiantsFaux.length && douteuxJustes.length && confiantsFaux.length >= rep.filter(([, r]) => r.correct).length) a.push("envers");
+  if (rep.some(([, r]) => !r.correct && r.confidence === "certain")) a.push("chute");
+  if (rep.some(([, r]) => r.correct && r.confidence === "low")) a.push("poker");
+  return a;
+}
+if (typeof module !== "undefined") module.exports = { formeDe, accentsDe };
+</script>
+<script>window.SIMU = {"actuel":{"2":{"troupeau":2467,"classique":1433,"inversion":100},"3":{"classique":1976,"troupeau":1220,"chute":417,"inversion":160,"surprise":227},"4":{"inversion":134,"classique":1735,"troupeau":1569,"surprise":113,"chute":449},"5":{"troupeau":1016,"chute":831,"classique":1919,"inversion":178,"surprise":56},"6":{"classique":1802,"chute":838,"troupeau":1082,"inversion":212,"surprise":66},"7":{"classique":1770,"chute":1279,"inversion":283,"troupeau":668},"8":{"classique":1796,"troupeau":630,"chute":1295,"surprise":1,"inversion":278}},"propose":{"2":{"duel":1595,"carton":1208,"hecatombe":783,"silence":12,"solo":402},"3":{"contre-tous":1047,"duel":271,"hecatombe":514,"mouton-noir":1197,"carton":941,"solo":30},"4":{"coupee":427,"mouton-noir":1081,"carton":641,"hecatombe":406,"contre-tous":952,"partage":456,"duel":30,"solo":7},"5":{"coupee":521,"partage":1001,"mouton-noir":893,"hecatombe":169,"contre-tous":660,"troupeau":282,"carton":474},"6":{"partage":1097,"contre-tous":611,"coupee":561,"carton":325,"hecatombe":135,"troupeau":500,"mouton-noir":771},"7":{"mouton-noir":806,"troupeau":513,"partage":1489,"carton":232,"coupee":604,"contre-tous":267,"hecatombe":89},"8":{"troupeau":595,"coupee":351,"partage":2101,"contre-tous":160,"carton":162,"mouton-noir":542,"hecatombe":89}},"contreTous":{"2":{"reel":0,"vu":0},"3":{"reel":1047,"vu":230},"4":{"reel":952,"vu":110},"5":{"reel":660,"vu":57},"6":{"reel":611,"vu":67},"7":{"reel":267,"vu":0},"8":{"reel":160,"vu":1}}};
+</script>
+<script>
+(() => {
+  "use strict";
+  const SIMU = window.SIMU;
+  const el = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
+
+  // ---------- Les formes ----------
+  const FORMES = {
+    "silence": { nom: "Silence radio", des: "Personne n'a répondu.", scene: "Tous les sièges dorment, et le perchoir répète la question pour lui seul. Pas de trappes : la bonne tuile s'allume seule.", min: 2, ex: [] },
+    "solo": { nom: "Une seule voix", des: "Une seule personne a répondu.", scene: "Le faisceau reste sur son siège pendant toute la scène, et les autres sièges sont éteints.", min: 2, ex: ["v"] },
+    "hecatombe": { nom: "Hécatombe", des: "Tout le monde à côté.", scene: "Les trappes tombent ensemble, et l'arc entier s'affaisse d'un bloc, de gauche à droite. Puis la bonne tuile s'allume dans une salle vide.", min: 2, ex: ["r", "r", "r", "r", "r", "r"] },
+    "carton": { nom: "Carton plein", des: "Tout le monde a bon.", scene: "La ola : chaque siège se lève à son tour, d'un bout de l'arc à l'autre.", min: 2, ex: ["v", "v", "v", "v", "v", "v"] },
+    "duel": { nom: "Le duel", des: "Deux réponses, une juste, une fausse.", scene: "Le face-à-face d'aujourd'hui : les deux fils tendus l'un contre l'autre, le banc presque droit.", min: 2, ex: ["v", "r"] },
+    "contre-tous": { nom: "Envers et contre tous", des: "Une seule bonne réponse, au moins deux fausses.", scene: "Le face-à-face oppose sa tuile à celle du plus gros groupe, et le faisceau reste sur son siège. Toutes les autres figures se tournent vers elle.", min: 3, ex: ["r", "r", "v", "r", "r", "r"] },
+    "mouton-noir": { nom: "Seul·e à côté", des: "Tout le monde a bon, sauf une personne.", scene: "Une seule trappe compte : elle tombe en dernier, seule, sous les regards de tout l'arc.", min: 3, ex: ["v", "v", "v", "v", "r", "v"] },
+    "coupee": { nom: "La table coupée en deux", des: "Autant de monde sur la bonne tuile que sur la mauvaise la plus suivie.", scene: "Le vote par division : avant le face-à-face, les sièges se regroupent à gauche et à droite de l'arc selon leur tuile.", min: 4, ex: ["v", "v", "v", "r", "r", "r"] },
+    "troupeau": { nom: "Le troupeau", des: "Une mauvaise tuile rassemble plus de monde que la bonne.", scene: "Les fils du troupeau se tressent en une seule corde, et la trappe la casse d'un coup.", min: 5, ex: ["r", "r", "v", "r", "v", "r"] },
+    "partage": { nom: "Les voix dispersées", des: "Tout le reste : les réponses s'éparpillent sur plusieurs tuiles.", scene: "La mise en scène classique, le Vote de l'hémicycle.", min: 4, ex: ["v", "r", "v", "r", "v", "r"] },
+  };
+  const ORDRE = ["silence", "solo", "hecatombe", "carton", "duel", "contre-tous", "mouton-noir", "coupee", "troupeau", "partage"];
+  const SEQ = { surprise: "Surprise", chute: "Chute", inversion: "Inversion", troupeau: "Troupeau", classique: "Classique" };
+  const ACC = { envers: "Le monde à l'envers", chute: "Dans le mur", poker: "Coup de poker" };
+  const formeProposee = (rep, n) => { const f = formeDe(rep, n); return f.startsWith("solo") ? "solo" : f; };
+
+  // ---------- Barres ----------
+  const barres = document.getElementById("barres");
+  const maxR = Math.max(...Object.values(SIMU.contreTous).map((x) => x.reel));
+  for (let n = 3; n <= 8; n++) {
+    const { reel, vu } = SIMU.contreTous[n];
+    const b = el("div", "barre", barres);
+    b.innerHTML = `<span>${n} joueurs</span><span class="piste"><span class="reel" style="width:${(100 * reel) / maxR}%"></span><span class="vu" style="width:${(100 * vu) / maxR}%"></span></span><span>${vu} sur ${reel}</span>`;
+  }
+
+  // ---------- Tableau ----------
+  const tab = document.getElementById("tab");
+  function tableau(mode) {
+    const lignes = mode === "propose" ? ORDRE : ["surprise", "chute", "inversion", "troupeau", "classique"];
+    const data = mode === "propose" ? SIMU.propose : SIMU.actuel;
+    let h = `<thead><tr><th>${mode === "propose" ? "Forme" : "Séquence"}</th>` + [2, 3, 4, 5, 6, 7, 8].map((n) => `<th class="n">${n}</th>`).join("") + `</tr></thead><tbody>`;
+    for (const l of lignes) {
+      const nom = mode === "propose" ? `${FORMES[l].nom}<small>${FORMES[l].des}</small>` : SEQ[l];
+      h += `<tr><td class="nom">${nom}</td>`;
+      for (let n = 2; n <= 8; n++) {
+        const v = data[n][l] || 0;
+        const pc = (100 * v) / 4000;
+        if (!v) { h += `<td class="vide">·</td>`; continue; }
+        const a = Math.min(0.85, 0.08 + pc / 55);
+        const fonce = a > 0.5;
+        h += `<td style="background:color-mix(in srgb, var(--or) ${Math.round(a * 100)}%, var(--fond-2));color:${fonce ? "var(--nuit)" : "var(--encre)"}">${pc < 1 ? "<1" : Math.round(pc)} %</td>`;
+      }
+      h += `</tr>`;
+    }
+    tab.innerHTML = h + `</tbody>`;
+    document.getElementById("b-propose").setAttribute("aria-pressed", String(mode === "propose"));
+    document.getElementById("b-actuel").setAttribute("aria-pressed", String(mode === "actuel"));
+  }
+  document.getElementById("b-propose").onclick = () => tableau("propose");
+  document.getElementById("b-actuel").onclick = () => tableau("actuel");
+  tableau("propose");
+
+  // ---------- Arc ----------
+  function arcSvg(couleurs, n, largeur = 1600) {
+    const ouv = ((70 + ((n - 2) * 110) / 6) * Math.PI) / 180;
+    const dl = 680 - ((n - 2) * 120) / 6, R = dl / Math.sin(ouv / 2), cy = 178 + R;
+    let s = `<svg viewBox="0 0 1600 900"><rect width="1600" height="900" rx="60" fill="#140a24"/>`;
+    s += `<rect x="500" y="640" width="600" height="110" rx="30" fill="#291645"/>`;
+    couleurs.forEach((c, i) => {
+      const phi = -ouv / 2 + (ouv * (i + 0.5)) / n;
+      const x = 800 + R * Math.sin(phi), y = cy - R * Math.cos(phi) - 20;
+      const f = c === "v" ? "#2ecc7e" : c === "r" ? "#ff5a63" : "#5b4a78";
+      s += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="62" fill="${f}" stroke="#1a0e2e" stroke-width="10"/>`;
+    });
+    return s + `</svg>`;
+  }
+
+  // ---------- Formes ----------
+  const formes = document.getElementById("formes");
+  for (const k of ORDRE) {
+    const F = FORMES[k];
+    const ex = F.ex.length ? F.ex : ["g", "g", "g", "g", "g", "g"];
+    const tailles = [2, 3, 4, 5, 6, 7, 8].filter((n) => (SIMU.propose[n][k] || 0) > 0);
+    const d = el("div", "forme", formes);
+    d.innerHTML = arcSvg(ex, ex.length) + `<div><b>${F.nom}</b><small>${F.des}</small><p>${F.scene}</p><span class="des">${tailles.length ? "Vue de " + tailles[0] + " à " + tailles[tailles.length - 1] + " joueurs dans la simulation" : ""}</span></div>`;
+  }
+
+  // ---------- Banc d'essai ----------
+  const NOMS = ["Tony", "Pierre", "Léa", "Sami", "Inès", "Malo", "Jade", "Noé"];
+  const TUILES = [["C", "Canberra ✓"], ["S", "Sydney"], ["M", "Melbourne"], ["P", "Perth"], ["", "Silence"]];
+  const MISES = [["low", "🎲 Au hasard"], ["unsure", "😕 Pas trop"], ["medium", "😐 Moyen"], ["high", "😎 J'y crois"], ["certain", "🎯 Les yeux fermés"]];
+  const etat = { n: 4, rep: [] };
+  const defaut = () => NOMS.map((_, i) => ({ c: ["C", "S", "C", "S", "M", "C", "S", ""][i], m: ["high", "certain", "medium", "high", "low", "certain", "unsure", "medium"][i] }));
+  etat.rep = defaut();
+  const PRE = {
+    "Seul·e contre tous, à 4": { n: 4, r: [["C", "low"], ["S", "high"], ["S", "medium"], ["M", "certain"]] },
+    "Duel, 1 contre 1": { n: 2, r: [["C", "high"], ["S", "certain"]] },
+    "Contre tous, à 8": { n: 8, r: [["C", "unsure"], ["S", "high"], ["S", "medium"], ["S", "certain"], ["M", "high"], ["S", "medium"], ["P", "low"], ["", "medium"]] },
+    "Tout le monde a bon, à 6": { n: 6, r: [["C", "high"], ["C", "certain"], ["C", "medium"], ["C", "low"], ["C", "high"], ["C", "unsure"]] },
+    "Le monde à l'envers, à 5": { n: 5, r: [["S", "certain"], ["S", "high"], ["C", "low"], ["M", "high"], ["C", "unsure"]] },
+    "Table coupée, à 6": { n: 6, r: [["C", "high"], ["S", "high"], ["C", "medium"], ["S", "certain"], ["C", "low"], ["S", "medium"]] },
+  };
+  const pre = document.getElementById("pre");
+  for (const [nom, p] of Object.entries(PRE)) {
+    const b = el("button", "", pre); b.type = "button"; b.textContent = nom;
+    b.onclick = () => { etat.n = p.n; p.r.forEach(([c, m], i) => (etat.rep[i] = { c, m })); dessiner(); };
+  }
+  const taille = document.getElementById("taille");
+  for (let n = 2; n <= 8; n++) {
+    const b = el("button", "", taille); b.type = "button"; b.textContent = String(n); b.dataset.n = String(n); b.setAttribute("aria-label", n + " joueurs");
+    b.onclick = () => { etat.n = n; dessiner(); };
+  }
+  const joueurs = document.getElementById("joueurs");
+  NOMS.forEach((nom, i) => {
+    const l = el("div", "ligne-j", joueurs);
+    l.innerHTML = `<span>${nom}</span><select id="t-${i}" aria-label="Réponse de ${nom}">${TUILES.map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select><select id="m-${i}" aria-label="Mise de ${nom}">${MISES.map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select>`;
+    l.querySelector(`#t-${i}`).onchange = (e) => { etat.rep[i].c = e.target.value; dessiner(); };
+    l.querySelector(`#m-${i}`).onchange = (e) => { etat.rep[i].m = e.target.value; dessiner(); };
+  });
+
+  function dessiner() {
+    const n = etat.n;
+    taille.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.n) === n)));
+    const noms = NOMS.slice(0, n);
+    const reponses = {};
+    noms.forEach((u, i) => {
+      const r = etat.rep[i];
+      joueurs.children[i].classList.toggle("absent", i >= n);
+      joueurs.children[i].querySelector("select").value = r.c;
+      joueurs.children[i].querySelectorAll("select")[1].value = r.m;
+      joueurs.children[i].querySelectorAll("select")[1].disabled = !r.c;
+      if (r.c) reponses[u] = { correct: r.c === "C", choice: r.c, ms: 1000 + i * 700, confidence: r.m };
+    });
+    for (let i = n; i < NOMS.length; i++) joueurs.children[i].classList.add("absent");
+    const justes = noms.filter((u) => reponses[u] && reponses[u].correct).sort((a, b) => reponses[a].ms - reponses[b].ms);
+    const q = { questionId: "banc", answer: "C", choices: ["C", "S", "M", "P"], reponses, points: Object.fromEntries(noms.map((u) => [u, reponses[u] && reponses[u].correct ? 10 : 0])), cumul: {}, vitesse: justes[0] || null };
+    // Ton code
+    const seq = Actuel.determineSequence(q, noms, []);
+    const h = Actuel.histoireDe(q, noms, []);
+    document.getElementById("a-seq").textContent = SEQ[seq] || seq;
+    const ved = h.vedettes.map((v) => `<span>${v.username} · ${v.sticker.titre}</span>`);
+    if (h.surEnonce) ved.push(`<span>Énoncé · ${h.surEnonce.titre}</span>`);
+    if (h.troupeau) ved.push(`<span>Tuile ${h.troupeau.choice} · ${h.troupeau.sticker.titre}</span>`);
+    document.getElementById("a-ved").innerHTML = ved.join("");
+    const forme = formeProposee(reponses, n);
+    const notes = [];
+    if (seq === "troupeau" && !h.troupeau) notes.push("« Troupeau » sans autocollant de troupeau : les deux fonctions ne sont pas d'accord.");
+    if (forme === "contre-tous" && seq !== "surprise") notes.push("Une seule bonne réponse, mais la séquence n'est pas « surprise ».");
+    if ((forme === "carton" || forme === "hecatombe") && seq === "classique") notes.push(`${FORMES[forme].nom}, joué comme une question ordinaire.`);
+    document.getElementById("a-note").textContent = notes.join(" ");
+    // Proposition
+    document.getElementById("p-forme").textContent = FORMES[forme].nom;
+    document.getElementById("p-desc").textContent = FORMES[forme].scene;
+    // Deux accents au plus, dans cet ordre : le monde à l'envers, dans le mur, coup de poker, éclair.
+    const qui = (f) => noms.filter((u) => reponses[u] && f(reponses[u])).sort((a, b) => reponses[a].ms - reponses[b].ms)[0];
+    const acc = accentsDe(reponses).map((a) => {
+      if (a === "envers") return `${ACC.envers}`;
+      if (a === "chute") return `${qui((r) => !r.correct && r.confidence === "certain")} · ${ACC.chute}`;
+      return `${qui((r) => r.correct && r.confidence === "low")} · ${ACC.poker}`;
+    });
+    if (q.vitesse) acc.push(`${q.vitesse} · Éclair`);
+    document.getElementById("p-acc").innerHTML = acc.slice(0, 2).map((t) => `<span>${t}</span>`).join("");
+    document.getElementById("arc").innerHTML = arcSvg(noms.map((u) => (!reponses[u] ? "g" : reponses[u].correct ? "v" : "r")), n);
+  }
+  dessiner();
+})();
+</script>

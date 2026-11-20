@@ -1,0 +1,497 @@
+<title>Les Assemblées</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Modak&display=swap">
+<style>
+/* Mise en page : un catalogue de sept salles, aux couleurs du jeu. Chaque salle est
+   une scène 16:9 dessinée par la même machinerie (sièges, tuiles, question, décor
+   au pointillé), réglée par un seul curseur commun : le nombre de joueurs. */
+:root {
+  color-scheme: dark;
+  --fond: #1a0e2e;
+  --fond-2: #140a24;
+  --carte: #291645;
+  --encre: #ffeaf6;
+  --sourd: #b795d8;
+  --trait: #3d2560;
+  --or: #ffc63d;
+  --vert: #2ecc7e;
+  --rouge: #ff5a63;
+  --magie: #a46bff;
+  --nuit: #2b0f52;
+  --affiche: "Modak", "Baloo 2", system-ui, sans-serif;
+  --texte: "Geist", ui-sans-serif, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--fond); color: var(--encre); font-family: var(--texte); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; }
+.page { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px; }
+header { padding-top: 40px; display: grid; gap: 12px; }
+.sur-titre { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--sourd); font-weight: 600; }
+h1 { font-family: var(--affiche); font-weight: 400; font-size: clamp(48px, 9vw, 92px); line-height: .9; margin: 0;
+  -webkit-text-stroke: 3px var(--nuit); paint-order: stroke fill; color: var(--or); text-wrap: balance; }
+h2 { font-family: var(--affiche); font-weight: 400; font-size: clamp(32px, 5vw, 46px); line-height: 1; margin: 0; text-wrap: balance; }
+h3 { font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--sourd); margin: 0 0 6px; font-weight: 600; }
+p { margin: 0; }
+.chapeau { max-width: 66ch; font-size: 17px; }
+
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--fond); }
+.reglages { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--fond) 92%, transparent);
+  backdrop-filter: blur(6px); border-bottom: 1px solid var(--trait);
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 10px max(16px, env(safe-area-inset-left, 0px)); }
+.reglages .ligne { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
+.groupe { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.groupe > span { font-size: 12px; color: var(--sourd); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.seg { display: inline-flex; border: 2px solid var(--trait); border-radius: 999px; overflow: hidden; background: var(--fond-2); }
+.seg button { font: inherit; font-weight: 800; font-size: 14px; color: var(--sourd); background: none; border: 0; padding: 5px 11px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.seg button[aria-pressed="true"] { background: var(--or); color: var(--nuit); }
+button:focus-visible { outline: 3px solid var(--magie); outline-offset: 2px; }
+.sommaire { display: flex; flex-wrap: wrap; gap: 6px; }
+.sommaire a { color: var(--encre); text-decoration: none; font-size: 13px; font-weight: 600; border: 1px solid var(--trait); border-radius: 999px; padding: 3px 10px; }
+.sommaire a:hover { border-color: var(--sourd); }
+
+.salle { display: grid; gap: 16px; scroll-margin-top: 70px; }
+.salle-tete { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.lettre { font-family: var(--affiche); font-size: 36px; line-height: 1; color: var(--nuit); background: var(--or); border-radius: 12px; width: 48px; height: 48px; display: grid; place-items: center; flex: none; }
+.salle-tete div { min-width: 0; flex: 1; display: grid; gap: 4px; }
+.salle-tete p { color: var(--sourd); max-width: 74ch; }
+.cadre { overflow-x: auto; border-radius: 22px; }
+.scene { container-type: inline-size; position: relative; width: 100%; min-width: 640px; aspect-ratio: 16 / 9; overflow: hidden;
+  border-radius: 22px; border: 3px solid var(--trait);
+  background: radial-gradient(ellipse 70% 55% at 50% 60%, color-mix(in srgb, var(--magie) 16%, transparent), transparent 70%),
+              radial-gradient(ellipse 120% 80% at 50% 0%, #2a1650, var(--fond) 70%); }
+.scene > * { position: absolute; left: 0; top: 0; }
+.calque { width: 100%; height: 100%; pointer-events: none; }
+.vignettes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 760px) { .vignettes { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.vignette { background: var(--fond-2); border: 2px solid var(--trait); border-radius: 12px; padding: 4px 4px 6px; cursor: pointer; color: inherit; font: inherit; display: grid; gap: 2px; text-align: center; }
+.vignette svg { width: 100%; height: auto; display: block; }
+.vignette span { font-size: 12px; font-weight: 600; color: var(--sourd); }
+.vignette[aria-pressed="true"] { border-color: var(--or); }
+.vignette[aria-pressed="true"] span { color: var(--encre); }
+.avis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 820px) { .avis { grid-template-columns: 1fr; } }
+.avis div { background: var(--carte); border-radius: 14px; padding: 12px 14px; }
+.avis ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
+.avis p { font-size: 14px; }
+
+/* Les pièces de la scène — 1 u = 1/1600 de la largeur */
+.acteur { width: 6.25cqw; height: 6.25cqw; transform-origin: 50% 85%; transition: filter .3s; }
+.acteur .corps { width: 100%; height: 100%; animation: respire 3.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.acteur svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.acteur .figure-regard { transform: translate(var(--rx, 0px), var(--ry, 0px)); }
+.acteur .halo { position: absolute; inset: -40%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--or) 45%, transparent), transparent 62%); z-index: -1; }
+@keyframes respire { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-1.5%) scaleY(1.025); } }
+@media (prefers-reduced-motion: reduce) { .acteur .corps { animation: none; } }
+.plaque { transform: translate(-50%, -50%); white-space: nowrap; display: flex; align-items: center; gap: .4cqw;
+  background: var(--fond-2); border: .15cqw solid var(--trait); border-radius: 999px; padding: .2cqw .7cqw; font-size: 1.05cqw; font-weight: 800; }
+.plaque.moi { border-color: var(--or); }
+.plaque .choix { font-size: .85cqw; padding: .05cqw .5cqw; border-radius: 999px; background: var(--trait); color: var(--encre); }
+.plaque .choix.v { background: var(--vert); color: var(--nuit); }
+.plaque .choix.r { background: var(--rouge); color: var(--nuit); }
+.plaque.chevalet { border-radius: .3cqw; background: var(--encre); color: var(--nuit); border-color: #fff; }
+.tuile { transform: translate(-50%, -50%); background: var(--carte); border: .2cqw solid color-mix(in srgb, var(--encre) 16%, transparent);
+  border-radius: 1.2cqw; box-shadow: 0 .35cqw 0 rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 1.5cqw; transition: background .3s, opacity .3s; }
+.tuile.juste { background: var(--vert); color: var(--nuit); box-shadow: 0 0 0 .3cqw var(--encre), 0 0 3cqw color-mix(in srgb, var(--vert) 70%, transparent); }
+.tuile.eteinte { opacity: .32; }
+.question { transform: translate(-50%, -50%); background: var(--carte); border: .2cqw solid color-mix(in srgb, var(--encre) 16%, transparent);
+  border-radius: 1.4cqw; box-shadow: 0 .4cqw 0 rgba(0,0,0,.35); padding: .8cqw 1.4cqw; text-align: center; display: grid; gap: .2cqw; }
+.question small { font-size: .95cqw; letter-spacing: .1em; text-transform: uppercase; color: var(--sourd); font-weight: 600; }
+.question b { font-size: 1.85cqw; line-height: 1.15; font-weight: 800; }
+.question.ecran { background: #10081d; border-color: var(--magie); box-shadow: 0 0 2.4cqw color-mix(in srgb, var(--magie) 45%, transparent); }
+
+.comparatif { overflow-x: auto; }
+table { border-collapse: separate; border-spacing: 3px; font-size: 14px; min-width: 700px; width: 100%; }
+th { text-align: left; color: var(--sourd); font-weight: 600; padding: 6px 8px; font-size: 13px; }
+td { background: var(--fond-2); border-radius: 8px; padding: 8px 10px; }
+td.nom { background: none; font-weight: 800; white-space: nowrap; }
+td.tb { background: color-mix(in srgb, var(--vert) 32%, var(--fond-2)); }
+td.b { background: color-mix(in srgb, var(--vert) 14%, var(--fond-2)); }
+td.m { background: color-mix(in srgb, var(--or) 14%, var(--fond-2)); }
+.reco { background: var(--carte); border: 2px solid var(--or); border-radius: 18px; padding: 18px 20px; display: grid; gap: 8px; }
+.reco p { max-width: 74ch; }
+</style>
+
+<div class="page">
+  <header>
+    <div class="sur-titre">Tricky Quiz · projecteur du Multijoueur · propositions du 14 novembre 2026</div>
+    <h1>Les Assemblées</h1>
+    <p class="chapeau">Sept salles où réunir 2 à 8 joueurs autour d'une question. Toutes reprennent la même partie, avec les vraies figures du jeu. Change le nombre de joueurs en haut, ou passe au moment du verdict pour voir comment chaque salle dit qui a bon. Chacune peut accueillir la mécanique de l'Arène : les figures quittent leur place pour rejoindre leur tuile.</p>
+    <nav class="sommaire" id="sommaire" aria-label="Les salles"></nav>
+  </header>
+
+  <div class="reglages" role="region" aria-label="Réglages communs">
+    <div class="ligne">
+      <div class="groupe"><span id="lbl-n">Joueurs</span><div class="seg" id="choix-n" role="group" aria-labelledby="lbl-n"></div></div>
+      <div class="groupe"><span id="lbl-m">Moment</span><div class="seg" id="choix-m" role="group" aria-labelledby="lbl-m">
+        <button type="button" id="m-avant" data-m="avant">Avant</button>
+        <button type="button" id="m-verdict" data-m="verdict">Au verdict</button>
+      </div></div>
+    </div>
+  </div>
+
+  <div id="salles" style="display:grid;gap:64px"></div>
+
+  <section aria-labelledby="t-comp" style="display:grid;gap:16px">
+    <h2 id="t-comp">Côte à côte</h2>
+    <div class="comparatif"><table id="comp"></table></div>
+  </section>
+
+  <section class="reco" aria-labelledby="t-reco">
+    <h3 id="t-reco">Mon avis</h3>
+    <p><b>Le Cirque</b> est l'Arène dessinée. Tu as aimé la descente sur les tuiles, et ici elle a un lieu : une piste en creux, les trappes au fond, et tout le monde sur les gradins autour. À huit, c'est le plus spectaculaire.</p>
+    <p><b>Les Bancs opposés</b> sont les plus nouveaux pour un quiz : le duel et la table coupée en deux y sont évidents. On pourrait même faire changer de banc à chacun selon sa réponse. Je les garderais pour les Playoffs, où l'on joue l'un contre l'autre.</p>
+    <p><b>Le Plateau télé</b> est le plus sûr : tout le monde connaît ce langage. C'est aussi le moins surprenant.</p>
+  </section>
+</div>
+
+<script>var Moteur=(()=>{var w=Object.defineProperty;var V=Object.getOwnPropertyDescriptor;var T=Object.getOwnPropertyNames;var q=Object.prototype.hasOwnProperty;var G=(e,r)=>{for(var t in r)w(e,t,{get:r[t],enumerable:!0})},X=(e,r,t,i)=>{if(r&&typeof r=="object"||typeof r=="function")for(let n of T(r))!q.call(e,n)&&n!==t&&w(e,n,{get:()=>r[n],enumerable:!(i=V(r,n))||i.enumerable});return e};var N=e=>X(w({},"__esModule",{value:!0}),e);var ae={};G(ae,{figureTiree:()=>U,svgDeFigure:()=>I});var o="#2b0f52",$=e=>Math.round(e*100)/100,k=e=>{let r=parseInt(e.slice(1),16);return[r>>16,r>>8&255,r&255]},S=e=>"#"+e.map(r=>Math.max(0,Math.min(255,Math.round(r))).toString(16).padStart(2,"0")).join(""),p=(e,r)=>S(k(e).map(t=>t+(255-t)*r)),f=(e,r)=>S(k(e).map(t=>t*(1-r))),Y=(e,r)=>{let t=k(e),i=k(r);return Math.hypot(t[0]-i[0],t[1]-i[1],t[2]-i[2])},M=e=>{let[r,t,i]=k(e);return(.299*r+.587*t+.114*i)/255},d=(e,r,t)=>Y(e,r)<100?t:e,D=(e,r,t,i)=>{let n="";for(let c=0;c<10;c++){let l=-Math.PI/2+c*Math.PI/5,m=c%2?i:t;n+=(c?"L":"M")+$(e+Math.cos(l)*m)+","+$(r+Math.sin(l)*m)}return n+"Z"},v={rond:{prims:'<circle cx="0" cy="0" r="38"/>',visage:[-6,1],tete:[-31,1],cou:29,reflet:[-15,-20],bas:38},oeuf:{prims:'<path d="M0,-44C24,-44 36,-12 36,10C36,30 20,40 0,40C-20,40 -36,30 -36,10C-36,-12 -24,-44 0,-44Z"/>',visage:[-4,.95],tete:[-37,.86],cou:30,reflet:[-14,-24],bas:40},goutte:{prims:'<path d="M0,-50C8,-36 36,-16 36,10C36,30 20,40 0,40C-20,40 -36,30 -36,10C-36,-16 -8,-36 0,-50Z"/>',visage:[2,.95],tete:[-33,.72],cou:34,reflet:[-16,-6],bas:40},pave:{prims:'<path d="M-16,-36H16Q36,-36 36,-16V18Q36,38 16,38H-16Q-36,38 -36,18V-16Q-36,-36 -16,-36Z"/>',visage:[-6,1],tete:[-32,1],cou:28,reflet:[-19,-22],bas:38},fantome:{prims:'<path d="M-34,-6C-34,-28 -18,-40 0,-40C18,-40 34,-28 34,-6V36Q28.3,44 22.7,36Q17,28 11.3,36Q5.7,44 0,36Q-5.7,28 -11.3,36Q-17,44 -22.7,36Q-28.3,28 -34,36Z"/>',visage:[-8,.95],tete:[-34,.95],cou:23,reflet:[-17,-24],bas:42},nuage:{prims:'<circle cx="0" cy="-12" r="26"/><circle cx="-23" cy="4" r="18"/><circle cx="23" cy="4" r="18"/><rect x="-38" y="2" width="76" height="34" rx="17"/>',visage:[-2,.92],tete:[-33,.9],cou:30,reflet:[-12,-25],bas:36},etoile:{prims:`<path d="${D(0,0,44,26)}"/>`,arrondi:9,visage:[-1,.8],tete:[-31,.68],cou:24,reflet:[-11,-14],bas:41},bonbon:{prims:'<circle cx="0" cy="2" r="33"/>',papillotes:!0,rayures:!0,visage:[-3,.88],tete:[-26,.86],cou:27,reflet:[-13,-16],bas:35}},Q=e=>M(e)<.35?p(e,.35):f(e,.4),h=[-13,13],E={ronds:{d:()=>h.map(e=>`<ellipse cx="${e}" cy="0" rx="8.5" ry="10" fill="#fff" stroke="${o}" stroke-width="2.6"/><circle class="pupille" cx="${e+1}" cy="2" r="4.8" fill="${o}"/><circle cx="${e-.6}" cy="0.2" r="1.7" fill="#fff"/>`).join("")},points:{joues:!0,d:()=>[-11,11].map(e=>`<ellipse cx="${e}" cy="1" rx="3.6" ry="4.6" fill="${o}"/><circle cx="${e-1}" cy="-0.6" r="1.1" fill="#fff"/>`).join("")},tarte:{d:()=>[-12,12].map(e=>{let r=e+.6,t=2.6,i=4.8,n=7,c=-80*Math.PI/180,l=-38*Math.PI/180;return`<ellipse cx="${e}" cy="0" rx="7.4" ry="11" fill="#fff" stroke="${o}" stroke-width="2.6"/><ellipse cx="${r}" cy="${t}" rx="${i}" ry="${n}" fill="${o}"/><path d="M${r},${t}L${$(r+i*Math.cos(c))},${$(t+n*Math.sin(c))}A${i},${n} 0 0 1 ${$(r+i*Math.cos(l))},${$(t+n*Math.sin(l))}Z" fill="#fff"/>`}).join("")},manga:{d:e=>h.map((r,t)=>`<ellipse cx="${r}" cy="0" rx="9.5" ry="11.5" fill="#fff" stroke="${o}" stroke-width="1.6"/><ellipse cx="${r}" cy="1.6" rx="7" ry="8.8" fill="${Q(e)}"/><ellipse cx="${r}" cy="2.4" rx="3.6" ry="4.4" fill="${o}"/><circle cx="${r-2.8}" cy="-2.6" r="2.7" fill="#fff"/><circle cx="${r+2.8}" cy="5.6" r="1.2" fill="#fff"/><path d="M${r-10.4},0.5A10.4,12.4 0 0 1 ${r+10.4},0.5" fill="none" stroke="${o}" stroke-width="3.4" stroke-linecap="round"/><path d="M${r+(t?9.6:-9.6)},-4.5l${t?3.4:-3.4},-2.8" stroke="${o}" stroke-width="2.4" stroke-linecap="round"/>`).join("")},chat:{d:()=>h.map((e,r)=>`<g transform="rotate(${r?-10:10} ${e} 0)"><path d="M${e-10},0Q${e},-16 ${e+10},0Q${e},16 ${e-10},0Z" fill="#cdec5c" stroke="${o}" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="${e}" cy="0" rx="1.9" ry="6.4" fill="${o}"/><circle cx="${e-3}" cy="-2" r="1.2" fill="#fff"/></g>`).join("")},cyclope:{d:e=>`<circle cx="0" cy="0" r="14" fill="#fff" stroke="${o}" stroke-width="2.8"/><circle cx="0.8" cy="1.6" r="8.4" fill="${Q(e)}"/><circle cx="0.8" cy="1.6" r="4.4" fill="${o}"/><circle cx="-2.4" cy="-1.8" r="2.4" fill="#fff"/>`},paupieres:{d:e=>{let r=M(e)<.35?p(e,.2):f(e,.2);return h.map(t=>`<ellipse cx="${t}" cy="0" rx="8.5" ry="9.8" fill="#fff"/><circle cx="${t+.6}" cy="3.6" r="4.4" fill="${o}"/><path d="M${t-8.5},0.6A8.5,9.8 0 0 1 ${t+8.5},0.6Z" fill="${r}"/><ellipse cx="${t}" cy="0" rx="8.5" ry="9.8" fill="none" stroke="${o}" stroke-width="2.6"/><path d="M${t-8.5},0.6H${t+8.5}" stroke="${o}" stroke-width="2.6" stroke-linecap="round"/>`).join("")}},etoiles:{d:()=>h.map(e=>`<ellipse cx="${e}" cy="0" rx="8.5" ry="10" fill="#fff" stroke="${o}" stroke-width="2.6"/><path d="${D(e+.5,1.4,6,2.6)}" fill="#ffc63d" stroke="${o}" stroke-width="1.3" stroke-linejoin="round"/>`).join("")}},L="#ff7a9c",a=(e,r=3)=>`<path d="${e}" fill="none" stroke="${o}" stroke-width="${r}" stroke-linecap="round" stroke-linejoin="round"/>`,O={sourire:()=>a("M-9,18Q0,27 9,18"),rire:()=>`<path d="M-10,16Q0,32 10,16Z" fill="${o}" stroke="${o}" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="0" cy="21.6" rx="4" ry="2.3" fill="${L}"/>`,lapin:()=>`<rect x="-4.2" y="19" width="4.2" height="5.8" rx="1.2" fill="#fff" stroke="${o}" stroke-width="1.5"/><rect x="0" y="19" width="4.2" height="5.8" rx="1.2" fill="#fff" stroke="${o}" stroke-width="1.5"/>`+a("M-9,17Q0,24 9,17"),oh:()=>`<ellipse cx="0" cy="21" rx="4.6" ry="5.6" fill="${o}"/><ellipse cx="0" cy="23.4" rx="2.4" ry="1.5" fill="${L}"/>`,chat:()=>a("M-9,18Q-4.5,24 0,18Q4.5,24 9,18",2.8),langue:()=>`<path d="M1.5,20.5Q1,29 5.5,29Q10,29 9.5,20" fill="${L}" stroke="${o}" stroke-width="2"/>`+a("M-9,18Q0,24 10,18"),crocs:()=>`<path d="M-6.5,20.4L-4.6,26L-2.6,21.4Z" fill="#fff" stroke="${o}" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.5,20.4L4.6,26L2.6,21.4Z" fill="#fff" stroke="${o}" stroke-width="1.3" stroke-linejoin="round"/>`+a("M-11,18Q0,25 11,18"),moue:()=>a("M-9,21Q-4.5,17 0,21Q4.5,25 9,21")},z={aucune:null,couronne:e=>{let r=d("#ffc63d",e,"#dfe6f2"),t=(i,n)=>`<circle cx="${i}" cy="${n}" r="3.4" fill="${r}" stroke="${o}" stroke-width="2"/>`;return`<path d="M-22,3L-25,-24L-12,-11L0,-29L12,-11L25,-24L22,3Z" fill="${r}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/>${t(-25,-25)}${t(0,-30)}${t(25,-25)}<circle cx="0" cy="-6" r="3.8" fill="#ff5fa8" stroke="${o}" stroke-width="1.8"/><circle cx="-12" cy="-3" r="2.4" fill="#1fb8de" stroke="${o}" stroke-width="1.4"/><circle cx="12" cy="-3" r="2.4" fill="#2ee6c8" stroke="${o}" stroke-width="1.4"/>`},haut:()=>`<ellipse cx="0" cy="0" rx="31" ry="6.5" fill="#3a2a5c" stroke="${o}" stroke-width="3"/><path d="M-19,0L-17,-40Q0,-43 17,-40L19,0Q0,3 -19,0Z" fill="#3a2a5c" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M-18.6,-9L18.6,-9L18.9,-2Q0,1 -18.9,-2Z" fill="#ff5a63"/><path d="M-11,-35L-10.4,-15" stroke="#fff" stroke-opacity=".25" stroke-width="3.2" stroke-linecap="round"/>`,casquette:e=>{let r=d("#1fb8de",e,"#ff5fa8"),t=f(r,.28);return`<path d="M-27,3C-27,-29 27,-29 27,3Z" fill="${r}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M0,-20V1M-14,-15Q-9,-6 -9,1M14,-15Q9,-6 9,1" fill="none" stroke="${t}" stroke-width="1.8"/><path d="M8,-1Q34,-6 43,3Q30,9 8,4Z" fill="${t}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><circle cx="0" cy="-21.5" r="3.2" fill="${r}" stroke="${o}" stroke-width="2"/>`},bonnet:e=>{let r=d("#ff9a3d",e,"#a46bff");return`<path d="M-28,1C-28,-34 28,-34 28,1Z" fill="${r}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M-13,-2L-11,-21M0,-2V-24M13,-2L11,-21" stroke="${f(r,.2)}" stroke-width="2.2" stroke-linecap="round"/><rect x="-30" y="-7" width="60" height="11" rx="5.5" fill="${p(r,.35)}" stroke="${o}" stroke-width="3"/><circle cx="0" cy="-28" r="7.5" fill="#fff1d6" stroke="${o}" stroke-width="2.6"/>`},beret:e=>{let r=d("#ff5a63",e,"#6d8bff");return`<g transform="rotate(-10)"><ellipse cx="3" cy="-6" rx="30" ry="10.5" fill="${r}" stroke="${o}" stroke-width="3"/><path d="M-22,-1Q3,6 28,-1" fill="none" stroke="${f(r,.25)}" stroke-width="2"/><path d="M3,-16q1,-6 5,-7" fill="none" stroke="${o}" stroke-width="3" stroke-linecap="round"/></g>`},cornes:()=>[-1,1].map(e=>`<path d="M${e*19},-9Q${e*41},-10 ${e*41},-37Q${e*31},-19 ${e*15},-19Z" fill="#fff3d6" stroke="${o}" stroke-width="3" stroke-linejoin="round"/>`).join("")+`<path d="M-27,3C-27,-30 27,-30 27,3Z" fill="#a9b2c6" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M0,-21V-4" stroke="${o}" stroke-width="2"/><rect x="-28" y="-5" width="56" height="9" rx="3" fill="#8790a6" stroke="${o}" stroke-width="2.4"/>`+[-18,-6,6,18].map(e=>`<circle cx="${e}" cy="-0.5" r="1.7" fill="#e7ecf5"/>`).join(""),helice:e=>`<path d="M-27,2C-27,-30 27,-30 27,2Z" fill="${d("#ff5a63",e,"#6d8bff")}"/><path d="M-10,2C-10,-29 10,-29 10,2Z" fill="#ffc63d"/><path d="M-27,2C-27,-30 27,-30 27,2Z" fill="none" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M0,-22V-31" stroke="${o}" stroke-width="3" stroke-linecap="round"/><g class="figure-pales"><ellipse cx="-11" cy="-32" rx="11" ry="3.4" fill="#1fb8de" stroke="${o}" stroke-width="2"/><ellipse cx="11" cy="-32" rx="11" ry="3.4" fill="#9be15d" stroke="${o}" stroke-width="2"/></g><circle cx="0" cy="-32" r="3" fill="#ffc63d" stroke="${o}" stroke-width="2"/>`},Z=`fill="#fff" fill-opacity=".14" stroke="${o}" stroke-width="3"`,R={aucun:{},lunettes:{visage:(e,r)=>r.length===1?`<circle cx="0" cy="0" r="18" ${Z}/><path d="M-11,-9L-6,-13" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>`+a("M-18,-3L-30,-7M18,-3L30,-7",2.8):r.map(t=>`<circle cx="${t}" cy="0" r="11" ${Z}/><path d="M${t-6},-5L${t-2.5},-8" stroke="#fff" stroke-opacity=".7" stroke-width="1.8" stroke-linecap="round"/>`).join("")+a("M-2.6,-1.6Q0,-4.2 2.6,-1.6M-24,-2L-31,-5M24,-2L31,-5",2.8)},soleil:{visage:(e,r)=>r.length===1?`<path d="M-23,-9H23Q23,11 0,12Q-23,11 -23,-9Z" fill="#1d1233" stroke="${o}" stroke-width="2.8" stroke-linejoin="round"/><path d="M-14,-4H-5" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>`+a("M-23,-7L-31,-10M23,-7L31,-10",2.8):r.map(t=>`<path d="M${t-11},-7H${t+11}Q${t+11},9 ${t},9.5Q${t-11},9 ${t-11},-7Z" fill="#1d1233" stroke="${o}" stroke-width="2.6" stroke-linejoin="round"/><path d="M${t-6},-3H${t-1.5}" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>`).join("")+a("M-25,-7.5H25M-24,-6L-31,-9M24,-6L31,-9")},monocle:{visage:(e,r)=>{let t=r.length===1,i=t?0:13,n=t?17.5:11;return`<circle cx="${i}" cy="0" r="${n}" fill="#fff" fill-opacity=".16" stroke="${o}" stroke-width="4.6"/><circle cx="${i}" cy="0" r="${n}" fill="none" stroke="#ffc63d" stroke-width="2.2"/><path d="M${$(i+n*.7)},${$(n*.7)}Q${i+n+6},${n+10} ${i+n-2},${n+22}" fill="none" stroke="#ffc63d" stroke-width="1.5" stroke-dasharray="2.2 1.6"/>`}},moustache:{visage:()=>[-1,1].map(e=>`<path d="M0,15.5C${e*4},10 ${e*12},10.5 ${e*16},7.5C${e*17},14.5 ${e*9},19.5 0,17.2Z" fill="#3a2410" stroke="${o}" stroke-width="1.2" stroke-linejoin="round"/>`).join("")},noeud:{corps:(e,r)=>{let t=d("#ff5fa8",e,"#1fb8de");return`<g transform="translate(0 ${r.cou}) scale(${r.visage[1]})"><path d="M0,0L-14,-8.5Q-16.5,0 -14,8.5ZM0,0L14,-8.5Q16.5,0 14,8.5Z" fill="${t}" stroke="${o}" stroke-width="2.4" stroke-linejoin="round"/><rect x="-3.8" y="-4.4" width="7.6" height="8.8" rx="2.6" fill="${f(t,.2)}" stroke="${o}" stroke-width="2"/></g>`}},echarpe:{bande:(e,r,t)=>{let i=d("#ff5a63",e,"#1fb8de"),n=r.cou;return`<g clip-path="url(#${t}k)"><rect x="-60" y="${n-7}" width="120" height="12" fill="${i}"/><rect x="-60" y="${n-2.6}" width="120" height="2.6" fill="${p(i,.55)}"/><path d="M-60,${n-7}H60M-60,${n+5}H60" stroke="${o}" stroke-width="2.6"/></g>`},corps:(e,r)=>{let t=d("#ff5a63",e,"#1fb8de"),i=r.cou;return`<path d="M7,${i+1}L17,${i+1}L19.5,${i+15}L9.5,${i+15}Z" fill="${t}" stroke="${o}" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.5,${i+15}v3M14.5,${i+15}v3M17.5,${i+15}v3" stroke="${t}" stroke-width="1.8" stroke-linecap="round"/>`}},rousseur:{visage:e=>{let r=M(e)<.35?p(e,.5):f(e,.4),t=[[19,8,1.5],[23,10.5,1.3],[17.5,12,1.2],[21.5,14,1.1]];return[-1,1].map(i=>t.map(([n,c,l])=>`<circle cx="${i*n}" cy="${c}" r="${l}" fill="${r}"/>`).join("")).join("")}}},W=e=>[-1,1].map(r=>`<path d="M${r*26},2L${r*52},-17Q${r*45},2 ${r*52},21Z" fill="${p(e,.45)}" stroke="${o}" stroke-width="3.5" stroke-linejoin="round"/><path d="M${r*30},2L${r*46},-9M${r*30},2L${r*46},13" stroke="${o}" stroke-width="1.6" stroke-opacity=".45" stroke-linecap="round"/>`).join(""),_=(e,r)=>`<g clip-path="url(#${r}k)" stroke="${M(e)>.78?f(e,.14):"#ffffff"}" stroke-opacity=".3" stroke-width="7"><path d="M-44,-20L-14,40M-22,-34L14,40M2,-40L38,36M24,-40L50,20"/></g>`,J=e=>{let r=d("#ff5fa8",e,f(e,.25));return[-1,1].map(t=>`<ellipse cx="${t*21}" cy="10" rx="5.4" ry="3.1" fill="${r}" fill-opacity=".55"/>`).join("")},K=`<path class="figure-felure" d="M-7,-15L-2,-10L-6,-6L0,-1" fill="none" stroke="${o}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;function ee(e,r){if(e!=="lunettes"&&e!=="soleil"&&e!=="monocle")return"";let t=e==="monocle"?r.length===1?0:13:r[r.length-1];return`<path class="figure-felure" d="M${t-6},-6L${t-1},-1L${t-4},3L${t+3},8" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`}var re={entier:"-64 -78 128 128",serre:"-52 -60 104 104"},te=e=>e.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");function I(e,r){let t=v[e.forme]??v.rond,i=`#${e.couleur}`,n=r.id.replace(/[^A-Za-z0-9_-]/g,""),c=t.arrondi??0,[l,m]=t.visage,[C,j]=t.tete,F=E[e.yeux]??E.ronds,y=e.yeux==="cyclope"?[0]:h,u=R[e.accessoire]??R.aucun,x=z[e.coiffe]??null,B=r.cadrage==="visage"?`-36 ${l-27} 72 72`:re[r.cadrage??"entier"],P=r.label?`role="img" aria-label="${te(r.label)}"`:'aria-hidden="true"',s=`<svg viewBox="${B}" class="figure-svg${r.vivant?" figure-svg--vivante":""}" ${P} focusable="false">`;return s+=`<defs><radialGradient id="${n}g" gradientUnits="userSpaceOnUse" cx="${t.reflet[0]+4}" cy="${t.reflet[1]+6}" r="74"><stop offset="0" stop-color="${p(i,.55)}"/><stop offset=".45" stop-color="${i}"/><stop offset="1" stop-color="${f(i,.3)}"/></radialGradient><clipPath id="${n}k">${t.prims}</clipPath></defs>`,r.ombre&&(s+=`<ellipse class="figure-sol" cx="0" cy="${t.bas+5}" rx="30" ry="4.5" fill="${o}" fill-opacity=".35"/>`),s+='<g class="figure-bouge">',t.papillotes&&(s+=W(i)),s+=`<g fill="${o}" stroke="${o}" stroke-width="${c+7}" stroke-linejoin="round">${t.prims}</g>`,s+=`<g fill="url(#${n}g)"${c?` stroke="url(#${n}g)" stroke-width="${c}" stroke-linejoin="round"`:""}>${t.prims}</g>`,t.rayures&&(s+=_(i,n)),s+=`<ellipse cx="${t.reflet[0]}" cy="${t.reflet[1]}" rx="9" ry="5.2" transform="rotate(-32 ${t.reflet[0]} ${t.reflet[1]})" fill="#fff" fill-opacity=".5"/>`,u.bande&&(s+=u.bande(i,t,n)),s+=`<g transform="translate(0 ${l}) scale(${m})">`,F.joues&&(s+=J(i)),s+=`<g class="figure-regard"><g class="figure-yeux">${F.d(i)}</g></g>`,s+=`<g class="figure-ko">${y.map(b=>`<path class="figure-ko-croix" d="M${b-6},-6L${b+6},6M${b+6},-6L${b-6},6" stroke="${o}" stroke-width="4" stroke-linecap="round"/>`).join("")}</g>`,s+=O[e.bouche]?.()??O.sourire(),u.visage&&(s+=r.abimee&&e.accessoire!=="rousseur"?`<g class="figure-abimee-accessoire" transform="translate(2.5 4) rotate(13)">${u.visage(i,y)}${ee(e.accessoire,y)}</g>`:u.visage(i,y)),s+="</g>",u.corps&&(s+=r.abimee?`<g class="figure-abimee-accessoire" transform="rotate(28 0 ${t.cou})">${u.corps(i,t)}</g>`:u.corps(i,t)),x&&(s+=r.abimee?`<g class="figure-abimee-coiffe" transform="translate(-8 ${C+6}) scale(${j}) rotate(-24)">${x(i)}${K}</g>`:`<g transform="translate(0 ${C}) scale(${j})">${x(i)}</g>`),s+"</g></svg>"}var A=[{id:"ff5fa8",nom:"Rose"},{id:"ff5a63",nom:"Rouge"},{id:"ff8f6b",nom:"Corail"},{id:"ff9a3d",nom:"Orange"},{id:"ffc63d",nom:"Or"},{id:"9be15d",nom:"Pomme"},{id:"2ee6c8",nom:"Menthe"},{id:"1fb8de",nom:"Cyan"},{id:"6d8bff",nom:"Bleu"},{id:"a46bff",nom:"Violet"},{id:"f7a1ff",nom:"Orchid\xE9e"},{id:"e8dcff",nom:"Lavande"},{id:"fff1d6",nom:"Cr\xE8me"},{id:"3b4466",nom:"Nuit"}],H=[{id:"rond",nom:"Rond"},{id:"oeuf",nom:"\u0152uf"},{id:"goutte",nom:"Goutte"},{id:"pave",nom:"Pav\xE9"},{id:"fantome",nom:"Fant\xF4me"},{id:"nuage",nom:"Nuage"},{id:"etoile",nom:"\xC9toile"},{id:"bonbon",nom:"Bonbon"}],oe=[{id:"ronds",nom:"Ronds"},{id:"points",nom:"Points"},{id:"tarte",nom:"Tarte"},{id:"manga",nom:"Manga"},{id:"chat",nom:"Chat"},{id:"cyclope",nom:"Cyclope"},{id:"paupieres",nom:"Paupi\xE8res"},{id:"etoiles",nom:"\xC9toiles"}],ie=[{id:"sourire",nom:"Sourire"},{id:"rire",nom:"Rire"},{id:"lapin",nom:"Lapin"},{id:"oh",nom:"Oh !"},{id:"chat",nom:"Chat"},{id:"langue",nom:"Langue"},{id:"crocs",nom:"Crocs"},{id:"moue",nom:"Moue"}],ne=[{id:"aucune",nom:"Aucune"},{id:"couronne",nom:"Couronne"},{id:"haut",nom:"Haut-de-forme"},{id:"casquette",nom:"Casquette"},{id:"bonnet",nom:"Bonnet"},{id:"beret",nom:"B\xE9ret"},{id:"cornes",nom:"Cornes"},{id:"helice",nom:"H\xE9lice"}],se=[{id:"aucun",nom:"Aucun"},{id:"lunettes",nom:"Lunettes"},{id:"soleil",nom:"Solaires"},{id:"monocle",nom:"Monocle"},{id:"moustache",nom:"Moustache"},{id:"noeud",nom:"N\u0153ud"},{id:"echarpe",nom:"\xC9charpe"},{id:"rousseur",nom:"Rousseur"}];function ce(e){let r=2166136261;for(let t=0;t<e.length;t++)r^=e.charCodeAt(t),r=Math.imul(r,16777619);return r>>>0}function le(e){let r=e|0;return()=>{r=r+1831565813|0;let t=Math.imul(r^r>>>15,1|r);return t=t+Math.imul(t^t>>>7,61|t)^t,((t^t>>>14)>>>0)/4294967296}}var g=(e,r)=>e[Math.floor(r()*e.length)];function U(e,r=le(ce(e))){let t=r;return{couleur:g(A,t).id,forme:g(H,t).id,yeux:g(oe,t).id,bouche:g(ie,t).id,coiffe:t()<.3?"aucune":g(ne.slice(1),t).id,accessoire:t()<.45?"aucun":g(se.slice(1),t).id}}var ue=A.flatMap(e=>H.map(r=>`${e.id}.${r.id}`));return N(ae);})();
+</script>
+<script>
+(() => {
+  "use strict";
+  const QUESTION = "Quelle est la capitale de l'Australie ?";
+  const CHOIX = ["Sydney", "Canberra", "Melbourne", "Perth"];
+  const BONNE = "Canberra";
+  const DATA = [
+    { nom: "Tony", choix: "Canberra", moi: true },
+    { nom: "Pierre", choix: "Sydney" },
+    { nom: "Léa", choix: "Canberra" },
+    { nom: "Sami", choix: "Sydney" },
+    { nom: "Inès", choix: "Melbourne" },
+    { nom: "Malo", choix: "Canberra" },
+    { nom: "Jade", choix: "Sydney" },
+    { nom: "Noé", choix: null },
+  ];
+  const U = (v) => (v / 16).toFixed(3) + "cqw";
+  const el = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
+  const pointille = (d, op = 0.3, w = 7, pas = 17, coul = "#ffeaf6") =>
+    `<path d="${d}" fill="none" stroke="${coul}" stroke-opacity="${op}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="0 ${pas}"/>`;
+  const grille = (xs, ys, w, h) => CHOIX.map((c, k) => ({ c, x: xs[k % 2], y: ys[Math.floor(k / 2)], w, h }));
+  const rangee = (y, w, h, pas) => CHOIX.map((c, k) => ({ c, x: 800 + (k - 1.5) * pas, y, w, h }));
+
+  // ---------- Les salles ----------
+  // Chaque salle donne : les sièges (centre de la figure, échelle, plaque), les tuiles, la question,
+  // un décor derrière les figures et, au besoin, ce qui passe devant (table, pupitres).
+  const SALLES = [];
+
+  // A — L'hémicycle : l'arc s'ouvre de 70° à 180°.
+  const arcDe = (n) => {
+    const th = ((70 + ((n - 2) * 110) / 6) * Math.PI) / 180;
+    const R = (680 - ((n - 2) * 120) / 6) / Math.sin(th / 2);
+    return { th, R, cy: 178 + R };
+  };
+  const cheminArc = (n, dec) => {
+    const a = arcDe(n), R = a.R + dec, p = a.th / 2 + 0.05;
+    return `M${800 - R * Math.sin(p)},${a.cy - R * Math.cos(p)} A${R},${R} 0 0 1 ${800 + R * Math.sin(p)},${a.cy - R * Math.cos(p)}`;
+  };
+  SALLES.push({
+    id: "hemicycle", nom: "L'Hémicycle", pitch: "La référence : un arc autour du perchoir, qui s'ouvre de 70° à deux joueurs jusqu'au demi-cercle à huit.",
+    sieges(n) {
+      const a = arcDe(n);
+      return [...Array(n)].map((_, i) => {
+        const phi = -a.th / 2 + (a.th * (i + 0.5)) / n;
+        const x = 800 + a.R * Math.sin(phi), y = a.cy - a.R * Math.cos(phi);
+        return { x, y: y - 46, s: 1, plaque: { x, y: y + 30 } };
+      });
+    },
+    tuiles: () => grille([650, 950], [400, 540], 270, 80),
+    question: { x: 800, y: 702, w: 700 },
+    decor: (n) => pointille(cheminArc(n, 78), 0.22) + pointille(cheminArc(n, -70), 0.12),
+    pour: ["Lisible de 2 à 8, chacun garde sa place sur l'arc.", "Le classement peut se lire le long de l'arc."],
+    contre: ["À deux, l'arc n'est presque qu'un banc droit.", "À huit, les bouts serrent la question."],
+    arene: "On descend de l'arc vers les tuiles, au centre.",
+  });
+
+  // B — L'amphithéâtre : deux rangs à partir de cinq, le rang du fond plus petit.
+  SALLES.push({
+    id: "amphi", nom: "L'Amphithéâtre", pitch: "Des gradins en rangs qui montent. À partir de cinq joueurs, un deuxième rang s'ajoute derrière, plus petit, en quinconce.",
+    sieges(n) {
+      const rangs = n <= 4 ? [{ k: n, apex: 300, R: 1500, pas: n > 1 ? Math.min(360, 1100 / (n - 1)) : 0, s: 1 }]
+        : [{ k: Math.ceil(n / 2), apex: 210, R: 1500, pas: 1150 / (Math.ceil(n / 2) - 1), s: 0.8 },
+           { k: Math.floor(n / 2), apex: 400, R: 1300, pas: 1150 / (Math.ceil(n / 2) - 1), s: 1 }];
+      const out = [];
+      rangs.forEach((r) => {
+        for (let i = 0; i < r.k; i++) {
+          const x = 800 + (i - (r.k - 1) / 2) * r.pas;
+          const y = r.apex + ((x - 800) ** 2) / (2 * r.R);
+          out.push({ x, y, s: r.s, plaque: { x, y: y + 66 * r.s } });
+        }
+      });
+      // Le rang de devant d'abord dans l'ordre des joueurs : il est le plus lisible.
+      return n <= 4 ? out : [...out.slice(Math.ceil(n / 2)), ...out.slice(0, Math.ceil(n / 2))];
+    },
+    tuiles: () => rangee(706, 300, 78, 330),
+    question: { x: 800, y: 80, w: 760 },
+    decor(n) {
+      const arc = (apex, R, l) => { let d = ""; for (let x = 800 - l; x <= 800 + l; x += 20) d += (d ? "L" : "M") + x + "," + (apex + ((x - 800) ** 2) / (2 * R)).toFixed(1); return d; };
+      let s = pointille(arc(n <= 4 ? 360 : 270, 1500, 720), 0.22);
+      if (n > 4) s += pointille(arc(460, 1300, 700), 0.26);
+      s += `<rect x="120" y="650" width="1360" height="120" rx="30" fill="#ffeaf6" fill-opacity=".04"/>` + pointille("M140,650 L1460,650", 0.3, 6, 15);
+      return s;
+    },
+    pour: ["Deux rangs tiennent à huit sans rien serrer.", "Le rang du fond peut porter un sens : les derniers du classement, par exemple."],
+    contre: ["Le rang du fond est plus petit, donc moins lisible.", "Il faut décider qui s'assoit devant."],
+    arene: "Les tuiles sont sur l'estrade, tout en bas : la descente est longue et se voit bien.",
+  });
+
+  // C — Les bancs opposés : deux banquettes face à face, l'allée au milieu.
+  SALLES.push({
+    id: "bancs", nom: "Les Bancs opposés", pitch: "Deux banquettes face à face, comme à la Chambre des communes. Le perchoir au fond lit la question, et les tuiles sont dans l'allée, entre deux lignes rouges.",
+    sieges(n) {
+      const g = Math.ceil(n / 2), d = Math.floor(n / 2);
+      return [...Array(n)].map((_, i) => {
+        const gauche = i % 2 === 0, k = gauche ? g : d, j = Math.floor(i / 2);
+        const y = 450 + (j - (k - 1) / 2) * 140;
+        const x = gauche ? 300 : 1300;
+        return { x, y: y - 20, s: 1, plaque: { x, y: y + 48 }, regard: gauche ? 1 : -1 };
+      });
+    },
+    tuiles: () => grille([665, 935], [400, 520], 250, 80),
+    question: { x: 800, y: 112, w: 640 },
+    decor(n) {
+      let s = "";
+      for (const x of [300, 1300]) s += `<rect x="${x - 95}" y="210" width="190" height="540" rx="40" fill="#2ecc7e" fill-opacity=".09"/>` + pointille(`M${x - 95},235 L${x - 95},725`, 0.25);
+      s += pointille("M470,230 L470,760", 0.75, 7, 16, "#ff5a63") + pointille("M1130,230 L1130,760", 0.75, 7, 16, "#ff5a63");
+      s += `<rect x="560" y="320" width="480" height="290" rx="30" fill="#ffeaf6" fill-opacity=".04"/>`;
+      return s;
+    },
+    pour: ["Le duel et la table coupée en deux y sont évidents.", "On peut faire changer de banc selon sa réponse : traverser l'allée."],
+    contre: ["Ce n'est plus un arc : l'idée d'hémicycle disparaît.", "Au-delà de six, les banquettes s'allongent vers le haut et le bas."],
+    arene: "On descend dans l'allée, entre les deux lignes rouges, tracées à deux longueurs d'épée.",
+  });
+
+  // D — Le fer à cheval : les sièges sur un U ouvert vers l'écran.
+  const cheminU = (() => {
+    const pts = [];
+    for (let y = 250; y <= 520; y += 5) pts.push([310, y]);
+    for (let a = 180; a >= 0; a -= 1) pts.push([800 + 490 * Math.cos((a * Math.PI) / 180), 520 + 230 * Math.sin((a * Math.PI) / 180)]);
+    for (let y = 520; y >= 250; y -= 5) pts.push([1290, y]);
+    const long = [0];
+    for (let i = 1; i < pts.length; i++) long.push(long[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    return (u) => { const L = u * long[long.length - 1]; let i = long.findIndex((v) => v >= L); if (i < 1) i = 1; return pts[i]; };
+  })();
+  SALLES.push({
+    id: "fer", nom: "Le Fer à cheval", pitch: "Une table en U ouverte vers un grand écran, comme un conseil autour d'une carte. Tout le monde se voit, et tout le monde voit l'écran.",
+    sieges(n) {
+      return [...Array(n)].map((_, i) => {
+        const [x, y] = cheminU((i + 0.5) / n);
+        return { x, y: y - 30, s: 1, plaque: { x, y: y + 40 } };
+      });
+    },
+    tuiles: () => grille([665, 935], [370, 480], 240, 74),
+    question: { x: 800, y: 115, w: 700, ecran: true },
+    decor() {
+      let d = "M395,230 L395,520 ";
+      for (let a = 180; a >= 0; a -= 3) d += "L" + (800 + 405 * Math.cos((a * Math.PI) / 180)).toFixed(1) + "," + (520 + 160 * Math.sin((a * Math.PI) / 180)).toFixed(1) + " ";
+      d += "L1205,230";
+      return `<path d="${d}" fill="none" stroke="#ffeaf6" stroke-opacity=".06" stroke-width="64" stroke-linejoin="round"/>` + pointille(d, 0.32);
+    },
+    pour: ["Tout le monde se voit ; à deux, les bouts du U se font face.", "L'écran donne à la question une vraie place."],
+    contre: ["Les deux bras prennent de la largeur : les tuiles rapetissent.", "À deux ou trois, le U paraît vide."],
+    arene: "On saute par-dessus la table, à l'intérieur du U.",
+  });
+
+  // E — La table ronde : vue de trois quarts, les propositions posées comme des cartes.
+  SALLES.push({
+    id: "table", nom: "La Table ronde", pitch: "Une soirée jeux : une grande table vue de trois quarts, chacun derrière son chevalet, et les propositions posées sur la table comme des cartes.",
+    sieges(n) {
+      return [...Array(n)].map((_, i) => {
+        const th = ((195 + (150 * (i + 0.5)) / n) * Math.PI) / 180;
+        // Assis DERRIÈRE la table : le plateau, dessiné devant, cache le bas du corps.
+        const x = 800 + 600 * Math.cos(th), y = 560 + 195 * Math.sin(th);
+        const s = Math.min(1, 0.8 + 0.2 * (1 + Math.sin(th)) / 0.75);
+        const px = 800 + (x - 800) * 0.86, py = 560 + (y - 560) * 0.55;
+        return { x, y: y - 38 * s, s, plaque: { x: px, y: py }, chevalet: true };
+      });
+    },
+    tuiles: () => grille([660, 940], [545, 630], 250, 66).map((t) => ({ ...t, carte: true })),
+    question: { x: 800, y: 105, w: 700 },
+    decor: () => pointille("M260,560 A540,210 0 0 1 1340,560", 0.16),
+    devant: () => `<ellipse cx="800" cy="575" rx="530" ry="205" fill="#3a1f5e"/><ellipse cx="800" cy="565" rx="530" ry="205" fill="#4a2a73"/>` +
+      pointille("M290,565 A510,190 0 1 1 1310,565 A510,190 0 1 1 290,565", 0.35, 6, 15),
+    pour: ["L'ambiance d'une soirée jeux de société.", "Les chevalets portent les noms, et les cartes posées font jeu."],
+    contre: ["La perspective rapetisse le fond de la table.", "Des cartes couchées se lisent moins bien que des tuiles droites."],
+    arene: "On grimpe sur la table, sur sa carte.",
+  });
+
+  // F — Le cirque : une piste en creux, les gradins tout autour.
+  SALLES.push({
+    id: "cirque", nom: "Le Cirque", pitch: "L'Arène dessinée : une piste en creux où dorment les tuiles et leurs trappes, et des gradins en anneau tout autour. Plus on est nombreux, plus l'anneau se referme.",
+    sieges(n) {
+      const ouv = 120 + (n - 2) * 20; // de 120° à 240°
+      return [...Array(n)].map((_, i) => {
+        const th = ((270 - ouv / 2 + (ouv * (i + 0.5)) / n) * Math.PI) / 180;
+        const x = 800 + 660 * Math.cos(th), y = 470 + 300 * Math.sin(th);
+        const s = 0.82 + 0.18 * (1 + Math.sin(th));
+        return { x, y: y - 36 * s, s: Math.min(1, s), plaque: { x, y: y + 34 * s } };
+      });
+    },
+    tuiles: () => grille([672, 928], [425, 520], 230, 70),
+    question: { x: 800, y: 812, w: 620 },
+    decor(n) {
+      const ouv = 120 + (n - 2) * 20;
+      const anneau = (rx, ry) => {
+        const a0 = ((270 - ouv / 2 - 8) * Math.PI) / 180, a1 = ((270 + ouv / 2 + 8) * Math.PI) / 180;
+        return `M${800 + rx * Math.cos(a0)},${470 + ry * Math.sin(a0)} A${rx},${ry} 0 ${ouv + 16 > 180 ? 1 : 0} 1 ${800 + rx * Math.cos(a1)},${470 + ry * Math.sin(a1)}`;
+      };
+      return `<ellipse cx="800" cy="478" rx="440" ry="178" fill="#0d0618"/><ellipse cx="800" cy="470" rx="440" ry="178" fill="#1d0f33"/>` +
+        pointille("M360,470 A440,178 0 1 1 1240,470 A440,178 0 1 1 360,470", 0.4, 7, 15, "#ffc63d") +
+        pointille(anneau(560, 245), 0.18) + pointille(anneau(760, 350), 0.14);
+    },
+    pour: ["C'est l'Arène avec son lieu : la piste, les trappes au fond.", "À huit, c'est la salle la plus spectaculaire."],
+    contre: ["Les gradins du fond sont plus petits.", "La question passe sous la piste, en bas de l'écran."],
+    arene: "Naturel : on saute des gradins dans la piste, et les trappes s'ouvrent sous elle.",
+  });
+
+  // G — Le plateau télé : une rangée de pupitres face à l'écran.
+  SALLES.push({
+    id: "tele", nom: "Le Plateau télé", pitch: "Le jeu télévisé : une rangée de pupitres légèrement en arc, un grand écran pour la question, et les propositions juste dessous.",
+    sieges(n) {
+      const pas = n > 1 ? Math.min(520, 1240 / (n - 1)) : 0;
+      return [...Array(n)].map((_, i) => {
+        const x = 800 + (i - (n - 1) / 2) * pas;
+        const y = 600 + 50 * ((x - 800) / 640) ** 2;
+        return { x, y: y - 40, s: 1, plaque: { x, y: y + 52 }, pupitre: Math.min(pas * 0.84 || 220, 220) };
+      });
+    },
+    tuiles: () => rangee(330, 280, 70, 312),
+    question: { x: 800, y: 150, w: 980, ecran: true },
+    decor: () => pointille("M120,790 L1480,790", 0.25),
+    devant(n, sieges, moment) {
+      return sieges.map((s, i) => {
+        const w = s.pupitre, x = s.x - w / 2, y = s.y + 30;
+        const d = DATA[i];
+        const lampe = moment === "verdict" ? (!d.choix ? "#5b4a78" : d.choix === BONNE ? "#2ecc7e" : "#ff5a63") : d.choix ? "#ffc63d" : "#5b4a78";
+        return `<path d="M${x},${y} L${x + w},${y} L${x + w - 14},${y + 115} L${x + 14},${y + 115} Z" fill="#291645" stroke="#3d2560" stroke-width="5"/>` +
+          `<rect x="${x + 10}" y="${y - 2}" width="${w - 20}" height="12" rx="6" fill="${lampe}"/>`;
+      }).join("");
+    },
+    pour: ["Tout le monde connaît ce langage.", "Un pupitre s'allume quand on répond, puis vire au vert ou au rouge."],
+    contre: ["Une rangée de huit, c'est étroit.", "C'est le moins « assemblée » des sept, et le moins surprenant."],
+    arene: "On saute par-dessus son pupitre vers les tuiles, sous l'écran.",
+  });
+
+  // ---------- Dessin ----------
+  const ETAT = { n: 6, moment: "avant" };
+  const figures = DATA.map((d) => Moteur.figureTiree("joueur:" + d.nom));
+  const conteneurs = {};
+
+  function dessiner(S, scene) {
+    const n = ETAT.n, verdict = ETAT.moment === "verdict";
+    const sieges = S.sieges(n);
+    scene.innerHTML = "";
+    const svg = (code, z) => { const e = el("div", "", scene); e.style.cssText = `width:100%;height:100%;z-index:${z}`; e.innerHTML = `<svg class="calque" viewBox="0 0 1600 900" aria-hidden="true">${code}</svg>`; };
+    svg(S.decor(n, sieges, ETAT.moment), 1);
+    sieges.forEach((p, i) => {
+      const d = DATA[i];
+      const a = el("div", "acteur", scene);
+      const juste = d.choix === BONNE;
+      const saut = verdict && juste ? -16 : verdict ? 8 : 0;
+      a.style.left = U(p.x); a.style.top = U(p.y + saut * p.s);
+      a.style.transform = `translate(-50%, -50%) scale(${p.s}) rotate(${verdict && !juste ? -7 : 0}deg)`;
+      a.style.zIndex = String(10 + Math.round(p.y / 10));
+      a.style.setProperty("--d", (-(i * 0.43) % 3.4).toFixed(2) + "s");
+      // Le regard va vers les tuiles, ou vers l'autre banc.
+      const t = S.tuiles(n);
+      const cx = t.reduce((s, q) => s + q.x, 0) / t.length, cy = t.reduce((s, q) => s + q.y, 0) / t.length;
+      let dx = p.regard ?? (cx - p.x), dy = p.regard ? 0 : cy - p.y;
+      const l = Math.hypot(dx, dy) || 1;
+      a.style.setProperty("--rx", ((dx / l) * 2.6).toFixed(2) + "px");
+      a.style.setProperty("--ry", ((dy / l) * 2).toFixed(2) + "px");
+      if (verdict && !juste) a.style.filter = "grayscale(.85) brightness(.8)";
+      a.innerHTML = (d.moi ? `<div class="halo"></div>` : "") + `<div class="corps">${Moteur.svgDeFigure(figures[i], { id: `${S.id}${i}`, cadrage: "serre", label: d.nom })}</div>`;
+    });
+    if (S.devant) svg(S.devant(n, sieges, ETAT.moment), 200);
+    S.tuiles(n).forEach((q) => {
+      const e = el("div", "tuile" + (verdict ? (q.c === BONNE ? " juste" : " eteinte") : ""), scene);
+      e.textContent = q.c;
+      e.style.left = U(q.x); e.style.top = U(q.y); e.style.width = U(q.w); e.style.height = U(q.h); e.style.zIndex = "210";
+      if (q.carte) e.style.transform = "translate(-50%, -50%) perspective(40cqw) rotateX(38deg)";
+    });
+    const Q = el("div", "question" + (S.question.ecran ? " ecran" : ""), scene);
+    Q.innerHTML = `<small>Question 7 sur 10</small><b>${QUESTION}</b>`;
+    Q.style.left = U(S.question.x); Q.style.top = U(S.question.y); Q.style.width = U(S.question.w); Q.style.zIndex = "220";
+    sieges.forEach((p, i) => {
+      const d = DATA[i];
+      const e = el("div", "plaque" + (d.moi ? " moi" : "") + (p.chevalet ? " chevalet" : ""), scene);
+      const choix = !d.choix ? "—" : verdict ? d.choix : "✓ a répondu";
+      const cl = verdict && d.choix ? (d.choix === BONNE ? " v" : " r") : "";
+      // Le chevalet ne porte que le nom, et prend la couleur du verdict : à huit autour d'une table, la place manque.
+      e.innerHTML = p.chevalet ? `<span>${d.nom}</span>` : `<span>${d.nom}${d.moi ? " (toi)" : ""}</span><span class="choix${cl}">${choix}</span>`;
+      if (p.chevalet && verdict && d.choix) e.style.background = d.choix === BONNE ? "var(--vert)" : "var(--rouge)";
+      e.style.left = U(p.plaque.x); e.style.top = U(p.plaque.y); e.style.zIndex = String(230 + i);
+      if (p.s < 1) e.style.fontSize = (1.05 * Math.max(0.85, p.s)).toFixed(3) + "cqw";
+    });
+  }
+
+  function vignette(S, n) {
+    const sieges = S.sieges(n);
+    let s = `<svg viewBox="0 0 1600 900" aria-hidden="true"><rect width="1600" height="900" rx="60" fill="#140a24"/>` + S.decor(n, sieges, "avant");
+    if (S.devant && S.id !== "tele") s += S.devant(n, sieges, "avant");
+    s += S.tuiles(n).map((q) => `<rect x="${q.x - q.w / 2}" y="${q.y - q.h / 2}" width="${q.w}" height="${q.h}" rx="22" fill="#3d2560"/>`).join("");
+    s += `<rect x="${S.question.x - S.question.w / 2}" y="${S.question.y - 50}" width="${S.question.w}" height="100" rx="28" fill="#291645" stroke="#b795d8" stroke-opacity=".4" stroke-width="8"/>`;
+    s += sieges.map((p) => `<circle cx="${p.x.toFixed(0)}" cy="${p.y.toFixed(0)}" r="${(50 * p.s).toFixed(0)}" fill="#ffc63d"/>`).join("");
+    if (S.id === "tele") s += S.devant(n, sieges, "avant");
+    return s + `</svg>`;
+  }
+
+  // ---------- Les sections ----------
+  const racine = document.getElementById("salles");
+  const sommaire = document.getElementById("sommaire");
+  SALLES.forEach((S, k) => {
+    const lettre = String.fromCharCode(65 + k);
+    const a = el("a", "", sommaire); a.href = "#" + S.id; a.textContent = `${lettre} · ${S.nom}`;
+    const sec = el("section", "salle", racine);
+    sec.id = S.id;
+    sec.setAttribute("aria-labelledby", "t-" + S.id);
+    sec.innerHTML = `<div class="salle-tete"><span class="lettre" aria-hidden="true">${lettre}</span><div><h2 id="t-${S.id}">${S.nom}</h2><p>${S.pitch}</p></div></div>
+      <div class="cadre"><div class="scene" role="img" aria-label="${S.nom}, dessinée pour le nombre de joueurs choisi"></div></div>
+      <div class="vignettes"></div>
+      <div class="avis"><div><h3>Pour</h3><ul>${S.pour.map((x) => `<li>${x}</li>`).join("")}</ul></div>
+      <div><h3>Contre</h3><ul>${S.contre.map((x) => `<li>${x}</li>`).join("")}</ul></div>
+      <div><h3>Avec l'Arène</h3><p>${S.arene}</p></div></div>`;
+    const vg = sec.querySelector(".vignettes");
+    for (let n = 2; n <= 8; n++) {
+      const b = el("button", "vignette", vg);
+      b.type = "button"; b.dataset.n = String(n); b.id = `v-${S.id}-${n}`;
+      b.innerHTML = vignette(S, n) + `<span>${n} joueurs</span>`;
+      b.setAttribute("aria-label", `${S.nom} à ${n} joueurs`);
+      b.onclick = () => { ETAT.n = n; tout(); };
+    }
+    conteneurs[S.id] = sec.querySelector(".scene");
+  });
+
+  // ---------- Comparatif ----------
+  const NOTES = {
+    hemicycle: ["tb", "Très lisible", "b", "Un banc presque droit", "tb", "Au centre, grandes", "tb", "Oui", "b", "Assez"],
+    amphi: ["tb", "Deux rangs, à l'aise", "m", "Deux sièges perdus", "b", "Sur l'estrade, en rangée", "tb", "Longue descente", "b", "Assez"],
+    bancs: ["m", "Bancs allongés", "tb", "Face à face, évident", "b", "Dans l'allée", "b", "Oui", "tb", "Très"],
+    fer: ["b", "Tout le monde se voit", "b", "Les bouts du U", "m", "Plus petites", "b", "Oui", "b", "Assez"],
+    table: ["b", "Fond plus petit", "b", "Aux deux bouts", "m", "Cartes couchées", "b", "Sur la table", "tb", "Très"],
+    cirque: ["b", "Fond plus petit", "b", "Les bords de l'anneau", "b", "Dans la piste", "tb", "C'est elle", "tb", "Très"],
+    tele: ["m", "Rangée étroite", "tb", "Deux pupitres", "tb", "Sous l'écran", "b", "Oui", "m", "Connu"],
+  };
+  const COL = ["Lisible à huit", "Le duel à deux", "Les tuiles", "Avec l'Arène", "Neuf pour un quiz"];
+  document.getElementById("comp").innerHTML = `<thead><tr><th>Salle</th>${COL.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>` +
+    SALLES.map((S) => { const v = NOTES[S.id]; let r = `<tr><td class="nom">${S.nom}</td>`; for (let i = 0; i < 10; i += 2) r += `<td class="${v[i]}">${v[i + 1]}</td>`; return r + `</tr>`; }).join("") + `</tbody>`;
+
+  // ---------- Réglages ----------
+  const segN = document.getElementById("choix-n");
+  for (let n = 2; n <= 8; n++) {
+    const b = el("button", "", segN); b.type = "button"; b.id = "n-" + n; b.dataset.n = String(n); b.textContent = String(n);
+    b.setAttribute("aria-label", n + " joueurs");
+    b.onclick = () => { ETAT.n = n; tout(); };
+  }
+  document.querySelectorAll("#choix-m button").forEach((b) => (b.onclick = () => { ETAT.moment = b.dataset.m; tout(); }));
+  function tout() {
+    SALLES.forEach((S) => dessiner(S, conteneurs[S.id]));
+    segN.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.n) === ETAT.n)));
+    document.querySelectorAll("#choix-m button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.m === ETAT.moment)));
+    document.querySelectorAll(".vignette").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.n) === ETAT.n)));
+  }
+  tout();
+})();
+</script>

@@ -1,0 +1,350 @@
+<title>La Course de l'Arène</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Modak&display=swap">
+<style>
+/* Mise en page : trois scènes 16:8 de la même course, dans l'hémicycle de l'Arène,
+   pilotées par deux réglages communs (combien de bonnes réponses, écart large ou
+   photo-finish). La course elle-même est le vrai moteur de la bataille au temps. */
+:root {
+  color-scheme: dark;
+  --fond: #1a0e2e;
+  --fond-2: #140a24;
+  --carte: #291645;
+  --encre: #ffeaf6;
+  --sourd: #b795d8;
+  --trait: #3d2560;
+  --or: #ffc63d;
+  --vert: #2ecc7e;
+  --rouge: #ff5a63;
+  --magie: #a46bff;
+  --nuit: #2b0f52;
+  --affiche: "Modak", "Baloo 2", system-ui, sans-serif;
+  --texte: "Geist", ui-sans-serif, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--fond); color: var(--encre); font-family: var(--texte); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; }
+.page { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+header { padding-top: 40px; display: grid; gap: 12px; }
+.sur-titre { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--sourd); font-weight: 600; }
+h1 { font-family: var(--affiche); font-weight: 400; font-size: clamp(48px, 9vw, 92px); line-height: .9; margin: 0;
+  -webkit-text-stroke: 3px var(--nuit); paint-order: stroke fill; color: var(--or); text-wrap: balance; }
+h2 { font-family: var(--affiche); font-weight: 400; font-size: clamp(30px, 4.6vw, 44px); line-height: 1; margin: 0; text-wrap: balance; }
+h3 { font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--sourd); margin: 0 0 6px; font-weight: 600; }
+p { margin: 0; }
+.chapeau { max-width: 66ch; font-size: 17px; }
+code { font-size: .88em; background: var(--carte); padding: 1px 6px; border-radius: 6px; }
+
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--fond); }
+.reglages { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--fond) 92%, transparent);
+  backdrop-filter: blur(6px); border-bottom: 1px solid var(--trait);
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 10px max(16px, env(safe-area-inset-left, 0px)); }
+.reglages .ligne { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
+.groupe { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.groupe > span { font-size: 12px; color: var(--sourd); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.seg { display: inline-flex; border: 2px solid var(--trait); border-radius: 999px; overflow: hidden; background: var(--fond-2); }
+.seg button { font: inherit; font-weight: 800; font-size: 14px; color: var(--sourd); background: none; border: 0; padding: 5px 11px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.seg button[aria-pressed="true"] { background: var(--or); color: var(--nuit); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--magie); outline-offset: 2px; }
+
+.prop { display: grid; gap: 14px; }
+.prop-tete { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.lettre { font-family: var(--affiche); font-size: 36px; line-height: 1; color: var(--nuit); background: var(--or); border-radius: 12px; width: 48px; height: 48px; display: grid; place-items: center; flex: none; }
+.prop-tete div { min-width: 0; flex: 1; display: grid; gap: 4px; }
+.prop-tete p { color: var(--sourd); max-width: 74ch; }
+.cadre { overflow-x: auto; border-radius: 22px; }
+.scene { container-type: inline-size; position: relative; width: 100%; min-width: 640px; aspect-ratio: 2 / 1; overflow: hidden; border-radius: 22px; border: 3px solid var(--trait);
+  background: radial-gradient(ellipse 70% 55% at 50% 100%, color-mix(in srgb, var(--magie) 20%, transparent), transparent 70%), #1d1033; }
+.scene > * { position: absolute; left: 0; top: 0; }
+.calque { width: 100%; height: 100%; pointer-events: none; }
+.commandes { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.bouton { font: inherit; font-weight: 800; font-size: 14px; background: var(--carte); color: var(--encre); border: 2px solid var(--trait); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.temps { flex: 1; min-width: 160px; accent-color: var(--or); }
+.avis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .avis { grid-template-columns: 1fr; } }
+.avis div { background: var(--carte); border-radius: 14px; padding: 12px 14px; }
+.avis ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
+.regle { background: var(--fond-2); border: 2px dashed var(--trait); border-radius: 18px; padding: 16px 20px; display: grid; gap: 8px; }
+.regle p { max-width: 74ch; }
+.reco { background: var(--carte); border: 2px solid var(--or); border-radius: 18px; padding: 16px 20px; display: grid; gap: 8px; }
+.reco p { max-width: 74ch; }
+
+/* Pièces de la scène — 1 u = 1/1600 de la largeur */
+.acteur { width: 6.25cqw; height: 6.25cqw; transform-origin: 50% 80%; }
+.acteur svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.acteur .figure-regard { transform: translate(var(--rx, 0px), var(--ry, 0px)); }
+.acteur .halo { position: absolute; inset: -40%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--or) 45%, transparent), transparent 62%); z-index: -1; }
+.plaque { transform: translate(-50%, 0); white-space: nowrap; display: flex; align-items: center; gap: .45cqw; z-index: 50;
+  background: var(--fond-2); border: .15cqw solid var(--trait); border-radius: 999px; padding: .2cqw .8cqw; font-size: 1.4cqw; font-weight: 800; }
+.plaque.v { background: var(--vert); color: var(--nuit); }
+.plaque.r { background: var(--rouge); color: var(--nuit); }
+.plaque.moi { border-color: var(--or); }
+.plaque .chrono { font-variant-numeric: tabular-nums; }
+.tuile { transform: translate(-50%, -50%); background: var(--vert); color: var(--nuit); border-radius: 1.4cqw; box-shadow: 0 0 0 .3cqw var(--encre), 0 0 3cqw color-mix(in srgb, var(--vert) 60%, transparent); font-weight: 900; font-size: 1.9cqw; padding: .5cqw 1.1cqw; }
+.horloge { transform: translate(-50%, -50%); font-family: var(--affiche); font-size: 5.2cqw; line-height: 1; color: var(--encre); -webkit-text-stroke: .35cqw var(--nuit); paint-order: stroke fill; font-variant-numeric: tabular-nums; z-index: 60; white-space: nowrap; }
+.horloge small { display: block; text-align: center; font-family: var(--texte); font-size: 1.2cqw; -webkit-text-stroke: 0; color: var(--or); letter-spacing: .12em; text-transform: uppercase; font-weight: 800; }
+.temps-de { transform: translate(-50%, -50%); font-weight: 900; font-size: 1.5cqw; background: var(--encre); color: var(--nuit); border-radius: 999px; padding: .1cqw .7cqw; z-index: 55; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sticker { transform: translate(-50%, -50%); white-space: nowrap; background: var(--or); color: var(--nuit); border-radius: .8cqw; padding: .35cqw .9cqw;
+  font-family: var(--affiche); font-size: 2.2cqw; line-height: 1.1; box-shadow: 0 0 0 .25cqw #fff, 0 .5cqw .8cqw rgba(0,0,0,.4); z-index: 70; }
+</style>
+
+<div class="page">
+  <header>
+    <div class="sur-titre">Tricky Quiz · l'Arène du Multijoueur · propositions du 14 novembre 2026</div>
+    <h1>La Course</h1>
+    <p class="chapeau">Quand plusieurs personnes ont la bonne réponse, une course se joue contre le temps : chaque figure passe sa ligne quand l'horloge affiche son temps de réponse, et la plus vive prend l'Éclair. Ce sont les règles de la bataille au temps de Pierre, son vrai moteur fait courir ces scènes. Il n'y a que le décor qui change : trois façons de la courir dans l'Arène, avec les figures.</p>
+  </header>
+
+  <div class="reglages" role="region" aria-label="Réglages communs">
+    <div class="ligne">
+      <div class="groupe"><span id="lbl-k">Bonnes réponses</span><div class="seg" id="choix-k" role="group" aria-labelledby="lbl-k"></div></div>
+      <div class="groupe"><span id="lbl-e">Écart</span><div class="seg" id="choix-e" role="group" aria-labelledby="lbl-e">
+        <button type="button" id="e-large" data-e="large">Large</button><button type="button" id="e-serre" data-e="serre">Photo-finish</button></div></div>
+    </div>
+  </div>
+
+  <div id="props" style="display:grid;gap:56px"></div>
+
+  <section class="regle" aria-labelledby="t-regle">
+    <h3 id="t-regle">Ce que la course garde de la bataille au temps</h3>
+    <p>L'horloge dit toujours le vrai temps, mais elle ne court pas à vitesse constante : elle atteint le deuxième temps, celui qui décide, en une seconde et demie, puis expédie les suivants. Sous 0,6 s d'écart entre les deux premiers, c'est le photo-finish, au ralenti. Rien ne se devine avant la ligne : sur la piste, les couloirs suivent le classement d'avant la question, pas l'ordre d'arrivée.</p>
+  </section>
+
+  <section class="reco" aria-labelledby="t-reco">
+    <h3 id="t-reco">Mon avis</h3>
+    <p><b>B, Le Retour chronométré</b> est la plus « Arène » des trois. La course n'est plus une scène à part qui remplace la salle : c'est le retour des justes à leur siège, qui existait déjà, mais chronométré. On ne gagne pas de temps à l'écran, on en perd moins. Son défaut : les trajets n'ont pas la même longueur, donc l'œil compare des arrivées et non des positions. L'horloge et le temps qui s'affiche sur chaque plaque compensent.</p>
+    <p><b>A, La Piste</b> est la plus lisible : tout le monde court la même distance, côte à côte, et un photo-finish s'y voit comme à la télé.</p>
+  </section>
+</div>
+
+<script>var Moteur=(()=>{var w=Object.defineProperty;var V=Object.getOwnPropertyDescriptor;var T=Object.getOwnPropertyNames;var q=Object.prototype.hasOwnProperty;var G=(e,r)=>{for(var t in r)w(e,t,{get:r[t],enumerable:!0})},X=(e,r,t,i)=>{if(r&&typeof r=="object"||typeof r=="function")for(let n of T(r))!q.call(e,n)&&n!==t&&w(e,n,{get:()=>r[n],enumerable:!(i=V(r,n))||i.enumerable});return e};var N=e=>X(w({},"__esModule",{value:!0}),e);var ae={};G(ae,{figureTiree:()=>U,svgDeFigure:()=>I});var o="#2b0f52",$=e=>Math.round(e*100)/100,k=e=>{let r=parseInt(e.slice(1),16);return[r>>16,r>>8&255,r&255]},S=e=>"#"+e.map(r=>Math.max(0,Math.min(255,Math.round(r))).toString(16).padStart(2,"0")).join(""),p=(e,r)=>S(k(e).map(t=>t+(255-t)*r)),f=(e,r)=>S(k(e).map(t=>t*(1-r))),Y=(e,r)=>{let t=k(e),i=k(r);return Math.hypot(t[0]-i[0],t[1]-i[1],t[2]-i[2])},M=e=>{let[r,t,i]=k(e);return(.299*r+.587*t+.114*i)/255},d=(e,r,t)=>Y(e,r)<100?t:e,D=(e,r,t,i)=>{let n="";for(let c=0;c<10;c++){let l=-Math.PI/2+c*Math.PI/5,m=c%2?i:t;n+=(c?"L":"M")+$(e+Math.cos(l)*m)+","+$(r+Math.sin(l)*m)}return n+"Z"},v={rond:{prims:'<circle cx="0" cy="0" r="38"/>',visage:[-6,1],tete:[-31,1],cou:29,reflet:[-15,-20],bas:38},oeuf:{prims:'<path d="M0,-44C24,-44 36,-12 36,10C36,30 20,40 0,40C-20,40 -36,30 -36,10C-36,-12 -24,-44 0,-44Z"/>',visage:[-4,.95],tete:[-37,.86],cou:30,reflet:[-14,-24],bas:40},goutte:{prims:'<path d="M0,-50C8,-36 36,-16 36,10C36,30 20,40 0,40C-20,40 -36,30 -36,10C-36,-16 -8,-36 0,-50Z"/>',visage:[2,.95],tete:[-33,.72],cou:34,reflet:[-16,-6],bas:40},pave:{prims:'<path d="M-16,-36H16Q36,-36 36,-16V18Q36,38 16,38H-16Q-36,38 -36,18V-16Q-36,-36 -16,-36Z"/>',visage:[-6,1],tete:[-32,1],cou:28,reflet:[-19,-22],bas:38},fantome:{prims:'<path d="M-34,-6C-34,-28 -18,-40 0,-40C18,-40 34,-28 34,-6V36Q28.3,44 22.7,36Q17,28 11.3,36Q5.7,44 0,36Q-5.7,28 -11.3,36Q-17,44 -22.7,36Q-28.3,28 -34,36Z"/>',visage:[-8,.95],tete:[-34,.95],cou:23,reflet:[-17,-24],bas:42},nuage:{prims:'<circle cx="0" cy="-12" r="26"/><circle cx="-23" cy="4" r="18"/><circle cx="23" cy="4" r="18"/><rect x="-38" y="2" width="76" height="34" rx="17"/>',visage:[-2,.92],tete:[-33,.9],cou:30,reflet:[-12,-25],bas:36},etoile:{prims:`<path d="${D(0,0,44,26)}"/>`,arrondi:9,visage:[-1,.8],tete:[-31,.68],cou:24,reflet:[-11,-14],bas:41},bonbon:{prims:'<circle cx="0" cy="2" r="33"/>',papillotes:!0,rayures:!0,visage:[-3,.88],tete:[-26,.86],cou:27,reflet:[-13,-16],bas:35}},Q=e=>M(e)<.35?p(e,.35):f(e,.4),h=[-13,13],E={ronds:{d:()=>h.map(e=>`<ellipse cx="${e}" cy="0" rx="8.5" ry="10" fill="#fff" stroke="${o}" stroke-width="2.6"/><circle class="pupille" cx="${e+1}" cy="2" r="4.8" fill="${o}"/><circle cx="${e-.6}" cy="0.2" r="1.7" fill="#fff"/>`).join("")},points:{joues:!0,d:()=>[-11,11].map(e=>`<ellipse cx="${e}" cy="1" rx="3.6" ry="4.6" fill="${o}"/><circle cx="${e-1}" cy="-0.6" r="1.1" fill="#fff"/>`).join("")},tarte:{d:()=>[-12,12].map(e=>{let r=e+.6,t=2.6,i=4.8,n=7,c=-80*Math.PI/180,l=-38*Math.PI/180;return`<ellipse cx="${e}" cy="0" rx="7.4" ry="11" fill="#fff" stroke="${o}" stroke-width="2.6"/><ellipse cx="${r}" cy="${t}" rx="${i}" ry="${n}" fill="${o}"/><path d="M${r},${t}L${$(r+i*Math.cos(c))},${$(t+n*Math.sin(c))}A${i},${n} 0 0 1 ${$(r+i*Math.cos(l))},${$(t+n*Math.sin(l))}Z" fill="#fff"/>`}).join("")},manga:{d:e=>h.map((r,t)=>`<ellipse cx="${r}" cy="0" rx="9.5" ry="11.5" fill="#fff" stroke="${o}" stroke-width="1.6"/><ellipse cx="${r}" cy="1.6" rx="7" ry="8.8" fill="${Q(e)}"/><ellipse cx="${r}" cy="2.4" rx="3.6" ry="4.4" fill="${o}"/><circle cx="${r-2.8}" cy="-2.6" r="2.7" fill="#fff"/><circle cx="${r+2.8}" cy="5.6" r="1.2" fill="#fff"/><path d="M${r-10.4},0.5A10.4,12.4 0 0 1 ${r+10.4},0.5" fill="none" stroke="${o}" stroke-width="3.4" stroke-linecap="round"/><path d="M${r+(t?9.6:-9.6)},-4.5l${t?3.4:-3.4},-2.8" stroke="${o}" stroke-width="2.4" stroke-linecap="round"/>`).join("")},chat:{d:()=>h.map((e,r)=>`<g transform="rotate(${r?-10:10} ${e} 0)"><path d="M${e-10},0Q${e},-16 ${e+10},0Q${e},16 ${e-10},0Z" fill="#cdec5c" stroke="${o}" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="${e}" cy="0" rx="1.9" ry="6.4" fill="${o}"/><circle cx="${e-3}" cy="-2" r="1.2" fill="#fff"/></g>`).join("")},cyclope:{d:e=>`<circle cx="0" cy="0" r="14" fill="#fff" stroke="${o}" stroke-width="2.8"/><circle cx="0.8" cy="1.6" r="8.4" fill="${Q(e)}"/><circle cx="0.8" cy="1.6" r="4.4" fill="${o}"/><circle cx="-2.4" cy="-1.8" r="2.4" fill="#fff"/>`},paupieres:{d:e=>{let r=M(e)<.35?p(e,.2):f(e,.2);return h.map(t=>`<ellipse cx="${t}" cy="0" rx="8.5" ry="9.8" fill="#fff"/><circle cx="${t+.6}" cy="3.6" r="4.4" fill="${o}"/><path d="M${t-8.5},0.6A8.5,9.8 0 0 1 ${t+8.5},0.6Z" fill="${r}"/><ellipse cx="${t}" cy="0" rx="8.5" ry="9.8" fill="none" stroke="${o}" stroke-width="2.6"/><path d="M${t-8.5},0.6H${t+8.5}" stroke="${o}" stroke-width="2.6" stroke-linecap="round"/>`).join("")}},etoiles:{d:()=>h.map(e=>`<ellipse cx="${e}" cy="0" rx="8.5" ry="10" fill="#fff" stroke="${o}" stroke-width="2.6"/><path d="${D(e+.5,1.4,6,2.6)}" fill="#ffc63d" stroke="${o}" stroke-width="1.3" stroke-linejoin="round"/>`).join("")}},L="#ff7a9c",a=(e,r=3)=>`<path d="${e}" fill="none" stroke="${o}" stroke-width="${r}" stroke-linecap="round" stroke-linejoin="round"/>`,O={sourire:()=>a("M-9,18Q0,27 9,18"),rire:()=>`<path d="M-10,16Q0,32 10,16Z" fill="${o}" stroke="${o}" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="0" cy="21.6" rx="4" ry="2.3" fill="${L}"/>`,lapin:()=>`<rect x="-4.2" y="19" width="4.2" height="5.8" rx="1.2" fill="#fff" stroke="${o}" stroke-width="1.5"/><rect x="0" y="19" width="4.2" height="5.8" rx="1.2" fill="#fff" stroke="${o}" stroke-width="1.5"/>`+a("M-9,17Q0,24 9,17"),oh:()=>`<ellipse cx="0" cy="21" rx="4.6" ry="5.6" fill="${o}"/><ellipse cx="0" cy="23.4" rx="2.4" ry="1.5" fill="${L}"/>`,chat:()=>a("M-9,18Q-4.5,24 0,18Q4.5,24 9,18",2.8),langue:()=>`<path d="M1.5,20.5Q1,29 5.5,29Q10,29 9.5,20" fill="${L}" stroke="${o}" stroke-width="2"/>`+a("M-9,18Q0,24 10,18"),crocs:()=>`<path d="M-6.5,20.4L-4.6,26L-2.6,21.4Z" fill="#fff" stroke="${o}" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.5,20.4L4.6,26L2.6,21.4Z" fill="#fff" stroke="${o}" stroke-width="1.3" stroke-linejoin="round"/>`+a("M-11,18Q0,25 11,18"),moue:()=>a("M-9,21Q-4.5,17 0,21Q4.5,25 9,21")},z={aucune:null,couronne:e=>{let r=d("#ffc63d",e,"#dfe6f2"),t=(i,n)=>`<circle cx="${i}" cy="${n}" r="3.4" fill="${r}" stroke="${o}" stroke-width="2"/>`;return`<path d="M-22,3L-25,-24L-12,-11L0,-29L12,-11L25,-24L22,3Z" fill="${r}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/>${t(-25,-25)}${t(0,-30)}${t(25,-25)}<circle cx="0" cy="-6" r="3.8" fill="#ff5fa8" stroke="${o}" stroke-width="1.8"/><circle cx="-12" cy="-3" r="2.4" fill="#1fb8de" stroke="${o}" stroke-width="1.4"/><circle cx="12" cy="-3" r="2.4" fill="#2ee6c8" stroke="${o}" stroke-width="1.4"/>`},haut:()=>`<ellipse cx="0" cy="0" rx="31" ry="6.5" fill="#3a2a5c" stroke="${o}" stroke-width="3"/><path d="M-19,0L-17,-40Q0,-43 17,-40L19,0Q0,3 -19,0Z" fill="#3a2a5c" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M-18.6,-9L18.6,-9L18.9,-2Q0,1 -18.9,-2Z" fill="#ff5a63"/><path d="M-11,-35L-10.4,-15" stroke="#fff" stroke-opacity=".25" stroke-width="3.2" stroke-linecap="round"/>`,casquette:e=>{let r=d("#1fb8de",e,"#ff5fa8"),t=f(r,.28);return`<path d="M-27,3C-27,-29 27,-29 27,3Z" fill="${r}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M0,-20V1M-14,-15Q-9,-6 -9,1M14,-15Q9,-6 9,1" fill="none" stroke="${t}" stroke-width="1.8"/><path d="M8,-1Q34,-6 43,3Q30,9 8,4Z" fill="${t}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><circle cx="0" cy="-21.5" r="3.2" fill="${r}" stroke="${o}" stroke-width="2"/>`},bonnet:e=>{let r=d("#ff9a3d",e,"#a46bff");return`<path d="M-28,1C-28,-34 28,-34 28,1Z" fill="${r}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M-13,-2L-11,-21M0,-2V-24M13,-2L11,-21" stroke="${f(r,.2)}" stroke-width="2.2" stroke-linecap="round"/><rect x="-30" y="-7" width="60" height="11" rx="5.5" fill="${p(r,.35)}" stroke="${o}" stroke-width="3"/><circle cx="0" cy="-28" r="7.5" fill="#fff1d6" stroke="${o}" stroke-width="2.6"/>`},beret:e=>{let r=d("#ff5a63",e,"#6d8bff");return`<g transform="rotate(-10)"><ellipse cx="3" cy="-6" rx="30" ry="10.5" fill="${r}" stroke="${o}" stroke-width="3"/><path d="M-22,-1Q3,6 28,-1" fill="none" stroke="${f(r,.25)}" stroke-width="2"/><path d="M3,-16q1,-6 5,-7" fill="none" stroke="${o}" stroke-width="3" stroke-linecap="round"/></g>`},cornes:()=>[-1,1].map(e=>`<path d="M${e*19},-9Q${e*41},-10 ${e*41},-37Q${e*31},-19 ${e*15},-19Z" fill="#fff3d6" stroke="${o}" stroke-width="3" stroke-linejoin="round"/>`).join("")+`<path d="M-27,3C-27,-30 27,-30 27,3Z" fill="#a9b2c6" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M0,-21V-4" stroke="${o}" stroke-width="2"/><rect x="-28" y="-5" width="56" height="9" rx="3" fill="#8790a6" stroke="${o}" stroke-width="2.4"/>`+[-18,-6,6,18].map(e=>`<circle cx="${e}" cy="-0.5" r="1.7" fill="#e7ecf5"/>`).join(""),helice:e=>`<path d="M-27,2C-27,-30 27,-30 27,2Z" fill="${d("#ff5a63",e,"#6d8bff")}"/><path d="M-10,2C-10,-29 10,-29 10,2Z" fill="#ffc63d"/><path d="M-27,2C-27,-30 27,-30 27,2Z" fill="none" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M0,-22V-31" stroke="${o}" stroke-width="3" stroke-linecap="round"/><g class="figure-pales"><ellipse cx="-11" cy="-32" rx="11" ry="3.4" fill="#1fb8de" stroke="${o}" stroke-width="2"/><ellipse cx="11" cy="-32" rx="11" ry="3.4" fill="#9be15d" stroke="${o}" stroke-width="2"/></g><circle cx="0" cy="-32" r="3" fill="#ffc63d" stroke="${o}" stroke-width="2"/>`},Z=`fill="#fff" fill-opacity=".14" stroke="${o}" stroke-width="3"`,R={aucun:{},lunettes:{visage:(e,r)=>r.length===1?`<circle cx="0" cy="0" r="18" ${Z}/><path d="M-11,-9L-6,-13" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>`+a("M-18,-3L-30,-7M18,-3L30,-7",2.8):r.map(t=>`<circle cx="${t}" cy="0" r="11" ${Z}/><path d="M${t-6},-5L${t-2.5},-8" stroke="#fff" stroke-opacity=".7" stroke-width="1.8" stroke-linecap="round"/>`).join("")+a("M-2.6,-1.6Q0,-4.2 2.6,-1.6M-24,-2L-31,-5M24,-2L31,-5",2.8)},soleil:{visage:(e,r)=>r.length===1?`<path d="M-23,-9H23Q23,11 0,12Q-23,11 -23,-9Z" fill="#1d1233" stroke="${o}" stroke-width="2.8" stroke-linejoin="round"/><path d="M-14,-4H-5" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>`+a("M-23,-7L-31,-10M23,-7L31,-10",2.8):r.map(t=>`<path d="M${t-11},-7H${t+11}Q${t+11},9 ${t},9.5Q${t-11},9 ${t-11},-7Z" fill="#1d1233" stroke="${o}" stroke-width="2.6" stroke-linejoin="round"/><path d="M${t-6},-3H${t-1.5}" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>`).join("")+a("M-25,-7.5H25M-24,-6L-31,-9M24,-6L31,-9")},monocle:{visage:(e,r)=>{let t=r.length===1,i=t?0:13,n=t?17.5:11;return`<circle cx="${i}" cy="0" r="${n}" fill="#fff" fill-opacity=".16" stroke="${o}" stroke-width="4.6"/><circle cx="${i}" cy="0" r="${n}" fill="none" stroke="#ffc63d" stroke-width="2.2"/><path d="M${$(i+n*.7)},${$(n*.7)}Q${i+n+6},${n+10} ${i+n-2},${n+22}" fill="none" stroke="#ffc63d" stroke-width="1.5" stroke-dasharray="2.2 1.6"/>`}},moustache:{visage:()=>[-1,1].map(e=>`<path d="M0,15.5C${e*4},10 ${e*12},10.5 ${e*16},7.5C${e*17},14.5 ${e*9},19.5 0,17.2Z" fill="#3a2410" stroke="${o}" stroke-width="1.2" stroke-linejoin="round"/>`).join("")},noeud:{corps:(e,r)=>{let t=d("#ff5fa8",e,"#1fb8de");return`<g transform="translate(0 ${r.cou}) scale(${r.visage[1]})"><path d="M0,0L-14,-8.5Q-16.5,0 -14,8.5ZM0,0L14,-8.5Q16.5,0 14,8.5Z" fill="${t}" stroke="${o}" stroke-width="2.4" stroke-linejoin="round"/><rect x="-3.8" y="-4.4" width="7.6" height="8.8" rx="2.6" fill="${f(t,.2)}" stroke="${o}" stroke-width="2"/></g>`}},echarpe:{bande:(e,r,t)=>{let i=d("#ff5a63",e,"#1fb8de"),n=r.cou;return`<g clip-path="url(#${t}k)"><rect x="-60" y="${n-7}" width="120" height="12" fill="${i}"/><rect x="-60" y="${n-2.6}" width="120" height="2.6" fill="${p(i,.55)}"/><path d="M-60,${n-7}H60M-60,${n+5}H60" stroke="${o}" stroke-width="2.6"/></g>`},corps:(e,r)=>{let t=d("#ff5a63",e,"#1fb8de"),i=r.cou;return`<path d="M7,${i+1}L17,${i+1}L19.5,${i+15}L9.5,${i+15}Z" fill="${t}" stroke="${o}" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.5,${i+15}v3M14.5,${i+15}v3M17.5,${i+15}v3" stroke="${t}" stroke-width="1.8" stroke-linecap="round"/>`}},rousseur:{visage:e=>{let r=M(e)<.35?p(e,.5):f(e,.4),t=[[19,8,1.5],[23,10.5,1.3],[17.5,12,1.2],[21.5,14,1.1]];return[-1,1].map(i=>t.map(([n,c,l])=>`<circle cx="${i*n}" cy="${c}" r="${l}" fill="${r}"/>`).join("")).join("")}}},W=e=>[-1,1].map(r=>`<path d="M${r*26},2L${r*52},-17Q${r*45},2 ${r*52},21Z" fill="${p(e,.45)}" stroke="${o}" stroke-width="3.5" stroke-linejoin="round"/><path d="M${r*30},2L${r*46},-9M${r*30},2L${r*46},13" stroke="${o}" stroke-width="1.6" stroke-opacity=".45" stroke-linecap="round"/>`).join(""),_=(e,r)=>`<g clip-path="url(#${r}k)" stroke="${M(e)>.78?f(e,.14):"#ffffff"}" stroke-opacity=".3" stroke-width="7"><path d="M-44,-20L-14,40M-22,-34L14,40M2,-40L38,36M24,-40L50,20"/></g>`,J=e=>{let r=d("#ff5fa8",e,f(e,.25));return[-1,1].map(t=>`<ellipse cx="${t*21}" cy="10" rx="5.4" ry="3.1" fill="${r}" fill-opacity=".55"/>`).join("")},K=`<path class="figure-felure" d="M-7,-15L-2,-10L-6,-6L0,-1" fill="none" stroke="${o}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;function ee(e,r){if(e!=="lunettes"&&e!=="soleil"&&e!=="monocle")return"";let t=e==="monocle"?r.length===1?0:13:r[r.length-1];return`<path class="figure-felure" d="M${t-6},-6L${t-1},-1L${t-4},3L${t+3},8" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`}var re={entier:"-64 -78 128 128",serre:"-52 -60 104 104"},te=e=>e.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");function I(e,r){let t=v[e.forme]??v.rond,i=`#${e.couleur}`,n=r.id.replace(/[^A-Za-z0-9_-]/g,""),c=t.arrondi??0,[l,m]=t.visage,[C,j]=t.tete,F=E[e.yeux]??E.ronds,y=e.yeux==="cyclope"?[0]:h,u=R[e.accessoire]??R.aucun,x=z[e.coiffe]??null,B=r.cadrage==="visage"?`-36 ${l-27} 72 72`:re[r.cadrage??"entier"],P=r.label?`role="img" aria-label="${te(r.label)}"`:'aria-hidden="true"',s=`<svg viewBox="${B}" class="figure-svg${r.vivant?" figure-svg--vivante":""}" ${P} focusable="false">`;return s+=`<defs><radialGradient id="${n}g" gradientUnits="userSpaceOnUse" cx="${t.reflet[0]+4}" cy="${t.reflet[1]+6}" r="74"><stop offset="0" stop-color="${p(i,.55)}"/><stop offset=".45" stop-color="${i}"/><stop offset="1" stop-color="${f(i,.3)}"/></radialGradient><clipPath id="${n}k">${t.prims}</clipPath></defs>`,r.ombre&&(s+=`<ellipse class="figure-sol" cx="0" cy="${t.bas+5}" rx="30" ry="4.5" fill="${o}" fill-opacity=".35"/>`),s+='<g class="figure-bouge">',t.papillotes&&(s+=W(i)),s+=`<g fill="${o}" stroke="${o}" stroke-width="${c+7}" stroke-linejoin="round">${t.prims}</g>`,s+=`<g fill="url(#${n}g)"${c?` stroke="url(#${n}g)" stroke-width="${c}" stroke-linejoin="round"`:""}>${t.prims}</g>`,t.rayures&&(s+=_(i,n)),s+=`<ellipse cx="${t.reflet[0]}" cy="${t.reflet[1]}" rx="9" ry="5.2" transform="rotate(-32 ${t.reflet[0]} ${t.reflet[1]})" fill="#fff" fill-opacity=".5"/>`,u.bande&&(s+=u.bande(i,t,n)),s+=`<g transform="translate(0 ${l}) scale(${m})">`,F.joues&&(s+=J(i)),s+=`<g class="figure-regard"><g class="figure-yeux">${F.d(i)}</g></g>`,s+=`<g class="figure-ko">${y.map(b=>`<path class="figure-ko-croix" d="M${b-6},-6L${b+6},6M${b+6},-6L${b-6},6" stroke="${o}" stroke-width="4" stroke-linecap="round"/>`).join("")}</g>`,s+=O[e.bouche]?.()??O.sourire(),u.visage&&(s+=r.abimee&&e.accessoire!=="rousseur"?`<g class="figure-abimee-accessoire" transform="translate(2.5 4) rotate(13)">${u.visage(i,y)}${ee(e.accessoire,y)}</g>`:u.visage(i,y)),s+="</g>",u.corps&&(s+=r.abimee?`<g class="figure-abimee-accessoire" transform="rotate(28 0 ${t.cou})">${u.corps(i,t)}</g>`:u.corps(i,t)),x&&(s+=r.abimee?`<g class="figure-abimee-coiffe" transform="translate(-8 ${C+6}) scale(${j}) rotate(-24)">${x(i)}${K}</g>`:`<g transform="translate(0 ${C}) scale(${j})">${x(i)}</g>`),s+"</g></svg>"}var A=[{id:"ff5fa8",nom:"Rose"},{id:"ff5a63",nom:"Rouge"},{id:"ff8f6b",nom:"Corail"},{id:"ff9a3d",nom:"Orange"},{id:"ffc63d",nom:"Or"},{id:"9be15d",nom:"Pomme"},{id:"2ee6c8",nom:"Menthe"},{id:"1fb8de",nom:"Cyan"},{id:"6d8bff",nom:"Bleu"},{id:"a46bff",nom:"Violet"},{id:"f7a1ff",nom:"Orchid\xE9e"},{id:"e8dcff",nom:"Lavande"},{id:"fff1d6",nom:"Cr\xE8me"},{id:"3b4466",nom:"Nuit"}],H=[{id:"rond",nom:"Rond"},{id:"oeuf",nom:"\u0152uf"},{id:"goutte",nom:"Goutte"},{id:"pave",nom:"Pav\xE9"},{id:"fantome",nom:"Fant\xF4me"},{id:"nuage",nom:"Nuage"},{id:"etoile",nom:"\xC9toile"},{id:"bonbon",nom:"Bonbon"}],oe=[{id:"ronds",nom:"Ronds"},{id:"points",nom:"Points"},{id:"tarte",nom:"Tarte"},{id:"manga",nom:"Manga"},{id:"chat",nom:"Chat"},{id:"cyclope",nom:"Cyclope"},{id:"paupieres",nom:"Paupi\xE8res"},{id:"etoiles",nom:"\xC9toiles"}],ie=[{id:"sourire",nom:"Sourire"},{id:"rire",nom:"Rire"},{id:"lapin",nom:"Lapin"},{id:"oh",nom:"Oh !"},{id:"chat",nom:"Chat"},{id:"langue",nom:"Langue"},{id:"crocs",nom:"Crocs"},{id:"moue",nom:"Moue"}],ne=[{id:"aucune",nom:"Aucune"},{id:"couronne",nom:"Couronne"},{id:"haut",nom:"Haut-de-forme"},{id:"casquette",nom:"Casquette"},{id:"bonnet",nom:"Bonnet"},{id:"beret",nom:"B\xE9ret"},{id:"cornes",nom:"Cornes"},{id:"helice",nom:"H\xE9lice"}],se=[{id:"aucun",nom:"Aucun"},{id:"lunettes",nom:"Lunettes"},{id:"soleil",nom:"Solaires"},{id:"monocle",nom:"Monocle"},{id:"moustache",nom:"Moustache"},{id:"noeud",nom:"N\u0153ud"},{id:"echarpe",nom:"\xC9charpe"},{id:"rousseur",nom:"Rousseur"}];function ce(e){let r=2166136261;for(let t=0;t<e.length;t++)r^=e.charCodeAt(t),r=Math.imul(r,16777619);return r>>>0}function le(e){let r=e|0;return()=>{r=r+1831565813|0;let t=Math.imul(r^r>>>15,1|r);return t=t+Math.imul(t^t>>>7,61|t)^t,((t^t>>>14)>>>0)/4294967296}}var g=(e,r)=>e[Math.floor(r()*e.length)];function U(e,r=le(ce(e))){let t=r;return{couleur:g(A,t).id,forme:g(H,t).id,yeux:g(oe,t).id,bouche:g(ie,t).id,coiffe:t()<.3?"aucune":g(ne.slice(1),t).id,accessoire:t()<.45?"aucun":g(se.slice(1),t).id}}var ue=A.flatMap(e=>H.map(r=>`${e.id}.${r.id}`));return N(ae);})();
+</script>
+<script>var Bataille=(()=>{var b=Object.defineProperty;var C=Object.getOwnPropertyDescriptor;var $=Object.getOwnPropertyNames;var y=Object.prototype.hasOwnProperty;var I=(e,f)=>{for(var x in f)b(e,x,{get:f[x],enumerable:!0})},O=(e,f,x,r)=>{if(f&&typeof f=="object"||typeof f=="function")for(let t of $(f))!y.call(e,t)&&t!==x&&b(e,t,{get:()=>f[t],enumerable:!(r=C(f,t))||r.enumerable});return e};var B=e=>O(b({},"__esModule",{value:!0}),e);var X={};I(X,{APRES_LA_LIGNE_MS:()=>S,auCentieme:()=>_,avanceeDe:()=>M,batailleDe:()=>R,horlogeDe:()=>g});var w=[{id:"ff5fa8",nom:"Rose"},{id:"ff5a63",nom:"Rouge"},{id:"ff8f6b",nom:"Corail"},{id:"ff9a3d",nom:"Orange"},{id:"ffc63d",nom:"Or"},{id:"9be15d",nom:"Pomme"},{id:"2ee6c8",nom:"Menthe"},{id:"1fb8de",nom:"Cyan"},{id:"6d8bff",nom:"Bleu"},{id:"a46bff",nom:"Violet"},{id:"f7a1ff",nom:"Orchid\xE9e"},{id:"e8dcff",nom:"Lavande"},{id:"fff1d6",nom:"Cr\xE8me"},{id:"3b4466",nom:"Nuit"}],P=[{id:"rond",nom:"Rond"},{id:"oeuf",nom:"\u0152uf"},{id:"goutte",nom:"Goutte"},{id:"pave",nom:"Pav\xE9"},{id:"fantome",nom:"Fant\xF4me"},{id:"nuage",nom:"Nuage"},{id:"etoile",nom:"\xC9toile"},{id:"bonbon",nom:"Bonbon"}];var z=w.flatMap(e=>P.map(f=>`${e.id}.${f.id}`));var T=[{id:"legendaire",nom:"shiny",chance:.03,marque:"\u2605"},{id:"holo",nom:"or",chance:.1,marque:"\u25C6\u25C6"},{id:"foil",nom:"argent",chance:.17,marque:"\u25C6"},{id:"commune",nom:"bronze",chance:.7,marque:""}],K=new Set(T.map(e=>e.id));var v=[{id:"bip",nom:"Bip",role:"rapide, et ne doute de rien"},{id:"boulon",nom:"Boulon",role:"suit le troupeau"},{id:"pixel",nom:"Pixel",role:"talonne Bip"},{id:"watt",nom:"Watt",role:"parie toujours \xE0 fond"},{id:"octet",nom:"Octet",role:"suit le troupeau aussi"},{id:"circuit",nom:"Circuit",role:"lent, mais trouve souvent"},{id:"rouille",nom:"Rouille",role:"oublie parfois de r\xE9pondre"}];var i0=7*v.length;var L=500,N=1500,U=600,j=1500,k=350,H=100,V=900,q=1e3,S=200;function E(e,f){for(let x=1;x<e.length;x++){let[r,t]=e[x-1],[a,o]=e[x];if(o>t&&f<=o)return r+(Math.max(f,t)-t)/(o-t)*(a-r)}return e[e.length-1][0]}function R({reponses:e,ordre:f,vitesse:x}){let r=f.filter(n=>e[n]?.correct);if(r.length<2)return null;let t={};for(let n of r)t[n]=Math.max(0,e[n].ms);let a=r.map(n=>t[n]).sort((n,u)=>n-u),[o,i]=a,d=a[a.length-1],l=Math.max(1,i/N),s=[[0,0]],c=L,m=0;s.push([c,0]);let p=(n,u)=>{c+=u,m=n,s.push([c,m])},h=null;if(i-o<U){let n=Math.max(0,o-k),u=Math.min(d,i+H);n>0&&p(n,n/l);let A=c;p(u,Math.max((u-n)/l,j)),h={de:A,a:c}}else p(i,i/l);if(d>m){let n=d-m;p(d,n/Math.max(l,n/V))}let D={};for(let n of r)D[n]=E(s,t[n]);return{couloirs:r,temps:t,eclair:x&&r.includes(x)?x:null,exAequo:o===i,arrivees:D,decision:E(s,i),ralenti:h,duree:c+q,noeuds:s}}var _=e=>`${(e/1e3).toFixed(2).replace(".",",")} s`;function g(e,f){let x=e.noeuds;if(f<=0)return 0;for(let r=1;r<x.length;r++){let[t,a]=x[r-1],[o,i]=x[r];if(f<=o)return o===t?i:a+(f-t)/(o-t)*(i-a)}return x[x.length-1][1]}function M(e,f,x){let r=e.temps[f];return r===void 0?0:r===0?x>=e.arrivees[f]?1:0:Math.min(1,g(e,x)/r)}return B(X);})();
+</script>
+<script>
+(() => {
+  "use strict";
+  const NOMS = ["Tony", "Pierre", "Léa", "Sami", "Inès", "Malo", "Jade", "Noé"];
+  // Qui a bon, dans l'ordre où on les ajoute ; leurs temps, larges ou serrés.
+  const ORDRE_DES_JUSTES = [0, 2, 5, 1, 6, 3];
+  const TEMPS = { large: [4200, 2100, 6800, 3300, 7900, 5600], serre: [3610, 3420, 6800, 4100, 7900, 5600] };
+  const ETAT = { k: 4, ecart: "large" };
+  const L = 1600, H = 800, MARGE = 40;
+  const U = (v) => (v / 16).toFixed(3) + "cqw";
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const prog = (t, a, d) => clamp((t - a) / d);
+  const doux = (p) => (p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2);
+  const sortie = (p) => 1 - (1 - p) ** 3;
+  const rebond = (d, dur, h) => (d < 0 || d > dur ? 0 : h * Math.sin((Math.PI * d) / dur));
+  function versLeLong(a, b, p, courbe) {
+    const e = doux(p), x = a.x + (b.x - a.x) * e, y = a.y + (b.y - a.y) * e, dec = Math.sin(Math.PI * p) * courbe;
+    return { x: x - (b.y - a.y) * dec, y: y + (b.x - a.x) * dec };
+  }
+  const el = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
+  const placer = (e, x, y, extra = "", base = "translate(-50%, -50%)") => { e.style.left = U(x); e.style.top = U(y); e.style.transform = base + " " + extra; };
+  // L'hémicycle de l'Arène, à huit.
+  const N = 8, OUV = Math.PI, R = 560, CY = 178 + MARGE + R;
+  const siegeDe = (i) => { const phi = -OUV / 2 + (OUV * (i + 0.5)) / N; return { x: 800 + R * Math.sin(phi), y: CY - R * Math.cos(phi) }; };
+  const arc = (dec) => { const r = R + dec, p = OUV / 2 + 0.05; return `M${800 - r * Math.sin(p)},${CY - r * Math.cos(p)} A${r},${r} 0 0 1 ${800 + r * Math.sin(p)},${CY - r * Math.cos(p)}`; };
+  const pointille = (d, op = 0.22, w = 7, coul = "#ffeaf6") => `<path d="${d}" fill="none" stroke="${coul}" stroke-opacity="${op}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="0 17"/>`;
+  const TUILE = { x: 800, y: 470 + MARGE };
+  const K = 0.6, D = 100;
+  // La piste, au creux de l'arc : entre les sièges du milieu et le bas de la salle.
+  const PISTE = { x0: 480, x1: 1110, haut: 380 + MARGE, pas: (n) => Math.min(50, 260 / n) };
+
+  function course() {
+    const justes = ORDRE_DES_JUSTES.slice(0, ETAT.k);
+    const reponses = {};
+    NOMS.forEach((nom, i) => {
+      const k = justes.indexOf(i);
+      reponses[nom] = k >= 0 ? { correct: true, choice: "Canberra", ms: TEMPS[ETAT.ecart][k], confidence: "medium" } : { correct: false, choice: "Sydney", ms: 5000, confidence: "medium" };
+    });
+    const tries = justes.map((i) => NOMS[i]).sort((a, b) => reponses[a].ms - reponses[b].ms);
+    const vitesse = reponses[tries[0]].ms < reponses[tries[1]].ms ? tries[0] : null;
+    // L'ordre des couloirs : le classement d'avant la question — ici, celui de la table.
+    const b = Bataille.batailleDe({ reponses, ordre: NOMS, vitesse });
+    return { b, reponses, justes: justes.map((i) => NOMS[i]) };
+  }
+
+  // ---------- Les trois mises en scène ----------
+  // Chacune dit où est un coureur à l'instant t de la course (0 = départ de l'horloge, après la mise en place).
+  const MISE_EN_PLACE = 900;
+  const RETOUR = 700;
+  const VARIANTES = [
+    {
+      id: "piste", nom: "La Piste",
+      pitch: "La bonne tuile se déroule en piste à travers l'arène : un couloir par coureur, une ligne d'arrivée au pointillé. Tout le monde court la même distance, côte à côte.",
+      pour: ["La plus lisible : on compare des positions, comme au cent mètres.", "Un photo-finish s'y voit au ralenti, nez à nez."],
+      contre: ["La salle disparaît un moment derrière la piste.", "À six couloirs, la piste prend toute la hauteur du creux."],
+      decor(C) {
+        const n = C.b.couloirs.length, haut = PISTE.haut, pas = PISTE.pas(n);
+        let s = `<rect x="${PISTE.x0 - 50}" y="${haut}" width="${PISTE.x1 - PISTE.x0 + 110}" height="${n * pas}" rx="22" fill="#2ecc7e" fill-opacity=".1"/>`;
+        for (let k = 1; k < n; k++) s += `<path d="M${PISTE.x0 - 40},${haut + k * pas} L${PISTE.x1 + 50},${haut + k * pas}" stroke="#ffeaf6" stroke-opacity=".12" stroke-width="3"/>`;
+        s += pointille(`M${PISTE.x1},${haut - 10} L${PISTE.x1},${haut + n * pas + 10}`, 0.9, 9, "#ffc63d");
+        return s;
+      },
+      couloir(C, u) { const n = C.b.couloirs.length, k = C.b.couloirs.indexOf(u); return { y: PISTE.haut + PISTE.pas(n) * (k + 0.5) + 4 }; },
+      pose(C, u, t, depart, siege) {
+        const y = this.couloir(C, u).y;
+        const x0 = PISTE.x0, x1 = PISTE.x1;
+        if (t < 0) { const p = prog(t, -MISE_EN_PLACE, MISE_EN_PLACE - 100); const pos = versLeLong(depart, { x: x0, y }, p, 0.1); return { x: pos.x, y: pos.y - Math.sin(Math.PI * p) * 60, s: K }; }
+        const a = Bataille.avanceeDe(C.b, u, t);
+        if (t < C.b.duree) return { x: lerp(x0, x1, a) + (a >= 1 ? 30 * sortie(prog(t, C.b.arrivees[u], 300)) : 0), y: y - (a > 0 && a < 1 ? Math.abs(Math.sin(a * Math.PI * 7)) * 14 : 0), s: K };
+        const p = prog(t, C.b.duree + C.b.couloirs.indexOf(u) * 120, RETOUR); const pos = versLeLong({ x: x1 + 30, y }, siege, p, 0.15);
+        return { x: pos.x, y: pos.y - Math.sin(Math.PI * p) * 110, s: lerp(K, 1, doux(p)), assis: p >= 1 };
+      },
+      // Son temps s'inscrit derrière elle, sur son couloir.
+      etiquette(C, u) { return { x: PISTE.x1 - 90, y: this.couloir(C, u).y - 4 }; },
+    },
+    {
+      id: "retour", nom: "Le Retour chronométré",
+      pitch: "La course, c'est le retour à son siège. Chacun file de la bonne tuile vers sa place, sur son propre chemin au pointillé, et s'y pose quand l'horloge affiche son temps.",
+      pour: ["La salle ne change pas : on reste dans l'hémicycle du début à la fin.", "Pas de scène en plus : le retour des justes devient la course."],
+      contre: ["Les chemins n'ont pas la même longueur : on compare des arrivées, pas des positions.", "Un photo-finish se lit sur l'horloge plus que sur les figures."],
+      decor(C) { return C.justes.map((u) => { const s = siegeDe(NOMS.indexOf(u)); const m = { x: (TUILE.x + s.x) / 2, y: Math.min(TUILE.y, s.y) - 90 }; return pointille(`M${TUILE.x},${TUILE.y} Q${m.x},${m.y} ${s.x},${s.y - 46}`, 0.35, 6, "#2ecc7e"); }).join(""); },
+      pose(C, u, t, depart, siege) {
+        if (t < 0) return { x: depart.x, y: depart.y - rebond(t + MISE_EN_PLACE, 400, 20), s: K };
+        const a = Bataille.avanceeDe(C.b, u, t);
+        const m = { x: (TUILE.x + siege.x) / 2, y: Math.min(TUILE.y, siege.y) - 90 };
+        const q = (1 - a) * (1 - a), r = 2 * (1 - a) * a, w = a * a;
+        const x = q * depart.x + r * m.x + w * siege.x, y = q * depart.y + r * m.y + w * siege.y;
+        const pose = a >= 1 ? prog(t, C.b.arrivees[u], 300) : 0;
+        return { x, y: y - (a > 0 && a < 1 ? Math.abs(Math.sin(a * Math.PI * 5)) * 16 : 0) - rebond(t - C.b.arrivees[u], 300, 26), s: lerp(K, 1, a), assis: a >= 1 && pose >= 1 };
+      },
+      etiquette(C, u) { const s = siegeDe(NOMS.indexOf(u)); return { x: s.x, y: s.y - 128 }; },
+    },
+    {
+      id: "tour", nom: "Le Tour de l'arène",
+      pitch: "Un vélodrome : les coureurs partent du bout gauche de l'arc et en font le tour sur les gradins, chacun sur son anneau, jusqu'au bout droit. L'horloge est au centre.",
+      pour: ["Le plus spectaculaire : la course fait le tour de la salle.", "La courbe montre l'écart : on voit qui est devant dans le virage."],
+      contre: ["Les anneaux extérieurs sont plus longs : il faut tricher sur la distance.", "Les coureurs passent devant les sièges des autres."],
+      decor(C) {
+        const phi = -OUV / 2 + 0.2 + (OUV - 0.55), n = C.b.couloirs.length;
+        const r0 = R - 150 + 20, r1 = R - 150 - (n - 1) * 34 - 20;
+        return C.b.couloirs.map((_, k) => pointille(arc(-150 - k * 34), 0.28, 6, "#2ecc7e")).join("") +
+          pointille(`M${800 + r0 * Math.sin(phi)},${CY - r0 * Math.cos(phi) - 20} L${800 + r1 * Math.sin(phi)},${CY - r1 * Math.cos(phi) - 20}`, 0.9, 9, "#ffc63d");
+      },
+      point(C, u, a) { const k = C.b.couloirs.indexOf(u), r = R - 150 - k * 34, phi = -OUV / 2 + 0.2 + (OUV - 0.55) * a; return { x: 800 + r * Math.sin(phi), y: CY - r * Math.cos(phi) - 20 }; },
+      pose(C, u, t, depart, siege) {
+        const dep = this.point(C, u, 0);
+        if (t < 0) { const p = prog(t, -MISE_EN_PLACE, MISE_EN_PLACE - 100); const pos = versLeLong(depart, dep, p, 0.1); return { x: pos.x, y: pos.y - Math.sin(Math.PI * p) * 60, s: K }; }
+        const a = Bataille.avanceeDe(C.b, u, t);
+        if (t < C.b.duree) { const q = this.point(C, u, a); return { x: q.x, y: q.y - (a > 0 && a < 1 ? Math.abs(Math.sin(a * Math.PI * 9)) * 12 : 0), s: K }; }
+        const fin = this.point(C, u, 1);
+        const p = prog(t, C.b.duree + C.b.couloirs.indexOf(u) * 120, RETOUR); const pos = versLeLong(fin, siege, p, 0.15);
+        return { x: pos.x, y: pos.y - Math.sin(Math.PI * p) * 110, s: lerp(K, 1, doux(p)), assis: p >= 1 };
+      },
+      // Les temps se rangent sous l'horloge, dans l'ordre d'arrivée : à l'arrivée, les coureurs se serrent.
+      etiquette(C, u) { const rang = [...C.b.couloirs].sort((a, b) => C.b.temps[a] - C.b.temps[b]).indexOf(u); return { x: 800, y: 560 + MARGE + rang * 36 }; },
+    },
+  ];
+
+  // ---------- Construction et peinture ----------
+  const scenes = [];
+  const props = document.getElementById("props");
+  VARIANTES.forEach((V, k) => {
+    const sec = el("section", "prop", props);
+    sec.setAttribute("aria-labelledby", "t-" + V.id);
+    sec.innerHTML = `<div class="prop-tete"><span class="lettre" aria-hidden="true">${String.fromCharCode(65 + k)}</span><div><h2 id="t-${V.id}">${V.nom}</h2><p>${V.pitch}</p></div></div>
+      <div class="cadre"><div class="scene" role="img" aria-label="${V.nom} : la course des bonnes réponses dans l'hémicycle"></div></div>
+      <div class="commandes"><button class="bouton" type="button" data-r>↺ Rejouer</button><button class="bouton" type="button" data-p>Pause</button><input class="temps" type="range" min="0" max="1000" value="0" aria-label="Moment de la course ${V.nom}" id="t-${V.id}-temps"></div>
+      <div class="avis"><div><h3>Pour</h3><ul>${V.pour.map((x) => `<li>${x}</li>`).join("")}</ul></div><div><h3>Contre</h3><ul>${V.contre.map((x) => `<li>${x}</li>`).join("")}</ul></div></div>`;
+    const S = { V, racine: sec.querySelector(".scene"), curseur: sec.querySelector(".temps"), t: -MISE_EN_PLACE - 300, joue: true, attente: 0, visible: false };
+    sec.querySelector("[data-r]").onclick = () => { S.t = -MISE_EN_PLACE - 300; S.joue = true; maj(S); };
+    sec.querySelector("[data-p]").onclick = () => { S.joue = !S.joue; maj(S); };
+    S.curseur.oninput = () => { S.t = Number(S.curseur.value) - MISE_EN_PLACE - 300; S.joue = false; maj(S); peindre(S); };
+    S.bp = sec.querySelector("[data-p]");
+    new IntersectionObserver((es) => es.forEach((e) => (S.visible = e.isIntersecting)), { threshold: 0.2 }).observe(S.racine);
+    scenes.push(S);
+  });
+  const maj = (S) => (S.bp.textContent = S.joue ? "Pause" : "Lecture");
+
+  function construire(S) {
+    const C = course();
+    S.C = C;
+    const r = S.racine;
+    r.innerHTML = `<svg class="calque" viewBox="0 0 ${L} ${H}" aria-hidden="true">${pointille(arc(78))}${pointille(arc(-70), 0.12)}<g data-decor>${S.V.decor(C)}</g></svg>`;
+    S.decor = r.querySelector("[data-decor]");
+    const t = el("div", "tuile", r); t.textContent = "Canberra"; placer(t, TUILE.x, TUILE.y + 40);
+    S.tuile = t;
+    S.horloge = el("div", "horloge", r);
+    S.acteurs = NOMS.map((nom, i) => {
+      const s = siegeDe(i);
+      const juste = C.justes.includes(nom);
+      const a = el("div", "acteur", r);
+      a.innerHTML = (i === 0 ? `<div class="halo"></div>` : "") + Moteur.svgDeFigure(Moteur.figureTiree("joueur:" + nom), { id: `${S.V.id}${i}`, cadrage: "serre", label: nom });
+      if (!juste) a.style.filter = "grayscale(.85) brightness(.8)";
+      const p = el("div", "plaque" + (juste ? " v" : " r") + (i === 0 ? " moi" : ""), r);
+      p.innerHTML = `<span>${nom}${i === 0 ? " (toi)" : ""}</span>`;
+      placer(p, s.x, s.y + 16, "", "translate(-50%, 0)");
+      const tdp = juste ? el("div", "temps-de", r) : null;
+      // Au tour de l'arène, les temps se rangent loin des coureurs : ils portent leur nom.
+      if (tdp) tdp.textContent = (S.V.id === "tour" ? nom + " · " : "") + Bataille.auCentieme(C.reponses[nom].ms);
+      // Le départ : sa place sur la bonne tuile, en rang.
+      const kk = C.justes.indexOf(nom);
+      const depart = { x: TUILE.x + (kk - (C.justes.length - 1) / 2) * 56, y: TUILE.y + 10 };
+      return { nom, i, juste, a, p, tdp, siege: { x: s.x, y: s.y - 46 }, depart };
+    });
+    S.sticker = el("div", "sticker", r); S.sticker.textContent = C.b.eclair ? "Éclair ⚡" : "Ex æquo";
+    S.fin = C.b.duree + RETOUR + C.b.couloirs.length * 120 + 1200;
+    S.curseur.max = String(S.fin + MISE_EN_PLACE + 300);
+  }
+
+  function peindre(S) {
+    const { C, V } = S, t = S.t, b = C.b;
+    S.tuile.style.opacity = V.id === "retour" ? "1" : String(1 - prog(t, -MISE_EN_PLACE, 400) + prog(t, b.duree, 500));
+    const h = Bataille.horlogeDe(b, t);
+    const enRalenti = b.ralenti && t >= b.ralenti.de && t < b.ralenti.a;
+    S.horloge.innerHTML = (t < 0 ? "0,00 s" : Bataille.auCentieme(h)) + (enRalenti ? "<small>Photo-finish</small>" : "");
+    placer(S.horloge, 800, V.id === "tour" ? 470 + MARGE : 700 + MARGE);
+    if (S.decor) S.decor.style.opacity = V.id === "retour" ? String(1 - prog(t, b.duree, 600)) : String(prog(t, -MISE_EN_PLACE, 400) * (1 - prog(t, b.duree, 500)));
+    S.horloge.style.opacity = String(prog(t, -500, 300) * (1 - prog(t, b.duree, 400)));
+    for (const A of S.acteurs) {
+      let pos = { x: A.siege.x, y: A.siege.y, s: 1 };
+      if (A.juste) pos = V.pose(C, A.nom, t, A.depart, A.siege);
+      placer(A.a, pos.x, pos.y, `scale(${pos.s})`);
+      A.a.style.zIndex = String(20 + Math.round(pos.y / 10));
+      if (A.tdp) {
+        const passe = t >= b.arrivees[A.nom];
+        const e = V.etiquette(C, A.nom);
+        placer(A.tdp, e.x, e.y, `scale(${passe ? lerp(1.5, 1, sortie(prog(t, b.arrivees[A.nom], 250))) : 0})`);
+        A.tdp.style.opacity = passe && (V.id === "retour" || t < b.duree + 300) ? "1" : "0";
+      }
+    }
+    const ts = b.decision + Bataille.APRES_LA_LIGNE_MS;
+    const g = b.eclair ? S.acteurs.find((A) => A.nom === b.eclair) : null;
+    const ou = g ? V.pose(C, g.nom, Math.min(t, b.duree - 1), g.depart, g.siege) : { x: 800, y: 300 };
+    placer(S.sticker, ou.x + 95, ou.y - 105, `rotate(-6deg) scale(${t < ts ? 0 : lerp(1.7, 1, sortie(prog(t, ts, 260)))})`);
+    S.sticker.style.opacity = t < ts || t > b.duree + 200 ? "0" : "1";
+    S.curseur.value = String(Math.round(t + MISE_EN_PLACE + 300));
+  }
+
+  const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tout() {
+    for (const S of scenes) { construire(S); S.t = reduit ? S.C.b.decision + 400 : -MISE_EN_PLACE - 300; S.joue = !reduit; S.attente = 0; maj(S); peindre(S); }
+    document.querySelectorAll("#choix-k button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.k) === ETAT.k)));
+    document.querySelectorAll("#choix-e button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.e === ETAT.ecart)));
+  }
+  const segK = document.getElementById("choix-k");
+  for (let k = 2; k <= 6; k++) { const b = el("button", "", segK); b.type = "button"; b.id = "k-" + k; b.dataset.k = String(k); b.textContent = String(k); b.setAttribute("aria-label", k + " bonnes réponses"); b.onclick = () => { ETAT.k = k; tout(); }; }
+  document.querySelectorAll("#choix-e button").forEach((b) => (b.onclick = () => { ETAT.ecart = b.dataset.e; tout(); }));
+
+  let avant = performance.now();
+  function boucle(now) {
+    const dt = Math.min(64, now - avant); avant = now;
+    for (const S of scenes) {
+      if (!S.joue || !S.visible) continue;
+      if (S.t >= S.fin) { S.attente += dt; if (S.attente > 1500) { S.t = -MISE_EN_PLACE - 300; S.attente = 0; } }
+      else S.t = Math.min(S.fin, S.t + dt);
+      peindre(S);
+    }
+    requestAnimationFrame(boucle);
+  }
+  tout();
+  requestAnimationFrame(boucle);
+  window.__course = { scenes, peindre };
+})();
+</script>

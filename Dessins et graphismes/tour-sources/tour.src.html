@@ -1,0 +1,405 @@
+<title>Le Tour de l'arène</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Modak&display=swap">
+<style>
+/* Mise en page : trois scènes 2:1 du même tour de l'arène, pilotées par trois réglages
+   communs (combien de coureurs, écart, allure). La course est le vrai moteur de la
+   bataille au temps ; seule la façon de la montrer change d'une scène à l'autre. */
+:root {
+  color-scheme: dark;
+  --fond: #1a0e2e;
+  --fond-2: #140a24;
+  --carte: #291645;
+  --encre: #ffeaf6;
+  --sourd: #b795d8;
+  --trait: #3d2560;
+  --or: #ffc63d;
+  --vert: #2ecc7e;
+  --rouge: #ff5a63;
+  --magie: #a46bff;
+  --nuit: #2b0f52;
+  --affiche: "Modak", "Baloo 2", system-ui, sans-serif;
+  --texte: "Geist", ui-sans-serif, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--fond); color: var(--encre); font-family: var(--texte); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; }
+.page { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+header { padding-top: 40px; display: grid; gap: 12px; }
+.sur-titre { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--sourd); font-weight: 600; }
+h1 { font-family: var(--affiche); font-weight: 400; font-size: clamp(44px, 8vw, 84px); line-height: .92; margin: 0;
+  -webkit-text-stroke: 3px var(--nuit); paint-order: stroke fill; color: var(--or); text-wrap: balance; }
+h2 { font-family: var(--affiche); font-weight: 400; font-size: clamp(30px, 4.6vw, 44px); line-height: 1; margin: 0; text-wrap: balance; }
+h3 { font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--sourd); margin: 0 0 6px; font-weight: 600; }
+p { margin: 0; }
+.chapeau { max-width: 68ch; font-size: 17px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--fond); }
+.reglages { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--fond) 92%, transparent);
+  backdrop-filter: blur(6px); border-bottom: 1px solid var(--trait);
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 10px max(16px, env(safe-area-inset-left, 0px)); }
+.reglages .ligne { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.groupe { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.groupe > span { font-size: 12px; color: var(--sourd); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.seg { display: inline-flex; border: 2px solid var(--trait); border-radius: 999px; overflow: hidden; background: var(--fond-2); }
+.seg button { font: inherit; font-weight: 800; font-size: 14px; color: var(--sourd); background: none; border: 0; padding: 5px 11px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.seg button[aria-pressed="true"] { background: var(--or); color: var(--nuit); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--magie); outline-offset: 2px; }
+.prop { display: grid; gap: 14px; }
+.prop-tete { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.lettre { font-family: var(--affiche); font-size: 36px; line-height: 1; color: var(--nuit); background: var(--or); border-radius: 12px; width: 48px; height: 48px; display: grid; place-items: center; flex: none; }
+.prop-tete div { min-width: 0; flex: 1; display: grid; gap: 4px; }
+.prop-tete p { color: var(--sourd); max-width: 76ch; }
+.cadre { overflow-x: auto; border-radius: 22px; }
+.scene { container-type: inline-size; position: relative; width: 100%; min-width: 640px; aspect-ratio: 2 / 1; overflow: hidden; border-radius: 22px; border: 3px solid var(--trait);
+  background: radial-gradient(ellipse 70% 55% at 50% 100%, color-mix(in srgb, var(--magie) 20%, transparent), transparent 70%), #1d1033; }
+.scene > * { position: absolute; left: 0; top: 0; }
+.calque { width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.commandes { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.bouton { font: inherit; font-weight: 800; font-size: 14px; background: var(--carte); color: var(--encre); border: 2px solid var(--trait); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.temps { flex: 1; min-width: 160px; accent-color: var(--or); }
+.avis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .avis { grid-template-columns: 1fr; } }
+.avis div { background: var(--carte); border-radius: 14px; padding: 12px 14px; }
+.avis ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
+.note { background: var(--fond-2); border: 2px dashed var(--trait); border-radius: 18px; padding: 16px 20px; display: grid; gap: 8px; }
+.note p { max-width: 76ch; }
+.reco { background: var(--carte); border: 2px solid var(--or); border-radius: 18px; padding: 16px 20px; display: grid; gap: 8px; }
+.reco p { max-width: 76ch; }
+
+/* Pièces de la scène — 1 u = 1/1600 de la largeur */
+.acteur { width: 6.25cqw; height: 6.25cqw; transform-origin: 50% 80%; }
+.acteur svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.acteur .halo { position: absolute; inset: -40%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--or) 45%, transparent), transparent 62%); z-index: -1; }
+.maillot { width: 5.4cqw; height: 5.4cqw; transform: translate(-50%, -50%); border-radius: 50%; border: .35cqw solid var(--or); box-shadow: 0 0 1.6cqw color-mix(in srgb, var(--or) 70%, transparent); opacity: 0; z-index: 40; }
+.place { transform: translate(-50%, -50%); width: 2.4cqw; height: 2.4cqw; border-radius: 50%; display: grid; place-items: center; z-index: 60;
+  background: var(--encre); color: var(--nuit); font-weight: 900; font-size: 1.4cqw; font-variant-numeric: tabular-nums; border: .2cqw solid var(--nuit); opacity: 0; }
+.place.premiere { background: var(--or); }
+.plaque { transform: translate(-50%, 0); white-space: nowrap; display: flex; align-items: center; gap: .45cqw; z-index: 50;
+  background: var(--fond-2); border: .15cqw solid var(--trait); border-radius: 999px; padding: .2cqw .8cqw; font-size: 1.4cqw; font-weight: 800; }
+.plaque.v { background: var(--vert); color: var(--nuit); }
+.plaque.r { background: var(--rouge); color: var(--nuit); }
+.plaque.moi { border-color: var(--or); }
+.tuile { transform: translate(-50%, -50%); background: var(--vert); color: var(--nuit); border-radius: 1.4cqw; box-shadow: 0 0 0 .3cqw var(--encre); font-weight: 900; font-size: 1.9cqw; padding: .5cqw 1.1cqw; }
+.horloge { transform: translate(-50%, -50%); font-family: var(--affiche); font-size: 5.2cqw; line-height: 1; color: var(--encre); -webkit-text-stroke: .35cqw var(--nuit); paint-order: stroke fill; font-variant-numeric: tabular-nums; z-index: 60; white-space: nowrap; display: grid; justify-items: center; }
+.horloge small { font-family: var(--texte); font-size: 1.2cqw; -webkit-text-stroke: 0; color: var(--or); letter-spacing: .12em; text-transform: uppercase; font-weight: 800; }
+.temps-de { transform: translate(-50%, -50%); font-weight: 900; font-size: 1.45cqw; background: var(--encre); color: var(--nuit); border-radius: 999px; padding: .1cqw .7cqw; z-index: 55; font-variant-numeric: tabular-nums; white-space: nowrap; opacity: 0; }
+.drapeau { transform: translate(-50%, -100%); font-weight: 900; font-size: 1.3cqw; background: var(--encre); color: var(--nuit); border-radius: .5cqw; padding: .05cqw .5cqw; z-index: 65; white-space: nowrap; font-variant-numeric: tabular-nums; opacity: 0; }
+.sticker { transform: translate(-50%, -50%); white-space: nowrap; background: var(--or); color: var(--nuit); border-radius: .8cqw; padding: .35cqw .9cqw;
+  font-family: var(--affiche); font-size: 2.2cqw; line-height: 1.1; box-shadow: 0 0 0 .25cqw #fff, 0 .5cqw .8cqw rgba(0,0,0,.4); z-index: 70; opacity: 0; }
+</style>
+
+<div class="page">
+  <header>
+    <div class="sur-titre">Tricky Quiz · l'Arène du Multijoueur · propositions du 17 novembre 2026</div>
+    <h1>Le Tour de l'arène</h1>
+    <p class="chapeau">Le même tour de l'arène, plus lent et sans sautiller. Les figures glissent sur leur anneau, penchées vers l'avant, et chaque scène montre autrement qui est devant. Règle l'allure en haut : « Celle du jeu » est ce que tu as vu, trop rapide. « Posée » double et demie le temps de la course, « Lente » le quadruple.</p>
+  </header>
+
+  <div class="reglages" role="region" aria-label="Réglages communs">
+    <div class="ligne">
+      <div class="groupe"><span id="lbl-k">Coureurs</span><div class="seg" id="choix-k" role="group" aria-labelledby="lbl-k"></div></div>
+      <div class="groupe"><span id="lbl-e">Écart</span><div class="seg" id="choix-e" role="group" aria-labelledby="lbl-e">
+        <button type="button" id="e-large" data-e="large">Large</button><button type="button" id="e-serre" data-e="serre">Photo-finish</button></div></div>
+      <div class="groupe"><span id="lbl-a">Allure</span><div class="seg" id="choix-a" role="group" aria-labelledby="lbl-a">
+        <button type="button" id="a-1" data-a="1">Celle du jeu</button><button type="button" id="a-2" data-a="2.5">Posée</button><button type="button" id="a-4" data-a="4">Lente</button></div></div>
+    </div>
+  </div>
+
+  <section class="note" aria-labelledby="t-note">
+    <h3 id="t-note">Pourquoi ça se lit mal aujourd'hui</h3>
+    <p>Dans la bataille au temps de Pierre, chacun avance au rythme « horloge ÷ son temps de réponse ». La plus rapide est donc devant dès le premier instant, et personne ne double personne. Ce qui empêchait de le voir : les sautillements, qui font monter et descendre les figures plus qu'elles n'avancent, et les anneaux de longueurs différentes, qui rendent les écarts difficiles à comparer. Les trois scènes ci-dessous les font glisser, et ajoutent chacune un repère pour lire l'avance.</p>
+  </section>
+
+  <div id="props" style="display:grid;gap:56px"></div>
+
+  <section class="reco" aria-labelledby="t-reco">
+    <h3 id="t-reco">Mon avis</h3>
+    <p><b>B, Les Places</b>, à l'allure posée : un chiffre au-dessus de chaque figure et un maillot d'or sur la tête de course. On sait qui mène en une demi-seconde, même à six. Les traînées de A s'y ajoutent bien, si tu veux plus de spectacle.</p>
+    <p><b>C, Le Cadran</b> est la plus juste, mais elle change le sens de la course : tout le monde avance ensemble, et c'est celle qui s'arrête la première qui gagne. Il faut le comprendre une fois.</p>
+  </section>
+</div>
+
+<script src="moteur.js"></script>
+<script src="bataille.js"></script>
+<script>
+(() => {
+  "use strict";
+  const NOMS = ["Tony", "Pierre", "Léa", "Sami", "Inès", "Malo", "Jade", "Noé"];
+  const ORDRE_DES_JUSTES = [0, 2, 5, 1, 6, 3];
+  const TEMPS = { large: [4200, 2100, 6800, 3300, 7900, 5600], serre: [3610, 3420, 6800, 4100, 7900, 5600] };
+  const ETAT = { k: 4, ecart: "large", allure: 2.5 };
+  const L = 1600, H = 800, MARGE = 40, K = 0.6;
+  const U = (v) => (v / 16).toFixed(3) + "cqw";
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const prog = (t, a, d) => clamp((t - a) / d);
+  const doux = (p) => (p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2);
+  const sortie = (p) => 1 - (1 - p) ** 3;
+  function versLeLong(a, b, p, courbe) {
+    const e = doux(p), x = a.x + (b.x - a.x) * e, y = a.y + (b.y - a.y) * e, dec = Math.sin(Math.PI * p) * courbe;
+    return { x: x - (b.y - a.y) * dec, y: y + (b.x - a.x) * dec };
+  }
+  const el = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
+  const placer = (e, x, y, extra = "", base = "translate(-50%, -50%)") => { e.style.left = U(x); e.style.top = U(y); e.style.transform = base + " " + extra; };
+  const N = 8, OUV = Math.PI, R = 560, CY = 178 + MARGE + R;
+  const siegeDe = (i) => { const phi = -OUV / 2 + (OUV * (i + 0.5)) / N; return { x: 800 + R * Math.sin(phi), y: CY - R * Math.cos(phi) }; };
+  const arc = (dec) => { const r = R + dec, p = OUV / 2 + 0.05; return `M${800 - r * Math.sin(p)},${CY - r * Math.cos(p)} A${r},${r} 0 0 1 ${800 + r * Math.sin(p)},${CY - r * Math.cos(p)}`; };
+  const pointille = (d, op = 0.22, w = 7, coul = "#ffeaf6", pas = 17) => `<path d="${d}" fill="none" stroke="${coul}" stroke-opacity="${op}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="0 ${pas}"/>`;
+  const TUILE = { x: 800, y: 510 };
+  const HORLOGE = { x: 800, y: 640 };
+  const ECART = 34;
+  // L'anneau k, à l'avancée a — comme lib/multi/arene.ts (`pointDeLAnneau`).
+  const rayonDe = (k) => R - 150 - k * ECART;
+  const angleDe = (a) => -OUV / 2 + OUV * (0.12 + 0.76 * a);
+  const pointDe = (k, a) => { const r = rayonDe(k), phi = angleDe(a); return { x: 800 + r * Math.sin(phi), y: CY - r * Math.cos(phi) - 20 }; };
+  const chemin = (k, a0, a1, pas = 48) => { let d = ""; const n = Math.max(1, Math.round(pas * (a1 - a0))); for (let i = 0; i <= n; i++) { const q = pointDe(k, lerp(a0, a1, i / n)); d += `${i ? "L" : "M"}${q.x.toFixed(1)},${(q.y + 26).toFixed(1)}`; } return d; };
+
+  function course() {
+    const justes = ORDRE_DES_JUSTES.slice(0, ETAT.k);
+    const reponses = {};
+    NOMS.forEach((nom, i) => {
+      const k = justes.indexOf(i);
+      reponses[nom] = k >= 0 ? { correct: true, choice: "Canberra", ms: TEMPS[ETAT.ecart][k], confidence: "medium" } : { correct: false, choice: "Sydney", ms: 5000, confidence: "medium" };
+    });
+    const tries = justes.map((i) => NOMS[i]).sort((a, b) => reponses[a].ms - reponses[b].ms);
+    const vitesse = reponses[tries[0]].ms < reponses[tries[1]].ms ? tries[0] : null;
+    const b = Bataille.batailleDe({ reponses, ordre: NOMS, vitesse });
+    return { b, reponses, justes: justes.map((i) => NOMS[i]), f: ETAT.allure };
+  }
+  // L'allure étire toute la bataille : son horloge, ses arrivées, son ralenti.
+  const horloge = (C, t) => Bataille.horlogeDe(C.b, t / C.f);
+  const avancee = (C, u, t) => Bataille.avanceeDe(C.b, u, t / C.f);
+  const arrivee = (C, u) => C.b.arrivees[u] * C.f;
+  const duree = (C) => C.b.duree * C.f;
+  const decision = (C) => C.b.decision * C.f;
+  const MISE_EN_PLACE = 900, RETOUR = 700;
+
+  // ---------- Les trois façons de lire l'avance ----------
+  const VARIANTES = [
+    {
+      id: "trainees", nom: "Les Traînées",
+      pitch: "Chaque figure glisse sur son anneau et laisse derrière elle un pointillé de sa couleur. La plus longue traînée, c'est la tête de course : on compare des longueurs, comme des barres qui se remplissent.",
+      pour: ["Lisible sans rien lire : la plus longue traînée mène.", "C'est le pointillé de tes dessins, en mouvement."],
+      contre: ["Les anneaux du dedans sont plus courts : à avance égale, la traînée intérieure paraît plus courte.", "Six traînées de six couleurs, ça fait beaucoup."],
+      traines: true, places: false,
+    },
+    {
+      id: "places", nom: "Les Places",
+      pitch: "Un chiffre flotte au-dessus de chaque figure : sa place dans la course, 1, 2, 3… La tête de course porte un maillot d'or. On sait qui mène avant même de regarder les anneaux.",
+      pour: ["On sait qui mène en une demi-seconde, même à six.", "Le maillot d'or passe de la course au podium sans rien expliquer."],
+      contre: ["Les places ne changent jamais pendant la course : la plus rapide mène de bout en bout.", "Un chiffre de plus au-dessus de chaque tête."],
+      traines: false, places: true,
+    },
+    {
+      id: "cadran", nom: "Le Cadran",
+      pitch: "L'arène devient un chronomètre : les anneaux sont gradués en secondes, et tout le monde avance ensemble, au pas de l'horloge. Quand l'horloge atteint ton temps de réponse, tu t'arrêtes et ton drapeau se plante. La première plantée a gagné.",
+      pour: ["Tout le monde côte à côte : aucune comparaison de vitesses à faire.", "Les graduations disent le vrai temps : 2 s, 4 s, 6 s…"],
+      contre: ["Le sens de la course s'inverse : on gagne en s'arrêtant la première.", "Celle qui a répondu le plus lentement fait le tour entier seule."],
+      traines: false, places: false, cadran: true,
+    },
+  ];
+
+  // L'avancée sur l'anneau : la course de Pierre, ou au pas de l'horloge pour le cadran.
+  function avanceeDe(V, C, u, t) {
+    if (!V.cadran) return avancee(C, u, t);
+    const max = Math.max(...C.b.couloirs.map((x) => C.b.temps[x]));
+    return Math.min(horloge(C, t), C.b.temps[u]) / max;
+  }
+  function arriveeDe(V, C, u) {
+    if (!V.cadran) return arrivee(C, u);
+    // L'instant où l'horloge affiche son temps : là où son couloir passait sa ligne.
+    return arrivee(C, u);
+  }
+
+  const scenes = [];
+  const props = document.getElementById("props");
+  VARIANTES.forEach((V, k) => {
+    const sec = el("section", "prop", props);
+    sec.setAttribute("aria-labelledby", "t-" + V.id);
+    sec.innerHTML = `<div class="prop-tete"><span class="lettre" aria-hidden="true">${String.fromCharCode(65 + k)}</span><div><h2 id="t-${V.id}">${V.nom}</h2><p>${V.pitch}</p></div></div>
+      <div class="cadre"><div class="scene" role="img" aria-label="${V.nom} : le tour de l'arène"></div></div>
+      <div class="commandes"><button class="bouton" type="button" data-r>↺ Rejouer</button><button class="bouton" type="button" data-p>Pause</button><input class="temps" type="range" min="0" max="1000" value="0" aria-label="Moment de la course ${V.nom}" id="t-${V.id}-temps"></div>
+      <div class="avis"><div><h3>Pour</h3><ul>${V.pour.map((x) => `<li>${x}</li>`).join("")}</ul></div><div><h3>Contre</h3><ul>${V.contre.map((x) => `<li>${x}</li>`).join("")}</ul></div></div>`;
+    const S = { V, racine: sec.querySelector(".scene"), curseur: sec.querySelector(".temps"), t: -MISE_EN_PLACE - 300, joue: true, attente: 0, visible: false };
+    sec.querySelector("[data-r]").onclick = () => { S.t = -MISE_EN_PLACE - 300; S.joue = true; maj(S); };
+    sec.querySelector("[data-p]").onclick = () => { S.joue = !S.joue; maj(S); };
+    S.curseur.oninput = () => { S.t = Number(S.curseur.value) - MISE_EN_PLACE - 300; S.joue = false; maj(S); peindre(S); };
+    S.bp = sec.querySelector("[data-p]");
+    new IntersectionObserver((es) => es.forEach((e) => (S.visible = e.isIntersecting)), { threshold: 0.2 }).observe(S.racine);
+    scenes.push(S);
+  });
+  const maj = (S) => (S.bp.textContent = S.joue ? "Pause" : "Lecture");
+
+  function construire(S) {
+    const C = course(), V = S.V;
+    S.C = C;
+    const r = S.racine;
+    const n = C.b.couloirs.length;
+    let decor = `${pointille(arc(78))}${pointille(arc(-70), 0.12)}<g data-decor>`;
+    for (let k = 0; k < n; k++) decor += pointille(chemin(k, 0, 1), 0.22, 6, "#2ecc7e");
+    // La ligne d'arrivée, d'un anneau à l'autre.
+    const a = pointDe(0, 1), b = pointDe(n - 1, 1);
+    if (!V.cadran) decor += pointille(`M${a.x + 14},${a.y + 46} L${b.x - 10},${b.y + 6}`, 0.9, 9, "#ffc63d");
+    // Les graduations du cadran : une par seconde, à l'extérieur des anneaux.
+    if (V.cadran) {
+      const max = Math.max(...C.b.couloirs.map((x) => C.b.temps[x]));
+      for (let s = 0; s * 1000 <= max; s++) {
+        const p = (s * 1000) / max, phi = angleDe(p), r0 = rayonDe(0) + 22, r1 = rayonDe(0) + (s % 2 ? 34 : 46);
+        const x0 = 800 + r0 * Math.sin(phi), y0 = CY - r0 * Math.cos(phi) + 6, x1 = 800 + r1 * Math.sin(phi), y1 = CY - r1 * Math.cos(phi) + 6;
+        decor += `<path d="M${x0},${y0} L${x1},${y1}" stroke="#ffeaf6" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>`;
+        if (s % 2 === 0) { const r2 = rayonDe(0) + 70; decor += `<text x="${800 + r2 * Math.sin(phi)}" y="${CY - r2 * Math.cos(phi) + 14}" fill="#ffeaf6" fill-opacity=".7" font-size="24" font-weight="800" text-anchor="middle" font-family="Geist, sans-serif">${s} s</text>`; }
+      }
+      decor += `<path data-aiguille d="" stroke="#ffc63d" stroke-width="6" stroke-linecap="round" stroke-opacity=".85"/>`;
+    }
+    decor += `</g><g data-traines></g>`;
+    r.innerHTML = `<svg class="calque" viewBox="0 0 ${L} ${H}" aria-hidden="true">${decor}</svg>`;
+    S.decor = r.querySelector("[data-decor]");
+    S.traines = r.querySelector("[data-traines]");
+    S.aiguille = r.querySelector("[data-aiguille]");
+    const t = el("div", "tuile", r); t.textContent = "Canberra"; placer(t, TUILE.x, TUILE.y);
+    S.tuile = t;
+    S.horloge = el("div", "horloge", r); S.horloge.innerHTML = `<span></span><small>Photo-finish</small>`;
+    S.chrono = S.horloge.firstChild; S.ralenti = S.horloge.lastChild;
+    S.maillot = el("div", "maillot", r);
+    S.acteurs = NOMS.map((nom, i) => {
+      const s = siegeDe(i);
+      const juste = C.justes.includes(nom);
+      const fig = Moteur.figureTiree("joueur:" + nom);
+      const a = el("div", "acteur", r);
+      a.innerHTML = (i === 0 ? `<div class="halo"></div>` : "") + Moteur.svgDeFigure(fig, { id: `${V.id}${i}`, cadrage: "serre", label: nom });
+      if (!juste) a.style.filter = "grayscale(.85) brightness(.8)";
+      const p = el("div", "plaque" + (juste ? " v" : " r") + (i === 0 ? " moi" : ""), r);
+      p.innerHTML = `<span>${nom}${i === 0 ? " (toi)" : ""}</span>`;
+      placer(p, s.x, s.y + 16, "", "translate(-50%, 0)");
+      const kk = C.justes.indexOf(nom);
+      const A = { nom, i, juste, a, siege: { x: s.x, y: s.y - 46 }, depart: { x: TUILE.x + (kk - (C.justes.length - 1) / 2) * 56, y: TUILE.y - 20 }, couleur: "#" + fig.couleur };
+      if (juste) {
+        A.temps = el("div", V.cadran ? "drapeau" : "temps-de", r);
+        A.temps.textContent = (V.cadran ? "" : nom + " · ") + Bataille.auCentieme(C.reponses[nom].ms);
+        if (V.places) { A.place = el("div", "place", r); }
+        if (V.traines) { A.trainee = document.createElementNS("http://www.w3.org/2000/svg", "path"); S.traines.appendChild(A.trainee);
+          A.trainee.setAttribute("fill", "none"); A.trainee.setAttribute("stroke", A.couleur); A.trainee.setAttribute("stroke-width", "11"); A.trainee.setAttribute("stroke-linecap", "round"); A.trainee.setAttribute("stroke-dasharray", "0 15"); }
+      }
+      return A;
+    });
+    S.sticker = el("div", "sticker", r); S.sticker.textContent = C.b.eclair ? "Éclair ⚡" : "Ex æquo";
+    S.fin = duree(C) + RETOUR + C.b.couloirs.length * 120 + 1400;
+    S.curseur.max = String(S.fin + MISE_EN_PLACE + 300);
+  }
+
+  function pose(S, A, t) {
+    const { C, V } = S, k = C.b.couloirs.indexOf(A.nom);
+    if (t < 0) {
+      const p = prog(t, -MISE_EN_PLACE, MISE_EN_PLACE - 100);
+      const pos = versLeLong(A.depart, pointDe(k, 0), p, 0.1);
+      return { x: pos.x, y: pos.y - Math.sin(Math.PI * p) * 60, s: K, rot: 0 };
+    }
+    if (t < duree(C)) {
+      const a = avanceeDe(V, C, A.nom, t);
+      const q = pointDe(k, a);
+      // Elle glisse, penchée vers l'avant tant qu'elle avance, et se redresse arrivée.
+      const roule = a > 0 && a < 1 && (!V.cadran || horloge(C, t) < C.b.temps[A.nom]);
+      return { x: q.x, y: q.y, s: K, rot: roule ? 9 + Math.sin(t / 140 + k) * 2.5 : 0, a };
+    }
+    const fin = pointDe(k, avanceeDe(V, C, A.nom, duree(C) - 1));
+    const p = prog(t, duree(C) + k * 120, RETOUR);
+    const pos = versLeLong(fin, A.siege, p, 0.15);
+    return { x: pos.x, y: pos.y - Math.sin(Math.PI * p) * 110, s: lerp(K, 1, doux(p)), rot: 0 };
+  }
+
+  function peindre(S) {
+    const { C, V } = S, t = S.t, b = C.b;
+    const visible = prog(t, -MISE_EN_PLACE, 400) * (1 - prog(t, duree(C), 600));
+    S.decor.style.opacity = String(visible); S.traines.style.opacity = String(visible);
+    S.tuile.style.opacity = String(1 - 0.75 * visible);
+    const h = horloge(C, Math.max(0, t));
+    const enRalenti = b.ralenti && t / C.f >= b.ralenti.de && t / C.f < b.ralenti.a;
+    S.chrono.textContent = Bataille.auCentieme(t < 0 ? 0 : h);
+    S.ralenti.style.opacity = enRalenti ? "1" : "0";
+    placer(S.horloge, HORLOGE.x, HORLOGE.y);
+    S.horloge.style.opacity = String(visible);
+    if (S.aiguille) {
+      const max = Math.max(...b.couloirs.map((x) => b.temps[x]));
+      const phi = angleDe(Math.min(1, h / max)), r0 = rayonDe(b.couloirs.length - 1) - 40, r1 = rayonDe(0) + 46;
+      S.aiguille.setAttribute("d", `M${800 + r0 * Math.sin(phi)},${CY - r0 * Math.cos(phi) + 6} L${800 + r1 * Math.sin(phi)},${CY - r1 * Math.cos(phi) + 6}`);
+    }
+    // Les places : rangées par avancée — la plus rapide mène de bout en bout.
+    const enCourse = S.acteurs.filter((A) => A.juste);
+    const avances = Object.fromEntries(enCourse.map((A) => [A.nom, t < 0 ? 0 : avanceeDe(V, C, A.nom, t)]));
+    const ordre = [...enCourse].sort((x, y) => avances[y.nom] - avances[x.nom] || C.reponses[x.nom].ms - C.reponses[y.nom].ms);
+    const rangs = new Map(ordre.map((A, r) => [A.nom, r]));
+    const parTemps = [...enCourse].sort((x, y) => C.reponses[x.nom].ms - C.reponses[y.nom].ms);
+    for (const A of S.acteurs) {
+      let p = { x: A.siege.x, y: A.siege.y, s: 1, rot: 0 };
+      if (A.juste) p = pose(S, A, t);
+      placer(A.a, p.x, p.y, `scale(${p.s}) rotate(${p.rot.toFixed(1)}deg)`);
+      A.a.style.zIndex = String(20 + Math.round(p.y / 10));
+      if (!A.juste) continue;
+      const k = b.couloirs.indexOf(A.nom);
+      const passe = t >= arriveeDe(V, C, A.nom);
+      if (V.cadran) {
+        const q = pointDe(k, avanceeDe(V, C, A.nom, Math.min(t, duree(C) - 1)));
+        placer(A.temps, q.x + 30, q.y - 44, `scale(${passe ? lerp(1.4, 1, sortie(prog(t, arriveeDe(V, C, A.nom), 250))) : 0})`, "translate(-50%, -100%)");
+      } else {
+        const r = parTemps.indexOf(A);
+        placer(A.temps, HORLOGE.x + ((r % 3) - 1) * 270, HORLOGE.y + 68 + Math.floor(r / 3) * 36, `scale(${passe ? lerp(1.4, 1, sortie(prog(t, arriveeDe(V, C, A.nom), 250))) : 0})`);
+      }
+      A.temps.style.opacity = passe ? String(visible) : "0";
+      if (A.place) {
+        const r = rangs.get(A.nom);
+        A.place.textContent = String(r + 1);
+        A.place.classList.toggle("premiere", r === 0);
+        placer(A.place, p.x, p.y - 52);
+        A.place.style.opacity = t >= -200 && t < duree(C) ? "1" : "0";
+      }
+      if (A.trainee) {
+        const a = t < 0 ? 0 : avanceeDe(V, C, A.nom, Math.min(t, duree(C) - 1));
+        A.trainee.setAttribute("d", a > 0.005 ? chemin(k, 0, Math.max(0.006, a - 0.03), 80) : "");
+      }
+    }
+    // Le maillot d'or sur la tête de course.
+    if (V.places && ordre[0] && t >= 0 && t < duree(C)) {
+      const p = pose(S, ordre[0], t);
+      placer(S.maillot, p.x, p.y + 4); S.maillot.style.opacity = "1";
+    } else S.maillot.style.opacity = "0";
+    // L'Éclair, une fois la bataille jouée.
+    const ts = decision(C) + Bataille.APRES_LA_LIGNE_MS * C.f;
+    const g = b.eclair ? S.acteurs.find((A) => A.nom === b.eclair) : null;
+    if (g) {
+      const p = pose(S, g, Math.min(t, duree(C) - 1));
+      placer(S.sticker, p.x + 95, p.y - 105, `rotate(-6deg) scale(${t < ts ? 0 : lerp(1.7, 1, sortie(prog(t, ts, 260)))})`);
+    }
+    S.sticker.style.opacity = g && t >= ts && t < duree(C) + 200 ? "1" : "0";
+    S.curseur.value = String(Math.round(t + MISE_EN_PLACE + 300));
+  }
+
+  const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tout() {
+    for (const S of scenes) { construire(S); S.t = reduit ? decision(S.C) + 600 : -MISE_EN_PLACE - 300; S.joue = !reduit; S.attente = 0; maj(S); peindre(S); }
+    document.querySelectorAll("#choix-k button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.k) === ETAT.k)));
+    document.querySelectorAll("#choix-e button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.e === ETAT.ecart)));
+    document.querySelectorAll("#choix-a button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.a) === ETAT.allure)));
+  }
+  const segK = document.getElementById("choix-k");
+  for (let k = 2; k <= 6; k++) { const b = el("button", "", segK); b.type = "button"; b.id = "k-" + k; b.dataset.k = String(k); b.textContent = String(k); b.setAttribute("aria-label", k + " coureurs"); b.onclick = () => { ETAT.k = k; tout(); }; }
+  document.querySelectorAll("#choix-e button").forEach((b) => (b.onclick = () => { ETAT.ecart = b.dataset.e; tout(); }));
+  document.querySelectorAll("#choix-a button").forEach((b) => (b.onclick = () => { ETAT.allure = Number(b.dataset.a); tout(); }));
+
+  let avant = performance.now();
+  function boucle(now) {
+    const dt = Math.min(64, now - avant); avant = now;
+    for (const S of scenes) {
+      if (!S.joue || !S.visible) continue;
+      if (S.t >= S.fin) { S.attente += dt; if (S.attente > 1500) { S.t = -MISE_EN_PLACE - 300; S.attente = 0; } }
+      else S.t = Math.min(S.fin, S.t + dt);
+      peindre(S);
+    }
+    requestAnimationFrame(boucle);
+  }
+  tout();
+  requestAnimationFrame(boucle);
+  window.__tour = { scenes, peindre, decision, duree };
+})();
+</script>

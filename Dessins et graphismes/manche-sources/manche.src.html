@@ -1,0 +1,513 @@
+<title>Le Film de la manche</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Modak&display=swap">
+<style>
+/* Trois façons de raconter une manche entière, de 2 à 8 joueurs, sur la même
+   manche simulée (graine) : les couloirs (rangs), la courbe nommée (scores),
+   la frise des temps forts (cases de BD). Les moments forts sont repérés par
+   les mêmes règles pour les trois. */
+:root {
+  color-scheme: dark;
+  --fond: #1a0e2e;
+  --fond-2: #140a24;
+  --carte: #291645;
+  --encre: #ffeaf6;
+  --sourd: #b795d8;
+  --trait: #3d2560;
+  --or: #ffc63d;
+  --vert: #2ecc7e;
+  --rouge: #ff5a63;
+  --magie: #a46bff;
+  --nuit: #2b0f52;
+  --affiche: "Modak", "Baloo 2", system-ui, sans-serif;
+  --texte: "Geist", ui-sans-serif, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--fond); color: var(--encre); font-family: var(--texte); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; }
+.page { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+header { padding-top: 40px; display: grid; gap: 12px; }
+.sur-titre { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--sourd); font-weight: 600; }
+h1 { font-family: var(--affiche); font-weight: 400; font-size: clamp(44px, 8vw, 84px); line-height: .92; margin: 0;
+  -webkit-text-stroke: 3px var(--nuit); paint-order: stroke fill; color: var(--or); text-wrap: balance; }
+h2 { font-family: var(--affiche); font-weight: 400; font-size: clamp(30px, 4.6vw, 44px); line-height: 1; margin: 0; text-wrap: balance; }
+h3 { font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--sourd); margin: 0 0 6px; font-weight: 600; }
+p { margin: 0; }
+.chapeau { max-width: 70ch; font-size: 17px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--fond); }
+.reglages { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--fond) 92%, transparent);
+  backdrop-filter: blur(6px); border-bottom: 1px solid var(--trait);
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 10px max(16px, env(safe-area-inset-left, 0px)); }
+.reglages .ligne { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.groupe { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.groupe > span { font-size: 12px; color: var(--sourd); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.seg { display: inline-flex; border: 2px solid var(--trait); border-radius: 999px; overflow: hidden; background: var(--fond-2); }
+.seg button { font: inherit; font-weight: 800; font-size: 14px; color: var(--sourd); background: none; border: 0; padding: 5px 11px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.seg button[aria-pressed="true"] { background: var(--or); color: var(--nuit); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--magie); outline-offset: 2px; }
+.bouton { font: inherit; font-weight: 800; font-size: 14px; background: var(--carte); color: var(--encre); border: 2px solid var(--trait); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.prop { display: grid; gap: 14px; }
+.prop-tete { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.lettre { font-family: var(--affiche); font-size: 36px; line-height: 1; color: var(--nuit); background: var(--or); border-radius: 12px; width: 48px; height: 48px; display: grid; place-items: center; flex: none; }
+.prop-tete div { min-width: 0; flex: 1; display: grid; gap: 4px; }
+.prop-tete p { color: var(--sourd); max-width: 78ch; }
+.cadre { overflow-x: auto; border-radius: 22px; }
+.scene { container-type: inline-size; position: relative; width: 100%; min-width: 640px; aspect-ratio: 2 / 1; overflow: hidden; border-radius: 22px; border: 3px solid var(--trait);
+  background: radial-gradient(ellipse 70% 55% at 50% 100%, color-mix(in srgb, var(--magie) 18%, transparent), transparent 70%), #1d1033; }
+.scene > * { position: absolute; left: 0; top: 0; }
+.calque { width: 100%; height: 100%; overflow: visible; }
+.commandes { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.temps { flex: 1; min-width: 160px; accent-color: var(--or); }
+.avis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .avis { grid-template-columns: 1fr; } }
+.avis div { background: var(--carte); border-radius: 14px; padding: 12px 14px; }
+.avis ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
+.note { background: var(--fond-2); border: 2px dashed var(--trait); border-radius: 18px; padding: 16px 20px; display: grid; gap: 10px; }
+.note p { max-width: 78ch; }
+.reco { background: var(--carte); border: 2px solid var(--or); border-radius: 18px; padding: 16px 20px; display: grid; gap: 8px; }
+.reco p { max-width: 78ch; }
+.catalogue { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.catalogue div { background: var(--carte); border-radius: 12px; padding: 10px 12px; font-size: 14px; display: grid; gap: 2px; }
+.catalogue b { font-family: var(--affiche); font-weight: 400; font-size: 20px; line-height: 1.1; }
+.trouves { display: flex; flex-wrap: wrap; gap: 8px; }
+.trouves span { background: var(--carte); border-radius: 999px; padding: 3px 12px; font-size: 14px; font-weight: 700; }
+
+/* Pièces des scènes — 1 u = 1/1600 de la largeur */
+.acteur { width: 6.25cqw; height: 6.25cqw; transform-origin: 50% 50%; z-index: 30; }
+.acteur svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.acteur .halo { position: absolute; inset: -40%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--or) 45%, transparent), transparent 62%); z-index: -1; }
+.nom { transform: translate(0, -50%); white-space: nowrap; font-weight: 800; font-size: 1.35cqw; z-index: 31; padding: .1cqw .7cqw; border-radius: 999px; color: var(--nuit); font-variant-numeric: tabular-nums; }
+.nom.moi { box-shadow: 0 0 0 .2cqw var(--or); }
+.sticker { transform: translate(-50%, -50%); white-space: nowrap; color: var(--nuit); border-radius: .8cqw; padding: .3cqw .9cqw; text-align: center;
+  font-family: var(--affiche); font-size: 2cqw; line-height: 1.05; box-shadow: 0 0 0 .25cqw #fff, 0 .5cqw .8cqw rgba(0,0,0,.4); z-index: 60; opacity: 0; }
+.sticker small { display: block; font-family: var(--texte); font-size: 1.05cqw; font-weight: 800; opacity: .85; }
+.question-n { font-weight: 800; font-size: 1.2cqw; color: var(--sourd); transform: translate(-50%, -50%); font-variant-numeric: tabular-nums; }
+.question-n.vue { color: var(--encre); }
+/* La frise : des cases de BD */
+.cases { width: 100%; height: 100%; display: flex; gap: 1.6cqw; padding: 3cqw 2.4cqw; align-items: stretch; }
+.case { flex: 1; min-width: 0; background: var(--carte); border: .3cqw solid var(--nuit); border-radius: 1.6cqw; box-shadow: 0 0 0 .25cqw #ffffff22, 0 1cqw 2cqw rgba(0,0,0,.35);
+  display: grid; grid-template-rows: auto auto 1fr auto; padding: 1.2cqw; gap: .8cqw; opacity: 0; position: relative; }
+.case .titre { justify-self: start; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--affiche); font-size: 2cqw; line-height: 1; color: var(--nuit); padding: .3cqw .8cqw; border-radius: .7cqw; box-shadow: 0 0 0 .2cqw #fff; }
+.case .q { font-weight: 800; font-size: 1.15cqw; color: var(--sourd); margin-top: -.4cqw; }
+.case svg { width: 100%; height: 100%; overflow: visible; }
+.case .phrase { font-size: 1.35cqw; line-height: 1.35; }
+.case .phrase b { color: var(--or); }
+</style>
+
+<div class="page">
+  <header>
+    <div class="sur-titre">Tricky Quiz · le projecteur du Multijoueur · propositions du 19 novembre 2026</div>
+    <h1>Le Film de la manche</h1>
+    <p class="chapeau">Aujourd'hui, le projecteur raconte chaque question : la course au classement nomme les dépassements et passe la prise de tête au ralenti. Mais personne ne raconte la manche entière. La courbe du duel le faisait à deux. Elle nommait le renversement, là où les deux lignes se croisaient. Voici trois façons de reprendre ce travail de 2 à 8 joueurs, sur une manche simulée de dix questions. Change le nombre de joueurs, ou tire une autre manche.</p>
+  </header>
+
+  <div class="reglages" role="region" aria-label="Réglages communs">
+    <div class="ligne">
+      <div class="groupe"><span id="lbl-n">Joueurs</span><div class="seg" id="choix-n" role="group" aria-labelledby="lbl-n"></div></div>
+      <div class="groupe"><span>Manche</span><button class="bouton" type="button" id="autre">🎲 Une autre manche</button><span id="graine" style="font-size:13px;color:var(--sourd);text-transform:none;letter-spacing:0"></span></div>
+    </div>
+  </div>
+
+  <section class="note" aria-labelledby="t-moments">
+    <h3 id="t-moments">Les temps forts, repérés par les mêmes règles pour les trois scènes</h3>
+    <div class="catalogue">
+      <div><b style="color:var(--or)">Le coup décisif</b>Le dernier changement de tête : celle ou celui qui passe devant ne lâche plus rien.</div>
+      <div><b style="color:var(--or)">Sur le fil</b>Le coup décisif tombe à la dernière question.</div>
+      <div><b style="color:var(--or)">De bout en bout</b>La tête n'a jamais changé de mains.</div>
+      <div><b style="color:#f7a1ff">Photo-finish</b>Deux points d'écart ou moins entre les deux premières places, à la fin.</div>
+      <div><b style="color:var(--vert)">Remontada</b>Trois places reprises au moins depuis le plus bas (deux à trois joueurs ; douze points à deux).</div>
+      <div><b style="color:var(--rouge)">Tout misé, tout perdu</b>Une mise à fond ratée qui coûte deux places ou plus.</div>
+      <div><b style="color:#a46bff">Renversement</b>Un autre changement de tête, en cours de manche.</div>
+      <div><b style="color:var(--rouge)">La dégringolade</b>Trois places perdues d'un coup, sans mise à fond.</div>
+    </div>
+    <p>On n'en garde que <b>quatre au plus</b>, les plus forts d'abord, et pas deux sur la même question. Les deux premiers suffisent souvent.</p>
+    <div class="trouves" id="trouves" aria-live="polite"></div>
+  </section>
+
+  <div id="props" style="display:grid;gap:56px"></div>
+
+  <section class="reco" aria-labelledby="t-reco">
+    <h3 id="t-reco">Mon avis</h3>
+    <p><b>A, Les Couloirs</b>, à la fin de chaque manche, entre la dernière question et le classement final. Un rang se lit à huit, alors qu'un score s'écrase : huit courbes de scores proches font des spaghettis, huit couloirs restent huit couloirs. À deux, la scène devient un tir à la corde, l'écart au-dessus ou au-dessous de la ligne. Le renversement, c'est quand il change de côté.</p>
+    <p>Les phrases de <b>C</b> se collent sur les couloirs comme autocollants, à leur question. On garde ainsi le récit sans quitter le graphe. En Playoffs, on peut rejouer ces couloirs entre deux manches : « où ça s'est joué ».</p>
+    <p>Pour que la manche se lise aussi en cours de route, chaque ligne du classement pourrait porter son petit fil de rangs, au pointillé, qui s'allonge d'un point par question.</p>
+  </section>
+</div>
+
+<script src="moteur.js"></script>
+<script>
+(() => {
+  "use strict";
+  const NOMS = ["Tony", "Pierre", "Léa", "Sami", "Inès", "Malo", "Jade", "Noé"];
+  // Une couleur par place à la table, distinctes deux à deux : tirées au hasard, trois figures sortaient violettes.
+  const COULEURS = ["ff5fa8", "1fb8de", "9be15d", "ff9a3d", "a46bff", "2ee6c8", "ff5a63", "e8dcff"];
+  const figureDe = (nom) => { const f = Moteur.figureTiree("joueur:" + nom); f.couleur = COULEURS[NOMS.indexOf(nom)]; return f; };
+  const Q = 10;
+  const ETAT = { n: 6, graine: 7 };
+  const L = 1600, H = 800;
+  const U = (v) => (v / 16).toFixed(3) + "cqw";
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const prog = (t, a, d) => clamp((t - a) / d);
+  const doux = (p) => (p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2);
+  const sortie = (p) => 1 - (1 - p) ** 3;
+  const el = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = (t, p, attrs = {}) => { const e = document.createElementNS(NS, t); for (const k in attrs) e.setAttribute(k, attrs[k]); if (p) p.appendChild(e); return e; };
+  const placer = (e, x, y, extra = "", base = "translate(-50%, -50%)") => { e.style.left = U(x); e.style.top = U(y); e.style.transform = base + " " + extra; };
+
+  // ---------- La manche simulée : le barème du jeu, à grands traits ----------
+  function hasard(graine) {
+    let a = graine >>> 0;
+    return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  const GAIN = [0, 0, 1, 1, 2], PERTE = [0, 1, 2, 3, 5];
+  function manche(n, graine) {
+    const r = hasard(graine * 7919 + n * 31);
+    const joueurs = NOMS.slice(0, n);
+    const talent = joueurs.map(() => 0.42 + r() * 0.4);
+    const S = joueurs.map(() => [0]);
+    const coups = []; // coups[q][p] = { juste, mise, pts }
+    const serie = joueurs.map(() => 0);
+    for (let q = 1; q <= Q; q++) {
+      const c = joueurs.map((_, p) => {
+        const mise = 1 + Math.floor(r() * 5);
+        const juste = r() < talent[p] + (mise - 3) * 0.04;
+        return { juste, mise, ms: 1500 + r() * 8000 };
+      });
+      const vif = c.map((x, p) => [x, p]).filter(([x]) => x.juste).sort((a, b) => a[0].ms - b[0].ms)[0];
+      c.forEach((x, p) => {
+        serie[p] = x.juste ? serie[p] + 1 : 0;
+        x.pts = x.juste ? 10 + GAIN[x.mise - 1] + Math.min(4, Math.max(0, serie[p] - 1)) + (vif && vif[1] === p ? 1 : 0) : 5 - PERTE[x.mise - 1];
+        S[p].push(S[p][q - 1] + x.pts);
+      });
+      coups.push(c);
+    }
+    // Les rangs : au score, l'ordre d'avant départage les égalités.
+    const R = joueurs.map(() => []);
+    let ordre = joueurs.map((_, p) => p);
+    for (let q = 0; q <= Q; q++) {
+      ordre = [...ordre].sort((a, b) => S[b][q] - S[a][q]);
+      ordre.forEach((p, k) => (R[p][q] = k));
+    }
+    return { n, joueurs, S, R, coups, moments: momentsDe(n, joueurs, S, R, coups) };
+  }
+
+  // ---------- Les temps forts ----------
+  function momentsDe(n, joueurs, S, R, coups) {
+    const tete = (q) => { const m = Math.max(...S.map((s) => s[q])); const qui = S.map((s, p) => (s[q] === m ? p : -1)).filter((p) => p >= 0); return qui.length === 1 ? qui[0] : null; };
+    const M = [];
+    // Les changements de tête : depuis la dernière tête seule.
+    const changements = [];
+    let avant = null;
+    for (let q = 1; q <= Q; q++) {
+      const t = tete(q);
+      if (t !== null && avant !== null && t !== avant) changements.push({ q, qui: t, sur: avant });
+      if (t !== null) avant = t;
+    }
+    const gagnant = tete(Q);
+    const decisif = gagnant !== null ? [...changements].reverse().find((c) => c.qui === gagnant) : null;
+    const dernier = changements[changements.length - 1];
+    if (gagnant !== null && (!decisif || decisif !== dernier)) {
+      // Le gagnant mène depuis la Q1, ou a repris la tête sans qu'on la lui reprenne : « de bout en bout » s'il a toujours mené.
+      const toujours = Array.from({ length: Q }, (_, k) => tete(k + 1)).every((t) => t === gagnant);
+      if (toujours) M.push({ q: 1, prio: 85, titre: "De bout en bout", phrase: `<b>${joueurs[gagnant]}</b> prend la tête à la première question, et ne la lâche plus.`, qui: [gagnant], couleur: "var(--or)" });
+    }
+    if (decisif && decisif === dernier) {
+      const fil = decisif.q === Q;
+      M.push({ q: decisif.q, prio: 100, titre: fil ? "Sur le fil" : "Le coup décisif", phrase: fil ? `<b>${joueurs[decisif.qui]}</b> passe devant ${joueurs[decisif.sur]} à la toute dernière question.` : `<b>${joueurs[decisif.qui]}</b> passe devant ${joueurs[decisif.sur]}, et ne lâchera plus la tête.`, qui: [decisif.qui, decisif.sur], couleur: "var(--or)" });
+    }
+    for (const c of changements) {
+      if (c === decisif) continue;
+      M.push({ q: c.q, prio: 60, titre: "Renversement", phrase: `<b>${joueurs[c.qui]}</b> prend la tête à ${joueurs[c.sur]}.`, qui: [c.qui, c.sur], couleur: "#a46bff" });
+    }
+    // Photo-finish
+    const fin = S.map((s, p) => [s[Q], p]).sort((a, b) => b[0] - a[0]);
+    if (n >= 2 && fin[0][0] - fin[1][0] <= 2) {
+      const ecart = fin[0][0] - fin[1][0];
+      M.push({ q: Q, prio: 90, titre: ecart === 0 ? "Ex æquo" : "Photo-finish", phrase: ecart === 0 ? `<b>${joueurs[fin[0][1]]}</b> et <b>${joueurs[fin[1][1]]}</b> finissent à égalité.` : `<b>${ecart} point${ecart > 1 ? "s" : ""}</b> séparent ${joueurs[fin[0][1]]} et ${joueurs[fin[1][1]]} à l'arrivée.`, qui: [fin[0][1], fin[1][1]], couleur: "#f7a1ff" });
+    }
+    // Remontada
+    for (let p = 0; p < n; p++) {
+      if (n === 2) {
+        const autre = 1 - p;
+        let pire = 0, qPire = 0;
+        for (let q = 1; q <= Q; q++) { const d = S[autre][q] - S[p][q]; if (d > pire) { pire = d; qPire = q; } }
+        if (pire >= 12 && S[p][Q] > S[autre][Q]) M.push({ q: Q, prio: 80, titre: "Remontada", phrase: `<b>${joueurs[p]}</b> avait ${pire} points de retard à la question ${qPire}, et gagne.`, qui: [p], couleur: "var(--vert)" });
+        continue;
+      }
+      const seuil = n >= 4 ? 3 : 2;
+      let pire = -1, qPire = 0;
+      for (let q = 1; q < Q; q++) if (R[p][q] > pire) { pire = R[p][q]; qPire = q; }
+      if (pire - R[p][Q] >= seuil) M.push({ q: Q, prio: 80, titre: "Remontada", phrase: `<b>${joueurs[p]}</b> était ${pire + 1}<sup>e</sup> à la question ${qPire}, et finit ${R[p][Q] === 0 ? "en tête" : R[p][Q] + 1 + "<sup>e</sup>"}.`, qui: [p], couleur: "var(--vert)" });
+    }
+    // Chutes
+    if (n >= 3) {
+      for (let q = 1; q <= Q; q++) for (let p = 0; p < n; p++) {
+        const perte = R[p][q] - R[p][q - 1], c = coups[q - 1][p];
+        if (!c.juste && c.mise === 5 && perte >= 2) M.push({ q, prio: 70, titre: "Tout misé, tout perdu", phrase: `<b>${joueurs[p]}</b> mise à fond, se trompe, et recule de ${perte} places.`, qui: [p], couleur: "var(--rouge)" });
+        else if (perte >= 3) M.push({ q, prio: 50, titre: "La dégringolade", phrase: `<b>${joueurs[p]}</b> perd ${perte} places d'un coup.`, qui: [p], couleur: "var(--rouge)" });
+      }
+    }
+    // Quatre au plus, les plus forts, une question chacune ; puis dans l'ordre de la manche.
+    const gardes = [];
+    for (const m of M.sort((a, b) => b.prio - a.prio || b.q - a.q)) {
+      if (gardes.length >= 4) break;
+      if (gardes.some((g) => g.q === m.q)) continue;
+      gardes.push(m);
+    }
+    return gardes.sort((a, b) => a.q - b.q);
+  }
+
+  // ---------- Les trois scènes ----------
+  const VARIANTES = [
+    {
+      id: "couloirs", nom: "Les Couloirs",
+      pitch: "Un couloir par place, de la tête en haut à la dernière en bas. Chaque figure suit son rang, question après question, et laisse un fil au pointillé de sa couleur. Un dépassement, c'est deux fils qui se croisent. Les temps forts s'y collent en autocollants, à leur question, et le reste de la table s'efface le temps de les lire. À deux, la scène devient un tir à la corde : l'écart monte d'un côté ou de l'autre de la ligne.",
+      pour: ["Un rang se lit à huit : les fils ne s'écrasent jamais les uns sur les autres.", "Un croisement se voit sans légende : c'est le renversement du duel, à huit."],
+      contre: ["On ne voit plus les écarts de points : 1 ou 30 points, c'est le même couloir d'avance.", "Une manche sans dépassement fait des fils plats."],
+      mode: "couloirs",
+    },
+    {
+      id: "courbe", nom: "La Courbe nommée",
+      pitch: "La courbe du duel, à plusieurs : le score cumulé de chacun, question par question. Les temps forts y sont nommés. Au-delà de quatre, seules restent vives ta courbe, celle de la tête et celles du temps fort qu'on lit, les autres passent en gris. À deux, l'écart entre les deux courbes se remplit de la couleur de qui mène.",
+      pour: ["Les écarts se voient : une avance de 30 points n'est pas une avance de 2.", "C'est la courbe qu'on avait faite pour le duel, avec son croisement nommé."],
+      contre: ["À six et plus, les courbes se tassent et se chevauchent : il faut griser.", "Les scores grimpent tous ensemble : la pente commune écrase les différences."],
+      mode: "courbe",
+    },
+    {
+      id: "frise", nom: "La Frise des temps forts",
+      pitch: "Pas de graphe du tout : la manche se raconte en quatre cases de BD au plus, une par temps fort. Chaque case montre les figures concernées autour de leur question, avec une phrase. On les lit comme un résumé de match.",
+      pour: ["La plus « jeu », la moins tableur : un récit, pas des axes.", "Tient à huit sans effort : on ne montre que celles et ceux qui ont compté."],
+      contre: ["On perd la vue d'ensemble : qui était où, tout le long.", "Quatre cases, c'est long à lire entre deux manches."],
+      mode: "frise",
+    },
+  ];
+
+  const PAS_Q = 1000; // une question par seconde
+  const TENUE = 1800;
+  const X = (q) => 150 + q * (1180 / Q);
+  const scenes = [];
+  const props = document.getElementById("props");
+  VARIANTES.forEach((V, k) => {
+    const sec = el("section", "prop", props);
+    sec.setAttribute("aria-labelledby", "t-" + V.id);
+    sec.innerHTML = `<div class="prop-tete"><span class="lettre" aria-hidden="true">${String.fromCharCode(65 + k)}</span><div><h2 id="t-${V.id}">${V.nom}</h2><p>${V.pitch}</p></div></div>
+      <div class="cadre"><div class="scene" role="img" aria-label="${V.nom} : le film de la manche"></div></div>
+      <div class="commandes"><button class="bouton" type="button" data-r>↺ Rejouer</button><button class="bouton" type="button" data-p>Pause</button><input class="temps" type="range" min="0" max="1000" value="0" aria-label="Moment de ${V.nom}"></div>
+      <div class="avis"><div><h3>Pour</h3><ul>${V.pour.map((x) => `<li>${x}</li>`).join("")}</ul></div><div><h3>Contre</h3><ul>${V.contre.map((x) => `<li>${x}</li>`).join("")}</ul></div></div>`;
+    const S = { V, racine: sec.querySelector(".scene"), curseur: sec.querySelector(".temps"), t: 0, joue: true, attente: 0, visible: false };
+    sec.querySelector("[data-r]").onclick = () => { S.t = 0; S.joue = true; maj(S); };
+    sec.querySelector("[data-p]").onclick = () => { S.joue = !S.joue; maj(S); };
+    S.curseur.oninput = () => { S.t = Number(S.curseur.value); S.joue = false; maj(S); peindre(S); };
+    S.bp = sec.querySelector("[data-p]");
+    new IntersectionObserver((es) => es.forEach((e) => (S.visible = e.isIntersecting)), { threshold: 0.2 }).observe(S.racine);
+    scenes.push(S);
+  });
+  const maj = (S) => (S.bp.textContent = S.joue ? "Pause" : "Lecture");
+
+  function figure(S, p, r) {
+    const fig = figureDe(S.M.joueurs[p]);
+    const a = el("div", "acteur", r);
+    a.innerHTML = (p === 0 ? `<div class="halo"></div>` : "") + Moteur.svgDeFigure(fig, { id: `${S.V.id}${p}`, cadrage: "serre", label: S.M.joueurs[p] });
+    return { a, couleur: "#" + fig.couleur };
+  }
+
+  // La position de p à la question q (fractionnaire), selon la scène.
+  function yDe(S, p, q) {
+    const { M } = S, k = Math.floor(q), f = doux(q - k), k2 = Math.min(Q, k + 1);
+    const val = (qq) => {
+      if (S.V.mode === "couloirs") {
+        if (M.n === 2) { const g = M.S[0][qq] - M.S[1][qq]; return 400 - (p === 0 ? 1 : 1) * g * S.echelle; }
+        return 120 + M.R[p][qq] * (560 / (M.n - 1));
+      }
+      return 700 - M.S[p][qq] * S.echelle;
+    };
+    return lerp(val(k), val(k2), f);
+  }
+
+  function construire(S) {
+    S.M = manche(ETAT.n, ETAT.graine);
+    const { M, V } = S, r = S.racine;
+    r.innerHTML = "";
+    const calque = svg("svg", r, { class: "calque", viewBox: `0 0 ${L} ${H}`, "aria-hidden": "true" });
+    S.calque = calque;
+    S.fin = Q * PAS_Q + TENUE + (V.mode === "frise" ? 0 : 0);
+    if (V.mode === "frise") return construireFrise(S);
+    const max = Math.max(...M.S.map((s) => s[Q]));
+    if (V.mode === "couloirs" && M.n === 2) {
+      const g = Math.max(4, ...M.S[0].map((v, q) => Math.abs(v - M.S[1][q])));
+      S.echelle = 260 / g;
+    } else S.echelle = 600 / max;
+    // Le décor : couloirs, ou lignes de score ; les questions en bas.
+    const deco = svg("g", calque);
+    if (V.mode === "couloirs" && M.n > 2) {
+      for (let k = 0; k < M.n; k++) { const y = 120 + k * (560 / (M.n - 1)); svg("path", deco, { d: `M${X(0) - 30},${y} L${X(Q) + 20},${y}`, stroke: "#ffeaf6", "stroke-opacity": ".08", "stroke-width": String(Math.min(60, 480 / M.n)), "stroke-linecap": "round" });
+        svg("text", deco, { x: X(0) - 70, y: y + 9, fill: "#b795d8", "font-size": "26", "font-weight": "800", "text-anchor": "middle", "font-family": "Geist, sans-serif" }).textContent = k + 1; }
+    } else if (V.mode === "couloirs") {
+      svg("path", deco, { d: `M${X(0) - 30},400 L${X(Q) + 20},400`, stroke: "#ffeaf6", "stroke-opacity": ".35", "stroke-width": "4", "stroke-dasharray": "2 14", "stroke-linecap": "round" });
+      svg("text", deco, { x: X(0) - 10, y: 120, fill: "#" + COULEURS[0], "font-size": "26", "font-weight": "800", "font-family": "Geist, sans-serif" }).textContent = `↑ ${M.joueurs[0]} devant`;
+      svg("text", deco, { x: X(0) - 10, y: 690, fill: "#" + COULEURS[1], "font-size": "26", "font-weight": "800", "font-family": "Geist, sans-serif" }).textContent = `↓ ${M.joueurs[1]} devant`;
+      S.aires = svg("g", calque);
+    } else {
+      for (let v = 0; v <= max; v += max > 120 ? 40 : 20) { const y = 700 - v * S.echelle; svg("path", deco, { d: `M${X(0)},${y} L${X(Q)},${y}`, stroke: "#ffeaf6", "stroke-opacity": ".07", "stroke-width": "2" });
+        svg("text", deco, { x: X(0) - 22, y: y + 8, fill: "#b795d8", "font-size": "22", "font-weight": "700", "text-anchor": "end", "font-family": "Geist, sans-serif" }).textContent = v; }
+      if (M.n === 2) S.aires = svg("g", calque);
+    }
+    S.questions = [];
+    for (let q = 1; q <= Q; q++) { const e = el("div", "question-n", r); e.textContent = "Q" + q; placer(e, X(q), 760); S.questions.push(e); }
+    // Les fils, puis les figures et leurs noms.
+    S.fils = M.joueurs.map((_, p) => {
+      const g = svg("g", calque);
+      const halo = p === 0 ? svg("path", g, { fill: "none", stroke: "#ffc63d", "stroke-opacity": ".18", "stroke-width": "24", "stroke-linecap": "round", "stroke-linejoin": "round" }) : null;
+      const fil = svg("path", g, { fill: "none", "stroke-width": p === 0 ? "12" : "9", "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-dasharray": "0 15" });
+      return { g, halo, fil };
+    });
+    S.acteurs = M.joueurs.map((_, p) => {
+      const { a, couleur } = figure(S, p, r);
+      S.fils[p].fil.setAttribute("stroke", couleur);
+      const nom = el("div", "nom" + (p === 0 ? " moi" : ""), r);
+      nom.style.background = couleur;
+      return { a, nom, couleur };
+    });
+    S.stickers = M.moments.map((m, k) => {
+      const s = el("div", "sticker", r);
+      s.style.background = m.couleur.startsWith("var") ? m.couleur : m.couleur;
+      s.innerHTML = `${m.titre}<small>Q${m.q} · ${m.phrase.replace(/<[^>]+>/g, "")}</small>`;
+      return s;
+    });
+  }
+
+  function construireFrise(S) {
+    const { M } = S, r = S.racine;
+    const cases = el("div", "cases", r);
+    S.cases = (M.moments.length ? M.moments : [{ q: Q, titre: "Une manche sage", phrase: "Pas un dépassement en tête, pas une chute : tout le monde a tenu son rang.", qui: [0], couleur: "#b795d8" }]).map((m) => {
+      const c = el("div", "case", cases);
+      c.innerHTML = `<span class="titre" style="background:${m.couleur}">${m.titre}</span><span class="q">Question ${m.q}</span><svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid meet"></svg><p class="phrase">${m.phrase}</p>`;
+      const g = c.querySelector("svg");
+      // Le petit fil des concernés : deux questions avant, une après.
+      const q0 = Math.max(0, m.q - 2), q1 = Math.min(Q, m.q + 1);
+      const parRang = M.n > 2 && !/Photo|Ex æquo|Remontada/.test(m.titre) ? true : M.n > 2;
+      const val = (p, q) => (parRang ? M.R[p][q] : -M.S[p][q]);
+      const tous = m.qui.flatMap((p) => Array.from({ length: q1 - q0 + 1 }, (_, k) => val(p, q0 + k)));
+      const lo = Math.min(...tous), hi = Math.max(...tous) || lo + 1;
+      const xx = (q) => 30 + ((q - q0) / Math.max(1, q1 - q0)) * 240, yy = (v) => 30 + ((v - lo) / Math.max(1, hi - lo)) * 140;
+      svg("path", g, { d: `M${xx(m.q)},10 L${xx(m.q)},200`, stroke: "#ffc63d", "stroke-opacity": ".35", "stroke-width": "3", "stroke-dasharray": "2 8", "stroke-linecap": "round" });
+      const fils = m.qui.map((p) => {
+        const fig = figureDe(M.joueurs[p]);
+        const d = Array.from({ length: q1 - q0 + 1 }, (_, k) => `${k ? "L" : "M"}${xx(q0 + k)},${yy(val(p, q0 + k))}`).join(" ");
+        const fil = svg("path", g, { d, fill: "none", stroke: "#" + fig.couleur, "stroke-width": "9", "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-dasharray": "0 13" });
+        const tete = svg("g", g);
+        tete.innerHTML = Moteur.svgDeFigure(fig, { id: `fr${m.q}${p}`, cadrage: "serre", label: M.joueurs[p] });
+        const inner = tete.firstElementChild; inner.setAttribute("width", "46"); inner.setAttribute("height", "46");
+        return { fil, tete, p, x: xx(q1), y: yy(val(p, q1)) };
+      });
+      return { c, fils, m };
+    });
+  }
+
+  function peindre(S) {
+    const { M, V } = S, t = S.t;
+    if (V.mode === "frise") {
+      S.cases.forEach((k, i) => {
+        const p = prog(t, 400 + i * 1500, 450);
+        k.c.style.opacity = String(p);
+        k.c.style.transform = `translateY(${((1 - sortie(p)) * 3).toFixed(2)}cqw) rotate(${((1 - sortie(p)) * (i % 2 ? 3 : -3)).toFixed(2)}deg)`;
+        const pl = prog(t, 400 + i * 1500 + 300, 900);
+        k.fils.forEach((f) => { f.fil.style.opacity = String(pl > 0 ? 1 : 0); f.fil.setAttribute("stroke-dashoffset", "0"); f.fil.style.clipPath = `inset(0 ${((1 - pl) * 100).toFixed(1)}% 0 0)`;
+          f.tete.setAttribute("transform", `translate(${f.x - 23},${f.y - 23})`); f.tete.style.opacity = String(pl >= 1 ? 1 : 0); });
+      });
+      S.curseur.value = String(Math.round(t));
+      return;
+    }
+    const qt = clamp(t / PAS_Q, 0, Q);
+    const ech = M.n >= 7 ? 0.5 : M.n >= 5 ? 0.56 : 0.66;
+    // Le temps fort qu'on lit : il éclaire ses concernés, et efface les autres un instant.
+    const actif = M.moments.find((m) => t >= m.q * PAS_Q && t < m.q * PAS_Q + 1700);
+    const vifs = new Set(actif ? actif.qui : []);
+    const tete = M.S.map((s, p) => [s[Math.floor(qt)], p]).sort((a, b) => b[0] - a[0])[0][1];
+    for (let p = 0; p < M.n; p++) {
+      let d = "";
+      const fin = qt;
+      const n = Math.max(1, Math.ceil(fin * 8));
+      for (let i = 0; i <= n; i++) { const q = (fin * i) / n; d += `${i ? "L" : "M"}${X(q).toFixed(1)},${yDe(S, p, q).toFixed(1)}`; }
+      S.fils[p].fil.setAttribute("d", d);
+      if (S.fils[p].halo) S.fils[p].halo.setAttribute("d", d);
+      let op = 1;
+      if (actif) op = vifs.has(p) ? 1 : 0.18;
+      else if (V.mode === "courbe" && M.n >= 5 && p !== 0 && p !== tete) op = 0.28;
+      S.fils[p].g.style.opacity = String(op);
+      const x = X(fin), y = yDe(S, p, fin);
+      // À deux, dans le tir à la corde, les deux figures tirent de part et d'autre du point.
+      const dy = V.mode === "couloirs" && M.n === 2 ? (p === 0 ? -46 : 46) : 0;
+      placer(S.acteurs[p].a, x, y + dy, `scale(${(vifs.has(p) ? ech * 1.25 : ech).toFixed(3)})`);
+      S.acteurs[p].a.style.opacity = String(Math.max(op, 0.35));
+      S.acteurs[p].a.style.zIndex = String(vifs.has(p) ? 40 : 30);
+      const nom = S.acteurs[p].nom;
+      nom.textContent = M.joueurs[p] + (V.mode === "courbe" || (V.mode === "couloirs" && M.n === 2) ? " · " + Math.round(lerp(M.S[p][Math.floor(qt)], M.S[p][Math.min(Q, Math.floor(qt) + 1)], doux(qt - Math.floor(qt)))) : "");
+      placer(nom, x + 40, y + dy, "", "translate(0, -50%)");
+      nom.style.opacity = String(Math.max(op, 0.35));
+    }
+    // À deux : l'écart se remplit de la couleur de qui mène.
+    if (S.aires) {
+      S.aires.innerHTML = "";
+      const k = Math.floor(qt);
+      for (let q = 0; q < Math.min(Q, Math.ceil(qt)); q++) {
+        const q2 = Math.min(qt, q + 1), mid = (q + q2) / 2;
+        const a0 = yDe(S, 0, q), a1 = yDe(S, 0, q2), b0 = V.mode === "couloirs" ? 400 : yDe(S, 1, q), b1 = V.mode === "couloirs" ? 400 : yDe(S, 1, q2);
+        const mene = M.S[0][Math.ceil(mid)] >= M.S[1][Math.ceil(mid)] ? 0 : 1;
+        svg("polygon", S.aires, { points: `${X(q)},${a0} ${X(q2)},${a1} ${X(q2)},${b1} ${X(q)},${b0}`, fill: S.acteurs[mene].couleur, "fill-opacity": ".16" });
+      }
+      void k;
+    }
+    S.questions.forEach((e, i) => e.classList.toggle("vue", qt >= i + 1));
+    // Les autocollants : collés à leur question, au-dessus de leurs concernés, et ils restent.
+    M.moments.forEach((m, i) => {
+      const s = S.stickers[i], t0 = m.q * PAS_Q;
+      const vu = t >= t0;
+      const ys = m.qui.map((p) => yDe(S, p, m.q));
+      let y = Math.min(...ys) - 80;
+      if (y < 60) y = Math.max(...ys) + 80;
+      // Deux temps forts à une question d'écart : le second se range plus bas.
+      if (i > 0 && m.q - M.moments[i - 1].q <= 1) y += 90;
+      const x = clamp(X(m.q) - (m.q === Q ? 150 : 0), 220, 1300);
+      const pop = vu ? lerp(1.6, 1, sortie(prog(t, t0, 280))) : 0;
+      const actifIci = actif === m;
+      placer(s, x, y, `rotate(${i % 2 ? 4 : -5}deg) scale(${(actifIci ? pop : pop * 0.72).toFixed(3)})`);
+      s.style.opacity = vu ? (actifIci || !actif ? "1" : "0.35") : "0";
+      s.style.zIndex = actifIci ? "70" : "60";
+      s.querySelector("small").style.display = actifIci ? "block" : "none";
+    });
+    S.curseur.value = String(Math.round(t));
+  }
+
+  function tout() {
+    for (const S of scenes) { construire(S); S.curseur.max = String(S.V.mode === "frise" ? 400 + 1500 * S.cases.length + TENUE : S.fin); S.fin = Number(S.curseur.max); S.t = 0; S.joue = true; S.attente = 0; maj(S); peindre(S); }
+    document.querySelectorAll("#choix-n button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.n) === ETAT.n)));
+    document.getElementById("graine").textContent = "n° " + ETAT.graine;
+    const M = scenes[0].M;
+    document.getElementById("trouves").innerHTML = "<span style='background:none;padding-left:0;color:var(--sourd)'>Dans cette manche :</span>" + (M.moments.length ? M.moments.map((m) => `<span style="color:${m.couleur}">Q${m.q} · ${m.titre}</span>`).join("") : "<span>rien de marquant</span>");
+  }
+  const segN = document.getElementById("choix-n");
+  for (let n = 2; n <= 8; n++) { const b = el("button", "", segN); b.type = "button"; b.dataset.n = String(n); b.id = "n-" + n; b.textContent = String(n); b.setAttribute("aria-label", n + " joueurs"); b.onclick = () => { ETAT.n = n; tout(); }; }
+  document.getElementById("autre").onclick = () => { ETAT.graine += 1; tout(); };
+
+  let avant = performance.now();
+  function boucle(now) {
+    const dt = Math.min(64, now - avant); avant = now;
+    for (const S of scenes) {
+      if (!S.joue || !S.visible) continue;
+      if (S.t >= S.fin) { S.attente += dt; if (S.attente > 2500) { S.t = 0; S.attente = 0; } }
+      else S.t = Math.min(S.fin, S.t + dt);
+      peindre(S);
+    }
+    requestAnimationFrame(boucle);
+  }
+  tout();
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) for (const S of scenes) { S.t = S.fin; S.joue = false; maj(S); peindre(S); }
+  requestAnimationFrame(boucle);
+  window.__manche = { scenes, peindre, ETAT, tout };
+})();
+</script>

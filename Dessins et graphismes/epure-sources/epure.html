@@ -1,0 +1,518 @@
+<title>La Courbe épurée</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Modak&display=swap">
+<style>
+/* La courbe de la manche, épurée : un seul trait fort, le fil de tête, qui prend la
+   couleur de qui mène ; les autres en fins traits pâles ; des avatars sans noms au
+   bout ; et l'autocollant du jeu posé au-dessus de chaque prise de tête — au-dessus
+   du fil de tête, il n'y a jamais rien à cacher. */
+:root {
+  color-scheme: dark;
+  --fond: #1a0e2e;
+  --fond-2: #140a24;
+  --carte: #291645;
+  --encre: #ffeaf6;
+  --sourd: #b795d8;
+  --trait: #3d2560;
+  --or: #ffc63d;
+  --vert: #2ecc7e;
+  --magie: #a46bff;
+  --nuit: #2b0f52;
+  --exploit: #ffd36b;
+  --ensemble: #9ee6c9;
+  --gaffe: #ffb0b5;
+  --affiche: "Modak", "Baloo 2", system-ui, sans-serif;
+  --texte: "Geist", ui-sans-serif, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--fond); color: var(--encre); font-family: var(--texte); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; }
+.page { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
+header { padding-top: 40px; display: grid; gap: 12px; }
+.sur-titre { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--sourd); font-weight: 600; }
+h1 { font-family: var(--affiche); font-weight: 400; font-size: clamp(44px, 8vw, 84px); line-height: .92; margin: 0; -webkit-text-stroke: 3px var(--nuit); paint-order: stroke fill; color: var(--or); }
+h3 { font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--sourd); margin: 0 0 6px; font-weight: 600; }
+p { margin: 0; }
+.chapeau { max-width: 72ch; font-size: 17px; }
+.reglages { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.groupe { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.groupe > span { font-size: 12px; color: var(--sourd); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.seg { display: inline-flex; border: 2px solid var(--trait); border-radius: 999px; overflow: hidden; background: var(--fond-2); }
+.seg button { font: inherit; font-weight: 800; font-size: 14px; color: var(--sourd); background: none; border: 0; padding: 5px 11px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--or); color: var(--nuit); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--magie); outline-offset: 2px; }
+.bouton { font: inherit; font-weight: 800; font-size: 14px; background: var(--carte); color: var(--encre); border: 2px solid var(--trait); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.cadre { overflow-x: auto; border-radius: 22px; }
+.scene { container-type: inline-size; position: relative; width: 100%; min-width: 720px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 22px; border: 3px solid var(--trait);
+  background: radial-gradient(ellipse 70% 55% at 50% 100%, color-mix(in srgb, var(--magie) 14%, transparent), transparent 70%), #1d1033; }
+.scene > * { position: absolute; left: 0; top: 0; }
+.calque { width: 100%; height: 100%; overflow: visible; }
+.commandes { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.temps { flex: 1; min-width: 160px; accent-color: var(--or); }
+.legende { min-height: 3.2em; font-size: 15px; color: var(--sourd); }
+.legende b { color: var(--encre); }
+.note { background: var(--fond-2); border: 2px dashed var(--trait); border-radius: 18px; padding: 16px 20px; display: grid; gap: 8px; }
+.note p { max-width: 80ch; }
+
+.acteur { width: 6.25cqw; height: 6.25cqw; z-index: 30; }
+.acteur svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.couronne { font-size: 2.4cqw; line-height: 1; z-index: 41; }
+.question-n { font-weight: 800; font-size: 1.1cqw; color: var(--sourd); transform: translate(-50%, -50%); }
+/* L'autocollant d'une prise de tête : celui du jeu, avec le visage de qui prend la tête. */
+.collant { z-index: 50; display: flex; align-items: center; gap: .5cqw; padding: .35cqw .8cqw .4cqw .35cqw; border-radius: .9cqw; color: var(--nuit);
+  box-shadow: 0 0 0 .22cqw #fff, 0 .45cqw .9cqw rgba(0,0,0,.4); white-space: nowrap; cursor: pointer; opacity: 0; transform-origin: 50% 100%; }
+.collant .visage { width: 3cqw; height: 3cqw; border-radius: 50%; display: grid; place-items: center; border: .18cqw solid var(--nuit); flex: none; }
+.collant .visage svg { width: 85%; height: 85%; overflow: visible; }
+.collant b { font-family: var(--affiche); font-weight: 400; font-size: 1.7cqw; line-height: 1; display: block; }
+.collant small { font-size: .85cqw; font-weight: 800; opacity: .8; display: block; }
+.collant .q { font-family: var(--texte); font-size: .85cqw; font-weight: 900; background: var(--nuit); color: var(--encre); border-radius: .4cqw; padding: .05cqw .35cqw; margin-left: .2cqw; }
+.collant.petit { padding: .2cqw .6cqw .25cqw .25cqw; border-radius: .7cqw; }
+.collant.petit .visage { width: 2.1cqw; height: 2.1cqw; }
+.collant.petit b { font-size: 1.2cqw; }
+.collant.petit small { display: none; }
+/* Le bandeau de la question du moment, en haut de la scène. */
+.bandeau { width: 100%; z-index: 60; display: flex; justify-content: center; top: 1.4cqw !important; pointer-events: none; }
+.bandeau div { font-size: 1.45cqw; font-weight: 800; background: color-mix(in srgb, var(--fond-2) 88%, transparent); border: .15cqw solid var(--trait); border-radius: 999px; padding: .35cqw 1.2cqw; white-space: nowrap; }
+.bandeau b { color: var(--or); }
+.bandeau i { font-style: normal; color: var(--vert); margin-left: .6cqw; }
+/* Le numéro d'une question qui a compté, et sous lui, la situation de la table. */
+.puce-q { z-index: 45; display: grid; justify-items: center; gap: .3cqw; transform: translate(-50%, 0); cursor: pointer; }
+/* Pas encore jouée : un numéro comme les autres. Rien ne se devine avant son moment. */
+.puce-q.attente b { background: none; color: var(--sourd); }
+.puce-q.attente span { visibility: hidden; }
+.puce-q b { font-size: 1.1cqw; font-weight: 900; color: var(--nuit); background: var(--or); border-radius: .5cqw; padding: 0 .45cqw; }
+.puce-q span { font-family: var(--affiche); font-size: 1cqw; line-height: 1; color: var(--nuit); padding: .2cqw .45cqw .25cqw; border-radius: .4cqw; box-shadow: 0 0 0 .13cqw #fff; white-space: nowrap; }
+.collant.decisif { box-shadow: 0 0 0 .22cqw #fff, 0 0 0 .5cqw var(--or), 0 .45cqw .9cqw rgba(0,0,0,.4); }
+</style>
+
+<div class="page">
+  <header>
+    <div class="sur-titre">Tricky Quiz · fin de manche du Multijoueur · proposition du 19 novembre 2026</div>
+    <h1>La Courbe épurée</h1>
+    <p class="chapeau">Une seule chose à lire : qui passe devant qui, et sur quelle question. Le fil de tête est le seul trait fort : il suit qui mène et prend sa couleur. Les autres sont de fins traits pâles, avec les avatars au bout, sans noms. Au-dessus de chaque prise de tête, l'autocollant du jeu qui dit pourquoi. Les grands sauts (deux places ou plus d'un coup) ont leur petit autocollant sur leur fil. Chaque moment est relié à sa question : un bandeau en haut la rappelle avec sa bonne réponse, un fin pointillé descend jusqu'à son numéro, et sous ce numéro, l'autocollant de ce qui s'est passé à la table (« Le troupeau », « Hécatombe »…). Un clic sur un autocollant ou un numéro dit le détail.</p>
+  </header>
+
+  <div class="reglages" role="region" aria-label="Réglages">
+    <div class="groupe"><span id="lbl-n">Joueurs</span><div class="seg" id="choix-n" role="group" aria-labelledby="lbl-n"></div></div>
+    <div class="groupe"><button class="bouton" type="button" id="autre">🎲 Une autre manche</button></div>
+  </div>
+
+  <section style="display:grid;gap:12px" aria-label="La courbe de la manche">
+    <div class="cadre"><div class="scene" id="scene" role="img" aria-label="La courbe de la manche : le fil de tête et ses changements"></div></div>
+    <div class="commandes"><button class="bouton" type="button" id="rejouer">↺ Rejouer</button><button class="bouton" type="button" id="pause">Pause</button><input class="temps" id="temps" type="range" min="0" max="1000" value="0" aria-label="Moment de la courbe"></div>
+    <p class="legende" id="legende" aria-live="polite">Clique un autocollant, ou un numéro de question, pour voir ce qui s'est passé.</p>
+  </section>
+
+  <section class="note" aria-labelledby="t-regles">
+    <h3 id="t-regles">Ce qu'on a retiré, et pourquoi</h3>
+    <p><b>Les noms et les scores.</b> La couleur et l'avatar suffisent à dire qui est qui, et l'axe de gauche donne l'ordre de grandeur. <b>Les repères de chaque question</b>, sauf sur le fil de tête. <b>Les bulles et les zooms</b> : le changement de couleur du fil de tête montre déjà le dépassement, au point exact.</p>
+    <p><b>Les autocollants</b> ne se posent que sur les prises de tête qui comptent : pas pendant les trois premières questions, où la tête change pour un rien. Le coup décisif porte un liseré d'or. Ce sont ceux du jeu : « Envers et contre tous », « Pari perdu » (de la personne doublée), « Éclair », « Remontada », « Joli coup », « Nouveau leader ».</p>
+  </section>
+</div>
+
+<script>var Moteur=(()=>{var w=Object.defineProperty;var V=Object.getOwnPropertyDescriptor;var T=Object.getOwnPropertyNames;var q=Object.prototype.hasOwnProperty;var G=(e,r)=>{for(var t in r)w(e,t,{get:r[t],enumerable:!0})},X=(e,r,t,i)=>{if(r&&typeof r=="object"||typeof r=="function")for(let n of T(r))!q.call(e,n)&&n!==t&&w(e,n,{get:()=>r[n],enumerable:!(i=V(r,n))||i.enumerable});return e};var N=e=>X(w({},"__esModule",{value:!0}),e);var ae={};G(ae,{figureTiree:()=>U,svgDeFigure:()=>I});var o="#2b0f52",$=e=>Math.round(e*100)/100,k=e=>{let r=parseInt(e.slice(1),16);return[r>>16,r>>8&255,r&255]},S=e=>"#"+e.map(r=>Math.max(0,Math.min(255,Math.round(r))).toString(16).padStart(2,"0")).join(""),p=(e,r)=>S(k(e).map(t=>t+(255-t)*r)),f=(e,r)=>S(k(e).map(t=>t*(1-r))),Y=(e,r)=>{let t=k(e),i=k(r);return Math.hypot(t[0]-i[0],t[1]-i[1],t[2]-i[2])},M=e=>{let[r,t,i]=k(e);return(.299*r+.587*t+.114*i)/255},d=(e,r,t)=>Y(e,r)<100?t:e,D=(e,r,t,i)=>{let n="";for(let c=0;c<10;c++){let l=-Math.PI/2+c*Math.PI/5,m=c%2?i:t;n+=(c?"L":"M")+$(e+Math.cos(l)*m)+","+$(r+Math.sin(l)*m)}return n+"Z"},v={rond:{prims:'<circle cx="0" cy="0" r="38"/>',visage:[-6,1],tete:[-31,1],cou:29,reflet:[-15,-20],bas:38},oeuf:{prims:'<path d="M0,-44C24,-44 36,-12 36,10C36,30 20,40 0,40C-20,40 -36,30 -36,10C-36,-12 -24,-44 0,-44Z"/>',visage:[-4,.95],tete:[-37,.86],cou:30,reflet:[-14,-24],bas:40},goutte:{prims:'<path d="M0,-50C8,-36 36,-16 36,10C36,30 20,40 0,40C-20,40 -36,30 -36,10C-36,-16 -8,-36 0,-50Z"/>',visage:[2,.95],tete:[-33,.72],cou:34,reflet:[-16,-6],bas:40},pave:{prims:'<path d="M-16,-36H16Q36,-36 36,-16V18Q36,38 16,38H-16Q-36,38 -36,18V-16Q-36,-36 -16,-36Z"/>',visage:[-6,1],tete:[-32,1],cou:28,reflet:[-19,-22],bas:38},fantome:{prims:'<path d="M-34,-6C-34,-28 -18,-40 0,-40C18,-40 34,-28 34,-6V36Q28.3,44 22.7,36Q17,28 11.3,36Q5.7,44 0,36Q-5.7,28 -11.3,36Q-17,44 -22.7,36Q-28.3,28 -34,36Z"/>',visage:[-8,.95],tete:[-34,.95],cou:23,reflet:[-17,-24],bas:42},nuage:{prims:'<circle cx="0" cy="-12" r="26"/><circle cx="-23" cy="4" r="18"/><circle cx="23" cy="4" r="18"/><rect x="-38" y="2" width="76" height="34" rx="17"/>',visage:[-2,.92],tete:[-33,.9],cou:30,reflet:[-12,-25],bas:36},etoile:{prims:`<path d="${D(0,0,44,26)}"/>`,arrondi:9,visage:[-1,.8],tete:[-31,.68],cou:24,reflet:[-11,-14],bas:41},bonbon:{prims:'<circle cx="0" cy="2" r="33"/>',papillotes:!0,rayures:!0,visage:[-3,.88],tete:[-26,.86],cou:27,reflet:[-13,-16],bas:35}},Q=e=>M(e)<.35?p(e,.35):f(e,.4),h=[-13,13],E={ronds:{d:()=>h.map(e=>`<ellipse cx="${e}" cy="0" rx="8.5" ry="10" fill="#fff" stroke="${o}" stroke-width="2.6"/><circle class="pupille" cx="${e+1}" cy="2" r="4.8" fill="${o}"/><circle cx="${e-.6}" cy="0.2" r="1.7" fill="#fff"/>`).join("")},points:{joues:!0,d:()=>[-11,11].map(e=>`<ellipse cx="${e}" cy="1" rx="3.6" ry="4.6" fill="${o}"/><circle cx="${e-1}" cy="-0.6" r="1.1" fill="#fff"/>`).join("")},tarte:{d:()=>[-12,12].map(e=>{let r=e+.6,t=2.6,i=4.8,n=7,c=-80*Math.PI/180,l=-38*Math.PI/180;return`<ellipse cx="${e}" cy="0" rx="7.4" ry="11" fill="#fff" stroke="${o}" stroke-width="2.6"/><ellipse cx="${r}" cy="${t}" rx="${i}" ry="${n}" fill="${o}"/><path d="M${r},${t}L${$(r+i*Math.cos(c))},${$(t+n*Math.sin(c))}A${i},${n} 0 0 1 ${$(r+i*Math.cos(l))},${$(t+n*Math.sin(l))}Z" fill="#fff"/>`}).join("")},manga:{d:e=>h.map((r,t)=>`<ellipse cx="${r}" cy="0" rx="9.5" ry="11.5" fill="#fff" stroke="${o}" stroke-width="1.6"/><ellipse cx="${r}" cy="1.6" rx="7" ry="8.8" fill="${Q(e)}"/><ellipse cx="${r}" cy="2.4" rx="3.6" ry="4.4" fill="${o}"/><circle cx="${r-2.8}" cy="-2.6" r="2.7" fill="#fff"/><circle cx="${r+2.8}" cy="5.6" r="1.2" fill="#fff"/><path d="M${r-10.4},0.5A10.4,12.4 0 0 1 ${r+10.4},0.5" fill="none" stroke="${o}" stroke-width="3.4" stroke-linecap="round"/><path d="M${r+(t?9.6:-9.6)},-4.5l${t?3.4:-3.4},-2.8" stroke="${o}" stroke-width="2.4" stroke-linecap="round"/>`).join("")},chat:{d:()=>h.map((e,r)=>`<g transform="rotate(${r?-10:10} ${e} 0)"><path d="M${e-10},0Q${e},-16 ${e+10},0Q${e},16 ${e-10},0Z" fill="#cdec5c" stroke="${o}" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="${e}" cy="0" rx="1.9" ry="6.4" fill="${o}"/><circle cx="${e-3}" cy="-2" r="1.2" fill="#fff"/></g>`).join("")},cyclope:{d:e=>`<circle cx="0" cy="0" r="14" fill="#fff" stroke="${o}" stroke-width="2.8"/><circle cx="0.8" cy="1.6" r="8.4" fill="${Q(e)}"/><circle cx="0.8" cy="1.6" r="4.4" fill="${o}"/><circle cx="-2.4" cy="-1.8" r="2.4" fill="#fff"/>`},paupieres:{d:e=>{let r=M(e)<.35?p(e,.2):f(e,.2);return h.map(t=>`<ellipse cx="${t}" cy="0" rx="8.5" ry="9.8" fill="#fff"/><circle cx="${t+.6}" cy="3.6" r="4.4" fill="${o}"/><path d="M${t-8.5},0.6A8.5,9.8 0 0 1 ${t+8.5},0.6Z" fill="${r}"/><ellipse cx="${t}" cy="0" rx="8.5" ry="9.8" fill="none" stroke="${o}" stroke-width="2.6"/><path d="M${t-8.5},0.6H${t+8.5}" stroke="${o}" stroke-width="2.6" stroke-linecap="round"/>`).join("")}},etoiles:{d:()=>h.map(e=>`<ellipse cx="${e}" cy="0" rx="8.5" ry="10" fill="#fff" stroke="${o}" stroke-width="2.6"/><path d="${D(e+.5,1.4,6,2.6)}" fill="#ffc63d" stroke="${o}" stroke-width="1.3" stroke-linejoin="round"/>`).join("")}},L="#ff7a9c",a=(e,r=3)=>`<path d="${e}" fill="none" stroke="${o}" stroke-width="${r}" stroke-linecap="round" stroke-linejoin="round"/>`,O={sourire:()=>a("M-9,18Q0,27 9,18"),rire:()=>`<path d="M-10,16Q0,32 10,16Z" fill="${o}" stroke="${o}" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="0" cy="21.6" rx="4" ry="2.3" fill="${L}"/>`,lapin:()=>`<rect x="-4.2" y="19" width="4.2" height="5.8" rx="1.2" fill="#fff" stroke="${o}" stroke-width="1.5"/><rect x="0" y="19" width="4.2" height="5.8" rx="1.2" fill="#fff" stroke="${o}" stroke-width="1.5"/>`+a("M-9,17Q0,24 9,17"),oh:()=>`<ellipse cx="0" cy="21" rx="4.6" ry="5.6" fill="${o}"/><ellipse cx="0" cy="23.4" rx="2.4" ry="1.5" fill="${L}"/>`,chat:()=>a("M-9,18Q-4.5,24 0,18Q4.5,24 9,18",2.8),langue:()=>`<path d="M1.5,20.5Q1,29 5.5,29Q10,29 9.5,20" fill="${L}" stroke="${o}" stroke-width="2"/>`+a("M-9,18Q0,24 10,18"),crocs:()=>`<path d="M-6.5,20.4L-4.6,26L-2.6,21.4Z" fill="#fff" stroke="${o}" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.5,20.4L4.6,26L2.6,21.4Z" fill="#fff" stroke="${o}" stroke-width="1.3" stroke-linejoin="round"/>`+a("M-11,18Q0,25 11,18"),moue:()=>a("M-9,21Q-4.5,17 0,21Q4.5,25 9,21")},z={aucune:null,couronne:e=>{let r=d("#ffc63d",e,"#dfe6f2"),t=(i,n)=>`<circle cx="${i}" cy="${n}" r="3.4" fill="${r}" stroke="${o}" stroke-width="2"/>`;return`<path d="M-22,3L-25,-24L-12,-11L0,-29L12,-11L25,-24L22,3Z" fill="${r}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/>${t(-25,-25)}${t(0,-30)}${t(25,-25)}<circle cx="0" cy="-6" r="3.8" fill="#ff5fa8" stroke="${o}" stroke-width="1.8"/><circle cx="-12" cy="-3" r="2.4" fill="#1fb8de" stroke="${o}" stroke-width="1.4"/><circle cx="12" cy="-3" r="2.4" fill="#2ee6c8" stroke="${o}" stroke-width="1.4"/>`},haut:()=>`<ellipse cx="0" cy="0" rx="31" ry="6.5" fill="#3a2a5c" stroke="${o}" stroke-width="3"/><path d="M-19,0L-17,-40Q0,-43 17,-40L19,0Q0,3 -19,0Z" fill="#3a2a5c" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M-18.6,-9L18.6,-9L18.9,-2Q0,1 -18.9,-2Z" fill="#ff5a63"/><path d="M-11,-35L-10.4,-15" stroke="#fff" stroke-opacity=".25" stroke-width="3.2" stroke-linecap="round"/>`,casquette:e=>{let r=d("#1fb8de",e,"#ff5fa8"),t=f(r,.28);return`<path d="M-27,3C-27,-29 27,-29 27,3Z" fill="${r}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M0,-20V1M-14,-15Q-9,-6 -9,1M14,-15Q9,-6 9,1" fill="none" stroke="${t}" stroke-width="1.8"/><path d="M8,-1Q34,-6 43,3Q30,9 8,4Z" fill="${t}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><circle cx="0" cy="-21.5" r="3.2" fill="${r}" stroke="${o}" stroke-width="2"/>`},bonnet:e=>{let r=d("#ff9a3d",e,"#a46bff");return`<path d="M-28,1C-28,-34 28,-34 28,1Z" fill="${r}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M-13,-2L-11,-21M0,-2V-24M13,-2L11,-21" stroke="${f(r,.2)}" stroke-width="2.2" stroke-linecap="round"/><rect x="-30" y="-7" width="60" height="11" rx="5.5" fill="${p(r,.35)}" stroke="${o}" stroke-width="3"/><circle cx="0" cy="-28" r="7.5" fill="#fff1d6" stroke="${o}" stroke-width="2.6"/>`},beret:e=>{let r=d("#ff5a63",e,"#6d8bff");return`<g transform="rotate(-10)"><ellipse cx="3" cy="-6" rx="30" ry="10.5" fill="${r}" stroke="${o}" stroke-width="3"/><path d="M-22,-1Q3,6 28,-1" fill="none" stroke="${f(r,.25)}" stroke-width="2"/><path d="M3,-16q1,-6 5,-7" fill="none" stroke="${o}" stroke-width="3" stroke-linecap="round"/></g>`},cornes:()=>[-1,1].map(e=>`<path d="M${e*19},-9Q${e*41},-10 ${e*41},-37Q${e*31},-19 ${e*15},-19Z" fill="#fff3d6" stroke="${o}" stroke-width="3" stroke-linejoin="round"/>`).join("")+`<path d="M-27,3C-27,-30 27,-30 27,3Z" fill="#a9b2c6" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M0,-21V-4" stroke="${o}" stroke-width="2"/><rect x="-28" y="-5" width="56" height="9" rx="3" fill="#8790a6" stroke="${o}" stroke-width="2.4"/>`+[-18,-6,6,18].map(e=>`<circle cx="${e}" cy="-0.5" r="1.7" fill="#e7ecf5"/>`).join(""),helice:e=>`<path d="M-27,2C-27,-30 27,-30 27,2Z" fill="${d("#ff5a63",e,"#6d8bff")}"/><path d="M-10,2C-10,-29 10,-29 10,2Z" fill="#ffc63d"/><path d="M-27,2C-27,-30 27,-30 27,2Z" fill="none" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M0,-22V-31" stroke="${o}" stroke-width="3" stroke-linecap="round"/><g class="figure-pales"><ellipse cx="-11" cy="-32" rx="11" ry="3.4" fill="#1fb8de" stroke="${o}" stroke-width="2"/><ellipse cx="11" cy="-32" rx="11" ry="3.4" fill="#9be15d" stroke="${o}" stroke-width="2"/></g><circle cx="0" cy="-32" r="3" fill="#ffc63d" stroke="${o}" stroke-width="2"/>`},Z=`fill="#fff" fill-opacity=".14" stroke="${o}" stroke-width="3"`,R={aucun:{},lunettes:{visage:(e,r)=>r.length===1?`<circle cx="0" cy="0" r="18" ${Z}/><path d="M-11,-9L-6,-13" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>`+a("M-18,-3L-30,-7M18,-3L30,-7",2.8):r.map(t=>`<circle cx="${t}" cy="0" r="11" ${Z}/><path d="M${t-6},-5L${t-2.5},-8" stroke="#fff" stroke-opacity=".7" stroke-width="1.8" stroke-linecap="round"/>`).join("")+a("M-2.6,-1.6Q0,-4.2 2.6,-1.6M-24,-2L-31,-5M24,-2L31,-5",2.8)},soleil:{visage:(e,r)=>r.length===1?`<path d="M-23,-9H23Q23,11 0,12Q-23,11 -23,-9Z" fill="#1d1233" stroke="${o}" stroke-width="2.8" stroke-linejoin="round"/><path d="M-14,-4H-5" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>`+a("M-23,-7L-31,-10M23,-7L31,-10",2.8):r.map(t=>`<path d="M${t-11},-7H${t+11}Q${t+11},9 ${t},9.5Q${t-11},9 ${t-11},-7Z" fill="#1d1233" stroke="${o}" stroke-width="2.6" stroke-linejoin="round"/><path d="M${t-6},-3H${t-1.5}" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>`).join("")+a("M-25,-7.5H25M-24,-6L-31,-9M24,-6L31,-9")},monocle:{visage:(e,r)=>{let t=r.length===1,i=t?0:13,n=t?17.5:11;return`<circle cx="${i}" cy="0" r="${n}" fill="#fff" fill-opacity=".16" stroke="${o}" stroke-width="4.6"/><circle cx="${i}" cy="0" r="${n}" fill="none" stroke="#ffc63d" stroke-width="2.2"/><path d="M${$(i+n*.7)},${$(n*.7)}Q${i+n+6},${n+10} ${i+n-2},${n+22}" fill="none" stroke="#ffc63d" stroke-width="1.5" stroke-dasharray="2.2 1.6"/>`}},moustache:{visage:()=>[-1,1].map(e=>`<path d="M0,15.5C${e*4},10 ${e*12},10.5 ${e*16},7.5C${e*17},14.5 ${e*9},19.5 0,17.2Z" fill="#3a2410" stroke="${o}" stroke-width="1.2" stroke-linejoin="round"/>`).join("")},noeud:{corps:(e,r)=>{let t=d("#ff5fa8",e,"#1fb8de");return`<g transform="translate(0 ${r.cou}) scale(${r.visage[1]})"><path d="M0,0L-14,-8.5Q-16.5,0 -14,8.5ZM0,0L14,-8.5Q16.5,0 14,8.5Z" fill="${t}" stroke="${o}" stroke-width="2.4" stroke-linejoin="round"/><rect x="-3.8" y="-4.4" width="7.6" height="8.8" rx="2.6" fill="${f(t,.2)}" stroke="${o}" stroke-width="2"/></g>`}},echarpe:{bande:(e,r,t)=>{let i=d("#ff5a63",e,"#1fb8de"),n=r.cou;return`<g clip-path="url(#${t}k)"><rect x="-60" y="${n-7}" width="120" height="12" fill="${i}"/><rect x="-60" y="${n-2.6}" width="120" height="2.6" fill="${p(i,.55)}"/><path d="M-60,${n-7}H60M-60,${n+5}H60" stroke="${o}" stroke-width="2.6"/></g>`},corps:(e,r)=>{let t=d("#ff5a63",e,"#1fb8de"),i=r.cou;return`<path d="M7,${i+1}L17,${i+1}L19.5,${i+15}L9.5,${i+15}Z" fill="${t}" stroke="${o}" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.5,${i+15}v3M14.5,${i+15}v3M17.5,${i+15}v3" stroke="${t}" stroke-width="1.8" stroke-linecap="round"/>`}},rousseur:{visage:e=>{let r=M(e)<.35?p(e,.5):f(e,.4),t=[[19,8,1.5],[23,10.5,1.3],[17.5,12,1.2],[21.5,14,1.1]];return[-1,1].map(i=>t.map(([n,c,l])=>`<circle cx="${i*n}" cy="${c}" r="${l}" fill="${r}"/>`).join("")).join("")}}},W=e=>[-1,1].map(r=>`<path d="M${r*26},2L${r*52},-17Q${r*45},2 ${r*52},21Z" fill="${p(e,.45)}" stroke="${o}" stroke-width="3.5" stroke-linejoin="round"/><path d="M${r*30},2L${r*46},-9M${r*30},2L${r*46},13" stroke="${o}" stroke-width="1.6" stroke-opacity=".45" stroke-linecap="round"/>`).join(""),_=(e,r)=>`<g clip-path="url(#${r}k)" stroke="${M(e)>.78?f(e,.14):"#ffffff"}" stroke-opacity=".3" stroke-width="7"><path d="M-44,-20L-14,40M-22,-34L14,40M2,-40L38,36M24,-40L50,20"/></g>`,J=e=>{let r=d("#ff5fa8",e,f(e,.25));return[-1,1].map(t=>`<ellipse cx="${t*21}" cy="10" rx="5.4" ry="3.1" fill="${r}" fill-opacity=".55"/>`).join("")},K=`<path class="figure-felure" d="M-7,-15L-2,-10L-6,-6L0,-1" fill="none" stroke="${o}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;function ee(e,r){if(e!=="lunettes"&&e!=="soleil"&&e!=="monocle")return"";let t=e==="monocle"?r.length===1?0:13:r[r.length-1];return`<path class="figure-felure" d="M${t-6},-6L${t-1},-1L${t-4},3L${t+3},8" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`}var re={entier:"-64 -78 128 128",serre:"-52 -60 104 104"},te=e=>e.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");function I(e,r){let t=v[e.forme]??v.rond,i=`#${e.couleur}`,n=r.id.replace(/[^A-Za-z0-9_-]/g,""),c=t.arrondi??0,[l,m]=t.visage,[C,j]=t.tete,F=E[e.yeux]??E.ronds,y=e.yeux==="cyclope"?[0]:h,u=R[e.accessoire]??R.aucun,x=z[e.coiffe]??null,B=r.cadrage==="visage"?`-36 ${l-27} 72 72`:re[r.cadrage??"entier"],P=r.label?`role="img" aria-label="${te(r.label)}"`:'aria-hidden="true"',s=`<svg viewBox="${B}" class="figure-svg${r.vivant?" figure-svg--vivante":""}" ${P} focusable="false">`;return s+=`<defs><radialGradient id="${n}g" gradientUnits="userSpaceOnUse" cx="${t.reflet[0]+4}" cy="${t.reflet[1]+6}" r="74"><stop offset="0" stop-color="${p(i,.55)}"/><stop offset=".45" stop-color="${i}"/><stop offset="1" stop-color="${f(i,.3)}"/></radialGradient><clipPath id="${n}k">${t.prims}</clipPath></defs>`,r.ombre&&(s+=`<ellipse class="figure-sol" cx="0" cy="${t.bas+5}" rx="30" ry="4.5" fill="${o}" fill-opacity=".35"/>`),s+='<g class="figure-bouge">',t.papillotes&&(s+=W(i)),s+=`<g fill="${o}" stroke="${o}" stroke-width="${c+7}" stroke-linejoin="round">${t.prims}</g>`,s+=`<g fill="url(#${n}g)"${c?` stroke="url(#${n}g)" stroke-width="${c}" stroke-linejoin="round"`:""}>${t.prims}</g>`,t.rayures&&(s+=_(i,n)),s+=`<ellipse cx="${t.reflet[0]}" cy="${t.reflet[1]}" rx="9" ry="5.2" transform="rotate(-32 ${t.reflet[0]} ${t.reflet[1]})" fill="#fff" fill-opacity=".5"/>`,u.bande&&(s+=u.bande(i,t,n)),s+=`<g transform="translate(0 ${l}) scale(${m})">`,F.joues&&(s+=J(i)),s+=`<g class="figure-regard"><g class="figure-yeux">${F.d(i)}</g></g>`,s+=`<g class="figure-ko">${y.map(b=>`<path class="figure-ko-croix" d="M${b-6},-6L${b+6},6M${b+6},-6L${b-6},6" stroke="${o}" stroke-width="4" stroke-linecap="round"/>`).join("")}</g>`,s+=O[e.bouche]?.()??O.sourire(),u.visage&&(s+=r.abimee&&e.accessoire!=="rousseur"?`<g class="figure-abimee-accessoire" transform="translate(2.5 4) rotate(13)">${u.visage(i,y)}${ee(e.accessoire,y)}</g>`:u.visage(i,y)),s+="</g>",u.corps&&(s+=r.abimee?`<g class="figure-abimee-accessoire" transform="rotate(28 0 ${t.cou})">${u.corps(i,t)}</g>`:u.corps(i,t)),x&&(s+=r.abimee?`<g class="figure-abimee-coiffe" transform="translate(-8 ${C+6}) scale(${j}) rotate(-24)">${x(i)}${K}</g>`:`<g transform="translate(0 ${C}) scale(${j})">${x(i)}</g>`),s+"</g></svg>"}var A=[{id:"ff5fa8",nom:"Rose"},{id:"ff5a63",nom:"Rouge"},{id:"ff8f6b",nom:"Corail"},{id:"ff9a3d",nom:"Orange"},{id:"ffc63d",nom:"Or"},{id:"9be15d",nom:"Pomme"},{id:"2ee6c8",nom:"Menthe"},{id:"1fb8de",nom:"Cyan"},{id:"6d8bff",nom:"Bleu"},{id:"a46bff",nom:"Violet"},{id:"f7a1ff",nom:"Orchid\xE9e"},{id:"e8dcff",nom:"Lavande"},{id:"fff1d6",nom:"Cr\xE8me"},{id:"3b4466",nom:"Nuit"}],H=[{id:"rond",nom:"Rond"},{id:"oeuf",nom:"\u0152uf"},{id:"goutte",nom:"Goutte"},{id:"pave",nom:"Pav\xE9"},{id:"fantome",nom:"Fant\xF4me"},{id:"nuage",nom:"Nuage"},{id:"etoile",nom:"\xC9toile"},{id:"bonbon",nom:"Bonbon"}],oe=[{id:"ronds",nom:"Ronds"},{id:"points",nom:"Points"},{id:"tarte",nom:"Tarte"},{id:"manga",nom:"Manga"},{id:"chat",nom:"Chat"},{id:"cyclope",nom:"Cyclope"},{id:"paupieres",nom:"Paupi\xE8res"},{id:"etoiles",nom:"\xC9toiles"}],ie=[{id:"sourire",nom:"Sourire"},{id:"rire",nom:"Rire"},{id:"lapin",nom:"Lapin"},{id:"oh",nom:"Oh !"},{id:"chat",nom:"Chat"},{id:"langue",nom:"Langue"},{id:"crocs",nom:"Crocs"},{id:"moue",nom:"Moue"}],ne=[{id:"aucune",nom:"Aucune"},{id:"couronne",nom:"Couronne"},{id:"haut",nom:"Haut-de-forme"},{id:"casquette",nom:"Casquette"},{id:"bonnet",nom:"Bonnet"},{id:"beret",nom:"B\xE9ret"},{id:"cornes",nom:"Cornes"},{id:"helice",nom:"H\xE9lice"}],se=[{id:"aucun",nom:"Aucun"},{id:"lunettes",nom:"Lunettes"},{id:"soleil",nom:"Solaires"},{id:"monocle",nom:"Monocle"},{id:"moustache",nom:"Moustache"},{id:"noeud",nom:"N\u0153ud"},{id:"echarpe",nom:"\xC9charpe"},{id:"rousseur",nom:"Rousseur"}];function ce(e){let r=2166136261;for(let t=0;t<e.length;t++)r^=e.charCodeAt(t),r=Math.imul(r,16777619);return r>>>0}function le(e){let r=e|0;return()=>{r=r+1831565813|0;let t=Math.imul(r^r>>>15,1|r);return t=t+Math.imul(t^t>>>7,61|t)^t,((t^t>>>14)>>>0)/4294967296}}var g=(e,r)=>e[Math.floor(r()*e.length)];function U(e,r=le(ce(e))){let t=r;return{couleur:g(A,t).id,forme:g(H,t).id,yeux:g(oe,t).id,bouche:g(ie,t).id,coiffe:t()<.3?"aucune":g(ne.slice(1),t).id,accessoire:t()<.45?"aucun":g(se.slice(1),t).id}}var ue=A.flatMap(e=>H.map(r=>`${e.id}.${r.id}`));return N(ae);})();
+</script>
+<script>
+(() => {
+  "use strict";
+  const NOMS = ["Tony", "Pierre", "Léa", "Sami", "Inès", "Malo", "Jade", "Noé"];
+  const COULEURS = ["ff5fa8", "1fb8de", "9be15d", "ff9a3d", "a46bff", "2ee6c8", "ff5a63", "e8dcff"];
+  const QUESTIONS = [
+    { texte: "Quelle est la capitale de l'Australie ?", bonne: "Canberra", faux: ["Sydney", "Melbourne", "Perth"] },
+    { texte: "Combien de pattes a une araignée ?", bonne: "8", faux: ["6", "10", "12"] },
+    { texte: "Quel est le plus long fleuve de France ?", bonne: "La Loire", faux: ["La Seine", "Le Rhône", "La Garonne"] },
+    { texte: "En quelle année a-t-on marché sur la Lune pour la première fois ?", bonne: "1969", faux: ["1965", "1972", "1961"] },
+    { texte: "Quel est le symbole chimique de l'or ?", bonne: "Au", faux: ["Or", "Ag", "Go"] },
+    { texte: "Quelle planète est la plus proche du Soleil ?", bonne: "Mercure", faux: ["Vénus", "Mars", "La Terre"] },
+    { texte: "Qui a peint La Joconde ?", bonne: "Léonard de Vinci", faux: ["Michel-Ange", "Raphaël", "Botticelli"] },
+    { texte: "Combien de côtés a un hexagone ?", bonne: "6", faux: ["5", "7", "8"] },
+    { texte: "Quelle est la monnaie du Japon ?", bonne: "Le yen", faux: ["Le yuan", "Le won", "Le baht"] },
+    { texte: "Quel est l'os le plus long du corps humain ?", bonne: "Le fémur", faux: ["Le tibia", "L'humérus", "Le péroné"] },
+    { texte: "Quel pays a la forme d'une botte ?", bonne: "L'Italie", faux: ["L'Espagne", "La Grèce", "Le Portugal"] },
+    { texte: "Combien de joueurs une équipe de rugby à XV aligne-t-elle ?", bonne: "15", faux: ["13", "11", "12"] },
+  ];
+  const MISES = ["Au hasard", "Pas trop", "Moyen", "J'y crois", "Les yeux fermés"];
+  const COLLANTS = {
+    "Envers et contre tous": { sous: "La seule bonne réponse", famille: "exploit" },
+    "Éclair": { sous: "La plus vive des bonnes réponses", famille: "exploit" },
+    "Joli coup": { sous: "Le meilleur score de la question", famille: "exploit" },
+    "Nouveau leader": { sous: "La tête change de mains", famille: "exploit" },
+    "Remontada": { sous: "Deux places d'un coup", famille: "exploit" },
+    "Pari perdu": { sous: "Tout misé, et raté", famille: "gaffe" },
+    "Dégringolade": { sous: "Deux places d'un coup", famille: "gaffe" },
+    "Carton plein": { sous: "Tout le monde a bon", famille: "ensemble" },
+    "Hécatombe": { sous: "Personne ne l'a eue", famille: "ensemble" },
+    "Le troupeau": { sous: "Au même endroit, à tort", famille: "ensemble" },
+  };
+  const Q = 10;
+  const ETAT = { n: 5, graine: 4 };
+  const L = 1600, H = 900;
+  const U = (v) => (v / 16).toFixed(3) + "cqw";
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const prog = (t, a, d) => clamp((t - a) / d);
+  const doux = (p) => (p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2);
+  const rebond = (p) => (p >= 1 ? 1 : 1 - Math.cos(p * Math.PI * 2.5) * (1 - p) ** 2);
+  const el = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = (t, p, a = {}) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+  const placer = (e, x, y, extra = "", base = "translate(-50%, -50%)") => { e.style.left = U(x); e.style.top = U(y); e.style.transform = base + " " + extra; };
+  const figureDe = (nom) => { const f = Moteur.figureTiree("joueur:" + nom); f.couleur = COULEURS[NOMS.indexOf(nom)]; return f; };
+  const coul = (p) => "#" + COULEURS[p];
+
+  // ---------- La manche simulée ----------
+  function hasard(g) { let a = g >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const GAIN = [0, 0, 1, 1, 2], PERTE = [0, 1, 2, 3, 5];
+  function manche(n, graine) {
+    const r = hasard(graine * 7919 + n * 31);
+    const joueurs = NOMS.slice(0, n);
+    const talent = joueurs.map(() => 0.4 + r() * 0.42);
+    const S = joueurs.map(() => [0]), coups = [], serie = joueurs.map(() => 0), eclair = [];
+    const dec = Math.floor(r() * QUESTIONS.length);
+    const questions = Array.from({ length: Q }, (_, k) => QUESTIONS[(dec + k) % QUESTIONS.length]);
+    for (let q = 1; q <= Q; q++) {
+      const piege = 1 + Math.floor(r() * 3), dure = r() < 0.25;
+      const cs = joueurs.map((_, p) => {
+        const mise = 1 + Math.floor(r() * 5);
+        const juste = r() < talent[p] + (mise - 3) * 0.04 - (dure ? 0.32 : 0);
+        const tuile = juste ? 0 : r() < 0.62 ? piege : 1 + Math.floor(r() * 3);
+        return { juste, mise, tuile, ms: 1500 + r() * 8000, choix: tuile === 0 ? questions[q - 1].bonne : questions[q - 1].faux[tuile - 1] };
+      });
+      const vif = cs.map((x, p) => [x, p]).filter(([x]) => x.juste).sort((a, b) => a[0].ms - b[0].ms)[0];
+      eclair.push(vif ? vif[1] : -1);
+      cs.forEach((x, p) => {
+        serie[p] = x.juste ? serie[p] + 1 : 0;
+        x.pts = x.juste ? 10 + GAIN[x.mise - 1] + Math.min(4, Math.max(0, serie[p] - 1)) + (vif && vif[1] === p ? 1 : 0) : 5 - PERTE[x.mise - 1];
+        S[p].push(S[p][q - 1] + x.pts);
+      });
+      coups.push(cs);
+    }
+    const R = joueurs.map(() => []);
+    let ordre = joueurs.map((_, p) => p);
+    for (let q = 0; q <= Q; q++) { ordre = [...ordre].sort((a, b) => S[b][q] - S[a][q]); ordre.forEach((p, k) => (R[p][q] = k)); }
+    const M = { n, joueurs, S, R, coups, eclair, questions };
+    M.prises = prisesDe(M);
+    M.table = Array.from({ length: Q }, (_, k) => tableDe(M, k + 1));
+    M.sauts = sautsDe(M);
+    return M;
+  }
+  // Ce qui s'est passé à la table, à une question : les autocollants « ensemble » du jeu.
+  function tableDe(M, q) {
+    const c = M.coups[q - 1], n = M.n, j = c.filter((x) => x.juste).length;
+    if (j === 0) return "Hécatombe";
+    if (j === n && n >= 2) return "Carton plein";
+    const parT = {}; c.forEach((x) => { if (!x.juste) parT[x.tuile] = (parT[x.tuile] || 0) + 1; });
+    const gros = Math.max(0, ...Object.values(parT));
+    if (n >= 3 && gros >= 2 && gros * 2 >= n) return "Le troupeau";
+    if (n >= 3 && j === 1) return "Envers et contre tous";
+    return null;
+  }
+  // Les grands sauts : deux places ou plus d'un coup, hors installation, pas sur une question qui a déjà sa prise de tête.
+  // Deux au plus, les plus grands : au-delà, la courbe se charge.
+  function sautsDe(M) {
+    const install = Math.floor(Q * 0.3), occupees = new Set(M.prises.filter((p) => p.montre).map((p) => p.q));
+    const T = [];
+    if (M.n < 3) return T;
+    for (let q = install + 1; q <= Q; q++) for (let p = 0; p < M.n; p++) {
+      if (occupees.has(q)) continue;
+      const d = M.R[p][q - 1] - M.R[p][q], c = M.coups[q - 1][p];
+      if (Math.abs(d) < 2) continue;
+      const collant = d > 0 ? "Remontada" : !c.juste && c.mise >= 4 ? "Pari perdu" : "Dégringolade";
+      const phrase = `${M.joueurs[p]} répond « ${c.choix} » (${MISES[c.mise - 1].toLowerCase()}, +${c.pts}) et ${d > 0 ? "gagne" : "perd"} ${Math.abs(d)} places.`;
+      T.push({ q, heros: p, d, collant, phrase });
+    }
+    const gardes = [];
+    for (const x of T.sort((a, b) => Math.abs(b.d) - Math.abs(a.d))) { if (gardes.length >= 2) break; if (gardes.some((g) => g.q === x.q)) continue; gardes.push(x); }
+    return gardes.sort((a, b) => a.q - b.q);
+  }
+  // Une prise de tête : quelqu'un passe strictement devant la tête d'avant. Sa raison, dans l'ordre du jeu.
+  function prisesDe(M) {
+    const P = [];
+    let tete = M.R.findIndex((r) => r[1] === 0);
+    for (let q = 2; q <= Q; q++) {
+      const t = M.R.findIndex((r) => r[q] === 0);
+      if (t !== tete && M.S[t][q] > M.S[tete][q]) { P.push({ q, heros: t, victime: tete }); tete = t; }
+    }
+    const fin = M.R.findIndex((r) => r[Q] === 0);
+    if (P.length && P[P.length - 1].heros === fin) P[P.length - 1].decisif = true;
+    for (const p of P) {
+      const c = M.coups[p.q - 1], h = c[p.heros], v = c[p.victime], j = c.filter((x) => x.juste).length;
+      const H = M.joueurs[p.heros], V = M.joueurs[p.victime];
+      p.collant = h.juste && j === 1 && M.n >= 3 ? "Envers et contre tous" : !v.juste && v.mise >= 4 ? "Pari perdu" : M.eclair[p.q - 1] === p.heros ? "Éclair" : M.R[p.heros][p.q - 1] - M.R[p.heros][p.q] >= 2 ? "Remontada" : h.pts === Math.max(...c.map((x) => x.pts)) ? "Joli coup" : "Nouveau leader";
+      p.phrase = `${H} répond « ${h.choix} » (${MISES[h.mise - 1].toLowerCase()}, +${h.pts}) ; ${V} répond « ${v.choix} » (${MISES[v.mise - 1].toLowerCase()}, +${v.pts}).`;
+      // Pendant l'installation, la tête change pour un rien : pas d'autocollant, sauf le coup décisif.
+      p.montre = p.q > Math.floor(Q * 0.3) || p.decisif;
+    }
+    return P;
+  }
+
+  // ---------- La scène ----------
+  const ZONE = { x0: 110, x1: 1330, y0: 190, y1: 800 };
+  let VMAX = 100;
+  const X = (q) => ZONE.x0 + (q / Q) * (ZONE.x1 - ZONE.x0);
+  const Y = (v) => ZONE.y1 - (v / VMAX) * (ZONE.y1 - ZONE.y0);
+  const valeur = (M, p, q) => { const k = Math.min(Q - 1, Math.floor(q)); return lerp(M.S[p][k], M.S[p][k + 1], clamp(q - k)); };
+  // À ÉGALITÉ, LES TRAITS SE COLLENT BORD À BORD (Tony, 19/11 : « que ce soit le trait normal, mais joints
+  // l'un à côté de l'autre ») : chacun garde SA largeur — le fil de tête épais, les autres fins —, et les
+  // traits trop proches pour se voir, égalité comprise, sont posés l'un contre l'autre, sans jour, dans
+  // l'ordre du classement (qui mène au-dessus). Plus de bandes épaisses : un seul trait est gros, celui
+  // de la tête. Entre deux questions, le décalage varie en ligne droite : un segment reste un segment.
+  const LARGEUR_FINE = 3, LARGEUR_TETE = 9;
+  const largeurA = (M, p, q) => (M.R[p][q] === 0 ? LARGEUR_TETE : LARGEUR_FINE);
+  function decalages(M) {
+    M.decal = M.joueurs.map(() => []);
+    M.colle = M.joueurs.map(() => []);
+    for (let q = 0; q <= Q; q++) {
+      const ordre = M.joueurs.map((_, p) => p).sort((a, b) => M.R[a][q] - M.R[b][q]);
+      const paquets = [];
+      for (const p of ordre) {
+        const der = paquets[paquets.length - 1], o = der ? der[der.length - 1] : null;
+        // Deux traits se touchent dès que leurs centres sont plus près que leurs demi-largeurs réunies.
+        if (der && Y(M.S[p][q]) - Y(M.S[o][q]) < (largeurA(M, p, q) + largeurA(M, o, q)) / 2 + 1) der.push(p);
+        else paquets.push([p]);
+      }
+      for (const g of paquets) {
+        const total = g.reduce((a, p) => a + largeurA(M, p, q), 0);
+        const centre = g.reduce((a, p) => a + Y(M.S[p][q]), 0) / g.length;
+        let haut = centre - total / 2;
+        for (const p of g) { const w = largeurA(M, p, q); M.decal[p][q] = haut + w / 2 - Y(M.S[p][q]); M.colle[p][q] = g.length > 1; haut += w; }
+      }
+    }
+  }
+
+  const decal = (M, p, q) => { const k = Math.min(Q - 1, Math.floor(q)); return lerp(M.decal[p][k], M.decal[p][k + 1], clamp(q - k)); };
+  const pt = (M, p, q) => ({ x: X(q), y: Y(valeur(M, p, q)) + decal(M, p, q) });
+  const chemin = (M, p, q1) => { let d = ""; for (let q = 0; q < q1; q++) { const a = pt(M, p, q); d += `${q ? "L" : "M"}${a.x.toFixed(1)},${a.y.toFixed(1)}`; } const b = pt(M, p, q1); return d + `${d ? "L" : "M"}${b.x.toFixed(1)},${b.y.toFixed(1)}`; };
+  // Qui mène à l'instant q (fractionnaire) : la tête ne change que si on passe strictement devant.
+  function tetes(M) {
+    const T = []; let t = M.R.findIndex((r) => r[0] === 0);
+    for (let i = 0; i <= Q * 40; i++) {
+      const q = i / 40;
+      const best = M.joueurs.map((_, p) => p).reduce((a, b) => (valeur(M, b, q) > valeur(M, a, q) ? b : a), t);
+      if (valeur(M, best, q) > valeur(M, t, q) + 1e-9) t = best;
+      T.push(t);
+    }
+    return T;
+  }
+
+  const PAS = 650, ARRET = 2200;
+  const scene = document.getElementById("scene"), curseur = document.getElementById("temps"), legende = document.getElementById("legende");
+  const S = { t: 0, joue: true, attente: 0 };
+
+  function construire() {
+    const M = (S.M = manche(ETAT.n, ETAT.graine));
+    VMAX = Math.max(30, Math.max(...M.S.map((s) => s[Q])) * 1.05);
+    decalages(M);
+    S.tetes = tetes(M);
+    // Le temps : une question en 0,65 s ; on s'arrête 2,2 s sur une prise de tête montrée.
+    S.debuts = []; let t = 300;
+    for (let q = 1; q <= Q; q++) { S.debuts.push(t); t += PAS + (M.prises.some((p) => p.q === q && p.montre) ? ARRET : M.sauts.some((x) => x.q === q) ? 1600 : 0); }
+    S.fin = t + 3500;
+    curseur.max = String(S.fin);
+    scene.innerHTML = "";
+    const c = svg("svg", scene, { class: "calque", viewBox: `0 0 ${L} ${H}`, "aria-hidden": "true" });
+    const pas = [10, 20, 25, 50].find((x) => VMAX / x <= 5) ?? 100;
+    for (let v = 0; v <= VMAX; v += pas) {
+      svg("path", c, { d: `M${ZONE.x0},${Y(v)} L${ZONE.x1},${Y(v)}`, stroke: "#ffeaf6", "stroke-opacity": ".06", "stroke-width": 2 });
+      svg("text", c, { x: ZONE.x0 - 14, y: Y(v) + 7, fill: "#b795d8", "fill-opacity": ".7", "font-size": 20, "font-weight": 700, "text-anchor": "end", "font-family": "Geist, sans-serif" }).textContent = v;
+    }
+    const moments = [...M.prises.filter((p) => p.montre).map((p) => ({ ...p, genre: "tete" })), ...M.sauts.map((x) => ({ ...x, genre: "saut" }))];
+    const cles = new Set(moments.map((m) => m.q));
+    for (let q = 1; q <= Q; q++) { if (cles.has(q)) continue; const e = el("div", "question-n", scene); e.textContent = "Q" + q; placer(e, X(q), 840); }
+    // Les numéros des questions qui ont compté : dorés, avec la situation de la table dessous.
+    S.puces = [...cles].map((q) => {
+      const e = el("div", "puce-q", scene), T = M.table[q - 1];
+      e.innerHTML = `<b>Q${q}</b>${T ? `<span style="background:var(--${COLLANTS[T].famille})">${T}</span>` : ""}`;
+      e.style.left = U(X(q)); e.style.top = U(826);
+      e.onclick = () => dire(moments.find((m) => m.q === q));
+      return { e, q };
+    });
+    // Un fin pointillé relie chaque moment à sa question.
+    S.guides = moments.map((m) => ({ m, l: svg("path", c, { stroke: "#ffc63d", "stroke-opacity": ".55", "stroke-width": 3, "stroke-dasharray": "2 9", "stroke-linecap": "round", opacity: 0 }) }));
+    S.bandeau = el("div", "bandeau", scene);
+    // Les autres : fins et pâles. Le fil de tête : épais, lumineux, de la couleur de qui mène.
+    // Le halo d'abord, puis les fins traits par-dessus, puis le fil de tête : à égalité, le fil d'à côté
+    // ne disparaît plus sous le halo.
+    S.lueur = svg("g", c, { opacity: .35 });
+    S.fins = M.joueurs.map((_, p) => svg("path", c, { fill: "none", stroke: coul(p), "stroke-opacity": ".38", "stroke-width": LARGEUR_FINE, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+    S.fil = svg("g", c);
+    // Là où un trait fin est collé à un autre, il passe en couleur pleine — même largeur, juste plus net :
+    // à 38 %, il disparaissait contre le fil de tête.
+    S.colles = svg("g", c);
+    S.eclairs = svg("g", c);
+    S.figs = M.joueurs.map((nom, p) => { const a = el("div", "acteur", scene); a.innerHTML = Moteur.svgDeFigure(figureDe(nom), { id: "ep" + p, cadrage: "serre", label: nom }); return a; });
+    S.couronne = el("div", "couronne", scene); S.couronne.textContent = "👑";
+    // Les autocollants des prises de tête, au-dessus du changement de couleur.
+    const montres = M.prises.filter((p) => p.montre);
+    S.collants = montres.map((p, i) => {
+      const e = el("div", "collant" + (p.decisif ? " decisif" : ""), scene);
+      const C = COLLANTS[p.collant];
+      e.style.background = `var(--${C.famille})`;
+      e.innerHTML = `<span class="visage" style="background:${coul(p.heros)}">${Moteur.svgDeFigure(figureDe(M.joueurs[p.heros]), { id: "vz" + i, cadrage: "serre", label: M.joueurs[p.heros] })}</span><span><b>${p.decisif ? "👑 " : ""}${p.collant}</b><small>${C.sous}</small></span><span class="q">Q${p.q}</span>`;
+      e.onclick = () => dire(p);
+      // Le point exact du changement de couleur.
+      const i0 = S.tetes.findIndex((t, k) => k > (p.q - 1) * 40 && t === p.heros);
+      p.qx = i0 > 0 ? i0 / 40 : p.q;
+      p.point = pt(M, p.heros, p.qx);
+      return { e, p };
+    });
+    // Deux autocollants proches : le second monte d'un cran, pour ne pas se chevaucher.
+    S.collants.forEach((x, i) => { x.y = Math.max(70, x.p.point.y - 95); const prev = S.collants[i - 1]; if (prev && Math.abs(prev.p.point.x - x.p.point.x) < 330 && Math.abs(prev.y - x.y) < 80) x.y = prev.y - 85; x.y = Math.max(60, x.y); });
+    // Les petits autocollants des grands sauts, sur le fil de qui saute, du côté où il y a de la place.
+    S.petits = M.sauts.map((x, i) => {
+      const e = el("div", "collant petit", scene), C = COLLANTS[x.collant];
+      e.style.background = `var(--${C.famille})`;
+      e.innerHTML = `<span class="visage" style="background:${coul(x.heros)}">${Moteur.svgDeFigure(figureDe(M.joueurs[x.heros]), { id: "vs" + i, cadrage: "serre", label: M.joueurs[x.heros] })}</span><span><b>${x.collant}</b></span><span class="q">Q${x.q}</span>`;
+      e.onclick = () => dire({ ...x, genre: "saut" });
+      x.point = pt(M, x.heros, x.q);
+      const voisins = M.joueurs.map((_, o) => pt(M, o, x.q).y).filter((y, o) => o !== x.heros);
+      const dessus = voisins.filter((y) => y < x.point.y && x.point.y - y < 90).length <= voisins.filter((y) => y > x.point.y && y - x.point.y < 90).length;
+      x.y = dessus ? x.point.y - 52 : x.point.y + 52;
+      x.dessus = dessus;
+      return { e, x };
+    });
+    S.tigesP = S.petits.map(() => svg("path", c, { stroke: "#ffeaf6", "stroke-width": 2.5, "stroke-dasharray": "2 7", "stroke-linecap": "round", opacity: 0 }));
+    S.pointsP = S.petits.map(() => svg("circle", c, { r: 0, fill: "none", stroke: "#fff", "stroke-width": 3 }));
+    S.tiges = S.collants.map((x) => svg("path", c, { stroke: "#ffeaf6", "stroke-width": 3, "stroke-dasharray": "2 8", "stroke-linecap": "round", opacity: 0 }));
+    S.points = S.collants.map((x) => svg("circle", c, { r: 0, fill: "none", stroke: "#fff", "stroke-width": 4 }));
+    S.moments = moments;
+    dire(montres.find((p) => p.decisif) ?? montres[0], true);
+  }
+
+  function dire(p, sansBandeau) {
+    if (!p) { legende.textContent = "Pas de prise de tête dans cette manche : la même tête du début à la fin."; return; }
+    const M = S.M, Qd = M.questions[p.q - 1], T = M.table[p.q - 1];
+    const quoi = p.victime !== undefined && p.victime !== null
+      ? `<b style="color:${coul(p.heros)}">${M.joueurs[p.heros]}</b> passe devant <b style="color:${coul(p.victime)}">${M.joueurs[p.victime]}</b>${p.decisif ? ", et ne lâche plus la tête" : ""}. `
+      : "";
+    legende.innerHTML = `<b>Question ${p.q}</b> · ${Qd.texte} <b style="color:var(--vert)">✓ ${Qd.bonne}</b>${T ? ` · à la table : <b>${T}</b> (${COLLANTS[T].sous.toLowerCase()})` : ""}<br>${quoi}${p.phrase}`;
+    if (!sansBandeau) S.choisi = { q: p.q, jusqua: performance.now() + 4000 };
+    if (!sansBandeau && S.M) requestAnimationFrame(() => peindre());
+  }
+
+  function qA(t) {
+    let qt = 0;
+    S.debuts.forEach((d, k) => { if (t >= d) qt = k + clamp((t - d) / PAS); });
+    return Math.min(Q, qt);
+  }
+
+  function peindre() {
+    const M = S.M, t = S.t, qt = qA(t);
+    M.joueurs.forEach((_, p) => S.fins[p].setAttribute("d", qt > 0.01 ? chemin(M, p, qt) : ""));
+    S.colles.innerHTML = "";
+    M.joueurs.forEach((_, p) => {
+      for (let q = 1; q < Math.ceil(qt); q++) {
+        if (!M.colle[p][q] || !M.colle[p][q + 1] || M.R[p][q] === 0 || M.R[p][q + 1] === 0) continue;
+        const a = pt(M, p, q), b = pt(M, p, Math.min(qt, q + 1));
+        svg("path", S.colles, { d: `M${a.x.toFixed(1)},${a.y.toFixed(1)} L${b.x.toFixed(1)},${b.y.toFixed(1)}`, stroke: coul(p), "stroke-width": LARGEUR_FINE, "stroke-linecap": "round" });
+      }
+    });
+    // Le fil de tête : par morceaux, chacun de la couleur de qui mène sur ce morceau.
+    S.fil.innerHTML = ""; S.lueur.innerHTML = "";
+    const imax = Math.round(qt * 40);
+    let debut = 0;
+    for (let i = 1; i <= imax + 1; i++) {
+      if (i > imax || S.tetes[i] !== S.tetes[debut]) {
+        const p = S.tetes[debut];
+        let d = "";
+        for (let k = debut; k <= Math.min(i, imax); k++) { const a = pt(M, p, k / 40); d += `${d ? "L" : "M"}${a.x.toFixed(1)},${a.y.toFixed(1)}`; }
+        if (d) {
+          svg("path", S.lueur, { d, fill: "none", stroke: coul(p), "stroke-width": 16, "stroke-linecap": "round", "stroke-linejoin": "round" });
+          svg("path", S.fil, { d, fill: "none", stroke: coul(p), "stroke-width": 9, "stroke-linecap": "round", "stroke-linejoin": "round" });
+        }
+        debut = i;
+      }
+    }
+    // Les avatars au bout des fils, écartés pour ne pas se recouvrir ; celui de la tête, plus grand, couronné.
+    const tete = S.tetes[imax];
+    const bouts = M.joueurs.map((_, p) => ({ p, y: pt(M, p, qt).y, x: pt(M, p, qt).x }));
+    const tries = [...bouts].sort((a, b) => a.y - b.y), ys = tries.map((b) => b.y);
+    const ecart = M.n >= 7 ? 40 : 48;
+    for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + ecart);
+    const derive = (ys.reduce((a, b) => a + b, 0) - tries.reduce((a, b) => a + b.y, 0)) / ys.length;
+    tries.forEach((b, i) => {
+      const grand = b.p === tete, s = grand ? 0.62 : M.n >= 7 ? 0.38 : 0.44;
+      const y = ys[i] - derive * 0.5;
+      placer(S.figs[b.p], b.x + 34, y, `scale(${s})`);
+      S.figs[b.p].style.opacity = qt > 0.01 ? (grand ? "1" : "0.75") : "0";
+      S.figs[b.p].style.zIndex = grand ? "40" : "30";
+      if (grand) placer(S.couronne, b.x + 34, y - 46);
+    });
+    S.couronne.style.opacity = qt > 0.01 ? "1" : "0";
+    // Les autocollants : ils claquent quand le fil change de couleur, et restent.
+    S.collants.forEach((x, i) => {
+      const tq = S.debuts[x.p.q - 1] + PAS * clamp(x.p.qx - (x.p.q - 1));
+      const u = t - tq, vu = u >= 0;
+      const pop = vu ? rebond(clamp(u / 420)) : 0;
+      placer(x.e, clamp(x.p.point.x, 230, 1150), x.y, `scale(${pop.toFixed(3)}) rotate(${i % 2 ? 3 : -3}deg)`, "translate(-50%, -100%)");
+      x.e.style.opacity = vu ? "1" : "0";
+      S.tiges[i].setAttribute("d", `M${x.p.point.x},${x.p.point.y - 14} L${clamp(x.p.point.x, 230, 1150)},${x.y + 4}`);
+      S.tiges[i].setAttribute("opacity", vu ? ".6" : "0");
+      S.points[i].setAttribute("cx", x.p.point.x); S.points[i].setAttribute("cy", x.p.point.y);
+      S.points[i].setAttribute("r", vu ? (12 + (u < 700 ? (1 - u / 700) * 24 : 0)).toFixed(1) : "0");
+      S.points[i].setAttribute("stroke-opacity", vu ? (u < 700 ? (0.4 + 0.6 * (u / 700)).toFixed(2) : "1") : "0");
+    });
+    // Le moment qu'on joue (son arrêt) : son bandeau, son guide, et le fil de qui saute qui s'éclaire.
+    const enCours = S.moments.find((m) => { const d = S.debuts[m.q - 1] + PAS; return t >= d - 200 && t < d + (m.genre === "tete" ? ARRET : 1600); });
+    const q0 = S.choisi && performance.now() < S.choisi.jusqua ? S.choisi.q : enCours ? enCours.q : null;
+    if (q0) {
+      const Qd = M.questions[q0 - 1];
+      const cle = String(q0);
+      if (S.bandeau.dataset.q !== cle) { S.bandeau.dataset.q = cle; S.bandeau.innerHTML = `<div><b>Q${q0}</b> · ${Qd.texte}<i>✓ ${Qd.bonne}</i></div>`; }
+      S.bandeau.style.opacity = "1";
+    } else S.bandeau.style.opacity = "0";
+    S.guides.forEach(({ m, l }) => {
+      const d = S.debuts[m.q - 1] + PAS * 0.8, vu = t >= d;
+      const haut = m.genre === "tete" ? (S.collants.find((x) => x.p.q === m.q)?.y ?? 200) : S.petits.find((x) => x.x.q === m.q)?.x.y ?? 200;
+      l.setAttribute("d", `M${X(m.q)},${haut + 6} L${X(m.q)},812`);
+      l.setAttribute("opacity", vu ? (q0 === m.q ? "1" : ".55") : "0");
+    });
+    S.puces.forEach(({ e, q }) => { const vu = t >= S.debuts[q - 1] + PAS * 0.8; e.classList.toggle("attente", !vu); e.style.transform = `translate(-50%, 0) scale(${q0 === q && vu ? 1.15 : 1})`; });
+    S.petits.forEach(({ e, x }, i) => {
+      const u = t - (S.debuts[x.q - 1] + PAS * 0.9), vu = u >= 0;
+      // À gauche de son point : au bout des fils, les avatars s'empilent et le cachaient.
+      placer(e, x.point.x - 120, x.y, `scale(${vu ? rebond(clamp(u / 380)).toFixed(3) : 0}) rotate(${i % 2 ? 3 : -3}deg)`);
+      e.style.opacity = vu ? "1" : "0";
+      S.tigesP[i].setAttribute("d", `M${x.point.x - 60},${x.y} L${x.point.x},${x.point.y}`);
+      S.tigesP[i].setAttribute("opacity", vu ? ".7" : "0");
+      S.pointsP[i].setAttribute("cx", x.point.x); S.pointsP[i].setAttribute("cy", x.point.y); S.pointsP[i].setAttribute("r", vu ? "9" : "0");
+      // Le fil de qui saute s'éclaire le temps de son arrêt.
+      if (vu && u < 1600) S.fins[x.heros].setAttribute("stroke-opacity", "1"), S.fins[x.heros].setAttribute("stroke-width", "5");
+      else S.fins[x.heros].setAttribute("stroke-opacity", ".38"), S.fins[x.heros].setAttribute("stroke-width", "3");
+    });
+    curseur.value = String(Math.round(t));
+  }
+
+  function preparer() {
+    for (let k = 0; k < 40; k++) { if (manche(ETAT.n, ETAT.graine).prises.filter((p) => p.montre).length >= 2) break; ETAT.graine += 1; }
+    construire(); S.t = 0; S.attente = 0; peindre();
+    document.querySelectorAll("#choix-n button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.n) === ETAT.n)));
+  }
+  const segN = document.getElementById("choix-n");
+  for (let n = 2; n <= 8; n++) { const b = el("button", "", segN); b.type = "button"; b.dataset.n = String(n); b.id = "n-" + n; b.textContent = String(n); b.setAttribute("aria-label", n + " joueurs"); b.onclick = () => { ETAT.n = n; preparer(); }; }
+  document.getElementById("autre").onclick = () => { ETAT.graine += 1; preparer(); };
+  const pause = document.getElementById("pause");
+  const majPause = () => (pause.textContent = S.joue ? "Pause" : "Lecture");
+  document.getElementById("rejouer").onclick = () => { S.t = 0; S.joue = true; majPause(); };
+  pause.onclick = () => { S.joue = !S.joue; majPause(); };
+  curseur.oninput = () => { S.t = Number(curseur.value); S.joue = false; majPause(); peindre(); };
+  let visible = true;
+  new IntersectionObserver((es) => es.forEach((e) => (visible = e.isIntersecting)), { threshold: 0.2 }).observe(scene);
+  let avant = performance.now();
+  function boucle(now) {
+    const dt = Math.min(64, now - avant); avant = now;
+    if (S.joue && visible) {
+      if (S.t >= S.fin) { S.attente += dt; if (S.attente > 2000) { S.t = 0; S.attente = 0; } }
+      else S.t = Math.min(S.fin, S.t + dt);
+      peindre();
+    }
+    requestAnimationFrame(boucle);
+  }
+  preparer();
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { S.t = S.fin; S.joue = false; majPause(); peindre(); }
+  requestAnimationFrame(boucle);
+  window.__epure = { S, peindre, ETAT, preparer };
+})();
+</script>

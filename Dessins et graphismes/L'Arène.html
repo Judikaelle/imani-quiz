@@ -1,0 +1,730 @@
+<title>L'Arène de l'Hémicycle</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Modak&display=swap">
+<style>
+/* Mise en page : une seule grande scène (l'Arène dans l'Hémicycle) pilotée par deux
+   réglages, la taille de la table et la situation ; dessous, la table de toutes les
+   situations de 2 à 8, puis ce que la scène emprunte à la trappe de la Royale. */
+:root {
+  color-scheme: dark;
+  --fond: #1a0e2e;
+  --fond-2: #140a24;
+  --carte: #291645;
+  --encre: #ffeaf6;
+  --sourd: #b795d8;
+  --trait: #3d2560;
+  --or: #ffc63d;
+  --vert: #2ecc7e;
+  --rouge: #ff5a63;
+  --magie: #a46bff;
+  --nuit: #2b0f52;
+  --affiche: "Modak", "Baloo 2", system-ui, sans-serif;
+  --texte: "Geist", ui-sans-serif, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--fond); color: var(--encre); font-family: var(--texte); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; }
+.page { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px; }
+header { padding-top: 40px; display: grid; gap: 12px; }
+.sur-titre { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--sourd); font-weight: 600; }
+h1 { font-family: var(--affiche); font-weight: 400; font-size: clamp(48px, 9vw, 92px); line-height: .9; margin: 0;
+  -webkit-text-stroke: 3px var(--nuit); paint-order: stroke fill; color: var(--or); text-wrap: balance; }
+h2 { font-family: var(--affiche); font-weight: 400; font-size: clamp(30px, 4.6vw, 42px); line-height: 1; margin: 0; text-wrap: balance; }
+h3 { font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--sourd); margin: 0 0 6px; font-weight: 600; }
+p { margin: 0; }
+.chapeau { max-width: 66ch; font-size: 17px; }
+code { font-size: .88em; background: var(--carte); padding: 1px 6px; border-radius: 6px; }
+
+.atelier { display: grid; gap: 14px; }
+.ligne { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.groupe { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.groupe > span { font-size: 12px; color: var(--sourd); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.seg { display: inline-flex; border: 2px solid var(--trait); border-radius: 999px; overflow: hidden; background: var(--fond-2); flex-wrap: wrap; }
+.seg button { font: inherit; font-weight: 800; font-size: 14px; color: var(--sourd); background: none; border: 0; padding: 5px 11px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.seg button[aria-pressed="true"] { background: var(--or); color: var(--nuit); }
+.situations { display: flex; flex-wrap: wrap; gap: 6px; }
+.situations button { font: inherit; font-size: 13px; font-weight: 600; color: var(--encre); background: var(--carte); border: 2px solid var(--trait); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.situations button[aria-pressed="true"] { background: var(--or); color: var(--nuit); border-color: var(--or); }
+.situations button:disabled { opacity: .3; cursor: not-allowed; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--magie); outline-offset: 2px; }
+.bouton { font: inherit; font-weight: 800; font-size: 14px; background: var(--carte); color: var(--encre); border: 2px solid var(--trait); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.temps { flex: 1; min-width: 160px; accent-color: var(--or); }
+.phases { display: flex; flex-wrap: wrap; gap: 6px; }
+.phases span { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--trait); color: var(--sourd); }
+.phases span.ici { background: var(--encre); color: var(--nuit); border-color: var(--encre); }
+.phases span.passe { color: var(--encre); }
+label.case { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--sourd); font-weight: 600; cursor: pointer; }
+
+.cadre { overflow-x: auto; border-radius: 22px; }
+.scene { container-type: inline-size; position: relative; width: 100%; min-width: 640px; aspect-ratio: 16 / 9; overflow: hidden;
+  border-radius: 22px; border: 3px solid var(--trait);
+  background: radial-gradient(ellipse 70% 55% at 50% 92%, color-mix(in srgb, var(--magie) 22%, transparent), transparent 70%),
+              radial-gradient(ellipse 120% 80% at 50% 0%, #2a1650, var(--fond) 70%); }
+.monde { position: absolute; inset: 0; }
+.monde > * { position: absolute; left: 0; top: 0; }
+.calque { width: 100%; height: 100%; pointer-events: none; }
+.voile { width: 100%; height: 100%; background: #0a0414; pointer-events: none; opacity: 0; }
+
+.legende { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+@media (max-width: 820px) { .legende { grid-template-columns: 1fr; } }
+.legende > div { background: var(--carte); border-radius: 14px; padding: 12px 14px; display: grid; gap: 4px; align-content: start; }
+.legende b.titre { font-family: var(--affiche); font-weight: 400; font-size: 26px; line-height: 1; }
+.legende p { font-size: 14px; }
+.legende .sourd { color: var(--sourd); font-size: 13px; }
+
+.cadre-tab { overflow-x: auto; }
+table { border-collapse: separate; border-spacing: 3px; font-size: 13px; min-width: 640px; width: 100%; }
+th { text-align: left; color: var(--sourd); font-weight: 600; padding: 4px 8px; }
+th.n { text-align: center; }
+td { text-align: center; }
+td.nom { text-align: left; font-weight: 800; padding-left: 8px; white-space: nowrap; }
+td button { font: inherit; font-size: 13px; font-weight: 800; width: 100%; padding: 6px 0; border-radius: 8px; border: 0; background: color-mix(in srgb, var(--or) 22%, var(--fond-2)); color: var(--encre); cursor: pointer; }
+td button[aria-pressed="true"] { background: var(--or); color: var(--nuit); }
+td.non { color: color-mix(in srgb, var(--sourd) 40%, transparent); }
+.emprunts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .emprunts { grid-template-columns: 1fr; } }
+.emprunts div { background: var(--fond-2); border: 2px solid var(--trait); border-radius: 14px; padding: 12px 14px; display: grid; gap: 4px; }
+.emprunts p { font-size: 14px; color: var(--sourd); }
+.regle { background: var(--carte); border: 2px solid var(--or); border-radius: 18px; padding: 16px 20px; display: grid; gap: 8px; }
+.regle p { max-width: 74ch; }
+
+/* --- Pièces de la scène (1 u = 1/1600 de la largeur) --- */
+.perchoir { width: 44cqw; transform: translate(-50%, -50%); background: var(--carte); border: .2cqw solid color-mix(in srgb, var(--encre) 16%, transparent);
+  border-radius: 1.6cqw 1.6cqw .6cqw .6cqw; box-shadow: 0 .45cqw 0 rgba(0,0,0,.35); padding: 1cqw 1.6cqw; text-align: center; display: grid; gap: .3cqw; }
+.perchoir small { font-size: 1cqw; letter-spacing: .1em; text-transform: uppercase; color: var(--sourd); font-weight: 600; }
+.perchoir b { font-size: 2cqw; line-height: 1.15; font-weight: 800; }
+.tuile { width: 18.75cqw; height: 7.5cqw; transform: translate(-50%, -50%); background: var(--carte);
+  border: .2cqw solid color-mix(in srgb, var(--encre) 16%, transparent); border-radius: 1.4cqw; box-shadow: 0 .38cqw 0 rgba(0,0,0,.35);
+  transition: background .25s, box-shadow .25s; }
+.tuile .nom { position: absolute; left: 50%; top: 0; transform: translate(-50%, -55%); white-space: nowrap; font-weight: 800; font-size: 1.35cqw;
+  background: var(--carte); border: .18cqw solid color-mix(in srgb, var(--encre) 22%, transparent); border-radius: 999px; padding: .1cqw .9cqw; transition: background .25s, color .25s; }
+.tuile .trou { position: absolute; left: 7%; top: 12%; width: 86%; height: 76%; border-radius: 50%; transform: scale(0);
+  background: radial-gradient(ellipse at 50% 40%, #07020e, color-mix(in srgb, var(--carte) 45%, #000) 75%); box-shadow: inset 0 .6cqw 1.2cqw rgba(0,0,0,.8); }
+.tuile.tremble { background: color-mix(in srgb, var(--rouge) 26%, var(--carte)); }
+.tuile.eclairee { box-shadow: 0 0 0 .3cqw var(--or), 0 0 2.4cqw color-mix(in srgb, var(--or) 55%, transparent); }
+.tuile.juste { background: var(--vert); box-shadow: 0 0 0 .3cqw var(--encre), 0 0 3cqw color-mix(in srgb, var(--vert) 70%, transparent); }
+.tuile.juste .nom { background: var(--encre); color: var(--nuit); }
+.acteur { width: 6.25cqw; height: 6.25cqw; transform-origin: 50% 80%; }
+.acteur svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.acteur .figure-regard { transform: translate(var(--rx, 0px), var(--ry, 0px)); transition: transform .25s ease-out; }
+.acteur .halo { position: absolute; inset: -40%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--or) 45%, transparent), transparent 62%); z-index: -1; }
+.acteur .zz { position: absolute; right: -20%; top: -10%; font-weight: 800; font-size: 1.3cqw; color: var(--sourd); opacity: 0; }
+.ombre { width: 5cqw; height: 1.2cqw; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,.55), transparent 70%); opacity: 0; }
+.chaise { width: 5cqw; height: 1.3cqw; transform: translate(-50%, -50%); border-radius: 50%; border: .2cqw dotted color-mix(in srgb, var(--encre) 35%, transparent); opacity: 0; }
+.grain { width: .55cqw; height: .55cqw; border-radius: 50%; transform: translate(-50%, -50%); opacity: 0; }
+.plaque { transform: translate(-50%, 0); white-space: nowrap; display: flex; align-items: center; gap: .45cqw;
+  background: var(--fond-2); border: .15cqw solid var(--trait); border-radius: 999px; padding: .2cqw .7cqw; font-size: 1.05cqw; font-weight: 800; transition: background .3s, color .3s; }
+.plaque.moi { border-color: var(--or); }
+.plaque .mise { font-size: 1.1cqw; }
+.plaque.v { background: var(--vert); color: var(--nuit); }
+.plaque.r { background: var(--rouge); color: var(--nuit); }
+.sticker { transform: translate(-50%, -50%); white-space: nowrap; background: var(--encre); color: var(--nuit); border-radius: .8cqw; padding: .35cqw .9cqw;
+  font-family: var(--affiche); font-size: 1.9cqw; line-height: 1.1; box-shadow: 0 0 0 .25cqw #fff, 0 .5cqw .8cqw rgba(0,0,0,.4); opacity: 0; }
+</style>
+
+<div class="page">
+  <header>
+    <div class="sur-titre">Tricky Quiz · projecteur du Multijoueur · 14 novembre 2026</div>
+    <h1>L'Arène</h1>
+    <p class="chapeau">L'Hémicycle, et sa scène B : chacun quitte son siège pour sa tuile, les trappes avalent les mauvaises réponses, et les bonnes remontent. Les gestes sont repris de la trappe de la Royale. Choisis une taille de table et une situation : chaque situation a sa mise en scène, de 2 à 8 joueurs.</p>
+  </header>
+
+  <section class="atelier" aria-label="L'Arène">
+    <div class="ligne">
+      <div class="groupe"><span id="lbl-n">Joueurs</span><div class="seg" id="choix-n" role="group" aria-labelledby="lbl-n"></div></div>
+      <div class="groupe"><span id="lbl-v">Vitesse</span><div class="seg" id="choix-v" role="group" aria-labelledby="lbl-v">
+        <button type="button" id="v-1" data-v="1">Celle du jeu</button><button type="button" id="v-05" data-v="0.5">Ralentie</button></div></div>
+      <label class="case"><input type="checkbox" id="enchainer" checked> Enchaîner les situations</label>
+    </div>
+    <div class="situations" id="situations" role="group" aria-label="Situation"></div>
+    <div class="cadre"><div class="scene" id="scene" role="img" aria-label="L'Arène dans l'Hémicycle : les figures descendent sur leur tuile, les trappes s'ouvrent, les bonnes réponses remontent"></div></div>
+    <div class="ligne"><button class="bouton" id="rejouer" type="button">↺ Rejouer</button><button class="bouton" id="pause" type="button">Pause</button><input class="temps" type="range" id="temps" min="0" max="1000" value="0" aria-label="Moment de la scène"></div>
+    <div class="phases" id="phases"></div>
+    <div class="legende">
+      <div><h3>La situation</h3><b class="titre" id="l-nom"></b><p id="l-regle"></p><p class="sourd" id="l-code"></p></div>
+      <div><h3>Avant le verdict</h3><p id="l-avant"></p></div>
+      <div><h3>Au verdict</h3><p id="l-verdict"></p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-tab" style="display:grid;gap:14px">
+    <h2 id="t-tab">Toutes les situations, de 2 à 8</h2>
+    <p style="max-width:70ch">Une case vide, c'est une situation impossible à cette taille de table : le duel n'existe qu'à deux, « contre tous » et « seul·e à côté » demandent trois joueurs, la table coupée en deux et les voix dispersées en demandent quatre, le troupeau cinq. Clique une case pour la jouer.</p>
+    <div class="cadre-tab"><table id="tab"></table></div>
+  </section>
+
+  <section class="regle" aria-labelledby="t-regle">
+    <h3 id="t-regle">La règle de Pierre : rien ne s'y devine</h3>
+    <p>Avant le verdict, la mise en scène ne s'appuie que sur ce que tout le monde voit déjà : combien de figures sur chaque tuile. Une figure seule face au groupe a droit au projecteur, qu'elle ait raison ou tort. C'est pour ça que « Envers et contre tous » et « Seul·e à côté » sont identiques jusqu'au dernier instant : seul le verdict en fait l'héroïne ou la brebis égarée. Même chose pour le carton plein et l'hécatombe, quand tout le monde est sur la même tuile.</p>
+  </section>
+
+  <section aria-labelledby="t-emp" style="display:grid;gap:14px">
+    <h2 id="t-emp">Ce qui vient de la Royale</h2>
+    <div class="emprunts">
+      <div><b>L'envol et le trajet courbe</b><p>La figure se soulève de son siège, puis file vers sa tuile en accélérant et en freinant, avec un pas de côté (<code>versLeLong</code>). Elle bondit au milieu du trajet, d'autant plus haut que sa mise est forte.</p></div>
+      <div><b>L'atterrissage écrasé</b><p>À l'arrivée, elle s'aplatit puis reprend sa forme en deux oscillations amorties, comme la retombée du ciel.</p></div>
+      <div><b>Posée, elle déambule</b><p>Deux lentes oscillations propres à chacune, une inclinaison à elle, et la respiration (<code>positionLibre</code>, <code>inclinaisonA</code>). Personne ne reste planté comme sur une photo de classe.</p></div>
+      <div><b>La peur, puis la chute en vrille</b><p>Une demi-seconde avant sa trappe, la figure tremble. Puis le trou s'ouvre, et elle tombe vers son centre en rapetissant et en tournant.</p></div>
+      <div><b>La retombée du ciel</b><p>Les mauvaises réponses retombent sur leur siège : l'ombre grandit, la figure s'écrase, et l'éclat au pointillé jaillit autour d'elle.</p></div>
+      <div><b>Le regard et la traînée</b><p>Les yeux suivent ce qui se passe : la route en courant, la tuile éclairée au face-à-face, la figure seule sous le projecteur. Une traînée de grains suit les figures qui filent.</p></div>
+    </div>
+  </section>
+</div>
+
+<script>var Moteur=(()=>{var w=Object.defineProperty;var V=Object.getOwnPropertyDescriptor;var T=Object.getOwnPropertyNames;var q=Object.prototype.hasOwnProperty;var G=(e,r)=>{for(var t in r)w(e,t,{get:r[t],enumerable:!0})},X=(e,r,t,i)=>{if(r&&typeof r=="object"||typeof r=="function")for(let n of T(r))!q.call(e,n)&&n!==t&&w(e,n,{get:()=>r[n],enumerable:!(i=V(r,n))||i.enumerable});return e};var N=e=>X(w({},"__esModule",{value:!0}),e);var ae={};G(ae,{figureTiree:()=>U,svgDeFigure:()=>I});var o="#2b0f52",$=e=>Math.round(e*100)/100,k=e=>{let r=parseInt(e.slice(1),16);return[r>>16,r>>8&255,r&255]},S=e=>"#"+e.map(r=>Math.max(0,Math.min(255,Math.round(r))).toString(16).padStart(2,"0")).join(""),p=(e,r)=>S(k(e).map(t=>t+(255-t)*r)),f=(e,r)=>S(k(e).map(t=>t*(1-r))),Y=(e,r)=>{let t=k(e),i=k(r);return Math.hypot(t[0]-i[0],t[1]-i[1],t[2]-i[2])},M=e=>{let[r,t,i]=k(e);return(.299*r+.587*t+.114*i)/255},d=(e,r,t)=>Y(e,r)<100?t:e,D=(e,r,t,i)=>{let n="";for(let c=0;c<10;c++){let l=-Math.PI/2+c*Math.PI/5,m=c%2?i:t;n+=(c?"L":"M")+$(e+Math.cos(l)*m)+","+$(r+Math.sin(l)*m)}return n+"Z"},v={rond:{prims:'<circle cx="0" cy="0" r="38"/>',visage:[-6,1],tete:[-31,1],cou:29,reflet:[-15,-20],bas:38},oeuf:{prims:'<path d="M0,-44C24,-44 36,-12 36,10C36,30 20,40 0,40C-20,40 -36,30 -36,10C-36,-12 -24,-44 0,-44Z"/>',visage:[-4,.95],tete:[-37,.86],cou:30,reflet:[-14,-24],bas:40},goutte:{prims:'<path d="M0,-50C8,-36 36,-16 36,10C36,30 20,40 0,40C-20,40 -36,30 -36,10C-36,-16 -8,-36 0,-50Z"/>',visage:[2,.95],tete:[-33,.72],cou:34,reflet:[-16,-6],bas:40},pave:{prims:'<path d="M-16,-36H16Q36,-36 36,-16V18Q36,38 16,38H-16Q-36,38 -36,18V-16Q-36,-36 -16,-36Z"/>',visage:[-6,1],tete:[-32,1],cou:28,reflet:[-19,-22],bas:38},fantome:{prims:'<path d="M-34,-6C-34,-28 -18,-40 0,-40C18,-40 34,-28 34,-6V36Q28.3,44 22.7,36Q17,28 11.3,36Q5.7,44 0,36Q-5.7,28 -11.3,36Q-17,44 -22.7,36Q-28.3,28 -34,36Z"/>',visage:[-8,.95],tete:[-34,.95],cou:23,reflet:[-17,-24],bas:42},nuage:{prims:'<circle cx="0" cy="-12" r="26"/><circle cx="-23" cy="4" r="18"/><circle cx="23" cy="4" r="18"/><rect x="-38" y="2" width="76" height="34" rx="17"/>',visage:[-2,.92],tete:[-33,.9],cou:30,reflet:[-12,-25],bas:36},etoile:{prims:`<path d="${D(0,0,44,26)}"/>`,arrondi:9,visage:[-1,.8],tete:[-31,.68],cou:24,reflet:[-11,-14],bas:41},bonbon:{prims:'<circle cx="0" cy="2" r="33"/>',papillotes:!0,rayures:!0,visage:[-3,.88],tete:[-26,.86],cou:27,reflet:[-13,-16],bas:35}},Q=e=>M(e)<.35?p(e,.35):f(e,.4),h=[-13,13],E={ronds:{d:()=>h.map(e=>`<ellipse cx="${e}" cy="0" rx="8.5" ry="10" fill="#fff" stroke="${o}" stroke-width="2.6"/><circle class="pupille" cx="${e+1}" cy="2" r="4.8" fill="${o}"/><circle cx="${e-.6}" cy="0.2" r="1.7" fill="#fff"/>`).join("")},points:{joues:!0,d:()=>[-11,11].map(e=>`<ellipse cx="${e}" cy="1" rx="3.6" ry="4.6" fill="${o}"/><circle cx="${e-1}" cy="-0.6" r="1.1" fill="#fff"/>`).join("")},tarte:{d:()=>[-12,12].map(e=>{let r=e+.6,t=2.6,i=4.8,n=7,c=-80*Math.PI/180,l=-38*Math.PI/180;return`<ellipse cx="${e}" cy="0" rx="7.4" ry="11" fill="#fff" stroke="${o}" stroke-width="2.6"/><ellipse cx="${r}" cy="${t}" rx="${i}" ry="${n}" fill="${o}"/><path d="M${r},${t}L${$(r+i*Math.cos(c))},${$(t+n*Math.sin(c))}A${i},${n} 0 0 1 ${$(r+i*Math.cos(l))},${$(t+n*Math.sin(l))}Z" fill="#fff"/>`}).join("")},manga:{d:e=>h.map((r,t)=>`<ellipse cx="${r}" cy="0" rx="9.5" ry="11.5" fill="#fff" stroke="${o}" stroke-width="1.6"/><ellipse cx="${r}" cy="1.6" rx="7" ry="8.8" fill="${Q(e)}"/><ellipse cx="${r}" cy="2.4" rx="3.6" ry="4.4" fill="${o}"/><circle cx="${r-2.8}" cy="-2.6" r="2.7" fill="#fff"/><circle cx="${r+2.8}" cy="5.6" r="1.2" fill="#fff"/><path d="M${r-10.4},0.5A10.4,12.4 0 0 1 ${r+10.4},0.5" fill="none" stroke="${o}" stroke-width="3.4" stroke-linecap="round"/><path d="M${r+(t?9.6:-9.6)},-4.5l${t?3.4:-3.4},-2.8" stroke="${o}" stroke-width="2.4" stroke-linecap="round"/>`).join("")},chat:{d:()=>h.map((e,r)=>`<g transform="rotate(${r?-10:10} ${e} 0)"><path d="M${e-10},0Q${e},-16 ${e+10},0Q${e},16 ${e-10},0Z" fill="#cdec5c" stroke="${o}" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="${e}" cy="0" rx="1.9" ry="6.4" fill="${o}"/><circle cx="${e-3}" cy="-2" r="1.2" fill="#fff"/></g>`).join("")},cyclope:{d:e=>`<circle cx="0" cy="0" r="14" fill="#fff" stroke="${o}" stroke-width="2.8"/><circle cx="0.8" cy="1.6" r="8.4" fill="${Q(e)}"/><circle cx="0.8" cy="1.6" r="4.4" fill="${o}"/><circle cx="-2.4" cy="-1.8" r="2.4" fill="#fff"/>`},paupieres:{d:e=>{let r=M(e)<.35?p(e,.2):f(e,.2);return h.map(t=>`<ellipse cx="${t}" cy="0" rx="8.5" ry="9.8" fill="#fff"/><circle cx="${t+.6}" cy="3.6" r="4.4" fill="${o}"/><path d="M${t-8.5},0.6A8.5,9.8 0 0 1 ${t+8.5},0.6Z" fill="${r}"/><ellipse cx="${t}" cy="0" rx="8.5" ry="9.8" fill="none" stroke="${o}" stroke-width="2.6"/><path d="M${t-8.5},0.6H${t+8.5}" stroke="${o}" stroke-width="2.6" stroke-linecap="round"/>`).join("")}},etoiles:{d:()=>h.map(e=>`<ellipse cx="${e}" cy="0" rx="8.5" ry="10" fill="#fff" stroke="${o}" stroke-width="2.6"/><path d="${D(e+.5,1.4,6,2.6)}" fill="#ffc63d" stroke="${o}" stroke-width="1.3" stroke-linejoin="round"/>`).join("")}},L="#ff7a9c",a=(e,r=3)=>`<path d="${e}" fill="none" stroke="${o}" stroke-width="${r}" stroke-linecap="round" stroke-linejoin="round"/>`,O={sourire:()=>a("M-9,18Q0,27 9,18"),rire:()=>`<path d="M-10,16Q0,32 10,16Z" fill="${o}" stroke="${o}" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="0" cy="21.6" rx="4" ry="2.3" fill="${L}"/>`,lapin:()=>`<rect x="-4.2" y="19" width="4.2" height="5.8" rx="1.2" fill="#fff" stroke="${o}" stroke-width="1.5"/><rect x="0" y="19" width="4.2" height="5.8" rx="1.2" fill="#fff" stroke="${o}" stroke-width="1.5"/>`+a("M-9,17Q0,24 9,17"),oh:()=>`<ellipse cx="0" cy="21" rx="4.6" ry="5.6" fill="${o}"/><ellipse cx="0" cy="23.4" rx="2.4" ry="1.5" fill="${L}"/>`,chat:()=>a("M-9,18Q-4.5,24 0,18Q4.5,24 9,18",2.8),langue:()=>`<path d="M1.5,20.5Q1,29 5.5,29Q10,29 9.5,20" fill="${L}" stroke="${o}" stroke-width="2"/>`+a("M-9,18Q0,24 10,18"),crocs:()=>`<path d="M-6.5,20.4L-4.6,26L-2.6,21.4Z" fill="#fff" stroke="${o}" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.5,20.4L4.6,26L2.6,21.4Z" fill="#fff" stroke="${o}" stroke-width="1.3" stroke-linejoin="round"/>`+a("M-11,18Q0,25 11,18"),moue:()=>a("M-9,21Q-4.5,17 0,21Q4.5,25 9,21")},z={aucune:null,couronne:e=>{let r=d("#ffc63d",e,"#dfe6f2"),t=(i,n)=>`<circle cx="${i}" cy="${n}" r="3.4" fill="${r}" stroke="${o}" stroke-width="2"/>`;return`<path d="M-22,3L-25,-24L-12,-11L0,-29L12,-11L25,-24L22,3Z" fill="${r}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/>${t(-25,-25)}${t(0,-30)}${t(25,-25)}<circle cx="0" cy="-6" r="3.8" fill="#ff5fa8" stroke="${o}" stroke-width="1.8"/><circle cx="-12" cy="-3" r="2.4" fill="#1fb8de" stroke="${o}" stroke-width="1.4"/><circle cx="12" cy="-3" r="2.4" fill="#2ee6c8" stroke="${o}" stroke-width="1.4"/>`},haut:()=>`<ellipse cx="0" cy="0" rx="31" ry="6.5" fill="#3a2a5c" stroke="${o}" stroke-width="3"/><path d="M-19,0L-17,-40Q0,-43 17,-40L19,0Q0,3 -19,0Z" fill="#3a2a5c" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M-18.6,-9L18.6,-9L18.9,-2Q0,1 -18.9,-2Z" fill="#ff5a63"/><path d="M-11,-35L-10.4,-15" stroke="#fff" stroke-opacity=".25" stroke-width="3.2" stroke-linecap="round"/>`,casquette:e=>{let r=d("#1fb8de",e,"#ff5fa8"),t=f(r,.28);return`<path d="M-27,3C-27,-29 27,-29 27,3Z" fill="${r}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M0,-20V1M-14,-15Q-9,-6 -9,1M14,-15Q9,-6 9,1" fill="none" stroke="${t}" stroke-width="1.8"/><path d="M8,-1Q34,-6 43,3Q30,9 8,4Z" fill="${t}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><circle cx="0" cy="-21.5" r="3.2" fill="${r}" stroke="${o}" stroke-width="2"/>`},bonnet:e=>{let r=d("#ff9a3d",e,"#a46bff");return`<path d="M-28,1C-28,-34 28,-34 28,1Z" fill="${r}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M-13,-2L-11,-21M0,-2V-24M13,-2L11,-21" stroke="${f(r,.2)}" stroke-width="2.2" stroke-linecap="round"/><rect x="-30" y="-7" width="60" height="11" rx="5.5" fill="${p(r,.35)}" stroke="${o}" stroke-width="3"/><circle cx="0" cy="-28" r="7.5" fill="#fff1d6" stroke="${o}" stroke-width="2.6"/>`},beret:e=>{let r=d("#ff5a63",e,"#6d8bff");return`<g transform="rotate(-10)"><ellipse cx="3" cy="-6" rx="30" ry="10.5" fill="${r}" stroke="${o}" stroke-width="3"/><path d="M-22,-1Q3,6 28,-1" fill="none" stroke="${f(r,.25)}" stroke-width="2"/><path d="M3,-16q1,-6 5,-7" fill="none" stroke="${o}" stroke-width="3" stroke-linecap="round"/></g>`},cornes:()=>[-1,1].map(e=>`<path d="M${e*19},-9Q${e*41},-10 ${e*41},-37Q${e*31},-19 ${e*15},-19Z" fill="#fff3d6" stroke="${o}" stroke-width="3" stroke-linejoin="round"/>`).join("")+`<path d="M-27,3C-27,-30 27,-30 27,3Z" fill="#a9b2c6" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M0,-21V-4" stroke="${o}" stroke-width="2"/><rect x="-28" y="-5" width="56" height="9" rx="3" fill="#8790a6" stroke="${o}" stroke-width="2.4"/>`+[-18,-6,6,18].map(e=>`<circle cx="${e}" cy="-0.5" r="1.7" fill="#e7ecf5"/>`).join(""),helice:e=>`<path d="M-27,2C-27,-30 27,-30 27,2Z" fill="${d("#ff5a63",e,"#6d8bff")}"/><path d="M-10,2C-10,-29 10,-29 10,2Z" fill="#ffc63d"/><path d="M-27,2C-27,-30 27,-30 27,2Z" fill="none" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M0,-22V-31" stroke="${o}" stroke-width="3" stroke-linecap="round"/><g class="figure-pales"><ellipse cx="-11" cy="-32" rx="11" ry="3.4" fill="#1fb8de" stroke="${o}" stroke-width="2"/><ellipse cx="11" cy="-32" rx="11" ry="3.4" fill="#9be15d" stroke="${o}" stroke-width="2"/></g><circle cx="0" cy="-32" r="3" fill="#ffc63d" stroke="${o}" stroke-width="2"/>`},Z=`fill="#fff" fill-opacity=".14" stroke="${o}" stroke-width="3"`,R={aucun:{},lunettes:{visage:(e,r)=>r.length===1?`<circle cx="0" cy="0" r="18" ${Z}/><path d="M-11,-9L-6,-13" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>`+a("M-18,-3L-30,-7M18,-3L30,-7",2.8):r.map(t=>`<circle cx="${t}" cy="0" r="11" ${Z}/><path d="M${t-6},-5L${t-2.5},-8" stroke="#fff" stroke-opacity=".7" stroke-width="1.8" stroke-linecap="round"/>`).join("")+a("M-2.6,-1.6Q0,-4.2 2.6,-1.6M-24,-2L-31,-5M24,-2L31,-5",2.8)},soleil:{visage:(e,r)=>r.length===1?`<path d="M-23,-9H23Q23,11 0,12Q-23,11 -23,-9Z" fill="#1d1233" stroke="${o}" stroke-width="2.8" stroke-linejoin="round"/><path d="M-14,-4H-5" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>`+a("M-23,-7L-31,-10M23,-7L31,-10",2.8):r.map(t=>`<path d="M${t-11},-7H${t+11}Q${t+11},9 ${t},9.5Q${t-11},9 ${t-11},-7Z" fill="#1d1233" stroke="${o}" stroke-width="2.6" stroke-linejoin="round"/><path d="M${t-6},-3H${t-1.5}" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>`).join("")+a("M-25,-7.5H25M-24,-6L-31,-9M24,-6L31,-9")},monocle:{visage:(e,r)=>{let t=r.length===1,i=t?0:13,n=t?17.5:11;return`<circle cx="${i}" cy="0" r="${n}" fill="#fff" fill-opacity=".16" stroke="${o}" stroke-width="4.6"/><circle cx="${i}" cy="0" r="${n}" fill="none" stroke="#ffc63d" stroke-width="2.2"/><path d="M${$(i+n*.7)},${$(n*.7)}Q${i+n+6},${n+10} ${i+n-2},${n+22}" fill="none" stroke="#ffc63d" stroke-width="1.5" stroke-dasharray="2.2 1.6"/>`}},moustache:{visage:()=>[-1,1].map(e=>`<path d="M0,15.5C${e*4},10 ${e*12},10.5 ${e*16},7.5C${e*17},14.5 ${e*9},19.5 0,17.2Z" fill="#3a2410" stroke="${o}" stroke-width="1.2" stroke-linejoin="round"/>`).join("")},noeud:{corps:(e,r)=>{let t=d("#ff5fa8",e,"#1fb8de");return`<g transform="translate(0 ${r.cou}) scale(${r.visage[1]})"><path d="M0,0L-14,-8.5Q-16.5,0 -14,8.5ZM0,0L14,-8.5Q16.5,0 14,8.5Z" fill="${t}" stroke="${o}" stroke-width="2.4" stroke-linejoin="round"/><rect x="-3.8" y="-4.4" width="7.6" height="8.8" rx="2.6" fill="${f(t,.2)}" stroke="${o}" stroke-width="2"/></g>`}},echarpe:{bande:(e,r,t)=>{let i=d("#ff5a63",e,"#1fb8de"),n=r.cou;return`<g clip-path="url(#${t}k)"><rect x="-60" y="${n-7}" width="120" height="12" fill="${i}"/><rect x="-60" y="${n-2.6}" width="120" height="2.6" fill="${p(i,.55)}"/><path d="M-60,${n-7}H60M-60,${n+5}H60" stroke="${o}" stroke-width="2.6"/></g>`},corps:(e,r)=>{let t=d("#ff5a63",e,"#1fb8de"),i=r.cou;return`<path d="M7,${i+1}L17,${i+1}L19.5,${i+15}L9.5,${i+15}Z" fill="${t}" stroke="${o}" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.5,${i+15}v3M14.5,${i+15}v3M17.5,${i+15}v3" stroke="${t}" stroke-width="1.8" stroke-linecap="round"/>`}},rousseur:{visage:e=>{let r=M(e)<.35?p(e,.5):f(e,.4),t=[[19,8,1.5],[23,10.5,1.3],[17.5,12,1.2],[21.5,14,1.1]];return[-1,1].map(i=>t.map(([n,c,l])=>`<circle cx="${i*n}" cy="${c}" r="${l}" fill="${r}"/>`).join("")).join("")}}},W=e=>[-1,1].map(r=>`<path d="M${r*26},2L${r*52},-17Q${r*45},2 ${r*52},21Z" fill="${p(e,.45)}" stroke="${o}" stroke-width="3.5" stroke-linejoin="round"/><path d="M${r*30},2L${r*46},-9M${r*30},2L${r*46},13" stroke="${o}" stroke-width="1.6" stroke-opacity=".45" stroke-linecap="round"/>`).join(""),_=(e,r)=>`<g clip-path="url(#${r}k)" stroke="${M(e)>.78?f(e,.14):"#ffffff"}" stroke-opacity=".3" stroke-width="7"><path d="M-44,-20L-14,40M-22,-34L14,40M2,-40L38,36M24,-40L50,20"/></g>`,J=e=>{let r=d("#ff5fa8",e,f(e,.25));return[-1,1].map(t=>`<ellipse cx="${t*21}" cy="10" rx="5.4" ry="3.1" fill="${r}" fill-opacity=".55"/>`).join("")},K=`<path class="figure-felure" d="M-7,-15L-2,-10L-6,-6L0,-1" fill="none" stroke="${o}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;function ee(e,r){if(e!=="lunettes"&&e!=="soleil"&&e!=="monocle")return"";let t=e==="monocle"?r.length===1?0:13:r[r.length-1];return`<path class="figure-felure" d="M${t-6},-6L${t-1},-1L${t-4},3L${t+3},8" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`}var re={entier:"-64 -78 128 128",serre:"-52 -60 104 104"},te=e=>e.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");function I(e,r){let t=v[e.forme]??v.rond,i=`#${e.couleur}`,n=r.id.replace(/[^A-Za-z0-9_-]/g,""),c=t.arrondi??0,[l,m]=t.visage,[C,j]=t.tete,F=E[e.yeux]??E.ronds,y=e.yeux==="cyclope"?[0]:h,u=R[e.accessoire]??R.aucun,x=z[e.coiffe]??null,B=r.cadrage==="visage"?`-36 ${l-27} 72 72`:re[r.cadrage??"entier"],P=r.label?`role="img" aria-label="${te(r.label)}"`:'aria-hidden="true"',s=`<svg viewBox="${B}" class="figure-svg${r.vivant?" figure-svg--vivante":""}" ${P} focusable="false">`;return s+=`<defs><radialGradient id="${n}g" gradientUnits="userSpaceOnUse" cx="${t.reflet[0]+4}" cy="${t.reflet[1]+6}" r="74"><stop offset="0" stop-color="${p(i,.55)}"/><stop offset=".45" stop-color="${i}"/><stop offset="1" stop-color="${f(i,.3)}"/></radialGradient><clipPath id="${n}k">${t.prims}</clipPath></defs>`,r.ombre&&(s+=`<ellipse class="figure-sol" cx="0" cy="${t.bas+5}" rx="30" ry="4.5" fill="${o}" fill-opacity=".35"/>`),s+='<g class="figure-bouge">',t.papillotes&&(s+=W(i)),s+=`<g fill="${o}" stroke="${o}" stroke-width="${c+7}" stroke-linejoin="round">${t.prims}</g>`,s+=`<g fill="url(#${n}g)"${c?` stroke="url(#${n}g)" stroke-width="${c}" stroke-linejoin="round"`:""}>${t.prims}</g>`,t.rayures&&(s+=_(i,n)),s+=`<ellipse cx="${t.reflet[0]}" cy="${t.reflet[1]}" rx="9" ry="5.2" transform="rotate(-32 ${t.reflet[0]} ${t.reflet[1]})" fill="#fff" fill-opacity=".5"/>`,u.bande&&(s+=u.bande(i,t,n)),s+=`<g transform="translate(0 ${l}) scale(${m})">`,F.joues&&(s+=J(i)),s+=`<g class="figure-regard"><g class="figure-yeux">${F.d(i)}</g></g>`,s+=`<g class="figure-ko">${y.map(b=>`<path class="figure-ko-croix" d="M${b-6},-6L${b+6},6M${b+6},-6L${b-6},6" stroke="${o}" stroke-width="4" stroke-linecap="round"/>`).join("")}</g>`,s+=O[e.bouche]?.()??O.sourire(),u.visage&&(s+=r.abimee&&e.accessoire!=="rousseur"?`<g class="figure-abimee-accessoire" transform="translate(2.5 4) rotate(13)">${u.visage(i,y)}${ee(e.accessoire,y)}</g>`:u.visage(i,y)),s+="</g>",u.corps&&(s+=r.abimee?`<g class="figure-abimee-accessoire" transform="rotate(28 0 ${t.cou})">${u.corps(i,t)}</g>`:u.corps(i,t)),x&&(s+=r.abimee?`<g class="figure-abimee-coiffe" transform="translate(-8 ${C+6}) scale(${j}) rotate(-24)">${x(i)}${K}</g>`:`<g transform="translate(0 ${C}) scale(${j})">${x(i)}</g>`),s+"</g></svg>"}var A=[{id:"ff5fa8",nom:"Rose"},{id:"ff5a63",nom:"Rouge"},{id:"ff8f6b",nom:"Corail"},{id:"ff9a3d",nom:"Orange"},{id:"ffc63d",nom:"Or"},{id:"9be15d",nom:"Pomme"},{id:"2ee6c8",nom:"Menthe"},{id:"1fb8de",nom:"Cyan"},{id:"6d8bff",nom:"Bleu"},{id:"a46bff",nom:"Violet"},{id:"f7a1ff",nom:"Orchid\xE9e"},{id:"e8dcff",nom:"Lavande"},{id:"fff1d6",nom:"Cr\xE8me"},{id:"3b4466",nom:"Nuit"}],H=[{id:"rond",nom:"Rond"},{id:"oeuf",nom:"\u0152uf"},{id:"goutte",nom:"Goutte"},{id:"pave",nom:"Pav\xE9"},{id:"fantome",nom:"Fant\xF4me"},{id:"nuage",nom:"Nuage"},{id:"etoile",nom:"\xC9toile"},{id:"bonbon",nom:"Bonbon"}],oe=[{id:"ronds",nom:"Ronds"},{id:"points",nom:"Points"},{id:"tarte",nom:"Tarte"},{id:"manga",nom:"Manga"},{id:"chat",nom:"Chat"},{id:"cyclope",nom:"Cyclope"},{id:"paupieres",nom:"Paupi\xE8res"},{id:"etoiles",nom:"\xC9toiles"}],ie=[{id:"sourire",nom:"Sourire"},{id:"rire",nom:"Rire"},{id:"lapin",nom:"Lapin"},{id:"oh",nom:"Oh !"},{id:"chat",nom:"Chat"},{id:"langue",nom:"Langue"},{id:"crocs",nom:"Crocs"},{id:"moue",nom:"Moue"}],ne=[{id:"aucune",nom:"Aucune"},{id:"couronne",nom:"Couronne"},{id:"haut",nom:"Haut-de-forme"},{id:"casquette",nom:"Casquette"},{id:"bonnet",nom:"Bonnet"},{id:"beret",nom:"B\xE9ret"},{id:"cornes",nom:"Cornes"},{id:"helice",nom:"H\xE9lice"}],se=[{id:"aucun",nom:"Aucun"},{id:"lunettes",nom:"Lunettes"},{id:"soleil",nom:"Solaires"},{id:"monocle",nom:"Monocle"},{id:"moustache",nom:"Moustache"},{id:"noeud",nom:"N\u0153ud"},{id:"echarpe",nom:"\xC9charpe"},{id:"rousseur",nom:"Rousseur"}];function ce(e){let r=2166136261;for(let t=0;t<e.length;t++)r^=e.charCodeAt(t),r=Math.imul(r,16777619);return r>>>0}function le(e){let r=e|0;return()=>{r=r+1831565813|0;let t=Math.imul(r^r>>>15,1|r);return t=t+Math.imul(t^t>>>7,61|t)^t,((t^t>>>14)>>>0)/4294967296}}var g=(e,r)=>e[Math.floor(r()*e.length)];function U(e,r=le(ce(e))){let t=r;return{couleur:g(A,t).id,forme:g(H,t).id,yeux:g(oe,t).id,bouche:g(ie,t).id,coiffe:t()<.3?"aucune":g(ne.slice(1),t).id,accessoire:t()<.45?"aucun":g(se.slice(1),t).id}}var ue=A.flatMap(e=>H.map(r=>`${e.id}.${r.id}`));return N(ae);})();
+</script>
+<script>var Actuel=(()=>{var a=Object.defineProperty;var g=Object.getOwnPropertyDescriptor;var h=Object.getOwnPropertyNames;var M=Object.prototype.hasOwnProperty;var D=(e,t)=>{for(var o in t)a(e,o,{get:t[o],enumerable:!0})},E=(e,t,o,f)=>{if(t&&typeof t=="object"||typeof t=="function")for(let r of h(t))!M.call(e,r)&&r!==o&&a(e,r,{get:()=>t[r],enumerable:!(f=g(t,r))||f.enumerable});return e};var _=e=>E(a({},"__esModule",{value:!0}),e);var v={};D(v,{determineSequence:()=>d});var A=[{id:"ff5fa8",nom:"Rose"},{id:"ff5a63",nom:"Rouge"},{id:"ff8f6b",nom:"Corail"},{id:"ff9a3d",nom:"Orange"},{id:"ffc63d",nom:"Or"},{id:"9be15d",nom:"Pomme"},{id:"2ee6c8",nom:"Menthe"},{id:"1fb8de",nom:"Cyan"},{id:"6d8bff",nom:"Bleu"},{id:"a46bff",nom:"Violet"},{id:"f7a1ff",nom:"Orchid\xE9e"},{id:"e8dcff",nom:"Lavande"},{id:"fff1d6",nom:"Cr\xE8me"},{id:"3b4466",nom:"Nuit"}],R=[{id:"rond",nom:"Rond"},{id:"oeuf",nom:"\u0152uf"},{id:"goutte",nom:"Goutte"},{id:"pave",nom:"Pav\xE9"},{id:"fantome",nom:"Fant\xF4me"},{id:"nuage",nom:"Nuage"},{id:"etoile",nom:"\xC9toile"},{id:"bonbon",nom:"Bonbon"}];var U=A.flatMap(e=>R.map(t=>`${e.id}.${t.id}`));var C=[{id:"legendaire",nom:"shiny",chance:.03,marque:"\u2605"},{id:"holo",nom:"or",chance:.1,marque:"\u25C6\u25C6"},{id:"foil",nom:"argent",chance:.17,marque:"\u25C6"},{id:"commune",nom:"bronze",chance:.7,marque:""}],F=new Set(C.map(e=>e.id));var O=[{id:"bip",nom:"Bip",role:"rapide, et ne doute de rien"},{id:"boulon",nom:"Boulon",role:"suit le troupeau"},{id:"pixel",nom:"Pixel",role:"talonne Bip"},{id:"watt",nom:"Watt",role:"parie toujours \xE0 fond"},{id:"octet",nom:"Octet",role:"suit le troupeau aussi"},{id:"circuit",nom:"Circuit",role:"lent, mais trouve souvent"},{id:"rouille",nom:"Rouille",role:"oublie parfois de r\xE9pondre"}];var y=7*O.length;var l={classique:8,royale:50};var Ee=Object.keys(l);var _e=l.classique;var T=["certain","high"];function d(e,t,o=[]){let f=t.filter(n=>e.reponses[n]),r=f.length,s=f.filter(n=>e.reponses[n].correct),x=f.filter(n=>!e.reponses[n].correct),c=x.filter(n=>e.reponses[n].confidence&&T.includes(e.reponses[n].confidence)),m=s.filter(n=>e.reponses[n].confidence==="low");if(c.length>0&&m.length>0&&s.length<=c.length)return"inversion";let u=new Map;for(let n of x){let i=e.reponses[n].choice;i&&u.set(i,(u.get(i)??0)+1)}let[p,b]=[...u].sort((n,i)=>i[1]-n[1])[0]??[null,0];return p&&b>=Math.ceil(r/2)?"troupeau":x.filter(n=>e.reponses[n].confidence==="certain").length>0?"chute":s.length===1&&x.length>=2?"surprise":"classique"}return _(v);})();
+</script>
+<script>
+(() => {
+  "use strict";
+  // ---------- Données ----------
+  const QUESTION = "Quelle est la capitale de l'Australie ?";
+  const CHOIX = ["Sydney", "Canberra", "Melbourne", "Perth"];
+  const COURT = { C: "Canberra", S: "Sydney", M: "Melbourne", P: "Perth" };
+  const BONNE = "Canberra";
+  const NOMS = ["Tony", "Pierre", "Léa", "Sami", "Inès", "Malo", "Jade", "Noé"];
+  const MISES = ["high", "certain", "medium", "high", "low", "certain", "unsure", "medium"];
+  const MS = [4200, 2100, 6800, 3300, 5000, 1600, 7900, 5600];
+  const EMOJI = { low: "🎲", unsure: "😕", medium: "😐", high: "😎", certain: "🎯" };
+  // Hauteurs de lib/multi/trappes.ts, en pixels du jeu : la mise, c'est la hauteur du saut.
+  const CHUTE_MISE = { low: 16, unsure: 12, medium: 20, high: 30, certain: 44 };
+  const SAUT_MISE = { low: 10, unsure: 13, medium: 19, high: 27, certain: 36 };
+  // Les temps, repris de lib/multi/trappe.ts quand ils existent.
+  const ENVOL = 450, TRAJET = 700, PAS = 260;
+  const TREMBLE = 500, OUVRE = 260, CHUTE = 650, FERME = 450;
+  const PAUSE_RETOMBEE = 250, RETOMBEE = 550, IMPACT = 700;
+  const FACE = 2400, JOIE = 420, RETOUR = 700;
+  const K = 0.55, D = 100;
+
+  const SITUATIONS = {
+    "silence": { nom: "Silence radio", regle: "Personne n'a répondu.", min: 2,
+      avant: "Personne ne descend : tout l'hémicycle dort. Les trappes s'ouvrent sur des tuiles vides.",
+      verdict: "La bonne tuile s'allume dans une arène vide.", sticker: "Silence radio" },
+    "solo": { nom: "Une seule voix", regle: "Une seule personne a répondu.", min: 2,
+      avant: "Une seule figure descend, et le projecteur la suit tout du long.",
+      verdict: "Elle remonte seule, sous le projecteur.", sticker: "Une seule voix" },
+    "hecatombe": { nom: "Hécatombe", regle: "Tout le monde à côté.", min: 2,
+      avant: "Rien de particulier : tant que la bonne tuile ne s'est pas allumée, on ne sait pas.",
+      verdict: "La salle s'assombrit, et les dernières figures retombent une à une, de gauche à droite : tout l'arc s'affaisse.", sticker: "Hécatombe" },
+    "carton": { nom: "Carton plein", regle: "Tout le monde a bon.", min: 2,
+      avant: "Tout le monde sur la même tuile : ça peut finir en carton plein, ou en hécatombe.",
+      verdict: "Chacun remonte dans l'ordre des sièges, puis la ola parcourt l'arc, deux fois.", sticker: "Carton plein" },
+    "duel": { nom: "Le duel", regle: "Deux réponses : une juste, une fausse.", min: 2, max: 2,
+      avant: "Au face-à-face, les deux figures se regardent d'une tuile à l'autre.",
+      verdict: "L'une tombe, l'autre saute et remonte.", sticker: null },
+    "contre-tous": { nom: "Envers et contre tous", regle: "Une seule bonne réponse, au moins deux fausses.", min: 3,
+      avant: "Une figure seule sur sa tuile face au groupe : le projecteur se pose sur elle. Le groupe la regarde. On ne sait pas encore si elle a raison.",
+      verdict: "Elle avait raison : grand saut, le projecteur vire à l'or, toute la salle la regarde, et elle remonte la dernière, lentement.", sticker: "Envers et contre tous" },
+    "mouton-noir": { nom: "Seul·e à côté", regle: "Tout le monde a bon, sauf une personne.", min: 3,
+      avant: "Exactement la même image que « contre tous » : une figure seule sous le projecteur, face au groupe.",
+      verdict: "Elle avait tort : sa trappe l'avale sous les regards de tout le groupe, qui saute ensuite d'un seul bloc.", sticker: "Seul·e à côté" },
+    "coupee": { nom: "La table coupée en deux", regle: "Autant de monde sur la bonne tuile que sur la mauvaise la plus suivie.", min: 4,
+      avant: "Deux camps de même taille. Au face-à-face, les deux tuiles se font face et tirent chacune à leur tour, avec la lumière.",
+      verdict: "Le camp gagnant saute d'un seul bloc.", sticker: "Coupée en deux" },
+    "troupeau": { nom: "Le troupeau", regle: "Une mauvaise tuile rassemble plus de monde que la bonne.", min: 5,
+      avant: "Un gros groupe se serre sur sa tuile. Quand sa trappe s'ouvre, elle les avale tous d'un coup, et la salle tremble.",
+      verdict: "Les quelques justes sautent dans une arène presque vide.", sticker: "Le troupeau" },
+    "partage": { nom: "Les voix dispersées", regle: "Tout le reste : les réponses s'éparpillent.", min: 4,
+      avant: "La scène de base : descente, trappes de la plus légère à la plus lourde, face-à-face.",
+      verdict: "Les justes sautent, puis remontent un à un.", sticker: null },
+  };
+  const ORDRE_SIT = ["contre-tous", "mouton-noir", "troupeau", "coupee", "carton", "hecatombe", "duel", "solo", "partage", "silence"];
+  const possible = (s, n) => n >= SITUATIONS[s].min && n <= (SITUATIONS[s].max ?? 8);
+
+  // Qui répond quoi, pour obtenir la situation voulue à n joueurs.
+  function reponsesDe(sit, n) {
+    const g = {
+      "silence": [], "solo": [["C", 1]], "carton": [["C", n]], "duel": [["C", 1], ["S", 1]],
+      "hecatombe": n <= 3 ? [["S", n]] : n === 4 ? [["S", 3], ["M", 1]] : [["S", n - 2], ["M", 2]],
+      "contre-tous": n <= 6 ? [["C", 1], ["S", n - 1]] : [["C", 1], ["S", n - 3], ["M", 2]],
+      "mouton-noir": [["C", n - 1], ["S", 1]],
+      "coupee": n % 2 === 0 ? [["C", n / 2], ["S", n / 2]] : [["C", (n - 1) / 2], ["S", (n - 1) / 2], ["M", 1]],
+      "troupeau": n === 5 ? [["C", 2], ["S", 3]] : n === 6 ? [["C", 2], ["S", 3], ["M", 1]] : n === 7 ? [["C", 2], ["S", 4], ["M", 1]] : [["C", 2], ["S", 4], ["M", 1], ["P", 1]],
+      "partage": n === 4 ? [["C", 2], ["S", 1], ["M", 1]] : n === 5 ? [["C", 2], ["S", 1], ["M", 1], ["P", 1]] : n === 6 ? [["C", 3], ["S", 2], ["M", 1]] : n === 7 ? [["C", 3], ["S", 2], ["M", 1], ["P", 1]] : [["C", 3], ["S", 2], ["M", 2], ["P", 1]],
+    }[sit];
+    // Les groupes prennent les sièges en alternance, pour que les tuiles se partagent l'arc.
+    const ordre = [0, 2, 4, 6, 1, 3, 5, 7].filter((i) => i < n);
+    if (sit === "mouton-noir") ordre.push(ordre.splice(ordre.indexOf(Math.floor(n / 2)), 1)[0]);
+    const choix = Array(n).fill(null);
+    let k = 0;
+    for (const [c, nb] of g) for (let m = 0; m < nb; m++) choix[ordre[k++]] = COURT[c];
+    return choix;
+  }
+
+  // ---------- Outils ----------
+  const U = (v) => (v / 16).toFixed(3) + "cqw";
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const prog = (t, a, d) => clamp((t - a) / d);
+  // Les deux courbes de lib/multi/trappe.ts.
+  const doux = (p) => (p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2);
+  const accelere = (p) => p * p;
+  const sortie = (p) => 1 - (1 - p) ** 3;
+  const rebond = (d, dur, h) => (d < 0 || d > dur ? 0 : h * Math.sin((Math.PI * d) / dur));
+  const ecrase = (q) => (q < 0 || q > 520 ? 0 : Math.exp(-q / 110) * Math.cos(q / 45));
+  function versLeLong(a, b, p, courbe) {
+    const e = doux(p);
+    const x = a.x + (b.x - a.x) * e, y = a.y + (b.y - a.y) * e;
+    const dec = Math.sin(Math.PI * p) * courbe;
+    return { x: x - (b.y - a.y) * dec, y: y + (b.x - a.x) * dec };
+  }
+  const el = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
+  const placer = (e, x, y, extra = "", base = "translate(-50%, -50%)") => { e.style.left = U(x); e.style.top = U(y); e.style.transform = base + " " + extra; };
+
+  // ---------- L'hémicycle ----------
+  const arcDe = (n) => {
+    const th = ((70 + ((n - 2) * 110) / 6) * Math.PI) / 180;
+    const R = (680 - ((n - 2) * 120) / 6) / Math.sin(th / 2);
+    return { th, R, cy: 178 + R };
+  };
+  const siegeDe = (n, i) => { const a = arcDe(n); const phi = -a.th / 2 + (a.th * (i + 0.5)) / n; return { x: 800 + a.R * Math.sin(phi), y: a.cy - a.R * Math.cos(phi) }; };
+  const cheminArc = (n, dec) => {
+    const a = arcDe(n), R = a.R + dec, p = a.th / 2 + 0.05;
+    return `M${800 - R * Math.sin(p)},${a.cy - R * Math.cos(p)} A${R},${R} 0 0 1 ${800 + R * Math.sin(p)},${a.cy - R * Math.cos(p)}`;
+  };
+  const BASE_TUILE = { Sydney: [640, 395], Canberra: [960, 395], Melbourne: [640, 545], Perth: [960, 545] };
+  const PERCHOIR = { x: 800, y: 716 };
+
+  // ---------- Le plan d'une scène ----------
+  function planDe(n, sit) {
+    const choix = reponsesDe(sit, n);
+    const J = NOMS.slice(0, n).map((nom, i) => {
+      const s = siegeDe(n, i);
+      return { i, nom, moi: i === 0, fig: Moteur.figureTiree("joueur:" + nom), choix: choix[i], mise: MISES[i], ms: MS[i],
+        juste: choix[i] === BONNE, siege: s, sens: s.x < 800 ? 1 : -1, phase: ((i * 0.6180339) % 1) * 6.28 };
+    });
+    const rep = J.filter((j) => j.choix).sort((a, b) => a.ms - b.ms);
+    rep.forEach((j, k) => { j.depart = 1300 + k * PAS; j.arrive = j.depart + ENVOL + TRAJET; });
+    const m = rep.length;
+    const charge = Object.fromEntries(CHOIX.map((c) => [c, J.filter((j) => j.choix === c).length]));
+    CHOIX.forEach((c) => rep.filter((j) => j.choix === c).forEach((j, k) => (j.place = k)));
+    const finPose = m ? Math.max(...rep.map((j) => j.arrive)) + 500 : 1700;
+    // Ce que tout le monde voit avant le verdict : les comptes par tuile.
+    const pleines = CHOIX.filter((c) => charge[c] > 0).sort((a, b) => charge[b] - charge[a]);
+    const seules = CHOIX.filter((c) => charge[c] === 1);
+    const isole = m >= 3 && seules.length === 1 && charge[pleines[0]] >= 2 && charge[pleines[0]] >= Math.ceil((m - 1) / 2) ? J.find((j) => j.choix === seules[0]) : null;
+    const gros = m >= 4 && charge[pleines[0]] >= 3 && charge[pleines[0]] * 2 >= m && charge[pleines[0]] < m ? pleines[0] : null;
+    const camps = m >= 4 && pleines.length >= 2 && charge[pleines[0]] === charge[pleines[1]] && charge[pleines[0]] >= 2 && (pleines.length < 3 || charge[pleines[2]] < charge[pleines[1]]) ? [pleines[0], pleines[1]] : null;
+    // Les trappes : de la plus légère à la plus lourde, puis le face-à-face (lib/multi/trappes.ts).
+    const fausses = CHOIX.filter((c) => c !== BONNE);
+    const ouverture = {};
+    let t = finPose, face = null, verdict;
+    if (sit === "silence") {
+      for (const c of fausses) { ouverture[c] = t + 150; t = ouverture[c] + 450; }
+      verdict = t + 300;
+    } else {
+      const rival = [...fausses].sort((a, b) => charge[b] - charge[a] || CHOIX.indexOf(a) - CHOIX.indexOf(b))[0];
+      const autres = fausses.filter((c) => c !== rival).sort((a, b) => charge[a] - charge[b]);
+      for (const c of autres) { ouverture[c] = t + (charge[c] ? TREMBLE : 150); t = ouverture[c] + (charge[c] ? 1000 : 500); }
+      const paire = [rival, BONNE].sort((a, b) => BASE_TUILE[a][0] - BASE_TUILE[b][0] || CHOIX.indexOf(a) - CHOIX.indexOf(b));
+      face = { de: t, a: t + FACE, gauche: paire[0], droite: paire[1] };
+      ouverture[rival] = face.a + (charge[rival] ? TREMBLE : 150);
+      verdict = ouverture[rival] + (charge[rival] ? 900 : 450);
+    }
+    // Les chutes, les retombées.
+    for (const j of rep.filter((x) => !x.juste)) {
+      const o = ouverture[j.choix];
+      j.chute = o + 120 + (j.choix === gros ? 0 : j.place * 70);
+      j.retombe = j.chute + CHUTE + PAUSE_RETOMBEE;
+      if (sit === "hecatombe" && j.retombe > verdict - 300) j.retombe = verdict + 500 + j.i * 150;
+    }
+    // Les justes : la joie, puis le retour.
+    const justes = rep.filter((j) => j.juste);
+    const ensemble = sit === "mouton-noir" || sit === "coupee";
+    justes.forEach((j, k) => {
+      j.joie = verdict + 150 + (ensemble ? 0 : k * 160);
+      j.retour = verdict + 900 + k * 300;
+      j.dureeRetour = RETOUR;
+    });
+    if (sit === "carton") justes.forEach((j) => (j.retour = verdict + 900 + j.i * 140));
+    let ola = null;
+    if (sit === "carton") { ola = Math.max(...justes.map((j) => j.retour + RETOUR)) + 250; }
+    const heros = sit === "contre-tous" ? justes[0] : null;
+    if (heros) { heros.retour = verdict + 1900; heros.dureeRetour = 1100; }
+    let fin = verdict + 1500;
+    for (const j of J) {
+      if (j.retour) fin = Math.max(fin, j.retour + j.dureeRetour + 900);
+      if (j.retombe) fin = Math.max(fin, j.retombe + RETOMBEE + IMPACT + 600);
+    }
+    if (ola) fin = Math.max(fin, ola + 2 * n * 110 + 1400);
+    const phases = [["Question", 0], ["Réponses", 1300], ["Trappes", finPose]];
+    if (face) phases.push(["Face-à-face", face.de]);
+    phases.push(["Verdict", verdict], ["Retour", verdict + 900]);
+    return { n, sit, J, rep, m, charge, finPose, isole, gros, camps, ouverture, face, verdict, heros, ola, fin: fin + 800, phases };
+  }
+
+  // ---------- Les tuiles dans le temps ----------
+  function etatTuile(P, c, t) {
+    const [bx, by] = BASE_TUILE[c];
+    let x = bx, y = by, rot = 0, op = 1, trou = 0, tremble = false;
+    const F = P.face;
+    if (F && (c === F.gauche || c === F.droite)) {
+      const p = doux(prog(t, F.de, 650));
+      const cx = c === F.gauche ? 575 : 1025;
+      x = lerp(bx, cx, p); y = lerp(by, 470, p);
+      // La table coupée : les deux tuiles tirent chacune à leur tour, avec la lumière.
+      if (P.camps && P.camps.includes(F.gauche) && P.camps.includes(F.droite) && t >= F.de + 650 && t < F.a) {
+        const tire = Math.sin(((t - F.de) / 450) * Math.PI) * 18;
+        // Comme une corde entre elles : les deux glissent ensemble, vers le camp éclairé.
+        x -= tire; rot = (c === F.gauche ? 1 : -1) * tire * 0.12;
+      }
+    }
+    const o = P.ouverture[c];
+    if (o !== undefined) {
+      if (t >= o - TREMBLE && t < o && P.charge[c]) { x += Math.sin(t * 0.11) * 4; tremble = true; }
+      if (t >= o) {
+        tremble = true;
+        // Une tuile vide s'efface aussitôt ouverte : la paire du face-à-face doit avoir la place de glisser au centre.
+        const plein = P.charge[c] > 0;
+        trou = sortie(prog(t, o, OUVRE)) * (plein ? 1 - doux(prog(t, o + 1000, FERME)) : 1);
+        if (c === P.gros) trou *= 1.12;
+        op = 1 - (plein ? prog(t, o + 1000 + FERME, 400) : prog(t, o + 280, 220));
+      }
+    }
+    return { x, y, rot, op, trou, tremble };
+  }
+  const eclairee = (P, t) => (P.face && t >= P.face.de + 650 && t < P.face.a ? (Math.floor((t - P.face.de - 650) / 450) % 2 ? P.face.droite : P.face.gauche) : null);
+
+  // La place d'une figure sur sa tuile.
+  function surTuile(P, j, t) {
+    const T = etatTuile(P, j.choix, t);
+    const nb = P.charge[j.choix];
+    const serre = j.choix === P.gros ? 1 - 0.3 * doux(prog(t, P.finPose - 300, 700)) : 1;
+    const rangs = nb > 5 ? 2 : 1, parRang = Math.ceil(nb / rangs);
+    const r = Math.floor(j.place / parRang), col = j.place % parRang;
+    const dansRang = r < rangs - 1 ? parRang : nb - parRang * (rangs - 1);
+    const dx = (col - (dansRang - 1) / 2) * 56 * serre;
+    const dy = rangs === 1 ? 10 : r === 0 ? -14 : 26;
+    const cs = Math.cos((T.rot * Math.PI) / 180), sn = Math.sin((T.rot * Math.PI) / 180);
+    return { x: T.x + dx * cs - dy * sn, y: T.y + dx * sn + dy * cs, T };
+  }
+
+  // ---------- Une figure à l'instant t ----------
+  // Pur, comme poseA : la scène se redessine depuis n'importe quel instant.
+  function poseDe(P, j, t) {
+    const assis = { x: j.siege.x, y: j.siege.y - 46 };
+    const sol = assis.y + 42;
+    let x = assis.x, y = assis.y, s = 1, rot = 0, a = 1, gris = 0, ombre = null, impact = null;
+    const respire = (k) => 0.05 * D * k * Math.sin(t / 380 + j.phase);
+
+    if (!j.choix) return { x, y: y + respire(1), s, rot, a, gris: t >= 1300 ? 0.6 : 0, dort: t >= 1300 };
+    if (t < j.depart) return { x, y: y + respire(1), s, rot, a, gris };
+
+    const envol = { x: assis.x + (800 - assis.x) * 0.08, y: assis.y - 70 };
+    // 1. L'envol : la figure se soulève de son siège.
+    if (t < j.depart + ENVOL) {
+      const p = prog(t, j.depart, ENVOL);
+      const pos = versLeLong(assis, envol, p, 0);
+      return { x: pos.x, y: pos.y, s: 1 - 0.12 * doux(p), rot, a, gris, ombre: { x: assis.x, y: sol, s: 1 - 0.4 * p, a: 0.6 } };
+    }
+    // 2. Le trajet courbe, avec un bond d'autant plus haut que la mise est forte.
+    if (t < j.arrive) {
+      const p = prog(t, j.depart + ENVOL, TRAJET);
+      const cible = surTuile(P, j, t);
+      const pos = versLeLong(envol, cible, p, 0.12 * j.sens);
+      const bond = Math.sin(Math.PI * p) * (40 + CHUTE_MISE[j.mise] * 2.4);
+      const solX = lerp(assis.x, cible.x, doux(p)), solY = lerp(sol, cible.y + 30 * K, doux(p));
+      return { x: pos.x, y: pos.y - bond, s: lerp(0.88, K, doux(p)), rot: Math.sin(Math.PI * p) * 10 * j.sens, a, gris, ombre: { x: solX, y: solY, s: lerp(0.6, K, p), a: 0.45 } };
+    }
+    // 3. La chute dans la trappe, en vrille, vers le centre du trou.
+    if (j.chute != null && t >= j.chute) {
+      if (t < j.chute + CHUTE) {
+        const p = prog(t, j.chute, CHUTE), ep = accelere(p);
+        const dep = surTuile(P, j, j.chute);
+        return { x: dep.x + (dep.T.x - dep.x) * 0.6 * ep, y: dep.y + (dep.T.y - dep.y) * 0.5 * ep + 0.3 * D * K * ep, s: K * (1 - 0.94 * ep), rot: p * 3 * j.sens * 57.3, a: 1 - 0.9 * p, gris };
+      }
+      // 4. La retombée du ciel, sur son siège : l'ombre l'annonce, puis l'écrasement et l'éclat.
+      if (t < j.retombe) return { x, y, s, rot, a: 0, gris };
+      if (t < j.retombe + RETOMBEE) {
+        const p = prog(t, j.retombe, RETOMBEE);
+        return { x, y: -90 + (assis.y + 90) * accelere(p), s: 1, rot: 0, a: 1, gris: 0.3, ombre: { x: assis.x, y: sol, s: 0.3 + 0.7 * p, a: 0.7 * p } };
+      }
+      const q = t - (j.retombe + RETOMBEE), e = ecrase(q);
+      if (q < IMPACT) impact = q / IMPACT;
+      return { x, y: assis.y + 0.12 * D * e + respire(0.6), s: 1 - 0.18 * e, rot: -7 * clamp(q / 300), a: 1, gris: 0.3 + 0.55 * clamp(q / 500), impact };
+    }
+    // 5. Le retour des justes, en arc, vers leur siège.
+    if (j.juste && t >= j.retour) {
+      if (t < j.retour + j.dureeRetour) {
+        const p = prog(t, j.retour, j.dureeRetour);
+        const dep = surTuile(P, j, j.retour);
+        const pos = versLeLong(dep, assis, p, 0.15 * j.sens);
+        const haut = j === P.heros ? 190 : 110;
+        return { x: pos.x, y: pos.y - Math.sin(Math.PI * p) * haut, s: lerp(K, 1, doux(p)), rot: Math.sin(Math.PI * p) * -12 * j.sens, a, gris: 0,
+          ombre: { x: lerp(dep.x, assis.x, doux(p)), y: lerp(dep.y + 30 * K, sol, doux(p)), s: lerp(K, 1, p), a: 0.4 } };
+      }
+      const q = t - (j.retour + j.dureeRetour), e = ecrase(q);
+      let saut = 0;
+      if (P.ola !== null) for (let tour = 0; tour < 2; tour++) saut += rebond(t - (P.ola + tour * (P.n * 110 + 300) + j.i * 110), 380, 46);
+      return { x, y: assis.y + 0.12 * D * e - saut + respire(1), s: 1 - 0.18 * e, rot: 0, a, gris: 0 };
+    }
+    // 6. Posée sur sa tuile : elle déambule, penche, respire — et tremble avant sa trappe.
+    const ici = surTuile(P, j, t);
+    const posee = t - j.arrive, monte = clamp(posee / 600);
+    x = ici.x + monte * D * K * 0.2 * Math.sin(t / 1900 + j.phase * 3);
+    y = ici.y + monte * D * K * 0.1 * Math.sin(t / 2700 + j.phase * 5) + respire(K);
+    const e = ecrase(posee);
+    y += 0.12 * D * K * e; s = K * (1 - 0.18 * e);
+    const propre = (((j.phase * 7919) % 1) * 2 - 1) * 9;
+    rot = monte * (propre + 3 * Math.sin(t / 1300 + j.phase * 4)) + ici.T.rot;
+    const o = P.ouverture[j.choix];
+    if (!j.juste && o !== undefined && t >= o - TREMBLE && t < o) { x += Math.sin(t * 0.09 + j.phase * 7) * D * K * 0.08; y += Math.cos(t * 0.13 + j.phase * 5) * D * K * 0.06; }
+    if (eclairee(P, t) === j.choix) x += Math.sin(t * 0.07 + j.phase) * D * K * 0.04;
+    if (j.juste && t >= j.joie) {
+      const h = (SAUT_MISE[j.mise] * 2 + 12) * (j === P.heros ? 2 : 1);
+      y -= rebond(t - j.joie, JOIE, h) + rebond(t - j.joie - JOIE, 300, h * 0.35);
+    }
+    return { x, y, s, rot, a, gris };
+  }
+
+  // Où regarde la figure : la route en courant ; sinon ce qui se joue.
+  function regardDe(P, j, t, ici, avant) {
+    const vers = (c) => { const dx = c.x - ici.x, dy = c.y - ici.y, d = Math.hypot(dx, dy) || 1; return { x: dx / d, y: dy / d }; };
+    if (j.chute != null && t >= j.chute && t < j.retombe) return { x: 0, y: -1 };
+    const vx = ici.x - avant.x, vy = ici.y - avant.y, vite = Math.hypot(vx, vy);
+    if (vite > 3) return { x: vx / vite, y: vy / vite };
+    const F = P.face;
+    if (t >= P.verdict) {
+      if (P.heros && j !== P.heros) return vers(poseDe(P, P.heros, t));
+      if (j.juste) return { x: 0, y: 0.35 };
+      const T = etatTuile(P, BONNE, t); return vers({ x: T.x, y: T.y });
+    }
+    // La figure seule : le groupe la regarde ; sa chute se suit des yeux.
+    if (P.isole && j !== P.isole && t >= P.finPose && j.choix) return vers(poseDe(P, P.isole, t));
+    if (F && t >= F.de) {
+      if (P.sit === "duel" && j.choix) { const autre = P.J.find((x) => x.choix && x !== j); if (autre) return vers(poseDe(P, autre, t)); }
+      const l = eclairee(P, t);
+      if (l) { const T = etatTuile(P, l, t); return vers({ x: T.x, y: T.y }); }
+    }
+    if (!j.choix || t < (j.depart ?? 0)) return vers({ x: 800, y: 470 });
+    const angle = j.phase * 3 + Math.floor(t / 1400 + j.phase) * 2.4;
+    return { x: Math.cos(angle) * 0.7, y: Math.sin(angle) * 0.5 };
+  }
+
+  // ---------- La scène ----------
+  const scene = document.getElementById("scene");
+  const S = { P: null, t: 0, joue: true, attente: 0, visible: true, vitesse: 1 };
+  const NS = "http://www.w3.org/2000/svg";
+
+  function construire(n, sit) {
+    const P = planDe(n, sit);
+    S.P = P;
+    scene.innerHTML = "";
+    const monde = el("div", "monde", scene);
+    S.monde = monde;
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 1600 900"); svg.setAttribute("class", "calque"); svg.setAttribute("aria-hidden", "true");
+    for (const [dec, op] of [[78, 0.22], [-70, 0.12]]) {
+      const p = document.createElementNS(NS, "path");
+      p.setAttribute("d", cheminArc(n, dec)); p.setAttribute("fill", "none"); p.setAttribute("stroke", "#ffeaf6");
+      p.setAttribute("stroke-opacity", String(op)); p.setAttribute("stroke-width", "7"); p.setAttribute("stroke-linecap", "round"); p.setAttribute("stroke-dasharray", "0 17");
+      svg.appendChild(p);
+    }
+    S.faisceau = document.createElementNS(NS, "polygon"); S.faisceau.setAttribute("fill", "#ffc63d"); S.faisceau.setAttribute("opacity", "0");
+    svg.appendChild(S.faisceau);
+    monde.appendChild(svg);
+    const perchoir = el("div", "perchoir", monde);
+    perchoir.innerHTML = `<small>Question 7 sur 10</small><b>${QUESTION}</b>`;
+    S.perchoir = perchoir;
+    S.tuiles = {};
+    CHOIX.forEach((c) => {
+      const e = el("div", "tuile", monde);
+      e.innerHTML = `<span class="trou"></span><span class="nom">${c}</span>`;
+      S.tuiles[c] = { e, trou: e.querySelector(".trou") };
+    });
+    const eclats = document.createElementNS(NS, "svg");
+    eclats.setAttribute("viewBox", "0 0 1600 900"); eclats.setAttribute("class", "calque"); eclats.setAttribute("aria-hidden", "true");
+    S.items = P.J.map((j) => {
+      const it = { j };
+      it.chaise = el("div", "chaise", monde);
+      it.ombre = el("div", "ombre", monde);
+      it.grains = [0, 1, 2, 3, 4].map(() => { const g = el("div", "grain", monde); g.style.background = "#" + j.fig.couleur; return g; });
+      it.acteur = el("div", "acteur", monde);
+      it.acteur.innerHTML = (j.moi ? `<div class="halo"></div>` : "") + Moteur.svgDeFigure(j.fig, { id: `a${j.i}`, cadrage: "serre", label: j.nom }) + `<span class="zz">zZ</span>`;
+      it.zz = it.acteur.querySelector(".zz");
+      it.plaque = el("div", "plaque" + (j.moi ? " moi" : ""), monde);
+      it.plaque.innerHTML = `<span>${j.nom}${j.moi ? " (toi)" : ""}</span>` + (j.choix ? `<span class="mise">${EMOJI[j.mise]}</span>` : "");
+      const g = document.createElementNS(NS, "g");
+      it.eclat = [...Array(24)].map((_, k) => { const c = document.createElementNS(NS, "circle"); c.setAttribute("fill", k % 3 === 0 ? "#" + j.fig.couleur : k % 3 === 1 ? "#ffc63d" : "#ffffff"); g.appendChild(c); return c; });
+      eclats.appendChild(g);
+      return it;
+    });
+    monde.appendChild(eclats);
+    S.voile = el("div", "voile", monde);
+    S.sticker = el("div", "sticker", monde);
+    S.sticker.textContent = SITUATIONS[sit].sticker || "";
+    // Légende
+    const L = SITUATIONS[sit];
+    document.getElementById("l-nom").textContent = L.nom;
+    document.getElementById("l-regle").textContent = L.regle;
+    document.getElementById("l-avant").textContent = L.avant;
+    document.getElementById("l-verdict").textContent = L.verdict;
+    const reponses = Object.fromEntries(P.J.filter((j) => j.choix).map((j) => [j.nom, { correct: j.juste, choice: j.choix, ms: j.ms, confidence: j.mise }]));
+    let code = "";
+    try { code = Actuel.determineSequence({ questionId: "q", answer: BONNE, choices: CHOIX, reponses, points: {}, cumul: {}, vitesse: null }, P.J.map((j) => j.nom), []); } catch { code = ""; }
+    document.getElementById("l-code").textContent = code ? `Ton code d'aujourd'hui y voit : « ${code} ».` : "";
+    const ph = document.getElementById("phases");
+    ph.innerHTML = "";
+    S.chips = P.phases.map(([nom, a]) => { const e = el("span", "", ph); e.textContent = nom; return { e, a }; });
+    document.getElementById("temps").max = String(P.fin);
+  }
+
+  function image(t) {
+    const P = S.P;
+    // La secousse de la salle quand le troupeau tombe.
+    const og = P.gros ? P.ouverture[P.gros] : undefined;
+    const sec = og !== undefined && t >= og && t < og + 550 ? (1 - (t - og) / 550) * 7 : 0;
+    S.monde.style.transform = sec ? `translate(${(Math.sin(t * 0.09) * sec).toFixed(2)}px, ${(Math.cos(t * 0.13) * sec * 0.6).toFixed(2)}px)` : "";
+    const pp = sortie(prog(t, 0, 450));
+    placer(S.perchoir, PERCHOIR.x, PERCHOIR.y + 30 * (1 - pp));
+    S.perchoir.style.opacity = String(pp);
+    const l = eclairee(P, t);
+    CHOIX.forEach((c, k) => {
+      const { e, trou } = S.tuiles[c];
+      const st = etatTuile(P, c, t);
+      const pa = sortie(prog(t, 400 + k * 80, 380));
+      placer(e, st.x, st.y, `scale(${(0.85 + 0.15 * pa) * (c === BONNE && t >= P.verdict ? 1 + rebond(t - P.verdict, 380, 0.07) : 1)}) rotate(${st.rot}deg)`);
+      e.style.opacity = String(pa * st.op);
+      e.style.zIndex = "5";
+      trou.style.transform = `scale(${st.trou})`;
+      e.classList.toggle("tremble", st.tremble && st.trou < 0.05);
+      e.classList.toggle("eclairee", l === c);
+      e.classList.toggle("juste", c === BONNE && t >= P.verdict);
+    });
+    let cible = null;
+    for (const it of S.items) {
+      const j = it.j;
+      const p = poseDe(P, j, t);
+      const avant = poseDe(P, j, Math.max(0, t - 40));
+      placer(it.acteur, p.x, p.y, `scale(${p.s}) rotate(${p.rot}deg)`);
+      it.acteur.style.opacity = String(p.a);
+      it.acteur.style.filter = p.gris ? `grayscale(${p.gris}) brightness(${1 - 0.22 * p.gris})` : "";
+      it.acteur.style.zIndex = String(20 + Math.round(p.y / 10));
+      it.zz.style.opacity = p.dort ? String(0.5 + 0.5 * Math.sin(t / 300)) : "0";
+      const r = regardDe(P, j, t, p, avant);
+      it.acteur.style.setProperty("--rx", (r.x * 2.6).toFixed(1) + "px");
+      it.acteur.style.setProperty("--ry", (r.y * 2).toFixed(1) + "px");
+      // L'ombre au sol.
+      if (p.ombre) { placer(it.ombre, p.ombre.x, p.ombre.y, `scale(${p.ombre.s})`); it.ombre.style.opacity = String(p.ombre.a); } else it.ombre.style.opacity = "0";
+      // La chaise vide, quand la figure est dans l'arène.
+      const parti = j.choix && t >= j.depart && !(j.juste ? t >= j.retour + j.dureeRetour : j.retombe != null && t >= j.retombe + RETOMBEE);
+      placer(it.chaise, j.siege.x, j.siege.y - 2);
+      it.chaise.style.opacity = parti ? "1" : "0";
+      // La traînée de grains, quand la figure file.
+      const vite = Math.hypot(p.x - avant.x, p.y - avant.y) > 4 && p.a > 0.5;
+      it.grains.forEach((g, k) => {
+        if (!vite) { g.style.opacity = "0"; return; }
+        const q = poseDe(P, j, Math.max(0, t - 30 * (k + 1)));
+        placer(g, q.x, q.y + 10 * q.s);
+        g.style.opacity = String(0.55 * (1 - k / 5));
+      });
+      // L'éclat au pointillé de la retombée.
+      it.eclat.forEach((c, k) => {
+        if (p.impact == null) { c.setAttribute("opacity", "0"); return; }
+        const jaillit = 1 - (1 - p.impact) ** 2, anneau = k % 3;
+        const ang = (k / 24) * Math.PI * 2 + (k % 2) * 0.12;
+        const dist = 50 * (0.9 + (1.6 + anneau * 0.5) * jaillit);
+        c.setAttribute("cx", (j.siege.x + Math.cos(ang) * dist).toFixed(1));
+        c.setAttribute("cy", (j.siege.y - 20 + Math.sin(ang) * dist * 0.6).toFixed(1));
+        c.setAttribute("r", (6 * (1 - p.impact * 0.5)).toFixed(1));
+        c.setAttribute("opacity", (1 - p.impact).toFixed(2));
+      });
+      // La plaque : la mise, puis le verdict.
+      placer(it.plaque, j.siege.x, j.siege.y + 16, "", "translate(-50%, 0)");
+      const fini = j.juste ? t >= P.verdict : j.retombe != null && t >= j.retombe + RETOMBEE;
+      it.plaque.classList.toggle("v", !!j.juste && fini);
+      it.plaque.classList.toggle("r", !!j.choix && !j.juste && fini);
+      // Le projecteur : la figure seule, ou la seule voix.
+      if (P.sit === "solo" && j.choix && t >= j.depart && t < j.retour + j.dureeRetour) cible = { p, or: t >= P.verdict };
+      if (P.isole === j && t >= P.finPose - 200 && (j.juste ? t < j.retour + j.dureeRetour : t < j.chute + CHUTE * 0.6)) cible = { p, or: t >= P.verdict };
+    }
+    if (cible) {
+      const px = PERCHOIR.x, py = PERCHOIR.y - 60, c = cible.p, w = 70 * c.s + 20;
+      S.faisceau.setAttribute("points", `${px - 16},${py} ${px + 16},${py} ${c.x + w},${c.y + 40 * c.s} ${c.x - w},${c.y + 40 * c.s}`);
+      S.faisceau.setAttribute("opacity", cible.or ? "0.3" : "0.17");
+    } else S.faisceau.setAttribute("opacity", "0");
+    // Le voile de l'hécatombe.
+    S.voile.style.opacity = P.sit === "hecatombe" ? String(0.38 * doux(prog(t, P.verdict, 700))) : "0";
+    S.voile.style.zIndex = "4";
+    // L'autocollant de la situation.
+    if (S.sticker.textContent) {
+      const ts = P.verdict + 600;
+      const pz = prog(t, ts, 260);
+      // Sur l'héroïne, qui la suit jusqu'à son siège ; sur la brebis égarée, une fois retombée ; sinon sur le perchoir.
+      const h = P.sit === "contre-tous" && P.heros ? poseDe(P, P.heros, t) : null;
+      const ou = h ? { x: h.x + 40, y: h.y - 70 - 40 * h.s } : P.sit === "mouton-noir" && P.isole ? { x: P.isole.siege.x + 70, y: P.isole.siege.y - 150 } : { x: PERCHOIR.x + 150, y: PERCHOIR.y - 78 };
+      placer(S.sticker, ou.x, ou.y, `rotate(-5deg) scale(${t < ts ? 0 : lerp(1.7, 1, sortie(pz))})`);
+      S.sticker.style.opacity = String(t < ts ? 0 : pz);
+      S.sticker.style.zIndex = "300";
+    }
+    let ici = 0;
+    S.chips.forEach((c, k) => { if (t >= c.a) ici = k; });
+    S.chips.forEach((c, k) => (c.e.className = k === ici ? "ici" : k < ici ? "passe" : ""));
+    document.getElementById("temps").value = String(Math.round(t));
+  }
+
+  // ---------- Réglages et lecture ----------
+  const ETAT = { n: 5, sit: "contre-tous" };
+  const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const segN = document.getElementById("choix-n");
+  for (let n = 2; n <= 8; n++) {
+    const b = el("button", "", segN); b.type = "button"; b.id = "n-" + n; b.dataset.n = String(n); b.textContent = String(n);
+    b.setAttribute("aria-label", n + " joueurs");
+    b.onclick = () => { ETAT.n = n; if (!possible(ETAT.sit, n)) ETAT.sit = ORDRE_SIT.find((s) => possible(s, n)); lancer(); };
+  }
+  const zoneSit = document.getElementById("situations");
+  for (const s of ORDRE_SIT) {
+    const b = el("button", "", zoneSit); b.type = "button"; b.id = "s-" + s; b.dataset.s = s; b.textContent = SITUATIONS[s].nom;
+    b.onclick = () => { ETAT.sit = s; lancer(); };
+  }
+  document.querySelectorAll("#choix-v button").forEach((b) => (b.onclick = () => { S.vitesse = Number(b.dataset.v); maj(); }));
+  const tab = document.getElementById("tab");
+  tab.innerHTML = `<thead><tr><th>Situation</th>${[2, 3, 4, 5, 6, 7, 8].map((n) => `<th class="n">${n}</th>`).join("")}</tr></thead><tbody>` +
+    ORDRE_SIT.map((s) => `<tr><td class="nom">${SITUATIONS[s].nom}</td>` + [2, 3, 4, 5, 6, 7, 8].map((n) => possible(s, n)
+      ? `<td><button type="button" data-s="${s}" data-n="${n}" aria-label="${SITUATIONS[s].nom} à ${n} joueurs">▶</button></td>` : `<td class="non">·</td>`).join("") + `</tr>`).join("") + `</tbody>`;
+  tab.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; ETAT.n = Number(b.dataset.n); ETAT.sit = b.dataset.s; lancer(); scene.scrollIntoView({ behavior: reduit ? "auto" : "smooth", block: "center" }); });
+
+  function maj() {
+    segN.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.n) === ETAT.n)));
+    zoneSit.querySelectorAll("button").forEach((b) => { b.disabled = !possible(b.dataset.s, ETAT.n); b.setAttribute("aria-pressed", String(b.dataset.s === ETAT.sit)); b.title = b.disabled ? `Impossible à ${ETAT.n} joueurs` : ""; });
+    tab.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.s === ETAT.sit && Number(b.dataset.n) === ETAT.n)));
+    document.querySelectorAll("#choix-v button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.v) === S.vitesse)));
+    document.getElementById("pause").textContent = S.joue ? "Pause" : "Lecture";
+  }
+  function lancer() {
+    construire(ETAT.n, ETAT.sit);
+    S.t = reduit ? S.P.verdict + 1200 : 0; S.attente = 0; S.joue = !reduit;
+    image(S.t); maj();
+  }
+  document.getElementById("rejouer").onclick = () => { S.t = 0; S.attente = 0; S.joue = true; maj(); };
+  document.getElementById("pause").onclick = () => { if (!S.joue && S.t >= S.P.fin) S.t = 0; S.joue = !S.joue; maj(); };
+  document.getElementById("temps").addEventListener("input", (e) => { S.t = Number(e.target.value); S.joue = false; maj(); image(S.t); });
+  new IntersectionObserver((es) => es.forEach((e) => (S.visible = e.isIntersecting)), { threshold: 0.2 }).observe(scene);
+
+  let avant = performance.now();
+  function boucle(now) {
+    const dt = Math.min(64, now - avant) * S.vitesse;
+    avant = now;
+    if (S.joue && S.visible) {
+      if (S.t >= S.P.fin) {
+        S.attente += dt;
+        if (S.attente > 1400) {
+          if (document.getElementById("enchainer").checked) {
+            const liste = ORDRE_SIT.filter((s) => possible(s, ETAT.n));
+            ETAT.sit = liste[(liste.indexOf(ETAT.sit) + 1) % liste.length];
+            lancer();
+          } else { S.t = 0; S.attente = 0; }
+        }
+      } else { S.t = Math.min(S.P.fin, S.t + dt); image(S.t); }
+    }
+    requestAnimationFrame(boucle);
+  }
+  lancer();
+  requestAnimationFrame(boucle);
+  // Pour les vérifications automatiques : l'état de la scène, en lecture.
+  window.__arene = { S, ETAT, lancer, image };
+})();
+</script>

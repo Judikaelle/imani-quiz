@@ -1,0 +1,758 @@
+<title>L'Hémicycle du Multijoueur</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Modak&display=swap">
+<style>
+/* Mise en page : une page de propositions sombre, aux couleurs du jeu (bonbon nuit) ;
+   chaque proposition est une scène 16:9 jouée sur la même question, avec un seul
+   réglage commun (le nombre de joueurs), pour comparer à l'identique. */
+:root {
+  color-scheme: dark;
+  --fond: #1a0e2e;
+  --fond-2: #140a24;
+  --carte: #291645;
+  --encre: #ffeaf6;
+  --sourd: #b795d8;
+  --trait: #3d2560;
+  --or: #ffc63d;
+  --vert: #2ecc7e;
+  --rouge: #ff5a63;
+  --magie: #a46bff;
+  --nuit: #2b0f52;
+  --affiche: "Modak", "Baloo 2", system-ui, sans-serif;
+  --texte: "Geist", ui-sans-serif, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--fond);
+  color: var(--encre);
+  font-family: var(--texte);
+  font-size: 15px;
+  line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+.page { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+header.tete { padding-top: 40px; display: grid; gap: 12px; }
+.sur-titre { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--sourd); font-weight: 600; }
+h1 { font-family: var(--affiche); font-weight: 400; font-size: clamp(48px, 9vw, 92px); line-height: .9; margin: 0; letter-spacing: .01em;
+  -webkit-text-stroke: 3px var(--nuit); paint-order: stroke fill; color: var(--or); text-wrap: balance; }
+.chapeau { max-width: 64ch; margin: 0; color: var(--encre); font-size: 17px; }
+.chapeau b { color: var(--or); font-weight: 600; }
+h2 { font-family: var(--affiche); font-weight: 400; font-size: clamp(34px, 5vw, 48px); line-height: 1; margin: 0; letter-spacing: .01em; text-wrap: balance; }
+h3 { font-size: 13px; letter-spacing: .07em; text-transform: uppercase; color: var(--sourd); margin: 0 0 8px; font-weight: 600; }
+p { margin: 0; }
+.texte { max-width: 66ch; }
+
+/* --- Barre de réglages, collée en haut --- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--fond); }
+.reglages {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9;
+  background: color-mix(in srgb, var(--fond) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--trait);
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding: 10px max(16px, env(safe-area-inset-left, 0px));
+}
+.reglages .ligne { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
+.groupe { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.groupe > span { font-size: 12px; color: var(--sourd); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.seg { display: inline-flex; border: 2px solid var(--trait); border-radius: 999px; overflow: hidden; background: var(--fond-2); }
+.seg button { font: inherit; font-weight: 800; font-size: 14px; color: var(--sourd); background: none; border: 0; padding: 5px 11px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.seg button[aria-pressed="true"] { background: var(--or); color: var(--nuit); }
+.seg button:focus-visible, .bouton:focus-visible, .mini:focus-visible { outline: 3px solid var(--magie); outline-offset: 2px; }
+
+/* --- La courbe --- */
+.courbe { display: grid; gap: 20px; }
+.minis { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 760px) { .minis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.mini { background: var(--fond-2); border: 2px solid var(--trait); border-radius: 14px; padding: 6px 6px 8px; cursor: pointer; color: inherit; font: inherit; display: grid; gap: 2px; text-align: center; }
+.mini svg { width: 100%; height: auto; display: block; }
+.mini b { font-size: 13px; }
+.mini small { font-size: 11px; color: var(--sourd); font-variant-numeric: tabular-nums; }
+.mini[aria-pressed="true"] { border-color: var(--or); }
+
+/* --- Une proposition --- */
+.prop { display: grid; gap: 18px; }
+.prop-tete { display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+.lettre { font-family: var(--affiche); font-size: 40px; line-height: 1; color: var(--nuit); background: var(--or); border-radius: 12px; width: 52px; height: 52px; display: grid; place-items: center; flex: none; align-self: center; }
+.prop-tete div { min-width: 0; flex: 1; display: grid; gap: 4px; }
+.prop-tete p { color: var(--sourd); max-width: 70ch; }
+.cadre { overflow-x: auto; border-radius: 22px; }
+.scene {
+  container-type: inline-size;
+  position: relative; width: 100%; min-width: 640px; aspect-ratio: 16 / 9; overflow: hidden;
+  border-radius: 22px; border: 3px solid var(--trait);
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 92%, color-mix(in srgb, var(--magie) 22%, transparent), transparent 70%),
+    radial-gradient(ellipse 120% 80% at 50% 0%, #2a1650, var(--fond) 70%);
+}
+.commandes { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.bouton { font: inherit; font-weight: 800; font-size: 14px; background: var(--carte); color: var(--encre); border: 2px solid var(--trait); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.bouton:hover { border-color: var(--sourd); }
+.temps { flex: 1; min-width: 160px; accent-color: var(--or); }
+.phases { display: flex; flex-wrap: wrap; gap: 6px; }
+.phases span { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--trait); color: var(--sourd); }
+.phases span.ici { background: var(--encre); color: var(--nuit); border-color: var(--encre); }
+.phases span.passe { color: var(--encre); }
+.details { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 28px; }
+@media (max-width: 760px) { .details { grid-template-columns: 1fr; } }
+.details ol, .details ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.details li::marker { color: var(--sourd); }
+.details em { font-style: normal; color: var(--or); }
+
+/* --- Éléments de la scène (unités : 1 u = 1/1600 de la largeur) --- */
+.scene > * { position: absolute; left: 0; top: 0; }
+.calque { width: 100%; height: 100%; pointer-events: none; }
+.perchoir {
+  width: 44cqw; transform: translate(-50%, -50%);
+  background: var(--carte); border: .2cqw solid color-mix(in srgb, var(--encre) 16%, transparent);
+  border-radius: 1.6cqw 1.6cqw .6cqw .6cqw; box-shadow: 0 .45cqw 0 rgba(0,0,0,.35);
+  padding: 1cqw 1.6cqw; text-align: center; display: grid; gap: .3cqw;
+}
+.perchoir small { font-size: 1cqw; letter-spacing: .1em; text-transform: uppercase; color: var(--sourd); font-weight: 600; }
+.perchoir b { font-size: 2cqw; line-height: 1.15; font-weight: 800; }
+.tuile {
+  width: 16.9cqw; height: 5cqw; transform: translate(-50%, -50%);
+  background: var(--carte); border: .2cqw solid color-mix(in srgb, var(--encre) 16%, transparent);
+  border-radius: 1.3cqw; box-shadow: 0 .38cqw 0 rgba(0,0,0,.35);
+  display: flex; align-items: center; padding: 0 1cqw; font-weight: 800; font-size: 1.55cqw;
+  transition: background .25s, color .25s, box-shadow .25s;
+}
+.tuile .compte { margin-left: auto; font-size: 1.2cqw; color: var(--sourd); font-variant-numeric: tabular-nums; }
+.tuile.tremble { background: color-mix(in srgb, var(--rouge) 30%, var(--carte)); }
+.tuile.eclairee { box-shadow: 0 0 0 .3cqw var(--or), 0 0 2.4cqw color-mix(in srgb, var(--or) 55%, transparent); }
+.tuile.juste { background: var(--vert); color: var(--nuit); box-shadow: 0 0 0 .3cqw var(--encre), 0 0 3cqw color-mix(in srgb, var(--vert) 70%, transparent); }
+.tuile.juste .compte { color: var(--nuit); }
+.acteur { width: 6.25cqw; height: 6.25cqw; transform-origin: 50% 85%; }
+.acteur svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.acteur .halo { position: absolute; inset: -40%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--or) 45%, transparent), transparent 62%); z-index: -1; }
+.acteur .mise { position: absolute; right: -10%; bottom: 0; font-size: 1.6cqw; line-height: 1; filter: drop-shadow(0 .1cqw 0 rgba(0,0,0,.5)); }
+.acteur .zz { position: absolute; right: -20%; top: -10%; font-weight: 800; font-size: 1.3cqw; color: var(--sourd); }
+.chaise { width: 5cqw; height: 1.3cqw; transform: translate(-50%, -50%); border-radius: 50%; border: .2cqw dotted color-mix(in srgb, var(--encre) 35%, transparent); }
+.plaque {
+  transform: translate(-50%, 0); white-space: nowrap;
+  display: flex; align-items: center; gap: .45cqw;
+  background: var(--fond-2); border: .15cqw solid var(--trait); border-radius: 999px;
+  padding: .2cqw .7cqw .2cqw .25cqw; font-size: 1.05cqw; font-weight: 800;
+}
+.plaque .rang { width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: var(--trait); display: grid; place-items: center; font-size: .9cqw; font-variant-numeric: tabular-nums; }
+.plaque.moi { border-color: var(--or); }
+.plaque.moi .rang { background: var(--or); color: var(--nuit); }
+.plaque .score { color: var(--sourd); font-variant-numeric: tabular-nums; }
+.pop { transform: translate(-50%, -50%); font-family: var(--affiche); font-size: 2.6cqw; line-height: 1; -webkit-text-stroke: .18cqw var(--nuit); paint-order: stroke fill; white-space: nowrap; }
+.jeton { width: 2.6cqw; height: 2.6cqw; transform: translate(-50%, -50%); border-radius: 50%; background: var(--fond-2); border: .22cqw solid; overflow: hidden; }
+.jeton svg { width: 100%; height: 100%; display: block; }
+.sticker {
+  transform: translate(-50%, -50%); white-space: nowrap;
+  background: var(--encre); color: var(--nuit); border-radius: .8cqw; padding: .35cqw .8cqw;
+  font-family: var(--affiche); font-size: 1.7cqw; line-height: 1.1; box-shadow: 0 0 0 .25cqw #fff, 0 .5cqw .8cqw rgba(0,0,0,.4);
+}
+.pancarte { width: 7.2cqw; transform-origin: 50% 100%; }
+.pancarte .carton {
+  height: 3.2cqw; border-radius: .6cqw; background: var(--trait); color: var(--encre);
+  display: grid; place-items: center; font-weight: 800; font-size: 1.15cqw; border: .18cqw solid color-mix(in srgb, var(--encre) 30%, transparent);
+  overflow: hidden; white-space: nowrap; padding: 0 .3cqw;
+}
+.pancarte .baton { width: .35cqw; height: 2.2cqw; margin: 0 auto; background: #c99a63; border-radius: 0 0 .2cqw .2cqw; }
+.pancarte.montre .carton { background: var(--encre); color: var(--nuit); }
+.pancarte.eclairee .carton { box-shadow: 0 0 0 .25cqw var(--or), 0 0 1.6cqw var(--or); }
+.pancarte.perdue .carton { background: var(--rouge); color: var(--nuit); }
+.pancarte.gagne .carton { background: var(--vert); color: var(--nuit); }
+
+/* --- Notes --- */
+.note { background: var(--fond-2); border: 2px dashed var(--trait); border-radius: 18px; padding: 20px 22px; display: grid; gap: 10px; }
+.note code { font-size: 13px; background: var(--carte); padding: 1px 6px; border-radius: 6px; }
+.choix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 760px) { .choix { grid-template-columns: 1fr; } }
+.choix > div { background: var(--carte); border-radius: 16px; padding: 16px 18px; display: grid; gap: 6px; align-content: start; }
+.choix b { font-size: 15px; }
+.choix p { color: var(--sourd); font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .tuile { transition: none; } }
+</style>
+
+<div class="page">
+  <header class="tete">
+    <div class="sur-titre">Tricky Quiz · projecteur du Multijoueur · propositions du 14 novembre 2026</div>
+    <h1>L'Hémicycle</h1>
+    <p class="chapeau">Les joueurs siègent en arc autour du perchoir, où se lit la question. <b>Plus la table est grande, plus l'arc se referme</b> : deux joueurs se font presque face sur un banc droit, huit forment un vrai demi-cercle. Trois façons de jouer la révélation dans ce décor, sur la même question et avec les mêmes temps que le jeu : réponses dans l'ordre de vitesse, trappes, face-à-face, verdict, vedettes, puis classement.</p>
+  </header>
+
+  <div class="reglages" role="region" aria-label="Réglages communs aux trois scènes">
+    <div class="ligne">
+      <div class="groupe"><span id="lbl-n">Joueurs</span><div class="seg" id="choix-n" role="group" aria-labelledby="lbl-n"></div></div>
+      <div class="groupe"><span id="lbl-o">Sièges</span><div class="seg" id="choix-o" role="group" aria-labelledby="lbl-o">
+        <button type="button" id="o-gauche" data-o="gauche">Classement de gauche à droite</button>
+        <button type="button" id="o-centre" data-o="centre">Meneur au centre</button>
+      </div></div>
+      <div class="groupe"><span id="lbl-v">Vitesse</span><div class="seg" id="choix-v" role="group" aria-labelledby="lbl-v">
+        <button type="button" id="v-1" data-v="1">Celle du jeu</button>
+        <button type="button" id="v-05" data-v="0.5">Ralentie</button>
+      </div></div>
+    </div>
+  </div>
+
+  <section class="courbe" aria-labelledby="t-courbe">
+    <h2 id="t-courbe">La courbe suit la table</h2>
+    <p class="texte">L'arc garde à peu près la même largeur ; c'est son ouverture qui grandit, de 70° à deux joueurs jusqu'à 180° à huit, par pas égaux de 18°. À deux, le rayon est si grand que l'arc est presque un banc. À huit, les deux bouts descendent jusqu'au perchoir et l'encadrent. Chaque siège prend le milieu de sa part d'arc, donc personne ne tombe exactement au bord. Cliquez une table pour la jouer plus bas.</p>
+    <div class="minis" id="minis"></div>
+  </section>
+
+  <section class="prop" id="prop-A" aria-labelledby="t-A">
+    <div class="prop-tete"><span class="lettre" aria-hidden="true">A</span><div><h2 id="t-A">Le Vote</h2><p>Chacun reste à son siège et lance son bulletin, un jeton à son visage, sur la tuile choisie. Un fil au pointillé relie le siège au bulletin, et l'hémicycle se lit d'un coup d'œil : qui a voté quoi.</p></div></div>
+    <div class="cadre"><div class="scene" data-v="A" role="img" aria-label="Scène A, Le Vote : les joueurs en arc lancent des jetons sur les tuiles"></div></div>
+    <div class="commandes"><button class="bouton" data-rejouer="A" type="button">↺ Rejouer</button><button class="bouton" data-pause="A" type="button">Pause</button><input class="temps" type="range" id="temps-A" data-temps="A" min="0" max="1000" value="0" aria-label="Moment de la scène A"></div>
+    <div class="phases" data-phases="A"></div>
+    <div class="details">
+      <div><h3>Ce qui se passe</h3><ol>
+        <li>Les bulletins partent dans l'ordre des réponses, du plus rapide au plus lent. Le fil reste.</li>
+        <li>Une trappe s'ouvre sous une mauvaise tuile : ses bulletins tombent, les fils cassent, et leurs auteurs <em>s'affaissent sur leur siège</em>.</li>
+        <li>Au face-à-face, les fils de la tuile éclairée s'allument avec elle : on voit qui retient son souffle.</li>
+        <li>Au verdict, les fils de la bonne tuile passent à l'or et ses votants bondissent, d'autant plus haut que leur mise était forte.</li>
+        <li>Au classement, les joueurs <em>glissent le long de l'arc</em> jusqu'à leur nouveau siège.</li>
+      </ol></div>
+      <div><h3>Ce que ça demande</h3><ul>
+        <li>La frise actuelle telle quelle (trappes, face-à-face, vedettes) : seul le décor change.</li>
+        <li>Les fils sont un calque SVG, recalculé à chaque image comme le reste du projecteur.</li>
+        <li>À huit, il y a jusqu'à quatre bulletins par tuile : ça tient.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="prop" id="prop-B" aria-labelledby="t-B">
+    <div class="prop-tete"><span class="lettre" aria-hidden="true">B</span><div><h2 id="t-B">L'Arène</h2><p>Les figures quittent leur siège et sautent dans l'arène, sur leur tuile, comme dans le projecteur d'aujourd'hui. Le siège vide attend. Les trappes les avalent, et seuls ceux qui avaient juste remontent par le haut.</p></div></div>
+    <div class="cadre"><div class="scene" data-v="B" role="img" aria-label="Scène B, L'Arène : les figures descendent sur les tuiles puis remontent à leur siège"></div></div>
+    <div class="commandes"><button class="bouton" data-rejouer="B" type="button">↺ Rejouer</button><button class="bouton" data-pause="B" type="button">Pause</button><input class="temps" type="range" id="temps-B" data-temps="B" min="0" max="1000" value="0" aria-label="Moment de la scène B"></div>
+    <div class="phases" data-phases="B"></div>
+    <div class="details">
+      <div><h3>Ce qui se passe</h3><ol>
+        <li>Chaque figure saute de son siège à sa tuile. <em>La mise, c'est la hauteur du saut</em>, comme la chute d'aujourd'hui.</li>
+        <li>Une trappe s'ouvre : ceux qui y étaient tombent, puis reparaissent à leur siège, grisés.</li>
+        <li>Au verdict, la bonne tuile fait rebondir les siens, qui <em>remontent un à un à leur siège</em> en recevant leurs points.</li>
+        <li>Les silencieux ne sont jamais descendus : ils dorment à leur place.</li>
+      </ol></div>
+      <div><h3>Ce que ça demande</h3><ul>
+        <li>C'est la plus proche du jeu actuel : les jetons et les trappes sont déjà là, on leur ajoute l'aller et le retour.</li>
+        <li>Le retour prend du temps : environ 1,5 s de plus par question.</li>
+        <li>La tuile garde la place d'y poser trois figures debout.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="prop" id="prop-C" aria-labelledby="t-C">
+    <div class="prop-tete"><span class="lettre" aria-hidden="true">C</span><div><h2 id="t-C">L'Appel nominal</h2><p>On est au Parlement : chacun lève une pancarte retournée quand il répond. Puis le perchoir fait l'appel, de gauche à droite, et le projecteur retourne chaque pancarte. Les trappes déchirent ensuite les mauvaises.</p></div></div>
+    <div class="cadre"><div class="scene" data-v="C" role="img" aria-label="Scène C, L'Appel nominal : pancartes levées, retournées une à une par un projecteur"></div></div>
+    <div class="commandes"><button class="bouton" data-rejouer="C" type="button">↺ Rejouer</button><button class="bouton" data-pause="C" type="button">Pause</button><input class="temps" type="range" id="temps-C" data-temps="C" min="0" max="1000" value="0" aria-label="Moment de la scène C"></div>
+    <div class="phases" data-phases="C"></div>
+    <div class="details">
+      <div><h3>Ce qui se passe</h3><ol>
+        <li>Les pancartes se lèvent dans l'ordre des réponses, face cachée : on sait qui a répondu, pas quoi.</li>
+        <li><em>L'appel</em> : un faisceau part du perchoir et balaie l'arc ; chaque pancarte se retourne à son passage.</li>
+        <li>Une trappe tombe et toutes les pancartes qui la portaient rougissent, puis tombent du bâton.</li>
+        <li>Au verdict, les pancartes justes passent au vert et s'agitent.</li>
+      </ol></div>
+      <div><h3>Ce que ça demande</h3><ul>
+        <li>Un temps de plus dans la frise, l'appel : 0,38 s par joueur, soit 3 s à huit.</li>
+        <li>Une réponse longue doit tenir sur une pancarte : il faudra l'abréger, ou ne montrer que la couleur de la tuile.</li>
+        <li>C'est la plus « hémicycle » des trois, et la plus neuve.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="note" aria-labelledby="t-note">
+    <h3 id="t-note">Ce qui existe déjà dans le dossier</h3>
+    <p class="texte">Un brouillon d'hémicycle, <code>components/multi/reveal-hemicycle.tsx</code>, est arrivé le 13 novembre sans être commité. Il ne vient pas de cette conversation. Il est branché sur une « humeur » de la partie, pas sur le nombre de joueurs. Son arc va de −90° à +90° autour d'un centre placé au bas de la scène, si bien que la moitié des sièges tombe sous l'écran. Rien de ce qui est montré ici ne le touche : ces trois scènes sont des maquettes, et rien n'a changé dans le jeu.</p>
+  </section>
+
+  <section aria-labelledby="t-choix" style="display:grid;gap:18px">
+    <h2 id="t-choix">À trancher</h2>
+    <div class="choix">
+      <div><b>Laquelle, ou quel mélange ?</b><p>Le fil de A se combine bien avec le retour à son siège de B, et l'appel de C peut précéder l'une ou l'autre.</p></div>
+      <div><b>L'ordre des sièges</b><p>Le classement de gauche à droite se lit comme une phrase. Le meneur au centre fait du sommet de l'arc une place qu'on veut prendre. Le réglage du haut montre les deux.</p></div>
+      <div><b>Dès deux joueurs, ou à partir de trois ?</b><p>À deux, l'arc n'est presque qu'un banc. Le face-à-face d'aujourd'hui peut garder les tables de deux.</p></div>
+      <div><b>Remplacer colonnes, urnes et foule ?</b><p>L'hémicycle couvre seul de 3 à 8. Les trois formes actuelles disparaîtraient, et avec elles leur code.</p></div>
+    </div>
+  </section>
+</div>
+
+<script>var Moteur=(()=>{var w=Object.defineProperty;var V=Object.getOwnPropertyDescriptor;var T=Object.getOwnPropertyNames;var q=Object.prototype.hasOwnProperty;var G=(e,r)=>{for(var t in r)w(e,t,{get:r[t],enumerable:!0})},X=(e,r,t,i)=>{if(r&&typeof r=="object"||typeof r=="function")for(let n of T(r))!q.call(e,n)&&n!==t&&w(e,n,{get:()=>r[n],enumerable:!(i=V(r,n))||i.enumerable});return e};var N=e=>X(w({},"__esModule",{value:!0}),e);var ae={};G(ae,{figureTiree:()=>U,svgDeFigure:()=>I});var o="#2b0f52",$=e=>Math.round(e*100)/100,k=e=>{let r=parseInt(e.slice(1),16);return[r>>16,r>>8&255,r&255]},S=e=>"#"+e.map(r=>Math.max(0,Math.min(255,Math.round(r))).toString(16).padStart(2,"0")).join(""),p=(e,r)=>S(k(e).map(t=>t+(255-t)*r)),f=(e,r)=>S(k(e).map(t=>t*(1-r))),Y=(e,r)=>{let t=k(e),i=k(r);return Math.hypot(t[0]-i[0],t[1]-i[1],t[2]-i[2])},M=e=>{let[r,t,i]=k(e);return(.299*r+.587*t+.114*i)/255},d=(e,r,t)=>Y(e,r)<100?t:e,D=(e,r,t,i)=>{let n="";for(let c=0;c<10;c++){let l=-Math.PI/2+c*Math.PI/5,m=c%2?i:t;n+=(c?"L":"M")+$(e+Math.cos(l)*m)+","+$(r+Math.sin(l)*m)}return n+"Z"},v={rond:{prims:'<circle cx="0" cy="0" r="38"/>',visage:[-6,1],tete:[-31,1],cou:29,reflet:[-15,-20],bas:38},oeuf:{prims:'<path d="M0,-44C24,-44 36,-12 36,10C36,30 20,40 0,40C-20,40 -36,30 -36,10C-36,-12 -24,-44 0,-44Z"/>',visage:[-4,.95],tete:[-37,.86],cou:30,reflet:[-14,-24],bas:40},goutte:{prims:'<path d="M0,-50C8,-36 36,-16 36,10C36,30 20,40 0,40C-20,40 -36,30 -36,10C-36,-16 -8,-36 0,-50Z"/>',visage:[2,.95],tete:[-33,.72],cou:34,reflet:[-16,-6],bas:40},pave:{prims:'<path d="M-16,-36H16Q36,-36 36,-16V18Q36,38 16,38H-16Q-36,38 -36,18V-16Q-36,-36 -16,-36Z"/>',visage:[-6,1],tete:[-32,1],cou:28,reflet:[-19,-22],bas:38},fantome:{prims:'<path d="M-34,-6C-34,-28 -18,-40 0,-40C18,-40 34,-28 34,-6V36Q28.3,44 22.7,36Q17,28 11.3,36Q5.7,44 0,36Q-5.7,28 -11.3,36Q-17,44 -22.7,36Q-28.3,28 -34,36Z"/>',visage:[-8,.95],tete:[-34,.95],cou:23,reflet:[-17,-24],bas:42},nuage:{prims:'<circle cx="0" cy="-12" r="26"/><circle cx="-23" cy="4" r="18"/><circle cx="23" cy="4" r="18"/><rect x="-38" y="2" width="76" height="34" rx="17"/>',visage:[-2,.92],tete:[-33,.9],cou:30,reflet:[-12,-25],bas:36},etoile:{prims:`<path d="${D(0,0,44,26)}"/>`,arrondi:9,visage:[-1,.8],tete:[-31,.68],cou:24,reflet:[-11,-14],bas:41},bonbon:{prims:'<circle cx="0" cy="2" r="33"/>',papillotes:!0,rayures:!0,visage:[-3,.88],tete:[-26,.86],cou:27,reflet:[-13,-16],bas:35}},Q=e=>M(e)<.35?p(e,.35):f(e,.4),h=[-13,13],E={ronds:{d:()=>h.map(e=>`<ellipse cx="${e}" cy="0" rx="8.5" ry="10" fill="#fff" stroke="${o}" stroke-width="2.6"/><circle class="pupille" cx="${e+1}" cy="2" r="4.8" fill="${o}"/><circle cx="${e-.6}" cy="0.2" r="1.7" fill="#fff"/>`).join("")},points:{joues:!0,d:()=>[-11,11].map(e=>`<ellipse cx="${e}" cy="1" rx="3.6" ry="4.6" fill="${o}"/><circle cx="${e-1}" cy="-0.6" r="1.1" fill="#fff"/>`).join("")},tarte:{d:()=>[-12,12].map(e=>{let r=e+.6,t=2.6,i=4.8,n=7,c=-80*Math.PI/180,l=-38*Math.PI/180;return`<ellipse cx="${e}" cy="0" rx="7.4" ry="11" fill="#fff" stroke="${o}" stroke-width="2.6"/><ellipse cx="${r}" cy="${t}" rx="${i}" ry="${n}" fill="${o}"/><path d="M${r},${t}L${$(r+i*Math.cos(c))},${$(t+n*Math.sin(c))}A${i},${n} 0 0 1 ${$(r+i*Math.cos(l))},${$(t+n*Math.sin(l))}Z" fill="#fff"/>`}).join("")},manga:{d:e=>h.map((r,t)=>`<ellipse cx="${r}" cy="0" rx="9.5" ry="11.5" fill="#fff" stroke="${o}" stroke-width="1.6"/><ellipse cx="${r}" cy="1.6" rx="7" ry="8.8" fill="${Q(e)}"/><ellipse cx="${r}" cy="2.4" rx="3.6" ry="4.4" fill="${o}"/><circle cx="${r-2.8}" cy="-2.6" r="2.7" fill="#fff"/><circle cx="${r+2.8}" cy="5.6" r="1.2" fill="#fff"/><path d="M${r-10.4},0.5A10.4,12.4 0 0 1 ${r+10.4},0.5" fill="none" stroke="${o}" stroke-width="3.4" stroke-linecap="round"/><path d="M${r+(t?9.6:-9.6)},-4.5l${t?3.4:-3.4},-2.8" stroke="${o}" stroke-width="2.4" stroke-linecap="round"/>`).join("")},chat:{d:()=>h.map((e,r)=>`<g transform="rotate(${r?-10:10} ${e} 0)"><path d="M${e-10},0Q${e},-16 ${e+10},0Q${e},16 ${e-10},0Z" fill="#cdec5c" stroke="${o}" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="${e}" cy="0" rx="1.9" ry="6.4" fill="${o}"/><circle cx="${e-3}" cy="-2" r="1.2" fill="#fff"/></g>`).join("")},cyclope:{d:e=>`<circle cx="0" cy="0" r="14" fill="#fff" stroke="${o}" stroke-width="2.8"/><circle cx="0.8" cy="1.6" r="8.4" fill="${Q(e)}"/><circle cx="0.8" cy="1.6" r="4.4" fill="${o}"/><circle cx="-2.4" cy="-1.8" r="2.4" fill="#fff"/>`},paupieres:{d:e=>{let r=M(e)<.35?p(e,.2):f(e,.2);return h.map(t=>`<ellipse cx="${t}" cy="0" rx="8.5" ry="9.8" fill="#fff"/><circle cx="${t+.6}" cy="3.6" r="4.4" fill="${o}"/><path d="M${t-8.5},0.6A8.5,9.8 0 0 1 ${t+8.5},0.6Z" fill="${r}"/><ellipse cx="${t}" cy="0" rx="8.5" ry="9.8" fill="none" stroke="${o}" stroke-width="2.6"/><path d="M${t-8.5},0.6H${t+8.5}" stroke="${o}" stroke-width="2.6" stroke-linecap="round"/>`).join("")}},etoiles:{d:()=>h.map(e=>`<ellipse cx="${e}" cy="0" rx="8.5" ry="10" fill="#fff" stroke="${o}" stroke-width="2.6"/><path d="${D(e+.5,1.4,6,2.6)}" fill="#ffc63d" stroke="${o}" stroke-width="1.3" stroke-linejoin="round"/>`).join("")}},L="#ff7a9c",a=(e,r=3)=>`<path d="${e}" fill="none" stroke="${o}" stroke-width="${r}" stroke-linecap="round" stroke-linejoin="round"/>`,O={sourire:()=>a("M-9,18Q0,27 9,18"),rire:()=>`<path d="M-10,16Q0,32 10,16Z" fill="${o}" stroke="${o}" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="0" cy="21.6" rx="4" ry="2.3" fill="${L}"/>`,lapin:()=>`<rect x="-4.2" y="19" width="4.2" height="5.8" rx="1.2" fill="#fff" stroke="${o}" stroke-width="1.5"/><rect x="0" y="19" width="4.2" height="5.8" rx="1.2" fill="#fff" stroke="${o}" stroke-width="1.5"/>`+a("M-9,17Q0,24 9,17"),oh:()=>`<ellipse cx="0" cy="21" rx="4.6" ry="5.6" fill="${o}"/><ellipse cx="0" cy="23.4" rx="2.4" ry="1.5" fill="${L}"/>`,chat:()=>a("M-9,18Q-4.5,24 0,18Q4.5,24 9,18",2.8),langue:()=>`<path d="M1.5,20.5Q1,29 5.5,29Q10,29 9.5,20" fill="${L}" stroke="${o}" stroke-width="2"/>`+a("M-9,18Q0,24 10,18"),crocs:()=>`<path d="M-6.5,20.4L-4.6,26L-2.6,21.4Z" fill="#fff" stroke="${o}" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.5,20.4L4.6,26L2.6,21.4Z" fill="#fff" stroke="${o}" stroke-width="1.3" stroke-linejoin="round"/>`+a("M-11,18Q0,25 11,18"),moue:()=>a("M-9,21Q-4.5,17 0,21Q4.5,25 9,21")},z={aucune:null,couronne:e=>{let r=d("#ffc63d",e,"#dfe6f2"),t=(i,n)=>`<circle cx="${i}" cy="${n}" r="3.4" fill="${r}" stroke="${o}" stroke-width="2"/>`;return`<path d="M-22,3L-25,-24L-12,-11L0,-29L12,-11L25,-24L22,3Z" fill="${r}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/>${t(-25,-25)}${t(0,-30)}${t(25,-25)}<circle cx="0" cy="-6" r="3.8" fill="#ff5fa8" stroke="${o}" stroke-width="1.8"/><circle cx="-12" cy="-3" r="2.4" fill="#1fb8de" stroke="${o}" stroke-width="1.4"/><circle cx="12" cy="-3" r="2.4" fill="#2ee6c8" stroke="${o}" stroke-width="1.4"/>`},haut:()=>`<ellipse cx="0" cy="0" rx="31" ry="6.5" fill="#3a2a5c" stroke="${o}" stroke-width="3"/><path d="M-19,0L-17,-40Q0,-43 17,-40L19,0Q0,3 -19,0Z" fill="#3a2a5c" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M-18.6,-9L18.6,-9L18.9,-2Q0,1 -18.9,-2Z" fill="#ff5a63"/><path d="M-11,-35L-10.4,-15" stroke="#fff" stroke-opacity=".25" stroke-width="3.2" stroke-linecap="round"/>`,casquette:e=>{let r=d("#1fb8de",e,"#ff5fa8"),t=f(r,.28);return`<path d="M-27,3C-27,-29 27,-29 27,3Z" fill="${r}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M0,-20V1M-14,-15Q-9,-6 -9,1M14,-15Q9,-6 9,1" fill="none" stroke="${t}" stroke-width="1.8"/><path d="M8,-1Q34,-6 43,3Q30,9 8,4Z" fill="${t}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><circle cx="0" cy="-21.5" r="3.2" fill="${r}" stroke="${o}" stroke-width="2"/>`},bonnet:e=>{let r=d("#ff9a3d",e,"#a46bff");return`<path d="M-28,1C-28,-34 28,-34 28,1Z" fill="${r}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M-13,-2L-11,-21M0,-2V-24M13,-2L11,-21" stroke="${f(r,.2)}" stroke-width="2.2" stroke-linecap="round"/><rect x="-30" y="-7" width="60" height="11" rx="5.5" fill="${p(r,.35)}" stroke="${o}" stroke-width="3"/><circle cx="0" cy="-28" r="7.5" fill="#fff1d6" stroke="${o}" stroke-width="2.6"/>`},beret:e=>{let r=d("#ff5a63",e,"#6d8bff");return`<g transform="rotate(-10)"><ellipse cx="3" cy="-6" rx="30" ry="10.5" fill="${r}" stroke="${o}" stroke-width="3"/><path d="M-22,-1Q3,6 28,-1" fill="none" stroke="${f(r,.25)}" stroke-width="2"/><path d="M3,-16q1,-6 5,-7" fill="none" stroke="${o}" stroke-width="3" stroke-linecap="round"/></g>`},cornes:()=>[-1,1].map(e=>`<path d="M${e*19},-9Q${e*41},-10 ${e*41},-37Q${e*31},-19 ${e*15},-19Z" fill="#fff3d6" stroke="${o}" stroke-width="3" stroke-linejoin="round"/>`).join("")+`<path d="M-27,3C-27,-30 27,-30 27,3Z" fill="#a9b2c6" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M0,-21V-4" stroke="${o}" stroke-width="2"/><rect x="-28" y="-5" width="56" height="9" rx="3" fill="#8790a6" stroke="${o}" stroke-width="2.4"/>`+[-18,-6,6,18].map(e=>`<circle cx="${e}" cy="-0.5" r="1.7" fill="#e7ecf5"/>`).join(""),helice:e=>`<path d="M-27,2C-27,-30 27,-30 27,2Z" fill="${d("#ff5a63",e,"#6d8bff")}"/><path d="M-10,2C-10,-29 10,-29 10,2Z" fill="#ffc63d"/><path d="M-27,2C-27,-30 27,-30 27,2Z" fill="none" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M0,-22V-31" stroke="${o}" stroke-width="3" stroke-linecap="round"/><g class="figure-pales"><ellipse cx="-11" cy="-32" rx="11" ry="3.4" fill="#1fb8de" stroke="${o}" stroke-width="2"/><ellipse cx="11" cy="-32" rx="11" ry="3.4" fill="#9be15d" stroke="${o}" stroke-width="2"/></g><circle cx="0" cy="-32" r="3" fill="#ffc63d" stroke="${o}" stroke-width="2"/>`},Z=`fill="#fff" fill-opacity=".14" stroke="${o}" stroke-width="3"`,R={aucun:{},lunettes:{visage:(e,r)=>r.length===1?`<circle cx="0" cy="0" r="18" ${Z}/><path d="M-11,-9L-6,-13" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>`+a("M-18,-3L-30,-7M18,-3L30,-7",2.8):r.map(t=>`<circle cx="${t}" cy="0" r="11" ${Z}/><path d="M${t-6},-5L${t-2.5},-8" stroke="#fff" stroke-opacity=".7" stroke-width="1.8" stroke-linecap="round"/>`).join("")+a("M-2.6,-1.6Q0,-4.2 2.6,-1.6M-24,-2L-31,-5M24,-2L31,-5",2.8)},soleil:{visage:(e,r)=>r.length===1?`<path d="M-23,-9H23Q23,11 0,12Q-23,11 -23,-9Z" fill="#1d1233" stroke="${o}" stroke-width="2.8" stroke-linejoin="round"/><path d="M-14,-4H-5" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>`+a("M-23,-7L-31,-10M23,-7L31,-10",2.8):r.map(t=>`<path d="M${t-11},-7H${t+11}Q${t+11},9 ${t},9.5Q${t-11},9 ${t-11},-7Z" fill="#1d1233" stroke="${o}" stroke-width="2.6" stroke-linejoin="round"/><path d="M${t-6},-3H${t-1.5}" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>`).join("")+a("M-25,-7.5H25M-24,-6L-31,-9M24,-6L31,-9")},monocle:{visage:(e,r)=>{let t=r.length===1,i=t?0:13,n=t?17.5:11;return`<circle cx="${i}" cy="0" r="${n}" fill="#fff" fill-opacity=".16" stroke="${o}" stroke-width="4.6"/><circle cx="${i}" cy="0" r="${n}" fill="none" stroke="#ffc63d" stroke-width="2.2"/><path d="M${$(i+n*.7)},${$(n*.7)}Q${i+n+6},${n+10} ${i+n-2},${n+22}" fill="none" stroke="#ffc63d" stroke-width="1.5" stroke-dasharray="2.2 1.6"/>`}},moustache:{visage:()=>[-1,1].map(e=>`<path d="M0,15.5C${e*4},10 ${e*12},10.5 ${e*16},7.5C${e*17},14.5 ${e*9},19.5 0,17.2Z" fill="#3a2410" stroke="${o}" stroke-width="1.2" stroke-linejoin="round"/>`).join("")},noeud:{corps:(e,r)=>{let t=d("#ff5fa8",e,"#1fb8de");return`<g transform="translate(0 ${r.cou}) scale(${r.visage[1]})"><path d="M0,0L-14,-8.5Q-16.5,0 -14,8.5ZM0,0L14,-8.5Q16.5,0 14,8.5Z" fill="${t}" stroke="${o}" stroke-width="2.4" stroke-linejoin="round"/><rect x="-3.8" y="-4.4" width="7.6" height="8.8" rx="2.6" fill="${f(t,.2)}" stroke="${o}" stroke-width="2"/></g>`}},echarpe:{bande:(e,r,t)=>{let i=d("#ff5a63",e,"#1fb8de"),n=r.cou;return`<g clip-path="url(#${t}k)"><rect x="-60" y="${n-7}" width="120" height="12" fill="${i}"/><rect x="-60" y="${n-2.6}" width="120" height="2.6" fill="${p(i,.55)}"/><path d="M-60,${n-7}H60M-60,${n+5}H60" stroke="${o}" stroke-width="2.6"/></g>`},corps:(e,r)=>{let t=d("#ff5a63",e,"#1fb8de"),i=r.cou;return`<path d="M7,${i+1}L17,${i+1}L19.5,${i+15}L9.5,${i+15}Z" fill="${t}" stroke="${o}" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.5,${i+15}v3M14.5,${i+15}v3M17.5,${i+15}v3" stroke="${t}" stroke-width="1.8" stroke-linecap="round"/>`}},rousseur:{visage:e=>{let r=M(e)<.35?p(e,.5):f(e,.4),t=[[19,8,1.5],[23,10.5,1.3],[17.5,12,1.2],[21.5,14,1.1]];return[-1,1].map(i=>t.map(([n,c,l])=>`<circle cx="${i*n}" cy="${c}" r="${l}" fill="${r}"/>`).join("")).join("")}}},W=e=>[-1,1].map(r=>`<path d="M${r*26},2L${r*52},-17Q${r*45},2 ${r*52},21Z" fill="${p(e,.45)}" stroke="${o}" stroke-width="3.5" stroke-linejoin="round"/><path d="M${r*30},2L${r*46},-9M${r*30},2L${r*46},13" stroke="${o}" stroke-width="1.6" stroke-opacity=".45" stroke-linecap="round"/>`).join(""),_=(e,r)=>`<g clip-path="url(#${r}k)" stroke="${M(e)>.78?f(e,.14):"#ffffff"}" stroke-opacity=".3" stroke-width="7"><path d="M-44,-20L-14,40M-22,-34L14,40M2,-40L38,36M24,-40L50,20"/></g>`,J=e=>{let r=d("#ff5fa8",e,f(e,.25));return[-1,1].map(t=>`<ellipse cx="${t*21}" cy="10" rx="5.4" ry="3.1" fill="${r}" fill-opacity=".55"/>`).join("")},K=`<path class="figure-felure" d="M-7,-15L-2,-10L-6,-6L0,-1" fill="none" stroke="${o}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;function ee(e,r){if(e!=="lunettes"&&e!=="soleil"&&e!=="monocle")return"";let t=e==="monocle"?r.length===1?0:13:r[r.length-1];return`<path class="figure-felure" d="M${t-6},-6L${t-1},-1L${t-4},3L${t+3},8" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`}var re={entier:"-64 -78 128 128",serre:"-52 -60 104 104"},te=e=>e.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");function I(e,r){let t=v[e.forme]??v.rond,i=`#${e.couleur}`,n=r.id.replace(/[^A-Za-z0-9_-]/g,""),c=t.arrondi??0,[l,m]=t.visage,[C,j]=t.tete,F=E[e.yeux]??E.ronds,y=e.yeux==="cyclope"?[0]:h,u=R[e.accessoire]??R.aucun,x=z[e.coiffe]??null,B=r.cadrage==="visage"?`-36 ${l-27} 72 72`:re[r.cadrage??"entier"],P=r.label?`role="img" aria-label="${te(r.label)}"`:'aria-hidden="true"',s=`<svg viewBox="${B}" class="figure-svg${r.vivant?" figure-svg--vivante":""}" ${P} focusable="false">`;return s+=`<defs><radialGradient id="${n}g" gradientUnits="userSpaceOnUse" cx="${t.reflet[0]+4}" cy="${t.reflet[1]+6}" r="74"><stop offset="0" stop-color="${p(i,.55)}"/><stop offset=".45" stop-color="${i}"/><stop offset="1" stop-color="${f(i,.3)}"/></radialGradient><clipPath id="${n}k">${t.prims}</clipPath></defs>`,r.ombre&&(s+=`<ellipse class="figure-sol" cx="0" cy="${t.bas+5}" rx="30" ry="4.5" fill="${o}" fill-opacity=".35"/>`),s+='<g class="figure-bouge">',t.papillotes&&(s+=W(i)),s+=`<g fill="${o}" stroke="${o}" stroke-width="${c+7}" stroke-linejoin="round">${t.prims}</g>`,s+=`<g fill="url(#${n}g)"${c?` stroke="url(#${n}g)" stroke-width="${c}" stroke-linejoin="round"`:""}>${t.prims}</g>`,t.rayures&&(s+=_(i,n)),s+=`<ellipse cx="${t.reflet[0]}" cy="${t.reflet[1]}" rx="9" ry="5.2" transform="rotate(-32 ${t.reflet[0]} ${t.reflet[1]})" fill="#fff" fill-opacity=".5"/>`,u.bande&&(s+=u.bande(i,t,n)),s+=`<g transform="translate(0 ${l}) scale(${m})">`,F.joues&&(s+=J(i)),s+=`<g class="figure-regard"><g class="figure-yeux">${F.d(i)}</g></g>`,s+=`<g class="figure-ko">${y.map(b=>`<path class="figure-ko-croix" d="M${b-6},-6L${b+6},6M${b+6},-6L${b-6},6" stroke="${o}" stroke-width="4" stroke-linecap="round"/>`).join("")}</g>`,s+=O[e.bouche]?.()??O.sourire(),u.visage&&(s+=r.abimee&&e.accessoire!=="rousseur"?`<g class="figure-abimee-accessoire" transform="translate(2.5 4) rotate(13)">${u.visage(i,y)}${ee(e.accessoire,y)}</g>`:u.visage(i,y)),s+="</g>",u.corps&&(s+=r.abimee?`<g class="figure-abimee-accessoire" transform="rotate(28 0 ${t.cou})">${u.corps(i,t)}</g>`:u.corps(i,t)),x&&(s+=r.abimee?`<g class="figure-abimee-coiffe" transform="translate(-8 ${C+6}) scale(${j}) rotate(-24)">${x(i)}${K}</g>`:`<g transform="translate(0 ${C}) scale(${j})">${x(i)}</g>`),s+"</g></svg>"}var A=[{id:"ff5fa8",nom:"Rose"},{id:"ff5a63",nom:"Rouge"},{id:"ff8f6b",nom:"Corail"},{id:"ff9a3d",nom:"Orange"},{id:"ffc63d",nom:"Or"},{id:"9be15d",nom:"Pomme"},{id:"2ee6c8",nom:"Menthe"},{id:"1fb8de",nom:"Cyan"},{id:"6d8bff",nom:"Bleu"},{id:"a46bff",nom:"Violet"},{id:"f7a1ff",nom:"Orchid\xE9e"},{id:"e8dcff",nom:"Lavande"},{id:"fff1d6",nom:"Cr\xE8me"},{id:"3b4466",nom:"Nuit"}],H=[{id:"rond",nom:"Rond"},{id:"oeuf",nom:"\u0152uf"},{id:"goutte",nom:"Goutte"},{id:"pave",nom:"Pav\xE9"},{id:"fantome",nom:"Fant\xF4me"},{id:"nuage",nom:"Nuage"},{id:"etoile",nom:"\xC9toile"},{id:"bonbon",nom:"Bonbon"}],oe=[{id:"ronds",nom:"Ronds"},{id:"points",nom:"Points"},{id:"tarte",nom:"Tarte"},{id:"manga",nom:"Manga"},{id:"chat",nom:"Chat"},{id:"cyclope",nom:"Cyclope"},{id:"paupieres",nom:"Paupi\xE8res"},{id:"etoiles",nom:"\xC9toiles"}],ie=[{id:"sourire",nom:"Sourire"},{id:"rire",nom:"Rire"},{id:"lapin",nom:"Lapin"},{id:"oh",nom:"Oh !"},{id:"chat",nom:"Chat"},{id:"langue",nom:"Langue"},{id:"crocs",nom:"Crocs"},{id:"moue",nom:"Moue"}],ne=[{id:"aucune",nom:"Aucune"},{id:"couronne",nom:"Couronne"},{id:"haut",nom:"Haut-de-forme"},{id:"casquette",nom:"Casquette"},{id:"bonnet",nom:"Bonnet"},{id:"beret",nom:"B\xE9ret"},{id:"cornes",nom:"Cornes"},{id:"helice",nom:"H\xE9lice"}],se=[{id:"aucun",nom:"Aucun"},{id:"lunettes",nom:"Lunettes"},{id:"soleil",nom:"Solaires"},{id:"monocle",nom:"Monocle"},{id:"moustache",nom:"Moustache"},{id:"noeud",nom:"N\u0153ud"},{id:"echarpe",nom:"\xC9charpe"},{id:"rousseur",nom:"Rousseur"}];function ce(e){let r=2166136261;for(let t=0;t<e.length;t++)r^=e.charCodeAt(t),r=Math.imul(r,16777619);return r>>>0}function le(e){let r=e|0;return()=>{r=r+1831565813|0;let t=Math.imul(r^r>>>15,1|r);return t=t+Math.imul(t^t>>>7,61|t)^t,((t^t>>>14)>>>0)/4294967296}}var g=(e,r)=>e[Math.floor(r()*e.length)];function U(e,r=le(ce(e))){let t=r;return{couleur:g(A,t).id,forme:g(H,t).id,yeux:g(oe,t).id,bouche:g(ie,t).id,coiffe:t()<.3?"aucune":g(ne.slice(1),t).id,accessoire:t()<.45?"aucun":g(se.slice(1),t).id}}var ue=A.flatMap(e=>H.map(r=>`${e.id}.${r.id}`));return N(ae);})();
+</script>
+<script>
+(() => {
+  "use strict";
+  // ---------- Données de la maquette ----------
+  const QUESTION = "Quelle est la capitale de l'Australie ?";
+  const CHOIX = ["Sydney", "Canberra", "Melbourne", "Perth"];
+  const BONNE = "Canberra";
+  const TUILES = { Sydney: [650, 400], Canberra: [950, 400], Melbourne: [650, 540], Perth: [950, 540] };
+  const PERCHOIR = [800, 702];
+  const DATA = [
+    { nom: "Tony", choix: "Canberra", ms: 4200, mise: "high", avant: 42, moi: true },
+    { nom: "Pierre", choix: "Sydney", ms: 2100, mise: "certain", avant: 47 },
+    { nom: "Léa", choix: "Canberra", ms: 6800, mise: "medium", avant: 31 },
+    { nom: "Sami", choix: "Sydney", ms: 3300, mise: "high", avant: 38 },
+    { nom: "Inès", choix: "Melbourne", ms: 5000, mise: "low", avant: 29 },
+    { nom: "Malo", choix: "Canberra", ms: 1600, mise: "certain", avant: 35 },
+    { nom: "Jade", choix: "Sydney", ms: 7900, mise: "unsure", avant: 33 },
+    { nom: "Noé", choix: null, ms: 0, mise: null, avant: 24 },
+  ];
+  const EMOJI = { low: "🎲", unsure: "😕", medium: "😐", high: "😎", certain: "🎯" };
+  // Barème du jeu (lib/duel/scoring.ts) : base 5, +5 si juste, bonus de mise, +1 au plus rapide.
+  const BONUS_JUSTE = { low: -2, unsure: -1, medium: 0, high: 1, certain: 2 };
+  const BONUS_FAUX = { low: 2, unsure: 1, medium: 0, high: -2, certain: -5 };
+  // Hauteurs de lib/multi/trappes.ts, en pixels du jeu.
+  const CHUTE_MISE = { low: 16, unsure: 12, medium: 20, high: 30, certain: 44 };
+  const SAUT_MISE = { low: 10, unsure: 13, medium: 19, high: 27, certain: 36 };
+  const PAS = 280, VOL = 480, APPEL = 380;
+
+  // ---------- Outils ----------
+  const U = (v) => (v / 16).toFixed(3) + "cqw";
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const doux = (p) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
+  const sortie = (p) => 1 - Math.pow(1 - p, 3);
+  const prog = (t, a, d) => clamp((t - a) / d);
+  const rebond = (d, dur, h) => (d < 0 || d > dur ? 0 : h * Math.sin((Math.PI * d) / dur));
+  const el = (tag, cls, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (parent) parent.appendChild(e); return e; };
+  const placer = (e, x, y, extra = "", base = "translate(-50%, -50%)") => {
+    e.style.left = U(x); e.style.top = U(y); e.style.transform = base + " " + extra;
+  };
+
+  // ---------- L'arc ----------
+  function arcDe(n) {
+    const ouverture = 70 + ((n - 2) * 110) / 6; // degrés
+    const th = (ouverture * Math.PI) / 180;
+    const demiLargeur = 680 - ((n - 2) * 120) / 6;
+    const R = demiLargeur / Math.sin(th / 2);
+    return { ouverture, th, R, cx: 800, cy: 178 + R };
+  }
+  const phiDe = (n, place) => { const a = arcDe(n); return -a.th / 2 + (a.th * (place + 0.5)) / n; };
+  const pointDe = (n, phi) => { const a = arcDe(n); return { x: a.cx + a.R * Math.sin(phi), y: a.cy - a.R * Math.cos(phi) }; };
+  function placesParRang(n, ordre) {
+    const places = [...Array(n).keys()];
+    if (ordre === "gauche") return places;
+    const milieu = (n - 1) / 2;
+    return places.sort((a, b) => Math.abs(a - milieu) - Math.abs(b - milieu) || a - b);
+  }
+  function cheminArc(n, decalage) {
+    const a = arcDe(n), R = a.R + decalage, phi = a.th / 2 + 0.05;
+    const x1 = a.cx - R * Math.sin(phi), y1 = a.cy - R * Math.cos(phi), x2 = a.cx + R * Math.sin(phi);
+    return `M${x1.toFixed(1)},${y1.toFixed(1)} A${R.toFixed(1)},${R.toFixed(1)} 0 0 1 ${x2.toFixed(1)},${y1.toFixed(1)}`;
+  }
+
+  // ---------- La frise ----------
+  function friseDe(n, v, ordre) {
+    const J = DATA.slice(0, n).map((d, i) => ({ ...d, i, fig: Moteur.figureTiree("joueur:" + d.nom) }));
+    const rep = J.filter((j) => j.choix).sort((a, b) => a.ms - b.ms);
+    rep.forEach((j, k) => { j.vote = 1300 + k * PAS; });
+    const finVotes = 1300 + Math.max(0, rep.length - 1) * PAS + VOL;
+    // Rangs et places
+    [...J].sort((a, b) => b.avant - a.avant).forEach((j, r) => (j.rangAvant = r));
+    J.forEach((j) => {
+      j.juste = j.choix === BONNE;
+    });
+    const premier = rep.find((j) => j.juste);
+    J.forEach((j) => {
+      j.points = !j.choix ? 0 : j.juste ? 10 + BONUS_JUSTE[j.mise] + (j === premier ? 1 : 0) : 5 + BONUS_FAUX[j.mise];
+      j.apres = j.avant + j.points;
+    });
+    [...J].sort((a, b) => b.apres - a.apres || b.avant - a.avant).forEach((j, r) => (j.rangApres = r));
+    const places = placesParRang(n, ordre);
+    J.forEach((j) => { j.placeAvant = places[j.rangAvant]; j.placeApres = places[j.rangApres]; });
+    let t = finVotes;
+    let appel = null;
+    if (v === "C") {
+      appel = t + 300;
+      J.forEach((j) => (j.appel = appel + j.placeAvant * APPEL));
+      t = appel + n * APPEL + 200;
+    }
+    // Les trappes, de la plus légère à la plus lourde, puis le face-à-face (lib/multi/trappes.ts)
+    const charge = Object.fromEntries(CHOIX.map((c) => [c, J.filter((j) => j.choix === c).length]));
+    const fausses = CHOIX.filter((c) => c !== BONNE);
+    const adversaire = [...fausses].sort((a, b) => charge[b] - charge[a])[0];
+    const autres = fausses.filter((c) => c !== adversaire).sort((a, b) => charge[a] - charge[b]);
+    const chute = {};
+    const trappes = t + 500;
+    t = trappes;
+    for (const c of autres) { chute[c] = t; t += charge[c] ? 1500 : 700; }
+    const face = { de: t, a: t + 2400, tuiles: [adversaire, BONNE] };
+    t = face.a;
+    chute[adversaire] = t;
+    const verdict = t + (charge[adversaire] ? 1200 : 600);
+    // Rang parmi les justes, pour les rebonds et les retours
+    J.filter((j) => j.juste).sort((a, b) => a.vote - b.vote).forEach((j, k) => {
+      j.k = k;
+      j.retour = verdict + 800 + k * 180;
+      j.popT = v === "B" ? j.retour + 600 : verdict + 400 + k * 90;
+    });
+    J.filter((j) => !j.juste).forEach((j) => (j.popT = verdict + 400));
+    // Place de chaque votant sur sa tuile
+    CHOIX.forEach((c) => rep.filter((j) => j.choix === c).forEach((j, k) => (j.case = k)));
+    // Vedettes
+    const ved = [];
+    if (premier) ved.push({ j: premier, titre: "Éclair ⚡" });
+    const mur = J.find((j) => j.choix && !j.juste && j.mise === "certain");
+    if (mur) ved.push({ j: mur, titre: "Dans le mur" });
+    const muet = J.find((j) => !j.choix);
+    if (muet) ved.push({ j: muet, titre: "Pas un mot" });
+    ved.forEach((x, k) => (x.t = verdict + 700 + k * 900));
+    const course = verdict + 1600 + ved.length * 900;
+    const reseat = { de: course + 1100, a: course + 2300 };
+    const fin = reseat.a + 1400;
+    const phases = [["Question", 0], ["Réponses", 1300]];
+    if (appel) phases.push(["Appel", appel]);
+    phases.push(["Trappes", trappes], ["Face-à-face", face.de], ["Verdict", verdict], ["Vedettes", verdict + 700], ["Classement", course]);
+    return { n, v, J, rep, finVotes, appel, charge, chute, face, verdict, ved, course, reseat, fin, phases };
+  }
+
+  // ---------- Construction d'une scène ----------
+  const ETAT = { n: 8, ordre: "gauche", vitesse: 1 };
+  const scenes = {};
+
+  function construire(sc) {
+    const v = sc.v, n = ETAT.n;
+    const F = friseDe(n, v, ETAT.ordre);
+    sc.F = F;
+    const s = sc.racine;
+    s.innerHTML = "";
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 1600 900");
+    svg.setAttribute("class", "calque");
+    svg.setAttribute("aria-hidden", "true");
+    s.appendChild(svg);
+    // Les gradins, au pointillé
+    for (const [dec, op] of [[78, 0.22], [-70, 0.12]]) {
+      const p = document.createElementNS(NS, "path");
+      p.setAttribute("d", cheminArc(n, dec));
+      p.setAttribute("fill", "none");
+      p.setAttribute("stroke", "#ffeaf6");
+      p.setAttribute("stroke-opacity", String(op));
+      p.setAttribute("stroke-width", "7");
+      p.setAttribute("stroke-linecap", "round");
+      p.setAttribute("stroke-dasharray", "0 17");
+      svg.appendChild(p);
+    }
+    const faisceau = document.createElementNS(NS, "polygon");
+    faisceau.setAttribute("fill", "#ffc63d");
+    faisceau.setAttribute("opacity", "0");
+    svg.appendChild(faisceau);
+    const fils = document.createElementNS(NS, "g");
+    svg.appendChild(fils);
+    sc.faisceau = faisceau;
+
+    const perchoir = el("div", "perchoir", s);
+    perchoir.innerHTML = `<small>Question 7 sur 10</small><b>${QUESTION}</b>`;
+    placer(perchoir, PERCHOIR[0], PERCHOIR[1]);
+    sc.perchoir = perchoir;
+
+    sc.tuiles = {};
+    CHOIX.forEach((c) => {
+      const e = el("div", "tuile", s);
+      e.innerHTML = `<span>${c}</span>` + (v === "C" ? `<span class="compte"></span>` : "");
+      sc.tuiles[c] = { e, compte: e.querySelector(".compte") };
+    });
+
+    sc.items = F.J.map((j) => {
+      const it = { j };
+      it.chaise = el("div", "chaise", s);
+      if (v === "A" && j.choix) {
+        it.fil = document.createElementNS(NS, "path");
+        it.fil.setAttribute("fill", "none");
+        it.fil.setAttribute("stroke-linecap", "round");
+        it.fil.setAttribute("stroke-dasharray", "0 11");
+        fils.appendChild(it.fil);
+        it.jeton = el("div", "jeton", s);
+        it.jeton.style.borderColor = "#" + j.fig.couleur;
+        it.jeton.innerHTML = Moteur.svgDeFigure(j.fig, { id: `j${v}${j.i}`, cadrage: "visage" });
+      }
+      it.acteur = el("div", "acteur", s);
+      it.acteur.innerHTML = (j.moi ? `<div class="halo"></div>` : "") + Moteur.svgDeFigure(j.fig, { id: `f${v}${j.i}`, cadrage: "serre", vivant: true, label: j.nom }) +
+        (j.mise ? `<span class="mise">${EMOJI[j.mise]}</span>` : "") + `<span class="zz">zZ</span>`;
+      it.mise = it.acteur.querySelector(".mise");
+      it.zz = it.acteur.querySelector(".zz");
+      if (v === "C") {
+        it.pancarte = el("div", "pancarte", s);
+        it.pancarte.innerHTML = `<div class="carton">?</div><div class="baton"></div>`;
+        it.carton = it.pancarte.querySelector(".carton");
+      }
+      it.plaque = el("div", "plaque" + (j.moi ? " moi" : ""), s);
+      it.plaque.innerHTML = `<span class="rang"></span><span>${j.nom}${j.moi ? " (toi)" : ""}</span><span class="score"></span>`;
+      it.rang = it.plaque.querySelector(".rang");
+      it.score = it.plaque.querySelector(".score");
+      it.pop = el("div", "pop", s);
+      it.pop.textContent = j.points > 0 ? "+" + j.points : "±0";
+      it.pop.style.color = j.points > 0 ? (j.juste ? "#2ecc7e" : "#ffeaf6") : "#b795d8";
+      return it;
+    });
+    sc.stickers = F.ved.map((x, k) => {
+      const e = el("div", "sticker", s);
+      e.textContent = x.titre;
+      return { e, x, penche: k % 2 ? -7 : 8 };
+    });
+
+    // Phases sous la scène
+    const ph = document.querySelector(`[data-phases="${v}"]`);
+    ph.innerHTML = "";
+    sc.chips = F.phases.map(([nom, a]) => { const e = el("span", "", ph); e.textContent = nom; return { e, a }; });
+    sc.curseur.max = String(F.fin);
+    sc.t = Math.min(sc.t || 0, F.fin);
+  }
+
+  // ---------- Une image ----------
+  function siege(F, j, t) {
+    const p = doux(prog(t, F.reseat.de, F.reseat.a - F.reseat.de));
+    const phi = lerp(phiDe(F.n, j.placeAvant), phiDe(F.n, j.placeApres), p);
+    return pointDe(F.n, phi);
+  }
+  function etatTuile(F, c, t) {
+    const fc = F.chute[c];
+    let dx = 0, dy = 0, rot = 0, op = 1, tremble = false;
+    if (fc !== undefined) {
+      if (t >= fc - 320 && t < fc) { dx = Math.sin(t * 0.11) * 4; tremble = true; }
+      if (t >= fc) {
+        const p = prog(t, fc, 620);
+        dy = 320 * p * p; rot = (c === "Sydney" || c === "Melbourne" ? -1 : 1) * 13 * p; op = 1 - p; tremble = true;
+      }
+    }
+    return { dx, dy, rot, op, tremble };
+  }
+  const posTuile = (c) => ({ x: TUILES[c][0], y: TUILES[c][1] });
+  const ecl = (F, t) => (t >= F.face.de && t < F.face.a ? F.face.tuiles[Math.floor((t - F.face.de) / 450) % 2] : null);
+
+  function image(sc, t) {
+    const F = sc.F, v = sc.v;
+    const eclairee = ecl(F, t);
+    // Tuiles
+    CHOIX.forEach((c, i) => {
+      const { e, compte } = sc.tuiles[c];
+      const pa = sortie(prog(t, 500 + i * 80, 380));
+      const st = etatTuile(F, c, t);
+      const { x, y } = posTuile(c);
+      placer(e, x + st.dx, y + st.dy, `scale(${(0.8 + 0.2 * pa) * (c === BONNE && t >= F.verdict ? 1 + rebond(t - F.verdict, 380, 0.08) : 1)}) rotate(${st.rot}deg)`);
+      e.style.opacity = String(pa * st.op);
+      e.classList.toggle("tremble", st.tremble);
+      e.classList.toggle("eclairee", eclairee === c);
+      e.classList.toggle("juste", c === BONNE && t >= F.verdict);
+      if (compte) compte.textContent = F.appel !== null && t >= F.appel + F.n * APPEL ? "×" + F.charge[c] : "";
+    });
+    // Le perchoir monte au départ
+    const pp = sortie(prog(t, 0, 450));
+    placer(sc.perchoir, PERCHOIR[0], PERCHOIR[1] + 30 * (1 - pp));
+    sc.perchoir.style.opacity = String(pp);
+
+    let faisceau = null;
+    for (const it of sc.items) {
+      const j = it.j;
+      const s = siege(F, j, t);
+      const assis = { x: s.x, y: s.y - 46 };
+      let ax = assis.x, ay = assis.y, rot = 0, sc1 = 1, op = 1, filtre = "";
+      const fc = j.choix ? F.chute[j.choix] : undefined;
+      const tombe = fc !== undefined && t >= fc;
+      const grise = (p) => `grayscale(${0.85 * p}) brightness(${1 - 0.25 * p})`;
+      if (!j.choix && t >= F.finVotes) filtre = "grayscale(.6) brightness(.8)";
+      it.zz.style.opacity = !j.choix && t >= F.finVotes ? String(0.5 + 0.5 * Math.sin(t / 300)) : "0";
+
+      if (v === "B" && j.choix) {
+        const { x: tx0, y: ty0 } = posTuile(j.choix);
+        const pied = { x: tx0 - 80 + j.case * 80, y: ty0 - 40 - 31 };
+        const stT = etatTuile(F, j.choix, t);
+        const surTuile = { x: pied.x + stT.dx, y: pied.y + stT.dy };
+        if (t < j.vote) {
+          // assis
+        } else if (t < j.vote + 560) {
+          const p = prog(t, j.vote, 560);
+          const h = 90 + CHUTE_MISE[j.mise] * 3;
+          ax = lerp(assis.x, pied.x, p); ay = lerp(assis.y, pied.y, p) - h * 4 * p * (1 - p);
+          sc1 = lerp(1, 0.62, p);
+        } else if (!j.juste) {
+          if (!tombe) { ax = surTuile.x; ay = surTuile.y; sc1 = 0.62; }
+          else if (t < fc + 900) {
+            const p = prog(t, fc, 620);
+            ax = surTuile.x; ay = surTuile.y; sc1 = 0.62 * (1 - 0.45 * p); op = 1 - p; rot = stT.rot;
+          } else {
+            const p = prog(t, fc + 900, 300);
+            op = p; ay = assis.y + 10; rot = -7; filtre = grise(1);
+          }
+        } else {
+          sc1 = 0.62; ax = pied.x; ay = pied.y;
+          if (t >= F.verdict && t < j.retour) ay -= rebond(t - F.verdict - 150, 450, SAUT_MISE[j.mise] * 2);
+          if (t >= j.retour) {
+            const p = prog(t, j.retour, 600);
+            ax = lerp(pied.x, assis.x, p); ay = lerp(pied.y, assis.y, p) - 150 * 4 * p * (1 - p);
+            sc1 = lerp(0.62, 1, p);
+          }
+        }
+        it.chaise.style.opacity = t >= j.vote && (j.juste ? t < j.retour + 600 : !tombe || t < fc + 900) ? "1" : "0";
+      } else {
+        it.chaise.style.opacity = "0";
+        if (tombe) { const p = prog(t, fc, 500); ay += 10 * p; rot = -7 * p; filtre = grise(p); }
+        if (j.juste && t >= F.verdict) {
+          const d = t - F.verdict - 150 - j.k * 90;
+          ay -= rebond(d, 420, SAUT_MISE[j.mise] * 2.2) + rebond(d - 420, 300, SAUT_MISE[j.mise] * 0.8);
+        }
+      }
+      placer(it.chaise, s.x, s.y + 4);
+      placer(it.acteur, ax, ay, `scale(${sc1}) rotate(${rot}deg)`);
+      it.acteur.style.opacity = String(op);
+      it.acteur.style.filter = filtre;
+      if (it.mise) it.mise.style.opacity = (v === "C" ? t >= j.appel + APPEL / 2 : t >= (j.vote || 0) + VOL) ? "1" : "0";
+
+      // A : le bulletin et son fil
+      if (it.jeton) {
+        const { x: tx0, y: ty0 } = posTuile(j.choix);
+        const stT = etatTuile(F, j.choix, t);
+        const cible = { x: tx0 + 30 + j.case * 40 + stT.dx, y: ty0 + stT.dy };
+        const p = doux(prog(t, j.vote, VOL));
+        const ctrl = { x: (assis.x + cible.x) / 2, y: Math.min(assis.y, cible.y) - 150 };
+        const bx = (1 - p) * (1 - p) * assis.x + 2 * (1 - p) * p * ctrl.x + p * p * cible.x;
+        const by = (1 - p) * (1 - p) * assis.y + 2 * (1 - p) * p * ctrl.y + p * p * cible.y;
+        const fade = 1 - prog(t, F.course + 200, 600);
+        placer(it.jeton, bx, by, `scale(${1 + 0.3 * Math.sin(Math.PI * p)}) rotate(${stT.rot}deg)`);
+        it.jeton.style.opacity = String(t < j.vote ? 0 : stT.op * fade);
+        const pose = prog(t, j.vote + VOL, 300);
+        const depart = { x: s.x, y: s.y - 8 + (tombe ? 10 : 0) };
+        const cf = { x: (depart.x + cible.x) / 2, y: Math.min(depart.y, cible.y) - 70 };
+        it.fil.setAttribute("d", `M${depart.x.toFixed(1)},${depart.y.toFixed(1)} Q${cf.x.toFixed(1)},${cf.y.toFixed(1)} ${cible.x.toFixed(1)},${cible.y.toFixed(1)}`);
+        const casse = tombe ? 1 - prog(t, fc, 260) : 1;
+        let opFil = 0.5 * pose * casse * fade, coul = "#" + j.fig.couleur, large = 5;
+        if (eclairee === j.choix) opFil = 0.95 * fade;
+        if (j.juste && t >= F.verdict) { coul = "#ffc63d"; large = 7; opFil = 0.95 * fade; }
+        it.fil.setAttribute("stroke", coul);
+        it.fil.setAttribute("stroke-width", String(large));
+        it.fil.setAttribute("stroke-opacity", opFil.toFixed(3));
+      }
+
+      // C : la pancarte
+      if (it.pancarte) {
+        const p0 = j.choix ? prog(t, j.vote, 300) : prog(t, j.appel, 300);
+        const f = prog(t, j.appel, 300);
+        const montre = f >= 0.5;
+        let prot = 0, pdy = (1 - sortie(p0)) * 40, pop = p0;
+        if (tombe) {
+          const p = prog(t, fc + 150, 520);
+          prot = 40 * p; pdy += 140 * p * p; pop *= 1 - p;
+        }
+        if (j.juste && t >= F.verdict) prot = 10 * Math.sin((t - F.verdict) / 110) * (1 - prog(t, F.verdict, 2600));
+        // Tenue du côté extérieur de l'arc, et assez bas pour ne pas couvrir la plaque du voisin du dessus.
+        const dehors = s.x < 800 ? -1 : 1;
+        const base = { x: ax + dehors * 34, y: ay - 70 + pdy };
+        placer(it.pancarte, base.x, base.y, `rotate(${prot}deg) scaleX(${Math.abs(Math.cos(Math.PI * f)) || 0.02})`);
+        it.pancarte.style.opacity = String(pop * (1 - prog(t, F.course + 200, 600)));
+        it.carton.textContent = montre ? (j.choix || "…") : "?";
+        it.pancarte.classList.toggle("montre", montre && !!j.choix);
+        it.pancarte.classList.toggle("eclairee", montre && eclairee === j.choix);
+        it.pancarte.classList.toggle("perdue", !!tombe && t >= fc + 150);
+        it.pancarte.classList.toggle("gagne", j.juste && t >= F.verdict);
+        if (t >= j.appel - 120 && t < j.appel + APPEL) faisceau = s;
+      }
+
+      // La plaque, le rang, le score
+      placer(it.plaque, s.x, s.y + 16, "", "translate(-50%, 0)");
+      const pc = doux(prog(t, F.course, 1000));
+      it.score.textContent = String(Math.round(lerp(j.avant, j.apres, pc)));
+      it.rang.textContent = String((t >= F.reseat.de ? j.rangApres : j.rangAvant) + 1);
+      // Les points
+      const pp2 = prog(t, j.popT, 1300);
+      placer(it.pop, assis.x, assis.y - 70 - 40 * sortie(pp2), `scale(${t >= j.popT ? 1 + rebond(t - j.popT, 260, 0.35) : 1})`);
+      it.pop.style.opacity = String(t < j.popT ? 0 : 1 - prog(t, F.course + 600, 400));
+    }
+    // Le faisceau de l'appel
+    if (faisceau) {
+      const [px, py] = [PERCHOIR[0], PERCHOIR[1] - 60];
+      const pts = [[px - 18, py], [px + 18, py], [faisceau.x + 70, faisceau.y - 120], [faisceau.x - 70, faisceau.y - 120]];
+      sc.faisceau.setAttribute("points", pts.map((q) => q.join(",")).join(" "));
+      sc.faisceau.setAttribute("opacity", "0.2");
+    } else sc.faisceau.setAttribute("opacity", "0");
+    // Les vedettes
+    for (const st of sc.stickers) {
+      const s = siege(F, st.x.j, t);
+      const p = prog(t, st.x.t, 260);
+      placer(st.e, s.x + 62, s.y - 128, `rotate(${st.penche}deg) scale(${t < st.x.t ? 0 : lerp(1.7, 1, sortie(p))})`);
+      st.e.style.opacity = String(t < st.x.t ? 0 : p * (1 - prog(t, F.course + 900, 400)));
+    }
+    // Les phases
+    let ici = 0;
+    sc.chips.forEach((c, k) => { if (t >= c.a) ici = k; });
+    sc.chips.forEach((c, k) => { c.e.className = k === ici ? "ici" : k < ici ? "passe" : ""; });
+    sc.curseur.value = String(Math.round(t));
+  }
+
+  // ---------- Lecture ----------
+  const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".scene").forEach((racine) => {
+    const v = racine.dataset.v;
+    const sc = { v, racine, t: 0, joue: !reduit, attente: 0, visible: false, curseur: document.getElementById("temps-" + v) };
+    scenes[v] = sc;
+    construire(sc);
+    if (reduit) sc.t = sc.F.verdict + 900;
+    image(sc, sc.t);
+    new IntersectionObserver((es) => es.forEach((e) => (sc.visible = e.isIntersecting)), { threshold: 0.25 }).observe(racine);
+    sc.curseur.addEventListener("input", () => { sc.t = Number(sc.curseur.value); sc.joue = false; majPause(sc); image(sc, sc.t); });
+  });
+  function majPause(sc) { const b = document.querySelector(`[data-pause="${sc.v}"]`); b.textContent = sc.joue ? "Pause" : "Lecture"; }
+  document.querySelectorAll("[data-rejouer]").forEach((b) => b.addEventListener("click", () => { const sc = scenes[b.dataset.rejouer]; sc.t = 0; sc.attente = 0; sc.joue = true; majPause(sc); }));
+  document.querySelectorAll("[data-pause]").forEach((b) => b.addEventListener("click", () => { const sc = scenes[b.dataset.pause]; if (!sc.joue && sc.t >= sc.F.fin) sc.t = 0; sc.joue = !sc.joue; majPause(sc); }));
+  Object.values(scenes).forEach(majPause);
+
+  let avant = performance.now();
+  function boucle(now) {
+    const dt = Math.min(64, now - avant) * ETAT.vitesse;
+    avant = now;
+    for (const sc of Object.values(scenes)) {
+      if (!sc.joue || !sc.visible) continue;
+      if (sc.t >= sc.F.fin) {
+        sc.attente += dt;
+        if (sc.attente > 2600) { sc.t = 0; sc.attente = 0; }
+      } else sc.t = Math.min(sc.F.fin, sc.t + dt);
+      image(sc, sc.t);
+    }
+    requestAnimationFrame(boucle);
+  }
+  requestAnimationFrame(boucle);
+
+  // ---------- Réglages ----------
+  const segN = document.getElementById("choix-n");
+  for (let n = 2; n <= 8; n++) {
+    const b = el("button", "", segN);
+    b.type = "button"; b.id = "n-" + n; b.textContent = String(n); b.dataset.n = String(n);
+    b.setAttribute("aria-label", n + " joueurs");
+  }
+  function tout() {
+    segN.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.n) === ETAT.n)));
+    document.querySelectorAll("#choix-o button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.o === ETAT.ordre)));
+    document.querySelectorAll("#choix-v button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.v) === ETAT.vitesse)));
+    document.querySelectorAll(".mini").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.n) === ETAT.n)));
+  }
+  function changer() {
+    for (const sc of Object.values(scenes)) { sc.t = 0; sc.attente = 0; sc.joue = !reduit; construire(sc); if (reduit) sc.t = sc.F.verdict + 900; image(sc, sc.t); majPause(sc); }
+    tout();
+  }
+  segN.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { ETAT.n = Number(b.dataset.n); changer(); } });
+  document.getElementById("choix-o").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { ETAT.ordre = b.dataset.o; changer(); } });
+  document.getElementById("choix-v").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { ETAT.vitesse = Number(b.dataset.v); tout(); } });
+
+  // ---------- Les petites tables ----------
+  const minis = document.getElementById("minis");
+  for (let n = 2; n <= 8; n++) {
+    const a = arcDe(n);
+    const b = el("button", "mini", minis);
+    b.type = "button"; b.dataset.n = String(n); b.id = "mini-" + n;
+    let points = "";
+    for (let i = 0; i < n; i++) {
+      const p = pointDe(n, phiDe(n, i));
+      points += `<circle cx="${p.x.toFixed(0)}" cy="${(p.y - 20).toFixed(0)}" r="58" fill="#ffc63d"/>`;
+    }
+    const tuiles = CHOIX.map((c) => `<rect x="${TUILES[c][0] - 135}" y="${TUILES[c][1] - 40}" width="270" height="80" rx="24" fill="#3d2560"/>`).join("");
+    b.innerHTML = `<svg viewBox="0 0 1600 900" aria-hidden="true"><rect width="1600" height="900" rx="60" fill="#1a0e2e"/>` +
+      `<path d="${cheminArc(n, 70)}" fill="none" stroke="#ffeaf6" stroke-opacity=".35" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 40"/>` +
+      tuiles + `<rect x="500" y="650" width="600" height="104" rx="30" fill="#291645" stroke="#b795d8" stroke-opacity=".4" stroke-width="8"/>` + points +
+      `</svg><b>${n} joueurs</b><small>${Math.round(a.ouverture)}°</small>`;
+    b.setAttribute("aria-label", `${n} joueurs, arc ouvert à ${Math.round(a.ouverture)} degrés`);
+    b.addEventListener("click", () => { ETAT.n = n; changer(); document.getElementById("prop-A").scrollIntoView({ behavior: reduit ? "auto" : "smooth" }); });
+  }
+  tout();
+})();
+</script>

@@ -1,0 +1,802 @@
+<title>Le Déroulé d'une partie</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Modak&display=swap">
+<style>
+/* La courbe des scores cumulés (proposition B du « Film de la manche »), avec
+   trois façons de souligner les retournements : la loupe, le zoom, le
+   ralenti en boucle. Deux moments : question par question (au reveal), et
+   la manche entière à la fin. */
+:root {
+  color-scheme: dark;
+  --fond: #1a0e2e;
+  --fond-2: #140a24;
+  --carte: #291645;
+  --encre: #ffeaf6;
+  --sourd: #b795d8;
+  --trait: #3d2560;
+  --or: #ffc63d;
+  --vert: #2ecc7e;
+  --rouge: #ff5a63;
+  --magie: #a46bff;
+  --nuit: #2b0f52;
+  --affiche: "Modak", "Baloo 2", system-ui, sans-serif;
+  --texte: "Geist", ui-sans-serif, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--fond); color: var(--encre); font-family: var(--texte); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; }
+.page { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+header { padding-top: 40px; display: grid; gap: 12px; }
+.sur-titre { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--sourd); font-weight: 600; }
+h1 { font-family: var(--affiche); font-weight: 400; font-size: clamp(44px, 8vw, 84px); line-height: .92; margin: 0;
+  -webkit-text-stroke: 3px var(--nuit); paint-order: stroke fill; color: var(--or); text-wrap: balance; }
+h2 { font-family: var(--affiche); font-weight: 400; font-size: clamp(30px, 4.6vw, 44px); line-height: 1; margin: 0; text-wrap: balance; }
+h3 { font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--sourd); margin: 0 0 6px; font-weight: 600; }
+p { margin: 0; }
+.chapeau { max-width: 70ch; font-size: 17px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--fond); }
+.reglages { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--fond) 92%, transparent);
+  backdrop-filter: blur(6px); border-bottom: 1px solid var(--trait);
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 10px max(16px, env(safe-area-inset-left, 0px)); }
+.reglages .ligne { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.groupe { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.groupe > span { font-size: 12px; color: var(--sourd); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.seg { display: inline-flex; border: 2px solid var(--trait); border-radius: 999px; overflow: hidden; background: var(--fond-2); }
+.seg button { font: inherit; font-weight: 800; font-size: 14px; color: var(--sourd); background: none; border: 0; padding: 5px 11px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.seg button[aria-pressed="true"] { background: var(--or); color: var(--nuit); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--magie); outline-offset: 2px; }
+.bouton { font: inherit; font-weight: 800; font-size: 14px; background: var(--carte); color: var(--encre); border: 2px solid var(--trait); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.bouton:disabled { opacity: .4; cursor: default; }
+.prop { display: grid; gap: 14px; }
+.prop-tete { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.lettre { font-family: var(--affiche); font-size: 36px; line-height: 1; color: var(--nuit); background: var(--or); border-radius: 12px; width: 48px; height: 48px; display: grid; place-items: center; flex: none; }
+.prop-tete div { min-width: 0; flex: 1; display: grid; gap: 4px; }
+.prop-tete p { color: var(--sourd); max-width: 78ch; }
+.cadre { overflow-x: auto; border-radius: 22px; }
+.scene { container-type: inline-size; position: relative; width: 100%; min-width: 640px; aspect-ratio: 2 / 1; overflow: hidden; border-radius: 22px; border: 3px solid var(--trait);
+  background: radial-gradient(ellipse 70% 55% at 50% 100%, color-mix(in srgb, var(--magie) 18%, transparent), transparent 70%), #1d1033; }
+.scene > * { position: absolute; left: 0; top: 0; }
+.monde { width: 100%; height: 100%; }
+.monde > * { position: absolute; left: 0; top: 0; }
+.calque { width: 100%; height: 100%; overflow: visible; }
+.dessus { width: 100%; height: 100%; overflow: visible; z-index: 80; pointer-events: none; }
+.commandes { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.temps { flex: 1; min-width: 160px; accent-color: var(--or); }
+.avis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .avis { grid-template-columns: 1fr; } }
+.avis div { background: var(--carte); border-radius: 14px; padding: 12px 14px; }
+.avis ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
+.note { background: var(--fond-2); border: 2px dashed var(--trait); border-radius: 18px; padding: 16px 20px; display: grid; gap: 10px; }
+.note p { max-width: 78ch; }
+.reco { background: var(--carte); border: 2px solid var(--or); border-radius: 18px; padding: 16px 20px; display: grid; gap: 8px; }
+.reco p { max-width: 78ch; }
+.catalogue { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.catalogue div { background: var(--carte); border-radius: 12px; padding: 10px 12px; font-size: 14px; display: grid; gap: 2px; }
+.catalogue b { font-family: var(--affiche); font-weight: 400; font-size: 20px; line-height: 1.1; }
+.trouves { display: flex; flex-wrap: wrap; gap: 8px; }
+.trouves span { background: var(--carte); border-radius: 999px; padding: 3px 12px; font-size: 14px; font-weight: 700; }
+
+.acteur { width: 6.25cqw; height: 6.25cqw; z-index: 30; }
+.acteur svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.acteur .halo { position: absolute; inset: -40%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--or) 45%, transparent), transparent 62%); z-index: -1; }
+.nom { transform-origin: 0 50%; white-space: nowrap; font-weight: 800; font-size: 1.2cqw; z-index: 31; padding: .1cqw .7cqw; border-radius: 999px; color: var(--nuit); font-variant-numeric: tabular-nums; }
+.nom.moi { box-shadow: 0 0 0 .2cqw var(--or); }
+/* Qui mène à l'instant : son étiquette porte une couronne d'or, qui change de main avec la tête. */
+.nom.premier { box-shadow: 0 0 0 .3cqw var(--or), 0 0 1.4cqw color-mix(in srgb, var(--or) 60%, transparent); }
+.nom.premier::before { content: "👑"; margin-right: .3cqw; }
+.question-n { font-weight: 800; font-size: 1.2cqw; color: var(--sourd); transform: translate(-50%, -50%); font-variant-numeric: tabular-nums; }
+.question-n.vue { color: var(--encre); }
+.question-n.forte { color: var(--or); }
+.sticker { white-space: nowrap; color: var(--nuit); border-radius: .8cqw; padding: .3cqw .9cqw; text-align: center;
+  font-family: var(--affiche); font-size: 2.4cqw; line-height: 1.05; box-shadow: 0 0 0 .25cqw #fff, 0 .5cqw .8cqw rgba(0,0,0,.4); z-index: 90; opacity: 0; }
+.sticker small { display: block; font-family: var(--texte); font-size: 1.15cqw; font-weight: 800; opacity: .85; }
+.replay { z-index: 85; font-weight: 900; font-size: 1.2cqw; letter-spacing: .12em; color: #fff; display: flex; gap: .5cqw; align-items: center; opacity: 0; }
+.replay i { width: 1cqw; height: 1cqw; border-radius: 50%; background: var(--rouge); display: inline-block; }
+/* Celle ou celui qui passe devant : son aura, son rang, son médaillon. */
+.aura { width: 12cqw; height: 12cqw; border-radius: 50%; z-index: 29; opacity: 0; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--or) 55%, transparent) 0 30%, color-mix(in srgb, var(--or) 18%, transparent) 50%, transparent 68%); }
+/* Retirés le 19/11 : la couronne dit déjà qui mène, et l'œil doit rester sur les lignes. */
+.rang { display: none !important; z-index: 45; width: 3cqw; height: 3cqw; border-radius: 50%; display: grid; place-items: center; font-family: var(--affiche); font-size: 2cqw; line-height: 1;
+  color: var(--nuit); background: var(--or); border: .25cqw solid var(--nuit); box-shadow: 0 0 0 .2cqw #fff; opacity: 0; }
+.rang.second { background: #b9b4c7; width: 2.3cqw; height: 2.3cqw; font-size: 1.5cqw; }
+.portrait { z-index: 95; width: 9cqw; height: 9cqw; border-radius: 50%; border: .5cqw solid var(--nuit); box-shadow: 0 0 0 .35cqw var(--or), 0 .6cqw 1.4cqw rgba(0,0,0,.5);
+  display: grid; place-items: center; opacity: 0; }
+.portrait svg { width: 78%; height: 78%; overflow: visible; }
+.portrait b { position: absolute; bottom: -1.6cqw; left: 50%; transform: translateX(-50%) rotate(-3deg); white-space: nowrap; font-family: var(--affiche); font-weight: 400; font-size: 1.9cqw;
+  color: var(--nuit); background: var(--or); padding: .1cqw .8cqw; border-radius: .6cqw; box-shadow: 0 0 0 .2cqw #fff; }
+.avis { display: none; }
+.carte-reveal { width: 100%; height: 100%; z-index: 120; display: grid; place-content: center; justify-items: center; gap: 1.4cqw; text-align: center; opacity: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 45%, #33195a, #1a0e2e 75%); pointer-events: none; }
+.carte-reveal .grand { font-family: var(--affiche); font-size: 7cqw; line-height: .9; color: var(--or); -webkit-text-stroke: .35cqw var(--nuit); paint-order: stroke fill; }
+.carte-reveal .quoi { font-size: 1.6cqw; color: var(--sourd); font-weight: 700; }
+.carte-reveal .verdict { font-size: 1.9cqw; font-weight: 800; padding: .5cqw 1.4cqw; border-radius: 999px; background: var(--carte); border: .2cqw solid var(--trait); }
+.carte-reveal .verdict.fort { color: var(--nuit); border-color: #fff; box-shadow: 0 0 0 .2cqw #fff; }
+.puces { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.puce { font: inherit; font-size: 13px; font-weight: 800; border-radius: 10px; padding: 6px 9px; cursor: pointer; border: 2px solid var(--trait); background: var(--fond-2); color: var(--sourd); font-variant-numeric: tabular-nums; min-width: 44px; display: grid; gap: 1px; text-align: center; }
+.puce small { font-size: 10px; font-weight: 700; letter-spacing: .02em; }
+.puce.installation { background: repeating-linear-gradient(135deg, #24133d 0 6px, #1c0f30 6px 12px); }
+.puce.fort { background: var(--or); color: var(--nuit); border-color: #fff; }
+.puce.fort.cache { background: #5a4520; color: #e8d3a0; border-color: #7a6030; }
+.puce.fin { background: var(--magie); color: #fff; border-color: #fff; }
+.puce[aria-current="true"] { outline: 3px solid #fff; outline-offset: 2px; }
+.legende-puces { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--sourd); }
+.legende-puces i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 5px; border: 2px solid var(--trait); }
+.entete { z-index: 85; font-weight: 800; font-size: 1.3cqw; color: var(--sourd); white-space: nowrap; }
+</style>
+
+<div class="page">
+  <header>
+    <div class="sur-titre">Tricky Quiz · le projecteur du Multijoueur · proposition du 19 novembre 2026</div>
+    <h1>Le Déroulé d'une partie</h1>
+    <p class="chapeau">Une partie entière, comme on la verrait au projecteur. Chaque question a son reveal habituel. La courbe ne s'y invite que sur un temps fort, et jamais pendant les premières questions : c'est le temps que les points et la tête s'installent. À la fin de la manche, toujours, la courbe entière revient, avec ses temps forts.</p>
+  </header>
+
+  <div class="reglages" role="region" aria-label="Réglages">
+    <div class="ligne">
+      <div class="groupe"><span id="lbl-l">Questions</span><div class="seg" id="choix-l" role="group" aria-labelledby="lbl-l"></div></div>
+      <div class="groupe"><span id="lbl-n">Joueurs</span><div class="seg" id="choix-n" role="group" aria-labelledby="lbl-n"></div></div>
+      <div class="groupe"><button class="bouton" type="button" id="autre">🎲 Une autre partie</button></div>
+    </div>
+  </div>
+
+  <section class="prop" aria-labelledby="t-partie">
+    <div id="props"></div>
+    <div class="puces" id="puces" aria-label="Les questions de la partie"></div>
+    <div class="legende-puces">
+      <span><i style="background:repeating-linear-gradient(135deg,#24133d 0 4px,#1c0f30 4px 8px)"></i>la partie s'installe : pas de courbe</span>
+      <span><i style="background:var(--fond-2)"></i>rien n'a basculé : pas de courbe</span>
+      <span><i style="background:var(--or);border-color:#fff"></i>temps fort : la courbe s'affiche, avec le zoom</span>
+      <span><i style="background:#5a4520;border-color:#7a6030"></i>temps fort à l'installation ou à la dernière question : gardé pour la fin</span>
+      <span><i style="background:var(--magie);border-color:#fff"></i>fin de manche : la courbe entière</span>
+    </div>
+  </section>
+
+  <section class="note" aria-labelledby="t-regles">
+    <h3 id="t-regles">Les règles du déroulé</h3>
+    <p><b>Pas de courbe pendant l'installation.</b> Les trois premières questions sur dix, soit 30 % de la partie : 1 question sur 5, 3 sur 10, 4 sur 15, 6 sur 20. Au début, les écarts sont minces et la tête change de main pour un rien : ce n'est pas encore un retournement.</p>
+    <p><b>Ensuite, la courbe ne vient qu'avec un temps fort</b> : quelqu'un prend la tête ou repasse en tête, ou une mise à fond ratée coûte deux places. Une question calme n'a que son reveal. La courbe arrive après le classement de la question, se resserre sur le croisement, puis s'en va.</p>
+    <p><b>Pas de courbe à la dernière question :</b> la fin de manche suit aussitôt et la montre déjà. Un temps fort qui tombe là y est nommé « Sur le fil ».</p>
+    <p><b>À la fin de la manche, toujours</b>, la courbe entière, avec ses temps forts, ceux de l'installation exceptés. Le coup décisif y est nommé, même s'il tombe tôt.</p>
+  </section>
+</div>
+
+<script src="moteur.js"></script>
+<script>
+(() => {
+  "use strict";
+  const NOMS = ["Tony", "Pierre", "Léa", "Sami", "Inès", "Malo", "Jade", "Noé"];
+  const COULEURS = ["ff5fa8", "1fb8de", "9be15d", "ff9a3d", "a46bff", "2ee6c8", "ff5a63", "e8dcff"];
+  const figureDe = (nom) => { const f = Moteur.figureTiree("joueur:" + nom); f.couleur = COULEURS[NOMS.indexOf(nom)]; return f; };
+  let Q = 10;
+  const ETAT = { n: 5, graine: 7, mode: "question", q: 1, longueur: 10 };
+  // Le temps que la partie s'installe : 30 % des questions (Tony, 19/11 : « pas durant les 3 premières » sur 10).
+  const installation = (q) => Math.floor(q * 0.3);
+  const L = 1600, H = 800;
+  const U = (v) => (v / 16).toFixed(3) + "cqw";
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const prog = (t, a, d) => clamp((t - a) / d);
+  const doux = (p) => (p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2);
+  const sortie = (p) => 1 - (1 - p) ** 3;
+  const el = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = (t, p, attrs = {}) => { const e = document.createElementNS(NS, t); for (const k in attrs) e.setAttribute(k, attrs[k]); if (p) p.appendChild(e); return e; };
+  const placer = (e, x, y, extra = "", base = "translate(-50%, -50%)") => { e.style.left = U(x); e.style.top = U(y); e.style.transform = base + " " + extra; };
+
+  // ---------- La manche simulée (le barème du jeu, à grands traits) ----------
+  function hasard(graine) { let a = graine >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const GAIN = [0, 0, 1, 1, 2], PERTE = [0, 1, 2, 3, 5];
+  function manche(n, graine) {
+    const r = hasard(graine * 7919 + n * 31);
+    const joueurs = NOMS.slice(0, n);
+    const talent = joueurs.map(() => 0.42 + r() * 0.4);
+    const S = joueurs.map(() => [0]);
+    const coups = [];
+    const serie = joueurs.map(() => 0);
+    for (let q = 1; q <= Q; q++) {
+      const c = joueurs.map((_, p) => { const mise = 1 + Math.floor(r() * 5); return { juste: r() < talent[p] + (mise - 3) * 0.04, mise, ms: 1500 + r() * 8000 }; });
+      const vif = c.map((x, p) => [x, p]).filter(([x]) => x.juste).sort((a, b) => a[0].ms - b[0].ms)[0];
+      c.forEach((x, p) => {
+        serie[p] = x.juste ? serie[p] + 1 : 0;
+        x.pts = x.juste ? 10 + GAIN[x.mise - 1] + Math.min(4, Math.max(0, serie[p] - 1)) + (vif && vif[1] === p ? 1 : 0) : 5 - PERTE[x.mise - 1];
+        S[p].push(S[p][q - 1] + x.pts);
+      });
+      coups.push(c);
+    }
+    const R = joueurs.map(() => []);
+    let ordre = joueurs.map((_, p) => p);
+    for (let q = 0; q <= Q; q++) { ordre = [...ordre].sort((a, b) => S[b][q] - S[a][q]); ordre.forEach((p, k) => (R[p][q] = k)); }
+    const M = { n, joueurs, S, R, coups };
+    M.forts = fortsDe(M);
+    return M;
+  }
+
+  // ---------- Ce qui mérite qu'on s'arrête : un par question au plus ----------
+  function fortsDe({ n, joueurs, S, R, coups }) {
+    const tete = (q) => { const m = Math.max(...S.map((s) => s[q])); const qui = S.map((s, p) => (s[q] === m ? p : -1)).filter((p) => p >= 0); return qui.length === 1 ? qui[0] : null; };
+    const parQ = {};
+    const garder = (m) => { if (!parQ[m.q] || parQ[m.q].prio < m.prio) parQ[m.q] = m; };
+    let avant = tete(1);
+    const ontMene = new Set(avant !== null ? [avant] : []);
+    const changements = [];
+    for (let q = 2; q <= Q; q++) {
+      const t = tete(q);
+      if (t !== null && avant !== null && t !== avant) changements.push({ q, qui: t, sur: avant, reprend: ontMene.has(t) });
+      if (t !== null) { avant = t; ontMene.add(t); }
+    }
+    const gagnant = tete(Q);
+    const decisif = [...changements].reverse()[0];
+    for (const c of changements) {
+      const estDecisif = c === decisif && c.qui === gagnant;
+      garder({ q: c.q, qui: [c.qui, c.sur], focus: [c.qui, c.sur], prio: c.reprend ? 70 : 60,
+        titre: c.reprend ? "Repasse en tête" : "Prend la tête", couleur: c.reprend ? "#a46bff" : "#1fb8de",
+        phrase: c.reprend ? `${joueurs[c.qui]} repasse devant ${joueurs[c.sur]}` : `${joueurs[c.qui]} passe devant ${joueurs[c.sur]}`,
+        // En fin de manche seulement : on sait alors que c'était le dernier.
+        fin: estDecisif ? { titre: c.q === Q ? "Sur le fil" : "Le coup décisif", couleur: "#ffc63d", phrase: c.q === Q ? `${joueurs[c.qui]} passe devant à la dernière question` : `${joueurs[c.qui]} passe devant, et ne lâche plus rien`, prio: 100 } : null });
+    }
+    // Pas à la Q1 : avant elle, les rangs ne sont que l'ordre de la table.
+    if (n >= 3) for (let q = 2; q <= Q; q++) for (let p = 0; p < n; p++) {
+      const perte = R[p][q] - R[p][q - 1], c = coups[q - 1][p];
+      if (!c.juste && c.mise === 5 && perte >= 2) garder({ q, qui: [p], focus: [p], prio: 50, titre: "Tout misé, tout perdu", couleur: "#ff5a63", phrase: `${joueurs[p]} recule de ${perte} places` });
+    }
+    const fin = S.map((s, p) => [s[Q], p]).sort((a, b) => b[0] - a[0]);
+    if (fin[0][0] - fin[1][0] <= 2 && !parQ[Q]) { const e = fin[0][0] - fin[1][0]; garder({ q: Q, qui: [fin[0][1], fin[1][1]], focus: [fin[0][1], fin[1][1]], prio: 40, titre: e ? "Photo-finish" : "Ex æquo", couleur: "#f7a1ff", phrase: e ? `${e} point${e > 1 ? "s" : ""} d'écart à l'arrivée` : "à égalité parfaite" }); }
+    return parQ;
+  }
+  // Le temps fort tel qu'on le dit : à la question, ou en fin de manche (le coup décisif se sait alors).
+  const ditEnFin = (m) => (m.fin ? { ...m, ...m.fin } : m);
+
+  // ---------- Les trois emphases ----------
+  const VARIANTES = [
+    { id: "loupe", nom: "La Loupe", mode: "loupe",
+      pitch: "Une loupe cerclée d'encre glisse jusqu'au croisement et le grossit deux fois et demie. Dessous, la courbe passe au ralenti. Les concernés restent vifs, le reste de la table s'efface, et l'autocollant claque au-dessus de la loupe. Puis elle repart.",
+      pour: ["Un objet qu'on reconnaît : « regardez ici », sans rien expliquer.", "Le reste de la courbe reste visible autour : on garde le contexte."],
+      contre: ["Les figures en tête des fils ne sont pas dans la loupe (seulement leurs points).", "Un objet de plus à l'écran, à chaque question : peut lasser."] },
+    { id: "zoom", nom: "Le Zoom", mode: "zoom",
+      pitch: "Les axes se resserrent sur le croisement : à gauche, la graduation passe aux seuls points des concernés (par exemple de 50 à 80), et en bas aux deux ou trois questions qui comptent. Le passage se joue au ralenti, puis les axes se rouvrent sur toute la manche. Rien ne grossit à l'écran : c'est l'échelle qui change, et elle reste lisible.",
+      pour: ["La graduation reste vraie pendant le zoom : on lit l'écart, point par point.", "Le trait reste net, et les noms ne sortent jamais du cadre."],
+      contre: ["On perd le reste de la courbe le temps du zoom.", "Les axes qui bougent, ça peut gêner certaines personnes : à couper sous « mouvement réduit »."] },
+    { id: "boucle", nom: "Le Ralenti en boucle", mode: "boucle",
+      pitch: "Comme au sport : la courbe passe à vitesse normale, puis un encart « REPLAY » s'ouvre dans le coin vide, au-dessus des courbes. Il rejoue le croisement trois fois, au ralenti et en gros, avec seulement les concernés. La grande courbe attend.",
+      pour: ["L'effet « moment de télé » : on ne peut pas rater le retournement.", "La grande courbe reste entière et immobile."],
+      contre: ["Le plus long des trois (près de quatre secondes).", "Deux courbes à regarder en même temps."] },
+  ];
+
+  const PAS = 900;        // une question sans temps fort
+  const FORT = 3900;      // une question avec
+  const AVANT = 500, APRES = 900; // autour d'une question, en mode « à chaque question »
+  // LES AXES SUIVENT LA PARTIE (Tony, 19/11 : « la colonne de gauche doit être
+  // évolutive du nombre de points gagnés »). Fixés au score final, les courbes
+  // des premières questions s'écrasaient en bas, et on ne voyait plus qui
+  // menait. Les ordonnées vont de 0 au score de tête du moment, avec de l'air ;
+  // les abscisses, de la Q0 à la question jouée. Tout se recalcule à chaque
+  // image depuis le temps, comme le reste : rien ne saute.
+  // La courbe tient dans 150 → 1150 : à droite, la place des noms, qui sortaient du cadre.
+  const VUE = { xmin: 0, xmax: Q, vmin: 0, vmax: 100 };
+  const X = (q) => 150 + (q - VUE.xmin) * (1000 / (VUE.xmax - VUE.xmin));
+  // À CHAQUE QUESTION, LE CADRE SE CENTRE SUR LES QUATRE DERNIÈRES (Tony, 19/11 : « l'écart entre les points
+  // doit être plus large ») : en bas, de la question q − 4 à q ; à gauche, du plus bas au plus haut score de
+  // cette fenêtre, pas depuis 0. Les fils s'étalent sur toute la hauteur. En fin de manche : toute la manche, depuis 0.
+  const vueA = (M, q, fenetre = false) => {
+    if (!fenetre) return { xmin: 0, xmax: Math.max(3, q + 0.55), vmin: 0, vmax: Math.max(24, Math.max(...M.joueurs.map((_, p) => valeur(M, p, q))) * 1.12 + 4) };
+    const xmin = Math.max(0, q - 4);
+    const vals = M.joueurs.flatMap((_, p) => [M.S[p][xmin], M.S[p][q]]);
+    const lo = Math.min(...vals), hi = Math.max(...vals), marge = Math.max(3, (hi - lo) * 0.1);
+    return { xmin, xmax: Math.max(xmin + 3, q + 0.55), vmin: Math.max(0, lo - marge), vmax: hi + marge };
+  };
+  // LE ZOOM, C'EST LES AXES QUI SE RESSERRENT : sur les quelques questions du
+  // croisement, et sur les points des concernés. La graduation de gauche reste
+  // vraie, rien ne sort du cadre, et le trait reste net.
+  const fenetreDu = (M, fort, qf) => {
+    const xmin = Math.max(0, qf - 2.2), xmax = Math.max(qf + 0.9, fort.q + 0.35);
+    const vals = fort.qui.flatMap((p) => Array.from({ length: 13 }, (_, i) => valeur(M, p, lerp(xmin, Math.min(Q, xmax), i / 12))));
+    const lo = Math.min(...vals), hi = Math.max(...vals), marge = Math.max(5, (hi - lo) * 0.35);
+    return { xmin, xmax, vmin: Math.max(0, lo - marge), vmax: hi + marge };
+  };
+  const pasDe = (vmax) => [5, 10, 20, 25, 50, 100].find((x) => vmax / x <= 5) ?? 200;
+  // Les tranches de temps, question par question.
+  function tranches(M, mode) {
+    let t = 0; const T = [];
+    for (let q = 1; q <= Q; q++) {
+      let f = M.forts[q];
+      // En fin de manche, les temps forts de l'installation ne comptent pas, sauf le coup décisif.
+      if (f && mode === "fin" && q <= installation(Q) && !f.fin) f = null;
+      const d = f ? FORT : PAS; T.push({ q, debut: t, duree: d, fort: f ? (mode === "fin" ? ditEnFin(f) : f) : null }); t += d;
+    }
+    return T;
+  }
+
+  const scenes = [];
+  const props = document.getElementById("props");
+  VARIANTES.filter((V) => V.mode === "zoom").forEach((V, k) => {
+    const sec = el("div", "", props);
+    sec.setAttribute("aria-labelledby", "t-" + V.id);
+    sec.innerHTML = `<div class="prop-tete"><div><h2 id="t-partie">Une partie, de la première question à la fin de manche</h2><p>Le zoom par les axes, comme tu l'as retenu. Clique une question pour y sauter.</p></div></div>
+      <div class="cadre"><div class="scene" role="img" aria-label="${V.nom} : la courbe de la manche"></div></div>
+      <div class="commandes"><button class="bouton" type="button" data-r>↺ Rejouer</button><button class="bouton" type="button" data-p>Pause</button><input class="temps" type="range" min="0" max="1000" value="0" aria-label="Moment de ${V.nom}"></div>
+      <div class="avis"><div><h3>Pour</h3><ul>${V.pour.map((x) => `<li>${x}</li>`).join("")}</ul></div><div><h3>Contre</h3><ul>${V.contre.map((x) => `<li>${x}</li>`).join("")}</ul></div></div>`;
+    const S = { V, racine: sec.querySelector(".scene"), curseur: sec.querySelector(".temps"), t: 0, joue: true, attente: 0, visible: false };
+    sec.querySelector("[data-r]").onclick = () => { S.t = 0; S.joue = true; maj(S); };
+    sec.querySelector("[data-p]").onclick = () => { S.joue = !S.joue; maj(S); };
+    S.curseur.oninput = () => { S.t = Number(S.curseur.value); S.joue = false; maj(S); peindre(S); };
+    S.bp = sec.querySelector("[data-p]");
+    new IntersectionObserver((es) => es.forEach((e) => (S.visible = e.isIntersecting)), { threshold: 0.2 }).observe(S.racine);
+    scenes.push(S);
+  });
+  const maj = (S) => (S.bp.textContent = S.joue ? "Pause" : "Lecture");
+
+  // La valeur de p à la question q (fractionnaire), et son point.
+  // DES SEGMENTS DROITS, d'une question à l'autre (Tony, 19/11 : « la smoothisation de la courbe n'aide
+  // pas à la lecture »). Les points se gagnent question par question : entre deux, la ligne ne dit rien
+  // de plus qu'une droite. La douceur ne reste que dans le temps (la tête ralentit en arrivant).
+  const valeur = (M, p, q) => { const k = Math.min(Q - 1, Math.floor(q)), f = clamp(q - k); return lerp(M.S[p][k], M.S[p][k + 1], f); };
+  const chemin = (S, p, q0, q1, map) => {
+    const qs = [q0]; for (let q = Math.floor(q0) + 1; q < q1; q++) qs.push(q); qs.push(q1);
+    return qs.map((q, i) => { const pt = map(q, valeur(S.M, p, q)); return `${i ? "L" : "M"}${pt.x.toFixed(1)},${pt.y.toFixed(1)}`; }).join(" ");
+  };
+
+  function construire(S) {
+    S.M = manche(ETAT.n, ETAT.graine);
+    const { M, V } = S, r = S.racine;
+    r.innerHTML = "";
+    S.T = tranches(M, ETAT.mode);
+    S.Y = (v) => 700 - (v - VUE.vmin) * (620 / (VUE.vmax - VUE.vmin));
+    S.pt = (q, v) => ({ x: X(q), y: S.Y(v) });
+    S.monde = el("div", "monde", r);
+    const calque = svg("svg", S.monde, { class: "calque", viewBox: `0 0 ${L} ${H}`, "aria-hidden": "true" });
+    const deco = svg("g", calque);
+    // Les graduations : un réservoir de lignes, réétiquetées à chaque image.
+    S.grille = Array.from({ length: 7 }, () => ({
+      ligne: svg("path", deco, { stroke: "#ffeaf6", "stroke-opacity": ".09", "stroke-width": "2" }),
+      texte: svg("text", deco, { fill: "#b795d8", "font-size": "24", "font-weight": "800", "text-anchor": "end", "font-family": "Geist, sans-serif" }),
+    }));
+    S.axe = svg("path", deco, { stroke: "#b795d8", "stroke-opacity": ".45", "stroke-width": "3", "stroke-linecap": "round" });
+    S.colonne = svg("rect", calque, { y: 40, height: 690, fill: "#ffc63d", "fill-opacity": "0", rx: 18 });
+    // Les fils ne débordent pas de la zone de la courbe quand les axes se resserrent.
+    const cl = svg("clipPath", svg("defs", calque), { id: V.id + "-zone" });
+    S.zone = svg("rect", cl, { x: 140, y: 30, width: 1040, height: 700 });
+    S.aires = svg("g", calque, { "clip-path": `url(#${V.id}-zone)` });
+    const filsG = svg("g", calque, { "clip-path": `url(#${V.id}-zone)` });
+    S.fils = M.joueurs.map((_, p) => {
+      const g = svg("g", filsG);
+      const halo = p === 0 ? svg("path", g, { fill: "none", stroke: "#ffc63d", "stroke-opacity": ".22", "stroke-width": "13", "stroke-linecap": "round", "stroke-linejoin": "round" }) : null;
+      // Le bout du fil de qui n'a pas d'avatar à cet instant : un point de sa couleur.
+      const bout = svg("circle", g, { r: 0, fill: "#" + COULEURS[p], stroke: "#ffeaf6", "stroke-width": 3 });
+      const lueur = svg("path", g, { fill: "none", stroke: "#" + COULEURS[p], "stroke-opacity": "0", "stroke-width": "16", "stroke-linecap": "round", "stroke-linejoin": "round" });
+      const fil = svg("path", g, { fill: "none", stroke: "#" + COULEURS[p], "stroke-width": p === 0 ? "5" : "4", "stroke-linecap": "round", "stroke-linejoin": "round" });
+      // Un repère par question, cerclé de clair : là où l'on lit son score sur la graduation.
+      const reperes = Array.from({ length: Q }, () => svg("circle", g, { r: 0, fill: "#" + COULEURS[p], stroke: "#ffeaf6", "stroke-width": 3 }));
+      return { g, halo, lueur, fil, reperes, bout };
+    });
+    S.eclat = svg("g", calque);
+    S.grains = Array.from({ length: 16 }, () => svg("circle", S.eclat, { r: 0 }));
+    S.questions = [];
+    for (let q = 1; q <= Q; q++) { const e = el("div", "question-n", S.monde); e.textContent = "Q" + q; S.questions.push(e); }
+    S.aura = el("div", "aura", S.monde);
+    S.acteurs = M.joueurs.map((nom, p) => {
+      const a = el("div", "acteur", S.monde);
+      a.innerHTML = (p === 0 ? `<div class="halo"></div>` : "") + Moteur.svgDeFigure(figureDe(nom), { id: `${V.id}${p}`, cadrage: "serre", label: nom });
+      const etiquette = el("div", "nom" + (p === 0 ? " moi" : ""), S.monde);
+      etiquette.style.background = "#" + COULEURS[p];
+      return { a, etiquette };
+    });
+    // Au-dessus : la loupe, ou l'encart du replay.
+    S.dessus = svg("svg", r, { class: "dessus", viewBox: `0 0 ${L} ${H}`, "aria-hidden": "true" });
+    const defs = svg("defs", S.dessus);
+    const clip = svg("clipPath", defs, { id: V.id + "-clip" });
+    S.forme = V.mode === "boucle" ? svg("rect", clip, { x: 40, y: 40, width: 600, height: 330, rx: 26 }) : svg("circle", clip, { cx: 0, cy: 0, r: 0 });
+    S.fond = V.mode === "boucle" ? svg("rect", S.dessus, { x: 40, y: 40, width: 600, height: 330, rx: 26, fill: "#140a24", "fill-opacity": "0" }) : svg("circle", S.dessus, { r: 0, fill: "#1d1033" });
+    const vue = svg("g", S.dessus, { "clip-path": `url(#${V.id}-clip)` });
+    S.vue = svg("g", vue);
+    S.vueFils = M.joueurs.map((_, p) => ({ fil: svg("path", S.vue, { fill: "none", stroke: "#" + COULEURS[p], "stroke-width": "4", "stroke-linecap": "round", "stroke-linejoin": "round" }), tete: svg("circle", S.vue, { r: 11, fill: "#" + COULEURS[p], stroke: "#2b0f52", "stroke-width": 4 }) }));
+    S.cercle = V.mode === "boucle" ? svg("rect", S.dessus, { x: 40, y: 40, width: 600, height: 330, rx: 26, fill: "none", stroke: "#ffeaf6", "stroke-width": 6, opacity: 0 }) : svg("g", S.dessus);
+    if (V.mode === "loupe") {
+      S.manche = svg("path", S.cercle, { fill: "none", stroke: "#2b0f52", "stroke-width": 44, "stroke-linecap": "round" });
+      S.manche2 = svg("path", S.cercle, { fill: "none", stroke: "#e0915a", "stroke-width": 30, "stroke-linecap": "round" });
+      S.bord = svg("circle", S.cercle, { fill: "none", stroke: "#2b0f52", "stroke-width": 26 });
+      S.bord2 = svg("circle", S.cercle, { fill: "none", stroke: "#ffeaf6", "stroke-width": 12 });
+      S.reflet = svg("path", S.cercle, { fill: "none", stroke: "#ffffff", "stroke-opacity": ".35", "stroke-width": 8, "stroke-linecap": "round" });
+    }
+    S.rang1 = el("div", "rang", S.monde); S.rang1.textContent = "1";
+    S.rang2 = el("div", "rang second", S.monde); S.rang2.textContent = "2";
+    S.eclat2 = svg("g", S.dessus);
+    S.grains2 = Array.from({ length: 16 }, () => svg("circle", S.eclat2, { r: 0 }));
+    S.portrait = el("div", "portrait", r);
+    S.replay = el("div", "replay", r); S.replay.innerHTML = "<i></i>REPLAY · ralenti ×3"; placer(S.replay, 70, 66, "", "translate(0, -50%)");
+    S.entete = el("div", "entete", r);
+    S.sticker = el("div", "sticker", r);
+    const total = ETAT.mode === "fin" ? S.T[Q - 1].debut + S.T[Q - 1].duree + 2200 : null;
+    S.fin = total;
+  }
+
+  // Le temps de la scène → la question tracée, et le temps fort en cours (avec sa phase de 0 à 1).
+  function etatA(S, t) {
+    const T = S.T, V = S.V;
+    let seg;
+    if (ETAT.mode === "question") { seg = T[ETAT.q - 1]; t = t - AVANT + seg.debut; }
+    if (t < 0) return { q: ETAT.mode === "question" ? seg.q - 1 : 0, fort: null };
+    seg = seg ?? T.find((s) => t < s.debut + s.duree) ?? T[Q - 1];
+    const u = t - seg.debut;
+    if (u >= seg.duree) return { q: seg.q, fort: null, apres: true };
+    if (!seg.fort) return { q: seg.q - 1 + doux(clamp(u / PAS)), fort: null };
+    // Avec un temps fort : l'emphase entre (0–600), le passage se joue (600–2600), on lit (2600–3300), elle repart (3300–3900).
+    let avance;
+    if (V.mode === "boucle") avance = clamp(u / PAS);
+    // Le trait attend que l'emphase soit en place (zoom des axes, loupe) : ensuite seulement il se dessine,
+    // dans un cadre qui ne bouge plus. Sinon les points déjà tracés glissaient sous les yeux.
+    else avance = u < 600 ? 0 : u < 2600 ? (u - 600) / 2000 : 1;
+    const entre = sortie(prog(u, 0, 600)) * (1 - doux(prog(u, 3300, 600)));
+    return { q: seg.q - 1 + (V.mode === "boucle" ? doux(avance) : avance), fort: seg.fort, u, entre, seg };
+  }
+
+  function peindre(S) {
+    const { M, V } = S, t = S.t;
+    const E = etatA(S, t);
+    const qt = clamp(E.q, 0, Q);
+    // LE CADRE NE SUIT PAS LA TÊTE DU TRAIT (Tony, 19/11 : « les points se stretchent, alors qu'ils devraient
+    // se révéler ») : il est posé d'avance, pour les scores de la question jouée, et ne bouge plus pendant
+    // qu'elle se dessine. La graduation évolue d'une question à l'autre, pas pendant. En fin de manche, un
+    // seul cadre pour toute la manche.
+    const base = ETAT.mode === "question" ? vueA(M, ETAT.q, true) : vueA(M, Q);
+    if (V.mode === "zoom" && E.fort) {
+      const f = E.fort, w = fenetreDu(M, f, f.qui.length > 1 ? croisement(M, f, f.q) : f.q), z = doux(E.entre);
+      for (const c of ["xmin", "xmax", "vmin", "vmax"]) base[c] = lerp(base[c], w[c], z);
+    }
+    Object.assign(VUE, base);
+    const pas = pasDe(VUE.vmax - VUE.vmin);
+    const v0 = Math.ceil(VUE.vmin / pas) * pas;
+    S.grille.forEach((g, i) => {
+      const v = v0 + i * pas, y = S.Y(v), vu = v <= VUE.vmax;
+      g.ligne.setAttribute("d", vu ? `M${X(VUE.xmin)},${y} L${X(VUE.xmax)},${y}` : "");
+      g.texte.setAttribute("x", 128); g.texte.setAttribute("y", y + 8);
+      g.texte.textContent = vu ? String(v) : "";
+    });
+    S.axe.setAttribute("d", `M146,${S.Y(VUE.vmin)} L146,${S.Y(VUE.vmax)}`);
+    S.questions.forEach((e, i) => { placer(e, X(i + 1), 760); e.style.opacity = i + 1 >= VUE.xmin - 0.01 && i + 1 <= VUE.xmax + 0.01 ? "1" : "0"; });
+    const fort = E.fort;
+    const vifs = new Set(fort ? fort.qui : []);
+    // CELLE OU CELUI QUI PASSE DEVANT (Tony, 19/11) : c'est sur elle ou lui que tout se règle.
+    const heros = fort ? fort.qui[0] : null;
+    const victime = fort && fort.qui.length > 1 ? fort.qui[1] : null;
+    const enTete = fort && /tête|décisif|fil/i.test(fort.titre);
+    const k = fort ? E.entre : 0;
+    const qf = fort ? (fort.qui.length > 1 ? croisement(M, fort, fort.q) : fort.q) : 0;
+    const depuis = fort ? E.u - ucDe(V, E.seg, qf) : -1; // ms depuis le passage
+    const passe = fort && depuis >= 0;
+    const tete = M.S.map((s, p) => [valeur(M, p, qt), p]).sort((a, b) => b[0] - a[0])[0][1];
+    // DES AVATARS PLUS PETITS (Tony, 19/11 : « trop gros, ils se cachent les uns les autres »), et seulement
+    // pour qui compte à cet instant : moi, la tête, et les deux du temps fort. Les autres : un point et leur nom.
+    // Pendant le gros zoom, avatars et noms ne grandissent qu'un peu (puissance 0,4 du zoom), pas comme la courbe.
+    const ech = M.n >= 7 ? 0.3 : M.n >= 5 ? 0.34 : 0.4;
+    const zc = V.mode === "camera" && fort ? 1 + 1.8 * doux(E.entre) : 1;
+    const contre = 1 / zc ** 0.6;
+    for (let p = 0; p < M.n; p++) {
+      const d = qt > 0 ? chemin(S, p, 0, qt, S.pt) : "";
+      S.fils[p].fil.setAttribute("d", d);
+      S.fils[p].reperes.forEach((c, i) => {
+        const q = i + 1, vu = q <= qt + 1e-6;
+        const pt = vu ? S.pt(q, valeur(M, p, q)) : null;
+        c.setAttribute("r", vu ? (p === heros ? 7 : 5) : 0);
+        c.setAttribute("stroke-width", "2");
+        if (pt) { c.setAttribute("cx", pt.x.toFixed(1)); c.setAttribute("cy", pt.y.toFixed(1)); }
+      });
+      if (S.fils[p].halo) S.fils[p].halo.setAttribute("d", d);
+      S.fils[p].lueur.setAttribute("d", p === heros ? d : "");
+      S.fils[p].lueur.setAttribute("stroke-opacity", p === heros ? (0.32 * k).toFixed(2) : "0");
+      S.fils[p].fil.setAttribute("stroke-width", p === heros ? String(lerp(p === 0 ? 5 : 4, 7, k)) : p === 0 ? "5" : "4");
+      let op = 1;
+      if (fort) op = p === heros ? 1 : p === victime ? lerp(1, 0.6, k) : lerp(1, 0.12, k);
+      else if (M.n >= 5 && p !== 0 && p !== tete) op = 0.3;
+      S.fils[p].g.style.opacity = op.toFixed(2);
+      const pt = S.pt(qt, valeur(M, p, qt));
+      let echP = ech, rot = 0, saut = 0, filtre = "";
+      if (p === heros) {
+        echP = ech * (1 + 0.5 * k);
+        // Un seul bond, au moment où elle passe devant.
+        if (passe && depuis < 520) saut = Math.sin(Math.PI * (depuis / 520)) * 46 * k;
+      } else if (p === victime) {
+        echP = ech * (1 - 0.18 * k);
+        rot = passe ? -9 * k : 0;
+        filtre = `grayscale(${(0.7 * k).toFixed(2)}) brightness(${(1 - 0.2 * k).toFixed(2)})`;
+      }
+      const recul = p === victime && passe ? sortie(clamp(depuis / 400)) * k : 0;
+      placer(S.acteurs[p].a, pt.x - 40 * recul * contre, pt.y - saut + 18 * recul * contre, `scale(${(echP * contre).toFixed(3)}) rotate(${rot.toFixed(1)}deg)`);
+      S.acteurs[p].a.style.filter = filtre;
+      S.acteurs[p].a.style.zIndex = p === heros ? "44" : "30";
+      const dedans = pt.y > 10 && pt.y < 740;
+      const avecAvatar = p === 0 || p === tete || p === heros || p === victime;
+      S.acteurs[p].a.style.opacity = dedans && avecAvatar ? Math.max(op, 0.3).toFixed(2) : "0";
+      const b = S.fils[p].bout;
+      b.setAttribute("cx", pt.x.toFixed(1)); b.setAttribute("cy", pt.y.toFixed(1));
+      b.setAttribute("r", qt > 0 && !avecAvatar ? (7 * contre).toFixed(1) : "0");
+      if (p === heros) {
+        placer(S.aura, pt.x, pt.y - saut, `scale(${((0.4 + 0.3 * k) * contre).toFixed(3)})`);
+        S.aura.style.opacity = (k * (0.75 + 0.25 * Math.sin(t / 160))).toFixed(2);
+        // Le « 1 » claque sur sa tête quand elle passe devant ; le « 2 » tombe sur l'autre.
+        const pop = passe && enTete ? lerp(1.8, 1, sortie(clamp(depuis / 260))) : 0;
+        placer(S.rang1, pt.x + 46 * (echP / ech) * 0.6, pt.y - saut - 58 * (echP / ech) * 0.6, `scale(${(pop * k).toFixed(3)})`);
+        S.rang1.style.opacity = pop > 0 ? "1" : "0";
+      }
+      if (p === victime) { S.rang2._pop = passe && enTete ? sortie(clamp((depuis - 150) / 260)) * k : 0; S.rang2._x = pt.x - 60 * recul - 34; S.rang2._y = pt.y + 26 * recul - 34; }
+      const e = S.acteurs[p].etiquette;
+      const rangDuMoment = 1 + M.joueurs.filter((_, o) => valeur(M, o, qt) > valeur(M, p, qt) + 1e-9).length;
+      // Le nom seul (Tony, 19/11 : « trop d'informations ») : les lignes disent qui est où, la couronne qui mène.
+      e.textContent = M.joueurs[p];
+      e.classList.toggle("premier", rangDuMoment === 1);
+      e.style.opacity = Math.max(op, 0.3).toFixed(2);
+      e.style.fontSize = p === heros ? (1.2 + 0.3 * k).toFixed(2) + "cqw" : "";
+      if (!dedans) e.style.opacity = "0";
+      e._y = pt.y; e._x = pt.x + (avecAvatar ? (p === heros ? 34 + 10 * k : 28) : 14) * contre;
+    }
+    // Les noms ne se chevauchent pas : au croisement, c'est justement là qu'on regarde.
+    if (!fort) { S.aura.style.opacity = "0"; S.rang1.style.opacity = "0"; S.rang2.style.opacity = "0"; }
+    const noms = S.acteurs.map((a) => a.etiquette).sort((a, b) => a._y - b._y);
+    const PAS_DES_NOMS = 30 * contre;
+    const ys = noms.map((e) => e._y);
+    for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + PAS_DES_NOMS);
+    const derive = (ys.reduce((a, b) => a + b, 0) - noms.reduce((a, e) => a + e._y, 0)) / ys.length;
+    noms.forEach((e, i) => { e._yf = ys[i] - derive * 0.5; placer(e, e._x, e._yf, `scale(${contre.toFixed(3)})`, "translate(0, -50%)"); });
+    if (victime !== null) {
+      const pop = S.rang2._pop || 0;
+      placer(S.rang2, S.rang2._x, S.rang2._y, `scale(${pop.toFixed(3)})`);
+      S.rang2.style.opacity = pop > 0 ? "1" : "0";
+    }
+    // À deux, l'écart prend la couleur de qui mène.
+    S.aires.innerHTML = "";
+    if (M.n === 2) for (let q = 0; q < Math.ceil(qt); q++) {
+      const q2 = Math.min(qt, q + 1); const mene = M.S[0][Math.min(Q, q + 1)] >= M.S[1][Math.min(Q, q + 1)] ? 0 : 1;
+      const a0 = S.pt(q, valeur(M, 0, q)), a1 = S.pt(q2, valeur(M, 0, q2)), b0 = S.pt(q, valeur(M, 1, q)), b1 = S.pt(q2, valeur(M, 1, q2));
+      svg("polygon", S.aires, { points: `${a0.x},${a0.y} ${a1.x},${a1.y} ${b1.x},${b1.y} ${b0.x},${b0.y}`, fill: "#" + COULEURS[mene], "fill-opacity": ".16" });
+    }
+    S.questions.forEach((e, i) => { e.classList.toggle("vue", qt >= i + 1); e.classList.toggle("forte", !!M.forts[i + 1] && qt >= i + 1); });
+    // La colonne de la question jouée, en mode « à chaque question ».
+    if (ETAT.mode === "question") { S.colonne.setAttribute("x", X(ETAT.q - 1) + 6); S.colonne.setAttribute("width", Math.max(0, X(ETAT.q) - X(ETAT.q - 1) - 12)); S.colonne.setAttribute("fill-opacity", "0.06"); }
+    else S.colonne.setAttribute("fill-opacity", "0");
+    S.entete.textContent = ETAT.mode === "question" ? `Question ${ETAT.q} — le classement après le reveal` : "La manche, d'un trait";
+    placer(S.entete, 1560, 40, "", "translate(-100%, 0)");
+
+    // Le point fort : le croisement des concernés, ou le point de la seule personne.
+    let focus = null;
+    if (fort) {
+      const ys = fort.focus.map((p) => S.Y(valeur(M, p, qf)));
+      focus = { x: X(qf), y: ys.reduce((a, b) => a + b, 0) / ys.length, qf };
+    }
+    // La couronne de grains de sa couleur, au passage : dans la scène (zoom), dans la loupe, ou dans l'encart.
+    const grains = (liste, cx, cy, ech2, dt) => liste.forEach((c, i) => {
+      const vu = fort && dt >= 0 && dt < 650;
+      const a = (i / liste.length) * Math.PI * 2 + 0.2, d = (24 + sortie(clamp(dt / 650)) * 90) * ech2;
+      c.setAttribute("cx", (cx + Math.cos(a) * d).toFixed(1)); c.setAttribute("cy", (cy + Math.sin(a) * d * 0.8).toFixed(1));
+      c.setAttribute("r", vu ? ((1 - dt / 650) * 9 * ech2).toFixed(1) : "0");
+      c.setAttribute("fill", i % 3 === 2 ? "#ffc63d" : "#" + COULEURS[heros ?? 0]);
+    });
+    const ptHeros = fort ? S.pt(qf, valeur(M, heros, qf)) : { x: 0, y: 0 };
+    grains(S.grains, ptHeros.x, ptHeros.y, 1, V.mode === "zoom" ? depuis : -1);
+    if (V.mode === "zoom") grains(S.grains2, 0, 0, 1, -1);
+    // A. La loupe
+    if (V.mode === "loupe") {
+      const R = 150 * k, z = 2.5;
+      const lx = focus ? lerp(1500, focus.x, sortie(clamp(k * 1.2))) : 0, ly = focus ? lerp(820, focus.y, sortie(clamp(k * 1.2))) : 0;
+      S.forme.setAttribute("cx", lx); S.forme.setAttribute("cy", ly); S.forme.setAttribute("r", R);
+      S.fond.setAttribute("cx", lx); S.fond.setAttribute("cy", ly); S.fond.setAttribute("r", R);
+      S.vue.setAttribute("transform", `translate(${lx},${ly}) scale(${z}) translate(${-lx},${-ly})`);
+      peindreVue(S, 0, qt, S.pt, vifs, fort, false, heros);
+      S.cercle.style.opacity = k > 0.01 ? "1" : "0";
+      for (const c of [S.bord, S.bord2]) { c.setAttribute("cx", lx); c.setAttribute("cy", ly); c.setAttribute("r", R); }
+      const a = Math.PI / 4, hx = lx + Math.cos(a) * R, hy = ly + Math.sin(a) * R;
+      const m = `M${hx},${hy} L${hx + 130 * k},${hy + 130 * k}`;
+      S.manche.setAttribute("d", m); S.manche2.setAttribute("d", m);
+      S.reflet.setAttribute("d", R > 20 ? `M${lx - R * 0.62},${ly - R * 0.25} A${R * 0.68},${R * 0.68} 0 0 1 ${lx - R * 0.2},${ly - R * 0.64}` : "");
+      grains(S.grains2, lx + (ptHeros.x - lx) * z, ly + (ptHeros.y - ly) * z, 1.6, depuis);
+      medaillon(S, heros, lx - R * 0.78, ly - R * 0.78, k);
+    }
+    // B. Le zoom : toute la scène, autour du croisement.
+    // (Le zoom se fait par les axes, plus haut : `fenetreDu`.)
+    // C. Le ralenti en boucle : l'encart rejoue le croisement trois fois.
+    if (V.mode === "boucle") {
+      const ouvert = fort ? sortie(prog(E.u, 700, 400)) * (1 - doux(prog(E.u, 3300, 500))) : 0;
+      S.fond.setAttribute("fill-opacity", (0.94 * ouvert).toFixed(2));
+      S.cercle.setAttribute("opacity", ouvert.toFixed(2));
+      S.replay.style.opacity = ouvert.toFixed(2);
+      if (fort && ouvert > 0.01) {
+        const q0 = Math.max(0, fort.q - 1.5), q1 = Math.min(Q, fort.q + 0.25);
+        const vals = fort.qui.flatMap((p) => [q0, (q0 + q1) / 2, q1, fort.q - 0.5].map((q) => valeur(M, p, q)));
+        const lo = Math.min(...vals) - 4, hi = Math.max(...vals) + 4;
+        const map = (q, v) => ({ x: 80 + ((q - q0) / (q1 - q0)) * 520, y: 340 - ((v - lo) / (hi - lo)) * 260 });
+        const boucle = clamp(((E.u - 900) % 800) / 650);
+        const qb = E.u < 900 ? q0 : lerp(q0, q1, doux(boucle));
+        S.vue.setAttribute("transform", "");
+        peindreVue(S, q0, qb, map, vifs, fort, true, heros);
+        // À chaque tour de boucle, la couronne repart au passage.
+        const pc = clamp((qf - q0) / (q1 - q0)), tl = (E.u - 900) % 800, tc = 650 * pc;
+        const pt = map(qf, valeur(M, heros, qf));
+        grains(S.grains2, pt.x, pt.y, 1.2, E.u >= 900 ? tl - tc : -1);
+        medaillon(S, heros, 560, 330, ouvert);
+      } else { S.vueFils.forEach((v) => { v.fil.setAttribute("d", ""); v.tete.setAttribute("r", 0); }); medaillon(S, null, 0, 0, 0); grains(S.grains2, 0, 0, 1, -1); }
+    }
+    // L'autocollant du temps fort.
+    if (fort && focus) {
+      const montre = prog(E.u, V.mode === "boucle" ? 1000 : 2300, 260) * (1 - doux(prog(E.u, 3300, 500)));
+      let sx = focus.x, sy = focus.y - (V.mode === "loupe" ? 210 : 140);
+      if (V.mode === "zoom") { sx = 620; sy = 90; }
+      if (V.mode === "loupe") { sx = focus.x + 170; sy = focus.y - 240; }
+      if (V.mode === "boucle") { sx = 340; sy = 420; }
+      sx = clamp(sx, 300, 1150); sy = clamp(sy, 120, 700);
+      const nom = M.joueurs[heros];
+      const titre = { "Prend la tête": `${nom} prend la tête !`, "Repasse en tête": `${nom} repasse en tête !`, "Le coup décisif": `${nom} : le coup décisif`, "Sur le fil": `${nom}, sur le fil !`, "Tout misé, tout perdu": `${nom} : tout misé, tout perdu` }[fort.titre] ?? fort.titre;
+      const sous = victime !== null && enTete ? `devant ${M.joueurs[victime]} · question ${fort.q}` : `question ${fort.q} · ${fort.phrase}`;
+      S.sticker.style.background = "#" + COULEURS[heros];
+      S.sticker.innerHTML = `${titre}<small>${sous}</small>`;
+      placer(S.sticker, sx, sy, `rotate(-4deg) scale(${lerp(1.6, 1, sortie(clamp(montre * 3)))})`);
+      S.sticker.style.opacity = montre > 0 ? "1" : "0";
+    } else S.sticker.style.opacity = "0";
+    S.curseur.value = String(Math.round(t));
+  }
+
+  // Les fils dans la loupe ou l'encart : les mêmes, redessinés, les concernés en tête.
+  function peindreVue(S, q0, q1, map, vifs, fort, seulement, heros) {
+    const { M } = S;
+    M.joueurs.forEach((_, p) => {
+      const v = S.vueFils[p];
+      const garde = !seulement || vifs.has(p);
+      const h = p === heros;
+      v.fil.setAttribute("d", garde && q1 > q0 ? chemin(S, p, q0, q1, map) : "");
+      v.fil.setAttribute("opacity", fort && !vifs.has(p) ? "0.15" : h ? "1" : fort ? "0.55" : "1");
+      v.fil.setAttribute("stroke-width", h ? (seulement ? "7" : "5") : seulement ? "4" : "3");
+      const pt = map(q1, valeur(M, p, q1));
+      v.tete.setAttribute("cx", pt.x); v.tete.setAttribute("cy", pt.y);
+      v.tete.setAttribute("r", garde && q1 > q0 ? (h ? (seulement ? 19 : 13) : seulement ? 11 : 7) : 0);
+      v.tete.setAttribute("stroke", h ? "#ffc63d" : "#2b0f52");
+      v.tete.setAttribute("stroke-width", h ? 6 : 4);
+    });
+  }
+
+  // Le médaillon de qui passe devant : sa figure et son nom, accrochés à la loupe ou à l'encart.
+  function medaillon(S, p, x, y, k) {
+    const e = S.portrait;
+    if (p === null || k < 0.02) { e.style.opacity = "0"; return; }
+    if (e.dataset.qui !== String(p)) {
+      e.dataset.qui = String(p);
+      e.style.background = "#" + COULEURS[p];
+      e.innerHTML = Moteur.svgDeFigure(figureDe(S.M.joueurs[p]), { id: `${S.V.id}-portrait-${p}`, cadrage: "serre", label: S.M.joueurs[p] }) + `<b>${S.M.joueurs[p]}</b>`;
+    }
+    placer(e, x, y, `scale(${sortie(k).toFixed(3)}) rotate(${(-6 * (1 - k)).toFixed(1)}deg)`);
+    e.style.opacity = "1";
+  }
+
+  // Quand le passage a lieu, en ms depuis le début de la question (voir etatA).
+  function ucDe(V, seg, qf) {
+    if (!seg) return Infinity;
+    const rel = clamp(qf - (seg.q - 1));
+    if (V.mode === "boucle") return PAS * rel;
+    return rel < 0.4 ? 600 * (rel / 0.4) : 600 + 2000 * ((rel - 0.4) / 0.6);
+  }
+
+  // Où se croisent les deux premiers concernés pendant la question q (en question fractionnaire).
+  function croisement(M, fort, q) {
+    const [a, b] = fort.qui;
+    let best = q - 0.5, min = Infinity;
+    for (let i = 0; i <= 40; i++) { const qq = q - 1 + i / 40; const d = Math.abs(valeur(M, a, qq) - valeur(M, b, qq)); if (d < min) { min = d; best = qq; } }
+    return best;
+  }
+
+  // ---------- Le déroulé : reveal de chaque question, courbe sur les temps forts, fin de manche ----------
+  const REVEAL = 1500;
+  let ETAPES = [];
+  function etapesDe(S) {
+    const M = S.M, inst = installation(Q);
+    const E = []; let t = 0;
+    for (let q = 1; q <= Q; q++) {
+      const f = M.forts[q];
+      const raison = q <= inst ? "installation" : !f ? "calme" : q === Q ? "derniere" : "fort";
+      E.push({ type: "reveal", q, debut: t, duree: REVEAL, raison, fort: f }); t += REVEAL;
+      if (raison === "fort") { E.push({ type: "courbe", q, debut: t, duree: AVANT + FORT + APRES, fort: f }); t += AVANT + FORT + APRES; }
+    }
+    const T = tranches(M, "fin");
+    E.push({ type: "fin", debut: t, duree: T[Q - 1].debut + T[Q - 1].duree + 2200 });
+    return E;
+  }
+  function preparer() {
+    Q = ETAT.longueur;
+    // Une partie sans aucun temps fort après l'installation ne montrerait rien : on en tire une autre.
+    for (let essai = 0; essai < 40; essai++) {
+      const M = manche(ETAT.n, ETAT.graine);
+      if (Object.values(M.forts).some((f) => f.q > installation(Q) && f.q < Q)) break;
+      ETAT.graine += 1;
+    }
+    for (const S of scenes) {
+      ETAT.mode = "fin";
+      construire(S);
+      S.carte = el("div", "carte-reveal", S.racine);
+      ETAPES = etapesDe(S);
+      const der = ETAPES[ETAPES.length - 1];
+      S.tg = 0; S.fin = der.debut + der.duree; S.curseur.max = String(S.fin);
+      S.joue = true; S.attente = 0; S.etape = null; maj(S);
+      puces(S);
+      jouer(S);
+    }
+    document.querySelectorAll("#choix-n button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.n) === ETAT.n)));
+    document.querySelectorAll("#choix-l button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.l) === ETAT.longueur)));
+  }
+  function puces(S) {
+    const box = document.getElementById("puces"), M = S.M;
+    box.innerHTML = "";
+    ETAPES.filter((e) => e.type !== "courbe").forEach((e) => {
+      const b = el("button", "puce", box); b.type = "button";
+      if (e.type === "fin") { b.classList.add("fin"); b.innerHTML = "Fin<small>la courbe</small>"; b.title = "Fin de manche : la courbe entière"; }
+      else {
+        const f = M.forts[e.q];
+        if (e.raison === "installation") b.classList.add("installation");
+        if (f && e.raison === "fort") b.classList.add("fort");
+        if (f && e.raison !== "fort") b.classList.add("fort", "cache");
+        b.innerHTML = `Q${e.q}<small>${f ? (f.titre.includes("tête") ? "tête" : "mise") : e.raison === "installation" ? "…" : "·"}</small>`;
+        b.title = f ? `${f.titre} : ${f.phrase}` : e.raison === "installation" ? "La partie s'installe" : "Rien n'a basculé";
+      }
+      b.dataset.debut = String(e.debut);
+      b.onclick = () => { S.tg = e.debut; S.joue = true; maj(S); jouer(S); };
+    });
+  }
+  function jouer(S) {
+    const tg = S.tg;
+    const i = Math.max(0, ETAPES.findIndex((x) => tg < x.debut + x.duree));
+    const e = ETAPES[i === -1 ? ETAPES.length - 1 : i] ?? ETAPES[ETAPES.length - 1];
+    const suivante = ETAPES[ETAPES.indexOf(e) + 1];
+    if (S.etape !== e) {
+      S.etape = e;
+      if (e.type === "fin") { ETAT.mode = "fin"; S.T = tranches(S.M, "fin"); }
+      else { ETAT.mode = "question"; ETAT.q = e.q; S.T = tranches(S.M, "question"); }
+      const ici = e.type === "courbe" ? ETAPES[ETAPES.indexOf(e) - 1].debut : e.debut;
+      document.querySelectorAll("#puces .puce").forEach((b) => b.setAttribute("aria-current", String(Number(b.dataset.debut) === ici)));
+    }
+    const u = tg - e.debut;
+    if (e.type === "reveal") {
+      const M = S.M, f = e.fort;
+      const nom = f ? M.joueurs[f.qui[0]] : "";
+      const verdict = e.raison === "installation" ? `La partie s'installe (questions 1 à ${installation(Q)}) : pas de courbe`
+        : e.raison === "calme" ? "Rien n'a basculé : pas de courbe"
+        : e.raison === "derniere" ? `${nom} : ce sera pour la fin de manche`
+        : `${nom} ${f.titre === "Prend la tête" ? "prend la tête" : f.titre === "Repasse en tête" ? "repasse en tête" : ": tout misé, tout perdu"} → la courbe arrive`;
+      const vif = e.raison === "fort" || e.raison === "derniere";
+      const cle = `${e.q}:${verdict}`;
+      if (S.carte.dataset.cle !== cle) {
+        S.carte.dataset.cle = cle;
+        S.carte.innerHTML = `<div class="grand">Question ${e.q}</div><div class="quoi">le reveal : les tuiles, les trappes, la course au classement…</div><div class="verdict${vif ? " fort" : ""}"${vif ? ` style="background:#${COULEURS[f.qui[0]]}"` : ""}>${verdict}</div>`;
+      }
+      // La carte s'ouvre ; elle ne se fond que si la courbe la suit.
+      const sort = suivante?.type === "courbe" ? prog(u, REVEAL - 250, 250) : 0;
+      S.carte.style.opacity = String(Math.min(prog(u, 0, 200), 1 - sort));
+      if (suivante?.type === "courbe") { ETAT.mode = "question"; ETAT.q = e.q; S.t = 0; peindre(S); }
+    } else {
+      S.carte.style.opacity = "0";
+      S.t = u; peindre(S);
+    }
+    S.curseur.value = String(Math.round(tg));
+  }
+  const segN = document.getElementById("choix-n");
+  for (let n = 2; n <= 8; n++) { const b = el("button", "", segN); b.type = "button"; b.dataset.n = String(n); b.id = "n-" + n; b.textContent = String(n); b.setAttribute("aria-label", n + " joueurs"); b.onclick = () => { ETAT.n = n; preparer(); }; }
+  const segL = document.getElementById("choix-l");
+  for (const l of [5, 10, 15, 20]) { const b = el("button", "", segL); b.type = "button"; b.dataset.l = String(l); b.id = "l-" + l; b.textContent = String(l); b.setAttribute("aria-label", l + " questions"); b.onclick = () => { ETAT.longueur = l; preparer(); }; }
+  document.getElementById("autre").onclick = () => { ETAT.graine += 1; preparer(); };
+  for (const S of scenes) {
+    S.racine.closest("div:not(.cadre):not(.scene)").querySelector("[data-r]").onclick = () => { S.tg = 0; S.joue = true; maj(S); jouer(S); };
+    S.curseur.oninput = () => { S.tg = Number(S.curseur.value); S.joue = false; maj(S); jouer(S); };
+  }
+
+  let avant = performance.now();
+  function boucleRaf(now) {
+    const dt = Math.min(64, now - avant); avant = now;
+    for (const S of scenes) {
+      if (!S.joue || !S.visible) continue;
+      if (S.tg >= S.fin) { S.attente += dt; if (S.attente > 2500) { S.tg = 0; S.attente = 0; } }
+      else S.tg = Math.min(S.fin, S.tg + dt);
+      jouer(S);
+    }
+    requestAnimationFrame(boucleRaf);
+  }
+  preparer();
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) for (const S of scenes) { S.joue = false; maj(S); }
+  requestAnimationFrame(boucleRaf);
+  window.__deroule = { scenes, jouer, ETAT, etapes: () => ETAPES };
+})();
+</script>

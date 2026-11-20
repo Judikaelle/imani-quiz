@@ -1,0 +1,516 @@
+<title>Le Cadran des médailles</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Modak&display=swap">
+<style>
+/* Mise en page : trois scènes 2:1 du même cadran (tout le monde avance au pas de
+   l'horloge, chacun s'arrête à son temps). Seule change la façon de fêter les
+   arrivées : médailles au cou, podium, projecteurs. */
+:root {
+  color-scheme: dark;
+  --fond: #1a0e2e;
+  --fond-2: #140a24;
+  --carte: #291645;
+  --encre: #ffeaf6;
+  --sourd: #b795d8;
+  --trait: #3d2560;
+  --or: #ffc63d;
+  --argent: #dfe3ee;
+  --bronze: #e0915a;
+  --vert: #2ecc7e;
+  --rouge: #ff5a63;
+  --magie: #a46bff;
+  --nuit: #2b0f52;
+  --affiche: "Modak", "Baloo 2", system-ui, sans-serif;
+  --texte: "Geist", ui-sans-serif, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--fond); color: var(--encre); font-family: var(--texte); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; }
+.page { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+header { padding-top: 40px; display: grid; gap: 12px; }
+.sur-titre { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--sourd); font-weight: 600; }
+h1 { font-family: var(--affiche); font-weight: 400; font-size: clamp(44px, 8vw, 84px); line-height: .92; margin: 0;
+  -webkit-text-stroke: 3px var(--nuit); paint-order: stroke fill; color: var(--or); text-wrap: balance; }
+h2 { font-family: var(--affiche); font-weight: 400; font-size: clamp(30px, 4.6vw, 44px); line-height: 1; margin: 0; text-wrap: balance; }
+h3 { font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--sourd); margin: 0 0 6px; font-weight: 600; }
+p { margin: 0; }
+.chapeau { max-width: 68ch; font-size: 17px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--fond); }
+.reglages { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--fond) 92%, transparent);
+  backdrop-filter: blur(6px); border-bottom: 1px solid var(--trait);
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 10px max(16px, env(safe-area-inset-left, 0px)); }
+.reglages .ligne { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.groupe { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.groupe > span { font-size: 12px; color: var(--sourd); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.seg { display: inline-flex; border: 2px solid var(--trait); border-radius: 999px; overflow: hidden; background: var(--fond-2); }
+.seg button { font: inherit; font-weight: 800; font-size: 14px; color: var(--sourd); background: none; border: 0; padding: 5px 11px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.seg button[aria-pressed="true"] { background: var(--or); color: var(--nuit); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--magie); outline-offset: 2px; }
+.prop { display: grid; gap: 14px; }
+.prop-tete { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.lettre { font-family: var(--affiche); font-size: 36px; line-height: 1; color: var(--nuit); background: var(--or); border-radius: 12px; width: 48px; height: 48px; display: grid; place-items: center; flex: none; }
+.prop-tete div { min-width: 0; flex: 1; display: grid; gap: 4px; }
+.prop-tete p { color: var(--sourd); max-width: 76ch; }
+.cadre { overflow-x: auto; border-radius: 22px; }
+.scene { container-type: inline-size; position: relative; width: 100%; min-width: 640px; aspect-ratio: 2 / 1; overflow: hidden; border-radius: 22px; border: 3px solid var(--trait);
+  background: radial-gradient(ellipse 70% 55% at 50% 100%, color-mix(in srgb, var(--magie) 20%, transparent), transparent 70%), #1d1033; }
+.scene > * { position: absolute; left: 0; top: 0; }
+.calque { width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.commandes { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.bouton { font: inherit; font-weight: 800; font-size: 14px; background: var(--carte); color: var(--encre); border: 2px solid var(--trait); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.temps { flex: 1; min-width: 160px; accent-color: var(--or); }
+.avis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .avis { grid-template-columns: 1fr; } }
+.avis div { background: var(--carte); border-radius: 14px; padding: 12px 14px; }
+.avis ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
+.note { background: var(--fond-2); border: 2px dashed var(--trait); border-radius: 18px; padding: 16px 20px; display: grid; gap: 8px; }
+.note p { max-width: 76ch; }
+.reco { background: var(--carte); border: 2px solid var(--or); border-radius: 18px; padding: 16px 20px; display: grid; gap: 8px; }
+.reco p { max-width: 76ch; }
+.legende { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font-size: 14px; color: var(--sourd); }
+.legende span { display: inline-flex; align-items: center; gap: 8px; }
+.legende i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--nuit); display: inline-block; }
+
+/* Pièces de la scène — 1 u = 1/1600 de la largeur */
+.acteur { width: 6.25cqw; height: 6.25cqw; transform-origin: 50% 80%; }
+.acteur svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.acteur .halo { position: absolute; inset: -40%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--or) 45%, transparent), transparent 62%); z-index: -1; }
+.plaque { transform: translate(-50%, 0); white-space: nowrap; display: flex; align-items: center; gap: .45cqw; z-index: 50;
+  background: var(--fond-2); border: .15cqw solid var(--trait); border-radius: 999px; padding: .2cqw .8cqw; font-size: 1.4cqw; font-weight: 800; }
+.plaque.v { background: var(--vert); color: var(--nuit); }
+.plaque.r { background: var(--rouge); color: var(--nuit); }
+.plaque.moi { border-color: var(--or); }
+.tuile { transform: translate(-50%, -50%); background: var(--vert); color: var(--nuit); border-radius: 1.4cqw; box-shadow: 0 0 0 .3cqw var(--encre); font-weight: 900; font-size: 1.9cqw; padding: .5cqw 1.1cqw; }
+.horloge { transform: translate(-50%, -50%); font-family: var(--affiche); font-size: 5.2cqw; line-height: 1; color: var(--encre); -webkit-text-stroke: .35cqw var(--nuit); paint-order: stroke fill; font-variant-numeric: tabular-nums; z-index: 60; white-space: nowrap; display: grid; justify-items: center; transition: color .25s; }
+.horloge small { font-family: var(--texte); font-size: 1.2cqw; -webkit-text-stroke: 0; color: var(--or); letter-spacing: .12em; text-transform: uppercase; font-weight: 800; }
+.drapeau { transform: translate(-50%, -100%); font-weight: 900; font-size: 1.3cqw; background: var(--encre); color: var(--nuit); border-radius: .5cqw; padding: .05cqw .5cqw; z-index: 65; white-space: nowrap; font-variant-numeric: tabular-nums; opacity: 0; }
+.sticker { transform: translate(-50%, -50%); white-space: nowrap; color: var(--nuit); border-radius: .8cqw; padding: .35cqw .9cqw;
+  font-family: var(--affiche); font-size: 2.2cqw; line-height: 1.1; box-shadow: 0 0 0 .25cqw #fff, 0 .5cqw .8cqw rgba(0,0,0,.4); z-index: 80; opacity: 0; }
+.sticker.petit { font-size: 1.5cqw; padding: .2cqw .7cqw; border-radius: .6cqw; box-shadow: 0 0 0 .18cqw #fff, 0 .3cqw .5cqw rgba(0,0,0,.4); }
+
+/* La médaille : un ruban en V et un disque frappé du rang. Au-delà de la 3e, une
+   pastille sombre « 4ᵉ », sans ruban. */
+.medaille { width: 3cqw; height: 4.2cqw; transform: translate(-50%, -30%); z-index: 75; opacity: 0; pointer-events: none; }
+.medaille::before, .medaille::after { content: ""; position: absolute; top: 0; width: 1.05cqw; height: 2.3cqw; background: var(--ruban, #6d8bff); border: .12cqw solid var(--nuit); }
+.medaille::before { left: .45cqw; transform: skewX(18deg); }
+.medaille::after { right: .45cqw; transform: skewX(-18deg); background: var(--ruban-2, #ff5a63); }
+.medaille b { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 2.7cqw; height: 2.7cqw; border-radius: 50%; z-index: 1;
+  background: radial-gradient(circle at 35% 30%, #fff8, transparent 45%), var(--metal); border: .18cqw solid var(--nuit);
+  display: grid; place-items: center; font-family: var(--affiche); font-weight: 400; font-size: 1.7cqw; line-height: 1; color: var(--nuit);
+  box-shadow: inset 0 0 0 .25cqw color-mix(in srgb, var(--metal) 60%, #000 20%); }
+.medaille.simple { height: 2.4cqw; }
+.medaille.simple::before, .medaille.simple::after { display: none; }
+.medaille.simple b { width: 2.4cqw; height: 2.4cqw; font-family: var(--texte); font-weight: 900; font-size: 1.15cqw; color: var(--encre); background: var(--carte); box-shadow: none; border-color: var(--trait); }
+
+/* Le podium */
+.podium { z-index: 15; opacity: 0; }
+.marche { position: absolute; transform: translateX(-50%); border: .25cqw solid var(--nuit); border-bottom: 0; border-radius: .9cqw .9cqw 0 0;
+  display: grid; justify-items: center; align-content: start; padding-top: .3cqw; font-family: var(--affiche); font-size: 3cqw; line-height: 1; color: var(--nuit);
+  background: radial-gradient(circle at 50% 0%, #fff6, transparent 60%), var(--metal); }
+</style>
+
+<div class="page">
+  <header>
+    <div class="sur-titre">Tricky Quiz · l'Arène du Multijoueur · propositions du 18 novembre 2026</div>
+    <h1>Le Cadran des médailles</h1>
+    <p class="chapeau">Le tour de l'arène en cadran : tout le monde avance à la même vitesse, au pas de l'horloge, et chacun s'arrête quand l'horloge atteint son temps de réponse. La première personne à s'arrêter a répondu la plus vite. Les trois scènes fêtent les arrivées chacune à sa façon, avec l'or, l'argent et le bronze. Elles démarrent à l'allure « Posée ».</p>
+    <div class="legende" aria-label="Les médailles">
+      <span><i style="background:var(--or)"></i>Or · 1</span>
+      <span><i style="background:var(--argent)"></i>Argent · 2</span>
+      <span><i style="background:var(--bronze)"></i>Bronze · 3</span>
+      <span><i style="background:var(--carte);border-color:var(--trait)"></i>4ᵉ, 5ᵉ… une pastille</span>
+    </div>
+  </header>
+
+  <div class="reglages" role="region" aria-label="Réglages communs">
+    <div class="ligne">
+      <div class="groupe"><span id="lbl-k">Coureurs</span><div class="seg" id="choix-k" role="group" aria-labelledby="lbl-k"></div></div>
+      <div class="groupe"><span id="lbl-e">Écart</span><div class="seg" id="choix-e" role="group" aria-labelledby="lbl-e">
+        <button type="button" id="e-large" data-e="large">Large</button><button type="button" id="e-serre" data-e="serre">Photo-finish</button><button type="button" id="e-egal" data-e="egal">Ex æquo</button></div></div>
+      <div class="groupe"><span id="lbl-a">Allure</span><div class="seg" id="choix-a" role="group" aria-labelledby="lbl-a">
+        <button type="button" id="a-1" data-a="1">Celle du jeu</button><button type="button" id="a-2" data-a="2.5">Posée</button><button type="button" id="a-4" data-a="4">Lente</button></div></div>
+    </div>
+  </div>
+
+  <section class="note" aria-labelledby="t-note">
+    <h3 id="t-note">Ce qui est commun aux trois</h3>
+    <p>Les anneaux sont gradués en secondes. Pas d'aiguille ni de ligne : on ne voit que les coureurs le long de la course. Tant que personne ne s'est arrêté, rien ne distingue les coureurs : la course ne trahit pas le classement avant qu'il tombe. À chaque arrêt, un drapeau se plante avec le temps exact, et la médaille tombe. Deux personnes à égalité au centième partagent la même médaille, et la suivante prend la place d'après (or, or, bronze) : c'est l'écart « Ex æquo ».</p>
+  </section>
+
+  <div id="props" style="display:grid;gap:56px"></div>
+
+  <section class="reco" aria-labelledby="t-reco">
+    <h3 id="t-reco">Mon avis</h3>
+    <p><b>B, Le Podium</b> : c'est le signe que tout le monde lit sans explication, à deux comme à six. Il montre aussi les trois premières places en même temps, quand les autres scènes les étalent sur le cadran.</p>
+    <p>Le plus fort serait B avec la chute de médaille et l'arc allumé de A. Le podium fait le classement, et l'arc doré dit combien de temps a pris la plus rapide. Les projecteurs de C font le plus de spectacle, mais ils assombrissent l'arène à chaque arrêt, ce qui fatigue sur huit questions.</p>
+  </section>
+</div>
+
+<script src="moteur.js"></script>
+<script src="bataille.js"></script>
+<script>
+(() => {
+  "use strict";
+  const NOMS = ["Tony", "Pierre", "Léa", "Sami", "Inès", "Malo", "Jade", "Noé"];
+  const ORDRE_DES_JUSTES = [0, 2, 5, 1, 6, 3];
+  const TEMPS = {
+    large: [4200, 2100, 6800, 3300, 7900, 5600],
+    serre: [3610, 3420, 6800, 4100, 7900, 5600],
+    egal: [3420, 3420, 6800, 4100, 7900, 5600],
+  };
+  const ETAT = { k: 4, ecart: "large", allure: 2.5 };
+  const L = 1600, H = 800, MARGE = 40, K = 0.6;
+  const U = (v) => (v / 16).toFixed(3) + "cqw";
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const prog = (t, a, d) => clamp((t - a) / d);
+  const doux = (p) => (p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2);
+  const sortie = (p) => 1 - (1 - p) ** 3;
+  // Un rebond amorti, pour la médaille qui tombe et la marche qui se pose.
+  const rebond = (p) => (p >= 1 ? 1 : 1 - Math.cos(p * Math.PI * 2.5) * (1 - p) ** 2);
+  function versLeLong(a, b, p, courbe) {
+    const e = doux(p), x = a.x + (b.x - a.x) * e, y = a.y + (b.y - a.y) * e, dec = Math.sin(Math.PI * p) * courbe;
+    return { x: x - (b.y - a.y) * dec, y: y + (b.x - a.x) * dec };
+  }
+  const el = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
+  const svg = (t, p) => { const e = document.createElementNS("http://www.w3.org/2000/svg", t); if (p) p.appendChild(e); return e; };
+  const placer = (e, x, y, extra = "", base = "translate(-50%, -50%)") => { e.style.left = U(x); e.style.top = U(y); e.style.transform = base + " " + extra; };
+  const N = 8, OUV = Math.PI, R = 560, CY = 178 + MARGE + R;
+  const siegeDe = (i) => { const phi = -OUV / 2 + (OUV * (i + 0.5)) / N; return { x: 800 + R * Math.sin(phi), y: CY - R * Math.cos(phi) }; };
+  const arc = (dec) => { const r = R + dec, p = OUV / 2 + 0.05; return `M${800 - r * Math.sin(p)},${CY - r * Math.cos(p)} A${r},${r} 0 0 1 ${800 + r * Math.sin(p)},${CY - r * Math.cos(p)}`; };
+  const pointille = (d, op = 0.22, w = 7, coul = "#ffeaf6", pas = 17) => `<path d="${d}" fill="none" stroke="${coul}" stroke-opacity="${op}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="0 ${pas}"/>`;
+  const TUILE = { x: 800, y: 510 };
+  const ECART = 34;
+  const rayonDe = (k) => R - 150 - k * ECART;
+  const angleDe = (a) => -OUV / 2 + OUV * (0.12 + 0.76 * a);
+  const pointDe = (k, a) => { const r = rayonDe(k), phi = angleDe(a); return { x: 800 + r * Math.sin(phi), y: CY - r * Math.cos(phi) - 20 }; };
+  const chemin = (k, a0, a1, pas = 48) => { let d = ""; const n = Math.max(1, Math.round(pas * (a1 - a0))); for (let i = 0; i <= n; i++) { const q = pointDe(k, lerp(a0, a1, i / n)); d += `${i ? "L" : "M"}${q.x.toFixed(1)},${(q.y + 26).toFixed(1)}`; } return d; };
+
+  // Les métaux, par rang (0 = or). Au-delà, une pastille.
+  const METAUX = [
+    { nom: "or", coul: "#ffc63d", ruban: ["#ff5a63", "#ff8f6b"], titre: "Médaille d'or" },
+    { nom: "argent", coul: "#dfe3ee", ruban: ["#6d8bff", "#1fb8de"], titre: "Argent" },
+    { nom: "bronze", coul: "#e0915a", ruban: ["#2ecc7e", "#9be15d"], titre: "Bronze" },
+  ];
+
+  function course() {
+    const justes = ORDRE_DES_JUSTES.slice(0, ETAT.k);
+    const reponses = {};
+    NOMS.forEach((nom, i) => {
+      const k = justes.indexOf(i);
+      reponses[nom] = k >= 0 ? { correct: true, choice: "Canberra", ms: TEMPS[ETAT.ecart][k], confidence: "medium" } : { correct: false, choice: "Sydney", ms: 5000, confidence: "medium" };
+    });
+    const tries = justes.map((i) => NOMS[i]).sort((a, b) => reponses[a].ms - reponses[b].ms);
+    const vitesse = reponses[tries[0]].ms < reponses[tries[1]].ms ? tries[0] : null;
+    const b = Bataille.batailleDe({ reponses, ordre: NOMS, vitesse });
+    // Le rang : combien ont répondu strictement plus vite. Les ex æquo le partagent.
+    const rang = Object.fromEntries(b.couloirs.map((u) => [u, b.couloirs.filter((v) => b.temps[v] < b.temps[u]).length]));
+    const max = Math.max(...b.couloirs.map((x) => b.temps[x]));
+    return { b, reponses, rang, max, justes: justes.map((i) => NOMS[i]), f: ETAT.allure };
+  }
+  // L'allure étire toute la bataille : son horloge, ses arrivées, son ralenti.
+  const horloge = (C, t) => Bataille.horlogeDe(C.b, t / C.f);
+  const arret = (C, u) => C.b.arrivees[u] * C.f;
+  const duree = (C) => C.b.duree * C.f;
+  // Au pas de l'horloge : la même vitesse pour tout le monde, jusqu'à son temps.
+  const avancee = (C, u, t) => Math.min(horloge(C, Math.max(0, t)), C.b.temps[u]) / C.max;
+  const MISE_EN_PLACE = 900, RETOUR = 700, SAUT = 650, CHUTE_DE_MEDAILLE = 380;
+
+  // ---------- Les trois façons de fêter les arrivées ----------
+  const VARIANTES = [
+    {
+      id: "cou", nom: "Les Médailles au cou",
+      pitch: "À son arrêt, la figure fait un petit bond de joie et la médaille lui tombe au cou. Une couronne de grains éclate de sa couleur, et l'anneau qu'elle a parcouru s'allume en or, en argent ou en bronze. L'or a donc l'arc le plus court : c'est la mesure de son temps. La médaille reste au cou jusqu'à la place.",
+      pour: ["Tout reste sur le cadran : on lit les temps et les places au même endroit.", "La médaille suit la figure jusqu'à son siège, et s'y voit encore au classement."],
+      contre: ["Les trois premières places sont éparpillées sur trois anneaux.", "Une médaille, c'est petit : à huit, il faut chercher l'or."],
+      mode: "cou",
+    },
+    {
+      id: "podium", nom: "Le Podium",
+      pitch: "Un podium d'or, d'argent et de bronze se lève au milieu de l'arène, là où était la réponse. Quand l'horloge atteint son temps, la figure saute de son anneau sur sa marche, médaille au cou : l'or au milieu et plus haut, l'argent à gauche, le bronze à droite. À partir de la 4ᵉ place, on reste sur l'anneau avec son drapeau.",
+      pour: ["Le signe que tout le monde connaît, sans rien expliquer.", "Les trois premières places se lisent d'un coup d'œil, côte à côte."],
+      contre: ["Le podium prend la place de la réponse au milieu.", "En cas d'égalité au centième, deux figures se serrent sur la même marche."],
+      mode: "podium",
+    },
+    {
+      id: "projecteurs", nom: "Les Projecteurs",
+      pitch: "Chaque arrêt allume un projecteur de sa couleur, qui tombe d'en haut sur la figure. Pour l'or, l'arène s'assombrit un instant autour d'elle et un grand « Médaille d'or » claque. L'argent et le bronze ont un faisceau plus fin et une étiquette plus petite. Les trois faisceaux restent allumés jusqu'à la fin de la course.",
+      pour: ["L'or est fêté comme un événement : impossible de le rater.", "Les trois faisceaux restent : à la fin, on voit d'un coup où sont les médailles."],
+      contre: ["Assombrir l'arène à chaque question peut lasser.", "Des faisceaux qui traversent les gradins, c'est chargé à six coureurs."],
+      mode: "projecteurs",
+    },
+  ];
+
+  // Les marches du podium : centre x, hauteur. Le dessus d'une marche est à BASE − h.
+  const BASE = 706;
+  const MARCHES = [{ x: 800, h: 100, w: 124 }, { x: 670, h: 68, w: 118 }, { x: 930, h: 46, w: 118 }];
+  const surLaMarche = (r, j = 0, n = 1) => { const M = MARCHES[r]; return { x: M.x + (j - (n - 1) / 2) * 46, y: BASE - M.h - 44 }; };
+
+  const scenes = [];
+  const props = document.getElementById("props");
+  VARIANTES.forEach((V, k) => {
+    const sec = el("section", "prop", props);
+    sec.setAttribute("aria-labelledby", "t-" + V.id);
+    sec.innerHTML = `<div class="prop-tete"><span class="lettre" aria-hidden="true">${String.fromCharCode(65 + k)}</span><div><h2 id="t-${V.id}">${V.nom}</h2><p>${V.pitch}</p></div></div>
+      <div class="cadre"><div class="scene" role="img" aria-label="${V.nom} : le cadran des médailles"></div></div>
+      <div class="commandes"><button class="bouton" type="button" data-r>↺ Rejouer</button><button class="bouton" type="button" data-p>Pause</button><input class="temps" type="range" min="0" max="1000" value="0" aria-label="Moment de la course ${V.nom}" id="t-${V.id}-temps"></div>
+      <div class="avis"><div><h3>Pour</h3><ul>${V.pour.map((x) => `<li>${x}</li>`).join("")}</ul></div><div><h3>Contre</h3><ul>${V.contre.map((x) => `<li>${x}</li>`).join("")}</ul></div></div>`;
+    const S = { V, racine: sec.querySelector(".scene"), curseur: sec.querySelector(".temps"), t: -MISE_EN_PLACE - 300, joue: true, attente: 0, visible: false };
+    sec.querySelector("[data-r]").onclick = () => { S.t = -MISE_EN_PLACE - 300; S.joue = true; maj(S); };
+    sec.querySelector("[data-p]").onclick = () => { S.joue = !S.joue; maj(S); };
+    S.curseur.oninput = () => { S.t = Number(S.curseur.value) - MISE_EN_PLACE - 300; S.joue = false; maj(S); peindre(S); };
+    S.bp = sec.querySelector("[data-p]");
+    new IntersectionObserver((es) => es.forEach((e) => (S.visible = e.isIntersecting)), { threshold: 0.2 }).observe(S.racine);
+    scenes.push(S);
+  });
+  const maj = (S) => (S.bp.textContent = S.joue ? "Pause" : "Lecture");
+
+  function medaille(r, parent) {
+    const m = el("div", "medaille" + (r >= 3 ? " simple" : ""), parent);
+    const M = METAUX[r];
+    if (M) { m.style.setProperty("--metal", M.coul); m.style.setProperty("--ruban", M.ruban[0]); m.style.setProperty("--ruban-2", M.ruban[1]); }
+    m.innerHTML = `<b>${r >= 3 ? r + 1 + "ᵉ" : r + 1}</b>`;
+    return m;
+  }
+
+  function construire(S) {
+    const C = course(), V = S.V, b = C.b;
+    S.C = C;
+    const r = S.racine;
+    const n = b.couloirs.length;
+    let defs = `<defs>`;
+    METAUX.forEach((M) => { defs += `<linearGradient id="${V.id}-f-${M.nom}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${M.coul}" stop-opacity="0"/><stop offset=".35" stop-color="${M.coul}" stop-opacity=".35"/><stop offset="1" stop-color="${M.coul}" stop-opacity=".7"/></linearGradient>`; });
+    defs += `</defs>`;
+    let decor = `${defs}<g data-faisceaux></g>${pointille(arc(78))}${pointille(arc(-70), 0.12)}<g data-decor>`;
+    for (let k = 0; k < n; k++) decor += pointille(chemin(k, 0, 1), 0.22, 6, "#2ecc7e");
+    // Les graduations : une par seconde, à l'extérieur des anneaux.
+    for (let s = 0; s * 1000 <= C.max; s++) {
+      const p = (s * 1000) / C.max, phi = angleDe(p), r0 = rayonDe(0) + 22, r1 = rayonDe(0) + (s % 2 ? 34 : 46);
+      const x0 = 800 + r0 * Math.sin(phi), y0 = CY - r0 * Math.cos(phi) + 6, x1 = 800 + r1 * Math.sin(phi), y1 = CY - r1 * Math.cos(phi) + 6;
+      decor += `<path d="M${x0},${y0} L${x1},${y1}" stroke="#ffeaf6" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>`;
+      if (s % 2 === 0) { const r2 = rayonDe(0) + 70; decor += `<text x="${800 + r2 * Math.sin(phi)}" y="${CY - r2 * Math.cos(phi) + 14}" fill="#ffeaf6" fill-opacity=".7" font-size="24" font-weight="800" text-anchor="middle" font-family="Geist, sans-serif">${s} s</text>`; }
+    }
+    decor += `</g><g data-arcs></g><g data-eclats></g>`;
+    r.innerHTML = `<svg class="calque" viewBox="0 0 ${L} ${H}" aria-hidden="true">${decor}</svg>`;
+    S.decor = r.querySelector("[data-decor]");
+    S.arcs = r.querySelector("[data-arcs]");
+    S.eclats = r.querySelector("[data-eclats]");
+    S.faisceaux = r.querySelector("[data-faisceaux]");
+    const t = el("div", "tuile", r); t.textContent = "Canberra"; placer(t, TUILE.x, TUILE.y);
+    S.tuile = t;
+    // Le podium, au milieu, là où était la réponse.
+    S.podium = null;
+    if (V.mode === "podium") {
+      S.podium = el("div", "podium", r);
+      S.podium.style.width = "0"; S.podium.style.height = "0";
+      MARCHES.forEach((M, k) => {
+        const m = el("div", "marche", S.podium);
+        m.style.setProperty("--metal", METAUX[k].coul);
+        m.style.left = U(M.x); m.style.top = U(BASE - M.h); m.style.width = U(M.w); m.style.height = U(M.h);
+        m.textContent = String(k + 1);
+      });
+    }
+    S.horloge = el("div", "horloge", r); S.horloge.innerHTML = `<span></span><small>Photo-finish</small>`;
+    S.chrono = S.horloge.firstChild; S.ralenti = S.horloge.lastChild;
+    // Combien partagent chaque rang (pour serrer deux ex æquo sur une marche).
+    const parRang = {};
+    for (const u of b.couloirs) (parRang[C.rang[u]] ||= []).push(u);
+    S.acteurs = NOMS.map((nom, i) => {
+      const s = siegeDe(i);
+      const juste = C.justes.includes(nom);
+      const fig = Moteur.figureTiree("joueur:" + nom);
+      const a = el("div", "acteur", r);
+      a.innerHTML = (i === 0 ? `<div class="halo"></div>` : "") + Moteur.svgDeFigure(fig, { id: `${V.id}${i}`, cadrage: "serre", label: nom });
+      if (!juste) a.style.filter = "grayscale(.85) brightness(.8)";
+      const p = el("div", "plaque" + (juste ? " v" : " r") + (i === 0 ? " moi" : ""), r);
+      p.innerHTML = `<span>${nom}${i === 0 ? " (toi)" : ""}</span>`;
+      placer(p, s.x, s.y + 16, "", "translate(-50%, 0)");
+      const kk = C.justes.indexOf(nom);
+      const A = { nom, i, juste, a, siege: { x: s.x, y: s.y - 46 }, depart: { x: TUILE.x + (kk - (C.justes.length - 1) / 2) * 56, y: TUILE.y - 20 }, couleur: "#" + fig.couleur };
+      if (juste) {
+        const rg = C.rang[nom], M = METAUX[rg];
+        A.rang = rg;
+        A.k = b.couloirs.indexOf(nom);
+        A.arret = arret(C, nom);
+        A.drapeau = el("div", "drapeau", r);
+        A.drapeau.textContent = Bataille.auCentieme(C.reponses[nom].ms);
+        A.medaille = medaille(rg, r);
+        if (rg < 3 && V.mode === "podium") { const pairs = parRang[rg]; A.marche = surLaMarche(rg, pairs.indexOf(nom), pairs.length); }
+        if (M && V.mode === "cou") {
+          A.arc = svg("path", S.arcs);
+          A.arc.setAttribute("fill", "none"); A.arc.setAttribute("stroke", M.coul); A.arc.setAttribute("stroke-width", "12");
+          A.arc.setAttribute("stroke-linecap", "round"); A.arc.setAttribute("stroke-dasharray", "0 16");
+          A.arc.setAttribute("d", chemin(A.k, 0, avancee(C, nom, A.arret + 1), 80));
+        }
+        // La couronne de grains, de la couleur du métal (ou de la figure, au-delà).
+        A.grains = [];
+        const nb = rg === 0 ? 14 : 10;
+        for (let g = 0; g < nb; g++) { const c = svg("circle", S.eclats); c.setAttribute("fill", M ? M.coul : A.couleur); c.setAttribute("r", "0"); A.grains.push({ c, ang: (g / nb) * Math.PI * 2 + 0.3 }); }
+        // Une seule étiquette par métal : les ex æquo y sont nommés ensemble.
+        const qui = parRang[rg].join(" et "), premiere = parRang[rg][0] === nom;
+        if (M && V.mode === "projecteurs") {
+          A.faisceau = svg("polygon", S.faisceaux);
+          A.faisceau.setAttribute("fill", `url(#${V.id}-f-${M.nom})`);
+        }
+        if (M && V.mode === "projecteurs" && premiere) {
+          A.etiquette = el("div", "sticker" + (rg === 0 ? "" : " petit"), r);
+          A.etiquette.style.background = M.coul;
+          A.etiquette.textContent = M.titre + " · " + qui + (rg === 0 && b.eclair ? " ⚡" : "");
+        }
+        if (M && V.mode !== "projecteurs" && rg === 0 && premiere) {
+          A.etiquette = el("div", "sticker", r);
+          A.etiquette.style.background = M.coul;
+          A.etiquette.textContent = M.titre + " · " + qui + (b.eclair ? " ⚡" : "");
+        }
+      }
+      return A;
+    });
+    S.or = S.acteurs.filter((A) => A.juste && A.rang === 0);
+    S.fin = duree(C) + RETOUR + n * 120 + SAUT + 1800;
+    S.curseur.max = String(S.fin + MISE_EN_PLACE + 300);
+  }
+
+  // Le point où la figure s'est arrêtée sur son anneau.
+  const pointDArret = (S, A) => pointDe(A.k, avancee(S.C, A.nom, A.arret + 1));
+
+  function pose(S, A, t) {
+    const { C, V } = S;
+    if (t < 0) {
+      const p = prog(t, -MISE_EN_PLACE, MISE_EN_PLACE - 100);
+      const pos = versLeLong(A.depart, pointDe(A.k, 0), p, 0.1);
+      return { x: pos.x, y: pos.y - Math.sin(Math.PI * p) * 60, s: K, rot: 0 };
+    }
+    const fin = duree(C) + A.k * 120;
+    // Où elle se trouve avant de rentrer : sur sa marche, ou à son arrêt.
+    const surLaMarche = A.marche && t >= A.arret;
+    const ici = surLaMarche ? { x: A.marche.x, y: A.marche.y, s: 0.72 } : null;
+    if (t < fin) {
+      if (surLaMarche) {
+        const p = prog(t, A.arret, SAUT);
+        const de = pointDArret(S, A);
+        const pos = versLeLong(de, ici, p, 0.08);
+        const ecrase = p >= 1 ? Math.max(0, 1 - (t - A.arret - SAUT) / 260) : 0;
+        return { x: pos.x, y: pos.y - Math.sin(Math.PI * p) * 150, s: lerp(K, ici.s, p) * (1 - 0.12 * ecrase), sy: 1 + 0.18 * ecrase, rot: 0 };
+      }
+      const q = pointDe(A.k, avancee(C, A.nom, t));
+      const roule = t < A.arret;
+      if (roule) return { x: q.x, y: q.y, s: K, rot: 9 + Math.sin(t / 140 + A.k) * 2.5 };
+      // Arrêtée : un seul bond de joie, plus haut pour l'or. Jamais pendant la course.
+      const pj = prog(t, A.arret, 420), haut = A.rang === 0 ? 46 : A.rang < 3 ? 30 : 14;
+      return { x: q.x, y: q.y - Math.sin(Math.PI * pj) * haut, s: K, rot: 0 };
+    }
+    const de = ici || pointDArret(S, A);
+    const p = prog(t, fin, RETOUR);
+    const pos = versLeLong(de, A.siege, p, 0.15);
+    return { x: pos.x, y: pos.y - Math.sin(Math.PI * p) * 110, s: lerp(ici ? ici.s : K, 1, doux(p)), rot: 0 };
+  }
+
+  function peindre(S) {
+    const { C, V } = S, t = S.t, b = C.b;
+    const visible = prog(t, -MISE_EN_PLACE, 400) * (1 - prog(t, duree(C), 600));
+    S.decor.style.opacity = String(visible); S.arcs.style.opacity = String(visible); 
+    S.tuile.style.opacity = String(1 - visible);
+    if (S.podium) {
+      const lev = sortie(prog(t, -MISE_EN_PLACE + 200, 600)) * (1 - prog(t, duree(C) + b.couloirs.length * 120 + RETOUR, 500));
+      S.podium.style.opacity = String(lev);
+      placer(S.podium, 0, (1 - lev) * 80, "", "");
+    }
+    const h = horloge(C, Math.max(0, t));
+    const enRalenti = b.ralenti && t / C.f >= b.ralenti.de && t / C.f < b.ralenti.a;
+    S.chrono.textContent = Bataille.auCentieme(t < 0 ? 0 : h);
+    S.ralenti.style.opacity = enRalenti ? "1" : "0";
+    // L'horloge prend la couleur de l'or un instant, quand il tombe.
+    const tOr = S.or.length ? S.or[0].arret : Infinity;
+    S.horloge.style.color = t >= tOr && t < tOr + 900 ? "var(--or)" : "var(--encre)";
+    if (V.mode === "podium") placer(S.horloge, 800, 762, "scale(.72)");
+    else placer(S.horloge, 800, 640);
+    S.horloge.style.opacity = String(visible);
+    // Les projecteurs : l'arène s'assombrit autour de l'or, un instant.
+    const ombre = V.mode === "projecteurs" ? Math.sin(Math.PI * prog(t, tOr, 1500)) * (t >= tOr ? 1 : 0) : 0;
+    for (const A of S.acteurs) {
+      let p = { x: A.siege.x, y: A.siege.y, s: 1, rot: 0 };
+      if (A.juste) p = pose(S, A, t);
+      const sy = p.sy || 1;
+      placer(A.a, p.x, p.y, `scale(${p.s}, ${(p.s * sy).toFixed(3)}) rotate(${p.rot.toFixed(1)}deg)`);
+      A.a.style.zIndex = String(20 + Math.round(p.y / 10));
+      const dore = A.juste && A.rang === 0;
+      const base = A.juste ? "" : "grayscale(.85) brightness(.8)";
+      A.a.style.filter = ombre > 0.01 && !dore ? `${base} brightness(${(1 - 0.55 * ombre).toFixed(2)})` : base;
+      if (!A.juste) continue;
+      const passe = t >= A.arret;
+      // Le drapeau, planté à l'arrêt sur l'anneau.
+      const q = pointDArret(S, A);
+      placer(A.drapeau, q.x + 30, q.y - 44, `scale(${passe ? lerp(1.4, 1, sortie(prog(t, A.arret, 250))) : 0})`, "translate(-50%, -100%)");
+      A.drapeau.style.opacity = passe ? String(visible) : "0";
+      // La médaille tombe au cou ; sur le podium, elle tombe à l'atterrissage.
+      const tm = A.marche ? A.arret + SAUT - 120 : A.arret + 80;
+      const pm = prog(t, tm, CHUTE_DE_MEDAILLE);
+      const cou = { x: p.x, y: p.y + 14 * p.s };
+      placer(A.medaille, cou.x, cou.y - (1 - rebond(pm)) * 120, `scale(${(p.s / K * 0.9).toFixed(3)})`, "translate(-50%, -30%)");
+      A.medaille.style.opacity = t >= tm ? "1" : "0";
+      A.medaille.style.zIndex = String(21 + Math.round(p.y / 10));
+      // La couronne de grains.
+      const te = A.marche ? A.arret + SAUT : A.arret;
+      const pe = prog(t, te, 650);
+      const centre = A.marche ? { x: A.marche.x, y: A.marche.y + 10 } : { x: q.x, y: q.y + 6 };
+      const portee = A.rang === 0 ? 120 : A.rang < 3 ? 80 : 50;
+      for (const g of A.grains) {
+        const d = 30 + sortie(pe) * portee;
+        g.c.setAttribute("cx", (centre.x + Math.cos(g.ang) * d).toFixed(1));
+        g.c.setAttribute("cy", (centre.y + Math.sin(g.ang) * d * 0.8).toFixed(1));
+        g.c.setAttribute("r", t >= te && pe < 1 ? ((1 - pe) * (A.rang === 0 ? 9 : 6)).toFixed(1) : "0");
+      }
+      // L'anneau parcouru s'allume de son métal.
+      if (A.arc) A.arc.style.opacity = String(prog(t, A.arret, 500) * 0.9);
+      // Le faisceau tombe d'en haut, et reste.
+      if (A.faisceau) {
+        const pf = prog(t, A.arret, 260);
+        const reste = A.rang === 0 ? 0.75 : 0.5;
+        const op = t < A.arret ? 0 : lerp(1, reste, prog(t, A.arret + 260, 700)) * sortie(pf) * (1 - prog(t, duree(C), 500));
+        const larg = A.rang === 0 ? 74 : 50, sx = lerp(800, p.x, 0.7);
+        A.faisceau.setAttribute("points", `${sx - 14},-10 ${sx + 14},-10 ${p.x + larg},${p.y + 52} ${p.x - larg},${p.y + 52}`);
+        A.faisceau.style.opacity = op.toFixed(3);
+      }
+      // L'étiquette : « Médaille d'or » pour toutes les variantes, argent et bronze en C.
+      if (A.etiquette) {
+        const tt = A.marche ? A.arret + SAUT : A.arret + 120;
+        const vu = t >= tt && t < duree(C) + 200;
+        // Au milieu de l'arène, là où était la réponse : loin des drapeaux et des plaques.
+        const ex = V.mode === "podium" ? { x: 800, y: 456 } : [{ x: 800, y: 540 }, { x: 610, y: 582 }, { x: 990, y: 582 }][A.rang];
+        placer(A.etiquette, ex.x, ex.y, `rotate(${A.rang === 1 ? 5 : -6}deg) scale(${vu ? lerp(1.7, 1, sortie(prog(t, tt, 260))) : 0})`);
+        A.etiquette.style.opacity = vu ? "1" : "0";
+      }
+    }
+    S.curseur.value = String(Math.round(t + MISE_EN_PLACE + 300));
+  }
+
+  const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tout() {
+    for (const S of scenes) { construire(S); S.t = reduit ? duree(S.C) - 10 : -MISE_EN_PLACE - 300; S.joue = !reduit; S.attente = 0; maj(S); peindre(S); }
+    document.querySelectorAll("#choix-k button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.k) === ETAT.k)));
+    document.querySelectorAll("#choix-e button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.e === ETAT.ecart)));
+    document.querySelectorAll("#choix-a button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.a) === ETAT.allure)));
+  }
+  const segK = document.getElementById("choix-k");
+  for (let k = 2; k <= 6; k++) { const b = el("button", "", segK); b.type = "button"; b.id = "k-" + k; b.dataset.k = String(k); b.textContent = String(k); b.setAttribute("aria-label", k + " coureurs"); b.onclick = () => { ETAT.k = k; tout(); }; }
+  document.querySelectorAll("#choix-e button").forEach((b) => (b.onclick = () => { ETAT.ecart = b.dataset.e; tout(); }));
+  document.querySelectorAll("#choix-a button").forEach((b) => (b.onclick = () => { ETAT.allure = Number(b.dataset.a); tout(); }));
+
+  let avant = performance.now();
+  function boucle(now) {
+    const dt = Math.min(64, now - avant); avant = now;
+    for (const S of scenes) {
+      if (!S.joue || !S.visible) continue;
+      if (S.t >= S.fin) { S.attente += dt; if (S.attente > 1500) { S.t = -MISE_EN_PLACE - 300; S.attente = 0; } }
+      else S.t = Math.min(S.fin, S.t + dt);
+      peindre(S);
+    }
+    requestAnimationFrame(boucle);
+  }
+  tout();
+  requestAnimationFrame(boucle);
+  window.__tour = { scenes, peindre, duree, arret };
+})();
+</script>
