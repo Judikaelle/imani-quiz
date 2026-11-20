@@ -4432,3 +4432,411 @@ html[data-gamepad="on"] [data-touche="clavier"] {
     transition: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   L'ARÈNE — le projecteur de trois à huit, dans l'hémicycle
+   (components/multi/arene.tsx, lib/multi/arene.ts). Les unités de dessin
+   (1600 de large) y deviennent des cqw : 1 u = 1/16 cqw. Le peintre pose
+   left, top, transform et opacity ; ces règles ne font que l'habiller.
+   --------------------------------------------------------------------------- */
+.arene-salle {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 3px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 100%, color-mix(in srgb, var(--candy-magic) 20%, transparent), transparent 70%),
+    color-mix(in srgb, var(--card) 45%, var(--background));
+}
+.arene-monde {
+  position: absolute;
+  inset: 0;
+}
+.arene-monde > * {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.arene-calque {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.arene-calque--eclats {
+  z-index: 120;
+}
+.arene-gradin {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-opacity: 0.22;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 0 17;
+}
+.arene-gradin--bas {
+  stroke-opacity: 0.12;
+}
+.arene-projecteur {
+  fill: var(--candy-gold);
+  opacity: 0;
+}
+.arene-tuile {
+  z-index: 5;
+  background: var(--card);
+  border: 0.2cqw solid color-mix(in srgb, var(--foreground) 16%, transparent);
+  border-radius: 1.4cqw;
+  box-shadow: 0 0.38cqw 0 var(--candy-shadow);
+  transition: background-color 0.25s, box-shadow 0.25s;
+}
+.arene-tuile__texte {
+  position: absolute;
+  left: 1.1cqw;
+  right: 1.1cqw;
+  top: 0.7cqw;
+  font-weight: 900;
+  font-size: 1.9cqw;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Le plancher de la trappe de la Royale, posé dans le bas de la tuile : ses
+   classes (`trappe-plancher`, `trappe-trou`, `trappe-vantail`, `trappe-clac`)
+   font le dessin, et ces règles les branchent sur les attributs de la tuile,
+   comme `.trappe-dalle` le fait dans la Royale. */
+.arene-plancher {
+  position: absolute;
+  inset: 34% 3.5% 7% 3.5%;
+  min-height: 0;
+  margin: 0;
+}
+.arene-plancher .trappe-clac {
+  font-size: 2.6cqw;
+  -webkit-text-stroke: 0.5cqw var(--candy-ink);
+}
+.arene-tuile[data-tremble] {
+  animation: trappe-tremble 90ms linear infinite;
+}
+.arene-tuile[data-ouverte],
+.arene-tuile[data-refermee] {
+  background: radial-gradient(color-mix(in srgb, var(--card) 62%, #000), color-mix(in srgb, var(--card) 76%, #000) 75%);
+}
+.arene-tuile[data-ouverte] .trappe-trou,
+.arene-tuile[data-refermee] .trappe-trou {
+  opacity: 1;
+}
+.arene-tuile[data-ouverte] .trappe-vantail {
+  filter: brightness(0.45);
+  animation: trappe-battant 650ms cubic-bezier(0.55, 0, 0.7, 1.3) both;
+}
+.arene-tuile[data-ouverte] .trappe-vantail--g {
+  transform: rotateY(80deg);
+}
+.arene-tuile[data-ouverte] .trappe-vantail--d {
+  transform: rotateY(-80deg);
+}
+.arene-tuile[data-refermee] .trappe-vantail--g {
+  animation: trappe-referme-g 450ms cubic-bezier(0.3, 0, 0.3, 1) both;
+}
+.arene-tuile[data-refermee] .trappe-vantail--d {
+  animation: trappe-referme-d 450ms cubic-bezier(0.3, 0, 0.3, 1) both;
+}
+.arene-tuile[data-clac] .trappe-clac {
+  opacity: 1;
+  scale: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .arene-tuile[data-tremble],
+  .arene-tuile[data-ouverte] .trappe-vantail,
+  .arene-tuile[data-refermee] .trappe-vantail--g,
+  .arene-tuile[data-refermee] .trappe-vantail--d {
+    animation: none;
+  }
+}
+.arene-tuile--allumee {
+  box-shadow: 0 0 0 0.3cqw var(--candy-gold), 0 0 2.4cqw color-mix(in srgb, var(--candy-gold) 55%, transparent);
+}
+.arene-tuile--juste {
+  background: var(--candy-win);
+  color: var(--candy-ink);
+  box-shadow: 0 0 0 0.3cqw var(--foreground), 0 0 3cqw color-mix(in srgb, var(--candy-win) 70%, transparent);
+}
+/* « Si c'est ça » sous la tuile, et non dessus : la bulle cachait les figures posées. */
+.arene-tuile .multi-si {
+  bottom: auto;
+  top: calc(100% + 0.5cqw);
+}
+.arene-figure {
+  width: 6.25cqw;
+  height: 6.25cqw;
+  transform-origin: 50% 80%;
+}
+.arene-figure--partie {
+  opacity: 0.55;
+}
+.arene-halo {
+  position: absolute;
+  inset: -40%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--candy-gold) 45%, transparent), transparent 62%);
+}
+.arene-zz {
+  position: absolute;
+  right: -20%;
+  top: -10%;
+  font-weight: 900;
+  font-size: 1.4cqw;
+  color: var(--muted-foreground);
+  opacity: 0;
+}
+.arene-ombre {
+  width: 5cqw;
+  height: 1.2cqw;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(0 0 0 / 0.55), transparent 70%);
+  opacity: 0;
+}
+.arene-chaise {
+  width: 5cqw;
+  height: 1.3cqw;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 0.2cqw dotted color-mix(in srgb, var(--foreground) 35%, transparent);
+  opacity: 0;
+}
+.arene-grain {
+  width: 0.55cqw;
+  height: 0.55cqw;
+  border-radius: 50%;
+  background: var(--candy-gold);
+  opacity: 0;
+}
+.arene-plaque {
+  z-index: 110;
+  transform: translate(-50%, 0);
+  display: flex;
+  align-items: center;
+  gap: 0.45cqw;
+  white-space: nowrap;
+  background: var(--background);
+  border: 0.15cqw solid color-mix(in srgb, var(--foreground) 14%, transparent);
+  border-radius: 999px;
+  padding: 0.2cqw 0.8cqw;
+  font-size: 1.55cqw;
+  font-weight: 900;
+  transition: background-color 0.3s, color 0.3s;
+}
+.arene-plaque--moi {
+  border-color: var(--candy-gold);
+}
+.arene-plaque--juste {
+  background: var(--candy-win);
+  color: var(--candy-ink);
+}
+.arene-plaque--faux {
+  background: var(--candy-lose);
+  color: var(--candy-ink);
+}
+.arene-collant {
+  z-index: 130;
+  transform: translate(-50%, -50%);
+}
+/* La couronne d'une médaille reprend son métal, par rang. */
+.arene-calque--eclats {
+  --metal-0: var(--candy-gold);
+  --metal-1: #dfe3ee;
+  --metal-2: #e0915a;
+}
+.arene-eclat--0 {
+  fill: var(--candy-magic);
+}
+.arene-eclat--1 {
+  fill: var(--candy-gold);
+}
+.arene-eclat--2 {
+  fill: #ffffff;
+}
+/* La course autour de l'arène, en cadran : les anneaux au pointillé, les graduations, l'horloge, les drapeaux et les médailles. */
+.arene-course {
+  opacity: 0;
+}
+.arene-anneau {
+  fill: none;
+  stroke: var(--candy-win);
+  stroke-opacity: 0.35;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 0 17;
+}
+.arene-graduation {
+  stroke: var(--foreground);
+  stroke-opacity: 0.55;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.arene-graduation__chiffre {
+  fill: var(--foreground);
+  fill-opacity: 0.7;
+  font-size: 24px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+/* Les trois métaux : l'or, l'argent, le bronze — l'arc allumé, la médaille, la marche. */
+.arene-metal--or {
+  --metal: var(--candy-gold);
+  --ruban: #ff5a63;
+  --ruban-2: #ff8f6b;
+}
+.arene-metal--argent {
+  --metal: #dfe3ee;
+  --ruban: #6d8bff;
+  --ruban-2: #1fb8de;
+}
+.arene-metal--bronze {
+  --metal: #e0915a;
+  --ruban: var(--candy-win);
+  --ruban-2: #9be15d;
+}
+.arene-arc-du-metal {
+  fill: none;
+  stroke: var(--metal);
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-dasharray: 0 16;
+  opacity: 0;
+}
+/* La médaille : un ruban en V et un disque frappé du rang ; au-delà du bronze, une pastille « 4ᵉ ». */
+.arene-medaille {
+  width: 3cqw;
+  height: 4.2cqw;
+  opacity: 0;
+  pointer-events: none;
+}
+.arene-medaille::before,
+.arene-medaille::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 1.05cqw;
+  height: 2.3cqw;
+  border: 0.12cqw solid var(--candy-ink);
+}
+.arene-medaille::before {
+  left: 0.45cqw;
+  background: var(--ruban);
+  transform: skewX(18deg);
+}
+.arene-medaille::after {
+  right: 0.45cqw;
+  transform: skewX(-18deg);
+  background: var(--ruban-2);
+}
+.arene-medaille b {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 1;
+  transform: translateX(-50%);
+  width: 2.7cqw;
+  height: 2.7cqw;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 30%, #ffffff88, transparent 45%), var(--metal);
+  border: 0.18cqw solid var(--candy-ink);
+  font-family: "Firefox Emoji", var(--font-display), system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 1.7cqw;
+  line-height: 1;
+  color: var(--candy-ink);
+}
+.arene-medaille--simple {
+  height: 2.4cqw;
+}
+.arene-medaille--simple::before,
+.arene-medaille--simple::after {
+  display: none;
+}
+.arene-medaille--simple b {
+  width: 2.4cqw;
+  height: 2.4cqw;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 1.15cqw;
+  background: var(--candy-ink);
+  color: var(--foreground);
+  border-color: color-mix(in srgb, var(--foreground) 35%, transparent);
+}
+.arene-drapeau {
+  z-index: 115;
+  opacity: 0;
+  white-space: nowrap;
+  font-weight: 900;
+  font-size: 1.3cqw;
+  font-variant-numeric: tabular-nums;
+  background: var(--foreground);
+  color: var(--candy-ink);
+  border-radius: 0.5cqw;
+  padding: 0.05cqw 0.5cqw;
+  pointer-events: none;
+}
+/* Le podium, au creux de l'arène : trois marches de métal. */
+.arene-podium {
+  z-index: 15;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.arene-marche {
+  position: absolute;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding-top: 0.3cqw;
+  border: 0.25cqw solid var(--candy-ink);
+  border-bottom: 0;
+  border-radius: 0.9cqw 0.9cqw 0 0;
+  background: radial-gradient(circle at 50% 0%, #ffffff66, transparent 60%), var(--metal);
+  font-family: "Firefox Emoji", var(--font-display), system-ui, sans-serif;
+  font-size: 3cqw;
+  line-height: 1;
+  color: var(--candy-ink);
+}
+.arene-horloge {
+  z-index: 115;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  opacity: 0;
+  pointer-events: none;
+  font-family: "Firefox Emoji", var(--font-display), system-ui, sans-serif;
+  font-size: 5.2cqw;
+  line-height: 1;
+  color: var(--foreground);
+  -webkit-text-stroke: 0.35cqw var(--candy-ink);
+  paint-order: stroke fill;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.arene-horloge small {
+  font-family: inherit;
+  font-size: 1.3cqw;
+  -webkit-text-stroke: 0.15cqw var(--candy-ink);
+  color: var(--candy-gold);
+  letter-spacing: 0.08em;
+  opacity: 0;
+}
+.arene-voile {
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  background: #0a0414;
+  opacity: 0;
+  pointer-events: none;
+}
