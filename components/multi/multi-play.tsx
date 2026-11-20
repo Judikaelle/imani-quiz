@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
-import { enregistrerMesStatsAction } from "@/app/actions";
+import { type ReactNode, useCallback, useEffect, useState } from "react";
 import {
   avancerRevealAction,
   changerDeFormatAction,
@@ -91,7 +90,6 @@ export function MultiPlay({
   const [refusDuSalon, setRefusDuSalon] = useState<string | null>(null);
   /** Le projecteur quitté pour soi seul : les autres le regardent encore. */
   const [projecteurQuitte, setProjecteurQuitte] = useState(false);
-  const statsEnvoyeesRef = useRef(false);
 
   /*
    * Le classement et le récapitulatif, réclamés UNE fois — même raison qu'en
@@ -169,16 +167,6 @@ export function MultiPlay({
     (depuis: number) => envoyer(avancerRevealAction(partieId, depuis), "avancer le projecteur"),
     [partieId, envoyer],
   );
-
-  // L'historique de chacun, comme après un duel : le serveur relit ses
-  // réponses corrigées et ne les range qu'une fois, même si l'on revient sur
-  // cet écran — voir lib/stats/envoi.ts. Le drapeau d'ici n'évite que de lui
-  // redemander à chaque rendu.
-  useEffect(() => {
-    if (!resultats?.recap || statsEnvoyeesRef.current) return;
-    statsEnvoyeesRef.current = true;
-    enregistrerMesStatsAction(partieId).catch(() => {});
-  }, [resultats, partieId]);
 
   // Les données arrivées, on sort de l'attente — sous le voile si elle s'est
   // vue (components/ui/attente.ts).

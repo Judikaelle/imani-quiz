@@ -39,7 +39,7 @@ function connect(url: string, authToken: string | undefined): DrizzleDb {
  * en lit quatre tables, seulement les colonnes dont il a besoin, et y écrit
  * deux choses : les statistiques de séance de Pierre, à qui elle appartient —
  * `quiz_session` et `quiz_attempt`, pour aucun autre compte
- * (lib/stats/envoi.ts) —, et les retouches de questions faites depuis
+ * (lib/stats/envoi.ts, retiré le 20 novembre 2026 : voir lib/depot/garde-stats-hyphe.test.ts) —, et les retouches de questions faites depuis
  * Debug › Corpus (lib/debug/retouche.ts). Rien d'autre. Un jeton en lecture
  * seule couperait ces deux écritures sans un mot.
  */
