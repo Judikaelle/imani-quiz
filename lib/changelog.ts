@@ -144,6 +144,39 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.84.0",
+    date: "2026-11-21",
+    heure: "13:32",
+    pousseur: "Pierre",
+    title: "Accessibilité : le zoom et les points moyens de l’audit",
+    entries: [
+      {
+        kind: "changement",
+        text: "**À 200 % de zoom, la question tient dans la vue.** Les propositions puis le panneau de certitude viennent d’eux-mêmes à l’écran, même à la souris, la question se resserre sur un écran bas, et en Battle Royale la bande des figures passe sous la question au lieu de la pousser hors de l’écran.",
+      },
+      {
+        kind: "changement",
+        text: "**Le texte se lit mieux.** Le vert et le rouge écrits en petit passent partout par leur variante lisible, le rouge un peu plus clair sur les fonds sombres ; la barre de temps fonce sur les fonds clairs ; une coche ou une croix double le vert et le rouge des tuiles corrigées et des pastilles du projecteur ; les règles du tuto, le badge de la question et les noms du salon passent de 0,5 à 0,75&nbsp;rem.",
+      },
+      {
+        kind: "changement",
+        text: "**Au clavier et à la manette.** Échap et Start referment « Tes signalements » sans ouvrir une pause cachée ; Échap et B referment le menu des emotes ; le focus entre dans les fenêtres et n’en sort plus par erreur ; pendant la lecture d’une question, la croix ne file plus vers « Aller au menu principal » ; elle atteint les zones de texte ; « Se déconnecter » demande confirmation ; « Manette déconnectée » reste affiché tant que la manette manque.",
+      },
+      {
+        kind: "changement",
+        text: "**Au lecteur d’écran.** L’énoncé n’est plus lu deux fois ; « Connexion perdue », la manette et le chrono s’annoncent vraiment ; la course au classement dit ta place en toutes lettres au lieu de lire ses symboles ; la trappe de la royale dit la bonne réponse, le « Le savais-tu ? » et l’astuce en entier ; l’écran « Ça a cassé » s’annonce et prend le focus.",
+      },
+      {
+        kind: "changement",
+        text: "**La connexion a des étiquettes visibles**, et dit quel champ manque au lieu de garder son bouton grisé. Un échec au lancement d’une séance dit enfin pourquoi : aucune question, session expirée, ou panne.",
+      },
+      {
+        kind: "changement",
+        text: "**Des cibles plus grandes, et moins d’éclairs.** Les curseurs de volume se saisissent sur 32 à 44&nbsp;px de haut au lieu de 6, « Couper le son » fait 40&nbsp;×&nbsp;40 ; couper les bruitages en pleine partie les fait taire aussitôt ; la coupure de courant de la trappe tombe au noir d’un seul fondu au lieu de clignoter.",
+      },
+    ],
+  },
+  {
     version: "0.83.0",
     date: "2026-11-20",
     heure: "19:15",
