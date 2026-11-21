@@ -10,6 +10,8 @@ import { libelleDesMatieres } from "@/lib/quiz/matieres";
 import type { ThemeWithCount } from "@/lib/quiz/queries";
 import { DUEL_TIMER_SECONDS } from "@/lib/duel/chrono";
 import { SOLO_QUESTION_COUNTS } from "@/lib/solo/format";
+import { phraseDeLEchec } from "@/lib/solo/echec-de-creation";
+import { AvisDEchec } from "@/components/ui/avis-d-echec";
 
 /**
  * Deux réglages, et on part.
@@ -39,9 +41,12 @@ export function SoloCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
         // refus qui se dit, pas une panne.
         if (refuse) setErreur(refuse.refus);
       } catch (e) {
-        // `redirect()` lève pour naviguer : ce n'est pas une panne.
-        if (e instanceof Error && e.message.includes("NEXT_REDIRECT")) throw e;
-        setErreur("Aucune question disponible pour ces matières — essaie un autre réglage.");
+        // `redirect()` lève pour naviguer : ce n'est pas une panne. Le reste
+        // en est une — la séance vide et la session perdue reviennent en
+        // refus, avec leur phrase (lib/solo/echec-de-creation.ts).
+        const phrase = phraseDeLEchec(e);
+        if (phrase === null) throw e;
+        setErreur(phrase);
       }
     });
 
@@ -63,7 +68,7 @@ export function SoloCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
           enCours={enCours}
           onClick={commencer}
         />
-        {erreur && <p className="text-xs" style={{ color: "var(--candy-lose-texte)" }}>{erreur}</p>}
+        <AvisDEchec texte={erreur} />
       </Affiche>
 
       <Ajustements titre="Ajuster la séance" colonnes={2}>
