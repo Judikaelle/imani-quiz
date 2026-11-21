@@ -46,7 +46,7 @@ export function BadgeDeSaignee({ etat }: { etat: EtatDeSaignee }) {
   return (
     <span className="saignee-badge flex items-center gap-2" data-saignee-badge="" role="status" aria-live="off">
       <span className="grid gap-0.5 text-right leading-tight">
-        <span className="text-[0.6rem] font-black uppercase tracking-widest text-muted-foreground">Question ouverte</span>
+        <span className="text-xs font-black text-muted-foreground">Question ouverte</span>
         <span className="whitespace-nowrap text-xs font-black tabular-nums" style={{ color: "var(--candy-lose-texte)" }}>
           {/* Zéro ne veut pas dire « fermée » : la question reste ouverte, mais
               il n'y a plus rien à prendre (saigneeVue). */}
