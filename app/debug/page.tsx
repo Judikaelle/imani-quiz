@@ -1,3 +1,4 @@
+import { enTexte } from "@/lib/apparence";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
@@ -51,7 +52,7 @@ import { compterQuestionsATraiter, listerQuestionsSignalees } from "@/lib/signal
 function Chiffre({ valeur, quoi, ton }: { valeur: number | string; quoi: string; ton?: string }) {
   return (
     <div className="candy-panel px-4 py-3">
-      <p className="text-2xl font-black tabular-nums" style={{ color: ton ?? "var(--foreground)" }}>
+      <p className="text-2xl font-black tabular-nums" style={{ color: enTexte(ton) ?? "var(--foreground)" }}>
         {valeur}
       </p>
       <p className="text-xs text-muted-foreground">{quoi}</p>

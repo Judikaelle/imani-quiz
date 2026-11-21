@@ -1,5 +1,7 @@
 "use client";
 
+import { marqueDuVerdict } from "@/lib/a11y/marque-du-verdict";
+import { enTexte } from "@/lib/apparence";
 import { EnTeteDeLaCourse, etatDeLaCourse, fondDuTotal, MonAddition, Piece, pieceDe } from "@/components/multi/course-au-classement";
 import { Autocollant, Creneau, emojiDe, Figure, libelleDe, secondes, signe, tuilesDe } from "@/components/multi/reveal-pieces";
 import { playerName } from "@/lib/duel/display";
@@ -463,7 +465,10 @@ export function SceneColonnes({
                     : { background: "color-mix(in srgb, var(--foreground) 8%, transparent)" }
                 }
               >
-                <span className="line-clamp-2 break-words">{r ? (tombe(u) ? r.choice : "…") : "Sans réponse"}</span>
+                <span className="line-clamp-2 break-words">
+                  {decide(u) && r && <span aria-hidden="true">{marqueDuVerdict(r.correct)} </span>}
+                  {r ? (tombe(u) ? r.choice : "…") : "Sans réponse"}
+                </span>
               </span>
               <span className="flex flex-col items-center text-xs font-bold text-muted-foreground">
                 {r && <span className={tempsLisible(u) ? undefined : "invisible"}>{secondes(r.ms)}</span>}
@@ -473,7 +478,7 @@ export function SceneColonnes({
               </span>
               {/* Le total de la question, une fois la course courue : au verdict,
                   il disait déjà qui avait pris le point de vitesse. */}
-              <span className="text-[2.75rem] leading-none" style={{ fontFamily: "var(--font-display)", color: couleurDesPoints(points), opacity: elapsed >= frise.reclassement ? 1 : 0 }}>
+              <span className="text-[2.75rem] leading-none" style={{ fontFamily: "var(--font-display)", color: enTexte(couleurDesPoints(points)), opacity: elapsed >= frise.reclassement ? 1 : 0 }}>
                 {signe(points)}
                 {ligne.vitesse === u ? " ⚡" : ""}
               </span>

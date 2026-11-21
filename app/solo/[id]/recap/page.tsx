@@ -1,3 +1,4 @@
+import { enTexte } from "@/lib/apparence";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
@@ -57,7 +58,7 @@ export default async function RecapPage({ params }: { params: Promise<{ id: stri
           <div className="mb-6 grid gap-6 sm:grid-cols-3">
             {chiffres.map((c) => (
               <div key={c.quoi} className="candy-card p-7 text-center" style={{ borderColor: c.ton }}>
-                <p className="text-6xl font-black tabular-nums" style={{ color: c.ton }}>
+                <p className="text-6xl font-black tabular-nums" style={{ color: enTexte(c.ton) }}>
                   {c.valeur}
                 </p>
                 <p className="mt-2 text-xs text-muted-foreground">{c.quoi}</p>

@@ -1,17 +1,22 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { runInNewContext } from "node:vm";
 import {
   ATTRIBUTS,
+  CHRONO_SUR_FOND_CLAIR,
   CLES_D_APPARENCE,
   couleursDeTouche,
   DECORS,
+  enTexte,
   estDecor,
   estFond,
   estTouche,
   feuilleDApparence,
   FONDS,
   scriptDApparence,
+  teinteDuChrono,
   TOUCHES,
   TEXTE_SUR_FOND_CLAIR,
 } from "./apparence";
@@ -161,5 +166,102 @@ describe("le rouge et le vert d'un petit texte", () => {
   it("prennent le relais sur un fond clair, dans la feuille", () => {
     const feuille = feuilleDApparence();
     assert.match(feuille, new RegExp(`html\\[data-ton="clair"\\]\\{--candy-lose-texte:${TEXTE_SUR_FOND_CLAIR.perdu};--candy-win-texte:${TEXTE_SUR_FOND_CLAIR.gagne}\\}`));
+  });
+});
+
+/** Une couleur à `part` posée sur `dessous`, comme `color-mix(in srgb, couleur part, transparent)` sur ce fond. */
+function melange(couleur: string, dessous: string, part: number): string {
+  return `#${[1, 3, 5]
+    .map((i) => Math.round(parseInt(couleur.slice(i, i + 2), 16) * part + parseInt(dessous.slice(i, i + 2), 16) * (1 - part)))
+    .map((v) => v.toString(16).padStart(2, "0"))
+    .join("")}`;
+}
+
+/**
+ * Ce que vaut une couleur de :root dans app/globals.css — celle d'un fond
+ * sombre, que feuilleDApparence ne retouche pas —, en suivant un `var()`.
+ */
+const FEUILLE = readFileSync(join(import.meta.dirname, "..", "app", "globals.css"), "utf8");
+function fixe(nom: string): string {
+  const m = FEUILLE.match(new RegExp(`${nom}:\\s*(#[0-9a-f]{6}|var\\((--[\\w-]+)\\));`, "i"));
+  assert.ok(m, `${nom} n'a plus de valeur dans app/globals.css`);
+  return m[2] ? fixe(m[2]) : m[1].toLowerCase();
+}
+
+describe("le rouge et le vert écrits en texte, sur un fond sombre", () => {
+  // Rien ne mesurait les variantes -texte hors des fonds clairs, où elles
+  // valent ce que :root leur donne — l'audit du 20 novembre 2026 le relevait :
+  // seules les palettes de fond étaient gardées. Le rouge vif y tombait à
+  // 4,27:1 sur une carte Ardoise.
+  for (const f of FONDS.filter((fond) => !fond.clair)) {
+    it(`tiennent 4,5:1 sur ${f.nom}, sur le fond, une carte et l'accent`, () => {
+      for (const nom of ["--candy-win-texte", "--candy-lose-texte"]) {
+        for (const [sur, dessous] of [
+          ["le fond", f.fond],
+          ["une carte", f.carte],
+          ["l'accent", f.accent],
+        ]) {
+          const c = contraste(fixe(nom), dessous);
+          assert.ok(c >= 4.5, `${nom} sur ${sur} : ${c.toFixed(2)}:1`);
+        }
+      }
+    });
+  }
+});
+
+describe("la barre de temps", () => {
+  // La piste est le texte à 8 % ; le remplissage doit s'en détacher à 3:1, le
+  // seuil d'un élément graphique — c'est le seul repère visuel du temps.
+  const remplissages = (f: (typeof FONDS)[number]) =>
+    f.clair
+      ? { court: CHRONO_SUR_FOND_CLAIR.court, fin: CHRONO_SUR_FOND_CLAIR.fin }
+      : { court: fixe("--candy-p1"), fin: fixe("--candy-lose") };
+
+  for (const f of FONDS) {
+    it(`se détache de sa piste à 3:1 sur ${f.nom}, sur le fond comme sur une carte`, () => {
+      for (const [quand, teinte] of Object.entries(remplissages(f))) {
+        for (const [sur, dessous] of [
+          ["le fond", f.fond],
+          ["une carte", f.carte],
+        ]) {
+          const c = contraste(teinte, melange(f.texte, dessous, 0.08));
+          assert.ok(c >= 3, `${quand}, sur ${sur} : ${c.toFixed(2)}:1`);
+        }
+      }
+    });
+  }
+
+  it("prend ses couleurs foncées sur un fond clair, dans la feuille", () => {
+    assert.ok(
+      feuilleDApparence().includes(`html[data-ton="clair"]{--chrono:${CHRONO_SUR_FOND_CLAIR.court};--chrono-fin:${CHRONO_SUR_FOND_CLAIR.fin}}`),
+    );
+    assert.match(FEUILLE, /--chrono:\s*var\(--candy-p1\);/);
+    assert.match(FEUILLE, /--chrono-fin:\s*var\(--candy-lose\);/);
+  });
+
+  it("passe au rouge au dernier quart", () => {
+    assert.equal(teinteDuChrono(1), "var(--chrono)");
+    assert.equal(teinteDuChrono(0.25), "var(--chrono)");
+    assert.equal(teinteDuChrono(0.24), "var(--chrono-fin)");
+  });
+
+  it("est peinte par teinteDuChrono dans chacune des trois barres", () => {
+    // Une barre qui écrirait encore le bleu ou le rouge en dur les garderait
+    // vifs sur Papier, et le calcul du dessus ne dirait plus rien d'elle.
+    for (const fichier of ["components/quiz/tour-de-question.tsx", "components/solo/solo-play.tsx", "components/royale/trappe-de-royale.tsx"]) {
+      const source = readFileSync(join(import.meta.dirname, "..", fichier), "utf8");
+      assert.match(source, /teinteDuChrono\(/, fichier);
+      assert.doesNotMatch(source, /0\.25\s*\?\s*"var\(--candy-lose\)"/, fichier);
+    }
+  });
+});
+
+describe("enTexte", () => {
+  it("passe le vert et le rouge à leur variante -texte, et laisse le reste", () => {
+    assert.equal(enTexte("var(--candy-win)"), "var(--candy-win-texte)");
+    assert.equal(enTexte("var(--candy-lose)"), "var(--candy-lose-texte)");
+    assert.equal(enTexte("var(--candy-gold)"), "var(--candy-gold)");
+    assert.equal(enTexte("var(--candy-win-texte)"), "var(--candy-win-texte)");
+    assert.equal(enTexte(undefined), undefined);
   });
 });

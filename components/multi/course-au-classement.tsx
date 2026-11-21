@@ -1,5 +1,6 @@
 "use client";
 
+import { enTexte } from "@/lib/apparence";
 import { emojiDe, signe } from "@/components/multi/reveal-pieces";
 import type { LigneDeRecap } from "@/lib/multi/etat";
 import {
@@ -112,7 +113,7 @@ export function EnTeteDeLaCourse({ course, t, username }: { course: Course; t: n
           </span>
         )}
         {e && (
-          <span key={`${e.t}`} data-course-fil="" className="multi-annonce text-right text-sm font-black" style={{ color: couleur }}>
+          <span key={`${e.t}`} data-course-fil="" className="multi-annonce text-right text-sm font-black" style={{ color: enTexte(couleur) }}>
             {signeDe} {phraseDe(e, username)}
           </span>
         )}

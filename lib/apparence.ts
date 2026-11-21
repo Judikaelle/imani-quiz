@@ -133,6 +133,41 @@ export const couleursDeTouche = (touche: ToucheId, fond: FondId): readonly [stri
  */
 export const TEXTE_SUR_FOND_CLAIR = { perdu: "#b3262f", gagne: "#177045" } as const;
 
+/**
+ * Le remplissage de la barre de temps sur un fond clair : le bleu, puis le
+ * rouge du dernier quart.
+ *
+ * Sa piste est le texte à 8 % sur le fond. Sur un fond sombre, le bleu et le
+ * rouge vifs s'en détachent à 4:1 et plus ; sur Guimauve, Papier et Ciel, ils
+ * tombaient à 1,8:1 et 2,3:1 — sous les 3:1 d'un élément graphique, sur le
+ * seul repère visuel du temps avant la saignée. Relevé par l'audit
+ * d'accessibilité du 20 novembre 2026. Ces deux-là tiennent 4:1 sur la piste
+ * de chaque fond clair, posée sur le fond comme sur une carte —
+ * lib/apparence.test.ts le vérifie.
+ */
+export const CHRONO_SUR_FOND_CLAIR = { court: "#0e7490", fin: TEXTE_SUR_FOND_CLAIR.perdu } as const;
+
+/**
+ * La teinte du remplissage de la barre de temps, selon la part qui reste.
+ *
+ * Les deux variables valent le bleu et le rouge des joueurs sur un fond
+ * sombre (app/globals.css), et CHRONO_SUR_FOND_CLAIR sur un fond clair.
+ */
+export const teinteDuChrono = (reste: number): string => (reste < 0.25 ? "var(--chrono-fin)" : "var(--chrono)");
+
+/**
+ * La couleur d'un texte tirée d'une teinte qui peint aussi un aplat.
+ *
+ * Une ligne de bilan, une famille, une marque n'ont qu'une teinte, qui peint
+ * la barre et écrit le chiffre. Pour la barre, le vert et le rouge vifs ; pour
+ * le chiffre, leurs variantes `-texte`, lisibles sur un fond clair. Toute
+ * autre teinte passe telle quelle. lib/a11y/rouge-vert-texte.test.ts exige ce
+ * détour dès qu'un nom porte le vert ou le rouge brut jusqu'à un `color:`.
+ */
+export function enTexte<T extends string | undefined>(teinte: T): T {
+  return teinte?.replace(/var\(--candy-(win|lose)\)/g, "var(--candy-$1-texte)") as T;
+}
+
 /** Les attributs posés sur <html>. La feuille de style les lit, rien d'autre. */
 export const ATTRIBUTS = {
   fond: "data-fond",
@@ -178,6 +213,8 @@ export function feuilleDApparence(): string {
   // Le rouge et le vert d'un petit texte, foncés sur un fond clair : voir
   // TEXTE_SUR_FOND_CLAIR.
   regles.push(`html[${aTon}="clair"]{--candy-lose-texte:${TEXTE_SUR_FOND_CLAIR.perdu};--candy-win-texte:${TEXTE_SUR_FOND_CLAIR.gagne}}`);
+  // La barre de temps, foncée sur un fond clair : voir CHRONO_SUR_FOND_CLAIR.
+  regles.push(`html[${aTon}="clair"]{--chrono:${CHRONO_SUR_FOND_CLAIR.court};--chrono-fin:${CHRONO_SUR_FOND_CLAIR.fin}}`);
 
   // Un titre sans couleur à lui prend celle du texte — sombre sur un fond
   // clair, sous un contour d'encre tout aussi sombre : les lettres se
