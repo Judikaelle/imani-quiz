@@ -209,11 +209,17 @@ export function SystemBar() {
         {/* Ma figure, qui ouvre l'atelier — hors partie et hors salon, qui a
             son propre bouton. */}
         <BoutonDeFigure className={BOUTON} visible={!enPartie} />
-        <div className="flex items-center gap-2 rounded-xl border-[3px] border-border bg-card px-3 py-1.5">
+        {/* Le cadre a la hauteur de ses voisins, et ce sont ses deux objets
+            qui portent la cible (audit du 20 novembre 2026) : le bouton
+            n'était que son icône de 18 px, et le curseur une bande de 6 px,
+            dans un rembourrage qui ne réagissait pas au clic. Le bouton
+            déborde donc sur la bordure du cadre pour faire 40 × 40, comme
+            le plein écran et les options. */}
+        <div className="flex h-10 items-center rounded-xl border-[3px] border-border bg-card pr-3">
           <button
             type="button"
             onClick={() => writeMaster(master > 0 ? 0 : avantCoupure.current)}
-            className="text-muted-foreground transition-colors hover:text-foreground"
+            className="-my-[3px] -ml-[3px] grid size-10 shrink-0 place-items-center rounded-xl text-muted-foreground transition-colors hover:text-foreground"
             title={master > 0 ? "Couper le son" : "Rétablir le son"}
             aria-label={master > 0 ? "Couper le son" : "Rétablir le son"}
           >
@@ -229,7 +235,7 @@ export function SystemBar() {
             data-adjust-id={adjustId}
             aria-label="Volume général"
             title={`Volume général : ${Math.round(master * 100)} %`}
-            className="h-1.5 w-20 cursor-pointer"
+            className="h-8 w-20 cursor-pointer"
             style={{ accentColor: "var(--candy-gold)" }}
           />
         </div>

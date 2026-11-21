@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { readFxEnabled, readFxVolume } from "@/lib/settings";
+import { useCallback, useEffect, useRef } from "react";
+import { readFxEnabled, readFxVolume, SETTINGS_DEFAULTS } from "@/lib/settings";
+import { useReglage } from "@/lib/use-reglage";
 
 /**
  * Banque de sons du duel, construite depuis les WAV de bibliothèque par
@@ -69,12 +70,17 @@ import { amplitudeFor } from "@/lib/audio";
  * « Effets sonores ». Un joueur qui les avait coupés entendait quand même le
  * sticker entre deux manches et le verdict du match.
  *
- * Lu au montage : l'écran Options n'est pas atteignable sans quitter une
- * partie, donc la valeur ne peut pas changer sous nos pieds.
+ * SUIVI EN DIRECT, ET NON LU AU MONTAGE. Le commentaire d'ici disait que
+ * l'écran Options n'était pas atteignable sans quitter une partie : c'est faux
+ * depuis qu'il s'ouvre par-dessus (la roue crantée de la barre système, la
+ * pause). Couper « Bruitages » en pleine partie affichait « coupé » pendant
+ * que les clics, le décompte et le verdict sonnaient toujours — jusqu'à la
+ * partie suivante (audit du 20 novembre 2026). Les deux réglages se lisent
+ * donc par abonnement, comme le volume de la musique.
  */
 export function useEffetsDuJeu() {
-  const [actifs] = useState(readFxEnabled);
-  const [niveau] = useState(readFxVolume);
+  const actifs = useReglage(readFxEnabled, SETTINGS_DEFAULTS.fxEnabled);
+  const niveau = useReglage(readFxVolume, SETTINGS_DEFAULTS.fxVolume);
   return useDuelSounds(actifs, niveau);
 }
 

@@ -93,14 +93,23 @@ export function Slider({
     [adjustId, onChange, value],
   );
 
+  // L'intitulé est un vrai <label> (audit du 20 novembre 2026) : c'était un
+  // <span>, et cliquer dessus ne faisait rien.
+  const id = useId();
+
   return (
     <div style={{ opacity: disabled ? 0.45 : 1 }}>
-      <div className="mb-3 flex items-center gap-3">
-        <span className="text-xl leading-none">{icon}</span>
-        <span className="text-sm font-bold">{label}</span>
+      <div className="mb-1 flex items-center gap-3">
+        <span className="text-xl leading-none" aria-hidden="true">
+          {icon}
+        </span>
+        <label htmlFor={id} className="text-sm font-bold">
+          {label}
+        </label>
         <span className="ml-auto text-xs font-black text-muted-foreground">{Math.round(value * 100)}&nbsp;%</span>
       </div>
       <input
+        id={id}
         type="range"
         min={0.05}
         max={1}
@@ -108,11 +117,13 @@ export function Slider({
         value={value}
         disabled={disabled}
         onChange={(e) => onChange(Number(e.target.value))}
-        aria-label={label}
         data-adjust-id={adjustId}
         // accent-color natif, comme les curseurs de la barre de jeu : le même
         // objet d'un écran à l'autre, plutôt qu'un pouce redessiné ici seul.
-        className="h-1.5 w-full cursor-pointer disabled:cursor-default"
+        // 44 px de haut et non 6 : la piste native reste fine, mais le clic
+        // prend sur toute la boîte — la bande de 6 px était trop étroite pour
+        // une main qui tremble ou un doigt.
+        className="h-11 w-full cursor-pointer disabled:cursor-default"
         style={{ accentColor: tone }}
       />
     </div>
