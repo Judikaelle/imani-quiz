@@ -9,6 +9,7 @@ import { texteDuChrono } from "@/lib/a11y/announce";
 import { annonceDeQuestion } from "@/lib/a11y/annonces-de-question";
 import { AnnonceVivante } from "@/components/quiz/annonce-vivante";
 import { ignorerLaRepetition, useFocusDEntree } from "@/components/quiz/use-focus-d-entree";
+import { useDansLaVue } from "@/components/quiz/use-dans-la-vue";
 import type { PlayableQuestion } from "@/lib/duel/etat";
 import { caracteresTapes, chiffreDuDecompte, depuisDebutDeLecture, lectureDe } from "@/lib/duel/lecture";
 import { etatDuTour } from "@/lib/duel/tour";
@@ -336,6 +337,11 @@ export function TourDeQuestion({
    * certitude quand on a choisi (voir lib/a11y/focus-d-entree.ts).
    */
   useFocusDEntree(sansCertitude || engage ? null : myPick !== null || myAnswered ? "certitude" : phase === "reponse" ? "propositions" : null, `${question?.id}`);
+  // Et à la souris, sur un écran bas ou zoomé : ce qu'il faut atteindre vient dans la vue.
+  useDansLaVue(
+    engage ? null : !sansCertitude && (myPick !== null || myAnswered) ? "certitude" : phase === "reponse" && !myPick ? "propositions" : null,
+    `${question?.id}`,
+  );
   return (
     <div
       /*
@@ -467,7 +473,9 @@ export function TourDeQuestion({
           {/* La question dans sa propre carte, comme au reveal : c'est le
               sujet de l'écran, et un simple paragraphe la laissait flotter
               au-dessus des propositions sans rien affirmer. */}
-          <div className="ui-arrivee candy-card mb-5 px-8 py-7">
+          {/* Plus serrée sur un écran bas — à 200 %, 1280 × 720 n'offre que
+              360 de haut : la grille des propositions doit tenir dessous. */}
+          <div className="ui-arrivee candy-card mb-5 px-8 py-7 [@media(max-height:480px)]:mb-3 [@media(max-height:480px)]:py-4">
             {question.image && (
               // eslint-disable-next-line @next/next/no-img-element -- remote illustration (Wikimedia), not an optimizable local asset
               <img
@@ -500,7 +508,7 @@ export function TourDeQuestion({
               </p>
             )
           ) : mode === "libre" ? (
-            <div className="mb-4 flex gap-2">
+            <div data-dans-la-vue="propositions" className="mb-4 flex gap-2">
               <input
                 value={freeText}
                 disabled={locked}
@@ -521,7 +529,7 @@ export function TourDeQuestion({
               </button>
             </div>
           ) : (
-            <div className="mb-5 grid gap-3 sm:grid-cols-2">
+            <div data-dans-la-vue="propositions" className="mb-5 grid gap-3 sm:grid-cols-2">
               {shuffledChoices?.map((choice, i) => (
                 <button
                   key={choice}
@@ -548,7 +556,7 @@ export function TourDeQuestion({
                   // quelle réponse venait de partir. Le parcours au clavier de
                   // la royale s'en sert pour savoir qu'Entrée a répondu.
                   aria-pressed={choice === myPick}
-                  className={`ui-arrivee candy-btn block w-full break-words px-6 py-5 text-left disabled:cursor-default ${tailleDeProposition(
+                  className={`ui-arrivee candy-btn block w-full break-words px-6 py-5 text-left [@media(max-height:480px)]:py-3 disabled:cursor-default ${tailleDeProposition(
                     choice,
                   )} ${
                     choice === myPick
@@ -588,7 +596,7 @@ export function TourDeQuestion({
               proposition et l'apparition de la certitude — un temps mort
               pile au moment où le jeu demande d'agir vite. */}
            {!sansCertitude && (myPick !== null || myAnswered) && (
-             <div className="ui-arrivee candy-panel mb-4 p-4">
+             <div data-dans-la-vue="certitude" className="ui-arrivee candy-panel mb-4 p-4">
                {/* Le chrono ne s'arrête pas à la réponse : il court jusqu'à
                   l'engagement, et ce qui dépasse se paie. Le dire ici, et
                   chiffrer la perte pendant qu'elle court — une saignée
