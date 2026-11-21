@@ -110,7 +110,8 @@ import {
  * l'écran. On mesure donc : le texte se resserre d'un demi-pixel à la fois
  * jusqu'à tenir, sans descendre sous 0,85 rem. S'il ne tient toujours pas — un
  * téléphone —, la bulle se tait plutôt que de déborder ou de finir en « … ».
- * Le lecteur d'écran, lui, l'entend toujours (`motDeLaScene`).
+ * Le lecteur d'écran, lui, l'entend toujours, en entier : par la région
+ * vivante de royale-play (`annonceDuTourDeRoyale`).
  */
 function tenirEnDeuxLignes(p: HTMLElement): boolean {
   p.style.fontSize = "";
@@ -142,8 +143,8 @@ export function TrappeDeRoyale({
 }) {
   /** L'information ne tient pas en deux lignes sur cet écran : elle se tait (`tenirEnDeuxLignes`). */
   const [infoEnTrop, setInfoEnTrop] = useState(false);
-  // La bulle peut se taire ; ce qu'entend le lecteur d'écran, non (`motDeLaScene`).
-  const { bulle: mot, aLOreille } = useMemo(
+  // La bulle peut se taire ; ce qu'entend le lecteur d'écran, non (`annonceDuTourDeRoyale`).
+  const { bulle: mot } = useMemo(
     () => motDeLaScene(resolution.motDeLaFin, infoEnTrop),
     [resolution.motDeLaFin, infoEnTrop],
   );
@@ -360,9 +361,10 @@ export function TrappeDeRoyale({
             Et la bonne réponse est…
           </span>
         </div>
-        <span className="sr-only">La bonne réponse est {solution}.</span>
-        {aLOreille?.info && <span className="sr-only">Le savais-tu ? {aLOreille.info}</span>}
-        {aLOreille?.astuce && <span className="sr-only">Pour s&apos;en souvenir : {aLOreille.astuce}</span>}
+        {/* La bonne réponse, « Le savais-tu ? » et l'astuce se DISENT dans la
+            région vivante de royale-play (annonceDuTourDeRoyale). Ils étaient
+            ici en sr-only, hors de toute région vivante : on ne les entendait
+            qu'en allant les chercher, et ils se seraient lus deux fois. */}
       </div>
 
       {/* Par-dessus tout l'écran, colonnes comprises : les figures en sortent
