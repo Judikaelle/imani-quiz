@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
+import { texteLu } from "@/lib/a11y/texte-lu";
 
 /**
  * Le bandeau dit d'où vient la panne.
@@ -26,6 +27,17 @@ describe("le bandeau des échecs du sondage", () => {
   });
 
   it("ne dit rien tant que le sondage répond", () => {
-    assert.equal(rendu({ visible: false, panneServeur: true }), "");
+    assert.equal(texteLu(rendu({ visible: false, panneServeur: true })), "");
+  });
+
+  /*
+   * LA RÉGION VIVANTE EXISTE AVANT LA PANNE. Elle naissait avec son texte
+   * (`if (!visible) return null`) : un conteneur qui apparaît en même temps
+   * que ce qu'il dit n'est pas lu par une bonne partie des couples navigateur
+   * et lecteur d'écran — et l'on croyait ses réponses parties. Relevé par
+   * l'audit d'accessibilité du 20 novembre 2026.
+   */
+  it("garde sa région vivante montée, vide, tant que tout va bien", () => {
+    assert.match(rendu({ visible: false }), /role="status"/);
   });
 });

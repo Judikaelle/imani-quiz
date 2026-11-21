@@ -16,25 +16,27 @@
  * en erreur — voir estUnePanneDuServeur.
  */
 export function BandeauHorsLigne({ visible, panneServeur = false }: { visible: boolean; panneServeur?: boolean }) {
-  if (!visible) return null;
-
+  // LA RÉGION VIVANTE RESTE MONTÉE, VIDE, tant que tout va bien. Elle naissait
+  // avec « Connexion perdue », et un conteneur qui apparaît en même temps que
+  // son texte n'est pas lu par une bonne partie des couples navigateur et
+  // lecteur d'écran : on croyait ses réponses parties (audit d'accessibilité
+  // du 20 novembre 2026). Seul le contenu varie, comme dans
+  // AnnonceDeSignalement.
   return (
-    <div
-      role="status"
-      aria-live="polite"
-      className="ui-arrivee pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-2"
-    >
-      <p
-        className="flex items-center gap-2 rounded-full border-[3px] px-4 py-1.5 text-xs font-black shadow-lg"
-        style={{
-          background: "var(--candy-lose)",
-          borderColor: "rgba(0,0,0,0.25)",
-          color: "#fff",
-        }}
-      >
-        <span className="duel-pulse inline-block size-2 rounded-full bg-white" />
-        {panneServeur ? "Le serveur a un souci — on réessaie…" : "Connexion perdue — on réessaie…"}
-      </p>
+    <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-2">
+      {visible && (
+        <p
+          className="ui-arrivee flex items-center gap-2 rounded-full border-[3px] px-4 py-1.5 text-xs font-black shadow-lg"
+          style={{
+            background: "var(--candy-lose)",
+            borderColor: "rgba(0,0,0,0.25)",
+            color: "#fff",
+          }}
+        >
+          <span aria-hidden="true" className="duel-pulse inline-block size-2 rounded-full bg-white" />
+          {panneServeur ? "Le serveur a un souci — on réessaie…" : "Connexion perdue — on réessaie…"}
+        </p>
+      )}
     </div>
   );
 }

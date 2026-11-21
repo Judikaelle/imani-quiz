@@ -1,11 +1,44 @@
 "use client";
 
 import { useCallback, useEffect, useReducer, useState } from "react";
-import { bandeauSuivant } from "@/lib/gamepad/bandeau";
+import { type Bandeau, bandeauSuivant } from "@/lib/gamepad/bandeau";
 import { useGamepadNavigation } from "@/lib/gamepad/use-gamepad-navigation";
 
 /** How long the "connected" toast stays up before it retires itself. */
 const TOAST_MS = 2500;
+
+/**
+ * Le bandeau « Manette détectée », et sa région vivante.
+ *
+ * LA RÉGION RESTE MONTÉE, VIDE, entre deux bandeaux. Elle naissait avec son
+ * texte, et un conteneur qui apparaît en même temps que ce qu'il dit n'est pas
+ * lu par une bonne partie des couples navigateur et lecteur d'écran (audit
+ * d'accessibilité du 20 novembre 2026). Seul le bandeau, dedans, va et vient.
+ */
+export function AnnonceDeManette({ toast }: { toast: Bandeau }) {
+  return (
+    <div role="status" aria-live="polite" className="pointer-events-none fixed top-20 right-4 z-50">
+      {toast !== "aucun" && (
+        <p
+          // Sous la barre système, qui occupe le coin depuis qu'elle y porte le
+          // volume et le plein écran : au ras du bord, le bandeau passait
+          // par-dessus.
+          className="ui-arrivee candy-panel flex items-center gap-2 px-4 py-2.5 text-sm font-bold"
+          style={
+            toast === "detectee"
+              ? { borderColor: "var(--candy-win)", color: "var(--candy-win-texte)" }
+              : { color: "var(--muted-foreground)" }
+          }
+        >
+          <span aria-hidden="true" className="text-lg">
+            🎮
+          </span>
+          {toast === "detectee" ? "Manette détectée — mode manette actif" : "Manette déconnectée"}
+        </p>
+      )}
+    </div>
+  );
+}
 
 /**
  * Mounted once in the root layout. Renders nothing by itself beyond the
@@ -56,26 +89,7 @@ export function GamepadNavigator() {
 
   return (
     <>
-      {toast !== "aucun" && (
-        <div
-          role="status"
-          aria-live="polite"
-          // Sous la barre système, qui occupe le coin depuis qu'elle y porte le
-          // volume et le plein écran : au ras du bord, le bandeau passait
-          // par-dessus.
-          className="ui-arrivee candy-panel pointer-events-none fixed top-20 right-4 z-50 flex items-center gap-2 px-4 py-2.5 text-sm font-bold"
-          style={
-            toast === "detectee"
-              ? { borderColor: "var(--candy-win)", color: "var(--candy-win-texte)" }
-              : { color: "var(--muted-foreground)" }
-          }
-        >
-          <span aria-hidden="true" className="text-lg">
-            🎮
-          </span>
-          {toast === "detectee" ? "Manette détectée — mode manette actif" : "Manette déconnectée"}
-        </div>
-      )}
+      <AnnonceDeManette toast={toast} />
 
       {active && (
         // La légende écrit dans la couleur du texte, pas en blanc : sur les
