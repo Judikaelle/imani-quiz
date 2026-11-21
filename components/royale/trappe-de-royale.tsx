@@ -29,6 +29,7 @@ import {
   type GeometrieDeTrappe,
   maSelectionA,
   type Moment,
+  motDeLaScene,
   type PlanDeTrappe,
   perteDeVieA,
   placesDeFoule,
@@ -108,6 +109,7 @@ import {
  * l'écran. On mesure donc : le texte se resserre d'un demi-pixel à la fois
  * jusqu'à tenir, sans descendre sous 0,85 rem. S'il ne tient toujours pas — un
  * téléphone —, la bulle se tait plutôt que de déborder ou de finir en « … ».
+ * Le lecteur d'écran, lui, l'entend toujours (`motDeLaScene`).
  */
 function tenirEnDeuxLignes(p: HTMLElement): boolean {
   p.style.fontSize = "";
@@ -139,11 +141,11 @@ export function TrappeDeRoyale({
 }) {
   /** L'information ne tient pas en deux lignes sur cet écran : elle se tait (`tenirEnDeuxLignes`). */
   const [infoEnTrop, setInfoEnTrop] = useState(false);
-  const mot = useMemo(() => {
-    const m = resolution.motDeLaFin;
-    if (!m || !infoEnTrop) return m;
-    return m.astuce ? { info: null, astuce: m.astuce } : null;
-  }, [resolution.motDeLaFin, infoEnTrop]);
+  // La bulle peut se taire ; ce qu'entend le lecteur d'écran, non (`motDeLaScene`).
+  const { bulle: mot, aLOreille } = useMemo(
+    () => motDeLaScene(resolution.motDeLaFin, infoEnTrop),
+    [resolution.motDeLaFin, infoEnTrop],
+  );
 
   const entree = useMemo((): EntreeDeTrappe => {
     const toutes = resolution.propositions.length > 0 ? resolution.propositions : [resolution.solution];
@@ -358,8 +360,8 @@ export function TrappeDeRoyale({
           </span>
         </div>
         <span className="sr-only">La bonne réponse est {solution}.</span>
-        {mot?.info && <span className="sr-only">Le savais-tu ? {mot.info}</span>}
-        {mot?.astuce && <span className="sr-only">Pour s&apos;en souvenir : {mot.astuce}</span>}
+        {aLOreille?.info && <span className="sr-only">Le savais-tu ? {aLOreille.info}</span>}
+        {aLOreille?.astuce && <span className="sr-only">Pour s&apos;en souvenir : {aLOreille.astuce}</span>}
       </div>
 
       {/* Par-dessus tout l'écran, colonnes comprises : les figures en sortent

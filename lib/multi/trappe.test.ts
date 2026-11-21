@@ -22,6 +22,7 @@ import {
   contourA,
   MOT_SEUL_MS,
   motDeLaFin,
+  motDeLaScene,
   INFO_MAX_CARACTERES,
   planDeTrappe as planSur,
   placesDeFoule,
@@ -765,6 +766,33 @@ describe("une question signalée garde son « Le savais-tu ? » pour elle", () =
     );
     assert.equal(motDeLaFin({ mnemonic: null, explanation: "Saturne compte 274 lunes.", factCheck: "flagged" }), null);
     assert.equal(motDeLaFin({ mnemonic: null, explanation: "Saturne compte 274 lunes.", factCheck: "verified" })?.info, "Saturne compte 274 lunes.");
+  });
+});
+
+describe("le « Le savais-tu ? » qui ne tient pas reste à l'oreille", () => {
+  // L'audit du 20 novembre 2026 : quand l'information ne tenait pas en deux
+  // lignes — un téléphone, ou une page zoomée à 200 % —, elle était retirée du
+  // mot de la fin, et la copie pour les lecteurs d'écran, qui lisait ce même
+  // mot, disparaissait avec elle. La bulle se tait encore (Pierre, 27 octobre
+  // 2026) ; ce qu'on entend ne dépend plus de la largeur de l'écran.
+  const mot = { info: "Saturne compte 274 lunes.", astuce: "SATURne est SATURée de lunes." };
+
+  it("la bulle se tait, le lecteur d'écran lit toujours l'information", () => {
+    const { bulle, aLOreille } = motDeLaScene(mot, true);
+    assert.deepEqual(bulle, { info: null, astuce: mot.astuce });
+    assert.deepEqual(aLOreille, mot);
+  });
+
+  it("sans astuce, la bulle disparaît, pas l'information", () => {
+    const seul = { info: mot.info, astuce: null };
+    const { bulle, aLOreille } = motDeLaScene(seul, true);
+    assert.equal(bulle, null);
+    assert.deepEqual(aLOreille, seul);
+  });
+
+  it("quand tout tient, la bulle et l'oreille disent la même chose", () => {
+    assert.deepEqual(motDeLaScene(mot, false), { bulle: mot, aLOreille: mot });
+    assert.deepEqual(motDeLaScene(null, true), { bulle: null, aLOreille: null });
   });
 });
 

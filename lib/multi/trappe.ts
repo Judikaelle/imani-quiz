@@ -85,6 +85,27 @@ export function motDeLaFin(question: { mnemonic: string | null; explanation: str
   return info || astuce ? { info, astuce } : null;
 }
 
+/**
+ * Le mot de la fin tel que la scène le montre, et tel qu'on l'entend.
+ *
+ * LA BULLE SE TAIT QUAND L'INFORMATION NE TIENT PAS EN DEUX LIGNES (Pierre,
+ * 27 octobre 2026) — voir `tenirEnDeuxLignes`, trappe-de-royale.tsx — plutôt
+ * que de déborder ou de finir en « … ». L'astuce parle alors seule, ou rien.
+ *
+ * LE LECTEUR D'ÉCRAN, LUI, LIT TOUJOURS LE MOT ENTIER. Sa copie lisait la
+ * bulle, et l'information disparaissait donc aussi pour lui — d'autant plus
+ * souvent que l'écran était étroit ou la page zoomée (audit du 20 novembre
+ * 2026). Une copie qui ne s'affiche pas n'a aucune raison de dépendre de la
+ * largeur de l'écran.
+ */
+export function motDeLaScene(
+  mot: MotDeLaFin | null,
+  infoEnTrop: boolean,
+): { bulle: MotDeLaFin | null; aLOreille: MotDeLaFin | null } {
+  const bulle = !mot || !infoEnTrop ? mot : mot.astuce ? { info: null, astuce: mot.astuce } : null;
+  return { bulle, aLOreille: mot };
+}
+
 /* ---------------------------------------------------------------------------
    LES TEMPS DE LA SCÈNE — en millisecondes depuis son départ
    --------------------------------------------------------------------------- */

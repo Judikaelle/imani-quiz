@@ -41,3 +41,29 @@ describe("le réglage des effets sonores", () => {
     );
   });
 });
+
+describe("le réglage des effets sonores s'applique en pleine partie", () => {
+  // Le défaut (audit du 20 novembre 2026) : `useEffetsDuJeu` lisait le réglage
+  // par `useState(readFxEnabled)`, une fois, au montage de l'écran. Or les
+  // Options s'ouvrent désormais par-dessus une partie (la roue crantée de la
+  // barre système, la pause) : couper « Bruitages » y affichait « coupé »
+  // pendant que les clics, le décompte et le verdict sonnaient toujours, au
+  // même niveau, jusqu'à la partie suivante. La personne hyperacousique
+  // n'avait plus que le volume général, qui coupe aussi la musique.
+  //
+  // Le garde lit la source, faute de rendu React dans les tests unitaires :
+  // le hook doit s'abonner aux réglages (`useReglage`), et non les figer.
+  const source = readFileSync(join(COMPOSANTS, "quiz", "duel-sounds.ts"), "utf8");
+  const debut = source.indexOf("export function useEffetsDuJeu(");
+  const corps = source.slice(debut, source.indexOf("\n}\n", debut));
+
+  it("ne fige ni la bascule ni le volume au montage", () => {
+    assert.notEqual(debut, -1, "useEffetsDuJeu est introuvable");
+    assert.doesNotMatch(corps, /useState\(\s*readFx/, "un useState ne lit le stockage qu'une fois");
+  });
+
+  it("suit la bascule « Bruitages » et le volume des bruitages par abonnement", () => {
+    assert.match(corps, /useReglage\(\s*readFxEnabled\b/);
+    assert.match(corps, /useReglage\(\s*readFxVolume\b/);
+  });
+});
