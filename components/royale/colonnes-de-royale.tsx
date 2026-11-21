@@ -116,15 +116,18 @@ export function ColonnesDeRoyale({
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="lg:grid lg:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_minmax(0,13rem)] lg:items-start lg:gap-2 xl:grid-cols-[minmax(0,21rem)_minmax(0,1fr)_minmax(0,21rem)] xl:gap-4">
-        {/* Sous `lg`, trois colonnes ne tiennent pas : une bande dense au-dessus
-            de la question, l'emoji seul. `display: none` au-delà, donc l'élément
-            sort de la grille et ne prend aucune cellule. */}
+      <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_minmax(0,13rem)] lg:items-start lg:gap-2 xl:grid-cols-[minmax(0,21rem)_minmax(0,1fr)_minmax(0,21rem)] xl:gap-4">
+        {/* Sous `lg`, trois colonnes ne tiennent pas : une bande dense, l'emoji
+            seul — SOUS la question. Au-dessus, à cinquante, elle faisait cinq
+            rangées : à 200 % sur 1280 × 720, l'énoncé puis les propositions
+            tombaient sous le bas de l'écran pendant que le chrono tournait
+            (audit d'accessibilité du 20 novembre 2026). `display: none` au-delà
+            de `lg`, donc l'élément sort de la grille et ne prend aucune cellule. */}
         <BandeDeRoyale figures={aTable} monUsername={monUsername} onEmote={onEmote} />
 
         <ColonneDeFigures figures={gauche} monUsername={monUsername} palier={palier} cote="gauche" onEmote={onEmote} />
 
-        <div className="mx-auto min-w-0 max-w-3xl">{children}</div>
+        <div className="mx-auto w-full min-w-0 max-w-3xl">{children}</div>
 
         <ColonneDeFigures figures={droite} monUsername={monUsername} palier={palier} cote="droite" onEmote={onEmote} />
       </div>
@@ -432,7 +435,7 @@ const BandeDeRoyale = memo(function BandeDeRoyale({ figures, monUsername, onEmot
     <ul
       data-colonne="bande"
       aria-label="Les figures"
-      className="mx-auto grid w-full max-w-5xl grid-cols-10 gap-1 px-4 pt-[max(5vh,4.5rem)] lg:hidden"
+      className="order-last mx-auto grid w-full max-w-5xl grid-cols-10 gap-1 px-4 pb-6 lg:hidden"
     >
       {figures.map((f, rang) => {
         const nom = playerName(f.ligne.username);

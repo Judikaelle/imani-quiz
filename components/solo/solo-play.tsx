@@ -17,6 +17,7 @@ import { texteDuChrono } from "@/lib/a11y/announce";
 import { annonceDeQuestion, annonceDuVerdict } from "@/lib/a11y/annonces-de-question";
 import { AnnonceVivante } from "@/components/quiz/annonce-vivante";
 import { ignorerLaRepetition, useFocusDEntree } from "@/components/quiz/use-focus-d-entree";
+import { useDansLaVue } from "@/components/quiz/use-dans-la-vue";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { BoutonSignaler } from "@/components/signalement/bouton-signaler";
 import { propositionRecevable } from "@/lib/duel/chrono";
@@ -193,6 +194,8 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
    * certitude quand on a choisi (voir lib/a11y/focus-d-entree.ts).
    */
   useFocusDEntree(corrige || horsGrace ? null : monPick !== null ? "certitude" : phase === "reponse" ? "propositions" : null, `${questionId}`);
+  // Et à la souris, sur un écran bas ou zoomé : ce qu'il faut atteindre vient dans la vue.
+  useDansLaVue(corrige || horsGrace ? null : monPick !== null ? "certitude" : phase === "reponse" ? "propositions" : null, `${questionId}`);
 
   // Le temps que la redirection se fasse : rien à montrer d'une séance close.
   if (etat.finie) return null;
@@ -296,7 +299,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
 
       {etat.question && phase !== "decompte" && (
         <div key={etat.question.id} className="duel-rise">
-          <div className="ui-arrivee candy-card mb-5 px-8 py-7">
+          <div className="ui-arrivee candy-card mb-5 px-8 py-7 [@media(max-height:480px)]:mb-3 [@media(max-height:480px)]:py-4">
             {etat.question.image && (
               // eslint-disable-next-line @next/next/no-img-element -- illustration distante (Wikimedia), pas un asset local optimisable
               <img
@@ -317,7 +320,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
               Lecture de la question…
             </p>
           ) : (
-            <div className="mb-5 grid gap-3 sm:grid-cols-2">
+            <div data-dans-la-vue="propositions" className="mb-5 grid gap-3 sm:grid-cols-2">
               {propositions.map((choix, i) => {
                 const choisi = choix === monPick;
                 // Après correction, la bonne réponse se montre en vert et le
@@ -347,7 +350,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
                         "pick",
                       );
                     }}
-                    className={`ui-arrivee candy-btn block w-full break-words px-6 py-5 text-left disabled:cursor-default ${tailleDeProposition(choix)} ${
+                    className={`ui-arrivee candy-btn block w-full break-words px-6 py-5 text-left disabled:cursor-default [@media(max-height:480px)]:py-3 ${tailleDeProposition(choix)} ${
                       bonne || mauvais || choisi ? "text-[var(--candy-ink)]" : verrouille ? "bg-card/40 opacity-50" : "bg-card"
                     }`}
                     style={{
@@ -369,7 +372,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
           )}
 
           {monPick !== null && !corrige && !horsGrace && (
-            <div className="ui-arrivee candy-panel mb-4 p-4">
+            <div data-dans-la-vue="certitude" className="ui-arrivee candy-panel mb-4 p-4">
               <p className="mb-1 text-sm font-medium">
                 {tempsEcoule ? "Le temps imparti est passé." : "Tu peux encore changer d'avis."}
               </p>
