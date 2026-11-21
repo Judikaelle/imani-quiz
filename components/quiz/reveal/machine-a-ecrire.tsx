@@ -93,11 +93,15 @@ export function MachineAEcrire({
 
   return (
     <p className={className}>
-      {texte.slice(0, ecrits)}
+      {/* Ce qui est déjà tapé, MASQUÉ À LA LECTURE comme tout ce qui suit : un
+          lecteur d'écran ne lit que la copie entière, en bas. Sans ce masque,
+          il lisait le morceau tapé puis la phrase entière — et, la frappe
+          finie, la question deux fois de suite (audit d'accessibilité du
+          20 novembre 2026). */}
+      <span aria-hidden="true">{texte.slice(0, ecrits)}</span>
       {!fini && (
-        // La lettre en train de venir. `aria-hidden` : un lecteur d'écran n'a
-        // que faire d'un caractère qui apparaît, et lit l'énoncé complet
-        // ci-dessous.
+        // La lettre en train de venir, masquée elle aussi : un lecteur d'écran
+        // n'a que faire d'un caractère qui apparaît.
         <span aria-hidden="true" style={{ opacity: fraction }}>
           {texte[ecrits]}
         </span>
