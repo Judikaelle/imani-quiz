@@ -9,6 +9,7 @@ import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
 import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
 import { type BilanSeance, scoreSeance } from "@/lib/solo/scoring";
+import { SeanceVide } from "@/lib/solo/echec-de-creation";
 import { choixRecevable } from "@/lib/quiz/choix";
 import { type Confidence, estConfiance } from "@/lib/quiz/confidence";
 import { answerMatches } from "@/lib/quiz/match";
@@ -137,7 +138,9 @@ export async function creerSeance(
   const demo = isDemoUsername(username);
   const theme = demo ? null : options.theme;
   const questionIds = demo ? pickDemoQuestionIds(count) : await pickDuelQuestions(count, "qcm", theme);
-  if (questionIds.length === 0) throw new Error("Aucune question disponible pour ces matières.");
+  // Une erreur à elle : l'action la reconnaît et la rend en refus, que
+  // l'écran peut dire (lib/solo/echec-de-creation.ts).
+  if (questionIds.length === 0) throw new SeanceVide();
 
   const db = getDuelDb();
   const seance = await db

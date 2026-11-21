@@ -7,6 +7,7 @@ import { adresseDe } from "@/lib/securite/limites";
 import { refusDeCreation } from "@/lib/securite/quota";
 import { listQuestionsRencontrees } from "@/lib/duel/history";
 import type { Confidence } from "@/lib/quiz/confidence";
+import { SEANCE_VIDE, SeanceVide, SESSION_EXPIREE } from "@/lib/solo/echec-de-creation";
 import {
   abandonnerSolo,
   creerSeance,
@@ -30,12 +31,27 @@ async function joueur(): Promise<string> {
   return username;
 }
 
+/**
+ * Ouvre une séance, ou dit pourquoi elle ne s'ouvre pas.
+ *
+ * Les causes connues reviennent en refus et non en exception : Next masque en
+ * production le message d'une action qui lève, et l'écran disait alors
+ * « essaie un autre réglage » à une session expirée (voir
+ * lib/solo/echec-de-creation.ts).
+ */
 export async function creerSeanceAction(options: { count: number; theme: string | null }): Promise<{ refus: string } | undefined> {
-  const username = await joueur();
+  const username = await getSessionUsername();
+  if (!username) return { refus: SESSION_EXPIREE };
   // Voir lib/securite/quota.ts : un refus que l'écran affiche tel quel.
   const refus = await refusDeCreation(username, adresseDe(await headers()));
   if (refus) return { refus };
-  const { id } = await creerSeance(username, options);
+  let id: string;
+  try {
+    ({ id } = await creerSeance(username, options));
+  } catch (e) {
+    if (e instanceof SeanceVide) return { refus: SEANCE_VIDE };
+    throw e;
+  }
   redirect(`/solo/${id}`);
 }
 
