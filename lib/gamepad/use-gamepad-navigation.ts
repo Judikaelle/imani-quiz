@@ -3,9 +3,11 @@
 import { useEffect, useRef } from "react";
 import { getAdjustable } from "./adjustable-registry";
 import { AUCUN_APPUI, doitAgir, frontsMontants } from "./attention";
-import { choisirEntree, choisirManette, doitReprendreEntree } from "./choisir";
+import { CIBLES_DE_LA_MANETTE } from "./cibles";
+import { choisirEntree, choisirManette, departSansCurseur, doitReprendreEntree } from "./choisir";
 import { actionDuClavier } from "./clavier";
 import { aUneActivite, lireDirection } from "./lecture";
+import { FENETRES_MODALES } from "@/lib/a11y/fenetres";
 import { CONTENU_ID } from "@/lib/nav/routes";
 
 const REPEAT_DELAY_MS = 350; // pause before a held direction starts repeating
@@ -15,16 +17,8 @@ const DISCONNECT_DEBOUNCE_MS = 800;
 
 import type { Direction } from "./lecture";
 
-// Real semantic elements only — every interactive control in the app is
-// already one of these (see the gamepad-nav inventory), so this needs no
-// per-screen configuration. tabindex="-1" is explicitly excluded: a few
-// controls (Stepper's own ◀/▶ buttons) stay real, clickable <button>s for
-// mouse/touch but opt out of spatial navigation because a wrapping element
-// is already the intended single target — without the exclusion here,
-// setting tabIndex={-1} on those buttons would do nothing, since
-// querySelectorAll matches on tag/attribute, not on tab-order eligibility.
-const FOCUSABLE_SELECTOR =
-  'button:not(:disabled):not([tabindex="-1"]), a[href]:not([tabindex="-1"]), input:not([type="hidden"]):not(:disabled):not([tabindex="-1"]), [tabindex="0"]';
+/** Ce que la croix peut atteindre : voir lib/gamepad/cibles.ts. */
+const FOCUSABLE_SELECTOR = CIBLES_DE_LA_MANETTE;
 
 /**
  * L'élément est-il affiché ?
@@ -49,7 +43,7 @@ function isVisible(el: HTMLElement): boolean {
  * par `showModal()`, qui ne portent pas `aria-modal`.
  */
 function modaleOuverte(): HTMLElement | null {
-  const modales = Array.from(document.querySelectorAll<HTMLElement>('[aria-modal="true"], dialog:modal')).filter(isVisible);
+  const modales = Array.from(document.querySelectorAll<HTMLElement>(FENETRES_MODALES)).filter(isVisible);
   if (modales.length === 0) return null;
   // Celle qui a déjà le curseur ; sinon la dernière rendue, qui est au-dessus.
   return modales.find((m) => m.contains(document.activeElement)) ?? modales[modales.length - 1];
@@ -176,10 +170,9 @@ function defilerAuBesoin(current: HTMLElement | null, cible: HTMLElement | null,
  * further one directly below. No wrap-around at screen edges — simpler and
  * more predictable than looping back to the opposite side.
  */
-function findNextFocusTarget(current: HTMLElement | null, direction: Direction): HTMLElement | null {
+function findNextFocusTarget(current: HTMLElement, direction: Direction): HTMLElement | null {
   const candidates = getFocusableElements();
   if (candidates.length === 0) return null;
-  if (!current) return candidates[0];
 
   const from = current.getBoundingClientRect();
   const fromCenterX = from.left + from.width / 2;
@@ -344,6 +337,27 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
         // demander un appui sur B d'abord ferait deux gestes là où
         // l'intention est déjà sans ambiguïté.
         disengage();
+      }
+
+      // Rien sous le curseur : la direction ne dit rien d'où partir. Elle
+      // prenait le premier bouton du document — « Aller au menu principal »,
+      // dans la barre système — et, pendant la lecture d'une question, le
+      // curseur y restait : arrivées, les propositions ne le reprenaient plus.
+      // On entre donc par le contenu, comme la reprise ; s'il n'offre encore
+      // rien, on ne fait rien, et la cible posée d'office le reste (audit
+      // d'accessibilité du 20 novembre 2026).
+      if (!current) {
+        const contenu = modaleOuverte() ?? document.getElementById(CONTENU_ID);
+        const depart = departSansCurseur(
+          entreeParDefaut(),
+          contenu ? focalisablesDans(contenu).length === 0 : true,
+          getFocusableElements()[0] ?? null,
+        );
+        if (depart) {
+          entreeAutoRef.current = depart;
+          depart.focus();
+        }
+        return;
       }
 
       // La personne prend la main : le curseur n'est plus « posé par défaut ».

@@ -1,6 +1,23 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { aUnBoutonEnfonce, choisirEntree, choisirManette, doitReprendreEntree, type ManetteLue } from "./choisir";
+import { aUnBoutonEnfonce, choisirEntree, choisirManette, departSansCurseur, doitReprendreEntree, type ManetteLue } from "./choisir";
+
+test("departSansCurseur : pendant la lecture, une direction ne mène pas à la barre système", () => {
+  // Seul « Signaler » est dans le contenu, et il n'est jamais l'entrée : la
+  // croix posait le curseur sur « Aller au menu principal », et les
+  // propositions, à leur arrivée, ne le reprenaient plus. Audit
+  // d'accessibilité du 20 novembre 2026.
+  assert.equal(departSansCurseur(null, false, "aller-au-menu"), null);
+});
+
+test("departSansCurseur : on entre par le contenu, pas par le premier bouton du document", () => {
+  assert.equal(departSansCurseur("proposition", false, "aller-au-menu"), "proposition");
+});
+
+test("departSansCurseur : un écran sans rien d'autre garde la barre comme point de départ", () => {
+  assert.equal(departSansCurseur(null, true, "aller-au-menu"), "aller-au-menu");
+  assert.equal(departSansCurseur(null, true, null), null);
+});
 
 const pad = (index: number, opts: { presse?: number; mapping?: string } = {}): ManetteLue => ({
   index,

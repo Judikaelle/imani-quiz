@@ -1,6 +1,7 @@
 "use client";
 
 import { type RefObject, useEffect, useRef } from "react";
+import { FENETRES_MODALES } from "./fenetres";
 
 /**
  * Garde le focus à l'intérieur d'une fenêtre modale, et le rend en partant.
@@ -11,8 +12,8 @@ import { type RefObject, useEffect, useRef } from "react";
  * du dessous, qu'on ne voit pas. Au clavier, on se retrouvait à activer des
  * boutons invisibles.
  *
- * Deux choses, donc : la tabulation boucle sur les éléments de la fenêtre, et
- * le focus revient d'où il venait quand elle se referme. La seconde compte
+ * Deux choses, donc : le focus reste dans la fenêtre (voir armerLePiege), et
+ * il revient d'où il venait quand elle se referme. La seconde compte
  * autant : sans elle, refermer une pause renvoie le curseur au début du
  * document, et il faut retraverser tout l'écran.
  */
@@ -33,6 +34,97 @@ const FOCALISABLES =
  */
 export function rendreLeFocus(avant: { isConnected: boolean } | null, autreFenetreOuverte: boolean): boolean {
   return !!avant?.isConnected && !autreFenetreOuverte;
+}
+
+/**
+ * Le piège lui-même, sans React : il ne touche qu'au document qu'on lui
+ * donne, ce qui permet de le jouer dans un test avec un document en carton
+ * (lib/a11y/piege-a-focus.test.ts).
+ *
+ * Il ne faisait que boucler la tabulation, et seulement aux deux bords — ce
+ * qui supposait le focus déjà dedans. Ce n'était pas toujours vrai : la fiche
+ * d'un autocollant de l'Album s'ouvrait le focus resté sur la case cliquée,
+ * derrière le voile, et Tab continuait dans les cases cachées ; dans le tuto,
+ * « ‹ Retour » disparaissait sous le focus, qui tombait sur <body>. Le test
+ * qui le gardait ne lisait que la présence de `usePiegeAFocus(` dans le
+ * fichier. Audit d'accessibilité du 20 novembre 2026.
+ *
+ * Trois gestes, donc :
+ * - à l'armement, il FAIT ENTRER le focus, s'il n'y est pas déjà — par la
+ *   cible que la fenêtre désigne à la manette (`data-gamepad-default`), sinon
+ *   par son premier élément ;
+ * - un focus qui arrive dehors est RAMENÉ, là où il était dans la fenêtre ;
+ * - Tab boucle aux bords, et fait entrer un focus qui n'est pas dedans.
+ *
+ * Une autre fenêtre ouverte par-dessus garde son focus : on ne le lui reprend
+ * jamais, sans quoi deux pièges se le renverraient sans fin.
+ *
+ * @param boite la boîte telle qu'elle est à l'instant — une référence React
+ *              peut changer d'élément sans que la fenêtre se referme
+ * @returns de quoi désarmer le piège
+ */
+export function armerLePiege(boite: () => HTMLElement | null, doc: Document): () => void {
+  const dedans = (el: unknown): boolean => {
+    const b = boite();
+    return !!b && !!el && b.contains(el as Node);
+  };
+  const dansUneAutreFenetre = (el: unknown): boolean => {
+    const b = boite();
+    const fenetre = (el as Element | null)?.closest?.(FENETRES_MODALES) ?? null;
+    return !!b && !!fenetre && fenetre !== b && !fenetre.contains(b) && !b.contains(fenetre);
+  };
+  const cibles = (): HTMLElement[] => Array.from(boite()?.querySelectorAll<HTMLElement>(FOCALISABLES) ?? []);
+  const entree = (): HTMLElement | null => {
+    const toutes = cibles();
+    return toutes.find((el) => el.hasAttribute("data-gamepad-default")) ?? toutes[0] ?? null;
+  };
+  /** Le dernier élément de la fenêtre à avoir eu le focus : c'est là qu'on le ramène. */
+  let dernierDedans: HTMLElement | null = null;
+
+  const auFocus = (e: FocusEvent) => {
+    if (dedans(e.target)) {
+      dernierDedans = e.target as HTMLElement;
+      return;
+    }
+    if (!boite() || dansUneAutreFenetre(e.target)) return;
+    (dernierDedans && dedans(dernierDedans) ? dernierDedans : entree())?.focus();
+  };
+
+  const auClavier = (e: KeyboardEvent) => {
+    if (e.key !== "Tab") return;
+    const toutes = cibles();
+    if (toutes.length === 0) return;
+    const actif = doc.activeElement;
+    if (dansUneAutreFenetre(actif)) return;
+    const premier = toutes[0];
+    const dernier = toutes[toutes.length - 1];
+    // Dehors — sur <body>, ou resté derrière le voile : on entre par le bord
+    // d'où l'on arrive.
+    if (!dedans(actif)) {
+      e.preventDefault();
+      (e.shiftKey ? dernier : premier).focus();
+    }
+    // Dedans, on ne détourne que les deux bords : au milieu, le navigateur
+    // fait exactement ce qu'il faut, et mieux que nous.
+    else if (!e.shiftKey && actif === dernier) {
+      e.preventDefault();
+      premier.focus();
+    } else if (e.shiftKey && actif === premier) {
+      e.preventDefault();
+      dernier.focus();
+    }
+  };
+
+  doc.addEventListener("focusin", auFocus);
+  doc.addEventListener("keydown", auClavier);
+  const actif = doc.activeElement;
+  if (dedans(actif)) dernierDedans = actif as HTMLElement;
+  else if (!dansUneAutreFenetre(actif)) entree()?.focus();
+
+  return () => {
+    doc.removeEventListener("focusin", auFocus);
+    doc.removeEventListener("keydown", auClavier);
+  };
 }
 
 export function usePiegeAFocus(boite: RefObject<HTMLElement | null>, actif: boolean): void {
@@ -72,26 +164,16 @@ export function usePiegeAFocus(boite: RefObject<HTMLElement | null>, actif: bool
     // a pu changer, et il faut savoir quelle fenêtre on referme.
     const ici = boite.current;
 
-    const auClavier = (e: KeyboardEvent) => {
-      if (e.key !== "Tab") return;
-      const cibles = boite.current?.querySelectorAll<HTMLElement>(FOCALISABLES);
-      if (!cibles || cibles.length === 0) return;
-      const premier = cibles[0];
-      const dernier = cibles[cibles.length - 1];
-      // On ne détourne que les deux bords : au milieu, le navigateur fait
-      // exactement ce qu'il faut, et mieux que nous.
-      if (!e.shiftKey && document.activeElement === dernier) {
-        e.preventDefault();
-        premier.focus();
-      } else if (e.shiftKey && document.activeElement === premier) {
-        e.preventDefault();
-        dernier.focus();
-      }
-    };
+    // Une fenêtre montée déjà ouverte — la fiche de l'Album — n'a rien noté :
+    // le focus est encore sur ce qui l'a ouverte, et c'est là qu'il reviendra.
+    const avant = document.activeElement as HTMLElement | null;
+    if (!precedent.current && avant && avant !== document.body && !ici?.contains(avant) && !avant.closest(FENETRES_MODALES)) {
+      precedent.current = avant;
+    }
 
-    document.addEventListener("keydown", auClavier);
+    const desarmer = armerLePiege(() => boite.current, document);
     return () => {
-      document.removeEventListener("keydown", auClavier);
+      desarmer();
       // `isConnected` : l'élément d'où l'on venait peut avoir disparu avec
       // l'écran, et rendre le focus à un nœud détaché ne fait rien de bon.
       const avant = precedent.current;

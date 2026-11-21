@@ -64,8 +64,19 @@ export function MenuEmotes({
     return () => document.removeEventListener("pointerdown", ailleurs);
   }, [ancre, onFermer]);
 
+  // B referme, comme toute fenêtre du jeu. Il ouvrait « Quitter la partie ? »
+  // par-dessus une bulle restée ouverte : sans `aria-modal`, la manette ne la
+  // savait pas fenêtre, et annonçait le retour de l'écran (audit
+  // d'accessibilité du 20 novembre 2026).
+  useEffect(() => {
+    window.addEventListener("duel:fermer", onFermer);
+    return () => window.removeEventListener("duel:fermer", onFermer);
+  }, [onFermer]);
+
   const parcourir = (ev: KeyboardEvent) => {
     if (ev.key === "Escape") {
+      // Pris ici, donc marqué : la pause, qui écoute Échap sur window, le
+      // laisse passer (lib/nav/pause.ts) au lieu de s'ouvrir dans la foulée.
       ev.preventDefault();
       onFermer();
       return;
@@ -83,6 +94,10 @@ export function MenuEmotes({
     <div
       ref={boite}
       role="dialog"
+      // Une fenêtre, pour la manette comme pour le lecteur d'écran : la croix
+      // reste dans la bulle, B la referme, et Start n'ouvre pas la pause
+      // par-dessus.
+      aria-modal="true"
       aria-label="Tes emotes"
       data-cote={place?.cote}
       className="menu-emotes"

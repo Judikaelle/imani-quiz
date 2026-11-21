@@ -71,3 +71,13 @@ test("le drapeau « Signaler » n'est jamais le point d'entrée de la manette", 
   );
   assert.match(navigation, /hasAttribute\("data-gamepad-pas-d-entree"\)/);
 });
+
+test("une direction sans curseur part du contenu, et la manette voit toutes les fenêtres", () => {
+  // La décision est dans departSansCurseur (lib/gamepad/choisir.test.ts) ; ce
+  // test garde qu'elle est bien celle que la croix consulte, au lieu du
+  // premier bouton du document. Audit d'accessibilité du 20 novembre 2026.
+  const navigation = lire("lib", "gamepad", "use-gamepad-navigation.ts");
+  assert.match(navigation, /departSansCurseur\(/);
+  assert.doesNotMatch(navigation, /return candidates\[0\]/, "le premier bouton du document reviendrait comme point de départ");
+  assert.match(navigation, /querySelectorAll<HTMLElement>\(FENETRES_MODALES\)/);
+});
