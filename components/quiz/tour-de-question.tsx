@@ -378,7 +378,7 @@ export function TourDeQuestion({
           </span>
         </div>
       )}
-      {!engage && phase === "reponse" && <TimeAnnouncer secondsLeft={secondesRestantes} saignee={!sansCertitude} />}
+      <TimeAnnouncer actif={!engage && phase === "reponse"} secondsLeft={secondesRestantes} saignee={!sansCertitude} />
       {/* La question et ses propositions, à l'oreille : rien ne les annonçait,
           et le chrono partait sans un mot (voir lib/a11y/annonces-de-question.ts). */}
       <AnnonceVivante
