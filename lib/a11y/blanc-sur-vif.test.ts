@@ -19,13 +19,17 @@ import { describe, it } from "node:test";
  * 5,33:1 et 9,60:1 sur les trois couleurs. Les portes de mode l'avaient déjà
  * compris, avec leur encre propre.
  *
+ * Le rose du second joueur (`--candy-p2`) s'y ajoute depuis l'audit du
+ * 20 novembre 2026, qui relevait qu'aucune couleur des joueurs n'était
+ * mesurée : le blanc y fait 2,82:1, l'encre 5,77:1 et plus.
+ *
  * lib/a11y/blanc-sur-carte.test.ts garde le blanc sur la carte ; celui-ci,
  * le blanc sur les aplats vifs.
  */
 const RACINE = join(import.meta.dirname, "..", "..");
 
 /** Les aplats vifs, et la valeur qu'ils ont dans app/globals.css. */
-const VIFS = { "--candy-win": "#2ecc7e", "--candy-p1": "#1fb8de", "--candy-lose": "#ff5a63" } as const;
+const VIFS = { "--candy-win": "#2ecc7e", "--candy-p1": "#1fb8de", "--candy-p2": "#ff5fa8", "--candy-lose": "#ff5a63" } as const;
 /** Les deux valeurs de --candy-ink : thème clair, puis `.dark`. */
 const ENCRES = ["#2b0f52", "#0d0418"] as const;
 
@@ -71,7 +75,7 @@ export function blancSurVif(source: string): string[] {
       else if (c === ">" && profondeur === 0) break;
     }
     const balise = source.slice(i, j + 1);
-    if (/\btext-white\b/.test(balise) && /--candy-(win|p1|lose)\b(?!-)/.test(balise)) {
+    if (/\btext-white\b/.test(balise) && /--candy-(win|p1|p2|lose)\b(?!-)/.test(balise)) {
       fautives.push(`l. ${source.slice(0, i).split("\n").length}`);
     }
   }
@@ -95,6 +99,8 @@ describe("le texte posé sur un aplat vif", () => {
         .length,
       1,
     );
+    // Le rose du second joueur, comme les trois autres.
+    assert.equal(blancSurVif(`<span className="text-white" style={{ background: "var(--candy-p2)" }}>`).length, 1);
   });
 
   it("laisse passer l'encre, et les variantes qui ne sont pas des aplats", () => {

@@ -1,3 +1,4 @@
+import { enTexte } from "@/lib/apparence";
 import Link from "next/link";
 import { NAV_FORWARD } from "@/lib/nav/transition";
 import type { Retenues } from "@/lib/solo/retenues";
@@ -82,7 +83,7 @@ export function CeQueTuRetiens({ retenues }: { retenues: Retenues }) {
       <dl className="flex flex-col gap-2.5">
         {FAMILLES.map(({ cle, nom, quoi, teinte }) => (
           <div key={cle} className="flex items-baseline gap-3">
-            <dd className="w-10 shrink-0 text-right text-xl font-black tabular-nums" style={{ color: teinte }}>
+            <dd className="w-10 shrink-0 text-right text-xl font-black tabular-nums" style={{ color: enTexte(teinte) }}>
               {retenues[cle]}
             </dd>
             <dt className="flex min-w-0 flex-col">

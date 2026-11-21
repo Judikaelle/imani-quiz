@@ -1,5 +1,6 @@
 "use client";
 
+import { enTexte } from "@/lib/apparence";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
@@ -108,7 +109,7 @@ function RoundBadge({ outcome, mesVictoires }: { outcome: "win" | "loss" | "draw
   const tone = outcome === "win" ? "var(--candy-win)" : outcome === "loss" ? "var(--candy-lose)" : "var(--candy-gold)";
   const label = outcome === "win" ? "🏆 Manche gagnée" : outcome === "loss" ? "😔 Manche perdue" : "🙌 Manche partagée";
   return (
-    <span className="candy-panel inline-flex items-center gap-2 px-4 py-2 text-sm font-black" style={{ borderColor: tone, color: tone }}>
+    <span className="candy-panel inline-flex items-center gap-2 px-4 py-2 text-sm font-black" style={{ borderColor: tone, color: enTexte(tone) }}>
       {label}
       <span className="text-muted-foreground">· Tes manches : {mesVictoires}</span>
     </span>
@@ -528,18 +529,18 @@ function MultiMatchSummary({
         {state.rounds
           .filter((r) => r.partieId)
           .map((r) => {
-            const tone = r.winner === username ? "var(--candy-gold)" : "var(--border)";
+            const filet = r.winner === username ? "var(--candy-gold)" : "var(--border)";
             return (
-              <div key={r.round} className="duel-rise candy-card p-5" style={{ animationDelay: `${r.round * 80}ms`, borderColor: tone }}>
+              <div key={r.round} className="duel-rise candy-card p-5" style={{ animationDelay: `${r.round * 80}ms`, borderColor: filet }}>
                 <div className="mb-3 flex items-center gap-2.5">
                   <span
                     className="flex size-7 shrink-0 items-center justify-center rounded-full border-2 text-xs font-black"
-                    style={{ borderColor: tone, background: r.winner ? tone : "transparent", color: r.winner ? "var(--candy-ink)" : "var(--muted-foreground)" }}
+                    style={{ borderColor: filet, background: r.winner ? filet : "transparent", color: r.winner ? "var(--candy-ink)" : "var(--muted-foreground)" }}
                   >
                     {r.round}
                   </span>
                   <span className="truncate text-sm font-black">{r.theme ? libelleDesMatieres(r.theme, (s) => themeNames.get(s)) : "Culture générale"}</span>
-                  <span className="ml-auto shrink-0 text-[0.7rem] font-black" style={{ color: tone }}>
+                  <span className="ml-auto shrink-0 text-[0.7rem] font-black" style={{ color: filet }}>
                     {r.status === "abandoned" ? "Abandonnée" : r.winner ? playerName(r.winner) : "Partagée"}
                   </span>
                 </div>

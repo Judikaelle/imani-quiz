@@ -1,5 +1,7 @@
 "use client";
 
+import { marqueDuVerdict } from "@/lib/a11y/marque-du-verdict";
+import { teinteDuChrono } from "@/lib/apparence";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -289,7 +291,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
             className={`h-full rounded-full transition-all duration-200 ease-linear ${part < 0.25 && !corrige ? "duel-pulse" : ""}`}
             style={{
               width: `${(corrige ? 1 : part) * 100}%`,
-              background: corrige ? "var(--candy-win)" : part < 0.25 ? "var(--candy-lose)" : "var(--candy-p1)",
+              background: corrige ? "var(--candy-win)" : teinteDuChrono(part),
               opacity: corrige ? 0.45 : 1,
             }}
           />
@@ -364,6 +366,11 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
                             : {}),
                     }}
                   >
+                    {(bonne || mauvais) && (
+                      <span aria-hidden="true" className="mr-2 font-black">
+                        {marqueDuVerdict(bonne)}
+                      </span>
+                    )}
                     {choix}
                   </button>
                 );

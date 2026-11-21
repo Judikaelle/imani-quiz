@@ -1,3 +1,4 @@
+import { enTexte } from "@/lib/apparence";
 import type { Bilan } from "@/lib/duel/bilan";
 import { CONFIDENCE_BY_VALUE } from "@/lib/quiz/confidence";
 import { themeIcon } from "@/lib/quiz/theme-icons";
@@ -77,7 +78,7 @@ export function Ventilation({ bilan }: { bilan: Bilan }) {
                 className="h-2.5 rounded-full"
                 style={{ width: `${(Math.abs(l.valeur) / echelle) * 100}%`, background: l.ton, minWidth: "2px" }}
               />
-              <span className="shrink-0 font-black tabular-nums" style={{ color: l.ton }}>
+              <span className="shrink-0 font-black tabular-nums" style={{ color: enTexte(l.ton) }}>
                 {signe(l.valeur, 0)}
               </span>
             </dd>

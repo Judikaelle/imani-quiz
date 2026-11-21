@@ -1,3 +1,4 @@
+import { enTexte } from "@/lib/apparence";
 import { ViewTransition } from "react";
 import {
   CalibrationParMatiere,
@@ -68,7 +69,7 @@ export default async function StatistiquesPage() {
                   <p className="mb-2 text-[0.7rem] font-black uppercase tracking-[0.3em] text-muted-foreground">
                     {outcome.label}
                   </p>
-                  <p className="text-6xl font-black tabular-nums" style={{ color: outcome.tone }}>
+                  <p className="text-6xl font-black tabular-nums" style={{ color: enTexte(outcome.tone) }}>
                     {stats[outcome.key]}
                   </p>
                   </div>

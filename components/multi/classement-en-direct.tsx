@@ -1,5 +1,6 @@
 "use client";
 
+import { enTexte } from "@/lib/apparence";
 import { EnTeteDeLaCourse, etatDeLaCourse, fondDuTotal, MonAddition, Piece, pieceDe } from "@/components/multi/course-au-classement";
 import { Autocollant, Figure, signe } from "@/components/multi/reveal-pieces";
 import { playerName } from "@/lib/duel/display";
@@ -156,7 +157,7 @@ export function ClassementEnDirect({
                 <span className="min-w-0 truncate text-sm">{playerName(u)}</span>
                 {c.rangs.get(u) === 1 && !(mouvements.premiere && !c.finie) && <span className="shrink-0 text-xs">👑</span>}
                 {m && (
-                  <span data-marque={m.texte} className="shrink-0 text-sm" style={{ color: m.couleur }}>
+                  <span data-marque={m.texte} className="shrink-0 text-sm" style={{ color: enTexte(m.couleur) }}>
                     {m.texte}
                   </span>
                 )}

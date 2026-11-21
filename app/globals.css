@@ -192,9 +192,16 @@ button:not(:disabled),
   /* Les mêmes, quand elles écrivent un petit texte — une erreur, « prochain :
      −3 », « 2 sorties ». Identiques sur un fond sombre ; foncées sur un fond
      clair par feuilleDApparence, où le rouge et le vert vifs tombaient sous
-     3:1. Les aplats, eux, gardent les couleurs vives. */
-  --candy-lose-texte: var(--candy-lose);
+     3:1. Les aplats, eux, gardent les couleurs vives. Le rouge s'éclaircit
+     d'un cheveu sur un fond sombre : vif, il ne tenait que 4,27:1 sur une
+     carte Ardoise (lib/apparence.test.ts). */
+  --candy-lose-texte: #ff6b73;
   --candy-win-texte: var(--candy-win);
+  /* Le remplissage de la barre de temps, puis celui de son dernier quart.
+     Foncés sur un fond clair par feuilleDApparence : voir
+     CHRONO_SUR_FOND_CLAIR. */
+  --chrono: var(--candy-p1);
+  --chrono-fin: var(--candy-lose);
   --candy-gold: #ffc63d;
   --candy-magic: #a46bff;
   --candy-shadow: color-mix(in srgb, var(--foreground) 22%, transparent);

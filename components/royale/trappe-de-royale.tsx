@@ -1,5 +1,6 @@
 "use client";
 
+import { teinteDuChrono } from "@/lib/apparence";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { reducedMotion } from "@/components/quiz/use-count-up";
@@ -315,7 +316,7 @@ export function TrappeDeRoyale({
             className="h-4 w-full overflow-hidden rounded-full border-[3px] border-foreground/15"
             style={{ background: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
           >
-            <div data-trappe-chrono="" className="h-full rounded-full" style={{ width: "100%", background: "var(--candy-p1)" }} />
+            <div data-trappe-chrono="" className="h-full rounded-full" style={{ width: "100%", background: teinteDuChrono(1) }} />
           </div>
         </div>
         <div className="candy-card mb-5 px-8 py-7">
@@ -918,7 +919,7 @@ function peintreDe(
       const reste = 1 - Math.max(0, Math.min(1, (t - SORTIE_MS) / (FIN_DU_REJEU_MS - SORTIE_MS)));
       const largeur = `${reste * 100}%`;
       if (chrono.style.width !== largeur) chrono.style.width = largeur;
-      const teinte = reste < 0.25 ? "var(--candy-lose)" : "var(--candy-p1)";
+      const teinte = teinteDuChrono(reste);
       if (chrono.style.background !== teinte) chrono.style.background = teinte;
     }
 

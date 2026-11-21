@@ -1,3 +1,4 @@
+import { enTexte } from "@/lib/apparence";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import { ANCRE_SOUTIEN, LIEN_DE_SOUTIEN, LIEN_DU_CODE } from "@/lib/a-propos";
@@ -49,7 +50,7 @@ export default function AProposPage() {
           {RAISONS.map((r, i) => (
             <section key={r.titre} className="ui-arrivee candy-card flex flex-col gap-3 p-6" style={{ animationDelay: `${i * 90}ms` }}>
               <span className="text-4xl leading-none">{r.icone}</span>
-              <h2 className="text-lg font-black" style={{ color: r.ton }}>
+              <h2 className="text-lg font-black" style={{ color: enTexte(r.ton) }}>
                 {r.titre}
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground">{r.texte}</p>

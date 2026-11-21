@@ -1,5 +1,6 @@
 "use client";
 
+import { enTexte } from "@/lib/apparence";
 import { useEffect, useRef, useState } from "react";
 import { DuelChart } from "@/components/quiz/duel-chart";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
@@ -774,7 +775,7 @@ export function DuelReveal({
               avant même de voir les réponses, c'est savoir que personne n'a
               trouvé — et le projecteur n'a plus rien à révéler. */}
           {script.label && shown.answer && (
-            <span className="duel-rise mr-1 text-[0.65rem] font-black uppercase tracking-widest" style={{ color: mood.tone }}>
+            <span className="duel-rise mr-1 text-[0.65rem] font-black uppercase tracking-widest" style={{ color: enTexte(mood.tone) }}>
               {script.label}
             </span>
           )}
