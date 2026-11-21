@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { rapporterErreur } from "@/lib/erreurs/rapport";
 
@@ -18,22 +18,43 @@ import { rapporterErreur } from "@/lib/erreurs/rapport";
  * serveur, il rejouait la réponse cassée (voir lib/erreurs/reessayer.test.ts).
  */
 export default function Erreur({ error, retry }: { error: Error & { digest?: string }; retry: () => void }) {
+  const titre = useRef<HTMLHeadingElement>(null);
+  const reessayer = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     rapporterErreur(error, "limite de rendu", error.digest);
+  }, [error]);
+
+  /*
+   * L'ÉCRAN SE DIT ET PREND LE FOCUS. Quand la panne venait d'une action sur
+   * la même page — « Rejouer » dans l'historique —, l'adresse ne changeait
+   * pas : l'annonceur de routes se taisait, le bouton cliqué disparaissait et
+   * le focus tombait sur <body>. On n'apprenait pas que la page avait cassé,
+   * et le clavier repartait de zéro (audit d'accessibilité du 20 novembre
+   * 2026). Le titre reçoit le focus, l'explication est une alerte : chacun
+   * dit sa part, sans se répéter. De là, Tab mène à « Réessayer ».
+   *
+   * À la manette, c'est « Réessayer » qui le prend : sa boucle ne reprend le
+   * curseur que s'il est perdu, et un titre focalisé ne l'est pas — elle
+   * resterait sans curseur visible.
+   */
+  useEffect(() => {
+    const enManette = document.documentElement.dataset.gamepad === "on";
+    (enManette ? reessayer.current : titre.current)?.focus({ preventScroll: true });
   }, [error]);
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center px-6 text-center">
       <p className="duel-rise text-xs font-black uppercase tracking-[0.3em] text-muted-foreground">Aïe</p>
-      <h1 className="duel-slam candy-title my-3 text-5xl" style={{ color: "var(--candy-lose-texte)" }}>
+      <h1 ref={titre} tabIndex={-1} className="duel-slam candy-title my-3 text-5xl outline-none" style={{ color: "var(--candy-lose-texte)" }}>
         Ça a cassé
       </h1>
-      <p className="duel-rise mb-8 text-sm text-muted-foreground" style={{ animationDelay: "200ms" }}>
+      <p role="alert" className="duel-rise mb-8 text-sm text-muted-foreground" style={{ animationDelay: "200ms" }}>
         Quelque chose n&apos;a pas tenu de notre côté. L&apos;incident est remonté ; rien de ce que tu as joué
         n&apos;est perdu.
       </p>
       <div className="flex flex-wrap items-center justify-center gap-3">
         <button
+          ref={reessayer}
           type="button"
           onClick={retry}
           data-gamepad-default=""
