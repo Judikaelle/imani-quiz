@@ -39,6 +39,7 @@ import { playerName } from "@/lib/duel/display";
 import { estBot } from "@/lib/multi/bots";
 import type { PlayableQuestion } from "@/lib/duel/etat";
 import { lectureDe } from "@/lib/duel/lecture";
+import { annonceDuTourDeRoyale } from "@/lib/a11y/annonces-de-question";
 import { prendreLesMarges } from "@/lib/stickers/planche";
 import type { EtatDePartie } from "@/lib/multi/etat";
 import { consequenceDuDepart, plafondDe } from "@/lib/multi/regles";
@@ -441,15 +442,19 @@ export function RoyalePlay({
    * n'existait sur ce trajet — on sortait du jeu sans qu'un mot soit prononcé.
    *
    * Le texte ne change qu'une fois par tour, donc la région n'annonce qu'une
-   * fois : c'est `monSort` qui le porte, pas le rendu.
+   * fois : c'est la résolution qui le porte, pas le rendu. Il dit aussi ce
+   * que montre la trappe — la bonne réponse, « Le savais-tu ? », l'astuce —,
+   * qu'on n'entendait jamais (audit d'accessibilité du 20 novembre 2026).
    */
-  const annonce = !monSort
-    ? ""
-    : monSort.elimineIci
-      ? "Tu sors du jeu. Tu peux rester regarder la suite."
-      : monSort.juste
-        ? `Bonne réponse. Il reste ${table.enLice} en lice.`
-        : `Tu perds une vie. Il t'en reste ${table.mesVies}.`;
+  const annonce = resolution
+    ? annonceDuTourDeRoyale({
+        sort: monSort,
+        enLice: table.enLice,
+        mesVies: table.mesVies,
+        solution: resolution.solution,
+        mot: resolution.motDeLaFin,
+      })
+    : "";
 
 
   // `data-clavier-fleches` : la royale se joue au clavier — flèches, Entrée,

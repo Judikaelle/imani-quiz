@@ -1,4 +1,6 @@
 import type { PhaseQuestion } from "@/lib/duel/lecture";
+import type { SortDeJoueur } from "@/lib/multi/resolution";
+import type { MotDeLaFin } from "@/lib/multi/trappe";
 
 /**
  * Ce que l'écran de question dit à voix haute, hors du chrono.
@@ -59,4 +61,48 @@ export function annonceDuVerdict({
   const n = Math.abs(gagne);
   const points = `${gagne >= 0 ? "plus" : "moins"} ${n} point${n > 1 ? "s" : ""}`;
   return correct ? `${titre}, ${points}.` : `${titre}, ${points}. La bonne réponse : ${bonneReponse}.`;
+}
+
+/**
+ * Ce que la région vivante de la royale dit d'un tour qui vient de fermer.
+ *
+ * D'abord mon sort — perdre une vie ne se voyait qu'aux cœurs de la jauge,
+ * `aria-hidden`. Puis ce que la trappe montre : la bonne réponse, le « Le
+ * savais-tu ? » et l'astuce. Ces trois-là n'existaient qu'en sr-only dans la
+ * scène, hors de toute région vivante, et disparaissaient avec elle : on ne
+ * les entendait qu'en allant les chercher (audit d'accessibilité du
+ * 20 novembre 2026). Le texte entier, et non l'information tronquée que la
+ * bulle affiche quand elle ne tient pas en deux lignes.
+ *
+ * Qui regarde, déjà sortie du jeu, n'entend pas « Tu perds une vie » : il n'y
+ * a plus de vie à perdre.
+ */
+export function annonceDuTourDeRoyale({
+  sort,
+  enLice,
+  mesVies,
+  solution,
+  mot,
+}: {
+  sort: Pick<SortDeJoueur, "juste" | "elimineIci" | "spectateur"> | null;
+  enLice: number;
+  mesVies: number;
+  solution: string;
+  mot: MotDeLaFin | null;
+}): string {
+  const phrase = (t: string) => (/[.!?…]$/.test(t.trim()) ? t.trim() : `${t.trim()}.`);
+  const morceaux: string[] = [];
+  if (sort && !sort.spectateur) {
+    morceaux.push(
+      sort.elimineIci
+        ? "Tu sors du jeu. Tu peux rester regarder la suite."
+        : sort.juste
+          ? `Bonne réponse. Il reste ${enLice} en lice.`
+          : `Tu perds une vie. Il t'en reste ${mesVies}.`,
+    );
+  }
+  morceaux.push(phrase(`La bonne réponse : ${solution}`));
+  if (mot?.info) morceaux.push(`Le savais-tu ? ${phrase(mot.info)}`);
+  if (mot?.astuce) morceaux.push(`Pour s'en souvenir : ${phrase(mot.astuce)}`);
+  return morceaux.join(" ");
 }

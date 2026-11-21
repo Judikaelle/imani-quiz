@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, it } from "node:test";
-import { annonceDeQuestion, annonceDuVerdict } from "./annonces-de-question";
+import { annonceDeQuestion, annonceDuTourDeRoyale, annonceDuVerdict } from "./annonces-de-question";
 
 const Q = { numero: 2, total: 5, enonce: "Quelle est la capitale de l'Australie ?", propositions: ["Sydney", "Canberra", "Melbourne", "Perth"] };
 
@@ -65,5 +67,47 @@ describe("le verdict de l'Entraînement, à l'oreille", () => {
   it("accorde point au singulier", () => {
     assert.equal(annonceDuVerdict({ correct: true, horsDelai: false, gagne: 1, bonneReponse: "x" }), "Juste, plus 1 point.");
     assert.equal(annonceDuVerdict({ correct: true, horsDelai: false, gagne: 0, bonneReponse: "x" }), "Juste, plus 0 point.");
+  });
+});
+
+/*
+ * LA TRAPPE DE LA ROYALE, À L'OREILLE. La région vivante ne disait que mon
+ * sort ; la bonne réponse, le « Le savais-tu ? » et l'astuce n'existaient
+ * qu'en sr-only dans la scène, hors de toute région vivante — on ne les
+ * entendait qu'en allant les chercher pendant ses 25 secondes. Relevé par
+ * l'audit d'accessibilité du 20 novembre 2026.
+ */
+describe("le tour de la royale, à l'oreille", () => {
+  const MOT = { info: "Canberra a été bâtie pour départager Sydney et Melbourne", astuce: "CANberra : on CAN pas choisir." };
+  const base = { enLice: 7, mesVies: 2, solution: "Canberra", mot: MOT };
+
+  it("dit mon sort, puis la bonne réponse, le « Le savais-tu ? » et l'astuce", () => {
+    const texte = annonceDuTourDeRoyale({ ...base, sort: { juste: false, elimineIci: false, spectateur: false } });
+    assert.equal(
+      texte,
+      "Tu perds une vie. Il t'en reste 2. La bonne réponse : Canberra. Le savais-tu ? Canberra a été bâtie pour départager Sydney et Melbourne. Pour s'en souvenir : CANberra : on CAN pas choisir.",
+    );
+  });
+
+  it("dit la bonne réponse à qui regarde, sans lui prêter de vie perdue", () => {
+    const texte = annonceDuTourDeRoyale({ ...base, mot: null, sort: { juste: false, elimineIci: false, spectateur: true } });
+    assert.equal(texte, "La bonne réponse : Canberra.");
+    assert.equal(annonceDuTourDeRoyale({ ...base, mot: null, sort: null }), "La bonne réponse : Canberra.");
+  });
+
+  it("garde les sorts d'avant", () => {
+    assert.match(annonceDuTourDeRoyale({ ...base, sort: { juste: true, elimineIci: false, spectateur: false } }), /^Bonne réponse\. Il reste 7 en lice\./);
+    assert.match(annonceDuTourDeRoyale({ ...base, sort: { juste: false, elimineIci: true, spectateur: false } }), /^Tu sors du jeu\./);
+  });
+});
+
+describe("la royale branche son annonce", () => {
+  // Le calcul est testé plus haut ; ceci vérifie qu'il est celui que dit la
+  // région vivante, et que la trappe ne le double pas en sr-only.
+  const lire = (chemin: string) => readFileSync(join(import.meta.dirname, "..", "..", chemin), "utf8");
+
+  it("dit le tour par annonceDuTourDeRoyale, et une seule fois", () => {
+    assert.match(lire("components/royale/royale-play.tsx"), /annonceDuTourDeRoyale\(/);
+    assert.doesNotMatch(lire("components/royale/trappe-de-royale.tsx"), /className="sr-only">La bonne réponse/);
   });
 });
