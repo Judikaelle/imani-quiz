@@ -82,10 +82,10 @@ function PageDeLaCertitude() {
       <div className="candy-card px-5 py-1">
         <div className="grid grid-cols-[1fr_4.5rem_4.5rem] items-end gap-3 pb-2 pt-3">
           <span />
-          <span className="text-center text-[0.6rem] font-black uppercase tracking-widest" style={{ color: "var(--candy-win-texte)" }}>
+          <span className="text-center text-xs font-black" style={{ color: "var(--candy-win-texte)" }}>
             Si juste
           </span>
-          <span className="text-center text-[0.6rem] font-black uppercase tracking-widest" style={{ color: "var(--candy-lose-texte)" }}>
+          <span className="text-center text-xs font-black" style={{ color: "var(--candy-lose-texte)" }}>
             Si faux
           </span>
         </div>
@@ -129,7 +129,7 @@ function PageDuTemps() {
         annonces ta certitude — pas jusqu&apos;à ton clic sur une proposition.
       </p>
       <div className="candy-card px-5 py-4">
-        <p className="mb-3 text-[0.6rem] font-black uppercase tracking-widest text-muted-foreground">
+        <p className="mb-3 text-xs font-black text-muted-foreground">
           Ce que coûte le retard, un prélèvement toutes les {SAIGNEE_INTERVAL_MS / 1000} secondes
         </p>
         <div className="flex flex-wrap items-end gap-2">
@@ -222,7 +222,7 @@ export function TutoDesPoints() {
           >
             <div className="candy-card flex max-h-full w-full max-w-xl flex-col overflow-y-auto p-6 text-left">
               <div className="mb-1 flex items-start justify-between gap-4">
-                <p className="text-[0.6rem] font-black uppercase tracking-widest text-muted-foreground">
+                <p className="text-xs font-black text-muted-foreground">
                   Comment on marque des points — {page + 1} sur {PAGES.length}
                 </p>
                 <CroixDeFermeture onFermer={() => setOuvert(false)} />

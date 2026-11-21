@@ -390,10 +390,10 @@ function Places({
           {j && <FigureDuJoueur avatar={j.avatar} joueur={j.username} className="size-10" label vivante />}
           {j && <span className="w-full truncate text-sm font-black">{playerName(j.username)}</span>}
           {j && estBot(j.username) && (
-            <span className="w-full truncate text-[0.6rem] leading-tight text-muted-foreground">{caractereDe(j.username)?.role}</span>
+            <span className="w-full truncate text-xs leading-tight text-muted-foreground">{caractereDe(j.username)?.role}</span>
           )}
           {j?.username === hostUsername && (
-            <span className="text-[0.6rem] font-black uppercase tracking-widest" style={{ color: "var(--candy-gold)" }}>
+            <span className="text-xs font-black" style={{ color: "var(--candy-gold)" }}>
               Hôte
             </span>
           )}
@@ -476,9 +476,9 @@ function Tablee({
             }}
           >
             <FigureDuJoueur avatar={j.avatar} joueur={j.username} className="size-8" vivante />
-            <span className="w-full truncate text-[0.6rem] font-black leading-tight">{playerName(j.username)}</span>
+            <span className="w-full truncate text-xs font-black leading-tight">{playerName(j.username)}</span>
             {j.username === hostUsername && (
-              <span className="text-[0.5rem] font-black uppercase tracking-widest" style={{ color: "var(--candy-gold)" }}>
+              <span className="text-xs font-black" style={{ color: "var(--candy-gold)" }}>
                 Hôte
               </span>
             )}
