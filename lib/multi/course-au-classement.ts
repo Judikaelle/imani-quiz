@@ -367,6 +367,51 @@ export function evenementAffiche(course: Course, t: number, dureeMs = 1_900): Ev
   return vu;
 }
 
+/**
+ * Ma place à la fin de la course : ce que l'écran montre, et ce qui se dit.
+ *
+ * Deux textes, parce que l'écran parle en signes — « Tu passes 2ᵉ ▲1 » — et
+ * qu'un lecteur d'écran les prononce par leur nom : « triangle noir pointant
+ * vers le haut », et un exposant qu'il épelle ou qu'il tait. La phrase dite
+ * compte donc les places en toutes lettres, et écrit « 2e ». C'est elle que
+ * la région vivante de MonAddition annonce (audit d'accessibilité du
+ * 20 novembre 2026).
+ *
+ * Rien quand la place d'avant manque, sauf à la première question, où il n'y
+ * a pas d'avant.
+ */
+export function placeDansLaCourse({
+  rangAvant,
+  rangApres,
+  premiere,
+}: {
+  rangAvant: number | undefined;
+  rangApres: number;
+  premiere: boolean;
+}): { affichee: string; fleche: string; parlee: string } | null {
+  const ecrit = (r: number) => (r === 1 ? "1ʳᵉ" : `${r}ᵉ`);
+  const dit = (r: number) => (r === 1 ? "1re" : `${r}e`);
+  const places = (n: number, accord: string) => `${n} place${n > 1 ? "s" : ""} de ${accord}${n > 1 ? "s" : ""}`;
+  const pareil = (texte: string) => ({ affichee: texte, fleche: "", parlee: texte });
+  if (premiere) return { affichee: `Tu pars ${ecrit(rangApres)}.`, fleche: "", parlee: `Tu pars ${dit(rangApres)}.` };
+  if (rangAvant === undefined) return null;
+  if (rangApres < rangAvant) {
+    if (rangApres === 1) return pareil("Tu prends la tête !");
+    const n = rangAvant - rangApres;
+    return { affichee: `Tu passes ${ecrit(rangApres)}`, fleche: `▲${n}`, parlee: `Tu passes ${dit(rangApres)}, ${places(n, "gagnée")}.` };
+  }
+  if (rangApres > rangAvant) {
+    const n = rangApres - rangAvant;
+    return {
+      affichee: `Tu recules à la ${ecrit(rangApres)} place`,
+      fleche: `▼${n}`,
+      parlee: `Tu recules à la ${dit(rangApres)} place, ${places(n, "perdue")}.`,
+    };
+  }
+  if (rangApres === 1) return pareil("Tu gardes la tête.");
+  return { affichee: `Tu restes ${ecrit(rangApres)}.`, fleche: "", parlee: `Tu restes ${dit(rangApres)}.` };
+}
+
 /** Un événement de la course, en toutes lettres, vu par `moi`. */
 export function phraseDe(e: Evenement, moi: string): string {
   const nom = (u: string) => playerName(u);

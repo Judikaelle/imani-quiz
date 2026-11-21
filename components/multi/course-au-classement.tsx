@@ -2,6 +2,7 @@
 
 import { enTexte } from "@/lib/apparence";
 import { emojiDe, signe } from "@/components/multi/reveal-pieces";
+import { AnnonceVivante } from "@/components/quiz/annonce-vivante";
 import type { LigneDeRecap } from "@/lib/multi/etat";
 import {
   type CleDeVague,
@@ -9,6 +10,7 @@ import {
   evenementAffiche,
   ordreDansLaCourse,
   phraseDe,
+  placeDansLaCourse,
   scoresDansLaCourse,
   vagueEnCours,
   type VagueDeCourse,
@@ -96,8 +98,14 @@ export function EnTeteDeLaCourse({ course, t, username }: { course: Course; t: n
           ? "var(--candy-lose)"
           : "var(--candy-win)"
         : undefined;
+  // PAS DE RÉGION VIVANTE ICI, et les signes sont masqués à la lecture. Ce fil
+  // l'était : chaque vague et chaque dépassement y passaient, précédés de
+  // « 👑 », « ▲ » ou « ◀◀ ralenti », que le lecteur d'écran prononce par leur
+  // nom — en rafale, pendant toute la révélation. Ce qui se dit, c'est ma
+  // place, sous le tableau (MonAddition ; audit d'accessibilité du
+  // 20 novembre 2026).
   return (
-    <div className="mb-3 flex min-h-9 flex-wrap items-center gap-x-3 gap-y-1" data-course-vague={vague?.cle ?? ""} aria-live="polite">
+    <div className="mb-3 flex min-h-9 flex-wrap items-center gap-x-3 gap-y-1" data-course-vague={vague?.cle ?? ""}>
       {vague && (
         <span key={vague.cle} className="multi-annonce flex items-center gap-2">
           <span className="rounded-full px-3 py-1 text-sm font-black" style={{ background: TEINTES[vague.cle], color: "var(--candy-ink)" }}>
@@ -108,13 +116,17 @@ export function EnTeteDeLaCourse({ course, t, username }: { course: Course; t: n
       )}
       <span className="ml-auto flex items-center gap-2">
         {lent && (
-          <span className="duel-pulse rounded-full px-3 py-1 text-xs font-black uppercase tracking-[0.14em]" style={{ background: "var(--candy-gold)", color: "var(--candy-ink)" }}>
+          <span
+            aria-hidden="true"
+            className="duel-pulse rounded-full px-3 py-1 text-xs font-black uppercase tracking-[0.14em]"
+            style={{ background: "var(--candy-gold)", color: "var(--candy-ink)" }}
+          >
             ◀◀ ralenti
           </span>
         )}
         {e && (
           <span key={`${e.t}`} data-course-fil="" className="multi-annonce text-right text-sm font-black" style={{ color: enTexte(couleur) }}>
-            {signeDe} {phraseDe(e, username)}
+            <span aria-hidden="true">{signeDe}</span> {phraseDe(e, username)}
           </span>
         )}
       </span>
@@ -148,19 +160,18 @@ export function MonAddition({
     .filter((v) => t >= v.debut && v.delta[username])
     .map((v) => ({ cle: v.cle, nom: v.cle === "reponse" ? "réponse" : null, piece: pieceDe(v, username, ligne)! }));
   const finie = t >= course.duree;
-  // Rien à additionner avant la première vague : la place reste tenue, sans « Toi » seul.
-  if (pieces.length === 0 && !finie) return <div className="mt-3 min-h-9" />;
   const total = course.vagues.reduce((a, v) => a + (v.delta[username] ?? 0), 0);
-  let place = "";
-  if (finie && rangAvant !== undefined) {
-    const r = rangApres === 1 ? "1ʳᵉ" : `${rangApres}ᵉ`;
-    if (premiere) place = `Tu pars ${r}.`;
-    else if (rangApres < rangAvant) place = rangApres === 1 ? "Tu prends la tête !" : `Tu passes ${r} ▲${rangAvant - rangApres}`;
-    else if (rangApres > rangAvant) place = `Tu recules à la ${r} place ▼${rangApres - rangAvant}`;
-    else place = rangApres === 1 ? "Tu gardes la tête." : `Tu restes ${r}.`;
-  }
+  const place = finie && rangAvant !== undefined ? placeDansLaCourse({ rangAvant, rangApres, premiere }) : null;
+  // MA PLACE SE DIT, dans une région vivante montée dès le départ de la course
+  // — c'est la seule phrase de la révélation qui me regarde, et elle restait
+  // muette (audit d'accessibilité du 20 novembre 2026). Sans flèche ni
+  // exposant : voir placeDansLaCourse.
+  const annonce = <AnnonceVivante texte={place?.parlee ?? ""} />;
+  // Rien à additionner avant la première vague : la place reste tenue, sans « Toi » seul.
+  if (pieces.length === 0 && !finie) return <div className="mt-3 min-h-9">{annonce}</div>;
   return (
     <div className="mt-3 flex min-h-9 flex-wrap items-center gap-2 text-sm" data-mon-addition="">
+      {annonce}
       <span className="font-black text-muted-foreground">Toi</span>
       {pieces.map(({ cle, nom, piece }) => (
         <span key={cle} className="multi-gommette inline-flex h-7 items-center rounded-full px-2.5 font-mono font-black" style={{ background: piece.fond, color: "var(--candy-ink)" }}>
@@ -173,7 +184,14 @@ export function MonAddition({
           = {signe(total)}
         </span>
       )}
-      {place && <span className="multi-annonce ml-1 font-black" style={{ color: rangApres === 1 ? "var(--candy-gold)" : undefined }}>{place}</span>}
+      {place && (
+        // À l'écran seulement : la région vivante ci-dessus la dit déjà, en
+        // toutes lettres.
+        <span aria-hidden="true" className="multi-annonce ml-1 font-black" style={{ color: rangApres === 1 ? "var(--candy-gold)" : undefined }}>
+          {place.affichee}
+          {place.fleche && ` ${place.fleche}`}
+        </span>
+      )}
     </div>
   );
 }
