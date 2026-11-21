@@ -94,3 +94,27 @@ export function doitReprendreEntree<T>(actif: T | null, poseParDefaut: T | null,
   if (actif !== poseParDefaut) return false;
   return mieux !== null && mieux !== actif;
 }
+
+/**
+ * Rien n'a le curseur, et la personne pousse la croix : où le poser ?
+ *
+ * La direction ne dit rien, faute de point de départ. On prenait le premier
+ * élément du document, soit « Aller au menu principal » dans la barre
+ * système. Pendant la lecture d'une question, le contenu n'offre que le
+ * drapeau « Signaler », qui n'est jamais une entrée. Une dérive de stick
+ * posait donc le curseur sur la barre, et les propositions, à leur arrivée,
+ * ne le reprenaient plus : la personne avait « bougé ». Audit d'accessibilité
+ * du 20 novembre 2026.
+ *
+ * On entre donc par l'entrée du contenu, comme la reprise. S'il n'y en a pas
+ * encore mais que le contenu a des éléments, on ne fait rien et on attend.
+ * La barre ne sert de point de départ qu'à un écran qui n'a rien d'autre.
+ *
+ * @param entree        l'entrée du contenu (voir choisirEntree), ou null
+ * @param contenuSansCible vrai si le contenu n'a aucun élément focalisable
+ * @param premier       le premier élément focalisable du document
+ */
+export function departSansCurseur<T>(entree: T | null, contenuSansCible: boolean, premier: T | null): T | null {
+  if (entree !== null) return entree;
+  return contenuSansCible ? premier : null;
+}

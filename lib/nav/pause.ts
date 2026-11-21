@@ -16,3 +16,21 @@ export function legendeDePause(enPartie: boolean, salon: PlaceAuSalon | null): s
   if (salon === "invite") return "Au salon, rien ne tourne encore : la partie commence quand l'hôte la lance.";
   return enPartie ? "Le chrono continue de tourner — l'arbitrage est côté serveur." : "Start ou Échap pour refermer.";
 }
+
+/**
+ * Échap revient-il à la pause ?
+ *
+ * Non s'il a déjà servi : le menu des emotes le prend pour se refermer
+ * (`preventDefault`), et la pause s'ouvrait dans la foulée par-dessus une
+ * question chronométrée — un seul appui, deux crans. Non plus quand une autre
+ * fenêtre est ouverte : c'est elle qu'Échap referme. Pour un `<dialog>` natif,
+ * la pause doit même le laisser passer intact — son `preventDefault` annulait
+ * la fermeture du dialogue, et ouvrait une pause invisible sous sa couche
+ * (audit d'accessibilité du 20 novembre 2026).
+ *
+ * `autreFenetre` se lit avec `autreFenetreOuverte` (lib/a11y/fenetres.ts),
+ * qui reconnaît les deux sortes de fenêtres.
+ */
+export function echapPourLaPause(e: { key: string; defaultPrevented: boolean }, autreFenetre: boolean): boolean {
+  return e.key === "Escape" && !e.defaultPrevented && !autreFenetre;
+}

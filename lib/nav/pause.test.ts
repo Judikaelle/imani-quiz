@@ -1,6 +1,25 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { legendeDePause } from "./pause";
+import { echapPourLaPause, legendeDePause } from "./pause";
+
+/**
+ * Échap ouvrait la pause par-dessus ce qu'il venait de refermer : le menu des
+ * emotes, en royale, sur une question chronométrée ; et sous « Tes
+ * signalements », un `<dialog>` natif que la pause empêchait de se refermer.
+ * Audit d'accessibilité du 20 novembre 2026.
+ */
+test("un Échap déjà pris par une fenêtre n'ouvre pas la pause", () => {
+  assert.equal(echapPourLaPause({ key: "Escape", defaultPrevented: true }, false), false);
+});
+
+test("Échap laisse une autre fenêtre ouverte se refermer elle-même", () => {
+  assert.equal(echapPourLaPause({ key: "Escape", defaultPrevented: false }, true), false);
+});
+
+test("Échap, seul à l'écran, ouvre ou referme la pause ; les autres touches non", () => {
+  assert.equal(echapPourLaPause({ key: "Escape", defaultPrevented: false }, false), true);
+  assert.equal(echapPourLaPause({ key: "Enter", defaultPrevented: false }, false), false);
+});
 
 /**
  * Le menu de pause ouvert au salon disait « Le chrono continue de tourner » :

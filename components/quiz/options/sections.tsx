@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { logout } from "@/app/login/actions";
+import { BoutonSeDeconnecter } from "@/components/quiz/options/se-deconnecter";
 import { ChoixDeLArrivee } from "@/components/quiz/choix-de-l-arrivee";
 import { ChoixDuRythme } from "@/components/quiz/choix-du-rythme";
 import { GamepadDiagnostic } from "@/components/quiz/gamepad-diagnostic";
@@ -201,14 +201,9 @@ export function SectionProfil({ playerName, isDemo }: { playerName: string; isDe
         />
       )}
 
-      <button
-        type="button"
-        onClick={() => logout()}
-        className="candy-btn self-start px-5 py-2.5 text-sm"
-        style={{ background: "transparent", borderColor: "var(--border)", boxShadow: "none", color: "var(--muted-foreground)" }}
-      >
-        🚪 Se déconnecter
-      </button>
+      {/* Une confirmation d'abord : l'écran de connexion ne se remplit pas
+          à la manette (voir se-deconnecter.tsx). */}
+      <BoutonSeDeconnecter />
     </Bloc>
   );
 }

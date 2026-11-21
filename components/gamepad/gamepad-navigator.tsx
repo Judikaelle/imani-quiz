@@ -1,10 +1,10 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useReducer, useState } from "react";
+import { bandeauSuivant } from "@/lib/gamepad/bandeau";
 import { useGamepadNavigation } from "@/lib/gamepad/use-gamepad-navigation";
 
-type Toast = "none" | "connected" | "disconnected";
-/** How long the connect/disconnect toast stays up before it retires itself. */
+/** How long the "connected" toast stays up before it retires itself. */
 const TOAST_MS = 2500;
 
 /**
@@ -15,39 +15,48 @@ const TOAST_MS = 2500;
  * persistent A/B legend for as long as gamepad mode stays active — the
  * two buttons never mean anything else app-wide (A confirms, B goes back),
  * so a static pair of badges is enough; no per-screen legend to keep in sync.
+ *
+ * Le bandeau de déconnexion, lui, n'est plus passager : il reste tant que la
+ * manette manque, ou jusqu'au premier geste au clavier ou à la souris (voir
+ * lib/gamepad/bandeau.ts).
  */
 export function GamepadNavigator() {
   const [active, setActive] = useState(false);
-  const [toast, setToast] = useState<Toast>("none");
-  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // « Manette déconnectée » reste tant qu'elle manque : voir lib/gamepad/bandeau.ts.
+  const [toast, signaler] = useReducer(bandeauSuivant, "aucun");
 
-  const showToast = useCallback((kind: Exclude<Toast, "none">) => {
-    if (toastTimerRef.current !== null) clearTimeout(toastTimerRef.current);
-    setToast(kind);
-    toastTimerRef.current = setTimeout(() => {
-      setToast("none");
-      toastTimerRef.current = null;
-    }, TOAST_MS);
+  useEffect(() => {
+    if (toast !== "detectee") return;
+    const t = setTimeout(() => signaler("delai"), TOAST_MS);
+    return () => clearTimeout(t);
+  }, [toast]);
+
+  useEffect(() => {
+    if (toast !== "deconnectee") return;
+    const autreGeste = () => signaler("autre-geste");
+    window.addEventListener("keydown", autreGeste);
+    window.addEventListener("pointerdown", autreGeste);
+    return () => {
+      window.removeEventListener("keydown", autreGeste);
+      window.removeEventListener("pointerdown", autreGeste);
+    };
+  }, [toast]);
+
+  const handleStatusChange = useCallback((nowActive: boolean) => {
+    setActive(nowActive);
+    // L'anneau de focus dépend de cet attribut : voir globals.css. Posé sur
+    // la racine plutôt que passé en contexte, parce qu'il commande une règle
+    // de style et rien d'autre.
+    if (nowActive) document.documentElement.dataset.gamepad = "on";
+    else delete document.documentElement.dataset.gamepad;
+    signaler(nowActive ? "branchee" : "debranchee");
   }, []);
-
-  const handleStatusChange = useCallback(
-    (nowActive: boolean) => {
-      setActive(nowActive);
-      // L'anneau de focus dépend de cet attribut : voir globals.css. Posé sur
-      // la racine plutôt que passé en contexte, parce qu'il commande une règle
-      // de style et rien d'autre.
-      if (nowActive) document.documentElement.dataset.gamepad = "on";
-      else delete document.documentElement.dataset.gamepad;
-      showToast(nowActive ? "connected" : "disconnected");
-    },
-    [showToast],
-  );
 
   useGamepadNavigation(handleStatusChange);
 
   return (
     <>
-      {toast !== "none" && (
+      {toast !== "aucun" && (
         <div
           role="status"
           aria-live="polite"
@@ -56,7 +65,7 @@ export function GamepadNavigator() {
           // par-dessus.
           className="ui-arrivee candy-panel pointer-events-none fixed top-20 right-4 z-50 flex items-center gap-2 px-4 py-2.5 text-sm font-bold"
           style={
-            toast === "connected"
+            toast === "detectee"
               ? { borderColor: "var(--candy-win)", color: "var(--candy-win-texte)" }
               : { color: "var(--muted-foreground)" }
           }
@@ -64,7 +73,7 @@ export function GamepadNavigator() {
           <span aria-hidden="true" className="text-lg">
             🎮
           </span>
-          {toast === "connected" ? "Manette détectée — mode manette actif" : "Manette déconnectée"}
+          {toast === "detectee" ? "Manette détectée — mode manette actif" : "Manette déconnectée"}
         </div>
       )}
 

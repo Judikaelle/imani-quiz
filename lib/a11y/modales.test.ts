@@ -14,7 +14,8 @@ import { describe, it } from "node:test";
  * son voile.
  *
  * Ce test lit les sources : il ne voit pas le focus bouger, seulement que le
- * piège est posé. Le comportement se vérifie au clavier.
+ * piège est posé. Ce que fait le piège — faire entrer le focus, le ramener,
+ * boucler — se joue dans lib/a11y/piege-a-focus.test.ts.
  */
 const RACINE = join(import.meta.dirname, "..", "..");
 
@@ -98,11 +99,47 @@ describe("une fenêtre qui demande confirmation", () => {
     assert.deepEqual(fautives, []);
   });
 
+  it("précède la déconnexion", () => {
+    // « Se déconnecter » partait au premier A, vers un écran de connexion que
+    // la manette ne sait pas remplir. Audit d'accessibilité du 20 novembre 2026.
+    const appels = ["components", "app"]
+      .flatMap((d) => sources(join(RACINE, d)))
+      .filter((f) => /\blogout\(\)/.test(readFileSync(f, "utf8")));
+    assert.ok(appels.length >= 1, "plus aucun appel à logout() : ce test ne regarde plus rien");
+    const sansConfirmation = appels.filter((f) => !readFileSync(f, "utf8").includes('role="alertdialog"')).map((f) => relative(RACINE, f));
+    assert.deepEqual(sansConfirmation, []);
+  });
+
   it("le lit dans une balise multiligne, gestionnaire de clic compris", () => {
     // Sans ce contre-exemple, le test du dessus passerait avec un lecteur de
     // balises qui ne trouve rien.
     const b = balises(`<button\n  autoFocus\n  data-gamepad-default=""\n  onClick={() => { a(); }}\n>`);
     assert.equal(b.length, 1);
     assert.ok(/\bautoFocus\b/.test(b[0]) && /data-gamepad-default/.test(b[0]));
+  });
+});
+
+describe("une fenêtre déclarée", () => {
+  const declarees = ["components", "app"]
+    .flatMap((d) => sources(join(RACINE, d)))
+    .filter((f) => /role="(alert)?dialog"/.test(readFileSync(f, "utf8")));
+
+  it("existe bien quelque part — sinon ce test ne regarde plus rien", () => {
+    assert.ok(declarees.length >= 5, declarees.join(", "));
+  });
+
+  it("se dit modale, et B la referme", () => {
+    // Le menu des emotes portait role="dialog" sans aria-modal : la manette ne
+    // le savait pas fenêtre. La croix en sortait, et B ouvrait « Quitter la
+    // partie ? » par-dessus la bulle restée ouverte. Audit d'accessibilité du
+    // 20 novembre 2026.
+    const fautives = declarees
+      .filter((f) => {
+        const source = readFileSync(f, "utf8");
+        const sansModal = balises(source).some((b) => /role="(alert)?dialog"/.test(b) && !b.includes('aria-modal="true"'));
+        return sansModal || !source.includes('"duel:fermer"');
+      })
+      .map((f) => relative(RACINE, f));
+    assert.deepEqual(fautives, []);
   });
 });

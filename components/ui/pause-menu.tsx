@@ -5,7 +5,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { OptionsPanel } from "@/components/quiz/options/panneau";
 import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
 import { usePartieEnCours, useSalon } from "@/lib/nav/partie";
-import { legendeDePause } from "@/lib/nav/pause";
+import { autreFenetreOuverte } from "@/lib/a11y/fenetres";
+import { echapPourLaPause, legendeDePause } from "@/lib/nav/pause";
 import { demandeConfirmation } from "@/lib/nav/routes";
 import { NAV_BACK } from "@/lib/nav/transition";
 import { IconClose } from "@/components/ui/icons";
@@ -45,6 +46,8 @@ export function PauseMenu() {
   const router = useRouter();
   const enPartie = demandeConfirmation(pathname, usePartieEnCours());
   const salon = useSalon();
+  /** Le voile de la pause : ouverte, elle est elle-même une fenêtre, et ne doit pas s'y voir. */
+  const voile = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const fermer = () => {
@@ -53,10 +56,12 @@ export function PauseMenu() {
       setDirect(false);
     };
     // Ne s'ouvre pas par-dessus une autre fenêtre — le tuto, la confirmation
-    // d'abandon : Échap ou Start y voulaient la refermer, pas empiler la pause.
-    // Lue avant la mise à jour : ouvert, le menu est lui-même cette fenêtre.
+    // d'abandon, « Tes signalements » : Échap ou Start y voulaient la
+    // refermer, pas empiler la pause. Les `<dialog>` natifs comptent aussi,
+    // eux qui ne portent pas `aria-modal` (lib/a11y/fenetres.ts). Ouverte, la
+    // pause est elle-même une fenêtre : elle ne se compte pas.
     const bascule = () => {
-      const autre = document.querySelector('[aria-modal="true"]');
+      const autre = autreFenetreOuverte(document, voile.current);
       setOuvert((v) => !v && !autre);
       setVue("menu");
       setDirect(false);
@@ -69,7 +74,10 @@ export function PauseMenu() {
     // Dans les options, Échap et B reviennent au menu ; Start, lui, referme
     // tout, comme il l'a ouvert.
     const auClavier = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
+      // Ni un Échap déjà pris — le menu des emotes s'en referme —, ni celui
+      // d'une autre fenêtre : un `preventDefault` ici empêchait le `<dialog>`
+      // natif de se refermer.
+      if (!echapPourLaPause(e, autreFenetreOuverte(document, voile.current))) return;
       e.preventDefault();
       if (vue === "options" && !direct) setVue("menu");
       else if (vue === "options") fermer();
@@ -145,6 +153,7 @@ export function PauseMenu() {
 
   return (
     <div
+      ref={voile}
       role="dialog"
       aria-modal="true"
       aria-labelledby="titre-pause"
