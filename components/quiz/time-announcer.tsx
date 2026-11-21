@@ -12,11 +12,17 @@ import { timeAnnouncement } from "@/lib/a11y/announce";
  *
  * Rendre le calcul dans un composant à part, plutôt qu'en ligne, évite que le
  * reste de l'écran de jeu se redessine au rythme du chrono.
+ *
+ * MONTÉE EN PERMANENCE, vide tant que `actif` est faux. Elle n'était montée
+ * qu'en phase de réponse, donc avec son premier texte : avec un chrono de
+ * 10 s, elle naissait sur « 10 secondes. », que bien des couples navigateur
+ * et lecteur d'écran ne lisent pas (audit d'accessibilité du 20 novembre
+ * 2026).
  */
-export function TimeAnnouncer({ secondsLeft, saignee }: { secondsLeft: number; saignee: boolean }) {
+export function TimeAnnouncer({ actif, secondsLeft, saignee }: { actif: boolean; secondsLeft: number; saignee: boolean }) {
   return (
     <div aria-live="polite" aria-atomic="true" className="sr-only">
-      {timeAnnouncement(secondsLeft, { saignee }) ?? ""}
+      {actif ? (timeAnnouncement(secondsLeft, { saignee }) ?? "") : ""}
     </div>
   );
 }

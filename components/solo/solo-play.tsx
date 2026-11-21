@@ -216,7 +216,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
           </span>
         </div>
       )}
-      {!corrige && phase === "reponse" && <TimeAnnouncer secondsLeft={restant} saignee />}
+      <TimeAnnouncer actif={!corrige && phase === "reponse"} secondsLeft={restant} saignee />
       {/*
        * Une seule région pour la question et son verdict : ils se succèdent,
        * et deux régions polies parleraient l'une sur l'autre. Le verdict
