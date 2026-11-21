@@ -40,12 +40,12 @@ export function SoloCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
         // Le quota des comptes de démonstration (lib/securite/quota.ts) : un
         // refus qui se dit, pas une panne.
         if (refuse) setErreur(refuse.refus);
-      } catch (e) {
+      } catch (leve) {
         // `redirect()` lève pour naviguer : ce n'est pas une panne. Le reste
         // en est une — la séance vide et la session perdue reviennent en
         // refus, avec leur phrase (lib/solo/echec-de-creation.ts).
-        const phrase = phraseDeLEchec(e);
-        if (phrase === null) throw e;
+        const phrase = phraseDeLEchec(leve);
+        if (phrase === null) throw leve;
         setErreur(phrase);
       }
     });
