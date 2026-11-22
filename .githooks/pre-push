@@ -63,6 +63,17 @@ if [ -n "$sale" ]; then
   fi
 fi
 
+# Aucun jeu ne doit tourner : les parcours Firefox s'y figent (9 gels sur 12
+# avec Rocket League ouvert, 0 sans — lib/depot/jeu-en-cours.ts), et la
+# poussée tombait au bout de vingt minutes sur un parcours sans reproche.
+# Mieux vaut le dire tout de suite.
+echo "→ Aucun jeu en cours"
+if [ -n "$PORTE_JEU" ]; then
+  echo "  PORTE_JEU : un jeu peut tourner, les parcours Firefox risquent de se figer — à dire en poussant."
+else
+  executer run jeu
+fi
+
 # L'identité ensuite : c'est la vérification la moins chère, et celle dont
 # l'oubli se paye le plus tard. Un commit signé d'une adresse qu'aucun compte
 # GitHub ne porte laisse tout passer au vert, puis reste bloqué chez Vercel.

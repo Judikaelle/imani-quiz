@@ -42,6 +42,9 @@ const ETAPES: [string, RegExp][] = [
   // Ce que les étapes suivantes lisent est le disque ; ce qui part, les
   // commits. Sans elle, un fichier oublié dans `git add` passait au vert.
   ["l'arbre de travail", /git status --porcelain/],
+  // Un jeu ouvert fait figer les parcours Firefox : refus immédiat, plutôt
+  // qu'au bout de vingt minutes (lib/depot/jeu-en-cours.ts).
+  ["l'absence de jeu en cours", /run jeu\b/],
   ["l'identité des commits", /run identite/],
   ["le lint", /run lint/],
   ["les tests unitaires", /executer test/],
