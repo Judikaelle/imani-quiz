@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.84.1",
+    date: "2026-11-22",
+    heure: "22:16",
+    pousseur: "Pierre",
+    title: "Le hook refuse de partir quand un jeu tourne",
+    entries: [
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **le hook d’avant poussée refuse de partir quand un jeu tourne sur la machine.** Les parcours Firefox s’y figeaient&nbsp;: 9 fois sur 12 avec Rocket League ouvert, jamais sans — pas même avec vingt-quatre cœurs occupés&nbsp;; le rendu logiciel de Firefox n’y changeait rien. La poussée tombait au bout de vingt minutes sur un parcours sans reproche&nbsp;; elle s’arrête maintenant tout de suite, en nommant le jeu. `PORTE_JEU=1` passe outre.",
+      },
+    ],
+  },
+  {
     version: "0.84.0",
     date: "2026-11-21",
     heure: "13:32",

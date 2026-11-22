@@ -208,15 +208,18 @@ Il lance, du moins cher au plus cher, pour que le rouge tombe vite :
    les étapes suivantes lisent est le disque : un fichier oublié dans
    `git add`, une correction pas encore commitée font refuser la poussée
    (`PORTE_ARBRE_SALE=1` pour passer outre, et le dire) ;
-2. **l'identité des commits** — instantanée, voir plus haut ;
-3. **le lint** ;
-4. **les tests unitaires** ;
-5. **la construction**, qui fait aussi le typage — après avoir retiré les
+2. **aucun jeu en cours** — un jeu ouvert sur la machine fait figer les
+   parcours Firefox (voir plus bas) : refus immédiat plutôt qu'au bout de
+   vingt minutes (`PORTE_JEU=1` pour passer outre, et le dire) ;
+3. **l'identité des commits** — instantanée, voir plus haut ;
+4. **le lint** ;
+5. **les tests unitaires** ;
+6. **la construction**, qui fait aussi le typage — après avoir retiré les
    types de routes qu'un ancien `next dev` a laissés (`prebuild`) : Next les
    lit, et une route supprimée depuis faisait échouer le hook ;
-6. **les parcours**, sur deux moteurs et sous la porte (`npm run e2e:porte`) :
+7. **les parcours**, sur deux moteurs et sous la porte (`npm run e2e:porte`) :
    un serveur déjà levé sur le port est refusé au lieu d'être joué, la
-   construction de l'étape 5 est reprise, un `.only` échoue, et dix échecs
+   construction de l'étape 6 est reprise, un `.only` échoue, et dix échecs
    arrêtent tout.
 
 [`lib/depot/garde-complete.test.ts`](lib/depot/garde-complete.test.ts) tient
@@ -283,6 +286,19 @@ trois fois sur trois en soixante secondes, là où l'expiration est à deux
 minutes : ce n'est pas le jeu qui est en cause, c'est ce que trois
 travailleurs et deux moteurs se disputent. Relancer marche, et ne règle
 rien.
+
+**Le coupable le plus net, mesuré les 21 et 22 novembre 2026 : un jeu
+ouvert à côté.** Douze passages des parcours Solo et debug en Firefox à
+chaque fois : 9 gels avec Rocket League ouvert, 0 sans — et 0 aussi avec
+24 cœurs sur 28 occupés par des boucles. Ce n'est donc pas le processeur,
+mais le jeu lui-même (sa carte graphique, Wine, ou les deux) ; Firefox en
+rendu logiciel n'y change rien (8 sur 12). La page se fige, `page.goto`
+n'atteint jamais `domcontentloaded`, et Firefox signale en « Script
+terminated by timeout » des gestionnaires d'une ligne. Le hook refuse
+donc désormais de partir tant qu'un jeu tourne
+([`lib/depot/jeu-en-cours.ts`](lib/depot/jeu-en-cours.ts)). Une dichotomie
+sur des essais uniques a d'abord accusé le mauvais commit : avec un défaut
+intermittent, on compare des taux.
 
 **Hors de la porte, un serveur déjà levé n'est réutilisé que s'il vient de
 cette copie de travail.** Le port 3210 est celui de toutes les copies de la
