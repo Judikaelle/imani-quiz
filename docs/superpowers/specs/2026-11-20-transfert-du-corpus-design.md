@@ -21,9 +21,21 @@
 >   « Hyphe ») suivent. L'envoi des statistiques était déjà retiré le
 >   20 novembre.
 >
-> **Reste l'étape 5, côté Hyphe** : son jeton en lecture seule, ses lectures,
-> et le sort de ses propres questions de culture générale (voir « Ce qui reste
-> à trancher »).
+> **L'étape 5, côté Hyphe, est tranchée et reportée** (Pierre, 23 novembre
+> 2026 : « je n'utilise pas tellement Hyphe ») :
+>
+> - **Archive figée.** Les questions de culture générale restent dans la base
+>   de Hyphe, sous leurs identifiants : les 1 615 tentatives de son quiz —
+>   toutes sur elles, mesuré sur la sauvegarde du 20 novembre — y tiennent.
+>   **Rien ne s'y efface.**
+> - **À terme, le quiz de Hyphe posera la version de Tricky Quiz.** Lire la
+>   base de Tricky Quiz en direct ferait de chaque lecture du quiz (tirage,
+>   thèmes, vérification, calibration, bilan) une fusion de deux bases, la
+>   base de connaissance restant chez Hyphe. Proposé : un script de Hyphe qui
+>   lit la base de Tricky Quiz avec un jeton en lecture seule, et recopie sur
+>   sa copie les questions qu'ils ont en commun — chaque nuit, ou à la main.
+> - D'ici là, Hyphe joue sa copie du 20 novembre, sans les retouches faites
+>   dans Tricky Quiz. Aucun jeton n'est encore émis pour lui.
 >
 > Écrit les 20 et 21 novembre 2026 à partir des décisions de Pierre. Ce qui est une décision de Pierre est marqué comme
 > tel ; le reste est une proposition, marquée **[proposé]**.
@@ -265,7 +277,5 @@ ne dirait plus d'où elle vient.
 
 ## Ce qui reste à trancher
 
-**Pour Hyphe, par Pierre :** garder ses questions de culture générale comme
-archive figée, ou retirer la suppression en cascade puis les effacer ? Ça
-ne bloque pas Tricky Quiz — mais Hyphe ne doit rien effacer avant d'avoir
-choisi.
+**Tranché le 23 novembre 2026 par Pierre :** archive figée — voir l'état en
+tête. Hyphe n'efface rien.
