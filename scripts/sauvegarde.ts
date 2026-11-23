@@ -11,10 +11,13 @@
  * se relit à l'œil : c'est du texte, ce qui est exactement ce qu'on veut d'une
  * sauvegarde qu'on ouvrira peut-être dans un an.
  *
- * Ce qui n'y est pas : le contenu. Les questions appartiennent à Hyphe et
- * vivent dans l'autre base — celle-ci ne garde que les identifiants qui les
- * désignent. Une base de jeu restaurée sans sa base de contenu retrouve toutes
- * les parties et tous les scores, mais plus les énoncés.
+ * Et la base de questions avec elle, dans un second fichier, depuis le
+ * 23 novembre 2026 : les questions sont passées de Hyphe à Tricky Quiz, et
+ * plus aucune sauvegarde de Hyphe ne les copie. Une base de jeu restaurée
+ * sans sa base de questions retrouve toutes les parties et tous les scores,
+ * mais plus les énoncés. Une base de questions qui n'est pas celle de Tricky
+ * Quiz est refusée, et le refus fait échouer la commande : la base de jeu
+ * est sauvegardée quand même, mais personne ne doit croire avoir les deux.
  *
  * Chaque sauvegarde porte la base lue et l'instant, et n'en remplace jamais
  * une autre. Elle lit toute la base d'un seul lot de lecture, donc à un seul
@@ -29,7 +32,7 @@
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { createClient } from "@libsql/client";
-import { ecrireSauvegarde, exporterLaBase, nomDeSauvegarde } from "@/lib/depot/sauvegarde";
+import { baseDeQuestionsASauvegarder, ecrireSauvegarde, exporterLaBase, nomDeSauvegarde } from "@/lib/depot/sauvegarde";
 
 async function main() {
   const url = process.env.TURSO_DUEL_DATABASE_URL;
@@ -62,6 +65,26 @@ async function main() {
   const chemin = join(dossier, nomDeSauvegarde(url, debut));
   ecrireSauvegarde(chemin, sql);
   console.log(`\n${total} ligne(s) au total → ${chemin}`);
+
+  const questions = baseDeQuestionsASauvegarder(process.env.TURSO_DATABASE_URL);
+  if ("refus" in questions) {
+    console.error(`\n${questions.refus}`);
+    process.exit(1);
+  }
+  const enTete = `${questions.url.startsWith("file:") ? "Base de questions LOCALE :" : "Base de questions DISTANTE :"} ${questions.url.split("?")[0]}`;
+  console.log(`\n${enTete}`);
+  const dbQuestions = createClient({ url: questions.url, authToken: process.env.TURSO_AUTH_TOKEN });
+  const exportQuestions = await exporterLaBase(dbQuestions, [
+    `-- Sauvegarde de la base de questions de Tricky Quiz`,
+    `-- ${debut.toISOString()}`,
+    `-- ${enTete}`,
+  ]);
+  let totalQuestions = 0;
+  for (const table of exportQuestions.tables) totalQuestions += table.lignes;
+  const quiz = exportQuestions.tables.find((t) => t.nom === "quiz_question")?.lignes ?? 0;
+  const cheminQuestions = join(dossier, nomDeSauvegarde(questions.url, debut, "questions"));
+  ecrireSauvegarde(cheminQuestions, exportQuestions.sql);
+  console.log(`${quiz} question(s), ${totalQuestions} ligne(s) au total → ${cheminQuestions}`);
 }
 
 main();

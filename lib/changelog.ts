@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.84.3",
+    date: "2026-11-23",
+    heure: "15:30",
+    pousseur: "Pierre",
+    title: "La base de questions se sauvegarde et se vérifie",
+    entries: [
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **`npm run sauvegarde` copie aussi la base de questions, et `npm run deployer` vérifie aussi ses migrations.** Plus aucune sauvegarde de Hyphe ne copie les questions depuis qu’elles sont à Tricky Quiz. Les deux commandes refusent une base de questions qui n’est pas la nôtre — le fichier de production visait celle de Hyphe jusqu’à la bascule —, en disant quoi y reporter.",
+      },
+      {
+        kind: "changement",
+        text: "Debug&nbsp;: **« À relire (Hyphe) » devient « À relire »**, et la retouche d’une question dit qu’elle s’écrit dans la base de questions de Tricky Quiz. AGENTS.md et le README racontent les trois bases et qui possède quoi.",
+      },
+    ],
+  },
+  {
     version: "0.84.2",
     date: "2026-11-23",
     heure: "14:05",

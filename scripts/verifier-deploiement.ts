@@ -15,6 +15,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { createClient } from "@libsql/client";
+import { estUneBaseDeQuestionsDeTricky } from "@/lib/db/cible";
 import {
   ecartDeMigrations,
   type EtatAvantDeploiement,
@@ -39,12 +40,17 @@ function ecart(): EtatAvantDeploiement["ecart"] {
   }
 }
 
-async function migrations(url: string): Promise<EtatAvantDeploiement["migrations"]> {
+/** Ce qu'une base n'a pas reçu des migrations d'un dossier du dépôt ; null si elle n'a pas pu être lue. */
+async function migrations(
+  url: string,
+  dossier: string,
+  authToken: string | undefined,
+): Promise<EtatAvantDeploiement["migrations"]> {
   try {
-    const journal = JSON.parse(readFileSync("lib/db/duel-migrations/meta/_journal.json", "utf8")) as {
+    const journal = JSON.parse(readFileSync(`${dossier}/meta/_journal.json`, "utf8")) as {
       entries: MigrationDuDepot[];
     };
-    const db = createClient({ url, authToken: process.env.TURSO_DUEL_AUTH_TOKEN });
+    const db = createClient({ url, authToken });
     const lignes = await db.execute("select created_at from __drizzle_migrations");
     return ecartDeMigrations(
       journal.entries,
@@ -57,12 +63,18 @@ async function migrations(url: string): Promise<EtatAvantDeploiement["migrations
 
 async function main() {
   const url = process.env.TURSO_DUEL_DATABASE_URL;
+  const questions = process.env.TURSO_DATABASE_URL;
   const refus = refusDuDeploiement({
     nonCommites: git("status", "--porcelain").split("\n").filter((ligne) => ligne.trim() !== ""),
     ecart: ecart(),
     auteurDeTete: git("log", "-1", "--format=%ae"),
     baseDeJeu: url ? url.split("?")[0] : null,
-    migrations: url ? await migrations(url) : null,
+    migrations: url ? await migrations(url, "lib/db/duel-migrations", process.env.TURSO_DUEL_AUTH_TOKEN) : null,
+    baseDeQuestions: questions ? questions.split("?")[0] : null,
+    migrationsDesQuestions:
+      questions && estUneBaseDeQuestionsDeTricky(questions)
+        ? await migrations(questions, "lib/db/migrations", process.env.TURSO_AUTH_TOKEN)
+        : null,
   });
 
   if (refus.length > 0) {
@@ -78,7 +90,7 @@ async function main() {
   }
 
   console.log(
-    `Déploiement possible : ${git("log", "-1", "--format=%h %s").trim()} — c'est origin/main, signé du compte, et la base de jeu a reçu toutes ses migrations.`,
+    `Déploiement possible : ${git("log", "-1", "--format=%h %s").trim()} — c'est origin/main, signé du compte, et la base de jeu comme la base de questions ont reçu toutes leurs migrations.`,
   );
 }
 

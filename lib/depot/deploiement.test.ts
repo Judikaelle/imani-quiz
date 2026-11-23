@@ -11,6 +11,8 @@ const PRET: EtatAvantDeploiement = {
   auteurDeTete: "42570219+Judikaelle@users.noreply.github.com\n",
   baseDeJeu: "libsql://jeu-pierre.turso.io",
   migrations: { aAppliquer: [], sautees: [] },
+  baseDeQuestions: "libsql://tricky-quiz-questions-judikaelle.aws-eu-west-1.turso.io",
+  migrationsDesQuestions: { aAppliquer: [], sautees: [] },
 };
 
 describe("ce que `npm run deployer` vérifie avant de téléverser", () => {
@@ -97,6 +99,31 @@ describe("ce que `npm run deployer` vérifie avant de téléverser", () => {
     const refus = refusDuDeploiement({ ...PRET, baseDeJeu: "file:./data/duel.db" });
     assert.equal(refus.length, 1);
     assert.match(refus[0], /locale/);
+  });
+
+  it("refuse aussi quand la base de QUESTIONS n'a pas reçu une migration, et dit la sienne", () => {
+    // Depuis le 23 novembre 2026, la production lit les questions dans une
+    // base à Tricky Quiz, migrée à la main comme la base de jeu.
+    const refus = refusDuDeploiement({
+      ...PRET,
+      migrationsDesQuestions: { aAppliquer: ["0035_astuce"], sautees: [] },
+    });
+    assert.equal(refus.length, 1);
+    assert.match(refus[0], /base de questions/);
+    assert.match(refus[0], /0035_astuce/);
+    assert.match(refus[0], /lib\/db\/migrate\.ts/);
+    assert.doesNotMatch(refus[0], /migrate-duel/);
+  });
+
+  it("refuse une base de questions qui n'est pas celle de Tricky Quiz : le fichier vise encore Hyphe", () => {
+    const refus = refusDuDeploiement({ ...PRET, baseDeQuestions: "libsql://hyphe-pierre.turso.io", migrationsDesQuestions: null });
+    assert.equal(refus.length, 1);
+    assert.match(refus[0], /hyphe-pierre\.turso\.io/);
+    assert.match(refus[0], /\.env\.secrets\.local/);
+  });
+
+  it("refuse quand aucune base de questions n'est déclarée, d'un seul motif", () => {
+    assert.equal(refusDuDeploiement({ ...PRET, baseDeQuestions: null, migrationsDesQuestions: null }).length, 1);
   });
 
   it("passe avant chaque `npm run deployer`, par le script que npm lance de lui-même", () => {

@@ -11,8 +11,9 @@ au fil de l'eau. Le **duel** à deux, d'où le jeu est parti, a été retiré le
 4 octobre 2026 : on joue à deux dans le Multijoueur, et les duels déjà joués
 restent comptés dans les Statistiques.
 
-Extrait de **Hyphe**, une application sœur avec laquelle il partage encore sa
-base de données et son schéma (voir [Couplage à Hyphe](#couplage-à-hyphe)).
+Extrait de **Hyphe**, une application sœur. Les questions de culture générale
+y sont nées ; depuis le 23 novembre 2026, elles appartiennent à Tricky Quiz,
+dans une base à lui (voir [Trois bases](#trois-bases-un-propriétaire-chacune)).
 
 Le contenu de [`IDEES-QUIZZ.MD`](IDEES-QUIZZ.MD) est la feuille de route de la
 phase gameplay — rien de tout cela n'est implémenté.
@@ -95,8 +96,8 @@ accès si elle manque. Voir [`.env.example`](.env.example) pour le détail.
 
 | Variable | Rôle |
 |---|---|
-| `TURSO_DATABASE_URL` | Base de **contenu** (questions, documents) — lue, et Tricky Quiz n'y écrit que les statistiques de séance de Pierre (`quiz_session`, `quiz_attempt`), et les retouches de questions faites dans Debug › Corpus, consignées dans la base de jeu (`question_retouche`). |
-| `TURSO_AUTH_TOKEN` | Jeton Turso du contenu. Vide pour un fichier local. |
+| `TURSO_DATABASE_URL` | Base de **questions** (questions, fiches, thèmes), à Tricky Quiz, migrée à la main. Il n'y écrit que les retouches de Debug › Corpus, consignées dans la base de jeu (`question_retouche`), et les nouvelles questions qu'il importe. |
+| `TURSO_AUTH_TOKEN` | Jeton Turso des questions, en écriture. Vide pour un fichier local. |
 | `TURSO_DUEL_DATABASE_URL` | Base de **jeu** (duel_*), écrite et migrée par Tricky Quiz. Vide = repli sur la base de contenu, si c'est un fichier local ; refusé sinon. |
 | `TURSO_DUEL_AUTH_TOKEN` | Jeton Turso du jeu. À défaut, celui du contenu est réutilisé. |
 | `AUTH_SECRET` | Clé HMAC signant le cookie de session. La changer déconnecte tout le monde. |
@@ -112,9 +113,9 @@ npm run lint         # eslint
 npm test             # suite node:test (lib/ et app/)
 npm run db:generate       # génère une migration de la base de jeu
 npm run db:migrate        # applique les migrations de la base de jeu
-npm run db:migrate:content # bootstrap d'une base de contenu locale seulement
+npm run db:migrate:content # applique les migrations de la base de questions
 npm run e2e          # parcours de bout en bout (Chromium et Firefox)
-npm run sauvegarde   # exporte la base de jeu en SQL rejouable
+npm run sauvegarde   # exporte la base de jeu et la base de questions en SQL rejouable
 npm run purger       # efface les salons et abandons de plus de 30 jours
 ```
 
@@ -137,12 +138,13 @@ rapportent des échecs qui n'existent pas. À l'intérieur d'une exécution, en
 revanche, trois travailleurs se partagent les fichiers — c'est prévu, et
 mesuré.
 
-### Sauvegarder la base de jeu
+### Sauvegarder les deux bases
 
-Turso ne garde pas d'historique sur l'offre gratuite : une base perdue, ce sont
-toutes les parties, toutes les statistiques et tout le journal des erreurs.
-Rien n'est automatique — la sauvegarde se lance à la main, et vaut ce que vaut
-la dernière fois qu'on y a pensé.
+Une base perdue, ce sont toutes les parties, toutes les statistiques et tout
+le journal des erreurs — ou toutes les questions, qu'aucune sauvegarde de
+Hyphe ne copie plus depuis qu'elles sont à Tricky Quiz. Rien n'est
+automatique — la sauvegarde se lance à la main, et vaut ce que vaut la
+dernière fois qu'on y a pensé.
 
 ```sh
 npm run sauvegarde                      # → data/sauvegardes/
@@ -158,7 +160,8 @@ la session — or une variable du shell l'emporte sur un fichier, et la commande
 
 Le script annonce **LOCALE** ou **DISTANTE** avant de lire. Le fichier porte la
 base lue et l'instant de la sauvegarde
-(`duel-<base>-AAAA-MM-JJTHH-MM-SSZ.sql`), et n'en remplace jamais un autre :
+(`duel-<base>-AAAA-MM-JJTHH-MM-SSZ.sql`, puis `questions-<base>-…` pour la
+base de questions), et n'en remplace jamais un autre :
 relancer la sauvegarde après une opération ratée garde la copie d'avant.
 
 Toute la base se lit **d'un seul lot de lecture**, donc à un seul instant : une
@@ -169,6 +172,10 @@ partie.
 Il contient les `CREATE` puis un `INSERT` par ligne : il se rejoue avec
 `sqlite3 nouvelle.db < fichier.sql`, et se relit à l'œil. `data/` n'est pas
 versionné — la sauvegarde contient de vraies parties.
+
+La base de questions n'est sauvegardée que si `.env.secrets.local` vise
+celle de Tricky Quiz : il visait la base de Hyphe jusqu'à la bascule, et la
+commande échoue en le disant plutôt que de copier la mauvaise.
 
 La purge, elle, n'efface que les salons jamais rejoints et les parties
 quittées, de plus de trente jours. Les parties terminées ne sont **jamais**
@@ -301,41 +308,40 @@ quatrième, 3 à partir du septième :
 
 ## Base de données
 
-Le schéma est piloté par Drizzle depuis [`lib/db/schema.ts`](lib/db/schema.ts) :
-modifier le schéma, `npm run db:generate`, committer la migration produite,
-`npm run db:migrate`.
+Deux schémas Drizzle, un par base de Tricky Quiz, et des migrations qui
+s'appliquent **à la main** avant de déployer (voir AGENTS.md) :
 
-### Deux bases, séparées par le droit d'écriture
+| Base | Schéma | Générer | Appliquer |
+|---|---|---|---|
+| Jeu | [`lib/db/duel-schema.ts`](lib/db/duel-schema.ts) | `npm run db:generate` | `lib/db/migrate-duel.ts` |
+| Questions | [`lib/db/schema.ts`](lib/db/schema.ts) | `npx drizzle-kit generate --config drizzle.contenu.config.ts` | `lib/db/migrate.ts` |
 
-Le partage ne suit pas l'emplacement des données mais **qui a le droit
-d'écrire** :
+### Trois bases, un propriétaire chacune
 
 | Base | Tables | Régime |
 |---|---|---|
-| Jeu | celles de [`lib/db/duel-schema.ts`](lib/db/duel-schema.ts) : `duel_*`, `partie*`, `solo_*`, `app_error`, `stats_envoyees`, `question_signalement`, `tentative` | écrite et migrée par Tricky Quiz seul |
-| Contenu | `quiz_question`, `document`, `document_type`, `entity_type` | appartient à Hyphe — lue, jamais migrée d'ici ; Tricky Quiz y écrit `quiz_session` et `quiz_attempt` pour les parties de Pierre, rien d'autre |
+| Jeu | celles de [`lib/db/duel-schema.ts`](lib/db/duel-schema.ts) : `duel_*`, `partie*`, `solo_*`, `app_error`, `question_signalement`, `question_retouche`, `tentative`… | à Tricky Quiz seul ; personne d'autre ne la lit — elle portera les comptes des joueurs |
+| Questions (`tricky-quiz-questions`) | `quiz_question`, `document`, `document_type`, `entity_type` | à Tricky Quiz depuis le 23 novembre 2026 ; Hyphe doit pouvoir la lire, en lecture seule |
+| Hyphe | ses articles, ses cours, sa base de connaissance | à Hyphe ; Tricky Quiz n'y lit ni n'y écrit plus rien |
 
-Ce découpage est possible parce qu'**aucune jointure ne traverse les deux
-domaines** (les trois du code partent toutes de `quiz_question`) et qu'aucune
-clé étrangère n'en sort : `duel_session → duel_match`, `duel_answer →
-duel_session`, rien d'autre. Deux connexions suffisent donc, sans réécrire une
-requête — voir `getDb()` et `getDuelDb()` dans
-[`lib/db/client.ts`](lib/db/client.ts).
+Les questions sont dans une base à part, et non dans la base de jeu, parce
+qu'un jeton Turso vaut pour une base entière : un jeton de lecture donné à
+Hyphe sur la base de jeu lui ouvrirait aussi les comptes des joueurs. Le
+pourquoi et la bascule :
+[`docs/superpowers/specs/2026-11-20-transfert-du-corpus-design.md`](docs/superpowers/specs/2026-11-20-transfert-du-corpus-design.md).
 
-Il règle au passage un piège : les deux dépôts écrivaient dans la même table
-`__drizzle_migrations`, et Drizzle n'applique que les migrations postérieures
-à la dernière connue. Une migration de Hyphe pouvait donc faire **sauter en
-silence** une migration de Tricky Quiz. Chacun a désormais la sienne.
+**Aucune jointure ne traverse deux bases**, et aucune clé étrangère : deux
+connexions suffisent — voir `getDb()` et `getDuelDb()` dans
+[`lib/db/client.ts`](lib/db/client.ts). Chaque base a sa propre table
+`__drizzle_migrations` : quand les deux dépôts écrivaient dans la même, une
+migration de Hyphe pouvait faire **sauter en silence** une migration de Tricky
+Quiz, Drizzle n'appliquant que ce qui suit la dernière connue.
 
-Les questions restent partagées, avec une source de vérité unique : Hyphe, là
-où elles sont rédigées. Le couplage qui subsiste est celui de la forme de
-`quiz_question`, atténué par le fait que Tricky Quiz n'en sélectionne que les
-colonnes dont il a besoin.
-
-`lib/db/schema.ts` décrit encore les deux domaines ;
-[`lib/db/duel-schema.ts`](lib/db/duel-schema.ts) en isole ce que Tricky Quiz
-possède, et c'est lui seul que drizzle-kit lit pour produire les migrations de
-la base de jeu.
+**Les nouvelles questions naissent dans Hyphe**, qui les vérifie et leur donne
+leur niveau, et arrivent par une sauvegarde de Hyphe :
+`scripts/importer-questions.ts --ajouter` n'écrit que celles qui manquent, et
+ne touche jamais à une question déjà là — les retouches faites ici restent
+prioritaires.
 
 ## Déploiement (Vercel)
 

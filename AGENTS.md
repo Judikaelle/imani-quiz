@@ -64,8 +64,7 @@ npx tsx --env-file=.env.secrets.local lib/db/migrate-duel.ts  # la production
 
 La première ligne suppose que `.env.local` déclare
 `TURSO_DUEL_DATABASE_URL=file:./data/duel.db`. Sans elle, le script retombait
-sur la base de contenu — celle de Hyphe, distante — et y appliquait les
-migrations de jeu ; il refuse désormais, comme `getDuelDb()`
+sur la base de contenu — distante — et y appliquait les migrations de jeu ; il refuse désormais, comme `getDuelDb()`
 ([`lib/db/cible.ts`](lib/db/cible.ts)).
 
 Le script annonce désormais **LOCALE** ou **DISTANTE** avant de toucher à quoi
@@ -75,34 +74,51 @@ que ce soit, et son message d'échec donne ces deux lignes. Le lire.
 déploiement**, et lui seul le rend sûr : on tire, on sauvegarde, on migre la
 production, et seulement ensuite on sert.
 
-**`npm run deployer` le vérifie désormais** : il lit les migrations qu'a
-reçues la base de jeu de production, et refuse de servir un code dont une
-migration lui manque. Découvert le 4 octobre 2026 : la 0.53.1 avait été servie
+**`npm run deployer` le vérifie désormais** : il lit les migrations qu'ont
+reçues la base de jeu et la base de questions de production, et refuse de
+servir un code dont une migration leur manque. Découvert le 4 octobre 2026 : la 0.53.1 avait été servie
 sans sa migration 0013, et toute page de partie affichait « Ça a cassé » —
 rien d'autre ne l'avait dit.
 
 Ajouter une table ou une colonne facultative est sans danger. **Supprimer,
 renommer ou réécrire une colonne demande l'accord explicite de Pierre** : la
-base de jeu porte l'historique des parties, et Turso n'en garde aucune copie
-sur l'offre gratuite (`npm run sauvegarde` avant toute opération risquée).
+base de jeu porte l'historique des parties, et la base de questions est lue
+par Hyphe, qui tomberait sur la colonne disparue (`npm run sauvegarde` avant
+toute opération risquée — il sauvegarde les deux bases).
 
-Tricky Quiz ne migre **que** la base de jeu. La base de contenu appartient à
-Hyphe, l'application sœur : Tricky Quiz la lit, et n'y écrit que deux choses.
-Les statistiques de séance de Pierre (`quiz_session`, `quiz_attempt`, voir
-[`lib/stats/envoi.ts`](lib/stats/envoi.ts)) : la base est la sienne et ces
-tables ne disent pas qui a répondu, donc les parties des autres comptes n'y
-partent pas, depuis le 4 octobre 2026. Et, depuis le 5 octobre 2026, **les
-retouches de questions faites dans Debug › Corpus** par Pierre ou Tony
-(énoncé, propositions, explication, astuce, niveau, variantes — voir
-[`lib/debug/retouche.ts`](lib/debug/retouche.ts)) : Hyphe joue les mêmes
-questions et voit la retouche aussitôt, et chacune se consigne dans la base
-de jeu (`question_retouche`), puisque Hyphe ne garde pas d'historique.
-Depuis le 10 octobre 2026, une retouche enregistrée — ou le bouton
-« Vérifiée à la main » — écrit aussi la vérification : statut `verified`, et
-une note qui commence par « Vérifiée à la main par … », la note d'avant
-gardée dessous. Rien
-d'autre ne s'écrit dans le contenu depuis Tricky Quiz. Un jeton en lecture
-seule couperait ces deux écritures, sans un mot.
+**Deux bases à Tricky Quiz, migrées toutes deux à la main, et une à Hyphe
+qu'on ne touche plus.** Depuis le 23 novembre 2026, les questions de culture
+générale vivent dans **la base de questions** (`tricky-quiz-questions`,
+`TURSO_DATABASE_URL`), qui appartient à Tricky Quiz — voir
+[`docs/superpowers/specs/2026-11-20-transfert-du-corpus-design.md`](docs/superpowers/specs/2026-11-20-transfert-du-corpus-design.md).
+Avant, elles se lisaient dans la base de Hyphe, l'application sœur, et
+Tricky Quiz y écrivait ses retouches. **Rien ne lit ni n'écrit plus dans la
+base de Hyphe depuis ce dépôt** ; [`lib/db/cible.ts`](lib/db/cible.ts) ne
+laisse migrer que les bases de questions qu'il nomme.
+
+```bash
+npx drizzle-kit generate --config drizzle.contenu.config.ts       # après avoir changé lib/db/schema.ts
+npx tsx --env-file=.env.secrets.local lib/db/migrate.ts           # la production
+```
+
+`.env.secrets.local` doit donc porter les `TURSO_DATABASE_URL` et
+`TURSO_AUTH_TOKEN` de Vercel. Il visait la base de Hyphe jusqu'à la bascule :
+`npm run sauvegarde` et `npm run deployer` refusent une base de questions qui
+n'est pas celle de Tricky Quiz, en le disant.
+
+**Les retouches de Debug › Corpus** par Pierre ou Tony (énoncé, propositions,
+explication, astuce, niveau, variantes — voir
+[`lib/debug/retouche.ts`](lib/debug/retouche.ts)) s'écrivent dans la base de
+questions, et chacune se consigne dans la base de jeu (`question_retouche`).
+Une retouche enregistrée — ou le bouton « Vérifiée à la main » — écrit aussi
+la vérification : statut `verified`, et une note qui commence par « Vérifiée
+à la main par … », la note d'avant gardée dessous. Un jeton en lecture seule
+couperait ces écritures, sans un mot.
+
+**Les nouvelles questions naissent toujours dans Hyphe**, qui les vérifie et
+leur donne leur niveau, puis les livre par une sauvegarde :
+`scripts/importer-questions.ts --ajouter` n'écrit que ce qui manque, et ne
+touche jamais à une question déjà là.
 
 **La base des parcours se migre toute seule, et c'est récent.** Elle est
 jetable, donc personne ne pense à elle : on change le schéma, on lance les

@@ -765,11 +765,10 @@ export const statsEnvoyees = sqliteTable(
  * Les questions signalées par les joueurs : une réponse fausse, un énoncé
  * ambigu, une faute.
  *
- * Le contenu appartient à Hyphe et Tricky Quiz ne l'écrit jamais (voir
- * lib/db/duel-schema.ts) : le signalement ne peut donc pas poser le
- * `fact_check = 'flagged'` de la question elle-même. Il vit ici, dans la base
- * de jeu, et se lit dans le mode debug, onglet Signalements — d'où l'on
- * corrige dans Hyphe.
+ * Le signalement ne pose pas le `fact_check = 'flagged'` de la question
+ * elle-même : c'est le statut de la relecture automatique de Hyphe, et un
+ * joueur n'a pas à le changer. Il vit ici, dans la base de jeu, et se lit
+ * dans le mode debug, onglet Signalements — d'où l'on retouche la question.
  *
  * Une ligne par joueur, question et partie : signaler deux fois la même
  * question dans la même partie ne fait qu'une ligne, que la raison vient

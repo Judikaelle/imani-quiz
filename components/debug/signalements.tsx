@@ -41,7 +41,7 @@ export function Signalements({
           [
             ["a-traiter", "À traiter"],
             ["traitees", "Traitées"],
-            ["a-relire", `À relire (Hyphe) · ${compteARelire}`],
+            ["a-relire", `À relire · ${compteARelire}`],
           ] as const
         ).map(([id, label]) => (
           <Link

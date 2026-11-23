@@ -173,7 +173,7 @@ export async function listerQuestionsSignalees(options: { traitees: boolean }, l
 
   return retenues.map(({ questionId, ls, traitee }) => ({
     questionId,
-    enonce: questions.get(questionId)?.question ?? "(question introuvable — supprimée de Hyphe ?)",
+    enonce: questions.get(questionId)?.question ?? "(question introuvable — supprimée de la base de questions ?)",
     reponse: questions.get(questionId)?.answer ?? "—",
     signalements: ls.map((l) => ({ id: l.id, username: l.username, mode: l.mode, raison: l.raison, createdAt: l.createdAt })),
     traitee,

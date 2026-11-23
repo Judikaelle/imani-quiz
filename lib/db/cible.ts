@@ -1,9 +1,11 @@
 /**
  * Quelle base un client, une migration ou un semis s'apprêtent à toucher.
  *
- * La base de contenu appartient à Hyphe : Tricky Quiz y lit les questions et
- * y écrit les statistiques de séance, et rien d'autre. Elle n'était protégée
- * que par la discipline. Trois chemins pouvaient y écrire bien davantage :
+ * Trois bases, un propriétaire chacune : la base de jeu et la base de
+ * questions sont à Tricky Quiz, la base de Hyphe à Hyphe — Tricky Quiz n'y
+ * lit ni n'y écrit plus rien depuis le 23 novembre 2026. Avant, il y lisait
+ * les questions, et elle n'était protégée que par la discipline. Trois
+ * chemins pouvaient y écrire bien davantage :
  *
  * - le repli de `getDuelDb()` sur TURSO_DATABASE_URL quand la base de jeu
  *   n'est pas déclarée — en production comme en local, sans rien dire ;
@@ -14,7 +16,8 @@
  *
  * Le repli reste, mais pour un fichier local seulement : c'est le démarrage
  * rapide du README, qui ne déclare qu'une base. Sur une base distante, une
- * base de jeu absente est une erreur de configuration, et elle se dit.
+ * base de jeu absente est une erreur de configuration, et elle se dit — la
+ * base de questions est lue par Hyphe, et les parties n'ont rien à y faire.
  */
 
 export function estLocale(url: string): boolean {
@@ -37,9 +40,9 @@ export function adresseDeLaBaseDeJeu(env: Record<string, string | undefined>): s
       [
         "TURSO_DUEL_DATABASE_URL n'est pas déclarée, et la base de contenu est distante.",
         "",
-        "Le jeu ne retombe sur la base de contenu que pour un fichier local : la base",
-        "distante appartient à Hyphe, et y écrire les parties — ou y appliquer les",
-        "migrations de jeu — abîmerait une autre application.",
+        "Le jeu ne retombe sur la base de contenu que pour un fichier local. Une base",
+        "distante est celle des questions, que Hyphe lit — ou celle de Hyphe : y écrire",
+        "les parties, ou y appliquer les migrations de jeu, mélangerait deux bases.",
         "",
         "Déclarer la base de jeu (TURSO_DUEL_DATABASE_URL), ou nommer le bon fichier",
         "d'environnement.",
@@ -57,9 +60,9 @@ export function exigerUneBaseLocale(url: string | undefined, quoi: string): stri
       [
         `${quoi} : refusé sur une base distante (${url.split("?")[0]}).`,
         "",
-        "La base de contenu distante appartient à Hyphe, qui la migre depuis son propre",
-        "dépôt. Ici, ces migrations et ce semis ne servent qu'à monter une base locale",
-        "— un fichier `file:` — pour les tests, les parcours et le démarrage rapide.",
+        "Ce semis fabrique des questions de test : il ne sert qu'à monter une base locale",
+        "— un fichier `file:` — pour les tests, les parcours et le démarrage rapide, et",
+        "n'a rien à faire dans la base de questions de production, que Hyphe lit aussi.",
       ].join("\n"),
     );
   }
@@ -70,10 +73,10 @@ export function exigerUneBaseLocale(url: string | undefined, quoi: string): stri
  * Les bases de questions distantes qui appartiennent à Tricky Quiz — et elles
  * seules, par leur nom d'hôte entier.
  *
- * Les questions de culture générale passent de Hyphe à Tricky Quiz, dans une
- * base à lui (décision de Pierre des 20 et 21 novembre 2026,
- * docs/superpowers/specs/2026-11-20-transfert-du-corpus-design.md). Sa
- * migration doit être permise ; celle de la base de Hyphe, toujours refusée.
+ * Les questions de culture générale sont passées de Hyphe à Tricky Quiz, dans
+ * une base à lui (décision de Pierre des 20 et 21 novembre 2026, bascule du
+ * 23 novembre, docs/superpowers/specs/2026-11-20-transfert-du-corpus-design.md).
+ * Sa migration doit être permise ; celle de la base de Hyphe, toujours refusée.
  * Le script est le même, et seul le fichier d'environnement dit laquelle il
  * vise : la liste est le seul moyen de les distinguer qui ne dépende pas
  * d'une bonne lecture de ce fichier.
@@ -83,17 +86,20 @@ export function exigerUneBaseLocale(url: string | undefined, quoi: string): stri
  */
 export const BASES_DE_QUESTIONS_DE_TRICKY: readonly string[] = ["tricky-quiz-questions-judikaelle.aws-eu-west-1.turso.io"];
 
+/** Vrai pour une base de questions DISTANTE de Tricky Quiz, nommée dans la liste. */
+export function estUneBaseDeQuestionsDeTricky(url: string): boolean {
+  try {
+    return BASES_DE_QUESTIONS_DE_TRICKY.includes(new URL(url).host);
+  } catch {
+    // Une adresse illisible n'est pas une base qu'on reconnaît.
+    return false;
+  }
+}
+
 /** Accepte un fichier local, ou une base de questions de Tricky Quiz ; refuse tout le reste. */
 export function exigerUneBaseDeQuestionsDeTricky(url: string | undefined, quoi: string): string {
   if (!url) throw new Error(`${quoi} : TURSO_DATABASE_URL n'est pas déclarée.`);
-  if (estLocale(url)) return url;
-  let hote = "";
-  try {
-    hote = new URL(url).host;
-  } catch {
-    // Une adresse illisible n'est pas une base qu'on reconnaît.
-  }
-  if (BASES_DE_QUESTIONS_DE_TRICKY.includes(hote)) return url;
+  if (estLocale(url) || estUneBaseDeQuestionsDeTricky(url)) return url;
   throw new Error(
     [
       `${quoi} : refusé sur ${url.split("?")[0]}.`,
