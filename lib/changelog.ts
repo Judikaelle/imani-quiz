@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.84.2",
+    date: "2026-11-23",
+    heure: "10:21",
+    pousseur: "Tony",
+    title: "Les emotes du récap ont leur son",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Dans le Récap en gros plan, les emotes sonnent**, comme à la Royale&nbsp;: quand sa bulle paraît, chaque emote fait entendre le son qui la dit — le pétard de 🎉, les «&nbsp;ha&nbsp;» de 😂, la sirène de 😱, le trombone de 😭. La mienne sonne pleine, celles des autres plus bas&nbsp;; toutes suivent le réglage «&nbsp;Effets sonores&nbsp;». Elles restaient muettes, au milieu des autres sons du récap.",
+      },
+    ],
+  },
+  {
     version: "0.84.1",
     date: "2026-11-22",
     heure: "22:16",

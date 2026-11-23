@@ -12,7 +12,8 @@ import { APRES_LA_LIGNE_MS, AVANT_LE_DEPART_MS, batailleDe, eclairHorsDesVedette
 import { lireOrdresVus, ordreDesTuiles } from "@/lib/multi/ordre-des-tuiles";
 import { seriesAvant, type Trappes, trappesDe } from "@/lib/multi/trappes";
 import { BulleSi, classesDeLaTuile, etatDeLaTuile, mouvementDuJeton } from "@/components/multi/trappes";
-import { mancheDe, type SonDuRecap, sonsDe, tempsDe } from "@/lib/multi/recap-gros-plan";
+import { mancheDe, type SonDuRecap, sonsDe, sonsDesEmotes, tempsDe } from "@/lib/multi/recap-gros-plan";
+import { sonnerEmote } from "@/lib/figure/sons-d-emotes";
 import { SceneColonnes, SceneFace, SceneUrnes } from "@/components/multi/reveal-petites-tables";
 import { SceneArene } from "@/components/multi/arene";
 import { ALLURE_DE_LA_COURSE, DUREE_DU_VOL_MS, feteDe, numeroDeLaCourse } from "@/lib/multi/arene";
@@ -135,7 +136,7 @@ export function RevealMulti({
       playerName,
     );
     const T = tempsDe(M);
-    return { M, T, sons: sonsDe(M, T) };
+    return { M, T, sons: sonsDe(M, T), emotes: sonsDesEmotes(M, T) };
   }, [finale, classement, joueurs, recap]);
   // Les trappes et le face-à-face : quand chaque tuile tombe, puis la bonne
   // (lib/multi/trappes.ts). Le verdict de la frise vient d'elles.
@@ -177,12 +178,14 @@ export function RevealMulti({
   // passé depuis longtemps quand on arrive : recharger la page en pleine
   // question ne doit pas faire claquer six sons d'un coup.
   const joues = useRef(new Set<string>());
-  const top = (cle: string, t: number | null, son: DuelSound, volume?: number) => {
+  // `son` est un son du jeu, ou une fonction qui sonne (le son d'une emote, lib/figure/sons-d-emotes.ts).
+  const top = (cle: string, t: number | null, son: DuelSound | (() => void), volume?: number) => {
     if (t === null || elapsed < t || elapsed > t + 1_200) return;
     const k = `${index}:${cle}`;
     if (joues.current.has(k)) return;
     joues.current.add(k);
-    playFx(son, volume);
+    if (typeof son === "function") son();
+    else playFx(son, volume);
   };
   const moi = ligne?.reponses[username];
   useEffect(() => {
@@ -228,6 +231,8 @@ export function RevealMulti({
     if (grosPlan && frise.finDePartie !== null) {
       const t0 = frise.finDePartie;
       grosPlan.sons.forEach((x) => top(`recap-${x.cle}`, t0 + x.t, SONS_DU_RECAP[x.son][0], SONS_DU_RECAP[x.son][1]));
+      // Les emotes du récap sonnent comme à la Royale, quand leur bulle paraît : la mienne pleine, celles des autres plus bas.
+      grosPlan.emotes.forEach((x) => top(`recap-${x.cle}`, t0 + x.t, () => sonnerEmote(x.texte, x.username === username)));
     }
     if (mouvements.sticker) {
       top("rang", frise.stickerDuTableau, mouvements.sticker.titre === "Dégringolade" ? "fail" : "cheer");

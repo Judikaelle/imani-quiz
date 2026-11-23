@@ -12,6 +12,7 @@ import {
   type QuestionDuRecap,
   raisonDe,
   sonsDe,
+  sonsDesEmotes,
   tempsDe,
 } from "./recap-gros-plan";
 
@@ -233,6 +234,28 @@ describe("le temps du récap", () => {
       tom.map((e) => e.texte),
       ["🎉", "GG"],
     );
+  });
+});
+
+describe("les sons des emotes du récap", () => {
+  const joueurs = ["lea", "tom"];
+  const agitee = partie(joueurs, [{ lea: 10, tom: 5 }, { lea: 10, tom: 5 }, { lea: 10, tom: 5 }, { lea: 0, tom: 30 }, { lea: 5, tom: 5 }]);
+
+  it("chaque bulle sonne à son instant, avec son texte, pour qui la dit", () => {
+    const M = mancheDe(agitee, joueurs, ["tom"], nom);
+    const T = tempsDe(M);
+    const bulles = emotesDe(M, T);
+    assert.ok(bulles.length >= 4, `${bulles.length} bulles`);
+    assert.deepEqual(
+      sonsDesEmotes(M, T).map((s) => [s.t, s.texte, s.username]),
+      bulles.map((e) => [e.t0, e.texte, M.joueurs[e.p]]),
+    );
+  });
+
+  it("la fête puis le GG du même joueur font deux sons, pas un", () => {
+    const M = mancheDe(agitee, joueurs, ["tom"], nom);
+    const cles = sonsDesEmotes(M, tempsDe(M)).map((s) => s.cle);
+    assert.equal(new Set(cles).size, cles.length);
   });
 });
 
