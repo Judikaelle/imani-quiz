@@ -194,22 +194,24 @@ test("une question se retouche depuis le corpus, et seul ce qui change s'écrit"
   await expect(fiche.getByText(/Retouche de Pierre/).first()).toBeVisible();
 });
 
-test("le rythme du reveal se règle et se retient", async ({ page }) => {
+test("un réglage d'affichage se règle et se retient", async ({ page }) => {
   // Réglage d'appareil, comme le son : il doit survivre au rechargement,
-  // sinon il faudrait le reposer à chaque partie.
+  // sinon il faudrait le reposer à chaque partie. C'était le rythme du
+  // reveal, retiré des Options le 23 novembre 2026 : il ne réglait plus rien.
   await seConnecter(page);
   await page.goto("/options");
-  // Le rythme vit dans Affichage : l'écran ouvre sur le son, qu'on vient
-  // changer bien plus souvent.
+  // L'écran ouvre sur le son, qu'on vient changer bien plus souvent.
   await page.getByRole("button", { name: "Affichage" }).click();
-  await expect(page.getByRole("heading", { name: "Rythme du reveal" }).or(page.getByText("Rythme du reveal"))).toBeVisible();
-  const rapide = page.getByRole("button", { name: "Rapide" });
-  await rapide.click();
-  await expect(rapide).toHaveAttribute("aria-pressed", "true");
+  const masquer = page.getByRole("button", { name: /Masquer le code du salon/ });
+  const avant = await masquer.getAttribute("aria-pressed");
+  const apres = avant === "true" ? "false" : "true";
+  await masquer.click();
+  await expect(masquer).toHaveAttribute("aria-pressed", apres);
   await page.reload();
   // La rubrique ouverte ne survit pas au rechargement — le réglage, si.
   await page.getByRole("button", { name: "Affichage" }).click();
-  await expect(page.getByRole("button", { name: "Rapide" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: /Masquer le code du salon/ })).toHaveAttribute("aria-pressed", apres);
+  await expect(page.getByText("Rythme du reveal")).toHaveCount(0);
 });
 
 test("les options se rangent par rubriques", async ({ page }) => {

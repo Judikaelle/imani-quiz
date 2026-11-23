@@ -103,7 +103,7 @@ export function AnimationsPanel() {
           <h2 className="text-xl font-black">Les pièces du reveal</h2>
           {/* Le rythme se règle ici aussi : on veut pouvoir en changer sans
               quitter ce qu'on est en train de regarder. */}
-          <ChoixDuRythme compact />
+          <ChoixDuRythme />
         </div>
 
         <Cadre titre="Le décompte" quoi="L'addition terme à terme, décalée d'un joueur à l'autre.">

@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { BoutonSeDeconnecter } from "@/components/quiz/options/se-deconnecter";
 import { ChoixDeLArrivee } from "@/components/quiz/choix-de-l-arrivee";
-import { ChoixDuRythme } from "@/components/quiz/choix-du-rythme";
 import { GamepadDiagnostic } from "@/components/quiz/gamepad-diagnostic";
 import { Slider, TableauDesTouches, Toggle } from "@/components/quiz/options/controles";
 import { AtelierDeFigure } from "@/components/figure/atelier";
@@ -104,8 +103,6 @@ export function SectionAffichage() {
         label="Masquer le code du salon"
         hint="Pour diffuser sa partie : le code reste copiable, mais n'est plus lisible à l'écran."
       />
-
-      <ChoixDuRythme />
 
       <ChoixDeLArrivee />
     </>

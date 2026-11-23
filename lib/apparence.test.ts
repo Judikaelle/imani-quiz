@@ -16,6 +16,7 @@ import {
   feuilleDApparence,
   FONDS,
   scriptDApparence,
+  finDuChrono,
   teinteDuChrono,
   TOUCHES,
   TEXTE_SUR_FOND_CLAIR,
@@ -253,6 +254,48 @@ describe("la barre de temps", () => {
       assert.match(source, /teinteDuChrono\(/, fichier);
       assert.doesNotMatch(source, /0\.25\s*\?\s*"var\(--candy-lose\)"/, fichier);
     }
+  });
+});
+
+/**
+ * La fin du temps ne se dit pas qu'en couleur.
+ *
+ * Au dernier quart, la barre passait du bleu au rouge, et clignotait — mais
+ * le clignotement s'arrête sous `prefers-reduced-motion`, et le rouge ne se
+ * distingue pas du bleu pour tout le monde. Restait la longueur de la barre,
+ * qu'on ne regarde pas en lisant les propositions (audit d'accessibilité du
+ * 20 novembre 2026). Elle se hachure maintenant : un motif fixe, qui se voit
+ * en niveaux de gris et sans mouvement.
+ */
+describe("la fin du temps", () => {
+  const racine = join(import.meta.dirname, "..");
+  const BARRES = ["components/quiz/tour-de-question.tsx", "components/solo/solo-play.tsx", "components/royale/trappe-de-royale.tsx"];
+
+  it("commence au même instant que le rouge", () => {
+    assert.equal(finDuChrono(0.25), false);
+    assert.equal(finDuChrono(0.24), true);
+    for (const reste of [1, 0.5, 0.25, 0.24, 0.1, 0]) {
+      assert.equal(teinteDuChrono(reste) === "var(--chrono-fin)", finDuChrono(reste), `à ${reste}`);
+    }
+  });
+
+  it("se hachure dans chacune des trois barres", () => {
+    for (const fichier of BARRES) {
+      const source = readFileSync(join(racine, fichier), "utf8");
+      assert.match(source, /data-chrono-fin/, `${fichier} ne pose pas le repère`);
+      // Le raccourci `background` en ligne effacerait le motif de la feuille.
+      assert.doesNotMatch(source, /background:\s*(?:[^,;]*\?\s*)?(?:"var\(--candy-win\)"\s*:\s*)?teinteDuChrono/, `${fichier} peint la teinte par le raccourci`);
+      assert.doesNotMatch(source, /style\.background\s*[!=]==?\s*teinte|style\.background\s*=\s*teinte/, fichier);
+    }
+  });
+
+  it("par un motif fixe, que le mouvement réduit ne retire pas", () => {
+    const css = readFileSync(join(racine, "app", "globals.css"), "utf8");
+    const i = css.indexOf("[data-chrono-fin] {");
+    assert.notEqual(i, -1, "la règle du repère est introuvable");
+    const regle = css.slice(i, css.indexOf("}", i));
+    assert.match(regle, /background-image:\s*repeating-linear-gradient/);
+    assert.doesNotMatch(regle, /animation/);
   });
 });
 

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { OptionsPanel } from "@/components/quiz/options/panneau";
 import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
-import { usePartieEnCours, useSalon } from "@/lib/nav/partie";
+import { setPauseOuverte, useChronoArretable, usePartieEnCours, useSalon } from "@/lib/nav/partie";
 import { autreFenetreOuverte } from "@/lib/a11y/fenetres";
 import { echapPourLaPause, legendeDePause } from "@/lib/nav/pause";
 import { demandeConfirmation } from "@/lib/nav/routes";
@@ -24,9 +24,11 @@ export const OUVRIR_LES_OPTIONS = "duel:options";
  * atteindre les options ou quitter sans avoir à retrouver le bouton
  * correspondant à l'écran où l'on se trouve — ni à en sortir.
  *
- * Il ne met pas la partie en pause pour autant : le chrono est arbitré par le
- * serveur et l'adversaire continue de jouer. Le dire franchement vaut mieux
- * que laisser croire à une pause qui n'existe pas.
+ * À plusieurs, il ne met pas la partie en pause : le chrono est arbitré par
+ * le serveur et les autres continuent de jouer. Le dire franchement vaut
+ * mieux que laisser croire à une pause qui n'existe pas. À l'Entraînement,
+ * si : personne n'est en face, et l'écran arrête son chrono tant que le menu
+ * est ouvert (`setPauseOuverte`, pauseSolo).
  *
  * LES OPTIONS S'OUVRENT ICI MÊME, et non plus sur leur page : le lien quittait
  * l'écran, donc la partie — on allait baisser la musique et on en sortait.
@@ -46,6 +48,7 @@ export function PauseMenu() {
   const router = useRouter();
   const enPartie = demandeConfirmation(pathname, usePartieEnCours());
   const salon = useSalon();
+  const chronoArrete = useChronoArretable();
   /** Le voile de la pause : ouverte, elle est elle-même une fenêtre, et ne doit pas s'y voir. */
   const voile = useRef<HTMLDivElement>(null);
 
@@ -107,6 +110,15 @@ export function PauseMenu() {
   // promesse, et rend le focus d'où il venait en se refermant.
   const boite = useRef<HTMLDivElement>(null);
   usePiegeAFocus(boite, ouvert);
+
+  // L'écran de jeu l'apprend : l'Entraînement arrête son chrono tant que le
+  // menu couvre la question. Les options ouvertes par la roue crantée
+  // comptent aussi — c'est la même fenêtre, par-dessus la même question.
+  const affiche = ouvert && !pathname.startsWith("/login");
+  useEffect(() => {
+    setPauseOuverte(affiche);
+    return () => setPauseOuverte(false);
+  }, [affiche]);
 
   const [dernierChemin, setDernierChemin] = useState(pathname);
   if (dernierChemin !== pathname) {
@@ -196,7 +208,7 @@ export function PauseMenu() {
             {enPartie ? "Pause" : "Menu"}
           </p>
           <p className="mb-7 text-center text-xs text-muted-foreground">
-            {legendeDePause(enPartie, salon)}
+            {legendeDePause(enPartie, salon, chronoArrete)}
           </p>
 
           <div className="flex flex-col gap-3">

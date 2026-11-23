@@ -1,6 +1,7 @@
 "use client";
 
-import { teinteDuChrono } from "@/lib/apparence";
+import { finDuChrono, teinteDuChrono } from "@/lib/apparence";
+import { tailleDeLInfo } from "@/lib/multi/bulle-d-info";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { reducedMotion } from "@/components/quiz/use-count-up";
@@ -103,29 +104,30 @@ import {
  * de la fin, lisible, sans traînées ni bousculade.
  */
 /**
- * Le « Le savais-tu ? » en deux lignes au plus (Pierre, 27 octobre 2026).
+ * Le « Le savais-tu ? » en deux lignes si possible (Pierre, 27 octobre 2026),
+ * en quatre au plus.
  *
  * Le serveur n'envoie que des phrases entières qui tiennent à peu près
  * (`INFO_MAX_CARACTERES`) ; ce qui se lit vraiment dépend de la largeur de
- * l'écran. On mesure donc : le texte se resserre d'un demi-pixel à la fois
- * jusqu'à tenir, sans descendre sous 0,85 rem. S'il ne tient toujours pas — un
- * téléphone —, la bulle se tait plutôt que de déborder ou de finir en « … ».
- * Le lecteur d'écran, lui, l'entend toujours, en entier : par la région
- * vivante de royale-play (`annonceDuTourDeRoyale`).
+ * l'écran. On mesure donc, et `tailleDeLInfo` décide : resserré jusqu'à
+ * 0,85 rem pour tenir en deux lignes, sinon trois ou quatre à sa taille — il
+ * se taisait là, à 200 % de zoom presque toujours. Au-delà de quatre, la
+ * bulle se tait plutôt que de déborder ou de finir en « … ». Le lecteur
+ * d'écran, lui, l'entend toujours, en entier : par la région vivante de
+ * royale-play (`annonceDuTourDeRoyale`).
  */
-function tenirEnDeuxLignes(p: HTMLElement): boolean {
+function tenirLInfo(p: HTMLElement): boolean {
   p.style.fontSize = "";
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-  let taille = parseFloat(getComputedStyle(p).fontSize) || rem;
-  const lignes = () => {
-    const interligne = parseFloat(getComputedStyle(p).lineHeight) || taille * 1.3;
+  const base = parseFloat(getComputedStyle(p).fontSize) || rem;
+  const lignesA = (taille: number | null) => {
+    p.style.fontSize = taille === null ? "" : `${taille}px`;
+    const interligne = parseFloat(getComputedStyle(p).lineHeight) || (taille ?? base) * 1.3;
     return Math.round(p.getBoundingClientRect().height / interligne);
   };
-  while (lignes() > 2 && taille - 0.5 >= 0.85 * rem) {
-    taille -= 0.5;
-    p.style.fontSize = `${taille}px`;
-  }
-  return lignes() <= 2;
+  const { taille, tient } = tailleDeLInfo(lignesA, base, rem);
+  p.style.fontSize = taille === null ? "" : `${taille}px`;
+  return tient;
 }
 
 export function TrappeDeRoyale({
@@ -141,7 +143,7 @@ export function TrappeDeRoyale({
   /** Dans combien de temps la scène part ; négatif, elle est déjà en route. */
   departDansMs?: number;
 }) {
-  /** L'information ne tient pas en deux lignes sur cet écran : elle se tait (`tenirEnDeuxLignes`). */
+  /** L'information ne tient pas en quatre lignes sur cet écran : elle se tait (`tenirLInfo`). */
   const [infoEnTrop, setInfoEnTrop] = useState(false);
   // La bulle peut se taire ; ce qu'entend le lecteur d'écran, non (`annonceDuTourDeRoyale`).
   const { bulle: mot } = useMemo(
@@ -224,11 +226,11 @@ export function TrappeDeRoyale({
     if (!el) return;
     let image = 0;
     // La bulle de l'information se mesure avec le reste : c'est la largeur de
-    // l'écran qui décide si elle tient en deux lignes.
+    // l'écran qui décide sur combien de lignes elle tient.
     const toutMesurer = () => {
       setGeometrie(mesurer(el, capaciteRef.current));
       const p = el.querySelector<HTMLElement>('[data-trappe-bulle-mot="info"] p, [data-trappe-bulle-mot="dessin"] p[data-info]');
-      if (p && !tenirEnDeuxLignes(p)) setInfoEnTrop(true);
+      if (p && !tenirLInfo(p)) setInfoEnTrop(true);
     };
     const remesurer = () => {
       cancelAnimationFrame(image);
@@ -317,7 +319,7 @@ export function TrappeDeRoyale({
             className="h-4 w-full overflow-hidden rounded-full border-[3px] border-foreground/15"
             style={{ background: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
           >
-            <div data-trappe-chrono="" className="h-full rounded-full" style={{ width: "100%", background: teinteDuChrono(1) }} />
+            <div data-trappe-chrono="" className="h-full rounded-full" style={{ width: "100%", backgroundColor: teinteDuChrono(1) }} />
           </div>
         </div>
         <div className="candy-card mb-5 px-8 py-7">
@@ -921,8 +923,11 @@ function peintreDe(
       const reste = 1 - Math.max(0, Math.min(1, (t - SORTIE_MS) / (FIN_DU_REJEU_MS - SORTIE_MS)));
       const largeur = `${reste * 100}%`;
       if (chrono.style.width !== largeur) chrono.style.width = largeur;
+      // La teinte en `backgroundColor` : le raccourci effacerait le motif
+      // que la feuille pose au dernier quart (voir finDuChrono).
       const teinte = teinteDuChrono(reste);
-      if (chrono.style.background !== teinte) chrono.style.background = teinte;
+      if (chrono.style.backgroundColor !== teinte) chrono.style.backgroundColor = teinte;
+      ecrire(chrono, "data-chrono-fin", finDuChrono(reste) ? "" : null);
     }
 
     const ma = maSelectionA(plan, t);
@@ -991,7 +996,7 @@ function peintreDe(
       const p = orateur ? poseA(orateur, t, plan, foule) : { ...plan.geometrie.orateur, s: 0 };
       const y = p.y - (D * p.s) / 2 - 16;
       // Au-dessus de qui parle, sans sortir de l'écran : la bulle est large
-      // depuis qu'elle tient l'information en deux lignes.
+      // depuis qu'elle tient l'information en deux lignes, et peut en prendre quatre.
       for (const bulle of [bulleInfo, bulleAstuce, bulleDessin]) {
         if (!bulle) continue;
         const demi = bulle.offsetWidth / 2 + 8;

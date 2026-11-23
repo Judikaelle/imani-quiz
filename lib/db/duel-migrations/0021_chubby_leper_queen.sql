@@ -1,0 +1,1 @@
+ALTER TABLE `solo_session` ADD `pause_depuis` integer;

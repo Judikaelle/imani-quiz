@@ -144,6 +144,35 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.85.0",
+    date: "2026-11-23",
+    heure: "19:10",
+    pousseur: "Pierre",
+    title: "Accessibilité : la pause, la fin du temps, le « Le savais-tu ? »",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**À l’Entraînement, la pause arrête le chrono.** Start, Échap ou la roue crantée l’ouvrent, et le temps se fige jusqu’à « Reprendre » — l’énoncé qui s’écrit aussi. Le menu le dit&nbsp;: «&nbsp;Le chrono est arrêté&nbsp;: il repart quand tu reprends.&nbsp;» Ailleurs rien ne change&nbsp;: à plusieurs, les autres jouent pendant qu’on s’arrête, et le chrono continue de tourner.",
+      },
+      {
+        kind: "changement",
+        text: "**La fin du temps se hachure.** Au dernier quart, la barre de temps passait au rouge et clignotait&nbsp;; mais le rouge ne se distingue pas du bleu pour tout le monde, et le clignotement s’arrête quand on réduit les animations. Elle porte maintenant aussi des rayures fixes, à l’Entraînement, dans le Multijoueur et dans la trappe de la Battle Royale.",
+      },
+      {
+        kind: "changement",
+        text: "**Le « Le savais-tu ? » de la Battle Royale ne disparaît plus parce qu’il déborde.** Il se resserre toujours pour tenir en deux lignes, mais s’il n’y arrive pas, il passe à trois ou quatre lignes à sa taille au lieu de se taire — ce qui arrivait presque toujours à 200 % de zoom ou sur un écran étroit.",
+      },
+      {
+        kind: "changement",
+        text: "**« Rythme du reveal » quitte les Options&nbsp;: il ne réglait plus rien.** Il rythmait le projecteur du duel, retiré le 4 octobre&nbsp;; ni le récapitulatif du Multijoueur ni la trappe ne le lisent. Il reste au Banc d’essai et dans l’onglet Animations du mode debug.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **la base de jeu reçoit sa migration 0021**, une colonne `pause_depuis` sur `solo_session`, qui retient l’instant de la pause.",
+      },
+    ],
+  },
+  {
     version: "0.84.3",
     date: "2026-11-23",
     heure: "15:30",

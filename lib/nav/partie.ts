@@ -91,3 +91,45 @@ function abonnerAuSalon(onChange: () => void): () => void {
 export function useSalon(): PlaceAuSalon | null {
   return useSyncExternalStore(abonnerAuSalon, () => salon, () => null);
 }
+
+/**
+ * La pause, vue de l'écran de jeu.
+ *
+ * Deux faits qui voyagent en sens contraires entre le menu de pause (la
+ * racine) et l'écran de jeu, qui n'ont pas d'autre ancêtre commun :
+ *
+ * - `setPauseOuverte` : le menu le déclare quand il s'ouvre ou se referme,
+ *   et l'écran qui sait arrêter son chrono s'en sert ;
+ * - `setChronoArretable` : l'écran le déclare quand sa question court et
+ *   qu'il l'arrêtera — l'Entraînement seul —, et le menu le dit.
+ */
+const EVENT_PAUSE = "duel:pause-etat";
+let pauseOuverte = false;
+let chronoArretable = false;
+
+export function setPauseOuverte(valeur: boolean): void {
+  if (valeur === pauseOuverte) return;
+  pauseOuverte = valeur;
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(EVENT_PAUSE));
+}
+
+export function setChronoArretable(valeur: boolean): void {
+  if (valeur === chronoArretable) return;
+  chronoArretable = valeur;
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(EVENT_PAUSE));
+}
+
+function abonnerALaPause(onChange: () => void): () => void {
+  window.addEventListener(EVENT_PAUSE, onChange);
+  return () => window.removeEventListener(EVENT_PAUSE, onChange);
+}
+
+/** Le menu de pause est-il ouvert ? Faux au rendu serveur. */
+export function usePauseOuverte(): boolean {
+  return useSyncExternalStore(abonnerALaPause, () => pauseOuverte, () => false);
+}
+
+/** L'écran en cours arrête-t-il son chrono quand on ouvre la pause ? */
+export function useChronoArretable(): boolean {
+  return useSyncExternalStore(abonnerALaPause, () => chronoArretable, () => false);
+}

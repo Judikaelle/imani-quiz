@@ -14,7 +14,9 @@ import {
   creerSeanceSurQuestions,
   engagerSolo,
   lireSeance,
+  pauseSolo,
   repondreSolo,
+  reprendreSolo,
   suivanteSolo,
 } from "@/lib/solo/queries";
 
@@ -95,5 +97,17 @@ export async function abandonnerSoloAction(id: string) {
 }
 
 export async function relireSeanceAction(id: string) {
+  return lireSeance(id, await joueur());
+}
+
+/** Le menu de pause s'ouvre sur une question qui court : son chrono s'arrête. */
+export async function pauseSoloAction(id: string) {
+  await pauseSolo(id, await joueur());
+  return lireSeance(id, await joueur());
+}
+
+/** Le menu se referme — ou l'écran revient sur une séance restée en pause. */
+export async function reprendreSoloAction(id: string) {
+  await reprendreSolo(id, await joueur());
   return lireSeance(id, await joueur());
 }

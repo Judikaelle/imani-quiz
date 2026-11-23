@@ -148,6 +148,13 @@
       "when": 1793909045564,
       "tag": "0020_emotes-de-partie",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "6",
+      "when": 1795445586743,
+      "tag": "0021_chubby_leper_queen",
+      "breakpoints": true
     }
   ]
 }
