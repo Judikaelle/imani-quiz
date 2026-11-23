@@ -64,6 +64,8 @@ export interface EtatSolo {
    * « hors délai » dès son arrivée. Négative pendant la lecture.
    */
   questionElapsedMs: number | null;
+  /** Le menu de pause a arrêté le chrono : `questionElapsedMs` ne bouge plus. */
+  enPause: boolean;
   /** Posée dès que la certitude est engagée, ou la grâce écoulée — jamais avant. */
   corrige: CorrigeSolo | null;
   /** Points acquis jusqu'ici, corrigé compris. */
@@ -168,6 +170,65 @@ async function seancePour(id: string, username: string) {
     .get();
 }
 
+type Seance = NonNullable<Awaited<ReturnType<typeof seancePour>>>;
+
+/**
+ * Depuis combien de temps la question court, vu du serveur — arrêté à
+ * l'instant de la pause tant qu'elle dure. Null avant tout départ.
+ */
+function ecouleDe(seance: Pick<Seance, "questionStartedAt" | "pauseDepuis">): number | null {
+  if (!seance.questionStartedAt) return null;
+  return (seance.pauseDepuis?.getTime() ?? Date.now()) - seance.questionStartedAt.getTime();
+}
+
+/**
+ * Arrête le chrono, depuis le menu de pause.
+ *
+ * Seulement sur une question qui court encore : engagée ou passée la grâce,
+ * elle est déjà corrigée et plus rien ne dépend du temps. Pendant la lecture
+ * aussi — l'énoncé s'arrête avec le reste.
+ */
+export async function pauseSolo(id: string, username: string): Promise<void> {
+  const seance = await seancePour(id, username);
+  if (!seance || seance.finishedAt || seance.pauseDepuis) return;
+  const ecoule = ecouleDe(seance);
+  if (ecoule === null) return;
+  const questionId = seance.questionIds[seance.currentIndex];
+  const question = (await getQuestionsByIds([questionId])).get(questionId) ?? null;
+  if (!propositionRecevable(ecoule, questionTimerSeconds(question, seance) * 1000)) return;
+  const db = getDuelDb();
+  const engagee = await db
+    .select({ confidence: soloAnswer.confidence })
+    .from(soloAnswer)
+    .where(and(eq(soloAnswer.soloSessionId, id), eq(soloAnswer.questionId, questionId)))
+    .get();
+  if (engagee?.confidence != null) return;
+  await db
+    .update(soloSession)
+    .set({ pauseDepuis: new Date() })
+    .where(and(eq(soloSession.id, id), isNull(soloSession.pauseDepuis), eq(soloSession.currentIndex, seance.currentIndex)))
+    .run();
+}
+
+/**
+ * Relance le chrono : le départ recule de la durée de la pause, et le temps
+ * écoulé reprend où il s'était figé. Le départ est rangé à la seconde ; on
+ * arrondit vers la suite, en faveur de qui joue.
+ */
+export async function reprendreSolo(id: string, username: string): Promise<void> {
+  const seance = await seancePour(id, username);
+  if (!seance || !seance.pauseDepuis) return;
+  const ecoule = ecouleDe(seance);
+  await getDuelDb()
+    .update(soloSession)
+    .set({
+      pauseDepuis: null,
+      ...(ecoule === null ? {} : { questionStartedAt: nextWholeSecond(Date.now() - ecoule) }),
+    })
+    .where(and(eq(soloSession.id, id), eq(soloSession.currentIndex, seance.currentIndex)))
+    .run();
+}
+
 /**
  * Enregistre une proposition. Corrigée ici, comme en duel : le navigateur ne
  * sait pas ce qui est juste, et n'a aucune raison de le savoir avant d'avoir
@@ -185,13 +246,15 @@ export async function repondreSolo(
   if (!seance || seance.finishedAt) return;
   if (seance.questionIds[seance.currentIndex] !== questionId) return;
 
+  // Le menu de pause couvre l'écran : rien ne s'y joue.
+  if (seance.pauseDepuis) return;
   const question = (await getQuestionsByIds([questionId])).get(questionId);
   if (!question || !seance.questionStartedAt) return;
   // Personne en face ici, mais la ligne part en base et dans chaque
   // sauvegarde : voir choixRecevable.
   if (!choixRecevable(question, choice)) return;
   const limitMs = questionTimerSeconds(question, seance) * 1000;
-  const serveurMs = Date.now() - seance.questionStartedAt.getTime();
+  const serveurMs = ecouleDe(seance)!;
   // Passé le chrono, la saignée court et la question reste jouable, comme en
   // duel : la refuser ici figeait l'écran de qui n'avait rien choisi à temps.
   if (!propositionRecevable(serveurMs, limitMs)) return;
@@ -247,7 +310,8 @@ export async function engagerSolo(
   const seance = await seancePour(id, username);
   if (!seance || seance.finishedAt) return;
   if (seance.questionIds[seance.currentIndex] !== questionId) return;
-  const serveurMs = seance.questionStartedAt ? Date.now() - seance.questionStartedAt.getTime() : null;
+  if (seance.pauseDepuis) return;
+  const serveurMs = ecouleDe(seance);
   // Une fois la grâce passée, la question s'est corrigée d'elle-même (voir
   // lireSeance) : une annonce arrivée après serait posée en connaissant le
   // verdict.
@@ -285,6 +349,7 @@ export async function suivanteSolo(id: string, username: string): Promise<void> 
     .update(soloSession)
     .set({
       currentIndex: suivant,
+      pauseDepuis: null,
       questionStartedAt: nextWholeSecond(Date.now() + (await lectureDeLaQuestion(seance.questionIds[suivant]))),
     })
     .where(and(eq(soloSession.id, id), eq(soloSession.currentIndex, seance.currentIndex)))
@@ -340,10 +405,8 @@ export async function lireSeance(id: string, username: string): Promise<EtatSolo
   const engagee = mienne?.confidence != null;
   // Sans arbitre, c'est la lecture qui constate la fermeture : la grâce
   // écoulée, la question est réglée, certitude posée ou non.
-  const horsDelai =
-    !engagee &&
-    seance.questionStartedAt !== null &&
-    !propositionRecevable(Date.now() - seance.questionStartedAt.getTime(), limitMsDe(questionId));
+  const ecoule = ecouleDe(seance);
+  const horsDelai = !engagee && ecoule !== null && !propositionRecevable(ecoule, limitMsDe(questionId));
   const reglee = engagee || horsDelai;
 
   const bilan = scoreSeance(
@@ -364,7 +427,8 @@ export async function lireSeance(id: string, username: string): Promise<EtatSolo
     theme: seance.theme,
     timerSeconds: questionTimerSeconds(question, seance),
     question: question ? withoutSolution(question) : null,
-    questionElapsedMs: seance.questionStartedAt ? Date.now() - seance.questionStartedAt.getTime() : null,
+    questionElapsedMs: ecoule,
+    enPause: seance.pauseDepuis !== null,
     corrige:
       reglee && question
         ? // Hors délai, une proposition choisie mais jamais engagée ne compte

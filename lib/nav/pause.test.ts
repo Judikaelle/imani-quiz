@@ -39,3 +39,15 @@ test("en question, il le dit toujours ; hors partie, il dit comment refermer", (
   assert.match(legendeDePause(true, null), /chrono continue de tourner/);
   assert.match(legendeDePause(false, null), /Start ou Échap/);
 });
+
+/**
+ * À l'Entraînement, la pause arrête le chrono : le menu ne peut plus dire
+ * qu'il tourne (audit d'accessibilité du 20 novembre 2026).
+ */
+test("quand l'écran arrête son chrono, le menu le dit", () => {
+  const legende = legendeDePause(true, null, true);
+  assert.doesNotMatch(legende, /continue de tourner/, legende);
+  assert.match(legende, /chrono est arrêté/);
+  // Au salon, rien ne tourne de toute façon : la phrase du salon l'emporte.
+  assert.match(legendeDePause(true, "hote", true), /rien ne tourne/);
+});

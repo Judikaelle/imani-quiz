@@ -1,6 +1,6 @@
 "use client";
 
-import { teinteDuChrono } from "@/lib/apparence";
+import { finDuChrono, teinteDuChrono } from "@/lib/apparence";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { type DuelSound } from "@/components/quiz/duel-sounds";
 import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
@@ -450,13 +450,14 @@ export function TourDeQuestion({
               style={{ background: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
             >
               <div
-                className={`h-full rounded-full transition-all duration-200 ease-linear ${running < 0.25 && !engage ? "duel-pulse" : ""}`}
+                className={`h-full rounded-full transition-all duration-200 ease-linear ${finDuChrono(running) && !engage ? "duel-pulse" : ""}`}
+                data-chrono-fin={finDuChrono(running) && !engage ? "" : undefined}
                 style={{
                   // Une fois la certitude posée, la barre se fige pleine et verte :
                   // le chrono ne court plus pour ce joueur, et une barre qui
                   // continue de descendre lui ferait croire le contraire.
                   width: `${(engage ? 1 : running) * 100}%`,
-                  background: engage ? "var(--candy-win)" : teinteDuChrono(running),
+                  backgroundColor: engage ? "var(--candy-win)" : teinteDuChrono(running),
                   opacity: engage ? 0.45 : 1,
                 }}
               />

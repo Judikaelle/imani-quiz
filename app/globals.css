@@ -726,6 +726,18 @@ button:not(:disabled),
   }
 }
 
+/* LA FIN DU TEMPS SE HACHURE, et ne se dit plus seulement en rouge : un motif
+   fixe, lisible en niveaux de gris et sans mouvement — le clignotement de
+   `.duel-pulse`, lui, s'arrête sous mouvement réduit. Posé au dernier quart
+   par finDuChrono (lib/apparence.ts) ; gardé par lib/apparence.test.ts. */
+[data-chrono-fin] {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 0.4rem,
+    rgb(0 0 0 / 0.38) 0.4rem 0.7rem
+  );
+}
+
 @keyframes duel-pulse {
   0%,
   100% {

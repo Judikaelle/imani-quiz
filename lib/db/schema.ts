@@ -468,6 +468,12 @@ export const soloSession = sqliteTable(
     currentIndex: integer("current_index").notNull().default(0),
     /** Le départ de la question en cours, daté par le serveur — voir DUEL_LECTURE_MS. */
     questionStartedAt: integer("question_started_at", { mode: "timestamp" }),
+    /**
+     * Depuis quand le menu de pause arrête le chrono, ou null s'il court.
+     * Le temps écoulé se fige à cet instant ; la reprise repousse
+     * `questionStartedAt` d'autant et l'efface (voir pauseSolo).
+     */
+    pauseDepuis: integer("pause_depuis", { mode: "timestamp_ms" }),
     finishedAt: integer("finished_at", { mode: "timestamp" }),
     /**
      * Ouverte par « Jouer cette question », dans le mode debug : on la joue

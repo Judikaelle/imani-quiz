@@ -88,9 +88,11 @@ export function motDeLaFin(question: { mnemonic: string | null; explanation: str
 /**
  * Le mot de la fin tel que la scène le montre, et tel qu'on l'entend.
  *
- * LA BULLE SE TAIT QUAND L'INFORMATION NE TIENT PAS EN DEUX LIGNES (Pierre,
- * 27 octobre 2026) — voir `tenirEnDeuxLignes`, trappe-de-royale.tsx — plutôt
- * que de déborder ou de finir en « … ». L'astuce parle alors seule, ou rien.
+ * LA BULLE SE TAIT QUAND L'INFORMATION NE TIENT PAS EN QUATRE LIGNES — deux
+ * visées (Pierre, 27 octobre 2026), quatre admises depuis l'audit
+ * d'accessibilité du 20 novembre 2026 : voir `tailleDeLInfo`,
+ * lib/multi/bulle-d-info.ts — plutôt que de déborder ou de finir en « … ».
+ * L'astuce parle alors seule, ou rien.
  *
  * LE LECTEUR D'ÉCRAN, LUI, LIT TOUJOURS LE MOT ENTIER. Sa copie lisait la
  * bulle, et l'information disparaissait donc aussi pour lui — d'autant plus

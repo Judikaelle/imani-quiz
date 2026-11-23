@@ -1,13 +1,15 @@
 "use client";
 
 import { marqueDuVerdict } from "@/lib/a11y/marque-du-verdict";
-import { teinteDuChrono } from "@/lib/apparence";
+import { finDuChrono, teinteDuChrono } from "@/lib/apparence";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   engagerSoloAction,
+  pauseSoloAction,
   relireSeanceAction,
+  reprendreSoloAction,
   repondreSoloAction,
   suivanteSoloAction,
 } from "@/app/solo/actions";
@@ -27,7 +29,7 @@ import { chiffreDuDecompte, depuisDebutDeLecture, lectureDe, phaseDeQuestion } f
 import { etatDeSaignee, perteSurLeScore, saigneeVue } from "@/lib/duel/saignee-ecran";
 import { couchesDeSaignee, SAIGNEE_PAR_DEFAUT } from "@/lib/animations";
 import { BadgeDeSaignee, SangDeLaBarre, ScoreQuiSaigne, VignetteDeSaignee } from "@/components/quiz/saignee";
-import { setPartieEnCours } from "@/lib/nav/partie";
+import { setChronoArretable, setPartieEnCours, usePauseOuverte } from "@/lib/nav/partie";
 import { NAV_BACK } from "@/lib/nav/transition";
 import { readSaignee } from "@/lib/settings";
 import { useReglage } from "@/lib/use-reglage";
@@ -127,7 +129,9 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
   // minute rendait chaque question « hors délai » dès son arrivée. Elle
   // ralentit une fois la question corrigée : plus rien n'en dépend.
   const servi = etat.questionElapsedMs;
-  const ecoule = useHorlogePartagee(servi, etat.currentIndex, etat.corrige ? 1_000 : 100);
+  // En pause, l'horloge s'arrête : le serveur sert un temps figé, et la
+  // reprise le relance d'où il était (pauseSolo).
+  const ecoule = useHorlogePartagee(servi, etat.currentIndex, etat.enPause ? null : etat.corrige ? 1_000 : 100);
   // Le décompte n'a lieu que sur la première question, comme en duel.
   // Le temps de lecture suit la longueur de l'énoncé, comme en duel : c'est la
   // même fonction, et c'est elle qui date le départ côté serveur.
@@ -189,6 +193,28 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
     }, 1000);
     return () => clearInterval(id);
   }, [horsGrace, corrige, agir, etat.id]);
+
+  /*
+   * LA PAUSE ARRÊTE LE CHRONO — ici seulement : personne n'est en face, et
+   * le mode se dit « à ton rythme ». Le menu de pause vit à la racine ; il
+   * déclare son ouverture, et cet écran déclare en retour qu'il arrêtera son
+   * chrono, pour que le menu le dise. Le serveur fige le temps, et repousse le
+   * départ de la question à la reprise (pauseSolo, reprendreSolo).
+   *
+   * Une séance restée en pause — un rechargement, menu ouvert — reprend à
+   * l'arrivée : le menu n'est plus là pour la tenir.
+   */
+  const pauseOuverte = usePauseOuverte();
+  const arretable = !etat.finie && !corrige && !horsGrace && servi !== null;
+  useEffect(() => {
+    setChronoArretable(arretable);
+    return () => setChronoArretable(false);
+  }, [arretable]);
+  const veutLaPause = arretable && pauseOuverte;
+  useEffect(() => {
+    if (veutLaPause === etat.enPause) return;
+    void agir(() => (veutLaPause ? pauseSoloAction(etat.id) : reprendreSoloAction(etat.id)));
+  }, [veutLaPause, etat.enPause, agir, etat.id]);
 
   /*
    * Au clavier, le focus suit les étapes de la question comme le curseur de
@@ -288,10 +314,11 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
           style={{ background: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
         >
           <div
-            className={`h-full rounded-full transition-all duration-200 ease-linear ${part < 0.25 && !corrige ? "duel-pulse" : ""}`}
+            className={`h-full rounded-full transition-all duration-200 ease-linear ${finDuChrono(part) && !corrige ? "duel-pulse" : ""}`}
+            data-chrono-fin={finDuChrono(part) && !corrige ? "" : undefined}
             style={{
               width: `${(corrige ? 1 : part) * 100}%`,
-              background: corrige ? "var(--candy-win)" : teinteDuChrono(part),
+              backgroundColor: corrige ? "var(--candy-win)" : teinteDuChrono(part),
               opacity: corrige ? 0.45 : 1,
             }}
           />

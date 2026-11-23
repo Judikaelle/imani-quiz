@@ -153,7 +153,18 @@ export const CHRONO_SUR_FOND_CLAIR = { court: "#0e7490", fin: TEXTE_SUR_FOND_CLA
  * Les deux variables valent le bleu et le rouge des joueurs sur un fond
  * sombre (app/globals.css), et CHRONO_SUR_FOND_CLAIR sur un fond clair.
  */
-export const teinteDuChrono = (reste: number): string => (reste < 0.25 ? "var(--chrono-fin)" : "var(--chrono)");
+export const teinteDuChrono = (reste: number): string => (finDuChrono(reste) ? "var(--chrono-fin)" : "var(--chrono)");
+
+/**
+ * Le dernier quart du temps : la barre y passe au rouge, et se hachure.
+ *
+ * Le rouge seul ne suffisait pas — il ne se distingue pas du bleu pour tout
+ * le monde, et le clignotement qui l'accompagne s'arrête sous mouvement
+ * réduit. Le motif, fixe, est posé par la feuille sur `[data-chrono-fin]`
+ * (app/globals.css) : la teinte se peint donc en `backgroundColor`, que le
+ * motif recouvre sans l'effacer.
+ */
+export const finDuChrono = (reste: number): boolean => reste < 0.25;
 
 /**
  * La couleur d'un texte tirée d'une teinte qui peint aussi un aplat.

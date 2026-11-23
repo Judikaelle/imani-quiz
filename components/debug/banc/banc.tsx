@@ -461,7 +461,7 @@ export function Banc() {
           </span>
         </div>
 
-        <ChoixDuRythme compact />
+        <ChoixDuRythme />
       </section>
 
       {/* Seul lui défile : c'est le seul endroit dont le contenu peut
