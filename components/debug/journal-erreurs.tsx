@@ -53,12 +53,12 @@ export function JournalErreurs({ erreurs, total }: { erreurs: ErreurJournalisee[
                     {e.ou}
                   </span>
                   <span className="min-w-0 flex-1 truncate">{e.message}</span>
-                  <span className="font-mono text-[0.7rem] text-muted-foreground">
+                  <span className="font-mono text-[calc(0.7rem*var(--echelle-texte,1))] text-muted-foreground">
                     {e.username} · <DateLocale ms={e.createdAt.getTime()} options={{ dateStyle: "short", timeStyle: "medium" }} />
                   </span>
                 </span>
               </summary>
-              <div className="mt-2 flex flex-col gap-1 border-t-2 border-border pt-2 font-mono text-[0.7rem] text-muted-foreground">
+              <div className="mt-2 flex flex-col gap-1 border-t-2 border-border pt-2 font-mono text-[calc(0.7rem*var(--echelle-texte,1))] text-muted-foreground">
                 {e.digest && <p>réf. {e.digest}</p>}
                 {e.agent && <p className="truncate">{e.agent}</p>}
                 {e.pile && <pre className="overflow-x-auto whitespace-pre-wrap break-words">{e.pile}</pre>}

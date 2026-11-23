@@ -213,7 +213,7 @@ function FicheDAutocollant({ c, noms, onFermer }: { c: CaseDeLAlbum; noms: Recor
           <CroixDeFermeture onFermer={onFermer} />
         </div>
 
-        <p className="text-[0.65rem] font-black uppercase tracking-[0.16em] text-muted-foreground">
+        <p className="text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.16em] text-muted-foreground">
           Ses quatre raretés · {RARETES_DE_L_ALBUM.filter((r) => c.parRarete[r] > 0).length} sur 4
         </p>
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">

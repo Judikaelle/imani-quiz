@@ -83,7 +83,7 @@ export function GamepadDiagnostic() {
   return (
     <div className="mt-5 border-t border-border pt-4">
       <p className="mb-1 text-xs font-black uppercase tracking-widest text-muted-foreground">Diagnostic</p>
-      <p className="mb-3 font-mono text-[0.7rem] text-muted-foreground">
+      <p className="mb-3 font-mono text-[calc(0.7rem*var(--echelle-texte,1))] text-muted-foreground">
         API manette : <span className="font-bold">{api}</span> · fenêtre au premier plan :{" "}
         <span className="font-bold">{focus ? "oui" : "non"}</span> · connexions annoncées :{" "}
         <span className="font-bold">{connexions}</span>
@@ -103,7 +103,7 @@ export function GamepadDiagnostic() {
       >
         Chercher la manette
       </button>
-      {cherche && <p className="mb-3 font-mono text-[0.7rem] text-muted-foreground">{cherche}</p>}
+      {cherche && <p className="mb-3 font-mono text-[calc(0.7rem*var(--echelle-texte,1))] text-muted-foreground">{cherche}</p>}
 
       {vues === null || vues.length === 0 ? (
         <p className="text-xs leading-relaxed text-muted-foreground">
@@ -117,7 +117,7 @@ export function GamepadDiagnostic() {
           </span>
         </p>
       ) : (
-        <ul className="flex flex-col gap-3 font-mono text-[0.7rem] leading-relaxed">
+        <ul className="flex flex-col gap-3 font-mono text-[calc(0.7rem*var(--echelle-texte,1))] leading-relaxed">
           {vues.map((v) => (
             <li key={v.index} className="candy-panel px-4 py-3">
               <p className="font-bold">

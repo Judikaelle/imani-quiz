@@ -25,7 +25,7 @@ import { useDansLaVue } from "@/components/quiz/use-dans-la-vue";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { BoutonSignaler } from "@/components/signalement/bouton-signaler";
 import { propositionRecevable } from "@/lib/duel/chrono";
-import { chiffreDuDecompte, depuisDebutDeLecture, lectureDe, phaseDeQuestion } from "@/lib/duel/lecture";
+import { chiffreDuDecompte, depuisDebutDeLecture, frappeDe, lectureDe, phaseDeQuestion } from "@/lib/duel/lecture";
 import { etatDeSaignee, perteSurLeScore, saigneeVue } from "@/lib/duel/saignee-ecran";
 import { couchesDeSaignee, SAIGNEE_PAR_DEFAUT } from "@/lib/animations";
 import { BadgeDeSaignee, SangDeLaBarre, ScoreQuiSaigne, VignetteDeSaignee } from "@/components/quiz/saignee";
@@ -135,7 +135,9 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
   // Le décompte n'a lieu que sur la première question, comme en duel.
   // Le temps de lecture suit la longueur de l'énoncé, comme en duel : c'est la
   // même fonction, et c'est elle qui date le départ côté serveur.
-  const lectureMs = lectureDe(etat.question?.question ?? "");
+  // À la vitesse de lecture de la séance (lib/solo/rythme.ts) : c'est elle
+  // qui a daté le départ côté serveur.
+  const lectureMs = lectureDe(etat.question?.question ?? "", etat.lecture);
   const phase = phaseDeQuestion(ecoule, etat.currentIndex === 0, lectureMs);
   const decompte = chiffreDuDecompte(ecoule, etat.currentIndex === 0, lectureMs);
   const limitMs = etat.timerSeconds * 1000;
@@ -340,6 +342,10 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
             <MachineAEcrire
               texte={etat.question.question}
               depuisMs={phase === "reponse" ? Number.MAX_SAFE_INTEGER : depuisDebutDeLecture(ecoule, lectureMs)}
+              fenetreMs={frappeDe(etat.question.question, etat.lecture)}
+              // En pause, l'énoncé s'arrête avec le chrono : la frappe
+              // n'extrapole plus, elle s'en tient au temps servi.
+              imposee={etat.enPause}
               className={`break-words font-extrabold leading-snug ${tailleDEnonce(etat.question.question)}`}
             />
           </div>
@@ -446,7 +452,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
                     className="ui-arrivee candy-btn flex flex-col items-center gap-1.5 bg-card px-1.5 py-4"
                   >
                     <span className="text-3xl leading-none">{opt.emoji}</span>
-                    <span className="text-center text-[0.7rem] font-extrabold leading-tight sm:text-xs">
+                    <span className="text-center text-[calc(0.7rem*var(--echelle-texte,1))] font-extrabold leading-tight sm:text-xs">
                       {opt.label}
                     </span>
                   </button>
@@ -535,7 +541,7 @@ function Corrige({
           className="mb-3 rounded-xl border-[3px] px-4 py-3"
           style={{ borderColor: "var(--candy-gold)", background: "color-mix(in srgb, var(--candy-gold) 12%, transparent)" }}
         >
-          <p className="mb-1 text-[0.65rem] font-black uppercase tracking-[0.2em]" style={{ color: "var(--candy-gold)" }}>
+          <p className="mb-1 text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.2em]" style={{ color: "var(--candy-gold)" }}>
             Pour t&apos;en souvenir
           </p>
           <p className="text-sm leading-relaxed">

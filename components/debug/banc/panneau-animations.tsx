@@ -35,7 +35,7 @@ export function PanneauAnimations({
     <div className="flex flex-col gap-7">
       {NOMS_DANIMATION.map((nom) => (
         <Groupe key={nom} titre={MOT_DE_LANIMATION[nom].nom}>
-          <p className="-mt-1 text-[0.7rem] leading-snug text-muted-foreground">{MOT_DE_LANIMATION[nom].quoi}</p>
+          <p className="-mt-1 text-[calc(0.7rem*var(--echelle-texte,1))] leading-snug text-muted-foreground">{MOT_DE_LANIMATION[nom].quoi}</p>
           <CurseurValeur
             libelle="durée"
             cle={nom}
@@ -59,7 +59,7 @@ export function PanneauAnimations({
                 type="button"
                 onClick={() => poser(nom, { courbe: c })}
                 aria-pressed={reglage.animations[nom].courbe === c}
-                className="rounded border-2 px-1.5 py-0.5 font-mono text-[0.6rem]"
+                className="rounded border-2 px-1.5 py-0.5 font-mono text-[calc(0.6rem*var(--echelle-texte,1))]"
                 style={
                   reglage.animations[nom].courbe === c
                     ? { borderColor: "var(--candy-gold)", color: "var(--foreground)" }

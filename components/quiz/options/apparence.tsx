@@ -110,7 +110,7 @@ export function SectionApparence() {
 }
 
 function Titre({ children }: { children: React.ReactNode }) {
-  return <p className="text-[0.7rem] font-black uppercase tracking-[0.2em] text-muted-foreground">{children}</p>;
+  return <p className="text-[calc(0.7rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.2em] text-muted-foreground">{children}</p>;
 }
 
 function GroupeDeFonds({

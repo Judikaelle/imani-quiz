@@ -186,7 +186,44 @@ export const ATTRIBUTS = {
   ton: "data-ton",
   touche: "data-touche",
   decor: "data-decor",
+  /** La taille du texte, en pour cent — absente à 100 %. */
+  texte: "data-taille-texte",
+  /** « reduit » quand les animations sont réduites dans les Options — voir lib/a11y/mouvement.ts. */
+  mouvement: "data-mouvement",
 } as const;
+
+/**
+ * Les tailles du texte proposées, en pour cent de celle d'origine.
+ *
+ * LE TEXTE GRANDIT, PAS LA MISE EN PAGE. Agrandir la racine aurait tout fait
+ * grandir — marges, figures, colonnes — sauf les points de rupture, que le
+ * navigateur compte dans sa taille à lui : la royale gardait ses colonnes de
+ * figures, devenues énormes, et les propositions s'écrivaient lettre par
+ * lettre au milieu. C'est une échelle, `--echelle-texte`, que suivent les
+ * tailles de texte (`feuilleDApparence`) ; le texte se replie dans des boîtes
+ * qui gardent leur place. Pour tout agrandir, le zoom du navigateur reste là
+ * — et à 200 %, le jeu tient (audit d'accessibilité du 20 novembre 2026).
+ */
+export const TAILLES_DE_TEXTE = [100, 115, 130, 150] as const;
+export type TailleDeTexte = (typeof TAILLES_DE_TEXTE)[number];
+export const estTailleDeTexte = (v: unknown): v is TailleDeTexte => TAILLES_DE_TEXTE.some((t) => t === v);
+
+/** Les tailles de texte de Tailwind, en rem — celles de node_modules/tailwindcss/theme.css. */
+const TAILLES_TAILWIND = [
+  ["xs", 0.75],
+  ["sm", 0.875],
+  ["base", 1],
+  ["lg", 1.125],
+  ["xl", 1.25],
+  ["2xl", 1.5],
+  ["3xl", 1.875],
+  ["4xl", 2.25],
+  ["5xl", 3],
+  ["6xl", 3.75],
+  ["7xl", 4.5],
+  ["8xl", 6],
+  ["9xl", 8],
+] as const;
 
 /**
  * La feuille de style de l'apparence, dérivée des tableaux ci-dessus.
@@ -237,11 +274,23 @@ export function feuilleDApparence(): string {
   regles.push(`html:not([${aDecor}]) [data-decor-jeu="${DECOR_PAR_DEFAUT}"]{display:contents}`);
   for (const d of DECORS) regles.push(`html[${aDecor}="${d.id}"] [data-decor-jeu="${d.id}"]{display:contents}`);
 
+  // LA TAILLE DU TEXTE : une échelle, que suivent les tailles de texte de
+  // Tailwind (et les petites tailles écrites en dur, voir ECHELLE_TEXTE) —
+  // pas la racine. Voir TAILLES_DE_TEXTE.
+  regles.push(`html{${TAILLES_TAILWIND.map(([nom, rem]) => `--text-${nom}:calc(${rem}rem * var(--echelle-texte, 1))`).join(";")}}`);
+  for (const t of TAILLES_DE_TEXTE.slice(1)) regles.push(`html[${ATTRIBUTS.texte}="${t}"]{--echelle-texte:${t / 100}}`);
+
   return regles.join("\n");
 }
 
 /** Les clés de stockage, que lib/settings.ts réexporte. */
-export const CLES_D_APPARENCE = { fond: "duel-fond", touche: "duel-touche", decor: "duel-decor" } as const;
+export const CLES_D_APPARENCE = {
+  fond: "duel-fond",
+  touche: "duel-touche",
+  decor: "duel-decor",
+  texte: "duel-taille-texte",
+  mouvement: "duel-mouvement",
+} as const;
 
 /**
  * Le script d'avant hydratation : pose les trois choix sur <html> avant la
@@ -267,6 +316,9 @@ export function scriptDApparence(): string {
     `if(${JSON.stringify(touches)}.indexOf(c)>=0)h.setAttribute(${JSON.stringify(ATTRIBUTS.touche)},c);`,
     `var d=s.getItem(${JSON.stringify(CLES_D_APPARENCE.decor)});`,
     `if(${JSON.stringify(decors)}.indexOf(d)>=0)h.setAttribute(${JSON.stringify(ATTRIBUTS.decor)},d);`,
+    `var x=s.getItem(${JSON.stringify(CLES_D_APPARENCE.texte)});`,
+    `if(${JSON.stringify(TAILLES_DE_TEXTE.slice(1).map(String))}.indexOf(x)>=0)h.setAttribute(${JSON.stringify(ATTRIBUTS.texte)},x);`,
+    `if(s.getItem(${JSON.stringify(CLES_D_APPARENCE.mouvement)})==="reduit")h.setAttribute(${JSON.stringify(ATTRIBUTS.mouvement)},"reduit");`,
     "}catch{}",
   ].join("");
 }

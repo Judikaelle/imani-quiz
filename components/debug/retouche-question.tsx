@@ -14,7 +14,7 @@ import {
 } from "@/lib/debug/retouche-regles";
 
 const champ = "w-full rounded-xl border-[3px] border-border bg-card px-3 py-2 text-sm outline-none focus:border-foreground/35";
-const etiquette = "text-[0.65rem] font-black uppercase tracking-[0.12em] text-muted-foreground";
+const etiquette = "text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.12em] text-muted-foreground";
 
 /**
  * Le formulaire qui retouche une question, sous sa fiche dans Debug › Corpus.

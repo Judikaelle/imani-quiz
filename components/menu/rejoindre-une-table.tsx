@@ -41,7 +41,7 @@ export function RejoindreUneTable() {
   return (
     <section aria-labelledby="titre-rejoindre" className="candy-card flex w-full max-w-md flex-col gap-4 p-6">
       <div className="flex flex-col gap-1">
-        <p className="text-[0.7rem] font-black uppercase tracking-[0.3em] text-muted-foreground">On t&apos;attend quelque part ?</p>
+        <p className="text-[calc(0.7rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.3em] text-muted-foreground">On t&apos;attend quelque part ?</p>
         <h2 id="titre-rejoindre" className="candy-title text-4xl leading-none" style={{ color: "var(--candy-p2)" }}>
           Rejoindre
         </h2>

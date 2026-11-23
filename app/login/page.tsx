@@ -20,7 +20,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <ViewTransition {...navTransition}>
         <div className="relative z-10 mx-auto grid min-h-screen w-full max-w-6xl items-center gap-16 px-10 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
           <div className="ui-arrivee flex flex-col gap-7">
-            <p className="text-[0.7rem] font-black uppercase tracking-[0.3em] text-muted-foreground">
+            <p className="text-[calc(0.7rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.3em] text-muted-foreground">
               Quiz en duel · à deux
             </p>
             <h1 className="candy-title ui-arrivee text-6xl leading-[0.9] sm:text-7xl" style={{ color: "var(--candy-gold)" }}>

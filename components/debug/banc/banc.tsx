@@ -321,7 +321,7 @@ export function Banc() {
     cible.addEventListener("pointerup", lacher);
   };
 
-  const bouton = "candy-btn bg-card px-3 py-1.5 text-[0.7rem]";
+  const bouton = "candy-btn bg-card px-3 py-1.5 text-[calc(0.7rem*var(--echelle-texte,1))]";
   // Compté ici plutôt que dans le témoin : la liste et le compte doivent
   // toujours dire la même chose.
   const combien = differences(reference, reglage).length;
@@ -334,7 +334,7 @@ export function Banc() {
     <div className="grid min-h-0 flex-1 gap-6 xl:grid-cols-[minmax(0,1fr)_24rem] 2xl:grid-cols-[minmax(0,1fr)_27rem]">
       <section className="flex min-h-0 min-w-0 flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <label className="flex items-center gap-2 text-[0.7rem] font-bold text-muted-foreground">
+          <label className="flex items-center gap-2 text-[calc(0.7rem*var(--echelle-texte,1))] font-bold text-muted-foreground">
             cas joué
             <select
               value={cas}
@@ -365,7 +365,7 @@ export function Banc() {
             <button type="button" className={bouton} onClick={() => { setIndex((i) => Math.max(0, i - 1)); setT(0); setBoucle(null); }} disabled={index === 0}>
               ‹
             </button>
-            <span className="font-mono text-[0.7rem] text-muted-foreground">
+            <span className="font-mono text-[calc(0.7rem*var(--echelle-texte,1))] text-muted-foreground">
               question {Math.min(index, questions.length - 1) + 1}/{questions.length}
             </span>
             <button
@@ -415,7 +415,7 @@ export function Banc() {
           </button>
           <button
             type="button"
-            className="candy-btn px-4 py-1.5 text-[0.7rem]"
+            className="candy-btn px-4 py-1.5 text-[calc(0.7rem*var(--echelle-texte,1))]"
             style={{ background: "var(--candy-magic)", borderColor: "#6f3fd0", color: "#150a2c" }}
             onClick={() => setLecture((v) => !v)}
           >
@@ -435,7 +435,7 @@ export function Banc() {
           */}
           <button
             type="button"
-            className="candy-btn px-3 py-1.5 text-[0.7rem]"
+            className="candy-btn px-3 py-1.5 text-[calc(0.7rem*var(--echelle-texte,1))]"
             aria-pressed={enBoucle}
             style={
               enBoucle
@@ -452,7 +452,7 @@ export function Banc() {
               ✕ marque
             </button>
           )}
-          <span className="ml-auto text-[0.65rem] text-muted-foreground">
+          <span className="ml-auto text-[calc(0.65rem*var(--echelle-texte,1))] text-muted-foreground">
             <kbd className="rounded border border-border bg-card px-1 font-mono">Espace</kbd> lire ou mettre en pause ·{" "}
             <kbd className="rounded border border-border bg-card px-1 font-mono">←</kbd>{" "}
             <kbd className="rounded border border-border bg-card px-1 font-mono">→</kbd> temps précédent ou suivant ·{" "}
@@ -475,7 +475,7 @@ export function Banc() {
                 type="button"
                 onClick={() => setOnglet(id)}
                 aria-pressed={onglet === id}
-                className="rounded-lg border-2 px-2.5 py-1 text-[0.7rem] font-black"
+                className="rounded-lg border-2 px-2.5 py-1 text-[calc(0.7rem*var(--echelle-texte,1))] font-black"
                 style={
                   onglet === id
                     ? { background: "var(--candy-magic)", borderColor: "#6f3fd0", color: "#150a2c" }
@@ -493,7 +493,7 @@ export function Banc() {
             type="button"
             onClick={() => setOnglet("changements")}
             title={sale ? "voir ce qui a changé" : "rien n'a changé depuis le profil chargé"}
-            className="flex shrink-0 items-center gap-1.5 rounded-lg px-1.5 py-1 text-[0.65rem] font-black"
+            className="flex shrink-0 items-center gap-1.5 rounded-lg px-1.5 py-1 text-[calc(0.65rem*var(--echelle-texte,1))] font-black"
             style={{ color: sale ? "var(--candy-magic)" : "var(--muted-foreground)" }}
           >
             <span className="size-2.5 rounded-full" style={{ background: "currentColor" }} />

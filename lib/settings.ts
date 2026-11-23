@@ -17,14 +17,17 @@ import {
   type DecorId,
   estDecor,
   estFond,
+  estTailleDeTexte,
   estTouche,
   FOND_PAR_DEFAUT,
   type FondId,
+  type TailleDeTexte,
   TOUCHE_PAR_DEFAUT,
   type ToucheId,
 } from "@/lib/apparence";
 import { estSaignee, SAIGNEE_PAR_DEFAUT, type SaigneeId } from "@/lib/animations";
 import { ARRIVEE_PAR_DEFAUT, type Arrivee, estArrivee } from "@/lib/arrivee";
+import { type Rythme, rythmeRecevable } from "@/lib/solo/rythme";
 
 export const SETTINGS_KEYS = {
   musicVolume: "duel-music-volume-full",
@@ -44,6 +47,9 @@ export const SETTINGS_KEYS = {
   arrivee: "duel-arrivee",
   /** Comment la saignée se montre — voir lib/animations.ts. */
   saignee: "duel-saignee",
+  /** Le temps de réponse et la lecture des séances d'entraînement — voir lib/solo/rythme.ts. */
+  soloTemps: "duel-solo-temps",
+  soloLecture: "duel-solo-lecture",
   /** Le fond, la touche de couleur et le décor — voir lib/apparence.ts, d'où viennent les clés. */
   ...CLES_D_APPARENCE,
 } as const;
@@ -255,3 +261,35 @@ export const readSaignee = (): SaigneeId => {
   return estSaignee(raw) ? raw : SAIGNEE_PAR_DEFAUT;
 };
 export const writeSaignee = (id: SaigneeId) => write(SETTINGS_KEYS.saignee, id);
+
+/**
+ * Le rythme des séances d'entraînement, choisi à leur création et retenu pour
+ * la suivante — y compris celles qu'on ouvre en rejouant des questions de
+ * l'Historique. Une valeur inconnue rend le rythme d'avant.
+ */
+export const readRythmeSolo = (): Rythme => {
+  const lu = rythmeRecevable({ tempsDeReponse: Number(stored(SETTINGS_KEYS.soloTemps)), lecture: Number(stored(SETTINGS_KEYS.soloLecture)) });
+  // Le même objet tant que rien ne change : `useReglage` compare les lectures
+  // par identité, et un objet neuf à chaque lecture le ferait boucler.
+  if (dernierRythme.tempsDeReponse !== lu.tempsDeReponse || dernierRythme.lecture !== lu.lecture) dernierRythme = lu;
+  return dernierRythme;
+};
+let dernierRythme: Rythme = rythmeRecevable(undefined);
+export const writeRythmeSolo = (r: Rythme) => {
+  write(SETTINGS_KEYS.soloTemps, String(r.tempsDeReponse));
+  write(SETTINGS_KEYS.soloLecture, String(r.lecture));
+};
+
+/**
+ * La taille du texte, en pour cent — voir TAILLES_DE_TEXTE dans
+ * lib/apparence.ts. Une valeur inconnue rend la taille d'origine.
+ */
+export const readTailleDeTexte = (): TailleDeTexte => {
+  const lu = Number(stored(SETTINGS_KEYS.texte));
+  return estTailleDeTexte(lu) ? lu : 100;
+};
+export const writeTailleDeTexte = (t: TailleDeTexte) => write(SETTINGS_KEYS.texte, String(t));
+
+/** « Réduire les animations », dans les Options — voir lib/a11y/mouvement.ts. */
+export const readMouvementReduit = () => stored(SETTINGS_KEYS.mouvement) === "reduit";
+export const writeMouvementReduit = (reduit: boolean) => write(SETTINGS_KEYS.mouvement, reduit ? "reduit" : "normal");

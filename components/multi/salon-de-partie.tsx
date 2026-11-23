@@ -214,7 +214,7 @@ export function SalonDePartie({
       )}
 
       <section aria-label="À table" className="flex flex-col gap-2">
-        <h2 className="text-[0.65rem] font-black uppercase tracking-[0.16em] text-muted-foreground">
+        <h2 className="text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.16em] text-muted-foreground">
           À table · {joueurs.length}/{plafond} joueurs
         </h2>
         {tablee ? (
@@ -492,7 +492,7 @@ function Tablee({
                 type="button"
                 onClick={() => retirerBot(j.username)}
                 aria-label={`Retirer ${playerName(j.username)}`}
-                className="absolute -right-1 -top-1 flex size-6 items-center justify-center rounded-full border-2 border-border bg-card text-[0.6rem] font-black"
+                className="absolute -right-1 -top-1 flex size-6 items-center justify-center rounded-full border-2 border-border bg-card text-[calc(0.6rem*var(--echelle-texte,1))] font-black"
               >
                 ✕
               </button>
@@ -506,7 +506,7 @@ function Tablee({
                 onClick={modifierMaFigure}
                 aria-label="Modifier ma figure"
                 title="Modifier ma figure"
-                className="absolute -right-1 -top-1 flex size-6 items-center justify-center rounded-full border-2 bg-card text-[0.6rem]"
+                className="absolute -right-1 -top-1 flex size-6 items-center justify-center rounded-full border-2 bg-card text-[calc(0.6rem*var(--echelle-texte,1))]"
                 style={{ borderColor: "var(--candy-gold)" }}
               >
                 ✏️

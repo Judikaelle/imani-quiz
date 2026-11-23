@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { avanceeDeFrappe } from "@/lib/duel/lecture";
+import { useMouvementReduit } from "@/lib/a11y/mouvement";
 
 /**
  * L'énoncé qui s'écrit, avec sa tête de lecture.
@@ -51,6 +52,9 @@ export function MachineAEcrire({
   // L'ancre : la dernière valeur reçue, et l'instant local où elle est
   // arrivée. La boucle d'images extrapole à partir de là.
   const ancre = useRef({ valeur: depuisMs, a: 0 });
+  // Sous mouvement réduit — du système ou des Options —, l'énoncé paraît
+  // entier : la frappe est un effet, et sa lecture garde sa durée.
+  const calme = useMouvementReduit();
   const [local, setLocal] = useState(depuisMs);
 
   /*
@@ -71,7 +75,7 @@ export function MachineAEcrire({
   useEffect(() => {
     // Rien à combler quand l'horloge est donnée : le rendu lit `depuisMs`
     // directement, et la boucle n'a pas lieu d'être.
-    if (imposee) return;
+    if (imposee || calme) return;
     ancre.current = { valeur: depuisMs, a: performance.now() };
     let image = 0;
     const boucle = (maintenant: number) => {
@@ -84,11 +88,11 @@ export function MachineAEcrire({
     };
     image = requestAnimationFrame(boucle);
     return () => cancelAnimationFrame(image);
-  }, [depuisMs, texte, fenetreMs, debutMs, imposee]);
+  }, [depuisMs, texte, fenetreMs, debutMs, imposee, calme]);
 
   // Imposée, l'horloge fait foi telle quelle ; libre, c'est l'extrapolation
   // qui comble l'attente entre deux nouvelles du serveur.
-  const { ecrits, fraction } = avanceeDeFrappe(texte, imposee ? depuisMs : local, fenetreMs, debutMs);
+  const { ecrits, fraction } = calme ? { ecrits: texte.length, fraction: 1 } : avanceeDeFrappe(texte, imposee ? depuisMs : local, fenetreMs, debutMs);
   const fini = ecrits >= texte.length;
 
   return (

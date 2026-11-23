@@ -520,7 +520,7 @@ function SceneTuiles({
                           {emojiDe(ligne.reponses[u]!.confidence)}
                         </span>
                       </span>
-                      <span className="max-w-16 truncate text-[0.65rem] font-bold">{playerName(u)}</span>
+                      <span className="max-w-16 truncate text-[calc(0.65rem*var(--echelle-texte,1))] font-bold">{playerName(u)}</span>
                     </span>
                   );
                 })}

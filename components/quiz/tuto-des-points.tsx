@@ -136,7 +136,7 @@ function PageDuTemps() {
           {paliers.map((p) => (
             <span key={p.secondes} className="flex flex-col items-center gap-1.5">
               <Pastille valeur={-p.cout} />
-              <span className="text-[0.65rem] font-bold text-muted-foreground">{p.secondes} s</span>
+              <span className="text-[calc(0.65rem*var(--echelle-texte,1))] font-bold text-muted-foreground">{p.secondes} s</span>
             </span>
           ))}
         </div>
@@ -197,7 +197,7 @@ export function TutoDesPoints() {
         className="candy-btn flex items-center gap-2.5 bg-card px-4 py-2 text-xs"
       >
         <span
-          className="grid size-5 place-items-center rounded-full text-[0.7rem] font-black"
+          className="grid size-5 place-items-center rounded-full text-[calc(0.7rem*var(--echelle-texte,1))] font-black"
           style={{ background: "var(--candy-gold)", color: "var(--candy-ink)" }}
           aria-hidden="true"
         >

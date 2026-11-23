@@ -60,7 +60,7 @@ export function SceneBataille({
               l'opacité, le rallumerait. */}
           <span className={lent ? undefined : "invisible"} data-photo-finish={lent ? "" : undefined}>
             <span
-              className="duel-pulse rounded-full px-3 py-0.5 text-[0.65rem] font-black uppercase tracking-[0.14em]"
+              className="duel-pulse rounded-full px-3 py-0.5 text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.14em]"
               style={{ background: "var(--candy-gold)", color: "var(--candy-ink)" }}
             >
               ◀◀ photo-finish

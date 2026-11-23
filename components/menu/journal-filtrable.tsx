@@ -88,7 +88,7 @@ function Pastille({
     >
       <span className="font-black">{libelle}</span>
       {detail && <span className="font-semibold opacity-70">{detail}</span>}
-      <span className="font-mono text-[0.65rem] tabular-nums opacity-70">{compte}</span>
+      <span className="font-mono text-[calc(0.65rem*var(--echelle-texte,1))] tabular-nums opacity-70">{compte}</span>
     </button>
   );
 }
@@ -216,7 +216,7 @@ export function JournalFiltrable({ journal }: { journal: Release[] }) {
                     {/* Largeur fixe : les étiquettes alignées laissent lire la
                         colonne de texte comme un paragraphe, pas comme un tableau. */}
                     <span
-                      className="mt-0.5 w-20 shrink-0 text-right text-[0.65rem] font-black uppercase tracking-wider"
+                      className="mt-0.5 w-20 shrink-0 text-right text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-wider"
                       style={{ color: KIND_TONE[groupe.kind] }}
                     >
                       {KIND_LABEL[groupe.kind]}

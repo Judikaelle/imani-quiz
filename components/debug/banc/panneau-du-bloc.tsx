@@ -114,7 +114,7 @@ export function PanneauDuBloc({
           </button>
           <h2 className="text-lg font-black">{champs.nom}</h2>
         </div>
-        <p className="text-[0.7rem] leading-snug text-muted-foreground">{champs.quoi}</p>
+        <p className="text-[calc(0.7rem*var(--echelle-texte,1))] leading-snug text-muted-foreground">{champs.quoi}</p>
       </div>
 
       {bloc === "stickers" && onStickerImpose && (
@@ -122,7 +122,7 @@ export function PanneauDuBloc({
         // côté macarons : sa fenêtre dure cinq secondes de scénario, et son
         // animation moins encore — sans ça, régler sa place demandait de
         // reposer la frise dessus après chaque curseur touché.
-        <label className="flex items-center gap-2 text-[0.7rem] text-muted-foreground">
+        <label className="flex items-center gap-2 text-[calc(0.7rem*var(--echelle-texte,1))] text-muted-foreground">
           <input
             type="checkbox"
             checked={stickerImpose === true}
@@ -142,7 +142,7 @@ export function PanneauDuBloc({
           type="button"
           disabled={neutre}
           onClick={() => poserPlacement({ dx: 0, dy: 0, echelle: 1, rotation: 0 })}
-          className="self-start rounded-lg border-2 border-border bg-card px-2 py-1 text-[0.65rem] font-bold text-muted-foreground disabled:opacity-40"
+          className="self-start rounded-lg border-2 border-border bg-card px-2 py-1 text-[calc(0.65rem*var(--echelle-texte,1))] font-bold text-muted-foreground disabled:opacity-40"
         >
           remettre d&apos;aplomb
         </button>
@@ -159,7 +159,7 @@ export function PanneauDuBloc({
                   type="button"
                   aria-pressed={choisie}
                   onClick={() => onChange({ ...reglage, stickers: { ...reglage.stickers, rarete: r.id as ChoixDeRarete } })}
-                  className="rounded-lg border-2 px-2 py-1 text-[0.7rem] font-bold"
+                  className="rounded-lg border-2 px-2 py-1 text-[calc(0.7rem*var(--echelle-texte,1))] font-bold"
                   style={
                     choisie
                       ? { borderColor: "var(--candy-gold)", color: "var(--candy-gold)", background: "color-mix(in srgb, var(--candy-gold) 12%, transparent)" }
@@ -172,7 +172,7 @@ export function PanneauDuBloc({
               );
             })}
           </div>
-          <p className="text-[0.65rem] leading-snug text-muted-foreground">
+          <p className="text-[calc(0.65rem*var(--echelle-texte,1))] leading-snug text-muted-foreground">
             En partie, le hasard : {[...RARETES].reverse().map((r) => `${Math.round(r.chance * 100)} % ${r.nom}`).join(", ")}. Le tirage
             part de la question et du titre, donc les deux écrans voient la même.
           </p>
@@ -190,7 +190,7 @@ export function PanneauDuBloc({
                   type="button"
                   aria-pressed={choisi}
                   onClick={() => onChange({ ...reglage, stickers: { ...reglage.stickers, vinyle: v.id } })}
-                  className="rounded-lg border-2 px-2 py-1 text-[0.7rem] font-bold"
+                  className="rounded-lg border-2 px-2 py-1 text-[calc(0.7rem*var(--echelle-texte,1))] font-bold"
                   style={
                     choisi
                       ? { borderColor: "var(--candy-gold)", color: "var(--candy-gold)", background: "color-mix(in srgb, var(--candy-gold) 12%, transparent)" }
@@ -202,7 +202,7 @@ export function PanneauDuBloc({
               );
             })}
           </div>
-          <p className="text-[0.65rem] leading-snug text-muted-foreground">
+          <p className="text-[calc(0.65rem*var(--echelle-texte,1))] leading-snug text-muted-foreground">
             Transparent : là où le sticker était blanc, on voit ce qu&apos;il y a dessous. Vaut pour tous les stickers
             du jeu une fois le profil rendu actif.
           </p>
@@ -227,7 +227,7 @@ export function PanneauDuBloc({
                   onClick={() =>
                     onChange({ ...reglage, entrees: { ...reglage.entrees, [bloc]: e.id as ChoixDEntree } })
                   }
-                  className="rounded-lg border-2 px-2 py-1 text-[0.7rem] font-bold"
+                  className="rounded-lg border-2 px-2 py-1 text-[calc(0.7rem*var(--echelle-texte,1))] font-bold"
                   style={
                     choisie
                       ? { borderColor: "var(--candy-gold)", color: "var(--candy-gold)", background: "color-mix(in srgb, var(--candy-gold) 12%, transparent)" }
@@ -239,7 +239,7 @@ export function PanneauDuBloc({
               );
             })}
           </div>
-          <p className="text-[0.65rem] leading-snug text-muted-foreground">
+          <p className="text-[calc(0.65rem*var(--echelle-texte,1))] leading-snug text-muted-foreground">
             Elle se joue quand le bloc paraît, et se rejoue en la choisissant. Au survol, ce qu&apos;elle fait.
           </p>
         </Groupe>
@@ -318,7 +318,7 @@ export function PanneauDuBloc({
           ))}
           {bloc === "stickers" && (
             <div className="flex flex-col gap-1.5">
-              <label className="flex items-center gap-2 text-[0.7rem] text-muted-foreground">
+              <label className="flex items-center gap-2 text-[calc(0.7rem*var(--echelle-texte,1))] text-muted-foreground">
                 <input
                   type="checkbox"
                   checked={reglage.stickers.dureeIllimitee}
@@ -327,7 +327,7 @@ export function PanneauDuBloc({
                 />
                 reste indéfiniment, jusqu&apos;à ce qu&apos;on le décolle
               </label>
-              <label className="flex items-center gap-2 text-[0.7rem] text-muted-foreground">
+              <label className="flex items-center gap-2 text-[calc(0.7rem*var(--echelle-texte,1))] text-muted-foreground">
                 <input
                   type="checkbox"
                   checked={reglage.stickers.empileALaQuestion}

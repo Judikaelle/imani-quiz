@@ -27,7 +27,7 @@ export function Rendement({ bilan }: { bilan: Bilan }) {
 
   return (
     <div className="candy-card p-7">
-      <p className="mb-2 text-[0.7rem] font-black uppercase tracking-[0.3em] text-muted-foreground">
+      <p className="mb-2 text-[calc(0.7rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.3em] text-muted-foreground">
         Points par question
       </p>
       <p className="text-6xl font-black tabular-nums" style={{ color: "var(--candy-gold)" }}>

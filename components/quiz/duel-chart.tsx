@@ -119,7 +119,7 @@ export function DuelChart({
   return (
     <div className={`flex flex-col ${className}`}>
       <div className="mb-1 flex shrink-0 items-baseline justify-between gap-3">
-        <p className="text-[0.65rem] font-black uppercase tracking-[0.2em] text-muted-foreground">
+        <p className="text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.2em] text-muted-foreground">
           Comment la partie a tourné
         </p>
         <div className="flex items-center gap-3 text-xs font-black">

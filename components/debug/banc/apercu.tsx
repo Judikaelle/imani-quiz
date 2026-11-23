@@ -175,8 +175,8 @@ export function Apercu({
               className={`flex min-w-0 flex-col justify-center border-r-2 border-border px-2 last:border-r-0${marque(tempsVise(vise, s.cle), "banc-vise-temps")}`}
               style={{ flex: s.ms, background: TEINTE_DU_GROUPE[activeGroup(shownAt(q.script, i))] }}
             >
-              <span className="truncate text-[0.65rem] font-black">{nomDuTemps(q.script.steps[i].add, i, q.script.lastCall)}</span>
-              <span className="font-mono text-[0.6rem] text-muted-foreground">{s.ms} ms</span>
+              <span className="truncate text-[calc(0.65rem*var(--echelle-texte,1))] font-black">{nomDuTemps(q.script.steps[i].add, i, q.script.lastCall)}</span>
+              <span className="font-mono text-[calc(0.6rem*var(--echelle-texte,1))] text-muted-foreground">{s.ms} ms</span>
             </div>
           ))}
           <input
@@ -273,12 +273,12 @@ export function Apercu({
               }}
             />
           ) : (
-            <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-[0.6rem] font-bold text-muted-foreground">
+            <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-[calc(0.6rem*var(--echelle-texte,1))] font-bold text-muted-foreground">
               clic : boucler ce temps · glisser : tracer un passage
             </span>
           )}
         </button>
-        <p className="flex flex-wrap items-baseline gap-x-4 text-[0.7rem] text-muted-foreground">
+        <p className="flex flex-wrap items-baseline gap-x-4 text-[calc(0.7rem*var(--echelle-texte,1))] text-muted-foreground">
           <span className="font-mono">
             t = <b className="text-foreground">{(t / 1000).toFixed(1)}</b> / {(total / 1000).toFixed(1)} s
           </span>

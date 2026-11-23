@@ -263,17 +263,17 @@ export function QuestionsTable({
             <li key={q.id}>
               <details className="candy-panel px-4 py-3">
                 <summary className="cursor-pointer list-none">
-                  <span className="mr-2 text-[0.65rem] font-black uppercase tracking-wider" style={{ color: ETAT_TON[q.factCheck] }}>
+                  <span className="mr-2 text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-wider" style={{ color: ETAT_TON[q.factCheck] }}>
                     {ETAT_LABEL[q.factCheck]}
                   </span>
                   {q.difficulty && (
-                    <span className="mr-2 text-[0.65rem] font-black uppercase tracking-wider" style={{ color: "var(--candy-magic)" }}>
+                    <span className="mr-2 text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-wider" style={{ color: "var(--candy-magic)" }}>
                       {NIVEAU_LABELS[q.difficulty]}
                     </span>
                   )}
                   {estVerifieeALaMain(q.factCheckNote) && (
                     <span
-                      className="mr-2 text-[0.65rem] font-black uppercase tracking-wider"
+                      className="mr-2 text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-wider"
                       style={{ color: "var(--candy-win-texte)" }}
                       data-a-la-main=""
                     >
@@ -281,7 +281,7 @@ export function QuestionsTable({
                     </span>
                   )}
                   {origineDe(q) && (
-                    <span className="mr-2 text-[0.65rem] font-black uppercase tracking-wider text-muted-foreground">
+                    <span className="mr-2 text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-wider text-muted-foreground">
                       {origineDe(q)}
                     </span>
                   )}
@@ -290,14 +290,14 @@ export function QuestionsTable({
                       n'existait pas de vraie astuce mnémotechnique — et non
                       un manque. */}
                   {!q.mnemonic && q.factCheck === "verified" && (
-                    <span className="mr-2 text-[0.65rem] font-black uppercase tracking-wider text-muted-foreground">
+                    <span className="mr-2 text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-wider text-muted-foreground">
                       sans astuce
                     </span>
                   )}
                   {sesDoutes.map((d) => (
                     <span
                       key={d.categorie}
-                      className="mr-2 text-[0.65rem] font-black uppercase tracking-wider"
+                      className="mr-2 text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-wider"
                       style={{ color: DOUTE_TON[d.categorie] }}
                     >
                       {CATEGORIE_LABELS[d.categorie]}
@@ -363,7 +363,7 @@ export function QuestionsTable({
                   {q.factCheckNote && (
                     <p className="whitespace-pre-line break-words text-xs text-muted-foreground">Note de vérification : {q.factCheckNote}</p>
                   )}
-                  <p className="font-mono text-[0.7rem] text-muted-foreground">
+                  <p className="font-mono text-[calc(0.7rem*var(--echelle-texte,1))] text-muted-foreground">
                     {q.documentTitle} · {q.themes ?? "sans thème"} · {q.mode} · {q.id}
                   </p>
                   {sesRetouches.length > 0 && (

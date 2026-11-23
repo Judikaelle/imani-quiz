@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { rejouerQuestionsAction } from "@/app/solo/actions";
+import { readRythmeSolo } from "@/lib/settings";
 import { AstuceEnValeur } from "@/components/quiz/astuce-en-valeur";
 import { ExplicationSourcee } from "@/components/quiz/explication-sourcee";
 import { DateLocale } from "@/components/ui/date-locale";
@@ -42,7 +43,11 @@ export function QuestionsRencontrees({ questions, filtreInitial = "toutes" }: { 
   // Ce que la liste montre, c'est ce qu'on rejoue : se rappeler, plutôt que relire.
   const rejouer = () =>
     demarrer(async () => {
-      const { id } = await rejouerQuestionsAction(visibles.map((q) => q.questionId));
+      // Au rythme choisi pour l'Entraînement, que l'appareil retient.
+      const { id } = await rejouerQuestionsAction(
+        visibles.map((q) => q.questionId),
+        readRythmeSolo(),
+      );
       router.push(`/solo/${id}`);
     });
 

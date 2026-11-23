@@ -8,6 +8,7 @@ import { refusDeCreation } from "@/lib/securite/quota";
 import { listQuestionsRencontrees } from "@/lib/duel/history";
 import type { Confidence } from "@/lib/quiz/confidence";
 import { SEANCE_VIDE, SeanceVide, SESSION_EXPIREE } from "@/lib/solo/echec-de-creation";
+import { type Rythme, rythmeRecevable } from "@/lib/solo/rythme";
 import {
   abandonnerSolo,
   creerSeance,
@@ -41,7 +42,11 @@ async function joueur(): Promise<string> {
  * « essaie un autre réglage » à une session expirée (voir
  * lib/solo/echec-de-creation.ts).
  */
-export async function creerSeanceAction(options: { count: number; theme: string | null }): Promise<{ refus: string } | undefined> {
+export async function creerSeanceAction(options: {
+  count: number;
+  theme: string | null;
+  rythme?: Rythme;
+}): Promise<{ refus: string } | undefined> {
   const username = await getSessionUsername();
   if (!username) return { refus: SESSION_EXPIREE };
   // Voir lib/securite/quota.ts : un refus que l'écran affiche tel quel.
@@ -49,7 +54,9 @@ export async function creerSeanceAction(options: { count: number; theme: string 
   if (refus) return { refus };
   let id: string;
   try {
-    ({ id } = await creerSeance(username, options));
+    // Le rythme vient du navigateur : rythmeRecevable le ramène aux crans proposés.
+    const { tempsDeReponse, lecture } = rythmeRecevable(options.rythme);
+    ({ id } = await creerSeance(username, { count: options.count, theme: options.theme, timerSeconds: tempsDeReponse, lecture }));
   } catch (e) {
     if (e instanceof SeanceVide) return { refus: SEANCE_VIDE };
     throw e;
@@ -68,12 +75,13 @@ export async function creerSeanceAction(options: { count: number; theme: string 
  * composer une séance sur mesure — bénin ici, mais c'est la porte qu'on
  * laisse ouverte qui finit par servir.
  */
-export async function rejouerQuestionsAction(questionIds: string[]) {
+export async function rejouerQuestionsAction(questionIds: string[], rythme?: Rythme) {
   const username = await joueur();
   const siennes = new Set((await listQuestionsRencontrees(username)).map((q) => q.questionId));
   const retenues = questionIds.filter((id) => siennes.has(id));
   if (retenues.length === 0) throw new Error("Aucune question à rejouer.");
-  return creerSeanceSurQuestions(username, retenues);
+  const { tempsDeReponse, lecture } = rythmeRecevable(rythme);
+  return creerSeanceSurQuestions(username, retenues, { timerSeconds: tempsDeReponse, lecture });
 }
 
 export async function repondreSoloAction(id: string, questionId: string, choice: string, annonceMs?: number) {

@@ -26,7 +26,7 @@ export function TableauDeLaPartie({
   return (
     <>
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <span className="text-[0.7rem] font-bold text-muted-foreground">questions</span>
+        <span className="text-[calc(0.7rem*var(--echelle-texte,1))] font-bold text-muted-foreground">questions</span>
         <Crans
           value={partie.length}
           options={formatsProposes(partie.length)}

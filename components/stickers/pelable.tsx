@@ -13,6 +13,7 @@ import {
 } from "react";
 import { type Carte, coinSaisi, decisionAuLacher, deplacementComplet, enClipPath, type Point, pliDe } from "@/lib/reveal/pelage";
 import { detacher, marquerDecolle } from "@/lib/stickers/planche";
+import { mouvementReduit } from "@/lib/a11y/mouvement";
 
 /**
  * Un sticker qui se décolle — et qui ne s'en va jamais autrement.
@@ -129,7 +130,7 @@ export function Pelable({
   const animer = useCallback((de: Point, vers: Point, duree: number, fin: () => void) => {
     if (animation.current !== null) cancelAnimationFrame(animation.current);
     // Mouvement réduit : il va droit à sa place, sans voyage.
-    const d = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : duree;
+    const d = mouvementReduit() ? 1 : duree;
     const debut = performance.now();
     const pas = (maintenant: number) => {
       const t = Math.min(1, (maintenant - debut) / d);

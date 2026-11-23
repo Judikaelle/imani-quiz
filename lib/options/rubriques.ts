@@ -22,8 +22,8 @@ export interface Rubrique {
 export const RUBRIQUES = [
   { id: "audio", label: "Audio", icone: "🔊", quoi: "musique · bruitages" },
   { id: "apparence", label: "Apparence", icone: "🎨", quoi: "fond · couleurs · décor" },
-  { id: "animations", label: "Animations", icone: "✨", quoi: "passages · saignée" },
-  { id: "affichage", label: "Affichage", icone: "🖥️", quoi: "plein écran · rythme" },
+  { id: "animations", label: "Animations", icone: "✨", quoi: "mouvement · saignée" },
+  { id: "affichage", label: "Affichage", icone: "🖥️", quoi: "plein écran · taille du texte" },
   { id: "manette", label: "Manette", icone: "🎮", quoi: "boutons · diagnostic" },
   { id: "clavier", label: "Clavier", icone: "💻", quoi: "raccourcis" },
   { id: "profil", label: "Profil", icone: "🙂", quoi: "figure · compte" },

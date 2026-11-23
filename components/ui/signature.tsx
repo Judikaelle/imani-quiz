@@ -29,7 +29,7 @@ export function Signature() {
 
   return (
     <div className="pointer-events-none fixed bottom-3 right-4 z-40 select-none">
-      <p className="text-[0.65rem] font-semibold tracking-wide text-muted-foreground/70">
+      <p className="text-[calc(0.65rem*var(--echelle-texte,1))] font-semibold tracking-wide text-muted-foreground/70">
         La singerie grecque
         <span aria-hidden="true" className="opacity-70"> · v{VERSION}</span>
       </p>

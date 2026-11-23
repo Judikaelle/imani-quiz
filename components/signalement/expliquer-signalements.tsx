@@ -109,7 +109,7 @@ export function ExpliquerSignalements({ partieId }: { partieId: string }) {
                         key={m}
                         type="button"
                         onClick={() => ecrire(s.questionId, avecMotif(texte, m))}
-                        className="rounded-full border-2 border-border px-2.5 py-0.5 text-[0.7rem] font-bold text-muted-foreground hover:text-foreground"
+                        className="rounded-full border-2 border-border px-2.5 py-0.5 text-[calc(0.7rem*var(--echelle-texte,1))] font-bold text-muted-foreground hover:text-foreground"
                       >
                         {m}
                       </button>

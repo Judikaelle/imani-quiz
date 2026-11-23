@@ -12,7 +12,7 @@ import {
 import type { ReglageReveal } from "@/lib/reveal/reglage";
 
 const champ = "w-full rounded-lg border-[3px] border-border bg-card px-2 py-1.5 text-xs font-bold";
-const etiquette = "text-[0.6rem] font-black uppercase tracking-[0.12em] text-muted-foreground";
+const etiquette = "text-[calc(0.6rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.12em] text-muted-foreground";
 
 /**
  * Les profils, pour se faire des propositions à deux.
@@ -98,7 +98,7 @@ export function PanneauProfils({
               dire(`« ${choisi} » chargé.`);
             })
           }
-          className="candy-btn bg-card px-3 py-1.5 text-[0.7rem]"
+          className="candy-btn bg-card px-3 py-1.5 text-[calc(0.7rem*var(--echelle-texte,1))]"
         >
           Charger
         </button>
@@ -114,7 +114,7 @@ export function PanneauProfils({
               dire(`Écrit dans profils-reveal/${ecrit}.json`);
             })
           }
-          className="candy-btn bg-card px-3 py-1.5 text-[0.7rem] disabled:opacity-40"
+          className="candy-btn bg-card px-3 py-1.5 text-[calc(0.7rem*var(--echelle-texte,1))] disabled:opacity-40"
         >
           Enregistrer
         </button>
@@ -137,7 +137,7 @@ export function PanneauProfils({
                 dire(`Écrit dans profils-reveal/${ecrit}.json`);
               })
             }
-            className="candy-btn bg-card px-3 py-1.5 text-[0.7rem] disabled:opacity-40"
+            className="candy-btn bg-card px-3 py-1.5 text-[calc(0.7rem*var(--echelle-texte,1))] disabled:opacity-40"
           >
             Écrire
           </button>
@@ -154,25 +154,25 @@ export function PanneauProfils({
             dire(`« ${choisi} » est désormais ce que le jeu sert. Recharge la page pour le voir en partie.`);
           })
         }
-        className="candy-btn px-3 py-2 text-[0.7rem] disabled:opacity-40"
+        className="candy-btn px-3 py-2 text-[calc(0.7rem*var(--echelle-texte,1))] disabled:opacity-40"
         style={{ background: "var(--candy-magic)", borderColor: "#6f3fd0", color: "#150a2c" }}
       >
         Rendre actif
       </button>
 
       {mot && (
-        <p role="status" className="rounded-lg border-2 border-border bg-card px-2.5 py-1.5 text-[0.7rem] font-bold">
+        <p role="status" className="rounded-lg border-2 border-border bg-card px-2.5 py-1.5 text-[calc(0.7rem*var(--echelle-texte,1))] font-bold">
           {mot}
         </p>
       )}
 
-      <p className="text-[0.65rem] leading-relaxed text-muted-foreground">
+      <p className="text-[calc(0.65rem*var(--echelle-texte,1))] leading-relaxed text-muted-foreground">
         Les profils sont des fichiers de <span className="font-mono">profils-reveal/</span>, à committer comme le reste.
         <span className="font-mono"> actif.json</span> est le seul que le jeu lit, au chargement du module — d&apos;où le
         rechargement après « Rendre actif ».
       </p>
       {!ecriture && (
-        <p className="text-[0.65rem] font-bold leading-relaxed text-muted-foreground">
+        <p className="text-[calc(0.65rem*var(--echelle-texte,1))] font-bold leading-relaxed text-muted-foreground">
           Les profils ne s&apos;écrivent que sur un poste de développement : ici, on peut les charger et les regarder,
           pas les enregistrer.
         </p>

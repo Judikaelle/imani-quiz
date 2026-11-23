@@ -144,6 +144,35 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.86.0",
+    date: "2026-11-23",
+    heure: "19:40",
+    pousseur: "Pierre",
+    title: "Accessibilité : le rythme de l’Entraînement, la taille du texte, les animations",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**L’Entraînement se règle à ton rythme.** Deux réglages de plus à la création d’une séance&nbsp;: le **temps de réponse** — 15, 30 ou 60 secondes — et la **lecture**, normale, posée ou lente, qui ralentit l’énoncé qui s’écrit et allonge sa relecture avant les propositions. L’appareil s’en souvient, y compris pour les questions qu’on rejoue depuis l’Historique. À plusieurs, le temps reste celui de la partie.",
+      },
+      {
+        kind: "ajout",
+        text: "**La taille du texte se règle dans Options › Affichage**&nbsp;: 100, 115, 130 ou 150&nbsp;%. Seul le texte grandit, les écrans gardent leur mise en page — un premier essai qui agrandissait tout écrasait la Battle Royale à vingt-cinq. Pour tout agrandir, le zoom du navigateur reste là.",
+      },
+      {
+        kind: "ajout",
+        text: "**«&nbsp;Réduire les animations&nbsp;» dans Options › Animations.** Le jeu se calmait déjà quand le système le demandait, mais l’application de Steam n’y donne pas accès. Le réglage fait valoir exactement les mêmes règles — et **l’énoncé ne s’écrit plus lettre à lettre** sous mouvement réduit&nbsp;: il paraît entier, sa lecture garde sa durée.",
+      },
+      {
+        kind: "correctif",
+        text: "**En pause, l’énoncé s’arrête avec le chrono.** Depuis la 0.85.0, la pause figeait le temps de l’Entraînement, mais la frappe de l’énoncé continuait sur sa lancée.",
+      },
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **la base de jeu reçoit sa migration 0022**, une colonne `lecture` sur `solo_session`, et **les écrans demandent le mouvement réduit à un seul endroit** (`lib/a11y/mouvement.ts`)&nbsp;: un test refuse désormais tout appel direct à `prefers-reduced-motion`.",
+      },
+    ],
+  },
+  {
     version: "0.85.0",
     date: "2026-11-23",
     heure: "19:10",
