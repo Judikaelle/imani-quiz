@@ -1,3 +1,4 @@
+import { estUneBaseDeQuestionsDeTricky } from "@/lib/db/cible";
 import { ADRESSES_DU_DEPLOIEMENT } from "@/lib/depot/identite";
 
 /**
@@ -29,6 +30,14 @@ export interface EtatAvantDeploiement {
   baseDeJeu: string | null;
   /** Ce qu'elle n'a pas reçu des migrations du dépôt ; null si elle n'a pas pu être lue. */
   migrations: EcartDeMigrations | null;
+  /**
+   * La base de questions lue, sans sa chaîne de requête ; null si aucune n'est
+   * déclarée. À Tricky Quiz depuis le 23 novembre 2026, et migrée à la main
+   * comme la base de jeu : un code servi avant sa migration y tomberait pareil.
+   */
+  baseDeQuestions: string | null;
+  /** Ce qu'elle n'a pas reçu des migrations du dépôt ; null si elle n'a pas pu être lue. */
+  migrationsDesQuestions: EcartDeMigrations | null;
 }
 
 /** Une entrée du journal des migrations de la base de jeu, telle que drizzle-kit l'écrit. */
@@ -119,6 +128,7 @@ export function refusDuDeploiement(etat: EtatAvantDeploiement): string[] {
   }
 
   refus.push(...refusDeLaBase(etat));
+  refus.push(...refusDeLaBaseDeQuestions(etat));
   return refus;
 }
 
@@ -137,26 +147,57 @@ function refusDeLaBase({ baseDeJeu, migrations }: EtatAvantDeploiement): string[
       `La base de jeu lue est locale (${baseDeJeu}) : une variable exportée dans le shell l'emporte sur .env.secrets.local. Fermer ce terminal, et relancer d'un autre.`,
     );
   }
-  if (migrations === null) {
-    refus.push("La base de jeu n'a pas pu être lue : rien ne dit qu'elle a reçu les migrations de ce code.");
-    return refus;
+  refus.push(...refusDesMigrations("La base de jeu", migrations, "lib/db/migrate-duel.ts"));
+  return refus;
+}
+
+/** Ce que la base de questions de production oppose au déploiement. */
+function refusDeLaBaseDeQuestions({ baseDeQuestions, migrationsDesQuestions }: EtatAvantDeploiement): string[] {
+  const correction =
+    "Reporter dans .env.secrets.local les TURSO_DATABASE_URL et TURSO_AUTH_TOKEN de la production (Vercel).";
+  if (baseDeQuestions === null) {
+    return [
+      `Aucune base de questions déclarée : .env.secrets.local ne porte pas TURSO_DATABASE_URL. Rien ne dit que la production a reçu les migrations de ce code. ${correction}`,
+    ];
   }
+  if (baseDeQuestions.startsWith("file:")) {
+    return [
+      `La base de questions lue est locale (${baseDeQuestions}) : une variable exportée dans le shell l'emporte sur .env.secrets.local. Fermer ce terminal, et relancer d'un autre.`,
+    ];
+  }
+  if (!estUneBaseDeQuestionsDeTricky(baseDeQuestions)) {
+    // Le fichier visait la base de Hyphe jusqu'à la bascule du 23 novembre
+    // 2026 : ses migrations sont celles de Hyphe, et les comparer aux nôtres
+    // ne dirait rien.
+    return [
+      `La base de questions lue (${baseDeQuestions}) n'est pas celle de Tricky Quiz — la base de Hyphe, d'avant la bascule ? ${correction}`,
+    ];
+  }
+  return refusDesMigrations("La base de questions", migrationsDesQuestions, "lib/db/migrate.ts");
+}
+
+/** Ce qu'une base n'a pas reçu des migrations du dépôt, et la commande qui l'y met. */
+function refusDesMigrations(laBase: string, migrations: EcartDeMigrations | null, migrateur: string): string[] {
+  if (migrations === null) {
+    return [`${laBase} n'a pas pu être lue : rien ne dit qu'elle a reçu les migrations de ce code.`];
+  }
+  const refus: string[] = [];
   if (migrations.aAppliquer.length > 0) {
     refus.push(
       [
-        `La base de jeu n'a pas reçu : ${migrations.aAppliquer.join(", ")}.`,
+        `${laBase} n'a pas reçu : ${migrations.aAppliquer.join(", ")}.`,
         "Ce code y lirait des colonnes qui n'existent pas, et toute page de partie tomberait — comme la 0.53.1 sans sa 0013.",
         "Sauvegarder, migrer, puis relancer le déploiement :",
         "  npm run sauvegarde",
-        "  npx tsx --env-file=.env.secrets.local lib/db/migrate-duel.ts",
+        `  npx tsx --env-file=.env.secrets.local ${migrateur}`,
       ].join("\n"),
     );
   }
   if (migrations.sautees.length > 0) {
     refus.push(
       [
-        `La base de jeu n'a pas reçu : ${migrations.sautees.join(", ")} — plus ancienne${migrations.sautees.length > 1 ? "s" : ""} que sa dernière migration.`,
-        "Le migrateur ne l'appliquera jamais : il ne prend que ce qui suit sa dernière ligne, et répondrait « Migrations de jeu appliquées ».",
+        `${laBase} n'a pas reçu : ${migrations.sautees.join(", ")} — plus ancienne${migrations.sautees.length > 1 ? "s" : ""} que sa dernière migration.`,
+        "Le migrateur ne l'appliquera jamais : il ne prend que ce qui suit sa dernière ligne, et répondrait que tout est appliqué.",
         "La renuméroter au-dessus de la plus récente (drizzle-kit), puis migrer.",
       ].join("\n"),
     );

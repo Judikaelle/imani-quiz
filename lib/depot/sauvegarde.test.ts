@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { type Client, createClient } from "@libsql/client";
 import type { DrizzleDb } from "@/lib/db/client";
-import { ecrireSauvegarde, exporterLaBase, nomDeSauvegarde } from "@/lib/depot/sauvegarde";
+import { baseDeQuestionsASauvegarder, ecrireSauvegarde, exporterLaBase, nomDeSauvegarde } from "@/lib/depot/sauvegarde";
 import { useTestDb } from "@/lib/test-support/db";
 import { poserPartie } from "@/lib/test-support/parties";
 
@@ -26,6 +26,14 @@ describe("la sauvegarde de la base de jeu", () => {
     const quand = new Date("2026-10-04T06:00:00Z");
     assert.equal(nomDeSauvegarde("libsql://jeu-pierre.turso.io", quand), "duel-jeu-pierre.turso.io-2026-10-04T06-00-00Z.sql");
     assert.equal(nomDeSauvegarde("file:./data/duel.db", quand), "duel-locale-2026-10-04T06-00-00Z.sql");
+  });
+
+  it("ne confond pas la base de questions avec la base de jeu", () => {
+    const quand = new Date("2026-11-23T06:00:00Z");
+    assert.equal(
+      nomDeSauvegarde("libsql://tricky-quiz-questions-judikaelle.aws-eu-west-1.turso.io", quand, "questions"),
+      "questions-tricky-quiz-questions-judikaelle.aws-eu-west-1.turso.io-2026-11-23T06-00-00Z.sql",
+    );
   });
 
   it("ne remplace jamais une sauvegarde existante", () => {
@@ -131,5 +139,30 @@ describe("ce que la sauvegarde lit", () => {
       /tables ont changé/,
     );
     await jeu.execute("drop table nouvelle");
+  });
+});
+
+describe("la base de questions sauvegardée avec la base de jeu", () => {
+  it("prend celle de Tricky Quiz, et une base locale", () => {
+    const tricky = "libsql://tricky-quiz-questions-judikaelle.aws-eu-west-1.turso.io";
+    assert.deepEqual(baseDeQuestionsASauvegarder(tricky), { url: tricky });
+    assert.deepEqual(baseDeQuestionsASauvegarder("file:./data/questions.db"), { url: "file:./data/questions.db" });
+  });
+
+  it("refuse une autre base distante, et dit laquelle sans son jeton", () => {
+    // .env.secrets.local visait la base de Hyphe jusqu'à la bascule du
+    // 23 novembre 2026 : la sauvegarder sous le nom des questions de Tricky
+    // Quiz aurait fait croire à une copie qu'on n'avait pas.
+    const r = baseDeQuestionsASauvegarder("libsql://hyphe-pierre.turso.io?authToken=jeton-xyz");
+    assert.ok("refus" in r);
+    assert.match(r.refus, /hyphe-pierre\.turso\.io/);
+    assert.doesNotMatch(r.refus, /jeton-xyz/);
+    assert.match(r.refus, /\.env\.secrets\.local/);
+  });
+
+  it("dit qu'elle manque, plutôt que de se taire", () => {
+    const r = baseDeQuestionsASauvegarder(undefined);
+    assert.ok("refus" in r);
+    assert.match(r.refus, /TURSO_DATABASE_URL/);
   });
 });

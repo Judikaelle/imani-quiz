@@ -6,7 +6,7 @@ import { isDemoUsername } from "@/lib/auth/demo";
  * La règle était « tout compte nommé » — c'est-à-dire tout compte qui n'est
  * pas la démonstration. Elle était vraie tant que les comptes nommés étaient
  * les deux personnes qui font le jeu, et elle accordait deux privilèges sans
- * le dire : le mode debug, qui réécrit les questions dans la base de Hyphe,
+ * le dire : le mode debug, qui réécrit les questions que tout le monde joue,
  * et l'exemption du quota de créations de parties.
  *
  * La V1 ouvre l'inscription à tout le monde (décidé par Pierre le 20 novembre

@@ -1,19 +1,29 @@
 # Le corpus passe à Tricky Quiz — conception
 
-> **État : l'étape 1 est faite** (20 novembre 2026) — le script d'import, essayé
-> en local sur la sauvegarde de Hyphe du 16 novembre : 3 222 questions (3 218 de
-> culture générale et 4 de la base de connaissance déjà jouées, recomptées sur
-> une sauvegarde de la base de jeu du jour), 22 fiches, 19 thèmes, relues
-> identiques champ par champ. Le code de Tricky Quiz tourne dessus sans
-> changement : sur 100 tirages, aucune des 4 n'est tirée, et
-> `base-de-connaissance` ne tire plus rien. L'essai a trouvé une fiche de
-> culture générale sans aucune question, dont la liaison partait seule.
-> Rien ne touche la production.
+> **État au 23 novembre 2026 : les étapes 1 à 4 sont faites.**
 >
-> **L'étape 2 est en cours** : la base `tricky-quiz-questions` est créée par
-> Pierre, et sa structure migrée (24 tables, aucune question — l'import se fait
-> à la bascule). `lib/db/cible.ts` la reconnaît nommément, et refuse toujours
-> la base de Hyphe. Reste le test de restauration, par Pierre.
+> - **1** (20 novembre) : le script d'import, essayé en local sur la
+>   sauvegarde de Hyphe du 16 novembre.
+> - **2** : la base `tricky-quiz-questions` créée et migrée par Pierre, sa
+>   restauration essayée par Pierre.
+> - **3, la bascule** (23 novembre) : importée depuis la sauvegarde de Hyphe
+>   du 20 novembre — rien n'avait bougé depuis, confirmé par Pierre, et la
+>   dernière retouche de Debug › Corpus datait du 13 octobre. 3 222 questions
+>   (3 218 de culture générale, 4 de la base de connaissance déjà jouées),
+>   relues identiques champ par champ ; les 1 741 que cite la base de jeu y
+>   sont toutes. Sur Vercel, `TURSO_DATABASE_URL` et `TURSO_AUTH_TOKEN`
+>   (un jeton neuf) pointent sur elle ; servie en 0.84.2, une partie jouée en
+>   production par Pierre.
+> - **4, le ménage** : `npm run sauvegarde` copie aussi la base de questions,
+>   `npm run deployer` vérifie aussi ses migrations, et refusent tous deux une
+>   base de questions qui n'est pas celle de Tricky Quiz ; AGENTS.md, le
+>   README, les messages de `lib/db/cible.ts` et « À relire » (sans
+>   « Hyphe ») suivent. L'envoi des statistiques était déjà retiré le
+>   20 novembre.
+>
+> **Reste l'étape 5, côté Hyphe** : son jeton en lecture seule, ses lectures,
+> et le sort de ses propres questions de culture générale (voir « Ce qui reste
+> à trancher »).
 >
 > Écrit les 20 et 21 novembre 2026 à partir des décisions de Pierre. Ce qui est une décision de Pierre est marqué comme
 > tel ; le reste est une proposition, marquée **[proposé]**.

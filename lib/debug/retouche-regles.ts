@@ -6,8 +6,8 @@
  * adresse qu'on peut appeler à la main, et la saisie s'y relit entièrement,
  * comme si elle venait d'ailleurs.
  *
- * La question appartient à la base de Hyphe, qui la partage avec Tricky Quiz
- * — Hyphe la joue aussi. D'où des règles qui sont les siennes : un QCM a
+ * La question est née dans Hyphe, et Hyphe doit pouvoir la relire. D'où des
+ * règles qui sont les siennes : un QCM a
  * quatre propositions, dont la bonne réponse ; une note dit pourquoi une
  * proposition est FAUSSE, elle ne s'attache donc pas à la bonne.
  */

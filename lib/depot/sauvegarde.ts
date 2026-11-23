@@ -1,5 +1,6 @@
 import { writeFileSync } from "node:fs";
 import type { Client, Row } from "@libsql/client";
+import { estLocale, estUneBaseDeQuestionsDeTricky } from "@/lib/db/cible";
 
 /**
  * Le nom d'une sauvegarde : la base lue, puis l'instant, à la seconde (UTC).
@@ -12,10 +13,34 @@ import type { Client, Row } from "@libsql/client";
  * La base y figure parce que rien d'autre ne la disait : prise avec le mauvais
  * fichier d'environnement, une sauvegarde de la base locale ressemblait trait
  * pour trait à celle de la production.
+ *
+ * Et laquelle des deux bases de Tricky Quiz : `duel-` pour la base de jeu,
+ * `questions-` pour celle des questions, sauvegardée avec elle depuis la
+ * bascule du 23 novembre 2026.
  */
-export function nomDeSauvegarde(url: string, quand: Date): string {
+export function nomDeSauvegarde(url: string, quand: Date, quoi: "duel" | "questions" = "duel"): string {
   const instant = `${quand.toISOString().slice(0, 19).replace(/:/g, "-")}Z`;
-  return `duel-${baseLue(url)}-${instant}.sql`;
+  return `${quoi}-${baseLue(url)}-${instant}.sql`;
+}
+
+/**
+ * La base de questions à sauvegarder avec la base de jeu, ou ce qui l'empêche.
+ *
+ * Depuis le 23 novembre 2026, les questions sont à Tricky Quiz : plus aucune
+ * sauvegarde quotidienne de Hyphe ne les copie, et c'est donc la nôtre qui
+ * doit le faire. Mais le fichier d'environnement visait la base de Hyphe
+ * jusque-là — et la sauvegarder sous le nom des questions de Tricky Quiz
+ * ferait croire à une copie qu'on n'a pas. Seules les bases de questions
+ * nommées dans lib/db/cible.ts passent, et un fichier local.
+ */
+export function baseDeQuestionsASauvegarder(url: string | undefined): { url: string } | { refus: string } {
+  const correction =
+    "Reporter dans .env.secrets.local les TURSO_DATABASE_URL et TURSO_AUTH_TOKEN de la production (Vercel), puis relancer.";
+  if (!url) return { refus: `Base de questions NON sauvegardée : TURSO_DATABASE_URL n'est pas déclarée. ${correction}` };
+  if (estLocale(url) || estUneBaseDeQuestionsDeTricky(url)) return { url };
+  return {
+    refus: `Base de questions NON sauvegardée : TURSO_DATABASE_URL vise ${url.split("?")[0]}, qui n'est pas une base de questions de Tricky Quiz — la base de Hyphe, d'avant la bascule ? ${correction}`,
+  };
 }
 
 /** « locale » pour un fichier, l'hôte pour une base hébergée. */

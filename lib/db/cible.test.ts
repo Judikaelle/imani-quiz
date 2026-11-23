@@ -16,7 +16,7 @@ describe("la base de jeu", () => {
     assert.equal(adresseDeLaBaseDeJeu({ TURSO_DUEL_DATABASE_URL: "", TURSO_DATABASE_URL: "file:./data/tout.db" }), "file:./data/tout.db");
   });
 
-  it("ne retombe jamais sur la base de contenu distante, qui est celle de Hyphe", () => {
+  it("ne retombe jamais sur une base de contenu distante — celle des questions, ou celle de Hyphe", () => {
     assert.throws(
       () => adresseDeLaBaseDeJeu({ TURSO_DUEL_DATABASE_URL: "", TURSO_DATABASE_URL: "libsql://hyphe.turso.io" }),
       /TURSO_DUEL_DATABASE_URL n'est pas déclarée, et la base de contenu est distante/,

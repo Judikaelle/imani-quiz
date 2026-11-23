@@ -2,12 +2,11 @@
  * Sort tout le corpus de questions dans deux fichiers à partager.
  *
  * « Partage-moi les questions » n'avait pas de réponse : les énoncés vivent
- * dans la base de contenu de Hyphe, et les lire demandait une console et du
+ * dans une base de données, et les lire demandait une console et du
  * SQL. Le format des fichiers et son pourquoi sont dans
  * lib/depot/export-questions.ts ; ce script ne fait que lire et écrire.
  *
- * Il LIT, et rien d'autre. La base de contenu appartient à Hyphe — voir
- * lib/db/cible.ts.
+ * Il LIT, et rien d'autre.
  *
  * DEUX SOURCES, et la seconde est souvent la seule praticable :
  *

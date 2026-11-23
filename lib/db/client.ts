@@ -33,15 +33,15 @@ function connect(url: string, authToken: string | undefined): DrizzleDb {
 }
 
 /**
- * La base de contenu : les questions, les documents et leurs types.
+ * La base de questions : les questions, leurs fiches et leurs thèmes.
  *
- * Elle appartient à Hyphe, qui les rédige, et Tricky Quiz ne la migre pas. Il
- * en lit quatre tables, seulement les colonnes dont il a besoin, et y écrit
- * deux choses : les statistiques de séance de Pierre, à qui elle appartient —
- * `quiz_session` et `quiz_attempt`, pour aucun autre compte
- * (lib/stats/envoi.ts, retiré le 20 novembre 2026 : voir lib/depot/garde-stats-hyphe.test.ts) —, et les retouches de questions faites depuis
- * Debug › Corpus (lib/debug/retouche.ts). Rien d'autre. Un jeton en lecture
- * seule couperait ces deux écritures sans un mot.
+ * À Tricky Quiz depuis le 23 novembre 2026 (`tricky-quiz-questions`) ; elle
+ * était à Hyphe avant, qui les rédige toujours. Tricky Quiz en lit quatre
+ * tables, et n'y écrit que les retouches de Debug › Corpus
+ * (lib/debug/retouche.ts) et les nouvelles questions qu'il importe
+ * (scripts/importer-questions.ts). Un jeton en lecture seule couperait les
+ * retouches sans un mot. Les statistiques de séance de Pierre n'y partent
+ * plus depuis le 20 novembre 2026 (lib/depot/garde-stats-hyphe.test.ts).
  */
 export function getDb(): DrizzleDb {
   const url = process.env.TURSO_DATABASE_URL;

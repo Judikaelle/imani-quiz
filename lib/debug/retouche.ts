@@ -20,11 +20,11 @@ export type { ResultatRetouche } from "./retouche-regles";
 /**
  * Retoucher une question depuis Debug › Corpus : l'écriture.
  *
- * C'est le seul endroit où Tricky Quiz écrit une question. Elle vit dans la
- * base de contenu, qui est celle de Hyphe : Hyphe la joue aussi, et voit la
- * retouche aussitôt. La trace, elle, va dans la base de jeu
- * (`question_retouche`), parce que Hyphe ne garde aucun historique de ses
- * questions et que la retouche est un geste de l'équipe de Tricky Quiz.
+ * C'est le seul endroit où Tricky Quiz retouche une question. Elle vit dans
+ * la base de questions, à Tricky Quiz depuis le 23 novembre 2026 — elle
+ * était à Hyphe avant, qui voyait la retouche aussitôt. La trace, elle, va
+ * dans la base de jeu (`question_retouche`), parce que la base de questions
+ * ne garde aucun historique et que la retouche est un geste de l'équipe.
  *
  * Les deux écritures ne sont pas dans une même transaction : elles visent
  * deux bases. La question d'abord, la trace ensuite — une trace sans
