@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.84.2",
+    date: "2026-11-23",
+    heure: "14:05",
+    pousseur: "Pierre",
+    title: "Les questions passent dans la base de Tricky Quiz",
+    entries: [
+      {
+        kind: "changement",
+        text: "Outillage&nbsp;: **les questions se lisent désormais dans la base de Tricky Quiz, et non plus dans celle de Hyphe.** Les 3&nbsp;222 questions de la sauvegarde de Hyphe du 20 novembre y sont copiées sous leurs identifiants, relues identiques champ par champ&nbsp;; les 1&nbsp;741 que l’historique des parties cite y sont toutes. Rien ne change en jouant. Les retouches de Debug › Corpus s’écrivent maintenant ici seulement, et rien ne s’écrit plus chez Hyphe.",
+      },
+    ],
+  },
+  {
     version: "0.84.1",
     date: "2026-11-22",
     heure: "22:16",
