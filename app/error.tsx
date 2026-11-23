@@ -70,7 +70,7 @@ export default function Erreur({ error, retry }: { error: Error & { digest?: str
       {error.digest && (
         // De quoi retrouver la trace dans le journal du serveur, si on vient
         // à en parler.
-        <p className="mt-8 font-mono text-[0.65rem] text-muted-foreground">réf. {error.digest}</p>
+        <p className="mt-8 font-mono text-[calc(0.65rem*var(--echelle-texte,1))] text-muted-foreground">réf. {error.digest}</p>
       )}
     </div>
   );

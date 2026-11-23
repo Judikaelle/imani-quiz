@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { mouvementReduit } from "@/lib/a11y/mouvement";
 
-export const reducedMotion = () =>
-  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** Le mouvement réduit, du système ou des Options — voir lib/a11y/mouvement.ts. */
+export const reducedMotion = mouvementReduit;
 
 /**
  * Ramps from 0 to `target` on mount — a score that counts up reads as earned

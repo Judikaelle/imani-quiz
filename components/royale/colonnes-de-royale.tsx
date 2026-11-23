@@ -68,7 +68,7 @@ import type { FigureDeRoyale, PalierDeRoyale } from "@/lib/multi/royale-ecran";
 const MESURES: Record<PalierDeRoyale, { colonnes: string; figure: string; nom: string; coeur: number }> = {
   // Les cœurs, plus gros : on voyait mal une vie partir (Tony, 14 octobre 2026).
   portrait: { colonnes: "lg:grid-cols-2 xl:grid-cols-2", figure: "text-[4.2rem]", nom: "text-sm", coeur: 22 },
-  carte: { colonnes: "lg:grid-cols-2 xl:grid-cols-3", figure: "text-[2.6rem]", nom: "text-[0.7rem]", coeur: 16 },
+  carte: { colonnes: "lg:grid-cols-2 xl:grid-cols-3", figure: "text-[2.6rem]", nom: "text-[calc(0.7rem*var(--echelle-texte,1))]", coeur: 16 },
   pastille: { colonnes: "lg:grid-cols-3 xl:grid-cols-4", figure: "text-[2.1rem]", nom: "", coeur: 10 },
 };
 
@@ -385,7 +385,7 @@ function Figure({
       </FigureAEmote>
       {etiquette !== null && (
         <span
-          className={`${mesures.nom || "text-[0.6rem]"} w-full truncate text-center font-black leading-tight`}
+          className={`${mesures.nom || "text-[calc(0.6rem*var(--echelle-texte,1))]"} w-full truncate text-center font-black leading-tight`}
           style={{
             color: moi ? "var(--candy-gold)" : ami ? "var(--candy-p1)" : eliminee ? "var(--muted-foreground)" : "var(--foreground)",
           }}
@@ -518,7 +518,7 @@ const BandeDesSorties = memo(function BandeDesSorties({ figures }: { figures: Fi
       {/* TOUT EN BAS ET CENTRÉE. Elle était collée à gauche derrière son
           étiquette, ce qui en faisait une ligne de plus à lire au lieu d'une
           rangée qu'on embrasse d'un coup d'œil. */}
-      <span className="text-[0.6rem] font-black uppercase tracking-widest text-muted-foreground">Sorties</span>
+      <span className="text-[calc(0.6rem*var(--echelle-texte,1))] font-black uppercase tracking-widest text-muted-foreground">Sorties</span>
       <ul
         aria-label="Les figures sorties du jeu"
         className="flex max-w-full flex-wrap items-center justify-center gap-1"

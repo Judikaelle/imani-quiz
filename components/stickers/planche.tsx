@@ -6,6 +6,7 @@ import { Pelable } from "@/components/stickers/pelable";
 import { abonnerPlanche, connu, lirePlanche, margesLibres, marquerDecolle, type StickerDetache } from "@/lib/stickers/planche";
 import { paquetsDe, type PlaceEnMarge, placesDansLesMarges, representantDe } from "@/lib/stickers/marges";
 import { placeDansLaPile, VISIBLES_DANS_LA_PILE } from "@/lib/stickers/pile";
+import { mouvementReduit } from "@/lib/a11y/mouvement";
 
 const AUCUN: readonly StickerDetache[] = [];
 
@@ -139,7 +140,7 @@ function Pile({ stickers, onDecolle }: { stickers: readonly StickerDetache[]; on
       ))}
       {dessus && stickers.length > 1 && (
         <span
-          className="absolute top-1/2 -translate-y-1/2 rounded-full bg-card px-1.5 font-mono text-[0.65rem] font-black text-muted-foreground"
+          className="absolute top-1/2 -translate-y-1/2 rounded-full bg-card px-1.5 font-mono text-[calc(0.65rem*var(--echelle-texte,1))] font-black text-muted-foreground"
           style={{ left: `calc(50% + ${(dessus.largeur * echelleDuDessus) / 2 + 6}px)` }}
           aria-label={`${stickers.length} autocollants dans la pile`}
           data-pile-compte=""
@@ -184,7 +185,7 @@ function EnMarge({
   const arrivee = useRef({ x: place.x, y: place.y, transform });
   useLayoutEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || mouvementReduit()) return;
     const { x, y, transform: fin } = arrivee.current;
     const dx = depart.current.x - x;
     const dy = depart.current.y - y;
@@ -266,7 +267,7 @@ function DansLaPile({
   useLayoutEffect(() => {
     const el = ref.current;
     const p = pile.current;
-    if (!el || !p || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || !p || mouvementReduit()) return;
     const r = p.getBoundingClientRect();
     const dx = depart.current.x - (r.left + r.width / 2);
     const dy = depart.current.y - (r.top + r.height / 2);

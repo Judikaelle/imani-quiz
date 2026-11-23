@@ -5,6 +5,7 @@ import { formatSeconds } from "@/components/quiz/reveal/format";
 import { type Allure, allureDe, avancementSelon } from "@/lib/duel/allure";
 import { REGLAGE_ACTIF, type ReglageApparence, type ReglageRythmes } from "@/lib/reveal/reglage";
 import { FigureDuJoueur } from "@/components/figure/figure";
+import { mouvementReduit } from "@/lib/a11y/mouvement";
 
 /**
  * La course des temps de réponse.
@@ -31,10 +32,8 @@ import { FigureDuJoueur } from "@/components/figure/figure";
  * qui ne passent pas de réglage : le panneau des animations, les parcours.
  */
 
-/** Le mouvement se coupe si l'on n'en veut pas : la course se pose alors à l'arrivée. */
-function mouvementReduit(): boolean {
-  return typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-}
+/* Le mouvement se coupe si l'on n'en veut pas — système ou Options : la
+   course se pose alors à l'arrivée (lib/a11y/mouvement.ts). */
 
 /**
  * Fait avancer un coureur, image par image, selon son allure.
@@ -196,7 +195,7 @@ export function TimeDuel({
 
   return (
     <div className="ui-arrivee candy-card px-7 py-2">
-      <p className="mb-1.5 text-center text-[0.7rem] font-black uppercase tracking-[0.2em] text-muted-foreground">
+      <p className="mb-1.5 text-center text-[calc(0.7rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.2em] text-muted-foreground">
         Qui a répondu le premier
       </p>
 

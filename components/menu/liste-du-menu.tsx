@@ -62,7 +62,7 @@ export function ListeDuMenu({ entrees, etiquette }: { entrees: EntreeMenu[]; eti
             {entree.label}
             {entree.marque}
           </span>
-          {entree.aside && <span className="ml-auto text-[0.7rem] font-bold opacity-70">{entree.aside}</span>}
+          {entree.aside && <span className="ml-auto text-[calc(0.7rem*var(--echelle-texte,1))] font-bold opacity-70">{entree.aside}</span>}
         </Link>
       ))}
     </nav>

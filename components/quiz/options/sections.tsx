@@ -15,13 +15,16 @@ import {
   readFxVolume,
   readHideCode,
   readMusicVolume,
+  readTailleDeTexte,
   SETTINGS_DEFAULTS,
   writeFxEnabled,
   writeFxVolume,
   writeHideCode,
   writeMusicVolume,
+  writeTailleDeTexte,
 } from "@/lib/settings";
 import { useReglage } from "@/lib/use-reglage";
+import { TAILLES_DE_TEXTE } from "@/lib/apparence";
 
 /**
  * Le contenu de chaque rubrique.
@@ -104,8 +107,47 @@ export function SectionAffichage() {
         hint="Pour diffuser sa partie : le code reste copiable, mais n'est plus lisible à l'écran."
       />
 
+      <ChoixDeLaTailleDuTexte />
+
       <ChoixDeLArrivee />
     </>
+  );
+}
+
+/**
+ * La taille du texte, posée sur la racine (voir TAILLES_DE_TEXTE dans
+ * lib/apparence.ts) : tout le jeu grandit d'un bloc, et le choix se voit à
+ * l'instant où on le fait — y compris sur ce réglage.
+ */
+function ChoixDeLaTailleDuTexte() {
+  const taille = useReglage(readTailleDeTexte, 100);
+  return (
+    <div className="candy-card p-6">
+      <p className="text-lg font-black" id="titre-taille-du-texte">
+        Taille du texte
+      </p>
+      <p className="mb-4 mt-1 text-xs text-muted-foreground">
+        Tout le jeu grandit avec elle, sans toucher au zoom du navigateur.
+      </p>
+      <div role="group" aria-labelledby="titre-taille-du-texte" className="flex flex-wrap gap-2">
+        {TAILLES_DE_TEXTE.map((t) => (
+          <button
+            key={t}
+            type="button"
+            onClick={() => writeTailleDeTexte(t)}
+            aria-pressed={taille === t}
+            className="candy-btn px-5 py-2.5 text-sm"
+            style={
+              taille === t
+                ? { background: "var(--candy-gold)", borderColor: "var(--candy-p1-deep)", color: "var(--candy-ink)" }
+                : { background: "var(--card)", borderColor: "var(--border)" }
+            }
+          >
+            {t} %
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }
 

@@ -62,7 +62,7 @@ export function OngletsDeLHistorique({ aRevoir }: { aRevoir?: ReactNode }) {
             <Link
               href={o.href}
               aria-current={i === actif ? "page" : undefined}
-              className="group flex h-11 items-center justify-center whitespace-nowrap rounded-full px-2.5 text-[0.82rem] font-black transition-colors sm:px-5 sm:text-base"
+              className="group flex h-11 items-center justify-center whitespace-nowrap rounded-full px-2.5 text-[calc(0.82rem*var(--echelle-texte,1))] font-black transition-colors sm:px-5 sm:text-base"
               style={i === actif ? { background: o.teinte, color: "var(--candy-ink)" } : { color: "var(--muted-foreground)" }}
             >
               {o.libelle}

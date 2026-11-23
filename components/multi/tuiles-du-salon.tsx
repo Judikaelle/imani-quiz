@@ -116,7 +116,7 @@ export function ProgrammeDesMatieres({
         <div className="grid grid-cols-[repeat(auto-fit,minmax(5.5rem,1fr))] gap-2 text-left">
           {Array.from({ length: maxRounds }, (_, i) => (
             <div key={i} className="flex min-w-0 flex-col gap-0.5">
-              <span className="text-[0.65rem] font-bold text-muted-foreground">Manche {i + 1}</span>
+              <span className="text-[calc(0.65rem*var(--echelle-texte,1))] font-bold text-muted-foreground">Manche {i + 1}</span>
               <span className="min-w-0">
                 <MatieresPicker
                   themes={themes}

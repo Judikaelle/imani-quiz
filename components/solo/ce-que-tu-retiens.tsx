@@ -88,7 +88,7 @@ export function CeQueTuRetiens({ retenues }: { retenues: Retenues }) {
             </dd>
             <dt className="flex min-w-0 flex-col">
               <span className="text-sm font-bold">{nom}</span>
-              <span className="text-[0.7rem] leading-snug text-muted-foreground">{quoi}</span>
+              <span className="text-[calc(0.7rem*var(--echelle-texte,1))] leading-snug text-muted-foreground">{quoi}</span>
             </dt>
           </div>
         ))}
@@ -97,7 +97,7 @@ export function CeQueTuRetiens({ retenues }: { retenues: Retenues }) {
       {/* Ce que le bloc ne sait pas, dit avant qu'on le déduise — la somme des
           trois familles couvre les questions vues, mais une seule rencontre ne
           prouve rien, et c'est `revues` qui dit sur quoi l'avis repose. */}
-      <p className="mt-4 border-t-2 border-accent pt-3 text-[0.7rem] leading-relaxed text-muted-foreground">
+      <p className="mt-4 border-t-2 border-accent pt-3 text-[calc(0.7rem*var(--echelle-texte,1))] leading-relaxed text-muted-foreground">
         {revues === 0 ? (
           <>
             Aucune question n&apos;a encore été revue : tant qu&apos;une question n&apos;est pas retombée une

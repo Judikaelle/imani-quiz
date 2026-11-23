@@ -89,7 +89,7 @@ function CarteDeQuestion({ q }: { q: QuestionSignalee }) {
       </div>
       <p className="text-sm">
         Réponse attendue&nbsp;: <span className="font-black" style={{ color: "var(--candy-win-texte)" }}>{q.reponse}</span>
-        <span className="ml-3 font-mono text-[0.7rem] text-muted-foreground">{q.questionId}</span>
+        <span className="ml-3 font-mono text-[calc(0.7rem*var(--echelle-texte,1))] text-muted-foreground">{q.questionId}</span>
       </p>
 
       <ul className="flex flex-col gap-1.5 border-t-2 border-border pt-3">
@@ -196,7 +196,7 @@ function CarteARelire({ q }: { q: QuestionTrouvee }) {
       </div>
       <p className="text-sm">
         Réponse attendue&nbsp;: <span className="font-black" style={{ color: "var(--candy-win-texte)" }}>{q.answer}</span>
-        <span className="ml-3 font-mono text-[0.7rem] text-muted-foreground">{q.id}</span>
+        <span className="ml-3 font-mono text-[calc(0.7rem*var(--echelle-texte,1))] text-muted-foreground">{q.id}</span>
       </p>
       {constat && <p className="text-xs text-muted-foreground">{constat}</p>}
       <div className="flex flex-wrap items-center gap-3">

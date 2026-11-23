@@ -211,7 +211,7 @@ export function ChampCouleur({
             value={valeur}
             onChange={(e) => onChange(e.target.value)}
             aria-label={cle ? `${libelle} — ${cle}` : libelle}
-            className="w-32 rounded-lg border-2 border-border bg-card px-2 py-1 text-right font-mono text-[0.7rem]"
+            className="w-32 rounded-lg border-2 border-border bg-card px-2 py-1 text-right font-mono text-[calc(0.7rem*var(--echelle-texte,1))]"
           />
           <button
             type="button"
@@ -224,7 +224,7 @@ export function ChampCouleur({
           />
         </div>
       </div>
-      <p className="text-[0.7rem] text-muted-foreground">{quoi}</p>
+      <p className="text-[calc(0.7rem*var(--echelle-texte,1))] text-muted-foreground">{quoi}</p>
 
       {ouvert && (
         <div className="mt-2 flex flex-col gap-3 rounded-xl border-2 border-border bg-card/60 p-3">
@@ -266,14 +266,14 @@ export function ChampCouleur({
               <CurseurValeur libelle="clarté" cle={`${cle}-roue`} valeur={Math.round(tsl.luminosite)} min={0} max={100} pas={1} unite="%" onChange={(luminosite) => poserTsl({ ...tsl, luminosite })} />
             </>
           ) : (
-            <p className="text-[0.7rem] text-muted-foreground">
+            <p className="text-[calc(0.7rem*var(--echelle-texte,1))] text-muted-foreground">
               Cette valeur n&apos;est pas une couleur que le navigateur sait rendre — la roue attend
               qu&apos;elle le devienne.
             </p>
           )}
 
           <div className="flex flex-col gap-1">
-            <span className="text-[0.65rem] font-black uppercase tracking-[0.15em] text-muted-foreground">
+            <span className="text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.15em] text-muted-foreground">
               Les jetons du jeu
             </span>
             <div className="flex flex-wrap gap-1">
@@ -285,7 +285,7 @@ export function ChampCouleur({
 
           {tsl && (
             <div className="flex flex-col gap-1">
-              <span className="text-[0.65rem] font-black uppercase tracking-[0.15em] text-muted-foreground">
+              <span className="text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.15em] text-muted-foreground">
                 Ce qui s&apos;accorde
               </span>
               <div className="flex flex-wrap gap-1">
@@ -297,7 +297,7 @@ export function ChampCouleur({
             </div>
           )}
 
-          <div className="flex flex-col gap-1 text-[0.7rem] leading-snug text-muted-foreground">
+          <div className="flex flex-col gap-1 text-[calc(0.7rem*var(--echelle-texte,1))] leading-snug text-muted-foreground">
             {rapportAuFond !== null && (
               <p>
                 Sur le fond : <strong style={{ color: "var(--candy-gold)" }}>{rapportAuFond.toFixed(1)}:1</strong>{" "}
@@ -320,12 +320,12 @@ export function ChampCouleur({
             <button
               type="button"
               onClick={prendreLaPipette}
-              className="self-start rounded-lg border-2 border-border bg-card px-2 py-1 text-[0.65rem] font-bold text-muted-foreground"
+              className="self-start rounded-lg border-2 border-border bg-card px-2 py-1 text-[calc(0.65rem*var(--echelle-texte,1))] font-bold text-muted-foreground"
             >
               prendre une couleur à l&apos;écran
             </button>
           ) : (
-            <p className="text-[0.65rem] text-muted-foreground">
+            <p className="text-[calc(0.65rem*var(--echelle-texte,1))] text-muted-foreground">
               La pipette n&apos;existe que sur Chrome et Edge — ce navigateur ne la propose pas.
             </p>
           )}

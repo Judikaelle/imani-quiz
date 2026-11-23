@@ -474,6 +474,12 @@ export const soloSession = sqliteTable(
      * `questionStartedAt` d'autant et l'efface (voir pauseSolo).
      */
     pauseDepuis: integer("pause_depuis", { mode: "timestamp_ms" }),
+    /**
+     * La vitesse de lecture choisie, en pour cent de la normale (150 : une
+     * fois et demie plus lente) — voir lib/solo/rythme.ts. Nulle sur les
+     * séances d'avant le 23 novembre 2026, lues à la vitesse normale.
+     */
+    lecture: integer("lecture"),
     finishedAt: integer("finished_at", { mode: "timestamp" }),
     /**
      * Ouverte par « Jouer cette question », dans le mode debug : on la joue

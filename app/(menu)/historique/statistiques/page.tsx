@@ -66,7 +66,7 @@ export default async function StatistiquesPage() {
               <div className="grid gap-6 sm:grid-cols-3">
                 {OUTCOMES.map((outcome) => (
                 <div key={outcome.key} className="candy-card p-7 text-center" style={{ borderColor: outcome.tone }}>
-                  <p className="mb-2 text-[0.7rem] font-black uppercase tracking-[0.3em] text-muted-foreground">
+                  <p className="mb-2 text-[calc(0.7rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.3em] text-muted-foreground">
                     {outcome.label}
                   </p>
                   <p className="text-6xl font-black tabular-nums" style={{ color: enTexte(outcome.tone) }}>

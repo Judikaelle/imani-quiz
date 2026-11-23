@@ -123,7 +123,7 @@ function Bulle({
         className="candy-card ui-arrivee fixed flex flex-col gap-2 p-3"
         style={{ left, width: LARGEUR, ...position }}
       >
-        <p className="px-1 text-[0.65rem] font-black uppercase tracking-[0.16em] text-muted-foreground">Place libre</p>
+        <p className="px-1 text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.16em] text-muted-foreground">Place libre</p>
         <button
           type="button"
           autoFocus

@@ -45,7 +45,7 @@ export function BandeauDeLAlbum({ partieId }: { partieId: string }) {
       style={{ borderColor: "var(--candy-p1)", background: "color-mix(in srgb, var(--candy-p1) 14%, var(--card))" }}
     >
       <div className="flex flex-col items-center sm:items-start">
-        <p className="text-[0.65rem] font-black uppercase tracking-[0.18em]" style={{ color: "var(--candy-p1)" }}>
+        <p className="text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.18em]" style={{ color: "var(--candy-p1)" }}>
           Pour ton album
         </p>
         <p className="candy-title text-4xl leading-none">+{gains.length}</p>
@@ -64,7 +64,7 @@ export function BandeauDeLAlbum({ partieId }: { partieId: string }) {
             />
             {g.nouveau && (
               <span
-                className="absolute -right-3 -top-3 rounded-full px-2 py-0.5 text-[0.65rem] font-black"
+                className="absolute -right-3 -top-3 rounded-full px-2 py-0.5 text-[calc(0.65rem*var(--echelle-texte,1))] font-black"
                 style={{ background: "var(--candy-p2)", color: "var(--candy-ink)", transform: "rotate(6deg)" }}
               >
                 Nouveau !

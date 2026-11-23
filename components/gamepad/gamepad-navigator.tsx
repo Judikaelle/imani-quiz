@@ -102,7 +102,7 @@ export function GamepadNavigator() {
             style={{ background: "color-mix(in srgb, var(--card) 80%, transparent)", borderColor: "var(--border)" }}
           >
             <span
-              className="flex size-5 items-center justify-center rounded-full border-2 border-black/20 text-[0.65rem] font-black text-[var(--candy-ink)]"
+              className="flex size-5 items-center justify-center rounded-full border-2 border-black/20 text-[calc(0.65rem*var(--echelle-texte,1))] font-black text-[var(--candy-ink)]"
               style={{ background: "var(--candy-win)" }}
               aria-hidden="true"
             >
@@ -115,7 +115,7 @@ export function GamepadNavigator() {
             style={{ background: "color-mix(in srgb, var(--card) 80%, transparent)", borderColor: "var(--border)" }}
           >
             <span
-              className="flex size-5 items-center justify-center rounded-full border-2 border-black/20 text-[0.65rem] font-black text-[var(--candy-ink)]"
+              className="flex size-5 items-center justify-center rounded-full border-2 border-black/20 text-[calc(0.65rem*var(--echelle-texte,1))] font-black text-[var(--candy-ink)]"
               style={{ background: "var(--candy-lose)" }}
               aria-hidden="true"
             >

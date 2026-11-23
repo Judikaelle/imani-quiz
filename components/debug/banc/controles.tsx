@@ -14,7 +14,7 @@ import { apresAvoirQuitte, marque, memeCible, type DesignateurDeVise, type Vise 
 export function Groupe({ titre, children }: { titre: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-3">
-      <h3 className="text-[0.65rem] font-black uppercase tracking-[0.15em] text-muted-foreground">{titre}</h3>
+      <h3 className="text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.15em] text-muted-foreground">{titre}</h3>
       {children}
     </section>
   );
@@ -155,14 +155,14 @@ export function CurseurValeur({
               // pas s'appliquer par le simple fait de quitter le champ.
               if (e.key === "Escape") setSaisie(null);
             }}
-            className="w-20 rounded border-2 border-border bg-card px-1 py-0.5 text-right font-mono text-[0.7rem]"
+            className="w-20 rounded border-2 border-border bg-card px-1 py-0.5 text-right font-mono text-[calc(0.7rem*var(--echelle-texte,1))]"
             style={{ color: "var(--candy-gold)" }}
           />
         ) : (
           <output
             onDoubleClick={() => setSaisie(String(valeur))}
             title="Double-clic pour saisir la valeur"
-            className="cursor-text font-mono text-[0.7rem]"
+            className="cursor-text font-mono text-[calc(0.7rem*var(--echelle-texte,1))]"
             style={{ color: "var(--candy-gold)" }}
           >
             {affiche}
@@ -181,7 +181,7 @@ export function CurseurValeur({
         title={defaut === undefined ? undefined : "Double-clic pour revenir au défaut"}
         style={{ accentColor: auDefaut ? "var(--muted-foreground)" : "var(--candy-gold)" }}
       />
-      {quoi && <p className="text-[0.65rem] leading-snug text-muted-foreground">{quoi}</p>}
+      {quoi && <p className="text-[calc(0.65rem*var(--echelle-texte,1))] leading-snug text-muted-foreground">{quoi}</p>}
     </div>
   );
 }
@@ -217,10 +217,10 @@ export function ChampCss({
           value={valeur}
           onChange={(e) => onChange(e.target.value)}
           aria-label={cle ? `${libelle} — ${cle}` : libelle}
-          className="w-40 rounded-lg border-2 border-border bg-card px-2 py-1 text-right font-mono text-[0.7rem]"
+          className="w-40 rounded-lg border-2 border-border bg-card px-2 py-1 text-right font-mono text-[calc(0.7rem*var(--echelle-texte,1))]"
         />
       </span>
-      <span className="text-[0.7rem] text-muted-foreground">{quoi}</span>
+      <span className="text-[calc(0.7rem*var(--echelle-texte,1))] text-muted-foreground">{quoi}</span>
     </label>
   );
 }

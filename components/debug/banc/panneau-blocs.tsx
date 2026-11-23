@@ -35,7 +35,7 @@ export function PanneauBlocs({
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-1">
         <h2 className="text-lg font-black">Les blocs de la scène</h2>
-        <p className="text-[0.7rem] leading-snug text-muted-foreground">
+        <p className="text-[calc(0.7rem*var(--echelle-texte,1))] leading-snug text-muted-foreground">
           Tout ce qui touche un bloc, sous les yeux : où il se pose, sa taille, ses temps, ses
           couleurs, ses animations. Les cliquer sur la scène mène au même endroit — cette liste
           atteint aussi ceux qui n&apos;y sont pas en ce moment.
@@ -53,12 +53,12 @@ export function PanneauBlocs({
               <span className="flex items-baseline justify-between gap-2">
                 <span className="text-sm font-black">{CHAMPS_DU_BLOC[bloc].nom}</span>
                 {deplace(bloc) && (
-                  <span className="shrink-0 text-[0.6rem] font-bold" style={{ color: "var(--candy-magic)" }}>
+                  <span className="shrink-0 text-[calc(0.6rem*var(--echelle-texte,1))] font-bold" style={{ color: "var(--candy-magic)" }}>
                     déplacé
                   </span>
                 )}
               </span>
-              <span className="text-[0.65rem] leading-snug text-muted-foreground">{CHAMPS_DU_BLOC[bloc].quoi}</span>
+              <span className="text-[calc(0.65rem*var(--echelle-texte,1))] leading-snug text-muted-foreground">{CHAMPS_DU_BLOC[bloc].quoi}</span>
             </button>
           </li>
         ))}

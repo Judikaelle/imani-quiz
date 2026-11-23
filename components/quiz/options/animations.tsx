@@ -5,11 +5,13 @@ import { BadgeDeSaignee, SangDeLaBarre, ScoreQuiSaigne, VignetteDeSaignee } from
 import { reducedMotion } from "@/components/quiz/use-count-up";
 import { couchesDeSaignee, SAIGNEE_PAR_DEFAUT, SAIGNEES } from "@/lib/animations";
 import { etatDeSaignee, GRACE_MS } from "@/lib/duel/saignee-ecran";
-import { readSaignee, writeSaignee } from "@/lib/settings";
+import { readMouvementReduit, readSaignee, writeMouvementReduit, writeSaignee } from "@/lib/settings";
+import { Toggle } from "@/components/quiz/options/controles";
+import { MEDIA_MOUVEMENT_REDUIT } from "@/lib/a11y/mouvement";
 import { useReglage } from "@/lib/use-reglage";
 
 /**
- * La rubrique Animations : l'habit de la saignée.
+ * La rubrique Animations : le mouvement réduit, et l'habit de la saignée.
  *
  * Une animation se choisit en la regardant, pas en lisant son nom : chaque
  * choix a son aperçu. La saignée coule en boucle, trois fois plus vite qu'en
@@ -21,6 +23,7 @@ export function SectionAnimations() {
   return (
     <section className="candy-card flex flex-col gap-6 p-6">
       <h2 className="text-lg font-black">Animations</h2>
+      <ReduireLesAnimations />
       <ChoixDeLaSaignee />
     </section>
   );
@@ -143,12 +146,38 @@ function ApercuDeSaignee({
         {etat && couches.barre && <SangDeLaBarre etat={etat} />}
       </div>
       <p className="text-sm font-extrabold">Combien de cœurs a une pieuvre ?</p>
-      <p className="min-h-8 text-[0.7rem] font-black" style={{ color: "var(--candy-lose-texte)" }}>
+      <p className="min-h-8 text-[calc(0.7rem*var(--echelle-texte,1))] font-black" style={{ color: "var(--candy-lose-texte)" }}>
         {etat
           ? `Temps écoulé, mais la question reste ouverte — −${etat.cumul} pt${etat.cumul > 1 ? "s" : ""} pour l’instant.`
           : " "}
       </p>
       {etat && couches.vignette && <VignetteDeSaignee etat={etat} contenue />}
     </div>
+  );
+}
+
+/**
+ * « Réduire les animations » : le réglage du système, offert dans le jeu —
+ * l'application de Steam n'y donne pas accès (audit d'accessibilité du
+ * 20 novembre 2026). Il fait valoir les règles que le jeu applique déjà sous
+ * `prefers-reduced-motion`, voir lib/a11y/mouvement.ts.
+ */
+function ReduireLesAnimations() {
+  const reduit = useReglage(readMouvementReduit, false);
+  const [systeme] = useState(() => typeof window !== "undefined" && !!window.matchMedia?.(MEDIA_MOUVEMENT_REDUIT).matches);
+  return (
+    <Toggle
+      nu
+      on={reduit}
+      onChange={() => writeMouvementReduit(!reduit)}
+      icon="🐢"
+      tone="var(--candy-gold)"
+      label="Réduire les animations"
+      hint={
+        systeme
+          ? "Ton système le demande déjà : elles sont réduites, que ce soit coché ou non."
+          : "Les transitions, les envols et la frappe lettre à lettre s’arrêtent ; tout s’affiche à sa place."
+      }
+    />
   );
 }

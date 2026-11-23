@@ -58,7 +58,7 @@ const CIBLES: [CibleMacaron, string][] = [
 ];
 
 const champ = "w-full rounded-lg border-[3px] border-border bg-card px-2 py-1.5 text-xs font-bold";
-const etiquette = "text-[0.6rem] font-black uppercase tracking-[0.12em] text-muted-foreground";
+const etiquette = "text-[calc(0.6rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.12em] text-muted-foreground";
 
 /**
  * Le catalogue, éditable.
@@ -143,7 +143,7 @@ export function PanneauMacarons({
         <button
           type="button"
           onClick={ajouter}
-          className="candy-btn px-3 py-1 text-[0.7rem]"
+          className="candy-btn px-3 py-1 text-[calc(0.7rem*var(--echelle-texte,1))]"
           style={{ background: "var(--candy-magic)", borderColor: "#6f3fd0", color: "#150a2c" }}
         >
           + Nouveau
@@ -169,7 +169,7 @@ export function PanneauMacarons({
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-xs font-black">{x.texte || x.id}</span>
-                <span className="block truncate text-[0.65rem] text-muted-foreground">{phraseDuDeclencheur(x.quand)}</span>
+                <span className="block truncate text-[calc(0.65rem*var(--echelle-texte,1))] text-muted-foreground">{phraseDuDeclencheur(x.quand)}</span>
               </span>
             </button>
           </li>
@@ -222,7 +222,7 @@ export function PanneauMacarons({
             aria-invalid={!idValide}
           />
           {!idValide && (
-            <p className="-mt-2 text-[0.65rem] font-bold" style={{ color: "var(--candy-lose-texte)" }}>
+            <p className="-mt-2 text-[calc(0.65rem*var(--echelle-texte,1))] font-bold" style={{ color: "var(--candy-lose-texte)" }}>
               {(idEcrit ?? "").trim() === "" ? "Un macaron sans identifiant serait perdu au rechargement." : "Un autre macaron porte déjà cet identifiant."}
             </p>
           )}
@@ -280,7 +280,7 @@ export function PanneauMacarons({
               aria-label="Valeur"
             />
           </div>
-          <p className="rounded-lg border-2 border-dashed border-border px-2.5 py-1.5 text-[0.7rem] font-bold" style={{ background: "color-mix(in srgb, var(--candy-magic) 10%, var(--card))" }}>
+          <p className="rounded-lg border-2 border-dashed border-border px-2.5 py-1.5 text-[calc(0.7rem*var(--echelle-texte,1))] font-bold" style={{ background: "color-mix(in srgb, var(--candy-magic) 10%, var(--card))" }}>
             {phraseDuDeclencheur(m.quand)}
           </p>
 
@@ -292,7 +292,7 @@ export function PanneauMacarons({
                 type="button"
                 onClick={() => poser({ cible: v })}
                 aria-pressed={m.cible === v}
-                className="rounded-lg border-2 px-2 py-1 text-[0.7rem] font-bold"
+                className="rounded-lg border-2 px-2 py-1 text-[calc(0.7rem*var(--echelle-texte,1))] font-bold"
                 style={
                   m.cible === v
                     ? { background: "var(--candy-magic)", borderColor: "#6f3fd0", color: "#150a2c" }
@@ -343,7 +343,7 @@ export function PanneauMacarons({
           <p className={etiquette}>Position</p>
           <div className="grid grid-cols-3 gap-2">
             {(["x", "y", "rotation"] as const).map((axe) => (
-              <label key={axe} className="flex flex-col gap-1 text-[0.65rem] font-bold text-muted-foreground">
+              <label key={axe} className="flex flex-col gap-1 text-[calc(0.65rem*var(--echelle-texte,1))] font-bold text-muted-foreground">
                 {axe}
                 <input
                   className={champ}
@@ -354,24 +354,24 @@ export function PanneauMacarons({
               </label>
             ))}
           </div>
-          <label className="flex items-center gap-2 text-[0.7rem] text-muted-foreground">
+          <label className="flex items-center gap-2 text-[calc(0.7rem*var(--echelle-texte,1))] text-muted-foreground">
             <input type="checkbox" checked={forcer} onChange={(e) => onForcer(e.target.checked)} style={{ accentColor: "var(--candy-magic)" }} />
             le montrer même si la partie ne le déclenche pas — pour le placer
           </label>
-          <p className="text-[0.65rem] leading-snug text-muted-foreground">
+          <p className="text-[calc(0.65rem*var(--echelle-texte,1))] leading-snug text-muted-foreground">
             Le côté du joueur adverse est le miroir de celui-ci : régler <span className="font-mono">x</span> règle les deux.
             On peut aussi attraper le macaron sur la scène.
           </p>
 
           <div className="grid grid-cols-2 gap-2 pt-1">
-            <button type="button" onClick={dupliquer} className="candy-btn bg-card px-3 py-1.5 text-[0.7rem]">
+            <button type="button" onClick={dupliquer} className="candy-btn bg-card px-3 py-1.5 text-[calc(0.7rem*var(--echelle-texte,1))]">
               Dupliquer
             </button>
             <button
               type="button"
               onClick={supprimer}
               disabled={macarons.length <= 1}
-              className="candy-btn bg-card px-3 py-1.5 text-[0.7rem] disabled:opacity-40"
+              className="candy-btn bg-card px-3 py-1.5 text-[calc(0.7rem*var(--echelle-texte,1))] disabled:opacity-40"
               style={{ borderColor: "var(--candy-lose)", color: "var(--candy-lose-texte)" }}
             >
               Supprimer

@@ -440,7 +440,7 @@ function Classement({
 
       <table className="candy-card w-full overflow-hidden text-sm" aria-label="Classement complet">
         <thead>
-          <tr className="text-left text-[0.65rem] font-black uppercase tracking-[0.16em] text-muted-foreground">
+          <tr className="text-left text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.16em] text-muted-foreground">
             <th className="px-4 py-3">Rang</th>
             <th className="px-4 py-3">Joueur</th>
             <th className="px-4 py-3 text-right">Points</th>
@@ -598,13 +598,13 @@ function CahierDeClasse({
 }) {
   return (
     <div className="candy-card mt-10 overflow-x-auto p-5">
-      <h2 className="mb-3 text-[0.7rem] font-black uppercase tracking-[0.2em] text-muted-foreground">Le cahier de classe</h2>
+      <h2 className="mb-3 text-[calc(0.7rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.2em] text-muted-foreground">Le cahier de classe</h2>
       <table className="border-separate border-spacing-1.5" aria-label="Qui a eu quoi, question par question">
         <thead>
           <tr>
             <th />
             {recap.map((l, i) => (
-              <th key={l.question.id} scope="col" className="text-[0.65rem] font-black text-muted-foreground">
+              <th key={l.question.id} scope="col" className="text-[calc(0.65rem*var(--echelle-texte,1))] font-black text-muted-foreground">
                 Q{i + 1}
               </th>
             ))}

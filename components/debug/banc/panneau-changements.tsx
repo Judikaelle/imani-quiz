@@ -34,7 +34,7 @@ export function PanneauChangements({
     return (
       <div className="flex flex-col gap-2">
         <h2 className="text-lg font-black">Rien de changé</h2>
-        <p className="text-[0.7rem] leading-snug text-muted-foreground">
+        <p className="text-[calc(0.7rem*var(--echelle-texte,1))] leading-snug text-muted-foreground">
           Le réglage en cours est celui du profil chargé. Tourne un curseur, et ce qui aura bougé
           s&apos;écrira ici — avec de quoi le remettre, un par un.
         </p>
@@ -51,7 +51,7 @@ export function PanneauChangements({
         <button
           type="button"
           onClick={onToutRemettre}
-          className="shrink-0 rounded-lg border-2 border-border bg-card px-2 py-1 text-[0.65rem] font-bold text-muted-foreground"
+          className="shrink-0 rounded-lg border-2 border-border bg-card px-2 py-1 text-[calc(0.65rem*var(--echelle-texte,1))] font-bold text-muted-foreground"
         >
           tout remettre
         </button>
@@ -62,9 +62,9 @@ export function PanneauChangements({
           <li key={d.chemin} className="flex items-center gap-2 rounded-lg border-2 border-border bg-card px-2.5 py-1.5">
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="truncate text-xs font-bold">{d.nom}</span>
-              {d.ou && <span className="truncate text-[0.65rem] text-muted-foreground">{d.ou}</span>}
+              {d.ou && <span className="truncate text-[calc(0.65rem*var(--echelle-texte,1))] text-muted-foreground">{d.ou}</span>}
             </span>
-            <span className="shrink-0 text-right font-mono text-[0.65rem] leading-tight">
+            <span className="shrink-0 text-right font-mono text-[calc(0.65rem*var(--echelle-texte,1))] leading-tight">
               <span className="block text-muted-foreground line-through">{d.avant}</span>
               <span className="block" style={{ color: "var(--candy-gold)" }}>
                 {d.apres}
@@ -78,7 +78,7 @@ export function PanneauChangements({
                 onClick={() => onChange(remettre(reference, reglage, d.chemin))}
                 title={`Remettre ${d.nom} à ${d.avant}`}
                 aria-label={`Remettre ${d.nom}${d.ou ? ` — ${d.ou}` : ""} à ${d.avant}`}
-                className="shrink-0 rounded border-2 border-border px-1.5 py-0.5 text-[0.6rem] font-bold text-muted-foreground"
+                className="shrink-0 rounded border-2 border-border px-1.5 py-0.5 text-[calc(0.6rem*var(--echelle-texte,1))] font-bold text-muted-foreground"
               >
                 ↩
               </button>

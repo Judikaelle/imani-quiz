@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { runInNewContext } from "node:vm";
 import {
@@ -16,6 +16,7 @@ import {
   feuilleDApparence,
   FONDS,
   scriptDApparence,
+  TAILLES_DE_TEXTE,
   finDuChrono,
   teinteDuChrono,
   TOUCHES,
@@ -143,6 +144,73 @@ describe("le script d'avant hydratation", () => {
         document: { documentElement: { setAttribute: () => {} } },
       }),
     );
+  });
+});
+
+/**
+ * La taille du texte et la réduction des animations, réglables dans le jeu.
+ *
+ * Il n'y avait ni l'un ni l'autre : grossir passait par le zoom du
+ * navigateur, réduire les animations par le réglage du système — deux
+ * endroits que tout le monde ne connaît pas, et que l'application de Steam
+ * ne montre pas (audit d'accessibilité du 20 novembre 2026). Les deux se
+ * posent sur <html> avant la première image, comme le fond.
+ */
+describe("la taille du texte et le mouvement réduit", () => {
+  it("chaque taille proposée a son échelle", () => {
+    const feuille = feuilleDApparence();
+    assert.equal(TAILLES_DE_TEXTE[0], 100, "la première taille est la taille d'origine");
+    for (const t of TAILLES_DE_TEXTE.slice(1)) {
+      assert.ok(feuille.includes(`html[${ATTRIBUTS.texte}="${t}"]{--echelle-texte:${t / 100}}`), `${t} % sans règle`);
+    }
+  });
+
+  /*
+   * LE TEXTE GRANDIT, PAS LA MISE EN PAGE. La première version agrandissait la
+   * racine : tout ce qui est mesuré en rem grandissait avec — marges, figures,
+   * colonnes —, mais pas les points de rupture, que le navigateur compte dans
+   * sa taille à lui. À 150 %, la royale à vingt-cinq gardait ses trois colonnes
+   * de figures, devenues énormes, et les propositions s'écrivaient lettre par
+   * lettre dans ce qui restait au milieu. Seules les tailles de texte suivent
+   * l'échelle.
+   */
+  it("ne touche pas à la taille de la racine", () => {
+    assert.doesNotMatch(feuilleDApparence(), /html\[data-taille-texte="\d+"\]\{font-size/);
+  });
+
+  it("fait suivre l'échelle aux tailles de texte de Tailwind", () => {
+    const feuille = feuilleDApparence();
+    for (const [nom, rem] of [["xs", 0.75], ["sm", 0.875], ["base", 1], ["2xl", 1.5], ["6xl", 3.75]] as const) {
+      assert.ok(feuille.includes(`--text-${nom}:calc(${rem}rem * var(--echelle-texte, 1))`), `--text-${nom}`);
+    }
+  });
+
+  it("et aux petites tailles écrites en dur dans les écrans", () => {
+    // Les étiquettes à 0,6 – 0,7 rem sont celles qui ont le plus besoin de grandir.
+    const racine = join(import.meta.dirname, "..");
+    const fichiers = (d: string): string[] =>
+      readdirSync(d).flatMap((n) => {
+        const c = join(d, n);
+        if (statSync(c).isDirectory()) return fichiers(c);
+        return /\.tsx?$/.test(n) && !n.includes(".test.") ? [c] : [];
+      });
+    const fautifs = ["components", "app", "lib"]
+      .flatMap((d) => fichiers(join(racine, d)))
+      .filter((f) => /text-\[0\.\d+rem\]/.test(readFileSync(f, "utf8")))
+      .map((f) => f.replace(racine, ""));
+    assert.deepEqual(fautifs, []);
+  });
+
+  it("le script d'avant hydratation les pose", () => {
+    const attributs = jouer({ [CLES_D_APPARENCE.texte]: "130", [CLES_D_APPARENCE.mouvement]: "reduit" });
+    assert.equal(attributs[ATTRIBUTS.texte], "130");
+    assert.equal(attributs[ATTRIBUTS.mouvement], "reduit");
+  });
+
+  it("et ignore une valeur qu'aucune règle ne lit", () => {
+    const attributs = jouer({ [CLES_D_APPARENCE.texte]: "400", [CLES_D_APPARENCE.mouvement]: "tourbillon" });
+    assert.equal(attributs[ATTRIBUTS.texte], undefined);
+    assert.equal(attributs[ATTRIBUTS.mouvement], undefined);
   });
 });
 

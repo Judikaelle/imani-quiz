@@ -81,7 +81,7 @@ export function ClassementEnDirect({
 
   return (
     <section aria-label="Classement" className="flex min-w-0 flex-col" data-classement-en-direct="">
-      <p className="mb-2 text-[0.7rem] font-black uppercase tracking-[0.2em] text-muted-foreground">Classement</p>
+      <p className="mb-2 text-[calc(0.7rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.2em] text-muted-foreground">Classement</p>
       <EnTeteDeLaCourse course={course} t={t} username={username} />
       <ol
         className="relative rounded-3xl transition-shadow"
@@ -145,7 +145,7 @@ export function ClassementEnDirect({
               <span className="relative font-mono text-sm font-black text-muted-foreground">
                 {rang}
                 {apres && bouge !== 0 && (
-                  <span className="absolute -top-2.5 left-0 text-[0.6rem]" style={{ color: bouge > 0 ? "var(--candy-win-texte)" : "var(--candy-lose-texte)" }}>
+                  <span className="absolute -top-2.5 left-0 text-[calc(0.6rem*var(--echelle-texte,1))]" style={{ color: bouge > 0 ? "var(--candy-win-texte)" : "var(--candy-lose-texte)" }}>
                     {bouge > 0 ? `▲${bouge}` : `▼${-bouge}`}
                   </span>
                 )}

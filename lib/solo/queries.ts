@@ -10,6 +10,7 @@ import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
 import { type BilanSeance, scoreSeance } from "@/lib/solo/scoring";
 import { SeanceVide } from "@/lib/solo/echec-de-creation";
+import { facteurDeLecture } from "@/lib/solo/rythme";
 import { choixRecevable } from "@/lib/quiz/choix";
 import { type Confidence, estConfiance } from "@/lib/quiz/confidence";
 import { answerMatches } from "@/lib/quiz/match";
@@ -66,6 +67,8 @@ export interface EtatSolo {
   questionElapsedMs: number | null;
   /** Le menu de pause a arrêté le chrono : `questionElapsedMs` ne bouge plus. */
   enPause: boolean;
+  /** Le facteur de lecture de la séance : 1, 1,5 ou 2 — voir lib/solo/rythme.ts. */
+  lecture: number;
   /** Posée dès que la certitude est engagée, ou la grâce écoulée — jamais avant. */
   corrige: CorrigeSolo | null;
   /** Points acquis jusqu'ici, corrigé compris. */
@@ -95,7 +98,7 @@ export const SOLO_RATTRAPAGE_MAX = 20;
 export async function creerSeanceSurQuestions(
   username: string,
   questionIds: string[],
-  options: { timerSeconds?: number; debug?: boolean } = {},
+  options: { timerSeconds?: number; lecture?: number; debug?: boolean } = {},
 ): Promise<{ id: string }> {
   const retenues = questionIds.slice(0, SOLO_RATTRAPAGE_MAX);
   if (retenues.length === 0) throw new Error("Aucune erreur à rejouer.");
@@ -108,7 +111,8 @@ export async function creerSeanceSurQuestions(
       questionIds: retenues,
       theme: null,
       timerSeconds: options.timerSeconds ?? DUEL_TIMER_SECONDS,
-      questionStartedAt: nextWholeSecond(Date.now() + (await lectureDeLaQuestion(retenues[0]))),
+      lecture: options.lecture ?? null,
+      questionStartedAt: nextWholeSecond(Date.now() + (await lectureDeLaQuestion(retenues[0], options.lecture))),
       debug: options.debug ?? false,
     })
     .returning()
@@ -122,14 +126,15 @@ export async function creerSeanceSurQuestions(
  * Même règle qu'en duel, et la même fonction : la longueur de l'énoncé décide.
  * Le navigateur l'applique au même texte et tombe sur le même instant.
  */
-async function lectureDeLaQuestion(questionId: string | undefined): Promise<number> {
-  if (!questionId) return lectureDe("");
-  return lectureDe((await getQuestionsByIds([questionId])).get(questionId)?.question ?? "");
+async function lectureDeLaQuestion(questionId: string | undefined, lecture?: number | null): Promise<number> {
+  const facteur = facteurDeLecture(lecture);
+  if (!questionId) return lectureDe("", facteur);
+  return lectureDe((await getQuestionsByIds([questionId])).get(questionId)?.question ?? "", facteur);
 }
 
 export async function creerSeance(
   username: string,
-  options: { count: number; theme: string | null; timerSeconds?: number },
+  options: { count: number; theme: string | null; timerSeconds?: number; lecture?: number },
 ): Promise<{ id: string }> {
   const count = Math.min(50, Math.max(1, Math.floor(options.count)));
   // Comme en duel : un compte de démonstration ne touche jamais
@@ -152,9 +157,10 @@ export async function creerSeance(
       questionIds,
       theme,
       timerSeconds: options.timerSeconds ?? DUEL_TIMER_SECONDS,
+      lecture: options.lecture ?? null,
       // Le départ est daté en avance, comme en duel : l'énoncé s'écrit
       // pendant ce temps, les propositions arrivent à zéro avec le chrono.
-      questionStartedAt: nextWholeSecond(Date.now() + (await lectureDeLaQuestion(questionIds[0]))),
+      questionStartedAt: nextWholeSecond(Date.now() + (await lectureDeLaQuestion(questionIds[0], options.lecture))),
     })
     .returning()
     .get();
@@ -350,7 +356,7 @@ export async function suivanteSolo(id: string, username: string): Promise<void> 
     .set({
       currentIndex: suivant,
       pauseDepuis: null,
-      questionStartedAt: nextWholeSecond(Date.now() + (await lectureDeLaQuestion(seance.questionIds[suivant]))),
+      questionStartedAt: nextWholeSecond(Date.now() + (await lectureDeLaQuestion(seance.questionIds[suivant], seance.lecture))),
     })
     .where(and(eq(soloSession.id, id), eq(soloSession.currentIndex, seance.currentIndex)))
     .run();
@@ -429,6 +435,7 @@ export async function lireSeance(id: string, username: string): Promise<EtatSolo
     question: question ? withoutSolution(question) : null,
     questionElapsedMs: ecoule,
     enPause: seance.pauseDepuis !== null,
+    lecture: facteurDeLecture(seance.lecture),
     corrige:
       reglee && question
         ? // Hors délai, une proposition choisie mais jamais engagée ne compte

@@ -775,7 +775,7 @@ export function DuelReveal({
               avant même de voir les réponses, c'est savoir que personne n'a
               trouvé — et le projecteur n'a plus rien à révéler. */}
           {script.label && shown.answer && (
-            <span className="duel-rise mr-1 text-[0.65rem] font-black uppercase tracking-widest" style={{ color: enTexte(mood.tone) }}>
+            <span className="duel-rise mr-1 text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-widest" style={{ color: enTexte(mood.tone) }}>
               {script.label}
             </span>
           )}
@@ -877,7 +877,7 @@ export function DuelReveal({
             className={`${entree("reponse")} candy-card flex min-w-0 flex-col items-center justify-center gap-3 overflow-hidden px-5 py-4 text-center`}
             style={stylePlacement(placements.reponse)}
           >
-            <p className="text-[0.65rem] font-black uppercase tracking-[0.25em] text-muted-foreground">La bonne réponse</p>
+            <p className="text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.25em] text-muted-foreground">La bonne réponse</p>
             {shown.answer ? (
               <>
                 {/* Le corps suit la longueur : le corpus mêle des réponses

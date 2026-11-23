@@ -36,6 +36,7 @@ import type { LigneDeRecap } from "@/lib/multi/etat";
 import type { Frise, Histoire, Vedette } from "@/lib/multi/reveal";
 import { CHUTE_PAR_FIGURE_MS, VEDETTE_EN_PLACE_MS } from "@/lib/multi/reveal";
 import type { Trappes } from "@/lib/multi/trappes";
+import { mouvementReduit } from "@/lib/a11y/mouvement";
 
 /**
  * L'Arène : le projecteur de trois à huit, dans l'hémicycle — voir
@@ -143,7 +144,7 @@ export function SceneArene({
     const el = racine.current;
     if (!el) return;
     const peintre = peintreDe(el, plan);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (mouvementReduit()) {
       // Sous mouvement réduit, pas d'interpolation : la salle suit le battement de l'horloge.
       let dernier = -1;
       const id = setInterval(() => {

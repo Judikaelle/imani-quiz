@@ -635,7 +635,7 @@ export function TourDeQuestion({
                       }`}
                     >
                       <span className="text-3xl leading-none">{opt.emoji}</span>
-                      <span className="text-center text-[0.7rem] font-extrabold leading-tight sm:text-xs">{opt.label}</span>
+                      <span className="text-center text-[calc(0.7rem*var(--echelle-texte,1))] font-extrabold leading-tight sm:text-xs">{opt.label}</span>
                     </button>
                   );
                 })}

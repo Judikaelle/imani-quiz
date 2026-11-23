@@ -47,9 +47,15 @@ const FRAPPE_DEBUT_MS = 200;
 /** Au-delà, une question courte s'écrirait au ralenti. */
 const FRAPPE_MAX_MS_PAR_CARACTERE = 110;
 
-/** Combien de temps l'énoncé de CE texte met à s'écrire. */
-export function frappeDe(texte: string): number {
-  return Math.min(FRAPPE_MAX_MS, Math.ceil(texte.length * MS_PAR_CARACTERE));
+/**
+ * Combien de temps l'énoncé de CE texte met à s'écrire.
+ *
+ * `facteur` ralentit la lecture : 1,5 pour une lecture posée, 2 pour une
+ * lecture lente — le rythme d'une séance d'entraînement (lib/solo/rythme.ts).
+ * Partout ailleurs, il vaut 1.
+ */
+export function frappeDe(texte: string, facteur = 1): number {
+  return Math.min(FRAPPE_MAX_MS, Math.ceil(texte.length * MS_PAR_CARACTERE)) * facteur;
 }
 
 /**
@@ -60,8 +66,8 @@ export function frappeDe(texte: string): number {
  * lue quand le chrono partait — et c'est alors la vitesse de lecture qu'on
  * mesurait, pas le savoir.
  */
-export function lectureDe(texte: string): number {
-  return FRAPPE_DEBUT_MS + frappeDe(texte) + LECTURE_PAUSE_MS;
+export function lectureDe(texte: string, facteur = 1): number {
+  return FRAPPE_DEBUT_MS + frappeDe(texte, facteur) + LECTURE_PAUSE_MS * facteur;
 }
 
 /**

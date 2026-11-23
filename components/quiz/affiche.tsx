@@ -128,7 +128,7 @@ export function Tuile({
   if (large) {
     return (
       <div className="tuile-de-reglage candy-card col-span-full grid items-center gap-x-5 gap-y-2 p-4 md:grid-cols-[9rem_minmax(0,1fr)]">
-        <h3 className="text-[0.65rem] font-black uppercase tracking-[0.16em] text-muted-foreground">{nom}</h3>
+        <h3 className="text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.16em] text-muted-foreground">{nom}</h3>
         <div className="flex min-w-0 flex-col gap-2">
           {children}
           {note && <p className="text-xs font-bold text-muted-foreground">{note}</p>}
@@ -138,7 +138,7 @@ export function Tuile({
   }
   return (
     <div className="tuile-de-reglage candy-card flex min-w-0 flex-col items-center gap-2 p-3 text-center">
-      <h3 className="text-[0.65rem] font-black uppercase tracking-[0.16em] text-muted-foreground">{nom}</h3>
+      <h3 className="text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.16em] text-muted-foreground">{nom}</h3>
       {valeur !== undefined && (
         <span className="flex items-center gap-2 text-4xl leading-none" style={{ fontFamily: "var(--font-display)" }}>
           {valeur}

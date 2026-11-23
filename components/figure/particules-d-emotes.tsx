@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { sonnerEmote } from "@/lib/figure/sons-d-emotes";
+import { mouvementReduit } from "@/lib/a11y/mouvement";
 
 /**
  * Chaque emote a son animation : des particules sur une toile posée au-dessus
@@ -190,7 +191,7 @@ export function ParticulesDEmotes({
   }, []);
 
   useEffect(() => {
-    const calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const calme = mouvementReduit();
     let nouvelles = false;
     for (const [qui, emote] of emotes) {
       const avant = vues.current.get(qui) ?? null;

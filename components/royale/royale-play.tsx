@@ -905,7 +905,7 @@ function FinDeRoyale({
 
       <table className="candy-card w-full overflow-hidden text-sm" aria-label="Classement de la royale">
         <thead>
-          <tr className="text-left text-[0.65rem] font-black uppercase tracking-[0.16em] text-muted-foreground">
+          <tr className="text-left text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.16em] text-muted-foreground">
             <th className="px-4 py-3">Rang</th>
             <th className="px-4 py-3">Joueur</th>
             <th className="px-4 py-3 text-right">Fin</th>

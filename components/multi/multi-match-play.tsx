@@ -42,6 +42,7 @@ import { setPartieEnCours, statutEnJeu } from "@/lib/nav/partie";
 import { NAV_BACK } from "@/lib/nav/transition";
 import { libelleDesMatieres } from "@/lib/quiz/matieres";
 import { useSondage } from "@/lib/reseau/sondage";
+import { mouvementReduit } from "@/lib/a11y/mouvement";
 
 /**
  * Les Playoffs à plusieurs : une suite de manches (des MultiPlay ordinaires),
@@ -87,7 +88,7 @@ function MatchTracker({
           return (
             <span
               key={r.round}
-              className="flex size-6 items-center justify-center rounded-full border-2 text-[0.65rem] font-black"
+              className="flex size-6 items-center justify-center rounded-full border-2 text-[calc(0.65rem*var(--echelle-texte,1))] font-black"
               style={{
                 borderColor: jaiGagne ? "var(--candy-gold)" : isCurrent ? "var(--candy-p1)" : "var(--border)",
                 background: jaiGagne ? "var(--candy-gold)" : "transparent",
@@ -462,7 +463,7 @@ function MultiMatchSummary({
 
   useEffect(() => {
     if (!jaiGagne) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (mouvementReduit()) return;
     let cancelled = false;
     const timers: ReturnType<typeof setTimeout>[] = [];
     import("canvas-confetti").then(({ default: confetti }) => {
@@ -502,7 +503,7 @@ function MultiMatchSummary({
 
       <table className="candy-card mb-8 w-full overflow-hidden text-sm" aria-label="Classement du match">
         <thead>
-          <tr className="text-left text-[0.65rem] font-black uppercase tracking-[0.16em] text-muted-foreground">
+          <tr className="text-left text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.16em] text-muted-foreground">
             <th className="px-4 py-3">Joueur</th>
             <th className="px-4 py-3 text-right">Manches gagnées</th>
           </tr>
@@ -540,7 +541,7 @@ function MultiMatchSummary({
                     {r.round}
                   </span>
                   <span className="truncate text-sm font-black">{r.theme ? libelleDesMatieres(r.theme, (s) => themeNames.get(s)) : "Culture générale"}</span>
-                  <span className="ml-auto shrink-0 text-[0.7rem] font-black" style={{ color: filet }}>
+                  <span className="ml-auto shrink-0 text-[calc(0.7rem*var(--echelle-texte,1))] font-black" style={{ color: filet }}>
                     {r.status === "abandoned" ? "Abandonnée" : r.winner ? playerName(r.winner) : "Partagée"}
                   </span>
                 </div>
