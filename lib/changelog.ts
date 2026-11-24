@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.88.3",
+    date: "2026-11-24",
+    heure: "21:18",
+    pousseur: "Pierre",
+    title: "Quinze dessins de plus, pour des questions moyennes",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Quinze dessins de plus**&nbsp;: 116 questions du corpus en ont un, et pour la première fois des questions de niveau moyen. Les quinze titres d’Agostini sur deux étagères, les 94 éléments naturels dont onze nés de la radioactivité, le grêlon de Syracuse parti de 27, le patron du dodécaèdre et ses douze faces, cent vingt bâtonnets de la rétine pour cinq cônes. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+      },
+    ],
+  },
+  {
     version: "0.88.2",
     date: "2026-11-24",
     heure: "20:50",
