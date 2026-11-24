@@ -123,4 +123,21 @@ export const DESSIN_DU_CORPUS: Readonly<Record<string, string>> = {
   "3d813259-cbf8-4087-b55f-426c231bb51a": "sonarecho", // Quelle paire réunit deux groupes d'animaux sans proche parenté qui ont, chacun d
   "9a16a7c6-e098-4a5d-bdec-ce59c6176892": "sportcurling", // Quel sport d'hiver consiste à faire glisser des pierres de granit sur une piste 
   "5f4c7022-6de6-4f9d-b691-2a19d04f7c02": "zeroabsolu", // Quelle est la température du zéro absolu, exprimée en degrés Celsius ?
+
+  // Dessinés pour elles (lib/dessins/lots/lot-08).
+  "7c10ebc9-abc2-495e-9a90-eceee983d54d": "baikaleau", // Quel lac, le plus profond du monde avec plus de 1 600 mètres, contient à lui seu
+  "54f49c19-64ec-4814-b0b9-8f3a191dc26f": "bioretine", // La rétine humaine compte environ 120 millions de bâtonnets. Combien compte-t-ell
+  "12dde886-4378-4415-bb4c-9add2c167cdc": "bioserpent", // Combien de vertèbres possède, approximativement, un serpent ?
+  "4c4a17cc-33ee-4599-b715-6c64b0e02216": "chimiec14", // Quelle est la demi-vie (période radioactive) du carbone-14, isotope utilisé pour
+  "8818f956-95ed-4bd7-b144-7b9cc9237f4d": "chimienaturels", // Environ combien d'éléments chimiques existent à l'état naturel sur Terre ?
+  "044d1cdc-adf5-47b8-9984-1932ae11e13a": "ecopareto", // Quel économiste et sociologue italien est à l'origine du principe empirique selo
+  "1e7daa36-fde0-4316-bfcf-8cacab447b32": "goncourtdix", // Quelle académie littéraire, née du testament d'un écrivain du XIXe siècle, réuni
+  "2aaf1205-9f5d-461b-9fb7-53a0bc4b525f": "mathdodeca", // Quel est le seul solide de Platon dont les faces sont des pentagones réguliers ?
+  "0611625b-a1bc-4089-975b-9adb293f98ac": "mathsyracuse", // Comment appelle-t-on la conjecture non résolue selon laquelle, en appliquant rép
+  "6827f1a7-3d0b-416f-b676-432f667c8d95": "motoagostini", // Quel pilote moto détient le record absolu du plus grand nombre de titres de cham
+  "1592467d-9fe5-41fd-82b3-fd91dfab1bb5": "physboyle", // Quelle loi physique énonce qu'à température constante, la pression et le volume 
+  "5520392f-5b36-4a51-813d-d0074c69cd5a": "rallyeloeb", // Quel pilote a remporté neuf titres consécutifs de champion du monde des rallyes 
+  "68b28d50-bd9e-44fe-abd2-54f19b71452b": "sportbrady", // Quel quarterback américain détient le record du plus grand nombre de victoires a
+  "a562cf93-7a33-4b3a-97d8-438a46a41ef2": "tunnelgothard", // Inauguré en 2016 et long de 57,1 km, quel est le plus long tunnel ferroviaire du
+  "52c69b0a-2ff1-409a-91af-011597b1ea2d": "vivantdomaines", // Combien de domaines du vivant la classification de Carl Woese (1990) distingue-t
 };
