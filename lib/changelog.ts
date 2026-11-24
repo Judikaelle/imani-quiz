@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.86.2",
+    date: "2026-11-24",
+    heure: "13:20",
+    pousseur: "Pierre",
+    title: "Le lot 6 d’astuces est écrit",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Le lot 6 est écrit**&nbsp;: 205 questions moyennes et 45 expertes. 195 avaient une astuce trop longue pour s’afficher en entier&nbsp;: la plupart gardent leur accroche, resserrée sous cent caractères, les autres en changent quand elle était fausse ou redisait la réponse. 237 astuces, 13 laissées vides avec leur raison, et 36 informations refaites — surtout des capitales et des drapeaux qui ne faisaient que répéter la réponse. Cinq agents l’ont écrit, cinq autres l’ont relu pour le contredire&nbsp;; 11 réserves et 1 fait à vérifier attendent une personne dans Debug › Astuces.",
+      },
+    ],
+  },
+  {
     version: "0.86.1",
     date: "2026-11-24",
     heure: "10:15",
