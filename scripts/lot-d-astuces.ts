@@ -12,6 +12,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { QuestionDuCorpus } from "@/lib/corpus/csv";
+import { corpsDe } from "@/lib/corpus/application";
 import { type AstuceRendue, besoin, lot, verifierLot } from "@/lib/corpus/lots";
 
 const [commande, brut] = process.argv.slice(2);
@@ -32,7 +33,7 @@ if (commande === "sortir") {
   const dossier = join("data", "corpus", "astuces");
   mkdirSync(dossier, { recursive: true });
   const fichier = join(dossier, `lot-${nn}-a-faire.json`);
-  const info = (q: QuestionDuCorpus) => (q.explanation ?? "").split(/\n\s*\nSource/)[0].trim();
+  const info = (q: QuestionDuCorpus) => corpsDe(q.explanation);
   writeFileSync(
     fichier,
     JSON.stringify(

@@ -144,6 +144,31 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.86.1",
+    date: "2026-11-24",
+    heure: "10:15",
+    pousseur: "Pierre",
+    title: "Les lots d’astuces se relisent, puis s’appliquent",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Debug › Astuces&nbsp;: relire un lot avant qu’il parte.** Les agents qui écrivent les astuces signalent ce qu’ils ne tranchent pas seuls — une réserve, un fait à vérifier. Chaque entrée signalée se montre avec sa question, sa réponse, l’information affichée avant, et trois gestes&nbsp;: **garder**, **corriger**, **écarter**. Trancher n’écrit que la décision&nbsp;: aucune question ne change pour les joueurs.",
+      },
+      {
+        kind: "ajout",
+        text: "**`npm run astuces:appliquer -- N`** écrit un lot relu dans la base de questions. À blanc par défaut, il dit ce qui partirait&nbsp;; `--ecrire` exige une sauvegarde de moins de deux heures. Il écrit ce qui a été gardé ou corrigé, et les entrées sans signalement que personne n’a écartées. Une question retouchée depuis l’export du lot est laissée, et dite. Chaque écriture part au journal des retouches, avant et après, avec le numéro du lot.",
+      },
+      {
+        kind: "correctif",
+        text: "**Une information réécrite garde la source de l’explication.** La moitié du corpus écrit «&nbsp;Source&nbsp;: …&nbsp;» à la suite de la dernière phrase, sans ligne vide&nbsp;; les lots ne reconnaissaient que l’autre forme, et 34 explications des lots 1 à 4 auraient perdu leur source. Vu en appliquant le lot 4 sur une copie de la base, avant que rien ne parte.",
+      },
+      {
+        kind: "ajout",
+        text: "**Le lot 5 est écrit**&nbsp;: 250 questions moyennes de plus, 241 astuces et 9 laissées vides avec leur raison. Cinq agents l’ont écrit, cinq autres l’ont relu pour le contredire. 11 réserves et 2 faits à vérifier attendent une personne dans Debug › Astuces.",
+      },
+    ],
+  },
+  {
     version: "0.86.0",
     date: "2026-11-23",
     heure: "19:40",
