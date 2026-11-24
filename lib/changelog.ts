@@ -146,13 +146,17 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.86.2",
     date: "2026-11-24",
-    heure: "13:20",
+    heure: "13:50",
     pousseur: "Pierre",
-    title: "Le lot 6 d’astuces est écrit",
+    title: "Les lots 6 et 7 d’astuces sont écrits",
     entries: [
       {
         kind: "ajout",
         text: "**Le lot 6 est écrit**&nbsp;: 205 questions moyennes et 45 expertes. 195 avaient une astuce trop longue pour s’afficher en entier&nbsp;: la plupart gardent leur accroche, resserrée sous cent caractères, les autres en changent quand elle était fausse ou redisait la réponse. 237 astuces, 13 laissées vides avec leur raison, et 36 informations refaites — surtout des capitales et des drapeaux qui ne faisaient que répéter la réponse. Cinq agents l’ont écrit, cinq autres l’ont relu pour le contredire&nbsp;; 11 réserves et 1 fait à vérifier attendent une personne dans Debug › Astuces.",
+      },
+      {
+        kind: "ajout",
+        text: "**Le lot 7 est écrit**&nbsp;: 250 questions expertes, aucune n’avait d’astuce. 235 en ont une, 15 restent vides — des noms propres et des dates sans prise. Les relectures ont surtout repris des étymologies et des attributions&nbsp;: l’identité des entiers est de Bachet, pas de Bézout&nbsp;; Xenogears est de Square, pas de Monolith Soft. 3 réserves attendent une personne.",
       },
     ],
   },
