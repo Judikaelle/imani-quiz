@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.88.1",
+    date: "2026-11-24",
+    heure: "19:40",
+    pousseur: "Pierre",
+    title: "La proposition d’une relecture se prend d’un geste",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Debug › Astuces&nbsp;: «&nbsp;Prendre la proposition&nbsp;».** Quand une relecture propose une autre astuce, le bouton la recopie dans «&nbsp;Corriger&nbsp;», à garder d’un clic ou à retoucher avant&nbsp;; quand elle propose de n’en mettre aucune, il écarte l’entrée. Les 207 réserves du lot 1 en portent toutes une — 163 astuces et 44 «&nbsp;pas d’astuce&nbsp;» —, qu’il fallait jusqu’ici recopier à la main.",
+      },
+    ],
+  },
+  {
     version: "0.88.0",
     date: "2026-11-24",
     heure: "19:00",

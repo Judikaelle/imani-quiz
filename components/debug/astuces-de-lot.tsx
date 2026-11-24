@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import { trancherAstuceAction } from "@/app/debug/actions";
 import { DateLocale } from "@/components/ui/date-locale";
-import { corpsDe, DECISION_LABELS, type Decision, type Vue } from "@/lib/corpus/application";
+import { corpsDe, type Decision, DECISION_LABELS, propositionDe, type Vue } from "@/lib/corpus/application";
 import { type AstuceRendue, LONGUEUR_MAX_ASTUCE, LONGUEUR_MAX_INFORMATION } from "@/lib/corpus/lots";
 import { playerName } from "@/lib/duel/display";
 
@@ -174,6 +174,12 @@ function CarteDAstuce({ lot, e }: { lot: number; e: EntreeAffichee }) {
   const [astuce, setAstuce] = useState((sort?.decision === "corrigee" ? sort.astuce : r.astuce) ?? "");
   const [information, setInformation] = useState((sort?.decision === "corrigee" ? sort.information : r.information) ?? "");
   const appliquee = Boolean(sort?.appliqueeLeMs);
+  // Ce que la relecture propose à la place, quand sa réserve le dit. « Pas
+  // d'astuce » ne se prend que pour une question qui n'en a pas : écarter
+  // l'entrée la laisse alors telle quelle, sans astuce — ailleurs, écarter
+  // garderait l'ancienne.
+  const proposition = propositionDe(r.pourPierre);
+  const prendreLeVide = proposition && "vide" in proposition && !q?.astuce;
 
   const envoyer = (decision: Decision, correction: { astuce: string; information: string } | null = null) =>
     demarrer(async () => {
@@ -311,6 +317,26 @@ function CarteDAstuce({ lot, e }: { lot: number; e: EntreeAffichee }) {
               <Bouton enCours={enCours} ton="var(--candy-lose)" onClick={() => envoyer("ecartee")} actif={sort?.decision === "ecartee"}>
                 Écarter
               </Bouton>
+              {/* La proposition de la relecture, d'un geste : recopiée dans
+                  « Corriger », à garder d'un clic ou à retoucher avant. */}
+              {proposition && "astuce" in proposition && (
+                <Bouton
+                  enCours={enCours}
+                  ton="var(--candy-magic)"
+                  onClick={() => {
+                    setAstuce(proposition.astuce);
+                    setInformation(r.information ?? "");
+                    setCorrige(true);
+                  }}
+                >
+                  Prendre la proposition
+                </Bouton>
+              )}
+              {prendreLeVide && (
+                <Bouton enCours={enCours} ton="var(--candy-magic)" onClick={() => envoyer("ecartee")}>
+                  Prendre la proposition : pas d&apos;astuce
+                </Bouton>
+              )}
             </>
           )}
         </div>

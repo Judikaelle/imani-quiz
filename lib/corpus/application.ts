@@ -143,6 +143,34 @@ export function planDe(cible: Cible, actuel: EtatDAstuce, exporte: EtatDAstuce):
   return { ecrire };
 }
 
+/**
+ * Ce qu'une relecture propose à la place, quand sa réserve le dit :
+ * « Proposée : « … » » ou « Proposée : la laisser vide — … ».
+ *
+ * La relecture du lot 1 (24 novembre 2026) en a posé 207, chacune avec sa
+ * proposition : les recopier à la main dans « Corriger » était l'essentiel
+ * du travail. Une proposition peut citer elle-même entre guillemets, et une
+ * note entre parenthèses peut la suivre : on prend ce qui se referme au même
+ * niveau que le guillemet ouvrant.
+ */
+export function propositionDe(reserve: string | undefined): { astuce: string } | { vide: true } | null {
+  if (!reserve) return null;
+  const debut = reserve.indexOf("Proposée");
+  if (debut < 0) return null;
+  const reste = reserve.slice(debut).replace(/^Proposée\s*:\s*/, "");
+  if (/^la laisser vide/i.test(reste)) return { vide: true };
+  if (!reste.startsWith("«")) return null;
+  let profondeur = 0;
+  for (let k = 0; k < reste.length; k++) {
+    if (reste[k] === "«") profondeur++;
+    else if (reste[k] === "»" && --profondeur === 0) {
+      const astuce = reste.slice(1, k).trim();
+      return astuce ? { astuce } : null;
+    }
+  }
+  return null;
+}
+
 /** Une correction saisie à l'écran, jugée avant d'être gardée. */
 export function jugerCorrection(astuce: string, information: string): string[] {
   const erreurs: string[] = [];
