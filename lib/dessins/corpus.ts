@@ -106,4 +106,21 @@ export const DESSIN_DU_CORPUS: Readonly<Record<string, string>> = {
   "1cd32395-7e13-42b7-a7f7-b78593d0f77c": "photosynthese6", // Quels sont, dans l'équation générale de la photosynthèse (6 CO2 + 6 H2O + lumièr
   "9dc1bad7-4a13-4b45-987d-6210217a7124": "psydunning", // Que désigne l'effet Dunning-Kruger ?
   "8eb57323-49ba-4419-89b2-2cb985739301": "varsoviereb", // Quelle capitale, bâtie sur la Vistule, a été détruite à plus de 80 % durant la S
+
+  // Dessinés pour elles (lib/dessins/lots/lot-07).
+  "d712b74d-ed38-4e20-98f6-e9d56f8a7a24": "adnhelice", // Quelle molécule porte l'information génétique dans les cellules ?
+  "6d5540a9-1fd4-4869-a19d-d5dd4f17f2b1": "drapeauchine", // Quel pays correspond à ce drapeau ?
+  "aacfb30d-6758-46fa-8d71-192c49deadf4": "drapeautcheque", // Quel pays correspond à ce drapeau ?
+  "40966aab-61d2-479b-bf55-cd8206f759e6": "eautroisetats", // Quelle est la seule substance à exister naturellement dans les trois états de la
+  "30a541aa-7084-4336-814e-58bd46f06314": "fuseauxrussie", // Quel pays possède le plus grand nombre de fuseaux horaires sur un territoire d'u
+  "472643e9-e7c4-42fd-a4a6-782a5bba3dcb": "homerunbases", // Comment appelle-t-on, au baseball, un coup qui permet au batteur de faire le tou
+  "b6e3e063-fcc3-4473-9573-8b88e7a1329d": "isotopecarbone", // Quel concept, désignant des atomes d'un même élément chimique de masses atomique
+  "9245e06e-4801-44c7-9ff4-5c573da32a7f": "mareelune", // Qu'est-ce qui explique les marées océaniques sur Terre ?
+  "f273965b-0724-4c42-846c-92992fb37121": "mathdivision", // Comment appelle-t-on l'opération mathématique inverse de la multiplication ?
+  "e9e288c0-d3c0-49d7-b5ad-12a979301cae": "mathregulier", // Comment appelle-t-on un polygone dont tous les côtés et tous les angles sont éga
+  "2507e452-08fb-4a1b-9a2d-e9cec301ea3d": "mercureannee", // Quelle est la planète la plus proche du Soleil ?
+  "71b126a2-b675-47f2-9c82-79f10c99256c": "moutonsnz", // Quel pays insulaire d'Océanie, composé de deux îles principales, compte environ 
+  "3d813259-cbf8-4087-b55f-426c231bb51a": "sonarecho", // Quelle paire réunit deux groupes d'animaux sans proche parenté qui ont, chacun d
+  "9a16a7c6-e098-4a5d-bdec-ce59c6176892": "sportcurling", // Quel sport d'hiver consiste à faire glisser des pierres de granit sur une piste 
+  "5f4c7022-6de6-4f9d-b691-2a19d04f7c02": "zeroabsolu", // Quelle est la température du zéro absolu, exprimée en degrés Celsius ?
 };
