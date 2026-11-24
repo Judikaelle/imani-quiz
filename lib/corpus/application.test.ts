@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { aTrancher, bilanDuLot, cibleDe, corpsDe, entreesDeLaVue, jugerCorrection, planDe, type Sort, sourceDe } from "./application";
+import { aTrancher, bilanDuLot, cibleDe, corpsDe, entreesDeLaVue, jugerCorrection, planDe, propositionDe, type Sort, sourceDe } from "./application";
 import type { AstuceRendue } from "./lots";
 
 const entree = (plus: Partial<AstuceRendue> = {}): AstuceRendue => ({
@@ -127,6 +127,23 @@ describe("une correction saisie à l'écran", () => {
 
   it("ne peut pas être vide : ne rien écrire, c'est écarter", () => {
     assert.equal(jugerCorrection("  ", "").length, 1);
+  });
+});
+
+describe("la proposition d'une relecture", () => {
+  it("se lit après « Proposée : », même quand elle cite entre guillemets et qu'une note la suit", () => {
+    assert.deepEqual(propositionDe("Redit la réponse. Proposée : « Le Nil coule vers le nord. »"), { astuce: "Le Nil coule vers le nord." });
+    assert.deepEqual(
+      propositionDe("Faible. Proposée : « « Ôte-toi de mon soleil », répond DIOGÈNE. » (corrigée : à Corinthe, « au soleil »)"),
+      { astuce: "« Ôte-toi de mon soleil », répond DIOGÈNE." },
+    );
+  });
+
+  it("propose aussi de n'en mettre aucune, ou rien", () => {
+    assert.deepEqual(propositionDe("Le nom suffit. Proposée : la laisser vide — un nom propre sans prise."), { vide: true });
+    assert.equal(propositionDe("Une réserve sans proposition."), null);
+    assert.equal(propositionDe(undefined), null);
+    assert.equal(propositionDe("Proposée : « jamais refermée"), null);
   });
 });
 
