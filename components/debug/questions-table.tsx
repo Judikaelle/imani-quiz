@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { jouerCetteQuestion, verifierALaMainAction } from "@/app/debug/actions";
+import { ApercuDuDessin } from "@/components/debug/apercu-du-dessin";
 import { RetoucheQuestion } from "@/components/debug/retouche-question";
+import { dessinDe } from "@/lib/dessins/par-question";
 import { DateLocale } from "@/components/ui/date-locale";
 import {
   CATEGORIE_LABELS,
@@ -103,6 +105,7 @@ export function QuestionsTable({
   lot,
   doute,
   origine,
+  dessin,
   page,
   themes,
   retouches,
@@ -116,6 +119,8 @@ export function QuestionsTable({
   lot: string | null;
   doute: FiltreDeDoute | null;
   origine: Origine | null;
+  /** « avec » : les seules questions du corpus qui ont un dessin. */
+  dessin: "avec" | null;
   page: number;
   themes: { slug: string; name: string; count: number }[];
   retouches: Map<string, RetoucheResumee[]>;
@@ -129,6 +134,7 @@ export function QuestionsTable({
     lot: lot ?? undefined,
     doute: doute ?? undefined,
     origine: origine ?? undefined,
+    dessin: dessin ?? undefined,
   };
   const pages = nombreDePages(total);
   const puce = "candy-btn px-3 py-1.5 text-xs";
@@ -145,6 +151,7 @@ export function QuestionsTable({
         {filtres.lot && <input type="hidden" name="lot" value={filtres.lot} />}
         {filtres.doute && <input type="hidden" name="doute" value={filtres.doute} />}
         {filtres.origine && <input type="hidden" name="origine" value={filtres.origine} />}
+        {filtres.dessin && <input type="hidden" name="dessin" value={filtres.dessin} />}
         <input
           name="q"
           defaultValue={texte ?? ""}
@@ -231,6 +238,19 @@ export function QuestionsTable({
         ))}
       </div>
 
+      {/* Les questions du corpus qui montrent un dessin en Battle Royale
+          (lib/dessins/corpus.ts) : pour les regarder toutes, sans attendre
+          qu'elles tombent en partie. */}
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="mr-1 text-xs text-muted-foreground">Dessin</span>
+        <Link href={lien(filtres, "dessin")} className={puce} style={dessin ? inactif : actif}>
+          toutes
+        </Link>
+        <Link href={lien({ ...filtres, dessin: "avec" })} className={puce} style={dessin ? actif : inactif}>
+          avec un dessin
+        </Link>
+      </div>
+
       <div className="flex flex-wrap gap-1.5">
         <Link href={lien(filtres, "theme")} className={puce} style={theme ? inactif : actif}>
           tous les thèmes
@@ -259,6 +279,7 @@ export function QuestionsTable({
           const sesRetouches = retouches.get(q.id) ?? [];
           const sesDoutes = doutesDe(q.id);
           const place = sesDoutes.length > 0 ? placeDansSonLot(q.id) : null;
+          const sonDessin = dessinDe(q.id, q.question);
           return (
             <li key={q.id}>
               <details className="candy-panel px-4 py-3">
@@ -289,6 +310,15 @@ export function QuestionsTable({
                       une question vérifiée sans astuce est un choix — il
                       n'existait pas de vraie astuce mnémotechnique — et non
                       un manque. */}
+                  {sonDessin && (
+                    <span
+                      className="mr-2 text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-wider"
+                      style={{ color: "var(--candy-magic)" }}
+                      data-a-un-dessin=""
+                    >
+                      🖍 dessin
+                    </span>
+                  )}
                   {!q.mnemonic && q.factCheck === "verified" && (
                     <span className="mr-2 text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-wider text-muted-foreground">
                       sans astuce
@@ -406,6 +436,7 @@ export function QuestionsTable({
                       </button>
                     </form>
                   </div>
+                  {sonDessin && <ApercuDuDessin nom={sonDessin} />}
                   <RetoucheQuestion id={q.id} version={versionDe(etat)} etat={etat} />
                 </div>
               </details>

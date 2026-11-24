@@ -15,6 +15,7 @@ import { DuelStage } from "@/components/quiz/duel-stage";
 import { getSessionUsername } from "@/lib/auth/session";
 import { VERSION } from "@/lib/changelog";
 import { chargerLaRelecture } from "@/lib/corpus/relecture";
+import { DESSIN_DU_CORPUS } from "@/lib/dessins/corpus";
 import { compterErreurs, listerErreurs } from "@/lib/erreurs/journal";
 import { peutDebugger } from "@/lib/debug/acces";
 import { ONGLETS, OUTILS, lienDOnglet, ongletDemande, outilDemande } from "@/lib/debug/onglets";
@@ -75,6 +76,7 @@ export default async function DebugPage({
     lot?: string;
     doute?: string;
     origine?: string;
+    dessin?: string;
     page?: string;
     vue?: string;
   }>;
@@ -93,6 +95,7 @@ export default async function DebugPage({
   const lot = lotDemande(params.lot);
   const doute = filtreDeDouteDemande(params.doute);
   const origine = ORIGINES.includes(params.origine as Origine) ? (params.origine as Origine) : null;
+  const dessin = params.dessin === "avec" ? "avec" : null;
   const page = Math.max(1, Number(params.page) || 1);
 
   /*
@@ -116,6 +119,7 @@ export default async function DebugPage({
           niveau,
           ids: lot?.questions ?? null,
           doutes: doute ? questionsEnDoute(doute) : null,
+          dessinees: dessin ? Object.keys(DESSIN_DU_CORPUS) : null,
           origine,
         })
       : null,
@@ -232,6 +236,7 @@ export default async function DebugPage({
                     lot={lot?.id ?? null}
                     doute={doute}
                     origine={origine}
+                    dessin={dessin}
                     page={page}
                     themes={themes}
                     retouches={retouches}

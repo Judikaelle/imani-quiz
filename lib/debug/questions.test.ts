@@ -139,6 +139,17 @@ describe("la fouille du corpus", () => {
     );
     assert.equal((await chercherQuestions("toutes", null, null, 1, { doutes: [] })).total, 0);
   });
+
+  it("se restreint aux questions qui ont un dessin, et les croise avec le reste", async () => {
+    const dessinees = await chercherQuestions("toutes", null, null, 1, { dessinees: ["cg-histoire-q1", "cg-sciences-q1"] });
+    assert.deepEqual(dessinees.questions.map((q) => q.id).sort(), ["cg-histoire-q1", "cg-sciences-q1"]);
+    const croisees = await chercherQuestions("toutes", null, null, 1, {
+      doutes: ["cg-histoire-q0", "cg-histoire-q1"],
+      dessinees: ["cg-histoire-q1", "cg-sciences-q1"],
+    });
+    assert.deepEqual(croisees.questions.map((q) => q.id), ["cg-histoire-q1"]);
+    assert.equal((await chercherQuestions("toutes", null, null, 1, { dessinees: [] })).total, 0);
+  });
 });
 
 describe("les lots de vérification", () => {

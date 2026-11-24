@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.88.0",
+    date: "2026-11-24",
+    heure: "19:00",
+    pousseur: "Pierre",
+    title: "Les dessins se regardent dans le debug, et quinze de plus",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Debug › Corpus montre le dessin d’une question.** Un filtre «&nbsp;avec un dessin&nbsp;» liste les questions qui en ont un, une pastille les signale, et un bouton rejoue le dessin dans la fiche, avec le moteur de la Battle Royale&nbsp;: révélation, sons, puis sa vie une fois posé. Jusqu’ici, un dessin ne se voyait qu’en tombant sur sa question en pleine partie&nbsp;; Tony peut maintenant les juger tous, tels que les joueurs les verront.",
+      },
+      {
+        kind: "ajout",
+        text: "**Quinze dessins de plus**, et deux questions reliées au dessin de l’air&nbsp;: 86 questions du corpus en ont un. Les 253 paires de 23 personnes, les deux tiers du CO₂, le ressort qui s’étire six fois moins sur la Lune, Varsovie rebâtie, le 6 du triangle de Pascal fait de deux 3.",
+      },
+    ],
+  },
+  {
     version: "0.87.0",
     date: "2026-11-24",
     heure: "17:30",

@@ -28,6 +28,8 @@ export const DESSIN_DU_CORPUS: Readonly<Record<string, string>> = {
   "30af3463-56e1-4d00-af4f-5ea125f722a7": "saturne", // Quelle planète possède les anneaux les plus visibles et spectaculaires du Systèm
   "e7116923-3393-4983-ab59-16166c77034c": "groenland", // Quelle île, la plus grande au monde, est un territoire autonome rattaché au Dane
   "b5547704-8413-43af-a092-08d5533fdaf6": "azote", // Quel gaz représente environ 78 % de l'atmosphère terrestre ?
+  "066735cc-cc85-484a-9ec8-fe5971ba3f1f": "azote", // Quel gaz est le plus abondant dans l'atmosphère terrestre, en volume ?
+  "592449ea-397c-43d5-8d8c-9ecbd5a2a997": "azote", // Quel gaz représente environ 21 % de l'atmosphère terrestre ?
   "f696af7c-8feb-4d44-be8e-b3761eccd2c3": "girafe", // Combien de vertèbres cervicales possède une girafe ?
   "4338b70e-6194-4fc9-b39d-54dd1d635453": "chauve", // Quel est le seul mammifère capable de voler activement, et non simplement de pla
   "45e5b544-57cd-4da7-b9ea-5deaa38477ca": "mariannes", // Où se trouve le Challenger Deep, le point le plus profond des océans, à plus de 
@@ -87,4 +89,21 @@ export const DESSIN_DU_CORPUS: Readonly<Record<string, string>> = {
   "e8a78de4-53c8-42bf-92df-d90c4808d671": "tempsfort", // En solfège, quel temps d'une mesure à 4/4 est le plus fort ?
   "1a3d3fca-39f2-4429-a141-a6f261e822bd": "trisomie21", // Le syndrome de Down est dû à un chromosome surnuméraire sur quelle paire ?
   "d7b45c78-05a8-42d8-b90f-257ca1873a04": "victoria", // Quel navigateur portugais a dirigé la première expédition à faire le tour du mon
+
+  // Dessinés pour elles (lib/dessins/lots/lot-06).
+  "5f2c6659-5250-4a4b-a375-a74c8705d795": "drapeaugrece", // Quel pays correspond à ce drapeau ?
+  "86d3ca36-e3db-41b3-ab9b-c671e31042dc": "gazco2", // Quel gaz est principalement responsable de l'effet de serre additionnel lié aux 
+  "eb74086f-1276-4056-9486-118d8068a70a": "geomonaco", // Avec une densité d'environ 18 700 habitants au km² sur seulement 2,08 km², quel 
+  "adf46f16-fe98-45ab-8859-b2ea2397ee04": "hydrogeneun", // Quel élément chimique a pour numéro atomique 1 ?
+  "d697faab-0792-42fa-8deb-145117019585": "jeutetris", // Quel jeu de puzzle, créé en 1984 par le programmeur soviétique Alexey Pajitnov, 
+  "0baa2062-f00f-4b56-a659-c575d71e6cb6": "massepoids", // Quelle est la différence fondamentale entre la masse et le poids d'un objet ?
+  "c902f34d-cecd-4f49-9996-a9674a45ea47": "mathanniv", // Comment appelle-t-on le résultat contre-intuitif selon lequel, dans un groupe d'
+  "0f40a3ec-bdd4-43e9-9d51-1762e806bce9": "mitosecopie", // Quel processus permet à une cellule de se diviser en deux cellules filles identi
+  "f2a37937-5614-4cfa-83a0-d3aadf27c163": "neutralisationsel", // Comment appelle-t-on la réaction chimique entre un acide et une base, produisant
+  "274ceea8-f399-45ee-9a9b-f160ca1f7d8e": "notationsci", // Comment appelle-t-on la représentation d'un nombre … entre 1 et 10, multiplié pa
+  "5be48bc1-63a0-4611-9996-3fc6aad8c25d": "pascalsomme", // Comment appelle-t-on le triangle formé par l'empilement des coefficients binomia
+  "68156947-abdb-4c9c-87bc-fe6ba9746d94": "phestomac", // Quel est le pH moyen du suc gastrique, le liquide digestif sécrété par l'estomac
+  "1cd32395-7e13-42b7-a7f7-b78593d0f77c": "photosynthese6", // Quels sont, dans l'équation générale de la photosynthèse (6 CO2 + 6 H2O + lumièr
+  "9dc1bad7-4a13-4b45-987d-6210217a7124": "psydunning", // Que désigne l'effet Dunning-Kruger ?
+  "8eb57323-49ba-4419-89b2-2cb985739301": "varsoviereb", // Quelle capitale, bâtie sur la Vistule, a été détruite à plus de 80 % durant la S
 };
