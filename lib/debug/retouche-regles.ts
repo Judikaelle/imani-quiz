@@ -117,6 +117,8 @@ export function resumerRetouche(changements: Record<string, { avant: unknown; ap
     .filter((nom) => !(nom === "factCheckNote" && (statut || aLaMain)) && !(nom === "factCheck" && aLaMain))
     .map((nom) => {
       if (nom === "verifieeALaMain") return "vérifiée à la main";
+      // Le script d'application des lots signe ses écritures du numéro du lot.
+      if (nom === "lotDAstuces") return `lot d'astuces ${String(changements.lotDAstuces.apres)}`;
       if (nom !== "factCheck") return CHAMP_LABELS[nom as Champ] ?? nom;
       return statut.avant === "flagged" && statut.apres === "unverified"
         ? "signalement de Hyphe levé"

@@ -36,7 +36,8 @@ personnes sur le même numéro, c'est deux fois le même travail.
 | 2 | Pierre, avec des agents | fait, 26 réserves et 46 faits à relire |
 | 3 | Pierre, avec des agents | fait, 25 réserves et 67 faits à relire |
 | 4 | Pierre, avec des agents | fait, 18 réserves et 59 faits à relire |
-| 5 | — | — |
+| 5 | Pierre, avec des agents | fait, 11 réserves et 2 faits à relire |
+| 6 | — | — |
 
 **Tout le monde doit partir du MÊME export**, sinon les lots ne se découpent
 pas pareil. Celui d'aujourd'hui : `questions-2026-11-10.csv`. Si l'un refait
@@ -129,7 +130,10 @@ Ce qu'on rend, pour chaque question du lot :
 >    dessins utiles, les faits à vérifier, et dix astuces tirées au hasard
 >    pour que je juge le ton.
 >
-> N'écris RIEN dans la base de Hyphe : les lots se relisent avant.
+> N'écris RIEN dans aucune base : les lots se relisent avant.
+>
+> 7. Ajoute le lot à `lib/corpus/astuces/index.ts` : sans lui, Debug ›
+>    Astuces ne le montre pas (`astuces.test.ts` le vérifie).
 
 Compter **une session par lot de 250**, avec le contexte presque plein à la
 fin. Mieux vaut une session neuve par lot qu'un lot de plus dans la même.
@@ -223,11 +227,29 @@ une méthode. La référence complète, avec toutes les fonctions du pinceau, es
 
 ## Et ensuite
 
-- **Relire.** Un lot rendu n'est pas un lot juste : Tony et Pierre jugent le
-  ton, et vérifient les `aVerifier`.
-- **Écrire dans Hyphe.** Ce n'est pas encore outillé. La voie prévue est
-  celle des retouches de Debug › Corpus (`lib/debug/retouche.ts`) : chaque
-  retouche est journalisée dans `question_retouche`, donc réversible. Il
-  faudra un script qui passe un lot par ce chemin, lancé par Pierre.
+- **Relire, dans Debug › Astuces.** Un lot rendu n'est pas un lot juste.
+  Chaque entrée qui porte une réserve (`pourPierre`) ou un fait à vérifier
+  (`aVerifier`) s'y montre avec sa question, et Tony ou Pierre la **garde**,
+  la **corrige** ou l'**écarte**. Trancher n'écrit que la décision, dans la
+  base de jeu (`astuce_de_lot`) : aucune question ne change pour les joueurs.
+  La vue « Tout le lot » sert aux lots sans signalement, comme le lot 1, qui
+  se relisent en entier.
+- **Appliquer, à la main, par Pierre.**
+
+  ```bash
+  npm run astuces:appliquer -- 2            # à blanc : ce qui partirait
+  npm run sauvegarde                        # exigée, de moins de deux heures
+  npm run astuces:appliquer -- 2 --ecrire   # écrit
+  ```
+
+  Part ce qui a été gardé ou corrigé, et les entrées sans signalement que
+  personne n'a écartées. Une entrée signalée et pas encore tranchée attend ;
+  une question retouchée depuis l'export du lot est laissée, et dite. Chaque
+  écriture se consigne au journal des retouches (avant, après, numéro du
+  lot), donc se défait à la main. La question ne passe pas « vérifiée » : la
+  relecture a jugé l'astuce, pas les faits. Les règles : `lib/corpus/application.ts`.
+- **La source d'une explication se garde.** Une information réécrite ne
+  remplace que le corps : la source qui suit — après une ligne vide, ou à la
+  suite de la dernière phrase — reste celle de la base.
 - **Dessiner.** Les questions marquées `"utile"`, en commençant par les
   faciles, selon la section précédente.

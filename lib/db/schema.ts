@@ -930,3 +930,27 @@ export const autocollantGagne = sqliteTable(
   },
   (t) => [uniqueIndex("autocollant_gagne_unique").on(t.username, t.partieId, t.rang)],
 );
+
+/**
+ * Le sort de chaque entrée d'un lot d'astuces (lib/corpus/astuces/), une
+ * ligne par question.
+ *
+ * Les lots se relisent dans Debug › Astuces, à deux et en production : la
+ * décision ne peut donc vivre que dans une base. Une entrée sans ligne n'a été
+ * ni tranchée ni appliquée. Le script d'application (scripts/appliquer-astuces.ts)
+ * date `appliquee_le` quand il l'écrit dans la base de questions ; le détail
+ * de ce qu'il a écrit, avant et après, part au journal des retouches.
+ */
+export const astuceDeLot = sqliteTable("astuce_de_lot", {
+  questionId: text("question_id").primaryKey(),
+  lot: integer("lot").notNull(),
+  /** Nulle tant que personne n'a tranché : une entrée sans signalement part sans décision. */
+  decision: text("decision", { enum: ["gardee", "corrigee", "ecartee"] }),
+  /** Ce que la relecture a écrit à la place du lot — lu seulement quand la décision est « corrigee ». */
+  astuce: text("astuce"),
+  information: text("information"),
+  /** Qui a tranché, ou appliqué. */
+  username: text("username").notNull(),
+  decideeLe: integer("decidee_le", { mode: "timestamp" }),
+  appliqueeLe: integer("appliquee_le", { mode: "timestamp" }),
+});

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { AnimationsPanel } from "@/components/debug/animations-panel";
+import { AstucesDeLot } from "@/components/debug/astuces-de-lot";
 import { Banc } from "@/components/debug/banc/banc";
 import { JournalErreurs } from "@/components/debug/journal-erreurs";
 import { ReseauPanel } from "@/components/debug/reseau-panel";
@@ -13,6 +14,7 @@ import { GamepadDiagnostic } from "@/components/quiz/gamepad-diagnostic";
 import { DuelStage } from "@/components/quiz/duel-stage";
 import { getSessionUsername } from "@/lib/auth/session";
 import { VERSION } from "@/lib/changelog";
+import { chargerLaRelecture } from "@/lib/corpus/relecture";
 import { compterErreurs, listerErreurs } from "@/lib/erreurs/journal";
 import { peutDebugger } from "@/lib/debug/acces";
 import { ONGLETS, OUTILS, lienDOnglet, ongletDemande, outilDemande } from "@/lib/debug/onglets";
@@ -129,6 +131,9 @@ export default async function DebugPage({
     systeme ? compterErreurs() : { total: 0, derniere: null },
   ]);
 
+  // Debug › Astuces : un lot, une vue, une page — et le bilan de chaque lot.
+  const relecture = onglet === "astuces" ? await chargerLaRelecture(params.lot, params.vue, page) : null;
+
   const vueSignalements = params.vue === "traitees" ? "traitees" : params.vue === "a-relire" ? "a-relire" : "a-traiter";
   const signalementsOuverts = onglet === "signalements";
   const [signalees, aRelire, compteARelire, aTraiter] = await Promise.all([
@@ -235,6 +240,8 @@ export default async function DebugPage({
               )}
             </div>
           )}
+
+          {relecture && <AstucesDeLot {...relecture} />}
 
           {onglet === "eprouver" && (
             <div className="flex flex-col gap-6">

@@ -3,6 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getSessionUsername } from "@/lib/auth/session";
+import type { Decision } from "@/lib/corpus/application";
+import { trancher } from "@/lib/corpus/sort-des-astuces";
 import { peutDebugger } from "@/lib/debug/acces";
 import { leverSignalement, retoucherQuestion, verifierALaMain } from "@/lib/debug/retouche";
 import { lireSaisie, type ResultatRetouche } from "@/lib/debug/retouche-regles";
@@ -84,4 +86,23 @@ export async function viderErreursAction() {
   if (!peutDebugger(username)) throw new Error("Réservé au mode debug.");
   await viderErreurs();
   revalidatePath("/debug");
+}
+
+/**
+ * Tranche une entrée d'un lot d'astuces, dans Debug › Astuces : la garder, la
+ * corriger ou l'écarter. N'écrit que la décision — la base de questions ne
+ * change qu'au script d'application (lib/corpus/sort-des-astuces.ts). Même
+ * garde que le reste du mode debug.
+ */
+export async function trancherAstuceAction(
+  lot: number,
+  questionId: string,
+  decision: Decision,
+  correction: { astuce: string; information: string } | null,
+): Promise<{ ok: true } | { ok: false; erreurs: string[] }> {
+  const username = await getSessionUsername();
+  if (!peutDebugger(username)) throw new Error("Réservé au mode debug.");
+  const resultat = await trancher(username!, lot, questionId, decision, correction);
+  if (resultat.ok) revalidatePath("/debug");
+  return resultat;
 }

@@ -14,6 +14,8 @@ export const ONGLETS = [
   { id: "regler", label: "Régler" },
   { id: "eprouver", label: "Éprouver" },
   { id: "corpus", label: "Corpus" },
+  /** Les lots d'astuces écrits hors du jeu, relus avant d'être appliqués (lib/corpus/application.ts). */
+  { id: "astuces", label: "Astuces" },
   { id: "systeme", label: "Système" },
   /** Les questions que les joueurs ont signalées — la liste que l'équipe relit. */
   { id: "signalements", label: "Signalements" },
