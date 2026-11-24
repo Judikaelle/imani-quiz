@@ -146,9 +146,9 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.86.2",
     date: "2026-11-24",
-    heure: "14:10",
+    heure: "14:20",
     pousseur: "Pierre",
-    title: "Les lots 6, 7 et 8 d’astuces sont écrits",
+    title: "Les derniers lots d’astuces sont écrits",
     entries: [
       {
         kind: "ajout",
@@ -161,6 +161,10 @@ export const CHANGELOG: Release[] = [
       {
         kind: "ajout",
         text: "**Le lot 8 est écrit**&nbsp;: 250 questions expertes encore, dont 54 à l’astuce trop longue. 247 astuces, 3 laissées vides, 3 réserves. Les relectures ont repris ce qui ne menait pas au nom de la réponse, et quelques faits&nbsp;: ion, anode et cathode sont des mots de Whewell, que Faraday a fait entrer dans la langue&nbsp;; Glarean a ajouté quatre modes, pas deux.",
+      },
+      {
+        kind: "ajout",
+        text: "**Le lot 9, le dernier, est écrit**&nbsp;: les 24 questions qui restaient, presque toutes à l’astuce trop longue. Toutes les questions de l’export du 10 novembre ont maintenant leur lot&nbsp;: rien ne change pour les joueurs tant qu’un lot n’est pas relu dans Debug › Astuces puis appliqué.",
       },
     ],
   },
