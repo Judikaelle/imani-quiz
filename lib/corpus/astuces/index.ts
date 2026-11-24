@@ -7,6 +7,7 @@ import lot05 from "./lot-05.json";
 import lot06 from "./lot-06.json";
 import lot07 from "./lot-07.json";
 import lot08 from "./lot-08.json";
+import lot09 from "./lot-09.json";
 
 /**
  * Les lots d'astuces rendus, tels que Debug › Astuces et le script
@@ -32,6 +33,7 @@ export const LOTS_D_ASTUCES: readonly LotDAstuces[] = [
   { numero: 6, auteur: "Pierre, avec des agents", entrees: lot06 as AstuceRendue[] },
   { numero: 7, auteur: "Pierre, avec des agents", entrees: lot07 as AstuceRendue[] },
   { numero: 8, auteur: "Pierre, avec des agents", entrees: lot08 as AstuceRendue[] },
+  { numero: 9, auteur: "Pierre, avec des agents", entrees: lot09 as AstuceRendue[] },
 ];
 
 export function lotDAstuces(numero: number): LotDAstuces | undefined {
