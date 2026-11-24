@@ -148,7 +148,7 @@ export const CHANGELOG: Release[] = [
     date: "2026-11-24",
     heure: "14:20",
     pousseur: "Pierre",
-    title: "Les derniers lots d’astuces sont écrits",
+    title: "Les derniers lots d’astuces sont écrits, et le premier relu",
     entries: [
       {
         kind: "ajout",
@@ -165,6 +165,10 @@ export const CHANGELOG: Release[] = [
       {
         kind: "ajout",
         text: "**Le lot 9, le dernier, est écrit**&nbsp;: les 24 questions qui restaient, presque toutes à l’astuce trop longue. Toutes les questions de l’export du 10 novembre ont maintenant leur lot&nbsp;: rien ne change pour les joueurs tant qu’un lot n’est pas relu dans Debug › Astuces puis appliqué.",
+      },
+      {
+        kind: "changement",
+        text: "**Le lot 1 est relu, et signalé**&nbsp;: écrit quand chaque question devait avoir son astuce, il n’avait jamais été relu. Cinq agents l’ont fait, cinq autres ont contre-vérifié&nbsp;: 207 astuces sur 250 portent maintenant un signalement, la plupart parce qu’elles redisent la réponse, et chacun propose une autre astuce ou de n’en mettre aucune. Cinq faits faux, dont les 42,195 km du marathon prêtés au trajet de Marathon à Athènes. Les astuces de Tony restent telles quelles&nbsp;: c’est à une personne de trancher, dans Debug › Astuces.",
       },
     ],
   },

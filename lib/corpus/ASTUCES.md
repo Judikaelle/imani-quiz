@@ -32,7 +32,7 @@ personnes sur le même numéro, c'est deux fois le même travail.
 
 | Lot | Qui | État |
 |---|---|---|
-| 1 | Tony | fait, à relire |
+| 1 | Tony | fait ; relu par des agents le 24 novembre 2026 : 207 signalements, chacun avec une proposition |
 | 2 | Pierre, avec des agents | fait, 26 réserves et 46 faits à relire |
 | 3 | Pierre, avec des agents | fait, 25 réserves et 67 faits à relire |
 | 4 | Pierre, avec des agents | fait, 18 réserves et 59 faits à relire |
