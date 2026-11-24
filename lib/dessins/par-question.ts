@@ -1,4 +1,5 @@
 import { CLE_DES_QUESTIONS_DE_DEMO, questionDessineeDe, TOUS_LES_DESSINS } from "@/lib/dessins/catalogue";
+import { DESSIN_DU_CORPUS } from "@/lib/dessins/corpus";
 import type { NomDeDessin } from "@/lib/dessins/dessins";
 import { minuter, planche, type Planche } from "@/lib/dessins/planche";
 
@@ -35,13 +36,15 @@ export const DESSIN_DE_LA_QUESTION: Readonly<Record<string, NomDeDessin>> = {
 };
 
 /**
- * Le dessin d'une question : par son identifiant pour les questions de démo,
- * sinon par son ÉNONCÉ pour les cent questions écrites pour leur dessin
- * (lib/dessins/catalogue.ts) — elles n'ont pas encore d'identifiant dans la
- * base de Hyphe, et leur dessin se montrera dès qu'elles y seront.
+ * Le dessin d'une question : par son identifiant pour les questions de démo
+ * et celles du corpus (lib/dessins/corpus.ts), sinon par son ÉNONCÉ pour les
+ * cent questions écrites pour leur dessin (lib/dessins/catalogue.ts) — elles
+ * n'ont pas encore d'identifiant dans la base, et leur dessin se montrera dès
+ * qu'elles y seront.
  */
 export function dessinDe(questionId: string, enonce?: string | null): string | null {
   if (Object.hasOwn(DESSIN_DE_LA_QUESTION, questionId)) return DESSIN_DE_LA_QUESTION[questionId];
+  if (Object.hasOwn(DESSIN_DU_CORPUS, questionId)) return DESSIN_DU_CORPUS[questionId];
   return questionDessineeDe(enonce)?.dessin ?? null;
 }
 

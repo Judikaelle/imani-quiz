@@ -1,0 +1,90 @@
+/**
+ * Quelle question du corpus montre quel dessin, par son identifiant — celui
+ * que montre Debug › Corpus.
+ *
+ * Les questions de culture générale vivent dans la base de questions, qui
+ * appartient à Tricky Quiz depuis le 23 novembre 2026 ; la table reste ici
+ * pourtant, et non dans un champ de la question, parce qu'un dessin est du
+ * CODE : il part avec le déploiement, et une question qui le nommerait avant
+ * qu'il existe n'aurait rien à montrer.
+ *
+ * Le premier lot (24 novembre 2026) relie surtout des questions du corpus aux
+ * dessins de la maquette qui en disent la même chose : la baleine de trente
+ * mètres, l'étrier de trois millimètres. Une paire n'y entre que si le dessin
+ * montre ce que dit la question ou son information, sans la contredire — la
+ * mer Morte de la maquette est à −430 m quand l'information dit 440 : elle
+ * n'y est pas.
+ */
+export const DESSIN_DU_CORPUS: Readonly<Record<string, string>> = {
+  "16e498cd-b9f7-4714-b50b-c675c5fe39b5": "araignee", // Combien de pattes possède une araignée adulte ?
+  "69d94ae9-0926-41e5-9fa5-1b87f0ffde04": "peau", // Quel est le plus grand organe du corps humain ?
+  "c27cc57f-2ffe-4ccc-8816-ddd71d1bc867": "baleine", // Quel est le plus gros animal ayant jamais existé sur Terre ?
+  "1e966379-1622-47df-acc9-be5e55e1b30b": "eau", // Quelle est la formule chimique de l'eau ?
+  "d47b2752-4010-48af-9dd7-41fc943c4da1": "ottawa", // Quelle est la capitale du Canada ?
+  "25e9bc18-6586-4c8c-aa16-9ea7d3135d67": "ottawa", // Ottawa est la capitale de quel pays ?
+  "2b9ee691-12df-4935-9e43-0c98cc4afa93": "femur", // Quel est le plus long et le plus solide os du corps humain, situé dans la cuisse
+  "03f280aa-3d3a-40e6-917a-978a590415f9": "mercure", // Quel métal est liquide à température ambiante ?
+  "79ce31e1-21ca-468b-889e-d1e2c158fdd9": "rugby", // Quel sport collectif se joue avec un ballon ovale, deux équipes de 15 joueurs, o
+  "30af3463-56e1-4d00-af4f-5ea125f722a7": "saturne", // Quelle planète possède les anneaux les plus visibles et spectaculaires du Systèm
+  "e7116923-3393-4983-ab59-16166c77034c": "groenland", // Quelle île, la plus grande au monde, est un territoire autonome rattaché au Dane
+  "b5547704-8413-43af-a092-08d5533fdaf6": "azote", // Quel gaz représente environ 78 % de l'atmosphère terrestre ?
+  "f696af7c-8feb-4d44-be8e-b3761eccd2c3": "girafe", // Combien de vertèbres cervicales possède une girafe ?
+  "4338b70e-6194-4fc9-b39d-54dd1d635453": "chauve", // Quel est le seul mammifère capable de voler activement, et non simplement de pla
+  "45e5b544-57cd-4da7-b9ea-5deaa38477ca": "mariannes", // Où se trouve le Challenger Deep, le point le plus profond des océans, à plus de 
+  "f5db0594-750c-4b7d-b05b-17d1477cf3c2": "lumiere", // Quelle est la vitesse de la lumière dans le vide, arrondie ?
+  "473d9ffe-ca55-4e3a-a8ad-2243d3630199": "fer", // Quel est le symbole chimique du fer ?
+  "6038f309-b639-44cb-990a-a24811f13533": "sang", // Combien de litres de sang, en moyenne, un corps humain adulte contient-il ?
+  "2ff5802a-e563-4047-97ef-145ff6084c94": "crabe", // Combien de pattes, pinces comprises, possède un crabe typique ?
+  "b129af38-5158-47a3-9161-a66bf6701a4b": "etrier", // Quel est le nom du plus petit os du corps humain, situé dans l'oreille moyenne e
+  "7a9a8f4c-9595-4d01-8bc3-c5a77817baf3": "eaucorps", // Quelle substance représente environ 60 % de la masse du corps humain adulte ?
+  "91b830f5-31aa-41c6-a4e8-f48c300f0083": "argent", // Quel métal est le meilleur conducteur de l'électricité et de la chaleur ?
+  "843c216a-8746-4b4d-b8bf-3cf4ef1abbc6": "anneelumiere", // Quelle unité mesure la distance parcourue par la lumière en une année ?
+  "ede348cb-28eb-476d-8cfd-f3100cb9718f": "brasilia", // Quelle est la capitale du Brésil ?
+  "53dbc36d-a092-4315-b277-f6a57ca1feb6": "brasilia", // Brasilia est la capitale de quel pays ?
+  "6671b102-5179-4937-b343-0d4821c11e39": "ankara", // Quelle est la capitale de la Turquie ?
+  "45ec2c22-9e75-4023-9814-66acbf0562e9": "ankara", // Ankara est la capitale de quel pays ?
+  "270de938-66e5-4450-bd76-62ae126c31f1": "ankara", // Quelle ville, simple bourgade ottomane d'environ 30 000 habitants au début du XX
+  "a45a4a82-5a2f-4d7e-b0bc-1a2a0717754b": "kilimandjaro", // Quel est le plus haut sommet d'Afrique, un volcan situé en Tanzanie ?
+  "7a6b870f-4927-4e05-b27d-306732ef45de": "loire", // Quel est le plus long fleuve entièrement français, se jetant dans l'océan Atlant
+  "03e66206-e23f-4845-b49c-94ad67f0260a": "fuseaux", // Quel pays possède, grâce à ses territoires ultramarins, le plus grand nombre de 
+  "00180561-bf38-48d7-9405-55a135dbb6db": "arctique", // Quel est le plus petit des cinq océans du globe ?
+  "1e009934-79fd-47e3-a179-ecd6cf138e5a": "berlin", // En quelle année le mur de Berlin est-il tombé ?
+  "3baea461-636f-4479-bf6f-fe6b96da6bce": "colomb", // En quelle année Christophe Colomb atteint-il les Amériques pour la première fois
+  "fdbc2a5b-4dd7-42e1-8105-4e88ec4a2fb0": "gagarine", // Qui a été le premier être humain à voyager dans l'espace, en 1961 ?
+  "3805e729-22c0-43f6-b26d-7dfbf8538b2c": "gutenberg", // Vers quelle année Johannes Gutenberg a-t-il mis au point l'imprimerie à caractèr
+  "5e1f7a04-0504-45e4-bd1f-e28b029b20d9": "uranus", // Quelle planète du Système solaire tourne « sur le côté », avec un axe de rotatio
+  "af7a0901-6840-4ca6-965e-cfac0c5594a5": "voielactee", // Comment s'appelle la galaxie qui abrite le Système solaire ?
+  "09d7bd42-ba9b-4911-bea3-06c52dea5581": "premiers", // Quel est le seul nombre premier pair ?
+  "09572de7-0c9b-4073-b3eb-5878b8ebd762": "or1618", // Combien vaut le nombre d'or, cette proportion souvent associée à l'harmonie esth
+  "7094845b-00bd-4425-ae55-e7dbe9e58b70": "alexandrin", // Comment appelle-t-on un vers de douze syllabes, particulièrement employé dans la
+  "149f856a-5d40-461a-a73c-3f74e45c38bf": "canberra", // Quelle est la capitale de l'Australie ?
+  "967c69db-985b-419a-be31-2974f0db762a": "canberra", // Canberra est la capitale de quel pays ?
+  "c5919ee7-1272-43ee-aa31-c63bbdbddb77": "pacifique", // Quel est le plus vaste océan du globe ?
+  "6326ee19-a990-420f-b8ab-df55b3f79033": "marches", // En quelle année a eu lieu la prise de la Bastille ?
+  "ea577370-eb01-4067-8718-274b7565341f": "aurore", // Quel est le symbole chimique de l'or ?
+  "1f2ee3b1-c206-443a-a283-bdc72ea2b711": "foot", // Combien de joueurs composent une équipe de football sur le terrain, gardien incl
+  "459d20e0-62b6-4423-a191-7bf53ca40303": "mars", // Quelle planète est surnommée la « planète rouge » ?
+  "1a828407-3cb1-4ccc-86bd-60d0b4b64ca4": "dents", // Combien de dents compte la denture définitive d'un adulte humain, dents de sages
+  "7b17c15a-3f74-4dbb-a8d7-11ccc0dd313d": "vatican", // Quel est le plus petit État souverain du monde, enclavé dans la ville de Rome ?
+  "c49cda54-aa4c-41d1-bbc4-1bcec9c2cecd": "os", // Combien d'os compte, en général, le squelette d'un adulte humain ?
+  "02afa7fb-21b7-4220-9171-ad08d5280dc4": "soleil", // Quel roi de France, ayant régné 72 ans, a été surnommé le « Roi-Soleil » ?
+  "8144606a-d3d5-4bc4-865c-f58505290acf": "arbre", // Quel gaz les plantes absorbent-elles principalement lors de la photosynthèse ?
+  "cf9f3d54-05e0-4b54-9a6d-603143e5d09f": "sahara", // Quel est le plus grand désert chaud du monde ?
+
+  // Dessinés pour elles (lib/dessins/lots/lot-05).
+  "49b412c4-1d3f-4c89-ba1e-721c45d72dde": "cotes12", // Combien de paires de côtes compte le squelette humain ?
+  "a193bd8f-5d7d-44e8-85d2-6a6c11bfda0b": "demivie64", // Comment définit-on la demi-vie (ou période radioactive) d'un isotope radioactif 
+  "a1e84daa-53e8-469c-8cc6-ff9b2b93789f": "diviseur", // Comment appelle-t-on un entier par lequel un autre se partage exactement, sans r
+  "62289ec8-6b1c-4740-8f11-3441f06b3785": "fibocolonnes", // Quel est le nom de la suite de nombres où chaque terme est la somme des deux pré
+  "32a59885-8d60-4e4c-8880-35fdbb5c52ef": "huitplanetes", // Combien de planètes compte le Système solaire depuis la reclassification de Plut
+  "0af2c097-5e33-4f88-9bb3-f279493d8c56": "hydrogene74", // Quel élément chimique représente à lui seul environ 74 % de la masse de la matiè
+  "e173bdf7-6049-4ca9-aaf3-fac3f82631ed": "mediane", // Comment appelle-t-on la valeur centrale d'un ensemble de données ordonné ?
+  "a43c3085-88d2-40e0-bbaf-fd9c44ce0e15": "nombrepremier", // Comment appelle-t-on un nombre entier supérieur à 1 qui n'est divisible que par 
+  "1c77e98c-48d9-4ced-9856-b79940c22664": "pideroule", // Quelle est la valeur approximative du nombre pi (π) ?
+  "95b78719-5516-425a-8e9c-e429881eb81a": "pourcent15", // Combien font 15 % de 200 ?
+  "cecbbacb-f7b7-4bd4-b493-b0d2651e8c32": "pythagore", // Quel mathématicien grec est célèbre pour son théorème reliant les trois côtés d'
+  "966202cd-dd53-4f2a-8153-b53373e28317": "son340", // Quelle est la vitesse du son dans l'air, approximativement, au niveau de la mer 
+  "e8a78de4-53c8-42bf-92df-d90c4808d671": "tempsfort", // En solfège, quel temps d'une mesure à 4/4 est le plus fort ?
+  "1a3d3fca-39f2-4429-a141-a6f261e822bd": "trisomie21", // Le syndrome de Down est dû à un chromosome surnuméraire sur quelle paire ?
+  "d7b45c78-05a8-42d8-b90f-257ca1873a04": "victoria", // Quel navigateur portugais a dirigé la première expédition à faire le tour du mon
+};
