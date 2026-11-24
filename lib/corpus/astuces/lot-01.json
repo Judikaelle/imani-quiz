@@ -12,7 +12,8 @@
  {
   "id": "02afa7fb-21b7-4220-9171-ad08d5280dc4",
   "astuce": "Louis XIV prend le Soleil pour emblème : 72 ans de règne, de 1643 à 1715.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question (Roi-Soleil) et recopie l'information (72 ans, 1643-1715) : rien n'accroche Louis XIV. Proposée : « À 14 ans, Louis XIV danse le Soleil levant au Ballet de la nuit : XIV, comme son âge. »"
  },
  {
   "id": "02c64c44-c6c6-4db3-b95b-16a969664011",
@@ -28,12 +29,14 @@
  {
   "id": "03afad28-e54a-44de-ab18-232409fcb3f9",
   "astuce": "Belge comme Magritte : sa pipe n'en est pas une, c'est une image de pipe.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Redit la question (belge, pipe) et l'information (l'image n'est pas l'objet) ; « Belge comme Magritte » n'accroche rien, la question le dit déjà. Proposée : la laisser vide — le tableau célèbre est déjà son propre crochet."
  },
  {
   "id": "045b0c7e-54a8-41b4-a508-39ccfd8378a8",
   "astuce": "Le Sphinx garde Thèbes : qui rate son énigme est dévoré. Œdipe, lui, la résout.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Recopie l'information (Thèbes, énigme, Œdipe) sans aider à distinguer le Sphinx des trois autres monstres proposés. Proposée : « La Chimère mêle lion, chèvre et serpent ; le Sphinx, tête de femme, pose des énigmes. »"
  },
  {
   "id": "04a24f8c-3eb0-4063-95d9-c923170a6ee6",
@@ -43,48 +46,57 @@
  {
   "id": "06589c19-3022-4f1d-837b-284ba936d8ef",
   "astuce": "Paris-Roubaix, l'Enfer du Nord : une trentaine de secteurs pavés, puis le vélodrome.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit le surnom de la question et recopie l'information (une trentaine de secteurs pavés). Proposée : « Son trophée est un pavé : à Paris-Roubaix, on remporte un morceau de l'Enfer du Nord. »"
  },
  {
   "id": "0688f1cd-f14a-430c-a474-b4a0d8015a2f",
   "astuce": "DIOGÈNE et sa lanterne : il cherche un homme en plein jour, depuis son tonneau.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Recopie la question (lanterne, « je cherche un homme », tonneau) : rien de neuf pour retenir le nom. Proposée : « « Ôte-toi de mon soleil », répond DIOGÈNE à Alexandre le Grand, qui lui offre ce qu'il veut. » (corrigée : à Corinthe, Diogène se chauffait au soleil, pas dans son tonneau)"
  },
  {
   "id": "0783095e-b96f-4d4e-8122-f8df68dd58fb",
   "astuce": "CR7 collectionne les sélections : Cristiano Ronaldo en compte plus de 230.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question (plus de 230 sélections) avec le surnom CR7 : aucune accroche qui sépare Ronaldo de Messi. Proposée : la laisser vide — un record chiffré sans prise, que l'information détaille déjà."
  },
  {
   "id": "0802d130-aca3-4759-bfff-b7d17fe38c36",
   "astuce": "Méduse, comme la frégate naufragée en 1816 : Géricault peint son radeau.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (la frégate de 1816, Géricault) ; or la question montre le tableau : l'astuce devrait aider à le reconnaître. Proposée : « Une pyramide de corps qui culmine sur une chemise agitée : c'est le radeau de la Méduse. »"
  },
  {
   "id": "0827a0a8-7e89-4848-a65b-b63abb01531e",
   "astuce": "FERMI a donné son nom au fermium : il fit tourner la première pile atomique, en 1942.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Le fermium est un fait à côté, et la seconde moitié redit la question ; rien ne sépare Fermi d'Oppenheimer, le piège évident. Proposée : « Oppenheimer, la bombe de Los Alamos ; FERMI, la pile de Chicago, première réaction contrôlée. »"
  },
  {
   "id": "0844eb13-b7d9-4936-b05a-60f5baa66303",
   "astuce": "ERMITAGE : le refuge où Catherine II se retirait avec ses tableaux.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information presque mot pour mot (le refuge de Catherine II) ; le mot dans le mot, ERMITE, n'est pas dit. Proposée : « ERMITAGE, comme l'ermite : le lieu où Catherine II se retirait du monde avec ses tableaux. »"
  },
  {
   "id": "0925e8a7-ebba-44f4-a73c-d3b6f10e3dcb",
   "astuce": "Meryl STREEP, reine des nominations : 21 fois en lice, trois statuettes.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (21 nominations, trois statuettes) sans crochet. Proposée : la laisser vide — un record chiffré que l'information donne déjà."
  },
  {
   "id": "096aecd4-7476-4081-ae0e-66f73b7c46f4",
   "astuce": "Tant qu'on n'ouvre pas la boîte, le chat de Schrödinger est mort ET vivant.",
   "dessin": "utile",
-  "idee": "Une boîte fermée, un chat à moitié endormi, à moitié éveillé ; le couvercle s'ouvre."
+  "idee": "Une boîte fermée, un chat à moitié endormi, à moitié éveillé ; le couvercle s'ouvre.",
+  "pourPierre": "Recopie l'information ; et la réponse est le seul « chat » des propositions, quand la question parle d'un animal dans une boîte. Proposée : la laisser vide — la question désigne déjà la réponse."
  },
  {
   "id": "098824a0-4fa9-46aa-9f6f-b8db6db664ba",
   "astuce": "MoMA = Museum of Modern Art, ouvert neuf jours après le krach de 1929.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information entière (l'acronyme, le krach de 1929). Proposée : la laisser vide — l'acronyme est le crochet, et l'information le donne déjà."
  },
  {
   "id": "0aa07e51-bd0e-4d61-8627-95ffcc6fae85",
@@ -94,7 +106,8 @@
  {
   "id": "0ac8963b-fc69-42d4-b687-239960ab2d62",
   "astuce": "Sartre refuse le Nobel en 1964 : il ne veut pas devenir une institution.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (« devenir une institution ») et redit la question (1964). Proposée : « Camus accepte le Nobel en 1957 ; Sartre, sept ans plus tard, le refuse. »"
  },
  {
   "id": "0baa2062-f00f-4b56-a659-c575d71e6cb6",
@@ -105,12 +118,14 @@
  {
   "id": "0bc0bdf6-791a-4ae4-a2da-83f246f4a04b",
   "astuce": "AMMONIAC : un N d'azote et trois H d'hydrogène, NH3.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Décode la formule sans aider à la retenir : rien ne dit pourquoi trois H, ce qui la sépare de N2H4. Proposée : « L'azote fait trois liaisons, comme le carbone en fait quatre : NH3 face à CH4. »"
  },
  {
   "id": "0bee5314-3253-4d5b-ab29-b5b43be680f8",
   "astuce": "Lady Chatterley et son garde-chasse : le procès de 1960 libère enfin le roman.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (le garde-chasse, le procès de 1960). Proposée : « « Le feriez-vous lire à votre femme, à vos domestiques ? », lance le procureur de Lady Chatterley. » (corrigée : l'ancienne tournure, « l'accusation craint Lady Chatterley », ne disait rien)"
  },
  {
   "id": "0d355dff-deb0-4c4a-b207-c69390ed302a",
@@ -120,67 +135,80 @@
  {
   "id": "0db20d3b-a6cf-4231-bd08-ce8accdc387c",
   "astuce": "Un seul rythme, répété en crescendo pendant un quart d'heure : le Boléro de Ravel.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (un rythme, crescendo, un quart d'heure) et n'accroche pas le nom de Ravel face à Debussy ou Satie. Proposée : la laisser vide — l'œuvre célèbre est le seul crochet, et l'information la décrit déjà."
  },
  {
   "id": "0f25b401-e99a-4c47-8559-17e0d3de074c",
   "astuce": "Kelvin est une rivière de Glasgow : Lord Kelvin en a tiré son titre, puis l'échelle.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (la rivière, le titre) ; l'unité porte déjà le nom de la réponse. À part : Kelvin est né à Belfast, en Irlande, et a fait carrière à Glasgow ; la question le dit « écossais », « britannique » serait plus sûr. Proposée : la laisser vide — le kelvin donne la réponse."
  },
  {
   "id": "0f4d4432-a029-42c3-8f59-4e34f6bf5528",
   "astuce": "007 depuis 1962 : Sean Connery ouvre la saga James Bond avec Dr. No.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (1962, Connery, Dr. No) et redit la question. Proposée : « Fleming a pris le nom de JAMES BOND à un ornithologue américain, auteur d'un guide d'oiseaux. »"
  },
  {
   "id": "107d96ce-942e-4460-9b28-7507dbadcb83",
   "astuce": "Entre la France et l'Espagne, les Pyrénées abritent un petit pays : Andorre.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Recopie l'information (Andorre) et redit la question. Proposée : « Selon la légende, Hercule y ensevelit Pyrène, qu'il aimait : les PYRÉNÉES portent son nom. »"
  },
  {
   "id": "10b388f8-3588-4355-9090-6b9a54edf66e",
   "astuce": "En chantier depuis 1882, la Sagrada Família de Gaudí n'est toujours pas finie.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (chantier depuis 1882, inachevée) : rien n'accroche le nom de Gaudí. Proposée : « Renversé par un tram en 1926, GAUDÍ fut pris pour un mendiant : sa basilique restait à finir. »"
  },
  {
   "id": "1172f755-3adf-498d-9324-2b7434bb37cf",
   "astuce": "La Joconde : Lisa, épouse de Francesco del GIOCONDO, d'où son nom.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information mot pour mot (Lisa, Francesco del Giocondo, d'où son nom). Proposée : « GIOCONDA veut aussi dire « la joyeuse » en italien : le nom va bien à son sourire. »"
  },
  {
   "id": "11af4395-9ee3-4128-bc47-0bc30029ca42",
   "astuce": "Le générique fait défiler les noms : restez jusqu'au bout, une scène bonus peut suivre.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (scène bonus) : une définition qui est sa propre réponse. Proposée : la laisser vide — rien à accrocher, et l'information règle déjà le faux ami « crédit »."
  },
  {
   "id": "11b64084-198b-4414-89dd-bd1fe7edd36e",
   "astuce": "La PASCALINE de Pascal, inventée à 19 ans pour aider son père à calculer les impôts.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Recopie l'information (Pascaline, 19 ans, les impôts du père). Proposée : « Un langage de programmation porte son nom : Pascal, en hommage à l'inventeur de la Pascaline. »"
  },
  {
   "id": "11d711e8-b68a-4241-be18-b823d5b31fc2",
   "astuce": "Mozart meurt à 35 ans, deux mois après le triomphe de La Flûte enchantée.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie la question et l'information (35 ans, deux mois après la Flûte). Proposée : la laisser vide — question très facile, sans crochet qui ajoute."
  },
  {
   "id": "11e85084-c45e-4312-930c-2af03a02a50e",
   "astuce": "Les CALLIGRAMMES d'Apollinaire : des poèmes qui dessinent leur sujet.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Redit la question (des poèmes qui dessinent leur sujet). Proposée : la laisser vide — l'information dit déjà qu'Apollinaire a inventé le mot."
  },
  {
   "id": "131fb60a-4d03-4668-8580-8412f7c525af",
   "astuce": "WoW : World of Warcraft, l'univers de Warcraft en ligne depuis 2004.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Développe le sigle WoW sans rien accrocher, et redit la question (2004). Proposée : « En 2005, une peste virtuelle ravage WORLD OF WARCRAFT, et des épidémiologistes l'étudient. »"
  },
  {
   "id": "13e72ff2-ebda-4d93-93fc-c446fedc8b17",
   "astuce": "Michelle Yeoh, née en Malaisie : première actrice asiatique oscarisée, en 2023.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie la question et l'information (Malaisie, première asiatique, 2023). Proposée : la laisser vide — un nom propre sans crochet."
  },
  {
   "id": "14514abb-8450-4531-a4f0-e2c9503715ca",
   "astuce": "Lolita, le surnom de Dolores : refusé aux États-Unis, publié à Paris en 1955.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (surnom de Dolores, Paris 1955). Proposée : « LOLITA est devenu un nom commun : le roman de Nabokov a donné un mot au dictionnaire. »"
  },
  {
   "id": "149f856a-5d40-461a-a73c-3f74e45c38bf",
@@ -191,7 +219,8 @@
  {
   "id": "1663d0ba-a51f-485d-b250-74a96b5f6142",
   "astuce": "La BANDE-ANNONCE ANNONCE le film ; le teaser, plus court, la précède.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Le mot dans le mot redit la définition, et la seconde moitié recopie l'information (le teaser). Proposée : la laisser vide — une définition qui est sa propre réponse."
  },
  {
   "id": "170ec7b3-9666-4793-b551-0942b0d4e173",
@@ -202,12 +231,14 @@
  {
   "id": "1727271f-5e13-472b-8eaf-888a8385925c",
   "astuce": "Le POLLEN voyage d'une fleur à l'autre : c'est la POLLINisation.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "La réponse est dans la question (« transport du pollen ») : POLLEN/POLLINisation la redit. Proposée : la laisser vide — la question donne la racine du mot."
  },
  {
   "id": "174e506d-c7a3-4abc-b334-a6494f68a350",
   "astuce": "Shiva danse le Tandava : il détruit le monde pour qu'il renaisse.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question (Tandava, détruire pour renaître). Proposée : « Une statue de SHIVA dansant se dresse au CERN, offerte par l'Inde en 2004. »"
  },
  {
   "id": "1765d0b5-fa52-4d04-90d0-0fcdd6326bb2",
@@ -217,32 +248,38 @@
  {
   "id": "17db731c-3a44-4151-aa0c-c800206416c8",
   "astuce": "Chimpanzé et bonobo, nos plus proches cousins : environ 98 % d'ADN en commun.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (bonobo, cousins) et le chiffre de la question. Proposée : la laisser vide — rien ne sépare le chimpanzé du gorille sans redire l'information."
  },
  {
   "id": "19c059cc-63ba-4fa7-b405-d0bf523fa041",
   "astuce": "Tout ce que touche MIDAS devient or, même son pain : de quoi mourir de faim.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question (l'or, même la nourriture) sans rien ajouter ; l'information a déjà le Pactole. Proposée : la laisser vide — le mythe est son propre crochet."
  },
  {
   "id": "1b69388f-3c71-4292-941e-379ea4b4cfdb",
   "astuce": "Jurassic PARK : un parc d'attractions, des dinosaures, et Spielberg en 1993.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question (parc d'attractions, dinosaures, Spielberg, 1993). Proposée : « T. rex et vélociraptors vivaient au Crétacé : JURASSIC Park porte un nom trompeur. »"
  },
  {
   "id": "1b8fa01c-dbb4-4af5-afab-4bb208628f1c",
   "astuce": "Ferrari, seule écurie présente depuis 1950, compte le plus de titres constructeurs.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (seule écurie présente depuis 1950) et redit la réponse. Proposée : la laisser vide — un record chiffré sans prise, que l'information détaille."
  },
  {
   "id": "1ba1211f-f8e6-4c4f-8b9d-086441dd4d73",
   "astuce": "Gauguin part à Tahiti chercher le paradis, et y peint D'où venons-nous ?",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question (Tahiti, le tableau-testament). Proposée : « Aux Marquises, Jacques Brel repose à quelques pas de GAUGUIN, au cimetière d'Atuona. »"
  },
  {
   "id": "1c70976e-3bba-4094-bc9e-24acc34a2a3e",
   "astuce": "« Impression, soleil levant » de Monet : un critique s'en moque et baptise l'impressionnisme.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (Impression, soleil levant, le critique moqueur). Proposée : la laisser vide — l'information donne déjà le titre qui contient la réponse."
  },
  {
   "id": "1c98b78c-299c-4afe-8d17-2ccdbabc5073",
@@ -252,70 +289,83 @@
  {
   "id": "1d6c5e28-a2f2-4523-b09e-86734625650b",
   "astuce": "Le boson de Higgs donne leur masse aux particules : trouvé au CERN en 2012.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question (la masse, le CERN, 2012). Proposée : « « Particule de Dieu » vient d'un livre de 1993 : Peter Higgs, lui, détestait ce surnom. »"
  },
  {
   "id": "1df88b6b-69b4-4a4b-a793-8ee0bec15b33",
   "astuce": "Steinbeck raconte l'exode du Dust Bowl : Les Raisins de la colère, en 1939.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la réponse avec un fait déjà dans l'information, sans rien pour la retenir. Proposée : « Lewis 1930, Faulkner 1949, Hemingway 1954 : le Nobel américain de 1962, c'est Steinbeck. »"
  },
  {
   "id": "201c5fae-6c2f-4b94-aae8-94e6db72ea00",
   "astuce": "Oscar, c'est le surnom de la statuette des Academy Awards, remis depuis 1929.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (Academy Awards, 1929) sans accroche. Proposée : « César à Paris, BAFTA à Londres : l'Académie d'Hollywood, elle, remet les Oscars. »"
  },
  {
   "id": "21498ccd-f715-4818-944f-95458817cffe",
   "astuce": "ZIZOU : deux têtes en finale en 1998, puis trois Ligues des champions de suite comme entraîneur.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie la question et l'information (têtes de 1998, trois Ligues). La première proposition disait Deschamps encore sélectionneur : faux, Zidane lui a succédé en juillet 2026. Proposée : « Deschamps gagne le Mondial 2018 en sélectionneur, Zidane trois Ligues des champions avec le Real. »"
  },
  {
   "id": "215120d5-3a49-46c3-87d9-3fce601a04d7",
   "astuce": "DIDEROT DIRige l'Encyclopédie : 28 volumes, de 1751 à 1772.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Le mot dans le mot ne tient pas : « DIR » n'est pas dans Diderot ; le reste recopie l'information. Proposée : « Les deux D de l'Encyclopédie : d'Alembert la lance avec Diderot, Diderot seul la finit. »"
  },
  {
   "id": "2183eab5-11a4-460e-bbf9-c9ff61ef2b37",
   "astuce": "Louis XVI, devenu « Louis Capet », guillotiné le 21 janvier 1793.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (Louis Capet, 21 janvier 1793). Proposée : « Le mari de Marie-Antoinette : guillotinés tous deux en 1793, lui en janvier, elle en octobre. »"
  },
  {
   "id": "21862fba-4ca9-4425-b374-f7424e0e3351",
   "astuce": "Hong Kong, rendue à la Chine en 1997 : « un pays, deux systèmes ».",
   "dessin": "utile",
-  "idee": "Une île et sa péninsule au sud de la Chine ; le drapeau britannique descend, celui de la Chine monte."
+  "idee": "Une île et sa péninsule au sud de la Chine ; le drapeau britannique descend, celui de la Chine monte.",
+  "pourPierre": "Recopie l'information (« un pays, deux systèmes », 1997) ; le bail de 99 ans y est déjà, donc pas d'accroche là. Proposée : « Hong Kong veut dire « port parfumé » : un port de commerce devenu place financière mondiale. »"
  },
  {
   "id": "21e0cc12-6e3a-4065-ad68-19fdf3e67fd1",
   "astuce": "MONTESquieu sépare les trois pouvoirs : « le pouvoir arrête le pouvoir ».",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "« MONTESquieu » en capitales n'accroche rien, et la citation est déjà dans l'information, comme Rousseau. Proposée : « Montesquieu sépare les pouvoirs, Voltaire combat l'intolérance, Diderot dirige l'Encyclopédie. »"
  },
  {
   "id": "22d1912a-7d43-41ce-859c-a49df09b7b99",
   "astuce": "Mario s'appelait d'abord Jumpman, et il était charpentier, pas plombier.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Mot pour mot l'information (Jumpman, charpentier), qui passe juste avant. Proposée : « Mario naît en 1981 dans Donkey Kong, à sauter des tonneaux ; Luigi n'arrive qu'en 1983. »"
  },
  {
   "id": "231f45ac-d515-4915-8b34-f1b4343924f0",
   "astuce": "Plus d'un Africain sur sept vit au Nigeria, le pays le plus peuplé d'Afrique.",
   "dessin": "utile",
-  "idee": "Sept silhouettes alignées sur la carte de l'Afrique ; l'une se pose sur le Nigeria."
+  "idee": "Sept silhouettes alignées sur la carte de l'Afrique ; l'une se pose sur le Nigeria.",
+  "pourPierre": "Recopie l'information (un Africain sur sept). Proposée : « Plus de trois fois la population de la France : le Nigeria dépasse les 230 millions. »"
  },
  {
   "id": "233e750d-0547-40cc-8de5-d084fa0f2e80",
   "astuce": "Van Gogh se coupe l'oreille à Arles, puis peint La Nuit étoilée à l'asile.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (Arles, asile, Nuit étoilée). Proposée : « Après coup, il se peint l'oreille bandée : l'autoportrait de Van Gogh de janvier 1889. »"
  },
  {
   "id": "25a2b8dd-5ee3-4080-9e61-52e158192874",
   "astuce": "L'EXORCISTE chasse le démon qui possède la petite Regan.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Reformule la question : le titre dit déjà qu'on chasse un démon. Proposée : « Rosemary porte l'enfant du diable, Damien l'est ; Regan, possédée, appelle l'Exorciste. »"
  },
  {
   "id": "26176568-94c9-43d4-aa78-a01f0add6806",
   "astuce": "Deux arcs en croix, les ogives, se rejoignent à la clé : la croisée d'ogives gothique.",
   "dessin": "utile",
-  "idee": "Une voûte vue d'en dessous : deux arcs diagonaux se croisent, la clé de voûte tombe au centre."
+  "idee": "Une voûte vue d'en dessous : deux arcs diagonaux se croisent, la clé de voûte tombe au centre.",
+  "pourPierre": "Recopie la question (arcs en croix, clé de voûte). Proposée : « Arêtes : deux berceaux qui se coupent ; ogives : des arcs posés en croix sous la voûte. »"
  },
  {
   "id": "26fe1239-e030-4b93-8530-42a6372cbe8f",
@@ -326,58 +376,69 @@
   "id": "274ceea8-f399-45ee-9a9b-f160ca1f7d8e",
   "astuce": "Un chiffre de 1 à 10, fois 10 puissance n : la notation scientifique compresse les zéros.",
   "dessin": "utile",
-  "idee": "3 suivi de huit zéros qui s'aspirent dans une flèche et deviennent 3 × 10⁸."
+  "idee": "3 suivi de huit zéros qui s'aspirent dans une flèche et deviennent 3 × 10⁸.",
+  "pourPierre": "Reformule la définition de la question. Proposée : « La touche SCI des calculatrices : 1,5E8 s'y lit 1,5 × 10⁸, en notation scientifique. »"
  },
  {
   "id": "278768da-bdec-4117-81af-96c0ce6a49f6",
   "astuce": "Animal CROSSING : on traverse les jours au rythme de l'horloge de la console.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "« Crossing » rapporté à « traverser les jours » est une étymologie inventée : rien ne l'atteste. Proposée : « Au Japon, Dōbutsu no Mori, « la forêt des animaux » : ici, ce sont eux les voisins. »"
  },
  {
   "id": "2879abce-9c21-4bff-9245-1205e0fbbee3",
   "astuce": "Ironman : 3,8 km de nage, 180 km de vélo, un marathon. Il faut être en fer.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Recopie les trois distances de la question ; « en fer » est la bonne prise, à garder. Proposée : « Né d'un débat à Hawaï en 1977 : la première personne à l'arrivée serait « l'homme de fer ». »"
  },
  {
   "id": "2a4289c4-6830-492e-9ff5-c4fd3895c34e",
   "astuce": "Cyberpunk 2077, de CD Projekt Red, les Polonais de The Witcher.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (CD Projekt, The Witcher). Proposée : « Night City naît en 1988 dans Cyberpunk, un jeu de rôle sur table que le jeu vidéo prolonge. »"
  },
  {
   "id": "2a9d09f5-bc41-4f8b-9902-9a81ea7f9bbd",
   "astuce": "Saint-Marin, perché sur le mont Titano depuis 301 : la plus vieille république.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Recopie la question (Titano, 301, plus vieille république). Proposée : « Vatican et Saint-Marin sont enclavés en Italie : seul le second est une république. »"
  },
  {
   "id": "2b9d301f-f806-4eb9-8df3-b9269d5c6929",
   "astuce": "Huit Ballons d'or pour Messi, le dernier en 2023, après la Coupe du monde.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (huit, 2023, Coupe du monde). Proposée : « Messi huit, Ronaldo cinq : le duel des Ballons d'or a tourné à l'Argentin. »"
  },
  {
   "id": "2bbab6d4-c555-45ed-8a15-b476509454fb",
   "astuce": "Iron Man, en 2008, pose la première pierre du MCU.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question. Proposée : « « Je suis Iron Man » : dernière réplique du film de 2008, et de Tony Stark dans Endgame. »"
  },
  {
   "id": "2c18b9ea-23a4-4a39-b355-986a527dfca2",
   "astuce": "Au Louvre, la Joconde : le musée le plus visité au monde.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (musée le plus visité). Proposée : « Volée au Louvre en 1911 par un vitrier italien, la Joconde n'est retrouvée qu'en 1913. »"
  },
  {
   "id": "2c5a0407-a5b3-4051-a395-05da7b574688",
   "astuce": "Ecuador veut dire « équateur » en espagnol : la ligne traverse le pays.",
   "dessin": "utile",
-  "idee": "L'Amérique du Sud, une ligne pointillée horizontale ; le pays qu'elle coupe en haut à gauche s'allume."
+  "idee": "L'Amérique du Sud, une ligne pointillée horizontale ; le pays qu'elle coupe en haut à gauche s'allume.",
+  "pourPierre": "L'astuce recopie l'information, et la question donne déjà la réponse : le pays porte le nom de la ligne. Proposée : la laisser vide — le nom du pays est la réponse."
  },
  {
   "id": "2da7a36b-fcb2-4f26-af67-06437572a348",
   "astuce": "LoL : League of Legends, de Riot, remplit des stades pour ses finales.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (Riot, stades). Proposée : « Riot signe LoL en 2009 puis Valorant en 2020 ; Dota 2, c'est Valve. »"
  },
  {
   "id": "2e282f13-2158-4439-aaf9-65fef1fba961",
   "astuce": "Pelé, trois étoiles : les Coupes du monde 1958, 1962 et 1970.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie les trois années de la question. Proposée : « Garrincha s'arrête à deux titres, 1958 et 1962 : Pelé seul ajoute 1970. »"
  },
  {
   "id": "2f407004-7741-4763-8f58-5e78e7066a0a",
@@ -393,65 +454,78 @@
  {
   "id": "2fd023be-ca2a-4d86-b66e-e13f3ab4f3f7",
   "astuce": "Germinal, le mois où tout GERMe : chez Zola, c'est la révolte des mineurs qui germe.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie presque mot pour mot l'information (GERMinal, la révolte qui germe). Proposée : « Pour écrire Germinal, Zola descend lui-même dans une mine du Nord, en 1884. »"
  },
  {
   "id": "30a541aa-7084-4336-814e-58bd46f06314",
   "astuce": "La Russie compte 11 fuseaux horaires, de Kaliningrad au Kamtchatka.",
   "dessin": "utile",
-  "idee": "La Russie en long, onze horloges en rang de l'ouest à l'est, chacune une heure plus tard."
+  "idee": "La Russie en long, onze horloges en rang de l'ouest à l'est, chacune une heure plus tard.",
+  "pourPierre": "Recopie l'information, et en garde le chiffre de 11 que la question écarte (d'un seul tenant : 10). Proposée : « Sans quitter la Russie, le Kamtchatka a neuf heures d'avance sur Moscou. »"
  },
  {
   "id": "30af3463-56e1-4d00-af4f-5ea125f722a7",
   "astuce": "SATURNE et ses anneaux de glace : immenses en largeur, minces comme une feuille.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Recopie l'information (glace, large et mince). Proposée : « Galilée y voit des « oreilles » en 1610 ; vers 1612, vues par la tranche, elles disparaissent. »"
  },
  {
   "id": "3129a259-a243-47f8-872a-7433f7be2c28",
   "astuce": "MÉTHANE : un carbone, quatre hydrogènes, CH₄. Le plus simple des hydrocarbures.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Recopie l'information, qui donne déjà la méthode (méth- = 1 carbone, 4 liaisons). Proposée : la laisser vide — l'information fait le travail."
  },
  {
   "id": "315358ea-a5b0-4adc-9f89-4431c83a4063",
   "astuce": "De Marathon à Athènes, un messager court annoncer la victoire : 42,195 km.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "aVerifier": "Faux tel quel : Marathon-Athènes fait environ 40 km ; les 42,195 km sont fixés aux Jeux de Londres de 1908 (l'information le dit).",
+  "pourPierre": "Laisse croire que Marathon-Athènes fait 42,195 km, alors que cette distance date de Londres 1908 ; le messager est une légende. Proposée : « Selon la légende, le messager de Marathon meurt en annonçant la victoire à Athènes. »"
  },
  {
   "id": "31f5e61c-a057-4ce8-b776-d9b274e795e7",
   "astuce": "L'éternel retour : vivre comme si chaque instant devait revenir à l'infini.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Reformule la question, qui décrit déjà le sens des deux mots. Proposée : la laisser vide — la définition est sa propre réponse."
  },
  {
   "id": "326cd9a7-5c20-4fa1-91bf-3d9cde20139e",
   "astuce": "Le Livre des morts, rouleau de papyrus posé près de la momie, guide vers l'au-delà.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (papyrus, momie, au-delà). Proposée : « Son chapitre 125 : la pesée du cœur du mort contre la plume de Maât. »"
  },
  {
   "id": "32a59885-8d60-4e4c-8880-35fdbb5c52ef",
   "astuce": "Pluton déclassée en 2006 : il reste 8 planètes, de Mercure à Neptune.",
   "dessin": "utile",
-  "idee": "Huit planètes en rang autour du Soleil ; une neuvième, plus petite, s'éloigne au fond."
+  "idee": "Huit planètes en rang autour du Soleil ; une neuvième, plus petite, s'éloigne au fond.",
+  "pourPierre": "Juste mais sans prise ; le moyen classique existe. Proposée : « « Me Voici Toute Mignonne, Je Suis Une Nébuleuse » : huit mots, huit planètes. »"
  },
  {
   "id": "32ecfcaf-121e-405e-9dff-03d073292da0",
   "astuce": "Madrid, en plein centre de l'Espagne, à plus de 650 m d'altitude.",
   "dessin": "utile",
-  "idee": "La péninsule Ibérique, un point qui tombe exactement au milieu."
+  "idee": "La péninsule Ibérique, un point qui tombe exactement au milieu.",
+  "pourPierre": "Recopie l'information (centre, 650 m). La première proposition (le « Real », titre royal, donc la capitale) égarait : le Real Betis est à Séville. Proposée : « Barcelone est la capitale de la Catalogne ; celle de toute l'Espagne, c'est Madrid. »"
  },
  {
   "id": "333b5524-3a9f-4954-946b-8b2b98852bae",
   "astuce": "La Ligue des champions et son hymne : le Real Madrid l'a gagnée quinze fois.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (quinze titres) ; « son hymne » n'est pas exploité. Proposée : « Son hymne reprend Zadok the Priest de Haendel, chanté à chaque couronnement britannique. »"
  },
  {
   "id": "33ce1d10-fb7a-494d-bcfe-34a6cbb0914c",
   "astuce": "GÉOmétrie : geo, la terre, et metron, la mesure. On arpentait les champs d'Égypte.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'étymologie et l'Égypte de l'information. Proposée : « GÉOgraphie, la terre décrite ; GÉOmétrie, la terre mesurée. »"
  },
  {
   "id": "33d4d9f8-a21a-46b6-9617-751118bf8d79",
   "astuce": "Daniel Radcliffe avait onze ans au premier Harry Potter, en 2001.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (onze ans, 2001). Proposée : « Grint fait Ron, Felton Drago, Lewis Neville : reste Radcliffe pour Harry. »"
  },
  {
   "id": "3471ec91-8019-4b92-8ab6-07393644ded6",
@@ -461,58 +535,70 @@
  {
   "id": "3485c243-b1d7-4006-98b3-ff70a1553eb4",
   "astuce": "Fortnite, gratuit dès 2017 : on y bâtit murs et rampes en pleine partie.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (2017, murs et rampes). Proposée : « On y bâtit des FORTS en pleine partie : c'est ce qui distingue Fortnite de PUBG. »"
  },
  {
   "id": "34b72e1b-d8a3-437e-a88d-b5dd49c4c143",
   "astuce": "Deux mi-temps de 45 minutes : 90 minutes de football.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Recopie l'information (deux mi-temps de 45). Proposée : la laisser vide — un calcul que l'information donne déjà."
  },
  {
   "id": "362ff75f-9c93-47d1-8a22-909dea061453",
   "astuce": "Serena Williams, 23 titres du Grand Chelem en simple : record de l'ère Open.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (23, ère Open). Proposée : « Venus l'aînée, Serena la cadette : la petite sœur l'emporte, 23 titres en simple contre 7. »"
  },
  {
   "id": "36712ba9-7a50-4464-94d4-4e148b11cdd2",
   "astuce": "Flaubert est jugé pour Madame Bovary en 1857, et acquitté.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (procès, acquittement, 1857). Proposée : « Maupassant fut l'élève ; le maître, Flaubert, avait signé Madame Bovary. »"
  },
  {
   "id": "36754c27-7e03-4aa4-845c-aadf477917d1",
   "astuce": "L'escalade entre aux Jeux à Tokyo, en 2021 : vitesse, bloc et difficulté.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie la question (Tokyo 2021, les trois épreuves). Proposée : la laisser vide — bloc et difficulté, termes d'escalade, donnent déjà la réponse."
  },
  {
   "id": "36adee91-2a93-43ab-924f-06f72ab9861e",
   "astuce": "Saint-Exupéry, aviateur comme son narrateur, échoué dans le désert du Petit Prince.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (aviateur échoué dans le désert). Proposée : « Le billet de 50 francs portait son visage, un avion et le Petit Prince sur sa planète. »"
  },
  {
   "id": "37e79af5-e5d6-4a97-8b00-f05bf10a1841",
   "astuce": "Léonard de Vinci garde la Joconde jusqu'à sa mort, à Amboise, en 1519.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (Amboise, 1519). Proposée : « Michel-Ange peint la Sixtine, Botticelli la Vénus ; la Joconde, c'est Léonard. »"
  },
  {
   "id": "391b8a10-0bf4-43ca-b3bf-6e59c3453b18",
   "astuce": "Hadrien bâtit son mur vers 122 : 118 km pour tenir les Calédoniens au nord.",
   "dessin": "utile",
-  "idee": "La Grande-Bretagne ; une ligne de pierre traverse le nord de l'Angleterre d'une mer à l'autre."
+  "idee": "La Grande-Bretagne ; une ligne de pierre traverse le nord de l'Angleterre d'une mer à l'autre.",
+  "pourPierre": "Recopie l'information (122, 118 km). Proposée : « Antonin bâtit plus au nord vers 142, puis Rome recule : le mur qui tient, c'est celui d'Hadrien. »"
  },
  {
   "id": "39276d3d-a913-4fb6-a669-8dfa27eeedb8",
   "astuce": "Venise repose sur des pieux de bois : elle s'enfonce pendant que la mer monte.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Recopie l'information (pieux, affaissement). Proposée : « Ses digues mobiles s'appellent MOSE, comme Moïse en italien : celui qui écarte les eaux. »"
  },
  {
   "id": "39933c30-4499-462d-9686-c0b254343925",
   "astuce": "Louis XIV fait du pavillon de chasse de son père le palais de Versailles.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie la question. Proposée : « Louis XIV s'installe à Versailles en 1682 ; Louis XVI en est arraché par la foule en 1789. »"
  },
  {
   "id": "39e49e88-538d-4601-820a-e044b2a085ce",
   "astuce": "DUMAS, père des Trois Mousquetaires : « Un pour tous, tous pour un ! »",
-  "dessin": "non"
+  "dessin": "non",
+  "aVerifier": "faux : dans le roman (chapitre IX), d'Artagnan dicte « Tous pour un, un pour tous » ; l'astuce suit l'ordre inverse, celui de l'usage courant (vérifié sur Wikisource).",
+  "pourPierre": "Le procédé est bon, seul l'ordre de la devise est inversé. Proposée : « DUMAS, père des Trois Mousquetaires : « Tous pour un, un pour tous ! » »"
  },
  {
   "id": "3a134e82-eacc-470c-a3e8-17dbc37c9b22",
@@ -522,18 +608,21 @@
  {
   "id": "3a33693a-ca2b-4116-858d-d1b5b1ba2527",
   "astuce": "Chopin, Polonais de Paris : la mazurka vient de sa patrie.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (Pologne, mazurka, France) sans accroche nouvelle. Proposée : « Le corps de Chopin repose au Père-Lachaise, son cœur à Varsovie : le pianiste des deux patries. »"
  },
  {
   "id": "3b1e4869-7344-4399-8b72-0bcd06ca31a7",
   "astuce": "Kurosawa et ses Sept Samouraïs, devenus Les Sept Mercenaires au western.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (Sept Mercenaires) : rien qui accroche le nom Kurosawa. Proposée : « Surnommé « Tennō », l'Empereur, pour son exigence : Kurosawa, maître des Sept Samouraïs. »"
  },
  {
   "id": "3b999a28-add3-444f-9d25-9029849308fc",
   "astuce": "Mexico pousse sur le lac asséché de Texcoco, là où était Tenochtitlan.",
   "dessin": "utile",
-  "idee": "Un lac avec une île aztèque au milieu ; l'eau se retire, la ville s'étale à sa place."
+  "idee": "Un lac avec une île aztèque au milieu ; l'eau se retire, la ville s'étale à sa place.",
+  "pourPierre": "Recopie l'information (Texcoco, Tenochtitlan) qui passe juste avant. Proposée : « L'aigle du drapeau mexicain se pose sur un cactus né dans un lac : celui où naît Mexico. »"
  },
  {
   "id": "3c434e64-4e1f-4122-bbfa-56f12e0b254b",
@@ -543,7 +632,8 @@
  {
   "id": "3d643ef7-2606-4b7f-8603-cf3e3bbd2759",
   "astuce": "Almodóvar, enfant de la Movida madrilène : mélodrames aux couleurs vives.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information et la question (Movida, couleurs vives). Proposée : la laisser vide — nom propre sans crochet, l'information fait déjà le portrait."
  },
  {
   "id": "3dd4c568-6748-4912-8c8e-541274395037",
@@ -555,18 +645,22 @@
   "id": "4028deab-136d-4af1-bccd-904e84c85c09",
   "astuce": "2019 : la première photo d'un trou noir, au cœur de la galaxie M87.",
   "dessin": "utile",
-  "idee": "Un anneau de lumière orange autour d'un disque noir, qui se révèle point par point."
+  "idee": "Un anneau de lumière orange autour d'un disque noir, qui se révèle point par point.",
+  "pourPierre": "Redit la réponse avec sa date : rien de mémorable au-delà de la question. Proposée : « Trop de données pour Internet : l'image du trou noir de M87 a voyagé en avion, sur disques durs. »"
  },
  {
   "id": "402ee271-04a3-42eb-a16d-173fd4577512",
   "astuce": "Cristal comme les vitrines brisées qui jonchaient les rues, le 9 novembre 1938.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'étymologie que l'information vient de donner (les vitrines brisées). Proposée : « Le 9 novembre, jour du destin allemand : Nuit de Cristal en 1938, chute du Mur en 1989. »"
  },
  {
   "id": "405edf9f-fc2c-40ea-9fea-17ff7ca9e1fa",
   "astuce": "La Bolivie a perdu la mer face au Chili en 1884 : elle est enclavée depuis.",
   "dessin": "utile",
-  "idee": "L'Amérique du Sud ; une bande de côte passe de la Bolivie au Chili, la Bolivie se retrouve sans mer."
+  "idee": "L'Amérique du Sud ; une bande de côte passe de la Bolivie au Chili, la Bolivie se retrouve sans mer.",
+  "aVerifier": "Faux en droit : la trêve de Valparaíso (1884) laisse le littoral au Chili, la cession n'est signée qu'au traité de 1904.",
+  "pourPierre": "Recopie l'information (guerre perdue contre le Chili). Elle n'accroche pas le « plus vaste » de la question face au Paraguay. Proposée : « Seuls pays enclavés du continent : Bolivie et Paraguay, la Bolivie près de trois fois plus vaste. »"
  },
  {
   "id": "40966aab-61d2-479b-bf55-cd8206f759e6",
@@ -577,27 +671,32 @@
  {
   "id": "4148cda9-6768-47cd-b2d1-8c64daba6986",
   "astuce": "Mary Shelley a 18 ans, au bord du lac Léman, en 1816, quand naît Frankenstein.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (18 ans, Léman, 1816). Proposée : « 1816, l'année sans été : bloquée par la pluie au bord du Léman, Mary Shelley invente Frankenstein. »"
  },
  {
   "id": "416117b3-da01-4d9f-b7e4-5fda378800cd",
   "astuce": "Kubrick, le perfectionniste : des dizaines de prises pour un seul plan.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (des dizaines de prises). Proposée : la laisser vide — les quatre propositions sont des réalisateurs américains, aucun crochet sûr sur Kubrick."
  },
  {
   "id": "4172feef-98a9-4b1d-8a4a-89c21c3bb164",
   "astuce": "Le Penseur de Rodin s'appelait d'abord Le Poète : c'était Dante devant l'Enfer.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (Le Poète, Dante). Proposée : « Rodin repose à Meudon sous son propre Penseur, qui veille sur sa tombe. »"
  },
  {
   "id": "42413f50-3df1-4542-bf8a-24d1a6754294",
   "astuce": "Le Baron PERCHÉ monte dans un arbre à douze ans et n'en redescend jamais.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Reformule la question : le titre contient déjà « perché ». Mieux vaut séparer les trois romans de Calvino proposés. Proposée : « Pourfendu en deux, perché dans un arbre, vide dans son armure : les trois héros de Calvino. »"
  },
  {
   "id": "427196dd-d07d-4de3-928b-e92fa9a56d8d",
   "astuce": "Federer, roi du gazon : huit titres à Wimbledon, dont cinq de suite.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (huit titres, cinq de suite). Proposée : la laisser vide — l'information compare déjà à Sampras et Djokovic, rien à ajouter."
  },
  {
   "id": "42cfcbf4-bfbd-4f6a-b9a2-cac13564b177",
@@ -607,22 +706,26 @@
  {
   "id": "430262b0-b8e5-41b9-be9a-1919e213fcaf",
   "astuce": "Super Mario Bros., 1985 : premier voyage au Royaume Champignon, face à Bowser.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question (1985, Royaume Champignon, Bowser). Proposée : « BROS., pour Brothers : le titre annonce les deux frères, Mario et Luigi. »"
  },
  {
   "id": "4379d43a-7494-46d9-be8b-fb634f041fda",
   "astuce": "Le drapeau indien porte la roue d'Ashoka, à 24 rayons, au centre.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Recopie l'information (roue d'Ashoka, 24 rayons). Le piège est le Niger, proposé et proche. Proposée : « Rond orange au centre : le Niger ; roue bleue à 24 rayons : l'Inde. »"
  },
  {
   "id": "44c4a629-5d21-45d5-91b7-7abd82107556",
   "astuce": "Le CATALYSEUR aide la réaction sans s'y user, comme les enzymes ou le pot catalytique.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (enzymes, pot catalytique). Proposée : « Tel un entremetteur, le catalyseur rapproche les réactifs et ressort intact du mariage. »"
  },
  {
   "id": "44dc9328-24e9-4899-a22e-cd07d8cbb88c",
   "astuce": "La Fontaine fait parler les animaux pour donner des leçons, à la suite d'Ésope.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (Ésope). Perrault est parmi les propositions : la paire est le vrai piège. Proposée : « Perrault écrit les contes, La Fontaine les fables : la cigale et la fourmi, c'est lui. »"
  },
  {
   "id": "45e5b544-57cd-4da7-b9ea-5deaa38477ca",
@@ -633,12 +736,14 @@
  {
   "id": "4615d093-9d42-4682-9695-42a721325a78",
   "astuce": "Psychose d'Hitchcock tue sa vedette sous la douche, au bout de trois quarts d'heure.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (vedette tuée au bout de trois quarts d'heure). Proposée : « Le sang de la douche de Psychose était du sirop de chocolat : en noir et blanc, ça passe. »"
  },
  {
   "id": "464e455e-8af7-446c-a719-979c43c6d8bd",
   "astuce": "Luigi, le petit frère en vert : longtemps le « joueur 2 » de Mario.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (« joueur 2 ») et la question (frère, vert). Proposée : « Un L sur la casquette verte, un M sur la rouge : Luigi, le cadet de Mario. »"
  },
  {
   "id": "48daf142-0784-4114-bcf4-375946c0584b",
@@ -655,68 +760,81 @@
  {
   "id": "4a947a9f-f443-4260-b2be-1189fa878e28",
   "astuce": "Michel-Ange taille son David dans un seul bloc de marbre de Carrare, de 1501 à 1504.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (bloc unique de Carrare, 1501-1504). Proposée : « Michel-Ange, 26 ans, tire son David d'un bloc que deux sculpteurs avaient entamé puis délaissé. »"
  },
  {
   "id": "4b2f727b-1c99-4fa8-b79e-3025c4047f73",
   "astuce": "HAL 9000 dans 2001 de Kubrick, sorti un an avant les premiers pas sur la Lune.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (un an avant la Lune). Les trois autres propositions sont aussi de Kubrick : son nom ne départage rien. Proposée : « HAL s'éteint en chantant Daisy Bell, qu'un vrai ordinateur IBM avait chantée dès 1961. »"
  },
  {
   "id": "4d8facd8-c9b6-4f78-a20c-ad9ba7207e4a",
   "astuce": "Spielberg, du requin des Dents de la mer au fouet d'Indiana Jones.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question (requin, Indiana Jones). George Lucas est proposé : la paire est le vrai piège. Proposée : « Lucas a créé Indiana Jones, Spielberg l'a réalisé : le fouet passe d'un ami à l'autre. »"
  },
  {
   "id": "4de62f95-d7e2-4ab1-9efb-f42b5174e704",
   "astuce": "Icare vole trop près du Soleil : la cire fond, et il tombe.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Reformule la question. Phaéton, proposé, tombe aussi pour s'être trop approché du Soleil. Proposée : « Phaéton tombe du char du Soleil, Icare de ses ailes de cire : deux chutes, deux pères. »"
  },
  {
   "id": "4df5ac8d-d5de-40e9-abb4-527d801d794c",
   "astuce": "Octobre au calendrier julien de la Russie d'alors, novembre au nôtre : 1917.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (julien contre grégorien). Proposée : « En URSS, la révolution d'Octobre se fêtait le 7 novembre : treize jours d'écart de calendrier. »"
  },
  {
   "id": "4e00150a-d7d7-47a1-87f1-c9cbd98495b7",
   "astuce": "Julia Roberts, Oscar 2001 pour Erin Brockovich, seule contre tous.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question mot pour mot. Proposée : la laisser vide — nom propre et prix, rien ne s'y accroche."
  },
  {
   "id": "4e3219c7-85ac-4c1f-8d40-13cde32a8504",
   "astuce": "Patinage de vitesse : deux par deux sur 400 m de glace, contre le chrono.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Redit la question (deux par deux, 400 m, chrono). Proposée : la laisser vide — la question décrit la discipline, et l'information donne déjà le chiffre frappant."
  },
  {
   "id": "4e44bb79-2d98-4909-8ae1-5be2ad56017b",
   "astuce": "Colomb croit arriver aux Indes : d'où le nom d'« Indiens » donné aux peuples d'Amérique.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (les « Indiens »). Vespucci est proposé : la paire est le vrai piège. Proposée : « L'Amérique porte le nom de Vespucci, mais c'est Colomb qui y accoste en 1492, pour l'Espagne. »"
  },
  {
   "id": "4ec88c45-02bf-4c0a-8ebe-5b1c2b9c57d5",
   "astuce": "Rome brûle en 64 : la légende accuse Néron d'avoir chanté devant l'incendie.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (la légende de la lyre). Proposée : « Selon Tacite, Néron était à Antium quand le feu prit : sa lyre devant Rome est une rumeur. »"
  },
  {
   "id": "4f78bfe7-5094-49de-97dd-bdd8bb7f7d8f",
   "astuce": "Vasco de Gama contourne l'Afrique et touche l'Inde en 1498.",
   "dessin": "utile",
-  "idee": "Une caravelle part du Portugal, longe l'Afrique, passe le cap et remonte jusqu'à l'Inde."
+  "idee": "Une caravelle part du Portugal, longe l'Afrique, passe le cap et remonte jusqu'à l'Inde.",
+  "pourPierre": "Redit la question (contourner l'Afrique, 1498). Bartolomeu Dias est proposé : la paire est le vrai piège. Proposée : « Dias passe le cap de Bonne-Espérance en 1488 ; Vasco de Gama va jusqu'en Inde dix ans après. »"
  },
  {
   "id": "4fe40120-ece5-41f5-b295-d4e6593a5fc6",
   "astuce": "Le Rouge et le Noir : l'armée et l'Église, entre lesquelles Julien Sorel hésite.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Accroche le titre et Julien Sorel, pas la RÉPONSE : rien n'y ramène au nom de Stendhal. Proposée : « Stendhal est un pseudonyme : Henri Beyle l'a pris à Stendal, une petite ville allemande. »"
  },
  {
   "id": "5120e078-5ab2-4b41-af09-8e1efa72b068",
   "astuce": "Schumacher, sept titres : deux avec Benetton, puis cinq de suite avec Ferrari.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (Benetton, Ferrari). Proposée : la laisser vide — nom propre et palmarès, l'information dit déjà tout."
  },
  {
   "id": "51244d70-58bc-4883-9d9d-dfaf5943c6cc",
   "astuce": "Le Caire, plus de 20 millions d'habitants : la plus grande ville d'Afrique.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (20 millions) sans relier Le Caire à l'Égypte, ce qui est tout le travail. Proposée : la laisser vide — qui connaît Le Caire connaît l'Égypte."
  },
  {
   "id": "51409557-16a2-4f26-874b-d1f61cab951b",
@@ -727,17 +845,20 @@
  {
   "id": "5210138a-ba6e-411b-8df7-780204d7be11",
   "astuce": "Beauvoir : on ne naît pas femme, on le devient. La féminité s'apprend.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la réponse. Le piège est la variante « homme », proposée juste à côté. Proposée : « Le Deuxième Sexe, c'est le sexe féminin : la phrase dit « femme », pas « homme ». »"
  },
  {
   "id": "52a8a368-3909-4b11-ba75-35e47cbd5f17",
   "astuce": "SPIN-OFF, le « sous-produit » : un personnage secondaire prend la vedette.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (« sous-produit »). Proposée : « Le remake refait, le reboot redémarre, la préquelle remonte ; le spin-off détache un personnage. »"
  },
  {
   "id": "52d2bce7-80b9-4249-9f68-070255bb109e",
   "astuce": "Heath Ledger, Joker de The Dark Knight : Oscar posthume, il meurt avant la sortie.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (Oscar posthume). Joaquin Phoenix, proposé, a aussi eu un Oscar pour le Joker. Proposée : « Deux Jokers oscarisés : Ledger en 2009, à titre posthume, puis Joaquin Phoenix en 2020. »"
  },
  {
   "id": "52fb0ddd-2155-4789-8119-6df073dc6946",
@@ -747,65 +868,77 @@
  {
   "id": "533f53d2-3801-41b1-9eee-679a995390a1",
   "astuce": "Atome vient du grec atomos, « qu'on ne peut couper » : l'atomisme de Démocrite.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie mot pour mot l'étymologie de l'information (atomos), qui passe juste avant. Proposée : la laisser vide — l'étymologie est le seul crochet, et l'information l'a déjà donnée."
  },
  {
   "id": "545358b2-40e2-4f76-b497-1b57faed8d95",
   "astuce": "ROAD movie : un film sur la route, comme Easy Rider en 1969.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la réponse (road = route) et la question (Easy Rider). Proposée : « Road, la route ; buddy, l'acolyte ; teen, l'ado : le genre se lit dans son nom anglais. »"
  },
  {
   "id": "54cdf5cb-f58a-4b10-9083-b0ab478ad016",
   "astuce": "God of War : Kratos, dieu de la guerre, quitte la Grèce pour le Nord en 2018.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question (Grèce puis le Nord en 2018). Proposée : « Kratos tue Arès et prend sa place : le héros devient lui-même le God of War. »"
  },
  {
   "id": "55034107-9a48-49b1-8e24-ed18002f1f26",
   "astuce": "Assassin's Creed : l'Animus fait revivre la mémoire des ancêtres.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question (l'Animus). Prince of Persia est proposé, et c'est l'origine de la série. Proposée : « Assassin's Creed est né comme une suite nommée Prince of Persia: Assassins, chez Ubisoft. »"
  },
  {
   "id": "5556c7db-22b1-4a00-a91a-38f3a8a1a9c5",
   "astuce": "Street Fighter II, 1991 : Ryu et Ken lancent la mode du combat en un contre un.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question (1991, Ryu et Ken). Proposée : « Mortal Kombat en 1992, Tekken et King of Fighters en 1994 : Street Fighter II les précède tous. »"
  },
  {
   "id": "55bda665-dc8a-4e1c-8a69-e54b190a6d4e",
   "astuce": "Les racines boivent : leurs poils absorbants puisent l'eau et les sels du sol.",
   "dessin": "utile",
-  "idee": "Une plante coupée en deux par la surface ; les racines descendent, des gouttes remontent vers les feuilles."
+  "idee": "Une plante coupée en deux par la surface ; les racines descendent, des gouttes remontent vers les feuilles.",
+  "pourPierre": "Recopie l'information (poils absorbants, sels). Proposée : la laisser vide — définition qui est sa propre réponse."
  },
  {
   "id": "562c90c5-6374-480b-9eaf-343db85f3d2a",
   "astuce": "Le Tour de France, né en 1903 pour faire vendre le journal L'Auto.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la réponse et recopie l'information (1903, L'Auto). Mieux vaut l'accrocher aux deux autres grands tours, qu'on confond. Proposée : « Le Giro naît en 1909, la Vuelta en 1935 : en 1903, le Tour est l'aîné des trois grands. »"
  },
  {
   "id": "569dac1e-ffa9-45fc-85d4-64df40b40bb2",
   "astuce": "Le phénix brûle et renaît de ses cendres : d'où « renaître comme un phénix ».",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Reformule la question (brûle, renaît) sans rien ajouter qui retienne le nom. Proposée : « Dans Harry Potter, Fumseck, l'oiseau de Dumbledore, s'embrase puis renaît : un phénix. »"
  },
  {
   "id": "5745ab9b-1e22-4d53-b15b-44a85b5be347",
   "astuce": "Andromède, notre grande voisine spirale, à 2,5 millions d'années-lumière.",
   "dessin": "utile",
-  "idee": "Deux galaxies spirales qui tournent lentement l'une vers l'autre dans le noir."
+  "idee": "Deux galaxies spirales qui tournent lentement l'une vers l'autre dans le noir.",
+  "pourPierre": "Redit la réponse et recopie la distance de l'information. Proposée : « La lumière d'Andromède que tu vois est partie il y a 2,5 millions d'années, avant Homo sapiens. »"
  },
  {
   "id": "582d42d8-1ad2-4a80-8ac4-b098c1bb35f4",
   "astuce": "Berne, « ville fédérale », entre Zurich et Genève : la Suisse ne nomme pas de capitale.",
   "dessin": "utile",
-  "idee": "La carte de la Suisse : Zurich et Genève brillent plus fort, Berne se place entre elles."
+  "idee": "La carte de la Suisse : Zurich et Genève brillent plus fort, Berne se place entre elles.",
+  "pourPierre": "Recopie l'information (« ville fédérale », pas de capitale) sans accroche pour le nom. Proposée : « Berne sonne comme Bär, l'ours : il est sur ses armoiries, et vit dans un parc au bord de l'Aar. »"
  },
  {
   "id": "58b033e9-6d04-4b8c-8c9d-4c3036f466cd",
   "astuce": "Jodie Foster, Clarice face à Hannibal Lecter : son deuxième Oscar.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Reformule la question et recopie l'information (deuxième Oscar) : rien n'aide à retrouver le nom. Proposée : la laisser vide — un nom propre sans crochet, l'information dit déjà l'Oscar."
  },
  {
   "id": "58d94d5d-ba03-4976-8526-f8f16b8cd007",
   "astuce": "Trois ballets pour Tchaïkovski : le Lac des cygnes, la Belle au bois dormant, Casse-Noisette.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie la liste des trois ballets de l'information. Les autres propositions sont des Russes qu'on confond : la paire aide plus. Proposée : « Les cygnes et Casse-Noisette pour Tchaïkovski ; L'Oiseau de feu et le Sacre pour Stravinski. »"
  },
  {
   "id": "592449ea-397c-43d5-8d8c-9ecbd5a2a997",
@@ -816,22 +949,26 @@
  {
   "id": "5988fa9d-ce7e-4500-99d9-2bf888b67ca6",
   "astuce": "Cléopâtre aime César, puis Marc Antoine : avec elle s'éteint l'Égypte des Ptolémées.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Reformule la question (César, Marc Antoine) et recopie l'information (Ptolémées). Proposée : « Cléopâtre a vécu plus près d'Apollo 11 que de la construction de la Grande Pyramide. »"
  },
  {
   "id": "59c3871e-a34e-4d2b-8296-71d9e70aadc5",
   "astuce": "Le volant du badminton ne rebondit pas, et dépasse les 400 km/h au smash.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (rebond, 400 km/h) ; le lien volant-badminton est sa propre réponse. Proposée : la laisser vide — un sport défini par son objet, et l'information a déjà l'anecdote."
  },
  {
   "id": "5a0a7760-7229-49d0-b941-9ba396c345ac",
   "astuce": "Shakespeare : Roméo et Juliette s'aiment, Hamlet hésite, « être ou ne pas être ».",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Reformule la question (Roméo, Hamlet) avec une citation connue, sans accrocher le nom. Marlowe, proposé à côté, est le piège : la paire aide. Proposée : « Marlowe a son Faust, Shakespeare son Hamlet : deux dramaturges nés en 1564. »"
  },
  {
   "id": "5a7e4813-0faf-4eb5-9105-9081412667f2",
   "astuce": "Le maillot jaune, couleur du papier du journal L'Auto, qui créa le Tour.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information, et affirme ce qu'elle donne au conditionnel : l'origine « papier de L'Auto » est la version courante, d'autres la disputent. Proposée : « Vert pour les points, pois pour la montagne, blanc pour les jeunes : le jaune pour le premier. »"
  },
  {
   "id": "5b212b6f-fed7-4bc3-bd60-1df378074a9f",
@@ -841,28 +978,33 @@
  {
   "id": "5b272acd-b42f-4623-95fd-d9cecf6ff371",
   "astuce": "Camus, Nobel 1957 : l'absurde de L'Étranger, la révolte de La Peste.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Reformule la question (Nobel 1957, L'Étranger, La Peste). Sartre, parmi les propositions, est le piège : la paire aide. Proposée : « Sartre refusa le Nobel en 1964 ; Camus, lui, l'accepta en 1957. »"
  },
  {
   "id": "5b7150c2-864f-4a1d-ac46-065519873029",
   "astuce": "Pégase jaillit du sang de Méduse, tuée par Persée : un cheval qui vole.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Reformule la question (sang de Méduse, cheval ailé). Les autres chevaux proposés ne volent pas : c'est l'accroche. Proposée : « Bucéphale portait Alexandre, Xanthos parlait à Achille : seul Pégase a des ailes. »"
  },
  {
   "id": "5be13a8c-8f6d-4fbd-be6b-c249cd79352a",
   "astuce": "1871, la Commune : 72 jours, du 18 mars à la Semaine sanglante de mai.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie les dates de l'information ; rien ne sépare 1871 de 1870, le piège voisin. Proposée : « 1870 la défaite, 1871 la révolte : la Commune naît du siège de Paris et de l'armistice. »"
  },
  {
   "id": "5be48bc1-63a0-4611-9996-3fc6aad8c25d",
   "astuce": "Dans le triangle de Pascal, chaque nombre est la somme des deux au-dessus.",
   "dessin": "utile",
-  "idee": "Les lignes 1, 1 1, 1 2 1, 1 3 3 1 qui descendent, deux nombres qui s'additionnent pour former celui du dessous."
+  "idee": "Les lignes 1, 1 1, 1 2 1, 1 3 3 1 qui descendent, deux nombres qui s'additionnent pour former celui du dessous.",
+  "pourPierre": "Recopie la première phrase de l'information, sans accrocher le nom de Pascal ni écarter Sierpiński. Proposée : « Colorie les nombres impairs du triangle de Pascal : il dessine celui de Sierpiński. »"
  },
  {
   "id": "5c5809b8-f9c4-4876-bd81-3342aa5e945a",
   "astuce": "The Witcher : Geralt, le sorceleur des romans de Sapkowski, chez CD Projekt Red.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Reformule la question (Geralt, Sapkowski) avec le studio de l'information. Proposée : la laisser vide — l'information donne déjà le seul crochet, witch devenu witcher."
  },
  {
   "id": "5c7dc8a6-9b8a-42cf-80ad-8652eb1e3a4d",
@@ -873,33 +1015,39 @@
  {
   "id": "5d073d79-8ac7-4016-bbb8-a9bb5365ca94",
   "astuce": "Le Déjeuner sur l'herbe de Manet scandalise en 1863 : une femme nue parmi des hommes habillés.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information mot pour mot (1863, femme nue, hommes habillés). C'est une question d'image : accrocher le titre à ce qu'on voit. Proposée : « Au premier plan, le panier renversé, fruits et pain : c'est bien un déjeuner sur l'herbe. »"
  },
  {
   "id": "5db2cf3c-e79d-4b8f-a1cf-10d473de06d4",
   "astuce": "Satchmo, pour « Satchelmouth », bouche-sacoche : Louis Armstrong et sa grande bouche.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'étymologie que l'information donne juste avant. Proposée : la laisser vide — l'information porte déjà le seul crochet, Satchelmouth."
  },
  {
   "id": "5dd84d06-34e8-415c-b856-a395c979fb59",
   "astuce": "On jure par le Styx : qui trahit ce serment, même un dieu, perd le souffle un an.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Reformule la question (serment, souffle perdu un an). Le Léthé, proposé à côté, est le piège : la paire aide. Proposée : « Le Léthé fait oublier, le Styx engage : Thétis y trempa Achille, sauf le talon. »"
  },
  {
   "id": "5e498943-c207-4507-a5c5-7a94a6084d0e",
   "astuce": "1961-1989 : 28 ans de Mur à Berlin, « rempart antifasciste » selon la RDA.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Reformule la question (1961, 28 ans) et recopie l'information (« rempart antifasciste »). Le rideau de fer est le piège. Proposée : « Le rideau de fer coupe l'Europe, le Mur une seule ville : Berlin, de 1961 à 1989. »"
  },
  {
   "id": "5eced887-fac1-4743-9e50-d1dc65f3a82a",
   "astuce": "Le plasma, quatrième état : la foudre, les étoiles, les néons en sont faits.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Recopie les exemples de l'information (foudre, étoiles, néons). Proposée : « Les écrans plasma : chaque pixel y enferme un peu de gaz qu'on change en plasma pour l'allumer. »"
  },
  {
   "id": "5f4c7022-6de6-4f9d-b691-2a19d04f7c02",
   "astuce": "Le zéro absolu, 0 kelvin, c'est -273,15 °C : rien ne peut être plus froid.",
   "dessin": "utile",
-  "idee": "Un thermomètre qui descend, les particules qui s'agitent de moins en moins, puis s'arrêtent à -273,15."
+  "idee": "Un thermomètre qui descend, les particules qui s'agitent de moins en moins, puis s'arrêtent à -273,15.",
+  "pourPierre": "Redit la réponse et recopie la relation kelvin-Celsius de l'information. Proposée : la laisser vide — un nombre sans prise, et l'information donne déjà le lien avec l'échelle Kelvin."
  },
  {
   "id": "6038f309-b639-44cb-990a-a24811f13533",
@@ -915,58 +1063,69 @@
  {
   "id": "60dcab89-96c2-4335-8a42-7f051022e50f",
   "astuce": "Tarantino, ancien vendeur de vidéoclub : Pulp Fiction et Kill Bill.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la réponse et recopie l'information (vidéoclub). Proposée : « Uma Thurman, Mia dans Pulp Fiction puis la Mariée de Kill Bill : la muse de Tarantino. »"
  },
  {
   "id": "61232d57-660f-4c10-ad81-5051dcb7ca32",
   "astuce": "Voltaire raille dans Candide l'optimisme : non, tout n'est pas « pour le mieux ».",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Reformule la question et l'information (« pour le mieux »). Proposée : « « Il faut cultiver notre jardin » : la dernière phrase de Candide est de Voltaire. »"
  },
  {
   "id": "614fafb1-d8f6-4285-a6b5-425b46a397c2",
   "astuce": "La Chine règne sur le ping-pong : 37 titres olympiques de 1988 à 2024.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question presque mot pour mot (37 titres, 1988-2024). Proposée : « La « diplomatie du ping-pong », 1971 : la Chine et les États-Unis renouent autour d'une table. »"
  },
  {
   "id": "6167dcc3-5055-4cdb-aac6-520c8b6190a7",
   "astuce": "Pierre et Marie Curie, Nobel ensemble en 1903 : radium et polonium.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question, et accole radium et polonium au Nobel de 1903, qui récompensait la radioactivité : les deux éléments valent à Marie seule le Nobel de chimie 1911. Becquerel, proposé à côté, partageait 1903. Proposée : « Le Nobel 1903 se partage à trois : Becquerel, et le couple Curie, Pierre et Marie. »"
  },
  {
   "id": "6245eb23-cd95-4642-ac27-e0f1d9b47e68",
   "astuce": "Bonaparte en Égypte, 1798 : ses soldats trouvent la pierre de Rosette en 1799.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question (1798) et recopie l'information (1799). Proposée : « Les Anglais la prirent à l'armée française d'Égypte en 1801 : elle est au British Museum. »"
  },
  {
   "id": "62b5b541-d64a-4f13-9e48-f982f7d11c3e",
   "astuce": "Méthane, CH₄ : un carbone, quatre hydrogènes. Le gaz naturel, c'est lui.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Recopie l'information (CH4, un carbone). Les trois autres propositions sont l'échelle des préfixes : c'est l'accroche. Proposée : « Méth- un carbone, éth- deux, prop- trois, but- quatre : le plus simple, le méthane. »"
  },
  {
   "id": "631b9e19-cd2e-4e30-9df9-deeb27d47958",
   "astuce": "Aux grandes marées, la mer encercle le Mont-Saint-Michel : jusqu'à 15 m de marnage.",
   "dessin": "utile",
-  "idee": "Le Mont et son abbaye ; la marée monte vite autour de lui et en fait une île."
+  "idee": "Le Mont et son abbaye ; la marée monte vite autour de lui et en fait une île.",
+  "pourPierre": "Reformule la question (la mer encercle) et recopie le marnage de l'information. Proposée : « Selon la légende, l'archange Michel apparut à Aubert, évêque d'Avranches : d'où l'abbaye et le nom. »"
  },
  {
   "id": "6326ee19-a990-420f-b8ab-df55b3f79033",
   "astuce": "14 juillet 1789 : la Bastille tombe, avec seulement sept prisonniers dedans.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (sept prisonniers). Les autres propositions sont des dates voisines : les ranger aide. Proposée : « 1789 la Bastille, 1792 la République, 1799 Bonaparte, 1804 l'Empire. »"
  },
  {
   "id": "6520ffbb-1d89-47c8-b1f3-4346a42de453",
   "astuce": "Espagnole parce que l'Espagne, neutre, en parlait sans censure : elle n'y est pas née.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information, et affirme qu'elle n'est pas née en Espagne quand l'information dit « probablement ». Proposée : « En Espagne, on l'appelait la « grippe française » : chacun l'attribuait au voisin. »"
  },
  {
   "id": "6610d7d6-bfaf-4283-ba06-38351c6b748a",
   "astuce": "Le drapeau sud-coréen : le yin et le yang au centre, quatre trigrammes aux coins.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Recopie l'information (yin-yang, trigrammes). Le Japon, proposé à côté, est le drapeau qu'on confond. Proposée : « Le Japon a un disque rouge seul ; la Corée du Sud le coupe en deux, rouge et bleu. »"
  },
  {
   "id": "662289b4-a256-494a-9ae1-7a54a87fd99d",
   "astuce": "La peste noire, 1347 : un tiers à la moitié des Européens emportés.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Reformule la question (un tiers à la moitié) et recopie l'information (1347). Proposée : la laisser vide — rien n'accroche le nom, et l'origine de « noire » est trop débattue pour servir."
  },
  {
   "id": "66ca97c1-6e60-4183-ae6f-44b403ee9baf",
@@ -976,7 +1135,8 @@
  {
   "id": "66f48dd5-79cc-4598-ac77-46579d13802d",
   "astuce": "Les deux carrés de Fermat : 17 = 1² + 4², car 17 donne 1 quand on le divise par 4.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Recopie l'exemple de l'information (17 = 1² + 4²). Le piège est Lagrange : la paire aide. Proposée : « a² + b², DEUX carrés : c'est Fermat ; Lagrange en prend QUATRE pour tout entier. »"
  },
  {
   "id": "6721eb67-bf92-4e29-a015-4119ca831a6b",
@@ -986,22 +1146,26 @@
  {
   "id": "676f3941-9523-4d0d-9f2b-cb4d5c133328",
   "astuce": "Perdre 100 € fait deux fois plus mal que d'en gagner 100 : l'aversion à la perte.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie le « deux fois » de l'information puis nomme la réponse : le nom du biais est sa propre définition. Proposée : la laisser vide — une définition qui est sa propre réponse."
  },
  {
   "id": "6779c1c1-4a32-4874-b412-0136339c5c67",
   "astuce": "Les Médicis, banquiers de Florence : deux reines de France, Catherine et Marie.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question (deux reines, Catherine et Marie). Proposée : « Medici, « les médecins » en italien : les boules de leur blason passaient pour des pilules. »"
  },
  {
   "id": "6794be2c-9352-4f4a-94b7-396f136445dc",
   "astuce": "Hamilton égale les sept titres de Schumacher en 2020.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question et l'information (Schumacher, 2020). Proposée : la laisser vide — un nom propre sans crochet, et l'information dit déjà Schumacher."
  },
  {
   "id": "67db4514-3b03-4814-9f52-a16cba84a296",
   "astuce": "Mendel, moine jardinier : ses petits pois révèlent les lois de l'hérédité.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Reformule la question (moine, petits pois, hérédité). Proposée : la laisser vide — la question donne déjà les petits pois, qui sont le seul crochet."
  },
  {
   "id": "68156947-abdb-4c9c-87bc-fe6ba9746d94",
@@ -1012,37 +1176,44 @@
  {
   "id": "689cd23c-4c72-49fb-bfa0-3b54db387d35",
   "astuce": "Umberto Eco, sémiologue : son moine Guillaume de Baskerville enquête dans Le Nom de la rose.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Reformule la question et recopie l'information (Baskerville). Proposée : la laisser vide — un nom propre sans crochet sûr."
  },
  {
   "id": "6907864c-d98a-4f1c-b69e-38c9d90e408a",
   "astuce": "L'Atari 2600, 1977 : les cartouches qu'on change entrent dans les salons.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question (1977, cartouches). Proposée : « Atari vient du jeu de go : c'est l'annonce qu'une pierre va être prise. »"
  },
  {
   "id": "696f8d3b-e871-412f-aaa6-c3b46d87c8ee",
   "astuce": "Christo et Jeanne-Claude, nés le même jour, emballent le Pont-Neuf en 1985.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (nés le même jour) et la question (Pont-Neuf 1985). Proposée : la laisser vide — l'information a déjà la seule anecdote, et le nom n'a pas de crochet."
  },
  {
   "id": "69d94ae9-0926-41e5-9fa5-1b87f0ffde04",
   "astuce": "La peau, le plus grand organe : près de 2 m² chez une personne adulte.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Recopie l'information (2 m²). Le foie, proposé à côté, est le piège : la paire aide. Proposée : « Le foie est le plus grand organe interne ; dehors, la peau les bat tous. »"
  },
  {
   "id": "6a3cf665-fdb2-45f8-a150-d05d1245151a",
   "astuce": "Agatha Christie, autrice la plus vendue : Poirot et sa moustache, Miss Marple et son tricot.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Reformule la question (Poirot, Marple) et recopie l'information (la plus vendue). Proposée : « Agatha Christie travailla dans une pharmacie d'hôpital : d'où tant de poisons dans ses romans. »"
  },
  {
   "id": "6a56cf2f-cf4f-40ca-ac4c-946bc7cb12bb",
   "astuce": "Épée, fleuret, sabre : trois armes, une seule escrime.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question (les trois armes) sans rien accrocher au mot « escrime ». Proposée : « Escrime vient du francique skirmjan, protéger : l'art de toucher sans être touché. »"
  },
  {
   "id": "6aa19795-b084-4031-ac4d-aeb602ab29dd",
   "astuce": "Le Ballon d'or, créé en 1956 par France Football : premier lauréat, Stanley Matthews.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question (1956, France Football) et recopie l'information (Stanley Matthews). La paire avec le distracteur Soulier d'or aiderait davantage. Proposée : « Le Soulier d'or compte les buts marqués en Europe ; le Ballon d'or juge tout le jeu. » (« meilleur joueur » évité : épicène.)"
  },
  {
   "id": "6b6ffa06-5b70-4a47-b04c-027ca24d4fcb",
@@ -1052,23 +1223,27 @@
  {
   "id": "6bc9cede-7d92-4a52-bdd5-6655a923eb51",
   "astuce": "« Le compte est bon » : la manche des chiffres de Des chiffres et des lettres.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Reformule la question : « Le compte est bon » y est déjà, avec le calcul. L'information donne l'autre manche, qui fait la paire avec le titre. Proposée : « CHIFFRES pour le compte est bon, LETTRES pour le mot le plus long : le titre dit tout. »"
  },
  {
   "id": "6bcfc881-6a97-4a45-96c4-3dbb318db6b1",
   "astuce": "Aloïs Alzheimer décrit en 1906 la maladie qui porte son nom.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (Aloïs Alzheimer, 1906) : rien de neuf. La paire avec Parkinson, parmi les propositions, est ce qu'on confond. Proposée : « Alzheimer efface la mémoire, Parkinson fait trembler : deux noms à ne pas confondre. »"
  },
  {
   "id": "6dbca250-f7f4-4e23-b72c-89560a0144c4",
   "astuce": "Berlin, capitale de l'Allemagne réunifiée depuis le 3 octobre 1990.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la réponse avec un fait à côté, recopié de l'information (3 octobre 1990). Le piège est Francfort, ville de la finance. Proposée : « Francfort garde la Banque centrale européenne, mais le gouvernement siège à Berlin. »"
  },
  {
   "id": "6dcb4aa8-fd03-4060-b210-10cfb51da37b",
   "astuce": "Le Nil coule du sud au nord : il fait verdir l'Égypte en plein désert.",
   "dessin": "utile",
-  "idee": "Un désert ocre, un fil bleu qui descend du haut de la carte, les rives qui verdissent sur son passage."
+  "idee": "Un désert ocre, un fil bleu qui descend du haut de la carte, les rives qui verdissent sur son passage.",
+  "pourPierre": "Reprend la question (du sud au nord) et l'information (l'agriculture en plein désert). Proposée : « Pour Hérodote, l'Égypte est un don du Nil : sans lui, rien que du désert. »"
  },
  {
   "id": "6dd5fccb-1c11-463a-9846-274da60e21b2",
@@ -1078,7 +1253,8 @@
  {
   "id": "6eca9808-0ef5-426e-bc90-3e95ac67fb63",
   "astuce": "Hermès, messager pressé : des ailes aux sandales et au chapeau.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Redit la question (sandales et chapeau ailés). L'hymne homérique donne une anecdote frappante, opposée au distracteur Apollon. Proposée : « Né à l'aube, il vole les bœufs d'Apollon le soir même : Hermès va vite en tout. »"
  },
  {
   "id": "7004428f-1d1a-4e84-95a8-577e15c50b54",
@@ -1088,59 +1264,70 @@
  {
   "id": "7094845b-00bd-4425-ae55-e7dbe9e58b70",
   "astuce": "Alexandrin : douze syllabes, comme le Roman d'Alexandre, qui l'employait.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'étymologie que l'information vient de donner. Les distracteurs portent leur chiffre dans leur nom : c'est l'accroche. Proposée : « OCTOsyllabe 8, DÉCAsyllabe 10, le vers libre ne compte pas : 12, c'est l'alexandrin. » (« seul sans chiffre » était faux : le vers libre non plus n'en a pas.)"
  },
  {
   "id": "71670ae2-50ee-4533-b73c-55a16b2f0fae",
   "astuce": "Pente glissante : « qui vole un œuf vole un bœuf ».",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Recopie le dicton de l'information, qui passe juste avant. Distinguer les sophismes proposés aiderait plus. Proposée : « L'homme de paille caricature, le faux dilemme réduit à deux, la pente enchaîne au pire. »"
  },
  {
   "id": "7173937b-8788-46b1-beb6-c3ddb549ada1",
   "astuce": "J. K. Rowling, refusée par une douzaine d'éditeurs avant Harry Potter.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (une douzaine de refus). Proposée : « Le K de J. K. Rowling vient de sa grand-mère Kathleen : l'éditeur voulait des initiales. »"
  },
  {
   "id": "7190d294-7259-49b6-bced-56d19acb1fa9",
   "astuce": "Le coulomb mesure la charge, du nom du physicien Charles-Augustin Coulomb.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "« Du nom de Coulomb » n'accroche rien : toutes les unités portent un nom de physicien. La paire avec l'ampère, distracteur, est ce qu'on confond. Proposée : « Un ampère, c'est un coulomb par seconde : le courant débite la charge. »"
  },
  {
   "id": "71959f4b-18e7-48a0-89b5-eb08b75b5702",
   "astuce": "Hannibal passe les Alpes à dos d'éléphant en 218 av. J.-C. pour surprendre Rome.",
   "dessin": "utile",
-  "idee": "Une file d'éléphants qui gravit des montagnes enneigées et redescend vers l'Italie."
+  "idee": "Une file d'éléphants qui gravit des montagnes enneigées et redescend vers l'Italie.",
+  "pourPierre": "Redit la question (Alpes, éléphants, 218). Les distracteurs sont sa famille : c'est là qu'on se trompe. Proposée : « Hamilcar le père, Hasdrubal le frère : celui de 218 et des Alpes, c'est Hannibal. »"
  },
  {
   "id": "71b126a2-b675-47f2-9c82-79f10c99256c",
   "astuce": "En Nouvelle-Zélande, il y a environ quatre moutons par habitant.",
   "dessin": "utile",
-  "idee": "Une silhouette humaine, quatre moutons qui viennent se ranger à côté d'elle, sur deux îles."
+  "idee": "Une silhouette humaine, quatre moutons qui viennent se ranger à côté d'elle, sur deux îles.",
+  "pourPierre": "Redit la question (quatre moutons par habitant). Le piège est l'Australie, qui en a plus en tout (environ 70 millions contre 23). Proposée : « L'Australie a plus de moutons en tout ; la Nouvelle-Zélande, plus par habitant. »"
  },
  {
   "id": "7358da9a-7849-447d-b8d4-32691ba0720f",
   "astuce": "Narcisse s'aime en se mirant dans l'eau : d'où le narcissisme.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Redit la question et recopie l'information (narcissisme). Ovide donne une accroche que l'écran ne montre pas. Proposée : « La nymphe Écho l'aimait en vain : Narcisse n'avait d'yeux que pour son reflet. »"
  },
  {
   "id": "73ce51f9-7ce3-4535-b864-745eb8591512",
   "astuce": "The Legend of Zelda : on sauve Hyrule et la princesse Zelda.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question et l'information (Hyrule, princesse Zelda). Proposée : « La princesse doit son nom à Zelda Fitzgerald, l'épouse de l'auteur de Gatsby. » (Miyamoto l'a dit en 2007.)"
  },
  {
   "id": "73ce85db-d5b0-4ce8-845b-4a802717f7be",
   "astuce": "Le skateboard entre aux Jeux à Tokyo, en 2021 : park et street.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question (Tokyo, 2021) et recopie l'information (park et street). Proposée : « À Tokyo, l'or du skate street féminin va à Momiji Nishiya, 13 ans. »"
  },
  {
   "id": "7461d937-2292-48e1-b5d9-ca181f728545",
   "astuce": "Anthony Hopkins, Hannibal Lecter : seize minutes à l'écran, un Oscar.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (seize minutes, un Oscar). Les distracteurs sont des visages célèbres qu'on peut ranger. Proposée : « Kingsley fut Gandhi, McKellen Gandalf ; Lecter, c'est Anthony Hopkins. »"
  },
  {
   "id": "746ad5bc-465d-4b8f-9b45-3f03bfd33e32",
   "astuce": "Counter-Strike, né d'un mod gratuit de Half-Life, chez Valve.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (mod de Half-Life, Valve). Le nom porte le jeu en lui. Proposée : « Deux équipes, terroristes contre antiterroristes : COUNTER-Strike, la riposte. » (l'ancienne proposition ne parlait pas de l'équipe que nomme la question.)"
  },
  {
   "id": "75bf7cf9-f4be-4bbb-a45b-0aee727a12e0",
@@ -1156,67 +1343,80 @@
   "id": "787f4a1a-08fd-4b28-a5bc-0972e8a9c843",
   "astuce": "Mouvement CONTRAIRE : une voix monte quand l'autre descend.",
   "dessin": "utile",
-  "idee": "Deux lignes de notes sur une portée : l'une grimpe, l'autre dégringole, elles s'écartent."
+  "idee": "Deux lignes de notes sur une portée : l'une grimpe, l'autre dégringole, elles s'écartent.",
+  "pourPierre": "Reformule la question : la réponse est sa propre définition. Ce qui aide, c'est de ranger les quatre mouvements proposés. Proposée : « Contraire : sens opposés ; direct et parallèle : même sens ; oblique : une voix reste. »"
  },
  {
   "id": "790a7a86-db35-4736-baf9-c619fbb1d1a2",
   "astuce": "Rien ne dépasse la lumière : environ 300 000 km par seconde.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie le chiffre de l'information (300 000 km/s) sans le rapporter à rien de connu. Proposée : « En une seconde, la lumière fait sept fois et demie le tour de la Terre. »"
  },
  {
   "id": "79df47bd-f6dc-433e-961a-6091f27d56db",
   "astuce": "La plaine de Sibérie occidentale : plate de l'Oural à l'Ienisseï, presque partout sous 100 m.",
   "dessin": "utile",
-  "idee": "La Russie ; entre la ligne de l'Oural et un fleuve à l'est, une immense étendue plate et marécageuse."
+  "idee": "La Russie ; entre la ligne de l'Oural et un fleuve à l'est, une immense étendue plate et marécageuse.",
+  "aVerifier": "faux : « presque partout sous 100 m » ; Britannica et Wikipédia disent « plus de la moitié » sous 100 m.",
+  "pourPierre": "Redit la question (de l'Oural à l'Ienisseï) et déforme l'information (voir aVerifier). Proposée : « Juste derrière l'Oural, à l'OUEST de la Sibérie : cinq fois la France, toute plate. »"
  },
  {
   "id": "79f7f41d-d22c-4a0b-b247-7b107e484929",
   "astuce": "Le Danube baigne quatre capitales : Vienne, Bratislava, Budapest, Belgrade.",
   "dessin": "utile",
-  "idee": "Un fleuve qui serpente d'ouest en est ; quatre villes s'allument sur ses rives, une à une."
+  "idee": "Un fleuve qui serpente d'ouest en est ; quatre villes s'allument sur ses rives, une à une.",
+  "pourPierre": "Recopie les quatre capitales de l'information. Proposée : « Le Beau Danube bleu, la valse de Strauss, est née à Vienne, sur ses rives. »"
  },
  {
   "id": "7a4bbc8a-ae51-4f39-ac31-deb5270270d8",
   "astuce": "L'acide fait rougir le papier tournesol : il libère des ions H+.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Redit la question (tournesol rouge, ions H+). Il manque ce qui empêche de confondre avec la base. Proposée : « Base et Bleu, deux B : l'acide, lui, fait virer le tournesol au rouge. »"
  },
  {
   "id": "7a6b870f-4927-4e05-b27d-306732ef45de",
   "astuce": "La Loire, plus de 1 000 km et rien qu'en France : le fleuve des châteaux.",
   "dessin": "utile",
-  "idee": "La carte de France, un fleuve qui part du centre et rejoint l'Atlantique, des châteaux sur ses rives."
+  "idee": "La carte de France, un fleuve qui part du centre et rejoint l'Atlantique, des châteaux sur ses rives.",
+  "pourPierre": "Recopie l'information (1 000 km, châteaux) ; elle ne dit pas pourquoi les distracteurs tombent. Proposée : « Le Rhône naît en Suisse, la Garonne en Espagne : la Loire, elle, reste en France. »"
  },
  {
   "id": "7a9a8f4c-9595-4d01-8bc3-c5a77817baf3",
   "astuce": "Le corps adulte, c'est 60 % d'eau : un peu plus de la moitié.",
   "dessin": "utile",
-  "idee": "Une silhouette qui se remplit d'eau jusqu'aux trois cinquièmes de sa hauteur."
+  "idee": "Une silhouette qui se remplit d'eau jusqu'aux trois cinquièmes de sa hauteur.",
+  "pourPierre": "« Un peu plus de la moitié » redit 60 % sans le rendre concret. Proposée : « Une personne de 70 kg porte environ 42 litres d'eau. »"
  },
  {
   "id": "7ac0ae19-8495-40d2-a217-8af936daba8d",
   "astuce": "Balzac et sa Comédie humaine : plus de 90 œuvres, du Père Goriot à Eugénie Grandet.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (90 œuvres, Goriot, Grandet). Le titre répond à Dante : c'est l'accroche. Proposée : « Dante a sa Divine Comédie ; Balzac lui répond par une Comédie humaine. »"
  },
  {
   "id": "7ad707ce-7845-40fe-bf99-17fef7fde3ee",
   "astuce": "0 °C : la glace fond ; 100 °C : l'eau bout. C'est l'échelle de Celsius.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "pourPierre": "Recopie l'information (0 et 100 °C, Celsius), en deux phrases. Proposée : la laisser vide — l'échelle inversée de Celsius, vraie, risque d'embrouiller une question aussi simple."
  },
  {
   "id": "7afe236e-d59c-4916-b49f-efd83a6aca7a",
   "astuce": "Nosferatu, Dracula sans les droits : Murnau change les noms, et perd le procès.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (sans les droits, noms changés, procès). Proposée : « Son vampire est joué par Max Schreck, et Schreck veut dire effroi en allemand. »"
  },
  {
   "id": "7b17c15a-3f74-4dbb-a8d7-11ccc0dd313d",
   "astuce": "Le Vatican, 0,44 km² au cœur de Rome : un cinquième de Monaco.",
   "dessin": "utile",
-  "idee": "La carte de Rome, et en son milieu un tout petit territoire découpé en jaune et blanc."
+  "idee": "La carte de Rome, et en son milieu un tout petit territoire découpé en jaune et blanc.",
+  "pourPierre": "Recopie l'information (0,44 km², un cinquième de Monaco) ; Monaco n'est pas plus connu. Proposée : « Le Vatican tient sur une soixantaine de terrains de football. »"
  },
  {
   "id": "7baad187-c229-47d0-bf82-67cde62fccf1",
   "astuce": "Charlemagne repose à Aix-la-Chapelle, dans la chapelle de son palais.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question (Aix-la-Chapelle, chapelle du palais). Éginhard donne la raison du choix d'Aix. Proposée : « Charlemagne aimait nager dans les sources chaudes d'Aix : il y bâtit son palais. »"
  },
  {
   "id": "7c50e68b-bfbd-4944-85d0-8aef63c83073",
@@ -1226,32 +1426,39 @@
  {
   "id": "7c555fe9-ed13-438c-9096-02db37d775ae",
   "astuce": "Nadia Comăneci, 14 ans, 10 parfait en 1976 : le tableau affiche « 1,00 ».",
-  "dessin": "non"
+  "dessin": "non",
+  "aVerifier": "faux : le tableau affichait « 1.00 », avec un point, comme le dit l'information ; Tony écrit « 1,00 ».",
+  "pourPierre": "Recopie l'anecdote du tableau que l'information vient de raconter. Le piège est Olga Korbut, star soviétique d'avant. Proposée : « Korbut éblouit Munich en 1972 ; le premier 10, à Montréal en 1976, c'est Comăneci. »"
  },
  {
   "id": "7de4364b-ae86-40e5-b3a8-7c2978c59de7",
   "astuce": "Wimbledon, seul tournoi du Grand Chelem encore joué sur gazon, depuis 1877.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (seul sur gazon, 1877). Ranger les surfaces des quatre tournois aiderait plus. Proposée : « Terre battue à Roland-Garros, dur à New York et Melbourne : le gazon, c'est Wimbledon. »"
  },
  {
   "id": "7e24ade3-db93-40df-b479-d3b421386c27",
   "astuce": "Marie-Antoinette suit Louis XVI à l'échafaud neuf mois plus tard, en octobre 1793.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (neuf mois après Louis XVI). Le piège est Anne d'Autriche, qui n'était pas autrichienne. Proposée : « L'Autrichienne guillotinée, c'est Marie-Antoinette ; Anne d'Autriche était espagnole. »"
  },
  {
   "id": "7eb502a3-35c1-4594-b054-8317926bfc61",
   "astuce": "Hastings, 1066 : Guillaume le Conquérant, Harold II tué, la tapisserie de Bayeux raconte.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Empile la question et l'information (1066, Harold, Bayeux) sans accroche. Proposée : « On s'est battu à dix km d'Hastings, là où naîtra une ville nommée… Battle. »"
  },
  {
   "id": "7f94cbd5-d572-4fe9-8d9e-4d88dafa0102",
   "astuce": "Simone de Beauvoir, Le Deuxième Sexe, 1949 : on ne naît pas femme, on le devient.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie toute l'information (1949, la formule). Proposée : « Maheu, puis Sartre, la surnommaient le Castor : Beauvoir sonne comme beaver. »"
  },
  {
   "id": "7fa6e611-bec5-4100-b248-58d678cb9215",
   "astuce": "Le Procès de Kafka : Joseph K. est accusé sans jamais savoir de quoi.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question (accusé sans savoir de quoi). Le piège est Le Château, l'autre roman inachevé. Proposée : « Joseph K. subit Le Procès ; K., l'arpenteur, n'entre jamais dans Le Château. »"
  },
  {
   "id": "7fac3cb8-3743-4796-a2f4-5ab1804f4646",
@@ -1262,7 +1469,8 @@
  {
   "id": "7ffad942-d0f6-4bd1-ad39-73d0a0a9654e",
   "astuce": "Molière meurt en 1673, peu après avoir joué son Malade imaginaire.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (1673, Malade imaginaire). Ranger les distracteurs aiderait plus. Proposée : « Corneille et Racine, surtout tragiques ; Beaumarchais, Figaro ; Tartuffe, c'est Molière. » (Corneille a aussi écrit des comédies.)"
  },
  {
   "id": "803b8f4b-f500-45a6-b3e4-6b794ac87f17",
@@ -1272,17 +1480,20 @@
  {
   "id": "80a1a79c-7b37-473f-891c-05b5deaa9e2e",
   "astuce": "Le joule, du nom de James Joule, mesure l'énergie.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'information (James Joule) : toutes les unités portent un nom. La paire avec le watt, distracteur, est ce qu'on confond. Proposée : « Le watt, c'est un joule par seconde : la puissance débite l'énergie. »"
  },
  {
   "id": "80bf1406-d70d-4bc1-b7cf-ce89d28600db",
   "astuce": "Michel-Ange peint la Sixtine debout sur un échafaudage, pas couché.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Recopie l'anecdote de l'information (debout, pas couché). Proposée : « Il se disait sculpteur, pas peintre, et peignit la Sixtine à contrecœur : Michel-Ange. »"
  },
  {
   "id": "822d58dd-23fc-4142-ba2d-ac05ce6fb586",
   "astuce": "DiCaprio, cinq fois nommé, enfin oscarisé en 2016 pour The Revenant.",
-  "dessin": "non"
+  "dessin": "non",
+  "pourPierre": "Redit la question (longtemps nommé, Oscar 2016) ; son « cinq fois nommé », juste, côtoie à l'écran le « quatre fois » de l'information. L'ours du film est ce dont on se souvient. Proposée : « Il a fallu qu'il affronte un ours dans The Revenant pour décrocher enfin l'Oscar. »"
  },
  {
   "id": "82d179cd-df58-460b-991b-2946fe2fc3e5",
@@ -1293,6 +1504,7 @@
   "id": "843c216a-8746-4b4d-b8bf-3cf4ef1abbc6",
   "astuce": "L'année-lumière est une distance : environ 9 460 milliards de km.",
   "dessin": "utile",
-  "idee": "Un rayon de lumière part de la Terre, un calendrier défile douze mois, le rayon se pose loin."
+  "idee": "Un rayon de lumière part de la Terre, un calendrier défile douze mois, le rayon se pose loin.",
+  "pourPierre": "La question contient la définition : « l'année-lumière est une distance » n'apprend rien de plus, et le chiffre est recopié de l'information. Proposée : la laisser vide — la réponse est dans l'énoncé."
  }
 ]
