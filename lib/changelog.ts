@@ -144,6 +144,27 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.87.0",
+    date: "2026-11-24",
+    heure: "17:30",
+    pousseur: "Pierre",
+    title: "Les questions du corpus ont leurs premiers dessins",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**69 questions du corpus montrent un dessin** dans la bulle de fin, en Battle Royale. Jusqu’ici, seuls les dessins de la démo et de la maquette avaient leurs questions&nbsp;; une question du corpus se relie maintenant à son dessin par son identifiant.",
+      },
+      {
+        kind: "ajout",
+        text: "**54 questions retrouvent un dessin de la maquette qui dit la même chose qu’elles**&nbsp;: la baleine bleue de trente mètres, l’étrier de trois millimètres, les huit pattes de l’araignée. Chaque paire a été lue contre l’information de la question&nbsp;; six ont été écartées, dont la mer Morte, dessinée à −430 m quand l’information dit 440.",
+      },
+      {
+        kind: "ajout",
+        text: "**Quinze nouveaux dessins**, pour des questions faciles où l’on compte&nbsp;: 30 points roses sur 200, les carrés de 9, 16 et 25 de Pythagore, la médiane qui ne bouge pas quand la moyenne s’envole, les 18 marins rentrés sur les 237 de Magellan, le troisième chromosome 21. Dessinés par des agents et regardés un à un&nbsp;; Tony les jugera.",
+      },
+    ],
+  },
+  {
     version: "0.86.2",
     date: "2026-11-24",
     heure: "14:20",

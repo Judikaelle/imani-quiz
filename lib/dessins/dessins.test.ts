@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { enonceNormalise, LOTS, QUESTIONS_DESSINEES, questionDessineeDe, TOUS_LES_DESSINS, vieDe, vieDeTexteDe } from "@/lib/dessins/catalogue";
+import { enonceNormalise, LOTS, LOTS_DE_LA_MAQUETTE, QUESTIONS_DESSINEES, questionDessineeDe, TOUS_LES_DESSINS, vieDe, vieDeTexteDe } from "@/lib/dessins/catalogue";
 import { DESSINS } from "@/lib/dessins/dessins";
 import { cleDe, DESSIN_DE_LA_QUESTION, dessinDe, dureeDuDessin, plancheDe } from "@/lib/dessins/par-question";
+import { DESSIN_DU_CORPUS } from "@/lib/dessins/corpus";
 import { HAUTEUR, LARGEUR } from "@/lib/dessins/planche";
 import { DEMO_QUESTIONS } from "@/lib/duel/demo-questions";
 import { readFileSync } from "node:fs";
@@ -10,14 +11,15 @@ import { questionsPourHyphe } from "@/lib/dessins/pour-hyphe";
 import { INFO_MAX_CARACTERES, motDeLaFin } from "@/lib/multi/trappe";
 
 const NOMS = Object.keys(TOUS_LES_DESSINS);
-/** Les cent dessins écrits avec leur question (lib/dessins/lots/). */
+/** Les dessins des lots (lib/dessins/lots/) : les cent de la maquette, puis ceux du corpus. */
 const NOMS_DES_LOTS = LOTS.flatMap((l) => Object.keys(l.DESSINS));
 
 describe("les dessins du mot de la fin", () => {
-  it("sont tous là : les dix-sept de démo et les cent des lots, sans nom en double", () => {
+  it("sont tous là : les dix-sept de démo, les cent de la maquette et ceux du corpus, sans nom en double", () => {
     assert.equal(Object.keys(DESSINS).length, 17);
-    assert.equal(NOMS_DES_LOTS.length, 100);
-    assert.equal(new Set(NOMS_DES_LOTS).size, 100);
+    assert.equal(LOTS_DE_LA_MAQUETTE.flatMap((l) => Object.keys(l.DESSINS)).length, 100);
+    assert.ok(NOMS_DES_LOTS.length > 100);
+    assert.equal(new Set(NOMS_DES_LOTS).size, NOMS_DES_LOTS.length);
     for (const nom of NOMS_DES_LOTS) assert.ok(!Object.hasOwn(DESSINS, nom), `« ${nom} » est aussi un dessin de démo`);
   });
 
@@ -86,7 +88,7 @@ describe("ce qui fait vivre un dessin posé", () => {
     }
   });
 
-  it("bouge vraiment, pour chacun des cent dessins des lots", () => {
+  it("bouge vraiment, pour chacun des dessins des lots", () => {
     for (const nom of NOMS_DES_LOTS) {
       const { points, textes } = plancheDe(nom);
       const vie = vieDe(nom);
@@ -193,6 +195,28 @@ describe("quelle question de démo montre quel dessin", () => {
     assert.equal(dessinDe("demo-3"), null);
     assert.equal(dessinDe("constructor"), null);
     assert.equal(dessinDe("demo-25"), "barometre");
+  });
+});
+
+describe("quelle question du corpus montre quel dessin", () => {
+  const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+  it("nomme des dessins qui existent, par des identifiants de la base", () => {
+    for (const [id, nom] of Object.entries(DESSIN_DU_CORPUS)) {
+      assert.match(id, UUID, `« ${id} » n'est pas un identifiant de la base de questions`);
+      assert.ok(Object.hasOwn(TOUS_LES_DESSINS, nom), `${id} : le dessin « ${nom} » n'existe pas`);
+      assert.ok(!Object.hasOwn(DESSIN_DE_LA_QUESTION, id), `${id} est aussi dans la table de démo`);
+    }
+  });
+
+  /*
+   * Un dessin de la maquette se retrouve par l'énoncé de SA question ; une
+   * question du corpus en a un autre, et ne le trouverait jamais sans la table.
+   */
+  it("donne son dessin à une question du corpus, par son identifiant", () => {
+    const [id, nom] = Object.entries(DESSIN_DU_CORPUS)[0];
+    assert.equal(dessinDe(id, "Un énoncé que la maquette ne connaît pas ?"), nom);
+    assert.equal(dessinDe("00000000-0000-4000-8000-000000000000", "Un énoncé que la maquette ne connaît pas ?"), null);
   });
 });
 

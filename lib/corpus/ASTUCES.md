@@ -218,13 +218,19 @@ une méthode. La référence complète, avec toutes les fonctions du pinceau, es
   dessin : carillon final, cadre, durée, mouvement réel, élément qui ne se
   disperse pas.
 - **Les questions DU CORPUS se relient à leur dessin par leur identifiant**,
-  dans `DESSIN_DE_LA_QUESTION` (`lib/dessins/par-question.ts`), comme les
-  questions de démo. Les cent des lots 01 à 04 se relient par leur énoncé,
-  parce qu'elles ont été écrites pour leur dessin et n'étaient pas encore dans
-  Hyphe. **Un lot de dessins pour le corpus n'existe pas encore** : le premier
-  devra porter des dessins sans `QUESTIONS`, et ajouter ses identifiants à
-  cette table. Ce petit changement de forme est à faire avec le premier lot.
-- **Regarder chaque dessin avant de le rendre.** Le vérificateur ne voit pas
+  dans `DESSIN_DU_CORPUS` (`lib/dessins/corpus.ts`). Les cent de la maquette
+  se relient par leur énoncé, parce qu'elles ont été écrites pour leur
+  dessin. Un lot pour le corpus ne porte pas de `QUESTIONS` : le lot 05
+  (24 novembre 2026, `lib/dessins/lots/lot-05/`, un fichier par dessin) en
+  est le premier, et la même table relie aussi 54 questions du corpus aux
+  dessins de la maquette qui disent la même chose qu'elles.
+- **Avant de relier un dessin existant**, lire l'information de la question :
+  la mer Morte de la maquette est à −430 m, celle du corpus à 440 m, et les
+  deux nombres ne doivent pas se croiser dans la même bulle.
+- **Regarder chaque dessin avant de le rendre.** `data/dessins/voir-dessins.ts`
+  (non suivi par git, comme tout `data/`) en photographie la planche et
+  vérifie ses règles ; un brouillon est un module qui exporte `nom`, `dessin`
+  et `vie`. Le vérificateur ne voit pas
   l'allure : un dessin conforme peut être illisible (la main en colonnes du
   lot 06). Tony juge.
 
