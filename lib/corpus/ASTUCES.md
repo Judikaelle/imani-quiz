@@ -39,7 +39,8 @@ personnes sur le même numéro, c'est deux fois le même travail.
 | 5 | Pierre, avec des agents | fait, 11 réserves et 2 faits à relire |
 | 6 | Pierre, avec des agents | fait, 11 réserves et 1 fait à relire |
 | 7 | Pierre, avec des agents | fait, 3 réserves |
-| 8 | — | — |
+| 8 | Pierre, avec des agents | fait, 3 réserves |
+| 9 | — | — |
 
 **Tout le monde doit partir du MÊME export**, sinon les lots ne se découpent
 pas pareil. Celui d'aujourd'hui : `questions-2026-11-10.csv`. Si l'un refait

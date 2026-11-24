@@ -146,9 +146,9 @@ export const CHANGELOG: Release[] = [
   {
     version: "0.86.2",
     date: "2026-11-24",
-    heure: "13:50",
+    heure: "14:10",
     pousseur: "Pierre",
-    title: "Les lots 6 et 7 d’astuces sont écrits",
+    title: "Les lots 6, 7 et 8 d’astuces sont écrits",
     entries: [
       {
         kind: "ajout",
@@ -157,6 +157,10 @@ export const CHANGELOG: Release[] = [
       {
         kind: "ajout",
         text: "**Le lot 7 est écrit**&nbsp;: 250 questions expertes, aucune n’avait d’astuce. 235 en ont une, 15 restent vides — des noms propres et des dates sans prise. Les relectures ont surtout repris des étymologies et des attributions&nbsp;: l’identité des entiers est de Bachet, pas de Bézout&nbsp;; Xenogears est de Square, pas de Monolith Soft. 3 réserves attendent une personne.",
+      },
+      {
+        kind: "ajout",
+        text: "**Le lot 8 est écrit**&nbsp;: 250 questions expertes encore, dont 54 à l’astuce trop longue. 247 astuces, 3 laissées vides, 3 réserves. Les relectures ont repris ce qui ne menait pas au nom de la réponse, et quelques faits&nbsp;: ion, anode et cathode sont des mots de Whewell, que Faraday a fait entrer dans la langue&nbsp;; Glarean a ajouté quatre modes, pas deux.",
       },
     ],
   },
