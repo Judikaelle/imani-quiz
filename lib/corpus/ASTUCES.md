@@ -224,6 +224,9 @@ une méthode. La référence complète, avec toutes les fonctions du pinceau, es
   (24 novembre 2026, `lib/dessins/lots/lot-05/`, un fichier par dessin) en
   est le premier, et la même table relie aussi 54 questions du corpus aux
   dessins de la maquette qui disent la même chose qu'elles.
+- **Les voir dans le jeu** : Debug › Corpus, filtre « avec un dessin », puis
+  « Voir le dessin » dans la fiche — le moteur de la Battle Royale, sons
+  compris. Les lots 05 et 06 sont dans `lib/dessins/lots/`.
 - **Avant de relier un dessin existant**, lire l'information de la question :
   la mer Morte de la maquette est à −430 m, celle du corpus à 440 m, et les
   deux nombres ne doivent pas se croiser dans la même bulle.
