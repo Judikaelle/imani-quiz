@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.88.2",
+    date: "2026-11-24",
+    heure: "20:50",
+    pousseur: "Pierre",
+    title: "Quinze dessins de plus pour le corpus",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Quinze dessins de plus**&nbsp;: 101 questions du corpus en ont un. Les dix fuseaux horaires de la Russie d’un seul tenant, vingt-trois moutons pour cinq personnes en Nouvelle-Zélande, l’année de Mercure et sa journée deux fois plus longue, les trois isotopes du carbone, l’écho de la chauve-souris et du dauphin. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+      },
+    ],
+  },
+  {
     version: "0.88.1",
     date: "2026-11-24",
     heure: "19:40",

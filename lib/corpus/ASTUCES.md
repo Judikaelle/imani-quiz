@@ -226,7 +226,11 @@ une méthode. La référence complète, avec toutes les fonctions du pinceau, es
   dessins de la maquette qui disent la même chose qu'elles.
 - **Les voir dans le jeu** : Debug › Corpus, filtre « avec un dessin », puis
   « Voir le dessin » dans la fiche — le moteur de la Battle Royale, sons
-  compris. Les lots 05 et 06 sont dans `lib/dessins/lots/`.
+  compris. Les lots 05 à 07 sont dans `lib/dessins/lots/`.
+- **Un dessin peut suivre l'information RÉÉCRITE d'un lot d'astuces**, pas
+  encore appliquée : le « 1920 » du drapeau tchèque, le tour des bases du
+  home run (lot 07). Il ne contredit pas l'information d'aujourd'hui, mais il
+  ne se lit pleinement qu'une fois le lot appliqué.
 - **Avant de relier un dessin existant**, lire l'information de la question :
   la mer Morte de la maquette est à −430 m, celle du corpus à 440 m, et les
   deux nombres ne doivent pas se croiser dans la même bulle.
