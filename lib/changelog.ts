@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.88.4",
+    date: "2026-11-25",
+    heure: "12:04",
+    pousseur: "Pierre",
+    title: "Quinze dessins de plus, jusqu’aux questions expertes",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Quinze dessins de plus**&nbsp;: 131 questions du corpus en ont un, jusqu’à des questions expertes. La bande étroite du pH sanguin sous la loupe, les deux tiers de Monty Hall, 8 et 9 seules puissances consécutives, les cinq façons de partager trois éléments, la planche de Galton qui dessine sa cloche. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+      },
+    ],
+  },
+  {
     version: "0.88.3",
     date: "2026-11-24",
     heure: "21:18",
