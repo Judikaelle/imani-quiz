@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.88.8",
+    date: "2026-11-25",
+    heure: "17:18",
+    pousseur: "Pierre",
+    title: "Quinze dessins de plus, des lois de la physique qu’on voit à l’œuvre",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Quinze dessins de plus**&nbsp;: 191 questions du corpus en ont un. Huit rayons qui traversent une cuve et n’en ressortent que quatre, puis deux, puis un quand la concentration double et triple (Beer-Lambert), les gouttes de Millikan qui ne portent que 2, 3 ou 4 fois la même charge, le pendule de 67&nbsp;m sous la coupole du Panthéon, la banane mûre qui fait mûrir l’avocat. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+      },
+    ],
+  },
+  {
     version: "0.88.7",
     date: "2026-11-25",
     heure: "16:05",
