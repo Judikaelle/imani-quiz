@@ -174,4 +174,21 @@ export const DESSIN_DU_CORPUS: Readonly<Record<string, string>> = {
   "69d0b821-393a-439a-81cf-3d4787cf4c83": "metamorphosenymphe", // Quelle est la différence entre métamorphose complète et incomplète chez les inse
   "1a59bd85-cc04-46b5-827b-a7206a8f34b6": "ondesligo", // Le 14 septembre 2015, LIGO détecte pour la première fois des ondes gravitationne
   "40d109a7-9c02-4852-80b2-4cb98a014819": "ozonecfc", // Quel type de composés chimiques, aujourd'hui interdits par le protocole de Montr
+
+  // Dessinés pour elles (lib/dessins/lots/lot-11).
+  "b8e3e8e4-896e-4c2b-aac9-3b21fcaa0569": "abeilledanse", // Quel scientifique autrichien a décrypté la « danse frétillante » des abeilles, d
+  "f932b9e4-4af2-4ef5-808b-7028009eb5b7": "abeillesexe", // Chez les abeilles, comment le sexe d'un individu est-il généralement déterminé ?
+  "0d88bab2-89c5-49c6-96c3-82827b733ac1": "adnokazaki", // Comment appelle-t-on les courts segments d'ADN synthétisés de façon discontinue 
+  "5d6e2dfa-f047-436d-8066-c629f75ae4d7": "chimiefullerene", // Quelle forme du carbone, aux molécules de 60 atomes dessinant un ballon de footb
+  "f587cc0e-0275-4bf9-9aea-be8447f695e2": "geomorley", // Quel théorème de géométrie, découvert à la fin du XIXe siècle, énonce que les po
+  "72e9fe67-10da-4c55-bee0-79b17e22b04e": "geonapoleon", // Quel théorème de géométrie énonce que les centres des triangles équilatéraux con
+  "82b07f43-2b55-4063-93c9-84130998601d": "geopick", // Quel théorème de géométrie permet de calculer l'aire d'un polygone dont tous les
+  "b347d415-e778-4856-bfd4-42438abd9861": "geovarignon", // Quel théorème de géométrie énonce que les milieux des côtés d'un quadrilatère qu
+  "1d981e38-5516-43bf-b764-d0a941c584b3": "geoviviani", // Quel théorème de géométrie, dû à un disciple de Galilée, énonce que pour tout po
+  "c88c5d27-b3dc-429c-88f3-7bf412b90e99": "musiqueaccords", // Dans une gamme majeure, quels sont les trois accords dits « primaires » qui, à e
+  "e73d5156-3de5-44d0-96b5-623c3ea62ee3": "musiquesyncope", // Comment appelle-t-on une note attaquée sur un temps faible et prolongée sur le t
+  "e18c6b6d-53ae-408e-a533-c2a1c13aff2b": "ondedoppler", // Comment appelle-t-on le phénomène par lequel la fréquence perçue d'une onde chan
+  "f6e5751c-8480-4b43-9d00-d74c23cbfdea": "ondesantibruit", // Comment appelle-t-on le phénomène ondulatoire par lequel deux ou plusieurs ondes
+  "0b1bbc73-ee87-472d-8c35-0e930daf51e1": "opticmalus", // Que décrit la loi de Malus en optique, formulée I = I₀cos²θ ?
+  "d2aa8eec-0770-4a5a-a9df-70c3d1b12bec": "optiquefermat", // Quel mathématicien français du XVIIe siècle a énoncé le principe d'optique « du 
 };
