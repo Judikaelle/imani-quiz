@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.88.5",
+    date: "2026-11-25",
+    heure: "12:30",
+    pousseur: "Pierre",
+    title: "Quinze dessins de plus, du vivant aux ondes gravitationnelles",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Quinze dessins de plus**&nbsp;: 146 questions du corpus en ont un. Le marsupial qui naît à 12&nbsp;% de son développement contre 56&nbsp;% pour un placentaire, deux trous noirs de 36 et 29 masses solaires qui n’en font que 62, les cent centuries de Tendulkar, le globule rouge qui se tord en faucille, le gamma que seul le plomb arrête. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+      },
+    ],
+  },
+  {
     version: "0.88.4",
     date: "2026-11-25",
     heure: "12:04",

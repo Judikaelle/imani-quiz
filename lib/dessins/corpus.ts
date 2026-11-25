@@ -157,4 +157,21 @@ export const DESSIN_DU_CORPUS: Readonly<Record<string, string>> = {
   "f39bb67c-630d-4c93-897e-9db681ca3f06": "quarksix", // Combien de saveurs (types) de quarks compte le modèle standard de la physique de
   "c40bab00-778b-415e-9795-97292ccabd7f": "tclgalton", // Quel théorème de probabilités énonce que la somme d'un grand nombre de variables
   "dcce85e2-4d87-4af6-b4bc-7913a15c6125": "uraniumdose", // Pour le combustible des réacteurs nucléaires civils à eau légère, à quel taux d'
+
+  // Dessinés pour elles (lib/dessins/lots/lot-10).
+  "9292e01d-5777-4ffe-b438-3f030fcde76e": "aabachanson", // Quelle structure de chanson, illustrée par « Over the Rainbow », fait entendre t
+  "895ac02e-082e-468f-8684-e01c803d1655": "archimedeacier", // Quel principe physique énonce que tout corps plongé dans un fluide subit une for
+  "30ab4a41-abe1-47a3-b180-64871820a46f": "cricketcent", // Quel joueur de cricket est le seul de l'histoire à avoir marqué 100 centuries (a
+  "71e95c24-abf8-43b4-8a37-3ffd6d967eb7": "crococoeur", // Combien de cavités compte le cœur des crocodiliens ?
+  "2ca45bc8-d8f9-476c-bea1-247819f0098d": "curlingcanada", // Quelle nation détient le record du plus grand nombre de titres au championnat du
+  "1e4239b4-6bd6-4caf-9fde-122ef39c043f": "drepanofaucille", // La drépanocytose (anémie falciforme) résulte d'une mutation ponctuelle touchant 
+  "7f675e7e-e737-476d-b710-a4af5ea0314c": "entomodeuxtiers", // Quel est le nom scientifique de la discipline qui étudie les insectes ?
+  "7b033772-d780-4941-9f73-499ff6a537d2": "gammaplomb", // Parmi les trois principaux types de rayonnement radioactif, lequel correspond à 
+  "94a9119d-46a7-4653-9506-37b7262d63ee": "glaceiceberg", // Comment appelle-t-on la grandeur physique qui mesure la masse contenue dans un v
+  "6c7dd773-69d6-4a1e-97f8-f8f34b974b27": "haberbosch", // Quel procédé industriel du début du XXe siècle permet de synthétiser l'ammoniac 
+  "b716d630-74c9-4339-8714-ff6983066f29": "marsupialnaissance", // Quelle est la principale différence de reproduction entre les marsupiaux et les 
+  "3f0f30bb-1fa2-43bd-9a75-c03d2e4c94a0": "matricediag", // Comment appelle-t-on une matrice carrée dont tous les éléments sont nuls, à l'ex
+  "69d0b821-393a-439a-81cf-3d4787cf4c83": "metamorphosenymphe", // Quelle est la différence entre métamorphose complète et incomplète chez les inse
+  "1a59bd85-cc04-46b5-827b-a7206a8f34b6": "ondesligo", // Le 14 septembre 2015, LIGO détecte pour la première fois des ondes gravitationne
+  "40d109a7-9c02-4852-80b2-4cb98a014819": "ozonecfc", // Quel type de composés chimiques, aujourd'hui interdits par le protocole de Montr
 };
