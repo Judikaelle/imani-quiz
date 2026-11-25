@@ -226,7 +226,7 @@ une méthode. La référence complète, avec toutes les fonctions du pinceau, es
   dessins de la maquette qui disent la même chose qu'elles.
 - **Les voir dans le jeu** : Debug › Corpus, filtre « avec un dessin », puis
   « Voir le dessin » dans la fiche — le moteur de la Battle Royale, sons
-  compris. Les lots 05 à 13 sont dans `lib/dessins/lots/`.
+  compris. Les lots 05 à 14 sont dans `lib/dessins/lots/`.
 - **Un dessin peut suivre l'information RÉÉCRITE d'un lot d'astuces**, pas
   encore appliquée : le « 1920 » du drapeau tchèque, le tour des bases du
   home run (lot 07). Il ne contredit pas l'information d'aujourd'hui, mais il
