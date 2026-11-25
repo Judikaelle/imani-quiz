@@ -191,4 +191,21 @@ export const DESSIN_DU_CORPUS: Readonly<Record<string, string>> = {
   "f6e5751c-8480-4b43-9d00-d74c23cbfdea": "ondesantibruit", // Comment appelle-t-on le phénomène ondulatoire par lequel deux ou plusieurs ondes
   "0b1bbc73-ee87-472d-8c35-0e930daf51e1": "opticmalus", // Que décrit la loi de Malus en optique, formulée I = I₀cos²θ ?
   "d2aa8eec-0770-4a5a-a9df-70c3d1b12bec": "optiquefermat", // Quel mathématicien français du XVIIe siècle a énoncé le principe d'optique « du 
+
+  // Dessinés pour elles (lib/dessins/lots/lot-12).
+  "834218f1-1c72-498a-a12b-fc308f2d48b4": "atomethomson", // En 1904, quel physicien propose le modèle atomique dit du « plum pudding » (pudd
+  "adf29521-e59f-4cc2-b312-af398c5468eb": "biocleserrure", // Quel modèle historique (Emil Fischer, 1894) décrit la spécificité entre une enzy
+  "d698b4d8-f992-4a85-a92e-f9b47aca2835": "chimieionique", // Quel type de liaison chimique unit le sodium et le chlore dans le sel de cuisine
+  "595a519a-d198-44f2-998c-c49af02c82ee": "chimierutherford", // Quel scientifique a proposé, en 1911, un modèle « planétaire » de l'atome avec u
+  "82af06e4-62ed-4e5e-b1cd-873d4be367b6": "fusionfer", // Au cœur des étoiles massives, la chaîne des fusions s'arrête à quel élément, don
+  "19f908b8-c75a-4cb1-b89d-a7aadbba9e75": "geosemblables", // Comment appelle-t-on, en géométrie, deux figures qui ont exactement la même form
+  "61782319-b4dd-4625-a3b3-c849b95753a1": "mathstopologie", // Comment appelle-t-on la branche des mathématiques qui étudie les propriétés des 
+  "dd5823aa-f869-4f5c-b159-cb4fe890ad90": "musiqueaugmentation", // Comment appelle-t-on le procédé de composition qui reprend une mélodie ou un mot
+  "0d38c5d0-2da4-4e85-a3e8-7363f46e4551": "musiquerenversement", // En harmonie, comment appelle-t-on le fait de placer à la basse une autre note de
+  "0ac06415-c454-443e-a65d-c8444883ec3e": "ondediffraction", // Comment appelle-t-on le phénomène par lequel une onde change de direction en con
+  "62a41f58-65e9-49b7-ba36-4b54a71efc1a": "optiquereflexion", // Qu'est-ce que la réflexion totale interne, phénomène à la base des fibres optiqu
+  "3982e4a7-0552-462a-a1cd-8d8e8e643447": "photoeinstein", // Albert Einstein a reçu le prix Nobel de physique 1921 non pour la relativité, ma
+  "49248e4a-a547-4c1c-91e3-9a4bf9650ac3": "physiquebernoulli", // Selon le théorème de Bernoulli pour un fluide parfait en écoulement stationnaire
+  "dd9b98e2-3d6c-47a2-8565-85cfa8315907": "physiqueyoung", // Au début du XIXe siècle, quel savant montre, en faisant passer la lumière par de
+  "046999d7-8d3e-4ec7-a61c-c1762e73b917": "physpascal", // Quel est l'énoncé du principe de Pascal, à la base des presses et freins hydraul
 };
