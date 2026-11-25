@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.88.9",
+    date: "2026-11-25",
+    heure: "17:20",
+    pousseur: "Pierre",
+    title: "Quinze dessins de plus, de la quadrature du cercle à la main d’Anna Bertha",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Quinze dessins de plus**&nbsp;: 206 questions du corpus en ont un. Le carré de côté √π qu’aucun compas ne trace, six personnes et leurs quinze liens où un triangle d’une seule couleur finit toujours par paraître, les étoiles du bord d’une galaxie qui tournent aussi vite que celles du centre, la main d’Anna Bertha et sa bague sous les rayons X. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+      },
+    ],
+  },
+  {
     version: "0.88.8",
     date: "2026-11-25",
     heure: "17:18",

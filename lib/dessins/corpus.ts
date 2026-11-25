@@ -225,4 +225,21 @@ export const DESSIN_DU_CORPUS: Readonly<Record<string, string>> = {
   "f1deef01-3129-4baf-93b3-36af9cdb7062": "regressionnotes", // Le phénomène statistique par lequel une mesure extrême a tendance à être suivie 
   "0f95b213-d56a-4ffc-82a8-87f23d43f454": "statvariance", // Comment appelle-t-on, en statistiques, la moyenne des carrés des écarts à la moy
   "f64635e5-91c7-4eba-9eda-3fdad917be02": "wienpic", // La loi du déplacement de Wien, formulée en 1893, relie la température d'un corps
+
+  // Dessinés pour elles (lib/dessins/lots/lot-14).
+  "3495e8e3-e059-49c3-a4d4-20a0f31cb31f": "bioarterepulmonaire", // Après la naissance, quel vaisseau, à la différence de toutes les autres artères 
+  "e9ead7c2-182b-47ca-b54a-8adc434a0113": "biocrispr", // Avant d'être détourné en outil de biotechnologie, le système CRISPR est un mécan
+  "2b94cee6-ab1c-43bb-b2cf-af2f15f6045d": "bioendosymbiose", // Quelle théorie explique que les mitochondries et les chloroplastes descendraient
+  "6f724925-8e2f-4056-acc1-ce6b5bb0ba02": "bioglycolyse", // Dans quel compartiment de la cellule se déroule la glycolyse, première étape de 
+  "46f9b961-4122-480d-a1da-05d0e3db2931": "chimiefluor", // Quel élément chimique possède la plus haute électronégativité de tous, avec une 
+  "42cf224b-20a4-4213-9b8d-01521506ed2f": "cosmoaccelere", // En 2011, Saul Perlmutter, Brian Schmidt et Adam Riess reçoivent le prix Nobel de
+  "96fa620c-2cab-4829-a18c-3b3426cec39d": "cosmorubin", // Dans les années 1970, quelle observation de Vera Rubin apporte une preuve déterm
+  "0cab1073-a072-40ad-b9ee-a138d30966f1": "detecteurcharpak", // En 1992, Georges Charpak reçoit le prix Nobel de physique pour l'invention de qu
+  "0ddbb574-8932-4cd5-bcef-b472e9427aba": "ptolemeecordes", // Quel théorème de géométrie, attribué à un astronome grec du IIe siècle, énonce q
+  "d8406390-c52e-4b14-941d-b720ceee3841": "quadraturepi", // Quel problème géométrique célèbre, vieux de plus de 2000 ans, la démonstration p
+  "f382f558-feba-479d-a110-0aac01bad1fe": "ramseysix", // Quel théorème de combinatoire énonce que, dans tout graphe complet suffisamment 
+  "f99b48bd-831d-435b-8326-5260893ea9e0": "rayonsxmain", // Que montre la célèbre radiographie prise le 22 décembre 1895 par le découvreur d
+  "56fe2847-1223-4be8-ac91-0e687bacd834": "sonfletcher", // Que montrent les courbes de Fletcher-Munson, établies dans les années 1930 ?
+  "073ff174-3576-46d0-8349-2fd3785a08e2": "thermelezard", // Quelle est la différence entre un animal homéotherme et un animal poïkilotherme 
+  "84f61421-312a-447a-8ad1-8bc8f1736bfd": "tvidichotomie", // Quel théorème d'analyse énonce que toute fonction continue sur un intervalle [a,
 };
