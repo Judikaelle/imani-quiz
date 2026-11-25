@@ -140,4 +140,21 @@ export const DESSIN_DU_CORPUS: Readonly<Record<string, string>> = {
   "68b28d50-bd9e-44fe-abd2-54f19b71452b": "sportbrady", // Quel quarterback américain détient le record du plus grand nombre de victoires a
   "a562cf93-7a33-4b3a-97d8-438a46a41ef2": "tunnelgothard", // Inauguré en 2016 et long de 57,1 km, quel est le plus long tunnel ferroviaire du
   "52c69b0a-2ff1-409a-91af-011597b1ea2d": "vivantdomaines", // Combien de domaines du vivant la classification de Carl Woese (1990) distingue-t
+
+  // Dessinés pour elles (lib/dessins/lots/lot-09).
+  "3d51e1bc-e8d1-4cff-aac6-9caeb4659abe": "bellpartitions", // Que comptent les nombres de Bell (1, 1, 2, 5, 15, 52...) en combinatoire ?
+  "63d93370-b4f7-403d-b071-b2bdeba03064": "bioarthropodes", // Quel embranchement du règne animal, qui regroupe insectes, arachnides et crustac
+  "44d0fd6e-a2e8-4eb0-9356-f80057c4d1c4": "biogrenouille", // Combien de cavités possède le cœur d'un amphibien comme la grenouille ?
+  "5b2e8b46-d539-468e-8d2e-ade1f25d2bcb": "catalanhuitneuf", // Démontrée par Preda Mihăilescu en 2002, quelle conjecture de 1844 affirme que 8 
+  "fdbe4419-aeca-416c-a7b9-46f26e458e64": "chimieazote", // À quelle température approximative l'azote devient-il liquide, sous pression atm
+  "61bad35e-e3aa-4d80-8d10-43f5e2c45e5b": "chimiebrome", // Quel est le seul non-métal liquide à température ambiante ?
+  "7d4122e9-6a1d-4f7d-b11b-395bcd66311a": "fusionhelium", // Au cœur du Soleil, quel est le bilan de la chaîne proton-proton, la suite de fus
+  "b30b3464-00f6-466d-911b-e626de573369": "keplerorange", // Formulée en 1611 par un astronome allemand, quelle conjecture sur l'empilement d
+  "df7e4167-4bea-4667-898e-7f73aab984cd": "luneganymede", // Quel est le plus grand satellite naturel de Jupiter, aussi la plus grande lune d
+  "ff6db08e-0233-43a0-8f7c-31e32da3228f": "musiquesixhuit", // Le 6/8, une mesure composée, regroupe ses croches en groupes de combien ?
+  "d74c443f-066d-4d54-90c7-36585aaeea13": "phsangetroit", // Quelle est la plage normale du pH sanguin chez l'être humain ?
+  "7b3e65ea-650a-40be-b0e1-b6318bc0cf77": "probamonty", // Dans le paradoxe de Monty Hall, quelle est la probabilité de gagner la voiture e
+  "f39bb67c-630d-4c93-897e-9db681ca3f06": "quarksix", // Combien de saveurs (types) de quarks compte le modèle standard de la physique de
+  "c40bab00-778b-415e-9795-97292ccabd7f": "tclgalton", // Quel théorème de probabilités énonce que la somme d'un grand nombre de variables
+  "dcce85e2-4d87-4af6-b4bc-7913a15c6125": "uraniumdose", // Pour le combustible des réacteurs nucléaires civils à eau légère, à quel taux d'
 };
