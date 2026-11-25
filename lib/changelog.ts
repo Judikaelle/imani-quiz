@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.88.7",
+    date: "2026-11-25",
+    heure: "16:05",
+    pousseur: "Pierre",
+    title: "Quinze dessins de plus, de l’atome de Thomson au cœur de fer des étoiles",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Quinze dessins de plus**&nbsp;: 176 questions du corpus en ont un. L’atome de Thomson piqué d’électrons comme de prunes, puis la feuille d’or de Rutherford où un tir rebondit, la lumière qui arrache des électrons au métal ou reste piégée dans le verre, la presse de Pascal qui soulève une voiture, les couches d’une étoile jusqu’à son cœur de fer. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+      },
+    ],
+  },
+  {
     version: "0.88.6",
     date: "2026-11-25",
     heure: "15:29",
