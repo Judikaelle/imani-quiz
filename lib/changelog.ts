@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.88.6",
+    date: "2026-11-25",
+    heure: "15:29",
+    pousseur: "Pierre",
+    title: "Quinze dessins de plus, des théorèmes de géométrie à la danse des abeilles",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Quinze dessins de plus**&nbsp;: 161 questions du corpus en ont un. L’aire d’un polygone qu’on retrouve en comptant ses points (Pick), le triangle équilatéral qui naît de n’importe quel triangle (Napoléon, Morley), les 60 atomes du ballon C60, l’abeille mâle née d’un œuf non fécondé, la danse qui pointe la fleur par rapport au soleil. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+      },
+    ],
+  },
+  {
     version: "0.88.5",
     date: "2026-11-25",
     heure: "12:30",
