@@ -208,4 +208,21 @@ export const DESSIN_DU_CORPUS: Readonly<Record<string, string>> = {
   "49248e4a-a547-4c1c-91e3-9a4bf9650ac3": "physiquebernoulli", // Selon le théorème de Bernoulli pour un fluide parfait en écoulement stationnaire
   "dd9b98e2-3d6c-47a2-8565-85cfa8315907": "physiqueyoung", // Au début du XIXe siècle, quel savant montre, en faisant passer la lumière par de
   "046999d7-8d3e-4ec7-a61c-c1762e73b917": "physpascal", // Quel est l'énoncé du principe de Pascal, à la base des presses et freins hydraul
+
+  // Dessinés pour elles (lib/dessins/lots/lot-13).
+  "864a9dee-f821-4411-81a7-79bed219d972": "biodalton", // Quel est le mode de transmission génétique du daltonisme rouge-vert, sa forme la
+  "1ee85901-cbb0-4398-af30-312649be4d5e": "bioethylene", // Quelle phytohormone gazeuse déclenche la maturation des fruits dits « climactéri
+  "90b0f04d-b883-4aad-9ed3-9db03bcd9b9e": "chimiebeer", // Quelle loi physique relie l'absorbance d'une solution à sa concentration, base d
+  "75341591-cb77-44c6-9b9e-b6826e9aac11": "chimiecondsolide", // Comment appelle-t-on le passage direct de l'état gazeux à l'état solide, sans pa
+  "ab311d95-5e67-40dd-9a89-a64628130574": "chimiemillikan", // Quelle expérience, menée par Robert Millikan à partir de 1908 et publiée en 1913
+  "07949343-883e-4a1e-9d94-69cc8eeb935c": "gaylussacboites", // Quelle loi physico-chimique énonce qu'à volume constant, la pression d'un gaz es
+  "291e942c-2458-4405-8d08-46de8fe9b882": "henrybouteilles", // En quelle année le chimiste britannique William Henry formule-t-il la loi énonça
+  "6cc9d97c-00de-490b-b78d-8cf90ced28c5": "meissnerchamp", // L'effet Meissner, découvert en 1933 par Walther Meissner et Robert Ochsenfeld, d
+  "6e303023-99e4-416b-9cd9-babe8876cd11": "physfoucault", // En 1851, dans quel monument parisien Léon Foucault installe-t-il son pendule pou
+  "8bc01a2b-1943-4434-9862-902bdf7454eb": "physfraunhofer", // Que sont les raies de Fraunhofer, que l'opticien bavarois observe dans le spectr
+  "a3090144-374b-407c-a96e-d16b57d2bf50": "physlenz", // Que stipule la loi de Lenz à propos du courant électrique induit par la variatio
+  "3e8337d7-bdb1-4293-aaeb-33ca34416c12": "physoersted", // En avril 1820, quelle découverte capitale Hans Christian Ørsted fait-il devant s
+  "f1deef01-3129-4baf-93b3-36af9cdb7062": "regressionnotes", // Le phénomène statistique par lequel une mesure extrême a tendance à être suivie 
+  "0f95b213-d56a-4ffc-82a8-87f23d43f454": "statvariance", // Comment appelle-t-on, en statistiques, la moyenne des carrés des écarts à la moy
+  "f64635e5-91c7-4eba-9eda-3fdad917be02": "wienpic", // La loi du déplacement de Wien, formulée en 1893, relie la température d'un corps
 };
