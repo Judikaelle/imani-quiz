@@ -144,6 +144,27 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.89.0",
+    date: "2026-11-26",
+    heure: "14:59",
+    pousseur: "Tony",
+    title: "Tous les dessins d’un seul défilement, et la progression du corpus",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Debug › Dessins montre toutes les questions qui ont un dessin, sur une seule page.** Pour chacune&nbsp;: l’énoncé, les propositions et la bonne réponse, l’information, l’astuce, et le dessin à côté, qui se joue seul quand il arrive à l’écran — sans bouton, sans le son, et un clic le rejoue. Le Corpus les montrait vingt par page, une fiche à déplier et un bouton à cliquer pour chacune&nbsp;; ici on les passe toutes en revue d’un coup d’œil. Seuls les dessins à l’écran avancent, pour que la page reste fluide.",
+      },
+      {
+        kind: "ajout",
+        text: "**La revue voit aussi ce que le filtre «&nbsp;avec un dessin&nbsp;» ne voyait pas**&nbsp;: les questions du corpus retrouvées par leur énoncé, les questions écrites pour leur dessin qui ne sont pas encore dans la base — leur dessin attend sa question —, et celles de la démo. On y passe du Corpus par «&nbsp;tous en revue, dessins joués&nbsp;».",
+      },
+      {
+        kind: "ajout",
+        text: "**Debug › Corpus montre où en est le traitement des questions**, en barres de progression&nbsp;: l’astuce (présente et lisible en 100 caractères, ou un lot qui a décidé qu’aucune ne s’y prête), l’information, le dessin (parmi les questions qu’un lot a jugé utile de dessiner) et la vérification à la main, puis les questions complètement traitées. Chaque barre a son «&nbsp;reste&nbsp;», qui liste dans la fouille du Corpus les questions à qui cette étape manque encore.",
+      },
+    ],
+  },
+  {
     version: "0.88.9",
     date: "2026-11-25",
     heure: "17:20",

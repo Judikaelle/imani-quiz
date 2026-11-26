@@ -86,6 +86,8 @@ export interface OptionsDeFouille {
   doutes?: readonly string[] | null;
   /** Les questions du corpus qui ont un dessin (lib/dessins/corpus.ts). */
   dessinees?: readonly string[] | null;
+  /** Celles à qui il manque une étape (lib/debug/progression.ts). */
+  restantes?: readonly string[] | null;
   origine?: Origine | null;
   /** Les questions des lots, toutes ; celles de lib/debug/lots.ts par défaut. */
   lotsConnus?: readonly string[];
@@ -138,6 +140,8 @@ function condition(statut: Statut, theme: string | null, texte: string | null, o
   if (options.doutes) morceaux.push(options.doutes.length ? inArray(quizQuestion.id, [...options.doutes]) : sql`0`);
   // Et pour les dessins, qui se croisent avec le reste.
   if (options.dessinees) morceaux.push(options.dessinees.length ? inArray(quizQuestion.id, [...options.dessinees]) : sql`0`);
+  // Et pour ce qui reste à traiter : rien ne reste, rien ne s'affiche.
+  if (options.restantes) morceaux.push(options.restantes.length ? inArray(quizQuestion.id, [...options.restantes]) : sql`0`);
   if (statut === "verifiees") morceaux.push(eq(quizQuestion.factCheck, "verified"));
   if (statut === "non-verifiees") morceaux.push(eq(quizQuestion.factCheck, "unverified"));
   if (statut === "signalees") morceaux.push(eq(quizQuestion.factCheck, "flagged"));
