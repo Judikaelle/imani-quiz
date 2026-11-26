@@ -458,7 +458,7 @@ test("le tuto des points passe au-dessus de la barre système", async ({ page })
   await ouvrirUnSalon(page);
 
   await page.getByRole("button", { name: /Comment on marque des points/ }).click();
-  await expect(page.getByRole("dialog", { name: "Le barème" })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: /Le principe/ })).toBeVisible();
   const sousLeVoile = await page.evaluate(() => {
     const menu = document.querySelector('[aria-label="Aller au menu principal"]');
     if (!menu) return "pas de bouton Menu";
@@ -469,7 +469,65 @@ test("le tuto des points passe au-dessus de la barre système", async ({ page })
   expect(sousLeVoile).toBe("sous le voile");
 
   // Et le focus est entré dans la fenêtre, au lieu de rester derrière.
-  await expect(page.getByRole("button", { name: "Suivant ›" })).toBeFocused();
+  await expect(page.getByRole("button", { name: "⏸ Pause" })).toBeFocused();
+});
+
+/**
+ * Le tuto des points s'ouvre seul, une fois, au premier salon.
+ *
+ * Un nouveau joueur arrive au salon sans savoir que sa confiance vaut des
+ * points — dans les deux sens. Le tuto animé (24 novembre 2026) s'ouvre donc
+ * sur le principe du jeu, puis ne revient plus : le bouton reste là pour qui
+ * veut le revoir.
+ */
+test("le tuto des points s'ouvre seul au premier salon, et une seule fois", async ({ page }) => {
+  test.setTimeout(180_000);
+  await seConnecter(page);
+  // seConnecter le marque vu à CHAQUE page : celui-ci est le nouveau joueur.
+  // La clé ne s'efface qu'une fois — au premier salon —, pour que le
+  // rechargement d'après dise si le tuto a bien gardé qu'il s'était ouvert.
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem("parcours-nouveau-joueur")) return;
+    sessionStorage.setItem("parcours-nouveau-joueur", "1");
+    localStorage.removeItem("duel-tuto-points-vu");
+  });
+  await ouvrirUnSalon(page);
+
+  const tuto = page.getByRole("dialog", { name: /Le principe/ });
+  await expect(tuto).toBeVisible({ timeout: 10_000 });
+  // Et il l'a noté aussitôt : fermé de n'importe quelle façon, il ne reviendra pas.
+  expect(await page.evaluate(() => localStorage.getItem("duel-tuto-points-vu"))).toBe("1");
+  // Le principe seul : pas encore de détail des points.
+  await expect(tuto.getByRole("button", { name: "Comprendre les points ›" })).toHaveCount(0);
+
+  // La pause gèle tout : le guide ne passe pas à sa bulle suivante (sa bulle
+  // est recopiée pour les lecteurs d'écran, c'est elle qu'on lit).
+  const bulle = tuto.locator("[aria-live]");
+  await expect(bulle).toContainText("quiz de culture générale", { timeout: 20_000 });
+  await tuto.getByRole("button", { name: "⏸ Pause" }).click();
+  // 15 s : sans la pause, la bulle suivante serait déjà là (lecture, phrase
+  // suivante, bonds de l'avatar : une douzaine de secondes).
+  await page.waitForTimeout(15_000);
+  await expect(bulle).toContainText("quiz de culture générale");
+  await tuto.getByRole("button", { name: "▶ Reprendre" }).click();
+  await expect(bulle).not.toContainText("quiz de culture générale", { timeout: 25_000 });
+
+  // Puis, seulement à la fin, la proposition de comprendre les points : le
+  // tuto continue par eux, et l'on peut revenir au principe.
+  // Le principe dure un peu plus d'une minute : une phrase, l'avatar qui bouge, sa bulle.
+  await tuto.getByRole("button", { name: "Comprendre les points ›" }).click({ timeout: 100_000, force: true });
+  // (La fenêtre porte le titre de sa scène : ce n'est plus « Le principe ».)
+  const suite = page.getByRole("dialog", { name: /Répondre/ });
+  await expect(suite).toBeVisible();
+  await expect(suite.getByRole("button", { name: "‹ Précédent" })).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  await page.reload();
+  await expect(page.getByRole("heading", { name: /Salon/ })).toBeVisible({ timeout: 30_000 });
+  await page.waitForTimeout(2_000);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
 /**

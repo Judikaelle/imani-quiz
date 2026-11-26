@@ -3,197 +3,77 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
-import { DUEL_POINTS_BASE, SAIGNEE_INTERVAL_MS } from "@/lib/duel/scoring";
 import { CroixDeFermeture } from "@/components/ui/croix-de-fermeture";
-import { echelleDeCertitude, paliersDeSaignee, questionRatee, termesDuBareme } from "@/lib/duel/tuto";
+import { creerMoteur, ARRET, type Moteur } from "@/components/tuto/moteur";
+import { SCENES } from "@/components/tuto/scenes";
+import type { Figure } from "@/lib/figure/figure";
+import {
+  CLE_TUTO_VU,
+  SCENE_D_OUVERTURE,
+  SCENES_DU_TUTO,
+  baremeDuTuto,
+  doitSOuvrirSeul,
+  etapeDe,
+  libelleDeSuivant,
+  scenePrecedente,
+  sceneSuivante,
+  type IdDeScene,
+} from "@/lib/tuto/parcours";
 
 /**
- * Comment on marque des points, en trois pages.
+ * Comment on marque des points — le tuto animé.
  *
- * Posé dans le salon : c'est le seul temps mort du jeu — on attend l'autre,
- * on ne fait rien — et c'est juste avant que ça compte. Pendant la partie il
- * n'y a pas de place pour lire, et après le projecteur montre le résultat
- * sans jamais expliquer la règle.
+ * Posé dans le salon : c'est le seul temps mort du jeu — on attend les autres,
+ * on ne fait rien — et c'est juste avant que ça compte. Le salon est aussi
+ * l'écran où se règle la partie depuis le 30 octobre 2026.
  *
- * La deuxième page est celle qui justifie tout l'écran. L'échelle de
- * certitude est **asymétrique** — la punition monte plus vite que la
- * récompense — et rien dans le jeu ne le dit : on le découvre en perdant cinq
- * points sur une question qu'on croyait tenir.
+ * Il remplace le tuto en trois pages (le barème, la certitude, le temps) par
+ * la maquette animée du 23 novembre 2026 : ton avatar te guide, en bulles.
+ * Un seul chemin, sans onglets (lib/tuto/parcours.ts) : **le principe**,
+ * qui s'ouvre seul à la première visite et ne propose qu'à la fin de
+ * **comprendre les points**, puis **les bonus**. La fenêtre prend tout
+ * l'écran, et la scène s'y met à l'échelle.
  *
- * Aucun nombre n'est écrit ici : tout vient de lib/duel/tuto.ts, qui les lit
- * dans le barème. Un tuto qui recopie devient faux au premier réglage changé.
+ * Aucun nombre n'est écrit ici : tout vient du barème (baremeDuTuto).
  */
 
-const TONS: Record<"or" | "rouge" | "neutre", { fond: string; encre: string }> = {
-  or: { fond: "var(--candy-gold)", encre: "var(--candy-ink)" },
-  rouge: { fond: "var(--candy-lose)", encre: "#fff" },
-  neutre: { fond: "var(--accent)", encre: "var(--muted-foreground)" },
-};
+/** Le salon s'installe d'abord : le tuto qui s'ouvre seul attend qu'on l'ait vu. */
+const ATTENTE_AVANT_OUVERTURE_MS = 700;
 
-function Pastille({ valeur, ton = "or" }: { valeur: string | number; ton?: "or" | "rouge" | "neutre" }) {
-  const n = typeof valeur === "number" ? valeur : null;
-  const choisi = n === null ? ton : n > 0 ? "or" : n < 0 ? "rouge" : "neutre";
-  const { fond, encre } = TONS[choisi];
-  const texte = n === null ? valeur : `${n >= 0 ? "+" : "−"}${Math.abs(n)}`;
-  return (
-    <span
-      className="inline-block min-w-11 rounded-full px-2.5 py-1 text-center text-sm font-black tabular-nums"
-      style={{ background: fond, color: encre }}
-    >
-      {texte}
-    </span>
-  );
-}
+export function TutoDesPoints({
+  figure,
+  nom,
+}: {
+  figure: Figure;
+  nom: string;
+}) {
+  const [ouvert, setOuvert] = useState<IdDeScene | null>(null);
 
-function PageDuBareme() {
-  return (
-    <>
-      <p className="mb-5 text-sm leading-relaxed">
-        Des entiers, et rien d&apos;autre&nbsp;: tu dois pouvoir suivre ton score de tête. Voici tout ce qui
-        s&apos;additionne à la fin d&apos;une question.
-      </p>
-      <ul className="candy-card divide-y-2 divide-border px-5 py-1">
-        {termesDuBareme().map((t) => (
-          <li key={t.quoi} className="flex items-center justify-between gap-4 py-3">
-            <span className="min-w-0">
-              <span className="block text-sm font-black">{t.quoi}</span>
-              <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">{t.pourquoi}</span>
-            </span>
-            <Pastille valeur={t.valeur} ton={t.ton} />
-          </li>
-        ))}
-      </ul>
-      <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
-        Au projecteur, chaque question rejoue son addition terme à terme&nbsp;: tu vois exactement d&apos;où viennent
-        tes points.
-      </p>
-    </>
-  );
-}
-
-function PageDeLaCertitude() {
-  const echelle = echelleDeCertitude();
-  return (
-    <>
-      <p className="mb-5 text-sm leading-relaxed">
-        Après avoir répondu, tu annonces à quel point tu y crois. C&apos;est ce choix qui valide ta réponse — et il
-        vaut des points, dans les deux sens.
-      </p>
-      <div className="candy-card px-5 py-1">
-        <div className="grid grid-cols-[1fr_4.5rem_4.5rem] items-end gap-3 pb-2 pt-3">
-          <span />
-          <span className="text-center text-xs font-black" style={{ color: "var(--candy-win-texte)" }}>
-            Si juste
-          </span>
-          <span className="text-center text-xs font-black" style={{ color: "var(--candy-lose-texte)" }}>
-            Si faux
-          </span>
-        </div>
-        {echelle.map((c) => (
-          <div key={c.value} className="grid grid-cols-[1fr_4.5rem_4.5rem] items-center gap-3 border-t-2 border-border py-3">
-            <span className="flex min-w-0 items-center gap-3">
-              <span className="text-2xl leading-none" aria-hidden="true">
-                {c.emoji}
-              </span>
-              <span className="min-w-0">
-                <span className="block text-sm font-black">{c.label}</span>
-                <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">
-                  Raté, la question vaut {questionRatee(c)}.
-                </span>
-              </span>
-            </span>
-            <span className="text-center">
-              <Pastille valeur={c.juste} />
-            </span>
-            <span className="text-center">
-              <Pastille valeur={c.faux} />
-            </span>
-          </div>
-        ))}
-      </div>
-      <p className="mt-5 text-sm leading-relaxed">
-        <strong style={{ color: "var(--candy-gold)" }}>La punition monte plus vite que la récompense.</strong> C&apos;est
-        voulu&nbsp;: sans ça, tout le monde annoncerait « les yeux fermés » à chaque question. Là, chaque cran a une
-        plage où il est le meilleur choix — et l&apos;annonce devient une décision.
-      </p>
-    </>
-  );
-}
-
-function PageDuTemps() {
-  const paliers = paliersDeSaignee([3, 9, 18, 30]);
-  return (
-    <>
-      <p className="mb-5 text-sm leading-relaxed">
-        Le chrono ne ferme pas la question&nbsp;: il commence à manger ton score. Il court jusqu&apos;à ce que tu
-        annonces ta certitude — pas jusqu&apos;à ton clic sur une proposition.
-      </p>
-      <div className="candy-card px-5 py-4">
-        <p className="mb-3 text-xs font-black text-muted-foreground">
-          Ce que coûte le retard, un prélèvement toutes les {SAIGNEE_INTERVAL_MS / 1000} secondes
-        </p>
-        <div className="flex flex-wrap items-end gap-2">
-          {paliers.map((p) => (
-            <span key={p.secondes} className="flex flex-col items-center gap-1.5">
-              <Pastille valeur={-p.cout} />
-              <span className="text-[calc(0.65rem*var(--echelle-texte,1))] font-bold text-muted-foreground">{p.secondes} s</span>
-            </span>
-          ))}
-        </div>
-        <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-          Il se prélève sur ce que tu as déjà marqué, jamais sur la question&nbsp;: ton score descend jusqu&apos;à zéro
-          et s&apos;y arrête.
-        </p>
-      </div>
-      <p className="mt-5 text-sm leading-relaxed">
-        <strong style={{ color: "var(--candy-lose-texte)" }}>Ne pas répondre du tout ne rapporte rien</strong> — pas même la
-        base de {DUEL_POINTS_BASE} — et le temps continue de prendre sur ce que tu as. Répondre faux vaut toujours
-        mieux que se taire.
-      </p>
-    </>
-  );
-}
-
-const PAGES = [
-  { titre: "Le barème", corps: PageDuBareme },
-  { titre: "Ta certitude", corps: PageDeLaCertitude },
-  { titre: "Le temps", corps: PageDuTemps },
-];
-
-export function TutoDesPoints() {
-  const [ouvert, setOuvert] = useState(false);
-  const [page, setPage] = useState(0);
-  // `aria-modal` promet que rien n'existe derrière : la tabulation ressortait
-  // pourtant vers « Lancer la partie », caché sous le voile.
-  const boite = useRef<HTMLDivElement>(null);
-  usePiegeAFocus(boite, ouvert);
-
-  // Échap referme, comme toute fenêtre du jeu.
+  // La première visite : une seule fois par navigateur, et seulement là.
   useEffect(() => {
-    if (!ouvert) return;
-    const auClavier = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOuvert(false);
-    };
-    // B à la manette, qui déclenchait sinon le retour du salon.
-    const fermer = () => setOuvert(false);
-    window.addEventListener("keydown", auClavier);
-    window.addEventListener("duel:fermer", fermer);
-    return () => {
-      window.removeEventListener("keydown", auClavier);
-      window.removeEventListener("duel:fermer", fermer);
-    };
-  }, [ouvert]);
-
-  const Corps = PAGES[page].corps;
+    let stockage: Storage | null = null;
+    try {
+      stockage = window.localStorage;
+    } catch {
+      stockage = null;
+    }
+    if (!doitSOuvrirSeul(stockage)) return;
+    const id = setTimeout(() => {
+      try {
+        stockage?.setItem(CLE_TUTO_VU, "1");
+      } catch {
+        // Stockage refusé : doitSOuvrirSeul l'aurait déjà dit ; rien à garder.
+      }
+      setOuvert(SCENE_D_OUVERTURE);
+    }, ATTENTE_AVANT_OUVERTURE_MS);
+    return () => clearTimeout(id);
+  }, []);
 
   return (
     <>
       <button
         type="button"
-        onClick={() => {
-          setPage(0);
-          setOuvert(true);
-        }}
+        onClick={() => setOuvert(SCENE_D_OUVERTURE)}
         className="candy-btn flex items-center gap-2.5 bg-card px-4 py-2 text-xs"
       >
         <span
@@ -207,65 +87,220 @@ export function TutoDesPoints() {
       </button>
 
       {/* RENDUE DANS <body>, ET NON SUR PLACE. Le bouton vit dans des écrans
-          posés en `relative z-10` — le salon, le menu du duel —, et ce
-          conteneur bornait la fenêtre : son z-60 n'y valait qu'à l'intérieur,
-          si bien que la barre système, les stickers et la légende de la
-          manette passaient par-dessus le voile, et restaient cliquables. */}
+          posés en `relative z-10` — le salon —, et ce conteneur bornait la
+          fenêtre : son z-60 n'y valait qu'à l'intérieur, si bien que la barre
+          système, les stickers et la légende de la manette passaient
+          par-dessus le voile, et restaient cliquables. */}
       {ouvert &&
         createPortal(
-          <div
-            ref={boite}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="titre-tuto"
-            className="fixed inset-0 z-[60] grid place-items-center bg-black/70 px-4 py-6"
-          >
-            <div className="candy-card flex max-h-full w-full max-w-xl flex-col overflow-y-auto p-6 text-left">
-              <div className="mb-1 flex items-start justify-between gap-4">
-                <p className="text-xs font-black text-muted-foreground">
-                  Comment on marque des points — {page + 1} sur {PAGES.length}
-                </p>
-                <CroixDeFermeture onFermer={() => setOuvert(false)} />
-              </div>
-              <h2 id="titre-tuto" className="candy-title mb-3 text-4xl" style={{ color: "var(--candy-gold)" }}>
-                {PAGES[page].titre}
-              </h2>
-
-              <Corps />
-
-              <div className="mt-6 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-1.5" aria-hidden="true">
-                  {PAGES.map((p, i) => (
-                    <span
-                      key={p.titre}
-                      className={`h-1.5 rounded-full transition-all ${i === page ? "w-5 bg-foreground" : "w-2 bg-border"}`}
-                    />
-                  ))}
-                </div>
-                <div className="flex gap-2">
-                  {page > 0 && (
-                    <button type="button" onClick={() => setPage(page - 1)} className="candy-btn bg-card px-4 py-2 text-xs">
-                      ‹ Retour
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    data-gamepad-default=""
-                    // Le focus entre dans la fenêtre à l'ouverture : il restait
-                    // sur le bouton qui l'avait ouverte, derrière le voile.
-                    autoFocus
-                    onClick={() => (page === PAGES.length - 1 ? setOuvert(false) : setPage(page + 1))}
-                    className="candy-btn px-5 py-2 text-xs text-[var(--candy-ink)]"
-                    style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
-                  >
-                    {page === PAGES.length - 1 ? "J'ai compris" : "Suivant ›"}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>,
+          <FenetreDuTuto
+            depart={ouvert}
+            figure={figure}
+            nom={nom}
+            onFermer={() => setOuvert(null)}
+          />,
           document.body,
         )}
     </>
+  );
+}
+
+/**
+ * La largeur, en pixels de scène, à laquelle les scènes sont composées. La
+ * scène est dessinée à cette taille puis mise à l'échelle pour remplir la
+ * fenêtre : plus l'écran est grand, plus tout est grand — le guide, ses
+ * bulles, les blocs (Tony, 24 novembre 2026 : « un visuel plus grand, qui
+ * prend toute la page »). En étroit, la composition resserrée de la maquette.
+ */
+const LARGEUR_DE_SCENE = 1100;
+const LARGEUR_ETROITE = 480;
+
+function FenetreDuTuto({ depart, figure, nom, onFermer }: { depart: IdDeScene; figure: Figure; nom: string; onFermer: () => void }) {
+  // `aria-modal` promet que rien n'existe derrière : la tabulation ressortait
+  // pourtant vers « Lancer la partie », caché sous le voile.
+  const boite = useRef<HTMLDivElement>(null);
+  usePiegeAFocus(boite, true);
+  const cadre = useRef<HTMLDivElement>(null);
+  const scene = useRef<HTMLDivElement>(null);
+  const lu = useRef<HTMLParagraphElement>(null);
+  const moteur = useRef<Moteur | null>(null);
+  /** L'échelle de la scène, lue par le moteur à chaque mesure. */
+  const echelle = useRef(1);
+  // La figure de l'ouverture, gardée : le salon la recalcule à chaque sondage,
+  // et une figure « neuve » referait le moteur — la scène en cours repartait de zéro.
+  const [guide] = useState(() => ({ figure, nom }));
+
+  const [courante, setCourante] = useState<IdDeScene>(depart);
+  /** Relancer la même scène (« Rejouer ») : un compteur, puisque la scène ne change pas. */
+  const [jeu, setJeu] = useState(0);
+  const [finie, setFinie] = useState(false);
+  const [enPause, setEnPause] = useState(false);
+
+  const lancer = (id: IdDeScene) => {
+    setCourante(id);
+    setJeu((j) => j + 1);
+    setFinie(false);
+    setEnPause(false);
+  };
+  const basculerLaPause = () => {
+    const m = moteur.current;
+    if (!m) return;
+    if (m.enPause) m.reprendre();
+    else m.pause();
+    setEnPause(m.enPause);
+  };
+
+  // La scène, composée à sa largeur, mise à l'échelle du cadre : la plus grande
+  // qui tienne, centrée. Recalculée quand la fenêtre ou la scène changent.
+  useEffect(() => {
+    const c = cadre.current;
+    const sc = scene.current;
+    if (!c || !sc) return;
+    const ajuster = () => {
+      const largeur = c.clientWidth < 760 ? LARGEUR_ETROITE : LARGEUR_DE_SCENE;
+      sc.style.width = `${largeur}px`;
+      // Aussi haute que le cadre, à l'échelle de sa largeur : le sol de la
+      // scène est le bas de la fenêtre, sans bande vide dessous. Si le contenu
+      // dépasse, la scène grandit, et l'échelle baisse pour la faire tenir.
+      const k0 = c.clientWidth / largeur;
+      sc.style.minHeight = `${Math.max(420, Math.floor(c.clientHeight / k0))}px`;
+      const k = Math.max(0.2, Math.min(k0, c.clientHeight / sc.offsetHeight));
+      echelle.current = k;
+      sc.style.scale = String(k);
+      sc.style.left = `${Math.max(0, (c.clientWidth - largeur * k) / 2)}px`;
+      sc.style.top = `${Math.max(0, (c.clientHeight - sc.offsetHeight * k) / 2)}px`;
+    };
+    const suivi = new ResizeObserver(ajuster);
+    suivi.observe(c);
+    suivi.observe(sc);
+    ajuster();
+    return () => suivi.disconnect();
+  }, []);
+
+  // Le moteur vit autant que la fenêtre.
+  useEffect(() => {
+    if (!scene.current || !lu.current) return;
+    const m = creerMoteur({
+      scene: scene.current,
+      lu: lu.current,
+      figure: guide.figure,
+      nom: guide.nom,
+      bareme: baremeDuTuto(),
+      echelle: () => echelle.current,
+    });
+    moteur.current = m;
+    const recadrer = () => m.recadrer();
+    window.addEventListener("resize", recadrer);
+    return () => {
+      window.removeEventListener("resize", recadrer);
+      m.detruire();
+      moteur.current = null;
+    };
+  }, [guide]);
+
+  // Chaque scène, jouée de bout en bout ; une autre l'interrompt.
+  useEffect(() => {
+    const m = moteur.current;
+    if (!m) return;
+    const mien = m.vider();
+    SCENES[courante](m, { plusLoin: () => setFinie(true) })
+      .then(() => {
+        if (m.enCours(mien)) setFinie(true);
+      })
+      .catch((ev: unknown) => {
+        if (ev !== ARRET) console.error(ev);
+      });
+  }, [courante, jeu]);
+
+  // Échap referme, comme toute fenêtre du jeu ; B à la manette aussi. P met en pause.
+  useEffect(() => {
+    const auClavier = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onFermer();
+      if ((e.key === "p" || e.key === "P") && !(e.target instanceof HTMLInputElement)) {
+        const m = moteur.current;
+        if (!m) return;
+        if (m.enPause) m.reprendre();
+        else m.pause();
+        setEnPause(m.enPause);
+      }
+    };
+    window.addEventListener("keydown", auClavier);
+    window.addEventListener("duel:fermer", onFermer);
+    return () => {
+      window.removeEventListener("keydown", auClavier);
+      window.removeEventListener("duel:fermer", onFermer);
+    };
+  }, [onFermer]);
+
+  const titre = SCENES_DU_TUTO.find((s) => s.id === courante)!.titre;
+  const etape = etapeDe(courante);
+  const suivante = sceneSuivante(courante);
+  const precedente = scenePrecedente(courante);
+  // Au principe, « Comprendre les points » n'arrive qu'à la fin : d'abord
+  // l'idée, ensuite, si l'on veut, le détail. Ailleurs, on peut passer.
+  const auPrincipe = courante === SCENE_D_OUVERTURE;
+
+  return (
+    <div
+      ref={boite}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titre-tuto"
+      className="fixed inset-0 z-[60] flex bg-black/80 p-2 sm:p-3"
+    >
+      <section className="tt-fenetre candy-card flex min-h-0 w-full flex-col" aria-label="Comment on marque des points">
+        <div ref={cadre} className="tt-cadre">
+          <div ref={scene} className="tt-scene" />
+          <div className="absolute right-3 top-3 z-40">
+            <CroixDeFermeture onFermer={onFermer} />
+          </div>
+        </div>
+        <div className="tt-narration">
+          <h2 id="titre-tuto" className="candy-title text-3xl" style={{ color: "var(--candy-gold)" }}>
+            {titre}
+            {etape && <small className="tt-etape-de"> · {etape}</small>}
+          </h2>
+          <div className="flex flex-wrap items-center gap-2">
+            {precedente && !auPrincipe && (
+              <button type="button" onClick={() => lancer(precedente)} className="candy-btn bg-card px-4 py-2 text-sm">
+                ‹ Précédent
+              </button>
+            )}
+            {!finie && (
+              <button
+                type="button"
+                aria-pressed={enPause}
+                onClick={basculerLaPause}
+                // Au principe, c'est le seul bouton tant qu'il joue : le focus
+                // y entre (il restait sinon derrière le voile).
+                autoFocus={auPrincipe}
+                data-gamepad-default={auPrincipe ? "" : undefined}
+                className="candy-btn bg-card px-4 py-2 text-sm"
+              >
+                {enPause ? "▶ Reprendre" : "⏸ Pause"}
+              </button>
+            )}
+            <button type="button" onClick={() => lancer(courante)} className="candy-btn bg-card px-4 py-2 text-sm">
+              ⟲ Rejouer
+            </button>
+            {(!auPrincipe || finie) && (
+              <button
+                type="button"
+                data-gamepad-default=""
+                // La scène le retrouve pour le montrer : la fin du principe y mène son chemin de grains.
+                data-tt-suite=""
+                autoFocus
+                onClick={() => (suivante ? lancer(suivante) : onFermer())}
+                className={`candy-btn px-5 py-2 text-sm text-[var(--candy-ink)]${finie ? " tt-appel" : ""}`}
+                style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
+              >
+                {libelleDeSuivant(courante)}
+              </button>
+            )}
+          </div>
+        </div>
+        <p ref={lu} className="sr-only" aria-live="polite" />
+      </section>
+    </div>
   );
 }

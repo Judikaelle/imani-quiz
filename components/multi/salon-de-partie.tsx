@@ -266,7 +266,7 @@ export function SalonDePartie({
           </p>
         )}
 
-        {tuto && <TutoDesPoints />}
+        {tuto && <TutoDesPoints figure={figure} nom={username} />}
         {regle && <p className="w-full text-xs text-muted-foreground">{regle}</p>}
       </div>
 
