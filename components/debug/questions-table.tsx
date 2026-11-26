@@ -15,6 +15,7 @@ import {
   questionsEnDoute,
 } from "@/lib/debug/doutes";
 import { LOTS } from "@/lib/debug/lots";
+import { type Etape, ETAPE_LABELS } from "@/lib/debug/progression";
 import {
   FILTRES_DE_NIVEAU,
   type FiltreDeNiveau,
@@ -106,6 +107,7 @@ export function QuestionsTable({
   doute,
   origine,
   dessin,
+  reste,
   page,
   themes,
   retouches,
@@ -121,6 +123,8 @@ export function QuestionsTable({
   origine: Origine | null;
   /** « avec » : les seules questions du corpus qui ont un dessin. */
   dessin: "avec" | null;
+  /** L'étape à qui ces questions manquent (lib/debug/progression.ts), choisie dans la progression. */
+  reste: Etape | null;
   page: number;
   themes: { slug: string; name: string; count: number }[];
   retouches: Map<string, RetoucheResumee[]>;
@@ -135,6 +139,7 @@ export function QuestionsTable({
     doute: doute ?? undefined,
     origine: origine ?? undefined,
     dessin: dessin ?? undefined,
+    reste: reste ?? undefined,
   };
   const pages = nombreDePages(total);
   const puce = "candy-btn px-3 py-1.5 text-xs";
@@ -152,6 +157,7 @@ export function QuestionsTable({
         {filtres.doute && <input type="hidden" name="doute" value={filtres.doute} />}
         {filtres.origine && <input type="hidden" name="origine" value={filtres.origine} />}
         {filtres.dessin && <input type="hidden" name="dessin" value={filtres.dessin} />}
+        {filtres.reste && <input type="hidden" name="reste" value={filtres.reste} />}
         <input
           name="q"
           defaultValue={texte ?? ""}
@@ -249,6 +255,11 @@ export function QuestionsTable({
         <Link href={lien({ ...filtres, dessin: "avec" })} className={puce} style={dessin ? actif : inactif}>
           avec un dessin
         </Link>
+        {/* Les mêmes, et celles qui n'ont pas encore leur question en base,
+            sur une seule page où chaque dessin se joue seul. */}
+        <Link href="/debug?onglet=dessins" className="ml-2 text-xs font-bold underline" style={{ color: "var(--candy-magic)" }}>
+          tous en revue, dessins joués ›
+        </Link>
       </div>
 
       <div className="flex flex-wrap gap-1.5">
@@ -271,6 +282,15 @@ export function QuestionsTable({
       <p className="text-sm text-muted-foreground">
         {total} question{total > 1 ? "s" : ""}
         {total > PAR_PAGE ? ` · page ${page} sur ${pages}` : ""}
+        {reste && (
+          <>
+            {" · "}
+            <span className="font-bold text-foreground">il leur manque : {ETAPE_LABELS[reste].toLowerCase()}</span>{" "}
+            <Link href={lien(filtres, "reste")} className="underline">
+              effacer
+            </Link>
+          </>
+        )}
       </p>
 
       <ul className="flex flex-col gap-2">
