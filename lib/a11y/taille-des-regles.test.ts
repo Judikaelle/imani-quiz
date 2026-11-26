@@ -18,9 +18,9 @@ import { describe, it } from "node:test";
 const RACINE = join(import.meta.dirname, "..", "..");
 
 const TEXTES: readonly { fichier: string; repere: string }[] = [
-  { fichier: "components/quiz/tuto-des-points.tsx", repere: "Ce que coûte le retard" },
-  { fichier: "components/quiz/tuto-des-points.tsx", repere: "Si juste" },
-  { fichier: "components/quiz/tuto-des-points.tsx", repere: "Si faux" },
+  // « Ce que coûte le retard », « Si juste », « Si faux » vivaient dans le tuto
+  // en pages ; le tuto animé (24 novembre 2026) les écrit dans sa scène, en
+  // 12 px au moins (`.tt-pot-nom`, `.tt-chrono-lib`).
   { fichier: "components/quiz/tuto-des-points.tsx", repere: "Comment on marque des points" },
   { fichier: "components/quiz/saignee.tsx", repere: "Question ouverte" },
   { fichier: "components/multi/salon-de-partie.tsx", repere: "{playerName(j.username)}</span>" },
