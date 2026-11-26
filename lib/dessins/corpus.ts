@@ -242,4 +242,21 @@ export const DESSIN_DU_CORPUS: Readonly<Record<string, string>> = {
   "56fe2847-1223-4be8-ac91-0e687bacd834": "sonfletcher", // Que montrent les courbes de Fletcher-Munson, établies dans les années 1930 ?
   "073ff174-3576-46d0-8349-2fd3785a08e2": "thermelezard", // Quelle est la différence entre un animal homéotherme et un animal poïkilotherme 
   "84f61421-312a-447a-8ad1-8bc8f1736bfd": "tvidichotomie", // Quel théorème d'analyse énonce que toute fonction continue sur un intervalle [a,
+
+  // Dessinés pour elles (lib/dessins/lots/lot-15).
+  "82010b74-d3ca-4d16-8d20-f62a2c15dd6f": "biocalvin", // Dans quelle partie du chloroplaste se déroule le cycle de Calvin, par opposition
+  "8446efcc-aedd-4ae9-8825-eb5275c22913": "biocapillaire", // Quelle particularité de paroi des capillaires sanguins permet les échanges de ga
+  "dce0c034-704f-4465-9b72-19bbe51fa4fd": "biophotoeau", // Quelle équation-bilan simplifiée résume la façon dont les plantes vertes fabriqu
+  "305bdd46-0414-472d-b132-d55c4e4aabae": "biosalivaires", // Combien de paires de glandes salivaires principales possède l'être humain ?
+  "20a354f5-4ce5-4927-bcd0-5e2d2c33800c": "chimieostwald", // Wilhelm Ostwald reçoit le prix Nobel de chimie 1909 pour ses travaux sur quel ph
+  "fd292562-73e7-4714-8163-f2102ccc11c6": "chimieoxydation", // Quel gaz, quasi absent de l'atmosphère de la jeune Terre, a commencé à s'y accum
+  "56b78cab-395f-432a-9d99-6d120a0cf810": "chimieredox", // Comment appelle-t-on une réaction chimique impliquant un transfert d'électrons e
+  "5a531890-2ba6-4f90-8dc2-fdc12f46eb08": "f1polesrecord", // Quel pilote détient le record du plus grand nombre de pole positions en Formule 
+  "dee8aaa0-1c28-426f-9c2f-3b5153b6d005": "keplerellipse", // Quel astronome a formulé les lois du mouvement des planètes, en particulier leur
+  "98e57f93-8702-478b-b545-c72708f45557": "mathrsa", // Sur quelle difficulté mathématique repose la sécurité du chiffrement RSA, publié
+  "2f0eae38-f66f-4b31-a889-9b37ad18a3d9": "mythomaat", // Quelle déesse égyptienne, personnification de la vérité et de l'ordre cosmique, 
+  "0ce8a641-ab2d-461b-835f-09f6453f100b": "physiquebroglie", // En 1929, Louis de Broglie reçoit le prix Nobel de physique pour quelle découvert
+  "a58f80fa-2b70-49e0-b5b0-6aa9e3980dd0": "physmichelson", // Quelle expérience d'optique de 1887 a échoué à détecter l'« éther luminifère » e
+  "bf43c957-d5d7-45a9-b497-7349e4ff1f23": "psytauxdebase", // Comment appelle-t-on l'erreur de raisonnement qui consiste à ignorer la fréquenc
+  "3b7962ca-b543-4ea6-ae64-cd4530191d3e": "tennisdjokovic", // Quel joueur de tennis détient, à ce jour, le record masculin du plus grand nombr
 };

@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.88.10",
+    date: "2026-11-26",
+    heure: "11:48",
+    pousseur: "Pierre",
+    title: "Quinze dessins de plus, de la plume de Maât aux faux positifs",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Quinze dessins de plus**&nbsp;: 221 questions du corpus en ont un. La plume de Maât face au cœur sur la balance, les 104 pole positions de Lewis Hamilton une à une, l’électron qui est aussi une onde, et dix mille personnes en cent carrés où les faux positifs noient le seul vrai malade. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+      },
+    ],
+  },
+  {
     version: "0.88.9",
     date: "2026-11-25",
     heure: "17:20",
