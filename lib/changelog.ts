@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.88.11",
+    date: "2026-11-26",
+    heure: "11:50",
+    pousseur: "Pierre",
+    title: "Quinze dessins de plus, du paradoxe de Simpson au pont le plus haut du monde",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Quinze dessins de plus**&nbsp;: 236 questions du corpus en ont un. Un traitement meilleur pour les petits calculs comme pour les gros, et pourtant moins bon une fois tout réuni&nbsp;; le tablier du pont du canyon de Huajiang à 625&nbsp;m au-dessus de la rivière&nbsp;; la coupole de Brunelleschi qui monte anneau par anneau de 1420 à 1436&nbsp;; et le rideau des chutes Victoria, à l’échelle. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+      },
+    ],
+  },
+  {
     version: "0.88.10",
     date: "2026-11-26",
     heure: "11:48",

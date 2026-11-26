@@ -259,4 +259,21 @@ export const DESSIN_DU_CORPUS: Readonly<Record<string, string>> = {
   "a58f80fa-2b70-49e0-b5b0-6aa9e3980dd0": "physmichelson", // Quelle expérience d'optique de 1887 a échoué à détecter l'« éther luminifère » e
   "bf43c957-d5d7-45a9-b497-7349e4ff1f23": "psytauxdebase", // Comment appelle-t-on l'erreur de raisonnement qui consiste à ignorer la fréquenc
   "3b7962ca-b543-4ea6-ae64-cd4530191d3e": "tennisdjokovic", // Quel joueur de tennis détient, à ce jour, le record masculin du plus grand nombr
+
+  // Dessinés pour elles (lib/dessins/lots/lot-16).
+  "c2c23be3-329b-45ac-8a67-36cd8009642f": "analysebolzano", // Quel théorème d'analyse énonce que toute suite réelle bornée admet au moins une 
+  "2bd7d3e8-c229-44e0-a065-eab4c86a1296": "artcoupole", // Quel architecte florentin, ayant conçu la coupole de la cathédrale Santa Maria d
+  "b45b1a75-f9ed-415f-ad1c-690b3725295b": "biotransfert", // Comment appelle-t-on le phénomène par lequel des bactéries échangent du matériel
+  "77a79e10-8174-4485-974e-00a6fca6675e": "bioveineporte", // Qu'a de particulier la veine porte hépatique par rapport à la plupart des veines
+  "86f97e24-069d-4bb7-8ba2-6433b93356c9": "chimiedalton", // Quelle loi de la chimie, énoncée au début du XIXe siècle, veut que lorsque deux 
+  "528837d9-5efd-41fc-8557-96af767e228e": "chutesvictoria", // Larges d'environ 1 700 mètres, quelles chutes d'eau sont souvent qualifiées de p
+  "6e0bed8c-594a-4b8d-be75-a185bdf3fcb6": "cinemaplanseq", // Comment appelle-t-on, au cinéma, une scène entière filmée en un seul plan, sans 
+  "65a65758-2e7e-451c-91df-2fbf73f937b2": "cinemascopefox", // Comment appelle-t-on le procédé de projection en écran large développé par la 20
+  "450154f4-c638-4422-a641-0c7e086a0289": "coliseran", // Culminant à 2 764 mètres, quel est le plus haut col routier de montagne (« col »
+  "14649f3c-894c-48e0-85ca-4cc0b8dc4366": "esportti10", // Quelle cagnotte record la 10e édition de The International (Dota 2), le tournoi 
+  "39acafb0-bbad-4a82-b5fb-dfd66e153611": "murailleming", // Quelle dynastie chinoise a fait construire la majeure partie de la Grande Murail
+  "920082d2-498e-4642-9509-36c4d181eb8c": "pluiemawsynram", // Quel village du nord-est de l'Inde, dans l'État du Meghalaya, est réputé recevoi
+  "6d7c69c8-6c09-4574-8655-8ad51c04507f": "ponthuajiang", // Avec un tablier à 625 mètres au-dessus de la rivière Beipan, quel pont chinois, 
+  "30003f8d-b7e4-4ff4-96c2-ea7bc303c0de": "psychomacro", // Dans la théorie bio-écologique d'Urie Bronfenbrenner, comment appelle-t-on l'ens
+  "3c9b8dfb-832d-4138-9b9e-043693bfb829": "statsimpson", // Comment appelle-t-on le paradoxe statistique dans lequel une tendance observée s
 };
