@@ -6,7 +6,8 @@
  * 11 octobre 2026, d'après la maquette « Atelier des figures » validée par
  * Pierre : une figure qu'on compose — couleur, forme, yeux, bouche, coiffe,
  * accessoire — dans l'atelier (components/figure/atelier.tsx), et que le
- * compte retient d'un appareil à l'autre (lib/figure/compte.ts).
+ * compte retient d'un appareil à l'autre (lib/figure/compte.ts). Un septième
+ * réglage, le badge, s'y est ajouté le 27 novembre 2026 — voir BADGES.
  *
  * Module pur, sans import de lib/db : le client la dessine et la compose, le
  * serveur la valide, et les deux doivent lire la même liste.
@@ -94,6 +95,30 @@ export const ACCESSOIRES = [
   { id: "noeud", nom: "Nœud" },
   { id: "echarpe", nom: "Écharpe" },
   { id: "rousseur", nom: "Rousseur" },
+  // Ajoutés le 27 novembre 2026, pour toutes les figures : aucun accessoire
+  // n'est réservé à un genre. Ils restent hors du tirage des figures tirées
+  // — voir ACCESSOIRES_TIRES.
+  { id: "boucles", nom: "Boucles d'oreilles" },
+  { id: "paillettes", nom: "Paillettes" },
+  { id: "maquillage", nom: "Maquillage" },
+] as const satisfies readonly Option[];
+
+/**
+ * Les badges : un drapeau des fiertés épinglé sur la figure (27 novembre
+ * 2026). Dessinés en SVG (lib/figure/dessin.ts, DRAPEAUX) — la police
+ * d'emojis du jeu ne sait rendre aucun drapeau. Le nom accompagne « drapeau »
+ * dans la description lue à voix haute : « drapeau bisexuel ».
+ */
+export const BADGES = [
+  { id: "aucun", nom: "Aucun" },
+  { id: "arcenciel", nom: "Arc-en-ciel" },
+  { id: "trans", nom: "Trans" },
+  { id: "bi", nom: "Bisexuel" },
+  { id: "pan", nom: "Pansexuel" },
+  { id: "lesbien", nom: "Lesbien" },
+  { id: "nonbinaire", nom: "Non-binaire" },
+  { id: "ace", nom: "Asexuel" },
+  { id: "intersexe", nom: "Intersexe" },
 ] as const satisfies readonly Option[];
 
 type IdDe<L extends readonly Option[]> = L[number]["id"];
@@ -105,11 +130,12 @@ export interface Figure {
   bouche: IdDe<typeof BOUCHES>;
   coiffe: IdDe<typeof COIFFES>;
   accessoire: IdDe<typeof ACCESSOIRES>;
+  badge: IdDe<typeof BADGES>;
 }
 
 export type Categorie = keyof Figure;
 
-/** Les six réglages, dans l'ordre de l'encodage et des onglets de l'atelier. */
+/** Les sept réglages, dans l'ordre de l'encodage et des onglets de l'atelier. */
 export const CATEGORIES: readonly { id: Categorie; nom: string; options: readonly Option[] }[] = [
   { id: "couleur", nom: "Couleur", options: COULEURS },
   { id: "forme", nom: "Forme", options: FORMES },
@@ -117,20 +143,35 @@ export const CATEGORIES: readonly { id: Categorie; nom: string; options: readonl
   { id: "bouche", nom: "Bouche", options: BOUCHES },
   { id: "coiffe", nom: "Coiffe", options: COIFFES },
   { id: "accessoire", nom: "Accessoire", options: ACCESSOIRES },
+  { id: "badge", nom: "Badge", options: BADGES },
 ];
 
 const PREFIXE = "fig:";
 
-/** La figure en texte, pour la colonne `avatar` : `fig:ff5fa8.rond.tarte.sourire.couronne.aucun`. */
+/**
+ * La figure en texte, pour la colonne `avatar` : `fig:ff5fa8.rond.tarte.sourire.couronne.aucun`.
+ *
+ * LE BADGE NE S'ÉCRIT QUE S'IL Y EN A UN, en septième champ
+ * (`….couronne.aucun.trans`). Venu après les six autres, il laisse intactes
+ * les figures gardées avant lui ; et une figure sans badge reste lisible par
+ * un onglet resté ouvert sur la version d'avant.
+ */
 export function encoderFigure(f: Figure): string {
-  return PREFIXE + CATEGORIES.map((c) => f[c.id]).join(".");
+  const champs = CATEGORIES.map((c) => f[c.id]);
+  if (f.badge === "aucun") champs.pop();
+  return PREFIXE + champs.join(".");
 }
 
-/** Une figure lue d'un texte, chaque champ vérifié contre la liste — ou rien. */
+/**
+ * Une figure lue d'un texte, chaque champ vérifié contre la liste — ou rien.
+ * Six champs, c'est une figure sans badge ; un septième « aucun » est refusé :
+ * une figure n'a qu'une écriture, celle d'`encoderFigure`.
+ */
 export function lireFigure(texte: unknown): Figure | null {
   if (typeof texte !== "string" || !texte.startsWith(PREFIXE)) return null;
   const champs = texte.slice(PREFIXE.length).split(".");
-  if (champs.length !== CATEGORIES.length) return null;
+  if (champs.length === CATEGORIES.length - 1) champs.push("aucun");
+  else if (champs.length !== CATEGORIES.length || champs[champs.length - 1] === "aucun") return null;
   const figure: Record<string, string> = {};
   for (const [i, c] of CATEGORIES.entries()) {
     if (!c.options.some((o) => o.id === champs[i])) return null;
@@ -158,7 +199,8 @@ export function nomDe(categorie: Categorie, id: string): string {
 export function decrireFigure(f: Figure): string {
   const coiffe = f.coiffe === "aucune" ? "" : `, ${nomDe("coiffe", f.coiffe).toLowerCase()}`;
   const accessoire = f.accessoire === "aucun" ? "" : `, ${nomDe("accessoire", f.accessoire).toLowerCase()}`;
-  return `${nomDe("forme", f.forme)} ${nomDe("couleur", f.couleur).toLowerCase()}${coiffe}${accessoire}`;
+  const badge = f.badge === "aucun" ? "" : `, drapeau ${nomDe("badge", f.badge).toLowerCase()}`;
+  return `${nomDe("forme", f.forme)} ${nomDe("couleur", f.couleur).toLowerCase()}${coiffe}${accessoire}${badge}`;
 }
 
 /* ---------------------------------------------------------------------------
@@ -199,27 +241,48 @@ function tirage(graine: number): () => number {
 const pioche = <T>(liste: readonly T[], r: () => number): T => liste[Math.floor(r() * liste.length)];
 
 /**
- * Une figure tirée d'un texte : la même pour le même texte, partout. Sans
- * coiffe trois fois sur dix, sans accessoire un peu moins d'une fois sur deux
- * — comme le « Au hasard » de l'atelier : tout porter à la fois ferait une
- * foule de carnaval.
+ * Les accessoires qu'une figure tirée peut porter : les sept du départ.
+ *
+ * Une figure tirée doit garder son visage d'une version à l'autre — celle
+ * d'une partie d'avant les figures, celle d'un bot. Allonger la liste où l'on
+ * pioche aurait déplacé chaque tirage : les accessoires ajoutés depuis ne
+ * s'obtiennent qu'à l'atelier, et par son « Au hasard ».
  */
-export function figureTiree(graine: string, hasard: () => number = tirage(hacher(graine))): Figure {
-  const r = hasard;
+const ACCESSOIRES_TIRES = ACCESSOIRES.slice(1, 8);
+
+function tirer(r: () => number, accessoires: readonly (typeof ACCESSOIRES)[number][]): Figure {
   return {
     couleur: pioche(COULEURS, r).id,
     forme: pioche(FORMES, r).id,
     yeux: pioche(YEUX, r).id,
     bouche: pioche(BOUCHES, r).id,
     coiffe: r() < 0.3 ? "aucune" : pioche(COIFFES.slice(1), r).id,
-    accessoire: r() < 0.45 ? "aucun" : pioche(ACCESSOIRES.slice(1), r).id,
+    accessoire: r() < 0.45 ? "aucun" : pioche(accessoires, r).id,
+    badge: "aucun",
   };
 }
 
-/** Une figure au hasard, pour le bouton « Au hasard » — différente de celle qu'on a. */
+/**
+ * Une figure tirée d'un texte : la même pour le même texte, partout. Sans
+ * coiffe trois fois sur dix, sans accessoire un peu moins d'une fois sur deux
+ * — comme le « Au hasard » de l'atelier : tout porter à la fois ferait une
+ * foule de carnaval. Jamais de badge : un drapeau se choisit, il ne se tire
+ * pas — ni pour un bot, ni pour qui a joué avant les figures.
+ */
+export function figureTiree(graine: string, hasard: () => number = tirage(hacher(graine))): Figure {
+  return tirer(hasard, ACCESSOIRES_TIRES);
+}
+
+/**
+ * Une figure au hasard, pour le bouton « Au hasard » — différente de celle
+ * qu'on a. Elle pioche dans tout le catalogue, et garde le badge qu'on porte :
+ * on rebat sa silhouette, pas ce qu'on a choisi d'afficher.
+ */
 export function figureAuHasard(actuelle: Figure | null, hasard: () => number = Math.random): Figure {
-  let f = figureTiree("", hasard);
-  for (let k = 0; k < 6 && actuelle && memeFigure(f, actuelle); k++) f = figureTiree("", hasard);
+  const badge = actuelle?.badge ?? "aucun";
+  const une = (): Figure => ({ ...tirer(hasard, ACCESSOIRES.slice(1)), badge });
+  let f = une();
+  for (let k = 0; k < 6 && actuelle && memeFigure(f, actuelle); k++) f = une();
   return f;
 }
 

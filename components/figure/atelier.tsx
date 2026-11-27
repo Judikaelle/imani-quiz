@@ -449,11 +449,16 @@ export function AtelierDeFigure({
   );
 }
 
-/** Le cadrage des vignettes : le visage pour les yeux et la bouche, la figure entière pour le reste. */
+/**
+ * Le cadrage des vignettes : le visage pour les yeux et la bouche, le drapeau
+ * pour le badge — entier, il ferait quelques pixels —, la figure entière pour
+ * le reste.
+ */
 const CADRAGE: Partial<Record<keyof Figure, Cadrage>> = {
   forme: "entier",
   yeux: "visage",
   bouche: "visage",
   coiffe: "entier",
   accessoire: "entier",
+  badge: "badge",
 };
