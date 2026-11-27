@@ -21,6 +21,7 @@ import {
   estTouche,
   FOND_PAR_DEFAUT,
   type FondId,
+  POLICE_LISIBLE,
   type TailleDeTexte,
   TOUCHE_PAR_DEFAUT,
   type ToucheId,
@@ -293,3 +294,11 @@ export const writeTailleDeTexte = (t: TailleDeTexte) => write(SETTINGS_KEYS.text
 /** « Réduire les animations », dans les Options — voir lib/a11y/mouvement.ts. */
 export const readMouvementReduit = () => stored(SETTINGS_KEYS.mouvement) === "reduit";
 export const writeMouvementReduit = (reduit: boolean) => write(SETTINGS_KEYS.mouvement, reduit ? "reduit" : "normal");
+
+/**
+ * « Police très lisible », dans les Options — voir POLICE_LISIBLE dans
+ * lib/apparence.ts. Seul « lisible » l'allume : une clé absente ou inconnue
+ * garde la police d'origine.
+ */
+export const readPoliceLisible = () => stored(SETTINGS_KEYS.police) === POLICE_LISIBLE.valeur;
+export const writePoliceLisible = (lisible: boolean) => write(SETTINGS_KEYS.police, lisible ? POLICE_LISIBLE.valeur : "origine");
