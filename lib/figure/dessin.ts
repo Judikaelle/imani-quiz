@@ -60,13 +60,17 @@ interface Forme {
   cou: number;
   reflet: [number, number];
   bas: number;
+  /** Où s'épingle le badge : le centre du drapeau, en bas à gauche du corps, à l'écart de la bouche. */
+  badge: [number, number];
+  /** Où pend une boucle d'oreille, sur le flanc droit — la gauche en miroir. */
+  flanc: [number, number];
   arrondi?: number;
   papillotes?: boolean;
   rayures?: boolean;
 }
 
 const FORMES: Record<Figure["forme"], Forme> = {
-  rond: { prims: '<circle cx="0" cy="0" r="38"/>', visage: [-6, 1], tete: [-31, 1], cou: 29, reflet: [-15, -20], bas: 38 },
+  rond: { prims: '<circle cx="0" cy="0" r="38"/>', visage: [-6, 1], tete: [-31, 1], cou: 29, reflet: [-15, -20], bas: 38, badge: [-21, 22], flanc: [37, 2] },
   oeuf: {
     prims: '<path d="M0,-44C24,-44 36,-12 36,10C36,30 20,40 0,40C-20,40 -36,30 -36,10C-36,-12 -24,-44 0,-44Z"/>',
     visage: [-4, 0.95],
@@ -74,6 +78,8 @@ const FORMES: Record<Figure["forme"], Forme> = {
     cou: 30,
     reflet: [-14, -24],
     bas: 40,
+    badge: [-19, 25],
+    flanc: [35, 2],
   },
   goutte: {
     prims: '<path d="M0,-50C8,-36 36,-16 36,10C36,30 20,40 0,40C-20,40 -36,30 -36,10C-36,-16 -8,-36 0,-50Z"/>',
@@ -82,6 +88,8 @@ const FORMES: Record<Figure["forme"], Forme> = {
     cou: 34,
     reflet: [-16, -6],
     bas: 40,
+    badge: [-20, 26],
+    flanc: [35, 8],
   },
   pave: {
     prims: '<path d="M-16,-36H16Q36,-36 36,-16V18Q36,38 16,38H-16Q-36,38 -36,18V-16Q-36,-36 -16,-36Z"/>',
@@ -90,6 +98,8 @@ const FORMES: Record<Figure["forme"], Forme> = {
     cou: 28,
     reflet: [-19, -22],
     bas: 38,
+    badge: [-21, 24],
+    flanc: [36, 0],
   },
   fantome: {
     prims:
@@ -99,6 +109,8 @@ const FORMES: Record<Figure["forme"], Forme> = {
     cou: 23,
     reflet: [-17, -24],
     bas: 42,
+    badge: [-20, 21],
+    flanc: [34, -3],
   },
   nuage: {
     prims:
@@ -108,8 +120,20 @@ const FORMES: Record<Figure["forme"], Forme> = {
     cou: 30,
     reflet: [-12, -25],
     bas: 36,
+    badge: [-22, 23],
+    flanc: [40, 5],
   },
-  etoile: { prims: `<path d="${etoile(0, 0, 44, 26)}"/>`, arrondi: 9, visage: [-1, 0.8], tete: [-31, 0.68], cou: 24, reflet: [-11, -14], bas: 41 },
+  etoile: {
+    prims: `<path d="${etoile(0, 0, 44, 26)}"/>`,
+    arrondi: 9,
+    visage: [-1, 0.8],
+    tete: [-31, 0.68],
+    cou: 24,
+    reflet: [-11, -14],
+    bas: 41,
+    badge: [-17, 23],
+    flanc: [33, 0],
+  },
   bonbon: {
     prims: '<circle cx="0" cy="2" r="33"/>',
     papillotes: true,
@@ -119,6 +143,8 @@ const FORMES: Record<Figure["forme"], Forme> = {
     cou: 27,
     reflet: [-13, -16],
     bas: 35,
+    badge: [-19, 22],
+    flanc: [32, 10],
   },
 };
 
@@ -252,8 +278,28 @@ const VERRE = `fill="#fff" fill-opacity=".14" stroke="${E}" stroke-width="3"`;
 interface Accessoire {
   visage?: (c: string, xs: number[]) => string;
   corps?: (c: string, f: Forme) => string;
+  /** Ce qui se porte au corps, abîmé — sans, il penche autour du cou. */
+  corpsAbime?: (c: string, f: Forme) => string;
   bande?: (c: string, f: Forme, id: string) => string;
 }
+
+/** Ce qui est sur la peau et non un objet porté : rien à abîmer. */
+const SUR_LA_PEAU: ReadonlySet<Figure["accessoire"]> = new Set(["rousseur", "paillettes", "maquillage"]);
+
+/** Une boucle d'oreille, pendue au flanc `s` (-1 à gauche, 1 à droite) : le clou, l'anneau, une perle. */
+function boucle(c: string, f: Forme, s: number, avecAnneau = true): string {
+  const o = contre("#ffc63d", c, "#dfe6f2");
+  const x = s * f.flanc[0];
+  const y = f.flanc[1];
+  const anneau = avecAnneau
+    ? `<circle cx="${x}" cy="${y + 8}" r="5.4" fill="none" stroke="${E}" stroke-width="5"/><circle cx="${x}" cy="${y + 8}" r="5.4" fill="none" stroke="${o}" stroke-width="2.4"/><circle cx="${x}" cy="${y + 13.6}" r="2.4" fill="#ff5fa8" stroke="${E}" stroke-width="1.5"/>`
+    : "";
+  return `${anneau}<circle cx="${x}" cy="${y}" r="2.8" fill="${o}" stroke="${E}" stroke-width="1.8"/>`;
+}
+
+/** Une paillette à quatre branches. */
+const scintille = (x: number, y: number, r: number, couleur: string) =>
+  `<path d="M${x},${y - r}Q${x},${y} ${x + r},${y}Q${x},${y} ${x},${y + r}Q${x},${y} ${x - r},${y}Q${x},${y} ${x},${y - r}Z" fill="${couleur}" stroke="${E}" stroke-width="1.1" stroke-linejoin="round"/>`;
 
 const ACCESSOIRES: Record<Figure["accessoire"], Accessoire> = {
   aucun: {},
@@ -328,7 +374,107 @@ const ACCESSOIRES: Record<Figure["accessoire"], Accessoire> = {
       return [-1, 1].map((s) => points.map(([x, y, r]) => `<circle cx="${s * x}" cy="${y}" r="${r}" fill="${t}"/>`).join("")).join("");
     },
   },
+  boucles: {
+    corps: (c, f) => boucle(c, f, -1) + boucle(c, f, 1),
+    // Abîmées, l'une a perdu son anneau : il n'en reste que le clou.
+    corpsAbime: (c, f) => boucle(c, f, -1) + boucle(c, f, 1, false),
+  },
+  paillettes: {
+    visage: (c) => {
+      const dore = contre("#ffc63d", c, "#fff1d6");
+      const rose = contre("#ff9be0", c, "#8ff0ff");
+      return (
+        scintille(-24, -12, 5, dore) +
+        scintille(25, -9, 4, rose) +
+        scintille(-21, 11, 3.4, rose) +
+        scintille(23, 13, 3.8, dore) +
+        scintille(0, -19, 2.8, "#ffffff") +
+        [
+          [-28, 2],
+          [29, 4],
+          [-15, 17],
+          [16, -18],
+        ]
+          .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.3" fill="${dore}" stroke="${E}" stroke-width=".7"/>`)
+          .join("")
+      );
+    },
+  },
+  maquillage: {
+    // Un fard sur les paupières, un trait d'eye-liner relevé au coin, du rose aux joues.
+    visage: (c, xs) => {
+      const fard = contre("#a46bff", c, "#2ee6c8");
+      const rose = contre("#ff5fa8", c, assombrir(c, 0.25));
+      const k = xs.length === 1 ? 1.5 : 1;
+      const paupieres = xs
+        .map(
+          (x) =>
+            `<path d="M${n(x - 10 * k)},${n(-5 * k)}Q${x},${n(-19 * k)} ${n(x + 10 * k)},${n(-5 * k)}Q${x},${n(-12 * k)} ${n(x - 10 * k)},${n(-5 * k)}Z" fill="${fard}" fill-opacity=".9"/>`,
+        )
+        .join("");
+      const traits = (xs.length === 1 ? [-1, 1].map((s) => [0, s] as const) : xs.map((x) => [x, Math.sign(x)] as const))
+        .map(([x, s]) => trait(`M${n(x + s * 9 * k)},${n(-3 * k)}L${n(x + s * 14 * k)},${n(-8 * k)}`, 2.4))
+        .join("");
+      const joues = [-1, 1].map((s) => `<ellipse cx="${s * 22}" cy="11" rx="5.6" ry="3.2" fill="${rose}" fill-opacity=".6"/>`).join("");
+      return paupieres + traits + joues;
+    },
+  },
 };
+
+/* ---------- Le badge ---------- */
+/*
+ * Un drapeau des fiertés, épinglé comme un autocollant en bas à gauche du
+ * corps (27 novembre 2026). Dessiné ici et non en emoji : la police du jeu ne
+ * connaît aucun drapeau. Les couleurs sont celles des drapeaux, en données —
+ * lib/figure/figure.test.ts en vérifie l'ordre, et que le dessin les suit.
+ *
+ * LISIBLE EN PETIT : au salon, une figure fait quelques dizaines de pixels.
+ * Le drapeau y garde ses bandes pleines, sans dégradé ni reflet, dans un liseré
+ * blanc cerné d'encre qui le détache de n'importe quelle couleur de corps — le
+ * même contour que tout le reste de la figure.
+ */
+export interface Drapeau {
+  /** Les bandes, de haut en bas, toutes de même hauteur : un drapeau en 2-1-2 répète ses couleurs. */
+  bandes: readonly string[];
+  /** Un anneau au centre — celui du drapeau intersexe. */
+  anneau?: string;
+}
+
+export const DRAPEAUX: Record<Exclude<Figure["badge"], "aucun">, Drapeau> = {
+  // Six bandes, la version de 1979.
+  arcenciel: { bandes: ["#e40303", "#ff8c00", "#ffed00", "#008026", "#004dff", "#750787"] },
+  trans: { bandes: ["#5bcefa", "#f5a9b8", "#ffffff", "#f5a9b8", "#5bcefa"] },
+  // Magenta deux cinquièmes, lavande un cinquième, bleu roi deux cinquièmes.
+  bi: { bandes: ["#d60270", "#d60270", "#9b4f96", "#0038a8", "#0038a8"] },
+  pan: { bandes: ["#ff218c", "#ffd800", "#21b1ff"] },
+  // La version à cinq bandes, de l'orange foncé au rose foncé.
+  lesbien: { bandes: ["#d52d00", "#ff9a56", "#ffffff", "#d362a4", "#a30262"] },
+  nonbinaire: { bandes: ["#fcf434", "#ffffff", "#9c59d1", "#2c2c2c"] },
+  ace: { bandes: ["#000000", "#a3a3a3", "#ffffff", "#800080"] },
+  intersexe: { bandes: ["#ffd800"], anneau: "#7902aa" },
+};
+
+/** Le drapeau : 24 sur 16 dans un liseré blanc de 2,5 — lisible en petit sans manger la figure. */
+const DRAPEAU_L = 24;
+const DRAPEAU_H = 16;
+
+function badge(d: Drapeau, [x, y]: [number, number], id: string): string {
+  const l = DRAPEAU_L;
+  const h = DRAPEAU_H;
+  const hb = h / d.bandes.length;
+  // Chaque bande déborde un peu sur la suivante : pas de filet clair entre deux bandes à l'antialiasing.
+  const bandes = d.bandes
+    .map((couleur, i) => `<rect class="figure-bande" x="${-l / 2}" y="${n(-h / 2 + i * hb)}" width="${l}" height="${n(hb + 0.4)}" fill="${couleur}"/>`)
+    .join("");
+  const anneau = d.anneau ? `<circle class="figure-anneau" cx="0" cy="0" r="${n(h * 0.24)}" fill="none" stroke="${d.anneau}" stroke-width="${n(h * 0.11)}"/>` : "";
+  return (
+    `<g class="figure-badge" transform="translate(${x} ${y}) rotate(-8)">` +
+    `<rect x="${-l / 2 - 2.5}" y="${-h / 2 - 2.5}" width="${l + 5}" height="${h + 5}" rx="4.5" fill="#ffffff" stroke="${E}" stroke-width="2.6"/>` +
+    `<clipPath id="${id}d"><rect x="${-l / 2}" y="${-h / 2}" width="${l}" height="${h}" rx="2.2"/></clipPath>` +
+    `<g clip-path="url(#${id}d)">${bandes}${anneau}</g>` +
+    `</g>`
+  );
+}
 
 const papillotes = (c: string) =>
   [-1, 1]
@@ -364,7 +510,8 @@ function felureDeVerre(accessoire: Figure["accessoire"], xs: number[]): string {
 }
 
 /* ---------- La figure entière ---------- */
-export type Cadrage = "entier" | "serre" | "visage";
+/** `badge` : le drapeau et ce qui l'entoure, pour les vignettes des badges dans l'atelier. */
+export type Cadrage = "entier" | "serre" | "visage" | "badge";
 
 export interface OptionsDeDessin {
   /** Un identifiant unique dans la page : il nomme le dégradé et le découpage. Lettres et chiffres seulement. */
@@ -397,7 +544,12 @@ export function svgDeFigure(figure: Figure, o: OptionsDeDessin): string {
   const xs = figure.yeux === "cyclope" ? [0] : DEUX;
   const acc = ACCESSOIRES[figure.accessoire] ?? ACCESSOIRES.aucun;
   const coiffe = COIFFES[figure.coiffe] ?? null;
-  const vb = o.cadrage === "visage" ? `-36 ${fy - 27} 72 72` : VB[o.cadrage ?? "entier"];
+  const vb =
+    o.cadrage === "visage"
+      ? `-36 ${fy - 27} 72 72`
+      : o.cadrage === "badge"
+        ? `${f.badge[0] - 24} ${f.badge[1] - 26} 48 48`
+        : VB[o.cadrage ?? "entier"];
   const role = o.label ? `role="img" aria-label="${attribut(o.label)}"` : 'aria-hidden="true"';
   let s = `<svg viewBox="${vb}" class="figure-svg${o.vivant ? " figure-svg--vivante" : ""}" ${role} focusable="false">`;
   s += `<defs><radialGradient id="${id}g" gradientUnits="userSpaceOnUse" cx="${f.reflet[0] + 4}" cy="${f.reflet[1] + 6}" r="74"><stop offset="0" stop-color="${eclaircir(c, 0.55)}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${assombrir(c, 0.3)}"/></radialGradient><clipPath id="${id}k">${f.prims}</clipPath></defs>`;
@@ -418,16 +570,21 @@ export function svgDeFigure(figure: Figure, o: OptionsDeDessin): string {
   s += BOUCHES[figure.bouche]?.() ?? BOUCHES.sourire();
   if (acc.visage) {
     // Abîmé, l'accessoire du visage glisse et penche — et un verre se fend.
-    // Pas les taches de rousseur : elles sont sur la peau, pas un objet porté.
-    s += o.abimee && figure.accessoire !== "rousseur"
+    // Pas les taches de rousseur, les paillettes ni le maquillage : ils sont
+    // sur la peau, pas un objet porté.
+    s += o.abimee && !SUR_LA_PEAU.has(figure.accessoire)
       ? `<g class="figure-abimee-accessoire" transform="translate(2.5 4) rotate(13)">${acc.visage(c, xs)}${felureDeVerre(figure.accessoire, xs)}</g>`
       : acc.visage(c, xs);
   }
   s += `</g>`;
   if (acc.corps) {
-    // Ce qui se porte au cou penche, autour du cou.
-    s += o.abimee ? `<g class="figure-abimee-accessoire" transform="rotate(28 0 ${f.cou})">${acc.corps(c, f)}</g>` : acc.corps(c, f);
+    // Ce qui se porte au cou penche, autour du cou ; ce qui a sa façon à lui de s'abîmer la suit.
+    if (!o.abimee) s += acc.corps(c, f);
+    else if (acc.corpsAbime) s += `<g class="figure-abimee-accessoire">${acc.corpsAbime(c, f)}</g>`;
+    else s += `<g class="figure-abimee-accessoire" transform="rotate(28 0 ${f.cou})">${acc.corps(c, f)}</g>`;
   }
+  // Le badge ne s'abîme pas avec la figure : on ne fêle pas un drapeau.
+  if (figure.badge !== "aucun" && DRAPEAUX[figure.badge]) s += badge(DRAPEAUX[figure.badge], f.badge, id);
   if (coiffe) {
     // La coiffe part de travers, glisse sur le côté, et se fêle.
     s += o.abimee
