@@ -412,4 +412,71 @@ export const DESSIN_DU_CORPUS: Readonly<Record<string, string>> = {
   "b6556b18-4950-452f-b41e-de44e4834f1d": "lactchad", // Quel grand lac d'Afrique a perdu plus de 90 % de sa surface en eau libre entre l
   "5dc6d2b4-7869-457e-9ef6-16b5234f7fe5": "mercalypso", // Laquelle de ces mers bordant l'Europe est la plus profonde, avec plus de 5 000 m
   "679b0287-62d5-43ee-b1cc-9cf3697bf446": "quitopichincha", // Bâtie sur les flancs du volcan Pichincha à environ 2 850 mètres d'altitude, quel
+
+  // Dessinés pour elles (lib/dessins/lots/lot-25).
+  "4f78bfe7-5094-49de-97dd-bdd8bb7f7d8f": "gamaepices", // Quel explorateur a été le premier Européen à atteindre l'Inde par voie maritime,
+  "6d28e13e-06fc-4117-b914-19e1830d6fd6": "gamalusiades", // Quel navigateur est la figure centrale des « Lusiades », l'épopée que Luís de Ca
+  "3aba721d-7e32-4d9e-8e14-aa16aab30883": "golfebengale", // Quel golfe, d'une superficie de plus de 2 millions de km², est bordé par l'Inde,
+  "6c50943d-b440-49bb-8949-49ab136af3a3": "guineefrontiere", // Quelle est la deuxième plus grande île du monde, partagée entre deux pays, avec 
+  "10bf9240-6200-4869-aa2e-c11bb28e5dd2": "indoarchipel", // Quel est le plus grand État archipel du monde, composé de plus de 17 000 îles ?
+  "9db8117d-9fa3-4e32-a837-a134af36b170": "indovolcans", // Quel pays possède le plus grand nombre de volcans en activité historique, ceux d
+  "7d4cf129-4946-4e69-b481-502640a6d077": "marconipoldhu", // Le 12 décembre 1901, entre quels deux points Guglielmo Marconi réalise-t-il la p
+  "a12f5391-2a8d-474b-9752-74ecd47211d5": "merjaponest", // Quelle mer sépare la péninsule coréenne de l'archipel japonais ?
+  "391b8a10-0bf4-43ca-b3bf-6e59c3453b18": "murhadrien", // Quel mur défensif antique, construit par les Romains dans le nord de l'actuelle 
+  "c978adc6-e04d-4920-871c-f2c22185a5e9": "normandieplages", // Quel événement du 6 juin 1944 a marqué le début de la libération de la France co
+  "01bd2159-6061-4ffa-b1d4-4ba6c770d95c": "panamahorn", // Quel pays d'Amérique centrale est traversé par un canal interocéanique majeur, a
+  "d5cb8240-997f-432c-8177-76feb2a140e9": "royaumecapitales", // Quelle est la capitale du Royaume-Uni ?
+  "61e3b77c-9f48-4aba-a3b2-31eeecef6f60": "royaumenations", // Londres est la capitale de quel pays ?
+  "b919139f-62fc-4449-8131-345c6de2a0b5": "suezdetour", // Quel canal artificiel, achevé en 1869, relie la mer Méditerranée à la mer Rouge 
+  "02f206c2-7028-46b0-b3e6-3231d2e25c77": "sykespicotligne", // Quel texte secret, conclu en 1916 entre la France et le Royaume-Uni, a défini, e
+
+  // Dessinés pour elles (lib/dessins/lots/lot-26).
+  "8009a2c4-8879-47ee-b5a3-1f189e4760c7": "algeriesoudan", // Quel est le plus grand pays d'Afrique par la superficie ?
+  "c66fcafd-7684-4d41-b74b-53b8edd4d201": "baltiquekaliningrad", // Quelle exclave russe sur la mer Baltique, coincée entre la Pologne et la Lituani
+  "09899647-7b3b-43c5-9029-30f4a405d7a6": "congoforetsixpays", // Quel massif forestier tropical d'Afrique centrale est le deuxième plus grand du 
+  "e459cdad-ae7d-4961-ab17-0ce62ff2c0dd": "congokinshasa", // Kinshasa est la capitale de quel pays ?
+  "32ecfcaf-121e-405e-9dff-03d073292da0": "espagnemadrid", // Quelle est la capitale de l'Espagne ?
+  "12c7e012-ebec-4ef3-8dd5-9254358c206d": "estonietallinn", // Tallinn est la capitale de quel pays ?
+  "f001427d-ea80-4fcc-858f-89f9ab016df4": "jutlanddanemark", // Quel pays d'Europe du Nord est constitué de la péninsule du Jutland et de centai
+  "d8cdbc63-21cf-4023-825b-603530240b9b": "lettonieriga", // Riga est la capitale de quel pays ?
+  "1b0477cb-b33c-4777-84fd-720c1e33586d": "merionienne", // Quelle mer de la Méditerranée, bordée par l'Italie, la Grèce et l'Albanie, s'ouv
+  "dc09625b-cdad-432c-b971-6b897dff79d9": "nigeriaabuja", // Abuja est la capitale de quel pays ?
+  "231f45ac-d515-4915-8b34-f1b4343924f0": "nigeriaunsursept", // Quel est le pays le plus peuplé d'Afrique ?
+  "86daacbf-07fe-4d57-b80f-483cd006983b": "scandinaviesuede", // Lequel des pays scandinaves a le plus vaste territoire en Europe ?
+  "2e75312f-e4ef-477b-bb28-5cef86a18468": "slovaquiebratislava", // Bratislava est la capitale de quel pays ?
+  "c645dcfc-39c2-4691-a8cc-d1890fda4710": "soleilminuitnorvege", // Quel pays d'Europe du Nord est surnommé le « pays du soleil de minuit », en rais
+  "582d42d8-1ad2-4a80-8ac4-b098c1bb35f4": "suisseberne", // Quelle ville, moins peuplée que Zurich ou Genève, fait office de capitale de la 
+
+  // Dessinés pour elles (lib/dessins/lots/lot-27).
+  "aebc49f3-5210-4784-8514-a91105fd61e7": "andescordillere", // Quelle chaîne de montagnes continentale, la plus longue du monde, s'étend le lon
+  "405edf9f-fc2c-40ea-9fea-17ff7ca9e1fa": "bolivielittoral", // Quel est le plus vaste pays enclavé (sans accès à la mer) d'Amérique du Sud ?
+  "49d074bd-9928-42e0-8d1b-0d9223422085": "capitalewashington", // Quelle est la capitale des États-Unis ?
+  "74257865-3181-48a5-a542-0fdeff60f5bd": "desertmojave", // Quel désert, le plus petit des quatre grands déserts d'Amérique du Nord, abrite 
+  "cf15d543-ecf9-414d-a641-5809db0660bd": "empiremongol", // Quel empire, fondé par Gengis Khan au XIIIe siècle, est devenu le plus vaste emp
+  "79a26983-453b-4abf-8a11-08b6afa8434b": "exclavenakhitchevan", // Quelle république autonome, exclave de l'Azerbaïdjan séparée du reste du pays pa
+  "7d1447a6-905d-47bb-9de0-8ec542eee82a": "frontierekazakhe", // Quelle frontière constitue la plus longue frontière terrestre continue (d'un seu
+  "02c64c44-c6c6-4db3-b95b-16a969664011": "hudsonglace", // Quelle vaste étendue d'eau salée du nord du Canada, parfois classée comme mer in
+  "b2a708fe-6bbc-4192-9ccf-5c4673e9a349": "isthmenicaragua", // Quel est le pays le plus vaste d'Amérique centrale ?
+  "5fc86b77-beb2-418b-aea5-226a2aa49934": "ouzbektachkent", // Quel pays d'Asie centrale, le plus peuplé de la région, a pour capitale Tachkent
+  "d7873572-491e-4d35-aa35-102c4da423d6": "pacifiqueceinturefeu", // Comment appelle-t-on la zone volcanique et sismique en forme de fer à cheval qui
+  "79df47bd-f6dc-433e-961a-6091f27d56db": "siberieplaine", // Avec environ 2,6 à 3 millions de km², quelle immense plaine, l'une des plus vast
+  "cf731746-88bc-4bed-83e9-331ac3c40277": "surinamepetit", // Quel est le plus petit État indépendant d'Amérique du Sud par la superficie ?
+  "88e380ad-bee6-44fb-9200-ef034218e736": "usasecession", // Quelle guerre civile américaine (1861-1865) a opposé les États du Nord à ceux du
+  "f8e96611-e335-4986-84db-b1c507839493": "ushuaiabeagle", // Située à environ 54°48' de latitude sud, quelle ville argentine est généralement
+
+  // Dessinés pour elles (lib/dessins/lots/lot-28).
+  "e00ada5c-a23b-41c6-9244-7be63400ca2c": "atlantiquedorsale", // Quel océan borde à la fois la côte est des Amériques et la côte ouest de l'Europ
+  "71b6c29c-9f7c-4b57-bf6f-cce9540830fb": "australieoutback", // Comment surnomme-t-on familièrement la vaste région désertique et peu peuplée qu
+  "ecb822f2-5c48-43eb-8fb8-b8dfd01f835e": "banjulgambie", // Banjul est la capitale de quel pays ?
+  "773804a4-7b07-43ef-bb7d-89e755873f56": "canariesteide", // Quel archipel volcanique, situé à une centaine de kilomètres des côtes africaine
+  "02e7773a-2d0f-4915-927e-cc26123fd0f3": "chongqingautriche", // Quelle municipalité chinoise, directement rattachée au gouvernement central et c
+  "fe9ff3c7-90be-4c69-a6cf-b7e3c140b52f": "ethiopieerythree", // Quel pays est le plus peuplé de tous les pays sans accès à la mer ?
+  "106d4de9-7498-4bee-87db-4dbc075f706e": "g20egypte", // Lequel de ces pays n'est pas membre du G20 ?
+  "9f0eeb3f-b59c-4483-a177-461ae60cb7a1": "kalaharisavane", // Quel désert semi-aride, qui couvre une large partie du Botswana et s'étend vers 
+  "570012c7-2c7b-4ac6-a3e9-8596643354e0": "kenyamont", // Quel est le deuxième plus haut sommet d'Afrique, qui culmine à 5 199 mètres ?
+  "3774ef05-9784-4406-b519-e22cc94a976f": "legnanoligue", // Quelle coalition a infligé une défaite décisive à l'empereur Frédéric Barberouss
+  "e369e23f-1352-4a7e-a8d4-1416d943b42f": "mekongsixpays", // Quel fleuve d'Asie du Sud-Est, long de plus de 4 000 km, traverse ou borde succe
+  "dcbbe0a8-15cf-40f3-8577-49b208c66dbf": "siciledetroit", // Quelle est la plus grande île de la mer Méditerranée, avec environ 25 700 km², a
+  "d8e33ede-1503-49bb-9d58-527eb0889226": "tchadsansmer", // Avec environ 1 284 000 km², quel est le plus grand pays enclavé (sans accès à la
+  "88f27a9d-0248-4c9e-97c1-1aa0749bd687": "vietnamhanoi", // Hanoï est la capitale de quel pays ?
 };
