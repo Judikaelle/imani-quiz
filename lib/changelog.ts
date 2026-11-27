@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.89.8",
+    date: "2026-11-27",
+    heure: "19:19",
+    pousseur: "Pierre",
+    title: "L’Arène en grand, sans défiler",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Au projecteur de l’Arène, l’hémicycle prend toute la place**&nbsp;: il occupe la largeur de la fenêtre, et la page ne défile plus. Sur un écran haut, le classement passe dessous, sur deux colonnes&nbsp;; sur un écran large et bas, il reste à côté — chaque fois là où il laisse la plus grande salle. Sur un écran de 1600 × 1305, l’hémicycle passe de 800 à 1520 points de large.",
+      },
+    ],
+  },
+  {
     version: "0.89.7",
     date: "2026-11-27",
     heure: "18:38",

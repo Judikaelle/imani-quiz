@@ -1841,6 +1841,7 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 .multi-ligne {
   transition:
     top 0.55s cubic-bezier(0.5, 0, 0.2, 1),
+    left 0.55s cubic-bezier(0.5, 0, 0.2, 1),
     background-color 0.4s;
 }
 .multi-gommette {
@@ -4366,6 +4367,19 @@ html[data-gamepad="on"] [data-touche="clavier"] {
   background:
     radial-gradient(ellipse 70% 55% at 50% 100%, color-mix(in srgb, var(--candy-magic) 20%, transparent), transparent 70%),
     color-mix(in srgb, var(--card) 45%, var(--background));
+}
+/* Dans le projecteur, la salle prend la place que la fenêtre lui laisse :
+   toute la largeur, ou la hauteur du cadre fois deux (elle est deux fois plus
+   large que haute), et l'on garde le plus petit des deux. */
+.arene-cadre {
+  container-type: size;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.arene-cadre > .arene-salle {
+  width: min(100cqw, calc(100cqh * 2));
+  flex-shrink: 0;
 }
 .arene-monde {
   position: absolute;
