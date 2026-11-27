@@ -31,7 +31,7 @@ describe("le champ qui manque", () => {
   it("dit lequel, en toutes lettres", () => {
     assert.match(champManquant(vide)!.message, /identifiant/i);
     assert.match(champManquant({ ...vide, username: "tony" })!.message, /mot de passe/i);
-    assert.match(champManquant({ ...vide, username: "demo", password: "x", isDemo: true })!.message, /prénom/i);
+    assert.match(champManquant({ ...vide, username: "demo", password: "x", isDemo: true })!.message, /pseudo/i);
   });
 
   it("ne compte pas des espaces pour un identifiant", () => {

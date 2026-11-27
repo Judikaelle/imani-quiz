@@ -46,7 +46,14 @@ export function normaliserRaison(brute: unknown): string | null {
  * sans dire laquelle est juste — mais ils la commencent, et c'est souvent ce
  * qui manque pour l'écrire.
  */
-export const MOTIFS = ["La réponse est fausse", "La question est ambiguë", "Il y a une faute", "Plusieurs réponses conviennent"] as const;
+export const MOTIFS = [
+  "La réponse est fausse",
+  "La question est ambiguë",
+  "Il y a une faute",
+  "Plusieurs réponses conviennent",
+  // Une question peut être juste et blesser quand même : ça se signale aussi.
+  "Le contenu est blessant ou stéréotypé",
+] as const;
 
 /** Ajoute un motif en tête de la raison, sans le doubler s'il y est déjà. */
 export function avecMotif(raison: string, motif: string): string {

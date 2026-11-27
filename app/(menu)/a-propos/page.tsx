@@ -8,8 +8,8 @@ import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
 /**
  * Ce qu'est ce jeu, et comment le soutenir.
  *
- * Trois cartes pour dire pourquoi il existe — s'amuser, apprendre, et le
- * faire en code ouvert — puis celle du soutien, la seule place du jeu où il
+ * Quatre cartes pour dire pourquoi il existe — s'amuser, apprendre, le faire
+ * en code ouvert, et pour tout le monde — puis celle du soutien, la seule place du jeu où il
  * est demandé (voir lib/a-propos.ts).
  */
 const RAISONS = [
@@ -31,6 +31,12 @@ const RAISONS = [
     texte: "Le code est ouvert : on peut le lire, s'en inspirer, le reprendre, ou proposer une idée. Le jeu est gratuit, et le restera.",
     ton: "var(--candy-win)",
   },
+  {
+    icone: "🌈",
+    titre: "Pour tout le monde",
+    texte: "Le jeu ne suppose rien de qui joue : ni son genre, ni son nom. Un pseudo suffit, les figures n'ont pas de genre, et une question qui blesse se signale comme une erreur.",
+    ton: "var(--candy-magic)",
+  },
 ] as const;
 
 export default function AProposPage() {
@@ -46,7 +52,7 @@ export default function AProposPage() {
           </p>
         </div>
 
-        <div className="mb-8 grid gap-4 sm:grid-cols-3">
+        <div className="mb-8 grid gap-4 sm:grid-cols-2">
           {RAISONS.map((r, i) => (
             <section key={r.titre} className="ui-arrivee candy-card flex flex-col gap-3 p-6" style={{ animationDelay: `${i * 90}ms` }}>
               <span className="text-4xl leading-none">{r.icone}</span>

@@ -645,7 +645,7 @@ export function RoyalePlay({
             <SalonDePartie
               surtitre="Salon"
               titre="Battle Royale"
-              accroche={`Jusqu’à ${plafondDe("royale")} à table. Une erreur coûte une vie, le silence aussi. Le dernier debout gagne.`}
+              accroche={`Jusqu’à ${plafondDe("royale")} à table. Une erreur coûte une vie, le silence aussi. Qui reste debout gagne.`}
               teinte={COULEURS_DES_MODES.royale.teinte}
               tuiles={[
                 {

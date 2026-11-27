@@ -50,7 +50,7 @@ export async function verifierConnexion(
 
   if (compte.username === DEMO_LOGIN_USERNAME) {
     const prenom = (saisie.prenom ?? "").trim();
-    if (!prenom) return { ok: false, erreur: "Choisis un prénom à afficher." };
+    if (!prenom) return { ok: false, erreur: "Choisis un pseudo à afficher." };
     const refus = prenomDeDemoRefuse(
       prenom,
       getAuthUsers().map((u) => u.username),

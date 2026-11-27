@@ -210,7 +210,7 @@ const SUCCES: readonly DefinitionDeSucces[] = [
   },
   {
     id: "seul-contre-tous",
-    nom: "Seul contre tous",
+    nom: "Contre vents et marées",
     description: "Dix « Envers et contre tous ».",
     objectif: 10,
     progres: (a) => ({ progres: totalDe(a, "Envers et contre tous") }),
