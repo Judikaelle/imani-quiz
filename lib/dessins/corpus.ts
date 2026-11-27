@@ -310,4 +310,21 @@ export const DESSIN_DU_CORPUS: Readonly<Record<string, string>> = {
   "ca924eae-4913-4998-90c5-356756903cee": "socioprophetie", // Quel concept sociologique, nommé ainsi en 1948 par un sociologue américain, dési
   "4028deab-136d-4af1-bccd-904e84c85c09": "trounoirm87", // En avril 2019, une collaboration internationale reliant des radiotélescopes du m
   "eb962b2b-e997-46b6-8c42-bb7c31b90e9b": "vivantancetre", // En biologie de l'évolution, comment appelle-t-on l'idée que tous les êtres vivan
+
+  // Dessinés pour elles (lib/dessins/lots/lot-19).
+  "5745ab9b-1e22-4d53-b15b-44a85b5be347": "astroandromede", // Quelle est la grande galaxie spirale la plus proche de la nôtre, visible à l'œil
+  "5c7dc8a6-9b8a-42cf-80ad-8652eb1e3a4d": "baseballlosange", // Quel sport, surnommé le « passe-temps national » des États-Unis, se joue avec un
+  "d1f2008a-7f70-4e59-8f14-338879b6fbd8": "chimiebullesbiere", // Quel gaz, produit par fermentation, donne ses bulles au champagne et à la bière 
+  "b3403d71-4324-4f9c-91e2-6cb8eb265022": "ecoinstitutions", // Le prix Nobel d'économie 2024, attribué à Daron Acemoglu, Simon Johnson et James
+  "d3cf458d-a434-40bc-ac07-c7a2f16d3a89": "forcenewton", // Quelle est l'unité de mesure de la force dans le Système international ?
+  "71959f4b-18e7-48a0-89b5-eb08b75b5702": "hannibalalpes", // Quel général carthaginois a traversé les Alpes avec des éléphants de guerre en 2
+  "cf1af805-9431-4d60-b93f-0a2551638e4c": "histokheops", // Quelle civilisation a construit les pyramides de Gizeh ?
+  "05ab3756-2966-4171-8738-4b6ecd348079": "mathplaton", // Comment appelle-t-on une figure géométrique à trois dimensions dont toutes les f
+  "0f19b5a9-3c83-447e-9fa2-38c5fd102733": "mayakukulkan", // Quelle cité sacrée maya, aujourd'hui célèbre site archéologique du Yucatán, est 
+  "e91b31ac-0434-493d-af36-33a56dc21c41": "metrobeck", // Quel plan de transport, dessiné par Harry Beck sans respecter les distances réel
+  "e62d59de-8798-4d1f-9ec5-72be47ca6086": "moscoviciminorite", // Quel psychologue social roumano-français a théorisé le concept d'« influence min
+  "222a2249-ccdf-47d7-a4ce-0a2211d8d43a": "ohmcircuit", // Quelle loi physique énonce que dans un circuit électrique, l'intensité du couran
+  "137d3778-27bd-4714-a518-f183ad62fd48": "pluieacide", // Quels polluants atmosphériques, émis notamment par la combustion de combustibles
+  "fa518fec-3106-4732-98e1-b14aab215785": "psycorrelation", // Le fait que deux phénomènes évoluent ensemble (soient corrélés) ne prouve pas :
+  "005b2d30-4da0-432f-9eb4-6fe7a22947de": "rutherfordecran", // Quel physicien néo-zélandais a proposé en 1911 le modèle atomique d'un noyau den
 };
