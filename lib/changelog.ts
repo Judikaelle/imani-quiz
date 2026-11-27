@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.88.13",
+    date: "2026-11-27",
+    heure: "17:56",
+    pousseur: "Pierre",
+    title: "Quinze dessins de plus, du trou noir de M87 au tunnel du LHC",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Quinze dessins de plus**&nbsp;: 266 questions du corpus en ont un. L’ombre du trou noir de M87, photographiée en 2019&nbsp;; les 100&nbsp;000&nbsp;km de vaisseaux du corps humain, qui font deux fois et demie le tour de la Terre&nbsp;; l’anneau du LHC, surtout sous la France&nbsp;; et la file devant une banque qu’une rumeur suffit à faire tomber. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+      },
+    ],
+  },
+  {
     version: "0.88.12",
     date: "2026-11-27",
     heure: "17:55",

@@ -293,4 +293,21 @@ export const DESSIN_DU_CORPUS: Readonly<Record<string, string>> = {
   "b6adfe71-d7df-411e-b2cd-a27edffb1caa": "quantiquenuage", // Comment appelle-t-on la branche de la physique qui étudie les phénomènes à l'éch
   "e5e22324-6420-479b-8b84-a9e99a86eea7": "vesuvecendres", // Quel volcan italien a enseveli Pompéi et Herculanum ?
   "b0ffe062-75c7-46a0-8692-ebbb72f21b0d": "webresponsive", // Quelle est la différence entre un site « responsive » et une application « nativ
+
+  // Dessinés pour elles (lib/dessins/lots/lot-18).
+  "df45a498-4ed3-4691-bed7-ebcadf681255": "anatolcr", // Quel est le nom du fluide clair qui entoure et amortit le cerveau et la moelle é
+  "d3ee4497-3d60-4ce6-a4dc-390839724f4a": "astrosupernova", // Comment appelle-t-on l'explosion d'une étoile massive en fin de vie ?
+  "8bfe7ff1-c861-41e9-9720-0cfdbd669484": "biaisbiblio", // Comment appelle-t-on le fait de juger un événement probable simplement parce qu'
+  "ec2fd6e2-9307-4eae-8d2f-8afd938723bd": "biolymphe", // Quelles sont les deux fonctions principales du système lymphatique ?
+  "a655d490-80e2-4073-ab75-e876a8bb1e1c": "botaniquec4", // Pourquoi les plantes en C4 (maïs, canne à sucre, sorgho) sont-elles avantagées p
+  "55bda665-dc8a-4e1c-8a69-e54b190a6d4e": "botaniqueracine", // Quel organe végétal est principalement responsable de l'absorption de l'eau et d
+  "c4c3f761-ca45-40b8-bd9b-2fc6693e3aa9": "chimiepotcata", // Quel élément de la ligne d'échappement d'une voiture transforme le monoxyde de c
+  "b34a07bc-72c5-40f8-9f00-21212276998f": "coeurvaisseaux", // Quel est l'organe central du système circulatoire humain ?
+  "d23ec46a-1684-4e24-9b96-8730187c7f99": "elastressort", // Comment appelle-t-on la propriété d'un matériau à retrouver sa forme initiale ap
+  "f5b7b6f3-f260-427a-8023-6152a8c12072": "mathcourbe", // Comment appelle-t-on la représentation graphique d'une fonction mathématique dan
+  "91d161b1-dab1-45cb-8311-390cc03bc646": "physiquelhc", // Le Grand collisionneur de hadrons (LHC) du CERN, le plus grand accélérateur de p
+  "48daf142-0784-4114-bcf4-375946c0584b": "probaindependants", // Comment appelle-t-on, en probabilités, deux événements dont la réalisation de l'
+  "ca924eae-4913-4998-90c5-356756903cee": "socioprophetie", // Quel concept sociologique, nommé ainsi en 1948 par un sociologue américain, dési
+  "4028deab-136d-4af1-bccd-904e84c85c09": "trounoirm87", // En avril 2019, une collaboration internationale reliant des radiotélescopes du m
+  "eb962b2b-e997-46b6-8c42-bb7c31b90e9b": "vivantancetre", // En biologie de l'évolution, comment appelle-t-on l'idée que tous les êtres vivan
 };

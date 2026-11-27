@@ -1,6 +1,6 @@
 {
   "name": "tricky-quiz",
-  "version": "0.88.12",
+  "version": "0.88.13",
   "private": true,
   "engines": {
     "node": "24.x"
