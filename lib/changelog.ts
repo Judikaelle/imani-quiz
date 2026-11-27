@@ -156,6 +156,10 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "ajout",
+        text: "**Nouveau réglage, «&nbsp;Masquer les emotes des autres&nbsp;»**, dans Options › Affichage&nbsp;: les réactions des autres ne s’affichent plus et ne sonnent plus, au Battle Royale comme dans le Récap. Les tiennes restent visibles, et tu peux toujours en envoyer.",
+      },
+      {
+        kind: "ajout",
         text: "**«&nbsp;À propos&nbsp;» a une quatrième carte, «&nbsp;Pour tout le monde&nbsp;»**&nbsp;: le jeu ne suppose rien de qui joue, ni son genre ni son nom.",
       },
       {
