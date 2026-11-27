@@ -160,6 +160,10 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "ajout",
+        text: "**Nouveau réglage d’accessibilité, «&nbsp;Police très lisible&nbsp;»**, dans Options › Affichage&nbsp;: questions, réponses et boutons passent en Atkinson Hyperlegible, une police dessinée pour la basse vision, où l’on ne confond plus I, l et 1, ni O et 0. Les grands titres gardent leur police bonbon, et la police ne se télécharge que si le réglage est allumé.",
+      },
+      {
+        kind: "ajout",
         text: "**«&nbsp;À propos&nbsp;» a une quatrième carte, «&nbsp;Pour tout le monde&nbsp;»**&nbsp;: le jeu ne suppose rien de qui joue, ni son genre ni son nom.",
       },
       {

@@ -6,6 +6,7 @@ import {
   readFxVolume,
   readMasquerEmotes,
   readMusicVolume,
+  readPoliceLisible,
   readRevealAuto,
   readRevealMultiAuto,
   readTempo,
@@ -13,6 +14,7 @@ import {
   TEMPOS,
   writeMasquerEmotes,
   writeMusicVolume,
+  writePoliceLisible,
   writeRevealAuto,
   writeRevealMultiAuto,
   writeTempo,
@@ -131,5 +133,23 @@ describe("masquer les emotes des autres", () => {
     assert.equal(readMasquerEmotes(), true);
     writeMasquerEmotes(false);
     assert.equal(readMasquerEmotes(), false);
+  });
+});
+
+describe("la police très lisible", () => {
+  it("est éteinte par défaut, retenue une fois choisie, puis rendue", () => {
+    store.clear();
+    assert.equal(readPoliceLisible(), false);
+    writePoliceLisible(true);
+    assert.equal(store.get("duel-police"), "lisible");
+    assert.equal(readPoliceLisible(), true);
+    writePoliceLisible(false);
+    assert.equal(readPoliceLisible(), false);
+  });
+
+  it("ignore une valeur inconnue", () => {
+    store.clear();
+    store.set("duel-police", "1");
+    assert.equal(readPoliceLisible(), false);
   });
 });

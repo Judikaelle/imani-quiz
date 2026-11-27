@@ -190,7 +190,29 @@ export const ATTRIBUTS = {
   texte: "data-taille-texte",
   /** « reduit » quand les animations sont réduites dans les Options — voir lib/a11y/mouvement.ts. */
   mouvement: "data-mouvement",
+  /** « lisible » quand la police très lisible est choisie — absente sinon. Voir POLICE_LISIBLE. */
+  police: "data-police",
 } as const;
+
+/**
+ * La police très lisible : Atkinson Hyperlegible, dessinée par le Braille
+ * Institute pour la basse vision — des lettres qu'on ne confond pas, I l 1,
+ * O 0, b d p q. Utile aussi à qui lit avec une dyslexie.
+ *
+ * Chargée par la mise en page racine (next/font/google) SANS PRÉCHARGEMENT :
+ * le navigateur ne télécharge une police que lorsqu'un élément l'emploie. Qui
+ * ne coche pas ce réglage ne reçoit que les quelques lignes d'@font-face qui
+ * la déclarent.
+ *
+ * Elle remplace `--font-sans` — le texte courant : énoncés, propositions,
+ * boutons, réglages. Pas `--font-display` : les titres candy gardent Modak.
+ * Ils sont grands, courts, et redisent ce que l'écran montre déjà ; leur
+ * contour de quatre pixels a été réglé pour ces lettres gonflées, et sur les
+ * fûts minces d'Atkinson il boucherait les contreformes qu'on cherche
+ * justement à ouvrir. Geist reste en repli, pour un signe qu'Atkinson
+ * n'aurait pas.
+ */
+export const POLICE_LISIBLE = { valeur: "lisible", variable: "--font-lisible" } as const;
 
 /**
  * Les tailles du texte proposées, en pour cent de celle d'origine.
@@ -280,6 +302,10 @@ export function feuilleDApparence(): string {
   regles.push(`html{${TAILLES_TAILWIND.map(([nom, rem]) => `--text-${nom}:calc(${rem}rem * var(--echelle-texte, 1))`).join(";")}}`);
   for (const t of TAILLES_DE_TEXTE.slice(1)) regles.push(`html[${ATTRIBUTS.texte}="${t}"]{--echelle-texte:${t / 100}}`);
 
+  // LA POLICE TRÈS LISIBLE : la variable du texte courant, que lisent le
+  // corps de page et les règles qui la nomment. Voir POLICE_LISIBLE.
+  regles.push(`html[${ATTRIBUTS.police}="${POLICE_LISIBLE.valeur}"]{--font-sans:var(${POLICE_LISIBLE.variable}), var(--font-geist-sans)}`);
+
   return regles.join("\n");
 }
 
@@ -290,11 +316,12 @@ export const CLES_D_APPARENCE = {
   decor: "duel-decor",
   texte: "duel-taille-texte",
   mouvement: "duel-mouvement",
+  police: "duel-police",
 } as const;
 
 /**
- * Le script d'avant hydratation : pose les trois choix sur <html> avant la
- * première image.
+ * Le script d'avant hydratation : pose les choix d'affichage sur <html>
+ * avant la première image.
  *
  * Sans lui, la page s'afficherait en bonbon nuit puis basculerait au fond
  * choisi une fois React réveillé — un éclair violet à chaque chargement sur un
@@ -319,6 +346,7 @@ export function scriptDApparence(): string {
     `var x=s.getItem(${JSON.stringify(CLES_D_APPARENCE.texte)});`,
     `if(${JSON.stringify(TAILLES_DE_TEXTE.slice(1).map(String))}.indexOf(x)>=0)h.setAttribute(${JSON.stringify(ATTRIBUTS.texte)},x);`,
     `if(s.getItem(${JSON.stringify(CLES_D_APPARENCE.mouvement)})==="reduit")h.setAttribute(${JSON.stringify(ATTRIBUTS.mouvement)},"reduit");`,
+    `if(s.getItem(${JSON.stringify(CLES_D_APPARENCE.police)})===${JSON.stringify(POLICE_LISIBLE.valeur)})h.setAttribute(${JSON.stringify(ATTRIBUTS.police)},${JSON.stringify(POLICE_LISIBLE.valeur)});`,
     "}catch{}",
   ].join("");
 }

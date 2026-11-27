@@ -16,6 +16,7 @@ import {
   readHideCode,
   readMasquerEmotes,
   readMusicVolume,
+  readPoliceLisible,
   readTailleDeTexte,
   SETTINGS_DEFAULTS,
   writeFxEnabled,
@@ -23,6 +24,7 @@ import {
   writeHideCode,
   writeMasquerEmotes,
   writeMusicVolume,
+  writePoliceLisible,
   writeTailleDeTexte,
 } from "@/lib/settings";
 import { useReglage } from "@/lib/use-reglage";
@@ -89,6 +91,7 @@ export function SectionAffichage() {
   const fullscreen = useIsFullscreen();
   const hideCode = useReglage(readHideCode, SETTINGS_DEFAULTS.hideCode);
   const masquerEmotes = useReglage(readMasquerEmotes, SETTINGS_DEFAULTS.masquerEmotes);
+  const policeLisible = useReglage(readPoliceLisible, false);
 
   return (
     <>
@@ -123,6 +126,17 @@ export function SectionAffichage() {
       />
 
       <ChoixDeLaTailleDuTexte />
+
+      {/* Sous la taille du texte : les deux servent à lire. La police change
+          dans tout le jeu à l'instant, cette bascule comprise. */}
+      <Toggle
+        on={policeLisible}
+        onChange={() => writePoliceLisible(!policeLisible)}
+        icon="👓"
+        tone="var(--candy-gold)"
+        label="Police très lisible"
+        hint="Atkinson Hyperlegible, dessinée pour la basse vision : des lettres qu'on ne confond pas."
+      />
 
       <ChoixDeLArrivee />
     </>
