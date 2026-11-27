@@ -63,6 +63,13 @@ export const MAX_EMOTES_RECENTES = 4;
  */
 export const DUREE_DE_EMOTE_MS = 2600;
 
+/**
+ * L'écart minimal entre deux emotes d'un même joueur. Une seconde : assez pour
+ * qu'un appui tenu sur les touches 1 à 0 ne fasse plus une écriture en base à
+ * chaque répétition, assez peu pour qu'on change d'avis sans attendre.
+ */
+export const ECART_ENTRE_EMOTES_MS = 1000;
+
 /** Trouve une emote par son texte, tel qu'écrit en base. */
 export function emoteParTexte(texte: string): Emote | null {
   return EMOTES.find((e) => e.texte === texte) ?? null;
@@ -132,6 +139,13 @@ export function emoteAMontrer(emote: string | null, auteur: string, moi: string,
  * @param maintenant l'heure, en millisecondes
  */
 export function peutEmettre(precedente: EmoteEcrite, nouvelle: string, maintenant: number): boolean {
-  // TODO(human)
-  return true;
+  if (!precedente.emote || precedente.emoteAtMs == null) return true;
+  const ecoule = maintenant - precedente.emoteAtMs;
+  // Une horloge qui recule daterait la précédente dans le futur : on laisse
+  // partir plutôt que de bloquer les emotes le temps qu'elle rattrape.
+  if (ecoule < 0) return true;
+  if (ecoule < ECART_ENTRE_EMOTES_MS) return false;
+  // La même, tant qu'elle se joue encore : la relancer ne montrerait rien de
+  // plus, et coûterait une écriture.
+  return !(nouvelle === precedente.emote && ecoule < DUREE_DE_EMOTE_MS);
 }
