@@ -84,6 +84,18 @@ export const TOUCHES = [
   { id: "lagon", nom: "Lagon", sombre: ["#6ec6ff", "#e9c46a"], clair: ["#478ebc", "#9e8537"] },
   { id: "lilas", nom: "Lilas et pêche", sombre: ["#c3a3ff", "#ffb38a"], clair: ["#9573e1", "#bf754b"] },
   { id: "corail", nom: "Corail et jade", sombre: ["#ff8577", "#35c9a0"], clair: ["#ca6c62", "#3f957f"] },
+  // Les fiertés, deux couleurs de chaque drapeau (27 novembre 2026). Celles du
+  // drapeau quand le contraste le permet — le bleu ciel et le rose trans, le
+  // jaune non-binaire —, éclaircies ou soutenues sinon : le bleu roi du
+  // drapeau bi disparaîtrait sur un fond sombre, et un bouton allumé s'écrit
+  // en encre sur la principale. Le drapeau entier, lui, se porte en badge sur
+  // sa figure (lib/figure/dessin.ts, DRAPEAUX).
+  { id: "trans", nom: "Fierté trans", sombre: ["#5bcefa", "#f5a9b8"], clair: ["#2f8fbf", "#c2667c"] },
+  { id: "bi", nom: "Fierté bi", sombre: ["#ea3f95", "#7d8fff"], clair: ["#d63d8a", "#3f5fd6"] },
+  { id: "pan", nom: "Fierté pan", sombre: ["#ff5cad", "#3fc0ff"], clair: ["#dc4592", "#2f86c4"] },
+  { id: "lesbienne", nom: "Fierté lesbienne", sombre: ["#ff9a56", "#e06aae"], clair: ["#c2622a", "#b5508e"] },
+  { id: "nonbinaire", nom: "Fierté non-binaire", sombre: ["#fcf434", "#a874e0"], clair: ["#8f8a1c", "#8a4fc8"] },
+  { id: "ace", nom: "Fierté ace", sombre: ["#b77ce0", "#b0b0b0"], clair: ["#9d66cc", "#7a7a7a"] },
 ] as const satisfies readonly Touche[];
 
 export type ToucheId = (typeof TOUCHES)[number]["id"];
@@ -105,6 +117,10 @@ export const DECORS = [
   { id: "jardin", nom: "Jardin", embleme: "🌻", semis: ["🍃", "🌸", "🐝", "🍄", "🌼", "🐛", "🐞", "🌿"] },
   { id: "jeux", nom: "Salle de jeux", embleme: "🎲", semis: ["🎮", "👾", "🎴", "🎱", "🎯", "🃏", "🎳", "🏆"] },
   { id: "ocean", nom: "Océan", embleme: "🐙", semis: ["🐠", "🐚", "🐬", "🐳", "🐋", "🌊", "🐟", "🐡"] },
+  // L'arc-en-ciel, et des cœurs à ses couleurs. Pas de drapeau : la police
+  // d'emojis du jeu n'en dessine aucun (lib/emoji/firefox.ts), ni le cœur
+  // orange, venu deux ans après elle.
+  { id: "fierte", nom: "Fierté", embleme: "🌈", semis: ["❤️", "💛", "💚", "💙", "💜", "🌈", "✨", "💖"] },
   { id: "aucun", nom: "Aucun", embleme: null, semis: [] },
 ] as const satisfies readonly Decor[];
 

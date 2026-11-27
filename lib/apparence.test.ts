@@ -87,6 +87,39 @@ describe("les listes", () => {
   });
 });
 
+/**
+ * Les touches aux couleurs des drapeaux, et le décor Fierté (27 novembre
+ * 2026). Elles passent par les mêmes contrôles de contraste que les autres,
+ * plus haut : c'est pourquoi leurs couleurs sont celles du drapeau, éclaircies
+ * ou soutenues à la marge — un bleu roi pur disparaîtrait sur un fond sombre.
+ */
+describe("les fiertés", () => {
+  it("ont leurs touches, à côté des autres", () => {
+    const attendues: Record<string, string> = {
+      trans: "Fierté trans",
+      bi: "Fierté bi",
+      nonbinaire: "Fierté non-binaire",
+      lesbienne: "Fierté lesbienne",
+      pan: "Fierté pan",
+      ace: "Fierté ace",
+    };
+    for (const [id, nom] of Object.entries(attendues)) {
+      assert.ok(estTouche(id), id);
+      assert.equal(TOUCHES.find((t) => t.id === id)?.nom, nom);
+    }
+  });
+
+  it("ont leur décor, sous l'arc-en-ciel — le seul de leurs emblèmes que la police sait dessiner", () => {
+    assert.ok(estDecor("fierte"));
+    const fierte = DECORS.find((d) => d.id === "fierte");
+    assert.equal(fierte?.nom, "Fierté");
+    assert.equal(fierte?.embleme, "🌈");
+    assert.equal(fierte?.semis.length, 8);
+    // « Aucun » reste le dernier choix.
+    assert.equal(DECORS[DECORS.length - 1].id, "aucun");
+  });
+});
+
 describe("la feuille de style", () => {
   const css = feuilleDApparence();
 
