@@ -2,12 +2,20 @@
 
 import { useEffect } from "react";
 import { forcerLeMouvementReduit } from "@/lib/a11y/mouvement";
-import { ATTRIBUTS, fondDe } from "@/lib/apparence";
-import { readDecor, readFond, readMouvementReduit, readTailleDeTexte, readTouche, sAbonnerAuxReglages } from "@/lib/settings";
+import { ATTRIBUTS, fondDe, POLICE_LISIBLE } from "@/lib/apparence";
+import {
+  readDecor,
+  readFond,
+  readMouvementReduit,
+  readPoliceLisible,
+  readTailleDeTexte,
+  readTouche,
+  sAbonnerAuxReglages,
+} from "@/lib/settings";
 
 /**
- * Pose le fond, la touche, le décor, la taille du texte et le mouvement
- * réduit choisis sur <html>, et les suit quand ils changent dans Options — le
+ * Pose le fond, la touche, le décor, la taille du texte, la police très
+ * lisible et le mouvement réduit choisis sur <html>, et les suit quand ils changent dans Options — le
  * choix se voit à l'instant où on le fait.
  *
  * Le premier choix est posé plus tôt, par le script d'avant hydratation
@@ -30,6 +38,8 @@ export function AppliqueApparence() {
       const taille = readTailleDeTexte();
       if (taille === 100) h.removeAttribute(ATTRIBUTS.texte);
       else h.setAttribute(ATTRIBUTS.texte, String(taille));
+      if (readPoliceLisible()) h.setAttribute(ATTRIBUTS.police, POLICE_LISIBLE.valeur);
+      else h.removeAttribute(ATTRIBUTS.police);
       const reduit = readMouvementReduit();
       if (reduit) h.setAttribute(ATTRIBUTS.mouvement, "reduit");
       else h.removeAttribute(ATTRIBUTS.mouvement);

@@ -134,6 +134,7 @@ test("les réglages d'appareil ne cassent pas l'hydratation", async ({ page }) =
     localStorage.setItem("duel-fx-level", "0.2");
     localStorage.setItem("duel-fx", "off");
     localStorage.setItem("duel-hide-code", "1");
+    localStorage.setItem("duel-police", "lisible");
   });
 
   await seConnecter(page);
@@ -149,6 +150,10 @@ test("les réglages d'appareil ne cassent pas l'hydratation", async ({ page }) =
   // Et les autres réglages sont bien ceux du stockage, dans leur rubrique.
   await page.getByRole("button", { name: "Affichage" }).click();
   await expect(page.getByRole("button", { name: /Masquer le code du salon/ })).toHaveAttribute("aria-pressed", "true", { timeout: 20_000 });
+  // La police très lisible : posée sur <html> par le script d'avant
+  // hydratation, que le serveur ne connaît pas.
+  await expect(page.getByRole("button", { name: /Police très lisible/ })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("html")).toHaveAttribute("data-police", "lisible");
 
   await page.waitForTimeout(1_000);
   expect(erreurs).toEqual([]);
