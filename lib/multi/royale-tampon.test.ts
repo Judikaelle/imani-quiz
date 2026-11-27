@@ -128,6 +128,7 @@ describe("le chrono d'une royale est celui qu'on a réglé, même sur une questi
     assert.ok(limite > regle + 1_000, `la question n'est pas assez longue pour que ce test morde (${limite} ms)`);
 
     // Une seconde après le chrono réglé : une partie d'avant tient encore.
+    const recule = Date.now();
     await reculer(id, regle + 1_000);
     await arbitrerPartie(id, HOTE);
     assert.equal((await lirePartie(id)).currentIndex, 0, "une royale d'avant a été fermée au chrono réglé");
@@ -137,10 +138,16 @@ describe("le chrono d'une royale est celui qu'on a réglé, même sur une questi
     // aussi la version de la partie.
     const { lireResolution } = await import("./resolution");
     const lu = await lireResolution(id, INVITE, 0);
+    // Le temps a couru depuis le recul : l'arbitre et la lecture prennent
+    // chacun leur part, et sous la charge de la suite entière, ce sont des
+    // centaines de millisecondes — 563 le 27 novembre 2026, qui ont fait
+    // refuser une poussée. On les retranche de l'attendu. Ce que le test
+    // garde tient toujours : un retour au chrono réglé dirait « tout de suite ».
+    const ecoule = Date.now() - recule;
     if (lu.quoi !== "pas-encore") return assert.fail(`attendu « pas encore », reçu ${lu.quoi}`);
     assert.ok(
-      lu.dansMs >= limite - (regle + 1_000),
-      `revenir dans ${lu.dansMs} ms, avant la fin du chrono étiré (dans ${limite - (regle + 1_000)} ms)`,
+      lu.dansMs >= limite - (regle + 1_000) - ecoule,
+      `revenir dans ${lu.dansMs} ms, avant la fin du chrono étiré (dans ${limite - (regle + 1_000) - ecoule} ms)`,
     );
 
     // Passé son chrono étiré, elle tourne.
