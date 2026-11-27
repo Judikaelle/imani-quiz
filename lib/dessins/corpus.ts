@@ -276,4 +276,21 @@ export const DESSIN_DU_CORPUS: Readonly<Record<string, string>> = {
   "6d7c69c8-6c09-4574-8655-8ad51c04507f": "ponthuajiang", // Avec un tablier à 625 mètres au-dessus de la rivière Beipan, quel pont chinois, 
   "30003f8d-b7e4-4ff4-96c2-ea7bc303c0de": "psychomacro", // Dans la théorie bio-écologique d'Urie Bronfenbrenner, comment appelle-t-on l'ens
   "3c9b8dfb-832d-4138-9b9e-043693bfb829": "statsimpson", // Comment appelle-t-on le paradoxe statistique dans lequel une tendance observée s
+
+  // Dessinés pour elles (lib/dessins/lots/lot-17).
+  "26176568-94c9-43d4-aa78-a01f0add6806": "archiogive", // Quel type de voûte, emblématique de l'art gothique, repose sur des arcs entrecro
+  "db52d899-2390-48fa-a351-4800cd445274": "astrojupiter", // Quelle est la plus grande planète du Système solaire ?
+  "3dd4c568-6748-4912-8c8e-541274395037": "berlinilot", // Quel ouvrage de 155 km, élevé par la RDA, encerclait entièrement la partie occid
+  "9b6ae2c1-5a9b-43ce-8876-a62ffa450438": "biophasme", // Comment appelle-t-on, en biologie, l'ensemble des moyens par lesquels un animal 
+  "7abcc5ce-cbe1-494c-9204-bdccd9c9ac49": "cerveauhypo", // Quelle structure du cerveau régule la température, la faim et de nombreuses horm
+  "a0bc206c-d7a7-4109-9afa-a4375351ece0": "chimiealambic", // Quelle technique permet de séparer les constituants d'un mélange liquide selon l
+  "d982b217-2399-4e66-9ef3-6406f0d303e4": "cinemafondu", // Comment appelle-t-on la transition qui superpose progressivement la fin d'un pla
+  "a88a71fd-7fbe-4b95-aebf-84e4df9af98e": "decochrysler", // Quel style artistique et architectural, en vogue dans les années 1920-1930, se d
+  "6ce3f17d-0f92-4d78-a95f-58b81ed8ffee": "geotoba", // Avec plus de 1 100 km², quel lac de caldeira est le plus grand lac volcanique du
+  "9ee084f7-8049-4142-be0c-87bcae87a3a4": "gravinappe", // Comment appelle-t-on le champ physique qui décrit l'attraction entre deux masses
+  "8bdcce53-419d-46de-9ada-5633cdaacc9d": "psychobougie", // Comment appelle-t-on le blocage mental qui empêche de percevoir un objet en deho
+  "096aecd4-7476-4081-ae0e-66f73b7c46f4": "quantiquechat", // Quelle expérience de pensée illustre le paradoxe de la superposition quantique a
+  "b6adfe71-d7df-411e-b2cd-a27edffb1caa": "quantiquenuage", // Comment appelle-t-on la branche de la physique qui étudie les phénomènes à l'éch
+  "e5e22324-6420-479b-8b84-a9e99a86eea7": "vesuvecendres", // Quel volcan italien a enseveli Pompéi et Herculanum ?
+  "b0ffe062-75c7-46a0-8692-ebbb72f21b0d": "webresponsive", // Quelle est la différence entre un site « responsive » et une application « nativ
 };
