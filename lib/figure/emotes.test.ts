@@ -5,6 +5,7 @@ import {
   EMOTES,
   PHRASES,
   REACTIONS,
+  emoteAMontrer,
   emoteBoucle,
   emoteParTexte,
   emoteVive,
@@ -53,4 +54,48 @@ test("chaque emote du menu a son son", async () => {
   const { aUnSon } = await import("@/lib/figure/sons-d-emotes");
   const muettes = EMOTES.filter((e) => !aUnSon(e.texte)).map((e) => e.texte);
   assert.deepEqual(muettes, [], "ces emotes partent sans un bruit");
+});
+
+test("masquer les emotes des autres cache les leurs, jamais la mienne", () => {
+  // Réglage éteint : tout le monde se voit, comme avant.
+  assert.equal(emoteAMontrer("🎉", "lea", "moi", false), "🎉");
+  assert.equal(emoteAMontrer("🎉", "moi", "moi", false), "🎉");
+  // Réglage allumé : l'emote d'une autre personne disparaît…
+  assert.equal(emoteAMontrer("😂", "lea", "moi", true), null);
+  // … la mienne reste, puisque je l'ai envoyée.
+  assert.equal(emoteAMontrer("😂", "moi", "moi", true), "😂");
+  // Pas d'emote : rien à montrer, réglage ou pas.
+  assert.equal(emoteAMontrer(null, "moi", "moi", true), null);
+  assert.equal(emoteAMontrer(null, "lea", "moi", false), null);
+});
+
+test("masquer les emotes des autres coupe aussi leur son, pas le mien", async () => {
+  const { sonnerEmote } = await import("@/lib/figure/sons-d-emotes");
+  const { writeMasquerEmotes } = await import("@/lib/settings");
+  // Un faux navigateur : on compte les réveils du contexte audio, qui échouent
+  // aussitôt — sonner s'arrête là, sans rien jouer.
+  let reveils = 0;
+  const store = new Map<string, string>();
+  const avant = (globalThis as { window?: unknown }).window;
+  (globalThis as { window?: unknown }).window = {
+    localStorage: { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) },
+    AudioContext: class {
+      constructor() {
+        reveils++;
+        throw new Error("pas de son ici");
+      }
+    },
+  };
+  try {
+    writeMasquerEmotes(true);
+    sonnerEmote("😂", false);
+    assert.equal(reveils, 0, "l'emote d'une autre personne ne doit pas sonner");
+    sonnerEmote("😂", true);
+    assert.equal(reveils, 1, "la mienne sonne toujours");
+    writeMasquerEmotes(false);
+    sonnerEmote("😂", false);
+    assert.equal(reveils, 2, "réglage éteint, celles des autres sonnent");
+  } finally {
+    (globalThis as { window?: unknown }).window = avant;
+  }
 });

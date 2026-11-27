@@ -4,12 +4,14 @@ import {
   facteurDeTempo,
   MUSIC_VOLUME_EVENT,
   readFxVolume,
+  readMasquerEmotes,
   readMusicVolume,
   readRevealAuto,
   readRevealMultiAuto,
   readTempo,
   SETTINGS_DEFAULTS,
   TEMPOS,
+  writeMasquerEmotes,
   writeMusicVolume,
   writeRevealAuto,
   writeRevealMultiAuto,
@@ -117,5 +119,17 @@ describe("l'enchaînement automatique du projecteur", () => {
     assert.equal(readRevealAuto(), true);
     writeRevealAuto(false);
     assert.equal(readRevealAuto(), false);
+  });
+});
+
+describe("masquer les emotes des autres", () => {
+  it("est éteint par défaut, et retenu une fois choisi", () => {
+    store.clear();
+    // Une protection qu'on choisit : sans elle, la salle réagit comme avant.
+    assert.equal(readMasquerEmotes(), false);
+    writeMasquerEmotes(true);
+    assert.equal(readMasquerEmotes(), true);
+    writeMasquerEmotes(false);
+    assert.equal(readMasquerEmotes(), false);
   });
 });

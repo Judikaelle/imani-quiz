@@ -34,7 +34,9 @@ import { LoadingScreen } from "@/components/ui/loading-screen";
 import { FigureDuJoueur } from "@/components/figure/figure";
 import { ajouterEmoteRecente } from "@/components/figure/emotes-recentes";
 import { MenuEmotes } from "@/components/figure/menu-emotes";
-import { DUREE_DE_EMOTE_MS, type EmoteEcrite, peutEmettre } from "@/lib/figure/emotes";
+import { DUREE_DE_EMOTE_MS, type EmoteEcrite, emoteAMontrer, peutEmettre } from "@/lib/figure/emotes";
+import { readMasquerEmotes, SETTINGS_DEFAULTS } from "@/lib/settings";
+import { useReglage } from "@/lib/use-reglage";
 import { playerName } from "@/lib/duel/display";
 import { estBot } from "@/lib/multi/bots";
 import type { PlayableQuestion } from "@/lib/duel/etat";
@@ -255,6 +257,10 @@ export function RoyalePlay({
   // une seconde) donnerait l'impression d'un bouton qui ne répond pas. Le
   // serveur la renvoie ensuite à l'identique, même texte, donc même bulle.
   const [monEmote, setMonEmote] = useState<string | null>(null);
+  // « Masquer les emotes des autres » (Options › Affichage) : lu ici, à la
+  // seule porte par où les emotes entrent dans les colonnes — bulle, geste,
+  // particules et son en découlent tous.
+  const masquerEmotes = useReglage(readMasquerEmotes, SETTINGS_DEFAULTS.masquerEmotes);
   const derniereEmote = useRef<EmoteEcrite>({});
   const finDeMonEmote = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(finDeMonEmote.current), []);
@@ -492,8 +498,12 @@ export function RoyalePlay({
       <div data-scene-de-jeu="" className="relative">
         <ColonnesDeRoyale
           figures={
-            monEmote
-              ? figuresDuJeu.map((f) => (f.ligne.username === username ? { ...f, ligne: { ...f.ligne, emote: monEmote } } : f))
+            monEmote || masquerEmotes
+              ? figuresDuJeu.map((f) => {
+                  const emote = f.ligne.username === username ? (monEmote ?? f.ligne.emote) : f.ligne.emote;
+                  const montree = emoteAMontrer(emote, f.ligne.username, username, masquerEmotes);
+                  return montree === f.ligne.emote ? f : { ...f, ligne: { ...f.ligne, emote: montree } };
+                })
               : figuresDuJeu
           }
           monUsername={username}
