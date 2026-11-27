@@ -5335,3 +5335,1549 @@ html[data-gamepad="on"] [data-touche="clavier"] {
   font-weight: 800;
   color: var(--recap-sourd);
 }
+
+/* ---------------------------------------------------------------------------
+   Le tuto animé des points — components/quiz/tuto-des-points.tsx,
+   components/tuto/moteur.ts et scenes.ts
+   ---------------------------------------------------------------------------
+   Repris de la maquette *Le Tuto des points* (Dessins et graphismes/
+   tuto-sources/). Tout porte le préfixe `tt-` : la scène est du DOM écrit à la
+   main, et ses noms (bulle, tuile, carte, score…) croisaient ceux du jeu. Les
+   couleurs sont celles du jeu, donc celles de l'écran Apparence. */
+.tt-appel {
+  animation: tt-appel 1.1s ease-in-out infinite;
+}
+@keyframes tt-appel {
+  50% {
+    translate: 0 -3px;
+    scale: 1.06;
+  }
+}
+
+/* La fenêtre (tout l'écran) et la scène, mise à l'échelle de son cadre */
+.tt-fenetre {
+  --tt-orange: #ff8a3d;
+  --tt-encre: #0d0418;
+  --tt-papier: #ffffff;
+  position: relative;
+  overflow: hidden;
+  background: var(--card);
+  border: 3px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+  border-radius: 1.5rem;
+}
+.tt-cadre {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: radial-gradient(60% 45% at 50% 100%, color-mix(in srgb, var(--candy-magic) 10%, transparent), transparent 70%);
+}
+/* Composée à sa largeur (le composant la pose), puis agrandie : `scale`
+   depuis le coin, et le composant la centre. */
+.tt-scene {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  min-height: 420px;
+  padding: 92px 110px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  align-items: center;
+  justify-content: center;
+  align-content: center;
+  font-size: 15px;
+  color: var(--foreground);
+}
+.tt-scene::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 26px;
+  background: linear-gradient(transparent, rgba(13, 4, 24, 0.35));
+  pointer-events: none;
+}
+.tt-etape-de {
+  font-size: 0.6em;
+  color: var(--muted-foreground);
+}
+.tt-narration {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 16px 10px;
+  background: var(--accent);
+  border-top: 3px solid var(--border);
+}
+
+/* Le guide */
+.tt-guide {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 20;
+  width: 84px;
+  height: 84px;
+  pointer-events: none;
+  translate: -200px 400px;
+  --t: 1;
+}
+.tt-guide .tt-corps {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  scale: var(--t);
+  transition: scale 0.35s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+.tt-guide .tt-fig-guide {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  transition: transform 0.2s;
+}
+.tt-guide[data-face="-1"] .tt-fig-guide {
+  transform: scaleX(-1);
+}
+.tt-guide svg,
+.tt-perso svg,
+.tt-coureur svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.tt-ombre-sol {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 56px;
+  height: 10px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: rgba(13, 4, 24, 0.45);
+  scale: var(--t);
+  transition: opacity 0.2s;
+}
+/* En l'air, l'ombre suivait chaque bond : un ovale qui flottait. Elle s'efface,
+   et revient quand il se pose. */
+.tt-guide.tt-en-l-air .tt-ombre-sol {
+  opacity: 0;
+}
+.tt-guide .tt-court {
+  animation: tt-trot 0.2s ease-in-out infinite alternate;
+}
+@keyframes tt-trot {
+  from {
+    translate: 0 0;
+    rotate: -5deg;
+  }
+  to {
+    translate: 0 -6px;
+    rotate: 6deg;
+  }
+}
+
+/* La bulle de BD, cernée d'encre comme les emotes du jeu */
+.tt-bulle {
+  position: absolute;
+  z-index: 30;
+  width: max-content;
+  max-width: 240px;
+  padding: 10px 14px 11px;
+  background: var(--tt-papier);
+  color: var(--candy-ink);
+  border: 3px solid var(--candy-ink);
+  border-radius: 16px;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35);
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.3;
+  opacity: 0;
+  scale: 0.6;
+  transform-origin: var(--pointe, 50%) 110%;
+  pointer-events: none;
+  transition:
+    opacity 0.16s,
+    scale 0.22s cubic-bezier(0.3, 1.6, 0.6, 1);
+  --pointe: 50%;
+}
+.tt-bulle.tt-ouverte {
+  opacity: 1;
+  scale: 1;
+}
+.tt-bulle::before,
+.tt-bulle::after {
+  content: "";
+  position: absolute;
+  left: var(--pointe);
+  translate: -50% 0;
+  border-style: solid;
+  border-color: transparent;
+}
+.tt-bulle::before {
+  top: 100%;
+  border-width: 14px 10px 0;
+  border-top-color: var(--candy-ink);
+}
+.tt-bulle::after {
+  top: calc(100% - 4px);
+  border-width: 11px 7px 0;
+  border-top-color: var(--tt-papier);
+}
+.tt-bulle.tt-cote-g,
+.tt-bulle.tt-cote-d {
+  transform-origin: var(--cote-origine) 50%;
+}
+.tt-bulle.tt-cote-d {
+  --cote-origine: -10%;
+}
+.tt-bulle.tt-cote-g {
+  --cote-origine: 110%;
+}
+.tt-bulle.tt-cote-d::before,
+.tt-bulle.tt-cote-d::after,
+.tt-bulle.tt-cote-g::before,
+.tt-bulle.tt-cote-g::after {
+  top: var(--pointe-y, 50%);
+  translate: 0 -50%;
+}
+.tt-bulle.tt-cote-d::before {
+  left: auto;
+  right: 100%;
+  border-width: 9px 14px 9px 0;
+  border-color: transparent var(--candy-ink) transparent transparent;
+}
+.tt-bulle.tt-cote-d::after {
+  left: auto;
+  right: calc(100% - 4px);
+  border-width: 6px 11px 6px 0;
+  border-color: transparent var(--tt-papier) transparent transparent;
+}
+.tt-bulle.tt-cote-g::before {
+  left: 100%;
+  border-width: 9px 0 9px 14px;
+  border-color: transparent transparent transparent var(--candy-ink);
+}
+.tt-bulle.tt-cote-g::after {
+  left: calc(100% - 4px);
+  border-width: 6px 0 6px 11px;
+  border-color: transparent transparent transparent var(--tt-papier);
+}
+.tt-bulle.tt-loin::before,
+.tt-bulle.tt-loin::after {
+  display: none;
+}
+/* Dans la bulle blanche, des couleurs foncées : `.tt-scene .v` (pensé pour
+   le fond sombre) passait devant, et le vert et le rouge pâlissaient. */
+.tt-bulle b {
+  color: #7a3df0;
+}
+.tt-scene .tt-bulle .v {
+  color: #1b8a52;
+  font-weight: 900;
+}
+.tt-scene .tt-bulle .o {
+  color: #b8650a;
+  font-weight: 900;
+}
+.tt-scene .tt-bulle .r {
+  color: #d3283a;
+  font-weight: 900;
+}
+.tt-mot {
+  display: inline-block;
+  animation: tt-mot 0.16s ease-out both;
+}
+@keyframes tt-mot {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+/* Une bulle posée loin de la tête (faute de place libre à côté) y reste reliée par des points. */
+.tt-queue-point {
+  position: absolute;
+  z-index: 29;
+  border-radius: 50%;
+  background: var(--tt-papier);
+  border: 2.5px solid var(--candy-ink);
+  pointer-events: none;
+  translate: -50% -50%;
+  animation: tt-tampon 0.25s cubic-bezier(0.3, 1.6, 0.6, 1) both;
+}
+
+/* Les réactions (un emoji du catalogue des emotes), les grains, le grain lancé et sa traînée */
+.tt-reaction {
+  position: absolute;
+  z-index: 31;
+  padding: 4px 5px;
+  font-size: 30px;
+  line-height: 1;
+  background: var(--tt-papier);
+  color: var(--candy-ink);
+  border: 3px solid var(--candy-ink);
+  border-radius: 12px;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  animation: tt-reaction 1.7s ease both;
+}
+@keyframes tt-reaction {
+  0% {
+    opacity: 0;
+    scale: 0.3;
+  }
+  12% {
+    opacity: 1;
+    scale: 1.15;
+  }
+  20%,
+  85% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -14px;
+  }
+}
+.tt-grain {
+  position: absolute;
+  z-index: 25;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: tt-grain 0.8s ease-out both;
+}
+@keyframes tt-grain {
+  to {
+    translate: var(--gx) var(--gy);
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+.tt-balle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 24;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--tt-encre);
+  pointer-events: none;
+}
+.tt-trace {
+  position: absolute;
+  z-index: 23;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: tt-trace 0.9s ease-out both;
+}
+@keyframes tt-trace {
+  from {
+    scale: 1.3;
+  }
+  to {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+@keyframes tt-tampon {
+  from {
+    scale: 1.25;
+    opacity: 0;
+  }
+}
+.tt-foule {
+  animation: tt-foule 0.3s ease;
+}
+@keyframes tt-foule {
+  40% {
+    translate: 0 4px;
+  }
+}
+.tt-secoue {
+  animation: tt-secoue 0.5s ease;
+}
+@keyframes tt-secoue {
+  20% {
+    translate: -6px 0;
+    rotate: -3deg;
+  }
+  40% {
+    translate: 6px 0;
+    rotate: 3deg;
+  }
+  60% {
+    translate: -4px 0;
+  }
+  80% {
+    translate: 3px 0;
+  }
+}
+/* Posés d'avance, invisibles : rien ne grandit sous le guide quand ils arrivent. */
+.tt-attend,
+.tt-attend .tt-regle {
+  visibility: hidden;
+  animation: none;
+}
+
+/* La mise en page des scènes */
+.tt-colonne {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+.tt-rangee {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  justify-content: center;
+  align-items: end;
+}
+.tt-duel {
+  gap: 120px;
+}
+.tt-duo-perso {
+  display: flex;
+  gap: 6px;
+  align-items: end;
+}
+.tt-perso {
+  width: 70px;
+  height: 70px;
+  flex: none;
+  align-self: end;
+  margin-bottom: 40px;
+}
+
+/* Les titres et les chiffres de la scène, dans la police du jeu, cernés d'encre */
+.tt-diapo b,
+.tt-morale b,
+.tt-allie-titre b,
+.tt-allie strong,
+.tt-pot-compte,
+.tt-score-n,
+.tt-terme b,
+.tt-signe,
+.tt-bloc-n,
+.tt-bulle-moins,
+.tt-curseur label b {
+  font-family: "Firefox Emoji", var(--font-display), system-ui, sans-serif;
+  font-weight: 400;
+  -webkit-text-stroke: 2px var(--tt-encre);
+  paint-order: stroke fill;
+}
+
+/* L'ouverture : une idée à la fois, en grand, puis elle s'efface pour la suivante */
+.tt-diapos {
+  display: grid;
+  place-items: center;
+  /* Assez étroite pour laisser au guide, de chaque côté, la place de se tenir
+     et d'ouvrir sa bulle sans couvrir la carte. */
+  width: min(600px, 100%);
+  min-height: 300px;
+}
+.tt-diapo {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 30px 32px 32px;
+  text-align: center;
+  /* Un peu de lumière en haut, comme une carte du jeu sous un projecteur. */
+  background:
+    radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--candy-magic) 22%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--card) 80%, var(--candy-magic)), var(--accent));
+  border: 3px solid color-mix(in srgb, var(--foreground) 22%, transparent);
+  border-radius: 1.6rem;
+  box-shadow: 0 8px 0 rgba(13, 4, 24, 0.35);
+  animation: tt-entre 0.45s cubic-bezier(0.3, 1.4, 0.6, 1) both;
+}
+.tt-diapo.tt-sort {
+  animation: tt-sort 0.35s ease-in both;
+}
+@keyframes tt-entre {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+    scale: 0.96;
+  }
+}
+@keyframes tt-sort {
+  to {
+    opacity: 0;
+    translate: 0 -14px;
+  }
+}
+/* Tout le texte des cartes en blanc : le petit gris ne se lisait pas, et
+   les « Étape 1 », « Étape 2 » sont retirés (Tony, 26 novembre 2026).
+   Seuls les mots qui comptent ont une couleur. */
+.tt-diapo-sous {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--foreground);
+}
+.tt-diapo b {
+  font-size: 2.4rem;
+  line-height: 1.05;
+  color: var(--foreground);
+  text-wrap: balance;
+}
+/* Les mots qui comptent, dans la couleur de ce qu'ils disent */
+.tt-diapo .tt-o {
+  color: var(--candy-gold);
+}
+.tt-diapo .tt-m {
+  color: var(--candy-p1);
+}
+.tt-diapo .tt-v {
+  color: var(--candy-win-texte);
+}
+.tt-diapo .tt-r {
+  color: var(--candy-lose-texte);
+}
+/* Le chemin de grains d'or qui mène au bouton de la suite, à la fin du principe */
+.tt-chemin-point {
+  position: absolute;
+  z-index: 21;
+  border-radius: 50%;
+  background: var(--candy-gold);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--candy-gold) 70%, transparent);
+  translate: -50% -50%;
+  pointer-events: none;
+  animation:
+    tt-tampon 0.3s cubic-bezier(0.3, 1.6, 0.6, 1) both,
+    tt-vague 1.4s ease-in-out var(--vague, 0s) infinite;
+}
+/* Et le bouton lui-même s'entoure d'un halo d'or qui respire. */
+.tt-montre {
+  animation:
+    tt-appel 1.1s ease-in-out infinite,
+    tt-halo 1.4s ease-in-out infinite;
+}
+@keyframes tt-halo {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--candy-gold) 70%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--candy-gold) 0%, transparent);
+  }
+}
+@keyframes tt-vague {
+  0%,
+  60%,
+  100% {
+    scale: 1;
+    filter: none;
+  }
+  30% {
+    scale: 1.45;
+    filter: brightness(1.35);
+  }
+}
+.tt-diapo--or {
+  border-color: var(--candy-gold);
+  background:
+    radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--candy-gold) 18%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--card) 85%, var(--candy-gold)), var(--accent));
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--candy-gold) 25%, transparent);
+}
+.tt-diapo--gain {
+  border-color: var(--candy-win);
+  background:
+    radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--candy-win) 26%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--card) 82%, var(--candy-win)), var(--accent));
+}
+.tt-diapo--perte {
+  border-color: var(--candy-lose);
+  background:
+    radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--candy-lose) 26%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--card) 82%, var(--candy-lose)), var(--accent));
+}
+.tt-diapo-effet {
+  margin-top: 4px;
+  padding: 8px 18px;
+  border-radius: 2rem;
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+.tt-diapo--gain .tt-diapo-effet {
+  background: var(--candy-win);
+  color: var(--tt-encre);
+}
+.tt-diapo--perte .tt-diapo-effet {
+  background: var(--candy-lose);
+  color: #fff;
+}
+/* La jauge de confiance : cinq crans, qui se remplissent un à un */
+.tt-jauge {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  margin-top: 8px;
+}
+.tt-cran {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  /* Depuis le haut : un nom sur deux lignes (« Les yeux fermés ») ne décale
+     plus sa barre par rapport aux autres. */
+  align-content: start;
+  text-align: center;
+}
+.tt-cran-emoji {
+  font-size: 2rem;
+  line-height: 1;
+  opacity: 0.35;
+  filter: grayscale(1);
+  transition:
+    opacity 0.25s,
+    filter 0.25s;
+}
+.tt-cran.tt-plein .tt-cran-emoji {
+  opacity: 1;
+  filter: none;
+  animation: tt-cran-pop 0.4s cubic-bezier(0.3, 1.8, 0.6, 1);
+}
+@keyframes tt-cran-pop {
+  40% {
+    scale: 1.35;
+    translate: 0 -6px;
+  }
+}
+.tt-cran i {
+  display: block;
+  width: 100%;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--border);
+  transition:
+    background 0.3s,
+    scale 0.3s;
+}
+.tt-cran.tt-plein i {
+  background: var(--candy-gold);
+  scale: 1 1.25;
+}
+.tt-cran em {
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--foreground);
+}
+
+/* Les morales et le résumé */
+.tt-morale {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  max-width: 520px;
+  padding: 14px 20px 16px;
+  text-align: center;
+  background: var(--accent);
+  border: 3px solid var(--candy-gold);
+  border-radius: 1.2rem;
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--candy-gold) 25%, transparent);
+  animation: tt-tampon 0.4s cubic-bezier(0.3, 1.6, 0.6, 1) both;
+}
+.tt-morale b {
+  font-size: 1.7rem;
+  line-height: 1.05;
+  color: var(--candy-gold);
+  text-wrap: balance;
+}
+.tt-morale.tt-cle b {
+  font-size: 2.3rem;
+}
+.tt-morale span {
+  font-weight: 800;
+}
+.tt-scene .v {
+  color: var(--candy-win-texte);
+}
+.tt-scene .r {
+  color: var(--candy-lose-texte);
+}
+.tt-resume {
+  display: grid;
+  gap: 8px;
+  width: min(560px, 100%);
+}
+.tt-ligne-resume {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 10px 14px;
+  background: var(--accent);
+  border: 2px solid var(--border);
+  border-radius: 1rem;
+  animation: tt-tampon 0.35s cubic-bezier(0.3, 1.6, 0.6, 1) both;
+}
+.tt-ligne-resume .tt-illus {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: 44px;
+}
+.tt-ligne-resume p {
+  margin: 0;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.tt-ligne-resume p b {
+  color: var(--candy-gold);
+}
+.tt-allie {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(560px, 100%);
+  overflow: hidden;
+  border: 3px solid var(--candy-gold);
+  border-radius: 1.2rem;
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--candy-gold) 25%, transparent);
+  animation: tt-tampon 0.45s cubic-bezier(0.3, 1.6, 0.6, 1) both;
+}
+.tt-allie > div {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 12px 12px 14px;
+  text-align: center;
+}
+.tt-allie .tt-allie-titre {
+  grid-column: 1 / -1;
+  padding: 8px 12px 4px;
+  background: var(--accent);
+}
+.tt-allie-titre b {
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--candy-gold);
+}
+.tt-allie .tt-bien {
+  background: color-mix(in srgb, var(--candy-win) 13%, transparent);
+}
+.tt-allie .tt-mal {
+  background: color-mix(in srgb, var(--candy-lose) 13%, transparent);
+  border-left: 3px dashed var(--candy-gold);
+}
+.tt-icone {
+  font-size: 1.9rem;
+  line-height: 1;
+}
+.tt-allie strong {
+  font-size: 1.45rem;
+  line-height: 1.05;
+  -webkit-text-stroke-width: 1.5px;
+  text-wrap: balance;
+}
+.tt-allie .tt-bien strong {
+  color: var(--candy-win);
+}
+.tt-allie .tt-mal strong {
+  color: var(--candy-lose);
+}
+.tt-allie > div > span {
+  font-weight: 800;
+  font-size: 13px;
+}
+
+/* Les blocs de points : la base est un bloc de 5, la bonne réponse un autre bloc de 5, la confiance
+   un petit bloc. Ce que la confiance coûte reste en place, hachuré de rouge. */
+.tt-j-base {
+  --c: var(--candy-gold);
+}
+.tt-j-juste {
+  --c: var(--candy-win);
+}
+.tt-j-mise {
+  --c: var(--candy-magic);
+}
+.tt-j-serie {
+  --c: var(--tt-orange);
+}
+.tt-j-vite {
+  --c: var(--candy-p1);
+}
+.tt-pot {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  min-width: 96px;
+}
+.tt-pot-compte {
+  min-width: 2ch;
+  font-size: 2.6rem;
+  line-height: 1;
+  text-align: center;
+}
+.tt-pot-compte.tt-pop {
+  animation: tt-pop 0.25s ease;
+}
+@keyframes tt-pop {
+  50% {
+    scale: 1.25;
+  }
+}
+.tt-pot-verre {
+  --uh: 11px;
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 4px;
+  width: 84px;
+  min-height: calc(17 * var(--uh) + 5 * 4px + 18px);
+  padding-bottom: 10px;
+  background: radial-gradient(closest-side, rgba(13, 4, 24, 0.5), transparent) 50% 100% / 80px 16px no-repeat;
+}
+.tt-pot-nom {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+.tt-pot.tt-court .tt-pot-verre {
+  min-height: calc(6 * 11px + 24px);
+}
+.tt-petit {
+  min-width: 0;
+}
+.tt-petit .tt-pot-compte {
+  font-size: 1.8rem;
+}
+.tt-bloc {
+  --uh: 11px;
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column-reverse;
+  width: 62px;
+  overflow: hidden;
+  border: 2.5px solid var(--tt-encre);
+  border-radius: 9px;
+  box-shadow: 0 4px 0 rgba(13, 4, 24, 0.45);
+  animation: tt-tombe 0.45s cubic-bezier(0.3, 1.4, 0.6, 1) both;
+}
+@keyframes tt-tombe {
+  from {
+    translate: 0 -120px;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+}
+.tt-u {
+  display: block;
+  height: var(--uh);
+  background: var(--c);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3);
+}
+.tt-u:not(:last-of-type) {
+  border-top: 1px solid rgba(13, 4, 24, 0.16);
+}
+.tt-u.tt-fantome {
+  background: repeating-linear-gradient(45deg, rgba(255, 90, 99, 0.45) 0 3px, transparent 3px 7px);
+  box-shadow: none;
+}
+.tt-bloc-n {
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--n) * var(--uh));
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: #fff;
+  -webkit-text-stroke-width: 1.5px;
+  pointer-events: none;
+}
+.tt-jeton {
+  position: absolute;
+  margin: 0;
+  border-radius: 3px;
+  background: var(--candy-lose);
+  border: 2px solid var(--tt-encre);
+  pointer-events: none;
+  animation: tt-vole 0.7s ease-in both;
+}
+@keyframes tt-vole {
+  to {
+    translate: var(--dx, 40px) -140px;
+    rotate: 220deg;
+    opacity: 0;
+  }
+}
+.tt-petit .tt-pot-verre {
+  --uh: 7px;
+  width: 44px;
+  min-height: calc(12 * 7px + 3 * 3px + 12px);
+  gap: 3px;
+  background-size: 42px 10px;
+}
+.tt-petit .tt-bloc {
+  --uh: 7px;
+  width: 32px;
+  border-width: 2px;
+  border-radius: 6px;
+  box-shadow: 0 2px 0 rgba(13, 4, 24, 0.45);
+}
+.tt-petit .tt-bloc-n {
+  font-size: 0.8rem;
+  -webkit-text-stroke-width: 1px;
+}
+.tt-ligne-resume .tt-bloc {
+  animation: none;
+}
+.tt-mini-pile.tt-pot-verre {
+  width: 74px;
+  min-height: 44px;
+  background: none;
+}
+.tt-ticket {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  width: 150px;
+  min-height: 22px;
+}
+.tt-puce {
+  padding: 5px 8px;
+  border-radius: 2rem;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--tt-encre);
+  background: var(--c, var(--candy-gold));
+  animation: tt-tampon 0.3s cubic-bezier(0.3, 1.6, 0.6, 1) both;
+}
+.tt-puce.tt-neg {
+  background: var(--candy-lose);
+  color: #fff;
+}
+
+/* La question et les niveaux de confiance */
+.tt-question {
+  display: grid;
+  gap: 10px;
+  width: min(420px, 100%);
+}
+.tt-enonce {
+  padding: 14px 16px;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.3;
+  background: var(--accent);
+  border: 3px solid var(--border);
+  border-radius: 1.1rem;
+}
+.tt-tuiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.tt-tuile {
+  position: relative;
+  padding: 12px 10px;
+  text-align: center;
+  font-weight: 800;
+  background: var(--card);
+  border: 3px solid color-mix(in srgb, var(--foreground) 16%, transparent);
+  border-radius: 1.2rem;
+  box-shadow: 0 4px 0 var(--candy-shadow);
+  transition:
+    background 0.25s,
+    border-color 0.25s;
+}
+.tt-tuile.tt-choisie,
+.tt-mise.tt-choisie {
+  border-color: var(--candy-gold);
+  background: color-mix(in srgb, var(--candy-gold) 14%, var(--card));
+}
+.tt-tuile.tt-bonne {
+  background: var(--candy-win);
+  color: var(--tt-encre);
+  border-color: var(--candy-win-deep);
+}
+.tt-tuile.tt-mauvaise {
+  background: var(--candy-lose);
+  color: #fff;
+  border-color: #b8303a;
+}
+.tt-marque {
+  position: absolute;
+  right: -8px;
+  top: -10px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-weight: 900;
+  background: var(--foreground);
+  color: var(--tt-encre);
+  border: 2px solid var(--tt-encre);
+  animation: tt-tampon 0.35s cubic-bezier(0.3, 1.6, 0.6, 1) both;
+}
+.tt-mises {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.tt-mise {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 72px;
+  padding: 8px 8px 7px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--foreground);
+  background: var(--accent);
+  border: 3px solid var(--border);
+  border-radius: 1rem;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.tt-mise span {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.tt-mise:disabled {
+  cursor: default;
+}
+.tt-mise:focus-visible {
+  outline: 3px solid var(--candy-gold);
+  outline-offset: 3px;
+}
+.tt-question .tt-mises {
+  flex-wrap: nowrap;
+}
+.tt-question .tt-mise {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 4px;
+  font-size: 10.5px;
+}
+
+/* Choisir son niveau : les cinq paires */
+.tt-ciseaux {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: end;
+  gap: 4px;
+}
+.tt-paire {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border: 3px solid transparent;
+  border-radius: 1rem;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.tt-paire.tt-meilleur {
+  border-color: var(--candy-gold);
+  background: color-mix(in srgb, var(--candy-gold) 8%, transparent);
+}
+.tt-tete {
+  font-size: 1.7rem;
+  line-height: 1;
+}
+.tt-duo {
+  display: flex;
+  gap: 6px;
+  align-items: end;
+}
+.tt-lib {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted-foreground);
+}
+.tt-ecart {
+  height: 11px;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--muted-foreground);
+}
+.tt-moy {
+  width: 100%;
+  min-height: 12px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--candy-gold);
+}
+.tt-legende-pots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted-foreground);
+}
+.tt-legende-pots i {
+  display: inline-block;
+  width: 14px;
+  height: 8px;
+  margin-right: 5px;
+  vertical-align: 1px;
+  border-radius: 4px;
+  border: 1.5px solid var(--tt-encre);
+  background: var(--c);
+}
+.tt-legende-pots i.tt-cout {
+  background: transparent;
+  border: 1.5px dashed var(--candy-lose);
+}
+.tt-curseur {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: min(520px, 100%);
+}
+.tt-curseur label {
+  font-weight: 800;
+}
+.tt-curseur label b {
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--candy-gold);
+  -webkit-text-stroke-width: 1.5px;
+}
+.tt-curseur input {
+  width: 100%;
+  accent-color: var(--candy-gold);
+}
+
+/* Les séries */
+.tt-serie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: end;
+  gap: 10px;
+}
+.tt-manche {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 74px;
+}
+.tt-carte {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 76px;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--muted-foreground);
+  background: var(--accent);
+  border: 3px solid var(--border);
+  border-radius: 14px;
+  transition:
+    transform 0.45s,
+    background 0.2s;
+  transform-style: preserve-3d;
+}
+.tt-carte.tt-retourne {
+  transform: rotateY(180deg);
+}
+.tt-carte.tt-retourne > span {
+  transform: rotateY(180deg);
+}
+.tt-carte.tt-ok {
+  font-size: 26px;
+  color: var(--tt-encre);
+  background: var(--candy-win);
+  border-color: var(--candy-win-deep);
+}
+.tt-carte.tt-ko {
+  font-size: 26px;
+  color: #fff;
+  background: var(--candy-lose);
+  border-color: #b8303a;
+}
+.tt-flamme {
+  width: 100%;
+  height: 22px;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 22px;
+  color: var(--tt-orange);
+}
+.tt-flamme.tt-eteinte {
+  color: var(--muted-foreground);
+}
+.tt-flamme.tt-vit {
+  animation: tt-tampon 0.3s cubic-bezier(0.3, 1.6, 0.6, 1) both;
+}
+.tt-plafond {
+  width: 100%;
+  height: 18px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 18px;
+  color: var(--tt-orange);
+}
+
+/* Le plus rapide */
+.tt-piste {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  width: min(620px, 100%);
+  padding-top: 22px;
+}
+.tt-couloir {
+  position: relative;
+  height: 58px;
+  background: var(--accent);
+  border: 2px dashed var(--border);
+  border-radius: 1rem;
+}
+.tt-ligne {
+  position: absolute;
+  right: 70px;
+  top: 18px;
+  bottom: -6px;
+  z-index: 1;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--candy-gold);
+}
+.tt-ligne::after {
+  content: "Confiance validée";
+  position: absolute;
+  top: -17px;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--candy-gold);
+}
+.tt-coureur {
+  position: absolute;
+  left: 6px;
+  bottom: 4px;
+  z-index: 2;
+  width: 50px;
+  height: 50px;
+  transition:
+    left var(--d, 1s) cubic-bezier(0.5, 0, 0.4, 1),
+    filter 0.3s;
+}
+.tt-coureur-fig {
+  width: 100%;
+  height: 100%;
+}
+.tt-coureur.tt-court > .tt-coureur-fig {
+  animation: tt-trot 0.18s ease-in-out infinite alternate;
+}
+.tt-coureur.tt-terne {
+  filter: grayscale(1) brightness(0.7);
+}
+.tt-coureur.tt-gagne > .tt-coureur-fig {
+  animation: tt-bond 0.5s ease 2;
+}
+@keyframes tt-bond {
+  50% {
+    translate: 0 -16px;
+  }
+}
+.tt-nom {
+  position: absolute;
+  left: 62px;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: 13px;
+  font-weight: 900;
+}
+.tt-temps {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: 13px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+.tt-verdict {
+  position: absolute;
+  left: 104px;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 3;
+  padding: 5px 8px;
+  border-radius: 2rem;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  animation: tt-tampon 0.3s cubic-bezier(0.3, 1.6, 0.6, 1) both;
+}
+.tt-verdict.tt-ok {
+  background: var(--candy-win);
+  color: var(--tt-encre);
+}
+.tt-verdict.tt-ko {
+  background: var(--candy-lose);
+  color: #fff;
+}
+.tt-verdict.tt-vif {
+  background: var(--candy-p1);
+  color: var(--tt-encre);
+}
+
+/* Le temps qui mord */
+.tt-chrono {
+  position: relative;
+  height: 16px;
+  overflow: hidden;
+  background: var(--accent);
+  border: 3px solid var(--border);
+  border-radius: 1rem;
+}
+.tt-chrono i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  background: var(--candy-p1);
+  transition: width linear;
+}
+.tt-chrono.tt-fini i {
+  background: var(--candy-lose);
+}
+.tt-chrono-lib {
+  min-height: 15px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+.tt-chrono-lib.tt-alerte {
+  color: var(--candy-lose-texte);
+}
+.tt-score {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-width: 170px;
+}
+.tt-score-lib {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted-foreground);
+}
+.tt-score-n {
+  font-size: 5rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  -webkit-text-stroke-width: 3px;
+}
+.tt-score-n.tt-mord {
+  color: var(--candy-lose);
+  animation: tt-mord 0.35s ease;
+}
+@keyframes tt-mord {
+  30% {
+    translate: -5px 0;
+    scale: 0.92;
+  }
+  60% {
+    translate: 5px 0;
+  }
+}
+.tt-score-n.tt-zero {
+  color: var(--muted-foreground);
+}
+.tt-dents {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  width: 220px;
+  min-height: 40px;
+}
+.tt-dent {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  animation: tt-tampon 0.3s cubic-bezier(0.3, 1.6, 0.6, 1) both;
+}
+.tt-dent b {
+  padding: 4px 7px;
+  border-radius: 2rem;
+  font-size: 12px;
+  color: #fff;
+  background: var(--candy-lose);
+}
+.tt-dent small {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted-foreground);
+}
+.tt-bulle-moins {
+  position: absolute;
+  z-index: 26;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--candy-lose);
+  pointer-events: none;
+  animation: tt-monte 0.9s ease-out both;
+}
+@keyframes tt-monte {
+  to {
+    translate: 0 -60px;
+    opacity: 0;
+  }
+}
+.tt-silence .tt-enonce {
+  opacity: 0.6;
+}
+.tt-silence .tt-tuile {
+  opacity: 0.45;
+}
+
+/* L'addition */
+.tt-addition {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  max-width: 560px;
+}
+.tt-terme {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 74px;
+  padding: 10px 12px;
+  background: var(--accent);
+  border: 3px solid var(--c, var(--border));
+  border-radius: 1rem;
+  animation: tt-tampon 0.35s cubic-bezier(0.3, 1.6, 0.6, 1) both;
+}
+.tt-terme b {
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--c);
+  -webkit-text-stroke-width: 1.5px;
+}
+.tt-terme small {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted-foreground);
+}
+.tt-terme.tt-total {
+  --c: var(--candy-gold);
+  background: var(--candy-gold);
+}
+.tt-terme.tt-total b {
+  font-size: 2.6rem;
+  color: var(--foreground);
+}
+.tt-terme.tt-total small {
+  color: var(--tt-encre);
+}
+.tt-signe {
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--muted-foreground);
+  -webkit-text-stroke-width: 0;
+  animation: tt-tampon 0.3s both;
+}
+.tt-regles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 720px;
+}
+.tt-regle {
+  padding: 10px 12px;
+  background: var(--accent);
+  border: 2px solid var(--border);
+  border-radius: 1rem;
+  animation: tt-tampon 0.3s both;
+}
+.tt-regle b {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 13px;
+}
+.tt-regle span {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--muted-foreground);
+}
+
+@media (max-width: 760px) {
+  /* En étroit, rien n'est libre sur les côtés : le guide et ses bulles ont une bande en haut. */
+  .tt-scene {
+    min-height: 620px;
+    padding: 210px 14px 110px;
+  }
+  .tt-mise {
+    min-width: 58px;
+    padding: 6px;
+  }
+  .tt-score-n {
+    font-size: 4rem;
+  }
+  .tt-bulle {
+    max-width: 230px;
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tt-montre,
+  .tt-chemin-point,
+  .tt-guide .tt-court,
+  .tt-coureur.tt-court > .tt-coureur-fig,
+  .tt-appel {
+    animation: none;
+  }
+  .tt-scene *,
+  .tt-scene *::before,
+  .tt-scene *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -144,6 +144,31 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.89.0",
+    date: "2026-11-27",
+    heure: "04:15",
+    pousseur: "Tony",
+    title: "Le tuto des points, animé par ton avatar",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Le tuto des points s’anime, en plein écran**&nbsp;: au salon, «&nbsp;Comment on marque des points&nbsp;» ne montre plus trois pages de tableaux. **Ton avatar t’explique tout**, en bulles&nbsp;: il répond, annonce sa confiance, regarde ses points tomber en blocs — et tombe à la renverse quand il se trompe les yeux fermés. La scène prend toute la fenêtre, et grandit avec l’écran.",
+      },
+      {
+        kind: "ajout",
+        text: "**Il s’ouvre sur le principe, et rien d’autre**&nbsp;: une grande phrase à la fois, qu’on lit seule — «&nbsp;Ce que tu sais compte. Ce que tu crois savoir aussi.&nbsp;», «&nbsp;Et toi, tu y crois à combien&nbsp;?&nbsp;», «&nbsp;Sois honnête avec ton niveau de confiance. Pas avec ton ego.&nbsp;» —, puis ton avatar se déplace et l’explique dans sa bulle. Il va en petits bonds (il s’étire, penche vers où il va, s’écrase en se posant), à une place différente à chaque fois, en contournant la carte. Ton **niveau de confiance**, de 🎲 Au hasard à 🎯 Les yeux fermés&nbsp;: élevé et c’est juste, tu gagnes beaucoup&nbsp;; élevé et c’est faux, tu perds. Les mots qui comptent sont en gras et en couleur. Puis l’écran se vide, ton avatar s’avance, et un chemin de grains d’or mène au milieu de «&nbsp;Comprendre les points&nbsp;», qui s’entoure d’un halo&nbsp;: répondre vaut 5, ta confiance ajoute ou retire, les yeux fermés, le résumé. Puis **les bonus**&nbsp;: choisir son niveau, les séries, le plus rapide, le temps qui mord, une addition complète. Un seul chemin, sans onglets.",
+      },
+      {
+        kind: "ajout",
+        text: "**À ton premier salon, le tuto s’ouvre tout seul**, une fois, sur son principe. Le bouton reste là pour le revoir.",
+      },
+      {
+        kind: "ajout",
+        text: "**On peut le mettre en pause**&nbsp;: un bouton, ou la touche P. Tout se fige — le guide en plein saut, les blocs qui tombent, la bulle en cours — et repart d’où il en était.",
+      },
+    ],
+  },
+  {
     version: "0.88.15",
     date: "2026-11-27",
     heure: "17:59",
