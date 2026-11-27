@@ -144,6 +144,58 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.89.13",
+    date: "2026-11-27",
+    heure: "22:53",
+    pousseur: "Pierre",
+    title: "Quatorze dessins de plus : toutes les questions qui en appelaient un en ont un",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Quatorze dessins de plus, et le dernier lot**&nbsp;: 415 questions du corpus ont maintenant un dessin — toutes celles où un dessin aide à comprendre la réponse. Le Mékong et ses six pays, Chongqing aussi vaste que l’Autriche, l’Outback vide au cœur de l’Australie, la Gambie enclavée dans le Sénégal, et la dorsale qui écarte les deux rives de l’Atlantique. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+      },
+    ],
+  },
+  {
+    version: "0.89.12",
+    date: "2026-11-27",
+    heure: "22:53",
+    pousseur: "Pierre",
+    title: "Quinze dessins de plus, des Andes à l’Empire mongol",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Quinze dessins de plus**&nbsp;: 401 questions du corpus en ont un. La Bolivie privée de sa côte, les 7&nbsp;000&nbsp;km des Andes, la baie d’Hudson qui gèle mois après mois, l’Empire mongol d’un seul tenant sur 24 millions de km², et la ceinture de feu qui fait le tour du Pacifique. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+      },
+    ],
+  },
+  {
+    version: "0.89.11",
+    date: "2026-11-27",
+    heure: "22:53",
+    pousseur: "Pierre",
+    title: "Quinze dessins de plus, de Madrid au soleil de minuit",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Quinze dessins de plus**&nbsp;: 386 questions du corpus en ont un. Plus d’un habitant de l’Afrique sur sept au Nigeria, les routes qui partent du km&nbsp;0 de Madrid, Berne entre Zurich et Genève, le soleil de minuit sur la Norvège, et Kaliningrad coupée du reste de la Russie. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+      },
+    ],
+  },
+  {
+    version: "0.89.10",
+    date: "2026-11-27",
+    heure: "22:53",
+    pousseur: "Pierre",
+    title: "Quinze dessins de plus, de la route de Gama au mur d’Hadrien",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Quinze dessins de plus**&nbsp;: 371 questions du corpus en ont un. La route de Vasco de Gama autour de l’Afrique, le détour que le canal de Suez épargne, les quatre nations du Royaume-Uni, les 118&nbsp;km du mur d’Hadrien et les 75 volcans de l’Indonésie. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+      },
+    ],
+  },
+  {
     version: "0.89.9",
     date: "2026-11-27",
     heure: "19:28",

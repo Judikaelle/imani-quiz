@@ -39,6 +39,10 @@ import { LOT_21 } from "@/lib/dessins/lots/lot-21";
 import { LOT_22 } from "@/lib/dessins/lots/lot-22";
 import { LOT_23 } from "@/lib/dessins/lots/lot-23";
 import { LOT_24 } from "@/lib/dessins/lots/lot-24";
+import { LOT_25 } from "@/lib/dessins/lots/lot-25";
+import { LOT_26 } from "@/lib/dessins/lots/lot-26";
+import { LOT_27 } from "@/lib/dessins/lots/lot-27";
+import { LOT_28 } from "@/lib/dessins/lots/lot-28";
 import type { Dessin, Vie, VieDeTexte } from "@/lib/dessins/pinceaux";
 import { respiration, VIES_DE_DEMO, VIES_TEXTE_DE_DEMO } from "@/lib/dessins/vies-de-demo";
 
@@ -72,7 +76,7 @@ export interface LotDeDessins {
 export const LOTS_DE_LA_MAQUETTE: readonly LotDeDessins[] = [LOT_01, LOT_02, LOT_03, LOT_04];
 
 /** Tous les lots, dont ceux du corpus, reliés par identifiant (lib/dessins/corpus.ts). */
-export const LOTS: readonly LotDeDessins[] = [...LOTS_DE_LA_MAQUETTE, LOT_05, LOT_06, LOT_07, LOT_08, LOT_09, LOT_10, LOT_11, LOT_12, LOT_13, LOT_14, LOT_15, LOT_16, LOT_17, LOT_18, LOT_19, LOT_20, LOT_21, LOT_22, LOT_23, LOT_24];
+export const LOTS: readonly LotDeDessins[] = [...LOTS_DE_LA_MAQUETTE, LOT_05, LOT_06, LOT_07, LOT_08, LOT_09, LOT_10, LOT_11, LOT_12, LOT_13, LOT_14, LOT_15, LOT_16, LOT_17, LOT_18, LOT_19, LOT_20, LOT_21, LOT_22, LOT_23, LOT_24, LOT_25, LOT_26, LOT_27, LOT_28];
 
 export const TOUS_LES_DESSINS: Readonly<Record<string, Dessin>> = Object.assign({}, DESSINS_DE_DEMO, ...LOTS.map((l) => l.DESSINS));
 const VIES: Readonly<Record<string, Vie>> = Object.assign({}, VIES_DE_DEMO, ...LOTS.map((l) => l.VIES));
