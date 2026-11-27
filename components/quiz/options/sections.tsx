@@ -14,12 +14,14 @@ import {
   readFxEnabled,
   readFxVolume,
   readHideCode,
+  readMasquerEmotes,
   readMusicVolume,
   readTailleDeTexte,
   SETTINGS_DEFAULTS,
   writeFxEnabled,
   writeFxVolume,
   writeHideCode,
+  writeMasquerEmotes,
   writeMusicVolume,
   writeTailleDeTexte,
 } from "@/lib/settings";
@@ -86,6 +88,7 @@ export function SectionAudio() {
 export function SectionAffichage() {
   const fullscreen = useIsFullscreen();
   const hideCode = useReglage(readHideCode, SETTINGS_DEFAULTS.hideCode);
+  const masquerEmotes = useReglage(readMasquerEmotes, SETTINGS_DEFAULTS.masquerEmotes);
 
   return (
     <>
@@ -105,6 +108,18 @@ export function SectionAffichage() {
         tone="var(--candy-magic)"
         label="Masquer le code du salon"
         hint="Pour diffuser sa partie : le code reste copiable, mais n'est plus lisible à l'écran."
+      />
+
+      {/* Une protection, à côté de l'autre réglage des parties à plusieurs :
+          jouer sans recevoir les réactions de la salle. Les siennes restent
+          visibles, et l'envoi possible — voir emoteAMontrer. */}
+      <Toggle
+        on={masquerEmotes}
+        onChange={() => writeMasquerEmotes(!masquerEmotes)}
+        icon="🙈"
+        tone="var(--candy-p1)"
+        label="Masquer les emotes des autres"
+        hint="Les réactions des autres ne s'affichent plus, ni ne sonnent. Les tiennes, si."
       />
 
       <ChoixDeLaTailleDuTexte />

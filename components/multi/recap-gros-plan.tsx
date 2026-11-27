@@ -4,7 +4,10 @@ import { type CSSProperties, type ReactNode, useMemo } from "react";
 import { FigureDuJoueur } from "@/components/figure/figure";
 import { reducedMotion } from "@/components/quiz/use-count-up";
 import { playerName } from "@/lib/duel/display";
+import { emoteAMontrer } from "@/lib/figure/emotes";
 import { figureDe } from "@/lib/figure/figure";
+import { readMasquerEmotes, SETTINGS_DEFAULTS } from "@/lib/settings";
+import { useReglage } from "@/lib/use-reglage";
 import { CONFIDENCE_BY_VALUE } from "@/lib/quiz/confidence";
 import {
   BANNIERE_DE_MS,
@@ -113,7 +116,14 @@ export function RecapGrosPlan({
   const cleAvatars = M.joueurs.map((u) => avatarDe(u) ?? "").join("\n");
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const couleurs = useMemo(() => couleursDes(M.joueurs, avatarDe), [M.joueurs, cleAvatars]);
-  const emotes = useMemo(() => emotesDe(M, T), [M, T]);
+  // Les emotes que le récap fait dire aux figures passent par la même règle
+  // que celles de la partie : « Masquer les emotes des autres » ne laisse que
+  // les miennes.
+  const masquerEmotes = useReglage(readMasquerEmotes, SETTINGS_DEFAULTS.masquerEmotes);
+  const emotes = useMemo(
+    () => emotesDe(M, T).filter((e) => emoteAMontrer(e.texte, M.joueurs[e.p], username, masquerEmotes) !== null),
+    [M, T, username, masquerEmotes],
+  );
   const lignes = useMemo(() => classementFinal(M, classement), [M, classement]);
   const nom = (p: number) => playerName(M.joueurs[p]);
   const Q = M.Q;
