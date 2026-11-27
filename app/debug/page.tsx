@@ -7,7 +7,9 @@ import { AstucesDeLot } from "@/components/debug/astuces-de-lot";
 import { Banc } from "@/components/debug/banc/banc";
 import { JournalErreurs } from "@/components/debug/journal-erreurs";
 import { ReseauPanel } from "@/components/debug/reseau-panel";
+import { ProgressionDuCorpus } from "@/components/debug/progression-du-corpus";
 import { QuestionsTable } from "@/components/debug/questions-table";
+import { RevueDesDessins } from "@/components/debug/revue-des-dessins";
 import { ScoreSimulator } from "@/components/debug/score-simulator";
 import { Signalements } from "@/components/debug/signalements";
 import { GamepadDiagnostic } from "@/components/quiz/gamepad-diagnostic";
@@ -31,7 +33,9 @@ import {
   STATUTS,
   type Statut,
 } from "@/lib/debug/questions";
+import { chargerLaProgression, resteDemande } from "@/lib/debug/progression";
 import { dernieresRetouches } from "@/lib/debug/retouche";
+import { chargerLaRevueDesDessins } from "@/lib/debug/revue-des-dessins";
 import { compterARelire, getCorpusStats, getJeuStats } from "@/lib/debug/stats";
 import { playerName } from "@/lib/duel/display";
 import { navTransition } from "@/lib/nav/transition";
@@ -77,6 +81,7 @@ export default async function DebugPage({
     doute?: string;
     origine?: string;
     dessin?: string;
+    reste?: string;
     page?: string;
     vue?: string;
   }>;
@@ -96,6 +101,7 @@ export default async function DebugPage({
   const doute = filtreDeDouteDemande(params.doute);
   const origine = ORIGINES.includes(params.origine as Origine) ? (params.origine as Origine) : null;
   const dessin = params.dessin === "avec" ? "avec" : null;
+  const reste = resteDemande(params.reste);
   const page = Math.max(1, Number(params.page) || 1);
 
   /*
@@ -108,6 +114,8 @@ export default async function DebugPage({
    */
   const corpusOuvert = onglet === "corpus";
   const systeme = onglet === "systeme";
+  // La progression d'abord : c'est elle qui sait ce qui reste, que la fouille liste.
+  const avancee = corpusOuvert ? await chargerLaProgression() : null;
   const [corpus, jeu, tousLesThemes, trouvees] = await Promise.all([
     corpusOuvert ? getCorpusStats() : null,
     // Les chiffres des parties de tous les comptes : l'écran Statistiques ne
@@ -120,6 +128,7 @@ export default async function DebugPage({
           ids: lot?.questions ?? null,
           doutes: doute ? questionsEnDoute(doute) : null,
           dessinees: dessin ? Object.keys(DESSIN_DU_CORPUS) : null,
+          restantes: reste && avancee ? avancee.etapes[reste].restantes : null,
           origine,
         })
       : null,
@@ -137,6 +146,9 @@ export default async function DebugPage({
 
   // Debug › Astuces : un lot, une vue, une page — et le bilan de chaque lot.
   const relecture = onglet === "astuces" ? await chargerLaRelecture(params.lot, params.vue, page) : null;
+
+  // Debug › Dessins : une requête, toutes les questions dessinées d'un coup.
+  const revue = onglet === "dessins" ? await chargerLaRevueDesDessins() : null;
 
   const vueSignalements = params.vue === "traitees" ? "traitees" : params.vue === "a-relire" ? "a-relire" : "a-traiter";
   const signalementsOuverts = onglet === "signalements";
@@ -223,6 +235,8 @@ export default async function DebugPage({
                 </div>
               </section>
 
+              {avancee && <ProgressionDuCorpus progression={avancee} reste={reste} />}
+
               {trouvees && (
                 <section>
                   <h2 className="mb-3 text-xl font-black">Les questions</h2>
@@ -237,6 +251,7 @@ export default async function DebugPage({
                     doute={doute}
                     origine={origine}
                     dessin={dessin}
+                    reste={reste}
                     page={page}
                     themes={themes}
                     retouches={retouches}
@@ -247,6 +262,8 @@ export default async function DebugPage({
           )}
 
           {relecture && <AstucesDeLot {...relecture} />}
+
+          {revue && <RevueDesDessins {...revue} />}
 
           {onglet === "eprouver" && (
             <div className="flex flex-col gap-6">

@@ -14,6 +14,8 @@ export const ONGLETS = [
   { id: "regler", label: "Régler" },
   { id: "eprouver", label: "Éprouver" },
   { id: "corpus", label: "Corpus" },
+  /** Toutes les questions qui ont un dessin, chacune avec le sien qui se joue (lib/debug/revue-des-dessins.ts). */
+  { id: "dessins", label: "Dessins" },
   /** Les lots d'astuces écrits hors du jeu, relus avant d'être appliqués (lib/corpus/application.ts). */
   { id: "astuces", label: "Astuces" },
   { id: "systeme", label: "Système" },
