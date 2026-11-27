@@ -1,5 +1,5 @@
 /* 8eb57323-49ba-4419-89b2-2cb985739301 — Quelle capitale, bâtie sur la Vistule, a été détruite à plus de 80 % durant la Seconde Guerre mondiale, avant que sa vieille ville soit reconstruite à l'identique ? → Varsovie. Les façades de la vieille ville, d'abord des plans pâles, puis des moignons gris, puis rebâties en rose, maison par maison, exactement dans leur contour. */
-import { dansPoly, forme, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { forme, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "varsoviereb";
 
 const BASE = 188;
@@ -37,6 +37,26 @@ function fenetre({ x0, x1, mur }: Maison, x: number, y: number): boolean {
   return false;
 }
 const CENTRES = MAISONS.map((m) => [(m.x0 + m.x1) / 2, (m.mur + BASE) / 2]);
+/**
+ * `dansPoly`, à la même réponse, mais vite : les arêtes rangées par bandes horizontales, et un essai ne
+ * regarde que celles de sa bande. Les façades se sèment en 390 000 essais.
+ */
+function dansRapide(pts: readonly (readonly number[])[]): (x: number, y: number) => boolean {
+  const NB = 24, ymin = Math.min(...pts.map((p) => p[1])), ymax = Math.max(...pts.map((p) => p[1])), hb = (ymax - ymin) / NB;
+  const bande = (y: number) => Math.min(NB - 1, Math.floor((y - ymin) / hb));
+  const bandes: (readonly number[])[][] = Array.from({ length: NB }, () => []);
+  pts.forEach(([xi, yi], i) => {
+    const [xj, yj] = pts[(i + pts.length - 1) % pts.length];
+    for (let k = bande(Math.min(yi, yj)); k <= bande(Math.max(yi, yj)); k++) bandes[k].push([xi, yi, xj, yj]);
+  });
+  return (x, y) => {
+    if (y < ymin || y >= ymax) return false;
+    let d = false;
+    for (const [xi, yi, xj, yj] of bandes[bande(y)]) if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) d = !d;
+    return d;
+  };
+}
+const FACADES = MAISONS.map((m) => dansRapide(contour(m)));
 
 export const dessin: Dessin = (P) => {
   // Le décor : la Vistule, et les plans de la vieille ville.
@@ -58,15 +78,14 @@ export const dessin: Dessin = (P) => {
     return r[r.length - 1][1];
   };
   MAISONS.forEach((m, k) => {
-    const poly = [[m.x0, BASE], ...ruine[k], [m.x1, BASE]];
-    forme(P, (x, y) => dansPoly(x, y, poly), [m.x0, BASE - 60, m.x1, BASE], "gris", { d: 1.4, fond: 0.5 });
+    const dansRuine = dansRapide([[m.x0, BASE], ...ruine[k], [m.x1, BASE]]);
+    forme(P, dansRuine, [m.x0, BASE - 60, m.x1, BASE], "gris", { d: 1.4, fond: 0.5 });
   });
   P.texte(180, 230, "> 80 %", { police: "sans", gras: true, taille: 15, c: "gris" });
   // Elle est rebâtie à l'identique, maison par maison, sur ses plans.
   MAISONS.forEach((m, k) => {
     P.etape(k === MAISONS.length - 1 ? "carillon" : "goutte");
-    const c = contour(m);
-    forme(P, (x, y) => dansPoly(x, y, c) && y < hauteurRuine(k, x) - 1.5 && !fenetre(m, x, y), [m.x0, m.mur - m.toit - 1, m.x1, BASE], "rose", { d: 1.4, fond: 0.1, t: (_x, y) => (0.3 * (BASE - y)) / (BASE - m.mur + m.toit) });
+    forme(P, (x, y) => FACADES[k](x, y) && y < hauteurRuine(k, x) - 1.5 && !fenetre(m, x, y), [m.x0, m.mur - m.toit - 1, m.x1, BASE], "rose", { d: 1.4, fond: 0.1, t: (_x, y) => (0.3 * (BASE - y)) / (BASE - m.mur + m.toit) });
   });
 };
 

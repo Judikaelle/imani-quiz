@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.89.7",
+    date: "2026-11-27",
+    heure: "18:38",
+    pousseur: "Pierre",
+    title: "Les dessins ne figent plus la page",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Le drapeau chinois ne fige plus la page à la fin de la question**&nbsp;: il mettait jusqu’à trois secondes à se calculer, dans le navigateur, au moment où la bulle s’ouvrait — les fuseaux de la Russie, le cerveau et Varsovie un peu moins. Ils montrent exactement les mêmes points, en un dixième du temps. Un test refuse désormais tout dessin qui mettrait plus de 400&nbsp;ms à se calculer&nbsp;: les nouvelles cartes l’auraient dépassé, jusqu’à deux secondes, et ont été reprises avant d’entrer.",
+      },
+    ],
+  },
+  {
     version: "0.89.6",
     date: "2026-11-27",
     heure: "18:36",

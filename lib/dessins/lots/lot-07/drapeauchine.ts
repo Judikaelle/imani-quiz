@@ -15,7 +15,13 @@ const etoile = (cx: number, cy: number, R: number, a0: number) =>
 const GRANDE = etoile(G[0], G[1], 3 * U, -Math.PI / 2);
 const ETOILES = PETITES.map(([x, y]) => etoile(x, y, U, Math.atan2(G[1] - y, G[0] - x)));
 const TOUTES = [GRANDE, ...ETOILES];
-const horsEtoiles = (x: number, y: number) => TOUTES.every((e) => !dansPoly(x, y, e) && distBord(x, y, e) > 2.2);
+// Chaque étoile garde sa boîte, élargie de la marge : hors d'elle, inutile de mesurer — le champ se sème en 230 000 essais.
+const BOITES = TOUTES.map((e) => [0, 1].flatMap((i) => [Math.min(...e.map((p) => p[i])) - 2.3, Math.max(...e.map((p) => p[i])) + 2.3]));
+const horsEtoiles = (x: number, y: number) =>
+  TOUTES.every((e, k) => {
+    const [bx0, bx1, by0, by1] = BOITES[k];
+    return x < bx0 || x > bx1 || y < by0 || y > by1 || (!dansPoly(x, y, e) && distBord(x, y, e) > 2.2);
+  });
 export const dessin: Dessin = (P) => {
   // Le décor : la hampe, et le bord du drapeau.
   P.ligne(X0 - 6, Y0 - 10, X0 - 6, 228, { pas: 1.8, r: 1, c: "gris" });

@@ -1,5 +1,5 @@
 /* 30a541aa-7084-4336-814e-58bd46f06314 — Quel pays possède le plus grand nombre de fuseaux horaires sur un territoire d'un seul tenant, sans compter les territoires d'outre-mer ? → La Russie. La Russie d'un seul tenant se découpe en dix bandes, de UTC+3 à UTC+12, comptées une à une ; Kaliningrad, l'exclave, reste à part, grisée. */
-import { dansPoly, distBord, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { distSeg, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "fuseauxrussie";
 // Une carte grossière : longitude et latitude vers la toile (le nord en haut).
 const X = (lon: number) => 40 + (lon - 28) * 1.85;
@@ -18,6 +18,27 @@ const N = 10, L0 = 28, L1 = 190;
 const bande = (k: number): [number, number] => [X(L0 + ((L1 - L0) * k) / N), X(L0 + ((L1 - L0) * (k + 1)) / N)];
 const CENTRES = Array.from({ length: N }, (_, k) => [(bande(k)[0] + bande(k)[1]) / 2, Y(62)]);
 const KX = X(21), KY = Y(54.7);
+// Les dix semis font 380 000 essais, chacun dans un contour de 43 sommets : on range les arêtes par bandes
+// horizontales, et un essai ne regarde que celles de sa bande. Même réponse que dansPoly et distBord, sans le coût.
+const NB = 48, YMIN = Math.min(...RUSSIE.map((p) => p[1])), YMAX = Math.max(...RUSSIE.map((p) => p[1])), HB = (YMAX - YMIN) / NB;
+const ARETES = RUSSIE.map((b, i) => [RUSSIE[(i + RUSSIE.length - 1) % RUSSIE.length], b] as const);
+const BANDES = Array.from({ length: NB }, (_, k) =>
+  ARETES.filter(([[, ya], [, yb]]) => Math.floor((Math.min(ya, yb) - YMIN) / HB) <= k && k <= Math.floor((Math.max(ya, yb) - YMIN) / HB)),
+);
+const dansRussie = (x: number, y: number) => {
+  if (y < YMIN || y >= YMAX) return false;
+  let d = false;
+  for (const [[xj, yj], [xi, yi]] of BANDES[Math.min(NB - 1, Math.floor((y - YMIN) / HB))])
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) d = !d;
+  return d;
+};
+/** Plus loin que `m` de tout le contour : seules les arêtes dont la boîte est à portée se mesurent. */
+const loinDuBord = (x: number, y: number, m: number) =>
+  ARETES.every(([a, b]) => {
+    const dx = Math.max(0, Math.min(a[0], b[0]) - x, x - Math.max(a[0], b[0]));
+    const dy = Math.max(0, Math.min(a[1], b[1]) - y, y - Math.max(a[1], b[1]));
+    return dx > m + 0.01 || dy > m + 0.01 || distSeg(x, y, a, b) > m;
+  });
 export const dessin: Dessin = (P) => {
   // Le décor : Kaliningrad, à l'écart du reste, en gris.
   P.disque(KX, KY, 4.5, { d: 1.2, r: 0.7, c: "gris" });
@@ -28,7 +49,7 @@ export const dessin: Dessin = (P) => {
   for (let k = 0; k < N; k++) {
     P.etape(k === N - 1 ? "carillon" : "tic");
     const [a, b] = bande(k);
-    P.semer((x, y) => x >= a + 1.6 && x <= b - 1.6 && dansPoly(x, y, RUSSIE) && distBord(x, y, RUSSIE) > 1.8, [a, 10, b, 200], {
+    P.semer((x, y) => x >= a + 1.6 && x <= b - 1.6 && dansRussie(x, y) && loinDuBord(x, y, 1.8), [a, 10, b, 200], {
       d: 1.45,
       r: 0.8,
       c: k % 2 ? "violet" : "bleu",

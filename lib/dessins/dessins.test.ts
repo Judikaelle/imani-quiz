@@ -66,6 +66,31 @@ describe("les dessins du mot de la fin", () => {
   it("se révèlent en moins de quatre secondes et demie", () => {
     for (const nom of NOMS) assert.ok(dureeDuDessin(nom) <= 4_500, `${nom} : ${dureeDuDessin(nom)} ms`);
   });
+
+  /*
+   * Un dessin se calcule dans le navigateur du joueur (lib/dessins/toile.ts),
+   * au moment où la bulle s'ouvre : tant qu'il calcule, la page est figée.
+   * Les cartes du 27 novembre 2026 semaient leurs côtes sur toute la toile
+   * avec un polygone de cent sommets — deux secondes pour l'une, bien plus
+   * sur un téléphone — et le drapeau chinois en prenait trois à froid.
+   * Mesuré ici sur un poste de bureau : une borne large, et une seconde
+   * mesure avant de conclure, pour qu'un ramasse-miettes ne fasse pas échouer
+   * la poussée à lui seul.
+   */
+  it("se calculent en moins de 400 ms", () => {
+    const BORNE = 400;
+    const mesure = (nom: string) => {
+      const t0 = performance.now();
+      plancheDe(nom);
+      return performance.now() - t0;
+    };
+    const lents = NOMS.map((nom) => [nom, mesure(nom)] as const)
+      .filter(([, ms]) => ms > BORNE)
+      .map(([nom]) => [nom, mesure(nom)] as const)
+      .filter(([, ms]) => ms > BORNE)
+      .map(([nom, ms]) => `${nom} : ${Math.round(ms)} ms`);
+    assert.deepEqual(lents, []);
+  });
 });
 
 describe("ce qui fait vivre un dessin posé", () => {
