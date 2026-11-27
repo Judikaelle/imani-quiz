@@ -144,6 +144,45 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.89.6",
+    date: "2026-11-27",
+    heure: "18:36",
+    pousseur: "Pierre",
+    title: "Quinze dessins de plus, du lac Tchad au bail de Hong Kong",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Quinze dessins de plus**&nbsp;: 356 questions du corpus en ont un. Le lac Tchad passé de 25&nbsp;000 à moins de 2&nbsp;000&nbsp;km², les quatorze voisins de la Chine, le bail de Hong Kong compté en 99 points de 1898 à 1997, et le Bosphore qui coupe Istanbul entre l’Europe et l’Asie. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+      },
+    ],
+  },
+  {
+    version: "0.89.5",
+    date: "2026-11-27",
+    heure: "18:36",
+    pousseur: "Pierre",
+    title: "Quinze dessins de plus, de la courbe de l’éléphant au détroit de Béring",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Quinze dessins de plus**&nbsp;: 341 questions du corpus en ont un. La courbe de l’éléphant et sa trompe, Java qui loge 56&nbsp;% des habitants de l’Indonésie sur 7&nbsp;% de son territoire, les 8&nbsp;891&nbsp;km de frontière entre le Canada et les États-Unis, et l’Asie et l’Amérique à un détroit l’une de l’autre. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+      },
+    ],
+  },
+  {
+    version: "0.89.4",
+    date: "2026-11-27",
+    heure: "18:36",
+    pousseur: "Pierre",
+    title: "Quinze dessins de plus, des pyramides du Soudan au Liechtenstein",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Quinze dessins de plus**&nbsp;: 326 questions du corpus en ont un. Les 230 pyramides du Soudan rangées face à celles de l’Égypte, la Caspienne aussi vaste que l’Allemagne, l’Alaska plus grande que le Texas, la Californie et le Montana réunis, et le Liechtenstein, à deux frontières de la mer. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+      },
+    ],
+  },
+  {
     version: "0.89.3",
     date: "2026-11-27",
     heure: "18:22",
