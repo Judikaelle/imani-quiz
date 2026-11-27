@@ -1,0 +1,382 @@
+[
+  {
+    "id": "fiertes-01",
+    "question": "Dans quelle ville les émeutes de Stonewall, point de départ du mouvement moderne des fiertés, ont-elles éclaté en juin 1969 ?",
+    "choices": [
+      "San Francisco",
+      "New York",
+      "Los Angeles",
+      "Chicago"
+    ],
+    "answer": "New York",
+    "explanation": "Le 28 juin 1969, une descente de police au Stonewall Inn, un bar de Greenwich Village, tourne à l'émeute, et la révolte dure plusieurs nuits. Un an plus tard, le 28 juin 1970, les premières marches des fiertés défilent pour l'anniversaire : c'est pourquoi elles ont souvent lieu en juin.",
+    "mnemonic": "",
+    "crochet": "",
+    "dessin": null,
+    "niveau": "facile",
+    "theme": "cg-histoire",
+    "source": "https://fr.wikipedia.org/wiki/Émeutes_de_Stonewall",
+    "aVerifier": "Les villes des premières marches du 28 juin 1970 : la page française cite New York et Los Angeles, d'autres sources ajoutent Chicago et San Francisco ; l'explication ne les nomme donc pas."
+  },
+  {
+    "id": "fiertes-02",
+    "question": "Combien de bandes de couleur compte la version la plus courante du drapeau arc-en-ciel des fiertés ?",
+    "choices": [
+      "Cinq",
+      "Six",
+      "Sept",
+      "Huit"
+    ],
+    "answer": "Six",
+    "explanation": "Le drapeau que Gilbert Baker hisse à San Francisco le 25 juin 1978 en comptait huit, chacune avec un sens. Le rose vif et le turquoise ont été retirés ensuite, pour des raisons de fabrication : restent le rouge, l'orange, le jaune, le vert, le bleu et le violet.",
+    "mnemonic": "Une couleur de moins que l'arc-en-ciel de Newton : le drapeau n'a pas d'indigo.",
+    "crochet": "pas d'indigo",
+    "dessin": null,
+    "niveau": "facile",
+    "theme": "cg-histoire",
+    "source": "https://fr.wikipedia.org/wiki/Gilbert_Baker",
+    "aVerifier": "La date du 25 juin 1978 et la raison du retrait du rose et du turquoise (la page de Gilbert Baker dit « besoins de fabrication ») ; que l'indigo de l'original a bien cédé la place au bleu."
+  },
+  {
+    "id": "fiertes-03",
+    "question": "Quel pays a été le premier au monde à ouvrir le mariage civil aux couples de même sexe, en 2001 ?",
+    "choices": [
+      "La Belgique",
+      "Le Danemark",
+      "Les Pays-Bas",
+      "Le Canada"
+    ],
+    "answer": "Les Pays-Bas",
+    "explanation": "La loi entre en vigueur le 1er avril 2001, et Job Cohen, alors maire d'Amsterdam, célèbre les premiers mariages dans la nuit. La Belgique suit en 2003, le Canada en 2005. Le Danemark avait été le premier, dès 1989, à créer un partenariat enregistré pour ces couples.",
+    "mnemonic": "Entré en vigueur le 1er avril 2001 : ce premier mariage n'avait rien d'un poisson d'avril.",
+    "crochet": "poisson d'avril",
+    "dessin": null,
+    "niveau": "moyen",
+    "theme": "cg-histoire",
+    "source": "https://fr.wikipedia.org/wiki/Mariage_entre_personnes_de_même_sexe_aux_Pays-Bas",
+    "aVerifier": "Job Cohen célébrant les premiers mariages peu après minuit (absent de la page française, à sourcer) ; les dates belge (2003), canadienne (2005) et danoise (1989)."
+  },
+  {
+    "id": "fiertes-04",
+    "question": "En quelle année la loi ouvrant le mariage aux couples de même sexe a-t-elle été promulguée en France ?",
+    "choices": [
+      "1999",
+      "2008",
+      "2013",
+      "2017"
+    ],
+    "answer": "2013",
+    "explanation": "Portée par la garde des Sceaux Christiane Taubira, la loi est promulguée en mai 2013, après des mois de débats et de manifestations ; le premier mariage est célébré à Montpellier le 29 mai. Le PACS, ouvert à tous les couples, existait depuis 1999.",
+    "mnemonic": "La loi porte la date du 17 mai 2013 : le jour de la Journée contre l'homophobie.",
+    "crochet": "17 mai",
+    "dessin": null,
+    "niveau": "facile",
+    "theme": "cg-histoire",
+    "source": "https://fr.wikipedia.org/wiki/Mariage_entre_personnes_de_même_sexe_en_France",
+    "aVerifier": "La date de la loi (n° 2013-404 du 17 mai 2013) sur Légifrance, et le premier mariage à Montpellier le 29 mai 2013."
+  },
+  {
+    "id": "fiertes-05",
+    "question": "Quel garde des Sceaux a défendu à l'Assemblée nationale, en décembre 1981, la loi qui a mis fin en 1982 à la majorité sexuelle différente imposée aux relations homosexuelles en France ?",
+    "choices": [
+      "Gaston Defferre",
+      "Robert Badinter",
+      "Alain Peyrefitte",
+      "Christiane Taubira"
+    ],
+    "answer": "Robert Badinter",
+    "explanation": "Introduite par le régime de Vichy en 1942, cette règle fixait à 21 ans, puis à 18 ans à partir de 1974, la majorité sexuelle pour les relations homosexuelles, contre 15 ans pour les autres. La loi du 4 août 1982 l'abroge ; Gisèle Halimi en était la rapporteuse. L'homosexualité en tant que telle n'était plus punie en France depuis 1791.",
+    "mnemonic": "1981, l'abolition de la peine de mort ; 1982, celle-ci : deux combats du même ministre.",
+    "crochet": "l'abolition de la peine de mort",
+    "dessin": null,
+    "niveau": "moyen",
+    "theme": "cg-histoire",
+    "source": "https://fr.wikipedia.org/wiki/Majorité_sexuelle_en_France",
+    "aVerifier": "Le discours du 20 décembre 1981 et le rôle de rapporteuse de Gisèle Halimi (page Robert Badinter) ; la date de la loi (4 août 1982) ; « depuis 1791 » (Code pénal révolutionnaire). Ne pas écrire « dépénalisation de l'homosexualité en 1982 » : c'est la discrimination d'âge qui tombe."
+  },
+  {
+    "id": "fiertes-06",
+    "question": "Quel mathématicien britannique, pionnier de l'informatique, condamné en 1952 pour son homosexualité, a reçu une grâce royale posthume en 2013 ?",
+    "choices": [
+      "Max Newman",
+      "G. H. Hardy",
+      "Alan Turing",
+      "Tommy Flowers"
+    ],
+    "answer": "Alan Turing",
+    "explanation": "Sommé de choisir entre la prison et une castration chimique, il subit la seconde et meurt en 1954, à 41 ans. En 2017, la « loi Alan Turing » a étendu ce pardon aux milliers d'autres hommes condamnés pour les mêmes motifs.",
+    "mnemonic": "Son portrait orne le billet de 50 livres depuis 2021, sorti le jour de son anniversaire.",
+    "crochet": "billet de 50 livres",
+    "dessin": null,
+    "niveau": "moyen",
+    "theme": "cg-informatique",
+    "source": "https://fr.wikipedia.org/wiki/Alan_Turing",
+    "aVerifier": "Le billet de 50 livres émis le 23 juin 2021 (absent de la page française ; source : Banque d'Angleterre) ; la portée exacte de la loi de 2017."
+  },
+  {
+    "id": "fiertes-07",
+    "question": "Quelle poétesse grecque, qui vivait sur l'île de Lesbos vers 600 av. J.-C., a chanté l'amour, notamment entre femmes, dans des poèmes dont il ne reste surtout que des fragments ?",
+    "choices": [
+      "Corinne",
+      "Sappho",
+      "Érinna",
+      "Praxilla"
+    ],
+    "answer": "Sappho",
+    "explanation": "Ses vers, rangés par les savants d'Alexandrie en neuf livres, nous sont parvenus en lambeaux : cités par d'autres auteurs ou retrouvés sur des papyrus d'Égypte. Une épigramme attribuée à Platon la surnomme « la dixième Muse ».",
+    "mnemonic": "SAPPHO a donné « saphique », et son île, LESBOS, le mot « lesbienne ».",
+    "crochet": "LESBOS",
+    "dessin": null,
+    "niveau": "facile",
+    "theme": "cg-litterature",
+    "source": "https://fr.wikipedia.org/wiki/Sappho",
+    "aVerifier": "Les neuf livres de l'édition alexandrine ; l'épigramme attribuée à Platon (attribution discutée, le dire si besoin)."
+  },
+  {
+    "id": "fiertes-08",
+    "question": "Quelle militante new-yorkaise, présente lors des émeutes de Stonewall, a fondé en 1970 avec Sylvia Rivera l'association STAR, qui venait en aide aux jeunes personnes trans à la rue ?",
+    "choices": [
+      "Storme DeLarverie",
+      "Miss Major Griffin-Gracy",
+      "Marsha P. Johnson",
+      "Christine Jorgensen"
+    ],
+    "answer": "Marsha P. Johnson",
+    "explanation": "STAR ouvre une maison dans l'East Village pour héberger ces jeunes. À un juge qui lui demandait ce que voulait dire le « P. » de son nom, elle répondit « Pay it no mind » : n'y faites pas attention. Depuis 2020, un parc d'État de Brooklyn porte son nom.",
+    "mnemonic": "",
+    "crochet": "",
+    "dessin": null,
+    "niveau": "moyen",
+    "theme": "cg-histoire",
+    "source": "https://fr.wikipedia.org/wiki/Marsha_P._Johnson",
+    "aVerifier": "Le parc Marsha P. Johnson (ancien East River State Park), renommé en 2020 ; la maison de STAR dans l'East Village ; « présente lors des émeutes » (elle disait être arrivée une fois l'émeute commencée)."
+  },
+  {
+    "id": "fiertes-09",
+    "question": "Qui est devenu en 1977 le premier élu ouvertement gay de Californie, au conseil des superviseurs de San Francisco, avant d'être assassiné l'année suivante ?",
+    "choices": [
+      "Cleve Jones",
+      "Harvey Milk",
+      "Bayard Rustin",
+      "Larry Kramer"
+    ],
+    "answer": "Harvey Milk",
+    "explanation": "Le 27 novembre 1978, il est tué avec le maire George Moscone par Dan White, un ancien superviseur. En 2009, Sean Penn a remporté l'Oscar du meilleur acteur pour l'avoir incarné dans « Harvey Milk », de Gus Van Sant.",
+    "mnemonic": "",
+    "crochet": "",
+    "dessin": null,
+    "niveau": "moyen",
+    "theme": "cg-histoire",
+    "source": "https://fr.wikipedia.org/wiki/Harvey_Milk",
+    "aVerifier": "« Premier élu ouvertement gay de Californie » : formulation courante, mais d'autres élus l'avaient précédé ailleurs aux États-Unis (Kathy Kozachenko, 1974) — ne pas élargir à « des États-Unis »."
+  },
+  {
+    "id": "fiertes-10",
+    "question": "Quel médecin allemand a fondé à Berlin, en 1919, l'Institut de sexologie, pillé par les nazis en mai 1933 avant que sa bibliothèque ne soit brûlée en place publique ?",
+    "choices": [
+      "Richard von Krafft-Ebing",
+      "Magnus Hirschfeld",
+      "Wilhelm Reich",
+      "Sigmund Freud"
+    ],
+    "answer": "Magnus Hirschfeld",
+    "explanation": "Dès 1897, il avait cofondé le Comité scientifique humanitaire, qui réclamait l'abrogation du paragraphe 175, l'article punissant l'homosexualité masculine en Allemagne. Parti en tournée à l'étranger, il ne rentre pas en 1933, et meurt en exil à Nice en 1935.",
+    "mnemonic": "",
+    "crochet": "",
+    "dessin": null,
+    "niveau": "expert",
+    "theme": "cg-histoire",
+    "source": "https://fr.wikipedia.org/wiki/Institut_de_sexologie",
+    "aVerifier": "Le pillage du 6 mai 1933 puis l'autodafé du 10 mai ; qu'il était bien à l'étranger quand les nazis prennent le pouvoir."
+  },
+  {
+    "id": "fiertes-11",
+    "question": "Quelle militante américaine a créé en 1999 le drapeau des fiertés trans, aux bandes bleu clair, rose et blanche ?",
+    "choices": [
+      "Christine Jorgensen",
+      "Sylvia Rivera",
+      "Monica Helms",
+      "Janet Mock"
+    ],
+    "answer": "Monica Helms",
+    "explanation": "Les bandes se suivent bleu, rose, blanc, rose, bleu : le drapeau se lit dans les deux sens, et ne peut donc pas être hissé à l'envers. Le blanc, au centre, représente selon elle les personnes en transition, intersexes ou de genre neutre. Elle a donné l'original au Smithsonian en 2014.",
+    "mnemonic": "HELMS : « helm », c'est la barre d'un navire — elle a servi sur deux sous-marins.",
+    "crochet": "helm",
+    "dessin": null,
+    "niveau": "expert",
+    "theme": "cg-histoire",
+    "source": "https://fr.wikipedia.org/wiki/Drapeaux_transgenres",
+    "aVerifier": "Le don au Smithsonian (2014) et le sens qu'elle donne au blanc, à vérifier sur une source anglaise (la page française ne les donne pas) ; ses deux sous-marins sont dans la page Monica Helms."
+  },
+  {
+    "id": "fiertes-12",
+    "question": "Pourquoi la Journée mondiale contre l'homophobie et la transphobie a-t-elle lieu le 17 mai ?",
+    "choices": [
+      "C'est l'anniversaire des émeutes de Stonewall",
+      "Ce jour-là, en 1990, l'OMS a retiré l'homosexualité de sa liste des maladies mentales",
+      "C'est la date du premier mariage entre personnes de même sexe, aux Pays-Bas",
+      "C'est la date de naissance de Harvey Milk"
+    ],
+    "answer": "Ce jour-là, en 1990, l'OMS a retiré l'homosexualité de sa liste des maladies mentales",
+    "explanation": "Le 17 mai 1990, l'Assemblée mondiale de la santé adopte la dixième révision de la Classification internationale des maladies, qui ne range plus l'homosexualité parmi les troubles mentaux. La journée est née à l'initiative du militant français Louis-Georges Tin, et organisée pour la première fois dans le monde en 2005.",
+    "mnemonic": "",
+    "crochet": "",
+    "dessin": null,
+    "niveau": "moyen",
+    "theme": "cg-histoire",
+    "source": "https://fr.wikipedia.org/wiki/Journée_mondiale_contre_l'homophobie,_la_transphobie_et_la_biphobie",
+    "aVerifier": "L'adoption de la CIM-10 le 17 mai 1990 (la page parle d'une « décision de l'OMS ») ; les mauvaises réponses sont fausses à dessein : Stonewall le 28 juin, Pays-Bas le 1er avril, Harvey Milk né le 22 mai."
+  },
+  {
+    "id": "fiertes-13",
+    "question": "Depuis quelle révision de sa Classification internationale des maladies l'OMS ne range-t-elle plus la transidentité parmi les troubles mentaux ?",
+    "choices": [
+      "La CIM-9",
+      "La CIM-10",
+      "La CIM-11",
+      "Le DSM-5"
+    ],
+    "answer": "La CIM-11",
+    "explanation": "Adoptée en mai 2019 et en vigueur depuis le 1er janvier 2022, la CIM-11 parle d'« incongruence de genre », rangée parmi les affections liées à la santé sexuelle. En France, un décret de février 2010 avait déjà sorti la transidentité des affections psychiatriques de longue durée. Le DSM-5, lui, est le manuel de l'Association américaine de psychiatrie.",
+    "mnemonic": "",
+    "crochet": "",
+    "dessin": null,
+    "niveau": "expert",
+    "theme": "cg-psychologie",
+    "source": "https://fr.wikipedia.org/wiki/Dysphorie_de_genre",
+    "aVerifier": "Les dates d'adoption (mai 2019) et d'entrée en vigueur (1er janvier 2022) ; le décret n° 2010-125 du 8 février 2010 (page Transidentité en France : prise en charge en ALD « hors liste », non psychiatrique)."
+  },
+  {
+    "id": "fiertes-14",
+    "question": "Quel roman de Virginia Woolf, paru en 1928, suit sur plus de trois siècles un personnage qui se réveille un jour femme, après avoir vécu en homme ?",
+    "choices": [
+      "Mrs Dalloway",
+      "Orlando",
+      "Les Vagues",
+      "Vers le phare"
+    ],
+    "answer": "Orlando",
+    "explanation": "Le livre est dédié à la poétesse Vita Sackville-West, avec qui Virginia Woolf a vécu une histoire d'amour, et des photographies d'elle y illustrent le personnage. Nigel Nicolson, le fils de Vita, l'a appelé « la plus longue lettre d'amour de l'histoire ».",
+    "mnemonic": "",
+    "crochet": "",
+    "dessin": null,
+    "niveau": "moyen",
+    "theme": "cg-litterature",
+    "source": "https://fr.wikipedia.org/wiki/Orlando_(roman)",
+    "aVerifier": "Les photographies de Vita Sackville-West dans l'édition originale (absentes de l'extrait relu) ; la formule de Nigel Nicolson, citée d'après « Portrait d'un mariage »."
+  },
+  {
+    "id": "fiertes-15",
+    "question": "Quelle joueuse de tennis a battu Bobby Riggs en 1973, lors d'un match surnommé « la bataille des sexes » ?",
+    "choices": [
+      "Margaret Court",
+      "Chris Evert",
+      "Billie Jean King",
+      "Martina Navrátilová"
+    ],
+    "answer": "Billie Jean King",
+    "explanation": "Riggs, ancien numéro un mondial âgé de 55 ans, avait battu Margaret Court quelques mois plus tôt ; King l'emporte en trois manches à l'Astrodome de Houston. La même année, elle fonde la WTA, le circuit professionnel féminin. Engagée aussi pour les droits des personnes LGBT, elle a reçu en 2009 la médaille présidentielle de la Liberté.",
+    "mnemonic": "",
+    "crochet": "",
+    "dessin": null,
+    "niveau": "moyen",
+    "theme": "cg-sport",
+    "source": "https://fr.wikipedia.org/wiki/Bataille_des_sexes_(tennis)",
+    "aVerifier": "La médaille présidentielle de la Liberté (2009) ; le score (6-4, 6-3, 6-3) si on l'ajoute. Ne rien écrire de sa vie privée au-delà de ce qu'elle a rendu public."
+  },
+  {
+    "id": "fiertes-16",
+    "question": "Quelle astronaute est devenue en 1983 la première Américaine à voler dans l'espace ?",
+    "choices": [
+      "Judith Resnik",
+      "Sally Ride",
+      "Eileen Collins",
+      "Mae Jemison"
+    ],
+    "answer": "Sally Ride",
+    "explanation": "Physicienne, elle vole à bord de la navette Challenger pour la mission STS-7, vingt ans après la Soviétique Valentina Terechkova, première femme dans l'espace. À sa mort, en 2012, sa nécrologie rend publique sa relation de 27 ans avec Tam O'Shaughnessy, ancienne joueuse de tennis et écrivaine.",
+    "mnemonic": "RIDE veut dire « faire un tour » en anglais : celui de la Terre, à bord de Challenger.",
+    "crochet": "RIDE",
+    "dessin": null,
+    "niveau": "facile",
+    "theme": "cg-physique",
+    "source": "https://fr.wikipedia.org/wiki/Sally_Ride",
+    "aVerifier": "« Sa nécrologie rend publique » : la page parle d'une relation « non publique » commencée en 1985 ; vérifier sur une source de 2012 (nécrologie de Sally Ride Science)."
+  },
+  {
+    "id": "fiertes-17",
+    "question": "Quel écrivain afro-américain a publié en 1956 « La Chambre de Giovanni », roman d'un amour entre deux hommes dans le Paris des années 1950 ?",
+    "choices": [
+      "Richard Wright",
+      "Ralph Ellison",
+      "James Baldwin",
+      "Langston Hughes"
+    ],
+    "answer": "James Baldwin",
+    "explanation": "Arrivé à Paris en 1948 pour échapper au racisme américain, Baldwin vit une grande partie de sa vie en France, et meurt à Saint-Paul-de-Vence en 1987. Richard Wright, autre écrivain noir exilé à Paris, avait d'abord été son mentor.",
+    "mnemonic": "",
+    "crochet": "",
+    "dessin": null,
+    "niveau": "moyen",
+    "theme": "cg-litterature",
+    "source": "https://fr.wikipedia.org/wiki/La_Chambre_de_Giovanni",
+    "aVerifier": "L'arrivée à Paris en 1948 et le rôle de mentor de Richard Wright (page James Baldwin (écrivain))."
+  },
+  {
+    "id": "fiertes-18",
+    "question": "Quelle association de lutte contre le sida a recouvert d'un préservatif rose géant l'obélisque de la Concorde, à Paris, en 1993 ?",
+    "choices": [
+      "Aides",
+      "Act Up-Paris",
+      "Sidaction",
+      "Médecins du monde"
+    ],
+    "answer": "Act Up-Paris",
+    "explanation": "Né à New York en 1987, Act Up essaime à Paris en 1989, avec des actions spectaculaires contre l'indifférence face à l'épidémie. L'obélisque est coiffé le 1er décembre, Journée mondiale de lutte contre le sida. Robin Campillo, qui en fut militant, raconte ces années dans « 120 battements par minute » (2017).",
+    "mnemonic": "ACT UP, sigle anglais d'« AIDS Coalition to Unleash Power » : agir, et fort.",
+    "crochet": "ACT UP",
+    "dessin": null,
+    "niveau": "moyen",
+    "theme": "cg-histoire",
+    "source": "https://fr.wikipedia.org/wiki/Act_Up-Paris",
+    "aVerifier": "La date (1er décembre 1993) et la couleur du préservatif : la page cite l'action sans les donner dans l'extrait relu ; le passé militant de Robin Campillo."
+  },
+  {
+    "id": "fiertes-19",
+    "question": "Quel philosophe français a publié en 1976 « La Volonté de savoir », premier tome d'une « Histoire de la sexualité » ?",
+    "choices": [
+      "Gilles Deleuze",
+      "Michel Foucault",
+      "Roland Barthes",
+      "Guy Hocquenghem"
+    ],
+    "answer": "Michel Foucault",
+    "explanation": "Il y soutient que la médecine du XIXe siècle a fait de l'homosexualité une identité, là où l'on ne condamnait auparavant que des actes : « l'homosexuel est maintenant une espèce ». Après sa mort, en 1984, son compagnon Daniel Defert fonde l'association Aides.",
+    "mnemonic": "",
+    "crochet": "",
+    "dessin": null,
+    "niveau": "expert",
+    "theme": "cg-philosophie",
+    "source": "https://fr.wikipedia.org/wiki/Histoire_de_la_sexualité",
+    "aVerifier": "La citation exacte dans « La Volonté de savoir » ; la fondation d'Aides par Daniel Defert en 1984 (page Aides)."
+  },
+  {
+    "id": "fiertes-20",
+    "question": "Quel film de Barry Jenkins, sur un jeune homme noir et gay de Miami, a remporté l'Oscar du meilleur film en 2017, après qu'on eut d'abord annoncé par erreur « La La Land » ?",
+    "choices": [
+      "Fences",
+      "Moonlight",
+      "Les Figures de l'ombre",
+      "Manchester by the Sea"
+    ],
+    "answer": "Moonlight",
+    "explanation": "Adapté d'une pièce de Tarell Alvin McCraney, le film suit son héros, Chiron, à trois âges, joué par trois acteurs. C'est le premier film à thématique LGBT, et le premier au casting entièrement noir, à recevoir cet Oscar ; Mahershala Ali y devient le premier acteur musulman oscarisé.",
+    "mnemonic": "",
+    "crochet": "",
+    "dessin": null,
+    "niveau": "moyen",
+    "theme": "cg-cinema",
+    "source": "https://fr.wikipedia.org/wiki/Moonlight_(film,_2016)",
+    "aVerifier": "« Premier film LGBT » et « premier au casting entièrement noir » à gagner cet Oscar (formulations de presse, à sourcer) ; que les trois autres films étaient bien nommés en 2017."
+  }
+]

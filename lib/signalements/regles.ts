@@ -92,7 +92,7 @@ export function lienDeTicket(q: {
     `**Réponse attendue** : ${q.reponse}`,
     `**Identifiant** : \`${q.questionId}\``,
     "",
-    "**Ce que les joueurs en disent** :",
+    "**Ce qui a été signalé** :",
     ...q.raisons.map((r) => `- ${r ?? "_(sans raison)_"}`),
     "",
     "_Ouvert depuis l'onglet Signalements du mode debug._",

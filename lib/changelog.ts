@@ -176,7 +176,7 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "changement",
-        text: "**Six phrases ne supposent plus un masculin à qui joue**&nbsp;: l’Entraînement se joue «&nbsp;en solo, à ton rythme&nbsp;», au Battle Royale «&nbsp;qui reste debout gagne&nbsp;», la trappe lance «&nbsp;Hop, tout le monde à la trappe&nbsp;!&nbsp;», et le succès «&nbsp;Seul contre tous&nbsp;» s’appelle désormais «&nbsp;Contre vents et marées&nbsp;» — ta progression le suit. Le test d’écriture épicène les refuse désormais.",
+        text: "**Six phrases ne supposent plus un masculin à qui joue**&nbsp;: l’Entraînement se joue «&nbsp;en solo, à ton rythme&nbsp;», au Battle Royale «&nbsp;qui reste debout gagne&nbsp;», la trappe lance «&nbsp;Hop, tout le monde à la trappe&nbsp;!&nbsp;», et le succès «&nbsp;Seul contre tous&nbsp;» s’appelle désormais «&nbsp;Contre vents et marées&nbsp;» — ta progression le suit. Les tableaux de classement titrent leur colonne «&nbsp;Pseudo&nbsp;», plus «&nbsp;Joueur&nbsp;». Le test d’écriture épicène refuse désormais toutes ces tournures.",
       },
       {
         kind: "correctif",

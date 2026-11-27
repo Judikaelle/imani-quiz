@@ -69,7 +69,7 @@ export function SectionApparence() {
         </div>
         <p className="text-xs text-muted-foreground">{toucheChoisie.nom}</p>
         <p className="text-xs leading-relaxed text-muted-foreground">
-          Elle colore les titres, les choix et le décor. Les couleurs des joueurs et du verdict, elles, ne changent pas :
+          Elle colore les titres, les choix et le décor. Les couleurs de chaque place à table et du verdict, elles, ne changent pas :
           elles doivent dire la même chose sur tous les écrans.
         </p>
       </div>

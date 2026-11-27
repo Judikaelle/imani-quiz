@@ -105,7 +105,7 @@ export function RevueDesDessins({ corpus, introuvables, catalogue, demo }: Revue
       </p>
       <Groupe
         titre="Dans le corpus"
-        explication="Les questions de la base, telles que les joueurs les lisent : leur dessin paraît dans la bulle de fin, en Battle Royale."
+        explication="Les questions de la base, telles qu'on les lit en partie : leur dessin paraît dans la bulle de fin, en Battle Royale."
         fiches={corpus}
       />
       <Groupe
