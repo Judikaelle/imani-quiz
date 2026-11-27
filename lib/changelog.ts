@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.88.15",
+    date: "2026-11-27",
+    heure: "17:59",
+    pousseur: "Pierre",
+    title: "Quinze dessins de plus, de Gollum à la Grande Muraille entière",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Quinze dessins de plus**&nbsp;: 296 questions du corpus en ont un. Le corps d’Andy Serkis et ses marqueurs sous Gollum, la Grande Muraille à 21&nbsp;196&nbsp;km contre 8&nbsp;850, le lac Volta qui couvre 3,6&nbsp;% du Ghana, et six personnes qui regardent sans aider là où une seule s’agenouille. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+      },
+    ],
+  },
+  {
     version: "0.88.14",
     date: "2026-11-27",
     heure: "17:57",

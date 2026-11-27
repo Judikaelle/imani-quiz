@@ -327,4 +327,21 @@ export const DESSIN_DU_CORPUS: Readonly<Record<string, string>> = {
   "137d3778-27bd-4714-a518-f183ad62fd48": "pluieacide", // Quels polluants atmosphériques, émis notamment par la combustion de combustibles
   "fa518fec-3106-4732-98e1-b14aab215785": "psycorrelation", // Le fait que deux phénomènes évoluent ensemble (soient corrélés) ne prouve pas :
   "005b2d30-4da0-432f-9eb4-6fe7a22947de": "rutherfordecran", // Quel physicien néo-zélandais a proposé en 1911 le modèle atomique d'un noyau den
+
+  // Dessinés pour elles (lib/dessins/lots/lot-20).
+  "f756d404-44ee-43ec-a0f5-97666dece1c9": "biofoie", // Quel est l'organe qui produit la bile, nécessaire à la digestion des graisses ?
+  "d948d254-92a5-42a5-979a-86dc1b97d302": "biomitochondrie", // Quelle structure cellulaire, surnommée la « centrale énergétique de la cellule »
+  "94b4c1a2-59b9-4fe0-90d0-9706437b414e": "cinemaserkis", // Comment appelle-t-on la technique numérique qui enregistre les gestes d'un acteu
+  "3ce95523-cdac-4c5d-a4d0-ed210127fac0": "diabetebeta", // Quelle maladie auto-immune se caractérise par une attaque du système immunitaire
+  "d7db9c40-04e5-48c6-a8ce-d4d6c1aa9d38": "gothiquevitrail", // Quel style architectural, aux arcs brisés, domine les grandes cathédrales europé
+  "6b2ac4f0-d8ea-4b26-947f-d4d55443e889": "infoclientserveur", // Quelle est la différence entre un langage « client » (HTML, CSS, JavaScript) et 
+  "f56b4436-8311-45bd-92de-e14483722569": "murailletotale", // Selon les mesures officielles chinoises publiées en 2012, incluant embranchement
+  "d831b571-c43d-461c-9856-451e7df1aa73": "physheisenberg", // En 1927, quel principe formulé par Werner Heisenberg établit qu'il est impossibl
+  "66224cbf-83e3-4692-92b0-4bfe4e16b35f": "physiquecourbure", // Qui a formulé la théorie de la relativité générale ?
+  "498f0aff-33bf-4f06-b839-676cdbf93a7e": "psytemoin", // Comment appelle-t-on le phénomène, mis en évidence en 1968 par John Darley et Bi
+  "920a7c20-7aab-4772-b33b-30ba2961f190": "sportluge", // Quel sport de glisse hivernal se pratique allongé sur le dos, les pieds en avant
+  "5980f8a7-8be9-4b4f-ac5c-0061df29f2f7": "tendonbiceps", // Comment appelle-t-on le tissu conjonctif fibreux qui relie un muscle à un os ?
+  "7fac3cb8-3743-4796-a2f4-5ab1804f4646": "vaccinmemoire", // Sur quel principe immunologique repose la vaccination ?
+  "ef967550-fd24-4a32-8ec4-c1df8f186547": "voltaghana", // Avec 8 502 km², quel lac artificiel ghanéen, formé par le barrage d'Akosombo, es
+  "5c6fcb47-ba0a-40b4-b71d-0161f09d5150": "webclientserveur", // Sur le Web, quelle est la différence entre un « client » et un « serveur » ?
 };
