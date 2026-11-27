@@ -344,4 +344,21 @@ export const DESSIN_DU_CORPUS: Readonly<Record<string, string>> = {
   "7fac3cb8-3743-4796-a2f4-5ab1804f4646": "vaccinmemoire", // Sur quel principe immunologique repose la vaccination ?
   "ef967550-fd24-4a32-8ec4-c1df8f186547": "voltaghana", // Avec 8 502 km², quel lac artificiel ghanéen, formé par le barrage d'Akosombo, es
   "5c6fcb47-ba0a-40b4-b71d-0161f09d5150": "webclientserveur", // Sur le Web, quelle est la différence entre un « client » et un « serveur » ?
+
+  // Dessinés pour elles (lib/dessins/lots/lot-21).
+  "e91dfa34-a1df-44ad-bc92-c023067a8e56": "arabiefrontieres", // Avec plus de 2 millions de km², quel est le plus grand pays du Moyen-Orient par 
+  "206d1f2b-fa26-44ac-8c40-bea981329c7c": "fosseportorico", // Atteignant 8 376 mètres dans la fosse de Milwaukee, quelle fosse océanique est l
+  "2fbb6f9b-2d46-4a2f-b494-9980a4324d35": "geog20pologne", // Lequel de ces pays n'est pas membre du G20 ?
+  "51409557-16a2-4f26-874b-d1f61cab951b": "geohispaniola", // Quelle île des Caraïbes est partagée entre deux pays, Haïti à l'ouest et la Répu
+  "df2df1fb-9ccd-4d30-a823-2936f03e6fc9": "geokazakhstan", // Quel pays d'Asie centrale, le plus vaste sans accès à la mer, est riche en resso
+  "631b9e19-cd2e-4e30-9df9-deeb27d47958": "geomontmichel", // Quel îlot rocheux normand, surmonté d'une abbaye médiévale et que la mer encercl
+  "6dcb4aa8-fd03-4060-b210-10cfb51da37b": "geonil", // Quel fleuve traverse l'Égypte du sud au nord ?
+  "cb1a64c5-9fb8-4db4-864f-2a2dddc44a2b": "georeykjavik", // Quelle est la capitale d'État souverain la plus septentrionale du monde ?
+  "914159cd-44bb-43e5-a1dc-09305c4c71bf": "geoukraine", // Avec environ 603 500 km², quel est le plus grand pays entièrement situé sur le c
+  "71d4aa83-1e2a-4bee-a774-3fdefc9c4e00": "geowellington", // Wellington est la capitale de quel pays ?
+  "d4277af2-e663-41eb-9ce6-231345a36412": "ilemanitoulin", // Quelle île canadienne du lac Huron, avec 2 766 km², est considérée comme la plus
+  "4db0fd3b-699a-4158-900a-4afd0d026cd8": "lesothoenclave", // Quel pays africain est entièrement enclavé dans le territoire de l'Afrique du Su
+  "0b7bd4cd-4b89-43ca-9912-121c1604ac74": "mathdescartes", // Quelle règle énonce que le nombre de racines strictement positives d'un polynôme
+  "3b999a28-add3-444f-9d25-9029849308fc": "mexicotexcoco", // Quelle capitale du continent américain est construite à haute altitude, sur un a
+  "787f4a1a-08fd-4b28-a5bc-0972e8a9c843": "musiquecontraire", // En contrepoint, comment appelle-t-on le déplacement où une voix monte tandis que
 };
