@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   DUREE_DE_EMOTE_MS,
+  ECART_ENTRE_EMOTES_MS,
   EMOTES,
   PHRASES,
   REACTIONS,
@@ -10,6 +11,7 @@ import {
   emoteParTexte,
   emoteVive,
   estUnEmoji,
+  peutEmettre,
   reactionDeTouche,
 } from "@/lib/figure/emotes";
 
@@ -98,4 +100,33 @@ test("masquer les emotes des autres coupe aussi leur son, pas le mien", async ()
   } finally {
     (globalThis as { window?: unknown }).window = avant;
   }
+});
+
+// L'anti-martèlement : `peutEmettre` répondait toujours oui (un TODO resté
+// depuis la 0.78.0), et un joueur qui tenait les touches 1 à 0 écrivait en base
+// à chaque appui, avec un geste qui changeait plus vite qu'on ne le lit.
+test("une première emote part toujours", () => {
+  assert.equal(peutEmettre({}, "👍", 1_000_000), true);
+  assert.equal(peutEmettre({ emote: null, emoteAtMs: null }, "👍", 1_000_000), true);
+});
+
+test("une autre emote attend l'écart entre deux emotes", () => {
+  const t = 1_000_000;
+  const avant = { emote: "👍", emoteAtMs: t };
+  assert.equal(peutEmettre(avant, "😂", t + 100), false, "martelée à 100 ms");
+  assert.equal(peutEmettre(avant, "😂", t + ECART_ENTRE_EMOTES_MS - 1), false);
+  assert.equal(peutEmettre(avant, "😂", t + ECART_ENTRE_EMOTES_MS), true);
+});
+
+test("la même emote ne repart pas tant qu'elle est encore à l'écran", () => {
+  const t = 1_000_000;
+  const avant = { emote: "👍", emoteAtMs: t };
+  assert.equal(peutEmettre(avant, "👍", t + ECART_ENTRE_EMOTES_MS), false, "relancée pendant qu'elle se joue");
+  assert.equal(peutEmettre(avant, "👍", t + DUREE_DE_EMOTE_MS), true, "rejouée une fois finie");
+});
+
+test("une heure qui recule ne bloque pas les emotes", () => {
+  // Une horloge réglée en arrière dateraient la précédente « dans le futur » :
+  // mieux vaut laisser partir que bloquer pour des minutes.
+  assert.equal(peutEmettre({ emote: "👍", emoteAtMs: 2_000_000 }, "😂", 1_000_000), true);
 });

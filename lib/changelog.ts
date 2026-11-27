@@ -170,6 +170,10 @@ export const CHANGELOG: Release[] = [
         kind: "changement",
         text: "**Six phrases ne supposent plus un masculin à qui joue**&nbsp;: l’Entraînement se joue «&nbsp;en solo, à ton rythme&nbsp;», au Battle Royale «&nbsp;qui reste debout gagne&nbsp;», la trappe lance «&nbsp;Hop, tout le monde à la trappe&nbsp;!&nbsp;», et le succès «&nbsp;Seul contre tous&nbsp;» s’appelle désormais «&nbsp;Contre vents et marées&nbsp;» — ta progression le suit. Le test d’écriture épicène les refuse désormais.",
       },
+      {
+        kind: "correctif",
+        text: "**Les emotes ne se martèlent plus**&nbsp;: au Battle Royale, tenir les touches 1 à 0 envoyait une emote à chaque répétition, et le geste changeait plus vite qu’on ne le lisait. Il faut maintenant une seconde entre deux emotes, et la même ne repart pas tant qu’elle est encore à l’écran.",
+      },
     ],
   },
   {
