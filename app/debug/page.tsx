@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { AnimationsPanel } from "@/components/debug/animations-panel";
 import { AstucesDeLot } from "@/components/debug/astuces-de-lot";
-import { Banc } from "@/components/debug/banc/banc";
 import { JournalErreurs } from "@/components/debug/journal-erreurs";
 import { ReseauPanel } from "@/components/debug/reseau-panel";
 import { ProgressionDuCorpus } from "@/components/debug/progression-du-corpus";
@@ -168,21 +167,7 @@ export default async function DebugPage({
     <>
       <DuelStage />
       <ViewTransition {...navTransition}>
-        {/* Le Banc prend toute la largeur : c'est une paillasse, et deux
-            colonnes de vide de part et d'autre lui coûtent la moitié de la
-            scène qu'on est venu regarder. Les autres onglets se lisent comme
-            du texte et gardent leur colonne mesurée. */}
-        {/* Le Banc tient dans la fenêtre, et ne la fait pas défiler : on y
-            règle en REGARDANT, et une scène qui s'échappe par le haut dès
-            qu'on descend chercher un curseur annule tout l'intérêt. C'est
-            donc le panneau de droite qui défile, seul, quand ses réglages
-            débordent. Les autres onglets se lisent comme du texte et gardent
-            le défilement ordinaire de la page. */}
-        <div
-          className={`relative z-10 mx-auto w-full py-8 ${
-            onglet === "regler" ? "flex h-dvh max-w-none flex-col overflow-hidden px-6 pb-4" : "max-w-6xl px-10 py-10"
-          }`}
-        >
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-10 py-10">
           <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-2">
             <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-magic)" }}>
               Debug
@@ -295,10 +280,6 @@ export default async function DebugPage({
               {outil === "bareme" && <ScoreSimulator />}
             </div>
           )}
-
-          {/* Le Banc : le profil du reveal, réglé en le regardant tourner.
-              C'est la porte qu'on vient ouvrir. */}
-          {onglet === "regler" && <Banc />}
 
           {onglet === "signalements" && (
             <Signalements
