@@ -15,6 +15,7 @@ import {
   estTouche,
   feuilleDApparence,
   FONDS,
+  POLICE_LISIBLE,
   scriptDApparence,
   TAILLES_DE_TEXTE,
   finDuChrono,
@@ -211,6 +212,42 @@ describe("la taille du texte et le mouvement réduit", () => {
     const attributs = jouer({ [CLES_D_APPARENCE.texte]: "400", [CLES_D_APPARENCE.mouvement]: "tourbillon" });
     assert.equal(attributs[ATTRIBUTS.texte], undefined);
     assert.equal(attributs[ATTRIBUTS.mouvement], undefined);
+  });
+});
+
+/**
+ * La police très lisible : Atkinson Hyperlegible à la place de Geist pour le
+ * texte courant, posée sur <html> avant la première image comme la taille du
+ * texte. La feuille redéfinit `--font-sans`, que lisent le corps de page et
+ * les quelques règles qui la nomment — pas `--font-display` : les titres
+ * gardent leur police (voir POLICE_LISIBLE).
+ */
+describe("la police très lisible", () => {
+  it("le script d'avant hydratation la pose", () => {
+    assert.equal(jouer({ [CLES_D_APPARENCE.police]: "lisible" })[ATTRIBUTS.police], "lisible");
+  });
+
+  it("et ignore une valeur qu'aucune règle ne lit", () => {
+    assert.equal(jouer({ [CLES_D_APPARENCE.police]: "comic" })[ATTRIBUTS.police], undefined);
+    assert.equal(jouer({})[ATTRIBUTS.police], undefined);
+  });
+
+  it("la feuille remplace la police du texte courant, en gardant Geist en repli", () => {
+    assert.ok(
+      feuilleDApparence().includes(`html[${ATTRIBUTS.police}="lisible"]{--font-sans:var(${POLICE_LISIBLE.variable}), var(--font-geist-sans)}`),
+    );
+  });
+
+  it("la mise en page charge la police sous cette variable, sans la précharger", () => {
+    const layout = readFileSync(join(import.meta.dirname, "..", "app", "layout.tsx"), "utf8");
+    const appel = layout.match(/Atkinson_Hyperlegible\(\{([^}]*)\}\)/)?.[1] ?? "";
+    assert.match(appel, new RegExp(`variable: "${POLICE_LISIBLE.variable}"`));
+    assert.match(appel, /preload: false/, "préchargée, elle partirait avec chaque page");
+    assert.match(layout, /\$\{atkinson\.variable\}/, "la variable doit être posée sur <html>");
+  });
+
+  it("ne touche pas aux titres", () => {
+    assert.doesNotMatch(feuilleDApparence(), /data-police[^{]*\{[^}]*--font-display/);
   });
 });
 

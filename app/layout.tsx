@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Geist, Geist_Mono, Modak } from "next/font/google";
+import { Atkinson_Hyperlegible, Geist, Geist_Mono, Modak } from "next/font/google";
 import { AnnonceDeSignalement } from "@/components/signalement/annonce-de-signalement";
 import { BrouilleurReseau } from "@/components/debug/brouilleur-reseau";
 import { PlancheDeStickers } from "@/components/stickers/planche";
@@ -38,6 +38,19 @@ const modak = Modak({
   weight: ["400"],
 });
 
+// La police très lisible des Options (voir POLICE_LISIBLE, lib/apparence.ts).
+// Sans préchargement : seule sa déclaration part avec chaque page, et le
+// navigateur ne télécharge ses fichiers que si le réglage la fait employer.
+// La variable est écrite en toutes lettres — next/font n'accepte que des
+// littéraux — et lib/apparence.test.ts vérifie qu'elle reste celle que la
+// feuille lit.
+const atkinson = Atkinson_Hyperlegible({
+  variable: "--font-lisible",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  preload: false,
+});
+
 export const metadata: Metadata = {
   title: "Tricky Quiz",
   description: "Duel de quiz en temps réel",
@@ -49,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // l'animation d'arrivée avant l'hydratation, que le serveur ne connaît pas.
     <html
       lang="fr"
-      className={`dark ${geistSans.variable} ${geistMono.variable} ${modak.variable} h-full antialiased`}
+      className={`dark ${geistSans.variable} ${geistMono.variable} ${modak.variable} ${atkinson.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">

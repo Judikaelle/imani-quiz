@@ -5,12 +5,14 @@ import {
   MUSIC_VOLUME_EVENT,
   readFxVolume,
   readMusicVolume,
+  readPoliceLisible,
   readRevealAuto,
   readRevealMultiAuto,
   readTempo,
   SETTINGS_DEFAULTS,
   TEMPOS,
   writeMusicVolume,
+  writePoliceLisible,
   writeRevealAuto,
   writeRevealMultiAuto,
   writeTempo,
@@ -117,5 +119,23 @@ describe("l'enchaînement automatique du projecteur", () => {
     assert.equal(readRevealAuto(), true);
     writeRevealAuto(false);
     assert.equal(readRevealAuto(), false);
+  });
+});
+
+describe("la police très lisible", () => {
+  it("est éteinte par défaut, retenue une fois choisie, puis rendue", () => {
+    store.clear();
+    assert.equal(readPoliceLisible(), false);
+    writePoliceLisible(true);
+    assert.equal(store.get("duel-police"), "lisible");
+    assert.equal(readPoliceLisible(), true);
+    writePoliceLisible(false);
+    assert.equal(readPoliceLisible(), false);
+  });
+
+  it("ignore une valeur inconnue", () => {
+    store.clear();
+    store.set("duel-police", "1");
+    assert.equal(readPoliceLisible(), false);
   });
 });
