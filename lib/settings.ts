@@ -35,6 +35,8 @@ export const SETTINGS_KEYS = {
   fxVolume: "duel-fx-level",
   /** Masque le code du salon à l'écran, sans désactiver le bouton copier. */
   hideCode: "duel-hide-code",
+  /** Cache les emotes des autres joueurs — voir emoteAMontrer, lib/figure/emotes.ts. */
+  masquerEmotes: "duel-masquer-emotes",
   /** Vitesse à laquelle le projecteur déroule ses temps. */
   tempo: "duel-tempo",
   /** La dernière version dont on a ouvert le journal. Voir journalDejaVu. */
@@ -55,7 +57,7 @@ export const SETTINGS_KEYS = {
 } as const;
 
 /** Les bruitages sont plus forts que la musique par défaut : des ponctuations brèves, pas un fond continu. */
-export const SETTINGS_DEFAULTS = { musicVolume: 1, fxEnabled: true, fxVolume: 0.75, hideCode: false, revealAuto: false };
+export const SETTINGS_DEFAULTS = { musicVolume: 1, fxEnabled: true, fxVolume: 0.75, hideCode: false, masquerEmotes: false, revealAuto: false };
 
 /** Les initialiseurs de `useState` tournent aussi au rendu serveur, où `window` n'existe pas. */
 function stored(key: string): string | null {
@@ -141,6 +143,14 @@ export const writeFxEnabled = (on: boolean) => write(SETTINGS_KEYS.fxEnabled, on
 
 export const readHideCode = () => stored(SETTINGS_KEYS.hideCode) === "1";
 export const writeHideCode = (hidden: boolean) => write(SETTINGS_KEYS.hideCode, hidden ? "1" : "0");
+
+/**
+ * Masquer les emotes des autres : une protection qu'on allume, éteinte par
+ * défaut — sans elle, la salle réagit comme elle l'a toujours fait. Seul « 1 »
+ * l'allume.
+ */
+export const readMasquerEmotes = () => stored(SETTINGS_KEYS.masquerEmotes) === "1";
+export const writeMasquerEmotes = (masquer: boolean) => write(SETTINGS_KEYS.masquerEmotes, masquer ? "1" : "0");
 
 /**
  * Le projecteur enchaîne-t-il ses cartes tout seul ?

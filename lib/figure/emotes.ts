@@ -102,6 +102,24 @@ export function emoteVive(j: EmoteEcrite, maintenant = Date.now()): string | nul
 }
 
 /**
+ * L'emote de `auteur`, telle que `moi` doit la voir — ou rien.
+ *
+ * « Masquer les emotes des autres » (Options › Affichage) est une protection :
+ * on doit pouvoir jouer sans recevoir les réactions de la salle. Elle cache
+ * donc celles des autres, bulle, geste, particules et son — mais jamais la
+ * mienne : je viens de l'envoyer, la voir partir dit que le bouton a répondu.
+ * Le réglage ne coupe pas l'envoi, et les autres voient mes emotes selon le
+ * leur.
+ *
+ * Une seule règle pour tous les écrans qui en montrent (les colonnes du
+ * Battle Royale, le Récap), pour qu'aucun n'en oublie un morceau.
+ */
+export function emoteAMontrer(emote: string | null, auteur: string, moi: string, masquerLesAutres: boolean): string | null {
+  if (!emote) return null;
+  return masquerLesAutres && auteur !== moi ? null : emote;
+}
+
+/**
  * Ce joueur peut-il jouer une nouvelle emote maintenant ?
  *
  * Le serveur le demande avant d'écrire, et l'écran avant de montrer la bulle

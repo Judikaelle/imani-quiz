@@ -1,7 +1,7 @@
 "use client";
 
 import { amplitudeFor } from "@/lib/audio";
-import { readFxEnabled, readFxVolume } from "@/lib/settings";
+import { readFxEnabled, readFxVolume, readMasquerEmotes } from "@/lib/settings";
 
 /**
  * Le son des emotes : un par emote, synthétisé, sans fichier — comme les sons
@@ -213,11 +213,15 @@ let dernierDesAutres = -Infinity;
 
 /**
  * Fait sonner une emote, si les effets sont allumés. `moi` : la mienne, pleine
- * et toujours ; sinon plus bas, et pas plus d'une toutes les 220 ms.
+ * et toujours ; sinon plus bas, et pas plus d'une toutes les 220 ms — et
+ * jamais quand « Masquer les emotes des autres » est allumé. Les écrans les
+ * filtrent déjà en amont (emoteAMontrer) ; ceci garde le son si l'un d'eux
+ * l'oubliait.
  */
 export function sonnerEmote(texte: string, moi: boolean): void {
   const recette = RECETTES[texte];
   if (!recette || !readFxEnabled()) return;
+  if (!moi && readMasquerEmotes()) return;
   if (!moi) {
     const maintenant = performance.now();
     if (maintenant - dernierDesAutres < ECART_ENTRE_DEUX_EMOTES_MS) return;
