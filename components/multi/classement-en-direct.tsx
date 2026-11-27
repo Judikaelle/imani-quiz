@@ -37,6 +37,7 @@ export function ClassementEnDirect({
   username,
   partis,
   vedettes,
+  colonnes = 1,
 }: {
   /** Pour nommer l'autocollant de rang — voir Autocollant. */
   questionId: string;
@@ -59,12 +60,29 @@ export function ClassementEnDirect({
    * dans les urnes, qui n'ont pas de scène des vedettes (lib/multi/reveal.ts).
    */
   vedettes?: { liste: Vedette[]; enPlace: number };
+  /**
+   * Sur combien de colonnes se range le classement : une, à côté de la scène ;
+   * deux, sous l'hémicycle de l'Arène, pour lui laisser la hauteur. Le rang se
+   * lit colonne par colonne, du haut à gauche au bas à droite.
+   */
+  colonnes?: number;
 }) {
   const apres = elapsed >= reclassement;
   const t = elapsed - vagues;
   const joueurs = mouvements.lignes.map((l) => l.username);
   const c = etatDeLaCourse(course, avant, joueurs, t);
   const pas = joueurs.length > 6 ? 3.1 : 3.5;
+  const rangees = Math.ceil(joueurs.length / colonnes);
+  const ECART = 0.75;
+  /** La place d'un rang : sa colonne, puis sa rangée dans la colonne. */
+  const place = (k: number) => {
+    const col = Math.floor(k / rangees);
+    return {
+      top: `${(k % rangees) * pas}rem`,
+      left: `calc(${col} * (100% + ${ECART}rem) / ${colonnes})`,
+      width: `calc((100% - ${(colonnes - 1) * ECART}rem) / ${colonnes})`,
+    };
+  };
   // La barre de chacun : le plus bas garde de quoi se voir.
   const { bas, haut } = course.bornes;
   const plancher = bas - Math.max(3, (haut - bas) * 0.35);
@@ -87,7 +105,7 @@ export function ClassementEnDirect({
         className="relative rounded-3xl transition-shadow"
         aria-label="Classement provisoire"
         style={{
-          height: `${joueurs.length * pas}rem`,
+          height: `${rangees * pas}rem`,
           boxShadow: c.lent ? "0 0 0 4px var(--candy-gold), 0 0 34px color-mix(in srgb, var(--candy-gold) 45%, transparent)" : undefined,
         }}
       >
@@ -106,9 +124,9 @@ export function ClassementEnDirect({
             <li
               key={u}
               data-ligne={u}
-              className="multi-ligne candy-card absolute inset-x-0 isolate grid grid-cols-[1.4rem_2rem_minmax(0,1fr)_auto_2.6rem] items-center gap-2 px-3"
+              className="multi-ligne candy-card absolute isolate grid grid-cols-[1.4rem_2rem_minmax(0,1fr)_auto_2.6rem] items-center gap-2 px-3"
               style={{
-                top: `${c.ordre.indexOf(u) * pas}rem`,
+                ...place(c.ordre.indexOf(u)),
                 height: `${pas - 0.45}rem`,
                 borderColor: u === username ? "var(--candy-gold)" : undefined,
                 opacity: partis.includes(u) ? 0.55 : undefined,

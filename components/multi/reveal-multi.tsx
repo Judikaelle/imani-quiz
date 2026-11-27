@@ -98,6 +98,8 @@ export function RevealMulti({
   // s'élargit jusqu'aux bords : les autocollants détachés vont dans la pile de
   // la barre plutôt que dans des marges qui n'existent plus (lib/stickers/planche.ts).
   const avecClassement = format !== "face";
+  // Avant tout retour anticipé, comme tout crochet : voir plus bas, à « enArene ».
+  const classementDessous = useClassementDessous(format === "arene", joueurs.length);
   useEffect(() => (avecClassement ? prendreLesMarges() : undefined), [avecClassement]);
   const mouvements = useMemo(
     () => (ligne ? mouvementsDe(index > 0 ? recap[index - 1].cumul : null, ligne.cumul, joueurs, ligne.questionId, partis) : null),
@@ -283,10 +285,21 @@ export function RevealMulti({
   // Dans l'Arène, la bataille ne remplace pas la salle : elle se court autour (lib/multi/arene.ts).
   const gauche = enBataille && format !== "face" && format !== "arene" ? "bataille" : scene === "tableau" ? premierTemps : scene;
   const petiteTable = { ligne, histoire, frise, trappes, elapsed, joueurs, partis, username, avatarDe };
+  /*
+   * L'Arène tient dans la fenêtre, sans défiler, et l'hémicycle y prend la
+   * plus grande place possible. Le classement se range là où il lui en vole
+   * le moins : dessous, sur deux colonnes, sur un écran haut — à côté, il
+   * volait un quart de la largeur à une salle deux fois plus large que haute,
+   * qui restait petite au-dessus d'un grand vide ; à côté, sur un écran large
+   * et bas, où dessous il la réduirait de moitié.
+   */
+  const enArene = format === "arene" && !enRecap;
 
   return (
     <div
-      className={`mx-auto flex min-h-dvh w-full flex-col px-10 pb-10 pt-[max(5vh,4.5rem)] ${avecClassement ? "max-w-7xl" : "max-w-5xl"}`}
+      className={`mx-auto flex w-full flex-col px-10 ${
+        enArene ? "h-dvh max-w-[110rem] overflow-hidden pb-5 pt-[max(3vh,4.5rem)]" : `min-h-dvh pb-10 pt-[max(5vh,4.5rem)] ${avecClassement ? "max-w-7xl" : "max-w-5xl"}`
+      }`}
       data-reveal-multi={scene}
       data-format={format}
     >
@@ -298,7 +311,7 @@ export function RevealMulti({
       </div>
 
       {!enRecap && (
-      <div className="candy-card relative mb-6 flex items-center gap-4 px-8 py-6">
+      <div className={`candy-card relative flex shrink-0 items-center gap-4 px-8 ${enArene ? "mb-4 py-4" : "mb-6 py-6"}`}>
         <p className="min-w-0 flex-1 break-words text-xl font-extrabold leading-snug sm:text-2xl">{ligne.question.question}</p>
         {histoire.surEnonce && (
           <Creneau largeur="9.5rem">
@@ -320,9 +333,17 @@ export function RevealMulti({
           classement={classement}
         />
       ) : (
-      <div className={`relative ${avecClassement ? "grid flex-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]" : "flex-1"}`}>
+      <div
+        className={`relative ${
+          enArene
+            ? `flex min-h-0 flex-1 gap-6 ${classementDessous ? "flex-col" : "flex-row [&>[data-classement-en-direct]]:w-[22rem] [&>[data-classement-en-direct]]:shrink-0 [&>[data-classement-en-direct]]:self-start"}`
+            : avecClassement
+              ? "grid flex-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]"
+              : "flex-1"
+        }`}
+      >
         {frise.annonce && elapsed < frise.annonce.a && <AnnonceDeLaFinale elapsed={elapsed} annonce={frise.annonce} />}
-        <div className="min-w-0">
+        <div className={enArene ? "arene-cadre min-h-0 min-w-0 flex-1" : "min-w-0"}>
           {gauche === "prelude" && (
             <p className="duel-pulse py-16 text-center text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
               Le projecteur s&apos;allume…
@@ -391,12 +412,13 @@ export function RevealMulti({
             partis={partis}
             // Les urnes n'ont pas de scène des vedettes : leurs autocollants se collent sur leur ligne.
             vedettes={format === "urnes" && frise.enPlace !== null ? { liste: histoire.vedettes, enPlace: frise.enPlace } : undefined}
+            colonnes={enArene && classementDessous ? 2 : 1}
           />
         )}
       </div>
       )}
 
-      <div className="mt-8 flex flex-col items-center gap-2 text-center">
+      <div className={`flex shrink-0 flex-col items-center gap-2 text-center ${enArene ? "mt-4" : "mt-8"}`}>
         {jeMene ? (
           <div className="flex items-center gap-2">
             <button
@@ -443,6 +465,34 @@ export function RevealMulti({
       </div>
     </div>
   );
+}
+
+/**
+ * Le classement de l'Arène va-t-il sous l'hémicycle, ou à côté ?
+ *
+ * Celui des deux qui laisse la plus grande salle, calculé sur la fenêtre :
+ * la salle est deux fois plus large que haute, et ce qui l'entoure — l'énoncé
+ * au-dessus, le bouton dessous, le classement à côté ou dessous — se mesure
+ * sur l'écran du 27 novembre 2026 (1600 × 1305).
+ */
+function useClassementDessous(actif: boolean, joueurs: number): boolean {
+  const [dessous, setDessous] = useState(true);
+  useEffect(() => {
+    if (!actif) return;
+    const calculer = () => {
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      const largeur = Math.min(window.innerWidth, 110 * rem) - 5 * rem;
+      const autour = window.innerHeight - 300;
+      const classement = Math.ceil(joueurs / 2) * (joueurs > 6 ? 3.1 : 3.5) * rem + 120;
+      const salleDessous = Math.min(largeur, 2 * (autour - classement - 1.5 * rem));
+      const salleACote = Math.min(largeur - 23.5 * rem, 2 * autour);
+      setDessous(salleDessous >= salleACote);
+    };
+    calculer();
+    window.addEventListener("resize", calculer);
+    return () => window.removeEventListener("resize", calculer);
+  }, [actif, joueurs]);
+  return dessous;
 }
 
 /** « Dernière question », en grand, sur la scène assombrie, avant que les figures ne tombent. */

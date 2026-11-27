@@ -581,6 +581,9 @@ test("à deux, le projecteur se joue dans l'Arène", async ({ page }) => {
   await expect(page.locator("[data-panneau]")).toHaveCount(0);
   await expect(page.locator("[data-tuile][data-verdict=juste]").first()).toBeVisible({ timeout: 20_000 });
   await expect(page.locator("[data-classement-en-direct] [data-ligne]")).toHaveCount(2);
+  // L'Arène tient dans la fenêtre : la page ne défile pas (27 novembre 2026) —
+  // le classement va dessous ou à côté, là où il laisse la plus grande salle.
+  expect(await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)).toBeLessThanOrEqual(0);
 
   // La finale s'annonce, et la partie finit sur le Récap en gros plan, sur la
   // même scène (lib/multi/recap-gros-plan.ts) : la courbe de toute la partie,
