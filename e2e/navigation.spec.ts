@@ -106,8 +106,8 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
   await seConnecter(page, "Pierre", "pierre");
   await page.locator('a[href="/debug"]').click();
   await expect(page.getByRole("heading", { level: 1, name: "Debug" })).toBeVisible();
-  // L'onglet d'accueil est le Banc d'essai — qu'aucun parcours ne vérifie
-  // plus, depuis le 4 octobre 2026 : il est gardé, sans être éprouvé.
+  // L'onglet d'accueil est Éprouver depuis que le Banc d'essai est retiré
+  // (27 novembre 2026).
 
   const sections = page.getByRole("navigation", { name: "Sections du debug" });
 

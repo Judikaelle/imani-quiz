@@ -49,8 +49,8 @@ export default defineConfig({
    * manette, Mes erreurs, les Statistiques, la coupure réseau — jouent
    * désormais une partie contre un bot (partieContreUnBot).
    *
-   * Le Banc d'essai reste, mais rien ne le vérifie plus : c'est le choix de
-   * Pierre, pour un outil qui ne sert plus guère.
+   * Le Banc d'essai, qui n'était plus vérifié, est retiré à son tour le
+   * 27 novembre 2026, avec l'onglet « Régler » du debug.
    */
   /**
    * Six travailleurs, et non un.

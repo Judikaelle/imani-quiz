@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.89.2",
+    date: "2026-11-27",
+    heure: "18:14",
+    pousseur: "Pierre",
+    title: "Le debug sans son onglet Régler",
+    entries: [
+      {
+        kind: "changement",
+        text: "**L’onglet «&nbsp;Régler&nbsp;» quitte le debug**, et le Banc d’essai avec lui&nbsp;: il ne servait plus, et plus rien ne le vérifiait. Le debug s’ouvre désormais sur «&nbsp;Éprouver&nbsp;», et un lien gardé sur l’ancien onglet y mène aussi. Les réglages du reveal déjà enregistrés restent ceux que le jeu applique. Partent avec lui le projecteur du duel, qui ne vivait plus que pour lui, et une quarantaine de fichiers que rien d’autre n’employait.",
+      },
+    ],
+  },
+  {
     version: "0.89.1",
     date: "2026-11-27",
     heure: "14:59",

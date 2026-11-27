@@ -253,10 +253,12 @@ Statistiques lisent encore —, son code et ses écrans sont partis. Ce qui
 passait par un duel pour vérifier autre chose joue désormais une partie
 contre un bot (`partieContreUnBot`, `e2e/parcours.ts`).
 
-**Le Banc d'essai reste, sans être vérifié.** Ni test ni parcours ne
-l'éprouvent plus, par choix de Pierre : l'outil ne sert plus guère. Le
-projecteur du duel ne vit plus que pour lui ; ce qui le fait tourner n'a donc
-plus de filet.
+**Le Banc d'essai est retiré, lui aussi.** Il n'était plus éprouvé depuis le
+4 octobre 2026, et ne servait plus guère ; le 27 novembre 2026, Pierre a
+retiré l'onglet « Régler » du debug, et avec lui le Banc et le projecteur du
+duel, qui ne vivait plus que pour lui. Les réglages du reveal enregistrés
+restent, et le jeu les lit toujours ; c'est l'outil pour les changer qui est
+parti.
 
 **Mesurer avant de couper.** Le journal d'une poussée porte la durée de chaque
 parcours : c'est en les additionnant par fichier qu'on a vu que le duel pesait

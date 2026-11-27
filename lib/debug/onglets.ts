@@ -2,8 +2,9 @@
  * Les sections du mode debug, et les adresses qui y menaient avant.
  *
  * Il y avait neuf onglets, et trois se recouvraient. La coupure est maintenant
- * celle du geste : régler le reveal, éprouver une situation, fouiller le
- * corpus, regarder ce qui s'est passé.
+ * celle du geste : éprouver une situation, fouiller le corpus, regarder ce qui
+ * s'est passé. « Régler » — le Banc d'essai du reveal — est parti le
+ * 27 novembre 2026 : il ne servait plus, et plus rien ne le vérifiait.
  *
  * Les anciens identifiants continuent de mener quelque part. Ils vivaient dans
  * l'adresse — c'était le but : une vue du debug se partage d'un lien et se
@@ -11,7 +12,6 @@
  * s'est donnés entre nous, et les parcours qui les emploient.
  */
 export const ONGLETS = [
-  { id: "regler", label: "Régler" },
   { id: "eprouver", label: "Éprouver" },
   { id: "corpus", label: "Corpus" },
   /** Toutes les questions qui ont un dessin, chacune avec le sien qui se joue (lib/debug/revue-des-dessins.ts). */
@@ -25,12 +25,13 @@ export const ONGLETS = [
 
 export type Onglet = (typeof ONGLETS)[number]["id"];
 
-/** Celui sur lequel on arrive : le Banc, où l'on passe ses soirées. */
-export const ONGLET_PAR_DEFAUT: Onglet = "regler";
+/** Celui sur lequel on arrive : le premier. C'était le Banc, retiré depuis. */
+export const ONGLET_PAR_DEFAUT: Onglet = "eprouver";
 
-/** Les neuf d'avant, et où chacun a été rangé. */
+/** Les neuf d'avant, et où chacun a été rangé — le Banc et « Régler », partis, mènent à l'accueil. */
 const ANCIENS: Record<string, Onglet> = {
-  banc: "regler",
+  banc: ONGLET_PAR_DEFAUT,
+  regler: ONGLET_PAR_DEFAUT,
   questions: "corpus",
   projecteur: "eprouver",
   recap: "eprouver",
@@ -43,7 +44,7 @@ const ANCIENS: Record<string, Onglet> = {
  * La section que cette adresse demande.
  *
  * Tout ce qui n'est ni une section ni un ancien nom retombe sur le défaut :
- * une adresse tapée de travers ouvre le Banc plutôt qu'une page vide.
+ * une adresse tapée de travers ouvre l'accueil plutôt qu'une page vide.
  */
 export function ongletDemande(param: string | undefined): Onglet {
   if (!param) return ONGLET_PAR_DEFAUT;
@@ -51,7 +52,7 @@ export function ongletDemande(param: string | undefined): Onglet {
   return ANCIENS[param] ?? ONGLET_PAR_DEFAUT;
 }
 
-/** L'adresse d'une section. Le Banc est à la racine : c'est la porte d'entrée. */
+/** L'adresse d'une section. L'accueil est à la racine : c'est la porte d'entrée. */
 export function lienDOnglet(id: Onglet): string {
   return `/debug${id === ONGLET_PAR_DEFAUT ? "" : `?onglet=${id}`}`;
 }
