@@ -152,6 +152,10 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
+        text: "**Ta figure peut porter les couleurs de sa fierté**&nbsp;: l’atelier gagne un onglet Badge, avec huit drapeaux — arc-en-ciel, trans, bi, pan, lesbien, non-binaire, asexuel et intersexe. Il gagne aussi des boucles d’oreilles, des paillettes et du maquillage, pour toutes les figures. Dans Options › Apparence, six touches de couleur reprennent les drapeaux, et un décor Fierté fait monter des cœurs sous l’arc-en-ciel.",
+      },
+      {
+        kind: "ajout",
         text: "**On peut signaler une question blessante**&nbsp;: «&nbsp;Le contenu est blessant ou stéréotypé&nbsp;» rejoint les motifs en un clic, à côté de «&nbsp;La réponse est fausse&nbsp;». Une question peut être juste et blesser quand même.",
       },
       {
