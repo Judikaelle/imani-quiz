@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.89.3",
+    date: "2026-11-27",
+    heure: "18:22",
+    pousseur: "Pierre",
+    title: "Quinze dessins de plus, du Nil au Lesotho",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Quinze dessins de plus**&nbsp;: 311 questions du corpus en ont un. Le Nil qui remonte l’Égypte du sud au nord, l’Ukraine posée sur la France à la même échelle, la marée de 15&nbsp;m qui encercle le Mont-Saint-Michel, et le Lesotho tout entier enclavé dans l’Afrique du Sud. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+      },
+    ],
+  },
+  {
     version: "0.89.2",
     date: "2026-11-27",
     heure: "18:14",

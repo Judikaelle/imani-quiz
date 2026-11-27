@@ -35,6 +35,7 @@ import { LOT_17 } from "@/lib/dessins/lots/lot-17";
 import { LOT_18 } from "@/lib/dessins/lots/lot-18";
 import { LOT_19 } from "@/lib/dessins/lots/lot-19";
 import { LOT_20 } from "@/lib/dessins/lots/lot-20";
+import { LOT_21 } from "@/lib/dessins/lots/lot-21";
 import type { Dessin, Vie, VieDeTexte } from "@/lib/dessins/pinceaux";
 import { respiration, VIES_DE_DEMO, VIES_TEXTE_DE_DEMO } from "@/lib/dessins/vies-de-demo";
 
@@ -68,7 +69,7 @@ export interface LotDeDessins {
 export const LOTS_DE_LA_MAQUETTE: readonly LotDeDessins[] = [LOT_01, LOT_02, LOT_03, LOT_04];
 
 /** Tous les lots, dont ceux du corpus, reliés par identifiant (lib/dessins/corpus.ts). */
-export const LOTS: readonly LotDeDessins[] = [...LOTS_DE_LA_MAQUETTE, LOT_05, LOT_06, LOT_07, LOT_08, LOT_09, LOT_10, LOT_11, LOT_12, LOT_13, LOT_14, LOT_15, LOT_16, LOT_17, LOT_18, LOT_19, LOT_20];
+export const LOTS: readonly LotDeDessins[] = [...LOTS_DE_LA_MAQUETTE, LOT_05, LOT_06, LOT_07, LOT_08, LOT_09, LOT_10, LOT_11, LOT_12, LOT_13, LOT_14, LOT_15, LOT_16, LOT_17, LOT_18, LOT_19, LOT_20, LOT_21];
 
 export const TOUS_LES_DESSINS: Readonly<Record<string, Dessin>> = Object.assign({}, DESSINS_DE_DEMO, ...LOTS.map((l) => l.DESSINS));
 const VIES: Readonly<Record<string, Vie>> = Object.assign({}, VIES_DE_DEMO, ...LOTS.map((l) => l.VIES));
