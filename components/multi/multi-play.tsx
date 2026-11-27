@@ -345,7 +345,7 @@ export function MultiPlay({
  */
 function BandeauDesJoueurs({ joueurs, username }: { joueurs: JoueurVu[]; username: string }) {
   return (
-    <ul className="flex flex-wrap items-center justify-center gap-2" aria-label="Les joueurs">
+    <ul className="flex flex-wrap items-center justify-center gap-2" aria-label="La table">
       {joueurs.map((j) => {
         const etatDuJoueur = j.abandonne ? "a quitté" : j.aMise ? "a terminé" : j.aRepondu ? "s'évalue" : "réfléchit";
         return (
@@ -442,7 +442,7 @@ function Classement({
         <thead>
           <tr className="text-left text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.16em] text-muted-foreground">
             <th className="px-4 py-3">Rang</th>
-            <th className="px-4 py-3">Joueur</th>
+            <th className="px-4 py-3">Pseudo</th>
             <th className="px-4 py-3 text-right">Points</th>
             <th className="px-4 py-3 text-right">Justes</th>
             <th className="px-4 py-3 text-right">Temps moyen</th>

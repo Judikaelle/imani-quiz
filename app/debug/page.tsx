@@ -317,7 +317,7 @@ export default async function DebugPage({
                     <Chiffre valeur={jeu.duelsTermines} quoi="duels terminés" />
                     <Chiffre valeur={jeu.playoffs} quoi="Playoffs en duel" />
                     <Chiffre valeur={jeu.multi} quoi="parties à plusieurs" />
-                    <Chiffre valeur={jeu.reponses} quoi="réponses des joueurs" />
+                    <Chiffre valeur={jeu.reponses} quoi="réponses données" />
                     <Chiffre
                       valeur={jeu.reponses ? `${Math.round((jeu.bonnesReponses / jeu.reponses) * 100)} %` : "—"}
                       quoi="de réussite"

@@ -106,7 +106,7 @@ export function AnimationsPanel() {
           <ChoixDuRythme />
         </div>
 
-        <Cadre titre="Le décompte" quoi="L'addition terme à terme, décalée d'un joueur à l'autre.">
+        <Cadre titre="Le décompte" quoi="L'addition terme à terme, décalée d'une place à l'autre.">
           {(prise) => (
             <Decompte
               key={prise}

@@ -63,6 +63,12 @@ const TOURNURES = [
   /\btous à la trappe/i,
   /Seul contre tous/,
   /\btous les deux\b/i,
+  // « Joueur » en tête d'un tableau, « les joueurs », « d'un joueur à
+  // l'autre » : le masculin générique pour qui joue. Une seconde passe du même
+  // jour les a trouvés hors de la première liste.
+  /\b(les|des) joueurs\b/i,
+  /\bd'un joueur\b/i,
+  />\s*Joueurs?\s*</,
 ];
 
 function fichiers(dir: string): string[] {
