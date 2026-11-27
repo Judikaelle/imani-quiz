@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.88.12",
+    date: "2026-11-27",
+    heure: "17:55",
+    pousseur: "Pierre",
+    title: "Quinze dessins de plus, du chat de Schrödinger au Vésuve",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Quinze dessins de plus**&nbsp;: 251 questions du corpus en ont un. Le chat de Schrödinger dans sa boîte, entre la vie et la mort, le phasme qu’on prend pour une brindille, Berlin-Ouest refermé par 155&nbsp;km de mur, et Jupiter qui fait pencher la balance face aux sept autres planètes réunies. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+      },
+    ],
+  },
+  {
     version: "0.88.11",
     date: "2026-11-26",
     heure: "11:50",
