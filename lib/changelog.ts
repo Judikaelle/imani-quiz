@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.88.14",
+    date: "2026-11-27",
+    heure: "17:57",
+    pousseur: "Pierre",
+    title: "Quinze dessins de plus, d’Andromède au plan du métro de Londres",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Quinze dessins de plus**&nbsp;: 281 questions du corpus en ont un. Andromède à 2,5&nbsp;millions d’années-lumière, les cinq solides de Platon, le serpent d’ombre qui descend l’escalier de Chichén Itzá aux équinoxes, la particule alpha qui rebondit sur la feuille d’or, et le plan de Harry Beck qui redresse les lignes du métro de Londres. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+      },
+    ],
+  },
+  {
     version: "0.88.13",
     date: "2026-11-27",
     heure: "17:56",
