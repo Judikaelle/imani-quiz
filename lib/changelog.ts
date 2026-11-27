@@ -154,6 +154,10 @@ export const CHANGELOG: Release[] = [
         kind: "changement",
         text: "**Au projecteur de l’Arène, l’hémicycle prend toute la place**&nbsp;: il occupe la largeur de la fenêtre, et la page ne défile plus. Sur un écran haut, le classement passe dessous, sur deux colonnes&nbsp;; sur un écran large et bas, il reste à côté — chaque fois là où il laisse la plus grande salle. Sur un écran de 1600 × 1305, l’hémicycle passe de 800 à 1520 points de large.",
       },
+      {
+        kind: "correctif",
+        text: "**Outillage — un test de la royale ne fait plus refuser une poussée sous la charge**&nbsp;: il mesurait un délai sans compter le temps écoulé entre ses deux appels, et la suite entière lui en faisait perdre plus d’une demi-seconde.",
+      },
     ],
   },
   {
