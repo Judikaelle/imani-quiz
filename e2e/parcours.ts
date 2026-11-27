@@ -73,6 +73,10 @@ export async function seConnecter(page: Page, prenom = "Testeuse", identifiant =
       localStorage.setItem("duel-master-volume", "0");
       localStorage.setItem("duel-music-volume-full", "0");
       localStorage.setItem("duel-fx", "off");
+      // Le tuto des points s'ouvre seul à la première visite d'un salon
+      // (lib/tuto/parcours.ts) : chaque parcours serait un nouveau joueur, et
+      // la fenêtre couvrirait le salon. Celui qui l'éprouve retire la clé.
+      localStorage.setItem("duel-tuto-points-vu", "1");
     } catch {
       /* stockage refusé : les parcours s'en passent */
     }
