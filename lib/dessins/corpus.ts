@@ -361,4 +361,55 @@ export const DESSIN_DU_CORPUS: Readonly<Record<string, string>> = {
   "0b7bd4cd-4b89-43ca-9912-121c1604ac74": "mathdescartes", // Quelle règle énonce que le nombre de racines strictement positives d'un polynôme
   "3b999a28-add3-444f-9d25-9029849308fc": "mexicotexcoco", // Quelle capitale du continent américain est construite à haute altitude, sur un a
   "787f4a1a-08fd-4b28-a5bc-0972e8a9c843": "musiquecontraire", // En contrepoint, comment appelle-t-on le déplacement où une voix monte tandis que
+
+  // Dessinés pour elles (lib/dessins/lots/lot-22).
+  "c4e3e3f9-cd9b-4509-82d4-20bd3e4f53a4": "alaskatroisetats", // Avec plus de 1,7 million de km², soit plus de trois fois la superficie de la Fra
+  "2f407004-7741-4763-8f58-5e78e7066a0a": "budapestfusion", // Quelle capitale européenne, traversée par le Danube, est née en 1873 de la fusio
+  "24d5d19b-d59b-46a8-8f97-518476d323eb": "cetaceshippo", // De quel groupe de mammifères terrestres les baleines et autres cétacés descenden
+  "5d9444de-cc83-4e4b-9e47-aa4f2b4786b3": "drapeaubelgique", // Quel pays correspond à ce drapeau ?
+  "4d78177c-1b70-464c-beab-1bdfed38b9fb": "drapeauislande", // Quel pays correspond à ce drapeau ?
+  "774e06dc-1510-4ab8-95f1-01ae5ce98492": "drapeauslovaquie", // Quel pays correspond à ce drapeau ?
+  "2c5a0407-a5b3-4051-a395-05da7b574688": "equateurecuador", // Quel pays d'Amérique du Sud tire son nom de la ligne géographique imaginaire qui
+  "940161c9-59cb-4f29-8885-c2559128f854": "geocaspienne", // Quelle mer est en réalité un lac salé, le plus grand plan d'eau intérieur du mon
+  "0276061b-6c43-4f96-a6ae-18c75a358d1f": "geovredefort", // Avec un diamètre initial estimé entre 250 et 300 km, quel astroblème sud-africai
+  "bd9c36fb-7227-4155-8b0c-7e31b521b86e": "ilesoceanie", // Quelle est l'île la plus vaste d'Océanie ?
+  "fa137025-c5e1-41bf-af69-e6226c3b31c1": "lasercpa", // En 2018, Gérard Mourou partage le prix Nobel de physique avec Donna Strickland p
+  "8da28315-df43-4a81-aa73-118a7bde4d9f": "liechtensteinmer", // Avec l'Ouzbékistan, quel est l'unique autre pays au monde entièrement entouré de
+  "0790f8e6-8b1a-4a95-817d-ff1c149fe3da": "montelbrouz", // Quel est le plus haut sommet d'Europe, culminant à environ 5 642 mètres dans le 
+  "e8d4d927-7484-4486-8201-9dfb964e395f": "psypetitmonde", // Décrite par son auteur en 1967, quelle expérience de psychologie sociale demanda
+  "87fce39a-762d-422b-9fa7-2f84272f8460": "pyramidessoudan", // Quel pays d'Afrique compte davantage de pyramides antiques que l'Égypte, avec pl
+
+  // Dessinés pour elles (lib/dessins/lots/lot-23).
+  "1a541b18-55e9-4137-96ea-b8e7d48b80aa": "anthropokula", // Comment se nomme le système d'échange cérémoniel décrit par Malinowski entre les
+  "f4d71f22-3ab0-4d87-b361-2e00df52e56e": "autricheacre", // Quel pays correspond à ce drapeau ?
+  "22956159-f2af-4770-89e0-7fb5c8e50dc0": "bangladensite", // Parmi les pays de plus de 10 millions d'habitants, quel est le plus densément pe
+  "b15776cf-0b11-4839-86f9-fc3c64995f32": "beringdetroit", // Quel détroit, large d'un peu plus de 80 km à son point le plus étroit, sépare l'
+  "eb3c60fa-7246-4c1d-84e0-7c538c3d6f3b": "cloudserveurs", // Que désigne le « cloud » en informatique, au sens le plus large ?
+  "8f34e667-9b20-4ea1-936b-30dd634ebcc0": "drapeauroyaumeuni", // Quel pays correspond à ce drapeau ?
+  "b96ae824-fc24-409d-b006-9d7dcc5fc584": "drapeauturquie", // Quel pays correspond à ce drapeau ?
+  "3d6df854-e064-4053-927a-fba096ee6e3f": "ecoelephant", // Comment appelle-t-on la représentation graphique, élaborée par Branko Milanovic 
+  "c6df6487-c205-4909-b348-3ce077ba844e": "fleuvemissouri", // Quel est le plus long système fluvial d'Amérique du Nord, long d'environ 6 000 k
+  "170ec7b3-9666-4793-b551-0942b0d4e173": "geobresiltropiques", // Quel pays d'Amérique du Sud est le seul au monde à être traversé à la fois par l
+  "79f7f41d-d22c-4a0b-b247-7b107e484929": "geodanube", // Quel fleuve, le deuxième plus long d'Europe, traverse ou longe dix pays, dont l'
+  "283ad0d5-9d65-4997-b6da-dda35e6388cc": "geofrontierecanada", // Quels deux pays partagent la plus longue frontière terrestre du monde ?
+  "39b0b90e-0c5e-4a9a-a21c-f37ae2317b7e": "geojava", // Avec plus de 150 millions d'habitants, quelle île indonésienne est la plus peupl
+  "2c64a3f3-7a0b-414a-9528-74cc0ce95eeb": "geomalte", // Quelle île méditerranéenne, ancienne colonie britannique, a donné son nom au plu
+  "57d8b377-52a9-4d20-a878-13eaf2b68e2d": "littoralcanada", // Quel pays possède le plus long littoral du monde, en comptant l'ensemble de ses 
+
+  // Dessinés pour elles (lib/dessins/lots/lot-24).
+  "b8e217bd-7dd1-472a-93cd-e3a594e370fd": "altilapaz", // Quelle ville d'Amérique du Sud, à plus de 3 600 mètres d'altitude, passe pour la
+  "614045e6-2927-4aca-a111-a8f0c4eb5320": "baffinespagne", // Avec 507 451 km², quelle île canadienne est la plus grande du pays et la cinquiè
+  "a8ecd94f-d7f7-4162-838c-6b06a1d79bc0": "bosphoreistanbul", // Quel détroit, séparant l'Europe de l'Asie, relie la mer de Marmara à la mer Noir
+  "ef3bc938-fe4d-44df-853a-2bc5853c5312": "chinevoisins", // Quel pays possède le plus grand nombre de voisins terrestres au monde, à égalité
+  "39a5cccd-8a8a-4490-a55a-bc0637a2caa5": "detroitgibraltar", // Quel détroit sépare l'Europe de l'Afrique entre l'Espagne et le Maroc ?
+  "0c68a844-74be-4940-b028-90a7fd18e101": "drapeauethiopie", // Quel pays correspond à ce drapeau ?
+  "56398514-653d-4ab9-94ed-bd149b9c78ac": "drapeaukenya", // Quel pays correspond à ce drapeau ?
+  "d077a5e1-7104-4ada-885b-f68017be79be": "drapeaupologne", // Quel pays correspond à ce drapeau ?
+  "8850c6cc-2f85-4fc7-9cc9-0a550567e8b1": "geoarabie", // Quelle est la plus grande péninsule du monde, avec une superficie d'environ 3,1 
+  "dbacd6bf-6720-4514-a858-b46881bf30e3": "geomexico", // Quelle est la capitale du Mexique ?
+  "ef70a9de-627e-4fde-84aa-e3dc08c8463a": "geotamise", // Quelle capitale européenne est traversée par la Tamise ?
+  "21862fba-4ca9-4425-b374-f7424e0e3351": "hongkongbail", // Quelle métropole asiatique, ancienne colonie britannique rétrocédée à la Chine e
+  "b6556b18-4950-452f-b41e-de44e4834f1d": "lactchad", // Quel grand lac d'Afrique a perdu plus de 90 % de sa surface en eau libre entre l
+  "5dc6d2b4-7869-457e-9ef6-16b5234f7fe5": "mercalypso", // Laquelle de ces mers bordant l'Europe est la plus profonde, avec plus de 5 000 m
+  "679b0287-62d5-43ee-b1cc-9cf3697bf446": "quitopichincha", // Bâtie sur les flancs du volcan Pichincha à environ 2 850 mètres d'altitude, quel
 };
